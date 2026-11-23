@@ -1124,3 +1124,4 @@ C0671 | Applying A4 folds: form X vs C spellings, PsyQ subset lines, engine_type
 C0672 | Judging A5 placeholders with no census cast source: deref-operand views, spawn-record folds, stack records | struct,parent,absorb,judge,stack-record,t21 | 2026-11-22 | 3.45/T21 | P3.45 T21.c4 judge
 C0673 | Applying A5 render absorbs: silent multi-line union stores, one fold-batch line per parent, two-header cite remaps | struct,absorb,fold-batch,union,renderhead,cites,t21 | 2026-11-22 | 3.45/T21 | P3.45 T21.c10
 C0674 | Applying A5 other absorbs: silent engine field drops, three residue scopes, base-shifted views | struct,absorb,fold-batch,residue,cites,base-shift,t21 | 2026-11-23 | 3.45/T21 | P3.45 T21.c13
+C0675 | Applying A5 folds: false 'every member agrees', twin-pair setup rows, unions on PsyQ targets | struct,fold,fold-batch,psyq,union,twins,cites,t21 | 2026-11-23 | 3.45/T21 | P3.45 T21.c15
