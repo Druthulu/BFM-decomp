@@ -12,3 +12,4 @@
 
 - <note, correction, priority change, or question>
 - -> 3.47 The 88 RETURN-LIE dedup rows cleared for sharing in 3.44 (phase-ends/phase-3.44/logs/T10.return_lie_rows.tsv) can be merged into one shared source each; do it with the layout work (R174).
+- -> after the 3.45 close: .run/P32, P33, P35, P36, P38, giants, s45 and S79w (about 2.5 GB) hold git-tracked scratch files; untrack them (git rm --cached), move anything still needed to its proper place, then delete (R260).

@@ -1,5 +1,5 @@
 # Journal records -- rebuilt by tools/records.py index; one line per outcome
-# filed through: 2026-11-21T21:17:43.498Z
+# filed through: 2026-11-23T21:53:59.964Z
 # id | date | kind | status | topic | first sentence | entry
 R1 | 2026-11-05 | finding | in force | T11 coder routing: DeepSeek cracks, in-house banks | T11 banks run on one in-house coder, with every DeepSeek cracking lane idle until the bank commits. | .claude-state/journal/2026-11-05.md#183347-014r-claude-record
 R2 | 2026-11-05 | finding | in force | DeepSeek learning mode in T11 | DeepSeek's re-entry into learning mode is earned friction, not a PA3 bug. | .claude-state/journal/2026-11-05.md#195407-017r-claude-record
@@ -249,7 +249,15 @@ R245 | 2026-11-20 | decision | in force | Phase 3.45 T18 absorption wave A2 prog
 R246 | 2026-11-20 | decision | in force | Phase 3.45 T18 absorption wave A2 progress (2026-11-19) | docs/gen3-standards.md rule 4's disposition list now names **scalar** ("not a struct", class text\|s… | .claude-state/journal/2026-11-20.md#205231-021r-claude-record
 R247 | 2026-11-20 | finding | in force | Phase 3.45 T18 absorption wave A2 progress (2026-11-19) | T18 is done: A2's 621 ov_SC03 types have 0 pending (518 absorbed, 56 folded, 45 survivors, 1 wall E… | .claude-state/journal/2026-11-20.md#205231-021r-claude-record
 R248 | 2026-11-20 | finding | in force | Reading raw pointer casts in decompiled C | The developer is learning C pointer syntax through the phase's examples. | .claude-state/journal/2026-11-20.md#205231-021r-claude-record
-R249 | 2026-11-21 | finding | in force | Phase 3.45 close docs and day-1 lessons | T12's done-when (phase-ends/current/PHASE_PLAN.md:140) does not yet name the "not a struct" (scalar… | .claude-state/journal/2026-11-21/143326-007r-claude-record.md
-R250 | 2026-11-21 | open | in force | Phase 3.45 close docs and day-1 lessons | Whether T12's lessons include the "not a struct" finish (R245) -> T12 via plan_edit, if the develop… | .claude-state/journal/2026-11-21/143326-007r-claude-record.md
-R251 | 2026-11-21 | decision | in force | Phase 3.45 absorption waves | Work resumed after the 3.32.23 restart on the developer's "continue with work". | .claude-state/journal/2026-11-21/143326-007r-claude-record.md
-R252 | 2026-11-21 | open | in force | Phase 3.45 absorption waves | The Ghidra MCP is not connected this session (ECONNREFUSED). | .claude-state/journal/2026-11-21/143326-007r-claude-record.md
+R249 | 2026-11-21 | finding | in force | Phase 3.45 close docs and day-1 lessons | T12's done-when (phase-ends/current/PHASE_PLAN.md:140) does not yet name the "not a struct" (scalar… | .claude-state/journal/2026-11-21.md#143326-007r-claude-record
+R250 | 2026-11-21 | open | in force | Phase 3.45 close docs and day-1 lessons | Whether T12's lessons include the "not a struct" finish (R245) -> T12 via plan_edit, if the develop… | .claude-state/journal/2026-11-21.md#143326-007r-claude-record
+R251 | 2026-11-21 | decision | in force | Phase 3.45 absorption waves | Work resumed after the 3.32.23 restart on the developer's "continue with work". | .claude-state/journal/2026-11-21.md#143326-007r-claude-record
+R252 | 2026-11-21 | open | in force | Phase 3.45 absorption waves | The Ghidra MCP is not connected this session (ECONNREFUSED). | .claude-state/journal/2026-11-21.md#143326-007r-claude-record
+R253 | 2026-11-23 | finding | in force | Phase 3.45 absorption waves | T20 is done (close commit f20d1d3731, after 50 T20 commits). | .claude-state/journal/2026-11-23/014456-033r-claude-record.md
+R254 | 2026-11-23 | finding | superseded by R258 | Phase 3.45 absorption waves | T21's state at the stop. | .claude-state/journal/2026-11-23/014456-033r-claude-record.md
+R255 | 2026-11-23 | open | superseded by R257 | Phase 3.45 absorption waves | Whether T21 resumes after the 2026-11-23 Ctrl+C stop. | .claude-state/journal/2026-11-23/014456-033r-claude-record.md
+R256 | 2026-11-23 | decision | in force | Phase 3.45 absorption waves (2026-11-23) | Old-phase scratch was cleaned by the rule "untracked and unreferenced only". | .claude-state/journal/2026-11-23/150926-068r-claude-record.md
+R257 | 2026-11-23 | decision | in force | Phase 3.45 absorption waves (2026-11-23) | T21 resumed (attempt 3) after the disk cleanup. | .claude-state/journal/2026-11-23/150926-068r-claude-record.md
+R258 | 2026-11-23 | finding | in force | Phase 3.45 absorption waves (2026-11-23) | T21 progress after the resume. | .claude-state/journal/2026-11-23/150926-068r-claude-record.md
+R259 | 2026-11-23 | finding | in force | Phase 3.45 absorption waves (2026-11-23) | T21's expert then failed on an unexplained error. | .claude-state/journal/2026-11-23/150926-068r-claude-record.md
+R260 | 2026-11-23 | open | in force | Phase 3.45 absorption waves (2026-11-23) | .run/P32, P33, P35, P36, P38, giants, s45 and S79w (about 2.5 GB) hold git-tracked scratch files ->… | .claude-state/journal/2026-11-23/150926-068r-claude-record.md
