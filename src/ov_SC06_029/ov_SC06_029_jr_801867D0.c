@@ -2927,7 +2927,7 @@ extern void (*D_80190A28[])(void);
 extern void func_80185668(void *a0);
 extern void func_801857A4(SV_801857A4 * vtx, u32 x, u32 y, u32 cx, s32 cy, int w, int h, s32 zoff, s32 tp);
 extern void func_801859F4(SVec_59F4 *vtx, u32 tx, u32 ty, u32 cx, u16 cy, u8 uw, u8 vh, s32 zoff, s32 depth);
-extern u8 D_801DDB50[];
+extern Rec_80181170 D_801DDB50[0x14];
 extern void * func_80185C6C(s32 a0, s32 a1);
 extern void func_80185C88(void *arg0);
 extern u8 D_801A0734[];             /* no fleet decl; spelled like the TU's D_801A0720 */

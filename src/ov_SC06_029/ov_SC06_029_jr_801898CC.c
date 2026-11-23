@@ -2928,7 +2928,7 @@ extern void (*D_80190A28[])(void);
 extern void func_80185668(void *a0);
 extern void func_801857A4(SV_801857A4 * vtx, u32 x, u32 y, u32 cx, s32 cy, int w, int h, s32 zoff, s32 tp);
 extern void func_801859F4(SVec_59F4 *vtx, u32 tx, u32 ty, u32 cx, u16 cy, u8 uw, u8 vh, s32 zoff, s32 depth);
-extern u8 D_801DDB50[];
+extern Rec_80181170 D_801DDB50[0x14];
 extern void * func_80185C6C(s32 a0, s32 a1);
 extern void func_80185C88(void *arg0);
 extern u8 D_801A0734[];             /* no fleet decl; spelled like the TU's D_801A0720 */
@@ -3881,7 +3881,7 @@ extern void func_80189244(Obj_80189244 *p);
 
 extern s32 D_801E0000;
 extern s32 D_801E0004;
-extern u8 D_801E0040;
+extern Obj_80189244 D_801E0040[15];
 
 void func_8018A7C4(s32 a0)
 {
@@ -3911,7 +3911,7 @@ void func_8018A7C4(s32 a0)
         CAST_ALIAS(s16, a0, 0xA) = -0x102;
         CAST_SIGN(u16, a0, 2) += 1;
         i = 0;
-        puVar2 = &D_801E0040;
+        puVar2 = (u8 *)D_801E0040;
         do {
             func_80189244(puVar2);
             i = i + 1;
@@ -3938,7 +3938,7 @@ void func_8018A7C4(s32 a0)
  */
 
 extern s16 D_801DFFDC;
-extern u8 D_801E0040;
+extern Obj_80189244 D_801E0040[15];
 extern void guess_FreeActor(void *a0);
 extern void func_80189440(s32 arg0, SV_189440 *v);
 
@@ -3978,7 +3978,7 @@ void func_8018A8D4(s32 param_1)
     }
 
     i = 0;
-    puVar2 = &D_801E0040;
+    puVar2 = (u8 *)D_801E0040;
     do {
         func_80189440((void *)param_1, puVar2);
         i = i + 1;

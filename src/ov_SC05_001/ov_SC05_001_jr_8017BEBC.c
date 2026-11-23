@@ -4102,7 +4102,7 @@ extern Blk8_80126940_8017EAEC guess_g_CameraFollowPos; // Names ledger: config/n
 extern s16 D_8018970C[];
 
 struct ZnRec;                      /* DEFINED below in this TU — do not redefine */
-extern s16 D_80189680[];
+extern struct ZnRec D_80189680[];
 extern s32 func_8017EE08(struct ZnRec *param_1, s16 *param_2, s16 *param_3, u32 a3);
 
 extern s16 D_801B5E28;
@@ -4138,7 +4138,7 @@ void func_8017EAEC(s32 param_1)
     dest[2] = local1.vz - (s16)(iVar4 >> 7);
     dest[1] = local1.vy;
 
-    msg = KR_AS(s32, func_8017EE08)((struct ZnRec *)D_80189680, (s16 *)&local1, dest);
+    msg = KR_AS(s32, func_8017EE08)(D_80189680, (s16 *)&local1, dest);
 
     D_801B5E28 = func_80012DBC(D_801B5E28, msg, 4, (*(s16 *)(param_1 + 0xA0) = msg, 1));
     func_8017EC3C(param_1, D_801B5E28, (s16 *)&local1);

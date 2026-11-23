@@ -4765,7 +4765,7 @@ extern void func_801804C8(s32 a0);
 extern void func_801856A4(s32 *a0, s32 a1);
 extern s32  rand(void);
 
-extern u8  D_801DDB50[];
+extern Rec_80181170 D_801DDB50[0x14];
 extern s32 D_801DDB2C[5];
 extern u8  D_80190240[];
 extern s32 D_801902C0;
@@ -4783,7 +4783,7 @@ void func_801801D8(s32 param_1)
 
     switch (((Unkstruct_801202A0 *)param_1)->unk34.u) {
     case 0:
-        p = D_801DDB50;
+        p = (u8 *)D_801DDB50;
         for (i = 0, f = p + 6; i < 0x14;) {
             func_801856A4((s32 *)p, (s32)D_80190240);
             i++;
@@ -4805,7 +4805,7 @@ void func_801801D8(s32 param_1)
         if (((s32 (*)(void *))guess_TickWaitTimer)((void *)param_1) == 0) {
             return;
         }
-        p = D_801DDB50;
+        p = (u8 *)D_801DDB50;
         for (i = 0; i < 0x14; i++) {
             func_801856A4((s32 *)p, (s32)&D_801902C0);
             p += 8;
@@ -4831,7 +4831,7 @@ void func_801801D8(s32 param_1)
         if (((s32 (*)(void *))guess_TickWaitTimer)((void *)param_1) == 0) {
             return;
         }
-        for (i = 0, p = D_801DDB50; i < 0x14; i++) {
+        for (i = 0, p = (u8 *)D_801DDB50; i < 0x14; i++) {
             if (p[6] & 0x80) {
                 func_801856A4((s32 *)p, (s32)&D_801902C0);
             }
@@ -8333,13 +8333,13 @@ void func_801859F4(SVec_59F4 *vtx, u32 tx, u32 ty, u32 cx, u16 cy, u8 uw,
 }
 
 
-extern u8 D_801DDB50[];
+extern Rec_80181170 D_801DDB50[0x14];
 
 void *func_80185C6C(a0, a1)
     s32 a0;
     s32 a1;
 {
-    return &D_801DDB50[((a0 << 2) + a1) << 3];
+    return &D_801DDB50[(a0 << 2) + a1];
 }
 
 
