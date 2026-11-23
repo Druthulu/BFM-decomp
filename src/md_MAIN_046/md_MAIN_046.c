@@ -523,7 +523,7 @@ void func_800CD708(s32 param_1)
 {
     s32 s0;
     s32 iVar1;
-    s0 = ((Ent_80164930_80164930 *)param_1)->unk4C;
+    s0 = ((Ent_80164930_80164930 *)param_1)->unk4C.val;
     D_800CE080[((Ent_80164930_80164930 *)param_1)->unk2.u]();
 
     *(s32 *)(((Ent_80164930_80164930 *)param_1)->unk20.val + 4) &= 0x7FFFFFFF;
@@ -662,7 +662,7 @@ extern void guess_FreeObjectAndSubObject_27(void);
 void func_800CDA4C(s32 param_1)
 {
     s32 iVar1;
-    iVar1 = ((Ent_80164930_80164930 *)param_1)->unk4C;
+    iVar1 = ((Ent_80164930_80164930 *)param_1)->unk4C.val;
     D_800CE0AC[((Ent_80164930_80164930 *)param_1)->unk2.u]();
     if (func_80161A30(iVar1) == 0) {
         ((void (*)(s32))guess_FreeObjectAndSubObject_27)(param_1);
@@ -774,7 +774,7 @@ extern void guess_FreeObjectAndSubObject_28(void);
 void func_800CDD34(s32 param_1)
 {
     s32 iVar1;
-    iVar1 = ((Ent_80164930_80164930 *)param_1)->unk4C;
+    iVar1 = ((Ent_80164930_80164930 *)param_1)->unk4C.val;
     D_800CE0C0[((Ent_80164930_80164930 *)param_1)->unk2.u]();
     if (func_80161A30(iVar1) == 0) {
         ((void (*)(s32))guess_FreeObjectAndSubObject_28)(param_1);

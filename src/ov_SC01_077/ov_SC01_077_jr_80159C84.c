@@ -420,7 +420,7 @@ extern s32 func_8014A2E4(s32 a0);
 extern void func_8014A380(s32 a0, s32 a1);
 extern s16 D_801152B0;
 extern s16 D_801152B4;
-extern s32 func_8014A3E0(struct S_8014A3E0 *a0);
+extern s32 func_8014A3E0(Unkstruct_80126B58 *a0);
 extern s32 func_8014A454(s32 a0);
 extern s32 func_8014A4B4(void *a0);
 extern void func_8015EDD4(s32 *arg0);

@@ -307,7 +307,7 @@ void func_800CB4A4(s32 a0) {
     s16 *dig;
 
     s1 = a0;
-    s3 = ((Ent_80164930_80164930 *)s1)->unk4C;
+    s3 = ((Ent_80164930_80164930 *)s1)->unk4C.val;
     ap = *(u8 **)(s1 + 0x20);
     if (D_80078EC8 < 0x28) {
         ((RenderHead *)ap)->unk18.w.unk18.u = ((RenderHead *)ap)->unk18.w.unk18.u - 0x40;
@@ -723,7 +723,7 @@ void func_800CC024(s32 a0p) {
         obj = a0p;
     }
 
-    s2 = ((Ent_80164930_80164930 *)obj)->unk4C;
+    s2 = ((Ent_80164930_80164930 *)obj)->unk4C.val;
     s3 = ((Ent_80164930_80164930 *)obj)->unk20.val;
     if (s2 == 0) {
         return;

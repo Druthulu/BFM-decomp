@@ -4475,7 +4475,7 @@ extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_Render
 s32 guess_AllocRenderWorkRecord(s32 a0)
 {
 
-    Base *b = (Base *)guess_g_RenderWork;
+    Unkstruct_8012956C *b = (Unkstruct_8012956C *)guess_g_RenderWork;
     s32 i;
     s32 ret;
 
@@ -4498,7 +4498,7 @@ out:
 s32 func_80018450(void *a0, s32 a1)
 {
     extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-    Base *b = (Base *)guess_g_RenderWork;
+    Unkstruct_8012956C *b = (Unkstruct_8012956C *)guess_g_RenderWork;
     s32 i;
     s32 ret;
 

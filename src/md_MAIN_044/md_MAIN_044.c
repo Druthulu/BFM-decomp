@@ -37,7 +37,7 @@ extern void guess_PlaySoundUnlessSkipped(s32 a0);
 
 void func_800CCBE4(s32 param_1) {
     s32 iVar1;
-    iVar1 = ((Ent_80164930_80164930 *)param_1)->unk4C;
+    iVar1 = ((Ent_80164930_80164930 *)param_1)->unk4C.val;
     D_800CE1F4[((Ent_80164930_80164930 *)param_1)->unk2.u](param_1);
     ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk4.s &= 0x7FFFFFFF;
     ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk4.s |= *(s32 *)(*(s32 *)(iVar1 + 0x20) + 4) & 0x80000000;
@@ -108,7 +108,7 @@ extern void guess_FreeObjectAndSubObject_21(void);
 extern void func_800CCE88(s32 a0);
 
 void func_800CCDB0(s32 param_1) {
-    s32 s2 = ((Ent_80164930_80164930 *)param_1)->unk4C;
+    s32 s2 = ((Ent_80164930_80164930 *)param_1)->unk4C.val;
     s32 s1 = ((Ent_80164930_80164930 *)param_1)->unk20.val;
     s32 a1val;
     s32 v0;
@@ -143,7 +143,7 @@ void guess_FreeObjectAndSubObject_21(void) {
 
 
 void func_800CCE88(s32 param_1) {
-    s32 s2 = ((Ent_80164930_80164930 *)param_1)->unk4C;
+    s32 s2 = ((Ent_80164930_80164930 *)param_1)->unk4C.val;
     s32 a0 = *(s32 *)(s2 + 0x20);
     s32 s1 = ((Ent_80164930_80164930 *)param_1)->unk20.val;
     s32 s0 = s1 + 0x34;
@@ -196,7 +196,7 @@ extern void guess_FreeObjectAndSubObject_22(void);
 void func_800CCFC8(s32 param_1)
 {
     s32 iVar1;
-    iVar1 = ((Ent_80164930_80164930 *)param_1)->unk4C;
+    iVar1 = ((Ent_80164930_80164930 *)param_1)->unk4C.val;
     D_800CE204[((Ent_80164930_80164930 *)param_1)->unk2.u]();
     if (func_801619D0(iVar1) == 0) {
         ((void (*)(s32))guess_FreeObjectAndSubObject_22)(param_1);

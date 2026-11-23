@@ -264,7 +264,7 @@ void func_800CB4C8(void *arg0) {
     u8 *dst;
     s32 i;
 
-    s2 = ((Ent_80164930_80164930 *)s1)->unk4C;
+    s2 = ((Ent_80164930_80164930 *)s1)->unk4C.val;
     off = ((Ent_80164930_80164930 *)s1)->f50 * 160;
     dst = D_800CC5B0 + off;
     guess_CopyVec3HighHalves(s1 + 4, (s32 *)(s1 + 0x10));

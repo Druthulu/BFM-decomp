@@ -46,7 +46,7 @@ extern void guess_FreeObjectAndSubObject_20(void);
 void func_800CCC54(s32 param_1)
 {
     s32 iVar1;
-    iVar1 = ((Ent_80164930_80164930 *)param_1)->unk4C;
+    iVar1 = ((Ent_80164930_80164930 *)param_1)->unk4C.val;
     D_800CD684[((Ent_80164930_80164930 *)param_1)->unk2.u]();
     ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk4.s &= 0x7FFFFFFF;
     ((RenderHead *)*(s32 *)(param_1 + 0x20))->unk4.s |= *(s32 *)(((Unkstruct_80126B58 *)iVar1)->unk20.val + 4) & 0x80000000;
@@ -139,7 +139,7 @@ void func_800CCE80(void *arg0) {
     void *s0;
     void *p;
 
-    s2 = ((Ent_80164930_80164930 *)arg0)->unk4C;
+    s2 = ((Ent_80164930_80164930 *)arg0)->unk4C.val;
     p = ((Unkstruct_80126B58 *)s2)->unk20.m;
     s1 = ((Ent_80164930_80164930 *)arg0)->unk20.val;
     ((Ent_80164930_80164930 *)arg0)->unk4.i.hi.s = ((Unkstruct_8001C9D0 *)p)->unk34.f.unk48;
@@ -186,7 +186,7 @@ extern void func_800CD1A8(void *arg0);
 void func_800CCFA8(s32 param_1)
 {
     s32 iVar1;
-    iVar1 = ((Ent_80164930_80164930 *)param_1)->unk4C;
+    iVar1 = ((Ent_80164930_80164930 *)param_1)->unk4C.val;
     D_800CD6B0[((Ent_80164930_80164930 *)param_1)->unk2.u]();
     if (func_80161A00(iVar1) == 0) {
         ((void (*)(s32))func_800CD1A8)(param_1);
@@ -244,7 +244,7 @@ void func_800CD0CC(s32 param_1)
     s16 tmp;
 
     v1 = *(u16 **)(param_1 + 0x20);
-    s1 = ((Ent_80164930_80164930 *)param_1)->unk4C;
+    s1 = ((Ent_80164930_80164930 *)param_1)->unk4C.val;
     *(u16 *)(v1 + 0x14) = D_800CD690[(((Ent_80164930_80164930 *)param_1)->unk1C & 7) * 2];
     CAST_MISALIGNED(u16, v1, 0x15) = D_800CD692[(((Ent_80164930_80164930 *)param_1)->unk1C & 7) * 2];
     (((Ent_80164930_80164930 *)param_1)->unk1C)++;
@@ -291,7 +291,7 @@ void func_800CD204(s32 arg0) {
     s32 v1;
     s16 ang;
 
-    y = ((Ent_80164930_80164930 *)arg0)->unk4C;
+    y = ((Ent_80164930_80164930 *)arg0)->unk4C.val;
     x = ((Ent_80164930_80164930 *)arg0)->unk20.val;
     ang = func_8012A758();
     func_80013694(*(s16 *)(x + 0x10), D_800CD6BC, sp10);
@@ -323,7 +323,7 @@ extern void guess_FreeObjectAndSubObject_24(void);
 void func_800CD328(s32 param_1)
 {
     s32 iVar1;
-    iVar1 = ((Ent_80164930_80164930 *)param_1)->unk4C;
+    iVar1 = ((Ent_80164930_80164930 *)param_1)->unk4C.val;
     D_800CD6C4[((Ent_80164930_80164930 *)param_1)->unk2.u]();
     if (func_80161A00(iVar1) == 0) {
         ((void (*)(s32))guess_FreeObjectAndSubObject_24)(param_1);

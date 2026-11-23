@@ -3885,12 +3885,12 @@ void func_80039F50(u8 **a0, s16 a1)
 
 
 
-void func_8003A098(A098Ctx *arg0, s16 arg1) {
+void func_8003A098(Unkstruct_80039C70 *arg0, s16 arg1) {
     u8 *v1;
 
-    v1 = arg0->stream;
-    arg0->stream = v1 + 1;
-    arg0->rec[arg1].b0 = *v1;
+    v1 = arg0->unk0.v2.unk0;
+    arg0->unk0.v2.unk0 = v1 + 1;
+    arg0->chan[arg1].unk0 = *v1;
 }
 
 void func_8003A0D0(s32 *arg0, s32 arg1) {
@@ -3954,20 +3954,20 @@ void func_8003A0E4(void *arg0, s16 arg1) {
 
 
 
-void func_8003A234(func_8003A234_Ctx *a0) {
-    u8 *a2 = a0->ptr;
+void func_8003A234(Unkstruct_80039C70 *a0) {
+    u8 *a2 = a0->unk0.v2.unk0;
     u8 v1;
 
-    a0->ptr = a2 + 1;
+    a0->unk0.v2.unk0 = a2 + 1;
     v1 = *a2;
 
     switch (v1) {
     case 0x20:
-        a0->ptr = a2 + 3;
+        a0->unk0.v2.unk0 = a2 + 3;
         break;
 
     case '/':
-        a0->ptr = a2 + 2;
+        a0->unk0.v2.unk0 = a2 + 2;
         a0->unk1F9 = 1;
         break;
 
@@ -3979,18 +3979,18 @@ void func_8003A234(func_8003A234_Ctx *a0) {
             s32 b4;
             s32 q;
 
-            a0->ptr = a2 + 2;
+            a0->unk0.v2.unk0 = a2 + 2;
             den = a2[1];
             if (den != 3) {
                 a0->unk1F9 = 1;
                 break;
             }
             num = 0x3938700;
-            a0->ptr = a2 + 3;
+            a0->unk0.v2.unk0 = a2 + 3;
             den = a2[2];
-            a0->ptr = a2 + 4;
+            a0->unk0.v2.unk0 = a2 + 4;
             b3 = a2[3];
-            a0->ptr = a2 + 5;
+            a0->unk0.v2.unk0 = a2 + 5;
             b4 = a2[4];
             den = den << 16;
             den += b3 << 8;
@@ -4013,18 +4013,18 @@ void func_8003A234(func_8003A234_Ctx *a0) {
     case 0x59:
     case 0x7F:
         {
-            u8 *p = a0->ptr;
+            u8 *p = a0->unk0.v2.unk0;
             u8 *np = p + 1;
-            a0->ptr = np;
+            a0->unk0.v2.unk0 = np;
             {
                 register s32 byte __asm__("$5") = p[0];  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-copy-pref
-                a0->ptr = np + byte;
+                a0->unk0.v2.unk0 = np + byte;
             }
         }
         break;
 
     case 0:
-        a0->ptr = a2 + 2;
+        a0->unk0.v2.unk0 = a2 + 2;
         {
             register s32 b1 __asm__("$5") = a2[1];  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-copy-pref
             if (b1 != 2) {
@@ -4032,7 +4032,7 @@ void func_8003A234(func_8003A234_Ctx *a0) {
                 break;
             }
         }
-        a0->ptr = a2 + 4;
+        a0->unk0.v2.unk0 = a2 + 4;
         break;
 
     default:

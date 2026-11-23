@@ -117,37 +117,37 @@ s32 func_80146AB4(s32, void *, s32, s32, s32, s32, s32);
 s32 guess_FreeSmallObject(u8 *a0);
 void guess_RequestSound(s32, s32);
 
-void func_800CB0D0(St_md_MAIN_029 *arg0) {
+void func_800CB0D0(Unkstruct_8011D030 *arg0) {
     s16 *p;
     s32 r;
     if (D_80078EC1 == 0x14) {
-        switch (arg0->f30) {
+        switch (arg0->unk30.val.u) {
         case 0:
             r = rand();
-            arg0->f1A = r & 0xFFF;
-            arg0->f2A = (r & 1) + 2;
-            arg0->f30 = arg0->f30 + 1;
+            arg0->unk18.i.hi.s = r & 0xFFF;
+            arg0->unk2A.u = (r & 1) + 2;
+            arg0->unk30.val.u = arg0->unk30.val.u + 1;
             break;
         case 1:
-            if ((arg0->f1C++ & 1) == 0) {
-                if (func_80146AB4(0x38, arg0, 0, 0, 0, arg0->f12,
-                                  arg0->f1A | ((s16)arg0->f28 << 16)) == 0) {
-                    arg0->f2A = 0;
+            if ((arg0->unk1C.s++ & 1) == 0) {
+                if (func_80146AB4(0x38, arg0, 0, 0, 0, arg0->unk10.i.hi.s,
+                                  arg0->unk18.i.hi.s | ((s16)arg0->unk28.u << 16)) == 0) {
+                    arg0->unk2A.u = 0;
                 }
-                arg0->f28++;
-                if ((s16)arg0->f28 >= 3) {
-                    arg0->f28 = 0;
+                arg0->unk28.u++;
+                if ((s16)arg0->unk28.u >= 3) {
+                    arg0->unk28.u = 0;
                 }
-                arg0->f2A--;
-                if ((s16)arg0->f2A <= 0) {
-                    arg0->f1C = 0xE;
-                    arg0->f30 = arg0->f30 + 1;
+                arg0->unk2A.u--;
+                if ((s16)arg0->unk2A.u <= 0) {
+                    arg0->unk1C.s = 0xE;
+                    arg0->unk30.val.u = arg0->unk30.val.u + 1;
                 }
             }
             break;
         case 2:
-            if (--arg0->f1C == 0) {
-                arg0->f30 = 0;
+            if (--arg0->unk1C.s == 0) {
+                arg0->unk30.val.u = 0;
             }
             break;
         }

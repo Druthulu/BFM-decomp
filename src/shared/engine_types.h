@@ -59,7 +59,6 @@ struct Packed8;
 struct S8013A0A4;
 
 
-struct S_8014A3E0;
 
 
 
@@ -111,16 +110,6 @@ typedef ElemK S8_80172894;
 
 typedef Unkstruct_80126948 BigCopy;
 
-struct S_8014A3E0 {
-    char pad0[0x12];
-    s16 h12;      /* 0x12 */
-    char pad14[0x6];
-    s16 h1A;      /* 0x1A */
-    char pad1C[0x6C];
-    u16 h88;      /* 0x88 */
-    u16 h8A;      /* 0x8A */
-    u16 h8C;      /* 0x8C */
-};
 
 typedef Unkstruct_80126948 copy00;
 
@@ -299,19 +288,6 @@ typedef struct Map_80133AB0 {
     u8  *p18;     /* 0x18 */
     u8  *p1C;     /* 0x1C */
 } Map_80133AB0;
-struct Node_80167540 {
-    /* 0x0 */ u16 unk0;
-    u8 pad2[0x4];
-    /* 0x6 */ s16 unk6;
-    u8 pad8[0x2];
-    /* 0xA */ s16 unkA;
-    u8 padC[0x2];
-    /* 0xE */ s16 unkE;
-    u8 pad10[0x10];
-    /* 0x20 */ Unkstruct_8001C9D0 *unk20; /* the model record (Src_80167540 absorbed, T21.c10) */
-    u8 pad24[0x28];
-    /* 0x4C */ Unkstruct_80126B58 *unk4C;
-};
 typedef MATRIX Mat_8016A73C;
 typedef struct { u32 addr : 24; u8 len; } PTag_8018F694;
 typedef DVECTOR Pair;
@@ -347,7 +323,6 @@ typedef SVECTOR SVEC_L1;
 typedef SVECTOR SVec;
 typedef struct { Unkstruct_8013B83C a; CVECTOR b; s32 used; } Slot_80165140;
 typedef Slot_80165140 Slot;
-typedef struct SubA_8016A73C { char pad[0x34]; Ent_80164930_80164930 *unk34; } SubA_8016A73C;
 typedef struct {
     u32 addr : 24;
     u8 len;

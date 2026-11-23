@@ -141,7 +141,7 @@ void func_800CB188(void *arg0) {
     s32 v0;
     s32 v1;
 
-    s0 = ((Ent_80164930_80164930 *)arg0)->unk4C;
+    s0 = ((Ent_80164930_80164930 *)arg0)->unk4C.val;
     s1 = ((Ent_80164930_80164930 *)arg0)->unk20.val;
     ((Ent_80164930_80164930 *)arg0)->unkC.val = 0;
     ((Ent_80164930_80164930 *)arg0)->unk8.val = 0;

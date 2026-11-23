@@ -3,7 +3,7 @@ void SHARED_FN(s32 param_1) {
     s32 tbl;
     s32 obj;
 
-    tbl = ((Ent_80164930_80164930 *)param_1)->unk4C;
+    tbl = ((Ent_80164930_80164930 *)param_1)->unk4C.val;
     obj = ((Ent_80164930_80164930 *)param_1)->unk20.val;
     ((Ent_80164930_80164930 *)param_1)->unk4.val = ((Unkstruct_80126B58 *)tbl)->unk4.val;
     ((Ent_80164930_80164930 *)param_1)->unk8.val = ((Unkstruct_80126B58 *)tbl)->unk8.val;

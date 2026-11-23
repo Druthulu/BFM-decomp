@@ -112,7 +112,7 @@ extern void func_8001C14C(void);
 extern void func_8012A110(void);
 
 void func_80144B9C(void) {
-    P10 *p10 = (P10 *)guess_g_PlayerActor;
+    Unkstruct_80126B58 *p10 = (Unkstruct_80126B58 *)guess_g_PlayerActor;
     Unkstruct_80078E78 *p14 = (Unkstruct_80078E78 *)guess_g_PlayerRecord;
     register u8 *p = guess_g_RenderWork;
     Dst *p18 = (Dst *)D_800AE6A8;
@@ -147,27 +147,27 @@ void func_80144B9C(void) {
     }
     p18->unkC = ent->unk0.v1.unk8;
     p18->unk14 = 0;
-    p10->f4D = 0;
+    p10->unk4D = 0;
     if (ent->unk0.v1.unkC != (s32)guess_g_PlaceholderText) {
-        p10->f198 = ent->unk0.v1.unkC;
+        p10->unk198 = ent->unk0.v1.unkC;
     }
     if (*(s16 *)(p + 0xA3DA) == 0x1000 && *(s16 *)(p + 0xA3DC) == 0x1000) {
-        p10->f6 = p10->f88 = p10->f90 = p18->unk20;
-        p10->fA = p10->f8A = p10->f92 = p18->unk22;
-        p10->fE = p10->f8C = p10->f94 = p18->unk24;
-        p10->f20->unk10.w.unk12.u = p18->unk26;
+        p10->unk4.i.hi.u = p10->unk88.u = p10->unk90.i.lo = p18->unk20;
+        p10->unk8.i.hi.u = p10->unk8A.u = p10->unk90.i.hi = p18->unk22;
+        p10->unkC.i.hi.u = p10->unk8C.u = p10->unk94.i.lo = p18->unk24;
+        p10->unk20.h->unk10.w.unk12.u = p18->unk26;
         p18->unk18 = 0;
     } else {
-        p10->f6 = p10->f88 = p10->f90 = ent->unk0.v1.unk10;
-        p10->fA = p10->f8A = p10->f92 = ent->unk0.v1.unk12;
-        p10->fE = p10->f8C = p10->f94 = ent->unk0.v1.unk14;
-        p10->f20->unk10.w.unk12.u = ent->unk0.v1.unk16;
+        p10->unk4.i.hi.u = p10->unk88.u = p10->unk90.i.lo = ent->unk0.v1.unk10;
+        p10->unk8.i.hi.u = p10->unk8A.u = p10->unk90.i.hi = ent->unk0.v1.unk12;
+        p10->unkC.i.hi.u = p10->unk8C.u = p10->unk94.i.lo = ent->unk0.v1.unk14;
+        p10->unk20.h->unk10.w.unk12.u = ent->unk0.v1.unk16;
     }
-    p10->f154 = p10->f15C = p10->f6;
-    p10->f156 = p10->f15E = p10->fA;
-    p10->f158 = p10->f160 = p10->fE;
+    p10->unk154 = p10->unk15C = p10->unk4.i.hi.u;
+    p10->unk156 = p10->unk15E = p10->unk8.i.hi.u;
+    p10->unk158 = p10->unk160 = p10->unkC.i.hi.u;
     guess_CopyVec3HighHalves((void *)((s32)p10 + 4), D_80126DB0);
-    D_80126DB6 = p10->f20->unk10.w.unk12.u;
+    D_80126DB6 = p10->unk20.h->unk10.w.unk12.u;
     if (*(s16 *)(p + 0xA3DA) == 0x1000 &&
         (*(s16 *)(p + 0xA3DC) == 0x1000 || *(s16 *)(p + 0xA3DC) == 0x2000) && flag == 0) {
         ent->unk0.v1.unk18();
@@ -230,14 +230,14 @@ void func_80144B9C(void) {
     D_800B9B14 = hdr->f40[10];
     D_800B9B15 = hdr->f40[11];
     func_8012944C();
-    p10->fB0 = hdr->f4C;
-    p10->fCC = hdr->f50;
-    p10->f1E8 = hdr->f54;
-    p10->f1F0 = hdr->f58;
+    p10->unkB0.s = hdr->f4C;
+    p10->unkCC.s = hdr->f50;
+    p10->unk1E8 = hdr->f54;
+    p10->unk1F0 = hdr->f58;
     D_80126728 = hdr->f5C;
     D_8011DB08 = hdr->f60;
     D_80126AEC = hdr->f64;
-    p10->f19C = (s32)hdr + 0x68;
+    p10->unk19C = (s32)hdr + 0x68;
     func_801336E8(hdr->f88, hdr->f8C, hdr->f90);
     func_8013B83C(hdr->f94, hdr->f98, hdr->f9C);
     func_8013B568(hdr->fA8);
