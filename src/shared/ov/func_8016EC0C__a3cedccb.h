@@ -6,26 +6,26 @@ void func_8016EC0C(s32 a0, s32 a1)
        remap_hseq carry only the BODY, so every sibling fails `T8016EC0C undeclared`
        (measured on ov_SC01_000). Block scope travels with the body; byte-neutral. */
  /* 0x1C */
-    T8016EC0C s;
+    Src_80017B98 s;
     u16 *p;
     s32 x;
     s32 y;
     s32 v;
 
     s.r = s.g = s.b = a1;
-    s.u18 = D_80181E70[*(u8 *)(a0 + 3)];
-    s.u0C = 0x640;
-    s.u0E = 0x1C8;
-    s.u14 = 0;
-    s.u08 = 0x28;
-    s.u0A = 8;
+    s.tp = D_80181E70[*(u8 *)(a0 + 3)];
+    s.u.s = 0x640;
+    s.v.s = 0x1C8;
+    s.flags.s = 0;
+    s.w.s = 0x28;
+    s.h.s = 8;
     x = *(u16 *)(a0 + 4);
-    s.x = x + 0x10;
+    s.x.s = x + 0x10;
     y = *(u16 *)(a0 + 6);
-    s.u04 = 0x10;
-    s.y = y;
+    s.otz = 0x10;
+    s.y.s = y;
     func_80017B98(&s);
-    s.u08 = 8;
+    s.w.s = 8;
     y += 0xA;
     p = (u16 *)(a0 + 8);
     while (*p != 0xFFFF) {
@@ -33,21 +33,21 @@ void func_8016EC0C(s32 a0, s32 a1)
         switch (v) {
         case 0x1850:
         case 0x1858:
-            s.x = x + 4;
-            s.y = y - 7;
+            s.x.s = x + 4;
+            s.y.s = y - 7;
             break;
         case 0x3872:
             x += 2;
             p++;
             continue;
         default:
-            s.x = x;
-            s.y = y;
+            s.x.s = x;
+            s.y.s = y;
             x += 8;
             break;
         }
-        s.u0C = *(u8 *)p + 0x500;
-        s.u0E = (*p >> 8) + 0x100;
+        s.u.s = *(u8 *)p + 0x500;
+        s.v.s = (*p >> 8) + 0x100;
         p++;
         func_80017B98(&s);
     }

@@ -1004,7 +1004,7 @@ extern s16 D_801F435C;
 void func_801A143C(s32 a0) {
     Vec801A143C vin;
     Vec801A143C vout;
-    struct S80190C84 stk;
+    struct S8012C658 stk;
     s32 i;
     s32 pick;
     s32 obj;
@@ -1066,15 +1066,15 @@ void func_801A143C(s32 a0) {
                 continue;
             }
 
-            stk.f0 = (*(s32 *)(a0 + 0x4) + vout.a) >> 16;
-            stk.f2 = (*(s32 *)(a0 + 0x8) + vout.b) >> 16;
-            stk.f4 = (*(s32 *)(a0 + 0xC) + vout.c) >> 16;
-            stk.f6 = 0x376;
-            stk.f8 = 0;
-            stk.fA = 0;
-            stk.f10 = 0;
-            stk.fE = 0;
-            stk.fC = 0x7FFF;
+            stk.unk0.s = (*(s32 *)(a0 + 0x4) + vout.a) >> 16;
+            stk.unk2.s = (*(s32 *)(a0 + 0x8) + vout.b) >> 16;
+            stk.unk4.s = (*(s32 *)(a0 + 0xC) + vout.c) >> 16;
+            stk.unk6.s = 0x376;
+            stk.unk8.s = 0;
+            stk.unkA.s = 0;
+            stk.unk10 = 0;
+            stk.unkE.s = 0;
+            stk.unkC.s = 0x7FFF;
             func_8012C51C(&stk, a0);
         }
     }
@@ -1597,7 +1597,7 @@ extern u16 D_801A6BBE[];
 
 void func_801A2014(s32 p)
 {
-    struct S80190C84 prim;   /* sp+0x10 */
+    struct S8012C658 prim;   /* sp+0x10 */
     u16 sv[4];           /* sp+0x28 */
     s32 m[8];            /* sp+0x30 */
     s32 flag;            /* sp+0x50 */
@@ -1629,19 +1629,19 @@ void func_801A2014(s32 p)
         for (i = 0; i < 16; i++) {
             off = i * 8;
             RotTransSV((s32)(D_801A6BB8 + off), (s32)sv, &flag);
-            prim.f0 = sv[0];
-            prim.f2 = sv[1];
-            prim.f4 = sv[2];
-            prim.f6 = 0x38A;
-            prim.f8 = i;
-            prim.fA = 0;
+            prim.unk0.s = sv[0];
+            prim.unk2.s = sv[1];
+            prim.unk4.s = sv[2];
+            prim.unk6.s = 0x38A;
+            prim.unk8.s = i;
+            prim.unkA.s = 0;
             /* §190-B / sched1 LUID tie-break: the 0x0E / 0x10 / 0x0C stores must be
              * written in THIS order -- it is the only ordering of the nine field stores
              * that reproduces the target's sched1+sched2 interleave (see notes). */
-            prim.fE = ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->head.unk10.w.unk12.u +
+            prim.unkE.s = ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->head.unk10.w.unk12.u +
                        *(u16 *)((u8 *)D_801A6BBE + off);
-            prim.f10 = 0;
-            prim.fC = 0x7FFF;
+            prim.unk10 = 0;
+            prim.unkC.s = 0x7FFF;
             func_8012C51C(&prim, p);
         }
         guess_RequestSound(0xB9E, 0);
@@ -2011,7 +2011,7 @@ void func_801A293C(void *arg0)
     s32 sp18[8];      /* 0x18 */
     s32 sp38[8];      /* 0x38 */
     u16 sp58[4];      /* 0x58 */
-    struct S80190C84 prim;    /* 0x60 */
+    struct S8012C658 prim;    /* 0x60 */
     s32 flag;         /* 0x78 */
     s32 otz1;         /* 0x7C */
     s32 otz2;         /* 0x80 */
@@ -2049,20 +2049,20 @@ void func_801A293C(void *arg0)
                 if ((rand() & 1) == 0) {
                     s0 = (s32)(D_801A6C50 + (rand() % 9) * 8);
                     guess_RotTransSVWithMatrix((s32)sp18, s0, (s32)sp58);
-                    prim.fE = s6;
+                    prim.unkE.s = s6;
                 } else {
                     s0 = (s32)(D_801A6C98 + (rand() % 9) * 8);
                     guess_RotTransSVWithMatrix((s32)sp38, s0, (s32)sp58);
-                    prim.fE = f5;
+                    prim.unkE.s = f5;
                 }
-                prim.f0 = sp58[0];
-                prim.f2 = sp58[1];
-                prim.f4 = sp58[2];
-                prim.f6 = 0x399;
-                prim.fA = 0;
-                prim.f8 = 0;
-                prim.f10 = s0;
-                prim.fC = 0x7FFF;
+                prim.unk0.s = sp58[0];
+                prim.unk2.s = sp58[1];
+                prim.unk4.s = sp58[2];
+                prim.unk6.s = 0x399;
+                prim.unkA.s = 0;
+                prim.unk8.s = 0;
+                prim.unk10 = s0;
+                prim.unkC.s = 0x7FFF;
                 func_8012C51C(&prim, s1);
             }
         }
@@ -2471,16 +2471,16 @@ void func_801A3490(s32 p)
         guess_RequestSound(0xB9F, 0);
 
         {
-            struct S80190C84 sp;
-            sp.f0 = CAST_SIGN(u16, p, 0x7C);
-            sp.f2 = CAST_SIGN(u16, p, 0x7E);
-            sp.f4 = CAST_SIGN(u16, p, 0x80);
-            sp.f6 = 0x3D5;
-            sp.fA = 0;
-            sp.f8 = 0;
-            sp.f10 = 0;
-            sp.fE = 0;
-            sp.fC = 0x7FFF;
+            struct S8012C658 sp;
+            sp.unk0.s = CAST_SIGN(u16, p, 0x7C);
+            sp.unk2.s = CAST_SIGN(u16, p, 0x7E);
+            sp.unk4.s = CAST_SIGN(u16, p, 0x80);
+            sp.unk6.s = 0x3D5;
+            sp.unkA.s = 0;
+            sp.unk8.s = 0;
+            sp.unk10 = 0;
+            sp.unkE.s = 0;
+            sp.unkC.s = 0x7FFF;
             func_8012C51C(&sp, p);
         }
 

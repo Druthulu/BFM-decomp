@@ -2199,9 +2199,9 @@ void func_8015E4B0(s32 param_1)
 
     psVar1 = *(u16 **)(param_1 + 0x18c);
     if ((psVar1 != (u16 *)0) && (*psVar1 != 0)) {
-        v[0] = D_80181DC4 + ((Unkstruct_8015E4B0 *)*(s32 *)(psVar1 + 0x3c))->unkC;
-        v[1] = D_80181DC6 + ((Unkstruct_8015E4B0 *)*(s32 *)(psVar1 + 0x3c))->unkE * 2;
-        v[2] = D_80181DC8 + ((Unkstruct_8015E4B0 *)*(s32 *)(psVar1 + 0x3c))->unk10;
+        v[0] = D_80181DC4 + ((Elem52_801B5094 *)*(s32 *)(psVar1 + 0x3c))->unkC;
+        v[1] = D_80181DC6 + ((Elem52_801B5094 *)*(s32 *)(psVar1 + 0x3c))->unkE * 2;
+        v[2] = D_80181DC8 + ((Elem52_801B5094 *)*(s32 *)(psVar1 + 0x3c))->unk10;
         ((s32 (*)(s32, s16 *, s16 *))guess_ObjRotTransSV)(param_1, &v[0], &v[0]);
         ((s32 (*)(s32 *, s32 *))func_80013E94)(&D_80181DCC, &local_10);
         ((s32 (*)(s32, s32, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(0x1f, param_1, v[0], v[1], v[2], local_10, 0);
@@ -5596,32 +5596,32 @@ void func_80168828(s32 param_1)
     extern u16 D_80182444[];
 
 
-    Thing_80168828_80168828 thing;
+    Src_800173DC thing;
     s16 matA[16];
     s16 matB[16];
     s16 svec[4];
     u16 *p;
     short i;
 
-    thing.f04 = 2;
-    thing.f0c = 0x24;
-    thing.f14 = 0x28;
-    thing.f08 = -3;
-    thing.f10 = 3;
-    thing.f02 = 0;
-    thing.f00 = 0;
-    thing.f12 = 0;
-    thing.f0a = 0;
-    thing.f18 = 0x40;
-    thing.f19 = 0x40;
-    thing.f22 = 0x40;
-    thing.f1a = 0x10;
-    thing.f1e = 0x40;
-    thing.f20 = 0xff;
-    thing.f1c = 0xff;
-    thing.f21 = 0xc0;
-    thing.f1d = 0xc0;
-    thing.f24 = 0x50000000;
+    thing.unk0.v2.unk4 = 2;
+    thing.unk0.v2.unkC = 0x24;
+    thing.unk0.v2.unk14 = 0x28;
+    thing.unk0.v2.unk8 = -3;
+    thing.unk0.v2.unk10 = 3;
+    thing.unk0.v2.unk2 = 0;
+    thing.unk0.v2.unk0 = 0;
+    thing.unk0.v2.unk12 = 0;
+    thing.unk0.v2.unkA = 0;
+    thing.unk18.v1.unk0 = 0x40;
+    thing.unk18.v1.unk1 = 0x40;
+    thing.unk20.v1.unk2 = 0x40;
+    thing.unk18.v1.unk2 = 0x10;
+    thing.unk1C.v1.unk2 = 0x40;
+    thing.unk20.v1.unk0 = 0xff;
+    thing.unk1C.v1.unk0 = 0xff;
+    thing.unk20.v1.unk1 = 0xc0;
+    thing.unk1C.v1.unk1 = 0xc0;
+    thing.attr = 0x50000000;
 
     svec[0] = ((Unkstruct_8011D030 *)param_1)->unk4.i.hi.u;
     svec[1] = ((Unkstruct_8011D030 *)param_1)->unk8.i.hi.u;

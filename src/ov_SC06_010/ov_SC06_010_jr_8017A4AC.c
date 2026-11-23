@@ -3653,7 +3653,7 @@ void func_8017BEBC(s32 arg0)
                 mxc = xmx1;
                 if (mxc < xmx2) mxc = xmx2;
                 if ((s16)mxc >= -0x6E && (s16)mnc < 0x6F) {
-                    prim = (XPrim *)part->prim;
+                    prim = (XPrim *)part->unk10.v0.prim;
                     nprim = part->nprim;
                     i = 0;
                     if (i >= nprim) goto noprim;
@@ -3682,25 +3682,25 @@ void func_8017BEBC(s32 arg0)
                                 case 7:
                                     gte_stsxy3_ft3(pkt);
                                     gte_stsz3(&g.sz0, &g.sz1, &g.sz2);
-                                    if (((XFT3 *)pkt)->x0 > ((XFT3 *)pkt)->x1) {
-                                        mx = ((XFT3 *)pkt)->x0;
-                                        mn = ((XFT3 *)pkt)->x1;
+                                    if (((XFT3 *)pkt)->unk8.v0.x0 > ((XFT3 *)pkt)->unk10.v0.x1) {
+                                        mx = ((XFT3 *)pkt)->unk8.v0.x0;
+                                        mn = ((XFT3 *)pkt)->unk10.v0.x1;
                                     } else {
-                                        mn = ((XFT3 *)pkt)->x0;
-                                        mx = ((XFT3 *)pkt)->x1;
+                                        mn = ((XFT3 *)pkt)->unk8.v0.x0;
+                                        mx = ((XFT3 *)pkt)->unk10.v0.x1;
                                     }
-                                    if (((XFT3 *)pkt)->x2 > mx) mx = ((XFT3 *)pkt)->x2;
-                                    else if (((XFT3 *)pkt)->x2 < mn) mn = ((XFT3 *)pkt)->x2;
+                                    if (((XFT3 *)pkt)->unk18.v0.x2 > mx) mx = ((XFT3 *)pkt)->unk18.v0.x2;
+                                    else if (((XFT3 *)pkt)->unk18.v0.x2 < mn) mn = ((XFT3 *)pkt)->unk18.v0.x2;
                                     if (mx >= -0xA0 && mn < 0xA1) {
-                                        if (((XFT3 *)pkt)->y0 > ((XFT3 *)pkt)->y1) {
-                                            my = ((XFT3 *)pkt)->y0;
-                                            mny = ((XFT3 *)pkt)->y1;
+                                        if (((XFT3 *)pkt)->unk8.v0.y0 > ((XFT3 *)pkt)->unk10.v0.y1) {
+                                            my = ((XFT3 *)pkt)->unk8.v0.y0;
+                                            mny = ((XFT3 *)pkt)->unk10.v0.y1;
                                         } else {
-                                            mny = ((XFT3 *)pkt)->y0;
-                                            my = ((XFT3 *)pkt)->y1;
+                                            mny = ((XFT3 *)pkt)->unk8.v0.y0;
+                                            my = ((XFT3 *)pkt)->unk10.v0.y1;
                                         }
-                                        if (((XFT3 *)pkt)->y2 > my) my = ((XFT3 *)pkt)->y2;
-                                        else if (((XFT3 *)pkt)->y2 < mny) mny = ((XFT3 *)pkt)->y2;
+                                        if (((XFT3 *)pkt)->unk18.v0.y2 > my) my = ((XFT3 *)pkt)->unk18.v0.y2;
+                                        else if (((XFT3 *)pkt)->unk18.v0.y2 < mny) mny = ((XFT3 *)pkt)->unk18.v0.y2;
                                         if (my >= -0x6E && mny < 0x6F) {
                                             s32 za, tz, q, rgb;
                                             u32 *otp;
@@ -3719,14 +3719,14 @@ void func_8017BEBC(s32 arg0)
                                             }
                                             if (code == 7) g.opz = za + 0x200;
                                             tz = g.opz;
-                                            tp = (u32 *)prim->a;
+                                            tp = (u32 *)prim->unk0.v0.a;
                                             q = 0x80 - (tz - 0x190) / 24;
                                             if (q < 0) q = 0;
                                             rgb = q | (q << 8) | (q << 16);
-                                            ((XFT3 *)pkt)->rgbc = (tp[0] & 0xFF000000) | rgb;
-                                            ((XFT3 *)pkt)->uvc0 = tp[1];
-                                            ((XFT3 *)pkt)->uvp1 = tp[2];
-                                            ((XFT3 *)pkt)->uv2 = tp[3];
+                                            ((XFT3 *)pkt)->unk4.v0.rgbc = (tp[0] & 0xFF000000) | rgb;
+                                            ((XFT3 *)pkt)->unkC.v0.uvc0 = tp[1];
+                                            ((XFT3 *)pkt)->unk14.v0.uvp1 = tp[2];
+                                            ((XFT3 *)pkt)->unk1C.v0.uv2 = tp[3];
                                             otp = (u32 *)(((tz >> 2) << 2) + ot);
                                             *(u32 *)pkt = (*otp & m24) | 0x7000000;
                                             *otp = (*otp & 0xFF000000) | ((u32)pkt & m24);
@@ -3783,7 +3783,7 @@ void func_8017BEBC(s32 arg0)
                                                 *(u32 *)&((XFT4 *)pkt)->x1 = *(u32 *)&tmpxy[1];
                                                 *(u32 *)&((XFT4 *)pkt)->x2 = *(u32 *)&tmpxy[2];
                                                 tz = g.opz;
-                                                tp = (u32 *)prim->a;
+                                                tp = (u32 *)prim->unk0.v0.a;
                                                 q = 0x80 - (tz - 0x190) / 24;
                                                 if (q < 0) q = 0;
                                                 rgb = q | (q << 8) | (q << 16);
@@ -4068,7 +4068,7 @@ void func_8017CAD4(s32 *ctx, s32 *model, s32 mtxsrc)
                 mxc = xmx1;
                 if (mxc < xmx2) mxc = xmx2;
                 if ((s16)mxc >= -0x6E && (s16)mnc < 0x6F) {
-                    prim = (XPrim *)part->prim;
+                    prim = (XPrim *)part->unk10.v0.prim;
                     nprim = part->nprim;
                     i = 0;
                     if (i >= nprim) goto noprim;
@@ -4097,25 +4097,25 @@ void func_8017CAD4(s32 *ctx, s32 *model, s32 mtxsrc)
                                 case 7:
                                     gte_stsxy3_ft3(pkt);
                                     gte_stsz3(&g.sz0, &g.sz1, &g.sz2);
-                                    if (((XFT3 *)pkt)->x0 > ((XFT3 *)pkt)->x1) {
-                                        mx = ((XFT3 *)pkt)->x0;
-                                        mn = ((XFT3 *)pkt)->x1;
+                                    if (((XFT3 *)pkt)->unk8.v0.x0 > ((XFT3 *)pkt)->unk10.v0.x1) {
+                                        mx = ((XFT3 *)pkt)->unk8.v0.x0;
+                                        mn = ((XFT3 *)pkt)->unk10.v0.x1;
                                     } else {
-                                        mn = ((XFT3 *)pkt)->x0;
-                                        mx = ((XFT3 *)pkt)->x1;
+                                        mn = ((XFT3 *)pkt)->unk8.v0.x0;
+                                        mx = ((XFT3 *)pkt)->unk10.v0.x1;
                                     }
-                                    if (((XFT3 *)pkt)->x2 > mx) mx = ((XFT3 *)pkt)->x2;
-                                    else if (((XFT3 *)pkt)->x2 < mn) mn = ((XFT3 *)pkt)->x2;
+                                    if (((XFT3 *)pkt)->unk18.v0.x2 > mx) mx = ((XFT3 *)pkt)->unk18.v0.x2;
+                                    else if (((XFT3 *)pkt)->unk18.v0.x2 < mn) mn = ((XFT3 *)pkt)->unk18.v0.x2;
                                     if (mx >= -0xA0 && mn < 0xA1) {
-                                        if (((XFT3 *)pkt)->y0 > ((XFT3 *)pkt)->y1) {
-                                            my = ((XFT3 *)pkt)->y0;
-                                            mny = ((XFT3 *)pkt)->y1;
+                                        if (((XFT3 *)pkt)->unk8.v0.y0 > ((XFT3 *)pkt)->unk10.v0.y1) {
+                                            my = ((XFT3 *)pkt)->unk8.v0.y0;
+                                            mny = ((XFT3 *)pkt)->unk10.v0.y1;
                                         } else {
-                                            mny = ((XFT3 *)pkt)->y0;
-                                            my = ((XFT3 *)pkt)->y1;
+                                            mny = ((XFT3 *)pkt)->unk8.v0.y0;
+                                            my = ((XFT3 *)pkt)->unk10.v0.y1;
                                         }
-                                        if (((XFT3 *)pkt)->y2 > my) my = ((XFT3 *)pkt)->y2;
-                                        else if (((XFT3 *)pkt)->y2 < mny) mny = ((XFT3 *)pkt)->y2;
+                                        if (((XFT3 *)pkt)->unk18.v0.y2 > my) my = ((XFT3 *)pkt)->unk18.v0.y2;
+                                        else if (((XFT3 *)pkt)->unk18.v0.y2 < mny) mny = ((XFT3 *)pkt)->unk18.v0.y2;
                                         if (my >= -0x6E && mny < 0x6F) {
                                             s32 za, tz, q, rgb;
                                             u32 *otp;
@@ -4134,14 +4134,14 @@ void func_8017CAD4(s32 *ctx, s32 *model, s32 mtxsrc)
                                             }
                                             if (code == 7) g.opz = za + 0x40;
                                             tz = g.opz;
-                                            tp = (u32 *)prim->a;
+                                            tp = (u32 *)prim->unk0.v0.a;
                                             q = 0x80 - (tz - 0x190) / 24;
                                             if (q < 0) q = 0;
                                             rgb = q | (q << 8) | (q << 16);
-                                            ((XFT3 *)pkt)->rgbc = (tp[0] & 0xFF000000) | rgb;
-                                            ((XFT3 *)pkt)->uvc0 = tp[1] + (cl << 22);
-                                            ((XFT3 *)pkt)->uvp1 = tp[2];
-                                            ((XFT3 *)pkt)->uv2 = tp[3];
+                                            ((XFT3 *)pkt)->unk4.v0.rgbc = (tp[0] & 0xFF000000) | rgb;
+                                            ((XFT3 *)pkt)->unkC.v0.uvc0 = tp[1] + (cl << 22);
+                                            ((XFT3 *)pkt)->unk14.v0.uvp1 = tp[2];
+                                            ((XFT3 *)pkt)->unk1C.v0.uv2 = tp[3];
                                             otp = (u32 *)(((tz >> 2) << 2) + ot);
                                             *(u32 *)pkt = (*otp & m24) | 0x7000000;
                                             *otp = (*otp & 0xFF000000) | ((u32)pkt & m24);
@@ -4198,7 +4198,7 @@ void func_8017CAD4(s32 *ctx, s32 *model, s32 mtxsrc)
                                                 *(u32 *)&((XFT4 *)pkt)->x1 = *(u32 *)&tmpxy[1];
                                                 *(u32 *)&((XFT4 *)pkt)->x2 = *(u32 *)&tmpxy[2];
                                                 tz = g.opz;
-                                                tp = (u32 *)prim->a;
+                                                tp = (u32 *)prim->unk0.v0.a;
                                                 q = 0x80 - (tz - 0x190) / 24;
                                                 if (q < 0) q = 0;
                                                 rgb = q | (q << 8) | (q << 16);

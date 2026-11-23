@@ -142,7 +142,7 @@ Unkstruct_a9ad0f6a	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_8016C2C
 Unkstruct_b36b9c5c	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_80169BBC pruned; 0 uses fleet-wide after the t5 rung-S sweeps
 Unkstruct_9b49974e	residual	TYPE-CANON-TWIN	layout-twin:Ramp388C	the flat def would form a tier-1 dup class with canonical Ramp388C; no fold (G62: layout identity is no entity evidence)
 Unkstruct_d0754cca	define	Unkstruct_8011D030	owner:func_8016BD78	no E1/E2 evidence; flat layout of the struct map record; 375 TNC sites in 125 bodies
-Unkstruct_39de3511	define	Unkstruct_8015E4B0	owner:func_8015E4B0	no E1/E2 evidence; flat layout of the struct map record; 372 TNC sites in 124 bodies
+Unkstruct_39de3511	define	Elem52_801B5094	owner:func_8015E4B0	no E1/E2 evidence; flat layout of the struct map record; 372 TNC sites in 124 bodies
 Unkstruct_7f39c942	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_8016DC20 pruned; 0 uses fleet-wide after the t5 rung-S sweeps
 Unkstruct_7fd6458b	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_8015E4B0_2 pruned; 0 uses fleet-wide after the t5 rung-S sweeps
 Unkstruct_8260f98a	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_8016B5C0 pruned; 0 uses fleet-wide after the t5 rung-S sweeps
@@ -1316,7 +1316,7 @@ Unkstruct_4ab05c7d	define	Unkstruct_80188C28	owner:func_80188C28	no E1/E2 eviden
 Unkstruct_555fd776	define	Unkstruct_8016A290_6	owner:func_8016A290	no E1/E2 evidence; flat layout of the struct map record; 14 TNC sites in 2 bodies
 Unkstruct_6d7c51ea	define	Unkstruct_8018364C	owner:func_80185680	no E1/E2 evidence; flat layout of the struct map record; 14 TNC sites in 2 bodies
 Unkstruct_8013A380	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_8013A448 pruned; 0 uses fleet-wide after the t5 rung-S sweeps
-Unkstruct_8015E4B0	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_8015E4B0_6 pruned; 0 uses fleet-wide after the t5 rung-S sweeps
+Elem52_801B5094	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_8015E4B0_6 pruned; 0 uses fleet-wide after the t5 rung-S sweeps
 Unkstruct_89fa0292	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_80180D70 pruned; 0 uses fleet-wide after the t5 rung-S sweeps
 Unkstruct_97f4da81	residual	TYPE-UNION	layout:overlap@0xa	layout class TYPE-UNION (struct_map record)
 Unkstruct_a2363aaa	define	Unkstruct_80180384	owner:func_80185E98	no E1/E2 evidence; flat layout of the struct map record; 14 TNC sites in 2 bodies
@@ -5862,9 +5862,9 @@ Unkstruct_34d6e6b7	define	Unkstruct_801202A0	owner:func_80185E98	no E1/E2 eviden
 Unkstruct_3504dbb9	residual	TYPE-NO-LAYOUT	layout:size_hint=0	layout class TYPE-NO-LAYOUT (struct_map record)
 Unkstruct_35bee02b	define	Unkstruct_80020598	owner:func_80020598	no E1/E2 evidence; flat layout of the struct map record; 2 TNC sites in 2 bodies
 Unkstruct_3606fb45	define	Unkstruct_80126B58	owner:func_80160138	no E1/E2 evidence; flat layout of the struct map record; 2 TNC sites in 2 bodies
-Unkstruct_361a3d84	define	Unkstruct_8017E654_4	owner:func_8017E654	no E1/E2 evidence; flat layout of the struct map record; 2 TNC sites in 2 bodies
+Unkstruct_361a3d84	define	Elem52_801B5094	owner:func_8017E654	no E1/E2 evidence; flat layout of the struct map record; 2 TNC sites in 2 bodies
 Unkstruct_3686779a	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_8012E9C0 pruned; 0 uses fleet-wide after the t5 rung-S sweeps
-Unkstruct_36bcf844	define	Unkstruct_80180EAC_2	owner:func_80180EAC	no E1/E2 evidence; flat layout of the struct map record; 2 TNC sites in 2 bodies
+Unkstruct_36bcf844	define	Elem52_801B5094	owner:func_80180EAC	no E1/E2 evidence; flat layout of the struct map record; 2 TNC sites in 2 bodies
 Unkstruct_36e45215	define	Unkstruct_801202A0	owner:func_801807D8	no E1/E2 evidence; flat layout of the struct map record; 2 TNC sites in 2 bodies
 Unkstruct_3890caed	residual	TYPE-SCALAR	layout:one-field@0	layout class TYPE-SCALAR (struct_map record)
 Unkstruct_38c281c3	residual	TYPE-NO-LAYOUT	layout:size_hint=0	layout class TYPE-NO-LAYOUT (struct_map record)
@@ -6401,7 +6401,7 @@ Unkstruct_32e24859	define	DVECTOR	owner:func_801817B4	no E1/E2 evidence; flat la
 Unkstruct_3337037d	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_8018457C pruned; 0 uses fleet-wide after the t5 rung-S sweeps
 Unkstruct_3367383f	define	Unkstruct_8017D960_7	owner:func_8017D960	no E1/E2 evidence; flat layout of the struct map record; 2 TNC sites in 1 bodies
 Unkstruct_33fb8066	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_80180944 pruned; 0 uses fleet-wide after the t5 rung-S sweeps
-Unkstruct_3413977c	define	Unkstruct_8017BE9C_5	owner:func_8017BE9C	no E1/E2 evidence; flat layout of the struct map record; 2 TNC sites in 1 bodies
+Unkstruct_3413977c	define	Unkstruct_8017FA5C_2	owner:func_8017BE9C	no E1/E2 evidence; flat layout of the struct map record; 2 TNC sites in 1 bodies
 Unkstruct_343fe215	define	Unkstruct_801202A0	owner:func_80186AE8	no E1/E2 evidence; flat layout of the struct map record; 2 TNC sites in 1 bodies
 Unkstruct_34777ce2	residual	TYPE-NO-MEMBER	prune:T5	T5.c1: def Unkstruct_80182534_2 pruned; 0 uses fleet-wide after the t5 rung-S sweeps
 Unkstruct_34e5212d	define	Unkstruct_8017BEBC_25	owner:func_8017BEBC	no E1/E2 evidence; flat layout of the struct map record; 2 TNC sites in 1 bodies

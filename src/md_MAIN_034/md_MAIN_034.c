@@ -96,7 +96,7 @@ void func_800CB00C(s32 arg0, s32 arg1, s32 arg2)
     extern Ft4_800CBA18 * func_800CBA18(Face20_800CBA18 *f, SVEC8_800CBA18 *verts, SVEC8_800CBA18 *norms, Ft4_800CBA18 *prims, s32 count, s32 shift, u32 *ot);
     extern G3P * func_800CB5D0(Face14_800CB5D0 *f, SVEC8_800CB5D0 *verts, SVEC8_800CB5D0 *norms, G3P *prims, s32 count, s32 shift, s32 ot);
     extern PktGT4_800CB7BC * func_800CB7BC(FaceGT4_800CB7BC *face, SVEC8_800CB7BC *vtx, SVEC8_800CB7BC *nrm, PktGT4_800CB7BC *prims, s32 count, s32 shift, s32 ot);
-    extern GT3P * func_800CBC2C(FaceT3 *f, SVEC2 *verts, SVEC2 *norms, GT3P *prims, s32 count, s32 shift, s32 ot);
+    extern PolyGT3 * func_800CBC2C(FaceT3 *f, SVEC2 *verts, SVEC2 *norms, PolyGT3 *prims, s32 count, s32 shift, s32 ot);
     extern PktGT4_800CBE28 * func_800CBE28(FaceGT4_800CBE28 *face, SVEC8_800CBE28 *vtx, SVEC8_800CBE28 *nrm, PktGT4_800CBE28 *arg3, s32 count, s32 shift, s32 ot);
 
     s32 v0;
@@ -123,43 +123,43 @@ void func_800CB00C(s32 arg0, s32 arg1, s32 arg2)
         case 0:
             ((Fn7_800CB00C)func_800CB1F8)((void *)s1, (void *)s3, (void *)s2,
                                           (void *)a3, s0, arg2,
-                                          ((GsOT *)arg1)->org);
+                                          ((GsOT *)arg1)->unk4.v0.org);
             s1 += s0 << 4;
             break;
         case 8:
             ((Fn7_800CB00C)func_800CB3C0)((void *)s1, (void *)s3, (void *)s2,
                                           (void *)a3, s0, arg2,
-                                          ((GsOT *)arg1)->org);
+                                          ((GsOT *)arg1)->unk4.v0.org);
             s1 += (s0 * 5) << 2;
             break;
         case 12:
             ((Fn7_800CB00C)func_800CBA18)((void *)s1, (void *)s3, (void *)s2,
                                           (void *)a3, s0, arg2,
-                                          ((GsOT *)arg1)->org);
+                                          ((GsOT *)arg1)->unk4.v0.org);
             s1 += s0 << 5;
             break;
         case 16:
             ((Fn7_800CB00C)func_800CB5D0)((void *)s1, (void *)s3, (void *)s2,
                                           (void *)a3, s0, arg2,
-                                          ((GsOT *)arg1)->org);
+                                          ((GsOT *)arg1)->unk4.v0.org);
             s1 += (s0 * 5) << 2;
             break;
         case 24:
             ((Fn7_800CB00C)func_800CB7BC)((void *)s1, (void *)s3, (void *)s2,
                                           (void *)a3, s0, arg2,
-                                          ((GsOT *)arg1)->org);
+                                          ((GsOT *)arg1)->unk4.v0.org);
             s1 += (s0 * 3) << 3;
             break;
         case 20:
             ((Fn7_800CB00C)func_800CBC2C)((void *)s1, (void *)s3, (void *)s2,
                                           (void *)a3, s0, arg2,
-                                          ((GsOT *)arg1)->org);
+                                          ((GsOT *)arg1)->unk4.v0.org);
             s1 += (s0 * 7) << 2;
             break;
         case 28:
             ((Fn7_800CB00C)func_800CBE28)((void *)s1, (void *)s3, (void *)s2,
                                           (void *)a3, s0, arg2,
-                                          ((GsOT *)arg1)->org);
+                                          ((GsOT *)arg1)->unk4.v0.org);
             s1 += (s0 * 9) << 2;
             break;
         }
@@ -575,11 +575,11 @@ extern u32 D_800CCA10;
 extern s32 func_800CC0A0(void *prim);
 extern void func_800CC110(s32 ot, s32 otz, s32 shift, void *prim, u32 code);
 
-GT3P *func_800CBC2C(FaceT3 *f, SVEC2 *verts, SVEC2 *norms, GT3P *prims,
+PolyGT3 *func_800CBC2C(FaceT3 *f, SVEC2 *verts, SVEC2 *norms, PolyGT3 *prims,
                     s32 count, s32 shift, s32 ot)
 {
     struct { s32 flag, opz; } g;
-    GT3P *prim;
+    PolyGT3 *prim;
 
     prim = &prims[D_800C7C74];
     gte_ldrgb(&D_80063884);
@@ -596,13 +596,13 @@ GT3P *func_800CBC2C(FaceT3 *f, SVEC2 *verts, SVEC2 *norms, GT3P *prims,
                 gte_avsz3();
                 gte_stotz(&g.opz);
                 if (func_800CC0A0(prim) != 0) {
-                    prim->rgb0 = D_800CCA10;
-                    prim->rgb1 = D_800CCA10;
-                    prim->rgb2 = D_800CCA10;
+                    prim->unk4.v0.rgb0 = D_800CCA10;
+                    prim->unk10.v0.rgb1 = D_800CCA10;
+                    prim->unk1C.v0.rgb2 = D_800CCA10;
                 } else {
                     gte_ldv3(&norms[f->n0], &norms[f->n0], &norms[f->n0]);
                     gte_ncct();
-                    gte_strgb3(&prim->rgb0, &prim->rgb1, &prim->rgb2);
+                    gte_strgb3(&prim->unk4.v0.rgb0, &prim->unk10.v0.rgb1, &prim->unk1C.v0.rgb2);
                 }
                 func_800CC110(ot, g.opz, shift, prim, 0x09000000);
             }
@@ -664,21 +664,21 @@ PktGT4_800CBE28 *func_800CBE28(FaceGT4_800CBE28 *face, SVEC8_800CBE28 *vtx,
                 gte_rtps();
                 gte_stflg(&flag);
                 if (!(flag & ~0x1000)) {
-                    gte_stsxy(&pkt->xy3);
+                    gte_stsxy(&pkt->unk2C.v2.unk0);
                     gte_avsz4();
                     gte_stotz(&otz);
                     if (func_800CC0A0(pkt) != 0) {
-                        pkt->rgb0 = D_800CCA14;
-                        pkt->rgb1 = D_800CCA14;
-                        pkt->rgb2 = D_800CCA14;
-                        pkt->rgb3 = D_800CCA14;
+                        pkt->unk4.v0.rgb0 = D_800CCA14;
+                        pkt->unk10.v0.rgb1 = D_800CCA14;
+                        pkt->unk1C.v0.rgb2 = D_800CCA14;
+                        pkt->unk28.v0.rgb3 = D_800CCA14;
                     } else {
                         gte_ldv3(&nrm[face->n0], &nrm[face->n0], &nrm[face->n0]);
                         gte_ncct();
-                        gte_strgb3(&pkt->rgb0, &pkt->rgb1, &pkt->rgb2);
+                        gte_strgb3(&pkt->unk4.v0.rgb0, &pkt->unk10.v0.rgb1, &pkt->unk1C.v0.rgb2);
                         gte_ldv0(&nrm[face->n0]);
                         gte_nccs();
-                        gte_strgb(&pkt->rgb3);
+                        gte_strgb(&pkt->unk28.v0.rgb3);
                     }
                     func_800CC110(ot, otz, shift, (void *)pkt, 0x0C000000);
                 }

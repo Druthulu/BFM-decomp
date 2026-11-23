@@ -3266,7 +3266,7 @@ void func_80175DA8(param_1)
 
     {
         u8 *q2 = *(u8 **)(s + (s16)param_1 * 4 + 0x28);
-        t = (s32)(((Unkstruct_80078E78 *)base)->tiredness_raw.i.hi << 16);
+        t = (s32)(((Unkstruct_80078E78 *)base)->unk2C.v0.tiredness_raw.i.hi << 16);
         if (t != 0) {
             q2[0x49] = D_8018A2CC[t >> 20];
         } else {
@@ -3284,7 +3284,7 @@ void func_80175DA8(param_1)
         }
     }
 
-    do { fl = ((Unkstruct_80078E78 *)base)->unk1C.i.hi & 0x8000; } while (0);
+    do { fl = ((Unkstruct_80078E78 *)base)->unk1C.v0.unk1C.i.hi & 0x8000; } while (0);
     /* §5a zero-byte sched fence: without it sched1 hoists the `la D_800D43D4`
        into the lh's load-delay slot, dropping the target's nop (-1 ins). */
     arg = (s32)&D_800D43D4;
@@ -3428,7 +3428,7 @@ void func_80176218(s32 param_1)
         goto L328;
     }
     if (ne) {
-        ((Unkstruct_8011F7A8 *)st)->unk48.hp_max  = sA;
+        ((Unkstruct_8011F7A8 *)st)->unk48.hp_max.u  = sA;
         ((Unkstruct_8011F7A8 *)st)->unk11C = 1;
     } else {
         ((Unkstruct_8011F7A8 *)st)->unk11C = 0;

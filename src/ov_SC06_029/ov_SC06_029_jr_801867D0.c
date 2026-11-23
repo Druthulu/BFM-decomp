@@ -4086,7 +4086,7 @@ extern int D_801DFF70;
 extern u16 D_8019126C;
 extern u16 D_8019126E;
 extern u16 D_80191270;
-extern Rec12 D_8019219C[];
+extern RecDA34 D_8019219C[];
 
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern s32 guess_YawToPoint(void *a0, void *a1);

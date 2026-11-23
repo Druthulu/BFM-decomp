@@ -3179,12 +3179,12 @@ void func_8017E4DC(s32 arg0)
     extern s32 D_8019E150;
     extern void (*D_80185000[])(void);
     extern s16 D_801AAD6C[];
-    extern Rec_80int D_801850BC[];
+    extern struct S8012C658 D_801850BC[];
 
     s32 i;
     s32 off;
     s16 *q;
-    Rec_80int *rp;
+    struct S8012C658 *rp;
 
     if (guess_InitActorModel(arg0, (s32)D_80185000) == 0) {
         D_801AAD60 = 0;
@@ -3573,9 +3573,9 @@ void func_8017EDC0(s32 a0, s32 a1, s32 a2, s32 a3)
         sp10[0] = guess_g_PlayerPosX;
         sp10[1] = 0;
         sp10[2] = guess_g_PlayerPosZ;
-        sp18[0] = D_80185094[a3].x;
+        sp18[0] = D_80185094[a3].x.u;
         sp18[1] = 0;
-        sp18[2] = D_80185098[a3].x;
+        sp18[2] = D_80185098[a3].x.u;
         if (func_800132BC((s32)sp10, (s32)sp18) < 0x9001) {
             ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC07_001_8017E448.unkE0 |= a2;
             func_8013C9C4(&D_80181CAC);

@@ -77,7 +77,7 @@ extern s32 func_8001BFA0(void);
 extern CdlFILE *CdSearchFile(CdlFILE *fp, char *name);
 
 s32 func_800D1E18(void) {
-    return CdSearchFile(D_800EC9FC, (void *) D_800D942C[func_8001BFA0()].w[0]) != 0;
+    return CdSearchFile(D_800EC9FC, (void *) D_800D942C[func_8001BFA0()].unk0.v0.w[0]) != 0;
 }
 
 
@@ -371,7 +371,7 @@ void func_800D24D0(void) {
 }
 
 
-extern s32 func_800D27A0(void* arg0, struct UnkS1* arg1);
+extern s32 func_800D27A0(void* arg0, Blk20_8016DF5C* arg1);
 extern void func_800D3234(s32 a0, s32 a1);
 extern void StFreeRing(s32 a0);
 
@@ -404,7 +404,7 @@ extern s32 D_800D9484;
 extern s32 D_800D9488;
 
 
-s32 func_800D27A0(void* arg0, struct UnkS1* arg1) {
+s32 func_800D27A0(void* arg0, Blk20_8016DF5C* arg1) {
     s32 sp10[2];
     u16 sp18[4];
     s32 ret;
@@ -417,10 +417,10 @@ s32 func_800D27A0(void* arg0, struct UnkS1* arg1) {
     }
     return 0;
 found:
-    if (*(u32*)(sp10[1] + 8) >= arg1->fC) {
+    if (*(u32*)(sp10[1] + 8) >= arg1->unk0.v1.unkC) {
         D_800EC9F4 = 1;
     }
-    if (*(u32*)(sp10[1] + 8) >= arg1->fC - 15) {
+    if (*(u32*)(sp10[1] + 8) >= arg1->unk0.v1.unkC - 15) {
         D_800EC9F8 = 1;
     } else {
         D_800EC9F8 = 0;
@@ -430,9 +430,9 @@ found:
         u16 cur2;
         sp18[0] = 0;
         sp18[1] = 0;
-        sp18[2] = arg1->f4 != 0 ? (arg1->f18 * 3) / 2 : *(u16*)&arg1->f18;
-        sp18[3] = arg1->f1C * 2;
-        if (arg1->f4 != 0) {
+        sp18[2] = arg1->unk0.v1.unk4 != 0 ? (arg1->unk0.v1.unk18 * 3) / 2 : *(u16*)&arg1->unk0.v1.unk18;
+        sp18[3] = arg1->unk0.v1.unk1C * 2;
+        if (arg1->unk0.v1.unk4 != 0) {
             func_80059888(sp18, 0, 0, 0);
         } else {
             func_80059888(sp18, 0x40, 0x40, 0x40);
@@ -443,7 +443,7 @@ found:
         D_800D9488 = cur2;
     }
     {
-        u16 t = arg1->f4 != 0 ? (D_800D9484 * 3) / 2 : *(u16*)&D_800D9484;
+        u16 t = arg1->unk0.v1.unk4 != 0 ? (D_800D9484 * 3) / 2 : *(u16*)&D_800D9484;
         u16 g;
         ret = sp10[0];
         g = *(u16*)&D_800D9488;

@@ -130,8 +130,8 @@ void func_80144B9C(void) {
         hdr = (HDR *)func_801457A4(*(s16 *)(p + 0xA3D8));
         p18->b16 = 0;
         flag = 1;
-        D_8011DB14 = p14->hp_max;
-        D_8011DB1C = p14->bp_max;
+        D_8011DB14 = p14->hp_max.u;
+        D_8011DB1C = p14->bp_max.u;
         D_80128150 = 100;
         func_8002AB64();
     } else {

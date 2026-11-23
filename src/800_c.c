@@ -1640,10 +1640,10 @@ void func_80036FB0(s32 arg0, s32 arg1) {
 
 
 
-extern Slot16A D_80076240[];
+extern Slot16 D_80076240[];
 extern Slot16 D_80076244[];
 extern struct Vec   D_80064D49[];
-extern Ent24   D_800A463C[];
+extern Rsc24   D_800A463C[];
 extern u8  D_80076251;
 extern s32 D_8007622C[];
 extern s32 D_80076228;
@@ -1665,20 +1665,20 @@ void func_80037028(s32 base, s32 val) {
     }
 
     if (slot < 5) {
-        D_80076244[slot].unk0D = 1;
+        D_80076244[slot].unkC.v0.unk0D = 1;
         D_80076240[slot].unk04 = val;
-        D_80076244[slot].unk0C = 0;
+        D_80076244[slot].unkC.v0.unk0C = 0;
         D_80076240[slot].unk08 = base;
         b = D_80064D49[base].unk0.v1.unk0[0];
-        D_80076244[slot].unk0E = b;
-        D_80076240[slot].unk0C = D_800A463C[b].unk00;
+        D_80076244[slot].unkC.v0.unk0E = b;
+        D_80076240[slot].unkC.v1.unk0 = D_800A463C[b].unk0.v1.unk0;
 
         if (slot == 0) {
             s32 r;
             D_8007622C[0] = val;
-            r = D_800A463C[b].unk00;
+            r = D_800A463C[b].unk0.v1.unk0;
             D_80076228 = val;
-            D_80076240[0].unk00 = 0;
+            D_80076240[0].unk0.v1.unk0 = 0;
             D_80076243.v = 2;
             D_80076242.v = 0;
             D_80076294 = 0;
@@ -1721,7 +1721,7 @@ extern Slot16 D_80076244[];
 extern s32   D_80076228;
 extern s32   D_8007622C[];
 extern s32   D_80076238;
-extern Slot16A D_80076240[];
+extern Slot16 D_80076240[];
 extern W8_    D_80076242;
 extern W8_    D_80076243;
 extern s32   D_80076294;
@@ -1729,7 +1729,7 @@ extern s32   D_8007629C;       /* src/800.c already declares this one as `extern
 extern u8    D_800BA320[];
 extern H2    D_80065438[];
 extern s32   D_800652F0[];
-extern Ent24 D_800A463C[];
+extern Rsc24 D_800A463C[];
 extern s32   D_800A469C;
 extern s16   D_800A46A0;
 extern s16   D_800A46A2;
@@ -1746,23 +1746,23 @@ void func_80037144(s32 idx) {
     s32 ent;
 
     for (i = 0; i < 5; i++) {
-        if (D_80076244[i].unk0D == 0) {
+        if (D_80076244[i].unkC.v0.unk0D == 0) {
             break;
         }
     }
     if (i < 5) {
         one = 1;
-        D_80076244[i].unk00 = (s32)D_800BA320;
+        D_80076244[i].unk0.v0.unk00 = (s32)D_800BA320;
         /* scheduling barrier: the slot stores and the D_80065438 load DO disambiguate here
          * (both /s and both varying -> memrefs_conflict_p:614 falls through to
          * find_symbolic_term and the two symbols differ), so without this gcc hoists the
          * D_80065438 load above all the slot stores and permutes the head block.
          * Emits zero instructions. */
         __asm__ __volatile__("" ::: "memory");  // !FAKE: barrier memory — NEEDED DIFFERS (P36 rung B t8_tus2) wall:sched1-birth-boost
-        D_80076244[i].unk0C = 0;
-        D_80076244[i].unk0D = one;
+        D_80076244[i].unkC.v0.unk0C = 0;
+        D_80076244[i].unkC.v0.unk0D = one;
         D_80076244[i].unk04 = idx | 0x2000;
-        D_80076244[i].unk0E = 4;
+        D_80076244[i].unkC.v0.unk0E = 4;
         v = D_800652F0[D_80065438[idx].h];
         D_800A469C = v;
         D_80076244[i].unk08 = v;
@@ -1784,9 +1784,9 @@ void func_80037144(s32 idx) {
     after:
         if (i == 0) {
             D_8007622C[0] = (s32)D_800BA320;
-            ent = D_800A463C[k].unk00;
+            ent = D_800A463C[k].unk0.v1.unk0;
             D_80076228 = (s32)D_800BA320;
-            D_80076240[0].unk00 = 0;
+            D_80076240[0].unk0.v1.unk0 = 0;
             D_80076243.v = 1;
             D_80076242.v = 0;
             D_80076294 = 0;
@@ -1948,10 +1948,10 @@ s32 func_8003750C(void) {
                 continue;
             }
             D_800A4640[k].unk10 = 1;
-            D_800C5328[D_800A4640[k].unk00 * 2] = -1;
-            if (D_800A4640[i].unk02 >= 0) {
-                func_800415A8(D_800A4640[i].unk02);
-                D_800A4640[i].unk02 = -1;
+            D_800C5328[D_800A4640[k].unk0.v0.unk00 * 2] = -1;
+            if (D_800A4640[i].unk0.v0.unk02 >= 0) {
+                func_800415A8(D_800A4640[i].unk0.v0.unk02);
+                D_800A4640[i].unk0.v0.unk02 = -1;
             }
             func_80031A98();
         }
@@ -2043,7 +2043,7 @@ extern u8      D_800762A0[];
 extern s32     D_8007623C;
 extern s32     gD_80076228 __asm__("D_80076228");
 extern s32     gD_80076238 __asm__("D_80076238");
-extern Slot16A D_80076240[];
+extern Slot16 D_80076240[];
 extern u16     hD_80076240 __asm__("D_80076240");
 extern s16     sD_80076240 __asm__("D_80076240");
 extern u8      gD_80076242 __asm__("D_80076242");
@@ -2106,7 +2106,7 @@ void func_800377D8(u8 arg0) {
                     D_80076298 = 0;
                     hD_80076240 = 0;
                 }
-                gD_80076228 = D_80076244[gD_80076294].unk00;
+                gD_80076228 = D_80076244[gD_80076294].unk0.v0.unk00;
                 gD_80076238 = D_80076244[gD_80076294].unk08;
                 return;
             }
@@ -2160,7 +2160,7 @@ void func_800377D8(u8 arg0) {
                     D_80076298 = 0;
                     hD_80076240 = 0;
                 }
-                gD_80076228 = D_80076244[gD_80076294].unk00;
+                gD_80076228 = D_80076244[gD_80076294].unk0.v0.unk00;
                 gD_80076238 = D_80076244[gD_80076294].unk08;
                 return;
             }

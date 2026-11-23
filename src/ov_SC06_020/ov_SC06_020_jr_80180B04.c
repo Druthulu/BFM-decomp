@@ -4531,16 +4531,16 @@ s32 a5;
     buf_801873B0 sp;
     u16 t;
 
-    sp.f10 = *(u16 *)a1;
-    sp.f12 = *(u16 *)(2 + (char *)a1);
+    sp.unk0.u = *(u16 *)a1;
+    sp.unk2.u = *(u16 *)(2 + (char *)a1);
     t = *(u16 *)(4 + (char *)a1);
-    sp.f16 = a2;
-    sp.f18 = a3;
-    sp.f1a = 0;
-    sp.f1e = a4;
-    sp.f20 = a5;
-    sp.f1c = 0x7FFF;
-    sp.f14 = t;
+    sp.unk6.s = a2;
+    sp.unk8.s = a3;
+    sp.unkA.s = 0;
+    sp.unkE.u = a4;
+    sp.unk10 = a5;
+    sp.unkC.s = 0x7FFF;
+    sp.unk4.u = t;
     return func_8012C51C(&sp, a0);
 }
 

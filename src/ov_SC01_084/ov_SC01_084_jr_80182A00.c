@@ -1168,7 +1168,7 @@ void func_80183DA4(SVec_80183DA4 *arg0) {
         if (flag < 0) {
             return;
         }
-        ot = ((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].org) + otz * 4;
+        ot = ((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4;
         w = (d << 3) / (otz * 4);
         if ((s16)((DVECTOR *)&sxy0)->vy < 120) {
             if ((s16)((DVECTOR *)&sxy1)->vy < -119) {
@@ -1322,7 +1322,7 @@ void func_80184138(SVec_80184138 *arg0) {
         if (flag < 0) {
             return;
         }
-        ot = ((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].org) + otz * 4;
+        ot = ((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4;
         w = (d << 3) / (otz * 4);
         if ((s16)(u16)((DVec_80184138 *)&sxy0)->vy < 120) {
             if ((s16)(u16)((DVec_80184138 *)&sxy1)->vy < -119) {
@@ -1507,18 +1507,18 @@ extern u8 D_8018AA6C[];
 s32 func_801845EC(s32 a0, s32 a1)
 {
     s32 s1;
-    struct S80190C84 in;
+    struct S8012C658 in;
     Vec3s out;
 
     guess_RotTransSVWithObjMatrix(a0, (s32)&D_8018AA6C[a1 * 8], (s32)&out);
-    in.f0 = out.x;
-    in.f2 = out.y;
-    in.f4 = out.z;
-    in.f6 = 0x20;
-    in.f8 = a1;
-    in.fA = 0;
-    in.f10 = 0;
-    in.fE = 0;
+    in.unk0.s = out.x;
+    in.unk2.s = out.y;
+    in.unk4.s = out.z;
+    in.unk6.s = 0x20;
+    in.unk8.s = a1;
+    in.unkA.s = 0;
+    in.unk10 = 0;
+    in.unkE.s = 0;
     s1 = func_8012C51C((void *)&in, a0);
 
     if (a1 == 0 && s1 != 0) {
@@ -1584,18 +1584,18 @@ void func_801846B4(int param_1)
     if (cond == 0x11) {
         func_80185E68(param_1, (s32)&D_8018AA74);
     } else if (cond == 0xF) {
-        struct S80190C84 tmp;
+        struct S8012C658 tmp;
         Vec3s out;
 
         guess_RotTransSVWithObjMatrix(param_1, (s32)&D_8018AA74, (s32)&out);
-        tmp.f0 = out.x;
-        tmp.f2 = out.y;
-        tmp.f4 = out.z;
-        tmp.f6 = 0x20;
-        tmp.f8 = 1;
-        tmp.fA = 0;
-        tmp.f10 = 0;
-        tmp.fE = 0;
+        tmp.unk0.s = out.x;
+        tmp.unk2.s = out.y;
+        tmp.unk4.s = out.z;
+        tmp.unk6.s = 0x20;
+        tmp.unk8.s = 1;
+        tmp.unkA.s = 0;
+        tmp.unk10 = 0;
+        tmp.unkE.s = 0;
         func_8012C51C(&tmp, param_1);
     }
 
@@ -2655,31 +2655,31 @@ void func_80185C0C(s32 arg0)
         if (flag >= 0) {
             /* per-vertex colour written b,g,r: the shared-constant groups keep
              * source order inside each group (0xC0 -> 0x2A,0x29,0x28 etc.) */
-            p->b0 = 0xC0;
-            p->g0 = 0xC0;
-            p->r0 = 0xC0;
-            p->b1 = 0x40;
-            p->g1 = 0x20;
-            p->r1 = 0x20;
-            p->b2 = 0x40;
-            p->g2 = 0x20;
-            p->r2 = 0x20;
-            p->color = 0x50000000;
-            p->v[0].vx = sxy[0].unk0.v1.unk0 + spos.x;
-            p->v[0].vy = sxy[0].unk0.v1.unk2 + spos.y;
-            p->v[1].vx = sxy[1].unk0.v1.unk0 + spos.x;
-            p->v[1].vy = sxy[1].unk0.v1.unk2 + spos.y;
-            p->v[2].vx = sxy[2].unk0.v1.unk0 + spos.x;
-            p->v[2].vy = sxy[2].unk0.v1.unk2 + spos.y;
-            p->v[0].vz = otz;
+            p->unk18.v1.unk2 = 0xC0;
+            p->unk18.v1.unk1 = 0xC0;
+            p->unk18.v1.unk0 = 0xC0;
+            p->unk1C.v1.unk2 = 0x40;
+            p->unk1C.v1.unk1 = 0x20;
+            p->unk1C.v1.unk0 = 0x20;
+            p->unk20.v1.unk2 = 0x40;
+            p->unk20.v1.unk1 = 0x20;
+            p->unk20.v1.unk0 = 0x20;
+            p->attr = 0x50000000;
+            p->unk0.v1.unk0[0].vx = sxy[0].unk0.v1.unk0 + spos.x;
+            p->unk0.v1.unk0[0].vy = sxy[0].unk0.v1.unk2 + spos.y;
+            p->unk0.v1.unk0[1].vx = sxy[1].unk0.v1.unk0 + spos.x;
+            p->unk0.v1.unk0[1].vy = sxy[1].unk0.v1.unk2 + spos.y;
+            p->unk0.v1.unk0[2].vx = sxy[2].unk0.v1.unk0 + spos.x;
+            p->unk0.v1.unk0[2].vy = sxy[2].unk0.v1.unk2 + spos.y;
+            p->unk0.v1.unk0[0].vz = otz;
             func_8001739C(p);
             t = sxy[1].unk0.v1.unk2;
-            p->v[1].vy = spos.y - t;
+            p->unk0.v1.unk0[1].vy = spos.y - t;
             func_8001739C(p);
             t = sxy[2].unk0.v1.unk0;
-            p->v[2].vx = spos.x - t;
+            p->unk0.v1.unk0[2].vx = spos.x - t;
             func_8001739C(p);
-            p->v[1].vy = sxy[1].unk0.v1.unk2 + spos.y;
+            p->unk0.v1.unk0[1].vy = sxy[1].unk0.v1.unk2 + spos.y;
             func_8001739C(p);
         }
     }

@@ -2781,7 +2781,7 @@ void func_80183D50(Unkstruct_801202A0 *arg) {
         arg->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi = 0;
         arg->blkDC.f.extC.kSC03_014_80183CF0.unkE4 = 0;
         arg->unk2.u = 3;
-    } else if (p->field_0x37 == 0 || p->field_0x37 == 3 || p->field_0x37 == 4) {
+    } else if (p->unk37 == 0 || p->unk37 == 3 || p->unk37 == 4) {
         arg->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi = -0x3C0;
         arg->blkDC.f.extC.kSC03_014_80183CF0.unkE0.i.hi = 0;
         arg->blkDC.f.extC.kSC03_014_80183CF0.unkE4 = 2;

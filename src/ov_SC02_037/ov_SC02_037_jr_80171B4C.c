@@ -4395,7 +4395,7 @@ void func_80176218(s32 param_1)
         goto L328;
     }
     if (ne) {
-        ((Unkstruct_8011F7A8 *)st)->unk48.hp_max  = sA;
+        ((Unkstruct_8011F7A8 *)st)->unk48.hp_max.u  = sA;
         ((Unkstruct_8011F7A8 *)st)->unk11C = 1;
     } else {
         ((Unkstruct_8011F7A8 *)st)->unk11C = 0;

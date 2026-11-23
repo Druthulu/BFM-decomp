@@ -927,7 +927,7 @@ void func_8013CB84(void) {
     extern u8 D_801A3C89;
     extern u8 D_801A3DD6;
     extern u8 D_801A3D44;
-    extern Rec12 D_8017E70C[];
+    extern RecDA34 D_8017E70C[];
     extern Rec9 D_8017E6D4[];
     extern u8 D_801A3D20;  /* canonical (§8d); Rec9 block-move via cast-at-use */
     s32 loc = currentLocationId;
@@ -936,9 +936,9 @@ void func_8013CB84(void) {
 
     D_801A3D48 = 0;
     if (D_801A2A38 == 0 && s0 != D_801A2A30) {
-        ta = D_8017E70C[s0].a;
-        tb = D_8017E70C[s0].b;
-        tc = D_8017E70C[s0].c;
+        ta = D_8017E70C[s0].unk0.v1.unk0;
+        tb = D_8017E70C[s0].unk4.v1.unk0;
+        tc = D_8017E70C[s0].unk8.v1.unk0;
         D_801A2A30 = s0;
         D_801A3C89 = tc;
         D_801A3DD6 = ta;
@@ -1305,7 +1305,7 @@ extern void *D_801A2A20;
 void func_8013D53C(void *arg0v) {
 
     extern Rec9 D_8017E6D4[];
-    extern Rec12 D_8017E70C[];
+    extern RecDA34 D_8017E70C[];
     extern u8 guess_g_DayPeriod; // Names ledger: config/names.tsv guess_g_DayPeriod
     extern u8 D_801A3D20;
     extern s32 D_801A2A3C;

@@ -3712,8 +3712,8 @@ void func_801809C4(Obj_801809C4 *obj) {
     *(s32 *)(p[1] + 0x20) = sxy[4];
 
     pb = (u16 *)&guess_g_DoubleBufferIndex;
-    AddPrim(((s32)aOrderingTables[*pb].org) + otz * 4, p[0]);
-    AddPrim(((s32)aOrderingTables[*pb].org) + otz * 4, p[1]);
+    AddPrim(((s32)aOrderingTables[*pb].unk4.v0.org) + otz * 4, p[0]);
+    AddPrim(((s32)aOrderingTables[*pb].unk4.v0.org) + otz * 4, p[1]);
     func_8012E28C(otz, 1);
 }
 

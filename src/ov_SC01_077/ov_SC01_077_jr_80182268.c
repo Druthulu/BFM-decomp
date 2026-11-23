@@ -3438,19 +3438,19 @@ lab_ab0:
     case 1: {
         s32 s1c = ((Unkstruct_801202A0 *)arg0)->unk1C.s;
         if (s1c == 0xc) {
-            struct S80190C84 sp;
+            struct S8012C658 sp;
             s16 buf[4];
             s32 tv0;
             guess_RotTransSVWithObjMatrix(arg0, (s32)&(*(s32 *)&D_8018AA6C), (s32)buf);
-            sp.f6 = 0x20;
-            sp.f8 = 2;
-            sp.fA = 0;
-            sp.f10 = 0;
-            sp.fE = 0;
-            sp.f0 = buf[0];
-            sp.f2 = buf[1];
-            sp.f4 = buf[2];
-            sp.fC = ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)arg0)->unk20.p)->head.unk10.w.unk12.u;
+            sp.unk6.s = 0x20;
+            sp.unk8.s = 2;
+            sp.unkA.s = 0;
+            sp.unk10 = 0;
+            sp.unkE.s = 0;
+            sp.unk0.s = buf[0];
+            sp.unk2.s = buf[1];
+            sp.unk4.s = buf[2];
+            sp.unkC.s = ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)arg0)->unk20.p)->head.unk10.w.unk12.u;
             tv0 = func_8012C51C(&sp, arg0);
             if (tv0 != 0) {
                 ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)tv0)->unk20.p)->head.unk10.w.unk12.u = ((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)arg0)->unk20.p)->head.unk10.w.unk12.u;

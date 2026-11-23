@@ -3366,11 +3366,11 @@ void func_8017BF70(s32 a0)
     if (s0 != 0) {
         s2 = D_801C8958;
         s4 = 0;
-        buf.f6 = 0x158;
-        buf.fA = 0;
-        buf.f8 = 0;
-        buf.fE = 0;
-        buf.f10 = 0;
+        buf.unk6.s = 0x158;
+        buf.unkA.s = 0;
+        buf.unk8.s = 0;
+        buf.unkE.s = 0;
+        buf.unk10 = 0;
         do {
             u16 v1;
 
@@ -3378,9 +3378,9 @@ void func_8017BF70(s32 a0)
             if ((v1 & 0xFFFF) == 0x8000) break;
 
             if (((Unkstruct_8017BF70_2 *)s3)->unk70.s != 0) {
-                buf.f0 = *s0++;
-                buf.f2 = *s0++;
-                buf.f4 = *s0++;
+                buf.unk0.s = *s0++;
+                buf.unk2.s = *s0++;
+                buf.unk4.s = *s0++;
                 if (((s32 (*)(void *))func_8012C750)(&buf) == 0) break;
             } else {
                 s32 v3;
@@ -3814,7 +3814,7 @@ void func_8017C730(s32 arg0)
                 mxc = xmx1;
                 if (mxc < xmx2) mxc = xmx2;
                 if ((s16)mxc >= -0x78 && (s16)mnc < 0x79) {
-                    prim = (Prim_SC04_015_8017C730 *)part->prim;
+                    prim = (Prim_SC04_015_8017C730 *)part->unk10.v0.prim;
                     nprim = part->nprim;
                     for (i = 0; i < nprim; i++, prim++) {
                         w = prim->b;
@@ -3868,7 +3868,7 @@ void func_8017C730(s32 arg0)
                                             }
                                             g.opz = za;
                                             if (code != 4) g.opz = za + 0x20;
-                                            ((Unkstruct_8018234C *)pkt)->unk4.v1.unk0 = prim->a;
+                                            ((Unkstruct_8018234C *)pkt)->unk4.v1.unk0 = prim->unk0.v0.a;
                                             otp = (u32 *)(((g.opz >> 2) << 2) + ot);
                                             *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x4000000;
                                             *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
@@ -3880,25 +3880,25 @@ void func_8017C730(s32 arg0)
                                 case 7:
                                     gte_stsxy3_ft3(pkt);
                                     gte_stsz3(&g.sz0, &g.sz1, &g.sz2);
-                                    if (((PolyFT3 *)pkt)->x0 > ((PolyFT3 *)pkt)->x1) {
-                                        mx = ((PolyFT3 *)pkt)->x0;
-                                        mn = ((PolyFT3 *)pkt)->x1;
+                                    if (((PolyFT3 *)pkt)->unk8.v0.x0 > ((PolyFT3 *)pkt)->unk10.v0.x1) {
+                                        mx = ((PolyFT3 *)pkt)->unk8.v0.x0;
+                                        mn = ((PolyFT3 *)pkt)->unk10.v0.x1;
                                     } else {
-                                        mn = ((PolyFT3 *)pkt)->x0;
-                                        mx = ((PolyFT3 *)pkt)->x1;
+                                        mn = ((PolyFT3 *)pkt)->unk8.v0.x0;
+                                        mx = ((PolyFT3 *)pkt)->unk10.v0.x1;
                                     }
-                                    if (((PolyFT3 *)pkt)->x2 > mx) mx = ((PolyFT3 *)pkt)->x2;
-                                    else if (((PolyFT3 *)pkt)->x2 < mn) mn = ((PolyFT3 *)pkt)->x2;
+                                    if (((PolyFT3 *)pkt)->unk18.v0.x2 > mx) mx = ((PolyFT3 *)pkt)->unk18.v0.x2;
+                                    else if (((PolyFT3 *)pkt)->unk18.v0.x2 < mn) mn = ((PolyFT3 *)pkt)->unk18.v0.x2;
                                     if (mx >= -0xA0 && mn < 0xA1) {
-                                        if (((PolyFT3 *)pkt)->y0 > ((PolyFT3 *)pkt)->y1) {
-                                            my = ((PolyFT3 *)pkt)->y0;
-                                            mny = ((PolyFT3 *)pkt)->y1;
+                                        if (((PolyFT3 *)pkt)->unk8.v0.y0 > ((PolyFT3 *)pkt)->unk10.v0.y1) {
+                                            my = ((PolyFT3 *)pkt)->unk8.v0.y0;
+                                            mny = ((PolyFT3 *)pkt)->unk10.v0.y1;
                                         } else {
-                                            mny = ((PolyFT3 *)pkt)->y0;
-                                            my = ((PolyFT3 *)pkt)->y1;
+                                            mny = ((PolyFT3 *)pkt)->unk8.v0.y0;
+                                            my = ((PolyFT3 *)pkt)->unk10.v0.y1;
                                         }
-                                        if (((PolyFT3 *)pkt)->y2 > my) my = ((PolyFT3 *)pkt)->y2;
-                                        else if (((PolyFT3 *)pkt)->y2 < mny) mny = ((PolyFT3 *)pkt)->y2;
+                                        if (((PolyFT3 *)pkt)->unk18.v0.y2 > my) my = ((PolyFT3 *)pkt)->unk18.v0.y2;
+                                        else if (((PolyFT3 *)pkt)->unk18.v0.y2 < mny) mny = ((PolyFT3 *)pkt)->unk18.v0.y2;
                                         if (my >= -0x78 && mny < 0x79) {
                                             s32 za, zb;
                                             u32 *otp;
@@ -3912,11 +3912,11 @@ void func_8017C730(s32 arg0)
                                             }
                                             g.opz = za;
                                             if (code == 7) g.opz = za + 0x20;
-                                            tp = (u32 *)prim->a;
-                                            ((PolyFT3 *)pkt)->rgbc = tp[0];
-                                            ((PolyFT3 *)pkt)->uvc0 = tp[1];
-                                            ((PolyFT3 *)pkt)->uvp1 = tp[2];
-                                            ((PolyFT3 *)pkt)->uv2 = tp[3];
+                                            tp = (u32 *)prim->unk0.v0.a;
+                                            ((PolyFT3 *)pkt)->unk4.v0.rgbc = tp[0];
+                                            ((PolyFT3 *)pkt)->unkC.v0.uvc0 = tp[1];
+                                            ((PolyFT3 *)pkt)->unk14.v0.uvp1 = tp[2];
+                                            ((PolyFT3 *)pkt)->unk1C.v0.uv2 = tp[3];
                                             otp = (u32 *)(((g.opz >> 2) << 2) + ot);
                                             *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x7000000;
                                             *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
@@ -3966,7 +3966,7 @@ void func_8017C730(s32 arg0)
                                                 zc = za;
                                                 if (zc < zb) zc = zb;
                                                 g.opz = zc;
-                                                LOWU(((POLY_F4 *)pkt)->r0) = prim->a;
+                                                LOWU(((POLY_F4 *)pkt)->r0) = prim->unk0.v0.a;
                                                 otp = (u32 *)(((zc >> 2) << 2) + ot);
                                                 *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x5000000;
                                                 *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
@@ -4022,7 +4022,7 @@ void func_8017C730(s32 arg0)
                                                 *(u32 *)&((POLY_FT4 *)pkt)->x0 = *(u32 *)&tmpxy[0];
                                                 *(u32 *)&((POLY_FT4 *)pkt)->x1 = *(u32 *)&tmpxy[1];
                                                 *(u32 *)&((POLY_FT4 *)pkt)->x2 = *(u32 *)&tmpxy[2];
-                                                tp = (u32 *)prim->a;
+                                                tp = (u32 *)prim->unk0.v0.a;
                                                 LOWU(((POLY_FT4 *)pkt)->r0) = tp[0];
                                                 LOWU(((POLY_FT4 *)pkt)->u0) = tp[1];
                                                 LOWU(((POLY_FT4 *)pkt)->u1) = tp[2];

@@ -12,21 +12,21 @@ s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2) {
     u16 *end;
     u16 *param;
     if ((arg2 != 0) && (arg2->unk0 != 0)) {
-        sp.unk0 = *(u16 *)((u8 *)arg2 + 0x6);
-        sp.unk2 = *(u16 *)((u8 *)arg2 + 0xA);
-        sp.unk4 = *(u16 *)((u8 *)arg2 + 0xE);
+        sp.unk0.u = *(u16 *)((u8 *)arg2 + 0x6);
+        sp.unk2.u = *(u16 *)((u8 *)arg2 + 0xA);
+        sp.unk4.u = *(u16 *)((u8 *)arg2 + 0xE);
     } else {
-        sp.unk4 = 0;
-        sp.unk2 = 0;
-        sp.unk0 = 0;
+        sp.unk4.u = 0;
+        sp.unk2.u = 0;
+        sp.unk0.u = 0;
     }
     sp.unk6.s = (s16)arg0;
     sp.unk8.s = (s16)arg1;
     sp.unkA.s = 0;
     sp.unk10 = 0;
     sp.unkE.s = 0;
-    sp.unkC = 0x7FFF;
-    param = &sp.unk0;
+    sp.unkC.s = 0x7FFF;
+    param = &sp.unk0.u;
     end = (u16 *)guess_g_BoxHitCenterX;
     if (arg2 == 0) {
         var_a1 = (u16 *)((u8 *)end - 0x6480);

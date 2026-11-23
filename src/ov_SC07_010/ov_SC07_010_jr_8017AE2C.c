@@ -3622,25 +3622,25 @@ void func_8017C59C(s32 arg0)
                         case 5:
                             gte_stsxy3_f3(pkt);
                             gte_stsz3(&g.sz0, &g.sz1, &g.sz2);
-                            if (((PFT3_C59C *)pkt)->x0 > ((PFT3_C59C *)pkt)->x1) {
-                                mx = ((PFT3_C59C *)pkt)->x0;
-                                mn = ((PFT3_C59C *)pkt)->x1;
+                            if (((PFT3_C59C *)pkt)->unk8.v0.x0 > ((PFT3_C59C *)pkt)->unk10.v0.x1) {
+                                mx = ((PFT3_C59C *)pkt)->unk8.v0.x0;
+                                mn = ((PFT3_C59C *)pkt)->unk10.v0.x1;
                             } else {
-                                mn = ((PFT3_C59C *)pkt)->x0;
-                                mx = ((PFT3_C59C *)pkt)->x1;
+                                mn = ((PFT3_C59C *)pkt)->unk8.v0.x0;
+                                mx = ((PFT3_C59C *)pkt)->unk10.v0.x1;
                             }
-                            if (((PFT3_C59C *)pkt)->x2 > mx) mx = ((PFT3_C59C *)pkt)->x2;
-                            else if (((PFT3_C59C *)pkt)->x2 < mn) mn = ((PFT3_C59C *)pkt)->x2;
+                            if (((PFT3_C59C *)pkt)->unk18.v0.x2 > mx) mx = ((PFT3_C59C *)pkt)->unk18.v0.x2;
+                            else if (((PFT3_C59C *)pkt)->unk18.v0.x2 < mn) mn = ((PFT3_C59C *)pkt)->unk18.v0.x2;
                             if (mx >= -0xA0 && mn < 0xA1) {
-                                if (((PFT3_C59C *)pkt)->y0 > ((PFT3_C59C *)pkt)->y1) {
-                                    my = ((PFT3_C59C *)pkt)->y0;
-                                    mny = ((PFT3_C59C *)pkt)->y1;
+                                if (((PFT3_C59C *)pkt)->unk8.v0.y0 > ((PFT3_C59C *)pkt)->unk10.v0.y1) {
+                                    my = ((PFT3_C59C *)pkt)->unk8.v0.y0;
+                                    mny = ((PFT3_C59C *)pkt)->unk10.v0.y1;
                                 } else {
-                                    mny = ((PFT3_C59C *)pkt)->y0;
-                                    my = ((PFT3_C59C *)pkt)->y1;
+                                    mny = ((PFT3_C59C *)pkt)->unk8.v0.y0;
+                                    my = ((PFT3_C59C *)pkt)->unk10.v0.y1;
                                 }
-                                if (((PFT3_C59C *)pkt)->y2 > my) my = ((PFT3_C59C *)pkt)->y2;
-                                else if (((PFT3_C59C *)pkt)->y2 < mny) mny = ((PFT3_C59C *)pkt)->y2;
+                                if (((PFT3_C59C *)pkt)->unk18.v0.y2 > my) my = ((PFT3_C59C *)pkt)->unk18.v0.y2;
+                                else if (((PFT3_C59C *)pkt)->unk18.v0.y2 < mny) mny = ((PFT3_C59C *)pkt)->unk18.v0.y2;
                                 if (my >= -0x78 && mny < 0x79) {
                                     s32 za;
                                     u32 *otp;
@@ -3653,7 +3653,7 @@ void func_8017C59C(s32 arg0)
                                     }
                                     g.opz = za;
                                     if (code != 4) g.opz = za + 0x200;
-                                    ((PF3_C59C *)pkt)->unk4.v1.unk0 = prim->a;
+                                    ((PF3_C59C *)pkt)->unk4.v1.unk0 = prim->unk0.v0.a;
                                     otp = (u32 *)(((g.opz >> 2) << 2) + ot);
                                     *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x4000000;
                                     *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
@@ -3698,14 +3698,14 @@ void func_8017C59C(s32 arg0)
                                     }
                                     g.opz = za;
                                     if (code != 6) g.opz = za + 0x200;
-                                    *(u32 *)&((PFT3_C59C *)pkt)->x0 = *(u32 *)&tmpxy[0];
-                                    *(u32 *)&((PFT3_C59C *)pkt)->x1 = *(u32 *)&tmpxy[1];
-                                    *(u32 *)&((PFT3_C59C *)pkt)->x2 = *(u32 *)&tmpxy[2];
-                                    tp = (u32 *)prim->a;
-                                    ((PFT3_C59C *)pkt)->rgbc = tp[0];
-                                    ((PFT3_C59C *)pkt)->uvc0 = tp[1];
-                                    ((PFT3_C59C *)pkt)->uvp1 = tp[2];
-                                    ((PFT3_C59C *)pkt)->uv2 = tp[3];
+                                    *(u32 *)&((PFT3_C59C *)pkt)->unk8.v0.x0 = *(u32 *)&tmpxy[0];
+                                    *(u32 *)&((PFT3_C59C *)pkt)->unk10.v0.x1 = *(u32 *)&tmpxy[1];
+                                    *(u32 *)&((PFT3_C59C *)pkt)->unk18.v0.x2 = *(u32 *)&tmpxy[2];
+                                    tp = (u32 *)prim->unk0.v0.a;
+                                    ((PFT3_C59C *)pkt)->unk4.v0.rgbc = tp[0];
+                                    ((PFT3_C59C *)pkt)->unkC.v0.uvc0 = tp[1];
+                                    ((PFT3_C59C *)pkt)->unk14.v0.uvp1 = tp[2];
+                                    ((PFT3_C59C *)pkt)->unk1C.v0.uv2 = tp[3];
                                     otp = (u32 *)(((g.opz >> 2) << 2) + ot);
                                     *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x7000000;
                                     *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
@@ -3755,7 +3755,7 @@ void func_8017C59C(s32 arg0)
                                         if (za < zb) za = zb;
                                         g.opz = za;
                                         if (code != 0) g.opz = za + 0x200;
-                                        LOWU(((PF4_C59C *)pkt)->r0) = prim->a;
+                                        LOWU(((PF4_C59C *)pkt)->r0) = prim->unk0.v0.a;
                                         otp = (u32 *)(((g.opz >> 2) << 2) + ot);
                                         *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x5000000;
                                         *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
@@ -3813,7 +3813,7 @@ void func_8017C59C(s32 arg0)
                                         *(u32 *)&((PFT4_C59C *)pkt)->x1 = *(u32 *)&tmpxy[1];
                                         *(u32 *)&((PFT4_C59C *)pkt)->x2 = *(u32 *)&tmpxy[2];
                                         *(u32 *)&((PFT4_C59C *)pkt)->x3 = *(u32 *)&tmpxy[3];
-                                        tp = (u32 *)prim->a;
+                                        tp = (u32 *)prim->unk0.v0.a;
                                         LOWU(((PFT4_C59C *)pkt)->r0) = tp[0];
                                         LOWU(((PFT4_C59C *)pkt)->u0) = tp[1];
                                         LOWU(((PFT4_C59C *)pkt)->u1) = tp[2];
@@ -4564,10 +4564,10 @@ void func_8017E520(s32 a0) {
 
 
 void func_8017E5B8(s32 a0, s32 a1) {
-    extern struct S72 D_80185D28[];
-    extern struct S72 D_80185D2A[];
-    extern struct S72 D_80185D2C[];
-    extern struct S72 D_80185D2E[];
+    extern SVECTOR D_80185D28[];
+    extern SVECTOR D_80185D2A[];
+    extern SVECTOR D_80185D2C[];
+    extern SVECTOR D_80185D2E[];
     extern DVECTOR D_80185D5A[];
     extern s32 guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
     extern void func_80015954(s32 a0, s32 a1);
@@ -4575,19 +4575,19 @@ void func_8017E5B8(s32 a0, s32 a1) {
     Unkstruct_801202A0 *p;
     s32 i;
 
-    guess_SpawnSmallObject(0x1E, (void *)a0, D_80185D28[a1].unk0, D_80185D2A[a1].unk0,
-                  D_80185D2C[a1].unk0, 0, 0);
+    guess_SpawnSmallObject(0x1E, (void *)a0, D_80185D28[a1].vx, D_80185D2A[a1].vx,
+                  D_80185D2C[a1].vx, 0, 0);
     for (i = 0; i < 4; i++) {
         p = (Unkstruct_801202A0 *)guess_SpawnActorNoArg(0x3A6, 0);
         if (p != 0) {
             func_80015954((s32)&D_80185D28[a1], (s32)p + 4);
-            p->unkFC.u = D_80185D5A[D_80185D2E[a1].unk0].vx + (i * 170 - 341);
+            p->unkFC.u = D_80185D5A[D_80185D2E[a1].vx].vx + (i * 170 - 341);
             p->blkDC.w[0] = 0;
         }
         p = (Unkstruct_801202A0 *)guess_SpawnActorNoArg(0x3A6, 0);
         if (p != 0) {
             func_80015954((s32)&D_80185D28[a1], (s32)p + 4);
-            p->unkFC.u = D_80185D5A[D_80185D2E[a1].unk0].vx + (i * 170 - 227);
+            p->unkFC.u = D_80185D5A[D_80185D2E[a1].vx].vx + (i * 170 - 227);
             p->blkDC.w[0] = 1;
         }
     }
@@ -4600,7 +4600,7 @@ extern s32 rand(void);
 
 
 extern Unkstruct_8013B83C D_80185D6C[];
-extern struct S72 D_80185D72[];
+extern SVECTOR D_80185D72[];
 extern DVECTOR D_80185D9E[];
 
 void func_8017E70C(void) {
@@ -4612,13 +4612,13 @@ void func_8017E70C(void) {
     p = (Unkstruct_801202A0 *)guess_SpawnActorNoArg(0x3A6, 0);
     if (p != 0) {
         func_80015954((s32)&D_80185D6C[t], (s32)p + 4);
-        p->unkFC.u = D_80185D9E[D_80185D72[t].unk0].vx + (r * 170 - 341);
+        p->unkFC.u = D_80185D9E[D_80185D72[t].vx].vx + (r * 170 - 341);
         p->blkDC.w[0] = 0;
     }
     p = (Unkstruct_801202A0 *)guess_SpawnActorNoArg(0x3A6, 0);
     if (p != 0) {
         func_80015954((s32)&D_80185D6C[t], (s32)p + 4);
-        p->unkFC.u = D_80185D9E[D_80185D72[t].unk0].vx + (r * 170 - 227);
+        p->unkFC.u = D_80185D9E[D_80185D72[t].vx].vx + (r * 170 - 227);
         p->blkDC.w[0] = 1;
     }
 }

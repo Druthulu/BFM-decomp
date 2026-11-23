@@ -3786,7 +3786,7 @@ void func_8018B238(void) {
         ot = (s32 *)func_800D27DC(2, ot, D_801C0E80, 1, 0);
     }
 
-    ot = (s32 *)func_8013AB54((s32)ot, (s32)(((u32 *)aFrontOrderingTables[aD800B9A02].org) + 2),
+    ot = (s32 *)func_8013AB54((s32)ot, (s32)(((u32 *)aFrontOrderingTables[aD800B9A02].unk4.v0.org) + 2),
                               (s32)D_801C17E8, 0);
 
     if (D_80115126 == 3) {
@@ -3819,8 +3819,8 @@ void func_8018B238(void) {
     pbh = (u16 *)&guess_g_DoubleBufferIndex;
     ((PrimTag *)ot)->w = 0x02000000;
     ((PTag_S40_8018B238 *)ot)->b.addr =
-        ((PTag_S40_8018B238 *)(((u32 *)aFrontOrderingTables[*pbh].org) + 2))->b.addr;
-    ((PTag_S40_8018B238 *)(((u32 *)aFrontOrderingTables[*pbh].org) + 2))->b.addr = (u32)ot;
+        ((PTag_S40_8018B238 *)(((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org) + 2))->b.addr;
+    ((PTag_S40_8018B238 *)(((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org) + 2))->b.addr = (u32)ot;
     ot += 10;
     aD801151D0.v = (s32)ot;
 }

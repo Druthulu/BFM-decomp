@@ -10,7 +10,7 @@ void func_80175820(void)
     u32 *p2;
     S2_800B9A02 *sq;
     sq = (S2_800B9A02 *)&guess_g_DoubleBufferIndex;
-    ptr = ((u32 *)aFrontOrderingTables[sq->h].org);
+    ptr = ((u32 *)aFrontOrderingTables[sq->h].unk4.v0.org);
     old = ptr[2];
     ptr[2] = (old & 0xff000000) | (*(u32 *)(p + sq->h * 4 + 0x20) & 0xffffff);
     p2 = *(u32 **)(p + sq->h * 4 + 0x18);

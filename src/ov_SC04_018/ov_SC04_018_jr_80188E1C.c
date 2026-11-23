@@ -3310,9 +3310,9 @@ s32 *func_80189214(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
 
     pb = (u16 *)&guess_g_DoubleBufferIndex;
     c0 = ot[0];
-    ot[0] = (c0 & 0xFF000000) | (LOWU(aFrontOrderingTables[*pb].org[2]) & 0xFFFFFF);
-    LOWU(aFrontOrderingTables[*pb].org[2]) =
-        (LOWU(aFrontOrderingTables[*pb].org[2]) & 0xFF000000) | (((u32)ot) & 0xFFFFFF);
+    ot[0] = (c0 & 0xFF000000) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & 0xFFFFFF);
+    LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) =
+        (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & 0xFF000000) | (((u32)ot) & 0xFFFFFF);
 
     ot += 5;
 
@@ -3358,10 +3358,10 @@ s32 *func_80189214(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
                 *(s16 *)(q - 0xC) = ((s32 *)a3p)[2] + ((s32 *)a3p)[3] - 0xC;
                 *(s16 *)(q - 4) = eight;
                 *(s16 *)(q - 2) = eight;
-                *((u32 *)ot) = ((*(u32 *)ot) & mhi) | (LOWU(aFrontOrderingTables[*pb2].org[2]) & m24);
+                *((u32 *)ot) = ((*(u32 *)ot) & mhi) | (LOWU(aFrontOrderingTables[*pb2].unk4.v0.org[2]) & m24);
                 {
                     register u32 *op __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
-                    op = ((u32 *)aFrontOrderingTables[*pb2].org);
+                    op = ((u32 *)aFrontOrderingTables[*pb2].unk4.v0.org);
                     op[2] = (op[2] & mhi) | (((u32)ot) & m24);
                 }
                 q += 0x14;
@@ -3980,8 +3980,8 @@ void func_80189EA0(void) {
     p = *pp;
     ((PTag_8018C960_80189EA0 *)p)->b.len = 1;
     p[1] = 0xE1000015;
-    ((PTag_8018C960_80189EA0 *)p)->b.addr = ((PTag_8018C960_80189EA0 *)((u32 *)aFrontOrderingTables[*pbh].org))->b.addr;
-    ((PTag_8018C960_80189EA0 *)((u32 *)aFrontOrderingTables[*pbh].org))->b.addr = (u32)p;
+    ((PTag_8018C960_80189EA0 *)p)->b.addr = ((PTag_8018C960_80189EA0 *)((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org))->b.addr;
+    ((PTag_8018C960_80189EA0 *)((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org))->b.addr = (u32)p;
 
     p += 2;
     ((PG4_8018C960_80189EA0 *)p)->tag  = 0x08000000;
@@ -4009,15 +4009,15 @@ void func_80189EA0(void) {
     ((PG4_8018C960_80189EA0 *)p)->y3 = 120;
     ((PG4_8018C960_80189EA0 *)p)->y2 = 120;
 
-    ((PTag_8018C960_80189EA0 *)p)->b.addr = ((PTag_8018C960_80189EA0 *)((u32 *)aFrontOrderingTables[*pbh].org))->b.addr;
-    ((PTag_8018C960_80189EA0 *)((u32 *)aFrontOrderingTables[*pbh].org))->b.addr = (u32)p;
+    ((PTag_8018C960_80189EA0 *)p)->b.addr = ((PTag_8018C960_80189EA0 *)((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org))->b.addr;
+    ((PTag_8018C960_80189EA0 *)((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org))->b.addr = (u32)p;
 
     r = p + 9;                          /* 0x24 */
     p = r;                              /* COMBINE BARRIER — see header */
     ((PTag_8018C960_80189EA0 *)r)->b.len = 1;
     r[1] = 0xE1000240;
-    ((PTag_8018C960_80189EA0 *)r)->b.addr = ((PTag_8018C960_80189EA0 *)((u32 *)aFrontOrderingTables[*pbh].org))->b.addr;
-    ((PTag_8018C960_80189EA0 *)((u32 *)aFrontOrderingTables[*pbh].org))->b.addr = (u32)r;
+    ((PTag_8018C960_80189EA0 *)r)->b.addr = ((PTag_8018C960_80189EA0 *)((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org))->b.addr;
+    ((PTag_8018C960_80189EA0 *)((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org))->b.addr = (u32)r;
 
     p += 2;
     *pp = p;
@@ -4131,7 +4131,7 @@ void func_8018A224(Rec8_8018A390_8018523C *arg0, s32 arg1)
     rect[3] = 0;
     if (arg0->w != -1) {
         do {
-            func_8018A2E0(&arg0->x, *(s32 *)rect);
+            func_8018A2E0(&arg0->x.u, *(s32 *)rect);
             arg0++;
         } while (arg0->w != -1);
     }

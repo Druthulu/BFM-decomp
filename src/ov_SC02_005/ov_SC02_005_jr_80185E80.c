@@ -3298,7 +3298,7 @@ void func_8018A968(s32 a0)
     s32 i;
     s32 self = a0;
     u16 *tab;
-    struct S80190C84 local;
+    struct S8012C658 local;
     s32 v0;
     s32 v1;
     s32 *pbase;
@@ -3313,20 +3313,20 @@ void func_8018A968(s32 a0)
 
     tmp = *(u16 *)D_80195AC6;
 
-    local.f2 = -0x8C0;
-    local.f6 = 0x57;
-    local.fA = 0;
-    local.f8 = 0;
-    local.fE = 0;
-    local.f10 = 0;
+    local.unk2.s = -0x8C0;
+    local.unk6.s = 0x57;
+    local.unkA.s = 0;
+    local.unk8.s = 0;
+    local.unkE.s = 0;
+    local.unk10 = 0;
 
     pos = tmp - 0xA8;
 
     for (; i < 6; i++) {
         v0 = tab[0];
-        local.f4 = pos;
+        local.unk4.s = pos;
         v0 = v0 + 0xE4;
-        local.f0 = v0;
+        local.unk0.s = v0;
         v1 = func_8012C51C(&local, 0);
         *p0 = v1;
         if (v1 != 0) {
@@ -3335,9 +3335,9 @@ void func_8018A968(s32 a0)
         }
 
         v0 = tab[-1];
-        local.f4 = pos;
+        local.unk4.s = pos;
         v0 = v0 - 0x114;
-        local.f0 = v0;
+        local.unk0.s = v0;
         v1 = func_8012C51C(&local, 0);
         *p1 = v1;
         if (v1 != 0) {
@@ -5417,7 +5417,7 @@ void func_8018D608(s32 a0)
 {
     s32 s0;
     s32 *counter;
-    struct S80190C84 local_struct;
+    struct S8012C658 local_struct;
     s32 v0;
     u16 *val;
 
@@ -5430,22 +5430,22 @@ void func_8018D608(s32 a0)
         return;
     }
 
-    local_struct.f6 = 0x58;
-    local_struct.f0 = -0x50;
-    local_struct.f2 = -0x802;
-    local_struct.f4 = -0xF80;
-    local_struct.fA = 0;
-    local_struct.f8 = 0;
-    local_struct.fC = 0;
+    local_struct.unk6.s = 0x58;
+    local_struct.unk0.s = -0x50;
+    local_struct.unk2.s = -0x802;
+    local_struct.unk4.s = -0xF80;
+    local_struct.unkA.s = 0;
+    local_struct.unk8.s = 0;
+    local_struct.unkC.s = 0;
 
     v0 = func_8012C750((s32)&local_struct);
 
-    local_struct.f6 = 0x59;
-    local_struct.f0 = -0x70;
-    local_struct.f4 = 0;
-    local_struct.f2 = 0;
-    local_struct.fE = 0;
-    local_struct.f10 = 0;
+    local_struct.unk6.s = 0x59;
+    local_struct.unk0.s = -0x70;
+    local_struct.unk4.s = 0;
+    local_struct.unk2.s = 0;
+    local_struct.unkE.s = 0;
+    local_struct.unk10 = 0;
 
     func_8012C51C(&local_struct, v0);
 

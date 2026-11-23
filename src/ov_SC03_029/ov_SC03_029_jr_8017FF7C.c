@@ -4053,7 +4053,7 @@ void func_80182050(u8 *a0, u8 *a1) {
     temp[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
     temp[2] = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
 
-    temp[0] += ((Rec8_8018A390_8018523C *)a1)->x;
+    temp[0] += ((Rec8_8018A390_8018523C *)a1)->x.u;
     temp[1] += ((Rec8_8018A390_8018523C *)a1)->y;
     temp[2] += ((Rec8_8018A390_8018523C *)a1)->z;
 

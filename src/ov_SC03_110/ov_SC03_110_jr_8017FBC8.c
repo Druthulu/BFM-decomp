@@ -3528,25 +3528,25 @@ extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
 extern s32 func_8012C51C(void *a0, s32 a1);
 
 void func_80180E10(s32 arg0) {
-    struct S80190C84 loc;
+    struct S8012C658 loc;
     u32 buf[2];
     s32 i;
     u32 *bp;
 
     i = 0;
     bp = buf;
-    loc.f6 = 0x33;
-    loc.fA = 0;
-    loc.f8 = 0;
-    loc.f10 = 0;
-    loc.fE = 0;
-    loc.fC = 0x7FFF;
+    loc.unk6.s = 0x33;
+    loc.unkA.s = 0;
+    loc.unk8.s = 0;
+    loc.unk10 = 0;
+    loc.unkE.s = 0;
+    loc.unkC.s = 0x7FFF;
 
     while (i < 5) {
         func_8012B0B4(bp, rand() % 4096, rand() % 64);
-        loc.f0 = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u + *(s32 *)buf;
-        loc.f2 = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u - 0x60;
-        loc.f4 = ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u + (*(s32 *)buf >> 16);
+        loc.unk0.s = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u + *(s32 *)buf;
+        loc.unk2.s = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u - 0x60;
+        loc.unk4.s = ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u + (*(s32 *)buf >> 16);
         func_8012C51C(&loc, arg0);
         i++;
     }

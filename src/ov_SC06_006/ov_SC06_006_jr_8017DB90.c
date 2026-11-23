@@ -3726,7 +3726,7 @@ void func_8017F074(void *arg0)
         *(s16 *)(prim + 0x16) = 120;            /* y3 */
         *(s16 *)(prim + 0x14) = 160;            /* x3 */
         *(u8 *)(prim + 7) = 0x2A;               /* POLY_F4, semi-transparent */
-        AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].org) + (e->f2 * 4), prim);
+        AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (e->f2 * 4), prim);
         func_8012E28C(e->f2, e->f0);
     }
 }

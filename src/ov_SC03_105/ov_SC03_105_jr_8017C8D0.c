@@ -3596,7 +3596,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 
 void func_8017EE34(s32 a0) {
     s32 s0 = a0;
-    Local_8017EE34 local;
+    struct S8012C658 local;
     u16 t6, tA, tE;
     s32 fc;
     u16 cnt;
@@ -3629,15 +3629,15 @@ void func_8017EE34(s32 a0) {
                 v1 = CAST_SIGN(u16, s0, 0xFE);
                 ((Unkstruct_801202A0 *)s0)->blkDC.f.extC.kSC03_105_8017EC5C.unkE0 = v0;
                 ((Unkstruct_801202A0 *)s0)->unk1C.s = 3;
-                local.f0 = v1;
-                local.f1 = CAST_SIGN(u16, s0, 0x100);
-                local.f2 = CAST_SIGN(u16, s0, 0x102);
-                local.f3 = 0x171;
-                local.f4 = 1;
-                local.f5 = 0;
-                local.f6 = 0x7FFF;
-                local.f7 = CAST_SIGN(u16, s0, 0xFC);
-                local.f8 = (((Unkstruct_801202A0 *)s0)->blkDC.f.extC.kSC03_105_8017EC5C.unkE0 << 11) + 0x1000;
+                local.unk0.u = v1;
+                local.unk2.u = CAST_SIGN(u16, s0, 0x100);
+                local.unk4.u = CAST_SIGN(u16, s0, 0x102);
+                local.unk6.u = 0x171;
+                local.unk8.u = 1;
+                local.unkA.u = 0;
+                local.unkC.u = 0x7FFF;
+                local.unkE.u = CAST_SIGN(u16, s0, 0xFC);
+                local.unk10 = (((Unkstruct_801202A0 *)s0)->blkDC.f.extC.kSC03_105_8017EC5C.unkE0 << 11) + 0x1000;
                 func_8012C51C(&local, s0);
             }
         }
@@ -4329,11 +4329,11 @@ void func_8017FF54(void *a0) {
 
 
 void func_8017FF90(s32 arg0) {
-    extern Rec12 D_8018DE74[];
+    extern RecDA34 D_8018DE74[];
     s32 v1;
 
     v1 = ((Unkstruct_8011DB30 *)arg0)->unk20.val;
-    *(Rec12 **)(v1 + 0x20) = D_8018DE74;
+    *(RecDA34 **)(v1 + 0x20) = D_8018DE74;
     ((Unkstruct_800B5BD8 *)v1)->head.unk24.b.unk27.u = 0x6D;
     ((Unkstruct_800B5BD8 *)v1)->head.unk28.w.unk28.u = 0x3CD;
     ((Unkstruct_800B5BD8 *)v1)->head.unk28.w.unk2A.u = 0x1A0;
@@ -4859,7 +4859,7 @@ void func_80180ABC(s32 a0)
     s32 s1 = a0;
     s32 sp18[3];
     s32 sp28[2];
-    struct S80190C84 local;
+    struct S8012C658 local;
     u16 sc;
     s32 v;
     u16 t0;
@@ -4945,17 +4945,17 @@ void func_80180ABC(s32 a0)
         func_80182BD8(s1, D_8018E61C, 4, 1);
         if (*(s32 *)(s1 + 0x1C) % 50 == 0) {
             if (*(s32 *)(s1 + 0xE4) != 0) {
-                local.f0 = *(u16 *)(s1 + 0x6);
-                local.f2 = *(u16 *)(s1 + 0xA);
-                local.f4 = *(u16 *)(s1 + 0xE);
-                local.f6 = 0x171;
-                local.f8 = 0;
-                local.fA = 0;
-                local.fC = 0x7FFF;
-                local.fE = 0x400;
-                local.f10 = 0x4000;
+                local.unk0.s = *(u16 *)(s1 + 0x6);
+                local.unk2.s = *(u16 *)(s1 + 0xA);
+                local.unk4.s = *(u16 *)(s1 + 0xE);
+                local.unk6.s = 0x171;
+                local.unk8.s = 0;
+                local.unkA.s = 0;
+                local.unkC.s = 0x7FFF;
+                local.unkE.s = 0x400;
+                local.unk10 = 0x4000;
                 func_8012C51C(&local, s1);
-                local.fE = -0x400;
+                local.unkE.s = -0x400;
                 func_8012C51C(&local, s1);
                 *(s32 *)(s1 + 0xE4) = *(s32 *)(s1 + 0xE4) - 1;
             }

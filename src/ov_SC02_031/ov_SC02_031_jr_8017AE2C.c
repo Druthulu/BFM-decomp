@@ -5688,7 +5688,7 @@ void func_8017F5B4(s32 arg0, s32 arg1, s32 arg2)
                 mxc = xmx1;
                 if (mxc < xmx2) mxc = xmx2;
                 if ((s16)mxc >= -0x6E && (s16)mnc < 0x6F) {
-                    prim = (Blk12 *)part->prim;
+                    prim = (Blk12 *)part->unk10.v0.prim;
                     nprim = part->nprim;
                     for (i = 0; i < nprim; i++, prim++) {
                         w = prim->b;
@@ -5747,35 +5747,35 @@ void func_8017F5B4(s32 arg0, s32 arg1, s32 arg2)
                                                 ATTEN(c1, x1, y1, z1);
                                                 ATTEN(c2, x2, y2, z2);
 
-                                                *(u32 *)&((PolyGT3 *)pkt)->unk8.v0.x0 = *(u32 *)&tmpxy[0];
-                                                *(u32 *)&((PolyGT3 *)pkt)->unk14.v0.x1 = *(u32 *)&tmpxy[1];
-                                                *(u32 *)&((PolyGT3 *)pkt)->unk20.v0.x2 = *(u32 *)&tmpxy[2];
-                                                tp = (u32 *)prim->a;
+                                                *(u32 *)&((PolyGT3 *)pkt)->unk8.v0.unk8.v0.x0 = *(u32 *)&tmpxy[0];
+                                                *(u32 *)&((PolyGT3 *)pkt)->unk14.v0.unk14.v0.x1 = *(u32 *)&tmpxy[1];
+                                                *(u32 *)&((PolyGT3 *)pkt)->unk20.v0.unk20.v0.x2 = *(u32 *)&tmpxy[2];
+                                                tp = (u32 *)prim->unk0.v0.a;
                                                 cb = (tp[0] & 0x2000000) | 0x34000000;
                                                 rgbw = cb | c0 | (c0 << 8) | 0x800000;
-                                                ((PolyGT3 *)pkt)->rgb0 = rgbw;
+                                                ((PolyGT3 *)pkt)->unk4.v0.rgb0 = rgbw;
                                                 rgbw = cb | c1 | (c1 << 8) | 0x800000;
-                                                ((PolyGT3 *)pkt)->rgb1 = rgbw;
+                                                ((PolyGT3 *)pkt)->unk10.v0.rgb1 = rgbw;
                                                 rgbw = cb | c2 | (c2 << 8) | 0x800000;
-                                                ((PolyGT3 *)pkt)->rgb2 = rgbw;
-                                                ((PolyGT3 *)pkt)->unkC.v0.uv0 = tp[1];
-                                                ((PolyGT3 *)pkt)->unk18.v0.uv1 = tp[2];
-                                                ((PolyGT3 *)pkt)->uv2 = tp[3];
+                                                ((PolyGT3 *)pkt)->unk1C.v0.rgb2 = rgbw;
+                                                ((PolyGT3 *)pkt)->unkC.v0.unkC.v0.uv0 = tp[1];
+                                                ((PolyGT3 *)pkt)->unk18.v0.unk18.v0.uv1 = tp[2];
+                                                ((PolyGT3 *)pkt)->unk24.v0.uv2 = tp[3];
                                                 otp = (u32 *)(((g.opz >> 2) << 2) + ot);
                                                 *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x9000000;
                                                 *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
                                                 pkt += 0x28;
                                             } else {
                                                 u32 *otp;
-                                                *(u32 *)&((PolyFT3 *)pkt)->x0 = *(u32 *)&tmpxy[0];
-                                                *(u32 *)&((PolyFT3 *)pkt)->x1 = *(u32 *)&tmpxy[1];
-                                                *(u32 *)&((PolyFT3 *)pkt)->x2 = *(u32 *)&tmpxy[2];
-                                                tp = (u32 *)prim->a;
+                                                *(u32 *)&((PolyFT3 *)pkt)->unk8.v0.x0 = *(u32 *)&tmpxy[0];
+                                                *(u32 *)&((PolyFT3 *)pkt)->unk10.v0.x1 = *(u32 *)&tmpxy[1];
+                                                *(u32 *)&((PolyFT3 *)pkt)->unk18.v0.x2 = *(u32 *)&tmpxy[2];
+                                                tp = (u32 *)prim->unk0.v0.a;
                                                 cb = (tp[0] & 0xFF000000) | col;
-                                                ((PolyFT3 *)pkt)->rgbc = cb;
-                                                ((PolyFT3 *)pkt)->uvc0 = tp[1];
-                                                ((PolyFT3 *)pkt)->uvp1 = tp[2];
-                                                ((PolyFT3 *)pkt)->uv2 = tp[3];
+                                                ((PolyFT3 *)pkt)->unk4.v0.rgbc = cb;
+                                                ((PolyFT3 *)pkt)->unkC.v0.uvc0 = tp[1];
+                                                ((PolyFT3 *)pkt)->unk14.v0.uvp1 = tp[2];
+                                                ((PolyFT3 *)pkt)->unk1C.v0.uv2 = tp[3];
                                                 otp = (u32 *)(((g.opz >> 2) << 2) + ot);
                                                 *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x7000000;
                                                 *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
@@ -5841,25 +5841,25 @@ void func_8017F5B4(s32 arg0, s32 arg1, s32 arg2)
                                                     ATTEN(c2, x2, y2, z2);
                                                     ATTEN(c3, x3, y3, z3);
 
-                                                    *(u32 *)&((PolyGT4 *)pkt)->x0 = *(u32 *)&tmpxy[0];
-                                                    *(u32 *)&((PolyGT4 *)pkt)->x1 = *(u32 *)&tmpxy[1];
-                                                    *(u32 *)&((PolyGT4 *)pkt)->x2 = *(u32 *)&tmpxy[2];
-                                                    gte_stsxy((long *)&((PolyGT4 *)pkt)->x3);
-                                                    tp = (u32 *)prim->a;
+                                                    *(u32 *)&((PolyGT4 *)pkt)->x0.s = *(u32 *)&tmpxy[0];
+                                                    *(u32 *)&((PolyGT4 *)pkt)->x1.s = *(u32 *)&tmpxy[1];
+                                                    *(u32 *)&((PolyGT4 *)pkt)->x2.s = *(u32 *)&tmpxy[2];
+                                                    gte_stsxy((long *)&((PolyGT4 *)pkt)->unk2C.v0.x3);
+                                                    tp = (u32 *)prim->unk0.v0.a;
                                                     cb = (tp[0] & 0x2000000) | 0x3C000000;
                                                     rgbw = cb | c0 | (c0 << 8) | 0x800000;
-                                                    ((PolyGT4 *)pkt)->rgb0 = rgbw;
+                                                    ((PolyGT4 *)pkt)->unk4.v0.rgb0 = rgbw;
                                                     rgbw = cb | c1 | (c1 << 8) | 0x800000;
-                                                    ((PolyGT4 *)pkt)->rgb1 = rgbw;
+                                                    ((PolyGT4 *)pkt)->unk10.v0.rgb1 = rgbw;
                                                     rgbw = cb | c2 | (c2 << 8) | 0x800000;
-                                                    ((PolyGT4 *)pkt)->rgb2 = rgbw;
+                                                    ((PolyGT4 *)pkt)->unk1C.v0.rgb2 = rgbw;
                                                     rgbw = cb | c3 | (c3 << 8) | 0x800000;
-                                                    ((PolyGT4 *)pkt)->rgb3 = rgbw;
-                                                    ((PolyGT4 *)pkt)->uv0 = tp[1];
-                                                    ((PolyGT4 *)pkt)->uv1 = tp[2];
+                                                    ((PolyGT4 *)pkt)->unk28.v0.rgb3 = rgbw;
+                                                    ((PolyGT4 *)pkt)->unkC.v0.uv0 = tp[1];
+                                                    ((PolyGT4 *)pkt)->unk18.v0.uv1 = tp[2];
                                                     uvw = tp[3];
-                                                    ((PolyGT4 *)pkt)->uv2 = uvw;
-                                                    ((PolyGT4 *)pkt)->uv3 = uvw >> 16;
+                                                    ((PolyGT4 *)pkt)->unk24.v0.uv2 = uvw;
+                                                    ((PolyGT4 *)pkt)->unk30.v0.uv3 = uvw >> 16;
                                                     otp = (u32 *)(((g.opz >> 2) << 2) + ot);
                                                     *(u32 *)pkt = (*otp & 0xFFFFFF) | 0xC000000;
                                                     *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
@@ -5869,7 +5869,7 @@ void func_8017F5B4(s32 arg0, s32 arg1, s32 arg2)
                                                     *(u32 *)&((POLY_FT4 *)pkt)->x0 = *(u32 *)&tmpxy[0];
                                                     *(u32 *)&((POLY_FT4 *)pkt)->x1 = *(u32 *)&tmpxy[1];
                                                     *(u32 *)&((POLY_FT4 *)pkt)->x2 = *(u32 *)&tmpxy[2];
-                                                    tp = (u32 *)prim->a;
+                                                    tp = (u32 *)prim->unk0.v0.a;
                                                     cb = (tp[0] & 0xFF000000) | col;
                                                     LOWU(((POLY_FT4 *)pkt)->r0) = cb;
                                                     LOWU(((POLY_FT4 *)pkt)->u0) = tp[1];
@@ -6517,14 +6517,14 @@ extern void func_80016A3C(void *a0);
        /* 0x1c */
 
 void func_80181E88(void *a0) {
-    Prim_80181E88 p;
+    Src_80016A7C p;
 
-    p.f00 = *(CVECTOR *)a0;
-    p.f08 = *(CVECTOR *)((u8 *)a0 + 4);
-    p.f04 = 1;
-    p.f10 = 0x808080;
-    p.f14 = 0;
-    p.f18 = 0x50000000;
+    p.unk0.v2.unk0 = *(CVECTOR *)a0;
+    p.unk0.v2.unk8 = *(CVECTOR *)((u8 *)a0 + 4);
+    p.unk0.v2.unk4 = 1;
+    p.unk10.v0.rgb0 = 0x808080;
+    p.unk14.v0.rgb1 = 0;
+    p.attr.u = 0x50000000;
     func_80016A3C(&p);
 }
 

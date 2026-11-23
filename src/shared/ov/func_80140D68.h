@@ -38,8 +38,8 @@ s32 *func_80140D68(out, src, idx, dx, ofs)
     *(s16 *)((u8 *)out + 0x12) = 0x10;
     *(s16 *)((u8 *)out + 0x10) = 0x10;
 
-    ((PTag_80140D68 *)out)->b.addr = *(u32 *)((PTag_80140D68 *)((((u32 *)aFrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].org)) + 2));
-    ((PTag_80140D68 *)((((u32 *)aFrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].org)) + 2))->b.addr = (u32)out;
+    ((PTag_80140D68 *)out)->b.addr = *(u32 *)((PTag_80140D68 *)((((u32 *)aFrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org)) + 2));
+    ((PTag_80140D68 *)((((u32 *)aFrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org)) + 2))->b.addr = (u32)out;
 
     return out + 5;
 }

@@ -7308,7 +7308,7 @@ s32 a0;
     if (((Unkstruct_801202A0 *)a0)->extD.kSC02_026_8017E130.unk100.s <= ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk18.s) {
         ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk18.s = ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk1A.s = ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk1C.s = ((Unkstruct_801202A0 *)a0)->extD.kSC02_026_8017E130.unk100.s;
         ((Unkstruct_801202A0 *)a0)->unk2.u = 1;
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = ((Unkstruct_8017E654_4 *)*(s32 *)(a0 + 0x78))->unk2;
+        ((Unkstruct_801202A0 *)a0)->unk5C.u = ((Elem52_801B5094 *)*(s32 *)(a0 + 0x78))->unk2;
         ((Unkstruct_801202A0 *)a0)->unk76.u = *(u16 *)((Unkstruct_801202A0 *)a0)->unk78;
         ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_026_8017E130.unkE0 &= ~1;
         if (!(((Unkstruct_801202A0 *)a0)->unk70.u & 1)) {

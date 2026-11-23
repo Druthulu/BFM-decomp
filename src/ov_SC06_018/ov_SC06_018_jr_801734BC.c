@@ -3234,11 +3234,11 @@ void func_80176218(s32 param_1)
         }
         guess_g_HudShownHp = nv;
         *(u16 *)(flag + 0x3C) = 1;
-        ((Unkstruct_80078E78 *)cach)->hp_max = CAST_ALIAS(u16, cur, 0x3A);
+        ((Unkstruct_80078E78 *)cach)->hp_max.u = CAST_ALIAS(u16, cur, 0x3A);
         goto L328;
     }
     if (ne) {
-        ((Unkstruct_8011F7A8 *)st)->unk48.hp_max  = sA;
+        ((Unkstruct_8011F7A8 *)st)->unk48.hp_max.u  = sA;
         ((Unkstruct_8011F7A8 *)st)->unk11C = 1;
     } else {
         ((Unkstruct_8011F7A8 *)st)->unk11C = 0;
@@ -3248,8 +3248,8 @@ L328:
 L340:
 
     /* ---- block 2: pair 0x3E/0x40 ---- */
-    sA = ((Unkstruct_80078E78 *)cur)->bp_max;
-    t = (sA != ((Unkstruct_80078E78 *)cach)->bp_max);
+    sA = ((Unkstruct_80078E78 *)cur)->bp_max.u;
+    t = (sA != ((Unkstruct_80078E78 *)cach)->bp_max.u);
     if (CAST_SIGN(u16, cach, 0x40) == CAST_SIGN(u16, cur, 0x40)) {
         ne = t;
         if (ne == 0 && *(u16 *)(flag + 0x40) == 0) goto L444;
@@ -3265,11 +3265,11 @@ L340:
         }
         ((Unkstruct_80078E78 *)cach)->bp_current.s = nc;
         *(u16 *)(flag + 0x40) = 1;
-        ((Unkstruct_80078E78 *)cach)->bp_max = ((Unkstruct_80078E78 *)cur)->bp_max;
+        ((Unkstruct_80078E78 *)cach)->bp_max.u = ((Unkstruct_80078E78 *)cur)->bp_max.u;
         goto L3E8;
     }
     if (ne) {
-        ((Unkstruct_80078E78 *)cach)->bp_max = sA;
+        ((Unkstruct_80078E78 *)cach)->bp_max.u = sA;
         *(u16 *)(flag + 0x40) = 1;
     } else {
         *(u16 *)(flag + 0x40) = 0;
@@ -3290,33 +3290,33 @@ L3E8:
 L444:
 
     /* ---- block 3: field 0x14 (s32) ---- */
-    if (((Unkstruct_80078E78 *)cach)->gold == ((Unkstruct_80078E78 *)cur)->gold) {
+    if (((Unkstruct_80078E78 *)cach)->gold.s == ((Unkstruct_80078E78 *)cur)->gold.s) {
         if (*(s32 *)(flag + 0x14) == 0) goto L4D0;
         *(s32 *)(flag + 0x14) = 0;
         goto L4A8;
     } else {
-        s32 d = ((Unkstruct_80078E78 *)cur)->gold - ((Unkstruct_80078E78 *)cach)->gold;
+        s32 d = ((Unkstruct_80078E78 *)cur)->gold.s - ((Unkstruct_80078E78 *)cach)->gold.s;
         s32 nd;
         if (d > 0) {
-            if (d < 10) nd = ((Unkstruct_80078E78 *)cach)->gold + 1;
-            else        nd = ((Unkstruct_80078E78 *)cach)->gold + 10;
+            if (d < 10) nd = ((Unkstruct_80078E78 *)cach)->gold.s + 1;
+            else        nd = ((Unkstruct_80078E78 *)cach)->gold.s + 10;
         } else {
-            if (d < -9) nd = ((Unkstruct_80078E78 *)cach)->gold - 10;
-            else        nd = ((Unkstruct_80078E78 *)cach)->gold - 1;
+            if (d < -9) nd = ((Unkstruct_80078E78 *)cach)->gold.s - 10;
+            else        nd = ((Unkstruct_80078E78 *)cach)->gold.s - 1;
         }
-        ((Unkstruct_80078E78 *)cach)->gold = nd;
+        ((Unkstruct_80078E78 *)cach)->gold.s = nd;
         *(s32 *)(flag + 0x14) = 1;
     }
 L4A8:
     {
-        u32 r = guess_IntToBcd(((Unkstruct_80078E78 *)cach)->gold, 0);
+        u32 r = guess_IntToBcd(((Unkstruct_80078E78 *)cach)->gold.s, 0);
         func_80177F84(*(s32 *)(((param_1 << 16) >> 14) + st + 0x18) + 0x208, r);
     }
 L4D0:
 
     /* ---- block 4: field 0x34 (u16) + 0x42 (u8) ---- */
-    if (((Unkstruct_80078E78 *)cur)->dayCounter != ((Unkstruct_80078E78 *)cach)->dayCounter) {
-        ((Unkstruct_80078E78 *)cach)->dayCounter = ((Unkstruct_80078E78 *)cur)->dayCounter;
+    if (((Unkstruct_80078E78 *)cur)->dayCounter.u != ((Unkstruct_80078E78 *)cach)->dayCounter.u) {
+        ((Unkstruct_80078E78 *)cach)->dayCounter.u = ((Unkstruct_80078E78 *)cur)->dayCounter.u;
         *(u16 *)(flag + 0x34) = 1;
         ((Unkstruct_80078E78 *)cach)->dayOfWeek = ((Unkstruct_80078E78 *)cur)->dayOfWeek;
     } else {
@@ -3326,7 +3326,7 @@ L4D0:
     {
         u16 e = 999;
         s16 r;
-        if (((Unkstruct_80078E78 *)cach)->dayCounter < 1000) e = ((Unkstruct_80078E78 *)cach)->dayCounter;
+        if (((Unkstruct_80078E78 *)cach)->dayCounter.u < 1000) e = ((Unkstruct_80078E78 *)cach)->dayCounter.u;
         r = (s16)guess_IntToBcd((s16)e, 4);
         func_80177DA8(*(s32 *)(((param_1 << 16) >> 14) + st + 0x18) + 0x294,
                       (s32)r, ((Unkstruct_80078E78 *)cach)->dayOfWeek);
@@ -3334,8 +3334,8 @@ L4D0:
 L558:
 
     /* ---- block 5: field 0x1A (s16) ---- */
-    if (((Unkstruct_80078E78 *)cach)->unk1A != ((Unkstruct_80078E78 *)cur)->unk1A) {
-        ((Unkstruct_80078E78 *)cach)->unk1A = ((Unkstruct_80078E78 *)cur)->unk1A;
+    if (((Unkstruct_80078E78 *)cach)->unk18.v0.unk1A != ((Unkstruct_80078E78 *)cur)->unk18.v0.unk1A) {
+        ((Unkstruct_80078E78 *)cach)->unk18.v0.unk1A = ((Unkstruct_80078E78 *)cur)->unk18.v0.unk1A;
         *(s16 *)(flag + 0x1A) = 1;
     } else {
         if (*(s16 *)(flag + 0x1A) == 0) goto L63C;

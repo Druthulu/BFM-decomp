@@ -165,7 +165,7 @@ extern s32 D_801DAA14[];
 extern u8 D_801DA9C1;
 extern u8 D_801DAB2E;
 extern u8 D_801DAA9C;
-extern Rec12 D_80187484[];
+extern RecDA34 D_80187484[];
 extern Rec9 D_8018744C[];
 extern u8 D_801DAA78;  /* canonical (§8d); Rec9 block-move via cast-at-use */
 
@@ -182,9 +182,9 @@ void func_8013CB84(void) {
 
     D_801DAAA0 = 0;
     if (D_801D9590 == 0 && s0 != D_801D9588) {
-        ta = D_80187484[s0].a;
-        tb = D_80187484[s0].b;
-        tc = D_80187484[s0].c;
+        ta = D_80187484[s0].unk0.v1.unk0;
+        tb = D_80187484[s0].unk4.v1.unk0;
+        tc = D_80187484[s0].unk8.v1.unk0;
         D_801D9588 = s0;
         D_801DA9C1 = tc;
         D_801DAB2E = ta;
@@ -521,7 +521,7 @@ extern void *D_801D9578;
 void func_8013D53C(void *arg0v) {
 
     extern Rec9 D_8018744C[];
-    extern Rec12 D_80187484[];
+    extern RecDA34 D_80187484[];
     extern u8 guess_g_DayPeriod; // Names ledger: config/names.tsv guess_g_DayPeriod
     extern u8 D_801DAA78;
     extern s32 D_801D9594;
@@ -1764,7 +1764,7 @@ extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_Men
 extern Hw4    D_8011516A[];
 extern u8     D_80078EC0;
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern Rec20  guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+extern GsOT  guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
 extern Blk60  D_8018751C[];
 extern Blk20  D_8018781C[];
 extern Prim4  D_8018791C[];
@@ -1778,7 +1778,7 @@ extern s16    D_80187E96;
 void func_8013FAF8(s16 arg0, s16 arg1) {
 
     extern Hw4    D_8011516A[];
-    extern Rec20  guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+    extern GsOT  guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
     extern Blk60  D_8018751C[];
     extern Blk20  D_8018781C[];
     extern Prim4  D_8018791C[];
@@ -1854,9 +1854,9 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         func_8005A600((s32)ot, 0, 0, 0x15, 0);
         flag3 = flag;
         *ot = 0x2000000;
-        *ot = (guess_g_FrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].f4[2] & 0xFFFFFF) | 0x2000000;
-        guess_g_FrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].f4[2] =
-            (guess_g_FrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].f4[2] & 0xFF000000) | ((u32)ot & 0xFFFFFF);
+        *ot = (guess_g_FrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v1.unk0[2] & 0xFFFFFF) | 0x2000000;
+        guess_g_FrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v1.unk0[2] =
+            (guess_g_FrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v1.unk0[2] & 0xFF000000) | ((u32)ot & 0xFFFFFF);
         ot = func_800D29F8(flag3,
                            func_800D27DC(flag3 != 0, ot + 10, &D_8018751C[i], 8, D_8011516A[i].vx),
                            &D_8018781C[i], 2, D_8011516A[i].vx);
@@ -1866,7 +1866,7 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         ot = func_80137D08(ot, &guess_g_FrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex], 2);
     }
     if (*pp != 0 && D_80187E96 != 0) {
-        ot = func_8013AB54(ot, guess_g_FrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].f4 + 2, (s32)(pp - 2), 0x8000);
+        ot = func_8013AB54(ot, guess_g_FrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v1.unk0 + 2, (s32)(pp - 2), 0x8000);
     }
     guess_g_MenuPacketPtr = (s32)ot;
 }
@@ -2363,11 +2363,11 @@ u32 mhi;
             size = 8;
             *((s16 *) (q - 2)) = size;
             *((s16 *) (q - 4)) = size;
-            *((u32 *) ot) = ((*((u32 *) ot)) & mhi) | (LOWU(aFrontOrderingTables[*pb].org[2]) & m24);
+            *((u32 *) ot) = ((*((u32 *) ot)) & mhi) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & m24);
             {
 u32 *op;
 u32 w;
-              op = ((u32 *)aFrontOrderingTables[*pb].org);
+              op = ((u32 *)aFrontOrderingTables[*pb].unk4.v0.org);
               w = op[2];
               w &= mhi;
               w |= ((u32) ot) & m24;
@@ -2618,7 +2618,7 @@ int func_80141100(int param_1)
  * sibling failed `parse error before '*'`, a 0/137 sweep that reads as a codegen wall. They are
  * removed here because gcc-2.7.2 rejects a REPEATED typedef even when identical (the lesson
  * already recorded at the foot of engine_types.h); leaving both copies broke this very TU. */
-#define OT_1412A8            ((u32 *)aFrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].org)
+#define OT_1412A8            ((u32 *)aFrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org)
 #define getaddr_1412A8(t)    (((PTag_1412A8 *)(t))->b.addr)
 #define setaddr_1412A8(t, v) (((PTag_1412A8 *)(t))->b.addr = (u32)(v))
 #define addPrim_1412A8(ot, p) (setaddr_1412A8(p, getaddr_1412A8(ot)), setaddr_1412A8(ot, p))

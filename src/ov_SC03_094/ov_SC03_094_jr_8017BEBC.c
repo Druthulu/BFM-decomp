@@ -5704,16 +5704,16 @@ void func_80181CD0(s32 a0) {
     if (++((Unkstruct_8011DB30 *)a0)->unk1C.s < 0x1F) {
         return;
     }
-    sp10.x = ((Unkstruct_8011DB30 *)a0)->unk4.i.hi.u;
-    sp10.y = ((Unkstruct_8011DB30 *)a0)->unk8.i.hi.u;
+    sp10.unk0.s = ((Unkstruct_8011DB30 *)a0)->unk4.i.hi.u;
+    sp10.unk2.s = ((Unkstruct_8011DB30 *)a0)->unk8.i.hi.u;
     vz = ((Unkstruct_8011DB30 *)a0)->unkC.i.hi.u;
-    sp10.type = 0x17F;
-    sp10.sub = 0x8000;
-    sp10.pad_A = 0;
-    sp10.extra = 0;
-    sp10.pad_E = 0;
-    sp10.flag = 0x7FFF;
-    sp10.z = vz;
+    sp10.unk6.s = 0x17F;
+    sp10.unk8.u = 0x8000;
+    sp10.unkA.s = 0;
+    sp10.unk10 = 0;
+    sp10.unkE.s = 0;
+    sp10.unkC.s = 0x7FFF;
+    sp10.unk4.s = vz;
     func_8012C51C(&sp10, CAST_WIDTH(s32, a0, 0x24));
     func_801292C8((u8 *)a0);
 }
@@ -6199,7 +6199,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern s32 D_801AE690;
     void func_80182C88(void *arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2.s = 1;
-        ((Unkstruct_801202A0 *)arg0)->unk5C.s = ((Unkstruct_80180EAC_2 *)*(s32 *)((char *)arg0 + 0x78))->unk2;
+        ((Unkstruct_801202A0 *)arg0)->unk5C.s = ((Elem52_801B5094 *)*(s32 *)((char *)arg0 + 0x78))->unk2;
         ((void (*)(s32 *, s32))guess_StartActorSequence)(arg0, &D_801AE690);
     }
 

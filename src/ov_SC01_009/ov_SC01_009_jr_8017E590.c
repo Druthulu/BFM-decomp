@@ -3000,9 +3000,9 @@ s32 *func_8017E7DC(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
 
     pb = (u16 *)&guess_g_DoubleBufferIndex;
     c0 = ot[0];
-    ot[0] = (c0 & 0xFF000000) | (LOWU(aFrontOrderingTables[*pb].org[2]) & 0xFFFFFF);
-    LOWU(aFrontOrderingTables[*pb].org[2]) =
-        (LOWU(aFrontOrderingTables[*pb].org[2]) & 0xFF000000) | (((u32)ot) & 0xFFFFFF);
+    ot[0] = (c0 & 0xFF000000) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & 0xFFFFFF);
+    LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) =
+        (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & 0xFF000000) | (((u32)ot) & 0xFFFFFF);
 
     ot += 5;
 
@@ -3048,10 +3048,10 @@ s32 *func_8017E7DC(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
                 *(s16 *)(q - 0xC) = ((s32 *)a3p)[2] + ((s32 *)a3p)[3] - 0xD;
                 *(s16 *)(q - 4) = eight;
                 *(s16 *)(q - 2) = eight;
-                *((u32 *)ot) = ((*(u32 *)ot) & mhi) | (LOWU(aFrontOrderingTables[*pb2].org[2]) & m24);
+                *((u32 *)ot) = ((*(u32 *)ot) & mhi) | (LOWU(aFrontOrderingTables[*pb2].unk4.v0.org[2]) & m24);
                 {
                     register u32 *op __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-priority
-                    op = ((u32 *)aFrontOrderingTables[*pb2].org);
+                    op = ((u32 *)aFrontOrderingTables[*pb2].unk4.v0.org);
                     op[2] = (op[2] & mhi) | (((u32)ot) & m24);
                 }
                 q += 0x14;
@@ -3447,23 +3447,23 @@ extern s32 func_8012C51C(void *a0, s32 a1);
 
 void func_8017F39C(s32 arg0)
 {
-    struct S80190C84 rec;
+    struct S8012C658 rec;
 
-    rec.f6 = 0x1AB;
-    rec.f8 = ((Unkstruct_801202A0 *)arg0)->unk10A.u;
-    rec.fA = 0;
-    rec.fC = -0x400;
-    rec.fE = 0;
-    rec.f10 = 0;
+    rec.unk6.s = 0x1AB;
+    rec.unk8.s = ((Unkstruct_801202A0 *)arg0)->unk10A.u;
+    rec.unkA.s = 0;
+    rec.unkC.s = -0x400;
+    rec.unkE.s = 0;
+    rec.unk10 = 0;
     if (CAST_SIGN(s16, arg0, 0x10A) < 0x28) {
-        rec.f0 = -0x1C0;
-        rec.f2 = -0xB2;
-        rec.f4 = 0x188;
+        rec.unk0.s = -0x1C0;
+        rec.unk2.s = -0xB2;
+        rec.unk4.s = 0x188;
         ((Unkstruct_801202A0 *)arg0)->extD.kSC01_009_8017F360.unk108 = 1;
     } else {
-        rec.f0 = -0x18;
-        rec.f2 = -0x82;
-        rec.f4 = -0x200;
+        rec.unk0.s = -0x18;
+        rec.unk2.s = -0x82;
+        rec.unk4.s = -0x200;
     }
     ((Unkstruct_801202A0 *)arg0)->unkD4.val = func_8012C51C(&rec, arg0);
 }

@@ -3496,7 +3496,7 @@ void func_80182A78(s32 param_1, s32 param_2)
             RotTransPers((s32)&quad[2], (s32)(prim + 0x18), &p, &flag);
             RotTransPers((s32)&quad[3], (s32)(prim + 0x20), &p, &flag);
 
-            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].org) + (otz * 4), prim);
+            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (otz * 4), prim);
             func_8012E28C(otz, 1);
             fp++;
             ang = ang2;

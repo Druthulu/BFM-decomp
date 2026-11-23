@@ -527,8 +527,8 @@ extern s32 D_80127500;
 extern s32 resLoad_lastId;
 
 void func_800D06E8(void) {
-    extern Blk80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
-    Blk80078E78 *p = &guess_g_PlayerRecord;
+    extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
+    Unkstruct_80078E78 *p = &guess_g_PlayerRecord;
     s32 s0;
     s32 s1;
     s32 r;
@@ -554,7 +554,7 @@ void func_800D06E8(void) {
             if (s1 == 0) {
                 D_800A2B70 = 0;
             }
-            c = p->field_0x37;
+            c = p->unk37;
             s0 = 0;
             if (c == 1) {
                 s0 = 1;
@@ -592,11 +592,11 @@ void func_800D06E8(void) {
             break;
         case 0x3014:
         case 0x301C:
-            if (p->field_0x37 != D_8011529C) {
-                D_8011529C = p->field_0x37;
-                if (p->field_0x37 == 4) {
+            if (p->unk37 != D_8011529C) {
+                D_8011529C = p->unk37;
+                if (p->unk37 == 4) {
                     guess_RequestSound(0x683, 0);
-                } else if (p->field_0x37 == 0) {
+                } else if (p->unk37 == 0) {
                     guess_RequestSound(0xD, 0x683);
                 }
             }
@@ -646,7 +646,7 @@ sw1_end:
                 s1 = 0x28;
             } else {
                 s1 = 0x10;
-                if (p->field_0x36 == 1) {
+                if (p->unk36 == 1) {
                     s1 = 0xF;
                 }
             }
@@ -660,7 +660,7 @@ sw1_end:
         case 0x301E:
         case 0x3023:
             s1 = 0xA;
-            if (p->field_0x37 == 4) {
+            if (p->unk37 == 4) {
                 s1 = 0x3C;
             }
             break;

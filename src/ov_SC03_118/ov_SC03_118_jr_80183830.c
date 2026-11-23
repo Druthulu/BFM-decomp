@@ -3940,12 +3940,12 @@ void func_8018523C(void *a0)
 
     ApplyMatrixSV(mp, svp, svp);
 
-    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u += sv.x;
+    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u += sv.x.u;
     ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u += sv.y;
     ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u += sv.z;
     guess_ClearVelocityAndSetGravity((s32)a0);
 
-    ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u = (s16)sv.x >> 3;
+    ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u = (s16)sv.x.u >> 3;
     *(s16 *)((s32)a0 + 0x16) = (s16)sv.y >> 3;
     ((Unkstruct_801202A0 *)a0)->unk18.i.hi.u = (s16)sv.z >> 3;
 
@@ -4864,7 +4864,7 @@ void func_801860E8(s32 a0) {
     *(Mat32_8018B23C_801860E8 *)m = *(Mat32_8018B23C_801860E8 *)&D_800AE620;
 
     D_800A5E60 = q + 0x14;
-    ((Unkstruct_801860E8 *)q)->unk3 = 4;
+    ((Unkstruct_801860E8 *)q)->unk0.v0.unk3 = 4;
     ((Unkstruct_801860E8 *)q)->unk4.v0.unk7 = 0x22;
     ((Unkstruct_801860E8 *)q)->unk4.v0.unk4 = D_801D4368;
     ((Unkstruct_801860E8 *)q)->unk4.v0.unk5 = D_801D4369;
@@ -4911,8 +4911,8 @@ void func_801860E8(s32 a0) {
 
         /* addPrim(&D_800A651C[bp->f].a[0x10], q) */
         ((PTag_8018B23C_801860E8 *)q)->b.addr =
-            ((PTag_8018B23C_801860E8 *)(((s32)aOrderingTables[bp->h].org) + 0x40))->b.addr;
-        ((PTag_8018B23C_801860E8 *)(((s32)aOrderingTables[bp->h].org) + 0x40))->b.addr = (u32)q;
+            ((PTag_8018B23C_801860E8 *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr;
+        ((PTag_8018B23C_801860E8 *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr = (u32)q;
         func_80016638(&guess_g_OrderingTables[bp->h * 20], 0x10, 1);
     }
 }

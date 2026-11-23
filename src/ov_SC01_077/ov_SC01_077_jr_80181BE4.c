@@ -3105,19 +3105,19 @@ void func_80181BE4(s32 p)
         }
         s1c = ((Unkstruct_801202A0 *)p)->unk1C.s;
         if (s1c == 0xC) {
-            struct S80190C84 sp;
+            struct S8012C658 sp;
             s16 buf[4];
             s32 tv0;
             guess_RotTransSVWithObjMatrix(p, (s32)D_8018AA6C, (s32)buf);
-            sp.f6 = 0x20;
-            sp.f8 = 2;
-            sp.fA = 0;
-            sp.f10 = 0;
-            sp.fE = 0;
-            sp.f0 = buf[0];
-            sp.f2 = buf[1];
-            sp.f4 = buf[2];
-            sp.fC = ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->head.unk10.w.unk12.u;
+            sp.unk6.s = 0x20;
+            sp.unk8.s = 2;
+            sp.unkA.s = 0;
+            sp.unk10 = 0;
+            sp.unkE.s = 0;
+            sp.unk0.s = buf[0];
+            sp.unk2.s = buf[1];
+            sp.unk4.s = buf[2];
+            sp.unkC.s = ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->head.unk10.w.unk12.u;
             tv0 = func_8012C51C(&sp, p);
             if (tv0 != 0) {
                 ((Unkstruct_8001C9D0 *)*(s32 *)(tv0 + 0x20))->head.unk10.w.unk12.u = ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->head.unk10.w.unk12.u;

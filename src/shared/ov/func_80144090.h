@@ -59,7 +59,7 @@ void func_80144090(s32 param_1) {
             *(s16 *)((u8 *)iVar1 + 0x12) = L.sxy[1] + ((iVar4 + (iVar3 >> 6)) >> 0xc);
             *(s16 *)((u8 *)iVar1 + 0xc) = L.sxy[0] + ((iVar3 - (iVar4 >> 6)) >> 0xc);
             *(s16 *)((u8 *)iVar1 + 0xe) = L.sxy[1] + ((iVar4 - (iVar3 >> 6)) >> 0xc);
-            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].org) + (iVar2 * 4), iVar1);
+            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (iVar2 * 4), iVar1);
             iVar1 = (u8 *)iVar1 + 0x14;
         } while (iVar6 < 0x1000);
     }

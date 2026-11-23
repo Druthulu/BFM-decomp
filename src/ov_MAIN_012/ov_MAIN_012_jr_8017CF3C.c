@@ -4218,18 +4218,18 @@ s32 *func_8017DD28(s32 *out) {
     ((Unkstruct_8017DD28 *)out)->unk10 = 0x10;
 
     ((PTag_8017DD28 *)out)->b.addr =
-        ((PTag_8017DD28 *)(((u32 *)aFrontOrderingTables[*pb].org) + 2))->b.addr;
-    ((PTag_8017DD28 *)(((u32 *)aFrontOrderingTables[*pb].org) + 2))->b.addr = (u32)out;
+        ((PTag_8017DD28 *)(((u32 *)aFrontOrderingTables[*pb].unk4.v0.org) + 2))->b.addr;
+    ((PTag_8017DD28 *)(((u32 *)aFrontOrderingTables[*pb].unk4.v0.org) + 2))->b.addr = (u32)out;
 
     out += 5;                                       /* [L1] */
     func_8005A600((s32)out, 0, 0, 0x15, 0);
 
     ((PTag_8017DD28 *)out)->b.addr =
-        ((PTag_8017DD28 *)(((u32 *)aFrontOrderingTables[*pb].org) + 2))->b.addr;
+        ((PTag_8017DD28 *)(((u32 *)aFrontOrderingTables[*pb].unk4.v0.org) + 2))->b.addr;
     {
         u32 *op;
         register u32 v __asm__("$2");               /* [L3] */  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:sched1-hoist-sink
-        op = ((u32 *)aFrontOrderingTables[*pb].org);
+        op = ((u32 *)aFrontOrderingTables[*pb].unk4.v0.org);
         v = op[2];
         v = (v & 0xFF000000) | (((u32)out) & 0xFFFFFF);
         op[2] = v;

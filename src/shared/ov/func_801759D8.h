@@ -15,7 +15,7 @@ s32 func_801759D8(void)
         return;
     }
     sq = (S2_800B9A02 *)&guess_g_DoubleBufferIndex;
-    ptr = ((u32 *)aFrontOrderingTables[sq->h].org);
+    ptr = ((u32 *)aFrontOrderingTables[sq->h].unk4.v0.org);
     old = ptr[1];
     ptr[1] = (old & 0xff000000) | (*(u32 *)(p + sq->h * 4 + 0x40) & 0xffffff);
     p2 = *(u32 **)(p + sq->h * 4 + 0x38);

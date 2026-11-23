@@ -154,9 +154,9 @@ void func_801890C8(s32 a0) {
     out[1] += CAST_SIGN(s16, a0, 0xA) << 8;
     out[2] += CAST_SIGN(s16, a0, 0xE) << 8;
 
-    sp.unk0 = out[0] / 256;
-    sp.unk2 = out[1] / 256;
-    sp.unk4 = out[2] / 256;
+    sp.unk0.u = out[0] / 256;
+    sp.unk2.u = out[1] / 256;
+    sp.unk4.u = out[2] / 256;
     sp.unk6.s = 0x20;
     sp.unk8.s = 1;
     sp.unkA.s = 0;
@@ -1947,7 +1947,7 @@ void func_8018B2C4(s32 a0) {
     *(Mat32_8018B23C_8018B2C4 *)m = *(Mat32_8018B23C_8018B2C4 *)&D_800AE620;
 
     D_800A5E60 = q + 0x14;
-    ((Unkstruct_8018B2C4 *)q)->unk3 = 4;
+    ((Unkstruct_8018B2C4 *)q)->unk0.v0.unk3 = 4;
     ((Unkstruct_8018B2C4 *)q)->unk4.v0.unk7 = 0x22;
     ((Unkstruct_8018B2C4 *)q)->unk4.v0.unk4 = D_801EB5D8;
     ((Unkstruct_8018B2C4 *)q)->unk4.v0.unk5 = D_801EB5D9;
@@ -1994,8 +1994,8 @@ void func_8018B2C4(s32 a0) {
 
         /* addPrim(&D_800A651C[bp->f].a[0x10], q) */
         ((PTag_8018B23C_8018B2C4 *)q)->b.addr =
-            ((PTag_8018B23C_8018B2C4 *)(((s32)aOrderingTables[bp->h].org) + 0x40))->b.addr;
-        ((PTag_8018B23C_8018B2C4 *)(((s32)aOrderingTables[bp->h].org) + 0x40))->b.addr = (u32)q;
+            ((PTag_8018B23C_8018B2C4 *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr;
+        ((PTag_8018B23C_8018B2C4 *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr = (u32)q;
         func_80016638(&guess_g_OrderingTables[bp->h * 20], 0x10, 1);
     }
 }
@@ -5560,7 +5560,7 @@ void func_8018FE20(s32 a0)
 
     s32 i;
 
-    for (i = 0; (s16)D_801E47C4[i].x != 0; i++) {
+    for (i = 0; (s16)D_801E47C4[i].x.u != 0; i++) {
         guess_SpawnActor(0x10D, i, a0);
     }
 }
@@ -5652,12 +5652,12 @@ void func_8018FE94(void *a0)
 
     ApplyMatrixSV(mp, svp, svp);
 
-    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u += sv.x;
+    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u += sv.x.u;
     ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u += sv.y;
     ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u += sv.z;
     guess_ClearVelocityAndSetGravity((s32)a0);
 
-    ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u = (s16)sv.x >> 3;
+    ((Unkstruct_801202A0 *)a0)->unk10.i.hi.u = (s16)sv.x.u >> 3;
     *(s16 *)((s32)a0 + 0x16) = (s16)sv.y >> 3;
     ((Unkstruct_801202A0 *)a0)->unk18.i.hi.u = (s16)sv.z >> 3;
 

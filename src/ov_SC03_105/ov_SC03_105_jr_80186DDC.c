@@ -3034,19 +3034,19 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 s32 func_801870E8(s32 a0) {
 
     s32 s0 = a0;
-    Local_8017EE34 local;
+    struct S8012C658 local;
     s32 v0;
 
     if ((guess_g_FrameCounter & 0xF) == 0) {
-        local.f0 = ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u + ((((Unkstruct_801202A0 *)s0)->unk1C.s << 7) - 0x1C0);
-        local.f1 = ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u - 0x80;
-        local.f2 = ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u - 0x100;
-        local.f3 = 0x21F;
-        local.f4 = 0;
-        local.f5 = 0;
-        local.f7 = ((Unkstruct_801202A0 *)s0)->unk1C.s * 0xC0 - 0x2A0;
-        local.f8 = 0;
-        local.f6 = 0x7FFF;
+        local.unk0.u = ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u + ((((Unkstruct_801202A0 *)s0)->unk1C.s << 7) - 0x1C0);
+        local.unk2.u = ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u - 0x80;
+        local.unk4.u = ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u - 0x100;
+        local.unk6.u = 0x21F;
+        local.unk8.u = 0;
+        local.unkA.u = 0;
+        local.unkE.u = ((Unkstruct_801202A0 *)s0)->unk1C.s * 0xC0 - 0x2A0;
+        local.unk10 = 0;
+        local.unkC.u = 0x7FFF;
         func_8012C51C(&local, s0);
         guess_RequestSound(0x774, 0);
         v0 = ((Unkstruct_801202A0 *)s0)->unk1C.s + 1;
@@ -3078,32 +3078,32 @@ extern s32 func_8012C51C(void *a0, s32 a1);
  * Loop 2's two temps DO share one variable (that pairing is byte-neutral). */
 
 void func_801871C0(void *arg0, s32 arg1, s32 arg2) {
-    struct S80190C84 sp;
+    struct S8012C658 sp;
     s32 i;
     s32 t;
     s32 u;
 
-    sp.f6 = 0x1F3;
-    sp.fA = 0;
-    sp.fC = 0x7FFF;
-    sp.fE = 0;
-    sp.f10 = 0;
-    sp.f2 = 0;
+    sp.unk6.s = 0x1F3;
+    sp.unkA.s = 0;
+    sp.unkC.s = 0x7FFF;
+    sp.unkE.s = 0;
+    sp.unk10 = 0;
+    sp.unk2.s = 0;
 
     for (i = 0; i < arg1; i++) {
         t = rand() % 496;
-        sp.f0 = (rand() & 1) ? t : -t;
-        sp.f4 = (rand() % 256) + 0x80;
-        sp.f8 = (rand() % 3) + 1;
+        sp.unk0.s = (rand() & 1) ? t : -t;
+        sp.unk4.s = (rand() % 256) + 0x80;
+        sp.unk8.s = (rand() % 3) + 1;
         func_8012C51C(&sp, CAST_WIDTH(s32, (s32)arg0, 0x6C));
     }
 
     for (i = 0; i < arg2; i++) {
         u = rand() % 256;
-        sp.f0 = (rand() & 1) ? u : -u;
+        sp.unk0.s = (rand() & 1) ? u : -u;
         u = rand() % 16;
-        sp.f4 = ((rand() & 1) ? u : -u) - 0xD0;
-        sp.f8 = (rand() % 3) + 1;
+        sp.unk4.s = ((rand() & 1) ? u : -u) - 0xD0;
+        sp.unk8.s = (rand() % 3) + 1;
         func_8012C51C(&sp, CAST_WIDTH(s32, (s32)arg0, 0x6C));
     }
 }

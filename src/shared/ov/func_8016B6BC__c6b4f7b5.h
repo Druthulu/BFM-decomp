@@ -4,14 +4,14 @@ void func_8016B6BC(s32 param_1, s32 param_2, s32 param_3, s32 param_4) {
 
     extern int D_80181C88;
     int iVar1;
-    M8_8016B6BC *q;
+    SVECTOR *q;
     Src_80016B60 prim;
     Src_80016B60 *p = &prim;
     DVec_8016B6BC off;
     unsigned int v;
     unsigned int c;
 
-    q = (M8_8016B6BC *)*(int *)((int)&D_80181C88 + ((param_4 << 0x10) >> 0xe));
+    q = (SVECTOR *)*(int *)((int)&D_80181C88 + ((param_4 << 0x10) >> 0xe));
     p->flags = 0x50000000;
     c = (unsigned int)param_2;
     v = 0x20;

@@ -2887,7 +2887,7 @@ void func_80181C84(s32 a0)
      * allocno that conflicts with the unused-remainder pseudo of `0x1C0 / n` in $v1; a per-block q is
      * local and takes $v1 itself. */
     s32 s1;
-    Local_8017EE34 local;
+    struct S8012C658 local;
     u8 *b58;
     u16 tE;
     u16 t34;
@@ -2923,18 +2923,18 @@ void func_80181C84(s32 a0)
         *(s32 *)(s1 + 0x58) = ((s32)D_8018E2B8 | 0x40000000) | 0x20000000;
         *(u16 *)(s1 + 0x34) = *(u16 *)(s1 + 0x34) + 1;
         func_80184604(((Unkstruct_80126B58 *)b58)->unk4.i.hi.s > 0 ? 4 : 6);
-        local.f0 = *(u16 *)(s1 + 0x6);
-        local.f1 = *(u16 *)(s1 + 0xA);
+        local.unk0.u = *(u16 *)(s1 + 0x6);
+        local.unk2.u = *(u16 *)(s1 + 0xA);
         tE = *(u16 *)(s1 + 0xE);
-        local.f3 = 0x170;
-        local.f4 = 0x8000;
-        local.f5 = 0;
-        local.f6 = 0x7FFF;
-        local.f7 = 0x80;
-        local.f2 = tE;
+        local.unk6.u = 0x170;
+        local.unk8.u = 0x8000;
+        local.unkA.u = 0;
+        local.unkC.u = 0x7FFF;
+        local.unkE.u = 0x80;
+        local.unk4.u = tE;
         i = 0;
         do {
-            local.f8 = i << 10;
+            local.unk10 = i << 10;
             func_8012C51C(&local, s1);
             i++;
         } while (i < 4);
@@ -4006,17 +4006,17 @@ s32 func_80183CA4(s32 a0) {
 extern s32 func_8012C51C(void *a0, s32 a1);
 
 s32 func_80183D38(void *a0, s16 a1, s32 a2) {
-    Local_8017EE34 local;
+    struct S8012C658 local;
 
-    local.f0 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    local.f1 = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-    local.f2 = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-    local.f3 = 0x170;
-    local.f4 = a1;
-    local.f5 = 0;
-    local.f6 = 0x7FFF;
-    local.f7 = 0;
-    local.f8 = a2;
+    local.unk0.u = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
+    local.unk2.u = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
+    local.unk4.u = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
+    local.unk6.u = 0x170;
+    local.unk8.u = a1;
+    local.unkA.u = 0;
+    local.unkC.u = 0x7FFF;
+    local.unkE.u = 0;
+    local.unk10 = a2;
     return func_8012C51C(&local, (s32)a0);
 }
 

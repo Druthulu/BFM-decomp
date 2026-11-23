@@ -3521,25 +3521,25 @@ void func_8017C59C(s32 arg0)
                         case 5:
                             gte_stsxy3_f3(pkt);
                             gte_stsz3(&g.sz0, &g.sz1, &g.sz2);
-                            if (((PFT3_C59C *)pkt)->x0 > ((PFT3_C59C *)pkt)->x1) {
-                                mx = ((PFT3_C59C *)pkt)->x0;
-                                mn = ((PFT3_C59C *)pkt)->x1;
+                            if (((PFT3_C59C *)pkt)->unk8.v0.x0 > ((PFT3_C59C *)pkt)->unk10.v0.x1) {
+                                mx = ((PFT3_C59C *)pkt)->unk8.v0.x0;
+                                mn = ((PFT3_C59C *)pkt)->unk10.v0.x1;
                             } else {
-                                mn = ((PFT3_C59C *)pkt)->x0;
-                                mx = ((PFT3_C59C *)pkt)->x1;
+                                mn = ((PFT3_C59C *)pkt)->unk8.v0.x0;
+                                mx = ((PFT3_C59C *)pkt)->unk10.v0.x1;
                             }
-                            if (((PFT3_C59C *)pkt)->x2 > mx) mx = ((PFT3_C59C *)pkt)->x2;
-                            else if (((PFT3_C59C *)pkt)->x2 < mn) mn = ((PFT3_C59C *)pkt)->x2;
+                            if (((PFT3_C59C *)pkt)->unk18.v0.x2 > mx) mx = ((PFT3_C59C *)pkt)->unk18.v0.x2;
+                            else if (((PFT3_C59C *)pkt)->unk18.v0.x2 < mn) mn = ((PFT3_C59C *)pkt)->unk18.v0.x2;
                             if (mx >= -0xA0 && mn < 0xA1) {
-                                if (((PFT3_C59C *)pkt)->y0 > ((PFT3_C59C *)pkt)->y1) {
-                                    my = ((PFT3_C59C *)pkt)->y0;
-                                    mny = ((PFT3_C59C *)pkt)->y1;
+                                if (((PFT3_C59C *)pkt)->unk8.v0.y0 > ((PFT3_C59C *)pkt)->unk10.v0.y1) {
+                                    my = ((PFT3_C59C *)pkt)->unk8.v0.y0;
+                                    mny = ((PFT3_C59C *)pkt)->unk10.v0.y1;
                                 } else {
-                                    mny = ((PFT3_C59C *)pkt)->y0;
-                                    my = ((PFT3_C59C *)pkt)->y1;
+                                    mny = ((PFT3_C59C *)pkt)->unk8.v0.y0;
+                                    my = ((PFT3_C59C *)pkt)->unk10.v0.y1;
                                 }
-                                if (((PFT3_C59C *)pkt)->y2 > my) my = ((PFT3_C59C *)pkt)->y2;
-                                else if (((PFT3_C59C *)pkt)->y2 < mny) mny = ((PFT3_C59C *)pkt)->y2;
+                                if (((PFT3_C59C *)pkt)->unk18.v0.y2 > my) my = ((PFT3_C59C *)pkt)->unk18.v0.y2;
+                                else if (((PFT3_C59C *)pkt)->unk18.v0.y2 < mny) mny = ((PFT3_C59C *)pkt)->unk18.v0.y2;
                                 if (my >= -0x78 && mny < 0x79) {
                                     s32 za;
                                     u32 *otp;
@@ -3552,7 +3552,7 @@ void func_8017C59C(s32 arg0)
                                     }
                                     g.opz = za;
                                     if (code != 4) g.opz = za + 0x200;
-                                    ((PF3_C59C *)pkt)->unk4.v1.unk0 = prim->a;
+                                    ((PF3_C59C *)pkt)->unk4.v1.unk0 = prim->unk0.v0.a;
                                     otp = (u32 *)(((g.opz >> 2) << 2) + ot);
                                     *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x4000000;
                                     *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
@@ -3597,14 +3597,14 @@ void func_8017C59C(s32 arg0)
                                     }
                                     g.opz = za;
                                     if (code != 6) g.opz = za + 0x200;
-                                    *(u32 *)&((PFT3_C59C *)pkt)->x0 = *(u32 *)&tmpxy[0];
-                                    *(u32 *)&((PFT3_C59C *)pkt)->x1 = *(u32 *)&tmpxy[1];
-                                    *(u32 *)&((PFT3_C59C *)pkt)->x2 = *(u32 *)&tmpxy[2];
-                                    tp = (u32 *)prim->a;
-                                    ((PFT3_C59C *)pkt)->rgbc = tp[0];
-                                    ((PFT3_C59C *)pkt)->uvc0 = tp[1];
-                                    ((PFT3_C59C *)pkt)->uvp1 = tp[2];
-                                    ((PFT3_C59C *)pkt)->uv2 = tp[3];
+                                    *(u32 *)&((PFT3_C59C *)pkt)->unk8.v0.x0 = *(u32 *)&tmpxy[0];
+                                    *(u32 *)&((PFT3_C59C *)pkt)->unk10.v0.x1 = *(u32 *)&tmpxy[1];
+                                    *(u32 *)&((PFT3_C59C *)pkt)->unk18.v0.x2 = *(u32 *)&tmpxy[2];
+                                    tp = (u32 *)prim->unk0.v0.a;
+                                    ((PFT3_C59C *)pkt)->unk4.v0.rgbc = tp[0];
+                                    ((PFT3_C59C *)pkt)->unkC.v0.uvc0 = tp[1];
+                                    ((PFT3_C59C *)pkt)->unk14.v0.uvp1 = tp[2];
+                                    ((PFT3_C59C *)pkt)->unk1C.v0.uv2 = tp[3];
                                     otp = (u32 *)(((g.opz >> 2) << 2) + ot);
                                     *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x7000000;
                                     *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
@@ -3654,7 +3654,7 @@ void func_8017C59C(s32 arg0)
                                         if (za < zb) za = zb;
                                         g.opz = za;
                                         if (code != 0) g.opz = za + 0x200;
-                                        LOWU(((PF4_C59C *)pkt)->r0) = prim->a;
+                                        LOWU(((PF4_C59C *)pkt)->r0) = prim->unk0.v0.a;
                                         otp = (u32 *)(((g.opz >> 2) << 2) + ot);
                                         *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x5000000;
                                         *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
@@ -3712,7 +3712,7 @@ void func_8017C59C(s32 arg0)
                                         *(u32 *)&((PFT4_C59C *)pkt)->x1 = *(u32 *)&tmpxy[1];
                                         *(u32 *)&((PFT4_C59C *)pkt)->x2 = *(u32 *)&tmpxy[2];
                                         *(u32 *)&((PFT4_C59C *)pkt)->x3 = *(u32 *)&tmpxy[3];
-                                        tp = (u32 *)prim->a;
+                                        tp = (u32 *)prim->unk0.v0.a;
                                         LOWU(((PFT4_C59C *)pkt)->r0) = tp[0];
                                         LOWU(((PFT4_C59C *)pkt)->u0) = tp[1];
                                         LOWU(((PFT4_C59C *)pkt)->u1) = tp[2];
@@ -5898,7 +5898,7 @@ void func_80180728(s32 a0) {
        BLOCK-SCOPE redeclaration of the same externally-linked symbol is only
        a WARNING ("type mismatch with previous external decl") -- codegen is
        unaffected, confirmed byte-identical both standalone and spliced. */
-    extern Str_801C5B00 D_801C5B00[];
+    extern Poly12Obj D_801C5B00[];
     /* `pad` is the 16 unused frame bytes at 0x10..0x20 the target reserves
        below the two vectors; locals are laid out in declaration order, so it
        must be declared FIRST to push sp20/sp28 up to 0x20/0x28. */
@@ -5908,7 +5908,7 @@ void func_80180728(s32 a0) {
     u16 v1;
     u16 t;
     s16 i;
-    Str_801C5B00 *base;
+    Poly12Obj *base;
     u16 *p0;
     u16 *p1;
 
@@ -5929,7 +5929,7 @@ void func_80180728(s32 a0) {
         s32 j;
         for (; i < 8; ) {
             s32 v1b;
-            Str_801C5B00 *elem;
+            Poly12Obj *elem;
             s32 v0b;
             /* §136d-1 / RC-12 opaque copy (the "0"-tie spelling): the target's
                `addu $a2,$s0,$zero` is a plain SImode copy of the RAW `i`, so
@@ -5941,7 +5941,7 @@ void func_80180728(s32 a0) {
             v1b = j * 4 + 4;
             /* offset-first spelling: the target is `addu $a0,$v0,$s2`, not
                `addu $a0,$s2,$v0` that `&base[i]` produces. */
-            elem = (Str_801C5B00 *)(i * 0x40 + (s32)base);
+            elem = (Poly12Obj *)(i * 0x40 + (s32)base);
             /* §34 zero-byte fence: without it sched sinks the address below
                `j * 8 + 8` (target order is v1b, address, v0b). */
             __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B t8_tus2) wall:sched1-order
@@ -6628,7 +6628,7 @@ void func_801816E4(void *a0)
 }
 
 
-extern Str_801C5B00 D_801C5B00[];
+extern Poly12Obj D_801C5B00[];
 extern void func_801292C8(u8 *arg0);
 
 void func_80181770(u8 *arg0) {

@@ -162,13 +162,13 @@ s32 func_8012C890(s32 a0, s32 a1, s32 a2) {
     void *obj;
 
     ((Unkstruct_801202A0 *)dst)->unk0  = ((struct S8012C658 *)src)->unk6.u;
-    v2 = ((struct S8012C658 *)src)->unk0;
+    v2 = ((struct S8012C658 *)src)->unk0.u;
     ((Unkstruct_801202A0 *)dst)->unk4.i.hi.u  = v2;
     ((Unkstruct_801202A0 *)dst)->unk88.u = v2;
-    v2 = ((struct S8012C658 *)src)->unk2;
+    v2 = ((struct S8012C658 *)src)->unk2.u;
     ((Unkstruct_801202A0 *)dst)->unk8.i.hi.u  = v2;
     ((Unkstruct_801202A0 *)dst)->unk8A.u = v2;
-    v4 = ((struct S8012C658 *)src)->unk4;
+    v4 = ((struct S8012C658 *)src)->unk4.u;
     ((Unkstruct_801202A0 *)dst)->unkC.i.lo  = 0;
     ((Unkstruct_801202A0 *)dst)->unk8.i.lo  = 0;
     ((Unkstruct_801202A0 *)dst)->unk4.i.lo  = 0;
@@ -233,7 +233,7 @@ s32 func_8012C890(s32 a0, s32 a1, s32 a2) {
             return (s32)dst;
         }
         if (*(u16 *)o == 1) {
-            s16 c = ((struct S8012C658 *)src)->unkC;
+            s16 c = ((struct S8012C658 *)src)->unkC.s;
             if (c != 0x7FFF) {
                 *(s16 *)((u8 *)o + 0x12) = c;
             }

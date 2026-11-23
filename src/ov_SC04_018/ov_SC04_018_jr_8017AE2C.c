@@ -3359,11 +3359,11 @@ void func_8017BF50(s32 a0)
     if (s0 != 0) {
         s2 = D_801E6D50;
         s4 = 0;
-        buf.f6 = 0x158;
-        buf.fA = 0;
-        buf.f8 = 0;
-        buf.fE = 0;
-        buf.f10 = 0;
+        buf.unk6.s = 0x158;
+        buf.unkA.s = 0;
+        buf.unk8.s = 0;
+        buf.unkE.s = 0;
+        buf.unk10 = 0;
         do {
             u16 v1;
 
@@ -3371,9 +3371,9 @@ void func_8017BF50(s32 a0)
             if ((v1 & 0xFFFF) == 0x8000) break;
 
             if (((Unkstruct_801202A0 *)s3)->unk70.s != 0) {
-                buf.f0 = *s0++;
-                buf.f2 = *s0++;
-                buf.f4 = *s0++;
+                buf.unk0.s = *s0++;
+                buf.unk2.s = *s0++;
+                buf.unk4.s = *s0++;
                 if (((s32 (*)(void *))func_8012C750)(&buf) == 0) break;
             } else {
                 s32 v3;

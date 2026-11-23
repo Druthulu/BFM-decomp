@@ -1023,19 +1023,19 @@ int param_1;
         int iVar2;
         unsigned int local_18;
         unsigned int local_14;
-        Bar *local_10;
-        Foo *local_c;
+        Blk12 *local_10;
+        Part *local_c;
         iVar1 = param_1 + 0x14;
         if (CAST_ALIAS(char, param_1, 4) == '\0') {
             iVar2 = iVar1 + CAST_ALIAS(int, param_1, 0xc);
             CAST_ALIAS(int, param_1, 0xc) = iVar2;
             CAST_ALIAS(int, param_1, 0x10) = CAST_ALIAS(int, param_1, 0x10) + iVar1;
-            local_c = (Foo *)iVar1;
+            local_c = (Part *)iVar1;
             for (local_18 = 0; local_18 < *(unsigned int *)(param_1 + 8); local_18++, local_c++) {
-                local_c->field10 = local_c->field10 + iVar1;
-                local_10 = (Bar *)local_c->field10;
-                for (local_14 = 0; local_14 < local_c->count; local_14++, local_10++) {
-                    switch (local_10->tag) {
+                local_c->unk10.v1.unk0 = local_c->unk10.v1.unk0 + iVar1;
+                local_10 = (Blk12 *)local_c->unk10.v1.unk0;
+                for (local_14 = 0; local_14 < local_c->nprim; local_14++, local_10++) {
+                    switch (local_10->unk0.v1.unk3) {
                     case 0x24:
                     case 0x2c:
                     case 0x34:
@@ -1075,8 +1075,8 @@ s32 param_2;
         u32 i;           
         s32 unused;      
         s32 base8;       
-        Bar *r;      
-        Bar *s;      
+        Blk12 *r;      
+        Blk12 *s;      
         if (CAST_ALIAS(s32, param_2, 4) == 0) {
             base10 = param_2 + 0x10;
             base4008 = param_1 + 0x4008;
@@ -1090,11 +1090,11 @@ s32 param_2;
                     q = CAST_ALIAS(s32, p, 4);
                     ((Unkstruct_8013C414_3 *)q)->unk0 = ((Unkstruct_8013C414_3 *)q)->unk0 + q;
                     CAST_ALIAS(s32, q, 0x14) = CAST_ALIAS(s32, q, 0x14) + q;
-                    r = (Bar *)CAST_ALIAS(s32, q, 0x14);
+                    r = (Blk12 *)CAST_ALIAS(s32, q, 0x14);
                     CAST_ALIAS(s32, q, 0x18) = CAST_ALIAS(s32, q, 0x18) * 0xC + CAST_ALIAS(s32, q, 0x14);
-                    s = (Bar *)CAST_ALIAS(s32, q, 0x18);
+                    s = (Blk12 *)CAST_ALIAS(s32, q, 0x18);
                     while (r < s) {
-                        switch (r->tag) {
+                        switch (r->unk0.v1.unk3) {
                         case 0x24:
                         case 0x2C:
                         case 0x34:

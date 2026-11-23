@@ -3082,7 +3082,7 @@ void func_8017F424(s16 *param_1)
     LOW(((POLY_FT4 *)p)->x3) = ((Quad_8017EF94 *)s)->v[3].w32;
 
     otz = func_801823D4(((Quad_8017EF94 *)s)->unk1C, -0x1A);
-    AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].org) + otz * 4, p);
+    AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, p);
 }
 
 
@@ -3188,7 +3188,7 @@ void func_8017F788(void* param_1, void* param_2, s32 param_3)
     if (otz > 0 && flag >= 0) {
         if (RotTransPers(param_2, (s32)&obj->xy1, &p, &flag) > 0 && flag >= 0) {
             otz = func_801823D4(otz, -0x1A);
-            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].org) + otz * 4, obj);
+            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, obj);
             func_8012E28C(otz, 1);
         }
     }
@@ -3384,7 +3384,7 @@ void func_8017FB50(s32 arg0, s32 arg1)
 
     idx = func_801823D4(tmp, -0x1A);
 
-    AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].org) + idx * 4, obj);
+    AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + idx * 4, obj);
 }
 
 
@@ -4752,16 +4752,16 @@ void func_801818D8(u16 *pv, s32 arg1, s32 n, s32 col) {
              * The two zero stores MUST follow the colour pair in source order --
              * leading with them costs 4 insns of SCHEDULE-REORDER (the lw of the
              * spilled `col` and the li 0x3A no longer hoist above them). */
-            q->w[3] = q->w[1] = col;
-            q->w[5] = q->w[7] = 0;
+            q->unk0.v0.w[3] = q->unk0.v0.w[1] = col;
+            q->unk0.v0.w[5] = q->unk0.v0.w[7] = 0;
             *((u8 *)q + 7) = 0x3A;   /* POLY_G4 | semi-transparent */
-            q->w[0] = 0x08000000;     /* 8 words */
-            otz = RotTransPers((s32)&sv[0], (s32)&q->w[2], &p, &flag);
-            RotTransPers((s32)&sv[1], (s32)&q->w[4], &p, &flag);
-            RotTransPers((s32)&sv[2], (s32)&q->w[6], &p, &flag);
-            RotTransPers((s32)&sv[3], (s32)&q->w[8], &p, &flag);
+            q->unk0.v0.w[0] = 0x08000000;     /* 8 words */
+            otz = RotTransPers((s32)&sv[0], (s32)&q->unk0.v0.w[2], &p, &flag);
+            RotTransPers((s32)&sv[1], (s32)&q->unk0.v0.w[4], &p, &flag);
+            RotTransPers((s32)&sv[2], (s32)&q->unk0.v0.w[6], &p, &flag);
+            RotTransPers((s32)&sv[3], (s32)&q->unk0.v0.w[8], &p, &flag);
             otz = func_801823D4(otz, -0x1A);
-            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].org) + otz * 4, q);
+            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, q);
             func_8012E28C(otz, 1);
         }
     }
@@ -4944,11 +4944,11 @@ void func_80181E08(s32 arg0) {
     for (; i < 12; ) {
         q = (Blk36_800296F8 *)func_80010A08(0x24);
         c = ((Unkstruct_80181E08 *)arg0)->unkEC;
-        q->w[1] = q->w[3] = c;          /* chained: stores 0xC then 0x4 */
+        q->unk0.v0.w[1] = q->unk0.v0.w[3] = c;          /* chained: stores 0xC then 0x4 */
         c2 = ((Unkstruct_80181E08 *)arg0)->unkF0;
         *((u8 *)q + 7) = 0x3A;
-        q->w[0] = 0x08000000;
-        q->w[5] = q->w[7] = c2;         /* chained: stores 0x1C then 0x14 */
+        q->unk0.v0.w[0] = 0x08000000;
+        q->unk0.v0.w[5] = q->unk0.v0.w[7] = c2;         /* chained: stores 0x1C then 0x14 */
         if (i != 11) {
             v0p = (s32)pa;
             v1p = (s32)pa + 8;
@@ -4962,11 +4962,11 @@ void func_80181E08(s32 arg0) {
         }
         do {
             otz = RotTransPers4(v0p, v1p, v2p, v3p,
-                            &q->w[2], &q->w[4], &q->w[6], &q->w[8], pp, pf);
+                            &q->unk0.v0.w[2], &q->unk0.v0.w[4], &q->unk0.v0.w[6], &q->unk0.v0.w[8], pp, pf);
         } while (0);  // !FAKE: do-while
         __asm__("" : "=r"(otz) : "0"(otz));  // !FAKE: launder — pass: 3.40 T11 crack G23; instrument: delever_search --try partial (29 tries) wall:combine-copy-merge
         otz = func_801823D4(otz, -0x1A);
-        AddPrim(((s32)aOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].org) + otz * 4, q);
+        AddPrim(((s32)aOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, q);
         func_8012E28C(otz, zpush);
         i++;
         pa++;
@@ -4987,7 +4987,7 @@ void func_80181E08(s32 arg0) {
         RotTransPers((s32)&pa[(i + 1) % 12], (s32)&t->f10, &p, &flag);
         RotTransPers(arg0 + 0xF4, (s32)&t->f18, &p, &flag);
         otz = func_801823D4(otz, -0x1A);
-        AddPrim(((s32)aOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].org) + otz * 4, t);
+        AddPrim(((s32)aOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, t);
         func_8012E28C(otz, zpush);
     }
 }

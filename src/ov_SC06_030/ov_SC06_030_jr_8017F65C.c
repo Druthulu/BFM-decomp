@@ -3252,7 +3252,7 @@ void func_80180228(s32 a0)
 
     if (otz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 <
-          (u32)(((s32)aOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].org)
+          (u32)(((s32)aOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org)
                 + otz * 4)) &&
         (flag1 & 0xFFFFEFFF) == 0) {
         pkt.v[0].vz = (s16)otz;

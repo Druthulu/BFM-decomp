@@ -8037,32 +8037,32 @@ void func_80168828(s32 param_1)
     extern u16 D_80186BF0[];
 
 
-    Thing_80168828_80168828 thing;
+    Src_800173DC thing;
     s16 matA[16];
     s16 matB[16];
     s16 svec[4];
     u16 *p;
     short i;
 
-    thing.f04 = 2;
-    thing.f0c = 0x24;
-    thing.f14 = 0x28;
-    thing.f08 = -3;
-    thing.f10 = 3;
-    thing.f02 = 0;
-    thing.f00 = 0;
-    thing.f12 = 0;
-    thing.f0a = 0;
-    thing.f18 = 0x40;
-    thing.f19 = 0x40;
-    thing.f22 = 0x40;
-    thing.f1a = 0x10;
-    thing.f1e = 0x40;
-    thing.f20 = 0xff;
-    thing.f1c = 0xff;
-    thing.f21 = 0xc0;
-    thing.f1d = 0xc0;
-    thing.f24 = 0x50000000;
+    thing.unk0.v2.unk4 = 2;
+    thing.unk0.v2.unkC = 0x24;
+    thing.unk0.v2.unk14 = 0x28;
+    thing.unk0.v2.unk8 = -3;
+    thing.unk0.v2.unk10 = 3;
+    thing.unk0.v2.unk2 = 0;
+    thing.unk0.v2.unk0 = 0;
+    thing.unk0.v2.unk12 = 0;
+    thing.unk0.v2.unkA = 0;
+    thing.unk18.v1.unk0 = 0x40;
+    thing.unk18.v1.unk1 = 0x40;
+    thing.unk20.v1.unk2 = 0x40;
+    thing.unk18.v1.unk2 = 0x10;
+    thing.unk1C.v1.unk2 = 0x40;
+    thing.unk20.v1.unk0 = 0xff;
+    thing.unk1C.v1.unk0 = 0xff;
+    thing.unk20.v1.unk1 = 0xc0;
+    thing.unk1C.v1.unk1 = 0xc0;
+    thing.attr = 0x50000000;
 
     svec[0] = ((Unkstruct_8011D030 *)param_1)->unk4.i.hi.u;
     svec[1] = ((Unkstruct_8011D030 *)param_1)->unk8.i.hi.u;
@@ -8242,24 +8242,24 @@ void func_80168F40(void *a0)
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
     extern Mat32 D_800AE620;
-    S1_80168F40 s1;
+    Src_80016A7C s1;
     Blk20 s2;
     s32 pad[2];
 
-    s1.f00 = ((Unkstruct_8011D030 *)a0)->unk10.i.lo.u;
-    s1.f02 = ((Unkstruct_8011D030 *)a0)->unk14.i.lo;
-    s1.f04 = ((Unkstruct_8011D030 *)a0)->unk18.i.lo;
-    s1.f08 = ((Unkstruct_8011D030 *)a0)->unk4.i.hi.u;
-    s1.f0A = ((Unkstruct_8011D030 *)a0)->unk8.i.hi.u;
-    s1.f0C = ((Unkstruct_8011D030 *)a0)->unkC.i.hi.u;
-    s1.f10 = 8;
-    s1.f14 = 0xC0;
-    s1.f12 = 0;
-    s1.f11 = 0;
-    s1.f16 = 0x80;
-    s1.f15 = 0x80;
+    s1.unk0.v1.unk0 = ((Unkstruct_8011D030 *)a0)->unk10.i.lo.u;
+    s1.unk0.v1.unk2 = ((Unkstruct_8011D030 *)a0)->unk14.i.lo;
+    s1.unk0.v1.unk4 = ((Unkstruct_8011D030 *)a0)->unk18.i.lo;
+    s1.unk0.v1.unk8 = ((Unkstruct_8011D030 *)a0)->unk4.i.hi.u;
+    s1.unk0.v1.unkA = ((Unkstruct_8011D030 *)a0)->unk8.i.hi.u;
+    s1.unk0.v1.unkC = ((Unkstruct_8011D030 *)a0)->unkC.i.hi.u;
+    s1.unk10.v1.unk0 = 8;
+    s1.unk14.v1.unk0 = 0xC0;
+    s1.unk10.v1.unk2 = 0;
+    s1.unk10.v1.unk1 = 0;
+    s1.unk14.v1.unk2 = 0x80;
+    s1.unk14.v1.unk1 = 0x80;
     s2 = (*(Blk20 *)&D_800AE620);
-    s1.f18 = 0x50000000;
+    s1.attr.u = 0x50000000;
     func_80016A5C(&s1, &s2);
 }
 
@@ -8775,34 +8775,34 @@ void func_8016A8FC(s32 a0)
 {
 
     extern Blk20 aD800AE620 __asm__("D_800AE620");
-    Prim p;
+    Src_80016A7C p;
     int ptr;
     ptr = ((Unkstruct_8011D030 *)a0)->unk34.val;
-    p.v0 = (short)((Unkstruct_8011D030 *)a0)->unk38.f.unk4C;
-    p.v1 = (short)((Unkstruct_8011D030 *)a0)->unk38.f.unk50;
-    p.v2 = (short)((Unkstruct_8011D030 *)a0)->unk38.f.unk54;
-    p.w0 = *(unsigned short *)(ptr + 6);
-    p.w1 = *(unsigned short *)(ptr + 0xA);
-    p.w2 = *(unsigned short *)(ptr + 0xE);
-    p.v0 = (short)(((int)((Unkstruct_8011D030 *)a0)->unk4.i.hi.s + ((Unkstruct_8011D030 *)a0)->unk38.f.unk4C) >> 1);
-    p.v1 = (short)(((int)((Unkstruct_8011D030 *)a0)->unk8.i.hi.s + ((Unkstruct_8011D030 *)a0)->unk38.f.unk50) >> 1);
-    p.v2 = (short)(((int)((Unkstruct_8011D030 *)a0)->unkC.i.hi.s + ((Unkstruct_8011D030 *)a0)->unk38.f.unk54) >> 1);
+    p.unk0.v3.unk0 = (short)((Unkstruct_8011D030 *)a0)->unk38.f.unk4C;
+    p.unk0.v3.unk2 = (short)((Unkstruct_8011D030 *)a0)->unk38.f.unk50;
+    p.unk0.v3.unk4 = (short)((Unkstruct_8011D030 *)a0)->unk38.f.unk54;
+    p.unk0.v3.unk8 = *(unsigned short *)(ptr + 6);
+    p.unk0.v3.unkA = *(unsigned short *)(ptr + 0xA);
+    p.unk0.v3.unkC = *(unsigned short *)(ptr + 0xE);
+    p.unk0.v3.unk0 = (short)(((int)((Unkstruct_8011D030 *)a0)->unk4.i.hi.s + ((Unkstruct_8011D030 *)a0)->unk38.f.unk4C) >> 1);
+    p.unk0.v3.unk2 = (short)(((int)((Unkstruct_8011D030 *)a0)->unk8.i.hi.s + ((Unkstruct_8011D030 *)a0)->unk38.f.unk50) >> 1);
+    p.unk0.v3.unk4 = (short)(((int)((Unkstruct_8011D030 *)a0)->unkC.i.hi.s + ((Unkstruct_8011D030 *)a0)->unk38.f.unk54) >> 1);
     ((Unkstruct_8011D030 *)a0)->unk4.i.hi.s = (short)((Unkstruct_8011D030 *)a0)->unk38.f.unk4C;
-    p.w0 = (short)(((int)((Unkstruct_8011D030 *)a0)->unk4.i.hi.s + (int)((Unkstruct_8011D030 *)ptr)->unk4.i.hi.s) >> 1);
-    ((Unkstruct_8011D030 *)a0)->unk38.f.unk4C = p.w0;
+    p.unk0.v3.unk8 = (short)(((int)((Unkstruct_8011D030 *)a0)->unk4.i.hi.s + (int)((Unkstruct_8011D030 *)ptr)->unk4.i.hi.s) >> 1);
+    ((Unkstruct_8011D030 *)a0)->unk38.f.unk4C = p.unk0.v3.unk8;
     ((Unkstruct_8011D030 *)a0)->unk8.i.hi.s = (short)((Unkstruct_8011D030 *)a0)->unk38.f.unk50;
-    p.w1 = (short)(((int)((Unkstruct_8011D030 *)a0)->unk8.i.hi.s + (int)((Unkstruct_8011D030 *)ptr)->unk8.i.hi.s) >> 1);
-    ((Unkstruct_8011D030 *)a0)->unk38.f.unk50 = p.w1;
+    p.unk0.v3.unkA = (short)(((int)((Unkstruct_8011D030 *)a0)->unk8.i.hi.s + (int)((Unkstruct_8011D030 *)ptr)->unk8.i.hi.s) >> 1);
+    ((Unkstruct_8011D030 *)a0)->unk38.f.unk50 = p.unk0.v3.unkA;
     ((Unkstruct_8011D030 *)a0)->unkC.i.hi.s = (short)((Unkstruct_8011D030 *)a0)->unk38.f.unk54;
-    p.w2 = (short)(((int)((Unkstruct_8011D030 *)a0)->unkC.i.hi.s + (int)((Unkstruct_8011D030 *)ptr)->unkC.i.hi.s) >> 1);
-    ((Unkstruct_8011D030 *)a0)->unk38.f.unk54 = p.w2;
-    p.b11 = 0x10;
-    p.b15 = 0x80;
-    p.b16 = 0x20;
-    p.b14 = 0x20;
-    p.b12 = 0;
-    p.b10 = 0;
-    p.w18 = 0x50000000;
+    p.unk0.v3.unkC = (short)(((int)((Unkstruct_8011D030 *)a0)->unkC.i.hi.s + (int)((Unkstruct_8011D030 *)ptr)->unkC.i.hi.s) >> 1);
+    ((Unkstruct_8011D030 *)a0)->unk38.f.unk54 = p.unk0.v3.unkC;
+    p.unk10.v1.unk1 = 0x10;
+    p.unk14.v1.unk1 = 0x80;
+    p.unk14.v1.unk2 = 0x20;
+    p.unk14.v1.unk0 = 0x20;
+    p.unk10.v1.unk2 = 0;
+    p.unk10.v1.unk0 = 0;
+    p.attr.s = 0x50000000;
     ((s32 (*)(void *, void *))func_80016A5C)(&p, &aD800AE620);
 }
 

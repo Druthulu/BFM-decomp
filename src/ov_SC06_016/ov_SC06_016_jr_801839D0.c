@@ -3800,7 +3800,7 @@ void func_80184918(s32 a0) {
     *(Mat32_8018B23C_80184918 *)m = *(Mat32_8018B23C_80184918 *)&D_800AE620;
 
     D_800A5E60 = q + 0x14;
-    ((Unkstruct_80184918 *)q)->unk3 = 4;
+    ((Unkstruct_80184918 *)q)->unk0.v0.unk3 = 4;
     ((Unkstruct_80184918 *)q)->unk4.v0.unk7 = 0x22;
     ((Unkstruct_80184918 *)q)->unk4.v0.unk4 = D_8019FF10;
     ((Unkstruct_80184918 *)q)->unk4.v0.unk5 = D_8019FF11;
@@ -3847,8 +3847,8 @@ void func_80184918(s32 a0) {
 
         /* addPrim(&D_800A651C[bp->f].a[0x10], q) */
         ((PTag_8018B23C_80184918 *)q)->b.addr =
-            ((PTag_8018B23C_80184918 *)(((s32)aOrderingTables[bp->h].org) + 0x40))->b.addr;
-        ((PTag_8018B23C_80184918 *)(((s32)aOrderingTables[bp->h].org) + 0x40))->b.addr = (u32)q;
+            ((PTag_8018B23C_80184918 *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr;
+        ((PTag_8018B23C_80184918 *)(((s32)aOrderingTables[bp->h].unk4.v0.org) + 0x40))->b.addr = (u32)q;
         func_80016638(&guess_g_OrderingTables[bp->h * 20], 0x10, 1);
     }
 }

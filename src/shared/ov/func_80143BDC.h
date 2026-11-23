@@ -2,16 +2,16 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 func_8012C51C(void *a0, s32 a1);
 s32 func_80143BDC(u16 *a0) {
-    struct S80190C84 sp;
+    struct S8012C658 sp;
     u16 t;
-    sp.f0 = a0[0];
-    sp.f2 = a0[1];
+    sp.unk0.s = a0[0];
+    sp.unk2.s = a0[1];
     t = a0[2];
-    sp.f6 = 0x1C;
-    sp.f8 = 1;
-    sp.fA = 0;
-    sp.f10 = 0;
-    sp.fE = 0;
-    sp.f4 = t;
+    sp.unk6.s = 0x1C;
+    sp.unk8.s = 1;
+    sp.unkA.s = 0;
+    sp.unk10 = 0;
+    sp.unkE.s = 0;
+    sp.unk4.s = t;
     return func_8012C51C(&sp, 0);
 }

@@ -3526,7 +3526,7 @@ extern void D_80196F3C;
 void func_8018470C(s32 param_1)
 {
     Unkstruct_801343C4 svec;            /* sp+0x10 */
-    struct S80190C84 spr;   /* sp+0x18 */
+    struct S8012C658 spr;   /* sp+0x18 */
     s32 base;
     u16 uVar1;
 
@@ -3538,17 +3538,17 @@ void func_8018470C(s32 param_1)
         }
         if ((((Unkstruct_801202A0 *)param_1)->unk70.s & 0x8000) != 0) {
             guess_RotTransSVWithObjMatrix(param_1, (s32)&D_8018AF88, (s32)&svec);
-            spr.f6 = 0xda;
-            spr.fA = 0;
-            spr.fC = 0x7fff;
-            spr.f0 = svec.unk0;
-            spr.f2 = svec.unk2;
-            spr.f4 = svec.unk4;
-            spr.fE = ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk12.u;
+            spr.unk6.s = 0xda;
+            spr.unkA.s = 0;
+            spr.unkC.s = 0x7fff;
+            spr.unk0.s = svec.unk0;
+            spr.unk2.s = svec.unk2;
+            spr.unk4.s = svec.unk4;
+            spr.unkE.s = ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk12.u;
             func_8012C51C(&spr, param_1);
-            spr.fE = ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk12.u + 0x100;
+            spr.unkE.s = ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk12.u + 0x100;
             func_8012C51C(&spr, param_1);
-            spr.fE = ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk12.u - 0x100;
+            spr.unkE.s = ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk12.u - 0x100;
             func_8012C51C(&spr, param_1);
         }
         guess_RequestSound(0x43e, 0);

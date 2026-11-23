@@ -3548,7 +3548,7 @@ s32 a0;
     if (((Unkstruct_801202A0 *)a0)->extD.kSC02_026_8017E130.unk100.s <= ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk18.s) {
         ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk18.s = ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk1A.s = ((Unkstruct_8001C9D0 *)sp18)->head.unk18.w.unk1C.s = ((Unkstruct_801202A0 *)a0)->extD.kSC02_026_8017E130.unk100.s;
         ((Unkstruct_801202A0 *)a0)->unk2.u = 1;
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = ((Unkstruct_8017E654_4 *)*(s32 *)(a0 + 0x78))->unk2;
+        ((Unkstruct_801202A0 *)a0)->unk5C.u = ((Elem52_801B5094 *)*(s32 *)(a0 + 0x78))->unk2;
         ((Unkstruct_801202A0 *)a0)->unk76.u = *(u16 *)((Unkstruct_801202A0 *)a0)->unk78;
         ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_026_8017E130.unkE0 &= ~1;
         if (!(((Unkstruct_801202A0 *)a0)->unk70.u & 1)) {
@@ -6245,20 +6245,20 @@ extern void func_801292C8(u8 *a0);
 
 
 void func_80182AF4(s32 a0) {
-    Local_8017EE34 sp10;
+    struct S8012C658 sp10;
 
     func_80182DBC(a0);
     ((Unkstruct_8011DB30 *)a0)->unk1C.s += 1;
     if (((Unkstruct_8011DB30 *)a0)->unk1C.s >= 0x1F) {
-        sp10.f0 = ((Unkstruct_8011DB30 *)a0)->unk4.i.hi.u;
-        sp10.f1 = ((Unkstruct_8011DB30 *)a0)->unk8.i.hi.u;
-        sp10.f2 = ((Unkstruct_8011DB30 *)a0)->unkC.i.hi.u;
-        sp10.f3 = 0x17F;
-        sp10.f4 = 0x8000;
-        sp10.f5 = 0;
-        sp10.f8 = 0;
-        sp10.f7 = 0;
-        sp10.f6 = 0x7FFF;
+        sp10.unk0.u = ((Unkstruct_8011DB30 *)a0)->unk4.i.hi.u;
+        sp10.unk2.u = ((Unkstruct_8011DB30 *)a0)->unk8.i.hi.u;
+        sp10.unk4.u = ((Unkstruct_8011DB30 *)a0)->unkC.i.hi.u;
+        sp10.unk6.u = 0x17F;
+        sp10.unk8.u = 0x8000;
+        sp10.unkA.u = 0;
+        sp10.unk10 = 0;
+        sp10.unkE.u = 0;
+        sp10.unkC.u = 0x7FFF;
         func_8012C51C((void *)&sp10, CAST_WIDTH(s32, a0, 0x24));
         func_801292C8((u8 *)a0);
     }

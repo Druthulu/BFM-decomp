@@ -1008,13 +1008,13 @@ s32 func_8012C890(s32 a0, s32 a1, s32 a2) {
     void *obj;
 
     ((Unkstruct_8012C890_3 *)dst)->unk0  = ((Unkstruct_8012C890_4 *)src)->unk6.u;
-    v2 = ((Unkstruct_8012C890_4 *)src)->unk0;
+    v2 = ((Unkstruct_8012C890_4 *)src)->unk0.u;
     ((Unkstruct_8012C890_3 *)dst)->unk4.i.hi.u  = v2;
     ((Unkstruct_8012C890_3 *)dst)->unk88.u = v2;
-    v2 = ((Unkstruct_8012C890_4 *)src)->unk2;
+    v2 = ((Unkstruct_8012C890_4 *)src)->unk2.u;
     ((Unkstruct_8012C890_3 *)dst)->unk8.i.hi.u  = v2;
     ((Unkstruct_8012C890_3 *)dst)->unk8A.u = v2;
-    v4 = ((Unkstruct_8012C890_4 *)src)->unk4;
+    v4 = ((Unkstruct_8012C890_4 *)src)->unk4.u;
     ((Unkstruct_8012C890_3 *)dst)->unkC.i.lo  = 0;
     ((Unkstruct_8012C890_3 *)dst)->unk8.i.lo  = 0;
     ((Unkstruct_8012C890_3 *)dst)->unk4.i.lo  = 0;
@@ -1079,7 +1079,7 @@ s32 func_8012C890(s32 a0, s32 a1, s32 a2) {
             return (s32)dst;
         }
         if (((RenderHead *)o)->unk0.u == 1) {
-            s16 c = ((Unkstruct_8012C890_4 *)src)->unkC;
+            s16 c = ((Unkstruct_8012C890_4 *)src)->unkC.s;
             if (c != 0x7FFF) {
                 ((RenderHead *)o)->unk10.w.unk12.s = c;
             }

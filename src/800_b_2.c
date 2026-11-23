@@ -2334,7 +2334,7 @@ s32 func_8002F4E4(u8 *a0) {
     }
 
     idx = a0[2];
-    lvl = D_800A4640[idx].unk00;
+    lvl = D_800A4640[idx].unk0.v0.unk00;
 
     if (lvl < ((Unkstruct_8002F4E4 *)a2)->unk4) {
         return 0;
@@ -2637,7 +2637,7 @@ extern void func_800415A8(s32);
 
 extern struct Vec D_80064D49[];
 extern u8    D_80064D4D[];
-extern Ent24 D_800A463C[];
+extern Rsc24 D_800A463C[];
 extern Rsc24 D_800A4640[];
 extern s16   D_800A4642[];
 extern u8    D_800A4650[];
@@ -2863,7 +2863,7 @@ s32 func_8002FDE8(s32 idx, s32 data) {
 extern struct Vec D_80064D49[];
 extern u8    D_80064D4A[];
 extern u8    D_80064D4E[];
-extern Ent24 D_800A463C[];
+extern Rsc24 D_800A463C[];
 extern Rsc24 D_800A4640[];
 extern s16   D_800A4642[];
 extern s16   D_800A4644[];
@@ -2992,7 +2992,7 @@ s32 func_800301A4(void)
  * above the stub), so the spliced draft re-declares nothing incompatibly. */
 extern struct Vec D_80064D49[];
 extern u8    D_80064D4A[];
-extern Ent24 D_800A463C[];
+extern Rsc24 D_800A463C[];
 extern Rsc24 D_800A4640[];
 extern s16   D_800A4642[];
 extern s16   D_800A4644[];
@@ -3493,20 +3493,20 @@ void func_80030D80(Ent30D80 *arg0, s16 arg1) {
     if (arg0->unk00.val != 0) {
         flag = 1;
         arg0->unk00.val = 0;
-    } else if (arg0->unk4E >= 2 && (D_800C7D20 & D_80073140[arg0->unk0A.u])) {
+    } else if (arg0->unk4E >= 2 && (D_800C7D20 & D_80073140[arg0->unkA.v0.unk0A.u])) {
         D_800A4C2C[arg0->unk50.b.b1].unk41 = 1;
         D_800A4C2C[arg0->unk50.b.b1].unk00 &= 0xFFF9FFFF;
         flag = 1;
-        func_8002EFF8(0, D_80073140[arg0->unk0A.u]);
+        func_8002EFF8(0, D_80073140[arg0->unkA.v0.unk0A.u]);
     } else {
         flag = 0;
         if (arg1 != 0) {
             arg0->unk50.b.b0 = 1;
             D_800A4C2C[arg0->unk50.b.b1].unk41 = 1;
             D_800A4C2C[arg0->unk50.b.b1].unk00 &= 0xFFF9FFFF;
-            func_8002EFF8(0, D_80073140[arg0->unk0A.u]);
+            func_8002EFF8(0, D_80073140[arg0->unkA.v0.unk0A.u]);
         } else {
-            s32 mask = D_80073140[arg0->unk0A.u];
+            s32 mask = D_80073140[arg0->unkA.v0.unk0A.u];
             arg0->unk50.b.b0 = 0;
             func_8002EFF8(0, mask);
             func_80031988(arg0);
@@ -3647,7 +3647,7 @@ void func_80030F80(void)
     s32 *tbl;
     s32 vb;
     s32 mask;
-    Voice336A8 *e;
+    Slot_800_shared *e;
     u32 m;
     u32 v;
     s16 n;
@@ -3674,19 +3674,19 @@ void func_80030F80(void)
             if (((Ent30D80 *)p)->unk00.val != 0) {
                 ((Ent30D80 *)p)->unk00.val -= 1;
                 if (((Ent30D80 *)p)->unk00.val == 0) {
-                    func_8002EFF8(1, tbl[((Ent30D80 *)p)->unk0A.u]);
+                    func_8002EFF8(1, tbl[((Ent30D80 *)p)->unkA.v0.unk0A.u]);
                     func_800316F8((s32)p);
                 }
             } else {
                 if (p[0x4E] >= 2) {
                     p[0x4E] -= 1;
                 } else {
-                    idx = ((Ent30D80 *)p)->unk0A.u;
+                    idx = ((Ent30D80 *)p)->unkA.v0.unk0A.u;
                     dsp = sv[idx];
                     __asm__("" : : : "memory");  // !FAKE: barrier memory — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-value-forward
                     switch (dsp) {
                     case 3:
-                        mask = tbl[((Ent30D80 *)p)->unk0A.u];
+                        mask = tbl[((Ent30D80 *)p)->unkA.v0.unk0A.u];
                         p[0x50] = 0;
                         func_8002EFF8(0, mask);
                         /* fallthrough */
@@ -3714,7 +3714,7 @@ void func_80030F80(void)
                         p[0x4C] = 0;
                         p[0x50] = 1;
                         D_800A4C6D[i * 0x48] = 1;
-                        func_8002EFF8(0, tbl[((Ent30D80 *)p)->unk0A.u]);
+                        func_8002EFF8(0, tbl[((Ent30D80 *)p)->unkA.v0.unk0A.u]);
                     }
                 }
                 if (p[0x4F] != 0) {
@@ -3763,25 +3763,25 @@ void func_80030F80(void)
                             m = (m * ((s16)((Ent30D80 *)p)->unk4A.u >> 7)) >> 8;
                         }
                         vb = (s32)w - 0x2D2;
-                        e = (Voice336A8 *)(i * 0x48 + vb);
-                        e->unk00 = tbl[((Ent30D80 *)p)->unk0A.u];
+                        e = (Slot_800_shared *)(i * 0x48 + vb);
+                        e->unk00 = tbl[((Ent30D80 *)p)->unkA.v0.unk0A.u];
                         if (n != 0) {
                             if (w[0x1F] != 0) {
                                 v = (m * q[0x7F - n]) >> 14;
-                                e->unk08 = v;
+                                e->unk8.v1.unk0 = v;
                                 v = (m * r[n]) >> 14;
-                                e->unk0A = v;
+                                e->unk8.v1.unk2 = v;
                             } else {
                                 v = (m * D_8007321E) >> 14;
-                                e->unk0A = v;
-                                e->unk08 = v;
+                                e->unk8.v1.unk2 = v;
+                                e->unk8.v1.unk0 = v;
                             }
                         } else {
                             v = m;
-                            e->unk0A = v;
-                            e->unk08 = v;
+                            e->unk8.v1.unk2 = v;
+                            e->unk8.v1.unk0 = v;
                         }
-                        e->unk40 = ((Ent30D80 *)p)->unk0A.u;
+                        e->unk40 = ((Ent30D80 *)p)->unkA.v0.unk0A.u;
                         if (e->unk44 != 0) {
                             e->unk04 |= 3;
                         } else {
@@ -3798,7 +3798,7 @@ void func_80030F80(void)
                     ((Ent30D80 *)p)->unkC.v0.unk10.h.hi = h;
                     if (h == 0) {
                         func_80031988((struct Ent30D80 *)p);
-                        mask = tbl[((Ent30D80 *)p)->unk0A.u];
+                        mask = tbl[((Ent30D80 *)p)->unkA.v0.unk0A.u];
                         p[0x50] = 0;
                         func_8002EFF8(0, mask);
                         if (((Ent30D80 *)p)->unk38.v0.unk40.v1.unk0 != 0) {
@@ -3809,9 +3809,9 @@ void func_80030F80(void)
                 }
             }
         } else {
-            st = sv[((Ent30D80 *)p)->unk0A.u];
+            st = sv[((Ent30D80 *)p)->unkA.v0.unk0A.u];
             if (st == 0 || st == 3) {
-                D_800C7D2C &= ~tbl[((Ent30D80 *)p)->unk0A.u];
+                D_800C7D2C &= ~tbl[((Ent30D80 *)p)->unkA.v0.unk0A.u];
             }
         }
     }
@@ -3879,7 +3879,7 @@ void func_800314DC(Ent30D80 *p) {
     /* two statements: the pointer's uses all fold into one address, but reload still gives it the
        8-byte stack slot the target's frame carries (S103 c35 / S104 d25, reload1.c:2331-2352) */
     r = D_80073140;
-    r += p->unk0A.u;
+    r += p->unkA.v0.unk0A.u;
     e->unk00 = *r;
     h = D_8006A970[p->unkC.v0.unk10.h.lo][p->unkC.v0.unkC.h.lo].unk04;
     t = h;
@@ -3895,7 +3895,7 @@ void func_800314DC(Ent30D80 *p) {
         q += D_8006AB32[d >> 8] * (d & 0xFF);
         e->unk14 = q >> 8;
     }
-    e->unk40 = p->unk0A.u;
+    e->unk40 = p->unkA.v0.unk0A.u;
     if (e->unk44 != 0) {
         e->unk04 |= 0x10;
     } else {
@@ -4419,7 +4419,7 @@ s32 func_80032048(u32 arg0, u8 *p, u32 flags) {
     e->unk00.h.hi = v;
     e->unk00.h.lo = (b0 & 0xC0) | 1;
     e->unk08 = rec->unk0C;
-    e->unk0A.s = 5;
+    e->unkA.v0.unk0A.s = 5;
     func_80032A74(e, idx, rec, (u16)flags);
 
 done:
@@ -4551,7 +4551,7 @@ s32 func_800322A8(u32 arg0, u8 *p, u32 arg2) {
     e->unk00.h.hi = v;
     e->unk00.h.lo = (b0 & 0xC0) | 1;
     e->unk08 = rec->unk0C;
-    e->unk0A.s = 5;
+    e->unkA.v0.unk0A.s = 5;
     func_80032A74(e, idx, rec, (u16)flags);
 
 done:
@@ -4765,7 +4765,7 @@ s32 func_800324A4(u32 arg0, u8 *p, u32 flags, s32 arg3) {
     e->unk00.h.hi = v;
     e->unk00.h.lo = (b0 & 0xC0) | 1;
     e->unk08 = rec->unk0C;
-    e->unk0A.s = 5;
+    e->unkA.v0.unk0A.s = 5;
     func_80032A74(e, idx, rec, (u16)flags);
 
 done:
@@ -4798,7 +4798,7 @@ extern Unkstruct_8002F4E4 *D_800A4EE8;
 extern s16 D_800A4EF0;
 extern u16 D_800A46E8[];
 
-#define SLOTS ((Slot54View *)D_800A46E8)
+#define SLOTS ((Ent30D80 *)D_800A46E8)
 /* &D_800A4F17 expressed as an offset inside the D_800A46E8 object: the target
  * derives both loop pointers from this one materialised address
  * (addiu $a2,$v1,-0x82F / addiu $a1,$v1,-0x824). */
@@ -4812,8 +4812,8 @@ extern void func_80032A74(Ent30D80 *, s32, Rec14 *, s32);
 s32 func_80032774(u32 arg0, u8 *p, u32 flags)
 {
     Rec14 *rec;
-    Slot54View *e;
-    Slot54View *q;
+    Ent30D80 *e;
+    Ent30D80 *q;
     s32 ret;
     s32 best;
     s32 cnt;
@@ -4862,14 +4862,14 @@ s32 func_80032774(u32 arg0, u8 *p, u32 flags)
     mn = 0x80;
     v = rec->unk00;
     for (i = 0, f4000 = flags & 0x4000; i < 8; i++, q++) {
-        if ((q->unk00 & 0x3F) == 1 && q->unk04 == (u16)x) {
-            if (yy == 0 || q->unk06 == yy) {
+        if ((q->unk00.u & 0x3F) == 1 && q->unk4.h.lo == (u16)x) {
+            if (yy == 0 || q->unk4.h.hi == yy) {
                 if (f4000) {
                     func_800335B8(i, (u16)flags);
                 }
                 goto done;
             }
-            t = q->unk0B & 0x7F;
+            t = q->unkA.v1.unk1 & 0x7F;
             if (t < mn) {
                 best = i + 1;
                 mn = t;
@@ -4911,19 +4911,19 @@ s32 func_80032774(u32 arg0, u8 *p, u32 flags)
     }
 
     if (flags & 0x1000) {
-        e->unk0B = flags & 0x7F;
+        e->unkA.v1.unk1 = flags & 0x7F;
         if ((s32)(flags & 0x7F) < mx) {
             flags |= 0x8000;
         }
     }
 
     b0 = p[0];
-    e->unk04 = x;
-    e->unk06 = y;
-    e->unk02 = v;
-    e->unk00 = (b0 & 0xC0) | 1;
+    e->unk4.h.lo = x;
+    e->unk4.h.hi = y;
+    e->unk00.h.hi = v;
+    e->unk00.u = (b0 & 0xC0) | 1;
     e->unk08 = rec->unk0C;
-    e->unk0A = 5;
+    e->unkA.v1.unk0 = 5;
     func_80032A74((Ent30D80 *)e, best, rec, (u16)flags);
 
 done:
@@ -5178,7 +5178,7 @@ extern void func_80033324(s32, s32);
 
 void func_80032A74(Ent30D80 *arg0, s32 arg1, Rec14 *arg2, s32 flags) {
 #define REQ ((Ent30D80 *)arg0)
-#define REC ((Rec32A74 *)arg2)
+#define REC ((Rec14 *)arg2)
     C24 sp10;
 
     Ent30D80 *ch;
@@ -5292,7 +5292,7 @@ void func_80032A74(Ent30D80 *arg0, s32 arg1, Rec14 *arg2, s32 flags) {
             t16 = REC->unk02;
             ch->unk4.val = 0;
             ch->unk08 = v;
-            ch->unk0A.u = w;
+            ch->unkA.v0.unk0A.u = w;
             ch->unk00.val = t16;
             t8 = REC->unk09;
             ch->unkC.v0.unkC.h.hi = b;
@@ -5391,7 +5391,7 @@ void func_80032A74(Ent30D80 *arg0, s32 arg1, Rec14 *arg2, s32 flags) {
             } else {
                 func_8002F064(0, vo->unk00);
             }
-            t16 = ch->unk0A.u;
+            t16 = ch->unkA.v0.unk0A.u;
             vo->unk45 = 0;
             vo->unk44 = 1;
             vo->unk40 = t16;
@@ -5411,7 +5411,7 @@ void func_80032A74(Ent30D80 *arg0, s32 arg1, Rec14 *arg2, s32 flags) {
     if (REQ->unkC.v0.unkC.h.lo == 0) {
         REQ->unk00.u = 0;
     } else {
-        REQ->unk0A.b = 4;
+        REQ->unkA.v0.unk0A.b = 4;
     }
 }
 
@@ -5574,8 +5574,8 @@ void func_80033324(s32 a0, s32 a1) {
         if (t != 0) {
             return;
         }
-        if (((Ent30D80 *)e)->unk0A.b != 5) {
-            ((Ent30D80 *)e)->unk0A.b = 0;
+        if (((Ent30D80 *)e)->unkA.v0.unk0A.b != 5) {
+            ((Ent30D80 *)e)->unkA.v0.unk0A.b = 0;
             ((Ent30D80 *)e)->unk00.u = 0;
         }
     }
@@ -5780,7 +5780,7 @@ extern u8 D_800A4F19;
 void func_800336A8(Ent30D80 *arg)
 {
     Ent30D80 *ch;
-    Voice336A8 *vo;
+    Slot_800_shared *vo;
     u16 *p;
     const u16 *q;
     u32 m;
@@ -5794,8 +5794,8 @@ void func_800336A8(Ent30D80 *arg)
             continue;
         }
         ch = (Ent30D80 *)(D_800A4988 + i * 0x54);
-        vo = (Voice336A8 *)(D_800A4988 + 0x2A0 + i * 0x48);
-        vo->unk00 = D_80073140[ch->unk0A.u];
+        vo = (Slot_800_shared *)(D_800A4988 + 0x2A0 + i * 0x48);
+        vo->unk00 = D_80073140[ch->unkA.v0.unk0A.u];
         m = ch->unk34.b.b0;
         m = D_8006AA30[m];
         m = m * CAST_ALIAS(s16, D_800A4988, 0x572);
@@ -5825,21 +5825,21 @@ void func_800336A8(Ent30D80 *arg)
             ch->unk52.b.b0 = n;
             if (D_800A4F19 != 0) {
                 v = (m * D_8007319E[n]) >> 14;
-                vo->unk0A = v;
+                vo->unk8.v1.unk2 = v;
                 q = D_8007319E + 1;
                 v = (m * q[0x7F - n]) >> 14;
-                vo->unk08 = v;
+                vo->unk8.v1.unk0 = v;
             } else {
                 v = (m * D_8007321E) >> 14;
-                vo->unk0A = v;
-                vo->unk08 = v;
+                vo->unk8.v1.unk2 = v;
+                vo->unk8.v1.unk0 = v;
             }
         } else {
             v = m;
-            vo->unk0A = v;
-            vo->unk08 = v;
+            vo->unk8.v1.unk2 = v;
+            vo->unk8.v1.unk0 = v;
         }
-        vo->unk40 = ch->unk0A.u;
+        vo->unk40 = ch->unkA.v0.unk0A.u;
         if (vo->unk44 != 0) {
             vo->unk04 |= 3;
         } else {
@@ -6606,14 +6606,14 @@ void func_800346D0(s32 arg0) {
 extern u16 D_800A46E8[];
 
 void func_800347C8(s32 arg0) {
-    Sl *e;
+    Ent30D80 *e;
     s32 i;
 
-    e = (Sl *)D_800A46E8;
+    e = (Ent30D80 *)D_800A46E8;
     for (i = 0; i < 8; i++, e++) {
-        if (e->state == 5 && e->id == (s16)arg0 &&
-            ((arg0 >> 16) == 0 || (arg0 >> 16) == e->group)) {
-            e->active = 1;
+        if (e->unk00.u == 5 && e->unk4.h.lo == (s16)arg0 &&
+            ((arg0 >> 16) == 0 || (arg0 >> 16) == e->unk4.h.hi)) {
+            e->unkC.v0.unk14.h.b2 = 1;
         }
     }
 }

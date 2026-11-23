@@ -3459,23 +3459,23 @@ void func_8017E040(void *a0) {
 
 void func_8017E07C(void *a0, s32 a1) {
     extern s32 func_8012C51C(void *a0, s32 a1);
-    struct S80190C84 sp;
+    struct S8012C658 sp;
 
     if (a0 != 0 && ((Unkstruct_801202A0 *)a0)->unk0 != 0) {
-        sp.f0 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-        sp.f2 = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-        sp.f4 = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
+        sp.unk0.s = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
+        sp.unk2.s = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
+        sp.unk4.s = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
     } else {
-        sp.f4 = 0;
-        sp.f2 = 0;
-        sp.f0 = 0;
+        sp.unk4.s = 0;
+        sp.unk2.s = 0;
+        sp.unk0.s = 0;
     }
-    sp.f6 = 0x8E;
-    sp.fE = 0;
-    sp.fA = 0;
-    sp.f8 = 0;
-    sp.f10 = ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val;
-    sp.fC = a1;
+    sp.unk6.s = 0x8E;
+    sp.unkE.s = 0;
+    sp.unkA.s = 0;
+    sp.unk8.s = 0;
+    sp.unk10 = ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val;
+    sp.unkC.s = a1;
     func_8012C51C(&sp, (s32)a0);
 }
 
@@ -3688,14 +3688,14 @@ void func_8017E4F4(void *a0, void *a1)
     long otz;
     long flag2;
 
-    Src_80182FD4 *s;
+    Poly12Obj *s;
     u32 *ot;
     s32 z;
     s32 i;
     u16 w;
 
     ot = (u32 *)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
-    s = CAST_SIGN(Src_80182FD4 *, (s32)a0, 0x20);
+    s = CAST_SIGN(Poly12Obj *, (s32)a0, 0x20);
     if (s == 0) {
         return;
     }
@@ -3738,22 +3738,22 @@ void func_8017E4F4(void *a0, void *a1)
 
     if (*(s16 *)((s32)a0 + 0x1E) & 0x8000) {
         for (i = 0; i < 12; i += 6) {
-            v[0].unk0.v1.unk0 = base.unk0.v1.unk0 + s->pt[i].vx;
-            v[0].unk0.v1.unk2 = base.unk0.v1.unk2 + s->pt[i].vy;
+            v[0].unk0.v1.unk0 = base.unk0.v1.unk0 + s->pts[i].vx;
+            v[0].unk0.v1.unk2 = base.unk0.v1.unk2 + s->pts[i].vy;
             v[0].unk0.v1.unk4 = base.unk0.v1.unk4;
-            v[1].unk0.v1.unk0 = base.unk0.v1.unk0 + s->pt[i + 2].vx;
-            v[1].unk0.v1.unk2 = base.unk0.v1.unk2 + s->pt[i + 2].vy;
+            v[1].unk0.v1.unk0 = base.unk0.v1.unk0 + s->pts[i + 2].vx;
+            v[1].unk0.v1.unk2 = base.unk0.v1.unk2 + s->pts[i + 2].vy;
             v[1].unk0.v1.unk4 = base.unk0.v1.unk4;
-            v[2].unk0.v1.unk0 = base.unk0.v1.unk0 + s->pt[i + 4].vx;
-            v[2].unk0.v1.unk2 = base.unk0.v1.unk2 + s->pt[i + 4].vy;
+            v[2].unk0.v1.unk0 = base.unk0.v1.unk0 + s->pts[i + 4].vx;
+            v[2].unk0.v1.unk2 = base.unk0.v1.unk2 + s->pts[i + 4].vy;
             v[2].unk0.v1.unk4 = base.unk0.v1.unk4;
             gte_ldv3(&v[0], &v[1], &v[2]);
             gte_rtpt();
             gte_stsxy3(&buf[i + 1], &buf[i + 3], &buf[i + 5]);
         }
         for (i = 1; i < 12; i += 2) {
-            v[0].unk0.v1.unk0 = base.unk0.v1.unk0 + s->pt[i].vx;
-            v[0].unk0.v1.unk2 = base.unk0.v1.unk2 + s->pt[i].vy;
+            v[0].unk0.v1.unk0 = base.unk0.v1.unk0 + s->pts[i].vx;
+            v[0].unk0.v1.unk2 = base.unk0.v1.unk2 + s->pts[i].vy;
             v[0].unk0.v1.unk4 = base.unk0.v1.unk4;
             gte_ldv0(&v[0]);
             gte_rtps();
@@ -3765,14 +3765,14 @@ void func_8017E4F4(void *a0, void *a1)
         func_8017E910(a0, a1, &buf[0], ot);
     } else {
         for (i = 0; i < 12; i += 3) {
-            v[0].unk0.v1.unk0 = base.unk0.v1.unk0 + s->pt[i].vx;
-            v[0].unk0.v1.unk2 = base.unk0.v1.unk2 + s->pt[i].vy;
+            v[0].unk0.v1.unk0 = base.unk0.v1.unk0 + s->pts[i].vx;
+            v[0].unk0.v1.unk2 = base.unk0.v1.unk2 + s->pts[i].vy;
             v[0].unk0.v1.unk4 = base.unk0.v1.unk4;
-            v[1].unk0.v1.unk0 = base.unk0.v1.unk0 + s->pt[i + 1].vx;
-            v[1].unk0.v1.unk2 = base.unk0.v1.unk2 + s->pt[i + 1].vy;
+            v[1].unk0.v1.unk0 = base.unk0.v1.unk0 + s->pts[i + 1].vx;
+            v[1].unk0.v1.unk2 = base.unk0.v1.unk2 + s->pts[i + 1].vy;
             v[1].unk0.v1.unk4 = base.unk0.v1.unk4;
-            v[2].unk0.v1.unk0 = base.unk0.v1.unk0 + s->pt[i + 2].vx;
-            v[2].unk0.v1.unk2 = base.unk0.v1.unk2 + s->pt[i + 2].vy;
+            v[2].unk0.v1.unk0 = base.unk0.v1.unk0 + s->pts[i + 2].vx;
+            v[2].unk0.v1.unk2 = base.unk0.v1.unk2 + s->pts[i + 2].vy;
             v[2].unk0.v1.unk4 = base.unk0.v1.unk4;
             gte_ldv3(&v[0], &v[1], &v[2]);
             gte_rtpt();
@@ -4015,7 +4015,7 @@ void func_8017EE80(s32 param_1, s32 param_2)
             RotTransPers((s32)&quad[2], (s32)(prim + 0x18), &p, &flag);
             RotTransPers((s32)&quad[3], (s32)(prim + 0x20), &p, &flag);
 
-            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].org) + (otz * 4), prim);
+            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (otz * 4), prim);
             func_8012E28C(otz, 1);
             fp++;
             ang = ang2;
@@ -4684,9 +4684,9 @@ void func_8017FF9C(void *a0) {
     out[1] += *(s16 *)((s32)a0 + 0xA) << 8;
     out[2] += *(s16 *)((s32)a0 + 0xE) << 8;
 
-    sp.unk0 = out[0] / 256;
-    sp.unk2 = out[1] / 256;
-    sp.unk4 = out[2] / 256;
+    sp.unk0.u = out[0] / 256;
+    sp.unk2.u = out[1] / 256;
+    sp.unk4.u = out[2] / 256;
     sp.unk6.s = 0x20;
     sp.unk8.s = 2;
     sp.unkA.s = 0;

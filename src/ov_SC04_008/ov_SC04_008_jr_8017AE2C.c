@@ -3627,10 +3627,10 @@ void func_8017D3F8(s32 param_1)
             if (L.flag < 0) {
                 return;
             }
-            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].org) + otz * 4, (void *)line);
+            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, (void *)line);
             p += 2;
             i++;
-            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].org) + otz * 4, (void *)prim);
+            AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, (void *)prim);
         } while (i < 8);
     }
 }

@@ -3085,7 +3085,7 @@ extern void func_801881D8(void);
 extern int D_801DFF70;
 extern u16 D_8019126E;
 extern u16 D_80191270;
-extern Rec12 D_8019219C[];
+extern RecDA34 D_8019219C[];
 extern void func_80188240(void);
 extern s32 func_8018BFC8(s32 a0, s32 a1);
 extern s16 D_801921AC[3];

@@ -3018,7 +3018,7 @@ extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern s32 func_8012C51C(void *a0, s32 a1);
 
 void func_801815DC(s32 param_1) {
-    struct S80190C84 sp;
+    struct S8012C658 sp;
     s32 vec[3];
     s32 out[3];
     s16 *p = &D_8018864C;
@@ -3035,18 +3035,18 @@ void func_801815DC(s32 param_1) {
     out[1] += CAST_SIGN(s16, param_1, 0xA) << 8;
     out[2] += CAST_SIGN(s16, param_1, 0xE) << 8;
 
-    sp.f0 = out[0] / 256;
-    sp.f2 = out[1] / 256;
-    sp.f4 = out[2] / 256;
-    sp.f6 = 0x20;
+    sp.unk0.s = out[0] / 256;
+    sp.unk2.s = out[1] / 256;
+    sp.unk4.s = out[2] / 256;
+    sp.unk6.s = 0x20;
     if ((CAST_SIGN(u16, param_1, 0x70) & 0x1000) != 0) {
-        sp.f8 = 0x1001;
+        sp.unk8.s = 0x1001;
     } else {
-        sp.f8 = 3;
+        sp.unk8.s = 3;
     }
-    sp.fA = 0;
-    sp.f10 = 0;
-    sp.fE = 0;
+    sp.unkA.s = 0;
+    sp.unk10 = 0;
+    sp.unkE.s = 0;
 
     func_8012C51C(&sp, param_1);
 }

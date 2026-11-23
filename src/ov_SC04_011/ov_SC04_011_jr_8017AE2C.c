@@ -3579,14 +3579,14 @@ void func_8017CAF8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     Buf8017BF34_8017CAF8 buf;
     s32 v0;
 
-    buf.f6 = 0x6B;
-    buf.f0 = -0x94;
-    buf.f2 = -0x68;
-    buf.f4 = 0;
-    buf.f8 = arg3;
-    buf.fA = 0;
-    buf.fE = arg2;
-    buf.f10 = D_80193E98[(s16)arg2];
+    buf.unk6.s = 0x6B;
+    buf.unk0.s = -0x94;
+    buf.unk2.s = -0x68;
+    buf.unk4.s = 0;
+    buf.unk8.s = arg3;
+    buf.unkA.s = 0;
+    buf.unkE.s = arg2;
+    buf.unk10 = D_80193E98[(s16)arg2];
 
     v0 = ((s32 (*)(void *))func_8012C750)(&buf);
     if (v0 != 0) {

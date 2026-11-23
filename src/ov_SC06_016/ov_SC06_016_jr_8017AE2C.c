@@ -3320,17 +3320,17 @@ extern s32 func_8012C750(s32 a0);
 void func_8017BF34(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     extern s32 D_801888A8[];
-    struct S80190C84 buf;
+    struct S8012C658 buf;
     s32 v0;
 
-    buf.f6 = 0x6B;
-    buf.f0 = -0x94;
-    buf.f2 = -0x68;
-    buf.f4 = 0;
-    buf.f8 = arg3;
-    buf.fA = 0;
-    buf.fE = arg2;
-    buf.f10 = D_801888A8[(s16)arg2];
+    buf.unk6.s = 0x6B;
+    buf.unk0.s = -0x94;
+    buf.unk2.s = -0x68;
+    buf.unk4.s = 0;
+    buf.unk8.s = arg3;
+    buf.unkA.s = 0;
+    buf.unkE.s = arg2;
+    buf.unk10 = D_801888A8[(s16)arg2];
 
     v0 = ((s32 (*)(void *))func_8012C750)(&buf);
     if (v0 != 0) {

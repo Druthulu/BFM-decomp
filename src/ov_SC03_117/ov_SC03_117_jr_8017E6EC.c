@@ -3874,7 +3874,7 @@ extern void func_8001739C(void *a0);
 
 void func_8018012C(s32 arg0)
 {
-    Prim_8018012C prim;             /* sp+0x10 */
+    Src_800173DC prim;             /* sp+0x10 */
     Pos_8018012C wpos;              /* sp+0x38 */
     Pos_8018012C spos;              /* sp+0x40 */
     Sxy_8018012C sxy[4];            /* sp+0x48 */
@@ -3882,7 +3882,7 @@ void func_8018012C(s32 arg0)
     s32 otz;                        /* sp+0x88 */
     s32 flag;                       /* sp+0x8C */
     s32 t;
-    Prim_8018012C *p = &prim;
+    Src_800173DC *p = &prim;
 
     guess_CopyVec3HighHalves(arg0 + 4, (s32 *)&wpos);
     if ((func_8012EF34((s32)&wpos, (s32)&spos) & ~0x1000) == 0) {
@@ -3902,31 +3902,31 @@ void func_8018012C(s32 arg0)
         gte_stsxy3(&sxy[0], &sxy[1], &sxy[2]);
         gte_stflg(&flag);
         if (flag >= 0) {
-            p->b0 = 0xC0;
-            p->g0 = 0xC0;
-            p->r0 = 0xC0;
-            p->b1 = 0x40;
-            p->g1 = 0x20;
-            p->r1 = 0x20;
-            p->b2 = 0x40;
-            p->g2 = 0x20;
-            p->r2 = 0x20;
-            p->color = 0x50000000;
-            p->v[0].vx = sxy[0].unk0.v1.unk0 + spos.x;
-            p->v[0].vy = sxy[0].unk0.v1.unk2 + spos.y;
-            p->v[1].vx = sxy[1].unk0.v1.unk0 + spos.x;
-            p->v[1].vy = sxy[1].unk0.v1.unk2 + spos.y;
-            p->v[2].vx = sxy[2].unk0.v1.unk0 + spos.x;
-            p->v[2].vy = sxy[2].unk0.v1.unk2 + spos.y;
-            p->v[0].vz = otz;
+            p->unk18.v1.unk2 = 0xC0;
+            p->unk18.v1.unk1 = 0xC0;
+            p->unk18.v1.unk0 = 0xC0;
+            p->unk1C.v1.unk2 = 0x40;
+            p->unk1C.v1.unk1 = 0x20;
+            p->unk1C.v1.unk0 = 0x20;
+            p->unk20.v1.unk2 = 0x40;
+            p->unk20.v1.unk1 = 0x20;
+            p->unk20.v1.unk0 = 0x20;
+            p->attr = 0x50000000;
+            p->unk0.v1.unk0[0].vx = sxy[0].unk0.v1.unk0 + spos.x;
+            p->unk0.v1.unk0[0].vy = sxy[0].unk0.v1.unk2 + spos.y;
+            p->unk0.v1.unk0[1].vx = sxy[1].unk0.v1.unk0 + spos.x;
+            p->unk0.v1.unk0[1].vy = sxy[1].unk0.v1.unk2 + spos.y;
+            p->unk0.v1.unk0[2].vx = sxy[2].unk0.v1.unk0 + spos.x;
+            p->unk0.v1.unk0[2].vy = sxy[2].unk0.v1.unk2 + spos.y;
+            p->unk0.v1.unk0[0].vz = otz;
             func_8001739C(p);
             t = sxy[1].unk0.v1.unk2;
-            p->v[1].vy = spos.y - t;
+            p->unk0.v1.unk0[1].vy = spos.y - t;
             func_8001739C(p);
             t = sxy[2].unk0.v1.unk0;
-            p->v[2].vx = spos.x - t;
+            p->unk0.v1.unk0[2].vx = spos.x - t;
             func_8001739C(p);
-            p->v[1].vy = sxy[1].unk0.v1.unk2 + spos.y;
+            p->unk0.v1.unk0[1].vy = sxy[1].unk0.v1.unk2 + spos.y;
             func_8001739C(p);
         }
     }

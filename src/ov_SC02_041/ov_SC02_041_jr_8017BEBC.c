@@ -6746,7 +6746,7 @@ void func_80182784(s32 a0) {
     extern u8 D_801AD280[];
     extern u8 D_801AF898[];
     extern u8 D_801B5BC4[];
-    struct S80190C84 s;
+    struct S8012C658 s;
     s32 buf[8];
     u16 out[4];
     u16 sv[4];
@@ -6759,15 +6759,15 @@ void func_80182784(s32 a0) {
         ApplyMatrixSV((void *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x34), sv, sv);
         func_8012EC04(a0, 7, buf);
         ((void (*)(s32 *, u8 *, u16 *))guess_RotTransSVWithMatrix)(buf, D_800D3918, out);
-        s.f0 = out[0] + sv[0];
-        s.f2 = out[1];
-        s.f4 = out[2] + sv[2];
-        s.f6 = 0x1FA;
-        s.f8 = 0;
-        s.fA = 0;
-        s.fC = 0x7FFF;
-        s.fE = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u;
-        s.f10 = 0;
+        s.unk0.s = out[0] + sv[0];
+        s.unk2.s = out[1];
+        s.unk4.s = out[2] + sv[2];
+        s.unk6.s = 0x1FA;
+        s.unk8.s = 0;
+        s.unkA.s = 0;
+        s.unkC.s = 0x7FFF;
+        s.unkE.s = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u;
+        s.unk10 = 0;
         temp = func_8012C51C(&s, a0);
         ((Unkstruct_801202A0 *)a0)->unkCC.val = temp;
         if (temp != 0) {

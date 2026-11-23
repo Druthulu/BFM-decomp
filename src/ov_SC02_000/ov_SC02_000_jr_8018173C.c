@@ -4294,7 +4294,7 @@ void func_8018483C(s32 a0) {
     s16 *q;
     s16 *r;
     s16 buf[4];
-    struct S80190C84 sp;
+    struct S8012C658 sp;
 
     /* s4 = a0 MUST be here, above the early return: it puts `move $s4,$a0` in bb0, which
        gives the prologue's `sw $s4` an anti-dep successor. sched2 then ranks `sw $s4`
@@ -4345,12 +4345,12 @@ void func_8018483C(s32 a0) {
         *r = 0xFE60 - (*p & 0x1C);
         guess_RotTransSVWithMatrix((s32)&D_801E8788, (s32)r - 4, (s32)buf);
 
-        sp.f6 = 0x3E;
-        sp.fA = 0;
-        sp.f8 = 0;
-        sp.f0 = buf[0];
-        sp.f2 = buf[1];
-        sp.f4 = buf[2];
+        sp.unk6.s = 0x3E;
+        sp.unkA.s = 0;
+        sp.unk8.s = 0;
+        sp.unk0.s = buf[0];
+        sp.unk2.s = buf[1];
+        sp.unk4.s = buf[2];
         func_8012C51C(&sp, s4);
 
         func_8018623C(0x4D6, 0);
@@ -5089,12 +5089,12 @@ void func_80185F8C(s32 a0) {
         if (v1 + 0x10 < threshold) {
             continue;
         }
-        stk.f0 = D_8018F07C[i].unk0.v0.unk0;
-        stk.f2 = D_8018F07C[i].unk0.v0.unk2;
-        stk.f4 = D_8018F07C[i].unk0.v0.unk4;
-        stk.f6 = D_8018F07C[i].unk0.v0.unk6;
-        stk.f8 = D_8018F07C[i].unk0.v0.unk8;
-        stk.fA = 0;
+        stk.unk0.s = D_8018F07C[i].unk0.v0.unk0;
+        stk.unk2.s = D_8018F07C[i].unk0.v0.unk2;
+        stk.unk4.s = D_8018F07C[i].unk0.v0.unk4;
+        stk.unk6.s = D_8018F07C[i].unk0.v0.unk6;
+        stk.unk8.s = D_8018F07C[i].unk0.v0.unk8;
+        stk.unkA.s = 0;
         func_8012C51C(&stk, a0);
 
         D_8018F07C[i].unk0.v0.unkA = 1;
@@ -5133,14 +5133,14 @@ void func_8018618C(s32 param_1)
 extern s32 func_8012C51C(void *a0, s32 a1);
 
 void func_801861D8(s32 a0) {
-    struct S80190C84 spr;
+    struct S8012C658 spr;
 
-    spr.f2 = -0xF70;
-    spr.f0 = 0;
-    spr.f4 = 0;
-    spr.f6 = 0x41;
-    spr.fA = 0;
-    spr.f8 = 0;
+    spr.unk2.s = -0xF70;
+    spr.unk0.s = 0;
+    spr.unk4.s = 0;
+    spr.unk6.s = 0x41;
+    spr.unkA.s = 0;
+    spr.unk8.s = 0;
     func_8012C51C(&spr, a0);
 }
 
@@ -5168,7 +5168,7 @@ extern s32 func_8012C51C(void *a0, s32 a1);
 
 void func_8018626C(void) {
     s32 *ctr = &D_801270D0;
-    struct S80190C84 pkt;
+    struct S8012C658 pkt;
     s16 pos[3];
     s32 buf[2];
     s32 angle;
@@ -5181,15 +5181,15 @@ void func_8018626C(void) {
         pos[2] = guess_g_PlayerPosZ;
         angle = ratan2(*(s16 *)D_800D391C - (s16)guess_g_PlayerPosZ, (s16)guess_g_PlayerPosX - *(s16 *)D_800D3918);
         func_8012B0B4((unsigned int *)buf, (angle - 0x400) & 0xFFF, 0x110);
-        pkt.f2 = -0x1004;
-        pkt.f6 = 0x2F;
-        pkt.f8 = 0x400;
-        pkt.fA = 0;
-        pkt.fC = 0x7FFF;
-        pkt.f10 = 0;
-        pkt.fE = 0;
-        pkt.f0 = (s16)buf[0];
-        pkt.f4 = (s16)(buf[0] >> 16);
+        pkt.unk2.s = -0x1004;
+        pkt.unk6.s = 0x2F;
+        pkt.unk8.s = 0x400;
+        pkt.unkA.s = 0;
+        pkt.unkC.s = 0x7FFF;
+        pkt.unk10 = 0;
+        pkt.unkE.s = 0;
+        pkt.unk0.s = (s16)buf[0];
+        pkt.unk4.s = (s16)(buf[0] >> 16);
         if (func_8012C51C(&pkt, 0) != 0) {
             D_801270CC = D_801270CC + 1;
         }
@@ -5618,7 +5618,7 @@ extern u16 D_800B99D8;
 extern s32 func_8012C51C(void *a0, s32 a1);
 
 #ifndef BFM_ENGINE_TYPES_H
-struct S80190C84 {
+struct S8012C658 {
     short f0;   /* +0x00 */
     short f2;   /* +0x02 */
     short f4;   /* +0x04 */
@@ -5637,7 +5637,7 @@ void func_80187480(s32 arg0)
     s32 i;
     s32 s2;
     s32 s3;
-    struct S80190C84 spr;
+    struct S8012C658 spr;
 
     acc = D_800B99DC;
     s3 = D_800B99D8;
@@ -5645,18 +5645,18 @@ void func_80187480(s32 arg0)
     i = 0;
 
     do {
-        spr.f0 = ((Unkstruct_801202A0 *)s2)->unk4.i.hi.u + (acc & 0x1F) - 0x10;
-        spr.f2 = ((Unkstruct_801202A0 *)s2)->unk8.i.hi.u + ((acc & 0x1F0) >> 4) - 0x10;
-        spr.f4 = ((Unkstruct_801202A0 *)s2)->unkC.i.hi.u;
-        spr.f6 = 0x48;
+        spr.unk0.s = ((Unkstruct_801202A0 *)s2)->unk4.i.hi.u + (acc & 0x1F) - 0x10;
+        spr.unk2.s = ((Unkstruct_801202A0 *)s2)->unk8.i.hi.u + ((acc & 0x1F0) >> 4) - 0x10;
+        spr.unk4.s = ((Unkstruct_801202A0 *)s2)->unkC.i.hi.u;
+        spr.unk6.s = 0x48;
         if (i >= 4) {
-            spr.f8 = 0;
+            spr.unk8.s = 0;
         } else if (i >= 2) {
-            spr.f8 = 1;
+            spr.unk8.s = 1;
         } else {
-            spr.f8 = 2;
+            spr.unk8.s = 2;
         }
-        spr.fA = acc >> 16;
+        spr.unkA.s = acc >> 16;
         func_8012C51C(&spr, s2);
         s3++;
         acc += s3;
@@ -5675,7 +5675,7 @@ extern s32 func_8012C51C(void *a0, s32 a1);
  * needs a local copy — guarded so the banked TU uses the shared definition and never redefines
  * it. Layout is byte-identical to the shared one (20-byte struct => frame 0x40). */
 #ifndef BFM_ENGINE_TYPES_H
-struct S80190C84 {
+struct S8012C658 {
     short f0;   /* +0x00 */
     short f2;   /* +0x02 */
     short f4;   /* +0x04 */
@@ -5693,22 +5693,22 @@ void func_80187558(s32 arg0)
     s32 i;
     s32 s2;
     u16 s3;
-    struct S80190C84 spr;
+    struct S8012C658 spr;
     s32 t;
 
     s3 = D_800B99D8;
     i = 0;
-    spr.f4 = ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u;
+    spr.unk4.s = ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u;
     s2 = 0;
 
     do {
         t = CAST_SIGN(s16, arg0, 6);
-        spr.f0 = (i & 1) ? (t + 0x20) : (t - 0x20);
-        spr.f2 = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u - s2;
-        spr.f6 = 0x4D;
-        spr.f8 = rand() % 3;
+        spr.unk0.s = (i & 1) ? (t + 0x20) : (t - 0x20);
+        spr.unk2.s = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u - s2;
+        spr.unk6.s = 0x4D;
+        spr.unk8.s = rand() % 3;
         i++;
-        spr.fA = s3;
+        spr.unkA.s = s3;
         s3++;
         s2 += 0xC;
         func_8012C51C(&spr, arg0);
@@ -5717,7 +5717,7 @@ void func_80187558(s32 arg0)
 
 
 #ifndef BFM_ENGINE_TYPES_H
-struct S80190C84 {
+struct S8012C658 {
     short f0;
     short f2;
     short f4;
@@ -5737,25 +5737,25 @@ void func_8018762C(s32 a0, s32 a1)
     s32 i;
     s32 s1;
     u16 s2;
-    struct S80190C84 spr;
+    struct S8012C658 spr;
     s32 t;
 
     s2 = D_800B99D8;
     i = 0;
     s1 = 0;
-    spr.f4 = ((SVECTOR *)a1)->vz;
+    spr.unk4.s = ((SVECTOR *)a1)->vz;
 
     do {
         t = ((SVECTOR *)a1)->vx;
-        spr.f0 = (i & 1) ? (t + 0xC) : (t - 0xC);
-        spr.f2 = ((SVECTOR *)a1)->vy - s1;
-        spr.f6 = 0x4D;
-        if (i >= 2) spr.f8 = 0;
-        spr.fA = s2;
+        spr.unk0.s = (i & 1) ? (t + 0xC) : (t - 0xC);
+        spr.unk2.s = ((SVECTOR *)a1)->vy - s1;
+        spr.unk6.s = 0x4D;
+        if (i >= 2) spr.unk8.s = 0;
+        spr.unkA.s = s2;
         s2++;
         s1 += 0x18;
         i++;
-        spr.f8 |= 0x100;
+        spr.unk8.s |= 0x100;
         func_8012C51C(&spr, a0);
     } while (i < 2);
 }

@@ -3392,7 +3392,7 @@ extern s16 D_801D61DE;
 extern s16 D_801D61E0;
 
 void func_80187178(s32 param_1) {
-    struct S80190C84 sp10;
+    struct S8012C658 sp10;
     s32 vec[3];
     s32 out[3];
     s16 *p;
@@ -3410,14 +3410,14 @@ void func_80187178(s32 param_1) {
     out[1] = out[1] + (CAST_SIGN(s16, param_1, 0xA) << 8);
     out[2] = out[2] + (CAST_SIGN(s16, param_1, 0xE) << 8);
 
-    sp10.f0 = out[0] / 256;
-    sp10.f2 = out[1] / 256;
-    sp10.f4 = out[2] / 256;
-    sp10.f6 = 0x20;
-    sp10.f8 = 3;
-    sp10.fA = 0;
-    sp10.f10 = 0;
-    sp10.fE = 0;
+    sp10.unk0.s = out[0] / 256;
+    sp10.unk2.s = out[1] / 256;
+    sp10.unk4.s = out[2] / 256;
+    sp10.unk6.s = 0x20;
+    sp10.unk8.s = 3;
+    sp10.unkA.s = 0;
+    sp10.unk10 = 0;
+    sp10.unkE.s = 0;
 
     func_8012C51C(&sp10, param_1);
 }

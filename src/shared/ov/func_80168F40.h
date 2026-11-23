@@ -3,21 +3,21 @@
 void func_80168F40(void *arg0) {
     extern Blk20 D_800AE620;
     extern void func_80016A5C(void *arg0, void *arg1);
-    struct A a;
+    Src_80016A7C a;
     struct B b;
-    a.unk00 = *(u16 *)((u8 *)arg0 + 0x10);
-    a.unk02 = *(u16 *)((u8 *)arg0 + 0x14);
-    a.unk04 = *(u16 *)((u8 *)arg0 + 0x18);
-    a.unk08 = *(u16 *)((u8 *)arg0 + 0x6);
-    a.unk0A = *(u16 *)((u8 *)arg0 + 0xA);
-    a.unk0C = *(u16 *)((u8 *)arg0 + 0xE);
-    a.unk10 = 8;
-    a.unk14 = 0xC0;
-    a.unk12 = 0;
-    a.unk11 = 0;
-    a.unk16 = 0x80;
-    a.unk15 = 0x80;
+    a.unk0.v1.unk0 = *(u16 *)((u8 *)arg0 + 0x10);
+    a.unk0.v1.unk2 = *(u16 *)((u8 *)arg0 + 0x14);
+    a.unk0.v1.unk4 = *(u16 *)((u8 *)arg0 + 0x18);
+    a.unk0.v1.unk8 = *(u16 *)((u8 *)arg0 + 0x6);
+    a.unk0.v1.unkA = *(u16 *)((u8 *)arg0 + 0xA);
+    a.unk0.v1.unkC = *(u16 *)((u8 *)arg0 + 0xE);
+    a.unk10.v1.unk0 = 8;
+    a.unk14.v1.unk0 = 0xC0;
+    a.unk10.v1.unk2 = 0;
+    a.unk10.v1.unk1 = 0;
+    a.unk14.v1.unk2 = 0x80;
+    a.unk14.v1.unk1 = 0x80;
     *(Bv *)&b = *(Bv *)&D_800AE620;
-    a.unk18 = 0x50000000;
+    a.attr.s = 0x50000000;
     func_80016A5C(&a, &b);
 }

@@ -3864,16 +3864,16 @@ s32 a5;
     buf_80187DA4 sp;
     u16 t;
 
-    sp.f10 = *(u16 *)a1;
-    sp.f12 = *(u16 *)(2 + (char *)a1);
+    sp.unk0.u = *(u16 *)a1;
+    sp.unk2.u = *(u16 *)(2 + (char *)a1);
     t = *(u16 *)(4 + (char *)a1);
-    sp.f16 = a2;
-    sp.f18 = a3;
-    sp.f1a = 0;
-    sp.f1e = a4;
-    sp.f20 = a5;
-    sp.f1c = 0x7FFF;
-    sp.f14 = t;
+    sp.unk6.s = a2;
+    sp.unk8.s = a3;
+    sp.unkA.s = 0;
+    sp.unkE.u = a4;
+    sp.unk10 = a5;
+    sp.unkC.s = 0x7FFF;
+    sp.unk4.u = t;
     return func_8012C51C(&sp, a0);
 }
 
@@ -6297,9 +6297,9 @@ void func_8018BB48(s32 arg0, s32 arg1, s32 arg2)
         depth4 = temp_v0_2 * 4;
         tag = *(u32 *)temp_v0;
         tag &= 0xFF000000;
-        tag |= *(u32 *)(depth4 + ((s32)aOrderingTables[*bidx].org)) & 0xFFFFFF;
+        tag |= *(u32 *)(depth4 + ((s32)aOrderingTables[*bidx].unk4.v0.org)) & 0xFFFFFF;
         *(u32 *)temp_v0 = tag;
-        ot = ((s32)aOrderingTables[*bidx].org);
+        ot = ((s32)aOrderingTables[*bidx].unk4.v0.org);
         *(u32 *)(depth4 + ot) =
             (*(u32 *)(depth4 + ot) & 0xFF000000) | ((u32)temp_v0 & 0xFFFFFF);
         func_80016638(&guess_g_OrderingTables[*bidx * 20], temp_v0_2, 1);

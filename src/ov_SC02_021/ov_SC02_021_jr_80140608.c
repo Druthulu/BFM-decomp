@@ -1129,11 +1129,11 @@ u32 mhi;
             size = 8;
             *((s16 *) (q - 2)) = size;
             *((s16 *) (q - 4)) = size;
-            *((u32 *) ot) = ((*((u32 *) ot)) & mhi) | (LOWU(aFrontOrderingTables[*pb].org[2]) & m24);
+            *((u32 *) ot) = ((*((u32 *) ot)) & mhi) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & m24);
             {
 u32 *op;
 u32 w;
-              op = ((u32 *)aFrontOrderingTables[*pb].org);
+              op = ((u32 *)aFrontOrderingTables[*pb].unk4.v0.org);
               w = op[2];
               w &= mhi;
               w |= ((u32) ot) & m24;

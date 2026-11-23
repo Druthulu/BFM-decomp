@@ -1982,7 +1982,7 @@ void func_80015498(void)
     register u32 maskLo __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-hoist-sink
 
     base = guess_g_RenderWork;
-    ot = (u32 *)aOrderingTables[guess_g_DoubleBufferIndex].org;
+    ot = (u32 *)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org;
 
     if (D_800B9A11 != 1) {
         entry = base + 0x9DA8;
@@ -2538,9 +2538,9 @@ void func_80015D4C(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 arg6, u1
 
     depth4 = arg7 * 4;
     *(u32 *)temp_v0 = (tag0 & 0xFF000000) |
-        (*(u32 *)(depth4 + ((s32)aOrderingTables[guess_g_DoubleBufferIndex].org)) & 0xFFFFFF);
-    *(u32 *)(depth4 + ((s32)aOrderingTables[guess_g_DoubleBufferIndex].org)) =
-        (*(u32 *)(depth4 + ((s32)aOrderingTables[guess_g_DoubleBufferIndex].org)) & 0xFF000000) |
+        (*(u32 *)(depth4 + ((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org)) & 0xFFFFFF);
+    *(u32 *)(depth4 + ((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org)) =
+        (*(u32 *)(depth4 + ((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org)) & 0xFF000000) |
         ((u32)temp_v0 & 0xFFFFFF);
     if (arg8 < 4) {
         func_80016638(&guess_g_OrderingTables[guess_g_DoubleBufferIndex * 20], arg7, arg8);
@@ -2793,8 +2793,8 @@ void func_80015F04(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 arg6, u1
         m24 = 0x00FFFFFF;
         mFF = 0xFF000000;
         *(u32 *)p = (*(u32 *)p & mFF) |
-                    (*(u32 *)(i4 + ((s32)aOrderingTables[((Unkstruct_8012956C *)base)->unkA3D2].org)) & m24);
-        ob = ((s32)aOrderingTables[((Unkstruct_8012956C *)base)->unkA3D2].org);
+                    (*(u32 *)(i4 + ((s32)aOrderingTables[((Unkstruct_8012956C *)base)->unkA3D2].unk4.v0.org)) & m24);
+        ob = ((s32)aOrderingTables[((Unkstruct_8012956C *)base)->unkA3D2].unk4.v0.org);
         otp = (u32 *)(i4 + ob);
         *otp = (*otp & mFF) | ((u32)p & m24);
         p++;
@@ -2847,8 +2847,8 @@ void func_80016110(void)
     *(s16 *)((u8 *)p + 0x12) = *(s16 *)((u8 *)p + 0x16) = 120;
 
     pv = *(u32 *)p;
-    *(u32 *)p = (pv & 0xFF000000) | (*(u32 *)aOrderingTables[guess_g_DoubleBufferIndex].org & m24);
-    ot = (u32 *)aOrderingTables[guess_g_DoubleBufferIndex].org;
+    *(u32 *)p = (pv & 0xFF000000) | (*(u32 *)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org & m24);
+    ot = (u32 *)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org;
     *ot = (*ot & 0xFF000000) | ((u32)p & m24);
     func_80016638(&guess_g_OrderingTables[guess_g_DoubleBufferIndex * 20], 0, 0);
 }
@@ -3040,9 +3040,9 @@ void func_80016450(s32 a0, s32 a1)
         u32 pv;
         pv = *(u32 *)p;
         pv &= mFF;
-        pv |= *(u32 *)(i4 + ((s32)aOrderingTables[guess_g_DoubleBufferIndex].org)) & m24;
+        pv |= *(u32 *)(i4 + ((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org)) & m24;
         *(u32 *)p = pv;
-        i4 += ((s32)aOrderingTables[guess_g_DoubleBufferIndex].org);
+        i4 += ((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org);
         *(u32 *)i4 = (*(u32 *)i4 & mFF) | ((u32)p & m24);
         func_80016638(&guess_g_OrderingTables[guess_g_DoubleBufferIndex * 20], idx, 1);
     } else {
@@ -3050,9 +3050,9 @@ void func_80016450(s32 a0, s32 a1)
         u32 pv;
         pv = *(u32 *)p;
         pv &= 0xFF000000;
-        pv |= *(u32 *)aFrontOrderingTables[guess_g_DoubleBufferIndex].org & m24;
+        pv |= *(u32 *)aFrontOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org & m24;
         *(u32 *)p = pv;
-        ot = (u32 *)aFrontOrderingTables[guess_g_DoubleBufferIndex].org;
+        ot = (u32 *)aFrontOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org;
         *ot = (*ot & 0xFF000000) | ((u32)p & m24);
         func_80016638(&guess_g_FrontOrderingTables[guess_g_DoubleBufferIndex * 20], 0, 1);
     }
@@ -3328,24 +3328,24 @@ void func_80016A7C(Src_80016A7C *arg0, s32 arg1)
     s32 otz;
 
     p = (Unkstruct_8017E3A0 *)func_80010A08(0x14);
-    p->rgb0 = arg0->rgb0;
-    p->rgb1 = arg0->rgb1;
+    p->rgb0 = arg0->unk10.v0.rgb0;
+    p->rgb1 = arg0->unk14.v0.rgb1;
     SetLineG2(p);
 
     if (arg1 != 0) {
         func_80017E8C(arg1);
-        otz = RotTransPers3(&arg0->v[0], &arg0->v[1], &arg0->v[1],
+        otz = RotTransPers3(&arg0->unk0.v0.v[0], &arg0->unk0.v0.v[1], &arg0->unk0.v0.v[1],
                              (s32 *)&p->unk8.w, (s32 *)&p->unk10.w, (s32 *)&p->unk10.w,
                              &opz, &flag);
     } else {
-        p->unk8.w = arg0->v[0].xy;
-        p->unk10.w = arg0->v[1].xy;
-        do { otz = arg0->v[0].z; } while (0);
+        p->unk8.w = arg0->unk0.v0.v[0].xy;
+        p->unk10.w = arg0->unk0.v0.v[1].xy;
+        do { otz = arg0->unk0.v0.v[0].z; } while (0);
         flag = 0;
     }
 
     if ((flag & ~0x1000) == 0) {
-        func_80018094(p, otz, arg0->attr);
+        func_80018094(p, otz, arg0->attr.u);
     }
 }
 
@@ -3472,7 +3472,7 @@ void func_80016C28(Src_80016C28 *arg0, s32 arg1)
  * the matched sibling's FT4_16F18 (minus the 4th vertex). */
 
 extern s32 func_80010A08(s32);
-extern void SetPolyFT3(FT3_16D78 *);
+extern void SetPolyFT3(PolyFT3 *);
 extern void func_80017E8C(s32);
 extern s32 RotTransPers3(void *v0, void *v1, void *v2,
                           s32 *sxy0, s32 *sxy1, s32 *sxy2,
@@ -3483,39 +3483,39 @@ extern void func_80018194(void *, s32, u32);
 
 void func_80016D78(S16D78 *arg0, s32 arg1)
 {
-    FT3_16D78 *p;
+    PolyFT3 *p;
     u32 t;
     u32 c;
     s32 otz_unused;
     s32 flag;
     s32 otz;
 
-    p = (FT3_16D78 *)func_80010A08(0x20);
-    p->rgbc = arg0->rgbc;
+    p = (PolyFT3 *)func_80010A08(0x20);
+    p->unk4.v0.rgbc = arg0->rgbc;
     SetPolyFT3(p);
 
     func_80017E8C(arg1);
 
     otz = RotTransPers3(&arg0->v[0], &arg0->v[1], &arg0->v[2],
-                         (s32 *)&p->xy0, (s32 *)&p->xy1, (s32 *)&p->xy2,
+                         (s32 *)&p->unk8.v1.unk0, (s32 *)&p->unk10.v1.unk0, (s32 *)&p->unk18.v1.unk0,
                          &otz_unused, &flag);
 
     t = arg0->uv[0].w;
-    p->u0 = t;
-    p->v0 = t >> 16;
+    p->unkC.v1.unk0 = t;
+    p->unkC.v1.unk1 = t >> 16;
     t = arg0->uv[1].w;
-    p->u1 = t;
-    p->v1 = t >> 16;
+    p->unk14.v1.unk0 = t;
+    p->unk14.v1.unk1 = t >> 16;
     t = arg0->uv[2].w;
-    p->u2 = t;
-    p->v2 = t >> 16;
+    p->unk1C.v1.unk0 = t;
+    p->unk1C.v1.unk1 = t >> 16;
 
-    p->tpage = GetTPage(0, (arg0->attr >> 28) & 3,
+    p->unk14.v1.unk2 = GetTPage(0, (arg0->attr >> 28) & 3,
                          (arg0->uv[0].h[0] >> 2) & 0x3FC0,
                          arg0->uv[0].h[1] & 0xFF00);
 
     c = arg0->clut;
-    p->clut = GetClut(c < 0xE0 ? 0x160 : 0x100, c | 0x100);
+    p->unkC.v1.unk2 = GetClut(c < 0xE0 ? 0x160 : 0x100, c | 0x100);
 
     if ((flag & ~0x1000) == 0) {
         func_80018194((void *)p, otz, (u32)arg0->attr);
@@ -3785,21 +3785,21 @@ void func_800173DC(Src_800173DC *arg0, s32 arg1)
     s32 otz;
 
     p = (G3P *)func_80010A08(0x1C);
-    p->rgb0 = arg0->rgbc0;
-    p->rgb1 = arg0->rgbc1;
-    p->rgb2 = arg0->rgbc2;
+    p->rgb0 = arg0->unk18.v0.rgbc0;
+    p->rgb1 = arg0->unk1C.v0.rgbc1;
+    p->rgb2 = arg0->unk20.v0.rgbc2;
     SetPolyG3(p);
 
     if (arg1 != 0) {
         func_80017E8C(arg1);
-        otz = RotTransPers3(&arg0->v0, &arg0->v1, &arg0->v2,
+        otz = RotTransPers3(&arg0->unk0.v0.v0, &arg0->unk0.v0.v1, &arg0->unk0.v0.v2,
                              (s32 *)&p->x0, (s32 *)&p->x1, (s32 *)&p->x2,
                              &otzp, &flg);
     } else {
-        LOWU(p->x0) = arg0->v0.xy;
-        LOWU(p->x1) = arg0->v1.xy;
-        LOWU(p->x2) = arg0->v2.xy;
-        do { otz = arg0->v0.z; } while (0);
+        LOWU(p->x0) = arg0->unk0.v0.v0.xy;
+        LOWU(p->x1) = arg0->unk0.v0.v1.xy;
+        LOWU(p->x2) = arg0->unk0.v0.v2.xy;
+        do { otz = arg0->unk0.v0.v0.z; } while (0);
         flg = 0;
     }
 
@@ -3848,9 +3848,9 @@ void func_8001751C(s32 *arg0, s32 arg1)
     u32 t, c;
 
     p = (u8 *)func_80010A08(0x28);
-    ((PolyGT3 *)p)->rgb0 = CAST_MISALIGNED(u32, arg0, 9);
-    ((PolyGT3 *)p)->rgb1 = CAST_MISALIGNED(u32, arg0, 10);
-    ((PolyGT3 *)p)->rgb2 = CAST_MISALIGNED(u32, arg0, 11);
+    ((PolyGT3 *)p)->unk4.v0.rgb0 = CAST_MISALIGNED(u32, arg0, 9);
+    ((PolyGT3 *)p)->unk10.v0.rgb1 = CAST_MISALIGNED(u32, arg0, 10);
+    ((PolyGT3 *)p)->unk1C.v0.rgb2 = CAST_MISALIGNED(u32, arg0, 11);
     SetPolyGT3(p);
 
     if (arg1 != 0) {
@@ -3867,9 +3867,9 @@ void func_8001751C(s32 *arg0, s32 arg1)
         gte_stflg(&flag);
         gte_stszotz(&otz);
     } else {
-        ((PolyGT3 *)p)->unk8.v1.unk0 = *(u32 *)(arg0 + 0);
-        ((PolyGT3 *)p)->unk14.v1.unk0 = CAST_MISALIGNED(u32, arg0, 2);
-        ((PolyGT3 *)p)->unk20.v1.unk0 = *(u32 *)(arg0 + 4);
+        ((PolyGT3 *)p)->unk8.v0.unk8.v1.unk0 = *(u32 *)(arg0 + 0);
+        ((PolyGT3 *)p)->unk14.v0.unk14.v1.unk0 = CAST_MISALIGNED(u32, arg0, 2);
+        ((PolyGT3 *)p)->unk20.v0.unk20.v1.unk0 = *(u32 *)(arg0 + 4);
         otz = *(s16 *)((s8 *)arg0 + 4);
         sz = 0;
     }
@@ -3884,13 +3884,13 @@ void func_8001751C(s32 *arg0, s32 arg1)
     *(p + 36) = t;
     *(p + 37) = t >> 16;
 
-    ((PolyGT3 *)p)->unk18.v1.unk2 = GetTPage(((*(u32 *)(arg0 + 12)) >> 24) & 3,
+    ((PolyGT3 *)p)->unk18.v0.unk18.v1.unk2 = GetTPage(((*(u32 *)(arg0 + 12)) >> 24) & 3,
                                 ((*(u32 *)(arg0 + 12)) >> 28) & 3,
                                 ((*(u16 *)((s8 *)arg0 + 24)) >> 2) & 0x3FC0,
                                 *(u16 *)((s8 *)arg0 + 26) & 0xFF00);
 
     c = *((u8 *)arg0 + 52);
-    ((PolyGT3 *)p)->unkC.v1.unk2 = GetClut(c < 0xE0 ? 0x160 : 0x100, c | 0x100);
+    ((PolyGT3 *)p)->unkC.v0.unkC.v1.unk2 = GetClut(c < 0xE0 ? 0x160 : 0x100, c | 0x100);
 
     if ((sz & ~0x1000) == 0) {
         func_80018194((void *)p, otz, *(u32 *)(arg0 + 12));
@@ -4038,16 +4038,16 @@ void func_80017930(Src_80017930 *arg0, s32 arg1, s32 arg2)
     s32 flag1;
     s32 flag2;
     s32 otz;
-    GT4_80017930 *p;
+    PolyGT4 *p;
     u32 w;
     u32 f;
     u32 c;
 
-    p = (GT4_80017930 *)func_80010A08(0x34);
-    p->rgb0 = arg0->unk30.v0.rgb[0];
-    p->rgb1 = arg0->unk30.v0.rgb[1];
-    p->rgb2 = arg0->unk30.v0.rgb[2];
-    p->rgb3 = arg0->unk30.v0.rgb[3];
+    p = (PolyGT4 *)func_80010A08(0x34);
+    p->unk4.v0.rgb0 = arg0->unk30.v0.rgb[0];
+    p->unk10.v0.rgb1 = arg0->unk30.v0.rgb[1];
+    p->unk1C.v0.rgb2 = arg0->unk30.v0.rgb[2];
+    p->unk28.v0.rgb3 = arg0->unk30.v0.rgb[3];
     SetPolyGT4(p);
 
     if (arg1 != 0) {
@@ -4055,49 +4055,49 @@ void func_80017930(Src_80017930 *arg0, s32 arg1, s32 arg2)
         gte_ldv3(&arg0->unk0.v0.v[0], &arg0->unk0.v0.v[1], &arg0->unk0.v0.v[2]);
         gte_rtpt();
         gte_stflg(&flag1);
-        gte_stsxy3(&p->x0, &p->x1, &p->x2);
+        gte_stsxy3(&p->x0.s, &p->x1.s, &p->x2.s);
         gte_ldv0(&arg0->unk0.v0.v[3]);
         gte_rtps();
         gte_stflg(&flag2);
         flag1 |= flag2;
-        gte_stsxy(&p->x3);
+        gte_stsxy(&p->unk2C.v0.x3);
         gte_avsz4();
         gte_stotz(&otz);
     } else {
-        *(u32 *)&p->x0 = *(u32 *)&arg0->unk0.v0.v[0];
-        *(u32 *)&p->x1 = *(u32 *)&arg0->unk0.v0.v[1];
-        *(u32 *)&p->x2 = *(u32 *)&arg0->unk0.v0.v[2];
-        *(u32 *)&p->x3 = *(u32 *)&arg0->unk0.v0.v[3];
+        *(u32 *)&p->x0.s = *(u32 *)&arg0->unk0.v0.v[0];
+        *(u32 *)&p->x1.s = *(u32 *)&arg0->unk0.v0.v[1];
+        *(u32 *)&p->x2.s = *(u32 *)&arg0->unk0.v0.v[2];
+        *(u32 *)&p->unk2C.v0.x3 = *(u32 *)&arg0->unk0.v0.v[3];
         flag1 = 0;
         otz = arg0->unk0.v0.v[0].vz;
     }
 
-    w = arg0->uv[0];
-    p->u0 = w;
-    p->v0 = w >> 16;
-    w = arg0->uv[1];
-    p->u1 = w;
-    p->v1 = w >> 16;
-    w = arg0->uv[2];
-    p->u2 = w;
-    p->v2 = w >> 16;
-    w = arg0->uv[3];
-    p->u3 = w;
-    p->v3 = w >> 16;
+    w = arg0->unk20.v0.uv[0];
+    p->unkC.v1.unk0 = w;
+    p->unkC.v1.unk1 = w >> 16;
+    w = arg0->unk20.v0.uv[1];
+    p->unk18.v1.unk0 = w;
+    p->unk18.v1.unk1 = w >> 16;
+    w = arg0->unk20.v0.uv[2];
+    p->unk24.v1.unk0 = w;
+    p->unk24.v1.unk1 = w >> 16;
+    w = arg0->unk20.v0.uv[3];
+    p->unk30.v1.unk0 = w;
+    p->unk30.v1.unk1 = w >> 16;
 
-    f = arg0->flags;
-    p->tpage = GetTPage((f >> 24) & 3, (f >> 28) & 3,
-                        (*(u16 *)&arg0->uv[0] >> 2) & 0x3FC0,
-                        *((u16 *)&arg0->uv[0] + 1) & 0xFF00);
+    f = arg0->flags.u;
+    p->unk18.v1.unk2 = GetTPage((f >> 24) & 3, (f >> 28) & 3,
+                        (*(u16 *)&arg0->unk20.v0.uv[0] >> 2) & 0x3FC0,
+                        *((u16 *)&arg0->unk20.v0.uv[0] + 1) & 0xFF00);
 
     c = arg0->clut;
-    p->clut = GetClut(c < 0xE0 ? 0x160 : 0x100, c | 0x100);
+    p->unkC.v1.unk2 = GetClut(c < 0xE0 ? 0x160 : 0x100, c | 0x100);
 
     if ((flag1 & ~0x1000) == 0) {
         if (arg2 != 0) {
-            func_8001820C(p, otz, arg0->flags);
+            func_8001820C(p, otz, arg0->flags.u);
         } else {
-            func_80018194(p, otz, arg0->flags);
+            func_80018194(p, otz, arg0->flags.u);
         }
     }
 }
@@ -4223,28 +4223,28 @@ void func_80017B98(void *arg0)
     prim = (u8 *)func_80010A08(0x2C);
     *(u32 *)prim = 0x05000000;
     sp = (Sprt_80017B98 *)(prim + 4);
-    sp->tag = ((s->flags >> 23) & 0x60) | ((s->v >> 4) & 0x10) |
-              ((s->u >> 8) & 0xF) | ((s->v & 0x200) << 2) | 0xE1000000;
+    sp->tag = ((s->flags.u >> 23) & 0x60) | ((s->v.u >> 4) & 0x10) |
+              ((s->u.u >> 8) & 0xF) | ((s->v.u & 0x200) << 2) | 0xE1000000;
     sp->code = 0x64;
     {
         u32 code = 0x64000000;
         register u32 bb __asm__("$5") = s->b;  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
         *(u32 *)&sp->r0 = (bb << 16) | ((s->g << 8) | code) | bb;
     }
-    sp->x0 = s->x - (s->w >> 1);
-    sp->y0 = s->y - (s->h >> 1);
-    sp->u0 = s->u;
+    sp->x0 = s->x.u - (s->w.u >> 1);
+    sp->y0 = s->y.u - (s->h.u >> 1);
+    sp->u0 = s->u.u;
     pbase = guess_g_RenderWork;
-    sp->v0 = s->v;
+    sp->v0 = s->v.u;
     n = s->tp;
     t = (n + 0x100) << 6;
     {
         u16 cl = (n < 0xE0) ? (t | 0x16) : (t | 0x10);
         sp->clut = cl;
     }
-    sp->w = s->w;
-    sp->h = s->h;
-    if (s->flags & 0x40000000) {
+    sp->w = s->w.u;
+    sp->h = s->h.u;
+    if (s->flags.u & 0x40000000) {
         *(u32 *)&sp->r0 = *(u32 *)&sp->r0 | 0x02000000;
     }
     d4 = s->otz;
@@ -4256,8 +4256,8 @@ void func_80017B98(void *arg0)
     d4 = d4 * 4;
     pv = *(u32 *)prim;
     *(u32 *)prim = (pv & mFF) |
-        (*(u32 *)(d4 + ((s32)aOrderingTables[((Unkstruct_8012956C *)pbase)->unkA3D2].org)) & m24);
-    d4 += ((s32)aOrderingTables[((Unkstruct_8012956C *)pbase)->unkA3D2].org);
+        (*(u32 *)(d4 + ((s32)aOrderingTables[((Unkstruct_8012956C *)pbase)->unkA3D2].unk4.v0.org)) & m24);
+    d4 += ((s32)aOrderingTables[((Unkstruct_8012956C *)pbase)->unkA3D2].unk4.v0.org);
     *(u32 *)d4 = (*(u32 *)d4 & mFF) | ((u32)prim & m24);
 }
 
@@ -4386,14 +4386,14 @@ void func_80018094(void *a0, s32 a1, u32 a2_p) {
         sz = 0xFFF;
     }
 
-    AddPrim(((s32)aOrderingTables[guess_g_DoubleBufferIndex].org) + sz * 4, a0);
+    AddPrim(((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + sz * 4, a0);
 
     if (a2 & 0x40000000) {
         *(u8 *)((u8 *)a0 + 7) = *(u8 *)((u8 *)a0 + 7) | 2;
         p2 = func_80010A08(0xC);
         tp = GetTPage(2, ((u32)a2 >> 28) & 3, 0x280, 0);
         func_8005A600((s32)p2, 0, 0, (u16)tp, 0);
-        AddPrim(((s32)aOrderingTables[guess_g_DoubleBufferIndex].org) + sz * 4, p2);
+        AddPrim(((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + sz * 4, p2);
     }
 }
 
@@ -4443,14 +4443,14 @@ void func_8001820C(void *a0, s32 a1, u32 a2)
     p2 = func_80010A08(0xC);
     tp = GetTPage(2, ((u32)a2 >> 28) & 3, 0x280, 0);
     func_8005A600((s32)p2, 0, 0, (u16)tp, 0);
-    AddPrim(((s32)aOrderingTables[guess_g_DoubleBufferIndex].org) + sz * 4, p2);
+    AddPrim(((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + sz * 4, p2);
 
-    AddPrim(((s32)aOrderingTables[guess_g_DoubleBufferIndex].org) + sz * 4, a0);
+    AddPrim(((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + sz * 4, a0);
 
     p2 = func_80010A08(0xC);
     tp = GetTPage(2, ((u32)a2 >> 28) & 3, 0x280, 0);
     func_8005A600((s32)p2, 0, 1, (u16)tp, 0);
-    AddPrim(((s32)aOrderingTables[guess_g_DoubleBufferIndex].org) + sz * 4, p2);
+    AddPrim(((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + sz * 4, p2);
 }
 
 extern u32 D_800AE610;
@@ -9024,11 +9024,11 @@ void func_8001D3FC(s32 arg0)
         func_8001D70C(arg0);
         do {
             cur = D_800A5E60;
-            id = ((RecDA34 *)rec)->unk0.v0.id;
-            xs = ((RecDA34 *)rec)->dx.s;
+            id = ((RecDA34 *)rec)->unk0.v0.unk0.v0.id;
+            xs = ((RecDA34 *)rec)->unk4.v0.dx.s;
             sx = ((Unkstruct_800B5BD8 *)arg0)->head.unk28.w.unk28.u + (xs >> shift);
             vx = sx;
-            sy = ((Unkstruct_800B5BD8 *)arg0)->head.unk28.w.unk2A.u + ((RecDA34 *)rec)->dy;
+            sy = ((Unkstruct_800B5BD8 *)arg0)->head.unk28.w.unk2A.u + ((RecDA34 *)rec)->unk4.v0.dy;
             vy = sy;
             D_800A5E60 = cur + 0x28;
             ((P_TAG *)cur)->len = 9;
@@ -9048,7 +9048,7 @@ void func_8001D3FC(s32 arg0)
 
             ut = (vx - ((tpage & 0xF) << 6)) << shift;
             u = ut;
-            tt = ut + ((RecDA34 *)rec)->unk0.v0.w;
+            tt = ut + ((RecDA34 *)rec)->unk0.v0.unk0.v0.w;
             ub = tt - 1;
             if ((u16)ub >= 0x100) {
                 ub = 0xFF;
@@ -9067,7 +9067,7 @@ void func_8001D3FC(s32 arg0)
             } else {
                 u = vt;
             }
-            ub = u + ((RecDA34 *)rec)->unk0.v0.h - 1;
+            ub = u + ((RecDA34 *)rec)->unk0.v0.unk0.v0.h - 1;
             if ((u16)ub >= 0x100) {
                 ub = 0xFF;
             }
@@ -9133,16 +9133,16 @@ void func_8001D8C4(s32 a0, u8 * a1_p, u8 * a2_p) {
     s32 out[4];     /* MAC1/2/3 scratch: sp+0x20..0x2F */
     s32 cx, cy, dx, dy, z;
 
-    cx = ((Unkstruct_800B5BD8 *)a0)->head.unk2E.u + ((RecDA34 *)a1)->px;
-    cy = ((Unkstruct_800B5BD8 *)a0)->unk30.u + ((RecDA34 *)a1)->py;
+    cx = ((Unkstruct_800B5BD8 *)a0)->head.unk2E.u + ((RecDA34 *)a1)->unk8.v0.px;
+    cy = ((Unkstruct_800B5BD8 *)a0)->unk30.u + ((RecDA34 *)a1)->unk8.v0.py;
     sv[0][0] = sv[2][0] = cx;
     sv[0][1] = sv[1][1] = cy;
 
-    dx = ((RecDA34 *)a1)->unk0.v0.w + cx;
+    dx = ((RecDA34 *)a1)->unk0.v0.unk0.v0.w + cx;
     sv[3][0] = dx;
     sv[1][0] = dx;
 
-    dy = ((RecDA34 *)a1)->unk0.v0.h + cy;
+    dy = ((RecDA34 *)a1)->unk0.v0.unk0.v0.h + cy;
     sv[3][1] = dy;
     sv[2][1] = dy;
 
@@ -9296,13 +9296,13 @@ void func_8001DA34(s32 param_1)
     tp7 = mode << 7;
     do {
         prim = D_800A5E60;
-        id = rec->unk0.v0.id;
-        dxv = rec->dx.s;
+        id = rec->unk0.v0.unk0.v0.id;
+        dxv = rec->unk4.v0.dx.s;
         __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P37 S+A t5_main_S1) wall:dbr-delay-fill
         pxv = ((Unkstruct_800B5BD8 *)param_1)->head.unk28.w.unk28.u;
         x = pxv + (dxv >> sh);
         sx = x;
-        y = ((Unkstruct_800B5BD8 *)param_1)->head.unk28.w.unk2A.u + rec->dy;
+        y = ((Unkstruct_800B5BD8 *)param_1)->head.unk28.w.unk2A.u + rec->unk4.v0.dy;
         sy = y;
         D_800A5E60 = prim + 0x28;
         prim[3] = 9;
@@ -9319,7 +9319,7 @@ void func_8001DA34(s32 param_1)
         prim[7] |= (attr & 0x40) >> 6;
         __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P37 S+A t5_main_S1) wall:dbr-delay-fill
         ua = ub = (sx - ((tpage & 0xF) << 6)) << sh;
-        ub += rec->unk0.v0.w;
+        ub += rec->unk0.v0.unk0.v0.w;
         ub -= 1;
         if ((u16)ub >= 0x100) ub = 0xFF;
         if (id & 0x100) {
@@ -9338,7 +9338,7 @@ void func_8001DA34(s32 param_1)
             __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P37 S+A t5_main_S1) wall:dbr-delay-fill
             ua = ub;
         }
-        ub = ua + rec->unk0.v0.h - 1;
+        ub = ua + rec->unk0.v0.unk0.v0.h - 1;
         if ((u16)ub >= 0x100) ub = 0xFF;
         if (id & 0x200) {
             prim[0x1D] = prim[0x25] = ua;
@@ -9537,14 +9537,14 @@ s32 func_8001E668(Unkstruct_800B5BD8 *a0, s32 a1, GTEOutV *a2, s32 *a3)
     s32 flag2;
     s32 otz;
 
-    v[0].vx = a0->head.unk2E.u + ((RecDA34 *)a1)->px;
-    v[0].vy = a0->unk30.u + ((RecDA34 *)a1)->py;
-    v[1].vx = a0->head.unk2E.u + ((RecDA34 *)a1)->px + ((RecDA34 *)a1)->unk0.v0.w;
-    v[1].vy = a0->unk30.u + ((RecDA34 *)a1)->py;
-    v[2].vx = a0->head.unk2E.u + ((RecDA34 *)a1)->px;
-    v[2].vy = a0->unk30.u + ((RecDA34 *)a1)->py + ((RecDA34 *)a1)->unk0.v0.h;
-    v[3].vx = a0->head.unk2E.u + ((RecDA34 *)a1)->px + ((RecDA34 *)a1)->unk0.v0.w;
-    v[3].vy = a0->unk30.u + ((RecDA34 *)a1)->py + ((RecDA34 *)a1)->unk0.v0.h;
+    v[0].vx = a0->head.unk2E.u + ((RecDA34 *)a1)->unk8.v0.px;
+    v[0].vy = a0->unk30.u + ((RecDA34 *)a1)->unk8.v0.py;
+    v[1].vx = a0->head.unk2E.u + ((RecDA34 *)a1)->unk8.v0.px + ((RecDA34 *)a1)->unk0.v0.unk0.v0.w;
+    v[1].vy = a0->unk30.u + ((RecDA34 *)a1)->unk8.v0.py;
+    v[2].vx = a0->head.unk2E.u + ((RecDA34 *)a1)->unk8.v0.px;
+    v[2].vy = a0->unk30.u + ((RecDA34 *)a1)->unk8.v0.py + ((RecDA34 *)a1)->unk0.v0.unk0.v0.h;
+    v[3].vx = a0->head.unk2E.u + ((RecDA34 *)a1)->unk8.v0.px + ((RecDA34 *)a1)->unk0.v0.unk0.v0.w;
+    v[3].vy = a0->unk30.u + ((RecDA34 *)a1)->unk8.v0.py + ((RecDA34 *)a1)->unk0.v0.unk0.v0.h;
     v[0].vz = v[1].vz = v[2].vz = v[3].vz = a0->unk32.u;
 
     gte_ldv3(&v[0], &v[1], &v[2]);
@@ -9597,10 +9597,10 @@ void func_8001E7E0(u8 *arg0)
         shift = 2 - mode;
         otp = &guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex * 20];
         do {
-            id = ((RecDA34 *)p)->unk0.v0.id;
-            sx = ((Unkstruct_800B5BD8 *)arg0)->head.unk28.w.unk28.u + (((RecDA34 *)p)->dx.s >> shift);
+            id = ((RecDA34 *)p)->unk0.v0.unk0.v0.id;
+            sx = ((Unkstruct_800B5BD8 *)arg0)->head.unk28.w.unk28.u + (((RecDA34 *)p)->unk4.v0.dx.s >> shift);
             vx = sx;
-            sy = ((Unkstruct_800B5BD8 *)arg0)->head.unk28.w.unk2A.u + ((RecDA34 *)p)->dy;
+            sy = ((Unkstruct_800B5BD8 *)arg0)->head.unk28.w.unk2A.u + ((RecDA34 *)p)->unk4.v0.dy;
             vy = sy;
             if (attr & 0x40000000) {
                 tpage = (mode << 7) | (((attr >> 28) & 3) << 5) | ((sy & 0x100) >> 4) |
@@ -9611,11 +9611,11 @@ void func_8001E7E0(u8 *arg0)
             }
             buf[0] = attr;
             ((Unkstruct_8001E7E0 *)buf)->unk4 =
-                ((RecDA34 *)p)->px + (ox + ((Unkstruct_800B5BD8 *)arg0)->head.unk2E.u);
+                ((RecDA34 *)p)->unk8.v0.px + (ox + ((Unkstruct_800B5BD8 *)arg0)->head.unk2E.u);
             ((Unkstruct_8001E7E0 *)buf)->unk6 =
-                ((RecDA34 *)p)->py + (oy + ((Unkstruct_800B5BD8 *)arg0)->unk30.u);
-            ((Unkstruct_8001E7E0 *)buf)->unk8 = ((RecDA34 *)p)->unk0.v0.w;
-            ((Unkstruct_8001E7E0 *)buf)->unkA = ((RecDA34 *)p)->unk0.v0.h;
+                ((RecDA34 *)p)->unk8.v0.py + (oy + ((Unkstruct_800B5BD8 *)arg0)->unk30.u);
+            ((Unkstruct_8001E7E0 *)buf)->unk8 = ((RecDA34 *)p)->unk0.v0.unk0.v0.w;
+            ((Unkstruct_8001E7E0 *)buf)->unkA = ((RecDA34 *)p)->unk0.v0.unk0.v0.h;
             ((Unkstruct_8001E7E0 *)buf)->unkC = tpage;
             ((Unkstruct_8001E7E0 *)buf)->unkE = (vx - ((tpage & 0xF) << 6)) << shift;
             vv = vy;
@@ -9763,7 +9763,7 @@ void func_8001EA14(Unkstruct_800B5BD8 *p)
     s32 otz;        /* 0x60 */
     u32 sc0;        /* 0x64 */
     u32 sc1;        /* 0x68 */
-    Cell_EA14 *e;
+    RecDA34 *e;
     u32 fl;
     s32 z;
     s32 rot;
@@ -9784,7 +9784,7 @@ void func_8001EA14(Unkstruct_800B5BD8 *p)
     u32 t;
     u8 c8;
 
-    e = (Cell_EA14 *)p->head.unk20.s;
+    e = (RecDA34 *)p->head.unk20.s;
     fl = p->head.unk4.s;
 
     mp = &guess_g_CameraWsMatrix;
@@ -9838,13 +9838,13 @@ void func_8001EA14(Unkstruct_800B5BD8 *p)
     base = fpv | 0x20;
 
     do {
-        t = e->type;
+        t = e->unk0.v0.unk0.v0.id;
         if (t != 8) {
             pk = D_800A5E60;
-            xs = e->x >> shift;
+            xs = e->unk4.v0.dx.s >> shift;
             sx = p->head.unk28.w.unk28.u + xs;
             ux = sx;
-            sy = p->head.unk28.w.unk2A.u + e->y;
+            sy = p->head.unk28.w.unk2A.u + e->unk4.v0.dy;
             uy = sy;
             D_800A5E60 = pk + 0x28;
             *(u8 *)(pk + 3) = 9;
@@ -9862,10 +9862,10 @@ void func_8001EA14(Unkstruct_800B5BD8 *p)
             uyx = uy;
             vv = (H(0x16) & 0x10) ? (uyx - 0x100) : uyx;
             B(0xD) = vv;
-            B(0x14) = B(0xC) + e->w - 1;
+            B(0x14) = B(0xC) + e->unk0.v0.unk0.v0.w - 1;
             B(0x15) = B(0xD);
             B(0x1C) = B(0xC);
-            B(0x1D) = B(0xD) + e->h - 1;
+            B(0x1D) = B(0xD) + e->unk0.v0.unk0.v0.h - 1;
             B(0x24) = B(0x14);
             B(0x25) = B(0x1D);
             cl = (p->head.unk24.b.unk27.u + 0x100) << 6;
@@ -9873,11 +9873,11 @@ void func_8001EA14(Unkstruct_800B5BD8 *p)
             B(4) = p->head.unk24.b.unk24.u;
             B(5) = p->head.unk24.b.unk25.u;
             B(6) = p->head.unk24.b.unk26;
-            v[0].unk0.v1.unk0 = e->u;
-            v[0].unk0.v1.unk2 = e->v;
+            v[0].unk0.v1.unk0 = e->unk8.v0.px;
+            v[0].unk0.v1.unk2 = e->unk8.v0.py;
             v[0].unk0.v1.unk4 = sz;
-            v[1].unk0.v1.unk0 = e->w;
-            v[1].unk0.v1.unk2 = e->h;
+            v[1].unk0.v1.unk0 = e->unk0.v0.unk0.v0.w;
+            v[1].unk0.v1.unk2 = e->unk0.v0.unk0.v0.h;
             v[1].unk0.v1.unk4 = sz;
             if (p->head.unk2.u == 3) {
                 gte_ldv3_alt(&v[0], &v[1]);
@@ -10188,11 +10188,11 @@ void func_8001EFE0(s32 arg0)
                 tpAb = ((u8)mode << 9) | 0x80;
                 tpBb = ((u8)mode << 7) | 0x20;
                 do {
-                    rec = ((RecDA34 *)p)->unk0.v1.unk0;
+                    rec = ((RecDA34 *)p)->unk0.v0.unk0.v1.unk0;
                     if ((rec & 0xFF) != 8) {
                         q = D_800A5E60;
-                        sx = ((RecDA34 *)p)->dx.u;
-                        sy = ((RecDA34 *)p)->dy;
+                        sx = ((RecDA34 *)p)->unk4.v0.dx.u;
+                        sy = ((RecDA34 *)p)->unk4.v0.dy;
                         D_800A5E60 = q + 0x28;
                         q[3] = 9;
                         q[7] = 0x2C;
@@ -10240,8 +10240,8 @@ void func_8001EFE0(s32 arg0)
                         q[4] = col.unk0;
                         q[5] = col.unk2;
                         q[6] = col.unk4;
-                        v0.vx = ((RecDA34 *)p)->px;
-                        vv2 = ((RecDA34 *)p)->py;
+                        v0.vx = ((RecDA34 *)p)->unk8.v0.px;
+                        vv2 = ((RecDA34 *)p)->unk8.v0.py;
                         v0.vy = vv2;
                         v0.vz = sz;
                         vw = rec >> 16;
@@ -13833,9 +13833,9 @@ extern void *func_80025CBC(void *prims, void *scr, void *cols, void *packets, s3
 extern u32 * func_80025EB8(Prim20 *prim, SVEC8_80025EB8 *verts, SVEC8_80025EB8 *norms, Ft4 *pkt0, s32 n, s32 shift, u32 *ot);
 /* GT3 / GT4 emitters with an 8th `idx` arg (C since P40 T8.c4); verbatim definition prototypes
  * (param types from struct_types.h), called directly (P40 T18.c1, was a no-proto fn-ptr cast). */
-extern u8 *func_80026514(Face_26514_t *face, char *verts, char *norms, GT3_26514_t *p, s32 count,
+extern u8 *func_80026514(Face_26514_t *face, char *verts, char *norms, PolyGT3 *p, s32 count,
                      s32 shift, u32 *ot, s32 idx);
-extern u8 *func_800268D0(Face_268D0_t *face, char *verts, char *norms, GT4_268D0_t *p, s32 count,
+extern u8 *func_800268D0(Face_268D0_t *face, char *verts, char *norms, PolyGT4 *p, s32 count,
                      s32 shift, u32 *ot, s32 idx);
 
 #define CNT (*(u16 *)s0)
@@ -13859,7 +13859,7 @@ void func_80024448(int param_1, int param_2, u32 param_3)
     extern PG4 * func_80025000(SRCQ *p, SVEC_80025000 *verts, SVEC_80025000 *norms, PG4 *poly0, s32 n, s32 shift, u32 *ot);
     extern PG3 * func_80025818(FaceT3 *prim, SVEC8_80025818 *vtx, SVEC8_80025818 *nrm, PG3 *poly, s32 n, s32 shift, u32 *ot);
     extern Ft4_800CBA18 * func_80026128(FaceT3 *face, SVEC8_80026128 *vtx, SVEC8_80026128 *nrm, Ft4_800CBA18 *arg3, s32 count, s32 shift, u32 *ot);
-    extern PktGT4 * func_800262D8(FaceGT4 *face, SVEC8_800262D8 *vtx, SVEC8_800262D8 *nrm, PktGT4 *arg3, s32 count, s32 shift, u32 *ot);
+    extern PolyGT4 * func_800262D8(FaceGT4 *face, SVEC8_800262D8 *vtx, SVEC8_800262D8 *nrm, PolyGT4 *arg3, s32 count, s32 shift, u32 *ot);
 
     v0 = *(u32 **)(param_1 + 8);
     s0 = (u32 *)v0[4];
@@ -13911,11 +13911,11 @@ void func_80024448(int param_1, int param_2, u32 param_3)
                 s0 = (u32 *)((u8 *)s0 + CNT * 28);
             } else {
                 if (D_80078D88[0] & 0x10000) {
-                    D_800A5E60 = func_80026514((Face_26514_t *)s0, (char *)vtx, (char *)nrm, (GT3_26514_t *)D_800A5E60, CNT, param_3, OT, 0);
+                    D_800A5E60 = func_80026514((Face_26514_t *)s0, (char *)vtx, (char *)nrm, (PolyGT3 *)D_800A5E60, CNT, param_3, OT, 0);
                     iVar -= CNT;
                     s0 = (u32 *)((u8 *)s0 + CNT * 20);
                 } else if (D_80078D88[0] & 0x20000) {
-                    D_800A5E60 = func_80026514((Face_26514_t *)s0, (char *)vtx, (char *)nrm, (GT3_26514_t *)D_800A5E60, CNT, param_3, OT, 1);
+                    D_800A5E60 = func_80026514((Face_26514_t *)s0, (char *)vtx, (char *)nrm, (PolyGT3 *)D_800A5E60, CNT, param_3, OT, 1);
                     iVar -= CNT;
                     s0 = (u32 *)((u8 *)s0 + CNT * 20);
                 } else {
@@ -13931,11 +13931,11 @@ void func_80024448(int param_1, int param_2, u32 param_3)
                 iVar -= CNT;
                 s0 = (u32 *)((u8 *)s0 + CNT * 36);
             } else if (D_80078D88[0] & 0x10000) {
-                D_800A5E60 = func_800268D0((Face_268D0_t *)s0, (char *)vtx, (char *)nrm, (GT4_268D0_t *)D_800A5E60, CNT, param_3, OT, 0);
+                D_800A5E60 = func_800268D0((Face_268D0_t *)s0, (char *)vtx, (char *)nrm, (PolyGT4 *)D_800A5E60, CNT, param_3, OT, 0);
                 iVar -= CNT;
                 s0 = (u32 *)((u8 *)s0 + CNT * 24);
             } else if (D_80078D88[0] & 0x20000) {
-                D_800A5E60 = func_800268D0((Face_268D0_t *)s0, (char *)vtx, (char *)nrm, (GT4_268D0_t *)D_800A5E60, CNT, param_3, OT, 1);
+                D_800A5E60 = func_800268D0((Face_268D0_t *)s0, (char *)vtx, (char *)nrm, (PolyGT4 *)D_800A5E60, CNT, param_3, OT, 1);
                 iVar -= CNT;
                 s0 = (u32 *)((u8 *)s0 + CNT * 24);
             } else {
@@ -13979,7 +13979,7 @@ long *func_800249F0(char *f, s32 verts, s32 norms, long *prim, s32 count,
     long flag;
     long otz;
     u32 *tag;
-    F3_249F0_t *p = (F3_249F0_t *)prim;
+    Unkstruct_8018234C *p = (Unkstruct_8018234C *)prim;
     DRM *d;
 
     for (; count != 0; count--, f += 16) {
@@ -14000,19 +14000,19 @@ long *func_800249F0(char *f, s32 verts, s32 norms, long *prim, s32 count,
         gte_ldrgb(&((Src_249F0_t *)f)->rgb);
         gte_ldv0(norms + (((Src_249F0_t *)f)->n << 3));
         gte_nccs();
-        gte_strgb(&p->r0);
+        gte_strgb(&p->unk4.v0.unk4);
         tag = (u32 *)(ot + ((otz >> shift) << 2));
-        p->tag = (*tag & 0xFFFFFF) | 0x04000000;
+        p->unk0.v1.unk0 = (*tag & 0xFFFFFF) | 0x04000000;
         *tag = (u32)p & 0xFFFFFF;
         p++;
-        if (D_800A2B78 != 0 && (p[-1].code & 2)) {
+        if (D_800A2B78 != 0 && (p[-1].unk4.v0.unk7 & 2)) {
             d = (DRM *)p;
             tag = (u32 *)(ot + ((otz >> shift) << 2));
             ((PrimTag *)d)->b.len = 1;
             d->code0 = 0xE100000A | ((D_800A2B78 & 3) << 5);
             d->unk0.v0.tag = (*tag & 0xFFFFFF) | 0x01000000;
             *tag = (u32)d & 0xFFFFFF;
-            p = (F3_249F0_t *)(d + 1);
+            p = (Unkstruct_8018234C *)(d + 1);
         }
     }
     return (long *)p;
@@ -14664,7 +14664,7 @@ void *func_80025CBC(void *prims, void *scr, void *cols, void *packets,
     long sz0, sz1, sz2;
     long m;
     TmdG3 *s = prims;
-    FT3_25CBC_t *p = packets;
+    PolyFT3 *p = packets;
     u32 *tag;
 
     gte_ldrgb(&D_8006387C);
@@ -14673,9 +14673,9 @@ void *func_80025CBC(void *prims, void *scr, void *cols, void *packets,
                  (char *)scr + (s->v1 << 3),
                  (char *)scr + (s->v2 << 3));
         gte_rtpt();
-        p->uv0 = s->rgb0;
-        p->uv1 = s->rgb1;
-        p->uv2 = s->rgb2;
+        p->unkC.v0.uvc0 = s->rgb0;
+        p->unk14.v0.uvp1 = s->rgb1;
+        p->unk1C.v2.unk0 = s->rgb2;
         gte_stflg(&flag);
         if (flag & ~0x1000)
             continue;
@@ -14695,7 +14695,7 @@ void *func_80025CBC(void *prims, void *scr, void *cols, void *packets,
         }
         gte_ldv0((char *)cols + (s->n0 << 3));
         gte_nccs();
-        gte_strgb(&p->r0);
+        gte_strgb(&p->unk4.v1.unk0);
         tag = ot + (otz >> otshift);
         p->tag = (*tag & 0xFFFFFF) | 0x07000000;
         *tag = (u32)p & 0xFFFFFF;
@@ -14913,22 +14913,22 @@ extern u32 D_80063888;
  * set_preference. Result: giv->$a3, pkt->$t1 + a spurious `move t1,a3` (144 ins).
  * With the local copy the initial value is a PSEUDO: $a3 dies at the param copy,
  * pkt takes $a3 by preference, the giv falls to $t1, and the move disappears. */
-PktGT4 *func_800262D8(FaceGT4 *face, SVEC8_800262D8 *vtx, SVEC8_800262D8 *nrm, PktGT4 *arg3,
+PolyGT4 *func_800262D8(FaceGT4 *face, SVEC8_800262D8 *vtx, SVEC8_800262D8 *nrm, PolyGT4 *arg3,
                       s32 count, s32 shift, u32 *ot)
 {
     long flag;
     long otz;
     u32 *otp;
-    PktGT4 *pkt = arg3;
+    PolyGT4 *pkt = arg3;
 
     gte_ldrgb(&D_80063888);
 
     while (count != 0) {
         gte_ldv3(&vtx[face->v0], &vtx[face->v1], &vtx[face->v2]);
         gte_rtpt();
-        pkt->uv0 = face->uv0;
-        pkt->uv1 = face->uv1;
-        pkt->uv2 = face->uv2;
+        pkt->unkC.v0.uv0 = face->uv0;
+        pkt->unk18.v0.uv1 = face->uv1;
+        pkt->unk24.v2.unk0 = face->uv2;
         gte_stflg(&flag);
         if (!(flag & ~0x1000)) {
             gte_nclip();
@@ -14937,20 +14937,20 @@ PktGT4 *func_800262D8(FaceGT4 *face, SVEC8_800262D8 *vtx, SVEC8_800262D8 *nrm, P
                 gte_stsxy3_gt4(pkt);
                 gte_ldv0(&vtx[face->v3]);
                 gte_rtps();
-                pkt->uv3 = face->uv3;
+                pkt->unk30.v2.unk0 = face->uv3;
                 gte_stflg(&flag);
                 if (!(flag & ~0x1000)) {
-                    gte_stsxy(&pkt->xy3);
+                    gte_stsxy(&pkt->unk2C.v2.unk0);
                     gte_avsz4();
                     gte_stotz(&otz);
                     gte_ldv3(&nrm[face->n0], &nrm[face->n1], &nrm[face->n2]);
                     gte_ncct();
                     otp = &ot[otz >> shift];
                     pkt->tag = (*otp & 0x00FFFFFF) | 0x0C000000;
-                    gte_strgb3(&pkt->rgb0, &pkt->rgb1, &pkt->rgb2);
+                    gte_strgb3(&pkt->unk4.v0.rgb0, &pkt->unk10.v0.rgb1, &pkt->unk1C.v0.rgb2);
                     gte_ldv0(&nrm[face->n3]);
                     gte_nccs();
-                    gte_strgb(&pkt->rgb3);
+                    gte_strgb(&pkt->unk28.v0.rgb3);
                     *otp = (u32)pkt & 0x00FFFFFF;
                     pkt++;
                 }
@@ -14978,7 +14978,7 @@ extern HB D_8006388C[];
 extern u8 D_8006389C[];
 
 
-u8 *func_80026514(Face_26514_t *face, char *verts, char *norms, GT3_26514_t *p, s32 count,
+u8 *func_80026514(Face_26514_t *face, char *verts, char *norms, PolyGT3 *p, s32 count,
                      s32 shift, u32 *ot, s32 idx)
 {
     u32 rgb[2];
@@ -15022,23 +15022,23 @@ u8 *func_80026514(Face_26514_t *face, char *verts, char *norms, GT3_26514_t *p, 
         gte_stotz(&otz);
         gte_ldv3(norms + (face->n0 << 3), norms + (face->n1 << 3), norms + (face->n2 << 3));
         gte_ncct();
-        gte_strgb3(&p->r0, &p->r1, &p->r2);
-        u0 = (((u8)ou + (s16)p->x0 / 2) & 0x1F) + (u8)(tex->hB0 << 2);
-        v0 = tex->hB2 + (((u8)ov + (s16)p->y0 / 2) & 0x1F);
-        u1 = (((u8)ou + (s16)p->x1 / 2) & 0x1F) + (u8)(tex->hB0 << 2);
-        v1 = tex->hB2 + (((u8)ov + (s16)p->y1 / 2) & 0x1F);
-        u2 = (((u8)ou + (s16)p->x2 / 2) & 0x1F) + (u8)(tex->hB0 << 2);
-        v2 = tex->hB2 + (((u8)ov + (s16)p->y2 / 2) & 0x1F);
+        gte_strgb3(&p->unk4.v1.unk0, &p->unk10.v1.unk0, &p->unk1C.v1.unk0);
+        u0 = (((u8)ou + (s16)p->unk8.v1.unk0 / 2) & 0x1F) + (u8)(tex->hB0 << 2);
+        v0 = tex->hB2 + (((u8)ov + (s16)p->unk8.v1.unk2 / 2) & 0x1F);
+        u1 = (((u8)ou + (s16)p->unk14.v1.unk0 / 2) & 0x1F) + (u8)(tex->hB0 << 2);
+        v1 = tex->hB2 + (((u8)ov + (s16)p->unk14.v1.unk2 / 2) & 0x1F);
+        u2 = (((u8)ou + (s16)p->unk20.v1.unk0 / 2) & 0x1F) + (u8)(tex->hB0 << 2);
+        v2 = tex->hB2 + (((u8)ov + (s16)p->unk20.v1.unk2 / 2) & 0x1F);
         if (D_800A2B78 != 0)
-            p->code |= 2;
-        p->u0 = u0;
-        p->v0 = v0;
-        p->clut = clut;
-        p->u1 = u1;
-        p->v1 = v1;
-        p->tpage = tpage;
-        p->u2 = u2;
-        p->v2 = v2;
+            p->unk4.v1.unk3 |= 2;
+        p->unkC.v1.unk0 = u0;
+        p->unkC.v1.unk1 = v0;
+        p->unkC.v1.unk2 = clut;
+        p->unk18.v1.unk0 = u1;
+        p->unk18.v1.unk1 = v1;
+        p->unk18.v1.unk2 = tpage;
+        p->unk24.v1.unk0 = u2;
+        p->unk24.v1.unk1 = v2;
         tag = ot + (otz >> shift);
         p->tag = (*tag & 0xFFFFFF) | 0x09000000;
         *tag = (u32)p & 0xFFFFFF;
@@ -15049,7 +15049,7 @@ u8 *func_80026514(Face_26514_t *face, char *verts, char *norms, GT3_26514_t *p, 
 
 
 
-u8 *func_800268D0(Face_268D0_t *face, char *verts, char *norms, GT4_268D0_t *p, s32 count,
+u8 *func_800268D0(Face_268D0_t *face, char *verts, char *norms, PolyGT4 *p, s32 count,
                      s32 shift, u32 *ot, s32 idx)
 {
     u32 rgb[2];
@@ -15094,35 +15094,35 @@ u8 *func_800268D0(Face_268D0_t *face, char *verts, char *norms, GT4_268D0_t *p, 
         gte_stflg(&flag);
         if (flag & ~0x1000)
             continue;
-        gte_stsxy(&p->x3);
+        gte_stsxy(&p->unk2C.v1.unk0);
         gte_avsz4();
         gte_stotz(&otz);
         gte_ldv3(norms + (face->n0 << 3), norms + (face->n1 << 3), norms + (face->n2 << 3));
         gte_ncct();
-        gte_strgb3(&p->r0, &p->r1, &p->r2);
+        gte_strgb3(&p->unk4.v1.unk0, &p->unk10.v1.unk0, &p->unk1C.v1.unk0);
         gte_ldv0(norms + (face->n3 << 3));
         gte_nccs();
-        gte_strgb(&p->r3);
-        u0 = (((u8)ou + (s16)p->x0 / 2) & 0x1F) + (((u8)tex->hB0 << 2) & 0xFF);
-        v0 = tex->hB2 + (((u8)ov + (s16)p->y0 / 2) & 0x1F);
-        u1 = (((u8)ou + (s16)p->x1 / 2) & 0x1F) + (((u8)tex->hB0 << 2) & 0xFF);
-        v1 = tex->hB2 + (((u8)ov + (s16)p->y1 / 2) & 0x1F);
-        u2 = (((u8)ou + (s16)p->x2 / 2) & 0x1F) + (((u8)tex->hB0 << 2) & 0xFF);
-        v2 = tex->hB2 + (((u8)ov + (s16)p->y2 / 2) & 0x1F);
-        u3 = (((u8)ou + (s16)p->x3 / 2) & 0x1F) + (((u8)tex->hB0 << 2) & 0xFF);
-        v3 = tex->hB2 + (((u8)ov + (s16)p->y3 / 2) & 0x1F);
+        gte_strgb(&p->unk28.v1.unk0);
+        u0 = (((u8)ou + (s16)p->x0.u / 2) & 0x1F) + (((u8)tex->hB0 << 2) & 0xFF);
+        v0 = tex->hB2 + (((u8)ov + (s16)p->y0.u / 2) & 0x1F);
+        u1 = (((u8)ou + (s16)p->x1.u / 2) & 0x1F) + (((u8)tex->hB0 << 2) & 0xFF);
+        v1 = tex->hB2 + (((u8)ov + (s16)p->y1.u / 2) & 0x1F);
+        u2 = (((u8)ou + (s16)p->x2.u / 2) & 0x1F) + (((u8)tex->hB0 << 2) & 0xFF);
+        v2 = tex->hB2 + (((u8)ov + (s16)p->y2.u / 2) & 0x1F);
+        u3 = (((u8)ou + (s16)p->unk2C.v1.unk0 / 2) & 0x1F) + (((u8)tex->hB0 << 2) & 0xFF);
+        v3 = tex->hB2 + (((u8)ov + (s16)p->unk2C.v1.unk2 / 2) & 0x1F);
         if (D_800A2B78 != 0)
-            p->code |= 2;
-        p->u0 = u0;
-        p->v0 = v0;
-        p->clut = clut;
-        p->u1 = u1;
-        p->v1 = v1;
-        p->tpage = tpage;
-        p->u2 = u2;
-        p->v2 = v2;
-        p->u3 = u3;
-        p->v3 = v3;
+            p->unk4.v1.unk3 |= 2;
+        p->unkC.v1.unk0 = u0;
+        p->unkC.v1.unk1 = v0;
+        p->unkC.v1.unk2 = clut;
+        p->unk18.v1.unk0 = u1;
+        p->unk18.v1.unk1 = v1;
+        p->unk18.v1.unk2 = tpage;
+        p->unk24.v1.unk0 = u2;
+        p->unk24.v1.unk1 = v2;
+        p->unk30.v1.unk0 = u3;
+        p->unk30.v1.unk1 = v3;
         tag = ot + (otz >> shift);
         p->tag = (*tag & 0xFFFFFF) | 0x0C000000;
         *tag = (u32)p & 0xFFFFFF;
@@ -15660,11 +15660,11 @@ void func_80027C10(void *a0, void *a1, s32 a2)
         opc = (w0 >> 24) & 0xFC;
         switch (opc) {
         case 0x30:
-            func_80027D20(f, verts, norms, p, cnt, a2, ((GsOT *)a1)->org);
+            func_80027D20(f, verts, norms, p, cnt, a2, ((GsOT *)a1)->unk4.v0.org);
             f = (Face2 *)((s32)f + cnt * 20);
             break;
         case 0x38:
-            func_80027F4C((Face3 *)f, verts, norms, (G4P *)p, cnt, a2, ((GsOT *)a1)->org);
+            func_80027F4C((Face3 *)f, verts, norms, (G4P *)p, cnt, a2, ((GsOT *)a1)->unk4.v0.org);
             f = (Face2 *)((s32)f + cnt * 24);
             break;
         }

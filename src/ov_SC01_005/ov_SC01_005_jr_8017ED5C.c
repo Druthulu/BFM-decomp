@@ -2922,9 +2922,9 @@ s32 *func_8017EFA8(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
 
     pb = (u16 *)&guess_g_DoubleBufferIndex;
     c0 = ot[0];
-    ot[0] = (c0 & 0xFF000000) | (LOWU(aFrontOrderingTables[*pb].org[2]) & 0xFFFFFF);
-    LOWU(aFrontOrderingTables[*pb].org[2]) =
-        (LOWU(aFrontOrderingTables[*pb].org[2]) & 0xFF000000) | (((u32)ot) & 0xFFFFFF);
+    ot[0] = (c0 & 0xFF000000) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & 0xFFFFFF);
+    LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) =
+        (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & 0xFF000000) | (((u32)ot) & 0xFFFFFF);
 
     ot += 5;
 
@@ -2972,10 +2972,10 @@ s32 *func_8017EFA8(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
                 *(s16 *)(q - 0xC) = ((s32 *)a3p)[2] + ((s32 *)a3p)[3] - 0xD;
                 *(s16 *)(q - 4) = eight;
                 *(s16 *)(q - 2) = eight;
-                *((u32 *)ot) = ((*(u32 *)ot) & mhi) | (LOWU(aFrontOrderingTables[*pb2].org[2]) & m24);
+                *((u32 *)ot) = ((*(u32 *)ot) & mhi) | (LOWU(aFrontOrderingTables[*pb2].unk4.v0.org[2]) & m24);
                 {
                     register u32 *op __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus10) wall:lreg-priority
-                    op = ((u32 *)aFrontOrderingTables[*pb2].org);
+                    op = ((u32 *)aFrontOrderingTables[*pb2].unk4.v0.org);
                     op[2] = (op[2] & mhi) | (((u32)ot) & m24);
                 }
                 q += 0x14;
@@ -3250,18 +3250,18 @@ L874:
     if (((Unkstruct_801202A0 *)a0)->unkFE.s == 0) return 0;
     func_8013C938();
     {
-        struct S80190C84 sp;
+        struct S8012C658 sp;
         s32 f18v;
-        sp.f6 = 0x1ED;
+        sp.unk6.s = 0x1ED;
         f18v = CAST_SIGN(u16, a0, 0x100);
-        sp.fA = 0;
-        sp.fC = 0;
-        sp.fE = 0;
-        sp.f10 = 0;
-        sp.f0 = 0;
-        sp.f2 = -0x400;
-        sp.f4 = 0;
-        sp.f8 = f18v;
+        sp.unkA.s = 0;
+        sp.unkC.s = 0;
+        sp.unkE.s = 0;
+        sp.unk10 = 0;
+        sp.unk0.s = 0;
+        sp.unk2.s = -0x400;
+        sp.unk4.s = 0;
+        sp.unk8.s = f18v;
         ((Unkstruct_801202A0 *)a0)->unkD4.val = func_8012C51C(&sp, a0);
     }
     ((Unkstruct_801202A0 *)a0)->extD.kSC01_005_8017FF74.unk104 = 0;
@@ -3427,8 +3427,8 @@ void func_8017FD50(s32 param_1) {
 
     ((PTag_8017FD50 *)p)->b.len = 1;
     p[1] = 0xE1000015;
-    ((PTag_8017FD50 *)p)->b.addr = ((PTag_8017FD50 *)((u32 *)aFrontOrderingTables[*pbh].org))->b.addr;
-    ((PTag_8017FD50 *)((u32 *)aFrontOrderingTables[*pbh].org))->b.addr = (u32)p;
+    ((PTag_8017FD50 *)p)->b.addr = ((PTag_8017FD50 *)((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org))->b.addr;
+    ((PTag_8017FD50 *)((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org))->b.addr = (u32)p;
 
     p += 2;
     ((PG4_8017FD50 *)p)->tag = 0x08000000;
@@ -3456,15 +3456,15 @@ void func_8017FD50(s32 param_1) {
     ((PG4_8017FD50 *)p)->y3 = 120;
     ((PG4_8017FD50 *)p)->y2 = 120;
 
-    ((PTag_8017FD50 *)p)->b.addr = ((PTag_8017FD50 *)((u32 *)aFrontOrderingTables[*pbh].org))->b.addr;
-    ((PTag_8017FD50 *)((u32 *)aFrontOrderingTables[*pbh].org))->b.addr = (u32)p;
+    ((PTag_8017FD50 *)p)->b.addr = ((PTag_8017FD50 *)((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org))->b.addr;
+    ((PTag_8017FD50 *)((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org))->b.addr = (u32)p;
 
     r = p + 9;
     p = r;
     ((PTag_8017FD50 *)r)->b.len = 1;
     r[1] = 0xE1000240;
-    ((PTag_8017FD50 *)r)->b.addr = ((PTag_8017FD50 *)((u32 *)aFrontOrderingTables[*pbh].org))->b.addr;
-    ((PTag_8017FD50 *)((u32 *)aFrontOrderingTables[*pbh].org))->b.addr = (u32)r;
+    ((PTag_8017FD50 *)r)->b.addr = ((PTag_8017FD50 *)((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org))->b.addr;
+    ((PTag_8017FD50 *)((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org))->b.addr = (u32)r;
 }
 
 
@@ -3963,21 +3963,21 @@ extern s32 func_8012C51C(void *, s32);
 
 void func_80180A38(s32 a0)
 {
-    struct S80190C84 sp;
+    struct S8012C658 sp;
 
-    sp.f6 = 0x1D9;
-    sp.fC = 0x800;
-    sp.f2 = -0x82;
-    sp.fA = 0;
-    sp.f8 = 0;
-    sp.f10 = 0;
-    sp.fE = 0;
-    sp.f0 = 0;
-    sp.f4 = -0x140;
+    sp.unk6.s = 0x1D9;
+    sp.unkC.s = 0x800;
+    sp.unk2.s = -0x82;
+    sp.unkA.s = 0;
+    sp.unk8.s = 0;
+    sp.unk10 = 0;
+    sp.unkE.s = 0;
+    sp.unk0.s = 0;
+    sp.unk4.s = -0x140;
     ((Unkstruct_801202A0 *)a0)->unkCC.val = func_8012C51C(&sp, a0);
 
-    sp.f6 = 0x1DA;
-    sp.f4 = -0x180;
+    sp.unk6.s = 0x1DA;
+    sp.unk4.s = -0x180;
     ((Unkstruct_801202A0 *)a0)->unkD0.val = func_8012C51C(&sp, a0);
 
     ((Unkstruct_801202A0 *)a0)->unk4.i.hi.s = 0x88;

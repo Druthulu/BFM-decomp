@@ -4574,15 +4574,15 @@ void func_8018A3C8(void *arg0) {
 
 
 
-void func_8018A3FC(S_8018A3FC *arg0) {
+void func_8018A3FC(Ctl_8018A550 *arg0) {
     s32 i;
     s16 *ptr;
-    arg0->unk02 = 0;
-    arg0->unk00 = 0;
+    arg0->f0.h.hi = 0;
+    arg0->f0.h.lo = 0;
     for (i = 0; i < 8; i++) {
-        arg0->unk04[i] = 0;
-        ptr = arg0->unk14[i];
-        arg0->unk14[i] = 0;
+        arg0->ids[i] = 0;
+        ptr = arg0->unk14.v1.unk0[i];
+        arg0->unk14.v1.unk0[i] = 0;
         if (ptr != 0) {
             *ptr = 0;
         }
@@ -4633,7 +4633,7 @@ void func_8018A550(Ctl_8018A550 *ctl, Rec_8018A550 *rec)
 
     do {
         for (i = 0; i < 8; i++) {
-            if (ctl->slots[i] == 0) {
+            if (ctl->unk14.v0.slots[i] == 0) {
                 break;
             }
         }
@@ -4645,7 +4645,7 @@ void func_8018A550(Ctl_8018A550 *ctl, Rec_8018A550 *rec)
             m->head.unk18.w.unk1C.s = v;
             m->head.unk18.w.unk1A.s = v;
             m->head.unk18.w.unk18.s = v;
-            ctl->slots[i] = m;
+            ctl->unk14.v0.slots[i] = m;
             ctl->ids[i] = rec->f4;
         }
         t = rec->f0;
