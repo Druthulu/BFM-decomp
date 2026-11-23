@@ -1,7 +1,7 @@
 # How we work — bfm-decomp
 
 <!-- The card: standing facts for every agent. Never appended to; the cap is
-     card.max_chars in .claude/pa.json (default 7000), enforced by the archive.
+     card.max_chars in .claude/pa.json (default 10000) on the project's own lines (PA3's lines don't count).
      Each role prints its slice with `tools/card.py slice <role>`.
      Written at install (interview) and edited in the same task as whatever changed it (H7). -->
 
@@ -14,7 +14,7 @@ Who: Drew, solo developer; Claude does nearly all the work. Experience: cannot h
 Claude to explain domain tools. Domain: Brave Fencer Musashi (SLUS-00726) matching decomp, now legible source.
 Preferences: recommendations, not questions. Plain-English recaps at phase end. A notification
 whenever anything waits on them. Autonomy: autonomous within phases; execute an approved plan without per-step asking. Notification: the harness toast.
-The developer pushes; agents never do. They ratify rules at the next planner session.
+The developer pushes; agents never do. They ratify rules at the next plan approval.
 - "Should we X?" asks for Claude's recommendation: answer it with the reason; record it as Claude's recommendation.
 - Offered stop rules, he picks the strictest and amends it once the residue is bucketed: offer the buckets.
 - A misconception in a request is corrected before any costly or hard-to-reverse step.
@@ -27,11 +27,6 @@ The developer pushes; agents never do. They ratify rules at the next planner ses
 - Every phase plan ends with a docs task (rule T5): story §10, retrospective §7, wiki, timeline, each moved series and README graph, and its lessons into the day-1 guide and wiki. Once per phase, not per session.
 - Proposed rules: explain each in plain words before approval: what it requires, the incident behind it, for and against.
 
-## Rhythm <!-- roles: planner review auditor curator -->
-autonomous  <!-- autonomous: the loop (the mod) runs the phase end to end, stopping
-                  only at the two gates. review: tasks marked `review: yes` stop the queue with REVIEW.md. -->
-Gates: plan approval (in the plan-mode view) and the milestone (confirmed by the
-developer at the close question).
 
 ## Tools <!-- roles: expert coder planner review auditor curator -->
 PY = /usr/bin/python3
@@ -46,7 +41,7 @@ PY = /usr/bin/python3
 | rules_add | `PY tools/rules_add.py` | add, supersede, promote, retire a rule |
 | skill_add | `PY tools/skill_add.py` | turn a `workflow:` gotcha into `.claude/skills/<name>/SKILL.md` |
 | cookbook_add | `bash tools/cookbook_add.sh` | add a cookbook entry and its index line |
-| phaseend_index | `PY tools/phaseend_index.py` | assemble and archive a PhaseEnd |
+| phaseend_index | `PY tools/phaseend_index.py` | assemble and archive a PhaseEnd; `history` rebuilds `docs/PHASE_HISTORY.md` |
 | genend_index | `PY tools/genend_index.py` | assemble a GenerationEnd |
 | commit_task | `bash tools/commit_task.sh` | the only commit path; explicit paths, no trailers, never pushes; auto-staging: `docs/ops/commit-task-autostage.md` |
 | type_census gates | `PY tools/type_census.py --check --check-structs --check-casts --residue` | `--check`: dup/outside/dead 0, controls 4/4, unledgered lying 0; `--check-casts --residue`: raw P/I/X/M pass if RESIDUAL-ledgered; tools-health |
@@ -55,7 +50,8 @@ PY = /usr/bin/python3
 | rename_sym | `PY tools/rename_sym.py --spec TSV --task T<n> [--dry-run]` | apply a rename per binary: symbol files, live mentions, names.tsv row (validated first; re-rename rewrites it, history stamped); prints gates and regenerators |
 | rename_scan | `PY tools/rename_scan.py --range HEAD.. \| --spec TSV \| --ledger \| --worklist FILE [--complete]` | R32: renames land at 0 stale; `--ledger` (tools-health) checks names.tsv |
 | leverage_rank | `PY tools/leverage_rank.py -j 16 [--check]` | naming ranking to docs/leverage.md/.tsv; rerun after names land |
-| run | `bash tools/run.sh` | any command that may print >40 lines; `--bg` / `--wait` for long compute |
+| run | `bash tools/run.sh` | any command that may print >40 lines |
+| curate | `PY tools/curate.py` | `memory --route\|--reindex`, `rules --reseed\|--demote`, `cookbook --demote`, `claude-md\|card --refresh`, `living-docs --entry`, `how-we-work --retire`; `--dry-run` first |
 | every other tool | `docs/tool-index.md` | generated from `config/tool_dictionary.tsv`; read by need |
 
 ## Skills <!-- roles: expert planner -->

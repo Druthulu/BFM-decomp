@@ -11,18 +11,18 @@
       "user": null
     },
     ".claude/agents/pa-claude.md": {
-      "base": "3.32.23",
-      "sha": "ccac56a55ea6871a5665c257ad0534b9e0e5dc565079c0dc5567ea821255f84a",
+      "base": "3.33.24",
+      "sha": "2754a68d5f561bde96f9b6240550c91a02305f78d57bcf810778c9a969e29827",
       "user": null
     },
     ".claude/agents/pa-coder.md": {
-      "base": "3.32.7",
-      "sha": "2c61d7e4b8d115cde4f1a840d613173fbca2c94ce356c8fe19ce7e8204cf9e51",
+      "base": "3.33.8",
+      "sha": "a198b8539ced62527982a5101067093ed416dd030e9fe094f0b4fb7f3444c60b",
       "user": null
     },
     ".claude/agents/pa-expert.md": {
-      "base": "3.32.8",
-      "sha": "ca7ca67a494fc4ad90e5d541cee587b367a9cefdbc57f814b7dfc0d8df2b0dbd",
+      "base": "3.33.9",
+      "sha": "58f702442aab67d57224123a46fd145cad53c0f13e0b06d79de0a5e8440caa44",
       "user": null
     },
     ".claude/agents/pa-planner.md": {
@@ -67,12 +67,12 @@
     },
     ".claude/skills/pa-planning/SKILL.md": {
       "base": null,
-      "sha": "d1f77b56b8a2d890400741e7fd5ffb9e3eb493354af6f48beadf42f4b0ac0495",
+      "sha": "e177b44ff4287140a710be134d944f27803cb5132520164d6632e334ec16cd76",
       "user": null
     },
     ".claude/skills/project-architect/SKILL.md": {
       "base": null,
-      "sha": "26cc810c59a4684e0bbf876f44f2de8b3ff32f199eefd4f7a81343bb2f4ee6c7",
+      "sha": "accc808ff64d154d176ab5f7dc91214aefc4b1dafb2bc32681374546b211b2e3",
       "user": null
     },
     "docs/project-architect.md": {
@@ -97,12 +97,12 @@
     },
     "templates/HISTORY.json": {
       "base": null,
-      "sha": "711782f2237c30f68ea28b9b3b9d4211bfe488470e1b295b3234019f62894bf2",
+      "sha": "fca6dbf7e1bbae15239eb1ef59c3cb9dabd4005c4686ecbfdc340250da2efaed",
       "user": null
     },
     "templates/HOW_WE_WORK.template.md": {
       "base": null,
-      "sha": "a598abc3d6410c5b218d79842749983b246c409e3196ecb7340ee407e0137a2b",
+      "sha": "f74c4d8a158541640193f6f2f292cea4c011d286398b111b1fd90ad47e639364",
       "user": null
     },
     "templates/INBOX.template.md": {
@@ -212,7 +212,7 @@
     },
     "tools/card.py": {
       "base": null,
-      "sha": "2d1b982d42d193a3427d8d3c8bf36066693ad0954971fe4330fac96bd08af63e",
+      "sha": "fa8246d1ed1c521f27ff20f8d0ad601e46aa69a3e7b0fd4945202c01d663205d",
       "user": null
     },
     "tools/commit_task.sh": {
@@ -227,7 +227,7 @@
     },
     "tools/curate.py": {
       "base": null,
-      "sha": "e8d4fc928050b92f3161234b4158975c8733e6f2283ee4dc14c4717cae26f478",
+      "sha": "d4023f696ad8c1183acfb5f02957c8bb9b70da8592fb4e6c2d7bafe5997970ee",
       "user": null
     },
     "tools/discussion.py": {
@@ -277,7 +277,7 @@
     },
     "tools/pa_ext.py": {
       "base": null,
-      "sha": "8351f49b959edb9efda6e3cb7e428bea48b850c31599a3be03ac23fa077fea85",
+      "sha": "c32a5b3972ea97ee095a3433aab94fec06d4c00c444e322f7fd77b688afb3378",
       "user": null
     },
     "tools/phaseend_index.py": {
@@ -317,7 +317,7 @@
     },
     "tools/run_cleanup.py": {
       "base": null,
-      "sha": "729b6ad134ef6a3ed792cbeeca26cec3bcd8bfe3711ebd4f5493226fbef49e27",
+      "sha": "56e5c42a1d63ed99bb8dd7943e1c8980e81b821247b3fc2db18406adea77545d",
       "user": null
     },
     "tools/skill_add.py": {
@@ -337,9 +337,9 @@
     }
   },
   "format": 1,
-  "git": "7123572a",
-  "installed": "2026-11-21T21:05:26Z",
+  "git": "fdbaf0b2",
+  "installed": "2026-11-23T23:53:50Z",
   "package": null,
-  "phase": "3.32.23",
-  "upstream_version": "3.32.23"
+  "phase": "3.33",
+  "upstream_version": "3.33.0"
 }
