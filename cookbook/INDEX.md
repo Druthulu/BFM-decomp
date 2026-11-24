@@ -1129,3 +1129,4 @@ C0676 | Hand-folding views onto PsyQ packet types: plain reads over LOHU, frame-
 C0677 | A5 hand folds part 2: setlen/getlen, PsyQ-list types take no row, applied-suffix trap, permuter mini TU | struct,fold,psyq,ledger,permuter,cast-views,t21 | 2026-11-24 | 3.45/T21 | P3.45 T21.c17
 C0678 | A5 fold remainder: frame-tail values, 8-aligned tail arrays, negative u16 stores, single cite remap | struct,fold,frame,alignment,psyq,cites,controls,t21 | 2026-11-24 | 3.45/T21 | P3.45 T21.c18
 C0679 | A5 copy units, base-shifted views, rebases and WIDTH walls: what spells byte-identically | struct,scalar,copy-unit,base-shift,wall,census,kept,t21 | 2026-11-24 | 3.45/T21 | P3.45 T21.c19
+C0680 | Finishing survivors with extern retypes: fleet extern scripts, asm-only objects, KEPT macros keep form | struct,survivor,retype,extern,kept,ledger,t21 | 2026-11-24 | 3.45/T21 | P3.45 T21.c20
