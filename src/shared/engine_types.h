@@ -142,7 +142,6 @@ typedef struct { s32 a, b, c; } S801563EC;
 typedef int (*DispatchFn)();
 
 typedef RECT Rect;
-typedef struct { Blk16 lo, hi; } Buf32;
 
 
 
@@ -1227,8 +1226,8 @@ struct Rec801806C8_s {
 typedef Unkstruct_8017D2A4 S0E_80184828;
 typedef H16 S34_80184A8C;
 typedef ElemK S8_8017DA98;
-struct SV3_8012CC88_tag { u16 vx, vy, vz; u8 pad; };
-typedef struct SV3_8012CC88_tag SV3_801808E8;
+/* T21.c17: split from SV3_8012CC88_tag (folded onto SVECTOR): func_801808E8 (ov_SC05_003) reads the u8 flag at +6 as a member */
+typedef struct { u16 vx, vy, vz; u8 pad; } SV3_801808E8;
 typedef SVECTOR SVec_8017DB0C;
 typedef SVECTOR SVec_8017E024;
 typedef SVECTOR SVec_8017EBE4;
@@ -2014,12 +2013,6 @@ typedef SVECTOR V8_8018487C;
 typedef SVECTOR V8_8018487C_80185344;
 typedef SVECTOR V8_80184F90;
 typedef M8_801312D0 V8_801874C0;
-typedef struct SV3_8012CC88_tag V8_80187968_801804D8;
-typedef struct SV3_8012CC88_tag V8_80187968_801807AC;
-typedef struct SV3_8012CC88_tag V8_80187968_80181F18;
-typedef struct SV3_8012CC88_tag V8_80187968_8018321C;
-typedef struct SV3_8012CC88_tag V8_80187968_80183280;
-typedef struct SV3_8012CC88_tag V8_80187968_80184194;
 typedef SVECTOR V_8017D9E8;
 typedef Unkstruct_801343C4 V_8017DAF4;
 typedef SVECTOR V_8017DCC0;

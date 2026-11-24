@@ -4976,8 +4976,8 @@ extern s32 func_80133784(s32, void*, s32);
 extern s32 func_80133784(s32, void *, s32);
 
 s32 func_80180C44(Unkstruct_801202A0 *a0, void *a1, s32 a2) {
-    struct SV3_8012CC88_tag sp10;
-    struct SV3_8012CC88_tag sp18;
+    SVECTOR sp10;
+    SVECTOR sp18;
     s32 v0;
 
     sp10.vx = a0->unk4.i.hi.u;

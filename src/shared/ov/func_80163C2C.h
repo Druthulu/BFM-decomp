@@ -22,7 +22,7 @@ void func_80163C2C(s32 param_1) {
     extern s32 func_80163764(s32 a0);
     extern void (*D_8011DB10)(s32);
     u8 dead[0x20];
-    Buf32 buf;
+    MATRIX buf;
     u8 dead2[8];
     s32 iVar3;
     s32 iVar4;
@@ -42,8 +42,8 @@ void func_80163C2C(s32 param_1) {
     ((void (*)(void *, s32))func_800123F0)(&buf, *(s16 *)(iVar3 + 0x14));
     ((void (*)(s32, s32, s32, s32, void *))func_80163194)(param_1, 0, 0, 0x18000, &buf);
     ((void (*)(s32))guess_AddVelocityToPos_2)(param_1);
-    *(Blk16 *)(iVar3 + 0x34) = buf.lo;
-    *(Blk16 *)(iVar3 + 0x44) = buf.hi;
+    *(Blk16 *)(iVar3 + 0x34) = *(Blk16 *)&buf;
+    *(Blk16 *)(iVar3 + 0x44) = *(Blk16 *)&buf.m[2][2];
     if (*(s32 *)(param_1 + 0x2c) >= 0) {
         ((void (*)(s32, s32, s32, s32))func_80146DE8)(param_1, 0, 0, 0xc0000);
         ((void (*)(s32, s32))guess_SetWaitTimer_2)(param_1, 0x20);

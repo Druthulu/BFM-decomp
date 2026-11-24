@@ -3580,8 +3580,8 @@ void func_8018321C(s32 a0) {
     if ((v0 & 7) == 0) {
         s1 = func_8012913C(0x7B);
         if (s1 != 0) {
-            V8_80187968_8018321C p1;
-            V8_80187968_8018321C q;
+            SVECTOR p1;
+            SVECTOR q;
 
             v0 = *(u16 *)(a0 + 0x10A);
             CAST_WIDTH(s32, s1, 0x2C) = (v0 & 0x18) >> 3;
@@ -3595,7 +3595,7 @@ void func_8018321C(s32 a0) {
 
             func_80133784(1, &p1, (s32)&q);
 
-            if (q.pad) {
+            if (LOBU(q.pad)) {
                 ((Unkstruct_8011DB30 *)s1)->unk4.i.hi.u = *(u16 *)(a0 + 0x6);
                 ((Unkstruct_8011DB30 *)s1)->unk8.i.hi.u = q.vy;
                 ((Unkstruct_8011DB30 *)s1)->unkC.i.hi.u = *(u16 *)(a0 + 0xE);

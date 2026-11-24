@@ -1777,10 +1777,9 @@
 {"k":"type","kind":"typedef","path":"/bfm/SV","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/SV180090","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/SV221A8","base":"/bfm/SVECTOR"}
-{"k":"type","kind":"struct","path":"/bfm/SV3_8012CC88_tag","size":8,"packed":false,"fields":[{"off":0,"len":2,"name":"vx","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"vy","type":"/bfm/u16","comment":null},{"off":4,"len":2,"name":"vz","type":"/bfm/u16","comment":null},{"off":6,"len":1,"name":"pad","type":"/bfm/u8","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/SV3_8017E830","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/SV3_8017FAA8","base":"/bfm/Vec3s"}
-{"k":"type","kind":"typedef","path":"/bfm/SV3_801808E8","base":"/bfm/SV3_8012CC88_tag"}
+{"k":"type","kind":"struct","path":"/bfm/SV3_801808E8","size":8,"packed":false,"fields":[{"off":0,"len":2,"name":"vx","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"vy","type":"/bfm/u16","comment":null},{"off":4,"len":2,"name":"vz","type":"/bfm/u16","comment":null},{"off":6,"len":1,"name":"pad","type":"/bfm/u8","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/SV3_80180D48","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/SV3_80181D44","base":"/bfm/Vec3s"}
 {"k":"type","kind":"typedef","path":"/bfm/SV3_801A4570","base":"/bfm/SVECTOR"}
@@ -4254,12 +4253,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/V8_801872EC","base":"/bfm/M8_801312D0"}
 {"k":"type","kind":"typedef","path":"/bfm/V8_8018745C","base":"/bfm/Unkstruct_801343C4"}
 {"k":"type","kind":"typedef","path":"/bfm/V8_801874C0","base":"/bfm/M8_801312D0"}
-{"k":"type","kind":"typedef","path":"/bfm/V8_80187968_801804D8","base":"/bfm/SV3_8012CC88_tag"}
-{"k":"type","kind":"typedef","path":"/bfm/V8_80187968_801807AC","base":"/bfm/SV3_8012CC88_tag"}
-{"k":"type","kind":"typedef","path":"/bfm/V8_80187968_80181F18","base":"/bfm/SV3_8012CC88_tag"}
-{"k":"type","kind":"typedef","path":"/bfm/V8_80187968_8018321C","base":"/bfm/SV3_8012CC88_tag"}
-{"k":"type","kind":"typedef","path":"/bfm/V8_80187968_80183280","base":"/bfm/SV3_8012CC88_tag"}
-{"k":"type","kind":"typedef","path":"/bfm/V8_80187968_80184194","base":"/bfm/SV3_8012CC88_tag"}
 {"k":"type","kind":"typedef","path":"/bfm/V8_80187D18","base":"/bfm/Unkstruct_801343C4"}
 {"k":"type","kind":"typedef","path":"/bfm/V8_80187DE4","base":"/bfm/M8_801312D0"}
 {"k":"type","kind":"typedef","path":"/bfm/V8_80187E4C","base":"/bfm/Unkstruct_801343C4"}
