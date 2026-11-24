@@ -1126,3 +1126,4 @@ C0673 | Applying A5 render absorbs: silent multi-line union stores, one fold-bat
 C0674 | Applying A5 other absorbs: silent engine field drops, three residue scopes, base-shifted views | struct,absorb,fold-batch,residue,cites,base-shift,t21 | 2026-11-23 | 3.45/T21 | P3.45 T21.c13
 C0675 | Applying A5 folds: false 'every member agrees', twin-pair setup rows, unions on PsyQ targets | struct,fold,fold-batch,psyq,union,twins,cites,t21 | 2026-11-23 | 3.45/T21 | P3.45 T21.c15
 C0676 | Hand-folding views onto PsyQ packet types: plain reads over LOHU, frame-size locals, row retargets | struct,fold,psyq,packet,hand-fold,cites,t21 | 2026-11-23 | 3.45/T21 | P3.45 T21.c16
+C0677 | A5 hand folds part 2: setlen/getlen, PsyQ-list types take no row, applied-suffix trap, permuter mini TU | struct,fold,psyq,ledger,permuter,cast-views,t21 | 2026-11-24 | 3.45/T21 | P3.45 T21.c17
