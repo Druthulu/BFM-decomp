@@ -4527,7 +4527,7 @@ void func_80165240(void *param_1, void *param_2, void *param_3)
     ApplyMatrixSV(mat, &D_8018E6BC[0x10], prim + 0x10);
     ApplyMatrixSV(mat, &D_8018E6BC[0x18], prim + 0x18);
 
-    ((S16F18 *)prim)->v[0].z = 3;
+    ((S16F18 *)prim)->v[0].vz = 3;
     prim[0x38] = 0x2c;
     ((S16F18 *)prim)->unk20.v1.unk0 = D_8018E6E4;
     ((S16F18 *)prim)->unk20.v1.unk4 = D_8018E6DC;

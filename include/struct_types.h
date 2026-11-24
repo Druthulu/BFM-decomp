@@ -1730,12 +1730,6 @@ typedef struct {
     u16 n2, v2;
     u16 n3, v3;
 } GFace;
-typedef struct {
-    /* 0x0 */ u32 xy;
-    /* 0x4 */ s16 z;
-    /* 0x6 */ s16 pad;
-} V16F18;
-typedef V16F18 GTEOutV;
 typedef SVECTOR GTESVec;
 typedef SVECTOR GVec8;
 typedef struct {
@@ -1998,15 +1992,12 @@ typedef SVECTOR SVEC_80023BF0;
 typedef SVECTOR SVEC_80025000;
 typedef SVECTOR SVEC_800275BC;
 typedef SVECTOR SV_215F4;
-typedef V16F18 SV_80016A7C;
 typedef SVECTOR SV_80017778;
 typedef SVECTOR SV_80017930;
 typedef SVECTOR SV_80021174;
 typedef M8_801312D0 SV_80021284;
 typedef M8_801312D0 SV_EA14;
-typedef V16F18 SVec3_800173DC;
 typedef SVECTOR SVecDA34;
-typedef V16F18 SVec_80017168;
 typedef SVECTOR SVec_80021D38;
 typedef struct {
     /* 0x00 */ u32 tag;
@@ -2033,7 +2024,7 @@ typedef struct {
 } SrcQ;
 typedef struct {
     /* 0x0000 */ union {
-        struct { union { struct { SV_80016A7C v[2]; } v0; struct { u16 unk0; u16 unk2; u16 unk4; u8 pad6[0x2]; u16 unk8; u16 unkA; u16 unkC; } v1; struct { CVECTOR unk0; u16 unk4; u8 pad6[0x2]; CVECTOR unk8; } v2; struct { short unk0; short unk2; short unk4; u8 pad6[0x2]; short unk8; short unkA; short unkC; } v3; } unk0; } v0;
+        struct { union { struct { SVECTOR v[2]; } v0; struct { u16 unk0; u16 unk2; u16 unk4; u8 pad6[0x2]; u16 unk8; u16 unkA; u16 unkC; } v1; struct { CVECTOR unk0; u16 unk4; u8 pad6[0x2]; CVECTOR unk8; } v2; struct { short unk0; short unk2; short unk4; u8 pad6[0x2]; short unk8; short unkA; short unkC; } v3; } unk0; } v0;
         struct { Unkstruct_801343C4 unk0; Unkstruct_801343C4 unk8; } v1;
     } unk0;
     /* 0x0010 */ union {
@@ -2058,7 +2049,7 @@ typedef struct {
 } Src_80016B60;
 typedef struct {
     /* Unkstruct_e5142881: P3.40 T3 band rank 6123; 2 TNC sites in 2 bodies; struct map 2 sites; restruct.py --decide-band */
-    /* 0x0000 */ SVec_80017168 unk0[3];
+    /* 0x0000 */ SVECTOR unk0[3];
     /* 0x0018 */ u32 unk18;
     /* 0x001c */ union {
         s32 s;
@@ -2067,7 +2058,7 @@ typedef struct {
 } Unkstruct_80175AB8_2; /* size = 0x20 */
 typedef struct {
     /* 0x0000 */ union {
-        struct { SVec3_800173DC v0; SVec3_800173DC v1; SVec3_800173DC v2; } v0;
+        struct { SVECTOR v0; SVECTOR v1; SVECTOR v2; } v0;
         struct { SVECTOR unk0[3]; } v1;
         struct { u16 unk0; u16 unk2; u16 unk4; u8 pad6[0x2]; s16 unk8; u16 unkA; u16 unkC; u8 padE[0x2]; u16 unk10; u16 unk12; u16 unk14; } v2;
     } unk0;
@@ -2253,10 +2244,9 @@ typedef union {
     u16 h[2];
 } UV16D78;
 typedef UV16D78 UV16F18;
-typedef V16F18 V0_80017294;
 typedef struct {
     /* 0x0000 */ union {
-        struct { V0_80017294 v[4]; } v0;
+        struct { SVECTOR v[4]; } v0;
         struct { SVECTOR unk0[4]; } v1;
     } unk0;
     /* 0x0020 */ union {
@@ -2269,16 +2259,15 @@ typedef struct {
         s32 s;
     } flags;
 } Src_80017294; /* size = 0x28 */
-typedef V16F18 V16D78;
 typedef struct {
-    /* 0x00 */ V16D78  v[3];
+    /* 0x00 */ SVECTOR  v[3];
     /* 0x18 */ UV16D78 uv[3];
     /* 0x24 */ u32     rgbc;
     /* 0x28 */ u32     attr;
     /* 0x2C */ u8      clut;
 } S16D78;
 typedef struct {
-    /* 0x0000 */ V16F18 v[4];
+    /* 0x0000 */ SVECTOR v[4];
     /* 0x0020 */ union {
         struct { UV16F18 uv[4]; } v0;
         struct { u32 unk0; u32 unk4; u32 unk8; u32 unkC; } v1;

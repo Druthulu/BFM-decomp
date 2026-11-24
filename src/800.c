@@ -3338,9 +3338,9 @@ void func_80016A7C(Src_80016A7C *arg0, s32 arg1)
                              (s32 *)&p->unk8.w, (s32 *)&p->unk10.w, (s32 *)&p->unk10.w,
                              &opz, &flag);
     } else {
-        p->unk8.w = arg0->unk0.v0.unk0.v0.v[0].xy;
-        p->unk10.w = arg0->unk0.v0.unk0.v0.v[1].xy;
-        do { otz = arg0->unk0.v0.unk0.v0.v[0].z; } while (0);
+        p->unk8.w = LOWU(arg0->unk0.v0.unk0.v0.v[0].vx);
+        p->unk10.w = LOWU(arg0->unk0.v0.unk0.v0.v[1].vx);
+        do { otz = arg0->unk0.v0.unk0.v0.v[0].vz; } while (0);
         flag = 0;
     }
 
@@ -3586,12 +3586,12 @@ void func_80016F18(S16F18 *arg0, s32 arg1, s32 arg2)
         gte_avsz4();
         gte_stotz(&otz);
     } else {
-        LOWU(p->x0) = arg0->v[0].xy;
-        LOWU(p->x1) = arg0->v[1].xy;
-        LOWU(p->x2) = arg0->v[2].xy;
-        LOWU(p->x3) = arg0->v[3].xy;
+        LOWU(p->x0) = LOWU(arg0->v[0].vx);
+        LOWU(p->x1) = LOWU(arg0->v[1].vx);
+        LOWU(p->x2) = LOWU(arg0->v[2].vx);
+        LOWU(p->x3) = LOWU(arg0->v[3].vx);
         flag = 0;
-        otz = arg0->v[0].z;
+        otz = arg0->v[0].vz;
     }
 
     t = arg0->unk20.v0.uv[0].w;
@@ -3625,7 +3625,7 @@ void func_80016F18(S16F18 *arg0, s32 arg1, s32 arg2)
 }
 
 /* 8-byte vertex entry: vx/vy packed as one word (xy), then z, then pad.
- * Same layout convention as SVec3_800173DC above. */
+ * Same layout convention as SVECTOR above. */
  /* 0x8 */
 
 /* Source descriptor: three vertices + packed rgb/code word + trailing attr
@@ -3659,10 +3659,10 @@ void func_80017168(Unkstruct_80175AB8_2 *arg0, s32 arg1)
                              (s32 *)&p->unk8.v0.xy0, (s32 *)&p->xy1, (s32 *)&p->xy2,
                              &otzp, &flag);
     } else {
-        p->unk8.v0.xy0 = arg0->unk0[0].xy;
-        p->xy1 = arg0->unk0[1].xy;
-        do { p->xy2 = arg0->unk0[2].xy; } while (0);
-        otz = arg0->unk0[0].z;
+        p->unk8.v0.xy0 = LOWU(arg0->unk0[0].vx);
+        p->xy1 = LOWU(arg0->unk0[1].vx);
+        do { p->xy2 = LOWU(arg0->unk0[2].vx); } while (0);
+        otz = arg0->unk0[0].vz;
         flag = 0;
     }
 
@@ -3727,11 +3727,11 @@ void func_80017294(Src_80017294 *arg0, s32 arg1)
                              (s32 *)&p->x0, (s32 *)&p->x1, (s32 *)&p->x2, (s32 *)&p->x3,
                              &opz, &flag);
     } else {
-        LOWU(p->x0) = arg0->unk0.v0.v[0].xy;
-        LOWU(p->x1) = arg0->unk0.v0.v[1].xy;
-        do { LOWU(p->x2) = arg0->unk0.v0.v[2].xy; } while (0);
-        LOWU(p->x3) = arg0->unk0.v0.v[3].xy;
-        otz = arg0->unk0.v0.v[0].z;
+        LOWU(p->x0) = LOWU(arg0->unk0.v0.v[0].vx);
+        LOWU(p->x1) = LOWU(arg0->unk0.v0.v[1].vx);
+        do { LOWU(p->x2) = LOWU(arg0->unk0.v0.v[2].vx); } while (0);
+        LOWU(p->x3) = LOWU(arg0->unk0.v0.v[3].vx);
+        otz = arg0->unk0.v0.v[0].vz;
         /* zero-byte scheduling barrier: without it gcc-2.7.2's sched1 hoists
          * `flag = 0` into the load-delay slot after the xy3 load (sched1
          * normalises statement order away, cf. func_80015D4C's note in this
@@ -3757,7 +3757,7 @@ void func_800173BC(void *arg0, void *arg1)
 
 
 /* SVECTOR-shaped vertex: vx/vy packed as one word (xy), then z, then pad.
- * Same layout convention as V16F18 in func_80016F18 (src/800.c). */
+ * Same layout convention as SVECTOR in func_80016F18 (src/800.c). */
  /* 0x8 */
 
 /* Source descriptor: three vertices + three Gouraud colour words + a trailing
@@ -3796,10 +3796,10 @@ void func_800173DC(Src_800173DC *arg0, s32 arg1)
                              (s32 *)&p->x0, (s32 *)&p->x1, (s32 *)&p->x2,
                              &otzp, &flg);
     } else {
-        LOWU(p->x0) = arg0->unk0.v0.v0.xy;
-        LOWU(p->x1) = arg0->unk0.v0.v1.xy;
-        LOWU(p->x2) = arg0->unk0.v0.v2.xy;
-        do { otz = arg0->unk0.v0.v0.z; } while (0);
+        LOWU(p->x0) = LOWU(arg0->unk0.v0.v0.vx);
+        LOWU(p->x1) = LOWU(arg0->unk0.v0.v1.vx);
+        LOWU(p->x2) = LOWU(arg0->unk0.v0.v2.vx);
+        do { otz = arg0->unk0.v0.v0.vz; } while (0);
         flg = 0;
     }
 
@@ -9219,7 +9219,7 @@ extern void func_8004978C(s16 *a0, void *a1);
 extern void func_8004917C();
 void func_8001E094(Unkstruct_800B5BD8 *arg0);
 void func_8001E378(s32 param_1);
-s32 func_8001E668(Unkstruct_800B5BD8 *a0, s32 a1, GTEOutV *a2, s32 *a3);
+s32 func_8001E668(Unkstruct_800B5BD8 *a0, s32 a1, SVECTOR *a2, s32 *a3);
 
 
 
@@ -9531,7 +9531,7 @@ void func_8001E378(s32 param_1)
 /* GTE screen-space output slot: {xy; z; pad} */
  /* 8 bytes */
 
-s32 func_8001E668(Unkstruct_800B5BD8 *a0, s32 a1, GTEOutV *a2, s32 *a3)
+s32 func_8001E668(Unkstruct_800B5BD8 *a0, s32 a1, SVECTOR *a2, s32 *a3)
 {
     GTESVec v[4];
     s32 flag2;
@@ -9550,14 +9550,14 @@ s32 func_8001E668(Unkstruct_800B5BD8 *a0, s32 a1, GTEOutV *a2, s32 *a3)
     gte_ldv3(&v[0], &v[1], &v[2]);
     gte_rtpt();
     gte_stflg(a3);
-    gte_stsxy3(&a2[1].xy, &a2[2].xy, &a2[3].xy);
+    gte_stsxy3(&a2[1].vx, &a2[2].vx, &a2[3].vx);
 
     gte_ldv0(&v[3]);
     gte_rtps();
     gte_stflg(&flag2);
     *a3 |= flag2;
     a2 += 4;
-    gte_stsxy(&a2[0].xy);
+    gte_stsxy(&a2[0].vx);
 
     gte_avsz4();
     gte_stotz(&otz);
