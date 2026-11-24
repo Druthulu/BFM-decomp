@@ -71,7 +71,14 @@ Other coder work in-house. No Opus/Haiku escalation; failures wait for his OK.
 - Data: docs/decision-log.md
 - Generated (never hand-edited, H1): `asm/`, `extracted/`, `assets/`, `build/`, `docs/tool-index.md`, `config/ghidra/types/` (tools/ghidra_types.py --write)
 - Hand-edited: `src/`, `include/`, `config/`, `tools/`, `docs/`
-- Scratch: `.run/<phase>/`, temp only (gitignored; not storage or system temp)
+- Scratch: all of a phase's work in `.run/` goes under `.run/<phase>/` (gitignored; never the system temp), nowhere
+  else in `.run/`. It is a temp folder only, never a home for long-term content: what the project needs lives in its
+  proper place in the repo, and nothing tracked points into `.run/`. A tool or coder deletes the copies it made
+  (tree copies, build output) when done with them; an expert, at its task's end, moves what later tasks, docs or
+  tools need to its proper place and deletes leftover copies; the phase's cleanup task checks the rest and the
+  close deletes it.
+- Tool data: no tool reads a phase's scratch by a fixed path. A tool whose data is missing rebuilds it or stops with
+  a message naming the command that rebuilds it; it never skips a check quietly.
 
 ## Build / run / test <!-- roles: claude expert coder planner review auditor curator -->
 - Build: `make`
