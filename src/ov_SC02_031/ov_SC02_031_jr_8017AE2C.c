@@ -6519,11 +6519,11 @@ extern void func_80016A3C(void *a0);
 void func_80181E88(void *a0) {
     Src_80016A7C p;
 
-    p.unk0.v2.unk0 = *(CVECTOR *)a0;
-    p.unk0.v2.unk8 = *(CVECTOR *)((u8 *)a0 + 4);
-    p.unk0.v2.unk4 = 1;
-    p.unk10.v0.rgb0 = 0x808080;
-    p.unk14.v0.rgb1 = 0;
+    p.unk0.v0.unk0.v2.unk0 = *(CVECTOR *)a0;
+    p.unk0.v0.unk0.v2.unk8 = *(CVECTOR *)((u8 *)a0 + 4);
+    p.unk0.v0.unk0.v2.unk4 = 1;
+    p.unk10.v0.unk10.v0.rgb0 = 0x808080;
+    p.unk14.v0.unk14.v0.rgb1 = 0;
     p.attr.u = 0x50000000;
     func_80016A3C(&p);
 }

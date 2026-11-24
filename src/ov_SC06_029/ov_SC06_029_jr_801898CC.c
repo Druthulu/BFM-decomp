@@ -3582,13 +3582,13 @@ extern SVec_8018A180 D_80192200;
 /* §153 address launder (key (2) above) replaced in T11: a plain `pb` local, zeroed after each call. */
 
 void func_8018A180(s32 a0) {
-    Prim_8018A180 prim;
+    Src_80017294 prim;
     MtxBuf_8018A180 buf;
     s32 *pb;
     s32 iVar1;
 
-    prim.rgb = 0x282828;
-    prim.tag = 0x60000000;
+    prim.unk20.v1.unk0 = 0x282828;
+    prim.flags.s = 0x60000000;
     {
         s32 ang = 0xE;
         pb = (s32 *)&buf;
@@ -3596,22 +3596,22 @@ void func_8018A180(s32 a0) {
         pb = 0;
     }
     pb = (s32 *)&buf;
-    guess_RotTransSVWithMatrix(pb, (s32)&D_801921E8, (s32)&prim.v[0]);
+    guess_RotTransSVWithMatrix(pb, (s32)&D_801921E8, (s32)&prim.unk0.v1.unk0[0]);
     pb = 0;
     pb = (s32 *)&buf;
-    guess_RotTransSVWithMatrix(pb, (s32)&D_801921F0, (s32)&prim.v[1]);
+    guess_RotTransSVWithMatrix(pb, (s32)&D_801921F0, (s32)&prim.unk0.v1.unk0[1]);
     pb = 0;
     pb = (s32 *)&buf;
-    guess_RotTransSVWithMatrix(pb, (s32)&D_801921F8, (s32)&prim.v[2]);
+    guess_RotTransSVWithMatrix(pb, (s32)&D_801921F8, (s32)&prim.unk0.v1.unk0[2]);
     pb = 0;
     pb = (s32 *)&buf;
-    guess_RotTransSVWithMatrix(pb, (s32)&D_80192200, (s32)&prim.v[3]);
+    guess_RotTransSVWithMatrix(pb, (s32)&D_80192200, (s32)&prim.unk0.v1.unk0[3]);
     pb = 0;
 
-    prim.v[0].vy = 0;
-    prim.v[1].vy = 0;
-    prim.v[2].vy = 0;
-    prim.v[3].vy = 0;
+    prim.unk0.v1.unk0[0].vy = 0;
+    prim.unk0.v1.unk0[1].vy = 0;
+    prim.unk0.v1.unk0[2].vy = 0;
+    prim.unk0.v1.unk0[3].vy = 0;
 
     iVar1 = ((Unkstruct_801202A0 *)a0)->unk20.p;
     buf.mt = CAST_WIDTH(Mtx_8018A180, iVar1, 0x34);

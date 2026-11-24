@@ -7787,44 +7787,44 @@ extern void func_80017910(void *a0, s32 a1);
 
 void func_80185214(s32 a0)
 {
-    Prim_80185214 prim;
+    Src_80017930 prim;
     s32 t;
     u32 col;
 
     t = *(s32 *)(a0 + 0x1C);
-    prim.flags = 0x50000000;
+    prim.flags.u = 0x50000000;
 
-    prim.v[2].vx = -0x40;
-    prim.v[0].vx = -0x40;
-    prim.v[3].vx = 0x40;
-    prim.v[1].vx = 0x40;
-    prim.v[3].vy = 0x40;
-    prim.v[2].vy = 0x40;
-    prim.v[1].vy = -0x40;
-    prim.v[0].vy = -0x40;
-    prim.v[3].vz = 0;
-    prim.v[2].vz = 0;
-    prim.v[1].vz = 0;
-    prim.v[0].vz = 0;
+    prim.unk0.v1.unk0[2].vx = -0x40;
+    prim.unk0.v1.unk0[0].vx = -0x40;
+    prim.unk0.v1.unk0[3].vx = 0x40;
+    prim.unk0.v1.unk0[1].vx = 0x40;
+    prim.unk0.v1.unk0[3].vy = 0x40;
+    prim.unk0.v1.unk0[2].vy = 0x40;
+    prim.unk0.v1.unk0[1].vy = -0x40;
+    prim.unk0.v1.unk0[0].vy = -0x40;
+    prim.unk0.v1.unk0[3].vz = 0;
+    prim.unk0.v1.unk0[2].vz = 0;
+    prim.unk0.v1.unk0[1].vz = 0;
+    prim.unk0.v1.unk0[0].vz = 0;
 
     prim.clut = 0x79;
 
-    prim.uv[0].vx = 0xC00;
-    prim.uv[0].vy = 0x180;
-    prim.uv[1].vx = 0xC7F;
-    prim.uv[1].vy = 0x180;
-    prim.uv[2].vx = 0xC00;
-    prim.uv[2].vy = 0x1FF;
-    prim.uv[3].vx = 0xC7F;
-    prim.uv[3].vy = 0x1FF;
+    prim.unk20.v1.unk0[0].vx = 0xC00;
+    prim.unk20.v1.unk0[0].vy = 0x180;
+    prim.unk20.v1.unk0[1].vx = 0xC7F;
+    prim.unk20.v1.unk0[1].vy = 0x180;
+    prim.unk20.v1.unk0[2].vx = 0xC00;
+    prim.unk20.v1.unk0[2].vy = 0x1FF;
+    prim.unk20.v1.unk0[3].vx = 0xC7F;
+    prim.unk20.v1.unk0[3].vy = 0x1FF;
 
     t = t | (t << 8) | (t << 16);
     col = 0x808080 - t;
 
-    prim.rgb[0] = col;
-    prim.rgb[1] = col;
-    prim.rgb[2] = col;
-    prim.rgb[3] = col;
+    prim.unk30.v0.rgb[0] = col;
+    prim.unk30.v0.rgb[1] = col;
+    prim.unk30.v0.rgb[2] = col;
+    prim.unk30.v0.rgb[3] = col;
 
     func_80017910(&prim, *(s32 *)(a0 + 0x20) + 0x34);
 }

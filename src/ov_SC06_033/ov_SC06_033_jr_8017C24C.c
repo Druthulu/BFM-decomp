@@ -3280,10 +3280,10 @@ void func_8017E0E4(param_1, param_2, param_3, param_4, param_5, param_6) s32 par
     yhi = v0val + 0x80;
     t_vx1 = v1val + param_4;
     ylo = v0val - 0x80;
-    q.unk0.v0.v[0].vx = t_vx0;
-    q.unk0.v0.v[0].vy = yhi;
-    q.unk0.v0.v[1].vx = t_vx1;
-    q.unk0.v0.v[1].vy = ylo;
+    q.unk0.v0.unk0.v0.v[0].vx = t_vx0;
+    q.unk0.v0.unk0.v0.v[0].vy = yhi;
+    q.unk0.v0.unk0.v0.v[1].vx = t_vx1;
+    q.unk0.v0.unk0.v0.v[1].vy = ylo;
 
     switch (param_2) {
     case 0:
@@ -3295,26 +3295,26 @@ void func_8017E0E4(param_1, param_2, param_3, param_4, param_5, param_6) s32 par
     default:
         goto skip_store;
     }
-    q.unk0.v0.v[2].vx = xsel;
-    q.unk0.v0.v[2].vy = yhi;
-    q.unk0.v0.v[3].vx = xsel;
-    q.unk0.v0.v[3].vy = ylo;
+    q.unk0.v0.unk0.v0.v[2].vx = xsel;
+    q.unk0.v0.unk0.v0.v[2].vy = yhi;
+    q.unk0.v0.unk0.v0.v[3].vx = xsel;
+    q.unk0.v0.unk0.v0.v[3].vy = ylo;
 skip_store:
-    p->unk0.v0.v[0].vz = 0;
+    p->unk0.v0.unk0.v0.v[0].vz = 0;
 
     p->unk30.v1.unk0 = p->unk30.v1.unk4 = param_5;
     p->unk30.v1.unk8 = p->unk30.v1.unkC = param_6;
-    p->unk20.v1.unk0 = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_033_8017DDC4.unkE4 + 0xB80;
-    p->unk20.v1.unk2 = 0x100;
+    p->unk20.v0.unk20.v1.unk0 = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_033_8017DDC4.unkE4 + 0xB80;
+    p->unk20.v0.unk20.v1.unk2 = 0x100;
 
-    p->unk20.v1.unk4 = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_033_8017DDC4.unkE4 + 0xBBF;
-    p->unk20.v1.unk6 = 0x100;
+    p->unk20.v0.unk20.v1.unk4 = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_033_8017DDC4.unkE4 + 0xBBF;
+    p->unk20.v0.unk20.v1.unk6 = 0x100;
 
-    p->unk20.v1.unk8 = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_033_8017DDC4.unkE4 + 0xB80;
-    p->unk20.v1.unkA = 0x13F;
+    p->unk20.v0.unk20.v1.unk8 = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_033_8017DDC4.unkE4 + 0xB80;
+    p->unk20.v0.unk20.v1.unkA = 0x13F;
 
-    p->unk20.v1.unkC = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_033_8017DDC4.unkE4 + 0xBBF;
-    p->unk20.v1.unkE = 0x13F;
+    p->unk20.v0.unk20.v1.unkC = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_033_8017DDC4.unkE4 + 0xBBF;
+    p->unk20.v0.unk20.v1.unkE = 0x13F;
     p->clut = 0x36;
     p->flags.s = 0x50000000;
 

@@ -3328,19 +3328,19 @@ void func_80016A7C(Src_80016A7C *arg0, s32 arg1)
     s32 otz;
 
     p = (Unkstruct_8017E3A0 *)func_80010A08(0x14);
-    p->rgb0 = arg0->unk10.v0.rgb0;
-    p->rgb1 = arg0->unk14.v0.rgb1;
+    p->rgb0 = arg0->unk10.v0.unk10.v0.rgb0;
+    p->rgb1 = arg0->unk14.v0.unk14.v0.rgb1;
     SetLineG2(p);
 
     if (arg1 != 0) {
         func_80017E8C(arg1);
-        otz = RotTransPers3(&arg0->unk0.v0.v[0], &arg0->unk0.v0.v[1], &arg0->unk0.v0.v[1],
+        otz = RotTransPers3(&arg0->unk0.v0.unk0.v0.v[0], &arg0->unk0.v0.unk0.v0.v[1], &arg0->unk0.v0.unk0.v0.v[1],
                              (s32 *)&p->unk8.w, (s32 *)&p->unk10.w, (s32 *)&p->unk10.w,
                              &opz, &flag);
     } else {
-        p->unk8.w = arg0->unk0.v0.v[0].xy;
-        p->unk10.w = arg0->unk0.v0.v[1].xy;
-        do { otz = arg0->unk0.v0.v[0].z; } while (0);
+        p->unk8.w = arg0->unk0.v0.unk0.v0.v[0].xy;
+        p->unk10.w = arg0->unk0.v0.unk0.v0.v[1].xy;
+        do { otz = arg0->unk0.v0.unk0.v0.v[0].z; } while (0);
         flag = 0;
     }
 
@@ -3718,20 +3718,20 @@ void func_80017294(Src_80017294 *arg0, s32 arg1)
     s32 opz;
 
     p = (F4_27200_t *)func_80010A08(0x18);
-    p->rgb = arg0->rgbc;
+    p->rgb = arg0->unk20.v0.rgbc;
     SetPolyF4(p);
 
     if (arg1 != 0) {
         func_80017E8C(arg1);
-        otz = RotTransPers4(&arg0->v[0], &arg0->v[1], &arg0->v[2], &arg0->v[3],
+        otz = RotTransPers4(&arg0->unk0.v0.v[0], &arg0->unk0.v0.v[1], &arg0->unk0.v0.v[2], &arg0->unk0.v0.v[3],
                              (s32 *)&p->xy0, (s32 *)&p->xy1, (s32 *)&p->xy2, (s32 *)&p->xy3,
                              &opz, &flag);
     } else {
-        p->xy0 = arg0->v[0].xy;
-        p->xy1 = arg0->v[1].xy;
-        do { p->xy2 = arg0->v[2].xy; } while (0);
-        p->xy3 = arg0->v[3].xy;
-        otz = arg0->v[0].z;
+        p->xy0 = arg0->unk0.v0.v[0].xy;
+        p->xy1 = arg0->unk0.v0.v[1].xy;
+        do { p->xy2 = arg0->unk0.v0.v[2].xy; } while (0);
+        p->xy3 = arg0->unk0.v0.v[3].xy;
+        otz = arg0->unk0.v0.v[0].z;
         /* zero-byte scheduling barrier: without it gcc-2.7.2's sched1 hoists
          * `flag = 0` into the load-delay slot after the xy3 load (sched1
          * normalises statement order away, cf. func_80015D4C's note in this
@@ -3741,7 +3741,7 @@ void func_80017294(Src_80017294 *arg0, s32 arg1)
     }
 
     if ((flag & ~0x1000) == 0) {
-        func_80018094(p, otz, arg0->flags);
+        func_80018094(p, otz, arg0->flags.u);
     }
 }
 
@@ -4052,11 +4052,11 @@ void func_80017930(Src_80017930 *arg0, s32 arg1, s32 arg2)
 
     if (arg1 != 0) {
         func_80017E8C(arg1);
-        gte_ldv3(&arg0->unk0.v0.v[0], &arg0->unk0.v0.v[1], &arg0->unk0.v0.v[2]);
+        gte_ldv3(&arg0->unk0.v0.unk0.v0.v[0], &arg0->unk0.v0.unk0.v0.v[1], &arg0->unk0.v0.unk0.v0.v[2]);
         gte_rtpt();
         gte_stflg(&flag1);
         gte_stsxy3(&p->x0.s, &p->x1.s, &p->x2.s);
-        gte_ldv0(&arg0->unk0.v0.v[3]);
+        gte_ldv0(&arg0->unk0.v0.unk0.v0.v[3]);
         gte_rtps();
         gte_stflg(&flag2);
         flag1 |= flag2;
@@ -4064,31 +4064,31 @@ void func_80017930(Src_80017930 *arg0, s32 arg1, s32 arg2)
         gte_avsz4();
         gte_stotz(&otz);
     } else {
-        *(u32 *)&p->x0.s = *(u32 *)&arg0->unk0.v0.v[0];
-        *(u32 *)&p->x1.s = *(u32 *)&arg0->unk0.v0.v[1];
-        *(u32 *)&p->x2.s = *(u32 *)&arg0->unk0.v0.v[2];
-        *(u32 *)&p->unk2C.v0.x3 = *(u32 *)&arg0->unk0.v0.v[3];
+        *(u32 *)&p->x0.s = *(u32 *)&arg0->unk0.v0.unk0.v0.v[0];
+        *(u32 *)&p->x1.s = *(u32 *)&arg0->unk0.v0.unk0.v0.v[1];
+        *(u32 *)&p->x2.s = *(u32 *)&arg0->unk0.v0.unk0.v0.v[2];
+        *(u32 *)&p->unk2C.v0.x3 = *(u32 *)&arg0->unk0.v0.unk0.v0.v[3];
         flag1 = 0;
-        otz = arg0->unk0.v0.v[0].vz;
+        otz = arg0->unk0.v0.unk0.v0.v[0].vz;
     }
 
-    w = arg0->unk20.v0.uv[0];
+    w = arg0->unk20.v0.unk20.v0.uv[0];
     p->unkC.v1.unk0 = w;
     p->unkC.v1.unk1 = w >> 16;
-    w = arg0->unk20.v0.uv[1];
+    w = arg0->unk20.v0.unk20.v0.uv[1];
     p->unk18.v1.unk0 = w;
     p->unk18.v1.unk1 = w >> 16;
-    w = arg0->unk20.v0.uv[2];
+    w = arg0->unk20.v0.unk20.v0.uv[2];
     p->unk24.v1.unk0 = w;
     p->unk24.v1.unk1 = w >> 16;
-    w = arg0->unk20.v0.uv[3];
+    w = arg0->unk20.v0.unk20.v0.uv[3];
     p->unk30.v1.unk0 = w;
     p->unk30.v1.unk1 = w >> 16;
 
     f = arg0->flags.u;
     p->unk18.v1.unk2 = GetTPage((f >> 24) & 3, (f >> 28) & 3,
-                        (*(u16 *)&arg0->unk20.v0.uv[0] >> 2) & 0x3FC0,
-                        *((u16 *)&arg0->unk20.v0.uv[0] + 1) & 0xFF00);
+                        (*(u16 *)&arg0->unk20.v0.unk20.v0.uv[0] >> 2) & 0x3FC0,
+                        *((u16 *)&arg0->unk20.v0.unk20.v0.uv[0] + 1) & 0xFF00);
 
     c = arg0->clut;
     p->unkC.v1.unk2 = GetClut(c < 0xE0 ? 0x160 : 0x100, c | 0x100);
@@ -10115,7 +10115,7 @@ void func_8001EFE0(s32 arg0)
 
     attr = ((Unkstruct_8001C9D0 *)arg0)->head.unk4.u;
     c2.super = ((Unkstruct_8001C9D0 *)arg0)->unk78;
-    c2.flg = 0;
+    c2.flg.u = 0;
     base = guess_g_RenderWork;
     if (((Unkstruct_8001C9D0 *)arg0)->head.unk2C.u & 1) {
         ((Unkstruct_8001C9D0 *)arg0)->head.unk2C.u &= 0xFFFE;
@@ -12255,7 +12255,7 @@ void func_800221A8(Unkstruct_8001C9D0 *o) {
     XY221A8 sxy[13];
     XY221A8 sxy2[1];
     MX221A8 m2;
-    CD221A8 cd;
+    COORD2_8001EFE0 cd;
     MX221A8 m;
     VC221A8 vv;
     s32 flag;
@@ -12269,7 +12269,7 @@ void func_800221A8(Unkstruct_8001C9D0 *o) {
     s32 i;
 
     cd.super = o->unk78;
-    cd.flg = 0;
+    cd.flg.s = 0;
     p = guess_g_RenderWork;
 
     if (o->head.unk2C.u & 1) {

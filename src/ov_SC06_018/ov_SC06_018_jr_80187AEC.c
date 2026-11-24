@@ -5792,14 +5792,14 @@ void func_8018BCC4(Ent_80186E9C_8018BCC4 *arg0, s32 arg1, u16 *arg2, u32 col)
         RotTransSV(&sv, &out[i + 3], &flag);
     }
 
-    q.col = *(CVec_80186E9C_8018BCC4 *)&col;
-    q.code = 0x50000000;
+    q.unk20.v2.unk0 = *(CVec_80186E9C_8018BCC4 *)&col;
+    q.flags.u = 0x50000000;
 
-    q.v[0] = out[0]; q.v[1] = out[1]; q.v[2] = out[3]; q.v[3] = out[4];
+    q.unk0.v1.unk0[0] = out[0]; q.unk0.v1.unk0[1] = out[1]; q.unk0.v1.unk0[2] = out[3]; q.unk0.v1.unk0[3] = out[4];
     func_8018C090(&q);
-    q.v[0] = out[1]; q.v[1] = out[2]; q.v[2] = out[4]; q.v[3] = out[5];
+    q.unk0.v1.unk0[0] = out[1]; q.unk0.v1.unk0[1] = out[2]; q.unk0.v1.unk0[2] = out[4]; q.unk0.v1.unk0[3] = out[5];
     func_8018C090(&q);
-    q.v[0] = out[2]; q.v[1] = out[0]; q.v[2] = out[5]; q.v[3] = out[3];
+    q.unk0.v1.unk0[0] = out[2]; q.unk0.v1.unk0[1] = out[0]; q.unk0.v1.unk0[2] = out[5]; q.unk0.v1.unk0[3] = out[3];
     func_8018C090(&q);
 }
 

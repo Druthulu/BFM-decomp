@@ -1724,13 +1724,6 @@ typedef Cell126 CellD538;
 typedef Cell126 CellDF98;
 typedef Src_80017930 Prim_80182080;
 typedef Unkstruct_801343C4 QB_80185B04;
-typedef struct {
-    Unkstruct_801343C4 a;
-    Unkstruct_801343C4 b;
-    s32 c;
-    s32 d;
-    s32 e;
-} BIG_80185B04;
 typedef Unkstruct_801343C4 Q_8018562C;
 typedef struct { Blk8 m[4]; } Quad_td;
 typedef Src_80017930 Quad_8017DB20;
@@ -1957,20 +1950,10 @@ typedef SVECTOR SVec_801861D0_80181C0C;
 typedef SVECTOR SVec_801861D0_80182BAC;
 typedef SVECTOR SVec_801861D0_801855A0;
 typedef SVECTOR SVec_80186E9C;
-typedef struct {
-    /* 0x00 */ SVECTOR v[4];
-    /* 0x20 */ Col4_8017F8BC col;
-    /* 0x24 */ u32 code;
-} Quad_80186E9C;
 typedef SVECTOR SVec_80186E9C_8018BCC4;
-typedef Quad_80186E9C Quad_80186E9C_8018BCC4;
+typedef Src_80017294 Quad_80186E9C_8018BCC4;
 typedef SVECTOR SVec_80187A04;
 typedef SVECTOR SVec_8018A180;
-typedef struct {
-    SVECTOR v[4]; /* 0x00..0x1f */
-    s32 rgb;            /* 0x20 */
-    s32 tag;            /* 0x24 */
-} Prim_8018A180;
 typedef SVECTOR SVec_801A4680_8017F668;
 typedef Prim_80183F84 Prim_801A4680_8017F668;
 typedef SVECTOR SVector_80182BC8;
@@ -2043,21 +2026,7 @@ typedef M8_801312D0 UVEC_8017F234;
 typedef M8_801312D0 UVEC_8017F55C;
 typedef M8_801312D0 UVEC_80182BD8;
 typedef M8_801312D0 UV_80181394;
-typedef struct {
-    SV_80017930 v[4];  /* 0x00 */
-    DVECTOR uv[4]; /* 0x20 */
-    u32 rgb[4];        /* 0x30 */
-    u32 flags;         /* 0x40 */
-    u8  clut;          /* 0x44 */
-} Desc_80181574;
-typedef Desc_80181574 Desc_80184F18;
-typedef struct {
-    SV_80017930 v[4];  /* 0x00-0x1F */
-    DVECTOR uv[4];   /* 0x20-0x2F */
-    u32 rgb[4];          /* 0x30-0x3F */
-    u32 flags;           /* 0x40 */
-    u8 clut;             /* 0x44 */
-} Prim_80185214;
+typedef Src_80017930 Desc_80184F18;
 typedef SVECTOR UVec_8017DED4;
 typedef union {
     MATRIX arg;

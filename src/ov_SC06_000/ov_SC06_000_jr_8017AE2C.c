@@ -9444,7 +9444,7 @@ void func_80185A5C(s32 param_1, s32 param_2)
 
 void func_80185B04(void *a0, void *a1)
 {
-    BIG_80185B04 b;
+    Src_80016A7C b;
     MB_80185B04 mb;
     extern void func_80017D98(void *);
     extern void aFunc80016A5C(void *arg0, void *arg1) __asm__("func_80016A5C");
@@ -9453,11 +9453,11 @@ void func_80185B04(void *a0, void *a1)
     mb.t[2] = 0;
     mb.t[1] = 0;
     mb.t[0] = 0;
-    b.a = *(QB_80185B04 *)((s8 *)a1 + 8);
-    b.b = *(QB_80185B04 *)((s8 *)a1 + 0x10);
-    b.d = 0;
-    b.c = ((Unkstruct_80185520 *)a1)->unk18.v0.unk18.v0.unk18;
-    b.e = 0x50000000;
+    b.unk0.v1.unk0 = *(QB_80185B04 *)((s8 *)a1 + 8);
+    b.unk0.v1.unk8 = *(QB_80185B04 *)((s8 *)a1 + 0x10);
+    b.unk14.v1.unk0 = 0;
+    b.unk10.v1.unk0 = ((Unkstruct_80185520 *)a1)->unk18.v0.unk18.v0.unk18;
+    b.attr.s = 0x50000000;
     aFunc80016A5C(&b, mb.m[0]);
 }
 

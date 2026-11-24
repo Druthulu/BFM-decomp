@@ -3765,13 +3765,13 @@ void func_80184F18(s16 *arg0, s32 arg1, s32 arg2)
     s32 u;
     s32 i;
 
-    desc.v[0].vz = 3;
-    desc.rgb[0] = 0x00010101;
+    desc.unk0.v1.unk0[0].vz = 3;
+    desc.unk30.v0.rgb[0] = 0x00010101;
     desc.clut = 0x31;
-    desc.rgb[1] = arg1;
-    desc.rgb[2] = 0;
-    desc.rgb[3] = 0x00101010;
-    desc.flags = 0x50000000;
+    desc.unk30.v0.rgb[1] = arg1;
+    desc.unk30.v0.rgb[2] = 0;
+    desc.unk30.v0.rgb[3] = 0x00101010;
+    desc.flags.u = 0x50000000;
 
     func_80017D98(&mtx);
     mtx.t[0] = arg0[3];
@@ -3787,31 +3787,31 @@ void func_80184F18(s16 *arg0, s32 arg1, s32 arg2)
 
     i = 0;
     u = arg2 + 0xD40;
-    desc.v[0].vz = 3;
+    desc.unk0.v1.unk0[0].vz = 3;
     sxy[0].unk0.v1.unk0 = sxy[1].unk0.v1.unk0 = sxy[2].unk0.v1.unk0;
     for (; i < 3; i++) {
         p = &D_8018EFB0[i];
-        d->v[0].vx = sxy[1].unk0.v1.unk0;
-        d->v[0].vy = sxy[1].unk0.v1.unk2 + p->unk4;
-        d->v[1].vx = sxy[0].unk0.v1.unk0;
-        d->v[1].vy = sxy[0].unk0.v1.unk2;
-        d->v[2].vx = sxy[1].unk0.v1.unk0 + p->unk2;
-        d->v[2].vy = sxy[1].unk0.v1.unk2 + p->unk6;
-        d->v[3].vx = sxy[0].unk0.v1.unk0 + p->unk0;
-        d->v[3].vy = sxy[0].unk0.v1.unk2;
-        d->uv[0].vx = u;
-        d->uv[0].vy = 0x1FF;
-        d->uv[1].vx = t + 0xD20;
-        d->uv[1].vy = 0x100;
-        d->uv[2].vx = p->unk2 + u;
-        d->uv[2].vy = 0x1FF;
-        d->uv[3].vx = p->unk0 + u;
-        d->uv[3].vy = 0x100;
+        d->unk0.v1.unk0[0].vx = sxy[1].unk0.v1.unk0;
+        d->unk0.v1.unk0[0].vy = sxy[1].unk0.v1.unk2 + p->unk4;
+        d->unk0.v1.unk0[1].vx = sxy[0].unk0.v1.unk0;
+        d->unk0.v1.unk0[1].vy = sxy[0].unk0.v1.unk2;
+        d->unk0.v1.unk0[2].vx = sxy[1].unk0.v1.unk0 + p->unk2;
+        d->unk0.v1.unk0[2].vy = sxy[1].unk0.v1.unk2 + p->unk6;
+        d->unk0.v1.unk0[3].vx = sxy[0].unk0.v1.unk0 + p->unk0;
+        d->unk0.v1.unk0[3].vy = sxy[0].unk0.v1.unk2;
+        d->unk20.v1.unk0[0].vx = u;
+        d->unk20.v1.unk0[0].vy = 0x1FF;
+        d->unk20.v1.unk0[1].vx = t + 0xD20;
+        d->unk20.v1.unk0[1].vy = 0x100;
+        d->unk20.v1.unk0[2].vx = p->unk2 + u;
+        d->unk20.v1.unk0[2].vy = 0x1FF;
+        d->unk20.v1.unk0[3].vx = p->unk0 + u;
+        d->unk20.v1.unk0[3].vy = 0x100;
         func_800178EC((s32)d);
-        d->v[2].vx = sxy[1].unk0.v1.unk0 - p->unk2;
-        d->v[3].vx = sxy[0].unk0.v1.unk0 - p->unk0;
-        d->uv[2].vx = u - p->unk2;
-        d->uv[3].vx = u - p->unk0;
+        d->unk0.v1.unk0[2].vx = sxy[1].unk0.v1.unk0 - p->unk2;
+        d->unk0.v1.unk0[3].vx = sxy[0].unk0.v1.unk0 - p->unk0;
+        d->unk20.v1.unk0[2].vx = u - p->unk2;
+        d->unk20.v1.unk0[3].vx = u - p->unk0;
         func_800178EC((s32)d);
     }
 }

@@ -5654,7 +5654,7 @@ void func_80186E9C(Ent_80186E9C *arg0, s32 arg1, u16 *arg2, u32 col)
     SVec_80186E9C pad_lo[4];   /* unused 32-byte leading local (frame filler) */
     SVec_80186E9C sv;
     SVec_80186E9C out[6];
-    Quad_80186E9C q;
+    Src_80017294 q;
     long flag;
     SVec_80186E9C *p;
     s32 i;
@@ -5677,14 +5677,14 @@ void func_80186E9C(Ent_80186E9C *arg0, s32 arg1, u16 *arg2, u32 col)
         RotTransSV(&sv, &out[i + 3], &flag);
     }
 
-    q.col = *(CVec_80186E9C *)&col;
-    q.code = 0x50000000;
+    q.unk20.v2.unk0 = *(CVec_80186E9C *)&col;
+    q.flags.u = 0x50000000;
 
-    q.v[0] = out[0]; q.v[1] = out[1]; q.v[2] = out[3]; q.v[3] = out[4];
+    q.unk0.v1.unk0[0] = out[0]; q.unk0.v1.unk0[1] = out[1]; q.unk0.v1.unk0[2] = out[3]; q.unk0.v1.unk0[3] = out[4];
     func_80187268(&q);
-    q.v[0] = out[1]; q.v[1] = out[2]; q.v[2] = out[4]; q.v[3] = out[5];
+    q.unk0.v1.unk0[0] = out[1]; q.unk0.v1.unk0[1] = out[2]; q.unk0.v1.unk0[2] = out[4]; q.unk0.v1.unk0[3] = out[5];
     func_80187268(&q);
-    q.v[0] = out[2]; q.v[1] = out[0]; q.v[2] = out[5]; q.v[3] = out[3];
+    q.unk0.v1.unk0[0] = out[2]; q.unk0.v1.unk0[1] = out[0]; q.unk0.v1.unk0[2] = out[5]; q.unk0.v1.unk0[3] = out[3];
     func_80187268(&q);
 }
 
@@ -10650,7 +10650,7 @@ void func_8018EDB0(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 p
     gte_avsz4();
     gte_stotz(&otz);
     oz = otz;
-    ((Src_80017294 *)pkt)->v[0].z = (s16)oz;
+    ((Src_80017294 *)pkt)->unk0.v0.v[0].z = (s16)oz;
     if (oz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 < (u32)(*(s32 *)((u8 *)&D_800A651C
             + (*(u16 *)&guess_g_DoubleBufferIndex) * 0x14) + oz * 4))) {
@@ -10686,7 +10686,7 @@ void func_8018EDB0(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 p
     gte_avsz4();
     gte_stotz(&otz);
     oz = otz;
-    ((Src_80017294 *)pkt)->v[0].z = (s16)oz;
+    ((Src_80017294 *)pkt)->unk0.v0.v[0].z = (s16)oz;
     if (oz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 < (u32)(*(s32 *)((u8 *)&D_800A651C
             + (*(u16 *)&guess_g_DoubleBufferIndex) * 0x14) + oz * 4))) {
@@ -10722,7 +10722,7 @@ void func_8018EDB0(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 p
     gte_avsz4();
     gte_stotz(&otz);
     oz = otz;
-    ((Src_80017294 *)pkt)->v[0].z = (s16)oz;
+    ((Src_80017294 *)pkt)->unk0.v0.v[0].z = (s16)oz;
     if (oz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 < (u32)(*(s32 *)((u8 *)&D_800A651C
             + (*(u16 *)&guess_g_DoubleBufferIndex) * 0x14) + oz * 4))) {

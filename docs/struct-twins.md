@@ -21,12 +21,6 @@ cause: 2 names (14 B, all members placeholders) bound to 2 distinct objects, non
 - `Unkstruct_8013D53C`: 1 obj — ov_SC05_005/0x8017EE64:param_1
 - `Unkstruct_8017E4B4_2`: 1 obj — ov_SC03_112/0x8017E4B4:param_1
 
-### 0b53a8a96db5
-names: Desc_80181574, Prim_80185214
-cause: 2 names (72 B, all members placeholders) bound to 3 distinct objects, none bound to two names: ov_SC03_111/0x80181574:d, ov_SC03_111/0x80181574:desc, ov_SC06_029/0x80185214:prim; full list: tools/struct_twins.py --show 0b53a8a96db5
-- `Desc_80181574`: 2 obj — ov_SC03_111/0x80181574:d, ov_SC03_111/0x80181574:desc
-- `Prim_80185214`: 1 obj — ov_SC06_029/0x80185214:prim
-
 ### 1146b31f105c
 names: MATRIX, U_80187714
 cause: 2 names (32 B, all members placeholders) bound to 235 distinct objects, none bound to two names: 0x80017DC4(arg1), 0x80052E38(arg0), 0x800547D8(arg1), 0x800AE620, 0x801832EC(arg3), 0x8018428C(arg3), 0x80186C80(arg3), 0x801878B0(arg3) …; same layout as PsyQ MATRIX, no name of the row bound to it; full list: tools/struct_twins.py --show 1146b31f105c

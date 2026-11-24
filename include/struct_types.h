@@ -1910,14 +1910,18 @@ typedef struct {
 } Blk32_801898F4; /* size = 0x20 */
 typedef Ft4_800CBA18 LineG4_80016C28;
 typedef MATRIX MATRIX_8001EFE0;
-typedef struct {                                                 /* 0x50 */
-    u32 flg;
-    MATRIX_8001EFE0 coord;
-    MATRIX_8001EFE0 workm;
-    void *rotate;
-    void *super;
-    void *sub;
-} COORD2_8001EFE0;
+typedef struct {
+    /* 0x50 */
+    /* 0x0000 */ union {
+        u32 u;
+        s32 s;
+    } flg;
+    /* 0x0004 */ MATRIX_8001EFE0 coord;
+    /* 0x0024 */ MATRIX_8001EFE0 workm;
+    /* 0x0044 */ void *rotate;
+    /* 0x0048 */ void *super;
+    /* 0x004c */ void *sub;
+} COORD2_8001EFE0; /* size = 0x50 */
 typedef MATRIX MTX_139C8;
 typedef MATRIX MTX_8001FC08;
 typedef struct {
@@ -1940,14 +1944,6 @@ typedef struct {
 typedef MATRIX MTX_80020248;
 typedef MATRIX MT_EA14;
 typedef MATRIX MX221A8;
-typedef struct {
-    /* 0x00 */ s32 flg;
-    /* 0x04 */ MATRIX_8001EFE0 coord;
-    /* 0x24 */ MATRIX_8001EFE0 workm;
-    /* 0x44 */ void *rotate;
-    /* 0x48 */ void *super;
-    /* 0x4C */ void *sub;
-} CD221A8;
 typedef MATRIX MtxDA34;
 typedef MATRIX Mtx_80021D38;
 typedef union {             /* T20.c15: word leaf w (+0 u32 read, absorbed Unkstruct_80020598) */
@@ -2177,18 +2173,16 @@ typedef struct {
 } SrcQ;
 typedef struct {
     /* 0x0000 */ union {
-        struct { SV_80016A7C v[2]; } v0;
-        struct { u16 unk0; u16 unk2; u16 unk4; u8 pad6[0x2]; u16 unk8; u16 unkA; u16 unkC; } v1;
-        struct { CVECTOR unk0; u16 unk4; u8 pad6[0x2]; CVECTOR unk8; } v2;
-        struct { short unk0; short unk2; short unk4; u8 pad6[0x2]; short unk8; short unkA; short unkC; } v3;
+        struct { union { struct { SV_80016A7C v[2]; } v0; struct { u16 unk0; u16 unk2; u16 unk4; u8 pad6[0x2]; u16 unk8; u16 unkA; u16 unkC; } v1; struct { CVECTOR unk0; u16 unk4; u8 pad6[0x2]; CVECTOR unk8; } v2; struct { short unk0; short unk2; short unk4; u8 pad6[0x2]; short unk8; short unkA; short unkC; } v3; } unk0; } v0;
+        struct { Unkstruct_801343C4 unk0; Unkstruct_801343C4 unk8; } v1;
     } unk0;
     /* 0x0010 */ union {
-        struct { u32 rgb0; } v0;
-        struct { u8 unk0; u8 unk1; u8 unk2; } v1;
+        struct { union { struct { u32 rgb0; } v0; struct { u8 unk0; u8 unk1; u8 unk2; } v1; } unk10; } v0;
+        struct { s32 unk0; } v1;
     } unk10;
     /* 0x0014 */ union {
-        struct { u32 rgb1; } v0;
-        struct { u8 unk0; u8 unk1; u8 unk2; } v1;
+        struct { union { struct { u32 rgb1; } v0; struct { u8 unk0; u8 unk1; u8 unk2; } v1; } unk14; } v0;
+        struct { s32 unk0; } v1;
     } unk14;
     /* 0x0018 */ union {
         u32 u;
@@ -2256,10 +2250,13 @@ typedef struct {
     /* 0x0024 */ u32 attr;
 } Src_800173DC; /* size = 0x28 */
 typedef struct {
-    /* 0x0000 */ union { struct { SV_80017930 v[4]; } v0; struct { u16 unk0; u16 unk2; u8 pad4[0x4]; u16 unk8; u16 unkA; u8 padC[0x4]; u16 unk10; u16 unk12; u8 pad14[0x4]; u16 unk18; u16 unk1A; } v1; } unk0;
+    /* 0x0000 */ union {
+        struct { union { struct { SV_80017930 v[4]; } v0; struct { u16 unk0; u16 unk2; u8 pad4[0x4]; u16 unk8; u16 unkA; u8 padC[0x4]; u16 unk10; u16 unk12; u8 pad14[0x4]; u16 unk18; u16 unk1A; } v1; } unk0; } v0;
+        struct { SV_80017930 unk0[4]; } v1;
+    } unk0;
     /* 0x0020 */ union {
-        struct { u32 uv[4]; } v0;
-        struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; s16 unkC; s16 unkE; } v1;
+        struct { union { struct { u32 uv[4]; } v0; struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; s16 unkC; s16 unkE; } v1; } unk20; } v0;
+        struct { DVECTOR unk0[4]; } v1;
     } unk20;
     /* 0x0030 */ union { struct { u32 rgb[4]; } v0; struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; } v1; } unk30;
     /* 0x0040 */ union {
@@ -2422,10 +2419,20 @@ typedef union {
 typedef UV16D78 UV16F18;
 typedef V16F18 V0_80017294;
 typedef struct {
-    V0_80017294 v[4];  /* 0x00 */
-    u32 rgbc;           /* 0x20 */
-    u32 flags;           /* 0x24 */
-} Src_80017294;
+    /* 0x0000 */ union {
+        struct { V0_80017294 v[4]; } v0;
+        struct { SVECTOR unk0[4]; } v1;
+    } unk0;
+    /* 0x0020 */ union {
+        struct { u32 rgbc; } v0;
+        struct { s32 unk0; } v1;
+        struct { Col4_8017F8BC unk0; } v2;
+    } unk20;
+    /* 0x0024 */ union {
+        u32 u;
+        s32 s;
+    } flags;
+} Src_80017294; /* size = 0x28 */
 typedef V16F18 V16D78;
 typedef struct {
     /* 0x00 */ V16D78  v[3];

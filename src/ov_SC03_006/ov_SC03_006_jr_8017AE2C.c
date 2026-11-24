@@ -6842,7 +6842,7 @@ void func_80182080(void *arg0)
     dx = ((Ent_8017D6EC *)a0)->unk12.u;
     dy = ((Ent_8017D6EC *)a0)->unk14.u;
     i = 0;
-    prim.unk0.v0.v[0].vz = vz;
+    prim.unk0.v0.unk0.v0.v[0].vz = vz;
     prim.unk30.v1.unk0 = prim.unk30.v1.unk4 = ((Ent_8017D6EC *)a0)->unk4;
     prim.unk30.v1.unk8 = ((Ent_8017D6EC *)a0)->unk8;
     prim.clut = 0x36;
@@ -6850,22 +6850,22 @@ void func_80182080(void *arg0)
     prim.flags.s = 0x50000000;
 
     do {
-        q->unk0.v0.v[0].vx = p[0] + dx;
-        q->unk0.v0.v[0].vy = p[1] + dy;
-        q->unk0.v0.v[1].vx = p[2] + dx;
-        q->unk0.v0.v[1].vy = p[3] + dy;
-        q->unk0.v0.v[2].vx = p[4] + dx;
-        q->unk0.v0.v[2].vy = p[5] + dy;
-        q->unk0.v0.v[3].vx = p[6] + dx;
-        q->unk0.v0.v[3].vy = p[7] + dy;
-        q->unk20.v1.unk0 = ((Ent_8017D6EC *)a0)->unkE.u + 0xA00 + (s16)p[0] / 2;
-        q->unk20.v1.unk2 = ((Ent_8017D6EC *)a0)->unk10.u + 0x100;
-        q->unk20.v1.unk4 = ((Ent_8017D6EC *)a0)->unkE.u + 0xA00 + (s16)p[2] / 2;
-        q->unk20.v1.unk6 = ((Ent_8017D6EC *)a0)->unk10.u + 0x100;
-        q->unk20.v1.unk8 = ((Ent_8017D6EC *)a0)->unkE.u + 0xA00 + (s16)p[0] / 2;
-        q->unk20.v1.unkA = ((Ent_8017D6EC *)a0)->unk10.u + 0x13F;
-        q->unk20.v1.unkC = ((Ent_8017D6EC *)a0)->unkE.u + 0xA00 + (s16)p[2] / 2;
-        q->unk20.v1.unkE = ((Ent_8017D6EC *)a0)->unk10.u + 0x13F;
+        q->unk0.v0.unk0.v0.v[0].vx = p[0] + dx;
+        q->unk0.v0.unk0.v0.v[0].vy = p[1] + dy;
+        q->unk0.v0.unk0.v0.v[1].vx = p[2] + dx;
+        q->unk0.v0.unk0.v0.v[1].vy = p[3] + dy;
+        q->unk0.v0.unk0.v0.v[2].vx = p[4] + dx;
+        q->unk0.v0.unk0.v0.v[2].vy = p[5] + dy;
+        q->unk0.v0.unk0.v0.v[3].vx = p[6] + dx;
+        q->unk0.v0.unk0.v0.v[3].vy = p[7] + dy;
+        q->unk20.v0.unk20.v1.unk0 = ((Ent_8017D6EC *)a0)->unkE.u + 0xA00 + (s16)p[0] / 2;
+        q->unk20.v0.unk20.v1.unk2 = ((Ent_8017D6EC *)a0)->unk10.u + 0x100;
+        q->unk20.v0.unk20.v1.unk4 = ((Ent_8017D6EC *)a0)->unkE.u + 0xA00 + (s16)p[2] / 2;
+        q->unk20.v0.unk20.v1.unk6 = ((Ent_8017D6EC *)a0)->unk10.u + 0x100;
+        q->unk20.v0.unk20.v1.unk8 = ((Ent_8017D6EC *)a0)->unkE.u + 0xA00 + (s16)p[0] / 2;
+        q->unk20.v0.unk20.v1.unkA = ((Ent_8017D6EC *)a0)->unk10.u + 0x13F;
+        q->unk20.v0.unk20.v1.unkC = ((Ent_8017D6EC *)a0)->unkE.u + 0xA00 + (s16)p[2] / 2;
+        q->unk20.v0.unk20.v1.unkE = ((Ent_8017D6EC *)a0)->unk10.u + 0x13F;
         func_800178EC((s32)q);
         p += 8;
         i++;
