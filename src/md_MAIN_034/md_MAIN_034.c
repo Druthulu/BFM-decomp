@@ -92,7 +92,7 @@ void func_800CB00C(s32 arg0, s32 arg1, s32 arg2)
      * warning when the forward declaration sits at BLOCK scope, and every call
      * is cast to the byte-target's own signature, so codegen is unchanged. */
     extern F3_27058_t * func_800CB1F8(Face10_800CB1F8 *f, SVEC8_800CB1F8 *verts, SVEC8_800CB1F8 *norms, F3_27058_t *prims, s32 count, s32 shift, s32 ot);
-    extern F4_27200_t * func_800CB3C0(FaceF4_800CB3C0 *face, SVEC8_800CB3C0 *vtx, SVEC8_800CB3C0 *nrm, F4_27200_t *prims, s32 count, s32 shift, s32 ot);
+    extern POLY_F4 * func_800CB3C0(FaceF4_800CB3C0 *face, SVEC8_800CB3C0 *vtx, SVEC8_800CB3C0 *nrm, POLY_F4 *prims, s32 count, s32 shift, s32 ot);
     extern Ft4_800CBA18 * func_800CBA18(Face20_800CBA18 *f, SVEC8_800CBA18 *verts, SVEC8_800CBA18 *norms, Ft4_800CBA18 *prims, s32 count, s32 shift, u32 *ot);
     extern G3P * func_800CB5D0(Face14_800CB5D0 *f, SVEC8_800CB5D0 *verts, SVEC8_800CB5D0 *norms, G3P *prims, s32 count, s32 shift, s32 ot);
     extern PktGT4_800CB7BC * func_800CB7BC(FaceGT4_800CB7BC *face, SVEC8_800CB7BC *vtx, SVEC8_800CB7BC *nrm, PktGT4_800CB7BC *prims, s32 count, s32 shift, s32 ot);
@@ -275,12 +275,12 @@ extern u32 D_800CC9FC;      /* flat colour used when func_800CC0A0() says so */
 extern s32 func_800CC0A0(void *prim);
 extern void func_800CC110(s32 ot, s32 otz, s32 shift, void *prim, u32 code);
 
-F4_27200_t *func_800CB3C0(FaceF4_800CB3C0 *face, SVEC8_800CB3C0 *vtx,
-                              SVEC8_800CB3C0 *nrm, F4_27200_t *prims,
+POLY_F4 *func_800CB3C0(FaceF4_800CB3C0 *face, SVEC8_800CB3C0 *vtx,
+                              SVEC8_800CB3C0 *nrm, POLY_F4 *prims,
                               s32 count, s32 shift, s32 ot)
 {
     struct { s32 flag, opz; } g;
-    F4_27200_t *pkt;
+    POLY_F4 *pkt;
 
     pkt = &prims[D_800C7C74];
 
@@ -297,16 +297,16 @@ F4_27200_t *func_800CB3C0(FaceF4_800CB3C0 *face, SVEC8_800CB3C0 *vtx,
                 gte_rtps();
                 gte_stflg(&g.flag);
                 if (!(g.flag & ~0x1000)) {
-                    gte_stsxy(&pkt->xy3);
+                    gte_stsxy(&pkt->x3);
                     gte_avsz4();
                     gte_stotz(&g.opz);
                     if (func_800CC0A0(pkt) != 0) {
-                        pkt->rgb = D_800CC9FC;
+                        LOWU(pkt->r0) = D_800CC9FC;
                     } else {
                         gte_ldrgb(&face->rgb);
                         gte_ldv0(&nrm[face->n0]);
                         gte_nccs();
-                        gte_strgb(&pkt->rgb);
+                        gte_strgb(&pkt->r0);
                     }
                     func_800CC110(ot, g.opz, shift, pkt, 0x05000000);
                 }

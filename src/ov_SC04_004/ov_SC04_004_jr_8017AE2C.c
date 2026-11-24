@@ -7124,7 +7124,7 @@ void func_80182574(s32 param_1) {
     extern s32  D_80126B60;
     extern s32  D_80126B64;
     s32 iVar1;
-    struct In in;
+    VECTOR in;
     s32 out[2];
     s32 t;
     s32 o;
@@ -7145,10 +7145,10 @@ void func_80182574(s32 param_1) {
     CAST_ALIAS(s16, param_1, 2) = 1;
     CAST_ALIAS(s32, param_1, 0x1C) = 100;
 
-    *(s32 *)&in.lo = D_80126B60;
-    in.hi -= 0x20;
-    in.w0 = (*(s32 *)&D_80126B5C);
-    in.w2 = D_80126B64;
+    in.vy = D_80126B60;
+    HIH(in.vy) -= 0x20;
+    in.vx = (*(s32 *)&D_80126B5C);
+    in.vz = D_80126B64;
     func_8012B77C(out, param_1 + 4, &in);
 
     o = out[0];

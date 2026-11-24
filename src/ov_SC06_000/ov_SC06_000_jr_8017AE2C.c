@@ -4495,7 +4495,8 @@ void func_8017DFC0(s32 param_1) {
 
     extern u8 D_8018BF6C;
     s32 obj = *(s32 *)(param_1 + 0x34);
-    Work8017 w;
+    SVECTOR w[2]; /* T21.c16: [0] in, [1] out (was Work8017) */
+    s32 dead[8]; /* T21.c16: reserved frame tail, unaccessed */
     short i;
     s32 e;
     s32 node;
@@ -4504,22 +4505,22 @@ void func_8017DFC0(s32 param_1) {
                   (s16)(*(u16 *)(param_1 + 0xA) - 0x10),
                   *(s16 *)(param_1 + 0xE), 0, 0);
 
-    w.x = *(u16 *)(param_1 + 6);
-    w.y = *(u16 *)(param_1 + 0xA);
-    w.z = *(u16 *)(param_1 + 0xE);
-    func_800D20C0(&w.x, &w.vx, 10);
-    *(s16 *)(param_1 + 6) = w.x;
-    *(s16 *)(param_1 + 0xE) = w.z;
-    w.vy = 0;
-    func_800D23D0(&w.vx);
+    w[0].vx = *(u16 *)(param_1 + 6);
+    w[0].vy = *(u16 *)(param_1 + 0xA);
+    w[0].vz = *(u16 *)(param_1 + 0xE);
+    func_800D20C0(&w[0].vx, &w[1].vx, 10);
+    *(s16 *)(param_1 + 6) = w[0].vx;
+    *(s16 *)(param_1 + 0xE) = w[0].vz;
+    w[1].vy = 0;
+    func_800D23D0(&w[1].vx);
 
     i = 0;
     do {
         e = guess_SpawnSmallObject(0x12, (void *)param_1, *(s16 *)(obj + 6),
                           *(s16 *)(obj + 0xA), *(s16 *)(obj + 0xE), i, 0);
         if (e != 0) {
-            *(s16 *)(e + 0x12) = w.vx;
-            *(s16 *)(e + 0x16) = w.vy;
+            *(s16 *)(e + 0x12) = w[1].vx;
+            *(s16 *)(e + 0x16) = w[1].vy;
             *(s16 *)(e + 0x1A) = 0;
         }
         i = i + 1;
@@ -4536,8 +4537,8 @@ void func_8017DFC0(s32 param_1) {
         *(s16 *)(param_1 + 0x14) = 0x1000;
         ((Unkstruct_800B5BD8 *)node)->head.unk28.w.unk28.s = 0x240;
         ((Unkstruct_800B5BD8 *)node)->head.unk28.w.unk2A.u = 0x180;
-        ((Unkstruct_800B5BD8 *)node)->head.unk10.w.unk10.u = w.vx;
-        ((Unkstruct_800B5BD8 *)node)->head.unk10.w.unk12.u = w.vy;
+        ((Unkstruct_800B5BD8 *)node)->head.unk10.w.unk10.u = w[1].vx;
+        ((Unkstruct_800B5BD8 *)node)->head.unk10.w.unk12.u = w[1].vy;
         *(s16 *)(param_1 + 2) = *(s16 *)(param_1 + 2) + 1;
     } else {
         ((void (*)(s32))guess_FreeSmallObject)(param_1);
@@ -9255,7 +9256,7 @@ void func_80185520(void *a0) {
 
 
 void func_8018562C(void *a0, void *a1) {
-    BIG_8018562C b;
+    Src_800173DC b;
     MB_8018562C mb;
     extern void func_80017D98(void *);
     extern void func_80017DF8(void *, void *);
@@ -9266,15 +9267,15 @@ void func_8018562C(void *a0, void *a1) {
     mb.t[0] = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.s;
     mb.t[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.s;
     mb.t[2] = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.s;
-    b.tail = *(Q_8018562C *)((s8 *)a1 + 8);
-    b.head = b.tail;
-    b.head.unk0 = b.head.unk0 - 0x20;
-    b.tail.unk0 = b.tail.unk0 + 0x20;
-    b.row.rot = *(Q_8018562C *)((s8 *)a1 + 0x10);
-    b.row.t1 = 0;
-    b.row.t0 = 0;
-    b.row.t2 = ((Unkstruct_80185520 *)a1)->unk18.v0.unk18.v0.unk18;
-    b.row.t3 = 0x50000000;
+    b.unk0.v1.unk0[1] = *(SVECTOR *)((s8 *)a1 + 8);
+    b.unk0.v1.unk0[0] = b.unk0.v1.unk0[1];
+    b.unk0.v2.unk0 = b.unk0.v2.unk0 - 0x20;
+    b.unk0.v2.unk8 = LOHU(b.unk0.v2.unk8) + 0x20;
+    b.unk0.v1.unk0[2] = *(SVECTOR *)((s8 *)a1 + 0x10);
+    b.unk1C.v0.rgbc1 = 0;
+    b.unk18.v0.rgbc0 = 0;
+    b.unk20.v0.rgbc2 = ((Unkstruct_80185520 *)a1)->unk18.v0.unk18.v0.unk18;
+    b.attr = 0x50000000;
     func_800173BC(&b, mb.m[0]);
 }
 

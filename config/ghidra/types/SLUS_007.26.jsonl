@@ -1,7 +1,6 @@
 {"k":"type","kind":"struct","path":"/bfm/A12","size":12,"packed":false,"fields":[{"off":0,"len":4,"name":"unk00","type":"/bfm/u8 *","comment":null},{"off":4,"len":2,"name":"pad04","type":"/bfm/u8[2]","comment":null},{"off":6,"len":1,"name":"unk06","type":"/bfm/u8","comment":null},{"off":7,"len":1,"name":"unk07","type":"/bfm/u8","comment":null},{"off":8,"len":1,"name":"unk08","type":"/bfm/u8","comment":null},{"off":9,"len":3,"name":"pad09","type":"/bfm/u8[3]","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/Align1W_801AD068","base":"/bfm/packed_word"}
 {"k":"type","kind":"typedef","path":"/bfm/Ang_8017E95C","base":"/bfm/M8_801312D0"}
-{"k":"type","kind":"struct","path":"/bfm/B","size":40,"packed":false,"fields":[{"off":0,"len":32,"name":"w","type":"/bfm/s32[8]","comment":null},{"off":32,"len":8,"name":"tail","type":"/bfm/s32[2]","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/B12","size":12,"packed":false,"fields":[{"off":0,"len":4,"name":"unk00","type":"/bfm/s32","comment":null},{"off":4,"len":2,"name":"unk04","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"unk06","type":"/bfm/s16","comment":null},{"off":8,"len":2,"name":"unk08","type":"/bfm/s16","comment":null},{"off":10,"len":1,"name":"unk0A","type":"/bfm/u8","comment":null},{"off":11,"len":1,"name":"unk0B","type":"/bfm/u8","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/B16_8017CDE4","base":"/bfm/Blk16_8018A8B8"}
 {"k":"type","kind":"typedef","path":"/bfm/B16_80183ED8","base":"/bfm/Blk16_8018A8B8"}
@@ -35,7 +34,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/B8_801851A8_80185D2C","base":"/bfm/Unkstruct_8013B83C"}
 {"k":"type","kind":"typedef","path":"/bfm/B8_8018AD9C","base":"/bfm/Unkstruct_8013B83C"}
 {"k":"type","kind":"typedef","path":"/bfm/B8_8018EDB0","base":"/bfm/Unkstruct_8013B83C"}
-{"k":"type","kind":"struct","path":"/bfm/BIG_8018562C","size":40,"packed":false,"fields":[{"off":0,"len":8,"name":"head","type":"/bfm/Q_8018562C","comment":null},{"off":8,"len":8,"name":"tail","type":"/bfm/Q_8018562C","comment":null},{"off":16,"len":24,"name":"row","type":"/bfm/ROW_8018562C","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/Base_CBA44_t","size":20,"packed":false,"fields":[{"off":0,"len":16,"name":"w","type":"/bfm/s32[4]","comment":null},{"off":16,"len":4,"name":"o","type":"/bfm/P2_CBA44_t","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/Bidx_8018B23C","base":"/bfm/H16"}
 {"k":"type","kind":"typedef","path":"/bfm/Bidx_8018B23C_8018234C","base":"/bfm/H16"}
@@ -850,7 +848,6 @@
 {"k":"type","kind":"struct","path":"/bfm/Entry_8016E95C","size":32,"packed":false,"fields":[{"off":0,"len":1,"name":"f0","type":"/bfm/u8","comment":null},{"off":1,"len":1,"name":"f1","type":"/bfm/u8","comment":null},{"off":2,"len":1,"name":"unk2","type":"/bfm/u8","comment":null},{"off":3,"len":1,"name":"unk3","type":"/bfm/u8","comment":null},{"off":4,"len":2,"name":"unk4","type":"/bfm/Entry_8016E95C__unk4","comment":null},{"off":6,"len":2,"name":"unk6","type":"/bfm/u16","comment":null},{"off":8,"len":24,"name":"pad8","type":"/bfm/u8[24]","comment":null}]}
 {"k":"type","kind":"union","path":"/bfm/Entry_8016E95C__unk4","size":2,"packed":false,"fields":[{"len":2,"name":"s","type":"/bfm/s16","comment":null},{"len":2,"name":"u","type":"/bfm/u16","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/Entry_D_801949C8","size":16,"packed":false,"fields":[{"off":0,"len":2,"name":"value","type":"/bfm/u16","comment":null},{"off":2,"len":14,"name":"pad","type":"/bfm/u8[14]","comment":null}]}
-{"k":"type","kind":"struct","path":"/bfm/Env","size":8,"packed":false,"fields":[{"off":0,"len":4,"name":"pad","type":"/bfm/u8[4]","comment":null},{"off":4,"len":4,"name":"ot","type":"/bfm/PTag *","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/F150Slot","base":"/bfm/F1ccSlot"}
 {"k":"type","kind":"struct","path":"/bfm/F1ccSlot","size":84,"packed":false,"fields":[{"off":0,"len":32,"name":"pad","type":"/bfm/u8[32]","comment":null},{"off":32,"len":4,"name":"u20","type":"/bfm/u32","comment":null},{"off":36,"len":4,"name":"u24","type":"/bfm/u32","comment":null},{"off":40,"len":4,"name":"u28","type":"/bfm/u32","comment":null},{"off":44,"len":4,"name":"u2C","type":"/bfm/u32","comment":null},{"off":48,"len":2,"name":"u30","type":"/bfm/u16","comment":null},{"off":50,"len":5,"name":"mid","type":"/bfm/u8[5]","comment":null},{"off":55,"len":1,"name":"u37","type":"/bfm/u8","comment":null},{"off":56,"len":1,"name":"u38","type":"/bfm/u8","comment":null},{"off":57,"len":27,"name":"tail","type":"/bfm/u8[27]","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/F20T","base":"/bfm/RenderHead"}
@@ -858,7 +855,6 @@
 {"k":"type","kind":"union","path":"/bfm/F3_27058_t__unk8","size":4,"packed":false,"fields":[{"len":4,"name":"v0","type":"/bfm/F3_27058_t__unk8__v0","comment":null},{"len":3,"name":"v1","type":"/bfm/F3_27058_t__unk8__v1","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/F3_27058_t__unk8__v0","size":4,"packed":false,"fields":[{"off":0,"len":4,"name":"xy0","type":"/bfm/u32","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/F3_27058_t__unk8__v1","size":3,"packed":false,"fields":[{"off":0,"len":2,"name":"pad0","type":"/bfm/u8[2]","comment":null},{"off":2,"len":1,"name":"unk2","type":"/bfm/u8","comment":null}]}
-{"k":"type","kind":"struct","path":"/bfm/F4_27200_t","size":24,"packed":false,"fields":[{"off":0,"len":4,"name":"tag","type":"/bfm/u32","comment":null},{"off":4,"len":4,"name":"rgb","type":"/bfm/u32","comment":null},{"off":8,"len":4,"name":"xy0","type":"/bfm/u32","comment":null},{"off":12,"len":4,"name":"xy1","type":"/bfm/u32","comment":null},{"off":16,"len":4,"name":"xy2","type":"/bfm/u32","comment":null},{"off":20,"len":4,"name":"xy3","type":"/bfm/u32","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/F4_80016450","size":24,"packed":false,"fields":[{"off":0,"len":3,"name":"addr","type":"/bfm/u8[3]","comment":null},{"off":3,"len":1,"name":"len","type":"/bfm/u8","comment":null},{"off":4,"len":1,"name":"r0","type":"/bfm/u8","comment":null},{"off":5,"len":1,"name":"g0","type":"/bfm/u8","comment":null},{"off":6,"len":1,"name":"b0","type":"/bfm/u8","comment":null},{"off":7,"len":1,"name":"code","type":"/bfm/u8","comment":null},{"off":8,"len":2,"name":"x0","type":"/bfm/s16","comment":null},{"off":10,"len":2,"name":"y0","type":"/bfm/s16","comment":null},{"off":12,"len":2,"name":"x1","type":"/bfm/s16","comment":null},{"off":14,"len":2,"name":"y1","type":"/bfm/s16","comment":null},{"off":16,"len":2,"name":"x2","type":"/bfm/s16","comment":null},{"off":18,"len":2,"name":"y2","type":"/bfm/s16","comment":null},{"off":20,"len":2,"name":"x3","type":"/bfm/s16","comment":null},{"off":22,"len":2,"name":"y3","type":"/bfm/s16","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/F4_801AB21C","base":"/bfm/F4_80016450"}
 {"k":"type","kind":"struct","path":"/bfm/FT4","size":40,"packed":false,"fields":[{"off":0,"len":4,"name":"tag","type":"/bfm/u32","comment":null},{"off":4,"len":4,"name":"rgbc","type":"/bfm/u32","comment":null},{"off":8,"len":2,"name":"x0","type":"/bfm/s16","comment":null},{"off":10,"len":2,"name":"y0","type":"/bfm/s16","comment":null},{"off":12,"len":4,"name":"uv0","type":"/bfm/u32","comment":null},{"off":16,"len":2,"name":"x1","type":"/bfm/s16","comment":null},{"off":18,"len":2,"name":"y1","type":"/bfm/s16","comment":null},{"off":20,"len":4,"name":"uv1","type":"/bfm/u32","comment":null},{"off":24,"len":2,"name":"x2","type":"/bfm/s16","comment":null},{"off":26,"len":2,"name":"y2","type":"/bfm/s16","comment":null},{"off":28,"len":4,"name":"uv2","type":"/bfm/u32","comment":null},{"off":32,"len":2,"name":"x3","type":"/bfm/s16","comment":null},{"off":34,"len":2,"name":"y3","type":"/bfm/s16","comment":null},{"off":36,"len":4,"name":"uv3","type":"/bfm/u32","comment":null}]}
@@ -938,7 +934,6 @@
 {"k":"type","kind":"struct","path":"/bfm/H16","size":2,"packed":false,"fields":[{"off":0,"len":2,"name":"h","type":"/bfm/u16","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/H2","base":"/bfm/H16"}
 {"k":"type","kind":"struct","path":"/bfm/H50_80181E04","size":80,"packed":false,"fields":[{"off":0,"len":2,"name":"h","type":"/bfm/u16","comment":null},{"off":2,"len":78,"name":"pad","type":"/bfm/u8[78]","comment":null}]}
-{"k":"type","kind":"struct","path":"/bfm/HB","size":8,"packed":false,"fields":[{"off":0,"len":2,"name":"hB0","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"hB2","type":"/bfm/u16","comment":null},{"off":4,"len":4,"name":"hpad","type":"/bfm/u32","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/Hd4a4","base":"/bfm/Unkstruct_8017D2A4"}
 {"k":"type","kind":"typedef","path":"/bfm/Hd4a4_8017D47C","base":"/bfm/Unkstruct_8017D2A4"}
 {"k":"type","kind":"typedef","path":"/bfm/Hd4a4_8017D5DC","base":"/bfm/Unkstruct_8017D2A4"}
@@ -1150,7 +1145,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/Mtx32_801A90D8","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/Mtx32b","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/Mtx35C","base":"/bfm/MATRIX"}
-{"k":"type","kind":"typedef","path":"/bfm/Mtx40","base":"/bfm/B"}
 {"k":"type","kind":"typedef","path":"/bfm/Mtx8","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/Mtx8_8017C910","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/Mtx8_8017C910_8017D7F0","base":"/bfm/MATRIX"}
@@ -1174,8 +1168,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/Mtx8_8017DE10_8017FBC8","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/Mtx8_80189E18","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/Mtx8_8018AF58","base":"/bfm/MATRIX"}
-{"k":"type","kind":"struct","path":"/bfm/MtxBuf_800CD27C","size":40,"packed":false,"fields":[{"off":0,"len":32,"name":"mt","type":"/bfm/Mtx_800CD27C","comment":"0x00"},{"off":32,"len":8,"name":"rest","type":"/bfm/s32[2]","comment":"0x20..0x27 — frame padding, never touched"}]}
-{"k":"type","kind":"typedef","path":"/bfm/MtxBuf_8018A180","base":"/bfm/MtxBuf_800CD27C"}
 {"k":"type","kind":"typedef","path":"/bfm/MtxDA34","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/MtxLocal","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/MtxW","base":"/bfm/MATRIX"}
@@ -1618,8 +1610,8 @@
 {"k":"type","kind":"typedef","path":"/bfm/Prim_SC07_000_8017BEBC","base":"/bfm/Blk12"}
 {"k":"type","kind":"struct","path":"/bfm/Prim_md_MAIN_047_800CCBC0","size":52,"packed":false,"fields":[{"off":0,"len":32,"name":"unk0","type":"/bfm/Prim_md_MAIN_047_800CCBC0__unk0","comment":null},{"off":32,"len":16,"name":"unk20","type":"/bfm/Prim_md_MAIN_047_800CCBC0__unk20","comment":null},{"off":48,"len":4,"name":"tag","type":"/bfm/s32","comment":null}]}
 {"k":"type","kind":"union","path":"/bfm/Prim_md_MAIN_047_800CCBC0__unk0","size":32,"packed":false,"fields":[{"len":32,"name":"v0","type":"/bfm/Prim_md_MAIN_047_800CCBC0__unk0__v0","comment":null},{"len":32,"name":"v1","type":"/bfm/Prim_md_MAIN_047_800CCBC0__unk0__v1","comment":null},{"len":32,"name":"v2","type":"/bfm/Prim_md_MAIN_047_800CCBC0__unk0__v2","comment":null}]}
-{"k":"type","kind":"struct","path":"/bfm/Prim_md_MAIN_047_800CCBC0__unk0__v0","size":32,"packed":false,"fields":[{"off":0,"len":8,"name":"v0","type":"/bfm/SVEC_md_MAIN_047_800CCBC0","comment":null},{"off":8,"len":8,"name":"v1","type":"/bfm/SVEC_md_MAIN_047_800CCBC0","comment":null},{"off":16,"len":8,"name":"v2","type":"/bfm/SVEC_md_MAIN_047_800CCBC0","comment":null},{"off":24,"len":8,"name":"v3","type":"/bfm/SVEC_md_MAIN_047_800CCBC0","comment":null}]}
-{"k":"type","kind":"struct","path":"/bfm/Prim_md_MAIN_047_800CCBC0__unk0__v1","size":32,"packed":false,"fields":[{"off":0,"len":32,"name":"unk0","type":"/bfm/SVEC_md_MAIN_047_800CCBC0[4]","comment":null}]}
+{"k":"type","kind":"struct","path":"/bfm/Prim_md_MAIN_047_800CCBC0__unk0__v0","size":32,"packed":false,"fields":[{"off":0,"len":8,"name":"v0","type":"/bfm/SV_80016C28","comment":null},{"off":8,"len":8,"name":"v1","type":"/bfm/SV_80016C28","comment":null},{"off":16,"len":8,"name":"v2","type":"/bfm/SV_80016C28","comment":null},{"off":24,"len":8,"name":"v3","type":"/bfm/SV_80016C28","comment":null}]}
+{"k":"type","kind":"struct","path":"/bfm/Prim_md_MAIN_047_800CCBC0__unk0__v1","size":32,"packed":false,"fields":[{"off":0,"len":32,"name":"unk0","type":"/bfm/SV_80016C28[4]","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/Prim_md_MAIN_047_800CCBC0__unk0__v2","size":32,"packed":false,"fields":[{"off":0,"len":32,"name":"unk0","type":"/bfm/s16[16]","comment":null}]}
 {"k":"type","kind":"union","path":"/bfm/Prim_md_MAIN_047_800CCBC0__unk20","size":16,"packed":false,"fields":[{"len":16,"name":"v0","type":"/bfm/Prim_md_MAIN_047_800CCBC0__unk20__v0","comment":null},{"len":16,"name":"v1","type":"/bfm/Prim_md_MAIN_047_800CCBC0__unk20__v1","comment":null},{"len":16,"name":"v2","type":"/bfm/Prim_md_MAIN_047_800CCBC0__unk20__v2","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/Prim_md_MAIN_047_800CCBC0__unk20__v0","size":16,"packed":false,"fields":[{"off":0,"len":4,"name":"c0","type":"/bfm/CVEC","comment":null},{"off":4,"len":4,"name":"c1","type":"/bfm/CVEC","comment":null},{"off":8,"len":4,"name":"c2","type":"/bfm/CVEC","comment":null},{"off":12,"len":4,"name":"c3","type":"/bfm/CVEC","comment":null}]}
@@ -1635,7 +1627,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/Pt_80187940","base":"/bfm/Unkstruct_801343C4"}
 {"k":"type","kind":"typedef","path":"/bfm/Pt_80187940_80180D24","base":"/bfm/Unkstruct_801343C4"}
 {"k":"type","kind":"typedef","path":"/bfm/QB_80185B04","base":"/bfm/Unkstruct_801343C4"}
-{"k":"type","kind":"typedef","path":"/bfm/Q_8018562C","base":"/bfm/Unkstruct_801343C4"}
 {"k":"type","kind":"typedef","path":"/bfm/Quad4_800CCAD0","base":"/bfm/CVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Quad_8017E0E4","base":"/bfm/Src_80017930"}
 {"k":"type","kind":"struct","path":"/bfm/Quad_8017EF94","size":32,"packed":false,"fields":[{"off":0,"len":2,"name":"x","type":"/bfm/Quad_8017EF94__x","comment":null},{"off":2,"len":2,"name":"y","type":"/bfm/Quad_8017EF94__y","comment":null},{"off":4,"len":2,"name":"w","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"h","type":"/bfm/s16","comment":null},{"off":8,"len":16,"name":"v","type":"/bfm/Quad_8017EF94__v[4]","comment":null},{"off":24,"len":4,"name":"pad18","type":"/bfm/u8[4]","comment":null},{"off":28,"len":4,"name":"unk1C","type":"/bfm/s32","comment":"D_801B1B74 (asm/ov_SC06_025/data/tail19.data.s:5432)"}]}
@@ -1650,7 +1641,6 @@
 {"k":"type","kind":"struct","path":"/bfm/Quad_td","size":32,"packed":false,"fields":[{"off":0,"len":32,"name":"m","type":"/bfm/Blk8[4]","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/RECT","size":8,"packed":false,"fields":[{"off":0,"len":2,"name":"x","type":"/bfm/s16","comment":null},{"off":2,"len":2,"name":"y","type":"/bfm/s16","comment":null},{"off":4,"len":2,"name":"w","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"h","type":"/bfm/s16","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/RGBC","base":"/bfm/CVECTOR"}
-{"k":"type","kind":"struct","path":"/bfm/ROW_8018562C","size":24,"packed":false,"fields":[{"off":0,"len":8,"name":"rot","type":"/bfm/Q_8018562C","comment":null},{"off":8,"len":4,"name":"t0","type":"/bfm/s32","comment":null},{"off":12,"len":4,"name":"t1","type":"/bfm/s32","comment":null},{"off":16,"len":4,"name":"t2","type":"/bfm/s32","comment":null},{"off":20,"len":4,"name":"t3","type":"/bfm/s32","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/Ramp388C","size":8,"packed":false,"fields":[{"off":0,"len":2,"name":"cur","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"step","type":"/bfm/u16","comment":null},{"off":4,"len":2,"name":"tgt","type":"/bfm/u16","comment":null},{"off":6,"len":1,"name":"act","type":"/bfm/u8","comment":null},{"off":7,"len":1,"name":"pad07","type":"/bfm/u8","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/Range_80189B1C","base":"/bfm/DVECTOR"}
 {"k":"type","kind":"struct","path":"/bfm/Rec","size":16,"packed":false,"fields":[{"off":0,"len":4,"name":"unk0","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"unk4","type":"/bfm/s32","comment":null},{"off":8,"len":4,"name":"unk8","type":"/bfm/s32","comment":null},{"off":12,"len":4,"name":"unkC","type":"/void *","comment":null}]}
@@ -1946,7 +1936,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/SVEC_E83C","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/SVEC_EB70","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/SVEC_EDF8","base":"/bfm/SVECTOR"}
-{"k":"type","kind":"typedef","path":"/bfm/SVEC_md_MAIN_047_800CCBC0","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/SVF63C","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/SVFD98","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/SV_","base":"/bfm/SVECTOR"}
@@ -2313,7 +2302,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/UVec8","base":"/bfm/M8_801312D0"}
 {"k":"type","kind":"typedef","path":"/bfm/UVec_8017DED4","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/UVec_8017EA1C_8017DA78","base":"/bfm/M8_801312D0"}
-{"k":"type","kind":"union","path":"/bfm/U_80187714","size":32,"packed":false,"fields":[{"len":32,"name":"arg","type":"/bfm/MATRIX","comment":null},{"len":32,"name":"mtx","type":"/bfm/MTX_80187714","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/Unaligned8","base":"/bfm/BlockData"}
 {"k":"type","kind":"typedef","path":"/bfm/UnalignedShortBlock","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"struct","path":"/bfm/Unk8018F8C4","size":20,"packed":false,"fields":[{"off":0,"len":4,"name":"unk00","type":"/bfm/s32","comment":"0x00"},{"off":4,"len":4,"name":"unk04","type":"/bfm/s32","comment":"0x04"},{"off":8,"len":2,"name":"unk08","type":"/bfm/u16","comment":"0x08"},{"off":10,"len":2,"name":"unk0A","type":"/bfm/u16","comment":"0x0A"},{"off":12,"len":2,"name":"unk0C","type":"/bfm/u16","comment":"0x0C"},{"off":14,"len":2,"name":"unk0E","type":"/bfm/u16","comment":"0x0E"},{"off":16,"len":2,"name":"unk10","type":"/bfm/u16","comment":"0x10"},{"off":18,"len":2,"name":"unk12","type":"/bfm/u16","comment":"0x12"}]}
@@ -4142,7 +4130,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/V0_80017294","base":"/bfm/V16F18"}
 {"k":"type","kind":"typedef","path":"/bfm/V16D78","base":"/bfm/V16F18"}
 {"k":"type","kind":"struct","path":"/bfm/V16F18","size":8,"packed":false,"fields":[{"off":0,"len":4,"name":"xy","type":"/bfm/u32","comment":null},{"off":4,"len":2,"name":"z","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"pad","type":"/bfm/s16","comment":null}]}
-{"k":"type","kind":"struct","path":"/bfm/V16x4","size":8,"packed":false,"fields":[{"off":0,"len":2,"name":"unk0","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"unk2","type":"/bfm/s16","comment":null},{"off":4,"len":2,"name":"unk4","type":"/bfm/u16","comment":null},{"off":6,"len":2,"name":"unk6","type":"/bfm/u16","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/V32","base":"/bfm/Blk16_956C"}
 {"k":"type","kind":"typedef","path":"/bfm/V32_800CB910","base":"/bfm/Blk16_956C"}
 {"k":"type","kind":"typedef","path":"/bfm/V32_8017D7C0","base":"/bfm/Blk16_956C"}

@@ -3121,14 +3121,14 @@ void func_8017F580(void) {
  * fall through to the unaligned move; only align>=4 gets lw/sw). Individual field
  * accesses stay plain lhu/sh because each u16 field is itself naturally 2-aligned. */
 
-extern V16x4 D_80188984[];
+extern SVECTOR D_80188984[];
 extern u16 D_80188994[];
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern void func_8017F788(void *a0, void *a1, s32 a2);
 
 void func_8017F664(s32 a0, s32 a1) {
-    V16x4 a;
-    V16x4 b;
+    SVECTOR a;
+    SVECTOR b;
     s32 idx;
     s32 delta;
 
@@ -3136,18 +3136,18 @@ void func_8017F664(s32 a0, s32 a1) {
     a = D_80188984[idx];
     b = a;
 
-    b.unk2 = -0x178;
-    b.unk4 -= 0x100;
+    b.vy = -0x178;
+    LOHU(b.vz) -= 0x100;
 
     if (idx) {
         delta = ((guess_g_FrameCounter & 7) - 3) * 48;
-        b.unk0 = b.unk0 - delta;
+        b.vx = LOHU(b.vx) - delta;
     } else {
         delta = ((guess_g_FrameCounter & 7) - 3) * 48;
-        b.unk0 = b.unk0 + delta;
+        b.vx = LOHU(b.vx) + delta;
     }
 
-    b.unk0 += D_80188994[a0];
+    LOHU(b.vx) += D_80188994[a0];
 
     func_8017F788(&a, &b, a1);
 }

@@ -345,7 +345,8 @@ extern void func_800123F0(s32 a0, s32 a1);
 extern void func_80012558(s32 a0, s32 a1);
 
 void func_800CD27C(s32 a0) {
-    MtxBuf_800CD27C buf;
+    MATRIX buf;
+    s32 rest[2]; /* T21.c16: frame tail of the 0x28 rotation buffer (never touched) */
     s32 obj;
 
     obj = ((Unkstruct_80126B58 *)a0)->unk20.val;
@@ -354,7 +355,7 @@ void func_800CD27C(s32 a0) {
     func_800123F0((s32)&buf, *(s16 *)(obj + 0x14));
     func_80012558((s32)&buf, *(s16 *)(obj + 0x12));
     func_800126C4((s32)&buf, 0x400);
-    *(Mtx_800CD27C *)(*(s32 *)(obj + 0x34)) = buf.mt;
+    *(Mtx_800CD27C *)(*(s32 *)(obj + 0x34)) = buf;
 }
 
 

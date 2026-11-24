@@ -9840,24 +9840,24 @@ extern void ApplyRotMatrixLV(void *a0, void *a1);
 
 void func_80187714(s32 a0)
 {
-    U_80187714 u;
+    MATRIX u;
     u16 sv[4];
     u16 tv[4];
     s32 s0;
     s16 ang;
 
-    u.arg.t[0] = CAST_SIGN(s16, a0, 6);
-    u.arg.t[1] = CAST_SIGN(s16, a0, 0xA);
-    u.arg.t[2] = CAST_SIGN(s16, a0, 0xE);
+    u.t[0] = CAST_SIGN(s16, a0, 6);
+    u.t[1] = CAST_SIGN(s16, a0, 0xA);
+    u.t[2] = CAST_SIGN(s16, a0, 0xE);
     SetTransMatrix(&u);
 
     ang = 0;
     do {
         s0 = func_80132EF4(a0, 0x22);
         if (s0 != 0) {
-            u.mtx = *(MTX_80187714 *)&D_800AE620;
-            RotMatrixY(ang, &u.mtx);
-            SetRotMatrix(&u.mtx);
+            u = *(MTX_80187714 *)&D_800AE620;
+            RotMatrixY(ang, &u);
+            SetRotMatrix(&u);
             RotTransSV(&D_801BEE74, sv, tv);
             ((Unkstruct_8011DB30 *)s0)->unk4.i.hi.s = sv[0];
             ((Unkstruct_8011DB30 *)s0)->unk8.i.hi.s = sv[1];

@@ -64,7 +64,6 @@ struct S8013A0A4;
 
 
 
-struct B;
 struct packed_word;
 union word_bytes;
 
@@ -143,10 +142,10 @@ typedef struct { s32 a, b, c; } S801563EC;
 typedef int (*DispatchFn)();
 
 typedef RECT Rect;
-
-
-
 typedef struct { Blk16 lo, hi; } Buf32;
+
+
+
 
 typedef SVECTOR PosT;
 
@@ -206,7 +205,6 @@ typedef P_TAG P_TAG_80137DD4;
 
 /* --- lift_types.py fleet lift --- */
 typedef struct Entry_8016E95C Entry_tag;
-struct In { s32 w0; s16 lo; s16 hi; s32 w2; };
 typedef struct packed_word PW8017E6D8;
 typedef Unkstruct_80126B58 S126B58;
 struct S734 { s32 unk0; s32 unk4; s32 unk8; s32 unkC; u8 unk10[8]; s32 unk18;
@@ -298,15 +296,6 @@ typedef M8_801312D0 UVEC_8018F694;
 typedef Vec3s V3;
 typedef SVECTOR Vec16;
 typedef Vec3s Vec3_8016BFD0;
-typedef struct {
-    u16 x, y, z, xpad;      /* 0x00 : in  -> sp+0x20 */
-    u16 vx, vy, vz, vpad;   /* 0x08 : out -> sp+0x28 */
-} Work8016;
-typedef struct {
-    u16 x, y, z, xpad;      /* 0x00 : in  (Pos800D20C0, padded to 8) -> sp+0x20 */
-    u16 vx, vy, vz, vpad;   /* 0x08 : out (SVECTOR)                  -> sp+0x28 */
-    s32 dead[8];            /* 0x10 : reserved, unaccessed           -> sp+0x30..0x4F */
-} Work8017;
 struct Fr_80167AE0 {
     u8   matrix[0x20];                    /* 0x00 -> sp+0x10 */
     SVEC_80167AE0 v[4];                            /* 0x20 -> sp+0x30 */
@@ -1617,7 +1606,6 @@ typedef MATRIX Mtx_80180C38;
 typedef MATRIX Mtx_801812AC;
 typedef MATRIX Mtx_80185C0C;
 typedef MATRIX Mtx_8018A180;
-typedef MtxBuf_800CD27C MtxBuf_8018A180;
 typedef MATRIX Mtx_8018E8A0;
 typedef MATRIX Mtx_8018E8A0_80184FF0;
 typedef MATRIX Mtx_8018E8A0_801869CC;
@@ -1724,7 +1712,6 @@ typedef Cell126 CellD538;
 typedef Cell126 CellDF98;
 typedef Src_80017930 Prim_80182080;
 typedef Unkstruct_801343C4 QB_80185B04;
-typedef Unkstruct_801343C4 Q_8018562C;
 typedef struct { Blk8 m[4]; } Quad_td;
 typedef Src_80017930 Quad_8017DB20;
 typedef Src_80017930 Quad_8017E0E4;
@@ -1736,15 +1723,6 @@ typedef struct {
     u8 pad18[0x4];
     s32 unk1C; /* D_801B1B74 (asm/ov_SC06_025/data/tail19.data.s:5432) */
 } Quad_8017EF94;
-typedef struct {
-    Q_8018562C rot;
-    s32 t0, t1, t2, t3;
-} ROW_8018562C;
-typedef struct {
-    Q_8018562C head;
-    Q_8018562C tail;
-    ROW_8018562C row;
-} BIG_8018562C;
 typedef DVECTOR Range_80189B1C;
 typedef struct {
     u16 tag;      /* 0x00 */
@@ -2028,18 +2006,8 @@ typedef M8_801312D0 UVEC_80182BD8;
 typedef M8_801312D0 UV_80181394;
 typedef Src_80017930 Desc_80184F18;
 typedef SVECTOR UVec_8017DED4;
-typedef union {
-    MATRIX arg;
-    MTX_80187714 mtx;
-} U_80187714;
 typedef BlockData Unaligned8;
 typedef SVECTOR UnalignedShortBlock;
-typedef struct {
-    u16 unk0;
-    s16 unk2;
-    u16 unk4;
-    u16 unk6;
-} V16x4;
 typedef Blk16_956C V32_8017D7C0;
 typedef Blk16_956C V32_8017D7C0_8017F19C;
 typedef Blk16_956C V32_8017D7C0_8017F340;

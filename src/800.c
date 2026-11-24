@@ -3066,14 +3066,14 @@ void func_80016638(void *a0, s32 a1, s32 a2)
              /* libgpu P_TAG: an OT link word */
  /* libgpu DR_TPAGE (8 bytes) */
                     /* a0 + 4: the frame's ordering table */
-    Env *env = a0;
+    GsOT *env = a0;
     DrTpage *p;
 
     p = func_80010A08(8);
     p->len = 1;                                  /* setlen(p, 1) */
     p->code = 0xE1000000 | ((a2 << 5) & 0x9FF);  /* setDrawTPage(p, 0, 0, a2 << 5) */
-    p->addr = env->ot[a1].b.addr;                  /* addPrim(&env->ot[a1], p): setaddr(p, getaddr(ot)) */
-    env->ot[a1].b.addr = (u32)p;                   /*                          setaddr(ot, p)           */
+    p->addr = env->unk4.v0.org[a1].p;                  /* addPrim(&env->ot[a1], p): setaddr(p, getaddr(ot)) */
+    env->unk4.v0.org[a1].p = (u32)p;                   /*                          setaddr(ot, p)           */
 }
 
 
@@ -3712,25 +3712,25 @@ extern void func_80018094(void *, s32, u32);
 
 void func_80017294(Src_80017294 *arg0, s32 arg1)
 {
-    F4_27200_t *p;
+    POLY_F4 *p;
     s32 otz;
     s32 flag;
     s32 opz;
 
-    p = (F4_27200_t *)func_80010A08(0x18);
-    p->rgb = arg0->unk20.v0.rgbc;
+    p = (POLY_F4 *)func_80010A08(0x18);
+    LOWU(p->r0) = arg0->unk20.v0.rgbc;
     SetPolyF4(p);
 
     if (arg1 != 0) {
         func_80017E8C(arg1);
         otz = RotTransPers4(&arg0->unk0.v0.v[0], &arg0->unk0.v0.v[1], &arg0->unk0.v0.v[2], &arg0->unk0.v0.v[3],
-                             (s32 *)&p->xy0, (s32 *)&p->xy1, (s32 *)&p->xy2, (s32 *)&p->xy3,
+                             (s32 *)&p->x0, (s32 *)&p->x1, (s32 *)&p->x2, (s32 *)&p->x3,
                              &opz, &flag);
     } else {
-        p->xy0 = arg0->unk0.v0.v[0].xy;
-        p->xy1 = arg0->unk0.v0.v[1].xy;
-        do { p->xy2 = arg0->unk0.v0.v[2].xy; } while (0);
-        p->xy3 = arg0->unk0.v0.v[3].xy;
+        LOWU(p->x0) = arg0->unk0.v0.v[0].xy;
+        LOWU(p->x1) = arg0->unk0.v0.v[1].xy;
+        do { LOWU(p->x2) = arg0->unk0.v0.v[2].xy; } while (0);
+        LOWU(p->x3) = arg0->unk0.v0.v[3].xy;
         otz = arg0->unk0.v0.v[0].z;
         /* zero-byte scheduling barrier: without it gcc-2.7.2's sched1 hoists
          * `flag = 0` into the load-delay slot after the xy3 load (sched1
@@ -14974,7 +14974,7 @@ PolyGT4 *func_800262D8(FaceGT4 *face, SVEC8_800262D8 *vtx, SVEC8_800262D8 *nrm, 
  * (P40 T18.c1). D_8006388C / D_8006389C are declared here
  * (no other declaration in the TU).
  */
-extern HB D_8006388C[];
+extern RECT D_8006388C[];
 extern u8 D_8006389C[];
 
 
@@ -14984,7 +14984,7 @@ u8 *func_80026514(Face_26514_t *face, char *verts, char *norms, PolyGT3 *p, s32 
     u32 rgb[2];
     long flag;
     long otz;
-    HB *tex;
+    RECT *tex;
     u8 c;
     u16 clut;
     u16 tpage;
@@ -14997,7 +14997,7 @@ u8 *func_80026514(Face_26514_t *face, char *verts, char *norms, PolyGT3 *p, s32 
     tex = &D_8006388C[idx];
     c = D_8006389C[idx];
     clut = ((c + 256) << 6) | (c < 224 ? 0x16 : 0x10);
-    tpage = ((D_800A2B78 & 3) << 5) | ((tex->hB2 >> 4) & 0x10) | ((tex->hB0 & 0x3FF) >> 6) | ((tex->hB2 & 0x200) << 2);
+    tpage = ((D_800A2B78 & 3) << 5) | ((LOHU(tex->y) >> 4) & 0x10) | ((LOHU(tex->x) & 0x3FF) >> 6) | ((LOHU(tex->y) & 0x200) << 2);
     ou = base[41898];
     ov = base[41898];
     if (idx == 0) {
@@ -15023,12 +15023,12 @@ u8 *func_80026514(Face_26514_t *face, char *verts, char *norms, PolyGT3 *p, s32 
         gte_ldv3(norms + (face->n0 << 3), norms + (face->n1 << 3), norms + (face->n2 << 3));
         gte_ncct();
         gte_strgb3(&p->unk4.v1.unk0, &p->unk10.v1.unk0, &p->unk1C.v1.unk0);
-        u0 = (((u8)ou + (s16)p->unk8.v1.unk0 / 2) & 0x1F) + (u8)(tex->hB0 << 2);
-        v0 = tex->hB2 + (((u8)ov + (s16)p->unk8.v1.unk2 / 2) & 0x1F);
-        u1 = (((u8)ou + (s16)p->unk14.v1.unk0 / 2) & 0x1F) + (u8)(tex->hB0 << 2);
-        v1 = tex->hB2 + (((u8)ov + (s16)p->unk14.v1.unk2 / 2) & 0x1F);
-        u2 = (((u8)ou + (s16)p->unk20.v1.unk0 / 2) & 0x1F) + (u8)(tex->hB0 << 2);
-        v2 = tex->hB2 + (((u8)ov + (s16)p->unk20.v1.unk2 / 2) & 0x1F);
+        u0 = (((u8)ou + (s16)p->unk8.v1.unk0 / 2) & 0x1F) + (u8)(LOHU(tex->x) << 2);
+        v0 = LOHU(tex->y) + (((u8)ov + (s16)p->unk8.v1.unk2 / 2) & 0x1F);
+        u1 = (((u8)ou + (s16)p->unk14.v1.unk0 / 2) & 0x1F) + (u8)(LOHU(tex->x) << 2);
+        v1 = LOHU(tex->y) + (((u8)ov + (s16)p->unk14.v1.unk2 / 2) & 0x1F);
+        u2 = (((u8)ou + (s16)p->unk20.v1.unk0 / 2) & 0x1F) + (u8)(LOHU(tex->x) << 2);
+        v2 = LOHU(tex->y) + (((u8)ov + (s16)p->unk20.v1.unk2 / 2) & 0x1F);
         if (D_800A2B78 != 0)
             p->unk4.v1.unk3 |= 2;
         p->unkC.v1.unk0 = u0;
@@ -15055,7 +15055,7 @@ u8 *func_800268D0(Face_268D0_t *face, char *verts, char *norms, PolyGT4 *p, s32 
     u32 rgb[2];
     long flag;
     long otz;
-    HB *tex;
+    RECT *tex;
     u8 c;
     u16 clut;
     u16 tpage;
@@ -15068,7 +15068,7 @@ u8 *func_800268D0(Face_268D0_t *face, char *verts, char *norms, PolyGT4 *p, s32 
     tex = &D_8006388C[idx];
     c = D_8006389C[idx];
     clut = ((c + 256) << 6) | (c < 224 ? 0x16 : 0x10);
-    tpage = ((D_800A2B78 & 3) << 5) | ((tex->hB2 >> 4) & 0x10) | ((tex->hB0 & 0x3FF) >> 6) | ((tex->hB2 & 0x200) << 2);
+    tpage = ((D_800A2B78 & 3) << 5) | ((LOHU(tex->y) >> 4) & 0x10) | ((LOHU(tex->x) & 0x3FF) >> 6) | ((LOHU(tex->y) & 0x200) << 2);
     ou = base[41898];
     ov = base[41898];
     if (idx == 0) {
@@ -15103,14 +15103,14 @@ u8 *func_800268D0(Face_268D0_t *face, char *verts, char *norms, PolyGT4 *p, s32 
         gte_ldv0(norms + (face->n3 << 3));
         gte_nccs();
         gte_strgb(&p->unk28.v1.unk0);
-        u0 = (((u8)ou + (s16)p->x0.u / 2) & 0x1F) + (((u8)tex->hB0 << 2) & 0xFF);
-        v0 = tex->hB2 + (((u8)ov + (s16)p->y0.u / 2) & 0x1F);
-        u1 = (((u8)ou + (s16)p->x1.u / 2) & 0x1F) + (((u8)tex->hB0 << 2) & 0xFF);
-        v1 = tex->hB2 + (((u8)ov + (s16)p->y1.u / 2) & 0x1F);
-        u2 = (((u8)ou + (s16)p->x2.u / 2) & 0x1F) + (((u8)tex->hB0 << 2) & 0xFF);
-        v2 = tex->hB2 + (((u8)ov + (s16)p->y2.u / 2) & 0x1F);
-        u3 = (((u8)ou + (s16)p->unk2C.v1.unk0 / 2) & 0x1F) + (((u8)tex->hB0 << 2) & 0xFF);
-        v3 = tex->hB2 + (((u8)ov + (s16)p->unk2C.v1.unk2 / 2) & 0x1F);
+        u0 = (((u8)ou + (s16)p->x0.u / 2) & 0x1F) + (((u8)LOHU(tex->x) << 2) & 0xFF);
+        v0 = LOHU(tex->y) + (((u8)ov + (s16)p->y0.u / 2) & 0x1F);
+        u1 = (((u8)ou + (s16)p->x1.u / 2) & 0x1F) + (((u8)LOHU(tex->x) << 2) & 0xFF);
+        v1 = LOHU(tex->y) + (((u8)ov + (s16)p->y1.u / 2) & 0x1F);
+        u2 = (((u8)ou + (s16)p->x2.u / 2) & 0x1F) + (((u8)LOHU(tex->x) << 2) & 0xFF);
+        v2 = LOHU(tex->y) + (((u8)ov + (s16)p->y2.u / 2) & 0x1F);
+        u3 = (((u8)ou + (s16)p->unk2C.v1.unk0 / 2) & 0x1F) + (((u8)LOHU(tex->x) << 2) & 0xFF);
+        v3 = LOHU(tex->y) + (((u8)ov + (s16)p->unk2C.v1.unk2 / 2) & 0x1F);
         if (D_800A2B78 != 0)
             p->unk4.v1.unk3 |= 2;
         p->unkC.v1.unk0 = u0;
@@ -15307,7 +15307,7 @@ long *func_80027200(char *f, s32 verts, s32 norms, long *prim, s32 count,
     long flag;
     long otz;
     u32 *tag;
-    F4_27200_t *p = (F4_27200_t *)prim;
+    POLY_F4 *p = (POLY_F4 *)prim;
     DM_27200_t *d;
 
     for (; count != 0; count--, f += 20) {
@@ -15328,7 +15328,7 @@ long *func_80027200(char *f, s32 verts, s32 norms, long *prim, s32 count,
         gte_stflg(&flag);
         if (flag & ~0x1000)
             continue;
-        gte_stsxy(&p->xy3);
+        gte_stsxy(&p->x3);
         gte_avsz4();
         gte_stotz(&otz);
         *(u32 *)((char *)p + 4) = ((Face2 *)f)->rgb;
@@ -15336,14 +15336,14 @@ long *func_80027200(char *f, s32 verts, s32 norms, long *prim, s32 count,
         p->tag = (*tag & 0xFFFFFF) | 0x05000000;
         *tag = (u32)p & 0xFFFFFF;
         p++;
-        if (D_800A2B78 != 0 && (((u8 *)&p[-1].rgb)[3] & 2)) {
+        if (D_800A2B78 != 0 && (((u8 *)&p[-1].r0)[3] & 2)) {
             d = (DM_27200_t *)p;
             tag = (u32 *)(ot + ((otz >> shift) << 2));
             ((u8 *)d)[3] = 1;
             d->code0 = 0xE100000A | ((D_800A2B78 & 3) << 5);
             d->unk0.v0.tag = (*tag & 0xFFFFFF) | 0x01000000;
             *tag = (u32)d & 0xFFFFFF;
-            p = (F4_27200_t *)(d + 1);
+            p = (POLY_F4 *)(d + 1);
         }
     }
     return (long *)p;

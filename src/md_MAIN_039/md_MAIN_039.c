@@ -184,7 +184,8 @@ extern s32  func_801632F0(s32 a0);
 
 void func_800CB228(s32 param_1) {
     s32 *obj;
-    Mtx40 m;
+    MATRIX m;
+    s32 tail[2]; /* T21.c16: frame tail of the 0x28 matrix buffer (never touched) */
 
     obj = CAST_SIGN(s32 *, param_1, 0x20);
     if (KR_AS(s32, func_800CB6F4)(param_1) == 0) {
@@ -201,8 +202,8 @@ void func_800CB228(s32 param_1) {
     func_800123F0(&m, *(s16 *)((s8 *)obj + 0x14));
     func_80163194(param_1, 0, 0, -0x3000, &m);
     guess_AddVelocityToPos_2(param_1);
-    *(Blk16_956C *)((s8 *)obj + 0x34) = *(Blk16_956C *)&m.w[0];
-    *(Blk16_956C *)((s8 *)obj + 0x44) = *(Blk16_956C *)&m.w[4];
+    *(Blk16_956C *)((s8 *)obj + 0x34) = *(Blk16_956C *)&m;
+    *(Blk16_956C *)((s8 *)obj + 0x44) = *(Blk16_956C *)&m.m[2][2];
     if (guess_TickWaitTimer_2(param_1) != 0) {
         guess_SetWaitTimer_2((s32 *)param_1, 8);
         guess_NextStep((void *)param_1);

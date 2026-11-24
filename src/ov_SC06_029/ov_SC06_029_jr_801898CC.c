@@ -3583,7 +3583,8 @@ extern SVec_8018A180 D_80192200;
 
 void func_8018A180(s32 a0) {
     Src_80017294 prim;
-    MtxBuf_8018A180 buf;
+    MATRIX buf;
+    s32 rest[2]; /* T21.c16: frame tail of the 0x28 rotation buffer (never touched) */
     s32 *pb;
     s32 iVar1;
 
@@ -3614,8 +3615,8 @@ void func_8018A180(s32 a0) {
     prim.unk0.v1.unk0[3].vy = 0;
 
     iVar1 = ((Unkstruct_801202A0 *)a0)->unk20.p;
-    buf.mt = CAST_WIDTH(Mtx_8018A180, iVar1, 0x34);
-    buf.mt.t[1] = -0x82;
+    buf = CAST_WIDTH(Mtx_8018A180, iVar1, 0x34);
+    buf.t[1] = -0x82;
     func_80017274((s32)&prim, (s32)&buf);
 }
 

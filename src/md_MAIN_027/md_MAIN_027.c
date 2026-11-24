@@ -452,7 +452,7 @@ void func_800CB82C(s32 a0, s32 a1)
     u8 dstc[8];
     SV_CBA44_t out1[4];
     MZ mz;
-    HB hb;
+    RECT hb;
     u8 fpad[8];
     s32 g8;
     s32 c1;
@@ -506,10 +506,10 @@ void func_800CB82C(s32 a0, s32 a1)
         *(u16 *)((s8 *)lo + 4) = s5v;
         func_800CBBF8(plo, p);
         a1 = (void *)((s8 *)a1 + 0x18);
-        hb.hB0 = rcos((CAST_SIGN(s16, (s8 *)a0, 0x62)) << 8) / 1024;
+        hb.x = rcos((CAST_SIGN(s16, (s8 *)a0, 0x62)) << 8) / 1024;
         ((Unkstruct_80126B58 *)a0)->unk62.u = (((Unkstruct_80126B58 *)a0)->unk62.u + 1) & 0xF;
-        hb.hB2 = 0;
-        if (func_800CBA44(out1, (P2_CBA44_t *)D_800CC1A0, (Base_CBA44_t *)a1, (P2_CBA44_t *)&hb.hB0,
+        hb.y = 0;
+        if (func_800CBA44(out1, (P2_CBA44_t *)D_800CC1A0, (Base_CBA44_t *)a1, (P2_CBA44_t *)&hb.x,
                           plo, p6) != 0) {
             return;
         }

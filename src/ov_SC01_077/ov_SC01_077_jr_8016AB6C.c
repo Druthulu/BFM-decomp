@@ -3430,7 +3430,7 @@ s32 func_8016DC20(s32 param_1) {
     s32 r;
     s32 node;
     s32 e;
-    Work8016 w;
+    SVECTOR w[2]; /* T21.c16: [0] in, [1] out (was Work8016) */
 
     i = 0;
     p = (u16 *)&guess_g_SmallObjectPool;
@@ -3455,20 +3455,20 @@ s32 func_8016DC20(s32 param_1) {
         guess_SpawnSmallObject(0x11, (void *)param_1, *(s16 *)(param_1 + 6),
                       (s16)(*(u16 *)(param_1 + 0xA) - 8),
                       *(s16 *)(param_1 + 0xE), 0, 0);
-        w.x = *(u16 *)(param_1 + 6);
-        w.y = *(u16 *)(param_1 + 0xA);
-        w.z = *(u16 *)(param_1 + 0xE);
-        func_800D20C0(&w.x, &w.vx, 0);
-        w.vy = 0;
-        func_800D23D0(&w.vx);
+        w[0].vx = *(u16 *)(param_1 + 6);
+        w[0].vy = *(u16 *)(param_1 + 0xA);
+        w[0].vz = *(u16 *)(param_1 + 0xE);
+        func_800D20C0(&w[0].vx, &w[1].vx, 0);
+        w[1].vy = 0;
+        func_800D23D0(&w[1].vx);
         i = 0;
         do {
             e = guess_SpawnSmallObject(0x12, (void *)param_1, *(s16 *)(obj + 6),
                               *(s16 *)(obj + 0xA), *(s16 *)(obj + 0xE),
                               i, 0);
             if (e != 0) {
-                *(s16 *)(e + 0x12) = w.vx;
-                *(s16 *)(e + 0x16) = w.vy;
+                *(s16 *)(e + 0x12) = w[1].vx;
+                *(s16 *)(e + 0x16) = w[1].vy;
                 *(s16 *)(e + 0x1A) = 0;
             }
             i = i + 2;

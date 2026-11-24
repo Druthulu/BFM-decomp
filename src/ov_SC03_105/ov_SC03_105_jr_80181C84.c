@@ -4230,33 +4230,33 @@ extern s32 func_80135004(s32 a0, void *a1, s32 a2);
  */
 void func_8018423C(s32 arg0)
 {
-    V16x4 pos;
-    V16x4 vec;
-    V16x4 tmp;
-    V16x4 out;
+    SVECTOR pos;
+    SVECTOR vec;
+    SVECTOR tmp;
+    SVECTOR out;
     s32 i;
     s32 j;
     s32 k;
     s32 step;
     s32 r;
 
-    pos.unk0 = ((Unkstruct_800B5CB8 *)arg0)->unk6;
-    pos.unk2 = ((Unkstruct_800B5CB8 *)arg0)->unkA;
-    pos.unk4 = ((Unkstruct_800B5CB8 *)arg0)->unkE;
-    vec.unk4 = 0;
-    vec.unk0 = 0;
+    pos.vx = ((Unkstruct_800B5CB8 *)arg0)->unk6;
+    pos.vy = ((Unkstruct_800B5CB8 *)arg0)->unkA;
+    pos.vz = ((Unkstruct_800B5CB8 *)arg0)->unkE;
+    vec.vz = 0;
+    vec.vx = 0;
 
     j = 0;
     do {
         i = j + 1;
-        vec.unk2 = -(i << 7);
+        vec.vy = -(i << 7);
         guess_RotTransSVWithObjMatrix(arg0, (s32)&vec, (s32)&vec);
         if (func_80135004(1, &pos, (s32)&vec) != 0) {
             if ((guess_g_FrameCounter & 7) == 0) {
                 step = -0x40;
                 out = vec;
                 for (k = 0; k < 8; k++, step += 0x10) {
-                    out.unk0 = vec.unk0 + step;
+                    out.vx = LOHU(vec.vx) + step;
                     r = (s16)(rand() % 0x1000 + 0x2000);
                     func_801850D8(7, r, 0, 0, &out, 0, D_8018E59C[rand() & 1], 0);
                 }

@@ -906,7 +906,7 @@ typedef struct { s16 x, y, z; } Vec3s;
 typedef struct packed_word W; /* T18.c19: was W_8016BFD0 (char b[4], folded onto packed_word) */
 typedef void (*code)(unsigned short *);
 typedef struct { long vx, vy, vz; unsigned char r, g, b; } GsF_LIGHT; /* PsyQ libgs.h */
-/* T21.c16: PrimTag/PTag moved ahead of GsOT (byte-neutral): Env folds onto GsOT with its PTag *ot */
+/* T21.c16: PrimTag/PTag moved ahead of GsOT (byte-neutral) */
 typedef union { /* T18.c18: word leaf w for the whole-tag writes (OT clear, addPrim link); bit-fields under b */
     u32 w;
     struct {
@@ -1181,11 +1181,6 @@ typedef struct {
     } unk24;
     /* 0x0026 */ u16 p2;
 } PolyGT3; /* size = 0x28 */
-typedef struct {
-    u16 hB0;
-    u16 hB2;
-    u32 hpad;
-} HB;
 typedef MATRIX MATRIX_801EDED4;
 typedef MATRIX MATRIX_801EDED4_801E2B14;
 typedef MATRIX MATRIX_801EDED4_801E5124;
@@ -1231,14 +1226,8 @@ typedef MATRIX Mtx32_801A54F0;
 typedef MATRIX Mtx32_801A5698;
 typedef MATRIX Mtx32_801A90D8;
 typedef MATRIX Mtx32b;
-struct B  { s32 w[8]; s32 tail[2]; };
-typedef struct B Mtx40;
 typedef MATRIX MtxX;
 typedef MATRIX Mtx_800CD27C;
-typedef struct {
-    Mtx_800CD27C mt; /* 0x00 */
-    s32 rest[2];     /* 0x20..0x27 — frame padding, never touched */
-} MtxBuf_800CD27C;
 typedef MATRIX Mtx_801A6184;
 typedef MATRIX Mtx_801AEC38;
 typedef struct { s16 m[3][3]; s16 t[3]; s16 pad[4]; } Mtx_A8CE0 __attribute__((aligned(8)));
@@ -1253,7 +1242,6 @@ typedef PrimTag PTag_801E9BE0;
 typedef PrimTag PTag_801EFA40;
 typedef PrimTag PTag_801F1520;
 typedef PrimTag P_TAG_md_MAIN_007_800CF6D0;
-typedef struct { u32 tag; u32 rgb; u32 xy0, xy1, xy2, xy3; } F4_27200_t;
 typedef struct {
     u32 tag;
     u32 rgb0, xy0;
@@ -1408,11 +1396,10 @@ typedef SVECTOR SVECTOR_801EDED4_801EDED4;
 typedef SVECTOR SVECTOR_801EDED4_801EF99C;
 typedef SVECTOR SVECTOR_801EDED4_801F04DC;
 typedef SVECTOR SVECTOR_801EDED4_801F1F94;
-typedef SVECTOR SVEC_md_MAIN_047_800CCBC0;
 typedef struct {
     /* 0x0000 */ union {
-        struct { SVEC_md_MAIN_047_800CCBC0 v0; SVEC_md_MAIN_047_800CCBC0 v1; SVEC_md_MAIN_047_800CCBC0 v2; SVEC_md_MAIN_047_800CCBC0 v3; } v0;
-        struct { SVEC_md_MAIN_047_800CCBC0 unk0[4]; } v1;
+        struct { SV_80016C28 v0; SV_80016C28 v1; SV_80016C28 v2; SV_80016C28 v3; } v0;
+        struct { SV_80016C28 unk0[4]; } v1;
         struct { s16 unk0[16]; } v2;
     } unk0;
     /* 0x0020 */ union {
@@ -1718,7 +1705,6 @@ typedef struct {
     /* 0x0026 */ u16 unk26;
     /* 0x0028 */ s32 unk28;
 } Dst; /* size = 0x2c */
-typedef struct { u8 pad[4]; PTag *ot; } Env;
 typedef struct F1ccSlot {
     u8 pad[0x20];
     u32 u20;
