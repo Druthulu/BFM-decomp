@@ -906,6 +906,15 @@ typedef struct { s16 x, y, z; } Vec3s;
 typedef struct packed_word W; /* T18.c19: was W_8016BFD0 (char b[4], folded onto packed_word) */
 typedef void (*code)(unsigned short *);
 typedef struct { long vx, vy, vz; unsigned char r, g, b; } GsF_LIGHT; /* PsyQ libgs.h */
+/* T21.c16: PrimTag/PTag moved ahead of GsOT (byte-neutral): Env folds onto GsOT with its PTag *ot */
+typedef union { /* T18.c18: word leaf w for the whole-tag writes (OT clear, addPrim link); bit-fields under b */
+    u32 w;
+    struct {
+        unsigned int addr : 24;
+        unsigned int len : 8;
+    } b;
+} PrimTag;
+typedef PrimTag PTag;
 typedef struct { unsigned p : 24; unsigned char num : 8; } GsOT_TAG; /* PsyQ libgs.h (T20.c15) */
 typedef struct {
     /* PsyQ libgs.h GsOT, 0x14 (T20.c15): guess_g_OrderingTables / guess_g_FrontOrderingTables [2] */
@@ -987,14 +996,6 @@ typedef SVECTOR SVECTOR_800;
 
 /* --- lift_types.py --census (P38 T5.1.c2, batch ov-block) --- */
 typedef SVECTOR Blk8_md_SC03_076;
-typedef union { /* T18.c18: word leaf w for the whole-tag writes (OT clear, addPrim link); bit-fields under b */
-    u32 w;
-    struct {
-        unsigned int addr : 24;
-        unsigned int len : 8;
-    } b;
-} PrimTag;
-typedef PrimTag PTag;
 typedef Blk16_8018A8B8 St801D9204;
 typedef struct {
     /* 0x0000 */ s32 a;
@@ -1386,9 +1387,11 @@ typedef SVECTOR SVEC8_800CB5D0;
 typedef SVECTOR SVEC8_800CB7BC;
 typedef SVECTOR SVEC8_800CBA18;
 typedef SVECTOR SVEC8_800CBE28;
+/* T21.c16: SV_80016C28 moved ahead of Prim_801A52DC (byte-neutral): Src_80016C28 spells it */
+typedef SVECTOR SV_80016C28;
 typedef SVECTOR SVECTOR_801A52DC;
 typedef struct {
-    SVECTOR_801A52DC v[4];
+    SV_80016C28 v[4];
     s32 f0;
     s32 f1;
     s32 f2;
@@ -1599,6 +1602,14 @@ typedef struct {
         struct { s32 unk0; } v1;
     } unk8;
 } RecDA34; /* size = 0xc */
+/* T21.c16: Ramp388C moved ahead of Chan388C/F1ccSlot (byte-neutral): Ent30D80 unk1C spells it */
+typedef struct {
+    /* 0x00 */ u16 cur;
+    /* 0x02 */ u16 step;
+    /* 0x04 */ u16 tgt;
+    /* 0x06 */ u8  act;
+    /* 0x07 */ u8  pad07;
+} Ramp388C;
 typedef struct {
     /* 0x00 */ s32 unk00;
     /* 0x04 */ s32 unk04;
@@ -1931,8 +1942,8 @@ typedef MATRIX MT_EA14;
 typedef MATRIX MX221A8;
 typedef struct {
     /* 0x00 */ s32 flg;
-    /* 0x04 */ MX221A8 coord;
-    /* 0x24 */ MX221A8 workm;
+    /* 0x04 */ MATRIX_8001EFE0 coord;
+    /* 0x24 */ MATRIX_8001EFE0 workm;
     /* 0x44 */ void *rotate;
     /* 0x48 */ void *super;
     /* 0x4C */ void *sub;
@@ -1979,13 +1990,6 @@ typedef struct {
     } unkD;
     /* 0x000e */ u8 padE[0x2];
 } Obj_80015760; /* size = 0x10 */
-typedef struct {
-    /* 0x00 */ u16 cur;
-    /* 0x02 */ u16 step;
-    /* 0x04 */ u16 tgt;
-    /* 0x06 */ u8  act;
-    /* 0x07 */ u8  pad07;
-} Ramp388C;
 typedef struct Ent30D80 {
     /* T20.c17: the sound slot record D_800A46E8[16] x 0x54; folded views Unkstruct_80031BE0, Slot54, Snd54, Chan32A74, Chan336A8, F1ccRec (per-offset width/sign leaves; the 8-byte flag arrays at +0x0E / +0x3A are v1 arms of 12-byte unions at +0x0C / +0x38) */
     /* 0x0000 */ union { s32 val; u16 u; s16 s; struct { s16 lo; s16 hi; } h; } unk00;
@@ -2139,7 +2143,6 @@ typedef SVECTOR SVEC_80025000;
 typedef SVECTOR SVEC_800275BC;
 typedef SVECTOR SV_215F4;
 typedef V16F18 SV_80016A7C;
-typedef SVECTOR SV_80016C28;
 typedef SVECTOR SV_80017778;
 typedef SVECTOR SV_80017930;
 typedef SVECTOR SV_80021174;
