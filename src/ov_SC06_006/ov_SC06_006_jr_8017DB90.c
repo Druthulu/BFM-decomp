@@ -2691,7 +2691,7 @@ extern void func_8017D400(void);
 extern s32 func_8017D420(void);
 extern void func_801800B8(void *a0);
 extern void func_8017D4C0(s16 *a0);
-extern s32 D_80185AD8;
+extern Ctl801800B8 D_80185AD8;
 extern void func_8017D4F0(u8 *a0);
 extern s32 D_80185B2C;
 extern void func_8017D528(s16 *a0);
@@ -2830,9 +2830,9 @@ extern s32 func_8017DFEC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_8017DD64(void *obj) {
     Key12_8017DD64 sp10;
     Key12_8017DD64 sp20;
-    Rec8_8017DD64 *base;
-    Rec8_8017DD64 *rec;
-    Rec8_8017DD64 *rec2;
+    Unkstruct_80185680_2 *base;
+    Unkstruct_80185680_2 *rec;
+    Unkstruct_80185680_2 *rec2;
     Key12_8017DD64 *out;
     s32 quot;
     s32 rem;
@@ -2840,8 +2840,8 @@ void func_8017DD64(void *obj) {
     s32 n;
     s32 i;
 
-    base = CAST_SIGN(Rec8_8017DD64 *, (u8 *)obj, 0x90);
-    den = base->f4;
+    base = CAST_SIGN(Unkstruct_80185680_2 *, (u8 *)obj, 0x90);
+    den = base->unk4;
     quot = D_801F8088 / den;
     rem = D_801F8088 % den;
     out = CAST_SIGN(Key12_8017DD64 *, (u8 *)obj, 0x9C);
@@ -2849,9 +2849,9 @@ void func_8017DD64(void *obj) {
 
     if (quot >= ((Unkstruct_801202A0 *)obj)->unkFC.s - 1) {
         ((Unkstruct_801202A0 *)obj)->unk98.s = 0;
-        rec = &(CAST_SIGN(Rec8_8017DD64 *, (u8 *)obj, 0x90))[((Unkstruct_801202A0 *)obj)->unkFC.s - 1];
+        rec = &(CAST_SIGN(Unkstruct_80185680_2 *, (u8 *)obj, 0x90))[((Unkstruct_801202A0 *)obj)->unkFC.s - 1];
         for (i = 0; i < n; i++) {
-            func_8017E078(&sp10, rec->f0, i);
+            func_8017E078(&sp10, (void *)rec->unk0, i);
             *out = sp10;
             out++;
         }
@@ -2862,8 +2862,8 @@ void func_8017DD64(void *obj) {
         rec = &base[quot];
         rec2 = rec + 1;
         for (i = 0; i < n; i++) {
-            func_8017E078(&sp10, rec->f0, i);
-            func_8017E078(&sp20, rec2->f0, i);
+            func_8017E078(&sp10, (void *)rec->unk0, i);
+            func_8017E078(&sp20, (void *)rec2->unk0, i);
             out->unk0.v0.unk0 = func_8017DFA4(sp10.unk0.v0.unk0, sp20.unk0.v0.unk0, den, rem);
             out->unk0.v0.unk2 = func_8017DFA4(sp10.unk0.v0.unk2, sp20.unk0.v0.unk2, den, rem);
             out->unk0.v0.unk4 = func_8017DFA4(sp10.unk0.v0.unk4, sp20.unk0.v0.unk4, den, rem);
@@ -3070,7 +3070,7 @@ void func_8017E330(Unkstruct_801202A0 *a0) {
 
 
 
-extern void *D_80185F6C[];
+extern Pose_8017E550 *D_80185F6C[3];
 extern s32   D_801F8090;
 extern void *D_801F8118;
 
@@ -3089,7 +3089,7 @@ void func_8017E550(Unkstruct_801202A0 *a0) {
         return;
     }
 
-    pp = (Pose_8017E550 *)D_80185F6C[a0->unk70.b];
+    pp = D_80185F6C[a0->unk70.b];
 
     if ((p->unk2.u == 1) && (p->unk34.u == 1)) {
         guess_ShowObjectModel((u8 *)a0);

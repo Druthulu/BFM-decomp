@@ -3220,7 +3220,7 @@ extern void func_8017DD80(s16 *param_1);
 
 void func_8017DB20(void) {
     extern s32 D_801B21FC;
-    extern s32 D_801AC714;
+    extern Rec8017DB98 D_801AC714[];
 
     if (D_801B21FC == 0) {
         func_8017DD80(&D_801AC714);
@@ -3232,7 +3232,7 @@ void func_8017DB20(void) {
 extern s32 func_8017DB98(s32 a0, s32 a1);
 void func_8017DB6C(s32 a0) {
 
-    extern s32 D_801AC714;
+    extern Rec8017DB98 D_801AC714[];
     func_8017DB98((s32)&D_801AC714, a0);
 }
 

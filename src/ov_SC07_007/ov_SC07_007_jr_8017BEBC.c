@@ -651,7 +651,7 @@ extern void func_8013A1E8(s32 a0);
 extern void func_8013A250(struct S8013A0A4 *a0);
 extern void func_8013A2BC(s32 a0);
 extern void func_8013A378(void);
-extern u8 D_8011DA80[];
+extern struct S8013A4C4 D_8011DA80[2];
 extern void func_8013A530(int param_1);
 extern void func_8013A448(void *a0);
 extern void func_8013A4C4(struct S8013A4C4 *a0);
@@ -3975,7 +3975,7 @@ extern void func_8012AD44(s32 *a0, s16 a1);
 
 extern s32 D_801C7AC4;
 extern s32 D_801C79CC;
-extern s32 D_801C7808;
+extern S_801C7808_Entry D_801C7808[4];
 
 void func_8017E170(s32 *a0) {
     u16 v0;
@@ -3997,14 +3997,14 @@ void func_8017E1D0(void) {
 
 #include "common.h"
 
-extern s32 D_801C7808;
+extern S_801C7808_Entry D_801C7808[4];
 
 void func_8017E1D8(void) {
     s32 i;
     s32 *p;
 
     i = 0;
-    p = &D_801C7808;
+    p = (s32 *)D_801C7808;
     do {
         if (*p != 0) {
             ((void (*)(s32 *))(*p))((s32 *)p);
@@ -4382,7 +4382,7 @@ extern s32 func_8012AD50(void *a0);
 extern s32 D_80186AA8;
 extern s32 D_80187D88;
 extern s32 D_8018854C;
-extern s32 D_801C7808;
+extern S_801C7808_Entry D_801C7808[4];
 extern void func_80182768(void*);
 
 void func_8017E8A4(s32 a0) {
@@ -4425,7 +4425,7 @@ extern void guess_SetWaitTimer(s32*, s32);
 extern s32 func_8012AD50(void *arg0);
 
 extern void func_80182768(void *);
-extern s32 D_801C7808;
+extern S_801C7808_Entry D_801C7808[4];
 extern s32 D_80187C98[];
 
 void func_8017E94C(void *a0) {
@@ -4596,7 +4596,7 @@ void func_8017EC68(s32 *a0) {
 
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern void (*D_80188BA8[])(void);
-    extern s32 D_801C7808;
+    extern S_801C7808_Entry D_801C7808[4];
 
     s32 s1 = guess_g_ActiveCamera;
     s32 *s0 = a0;
@@ -4685,7 +4685,7 @@ extern void func_80182678(void *a0);
 
 extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern s32 D_80187C98[];
-extern s32 D_801C7808;
+extern S_801C7808_Entry D_801C7808[4];
 
 void func_8017EDD4(s32 *a0) {
     s32 s1 = guess_g_ActiveCamera;
@@ -4869,7 +4869,7 @@ extern s32 func_8012AD50(void *a0);
 
 extern u8 D_80188D68[];
 extern u8 D_80187C90[];
-extern s32 D_801C7808;
+extern S_801C7808_Entry D_801C7808[4];
 
 void func_8017F120(s32 a0)
 {
@@ -4908,7 +4908,7 @@ extern s32 func_8012AD50(void *a0);
 
 extern s32 D_80187D88;
 extern s32 D_80187C98[];
-extern s32 D_801C7808;
+extern S_801C7808_Entry D_801C7808[4];
 
 void func_8017F1BC(s32 a0)
 {
@@ -4940,7 +4940,7 @@ void func_8017F1BC(s32 a0)
 
 
 extern s32 D_80188DCC;
-extern s32 D_801C7808;
+extern S_801C7808_Entry D_801C7808[4];
 extern void func_801826F0(void *a0);
 extern void func_8018272C(void *a0);
 extern s32 func_801815B8(s32 a0, s32 a1);
@@ -5066,7 +5066,7 @@ extern s32 func_8012AD50(void *);
 extern char D_80188970[];
 extern void (*D_80187C78[])(void);
 extern char D_801870A0[];
-extern s32 D_801C7808;
+extern S_801C7808_Entry D_801C7808[4];
 
 void func_8017F478(s32 arg0) {
     s32 s0v;
@@ -5126,7 +5126,7 @@ void func_8017F584(s32 a0) {
     extern void func_801825C4(void *a0);
     extern void func_80182600(void *a0);
     extern void func_8017E234(void *a0);
-    extern s32 D_801C7808;
+    extern S_801C7808_Entry D_801C7808[4];
     extern u8 D_80187298;
     extern s32 D_80187E80;
     extern s32 func_80181048(void *a0, void *a1);
@@ -5305,7 +5305,7 @@ extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_Activ
 
 extern s32 func_80180F84(void);
 
-extern s32 D_801C7808;
+extern S_801C7808_Entry D_801C7808[4];
 
 extern void func_8018263C(void *a0);
 extern void func_8017E234(void *a0);
@@ -5413,7 +5413,7 @@ extern s32 func_8012AD50(void*);
 extern void func_8018272C(void *a0);
 
 
-extern s32 D_801C7808;
+extern S_801C7808_Entry D_801C7808[4];
 
 void func_8017FAC4(s32 a0) {
     s32 p = guess_g_ActiveCamera;
@@ -5426,7 +5426,7 @@ void func_8017FAC4(s32 a0) {
         {
             void (*target)(void *) = func_8018272C;
             i = 0;
-            entry = ((S_801C7808_Entry *)&D_801C7808);
+            entry = D_801C7808;
             for (; i < 4; i++, entry++) {
                 if (entry->fn == target) {
                     func_8017E234(entry);
@@ -6365,7 +6365,7 @@ extern void func_8018122C(s32 a0, void *a1);
 extern void func_801827A4(void *a0);
 
 extern void (*D_80188EB0)(void *);
-extern s32 D_801C7808;
+extern S_801C7808_Entry D_801C7808[4];
 
 void func_80180D5C(s32 a0)
 {

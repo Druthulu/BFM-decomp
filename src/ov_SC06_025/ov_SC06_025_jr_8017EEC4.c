@@ -3173,20 +3173,20 @@ extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_
 
 void func_8017F788(void* param_1, void* param_2, s32 param_3)
 {
-    LineF2 *obj;
+    LineF2_80015F04 *obj;
     s32 p;
     s32 flag;
     s32 otz;
 
-    obj = (LineF2 *)func_80010A08(0x10);
-    obj->rgb = param_3;
-    *((u8 *)obj + 7) = 0x42;
-    obj->tag = 0x03000000;
+    obj = (LineF2_80015F04 *)func_80010A08(0x10);
+    LOWU(obj->r0) = param_3;
+    obj->code = 0x42;
+    obj->unk0.v1.unk0 = 0x03000000;
     func_8012E32C();
 
-    otz = RotTransPers(param_1, (s32)&obj->xy0, &p, &flag);
+    otz = RotTransPers(param_1, (s32)&obj->x0, &p, &flag);
     if (otz > 0 && flag >= 0) {
-        if (RotTransPers(param_2, (s32)&obj->xy1, &p, &flag) > 0 && flag >= 0) {
+        if (RotTransPers(param_2, (s32)&obj->x1, &p, &flag) > 0 && flag >= 0) {
             otz = func_801823D4(otz, -0x1A);
             AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, obj);
             func_8012E28C(otz, 1);

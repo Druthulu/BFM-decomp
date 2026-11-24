@@ -93,10 +93,6 @@ typedef struct S8014C010 S_8014AD30;
 
 typedef BlockData S8_tag;
 
-struct Packed8 {
-    int a;
-    int b;
-} __attribute__((packed));
 
 typedef Unkstruct_80126B58 SubED80;
 
@@ -1357,12 +1353,6 @@ typedef Blk16_956C LV_801851A8;
 typedef Blk16_956C LV_801851A8_80182D18;
 typedef Blk16_956C LV_801851A8_80184E84;
 typedef Blk16_956C LV_801851A8_80185D2C;
-typedef struct {
-    s32 tag;   /* 0x00 */
-    s32 rgb;   /* 0x04   code byte lives at +3 of this word */
-    s32 xy0;   /* 0x08 */
-    s32 xy1;   /* 0x0C */
-} LineF2;
 typedef LineF2_80015F04 LineF2_80181A60;
 typedef struct {
     s8 pad00[0x14];
@@ -1586,11 +1576,6 @@ typedef struct {
     u16 *base;    /* 0x0C */
 } Rec8017DB98;
 typedef struct Rec801806C8_s Rec801806C8;
-typedef struct {
-    void *f0;
-    s16   f4;
-    s16   f6;
-} Rec8_8017DD64;
 typedef struct {
     void *tag;
     s16 flag;

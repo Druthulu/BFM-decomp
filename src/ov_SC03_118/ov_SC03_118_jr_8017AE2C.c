@@ -5673,7 +5673,7 @@ void func_8017F90C(int param_1) {
 
     extern u16 D_800DF2E0;
     extern s32 D_8018DA2C;
-    extern s32 D_8018DA88[];
+    extern Unkstruct_8017D598_3 D_8018DA88[];
     s32 iVar1;
     iVar1 = ((s32 (*)(void))func_8014659C)();
     ((Ent_80164930_80164930 *)param_1)->unk20.val = iVar1;
@@ -5682,7 +5682,7 @@ void func_8017F90C(int param_1) {
         *(s32 **)(iVar1 + 0x80) = &D_8018DA2C;
         ((Unkstruct_8001C9D0 *)iVar1)->head.unk4.u = ((Unkstruct_8001C9D0 *)iVar1)->head.unk4.u | 0x50000000;
         ((Unkstruct_8001C9D0 *)iVar1)->head.unk2C.u = ((Unkstruct_8001C9D0 *)iVar1)->head.unk2C.u | 0xb0;
-        ((Ent_80164930_80164930 *)param_1)->unk58 = (s32)&D_8018DA88[((Ent_80164930_80164930 *)param_1)->f50 * 2];
+        ((Ent_80164930_80164930 *)param_1)->unk58 = (s32)&D_8018DA88[((Ent_80164930_80164930 *)param_1)->f50];
         ((Unkstruct_8001C9D0 *)iVar1)->head.unk18.w.unk1C.u = 0;
         ((Unkstruct_8001C9D0 *)iVar1)->head.unk18.w.unk1A.u = 0;
         ((Unkstruct_8001C9D0 *)iVar1)->head.unk18.w.unk18.u = 0;

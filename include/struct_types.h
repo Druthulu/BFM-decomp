@@ -164,6 +164,13 @@ typedef struct {
     /* 0x0080 */ union { SVECTOR *sv; s32 val; } unk80; /* val: the word read as an address (func_8001FC08 `+ 0x30`; C0626 stores; T21.c10) */
 } Unkstruct_8001C9D0; /* size = 0x84 */
 
+/* Packed8: the 8-byte packed copy unit at player +0x140 (D_80126C98 = *a0, src/shared/ov/func_8014CB9C.h; T21.c20 moved here from
+   src/shared/engine_types.h so the player record can hold it) */
+struct Packed8 {
+    int a;
+    int b;
+} __attribute__((packed));
+
 typedef struct {
     /* P37 struct map: 65397 sites in 17047 bodies; evidence {'PV': 1050, 'L': 1271, 'AT': 1, 'P': 1050, 'PTR': 1, 'FLD': 14}; at guess_g_PlayerActor; resolved by tools/head_types.py (max-site split); decisions: docs/struct-map-decisions.md */
     /* T16.c5: 0x254 bytes: guess_ZeroMemory(&guess_g_PlayerActor, 0x254) (src/shared/ov/func_80145CEC__05c7cfc4.h:51) */
@@ -321,7 +328,8 @@ typedef struct {
     /* 0x013a */ s16 unk13A;
     /* 0x013c */ s16 unk13C;
     /* 0x013e */ s16 unk13E;
-    /* 0x0140 */ u8 pad140[0x14];
+    /* 0x0140 */ struct Packed8 unk140; /* D_80126C98: packed 8-byte copy target of func_8014CB9C (T21.c20) */
+    /* 0x0148 */ u8 pad148[0xC];
     /* 0x0154 */ u16 unk154;
     /* 0x0156 */ s16 unk156;
     /* 0x0158 */ u16 unk158;
@@ -2268,10 +2276,6 @@ typedef struct CdReq {
 /* 0xBC */ s32   posInt;
 } CdReq;
 typedef DVECTOR XY221A8;
-typedef struct {
-    /* 0x00 */ u8 pad00[0x10];
-    /* 0x10 */ XY221A8 pt[1];
-} Src221A8;
 typedef DVECTOR XY_8001EFE0;
 
 /* --- lift_types.py --census (P38 T5.1.c2, batch headers) --- */

@@ -4838,8 +4838,8 @@ void func_8017FBB0(s32 a0) {
      * D_80189A70 / D_80189A78 elsewhere in the tree are unrelated data at a
      * colliding virtual address with incompatible types, and a file-scope
      * extern here would collide with a sibling draft in this same TU. */
-    extern u8 *D_801899C0[];
-    extern u8 *D_80189A70[];
+    extern SC05_FBB0_Rec *D_801899C0[];
+    extern SC05_FBB0_Rec *D_80189A70[];
     extern u8 D_80189A78[];
     s32 s2;
     s32 i;
@@ -4858,7 +4858,7 @@ void func_8017FBB0(s32 a0) {
 
     switch ((s16)t >> 1) {
     case 0:
-        e = (SC05_FBB0_Rec *)D_801899C0[t & 1];
+        e = D_801899C0[t & 1];
         func_8001CB6C((u8 *)((Unkstruct_8011DB30 *)a0)->unk20.val, (s32)e, 0x300, 0x100);
         if ((guess_TestGameFlag((s32)D_80189ACC[((Unkstruct_8011DB30 *)a0)->unk34.i.lo.u & 1]) & 0xFF) != 0) {
             count = 9;
@@ -4880,7 +4880,7 @@ void func_8017FBB0(s32 a0) {
         break;
 
     case 1:
-        e = (SC05_FBB0_Rec *)D_80189A70[t & 1];
+        e = D_80189A70[t & 1];
         func_8001CB6C((u8 *)((Unkstruct_8011DB30 *)a0)->unk20.val, (s32)e, 0x300, 0x100);
         if ((guess_TestGameFlag((s32)D_80189ACC[((Unkstruct_8011DB30 *)a0)->unk34.i.lo.u & 1]) & 0xFF) != 0) {
             /* §194-D (the whole match): `r` MUST be a NARROW local receiving the
@@ -4935,8 +4935,8 @@ void func_8017FE0C(s32 a0) {
      * @8017FF9C/FFA4.  Declared at BLOCK scope exactly as the matched sibling
      * func_8017FBB0 does (cross-overlay homonyms at the colliding VA have other
      * types, and a file-scope extern here would collide with that sibling). */
-    extern u8 *D_801899C0[];
-    extern u8 *D_80189A70[];
+    extern SC05_FBB0_Rec *D_801899C0[];
+    extern SC05_FBB0_Rec *D_80189A70[];
     s32 p;
     s16 dw;   /* §194-B width lever: a 16-BIT-DECLARED local is what buys the
                * `addu $t0,$v0,$zero` raw copy in BOTH arms (the HImode pseudo is
@@ -4985,7 +4985,7 @@ void func_8017FE0C(s32 a0) {
             x0 = dw - n0 * 32;
             /* `e = base; e += n0 + 3;` (NOT &base[n0+3]) is what keeps the
              * `addiu $v0,$v0,0x24` + `addiu $a2,$a2,0xC` pair. */
-            e = (SC05_FBB0_Rec *)D_801899C0[tt & 1];
+            e = D_801899C0[tt & 1];
             e += n0 + 3;
             e->f3 = 0x20;
             e->f0 = 0;
@@ -5015,7 +5015,7 @@ void func_8017FE0C(s32 a0) {
                  * load-delay `nop` after `lhu 0x34($a0)`, and (c) splits x and
                  * (u8)x across two registers so `sb` and `andi` transpose. */
                 w = 0x20;
-                e = (SC05_FBB0_Rec *)D_80189A70[((Unkstruct_8011DB30 *)a0)->unk34.i.lo.u & 1];
+                e = D_80189A70[((Unkstruct_8011DB30 *)a0)->unk34.i.lo.u & 1];
                 e += s2;
                 e->f0 = 0xFF;
                     do { x = (n + 1) * 32 - dw; } while (0);  // !FAKE: do-while

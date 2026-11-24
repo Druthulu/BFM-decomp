@@ -12263,7 +12263,7 @@ void func_800221A8(Unkstruct_8001C9D0 *o) {
     s32 sz;
     u8 *p;
     u8 *ot;
-    Src221A8 *s;
+    Poly12Obj *s;
     MX221A8 *mp;
     u32 z;
     s32 i;
@@ -12346,14 +12346,14 @@ void func_800221A8(Unkstruct_8001C9D0 *o) {
                 }
                 i = 0;
                 do {
-                    sv0.vx = s->pt[i].vx;
-                    sv0.vy = s->pt[i].vy;
+                    sv0.vx = s->pts[i].vx;
+                    sv0.vy = s->pts[i].vy;
                     sv0.vz = sz;
-                    sv1.vx = s->pt[i + 1].vx;
-                    sv1.vy = s->pt[i + 1].vy;
+                    sv1.vx = s->pts[i + 1].vx;
+                    sv1.vy = s->pts[i + 1].vy;
                     sv1.vz = sz;
-                    sv2.vx = s->pt[i + 2].vx;
-                    sv2.vy = s->pt[i + 2].vy;
+                    sv2.vx = s->pts[i + 2].vx;
+                    sv2.vy = s->pts[i + 2].vy;
                     sv2.vz = sz;
                     gte_ldv3(&sv0, &sv1, &sv2);
                     gte_rtpt();

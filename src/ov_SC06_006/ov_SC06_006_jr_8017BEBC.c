@@ -2979,7 +2979,7 @@ s32 func_8017D420(void) {
 }
 
 
-extern u8 D_8018597C;
+extern Ctl801800B8 D_8018597C;
 extern void func_8017D04C(s32 a0);
 extern void func_801800B8(void *a0);
 
@@ -2992,7 +2992,7 @@ u8 *a0;
 }
 
 
-extern s32 D_801859C8;
+extern Ctl801800B8 D_801859C8;
 extern void func_801800B8(void *a0);
 
 void func_8017D460(u8 *a0) {
@@ -3001,7 +3001,7 @@ void func_8017D460(u8 *a0) {
 }
 
 
-extern u8 D_80185A24;
+extern Ctl801800B8 D_80185A24;
 extern void func_801800B8(void *a0);
 
 void func_8017D490(u8 *a0) {
@@ -3011,7 +3011,7 @@ void func_8017D490(u8 *a0) {
 
 
 extern void func_801800B8(void *a0);
-    extern s16 D_80185A80;
+    extern Ctl801800B8 D_80185A80;
     void func_8017D4C0(s16 *a0) {
         *(s16 *)((char *)a0 + 0x2) = 0x4;
         func_801800B8(&D_80185A80);
@@ -3019,7 +3019,7 @@ extern void func_801800B8(void *a0);
 
 
 extern s32 func_8001AAA0(s32 arg0);
-extern s32 D_80185AD8;
+extern Ctl801800B8 D_80185AD8;
 extern void func_801800B8(void *a0);
 
 void func_8017D4F0(u8 *a0) {
