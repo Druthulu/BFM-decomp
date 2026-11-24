@@ -3941,35 +3941,35 @@ void func_80189340(s32 p)
                     for (j = 0; j < 4; j++) {
                         s32 c = rgb;
                         ((Unkstruct_8013B83C *)pp)->unk3 = 8;
-                        ((G4P *)pp)->rgb1 = 0;
-                        ((G4P *)pp)->rgb3 = 0;
-                        ((G4P *)pp)->rgb0 = c;
-                        ((G4P *)pp)->rgb2 = c;
+                        LOWU(((POLY_G4 *)pp)->r1) = 0;
+                        LOWU(((POLY_G4 *)pp)->r3) = 0;
+                        LOWU(((POLY_G4 *)pp)->r0) = c;
+                        LOWU(((POLY_G4 *)pp)->r2) = c;
                         ((Unkstruct_8013B83C *)pp)->unk7 = 0x3A;
-                        ((G4P *)pp)->x0.u = xy[0];
-                        ((G4P *)pp)->x1.u = xy[0];
-                        ((G4P *)pp)->x2.u = xy[2];
-                        ((G4P *)pp)->x3.u = xy[2];
-                        ((G4P *)pp)->y0.u = xy[1];
-                        ((G4P *)pp)->y1.u = xy[1];
-                        ((G4P *)pp)->y2.u = xy[3];
-                        ((G4P *)pp)->y3.u = xy[3];
+                        ((POLY_G4 *)pp)->x0 = xy[0];
+                        ((POLY_G4 *)pp)->x1 = xy[0];
+                        ((POLY_G4 *)pp)->x2 = xy[2];
+                        ((POLY_G4 *)pp)->x3 = xy[2];
+                        ((POLY_G4 *)pp)->y0 = xy[1];
+                        ((POLY_G4 *)pp)->y1 = xy[1];
+                        ((POLY_G4 *)pp)->y2 = xy[3];
+                        ((POLY_G4 *)pp)->y3 = xy[3];
                         switch (j) {
                         case 0:
-                            ((G4P *)pp)->x1.u = ((G4P *)pp)->x1.u + radius;
-                            ((G4P *)pp)->x3.u = ((G4P *)pp)->x3.u + radius;
+                            ((POLY_G4 *)pp)->x1 = LOHU(((POLY_G4 *)pp)->x1) + radius;
+                            ((POLY_G4 *)pp)->x3 = LOHU(((POLY_G4 *)pp)->x3) + radius;
                             break;
                         case 1:
-                            ((G4P *)pp)->x1.u = ((G4P *)pp)->x1.u - radius;
-                            ((G4P *)pp)->x3.u = ((G4P *)pp)->x3.u - radius;
+                            ((POLY_G4 *)pp)->x1 = LOHU(((POLY_G4 *)pp)->x1) - radius;
+                            ((POLY_G4 *)pp)->x3 = LOHU(((POLY_G4 *)pp)->x3) - radius;
                             break;
                         case 2:
-                            ((G4P *)pp)->y1.u = ((G4P *)pp)->y1.u + radius;
-                            ((G4P *)pp)->y3.u = ((G4P *)pp)->y3.u + radius;
+                            ((POLY_G4 *)pp)->y1 = LOHU(((POLY_G4 *)pp)->y1) + radius;
+                            ((POLY_G4 *)pp)->y3 = LOHU(((POLY_G4 *)pp)->y3) + radius;
                             break;
                         case 3:
-                            ((G4P *)pp)->y1.u = ((G4P *)pp)->y1.u - radius;
-                            ((G4P *)pp)->y3.u = ((G4P *)pp)->y3.u - radius;
+                            ((POLY_G4 *)pp)->y1 = LOHU(((POLY_G4 *)pp)->y1) - radius;
+                            ((POLY_G4 *)pp)->y3 = LOHU(((POLY_G4 *)pp)->y3) - radius;
                             break;
                         }
                         AddPrim(ot, pp);

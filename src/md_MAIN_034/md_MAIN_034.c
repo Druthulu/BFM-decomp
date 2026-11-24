@@ -93,9 +93,9 @@ void func_800CB00C(s32 arg0, s32 arg1, s32 arg2)
      * is cast to the byte-target's own signature, so codegen is unchanged. */
     extern F3_27058_t * func_800CB1F8(Face10_800CB1F8 *f, SVEC8_800CB1F8 *verts, SVEC8_800CB1F8 *norms, F3_27058_t *prims, s32 count, s32 shift, s32 ot);
     extern POLY_F4 * func_800CB3C0(FaceF4_800CB3C0 *face, SVEC8_800CB3C0 *vtx, SVEC8_800CB3C0 *nrm, POLY_F4 *prims, s32 count, s32 shift, s32 ot);
-    extern Ft4_800CBA18 * func_800CBA18(Face20_800CBA18 *f, SVEC8_800CBA18 *verts, SVEC8_800CBA18 *norms, Ft4_800CBA18 *prims, s32 count, s32 shift, u32 *ot);
-    extern G3P * func_800CB5D0(Face14_800CB5D0 *f, SVEC8_800CB5D0 *verts, SVEC8_800CB5D0 *norms, G3P *prims, s32 count, s32 shift, s32 ot);
-    extern PktGT4_800CB7BC * func_800CB7BC(FaceGT4_800CB7BC *face, SVEC8_800CB7BC *vtx, SVEC8_800CB7BC *nrm, PktGT4_800CB7BC *prims, s32 count, s32 shift, s32 ot);
+    extern POLY_FT4 * func_800CBA18(Face20_800CBA18 *f, SVEC8_800CBA18 *verts, SVEC8_800CBA18 *norms, POLY_FT4 *prims, s32 count, s32 shift, u32 *ot);
+    extern POLY_G3 * func_800CB5D0(Face14_800CB5D0 *f, SVEC8_800CB5D0 *verts, SVEC8_800CB5D0 *norms, POLY_G3 *prims, s32 count, s32 shift, s32 ot);
+    extern POLY_G4 * func_800CB7BC(FaceGT4_800CB7BC *face, SVEC8_800CB7BC *vtx, SVEC8_800CB7BC *nrm, POLY_G4 *prims, s32 count, s32 shift, s32 ot);
     extern PolyGT3 * func_800CBC2C(FaceT3 *f, SVEC2 *verts, SVEC2 *norms, PolyGT3 *prims, s32 count, s32 shift, s32 ot);
     extern PktGT4_800CBE28 * func_800CBE28(FaceGT4_800CBE28 *face, SVEC8_800CBE28 *vtx, SVEC8_800CBE28 *nrm, PktGT4_800CBE28 *arg3, s32 count, s32 shift, s32 ot);
 
@@ -347,12 +347,12 @@ extern u32 D_800CCA08;      /* flat colour used when func_800CC0A0() says so */
 extern s32 func_800CC0A0(void *prim);
 extern void func_800CC110(s32 ot, s32 otz, s32 shift, void *prim, u32 code);
 
-G3P *func_800CB5D0(Face14_800CB5D0 *f, SVEC8_800CB5D0 *verts,
-                               SVEC8_800CB5D0 *norms, G3P *prims,
+POLY_G3 *func_800CB5D0(Face14_800CB5D0 *f, SVEC8_800CB5D0 *verts,
+                               SVEC8_800CB5D0 *norms, POLY_G3 *prims,
                                s32 count, s32 shift, s32 ot)
 {
     struct { s32 flag, opz; } g;
-    G3P *prim;
+    POLY_G3 *prim;
 
     prim = &prims[D_800C7C74];
 
@@ -368,9 +368,9 @@ G3P *func_800CB5D0(Face14_800CB5D0 *f, SVEC8_800CB5D0 *verts,
                 gte_avsz3();
                 gte_stotz(&g.opz);
                 if (func_800CC0A0(prim) != 0) {
-                    prim->rgb0 = D_800CCA08;
-                    prim->rgb1 = D_800CCA08;
-                    prim->rgb2 = D_800CCA08;
+                    LOWU(prim->r0) = D_800CCA08;
+                    LOWU(prim->r1) = D_800CCA08;
+                    LOWU(prim->r2) = D_800CCA08;
                 } else {
                     gte_ldrgb(&f->rgb);
                     gte_ldv3(&norms[f->n0], &norms[f->n0], &norms[f->n0]);
@@ -409,12 +409,12 @@ extern u32 D_800CCA0C;
 extern s32 func_800CC0A0(void *prim);
 extern void func_800CC110(s32 ot, s32 otz, s32 shift, void *prim, u32 code);
 
-PktGT4_800CB7BC *func_800CB7BC(FaceGT4_800CB7BC *face, SVEC8_800CB7BC *vtx,
-                               SVEC8_800CB7BC *nrm, PktGT4_800CB7BC *prims,
+POLY_G4 *func_800CB7BC(FaceGT4_800CB7BC *face, SVEC8_800CB7BC *vtx,
+                               SVEC8_800CB7BC *nrm, POLY_G4 *prims,
                                s32 count, s32 shift, s32 ot)
 {
     struct { s32 flag, opz; } g;
-    PktGT4_800CB7BC *pkt;
+    POLY_G4 *pkt;
 
     pkt = &prims[D_800C7C74];
 
@@ -431,14 +431,14 @@ PktGT4_800CB7BC *func_800CB7BC(FaceGT4_800CB7BC *face, SVEC8_800CB7BC *vtx,
                 gte_rtps();
                 gte_stflg(&g.flag);
                 if (!(g.flag & ~0x1000)) {
-                    gte_stsxy(&pkt->xy3);
+                    gte_stsxy(&pkt->x3);
                     gte_avsz4();
                     gte_stotz(&g.opz);
                     if (func_800CC0A0(pkt) != 0) {
-                        pkt->rgb0 = D_800CCA0C;
-                        pkt->rgb1 = D_800CCA0C;
-                        pkt->rgb2 = D_800CCA0C;
-                        pkt->rgb3 = D_800CCA0C;
+                        LOWU(pkt->r0) = D_800CCA0C;
+                        LOWU(pkt->r1) = D_800CCA0C;
+                        LOWU(pkt->r2) = D_800CCA0C;
+                        LOWU(pkt->r3) = D_800CCA0C;
                     } else {
                         gte_ldrgb(&face->rgb);
                         gte_ldv3(&nrm[face->n0], &nrm[face->n0], &nrm[face->n0]);
@@ -446,7 +446,7 @@ PktGT4_800CB7BC *func_800CB7BC(FaceGT4_800CB7BC *face, SVEC8_800CB7BC *vtx,
                         gte_strgb3_g3(pkt);
                         gte_ldv0(&nrm[face->n0]);
                         gte_nccs();
-                        gte_strgb(&pkt->rgb3);
+                        gte_strgb(&pkt->r3);
                     }
                     func_800CC110(ot, g.opz, shift, pkt, 0x08000000);
                 }
@@ -509,12 +509,12 @@ extern u32 D_800CCA04;      /* flat colour used when func_800CC0A0() says so */
 extern s32 func_800CC0A0(void *prim);
 extern void func_800CC110(s32 ot, s32 otz, s32 shift, void *prim, u32 code);
 
-Ft4_800CBA18 *func_800CBA18(Face20_800CBA18 *f, SVEC8_800CBA18 *verts,
-                            SVEC8_800CBA18 *norms, Ft4_800CBA18 *prims,
+POLY_FT4 *func_800CBA18(Face20_800CBA18 *f, SVEC8_800CBA18 *verts,
+                            SVEC8_800CBA18 *norms, POLY_FT4 *prims,
                             s32 count, s32 shift, u32 *ot)
 {
     struct { s32 flag, otz; } g;
-    Ft4_800CBA18 *prim;
+    POLY_FT4 *prim;
 
     prim = &prims[D_800C7C74];
     gte_ldrgb(&D_80063880);
@@ -532,15 +532,15 @@ Ft4_800CBA18 *func_800CBA18(Face20_800CBA18 *f, SVEC8_800CBA18 *verts,
                 gte_rtps();
                 gte_stflg(&g.flag);
                 if (!(g.flag & ~0x1000)) {
-                    gte_stsxy(&prim->xy3);
+                    gte_stsxy(&prim->x3);
                     gte_avsz4();
                     gte_stotz(&g.otz);
                     if (func_800CC0A0(prim)) {
-                        prim->rgb = D_800CCA04;
+                        LOWU(prim->r0) = D_800CCA04;
                     } else {
                         gte_ldv0(&norms[f->n0]);
                         gte_nccs();
-                        gte_strgb(&prim->rgb);
+                        gte_strgb(&prim->r0);
                     }
                     func_800CC110((s32)ot, g.otz, shift, prim, 0x09000000);
                 }

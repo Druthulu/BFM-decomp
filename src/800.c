@@ -3553,7 +3553,7 @@ void func_80016EF8(void *arg0, s32 arg1)
 
 
 extern s32 func_80010A08(s32);
-extern void SetPolyFT4(FT4_16F18 *);
+extern void SetPolyFT4(POLY_FT4 *);
 extern void func_80017E8C(s32);
 extern u16 GetTPage(s32, s32, s32, s32);
 extern s32 GetClut(s32, s32);
@@ -3564,12 +3564,12 @@ void func_80016F18(S16F18 *arg0, s32 arg1, s32 arg2)
     s32 flag;
     s32 flag2;
     s32 otz;
-    FT4_16F18 *p;
+    POLY_FT4 *p;
     u32 t;
     u32 c;
 
-    p = (FT4_16F18 *)func_80010A08(0x28);
-    p->rgbc = arg0->rgbc;
+    p = (POLY_FT4 *)func_80010A08(0x28);
+    LOWU(p->r0) = arg0->rgbc;
     SetPolyFT4(p);
 
     if (arg1 != 0) {
@@ -3577,19 +3577,19 @@ void func_80016F18(S16F18 *arg0, s32 arg1, s32 arg2)
         gte_ldv3(&arg0->v[0], &arg0->v[1], &arg0->v[2]);
         gte_rtpt();
         gte_stflg(&flag);
-        gte_stsxy3(&p->xy0, &p->xy1, &p->xy2);
+        gte_stsxy3(&p->x0, &p->x1, &p->x2);
         gte_ldv0(&arg0->v[3]);
         gte_rtps();
         gte_stflg(&flag2);
         flag |= flag2;
-        gte_stsxy(&p->xy3);
+        gte_stsxy(&p->x3);
         gte_avsz4();
         gte_stotz(&otz);
     } else {
-        p->xy0 = arg0->v[0].xy;
-        p->xy1 = arg0->v[1].xy;
-        p->xy2 = arg0->v[2].xy;
-        p->xy3 = arg0->v[3].xy;
+        LOWU(p->x0) = arg0->v[0].xy;
+        LOWU(p->x1) = arg0->v[1].xy;
+        LOWU(p->x2) = arg0->v[2].xy;
+        LOWU(p->x3) = arg0->v[3].xy;
         flag = 0;
         otz = arg0->v[0].z;
     }
@@ -3767,7 +3767,7 @@ void func_800173BC(void *arg0, void *arg1)
  /* 0x1C */
 
 extern s32 func_80010A08(s32 size);
-extern void SetPolyG3(G3P *p);
+extern void SetPolyG3(POLY_G3 *p);
 extern void func_80017E8C(s32 arg0);
 extern s32 RotTransPers3(void *v0, void *v1, void *v2,
                           s32 *sxy0, s32 *sxy1, s32 *sxy2,
@@ -3779,15 +3779,15 @@ extern void func_80018094(void *a0, s32 a1, u32 a2);
 
 void func_800173DC(Src_800173DC *arg0, s32 arg1)
 {
-    G3P *p;
+    POLY_G3 *p;
     s32 otzp;
     s32 flg;
     s32 otz;
 
-    p = (G3P *)func_80010A08(0x1C);
-    p->rgb0 = arg0->unk18.v0.rgbc0;
-    p->rgb1 = arg0->unk1C.v0.rgbc1;
-    p->rgb2 = arg0->unk20.v0.rgbc2;
+    p = (POLY_G3 *)func_80010A08(0x1C);
+    LOWU(p->r0) = arg0->unk18.v0.rgbc0;
+    LOWU(p->r1) = arg0->unk1C.v0.rgbc1;
+    LOWU(p->r2) = arg0->unk20.v0.rgbc2;
     SetPolyG3(p);
 
     if (arg1 != 0) {
@@ -13827,10 +13827,10 @@ extern s32 D_80078D88[];
 extern long *func_800249F0(char *f, s32 verts, s32 norms, long *prim, s32 count, s32 shift, s32 ot);
 extern u8 * func_80024DE8(TmdG3 *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 *ot);
 extern u8 * func_8002528C(Face2 *pr, Vec8_800 *vtx, Vec8_800 *nrm, void *arg3, s32 n, s32 shift, u32 *ot);
-extern void * func_80025504(GFace *prim, GVec8 *vtx, GVec8 *nrm, GPolyG4 *poly, s32 n, s32 shift, u32 *ot);
+extern void * func_80025504(GFace *prim, GVec8 *vtx, GVec8 *nrm, POLY_G4 *poly, s32 n, s32 shift, u32 *ot);
 extern u8 *func_80025A30(u8 *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 *ot);
 extern void *func_80025CBC(void *prims, void *scr, void *cols, void *packets, s32 count, s32 otshift, u32 *ot);
-extern u32 * func_80025EB8(Prim20 *prim, SVEC8_80025EB8 *verts, SVEC8_80025EB8 *norms, Ft4 *pkt0, s32 n, s32 shift, u32 *ot);
+extern u32 * func_80025EB8(Prim20 *prim, SVEC8_80025EB8 *verts, SVEC8_80025EB8 *norms, POLY_FT4 *pkt0, s32 n, s32 shift, u32 *ot);
 /* GT3 / GT4 emitters with an 8th `idx` arg (C since P40 T8.c4); verbatim definition prototypes
  * (param types from struct_types.h), called directly (P40 T18.c1, was a no-proto fn-ptr cast). */
 extern u8 *func_80026514(Face_26514_t *face, char *verts, char *norms, PolyGT3 *p, s32 count,
@@ -13856,9 +13856,9 @@ void func_80024448(int param_1, int param_2, u32 param_3)
      * later definition draws only a "type mismatch with previous external decl" warning,
      * and the emitted bytes are identical (measured on a synthetic TU, S72m_1). */
     extern POLY_F4 * func_80024BC0(Face *f, SVECTOR_80024BC0 *sv, SVECTOR_80024BC0 *nv, POLY_F4 *poly0, s32 n, s32 shift, u32 *ot);
-    extern PG4 * func_80025000(SRCQ *p, SVEC_80025000 *verts, SVEC_80025000 *norms, PG4 *poly0, s32 n, s32 shift, u32 *ot);
+    extern POLY_G4 * func_80025000(SRCQ *p, SVEC_80025000 *verts, SVEC_80025000 *norms, POLY_G4 *poly0, s32 n, s32 shift, u32 *ot);
     extern PG3 * func_80025818(FaceT3 *prim, SVEC8_80025818 *vtx, SVEC8_80025818 *nrm, PG3 *poly, s32 n, s32 shift, u32 *ot);
-    extern Ft4_800CBA18 * func_80026128(FaceT3 *face, SVEC8_80026128 *vtx, SVEC8_80026128 *nrm, Ft4_800CBA18 *arg3, s32 count, s32 shift, u32 *ot);
+    extern POLY_FT4 * func_80026128(FaceT3 *face, SVEC8_80026128 *vtx, SVEC8_80026128 *nrm, POLY_FT4 *arg3, s32 count, s32 shift, u32 *ot);
     extern PolyGT4 * func_800262D8(FaceGT4 *face, SVEC8_800262D8 *vtx, SVEC8_800262D8 *nrm, PolyGT4 *arg3, s32 count, s32 shift, u32 *ot);
 
     v0 = *(u32 **)(param_1 + 8);
@@ -14197,13 +14197,13 @@ u8 *func_80024DE8(TmdG3 *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 
 
 extern s32 D_800A2B78;
 
-PG4 *func_80025000(SRCQ *p, SVEC_80025000 *verts, SVEC_80025000 *norms, PG4 *poly0, s32 n,
+POLY_G4 *func_80025000(SRCQ *p, SVEC_80025000 *verts, SVEC_80025000 *norms, POLY_G4 *poly0, s32 n,
                    s32 shift, u32 *ot)
 {
     struct { s32 flag; s32 z; } g;
     u32 *otp;
-    PG4 *prim;
-    PG4 *poly = poly0;
+    POLY_G4 *prim;
+    POLY_G4 *poly = poly0;
     
 
     while (n != 0) {
@@ -14219,42 +14219,42 @@ PG4 *func_80025000(SRCQ *p, SVEC_80025000 *verts, SVEC_80025000 *norms, PG4 *pol
                 gte_rtps();
                 gte_stflg(&g.flag);
                 if ((g.flag & 0xFFFFEFFF) == 0) {
-                    gte_stsxy(&poly->xy3);
+                    gte_stsxy(&poly->x3);
                     gte_avsz4();
                     gte_stotz(&g.z);
 
                     gte_ldv0(&norms[p->n]);
                     gte_ldrgb(&p->c0);
                     gte_nccs();
-                    gte_strgb(&poly->c0);
+                    gte_strgb(&poly->r0);
                     gte_ldrgb(&p->c1);
                     gte_nccs();
-                    gte_strgb(&poly->c1);
+                    gte_strgb(&poly->r1);
                     gte_ldrgb(&p->c2);
                     gte_nccs();
-                    gte_strgb(&poly->c2);
+                    gte_strgb(&poly->r2);
                     gte_ldrgb(&p->c3);
                     gte_nccs();
-                    gte_strgb(&poly->c3);
+                    gte_strgb(&poly->r3);
 
-                    poly->c0.cd = (poly->c0.cd & 2) | 0x38;
+                    poly->code = (poly->code & 2) | 0x38;
 
                     otp = &ot[g.z >> shift];
                     poly->tag = (*otp & 0xFFFFFF) | 0x08000000;
                     *otp = (u32)poly & 0xFFFFFF;
 
                     prim = poly;
-                    poly = (PG4 *)((u8 *)poly + 0x24);
+                    poly = (POLY_G4 *)((u8 *)poly + 0x24);
 
                     if (D_800A2B78 != 0) {
-                        if ((prim->c0.cd & 2) != 0) {
+                        if ((prim->code & 2) != 0) {
                             otp = &ot[g.z >> shift];
                             ((u8 *)poly)[3] = 1;
                             ((DRM *)poly)->code0 =
                                 0xE100000A | ((D_800A2B78 & 3) << 5);
                             ((DRM *)poly)->unk0.v0.tag = (*otp & 0xFFFFFF) | 0x01000000;
                             *otp = (u32)poly & 0xFFFFFF;
-                            poly = (PG4 *)((u8 *)poly + 8);
+                            poly = (POLY_G4 *)((u8 *)poly + 8);
                         }
                     }
                 }
@@ -14380,7 +14380,7 @@ u8 *func_8002528C(Face2 *pr, Vec8_800 *vtx, Vec8_800 *nrm, void *arg3, s32 n, s3
 extern s32 D_80078D88[];
 extern s32 D_800A2B78;
 
-void *func_80025504(GFace *prim, GVec8 *vtx, GVec8 *nrm, GPolyG4 *poly, s32 n, s32 shift,
+void *func_80025504(GFace *prim, GVec8 *vtx, GVec8 *nrm, POLY_G4 *poly, s32 n, s32 shift,
                 u32 *ot)
 {
     s32 flag;
@@ -14389,7 +14389,7 @@ void *func_80025504(GFace *prim, GVec8 *vtx, GVec8 *nrm, GPolyG4 *poly, s32 n, s
     s32 zmax, ztmp;
     u32 *op;
     DRM *dm;
-    GPolyG4 *pk = poly;   /* the output cursor is walked as a LOCAL copy (its biv's initial value is then the
+    POLY_G4 *pk = poly;   /* the output cursor is walked as a LOCAL copy (its biv's initial value is then the
                        * parameter's pseudo, loop.c:6327/4120, so poly's pseudo is tied back into $a3);
                        * the face list is walked through the PARAMETER itself (its giv init reads $a0). */
 
@@ -14412,7 +14412,7 @@ void *func_80025504(GFace *prim, GVec8 *vtx, GVec8 *nrm, GPolyG4 *poly, s32 n, s
         if (flag & 0xffffefff) {
             continue;
         }
-        gte_stsxy(&pk->xy3);
+        gte_stsxy(&pk->x3);
         if (D_80078D88[0] & 0x8000) {
             gte_stsz4(&sz0, &sz1, &sz2, &sz3);
             zmax = sz2;
@@ -14437,7 +14437,7 @@ void *func_80025504(GFace *prim, GVec8 *vtx, GVec8 *nrm, GPolyG4 *poly, s32 n, s
         gte_strgb3_g3(pk);
         gte_ldv0(&nrm[prim->n3]);
         gte_nccs();
-        gte_strgb(&pk->rgb3);
+        gte_strgb(&pk->r3);
 
         op = &ot[p >> shift];
         pk->tag = (*op & 0xffffff) | 0x08000000;
@@ -14451,7 +14451,7 @@ void *func_80025504(GFace *prim, GVec8 *vtx, GVec8 *nrm, GPolyG4 *poly, s32 n, s
                 dm->code0 = 0xe100000a | ((D_800A2B78 & 3) << 5);
                 *(u32 *)dm = (*op & 0xffffff) | 0x01000000;
                 *op = (u32)dm & 0xffffff;
-                pk = (GPolyG4 *)((u8 *)dm + 8);
+                pk = (POLY_G4 *)((u8 *)dm + 8);
             }
         }
     }
@@ -14756,13 +14756,13 @@ void *func_80025CBC(void *prims, void *scr, void *cols, void *packets,
 extern u32 D_80063880;
 extern s32 D_80078D88[];
 
-u32 *func_80025EB8(Prim20 *prim, SVEC8_80025EB8 *verts, SVEC8_80025EB8 *norms, Ft4 *pkt0,
+u32 *func_80025EB8(Prim20 *prim, SVEC8_80025EB8 *verts, SVEC8_80025EB8 *norms, POLY_FT4 *pkt0,
                    s32 n, s32 shift, u32 *ot)
 {
     struct { long flag, otz, sz0, sz1, sz2, sz3; } g;
     s32 a, b;
     u32 *otp;
-    Ft4 *pkt;
+    POLY_FT4 *pkt;
 
     pkt = pkt0;
     gte_ldrgb(&D_80063880);
@@ -14770,9 +14770,9 @@ u32 *func_80025EB8(Prim20 *prim, SVEC8_80025EB8 *verts, SVEC8_80025EB8 *norms, F
     while (n != 0) {
         gte_ldv3(&verts[prim->v0], &verts[prim->v1], &verts[prim->v2]);
         gte_rtpt();
-        pkt->uv0 = prim->uv0;
-        pkt->uv1 = prim->uv1;
-        pkt->uv2 = prim->uv2;
+        LOWU(pkt->u0) = prim->uv0;
+        LOWU(pkt->u1) = prim->uv1;
+        LOWU(pkt->u2) = prim->uv2;
         gte_stflg(&g.flag);
         if (!(g.flag & 0xFFFFEFFF)) {
             gte_nclip();
@@ -14783,8 +14783,8 @@ u32 *func_80025EB8(Prim20 *prim, SVEC8_80025EB8 *verts, SVEC8_80025EB8 *norms, F
                 gte_rtps();
                 gte_stflg(&g.flag);
                 if (!(g.flag & 0xFFFFEFFF)) {
-                    gte_stsxy(&pkt->xy3);
-                    pkt->uv3 = prim->uv3;
+                    gte_stsxy(&pkt->x3);
+                    LOWU(pkt->u3) = prim->uv3;
                     if (D_80078D88[0] & 0x8000) {
                         gte_stsz4(&g.sz0, &g.sz1, &g.sz2, &g.sz3);
                         a = g.sz2;
@@ -14799,7 +14799,7 @@ u32 *func_80025EB8(Prim20 *prim, SVEC8_80025EB8 *verts, SVEC8_80025EB8 *norms, F
                     }
                     gte_ldv0(&norms[prim->n0]);
                     gte_nccs();
-                    gte_strgb(&pkt->rgb);
+                    gte_strgb(&pkt->r0);
                     otp = &ot[g.otz >> shift];
                     pkt->tag = (*otp & 0xFFFFFF) | 0x09000000;
                     *otp = (u32)pkt & 0xFFFFFF;
@@ -14844,22 +14844,22 @@ extern u32 D_80063884;
  * same marker was genuine. If the whole-binary gate still refuses this byte-perfect
  * body, suspect the extract/prune layer special-casing Handwritten-marked .s files
  * (duplicate-symbol link), not this function's codegen. */
-Ft4_800CBA18 *func_80026128(FaceT3 *face, SVEC8_80026128 *vtx, SVEC8_80026128 *nrm, Ft4_800CBA18 *arg3,
+POLY_FT4 *func_80026128(FaceT3 *face, SVEC8_80026128 *vtx, SVEC8_80026128 *nrm, POLY_FT4 *arg3,
                       s32 count, s32 shift, u32 *ot)
 {
     long flag;
     long otz;
     u32 *otp;
-    Ft4_800CBA18 *pkt = arg3;
+    POLY_FT4 *pkt = arg3;
 
     gte_ldrgb(&D_80063884);
 
     while (count != 0) {
         gte_ldv3(&vtx[face->v0], &vtx[face->v1], &vtx[face->v2]);
         gte_rtpt();
-        pkt->uv0 = face->w1;
-        pkt->xy2 = face->w2;
-        pkt->uv3 = face->w3;
+        LOWU(pkt->u0) = face->w1;
+        LOWU(pkt->x2) = face->w2;
+        LOWU(pkt->u3) = face->w3;
         gte_stflg(&flag);
         if (!(flag & ~0x1000)) {
             gte_nclip();
@@ -14872,7 +14872,7 @@ Ft4_800CBA18 *func_80026128(FaceT3 *face, SVEC8_80026128 *vtx, SVEC8_80026128 *n
                 gte_ncct();
                 otp = &ot[otz >> shift];
                 pkt->tag = (*otp & 0x00FFFFFF) | 0x09000000;
-                gte_strgb3(&pkt->rgb, &pkt->xy1, &pkt->uv2);
+                gte_strgb3(&pkt->r0, &pkt->x1, &pkt->u2);
                 *otp = (u32)pkt & 0x00FFFFFF;
                 pkt++;
             }
@@ -15144,7 +15144,7 @@ extern void * func_800275BC(Prim20 *prim, SVEC_800275BC *vp, void *nrm, u8 *pk, 
 extern void * func_800277DC(void *a0, SVECTOR800277DC *a1, void *a2, u8 *a3, s32 count, s32 shift, s32 *ot);
 extern long *aF80027058(char *f, s32 verts, s32 norms, long *prim, s32 count, s32 shift, s32 ot) __asm__("func_80027058");
 extern long *aF80027200(char *f, s32 verts, s32 norms, long *prim, s32 count, s32 shift, s32 ot) __asm__("func_80027200");
-extern Ft4_800CBA18 *aF800279AC(SrcQ *src, Vtx8 *vb, s32 unused, Ft4_800CBA18 *prim, s32 n, s32 shift, u32 *ot) __asm__("func_800279AC");
+extern POLY_FT4 *aF800279AC(SrcQ *src, Vtx8 *vb, s32 unused, POLY_FT4 *prim, s32 n, s32 shift, u32 *ot) __asm__("func_800279AC");
 
 /* The per-case `p += count * K` (rather than one shared `adv` temp assigned in every
  * arm) is LOAD-BEARING, not style.  With a shared temp the switch end-label is a real
@@ -15560,18 +15560,18 @@ void *func_800277DC(void *a0, SVECTOR800277DC *a1, void *a2, u8 *a3,
 
 extern s32 D_80078D88[];
 
-Ft4_800CBA18 *func_800279AC(SrcQ *src, Vtx8 *vb, s32 unused, Ft4_800CBA18 *prim, s32 n, s32 shift, u32 *ot)
+POLY_FT4 *func_800279AC(SrcQ *src, Vtx8 *vb, s32 unused, POLY_FT4 *prim, s32 n, s32 shift, u32 *ot)
 {
     struct { s32 flag, otz, sz0, sz1, sz2, sz3; } g;
-    Ft4_800CBA18 *p = prim;
+    POLY_FT4 *p = prim;
     s32 m, k;
 
     for (; n != 0; n--, src++) {
         gte_ldv3(&vb[src->i0], &vb[src->i1], &vb[src->i2]);
         gte_rtpt();
-        p->uv0 = src->rgb1;
-        p->uv1 = src->rgb2;
-        p->uv2 = src->rgb3;
+        LOWU(p->u0) = src->rgb1;
+        LOWU(p->u1) = src->rgb2;
+        LOWU(p->u2) = src->rgb3;
         gte_stflg(&g.flag);
         if (g.flag & 0xFFFFEFFF) {
             continue;
@@ -15588,8 +15588,8 @@ Ft4_800CBA18 *func_800279AC(SrcQ *src, Vtx8 *vb, s32 unused, Ft4_800CBA18 *prim,
         if (g.flag & 0xFFFFEFFF) {
             continue;
         }
-        gte_stsxy(&p->xy3);
-        p->uv3 = src->term;
+        gte_stsxy(&p->x3);
+        LOWU(p->u3) = src->term;
         if (D_80078D88[0] & 0x8000) {
             gte_stsz4(&g.sz0, &g.sz1, &g.sz2, &g.sz3);
             m = g.sz2;
@@ -15608,7 +15608,7 @@ Ft4_800CBA18 *func_800279AC(SrcQ *src, Vtx8 *vb, s32 unused, Ft4_800CBA18 *prim,
             gte_avsz4();
             gte_stotz(&g.otz);
         }
-        p->rgb = (src->rgb0 & 0xFFFFFF) | ((u32)src->code << 24);
+        LOWU(p->r0) = (src->rgb0 & 0xFFFFFF) | ((u32)src->code << 24);
         {
             u32 *q = &ot[g.otz >> shift];
             p->tag = (*q & 0xFFFFFF) | 0x09000000;
@@ -15630,9 +15630,9 @@ void func_80027BF0(void)
 
 
 
-extern G3P *func_80027D20(Face2 *f, SVEC2 *verts, SVEC2 *norms, G3P *prims,
+extern POLY_G3 *func_80027D20(Face2 *f, SVEC2 *verts, SVEC2 *norms, POLY_G3 *prims,
                            s32 count, s32 shift, s32 ot);
-extern G4P *func_80027F4C(Face3 *f, SVEC2 *verts, SVEC2 *norms, G4P *prims,
+extern POLY_G4 *func_80027F4C(Face3 *f, SVEC2 *verts, SVEC2 *norms, POLY_G4 *prims,
                            s32 count, s32 shift, s32 ot);
 
 void func_80027C10(void *a0, void *a1, s32 a2)
@@ -15641,22 +15641,22 @@ void func_80027C10(void *a0, void *a1, s32 a2)
     SVEC2 *verts;
     SVEC2 *norms;
     Face2 *f;
-    G3P *p;
+    POLY_G3 *p;
     u32 w0;
     s32 cnt;
     u32 opc;
     u32 masked;
 
     geo = *(void **)((s32)a0 + 0x8);
-    p = *(G3P **)((s32)a0 + 0xC);
+    p = *(POLY_G3 **)((s32)a0 + 0xC);
     verts = *(SVEC2 **)((s32)geo + 0x0);
     norms = *(SVEC2 **)((s32)geo + 0x8);
     f = *(Face2 **)((s32)geo + 0x10);
 
     do {
         w0 = p->tag;
-        cnt = p->rgb0;
-        p = (G3P *)((s32)p + 8);
+        cnt = LOWU(p->r0);
+        p = (POLY_G3 *)((s32)p + 8);
         opc = (w0 >> 24) & 0xFC;
         switch (opc) {
         case 0x30:
@@ -15664,12 +15664,12 @@ void func_80027C10(void *a0, void *a1, s32 a2)
             f = (Face2 *)((s32)f + cnt * 20);
             break;
         case 0x38:
-            func_80027F4C((Face3 *)f, verts, norms, (G4P *)p, cnt, a2, ((GsOT *)a1)->unk4.v0.org);
+            func_80027F4C((Face3 *)f, verts, norms, (POLY_G4 *)p, cnt, a2, ((GsOT *)a1)->unk4.v0.org);
             f = (Face2 *)((s32)f + cnt * 24);
             break;
         }
         masked = w0 & 0xFFFFFF;
-        p = (G3P *)(masked | 0x80000000);
+        p = (POLY_G3 *)(masked | 0x80000000);
     } while (masked != 0);
 }
 
@@ -15690,11 +15690,11 @@ void func_80027C10(void *a0, void *a1, s32 a2)
 extern s16 D_800C7C74;
 extern void func_80028200(s32 a0, s32 a1, s32 a2, s32 a3, s32 stack_arg);
 
-G3P *func_80027D20(Face2 *f, SVEC2 *verts, SVEC2 *norms, G3P *prims,
+POLY_G3 *func_80027D20(Face2 *f, SVEC2 *verts, SVEC2 *norms, POLY_G3 *prims,
                    s32 count, s32 shift, s32 ot)
 {
     struct { s32 flag, opz, sz0, sz1, sz2; } g;
-    G3P *prim;
+    POLY_G3 *prim;
     s32 z;
     s32 w;
     s32 i;
@@ -15749,11 +15749,11 @@ G3P *func_80027D20(Face2 *f, SVEC2 *verts, SVEC2 *norms, G3P *prims,
 extern s16 D_800C7C74;
 extern void func_80028200(s32 a0, s32 a1, s32 a2, s32 a3, s32 stack_arg);
 
-G4P *func_80027F4C(Face3 *f, SVEC2 *verts, SVEC2 *norms, G4P *prims,
+POLY_G4 *func_80027F4C(Face3 *f, SVEC2 *verts, SVEC2 *norms, POLY_G4 *prims,
                    s32 count, s32 shift, s32 ot)
 {
     struct { s32 flag, opz, sz0, sz1, sz2, sz3; } g;
-    G4P *prim;
+    POLY_G4 *prim;
     s32 z;
     s32 w;
     s32 i;
@@ -15773,7 +15773,7 @@ G4P *func_80027F4C(Face3 *f, SVEC2 *verts, SVEC2 *norms, G4P *prims,
                 gte_rtps();
                 gte_stflg(&g.flag);
                 if (!(g.flag & ~0x1000)) {
-                    gte_stsxy(&prim->x3.s);
+                    gte_stsxy(&prim->x3);
                     gte_stsz4(&g.sz0, &g.sz1, &g.sz2, &g.sz3);
                     w = g.sz2;
                     if (g.sz3 < w) { w = g.sz3; }
@@ -15790,7 +15790,7 @@ G4P *func_80027F4C(Face3 *f, SVEC2 *verts, SVEC2 *norms, G4P *prims,
                     gte_strgb3_g3(prim);
                     gte_ldv0(&norms[f->n3]);
                     gte_nccs();
-                    gte_strgb(&prim->rgb3);
+                    gte_strgb(&prim->r3);
                     func_80028200(ot, g.opz, shift, (s32)prim, 0x08000000);
                 }
             }

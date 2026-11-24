@@ -7584,11 +7584,11 @@ void func_80184C68(u8 *v, s32 idx)
     D_800A5E60 = pkt + 0x24;
     ot = (u32 *)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
     pkt[3] = 8;
-    ((G4P *)pkt)->rgb0 = col;
+    LOWU(((POLY_G4 *)pkt)->r0) = col;
     pkt[7] = 0x38;
-    ((G4P *)pkt)->rgb1 = col;
-    ((G4P *)pkt)->rgb2 = col;
-    ((G4P *)pkt)->rgb3 = col;
+    LOWU(((POLY_G4 *)pkt)->r1) = col;
+    LOWU(((POLY_G4 *)pkt)->r2) = col;
+    LOWU(((POLY_G4 *)pkt)->r3) = col;
 
     gte_ldv3(v, v + 8, v + 0x10);
     gte_rtpt();

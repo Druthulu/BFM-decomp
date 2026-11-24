@@ -2461,14 +2461,6 @@ typedef struct {
     /* 0x0008 */ s32 w1;
     /* 0x000c */ s32 w2;
 } Ent_801DFBF8; /* size = 0x10 */
-typedef struct {
-    u32 tag;
-    u32 rgbc;
-    s16 x0, y0; u32 uv0;
-    s16 x1, y1; u32 uv1;
-    s16 x2, y2; u32 uv2;
-    s16 x3, y3; u32 uv3;
-} FT4;
 typedef struct { Blk8L_SC06_027_8017D104 pad; Blk8L_SC06_027_8017D104 a; Blk8L_SC06_027_8017D104 b; } Locs;
 typedef MATRIX M32_8017F154;
 typedef MATRIX M32_80188094;

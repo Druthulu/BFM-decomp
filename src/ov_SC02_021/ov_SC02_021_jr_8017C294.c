@@ -3200,12 +3200,12 @@ s32 func_8017DC10(s32 *a)
     u32 w;
     u32 msk;
     u32 ot;
-    FT4 *p;
+    POLY_FT4 *p;
 
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
 
-    p = (FT4 *)D_800A5E60;
+    p = (POLY_FT4 *)D_800A5E60;
     ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
 
     bot = a[1];
@@ -3262,13 +3262,13 @@ s32 func_8017DC10(s32 *a)
         if (my < -0x78 || !(mny < 0x79)) cull = 1;
         gte_stszotz(&otz);
         if (otz > 0 && cull == 0) {
-            p->rgbc = 0x808080;
+            LOWU(p->r0) = 0x808080;
             ((u8 *)p)[3] = 9;
             ((u8 *)p)[7] = 0x2E;
-            p->uv0 = buf[1] | (buf[3] << 8) | buf[2];
-            p->uv1 = buf[0] | (buf[3] << 8) | (buf[2] + buf[4]);
-            p->uv2 = ((buf[3] + buf[5]) << 8) | buf[2];
-            p->uv3 = ((buf[3] + buf[5]) << 8) | (buf[2] + buf[4]);
+            LOWU(p->u0) = buf[1] | (buf[3] << 8) | buf[2];
+            LOWU(p->u1) = buf[0] | (buf[3] << 8) | (buf[2] + buf[4]);
+            LOWU(p->u2) = ((buf[3] + buf[5]) << 8) | buf[2];
+            LOWU(p->u3) = ((buf[3] + buf[5]) << 8) | (buf[2] + buf[4]);
             idx = otz;
             if (a[8]) idx -= 0x40;
             if (idx < 0) idx = 0;
@@ -3329,13 +3329,13 @@ s32 func_8017DC10(s32 *a)
         if (my < -0x78 || !(mny < 0x79)) cull = 1;
         gte_stszotz(&otz);
         if (otz > 0 && cull == 0) {
-            p->rgbc = 0x808080;
+            LOWU(p->r0) = 0x808080;
             ((u8 *)p)[3] = 9;
             ((u8 *)p)[7] = 0x2E;
-            p->uv0 = buf[1] | (buf[3] << 8) | buf[2];
-            p->uv1 = buf[0] | (buf[3] << 8) | (buf[2] + buf[4]);
-            p->uv2 = ((buf[3] + buf[5]) << 8) | buf[2];
-            p->uv3 = ((buf[3] + buf[5]) << 8) | (buf[2] + buf[4]);
+            LOWU(p->u0) = buf[1] | (buf[3] << 8) | buf[2];
+            LOWU(p->u1) = buf[0] | (buf[3] << 8) | (buf[2] + buf[4]);
+            LOWU(p->u2) = ((buf[3] + buf[5]) << 8) | buf[2];
+            LOWU(p->u3) = ((buf[3] + buf[5]) << 8) | (buf[2] + buf[4]);
             idx = otz;
             if (a[8]) idx -= 0x40;
             msk = 0xFFFFFF;

@@ -1243,13 +1243,6 @@ typedef PrimTag PTag_801EFA40;
 typedef PrimTag PTag_801F1520;
 typedef PrimTag P_TAG_md_MAIN_007_800CF6D0;
 typedef struct {
-    u32 tag;
-    u32 rgb0, xy0;
-    u32 rgb1, xy1;
-    u32 rgb2, xy2;
-    u32 rgb3, xy3;
-} PktGT4_800CB7BC;
-typedef struct {
     /* 0x0000 */ u32 tag;
     /* 0x0004 */ union {
         struct { u32 rgb0; } v0;
@@ -1745,26 +1738,6 @@ typedef struct {
     } unk1C;
 } PolyFT3; /* size = 0x20 */
 typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgbc;
-    /* 0x08 */ u32 xy0;
-    /* 0x0C */ u8  u0;
-    /* 0x0D */ u8  v0;
-    /* 0x0E */ u16 clut;
-    /* 0x10 */ u32 xy1;
-    /* 0x14 */ u8  u1;
-    /* 0x15 */ u8  v1;
-    /* 0x16 */ u16 tpage;
-    /* 0x18 */ u32 xy2;
-    /* 0x1C */ u8  u2;
-    /* 0x1D */ u8  v2;
-    /* 0x1E */ u16 pad_1E;
-    /* 0x20 */ u32 xy3;
-    /* 0x24 */ u8  u3;
-    /* 0x25 */ u8  v3;
-    /* 0x26 */ u16 pad_26;
-} FT4_16F18;
-typedef struct {
     s32 unk00;                  /* 0x00 */
     u32 rgb;                    /* 0x04 */
     u16 n0;                     /* 0x08 */
@@ -1780,27 +1753,6 @@ typedef struct {
 typedef struct {
     void (*fn[3])(void *);
 } FnTbl3;
-typedef Ft4_800CBA18 Ft4;
-typedef struct {                                     /* 0x1C */
-    u32 tag;
-    u32 rgb0;
-    s16 x0, y0;
-    u32 rgb1;
-    s16 x1, y1;
-    u32 rgb2;
-    s16 x2, y2;
-} G3P;
-typedef struct {                                     /* 0x24 */
-    u32 tag;     /* 0x00 */
-    u32 rgb0;    /* 0x04 */
-    union { s16 s; u16 u; } x0, y0; /* u: PG4_80189340 (ov_SC02_000) reads */  /* 0x08 */
-    u32 rgb1;    /* 0x0C */
-    union { s16 s; u16 u; } x1, y1; /* u: PG4_80189340 (ov_SC02_000) reads */  /* 0x10 */
-    u32 rgb2;    /* 0x14 */
-    union { s16 s; u16 u; } x2, y2; /* u: PG4_80189340 (ov_SC02_000) reads */  /* 0x18 */
-    u32 rgb3;    /* 0x1C */
-    union { s16 s; u16 u; } x3, y3; /* u: PG4_80189340 (ov_SC02_000) reads */  /* 0x20 */
-} G4P;
 typedef struct {
     u32 tag;
     u8 r0, g0, b0, code;
@@ -1839,17 +1791,6 @@ typedef struct {
     u16 n2, v2;
     u16 n3, v3;
 } GFace;
-typedef struct {
-    u32 tag;
-    u8 r0, g0, b0, code;
-    u32 xy0;
-    u32 rgb1;
-    u32 xy1;
-    u32 rgb2;
-    u32 xy2;
-    u32 rgb3;
-    u32 xy3;
-} GPolyG4;
 typedef struct {
     /* 0x0 */ u32 xy;
     /* 0x4 */ s16 z;
@@ -2040,17 +1981,6 @@ typedef struct {
 } PolyG4_800D29F8;
 typedef Vec3s Pos800D20C0;
 typedef CVECTOR RGBC;
-typedef struct {            /* 0x24 — POLY_G4 */
-    u32  tag;
-    RGBC c0;
-    u32  xy0;
-    RGBC c1;
-    u32  xy1;
-    RGBC c2;
-    u32  xy2;
-    RGBC c3;
-    u32  xy3;
-} PG4;
 typedef struct Rec12_800_b_2 {
     /* 0x00 */ s32 unk00;
     /* 0x04 */ u16 unk04;
