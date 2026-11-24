@@ -5499,7 +5499,7 @@ void func_8017FD64(s32 arg0)
     u32 ot;
     s32 i;
     u32 *otp;
-    PFT4_FD64 *q;
+    POLY_FT4 *q;
 
     p = (SVECTOR *)D_801C7600;
     func_800547D8(arg0 + 0x10, &mtx);
@@ -5519,8 +5519,8 @@ void func_8017FD64(s32 arg0)
         gte_stszotz(&opz);
         if (!((u16)(sxy[0].vx + 0xA0) < 0x141)) continue;
         if (!((u16)(sxy[0].vy + 0x78) < 0xF1)) continue;
-        q = (PFT4_FD64 *)pkt;
-        q->len = 9;
+        q = (POLY_FT4 *)pkt;
+        setlen(q, 9);
         q->code = 0x2C;
         *(u32 *)&q->x0 = LOWU(sxy[0].vx);
         sxy[2].vx = sxy[0].vx + sxy[1].vx;
@@ -5531,13 +5531,13 @@ void func_8017FD64(s32 arg0)
         q->y2 = sxy[2].vy;
         q->x3 = sxy[2].vx;
         q->y3 = sxy[2].vy;
-        q->r = 0x80;
-        q->g = 0x80;
-        q->b = 0x80;
-        q->uv0 = 0x5C56F030;
-        q->uv1 = 0x19F03F;
-        q->uv2 = 0xFF30;
-        q->uv3 = 0xFF3F;
+        q->r0 = 0x80;
+        q->g0 = 0x80;
+        q->b0 = 0x80;
+        LOWU(q->u0) = 0x5C56F030;
+        LOWU(q->u1) = 0x19F03F;
+        LOWU(q->u2) = 0xFF30;
+        LOWU(q->u3) = 0xFF3F;
         otp = (u32 *)((opz << 2) + ot);
         ((P_TAG_FD64 *)pkt)->b.addr = ((P_TAG_FD64 *)otp)->b.addr;
         ((P_TAG_FD64 *)otp)->b.addr = (u32)pkt;

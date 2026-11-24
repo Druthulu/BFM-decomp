@@ -2998,7 +2998,7 @@ void func_8017DC80(void)
     register u32 mhi __asm__("$23");  // !FAKE: pin $23 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-copy-pref
 
     u32 *otp;
-    PRIM_8017DC80 *poly;
+    POLY_G4 *poly;
     register u8 *q __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-copy-pref
     register u32 qt __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-copy-pref
     u32 ov;
@@ -3027,8 +3027,8 @@ void func_8017DC80(void)
         if (lo >= 2) {
             n = w >> 8;
             if ((*(u16 *)(c - 0x1F) & 0x1000) == 0) {
-                poly = (PRIM_8017DC80 *)func_80010A08(0x24);
-                poly->len = 8;          /* setlen(poly, 8)   */
+                poly = (POLY_G4 *)func_80010A08(0x24);
+                setlen(poly, 8);          /* setlen(poly, 8)   */
                 poly->code = 0x38;      /* setcode POLY_G4   */
                 gte_ldv3(vb, r + 0xC, va);
                 gte_rtpt();
@@ -3125,8 +3125,8 @@ void func_8017DC80(void)
                     }
                 }
             } else {
-                poly = (PRIM_8017DC80 *)func_80010A08(0x14);
-                poly->len = 4;          /* setlen(poly, 4)   */
+                poly = (POLY_G4 *)func_80010A08(0x14);
+                setlen(poly, 4);          /* setlen(poly, 4)   */
                 poly->code = 0x50;      /* setcode LINE_G2   */
                 gte_ldv3(vb, va, va);
                 gte_rtpt();

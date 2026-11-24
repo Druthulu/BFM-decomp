@@ -2139,17 +2139,17 @@ extern u8 D_800A4694[];
 void func_8002F150(s32 arg0) {
 
     Ent30D80 *rec = (Ent30D80 *)D_800A4694 + arg0;
-    F150Slot *slots = (F150Slot *)(D_800A4694 + 0x2F4);
+    Ent30D80 *slots = (Ent30D80 *)(D_800A4694 + 0x2F4);
     s32 i;
     s32 val;
 
     for (i = 0, val = -0x18; i < 8; i++) {
         if (rec->unkC.v1.flg[i]) {
-            slots[i].u28 = slots[i].u20 - 0x100;
-            slots[i].u37 |= 1;
-            slots[i].u30 = 0;
-            slots[i].u38 = 0;
-            slots[i].u2C = val;
+            slots[i].unk1C.f.unk28.val = slots[i].unk1C.f.unk20 - 0x100;
+            slots[i].unk37 |= 1;
+            slots[i].unk1C.f.unk30 = 0;
+            slots[i].unk38.v0.unk38 = 0;
+            slots[i].unk1C.f.unk2C.val = val;
         }
     }
 }
@@ -2160,17 +2160,17 @@ extern u8 D_800A4694[];
 
 void func_8002F1CC(s32 arg0) {
     Ent30D80 *sp = (Ent30D80 *)D_800A4694 + arg0;
-    F1ccSlot *slots = (F1ccSlot *)(D_800A4694 + 0x2F4);
+    Ent30D80 *slots = (Ent30D80 *)(D_800A4694 + 0x2F4);
     s32 i;
     s32 val;
 
     for (i = 0, val = 0x18; i < 8; i++) {
         if (sp->unkC.v1.flg[i]) {
-            slots[i].u28 = slots[i].u20 + 0x100;
-            slots[i].u37 |= 1;
-            slots[i].u30 = 0;
-            slots[i].u38 = 0;
-            slots[i].u2C = val;
+            slots[i].unk1C.f.unk28.val = slots[i].unk1C.f.unk20 + 0x100;
+            slots[i].unk37 |= 1;
+            slots[i].unk1C.f.unk30 = 0;
+            slots[i].unk38.v0.unk38 = 0;
+            slots[i].unk1C.f.unk2C.val = val;
         }
     }
 }
@@ -2185,7 +2185,7 @@ void func_8002F248(s32 arg0, s32 arg1) {
     s32 i;
     s32 idx;
     Ent30D80 *rec;
-    F1ccSlot *slots;
+    Ent30D80 *slots;
 
     switch (*(u8 *)(arg0 + 3)) {
     case 0:
@@ -2212,14 +2212,14 @@ void func_8002F248(s32 arg0, s32 arg1) {
         idx = func_800331D4(0x95C);
         if (idx) {
             rec = (Ent30D80 *)D_800A4694 + idx;
-            slots = (F1ccSlot *)(D_800A4694 + 0x2F4);
+            slots = (Ent30D80 *)(D_800A4694 + 0x2F4);
             for (i = 0; i < 8; i++) {
                 if (rec->unkC.v1.flg[i]) {
-                    slots[i].u30 = 0;
-                    slots[i].u38 = 0;
-                    slots[i].u2C = -0x18;
-                    slots[i].u28 = slots[i].u20 - 0x100;
-                    slots[i].u37 |= 1;
+                    slots[i].unk1C.f.unk30 = 0;
+                    slots[i].unk38.v0.unk38 = 0;
+                    slots[i].unk1C.f.unk2C.val = -0x18;
+                    slots[i].unk1C.f.unk28.val = slots[i].unk1C.f.unk20 - 0x100;
+                    slots[i].unk37 |= 1;
                 }
             }
         }
@@ -2228,14 +2228,14 @@ void func_8002F248(s32 arg0, s32 arg1) {
         idx = func_800331D4(0x95C);
         if (idx) {
             rec = (Ent30D80 *)D_800A4694 + idx;
-            slots = (F1ccSlot *)(D_800A4694 + 0x2F4);
+            slots = (Ent30D80 *)(D_800A4694 + 0x2F4);
             for (i = 0; i < 8; i++) {
                 if (rec->unkC.v1.flg[i]) {
-                    slots[i].u30 = 0;
-                    slots[i].u38 = 0;
-                    slots[i].u2C = 0x18;
-                    slots[i].u28 = slots[i].u20 + 0x100;
-                    slots[i].u37 |= 1;
+                    slots[i].unk1C.f.unk30 = 0;
+                    slots[i].unk38.v0.unk38 = 0;
+                    slots[i].unk1C.f.unk2C.val = 0x18;
+                    slots[i].unk1C.f.unk28.val = slots[i].unk1C.f.unk20 + 0x100;
+                    slots[i].unk37 |= 1;
                 }
             }
         }
@@ -5941,7 +5941,7 @@ void func_8003388C(Ent30D80 *arg, s32 arg1)
     s32 pad[4];
     Ent30D80 *e;
     Cmd388C *cmd;
-    Chan388C *ch;
+    Ent30D80 *ch;
     Voice388C *vo;
     Ramp388C *r;
     B12 *b;
@@ -6194,7 +6194,7 @@ void func_8003388C(Ent30D80 *arg, s32 arg1)
     if (bank < 0) {
         goto after;
     }
-    ch = (Chan388C *)(D_800A4988 + vi * 0x54);
+    ch = (Ent30D80 *)(D_800A4988 + vi * 0x54);
     vo = (Voice388C *)(D_800A4988 + 0x2A0 + vi * 0x48);
     if ((lvl & 0x80) == 0) {
         b = &D_8006A970[bank][cmd->unk0B];
@@ -6218,23 +6218,23 @@ void func_8003388C(Ent30D80 *arg, s32 arg1)
     }
 
     vo->unk44 = 1;
-    vo->unk40 = ch->unk0A;
+    vo->unk40 = ch->unkA.v0.unk0A.u;
     vo->unk45 = 0;
     ch->unk4C = 0;
-    ch->unk4A = 0x7FFF;
+    ch->unk4A.u = 0x7FFF;
     ch->unk4D = 0;
-    ch->unk00 = 0;
-    ch->unk04 = 0;
+    ch->unk00.val = 0;
+    ch->unk4.val = 0;
     ch->unk08 = cmd->unk04;
-    ch->unk0C = cmd->unk0B;
-    ch->unk0E = lvl;
+    ch->unkC.v0.unkC.h.lo = cmd->unk0B;
+    ch->unkC.v0.unkC.h.hi = lvl;
     ch->unk36 = 0;
-    ch->unk10 = bank;
-    ch->unk14 = cmd->unk10;
+    ch->unkC.v0.unk10.h.lo = bank;
+    ch->unkC.v0.unk14.val = cmd->unk10;
     tmp9 = cmd->unk09;
-    ch->unk35 = tmp9;
+    ch->unk34.b.b1 = tmp9;
     lvl = tmp9;
-    ch->unk52 = lvl;
+    ch->unk52.b.b0 = lvl;
     if (e->unk38.v0.unk38 != 0 && lvl != 0) {
         sum = lvl + e->unk38.v0.unk38;
         if ((u8)sum < 0x42) {
@@ -6248,22 +6248,22 @@ void func_8003388C(Ent30D80 *arg, s32 arg1)
     }
 
     t24 = cmd->unk06 + e->unk52.s;
-    ch->unk40 = func_800342E8;
-    ch->unk44 = arg1;
+    ch->unk38.v0.unk40.v3.unk40 = func_800342E8;
+    ch->unk44.val = arg1;
     ch->unk4E = 0x85;
-    ch->unk53 = 0;
-    ch->unk24 = t24;
-    ch->unk12 = cmd->unk02;
+    ch->unk52.b.b1 = 0;
+    ch->unk1C.f.unk24.val = t24;
+    ch->unkC.v0.unk10.h.hi = cmd->unk02;
     ch->unk4F = 0;
-    ch->unk48 = 0;
+    ch->unk48.s = 0;
     arg->unk38.v1.flg[vi] = 1;
     func_800316F8((s32)ch);
 
-    vo->unk00 = D_80073140[ch->unk0A];
+    vo->unk00 = D_80073140[ch->unkA.v0.unk0A.u];
     t18 = vo->unk18;
     base = (t18 & 0xFF00) + ((s8)t18 * 2);
     base -= 0x3C00;
-    d = ch->unk24;
+    d = ch->unk1C.f.unk24.val;
     d -= base;
     if (d >= 0x5300) {
         res2 = 0x3FFF;
@@ -6285,7 +6285,7 @@ void func_8003388C(Ent30D80 *arg, s32 arg1)
         amt = amt * 112;
         amt = amt >> 7;
     }
-    ch->unk34 = amt;
+    ch->unk34.b.b0 = amt;
     m = D_8006AA30[amt];
     m = m * D_800A4EFA;
     m = m >> 7;

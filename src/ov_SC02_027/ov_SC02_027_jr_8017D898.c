@@ -4143,7 +4143,7 @@ void func_80180B3C(s32 a0)
     u8 *obj;
     u32 w;
     u32 tp;
-    Ft4_80180B3C *pkt;
+    POLY_FT4 *pkt;
     u32 *ot;
     u32 x;
     u32 y;
@@ -4202,9 +4202,9 @@ void func_80180B3C(s32 a0)
 
     tp = (w >> 24) & 3;
     shift = 2 - tp;
-    pkt = (Ft4_80180B3C *)D_800A5E60;
+    pkt = (POLY_FT4 *)D_800A5E60;
     D_800A5E60 += 0x28;
-    pkt->tag.b.len = 9;
+    setlen(pkt, 9);
     pkt->code = 0x2C;
     ot = (u32 *)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
     x = ((Unkstruct_80185810 *)frame)->unk4;

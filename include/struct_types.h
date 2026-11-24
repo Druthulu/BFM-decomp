@@ -849,6 +849,9 @@ typedef struct {
 } Blk16_8018A8B8; /* size = 0x10 */
 typedef Blk16_8018A8B8 Blk16;
 typedef struct { u32 addr : 24; u32 len : 8; u8 r0, g0, b0, code; } P_TAG;
+/* PsyQ libgpu.h setlen/getlen: the packet length byte (+3) is read and written through the tag word as P_TAG (T21.c17) */
+#define setlen(p, _len) (((P_TAG *)(p))->len = (u8)(_len))
+#define getlen(p) (u8)(((P_TAG *)(p))->len)
 typedef MATRIX Blk32;
 typedef struct {
     /* 0x0000 */ union {
@@ -1047,16 +1050,6 @@ typedef struct {
     /* 0x0010 */ u32 xy2;
 } F3_27058_t; /* size = 0x14 */
 typedef struct {
-    u8  addr[3];
-    u8  len;
-    u8  r0, g0, b0, code;
-    s16 x0, y0;
-    s16 x1, y1;
-    s16 x2, y2;
-    s16 x3, y3;
-} F4_80016450;
-typedef F4_80016450 F4_801AB21C;
-typedef struct {
     /* 0x00 */ u32 pad;
     /* 0x04 */ u32 rgb;
     /* 0x08 */ u16 n;
@@ -1129,18 +1122,6 @@ typedef struct {                                     /* 0x1C */
     u16 v2;      /* 0x1A */
 } FaceT3;
 typedef struct { void (*fn)(void); } FnEntry;
-typedef struct {          /* libgpu POLY_FT4, 0x28 bytes */
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u32 rgb;
-    /* 0x08 */ u32 xy0;
-    /* 0x0C */ u32 uv0;
-    /* 0x10 */ u32 xy1;
-    /* 0x14 */ u32 uv1;
-    /* 0x18 */ u32 xy2;
-    /* 0x1C */ u32 uv2;
-    /* 0x20 */ u32 xy3;
-    /* 0x24 */ u32 uv3;
-} Ft4_800CBA18;
 typedef struct {
     /* 0x0000 */ u32 tag;
     /* 0x0004 */ union {
@@ -1585,35 +1566,6 @@ typedef struct {
     /* 0x07 */ u8  pad07;
 } Ramp388C;
 typedef struct {
-    /* 0x00 */ s32 unk00;
-    /* 0x04 */ s32 unk04;
-    /* 0x08 */ u16 unk08;
-    /* 0x0A */ u16 unk0A;
-    /* 0x0C */ u16 unk0C;
-    /* 0x0E */ u16 unk0E;
-    /* 0x10 */ u16 unk10;
-    /* 0x12 */ u16 unk12;
-    /* 0x14 */ s32 unk14;
-    /* 0x18 */ u8  pad18[0x0C];
-    /* 0x24 */ s32 unk24;
-    /* 0x28 */ u8  pad28[0x0C];
-    /* 0x34 */ u8  unk34;
-    /* 0x35 */ u8  unk35;
-    /* 0x36 */ u8  unk36;
-    /* 0x37 */ u8  pad37[9];
-    /* 0x40 */ void (*unk40)(u8 *, s32);
-    /* 0x44 */ s32 unk44;
-    /* 0x48 */ u16 unk48;
-    /* 0x4A */ u16 unk4A;
-    /* 0x4C */ u8  unk4C;
-    /* 0x4D */ u8  unk4D;
-    /* 0x4E */ u8  unk4E;
-    /* 0x4F */ u8  unk4F;
-    /* 0x50 */ u8  pad50[2];
-    /* 0x52 */ u8  unk52;
-    /* 0x53 */ u8  unk53;
-} Chan388C;
-typedef struct {
     /* 0x00 */ u16 unk00;
     /* 0x02 */ u16 unk02;
     /* 0x04 */ u16 unk04;
@@ -1692,19 +1644,6 @@ typedef struct {
     /* 0x0026 */ u16 unk26;
     /* 0x0028 */ s32 unk28;
 } Dst; /* size = 0x2c */
-typedef struct F1ccSlot {
-    u8 pad[0x20];
-    u32 u20;
-    u32 u24;
-    u32 u28;
-    u32 u2C;
-    u16 u30;
-    u8 mid[5];
-    u8 u37;
-    u8 u38;
-    u8 tail[0x1B];
-} F1ccSlot;
-typedef F1ccSlot F150Slot;
 typedef struct {
     /* 0x0000 */ u32 tag;
     /* 0x0004 */ union {
@@ -1829,7 +1768,18 @@ typedef struct {
 typedef struct {
     /* 0x0000 */ u32 w[8];
 } Blk32_801898F4; /* size = 0x20 */
-typedef Ft4_800CBA18 LineG4_80016C28;
+typedef struct {
+    u32 tag;
+    u8 r0, g0, b0, code;
+    s16 x0, y0;
+    u8 r1, g1, b1, pad_F;
+    s16 x1, y1;
+    u8 r2, g2, b2, pad_17;
+    s16 x2, y2;
+    u8 r3, g3, b3, pad_1F;
+    s16 x3, y3;
+    u32 pad_24;
+} LINE_G4;              /* libgpu LINE_G4 (T21.c17: SetLineG4 packet of main func_80016C28); SDK p1..p3/pad spelled by offset (pad-name invariant) */
 typedef MATRIX MATRIX_8001EFE0;
 typedef struct {
     /* 0x50 */
@@ -1922,7 +1872,7 @@ typedef struct Ent30D80 {
     /* 0x0034 */ union { u16 u; s16 s; struct { u8 b0; u8 b1; } b; } unk34;
     /* 0x0036 */ u8 unk36;
     /* 0x0037 */ u8 unk37;
-    /* 0x0038 */ union { struct { u8 unk38; u8 unk39; s16 unk3A; s16 unk3C; u8 pad3E[0x2]; union { struct { void (*unk40)(s32, s32); } v0; struct { s32 unk0; } v1; struct { u32 unk0; } v2; } unk40; } v0; struct { u8 pad38[0x2]; u8 flg[8]; u8 pad42[0x2]; } v1; } unk38;
+    /* 0x0038 */ union { struct { u8 unk38; u8 unk39; s16 unk3A; s16 unk3C; u8 pad3E[0x2]; union { struct { void (*unk40)(s32, s32); } v0; struct { s32 unk0; } v1; struct { u32 unk0; } v2; struct { void (*unk40)(u8 *, s32); } v3; } unk40; } v0; struct { u8 pad38[0x2]; u8 flg[8]; u8 pad42[0x2]; } v1; } unk38;
     /* 0x0044 */ union { s32 val; u32 *p; } unk44;
     /* 0x0048 */ union { s16 s; u8 b; } unk48;
     /* 0x004a */ union { u16 u; s16 s; } unk4A;

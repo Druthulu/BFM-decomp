@@ -4933,7 +4933,7 @@ void func_80188C04(void *ent, void *spr, u32 *q, u32 *ot)
     extern u8 *D_800A5E60;
     register s32 zr __asm__("$0");  // !FAKE: pin $0 — NEEDED DIFFERS (P36 rung B tus9) wall:flow-unused-result
 
-    Ft4_80188C04 *poly;
+    POLY_FT4 *poly;
     Drm_80188C04 *dm;
     s32 vtx;
     u32 flags;
@@ -4946,7 +4946,7 @@ void func_80188C04(void *ent, void *spr, u32 *q, u32 *ot)
     s32 i, m;
     u32 b;
 
-    poly = (Ft4_80188C04 *)D_800A5E60;
+    poly = (POLY_FT4 *)D_800A5E60;
     fl = CAST_SIGN(u16, (s32)ent, 0x1E) & 0x8000;
     flags = ((Unkstruct_801887E8 *)ent)->head.unk4.u;
     tp = (flags >> 24) & 3;
@@ -4992,7 +4992,7 @@ void func_80188C04(void *ent, void *spr, u32 *q, u32 *ot)
     for (; i < 13; i += 2, poly++) {
         s32 k = (i - 1) * 4;
         __asm__ __volatile__("" ::"r"(i));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B tus9) wall:flow-unused-result
-        poly->tag.b.len = 9;
+        setlen(poly, 9);
         poly->code = code;
         poly->tpage = tpage;
         poly->u2 = su;

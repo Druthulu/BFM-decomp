@@ -414,22 +414,6 @@ typedef D_87298 Rec801466F0;
 
 /* --- lift_types.py fleet lift --- */
 typedef PrimTag PTag_801833F0;
-typedef struct {
-    PTag_801833F0 tag;
-    u8 r0, g0, b0, code;
-    u16 x0, y0;
-    u8 u0, v0;
-    u16 clut;
-    u16 x1, y1;
-    u8 u1, v1;
-    u16 tpage;
-    u16 x2, y2;
-    u8 u2, v2;
-    u16 pad_1E;
-    u16 x3, y3;
-    u8 u3, v3;
-    u16 pad_26;
-} Ft4_801833F0;
 
 /* --- lift_types.py fleet lift --- */
 typedef Blk16_8018A8B8 B16_801841C8;
@@ -767,14 +751,11 @@ typedef Ctl_8018A550 Ctl_8018A550_801878A8;
 typedef PrimTag PTag_80140D68;
 typedef PrimTag PTag_8018478C;
 typedef DrTpage Drm_8018478C;
-typedef Ft4_801833F0 Ft4_8018478C;
 typedef PrimTag PTag_8018893C;
 typedef PrimTag PTag_80188C04;
 typedef DrTpage Drm_80188C04;
-typedef Ft4_801833F0 Ft4_80188C04;
 typedef PrimTag PTag_8018B028;
 typedef DrTpage Drm_8018B028;
-typedef Ft4_801833F0 Ft4_8018B028;
 typedef PrimTag PTag_8018B23C;
 typedef PrimTag PTag_8018B23C_8018234C;
 typedef PrimTag PTag_8018B23C_80182498;
@@ -791,7 +772,6 @@ typedef PrimTag PTag_8018B23C_8018EBCC;
 typedef PrimTag PTag_8018BCD4;
 typedef PrimTag PTag_8018BED0;
 typedef DrTpage Drm_8018BED0;
-typedef Ft4_801833F0 Ft4_8018BED0;
 typedef P P_801820E0;
 typedef P P_8018222C;
 typedef P P_8018278C;
@@ -1651,29 +1631,9 @@ typedef POLY_FT4 PFT4_C974;
 typedef POLY_FT4 PFT4_CF90;
 typedef POLY_FT4 PFT4_D538;
 typedef POLY_FT4 PFT4_DF98;
-typedef struct {
-    u8  b0, b1, b2, len;
-    u8  r, g, b, code;
-    u16 x0, y0; u32 uv0;
-    u16 x1, y1; u32 uv1;
-    u16 x2, y2; u32 uv2;
-    u16 x3, y3; u32 uv3;
-} PFT4_FD64;
-typedef struct {
-    u8  t0, t1, t2, len;   /* 0x00  P_TAG      */
-    u8  r0, g0, b0, code;  /* 0x04             */
-    s16 x0, y0;            /* 0x08             */
-    u8  r1, g1, b1, p1;    /* 0x0C             */
-    s16 x1, y1;            /* 0x10             */
-    u8  r2, g2, b2, p2;    /* 0x14             */
-    s16 x2, y2;            /* 0x18             */
-    u8  r3, g3, b3, p3;    /* 0x1C             */
-    s16 x3, y3;            /* 0x20 -> 0x24     */
-} PRIM_8017DC80;
 typedef PrimTag PTAG_85910;
 typedef PrimTag PTag_8017FD50;
 typedef PrimTag PTag_80180B3C;
-typedef Ft4_801833F0 Ft4_80180B3C;
 typedef PrimTag PTag_80181E04;
 typedef PrimTag PTag_801843D8;
 typedef PrimTag PTag_801843D8_80183438;

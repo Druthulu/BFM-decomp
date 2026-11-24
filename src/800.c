@@ -3019,13 +3019,13 @@ extern u8 guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess
 void func_80016450(s32 a0, s32 a1)
 {
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");   /* block scope: engine_core.h's DEFINE_ macros declare this symbol scalar inside their own bodies */
-    F4_80016450 *p;
+    POLY_F4 *p;
     u32 *ot;
     s32 idx;
 
-    p = (F4_80016450 *)func_80010A08(0x18);
+    p = (POLY_F4 *)func_80010A08(0x18);
 
-    p->len = 5;
+    setlen(p, 5);
     p->code = 0x2A;
     p->r0 = p->g0 = p->b0 = a0;
     p->x0 = p->x2 = -160;
@@ -3408,7 +3408,7 @@ void func_80016B60(Src_80016B60 *arg0, s32 arg1)
  /* 0x28 */
 
 extern s32 func_80010A08(s32);
-extern void SetLineG4(LineG4_80016C28 *p);
+extern void SetLineG4(LINE_G4 *p);
 extern void func_80017E8C(s32 arg0);
 extern void func_80018094(void *p, s32 otz, u32 flags);
 
@@ -3421,28 +3421,28 @@ extern void func_80018094(void *p, s32 otz, u32 flags);
 
 void func_80016C28(Src_80016C28 *arg0, s32 arg1)
 {
-    LineG4_80016C28 *p;
+    LINE_G4 *p;
     s32 flag;
     s32 flag2;
     s32 otz;
 
-    p = (LineG4_80016C28 *)func_80010A08(0x28);
+    p = (LINE_G4 *)func_80010A08(0x28);
     SetLineG4(p);
-    p->rgb = arg0->unk20.v0.unk20.v0.rgb0.u;
-    p->uv0 = arg0->unk20.v0.unk24.v0.rgb1.u;
-    p->uv1 = arg0->unk20.v0.unk28.v0.rgb2.u;
-    p->uv2 = arg0->unk20.v0.unk2C.v0.rgb3.u;
+    LOWU(p->r0) = arg0->unk20.v0.unk20.v0.rgb0.u;
+    LOWU(p->r1) = arg0->unk20.v0.unk24.v0.rgb1.u;
+    LOWU(p->r2) = arg0->unk20.v0.unk28.v0.rgb2.u;
+    LOWU(p->r3) = arg0->unk20.v0.unk2C.v0.rgb3.u;
     func_80017E8C(arg1);
 
     gte_ldv3(&arg0->unk0.v0.v[0], &arg0->unk0.v0.v[1], &arg0->unk0.v0.v[2]);
     gte_rtpt();
     gte_stflg(&flag);
-    gte_stsxy3(&p->xy0, &p->xy1, &p->xy2);
+    gte_stsxy3(&p->x0, &p->x1, &p->x2);
     gte_ldv0(&arg0->unk0.v0.v[3]);
     gte_rtps();
     gte_stflg(&flag2);
     flag |= flag2;
-    gte_stsxy(&p->xy3);
+    gte_stsxy(&p->x3);
     gte_avsz4();
     gte_stotz(&otz);
 

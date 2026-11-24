@@ -7470,13 +7470,13 @@ void func_801AB21C(s32 a0, s32 a1, s32 a2, s32 a3)
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
     extern u8 guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
 
-    F4_801AB21C *p;
+    POLY_F4 *p;
     u32 *ot;
     s32 idx;
 
-    p = (F4_801AB21C *)func_80010A08(0x18);
+    p = (POLY_F4 *)func_80010A08(0x18);
 
-    p->len = 5;
+    setlen(p, 5);
     p->code = 0x2A;
     p->r0 = a1;
     p->g0 = a2;
