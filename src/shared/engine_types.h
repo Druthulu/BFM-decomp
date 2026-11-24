@@ -1226,8 +1226,14 @@ typedef struct {
 typedef Col4_8017F8BC Col4_8017D878;
 typedef Col4_8017F8BC Col4_8017F2FC;
 typedef Col4_8017F8BC Col4_80181574;
+/* T21.c21: one func_801800B8 event step (ov_SC06_006 lists, e.g. D_80185964): actor index (-1 ends the list), op 0..3, arg; split from Rec8_801A026C */
+typedef struct {
+    /* 0x0 */ s16 actor;
+    /* 0x2 */ s16 op;
+    /* 0x4 */ s32 arg;
+} Step801800B8;
 typedef struct {            /* own record (T20.c16; was an OtBlk_80180894 alias): func_801800B8 arg0, ov_SC06_006 (0x14) */
-    /* 0x0000 */ u32 *unk0;
+    /* 0x0000 */ Step801800B8 *unk0;
     /* 0x0004 */ s32 b[4];
 } Ctl801800B8;
 typedef Col4_8017F8BC Cv_8017F074;
@@ -1407,7 +1413,6 @@ typedef struct {
     s32 unk1AC;
 } Obj_80189244;
 typedef MATRIX Oct_801852BC;
-typedef struct { s32 flag; u16 xy[2]; s32 sp1c; } Out_8017E910;
 typedef struct { u16 xy[2]; s32 sp1c; s32 flag; } Out_8017EC34;
 typedef Unkstruct_8018234C PF3_C59C;
 typedef Unkstruct_8018234C PF3_C6F4;
@@ -1599,6 +1604,8 @@ typedef Unkstruct_801343C4 SV_80181740;
 typedef SVECTOR SV_80181824;
 typedef SVECTOR SV_80181850;
 typedef SVECTOR SV_8018209C;
+/* T21.c21: func_8018209C (ov_SC02_017) GTE outputs res: sxy (gte_stsxy) + flag (gte_stflg); split from Rec8_801A026C (a DVECTOR + s32 local split moves flag: wall) */
+typedef struct { DVECTOR sxy; s32 flag; } Gte_8018209C;
 typedef SVECTOR SV_80182494;
 typedef SVECTOR SV_80182CB8;
 typedef SVECTOR SV_80182D80;

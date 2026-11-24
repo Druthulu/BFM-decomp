@@ -5181,7 +5181,7 @@ s32 func_8018209C_impl(void *arg0)
 {
     SV_8018209C vin;
     SV_8018209C w;
-    Rec8_801A026C res;
+    Gte_8018209C res;
     s32 t;
 
     guess_RotTransSVWithObjMatrix((s32)arg0, (s32)D_8018E56C, (s32)&vin);
@@ -5189,31 +5189,31 @@ s32 func_8018209C_impl(void *arg0)
     gte_SetTransMatrix(&guess_g_CameraWsMatrix);
     gte_ldv0(&vin);
     gte_rtps();
-    gte_stsxy(&res.a);
-    gte_stflg(&res.c);
-    if (res.c & 0xFFFFEFFF) {
+    gte_stsxy(&res.sxy);
+    gte_stflg(&res.flag);
+    if (res.flag & 0xFFFFEFFF) {
         return 0;
     }
-    t = res.a;
+    t = res.sxy.vx;
     if (t < 0) {
         t = -t;
     }
-    if (t >= 0xAB || (res.b >= 0 ? res.b >= 0x83 : -res.b >= 0x83)) {
+    if (t >= 0xAB || (res.sxy.vy >= 0 ? res.sxy.vy >= 0x83 : -res.sxy.vy >= 0x83)) {
         w.vx = CAST_NONSTRUCT(u16, (s32)arg0, 6);
         w.vy = CAST_NONSTRUCT(u16, (s32)arg0, 0xA);
         w.vz = CAST_NONSTRUCT(u16, (s32)arg0, 0xE);
         gte_ldv0(&w);
         gte_rtps();
-        gte_stsxy(&res.a);
-        gte_stflg(&res.c);
-        if (res.c & 0xFFFFEFFF) {
+        gte_stsxy(&res.sxy);
+        gte_stflg(&res.flag);
+        if (res.flag & 0xFFFFEFFF) {
             return 0;
         }
-        t = res.a;
+        t = res.sxy.vx;
         if (t < 0) {
             t = -t;
         }
-        if (t >= 0x105 || (res.b >= 0 ? res.b >= 0x8D : -res.b >= 0x8D)) {
+        if (t >= 0x105 || (res.sxy.vy >= 0 ? res.sxy.vy >= 0x8D : -res.sxy.vy >= 0x8D)) {
             return 0;
         }
     }

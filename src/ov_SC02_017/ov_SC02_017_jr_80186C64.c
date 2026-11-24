@@ -3442,7 +3442,8 @@ extern s16 D_801E11DC;
 
 
 void func_80187298(s32 a0) {
-    D_87298 d;
+    SVECTOR pos;
+    VECTOR dv;
     s32 t;
     s32 v1;
     s32 p;
@@ -3450,13 +3451,13 @@ void func_80187298(s32 a0) {
 
     switch (((Unkstruct_801202A0 *)a0)->unk34.u) {
     case 0:
-        d.x = (u16)guess_g_PlayerPosX;
-        d.z = (u16)guess_g_PlayerPosZ;
-        d.vx = CAST_SIGN(s16, a0, 6) - (s32)(s16)guess_g_PlayerPosX;
-        d.vy = 0;
-        d.vz = CAST_SIGN(s16, a0, 0xE) - (s32)(s16)guess_g_PlayerPosZ;
-        Square0(&d.vx, &d.vx);
-        if (0x10000 < d.vx + d.vz) return;
+        pos.vx = guess_g_PlayerPosX;
+        pos.vz = guess_g_PlayerPosZ;
+        dv.vx = CAST_SIGN(s16, a0, 6) - (s32)(s16)guess_g_PlayerPosX;
+        dv.vy = 0;
+        dv.vz = CAST_SIGN(s16, a0, 0xE) - (s32)(s16)guess_g_PlayerPosZ;
+        Square0(&dv.vx, &dv.vx);
+        if (0x10000 < dv.vx + dv.vz) return;
         if (func_8012E778(a0, 0xA000C8) != 0) return;
         ((Unkstruct_801202A0 *)a0)->unk34.u = ((Unkstruct_801202A0 *)a0)->unk34.u + 1;
         guess_ClearVelocityAndSetGravity(a0);

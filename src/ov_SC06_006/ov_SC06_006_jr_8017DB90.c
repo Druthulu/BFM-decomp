@@ -4225,7 +4225,7 @@ extern s16 D_80185870[];
 extern s32 D_801858A8[];
 
 void func_801800B8(void *a0) {
-    Rec8_801A026C *p;
+    Step801800B8 *p;
     u8 *obj;
     s32 t;
     s32 u;
@@ -4252,9 +4252,9 @@ void func_801800B8(void *a0) {
     guess_UpdateCamera();
 
     p = ((Ctl801800B8 *)a0)->unk0;
-    while (p->a != -1) {
-        obj = D_801F80AC[p->a];
-        switch (p->b) {
+    while (p->actor != -1) {
+        obj = D_801F80AC[p->actor];
+        switch (p->op) {
         case 0:
             guess_HideObjectModel(obj);
             ((Unkstruct_801202A0 *)obj)->unk98.s = 0;
@@ -4262,18 +4262,18 @@ void func_801800B8(void *a0) {
             break;
         case 1:
             guess_ShowObjectModel(obj);
-            func_801802A0((s32)obj, p->c,
+            func_801802A0((s32)obj, p->arg,
                           D_80185870[((Unkstruct_801202A0 *)obj)->unk70.s],
                           D_801858A8[((Unkstruct_801202A0 *)obj)->unk70.s]);
             ((Unkstruct_801202A0 *)obj)->unk34.u = 1;
             break;
         case 2:
             guess_ShowObjectModel(obj);
-            guess_StartActorSequence((s32)obj, (void *)p->c);
+            guess_StartActorSequence((s32)obj, (void *)p->arg);
             ((Unkstruct_801202A0 *)obj)->unk34.u = 2;
             break;
         case 3:
-            ((Unkstruct_801202A0 *)obj)->blkDC.f.unkDC.val = p->c;
+            ((Unkstruct_801202A0 *)obj)->blkDC.f.unkDC.val = p->arg;
             break;
         }
         p++;

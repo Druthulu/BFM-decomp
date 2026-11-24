@@ -631,7 +631,7 @@
 {"k":"type","kind":"typedef","path":"/bfm/Col4_8017F2FC","base":"/bfm/Col4_8017F8BC"}
 {"k":"type","kind":"typedef","path":"/bfm/Col4_8017F8BC","base":"/bfm/CVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Col4_80181574","base":"/bfm/Col4_8017F8BC"}
-{"k":"type","kind":"struct","path":"/bfm/Ctl801800B8","size":20,"packed":false,"fields":[{"off":0,"len":4,"name":"unk0","type":"/bfm/u32 *","comment":null},{"off":4,"len":16,"name":"b","type":"/bfm/s32[4]","comment":null}]}
+{"k":"type","kind":"struct","path":"/bfm/Ctl801800B8","size":20,"packed":false,"fields":[{"off":0,"len":4,"name":"unk0","type":"/bfm/Step801800B8 *","comment":null},{"off":4,"len":16,"name":"b","type":"/bfm/s32[4]","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/Ctl_8018A550","size":52,"packed":false,"fields":[{"off":0,"len":4,"name":"f0","type":"/bfm/Ctl_8018A550__f0","comment":null},{"off":4,"len":16,"name":"ids","type":"/bfm/s16[8]","comment":null},{"off":20,"len":32,"name":"unk14","type":"/bfm/Ctl_8018A550__unk14","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/Ctl_8018A550_801878A8","base":"/bfm/Ctl_8018A550"}
 {"k":"type","kind":"union","path":"/bfm/Ctl_8018A550__f0","size":4,"packed":false,"fields":[{"len":4,"name":"w","type":"/bfm/s32","comment":null},{"len":4,"name":"h","type":"/bfm/Ctl_8018A550__f0__h","comment":null}]}
@@ -883,6 +883,7 @@
 {"k":"type","kind":"struct","path":"/bfm/GsOT__unk4__v0","size":4,"packed":false,"fields":[{"off":0,"len":4,"name":"org","type":"/bfm/GsOT_TAG *","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/GsOT__unk4__v1","size":4,"packed":false,"fields":[{"off":0,"len":4,"name":"unk0","type":"/bfm/u32 *","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/Gs_80078E78","base":"/bfm/Unkstruct_80078E78"}
+{"k":"type","kind":"struct","path":"/bfm/Gte_8018209C","size":8,"packed":false,"fields":[{"off":0,"len":4,"name":"sxy","type":"/bfm/DVECTOR","comment":null},{"off":4,"len":4,"name":"flag","type":"/bfm/s32","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/H16","size":2,"packed":false,"fields":[{"off":0,"len":2,"name":"h","type":"/bfm/u16","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/H2","base":"/bfm/H16"}
 {"k":"type","kind":"typedef","path":"/bfm/Hd4a4","base":"/bfm/Unkstruct_8017D2A4"}
@@ -1067,7 +1068,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/MatEntry_80187B04","base":"/bfm/MatEntry"}
 {"k":"type","kind":"typedef","path":"/bfm/Mat_800CB658","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/Mat_80187A04","base":"/bfm/MATRIX"}
-{"k":"type","kind":"struct","path":"/bfm/Mid","size":24,"packed":false,"fields":[{"off":0,"len":16,"name":"gray","type":"/bfm/u32[4]","comment":null},{"off":16,"len":4,"name":"code","type":"/bfm/u32","comment":null},{"off":20,"len":1,"name":"bmode","type":"/bfm/u8","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/Morph_8017DC1C","size":20,"packed":false,"fields":[{"off":0,"len":4,"name":"unk0","type":"/bfm/s32","comment":"0x00"},{"off":4,"len":4,"name":"mode","type":"/bfm/s32","comment":"0x04"},{"off":8,"len":4,"name":"unk8","type":"/bfm/s32","comment":"0x08"},{"off":12,"len":4,"name":"dst","type":"/bfm/u32","comment":"0x0C"},{"off":16,"len":4,"name":"n","type":"/bfm/s32","comment":"0x10"}]}
 {"k":"type","kind":"typedef","path":"/bfm/Msg_8018248C_80180450","base":"/bfm/S8012C658"}
 {"k":"type","kind":"typedef","path":"/bfm/Msg_8018248C_801809B0","base":"/bfm/S8012C658"}
@@ -1171,7 +1171,6 @@
 {"k":"type","kind":"struct","path":"/bfm/Obj_80189244","size":432,"packed":false,"fields":[{"off":0,"len":416,"name":"unk00","type":"/bfm/SVECTOR[52]","comment":"0x000 .. 0x19F"},{"off":416,"len":2,"name":"unk1A0","type":"/bfm/s16","comment":null},{"off":418,"len":2,"name":"unk1A2","type":"/bfm/s16","comment":null},{"off":420,"len":2,"name":"unk1A4","type":"/bfm/s16","comment":null},{"off":422,"len":2,"name":"unk1A6","type":"/bfm/s16","comment":null},{"off":424,"len":2,"name":"unk1A8","type":"/bfm/s16","comment":null},{"off":426,"len":2,"name":"unk1AA","type":"/bfm/s16","comment":null},{"off":428,"len":4,"name":"unk1AC","type":"/bfm/s32","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/Obj_8018A550_801878A8","base":"/bfm/Unkstruct_800B5BD8"}
 {"k":"type","kind":"typedef","path":"/bfm/Oct_801852BC","base":"/bfm/MATRIX"}
-{"k":"type","kind":"struct","path":"/bfm/Out_8017E910","size":12,"packed":false,"fields":[{"off":0,"len":4,"name":"flag","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"xy","type":"/bfm/u16[2]","comment":null},{"off":8,"len":4,"name":"sp1c","type":"/bfm/s32","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/Out_8017EC34","size":12,"packed":false,"fields":[{"off":0,"len":4,"name":"xy","type":"/bfm/u16[2]","comment":null},{"off":4,"len":4,"name":"sp1c","type":"/bfm/s32","comment":null},{"off":8,"len":4,"name":"flag","type":"/bfm/s32","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/P","size":16,"packed":false,"fields":[{"off":0,"len":2,"name":"f0","type":"/bfm/P__f0","comment":null},{"off":2,"len":2,"name":"f2","type":"/bfm/s16","comment":null},{"off":4,"len":2,"name":"f4","type":"/bfm/P__f4","comment":null},{"off":6,"len":2,"name":"f6","type":"/bfm/s16","comment":null},{"off":8,"len":4,"name":"f8","type":"/bfm/s32","comment":null},{"off":12,"len":4,"name":"fC","type":"/bfm/s32","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/P2_CBA44_t","base":"/bfm/DVECTOR"}
@@ -2129,6 +2128,7 @@
 {"k":"type","kind":"typedef","path":"/bfm/St80180ACC","base":"/bfm/Pose_8017E550"}
 {"k":"type","kind":"typedef","path":"/bfm/St_80182784_80185178","base":"/bfm/S8012C658"}
 {"k":"type","kind":"typedef","path":"/bfm/St_80182784_80185DA8","base":"/bfm/S8012C658"}
+{"k":"type","kind":"struct","path":"/bfm/Step801800B8","size":8,"packed":false,"fields":[{"off":0,"len":2,"name":"actor","type":"/bfm/s16","comment":null},{"off":2,"len":2,"name":"op","type":"/bfm/s16","comment":null},{"off":4,"len":4,"name":"arg","type":"/bfm/s32","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/Stk_SC03_105_80181C84","size":20,"packed":false,"fields":[{"off":0,"len":20,"name":"b","type":"/bfm/u8[20]","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/Stride16_801BA59C","base":"/bfm/Entry_D_801949C8"}
 {"k":"type","kind":"typedef","path":"/bfm/Stride16_801BA59C_8017DF5C","base":"/bfm/Entry_D_801949C8"}

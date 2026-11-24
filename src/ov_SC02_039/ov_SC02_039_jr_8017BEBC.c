@@ -3786,7 +3786,9 @@ void func_8017E910(void *a0)
 
     u16 input[3];
     Mat32_8017E910 m;
-    Out_8017E910 out;
+    s32 flag;
+    s32 sxy;
+    s32 p;
 
     m = D_800AE620;
 
@@ -3799,15 +3801,15 @@ void func_8017E910(void *a0)
     SetRotMatrix(&m);
     SetTransMatrix(&m);
 
-    RotTransSV(&D_8019B5AC, input, &out);
+    RotTransSV(&D_8019B5AC, input, &flag);
 
     func_8012E32C();
 
-    ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_039_8017E910.unkE0 = RotTransPers((s32)input, (s32)out.xy, &out.sp1c, &out.flag);
+    do { ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_039_8017E910.unkE0 = RotTransPers((s32)input, (s32)&sxy, &p, &flag); } while (0);  // !FAKE: do-while — scheduling barrier: keeps the sxy/flag stack loads after the unkE0 store (the Out_8017E910 struct reads did; T21.c21 permuter)
 
     {
-        u16 xy0 = out.xy[0];
-        s32 flagval = out.flag;
+        u16 xy0 = sxy;
+        s32 flagval = flag;
         ((Unkstruct_801202A0 *)a0)->extD.kSC02_039_8017E910.unk100 = xy0;
         if (flagval < 0) {
             ((Unkstruct_801202A0 *)a0)->extD.kSC02_039_8017E910.unk100 = -0x3E7;

@@ -1206,7 +1206,6 @@ typedef MATRIX MTX_CF90_801A3624;
 typedef MATRIX MTX_md_MAIN_039;
 typedef struct { s32 w0, w4, w8, wC; s16 h10, hpad; s32 t0, t1, t2; } Mat32;
 typedef Mat32 Mat32_801A4EBC;
-struct Mid { u32 gray[4]; u32 code; u8 bmode; };
 typedef MATRIX Mtx32_801A2400;
 typedef MATRIX Mtx32_801A3180;
 typedef MATRIX Mtx32_801A3B18;

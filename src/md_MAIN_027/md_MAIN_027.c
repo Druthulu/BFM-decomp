@@ -446,8 +446,7 @@ extern u8 D_800CC1A0[];
 
 void func_800CB82C(s32 a0, s32 a1)
 {
-    u8 lo[0x30];
-    struct Mid mid;
+    Src_80017930 q; /* T21.c21: was u8 lo[0x30] + struct Mid mid (its +0x30 tail) */
     u8 src[8];
     u8 dstc[8];
     SV_CBA44_t out1[4];
@@ -465,7 +464,7 @@ void func_800CB82C(s32 a0, s32 a1)
     s32 bm;
     s32 cn;
 
-    plo = (s32 *)lo;
+    plo = (s32 *)&q;
     p = CAST_SIGN(s32 *, (s8 *)a0, 0x20);
     guess_CopyVec3HighHalves((s32)((s8 *)a0 + 4), (s32 *)src);
     chk = func_8012EF34((s32)src, (s32)D_800CC290);
@@ -486,14 +485,14 @@ void func_800CB82C(s32 a0, s32 a1)
         out1[1].vz = w;
         out1[0].vz = w;
         bm = *(u16 *)((s8 *)a1 + 0x14);
-        mid.code = 0x50000000;
-        mid.bmode = bm;
+        q.flags.u = 0x50000000;
+        q.clut = bm;
         c1 = CAST_SIGN(s16, (s8 *)a0, 0x60);
         g8 = 0x808080;
-        mid.gray[0] = g8;
-        mid.gray[1] = g8;
-        mid.gray[2] = g8;
-        mid.gray[3] = g8;
+        q.unk30.v0.rgb[0] = g8;
+        q.unk30.v0.rgb[1] = g8;
+        q.unk30.v0.rgb[2] = g8;
+        q.unk30.v0.rgb[3] = g8;
         cn = (c1 + 1) & 3;
         c1 <<= 2;
         ((Unkstruct_80126B58 *)a0)->unk60.u = cn;
@@ -503,7 +502,7 @@ void func_800CB82C(s32 a0, s32 a1)
                           plo, (s32 *)c1) != 0) {
             return;
         }
-        *(u16 *)((s8 *)lo + 4) = s5v;
+        q.unk0.v1.unk0[0].vz = s5v;
         func_800CBBF8(plo, p);
         a1 = (void *)((s8 *)a1 + 0x18);
         hb.x = rcos((CAST_SIGN(s16, (s8 *)a0, 0x62)) << 8) / 1024;
