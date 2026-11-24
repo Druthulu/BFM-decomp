@@ -4934,7 +4934,7 @@ void func_80188C04(void *ent, void *spr, u32 *q, u32 *ot)
     register s32 zr __asm__("$0");  // !FAKE: pin $0 — NEEDED DIFFERS (P36 rung B tus9) wall:flow-unused-result
 
     POLY_FT4 *poly;
-    Drm_80188C04 *dm;
+    DRM *dm;
     s32 vtx;
     u32 flags;
     s32 tp, abr, code, shift;
@@ -5032,22 +5032,22 @@ void func_80188C04(void *ent, void *spr, u32 *q, u32 *ot)
     poly[-1].v3 = sv + SR3_80188C04(vtx + 0x12);
 
     if (flags & 0x40000000) {
-        dm = (Drm_80188C04 *)poly;
+        dm = (DRM *)poly;
         if (fl != 0) {
             m = 0;
             D_800A5E60 += 0x30;
             do {
                 m++;
-                dm->len = 1;
-                dm->code = (abr << 5) | 0xE100000A;
+                setlen(dm, 1);
+                dm->code0 = (abr << 5) | 0xE100000A;
                 ADDPRIM_80188C04(&ot[*(volatile s32 *)((s32)q + 0x34)], dm);
                 q = (u32 *)((s32)q + 4);
                 dm++;
             } while (m < 6);
         } else {
-            dm->code = (abr << 5) | 0xE100000A;
+            dm->code0 = (abr << 5) | 0xE100000A;
             D_800A5E60 += 8;
-            dm->len = 1;
+            setlen(dm, 1);
             ADDPRIM_80188C04(ot, dm);
             /* Zero-byte live-range stretch: puts vtx's allocno priority inside
              * the only admissible window.  Placement is load-bearing. */

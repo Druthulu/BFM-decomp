@@ -2753,7 +2753,7 @@ extern s32 func_80143994(s32 *a0, s32 a1);
 extern void func_8018037C(void *arg0);
 extern void func_8012B200(void *a0);
 extern void func_8018043C(void *a0);
-extern W4_8018020C func_80180F10(s32 *a0, s32 a1, s32 a2);
+extern Rot1CDC func_80180F10(s32 *a0, s32 a1, s32 a2);
 extern void guess_SetForwardVelocity(s32 a0, s32 a1);
 extern s32 func_8012CBF4(s32 a0);
 extern s32 guess_TickWaitTimer(s32 a0);

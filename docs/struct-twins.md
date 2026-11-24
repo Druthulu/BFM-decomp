@@ -40,4 +40,3 @@ cause: 2 names (8 B, all members placeholders) bound to 86 distinct objects, non
 - `Unkstruct_801343C4`: 84 obj — 0x800599B8(arg0), 0x801850D8(arg4), 0x801888CC, 0x801888EC, 0x80188B88, 0x80189748, 0x8018974E, 0x801897B8 (+76)
 
 ## Dead kept
-- LineF2_8018F694 — used only inside a multi-line macro body in ov_SC06_018/032/033 (census cannot see it); deleting it broke cc1 (`undeclared`), T5.1.c3b

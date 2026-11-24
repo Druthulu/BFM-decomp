@@ -2772,7 +2772,7 @@ extern s32 func_80143994(s32 *a0, s32 a1);
 extern void func_80182158(void *arg0);
 extern void func_8012B200(void *a0);
 extern void func_80182218(void *a0);
-extern W4_8018020C func_80182CEC(s32 *a0, s32 a1, s32 a2);
+extern Rot1CDC func_80182CEC(s32 *a0, s32 a1, s32 a2);
 extern s32 func_80182D98(void);
 extern void func_80182340(s32 a0);
 extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);

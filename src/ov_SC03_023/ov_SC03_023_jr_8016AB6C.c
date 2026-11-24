@@ -2533,7 +2533,8 @@ void func_8016BFD0(s32 a0, s32 a1, s32 a2, s32 a3, void *a4) {
     extern s32 D_80182140;
     extern s32 D_80182148;
 
-    Mtx_8016BFD0 buf;
+    MATRIX buf;
+    s32 rest[8]; /* T21.c18: frame tail of the 0x40 matrix buffer (never touched) */
     Vec3_8016BFD0 v1;
     Vec3_8016BFD0 v2;
     s32 iVar5 = *(s32 *)(a0 + 0x20);

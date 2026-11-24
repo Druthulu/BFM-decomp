@@ -5894,7 +5894,7 @@ void func_801A8CE0(s32 a0, s16 a1, s32 a2, s32 a3)
 {
     Svec_A8CE0 sp10;
     s32 flag[3];
-    Mtx_A8CE0 mtx;
+    MATRIX mtx;
     s32 var_s1;
     s32 ret;
 

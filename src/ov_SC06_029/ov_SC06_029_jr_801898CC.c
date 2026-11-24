@@ -3538,8 +3538,8 @@ void func_8018A084(void *a0) {
  * @keys:
  *  (1) FRAME: `buf` is a 0x20-byte MATRIX but the frame needs 0x28 of space for it
  *      (vars 0x10..0x60, $s0@0x60/$ra@0x64, frame 0x68).  Modelled the way the already-
- *      matched sibling func_8016BFD0 does it (see src/shared/engine_types.h Mtx_8016BFD0):
- *      pad the buffer TYPE, not the frame — MtxBuf = { Mtx mt; s32 rest[2]; }.  The
+ *      matched sibling func_8016BFD0 does it (see src/shared/engine_types.h MATRIX):
+ *      pad the buffer TYPE, not the frame — MtxBuf = { MATRIX mt; s32 rest[2]; }.  The
  *      wholesale copy then has to go through `buf.mt` so it stays 8 lw/sw pairs.
  *  (2) &buf is used at SIX call sites.  Plain `&buf` everywhere makes cse unify all six
  *      into one pseudo with >2 refs, so local-alloc's remat path (which needs

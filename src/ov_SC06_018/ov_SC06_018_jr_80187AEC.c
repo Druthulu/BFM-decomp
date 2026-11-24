@@ -5978,7 +5978,7 @@ void func_8018C3F8(void)
     extern void SetTransMatrix(void *);
     extern s32 func_80010A08(s32);
     extern void func_8018C7A8(UVEC_8018F694 *, UVEC_8018F694 *,
-                              Blip_8018F694 *, PTag_8018F694 *);
+                              Blip_8018F694 *, PrimTag *);
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern u8 D_800A6610[];
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -5990,12 +5990,12 @@ void func_8018C3F8(void)
     long flag;
     long otz;
     s32 i;
-    PTag_8018F694 *ot;
-    PTag_8018F694 *otp;
+    PrimTag *ot;
+    PrimTag *otp;
     Blip_8018F694 *bp;
     s32 t, c, d, z, x, n;
 
-    ot = (PTag_8018F694 *)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (PrimTag *)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
     bp = D_801D55B0;
@@ -6014,7 +6014,7 @@ void func_8018C3F8(void)
                 z = otz - 0x10;
                 c = (s16)t >> 6;
                 d = (t * 3) >> 8;
-                otp = (PTag_8018F694 *) ((s32) ot + (z << 2));
+                otp = (PrimTag *) ((s32) ot + (z << 2));
 
                 p0.unk0.v1.unk0 = sxy.unk0.v1.unk0 - c;
                 p0.unk0.v1.unk2 = sxy.unk0.v1.unk2 - c;
@@ -6054,11 +6054,11 @@ void func_8018C3F8(void)
                 func_8018C7A8(&p0, &p1, bp, otp);
 
                 {
-                    TPage_8018F694 *tp = (TPage_8018F694 *) func_80010A08(8);
-                    tp->len = 1;
+                    DRM *tp = (DRM *) func_80010A08(8);
+                    setlen(tp, 1);
                     tp->code0 = 0xE1000020;
-                    tp->addr = otp->addr;
-                    otp->addr = (u32) tp;
+                    setaddr(tp, otp->b.addr);
+                    otp->b.addr = (u32) tp;
                 }
 
                 n = bp->r;
@@ -8074,29 +8074,29 @@ void func_8018F694(void)
     long flag;
     long otz;
     s32 i;
-    PTag_8018F694 *ot;
-    PTag_8018F694 *otp;
+    PrimTag *ot;
+    PrimTag *otp;
     Blip_8018F694 *bp;
     s32 t, c, d, z, x, n;
 
-    ot = (PTag_8018F694 *)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (PrimTag *)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
     bp = D_801D57F0;
 
 #define EMIT_8018F694() { \
-    LineF2_8018F694 *pk = (LineF2_8018F694 *)func_80010A08(0x10); \
-    pk->len = 3; \
+    LineF2_80015F04 *pk = (LineF2_80015F04 *)func_80010A08(0x10); \
+    setlen(pk, 3); \
     pk->code = 0x42; \
     pk->r0 = bp->r; \
     pk->g0 = bp->g; \
     pk->b0 = bp->b; \
-    pk->x0 = p0.unk0.v1.unk0; \
-    pk->y0 = p0.unk0.v1.unk2; \
-    pk->x1 = p1.unk0.v1.unk0; \
-    pk->y1 = p1.unk0.v1.unk2; \
-    pk->addr = otp->addr; \
-    otp->addr = (u32) pk; }
+    pk->x0.s = p0.unk0.v1.unk0; \
+    pk->y0.s = p0.unk0.v1.unk2; \
+    pk->x1.s = p1.unk0.v1.unk0; \
+    pk->y1.s = p1.unk0.v1.unk2; \
+    setaddr(pk, otp->b.addr); \
+    otp->b.addr = (u32) pk; }
 
     for (i = 0; i < 32; i++, bp++) {
         t = bp->tm;
@@ -8112,7 +8112,7 @@ void func_8018F694(void)
                 z = otz - 0x10;
                 c = (s16)t >> 6;
                 d = (t * 3) >> 8;
-                otp = (PTag_8018F694 *) ((z << 2) + (s32) ot);
+                otp = (PrimTag *) ((z << 2) + (s32) ot);
 
                 p0.unk0.v1.unk0 = sxy.unk0.v1.unk0 - c;
                 p0.unk0.v1.unk2 = sxy.unk0.v1.unk2 - c;
@@ -8152,11 +8152,11 @@ void func_8018F694(void)
                 EMIT_8018F694();
 
                 {
-                    TPage_8018F694 *tp = (TPage_8018F694 *) func_80010A08(8);
-                    tp->len = 1;
+                    DRM *tp = (DRM *) func_80010A08(8);
+                    setlen(tp, 1);
                     tp->code0 = 0xE100002A;
-                    tp->addr = otp->addr;
-                    otp->addr = (u32) tp;
+                    setaddr(tp, otp->b.addr);
+                    otp->b.addr = (u32) tp;
                 }
 
                 n = bp->r;

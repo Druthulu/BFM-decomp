@@ -225,7 +225,6 @@ typedef struct {
 typedef Blk_8016CF04_8016CF04 Blk_8016CF04;
 typedef SVECTOR Box;
 typedef DVECTOR DVECTOR2;
-typedef struct { DrawEnv_8013DD68 env; u8 pad[0x0C]; } Buf_8013DD68;
 typedef SVECTOR Elem;
 typedef Ent_80164930_80164930 Ent_80164930;
 typedef Unkstruct_800B5CB8 Entry_8012DDA4;
@@ -252,7 +251,6 @@ typedef struct Map_80133AB0 {
     u8  *p1C;     /* 0x1C */
 } Map_80133AB0;
 typedef MATRIX Mat_8016A73C;
-typedef struct { u32 addr : 24; u8 len; } PTag_8018F694;
 typedef DVECTOR Pair;
 typedef struct {
     u16 dist;
@@ -282,11 +280,6 @@ typedef SVECTOR SVEC_L1;
 typedef SVECTOR SVec;
 typedef struct { Unkstruct_8013B83C a; CVECTOR b; s32 used; } Slot_80165140;
 typedef Slot_80165140 Slot;
-typedef struct {
-    u32 addr : 24;
-    u8 len;
-    u32 code0;
-} TPage_8018F694;
 typedef Src_800173DC Thing_80168828;
 typedef struct Vec TrailEntry;
 typedef struct { u8 flag, idx, count, timer; TrailEntry e[16]; } Trail;
@@ -311,12 +304,6 @@ struct Fr_8016A290 {
     struct { u8 r, g, b, pad; } col[4];   /* 0x80 -> sp+0x90 */
     u32  code;                            /* 0x90 -> sp+0xA0 */
 };
-typedef struct {
-    u32 addr : 24;
-    u8 len;
-    u8 r0, g0, b0, code;
-    s16 x0, y0, x1, y1;
-} LineF2_8018F694;
 typedef P_TAG P_TAG_8013DD68;
 
 /* --- lift_types.py fleet lift --- */
@@ -747,12 +734,9 @@ typedef Unkstruct_800B5BD8 Obj_8018A550_801878A8;
 typedef Ctl_8018A550 Ctl_8018A550_801878A8;
 typedef PrimTag PTag_80140D68;
 typedef PrimTag PTag_8018478C;
-typedef DrTpage Drm_8018478C;
 typedef PrimTag PTag_8018893C;
 typedef PrimTag PTag_80188C04;
-typedef DrTpage Drm_80188C04;
 typedef PrimTag PTag_8018B028;
-typedef DrTpage Drm_8018B028;
 typedef PrimTag PTag_8018B23C;
 typedef PrimTag PTag_8018B23C_8018234C;
 typedef PrimTag PTag_8018B23C_80182498;
@@ -768,7 +752,6 @@ typedef PrimTag PTag_8018B23C_8018B2C4;
 typedef PrimTag PTag_8018B23C_8018EBCC;
 typedef PrimTag PTag_8018BCD4;
 typedef PrimTag PTag_8018BED0;
-typedef DrTpage Drm_8018BED0;
 typedef P P_801820E0;
 typedef P P_8018222C;
 typedef P P_8018278C;
@@ -2638,7 +2621,6 @@ typedef struct {
     s32 ax, ay, az;
 } Spark_8017E26C_t;
 /* T20.c15: union U2 dropped (scalar: D_80078EA6 is a plain u16; the signed reread is the aD80078EA6 alias in func_8014B944.h) */
-typedef union { s32 w; s16 h[2]; } W4_8018020C;
 
 #endif /* BFM_ENGINE_TYPES_H */   /* SESSION-19: moved here — 11 typedefs (the
  * Phase-29 crack-wave lift onward) were sitting OUTSIDE the guard, so any TU that

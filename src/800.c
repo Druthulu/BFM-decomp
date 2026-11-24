@@ -3067,12 +3067,12 @@ void func_80016638(void *a0, s32 a1, s32 a2)
  /* libgpu DR_TPAGE (8 bytes) */
                     /* a0 + 4: the frame's ordering table */
     GsOT *env = a0;
-    DrTpage *p;
+    DRM *p;
 
     p = func_80010A08(8);
-    p->len = 1;                                  /* setlen(p, 1) */
-    p->code = 0xE1000000 | ((a2 << 5) & 0x9FF);  /* setDrawTPage(p, 0, 0, a2 << 5) */
-    p->addr = env->unk4.v0.org[a1].p;                  /* addPrim(&env->ot[a1], p): setaddr(p, getaddr(ot)) */
+    setlen(p, 1);                                  /* setlen(p, 1) */
+    p->code0 = 0xE1000000 | ((a2 << 5) & 0x9FF);  /* setDrawTPage(p, 0, 0, a2 << 5) */
+    setaddr(p, env->unk4.v0.org[a1].p);                  /* addPrim(&env->ot[a1], p): setaddr(p, getaddr(ot)) */
     env->unk4.v0.org[a1].p = (u32)p;                   /*                          setaddr(ot, p)           */
 }
 

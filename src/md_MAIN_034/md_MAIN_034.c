@@ -1031,7 +1031,8 @@ void func_800CC7FC(s32 a0, void *a1, void *a2, void *a3, void *a4) {
     extern s32 D_800CCA4C;
     extern s32 D_800CCA54;
 
-    Mtx buf;
+    MATRIX buf;
+    s32 rest[8]; /* T21.c18: frame tail of the 0x40 matrix buffer (never touched) */
     Vec3s v1;
     Vec3s v2;
 

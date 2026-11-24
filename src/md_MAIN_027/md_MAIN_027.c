@@ -451,7 +451,7 @@ void func_800CB82C(s32 a0, s32 a1)
     u8 src[8];
     u8 dstc[8];
     SV_CBA44_t out1[4];
-    MZ mz;
+    MATRIX mz; /* T21.c18: was MZ (packed u8 mat[0x14] + u32 zz[3]: the rotation and translation of one MATRIX) */
     RECT hb;
     u8 fpad[8];
     s32 g8;
@@ -472,13 +472,13 @@ void func_800CB82C(s32 a0, s32 a1)
     if ((chk & ~0x1000) == 0) {
         *(Blk8_md_MAIN_027 *)dstc = *(Blk8_md_MAIN_027 *)D_800CC290;
         s5v = *(u16 *)((s8 *)a1 + 0x16) + 3;
-        func_80017DC4((void *)((s8 *)p + 0x18), (void *)mz.mat);
+        func_80017DC4((void *)((s8 *)p + 0x18), &mz);
         p = (s32 *)dstc;
-        mz.zz[2] = 0;
-        mz.zz[1] = 0;
-        mz.zz[0] = 0;
-        gte_SetRotMatrix(mz.mat);
-        gte_SetTransMatrix(mz.mat);
+        mz.t[2] = 0;
+        mz.t[1] = 0;
+        mz.t[0] = 0;
+        gte_SetRotMatrix(&mz);
+        gte_SetTransMatrix(&mz);
         p6 = (s32 *)D_800CC1C0;
         w = *(u16 *)(dstc + 4);
         out1[3].vz = w;

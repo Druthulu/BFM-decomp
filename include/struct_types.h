@@ -852,6 +852,9 @@ typedef struct { u32 addr : 24; u32 len : 8; u8 r0, g0, b0, code; } P_TAG;
 /* PsyQ libgpu.h setlen/getlen: the packet length byte (+3) is read and written through the tag word as P_TAG (T21.c17) */
 #define setlen(p, _len) (((P_TAG *)(p))->len = (u8)(_len))
 #define getlen(p) (u8)(((P_TAG *)(p))->len)
+/* PsyQ libgpu.h setaddr/getaddr: the 24-bit link field of the tag word (T21.c18: DR_TPAGE / LINE_F2 views folded onto DRM, LineF2_80015F04) */
+#define setaddr(p, _addr) (((P_TAG *)(p))->addr = (u32)(_addr))
+#define getaddr(p) (u32)(((P_TAG *)(p))->addr)
 typedef MATRIX Blk32;
 typedef struct {
     /* 0x0000 */ union {
@@ -883,13 +886,6 @@ typedef struct {
         struct { int unk0; } v1;
     } unk10;
 } Part; /* size = 0x14 */
-typedef struct {
-    s16 m[9];    /* 0x00 */
-    s16 pad;     /* 0x12 */
-    s32 t[3];    /* 0x14, 0x18, 0x1c */
-    s32 rest[8]; /* 0x20..0x3f */
-} Mtx_8016BFD0;
-typedef Mtx_8016BFD0 Mtx;
 typedef struct { char s[10]; } S10_80136C90;
 typedef SVECTOR Blk8; /* T17.c18: SVECTOR folded into SVECTOR */
 typedef SVECTOR SVec_8016AB6C;
@@ -1206,10 +1202,6 @@ typedef MATRIX MTX_C974_801F03C0;
 typedef MATRIX MTX_CB578;
 typedef MATRIX MTX_CF90_801A3624;
 typedef MATRIX MTX_md_MAIN_039;
-typedef struct {
-    u8 mat[0x14];
-    u32 zz[3] __attribute__((aligned(4)));
-} __attribute__((packed)) MZ;
 typedef struct { s32 w0, w4, w8, wC; s16 h10, hpad; s32 t0, t1, t2; } Mat32;
 typedef Mat32 Mat32_801A4EBC;
 struct Mid { u32 gray[4]; u32 code; u8 bmode; };
@@ -1228,7 +1220,6 @@ typedef MATRIX MtxX;
 typedef MATRIX Mtx_800CD27C;
 typedef MATRIX Mtx_801A6184;
 typedef MATRIX Mtx_801AEC38;
-typedef struct { s16 m[3][3]; s16 t[3]; s16 pad[4]; } Mtx_A8CE0 __attribute__((aligned(8)));
 typedef struct { s32 next; u8 pad[0xC]; } Node_801F28E0;
 typedef Node_801F28E0 Node_801E5AAC;
 typedef Node_801F28E0 Node_801F0E9C;
@@ -1618,7 +1609,6 @@ typedef struct {
     /* 0x1C */ u8 r3, g3, b3, pad3;
     /* 0x20 */ s16 x3, y3;
 } DrMode_80021284; /* size = 0x24 */
-typedef struct { u32 addr : 24; u32 len : 8; u32 code; } DrTpage;
 typedef struct {
     /* 0x0000 */ u8 pad0[0x4];
     /* 0x0004 */ s32 unk4;
