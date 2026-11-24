@@ -10,7 +10,9 @@ extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 /* $v0 at exit: lh $v0, 0x3C($sp) at ov_MAIN_012:0x80174B44; no byte-neutral return: `return 0;` moved `lh v1,60(sp)` at +0x17C, ov_MAIN_012 objdump */
 s32 func_801749C8(s32 param_1)
 {
-    Buf_c1 buf;
+    MATRIX m;
+    SVECTOR in;
+    SVECTOR out;
     s32 iVar5;
     u32 iVar4;
     *(s32 *)(param_1 + 8) = (s16)((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)*(s16 *)(param_1 + 8), (s32)*(s16 *)(param_1 + 0xc), 4);
@@ -25,15 +27,15 @@ s32 func_801749C8(s32 param_1)
     *(s32 *)(param_1 + 0x48) = *(s16 *)(param_1 + 0x28) + (iVar5 = (s16)guess_g_PlayerPosX);
     *(s32 *)(param_1 + 0x4c) = *(s16 *)(param_1 + 0x2a) + (s16)guess_g_PlayerPosY;
     *(s32 *)(param_1 + 0x50) = *(s16 *)(param_1 + 0x2c) + (s16)iVar4;
-    RotMatrixZYX(param_1 + 0x18, (s32)&buf);
-    buf.f14 = *(s16 *)(param_1 + 0x28) + iVar5;
-    buf.f18 = *(s16 *)(param_1 + 0x2a) + (s16)guess_g_PlayerPosY;
-    buf.f1c = *(s16 *)(param_1 + 0x2c) + (s16)iVar4;
-    buf.f20 = 0;
-    buf.f22 = 0;
-    buf.f24 = (s16)*(s32 *)(param_1 + 0x10);
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&buf, (s32)&buf.f20, (s32)&buf.f28);
-    *(s32 *)(param_1 + 0x3c) = buf.f28;
-    *(s32 *)(param_1 + 0x40) = buf.f2a;
-    *(s32 *)(param_1 + 0x44) = buf.f2c;
+    RotMatrixZYX(param_1 + 0x18, (s32)&m);
+    m.t[0] = *(s16 *)(param_1 + 0x28) + iVar5;
+    m.t[1] = *(s16 *)(param_1 + 0x2a) + (s16)guess_g_PlayerPosY;
+    m.t[2] = *(s16 *)(param_1 + 0x2c) + (s16)iVar4;
+    in.vx = 0;
+    in.vy = 0;
+    in.vz = (s16)*(s32 *)(param_1 + 0x10);
+    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m, (s32)&in, (s32)&out);
+    *(s32 *)(param_1 + 0x3c) = out.vx;
+    *(s32 *)(param_1 + 0x40) = out.vy;
+    *(s32 *)(param_1 + 0x44) = out.vz;
 }

@@ -6,7 +6,9 @@ extern s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3);
 extern void func_8014A1B0(s32 a0, s32 a1);
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 s32 func_8014A048(s32 param_1) {
-    Loc L;
+    SVECTOR pos;
+    SVECTOR out;
+    SVECTOR in;
     s32 s0;
     s32 s2;
     u32 s3;
@@ -21,13 +23,13 @@ s32 func_8014A048(s32 param_1) {
             goto ret0;
         }
     }
-    L.a30 = *(s16 *)(param_1 + 6);
-    L.a2e = *(s16 *)(param_1 + 0xA);
-    L.a2c = *(s16 *)(param_1 + 0xE);
-    L.a1e = -0x10;
-    L.a20 = 0;
-    L.a1c = -0x20;
-    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)(*(s32 *)(param_1 + 0x20) + 0x34, (s32)&L.a20, (s32)L.buf);
+    pos.vx = *(s16 *)(param_1 + 6);
+    pos.vy = *(s16 *)(param_1 + 0xA);
+    pos.vz = *(s16 *)(param_1 + 0xE);
+    in.vy = -0x10;
+    in.vx = 0;
+    in.vz = -0x20;
+    ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)(*(s32 *)(param_1 + 0x20) + 0x34, (s32)&in, (s32)&out);
     s3 = 0;
     s2 = 0;
     while (1) {
@@ -37,7 +39,7 @@ s32 func_8014A048(s32 param_1) {
             (*(s16 *)(s0 + 0xAA) == 0) &&
             (*(s32 *)(param_1 + 0x184) != s0) &&
             ((*(u16 *)(s0 + 0x5C) & 0x200) != 0) &&
-            (((s32 (*)(s32, s32, s32, s32))func_80135260)(*(s32 *)(s0 + 0x20), *(s32 *)(s0 + 0x58), (s32)&L.a30, (s32)L.buf) != 0)) {
+            (((s32 (*)(s32, s32, s32, s32))func_80135260)(*(s32 *)(s0 + 0x20), *(s32 *)(s0 + 0x58), (s32)&pos, (s32)&out) != 0)) {
             break;
         }
         s3++;

@@ -2853,16 +2853,18 @@ void func_8017D104(s32 param_1) {
     extern Blk8L_SC06_027_8017D104 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern s32 ratan2(s32 a0, s32 a1);
     extern void func_8017D1C0(u8* arg0, s16* arg1, s16* arg2, s32 arg3);
-    Locs L;
+    SVECTOR pad; /* frame slot only */
+    SVECTOR a;
+    SVECTOR b;
     s32 ret;
 
-    L.a = guess_g_CameraFollowPos;
-    L.b = guess_g_CameraFollowPos;
-    ret = ratan2(L.a.vx, L.a.vz) & 0xFFF;
-    if (L.a.vy > -0x500) {
-        L.a.vy = -0x500;
+    a = guess_g_CameraFollowPos;
+    b = guess_g_CameraFollowPos;
+    ret = ratan2(a.vx, a.vz) & 0xFFF;
+    if (a.vy > -0x500) {
+        a.vy = -0x500;
     }
-    func_8017D1C0(param_1, &L.a, &L.b, ret);
+    func_8017D1C0(param_1, &a, &b, ret);
 }
 
 

@@ -155,17 +155,6 @@ typedef struct {
 
 typedef s32 (*ActorFn)(void *);
 
-typedef struct {
-    /* 0x00 */ s16 a30;
-    /* 0x02 */ s16 a2e;
-    /* 0x04 */ s16 a2c;
-    /* 0x06 */ s16 pad06;
-    /* 0x08 */ s32 buf[2];
-    /* 0x10 */ s16 a20;
-    /* 0x12 */ s16 a1e;
-    /* 0x14 */ s16 a1c;
-} Loc;
-
 typedef Blk16_8018A8B8 S16;
 
 typedef void (*FuncPtr)(void);
@@ -264,8 +253,6 @@ typedef SVECTOR SV4_8017BB34;
 typedef SVECTOR SVECTOR2;
 typedef SVECTOR SVECTOR_8016E7C8;
 typedef SVECTOR SVECTOR_80184F08;
-typedef SVECTOR SVEC_80167AE0;
-typedef SVECTOR SVEC_8016A290;
 typedef SVECTOR SVEC_L1;
 typedef SVECTOR SVec;
 typedef struct { Unkstruct_8013B83C a; CVECTOR b; s32 used; } Slot_80165140;
@@ -277,39 +264,9 @@ typedef M8_801312D0 UVEC_8018F694;
 typedef Vec3s V3;
 typedef SVECTOR Vec16;
 typedef Vec3s Vec3_8016BFD0;
-struct Fr_80167AE0 {
-    u8   matrix[0x20];                    /* 0x00 -> sp+0x10 */
-    SVEC_80167AE0 v[4];                            /* 0x20 -> sp+0x30 */
-    struct { u8 r, g, b, pad; } col[4];   /* 0x40 -> sp+0x50 */
-    u32  code;                            /* 0x50 -> sp+0x60 */
-};
-typedef struct Fr_80167AE0 Fr;
-struct Fr_8016A290 {
-    SVEC_8016A290 center;                          /* 0x00 -> sp+0x10 */
-    SVEC_8016A290 diff;                            /* 0x08 -> sp+0x18 */
-    s32  pos[3];                          /* 0x10 -> sp+0x20 */
-    s32  _pad1c;                          /* 0x1C -> sp+0x2C */
-    s16  mtx[32];                         /* 0x20 -> sp+0x30 */
-    SVEC_8016A290 v[4];                            /* 0x60 -> sp+0x70 */
-    struct { u8 r, g, b, pad; } col[4];   /* 0x80 -> sp+0x90 */
-    u32  code;                            /* 0x90 -> sp+0xA0 */
-};
 typedef P_TAG P_TAG_8013DD68;
 
 /* --- lift_types.py fleet lift --- */
-typedef struct {
-    /* 0x00 */ s8  head[0x14];
-    /* 0x14 */ s32 f14;
-    /* 0x18 */ s32 f18;
-    /* 0x1C */ s32 f1c;
-    /* 0x20 */ s16 f20;
-    /* 0x22 */ s16 f22;
-    /* 0x24 */ s16 f24;
-    /* 0x26 */ s16 pad26;
-    /* 0x28 */ s16 f28;
-    /* 0x2A */ s16 f2a;
-    /* 0x2C */ s16 f2c;
-} Buf_c1;
 
 /* --- lift_types.py fleet lift --- */
 typedef MATRIX MATRIX_c2;
@@ -335,20 +292,6 @@ typedef struct {
 
 
 /* Phase-29 crack-wave lift (func_801670E4 family) */
-typedef SVECTOR SVec_801670E4;   /* 8 bytes */
-typedef struct {
-    /* 0x00 */ u16 cx, cy, cz;
-    /* 0x06 */ u16 _p06;
-    /* 0x08 */ u16 a8[4];
-    /* 0x10 */ s32 pos[3];
-    /* 0x1C */ s32 _p1C;
-    /* 0x20 */ SVec_801670E4 v[4];
-    /* 0x40 */ struct { u8 r, g, b, cd; } col[4];
-    /* 0x50 */ u32 code;
-    /* 0x54 */ s32 _p54;
-    /* 0x58 */ u8 m1[0x20];
-    /* 0x78 */ u8 m2[0x20];
-} Fr_801670E4;   /* 0x98 bytes -> sp+0x10 .. sp+0xA8 */
 
 
 /* Phase-29 crack-wave lift (func_8016CBC0 family) */
@@ -1135,16 +1078,6 @@ typedef struct Rec801806C8_s Rec80182744;
 typedef Blk16_8018A8B8 B16_8017CDE4;
 typedef Blk16_8018A8B8 B16_8018FC38;
 typedef H16 Ctr34;
-struct Fr_80187368 {
-    s16 mtx[10];   /* sp+0x10, only its address is used (RotMatrixZYX out) */
-    s32 pos[3];    /* sp+0x24 */
-    s16 sv[4];     /* sp+0x30 (RotTransSV out) */
-    s16 sv2[4];    /* sp+0x38 (unused, layout filler) */
-    s16 buf40[4];  /* sp+0x40 (func_8012F038 out) */
-    s16 rot[4];    /* sp+0x48 */
-    s32 flg[4];    /* sp+0x50 (RotTransSV flag out) */
-};
-typedef struct Fr_80187368 Fr_8018C190;
 typedef MATRIX Mtx32_80184008;
 typedef MATRIX Mtx_8017DB0C;
 typedef MATRIX Mtx_8017E024;
@@ -1354,20 +1287,6 @@ typedef Blk16_956C LV_801851A8_80182D18;
 typedef Blk16_956C LV_801851A8_80184E84;
 typedef Blk16_956C LV_801851A8_80185D2C;
 typedef LineF2_80015F04 LineF2_80181A60;
-typedef struct {
-    s8 pad00[0x14];
-    s32 t0;
-    s32 t1;
-    s32 t2;
-    s16 z0;
-    s16 z1;
-    s16 v;
-    s16 pad_26;
-    s16 o0;
-    s16 o1;
-    s16 o2;
-    s16 pad3e;
-} Loc_8017DAEC;
 typedef MATRIX MATRIX_8017D5C8;
 typedef MATRIX MATRIX_8017D5C8_8017D5C8;
 typedef MATRIX MATRIX_8017D5C8_8017EE98;
@@ -2234,7 +2153,6 @@ typedef struct {
     /* 0x0008 */ s32 w1;
     /* 0x000c */ s32 w2;
 } Ent_801DFBF8; /* size = 0x10 */
-typedef struct { Blk8L_SC06_027_8017D104 pad; Blk8L_SC06_027_8017D104 a; Blk8L_SC06_027_8017D104 b; } Locs;
 typedef MATRIX M32_8017F154;
 typedef MATRIX M32_80188094;
 typedef SVECTOR M8_SC02_005_8017F7CC;
@@ -2515,7 +2433,6 @@ typedef MATRIX Mat_800CB658;
 typedef SVECTOR SVECTOR_801EDED4_801E2B1C;
 typedef SVECTOR SVECTOR_801EDED4_801EF98C;
 typedef SVECTOR SVec_800CB3BC;
-typedef Fr_801670E4 Fr_800CB3BC;
 
 /* --- lift_types.py --census (P38 T5.1.c2, batch headers) --- */
 typedef Blk8_80133CD4 Blk8_80133CD4_de6ea26c;

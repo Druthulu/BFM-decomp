@@ -238,7 +238,12 @@ void func_800CB3BC(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
 
     extern u8  D_800CB820[];
     extern u16 D_800CB7FC[];
-    Fr_800CB3BC f;
+    SVECTOR pos;
+    SVECTOR rot;
+    VECTOR dv;
+    Src_80016C28 req;
+    MATRIX m1;
+    MATRIX m2;
     u8  *p;   /* $s2 */
     s32  ent;   /* $s4 */
     s16 i;
@@ -251,75 +256,75 @@ void func_800CB3BC(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
 
     ent = arg0;
     node = ((Unkstruct_8011D030 *)ent)->unk34.val;
-    f.v[1].vz = 0;
-    f.v[1].vy = 0;
-    f.v[1].vx = 0;
-    f.v[3].vz = 0;
-    f.v[2].vz = 0;
-    f.v[0].vz = 0;
-    f.col[1].b = 0x70;
+    req.unk0.v0.v[1].vz = 0;
+    req.unk0.v0.v[1].vy = 0;
+    req.unk0.v0.v[1].vx = 0;
+    req.unk0.v0.v[3].vz = 0;
+    req.unk0.v0.v[2].vz = 0;
+    req.unk0.v0.v[0].vz = 0;
+    req.unk20.v1.unk0[1].b = 0x70;
     cv = ((Unkstruct_8011D030 *)ent)->unk10.i.hi.b;
-    f.cx = arg1;
-    f.cy = arg2;
-    f.col[0].b = 0;
-    f.col[0].g = 0;
-    f.col[0].r = 0;
-    f.col[2].b = 0;
-    f.col[2].g = 0;
-    f.col[2].r = 0;
-    f.col[3].b = 0;
-    f.col[3].g = 0;
-    f.col[3].r = 0;
-    f.code = 0x50000000;
-    f.cz = arg3;
-    f.col[1].g = cv;
-    f.col[1].r = cv;
-    ((void (*)(s32, void *, void *))guess_ObjRotTransSV)(node, (u8 *)&f.cx, (u8 *)&f.cx);
+    pos.vx = arg1;
+    pos.vy = arg2;
+    req.unk20.v1.unk0[0].b = 0;
+    req.unk20.v1.unk0[0].g = 0;
+    req.unk20.v1.unk0[0].r = 0;
+    req.unk20.v1.unk0[2].b = 0;
+    req.unk20.v1.unk0[2].g = 0;
+    req.unk20.v1.unk0[2].r = 0;
+    req.unk20.v1.unk0[3].b = 0;
+    req.unk20.v1.unk0[3].g = 0;
+    req.unk20.v1.unk0[3].r = 0;
+    req.flags.u = 0x50000000;
+    pos.vz = arg3;
+    req.unk20.v1.unk0[1].g = cv;
+    req.unk20.v1.unk0[1].r = cv;
+    ((void (*)(s32, void *, void *))guess_ObjRotTransSV)(node, (u8 *)&pos, (u8 *)&pos);
     p = D_800CB820;
     i = 0;
 
-    c = f.cx;
+    c = pos.vx;
     ((Unkstruct_8011D030 *)ent)->unk4.i.hi.s = c;
     ((Unkstruct_8011D030 *)ent)->unk38.f.unk4C = (s16)c;
-    c = f.cy;
+    c = pos.vy;
     ((Unkstruct_8011D030 *)ent)->unk8.i.hi.s = c;
     ((Unkstruct_8011D030 *)ent)->unk38.f.unk50 = (s16)c;
-    c = f.cz;
+    c = pos.vz;
     ((Unkstruct_8011D030 *)ent)->unkC.i.hi.s = c;
     ((Unkstruct_8011D030 *)ent)->unk38.f.unk54 = (s16)c;
-    func_800D20C0(&f.cx, f.a8, 8);
-    func_80017E68(&f.cx, f.m1);
-    func_800D23D0(f.a8);
-    RotMatrixYXZ(f.a8, f.m1);
+    func_800D20C0(&pos, &rot, 8);
+    func_80017E68(&pos, &m1);
+    func_800D23D0(&rot);
+    RotMatrixYXZ(&rot, &m1);
 
     do {
-        f.v[0].vx = (s8)*p++;
-        f.v[0].vy = (s8)*p++;
-        f.v[2].vx = (s8)*p++;
-        f.v[2].vy = (s8)*p++;
-        f.v[3].vx = (s8)*p++;
-        f.v[3].vy = (s8)*p--;
-        guess_AddPolyG4(f.v, f.m1);
+        req.unk0.v0.v[0].vx = (s8)*p++;
+        req.unk0.v0.v[0].vy = (s8)*p++;
+        req.unk0.v0.v[2].vx = (s8)*p++;
+        req.unk0.v0.v[2].vy = (s8)*p++;
+        req.unk0.v0.v[3].vx = (s8)*p++;
+        req.unk0.v0.v[3].vy = (s8)*p--;
+        guess_AddPolyG4(&req, &m1);
     } while ((i = i + 1) < 4);
 
     q = D_800CB7FC;
     i = 0;
-    f.v[1].vz = 0x50;
-    f.col[1].b = 0xA0;
-    f.v[3].vy = 0;
-    f.v[2].vy = 0;
-    f.v[0].vy = 0;
-    f.col[1].g = 0x10;
-    f.col[1].r = 0x10;
+    req.unk0.v0.v[1].vz = 0x50;
+    req.unk20.v1.unk0[1].b = 0xA0;
+    req.unk0.v0.v[3].vy = 0;
+    req.unk0.v0.v[2].vy = 0;
+    req.unk0.v0.v[0].vy = 0;
+    req.unk20.v1.unk0[1].g = 0x10;
+    req.unk20.v1.unk0[1].r = 0x10;
 
     do {
-        f.v[0].vx = *q++;
-        f.v[0].vz = *q++;
-        f.v[2].vx = *q++;
-        f.v[2].vz = *q++;
-        f.v[3].vx = *q++;
-        f.v[3].vz = *q--;
-        guess_AddPolyG4(f.v, (void *)(ent + 0x38));
+        req.unk0.v0.v[0].vx = *q++;
+        req.unk0.v0.v[0].vz = *q++;
+        req.unk0.v0.v[2].vx = *q++;
+        req.unk0.v0.v[2].vz = *q++;
+        req.unk0.v0.v[3].vx = *q++;
+        req.unk0.v0.v[3].vz = *q--;
+        guess_AddPolyG4(&req, (void *)(ent + 0x38));
     } while ((i = i + 1) < 4);
 }
 

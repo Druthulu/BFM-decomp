@@ -5129,7 +5129,12 @@ void func_801670E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern s32 guess_g_MainCameraAppliedViewPointY; // Names ledger: config/names.tsv guess_g_MainCameraAppliedViewPointY
     extern s32 guess_g_MainCameraAppliedViewPointZ; // Names ledger: config/names.tsv guess_g_MainCameraAppliedViewPointZ
     extern u16 D_80126CE0;
-    Fr_801670E4 f;
+    SVECTOR pos;
+    SVECTOR rot;
+    VECTOR dv;
+    Src_80016C28 req;
+    MATRIX m1;
+    MATRIX m2;
     u8 *p;   /* $s2 */
     s32 ent;   /* $s3 */
     s16 i;
@@ -5141,114 +5146,114 @@ void func_801670E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     ent = arg0;
     node = ((Unkstruct_8011D030 *)ent)->unk34.val;
-    f.v[1].vz = 0;
-    f.v[1].vy = 0;
-    f.v[1].vx = 0;
-    f.v[3].vz = 0;
-    f.v[2].vz = 0;
-    f.v[0].vz = 0;
-    f.col[1].b = 0x70;
+    req.unk0.v0.v[1].vz = 0;
+    req.unk0.v0.v[1].vy = 0;
+    req.unk0.v0.v[1].vx = 0;
+    req.unk0.v0.v[3].vz = 0;
+    req.unk0.v0.v[2].vz = 0;
+    req.unk0.v0.v[0].vz = 0;
+    req.unk20.v1.unk0[1].b = 0x70;
     cv = ((Unkstruct_8011D030 *)ent)->unk10.i.hi.b;
-    f.cx = arg1;
-    f.cy = arg2;
-    f.col[0].b = 0;
-    f.col[0].g = 0;
-    f.col[0].r = 0;
-    f.col[2].b = 0;
-    f.col[2].g = 0;
-    f.col[2].r = 0;
-    f.col[3].b = 0;
-    f.col[3].g = 0;
-    f.col[3].r = 0;
-    f.code = 0x50000000;
-    f.cz = arg3;
-    f.col[1].g = cv;
-    f.col[1].r = cv;
-    ((void (*)(s32, void *, void *))guess_ObjRotTransSV)(node, &f.cx, &f.cx);
+    pos.vx = arg1;
+    pos.vy = arg2;
+    req.unk20.v1.unk0[0].b = 0;
+    req.unk20.v1.unk0[0].g = 0;
+    req.unk20.v1.unk0[0].r = 0;
+    req.unk20.v1.unk0[2].b = 0;
+    req.unk20.v1.unk0[2].g = 0;
+    req.unk20.v1.unk0[2].r = 0;
+    req.unk20.v1.unk0[3].b = 0;
+    req.unk20.v1.unk0[3].g = 0;
+    req.unk20.v1.unk0[3].r = 0;
+    req.flags.u = 0x50000000;
+    pos.vz = arg3;
+    req.unk20.v1.unk0[1].g = cv;
+    req.unk20.v1.unk0[1].r = cv;
+    ((void (*)(s32, void *, void *))guess_ObjRotTransSV)(node, &pos, &pos);
 
-    c = f.cx;
+    c = pos.vx;
     ((Unkstruct_8011D030 *)ent)->unk4.i.hi.s = c;
     ((Unkstruct_8011D030 *)ent)->unk38.f.unk4C = (s16)c;
-    c = f.cy;
+    c = pos.vy;
     ((Unkstruct_8011D030 *)ent)->unk8.i.hi.s = c;
     ((Unkstruct_8011D030 *)ent)->unk38.f.unk50 = (s16)c;
-    c = f.cz;
+    c = pos.vz;
     ((Unkstruct_8011D030 *)ent)->unkC.i.hi.s = c;
     ((Unkstruct_8011D030 *)ent)->unk38.f.unk54 = (s16)c;
-    func_800D20C0(&f.cx, f.a8, 7);
-    func_80017E68(&f.cx, f.m1);
-    func_800D23D0(f.a8);
-    RotMatrixYXZ(f.a8, f.m1);
+    func_800D20C0(&pos, &rot, 7);
+    func_80017E68(&pos, &m1);
+    func_800D23D0(&rot);
+    RotMatrixYXZ(&rot, &m1);
     p = D_8018675C;
     i = 0;
 
     do {
-        f.v[0].vx = (s8)*p++;
-        f.v[0].vy = (s8)*p++;
-        f.v[2].vx = (s8)*p++;
-        f.v[2].vy = (s8)*p++;
-        f.v[3].vx = (s8)*p++;
-        f.v[3].vy = (s8)*p--;
-        guess_AddPolyG4(f.v, f.m1);
+        req.unk0.v0.v[0].vx = (s8)*p++;
+        req.unk0.v0.v[0].vy = (s8)*p++;
+        req.unk0.v0.v[2].vx = (s8)*p++;
+        req.unk0.v0.v[2].vy = (s8)*p++;
+        req.unk0.v0.v[3].vx = (s8)*p++;
+        req.unk0.v0.v[3].vy = (s8)*p--;
+        guess_AddPolyG4(&req, &m1);
     } while ((i = i + 1) < 4);
 
     p = D_80186748;
     i = 0;
-    f.v[3].vy = 0;
-    f.v[2].vy = 0;
-    f.v[0].vy = 0;
-    f.col[1].g = 0xA0;
-    f.col[1].b = 0x10;
-    f.col[1].r = 0x10;
-    f.pos[0] = guess_g_MainCameraAppliedViewPointX - (s16)f.cx;
-    f.pos[1] = guess_g_MainCameraAppliedViewPointY - (s16)f.cy;
-    f.pos[2] = guess_g_MainCameraAppliedViewPointZ - (s16)f.cz;
+    req.unk0.v0.v[3].vy = 0;
+    req.unk0.v0.v[2].vy = 0;
+    req.unk0.v0.v[0].vy = 0;
+    req.unk20.v1.unk0[1].g = 0xA0;
+    req.unk20.v1.unk0[1].b = 0x10;
+    req.unk20.v1.unk0[1].r = 0x10;
+    dv.vx = guess_g_MainCameraAppliedViewPointX - (s16)pos.vx;
+    dv.vy = guess_g_MainCameraAppliedViewPointY - (s16)pos.vy;
+    dv.vz = guess_g_MainCameraAppliedViewPointZ - (s16)pos.vz;
 
     do {
-        f.v[0].vx = (s8)*p++;
-        f.v[0].vz = (s8)*p++;
-        f.v[2].vx = (s8)*p++;
-        f.v[2].vz = (s8)*p++;
-        f.v[3].vx = (s8)*p++;
-        f.v[3].vz = (s8)*p--;
-        guess_AddPolyG4(f.v, (void *)(ent + 0x38));
+        req.unk0.v0.v[0].vx = (s8)*p++;
+        req.unk0.v0.v[0].vz = (s8)*p++;
+        req.unk0.v0.v[2].vx = (s8)*p++;
+        req.unk0.v0.v[2].vz = (s8)*p++;
+        req.unk0.v0.v[3].vx = (s8)*p++;
+        req.unk0.v0.v[3].vz = (s8)*p--;
+        guess_AddPolyG4(&req, (void *)(ent + 0x38));
     } while ((i = i + 1) < 4);
 
     if (((Unkstruct_8011D030 *)ent)->unk30.val.s > 0) {
-        d = (s16)f.a8[0] >> 6;
-        f.cx += d;
-        f.cy += d;
-        f.cz += d;
-        func_80017E68(&f.cx, f.m1);
-        f.cx = f.cy = f.cz = ((u32)((Unkstruct_8011D030 *)ent)->unk30.val.s >> 1) + D_80126CE0 * 0x20;
-        func_80017DC4(&f.cx, f.m2);
-        func_80048EAC(f.m2, f.m1);
-        f.v[3].vz = 0;
-        f.v[2].vz = 0;
-        f.v[0].vz = 0;
+        d = rot.vx >> 6;
+        pos.vx += d;
+        pos.vy += d;
+        pos.vz += d;
+        func_80017E68(&pos, &m1);
+        pos.vx = pos.vy = pos.vz = ((u32)((Unkstruct_8011D030 *)ent)->unk30.val.s >> 1) + D_80126CE0 * 0x20;
+        func_80017DC4(&pos, &m2);
+        func_80048EAC(&m2, &m1);
+        req.unk0.v0.v[3].vz = 0;
+        req.unk0.v0.v[2].vz = 0;
+        req.unk0.v0.v[0].vz = 0;
         cv2 = ((Unkstruct_8011D030 *)ent)->unk10.i.hi.b;
-        f.col[1].b = 0x20;
-        f.col[1].r = 0x20;
-        f.col[3].b = 0;
-        f.col[3].r = 0;
-        f.col[2].b = 0;
-        f.col[2].r = 0;
-        f.col[0].b = 0;
-        f.col[0].r = 0;
-        f.col[3].g = 0;
-        f.col[2].g = 0;
-        f.col[0].g = 0;
-        f.col[1].g = cv2 + 0x60;
+        req.unk20.v1.unk0[1].b = 0x20;
+        req.unk20.v1.unk0[1].r = 0x20;
+        req.unk20.v1.unk0[3].b = 0;
+        req.unk20.v1.unk0[3].r = 0;
+        req.unk20.v1.unk0[2].b = 0;
+        req.unk20.v1.unk0[2].r = 0;
+        req.unk20.v1.unk0[0].b = 0;
+        req.unk20.v1.unk0[0].r = 0;
+        req.unk20.v1.unk0[3].g = 0;
+        req.unk20.v1.unk0[2].g = 0;
+        req.unk20.v1.unk0[0].g = 0;
+        req.unk20.v1.unk0[1].g = cv2 + 0x60;
         p = D_80186770;
         i = 0;
         do {
-            f.v[0].vx = (s8)*p++;
-            f.v[0].vy = (s8)*p++;
-            f.v[2].vx = (s8)*p++;
-            f.v[2].vy = (s8)*p++;
-            f.v[3].vx = (s8)*p++;
-            f.v[3].vy = (s8)*p--;
-            guess_AddPolyG4(f.v, f.m1);
+            req.unk0.v0.v[0].vx = (s8)*p++;
+            req.unk0.v0.v[0].vy = (s8)*p++;
+            req.unk0.v0.v[2].vx = (s8)*p++;
+            req.unk0.v0.v[2].vy = (s8)*p++;
+            req.unk0.v0.v[3].vx = (s8)*p++;
+            req.unk0.v0.v[3].vy = (s8)*p--;
+            guess_AddPolyG4(&req, &m1);
         } while ((i = i + 1) < 8);
     }
 }
@@ -5305,73 +5310,74 @@ void func_80167AE0(s32 param_1, s32 param_2, s32 param_3) {
     extern u8 D_80186940;
     extern u8 D_80186954[];
 
-    struct Fr_80167AE0 fr;
+    MATRIX m;
+    Src_80016C28 req;
     u8 *p;
     u16 i;
     u16 t;
     s32 flags;
 
-    guess_SetSegmentMatrixFacingCamera(param_1, ((s16 *)param_2), ((s16 *)param_3), fr.matrix);
+    guess_SetSegmentMatrixFacingCamera(param_1, ((s16 *)param_2), ((s16 *)param_3), &m);
 
-    fr.v[3].vz = 0;
-    fr.v[2].vz = 0;
-    fr.v[0].vz = 0;
-    fr.v[1].vz = 0;
-    fr.v[1].vy = 0;
-    fr.v[1].vx = 0;
+    req.unk0.v0.v[3].vz = 0;
+    req.unk0.v0.v[2].vz = 0;
+    req.unk0.v0.v[0].vz = 0;
+    req.unk0.v0.v[1].vz = 0;
+    req.unk0.v0.v[1].vy = 0;
+    req.unk0.v0.v[1].vx = 0;
     flags = guess_g_FrameCounter;
     if (flags & 1) {
-        fr.col[1].r = 0xa0;
+        req.unk20.v1.unk0[1].r = 0xa0;
     } else if (flags & 2) {
-        fr.col[1].r = 0xc0;
+        req.unk20.v1.unk0[1].r = 0xc0;
     } else {
-        fr.col[1].r = 0x80;
+        req.unk20.v1.unk0[1].r = 0x80;
     }
 
     p = ((u8 *)&D_80186940);
-    fr.col[0].b = 0;
-    fr.col[0].g = 0;
-    fr.col[0].r = 0;
-    fr.col[2].b = 0;
-    fr.col[2].g = 0;
-    fr.col[2].r = 0;
-    fr.col[3].b = 0;
-    fr.col[3].g = 0;
-    fr.col[3].r = 0;
-    fr.code = 0x50000000;
-    fr.col[1].b = fr.col[1].r >> 2;
-    fr.col[1].g = fr.col[1].r >> 2;
+    req.unk20.v1.unk0[0].b = 0;
+    req.unk20.v1.unk0[0].g = 0;
+    req.unk20.v1.unk0[0].r = 0;
+    req.unk20.v1.unk0[2].b = 0;
+    req.unk20.v1.unk0[2].g = 0;
+    req.unk20.v1.unk0[2].r = 0;
+    req.unk20.v1.unk0[3].b = 0;
+    req.unk20.v1.unk0[3].g = 0;
+    req.unk20.v1.unk0[3].r = 0;
+    req.flags.u = 0x50000000;
+    req.unk20.v1.unk0[1].b = req.unk20.v1.unk0[1].r >> 2;
+    req.unk20.v1.unk0[1].g = req.unk20.v1.unk0[1].r >> 2;
     i = 0;
 L1:
-        fr.v[0].vx = (s8)*p++;
-        fr.v[0].vy = (s8)*p++;
-        fr.v[2].vx = (s8)*p++;
-        fr.v[2].vy = (s8)*p++;
-        fr.v[3].vx = (s8)*p++;
-        fr.v[3].vy = (s8)*p--;
-        guess_AddPolyG4(fr.v, fr.matrix);
+        req.unk0.v0.v[0].vx = (s8)*p++;
+        req.unk0.v0.v[0].vy = (s8)*p++;
+        req.unk0.v0.v[2].vx = (s8)*p++;
+        req.unk0.v0.v[2].vy = (s8)*p++;
+        req.unk0.v0.v[3].vx = (s8)*p++;
+        req.unk0.v0.v[3].vy = (s8)*p--;
+        guess_AddPolyG4(&req, &m);
         t = i + 1;
         i = t + 0;
         if ((s16)t < 4) goto L1;
 
-    fr.v[3].vy = 0;
-    fr.v[2].vy = 0;
-    fr.v[0].vy = 0;
-    fr.v[1].vy = 0;
-    fr.v[1].vx = 0;
-    fr.v[1].vz = -0x20;
+    req.unk0.v0.v[3].vy = 0;
+    req.unk0.v0.v[2].vy = 0;
+    req.unk0.v0.v[0].vy = 0;
+    req.unk0.v0.v[1].vy = 0;
+    req.unk0.v0.v[1].vx = 0;
+    req.unk0.v0.v[1].vz = -0x20;
     p = D_80186954;
     i = 0;
 L2:
-        fr.v[0].vx = (s8)*p++;
-        fr.v[0].vz = (s8)*p++;
-        fr.v[2].vx = (s8)*p++;
-        fr.v[2].vz = (s8)*p++;
-        fr.v[3].vx = (s8)*p++;
-        fr.v[3].vz = (s8)*p--;
-        guess_AddPolyG4(fr.v, fr.matrix);
+        req.unk0.v0.v[0].vx = (s8)*p++;
+        req.unk0.v0.v[0].vz = (s8)*p++;
+        req.unk0.v0.v[2].vx = (s8)*p++;
+        req.unk0.v0.v[2].vz = (s8)*p++;
+        req.unk0.v0.v[3].vx = (s8)*p++;
+        req.unk0.v0.v[3].vz = (s8)*p--;
+        guess_AddPolyG4(&req, &m);
         if ((s16)i == 1) {
-            fr.v[1].vz = 0x20;
+            req.unk0.v0.v[1].vz = 0x20;
             p += 2;
         }
         t = i + 1;
@@ -5379,18 +5385,18 @@ L2:
         if ((s16)t < 4) goto L2;
 
     p += 2;
-    fr.v[0].vx = 0;
-    fr.v[0].vz = -0x20;
-    fr.col[0].r = fr.col[1].r;
-    fr.col[0].b = fr.col[1].g;
-    fr.col[0].g = fr.col[1].g;
+    req.unk0.v0.v[0].vx = 0;
+    req.unk0.v0.v[0].vz = -0x20;
+    req.unk20.v1.unk0[0].r = req.unk20.v1.unk0[1].r;
+    req.unk20.v1.unk0[0].b = req.unk20.v1.unk0[1].g;
+    req.unk20.v1.unk0[0].g = req.unk20.v1.unk0[1].g;
     i = 0;
 L3:
-        fr.v[2].vx = (s8)*p++;
-        fr.v[2].vz = (s8)*p++;
-        fr.v[3].vx = (s8)*p++;
-        fr.v[3].vz = (s8)*p++;
-        guess_AddPolyG4(fr.v, fr.matrix);
+        req.unk0.v0.v[2].vx = (s8)*p++;
+        req.unk0.v0.v[2].vz = (s8)*p++;
+        req.unk0.v0.v[3].vx = (s8)*p++;
+        req.unk0.v0.v[3].vz = (s8)*p++;
+        guess_AddPolyG4(&req, &m);
         t = i + 1;
         i = t + 0;
         if ((s16)t < 2) goto L3;
@@ -5899,7 +5905,12 @@ void func_8016A290(s32 param_1, void *param_2, void *param_3) {
     extern u8 D_80186940;
     extern u8 D_80186954[];
 
-    struct Fr_8016A290 fr;
+    SVECTOR center;
+    SVECTOR diff;
+    VECTOR pos;
+    MATRIX mtx;
+    s32 rest[8]; /* frame slot only */
+    Src_80016C28 req;
     u8 *p;
     u16 i;
     u16 t;
@@ -5908,90 +5919,90 @@ void func_8016A290(s32 param_1, void *param_2, void *param_3) {
 
     iVar3 = ((Unkstruct_8011D030 *)param_1)->unk34.val;
 
-    fr.center.vx = (*((s16 *)param_2) + *((s16 *)param_3)) >> 1;
-    fr.center.vy = (((s16 *)param_2)[1] + ((s16 *)param_3)[1]) >> 1;
-    fr.center.vz = (((s16 *)param_2)[2] + ((s16 *)param_3)[2]) >> 1;
-    ((void(*)(s32, void *, void *))guess_ObjRotTransSV)(iVar3, &fr.center, &fr.center);
+    center.vx = (*((s16 *)param_2) + *((s16 *)param_3)) >> 1;
+    center.vy = (((s16 *)param_2)[1] + ((s16 *)param_3)[1]) >> 1;
+    center.vz = (((s16 *)param_2)[2] + ((s16 *)param_3)[2]) >> 1;
+    ((void(*)(s32, void *, void *))guess_ObjRotTransSV)(iVar3, &center, &center);
 
-    CAST_ALIAS(u16, param_1, 0x6) = *(u16 *)&fr.center.vx;
-    CAST_ALIAS(u16, param_1, 0xA) = *(u16 *)&fr.center.vy;
-    ((Unkstruct_8011D030 *)param_1)->unkC.i.hi.u = *(u16 *)&fr.center.vz;
-    func_800D20C0(&fr.center, &fr.diff, 8);
-    func_80017E68(&fr.center, fr.mtx);
+    CAST_ALIAS(u16, param_1, 0x6) = *(u16 *)&center.vx;
+    CAST_ALIAS(u16, param_1, 0xA) = *(u16 *)&center.vy;
+    ((Unkstruct_8011D030 *)param_1)->unkC.i.hi.u = *(u16 *)&center.vz;
+    func_800D20C0(&center, &diff, 8);
+    func_80017E68(&center, &mtx);
 
-    fr.diff.vx = *(u16 *)((s16 *)param_3) - *(u16 *)((s16 *)param_2);
-    fr.diff.vy = CAST_MISALIGNED(u16, ((s16 *)param_3), 1) - CAST_MISALIGNED(u16, ((s16 *)param_2), 1);
-    fr.diff.vz = *(u16 *)(((s16 *)param_3) + 2) - *(u16 *)(((s16 *)param_2) + 2);
-    ((void(*)(s32, void *, void *))ApplyMatrixSV)(*(s32 *)(iVar3 + 0x20) + 0x34, &fr.diff, &fr.diff);
-    func_800D23D0(&fr.diff);
-    RotMatrixYXZ(&fr.diff, fr.mtx);
+    diff.vx = *(u16 *)((s16 *)param_3) - *(u16 *)((s16 *)param_2);
+    diff.vy = CAST_MISALIGNED(u16, ((s16 *)param_3), 1) - CAST_MISALIGNED(u16, ((s16 *)param_2), 1);
+    diff.vz = *(u16 *)(((s16 *)param_3) + 2) - *(u16 *)(((s16 *)param_2) + 2);
+    ((void(*)(s32, void *, void *))ApplyMatrixSV)(*(s32 *)(iVar3 + 0x20) + 0x34, &diff, &diff);
+    func_800D23D0(&diff);
+    RotMatrixYXZ(&diff, &mtx);
 
-    fr.pos[0] = guess_g_MainCameraAppliedViewPointX - fr.center.vx;
-    fr.pos[1] = guess_g_MainCameraAppliedViewPointY - fr.center.vy;
-    fr.pos[2] = guess_g_MainCameraAppliedViewPointZ - fr.center.vz;
-    ApplyTransposeMatrixLV(fr.mtx, fr.pos, fr.pos);
-    fr.diff.vz = -ratan2(fr.pos[0], fr.pos[1]);
-    RotMatrixYXZ(&fr.diff, fr.mtx);
+    pos.vx = guess_g_MainCameraAppliedViewPointX - center.vx;
+    pos.vy = guess_g_MainCameraAppliedViewPointY - center.vy;
+    pos.vz = guess_g_MainCameraAppliedViewPointZ - center.vz;
+    ApplyTransposeMatrixLV(&mtx, &pos, &pos);
+    diff.vz = -ratan2(pos.vx, pos.vy);
+    RotMatrixYXZ(&diff, &mtx);
 
-    fr.v[3].vz = 0;
-    fr.v[2].vz = 0;
-    fr.v[0].vz = 0;
-    fr.v[1].vz = 0;
-    fr.v[1].vy = 0;
-    fr.v[1].vx = 0;
+    req.unk0.v0.v[3].vz = 0;
+    req.unk0.v0.v[2].vz = 0;
+    req.unk0.v0.v[0].vz = 0;
+    req.unk0.v0.v[1].vz = 0;
+    req.unk0.v0.v[1].vy = 0;
+    req.unk0.v0.v[1].vx = 0;
     flags = guess_g_FrameCounter;
     if (flags & 1) {
-        fr.col[1].r = ((Unkstruct_8011D030 *)param_1)->unk30.val.s + 0x20;
+        req.unk20.v1.unk0[1].r = ((Unkstruct_8011D030 *)param_1)->unk30.val.s + 0x20;
     } else if (flags & 2) {
-        fr.col[1].r = ((Unkstruct_8011D030 *)param_1)->unk30.val.s + 0x40;
+        req.unk20.v1.unk0[1].r = ((Unkstruct_8011D030 *)param_1)->unk30.val.s + 0x40;
     } else {
-        fr.col[1].r = ((Unkstruct_8011D030 *)param_1)->unk30.val.s;
+        req.unk20.v1.unk0[1].r = ((Unkstruct_8011D030 *)param_1)->unk30.val.s;
     }
 
     p = ((u8 *)&D_80186940);
-    fr.col[0].b = 0;
-    fr.col[0].g = 0;
-    fr.col[0].r = 0;
-    fr.col[2].b = 0;
-    fr.col[2].g = 0;
-    fr.col[2].r = 0;
-    fr.col[3].b = 0;
-    fr.col[3].g = 0;
-    fr.col[3].r = 0;
-    fr.code = 0x50000000;
-    fr.col[1].b = fr.col[1].r >> 3;
-    fr.col[1].g = fr.col[1].r >> 3;
+    req.unk20.v1.unk0[0].b = 0;
+    req.unk20.v1.unk0[0].g = 0;
+    req.unk20.v1.unk0[0].r = 0;
+    req.unk20.v1.unk0[2].b = 0;
+    req.unk20.v1.unk0[2].g = 0;
+    req.unk20.v1.unk0[2].r = 0;
+    req.unk20.v1.unk0[3].b = 0;
+    req.unk20.v1.unk0[3].g = 0;
+    req.unk20.v1.unk0[3].r = 0;
+    req.flags.u = 0x50000000;
+    req.unk20.v1.unk0[1].b = req.unk20.v1.unk0[1].r >> 3;
+    req.unk20.v1.unk0[1].g = req.unk20.v1.unk0[1].r >> 3;
     i = 0;
 L1:
-        fr.v[0].vx = (s8)*p++;
-        fr.v[0].vy = (s8)*p++;
-        fr.v[2].vx = (s8)*p++;
-        fr.v[2].vy = (s8)*p++;
-        fr.v[3].vx = (s8)*p++;
-        fr.v[3].vy = (s8)*p--;
-        guess_AddPolyG4(fr.v, fr.mtx);
+        req.unk0.v0.v[0].vx = (s8)*p++;
+        req.unk0.v0.v[0].vy = (s8)*p++;
+        req.unk0.v0.v[2].vx = (s8)*p++;
+        req.unk0.v0.v[2].vy = (s8)*p++;
+        req.unk0.v0.v[3].vx = (s8)*p++;
+        req.unk0.v0.v[3].vy = (s8)*p--;
+        guess_AddPolyG4(&req, &mtx);
         t = i + 1;
         i = t + 0;
         if ((s16)t < 4) goto L1;
 
-    fr.v[3].vy = 0;
-    fr.v[2].vy = 0;
-    fr.v[0].vy = 0;
-    fr.v[1].vy = 0;
-    fr.v[1].vx = 0;
-    fr.v[1].vz = -0x20;
+    req.unk0.v0.v[3].vy = 0;
+    req.unk0.v0.v[2].vy = 0;
+    req.unk0.v0.v[0].vy = 0;
+    req.unk0.v0.v[1].vy = 0;
+    req.unk0.v0.v[1].vx = 0;
+    req.unk0.v0.v[1].vz = -0x20;
     p = D_80186954;
     i = 0;
 L2:
-        fr.v[0].vx = (s8)*p++;
-        fr.v[0].vz = (s8)*p++;
-        fr.v[2].vx = (s8)*p++;
-        fr.v[2].vz = (s8)*p++;
-        fr.v[3].vx = (s8)*p++;
-        fr.v[3].vz = (s8)*p--;
-        guess_AddPolyG4(fr.v, fr.mtx);
+        req.unk0.v0.v[0].vx = (s8)*p++;
+        req.unk0.v0.v[0].vz = (s8)*p++;
+        req.unk0.v0.v[2].vx = (s8)*p++;
+        req.unk0.v0.v[2].vz = (s8)*p++;
+        req.unk0.v0.v[3].vx = (s8)*p++;
+        req.unk0.v0.v[3].vz = (s8)*p--;
+        guess_AddPolyG4(&req, &mtx);
         if ((s16)i == 1) {
-            fr.v[1].vz = 0x20;
+            req.unk0.v0.v[1].vz = 0x20;
             p += 2;
         }
         t = i + 1;
@@ -5999,18 +6010,18 @@ L2:
         if ((s16)t < 4) goto L2;
 
     p += 2;
-    fr.v[0].vx = 0;
-    fr.v[0].vz = -0x20;
-    fr.col[0].r = fr.col[1].r;
-    fr.col[0].b = fr.col[1].g;
-    fr.col[0].g = fr.col[1].g;
+    req.unk0.v0.v[0].vx = 0;
+    req.unk0.v0.v[0].vz = -0x20;
+    req.unk20.v1.unk0[0].r = req.unk20.v1.unk0[1].r;
+    req.unk20.v1.unk0[0].b = req.unk20.v1.unk0[1].g;
+    req.unk20.v1.unk0[0].g = req.unk20.v1.unk0[1].g;
     i = 0;
 L3:
-        fr.v[2].vx = (s8)*p++;
-        fr.v[2].vz = (s8)*p++;
-        fr.v[3].vx = (s8)*p++;
-        fr.v[3].vz = (s8)*p++;
-        guess_AddPolyG4(fr.v, fr.mtx);
+        req.unk0.v0.v[2].vx = (s8)*p++;
+        req.unk0.v0.v[2].vz = (s8)*p++;
+        req.unk0.v0.v[3].vx = (s8)*p++;
+        req.unk0.v0.v[3].vz = (s8)*p++;
+        guess_AddPolyG4(&req, &mtx);
         t = i + 1;
         i = t + 0;
         if ((s16)t < 2) goto L3;

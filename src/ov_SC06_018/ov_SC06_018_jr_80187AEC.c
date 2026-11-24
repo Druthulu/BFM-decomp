@@ -5858,7 +5858,12 @@ extern u8 D_801CD4C8[];
 
 
 void func_8018C190(s32 param_1) {
-    Fr_8018C190 fr;
+    MATRIX m;
+    SVECTOR sv;
+    SVECTOR sv2; /* frame slot only */
+    SVECTOR buf40;
+    SVECTOR rot;
+    s32 flg[4];
     s32 dx, dy, dz;
     s32 ang;
     s32 r1, r2, r3;
@@ -5866,11 +5871,11 @@ void func_8018C190(s32 param_1) {
 
     SetRotMatrix((void *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 0x34));
     SetTransMatrix((void *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 0x34));
-    RotTransSV(D_801CD4C8, fr.sv, fr.flg);
+    RotTransSV(D_801CD4C8, &sv, flg);
 
-    dz = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_018_8018BB18.unkE4.i.lo - (s16)fr.sv[2];
-    dx = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_018_8018BB18.unkE0.i.lo - (s16)fr.sv[0];
-    dy = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_018_8018BB18.unkE0.i.hi - (s16)fr.sv[1];
+    dz = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_018_8018BB18.unkE4.i.lo - (s16)sv.vz;
+    dx = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_018_8018BB18.unkE0.i.lo - (s16)sv.vx;
+    dy = ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC06_018_8018BB18.unkE0.i.hi - (s16)sv.vy;
 
     ang = (ratan2(-dz, dx) - 0x400) & 0xFFF;
     t &= 0xFFFF;
@@ -5882,22 +5887,22 @@ void func_8018C190(s32 param_1) {
     r3 = ratan2(dy, -dz);
     t &= 0xFFFF0000;
     t |= r3 & 0xFFFF;
-    fr.flg[2] = t;
+    flg[2] = t;
 
-    fr.rot[0] = t;
-    fr.rot[1] = t >> 16;
-    fr.rot[2] = 0;
-    ((void (*)(void *, void *))RotMatrixZYX)(fr.rot, fr.mtx);
+    rot.vx = t;
+    rot.vy = t >> 16;
+    rot.vz = 0;
+    ((void (*)(void *, void *))RotMatrixZYX)(&rot, &m);
 
-    fr.pos[0] = fr.sv[0];
-    fr.pos[1] = fr.sv[1];
-    fr.pos[2] = fr.sv[2];
+    m.t[0] = sv.vx;
+    m.t[1] = sv.vy;
+    m.t[2] = sv.vz;
 
     SetRotMatrix((void *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 0x34));
     SetTransMatrix((void *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 0x34));
-    func_8012F038(((Unkstruct_801202A0 *)param_1)->unk20.val + 0x34, (short *)(param_1 + 0xE0), fr.buf40);
+    func_8012F038(((Unkstruct_801202A0 *)param_1)->unk20.val + 0x34, (short *)(param_1 + 0xE0), &buf40.vx);
 
-    ((Unkstruct_801202A0 *)param_1)->unkFE.s = -fr.buf40[2];
+    ((Unkstruct_801202A0 *)param_1)->unkFE.s = -buf40.vz;
 }
 
 

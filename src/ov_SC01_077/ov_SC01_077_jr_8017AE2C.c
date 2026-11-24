@@ -4134,7 +4134,9 @@ extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerP
 s32 func_8017DAEC(s32 param_1)
 {
     Unkstruct_80126948 *s = (Unkstruct_80126948 *)param_1;
-    Loc_8017DAEC loc;
+    MATRIX m;
+    SVECTOR in;
+    SVECTOR out;
     s16 b5e;
     u16 b66;
 
@@ -4153,21 +4155,21 @@ s32 func_8017DAEC(s32 param_1)
     *(s32 *)((s8 *)s + 0x48) = s->unk28 + b5e;
     s->unk50 = s->unk2C + (s16)b66;
     s->unk4C = s->unk2A + (s16)guess_g_PlayerPosY;
-    func_80013F3C((s32)&loc);
-    func_800123F0((s32)&loc, s->unk1C.s);
-    func_80012558((s32)&loc, s->unk1A.s);
-    func_800126C4((s32)&loc, s->unk18.s);
+    func_80013F3C((s32)&m);
+    func_800123F0((s32)&m, s->unk1C.s);
+    func_80012558((s32)&m, s->unk1A.s);
+    func_800126C4((s32)&m, s->unk18.s);
 
-    loc.t0 = s->unk28 + b5e;
-    loc.t1 = s->unk2A + (s16)guess_g_PlayerPosY;
-    loc.t2 = s->unk2C + (s16)b66;
-    loc.z0 = 0;
-    loc.z1 = 0;
-    loc.v = *(s32 *)&s->unk10.i.lo;
-    guess_RotTransSVWithMatrix((s32)&loc, (s32)&loc.z0, (s32)&loc.o0);
-    s->unk3C = loc.o0;
-    s->unk40 = loc.o1;
-    s->unk44 = loc.o2;
+    m.t[0] = s->unk28 + b5e;
+    m.t[1] = s->unk2A + (s16)guess_g_PlayerPosY;
+    m.t[2] = s->unk2C + (s16)b66;
+    in.vx = 0;
+    in.vy = 0;
+    in.vz = *(s32 *)&s->unk10.i.lo;
+    guess_RotTransSVWithMatrix((s32)&m, (s32)&in, (s32)&out);
+    s->unk3C = out.vx;
+    s->unk40 = out.vy;
+    s->unk44 = out.vz;
 }
 
 
