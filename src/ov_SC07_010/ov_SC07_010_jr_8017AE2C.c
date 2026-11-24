@@ -5443,19 +5443,19 @@ extern void func_80017738(void *a0, void *a1);
 
 void func_8017FA94(s32 a0, s32 a1, s32 a2, s32 a3)
 {
-    Quad_td quad;
-    u32 out[6];
+    Src_80016C28 quad; /* T21.c18: Quad_td (4 SVECTOR) + u32 out[0..4] were one 0x34 request */
+    s32 tail[1]; /* T21.c18: was out[5], never touched */
     u8 buf[32];
 
-    out[4] = 0x50000000;
-    quad.m[0] = D_80185E68;
-    quad.m[1] = D_80185E70;
-    quad.m[2] = D_80185E78;
-    quad.m[3] = D_80185E80;
-    out[1] = *(u32 *)a3;
-    out[0] = out[1];
-    out[3] = 0;
-    out[2] = 0;
+    quad.flags.u = 0x50000000;
+    quad.unk0.v0.v[0] = D_80185E68;
+    quad.unk0.v0.v[1] = D_80185E70;
+    quad.unk0.v0.v[2] = D_80185E78;
+    quad.unk0.v0.v[3] = D_80185E80;
+    quad.unk20.v0.unk24.v0.rgb1.u = *(u32 *)a3;
+    quad.unk20.v0.unk20.v0.rgb0.u = quad.unk20.v0.unk24.v0.rgb1.u;
+    quad.unk20.v0.unk2C.v0.rgb3.u = 0;
+    quad.unk20.v0.unk28.v0.rgb2.u = 0;
     func_80017DC4((void *)a0, buf);
     func_80017E30((void *)a1, buf);
     func_80017E68((void *)a2, buf);

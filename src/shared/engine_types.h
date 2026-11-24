@@ -153,7 +153,6 @@ typedef Unkstruct_801343C4 MoveT;
 
 typedef SVECTOR Svec_801372B0;
 
-typedef struct { u32 attr; s16 x0, y0, x1, y1; u8 r, g, b, code; } Gline_801372B0;
 
 
 typedef struct {
@@ -924,33 +923,15 @@ typedef SVECTOR SVECTOR_8018F060;
 typedef M8_801312D0 SVEC_8018EDB0;
 typedef M8_801312D0 SVEC_8018F060;
 typedef SVECTOR SV_8017DAC4;
-typedef struct {
-    SV_8017DAC4 v[4];                       /* 0x00 .. 0x20 */
-    s32 f20, f24, f28, f2C, f30, f34;       /* 0x20 .. 0x38 */
-} Prim_8017DAC4;
 typedef SVECTOR SV_8017DAC4_8017E2C0;
-typedef Prim_8017DAC4 Prim_8017DAC4_8017E2C0;
 typedef SVECTOR SV_8017DAC4_8017F9D0;
-typedef Prim_8017DAC4 Prim_8017DAC4_8017F9D0;
 typedef SVECTOR SV_8017DAC4_8018043C;
-typedef Prim_8017DAC4 Prim_8017DAC4_8018043C;
 typedef SVECTOR SV_8017DAC4_801809F0;
-typedef Prim_8017DAC4 Prim_8017DAC4_801809F0;
 typedef SVECTOR SV_8017DAC4_80180B98;
-typedef Prim_8017DAC4 Prim_8017DAC4_80180B98;
 typedef SVECTOR SV_8017DAC4_80181C5C;
-typedef Prim_8017DAC4 Prim_8017DAC4_80181C5C;
 typedef SVECTOR SV_8017DAC4_80183644;
-typedef Prim_8017DAC4 Prim_8017DAC4_80183644;
 typedef SVECTOR SV_8017DAC4_80183CF0;
-typedef Prim_8017DAC4 Prim_8017DAC4_80183CF0;
 typedef SVECTOR SV_801837B0;
-typedef struct {
-    SV_801837B0 v[4];    /* +0x00 : sxy0..3 (v[0].vz doubles as the otz slot) */
-    CV_801837B0 rgb[4];  /* +0x20 */
-    u32 code;            /* +0x30 */
-    u32 pad;             /* +0x34 */
-} PKT_801837B0;
 typedef SVECTOR SVec1CDC;
 typedef SVECTOR SVec35C;
 typedef SVECTOR SVec8_8017C218;
@@ -977,25 +958,15 @@ typedef Src_80016C28 Prim_8017C218_8018077C;
 typedef SVECTOR SVec8_8017C218_80182348;
 typedef Src_80016C28 Prim_8017C218_80182348;
 typedef SVECTOR SVec_8017C910;
-typedef struct { SVec_8017C910 v[2]; Clr_8017C910 col[2]; s32 tag; s32 pad; } Prim_8017C910;
 typedef SVECTOR SVec_8017C910_8017D7F0;
-typedef Prim_8017C910 Prim_8017C910_8017D7F0;
 typedef SVECTOR SVec_8017C910_8017D9EC;
-typedef Prim_8017C910 Prim_8017C910_8017D9EC;
 typedef SVECTOR SVec_8017C910_8017DB00;
-typedef Prim_8017C910 Prim_8017C910_8017DB00;
 typedef SVECTOR SVec_8017C910_8017E608;
-typedef Prim_8017C910 Prim_8017C910_8017E608;
 typedef SVECTOR SVec_8017C910_8017E924;
-typedef Prim_8017C910 Prim_8017C910_8017E924;
 typedef SVECTOR SVec_8017C910_8017EAE8;
-typedef Prim_8017C910 Prim_8017C910_8017EAE8;
 typedef SVECTOR SVec_8017C910_801808E0;
-typedef Prim_8017C910 Prim_8017C910_801808E0;
 typedef SVECTOR SVec_8017C910_80180E74;
-typedef Prim_8017C910 Prim_8017C910_80180E74;
 typedef SVECTOR SVec_8017C910_80182A40;
-typedef Prim_8017C910 Prim_8017C910_80182A40;
 typedef SVECTOR SVec_80180A64;
 typedef SVECTOR SVec_80181CDC;
 typedef SVECTOR SVec_80181CDC_80181DE4;
@@ -1446,18 +1417,6 @@ typedef struct {
 } LineF2;
 typedef LineF2_80015F04 LineF2_80181A60;
 typedef struct {
-    SVECTOR t0;
-    SVECTOR t1;
-    SVECTOR v0;
-    SVECTOR v1;
-    void *p0;
-    void *p1;
-    s32 zero1;
-    s32 zero2;
-    s32 tag;
-    u8 pad[16];
-} LinePrim_80189B1C;
-typedef struct {
     s8 pad00[0x14];
     s32 t0;
     s32 t1;
@@ -1658,7 +1617,6 @@ typedef Cell126 CellD538;
 typedef Cell126 CellDF98;
 typedef Src_80017930 Prim_80182080;
 typedef Unkstruct_801343C4 QB_80185B04;
-typedef struct { Blk8 m[4]; } Quad_td;
 typedef Src_80017930 Quad_8017DB20;
 typedef Src_80017930 Quad_8017E0E4;
 typedef struct {
@@ -1780,7 +1738,6 @@ typedef SVECTOR SV_8017EC4C;
 typedef SVECTOR SV_8017EF94;
 typedef SVECTOR SV_801800E0;
 typedef SVECTOR SV_80180228;
-typedef PKT_801837B0 PKT_80180228;
 typedef SVECTOR SV_80180B3C;
 typedef SVECTOR SV_80180F7C;
 typedef SVECTOR SV_80181000;
@@ -1808,14 +1765,7 @@ typedef SVECTOR SV_80187A04;
 typedef SVECTOR SV_80187A30;
 typedef SVECTOR SV_80187D68;
 typedef SVECTOR SV_80187EE8;
-typedef PKT_801837B0 PKT_80187EE8;
 typedef SVECTOR SV_80188D90;
-typedef struct {
-    SV_80188D90 v[4];       /* 0x00 */
-    u8          c[4][4];    /* 0x20 */
-    u32         code;       /* 0x30 */
-    u8          tail[0x24]; /* 0x34 */
-} Prim_80188D90;
 typedef SVECTOR SV_8018FE20;
 typedef SVECTOR SV_80191320;
 typedef SVECTOR SV_80191320_8018D05C;
@@ -1825,20 +1775,11 @@ typedef SVECTOR SV_80192F64;
 typedef SVECTOR SV_80192F64_8018ECA0;
 typedef SVECTOR SVec3_8018454C;
 typedef SVECTOR SVec8017D67C;
-typedef Prim801A5674 Prim8017D67C;
 typedef SVECTOR SVec8_801812AC;
 typedef Src_80016C28 Prim_801812AC;
 typedef SVECTOR SVec8_8018E8A0;
-typedef struct {
-    SVec8_8018E8A0 v[4];   /* 0x00 */
-    u32            c[4];   /* 0x20 */
-    s32            code;   /* 0x30 */
-    s32            pad;    /* 0x34 */
-} Prim_8018E8A0;
 typedef SVECTOR SVec8_8018E8A0_80184FF0;
-typedef Prim_8018E8A0 Prim_8018E8A0_80184FF0;
 typedef SVECTOR SVec8_8018E8A0_801869CC;
-typedef Prim_8018E8A0 Prim_8018E8A0_801869CC;
 typedef SVECTOR SVec_59F4;
 typedef SVECTOR SVec_8017FAE8;
 typedef SVECTOR SVec_80180054;
@@ -1998,11 +1939,6 @@ typedef VECTOR Vec3_189324;
 typedef VECTOR Vec3_8017DF8C;
 typedef VECTOR Vec3_874E8;
 typedef SVECTOR Vec3s16;
-typedef struct {
-    u16 f0;
-    s16 f1;
-    u16 f2;
-} Vec3x16;
 typedef SVECTOR Vec4S16_80180BF0;
 typedef SVECTOR Vec4S16_8018778C;
 typedef Unkstruct_801343C4 Vec4h_8017E2F4;
@@ -2056,13 +1992,6 @@ typedef SVECTOR Blk8_80126940_8018008C;
 typedef SVECTOR Blk8_80126940_8018008C_SC07_006_8017BEBC;
 typedef MATRIX MTX_CF90;
 typedef struct S8012C658 Prim_SC02_000_8017FCB0;
-typedef struct {
-    u8 pad[6];
-    u16 v;
-    u16 z2;
-    u16 z1;
-    u8 tail[12];
-} Stk;
 typedef struct { u8 b[20]; } Stk_SC03_105_80181C84;
 typedef H16 Unkstruct_8017E2EC;
 typedef H16 Unkstruct_8017F8A8;

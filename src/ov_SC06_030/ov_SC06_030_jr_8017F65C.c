@@ -3193,7 +3193,8 @@ void func_80180228(s32 a0)
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
     extern u8 D_800AE610[];
 
-    PKT_80180228 pkt;   /* sp+0x10 .. sp+0x47 */
+    Src_80016C28 pkt;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x38 request (never touched) */   /* sp+0x10 .. sp+0x47 */
     s32 flag1;          /* sp+0x48 */
     s32 flag2;          /* sp+0x4C */
     s32 otz;            /* sp+0x50 */
@@ -3210,9 +3211,9 @@ void func_80180228(s32 a0)
 
     /* REMAP: halved channel is BLUE (twin func_80187EE8: green).
        Store order b1,b0,r1,r0,g1,g0 == target's sb sequence. */
-    pkt.rgb[0].b = pkt.rgb[1].b = q;
-    pkt.rgb[0].r = pkt.rgb[1].r = p;
-    pkt.rgb[0].g = pkt.rgb[1].g = p;
+    pkt.unk20.v1.unk0[0].b = pkt.unk20.v1.unk0[1].b = q;
+    pkt.unk20.v1.unk0[0].r = pkt.unk20.v1.unk0[1].r = p;
+    pkt.unk20.v1.unk0[0].g = pkt.unk20.v1.unk0[1].g = p;
 
     c -= 0x10;
     p = c;
@@ -3227,11 +3228,11 @@ void func_80180228(s32 a0)
             q = 0;
         }
     }
-    pkt.rgb[2].b = pkt.rgb[3].b = q;
-    pkt.rgb[2].r = pkt.rgb[3].r = p;
-    pkt.rgb[2].g = pkt.rgb[3].g = p;
+    pkt.unk20.v1.unk0[2].b = pkt.unk20.v1.unk0[3].b = q;
+    pkt.unk20.v1.unk0[2].r = pkt.unk20.v1.unk0[3].r = p;
+    pkt.unk20.v1.unk0[2].g = pkt.unk20.v1.unk0[3].g = p;
 
-    pkt.code = 0x50000000;
+    pkt.flags.u = 0x50000000;
 
     m = (s32 *)(base + 0x18);
     gte_SetRotMatrix(m);
@@ -3241,12 +3242,12 @@ void func_80180228(s32 a0)
                       (SV_80180228 *)(a0 + 0xDC));
     gte_rtpt();
     gte_stflg(&flag1);
-    gte_stsxy3(&pkt.v[0], &pkt.v[1], &pkt.v[2]);
+    gte_stsxy3(&pkt.unk0.v0.v[0], &pkt.unk0.v0.v[1], &pkt.unk0.v0.v[2]);
     gte_ldv0((SV_80180228 *)(a0 + 0xE4));
     gte_rtps();
     gte_stflg(&flag2);
     flag1 = flag1 | flag2;
-    gte_stsxy(&pkt.v[3]);
+    gte_stsxy(&pkt.unk0.v0.v[3]);
     gte_avsz4();
     gte_stotz(&otz);
 
@@ -3255,8 +3256,8 @@ void func_80180228(s32 a0)
           (u32)(((s32)aOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org)
                 + otz * 4)) &&
         (flag1 & 0xFFFFEFFF) == 0) {
-        pkt.v[0].vz = (s16)otz;
-        func_80017714(&pkt.v[0]);
+        pkt.unk0.v0.v[0].vz = (s16)otz;
+        func_80017714(&pkt.unk0.v0.v[0]);
     }
 }
 

@@ -10252,7 +10252,7 @@ void func_801869CC(void *a0)
     extern u32 D_801C5BB4[];
     extern u8 D_801C5C18[];
     Vec16_8018E8A0_801869CC  mv;      /* sp+0x10 */
-    Prim_8018E8A0_801869CC   prim;    /* sp+0x20 */
+    Src_80016C28   prim;    /* sp+0x20 */
     Mtx_8018E8A0_801869CC    mtx;     /* sp+0x58 */
     SVec8_8018E8A0_801869CC  rot;     /* sp+0x78 */
     s32             flag;    /* sp+0x80 */
@@ -10271,7 +10271,7 @@ void func_801869CC(void *a0)
     mv.c  = -0x40000;
     rot.vz = 0;
     col = D_801C5BB4[(CAST_SIGN(u16, (s32)a0, 0x10A))++ & 7];
-    prim.code = 0x50000000;
+    prim.flags.s = 0x50000000;
     CAST_NONSTRUCT(u32, (s32)&prim, 0x20) = col;
     CAST_NONSTRUCT(u32, (s32)&prim, 0x24) = col;
     CAST_NONSTRUCT(u32, (s32)&prim, 0x28) = col;
@@ -10331,7 +10331,7 @@ void func_801869CC(void *a0)
 
         src = (SVec8_8018E8A0_801869CC *)(D_801C5C18 +
               ((s32)(s16)CAST_SIGN(u16, (s32)a0, 0x70) / 2) * 0x20);
-        dst = prim.v;
+        dst = prim.unk0.v0.v;
 
         gte_SetRotMatrix(&mtx);
         gte_SetTransMatrix(&mtx);

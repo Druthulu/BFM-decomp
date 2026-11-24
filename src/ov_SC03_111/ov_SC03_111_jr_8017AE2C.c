@@ -5393,49 +5393,50 @@ void func_8017EAE8(void *a0)
 {
     extern Mtx8_8017C910_8017EAE8 D_800AE620;
     extern void aFunc80016A5C(void *arg0, void *arg1) __asm__("func_80016A5C");
-    Prim_8017C910_8017EAE8 prim;
+    Src_80016A7C prim;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x20 request (never touched) */
     Mtx8_8017C910_8017EAE8 mtx;
     s32 p;
 
     p = (s32)a0;
     if (((Unkstruct_8011D030 *)p)->unk2C.val.s != 0) {
-        prim.v[0].vy = ((Unkstruct_8011D030 *)p)->unk8.i.hi.u - 0x20;
-        prim.v[1].vy = ((Unkstruct_8011D030 *)p)->unk8.i.hi.u + 0x20;
+        prim.unk0.v0.unk0.v0.v[0].vy = ((Unkstruct_8011D030 *)p)->unk8.i.hi.u - 0x20;
+        prim.unk0.v0.unk0.v0.v[1].vy = ((Unkstruct_8011D030 *)p)->unk8.i.hi.u + 0x20;
     } else {
-        prim.v[0].vy = ((Unkstruct_8011D030 *)p)->unk8.i.hi.u + 0x20;
-        prim.v[1].vy = ((Unkstruct_8011D030 *)p)->unk8.i.hi.u - 0x20;
+        prim.unk0.v0.unk0.v0.v[0].vy = ((Unkstruct_8011D030 *)p)->unk8.i.hi.u + 0x20;
+        prim.unk0.v0.unk0.v0.v[1].vy = ((Unkstruct_8011D030 *)p)->unk8.i.hi.u - 0x20;
     }
-    prim.v[0].vx = ((Unkstruct_8011D030 *)p)->unk4.i.hi.u;
-    prim.v[0].vz = ((Unkstruct_8011D030 *)p)->unkC.i.hi.u;
-    prim.v[1].vx = ((Unkstruct_8011D030 *)p)->unk4.i.hi.u;
-    prim.v[1].vz = ((Unkstruct_8011D030 *)p)->unkC.i.hi.u;
-    prim.col[0].b = 0;
-    prim.col[0].g = 0;
-    prim.col[0].r = 0;
+    prim.unk0.v0.unk0.v0.v[0].vx = ((Unkstruct_8011D030 *)p)->unk4.i.hi.u;
+    prim.unk0.v0.unk0.v0.v[0].vz = ((Unkstruct_8011D030 *)p)->unkC.i.hi.u;
+    prim.unk0.v0.unk0.v0.v[1].vx = ((Unkstruct_8011D030 *)p)->unk4.i.hi.u;
+    prim.unk0.v0.unk0.v0.v[1].vz = ((Unkstruct_8011D030 *)p)->unkC.i.hi.u;
+    prim.unk10.v0.unk10.v1.unk2 = 0;
+    prim.unk10.v0.unk10.v1.unk1 = 0;
+    prim.unk10.v0.unk10.v1.unk0 = 0;
     switch (((Unkstruct_8011D030 *)p)->unk30.val.u) {
     case 0:
-        prim.col[1].r = 0xFF;
-        prim.col[1].b = 0;
-        prim.col[1].g = 0;
+        prim.unk14.v0.unk14.v1.unk0 = 0xFF;
+        prim.unk14.v0.unk14.v1.unk2 = 0;
+        prim.unk14.v0.unk14.v1.unk1 = 0;
         break;
     case 1:
-        prim.col[1].g = 0xFF;
-        prim.col[1].b = 0;
-        prim.col[1].r = 0;
+        prim.unk14.v0.unk14.v1.unk1 = 0xFF;
+        prim.unk14.v0.unk14.v1.unk2 = 0;
+        prim.unk14.v0.unk14.v1.unk0 = 0;
         break;
     case 2:
-        prim.col[1].b = 0xFF;
-        prim.col[1].g = 0;
-        prim.col[1].r = 0;
+        prim.unk14.v0.unk14.v1.unk2 = 0xFF;
+        prim.unk14.v0.unk14.v1.unk1 = 0;
+        prim.unk14.v0.unk14.v1.unk0 = 0;
         break;
     case 3:
-        prim.col[1].b = 0xFF;
-        prim.col[1].g = 0xFF;
-        prim.col[1].r = 0xFF;
+        prim.unk14.v0.unk14.v1.unk2 = 0xFF;
+        prim.unk14.v0.unk14.v1.unk1 = 0xFF;
+        prim.unk14.v0.unk14.v1.unk0 = 0xFF;
         break;
     }
     mtx = D_800AE620;
-    prim.tag = 0x50000000;
+    prim.attr.s = 0x50000000;
     aFunc80016A5C(&prim, &mtx);
 }
 

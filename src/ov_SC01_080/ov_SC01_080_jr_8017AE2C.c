@@ -5134,9 +5134,12 @@ void func_8017F53C(s32 arg0)
     s32 ret;
     s32 handle;
     s32 cnt;
-    Stk b1;
-    Stk bx;
-    Stk b2;
+    struct S8012C658 b1;
+    s32 b1_tail[1]; /* T21.c18: frame tail of the 0x18 spawn request (never touched) */
+    struct S8012C658 bx;
+    s32 bx_tail[1]; /* T21.c18: frame tail of the 0x18 spawn request (never touched) */
+    struct S8012C658 b2;
+    s32 b2_tail[1]; /* T21.c18: frame tail of the 0x18 spawn request (never touched) */
 
     do { ret = ((s32 (*)(void))guess_AllocModelObject)(); } while (0);  // !FAKE: do-while — a LOOP-note scheduling barrier (sched.c:2058-2074; P36 R7)
     handle = ret;
@@ -5148,18 +5151,18 @@ void func_8017F53C(s32 arg0)
         func_8001D0E8(handle, 0x7FFF, 0x7FFF);
         guess_StartActorSequence(param_1, &D_801899C4);
         ((Unkstruct_801202A0 *)param_1)->unkFC.b = 0;
-        b1.v = 0xB;
-        b1.z1 = 0;
-        b1.z2 = 0;
+        b1.unk6.u = 0xB;
+        b1.unkA.u = 0;
+        b1.unk8.u = 0;
         func_8012C51C(&b1, (s32)param_1);
         ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC01_080_8017F500.unkF0 = 0x1C0;
-        b2.v = 0x28;
-        b2.z1 = 0;
-        b2.z2 = 0;
+        b2.unk6.u = 0x28;
+        b2.unkA.u = 0;
+        b2.unk8.u = 0;
         func_8012C51C(&b2, (s32)param_1);
-        bx.v = 0x27;
-        bx.z1 = 0;
-        bx.z2 = 0;
+        bx.unk6.u = 0x27;
+        bx.unkA.u = 0;
+        bx.unk8.u = 0;
         func_8012C51C(&bx, (s32)param_1);
         ((Unkstruct_801202A0 *)param_1)->extD.kSC01_080_8017F500.unk100 = 0x90;
         cnt = ((Unkstruct_801202A0 *)param_1)->unk2.u;

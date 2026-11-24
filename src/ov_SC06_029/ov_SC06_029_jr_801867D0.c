@@ -4481,66 +4481,68 @@ void func_80188D54(void *a0) {
 
 void func_80188D90(s32 a0) {
     u8 mtx[0x20];
-    Prim_80188D90 p;
+    Src_80016C28 p;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x58 request (never touched); split 1+8: a 0x24 array is 8-aligned (frame +8) */
+    s32 tail2[8];
     signed char *q;
     s32 i;
 
     setup_80188D90(a0, mtx);
 
-    p.v[0].vz = p.v[2].vz = p.v[3].vz = 0;
-    p.v[1].vx = p.v[1].vy = p.v[1].vz = 0;
+    p.unk0.v0.v[0].vz = p.unk0.v0.v[2].vz = p.unk0.v0.v[3].vz = 0;
+    p.unk0.v0.v[1].vx = p.unk0.v0.v[1].vy = p.unk0.v0.v[1].vz = 0;
     if (guess_g_FrameCounter & 1) {
-        p.c[1][0] = 0xA0;
+        p.unk20.v1.unk0[1].r = 0xA0;
     } else if (guess_g_FrameCounter & 2) {
-        p.c[1][0] = 0xC0;
+        p.unk20.v1.unk0[1].r = 0xC0;
     } else {
-        p.c[1][0] = 0x80;
+        p.unk20.v1.unk0[1].r = 0x80;
     }
-    p.c[0][0] = p.c[0][1] = p.c[0][2] = 0;
-    p.c[2][0] = p.c[2][1] = p.c[2][2] = 0;
-    p.c[3][0] = p.c[3][1] = p.c[3][2] = 0;
-    p.code = 0x50000000;
-    p.c[1][1] = p.c[1][2] = p.c[1][0] >> 2;
+    p.unk20.v1.unk0[0].r = p.unk20.v1.unk0[0].g = p.unk20.v1.unk0[0].b = 0;
+    p.unk20.v1.unk0[2].r = p.unk20.v1.unk0[2].g = p.unk20.v1.unk0[2].b = 0;
+    p.unk20.v1.unk0[3].r = p.unk20.v1.unk0[3].g = p.unk20.v1.unk0[3].b = 0;
+    p.flags.u = 0x50000000;
+    p.unk20.v1.unk0[1].g = p.unk20.v1.unk0[1].b = p.unk20.v1.unk0[1].r >> 2;
 
     q = D_8018F650;
     for (i = 0; i < 4; i++) {
-        p.v[0].vx = *q++;
-        p.v[0].vy = *q++;
-        p.v[2].vx = *q++;
-        p.v[2].vy = *q++;
-        p.v[3].vx = *q++;
-        p.v[3].vy = *q--;
+        p.unk0.v0.v[0].vx = *q++;
+        p.unk0.v0.v[0].vy = *q++;
+        p.unk0.v0.v[2].vx = *q++;
+        p.unk0.v0.v[2].vy = *q++;
+        p.unk0.v0.v[3].vx = *q++;
+        p.unk0.v0.v[3].vy = *q--;
         guess_AddPolyG4(&p, mtx);
     }
 
     q = D_8018F664;
-    p.v[0].vy = p.v[2].vy = p.v[3].vy = 0;
-    p.v[1].vx = p.v[1].vy = 0;
-    p.v[1].vz = -0x20;
+    p.unk0.v0.v[0].vy = p.unk0.v0.v[2].vy = p.unk0.v0.v[3].vy = 0;
+    p.unk0.v0.v[1].vx = p.unk0.v0.v[1].vy = 0;
+    p.unk0.v0.v[1].vz = -0x20;
     for (i = 0; i < 4; i++) {
-        p.v[0].vx = *q++;
-        p.v[0].vz = *q++;
-        p.v[2].vx = *q++;
-        p.v[2].vz = *q++;
-        p.v[3].vx = *q++;
-        p.v[3].vz = *q--;
+        p.unk0.v0.v[0].vx = *q++;
+        p.unk0.v0.v[0].vz = *q++;
+        p.unk0.v0.v[2].vx = *q++;
+        p.unk0.v0.v[2].vz = *q++;
+        p.unk0.v0.v[3].vx = *q++;
+        p.unk0.v0.v[3].vz = *q--;
         guess_AddPolyG4(&p, mtx);
         if (i == 1) {
-            p.v[1].vz = 0x20;
+            p.unk0.v0.v[1].vz = 0x20;
             q += 2;
         }
     }
     q += 2;
 
-    p.v[0].vx = 0;
-    p.v[0].vz = -0x20;
-    p.c[0][0] = p.c[1][0];
-    p.c[0][1] = p.c[0][2] = p.c[1][1];
+    p.unk0.v0.v[0].vx = 0;
+    p.unk0.v0.v[0].vz = -0x20;
+    p.unk20.v1.unk0[0].r = p.unk20.v1.unk0[1].r;
+    p.unk20.v1.unk0[0].g = p.unk20.v1.unk0[0].b = p.unk20.v1.unk0[1].g;
     for (i = 0; i < 2; i++) {
-        p.v[2].vx = *q++;
-        p.v[2].vz = *q++;
-        p.v[3].vx = *q++;
-        p.v[3].vz = *q++;
+        p.unk0.v0.v[2].vx = *q++;
+        p.unk0.v0.v[2].vz = *q++;
+        p.unk0.v0.v[3].vx = *q++;
+        p.unk0.v0.v[3].vz = *q++;
         guess_AddPolyG4(&p, mtx);
     }
 }

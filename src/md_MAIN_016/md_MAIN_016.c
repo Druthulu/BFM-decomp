@@ -83,7 +83,8 @@ extern u8 D_800CB528[];
 void func_800CAF84(arg0) void *arg0; {
     SVecX sv;
     SVecX rot;
-    PrimX prim;
+    Src_80016C28 prim;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x38 request (never touched) */
     MtxX m1;
     MtxX m2;
     u8 *p;
@@ -99,14 +100,14 @@ void func_800CAF84(arg0) void *arg0; {
     func_800D20C0(&sv, &rot, 5);
     func_800D23D0(&rot);
 
-    prim.v[1].vx = prim.v[1].vy = prim.v[1].vz = 0;
-    prim.v[0].vz = prim.v[2].vz = prim.v[3].vz = 0;
-    prim.c[1].b = ((s16)((Unkstruct_8011D030 *)arg0)->unk28.u >> 6) + 0x70;
-    prim.c[1].r = prim.c[1].g = 0;
-    prim.c[0].r = prim.c[0].g = prim.c[0].b = 0;
-    prim.c[2].r = prim.c[2].g = prim.c[2].b = 0;
-    prim.c[3].r = prim.c[3].g = prim.c[3].b = 0;
-    prim.code = 0x50000000;
+    prim.unk0.v0.v[1].vx = prim.unk0.v0.v[1].vy = prim.unk0.v0.v[1].vz = 0;
+    prim.unk0.v0.v[0].vz = prim.unk0.v0.v[2].vz = prim.unk0.v0.v[3].vz = 0;
+    prim.unk20.v1.unk0[1].b = ((s16)((Unkstruct_8011D030 *)arg0)->unk28.u >> 6) + 0x70;
+    prim.unk20.v1.unk0[1].r = prim.unk20.v1.unk0[1].g = 0;
+    prim.unk20.v1.unk0[0].r = prim.unk20.v1.unk0[0].g = prim.unk20.v1.unk0[0].b = 0;
+    prim.unk20.v1.unk0[2].r = prim.unk20.v1.unk0[2].g = prim.unk20.v1.unk0[2].b = 0;
+    prim.unk20.v1.unk0[3].r = prim.unk20.v1.unk0[3].g = prim.unk20.v1.unk0[3].b = 0;
+    prim.flags.s = 0x50000000;
     func_80017E68(&sv, &m1);
 
     RotMatrixYXZ(&rot, &m2);
@@ -114,12 +115,12 @@ void func_800CAF84(arg0) void *arg0; {
 
     p = D_800CB528;
     for (i = 0; i < 4; i++) {
-        prim.v[0].vx = (s8)*p++;
-        prim.v[0].vy = (s8)*p++;
-        prim.v[2].vx = (s8)*p++;
-        prim.v[2].vy = (s8)*p++;
-        prim.v[3].vx = (s8)*p++;
-        prim.v[3].vy = (s8)*p++;
+        prim.unk0.v0.v[0].vx = (s8)*p++;
+        prim.unk0.v0.v[0].vy = (s8)*p++;
+        prim.unk0.v0.v[2].vx = (s8)*p++;
+        prim.unk0.v0.v[2].vy = (s8)*p++;
+        prim.unk0.v0.v[3].vx = (s8)*p++;
+        prim.unk0.v0.v[3].vy = (s8)*p++;
         p -= 2;
         guess_AddPolyG4(&prim, &m1);
     }

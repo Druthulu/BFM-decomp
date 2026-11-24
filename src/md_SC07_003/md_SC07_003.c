@@ -3789,7 +3789,8 @@ extern void func_80016A5C(void *arg0, void *arg1);
 void func_801A5674(void *arg0) {
     u16 out[4];        /* sp+0x10 */
     s32 buf[8];        /* sp+0x18 */
-    Prim801A5674 prim; /* sp+0x38 */
+    Src_80016A7C prim;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x20 request (never touched) */ /* sp+0x38 */
     s32 e;
     u16 st;
     s32 p;
@@ -3833,20 +3834,20 @@ void func_801A5674(void *arg0) {
         break;
     }
 
-    prim.v[1].vz = 0;
-    prim.v[1].vx = 0;
-    prim.v[0].vz = 0;
-    prim.v[0].vx = 0;
-    prim.tag = 0x50000000;
+    prim.unk0.v0.unk0.v0.v[1].vz = 0;
+    prim.unk0.v0.unk0.v0.v[1].vx = 0;
+    prim.unk0.v0.unk0.v0.v[0].vz = 0;
+    prim.unk0.v0.unk0.v0.v[0].vx = 0;
+    prim.attr.s = 0x50000000;
     st = ((Unkstruct_801202A0 *)e)->unk34.u;
-    prim.col[0] = 0x808080;
-    prim.col[1] = 0x101010;
+    prim.unk10.v1.unk0 = 0x808080;
+    prim.unk14.v1.unk0 = 0x101010;
     if (st < 2) {
-        prim.v[0].vy = ((Unkstruct_801202A0 *)e)->blkDC.f.extC.kSC07_003_801A5860.unkE4;
-        prim.v[1].vy = 0;
+        prim.unk0.v0.unk0.v0.v[0].vy = ((Unkstruct_801202A0 *)e)->blkDC.f.extC.kSC07_003_801A5860.unkE4;
+        prim.unk0.v0.unk0.v0.v[1].vy = 0;
     } else {
-        prim.v[0].vy = ((Unkstruct_801202A0 *)e)->blkDC.f.extC.kSC07_003_801A5860.unkE4;
-        prim.v[1].vy = CAST_WIDTH(s32, e, 0xEC);
+        prim.unk0.v0.unk0.v0.v[0].vy = ((Unkstruct_801202A0 *)e)->blkDC.f.extC.kSC07_003_801A5860.unkE4;
+        prim.unk0.v0.unk0.v0.v[1].vy = CAST_WIDTH(s32, e, 0xEC);
     }
     func_80016A5C(&prim, ((Unkstruct_801202A0 *)e)->unk20.p + 0x34);
 }

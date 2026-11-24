@@ -919,6 +919,23 @@ typedef union { /* T18.c18: word leaf w for the whole-tag writes (OT clear, addP
 } PrimTag;
 typedef PrimTag PTag;
 typedef struct { unsigned p : 24; unsigned char num : 8; } GsOT_TAG; /* PsyQ libgs.h (T20.c15) */
+/* PsyQ libgs.h GsLINE (T21.c18: GsSortLine's packet, was Gline_801372B0) */
+typedef struct {
+    u32 attribute;
+    s16 x0, y0;
+    s16 x1, y1;
+    u8 r, g, b;
+} GsLINE;
+/* PsyQ libsnd.h VagAtr, 32 B (T21.c18: SsUtGetVagAtr's out record, was C24 / Blk28) */
+typedef struct {
+    u8 prior, mode, vol, pan;
+    u8 center, shift, min, max;
+    u8 vibW, vibT, porW, porT;
+    u8 pbmin, pbmax, reserved1, reserved2;
+    u16 adsr1, adsr2;
+    s16 prog, vag;
+    s16 reserved[4];
+} VagAtr;
 typedef struct {
     /* PsyQ libgs.h GsOT, 0x14 (T20.c15): guess_g_OrderingTables / guess_g_FrontOrderingTables [2] */
     /* 0x0000 */ unsigned long length;
@@ -1397,10 +1414,8 @@ typedef SVECTOR SV_801ADC40;
 typedef SVECTOR SVec16_801A8B64;
 typedef SVECTOR SVec801A38E4;
 typedef SVECTOR SVec801A5674;
-typedef struct { SVec801A5674 v[2]; s32 col[2]; s32 tag; s32 pad; } Prim801A5674;
 typedef SVECTOR ElemK; /* T17.c24b fold */
 typedef SVECTOR SVecX;
-typedef struct { SVecX v[4]; CVecX c[4]; s32 code; s32 pad_34; } PrimX;
 typedef SVECTOR SVec_801A2400;
 typedef SVECTOR SVec_801A3180;
 typedef SVECTOR SVec_801A39D0;
@@ -1493,17 +1508,6 @@ typedef SVECTOR W8_md_MAIN_025_800CB300;
 typedef Blk16_8018A8B8 B16x;
 typedef struct { u8 b[128]; } Blk128u;
 typedef struct { u8 b[32]; } Blk32u; /* T18.c19: memory-card icon CLUT (32 B, align 1) copied into the save header +0x60, src/800_b.c:214 */
-typedef struct {
-    /* 0x00 */ u8  pad00[4];
-    /* 0x04 */ u8  unk04;
-    /* 0x05 */ u8  pad05[11];
-    /* 0x10 */ u16 unk10;
-    /* 0x12 */ u16 unk12;
-    /* 0x14 */ u8  pad14[2];
-    /* 0x16 */ s16 unk16;
-    /* 0x18 */ u8  pad18[8];
-} C24;
-typedef C24 Blk28;
 typedef struct {
     u32 w[0x2DC / 4];
 } Blk2DC;

@@ -619,7 +619,7 @@ extern void func_80136F3C(s32 a0, s32 a1);
 extern void func_80137030(s16 a0, s16 a1);
 extern void func_80137178(s32 a0, s32 a1);
 extern void ApplyMatrixSV(void *m, Svec_801372B0 *in, Svec_801372B0 *out);
-extern void aGsSortLine(Gline_801372B0 *p, void *ot, s32 z) __asm__("GsSortLine");
+extern void aGsSortLine(GsLINE *p, void *ot, s32 z) __asm__("GsSortLine");
 extern void aF80137030(s32 x, s32 y) __asm__("func_80137030");
 extern void func_80137178(s32 x, s32 y);
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex

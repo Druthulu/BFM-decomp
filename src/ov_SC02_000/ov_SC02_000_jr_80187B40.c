@@ -4076,7 +4076,7 @@ void func_80189904(s32 param_1)
 
 extern void guess_SetWaitTimer(s32 *arg0, s32 arg1);
 extern s32 func_8012AD50(void *arg0);
-extern void func_80189B1C(void *a0, Range_80189B1C *a1, void *a2, void *a3);
+extern void func_80189B1C(void *a0, Range_80189B1C *a1, void *a2, u32 a3);
 extern u32 func_80189DB8(u32 param_1, u32 param_2);
 extern s16 D_8018F71E;
 
@@ -4098,12 +4098,12 @@ void func_80189958(s32 param_1) {
     }
     range[0] = 0;
     range[1] = 0x50;
-    func_80189B1C((void *)param_1, range, ptr - 1, (void *)func_80189DB8(param_1, 0x2020F0));
+    func_80189B1C((void *)param_1, range, ptr - 1, func_80189DB8(param_1, 0x2020F0));
 }
 
 
 extern u32 func_80189DB8(u32 param_1, u32 param_2);
-extern void func_80189B1C(void *a0, Range_80189B1C *a1, void *a2, void *a3);
+extern void func_80189B1C(void *a0, Range_80189B1C *a1, void *a2, u32 a3);
 extern u8 D_8018F71C[];
 
 void func_80189A00(s32 param_1) {
@@ -4167,10 +4167,11 @@ extern u16 D_801E82A0[];
 extern void guess_AddPolyG4(void *a0, void *a1);
 extern void func_80017DC4(void *a0, void *a1);
 
-void func_80189B1C(void *a0, Range_80189B1C *a1, void *a2, void *a3) {
+void func_80189B1C(void *a0, Range_80189B1C *a1, void *a2, u32 a3) {
     MATRIX mtx;
-    LinePrim_80189B1C buf;
-    LinePrim_80189B1C *rec;
+    Src_80016C28 buf;
+    s32 tail[4]; /* T21.c18: frame tail of the 0x44 request (never touched) */
+    Src_80016C28 *rec;
     s32 i;
     u16 *p;
     u16 t;
@@ -4182,34 +4183,34 @@ void func_80189B1C(void *a0, Range_80189B1C *a1, void *a2, void *a3) {
     mtx.t[1] = -0x1003;
     mtx.t[0] = 0;
     mtx.t[2] = 0;
-    buf.tag = 0x50000000;
+    buf.flags.u = 0x50000000;
 
     i = a1->vx;
-    buf.p1 = a3;
-    buf.p0 = a3;
-    buf.zero2 = 0;
-    buf.zero1 = 0;
+    buf.unk20.v0.unk24.v0.rgb1.u = a3;
+    buf.unk20.v0.unk20.v0.rgb0.u = a3;
+    buf.unk20.v0.unk2C.v0.rgb3.s = 0;
+    buf.unk20.v0.unk28.v0.rgb2.s = 0;
 
     if (i < a1->vy) {
         rec = &buf;
         for (; i < a1->vy; i++) {
             t = p[0];
-            rec->t0.vy = 0;
-            rec->t0.vx = t;
+            rec->unk0.v1.unk0.v0.v0.vy = 0;
+            rec->unk0.v1.unk0.v0.v0.vx = t;
             t = p[2];
-            rec->t0.vz = t;
-            rec->v0 = rec->t0;
+            rec->unk0.v1.unk0.v0.v0.vz = t;
+            rec->unk0.v1.unk0.v0.v2 = rec->unk0.v1.unk0.v0.v0;
             t = p[1];
             p += 4;
-            rec->v0.vy = t;
+            rec->unk0.v1.unk0.v0.v2.vy = t;
             t = p[0];
-            rec->t1.vy = 0;
-            rec->t1.vx = t;
+            rec->unk0.v1.unk0.v0.v1.vy = 0;
+            rec->unk0.v1.unk0.v0.v1.vx = t;
             t = p[2];
-            rec->t1.vz = t;
-            rec->v1 = rec->t1;
+            rec->unk0.v1.unk0.v0.v1.vz = t;
+            rec->unk0.v1.unk0.v0.v3 = rec->unk0.v1.unk0.v0.v1;
             t = p[1];
-            rec->v1.vy = t;
+            rec->unk0.v1.unk0.v0.v3.vy = t;
 
             guess_AddPolyG4(rec, &mtx);
         }

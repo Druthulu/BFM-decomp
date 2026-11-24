@@ -35,9 +35,9 @@ cause: 2 names (16 B, all members placeholders) bound to 3 distinct objects, non
 
 ### 8d605044e3bf
 names: Tbl8_801AFF3C, Unkstruct_801343C4
-cause: 2 names (8 B, all members placeholders) bound to 85 distinct objects, none bound to two names: 0x800599B8(arg0), 0x801850D8(arg4), 0x801888CC, 0x801888EC, 0x80188B88, 0x80189748, 0x8018974E, 0x801897B8 …; full list: tools/struct_twins.py --show 8d605044e3bf
+cause: 2 names (8 B, all members placeholders) bound to 86 distinct objects, none bound to two names: 0x800599B8(arg0), 0x801850D8(arg4), 0x801888CC, 0x801888EC, 0x80188B88, 0x80189748, 0x8018974E, 0x801897B8 …; full list: tools/struct_twins.py --show 8d605044e3bf
 - `Tbl8_801AFF3C`: 2 obj — 0x801AFF3C, ov_SC06_025/0x8017EA74:tbl
-- `Unkstruct_801343C4`: 83 obj — 0x800599B8(arg0), 0x801850D8(arg4), 0x801888CC, 0x801888EC, 0x80188B88, 0x80189748, 0x8018974E, 0x801897B8 (+75)
+- `Unkstruct_801343C4`: 84 obj — 0x800599B8(arg0), 0x801850D8(arg4), 0x801888CC, 0x801888EC, 0x80188B88, 0x80189748, 0x8018974E, 0x801897B8 (+76)
 
 ## Dead kept
 - LineF2_8018F694 — used only inside a multi-line macro body in ov_SC06_018/032/033 (census cannot see it); deleting it broke cc1 (`undeclared`), T5.1.c3b

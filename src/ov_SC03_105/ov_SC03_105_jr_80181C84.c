@@ -3192,7 +3192,7 @@ void func_801824CC(a0, a1, a2, a3, mask)
     s32 mask;
 {
     Stk_SC03_105_80181C84 stk;
-    Vec3x16 vec;
+    Unkstruct_801343C4 vec; /* T21.c18: was Vec3x16 (6 B view of the 8-byte vector func_801850D8 copies); +2 is s16: HIH */
     s32 base;
     s32 i;
     s32 r;
@@ -3201,14 +3201,14 @@ void func_801824CC(a0, a1, a2, a3, mask)
     stk = *(Stk_SC03_105_80181C84 *)D_801B822C;
     base = (rsin((guess_g_FrameCounter << 6) & 0x7C0) << 4) >> 12;
     if (guess_g_FrameCounter % 6 == 0) {
-        vec.f2 = 0;
+        vec.unk4 = 0;
         for (i = 0; i < 5; i++) {
             /* LOAD-BEARING: the explicit pointer temp. Writing the two loads as
              * `*(u16 *)&stk.b[i * 4]` / `[i * 4 + 2]` inline permutes $v0/$v1 on the
              * `sll`/`addiu $sp` pair that feeds the addu. */
             p = (u16 *)&stk.b[i * 4];
-            vec.f0 = base + p[0];
-            vec.f1 = p[1];
+            vec.unk0 = base + p[0];
+            vec.unk2 = p[1];
             r = func_801850D8(1, (s16)(a1 + rand() % ((a1 << 16) >> 17)), a2, a3, &vec, a0,
                               D_8018E59C[rand() & 1], 0);
             if (r != 0) {
@@ -3217,9 +3217,9 @@ void func_801824CC(a0, a1, a2, a3, mask)
         }
     }
     if ((guess_g_FrameCounter & 3) == 0) {
-        vec.f0 = base;
-        vec.f1 = 0;
-        vec.f2 = 0;
+        vec.unk0 = base;
+        vec.unk2 = 0;
+        vec.unk4 = 0;
         r = func_801850D8(1, (s16)(a1 + rand() % ((a1 << 16) >> 17)), a2, a3, &vec, a0,
                           D_8018E59C[rand() & 1], -0x80000);
         if (r != 0) {
@@ -3227,8 +3227,8 @@ void func_801824CC(a0, a1, a2, a3, mask)
         }
     }
     if (guess_g_FrameCounter % 5 == 0) {
-        vec.f1 = -4;
-        vec.f2 = 0;
+        HIH(vec.unk0) = -4;
+        vec.unk4 = 0;
         for (i = 0; i < 2; i++) {
             /* LOAD-BEARING association: `(i << 5) + (base - 0x10)`, NOT
              * `base + (i << 5) - 0x10`. The latter makes `base + i*32` a giv of
@@ -3237,7 +3237,7 @@ void func_801824CC(a0, a1, a2, a3, mask)
              * pushes `mask` out of $fp into memory. Splitting the invariant off leaves
              * a bare `i<<5` giv (benefit 2 - 2 = 0 => "not worth while"), and
              * `base - 0x10` stays unhoisted inside the loop. */
-            vec.f0 = (i << 5) + (base - 0x10);
+            vec.unk0 = (i << 5) + (base - 0x10);
             r = func_801850D8(1, (s16)(a1 + rand() % ((a1 << 16) >> 17)), a2, a3, &vec, a0,
                               D_8018E59C[rand() & 1], -0x60000);
             if (r != 0) {
@@ -3246,10 +3246,10 @@ void func_801824CC(a0, a1, a2, a3, mask)
         }
     }
     if (guess_g_FrameCounter % 6 == 0) {
-        vec.f1 = -0x10;
-        vec.f2 = 0;
+        HIH(vec.unk0) = -0x10;
+        vec.unk4 = 0;
         for (i = 0; i < 2; i++) {
-            vec.f0 = (i << 6) + (base - 0x20);
+            vec.unk0 = (i << 6) + (base - 0x20);
             r = func_801850D8(1, (s16)(a1 + rand() % ((a1 << 16) >> 17)), a2, a3, &vec, a0,
                               D_8018E59C[rand() & 1], -0x60000);
             if (r != 0) {

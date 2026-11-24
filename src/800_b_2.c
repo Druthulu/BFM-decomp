@@ -3241,11 +3241,11 @@ extern s16   D_800C532A[];
 
 extern s16  func_80042374(s32);
 extern void func_80037D74(void);
-extern s16  func_8003F144(s32, s32, s32, C24 *);
+extern s16  func_8003F144(s32, s32, s32, VagAtr *);
 extern s32  func_8003F380(s32, s32);
 
 s32 func_80030730(void) {
-    Blk28 sp10;
+    VagAtr sp10;
     A12 *e;
     B12 *p;
     u8 *q;
@@ -3295,14 +3295,14 @@ s32 func_80030730(void) {
 
     for (i = 0; i < n; i++, q += 2, p++) {
         pd = D_800A46D2;
-        if (func_8003F144(*pd, q[0], q[1], (C24 *)&sp10) == 0) {
-            res = func_8003F380(*pd, sp10.unk16);
+        if (func_8003F144(*pd, q[0], q[1], &sp10) == 0) {
+            res = func_8003F380(*pd, sp10.vag);
             if (res >= 0) {
                 p->unk0A = 1;
-                p->unk04 = sp10.unk04 << 8;
+                p->unk04 = sp10.center << 8;
                 p->unk00 = res;
-                p->unk06 = sp10.unk10;
-                p->unk08 = sp10.unk12;
+                p->unk06 = sp10.adsr1;
+                p->unk08 = sp10.adsr2;
             }
         }
     }
@@ -3345,11 +3345,11 @@ extern s32 D_800760F0;
 extern s32 D_800760F4;
 
 extern s16 func_80042374(s32);
-extern s16 func_8003F144(s32, s32, s32, C24 *);
+extern s16 func_8003F144(s32, s32, s32, VagAtr *);
 extern s32 func_8003F380(s32, s32);
 
 s32 func_80030A14(void) {
-    C24 sp10;
+    VagAtr sp10;
     A12 *e;
     u8 *p;
     B12 *q;
@@ -3384,13 +3384,13 @@ s32 func_80030A14(void) {
 
     for (i = 0; i < count; i++, p += 2, q++) {
         if (func_8003F144(D_800A46D2[0], p[0], p[1], &sp10) == 0) {
-            r = func_8003F380(D_800A46D2[0], sp10.unk16);
+            r = func_8003F380(D_800A46D2[0], sp10.vag);
             if (r >= 0) {
                 q->unk0A = 1;
-                q->unk04 = sp10.unk04 << 8;
+                q->unk04 = sp10.center << 8;
                 q->unk00 = r;
-                q->unk06 = sp10.unk10;
-                q->unk08 = sp10.unk12;
+                q->unk06 = sp10.adsr1;
+                q->unk08 = sp10.adsr2;
             }
         }
     }
@@ -5088,7 +5088,7 @@ done:
  *
  * LEVERS PROVEN THIS SESSION (each byte-measured with tools/match_one.py; start 408 -> 12):
  *  1. FRAME +8 (vars 56 -> 64) = ONE combine USE-orphan (cookbook S172 producer 2).  The target's
- *     frame is  0x10..0x2F C24 local | 0x30/0x38/0x40 parm spills | 0x48 NEVER-REFERENCED.  A
+ *     frame is  0x10..0x2F VagAtr local | 0x30/0x38/0x40 parm spills | 0x48 NEVER-REFERENCED.  A
  *     declared dead local CANNOT do it (expand-time locals precede reload spills - measured: it
  *     pushes a0 from 0x30 to 0x38), and neither can `asm("":: "m"(pad))` (mark_addressable puts it
  *     in the locals region too).  What does: an `s16` LOCAL read from memory and promoted to int
@@ -5168,7 +5168,7 @@ extern const u16 D_8007319E[];
 extern const u16 D_800731A0[];
 extern u16 D_8007321E;
 extern u8 D_8006AED8[];
-extern s16  func_8003F144(s32, s32, s32, C24 *);
+extern s16  func_8003F144(s32, s32, s32, VagAtr *);
 extern s32 func_8003F380(s32, s32);
 extern s32 func_80030CA4(u16);
 extern void func_8002EFF8(s32, s32);
@@ -5179,7 +5179,7 @@ extern void func_80033324(s32, s32);
 void func_80032A74(Ent30D80 *arg0, s32 arg1, Rec14 *arg2, s32 flags) {
 #define REQ ((Ent30D80 *)arg0)
 #define REC ((Rec14 *)arg2)
-    C24 sp10;
+    VagAtr sp10;
 
     Ent30D80 *ch;
     Voice32A74 *vo;
@@ -5269,15 +5269,15 @@ void func_80032A74(Ent30D80 *arg0, s32 arg1, Rec14 *arg2, s32 flags) {
                 if (func_8003F144(D_800A46A2, b & 0x7F, REC->unk09, &sp10) != 0) {
                     goto next;
                 }
-                h = func_8003F380(D_800A46A2, sp10.unk16);
+                h = func_8003F380(D_800A46A2, sp10.vag);
                 if (h < 0) {
                     goto next;
                 }
-                tb = sp10.unk04;
+                tb = sp10.center;
                 vo->unk1C = h;
                 vo->unk18 = tb << 8;
-                vo->unk3A = sp10.unk10;
-                vo->unk3C = sp10.unk12;
+                vo->unk3A = sp10.adsr1;
+                vo->unk3C = sp10.adsr2;
             }
             w = idx + 0x10;
             vo->unk00 = D_80073140[w];
@@ -5927,7 +5927,7 @@ extern s16 D_800A4EF6;
 extern void func_80034650(u8 *, s32);
 extern void func_800336A8(Ent30D80 *arg);
 extern s32  func_80030CA4(u16);
-extern s16  func_8003F144(s32, s32, s32, C24 *);
+extern s16  func_8003F144(s32, s32, s32, VagAtr *);
 extern s32  func_8003F380(s32, s32);
 extern void func_800316F8(s32);
 extern void func_8002F064(s32, s32);
@@ -5937,7 +5937,7 @@ extern void func_800342E8(u8 *, s32);
 void func_8003388C(Ent30D80 *arg, s32 arg1)
 {
     Cmd388C rec;
-    C24 sp28;
+    VagAtr sp28;
     s32 pad[4];
     Ent30D80 *e;
     Cmd388C *cmd;
@@ -6206,15 +6206,15 @@ void func_8003388C(Ent30D80 *arg, s32 arg1)
         if (func_8003F144(D_800A46A2, lvl & 0x7F, cmd->unk0B, &sp28) != 0) {
             goto after;
         }
-        res = func_8003F380(D_800A46A2, sp28.unk16);
+        res = func_8003F380(D_800A46A2, sp28.vag);
         if (res < 0) {
             goto after;
         }
-        b04 = sp28.unk04;
+        b04 = sp28.center;
         vo->unk1C = res;
         vo->unk18 = b04 << 8;
-        vo->unk3A = sp28.unk10;
-        vo->unk3C = sp28.unk12;
+        vo->unk3A = sp28.adsr1;
+        vo->unk3C = sp28.adsr2;
     }
 
     vo->unk44 = 1;

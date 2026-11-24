@@ -551,7 +551,7 @@ extern void GsSortLine(void *a0, void *a1, s32 a2);
 extern void func_80136ECC(s16 a0, s16 a1, s16 a2, s16 a3, u8 r, u8 g, u8 b);
 extern void func_80137030(s16 a0, s16 a1);
 extern void ApplyMatrixSV(void *m, Svec_801372B0 *in, Svec_801372B0 *out);
-extern void aGsSortLine(Gline_801372B0 *p, void *ot, s32 z) __asm__("GsSortLine");
+extern void aGsSortLine(GsLINE *p, void *ot, s32 z) __asm__("GsSortLine");
 extern void aF80137030(s32 x, s32 y) __asm__("func_80137030");
 extern void func_80137178(s32 x, s32 y);
 extern u8  guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
@@ -3467,7 +3467,8 @@ extern void func_80016A5C(void *arg0, void *arg1);
 void func_8017D67C(s32 arg0) {
     u16 out[4];
     s32 buf[8];
-    Prim8017D67C prim;
+    Src_80016A7C prim;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x20 request (never touched) */
     s32 e;
     u16 st;
     s32 p;
@@ -3511,20 +3512,20 @@ void func_8017D67C(s32 arg0) {
         break;
     }
 
-    prim.v[1].vz = 0;
-    prim.v[1].vx = 0;
-    prim.v[0].vz = 0;
-    prim.v[0].vx = 0;
-    prim.tag = 0x50000000;
+    prim.unk0.v0.unk0.v0.v[1].vz = 0;
+    prim.unk0.v0.unk0.v0.v[1].vx = 0;
+    prim.unk0.v0.unk0.v0.v[0].vz = 0;
+    prim.unk0.v0.unk0.v0.v[0].vx = 0;
+    prim.attr.s = 0x50000000;
     st = ((Unkstruct_801202A0 *)e)->unk34.u;
-    prim.col[0] = 0x808080;
-    prim.col[1] = 0x101010;
+    prim.unk10.v1.unk0 = 0x808080;
+    prim.unk14.v1.unk0 = 0x101010;
     if (st < 2) {
-        prim.v[0].vy = ((Unkstruct_801202A0 *)e)->blkDC.f.extC.kcls_86815c334e35.unkE4;
-        prim.v[1].vy = 0;
+        prim.unk0.v0.unk0.v0.v[0].vy = ((Unkstruct_801202A0 *)e)->blkDC.f.extC.kcls_86815c334e35.unkE4;
+        prim.unk0.v0.unk0.v0.v[1].vy = 0;
     } else {
-        prim.v[0].vy = ((Unkstruct_801202A0 *)e)->blkDC.f.extC.kcls_86815c334e35.unkE4;
-        prim.v[1].vy = CAST_WIDTH(s32, e, 0xEC);
+        prim.unk0.v0.unk0.v0.v[0].vy = ((Unkstruct_801202A0 *)e)->blkDC.f.extC.kcls_86815c334e35.unkE4;
+        prim.unk0.v0.unk0.v0.v[1].vy = CAST_WIDTH(s32, e, 0xEC);
     }
     func_80016A5C(&prim, ((Unkstruct_801202A0 *)e)->unk20.p + 0x34);
 }

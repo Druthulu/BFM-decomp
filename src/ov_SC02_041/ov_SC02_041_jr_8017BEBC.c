@@ -7503,7 +7503,8 @@ extern void func_80017714(void *);
 
 void func_801837B0(s32 a0)
 {
-    PKT_801837B0 pkt;   /* 0x10 */
+    Src_80016C28 pkt;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x38 request (never touched) */   /* 0x10 */
     s32 flag1;          /* 0x48 */
     s32 flag2;          /* 0x4C */
     s32 otz;            /* 0x50 */
@@ -7519,8 +7520,8 @@ void func_801837B0(s32 a0)
     q = d;
 
     if ((CAST_SIGN(u16, a0, 0x70) & 1) == 0) {
-        pkt.rgb[0].b = pkt.rgb[1].b = p;
-        pkt.rgb[0].r = pkt.rgb[1].r = pkt.rgb[0].g = pkt.rgb[1].g = q;
+        pkt.unk20.v1.unk0[0].b = pkt.unk20.v1.unk0[1].b = p;
+        pkt.unk20.v1.unk0[0].r = pkt.unk20.v1.unk0[1].r = pkt.unk20.v1.unk0[0].g = pkt.unk20.v1.unk0[1].g = q;
         c -= 0x10;
         p = c;
         {
@@ -7534,11 +7535,11 @@ void func_801837B0(s32 a0)
                 q = 0;
             }
         }
-        pkt.rgb[2].b = pkt.rgb[3].b = p;
-        pkt.rgb[2].r = pkt.rgb[3].r = pkt.rgb[2].g = pkt.rgb[3].g = q;
+        pkt.unk20.v1.unk0[2].b = pkt.unk20.v1.unk0[3].b = p;
+        pkt.unk20.v1.unk0[2].r = pkt.unk20.v1.unk0[3].r = pkt.unk20.v1.unk0[2].g = pkt.unk20.v1.unk0[3].g = q;
     } else {
-        pkt.rgb[0].r = pkt.rgb[1].r = p;
-        pkt.rgb[0].g = pkt.rgb[1].g = pkt.rgb[0].b = pkt.rgb[1].b = q;
+        pkt.unk20.v1.unk0[0].r = pkt.unk20.v1.unk0[1].r = p;
+        pkt.unk20.v1.unk0[0].g = pkt.unk20.v1.unk0[1].g = pkt.unk20.v1.unk0[0].b = pkt.unk20.v1.unk0[1].b = q;
         c -= 0x10;
         p = c;
         {
@@ -7552,11 +7553,11 @@ void func_801837B0(s32 a0)
                 q = 0;
             }
         }
-        pkt.rgb[2].r = pkt.rgb[3].r = p;
-        pkt.rgb[2].g = pkt.rgb[3].g = pkt.rgb[2].b = pkt.rgb[3].b = q;
+        pkt.unk20.v1.unk0[2].r = pkt.unk20.v1.unk0[3].r = p;
+        pkt.unk20.v1.unk0[2].g = pkt.unk20.v1.unk0[3].g = pkt.unk20.v1.unk0[2].b = pkt.unk20.v1.unk0[3].b = q;
     }
 
-    pkt.code = 0x50000000;
+    pkt.flags.u = 0x50000000;
 
     m = (s32 *)(base + 0x18);
     gte_SetRotMatrix(m);
@@ -7566,34 +7567,34 @@ void func_801837B0(s32 a0)
                       (SV_801837B0 *)(a0 + 0xEC));
     gte_rtpt();
     gte_stflg(&flag1);
-    gte_stsxy3(&pkt.v[0], &pkt.v[1], &pkt.v[2]);
+    gte_stsxy3(&pkt.unk0.v0.v[0], &pkt.unk0.v0.v[1], &pkt.unk0.v0.v[2]);
     gte_ldv0((SV_801837B0 *)(a0 + 0xF4));
     gte_rtps();
     gte_stflg(&flag2);
     flag1 = flag1 | flag2;
-    gte_stsxy(&pkt.v[3]);
+    gte_stsxy(&pkt.unk0.v0.v[3]);
     gte_avsz4();
     gte_stotz(&otz);
     if ((flag1 & 0xFFFFEFFF) == 0) {
-        pkt.v[0].vz = (s16)otz;
-        func_80017714(&pkt.v[0]);
+        pkt.unk0.v0.v[0].vz = (s16)otz;
+        func_80017714(&pkt.unk0.v0.v[0]);
     }
 
     gte_ldv3((SV_801837B0 *)(a0 + 0xEC), (SV_801837B0 *)(a0 + 0xF4),
                       (SV_801837B0 *)(a0 + 0xDC));
     gte_rtpt();
     gte_stflg(&flag1);
-    gte_stsxy3(&pkt.v[0], &pkt.v[1], &pkt.v[2]);
+    gte_stsxy3(&pkt.unk0.v0.v[0], &pkt.unk0.v0.v[1], &pkt.unk0.v0.v[2]);
     gte_ldv0((SV_801837B0 *)(a0 + 0xE4));
     gte_rtps();
     gte_stflg(&flag2);
     flag1 = flag1 | flag2;
-    gte_stsxy(&pkt.v[3]);
+    gte_stsxy(&pkt.unk0.v0.v[3]);
     gte_avsz4();
     gte_stotz(&otz);
     if ((flag1 & 0xFFFFEFFF) == 0) {
-        pkt.v[0].vz = (s16)otz;
-        func_80017714(&pkt.v[0]);
+        pkt.unk0.v0.v[0].vz = (s16)otz;
+        func_80017714(&pkt.unk0.v0.v[0]);
     }
 }
 
@@ -7770,7 +7771,7 @@ skip_update:
  *     the target shows for rgb[0]/rgb[2]/rgb[3] and for v[1].vx/vy/vz. Same idiom
  *     the matched neighbour func_801837B0 uses.
  *
- * (5) Frame: `MATRIX m;` declared BEFORE `PKT_801837B0 pkt;` puts m at sp+0x10 and
+ * (5) Frame: `MATRIX m;` declared BEFORE `Src_80016C28 pkt;` puts m at sp+0x10 and
  *     pkt at sp+0x30 (gcc-2.7.2 assigns locals ascending in declaration order —
  *     same as func_801837B0's pkt@0x10 / flag1@0x48 / flag2@0x4C / otz@0x50).
  *
@@ -7801,60 +7802,61 @@ void func_80183D78(s32 a0, void *a1, s32 a2)
     extern void guess_AddPolyG4(void *a0, void *a1);   /* canon, TU line 1761 */
     extern void func_8018428C(s32 a0, void *a1, s32 a2, MATRIX *a3);
     MATRIX m;               /* sp+0x10 */
-    PKT_801837B0 pkt;       /* sp+0x30 */
+    Src_80016C28 pkt;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x38 request (never touched) */       /* sp+0x30 */
     u8 *p;
     s32 i;
 
     func_8018428C(a0, a1, a2, &m);
 
     if (guess_g_FrameCounter & 1) {
-        pkt.rgb[1].b = 0x58;
+        pkt.unk20.v1.unk0[1].b = 0x58;
     } else {
-        pkt.rgb[1].b = 0x48;
+        pkt.unk20.v1.unk0[1].b = 0x48;
     }
 
     p = D_801AD1F8;
-    pkt.rgb[0].r = pkt.rgb[0].g = pkt.rgb[0].b = 0;
-    pkt.rgb[2].r = pkt.rgb[2].g = pkt.rgb[2].b = 0;
-    pkt.rgb[3].r = pkt.rgb[3].g = pkt.rgb[3].b = 0;
-    pkt.code = 0x50000000;
-    pkt.v[0].vz = pkt.v[2].vz = pkt.v[3].vz = 0;
-    pkt.v[1].vx = pkt.v[1].vy = pkt.v[1].vz = 0;
-    pkt.rgb[1].r = pkt.rgb[1].g = pkt.rgb[1].b >> 2;
+    pkt.unk20.v1.unk0[0].r = pkt.unk20.v1.unk0[0].g = pkt.unk20.v1.unk0[0].b = 0;
+    pkt.unk20.v1.unk0[2].r = pkt.unk20.v1.unk0[2].g = pkt.unk20.v1.unk0[2].b = 0;
+    pkt.unk20.v1.unk0[3].r = pkt.unk20.v1.unk0[3].g = pkt.unk20.v1.unk0[3].b = 0;
+    pkt.flags.u = 0x50000000;
+    pkt.unk0.v0.v[0].vz = pkt.unk0.v0.v[2].vz = pkt.unk0.v0.v[3].vz = 0;
+    pkt.unk0.v0.v[1].vx = pkt.unk0.v0.v[1].vy = pkt.unk0.v0.v[1].vz = 0;
+    pkt.unk20.v1.unk0[1].r = pkt.unk20.v1.unk0[1].g = pkt.unk20.v1.unk0[1].b >> 2;
 
     for (i = 0; i < 4; i++) {
-        pkt.v[0].vx = (s8)*p++;
-        pkt.v[0].vy = (s8)*p++;
-        pkt.v[2].vx = (s8)*p++;
-        pkt.v[2].vy = (s8)*p++;
-        pkt.v[3].vx = (s8)*p++;
-        pkt.v[3].vy = (s8)*p--;
-        guess_AddPolyG4(&pkt.v[0], &m);
+        pkt.unk0.v0.v[0].vx = (s8)*p++;
+        pkt.unk0.v0.v[0].vy = (s8)*p++;
+        pkt.unk0.v0.v[2].vx = (s8)*p++;
+        pkt.unk0.v0.v[2].vy = (s8)*p++;
+        pkt.unk0.v0.v[3].vx = (s8)*p++;
+        pkt.unk0.v0.v[3].vy = (s8)*p--;
+        guess_AddPolyG4(&pkt.unk0.v0.v[0], &m);
     }
 
     p = D_801AD20C;
-    pkt.v[1].vz = -0x12;
-    pkt.v[0].vy = pkt.v[2].vy = pkt.v[3].vy = 0;
-    pkt.v[1].vx = pkt.v[1].vy = 0;
-    pkt.rgb[1].b <<= 1;
-    pkt.rgb[1].r = pkt.rgb[1].g <<= 1;
+    pkt.unk0.v0.v[1].vz = -0x12;
+    pkt.unk0.v0.v[0].vy = pkt.unk0.v0.v[2].vy = pkt.unk0.v0.v[3].vy = 0;
+    pkt.unk0.v0.v[1].vx = pkt.unk0.v0.v[1].vy = 0;
+    pkt.unk20.v1.unk0[1].b <<= 1;
+    pkt.unk20.v1.unk0[1].r = pkt.unk20.v1.unk0[1].g <<= 1;
 
     for (i = 0; i < 4; i++) {
-        pkt.v[0].vx = (s8)*p++;
-        pkt.v[0].vz = (s8)*p++;
-        pkt.v[2].vx = (s8)*p++;
-        pkt.v[2].vz = (s8)*p++;
-        pkt.v[3].vx = (s8)*p++;
-        pkt.v[3].vz = (s8)*p--;
+        pkt.unk0.v0.v[0].vx = (s8)*p++;
+        pkt.unk0.v0.v[0].vz = (s8)*p++;
+        pkt.unk0.v0.v[2].vx = (s8)*p++;
+        pkt.unk0.v0.v[2].vz = (s8)*p++;
+        pkt.unk0.v0.v[3].vx = (s8)*p++;
+        pkt.unk0.v0.v[3].vz = (s8)*p--;
         if (i == 2) {
-            pkt.rgb[3].b = pkt.rgb[1].b;
-            pkt.rgb[3].r = pkt.rgb[3].g = pkt.rgb[1].r;
+            pkt.unk20.v1.unk0[3].b = pkt.unk20.v1.unk0[1].b;
+            pkt.unk20.v1.unk0[3].r = pkt.unk20.v1.unk0[3].g = pkt.unk20.v1.unk0[1].r;
         } else if (i == 3) {
-            pkt.rgb[3].r = pkt.rgb[3].g = pkt.rgb[3].b = 0;
-            pkt.rgb[0].b = pkt.rgb[1].b;
-            pkt.rgb[0].r = pkt.rgb[0].g = pkt.rgb[1].r;
+            pkt.unk20.v1.unk0[3].r = pkt.unk20.v1.unk0[3].g = pkt.unk20.v1.unk0[3].b = 0;
+            pkt.unk20.v1.unk0[0].b = pkt.unk20.v1.unk0[1].b;
+            pkt.unk20.v1.unk0[0].r = pkt.unk20.v1.unk0[0].g = pkt.unk20.v1.unk0[1].r;
         }
-        guess_AddPolyG4(&pkt.v[0], &m);
+        guess_AddPolyG4(&pkt.unk0.v0.v[0], &m);
     }
 }
 
