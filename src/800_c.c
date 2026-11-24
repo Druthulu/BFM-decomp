@@ -1647,8 +1647,8 @@ extern Rsc24   D_800A463C[];
 extern u8  D_80076251;
 extern s32 D_8007622C[];
 extern s32 D_80076228;
-extern W8_  D_80076243;
-extern W8_  D_80076242;
+extern u8   D_80076243;
+extern u8   D_80076242;
 extern s32 D_80076294;
 extern s32 D_80076238;
 extern s32 D_8007629C;
@@ -1679,8 +1679,8 @@ void func_80037028(s32 base, s32 val) {
             r = D_800A463C[b].unk0.v1.unk0;
             D_80076228 = val;
             D_80076240[0].unk0.v1.unk0 = 0;
-            D_80076243.v = 2;
-            D_80076242.v = 0;
+            D_80076243 = 2;
+            D_80076242 = 0;
             D_80076294 = 0;
             D_80076238 = r;
         }
@@ -1722,8 +1722,8 @@ extern s32   D_80076228;
 extern s32   D_8007622C[];
 extern s32   D_80076238;
 extern Slot16 D_80076240[];
-extern W8_    D_80076242;
-extern W8_    D_80076243;
+extern u8     D_80076242;
+extern u8     D_80076243;
 extern s32   D_80076294;
 extern s32   D_8007629C;       /* src/800.c already declares this one as `extern s32` */
 extern u8    D_800BA320[];
@@ -1787,8 +1787,8 @@ void func_80037144(s32 idx) {
             ent = D_800A463C[k].unk0.v1.unk0;
             D_80076228 = (s32)D_800BA320;
             D_80076240[0].unk0.v1.unk0 = 0;
-            D_80076243.v = 1;
-            D_80076242.v = 0;
+            D_80076243 = 1;
+            D_80076242 = 0;
             D_80076294 = 0;
             D_80076238 = ent;
         }
@@ -1838,7 +1838,7 @@ void *func_80037368(int *out) {
 
 extern StructA4E88 D_800A4E88;
 extern u8           D_800BA320[];
-extern Rsc16        D_80076248[];    /* .unk09 = D_80076251, .unk0A = D_80076252 */
+extern Slot16       D_80076244[];    /* T21.c19: was a 16-byte view based at D_80076248 (+4); the walk below reads the unk04 column */
 extern u8           D_80076251;      /* Law 2: exact form from src/shared/clearTbl40.h (see func_80037368) */
 extern u8           D_80076250[];
 extern u8           D_80076298;
@@ -1850,38 +1850,38 @@ extern s32 func_8002FDE8(s32 arg0, void *arg1);
 void func_800373D0(void) {
     StructA4E88 *sp2;
     u8          *sp3;
-    Rsc16 *p;
+    s32 *p;
     s32 i;
 
     sp2 = &D_800A4E88;
     sp3 = D_800BA320;
 
-    p = D_80076248;
+    p = &D_80076244[0].unk04;
     i = 0;
     do {
         if ((&D_80076251)[i] != 0) {
             if (D_80076250[i] != 0) {
-                if (p->unk00 & 0x3000) {
-                    sp2->unk00 = p->unk00 & 0xFFF;
+                if (*p & 0x3000) {
+                    sp2->unk00 = *p & 0xFFF;
                     sp2->unk06 |= 0x20;
                     func_8002D7FC((s32) sp3);
-                    if (!(p->unk00 & 0x1000)) {
+                    if (!(*p & 0x1000)) {
                         func_8002FDE8(D_80065438[sp2->unk00].h, sp3 + 0x7000);
                     }
                 }
             }
         }
-        p++;
+        p += sizeof(Slot16) / sizeof(s32);
         i += 0x10;
     } while ((s32) p < (s32) &D_80076298);
 }
 
 int func_800374CC(int *out)
 {
-    extern W8_ D_80076243;
+    extern u8  D_80076243;
     extern s32 D_8007623C;
 
-    s32 x = D_80076243.v;
+    s32 x = D_80076243;
     if (x != 4 && x != 0 && x != 5) {
         *out = D_8007623C;
         return 0;
@@ -1896,7 +1896,7 @@ int func_800374CC(int *out)
 extern s32  D_8007629C;
 extern u8   D_8006AEF4;
 extern u8   D_80076298;
-extern Rsc16 D_80076248[];    /* .unk09 = D_80076251, .unk0A = D_80076252 */
+extern Slot16 D_80076244[];   /* T21.c19: was a 16-byte view based at D_80076248 (+4): .unk09 = .unkC.v0.unk0D, .unk0A = .unkC.v0.unk0E */
 extern struct Vec D_80064D4A[];
 extern Rsc24  D_800A4640[];
 extern s16  D_800C5328[];
@@ -1930,11 +1930,11 @@ s32 func_8003750C(void) {
         /* fallthrough */
     case 2:
         for (i = 0; i < 5; i++) {
-            if (D_80076248[i].unk09 == 0) {
+            if (D_80076244[i].unkC.v0.unk0D == 0) {
                 continue;
             }
-            val = D_80076248[i].unk00;
-            k = D_80076248[i].unk0A;
+            val = D_80076244[i].unk04;
+            k = D_80076244[i].unkC.v0.unk0E;
             if (val & 0x6000) {
                 continue;
             }
@@ -1963,7 +1963,7 @@ s32 func_8003750C(void) {
     }
 }
 
-extern W8_ D_80076242_ __asm__("D_80076242");
+extern u8 D_80076242_[] __asm__("D_80076242"); /* T21.c19: was a 1-byte struct extern; the array alias keeps the address hoisted into $16 across func_8003C4F0 (`la $16` + `0($16)`), a plain u8 folds %lo into each access */
 
 extern u8  D_8006AEF4;
 extern s32 func_8003C4F0(s32);
@@ -1972,11 +1972,11 @@ extern void func_800373D0(void);
 int func_8003775C(void) {
     u32 t;
 
-    if (D_80076242_.v != 0) {
+    if (D_80076242_[0] != 0) {
         if (func_8003C4F0(0) == 0) {
             return 0;
         }
-        D_80076242_.v = 0;
+        D_80076242_[0] = 0;
         t = D_8006AEF4;
     } else {
         t = D_8006AEF4;
@@ -2049,7 +2049,6 @@ extern s16     sD_80076240 __asm__("D_80076240");
 extern u8      gD_80076242 __asm__("D_80076242");
 extern u8      gD_80076243 __asm__("D_80076243");
 extern Slot16  D_80076244[];
-extern Rsc16   D_80076248[];
 extern u8      D_80076250[];
 extern u8      D_80076251;
 extern s32     gD_80076294 __asm__("D_80076294");
@@ -2092,12 +2091,12 @@ void func_800377D8(u8 arg0) {
         if ((s16)*pCnt != 0xE) {
             return;
         }
-        if (D_80076248[gD_80076294].unk00 & 0x1000) {
+        if (D_80076244[gD_80076294].unk04 & 0x1000) {
             D_80076250[gD_80076294 * 16] = 1;
             idx = gD_80076294 + 1;
             gD_80076294 = idx;
             if (idx < 5 && (&D_80076251)[idx * 16] != 0) {
-                if (D_80076248[idx].unk00 & 0x2000) {
+                if (D_80076244[idx].unk04 & 0x2000) {
                     gD_80076243 = 1;
                     D_80076298 = 0;
                     hD_80076240 = 0;
@@ -2151,7 +2150,7 @@ void func_800377D8(u8 arg0) {
             idx = gD_80076294 + 1;
             gD_80076294 = idx;
             if (idx < 5 && (&D_80076251)[idx * 16] != 0) {
-                if (D_80076248[idx].unk00 & 0x2000) {
+                if (D_80076244[idx].unk04 & 0x2000) {
                     gD_80076243 = 1;
                     D_80076298 = 0;
                     hD_80076240 = 0;

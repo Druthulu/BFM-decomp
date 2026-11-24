@@ -910,7 +910,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
 
     extern s32 D_8018E5A8;
     extern u8  D_8018E5C0[];
-    extern S801563EC D_8018E5CC[];
+    extern u8 D_8018E5CC[]; /* T21.c19: a u8 table of the text query (was declared as the 12-byte func_801563EC row) */
     extern u8  D_8018E5D3[];
     extern s16 D_8018E5D4;
     extern s32 D_8018E4FC[];
@@ -981,7 +981,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
         case 3: {
             s16 s0 = (s16) arg1;
             if (s0 < 6) {
-                if ((((s32 (*)(u8))guess_TestGameFlag)(((u8 *)D_8018E5CC)[s0]) & 0xFF) == 0) {
+                if ((((s32 (*)(u8))guess_TestGameFlag)(D_8018E5CC[s0]) & 0xFF) == 0) {
                     return 1;
                 }
                 ret = D_8018E4E4[s0];

@@ -886,7 +886,6 @@ typedef struct {
         struct { int unk0; } v1;
     } unk10;
 } Part; /* size = 0x14 */
-typedef struct { char s[10]; } S10_80136C90;
 typedef SVECTOR Blk8; /* T17.c18: SVECTOR folded into SVECTOR */
 typedef SVECTOR SVec_8016AB6C;
 typedef struct {
@@ -1030,10 +1029,6 @@ typedef Unkstruct_80078E78 Blk152_8017DF40_801EFC58;
 typedef Unkstruct_80078E78 Blk152_8017DF40_801F1738;
 typedef MATRIX Blk20_800CB68C;
 typedef MATRIX Blk32_CB1EC;
-typedef struct {
-    char c[3];
-} Blk3_801E40A8;
-typedef Blk3_801E40A8 Blk3_801F0F28;
 typedef CVECTOR Blk4_8017DF40_801E48B8;
 typedef CVECTOR Blk4_8017DF40_801E9DF8;
 typedef CVECTOR Blk4_8017DF40_801EFC58;
@@ -1134,7 +1129,6 @@ typedef struct {                                     /* 0x1C */
     u16 n2;      /* 0x18 */
     u16 v2;      /* 0x1A */
 } FaceT3;
-typedef struct { void (*fn)(void); } FnEntry;
 typedef struct {
     /* 0x0000 */ u32 tag;
     /* 0x0004 */ union {
@@ -1512,12 +1506,6 @@ struct Entry_8016E95C {
     /* 0x0008 */ u8 pad8[0x18];
 }; /* size = 0x20 */
 typedef struct { u8 b[41]; } Blk41;
-typedef struct Blk48_30D80 {
-    /* 0x00 */ s32 unk00;
-    /* 0x04 */ u8 pad04[0x3D];
-    /* 0x41 */ u8 unk41;
-    /* 0x42 */ u8 pad42[6];
-} Blk48_30D80;
 typedef struct {
     /* 0x0000 */ union {
         struct { s32 w[9]; } v0;
@@ -1870,16 +1858,6 @@ typedef struct {
     /* 0x000c */ u8 padC[0x4];
     /* 0x0010 */ Poly12Pt pts[12];
 } Poly12Obj; /* size = 0x40 */
-typedef struct {
-    u32 c0;             /* 0x04 r0,g0,b0,code */
-    s16 x0, y0;         /* 0x08 */
-    u32 c1;             /* 0x0C */
-    s16 x1, y1;         /* 0x10 */
-    u32 c2;             /* 0x14 */
-    s16 x2, y2;         /* 0x18 */
-    u32 c3;             /* 0x1C */
-    s16 x3, y3;         /* 0x20 */
-} PolyG4_800D29F8;
 typedef Vec3s Pos800D20C0;
 typedef CVECTOR RGBC;
 typedef struct Rec12_800_b_2 {
@@ -1956,14 +1934,6 @@ typedef M8_801312D0 SV_80021284;
 typedef M8_801312D0 SV_EA14;
 typedef SVECTOR SVecDA34;
 typedef SVECTOR SVec_80021D38;
-typedef struct {
-    /* 0x00 */ u32 tag;
-    /* 0x04 */ u8  r0, g0, b0, code;
-    /* 0x08 */ s16 x0, y0;
-    /* 0x0C */ u8  u0, v0;
-    /* 0x0E */ u16 clut;
-    /* 0x10 */ u16 w, h;
-} Sprt_80017B98;
 typedef struct {
     u8  pad0;
     u8  pad1;
@@ -2362,18 +2332,6 @@ typedef struct {                 /* func_801457A4 buffer (hdr) */
     u8  _CC[8];
     u32 fD4, fD8;
 } HDR;
-typedef struct {
-    s32 unk00;
-    u8  unk04;
-    u8  unk05;
-    u8  unk06;
-    u8  unk07;
-    u8  unk08;
-    u8  unk09;
-    u8  unk0A;
-    u8  unk0B;
-    s32 unk0C;
-} Rsc16;
 typedef struct {
     /* 0x0000 */ union {
         struct { s32 unk00; } v0;
@@ -4292,7 +4250,10 @@ typedef struct {
     /* 0x0004 */ u16 unk4;
     /* 0x0006 */ s16 unk6;
     /* 0x0008 */ u16 unk8;
-    /* 0x000a */ u8 padA[0xa];
+    /* 0x000a */ s16 unkA;
+    /* 0x000c */ s16 unkC;
+    /* 0x000e */ u8 padE[0x2];
+    /* 0x0010 */ s32 unk10;
     /* 0x0014 */ void *unk14;
 } Unkstruct_801809A8; /* size = 0x18 */
 

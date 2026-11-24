@@ -916,7 +916,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
     extern u8 D_801893B4;
     extern s32 D_801893C8[];
     extern s8 D_80189438[];
-    extern S801563EC D_8018943C[];
+    extern s32 D_8018943C[]; /* T21.c19: a s32 table of the text query (was declared as the 12-byte func_801563EC row) */
     extern s16 D_80189448;
     extern s32 guess_g_VillagerNames[]; // Names ledger: config/names.tsv guess_g_VillagerNames
     extern s32 D_8010EDE8[];
@@ -1013,7 +1013,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
     case 5: {
         s16 v1 = (s16) arg1;
         if (v1 < 3) {
-            ret = ((s32 *)D_8018943C)[v1];
+            ret = D_8018943C[v1];
         }
         break;
     }

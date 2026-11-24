@@ -837,9 +837,11 @@ extern void (*D_8017F070[])(void);
 s32 func_80136C90()
 {
     extern void func_8001534C(int, void *, int, int, int, int);
-    extern S10_80136C90 D_80194844;
+    extern char D_80194844[10];
 
-    S10_80136C90 buf = D_80194844;
+    char buf[10];
+
+    __builtin_memcpy(buf, D_80194844, 10);
     func_8001534C(0, &buf, 0x78, 0x10, 0, 0);
 }
 

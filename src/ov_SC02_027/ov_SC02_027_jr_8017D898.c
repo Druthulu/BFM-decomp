@@ -4081,22 +4081,22 @@ void func_80180A54(void *a0, s32 a1, s32 a2)
     extern u8 D_801DA130[];
     register u32 *v0 __asm__("$2");  // !FAKE: pin $2 — the function RETURNS the slot (`void *` signature, expand_value_return stmt.c:2505; the TU's extern is `void`) (P36 S105 f9 minimum-lever) wall:loop-iv
     u8 *base;
-    Sub_80180A54 *e;
+    Unkstruct_801809A8 *e;
     s32 i;
 
     base = D_801DA130;
     for (i = 0; i < 0x40; i++) {
-        e = (Sub_80180A54 *)(base + 4);
-        if (e->flag == 0) {
+        e = (Unkstruct_801809A8 *)base;
+        if (e->unk6 == 0) {
             guess_ZeroMemory(base, 0x18);
-            e->flag = 1;
-            e->ptr = (s32)a0;
-            e->param = a1;
-            e->y = a2;
-            e->x = a2;
-            e->size = 0x1000;
+            e->unk6 = 1;
+            e->unk14 = a0;
+            e->unk10 = a1;
+            e->unkA = a2;
+            e->unk8 = a2;
+            e->unkC = 0x1000;
             ((Unkstruct_801809A8 *)base)->unk0 |= 0x50000000;
-            e->id = rand() % 16;
+            e->unk4 = rand() % 16;
             v0 = (u32 *)base;
             goto epilogue;
         }

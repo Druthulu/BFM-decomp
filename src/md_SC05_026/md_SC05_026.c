@@ -1091,7 +1091,7 @@ extern char *D_801F171C[];
 extern s32 D_801F19A8[];
 extern u16 *D_801F1780[];
 extern char *D_801F173C;
-extern Blk3_801E40A8 D_801EDA60;
+extern char D_801EDA60[3]; /* T21.c19: SJIS full-width space + NUL, copied by 3-byte block moves */
 
 void func_801EF448(void) {
     s16 k; s16 i; s16 j;
@@ -1181,7 +1181,7 @@ void func_801EF448(void) {
                 } else if (i == 4) {
                     strcpy((char *)arr[i], D_801F173C);
                 } else {
-                    *(Blk3_801E40A8 *)arr[i] = D_801EDA60;
+                    __builtin_memcpy(arr[i], D_801EDA60, 3);
                 }
             }
         }

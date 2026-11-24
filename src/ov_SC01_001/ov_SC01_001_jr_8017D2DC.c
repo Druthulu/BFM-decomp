@@ -6066,12 +6066,6 @@ extern W50_80181E04 D_801EDA84[];
 extern W50_80181E04 wD801EDA88[] __asm__("D_801EDA88");
 extern W50_80181E04 wD801EDA8C[] __asm__("D_801EDA8C");
 extern W50_80181E04 wD801EDA90[] __asm__("D_801EDA90");
-extern H50_80181E04 D_801EDA4E[];
-extern H50_80181E04 D_801EDA52[];
-extern H50_80181E04 D_801EDA56[];
-extern H50_80181E04 D_801EDA72[];
-extern H50_80181E04 D_801EDA76[];
-extern H50_80181E04 D_801EDA7A[];
 
 extern void func_800547D8(s32, MATRIX2 *);
 extern void func_80052E38(MATRIX2 *);
@@ -6098,39 +6092,39 @@ void func_80181E04(void)
     pkt = D_800A5E60;
 
     for (i = 0; i < 0x100; i++) {
-        if (wD801EDA44[i].v != 0) {
-            va.vx = D_801EDA4E[i].h;
-            va.vy = D_801EDA52[i].h;
-            va.vz = D_801EDA56[i].h;
-            vb.vx = D_801EDA72[i].h;
-            vb.vy = D_801EDA76[i].h;
-            vb.vz = D_801EDA7A[i].h;
+        if (wD801EDA44[i].w.v != 0) {
+            va.vx = wD801EDA4C[i].w.h.hi;
+            va.vy = wD801EDA50[i].w.h.hi;
+            va.vz = wD801EDA54[i].w.h.hi;
+            vb.vx = wD801EDA70[i].w.h.hi;
+            vb.vy = D_801EDA74[i].w.h.hi;
+            vb.vz = D_801EDA78[i].w.h.hi;
 
-            wD801EDA4C[i].v += D_801EDA7C[i].v;
-            wD801EDA50[i].v += D_801EDA80[i].v;
-            wD801EDA54[i].v += D_801EDA84[i].v;
-            if (wD801EDA48[i].v == 0) {
-                wD801EDA70[i].v += D_801EDA7C[i].v;
-                D_801EDA74[i].v += D_801EDA80[i].v;
-                D_801EDA78[i].v += D_801EDA84[i].v;
+            wD801EDA4C[i].w.v += D_801EDA7C[i].w.v;
+            wD801EDA50[i].w.v += D_801EDA80[i].w.v;
+            wD801EDA54[i].w.v += D_801EDA84[i].w.v;
+            if (wD801EDA48[i].w.v == 0) {
+                wD801EDA70[i].w.v += D_801EDA7C[i].w.v;
+                D_801EDA74[i].w.v += D_801EDA80[i].w.v;
+                D_801EDA78[i].w.v += D_801EDA84[i].w.v;
             } else {
-                wD801EDA48[i].v = wD801EDA48[i].v - 1;
+                wD801EDA48[i].w.v = wD801EDA48[i].w.v - 1;
             }
-            D_801EDA7C[i].v += wD801EDA88[i].v;
-            D_801EDA80[i].v += wD801EDA8C[i].v;
-            D_801EDA84[i].v += wD801EDA90[i].v;
+            D_801EDA7C[i].w.v += wD801EDA88[i].w.v;
+            D_801EDA80[i].w.v += wD801EDA8C[i].w.v;
+            D_801EDA84[i].w.v += wD801EDA90[i].w.v;
 
-            if (D_801EDA7C[i].v > 0) {
-                if (wD801EDA4C[i].v > wD801EDA58[i].v) {
-                    wD801EDA44[i].v = 0;
+            if (D_801EDA7C[i].w.v > 0) {
+                if (wD801EDA4C[i].w.v > wD801EDA58[i].w.v) {
+                    wD801EDA44[i].w.v = 0;
                 }
             } else {
-                if (wD801EDA4C[i].v < wD801EDA58[i].v) {
-                    wD801EDA44[i].v = 0;
+                if (wD801EDA4C[i].w.v < wD801EDA58[i].w.v) {
+                    wD801EDA44[i].w.v = 0;
                 }
             }
 
-            if (wD801EDA44[i].v != 0) {
+            if (wD801EDA44[i].w.v != 0) {
                 gte_ldv3(&va, &vb, &vb);
                 gte_rtpt();
                 gte_stflg(&g.flag);

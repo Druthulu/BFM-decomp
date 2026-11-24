@@ -4211,7 +4211,7 @@ void func_80017B98(void *arg0)
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");   /* block scope: matches func_80015D4C / func_80016450 in this TU */
     Src_80017B98 *s = (Src_80017B98 *)arg0;
     u8 *prim;
-    Sprt_80017B98 *sp;
+    u8 *sp; /* T21.c19: the tpage word of the Sprt24 packet at prim (sp = prim + 4); fields through the packet base, wall ADDRESS-FOLD (config/cast_views.tsv) */
     register u8 *pbase __asm__("$17");  // !FAKE: pin $17 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
     u32 n;
     u32 t;
@@ -4222,30 +4222,30 @@ void func_80017B98(void *arg0)
 
     prim = (u8 *)func_80010A08(0x2C);
     *(u32 *)prim = 0x05000000;
-    sp = (Sprt_80017B98 *)(prim + 4);
-    sp->tag = ((s->flags.u >> 23) & 0x60) | ((s->v.u >> 4) & 0x10) |
+    sp = prim + 4;
+    ((Sprt24 *)((s32)sp - 4))->tpage = ((s->flags.u >> 23) & 0x60) | ((s->v.u >> 4) & 0x10) |
               ((s->u.u >> 8) & 0xF) | ((s->v.u & 0x200) << 2) | 0xE1000000;
-    sp->code = 0x64;
+    ((Sprt24 *)((s32)sp - 4))->code = 0x64;
     {
         u32 code = 0x64000000;
         register u32 bb __asm__("$5") = s->b;  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
-        *(u32 *)&sp->r0 = (bb << 16) | ((s->g << 8) | code) | bb;
+        *(u32 *)&((Sprt24 *)((s32)sp - 4))->r0 = (bb << 16) | ((s->g << 8) | code) | bb;
     }
-    sp->x0 = s->x.u - (s->w.u >> 1);
-    sp->y0 = s->y.u - (s->h.u >> 1);
-    sp->u0 = s->u.u;
+    ((Sprt24 *)((s32)sp - 4))->x0 = s->x.u - (s->w.u >> 1);
+    ((Sprt24 *)((s32)sp - 4))->y0 = s->y.u - (s->h.u >> 1);
+    ((Sprt24 *)((s32)sp - 4))->u0 = s->u.u;
     pbase = guess_g_RenderWork;
-    sp->v0 = s->v.u;
+    ((Sprt24 *)((s32)sp - 4))->v0 = s->v.u;
     n = s->tp;
     t = (n + 0x100) << 6;
     {
         u16 cl = (n < 0xE0) ? (t | 0x16) : (t | 0x10);
-        sp->clut = cl;
+        ((Sprt24 *)((s32)sp - 4))->clut = cl;
     }
-    sp->w = s->w.u;
-    sp->h = s->h.u;
+    ((Sprt24 *)((s32)sp - 4))->w = s->w.u;
+    ((Sprt24 *)((s32)sp - 4))->h = s->h.u;
     if (s->flags.u & 0x40000000) {
-        *(u32 *)&sp->r0 = *(u32 *)&sp->r0 | 0x02000000;
+        *(u32 *)&((Sprt24 *)((s32)sp - 4))->r0 = *(u32 *)&((Sprt24 *)((s32)sp - 4))->r0 | 0x02000000;
     }
     d4 = s->otz;
     if (d4 >= 0x1000) {

@@ -1257,9 +1257,11 @@ void func_80136C54(void)
 /* $v0 at exit: result of func_8001534C; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x64, ov_SC01_077 objdump */
 s32 func_80136C90()
 {
-    extern S10 D_801D81E4;
+    extern char D_801D81E4[10];
 
-    S10 buf = D_801D81E4;
+    char buf[10];
+
+    __builtin_memcpy(buf, D_801D81E4, 10);
     ((void(*)(int, void *, int, int, int, int))func_8001534C)(0, &buf, 0x78, 0x10, 0, 0);
 }
 

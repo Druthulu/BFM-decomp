@@ -4712,32 +4712,32 @@ extern s32 func_8014CB8C(void);
 extern s32 func_8014C3A4(void *a0, s32 a1, s32 a2, s32 a3);
 
 void func_80189390(void *arg) {
-    Ent_8018D654 *self = (Ent_8018D654 *)arg;
+    Unkstruct_801202A0 *self = (Unkstruct_801202A0 *)arg;
     s16 v[4];                   /* 0x10(sp); gcc adds the other 8 bytes */
-    Ent_8018D654 *e;
+    Unkstruct_801202A0 *e;
     s32 i;
 
-    if (self->f0 == 0) {
+    if (self->unk0 == 0) {
         return;
     }
-    if ((*(u16 *)(self->f20 + 0x12) & 0xFFF) != 0) {
+    if ((*(u16 *)(self->unk20.val + 0x12) & 0xFFF) != 0) {
         return;
     }
 
     {
         s32 *lim = (s32 *)((u8 *)&guess_g_PlayerActor + 0xC);            /* L1 */
 
-        if (*lim >= *(s32 *)&self->fC - 0x800000) {
-            if (func_8014CB8C() != 0 && self->f5E != 0x25 && self->f76 > 0) {
-                i = self->f6 - *(s16 *)guess_g_PlayerPosX;             /* L3, L4 */
+        if (*lim >= self->unkC.val - 0x800000) {
+            if (func_8014CB8C() != 0 && self->unk5E.b != 0x25 && self->unk76.s > 0) {
+                i = self->unk4.i.hi.s - *(s16 *)guess_g_PlayerPosX;             /* L3, L4 */
                 v[0] = guess_g_PlayerPosX[0];                     /* L4 */
                 v[1] = guess_g_PlayerPosY - 0x40;
-                v[2] = self->fE - 0x30;
+                v[2] = self->unkC.i.hi.s - 0x30;
                 v[3] = 0;
-                if (self->f70 == 4 && i >= -8 && i <= 0xB0) {
+                if (self->unk70.s == 4 && i >= -8 && i <= 0xB0) {
                     func_8014C3A4(&guess_g_PlayerActor, (s32)self, 0x25, (s32)v);
                 }
-                if (self->f70 == 5 && i >= -0xB0 && i <= 8) {
+                if (self->unk70.s == 5 && i >= -0xB0 && i <= 8) {
                     func_8014C3A4(&guess_g_PlayerActor, (s32)self, 0x25, (s32)v);
                 }
             }
@@ -4747,35 +4747,35 @@ void func_80189390(void *arg) {
     {
         s32 *lim = (s32 *)((u8 *)&guess_g_PlayerActor + 0xC);            /* L1: its own */
 
-        if (*lim >= *(s32 *)&self->fC - 0x500000) {
-            *lim = *(s32 *)&self->fC - 0x500000;
+        if (*lim >= self->unkC.val - 0x500000) {
+            *lim = self->unkC.val - 0x500000;
         }
     }
 
-    e = (Ent_8018D654 *)guess_g_ObjectTable;
+    e = (Unkstruct_801202A0 *)guess_g_ObjectTable;
     for (i = 0; i < 0x60; i++, e++) {
-        if (e->f0 == 0) {
+        if (e->unk0 == 0) {
             continue;
         }
-        if (e->f0 == 0x318) {
+        if (e->unk0 == 0x318) {
             continue;
         }
-        if (e->f3C == 0) {
+        if (LOW(e->unk3C) == 0) {
             continue;
         }
-        if (e->fE >= self->fE) {                                /* L7 */
-            if (e->f42 < self->fE) {
-                e->f6 = e->f3A;                                 /* L6 */
-                e->fE = e->f42;
-                e->f10 = 0;
-                e->f18 = 0;
+        if (e->unkC.i.hi.s >= self->unkC.i.hi.s) {                                /* L7 */
+            if (e->unk42.s < self->unkC.i.hi.s) {
+                e->unk4.i.hi.s = e->unk3A.s;                                 /* L6 */
+                e->unkC.i.hi.s = e->unk42.s;
+                e->unk10.val = 0;
+                e->unk18.val = 0;
             }
         } else {
-            if (e->f42 >= self->fE) {
-                e->f6 = e->f3A;                                 /* L6 */
-                e->fE = e->f42;
-                e->f10 = 0;
-                e->f18 = 0;
+            if (e->unk42.s >= self->unkC.i.hi.s) {
+                e->unk4.i.hi.s = e->unk3A.s;                                 /* L6 */
+                e->unkC.i.hi.s = e->unk42.s;
+                e->unk10.val = 0;
+                e->unk18.val = 0;
             }
         }
     }

@@ -2931,7 +2931,7 @@ extern void guess_SetVelocityXZFromLocal(void *, void *);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_FreeActor(void *a0);
 extern void func_8018D5C0(void *arg);
-extern void func_8018D3A4(Ent_8018D3A4 *self);
+extern void func_8018D3A4(Unkstruct_801202A0 *self);
 extern void func_8018DBB0(void *arg);
 extern void func_8018DD44(void *arg);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);

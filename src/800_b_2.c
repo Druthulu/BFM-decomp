@@ -3478,7 +3478,7 @@ s32 func_80030CA4(u16 arg0)
 extern s8 D_800A4F17;
 extern s32 D_800C7D20;
 extern s32 D_80073140[];
-extern Blk48_30D80 D_800A4C2C[];
+extern Slot_800_shared D_800A4C28[]; /* T21.c19: was a 0x48 view based at D_800A4C2C (+0x4 into each voice slot) */
 
 extern void func_8002EFF8(s32 a0, s32 a1);
 extern void func_80031988(Ent30D80 *arg0);
@@ -3494,16 +3494,16 @@ void func_80030D80(Ent30D80 *arg0, s16 arg1) {
         flag = 1;
         arg0->unk00.val = 0;
     } else if (arg0->unk4E >= 2 && (D_800C7D20 & D_80073140[arg0->unkA.v0.unk0A.u])) {
-        D_800A4C2C[arg0->unk50.b.b1].unk41 = 1;
-        D_800A4C2C[arg0->unk50.b.b1].unk00 &= 0xFFF9FFFF;
+        D_800A4C28[arg0->unk50.b.b1].unk45 = 1;
+        D_800A4C28[arg0->unk50.b.b1].unk04 &= 0xFFF9FFFF;
         flag = 1;
         func_8002EFF8(0, D_80073140[arg0->unkA.v0.unk0A.u]);
     } else {
         flag = 0;
         if (arg1 != 0) {
             arg0->unk50.b.b0 = 1;
-            D_800A4C2C[arg0->unk50.b.b1].unk41 = 1;
-            D_800A4C2C[arg0->unk50.b.b1].unk00 &= 0xFFF9FFFF;
+            D_800A4C28[arg0->unk50.b.b1].unk45 = 1;
+            D_800A4C28[arg0->unk50.b.b1].unk04 &= 0xFFF9FFFF;
             func_8002EFF8(0, D_80073140[arg0->unkA.v0.unk0A.u]);
         } else {
             s32 mask = D_80073140[arg0->unkA.v0.unk0A.u];

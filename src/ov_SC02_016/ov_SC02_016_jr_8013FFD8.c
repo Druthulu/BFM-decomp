@@ -915,7 +915,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
     extern u8  D_80185543[];
     extern u16 D_80185544[];
     extern s16 D_8018546C[];
-    extern S801563EC D_80185484[];
+    extern s32 D_80185484[]; /* T21.c19: a s32 table of the text query (was declared as the 12-byte func_801563EC row) */
     extern char D_80185440[];
     extern s32 D_80185454[];
     extern s32 D_801854C4;
@@ -945,7 +945,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
     case 1: {
         s16 v1 = (s16) arg1;
         if (v1 < 4) {
-            ret = ((s32 *)D_80185484)[v1];
+            ret = D_80185484[v1];
         }
         break;
     }

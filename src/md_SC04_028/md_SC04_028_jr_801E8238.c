@@ -223,7 +223,7 @@ void func_801E855C(void) {
 
 void func_801E85E8(void) {
     extern s32 D_801E7AAC;
-    extern S10_80136C90 D_801E79DC;
+    extern char D_801E79DC[10];
     ((Cmd_80178D40 *)D_801E7AAC)->a.w = *(s32 *)&D_801E79DC;
 }
 

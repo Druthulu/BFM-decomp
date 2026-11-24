@@ -1692,7 +1692,8 @@ u32 *func_800D29F8(s16 hs, u32 *out, u16 *src, s16 n, u16 ofs)
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     u32 *q;
-    PolyG4_800D29F8 *p;
+    DRM *dm;
+    POLY_G4 *g;
     s16 i;
     int code;
     u32 c, c2;
@@ -1701,9 +1702,9 @@ u32 *func_800D29F8(s16 hs, u32 *out, u16 *src, s16 n, u16 ofs)
 
     o = ofs;
     q = out;
-    p = (PolyG4_800D29F8 *)((u8 *)q + 4);
+    dm = (DRM *)q;
     ((PrimTag *)q)->b.len = 1;                       /* setlen(q, 1) */
-    p->c0 = 0xE1000000;                     /* GP0 draw-mode: dither off */
+    dm->code0 = 0xE1000000;                     /* GP0 draw-mode: dither off */
     addPrim_800D29F8(&OT_800D29F8[2], q);
     q += 2;
 
@@ -1716,33 +1717,33 @@ u32 *func_800D29F8(s16 hs, u32 *out, u16 *src, s16 n, u16 ofs)
             src += 8;                       /* skip this rung's 0x10-byte record */
             continue;
         }
-        p = (PolyG4_800D29F8 *)((u8 *)q + 4);
+        g = (POLY_G4 *)q;
         *q = 0x08000000;                    /* tag: len 8, addr 0 */
         c = ((code | 0x38) << 24) | *(u32 *)src;
         src += 2;
-        p->c0 = c;
-        p->c1 = c - 0x280000;
+        LOWU(g->r0) = c;
+        LOWU(g->r1) = c - 0x280000;
         c2 = *(u32 *)src;
         src += 2;
-        p->c3 = c2;
-        p->c2 = c2 + 0x280000;
+        LOWU(g->r3) = c2;
+        LOWU(g->r2) = c2 + 0x280000;
         x = *src++ + o;
-        p->x0 = p->x2 = x;
+        g->x0 = g->x2 = x;
         y = *src++;
-        p->y1 = y;
-        p->y0 = y;
+        g->y1 = y;
+        g->y0 = y;
         w = *src++ + x;
         h = y + *src++;
-        p->x1 = p->x3 = w;
-        p->y2 = p->y3 = h;
+        g->x1 = g->x3 = w;
+        g->y2 = g->y3 = h;
 
         addPrim_800D29F8(&OT_800D29F8[2], q);
         q += 9;
     }
 
-    p = (PolyG4_800D29F8 *)((u8 *)q + 4);
+    dm = (DRM *)q;
     ((PrimTag *)q)->b.len = 1;
-    p->c0 = 0xE1000200;                     /* GP0 draw-mode: dither on */
+    dm->code0 = 0xE1000200;                     /* GP0 draw-mode: dither on */
     addPrim_800D29F8(&OT_800D29F8[2], q);
     return q + 2;
 }

@@ -3939,7 +3939,7 @@ extern char *D_8018251C[]; /* label strings */
 extern s32 D_801827A8[];   /* level thresholds */
 extern u16 *D_80182580[];  /* icon tables */
 extern char *D_8018253C;
-extern Blk3_801E40A8 D_80183F30;
+extern char D_80183F30[3]; /* T21.c19: SJIS full-width space + NUL, copied by 3-byte block moves */
 
 void func_8017D730(void) {
     s16 k;
@@ -4069,7 +4069,7 @@ void func_8017D730(void) {
                 } else if (i == 4) {
                     strcpy((char *)arr[i], D_8018253C);
                 } else {
-                    *(Blk3_801E40A8 *)arr[i] = D_80183F30;
+                    __builtin_memcpy(arr[i], D_80183F30, 3);
                 }
             }
         }

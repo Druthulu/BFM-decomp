@@ -3014,7 +3014,7 @@ extern u8 D_801D1210;
 extern u8 D_801D1200;
 extern u8 D_801D11DC;
 extern void func_8018D870(void *arg);
-extern void func_8018D654(Ent_8018D654 *self);
+extern void func_8018D654(Unkstruct_801202A0 *self);
 extern void func_8018DE60(void *arg);
 extern void func_8018DFF4(void *arg);
 extern void func_8018E188(void *arg);

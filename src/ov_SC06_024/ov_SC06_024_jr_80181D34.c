@@ -3562,14 +3562,14 @@ void func_801831A8(s32 s0)
     extern void func_8001C1E4(void *a0, void *a1);
     extern void func_8012AD44(s32 *a0, s16 a1);
     extern u8 D_801AC4D8[];
-    extern RowC_80180CD0 D_801AC520[];
+    extern void (*D_801AC520[])(void);
 
     s32 a0;
     s32 a1;
     s32 v1;
 
     a0 = ((Unkstruct_801202A0 *)s0)->unk20.p;
-    a1 = (s32)D_801AC520[((Unkstruct_801202A0 *)s0)->unk70.s].fn;
+    a1 = (s32)D_801AC520[((Unkstruct_801202A0 *)s0)->unk70.s];
     guess_InitModelObject(a0, a1);
 
     v1 = ((Unkstruct_801202A0 *)s0)->unk20.p;

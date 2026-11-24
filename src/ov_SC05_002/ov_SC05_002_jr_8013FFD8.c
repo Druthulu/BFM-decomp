@@ -907,7 +907,7 @@ extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_Men
 s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
 
     extern u32 D_801812C4[];
-    extern S801563EC D_801812DC[];
+    extern u8 D_801812DC[]; /* T21.c19: a u8 table of the text query (was declared as the 12-byte func_801563EC row) */
     extern u8 D_801812E8;
     extern u8  D_801812EF[];
     extern u8  D_801812F0[];
@@ -958,7 +958,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
         case 1: {
             s16 v1 = (s16) arg1;
             if (v1 < 0xC) {
-                s32 v3 = ((s32 (*)(u8, s32))guess_GetGameVarByte)(((u8 *)D_801812DC)[v1], arg1) & 0xFF;
+                s32 v3 = ((s32 (*)(u8, s32))guess_GetGameVarByte)(D_801812DC[v1], arg1) & 0xFF;
                 if (v3 == 0) {
                     return 1;
                 }

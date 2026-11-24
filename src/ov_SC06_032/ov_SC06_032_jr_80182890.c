@@ -9451,32 +9451,32 @@ extern u8  guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_Obje
 extern s32 func_8014CB8C(void);
 extern s32 func_8014C3A4(void *a0, s32 a1, s32 a2, s32 a3);
 
-void func_8018D3A4(Ent_8018D3A4 *self) {
+void func_8018D3A4(Unkstruct_801202A0 *self) {
     s16 v[4];                   /* 0x10(sp); gcc adds the other 8 bytes */
-    Ent_8018D3A4 *e;
+    Unkstruct_801202A0 *e;
     s32 i;
 
-    if (self->f0 == 0) {
+    if (self->unk0 == 0) {
         return;
     }
-    if ((*(u16 *)(self->f20 + 0x12) & 0xFFF) != 0) {
+    if ((*(u16 *)(self->unk20.val + 0x12) & 0xFFF) != 0) {
         return;
     }
 
     {
         s32 *lim = (s32 *)((u8 *)&guess_g_PlayerActor + 0xC);            /* D_80126B64 */
 
-        if (*lim >= *(s32 *)&self->fC - 0x800000) {
-            if (func_8014CB8C() != 0 && self->f5E != 0x25 && self->f76 > 0) {
-                i = self->f6 - *(s16 *)&guess_g_PlayerPosX;
+        if (*lim >= self->unkC.val - 0x800000) {
+            if (func_8014CB8C() != 0 && self->unk5E.b != 0x25 && self->unk76.s > 0) {
+                i = self->unk4.i.hi.s - *(s16 *)&guess_g_PlayerPosX;
                 v[0] = *(s16 *)&guess_g_PlayerPosX;
                 v[1] = guess_g_PlayerPosY - 0x40;
-                v[2] = self->fE - 0x30;
+                v[2] = self->unkC.i.hi.s - 0x30;
                 v[3] = 0;
-                if (self->f70 == 4 && i >= -8 && i <= 0xB0) {
+                if (self->unk70.s == 4 && i >= -8 && i <= 0xB0) {
                     func_8014C3A4(&guess_g_PlayerActor, (s32)self, 0x25, (s32)v);
                 }
-                if (self->f70 == 5 && i >= -0xB0 && i <= 8) {
+                if (self->unk70.s == 5 && i >= -0xB0 && i <= 8) {
                     func_8014C3A4(&guess_g_PlayerActor, (s32)self, 0x25, (s32)v);
                 }
             }
@@ -9486,35 +9486,35 @@ void func_8018D3A4(Ent_8018D3A4 *self) {
     {
         s32 *lim = (s32 *)((u8 *)&guess_g_PlayerActor + 0xC);            /* its own */
 
-        if (*lim >= *(s32 *)&self->fC - 0x500000) {
-            *lim = *(s32 *)&self->fC - 0x500000;
+        if (*lim >= self->unkC.val - 0x500000) {
+            *lim = self->unkC.val - 0x500000;
         }
     }
 
-    e = (Ent_8018D3A4 *)guess_g_ObjectTable;
+    e = (Unkstruct_801202A0 *)guess_g_ObjectTable;
     for (i = 0; i < 0x60; i++, e++) {
-        if (e->f0 == 0) {
+        if (e->unk0 == 0) {
             continue;
         }
-        if (e->f0 == 0x318) {
+        if (e->unk0 == 0x318) {
             continue;
         }
-        if (e->f3C == 0) {
+        if (LOW(e->unk3C) == 0) {
             continue;
         }
-        if (e->fE >= self->fE) {
-            if (e->f42 < self->fE) {
-                e->f6 = e->f3A;
-                e->fE = e->f42;
-                e->f10 = 0;
-                e->f18 = 0;
+        if (e->unkC.i.hi.s >= self->unkC.i.hi.s) {
+            if (e->unk42.s < self->unkC.i.hi.s) {
+                e->unk4.i.hi.s = e->unk3A.s;
+                e->unkC.i.hi.s = e->unk42.s;
+                e->unk10.val = 0;
+                e->unk18.val = 0;
             }
         } else {
-            if (e->f42 >= self->fE) {
-                e->f6 = e->f3A;
-                e->fE = e->f42;
-                e->f10 = 0;
-                e->f18 = 0;
+            if (e->unk42.s >= self->unkC.i.hi.s) {
+                e->unk4.i.hi.s = e->unk3A.s;
+                e->unkC.i.hi.s = e->unk42.s;
+                e->unk10.val = 0;
+                e->unk18.val = 0;
             }
         }
     }
@@ -9767,7 +9767,7 @@ extern void guess_StartPadVibration(void *);
 extern void func_8002A520(int);
 extern void func_8002A790(int);
 extern void guess_RequestSound(s32, s32);
-extern void func_8018D3A4(Ent_8018D3A4 *self);
+extern void func_8018D3A4(Unkstruct_801202A0 *self);
 
 void func_8018DBB0(void *arg) {
 
@@ -9847,7 +9847,7 @@ extern void guess_StartPadVibration(void *);
 extern void func_8002A520(int);
 extern void func_8002A790(int);
 extern void guess_RequestSound(s32, s32);
-extern void func_8018D3A4(Ent_8018D3A4 *self);
+extern void func_8018D3A4(Unkstruct_801202A0 *self);
 
 void func_8018DD44(void *arg) {
 

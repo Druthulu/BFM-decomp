@@ -913,7 +913,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
     extern u8 D_8018D6A0;
     extern u8  D_8018D6A7[];
     extern u8  D_8018D6A8[];
-    extern S801563EC D_8018D5D0[];
+    extern s32 D_8018D5D0[]; /* T21.c19: a s32 table of the text query (was declared as the 12-byte func_801563EC row) */
     extern u8 D_8018D5E8;
     extern char *D_8018D5A4;
     extern s16 D_8018D5B8[];
@@ -937,7 +937,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
             if ((((s32 (*)(u8))guess_TestGameFlag)(((u8 *)&D_8018D67C)[s0]) & 0xFF) == 0) {
                 return 1;
             }
-            ret = ((s32 *)D_8018D5D0)[s0];
+            ret = D_8018D5D0[s0];
         }
         break;
     }

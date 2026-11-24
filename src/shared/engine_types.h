@@ -254,7 +254,6 @@ typedef struct {
 typedef SpotDef_8018A278 Prim4;
 typedef struct { s32 a, b; s8 c; } __attribute__((packed, aligned(1))) Rec9;
 typedef S0_801347A0 S0;
-typedef S10_80136C90 S10;
 typedef struct {
     unsigned short field0;   /* 0x00  guess_g_MenuTransitionTimer */
     unsigned char  _pad[0xAE];
@@ -1334,34 +1333,6 @@ typedef Unkstruct_800B5CB8 Ent_80188E10_80187DF8;
 typedef Unkstruct_800B5CB8 Ent_80188E10_801887EC;
 typedef Unkstruct_800B5CB8 Ent_80188E10_8018937C;
 typedef Unkstruct_800B5CB8 Ent_80188E10_8018A2D0;
-typedef struct {
-    u16 f0;                     /* 0x00  kind; 0 = dead, 0x318 = skipped     */
-    u8  p02[0x04 - 0x02];
-    s16 f4;                     /* 0x04  x, fractional half                  */
-    s16 f6;                     /* 0x06  x                                   */
-    u8  p08[0x0C - 0x08];
-    s16 fC;                     /* 0x0C  y, fractional half                  */
-    s16 fE;                     /* 0x0E  y   (*(s32 *)&fC is the whole fixed) */
-    s32 f10;                    /* 0x10  velocity, zeroed on reset           */
-    u8  p14[0x18 - 0x14];
-    s32 f18;                    /* 0x18  velocity, zeroed on reset           */
-    u8  p1C[0x20 - 0x1C];
-    s32 f20;                    /* 0x20  -> sub object (0x12 = busy bits)    */
-    u8  p24[0x38 - 0x24];
-    s16 f38;                    /* 0x38  home x, fractional half             */
-    s16 f3A;                    /* 0x3A  home x                              */
-    s32 f3C;                    /* 0x3C  "has a home" flag                   */
-    s16 f40;                    /* 0x40  home y, fractional half             */
-    s16 f42;                    /* 0x42  home y                              */
-    u8  p44[0x5E - 0x44];
-    u8  f5E;                    /* 0x5E  kind tag; 0x25 is excluded          */
-    u8  p5F[0x70 - 0x5F];
-    s16 f70;                    /* 0x70  band: 4 = left, 5 = right           */
-    u8  p72[0x76 - 0x72];
-    s16 f76;                    /* 0x76  budget                              */
-    u8  p78[0x10C - 0x78];      /* stride 0x10C, 0x60 entries                */
-} Ent_8018D654;
-typedef Ent_8018D654 Ent_8018D3A4;
 typedef struct Vec Entry8018F07C;
 typedef POLY_FT4 FT4_801857A4;
 typedef struct {
@@ -1380,7 +1351,6 @@ typedef Unkstruct_8017D2A4 Flag_S40_8018B238_80188778;
 typedef void (*Fn8017ECC4)(void);
 typedef FT4_801857A4 Ft4_80183DA4;
 typedef FT4_801857A4 Ft4_80184138;
-typedef struct { u16 h; u8 pad[0x4E]; } H50_80181E04;
 typedef struct Vec Key12_8017DD64;
 typedef Blk16_8018A8B8 LBlk16;
 typedef Blk16_956C LV_801851A8;
@@ -1807,16 +1777,6 @@ typedef SubRec_801EB5C8_8017D7EC SubRec_801EB5C8_8017E3B0;
 typedef GroupRec_801EB5C8 GroupRec_801EB5C8_8017E3B0;
 typedef SubRec_801EB5C8_8017D7EC SubRec_801EB5C8_8017E640;
 typedef GroupRec_801EB5C8 GroupRec_801EB5C8_8017E640;
-typedef struct {
-    s16 id;
-    s16 flag;
-    s16 x;
-    s16 y;
-    s16 size;
-    s16 pad;
-    s32 param;
-    s32 ptr;
-} Sub_80180A54;
 typedef SVECTOR Sv_8017D278;
 typedef SVECTOR Sv_8017DECC;
 typedef SVECTOR Sv_8017E3F0;
@@ -1945,7 +1905,7 @@ typedef Src_800173DC Prim_8017F6A8;
 typedef SVECTOR Vtx_8018012C;
 typedef SVECTOR Vtx_80185C0C;
 typedef Src_800173DC Prim_80185C0C;
-typedef struct { s32 v; u8 pad[0x4C]; } W50_80181E04;
+typedef struct { union { s32 v; struct { u16 lo; u16 hi; } h; } w; u8 pad[0x4C]; } W50_80181E04; /* T21.c19: word union: func_80181E04 reads the hi halves of the pos words (+0x8.. via the +2 symbols) */
 typedef PrimTag W_S40_8018B238_80188478;
 typedef PrimTag W_S40_8018B238_80188778;
 typedef Pair16 Work_8017E550;
@@ -2368,7 +2328,6 @@ typedef struct {
     u16 unk18;
 } Rec_80189334;
 typedef Unkstruct_801343C4 Row8_8018367C_801811A4;
-typedef FnEntry RowC_80180CD0;
 typedef Entry16 Row_80186060;   /* a.raw[0..2]: r, g, b */
 typedef struct {
     s16 f0; s16 f2; s16 f4; u16 f6; s16 f8;
