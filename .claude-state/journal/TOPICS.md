@@ -1,5 +1,5 @@
 # Journal records -- rebuilt by tools/records.py index; one line per outcome
-# filed through: 2026-11-23T21:53:59.964Z
+# filed through: 2026-11-24T00:21:28.957Z
 # id | date | kind | status | topic | first sentence | entry
 R1 | 2026-11-05 | finding | in force | T11 coder routing: DeepSeek cracks, in-house banks | T11 banks run on one in-house coder, with every DeepSeek cracking lane idle until the bank commits. | .claude-state/journal/2026-11-05.md#183347-014r-claude-record
 R2 | 2026-11-05 | finding | in force | DeepSeek learning mode in T11 | DeepSeek's re-entry into learning mode is earned friction, not a PA3 bug. | .claude-state/journal/2026-11-05.md#195407-017r-claude-record
@@ -258,6 +258,14 @@ R254 | 2026-11-23 | finding | superseded by R258 | Phase 3.45 absorption waves |
 R255 | 2026-11-23 | open | superseded by R257 | Phase 3.45 absorption waves | Whether T21 resumes after the 2026-11-23 Ctrl+C stop. | .claude-state/journal/2026-11-23/014456-033r-claude-record.md
 R256 | 2026-11-23 | decision | in force | Phase 3.45 absorption waves (2026-11-23) | Old-phase scratch was cleaned by the rule "untracked and unreferenced only". | .claude-state/journal/2026-11-23/150926-068r-claude-record.md
 R257 | 2026-11-23 | decision | in force | Phase 3.45 absorption waves (2026-11-23) | T21 resumed (attempt 3) after the disk cleanup. | .claude-state/journal/2026-11-23/150926-068r-claude-record.md
-R258 | 2026-11-23 | finding | in force | Phase 3.45 absorption waves (2026-11-23) | T21 progress after the resume. | .claude-state/journal/2026-11-23/150926-068r-claude-record.md
+R258 | 2026-11-23 | finding | superseded by R262 | Phase 3.45 absorption waves (2026-11-23) | T21 progress after the resume. | .claude-state/journal/2026-11-23/150926-068r-claude-record.md
 R259 | 2026-11-23 | finding | in force | Phase 3.45 absorption waves (2026-11-23) | T21's expert then failed on an unexplained error. | .claude-state/journal/2026-11-23/150926-068r-claude-record.md
-R260 | 2026-11-23 | open | in force | Phase 3.45 absorption waves (2026-11-23) | .run/P32, P33, P35, P36, P38, giants, s45 and S79w (about 2.5 GB) hold git-tracked scratch files ->… | .claude-state/journal/2026-11-23/150926-068r-claude-record.md
+R260 | 2026-11-23 | open | superseded by R266 | Phase 3.45 absorption waves (2026-11-23) | .run/P32, P33, P35, P36, P38, giants, s45 and S79w (about 2.5 GB) hold git-tracked scratch files ->… | .claude-state/journal/2026-11-23/150926-068r-claude-record.md
+R261 | 2026-11-23 | decision | in force | Phase 3.45 absorption waves (2026-11-23) | T21 resumed after the 3.33.0 restart on the developer's pick of "Resume T21 now". | .claude-state/journal/2026-11-23/173657-019r-claude-record.md
+R262 | 2026-11-23 | finding | in force | Phase 3.45 absorption waves (2026-11-23) | T21.c15 committed 55 engine folds plus fixes (7f5c2a422e): Elem52_801B5094 got real fields because… | .claude-state/journal/2026-11-23/173657-019r-claude-record.md
+R263 | 2026-11-23 | finding | in force | Phase 3.45 absorption waves (2026-11-23) | commit_task.sh again swept in already-staged files (R119): partner commit 8846c3b04e took the loop'… | .claude-state/journal/2026-11-23/173657-019r-claude-record.md
+R264 | 2026-11-23 | decision | in force | Phase 3.45 absorption waves (2026-11-23) | PA3 3.33's card lines were merged into HOW_WE_WORK.md ## Paths: the Scratch line now holds the 3.33… | .claude-state/journal/2026-11-23/173657-019r-claude-record.md
+R265 | 2026-11-23 | finding | in force | Phase 3.45 absorption waves (2026-11-23) | The 3.33 .run/ catch-up scan (tools/run_cleanup.py --cites, log .run/3.45/logs/cites.log): 2,674 tr… | .claude-state/journal/2026-11-23/173657-019r-claude-record.md
+R266 | 2026-11-23 | decision | in force | Phase 3.45 absorption waves (2026-11-23) | The catch-up becomes a plan task right after T21 on the developer's word. | .claude-state/journal/2026-11-23/173657-019r-claude-record.md
+R267 | 2026-11-23 | open | in force | Phase 3.45 absorption waves (2026-11-23) | Once T31 lands and runs, T22-T30's `files:` fields and T13 must be updated to the new home of .run/… | .claude-state/journal/2026-11-23/173657-019r-claude-record.md
+R268 | 2026-11-23 | open | in force | Phase 3.45 absorption waves (2026-11-23) | The INBOX line from 7fbb04b13f (the catch-up after the close) is superseded by T31 -> remove or mar… | .claude-state/journal/2026-11-23/173657-019r-claude-record.md
