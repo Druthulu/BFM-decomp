@@ -2026,7 +2026,8 @@ void func_8016B234(s32 param_1) {
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern u8 D_80181300;
     short input[3];
-    Prim_B234 prim;
+    S16F18 prim;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x40 request (never touched) */
     struct { s16 xy[2]; s32 sp1c; s32 flag; } out;
     void *dp;
     u32 uVar1; /* the projected screen Y, then the UV column index */
@@ -2045,37 +2046,37 @@ void func_8016B234(s32 param_1) {
     RotTransPers((s32)input, (s32)out.xy, &out.sp1c, &out.flag);
     if ((out.flag & 0xffffefff) == 0) {
         sxy = *(s32 *)out.xy;
-        prim.a04 = 0x10;
+        prim.v[0].vz = 0x10;
         X = ((Unkstruct_8011D030 *)param_1)->unk2A.u + sxy;
         uVar1 = (u16)out.xy[1];
-        prim.ax = prim.cx = X;
-        prim.bx = prim.dx = X + 8;
+        prim.v[0].vx = prim.v[2].vx = X;
+        prim.v[1].vx = prim.v[3].vx = X + 8;
         Y0 = uVar1 - ((Unkstruct_8011D030 *)param_1)->unk26.u;
-        prim.ay = prim.by = Y0;
+        prim.v[0].vy = prim.v[1].vy = Y0;
         hh = ((Unkstruct_8011D030 *)param_1)->unk26.u;
-        prim.v0 = prim.v1 = 0x1d0;
-        prim.v2 = prim.v3 = 0x1d8;
-        prim.cy = prim.dy = uVar1 + hh;
-        prim.r = prim.g = prim.b = ((Unkstruct_8011D030 *)param_1)->unk24.b;
-        prim.code = (&D_80181300)[((Unkstruct_8011D030 *)param_1)->unk2C.val.s];
+        prim.unk20.v2.v0 = prim.unk20.v2.v1 = 0x1d0;
+        prim.unk20.v2.v2 = prim.unk20.v2.v3 = 0x1d8;
+        prim.v[2].vy = prim.v[3].vy = uVar1 + hh;
+        prim.unk30.v1.r = prim.unk30.v1.g = prim.unk30.v1.b = ((Unkstruct_8011D030 *)param_1)->unk24.b;
+        prim.clut = (&D_80181300)[((Unkstruct_8011D030 *)param_1)->unk2C.val.s];
         if (CAST_SIGN(s16, param_1, 0x26) < 5) {
-            prim.tag = 0;
+            prim.attr = 0;
         } else {
-            prim.tag = 0x50000000;
+            prim.attr = 0x50000000;
         }
         uVar1 = ((Unkstruct_8011D030 *)param_1)->unk30.i.lo;
         iVar2 = 0;
         if (0 < ((Unkstruct_8011D030 *)param_1)->unk28.s + 1) {
             do {
                 base = ((uVar1 + 1) & 0xf) << 3;
-                prim.u0 = prim.u2 = base + 0x620;
-                prim.u1 = prim.u3 = base + 0x628;
+                prim.unk20.v2.u0 = prim.unk20.v2.u2 = base + 0x620;
+                prim.unk20.v2.u1 = prim.unk20.v2.u3 = base + 0x628;
                 func_80016ED4(&prim);
                 uVar1 = (s32)(uVar1 << 0x10) >> 0x14;
                 iVar2 = iVar2 + 1;
-                xtmp = prim.ax;
-                prim.cx = prim.ax = xtmp - 8;
-                prim.bx = prim.dx = xtmp;
+                xtmp = prim.v[0].vx;
+                prim.v[2].vx = prim.v[0].vx = xtmp - 8;
+                prim.v[1].vx = prim.v[3].vx = xtmp;
             } while ((s16)iVar2 < ((Unkstruct_8011D030 *)param_1)->unk28.s + 1);
         }
     }
@@ -3517,10 +3518,11 @@ void func_8016E7C8(int param_1, short *param_2, unsigned int *param_3)
     extern s32 D_80181518;
     extern s32 D_80181520;
 
-    Prim_8016E7C8 prim;
+    S16F18 prim;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x40 request (never touched) */
     MATRIX_8016E7C8 m;
     SVECTOR_8016E7C8 tmp;
-    Prim_8016E7C8 *pp;   /* $s2 — force &prim into a saved reg */
+    S16F18 *pp;   /* $s2 — force &prim into a saved reg */
 
     ((void (*)(void *, void *))func_80017DC4)(param_2, &m);
     m.t[0] = ((Unkstruct_8011D030 *)param_1)->unk4.i.hi.s;
@@ -3534,13 +3536,13 @@ void func_8016E7C8(int param_1, short *param_2, unsigned int *param_3)
     RotTransSV(&D_801814E8[2], &prim.v[2], &tmp);
     RotTransSV(&D_801814E8[3], &prim.v[3], &tmp);
     prim.v[0].vz = 3;
-    prim.f5 = 0x50000000;
-    prim.f0 = D_80181508;
-    prim.f1 = D_80181510;
-    prim.f2 = D_80181518;
-    prim.f3 = D_80181520;
-    prim.f4 = *param_3;
-    prim.f6 = 0x27;
+    prim.attr = 0x50000000;
+    prim.unk20.v1.unk0 = D_80181508;
+    prim.unk20.v1.unk4 = D_80181510;
+    prim.unk20.v1.unk8 = D_80181518;
+    prim.unk20.v1.unkC = D_80181520;
+    prim.unk30.v0.rgbc = *param_3;
+    prim.clut = 0x27;
     func_80016ED4(pp);
 }
 

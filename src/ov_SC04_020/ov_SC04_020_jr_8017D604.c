@@ -3813,19 +3813,20 @@ void func_8017F9EC(void *a0, void *a1, void *a2, void *a3)
     extern s32 D_801874BC;
     extern s32 D_801874C0;
 
-    Prim_8016E7C8 prim;
+    S16F18 prim;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x40 request (never touched) */
 
     prim.v[0] = *(SVECTOR_8016E7C8 *)a0;
     prim.v[1] = *(SVECTOR_8016E7C8 *)a1;
     prim.v[2] = *(SVECTOR_8016E7C8 *)a2;
     prim.v[3] = *(SVECTOR_8016E7C8 *)a3;
-    prim.f0 = D_801874B4;
-    prim.f1 = D_801874B8;
-    prim.f2 = D_801874BC;
-    prim.f3 = D_801874C0;
-    prim.f4 = 0x808080;
-    prim.f5 = 0;
-    prim.f6 = 0x50;
+    prim.unk20.v1.unk0 = D_801874B4;
+    prim.unk20.v1.unk4 = D_801874B8;
+    prim.unk20.v1.unk8 = D_801874BC;
+    prim.unk20.v1.unkC = D_801874C0;
+    prim.unk30.v0.rgbc = 0x808080;
+    prim.attr = 0;
+    prim.clut = 0x50;
     func_80016ED4(&prim);
 }
 

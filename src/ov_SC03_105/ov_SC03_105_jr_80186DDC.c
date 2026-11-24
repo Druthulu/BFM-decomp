@@ -3439,7 +3439,8 @@ extern s32 rand(void);
 
 void func_80187A30(void *arg0, s32 yy, s32 zz)
 {
-    Prim_80187A30 prim;      /* sp+0x10 */
+    S16F18 prim;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x40 request (never touched) */      /* sp+0x10 */
     SV_80187A30 vt[4];       /* sp+0x50 */
     s32 flag;                /* sp+0x70 */
     s32 flag2;               /* sp+0x74 */
@@ -3452,12 +3453,12 @@ void func_80187A30(void *arg0, s32 yy, s32 zz)
     s32 c8 = 0x8;
 
     mul30 = 30;
-    prim.r = prim.g = 0x80;
-    prim.b = 0x80;
-    prim.tag = 0x40000000;
-    prim.code = 0x6B;
-    prim.t0 = prim.t1 = 0x100;
-    prim.t2 = prim.t3 = 0x100;
+    prim.unk30.v1.r = prim.unk30.v1.g = 0x80;
+    prim.unk30.v1.b = 0x80;
+    prim.attr = 0x40000000;
+    prim.clut = 0x6B;
+    prim.unk20.v0.uv[0].h[1] = prim.unk20.v0.uv[1].h[1] = 0x100;
+    prim.unk20.v0.uv[2].h[1] = prim.unk20.v0.uv[3].h[1] = 0x100;
 
     m = (MATRIX_80187A30 *)&guess_g_CameraWsMatrix;
     gte_SetRotMatrix(m);
@@ -3474,12 +3475,12 @@ void func_80187A30(void *arg0, s32 yy, s32 zz)
         yy += 8;
         vt[1].vy = zz;
         zz += 8;
-        prim.u0 = prim.u2 = 0xF54;
-        prim.u1 = prim.u3 = 0xF54 + c16;
+        prim.unk20.v0.uv[0].h[0] = prim.unk20.v0.uv[2].h[0] = 0xF54;
+        prim.unk20.v0.uv[1].h[0] = prim.unk20.v0.uv[3].h[0] = 0xF54 + c16;
         vt[2].vy = yy;
         vt[3].vy = zz;
-        prim.t2 += c8;
-        prim.t3 += c8;
+        prim.unk20.v0.uv[2].h[1] += c8;
+        prim.unk20.v0.uv[3].h[1] += c8;
         i = 0;
         for (k = 0; k < 8; k++) {
             q = rcos(i);
@@ -3520,13 +3521,13 @@ void func_80187A30(void *arg0, s32 yy, s32 zz)
                     }
                 }
             }
-            prim.u0 += c16;
-            prim.u1 += c16;
-            prim.u2 += c16;
-            prim.u3 += c16;
+            prim.unk20.v0.uv[0].h[0] += c16;
+            prim.unk20.v0.uv[1].h[0] += c16;
+            prim.unk20.v0.uv[2].h[0] += c16;
+            prim.unk20.v0.uv[3].h[0] += c16;
         }
-        prim.t0 += c8;
-        prim.t1 += c8;
+        prim.unk20.v0.uv[0].h[1] += c8;
+        prim.unk20.v0.uv[1].h[1] += c8;
     }
 out:
     if (CAST_SIGN(s16, (s32)arg0, 0x102) >= -188 && (guess_g_FrameCounter & 7) == 0) {

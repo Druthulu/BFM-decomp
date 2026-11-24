@@ -5,7 +5,8 @@ void func_8016B234(s32 param_1) {
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern u8 D_801823DC;
     short input[3];
-    Prim_B234 prim;
+    S16F18 prim;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x40 request (never touched) */
     struct { s16 xy[2]; s32 sp1c; s32 flag; } out;
     void *dp;
     u32 uVar1; /* the projected screen Y, then the UV column index */
@@ -24,37 +25,37 @@ void func_8016B234(s32 param_1) {
     RotTransPers((s32)input, (s32)out.xy, &out.sp1c, &out.flag);
     if ((out.flag & 0xffffefff) == 0) {
         sxy = *(s32 *)out.xy;
-        prim.a04 = 0x10;
+        prim.v[0].vz = 0x10;
         X = *(u16 *)(param_1 + 0x2a) + sxy;
         uVar1 = (u16)out.xy[1];
-        prim.ax = prim.cx = X;
-        prim.bx = prim.dx = X + 8;
+        prim.v[0].vx = prim.v[2].vx = X;
+        prim.v[1].vx = prim.v[3].vx = X + 8;
         Y0 = uVar1 - *(u16 *)(param_1 + 0x26);
-        prim.ay = prim.by = Y0;
+        prim.v[0].vy = prim.v[1].vy = Y0;
         hh = *(u16 *)(param_1 + 0x26);
-        prim.v0 = prim.v1 = 0x1d0;
-        prim.v2 = prim.v3 = 0x1d8;
-        prim.cy = prim.dy = uVar1 + hh;
-        prim.r = prim.g = prim.b = *(u8 *)(param_1 + 0x24);
-        prim.code = (&D_801823DC)[*(s32 *)(param_1 + 0x2c)];
+        prim.unk20.v2.v0 = prim.unk20.v2.v1 = 0x1d0;
+        prim.unk20.v2.v2 = prim.unk20.v2.v3 = 0x1d8;
+        prim.v[2].vy = prim.v[3].vy = uVar1 + hh;
+        prim.unk30.v1.r = prim.unk30.v1.g = prim.unk30.v1.b = *(u8 *)(param_1 + 0x24);
+        prim.clut = (&D_801823DC)[*(s32 *)(param_1 + 0x2c)];
         if (*(s16 *)(param_1 + 0x26) < 5) {
-            prim.tag = 0;
+            prim.attr = 0;
         } else {
-            prim.tag = 0x50000000;
+            prim.attr = 0x50000000;
         }
         uVar1 = *(u16 *)(param_1 + 0x30);
         iVar2 = 0;
         if (0 < *(s16 *)(param_1 + 0x28) + 1) {
             do {
                 base = ((uVar1 + 1) & 0xf) << 3;
-                prim.u0 = prim.u2 = base + 0x620;
-                prim.u1 = prim.u3 = base + 0x628;
+                prim.unk20.v2.u0 = prim.unk20.v2.u2 = base + 0x620;
+                prim.unk20.v2.u1 = prim.unk20.v2.u3 = base + 0x628;
                 func_80016ED4(&prim);
                 uVar1 = (s32)(uVar1 << 0x10) >> 0x14;
                 iVar2 = iVar2 + 1;
-                xtmp = prim.ax;
-                prim.cx = prim.ax = xtmp - 8;
-                prim.bx = prim.dx = xtmp;
+                xtmp = prim.v[0].vx;
+                prim.v[2].vx = prim.v[0].vx = xtmp - 8;
+                prim.v[1].vx = prim.v[3].vx = xtmp;
             } while ((s16)iVar2 < *(s16 *)(param_1 + 0x28) + 1);
         }
     }

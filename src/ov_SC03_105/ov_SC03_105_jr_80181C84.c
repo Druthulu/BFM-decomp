@@ -4115,7 +4115,8 @@ extern void func_80016EF8(void *a0, void *a1);
 
 
 void func_80183F84(void *a0, void *a1) {
-    Prim_80183F84 prim;
+    S16F18 prim;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x40 request (never touched) */
     MATRIX_80188114 mtx;
     s32 flag;
     s32 i;
@@ -4126,8 +4127,8 @@ void func_80183F84(void *a0, void *a1) {
         return;
     }
 
-    prim.tag = 0x50000000;
-    prim.code = 0x74;
+    prim.attr = 0x50000000;
+    prim.clut = 0x74;
 
     prim.v[0].vx = -0x20; prim.v[0].vy = -0x10;
     prim.v[1].vx =  0x20; prim.v[1].vy = -0x10;
@@ -4141,7 +4142,7 @@ void func_80183F84(void *a0, void *a1) {
     dx = CAST_SIGN(u16, (u8 *)a1, 4);
     dy = ((Unkstruct_800B5CB8 *)a1)->unk6;
 
-    prim.bcast = 0x808080;
+    prim.unk30.v0.rgbc = 0x808080;
 
     mtx.t[2] = 0;
     mtx.t[1] = 0;
@@ -4172,10 +4173,10 @@ void func_80183F84(void *a0, void *a1) {
         uL = 0xF53; vT = 0x1E0; uR = 0xF14;
     }
 
-    prim.u0 = uL; prim.t0 = vT;
-    prim.u1 = uR; prim.t1 = vT;
-    prim.u2 = uL; prim.t2 = 0x1FF;
-    prim.u3 = uR; prim.t3 = 0x1FF;
+    prim.unk20.v2.u0 = uL; prim.unk20.v2.v0 = vT;
+    prim.unk20.v2.u1 = uR; prim.unk20.v2.v1 = vT;
+    prim.unk20.v2.u2 = uL; prim.unk20.v2.v2 = 0x1FF;
+    prim.unk20.v2.u3 = uR; prim.unk20.v2.v3 = 0x1FF;
 
     if ((*(s32 *)a1 & 2) == 0) {
         func_80016EF8(&prim, (void *)(*(s32 *)((u8 *)a0 + 0x20) + 0x34));

@@ -3535,7 +3535,8 @@ extern void func_80016ED4(void *a0);
 void func_8017E97C(s32 a0, s32 a1) {
 
     extern SVECTOR_8017F40C_8017E97C D_8018A238[4];
-    Prim_8017F40C_8017E97C prim;
+    S16F18 prim;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x40 request (never touched) */
     u8 matBuf[0x20];
     SVECTOR_8017F40C_8017E97C vecB;
     SVECTOR_8017F40C_8017E97C angBuf;
@@ -3554,7 +3555,7 @@ void func_8017E97C(s32 a0, s32 a1) {
     func_800139C8((s32) ((Unkstruct_8017E97C_2 *)a1)->g2.s, &angBuf, &angBuf);
     mask = ((u32(*)(void *, void *))guess_WorldToScreenFlag)(&vecB, &vecB);
     if ((mask & 0xffffefff) == 0) {
-        Prim_8017F40C_8017E97C *pp = &prim;
+        S16F18 *pp = &prim;
         s32 off;
         s32 cnt;
         cnt = 0;
@@ -3563,16 +3564,16 @@ void func_8017E97C(s32 a0, s32 a1) {
         dv = D_8018A238;
         off = 0x10;
         pp->v[0].vz = 3;
-        pp->code = 0x12;
-        pp->tag = 0x50000000;
-        pp->u0 = 0x870;
-        pp->t0 = 0x1a8;
-        pp->u1 = 0x88f;
-        pp->t1 = 0x1a8;
-        pp->u2 = 0x870;
-        pp->t2 = 0x1c7;
-        pp->u3 = 0x88f;
-        pp->t3 = 0x1c7;
+        pp->clut = 0x12;
+        pp->attr = 0x50000000;
+        pp->unk20.v2.u0 = 0x870;
+        pp->unk20.v2.v0 = 0x1a8;
+        pp->unk20.v2.u1 = 0x88f;
+        pp->unk20.v2.v1 = 0x1a8;
+        pp->unk20.v2.u2 = 0x870;
+        pp->unk20.v2.v2 = 0x1c7;
+        pp->unk20.v2.u3 = 0x88f;
+        pp->unk20.v2.v3 = 0x1c7;
         vecB.vx = vecB.vx + angBuf.vx;
         vecB.vy = vecB.vy + angBuf.vy;
         vecB.vz = vecB.vz + angBuf.vz;
@@ -3580,7 +3581,7 @@ void func_8017E97C(s32 a0, s32 a1) {
             rowPtr = a1 + off;
             {
                 u32 c = ((Unkstruct_8017E97C *)rowPtr)->f18.u;
-                pp->bcast = c | ((c << 0x10) | (c << 8));
+                pp->unk30.v0.rgbc = c | ((c << 0x10) | (c << 8));
             }
             angBuf.vx = angBuf.vy = angBuf.vz = ((Unkstruct_8017E97C *)rowPtr)->f4;
             func_80017DC4(ap, mp);

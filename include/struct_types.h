@@ -1406,15 +1406,6 @@ typedef SVECTOR SVec_801A3180;
 typedef SVECTOR SVec_801A39D0;
 typedef SVECTOR SVec_801A3B18;
 typedef SVECTOR SVec_801A4680;
-typedef struct {
-    SVECTOR v[4];                       /* 0x00 */
-    s16 u0, t0, u1, t1, u2, t2, u3, t3;       /* 0x20 */
-    u32 bcast;                                /* 0x30 */
-    s32 tag;                                  /* 0x34 */
-    u8  code;                                 /* 0x38 */
-    u8  pad39[7];                             /* 0x39 -> 0x40 */
-} Prim_80183F84;
-typedef Prim_80183F84 Prim_801A4680;
 typedef SVECTOR SVec_801A5698;
 typedef SVECTOR SVec_801A5CE8;
 typedef SVECTOR SXY_801A8B64;
@@ -2271,8 +2262,12 @@ typedef struct {
     /* 0x0020 */ union {
         struct { UV16F18 uv[4]; } v0;
         struct { u32 unk0; u32 unk4; u32 unk8; u32 unkC; } v1;
+        struct { s16 u0, v0, u1, v1, u2, v2, u3, v3; } v2;
     } unk20;
-    /* 0x0030 */ u32 rgbc;
+    /* 0x0030 */ union {
+        struct { u32 rgbc; } v0;
+        struct { u8 r, g, b, cd; } v1;
+    } unk30;
     /* 0x0034 */ u32 attr;
     /* 0x0038 */ u8 clut;
     /* 0x0039 */ u8 pad39[0x3];

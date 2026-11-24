@@ -5605,11 +5605,12 @@ extern void func_80017E30(void*, void*);
 extern void func_80016EF8(void *a0, void *a1);
 
 void func_8017FFB4(void *a0, void *a1, SVECTOR_80182800 *a2, s32 *a3, SVECTOR_80182800 *a4) {
-    Prim_80182800 prim;
+    S16F18 prim;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x40 request (never touched) */
     MATRIX_80182800 mtx;
 
-    prim.tag = 0x50000000;
-    prim.code = 0x9B;
+    prim.attr = 0x50000000;
+    prim.clut = 0x9B;
 
     prim.v[0] = D_80185EB8;
     prim.v[1] = D_80185EC0;
@@ -5622,12 +5623,12 @@ void func_8017FFB4(void *a0, void *a1, SVECTOR_80182800 *a2, s32 *a3, SVECTOR_80
         s32 rK38 = 0x011F09C0;   /* $a2 */
         s32 rK3c = 0x011F09DF;   /* $v1 */
 
-        prim.bcast = *(u32 *)a3;
+        prim.unk30.v0.rgbc = *(u32 *)a3;
 
-        prim.k30 = rK30;
-        prim.k34 = rK34;
-        prim.k38 = rK38;
-        prim.k3c = rK3c;
+        prim.unk20.v1.unk0 = rK30;
+        prim.unk20.v1.unk4 = rK34;
+        prim.unk20.v1.unk8 = rK38;
+        prim.unk20.v1.unkC = rK3c;
     }
 
     func_80017DC4(a0, &mtx);

@@ -3569,7 +3569,7 @@ void func_80016F18(S16F18 *arg0, s32 arg1, s32 arg2)
     u32 c;
 
     p = (POLY_FT4 *)func_80010A08(0x28);
-    LOWU(p->r0) = arg0->rgbc;
+    LOWU(p->r0) = arg0->unk30.v0.rgbc;
     SetPolyFT4(p);
 
     if (arg1 != 0) {

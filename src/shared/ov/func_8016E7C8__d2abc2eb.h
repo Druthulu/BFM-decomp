@@ -12,10 +12,11 @@ void func_8016E7C8(int param_1, short *param_2, unsigned int *param_3)
     extern s32 D_80181E40;
     extern s32 D_80181E48;
 
-    Prim_8016E7C8 prim;
+    S16F18 prim;
+    s32 tail[1]; /* T21.c18: frame tail of the 0x40 request (never touched) */
     MATRIX_8016E7C8 m;
     SVECTOR_8016E7C8 tmp;
-    Prim_8016E7C8 *pp;   /* $s2 — force &prim into a saved reg */
+    S16F18 *pp;   /* $s2 — force &prim into a saved reg */
 
     ((void (*)(void *, void *))func_80017DC4)(param_2, &m);
     m.t[0] = *(short *)(param_1 + 6);
@@ -29,12 +30,12 @@ void func_8016E7C8(int param_1, short *param_2, unsigned int *param_3)
     RotTransSV(&D_80181E10[2], &prim.v[2], &tmp);
     RotTransSV(&D_80181E10[3], &prim.v[3], &tmp);
     prim.v[0].vz = 3;
-    prim.f5 = 0x50000000;
-    prim.f0 = D_80181E30;
-    prim.f1 = D_80181E38;
-    prim.f2 = D_80181E40;
-    prim.f3 = D_80181E48;
-    prim.f4 = *param_3;
-    prim.f6 = 0x27;
+    prim.attr = 0x50000000;
+    prim.unk20.v1.unk0 = D_80181E30;
+    prim.unk20.v1.unk4 = D_80181E38;
+    prim.unk20.v1.unk8 = D_80181E40;
+    prim.unk20.v1.unkC = D_80181E48;
+    prim.unk30.v0.rgbc = *param_3;
+    prim.clut = 0x27;
     func_80016ED4(pp);
 }
