@@ -344,12 +344,12 @@ void func_800CB780(s32 param_1) {
 
     p = D_800CBBD4;
     i = 0;
-    ((Src_80016C28 *)buf)->v[1].vz = 0;
-    ((Src_80016C28 *)buf)->v[1].vy = 0;
-    ((Src_80016C28 *)buf)->v[1].vx = 0;
-    ((Src_80016C28 *)buf)->v[3].vy = 0;
-    ((Src_80016C28 *)buf)->v[2].vy = 0;
-    ((Src_80016C28 *)buf)->v[0].vy = 0;
+    ((Src_80016C28 *)buf)->unk0.v0.v[1].vz = 0;
+    ((Src_80016C28 *)buf)->unk0.v0.v[1].vy = 0;
+    ((Src_80016C28 *)buf)->unk0.v0.v[1].vx = 0;
+    ((Src_80016C28 *)buf)->unk0.v0.v[3].vy = 0;
+    ((Src_80016C28 *)buf)->unk0.v0.v[2].vy = 0;
+    ((Src_80016C28 *)buf)->unk0.v0.v[0].vy = 0;
     t = *(u8 *)(param_1 + 0x30);
     buf[0x22] = 0;
     buf[0x21] = 0;
@@ -365,12 +365,12 @@ void func_800CB780(s32 param_1) {
     buf[0x26] = t;
     buf[0x24] = t;
     do {
-        ((Src_80016C28 *)buf)->v[0].vx = *p++;
-        ((Src_80016C28 *)buf)->v[0].vz = *p++;
-        ((Src_80016C28 *)buf)->v[2].vx = *p++;
-        ((Src_80016C28 *)buf)->v[2].vz = *p++;
-        ((Src_80016C28 *)buf)->v[3].vx = *p++;
-        ((Src_80016C28 *)buf)->v[3].vz = *p--;
+        ((Src_80016C28 *)buf)->unk0.v0.v[0].vx = *p++;
+        ((Src_80016C28 *)buf)->unk0.v0.v[0].vz = *p++;
+        ((Src_80016C28 *)buf)->unk0.v0.v[2].vx = *p++;
+        ((Src_80016C28 *)buf)->unk0.v0.v[2].vz = *p++;
+        ((Src_80016C28 *)buf)->unk0.v0.v[3].vx = *p++;
+        ((Src_80016C28 *)buf)->unk0.v0.v[3].vz = *p--;
         guess_AddPolyG4(buf, (void *)(param_1 + 0x38));
         i++;
     } while (i < 4);
@@ -441,12 +441,12 @@ void func_800CBA0C(s32 param_1) {
 
     p = D_800CBBD4;
     i = 0;
-    ((Src_80016C28 *)buf)->v[1].vz = 0;
-    ((Src_80016C28 *)buf)->v[1].vy = 0;
-    ((Src_80016C28 *)buf)->v[1].vx = 0;
-    ((Src_80016C28 *)buf)->v[3].vz = 0;
-    ((Src_80016C28 *)buf)->v[2].vz = 0;
-    ((Src_80016C28 *)buf)->v[0].vz = 0;
+    ((Src_80016C28 *)buf)->unk0.v0.v[1].vz = 0;
+    ((Src_80016C28 *)buf)->unk0.v0.v[1].vy = 0;
+    ((Src_80016C28 *)buf)->unk0.v0.v[1].vx = 0;
+    ((Src_80016C28 *)buf)->unk0.v0.v[3].vz = 0;
+    ((Src_80016C28 *)buf)->unk0.v0.v[2].vz = 0;
+    ((Src_80016C28 *)buf)->unk0.v0.v[0].vz = 0;
     t = *(u8 *)(param_1 + 0x30);
     buf[0x22] = 0;
     buf[0x21] = 0;
@@ -462,12 +462,12 @@ void func_800CBA0C(s32 param_1) {
     buf[0x24] = t;
     buf[0x26] = t >> 1;
     do {
-        ((Src_80016C28 *)buf)->v[0].vx = *p++;
-        ((Src_80016C28 *)buf)->v[0].vy = *p++;
-        ((Src_80016C28 *)buf)->v[2].vx = *p++;
-        ((Src_80016C28 *)buf)->v[2].vy = *p++;
-        ((Src_80016C28 *)buf)->v[3].vx = *p++;
-        ((Src_80016C28 *)buf)->v[3].vy = *p--;
+        ((Src_80016C28 *)buf)->unk0.v0.v[0].vx = *p++;
+        ((Src_80016C28 *)buf)->unk0.v0.v[0].vy = *p++;
+        ((Src_80016C28 *)buf)->unk0.v0.v[2].vx = *p++;
+        ((Src_80016C28 *)buf)->unk0.v0.v[2].vy = *p++;
+        ((Src_80016C28 *)buf)->unk0.v0.v[3].vx = *p++;
+        ((Src_80016C28 *)buf)->unk0.v0.v[3].vy = *p--;
         guess_AddPolyG4(buf, (void *)(param_1 + 0x38));
         i++;
     } while (i < 4);

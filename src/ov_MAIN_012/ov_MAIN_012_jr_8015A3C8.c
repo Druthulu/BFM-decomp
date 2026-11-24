@@ -7163,7 +7163,7 @@ s32 func_80166690(s32 param_1, s32 param_2)
 
     blk = aD800AE620;
     i6 = (short)param_1;
-    c.tag = 0x50000000;
+    c.flags.s = 0x50000000;
     rec = &D_80184418[i6 * 0xC4];
     sVar10 = 0;
     if (rec[0] == 0) {
@@ -7180,31 +7180,31 @@ s32 func_80166690(s32 param_1, s32 param_2)
         p2 = (short)param_2;
         do {
             pv = &sub[uVar9];
-            c.unk0.v0.v0.vx = pv->h[0];
-            c.unk0.v0.v0.vy = pv->h[1];
-            c.unk0.v0.v0.vz = pv->h[2];
-            c.unk0.v0.v1.vx = pv->h[3];
-            c.unk0.v0.v1.vy = pv->h[4];
-            c.unk0.v0.v1.vz = pv->h[5];
+            c.unk0.v1.unk0.v0.v0.vx = pv->h[0];
+            c.unk0.v1.unk0.v0.v0.vy = pv->h[1];
+            c.unk0.v1.unk0.v0.v0.vz = pv->h[2];
+            c.unk0.v1.unk0.v0.v1.vx = pv->h[3];
+            c.unk0.v1.unk0.v0.v1.vy = pv->h[4];
+            c.unk0.v1.unk0.v0.v1.vz = pv->h[5];
             sVar10 = sVar10 + 1;
 
             if (lt2) {
                 if (p2 == 0) {
                     t = uVar8;
-                    c.unk20.v0.c1.b = t; c.unk20.v0.c0.b = t;
+                    c.unk20.v2.unk0.v0.c1.b = t; c.unk20.v2.unk0.v0.c0.b = t;
                     t = uVar7;
                 } else {
                     w = (uVar8 >> 1) + (uVar8 >> 3);
                     uVar7 = w;
-                    c.unk20.v0.c1.b = w; c.unk20.v0.c0.b = w;
+                    c.unk20.v2.unk0.v0.c1.b = w; c.unk20.v2.unk0.v0.c0.b = w;
                     t = uVar8;
                 }
-                c.unk20.v0.c1.g = t; c.unk20.v0.c0.g = t; c.unk20.v0.c1.r = t; c.unk20.v0.c0.r = t;
+                c.unk20.v2.unk0.v0.c1.g = t; c.unk20.v2.unk0.v0.c0.g = t; c.unk20.v2.unk0.v0.c1.r = t; c.unk20.v2.unk0.v0.c0.r = t;
             } else {
                 t = uVar8;
-                c.unk20.v0.c1.r = t; c.unk20.v0.c0.r = t;
+                c.unk20.v2.unk0.v0.c1.r = t; c.unk20.v2.unk0.v0.c0.r = t;
                 t = uVar7;
-                c.unk20.v0.c1.b = t; c.unk20.v0.c0.b = t; c.unk20.v0.c1.g = t; c.unk20.v0.c0.g = t;
+                c.unk20.v2.unk0.v0.c1.b = t; c.unk20.v2.unk0.v0.c0.b = t; c.unk20.v2.unk0.v0.c1.g = t; c.unk20.v2.unk0.v0.c0.g = t;
             }
 
             uVar9--;
@@ -7212,14 +7212,14 @@ s32 func_80166690(s32 param_1, s32 param_2)
                 uVar9 = 0xF;
             }
             pv = &sub[uVar9];
-            c.unk0.v0.v2.vx = pv->h[0];
-            c.unk0.v0.v2.vy = pv->h[1];
-            c.unk0.v0.v2.vz = pv->h[2];
-            c.unk0.v0.v3.vx = pv->h[3];
-            c.unk0.v0.v3.vy = pv->h[4];
+            c.unk0.v1.unk0.v0.v2.vx = pv->h[0];
+            c.unk0.v1.unk0.v0.v2.vy = pv->h[1];
+            c.unk0.v1.unk0.v0.v2.vz = pv->h[2];
+            c.unk0.v1.unk0.v0.v3.vx = pv->h[3];
+            c.unk0.v1.unk0.v0.v3.vy = pv->h[4];
             uVar8 = uVar8 - 0x10;
             uVar7 -= 0x10;
-            c.unk0.v0.v3.vz = pv->h[5];
+            c.unk0.v1.unk0.v0.v3.vz = pv->h[5];
             if (uVar7 < 0) {
                 uVar7 = 0;
             }
@@ -7227,19 +7227,19 @@ s32 func_80166690(s32 param_1, s32 param_2)
             if (lt2) {
                 if (p2 == 0) {
                     t = uVar8;
-                    c.unk20.v0.c3.b = t; c.unk20.v0.c2.b = t;
+                    c.unk20.v2.unk0.v0.c3.b = t; c.unk20.v2.unk0.v0.c2.b = t;
                     t = uVar7;
                 } else {
                     t = uVar7;
-                    c.unk20.v0.c3.b = t; c.unk20.v0.c2.b = t;
+                    c.unk20.v2.unk0.v0.c3.b = t; c.unk20.v2.unk0.v0.c2.b = t;
                     t = uVar8;
                 }
-                c.unk20.v0.c3.g = t; c.unk20.v0.c2.g = t; c.unk20.v0.c3.r = t; c.unk20.v0.c2.r = t;
+                c.unk20.v2.unk0.v0.c3.g = t; c.unk20.v2.unk0.v0.c2.g = t; c.unk20.v2.unk0.v0.c3.r = t; c.unk20.v2.unk0.v0.c2.r = t;
             } else {
                 t = uVar8;
-                c.unk20.v0.c3.r = t; c.unk20.v0.c2.r = t;
+                c.unk20.v2.unk0.v0.c3.r = t; c.unk20.v2.unk0.v0.c2.r = t;
                 t = uVar7;
-                c.unk20.v0.c3.b = t; c.unk20.v0.c2.b = t; c.unk20.v0.c3.g = t; c.unk20.v0.c2.g = t;
+                c.unk20.v2.unk0.v0.c3.b = t; c.unk20.v2.unk0.v0.c2.b = t; c.unk20.v2.unk0.v0.c3.g = t; c.unk20.v2.unk0.v0.c2.g = t;
             }
 
             guess_AddPolyG4(&c, &blk);

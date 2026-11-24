@@ -56,7 +56,7 @@ s32 func_800CCBC0(void)
     extern u8 D_800CD6E3;
     extern void guess_AddPolyG4(void *a0, void *a1);
 
-    Prim_md_MAIN_047_800CCBC0 prim;
+    Src_80016C28 prim;
     Blk20 blk;
     Trail_md_MAIN_047_800CCBC0 *p;
     Rec_80166690_80166690 *e;
@@ -68,7 +68,7 @@ s32 func_800CCBC0(void)
     short n;
 
     blk = D_800AE620;
-    prim.tag = 0x50000000;
+    prim.flags.s = 0x50000000;
     p = (Trail_md_MAIN_047_800CCBC0 *)D_800CD6E0;
     if (p->flag == 0) {
         return 0;
@@ -83,33 +83,33 @@ s32 func_800CCBC0(void)
     if (cnt != -1) {
         do {
             q = &e[idx];
-            prim.unk0.v0.v0.vx = q->h[0];
-            prim.unk0.v0.v0.vy = q->h[1];
-            prim.unk0.v0.v0.vz = q->h[2];
-            prim.unk0.v0.v1.vx = q->h[3];
-            prim.unk0.v0.v1.vy = q->h[4];
-            prim.unk0.v0.v1.vz = q->h[5];
+            prim.unk0.v1.unk0.v0.v0.vx = q->h[0];
+            prim.unk0.v1.unk0.v0.v0.vy = q->h[1];
+            prim.unk0.v1.unk0.v0.v0.vz = q->h[2];
+            prim.unk0.v1.unk0.v0.v1.vx = q->h[3];
+            prim.unk0.v1.unk0.v0.v1.vy = q->h[4];
+            prim.unk0.v1.unk0.v0.v1.vz = q->h[5];
             n = n + 1;
             idx = idx - 1;
-            prim.unk20.v0.c0.r = prim.unk20.v0.c1.r = tim;
-            prim.unk20.v0.c0.g = prim.unk20.v0.c1.g = prim.unk20.v0.c0.b = prim.unk20.v0.c1.b = half;
+            prim.unk20.v2.unk0.v0.c0.r = prim.unk20.v2.unk0.v0.c1.r = tim;
+            prim.unk20.v2.unk0.v0.c0.g = prim.unk20.v2.unk0.v0.c1.g = prim.unk20.v2.unk0.v0.c0.b = prim.unk20.v2.unk0.v0.c1.b = half;
             if (idx < 0) {
                 idx = 15;
             }
             q = &e[idx];
-            prim.unk0.v0.v2.vx = q->h[0];
-            prim.unk0.v0.v2.vy = q->h[1];
-            prim.unk0.v0.v2.vz = q->h[2];
-            prim.unk0.v0.v3.vx = q->h[3];
-            prim.unk0.v0.v3.vy = q->h[4];
-            prim.unk0.v0.v3.vz = q->h[5];
+            prim.unk0.v1.unk0.v0.v2.vx = q->h[0];
+            prim.unk0.v1.unk0.v0.v2.vy = q->h[1];
+            prim.unk0.v1.unk0.v0.v2.vz = q->h[2];
+            prim.unk0.v1.unk0.v0.v3.vx = q->h[3];
+            prim.unk0.v1.unk0.v0.v3.vy = q->h[4];
+            prim.unk0.v1.unk0.v0.v3.vz = q->h[5];
             tim = tim - 0x10;
             half = half - 0x10;
             if (half < 0) {
                 half = 0;
             }
-            prim.unk20.v0.c2.r = prim.unk20.v0.c3.r = tim;
-            prim.unk20.v0.c2.g = prim.unk20.v0.c3.g = prim.unk20.v0.c2.b = prim.unk20.v0.c3.b = half;
+            prim.unk20.v2.unk0.v0.c2.r = prim.unk20.v2.unk0.v0.c3.r = tim;
+            prim.unk20.v2.unk0.v0.c2.g = prim.unk20.v2.unk0.v0.c3.g = prim.unk20.v2.unk0.v0.c2.b = prim.unk20.v2.unk0.v0.c3.b = half;
             guess_AddPolyG4(&prim, &blk);
             cnt = cnt - 1;
         } while (cnt != -1);

@@ -16331,22 +16331,22 @@ void func_80190174(Prim34_80190174 *arg0, void *arg1, s32 arg2)
     local = *arg0;
 
     if (arg2 == 1) {
-        local.f2 = 0;
-        local.f0 = 0;
+        local.unk20.v0.unk28.v0.rgb2.s = 0;
+        local.unk20.v0.unk20.v0.rgb0.s = 0;
     } else if (arg2 == 15) {
-        local.f3 = 0;
-        local.f1 = 0;
+        local.unk20.v0.unk2C.v0.rgb3.s = 0;
+        local.unk20.v0.unk24.v0.rgb1.s = 0;
     }
 
     func_80017E8C(arg1);
 
     mp = &local;
-    RotTransPers4(mp, &local.v[1], &local.v[2], &local.v[3],
-                  mp, &local.v[1], &local.v[2], &local.v[3],
+    RotTransPers4(mp, &local.unk0.v0.v[1], &local.unk0.v0.v[2], &local.unk0.v0.v[3],
+                  mp, &local.unk0.v0.v[1], &local.unk0.v0.v[2], &local.unk0.v0.v[3],
                   &otz, &flag);
 
     if ((flag & 0xFFFFEFFF) == 0) {
-        local.v[0].vz = 0xFFD;
+        local.unk0.v0.v[0].vz = 0xFFD;
         func_80017714(mp);
     }
 }

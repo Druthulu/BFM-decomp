@@ -7905,60 +7905,60 @@ void func_80183FE0(s32 a0, s32 a1, s32 a2)
 
     func_8018428C(a0, a1, a2, mtx);
 
-    p.v[0].vz = p.v[2].vz = p.v[3].vz = 0;
-    p.v[1].vx = p.v[1].vy = p.v[1].vz = 0;
+    p.unk0.v0.v[0].vz = p.unk0.v0.v[2].vz = p.unk0.v0.v[3].vz = 0;
+    p.unk0.v0.v[1].vx = p.unk0.v0.v[1].vy = p.unk0.v0.v[1].vz = 0;
     if (guess_g_FrameCounter & 1) {
-        p.c[1].r = 0xA0;
+        p.unk20.v1.unk0[1].r = 0xA0;
     } else if (!(guess_g_FrameCounter & 2)) {
-        p.c[1].r = 0x80;
+        p.unk20.v1.unk0[1].r = 0x80;
     } else {
-        p.c[1].r = 0xC0;
+        p.unk20.v1.unk0[1].r = 0xC0;
     }
-    p.c[0].r = p.c[0].g = p.c[0].b = 0;
-    p.c[2].r = p.c[2].g = p.c[2].b = 0;
-    p.c[3].r = p.c[3].g = p.c[3].b = 0;
-    p.code = 0x50000000;
-    p.c[1].g = p.c[1].b = p.c[1].r >> 2;
+    p.unk20.v1.unk0[0].r = p.unk20.v1.unk0[0].g = p.unk20.v1.unk0[0].b = 0;
+    p.unk20.v1.unk0[2].r = p.unk20.v1.unk0[2].g = p.unk20.v1.unk0[2].b = 0;
+    p.unk20.v1.unk0[3].r = p.unk20.v1.unk0[3].g = p.unk20.v1.unk0[3].b = 0;
+    p.flags.u = 0x50000000;
+    p.unk20.v1.unk0[1].g = p.unk20.v1.unk0[1].b = p.unk20.v1.unk0[1].r >> 2;
 
     q = D_80187EB4;
     for (i = 0; i < 4; i++) {
-        p.v[0].vx = (s8)*q++;
-        p.v[0].vy = (s8)*q++;
-        p.v[2].vx = (s8)*q++;
-        p.v[2].vy = (s8)*q++;
-        p.v[3].vx = (s8)*q++;
-        p.v[3].vy = (s8)*q--;
+        p.unk0.v0.v[0].vx = (s8)*q++;
+        p.unk0.v0.v[0].vy = (s8)*q++;
+        p.unk0.v0.v[2].vx = (s8)*q++;
+        p.unk0.v0.v[2].vy = (s8)*q++;
+        p.unk0.v0.v[3].vx = (s8)*q++;
+        p.unk0.v0.v[3].vy = (s8)*q--;
         guess_AddPolyG4(&p, mtx);
     }
 
-    p.v[0].vy = p.v[2].vy = p.v[3].vy = 0;
-    p.v[1].vx = p.v[1].vy = 0;
-    p.v[1].vz = -0x20;
+    p.unk0.v0.v[0].vy = p.unk0.v0.v[2].vy = p.unk0.v0.v[3].vy = 0;
+    p.unk0.v0.v[1].vx = p.unk0.v0.v[1].vy = 0;
+    p.unk0.v0.v[1].vz = -0x20;
     q = D_80187EC8;
     for (i = 0; i < 4; i++) {
-        p.v[0].vx = (s8)*q++;
-        p.v[0].vz = (s8)*q++;
-        p.v[2].vx = (s8)*q++;
-        p.v[2].vz = (s8)*q++;
-        p.v[3].vx = (s8)*q++;
-        p.v[3].vz = (s8)*q--;
+        p.unk0.v0.v[0].vx = (s8)*q++;
+        p.unk0.v0.v[0].vz = (s8)*q++;
+        p.unk0.v0.v[2].vx = (s8)*q++;
+        p.unk0.v0.v[2].vz = (s8)*q++;
+        p.unk0.v0.v[3].vx = (s8)*q++;
+        p.unk0.v0.v[3].vz = (s8)*q--;
         guess_AddPolyG4(&p, mtx);
         if (i == 1) {
-            p.v[1].vz = 0x20;
+            p.unk0.v0.v[1].vz = 0x20;
             q += 2;
         }
     }
     q += 2;
 
-    p.v[0].vx = 0;
-    p.v[0].vz = -0x20;
-    p.c[0].r = p.c[1].r;
-    p.c[0].g = p.c[0].b = p.c[1].g;
+    p.unk0.v0.v[0].vx = 0;
+    p.unk0.v0.v[0].vz = -0x20;
+    p.unk20.v1.unk0[0].r = p.unk20.v1.unk0[1].r;
+    p.unk20.v1.unk0[0].g = p.unk20.v1.unk0[0].b = p.unk20.v1.unk0[1].g;
     for (i = 0; i < 2; i++) {
-        p.v[2].vx = (s8)*q++;
-        p.v[2].vz = (s8)*q++;
-        p.v[3].vx = (s8)*q++;
-        p.v[3].vz = (s8)*q++;
+        p.unk0.v0.v[2].vx = (s8)*q++;
+        p.unk0.v0.v[2].vz = (s8)*q++;
+        p.unk0.v0.v[3].vx = (s8)*q++;
+        p.unk0.v0.v[3].vz = (s8)*q++;
         guess_AddPolyG4(&p, mtx);
     }
 }
@@ -8006,9 +8006,9 @@ void func_801843D8(void *a0)
     D_800A5E60 = pkt + 0x24;
 
     *(u32 *)(pkt + 4) = CAST_ALIAS(u32, (u8 *)a0, 0x20);
-    *(u32 *)(pkt + 0xC) = ((Unkstruct_801843D8 *)a0)->unk24.v0.rgb1.u;
-    *(u32 *)(pkt + 0x14) = ((Unkstruct_801843D8 *)a0)->unk28.v0.rgb2.u;
-    *(u32 *)(pkt + 0x1C) = ((Unkstruct_801843D8 *)a0)->unk2C.v0.rgb3.u;
+    *(u32 *)(pkt + 0xC) = ((Unkstruct_801843D8 *)a0)->unk20.v0.unk24.v0.rgb1.u;
+    *(u32 *)(pkt + 0x14) = ((Unkstruct_801843D8 *)a0)->unk20.v0.unk28.v0.rgb2.u;
+    *(u32 *)(pkt + 0x1C) = ((Unkstruct_801843D8 *)a0)->unk20.v0.unk2C.v0.rgb3.u;
     pkt[3] = 8;
     pkt[7] = 0x3A;
 

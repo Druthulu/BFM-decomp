@@ -3669,7 +3669,7 @@ extern void func_800176F0(void *a0);
 
 void func_801A52DC(s32 param_1)
 {
-    Prim_801A52DC prim;
+    Src_80016C28 prim;
     Mtx32_801A52DC m;
     s32 otz[4];
     s32 flag;
@@ -3692,40 +3692,40 @@ void func_801A52DC(s32 param_1)
         ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC07_003_801A5638.unkE0 = -0x400;
     }
 
-    prim.v[0].vx = -0x10;
-    prim.v[1].vx = 0x10;
+    prim.unk0.v0.v[0].vx = -0x10;
+    prim.unk0.v0.v[1].vx = 0x10;
     h = CAST_WIDTH(u16, param_1, 0xE0);
-    prim.v[3].vy = 0;
-    prim.v[2].vy = 0;
-    prim.v[3].vx = 0;
-    prim.v[2].vx = 0;
-    prim.v[1].vy = 0;
-    prim.v[0].vy = 0;
-    prim.v[1].vz = 0;
-    prim.v[0].vz = 0;
-    prim.v[3].vz = h;
-    prim.v[2].vz = h;
+    prim.unk0.v0.v[3].vy = 0;
+    prim.unk0.v0.v[2].vy = 0;
+    prim.unk0.v0.v[3].vx = 0;
+    prim.unk0.v0.v[2].vx = 0;
+    prim.unk0.v0.v[1].vy = 0;
+    prim.unk0.v0.v[0].vy = 0;
+    prim.unk0.v0.v[1].vz = 0;
+    prim.unk0.v0.v[0].vz = 0;
+    prim.unk0.v0.v[3].vz = h;
+    prim.unk0.v0.v[2].vz = h;
 
     m = (*(Mtx32_801A52DC *)&D_800AE620);
     RotMatrixY(((Unkstruct_801202A0 *)param_1)->unkFE.s, &m);
-    guess_RotTransSVWithMatrix((s32)&m, (s32)&prim.v[2], (s32)&prim.v[2]);
+    guess_RotTransSVWithMatrix((s32)&m, (s32)&prim.unk0.v0.v[2], (s32)&prim.unk0.v0.v[2]);
 
     m = (*(Mtx32_801A52DC *)&D_800AE620);
     RotMatrixY(-((Unkstruct_801202A0 *)param_1)->unkFE.s, &m);
-    guess_RotTransSVWithMatrix((s32)&m, (s32)&prim.v[3], (s32)&prim.v[3]);
+    guess_RotTransSVWithMatrix((s32)&m, (s32)&prim.unk0.v0.v[3], (s32)&prim.unk0.v0.v[3]);
 
     gte_SetRotMatrix((void *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34));
     gte_SetTransMatrix((void *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x34));
 
-    RotTransSV((s32)&prim.v[0], (s32)&prim.v[0], &flag);
-    RotTransSV((s32)&prim.v[1], (s32)&prim.v[1], &flag);
-    RotTransSV((s32)&prim.v[2], (s32)&prim.v[2], &flag);
-    RotTransSV((s32)&prim.v[3], (s32)&prim.v[3], &flag);
+    RotTransSV((s32)&prim.unk0.v0.v[0], (s32)&prim.unk0.v0.v[0], &flag);
+    RotTransSV((s32)&prim.unk0.v0.v[1], (s32)&prim.unk0.v0.v[1], &flag);
+    RotTransSV((s32)&prim.unk0.v0.v[2], (s32)&prim.unk0.v0.v[2], &flag);
+    RotTransSV((s32)&prim.unk0.v0.v[3], (s32)&prim.unk0.v0.v[3], &flag);
 
     gte_SetRotMatrix(&guess_g_CameraWsMatrix);
     gte_SetTransMatrix(&guess_g_CameraWsMatrix);
 
-    for (i = 0, p = &prim.v[0]; i < 4; i++, p++) {
+    for (i = 0, p = &prim.unk0.v0.v[0]; i < 4; i++, p++) {
         gte_ldv0(p);
         gte_rtps();
         gte_stsxy(p);
@@ -3747,12 +3747,12 @@ void func_801A52DC(s32 param_1)
     if (b > a) {
         b = a;
     }
-    prim.f0 = 0x808080;
-    prim.f1 = 0x808080;
-    prim.v[0].vz = b;
-    prim.f2 = 0;
-    prim.f3 = 0;
-    prim.f4 = 0x50000000;
+    prim.unk20.v0.unk20.v0.rgb0.s = 0x808080;
+    prim.unk20.v0.unk24.v0.rgb1.s = 0x808080;
+    prim.unk0.v0.v[0].vz = b;
+    prim.unk20.v0.unk28.v0.rgb2.s = 0;
+    prim.unk20.v0.unk2C.v0.rgb3.s = 0;
+    prim.flags.s = 0x50000000;
     func_800176F0(&prim);
 }
 

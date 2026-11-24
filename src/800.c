@@ -3428,17 +3428,17 @@ void func_80016C28(Src_80016C28 *arg0, s32 arg1)
 
     p = (LineG4_80016C28 *)func_80010A08(0x28);
     SetLineG4(p);
-    p->rgb = arg0->unk20.v0.rgb0.u;
-    p->uv0 = arg0->unk24.v0.rgb1.u;
-    p->uv1 = arg0->unk28.v0.rgb2.u;
-    p->uv2 = arg0->unk2C.v0.rgb3.u;
+    p->rgb = arg0->unk20.v0.unk20.v0.rgb0.u;
+    p->uv0 = arg0->unk20.v0.unk24.v0.rgb1.u;
+    p->uv1 = arg0->unk20.v0.unk28.v0.rgb2.u;
+    p->uv2 = arg0->unk20.v0.unk2C.v0.rgb3.u;
     func_80017E8C(arg1);
 
-    gte_ldv3(&arg0->v[0], &arg0->v[1], &arg0->v[2]);
+    gte_ldv3(&arg0->unk0.v0.v[0], &arg0->unk0.v0.v[1], &arg0->unk0.v0.v[2]);
     gte_rtpt();
     gte_stflg(&flag);
     gte_stsxy3(&p->xy0, &p->xy1, &p->xy2);
-    gte_ldv0(&arg0->v[3]);
+    gte_ldv0(&arg0->unk0.v0.v[3]);
     gte_rtps();
     gte_stflg(&flag2);
     flag |= flag2;
@@ -3958,23 +3958,23 @@ void func_80017778(Src_80016C28 *arg0, s32 arg1, s32 arg2)
     s32 flag;
 
     p = (G4_80017778 *)func_80010A08(0x24);
-    *(u32 *)&p->r0 = arg0->unk20.v0.rgb0.u;
-    *(u32 *)&p->r1 = arg0->unk24.v0.rgb1.u;
-    *(u32 *)&p->r2 = arg0->unk28.v0.rgb2.u;
-    *(u32 *)&p->r3 = arg0->unk2C.v0.rgb3.u;
+    *(u32 *)&p->r0 = arg0->unk20.v0.unk20.v0.rgb0.u;
+    *(u32 *)&p->r1 = arg0->unk20.v0.unk24.v0.rgb1.u;
+    *(u32 *)&p->r2 = arg0->unk20.v0.unk28.v0.rgb2.u;
+    *(u32 *)&p->r3 = arg0->unk20.v0.unk2C.v0.rgb3.u;
     SetPolyG4(p);
 
     if (arg1 != 0) {
         func_80017E8C(arg1);
-        otz = RotTransPers4(&arg0->v[0], &arg0->v[1], &arg0->v[2], &arg0->v[3],
+        otz = RotTransPers4(&arg0->unk0.v0.v[0], &arg0->unk0.v0.v[1], &arg0->unk0.v0.v[2], &arg0->unk0.v0.v[3],
                              (s32 *)&p->x0, (s32 *)&p->x1, (s32 *)&p->x2, (s32 *)&p->x3,
                              &opz, &flag);
     } else {
-        *(u32 *)&p->x0 = *(u32 *)&arg0->v[0];
-        *(u32 *)&p->x1 = *(u32 *)&arg0->v[1];
-        *(u32 *)&p->x2 = *(u32 *)&arg0->v[2];
-        *(u32 *)&p->x3 = *(u32 *)&arg0->v[3];
-        otz = arg0->v[0].vz;
+        *(u32 *)&p->x0 = *(u32 *)&arg0->unk0.v0.v[0];
+        *(u32 *)&p->x1 = *(u32 *)&arg0->unk0.v0.v[1];
+        *(u32 *)&p->x2 = *(u32 *)&arg0->unk0.v0.v[2];
+        *(u32 *)&p->x3 = *(u32 *)&arg0->unk0.v0.v[3];
+        otz = arg0->unk0.v0.v[0].vz;
         flag = 0;
     }
 

@@ -1059,10 +1059,10 @@ void func_800CC7FC(s32 a0, void *a1, void *a2, void *a3, void *a4) {
     guess_RotTransSVWithMatrix((s32)&buf, (s32)&D_800CCA4C, (s32)a4 + 0x10);
     guess_RotTransSVWithMatrix((s32)&buf, (s32)&D_800CCA54, (s32)a4 + 0x18);
 
-    ((Src_80016C28 *)a4)->v[0].vz = 0;
-    ((Src_80016C28 *)a4)->v[1].vz = 0;
-    ((Src_80016C28 *)a4)->v[2].vz = 0;
-    ((Src_80016C28 *)a4)->v[3].vz = 0;
+    ((Src_80016C28 *)a4)->unk0.v0.v[0].vz = 0;
+    ((Src_80016C28 *)a4)->unk0.v0.v[1].vz = 0;
+    ((Src_80016C28 *)a4)->unk0.v0.v[2].vz = 0;
+    ((Src_80016C28 *)a4)->unk0.v0.v[3].vz = 0;
     func_80017714(a4);
 }
 

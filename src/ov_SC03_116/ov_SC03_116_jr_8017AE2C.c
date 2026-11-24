@@ -4440,28 +4440,28 @@ void func_801812AC(s32 a0, void *a1, void *a2, s32 a3, s32 a4)
     mtx.t[0] = 0;
     mtx.t[1] = -0x100;
     mtx.t[2] = 0x1EC0;
-    pr->f4 = 0x50000000;
-    pr->f0 = pr->f1 = a4;
-    pr->f2 = pr->f3 = 0;
+    pr->flags.s = 0x50000000;
+    pr->unk20.v0.unk20.v0.rgb0.s = pr->unk20.v0.unk24.v0.rgb1.s = a4;
+    pr->unk20.v0.unk28.v0.rgb2.s = pr->unk20.v0.unk2C.v0.rgb3.s = 0;
     for (i = ((DVECTOR *)a1)->vx; i < ((DVECTOR *)a1)->vy; i++) {
-        pr->v[0].vx = p[0].x;
-        pr->v[0].vy = p[0].y;
-        pr->v[0].vz = p[0].z;
-        pr->v[1].vx = p[1].x;
-        pr->v[1].vy = p[1].y;
-        pr->v[1].vz = p[1].z;
+        pr->unk0.v0.v[0].vx = p[0].x;
+        pr->unk0.v0.v[0].vy = p[0].y;
+        pr->unk0.v0.v[0].vz = p[0].z;
+        pr->unk0.v0.v[1].vx = p[1].x;
+        pr->unk0.v0.v[1].vy = p[1].y;
+        pr->unk0.v0.v[1].vz = p[1].z;
         if (a3 == 0) {
-            pr->v[2].vx = q[0].x;
-            pr->v[2].vy = q[0].y;
-            pr->v[2].vz = q[0].z;
-            pr->v[3].vx = q[1].x;
-            pr->v[3].vy = q[1].y;
-            pr->v[3].vz = q[1].z;
+            pr->unk0.v0.v[2].vx = q[0].x;
+            pr->unk0.v0.v[2].vy = q[0].y;
+            pr->unk0.v0.v[2].vz = q[0].z;
+            pr->unk0.v0.v[3].vx = q[1].x;
+            pr->unk0.v0.v[3].vy = q[1].y;
+            pr->unk0.v0.v[3].vz = q[1].z;
         } else {
-            *(Unkstruct_8013B83C *)&pr->v[2] = *(Unkstruct_8013B83C *)&pr->v[0];
-            *(Unkstruct_8013B83C *)&pr->v[3] = *(Unkstruct_8013B83C *)&pr->v[1];
-            pr->v[2].vz -= 8;
-            pr->v[3].vz -= 8;
+            *(Unkstruct_8013B83C *)&pr->unk0.v0.v[2] = *(Unkstruct_8013B83C *)&pr->unk0.v0.v[0];
+            *(Unkstruct_8013B83C *)&pr->unk0.v0.v[3] = *(Unkstruct_8013B83C *)&pr->unk0.v0.v[1];
+            pr->unk0.v0.v[2].vz -= 8;
+            pr->unk0.v0.v[3].vz -= 8;
         }
         guess_AddPolyG4(pr, &mtx);
         p++;

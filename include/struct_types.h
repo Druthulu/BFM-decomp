@@ -1379,13 +1379,20 @@ typedef SVECTOR SVEC8_800CBE28;
 typedef SVECTOR SV_80016C28;
 typedef SVECTOR SVECTOR_801A52DC;
 typedef struct {
-    SV_80016C28 v[4];
-    s32 f0;
-    s32 f1;
-    s32 f2;
-    s32 f3;
-    s32 f4;
-} Prim_801A52DC;
+    /* 0x0000 */ union {
+        struct { SV_80016C28 v[4]; } v0;
+        struct { union { struct { SV_80016C28 v0; SV_80016C28 v1; SV_80016C28 v2; SV_80016C28 v3; } v0; struct { SV_80016C28 unk0[4]; } v1; struct { s16 unk0[16]; } v2; } unk0; } v1;
+    } unk0;
+    /* 0x0020 */ union {
+        struct { union { struct { union { u32 u; s32 s; } rgb0; } v0; struct { u8 unk0; u8 unk1; u8 unk2; } v1; } unk20; union { struct { union { u32 u; s32 s; } rgb1; } v0; struct { s8 unk0; u8 unk1; s8 unk2; } v1; struct { s8 unk0; s8 unk1; u8 unk2; } v2; } unk24; union { struct { union { u32 u; s32 s; } rgb2; } v0; struct { u8 unk0; u8 unk1; u8 unk2; } v1; } unk28; union { struct { union { u32 u; s32 s; } rgb3; } v0; struct { u8 unk0; u8 unk1; u8 unk2; } v1; } unk2C; } v0;
+        struct { Col4_8017F8BC unk0[4]; } v1;
+        struct { union { struct { CVEC c0; CVEC c1; CVEC c2; CVEC c3; } v0; struct { CVEC unk0[4]; } v1; struct { u8 unk0[16]; } v2; } unk0; } v2;
+    } unk20;
+    /* 0x0030 */ union {
+        u32 u;
+        s32 s;
+    } flags;
+} Src_80016C28; /* size = 0x34 */
 typedef SVECTOR SVECTOR_801EDED4;
 typedef SVECTOR SVECTOR_801EDED4_801E2B14;
 typedef SVECTOR SVECTOR_801EDED4_801E5124;
@@ -1396,19 +1403,6 @@ typedef SVECTOR SVECTOR_801EDED4_801EDED4;
 typedef SVECTOR SVECTOR_801EDED4_801EF99C;
 typedef SVECTOR SVECTOR_801EDED4_801F04DC;
 typedef SVECTOR SVECTOR_801EDED4_801F1F94;
-typedef struct {
-    /* 0x0000 */ union {
-        struct { SV_80016C28 v0; SV_80016C28 v1; SV_80016C28 v2; SV_80016C28 v3; } v0;
-        struct { SV_80016C28 unk0[4]; } v1;
-        struct { s16 unk0[16]; } v2;
-    } unk0;
-    /* 0x0020 */ union {
-        struct { CVEC c0; CVEC c1; CVEC c2; CVEC c3; } v0;
-        struct { CVEC unk0[4]; } v1;
-        struct { u8 unk0[16]; } v2;
-    } unk20;
-    /* 0x0030 */ s32 tag;
-} Prim_md_MAIN_047_800CCBC0; /* size = 0x34 */
 typedef SVECTOR SV_800CB4E4;
 typedef SVECTOR SV_800CB910;
 typedef struct {
@@ -2182,30 +2176,6 @@ typedef struct {
     u32 rgb2;               /* 0x20 */
     u32 flags;              /* 0x24 */
 } Src_80016B60;
-typedef struct {
-    /* 0x0000 */ SV_80016C28 v[4];
-    /* 0x0020 */ union {
-        struct { union { u32 u; s32 s; } rgb0; } v0;
-        struct { u8 unk0; u8 unk1; u8 unk2; } v1;
-    } unk20;
-    /* 0x0024 */ union {
-        struct { union { u32 u; s32 s; } rgb1; } v0;
-        struct { s8 unk0; u8 unk1; s8 unk2; } v1;
-        struct { s8 unk0; s8 unk1; u8 unk2; } v2;
-    } unk24;
-    /* 0x0028 */ union {
-        struct { union { u32 u; s32 s; } rgb2; } v0;
-        struct { u8 unk0; u8 unk1; u8 unk2; } v1;
-    } unk28;
-    /* 0x002c */ union {
-        struct { union { u32 u; s32 s; } rgb3; } v0;
-        struct { u8 unk0; u8 unk1; u8 unk2; } v1;
-    } unk2C;
-    /* 0x0030 */ union {
-        u32 u;
-        s32 s;
-    } flags;
-} Src_80016C28; /* size = 0x34 */
 typedef struct {
     /* Unkstruct_e5142881: P3.40 T3 band rank 6123; 2 TNC sites in 2 bodies; struct map 2 sites; restruct.py --decide-band */
     /* 0x0000 */ SVec_80017168 unk0[3];

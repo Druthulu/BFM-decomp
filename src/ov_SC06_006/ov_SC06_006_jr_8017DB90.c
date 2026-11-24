@@ -4038,62 +4038,62 @@ extern void func_8017FD4C(s32 param_1, s16 *param_2, s16 *param_3, void *param_4
 
 void func_8017FA2C(s32 param_1, s16 *param_2, s16 *param_3) {
     u8 sp10[32];
-    Prim_8017FA2C p;
+    Src_80016C28 p;
     s8 *q;
     s16 i;
 
     func_8017FD4C(param_1, param_2, param_3, sp10);
-    p.v[0].vz = p.v[2].vz = p.v[3].vz = 0;
-    p.v[1].vx = p.v[1].vy = p.v[1].vz = 0;
+    p.unk0.v0.v[0].vz = p.unk0.v0.v[2].vz = p.unk0.v0.v[3].vz = 0;
+    p.unk0.v0.v[1].vx = p.unk0.v0.v[1].vy = p.unk0.v0.v[1].vz = 0;
     if (guess_g_FrameCounter & 1) {
-        p.c[1].b = 0x58;
+        p.unk20.v1.unk0[1].b = 0x58;
     } else {
-        p.c[1].b = 0x48;
+        p.unk20.v1.unk0[1].b = 0x48;
     }
-    p.c[1].r = p.c[1].g = p.c[1].b >> 2;
+    p.unk20.v1.unk0[1].r = p.unk20.v1.unk0[1].g = p.unk20.v1.unk0[1].b >> 2;
     if ((u8)guess_TestGameFlag(0x81)) {
-        p.c[1].g <<= 2;
-        p.c[1].b >>= 1;
+        p.unk20.v1.unk0[1].g <<= 2;
+        p.unk20.v1.unk0[1].b >>= 1;
     }
     q = D_8018636C;
     i = 0;
-    p.c[0].r = p.c[0].g = p.c[0].b = 0;
-    p.c[2].r = p.c[2].g = p.c[2].b = 0;
-    p.c[3].r = p.c[3].g = p.c[3].b = 0;
-    p.code = 0x50000000;
+    p.unk20.v1.unk0[0].r = p.unk20.v1.unk0[0].g = p.unk20.v1.unk0[0].b = 0;
+    p.unk20.v1.unk0[2].r = p.unk20.v1.unk0[2].g = p.unk20.v1.unk0[2].b = 0;
+    p.unk20.v1.unk0[3].r = p.unk20.v1.unk0[3].g = p.unk20.v1.unk0[3].b = 0;
+    p.flags.u = 0x50000000;
     do {
-        p.v[0].vx = (*q++ * D_801F8090) >> 12;
-        p.v[0].vy = (*q++ * D_801F8090) >> 12;
-        p.v[2].vx = (*q++ * D_801F8090) >> 12;
-        p.v[2].vy = (*q++ * D_801F8090) >> 12;
-        p.v[3].vx = (*q++ * D_801F8090) >> 12;
-        p.v[3].vy = (*q++ * D_801F8090) >> 12;
+        p.unk0.v0.v[0].vx = (*q++ * D_801F8090) >> 12;
+        p.unk0.v0.v[0].vy = (*q++ * D_801F8090) >> 12;
+        p.unk0.v0.v[2].vx = (*q++ * D_801F8090) >> 12;
+        p.unk0.v0.v[2].vy = (*q++ * D_801F8090) >> 12;
+        p.unk0.v0.v[3].vx = (*q++ * D_801F8090) >> 12;
+        p.unk0.v0.v[3].vy = (*q++ * D_801F8090) >> 12;
         q -= 2;
         guess_AddPolyG4(&p, sp10);
         i++;
     } while (i < 4);
-    p.v[1].vz = -0x12;
+    p.unk0.v0.v[1].vz = -0x12;
     q = D_80186380;
     i = 0;
-    p.v[0].vy = p.v[2].vy = p.v[3].vy = 0;
-    p.v[1].vx = p.v[1].vy = 0;
-    p.c[1].b <<= 1;
-    p.c[1].r = p.c[1].g = p.c[1].g << 1;
+    p.unk0.v0.v[0].vy = p.unk0.v0.v[2].vy = p.unk0.v0.v[3].vy = 0;
+    p.unk0.v0.v[1].vx = p.unk0.v0.v[1].vy = 0;
+    p.unk20.v1.unk0[1].b <<= 1;
+    p.unk20.v1.unk0[1].r = p.unk20.v1.unk0[1].g = p.unk20.v1.unk0[1].g << 1;
     do {
-        p.v[0].vx = (*q++ * D_801F8090) >> 12;
-        p.v[0].vz = (*q++ * D_801F8090) >> 12;
-        p.v[2].vx = (*q++ * D_801F8090) >> 12;
-        p.v[2].vz = (*q++ * D_801F8090) >> 12;
-        p.v[3].vx = (*q++ * D_801F8090) >> 12;
-        p.v[3].vz = (*q++ * D_801F8090) >> 12;
+        p.unk0.v0.v[0].vx = (*q++ * D_801F8090) >> 12;
+        p.unk0.v0.v[0].vz = (*q++ * D_801F8090) >> 12;
+        p.unk0.v0.v[2].vx = (*q++ * D_801F8090) >> 12;
+        p.unk0.v0.v[2].vz = (*q++ * D_801F8090) >> 12;
+        p.unk0.v0.v[3].vx = (*q++ * D_801F8090) >> 12;
+        p.unk0.v0.v[3].vz = (*q++ * D_801F8090) >> 12;
         q -= 2;
         if (i == 2) {
-            p.c[3].b = p.c[1].b;
-            p.c[3].r = p.c[3].g = p.c[1].r;
+            p.unk20.v1.unk0[3].b = p.unk20.v1.unk0[1].b;
+            p.unk20.v1.unk0[3].r = p.unk20.v1.unk0[3].g = p.unk20.v1.unk0[1].r;
         } else if (i == 3) {
-            p.c[3].r = p.c[3].g = p.c[3].b = 0;
-            p.c[0].b = p.c[1].b;
-            p.c[0].r = p.c[0].g = p.c[1].r;
+            p.unk20.v1.unk0[3].r = p.unk20.v1.unk0[3].g = p.unk20.v1.unk0[3].b = 0;
+            p.unk20.v1.unk0[0].b = p.unk20.v1.unk0[1].b;
+            p.unk20.v1.unk0[0].r = p.unk20.v1.unk0[0].g = p.unk20.v1.unk0[1].r;
         }
         guess_AddPolyG4(&p, sp10);
         i++;
