@@ -1719,7 +1719,7 @@ void func_80142A10(int param_1)
 // @unstuck(P36): none — MATCH (packed-word struct -> lwl/lwr unaligned copy; union byte[] -> $sp-direct lbu; branch-polarity invert -> beqz)
 
 extern u16 D_800B99D8;
-extern struct packed_word D_801D12BC;
+extern CVECTOR D_801D12BC;
 extern u8 D_801D1C40;
 extern u8 D_801D1C41;
 extern u8 D_801D1C42;
@@ -1727,11 +1727,11 @@ extern u8 D_801D1C42;
 void func_80142A80(void)
 {
     u16 flags;
-    union word_bytes local;
+    CVECTOR local;
     s32 mul;
 
     flags = D_800B99D8;
-    local.pw = D_801D12BC;
+    local = D_801D12BC;
 
     if (flags & 0x10) {
         mul = (s8)((flags & 0xf) >> 1) + 9;
@@ -1739,9 +1739,9 @@ void func_80142A80(void)
         mul = 0x10 - (s8)((flags & 0xf) >> 1);
     }
 
-    D_801D1C40 = mul * (local.b[0] >> 4);
-    D_801D1C41 = mul * (local.b[1] >> 4);
-    D_801D1C42 = mul * (local.b[2] >> 4);
+    D_801D1C40 = mul * (local.r >> 4);
+    D_801D1C41 = mul * (local.g >> 4);
+    D_801D1C42 = mul * (local.b >> 4);
 }
 
 

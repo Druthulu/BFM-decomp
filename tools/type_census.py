@@ -24,7 +24,7 @@ WHAT IT MEASURES (every number the structs phase publishes comes from here — R
   5. COVERAGE      per form: sites recorded == an independent raw regex count over the same masked text, else FAIL (R32).
                    A site the parser cannot classify is still a RECORD (base class `other`, with its text) — never a skip.
   6. CONTROLS      known-true cases (R39): the player block's live-verified widths (docs/actor-struct.md), MATRIX (32) vs
-                   MATRIX_L48 (48) as two layouts, S16F18's exact class == its definition count, one TU-CONFLICT
+                   Unkstruct_80034DFC (48) as two layouts, S16F18's exact class == its definition count, one TU-CONFLICT
                    ledger row's disagreement reproduced from the declarations.
 
 USAGE
@@ -1735,8 +1735,10 @@ def controls(defs_all, sites_all, extern_data, by_text, name_layouts):
             if d["is_canon"] and (name in d["names"] or d["tag"] == name):
                 return d["size"]
         return None
-    m32, m48 = size_of("MATRIX"), size_of("MATRIX_L48")
-    out["matrix_layouts"] = dict(ok=(m32 == 32 and m48 == 48), detail=f"MATRIX={m32} MATRIX_L48={m48}")
+    # P3.45 T21.c18: MATRIX_L48 {s32 m[3][3]; s32 t[3]} folded onto Unkstruct_80034DFC (its one real object, the CD request
+    #   CdReq_800_c; the camera-matrix pointer of func_8012E778 became MATRIX *): the 48-byte layout control follows the fold.
+    m32, m48 = size_of("MATRIX"), size_of("Unkstruct_80034DFC")
+    out["matrix_layouts"] = dict(ok=(m32 == 32 and m48 == 48), detail=f"MATRIX={m32} Unkstruct_80034DFC={m48}")
     # 3. Prim_8016E7C8: ONE canonical definition, 64 B. Was (pre-T5.1.c2): "defined in ~1,192 .c files under two
     #    spellings, ONE layout class covers every definition" (prim_files > 1000); the census relocation left one canon
     #    def, so the multi-spelling case now lives in the selftest ("Prim spellings one layout 64").

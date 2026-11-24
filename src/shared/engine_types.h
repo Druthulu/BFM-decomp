@@ -65,7 +65,6 @@ struct S8013A0A4;
 
 
 struct packed_word;
-union word_bytes;
 
 
 
@@ -116,10 +115,6 @@ typedef Unkstruct_80126948 copy00;
 typedef MATRIX Bv;
 
 
-union word_bytes {
-    struct packed_word pw;
-    u8 b[4];
-};
 
 
 typedef struct {

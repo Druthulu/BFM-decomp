@@ -1186,8 +1186,8 @@ void func_80014564(void *arg0) {
 
 void func_80014588(void) {
     extern void func_8005C358(void *a0, s32 a1, s32 a2);
-    extern DispSlot_800184F0_80014588 D_800B97D8[];
-    DispSlot_800184F0_80014588 *slot;
+    extern Rec_800 D_800B97D8[];
+    Rec_800 *slot;
     s16 i;
 
     slot = D_800B97D8;
@@ -1881,12 +1881,12 @@ void func_800152F4(s32 idx) {
 extern s16 D_800B93D8[];
 
 void func_80015310(void) {
-    extern DispSlot_800184F0 D_800B97D8[];
+    extern Rec_800 D_800B97D8[];
     s32 pad[2];
-    DispSlot_800184F0 *p;
-    DispSlot_800184F0 *end;
+    Rec_800 *p;
+    Rec_800 *end;
 
-    p = (DispSlot_800184F0 *)D_800B93D8;
+    p = (Rec_800 *)D_800B93D8;
     end = D_800B97D8;
     for (; p < end; p++) {
         p->flag = 0;
@@ -1937,7 +1937,7 @@ void func_80015424(void *a0, s32 a1, s16 a2, s16 a3, s8 a4, s8 a5) {
 extern s16 D_800B93D8[];
 
 s16 *func_8001544C(void) {
-    extern DispSlot_800184F0 D_800B97D8[];
+    extern Rec_800 D_800B97D8[];
     s16 *p;
     s16 *end;
     s16 v;
@@ -4484,7 +4484,7 @@ s32 guess_AllocRenderWorkRecord(s32 a0)
     do {
         if (b->rec[i].flag == 0) {
             b->rec[i].flag = 1;
-            b->rec[i].id = a0;
+            b->rec[i].unk4.id = a0;
             b->rec[i].d = 0;
             ret = 1;
             goto out;
@@ -4509,7 +4509,7 @@ s32 func_80018450(void *a0, s32 a1)
             i++;
         } else {
             b->rec[i].flag = 1;
-            b->rec[i].id = a1;
+            b->rec[i].unk4.id = a1;
             b->rec[i].d = 0;
             b->rec[i].x = ((RenderHead *)a0)->unk28.w.unk28.u;
             b->rec[i].y = ((RenderHead *)a0)->unk28.w.unk2A.u;
@@ -4526,7 +4526,7 @@ s32 func_80018450(void *a0, s32 a1)
 
 
 
-extern DispSlot_800184F0 D_800B97D8[];
+extern Rec_800 D_800B97D8[];
 
 extern void func_800599B8(Unkstruct_801343C4 *rect, void *data);
 extern void func_80053D44(void *data, TexInfo_800184F0 *out);
@@ -4535,7 +4535,7 @@ extern void func_80058890(void *data, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s3
 void func_800184F0(void) {
     Unkstruct_801343C4 *rect = (Unkstruct_801343C4 *)0x1F800000;
     TexInfo_800184F0 tmp;
-    DispSlot_800184F0 *e;
+    Rec_800 *e;
     DispItem_800184F0 *p;
     s32 i;
     s32 done;
@@ -4545,7 +4545,7 @@ void func_800184F0(void) {
         if (e->flag == 0) {
             continue;
         }
-        p = e->list;
+        p = e->unk4.list;
         done = 0;
         do {
             t = p->type;
@@ -4571,23 +4571,23 @@ void func_800184F0(void) {
             goto dflt;
 
         b9:
-            if (e->unk0D == 0) {
+            if (e->d == 0) {
                 rect->unk0 = p->x;
                 rect->unk2 = p->y;
                 goto tail;
             }
-            rect->unk0 = ((u32)e->unk0C > 0x20) << 8;
-            rect->unk2 = e->unk0C | 0x1E0;
+            rect->unk0 = ((u32)e->c > 0x20) << 8;
+            rect->unk2 = e->c | 0x1E0;
             goto tail;
 
         b0:
-            if (e->unk0D == 0) {
+            if (e->d == 0) {
                 rect->unk0 = p->x;
                 rect->unk2 = p->y;
                 goto tail;
             }
-            rect->unk0 = e->unk08;
-            rect->unk2 = e->unk0A;
+            rect->unk0 = e->x;
+            rect->unk2 = e->y;
         tail:
             rect->unk4 = p->w;
             rect->unk6 = p->h;
@@ -11518,7 +11518,7 @@ void func_80021284(s32 arg0)
     SV_80021284 tmp;
     VEC_80021284 out[13];
     s32 flag;
-    DrMode_80021284 *p;
+    POLY_G4 *p;
     PTag_80021284 *ot;
     u8 *rec;
     u32 attr;
@@ -11531,7 +11531,7 @@ void func_80021284(s32 arg0)
     u32 sc;
     u8 code;
 
-    p = (DrMode_80021284 *)D_800A5E60;
+    p = (POLY_G4 *)D_800A5E60;
     sc = (u32)guess_g_DoubleBufferIndex << 14;
     rec = ((Unkstruct_800B5BD8 *)arg0)->head.unk20.s;
     attr = ((Unkstruct_800B5BD8 *)arg0)->head.unk4.u;
@@ -11572,11 +11572,11 @@ void func_80021284(s32 arg0)
 
     i = 1;
     do {
-        p->len = 8;
-        p->unk4.v1.code = code;
-        p->unk4.v1.r0 = rec[4];
-        p->unk4.v1.g0 = rec[5];
-        p->unk4.v1.b0 = rec[6];
+        setlen(p, 8);
+        p->code = code;
+        p->r0 = rec[4];
+        p->g0 = rec[5];
+        p->b0 = rec[6];
         p->r1 = rec[4];
         p->g1 = rec[5];
         p->b1 = rec[6];
@@ -11604,10 +11604,10 @@ void func_80021284(s32 arg0)
     p[-1].y3 = out[1].b;
 
     if (attr & 0x40000000) {
-        DrMode_80021284 *dm = (DrMode_80021284 *)p;
-        dm->unk4.code0 = ((attr >> 23) & 0x60) | 0xE1000000;
+        DRM *dm = (DRM *)p; /* T21.c18: the DR_TPAGE packet after the POLY_G4 run (was DrMode_80021284) */
+        dm->code0 = ((attr >> 23) & 0x60) | 0xE1000000;
         D_800A5E60 = D_800A5E60 + 8;
-        dm->len = 1;
+        setlen(dm, 1);
         ((PTag_80021284 *)dm)->b.addr = ot->b.addr;
         ot->b.addr = (u32)dm;
     }

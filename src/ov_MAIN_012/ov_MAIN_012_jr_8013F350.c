@@ -2379,16 +2379,16 @@ void func_80142A80(void)
 {
 
     extern u16 D_800B99D8;
-    extern struct packed_word D_801836AC;
+    extern CVECTOR D_801836AC;
     extern u8 D_80184200;
     extern u8 D_80184201;
     extern u8 D_80184202;
     u16 flags;
-    union word_bytes local;
+    CVECTOR local;
     s32 mul;
 
     flags = D_800B99D8;
-    local.pw = D_801836AC;
+    local = D_801836AC;
 
     if (flags & 0x10) {
         mul = (s8)((flags & 0xf) >> 1) + 9;
@@ -2396,9 +2396,9 @@ void func_80142A80(void)
         mul = 0x10 - (s8)((flags & 0xf) >> 1);
     }
 
-    D_80184200 = mul * (local.b[0] >> 4);
-    D_80184201 = mul * (local.b[1] >> 4);
-    D_80184202 = mul * (local.b[2] >> 4);
+    D_80184200 = mul * (local.r >> 4);
+    D_80184201 = mul * (local.g >> 4);
+    D_80184202 = mul * (local.b >> 4);
 }
 
 

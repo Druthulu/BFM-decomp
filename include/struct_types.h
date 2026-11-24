@@ -1527,8 +1527,6 @@ typedef struct {
 typedef Unkstruct_801343C4 COL_8001EFE0;
 typedef Col4_8017F8BC CVecDA34;
 typedef struct { s32 stat; u32 val; } CardSlot;
-typedef struct { s32 m[3][3]; s32 t[3]; } MATRIX_L48;
-typedef MATRIX_L48 CdReq_800_c;
 typedef struct {
     /* 0x0000 */ union {
         struct { union { struct { u16 id; u8 w; u8 h; } v0; struct { u32 unk0; } v1; } unk0; } v0;
@@ -1583,32 +1581,6 @@ typedef struct {
     /* 0x0A */ u16 h;
     /* 0x0C */ void *data;
 } DispItem_800184F0;
-typedef struct {
-    /* 0x00 */ s16 flag;
-    /* 0x02 */ s16 unk02;
-    /* 0x04 */ DispItem_800184F0 *list;
-    /* 0x08 */ u16 unk08;
-    /* 0x0A */ u16 unk0A;
-    /* 0x0C */ u8 unk0C;
-    /* 0x0D */ u8 unk0D;
-    /* 0x0E */ u16 unk0E;
-} DispSlot_800184F0;
-typedef DispSlot_800184F0 DispSlot_800184F0_80014588;
-typedef struct {
-    /* 0x00 */ u32 addr : 24;
-    /* 0x03 */ u32 len : 8;
-    /* 0x04 */ union {
-        u32 code0;
-        struct { u8 r0, g0, b0, code; } v1;
-    } unk4;
-    /* 0x08 */ s16 x0, y0;
-    /* 0x0C */ u8 r1, g1, b1, pad1;
-    /* 0x10 */ s16 x1, y1;
-    /* 0x14 */ u8 r2, g2, b2, pad2;
-    /* 0x18 */ s16 x2, y2;
-    /* 0x1C */ u8 r3, g3, b3, pad3;
-    /* 0x20 */ s16 x3, y3;
-} DrMode_80021284; /* size = 0x24 */
 typedef struct {
     /* 0x0000 */ u8 pad0[0x4];
     /* 0x0004 */ s32 unk4;
@@ -1934,7 +1906,7 @@ typedef struct Rec14 {
 typedef struct {
         s16 flag;
         s16 pad02;
-        s32 id;
+        union { s32 id; DispItem_800184F0 *list; } unk4; /* T21.c18: id stored by the allocators, read as the item list (DispSlot_800184F0 fold) */
         u16 x;
         u16 y;
         u8 c;
@@ -2271,65 +2243,28 @@ typedef Blk16_956C VC_EA14;
 typedef Blk16_956C VEC_8001EFE0;
 typedef Blk16_956C VEC_80021284;
 typedef SVECTOR Vec8_800;
-typedef struct {
-    /* 0x00 */ s32 unk00;
-    /* 0x04 */ s32 unk04;
-    /* 0x08 */ u16 unk08;
-    /* 0x0A */ u16 unk0A;
-    /* 0x0C */ u16 unk0C;
-    /* 0x0E */ u16 unk0E;
-    /* 0x10 */ u8  pad10[4];
-    /* 0x14 */ u16 unk14;
-    /* 0x16 */ u8  pad16[2];
-    /* 0x18 */ u16 unk18;
-    /* 0x1A */ u8  pad1A[2];
-    /* 0x1C */ s32 unk1C;
-    /* 0x20 */ u8  pad20[0x1A];
-    /* 0x3A */ u16 unk3A;
-    /* 0x3C */ u16 unk3C;
-    /* 0x3E */ u8  pad3E[2];
-    /* 0x40 */ s32 unk40;
-    /* 0x44 */ u8  unk44;
-    /* 0x45 */ u8  unk45;
-    /* 0x46 */ u8  pad46[2];
-} Voice32A74;
 typedef struct Slot_800_shared {
     /* 0x0000 */ s32 unk00;
     /* 0x0004 */ s32 unk04;
     /* 0x0008 */ union {
         struct { u8 unk08[0xC]; } v0;
-        struct { s16 unk0; s16 unk2; } v1;
+        struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; } v1;
+        struct { u16 unk0; u16 unk2; u16 unk4; u16 unk6; } v2;
     } unk8;
     /* 0x0014 */ s16 unk14;
     /* 0x0016 */ u8 unk16[2];
-    /* 0x0018 */ s16 unk18;
-    /* 0x001a */ u8 unk1A[0x26];
+    /* 0x0018 */ union { s16 s; u16 u; } unk18;
+    /* 0x001a */ u8 unk1A[2]; /* T21.c18: was u8 unk1A[0x26]; split to the Voice32A74/Voice388C fields (+0x1C .. +0x3C) */
+    /* 0x001c */ s32 unk1C;
+    /* 0x0020 */ u8 unk20[0x1A];
+    /* 0x003a */ u16 unk3A;
+    /* 0x003c */ u16 unk3C;
+    /* 0x003e */ u8 unk3E[2];
     /* 0x0040 */ s32 unk40;
     /* 0x0044 */ u8 unk44;
-    /* 0x0045 */ u8 unk45[3];
+    /* 0x0045 */ u8 unk45;
+    /* 0x0046 */ u8 unk46[2];
 } Slot_800_shared; /* size = 0x48 */
-typedef struct {
-    /* 0x00 */ s32 unk00;
-    /* 0x04 */ s32 unk04;
-    /* 0x08 */ s16 unk08;
-    /* 0x0A */ s16 unk0A;
-    /* 0x0C */ s16 unk0C;
-    /* 0x0E */ s16 unk0E;
-    /* 0x10 */ u8  pad10[4];
-    /* 0x14 */ s16 unk14;
-    /* 0x16 */ u8  pad16[2];
-    /* 0x18 */ u16 unk18;
-    /* 0x1A */ u8  pad1A[2];
-    /* 0x1C */ s32 unk1C;
-    /* 0x20 */ u8  pad20[0x1A];
-    /* 0x3A */ s16 unk3A;
-    /* 0x3C */ s16 unk3C;
-    /* 0x3E */ u8  pad3E[2];
-    /* 0x40 */ s32 unk40;
-    /* 0x44 */ u8  unk44;
-    /* 0x45 */ u8  unk45;
-    /* 0x46 */ u8  pad46[2];
-} Voice388C;
 typedef SVECTOR Vtx8;
 typedef struct { u8 v; } W8_;
 typedef Unkstruct_801343C4 XRECT;

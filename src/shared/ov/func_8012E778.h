@@ -3,7 +3,7 @@
 extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 s32 func_8012E778(int param_1, int param_2)
 {
-    MATRIX_L48 *r0;
+    MATRIX *r0; /* T21.c18: was MATRIX_L48; gte_SetTransMatrix reads t at +0x14 (MATRIX) */
     int iVarX;
     int iVarY;
     int iVar3;
@@ -12,7 +12,7 @@ s32 func_8012E778(int param_1, int param_2)
     sp[0] = (int)*(short *)(param_1 + 6);
     sp[1] = (int)*(short *)(param_1 + 10);
     sp[2] = (int)*(short *)(param_1 + 0xe);
-    r0 = (MATRIX_L48 *)&guess_g_CameraWsMatrix;
+    r0 = (MATRIX *)&guess_g_CameraWsMatrix;
     gte_SetRotMatrix(r0);
     gte_SetTransMatrix(r0);
     gte_ldlv0((VECTOR *)sp);

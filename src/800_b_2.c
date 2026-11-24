@@ -668,11 +668,11 @@ void func_8002D320(void)
      * (the plain `s = D_800A4C28;` compiles to the same instructions with a D_800A4C28+0x45 relocation). */
     s = (Slot_800_shared *)(D_800A4C6D - 0x45);
     for (i = 0; i < 8; i++, s++) {
-        if (s->unk45[0] != 0) {
+        if (s->unk45 != 0) {
             if (s->unk44 == 0 || (s->unk04 & 0x60000) == 0) {
                 func_8003D3B4(s->unk40, 1);
             }
-            s->unk45[0] = 0;
+            s->unk45 = 0;
         }
     }
 
@@ -3884,7 +3884,7 @@ void func_800314DC(Ent30D80 *p) {
     h = D_8006A970[p->unkC.v0.unk10.h.lo][p->unkC.v0.unkC.h.lo].unk04;
     t = h;
     t = (t & 0xFF00) + ((s8)t * 2);
-    e->unk18 = h;
+    e->unk18.s = h;
     t -= 0x3C00;
     d = p->unk1C.f.unk24.val;
     d -= t;
@@ -5182,7 +5182,7 @@ void func_80032A74(Ent30D80 *arg0, s32 arg1, Rec14 *arg2, s32 flags) {
     VagAtr sp10;
 
     Ent30D80 *ch;
-    Voice32A74 *vo;
+    Slot_800_shared *vo;
     A12 *dd;
     B12 *q;
     u8 *cp;
@@ -5258,11 +5258,11 @@ void func_80032A74(Ent30D80 *arg0, s32 arg1, Rec14 *arg2, s32 flags) {
         idx = func_80030CA4(v);
         if (idx != 0) {
             idx--;
-            vo = (Voice32A74 *)(idx * 0x48 + (s32)vB);
+            vo = (Slot_800_shared *)(idx * 0x48 + (s32)vB);
             if ((b & 0x80) == 0) {
                 q = &D_8006A970[n][REC->unk09];
                 vo->unk1C = q->unk00;
-                vo->unk18 = q->unk04;
+                vo->unk18.u = q->unk04;
                 vo->unk3A = q->unk06;
                 vo->unk3C = q->unk08;
             } else {
@@ -5275,7 +5275,7 @@ void func_80032A74(Ent30D80 *arg0, s32 arg1, Rec14 *arg2, s32 flags) {
                 }
                 tb = sp10.center;
                 vo->unk1C = h;
-                vo->unk18 = tb << 8;
+                vo->unk18.u = tb << 8;
                 vo->unk3A = sp10.adsr1;
                 vo->unk3C = sp10.adsr2;
             }
@@ -5337,7 +5337,7 @@ void func_80032A74(Ent30D80 *arg0, s32 arg1, Rec14 *arg2, s32 flags) {
                 func_800316F8(ch);
             }
             {
-                u16 u18 = vo->unk18;
+                u16 u18 = vo->unk18.u;
                 vv = (u18 & 0xFF00) + (s8)u18 * 2;
             }
             vv -= 0x3C00;
@@ -5369,18 +5369,18 @@ void func_80032A74(Ent30D80 *arg0, s32 arg1, Rec14 *arg2, s32 flags) {
                 }
                 if (D_800A4F19 != 0) {
                     vv = (vol * tA[pan]) >> 14;
-                    vo->unk0A = vv;
+                    vo->unk8.v2.unk2 = vv;
                     vv = (vol * tB[0x7F - pan]) >> 14;
-                    vo->unk08 = vv;
+                    vo->unk8.v2.unk0 = vv;
                 } else {
                     vv = (vol * D_8007321E) >> 14;
-                    vo->unk0A = vv;
-                    vo->unk08 = vv;
+                    vo->unk8.v2.unk2 = vv;
+                    vo->unk8.v2.unk0 = vv;
                 }
             } else {
                 vv = vol;
-                vo->unk08 = vv;
-                vo->unk0A = vv;
+                vo->unk8.v2.unk0 = vv;
+                vo->unk8.v2.unk2 = vv;
             }
             ch->unk52.b.b0 = pan;
             CAST_ALIAS(u16, (u8 *)vo, 0xC) = 0;
@@ -5942,7 +5942,7 @@ void func_8003388C(Ent30D80 *arg, s32 arg1)
     Ent30D80 *e;
     Cmd388C *cmd;
     Ent30D80 *ch;
-    Voice388C *vo;
+    Slot_800_shared *vo;
     Ramp388C *r;
     B12 *b;
     u32 *p;
@@ -6195,11 +6195,11 @@ void func_8003388C(Ent30D80 *arg, s32 arg1)
         goto after;
     }
     ch = (Ent30D80 *)(D_800A4988 + vi * 0x54);
-    vo = (Voice388C *)(D_800A4988 + 0x2A0 + vi * 0x48);
+    vo = (Slot_800_shared *)(D_800A4988 + 0x2A0 + vi * 0x48);
     if ((lvl & 0x80) == 0) {
         b = &D_8006A970[bank][cmd->unk0B];
         vo->unk1C = b->unk00;
-        vo->unk18 = b->unk04;
+        vo->unk18.u = b->unk04;
         vo->unk3A = b->unk06;
         vo->unk3C = b->unk08;
     } else {
@@ -6212,7 +6212,7 @@ void func_8003388C(Ent30D80 *arg, s32 arg1)
         }
         b04 = sp28.center;
         vo->unk1C = res;
-        vo->unk18 = b04 << 8;
+        vo->unk18.u = b04 << 8;
         vo->unk3A = sp28.adsr1;
         vo->unk3C = sp28.adsr2;
     }
@@ -6260,7 +6260,7 @@ void func_8003388C(Ent30D80 *arg, s32 arg1)
     func_800316F8((s32)ch);
 
     vo->unk00 = D_80073140[ch->unkA.v0.unk0A.u];
-    t18 = vo->unk18;
+    t18 = vo->unk18.u;
     base = (t18 & 0xFF00) + ((s8)t18 * 2);
     base -= 0x3C00;
     d = ch->unk1C.f.unk24.val;
@@ -6304,19 +6304,19 @@ void func_8003388C(Ent30D80 *arg, s32 arg1)
             tv = D_8007319E[lv];
             pr1 = m * tv;
             v = pr1 >> 14;
-            vo->unk0A = v;
+            vo->unk8.v1.unk2 = v;
             pr2 = m * D_800731A0[0x7F - lv];
             v = pr2 >> 14;
-            vo->unk08 = v;
+            vo->unk8.v1.unk0 = v;
         } else {
             v = (m * D_8007321E) >> 14;
-            vo->unk0A = v;
-            vo->unk08 = v;
+            vo->unk8.v1.unk2 = v;
+            vo->unk8.v1.unk0 = v;
         }
     } else {
         v = m;
-        vo->unk08 = v;
-        vo->unk0A = v;
+        vo->unk8.v1.unk0 = v;
+        vo->unk8.v1.unk2 = v;
     }
     CAST_ALIAS(s16, (u8 *)vo, 0xC) = 0;
     CAST_ALIAS(s16, (u8 *)vo, 0xE) = 0;

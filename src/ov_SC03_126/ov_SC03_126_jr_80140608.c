@@ -1292,7 +1292,7 @@ extern void func_80142A80(void);
 // @unstuck(P36): none — MATCH (packed-word struct -> lwl/lwr unaligned copy; union byte[] -> $sp-direct lbu; branch-polarity invert -> beqz)
 
 extern u16 D_800B99D8;
-extern struct packed_word D_8018DE88;
+extern CVECTOR D_8018DE88;
 extern u8 D_8018E7C8;
 extern u8 D_8018E7C9;
 extern u8 D_8018E7CA;
