@@ -7136,7 +7136,7 @@ extern s32 func_80133784(s32 a0, void *a1, s32 a2);
 extern s32 rsin(s32 a0);
 extern s32 func_8012B864(s32 a0);
 extern s32 guess_DistSqToPlayer(s32 a0);
-extern s32 func_8018370C(s32 a0, s32 a1);
+extern s32 func_8018370C(Unkstruct_801202A0 *a0, s32 a1);
 extern u8 D_801ABCF8[];
 extern u8 D_801ABDA0[];
 extern u8 D_801ABE48[];
@@ -7195,7 +7195,7 @@ void func_801838EC(s32 a0) {
 extern s32 rsin(s32 a0);
 extern s32 func_8012B864(s32 a0);
 extern s32 guess_DistSqToPlayer(s32 a0);
-extern s32 func_8018370C(s32 a0, s32 a1);
+extern s32 func_8018370C(Unkstruct_801202A0 *a0, s32 a1);
 extern u8 D_801ABC70[];
 extern u8 D_801ABDA0[];
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);

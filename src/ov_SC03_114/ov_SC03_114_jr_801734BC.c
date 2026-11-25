@@ -1400,10 +1400,10 @@ extern void func_80160D10(void *arg0);
 extern void func_80160DEC(u8 *a0);
 extern void func_80160F00(void* arg0);
 extern void func_80160E3C(s32 *a0);
-extern void func_80160EA4(void *a0);
+extern void func_80160EA4(Unkstruct_80126B58 *a0);
 extern void func_80160E70(s32 *a0);
 extern void (*D_801814E8[])(void);
-extern void func_80160EA4(void *a0);
+extern void func_80160EA4(Unkstruct_80126B58 *a0);
 extern void func_80160EE0(void);
 extern void func_80160F00(void* arg0);
 extern s32 func_800D0F4C(s32 a0);
@@ -1832,7 +1832,7 @@ extern void func_8016BF34(void *a0);
 extern void func_8016BFD0(s32 a0, s32 a1, s32 a2, s32 a3, void *a4);
 extern s32 D_801A8A08;
 extern void (*D_80181CA8[])(void);
-extern void func_8016C14C(void *a0);
+extern void func_8016C14C(Unkstruct_80126B58 *a0);
 extern s32 guess_FadeOutColorPair(s32 a0, s32 a1, s32 a2, s32 a3);
 extern u8 D_801A8A84[];
 extern u8 D_801A8A8C[];
@@ -2121,7 +2121,7 @@ extern s32 D_8011F740;
 extern void func_801718AC(void *a0);
 extern void func_80170DE0(u8 * _arg0);
 extern void (*D_80181F78[])(void);
-extern void func_80170E34(void *a0);
+extern void func_80170E34(Unkstruct_80126B58 *a0);
 extern void func_80170EAC(u8 *a0);
 extern void func_80170E70(u8 *a0);
 extern int func_800D0F8C(int a0);
@@ -2344,7 +2344,7 @@ s32 func_801736FC(void *a0) {
 
 #include "../shared/ov/func_801737B0.h"
 
-extern s32 func_801737E8(void *a0);
+extern s32 func_801737E8(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_801737B8.h"
 
 

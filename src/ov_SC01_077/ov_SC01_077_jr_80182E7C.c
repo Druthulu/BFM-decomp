@@ -3006,7 +3006,7 @@ extern char D_801B0118[];
 extern void func_80181B58(int param_1);
 extern s32 D_801B0D50;
 extern void func_80181B9C(s32 param_1);
-extern void func_80182254(s32 a0);
+extern void func_80182254(Unkstruct_801202A0 *a0);
 extern void func_80182268(void *a0);
 extern void func_801822E4(Unkstruct_801202A0 *a0);
 extern void func_801822FC(Unkstruct_801202A0 *a0);

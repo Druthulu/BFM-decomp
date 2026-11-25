@@ -3077,7 +3077,7 @@ void func_80181F08(s32 arg0)
     extern void guess_UpdateActorModelMatrix(s32 a0);
     extern void func_8012E9C0(s32 a0);
     extern s32 guess_SpawnActorType1C(s32 a0, s32 a1);
-    extern void func_80182254(s32 a0);
+    extern void func_80182254(Unkstruct_801202A0 *a0);
     extern void func_80182268(s32 a0);
     extern void func_801822E4(Unkstruct_801202A0 *a0);
     extern void func_801822FC(Unkstruct_801202A0 *a0);

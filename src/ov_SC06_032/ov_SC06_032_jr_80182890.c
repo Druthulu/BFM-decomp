@@ -5073,7 +5073,7 @@ extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void func_80186160(s32 a0);
 extern void func_801863B0(s32 a0);
-extern void func_801866B0(s32 param_1);
+extern void func_801866B0(Unkstruct_801202A0 *param_1);
 extern s32 rand(void);
 extern s32 D_801BEF2C[];
 extern s32 D_801BEF30[];

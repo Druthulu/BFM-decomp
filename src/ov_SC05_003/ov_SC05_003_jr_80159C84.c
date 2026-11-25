@@ -799,7 +799,7 @@ extern void guess_EaseToSavedPosThenNextStep_2(s32 a0);
 extern void func_80152AC8(s32 a0);
 extern void func_80152A50(s32 *a0);
 extern void (*D_80184300[])(void);
-extern void func_80152B6C(void *a0);
+extern void func_80152B6C(Unkstruct_80126B58 *a0);
 extern void func_80152BF0(s32 a0);
 extern void func_80152BA8(s32 a0);
 extern void func_80152C80(s32 *a0);
@@ -1371,7 +1371,7 @@ after_b4c:
 
 #include "../shared/ov/func_8015A1FC.h"
 
-extern void func_8015A264(void *a0);
+extern void func_8015A264(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8015A230.h"
 
 

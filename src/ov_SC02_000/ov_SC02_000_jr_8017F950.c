@@ -9,7 +9,7 @@ void func_8017F950(s32 arg0)
     extern void guess_UpdateActorModelMatrix(s32 a0);
     extern void func_8012E9C0(s32 a0);
     extern s32 guess_SpawnActorType1C(s32 a0, s32 a1);
-    extern void func_8017FC9C(s32 a0);
+    extern void func_8017FC9C(Unkstruct_801202A0 *a0);
     extern void func_8017FCB0(s32 a0);
     extern void func_8017FD2C(Unkstruct_801202A0 *a0);
     extern void func_8017FD44(Unkstruct_801202A0 *a0);

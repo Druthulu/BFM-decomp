@@ -799,7 +799,7 @@ extern void guess_EaseToSavedPosThenNextStep_2(s32 a0);
 extern void func_80152AC8(s32 a0);
 extern void func_80152A50(s32 *a0);
 extern void (*D_80180864[])(void);
-extern void func_80152B6C(void *a0);
+extern void func_80152B6C(Unkstruct_80126B58 *a0);
 extern void func_80152BF0(s32 a0);
 extern void func_80152BA8(s32 a0);
 extern void func_80152C80(s32 *a0);
@@ -2312,7 +2312,7 @@ extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_Activ
 
 #include "../shared/ov/func_80172760.h"
 
-extern s32 func_801727D0(void *a0);
+extern s32 func_801727D0(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80172780.h"
 
 

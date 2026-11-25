@@ -3100,7 +3100,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_SetWaitTimer(s32 *a0, s32 a1);
 extern s32 func_8012AD50(void *a0);
 extern void func_80187654(u8*);
-extern void func_80187724(u8 *a0, u8 *a1);
+extern void func_80187724(Unkstruct_801202A0 *a0, u8 *a1);
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern BlockData D_801E9E34;
 

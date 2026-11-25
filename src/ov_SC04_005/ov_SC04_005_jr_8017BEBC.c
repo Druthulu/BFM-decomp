@@ -6205,7 +6205,7 @@ extern s32 rsin(s32 a0);
 extern s32 func_8012B864(s32 a0);
 extern void guess_SetVelocityXZFromLocal(s32 a0, void *a1);
 extern s32 func_8012CBA4(s32 a0);
-extern s32 func_80181CB0(s32 a0, s32 a1);
+extern s32 func_80181CB0(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
@@ -6269,7 +6269,7 @@ extern s32 func_8012B864(s32 a0);
 extern void guess_SetVelocityXZFromLocal(s32 a0, void *a1);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 guess_DistSqToPlayer(s32 a0);
-extern s32 func_80181CB0(s32 a0, s32 a1);
+extern s32 func_80181CB0(Unkstruct_801202A0 *a0, s32 a1);
 
 extern u8 D_801A44A8[];
 extern u8 D_801A4378[];

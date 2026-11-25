@@ -5211,7 +5211,7 @@ void func_8018AE64(s32 param_1) {
     extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
     extern void func_8018AF88(s32 a0);
     extern void func_8018B1D8(s32 a0);
-    extern void func_8018B4D8(s32 a0);
+    extern void func_8018B4D8(Unkstruct_801202A0 *a0);
     extern s32 D_801CD478[];
     extern s32 D_801CD47C[];
     s32 iVar2;

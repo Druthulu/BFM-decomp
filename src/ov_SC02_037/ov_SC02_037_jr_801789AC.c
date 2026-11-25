@@ -2298,11 +2298,11 @@ extern void func_8015E698(u16 *param_1);
 extern void func_8015E714(s32 *a0);
 extern void func_8015E95C(s32);
 extern void func_8015E84C(s32 *a0);
-extern void func_8015E8E8(s32 *a0);
+extern void func_8015E8E8(Unkstruct_80126B58 *a0);
 extern void func_8015E9B8(s32 *a0);
 extern void func_8015E8B4(s32 *a0);
 extern void (*D_80186594[])(void);
-extern void func_8015E8E8(s32* param_1);
+extern void func_8015E8E8(Unkstruct_80126B58 *param_1);
 extern void func_8015E924(s32 a0);
 extern void func_8015E95C(s32 a0);
 extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw

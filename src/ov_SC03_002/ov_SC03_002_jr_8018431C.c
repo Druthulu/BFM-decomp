@@ -2725,7 +2725,7 @@ extern void func_80180A04(s32 param_1);
 extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
 extern void func_80180C00(s32 param_1);
 extern void (*D_8018990C[])(void);
-extern void func_80181054(void *a0);
+extern void func_80181054(Unkstruct_80126B58 *a0);
 extern void guess_SetObjectPosAndYaw(s32, s32);
 extern void guess_ShowObjectModel(s32);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);

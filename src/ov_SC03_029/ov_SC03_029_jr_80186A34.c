@@ -2839,7 +2839,7 @@ extern s32 D_801D2038[];
 extern s32 D_8118B93C[];
 extern void func_80181598(void *a0);
 extern void guess_SetWaitTimer(s32 *a0, s32 a1);
-extern void func_801817D8(u8 *a0, u8 *a1);
+extern void func_801817D8(Unkstruct_801202A0 *a0, u8 *a1);
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern Block8_80181600 D_801D80B0;
 extern void func_80181600(void *a0);

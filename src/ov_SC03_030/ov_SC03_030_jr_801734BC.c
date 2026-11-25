@@ -2503,7 +2503,7 @@ extern s32 func_80174474(Unkstruct_80126B58 *a0);
 
 #include "../shared/ov/func_80174774.h"
 
-extern s32 func_801747CC(void *a0);
+extern s32 func_801747CC(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80174784.h"
 
 #define SHARED_FN func_801747AC

@@ -1842,9 +1842,9 @@ extern void (*D_8018D744[])(void);
 extern void func_8016CB84(void *a0);
 extern short func_8016CF04(s32 param_1, s32 param_2);
 extern void (*D_8018D760[])(void);
-extern void func_8016D19C(void *a0);
+extern void func_8016D19C(Unkstruct_80126B58 *a0);
 extern void (*D_8018D768[])(void);
-extern void func_8016D428(void *a0);
+extern void func_8016D428(Unkstruct_80126B58 *a0);
 extern void func_8016D464(u8 *a0);
 extern void func_8016D4DC(s32 a0);
 extern void func_8016D5EC(s32 *a0);
@@ -5465,7 +5465,7 @@ extern s32 func_8018287C(void *param_1);
 extern Unkstruct_8013B83C D_801EE3F4;
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern void func_80182938(void *arg0);
-extern void func_801829F4(u8*, u8*);
+extern void func_801829F4(Unkstruct_801202A0 *, u8*);
 
 void func_801827C4(void *arg0) {
     Unkstruct_8013B83C buffer;

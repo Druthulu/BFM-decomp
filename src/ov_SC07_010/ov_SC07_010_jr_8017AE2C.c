@@ -1956,7 +1956,7 @@ extern void func_8016A05C(void *a0);
 extern void func_8016A700(void *a0);
 extern void func_80016A5C(void *arg0, void *arg1);
 extern void func_8016A8FC(s32 a0);
-extern void func_8016AB30(void *a0);
+extern void func_8016AB30(Unkstruct_80126B58 *a0);
 extern void func_8016B234(s32 param_1);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_8016AFB0(s32 a0);
