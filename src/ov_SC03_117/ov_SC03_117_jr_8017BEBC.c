@@ -3289,7 +3289,7 @@ void func_8017D2A4(void) {
 }
 
 
-    extern void func_8017D598(s32 param_1);
+    extern void func_8017D598(Ent_80164930_80164930 *param_1);
     extern void (*D_801883E4[])(int);
     extern void func_80162D28(s32*);
     void func_8017D300(int param_1)

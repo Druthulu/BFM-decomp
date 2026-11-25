@@ -976,7 +976,7 @@ extern s32 func_80143BDC(u16 *a0);
 extern void func_80143C38(void *a0);
 extern s32 func_80143C74(s32 a0, s32 a1);
 extern void func_80143C98(void *a0);
-extern void func_80143E68(void *a0);
+extern void func_80143E68(Unkstruct_80126B58 *a0);
 extern void func_80143EA4(void);
 extern void func_80143EAC(void);
 extern void func_80143EB4(void);

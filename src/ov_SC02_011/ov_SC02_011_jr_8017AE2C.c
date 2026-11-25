@@ -7373,7 +7373,7 @@ void func_80181E00(u8 *a0) {
 #include "common.h"
 
 extern void guess_StartPadVibration(void *a0);
-extern void func_80181FA0(s32 a0);
+extern void func_80181FA0(Unkstruct_80126B58 *a0);
 extern s32 func_80181F6C(s32 a0);
 extern void func_8014BF48(void);
 extern void func_801722CC(s32 *a0);

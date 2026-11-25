@@ -3310,7 +3310,7 @@ extern u8 D_8018B5B0;
 extern s16 D_8018B602[];
 extern u32 D_800D6078;
 extern u32 D_800D6118;
-extern void func_8017F3AC(s32 param_1);
+extern void func_8017F3AC(Unkstruct_80126B58 *param_1);
 extern s32 func_8017F378(s32 param_1);
 
 void func_8017F1E4(s32 param_1) {

@@ -2939,7 +2939,7 @@ void func_8017DCB8(void) {
 }
 
 
-    extern void func_8017DFAC(s32 param_1);
+    extern void func_8017DFAC(Ent_80164930_80164930 *param_1);
     extern void (*D_8018C524[])(int);
     extern void func_80162D28(s32*);
     void func_8017DD14(int param_1)

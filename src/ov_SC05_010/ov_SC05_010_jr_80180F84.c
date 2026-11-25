@@ -2678,7 +2678,7 @@ extern void func_8017DD14(int param_1);
 extern void func_8017DD78(int param_1);
 extern void func_8017DE28(s32 p);
 extern void func_8017DEEC(s32 a0);
-extern void func_8017DFAC(s32 param_1);
+extern void func_8017DFAC(Ent_80164930_80164930 *param_1);
 extern void (*D_8018C530[])(void);
 extern void func_8017DFF0(void *a0);
 extern void func_8017E02C(s32 param_1);

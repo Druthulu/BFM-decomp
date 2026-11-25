@@ -3975,7 +3975,7 @@ extern Unkstruct_8013B83C D_801E06BC;
 extern u8 D_801858EC;
 extern void guess_StartPadVibration(void *a0);
 extern s32 func_80171D78(s32 a0, s32 a1);
-extern void func_8017DFA0(s32 param_1);
+extern void func_8017DFA0(Unkstruct_80126B58 *param_1);
 extern void func_80175414(s32 _arg0);
 extern void func_8016F264(void);
 extern s32 func_80171990(u8 *a0);
@@ -4017,7 +4017,7 @@ void func_8017DB98(s32 arg0)
 }
 
 
-extern void func_8017DFA0(s32 param_1);
+extern void func_8017DFA0(Unkstruct_80126B58 *param_1);
 extern void func_8017E240(void *a0);
 extern void func_8017E090(s32 param_1);
 extern void func_8017E194(void *a0);
@@ -4126,7 +4126,7 @@ void func_8017DE60(int param_1)
 
 extern u8 D_801858EC;
 extern void guess_StartPadVibration(void *a0);
-extern void func_8017DFA0(s32 param_1);
+extern void func_8017DFA0(Unkstruct_80126B58 *param_1);
 extern void func_8017E204(void *a0);
 extern void func_8017E090(s32 param_1);
 extern void func_8017E194(void *a0);
