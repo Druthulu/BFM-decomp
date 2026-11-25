@@ -4720,7 +4720,7 @@ extern s32 guess_TickWaitTimer(s32 a0);
 
 void func_8018A498(s32 param_1) {
     extern s32 D_801CF2BC;
-    extern void func_8018A5D8(s32 param_1);
+    extern void func_8018A5D8(Unkstruct_801202A0 *param_1);
     extern void func_8018AC58(s32 arg0);
     extern void func_8018ACD4(s32 param_1);
     extern void func_8001C924(s32 a0, void *a1);

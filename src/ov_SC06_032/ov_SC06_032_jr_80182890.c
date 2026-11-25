@@ -4657,7 +4657,7 @@ extern void func_8012AD44(s32 *a0, s16 a1);
 
 
 extern s16 D_801C0D70;
-extern void func_801857B0(s32 a0);
+extern void func_801857B0(Unkstruct_801202A0 *a0);
 extern void func_80185E30(s32 param_1);
 extern void func_80185EAC(s32 a0);
 

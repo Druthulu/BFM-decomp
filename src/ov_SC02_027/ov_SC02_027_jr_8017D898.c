@@ -5914,7 +5914,7 @@ extern void guess_FreeActorDuringSpawn(void *a0);
 extern void func_8001C810(s32 a0, s32 a1);
 extern s32 func_80178B18(s32 param_1, s32 param_2);
 extern void func_801836B0(void *arg0);
-extern void func_80183658(void *arg0);
+extern void func_80183658(Unkstruct_801202A0 *arg0);
 extern void func_80183918(void *arg0);
 
 void func_801834E8(void *a0)
@@ -6249,7 +6249,7 @@ void func_80183C7C(void *arg0) {
 }
 
 extern s32 guess_TickWaitTimer(s32 a0);
-extern void func_801839C8(s32 a0);
+extern void func_801839C8(Unkstruct_801202A0 *a0);
 extern void func_80183680(Unkstruct_801202A0 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 

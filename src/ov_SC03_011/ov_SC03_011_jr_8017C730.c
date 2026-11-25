@@ -1018,7 +1018,7 @@ extern s32 func_8016158C(void *a0);
 extern void func_8015BE04(s32 *a0);
 extern void func_80157BC8(s32 a0);
 extern void func_80157CCC(s32 a0);
-extern void func_80157DC4(void *a0);
+extern void func_80157DC4(Unkstruct_80126B58 *a0);
 extern void func_80157FC4(void *a0);
 extern void func_80157D74(u16 *a0);
 extern void (*D_801835B4[])(void);
@@ -5080,7 +5080,7 @@ void func_8018041C(void *a0) {
 extern int func_80178970(void);
 extern void guess_SetGameFlag(s32, s32);
 extern void func_80178D18(void);
-void func_80180358(void *a0);
+void func_80180358(Unkstruct_801202A0 *a0);
 
 void func_80180470(void *a0) {
     if (func_80178970() != 0) {

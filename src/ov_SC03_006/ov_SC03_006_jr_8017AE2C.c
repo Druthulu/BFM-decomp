@@ -14241,7 +14241,7 @@ extern void func_8014706C(void *arg0);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern void guess_SetAnimScript(s32 *a0, s32 a1);
 extern void func_80171A1C(u8 *a0);
-extern void func_8018C43C(void *a0);
+extern void func_8018C43C(Unkstruct_80126B58 *a0);
 
 void func_8018C3E0(s32 *a0) {
     func_8014706C(a0);

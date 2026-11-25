@@ -4391,7 +4391,7 @@ void func_80180A20(void *a0) {
 extern void func_8014706C(void *a0);
 extern void guess_SetAnimScript(s32 *a0, s32 a1);
 extern void func_80171A1C(u8 *a0);
-extern void func_80180AA4(void *a0);
+extern void func_80180AA4(Unkstruct_80126B58 *a0);
 void func_80180A5C(s32 *a0) {
 
     extern u8 D_800D5880[];

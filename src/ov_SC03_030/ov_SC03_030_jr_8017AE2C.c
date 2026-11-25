@@ -2366,7 +2366,7 @@ extern void func_801743F0(u8 *a0);
 extern void func_801743C0(u8 *a0);
 extern void func_801743F0(u8 * a0);
 extern void func_80174430(void);
-extern s32 func_80174474(void *a0);
+extern s32 func_80174474(Unkstruct_80126B58 *a0);
 extern void func_80174438(s32 a0);
 extern void func_801744E0(u8 *a0);
 extern void func_801744B0(u8 *a0);

@@ -2745,7 +2745,7 @@ extern void func_801809B8(u8 * arg0);
 extern void func_801809F0(void);
 extern void (*D_8018B068[])(void);
 extern void func_80180A20(void *a0);
-extern void func_80180AA4(void *a0);
+extern void func_80180AA4(Unkstruct_80126B58 *a0);
 extern void func_80180A5C(s32 *a0);
 extern void func_80180AF4(void);
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
