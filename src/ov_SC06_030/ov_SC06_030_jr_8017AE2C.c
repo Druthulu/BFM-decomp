@@ -2450,7 +2450,7 @@ extern void (*D_80185650[])();
 extern void func_801758FC(void);
 extern void func_80175820(void);
 extern s32 func_801759D8(void);
-extern void func_8017553C(s32 *param);
+extern void func_8017553C(Unkstruct_8011F7A8 *param);
 extern void func_801757A0(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80175590(void *arg0);

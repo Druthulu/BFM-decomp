@@ -5610,7 +5610,7 @@ void func_80181AA4(s32 a0) {
 extern s32 func_80181EC0(s32 a0, s32 a1);
 extern void func_801292C8(u8 *a0);
 extern void func_80181F98(s32 a0);
-extern s32 func_80181D6C(s32 a0, s32 a1, s32 a2);
+extern s32 func_80181D6C(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_800132BC(s32 a0, s32 a1);
 
 void func_80181AF8(s32 a0) {

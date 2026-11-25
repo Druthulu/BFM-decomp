@@ -5587,7 +5587,7 @@ void func_80187BAC(void *a0) {
 
 void func_80187BE8(s32 a0) {
     extern u8 D_800D3918[];
-    extern s32 func_80187F94(s32 a0, s32 a1, s32 a2);
+    extern s32 func_80187F94(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
     extern void func_801292C8(u8 *a0);
     s32 ret;
     s32 v1;
@@ -5642,7 +5642,7 @@ void func_80187CCC(s32 arg0) {
 extern s32 func_801880E8(s32 a0, s32 a1);
 extern void func_801292C8(u8 *a0);
 extern void func_801881C0(s32 a0);
-extern s32 func_80187F94(s32 a0, s32 a1, s32 a2);
+extern s32 func_80187F94(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_800132BC(s32 a0, s32 a1);
 
 void func_80187D20(s32 a0) {

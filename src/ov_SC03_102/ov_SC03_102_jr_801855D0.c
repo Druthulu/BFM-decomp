@@ -1987,7 +1987,7 @@ extern void func_8016FA44(s32 a0);
 extern void func_8016FA00(s32 a0);
 extern s32 func_80171C64(s32 a0, s32 a1);
 extern void (*D_801895FC[])(void);
-extern void func_8016FA84(void *a0);
+extern void func_8016FA84(Unkstruct_80126B58 *a0);
 extern void func_8016FB10(void *a0);
 extern void func_8016FAC0(u8 *a0);
 extern void func_8016FB50(void *a0);

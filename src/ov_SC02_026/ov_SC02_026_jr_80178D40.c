@@ -2051,7 +2051,7 @@ extern void func_80170338(u8 *a0);
 extern s32 func_8014C168(s32 *a0, s32 a1);
 extern void func_80170374(u8 * a0);
 extern void (*D_801895FC[])(void);
-extern void func_801703E0(void *a0);
+extern void func_801703E0(Unkstruct_80126B58 *a0);
 extern void func_8017044C(u8 *a0);
 extern void func_8017041C(u8 *a0);
 extern void func_8017044C(u8 * a0);

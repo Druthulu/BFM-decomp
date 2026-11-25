@@ -3041,7 +3041,7 @@ extern void func_80020DA4(s32 a0, s32 a1);
 extern u8 D_801C495C[];
 extern void (*D_801C49BC[])(void);
 extern void func_80184AA8(void *a0);
-extern void func_80184AE4(void *a0);
+extern void func_80184AE4(Unkstruct_801202A0 *a0);
 extern void func_80184B70(s32 a0, u8 *a1);
 extern void func_80184B18(void *a0);
 extern u32 D_801C499C[];

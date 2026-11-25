@@ -2669,7 +2669,7 @@ extern s32 func_8012C098(void *param_1);
 extern void guess_FreeActor(void *a0);
 extern void func_8017FCB0(void *a0);
 extern void func_8017FD2C(u8 *a0);
-extern void func_8017FD44(void *a0);
+extern void func_8017FD44(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_UpdateActorModelMatrix(int);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);

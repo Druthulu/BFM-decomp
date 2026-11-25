@@ -3080,7 +3080,7 @@ void func_80181F08(s32 arg0)
     extern void func_80182254(s32 a0);
     extern void func_80182268(s32 a0);
     extern void func_801822E4(s32 a0);
-    extern void func_801822FC(s32 a0);
+    extern void func_801822FC(Unkstruct_801202A0 *a0);
     extern void func_80182338(s32 a0);
     extern void func_801823A0(s32 a0);
     extern void func_80182420(s32 a0);

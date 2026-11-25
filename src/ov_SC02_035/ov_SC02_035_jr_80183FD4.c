@@ -2758,7 +2758,7 @@ extern void func_801292C8(u8 *a0);
 extern void func_8018087C(s32 *a0);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
 extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
-extern s32 func_801809E4(s32 a0, s32 a1, s32 a2);
+extern s32 func_801809E4(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern void (*D_80198EC4[])(void);
 extern void func_80180C70(void *a0);
 extern s32 D_80198E4C;
