@@ -1690,7 +1690,7 @@ extern void func_801670E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_801678F0(s32 a0);
 extern void (*D_80181BA8[])(void);
-extern void func_80167A9C(void *a0);
+extern void func_80167A9C(Unkstruct_80126B58 *a0);
 extern void func_80167AD8(void);
 extern void func_80167AE0(s32 param_1, s32 param_2, s32 param_3);
 extern void guess_SetSegmentMatrixFacingCamera(s32 a0, s16 *a1, s16 *a2, void *a3);
@@ -1762,7 +1762,7 @@ extern void (*D_80181CA4[])(void);
 extern void func_80169B80(void *a0);
 extern void func_80169E44(s32 a0);
 extern void (*D_80181CAC[])(void);
-extern void func_80169F00(void *a0);
+extern void func_80169F00(Unkstruct_80126B58 *a0);
 extern char D_80181C5C[];
 extern char D_80181C1C[];
 extern void func_80169F3C(int param_1);
@@ -3218,7 +3218,7 @@ void func_8016D688(int param_1)
 
 // @class: struct
 // @unstuck(P36): none — MATCH expected; param_1 survives jal in $s0, table fp-call with %lo-fold
-extern void func_8016DBD8(u8 *a0);
+extern void func_8016DBD8(Unkstruct_8011D030 *a0);
 extern void (*D_80181EC8[])(int);
 
 void func_8016DA30(int param_1)

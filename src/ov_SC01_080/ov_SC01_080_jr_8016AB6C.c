@@ -798,7 +798,7 @@ extern void guess_EaseToSavedPosThenNextStep_2(s32 a0);
 extern void func_80152AC8(s32 a0);
 extern void func_80152A50(s32 *a0);
 extern void (*D_801852F8[])(void);
-extern void func_80152B6C(void *a0);
+extern void func_80152B6C(Unkstruct_80126B58 *a0);
 extern void func_80152BF0(s32 a0);
 extern void func_80152BA8(s32 a0);
 extern void func_80152C80(s32 *a0);
@@ -3219,7 +3219,7 @@ void func_8016D688(int param_1)
 
 // @class: struct
 // @unstuck(P36): none — MATCH expected; param_1 survives jal in $s0, table fp-call with %lo-fold
-extern void func_8016DBD8(u8 *a0);
+extern void func_8016DBD8(Unkstruct_8011D030 *a0);
 extern void (*D_80186854[])(int);
 
 void func_8016DA30(int param_1)

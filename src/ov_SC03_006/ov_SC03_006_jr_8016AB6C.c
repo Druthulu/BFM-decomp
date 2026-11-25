@@ -1663,7 +1663,7 @@ extern void func_801662F4(void *a0);
 extern void func_8016634C(void *a0);
 extern void func_801663A4(void *a0);
 extern void (*D_8018F4C8[])(void);
-extern void func_801663FC(void *a0);
+extern void func_801663FC(Unkstruct_80126B58 *a0);
 extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
@@ -1678,7 +1678,7 @@ extern void func_801665B4(s32 *a0);
 extern void (*D_8018F590[])(void);
 extern void func_80166618(void *a0);
 extern void (*D_8018F5A0[])(void);
-extern void func_80166654(void *a0);
+extern void func_80166654(Unkstruct_80126B58 *a0);
 extern s32 func_80166690(s32 param_1, s32 param_2);
 extern s32 func_80166994(s32 param_1, int param_2, int param_3, int param_4);
 extern void func_80166F58(s32 param_1, s32 param_2, s32 param_3, s32 param_4);
@@ -3219,7 +3219,7 @@ void func_8016D688(int param_1)
 
 // @class: struct
 // @unstuck(P36): none — MATCH expected; param_1 survives jal in $s0, table fp-call with %lo-fold
-extern void func_8016DBD8(u8 *a0);
+extern void func_8016DBD8(Unkstruct_8011D030 *a0);
 extern void (*D_8018F8DC[])(int);
 
 void func_8016DA30(int param_1)

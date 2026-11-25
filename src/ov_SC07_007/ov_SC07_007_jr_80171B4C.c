@@ -2610,7 +2610,7 @@ extern void func_8016D428(void *a0);
 extern void func_8016D464(u8 *a0);
 extern void func_8016D4DC(s32 a0);
 extern void func_8016D688(int param_1);
-extern void func_8016DBD8(u8 *a0);
+extern void func_8016DBD8(Unkstruct_8011D030 *a0);
 extern void func_8016DA30(int param_1);
 extern s16 D_801C7300;
 extern s16 D_801C7304;

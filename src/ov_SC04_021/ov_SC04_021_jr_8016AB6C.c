@@ -2247,7 +2247,7 @@ extern void guess_InitObjectKind6(int, void *);
 
 // @class: struct
 // @unstuck(P36): none — MATCH expected; param_1 survives jal in $s0, table fp-call with %lo-fold
-extern void func_8016DBD8(u8 *a0);
+extern void func_8016DBD8(Unkstruct_8011D030 *a0);
 extern void (*D_80182574[])(int);
 
 #include "../shared/ov/func_8016DA30__6b8ab40f.h"

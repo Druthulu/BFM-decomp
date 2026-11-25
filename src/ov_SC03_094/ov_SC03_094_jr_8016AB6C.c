@@ -771,7 +771,7 @@ extern s32 func_80153800(s32 a0);
 extern void func_801522CC(s32 a0);
 extern void func_80152254(s32 *a0);
 extern void (*D_8018962C[])(void);
-extern void func_80152370(void *a0);
+extern void func_80152370(Unkstruct_80126B58 *a0);
 extern void func_801523F4(s32 a0);
 extern void func_801523AC(s32 a0);
 extern void func_8001382C(s32 a0, void *a1, void *a2);
@@ -1719,7 +1719,7 @@ extern Blk20 D_800AE620;
 extern s32  RotMatrixX(s32 a0, void *a1);
 extern void func_80168664(void *arg0);
 extern void (*D_8018A8C8[])(void);
-extern void func_80168744(void *a0);
+extern void func_80168744(Unkstruct_80126B58 *a0);
 extern void func_80168BDC(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_801687CC(s32 a0);
 extern void func_80168780(s32 a0);
@@ -3219,7 +3219,7 @@ void func_8016D688(int param_1)
 
 // @class: struct
 // @unstuck(P36): none — MATCH expected; param_1 survives jal in $s0, table fp-call with %lo-fold
-extern void func_8016DBD8(u8 *a0);
+extern void func_8016DBD8(Unkstruct_8011D030 *a0);
 extern void (*D_8018ABD0[])(int);
 
 void func_8016DA30(int param_1)

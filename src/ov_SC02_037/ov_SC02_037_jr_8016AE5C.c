@@ -4126,7 +4126,7 @@ void func_8016D984(s32 *a0) {
 
 // @class: struct
 // @unstuck(P36): none — MATCH expected; param_1 survives jal in $s0, table fp-call with %lo-fold
-extern void func_8016DBD8(u8 *a0);
+extern void func_8016DBD8(Unkstruct_8011D030 *a0);
 
 void func_8016DA30(int param_1)
 {

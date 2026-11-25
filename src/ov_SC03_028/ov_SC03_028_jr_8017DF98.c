@@ -1843,7 +1843,7 @@ extern void func_8016D778(s32 a0);
 extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_8016D848(s32 *a0);
 extern void func_8016D984(s32 *a0);
-extern void func_8016DBD8(u8 *a0);
+extern void func_8016DBD8(Unkstruct_8011D030 *a0);
 extern void (*D_8018ECD4[])(int);
 extern void func_8016DA30(int param_1);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -2106,7 +2106,7 @@ extern s32 D_8011F740;
 extern void func_801718AC(void *a0);
 extern void func_80170DE0(u8 * _arg0);
 extern void (*D_8018EF10[])(void);
-extern void func_80170E34(void *a0);
+extern void func_80170E34(Unkstruct_80126B58 *a0);
 extern void func_80170EAC(u8 *a0);
 extern void func_80170E70(u8 *a0);
 extern int func_800D0F8C(int a0);
@@ -3139,7 +3139,7 @@ extern s32 guess_SpawnSmallObjectAtOrigin(s32 a0, s32 a1, s32 a2, s32 a3);
 
 // @class: struct
 // @unstuck(P36): none — MATCH expected; param_1 survives jal in $s0, table fp-call with %lo-fold
-extern void func_8017F04C(u8 *a0);
+extern void func_8017F04C(Unkstruct_8011D030 *a0);
 extern void (*D_8018F774[])(int);
 
 void func_8017EE90(int param_1)

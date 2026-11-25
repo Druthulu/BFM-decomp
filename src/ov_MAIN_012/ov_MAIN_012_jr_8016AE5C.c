@@ -2656,7 +2656,7 @@ extern void func_80166438(u8 *a0);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void func_80166618(void *a0);
-extern void func_80166654(void *a0);
+extern void func_80166654(Unkstruct_80126B58 *a0);
 extern void guess_AddPolyG4(void *a0, void *a1);
 extern s32 func_80166690(s32 param_1, s32 param_2);
 extern s32 func_80166994(s32 param_1, int param_2, int param_3, int param_4);
@@ -4064,7 +4064,7 @@ void func_8016D984(s32 *a0) {
 
 // @class: struct
 // @unstuck(P36): none — MATCH expected; param_1 survives jal in $s0, table fp-call with %lo-fold
-extern void func_8016DBD8(u8 *a0);
+extern void func_8016DBD8(Unkstruct_8011D030 *a0);
 
 void func_8016DA30(int param_1)
 {

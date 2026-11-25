@@ -1741,7 +1741,7 @@ extern void func_80168F40(void *arg0);
 extern void func_80168EC4(s32 a0);
 extern void func_80168F40(void *arg0);
 extern void (*D_80190228[])(void);
-extern void func_8016901C(void *a0);
+extern void func_8016901C(Unkstruct_80126B58 *a0);
 extern void func_80169058(s32 a0);
 extern void func_80169228(s32 arg0);
 extern void func_801691B8(void *a0);
@@ -3218,7 +3218,7 @@ void func_8016D688(int param_1)
 
 // @class: struct
 // @unstuck(P36): none — MATCH expected; param_1 survives jal in $s0, table fp-call with %lo-fold
-extern void func_8016DBD8(u8 *a0);
+extern void func_8016DBD8(Unkstruct_8011D030 *a0);
 extern void (*D_80190510[])(int);
 
 void func_8016DA30(int param_1)
