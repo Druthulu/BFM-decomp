@@ -2512,7 +2512,7 @@ extern void func_800D23D0(void *a0);
 extern void RotMatrixYXZ(void *a0, void *a1);
 extern void func_80048EAC(void *a0, void *a1);
 extern void func_801670E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_801678B4(void *a0);
+extern void func_801678B4(Unkstruct_80126B58 *a0);
 extern void func_80167A9C(void *a0);
 extern void func_80167AD8(void);
 extern void func_80167AE0(s32 param_1, s32 param_2, s32 param_3);

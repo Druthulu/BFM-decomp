@@ -1977,7 +1977,7 @@ extern s32 func_80171990(u8 *a0);
 extern void func_8016F764(void *a0);
 extern void func_8016F71C(u8 *a0);
 extern void (*D_80181F20[])(void);
-extern void func_8016F798(void *a0);
+extern void func_8016F798(Unkstruct_80126B58 *a0);
 extern void func_8016F804(void *a0);
 extern void func_8016F7D4(u8 *a0);
 extern void func_80171928(void *);

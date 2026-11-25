@@ -2416,7 +2416,7 @@ extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
 extern void func_80166618(void *a0);
 extern void func_80166654(void *a0);
-extern void func_801678B4(void *a0);
+extern void func_801678B4(Unkstruct_80126B58 *a0);
 extern void func_80167A9C(void *a0);
 extern void func_80167AD8(void);
 extern void guess_AddPolyG4(void *a0, void *a1);

@@ -2695,7 +2695,7 @@ extern void aF8017E3F0(s32 *param_1);
 extern void func_8017E420(void *a0);
 extern void (*D_80197184[])(void);
 extern void func_8017E49C(void *a0);
-extern void func_8017E4D8(s32 param_1);
+extern void func_8017E4D8(Unkstruct_80126B58 *param_1);
 extern void func_8017E574(s32 param_1);
 extern void func_8017E524(s32 param);
 extern void func_8017E56C(s32 *a0);

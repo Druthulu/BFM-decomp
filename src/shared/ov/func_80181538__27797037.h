@@ -2094,7 +2094,7 @@ extern void (*D_8018E114[])(void);
 extern void func_80170B14(int a0);
 extern void func_80170B90(u8 *a0);
 extern void (*D_8018E11C[])(void);
-extern void func_80170BD8(void *a0);
+extern void func_80170BD8(Unkstruct_80126B58 *a0);
 extern void func_80170C44(u8 *a0);
 extern void func_80170C14(u8 *a0);
 extern void (*D_8018E124[])(void);

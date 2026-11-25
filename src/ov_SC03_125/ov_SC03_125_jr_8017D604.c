@@ -1514,7 +1514,7 @@ extern void *memcpy(void *dst, void *src, s32 n);
 extern s32 func_801638A0(u8 *a0, s32 a1);
 extern s32 func_80163950(s32 a0);
 extern void (*D_80186930[])(void);
-extern void func_80163A58(void *a0);
+extern void func_80163A58(Unkstruct_80126B58 *a0);
 extern void func_80163A94(s32 param_1);
 extern void func_80163C2C(s32 param_1);
 extern void func_80163EC8(s32 param_1);
@@ -2648,7 +2648,7 @@ extern void func_8017C180(void *a0);
 extern void (*D_8018781C[])(void);
 extern void func_8017C1BC(void *a0);
 extern void (*D_80187824[])(void);
-extern void func_8017C1F8(void *a0);
+extern void func_8017C1F8(Unkstruct_80126B58 *a0);
 extern void (*D_80187B00[])(void);
 extern void func_8017CF30(void *a0);
 
