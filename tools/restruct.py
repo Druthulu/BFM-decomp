@@ -8813,6 +8813,22 @@ def t_shared_instances(hdr, w):
     return out
 
 
+_t_ext_idx = (None, None)    # T22.c2: (_walk, {extern fn name: [rel]}) — t_shared_fn_decls' declaring files, once per walk
+
+
+def t_extern_files(name):
+    """The files whose walk declares `name` (extern_fns): an index over the base walk, once per walk (an overlay only respells)."""
+    global _t_ext_idx
+    w = walk() if _walk is None else _walk
+    if _t_ext_idx[0] is not w:
+        idx = collections.defaultdict(list)
+        for rel, r in w["results"].items():
+            for nm in {e["name"] for e in (r or {}).get("extern_fns", [])}:
+                idx[nm].append(rel)
+        _t_ext_idx = (w, idx)
+    return _t_ext_idx[1].get(name, [])
+
+
 def t_shared_fn_decls(hdr, old, new, files, w, log):
     """T22.c2 (C0628/C0684): a SHARED_FN body's head retyped (hdr's text old -> new): every declaration of every instance function
     (t_shared_instances) in the files of the includers' binaries (all files for a main/resident includer) respelled at the retyped
@@ -8830,7 +8846,7 @@ def t_shared_fn_decls(hdr, old, new, files, w, log):
     if po is None or pn is None or len(po) != len(pn):
         log(f"shared decls {hdr}: SHARED_FN head unreadable or arity changed — declarations left")
         return files
-    ty = lambda p: _sig_key("void", p)[1][0]
+    ty = lambda p: re.sub(r"\s*\*\s*", "*", _sig_key("void", p)[1][0])          # `void*` == `void *` (an unnamed parameter)
     diffs = [(i, ty(po[i]), ty(pn[i]), PARAM_DECL.match(pn[i])) for i in range(len(po)) if ty(po[i]) != ty(pn[i])]
     if not diffs or any(d[3] is None for d in diffs):
         return files
@@ -8838,14 +8854,14 @@ def t_shared_fn_decls(hdr, old, new, files, w, log):
         bins = {a_ for t in incs for a_ in (w["tu_aliases"].get(t) or ())}
         fleet = any(t.count("/") == 1 or t.startswith("src/resident/") for t in incs)
         n, nf, left = 0, 0, []
-        for rel, r in w["results"].items():
-            if not r or not any(e["name"] == name for e in r.get("extern_fns", [])):
-                continue
+        for rel in t_extern_files(name):
             if not fleet:
                 rb = set(w["tu_aliases"].get(rel, ()))
                 if rel.startswith("src/shared/"):
                     rb = {a_ for t in t_includers(w).get(rel, []) if t.count("/") >= 2 for a_ in (w["tu_aliases"].get(t) or (t.split("/")[1],))}
                 if not rb or not rb <= bins:
+                    if rb & bins:
+                        left.append(f"{rel} (reaches {len(rb - bins)} other binaries)")   # its other binaries' instance is not this body
                     continue
             text = files.get(rel) or (REPO / rel).read_text(errors="surrogateescape")
             mk = dl.same_len_mask(text)
@@ -10108,6 +10124,7 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
         walk(), canon_types(), t_flow_types(allkeys[0], allkeys)
         if JUDGE_STUB is None:                                        # the selftest's planted tree has no recipes
             recipes(), t_includers(walk())
+        t_extern_files("")                                            # T22.c2: built once in the parent (the fork workers share it)
         gc.collect()
         gc.freeze()                                                   # fork: fewer copy-on-write pages
     rnd = 0
@@ -10585,7 +10602,7 @@ def type_selftest(ok):
         SF = {"shared/sf.h": "void SHARED_FN(void* a0, s32 a1)\n{\n    ((TTyp_A *)a0)->unk4 = a1;\n}\n",
               "ov/si.c": "#include \"common.h\"\nextern void func_A(void* a0, s32 a1);\n\n#define SHARED_FN func_A\n#include \"../shared/sf.h\"\n"
                          "#undef SHARED_FN\n",
-              "ov/sd.c": "#include \"common.h\"\nextern void func_A(void *, s32);\nvoid sd(void) { func_A(0, 1); }\n",
+              "ov/sd.c": "#include \"common.h\"\nextern void func_A(void*, s32);\nvoid sd(void) { func_A(0, 1); }\n",
               "ov/sl.c": "#include \"common.h\"\nextern void func_A(s32 a0, s32 a1);\n",
               "ov2/sx.c": "#include \"common.h\"\nextern void func_A(void* a0, s32 a1);\n"}
         sf = {}
