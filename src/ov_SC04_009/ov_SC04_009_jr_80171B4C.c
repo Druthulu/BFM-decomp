@@ -2438,7 +2438,7 @@ s32 func_80172DAC(void *a0) {
 
 #include "../shared/ov/func_80172FEC.h"
 
-extern s32 func_80173078(void *a0);
+extern s32 func_80173078(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8017303C.h"
 
 
@@ -2454,7 +2454,7 @@ extern s32 func_80173078(void *a0);
 
 #include "../shared/ov/func_8017316C.h"
 
-extern s32 func_8017319C(void *a0);
+extern s32 func_8017319C(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80173174.h"
 
 

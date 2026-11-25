@@ -1337,7 +1337,7 @@ extern void func_8015F380(void* arg0);
 extern void func_8015F738(s32 *a0);
 extern void func_8015F848(s32 *a0);
 extern void func_8015F76C(s32 *a0);
-extern s32 func_8015F7D4(s32 a0);
+extern s32 func_8015F7D4(Unkstruct_80126B58 *a0);
 extern void func_8015F7A0(s32 *arg0);
 extern void func_8015F810(s32 *a0);
 extern void guess_SetState(s32 *, s16);
