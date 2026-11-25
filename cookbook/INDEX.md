@@ -1139,3 +1139,4 @@ C0686 | Rung-T region passes: leftover classes, engine gaps, missed declarations
 C0687 | Shared func_*.h prototypes of per-binary names: name closure spans the engine; declare per includer | restruct,rung-T,shared-body,declarations,prototype,compile-error,t22 | 2026-11-25 | 3.45/T22 | P3.45 T22.c4
 C0688 | Moving shared prototypes into TUs: line-keyed REINTERP rows, block-scope externs, per-binary lies | declarations,prototype,shared-body,type_census,reinterp,rung-T,t22 | 2026-11-25 | 3.45/T22 | P3.45 T22.c5
 C0689 | Rung-T pass 2 traps: name unit on a visible clash only, line-keyed dispositions cites, lie rows, ghidra drift | restruct,rung-T,typing,declarations,struct_twins,ghidra,t22 | 2026-11-25 | 3.45/T22 | P3.45 T22.c6
+C0690 | Judging rung-T leftovers in shared bodies: stale flows, actor vs player helpers, prefix casts, common heads | rung-T,typing,judgment,shared-body,actor,player,flows,t22 | 2026-11-25 | 3.45/T22 | P3.45 T22.j2-j4
