@@ -4345,7 +4345,7 @@ void func_8017FA1C(s32 arg0) {
         s32 a1 = CAST_SIGN(s16, (u8 *)s0, 0xA);
         if (a1 < -0x602) {
             s32 a0 = -0x900 - a1;
-            Unkstruct_801202A0 *a2 = (Unkstruct_800B5CB8 *)((Unkstruct_801202A0 *)((Unkstruct_801202A0 *)s0)->unkCC.val)->unkCC.val;
+            Unkstruct_801202A0 *a2 = (Unkstruct_801202A0 *)((Unkstruct_801202A0 *)((Unkstruct_801202A0 *)s0)->unkCC.val)->unkCC.val;
             s32 v0;
             if (a0 >= 0) v0 = a0 * 5;
             else v0 = (a1 + 0x900) * 5;
