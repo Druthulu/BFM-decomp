@@ -1,6 +1,5 @@
 /* func_8016AFB0 — shared body (overlay slot 0x80128158, h_exact fa06c035). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_8016B234(s32 param_1);
 extern void guess_AddVelocityToPos_4(s32 a0);
 void func_8016AFB0(s32 a0) {
     s32 s0 = a0;

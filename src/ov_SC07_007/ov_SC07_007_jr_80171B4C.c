@@ -3031,6 +3031,7 @@ extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_Activ
 #include "../shared/ov/func_80172760.h"
 
 
+extern s32 func_801727D0(void *a0);
 #include "../shared/ov/func_80172780.h"
 
 
@@ -3053,6 +3054,7 @@ s32 func_801727D0(void *a0) {
 void func_8017288C(void) {
 }
 
+extern s32 func_801728E4(void *a0);
 #include "../shared/ov/func_80172894.h"
 
 
@@ -3075,6 +3077,7 @@ s32 func_801728E4(void *a0) {
 void func_801729A8(void) {
 }
 
+extern s32 func_801729F0(void *a0);
 #include "../shared/ov/func_801729B0.h"
 
 
@@ -3100,6 +3103,7 @@ s32 func_801729F0(void *a0) {
 void func_80172B0C(void) {
 }
 
+extern s32 func_80172B44(void *a0);
 #include "../shared/ov/func_80172B14.h"
 
 
@@ -3122,6 +3126,7 @@ s32 func_80172B44(void *a0) {
 void func_80172C48(void) {
 }
 
+extern void func_80172CA0(void*);
 #include "../shared/ov/func_80172C50.h"
 
 
@@ -3143,6 +3148,7 @@ void func_80172CA0(void *a0) {
 void func_80172D60(void) {
 }
 
+extern s32 func_80172DAC(void *a0);
 #include "../shared/ov/func_80172D68.h"
 
 
@@ -3186,6 +3192,7 @@ void func_80172E8C(void) {
 #include "../shared/ov/func_80172FEC.h"
 
 
+extern s32 func_80173078(void *a0);
 #include "../shared/ov/func_8017303C.h"
 
 
@@ -3208,6 +3215,7 @@ s32 func_80173078(void *a0) {
 void func_8017316C(void) {
 }
 
+extern s32 func_8017319C(void *a0);
 #include "../shared/ov/func_80173174.h"
 
 
@@ -3221,6 +3229,7 @@ s32 func_8017319C(void *a0) {
 }
 
 
+extern void func_80173220(void *a0);
 #include "../shared/ov/func_801731D8.h"
 
 
@@ -3309,6 +3318,7 @@ void func_80173544(void *a0) {
 void func_801736A8(void) {
 }
 
+extern s32 func_801736FC(void *a0);
 #include "../shared/ov/func_801736B0.h"
 
 
@@ -3331,6 +3341,7 @@ s32 func_801736FC(void *a0) {
 void func_801737B0(void) {
 }
 
+extern s32 func_801737E8(void *a0);
 #include "../shared/ov/func_801737B8.h"
 
 
@@ -3353,6 +3364,7 @@ s32 func_801737E8(void *a0) {
 void func_801738D4(void) {
 }
 
+extern s32 func_8017390C(void *a0);
 #include "../shared/ov/func_801738DC.h"
 
 
@@ -3382,6 +3394,7 @@ void func_80173A20(void) {
 
 
 
+extern void func_80173B4C(void*);
 #include "../shared/ov/func_80173A60.h"
 
 
@@ -3429,6 +3442,7 @@ void func_80173B4C(void *a0) {
 void func_80174274(void) {
 }
 
+extern s32 func_801742A4(void *a0);
 #include "../shared/ov/func_8017427C.h"
 
 
@@ -3451,6 +3465,7 @@ s32 func_801742A4(void *a0) {
 void func_80174354(void) {
 }
 
+extern s32 func_80174384(void *a0);
 #include "../shared/ov/func_8017435C.h"
 
 
@@ -3473,6 +3488,7 @@ s32 func_80174384(void *a0) {
 void func_80174430(void) {
 }
 
+extern s32 func_80174474(void *a0);
 #include "../shared/ov/func_80174438.h"
 
 
@@ -3543,6 +3559,7 @@ void func_80174524(void) {
 #include "../shared/ov/func_80174774.h"
 
 
+extern s32 func_801747CC(void *a0);
 #include "../shared/ov/func_80174784.h"
 
 
@@ -3567,6 +3584,7 @@ s32 func_801747CC(void *a0) {
 void func_8017481C(void) {
 }
 
+extern s32 func_80174888(void *a0);
 #include "../shared/ov/func_80174824.h"
 
 
@@ -3589,6 +3607,7 @@ s32 func_80174888(void *a0) {
 void func_801748E4(void) {
 }
 
+extern s32 func_8017496C(void *a0);
 #include "../shared/ov/func_801748EC.h"
 
 
@@ -3602,6 +3621,7 @@ s32 func_8017496C(void *a0) {
 }
 
 
+extern s32 func_801749C8(s32 param_1);
 #include "../shared/ov/func_801749A8.h"
 
 
@@ -3617,6 +3637,7 @@ s32 func_8017496C(void *a0) {
 #include "../shared/ov/func_801749C8.h"
 
 
+extern void func_80174BF4(void *a0);
 #include "../shared/ov/func_80174B6C.h"
 
 
@@ -3648,11 +3669,13 @@ void func_80174BF4(void * arg0)
 #include "../shared/ov/func_80174C60.h"
 
 
+extern s32 func_80174CB0(s32 param_1, s32 param_2);
 #include "../shared/ov/func_80174C80.h"
 
 
 #include "../shared/ov/func_80174CB0.h"
 
+extern s32 func_80174F28(void *a0);
 #include "../shared/ov/func_80174E9C.h"
 
 
@@ -3691,6 +3714,7 @@ s32 func_80174F28(void *a0) {
 #include "../shared/ov/func_80175114.h"
 
 
+extern void func_80175184(s32* arg0);
 #include "../shared/ov/func_80175150.h"
 
 

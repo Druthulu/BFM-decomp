@@ -1828,14 +1828,17 @@ extern void (*D_8018932C[])(void);
 
 #include "../shared/ov/func_8015BE94.h"
 
+extern s32 func_8015AE2C(s32);
 #include "../shared/ov/func_8015BEC4.h"
 
+extern s32 func_8015B950(s32 arg0);
 #include "../shared/ov/func_8015BEE4.h"
 
 #include "../shared/ov/func_8015BF04.h"
 
 #include "../shared/ov/func_8015BF48.h"
 
+extern void func_8015BFF4(void *a0);
 #include "../shared/ov/func_8015BF7C.h"
 
 #include "../shared/ov/func_8015BFB0.h"

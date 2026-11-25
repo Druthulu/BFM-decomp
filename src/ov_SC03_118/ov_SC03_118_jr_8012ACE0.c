@@ -21,6 +21,7 @@ extern s32 func_80128998(void);
 
 #include "../shared/ov/func_8012AF0C.h"
 
+extern s32 func_80134510(s32 arg);
 #include "../shared/ov/func_8012B030.h"
 
 #include "../shared/ov/func_8012B0B4.h"
@@ -268,6 +269,7 @@ s32 func_8012C890(s32 a0, s32 a1, s32 a2) {
 #include "../shared/ov/func_8012CC88.h"
 
 
+extern s32 func_80133784(s32 a0, void *a1, s32 a2);
 #include "../shared/ov/func_8012CE2C.h"
 
 #include "../shared/ov/func_8012CEB0.h"
@@ -792,10 +794,12 @@ s32 func_8012FCC4(s32 param_1) {
 
 #include "../shared/ov/func_8012FE70.h"
 
+extern void func_80131340(s32 a0);
 #include "../shared/ov/func_8012FF00.h"
 
 #include "../shared/ov/func_8012FF4C.h"
 
+extern void func_80130D48(s32 a0);
 #include "../shared/ov/func_8012FF98.h"
 
 #include "../shared/ov/func_8013001C.h"
@@ -806,6 +810,7 @@ s32 func_8012FCC4(s32 param_1) {
 
 #include "../shared/ov/func_801301E8.h"
 
+extern void func_80131170(s32 a0, s32 a1, s32 a2);
 #include "../shared/ov/func_80130278.h"
 
 #include "../shared/ov/func_80130314.h"
@@ -826,6 +831,7 @@ s32 func_8012FCC4(s32 param_1) {
 
 #include "../shared/ov/func_80130740.h"
 
+extern void func_801312D0(s32 a0, void *a1);
 #include "../shared/ov/func_801307B0.h"
 
 #include "../shared/ov/func_80130858.h"

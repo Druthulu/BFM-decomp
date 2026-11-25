@@ -1783,12 +1783,14 @@ void func_8015BE38(Unkstruct_80126B58 *a0) {
 
 #include "../shared/ov/func_8015BEC4.h"
 
+extern s32 func_8015B950(s32 arg0);
 #include "../shared/ov/func_8015BEE4.h"
 
 #include "../shared/ov/func_8015BF04.h"
 
 #include "../shared/ov/func_8015BF48.h"
 
+extern void func_8015BFF4(void *a0);
 #include "../shared/ov/func_8015BF7C.h"
 
 #include "../shared/ov/func_8015BFB0.h"

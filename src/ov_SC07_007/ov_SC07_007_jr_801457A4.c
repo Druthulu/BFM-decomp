@@ -2146,6 +2146,7 @@ extern s16 currentLocationId;
 #include "../shared/ov/func_80149D9C.h"
 
 
+extern s32 func_80149F2C(s32 a0, s32 a1);
 #include "../shared/ov/func_80149DD8.h"
 
 
@@ -3340,6 +3341,7 @@ void func_801506A4(s32 arg0, s32 arg1) {
 #include "../shared/ov/func_801508B4.h"
 
 
+extern s32 func_8015094C(s32 a0);
 #include "../shared/ov/func_801508F8.h"
 
 
@@ -3600,6 +3602,7 @@ void func_80151878(void) {
 #include "../shared/ov/func_801518D8.h"
 
 
+extern void func_80151944(void *a0);
 #include "../shared/ov/func_80151924.h"
 
 
@@ -3657,6 +3660,7 @@ void func_80152058(void *a0) {
 }
 
 
+extern void func_801520DC(s32 a0);
 #include "../shared/ov/func_80152094.h"
 
 
@@ -3714,6 +3718,7 @@ void func_80152370(void *a0) {
 }
 
 
+extern void func_801523F4(s32 a0);
 #include "../shared/ov/func_801523AC.h"
 
 
@@ -3802,6 +3807,7 @@ void func_8015282C(void *a0) {
 }
 
 
+extern void func_801528B0(s32 a0);
 #include "../shared/ov/func_80152868.h"
 
 
@@ -3877,6 +3883,7 @@ void func_80152D24(void *a0) {
 }
 
 
+extern void func_80152DA8(s32 a0);
 #include "../shared/ov/func_80152D60.h"
 
 
@@ -4045,6 +4052,7 @@ void func_80153CCC(DVECTOR *a0) {
 }
 
 
+extern void func_80153D7C(s32 a0);
 #include "../shared/ov/func_80153D34.h"
 
 

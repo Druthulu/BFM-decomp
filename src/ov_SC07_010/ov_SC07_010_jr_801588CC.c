@@ -1735,6 +1735,7 @@ s32 func_801596F0(s32 param_1) {
 #undef SHARED_FN
 
 
+extern void func_80159968(void *a0);
 #include "../shared/ov/func_801598E0.h"
 
 
@@ -1756,6 +1757,7 @@ void func_801599A4(void *a0) {
 }
 
 
+extern void func_80159A20(unsigned char *param_1);
 #include "../shared/ov/func_801599E0.h"
 
 
@@ -1820,9 +1822,11 @@ mask:
     ((Unkstruct_80126B58 *)param_1)->unk44.u &= 0xf7ffffff;
 }
 
+extern void func_80159BE4(s32);
 #include "../shared/ov/func_80159B08.h"
 
 
+extern void func_80159B70(void *a0);
 #include "../shared/ov/func_80159B3C.h"
 
 

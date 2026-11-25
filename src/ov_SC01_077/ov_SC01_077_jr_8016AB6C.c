@@ -2929,6 +2929,7 @@ s32 func_8016C49C(s32 param_1_arg) {
 
 #include "common.h"
 
+extern short func_8016CF04(s32 param_1, s32 param_2);
 #include "../shared/ov/func_8016C83C.h"
 
 #include "common.h"
@@ -3635,6 +3636,7 @@ extern void func_8016E778(int param_1);
 // @class: plumbing
 // @unstuck(P36): none — MATCH (build-word spread + 3-halfword buffer, two stack addrs passed)
 
+extern void func_8016E7C8(int param_1, short *p1, unsigned int *p2);
 #include "../shared/ov/func_8016E778.h"
 
 // @class: regalloc-order
@@ -4364,6 +4366,7 @@ extern u8 D_800D5DA8;
 
 #include "../shared/ov/func_80170A00.h"
 
+extern void func_80170AD8(void *a0);
 #include "../shared/ov/func_80170A48.h"
 
 #include "../shared/ov/func_80170A90.h"

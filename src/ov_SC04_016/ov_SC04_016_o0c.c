@@ -1009,6 +1009,7 @@ void func_8013BD74(void *a0, s32 a1) {
 }
 
 
+extern void func_8013C0F8(s32 a0);
 #include "../shared/ov/func_8013C08C.h"
 
 

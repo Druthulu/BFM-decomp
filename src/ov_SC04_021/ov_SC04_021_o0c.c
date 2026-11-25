@@ -823,6 +823,7 @@ extern s16 D_8018F9C6;
 #include "../shared/ov/func_8013BD74__85c0b52f.h"
 
 
+extern void func_8013C0F8(s32 a0);
 #include "../shared/ov/func_8013C08C.h"
 
 

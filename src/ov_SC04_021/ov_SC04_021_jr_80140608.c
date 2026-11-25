@@ -1409,6 +1409,7 @@ extern u8 D_8018E7CC;
 
 #include "../shared/ov/func_80143390.h"
 
+extern void func_80143458(s32 param_1);
 #include "../shared/ov/func_801433F0.h"
 
 
@@ -1423,6 +1424,7 @@ extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
 #include "../shared/ov/func_80143458__4deffe40.h"
 
 
+extern void func_8014358C(s32 param_1);
 #include "../shared/ov/func_8014350C.h"
 
 

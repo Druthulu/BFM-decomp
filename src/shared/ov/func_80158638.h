@@ -12,7 +12,6 @@ extern void func_8014BB0C(void);
 extern void func_8014BDC8(void);
 extern void func_8014B2A8(void);
 extern s32 guess_OpenTextWindow(s32 a0);
-extern void func_80158814(void *a0);
 void func_80158638(void *a0) {
     extern u8 D_800B9A64;
     extern s16 g_PlayerHp;

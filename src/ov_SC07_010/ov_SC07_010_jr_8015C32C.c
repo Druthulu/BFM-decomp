@@ -1568,6 +1568,7 @@ void func_8015C6A4(void) {
 #include "../shared/ov/func_8015C6AC.h"
 
 
+extern void func_8015C714(void *a0);
 #include "../shared/ov/func_8015C6E0.h"
 
 
@@ -2314,6 +2315,7 @@ void func_8015D738(void *arg0) {
 #include "../shared/ov/func_8015DB34.h"
 
 
+extern void func_8015DCB8(s32 a0);
 #include "../shared/ov/func_8015DB6C.h"
 
 
@@ -2454,6 +2456,7 @@ s32 func_8015E1B8(s32 a0) {
 #include "../shared/ov/func_8015E22C.h"
 
 
+extern void func_8015E4B0(s32 a0);
 #include "../shared/ov/func_8015E288.h"
 
 
@@ -3052,6 +3055,7 @@ void func_8015F9A4(void *arg0) {
 #undef SHARED_FN
 
 
+extern void func_8015FBE0(s32 *a0);
 #include "../shared/ov/func_8015FA44.h"
 
 
@@ -4932,6 +4936,7 @@ void func_80164EE0(int param_1)
 }
 
 
+extern void func_80165140(s32 a0);
 #include "../shared/ov/func_80164F44.h"
 
 
@@ -5295,6 +5300,7 @@ void func_80165E2C(u16 *arg0) {
 }
 
 
+extern void func_80165FA4(s32 a0, s32 a1, s32 a2);
 #include "../shared/ov/func_80165E90.h"
 
 
@@ -6168,6 +6174,7 @@ extern s32 guess_FreeSmallObject(u8*);
 extern s32 func_80166994(s32 param_1, int param_2, int param_3, int param_4);
 extern s32 func_80166690(s32 param_1, s32 param_2);
 extern s32 guess_FreeSmallObject(u8*);
+extern s32 func_80166994(s32 a0, s32 a1, s32 a2, s32 a3);
 #include "../shared/ov/func_801685EC.h"
 
 
@@ -6290,6 +6297,7 @@ void func_80168AA8(void *a0) {
 }
 
 
+extern void func_80168BDC(s32 a0, s32 a1, s32 a2, s32 a3);
 #include "../shared/ov/func_80168AE4.h"
 
 
@@ -6315,6 +6323,7 @@ void func_80168D58(void *a0) {
 extern void func_80168F40(void *arg0);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern s32 guess_FreeSmallObject(u8*);
+extern void func_80168F40(void *a0);
 #include "../shared/ov/func_80168EC4.h"
 
 
@@ -6547,6 +6556,7 @@ extern s32 guess_FreeSmallObject(u8*);
 #include "../shared/ov/func_8016A05C.h"
 
 
+extern void func_8016A290(s32 param_1, void *param_2, void *param_3);
 #include "../shared/ov/func_8016A08C.h"
 
 

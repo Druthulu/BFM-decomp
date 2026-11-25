@@ -622,6 +622,7 @@ extern s32 ratan2(s32, s32);
 
 #include "../shared/ov/func_80149D9C.h"
 
+extern s32 func_80149F2C(s32 a0, s32 a1);
 #include "../shared/ov/func_80149DD8.h"
 
 #include "../shared/ov/func_80149E94.h"
@@ -1439,6 +1440,7 @@ extern void func_801506A4(s32 arg0, s32 arg1);
 
 #include "../shared/ov/func_801508B4.h"
 
+extern s32 func_8015094C(s32 a0);
 #include "../shared/ov/func_801508F8.h"
 
 
@@ -1598,6 +1600,7 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 
 #include "../shared/ov/func_801518D8.h"
 
+extern void func_80151944(void *a0);
 #include "../shared/ov/func_80151924.h"
 
 
@@ -1647,6 +1650,7 @@ extern void (*D_80180FBC[])(void);
 #undef SHARED_FN
 
 
+extern void func_801520DC(s32 a0);
 #include "../shared/ov/func_80152094.h"
 
 
@@ -1684,6 +1688,7 @@ void func_80152370(void *a0) {
 }
 
 
+extern void func_801523F4(s32 a0);
 #include "../shared/ov/func_801523AC.h"
 
 
@@ -1736,6 +1741,7 @@ extern void (*D_80181004[])(void);
 #include "../shared/ov/func_8015282C__2a8c4620.h"
 
 
+extern void func_801528B0(s32 a0);
 #include "../shared/ov/func_80152868.h"
 
 
@@ -1788,6 +1794,7 @@ extern void (*D_80181034[])(void);
 #undef SHARED_FN
 
 
+extern void func_80152DA8(s32 a0);
 #include "../shared/ov/func_80152D60.h"
 
 
@@ -1900,6 +1907,7 @@ extern u16 D_8011F748;
 #include "../shared/ov/func_80153CCC__6f825b34.h"
 
 
+extern void func_80153D7C(s32 a0);
 #include "../shared/ov/func_80153D34.h"
 
 

@@ -1487,6 +1487,7 @@ s32 func_801596F0(s32 param_1) {
 #include "../shared/multi/cls_25c5aa9bdbfa.h"
 #undef SHARED_FN
 
+extern void func_80159968(void *a0);
 #include "../shared/ov/func_801598E0.h"
 
 extern void (*D_801891AC[])(void *);
@@ -1503,6 +1504,7 @@ void func_801599A4(void *a0)
     D_801891B8[*(u16 *)a0](a0);
 }
 
+extern void func_80159A20(unsigned char *param_1);
 #include "../shared/ov/func_801599E0.h"
 
 #include "../shared/ov/func_80159A18.h"
@@ -1565,8 +1567,10 @@ mask:
 }
 
 
+extern void func_80159BE4(s32);
 #include "../shared/ov/func_80159B08.h"
 
+extern void func_80159B70(void *a0);
 #include "../shared/ov/func_80159B3C.h"
 
 extern void (*D_80189300[])(void *);

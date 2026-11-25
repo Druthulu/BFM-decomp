@@ -1378,6 +1378,7 @@ void func_8015C32C(s32 arg0) {
 
 #include "../shared/ov/func_8015C6AC.h"
 
+extern void func_8015C714(void *a0);
 #include "../shared/ov/func_8015C6E0.h"
 
 extern void (*D_80189344[])(void *);
@@ -2109,6 +2110,7 @@ void func_8015DAF8(s32 *a0) {
 
 #include "../shared/ov/func_8015DB34.h"
 
+extern void func_8015DCB8(s32 a0);
 #include "../shared/ov/func_8015DB6C.h"
 
 // @class: struct
@@ -2239,6 +2241,7 @@ s32 func_8015E1B8(s32 param_1)
 
 #include "../shared/ov/func_8015E22C.h"
 
+extern void func_8015E4B0(s32 a0);
 #include "../shared/ov/func_8015E288.h"
 
 // @class: struct
@@ -4700,6 +4703,7 @@ void func_80164EE0(int param_1)
     ((void (*)(int))guess_NextStep)(param_1);
 }
 
+extern void func_80165140(s32 a0);
 #include "../shared/ov/func_80164F44.h"
 
 #include "../shared/ov/func_80165024.h"
@@ -5002,6 +5006,7 @@ void func_80165E2C(u16 *arg0) {
     func_800153CC(1, *arg0, 0xA8, 0x80, 0x40, 0);
 }
 
+extern void func_80165FA4(s32 a0, s32 a1, s32 a2);
 #include "../shared/ov/func_80165E90.h"
 
 #include "common.h"
@@ -5810,6 +5815,7 @@ void func_80168430(s32 param_1) {
 
 #include "../shared/ov/func_80168540.h"
 
+extern s32 func_80166994(s32 a0, s32 a1, s32 a2, s32 a3);
 #include "../shared/ov/func_801685EC.h"
 
 #define SHARED_FN func_80168640
@@ -5829,6 +5835,7 @@ s32 func_80168744(s16 *a0) {
 // @class: plumbing
 // @stuck: none — MATCH (simple if/else dispatch; reload of +0x1c after call)
 
+extern void func_80168828(s32 param_1);
 #include "../shared/ov/func_801687CC.h"
 
 // @class: decl-conflict (reconcile) — MATCH (108 ins), real-TU verified via rtu_match
@@ -5928,6 +5935,7 @@ s32 func_80168AA8(s16 *a0) {
     return D_80189B20[(u16)a0[1]]();
 }
 
+extern void func_80168BDC(s32 a0, s32 a1, s32 a2, s32 a3);
 #include "../shared/ov/func_80168AE4.h"
 
 extern void func_80168BDC(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -5959,6 +5967,7 @@ s32 func_80168D58(s16 *a0) {
 // @unstuck(P36): none — MATCH (pins $2/$3/$4/$5 + 0xC00 opaque-asm barrier + mem barrier for store-before-addr schedule)
 #include "../shared/ov/func_80168D94.h"
 
+extern void func_80168F40(void *a0);
 #include "../shared/ov/func_80168EC4.h"
 
 #include "common.h"
@@ -6181,6 +6190,7 @@ extern void (*D_80189C34[])(void);
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH
 
+extern void func_8016A290(s32 param_1, void *param_2, void *param_3);
 #include "../shared/ov/func_8016A08C.h"
 
 // @class: regalloc-order
@@ -6339,6 +6349,7 @@ void func_8016A700(void *a0) {
 #include "../shared/ov/func_8016A73C.h"
 
 
+extern void func_8016A8FC(s32 a0);
 #include "../shared/ov/func_8016A890.h"
 
 // @class: struct

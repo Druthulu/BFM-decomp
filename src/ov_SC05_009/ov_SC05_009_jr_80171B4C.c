@@ -2312,6 +2312,7 @@ extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_Activ
 
 #include "../shared/ov/func_80172760.h"
 
+extern s32 func_801727D0(void *a0);
 #include "../shared/ov/func_80172780.h"
 
 
@@ -2327,6 +2328,7 @@ extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_Activ
 
 #include "../shared/ov/func_8017288C.h"
 
+extern s32 func_801728E4(void *a0);
 #include "../shared/ov/func_80172894.h"
 
 
@@ -2342,6 +2344,7 @@ extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_Activ
 
 #include "../shared/ov/func_801729A8.h"
 
+extern s32 func_801729F0(void *a0);
 #include "../shared/ov/func_801729B0.h"
 
 
@@ -2357,6 +2360,7 @@ extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_Activ
 
 #include "../shared/ov/func_80172B0C.h"
 
+extern s32 func_80172B44(void *a0);
 #include "../shared/ov/func_80172B14.h"
 
 
@@ -2375,6 +2379,7 @@ s32 func_80172B44(void *a0) {
 
 #include "../shared/ov/func_80172C48.h"
 
+extern void func_80172CA0(void*);
 #include "../shared/ov/func_80172C50.h"
 
 
@@ -2390,6 +2395,7 @@ extern void (*D_80182078[])(void);
 
 #include "../shared/ov/func_80172D60.h"
 
+extern s32 func_80172DAC(void *a0);
 #include "../shared/ov/func_80172D68.h"
 
 
@@ -2417,6 +2423,7 @@ extern void (*D_80182078[])(void);
 
 #include "../shared/ov/func_80172FEC.h"
 
+extern s32 func_80173078(void *a0);
 #include "../shared/ov/func_8017303C.h"
 
 
@@ -2430,6 +2437,7 @@ extern void (*D_80182078[])(void);
 
 #include "../shared/ov/func_8017316C.h"
 
+extern s32 func_8017319C(void *a0);
 #include "../shared/ov/func_80173174.h"
 
 
@@ -2437,6 +2445,7 @@ extern void (*D_80182078[])(void);
 #include "../shared/ov/func_8017319C__a804bff6.h"
 
 
+extern void func_80173220(void *a0);
 #include "../shared/ov/func_801731D8.h"
 
 

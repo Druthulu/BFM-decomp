@@ -2079,9 +2079,11 @@ s32 func_80155458(s32 param_1)
 #include "../shared/ov/func_801554B8.h"
 
 
+extern void func_801555F4(void *a0);
 #include "../shared/ov/func_80155518.h"
 
 
+extern void func_80155580(void *a0);
 #include "../shared/ov/func_8015554C.h"
 
 

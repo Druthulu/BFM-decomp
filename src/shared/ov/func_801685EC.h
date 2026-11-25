@@ -1,6 +1,5 @@
 /* func_801685EC — shared body (overlay slot 0x80128158, h_exact 25f13a15). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_80166994(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_80166690(s32 param_1, s32 param_2);
 extern s32 guess_FreeSmallObject(u8 *a0);
 void func_801685EC(s32 a0) {

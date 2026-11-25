@@ -2446,6 +2446,7 @@ void func_8015AC48(s32 arg0)
 #include "../shared/ov/func_8015ACC4.h"
 
 
+extern void func_8015AD3C(void *a0);
 #include "../shared/ov/func_8015AD08.h"
 
 
@@ -3084,9 +3085,11 @@ void func_8015BE38(void *a0) {
 #include "../shared/ov/func_8015BE94.h"
 
 
+extern s32 func_8015AE2C(s32);
 #include "../shared/ov/func_8015BEC4.h"
 
 
+extern s32 func_8015B950(s32 arg0);
 #include "../shared/ov/func_8015BEE4.h"
 
 
@@ -3096,6 +3099,7 @@ void func_8015BE38(void *a0) {
 #include "../shared/ov/func_8015BF48.h"
 
 
+extern void func_8015BFF4(void *a0);
 #include "../shared/ov/func_8015BF7C.h"
 
 
@@ -3333,6 +3337,7 @@ void func_8015C6A4(void) {
 #include "../shared/ov/func_8015C6AC.h"
 
 
+extern void func_8015C714(void *a0);
 #include "../shared/ov/func_8015C6E0.h"
 
 
@@ -4079,6 +4084,7 @@ void func_8015DAF8(void *a0) {
 #include "../shared/ov/func_8015DB34.h"
 
 
+extern void func_8015DCB8(s32 a0);
 #include "../shared/ov/func_8015DB6C.h"
 
 
@@ -4215,6 +4221,7 @@ func_8015E1B8(a0)
 #include "../shared/ov/func_8015E22C.h"
 
 
+extern void func_8015E4B0(s32 a0);
 #include "../shared/ov/func_8015E288.h"
 
 
@@ -4811,6 +4818,7 @@ void func_8015F9A4(void *arg0) {
 #undef SHARED_FN
 
 
+extern void func_8015FBE0(s32 *a0);
 #include "../shared/ov/func_8015FA44.h"
 
 
@@ -6693,6 +6701,7 @@ void func_80164EE0(int param_1)
 }
 
 
+extern void func_80165140(s32 a0);
 #include "../shared/ov/func_80164F44.h"
 
 
@@ -7061,6 +7070,7 @@ void func_80165E2C(u16 *arg0) {
 }
 
 
+extern void func_80165FA4(s32 a0, s32 a1, s32 a2);
 #include "../shared/ov/func_80165E90.h"
 
 
@@ -7999,6 +8009,7 @@ void func_80168664(void *arg0) {
 #include "../shared/ov/func_80168780.h"
 
 
+extern void func_80168828(s32 param_1);
 #include "../shared/ov/func_801687CC.h"
 
 
@@ -8096,6 +8107,7 @@ void func_80168AA8(void *a0) {
 }
 
 
+extern void func_80168BDC(s32 a0, s32 a1, s32 a2, s32 a3);
 #include "../shared/ov/func_80168AE4.h"
 
 
@@ -8206,6 +8218,7 @@ void func_80168D94(int a0) {
 }
 
 
+extern void func_80168F40(void *a0);
 #include "../shared/ov/func_80168EC4.h"
 
 
@@ -8583,6 +8596,7 @@ void func_8016A020(void *a0) {
 #include "../shared/ov/func_8016A05C.h"
 
 
+extern void func_8016A290(s32 param_1, void *param_2, void *param_3);
 #include "../shared/ov/func_8016A08C.h"
 
 
@@ -8749,6 +8763,7 @@ extern void func_80048EAC(void *a0, void *a1);
 #include "../shared/ov/func_8016A73C.h"
 
 
+extern void func_8016A8FC(s32 a0);
 #include "../shared/ov/func_8016A890.h"
 
 

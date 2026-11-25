@@ -1046,6 +1046,8 @@ extern void func_8013AA24(s32 a0, s32 a1);
 #include "../shared/ov/func_8013AA24.h"
 
 
+extern void func_8013AD38(void *a0, s32 a1, void *a2, void *a3);
+extern void func_8013B274(s32 a0, s32 a1, void *a2);
 #include "../shared/ov/func_8013AB54.h"
 
 

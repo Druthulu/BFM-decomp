@@ -1,6 +1,5 @@
 /* func_8016E778 — shared body (overlay slot 0x80128158, h_exact 7d88873e). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_8016E7C8(int param_1, short *p1, unsigned int *p2);
 void func_8016E778(int param_1)
 {
     short local_18[3];

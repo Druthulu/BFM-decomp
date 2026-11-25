@@ -1,6 +1,5 @@
 /* guess_SnapActorToGround — shared body (overlay slot 0x80128158, h_exact 2654ea19). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_80134510(s32 arg);
 /* guess_SnapActorToGround: drops object a0 onto the surface under it: on a hit stores the probed x/y/z and clears the fraction halves
  * Confidence medium, xref chain: local = +6/+A/+E; if func_80134510(local): position = local, fraction halves +4/+8/+C = 0, return 1
  * Names ledger: config/names.tsv guess_SnapActorToGround */

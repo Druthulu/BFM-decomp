@@ -937,8 +937,10 @@ extern int (*D_801810E4[])(void);
 
 #include "../shared/ov/func_801554B8.h"
 
+extern void func_801555F4(void *a0);
 #include "../shared/ov/func_80155518.h"
 
+extern void func_80155580(void *a0);
 #include "../shared/ov/func_8015554C.h"
 
 
@@ -985,6 +987,7 @@ extern void (*D_801810E8[])(void);
 
 #include "../shared/ov/func_80155FD4.h"
 
+extern void func_80156044(int arg, int a1);
 #include "../shared/ov/func_80155FF8.h"
 
 
@@ -1082,6 +1085,7 @@ extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 
 #include "../shared/ov/func_801574DC.h"
 
+extern void func_80157544(void *a0);
 #include "../shared/ov/func_80157510.h"
 
 
@@ -1227,6 +1231,8 @@ extern void func_80157D74(u16 *a0);
 #include "../shared/ov/func_80157D20__99380536.h"
 
 
+extern void func_80157DC4(void *a0);
+extern void func_80157FC4(void *a0);
 #include "../shared/ov/func_80157D74.h"
 
 
@@ -1251,6 +1257,7 @@ extern void (*D_801815CC[])(void);
 #include "../shared/ov/func_80157FC4__98544ce3.h"
 
 
+extern void func_80158038(void *);
 #include "../shared/ov/func_80158000.h"
 
 
@@ -1348,6 +1355,7 @@ extern u8 D_800D533C;
  *   g_PlayerHp=0x80078EB4  D_800B9A17=0x800B9A17  D_800B9A64=0x800B9A64  D_80110EC0=0x80110EC0
  */
 
+extern void func_80158814(void *a0);
 #include "../shared/ov/func_80158638.h"
 
 

@@ -1448,6 +1448,7 @@ void func_8015AC48(s32 arg0)
 
 #include "../shared/ov/func_8015ACC4.h"
 
+extern void func_8015AD3C(void *a0);
 #include "../shared/ov/func_8015AD08.h"
 
 

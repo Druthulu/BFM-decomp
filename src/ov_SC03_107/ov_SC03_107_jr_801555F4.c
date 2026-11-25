@@ -2018,6 +2018,7 @@ void func_80155F58(void) {
 #include "../shared/ov/func_80155FD4.h"
 
 
+extern void func_80156044(int arg, int a1);
 #include "../shared/ov/func_80155FF8.h"
 
 
@@ -2140,6 +2141,7 @@ void func_80156A1C(s32 param_1, s32 param_2)
 #include "../shared/ov/func_801574DC.h"
 
 
+extern void func_80157544(void *a0);
 #include "../shared/ov/func_80157510.h"
 
 
@@ -2373,6 +2375,8 @@ void func_80157D20(void *param_1, s32 param_2)
 }
 
 
+extern void func_80157DC4(void *a0);
+extern void func_80157FC4(void *a0);
 #include "../shared/ov/func_80157D74.h"
 
 
@@ -2406,6 +2410,7 @@ void func_80157FC4(void *a0) {
 }
 
 
+extern void func_80158038(void *);
 #include "../shared/ov/func_80158000.h"
 
 
@@ -2562,6 +2567,7 @@ LAB_80158528:
  */
 
 
+extern void func_80158814(void *a0);
 #include "../shared/ov/func_80158638.h"
 
 

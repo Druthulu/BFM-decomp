@@ -1396,6 +1396,7 @@ extern char D_80180ED0[];
 #include "../shared/multi/cls_25c5aa9bdbfa.h"
 #undef SHARED_FN
 
+extern void func_80159968(void *a0);
 #include "../shared/ov/func_801598E0.h"
 
 
@@ -1409,6 +1410,7 @@ extern void (*D_80181154[])(void);
 #include "../shared/ov/func_801599A4__4d243f19.h"
 
 
+extern void func_80159A20(unsigned char *param_1);
 #include "../shared/ov/func_801599E0.h"
 
 #include "../shared/ov/func_80159A18.h"
@@ -1436,8 +1438,10 @@ extern void func_8014900C(int *a0);
 
 #include "../shared/ov/func_80159A20__t53576cdf.h"
 
+extern void func_80159BE4(s32);
 #include "../shared/ov/func_80159B08.h"
 
+extern void func_80159B70(void *a0);
 #include "../shared/ov/func_80159B3C.h"
 
 

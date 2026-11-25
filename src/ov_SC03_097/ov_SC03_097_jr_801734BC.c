@@ -2326,6 +2326,7 @@ void func_80173544(void *a0) {
 
 #include "../shared/ov/func_801736A8.h"
 
+extern s32 func_801736FC(void *a0);
 #include "../shared/ov/func_801736B0.h"
 
 
@@ -2344,6 +2345,7 @@ s32 func_801736FC(void *a0) {
 
 #include "../shared/ov/func_801737B0.h"
 
+extern s32 func_801737E8(void *a0);
 #include "../shared/ov/func_801737B8.h"
 
 
@@ -2359,6 +2361,7 @@ s32 func_801736FC(void *a0) {
 
 #include "../shared/ov/func_801738D4.h"
 
+extern s32 func_8017390C(void *a0);
 #include "../shared/ov/func_801738DC.h"
 
 
@@ -2379,6 +2382,7 @@ s32 func_801736FC(void *a0) {
 #include "../shared/ov/func_80173A28.h"
 
 
+extern void func_80173B4C(void*);
 #include "../shared/ov/func_80173A60.h"
 
 
@@ -2414,6 +2418,7 @@ void func_80173B4C(void *a0) {
 
 #include "../shared/ov/func_80174274.h"
 
+extern s32 func_801742A4(void *a0);
 #include "../shared/ov/func_8017427C.h"
 
 
@@ -2432,6 +2437,7 @@ s32 func_801742A4(void *a0) {
 
 #include "../shared/ov/func_80174354.h"
 
+extern s32 func_80174384(void *a0);
 #include "../shared/ov/func_8017435C.h"
 
 
@@ -2450,6 +2456,7 @@ s32 func_80174384(void *a0) {
 
 #include "../shared/ov/func_80174430.h"
 
+extern s32 func_80174474(void *a0);
 #include "../shared/ov/func_80174438.h"
 
 
@@ -2502,6 +2509,7 @@ s32 func_80174474(void *a0) {
 
 #include "../shared/ov/func_80174774.h"
 
+extern s32 func_801747CC(void *a0);
 #include "../shared/ov/func_80174784.h"
 
 #define SHARED_FN func_801747AC
@@ -2522,6 +2530,7 @@ s32 func_801747CC(void *a0) {
 
 #include "../shared/ov/func_8017481C.h"
 
+extern s32 func_80174888(void *a0);
 #include "../shared/ov/func_80174824.h"
 
 #include "../shared/ov/func_8017484C.h"
@@ -2540,6 +2549,7 @@ s32 func_80174888(void *a0) {
 
 #include "../shared/ov/func_801748E4.h"
 
+extern s32 func_8017496C(void *a0);
 #include "../shared/ov/func_801748EC.h"
 
 
@@ -2552,6 +2562,7 @@ s32 func_8017496C(void *a0) {
 }
 
 
+extern s32 func_801749C8(s32 param_1);
 #include "../shared/ov/func_801749A8.h"
 
 
@@ -2566,6 +2577,7 @@ s32 func_8017496C(void *a0) {
 #include "../shared/ov/func_801749C8.h"
 
 
+extern void func_80174BF4(void *a0);
 #include "../shared/ov/func_80174B6C.h"
 
 #include "../shared/ov/func_80174BBC.h"
@@ -2593,11 +2605,13 @@ void func_80174BF4(void * arg0)
 
 #include "../shared/ov/func_80174C60.h"
 
+extern s32 func_80174CB0(s32 param_1, s32 param_2);
 #include "../shared/ov/func_80174C80.h"
 
 #include "../shared/ov/func_80174CB0.h"
 
 
+extern s32 func_80174F28(void *a0);
 #include "../shared/ov/func_80174E9C.h"
 
 #define SHARED_FN func_80174ED4
@@ -2628,6 +2642,7 @@ s32 func_80174F28(void *a0) {
 
 #include "../shared/ov/func_80175114.h"
 
+extern void func_80175184(s32* arg0);
 #include "../shared/ov/func_80175150.h"
 
 

@@ -3,7 +3,6 @@
 extern u8 D_800D5DA8;
 extern void *D_8011F738;
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern void func_80170AD8(void *a0);
 extern void func_80171904(s32 a0);
 extern void func_80170B48(int a0);
 void func_80170A48(void) {

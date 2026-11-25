@@ -1956,6 +1956,7 @@ void func_801431E8(s32 param_1) {
 
 #include "../shared/ov/func_80143390.h"
 
+extern void func_80143458(s32 param_1);
 #include "../shared/ov/func_801433F0.h"
 
 
@@ -1995,6 +1996,7 @@ void func_80143458(s32 param_1)
 }
 
 
+extern void func_8014358C(s32 param_1);
 #include "../shared/ov/func_8014350C.h"
 
 

@@ -1326,6 +1326,7 @@ void func_8015C32C(s32 arg0) {
 
 #include "../shared/ov/func_8015C6AC.h"
 
+extern void func_8015C714(void *a0);
 #include "../shared/ov/func_8015C6E0.h"
 
 
@@ -2023,6 +2024,7 @@ void func_8015DAF8(s32 *a0) {
 
 #include "../shared/ov/func_8015DB34.h"
 
+extern void func_8015DCB8(s32 a0);
 #include "../shared/ov/func_8015DB6C.h"
 
 
@@ -2146,6 +2148,7 @@ s32 func_8015E1B8(s32 a0) {
 
 #include "../shared/ov/func_8015E22C.h"
 
+extern void func_8015E4B0(s32 a0);
 #include "../shared/ov/func_8015E288.h"
 
 
@@ -2707,6 +2710,7 @@ void func_8015F9A4(void *arg0) {
 #include "../shared/multi/cls_a2d5f76b80ac.h"
 #undef SHARED_FN
 
+extern void func_8015FBE0(s32 *a0);
 #include "../shared/ov/func_8015FA44.h"
 
 #include "../shared/ov/func_8015FA78.h"
@@ -4445,6 +4449,7 @@ void func_80164EE0(int param_1)
 }
 
 
+extern void func_80165140(s32 a0);
 #include "../shared/ov/func_80164F44.h"
 
 #include "../shared/ov/func_80165024.h"
@@ -4755,6 +4760,7 @@ void func_80165E2C(u16 *arg0) {
 }
 
 
+extern void func_80165FA4(s32 a0, s32 a1, s32 a2);
 #include "../shared/ov/func_80165E90.h"
 
 #include "../shared/ov/func_80165FA4.h"
@@ -5561,6 +5567,7 @@ void func_80168430(s32 param_1) {
 
 #include "../shared/ov/func_80168540.h"
 
+extern s32 func_80166994(s32 a0, s32 a1, s32 a2, s32 a3);
 #include "../shared/ov/func_801685EC.h"
 
 #define SHARED_FN func_80168640
@@ -5579,6 +5586,7 @@ void func_80168744(void *a0) {
 
 #include "../shared/ov/func_80168780.h"
 
+extern void func_80168828(s32 param_1);
 #include "../shared/ov/func_801687CC.h"
 
 // @class: decl-conflict (reconcile) — MATCH (108 ins), real-TU verified via rtu_match
@@ -5684,6 +5692,7 @@ void func_80168AA8(void *a0) {
 }
 
 
+extern void func_80168BDC(s32 a0, s32 a1, s32 a2, s32 a3);
 #include "../shared/ov/func_80168AE4.h"
 
 
@@ -5707,6 +5716,7 @@ void func_80168D58(void *a0) {
 
 #include "../shared/ov/func_80168D94.h"
 
+extern void func_80168F40(void *a0);
 #include "../shared/ov/func_80168EC4.h"
 
 #include "../shared/ov/func_80168F40.h"
@@ -5900,6 +5910,7 @@ void func_8016A020(void *a0) {
 
 #include "../shared/ov/func_8016A05C.h"
 
+extern void func_8016A290(s32 param_1, void *param_2, void *param_3);
 #include "../shared/ov/func_8016A08C.h"
 
 #include "../shared/ov/func_8016A1CC.h"
@@ -6059,6 +6070,7 @@ void func_8016A700(void *a0) {
 
 
 
+extern void func_8016A8FC(s32 a0);
 #include "../shared/ov/func_8016A890.h"
 
 

@@ -995,8 +995,10 @@ s32 func_80155458(s32 param_1)
 s32 func_800D02D0(u8);                              /* extern */
 #include "../shared/ov/func_801554B8.h"
 
+extern void func_801555F4(void *a0);
 #include "../shared/ov/func_80155518.h"
 
+extern void func_80155580(void *a0);
 #include "../shared/ov/func_8015554C.h"
 
 extern void (*D_8018898C[])(void *);
@@ -1076,6 +1078,7 @@ void func_80155E30(void *a0);
  * D-cache scratchpad stack held at *(0x1F8003FC), calls func_80156044, restores $sp.
  * Manipulating $sp is not expressible in C; full inline asm (manages its own frame).
  * Signature pinned by engine_core.h: int func_80155FF8(int arg, int a1). */
+extern void func_80156044(int arg, int a1);
 #include "../shared/ov/func_80155FF8.h"
 
 // @class: schedule (delay-slot fill via void return type)
@@ -1231,6 +1234,7 @@ extern u32 func_801571C4(s32 a0, u16 a1, u16 a2, s32 a3,
 
 #include "../shared/ov/func_801574DC.h"
 
+extern void func_80157544(void *a0);
 #include "../shared/ov/func_80157510.h"
 
 extern void (*D_80188E00[])(void *);
@@ -1451,6 +1455,8 @@ void func_80157D20(void *param_1, s32 param_2)
 }
 
 
+extern void func_80157DC4(void *a0);
+extern void func_80157FC4(void *a0);
 #include "../shared/ov/func_80157D74.h"
 
 extern void (*D_80188E68[])(void *);
@@ -1481,6 +1487,7 @@ void func_80157FC4(void *a0)
     D_80188E70[((Unkstruct_80126B58 *)a0)->unk2.u](a0);
 }
 
+extern void func_80158038(void *);
 #include "../shared/ov/func_80158000.h"
 
 // @class: plumbing
@@ -1620,6 +1627,7 @@ LAB_80158528:
  *   g_PlayerHp=0x80078EB4  D_800B9A17=0x800B9A17  D_800B9A64=0x800B9A64  D_80110EC0=0x80110EC0
  */
 
+extern void func_80158814(void *a0);
 #include "../shared/ov/func_80158638.h"
 
 

@@ -664,6 +664,7 @@ extern s32 func_80012F74(s32, s32, s32, s32);
 
 #include "../shared/ov/func_8012A860.h"
 
+extern void func_8012AAAC(void *arg0);
 #include "../shared/ov/func_8012A8B0.h"
 
 #include "../shared/ov/func_8012A8E8.h"

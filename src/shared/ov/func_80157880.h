@@ -3,7 +3,6 @@
 extern s32 func_8014ED28();
 extern s32 func_8014D3E0();
 extern s32 func_8014FA04(s32 a0);
-extern void func_801578C0(s32 a0);
 void func_80157880(s32 a0) {
     func_8014ED28(a0);
     func_8014D3E0(a0);

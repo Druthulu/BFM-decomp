@@ -1228,6 +1228,7 @@ extern s32 func_80172590(u8 *a0);
 
 #include "../shared/ov/func_8015A1FC.h"
 
+extern void func_8015A264(void *a0);
 #include "../shared/ov/func_8015A230.h"
 
 
@@ -1238,6 +1239,7 @@ extern void (*D_801812B0[])(void);
 #undef SHARED_FN
 
 
+extern void func_8015A2D8(s32);
 #include "../shared/ov/func_8015A2A0.h"
 
 
@@ -1335,6 +1337,7 @@ extern M2C_UNK D_801810F4;
 
 #include "../shared/ov/func_8015ACC4.h"
 
+extern void func_8015AD3C(void *a0);
 #include "../shared/ov/func_8015AD08.h"
 
 

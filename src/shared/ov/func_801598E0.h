@@ -1,6 +1,5 @@
 /* func_801598E0 — shared body (overlay slot 0x80128158, h_exact c7959a66). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_80159968(void *a0);
 void func_801598E0(u8 *a0) {
     switch (a0[0xA9]) {
     case 0x41:
