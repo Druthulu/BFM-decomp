@@ -2979,7 +2979,7 @@ extern void func_8012B0B4(unsigned int *p, int a1, int a2);  /* TU-canonical */
 extern void func_80189A34(s32 param_1);
 extern void (*D_801B55AC[])(void);
 extern void func_80189FCC(void *a0);
-extern void func_8018A008(s32 param_1);
+extern void func_8018A008(Unkstruct_8011DB30 *param_1);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
 extern void func_801292C8(u8 *a0);
 extern void func_8018A0B8(s32 param_1);
@@ -3000,7 +3000,7 @@ extern s32 rsin(s32 a0); /* rcos-like: angle (0..0xFFF) -> 1.12 fixed */
 extern s32 func_8018BFA8(s32 out, s32 from, s32 to);
 extern void func_8018C884(void);
 extern void func_8018CD04(void *a0);
-extern int func_8018D364(short *pos, int a1, int a2);
+extern int func_8018D364(short *pos, Blk16_956C *a1, int a2);
 extern void func_8018D1A4(unsigned short *param_1, short *param_2, short *param_3, unsigned int param_4, int param_5);
 extern void func_8016AA50(s32, s32);
 extern void guess_RequestSound(s32, s32);

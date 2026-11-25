@@ -4761,7 +4761,7 @@ extern void RotTransSV(s32, s32, void*);
 extern s32 func_8001D074(s32, s32);
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
 extern void guess_InitObjectKind6(s32, s32);
-extern int func_801AF9C8(short *pos, int a1, int a2);
+extern int func_801AF9C8(short *pos, Blk16_956C *a1, int a2);
 extern s32 func_8012AD50(void *a0);
 
 extern u8 D_801B0360[];
@@ -10484,7 +10484,7 @@ void func_801AF368(void *a0)
 // @unstuck(P36): none — MATCH (99 ins). short* for param_2/param_3: gcc emits lh where sign is live (<<1 for signed div), lhu where truncated to short (arith result / direct copy)
 
 extern int rand(void);
-extern int func_801AF9C8(short *pos, int a1, int a2);
+extern int func_801AF9C8(short *pos, Blk16_956C *a1, int a2);
 
 void func_801AF808(unsigned short *param_1, short *param_2, short *param_3,
                    unsigned int param_4, int param_5)
@@ -10514,7 +10514,7 @@ void func_801AF808(unsigned short *param_1, short *param_2, short *param_3,
 }
 
 
-extern int func_801AF9C8(short *pos, int a1, int a2);
+extern int func_801AF9C8(short *pos, Blk16_956C *a1, int a2);
 
 int func_801AF994(short *pos, int a1, int a2) {
     int ret;

@@ -2804,7 +2804,7 @@ extern void func_8012B0B4(unsigned int *p, int a1, int a2);  /* TU-canonical */
 extern void func_801847D8(s32 param_1);
 extern void (*D_801A6A3C[])(void);
 extern void func_80184D70(void *a0);
-extern void func_80184DAC(s32 param_1);
+extern void func_80184DAC(Unkstruct_8011DB30 *param_1);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
 extern void func_801292C8(u8 *a0);
 extern void func_80184E5C(s32 param_1);
@@ -2835,7 +2835,7 @@ extern void func_80187EDC(void *a0);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
 extern void func_801292C8(u8 *a0);
 extern void func_80187D60(void *a0);
-extern int func_8018853C(short *pos, int a1, int a2);
+extern int func_8018853C(short *pos, Blk16_956C *a1, int a2);
 extern void func_8018837C(unsigned short *param_1, short *param_2, short *param_3, unsigned int param_4, int param_5);
 extern int rsin(int);
 extern int rcos(int);

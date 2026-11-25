@@ -2018,7 +2018,7 @@ extern s32 func_80171CC4(void *a0, void *a1);
 extern s32 func_80171D1C(void *a0, void *a1, s32 a2);
 extern u16 D_8011F73E;
 extern void (*D_80188240[])(void);
-extern void func_8016F9C4(void *a0);
+extern void func_8016F9C4(Unkstruct_80126B58 *a0);
 extern void func_80171B44(s32 *a0);
 extern void func_8016FA44(s32 a0);
 extern void func_8016FA00(s32 a0);

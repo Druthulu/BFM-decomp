@@ -10709,7 +10709,7 @@ extern void RotMatrixY(s32 a0, void *a1);
 extern void ApplyRotMatrix(void *v0, void *v1);
 extern void SetRotMatrix(void *a0);
 extern int rand(void);
-extern int func_8018F68C(short *pos, int a1, int a2);
+extern int func_8018F68C(short *pos, Blk16_956C *a1, int a2);
 extern void guess_FreeActor(void *a0);
 extern SV_8017D7C0_8017F340 D_80194850[];
 
@@ -11903,7 +11903,7 @@ void func_8018A784(s32 arg0) {
  */
 
 extern int rand(void);
-extern int func_8018F68C(short *pos, int a1, int a2);
+extern int func_8018F68C(short *pos, Blk16_956C *a1, int a2);
 
 void func_8018A7E8(s32 a0)
 {
@@ -12123,7 +12123,7 @@ void *func_8018AC50(void *a0, void *a1)
 #include "common.h"
 
 extern int rand(void);
-extern int func_8018F68C(short *pos, int a1, int a2);
+extern int func_8018F68C(short *pos, Blk16_956C *a1, int a2);
 
 int func_8018AD3C(s16 *param_1, s32 *param_2, s32 param_3)
 {
@@ -12240,7 +12240,7 @@ extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern void ApplyRotMatrixLV(void *in, void *out);
-extern int func_8018F68C(short *pos, int a1, int a2);
+extern int func_8018F68C(short *pos, Blk16_956C *a1, int a2);
 extern int rand(void);
 
 void func_8018B0B0(void *param_1, void *param_2, void *param_3, u32 param_4)
@@ -12906,7 +12906,7 @@ void func_8018BB44(void) {
 #include "common.h"
 
 extern int rand(void);
-extern int func_8018F68C(short *pos, int a1, int a2);
+extern int func_8018F68C(short *pos, Blk16_956C *a1, int a2);
 
 void func_8018BC08(void)
 {
@@ -15750,7 +15750,7 @@ void func_8018F02C(void *a0)
 // @unstuck(P36): none — MATCH (99 ins). short* for param_2/param_3: gcc emits lh where sign is live (<<1 for signed div), lhu where truncated to short (arith result / direct copy)
 
 extern int rand(void);
-extern int func_8018F68C(short *pos, int a1, int a2);
+extern int func_8018F68C(short *pos, Blk16_956C *a1, int a2);
 
 void func_8018F4CC(unsigned short *param_1, short *param_2, short *param_3,
                    unsigned int param_4, int param_5)
@@ -15782,7 +15782,7 @@ void func_8018F4CC(unsigned short *param_1, short *param_2, short *param_3,
 
 #include "common.h"
 
-extern int func_8018F68C(short *pos, int a1, int a2);
+extern int func_8018F68C(short *pos, Blk16_956C *a1, int a2);
 
 int func_8018F658(short *pos, int a1, int a2) {
     int ret;

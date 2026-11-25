@@ -1367,7 +1367,7 @@ extern void func_8016004C(s32 a0);
 extern void func_8015FF20(void *param_1);
 extern void func_801601AC(s32 *a0);
 extern void func_801600D0(s32 *a0);
-extern void func_80160138(s32 *a0);
+extern void func_80160138(Unkstruct_80126B58 *a0);
 extern void func_80160104(s32 *a0);
 extern void func_80160174(s32 *a0);
 extern void func_801601E4(s32 *a0);
@@ -3692,7 +3692,7 @@ void func_8017E2EC(void *a0)
 // @unstuck(P36): none — MATCH (99 ins). short* for param_2/param_3: gcc emits lh where sign is live (<<1 for signed div), lhu where truncated to short (arith result / direct copy)
 
 extern int rand(void);
-extern int func_8017E94C(short *pos, int a1, int a2);
+extern int func_8017E94C(short *pos, Blk16_956C *a1, int a2);
 
 void func_8017E78C(unsigned short *param_1, short *param_2, short *param_3,
                    unsigned int param_4, int param_5)
@@ -3722,7 +3722,7 @@ void func_8017E78C(unsigned short *param_1, short *param_2, short *param_3,
 }
 
 
-extern int func_8017E94C(short *pos, int a1, int a2);
+extern int func_8017E94C(short *pos, Blk16_956C *a1, int a2);
 
 int func_8017E918(short *pos, int a1, int a2) {
     int ret;

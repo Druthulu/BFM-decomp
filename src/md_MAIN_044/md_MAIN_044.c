@@ -453,7 +453,7 @@ void func_800CD5EC(void *a0) {
 
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
-extern void func_80015A2C(s32 a0, s32 a1);
+extern void func_80015A2C(s32 a0, VECTOR *a1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void func_80015954(s32 a0, s32 a1);
 

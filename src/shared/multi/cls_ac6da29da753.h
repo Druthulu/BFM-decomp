@@ -2,7 +2,7 @@
  * exemplar src/ov_SC04_011/ov_SC04_011_jr_8017D494.c:15882 · rank 1/3 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0
  * rank 2 src/ov_SC03_114/ov_SC03_114_jr_8017BEBC.c:3759 rejected by type_census --check
  * rank 3 src/md_SC07_004/md_SC07_004.c:10552 rejected by type_census --check */
-int SHARED_FN(short *pos, int a1, int a2)
+int SHARED_FN(short *pos, Blk16_956C *a1, int a2)
 {
     u8 *v1;
 
@@ -12,10 +12,10 @@ int SHARED_FN(short *pos, int a1, int a2)
         ((Unkstruct_8011DB30 *)v1)->unk1C.s = pos[3];
 
         if (a1 != 0) {
-            CAST_WIDTH(s32, v1, 0x10) = ((Blk16_956C *)a1)->a;
-            ((Unkstruct_8011DB30 *)v1)->unk14.val.s = ((Blk16_956C *)a1)->b;
-            CAST_WIDTH(s32, v1, 0x18) = ((Blk16_956C *)a1)->c;
-            CAST_WIDTH(s32, v1, 0x34) = ((Blk16_956C *)a1)->d;
+            CAST_WIDTH(s32, v1, 0x10) = a1->a;
+            ((Unkstruct_8011DB30 *)v1)->unk14.val.s = a1->b;
+            CAST_WIDTH(s32, v1, 0x18) = a1->c;
+            CAST_WIDTH(s32, v1, 0x34) = a1->d;
         }
 
         if (a2 != 0) {

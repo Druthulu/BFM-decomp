@@ -1763,7 +1763,7 @@ extern char D_8018B2D8[];
 extern void func_80169F3C(int param_1);
 extern void guess_StepPairSequenceAndFree(s32 a0);
 extern void (*D_8018B3A0[])(void);
-extern void func_8016A020(void *a0);
+extern void func_8016A020(Unkstruct_80126B58 *a0);
 extern void func_8016A05C(void *a0);
 extern void func_8016A290(s32 a, void *b, void *c);
 extern void func_8016A08C(s32 param_1);
@@ -11238,7 +11238,7 @@ void func_80187B34(void *a0)
 // @unstuck(P36): none — MATCH (99 ins). short* for param_2/param_3: gcc emits lh where sign is live (<<1 for signed div), lhu where truncated to short (arith result / direct copy)
 
 extern int rand(void);
-extern int func_80188194(short *pos, int a1, int a2);
+extern int func_80188194(short *pos, Blk16_956C *a1, int a2);
 
 void func_80187FD4(unsigned short *param_1, short *param_2, short *param_3,
                    unsigned int param_4, int param_5)
@@ -11268,7 +11268,7 @@ void func_80187FD4(unsigned short *param_1, short *param_2, short *param_3,
 }
 
 
-extern int func_80188194(short *pos, int a1, int a2);
+extern int func_80188194(short *pos, Blk16_956C *a1, int a2);
 
 int func_80188160(short *pos, int a1, int a2) {
     int ret;

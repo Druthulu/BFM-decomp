@@ -2872,7 +2872,7 @@ extern void func_8012B0B4(unsigned int *p, int a1, int a2);  /* TU-canonical */
 extern void func_801884BC(s32 param_1);
 extern void (*D_801AFDD0[])(void);
 extern void func_80188A54(void *a0);
-extern void func_80188A90(s32 param_1);
+extern void func_80188A90(Unkstruct_8011DB30 *param_1);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
 extern void func_801292C8(u8 *a0);
 extern void func_80188B40(s32 param_1);

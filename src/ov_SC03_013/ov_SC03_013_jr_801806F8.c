@@ -2663,7 +2663,7 @@ extern void func_8017BEA4(void);
 extern void func_8017BEAC(void);
 extern void func_8017BEB4(void);
 extern void (*D_80184A40[])(void);
-extern void func_8017BFC8(void *a0);
+extern void func_8017BFC8(Unkstruct_80126B58 *a0);
 extern void func_8017C234(s32 arg0);
 extern void func_8017C214(void);
 extern void ReadRotMatrix(MATRIX2 *);
