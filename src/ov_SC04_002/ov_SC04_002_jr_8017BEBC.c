@@ -6045,7 +6045,7 @@ extern void func_8012B200(u8 *a0);
 extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 func_8012CBCC(s32 a0);
-extern s32 func_80181368(s32 a0, s32 a1);
+extern s32 func_80181368(Unkstruct_801202A0 *a0, s32 a1);
 
 extern u8 D_801A16C4[];
 extern u8 D_801A1874[];

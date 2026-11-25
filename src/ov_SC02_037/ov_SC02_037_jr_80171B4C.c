@@ -2780,7 +2780,7 @@ extern u8 *func_800D222C(void *a0, void *a1, s32 a2);
 extern void func_80048D9C(void *a0, void *a1);
 extern void func_80169BBC(s32 arg0);
 extern void func_80169E44(s32 a0);
-extern void func_80169F00(void *a0);
+extern void func_80169F00(Unkstruct_80126B58 *a0);
 extern void func_80169F3C(int param_1);
 extern void guess_StepPairSequenceAndFree(s32 a0);
 extern void func_8016A020(void *a0);

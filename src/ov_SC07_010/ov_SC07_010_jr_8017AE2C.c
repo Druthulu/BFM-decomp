@@ -5490,7 +5490,7 @@ void func_8017FBD8(void *arg0)
 
 
 extern void func_8017FD54(void *a0);
-extern void func_8017FED8(u8 *a0);
+extern void func_8017FED8(Unkstruct_80182564 *a0);
 extern void func_8017FF68(s32 a0, void *a1);
 extern u8 D_801A814C[][0x44];
 

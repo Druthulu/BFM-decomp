@@ -2,27 +2,27 @@
  * exemplar src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c:4579 · rank 1/3 by (raw casts + !FAKE markers, lowest address): casts 5, markers 0
  * rank 2 src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c:5841 rejected by type_census --check
  * rank 3 src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c:6607 rejected by type_census --check */
-s32 SHARED_FN(s32 a0, s32 a1) {
+s32 SHARED_FN(Unkstruct_801202A0 *a0, s32 a1) {
     V8_80181368_8017F690 sp10;
     V8_80181368_8017F690 sp18;
     s32 t;
     s32 r;
 
-    sp10.unk0 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
-    sp10.unk2 = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x20;
-    sp10.unk4 = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-    t = rsin(((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u & 0xFFF);
+    sp10.unk0 = a0->unk4.i.hi.u;
+    sp10.unk2 = a0->unk8.i.hi.u - 0x20;
+    sp10.unk4 = a0->unkC.i.hi.u;
+    t = rsin(((Unkstruct_8001C9D0 *)*(s32 *)((u8 *)a0 + 0x20))->head.unk10.w.unk12.u & 0xFFF);
     r = (s16)a1;
     sp18.unk2 = sp10.unk2;
     sp18.unk0 = sp10.unk0 - ((t * r) >> 12);
-    t = rcos(((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u & 0xFFF);
+    t = rcos(((Unkstruct_8001C9D0 *)*(s32 *)((u8 *)a0 + 0x20))->head.unk10.w.unk12.u & 0xFFF);
     sp18.unk4 = sp10.unk4 - ((t * r) >> 12);
     if ((func_80133784(1, &sp10, (s32)&sp18) & 0x8000) == 0) {
-        t = rsin(((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u & 0xFFF);
-        sp10.unk0 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - ((t * 8) >> 12);
-        sp10.unk2 = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x10;
-        t = rcos(((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u & 0xFFF);
-        sp10.unk4 = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - ((t * 8) >> 12);
+        t = rsin(((Unkstruct_8001C9D0 *)*(s32 *)((u8 *)a0 + 0x20))->head.unk10.w.unk12.u & 0xFFF);
+        sp10.unk0 = a0->unk4.i.hi.u - ((t * 8) >> 12);
+        sp10.unk2 = a0->unk8.i.hi.u - 0x10;
+        t = rcos(((Unkstruct_8001C9D0 *)*(s32 *)((u8 *)a0 + 0x20))->head.unk10.w.unk12.u & 0xFFF);
+        sp10.unk4 = a0->unkC.i.hi.u - ((t * 8) >> 12);
         sp18.unk0 = sp10.unk0;
         sp18.unk2 = sp10.unk2 + 0x20;
         sp18.unk4 = sp10.unk4;
@@ -30,7 +30,7 @@ s32 SHARED_FN(s32 a0, s32 a1) {
             return 0;
         }
     }
-    CAST_WIDTH(s32, a0, 0x4) = CAST_WIDTH(s32, a0, 0x38);
-    CAST_WIDTH(s32, a0, 0xC) = *(s32 *)(a0 + 0x40);
+    CAST_WIDTH(s32, (u8 *)a0, 0x4) = CAST_WIDTH(s32, (u8 *)a0, 0x38);
+    CAST_WIDTH(s32, (u8 *)a0, 0xC) = *(s32 *)((u8 *)a0 + 0x40);
     return 1;
 }

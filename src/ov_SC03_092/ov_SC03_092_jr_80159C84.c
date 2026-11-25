@@ -1025,7 +1025,7 @@ extern s32 func_8016158C(void *a0);
 extern void func_8015BE04(s32 *a0);
 extern void func_80157BC8(s32 a0);
 extern void func_80157CCC(s32 a0);
-extern void func_80157DC4(void *a0);
+extern void func_80157DC4(Unkstruct_80126B58 *a0);
 extern void func_80157FC4(void *a0);
 extern void func_80157D74(u16 *a0);
 extern void (*D_8018704C[])(void);
@@ -1372,7 +1372,7 @@ after_b4c:
 
 #include "../shared/ov/func_8015A1FC.h"
 
-extern void func_8015A264(void *a0);
+extern void func_8015A264(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8015A230.h"
 
 

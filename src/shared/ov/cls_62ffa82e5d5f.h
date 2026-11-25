@@ -2,31 +2,31 @@
  * exemplar src/ov_SC06_033/ov_SC06_033_jr_8018D98C.c:3700 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 3, markers 0 */
 void SHARED_FN(s32 a0)
 {
-    s32 s0;
+    Unkstruct_801202A0 *s0;
     s32 v0;
     s32 v1;
 
     s0 = a0;
     v0 = ((s32 (*)(s32))func_8012CBCC)(a0);
     if (v0 != 0) {
-        ((Unkstruct_801202A0 *)s0)->unkFC.s = -CAST_SIGN(u16, s0, 0xFC);
-        ((Unkstruct_801202A0 *)s0)->unkFE.s = -CAST_SIGN(u16, s0, 0xFE);
-        ((Unkstruct_801202A0 *)s0)->extD.kcls_62ffa82e5d5f.unk100 = -CAST_SIGN(u16, s0, 0x100);
+        s0->unkFC.s = -CAST_SIGN(u16, (u8 *)s0, 0xFC);
+        s0->unkFE.s = -CAST_SIGN(u16, (u8 *)s0, 0xFE);
+        s0->extD.kcls_62ffa82e5d5f.unk100 = -CAST_SIGN(u16, (u8 *)s0, 0x100);
         if (v0 & 0x8000) {
-            CAST_WIDTH(s32, s0, 0x10) = -CAST_WIDTH(s32, s0, 0x10);
-            CAST_WIDTH(s32, s0, 0x18) = -CAST_WIDTH(s32, s0, 0x18);
+            CAST_WIDTH(s32, (u8 *)s0, 0x10) = -CAST_WIDTH(s32, (u8 *)s0, 0x10);
+            CAST_WIDTH(s32, (u8 *)s0, 0x18) = -CAST_WIDTH(s32, (u8 *)s0, 0x18);
         }
         if (v0 & 0x6000) {
-            ((Unkstruct_801202A0 *)s0)->unk14.val = -8;
+            s0->unk14.val = -8;
         }
     }
 
-    ((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.w.unk10.u += CAST_SIGN(u16, s0, 0xFC);
-    ((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.w.unk12.u += CAST_SIGN(u16, s0, 0xFE);
-    *(u16 *)(((Unkstruct_801202A0 *)s0)->unk20.p + 0x14) += CAST_SIGN(u16, s0, 0x100);
+    ((Unkstruct_8001C9D0 *)*(s32 *)((u8 *)s0 + 0x20))->head.unk10.w.unk10.u += CAST_SIGN(u16, (u8 *)s0, 0xFC);
+    ((Unkstruct_8001C9D0 *)*(s32 *)((u8 *)s0 + 0x20))->head.unk10.w.unk12.u += CAST_SIGN(u16, (u8 *)s0, 0xFE);
+    *(u16 *)(s0->unk20.p + 0x14) += CAST_SIGN(u16, (u8 *)s0, 0x100);
 
-    v1 = ((Unkstruct_801202A0 *)s0)->unk1C.s - 1;
-    ((Unkstruct_801202A0 *)s0)->unk1C.s = v1;
+    v1 = s0->unk1C.s - 1;
+    s0->unk1C.s = v1;
     if (v1 < 0x10) {
         if (v1 == 0) {
             guess_FreeActor((void *)s0);

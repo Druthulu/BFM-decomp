@@ -5,16 +5,16 @@ void SHARED_FN(s32 arg0)
     extern s32 rand(void);
     extern void func_8012B200(u8 *a0);
 
-    s32 rec;
+    Unkstruct_801202A0 *rec;
     s32 r;
     s32 n;
 
     rec = arg0;
     r = rand();
-    ((Unkstruct_801202A0 *)rec)->extD.kcls_640487f29081.unk104 = CAST_SIGN(u16, rec, 0xFC);
+    rec->extD.kcls_640487f29081.unk104 = CAST_SIGN(u16, (u8 *)rec, 0xFC);
     func_8012B200((u8 *)rec);
     n = rand();
-    ((Unkstruct_801202A0 *)rec)->unk1C.s = n % 60 + 0x78;
-    ((Unkstruct_801202A0 *)rec)->unkFE.s = (s16)r % 32 + 0xA;
-    ((Unkstruct_801202A0 *)rec)->unk2.s = 2;
+    rec->unk1C.s = n % 60 + 0x78;
+    rec->unkFE.s = (s16)r % 32 + 0xA;
+    rec->unk2.s = 2;
 }

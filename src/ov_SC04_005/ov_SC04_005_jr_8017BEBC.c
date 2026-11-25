@@ -899,7 +899,7 @@ extern s32 func_801659DC(u8 *a0);
 extern s32 func_801554B8(void *arg0);
 extern void func_801555F4(void *a0);
 extern void func_80155518(s32 *a0);
-extern void func_80155580(void *a0);
+extern void func_80155580(Unkstruct_80126B58 *a0);
 extern void (*D_80189964[])(void);
 extern s32 func_80161104(void);
 extern void func_801555F4(void *);
@@ -6778,7 +6778,7 @@ void func_80182B7C(s32 a0) {
 
 extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
 extern s32 guess_DistSqToPlayer(s32 a0);
-extern s32 func_8018259C(s32 a0, s32 a1);
+extern s32 func_8018259C(Unkstruct_801202A0 *a0, s32 a1);
 extern u8 D_801AD498[];
 extern u8 D_801AD540[];
 extern u8 D_801AD648[];

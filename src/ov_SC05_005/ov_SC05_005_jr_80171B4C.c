@@ -772,7 +772,7 @@ extern s32 func_80153800(s32 a0);
 extern void func_801522CC(s32 a0);
 extern void func_80152254(s32 *a0);
 extern void (*D_80184198[])(void);
-extern void func_80152370(void *a0);
+extern void func_80152370(Unkstruct_80126B58 *a0);
 extern void func_801523F4(s32 a0);
 extern void func_801523AC(s32 a0);
 extern void func_8001382C(s32 a0, void *a1, void *a2);
@@ -904,7 +904,7 @@ extern s32 func_801659DC(u8 *a0);
 extern s32 func_801554B8(void *arg0);
 extern void func_801555F4(void *a0);
 extern void func_80155518(s32 *a0);
-extern void func_80155580(void *a0);
+extern void func_80155580(Unkstruct_80126B58 *a0);
 extern void (*D_801842B0[])(void);
 extern s32 func_80161104(void);
 extern void func_801555F4(void *);
@@ -1137,7 +1137,7 @@ extern void func_80159BE4(s32 arg0);
 extern void func_8015A1C8(s32 a0);
 extern void func_8015A2D8(s32);
 extern void func_8015A1FC(s32 *a0);
-extern void func_8015A264(void *a0);
+extern void func_8015A264(Unkstruct_80126B58 *a0);
 extern void func_8015A230(s32 *a0);
 extern void (*D_80184C2C[])(void);
 extern void func_8015A2A0(s32 a0);
@@ -2085,7 +2085,7 @@ extern void func_801704B0(void *a0);
 extern void func_8017051C(void *a0);
 extern void func_801704EC(u8 *a0);
 extern void (*D_80185930[])(void);
-extern void func_80170548(void *a0);
+extern void func_80170548(Unkstruct_80126B58 *a0);
 extern void func_801705C0(u8 *a0);
 extern void func_80170584(u8 *a0);
 extern void func_801705C0(u8 * a0);
@@ -2154,7 +2154,7 @@ extern void func_80170EFC(void *a0);
 extern void func_80170F74(void *a0);
 extern void func_80170F38(u8 *a0);
 extern void (*D_80185988[])(void);
-extern void func_80170FB0(void *a0);
+extern void func_80170FB0(Unkstruct_80126B58 *a0);
 extern void func_80171028(void *a0);
 extern void func_80170FEC(u8 *a0);
 extern void (*D_80185990[])(void);
@@ -2185,7 +2185,7 @@ extern void func_8017129C(int param_1);
 extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_80171384(void *a0);
 extern void (*D_801859B0[])(void);
-extern void func_801714E4(void *a0);
+extern void func_801714E4(Unkstruct_80126B58 *a0);
 extern void func_8017162C(void *a0);
 extern void func_80171520(s32 a0);
 extern void func_801716AC(s32 a0, void *a1, s32 *a2);
@@ -2312,7 +2312,7 @@ extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_Activ
 
 #include "../shared/ov/func_80172760.h"
 
-extern s32 func_801727D0(void *a0);
+extern s32 func_801727D0(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80172780.h"
 
 

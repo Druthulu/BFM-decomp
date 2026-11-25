@@ -2505,7 +2505,7 @@ extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_800D23D0(void *a0);
 extern void RotMatrixYXZ(void *a0, void *a1);
 extern void func_8016E460(void *arg0, void *arg1);
-extern void func_8016E5B8(void *a0);
+extern void func_8016E5B8(Unkstruct_80126B58 *a0);
 extern void func_8016E778(int param_1);
 extern void func_8016E688(void *a0);
 extern void func_8016E6E4(s32 a0);

@@ -6250,7 +6250,7 @@ void func_80183C7C(void *arg0) {
 
 extern s32 guess_TickWaitTimer(s32 a0);
 extern void func_801839C8(s32 a0);
-extern void func_80183680(s32 a0);
+extern void func_80183680(Unkstruct_801202A0 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
 void func_80183C84(void *a0) {

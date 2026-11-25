@@ -2639,7 +2639,7 @@ extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E460(void *arg0, void *arg1);
-extern void func_8016E5B8(void *a0);
+extern void func_8016E5B8(Unkstruct_80126B58 *a0);
 extern void func_8016E778(int param_1);
 extern void func_8016E688(void *a0);
 extern void func_8016E6E4(s32 a0);
