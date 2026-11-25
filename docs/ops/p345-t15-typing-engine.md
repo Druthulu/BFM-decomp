@@ -167,6 +167,8 @@ kept, wall, pending).
   are scanned too (were missed: walk extern_fns only).
 - Heads: an indented head (share_body) matches signature_change --body (`^[ \t]*`); a K&R head (`t_kr_ansi`) becomes its ANSI head
   with the param typed when every parameter is a word (narrow / float -> pending `K&R head: non-word parameter (…)`, promoted).
+  T22.c6: t_shared_fn_decls reads a K&R SHARED_FN head through `t_kr_ansi` too (was `head unreadable`: the instances' declarations
+  left, a new DECL-PARAM lie at sig_check, pass 2 batch 03).
 - Name unit (gap 1, `t_name_unit`): a SHARED_FN instance declared in a file reaching other binaries (t_shared_fn_decls `left … reaches`)
   -> one unit over the closure of names (every instance name of every SHARED_FN body of a name) and bodies (C definitions + headers),
   each body planned `--type T` with `_decls=False`, then parameter i of every declaration of every name (`t_respell_decl_param`).
