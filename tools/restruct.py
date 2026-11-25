@@ -8908,6 +8908,10 @@ def t_shared_fn_decls(hdr, old, new, files, w, log, wide=None):
             sp = _t_param_spans(mk, m.end() - 1)
             if sp and re.match(r"\s*\{", mk[sp[-1][1] + 1:sp[-1][1] + 200]):
                 return [text[a:b].strip() for a, b in sp]
+            br = mk.find("{", m.end())                                  # T22.c6: a K&R head (t_plan typed it via t_kr_ansi)
+            kr = t_kr_ansi(mk, m.start(), br, "SHARED_FN") if br > 0 else None
+            if isinstance(kr, dict):
+                return [f"{t} {n}" for t, n in kr["parts"]]
         return None
     po, pn = head(old), head(new)
     if po is None or pn is None or len(po) != len(pn):
@@ -11040,7 +11044,10 @@ def type_selftest(ok):
               "shared/mp.h": "extern void func_M(void *a0);\n",
               "ov/mi.c": "#include \"common.h\"\n\n#define SHARED_FN func_M\n#include \"../shared/mb.h\"\n#undef SHARED_FN\n",
               "ov/mc.c": "#include \"common.h\"\n#include \"../shared/mp.h\"\n",
-              "ov2/mo.c": "#include \"common.h\"\n#include \"../shared/mp.h\"\n"}
+              "ov2/mo.c": "#include \"common.h\"\n#include \"../shared/mp.h\"\n",
+              "shared/kb.h": "void SHARED_FN(a0)\nvoid *a0;\n{\n    ((TTyp_A *)a0)->unk4 = 1;\n}\n",
+              "ov/ki.c": "#include \"common.h\"\n\n#define SHARED_FN func_K\n#include \"../shared/kb.h\"\n#undef SHARED_FN\n",
+              "ov/kc.c": "#include \"common.h\"\nextern void func_K(void *a0);\n"}
         g4 = {}
         for k, txt in G4.items():
             (dirp / k).write_text(txt)
@@ -11051,7 +11058,7 @@ def type_selftest(ok):
         _canon_alias = (canon_fx, {"TTyp_AA": "TTyp_A"})
         _walk = dict(results=res_4, tu_aliases=als_4)
         _t_inc = (als_4, {g4["shared/nb.h"]: [g4["ov/ni.c"]], g4["shared/np.h"]: [g4["ov/ni.c"], g4["ov2/no.c"]],
-                          g4["shared/mb.h"]: [g4["ov/mi.c"]], g4["shared/mp.h"]: [g4["ov/mc.c"], g4["ov2/mo.c"]]})
+                          g4["shared/mb.h"]: [g4["ov/mi.c"]], g4["shared/mp.h"]: [g4["ov/mc.c"], g4["ov2/mo.c"]], g4["shared/kb.h"]: [g4["ov/ki.c"]]})
         Pa4 = t_plan(f"{g4['ov/fa.c']}:ft_al:a0")
         ok("T gap 4: a typedef alias is its canonical struct: one type, `((TTyp_AA *)a0)->f` -> `a0->f`",
            not Pa4["blocked"] and Pa4["type"] == "TTyp_A" and "void ft_al(TTyp_A *a0) {\n    a0->unk4 = 1;\n    a0->unk0 = 2;\n"
@@ -11098,6 +11105,11 @@ def type_selftest(ok):
            and any("mp.h left, not visible" in x for x in Pw4["log"])
            and not Pu4["blocked"] and not any(e[0] == "name unit" for e in Pu4["edits"]) and any("does not clash" in x for x in Pu4["log"]),
            str(Pv4["edits"]) + str(Pv4["pending"]) + str(Pw4["edits"]) + str(Pw4["pending"]) + str(Pw4["log"])[-400:])
+        _t_ext_idx = (_walk, {"func_K": [g4["ov/kc.c"]]})
+        Pk6 = t_plan(f"{g4['shared/kb.h']}:SHARED_FN:a0")
+        ok("T T22.c6: a K&R SHARED_FN head typed -> its instance's same-binary declarations respelled too (was: head unreadable, a DECL-PARAM lie)",
+           not Pk6["blocked"] and "void SHARED_FN(TTyp_A *a0)" in Pk6["files"].get(g4["shared/kb.h"], "")
+           and Pk6["files"].get(g4["ov/kc.c"], "").endswith("extern void func_K(TTyp_A *a0);\n"), str(Pk6["pending"]) + str(Pk6["log"])[-300:])
         _t_ext_idx = (_walk, {"func_N": [g4["shared/np.h"]]})
         _t_name_idx = (als_4, ({"func_N": {g4["shared/nb.h"]}}, {g4["shared/nb.h"]: {"func_N"}}, {"func_N": [g4["ov2/no.c"]]}))
         ok("T gap 1: a name-wide unit types every body of the name (the other binary's C body) and the shared prototype",
