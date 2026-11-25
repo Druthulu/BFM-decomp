@@ -115,9 +115,13 @@ class Batch:
             self.info["sig_check"] = [l for l in sc.splitlines() if re.match(r"(failed cites|unused rows|unledgered disagreements) \d", l)]
         self.run("type_census", [PY, "tools/type_census.py", "-j", "16", "--check", "--check-structs", "--check-casts", "--residue", "--sites"])
         self.run("st_write", [PY, "tools/struct_twins.py", "--write"])
-        if any(p.startswith("include/") for p in ch):
+        # every batch (C0689): a src-only batch also moves types (a member insertion, a typedef alias between programs)
+        rc, _ = self.run("ghidra_check", [PY, "tools/ghidra_types.py", "--check"], ok_rc=(0, 1))
+        self.info["ghidra"] = ["current"]
+        if rc:
             self.run("ghidra_write", [PY, "tools/ghidra_types.py", "--write"])
-            self.run("ghidra_check", [PY, "tools/ghidra_types.py", "--check"])
+            self.run("ghidra_recheck", [PY, "tools/ghidra_types.py", "--check"])
+            self.info["ghidra"] = ["stale -> --write, --check OK"]
         self.run("lever", [PY, "tools/lever_census.py", "--check", "--strict", "--residue", "config/lever_residue.tsv", "-j", "16", "--quiet"])
         bins = self.bins(ch)
         self.info["binaries"] = [str(len(bins))]

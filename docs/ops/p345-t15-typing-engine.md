@@ -94,7 +94,7 @@ kept, wall, pending).
       config/lying_exceptions.tsv). `struct_twins --sources` needs `build/sig_evidence/census.jsonl`: run sig_evidence first.
    3. `type_census.py -j 16 --check --check-structs --check-casts --residue --sites` OK (`tools/run.sh --bg`).
    4. `struct_twins.py --write` alone (C0539).
-   5. include/ changed: `ghidra_types.py --write`, then `--check`.
+   5. Every batch: `ghidra_types.py --check`; stale -> `--write`, then `--check` (src-only batches move types too, C0689).
    6. `lever_census.py --check --strict --residue config/lever_residue.tsv -j 16 --quiet` rc 0.
    7. Rule T2: `restruct.py --rung S --residue --forms P,I,X,M --only <bin> --label <l>`, `--residue --restamp …`,
       `--check-residue --forms P,I,X,M --only <bin>` -> uncovered 0.
@@ -144,7 +144,7 @@ kept, wall, pending).
   cached; canon_types re-read only for a canonical header). Was a full walk_all + includers + canon: 44 s; now 2.4 s for 100 files.
 - `PY tools/type_batch.py --keys FILE --label L [-j 16] [--task T<n>.c<k> --msg "<line>"]`: the procedure's steps 2-9 in one
   command (precondition: step 1 green, tree clean): dry run, sources/gate BEFORE, --write, R22, sig_evidence + --check (new
-  DECL-PARAM counted), type_census, struct_twins --write, ghidra (include/ changed), lever_census, residue/restamp/check-residue
+  DECL-PARAM counted), type_census, struct_twins --write, ghidra --check (stale: --write, --check), lever_census, residue/restamp/check-residue
   on the touched binaries, sources after, `--gate --write-ratchet` (green: no FAIL but `ratchet stale`), commit (struct-map.md
   restored). Stops at the first red; one summary block; logs `<logs>/<label>_<step>.log`. `make clean` (R22) deletes
   build/sig_evidence/: run `sig_evidence.py -j 16` before a batch that starts right after one.
