@@ -657,7 +657,26 @@ def canon_types():
             for n in d["names"]:
                 out[n] = (d, res, fm)
         _canon = out
+        global _canon_alias
+        al = {a: d_["alias_of"] for a, d_ in defs.items() if d_.get("kind") == "alias" and not d_.get("alias_stars") and not d_.get("alias_dims")}
+        _canon_alias = (out, al)
     return _canon
+
+
+_canon_alias = (None, {})    # T22.c4: (the canon_types dict it belongs to, {typedef alias name: aliased name})
+
+
+def canon_alias(t):
+    """T22.c4 (gap 4): a typedef alias `typedef C A;` (no stars, no dims; chains followed) of a canonical struct C -> C; else t. The
+    alias is the same C type: `((A *)b)->f` and `b->f` on a `C *b` are one access."""
+    c = canon_types()
+    if _canon_alias[0] is not c:
+        return t
+    seen, cur = set(), t
+    while cur not in c and cur in _canon_alias[1] and cur not in seen:
+        seen.add(cur)
+        cur = sl._norm_type(_canon_alias[1][cur])
+    return cur if cur in c else t
 
 
 def type_visible(tu, tname):
@@ -2421,7 +2440,7 @@ def signature_change(callee, signature, label, calib_id, log, pool=None, body_fi
     if body_file:
         body_text = pathlib.Path(body_file).read_text(errors="surrogateescape")
         bm = dl.same_len_mask(body_text)
-        heads = [m for m in re.finditer(r"(?m)^([A-Za-z_][\w \t*]*?)\b" + re.escape(callee) + r"\s*\(([^{;]*)\)\s*\{", bm)]
+        heads = [m for m in re.finditer(r"(?m)^[ \t]*([A-Za-z_][\w \t*]*?)\b" + re.escape(callee) + r"\s*\(([^{;]*)\)\s*\{", bm)]  # T22.c4: an indented head (share_body)
         if len(heads) != 1:
             sys.exit(f"restruct: --body {body_file} must define {callee} exactly once (found {len(heads)})")
         signature = f"{heads[0].group(1).strip()} {callee}({heads[0].group(2)})"
@@ -8611,6 +8630,25 @@ def t_slot_types(masked, callee, i):
     return out
 
 
+_t_hslot = {}                # T22.c4: {(header, callee, i, includer text hashes): slot types} (t_header_slot_types)
+
+
+def t_header_slot_types(rel, callee, i):
+    """(T22.c4, gap 3) A header body's callee slot i, placed by its includers: the slot types of every declaration of `callee` in every
+    includer TU of the header (t_slot_types on each; a header body sees the declarations its includers make before the #include)."""
+    incs = sorted(t_includers(walk()).get(rel, ()))
+    texts = []
+    for t in incs:
+        try:
+            texts.append((REPO / t).read_text(errors="surrogateescape"))
+        except OSError:
+            continue
+    k = (rel, callee, i, tuple(hash(x) for x in texts))
+    if k not in _t_hslot:
+        _t_hslot[k] = [x for tx in texts if callee in tx for x in t_slot_types(dl.same_len_mask(tx), callee, i)]
+    return _t_hslot[k]
+
+
 def _t_enclosing_call(masked, p, lo):
     """(callee, arg index) of the call whose argument list holds position p, else (None, None)."""
     depth, commas = 0, 0
@@ -8637,9 +8675,13 @@ def _t_use_rx(base):
     return re.compile(r"(?<![\w.$])(?<!->)" + re.escape(base) + (r"\b" if re.search(r"\w$", base) else ""))
 
 
-def t_noncast(masked, d, base, tname, s0, s1, covered, skip):
+def t_noncast(masked, d, base, tname, s0, s1, covered, skip, old=None, rel=None):
     """The base's non-cast uses in masked[s0:s1] (positions inside `covered` spans — respelled sites — and the `skip` positions are not
-    uses): (edits [(pos, end, repl)], keeps n, pending ['non-cast <what> <line>'])."""
+    uses): (edits [(pos, end, repl)], keeps n, pending ['non-cast <what> <line>']). T22.c4 (gap 5): `old` = the base's declared type
+    before the retype; the base as a kept-cast macro's pointer `CAST_*(T, b, k)` (`*(T *)((p) + (k))`) is respelled `(u8 *)b` when
+    `old` is byte-scaled (an integer, `void *`, `u8 *` / `s8 *`: `(b) + (k)` was a byte offset — the same address, the macro stays);
+    else (or old None) pending `kept-macro`. `rel` a header body (SHARED_FN): a callee with no declaration in it is placed by its
+    includers' declarations (t_header_slot_types)."""
     want = {"void *", tname + " *"}
     edits, keeps, pend = [], 0, []
     line = lambda q: masked.count("\n", 0, q) + 1
@@ -8687,11 +8729,16 @@ def t_noncast(masked, d, base, tname, s0, s1, covered, skip):
                 keeps += 1                                              # M2C_FIELD casts its base to `s8 *` itself
                 continue
             if callee in tc.KEPT_MACROS:
+                if callee.startswith("CAST_") and i == 1 and old and t_byte_scaled(old):
+                    edits.append((p, e, f"(u8 *){base}"))
+                    continue
                 what = f"kept-macro {callee}"
             elif not callee or callee in T_NOT_TYPES:
                 what = "other"
             else:
                 ts = t_slot_types(masked, callee, i)
+                if not ts and rel and rel.endswith(".h"):
+                    ts = t_header_slot_types(rel, callee, i)
                 if ts and all(t in want for t in ts):
                     keeps += 1
                     continue
@@ -8717,6 +8764,15 @@ def t_noncast(masked, d, base, tname, s0, s1, covered, skip):
             what = "other"
         pend.append(f"non-cast {what} {line(p)}")
     return edits, keeps, pend
+
+
+def t_byte_scaled(t):
+    """(pure, T22.c4) `b + k` on a b declared t adds k bytes: an integer scalar, `void *`, a 1-byte pointee (`u8 *`, `s8 *`, `char *`)."""
+    t = re.sub(r"\s*\*", " *", sl._norm_type(t)).strip()
+    if t.endswith("*"):
+        return t in ("void *", "u8 *", "s8 *", "char *", "unsigned char *", "signed char *")
+    sc = sl.scalar_of(t)
+    return bool(sc) and sc[1] in ("s", "u")
 
 
 def t_insert_members(text, rel, tname, needs):
@@ -8829,12 +8885,23 @@ def t_extern_files(name):
     return _t_ext_idx[1].get(name, [])
 
 
-def t_shared_fn_decls(hdr, old, new, files, w, log):
+def t_word_spelling(pt):
+    """(pure, T22.c4) An untyped word spelling of a parameter (`ty()` form, stars packed): a 4-byte integer, or a pointer to void / a
+    scalar (`s32`, `void*`, `s32*`). A declaration spelling one of these against a definition now typed `T *` is a new DECL-PARAM row
+    (c3: `s32 param_1`, `s32 a0` vs `void* a0`, block-scope and other-binary externs); a struct pointer of another type is a lie, left."""
+    b = pt.rstrip("*").strip()
+    if pt.endswith("*"):
+        return b == "void" or b in sl.SCALARS
+    sc = sl.SCALARS.get(b)
+    return bool(sc) and sc[0] == 4 and sc[1] in ("s", "u")
+
+
+def t_shared_fn_decls(hdr, old, new, files, w, log, wide=None):
     """T22.c2 (C0628/C0684): a SHARED_FN body's head retyped (hdr's text old -> new): every declaration of every instance function
     (t_shared_instances) in the files of the includers' binaries (all files for a main/resident includer) respelled at the retyped
     parameter(s), inside the unit (`files`, updated in place) — so the unit compiles (a declaration in the judged TU was `conflicting
-    types`) and sig_evidence finds no new DECL-PARAM row. Only a parameter spelled the old type is respelled; one spelled otherwise
-    (a lie sig_evidence lists already) is left and logged. Was: c1's fixdecl.py after every --write."""
+    types`) and sig_evidence finds no new DECL-PARAM row. Only a parameter spelled the old type or (T22.c4) an untyped word
+    (t_word_spelling) is respelled; one spelled otherwise (a struct pointer: a lie sig_evidence lists already) is left and logged. Was: c1's fixdecl.py after every --write."""
     def head(text):
         mk = dl.same_len_mask(text)
         for m in re.finditer(r"\bSHARED_FN\s*\(", mk):
@@ -8854,7 +8921,7 @@ def t_shared_fn_decls(hdr, old, new, files, w, log):
         bins = {a_ for t in incs for a_ in (w["tu_aliases"].get(t) or ())}
         fleet = any(t.count("/") == 1 or t.startswith("src/resident/") for t in incs)
         n, nf, left = 0, 0, []
-        for rel in t_extern_files(name):
+        for rel in sorted(set(t_extern_files(name)) | set(incs)):      # T22.c4: an includer's own prototype without `extern`
             if not fleet:
                 rb = set(w["tu_aliases"].get(rel, ()))
                 if rel.startswith("src/shared/"):
@@ -8862,6 +8929,8 @@ def t_shared_fn_decls(hdr, old, new, files, w, log):
                 if not rb or not rb <= bins:
                     if rb & bins:
                         left.append(f"{rel} (reaches {len(rb - bins)} other binaries)")   # its other binaries' instance is not this body
+                        if wide is not None:
+                            wide.add(name)                                            # T22.c4: the name-wide unit (t_name_unit)
                     continue
             text = files.get(rel) or (REPO / rel).read_text(errors="surrogateescape")
             mk = dl.same_len_mask(text)
@@ -8878,7 +8947,7 @@ def t_shared_fn_decls(hdr, old, new, files, w, log):
                     pt = ty(part)
                     if pt == nt:
                         continue
-                    if pt != ot:
+                    if pt != ot and not t_word_spelling(pt):
                         left.append(f"{rel}:{ln}")
                         continue
                     dm = PARAM_DECL.match(part) if re.search(r"[\s*]", part.strip()) else None
@@ -8892,12 +8961,159 @@ def t_shared_fn_decls(hdr, old, new, files, w, log):
     return files
 
 
-def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None):
+_t_name_idx = (None, None)   # T22.c4: (walk tu_aliases, ({instance name: {SHARED_FN header}}, {header: {instance name}}, {fn name: [defining rel]}))
+T_NAME_CAP, T_BODY_CAP = 100, 200   # T22.c4: a name-wide unit's closure caps (names, bodies); over -> pending
+
+
+def t_name_index():
+    """T22.c4: ({instance name: {header}}, {header: {instance name}}, {name: [rel defining it]}) over the base walk, once per walk: every
+    includer of a src/shared header read once for its `#define SHARED_FN name` / `#include` pairs (t_shared_instances' rule)."""
+    global _t_name_idx
+    w = walk() if _walk is None else _walk
+    if _t_name_idx[0] is not w["tu_aliases"]:                          # an edit never changes an #include or a definition's name
+        inc = t_includers(w)
+        hdrs = {h for h in inc if h.startswith("src/shared/") and h.endswith(".h")}
+        by_name, by_hdr = collections.defaultdict(set), collections.defaultdict(set)
+        for t in sorted({t for h in hdrs for t in inc[h]}):
+            try:
+                raw = (REPO / t).read_text(errors="surrogateescape")
+            except OSError:
+                continue
+            if "SHARED_FN" not in raw:
+                continue
+            cur = None
+            for m in SHARED_FN_INC_RX.finditer(raw):
+                if m.group(1):
+                    cur = m.group(1)
+                elif m.group(2):
+                    cur = None
+                elif cur:
+                    h = next((c for c in (os.path.normpath(os.path.join(os.path.dirname(t), m.group(3))), "src/" + m.group(3)) if c in hdrs), None)
+                    if h:
+                        by_name[cur].add(h)
+                        by_hdr[h].add(cur)
+        defs = collections.defaultdict(list)
+        for rel, r in w["results"].items():
+            for f in (r or {}).get("fndefs", []):
+                if f["fn"] != "SHARED_FN":
+                    defs[f["fn"]].append(rel)
+        _t_name_idx = (w["tu_aliases"], (by_name, by_hdr, defs))
+    return _t_name_idx[1]
+
+
+def t_respell_decl_param(text, name, i, T, olds, left, rel):
+    """(T22.c4) `text` with parameter i of every declaration of `name` spelled `T *` (its name kept) where it reads an untyped word
+    (t_word_spelling) or one of `olds` (the bodies' old types, `ty()` form); a struct pointer of another type / a short list -> `left`."""
+    ty = lambda p: re.sub(r"\s*\*\s*", "*", _sig_key("void", p)[1][0])
+    nt = ty(T + " *")
+    mk = dl.same_len_mask(text)
+    edits = []
+    for (s, e, ln, _, _, _) in decl_sites(mk, name):
+        hm = re.search(r"\b" + re.escape(name) + r"\s*\(", mk[s:e])
+        sp = _t_param_spans(mk, s + hm.end() - 1) if hm else None
+        if not sp or len(sp) <= i:
+            left.append(f"{rel}:{ln}")
+            continue
+        a, b = sp[i]
+        part = text[a:b]
+        pt = ty(part)
+        if pt == nt:
+            continue
+        if pt not in olds and not t_word_spelling(pt):
+            left.append(f"{rel}:{ln}")
+            continue
+        dm = PARAM_DECL.match(part) if re.search(r"[\s*]", part.strip()) else None
+        edits.append((a + len(part) - len(part.lstrip()), a + len(part.rstrip()), f"{T} *{dm.group(3) if dm else ''}".rstrip()))
+    return (compose_text(text, edits) if edits else text), len(edits)
+
+
+def t_name_unit(P, names0, keys, inner):
+    """T22.c4 (gap 1, C0686): a SHARED_FN param retype whose instance name N is declared in a file reaching binaries where N is another
+    body (a shared `func_*.h` prototype: `conflicting types`) -> ONE unit over every body of N: the closure of names (N, every instance
+    name of every SHARED_FN body of a name in it) and bodies (every C definition and SHARED_FN header of a name), each body's parameter
+    i planned with --type T (no declarations: `_decls=False`), then parameter i of every declaration of every name respelled (the header
+    prototype, every extern, file and block scope). Every body's casts must agree on T, else pending `name bodies disagree: A/B`; any
+    body blocked -> pending `name body <key>: <reason>`. Returns (compose, unit keys [(key, plan)]) or a pending reason (str). Such a unit
+    is over T_HDR_RECS_CAP: UNJUDGED in a dry run, scratch_cmp alone at --write."""
+    tu, fn, base, T = P["tu"], P["fn"], P["base"], P["type"]
+    w = walk()
+    own = next((f for f in w["results"].get(tu, {}).get("fndefs", []) if f["fn"] == fn), None)
+    if own is None or base not in (own.get("pnames") or []):
+        return "name unit: parameter index unreadable"
+    i = own["pnames"].index(base)
+    by_name, by_hdr, defs = t_name_index()
+    names, bodies = set(), {(tu, fn): None}
+    q = sorted(set(names0) | by_hdr.get(tu, set()))
+    while q:
+        N = q.pop()
+        if N in names:
+            continue
+        names.add(N)
+        for rel in defs.get(N, ()):
+            bodies.setdefault((rel, N), None)
+        for h in sorted(by_name.get(N, ())):
+            if (h, "SHARED_FN") not in bodies:
+                bodies[(h, "SHARED_FN")] = None
+                q += sorted(by_hdr.get(h, set()) - names)
+        if len(names) > T_NAME_CAP or len(bodies) > T_BODY_CAP:
+            return f"name unit: closure over {T_NAME_CAP} names / {T_BODY_CAP} bodies ({len(names)}/{len(bodies)})"
+    ty = lambda p: re.sub(r"\s*\*\s*", "*", _sig_key("void", p)[1][0])
+    olds, bfiles, unit, disagree = set(), {}, [], set()
+    for (rel, f) in sorted(bodies):
+        fd = next((x for x in w["results"].get(rel, {}).get("fndefs", []) if x["fn"] == f), None)
+        if fd is None:
+            return f"name body {rel}:{f}: definition unreadable"
+        pn = fd.get("pnames") or []
+        if len(pn) <= i or not pn[i]:
+            return f"name body {rel}:{f}: no parameter {i}"
+        if fd.get("params") and not fd.get("kr"):
+            ps = sl._split_top(fd["params"], ",")
+            if len(ps) > i:
+                olds.add(ty(ps[i]))
+        if (rel, f) == (tu, fn):
+            continue
+        bkey = f"{rel}:{f}:{pn[i]}"
+        Pb = t_plan(bkey, T, keys, _text=bfiles.get(rel), _decls=False)
+        if Pb["blocked"]:
+            m = re.match(r"--type \S+ != cast type (\S+)", Pb["pending"][0] if Pb["pending"] else "")
+            if m:
+                disagree.add(m.group(1))
+                continue
+            return f"name body {bkey}: {Pb['pending'][0] if Pb['pending'] else 'blocked'}"
+        if set(Pb["files"]) - {rel}:
+            return f"name body {bkey}: edits outside its file ({sorted(set(Pb['files']) - {rel})[:2]})"
+        bfiles.update(Pb["files"])
+        unit.append((bkey, Pb))
+    if disagree:
+        return f"name bodies disagree: {'/'.join(sorted({T} | disagree))}"
+    decl_files = sorted({r for N in names for r in t_extern_files(N)})
+    P["log"].append(f"name unit {'/'.join(sorted(names)[:4])}{' …' if len(names) > 4 else ''}: {len(names)} name(s), {len(bodies)} "
+                    f"bodies ({len(unit)} retyped), parameter {i} of every declaration in {len(decl_files)} file(s)")
+
+    def compose(sub, macro=True):
+        files = dict(inner(sub, macro))
+        files.update(bfiles)                                            # a body's file: its plan (its declarations respelled below)
+        n, left = 0, []
+        for rel in decl_files:
+            text = files.get(rel) or (REPO / rel).read_text(errors="surrogateescape")
+            for N in sorted(names):
+                if N in text:
+                    text, k = t_respell_decl_param(text, N, i, T, olds, left, rel)
+                    n += k
+            if text != ((REPO / rel).read_text(errors="surrogateescape") if rel not in files else files[rel]) or rel in files:
+                files[rel] = text
+        compose.log = f"name unit: {n} declaration parameter(s) respelled" + (f"; left {len(left)} {left[:3]}" if left else "")
+        return files
+    return compose, unit
+
+
+def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None, _decls=True):
     """One source's plan: dict(key, tu, fn, base, kind, type, decl, edits[(line, old, new)], inserted, pending[], blocked, files{rel: text},
     log[], casts_removed, kept, forms{form: n}). blocked: the source goes to judgment and nothing is edited. T15.c2: `_compose(sub, macro)`
     rebuilds the unit's files with only `sub` of the respelled site edits `_sites` (the rest kept, `_kept_text`) — the second attempt.
     Internal (the kind hooks): _as_local types a ret-of / field / global-copy local as a local; _text plans on that text of the TU;
-    _expr = dict(holder, sites) plans an expression base (field) whose declaration is the struct member's."""
+    _expr = dict(holder, sites) plans an expression base (field) whose declaration is the struct member's. T22.c4: _decls=False plans
+    a param's body only (no declarations, no name unit: t_name_unit's other bodies)."""
     P = dict(key=key, tu=None, fn=None, base=None, kind=None, type=None, decl=None, edits=[], inserted=[], pending=[], blocked=False,
              files={}, log=[], casts_removed=0, kept=0, forms={}, _sites=[], _kept_text={}, _compose=None)
 
@@ -8969,16 +9185,20 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None)
         pt = sl._norm_type(m.group(1))
         if m.start() >= brace and not any(a <= m.start() < b for (a, b) in cspans) and not sl.scalar_of(pt) and pt != "void":
             types.add(pt)
+    al = {t: canon_alias(t) for t in types if canon_alias(t) != t}  # T22.c4 (gap 4): a typedef alias is its canonical struct
+    if al:
+        types = {al.get(t, t) for t in types}
+        P["log"].append("alias " + ", ".join(f"{a} -> {c}" for a, c in sorted(al.items())))
     if len(types) > 1:
         return block(f"2+ cast types ({'/'.join(sorted(types))})")
     if types:
         T = types.pop()
-        if override and override != T:
+        if override and canon_alias(override) != T:
             return block(f"--type {override} != cast type {T}")
     elif override:
-        T = override
+        T = canon_alias(override)
     else:
-        ft = t_flow_types(key, keys)
+        ft = {canon_alias(t) for t in t_flow_types(key, keys)}        # T22.c4: a typedef alias is its canonical struct
         if len(ft) != 1:
             return block("no type" if not ft else f"conflicting flows ({'/'.join(sorted(ft))})")
         T = ft.pop()
@@ -8989,6 +9209,13 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None)
         return block(f"type {T} not visible in {tu}")
     want = T + " *"
     decl = want if _expr else declared_type(masked, d, base, bcls, head_inner) if kind == "param" else (ld[2] if ld else None)
+    kr = None
+    if decl is None and kind == "param" and not _expr:                  # T22.c4: a K&R head -> its ANSI head (word parameters only)
+        kr = t_kr_ansi(masked, h0, brace, fn)
+        if isinstance(kr, str):
+            return block(kr)
+        decl = kr["types"].get(base)
+        P["log"].append(f"K&R head -> ANSI ({', '.join(t + ' ' + n for t, n in kr['parts'])})")
     P["decl"] = _expr["decl"] if _expr else decl
     if decl is None:
         return block("declaration unreadable (K&R head / multi-declarator)")
@@ -9041,7 +9268,7 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None)
     P["kept"] += len(dropped)
     # the non-cast uses
     skip = {ld[1] + len(masked[ld[1]:]) - len(masked[ld[1]:].lstrip())} if ld else set()
-    nedits, _, npend = t_noncast(masked, d, base, T, brace, d_end, [(a, b) for (a, b, *_ ) in sedits], skip)
+    nedits, _, npend = t_noncast(masked, d, base, T, brace, d_end, [(a, b) for (a, b, *_ ) in sedits], skip, old=None if _expr else decl, rel=tu)
     if npend:
         P["pending"] += npend
         P["blocked"] = True
@@ -9050,7 +9277,10 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None)
     P["casts_removed"] = len(sedits)
     P["forms"] = dict(collections.Counter(s["form"] for (_, _, _, s) in sedits))
     # the declaration
-    if decl != want:
+    if kr and decl != want:
+        sp = lambda t, n: f"{t}{'' if t.endswith('*') else ' '}{n}"
+        other.append((kr["span"][0], kr["span"][1], "(" + ", ".join(sp(want if n == base else t, n) for t, n in kr["parts"]) + ")\n"))
+    elif decl != want:
         if kind == "param":
             hm = re.search(r"\b" + re.escape(fn) + r"\s*\(", masked[h0:brace])
             inner, close = tc._paren_body(masked, h0 + hm.end() - 1) if hm else (None, -1)
@@ -9097,7 +9327,7 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None)
             if kt is not None:
                 es.append((e[0], e[1], kt))
         new = compose_text(raw, es)
-        if kind == "param" and decl != want:
+        if kind == "param" and decl != want and _decls:
             body = new[h0:d_end + len(new) - len(raw)]
             tmp = RUN / f"type_tmp_{os.getpid()}"                  # T22.c1: per process (plan workers run in parallel)
             tmp.mkdir(parents=True, exist_ok=True)
@@ -9110,13 +9340,14 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None)
                 with contextlib.suppress(OSError):
                     tmp.rmdir()
             if fn == "SHARED_FN" and tu.endswith(".h") and tu in files:  # T22.c2: the instances' declarations in the unit
-                files = t_shared_fn_decls(tu, raw, files[tu], files, walk(), sig_log.append)
+                files = t_shared_fn_decls(tu, raw, files[tu], files, walk(), sig_log.append, wide)
         else:
             files = {tu: new}
         if htext is not None:
             files[hdr] = (t_insert_members(files[hdr], hdr, T, {o: needs[o] for o in needs})[0] if hdr in files  # the header also declares
                           else htext)                                                                    # the callee: on top of that text
         return files
+    wide = set()                                                        # T22.c4: instance names declared beyond this body's binaries
     try:
         P["files"] = compose(sedits)
     except SystemExit as ex:
@@ -9124,7 +9355,55 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None)
     finally:
         P["log"] += sig_log
     P["_compose"] = compose
+    if wide and _decls:
+        nu = t_name_unit(P, wide, keys, compose)
+        if isinstance(nu, str):
+            P["files"] = {}
+            return block(nu)
+        ncomp, unit = nu
+        try:
+            P["files"] = ncomp(sedits)
+        except SystemExit as ex:
+            return block(f"signature: {ex}")
+        P["log"].append(ncomp.log)
+        P["_compose"] = ncomp
+        P["unit_keys"] = [dict(key=k, tu=Pb["tu"], fn=Pb["fn"], kind=Pb["kind"], type=Pb["type"], casts_removed=Pb["casts_removed"],
+                               kept=Pb["kept"], forms=Pb["forms"]) for k, Pb in unit if Pb["files"]]
+        P["edits"].append(("name unit", f"{len(unit)} other bodies", f"{sum(1 for _, Pb in unit if Pb['files'])} retyped"))
     return P
+
+
+def t_kr_ansi(masked, h0, brace, fn):
+    """(T22.c4) A K&R definition head `f(a, b) T a; U *b; {` -> dict(span (the `(` .. the `{`), parts [(type, name)] in order, types
+    {name: type}); an undeclared name is `s32` (implicit int). Every parameter must be a word (a 4-byte integer or a pointer): the ANSI
+    head then passes the same registers with no promotion (a narrow / float K&R parameter is promoted: not byte-neutral) -> else a
+    `K&R head: …` reason. None when the head is not K&R."""
+    hm = re.search(r"\b" + re.escape(fn) + r"\s*\(", masked[h0:brace])
+    if not hm:
+        return None
+    inner, close = tc._paren_body(masked, h0 + hm.end() - 1)
+    if inner is None or not inner.strip() or inner.strip() == "void":
+        return None
+    names = [x.strip() for x in inner.split(",")]
+    if not all(re.fullmatch(r"[A-Za-z_]\w*", n) for n in names):
+        return None
+    types = {}
+    for st in masked[close + 1:brace].split(";"):
+        if not st.strip():
+            continue
+        m = re.match(r"\s*((?:(?:const|volatile|unsigned|signed|struct|union|register)\s+)*[A-Za-z_]\w*)\s*((?:\**\s*[A-Za-z_]\w*\s*,\s*)*\**\s*[A-Za-z_]\w*)\s*$", st)
+        if not m:
+            return f"K&R head: declaration unreadable ({st.strip()[:40]})"
+        for dcl in m.group(2).split(","):
+            dm = re.fullmatch(r"\s*(\**)\s*([A-Za-z_]\w*)\s*", dcl)
+            types[dm.group(2)] = sl._norm_type(re.sub(r"\bregister\b", "", m.group(1)) + (" " + dm.group(1) if dm.group(1) else ""))
+    if set(types) - set(names):
+        return "K&R head: a declaration names no parameter"
+    parts = [(types.get(n, "s32"), n) for n in names]
+    bad = [f"{t} {n}" for t, n in parts if (sl.scalar_of(t) or (0,))[0] != 4 or (sl.scalar_of(t) or (0, ""))[1] == "f"]
+    if bad:
+        return f"K&R head: non-word parameter ({', '.join(bad)})"
+    return dict(span=(h0 + hm.end() - 1, brace), parts=parts, types={n: t for t, n in parts})
 
 
 def t_kept_text(raw, masked, e, base_expr, macro=True):
@@ -9233,7 +9512,7 @@ def _t_types_of(bs, masked, bexpr, lo, hi):
         pt = sl._norm_type(m.group(1))
         if m.start() >= lo and not any(a <= m.start() < b for (a, b) in cspans) and not sl.scalar_of(pt) and pt != "void":
             types.add(pt)
-    return types
+    return {canon_alias(t) for t in types}                              # T22.c4: a typedef alias is its canonical struct
 
 
 def t_hook_global(ctx):
@@ -9304,12 +9583,12 @@ def t_hook_global(ctx):
         return block(f"2+ cast types ({'/'.join(ts[:4])}{f' +{len(ts) - 4}' if len(ts) > 4 else ''})")
     if types:
         T = types.pop()
-        if override and override != T:
+        if override and canon_alias(override) != T:
             return block(f"--type {override} != cast type {T}")
     elif override:
-        T = override
+        T = canon_alias(override)
     else:
-        ft = t_flow_types(key, keys)
+        ft = {canon_alias(t) for t in t_flow_types(key, keys)}        # T22.c4: a typedef alias is its canonical struct
         if len(ft) != 1:
             return block("no type" if not ft else f"conflicting flows ({'/'.join(sorted(ft))})")
         T = ft.pop()
@@ -9601,8 +9880,14 @@ def t_hook_field(ctx):
     if retype and (f["width"] != 4 or f.get("dims") or not (f["stars"] or f["sign"] in ("s", "u"))):
         return block(f"member {S}.{mem} is {ftype}: not a pointer-sized scalar", P2)
     td = canon_types()[T][0]
+    mspell = T + " *"                                                   # the member's new spelling
+    if retype and td.get("tag") and f["stars"] == 1 and re.sub(r"^(struct|union)\s+", "", sl._norm_type(f["type"])) == td["tag"]:
+        retype = False                                                  # already `struct <T's tag> *` (T22.c4)
     if retype and td["file"] == hdr and td["line"] > sd["line"]:
-        return block(f"{T} is defined after {S} in {hdr}", P2)
+        if not td.get("tag"):
+            return block(f"{T} is defined after {S} in {hdr}", P2)
+        mspell = f"{'union' if td.get('kind') == 'union' else 'struct'} {td['tag']} *"  # T22.c4 (gap 2): the tag names T before
+        P2["log"].append(f"member {S}.{mem}: {T} is defined after {S}: spelled `{mspell}`")  # its definition (an incomplete type)
     for (a, b, *_) in P2["_sites"]:
         skip[tu].append((a, b))
     pend, n = t_member_uses(S, mem, T, skip)
@@ -9616,7 +9901,7 @@ def t_hook_field(ctx):
     def compose(sub, macro=True):
         files = inner(sub, macro) if inner else {}
         if retype:
-            nt, why = t_member_retype(files.get(hdr) or (REPO / hdr).read_text(errors="surrogateescape"), S, mem, T + " *")
+            nt, why = t_member_retype(files.get(hdr) or (REPO / hdr).read_text(errors="surrogateescape"), S, mem, mspell)
             if nt is None:
                 raise SystemExit(why)
             files[hdr] = nt
@@ -9627,7 +9912,7 @@ def t_hook_field(ctx):
         P2["files"] = {}
         return block(f"member: {ex}", P2)
     if retype:
-        P2["edits"].append((hdr, f"{ftype} {mem}", f"{T} *{mem}"))
+        P2["edits"].append((hdr, f"{ftype} {mem}", f"{mspell}{mem}"))
     P2["_compose"] = compose
     return P2
 
@@ -9935,6 +10220,17 @@ def t_row(key, P, verdict, objs, err, label):
                 wall=P.get("wall"))
 
 
+def t_rows(key, P, verdict, objs, err, label):
+    """The key's row, then (T22.c4) on IDENTICAL one row per other body a name-wide unit retyped (`unit_keys`: its own casts, forms;
+    the unit's verdict, objects, files)."""
+    rows = [t_row(key, P, verdict, objs, err, label)]
+    for u in (P.get("unit_keys") or []) if verdict in ("IDENTICAL", "IDENTICAL-LINKED") else []:
+        rows.append(dict(rows[0], tu=u["tu"], unit="type:" + u["key"], fn=u["fn"], source=u["key"], kind=u["kind"], type=u["type"],
+                         casts_removed=u["casts_removed"], kept=u["kept"], forms=u["forms"], pending=[], attempt=1, kept_sites=[],
+                         recipe=None, wall=None, unit_of=key))
+    return rows
+
+
 def type_sources(keys, write=False, label="T", override=None, base=None, written=None, allkeys=None):
     """--type-source / --type-batch: plan (and with --write judge, write, ledger) each source in order on the tree the previous left.
     T22.c1 (the group engine's serial path for a key that DIFFERS alone): `base` = texts earlier units of its group left unwritten (dry
@@ -9995,7 +10291,7 @@ def type_sources(keys, write=False, label="T", override=None, base=None, written
                 rc = max(rc, 1)
         t_show_verdict(P, verdict, objs, err, write)
         if write:
-            ledger_append([t_row(key, P, verdict, objs, err, label)])
+            ledger_append(t_rows(key, P, verdict, objs, err, label))
         P["verdict"] = verdict
         T_LAST[key] = P
     return rc
@@ -10113,7 +10409,7 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
         t_show_plan(P["in_key"], P)
         t_show_verdict(P, verdict, objs, err, write)
         if write:
-            ledger_append([t_row(P["in_key"], P, verdict, objs, err, label)])
+            ledger_append(t_rows(P["in_key"], P, verdict, objs, err, label))
         S["keys"] += 1
         S["v " + verdict] += 1
 
@@ -10125,6 +10421,8 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
         if JUDGE_STUB is None:                                        # the selftest's planted tree has no recipes
             recipes(), t_includers(walk())
         t_extern_files("")                                            # T22.c2: built once in the parent (the fork workers share it)
+        if JUDGE_STUB is None:
+            t_name_index()                                            # T22.c4: the name-wide unit's index, likewise
         gc.collect()
         gc.freeze()                                                   # fork: fewer copy-on-write pages
     rnd = 0
@@ -10377,10 +10675,13 @@ def type_check(only=None, sources_dir=None, emit=None):
             print(ln)
     if emit is not None:
         groups = t_emit(todo, sd / "casts.tsv")
+        pend_ = {k: latest[k].get("pending") or [] for k in todo if k in latest}
+        groups, moved = t_callee_first(groups, pend_, t_callee_keys(todo, pend_, {k for k, r in latest.items() if r["verdict"] in T_DONE}))
         with open(emit, "w") as f:
             for own, ks in groups:
                 f.write(f"# file {own}\n" + "".join(k + "\n" for k in ks))
-        print(f"restruct --type-check --emit-keys: {len(todo)} key(s) not typed in {len(groups)} file group(s) -> {emit}")
+        print(f"restruct --type-check --emit-keys: {len(todo)} key(s) not typed in {len(groups)} file group(s) -> {emit}; "
+              f"callee first: {moved[0]} caller key(s) wait on {moved[1]} callee file(s), {moved[2]} file(s) moved ahead")
     return 0
 
 
@@ -10404,10 +10705,79 @@ def t_emit(keys, casts_tsv):
     return [(o, sorted(by[o])) for o in sorted(by)]
 
 
+def t_callee_keys(keys, pend=None, done=()):
+    """T22.c4 (gap 3): {function name: [param keys]} of the keys — a `tu:fn:base` param of fn, a SHARED_FN body's of every instance name
+    (t_name_index) — and, for a callee F a key waits on (`pend`: `non-cast arg F#i`) with no key here, F's param i key when F has one
+    definition (a named body: its file, its head's parameter i) and the key's latest row is not `done`. A key whose T14 flows give 2+
+    types is left out (its callers pass two types: judgment, no order)."""
+    out = collections.defaultdict(list)
+    by_name, by_hdr, defs = t_name_index()
+    for k in keys:
+        pk = t_parse_key(k)
+        if not pk or not re.fullmatch(r"[A-Za-z_]\w*", pk[2]) or len(t_flow_types(k, keys)) > 1:
+            continue
+        for n in (by_hdr.get(pk[0], ()) if pk[1] == "SHARED_FN" else (pk[1],)):
+            out[n].append(k)
+    want = {(m.group(1), int(m.group(2))) for xs in (pend or {}).values() for x in xs
+            for m in [re.match(r"non-cast arg ([A-Za-z_]\w*)#(\d+)", x)] if m}
+    res = walk()["results"]
+    for f, i in sorted(want):
+        if f in out or by_name.get(f) or len(defs.get(f, ())) != 1:
+            continue
+        fd = next((x for x in res.get(defs[f][0], {}).get("fndefs", []) if x["fn"] == f), None)
+        pn = (fd or {}).get("pnames") or []
+        if len(pn) > i and pn[i]:
+            k = f"{defs[f][0]}:{f}:{pn[i]}"
+            if k not in done and len(t_flow_types(k, [k])) <= 1:
+                out[f].append(k)
+    return out
+
+
+def t_callee_first(groups, pend, callees):
+    """(pure, T22.c4 gap 3) The emitted file groups reordered so a callee's file precedes the files of the keys waiting on it (a pending
+    `non-cast arg F#i …`: F's slot unplaced / untyped), stable otherwise (DFS in the given order; a cycle keeps the given order). With the
+    lock rule (a callee unit writes its declarations into the callers' files) the caller is planned after the callee wrote. Returns
+    (groups, (caller keys, callee files, files moved ahead)); a callee key not in the groups (t_callee_keys' outside callee) is added
+    as its file's block."""
+    owner = {k: o for o, ks in groups for k in ks}
+    groups = [(o, list(ks)) for o, ks in groups]
+    pk_of = lambda k: (t_parse_key(k) or (k,))[0]
+    for ck in sorted({ck for v in callees.values() for ck in v if ck not in owner}):
+        groups.append((pk_of(ck), [ck]))                                # a callee key from outside the batch: its own block
+        owner[ck] = pk_of(ck)
+    groups = [(o, sorted({k for o2, ks in groups if o2 == o for k in ks})) for o in dict.fromkeys(o for o, _ in groups)]
+    deps = collections.defaultdict(set)
+    nk = 0
+    for o, ks in groups:
+        for k in ks:
+            ds = set()
+            for x in pend.get(k, ()):
+                m = re.match(r"non-cast arg ([A-Za-z_]\w*)#\d+", x)
+                ds |= {owner[ck] for ck in (callees.get(m.group(1), ()) if m else ()) if ck in owner and owner[ck] != o}
+            if ds:
+                nk += 1
+                deps[o] |= ds
+    order, state, by = [], {}, dict(groups)
+
+    def visit(o):
+        state[o] = 1
+        for d in sorted(deps.get(o, ())):
+            if d not in state:
+                visit(d)
+        state[o] = 2
+        order.append(o)
+    for o, _ in groups:
+        if o not in state:
+            visit(o)
+    pos = {o: i for i, (o, _) in enumerate(groups)}
+    moved = sum(1 for i, o in enumerate(order) if pos[o] > i)
+    return [(o, by[o]) for o in order], (nk, len({d for v in deps.values() for d in v}), moved)
+
+
 def type_selftest(ok):
     """Rung T on a planted tree (the stub oracle): (a) a single-type param typed in its definition AND its declarations, casts -> `->`;
     (b) a two-type source -> pending judgment, no edit; (c) a raw `*(s16 *)(p + 0x10)` -> `p->unk10`, the member inserted into pad."""
-    global _canon, _walk, JUDGE_STUB, VISIBLE_OVERRIDE, LEDGER, _t_flows, T_SYMS_OVERRIDE, T_OBJ_STUB, _t_inc
+    global _canon, _walk, JUDGE_STUB, VISIBLE_OVERRIDE, LEDGER, _t_flows, T_SYMS_OVERRIDE, T_OBJ_STUB, _t_inc, _canon_alias, _t_ext_idx, _t_name_idx
     keep = (_canon, _walk, JUDGE_STUB, VISIBLE_OVERRIDE, LEDGER, _t_flows, T_SYMS_OVERRIDE, T_OBJ_STUB)
     _t_flows = collections.defaultdict(set)                       # no live T14 flows in the fixture
     dirp = RUN / "selftest" / "t"
@@ -10415,7 +10785,8 @@ def type_selftest(ok):
     (dirp / "ov").mkdir(parents=True, exist_ok=True)
     H = ("typedef struct {\n    /* 0x0000 */ s32 unk0;\n    /* 0x0004 */ s16 unk4;\n    /* 0x0006 */ u8 pad6[0x2];\n    /* 0x0008 */ s32 unk8;\n"
          "    /* 0x000c */ u8 padC[0xC];\n} TTyp_A; /* size = 0x18 */\ntypedef struct { s32 b0; s32 b4; } TTyp_B;\n"
-         "typedef struct {\n    /* 0x0000 */ s32 unk0;\n    /* 0x0004 */ void *unk4;\n} TTyp_C; /* size = 0x8 */\n")      # T15.c2: field
+         "typedef struct {\n    /* 0x0000 */ s32 unk0;\n    /* 0x0004 */ void *unk4;\n} TTyp_C; /* size = 0x8 */\n"       # T15.c2: field
+         "typedef struct TTyp_D {\n    /* 0x0000 */ s32 d0;\n    /* 0x0004 */ s32 d4;\n} TTyp_D; /* size = 0x8 */\n")  # T22.c4: tag
     TU = ("#include \"common.h\"\n#include \"../shared/t_types.h\"\nextern void ft_p(void *a0);\n\nvoid ft_user(void) {\n"
           "    extern void ft_p(void *a0);\n    ft_p(0);\n}\n\nvoid ft_p(void *a0) {\n    ((TTyp_A *)a0)->unk4 = 1;\n"
           "    ((TTyp_A *)a0)->unk8 = ((TTyp_A *)a0)->unk0;\n    if (a0 != 0) {\n        *(s32 *)(a0 + 0x8) = 2;\n    }\n}\n\n"
@@ -10607,7 +10978,8 @@ def type_selftest(ok):
               "ov/si.c": "#include \"common.h\"\nextern void func_A(void* a0, s32 a1);\n\n#define SHARED_FN func_A\n#include \"../shared/sf.h\"\n"
                          "#undef SHARED_FN\n",
               "ov/sd.c": "#include \"common.h\"\nextern void func_A(void*, s32);\nvoid sd(void) { func_A(0, 1); }\n",
-              "ov/sl.c": "#include \"common.h\"\nextern void func_A(s32 a0, s32 a1);\n",
+              "ov/sl.c": "#include \"common.h\"\nextern void func_A(TTyp_B *a0, s32 a1);\n",
+              "ov/sw.c": "#include \"common.h\"\nvoid sw(void) {\n    extern void func_A(s32 param_1, s32 a1);\n    func_A(0, 1);\n}\n",
               "ov2/sx.c": "#include \"common.h\"\nextern void func_A(void* a0, s32 a1);\n"}
         sf = {}
         for k, txt in SF.items():
@@ -10622,14 +10994,93 @@ def type_selftest(ok):
            dict(t_shared_instances(sf["shared/sf.h"], _walk)) == {"func_A": {sf["ov/si.c"]}})
         Ps = t_plan(f"{sf['shared/sf.h']}:SHARED_FN:a0")
         fs = Ps["files"]
-        ok("T shared decls: the body typed; its instance's declarations (includer, sibling, unnamed) typed at the param; "
-           "the other binary's and a lying declaration left",
+        ok("T shared decls: the body typed; its instance's declarations (includer, sibling, unnamed, T22.c4: a block-scope word `s32 param_1`) "
+           "typed at the param; the other binary's and a lying (struct pointer) declaration left",
            not Ps["blocked"] and "void SHARED_FN(TTyp_A *a0, s32 a1)" in fs.get(sf["shared/sf.h"], "")
            and "extern void func_A(TTyp_A *a0, s32 a1);" in fs.get(sf["ov/si.c"], "")
            and "extern void func_A(TTyp_A *, s32);" in fs.get(sf["ov/sd.c"], "")
+           and "    extern void func_A(TTyp_A *param_1, s32 a1);" in fs.get(sf["ov/sw.c"], "")
            and sf["ov2/sx.c"] not in fs and sf["ov/sl.c"] not in fs
-           and any("shared decls func_A: 2 declaration parameter(s) respelled in 2 file(s)" in x and "left 1" in x for x in Ps["log"]),
+           and any("shared decls func_A: 3 declaration parameter(s) respelled in 3 file(s)" in x and "left 1" in x for x in Ps["log"]),
            str(sorted(fs)) + str(Ps["log"]) + str(Ps["pending"]))
+        # T22.c4: the engine gaps of the judge pilot (T22.j1): alias, member tag, kept-macro base, K&R / indented heads, name unit, order
+        G4 = {"ov/fa.c": "#include \"common.h\"\n\nvoid ft_al(void *a0) {\n    ((TTyp_AA *)a0)->unk4 = 1;\n    ((TTyp_A *)a0)->unk0 = 2;\n}\n",
+              "ov/fd.c": "#include \"common.h\"\n\nvoid ft_d(void *a0) {\n    void *q;\n    q = ((TTyp_A *)a0)->unk8;\n    ((TTyp_D *)q)->d4 = 1;\n}\n",
+              "ov/fm.c": "#include \"common.h\"\n\nvoid ft_m(void *a0) {\n    ((TTyp_A *)a0)->unk4 = 1;\n    CAST_WIDTH(s16, a0, 0x8) = 2;\n}\n\n"
+                         "void ft_m2(s32 *a0) {\n    ((TTyp_A *)a0)->unk4 = 1;\n    CAST_WIDTH(s16, a0, 0x8) = 2;\n}\n",
+              "ov/fk.c": "#include \"common.h\"\n\nvoid ft_kr(a0, n)\nvoid *a0;\ns32 n;\n{\n    ((TTyp_A *)a0)->unk4 = n;\n}\n\n"
+                         "void ft_kr2(a0, n)\nvoid *a0;\ns16 n;\n{\n    ((TTyp_A *)a0)->unk4 = n;\n}\n",
+              "ov/fi.c": "#include \"common.h\"\n\n    void ft_in(void *a0) {\n        ((TTyp_A *)a0)->unk4 = 1;\n    }\n",
+              "shared/nb.h": "void SHARED_FN(void* a0)\n{\n    ((TTyp_A *)a0)->unk4 = 1;\n}\n",
+              "shared/np.h": "extern void func_N(void *a0);\n",
+              "ov/ni.c": "#include \"common.h\"\n#include \"../shared/np.h\"\nextern void func_X(TTyp_A *a0);\n\n#define SHARED_FN func_N\n#include \"../shared/nb.h\"\n#undef SHARED_FN\n",
+              "ov2/no.c": "#include \"common.h\"\n#include \"../shared/np.h\"\n\nvoid func_N(s32 a0) {\n    ((TTyp_A *)a0)->unk0 = 2;\n}\n",
+              "ov2/nq.c": "#include \"common.h\"\n#include \"../shared/np.h\"\n\nvoid func_N(s32 a0) {\n    ((TTyp_B *)a0)->b0 = 2;\n}\n"}
+        g4 = {}
+        for k, txt in G4.items():
+            (dirp / k).write_text(txt)
+            g4[k] = (dirp / k).relative_to(REPO).as_posix()
+        res_4 = {g4[k]: tc.walk_file(v, g4[k]) for k, v in G4.items() if k != "ov2/nq.c"}
+        als_4 = {r_: (("otherbin",) if "/ov2/" in r_ else ("ftbin",)) for r_ in res_4 if r_.endswith(".c")}
+        _canon = canon_fx
+        _canon_alias = (canon_fx, {"TTyp_AA": "TTyp_A"})
+        _walk = dict(results=res_4, tu_aliases=als_4)
+        _t_inc = (als_4, {g4["shared/nb.h"]: [g4["ov/ni.c"]], g4["shared/np.h"]: [g4["ov/ni.c"], g4["ov2/no.c"]]})
+        Pa4 = t_plan(f"{g4['ov/fa.c']}:ft_al:a0")
+        ok("T gap 4: a typedef alias is its canonical struct: one type, `((TTyp_AA *)a0)->f` -> `a0->f`",
+           not Pa4["blocked"] and Pa4["type"] == "TTyp_A" and "void ft_al(TTyp_A *a0) {\n    a0->unk4 = 1;\n    a0->unk0 = 2;\n"
+           in Pa4["files"].get(g4["ov/fa.c"], "") and canon_alias("TTyp_AA") == "TTyp_A" and canon_alias("TTyp_ZZ") == "TTyp_ZZ",
+           str(Pa4["pending"]) + str(Pa4["files"])[:300])
+        Pd4 = t_plan(f"{g4['ov/fd.c']}:ft_d:q")
+        ok("T gap 2: a member retyped to a type defined after its struct -> spelled with the tag `struct TTyp_D *`",
+           not Pd4["blocked"] and "    /* 0x0008 */ struct TTyp_D *unk8;" in Pd4["files"].get(hrel, "")
+           and "    TTyp_D *q;\n    q = ((TTyp_A *)a0)->unk8;\n    q->d4 = 1;\n" in Pd4["files"].get(g4["ov/fd.c"], ""), str(Pd4["pending"]))
+        Pm4, Pm5 = t_plan(f"{g4['ov/fm.c']}:ft_m:a0"), t_plan(f"{g4['ov/fm.c']}:ft_m2:a0")
+        ok("T gap 5: a kept-macro base on a byte-scaled old type -> `CAST_WIDTH(s16, (u8 *)a0, 0x8)`; on `s32 *` (scaled) stays pending",
+           not Pm4["blocked"] and "    a0->unk4 = 1;\n    CAST_WIDTH(s16, (u8 *)a0, 0x8) = 2;\n" in Pm4["files"].get(g4["ov/fm.c"], "")
+           and Pm5["blocked"] and any(x.startswith("non-cast kept-macro CAST_WIDTH") for x in Pm5["pending"])
+           and t_byte_scaled("void *") and t_byte_scaled("s32") and t_byte_scaled("u8*") and not t_byte_scaled("s16 *"),
+           str(Pm4["pending"]) + str(Pm5["pending"]))
+        Pk4, Pk5 = t_plan(f"{g4['ov/fk.c']}:ft_kr:a0"), t_plan(f"{g4['ov/fk.c']}:ft_kr2:a0")
+        ok("T heads: a K&R head of words -> its ANSI head with the param typed; a narrow K&R parameter -> pending (promoted)",
+           not Pk4["blocked"] and "void ft_kr(TTyp_A *a0, s32 n)\n{\n    a0->unk4 = n;\n" in Pk4["files"].get(g4["ov/fk.c"], "")
+           and Pk5["blocked"] and Pk5["pending"] == ["K&R head: non-word parameter (s16 n)"], str(Pk4["pending"]) + str(Pk5["pending"]))
+        Pi4 = t_plan(f"{g4['ov/fi.c']}:ft_in:a0")
+        ok("T heads: an indented definition head (share_body) typed through signature_change --body",
+           not Pi4["blocked"] and "    void ft_in(TTyp_A *a0) {\n        a0->unk4 = 1;\n" in Pi4["files"].get(g4["ov/fi.c"], ""), str(Pi4["pending"]))
+        ok("T decls: an untyped word spelling (`s32`, `void*`, `u8*`) is respelled, a struct pointer is not",
+           t_word_spelling("s32") and t_word_spelling("void*") and t_word_spelling("u8*") and not t_word_spelling("TTyp_B*")
+           and not t_word_spelling("s16"))
+        _t_ext_idx = (_walk, {"func_N": [g4["shared/np.h"]]})
+        _t_name_idx = (als_4, ({"func_N": {g4["shared/nb.h"]}}, {g4["shared/nb.h"]: {"func_N"}}, {"func_N": [g4["ov2/no.c"]]}))
+        Pn4 = t_plan(f"{g4['shared/nb.h']}:SHARED_FN:a0")
+        nu = t_name_unit(Pn4, {"func_N"}, (), Pn4["_compose"])
+        nf = nu[0](Pn4["_sites"]) if not isinstance(nu, str) else {}
+        ok("T gap 1: a name-wide unit types every body of the name (the other binary's C body) and the shared prototype",
+           not isinstance(nu, str) and "void SHARED_FN(TTyp_A *a0)" in nf.get(g4["shared/nb.h"], "")
+           and "void func_N(TTyp_A *a0) {\n    a0->unk0 = 2;\n" in nf.get(g4["ov2/no.c"], "")
+           and nf.get(g4["shared/np.h"]) == "extern void func_N(TTyp_A *a0);\n" and [k for k, _ in nu[1]] == [f"{g4['ov2/no.c']}:func_N:a0"],
+           str(nu if isinstance(nu, str) else sorted(nf)))
+        _walk = dict(results={**res_4, g4["ov2/nq.c"]: tc.walk_file(G4["ov2/nq.c"], g4["ov2/nq.c"])}, tu_aliases=als_4)
+        _t_name_idx = (als_4, ({"func_N": {g4["shared/nb.h"]}}, {g4["shared/nb.h"]: {"func_N"}}, {"func_N": [g4["ov2/no.c"], g4["ov2/nq.c"]]}))
+        nu2 = t_name_unit(Pn4, {"func_N"}, (), Pn4["_compose"])
+        cap_ = globals()["T_BODY_CAP"]
+        globals()["T_BODY_CAP"] = 1
+        nu3 = t_name_unit(Pn4, {"func_N"}, (), Pn4["_compose"])
+        globals()["T_BODY_CAP"] = cap_
+        ok("T gap 1: bodies that disagree -> `name bodies disagree: A/B`; a closure over the caps -> pending",
+           nu2 == "name bodies disagree: TTyp_A/TTyp_B" and isinstance(nu3, str) and nu3.startswith("name unit: closure over"), str(nu2) + str(nu3))
+        gs, mv = t_callee_first([("a.c", ["a.c:f:x"]), ("b.c", ["b.c:g:y"]), ("c.c", ["c.c:h:z"]), ("e.c", ["e.c:k:v"])],
+                                {"a.c:f:x": ["non-cast arg g#0 unplaced 3"], "c.c:h:z": ["non-cast arg-int q#0 4", "non-cast arg h2#1 s32 5"]},
+                                {"g": ["b.c:g:y"], "h2": ["d.c:h2:w"]})
+        ok("T gap 3: a callee's file is emitted before its caller's (a callee key from outside the batch added); the rest keeps its order",
+           gs == [("b.c", ["b.c:g:y"]), ("a.c", ["a.c:f:x"]), ("d.c", ["d.c:h2:w"]), ("c.c", ["c.c:h:z"]), ("e.c", ["e.c:k:v"])]
+           and mv == (2, 2, 2), str(gs) + str(mv))
+        ok("T gap 3: a header body's callee slot is placed by its includers' declarations",
+           t_header_slot_types(g4["shared/nb.h"], "func_X", 0) == ["TTyp_A *"] and t_header_slot_types(g4["shared/nb.h"], "func_Y", 0) == [])
+        ok("T T22.c4 plans wrote nothing", all((dirp / k).read_text() == v for k, v in G4.items()) and hp.read_text() == H)
+        _canon_alias, _t_ext_idx, _t_name_idx = (None, {}), (None, None), (None, None)
+        _walk = dict(results=res_s, tu_aliases=als_s)
         # T22.c2: a compile error is COMPILE-ERROR, never DIFFERS (scratch_cmp's output; judge_files' objects)
         out_ = "objects 3 identical 1 differ 1 fail base 0 new 1 base==build/ 1\nDIFF build/a.o\nFAIL new build/b.o | b.c:5: conflicting types for `f'\n"
         ok("T judge: scratch_cmp `FAIL new` -> COMPILE-ERROR with its first error; a DIFF only -> DIFFERS",

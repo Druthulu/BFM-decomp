@@ -154,6 +154,31 @@ kept, wall, pending).
   gate x2 605). Compile errors 26, one class: the instance is declared in a shared `func_*.h` header that reaches binaries where the
   name is another body — not retypable for this unit alone (logged `left … (reaches n other binaries)`).
 
+## Engine gaps of the judge pilot (T22.c4; T22.j1, C0686)
+- Alias (gap 4): `canon_alias(T)` maps `typedef C A;` (no stars/dims, chains) to canonical C before the one-type, flow, --type and
+  canon checks (t_plan, `_t_types_of`); `((A *)b)->f` respells `b->f` (the same type). Logged `alias A -> C`.
+- Member tag (gap 2): a member retyped to T defined after its struct S in the same header is spelled `struct <T's tag> *` (no tag:
+  pending as before); a member already spelled so is not retyped. Reached only once the holder's local is typed (TPOM iVar2: --type).
+- Kept-macro base (gap 5): t_noncast(old=<the base's declared type>): `CAST_*(T, b, k)` arg 1 -> `(u8 *)b` when old is byte-scaled
+  (`t_byte_scaled`: integer, `void *`, `u8 *`/`s8 *`/`char *`; `(b) + (k)` was a byte offset); else pending `kept-macro`.
+- Declarations (C0686): t_shared_fn_decls respells a parameter spelled the old type OR an untyped word (`t_word_spelling`: 4-byte
+  integer, pointer to void / scalar) — the c3 misses (`s32 param_1`, block-scope `s32 a0`, md `s32 a1` vs `void* a1`) were one cause:
+  a word spelling other than the head's; a struct pointer of another type stays left. The includers' own prototypes without `extern`
+  are scanned too (were missed: walk extern_fns only).
+- Heads: an indented head (share_body) matches signature_change --body (`^[ \t]*`); a K&R head (`t_kr_ansi`) becomes its ANSI head
+  with the param typed when every parameter is a word (narrow / float -> pending `K&R head: non-word parameter (…)`, promoted).
+- Name unit (gap 1, `t_name_unit`): a SHARED_FN instance declared in a file reaching other binaries (t_shared_fn_decls `left … reaches`)
+  -> one unit over the closure of names (every instance name of every SHARED_FN body of a name) and bodies (C definitions + headers),
+  each body planned `--type T` with `_decls=False`, then parameter i of every declaration of every name (`t_respell_decl_param`).
+  Disagreeing bodies -> `name bodies disagree: A/B`; over `T_NAME_CAP`/`T_BODY_CAP` (100/200) -> `name unit: closure over …`; on
+  IDENTICAL one row per other body (`unit_of`). Measured: the player-handler closure is the engine (1,994 names, 15,876 bodies from
+  cls_007aca99c143.h; 243 of 291 chunk 1-14 CE keys reach >= 2,000 bodies; a 150-body sample: 14 disagree, 12 blocked) -> pending.
+  Fix B (prototype per includer TU) is the route for that family.
+- Callee first (gap 3): --emit-keys orders blocks so a callee's file precedes the files whose keys wait on it (`non-cast arg F#i`;
+  `t_callee_first`, `t_callee_keys`), adding F's param key from outside the selection (one definition, not done, <= 1 flow type).
+  A header body's callee slot is placed by its includers' declarations (`t_header_slot_types`; was `unplaced`). Chunks 1-14: 85
+  caller keys wait on 25 callee files. Effect shows only at --write (a dry run's groups do not share texts).
+
 ## Pilot (T15.c3, md_SC02_009, 51 keys = sources.tsv's 50 + `guess_g_BoxHitNormalX@md_SC02_009`)
 - typed 17 (IDENTICAL; the field unit func_801E5338:a1 through scratch_cmp, 4284 objects), pending 34, wall 0, no real
   DIFFERS (second attempt not exercised). Casts removed 46, all C; kept 0 written.
