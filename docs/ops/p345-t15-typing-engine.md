@@ -174,6 +174,8 @@ kept, wall, pending).
   IDENTICAL one row per other body (`unit_of`). Measured: the player-handler closure is the engine (1,994 names, 15,876 bodies from
   cls_007aca99c143.h; 243 of 291 chunk 1-14 CE keys reach >= 2,000 bodies; a 150-body sample: 14 disagree, 12 blocked) -> pending.
   Fix B (prototype per includer TU) is the route for that family.
+  T22.c6: only a `left` prototype visible in a TU the unit compiles (the file, or a transitive includer, is a compiled .c of the
+  unit) routes to the name unit (a certain `conflicting types`); one not visible is left (logged `not visible`) and judged as planned.
 - Callee first (gap 3): --emit-keys orders blocks so a callee's file precedes the files whose keys wait on it (`non-cast arg F#i`;
   `t_callee_first`, `t_callee_keys`), adding F's param key from outside the selection (one definition, not done, <= 1 flow type).
   A header body's callee slot is placed by its includers' declarations (`t_header_slot_types`; was `unplaced`). Chunks 1-14: 85

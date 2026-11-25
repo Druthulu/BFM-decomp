@@ -8917,6 +8917,7 @@ def t_shared_fn_decls(hdr, old, new, files, w, log, wide=None):
     diffs = [(i, ty(po[i]), ty(pn[i]), PARAM_DECL.match(pn[i])) for i in range(len(po)) if ty(po[i]) != ty(pn[i])]
     if not diffs or any(d[3] is None for d in diffs):
         return files
+    far = []                                                            # T22.c6: (name, rel) of each left prototype
     for name, incs in sorted(t_shared_instances(hdr, w).items()):
         bins = {a_ for t in incs for a_ in (w["tu_aliases"].get(t) or ())}
         fleet = any(t.count("/") == 1 or t.startswith("src/resident/") for t in incs)
@@ -8930,7 +8931,7 @@ def t_shared_fn_decls(hdr, old, new, files, w, log, wide=None):
                     if rb & bins:
                         left.append(f"{rel} (reaches {len(rb - bins)} other binaries)")   # its other binaries' instance is not this body
                         if wide is not None:
-                            wide.add(name)                                            # T22.c4: the name-wide unit (t_name_unit)
+                            far.append((name, rel))                                   # T22.c6: name unit only if visible (below)
                     continue
             text = files.get(rel) or (REPO / rel).read_text(errors="surrogateescape")
             mk = dl.same_len_mask(text)
@@ -8958,6 +8959,14 @@ def t_shared_fn_decls(hdr, old, new, files, w, log, wide=None):
                 n, nf = n + len(edits), nf + 1
         log(f"shared decls {name}: {n} declaration parameter(s) respelled in {nf} file(s) ({len(incs)} includer(s))"
             + (f"; left {len(left)} {left[:3]}" if left else ""))
+    if far:     # T22.c6: a left prototype seen by a TU the unit compiles is a certain `conflicting types` -> the name-wide unit (t_name_unit,
+        inc = t_includers(w)   # T22.c4); one not seen is left and the compile judges it (c3; was c4/c5: every left -> t_name_unit, capped)
+        cus = {f for f in files if not f.endswith(".h")} | {t for f in files if f.endswith(".h") for t in inc.get(f, ())}
+        for name, rel in far:
+            if rel in cus or cus & set(inc.get(rel, ())):
+                wide.add(name)
+            else:
+                log(f"shared decls {name}: {rel} left, not visible in the unit's TUs — judged as planned")
     return files
 
 
@@ -11015,7 +11024,12 @@ def type_selftest(ok):
               "shared/np.h": "extern void func_N(void *a0);\n",
               "ov/ni.c": "#include \"common.h\"\n#include \"../shared/np.h\"\nextern void func_X(TTyp_A *a0);\n\n#define SHARED_FN func_N\n#include \"../shared/nb.h\"\n#undef SHARED_FN\n",
               "ov2/no.c": "#include \"common.h\"\n#include \"../shared/np.h\"\n\nvoid func_N(s32 a0) {\n    ((TTyp_A *)a0)->unk0 = 2;\n}\n",
-              "ov2/nq.c": "#include \"common.h\"\n#include \"../shared/np.h\"\n\nvoid func_N(s32 a0) {\n    ((TTyp_B *)a0)->b0 = 2;\n}\n"}
+              "ov2/nq.c": "#include \"common.h\"\n#include \"../shared/np.h\"\n\nvoid func_N(s32 a0) {\n    ((TTyp_B *)a0)->b0 = 2;\n}\n",
+              "shared/mb.h": "void SHARED_FN(void* a0)\n{\n    ((TTyp_A *)a0)->unk4 = 1;\n}\n",
+              "shared/mp.h": "extern void func_M(void *a0);\n",
+              "ov/mi.c": "#include \"common.h\"\n\n#define SHARED_FN func_M\n#include \"../shared/mb.h\"\n#undef SHARED_FN\n",
+              "ov/mc.c": "#include \"common.h\"\n#include \"../shared/mp.h\"\n",
+              "ov2/mo.c": "#include \"common.h\"\n#include \"../shared/mp.h\"\n"}
         g4 = {}
         for k, txt in G4.items():
             (dirp / k).write_text(txt)
@@ -11025,7 +11039,8 @@ def type_selftest(ok):
         _canon = canon_fx
         _canon_alias = (canon_fx, {"TTyp_AA": "TTyp_A"})
         _walk = dict(results=res_4, tu_aliases=als_4)
-        _t_inc = (als_4, {g4["shared/nb.h"]: [g4["ov/ni.c"]], g4["shared/np.h"]: [g4["ov/ni.c"], g4["ov2/no.c"]]})
+        _t_inc = (als_4, {g4["shared/nb.h"]: [g4["ov/ni.c"]], g4["shared/np.h"]: [g4["ov/ni.c"], g4["ov2/no.c"]],
+                          g4["shared/mb.h"]: [g4["ov/mi.c"]], g4["shared/mp.h"]: [g4["ov/mc.c"], g4["ov2/mo.c"]]})
         Pa4 = t_plan(f"{g4['ov/fa.c']}:ft_al:a0")
         ok("T gap 4: a typedef alias is its canonical struct: one type, `((TTyp_AA *)a0)->f` -> `a0->f`",
            not Pa4["blocked"] and Pa4["type"] == "TTyp_A" and "void ft_al(TTyp_A *a0) {\n    a0->unk4 = 1;\n    a0->unk0 = 2;\n"
@@ -11056,6 +11071,20 @@ def type_selftest(ok):
         Pn4 = t_plan(f"{g4['shared/nb.h']}:SHARED_FN:a0")
         nu = t_name_unit(Pn4, {"func_N"}, (), Pn4["_compose"])
         nf = nu[0](Pn4["_sites"]) if not isinstance(nu, str) else {}
+        _t_ext_idx = (_walk, {"func_N": [g4["shared/np.h"]], "func_M": [g4["shared/mp.h"]]})
+        _t_name_idx = (als_4, ({"func_N": {g4["shared/nb.h"]}, "func_M": {g4["shared/mb.h"]}}, {g4["shared/nb.h"]: {"func_N"}, g4["shared/mb.h"]: {"func_M"}},
+                               {"func_N": [g4["ov2/no.c"]]}))
+        als_4.update({g4["shared/np.h"]: ("ftbin", "otherbin"), g4["shared/mp.h"]: ("ftbin", "otherbin")})   # a src/shared header's reach
+        Pv4, Pw4 = t_plan(f"{g4['shared/nb.h']}:SHARED_FN:a0"), t_plan(f"{g4['shared/mb.h']}:SHARED_FN:a0")   # (its includers' binaries)
+        for h_ in ("shared/np.h", "shared/mp.h"):
+            del als_4[g4[h_]]
+        ok("T T22.c6: a left prototype visible in a TU the unit compiles -> the name unit; one not visible -> planned as is, judged",
+           any(e[0] == "name unit" for e in Pv4["edits"]) and not Pw4["blocked"] and not any(e[0] == "name unit" for e in Pw4["edits"])
+           and "void SHARED_FN(TTyp_A *a0)" in Pw4["files"].get(g4["shared/mb.h"], "") and g4["shared/mp.h"] not in Pw4["files"]
+           and any("mp.h left, not visible" in x for x in Pw4["log"]),
+           str(Pv4["edits"]) + str(Pv4["pending"]) + str(Pw4["edits"]) + str(Pw4["pending"]) + str(Pw4["log"])[-400:])
+        _t_ext_idx = (_walk, {"func_N": [g4["shared/np.h"]]})
+        _t_name_idx = (als_4, ({"func_N": {g4["shared/nb.h"]}}, {g4["shared/nb.h"]: {"func_N"}}, {"func_N": [g4["ov2/no.c"]]}))
         ok("T gap 1: a name-wide unit types every body of the name (the other binary's C body) and the shared prototype",
            not isinstance(nu, str) and "void SHARED_FN(TTyp_A *a0)" in nf.get(g4["shared/nb.h"], "")
            and "void func_N(TTyp_A *a0) {\n    a0->unk0 = 2;\n" in nf.get(g4["ov2/no.c"], "")
