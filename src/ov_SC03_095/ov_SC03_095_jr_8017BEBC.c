@@ -3105,7 +3105,7 @@ extern void func_8012AD44(s32 *a0, s16 a1);
 
 extern void func_8017DD98(s32 a0);
 extern void func_8017DB10(s32);
-extern void func_8017DD30(void *a0);
+extern void func_8017DD30(Unkstruct_801202A0 *a0);
 
 void func_8017D960(void *a0) {
 
@@ -3174,7 +3174,7 @@ extern void func_8012AD44(s32 *a0, s16 a1);
 
 extern void func_8017DDFC(s32 a0);
 extern void func_8012AD44(s32 *a0, s16 a1);
-extern void func_8017DD30(void *a0);
+extern void func_8017DD30(Unkstruct_801202A0 *a0);
 
 void func_8017DB38(void *a0) {
 

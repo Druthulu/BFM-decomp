@@ -3329,7 +3329,7 @@ void func_801818E4(s32 param_1) {
 extern void guess_ApplyAccelAndVelocity(s32 a0);
 extern s32 func_80181468(s32 a0, s32 a1);
 extern s32 rand(void);
-extern void func_80181394(void *a0);
+extern void func_80181394(Unkstruct_801202A0 *a0);
 
 void func_8018199C(s32 arg0) {
     s32 a0;

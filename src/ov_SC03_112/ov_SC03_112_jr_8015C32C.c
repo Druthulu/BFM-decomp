@@ -749,7 +749,7 @@ extern void func_80151F38(s32 *a0);
 extern void func_801553C0(s32 a0);
 extern void func_80153C18(void);
 extern void (*D_8018746C[])(void);
-extern void func_80152058(void *a0);
+extern void func_80152058(Unkstruct_80126B58 *a0);
 extern void func_801520DC(s32 a0);
 extern void func_80152094(s32 a0);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
@@ -3010,7 +3010,7 @@ extern s32 func_8014D738(void);
 extern void func_8015C714(void *a0);
 extern s32  func_80161208(void *a0);
 extern void guess_SetState(s32 *a0, s16 a1);
-extern void func_8015F00C(s32 *a0);
+extern void func_8015F00C(Unkstruct_80126B58 *a0);
 
 void func_80160534(u8 *p) {
 

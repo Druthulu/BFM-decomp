@@ -7060,7 +7060,7 @@ extern s32 func_8012CBF4(s32);
 extern s32 func_80181D1C(s32);
 extern s32 func_80181DAC(s32);
 extern void func_80181EE8(s32 param_1);
-extern void func_80182170(s32, s32);
+extern void func_80182170(s32, Unkstruct_801202A0 *);
 extern s32 func_801439C0(void *);
 extern void guess_FreeActor(void *);
 

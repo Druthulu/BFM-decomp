@@ -16,7 +16,7 @@ void SHARED_FN(s32 a0, s32 a1, s32 a2, void *a3)
     s16 buf2[4];   /* sp+0x30, 8 bytes: vx,vy,vz,pad */
     s16 vec[4];    /* sp+0x38, 8 bytes: vx,vy,vz,pad */
     s32 diff[3];   /* sp+0x40 */
-    s32 base;
+    Unkstruct_80126948 *base;
     s32 v0;
     s32 v1;
 
@@ -49,9 +49,9 @@ void SHARED_FN(s32 a0, s32 a1, s32 a2, void *a3)
 
     RotMatrixYXZ((void *)vec, a3);
 
-    diff[0] = ((Unkstruct_80126948 *)base)->unk5C - buf2[0];
-    diff[1] = ((Unkstruct_80126948 *)base)->unk60 - buf2[1];
-    diff[2] = ((Unkstruct_80126948 *)base)->unk64 - buf2[2];
+    diff[0] = base->unk5C - buf2[0];
+    diff[1] = base->unk60 - buf2[1];
+    diff[2] = base->unk64 - buf2[2];
 
     ApplyTransposeMatrixLV(a3, (void *)diff, (void *)diff);
 

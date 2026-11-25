@@ -7808,7 +7808,7 @@ extern void guess_FreeActor(void *a0);
 extern s32 func_8012CBF4(s32);
 extern s32 func_801439C0(u8*);
 extern void func_8018395C(s32);
-extern void func_80183BE4(s32, s32);
+extern void func_80183BE4(s32, Unkstruct_801202A0 *);
 
 void func_80183F24(s32 a0) {
     s32 result;

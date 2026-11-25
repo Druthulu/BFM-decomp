@@ -5547,7 +5547,7 @@ extern s32 func_801439C0(u8 *a0);
 extern s32 func_80180CC0(s32 arg0);
 extern void func_80180E8C(u8 *a0);
 extern s32 func_80180D50(s32 a0);
-extern void func_80181114(s32 a0, s32 a1);
+extern void func_80181114(s32 a0, Unkstruct_801202A0 *a1);
 
 void func_80181454(s32 a0) {
     s16 field_a;

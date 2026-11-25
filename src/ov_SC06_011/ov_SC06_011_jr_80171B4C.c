@@ -1860,7 +1860,7 @@ extern void (*D_801836C0[])(void);
 extern void func_8016CB84(void *a0);
 extern short func_8016CF04(s32 param_1, s32 param_2);
 extern void (*D_801836DC[])(void);
-extern void func_8016D19C(void *a0);
+extern void func_8016D19C(Unkstruct_80126B58 *a0);
 extern void guess_BuildCircle12Points(void*, unsigned short);
 extern void guess_InitObjectKind6(int, void*);
 extern void guess_PlaySoundUnlessSkipped(int a);
