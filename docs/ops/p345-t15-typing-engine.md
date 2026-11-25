@@ -8,7 +8,8 @@ the objects (delever_oracle); nothing is written unless IDENTICAL / IDENTICAL-LI
 - `PY tools/restruct.py --type-source KEY[,KEY…] | --type-batch FILE [--type T] [--write] [--label L]`: dry run prints
   kind, type, declaration, edits, verdict / pending; judged, nothing written. `--write`: git-clean guard on the unit's
   files, writes IDENTICAL units, appends one rung-T ledger row per key (`.run/P37/restruct/ledger.jsonl`).
-- `PY tools/restruct.py --type-check [--only REGION…] [--sources-dir DIR]`: see below. Exit 0.
+- `PY tools/restruct.py --type-check [--only REGION…] [--sources-dir DIR] [--emit-keys FILE]`: see below. Exit 0.
+- `--type-batch FILE --group file [-j N]`: file groups judged as units, in parallel (see "Grouped and parallel judging").
 - `--type T`: the type for a raw-only base (no struct cast on it, no single typed T14 flow).
 
 ## Keys (T14's source key, docs/ops/p345-t14-source-census.md "Source key")
@@ -101,6 +102,33 @@ kept, wall, pending).
    9. Commit the batch: src, include, config/consolidation_ratchet.tsv, config/ghidra/types/, docs/struct-twins.md
       (docs/struct-map.md: restore to HEAD, only a stamp churns).
    10. `restruct.py --type-check --only <bin|region> [--sources-dir DIR]` printed (`--only` matches a region or a binary).
+
+## Grouped and parallel judging (T22.c1)
+- `PY tools/restruct.py --type-check --only R [--sources-dir DIR] --emit-keys FILE`: the selected keys whose latest rung-T row is
+  not IDENTICAL* / WALL-PENDING (`T_DONE`), as `# file <owner>` blocks: a `tu:fn:…` key's owner is its TU, a global's the first
+  file (sorted) citing its casts in DIR/casts.tsv. Files sorted, keys sorted in a file. A chunk = the first N `# file` blocks.
+- `--type-batch FILE --group file [-j N] [--write]` (`type_groups`): rounds of three phases.
+  1. Plan: every group's head segment in a fork worker; key k planned on the text keys < k left, through `t_overlay` (an in-memory
+     overlay: `Path.read_text` and `walk()` read it; nothing written). No judge runs during a plan phase.
+  2. Judge: ONE `t_judge` on the segment's union. IDENTICAL -> the parent writes all files, one row per key. Else 2+ editing keys
+     -> `t_split` (A = first half of the editing keys, B the rest after A resolves, both replanned); one editing key -> keys before
+     it stand, it gets its verdict (DIFFERS -> phase 3), keys after it are replanned.
+  3. Serial: a key that DIFFERS alone runs `type_sources` exactly as per key (replan, judge, `t_second`, write, row).
+- Lock rule (`t_pick`, pure): units in flight together only with disjoint object sets (`recs_for` of every file) AND disjoint file
+  sets; at most N; a unit over `T_HDR_RECS_CAP` objects (scratch_cmp) only alone. `--write`: a unit whose files or objects a unit of
+  its round wrote is stale -> replanned next round. The parent alone writes files and appends rows; compile tags are per unit.
+- Verdicts as per key: on a 20-file slice the per-key and group `-j 16` dry runs gave the same typed set and pending reasons (T22.c1).
+  A dry run's later key in a group sees the earlier keys' IDENTICAL text (per key it sees HEAD): order effects show only there.
+- `t_includers` (once per walk, keyed on tu_aliases) also serves `signature_change` (was `dl.includers()` per call, 2 s each).
+- The run ends with `group:` lines: keys, rounds, units judged, bisects, stale, solo, serial, wall s/key and s/typed key, plan / judge
+  wall, busy, occupancy (busy / (wall x N)), verdict counts.
+- Measured (T22.c1, shared chunk 1: 100 files, 120 keys, 1.2 keys/file, -j 16): `--write` 508 s wall = 4.2 s/key, 9.4 s/typed key
+  (54 typed) vs T16.c9's ~9.4 s/key, ~40 s/typed key. Of the 508 s: warm (walk, includers, recipes, flows) 214 s over 4 rounds
+  (~50 s each: a re-walk after every round that wrote), the one serial DIFFERS key 200 s (a >40-object unit: each t_second trial
+  is a scratch_cmp), plan phases 27 s (occupancy 48 %), judge phases 56 s (16 %); 17 stale units replanned. Dry run: 76 s.
+- Trap: a SHARED_FN param retype leaves the function's per-instance `extern` declarations untyped (C0628) — chunk 1's
+  func_80168640 alone: 1,292 declarations in 1,230 files. After every `--write`: `sig_evidence --check`, retype the named
+  declarations (decl_param -> def_param at decl_file:line), R22 again.
 
 ## Pilot (T15.c3, md_SC02_009, 51 keys = sources.tsv's 50 + `guess_g_BoxHitNormalX@md_SC02_009`)
 - typed 17 (IDENTICAL; the field unit func_801E5338:a1 through scratch_cmp, 4284 objects), pending 34, wall 0, no real
