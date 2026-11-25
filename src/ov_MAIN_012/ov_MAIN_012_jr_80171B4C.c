@@ -2692,7 +2692,7 @@ extern void func_801683D8(s32 a0);
 extern void func_80168430(s32 param_1);
 extern void func_80168540(s32 a0);
 extern void func_801685EC(s32 a0);
-extern void func_80168640(s32 a0);
+extern void func_80168640(Unkstruct_8011D030 *a0);
 extern void RotMatrixX(int, void*);
 extern void func_80168664(void *arg0);
 extern void func_80168744(void *a0);

@@ -63,7 +63,7 @@ extern void func_8001BFD0(void);
 extern s32 guess_GetGameVarByte(s32);
 extern s32 func_80029524(void);
 extern void func_800D0C48(s32);
-extern s32 func_801EA1DC(s32 param_1);
+extern s32 func_801EA1DC(Dst *param_1);
 extern s32 func_800D1EBC(void);
 extern void func_801EA27C(void);
 extern void func_801EA29C(void *a0);

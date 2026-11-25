@@ -2426,7 +2426,7 @@ extern void func_80167DBC(s32 arg0, s32 arg1, s32 arg2);
 extern void func_80166F58(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_801681FC(s32 param_1);
 extern void func_80168430(s32 param_1);
-extern void func_80168640(s32 a0);
+extern void func_80168640(Unkstruct_8011D030 *a0);
 extern Blk20 D_800AE620;
 extern s32  RotMatrixX(s32 a0, void *a1);
 extern void func_80048EAC(void *a0, void *a1);
