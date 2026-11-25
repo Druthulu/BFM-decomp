@@ -1136,3 +1136,4 @@ C0683 | Finding every access through a type and its aliases: rename the members 
 C0684 | Grouped and parallel rung T: in-memory plans, object-disjoint judging, SHARED_FN declarations | restruct,rung-T,typing,parallel,shared-body,speed,t22 | 2026-11-24 | 3.45/T22 | P3.45 T22.c1
 C0685 | One rung-T batch end to end (type_batch.py); SHARED_FN declarations in the unit; compile error is no wall | restruct,rung-T,typing,driver,shared-body,gates,t22 | 2026-11-25 | 3.45/T22 | P3.45 T22.c2
 C0686 | Rung-T region passes: leftover classes, engine gaps, missed declarations, BEFORE reuse | restruct,rung-T,typing,judgment,shared-body,declarations,t22 | 2026-11-25 | 3.45/T22 | P3.45 T22.j1, T22.c3
+C0687 | Shared func_*.h prototypes of per-binary names: name closure spans the engine; declare per includer | restruct,rung-T,shared-body,declarations,prototype,compile-error,t22 | 2026-11-25 | 3.45/T22 | P3.45 T22.c4
