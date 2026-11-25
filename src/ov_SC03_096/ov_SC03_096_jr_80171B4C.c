@@ -1685,7 +1685,7 @@ extern s32 func_80166994(s32 param_1, int param_2, int param_3, int param_4);
 extern void func_80166F58(s32 param_1, s32 param_2, s32 param_3, s32 param_4);
 extern s32 func_80167540(s32 arg0);
 extern void (*D_80183A84[])(void);
-extern void func_801678B4(void *a0);
+extern void func_801678B4(Unkstruct_80126B58 *a0);
 extern void RotMatrixYXZ(void *a0, void *a1);
 extern void func_80048EAC(void *a0, void *a1);
 extern void func_801670E4(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -2313,7 +2313,7 @@ extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_Activ
 
 #include "../shared/ov/func_80172760.h"
 
-extern s32 func_801727D0(void *a0);
+extern s32 func_801727D0(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80172780.h"
 
 

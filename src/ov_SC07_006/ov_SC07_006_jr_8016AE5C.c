@@ -2524,7 +2524,7 @@ extern void func_801678B4(void *a0);
 extern void func_801670E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_801678F0(s32 a0);
-extern void func_80167A9C(void *a0);
+extern void func_80167A9C(Unkstruct_80126B58 *a0);
 extern void func_80167AD8(void);
 extern void func_80167AE0(s32 param_1, s32 param_2, s32 param_3);
 extern int guess_TestGameFlag(int);

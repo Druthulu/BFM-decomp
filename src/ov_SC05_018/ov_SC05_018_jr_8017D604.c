@@ -1303,7 +1303,7 @@ extern void func_80160818(s32 *a0);
 extern void func_8015ED6C(s32 *a0);
 extern void func_8015EE7C(s32);
 extern void func_8015EDA0(s32 *a0);
-extern s32 func_8015EE08(s32 a0);
+extern s32 func_8015EE08(Unkstruct_80126B58 *a0);
 extern void func_8015EDD4(s32 *arg0);
 extern void func_8015EE44(s32 a0);
 extern int D_800D4C48;

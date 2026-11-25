@@ -1235,7 +1235,7 @@ extern unsigned char D_801883A0[];
 extern void func_8015D414(int param_1);
 extern void func_8015D57C(s32);
 extern void func_8015D480(s32 *a0);
-extern s32 func_8015D4E8(s16 *a0);
+extern s32 func_8015D4E8(Unkstruct_80126B58 *a0);
 extern void func_8015D4B4(s16 *a0);
 extern void func_8015D524(s32 arg0);
 extern void func_8015D544(s32 a0);
