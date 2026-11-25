@@ -6177,7 +6177,7 @@ void func_80183ADC(s32 a0)
     extern void guess_FreeActorDuringSpawn(void *a0);
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern s32 guess_TestGameFlag(s32);
-    extern void func_80183344(s32 a0);
+    extern void func_80183344(Unkstruct_801202A0 *a0);
     extern void func_801832D8(s32 a0);
 
     extern s32 D_801AD2B8;

@@ -2823,7 +2823,7 @@ extern void (*D_801C5EE8[])(void);
 extern void func_801856E4(void *a0);
 extern void (*D_801C5EFC[])(void);
 extern void func_80185720(void *a0);
-extern void func_80185804(void *a0);
+extern void func_80185804(Unkstruct_801202A0 *a0);
 extern void func_801858A0(s32 param_1);
 extern void func_80185960(void);
 extern void func_80185980(void);
