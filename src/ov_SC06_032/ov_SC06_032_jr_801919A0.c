@@ -3394,7 +3394,7 @@ void func_801924B8(s32 arg0) {
             ((Unkstruct_801202A0 *)arg0)->unk34.u = ((Unkstruct_801202A0 *)arg0)->unk34.u + 1;
             if (e != 0) {
                 *(u16 *)(e + 0x5C) = *(u16 *)(e + 0x5C) | 1;
-                if (((Unkstruct_800B5CB8 *)*(s32 *)(arg0 + 0x6C))->unkF4 == 0) {
+                if (((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x6C))->blkDC.w[6] == 0) {
                     *(s16 *)(e + 0x76) = -0x1F4;
                 } else {
                     *(s16 *)(e + 0x76) = -0x3E8;
@@ -3405,7 +3405,7 @@ void func_801924B8(s32 arg0) {
         }
         goto end;
     case 2:
-        if (((Unkstruct_800B5CB8 *)*(s32 *)(arg0 + 0x6C))->unkF4 != 0) {
+        if (((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x6C))->blkDC.w[6] != 0) {
             guess_RequestSound(0xAD6, 0);
             p = guess_SpawnActor(0x33, 3, arg0);
             if (p != 0) {
@@ -3442,8 +3442,8 @@ void func_801924B8(s32 arg0) {
                 i += 1;
             } while (i < 8);
             func_8002A04C(arg0);
-            if (((Unkstruct_800B5CB8 *)*(s32 *)(arg0 + 0x6C))->unkCC != 0) {
-                e = ((Unkstruct_800B5CB8 *)*(s32 *)(arg0 + 0x6C))->unkCC;
+            if (((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x6C))->unkCC.val != 0) {
+                e = ((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x6C))->unkCC.val;
                 *(s16 *)(e + 0x76) = -0x3E8;
                 *(u16 *)(e + 0x5E) = 2;
                 *(u16 *)(e + 0x5C) = *(u16 *)(e + 0x5C) | 1;

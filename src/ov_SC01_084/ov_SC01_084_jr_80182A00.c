@@ -656,22 +656,22 @@ void func_80183630(s32 a0) {
     tmp[1] = threshold;
     tmp[2] = (ret * sum2) >> 12;
 
-    cnt1 = ((Unkstruct_800B5CB8 *)a0)->unk1C;
+    cnt1 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
     tmp[1] -= D_8018AB9C + k5 * cnt1;
 
-    ((Unkstruct_800B5CB8 *)a0)->unk6 = tmp[0];
-    ((Unkstruct_800B5CB8 *)a0)->unkA = tmp[1];
-    ((Unkstruct_800B5CB8 *)a0)->unkE = tmp[2];
+    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = tmp[0];
+    ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = tmp[1];
+    ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = tmp[2];
 
-    ptr = ((Unkstruct_800B5CB8 *)a0)->unk20;
+    ptr = ((Unkstruct_801202A0 *)a0)->unk20.val;
     ((Unkstruct_8001C9D0 *)ptr)->head.unk10.w.unk12.u = ((-sum1) & 0xFFF) + 0x400;
 
-    cnt2 = ((Unkstruct_800B5CB8 *)a0)->unk1C + 1;
+    cnt2 = ((Unkstruct_801202A0 *)a0)->unk1C.s + 1;
     CAST_ALIAS(s32, a0, 0x1C) = cnt2;
 
     if (cnt2 >= D_8018AB9E) {
-        ((Unkstruct_800B5CB8 *)a0)->unk1C = 0;
-        ((Unkstruct_800B5CB8 *)a0)->unk34 = ((Unkstruct_800B5CB8 *)a0)->unk34 + 1;
+        ((Unkstruct_801202A0 *)a0)->unk1C.s = 0;
+        ((Unkstruct_801202A0 *)a0)->unk34.u = ((Unkstruct_801202A0 *)a0)->unk34.u + 1;
     }
 }
 
@@ -720,22 +720,22 @@ void func_80183790(s32 a0) {
     tmp[1] = threshold;
     tmp[2] = (ret * sum2) >> 12;
 
-    cnt1 = ((Unkstruct_800B5CB8 *)a0)->unk1C;
+    cnt1 = ((Unkstruct_801202A0 *)a0)->unk1C.s;
     tmp[1] -= D_8018ABA8 + k5 * cnt1;
 
-    ((Unkstruct_800B5CB8 *)a0)->unk6 = tmp[0];
-    ((Unkstruct_800B5CB8 *)a0)->unkA = tmp[1];
-    ((Unkstruct_800B5CB8 *)a0)->unkE = tmp[2];
+    ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = tmp[0];
+    ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = tmp[1];
+    ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = tmp[2];
 
-    ptr = ((Unkstruct_800B5CB8 *)a0)->unk20;
+    ptr = ((Unkstruct_801202A0 *)a0)->unk20.val;
     ((Unkstruct_8001C9D0 *)ptr)->head.unk10.w.unk12.u = (-sum1) & 0xFFF;
 
-    cnt2 = ((Unkstruct_800B5CB8 *)a0)->unk1C + 1;
+    cnt2 = ((Unkstruct_801202A0 *)a0)->unk1C.s + 1;
     CAST_ALIAS(s32, a0, 0x1C) = cnt2;
 
     if (cnt2 >= D_8018ABAA) {
-        ((Unkstruct_800B5CB8 *)a0)->unk1C = 0x3C;
-        ((Unkstruct_800B5CB8 *)a0)->unk34 = ((Unkstruct_800B5CB8 *)a0)->unk34 + 1;
+        ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x3C;
+        ((Unkstruct_801202A0 *)a0)->unk34.u = ((Unkstruct_801202A0 *)a0)->unk34.u + 1;
     }
 }
 
@@ -1815,7 +1815,7 @@ void func_80184C90(int param_1)
     unsigned short *p;
 
     v = guess_TurnStepToTarget(param_1, 4);
-    p = (unsigned short *)(((Unkstruct_800B5CB8 *)param_1)->unk20 + 0x12);
+    p = (unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 0x12);
     *p = (unsigned short)(*p + v);
     if (guess_TickWaitTimer(param_1) != 0) {
         func_801819D0(param_1);
@@ -2091,7 +2091,7 @@ void func_8018528C(void *a0) {
     register unsigned short state __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:sched1-hoist-sink
 
     s0 = a0;
-    state = ((Unkstruct_800B5CB8 *)s0)->unk34;
+    state = ((Unkstruct_801202A0 *)s0)->unk34.u;
 
     switch (state) {
     case 0:
@@ -2107,7 +2107,7 @@ void func_8018528C(void *a0) {
         break;
     case 3:
         if (guess_TickWaitTimer((s32)s0) != 0) {
-            ((Unkstruct_800B5CB8 *)s0)->unk34 = 0;
+            ((Unkstruct_801202A0 *)s0)->unk34.u = 0;
         }
         break;
     }
@@ -2117,7 +2117,7 @@ void func_8018528C(void *a0) {
 #include "common.h"
 
 void func_80185348(s32 param_1) {
-    switch (((Unkstruct_800B5CB8 *)param_1)->unk34) {
+    switch (((Unkstruct_801202A0 *)param_1)->unk34.u) {
     case 0:
         func_8018392C(param_1);
         break;

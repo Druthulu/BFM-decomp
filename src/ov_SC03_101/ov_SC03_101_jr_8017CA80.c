@@ -5016,7 +5016,7 @@ void func_801814F8(void *a0, void *a1)
         func_8001E378(a0);
     }
 
-    base.unk0.v1.unk0 = ((Unkstruct_800B5CB8 *)a0)->unk2E;
+    base.unk0.v1.unk0 = ((Unkstruct_800B5BD8 *)a0)->head.unk2E.u;
     base.unk0.v1.unk2 = CAST_WIDTH(u16, (s32)a0, 0x30);
     base.unk0.v1.unk4 = *(u16 *)((s32)a0 + 0x32);
 
@@ -5030,7 +5030,7 @@ void func_801814F8(void *a0, void *a1)
         return;
     }
 
-    w = ((Unkstruct_800B5CB8 *)a0)->unk2C;
+    w = ((Unkstruct_800B5BD8 *)a0)->head.unk2C.u;
     z = otz + 1;
     if ((w & 0xC000) != 0) {
         if ((w & 0xC000) == 0xC000) {
@@ -5122,8 +5122,8 @@ void func_80181914(void *ent, void *spr, u32 *q, u32 *ot)
     tp = (flags >> 24) & 3;
     shift = 2 - tp;
     x = CAST_SIGN(u16, (s32)ent, 0x28) + (*(s16 *)((s32)spr + 4) >> shift);
-    y = ((Unkstruct_800B5CB8 *)ent)->unk2A + *(u16 *)((s32)spr + 6);
-    vtx = ((Unkstruct_800B5CB8 *)ent)->unk20;
+    y = ((Unkstruct_800B5BD8 *)ent)->head.unk28.w.unk2A.u + *(u16 *)((s32)spr + 6);
+    vtx = ((Unkstruct_800B5BD8 *)ent)->head.unk20.s;
     D_800A5E60 += 0xF0;
     if (flags & 0x40000000) {
         code = 0x2E;
@@ -5134,7 +5134,7 @@ void func_80181914(void *ent, void *spr, u32 *q, u32 *ot)
     }
     tpage = (tp << 7) | (abr << 5) | ((y & 0x100) >> 4) | ((x & 0x3C0) >> 6) |
             ((y & 0x200) << 2);
-    b = ((Unkstruct_800B5CB8 *)ent)->unk27;
+    b = ((Unkstruct_800B5BD8 *)ent)->head.unk24.b.unk27.u;
     cy = (b + 0x100) << 6;
     if (b < 0xE0) {
         clut = cy | 0x16;
@@ -5179,9 +5179,9 @@ void func_80181914(void *ent, void *spr, u32 *q, u32 *ot)
         }
         poly->clut = clut;
         __asm__ __volatile__("" ::"r"(i), "r"(i));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B tus9) wall:flow-unused-result
-        poly->r0 = ((Unkstruct_800B5CB8 *)ent)->unk24;
-        poly->g0 = ((Unkstruct_800B5CB8 *)ent)->unk25;
-        poly->b0 = ((Unkstruct_800B5CB8 *)ent)->unk26;
+        poly->r0 = ((Unkstruct_800B5BD8 *)ent)->head.unk24.b.unk24.u;
+        poly->g0 = ((Unkstruct_800B5BD8 *)ent)->head.unk24.b.unk25.u;
+        poly->b0 = ((Unkstruct_800B5BD8 *)ent)->head.unk24.b.unk26;
         poly->x0 = ((u16 *)q)[i * 2];
         poly->y0 = ((u16 *)q)[i * 2 + 1];
         poly->x1 = ((u16 *)q)[i * 2 + 2];

@@ -2742,8 +2742,8 @@ void func_8017F65C(s32 a0)
         D_80185C0C = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - (v1 >> 4);
         v1 = rcos(CAST_SIGN(s16, *(s32 *)(a0 + 0x20), 0x12) + 0x100);
         D_80185C10 = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - (v1 >> 4);
-        D_80185C14 = ((Unkstruct_800B5CB8 *)*(s32 *)(a0 + 0x20))->unk12 + 0x100;
-        ((Unkstruct_800B5CB8 *)*(s32 *)(a0 + 0x20))->unk20 = D_8019EB9C;
+        D_80185C14 = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u + 0x100;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk20.s = D_8019EB9C;
         ((Unkstruct_801202A0 *)a0)->unk98.s = 0;
         *(s32 *)(((Unkstruct_801202A0 *)a0)->unkCC.val + 4) |= 0x80000000;
         func_80178B18(a0, (s32)&D_80185C9C);
@@ -2760,8 +2760,8 @@ void func_8017F65C(s32 a0)
 
     case 1:
         ((void (*)(s32))func_80178970)(a0);
-        ((Unkstruct_800B5CB8 *)*(s32 *)(a0 + 0x20))->unk10 =
-            ((Unkstruct_800B5CB8 *)*(s32 *)(a0 + 0x20))->unk10 - 0x10;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u =
+            ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u - 0x10;
         if (((s32 (*)(s32))func_8012CBCC)(a0) != 0) {
             ((void (*)(s32))func_8012ADE4)(a0);
         }
@@ -2775,8 +2775,8 @@ void func_8017F65C(s32 a0)
             ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = 0;
             ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = t;
             ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = 0x80;
-            ((Unkstruct_800B5CB8 *)*(s32 *)(a0 + 0x20))->unk10 = 0;
-            ((Unkstruct_800B5CB8 *)*(s32 *)(a0 + 0x20))->unk12 = 0;
+            ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk10.u = 0;
+            ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = 0;
             ((Unkstruct_801202A0 *)a0)->unk10A.s = 3;
             CAST_ALIAS(s16, a0, 0x108) = 0x1E;
             v1 = (s32)guess_g_PlayerModelPtr;
@@ -3802,7 +3802,7 @@ void func_80180FF4(void *param_1)
     D_801B9F10 = 0;
     for (; i < 0x60; i++) {
         p = (u8 *)(guess_g_ObjectTable) + i * 0x10c;
-        if (((Unkstruct_800B5CB8 *)p)->unk0 == 0x26E) {
+        if (((Unkstruct_801202A0 *)p)->unk0 == 0x26E) {
             t = (s16)func_80013328((s32)arg0 + 4, (s32)p + 4);
             if (t < best) {
                 best = t;

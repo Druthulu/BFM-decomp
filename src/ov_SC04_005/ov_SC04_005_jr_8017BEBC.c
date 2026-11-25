@@ -8855,8 +8855,8 @@ s32 func_80185B70(s32 a0) {
             v1 = *(s32 *)(s2 + 0x20);
             v0 = 0x2000;
             CAST_WIDTH(s16, v1, 0x1C) = v0;
-            ((Unkstruct_800B5CB8 *)v1)->unk1A = v0;
-            ((Unkstruct_800B5CB8 *)v1)->unk18 = v0;
+            ((Unkstruct_800B5BD8 *)v1)->head.unk18.w.unk1A.u = v0;
+            ((Unkstruct_800B5BD8 *)v1)->head.unk18.w.unk18.u = v0;
         }
     }
 

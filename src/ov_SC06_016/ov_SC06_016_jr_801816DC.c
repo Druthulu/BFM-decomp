@@ -3964,7 +3964,7 @@ void func_80182D1C(void *a0)
         h = *(u16 *)((s32)s2 + 0x12) + 0x800;
         q = CAST_SIGN(u32, (s32)p, 0x20);
         y = h & 0xFFF;
-        if (((Unkstruct_800B5CB8 *)q)->unk12 & 0x400) {
+        if (((Unkstruct_8001C9D0 *)q)->head.unk10.w.unk12.u & 0x400) {
             r1 = func_80012A60(y, 0x400);
             if (!((s16)r1 > (s16)func_80012A60(y, 0xC00))) {
                 *(s16 *)((s32)s2 + 0x12) = 0x400;

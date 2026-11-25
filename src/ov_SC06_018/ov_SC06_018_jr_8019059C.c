@@ -3420,8 +3420,8 @@ void func_80191320(s32 arg0) {
         ((s32 *)((Unkstruct_801202A0 *)arg0)->unk64)[7] = ((s32 *)((Unkstruct_801202A0 *)arg0)->unk64)[7] + 1;
         e = ((Unkstruct_801202A0 *)arg0)->unkCC.val;
         if (CAST_SIGN(s16, e, 0x18) < 0x500) {
-            ((Unkstruct_800B5CB8 *)e)->unk18 = CAST_SIGN(s16, e, 0x18) + 0xC0;
-            ((Unkstruct_800B5CB8 *)e)->unk1A = ((Unkstruct_800B5CB8 *)e)->unk1A + 0xC0;
+            ((Unkstruct_800B5BD8 *)e)->head.unk18.w.unk18.u = CAST_SIGN(s16, e, 0x18) + 0xC0;
+            ((Unkstruct_800B5BD8 *)e)->head.unk18.w.unk1A.u = ((Unkstruct_800B5BD8 *)e)->head.unk18.w.unk1A.u + 0xC0;
         }
         if (guess_TickWaitTimer(arg0) != 0) {
             ((Unkstruct_801202A0 *)arg0)->extD.kSC06_018_801932EC.unk102 = 0;
@@ -3492,9 +3492,9 @@ void func_80191320(s32 arg0) {
             guess_RotTransSVWithObjMatrix(arg0, (s32)&sp18, (s32)&sp28);
             e = func_80143C74(arg0, 0);
             if (e != 0) {
-                ((Unkstruct_800B5CB8 *)e)->unk6 = sp28.vx;
-                ((Unkstruct_800B5CB8 *)e)->unkA = sp28.vy;
-                ((Unkstruct_800B5CB8 *)e)->unkE = sp28.vz;
+                ((Unkstruct_801202A0 *)e)->unk4.i.hi.u = sp28.vx;
+                ((Unkstruct_801202A0 *)e)->unk8.i.hi.u = sp28.vy;
+                ((Unkstruct_801202A0 *)e)->unkC.i.hi.u = sp28.vz;
                 CAST_WIDTH(s32, e, 0x10) = ((rand() & 0x7F) - 0x40) << 12;
                 *(s16 *)(e + 0x16) = -0x10;
                 CAST_WIDTH(s32, e, 0x18) = ((rand() & 0x7F) - 0x40) << 12;
@@ -3528,9 +3528,9 @@ void func_80191320(s32 arg0) {
             guess_RotTransSVWithObjMatrix(arg0, (s32)&sp18, (s32)&sp28);
             e = func_80143C74(arg0, 0);
             if (e != 0) {
-                ((Unkstruct_800B5CB8 *)e)->unk6 = sp28.vx;
-                ((Unkstruct_800B5CB8 *)e)->unkA = sp28.vy;
-                ((Unkstruct_800B5CB8 *)e)->unkE = sp28.vz;
+                ((Unkstruct_801202A0 *)e)->unk4.i.hi.u = sp28.vx;
+                ((Unkstruct_801202A0 *)e)->unk8.i.hi.u = sp28.vy;
+                ((Unkstruct_801202A0 *)e)->unkC.i.hi.u = sp28.vz;
                 CAST_WIDTH(s32, e, 0x10) = ((rand() & 0x7F) - 0x40) << 12;
                 *(s16 *)(e + 0x16) = -0x10;
                 CAST_WIDTH(s32, e, 0x18) = ((rand() & 0x7F) - 0x40) << 12;

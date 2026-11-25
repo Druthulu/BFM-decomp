@@ -4777,7 +4777,7 @@ Rot1CDC func_8018020C(s32 a1, s32 a2) {
         p = (u16 *)(a1 + 0x88);
         ((Unkstruct_801202A0 *)a1)->blkDC.f.extC.kSC02_035_80183258.unkE0 = 1;
     }
-    *(s16 *)((s32)sp10 + 0x2) = p[0] + ((Unkstruct_800B5CB8 *)a2)->unk0;
+    *(s16 *)((s32)sp10 + 0x2) = p[0] + ((SVECTOR *)a2)->vx;
     t = p[1] + CAST_SIGN(u16, a2, 2);
     *(s16 *)((s32)sp10 + 0x6) = t;
     ((Unkstruct_801202A0 *)a1)->extD.kSC02_035_80183258.unk100 = t;
@@ -4892,7 +4892,7 @@ void func_80180474(s32 arg0) {
             CAST_SIGN(u8, p, 0xC1) == 0) {
             ((Unkstruct_801202A0 *)p)->unk60.s = 0xA;
             ((Unkstruct_801202A0 *)p)->unk5C.u |= 1;
-            v = ((Unkstruct_800B5CB8 *)*(s32 *)(p + 0x20))->unk12;
+            v = ((RenderHead *)*(s32 *)(p + 0x20))->unk10.w.unk12.u;
             CAST_WIDTH(s16, p, 0x5E) = 1;
             ((Unkstruct_801202A0 *)p)->unk62 = v + 0x800;
             ((Unkstruct_801202A0 *)p)->unk7C.w.unk7C = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u;

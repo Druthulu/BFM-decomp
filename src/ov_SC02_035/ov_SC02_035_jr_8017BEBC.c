@@ -4947,7 +4947,7 @@ s32 func_80180B38(s32 a0, s32 a1)
     s32 trailing[4];
 
     partner = CAST_WIDTH(s32, a0, 0x2C);
-    if (((Unkstruct_800B5CB8 *)partner)->unk0 == 0) {
+    if (((Unkstruct_8011DB30 *)partner)->unk0 == 0) {
         return 0;
     }
 

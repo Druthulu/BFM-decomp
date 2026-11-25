@@ -4299,9 +4299,9 @@ void func_8017E628(s32 a0)
                 s0 = func_80143C74(s0, 0);
                 if (s0 != 0) {
                     *(s16 *)(s0 + 0x16) = -8;
-                    ((Unkstruct_800B5CB8 *)s0)->unkA -= 0x20;
-                    ((Unkstruct_800B5CB8 *)s0)->unk12 = (rand() & 7) - 4;
-                    ((Unkstruct_800B5CB8 *)s0)->unk1A = (rand() & 7) - 4;
+                    ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u -= 0x20;
+                    ((Unkstruct_801202A0 *)s0)->unk10.i.hi.u = (rand() & 7) - 4;
+                    ((Unkstruct_801202A0 *)s0)->unk18.i.hi.u = (rand() & 7) - 4;
                 }
             }
         }

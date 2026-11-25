@@ -3333,7 +3333,7 @@ void func_80180874(void)
                     }
                     *(s16 *)(param_2 + 6) = -2;
                     guess_ShowObjectModel((u8 *)param_1);
-                    ((Unkstruct_800B5CB8 *)*(s32 *)(param_1 + 0x20))->unk2C |= 0x80;
+                    ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk2C.u |= 0x80;
                     *(s32 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x80) = param_2;
                 }
             }

@@ -397,9 +397,9 @@ void func_80186600(s32 a0) {
                 s16 fE4 = CAST_WIDTH(s16, a0, 0xE4);
 
                 if (fE4 != 0) {
-                    s32 p = ((Unkstruct_800B5CB8 *)s1)->unk20;
+                    s32 p = ((Unkstruct_801202A0 *)s1)->unk20.val;
                     u16 t;
-                    ((Unkstruct_800B5CB8 *)p)->unk12 = ((Unkstruct_800B5CB8 *)p)->unk12 + 0x100;
+                    ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.u = ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.u + 0x100;
                     t = CAST_WIDTH(u16, a0, 0xE4);
                     D_801E43B8 = 0x100;
                     CAST_WIDTH(s16, a0, 0xE4) = t - 1;
@@ -430,14 +430,14 @@ void func_80186600(s32 a0) {
             s32 r;
 
             v0 = func_8012B864(a0);
-            p1 = ((Unkstruct_800B5CB8 *)s1)->unk20;
+            p1 = ((Unkstruct_801202A0 *)s1)->unk20.val;
             p2 = ((Unkstruct_801202A0 *)a0)->unk20.p;
             r = guess_GetAngleStepToward(CAST_SIGN(s16, p1, 0x12) + CAST_SIGN(s16, p2, 0x12), v0, 8);
-            p3 = ((Unkstruct_800B5CB8 *)s1)->unk20;
+            p3 = ((Unkstruct_801202A0 *)s1)->unk20.val;
             {
-                u16 t2 = ((Unkstruct_800B5CB8 *)p3)->unk12;
+                u16 t2 = ((Unkstruct_8001C9D0 *)p3)->head.unk10.w.unk12.u;
                 D_801E43B8 = r;
-                ((Unkstruct_800B5CB8 *)p3)->unk12 = t2 + r;
+                ((Unkstruct_8001C9D0 *)p3)->head.unk10.w.unk12.u = t2 + r;
             }
         }
     }
@@ -1985,7 +1985,7 @@ void func_8018874C(s32 arg0) {
             func_80185060(arg0, 0);
         }
     }
-    st = ((Unkstruct_800B5CB8 *)*(s32 *)(arg0 + 0xCC))->unkE8;
+    st = ((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0xCC))->blkDC.w[3];
     if (st & 0x8000) {
         func_80185214(arg0);
     }
@@ -2275,7 +2275,7 @@ void func_80188D1C(s32 a0)
         } else {
             ang = v;
         }
-        ((Unkstruct_800B5CB8 *)*(s32 *)(obj + 0xCC))->unk18 = ang * 24 + 0x2000;
+        ((Unkstruct_800B5BD8 *)*(s32 *)(obj + 0xCC))->head.unk18.w.unk18.u = ang * 24 + 0x2000;
     }
 
     if (((Unkstruct_801202A0 *)a0)->unk70.s == 0 && obj != 0 && ang == 0x400 &&
@@ -3705,8 +3705,8 @@ void func_8018B16C(s32 a0, s32 a1, s32 a2)
     localMatrix = D_800AE620;
 
     s0 = (s32)&D_800B99DC;
-    RotMatrixY(((Unkstruct_800B5CB8 *)s0)->unk0, &localMatrix);
-    ((Unkstruct_800B5CB8 *)s0)->unk0 = ((Unkstruct_800B5CB8 *)s0)->unk0 + D_800B99D8;
+    RotMatrixY(*(u16 *)s0, &localMatrix);
+    *(u16 *)s0 = *(u16 *)s0 + D_800B99D8;
 
     if (a1 > 0) {
         i = 0;
@@ -4087,16 +4087,16 @@ void func_8018B96C(s32 a0) {
     CAST_WIDTH(u16, s0, 0x14) = *(u16 *)(*(s32 *)(v0 + 0x20) + 0x12);
 
     v0 = ((Unkstruct_801202A0 *)a0)->unk64;
-    v1 = ((Unkstruct_800B5CB8 *)s0)->unkA - *(u16 *)(v0 + 0xA);
+    v1 = ((Unkstruct_800B5BD8 *)s0)->head.unk8.w.unkA.u - *(u16 *)(v0 + 0xA);
     if ((u16)(v1 + 0x20) >= 0x421) {
-        ((Unkstruct_800B5CB8 *)s0)->unk1A = 0;
-        ((Unkstruct_800B5CB8 *)s0)->unk18 = 0;
+        ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1A.u = 0;
+        ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u = 0;
     } else {
         v1 = v1 << 16;
         v1 = v1 >> 11;
         v0 = -0x8000 - v1;
-        ((Unkstruct_800B5CB8 *)s0)->unk1A = v0;
-        ((Unkstruct_800B5CB8 *)s0)->unk18 = v0;
+        ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1A.u = v0;
+        ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u = v0;
     }
 }
 

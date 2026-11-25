@@ -4,7 +4,7 @@ void SHARED_FN(s32 *a0) {
 
     v0 = CAST_SIGN(s32 *, ((u8 *)a0), 0x20);
     CAST_WIDTH(s16, ((u8 *)v0), 0x1C) = 0;
-    ((Unkstruct_800B5CB8 *)v0)->unk1A = 0;
-    ((Unkstruct_800B5CB8 *)v0)->unk18 = 0;
+    ((Unkstruct_8001C9D0 *)v0)->head.unk18.w.unk1A.u = 0;
+    ((Unkstruct_8001C9D0 *)v0)->head.unk18.w.unk18.u = 0;
     func_8012AD44(a0, 1);
 }

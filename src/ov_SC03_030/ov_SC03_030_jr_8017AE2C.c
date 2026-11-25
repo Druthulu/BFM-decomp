@@ -4653,7 +4653,7 @@ void func_8017ED6C(s32 a0)
     s32 s1 = a0;
     s32 s0;
 
-    if ((((Unkstruct_800B5CB8 *)s1)->unk20 = s0 = ((s32 (*)(void))guess_AllocModelObject)()) == 0) goto L_end;
+    if ((((Unkstruct_801202A0 *)s1)->unk20.val = s0 = ((s32 (*)(void))guess_AllocModelObject)()) == 0) goto L_end;
     guess_InitModelObject(s0, (s32)&D_801DF018);
     ((Unkstruct_8001C9D0 *)s0)->head.unk20.s = (s32)&D_8118596C;
     ((void (*)(u8 *))func_8017F018)((u8 *)s1);
@@ -5466,7 +5466,7 @@ void func_801802BC(s32 a0)
 
     s1 = a02;
     s0 = ((s32 (*)(void))guess_AllocModelObject)();
-    ((Unkstruct_800B5CB8 *)s1)->unk20 = s0;
+    ((Unkstruct_801202A0 *)s1)->unk20.val = s0;
 
     if (s0 == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(s1);
@@ -5714,7 +5714,7 @@ void func_80180880(s32 a0) {
     sp10[2] = guess_g_PlayerPosZ;
     if (guess_DistSqXZToPoint(a0, sp10) <= 0x23FFF) {
         guess_ShowObjectModel((u8 *)a0);
-        ((Unkstruct_800B5CB8 *)a0)->unk2 = 3;
+        ((Unkstruct_801202A0 *)a0)->unk2.s = 3;
     }
 }
 
@@ -5754,7 +5754,7 @@ void func_80180960(u8 *param_1) {
     s32 snd;
 
     if (((Unkstruct_801202A0 *)param_1)->unkCC.val != 0) {
-        iVar2 = ((Unkstruct_800B5CB8 *)*(s32 *)(param_1 + 0xCC))->unkCC;
+        iVar2 = ((Unkstruct_801202A0 *)*(s32 *)(param_1 + 0xCC))->unkCC.val;
         *(u16 *)(iVar2 + 0x18) += 0x300;
         *(u16 *)(iVar2 + 0x1A) += 0x300;
         if (*(s16 *)(iVar2 + 0x18) >= 0x3001) {
@@ -5792,13 +5792,13 @@ void func_80180A3C(s32 param_1) {
     temp = ((Unkstruct_801202A0 *)param_1)->unkCC.val;
     if (temp != 0) {
         var = ((Unkstruct_801202A0 *)temp)->unkCC.val;
-        ((Unkstruct_800B5CB8 *)var)->unk18 += 0x700;
-        ((Unkstruct_800B5CB8 *)var)->unk1A += 0x700;
+        ((Unkstruct_800B5BD8 *)var)->head.unk18.w.unk18.u += 0x700;
+        ((Unkstruct_800B5BD8 *)var)->head.unk18.w.unk1A.u += 0x700;
         if (CAST_SIGN(s16, var, 0x18) >= 0x7001) {
-            ((Unkstruct_800B5CB8 *)var)->unk18 = 0x7000;
+            ((Unkstruct_800B5BD8 *)var)->head.unk18.w.unk18.u = 0x7000;
         }
         if (CAST_SIGN(s16, var, 0x1A) >= 0x7001) {
-            ((Unkstruct_800B5CB8 *)var)->unk1A = 0x7000;
+            ((Unkstruct_800B5BD8 *)var)->head.unk18.w.unk1A.u = 0x7000;
         }
     }
     if (func_8012CC40(param_1, (s32)D_80186958) & 0x2000) {

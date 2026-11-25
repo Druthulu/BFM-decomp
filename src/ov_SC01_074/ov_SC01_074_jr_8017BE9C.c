@@ -3596,7 +3596,7 @@ void func_8017DB04(void *a0, s32 a1)
     int p;
     u32 v;
 
-    p = ((Unkstruct_800B5CB8 *)a0)->unk20;
+    p = ((Unkstruct_80126B58 *)a0)->unk20.val;
     func_800139C8((s16)(CAST_SIGN(short, p, 0x12) + a1), D_80182224, &local);
     func_80013E94(&local, buf);
     v = buf[0] | 0x80000000;

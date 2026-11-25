@@ -5013,7 +5013,7 @@ void func_80180F7C(s32 a0, void *a1)
 
     if (*(s16 *)D_8019F064 != 0) {
         t = *(s16 *)D_8019F064 - 1;
-        ((Unkstruct_800B5CB8 *)D_8019F064)->unk0 = t;
+        *(s16 *)D_8019F064 = t;
         if (t == 0) {
             func_801817E0((D_8019F066 >> 4) & 0xF);
         }
@@ -5107,7 +5107,7 @@ void func_80181394(s32 a0, s16 *param_2, s32 a2)
 
     if (*(s16 *)D_8019F064 != 0) {
         t = *(s16 *)D_8019F064 - 1;
-        ((Unkstruct_800B5CB8 *)D_8019F064)->unk0 = t;
+        *(s16 *)D_8019F064 = t;
         if (t == 0) {
             func_801817E0((D_8019F066 >> 4) & 0xF);
         }
@@ -8315,9 +8315,9 @@ void func_80185F4C(s32 a0)
     guess_PlaySoundUnlessSkipped(0x451);
     guess_SetAnimScript(s0, (s32)&D_80198864);
     func_80149020(s0);
-    *(u16 *)((s32)s0 + 0x244) = ((Unkstruct_800B5CB8 *)s0)->unk6;
-    *(u16 *)((s32)s0 + 0x246) = ((Unkstruct_800B5CB8 *)s0)->unkA;
-    *(u16 *)((s32)s0 + 0x248) = ((Unkstruct_800B5CB8 *)s0)->unkE;
+    *(u16 *)((s32)s0 + 0x244) = ((Unkstruct_80126B58 *)s0)->unk4.i.hi.u;
+    *(u16 *)((s32)s0 + 0x246) = ((Unkstruct_80126B58 *)s0)->unk8.i.hi.u;
+    *(u16 *)((s32)s0 + 0x248) = ((Unkstruct_80126B58 *)s0)->unkC.i.hi.u;
     guess_NextStep(s0);
 }
 

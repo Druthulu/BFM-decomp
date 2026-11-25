@@ -5509,8 +5509,8 @@ s32 func_80181EEC(void *a0)
 extern void func_8018469C(s32 *a0, s32 a1);
     extern short D_8018AD84;
     void func_80182018(short *a0) {
-        ((Unkstruct_800B5CB8 *)a0)->unk2 = 0x4;
-        ((Unkstruct_800B5CB8 *)a0)->unk34 = 0;
+        ((Unkstruct_801202A0 *)a0)->unk2.s = 0x4;
+        ((Unkstruct_801202A0 *)a0)->unk34.u = 0;
         func_8018469C(a0, &D_8018AD84);
     }
 

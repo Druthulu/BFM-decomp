@@ -4150,7 +4150,7 @@ void func_8018046C(s32 a0) {
             s5 = 0x65;
             s0 = (u8 *)D_8011DB30;
             for (s1 = 0; s1 < 0x80; s1++, s0 += 0x38) {
-                s32 v0 = ((Unkstruct_800B5CB8 *)s0)->unk0;
+                s32 v0 = ((Unkstruct_8011DB30 *)s0)->unk0;
                 if (v0 == s5) {
                     func_801292C8((u8 *)s0);
                 }
@@ -5761,8 +5761,8 @@ extern void guess_RequestSound(s32 arg0, s32 arg1);
 
 
 void func_801828B0(void *a0) {
-        ((Unkstruct_800B5CB8 *)a0)->unk2 = 0x5;
-        ((Unkstruct_800B5CB8 *)a0)->unk1C = 0;
+        ((Unkstruct_8011DB30 *)a0)->unk2.s = 0x5;
+        ((Unkstruct_8011DB30 *)a0)->unk1C.s = 0;
     }
 
 

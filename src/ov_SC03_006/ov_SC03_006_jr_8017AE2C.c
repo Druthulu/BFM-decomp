@@ -6909,9 +6909,9 @@ fail:
         return;
     }
     p = ((Unkstruct_801202A0 *)param_1)->unk68;
-    ((Unkstruct_800B5CB8 *)*(s32 *)(param_1 + 0xCC))->unk12 = *(u16 *)(p + 0xC);
+    ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0xCC))->head.unk10.w.unk12.u = *(u16 *)(p + 0xC);
     p = ((Unkstruct_801202A0 *)param_1)->unk68;
-    ((Unkstruct_800B5CB8 *)*(s32 *)(param_1 + 0xD0))->unk12 = *(u16 *)(p + 0xC);
+    ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0xD0))->head.unk10.w.unk12.u = *(u16 *)(p + 0xC);
     ((Unkstruct_801202A0 *)param_1)->extD.kSC03_006_80182290.unk100.s = 0;
     if ((guess_TestGameFlag(0x121) & 0xFF) == 0) {
         ((Unkstruct_801202A0 *)param_1)->unk2.s = 1;
@@ -9950,7 +9950,7 @@ s32 func_801861D8(void *arg0) {
     }
 
     ptr = CAST_SIGN(void *, (u8 *)arg0, 0x20);
-    ((Unkstruct_80126B58 *)base)->unk42 = *(u16 *)((u8 *)ptr + 0x12);
+    ((Unkstruct_80126B58 *)base)->unk42.s = *(u16 *)((u8 *)ptr + 0x12);
 
     return 1;
 }

@@ -4780,8 +4780,8 @@ s32 func_8017FD04(s32 arg0) {
                 continue;
             }
             f = CAST_SIGN(s16 *, (s8 *)ent, 0xCC);
-            ((Unkstruct_800B5CB8 *)f)->unk18 = rand() % 0x2000 + 0x3000;
-            ((Unkstruct_800B5CB8 *)f)->unk1A = rand() % 0x2000 + 0x3000;
+            ((Unkstruct_800B5BD8 *)f)->head.unk18.w.unk18.u = rand() % 0x2000 + 0x3000;
+            ((Unkstruct_800B5BD8 *)f)->head.unk18.w.unk1A.u = rand() % 0x2000 + 0x3000;
             r3 = rand();
             ((Unkstruct_801202A0 *)ent)->unkC.i.hi.u -= 0x20;
             ((Unkstruct_801202A0 *)ent)->unk4.i.hi.u += r3 % 0xF0;

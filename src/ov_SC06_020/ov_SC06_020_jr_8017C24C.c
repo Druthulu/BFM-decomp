@@ -3467,8 +3467,8 @@ void func_8017E4E0(s32 p)
     if ((u32)guess_g_FrameCounter % 6 == 0) {
         e = guess_SpawnActorType1C(p, 0);
         if (e != 0) {
-            ((Unkstruct_800B5CB8 *)*(s32 *)(e + 0xCC))->unk18 = 0x5000;
-            ((Unkstruct_800B5CB8 *)*(s32 *)(e + 0xCC))->unk1A = 0x5000;
+            ((Unkstruct_800B5BD8 *)*(s32 *)(e + 0xCC))->head.unk18.w.unk18.u = 0x5000;
+            ((Unkstruct_800B5BD8 *)*(s32 *)(e + 0xCC))->head.unk18.w.unk1A.u = 0x5000;
         }
     }
 

@@ -4165,8 +4165,8 @@ void func_801818E0(void *arg0) {
     extern s32 D_801A18C8;
 
     ((void (*)(void *, void *))guess_StartActorSequence)(arg0, &D_801A18C8);
-    ((Unkstruct_800B5CB8 *)arg0)->unk2 = 0x2;
-    ((Unkstruct_800B5CB8 *)arg0)->unk1C = 0x28;
+    ((Unkstruct_801202A0 *)arg0)->unk2.s = 0x2;
+    ((Unkstruct_801202A0 *)arg0)->unk1C.s = 0x28;
 }
 
 

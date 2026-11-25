@@ -3070,7 +3070,7 @@ void func_801830A8(s32 a0)
         }
         break;
     case 0x13:
-        ((Unkstruct_800B5CB8 *)*(s32 *)(a0 + 0xCC))->unk2 = 2;
+        ((Unkstruct_801202A0 *)*(s32 *)(a0 + 0xCC))->unk2.s = 2;
         ((Unkstruct_801202A0 *)a0)->unk10A.s = 0;
         break;
     case 0x14:

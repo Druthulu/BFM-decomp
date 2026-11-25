@@ -2463,8 +2463,8 @@ extern void guess_RequestSound(s32 arg0, s32 arg1);
 
 
 void func_801867BC(void *a0) {
-        ((Unkstruct_800B5CB8 *)a0)->unk2 = 0x5;
-        ((Unkstruct_800B5CB8 *)a0)->unk1C = 0;
+        ((Unkstruct_8011DB30 *)a0)->unk2.s = 0x5;
+        ((Unkstruct_8011DB30 *)a0)->unk1C.s = 0;
     }
 
 

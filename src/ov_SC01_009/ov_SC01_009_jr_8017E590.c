@@ -3420,9 +3420,9 @@ s32 a0;
             return 0;
         }
         ((Unkstruct_801202A0 *)a0)->unk1C.s = v;
-        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = ((Unkstruct_800B5CB8 *)cmd)->unk0;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = *(u16 *)cmd;
         cmd += 2;
-        *(u16 *)(a0 + 0xE6) = ((Unkstruct_800B5CB8 *)cmd)->unk0;
+        *(u16 *)(a0 + 0xE6) = *(u16 *)cmd;
         cmd += 2;
         guess_UpdateActorModelMatrix(a0);
         ((Unkstruct_801202A0 *)a0)->unkCC.val = cmd;

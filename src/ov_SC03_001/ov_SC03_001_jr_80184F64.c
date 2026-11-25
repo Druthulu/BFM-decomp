@@ -3517,8 +3517,8 @@ void func_801859AC(void *a0)
         }
         func_80187994((s32)a0, (s32)D_801B9614, 1, 0x70);
         ((Unkstruct_801202A0 *)a0)->unk34.u = 2;
-        ((Unkstruct_800B5CB8 *)*(s32 *)((s32)a0 + 0xCC))->unk108 = 0;
-        ((Unkstruct_800B5CB8 *)*(s32 *)((s32)a0 + 0xCC))->unkB0 = 2;
+        ((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0xCC))->extD.kSC03_001_80187DAC.unk108 = 0;
+        ((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0xCC))->extE.kSC03_001_80187DAC.unkB0 = 2;
         return;
     case 2:
         if (func_80187A64((s32)a0) != 0) {
@@ -3678,7 +3678,7 @@ extern s32 func_80128C98(s32 arg);
 void func_80185DC8(void *arg0)
 {
     if (guess_GetPlayerControlScript() == 0) {
-        ((Unkstruct_800B5CB8 *)*(s32 *)((char *)arg0 + 0xCC))->unkB0 = 2;
+        ((Unkstruct_801202A0 *)*(s32 *)((char *)arg0 + 0xCC))->extE.kSC03_001_80187DAC.unkB0 = 2;
     }
     if (func_80187690(10, 0, 10, 30) || func_80187690(15, 0, 15, 30)) {
         *(u8 *)((char *)arg0 + 0x105) = CAST_SIGN(u16, (char *)arg0, 2);

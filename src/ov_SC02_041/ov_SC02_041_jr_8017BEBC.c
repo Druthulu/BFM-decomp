@@ -7240,8 +7240,8 @@ s32 func_8018317C(s32 a0) {
             v0 = 0x2000;
             CAST_WIDTH(s16, v1, 0x1C) = v0;
         }
-        ((Unkstruct_800B5CB8 *)v1)->unk1A = v0;
-        do { ((Unkstruct_800B5CB8 *)v1)->unk18 = v0; } while (0);
+        ((Unkstruct_800B5BD8 *)v1)->head.unk18.w.unk1A.u = v0;
+        do { ((Unkstruct_800B5BD8 *)v1)->head.unk18.w.unk18.u = v0; } while (0);
     }
 
     /* Zero-byte scheduling fence (§190-C).  Without it BOTH sched1 and sched2

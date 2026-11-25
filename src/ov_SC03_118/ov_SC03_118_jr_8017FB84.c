@@ -3745,8 +3745,8 @@ void func_8018226C(s32 a0) {
 
     ((Unkstruct_801202A0 *)self)->unk4.i.hi.u = ((Unkstruct_801202A0 *)self)->unk4.i.hi.u - 0x10;
     ((Unkstruct_801202A0 *)self)->unk8.i.hi.u = ((Unkstruct_801202A0 *)self)->unk8.i.hi.u - 0xA0;
-    ((Unkstruct_800B5CB8 *)obj)->unk18 = 0x2C00;
-    ((Unkstruct_800B5CB8 *)obj)->unk1A = 0x1C00;
+    ((Unkstruct_8001C9D0 *)obj)->head.unk18.w.unk18.u = 0x2C00;
+    ((Unkstruct_8001C9D0 *)obj)->head.unk18.w.unk1A.u = 0x1C00;
     do { CAST_WIDTH(u32, obj, 4) = CAST_WIDTH(u32, obj, 4) | 0x1000000; } while (0);  // !FAKE: do-while — a LOOP-note scheduling barrier (sched.c:2058-2074; P36 R7)
 
     t0 = ((Unkstruct_801202A0 *)self)->unkCC.val;

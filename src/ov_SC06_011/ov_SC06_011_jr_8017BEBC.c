@@ -3514,7 +3514,7 @@ void func_8017E25C(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk6C = ret;
         CAST_ALIAS(s16, ret, 6) = -0x480;
         CAST_ALIAS(s16, *(s32 *)((s32)a0 + 0x6C), 0xA) = -0x2E0;
-        ((Unkstruct_800B5CB8 *)*(s32 *)((s32)a0 + 0x6C))->unkE = 0x440;
+        ((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0x6C))->unkC.i.hi.u = 0x440;
         ((Unkstruct_801202A0 *)a0)->unk75 = 8;
     }
 }
@@ -3538,7 +3538,7 @@ void func_8017E2F4(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk6C = ret;
         CAST_ALIAS(s16, ret, 6) = -0x240;
         CAST_ALIAS(s16, *(s32 *)((s32)a0 + 0x6C), 0xA) = -0x440;
-        ((Unkstruct_800B5CB8 *)*(s32 *)((s32)a0 + 0x6C))->unkE = 0xA80;
+        ((Unkstruct_801202A0 *)*(s32 *)((s32)a0 + 0x6C))->unkC.i.hi.u = 0xA80;
         ((Unkstruct_801202A0 *)a0)->unk75 = 8;
     }
 }

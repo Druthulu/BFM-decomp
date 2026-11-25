@@ -2771,7 +2771,7 @@ void func_8017CEA4(u8 *a0) {
 
     s0 = a0;
     c = s0[0xA9];
-    sub = ((Unkstruct_800B5CB8 *)s0)->unk20;
+    sub = ((Unkstruct_80126B58 *)s0)->unk20.val;
 
     if (c == 0x53) {
         goto state_block;

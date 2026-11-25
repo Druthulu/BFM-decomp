@@ -2843,8 +2843,8 @@ void func_80180CD0(s32 s0)
         func_8001C1E4((void *)a0, (void *)a1);
         a0 = s0;
         a1 = 1;
-        ((Unkstruct_800B5CB8 *)a0)->unk100 = 0;
-        ((Unkstruct_800B5CB8 *)a0)->unk1C = 0;
+        ((Unkstruct_801202A0 *)a0)->extD.kSC06_022_80180EA4.unk100 = 0;
+        ((Unkstruct_801202A0 *)a0)->unk1C.s = 0;
         break;
     case 2:
     case 3:
@@ -3215,7 +3215,7 @@ s32 a0;
 
 void func_80181780(s32 param_1)
 {
-    if (*(s32 *)(((Unkstruct_800B5CB8 *)*(s32 *)(param_1 + 0xCC))->unk20 + 4) < 0) {
+    if (*(s32 *)(((Unkstruct_801202A0 *)*(s32 *)(param_1 + 0xCC))->unk20.val + 4) < 0) {
         guess_FreeActor((void *)param_1);
     } else {
         func_80180EE0(param_1);
@@ -3809,8 +3809,8 @@ void func_80182404(s32 p)
     if ((u32)guess_g_FrameCounter % 6 == 0) {
         e = guess_SpawnActorType1C(p, 0);
         if (e != 0) {
-            ((Unkstruct_800B5CB8 *)*(s32 *)(e + 0xCC))->unk18 = 0x5000;
-            ((Unkstruct_800B5CB8 *)*(s32 *)(e + 0xCC))->unk1A = 0x5000;
+            ((Unkstruct_800B5BD8 *)*(s32 *)(e + 0xCC))->head.unk18.w.unk18.u = 0x5000;
+            ((Unkstruct_800B5BD8 *)*(s32 *)(e + 0xCC))->head.unk18.w.unk1A.u = 0x5000;
         }
     }
 

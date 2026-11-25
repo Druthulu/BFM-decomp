@@ -2993,7 +2993,7 @@ void func_8017D558(s32 arg0) {
     }
     D_80184A50 = z;
     D_80184A4E = z;
-    ((Unkstruct_800B5CB8 *)D_80184A4C)->unk0 = z;
+    ((SVECTOR *)D_80184A4C)->vx = z;
 }
 
 

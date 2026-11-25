@@ -4140,7 +4140,7 @@ void func_80183F84(void *a0, void *a1) {
     prim.v[0].vz = 0;
 
     dx = CAST_SIGN(u16, (u8 *)a1, 4);
-    dy = ((Unkstruct_800B5CB8 *)a1)->unk6;
+    dy = ((Rec_8018E680 *)a1)->y;
 
     prim.unk30.v0.rgbc = 0x808080;
 
@@ -4241,9 +4241,9 @@ void func_8018423C(s32 arg0)
     s32 step;
     s32 r;
 
-    pos.vx = ((Unkstruct_800B5CB8 *)arg0)->unk6;
-    pos.vy = ((Unkstruct_800B5CB8 *)arg0)->unkA;
-    pos.vz = ((Unkstruct_800B5CB8 *)arg0)->unkE;
+    pos.vx = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u;
+    pos.vy = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u;
+    pos.vz = ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u;
     vec.vz = 0;
     vec.vx = 0;
 

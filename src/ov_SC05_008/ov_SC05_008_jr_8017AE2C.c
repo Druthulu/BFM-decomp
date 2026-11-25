@@ -4303,7 +4303,7 @@ void func_8017E6A4(s32 param_1)
 
     ((Unkstruct_8001C9D0 *)b78)->head.unk10.w.unk14.s = -*(u16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x14) & 0xFFF;
     *(s16 *)&D_80126C88 = -((Unkstruct_8001C9D0 *)((Unkstruct_801202A0 *)param_1)->unk20.p)->head.unk10.w.unk10.u & 0xFFF;
-    *(s16 *)&D_80126C8A = (((Unkstruct_800B5CB8 *)CAST_ALIAS(s32, param_1, 0x20))->unk12 + 0x800) & 0xFFF;
+    *(s16 *)&D_80126C8A = (((Unkstruct_8001C9D0 *)CAST_ALIAS(s32, param_1, 0x20))->head.unk10.w.unk12.u + 0x800) & 0xFFF;
 
     D_8012699C = (func_80012F74((D_8012699C << 14) >> 16, (t << 29) >> 16, 10, 1) << 16) >> 14;
 

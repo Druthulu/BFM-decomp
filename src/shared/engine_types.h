@@ -1232,6 +1232,14 @@ typedef struct {
     /* 0x2 */ s16 op;
     /* 0x4 */ s32 arg;
 } Step801800B8;
+/* T21.c22: one ov_SC03_105 D_8018E680 record (24 bytes; func_80184604 hands &D_8018E680[n*24] to func_80183F84 a1): flags bits 1/2, screen offset, RotMatrix angles, scale; split from Unkstruct_800B5CB8 */
+typedef struct {
+    /* 0x00 */ s32 flags;
+    /* 0x04 */ s16 x;
+    /* 0x06 */ s16 y;
+    /* 0x08 */ SVECTOR rot;
+    /* 0x10 */ SVECTOR scale;
+} Rec_8018E680;
 typedef struct {            /* own record (T20.c16; was an OtBlk_80180894 alias): func_801800B8 arg0, ov_SC06_006 (0x14) */
     /* 0x0000 */ Step801800B8 *unk0;
     /* 0x0004 */ s32 b[4];

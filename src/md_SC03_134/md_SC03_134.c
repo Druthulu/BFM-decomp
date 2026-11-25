@@ -625,12 +625,12 @@ void func_801E34B4(s32 param_1) {
 void func_801E34D4(s32 arg0) {
     extern s32 D_801E9E38;
     extern s32 D_801E9E3C;
-    Unkstruct_800B5CB8 *p = (Unkstruct_800B5CB8 *)D_801E9E38;
+    Unkstruct_801202A0 *p = (Unkstruct_801202A0 *)D_801E9E38;
     ((Unkstruct_801202A0 *)arg0)->unkFC.s = 1;
     {
-        Unkstruct_800B5CB8 *q = (Unkstruct_800B5CB8 *)D_801E9E3C;
-        p->unkFC = 3;
-        q->unkFC = 3;
+        Unkstruct_801202A0 *q = (Unkstruct_801202A0 *)D_801E9E3C;
+        p->unkFC.s = 3;
+        q->unkFC.s = 3;
     }
 }
 

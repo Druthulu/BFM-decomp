@@ -1752,8 +1752,8 @@ s32 func_801A23FC(s32 arg0) {
     v = ((Unkstruct_801202A0 *)arg0)->unkD0.val;
     if (v != 0) {
         s1 = v;
-        ((Unkstruct_800B5CB8 *)*(s32 *)(s1 + 0x20))->unk18 += 0x266;
-        ((Unkstruct_800B5CB8 *)*(s32 *)(s1 + 0x20))->unk1A += 0x266;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(s1 + 0x20))->head.unk18.w.unk18.u += 0x266;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(s1 + 0x20))->head.unk18.w.unk1A.u += 0x266;
     }
 
     if (((s32 (*)(s32))func_8012CBCC)(arg0) & 0x2000) {
@@ -1762,8 +1762,8 @@ s32 func_801A23FC(s32 arg0) {
         func_801A2658(arg0, (s32)(D_801A68BC + 8));
         if (s1 != 0) {
             p = ((Unkstruct_801202A0 *)s1)->unk20.p;
-            ((Unkstruct_800B5CB8 *)p)->unk1A = 0x3000;
-            ((Unkstruct_800B5CB8 *)p)->unk18 = 0x3000;
+            ((Unkstruct_8001C9D0 *)p)->head.unk18.w.unk1A.u = 0x3000;
+            ((Unkstruct_8001C9D0 *)p)->head.unk18.w.unk18.u = 0x3000;
         }
         ((Unkstruct_801202A0 *)arg0)->blkDC.f.extC.kSC07_003_801A23FC.unkE0 |= 4;
         guess_RequestSound(0xB52, 0);

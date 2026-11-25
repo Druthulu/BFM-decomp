@@ -3,8 +3,8 @@
 void SHARED_FN(u8 *a0) {
     u8 *a1 = CAST_SIGN(u8 *, a0, 0x20);
 
-    ((Unkstruct_800B5CB8 *)a1)->unk18 = ((Unkstruct_800B5CB8 *)a1)->unk18 - 0x100;
-    ((Unkstruct_800B5CB8 *)a1)->unk1A = ((Unkstruct_800B5CB8 *)a1)->unk1A - 0x100;
+    ((Unkstruct_800B5BD8 *)a1)->head.unk18.w.unk18.u = ((Unkstruct_800B5BD8 *)a1)->head.unk18.w.unk18.u - 0x100;
+    ((Unkstruct_800B5BD8 *)a1)->head.unk18.w.unk1A.u = ((Unkstruct_800B5BD8 *)a1)->head.unk18.w.unk1A.u - 0x100;
     if (CAST_SIGN(s16, a1, 0x18) <= 0 || CAST_SIGN(s16, a1, 0x1A) <= 0) {
         func_801292C8(a0);
     }

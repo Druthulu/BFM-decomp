@@ -5747,7 +5747,7 @@ s32 func_80181EC0(s32 a0, s32 a1)
     s16 *ptr;
 
     ptr = CAST_WIDTH(s16 *, a0, 0x2C);
-    if (((Unkstruct_800B5CB8 *)ptr)->unk0 == 0) {
+    if (((Unkstruct_8011DB30 *)ptr)->unk0 == 0) {
         return 0;
     }
     mat = D_800AE620;
@@ -6253,7 +6253,7 @@ Rot1CDC func_80182CEC(s32 a1, s32 a2) {
         p = (u16 *)(a1 + 0x88);
         *(s32 *)(a1 + 0xE0) = 1;
     }
-    *(s16 *)((s32)sp10 + 0x2) = p[0] + ((Unkstruct_800B5CB8 *)a2)->unk0;
+    *(s16 *)((s32)sp10 + 0x2) = p[0] + ((SVECTOR *)a2)->vx;
     t = p[1] + CAST_SIGN(u16, a2, 2);
     *(s16 *)((s32)sp10 + 0x6) = t;
     *(s16 *)(a1 + 0x100) = t;

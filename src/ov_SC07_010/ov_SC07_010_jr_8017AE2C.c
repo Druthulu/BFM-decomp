@@ -4516,11 +4516,11 @@ void func_8017E3EC(s32 param_1) {
 
     ((Unkstruct_801202A0 *)s0)->blkDC.f.unkDC.val += 0xC0000;
 
-    v0 = ((Unkstruct_800B5CB8 *)s1)->unk18 + *(u16 *)(s0 + 0xDE);
-    ((Unkstruct_800B5CB8 *)s1)->unk18 = v0;
+    v0 = ((Unkstruct_8001C9D0 *)s1)->head.unk18.w.unk18.u + *(u16 *)(s0 + 0xDE);
+    ((Unkstruct_8001C9D0 *)s1)->head.unk18.w.unk18.u = v0;
 
     if ((s16)v0 >= 0x1001) {
-        ((Unkstruct_800B5CB8 *)s1)->unk18 = 0x1000;
+        ((Unkstruct_8001C9D0 *)s1)->head.unk18.w.unk18.u = 0x1000;
         guess_StartPadVibration(D_80185D20);
         func_8013C9C4(D_80185D18);
         guess_SetWaitTimer((s32 *)s0, 0x1E);

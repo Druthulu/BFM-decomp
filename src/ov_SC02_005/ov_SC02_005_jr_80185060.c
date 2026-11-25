@@ -55,7 +55,7 @@ void func_80185060(s32 a0, s32 a1)
             func_80187664(a0);
         }
         if (D_801E4BBC == 0) {
-            ((Unkstruct_800B5CB8 *)*(s32 *)(a0 + 0xCC))->unkFE += 1;
+            ((Unkstruct_801202A0 *)*(s32 *)(a0 + 0xCC))->unkFE.s += 1;
         }
     }
 
@@ -274,7 +274,7 @@ void func_8018550C(void *a0)
 
     D_801964A8[CAST_SIGN(u16, (u8 *)a0, 0x2)]();
 
-    flags = ((Unkstruct_800B5CB8 *)*(s32 *)((u8 *)a0 + 0xCC))->unkE8;
+    flags = ((Unkstruct_801202A0 *)*(s32 *)((u8 *)a0 + 0xCC))->blkDC.w[3];
 
     if ((flags & 0x8000) == 0) {
         func_80186424((s32)a0);
@@ -573,8 +573,8 @@ s32 func_80185D84(s32 arg0) {
     s32 var;
 
     var = ((Unkstruct_801202A0 *)arg0)->unkCC.val;
-    func_80185DD0(0, (u16 *)(((Unkstruct_800B5CB8 *)var)->unk20 + 0x12), 0x100);
-    return *(s16 *)(((Unkstruct_800B5CB8 *)var)->unk20 + 0x12) == 0;
+    func_80185DD0(0, (u16 *)(((Unkstruct_801202A0 *)var)->unk20.val + 0x12), 0x100);
+    return *(s16 *)(((Unkstruct_801202A0 *)var)->unk20.val + 0x12) == 0;
 }
 
 

@@ -596,9 +596,9 @@ void func_801F033C(void *a0) {
     Unkstruct_800B5CB8 *a;
     Unkstruct_800B5CB8 *b;
 
-    a = (Unkstruct_800B5CB8 *)D_801F6CA8;
+    a = (Unkstruct_801202A0 *)D_801F6CA8;
     ((Unkstruct_801202A0 *)a0)->unkFC.s = 1;
-    b = (Unkstruct_800B5CB8 *)D_801F6CAC;
+    b = (Unkstruct_801202A0 *)D_801F6CAC;
     a->unkFC = 3;
     b->unkFC = 3;
 }

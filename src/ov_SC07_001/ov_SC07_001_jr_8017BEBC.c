@@ -3368,15 +3368,15 @@ void func_8017E8DC(s32 param_1)
     }
 
     v1 = ((Unkstruct_801202A0 *)s1)->unk20.p;
-    ((Unkstruct_800B5CB8 *)v1)->unk18 = ((Unkstruct_800B5CB8 *)v1)->unk18 + 0x200;
+    ((Unkstruct_8001C9D0 *)v1)->head.unk18.w.unk18.u = ((Unkstruct_8001C9D0 *)v1)->head.unk18.w.unk18.u + 0x200;
 
     v1 = ((Unkstruct_801202A0 *)s1)->unk20.p;
-    ((Unkstruct_800B5CB8 *)v1)->unk1A = ((Unkstruct_800B5CB8 *)v1)->unk1A + 0x200;
+    ((Unkstruct_8001C9D0 *)v1)->head.unk18.w.unk1A.u = ((Unkstruct_8001C9D0 *)v1)->head.unk18.w.unk1A.u + 0x200;
 
     v1 = ((Unkstruct_801202A0 *)s1)->unk20.p;
     if (CAST_SIGN(s16, v1, 0x18) >= 0x6001) {
-        ((Unkstruct_800B5CB8 *)v1)->unk1A = 0x6000;
-        ((Unkstruct_800B5CB8 *)v1)->unk18 = 0x6000;
+        ((Unkstruct_8001C9D0 *)v1)->head.unk18.w.unk1A.u = 0x6000;
+        ((Unkstruct_8001C9D0 *)v1)->head.unk18.w.unk18.u = 0x6000;
     }
     vec[1] = 0;
     vec[0] = 0;
@@ -3388,8 +3388,8 @@ void func_8017E8DC(s32 param_1)
         func_8017EF30(param_1);
         ((Unkstruct_801202A0 *)param_1)->unk2.s = 7;
         v1 = ((Unkstruct_801202A0 *)s1)->unk20.p;
-        ((Unkstruct_800B5CB8 *)v1)->unk1A = 0x6000;
-        ((Unkstruct_800B5CB8 *)v1)->unk18 = 0x6000;
+        ((Unkstruct_8001C9D0 *)v1)->head.unk18.w.unk1A.u = 0x6000;
+        ((Unkstruct_8001C9D0 *)v1)->head.unk18.w.unk18.u = 0x6000;
         guess_RequestSound(0xB7A, 0);
     }
 

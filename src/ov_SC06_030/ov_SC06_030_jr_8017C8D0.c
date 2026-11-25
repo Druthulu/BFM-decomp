@@ -3742,8 +3742,8 @@ void func_8017F268(s32 a0) {
             *(s16 *)(t + 0x16) = -((rand() & 3) + 4);
             *(s32 *)(t + 0x10) = CAST_WIDTH(s32, a0, 0x10);
             q = *(s32 *)(t + 0xCC);
-            ((Unkstruct_800B5CB8 *)q)->unk1A = 0x6000;
-            ((Unkstruct_800B5CB8 *)q)->unk18 = 0x6000;
+            ((Unkstruct_800B5BD8 *)q)->head.unk18.w.unk1A.u = 0x6000;
+            ((Unkstruct_800B5BD8 *)q)->head.unk18.w.unk18.u = 0x6000;
             guess_StartPairSequence(q, t + 0xD0, (s32)&D_80185AC8);
         }
         if (--((Unkstruct_801202A0 *)a0)->unk1C.s == 0) {

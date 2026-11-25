@@ -3029,9 +3029,9 @@ void func_80183C94(s32 param_1)
         return;
     }
     p = ((Unkstruct_801202A0 *)param_1)->unk68;
-    ((Unkstruct_800B5CB8 *)*(s32 *)((s32)param_1 + 0xCC))->unk12 = *(u16 *)(p + 0xC);
+    ((Unkstruct_800B5BD8 *)*(s32 *)((s32)param_1 + 0xCC))->head.unk10.w.unk12.u = *(u16 *)(p + 0xC);
     p = ((Unkstruct_801202A0 *)param_1)->unk68;
-    ((Unkstruct_800B5CB8 *)*(s32 *)((s32)param_1 + 0xD0))->unk12 = *(u16 *)(p + 0xC);
+    ((Unkstruct_800B5BD8 *)*(s32 *)((s32)param_1 + 0xD0))->head.unk10.w.unk12.u = *(u16 *)(p + 0xC);
     if ((guess_TestGameFlag(0xB8) & 0xFF) == 0) {
         ((Unkstruct_801202A0 *)param_1)->unk2.s = 1;
     } else {

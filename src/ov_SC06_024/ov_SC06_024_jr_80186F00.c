@@ -4219,16 +4219,16 @@ void func_80188C1C(s32 param_1) {
         if (uVar4 == 9) {
             *(u32 *)(((Unkstruct_801202A0 *)param_1)->unkCC.val + 4) =
                 *(u32 *)(((Unkstruct_801202A0 *)param_1)->unkCC.val + 4) & 0x7fffffff;
-            ((Unkstruct_800B5CB8 *)*(s32 *)(param_1 + 0xcc))->unk8 = ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u;
-            ((Unkstruct_800B5CB8 *)*(s32 *)(param_1 + 0xcc))->unkA =
+            ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0xcc))->head.unk8.w.unk8.u = ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u;
+            ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0xcc))->head.unk8.w.unkA.u =
                 ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u - 0x24;
-            ((Unkstruct_800B5CB8 *)*(s32 *)(param_1 + 0xcc))->unkC = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u;
+            ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0xcc))->head.unk8.w.unkC.u = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u;
         }
         if (((Unkstruct_801202A0 *)param_1)->unk1C.s - 4U < 6) {
-            ((Unkstruct_800B5CB8 *)*(s32 *)(param_1 + 0xcc))->unk18 =
-                ((Unkstruct_800B5CB8 *)*(s32 *)(param_1 + 0xcc))->unk18 + 0x200;
-            ((Unkstruct_800B5CB8 *)*(s32 *)(param_1 + 0xcc))->unk1A =
-                ((Unkstruct_800B5CB8 *)*(s32 *)(param_1 + 0xcc))->unk1A + 0x200;
+            ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0xcc))->head.unk18.w.unk18.u =
+                ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0xcc))->head.unk18.w.unk18.u + 0x200;
+            ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0xcc))->head.unk18.w.unk1A.u =
+                ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0xcc))->head.unk18.w.unk1A.u + 0x200;
         }
         iVar3 = guess_TickWaitTimer(param_1);
         if (iVar3 != 1) {

@@ -5012,19 +5012,19 @@ void func_8017E23C(void *a0)
     if (t < 0x20) {
         if (*(s32 *)((s32)a0 + 0x30) == 0) {
             v = CAST_WIDTH(u16, (s32)obj, 0x64) - 0x80;
-            w = ((Unkstruct_800B5CB8 *)obj)->unk62 + 0x100;
+            w = ((Unkstruct_801202A0 *)obj)->unk62 + 0x100;
             CAST_WIDTH(s16, (s32)obj, 0x64) = v;
-            ((Unkstruct_800B5CB8 *)obj)->unk60 = v;
-            ((Unkstruct_800B5CB8 *)obj)->unk62 = w;
+            ((Unkstruct_801202A0 *)obj)->unk60.s = v;
+            ((Unkstruct_801202A0 *)obj)->unk62 = w;
         } else {
-            r = ((Unkstruct_800B5CB8 *)obj)->unk20;
-            ((Unkstruct_800B5CB8 *)r)->unk2C |= 0x10;
-            r = ((Unkstruct_800B5CB8 *)obj)->unk20;
+            r = ((Unkstruct_801202A0 *)obj)->unk20.val;
+            ((RenderHead *)r)->unk2C.u |= 0x10;
+            r = ((Unkstruct_801202A0 *)obj)->unk20.val;
             d = CAST_WIDTH(u16, r, 0x1C) - 0x80;
             CAST_WIDTH(s16, r, 0x1C) = d;
-            ((Unkstruct_800B5CB8 *)r)->unk18 = d;
-            r = ((Unkstruct_800B5CB8 *)obj)->unk20;
-            ((Unkstruct_800B5CB8 *)r)->unk1A += 0x100;
+            ((RenderHead *)r)->unk18.w.unk18.u = d;
+            r = ((Unkstruct_801202A0 *)obj)->unk20.val;
+            ((RenderHead *)r)->unk18.w.unk1A.u += 0x100;
         }
         i = 0;
         do {
@@ -5036,7 +5036,7 @@ void func_8017E23C(void *a0)
             func_8014708C(obj);
             func_801472C8((Unkstruct_80126B58 *)obj);
         } else {
-            *(s32 *)(((Unkstruct_800B5CB8 *)obj)->unk20 + 0x4) |= 0x80000000;
+            *(s32 *)(((Unkstruct_801202A0 *)obj)->unk20.val + 0x4) |= 0x80000000;
         }
         *(s32 *)((s32)a0 + 0x1C) = 0;
         *(s16 *)((s32)a0 + 2) = *(u16 *)((s32)a0 + 2) + 1;

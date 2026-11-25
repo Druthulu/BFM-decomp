@@ -7,7 +7,7 @@ void SHARED_FN(s32 a0) {
     s32 v1;
     if (a0 == 0) return;
     if (*(s32 *)a0 == 0) return;
-    v1 = ((Unkstruct_800B5CB8 *)a0)->unk4;
+    v1 = ((struct S8013A0A4 *)a0)->field_4;
     if (v1 == 0) return;
     if (v1 == 0xE) return;
     guess_CloseTextWindow(a0);

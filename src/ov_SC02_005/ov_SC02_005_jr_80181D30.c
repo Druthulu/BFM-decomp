@@ -3051,7 +3051,7 @@ void func_801822EC(u8 *arg0) {
             }
             break;
         case 1:
-            *(u16 *)(((Unkstruct_800B5CB8 *)*(s32 *)(arg0 + 0xCC))->unk20 + 0x12) -= 0x55;
+            *(u16 *)(((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0xCC))->unk20.val + 0x12) -= 0x55;
             CAST_SIGN(u32, arg0, 0xE8) &= ~0x20;
             if ((((Unkstruct_801202A0 *)arg0)->unk94.s & 3) == 0) {
                 if (((Unkstruct_801202A0 *)arg0)->unk98.s == 1) {
@@ -3178,7 +3178,7 @@ void func_801824D0(s32 s0) {
         guess_ClearVelocityAndSetGravity(s0);
         ((Unkstruct_801202A0 *)s0)->blkDC.f.extC.kSC02_005_801824D0.unkE8 = CAST_SIGN(u32, s0, 0xE8) & ~1;
         func_80186F58((void *)s0);
-        *(s16 *)(((Unkstruct_800B5CB8 *)*(s32 *)(s0 + 0xCC))->unk20 + 0x12) = 0;
+        *(s16 *)(((Unkstruct_801202A0 *)*(s32 *)(s0 + 0xCC))->unk20.val + 0x12) = 0;
         func_80184C20(((Unkstruct_801202A0 *)s0)->unkD0.val);
         ((Unkstruct_801202A0 *)s0)->unk58.s = (s32)D_80195B3C | 0x40000000;
         ((Unkstruct_801202A0 *)s0)->unk5C.u = 0xA00;
@@ -3343,7 +3343,7 @@ void func_80182998(void *arg0) {
     guess_ClearVelocityAndSetGravity((s32)arg0);
     CAST_SIGN(u32, (s32)arg0, 0xE8) &= ~1;
     func_80186F58(arg0);
-    *(s16 *)(((Unkstruct_800B5CB8 *)((Unkstruct_801202A0 *)arg0)->unkCC.val)->unk20 + 0x12) = 0;
+    *(s16 *)(((Unkstruct_801202A0 *)((Unkstruct_801202A0 *)arg0)->unkCC.val)->unk20.val + 0x12) = 0;
     func_80184C20(((Unkstruct_801202A0 *)arg0)->unkD0.val);
     func_8018AAAC();
     func_8012AD44((s32 *)arg0, 0xB);
@@ -3681,9 +3681,9 @@ func_801830F4(s32 a0, s32 a1)
     u16 a1arr[4];
     s16 a2arr[3];
 
-    a1arr[0] = ((Unkstruct_800B5CB8 *)a0)->unk6 - 0x40;
-    a1arr[1] = ((Unkstruct_800B5CB8 *)a0)->unkA - 0x80;
-    a1arr[2] = ((Unkstruct_800B5CB8 *)a0)->unkE;
+    a1arr[0] = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - 0x40;
+    a1arr[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - 0x80;
+    a1arr[2] = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
     a1arr[3] = 0x6000;
     a2arr[2] = 0x80;
     a2arr[0] = 0x80;
@@ -3779,7 +3779,7 @@ void func_80183218(void *arg0) {
                     guess_ClearVelocityAndSetGravity(p);
                     CAST_SIGN(u32, p, 0xE8) &= ~1;
                     func_80186F58((void *)p);
-                    *(s16 *)(((Unkstruct_800B5CB8 *)*(s32 *)(p + 0xCC))->unk20 + 0x12) = 0;
+                    *(s16 *)(((Unkstruct_801202A0 *)*(s32 *)(p + 0xCC))->unk20.val + 0x12) = 0;
                     func_80184C20(((Unkstruct_801202A0 *)p)->unkD0.val);
                     ((Unkstruct_801202A0 *)p)->unk58.s = (s32)D_80195B3C | 0x40000000;
                     ((Unkstruct_801202A0 *)p)->unk5C.u = 0xA00;
@@ -3799,7 +3799,7 @@ void func_80183218(void *arg0) {
                     }
                 } else {
                     CAST_SIGN(u32, p, 0xE8) &= ~1;
-                    *(s16 *)(((Unkstruct_800B5CB8 *)*(s32 *)(p + 0xCC))->unk20 + 0x12) = 0;
+                    *(s16 *)(((Unkstruct_801202A0 *)*(s32 *)(p + 0xCC))->unk20.val + 0x12) = 0;
                     func_80184C20(((Unkstruct_801202A0 *)p)->unkD0.val);
                     func_8018AAAC();
                     func_80186F58((void *)p);
@@ -4793,12 +4793,12 @@ void func_801849E4(s32 arg0)
 extern void func_8012AD44(s32 *a0, s16 a1);
 
 void func_80184A34(void *arg0) {
-    CAST_WIDTH(u16, (s32)arg0, 0xDC) = ((Unkstruct_800B5CB8 *)arg0)->unk6;
-    *(u16 *)((s32)arg0 + 0xDE) = ((Unkstruct_800B5CB8 *)arg0)->unkA;
-    CAST_WIDTH(u16, (s32)arg0, 0xE0) = ((Unkstruct_800B5CB8 *)arg0)->unkE;
+    CAST_WIDTH(u16, (s32)arg0, 0xDC) = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u;
+    *(u16 *)((s32)arg0 + 0xDE) = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u;
+    CAST_WIDTH(u16, (s32)arg0, 0xE0) = ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u;
     func_8012AD44((s32 *)arg0, 5);
-    ((Unkstruct_800B5CB8 *)arg0)->unk34 = 4;
-    ((Unkstruct_800B5CB8 *)arg0)->unk1C = 5;
+    ((Unkstruct_801202A0 *)arg0)->unk34.u = 4;
+    ((Unkstruct_801202A0 *)arg0)->unk1C.s = 5;
 }
 
 

@@ -4108,11 +4108,11 @@ void func_8017E350(s32 a0) {
     prev = *(u16 *)(a0 + 8);
     *(u16 *)(a0 + 8) = prev + 1;
     if ((prev & 1) != 0) {
-        (((Unkstruct_800B5CB8 *)D_801274EC)->unk0) -= 1;
+        (CAST_SIGN(u16, D_801274E8, 4)) -= 1;
     }
 
     t = *(s16 *)D_801274E8 - 1;
-    ((Unkstruct_800B5CB8 *)D_801274E8)->unk0 = t;
+    ((SVECTOR *)D_801274E8)->vx = t;
     if (t < *(s16 *)((u8 *)&D_801274F0)) {
         guess_ZeroMemory((void *)a0, 0x18);
     }

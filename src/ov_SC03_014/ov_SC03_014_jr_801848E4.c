@@ -2768,9 +2768,9 @@ L8018498C:
     guess_FreeActorDuringSpawn(param_1);
     return;
 L8018499C:
-    ((Unkstruct_800B5CB8 *)*(s32 *)((s32)param_1 + 0xCC))->unk12 =
+    ((Unkstruct_800B5BD8 *)*(s32 *)((s32)param_1 + 0xCC))->head.unk10.w.unk12.u =
         *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk68 + 0xC);
-    ((Unkstruct_800B5CB8 *)*(s32 *)((s32)param_1 + 0xD0))->unk12 =
+    ((Unkstruct_800B5BD8 *)*(s32 *)((s32)param_1 + 0xD0))->head.unk10.w.unk12.u =
         *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk68 + 0xC);
     ((Unkstruct_801202A0 *)param_1)->extD.kSC03_014_801848E4.unk100 = 0;
     v0 = guess_TestGameFlag(0xB9) & 0xFF;
@@ -4464,7 +4464,7 @@ void func_80187884(s32 a0) {
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u = func_8012B8A4((s16 *)a0);
         guess_StartActorSequence(a0, D_801E2B50);
         ((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x64))->unkF8.val.s = 0;
-        ((Unkstruct_800B5CB8 *)*(s32 *)(a0 + 0x6C))->unk34 += 1;
+        ((Unkstruct_801202A0 *)*(s32 *)(a0 + 0x6C))->unk34.u += 1;
         ((Unkstruct_801202A0 *)a0)->extD.kSC03_014_80187CA8.unk104 = 1;
         ((Unkstruct_801202A0 *)a0)->extD.kSC03_014_80187CA8.unk106 = 1;
         break;
@@ -5059,7 +5059,7 @@ void func_80188A80(s32 a0) {
 
     t2 = ((Unkstruct_801202A0 *)self)->unkD0.val;
     if (t2 != 0) {
-        ((Unkstruct_800B5CB8 *)t2)->unk2C = 0;
+        ((Unkstruct_8011DB30 *)t2)->unk2C.i.lo.u = 0;
         func_80189104((void *)t2);
     }
 
@@ -5355,7 +5355,7 @@ s32 func_80189110(void)
 
 extern void guess_RequestSound(s32 arg0, s32 arg1);
     void func_80189160(void *a0) {
-        ((Unkstruct_800B5CB8 *)a0)->unk2 = 0x4;
+        ((Unkstruct_8011DB30 *)a0)->unk2.s = 0x4;
         guess_RequestSound(0x87C, 0);
     }
 

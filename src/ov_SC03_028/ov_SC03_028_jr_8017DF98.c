@@ -5727,7 +5727,7 @@ void func_801833D8(void *a0) {
     p1 = CAST_SIGN(void *, (s32)a0, 0x64);
     p2 = CAST_SIGN(void *, (s32)p1, 0x20);
     p3 = CAST_SIGN(void *, (s32)a0, 0x20);
-    ((Unkstruct_8001C9D0 *)p3)->head.unk10.w.unk12.u = ((Unkstruct_800B5CB8 *)p2)->unk12;
+    ((Unkstruct_8001C9D0 *)p3)->head.unk10.w.unk12.u = ((Unkstruct_8001C9D0 *)p2)->head.unk10.w.unk12.u;
 
     if (--((Unkstruct_801202A0 *)a0)->unk1C.s == 0) {
         ((Unkstruct_801202A0 *)a0)->unk1C.s = 0;

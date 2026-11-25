@@ -3883,17 +3883,17 @@ void func_8017E9EC(s32 s0) {
     s32 v1;
 
     if (guess_TickWaitTimer(s0) != 0) {
-        v1 = ((Unkstruct_800B5CB8 *)s0)->unk20;
+        v1 = ((Unkstruct_801202A0 *)s0)->unk20.val;
         v0 = ((Unkstruct_8001C9D0 *)v1)->head.unk2C.u;
         v0 &= 0xFFEF;
         ((Unkstruct_8001C9D0 *)v1)->head.unk2C.u = v0;
         CAST_ALIAS(s16, s0, 0x2) = 3;
-        ((Unkstruct_800B5CB8 *)s0)->unk5C = D_8019572A;
+        ((Unkstruct_801202A0 *)s0)->unk5C.u = D_8019572A;
     } else {
-        s32 a0 = ((Unkstruct_800B5CB8 *)s0)->unk1C;
+        s32 a0 = ((Unkstruct_801202A0 *)s0)->unk1C.s;
         a0 = (a0 << 10) >> 4;
         v0 = rcos(a0);
-        v1 = ((Unkstruct_800B5CB8 *)s0)->unk20;
+        v1 = ((Unkstruct_801202A0 *)s0)->unk20.val;
         CAST_WIDTH(s16, v1, 0x1C) = v0;
         ((Unkstruct_8001C9D0 *)v1)->head.unk18.w.unk1A.u = v0;
         ((Unkstruct_8001C9D0 *)v1)->head.unk18.w.unk18.u = v0;
@@ -4392,7 +4392,7 @@ void func_8017F5EC(s32 arg0) {
             CAST_SIGN(u8, p, 0xC1) == 0) {
             ((Unkstruct_801202A0 *)p)->unk60.s = 0xA;
             ((Unkstruct_801202A0 *)p)->unk5C.u |= 1;
-            v = ((Unkstruct_800B5CB8 *)*(s32 *)(p + 0x20))->unk12;
+            v = ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->head.unk10.w.unk12.u;
             CAST_WIDTH(s16, p, 0x5E) = 1;
             ((Unkstruct_801202A0 *)p)->unk62 = v + 0x800;
             ((Unkstruct_801202A0 *)p)->unk7C.w.unk7C = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u;

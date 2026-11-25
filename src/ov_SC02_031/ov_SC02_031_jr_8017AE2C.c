@@ -7001,7 +7001,7 @@ s32 func_80182AB4(s32 a0, s16 a1, s32 a2) {
     CAST_WIDTH(u32, p, 4) = CAST_WIDTH(u32, p, 4) | 0x80000000;
     guess_StartPairSequence((s32)p, t, (s32)&D_800D3888);
     ret = s0;
-    ((Unkstruct_800B5CB8 *)ret)->unk1C = a2;
+    ((Unkstruct_8011DB30 *)ret)->unk1C.s = a2;
     return ret;
 }
 
@@ -7351,9 +7351,9 @@ void func_80183394(s32 param_1) {
         return;
     }
     p = ((Unkstruct_801202A0 *)param_1)->unk68;
-    ((Unkstruct_800B5CB8 *)*(s32 *)(param_1 + 0xCC))->unk12 = *(u16 *)(p + 0xC);
+    ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0xCC))->head.unk10.w.unk12.u = *(u16 *)(p + 0xC);
     p = ((Unkstruct_801202A0 *)param_1)->unk68;
-    ((Unkstruct_800B5CB8 *)*(s32 *)(param_1 + 0xD0))->unk12 = *(u16 *)(p + 0xC);
+    ((Unkstruct_800B5BD8 *)*(s32 *)(param_1 + 0xD0))->head.unk10.w.unk12.u = *(u16 *)(p + 0xC);
     ((Unkstruct_801202A0 *)param_1)->unk2.s = 1;
 }
 

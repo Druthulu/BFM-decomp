@@ -5026,7 +5026,7 @@ s32 func_801826C8(s32 arg0, s32 arg1)
     s16 *ptr;
 
     ptr = CAST_WIDTH(s16 *, arg0, 0x2C);
-    if (((Unkstruct_800B5CB8 *)ptr)->unk0 == 0) {
+    if (((Unkstruct_8011DB30 *)ptr)->unk0 == 0) {
         return 0;
     }
     mat = D_800AE620;

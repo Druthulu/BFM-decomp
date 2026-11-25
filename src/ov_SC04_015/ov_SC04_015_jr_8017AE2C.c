@@ -5120,8 +5120,8 @@ void func_8017ED28(void) {
                 } else {
                     s32 tmp = *(s32 *)((u8 *)(p + 10) - 8);
                     s32 v1 = (v0 << 13) / 100;
-                    ((Unkstruct_800B5CB8 *)tmp)->unk1A = v1;
-                    ((Unkstruct_800B5CB8 *)tmp)->unk18 = v1;
+                    ((Unkstruct_800B5BD8 *)tmp)->head.unk18.w.unk1A.u = v1;
+                    ((Unkstruct_800B5BD8 *)tmp)->head.unk18.w.unk18.u = v1;
                 }
                 break;
             case 2:

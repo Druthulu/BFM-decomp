@@ -3311,7 +3311,7 @@ s32 arg0;
             ((Unkstruct_801202A0 *)arg0)->unk34.u = ((Unkstruct_801202A0 *)arg0)->unk34.u + 1;
             if (e != 0) {
                 *(u16 *)(e + 0x5C) = *(u16 *)(e + 0x5C) | 1;
-                if (((Unkstruct_800B5CB8 *)*(s32 *)(arg0 + 0x6C))->unkF4 == 0) {
+                if (((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x6C))->blkDC.w[6] == 0) {
                     *(s16 *)(e + 0x76) = -0x1F4;
                 } else {
                     *(s16 *)(e + 0x76) = -0x3E8;
@@ -3322,7 +3322,7 @@ s32 arg0;
         }
         goto end;
     case 2:
-        if (((Unkstruct_800B5CB8 *)*(s32 *)(arg0 + 0x6C))->unkF4 != 0) {
+        if (((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x6C))->blkDC.w[6] != 0) {
             guess_RequestSound(0xAD6, 0);
             p = guess_SpawnActor(0x33, 3, arg0);
             if (p != 0) {
@@ -3359,8 +3359,8 @@ s32 arg0;
                 i += 1;
             } while (i < 8);
             func_8002A04C(arg0);
-            if (((Unkstruct_800B5CB8 *)*(s32 *)(arg0 + 0x6C))->unkCC != 0) {
-                e = ((Unkstruct_800B5CB8 *)*(s32 *)(arg0 + 0x6C))->unkCC;
+            if (((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x6C))->unkCC.val != 0) {
+                e = ((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x6C))->unkCC.val;
                 *(s16 *)(e + 0x76) = -0x3E8;
                 *(u16 *)(e + 0x5E) = 2;
                 *(u16 *)(e + 0x5C) = *(u16 *)(e + 0x5C) | 1;
@@ -5012,8 +5012,8 @@ void func_80190E64(s32 a0)
         e = ((s32 (*)(s32, s32))func_80143C74)(a0, 0);
         if (e != 0) {
             child = *(s32 *)(e + 0xCC);
-            ((Unkstruct_800B5CB8 *)child)->unk18 = rand() % 0x2000 + 0x3000;
-            ((Unkstruct_800B5CB8 *)child)->unk1A = rand() % 0x2000 + 0x3000;
+            ((Unkstruct_800B5BD8 *)child)->head.unk18.w.unk18.u = rand() % 0x2000 + 0x3000;
+            ((Unkstruct_800B5BD8 *)child)->head.unk18.w.unk1A.u = rand() % 0x2000 + 0x3000;
             guess_StartPairSequence(child, e + 0xD0, (s32)D_801CB540);
             *(u16 *)(e + 0x6) = *(s16 *)(e + 0x6) - 0x40 + (rand() & 0x7F);
             *(u16 *)(e + 0xE) = *(s16 *)(e + 0xE) - 0x40 + (rand() & 0x7F);

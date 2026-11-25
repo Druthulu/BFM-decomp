@@ -8,6 +8,6 @@ void SHARED_FN(s32 *a0) {
     func_80129350(s0, a1);
 
     a1 = (s32)((u8 *)s0 + 0x4);
-    ((Unkstruct_800B5CB8 *)s0)->unkA = ((Unkstruct_800B5CB8 *)s0)->unkA + ((Unkstruct_800B5CB8 *)s0)->unk2C;
+    ((Unkstruct_8011DB30 *)s0)->unk8.i.hi.u = ((Unkstruct_8011DB30 *)s0)->unk8.i.hi.u + ((Unkstruct_8011DB30 *)s0)->unk2C.i.lo.u;
     func_80133060((s32 *)((u8 *)s0 + 0x4), a1, -0x180);
 }

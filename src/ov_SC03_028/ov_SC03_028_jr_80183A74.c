@@ -3184,16 +3184,16 @@ void func_8018430C(s32 a0) {
     CAST_WIDTH(u16, s0, 0x14) = *(u16 *)(*(s32 *)(v0 + 0x20) + 0x12);
 
     v0 = ((Unkstruct_801202A0 *)a0)->unk64;
-    v1 = ((Unkstruct_800B5CB8 *)s0)->unkA - *(u16 *)(v0 + 0xA);
+    v1 = ((Unkstruct_800B5BD8 *)s0)->head.unk8.w.unkA.u - *(u16 *)(v0 + 0xA);
     if ((u16)(v1 + 0x20) >= 0x421) {
-        ((Unkstruct_800B5CB8 *)s0)->unk1A = 0;
-        ((Unkstruct_800B5CB8 *)s0)->unk18 = 0;
+        ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1A.u = 0;
+        ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u = 0;
     } else {
         v1 = v1 << 16;
         v1 = v1 >> 11;
         v0 = -0x8000 - v1;
-        ((Unkstruct_800B5CB8 *)s0)->unk1A = v0;
-        ((Unkstruct_800B5CB8 *)s0)->unk18 = v0;
+        ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1A.u = v0;
+        ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u = v0;
     }
 }
 

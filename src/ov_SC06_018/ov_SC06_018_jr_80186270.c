@@ -2983,8 +2983,8 @@ void func_80186270(s32 a0) {
         if ((((Unkstruct_801202A0 *)a0)->unk1C.s & 3) == 3) {
             p = guess_SpawnActorType1C(a0, 1);
             if (p != 0) {
-                ((Unkstruct_800B5CB8 *)*(s32 *)(p + 0xCC))->unk18 = 0x6000;
-                ((Unkstruct_800B5CB8 *)*(s32 *)(p + 0xCC))->unk1A = 0x6000;
+                ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk18.w.unk18.u = 0x6000;
+                ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk18.w.unk1A.u = 0x6000;
             }
         }
         ((Unkstruct_801202A0 *)a0)->unk1C.s += 1;
@@ -3018,8 +3018,8 @@ void func_80186270(s32 a0) {
         if ((((Unkstruct_801202A0 *)a0)->unk1C.s & 3) == 3) {
             p = guess_SpawnActorType1C(a0, 1);
             if (p != 0) {
-                ((Unkstruct_800B5CB8 *)*(s32 *)(p + 0xCC))->unk18 = 0x6000;
-                ((Unkstruct_800B5CB8 *)*(s32 *)(p + 0xCC))->unk1A = 0x6000;
+                ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk18.w.unk18.u = 0x6000;
+                ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk18.w.unk1A.u = 0x6000;
             }
         }
         ((Unkstruct_801202A0 *)a0)->unk1C.s += 1;
@@ -3044,8 +3044,8 @@ void func_80186270(s32 a0) {
         if ((((Unkstruct_801202A0 *)a0)->unk1C.s & 3) == 3) {
             p = guess_SpawnActorType1C(a0, 1);
             if (p != 0) {
-                ((Unkstruct_800B5CB8 *)*(s32 *)(p + 0xCC))->unk18 = 0x6000;
-                ((Unkstruct_800B5CB8 *)*(s32 *)(p + 0xCC))->unk1A = 0x6000;
+                ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk18.w.unk18.u = 0x6000;
+                ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk18.w.unk1A.u = 0x6000;
             }
         }
         ((Unkstruct_801202A0 *)a0)->unk1C.s += 1;

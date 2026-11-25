@@ -9962,7 +9962,7 @@ void func_80186DD4(s32 a0)
     s16 c, p, q;
     s32 d;
 
-    c = ((Unkstruct_800B5CB8 *)a0)->unk1C * 15;
+    c = ((Unkstruct_801202A0 *)a0)->unk1C.s * 15;
     base = guess_g_RenderWork;
     p = c;
     d = c >> 1;

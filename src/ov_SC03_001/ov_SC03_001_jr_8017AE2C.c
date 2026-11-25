@@ -8792,7 +8792,7 @@ void func_801840E4(void *a0) {
         }
 
         v1 = CAST_SIGN(void *, (char *)s0, 0x68);
-        ((Unkstruct_800B5CB8 *)v1)->unkC = 0x7FFF;
+        ((struct S8012C658 *)v1)->unkC.u = 0x7FFF;
         ((Unkstruct_801202A0 *)s0)->unkD4.p = func_801788B8((s32)s0, (s32)&func_80184350);
         ((Unkstruct_801202A0 *)s0)->unkD8.val = func_801788B8((s32)s0, (s32)&func_801843DC);
     }

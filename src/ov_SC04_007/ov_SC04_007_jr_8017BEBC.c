@@ -4928,8 +4928,8 @@ void func_8017FDB0(void *a0)
             if (*(s16 *)((s32)p + 0x18) != 0) {
                 s16 v1 = *(s16 *)((s32)p + 0x18);
                 s0 = CAST_SIGN(void *, (s32)s0, 0xCC);
-                ((Unkstruct_800B5CB8 *)s0)->unk18 = v1;
-                ((Unkstruct_800B5CB8 *)s0)->unk1A = *(u16 *)((s32)p + 0x1A);
+                ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u = v1;
+                ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1A.u = *(u16 *)((s32)p + 0x1A);
                 func_8017FF08(s0, D_80197F64);
                 CAST_WIDTH(u16, (s32)s0, 0x14) -= 4;
                 {
