@@ -24,7 +24,7 @@ WHAT IT MEASURES (every number the structs phase publishes comes from here — R
   5. COVERAGE      per form: sites recorded == an independent raw regex count over the same masked text, else FAIL (R32).
                    A site the parser cannot classify is still a RECORD (base class `other`, with its text) — never a skip.
   6. CONTROLS      known-true cases (R39): the player block's live-verified widths (docs/actor-struct.md), MATRIX (32) vs
-                   MATRIX_L48 (48) as two layouts, Prim_8016E7C8's exact class == its definition count, one TU-CONFLICT
+                   Unkstruct_80034DFC (48) as two layouts, S16F18's exact class == its definition count, one TU-CONFLICT
                    ledger row's disagreement reproduced from the declarations.
 
 USAGE
@@ -1735,17 +1735,21 @@ def controls(defs_all, sites_all, extern_data, by_text, name_layouts):
             if d["is_canon"] and (name in d["names"] or d["tag"] == name):
                 return d["size"]
         return None
-    m32, m48 = size_of("MATRIX"), size_of("MATRIX_L48")
-    out["matrix_layouts"] = dict(ok=(m32 == 32 and m48 == 48), detail=f"MATRIX={m32} MATRIX_L48={m48}")
+    # P3.45 T21.c18: MATRIX_L48 {s32 m[3][3]; s32 t[3]} folded onto Unkstruct_80034DFC (its one real object, the CD request
+    #   CdReq_800_c; the camera-matrix pointer of func_8012E778 became MATRIX *): the 48-byte layout control follows the fold.
+    m32, m48 = size_of("MATRIX"), size_of("Unkstruct_80034DFC")
+    out["matrix_layouts"] = dict(ok=(m32 == 32 and m48 == 48), detail=f"MATRIX={m32} Unkstruct_80034DFC={m48}")
     # 3. Prim_8016E7C8: ONE canonical definition, 64 B. Was (pre-T5.1.c2): "defined in ~1,192 .c files under two
     #    spellings, ONE layout class covers every definition" (prim_files > 1000); the census relocation left one canon
     #    def, so the multi-spelling case now lives in the selftest ("Prim spellings one layout 64").
-    prim_defs = [d for d in defs_all if "Prim_8016E7C8" in d["names"] or d["tag"] == "Prim_8016E7C8"]
+    #    P3.45 T21.c18: Prim_8016E7C8 (0x40 view) folded onto its callee's request type S16F18 (0x3C, the 4-byte frame
+    #    tail became a trailing local); the control follows the fold: ONE canonical S16F18 definition, 60 B (was 64).
+    prim_defs = [d for d in defs_all if "S16F18" in d["names"] or d["tag"] == "S16F18"]
     prim_files = len({d["file"] for d in prim_defs})
     prim_lh = collections.Counter(d["lhash"] for d in prim_defs)
     prim_texts = len({d["text_hash"] for d in prim_defs})
     top_lh, top_n = (prim_lh.most_common(1)[0] if prim_lh else (None, 0))
-    out["prim_layout_class"] = dict(ok=(len(prim_defs) == 1 and prim_defs[0]["is_canon"] and prim_defs[0]["size"] == 64),
+    out["prim_layout_class"] = dict(ok=(len(prim_defs) == 1 and prim_defs[0]["is_canon"] and prim_defs[0]["size"] == 60),
                                     detail=f"defs in {prim_files} files, {prim_texts} spellings, {top_n}/{len(prim_defs)} in one layout ({prim_defs[0]['size'] if prim_defs else None} B)"
                                            + ("" if all(d["is_canon"] for d in prim_defs) else " (non-canon def present)"))
     # 4. a TU-CONFLICT ledger row reproduced: D_800A651C is declared with more than one type across TUs

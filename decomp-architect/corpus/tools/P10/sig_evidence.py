@@ -1944,7 +1944,7 @@ def selftest():
     check("ARG-OVER double from an even register (4 words), struct by value skipped and counted",
           [(r["name"], r["def_words"], r["cite"]) for r in x] == [("f_dbl", 4, "ov:0x80100064 lw")] and
           "ARG-OVER skipped: struct by value: 1" in txt, (x, txt))
-    sr = parse_text("src/ov/sr.c", "struct S { int a; };\nstruct S f_s(int a, int b) { }\nW4_8018020C f_w(s32 a) { }\n"
+    sr = parse_text("src/ov/sr.c", "struct S { int a; };\nstruct S f_s(int a, int b) { }\nP_TAG f_w(s32 a) { }\n"
                     "struct S *f_p(int a) { }\nunion U f_d(double d) { }\nstruct S f_k(a)\nint a;\n{ }\n")["defs"]
     check("ARG-OVER words: a struct/union return (tagged or anonymous typedef) takes a hidden $a0 slot; a pointer does not",
           [(d["name"], d["words"]) for d in sr] == [("f_s", 3), ("f_w", 2), ("f_p", 1), ("f_d", 4), ("f_k", 2)], sr)
