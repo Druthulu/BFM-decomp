@@ -2670,14 +2670,14 @@ extern void (*D_80196E1C[])(void);
 extern void func_8017DF40(void *a0);
 extern void guess_InitObjectKind6(int, void*);
 extern void guess_BuildCircle12Points(void*, unsigned short);
-extern void func_8017E170(void*);
+extern void func_8017E170(Unkstruct_80180CD4 *);
 extern void func_8017E140(s32 *param_1);
 extern void func_8017DF7C(int param_1);
 extern s32 func_8017E184(s32 *a0, s32 a1);
 extern void func_8017E140(s32 *param_1);
 extern void func_8017E0C8(s32 *a0);
 extern void func_8017E140(s32 *param_1);
-extern void func_8017E170(void *a0);
+extern void func_8017E170(Unkstruct_80180CD4 *a0);
 extern void (*D_80196E54[])(void);
 extern void func_8017E1EC(void *a0);
 extern void func_8017E228(Unkstruct_80126B58 *param_1);
@@ -2798,7 +2798,7 @@ extern void guess_FreeActor(void *a0);   /* TU-canonical (ov_SC06_018_jr_8017C24
 extern void func_80017274(s32 a0, s32 a1);
 extern void func_801846F8(s32 param_1);
 extern void (*D_801A6A30[])(void);
-extern void func_8018479C(void *a0);
+extern void func_8018479C(Unkstruct_80126B58 *a0);
 extern s32 guess_AllocModelObject(void);   /* TU-canonical (ov_SC06_018_jr_8017C24C) */
 extern void func_8012B0B4(unsigned int *p, int a1, int a2);  /* TU-canonical */
 extern void func_801847D8(s32 param_1);

@@ -2187,7 +2187,7 @@ extern void func_8017129C(int param_1);
 extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_80171384(void *a0);
 extern void (*D_80189DBC[])(void);
-extern void func_801714E4(void *a0);
+extern void func_801714E4(Unkstruct_80126B58 *a0);
 extern void func_8017162C(void *a0);
 extern void func_80171520(s32 a0);
 extern void func_801716AC(s32 a0, void *a1, s32 *a2);

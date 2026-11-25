@@ -1791,7 +1791,7 @@ extern s32 guess_RespawnSmallObjectType1E(s32 a0);
 extern void guess_FreeSmallObjectAndParts(void *a0);
 extern s32 func_8016B448(s32 arg0, s32 arg1);
 extern void (*D_80185628[])(void);
-extern void func_8016B4BC(void *a0);
+extern void func_8016B4BC(Unkstruct_80126B58 *a0);
 extern int func_8016B9F8(int);
 extern int func_8016B834(int, int);
 extern void func_8016B91C(int);
@@ -2048,7 +2048,7 @@ extern void func_80170338(u8 *a0);
 extern s32 func_8014C168(s32 *a0, s32 a1);
 extern void func_80170374(u8 * a0);
 extern void (*D_80185920[])(void);
-extern void func_801703E0(void *a0);
+extern void func_801703E0(Unkstruct_80126B58 *a0);
 extern void func_8017044C(u8 *a0);
 extern void func_8017041C(u8 *a0);
 extern void func_8017044C(u8 * a0);
@@ -3537,7 +3537,7 @@ void func_8017FCA4(s32 param_1) {
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 func_80134510(s32 a0);
-extern void func_80180E78(s32 a0, s32 a1);
+extern void func_80180E78(Unkstruct_801202A0 *a0, s32 a1);
 extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
@@ -4234,7 +4234,7 @@ s32 func_80180D4C(Unkstruct_801202A0 *a0, u8 *a1, s32 a2) {
 }
 
 
-extern void func_80180E78(s32 a0, s32 a1);
+extern void func_80180E78(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_80180DF0(s32 a0, s32 a1, s32 a2) {
     s32 s1;

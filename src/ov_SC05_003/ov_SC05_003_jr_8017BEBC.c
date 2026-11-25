@@ -4295,7 +4295,7 @@ void func_8017FB9C(s32 param_1) {
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 func_80134510(s32 arg);
-extern void func_80180D70(s32 a0, s32 a1);
+extern void func_80180D70(Unkstruct_801202A0 *a0, s32 a1);
 extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
@@ -5000,7 +5000,7 @@ s32 func_80180C44(Unkstruct_801202A0 *a0, void *a1, s32 a2) {
 
 
 
-extern void func_80180D70(s32 a0, s32 a1);
+extern void func_80180D70(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_80180CE8(s32 a0, s32 a1, s32 a2) {
     s32 s1;

@@ -1840,7 +1840,7 @@ extern void (*D_801873A0[])(void);
 extern void func_8016CB84(void *a0);
 extern short func_8016CF04(s32 param_1, s32 param_2);
 extern void (*D_801873BC[])(void);
-extern void func_8016D19C(void *a0);
+extern void func_8016D19C(Unkstruct_80126B58 *a0);
 extern void (*D_801873C4[])(void);
 extern void func_8016D428(void *a0);
 extern void func_8016D464(u8 *a0);

@@ -8340,7 +8340,7 @@ void func_801852DC(void *a0) {
 extern void *guess_AllocSpriteObject(void);
 extern void guess_InitObjectKind6(int, void*);
 extern void guess_BuildCircle12Points(void*, unsigned short);
-extern void func_8018550C(void*);
+extern void func_8018550C(Unkstruct_80180CD4 *);
 extern void func_801854DC(s32*);
 extern int rand(void);
 
