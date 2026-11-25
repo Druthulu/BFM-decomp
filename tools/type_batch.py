@@ -85,7 +85,7 @@ class Batch:
         if not os.path.exists(os.path.join(REPO, "build/sig_evidence/census.jsonl")):
             raise Red("before_sources: build/sig_evidence/census.jsonl missing: run `tools/sig_evidence.py -j 16` first")
         _, out = self.run("before_sources", [PY, "tools/struct_twins.py", "--sources", "--check"])
-        self.info["sources before"] = out.strip().splitlines()[-1:]
+        self.info["sources before"] = [l for l in out.splitlines() if " cast sites " in l][:1]
         self.run("before_gate", [PY, "tools/struct_twins.py", "--gate", "-j", "16"])
         _, out = self.run("write", R + ["--type-batch", a.keys, "--group", "file", "-j", str(a.j), "--write", "--label", a.label], ok_rc=(0, 1))
         self.info["write"] = [l for l in out.splitlines() if l.startswith("group:")]
@@ -122,7 +122,7 @@ class Batch:
         if not m or m.group(1) != "0":
             raise Red(f"check_residue: {m.group(0) if m else 'no uncovered line'}")
         _, out = self.run("after_sources", [PY, "tools/struct_twins.py", "--sources", "--check"])
-        self.info["sources after"] = out.strip().splitlines()[-1:]
+        self.info["sources after"] = [l for l in out.splitlines() if " cast sites " in l][:1]
         rc, out = self.run("gate", [PY, "tools/struct_twins.py", "--gate", "--write-ratchet", "-j", "16"], ok_rc=(0, 1))
         fails = [l.strip() for l in out.splitlines() if "FAIL" in l and "ratchet stale" not in l]
         self.info["gate"] = [l.strip() for l in out.splitlines() if l.strip().startswith(("metrics:", "ratchet:"))][:2]
@@ -154,7 +154,7 @@ class Batch:
         for r in ty:
             forms.update(r.get("forms") or {})
         pend = collections.Counter(R._t_reason(r["pending"][0]) for r in lat.values() if r["verdict"] == "PENDING" and r.get("pending"))
-        ce = collections.Counter((r.get("err") or "").split(": ", 1)[-1][:50] for r in lat.values() if r["verdict"].startswith("COMPILE-"))
+        ce = collections.Counter((r.get("err") or "").split("\n")[0].split(": ", 1)[-1][:60] for r in lat.values() if r["verdict"].startswith("COMPILE-"))
         out = [f"keys {len(lat)}: " + ", ".join(f"{k} {n}" for k, n in sorted(collections.Counter(r['verdict'] for r in lat.values()).items())),
                "typed by kind: " + ", ".join(f"{k} {n}" for k, n in sorted(collections.Counter(r['kind'] for r in ty).items())),
                f"casts removed {sum(r['casts_removed'] for r in ty)} by form {dict(sorted(forms.items()))}; kept {sum(r['kept'] for r in ty)}",

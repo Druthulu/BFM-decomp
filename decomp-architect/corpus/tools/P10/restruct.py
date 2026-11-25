@@ -10239,7 +10239,11 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
                             continue
                     if ex is None or len(u["objs"]) > T_HDR_RECS_CAP:
                         S["solo"] += len(u["objs"]) > T_HDR_RECS_CAP
-                        done(u, _t_judge_job((u["text"], u["tag"], write)))  # alone (t_pick): scratch_cmp vs HEAD
+                        res_ = _t_judge_job((u["text"], u["tag"], write))     # alone (t_pick): scratch_cmp vs HEAD
+                        if len(u["objs"]) > T_HDR_RECS_CAP:
+                            S["solo s"] += res_[3]                            # T22.c2: the scratch_cmp units' seconds
+                            print(f"group: solo unit {u['keys'][0]}: {len(u['objs'])} objects, {res_[0]}, {res_[3]:.0f} s")
+                        done(u, res_)
                     else:
                         busy[ex.submit(_t_judge_job, (u["text"], u["tag"], write))] = u
                 if busy:
@@ -10260,7 +10264,7 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
     typed = S["v IDENTICAL"] + S["v IDENTICAL-LINKED"]
     occ = lambda b, w: f"{b / (w * max(jobs, 1)):.0%}" if w else "-"
     print(f"group: {S['keys']} keys in {len(groups)} group(s), {rnd} round(s); typed {typed}; units judged {S['judged']} "
-          f"(bisects {S['bisect']}, stale {S['stale']}, solo {S['solo']}, serial {S['serial']} {S['serial s']:.0f} s); plans {S['plans']}")
+          f"(bisects {S['bisect']}, stale {S['stale']}, solo {S['solo']} {S['solo s']:.0f} s, serial {S['serial']} {S['serial s']:.0f} s); plans {S['plans']}")
     print(f"group: wall {wall:.0f} s = {wall / max(S['keys'], 1):.2f} s/key, {wall / typed if typed else 0:.1f} s/typed key; "
           f"plan wall {S['plan wall']:.0f} s (warm {S['warm']:.0f} s) busy {S['plan busy']:.0f} s occupancy {occ(S['plan busy'], S['plan wall'] - S['warm'])}; "
           f"judge wall {S['judge wall']:.0f} s busy {S['judge busy']:.0f} s occupancy {occ(S['judge busy'], S['judge wall'])}; -j {jobs}")

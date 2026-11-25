@@ -146,7 +146,13 @@ kept, wall, pending).
   command (precondition: step 1 green, tree clean): dry run, sources/gate BEFORE, --write, R22, sig_evidence + --check (new
   DECL-PARAM counted), type_census, struct_twins --write, ghidra (include/ changed), lever_census, residue/restamp/check-residue
   on the touched binaries, sources after, `--gate --write-ratchet` (green: no FAIL but `ratchet stale`), commit (struct-map.md
-  restored). Stops at the first red; one summary block; logs `<logs>/<label>_<step>.log`.
+  restored). Stops at the first red; one summary block; logs `<logs>/<label>_<step>.log`. `make clean` (R22) deletes
+  build/sig_evidence/: run `sig_evidence.py -j 16` before a batch that starts right after one.
+- Measured (T22.c2, shared chunk 2: next 100 files, 125 keys, -j 16): `--write` 192 s = 1.53 s/key, 3.6 s/typed key (54 typed; c1
+  4.2 / 9.4); warm 72 s over 4 rounds (the first round's cold load ~55 s, then the refreshes); 6 solo scratch_cmp units; dry 166 s.
+  New DECL-PARAM 0 (c1: 1,339, hand-fixed). Whole driver 2,413 s, of which the gates ~1,900 s (type_census 414, sources x2 660,
+  gate x2 605). Compile errors 26, one class: the instance is declared in a shared `func_*.h` header that reaches binaries where the
+  name is another body — not retypable for this unit alone (logged `left … (reaches n other binaries)`).
 
 ## Pilot (T15.c3, md_SC02_009, 51 keys = sources.tsv's 50 + `guess_g_BoxHitNormalX@md_SC02_009`)
 - typed 17 (IDENTICAL; the field unit func_801E5338:a1 through scratch_cmp, 4284 objects), pending 34, wall 0, no real
