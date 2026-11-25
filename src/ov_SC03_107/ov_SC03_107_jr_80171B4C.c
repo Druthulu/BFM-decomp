@@ -2682,7 +2682,7 @@ extern s32 func_80167540(s32 arg0);
 extern void func_80167714(s32 param_1);
 extern void func_801678B4(void *a0);
 extern void func_801678F0(s32 a0);
-extern void func_80167A9C(void *a0);
+extern void func_80167A9C(Unkstruct_80126B58 *a0);
 extern void func_80167AD8(void);
 extern void func_80167AE0(s32 param_1, s32 param_2, s32 param_3);
 extern void guess_SetSegmentMatrixFacingCamera(s32 a0, s16 *a1, s16 *a2, void *a3);

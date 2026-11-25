@@ -1747,7 +1747,7 @@ extern void func_80169058(s32 a0);
 extern void func_80169228(s32 arg0);
 extern void func_801691B8(void *a0);
 extern void (*D_80182238[])(void);
-extern void func_801693CC(void *a0);
+extern void func_801693CC(Unkstruct_80126B58 *a0);
 extern void func_80169584(s32 param_1);
 extern void func_80169408(s32 a0);
 extern void func_8016951C(int param_1);
@@ -1786,7 +1786,7 @@ extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerP
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern void func_8016AA50(s32 param_1, s32 param_2);
 extern void (*D_80182388[])(void);
-extern void func_8016AB30(void *a0);
+extern void func_8016AB30(Unkstruct_80126B58 *a0);
 
 
 /* func_8016AB6C (ov_SC01_077 jr family, 188 ins, jtbl_801D8BC8) — Phase 26 crack

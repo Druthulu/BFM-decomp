@@ -6222,7 +6222,7 @@ void func_80183BC4(void *a0)
 {
     extern s16 D_801AB720;
     extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-    extern void func_801832FC(s32);
+    extern void func_801832FC(Unkstruct_801202A0 *);
     extern s32 func_8001AAA0(s32 arg0);
     extern void guess_RequestSound(s32, s32);
     s16 val;
