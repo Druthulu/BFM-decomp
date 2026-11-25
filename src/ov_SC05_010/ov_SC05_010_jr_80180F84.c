@@ -1560,7 +1560,7 @@ extern s32 func_80164E40(void);
 extern void func_80164CD4(u8 *a0);
 extern void func_80164D4C(void *arg0);
 extern void (*D_8018B5C0[])(void);
-extern void func_80164EA4(void *a0);
+extern void func_80164EA4(Unkstruct_80126B58 *a0);
 extern void func_80165124(void *a0);
 extern void func_80164EE0(int param_1);
 extern void func_80165140(s32 a0);

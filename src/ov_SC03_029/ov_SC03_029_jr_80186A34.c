@@ -3099,7 +3099,7 @@ extern s32 D_801C9124[];
 extern s32 D_801CA0A0;
 extern void func_80185D08(s32 a0);
 extern void func_80185D9C(s32 a0);
-extern s32 func_8018723C(void *a0);
+extern s32 func_8018723C(Unkstruct_801202A0 *a0);
 extern s32 D_801C913C;
 extern void func_80185DFC(void *a0);
 extern s32  func_80186DD4(s32 a0);

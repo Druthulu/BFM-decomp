@@ -3008,7 +3008,7 @@ extern s32 D_801B0D50;
 extern void func_80181B9C(s32 param_1);
 extern void func_80182254(s32 a0);
 extern void func_80182268(void *a0);
-extern void func_801822E4(u8 *a0);
+extern void func_801822E4(Unkstruct_801202A0 *a0);
 extern void func_801822FC(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_UpdateActorModelMatrix(int);

@@ -4325,7 +4325,7 @@ extern s32 guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
-extern void func_8017FA68(s32 arg0);
+extern void func_8017FA68(Unkstruct_801202A0 *arg0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
 void func_8017F4F0(s32 a0) {
@@ -4369,7 +4369,7 @@ extern s32 rand(void);
 extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
 extern s32 func_80132EF4(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(s32 a0);
-extern void func_8017FA68(s32 arg0);
+extern void func_8017FA68(Unkstruct_801202A0 *arg0);
 extern void func_8017FAE4(void *arg0);
 
 void func_8017F5EC(s32 arg0) {
@@ -4445,7 +4445,7 @@ void func_8017F5EC(s32 arg0) {
 extern s32 rand(void);
 extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
 extern s32 func_80132EF4(s32 a0, s32 a1);
-extern void func_8017FA68(s32 arg0);
+extern void func_8017FA68(Unkstruct_801202A0 *arg0);
 extern void func_8017FAE4(void *arg0);
 
 void func_8017F87C(s32 arg0) {

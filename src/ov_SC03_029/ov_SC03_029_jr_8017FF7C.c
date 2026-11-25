@@ -7012,7 +7012,7 @@ void func_80185D9C(s32 a0) {
 extern s32 rand(void);
 extern s32 func_80186ECC(s32 a0, s32 a1);
 extern void func_80132288(s32 *param_1, s32 *param_2, s32 param_3);
-extern s32 func_8018723C(void *a0);
+extern s32 func_8018723C(Unkstruct_801202A0 *a0);
 
 extern s32 D_801D98C8;
 extern s32 D_801C9124[];
@@ -7082,7 +7082,7 @@ extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void guess_SetForwardVelocity(s32 a0, s32 a1);
 extern s32 func_80186ECC(s32 a0, s32 a1);
 extern void func_80132288(s32 *param_1, s32 *param_2, s32 param_3);
-extern s32 func_8018723C(void *a0);
+extern s32 func_8018723C(Unkstruct_801202A0 *a0);
 
 extern s32 D_801D98C8;
 extern s32 D_801C913C;
