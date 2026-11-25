@@ -1133,3 +1133,4 @@ C0680 | Finishing survivors with extern retypes: fleet extern scripts, asm-only 
 C0681 | Splitting frame-layout structs into typed locals under gcc 2.7: slot rules, mixed types, frame walls | struct,frame,split,alignment,wall,permuter,ledger,t21 | 2026-11-24 | 3.45/T21 | P3.45 T21.c21
 C0682 | Applying a judged per-source carry: typed-pointer reads, array leaves, alias uses left behind | struct,absorb,per-source,carry,alias,actor,t21 | 2026-11-24 | 3.45/T21 | P3.45 T21.c22
 C0683 | Finding every access through a type and its aliases: rename the members and let cc1 list them | struct,alias,probe,cc1,respell,t21 | 2026-11-24 | 3.45/T21 | P3.45 T21.c23
+C0684 | Grouped and parallel rung T: in-memory plans, object-disjoint judging, SHARED_FN declarations | restruct,rung-T,typing,parallel,shared-body,speed,t22 | 2026-11-24 | 3.45/T22 | P3.45 T22.c1
