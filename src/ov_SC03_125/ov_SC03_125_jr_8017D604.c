@@ -2644,7 +2644,7 @@ extern void func_8017BEB4(void);
 extern void (*D_80187778[])(void);
 extern void func_8017C0E4(void *a0);
 extern void (*D_80187814[])(void);
-extern void func_8017C180(void *a0);
+extern void func_8017C180(Unkstruct_80126B58 *a0);
 extern void (*D_8018781C[])(void);
 extern void func_8017C1BC(void *a0);
 extern void (*D_80187824[])(void);
@@ -5301,7 +5301,7 @@ s32 func_80181790(s32 a0) {
 
 
 extern s32 func_80181790(s32 arg);
-    extern void func_801818F4(void *a0);
+    extern void func_801818F4(Unkstruct_801202A0 *a0);
     void func_801818C0(u8 *a0) {
         ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_125_8017EDD8.unkE0 = func_80181790((s32)a0);
         func_801818F4(a0);

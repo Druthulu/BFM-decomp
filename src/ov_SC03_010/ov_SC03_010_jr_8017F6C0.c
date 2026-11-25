@@ -2730,7 +2730,7 @@ extern void func_8013C9C4(void*);
 extern void func_8017DF54(void);
 extern void func_8017DFB4(void);
 extern void (*D_80183C08[])(void);
-extern void func_8017E04C(void *a0);
+extern void func_8017E04C(Unkstruct_80126948 *a0);
 extern SVECTOR_8016E7C8 D_8019EBC4;
 extern SVECTOR_8016E7C8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 extern u16 D_80126942;

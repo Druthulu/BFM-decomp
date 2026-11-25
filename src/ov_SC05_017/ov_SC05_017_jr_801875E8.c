@@ -2892,7 +2892,7 @@ extern s32 func_80184804(s32 arg0);
 extern s32 func_80184660(s32 a0);
 extern s32 func_80184660(s32 arg);
 extern void func_80184790(void *a0);
-extern void func_801847C4(void *a0);
+extern void func_801847C4(Unkstruct_801202A0 *a0);
 extern short D_800BA2BA;
 extern void (*D_801B86DC[])(void);
 extern void func_8018482C(void *a0);

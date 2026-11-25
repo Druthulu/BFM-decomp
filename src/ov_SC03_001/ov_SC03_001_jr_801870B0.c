@@ -3022,7 +3022,7 @@ extern void func_80186F4C(void *a0);
 extern void func_80178BF8();      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2539) */
 extern void func_80172710(void); /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2231) */
 extern s32 aF8018CB18(void *a0);
-extern void func_80187004(void *a0);
+extern void func_80187004(Unkstruct_801202A0 *a0);
 extern s32 func_80187074(void);
 extern void guess_RequestSound(s32 arg0, s32 arg1);
 extern void func_8018708C(void);
@@ -3347,7 +3347,7 @@ s32 func_80187420(s32 a0) {
 
 
 extern s32 func_80187420(s32 arg);
-extern void func_80187584(void *a0);
+extern void func_80187584(Unkstruct_801202A0 *a0);
 
 void func_80187550(void *a0) {
     ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_001_80180A88.unkE0 = func_80187420((s32)a0);

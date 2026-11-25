@@ -2116,7 +2116,7 @@ extern void func_80170E70(u8 *a0);
 extern int func_800D0F8C(int a0);
 extern void func_80170EAC(u8 * _arg0);
 extern void (*D_80188C68[])(void);
-extern void func_80170EFC(void *a0);
+extern void func_80170EFC(Unkstruct_80126B58 *a0);
 extern void func_80170F74(void *a0);
 extern void func_80170F38(u8 *a0);
 extern void (*D_80188C70[])(void);
@@ -2124,7 +2124,7 @@ extern void func_80170FB0(void *a0);
 extern void func_80171028(void *a0);
 extern void func_80170FEC(u8 *a0);
 extern void (*D_80188C78[])(void);
-extern void func_80171064(void *a0);
+extern void func_80171064(Unkstruct_80126B58 *a0);
 extern void func_801710DC(u8 *a0);
 extern void func_801710A0(u8 *a0);
 extern u16 D_8011F73A;
@@ -2140,7 +2140,7 @@ extern void func_801711C0(void *a0);
 extern void func_80171238(void);
 extern void func_801711FC(u8 *param_1);
 extern void (*D_80188C90[])(void);
-extern void func_80171260(void *a0);
+extern void func_80171260(Unkstruct_80126B58 *a0);
 extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_80171384(void *a0);
 extern void (*D_80188C98[])(void);
@@ -2860,7 +2860,7 @@ extern s32 D_801A82E8;
 extern void func_80182944(void *arg0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_80182708(s32 *a0);
+extern void func_80182708(Unkstruct_801202A0 *a0);
 
 void func_80182284(s32 *a0) {
     ((void (*)(s32 *))func_80182708)(a0);
@@ -2870,7 +2870,7 @@ void func_80182284(s32 *a0) {
 }
 
 
-extern void func_80182708(s32 *a0);
+extern void func_80182708(Unkstruct_801202A0 *a0);
 extern void func_80182944(void *arg0);
 void func_801822D0(s32 a0) {
     KR_AS(void, func_80182708)();
@@ -2879,7 +2879,7 @@ void func_801822D0(s32 a0) {
 
 
 extern s32 D_801A82E8;
-extern void func_80182708(s32 *a0);
+extern void func_80182708(Unkstruct_801202A0 *a0);
 extern void guess_SetLocalVelocity(s32 a0, s32 a1);
 extern u8 D_801A8440[];
 extern u8 D_801A8450[];

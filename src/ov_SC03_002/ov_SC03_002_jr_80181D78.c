@@ -819,7 +819,7 @@ extern void guess_EaseToSavedPosThenNextStep_4(s32 a0);
 extern void func_8015327C(s32 a0);
 extern void func_80153204(s32 *a0);
 extern void (*D_801872E0[])(void);
-extern void func_80153320(void *a0);
+extern void func_80153320(Unkstruct_80126B58 *a0);
 extern void func_801533A4(s32 a0);
 extern void func_8015335C(s32 a0);
 extern void func_80153410(s32 *a0);
@@ -3721,7 +3721,7 @@ s32 func_80182F0C(s32 a0) {
 
 
 extern s32 func_80182F0C(s32 arg);
-    extern void func_80183070(void *a0);
+    extern void func_80183070(Unkstruct_801202A0 *a0);
     void func_8018303C(u8 *a0) {
         ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_002_80181808.unkE0 = func_80182F0C((s32)a0);
         func_80183070(a0);

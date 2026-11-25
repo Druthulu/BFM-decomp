@@ -3239,7 +3239,7 @@ extern s32 guess_TickWaitTimer(s32 a0);
 void func_80182B08(s32 a0)
 {
     extern void func_80182CEC(s32);
-    extern void func_80182FCC(s32 param_1);
+    extern void func_80182FCC(Unkstruct_801202A0 *param_1);
     Unkstruct_8013B83C buffer;
     s32 v0;
     s32 s1;
@@ -3274,7 +3274,7 @@ extern void func_80182CB4(s32 param_1);
 extern void guess_ShowObjectModel(u8 *a0);
 extern void func_8018300C(s32 arg0);
 extern void guess_UpdateActorModelMatrix(s32 a0);
-extern void func_80182FCC(s32 param_1);
+extern void func_80182FCC(Unkstruct_801202A0 *param_1);
 
 void func_80182C08(void *a0) {
     if (((Unkstruct_801202A0 *)a0)->unkFE.s != ((Unkstruct_801202A0 *)a0)->unk64->unk36.s) {

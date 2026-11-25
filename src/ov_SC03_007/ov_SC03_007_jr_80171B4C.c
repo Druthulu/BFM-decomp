@@ -2029,7 +2029,7 @@ extern void func_8016FB10(void *a0);
 extern void func_8016FAC0(u8 *a0);
 extern void func_8016FB50(void *a0);
 extern void (*D_8018A860[])(void);
-extern void func_8016FB7C(void *a0);
+extern void func_8016FB7C(Unkstruct_80126B58 *a0);
 extern void func_8016FC24(s32 a0);
 extern void func_8016FBB8(s32 a0);
 extern s32 func_80171B4C(s32 a0, s32 a1);

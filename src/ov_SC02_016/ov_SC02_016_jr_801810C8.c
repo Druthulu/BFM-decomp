@@ -2707,7 +2707,7 @@ extern void func_8017F33C(void *a0);
 extern s32 func_800132BC(s32 a0, s32 a1);
 extern s32 func_8017F434(s32 a0);
 extern void (*D_801880FC[])(void);
-extern void func_8017F4A0(void *a0);
+extern void func_8017F4A0(Unkstruct_80126B58 *a0);
 extern void func_8017F630(void *a0);
 extern void func_8017F600(s32 *param);
 extern s32 guess_AllocModelObject(void);

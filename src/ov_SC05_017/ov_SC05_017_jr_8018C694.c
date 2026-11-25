@@ -2888,7 +2888,7 @@ extern s32 func_80184804(s32 arg0);
 extern s32 func_80184660(s32 a0);
 extern s32 func_80184660(s32 arg);
 extern void func_80184790(void *a0);
-extern void func_801847C4(void *a0);
+extern void func_801847C4(Unkstruct_801202A0 *a0);
 extern short D_800BA2BA;
 extern void (*D_801B86DC[])(void);
 extern void func_8018482C(void *a0);
@@ -3098,7 +3098,7 @@ extern void func_8018C530(void *a0);
 extern void func_80178BF8();      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2539) */
 extern void func_80172710(void); /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2231) */
 extern s32 aF8018CB18(void *a0);
-extern void func_8018C5E8(void *a0);
+extern void func_8018C5E8(Unkstruct_801202A0 *a0);
 extern s32 func_8018C658(void);
 extern void guess_RequestSound(s32 arg0, s32 arg1);
 extern void func_8018C670(void);

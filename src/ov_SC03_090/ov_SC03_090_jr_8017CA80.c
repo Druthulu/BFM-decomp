@@ -2019,7 +2019,7 @@ extern s32 func_8016FE78(s32 *a0);
 extern s32 func_80172664(s32 *a0);
 extern void func_8016FED0(s32 *a0);
 extern void (*D_8018EF38[])(void);
-extern void func_8016FF30(void *a0);
+extern void func_8016FF30(Unkstruct_80126B58 *a0);
 extern void func_8016FFA8(u8 *a0);
 extern void func_8016FF6C(u8 *a0);
 extern void (*D_8018EF48[])(void);
@@ -5824,7 +5824,7 @@ extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(s32 a0);
 extern void func_80184E58(s32 a0);
-extern void func_80185138(s32 a0);
+extern void func_80185138(Unkstruct_801202A0 *a0);
 
 void func_80184C74(s32 a0)
 {
@@ -5862,7 +5862,7 @@ extern void guess_ShowObjectModel(u8 *a0);
 extern void func_80184E20(s32 param_1);
 extern void func_80185178(s32 arg0);
 extern void guess_UpdateActorModelMatrix(s32 a0);
-extern void func_80185138(s32 a0);
+extern void func_80185138(Unkstruct_801202A0 *a0);
 
 void func_80184D74(void *a0) {
     if (((Unkstruct_801202A0 *)a0)->unkFE.s != ((Unkstruct_801202A0 *)a0)->unk64->unk36.s) {

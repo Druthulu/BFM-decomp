@@ -3010,7 +3010,7 @@ void func_8017FD64(s32 param_1)
 
 #include "common.h"
 
-extern void func_80180764(s32 *a0);
+extern void func_80180764(Unkstruct_801202A0 *a0);
 extern s32 func_801809A0(void *arg0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_SetLocalVelocity(s32 a0, s32 a1);
@@ -3194,7 +3194,7 @@ TAIL:
 
 
 
-extern void func_80180764(s32 *a0);
+extern void func_80180764(Unkstruct_801202A0 *a0);
 extern s32 func_801809A0(void *arg0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -3208,7 +3208,7 @@ void func_801802E0(s32 *a0) {
 }
 
 
-extern void func_80180764(s32 *a0);
+extern void func_80180764(Unkstruct_801202A0 *a0);
     extern s32 func_801809A0(void *arg0);
     void func_8018032C(s32 *a0) {
         func_80180764(a0);
@@ -3218,7 +3218,7 @@ extern void func_80180764(s32 *a0);
 
 void func_8018035C(s32 param_1)
 {
-    extern void func_80180764(s32 *a0);
+    extern void func_80180764(Unkstruct_801202A0 *a0);
     extern void guess_SetLocalVelocity(s32 a0, s32 a1);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern s32 func_801809A0(void *arg0);

@@ -6695,7 +6695,7 @@ s32 func_80180CCC(s32 a0) {
 
 
 extern s32 func_80180CCC(s32 arg);
-extern void func_80180E30(void *a0);
+extern void func_80180E30(Unkstruct_801202A0 *a0);
 
 void func_80180DFC(void *a0) {
     ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC04_018_80181924.unkE0 = func_80180CCC((s32)a0);

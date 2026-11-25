@@ -1036,7 +1036,7 @@ extern s32 func_80161418(void *a0);
 extern void func_801580B4(s32 a0);
 extern void func_801581AC(s32 a0);
 extern void (*D_8018B9C4[])(void);
-extern void func_8015824C(void *a0);
+extern void func_8015824C(Unkstruct_80126B58 *a0);
 extern void func_801582C0(void *);
 extern void func_80158288(void *a0);
 extern u8 D_800D52A8[];
@@ -5842,7 +5842,7 @@ extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(s32 a0);
 extern void func_8018517C(void *a0);
-extern void func_8018545C(s32 a0);
+extern void func_8018545C(Unkstruct_801202A0 *a0);
 
 void func_80184F98(s32 a0)
 {
@@ -5880,7 +5880,7 @@ extern void func_80185144(s32 param_1);
 extern void guess_ShowObjectModel(u8 *a0);
 extern void func_8018549C(s32 arg0);
 extern void guess_UpdateActorModelMatrix(s32 a0);
-extern void func_8018545C(s32 a0);
+extern void func_8018545C(Unkstruct_801202A0 *a0);
 
 void func_80185098(void *a0)
 {

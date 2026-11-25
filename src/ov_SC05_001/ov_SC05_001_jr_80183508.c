@@ -3095,7 +3095,7 @@ extern void func_8012E9C0(s32 a0);
 extern void guess_SetLocalVelocity(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 func_8018466C(void *arg0);
-extern void func_80184430(s32 *a0);
+extern void func_80184430(Unkstruct_801202A0 *a0);
 extern u8 D_801AE478[];
 extern u8 D_801AE488[];
 extern u8 D_801AE498[];
@@ -3331,7 +3331,7 @@ extern s32 D_801AE350;
 extern s32 func_8018466C(void *arg0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_80184430(s32 *a0);
+extern void func_80184430(Unkstruct_801202A0 *a0);
 
 void func_80183FAC(s32 *a0) {
     func_80184430(a0);
@@ -3341,7 +3341,7 @@ void func_80183FAC(s32 *a0) {
 }
 
 
-extern void func_80184430(s32 *a0);
+extern void func_80184430(Unkstruct_801202A0 *a0);
     extern s32 func_8018466C(void *arg0);
     void func_80183FF8(s32 *a0) {
         func_80184430(a0);
@@ -3353,7 +3353,7 @@ extern void func_80184430(s32 *a0);
 
 void func_80184028(s32 param_1)
 {
-    extern void func_80184430(s32 *a0);
+    extern void func_80184430(Unkstruct_801202A0 *a0);
     extern void guess_SetLocalVelocity(s32 a0, s32 a1);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern s32 func_8018466C(void *arg0);

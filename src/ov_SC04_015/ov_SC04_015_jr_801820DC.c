@@ -2775,7 +2775,7 @@ extern s32 aF801848DC(void *a0);
 extern s32 func_80180E70(s32 arg0);
 extern s32 func_80180CCC(s32 a0);
 extern s32 func_80180CCC(s32 arg);
-extern void func_80180E30(void *a0);
+extern void func_80180E30(Unkstruct_801202A0 *a0);
 extern void func_80180DFC(void *a0);
 extern short D_800BA2BA;
 extern void (*D_801B2954[])(void);

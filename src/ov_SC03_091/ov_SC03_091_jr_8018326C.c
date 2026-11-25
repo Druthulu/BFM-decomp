@@ -4232,7 +4232,7 @@ extern s32 func_8012CC64(s32 a0, s32 a1);
 extern void guess_HideObjectModel(u8 *a0);
 extern void func_80186040(s32 arg0);
 extern void func_80185D00(s32 arg0);
-extern void func_80185FE0(s32 a0);
+extern void func_80185FE0(Unkstruct_801202A0 *a0);
 
 void func_80185B1C(s32 a0)
 {
@@ -4266,7 +4266,7 @@ void func_80185B1C(s32 a0)
 }
 
 
-extern void func_80185FE0(s32 a0);
+extern void func_80185FE0(Unkstruct_801202A0 *a0);
 
 void func_80185C1C(void *a0) {
     extern void func_80186020(s32 *a0);
