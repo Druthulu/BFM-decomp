@@ -2990,7 +2990,7 @@ extern void func_80186498(void * arg0);
 extern s32 func_80186568(void *a0);
 extern void func_801865E0(short *a0);
 extern void (*D_80192A50[])(void);
-extern void func_8018660C(void *a0);
+extern void func_8018660C(Unkstruct_80126B58 *a0);
 extern void func_80186648(short *param);
 extern void func_80186674(s32 a0);
 extern void func_801865E0(short*);

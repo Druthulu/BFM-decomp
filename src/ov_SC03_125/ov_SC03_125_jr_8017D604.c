@@ -2650,7 +2650,7 @@ extern void func_8017C1BC(void *a0);
 extern void (*D_80187824[])(void);
 extern void func_8017C1F8(Unkstruct_80126B58 *a0);
 extern void (*D_80187B00[])(void);
-extern void func_8017CF30(void *a0);
+extern void func_8017CF30(Unkstruct_80126B58 *a0);
 
 /* func_8017D604 — ov_SC01_000_after — TMD-style model renderer (952 ins, jr-function).
  * Outer loop: per-part bbox -> RTPT/RTPS projection -> g.otz + screen cull.
@@ -3926,7 +3926,7 @@ extern s32 func_8017FB08(s32 a0, s32 a1);
 extern void (*D_80188108[])(void *);
 extern u16 D_80126B96;
 extern s16 D_80126B98;
-extern void func_8017FA8C(s32 a0);
+extern void func_8017FA8C(Unkstruct_801202A0 *a0);
 
 void func_8017F8E4(void *a0) {
     s16 dx;

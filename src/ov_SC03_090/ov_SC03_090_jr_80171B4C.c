@@ -1523,7 +1523,7 @@ extern void *memcpy(void *dst, void *src, s32 n);
 extern s32 func_801638A0(u8 *a0, s32 a1);
 extern s32 func_80163950(s32 a0);
 extern void (*D_8018E638[])(void);
-extern void func_80163A58(void *a0);
+extern void func_80163A58(Unkstruct_80126B58 *a0);
 extern void func_80163A94(s32 param_1);
 extern void func_80163C2C(s32 param_1);
 extern void func_80163EC8(s32 param_1);

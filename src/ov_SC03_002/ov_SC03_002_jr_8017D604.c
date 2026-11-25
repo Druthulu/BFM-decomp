@@ -3056,7 +3056,7 @@ extern s32 func_80132EF4(s32 a0, s32 a1);
 extern void func_80129374(s32 a0, s32 a1);
 extern s32 func_8017E708(s32 a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_8017E68C(s32 a0);
+extern void func_8017E68C(Unkstruct_801202A0 *a0);
 
 void func_8017E4E4(s32 arg0)
 {
