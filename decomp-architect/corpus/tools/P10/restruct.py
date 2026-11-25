@@ -387,6 +387,8 @@ def judge_files(files, tag, reloc=False, pool=None, retry=True):
                 continue
             if v != "IDENTICAL" and first is None:
                 first = (v, err, r["obj"])
+            if v.startswith("COMPILE-") and "cerr" not in out:        # T22.c2: rung T reads a compile error first (t_judge)
+                out["cerr"] = (v, err + f" [{r['obj']}]")
         if first:
             out["verdict"], out["err"] = first[0], (first[1] + f" [{first[2]}]" if first[1] else f"[{first[2]}]")
         return out
@@ -1794,13 +1796,83 @@ def im_row_merge(row, ents, st, fresh):
 # rung D: the declaration layer (per TU; a definition-side change as one multi-file unit)
 # ----------------------------------------------------------------------------------------------------------------------
 _walk = None
+T_OVERLAY = {}               # T22.c1: {rel: text} while a group plan runs: the texts its earlier keys left (nothing on disk); see t_overlay
+_t_ov_walk = (None, None, None)
+_T_PATH_READ = pathlib.Path.read_text
+
+
+def _t_overlay_read(self, *a, **k):
+    if T_OVERLAY:
+        p = os.path.abspath(self)
+        if p.startswith(_REPO_S):
+            t = T_OVERLAY.get(p[len(_REPO_S):])
+            if t is not None:
+                return t
+    return _T_PATH_READ(self, *a, **k)
+
+
+_REPO_S = str(REPO) + os.sep
+
+
+@contextlib.contextmanager
+def t_overlay(files):
+    """T22.c1: plan on `files` ({rel: text}) without writing them: Path.read_text and walk() read through the overlay, canon_types
+    re-read when it holds a canonical header. Planning only: a judge (snapshot + restore) must never run inside one."""
+    global T_OVERLAY, _canon
+    if not files:
+        yield
+        return
+    old, oc = T_OVERLAY, _canon
+    T_OVERLAY = {**old, **files}
+    pathlib.Path.read_text = _t_overlay_read
+    if any(r in CANON_HEADERS for r in files):
+        _canon = None
+    try:
+        yield
+    finally:
+        T_OVERLAY = old
+        if not old:
+            pathlib.Path.read_text = _T_PATH_READ
+        _canon = oc
 
 
 def walk():
-    global _walk
+    global _walk, _t_ov_walk
     if _walk is None:
         _walk = tc.walk_all(16, use_cache=True)
-    return _walk
+    if not T_OVERLAY:
+        return _walk
+    sig = tuple(sorted((r, hash(t)) for r, t in T_OVERLAY.items()))  # T22.c1: a group plan's overlay: its files re-walked from the texts
+    if _t_ov_walk[0] != sig or _t_ov_walk[2] is not _walk:
+        res = dict(_walk["results"])
+        for r, t in T_OVERLAY.items():
+            if r in res:
+                res[r] = json.loads(json.dumps(tc.walk_file(t, r)))   # the JSON form walk_all gives (_walk_worker_json)
+        _t_ov_walk = (sig, dict(_walk, results=res), _walk)
+    return _t_ov_walk[1]
+
+
+def t_refresh(rels, jobs=16):
+    """T22.c2: after a --write wrote `rels`, re-walk only those files (the JSON form walk_all gives) into a new walk dict that keeps
+    tu_aliases / headers / inc (an edit never changes an #include: t_includers stays cached); canon_types re-read only when a
+    canonical header was written; the other caches as before (the full reset kept them too). Was: `_canon, _walk = None, None` -> a full walk_all + includers +
+    canon re-read per round (~50 s, T22.c1)."""
+    global _walk, _canon
+    rels = sorted(set(rels))
+    if _walk is None or not rels:
+        return
+    res = dict(_walk["results"])
+    mine = [r for r in rels if r in res]
+    if len(mine) > 32 and jobs > 1:
+        with ProcessPoolExecutor(max_workers=jobs) as ex:
+            fresh = list(ex.map(tc._walk_worker_json, mine, chunksize=8))
+    else:
+        fresh = [tc._walk_worker_json(r) for r in mine]
+    for r, js in zip(mine, fresh):
+        res[r] = json.loads(js)
+    _walk = dict(_walk, results=res)
+    if any(r in CANON_HEADERS for r in rels):
+        _canon = None
 
 
 def promoted_params(params):
@@ -2440,7 +2512,7 @@ def signature_change(callee, signature, label, calib_id, log, pool=None, body_fi
         if dtu.startswith("src/shared/"):
             # a definition in a shared header: its binaries are its includers' (a header has no tu_aliases; P3.39 T6)
             # (an includer TU built into several binaries — ov_SC01_005 sources build ov_SC01_006 too — gives all its tu_aliases)
-            def_bins |= {a_ for t in dl.includers().get(dtu, []) if t.count("/") >= 2
+            def_bins |= {a_ for t in t_includers(w).get(dtu, []) if t.count("/") >= 2
                          for a_ in (w["tu_aliases"].get(t) or (t.split("/")[1],))}
     fleet_wide = any(d_.count("/") == 1 or d_.startswith("src/resident/") or d_.startswith("src/shared/main") for d_ in def_files)
     n_decl = 0
@@ -2452,7 +2524,7 @@ def signature_change(callee, signature, label, calib_id, log, pool=None, body_fi
         if not fleet_wide and rel not in files:
             rb = set(w["tu_aliases"].get(rel, ()))
             if rel.startswith("src/shared/"):
-                rb = {a_ for t in dl.includers().get(rel, []) if t.count("/") >= 2
+                rb = {a_ for t in t_includers(w).get(rel, []) if t.count("/") >= 2
                       for a_ in (w["tu_aliases"].get(t) or (t.split("/")[1],))}
             if not rb or not rb <= def_bins:
                 if rb & def_bins:
@@ -8700,6 +8772,110 @@ def t_insert_members(text, rel, tname, needs):
     return "\n".join(lines), sl.field_map(res2, rd), inserted, fails
 
 
+SHARED_FN_INC_RX = re.compile(r'(?m)^[ \t]*#[ \t]*(?:define[ \t]+SHARED_FN[ \t]+(\w+)|(undef)[ \t]+SHARED_FN\b|include[ \t]+"([^"]+)")')
+
+
+def _t_param_spans(masked, open_idx):
+    """(pure) The top-level parameter spans [(a, b)] inside the parens opening at masked[open_idx], or None."""
+    inner, close = tc._paren_body(masked, open_idx)
+    if inner is None:
+        return None
+    out, a, depth = [], open_idx + 1, 0
+    for q in range(open_idx + 1, close):
+        c = masked[q]
+        if c in "([":
+            depth += 1
+        elif c in ")]":
+            depth -= 1
+        elif c == "," and depth == 0:
+            out.append((a, q))
+            a = q + 1
+    return out + [(a, close)]
+
+
+def t_shared_instances(hdr, w):
+    """T22.c2: {instance name: {includer}} of a SHARED_FN body `hdr`: the `#define SHARED_FN name` in force at each includer's
+    `#include` of hdr (the path resolved against the includer's dir, src/ and include/)."""
+    out = collections.defaultdict(set)
+    for t in sorted(t_includers(w).get(hdr, ())):
+        try:
+            raw = (REPO / t).read_text(errors="surrogateescape")
+        except OSError:
+            continue
+        cur = None
+        for m in SHARED_FN_INC_RX.finditer(raw):
+            if m.group(1):
+                cur = m.group(1)
+            elif m.group(2):
+                cur = None
+            elif cur and hdr in (os.path.normpath(os.path.join(os.path.dirname(t), m.group(3))), "src/" + m.group(3), "include/" + m.group(3)):
+                out[cur].add(t)
+    return out
+
+
+def t_shared_fn_decls(hdr, old, new, files, w, log):
+    """T22.c2 (C0628/C0684): a SHARED_FN body's head retyped (hdr's text old -> new): every declaration of every instance function
+    (t_shared_instances) in the files of the includers' binaries (all files for a main/resident includer) respelled at the retyped
+    parameter(s), inside the unit (`files`, updated in place) — so the unit compiles (a declaration in the judged TU was `conflicting
+    types`) and sig_evidence finds no new DECL-PARAM row. Only a parameter spelled the old type is respelled; one spelled otherwise
+    (a lie sig_evidence lists already) is left and logged. Was: c1's fixdecl.py after every --write."""
+    def head(text):
+        mk = dl.same_len_mask(text)
+        for m in re.finditer(r"\bSHARED_FN\s*\(", mk):
+            sp = _t_param_spans(mk, m.end() - 1)
+            if sp and re.match(r"\s*\{", mk[sp[-1][1] + 1:sp[-1][1] + 200]):
+                return [text[a:b].strip() for a, b in sp]
+        return None
+    po, pn = head(old), head(new)
+    if po is None or pn is None or len(po) != len(pn):
+        log(f"shared decls {hdr}: SHARED_FN head unreadable or arity changed — declarations left")
+        return files
+    ty = lambda p: _sig_key("void", p)[1][0]
+    diffs = [(i, ty(po[i]), ty(pn[i]), PARAM_DECL.match(pn[i])) for i in range(len(po)) if ty(po[i]) != ty(pn[i])]
+    if not diffs or any(d[3] is None for d in diffs):
+        return files
+    for name, incs in sorted(t_shared_instances(hdr, w).items()):
+        bins = {a_ for t in incs for a_ in (w["tu_aliases"].get(t) or ())}
+        fleet = any(t.count("/") == 1 or t.startswith("src/resident/") for t in incs)
+        n, nf, left = 0, 0, []
+        for rel, r in w["results"].items():
+            if not r or not any(e["name"] == name for e in r.get("extern_fns", [])):
+                continue
+            if not fleet:
+                rb = set(w["tu_aliases"].get(rel, ()))
+                if rel.startswith("src/shared/"):
+                    rb = {a_ for t in t_includers(w).get(rel, []) if t.count("/") >= 2 for a_ in (w["tu_aliases"].get(t) or (t.split("/")[1],))}
+                if not rb or not rb <= bins:
+                    continue
+            text = files.get(rel) or (REPO / rel).read_text(errors="surrogateescape")
+            mk = dl.same_len_mask(text)
+            edits = []
+            for (s, e, ln, _, _, _) in decl_sites(mk, name):
+                hm = re.search(r"\b" + re.escape(name) + r"\s*\(", mk[s:e])
+                sp = _t_param_spans(mk, s + hm.end() - 1) if hm else None
+                if not sp or len(sp) != len(po):
+                    left.append(f"{rel}:{ln}")
+                    continue
+                for i, ot, nt, nm in diffs:
+                    a, b = sp[i]
+                    part = text[a:b]
+                    pt = ty(part)
+                    if pt == nt:
+                        continue
+                    if pt != ot:
+                        left.append(f"{rel}:{ln}")
+                        continue
+                    dm = PARAM_DECL.match(part) if re.search(r"[\s*]", part.strip()) else None
+                    spell = f"{nm.group(1)} {nm.group(2)}{dm.group(3) if dm else ''}".rstrip()
+                    edits.append((a + len(part) - len(part.lstrip()), a + len(part.rstrip()), spell))
+            if edits:
+                files[rel] = compose_text(text, edits)
+                n, nf = n + len(edits), nf + 1
+        log(f"shared decls {name}: {n} declaration parameter(s) respelled in {nf} file(s) ({len(incs)} includer(s))"
+            + (f"; left {len(left)} {left[:3]}" if left else ""))
+    return files
+
+
 def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None):
     """One source's plan: dict(key, tu, fn, base, kind, type, decl, edits[(line, old, new)], inserted, pending[], blocked, files{rel: text},
     log[], casts_removed, kept, forms{form: n}). blocked: the source goes to judgment and nothing is edited. T15.c2: `_compose(sub, macro)`
@@ -8907,7 +9083,7 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None)
         new = compose_text(raw, es)
         if kind == "param" and decl != want:
             body = new[h0:d_end + len(new) - len(raw)]
-            tmp = RUN / "type_tmp"
+            tmp = RUN / f"type_tmp_{os.getpid()}"                  # T22.c1: per process (plan workers run in parallel)
             tmp.mkdir(parents=True, exist_ok=True)
             bf = tmp / f"{fn}.c"
             bf.write_text(body, errors="surrogateescape")
@@ -8917,6 +9093,8 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None)
                 bf.unlink(missing_ok=True)
                 with contextlib.suppress(OSError):
                     tmp.rmdir()
+            if fn == "SHARED_FN" and tu.endswith(".h") and tu in files:  # T22.c2: the instances' declarations in the unit
+                files = t_shared_fn_decls(tu, raw, files[tu], files, walk(), sig_log.append)
         else:
             files = {tu: new}
         if htext is not None:
@@ -8984,14 +9162,20 @@ def t_sym_addr(b, name):
 
 def t_file_bins(rel):
     """The binaries a file is built into: a TU's source sets (walk tu_aliases, the build's .d sets), a header's includers'."""
-    global _t_inc
     w = walk()
     if rel in w["tu_aliases"]:
         return set(w["tu_aliases"][rel])
-    if T_SYMS_OVERRIDE is None and (_t_inc is None or _t_inc[0] is not w):
-        _t_inc = (w, dl.includers())                                  # T16.c9: once per walk (was per header file: 69 x 2 s per key)
-    inc = _t_inc[1].get(rel, []) if T_SYMS_OVERRIDE is None else []
+    inc = t_includers(w).get(rel, []) if T_SYMS_OVERRIDE is None else []
     return {a for t in inc for a in w["tu_aliases"].get(t, ())}
+
+
+def t_includers(w):
+    """dl.includers() once per walk (T16.c9: was per header file: 69 x 2 s per key). T22.c1: keyed on the walk's tu_aliases (an overlay
+    walk shares them: an edit never changes an #include) and used by signature_change too (was: dl.includers() per call, 2 s each)."""
+    global _t_inc
+    if _t_inc is None or _t_inc[0] is not w["tu_aliases"]:
+        _t_inc = (w["tu_aliases"], dl.includers())
+    return _t_inc[1]
 
 
 def t_cast_free(text, name):
@@ -9484,7 +9668,7 @@ def t_hook_ret(ctx):
         keep = re.match(r"(?:(?:static|inline|extern)\s+)*", hm.group(1)).group(0)
         body = dtext[h0:e]
         body = body[:hm.start(1)] + keep + f"{T} *" + body[hm.end(1):]
-        tmp = RUN / "type_tmp"
+        tmp = RUN / f"type_tmp_{os.getpid()}"                      # T22.c1: per process (plan workers run in parallel)
         tmp.mkdir(parents=True, exist_ok=True)
         bf = tmp / f"{callee}.c"
         bf.write_text(body, errors="surrogateescape")
@@ -9662,13 +9846,27 @@ def t_second(P, err, tag, write):
     return out
 
 
+def t_cmp_verdict(rc, out, nobj):
+    """(pure, T22.c2) A failed scratch_cmp run (rc != 0, its output) -> (verdict, objects, err): an object that fails to compile on the
+    candidate (`FAIL new …`) is COMPILE-ERROR (its first such line); else DIFFERS (the output's last line, as before)."""
+    lines = out.strip().splitlines()
+    fail = next((l for l in lines if l.startswith("FAIL new ")), None)
+    if fail:
+        return "COMPILE-ERROR", nobj, f"scratch_cmp: {fail[9:][:180]}"
+    return "DIFFERS", nobj, f"scratch_cmp rc {rc}: {(lines[-1:] or [''])[0][:160]}"
+
+
 def t_judge(files, tag, write):
     """(verdict, objects, err): judge_files on the unit; a header reaching more than T_HDR_RECS_CAP objects is judged at --write by
     tools/scratch_cmp.py against HEAD (the files written first, restored unless rc 0 — C0589/C0590). T15.c2: the cap counts every file's
-    objects (a global / ret-of unit's declarations reach many TUs), was: the headers' only."""
+    objects (a global / ret-of unit's declarations reach many TUs), was: the headers' only. T22.c2: a compile error is COMPILE-ERROR, never
+    DIFFERS (no t_second, no wall): scratch_cmp's `fail new` objects, judge_files' first compile error among the unit's objects (was: its
+    first non-IDENTICAL object, so a DIFF beside a compile error read DIFFERS)."""
     nobj = len({r["obj"] for h in files for r in recs_for(h)}) if JUDGE_STUB is None else 0
     if nobj <= T_HDR_RECS_CAP:
         r = judge_files(files, tag)
+        if r["verdict"] == "DIFFERS" and r.get("cerr"):
+            return r["cerr"][0], r["compiles"], r["cerr"][1]
         return r["verdict"], r["compiles"], r["err"]
     if not write:
         return "UNJUDGED", 0, f"a unit reaching {nobj} objects: --write judges it with tools/scratch_cmp.py"
@@ -9676,11 +9874,10 @@ def t_judge(files, tag, write):
     for rel, t in files.items():
         (REPO / rel).write_text(t, errors="surrogateescape")
     rr = subprocess.run([sys.executable, str(REPO / "tools/scratch_cmp.py"), "--files", *sorted(files)], cwd=REPO, capture_output=True, text=True)
-    tail = (rr.stdout + rr.stderr).strip().splitlines()[-1:] or [""]
     if rr.returncode:
         for rel, (t, st) in snaps.items():
             dl.restore_file(REPO / rel, t, st)
-        return "DIFFERS", nobj, f"scratch_cmp rc {rr.returncode}: {tail[0][:160]}"
+        return t_cmp_verdict(rr.returncode, rr.stdout + rr.stderr, nobj)
     return "IDENTICAL", nobj, "written (scratch_cmp)"
 
 
@@ -9695,24 +9892,48 @@ def t_dirty(porcelain, written):
     return out
 
 
-def type_sources(keys, write=False, label="T", override=None):
-    """--type-source / --type-batch: plan (and with --write judge, write, ledger) each source in order on the tree the previous left."""
+def t_show_plan(key, P):
+    print(f"T {key}  kind={P['kind']}  type={P['type'] or '-'}  decl={P['decl'] or '-'}")
+    for ln, old, new in P["edits"][:16]:
+        print(f"   {ln}: {old.strip()[:70]}  ->  {new[:70]}")
+    if len(P["edits"]) > 16:
+        print(f"   … {len(P['edits']) - 16} more edits")
+    for x in P["inserted"]:
+        print(f"   member inserted: {x}")
+    for x in P["log"]:
+        print(f"   {x}")
+
+
+def t_show_verdict(P, verdict, objs, err, write):
+    print(f"   files: {', '.join(sorted(P['files'])) or '-'}")
+    print(f"   verdict: {verdict} ({objs} objects){' ' + err[:160] if err else ''}" + ("" if write or verdict in ("PENDING", "NO-EDIT") else "  [dry run: nothing written]"))
+    if P["pending"]:
+        print(f"   pending: {'; '.join(P['pending'][:8])}{' …' if len(P['pending']) > 8 else ''}")
+
+
+def t_row(key, P, verdict, objs, err, label):
+    return dict(ts=time.strftime("%Y-%m-%d %H:%M:%S"), label=label, rung="T", tu=P["tu"] or key, unit="type:" + key, fn=P["fn"],
+                source=key, kind=P["kind"], type=P["type"], casts_removed=P["casts_removed"], kept=P["kept"],
+                pending=P["pending"], verdict=verdict, objects=objs, files=sorted(P["files"]), err=err[:200],
+                forms=P["forms"], attempt=P.get("attempt", 1), kept_sites=P.get("kept_sites", []), recipe=P.get("recipe"),
+                wall=P.get("wall"))
+
+
+def type_sources(keys, write=False, label="T", override=None, base=None, written=None, allkeys=None):
+    """--type-source / --type-batch: plan (and with --write judge, write, ledger) each source in order on the tree the previous left.
+    T22.c1 (the group engine's serial path for a key that DIFFERS alone): `base` = texts earlier units of its group left unwritten (dry
+    run; the plan and every _compose read through t_overlay), `written` = the run's written files (the guard), `allkeys` = the run's keys."""
     global _canon, _walk
     rc = 0
-    written = set()                                                   # T15.c3: files this run wrote (a later key's guard allows them)
+    written = set() if written is None else written                   # T15.c3: files this run wrote (a later key's guard allows them)
     for key in keys:
-        P = t_plan(key, override, keys)
+        with t_overlay(base):
+            P = t_plan(key, override, allkeys or keys)
+        if base and P.get("_compose"):
+            P["_compose"] = (lambda f: lambda sub, macro=True: _t_in_overlay(base, f, sub, macro))(P["_compose"])
         if P["blocked"]:
             P["files"] = {}                                           # blocked: nothing is edited (a hook's partial plan is dropped)
-        print(f"T {key}  kind={P['kind']}  type={P['type'] or '-'}  decl={P['decl'] or '-'}")
-        for ln, old, new in P["edits"][:16]:
-            print(f"   {ln}: {old.strip()[:70]}  ->  {new[:70]}")
-        if len(P["edits"]) > 16:
-            print(f"   … {len(P['edits']) - 16} more edits")
-        for x in P["inserted"]:
-            print(f"   member inserted: {x}")
-        for x in P["log"]:
-            print(f"   {x}")
+        t_show_plan(key, P)
         verdict, objs, err = ("PENDING", 0, "") if P["blocked"] else ("NO-EDIT", 0, "") if not P["files"] else (None, 0, "")
         if verdict is None:
             if write and JUDGE_STUB is None:
@@ -9753,19 +9974,280 @@ def type_sources(keys, write=False, label="T", override=None):
                 for rel, t in P["files"].items():
                     (REPO / rel).write_text(t, errors="surrogateescape")
                 written |= set(P["files"])
-                _canon, _walk = None, None
+                t_refresh(P["files"])                                 # T22.c2: was `_canon, _walk = None, None` (a full re-walk)
             elif write and verdict != "UNJUDGED":
                 rc = max(rc, 1)
-        print(f"   files: {', '.join(sorted(P['files'])) or '-'}")
-        print(f"   verdict: {verdict} ({objs} objects){' ' + err[:160] if err else ''}" + ("" if write or verdict in ("PENDING", "NO-EDIT") else "  [dry run: nothing written]"))
-        if P["pending"]:
-            print(f"   pending: {'; '.join(P['pending'][:8])}{' …' if len(P['pending']) > 8 else ''}")
+        t_show_verdict(P, verdict, objs, err, write)
         if write:
-            ledger_append([dict(ts=time.strftime("%Y-%m-%d %H:%M:%S"), label=label, rung="T", tu=P["tu"] or key, unit="type:" + key, fn=P["fn"],
-                                source=key, kind=P["kind"], type=P["type"], casts_removed=P["casts_removed"], kept=P["kept"],
-                                pending=P["pending"], verdict=verdict, objects=objs, files=sorted(P["files"]), err=err[:200],
-                                forms=P["forms"], attempt=P.get("attempt", 1), kept_sites=P.get("kept_sites", []), recipe=P.get("recipe"),
-                                wall=P.get("wall"))])
+            ledger_append([t_row(key, P, verdict, objs, err, label)])
+        P["verdict"] = verdict
+        T_LAST[key] = P
+    return rc
+
+
+T_LAST = {}                  # T22.c1: {key: the plan with its final verdict} of type_sources' last keys (the group engine's serial path)
+
+
+def _t_in_overlay(base, f, sub, macro):
+    with t_overlay(base):
+        return f(sub, macro)
+
+
+# ---- T22.c1: grouped per-file judging with bisection, object-locked parallel units (--type-batch FILE --group file -j N) -------------
+# Rounds: (1) plan phase — every group's head segment planned in a worker, each key on the text the previous left (t_overlay; no
+# candidate on disk anywhere); (2) judge phase — one judge per segment on its keys' union, units in flight only when t_pick allows
+# (object and file sets disjoint, a unit over T_HDR_RECS_CAP alone); the parent alone writes and ledgers; IDENTICAL -> every key's row;
+# else 2+ editing keys -> bisected (t_split, the halves replanned next round), 1 -> that key alone: DIFFERS goes (3) the serial phase,
+# type_sources exactly as per key (t_second), any other verdict is its row; keys after it replanned. A --write unit whose files or
+# objects a unit of its round wrote is stale: replanned next round. Doc: docs/ops/p345-t15-typing-engine.md "Grouped and parallel judging".
+T_DONE = ("IDENTICAL", "IDENTICAL-LINKED", "WALL-PENDING")   # --emit-keys: a key whose latest rung-T row is one of these is not emitted
+
+
+def t_groups(lines):
+    """(pure) --group file: a batch's lines -> [[keys]] in order. A `# file <rel>` line (--emit-keys) opens a group; other `#` lines are
+    skipped; without headers, consecutive keys of one TU form a group (a key without a TU, a global, is alone)."""
+    out, hdr, last = [], False, None
+    for l in lines:
+        l = l.strip()
+        if not l:
+            continue
+        if l.startswith("#"):
+            if re.match(r"#\s*file\s+\S", l):
+                out.append([])
+                hdr = True
+            continue
+        if hdr:
+            out[-1].append(l)
+            continue
+        pk = t_parse_key(l)
+        own = pk[0] if pk else None
+        if own is not None and own == last:
+            out[-1].append(l)
+        else:
+            out.append([l])
+        last = own
+    return [g for g in out if g]
+
+
+def t_pick(ready, busy, j, cap=T_HDR_RECS_CAP):
+    """(pure) The lock rule: the ready units (dicts with `objs`, `files` sets) that may start now beside `busy` (the in-flight units),
+    in order: object sets and file sets pairwise disjoint, at most j in flight; a unit over `cap` objects (scratch_cmp builds the tree)
+    only when nothing else is in flight, and then alone."""
+    out = []
+    for u in ready:
+        cur = busy + out
+        if len(cur) >= j or any(len(b["objs"]) > cap for b in cur):
+            break
+        if len(u["objs"]) > cap:
+            if not cur:
+                out.append(u)
+                break
+            continue
+        if all(not (u["objs"] & b["objs"]) and not (u["files"] & b["files"]) for b in cur):
+            out.append(u)
+    return out
+
+
+def t_split(keys, edits):
+    """(pure) Bisect a unit judged with 2+ editing keys: (A, B), A the keys up to the first half of the editing keys (edits[i]: key i
+    has files), B the rest (planned after A resolves, on the text A left)."""
+    ed = [i for i, e in enumerate(edits) if e]
+    cut = ed[len(ed) // 2]
+    return keys[:cut], keys[cut:]
+
+
+def _t_plan_job(a):
+    """A plan-phase job (a worker, or inline at -j 1): the segment's keys in order, each on the text the previous left."""
+    keys, base, override, allkeys = a
+    t0 = time.time()
+    acc, plans = dict(base), []
+    for key in keys:
+        with t_overlay(acc):
+            P = t_plan(key, override, allkeys)
+        if P["blocked"]:
+            P["files"] = {}                                           # blocked: nothing is edited (as type_sources)
+        acc.update(P["files"])
+        plans.append(dict({k: v for k, v in P.items() if not k.startswith("_")}, in_key=key))   # P["key"] may be a redirect
+    union = sorted(set().union(*(P["files"] for P in plans)))
+    return plans, {r: acc[r] for r in union}, time.time() - t0
+
+
+def _t_judge_job(a):
+    files, tag, write = a
+    t0 = time.time()
+    v, objs, err = t_judge(files, tag, write)
+    return v, objs, err, time.time() - t0
+
+
+def type_groups(groups, write=False, label="T", override=None, jobs=16):
+    """--type-batch FILE --group file [-j N] (T22.c1): the batch's file groups judged as units (see the section head). Verdicts as per key:
+    a row per key, t_second for a key that DIFFERS alone, nothing written that is not IDENTICAL. Prints the run's rate and occupancy."""
+    global _canon, _walk
+    import gc
+    import multiprocessing
+    from concurrent.futures import wait, FIRST_COMPLETED
+    ctx = multiprocessing.get_context("fork")
+    allkeys = [k for g in groups for k in g]
+    seqs = [collections.deque([("plan", list(g))]) for g in groups]
+    gbase = [{} for _ in groups]                                      # dry run: the texts a group's IDENTICAL units left (unwritten)
+    rc, written, S = 0, set(), collections.Counter()
+    t_run = time.time()
+
+    def final(P, verdict, objs=0, err=""):
+        t_show_plan(P["in_key"], P)
+        t_show_verdict(P, verdict, objs, err, write)
+        if write:
+            ledger_append([t_row(P["in_key"], P, verdict, objs, err, label)])
+        S["keys"] += 1
+        S["v " + verdict] += 1
+
+    def no_judge(P):
+        final(P, "PENDING" if P["blocked"] else "NO-EDIT")
+
+    def warm():
+        walk(), canon_types(), t_flow_types(allkeys[0], allkeys)
+        if JUDGE_STUB is None:                                        # the selftest's planted tree has no recipes
+            recipes(), t_includers(walk())
+        gc.collect()
+        gc.freeze()                                                   # fork: fewer copy-on-write pages
+    rnd = 0
+    while any(seqs):
+        rnd += 1
+        serial = [(g, sq[0][1][0]) for g, sq in enumerate(seqs) if sq and sq[0][0] == "serial"]
+        # (3) the serial phase first (a key that DIFFERS alone, queued last round): nothing else in flight, no candidate on disk
+        for g, key in serial:
+            t0 = time.time()
+            r_ = type_sources([key], write, label, override, base=gbase[g], written=written, allkeys=allkeys)
+            rc = max(rc, r_)
+            P = T_LAST.get(key)
+            if P is not None:
+                S["keys"] += 1
+                S["v " + P["verdict"]] += 1
+                if not write and P["verdict"] in ("IDENTICAL", "IDENTICAL-LINKED"):
+                    gbase[g].update(P["files"])
+            seqs[g].popleft()
+            S["serial"] += 1
+            S["serial s"] += time.time() - t0
+        heads = [(g, sq[0][1]) for g, sq in enumerate(seqs) if sq and sq[0][0] == "plan"]
+        if not heads:
+            continue
+        # (1) the plan phase
+        t0 = time.time()
+        warm()
+        S["warm"] += time.time() - t0
+        jobs_ = [(keys, gbase[g], override, allkeys) for g, keys in heads]
+        if jobs > 1 and len(jobs_) > 1:
+            with ProcessPoolExecutor(max_workers=min(jobs, len(jobs_)), mp_context=ctx) as ex:
+                planned = list(ex.map(_t_plan_job, jobs_))
+        else:
+            planned = [_t_plan_job(x) for x in jobs_]
+        gc.unfreeze()
+        S["plan wall"] += time.time() - t0
+        S["plan busy"] += sum(x[2] for x in planned)
+        S["plans"] += sum(len(k) for _, k in heads)
+        units = []
+        for (g, keys), (plans, files, _) in zip(heads, planned):
+            if not files:
+                for P in plans:
+                    no_judge(P)
+                seqs[g].popleft()
+                continue
+            objs = {r["obj"] for h in files for r in recs_for(h)} if JUDGE_STUB is None else set()
+            units.append(dict(g=g, keys=keys, plans=plans, text=files, files=set(files), objs=objs,
+                              tag="t" + hashlib.sha1("|".join(keys).encode()).hexdigest()[:6]))
+        # (2) the judge phase
+        t0 = time.time()
+        wr_files, wr_objs, busy, ready = set(), set(), {}, list(units)
+
+        def done(u, res):
+            nonlocal rc
+            v, objs, err, dt = res
+            S["judged"] += 1
+            S["judge busy"] += dt
+            g, plans, keys = u["g"], u["plans"], u["keys"]
+            ed = [i for i, P in enumerate(plans) if P["files"]]
+            if v in ("IDENTICAL", "IDENTICAL-LINKED"):
+                if write:
+                    for rel, t in u["text"].items():
+                        (REPO / rel).write_text(t, errors="surrogateescape")
+                    written.update(u["files"])
+                    wr_files.update(u["files"])
+                    wr_objs.update(u["objs"])
+                else:
+                    gbase[g].update(u["text"])
+                for P in plans:
+                    final(P, v, objs, err) if P["files"] else no_judge(P)
+                seqs[g].popleft()
+                return
+            seqs[g].popleft()
+            if len(ed) > 1:                                           # bisect: the halves replanned (A next round, B after A)
+                a_, b_ = t_split(keys, [bool(P["files"]) for P in plans])
+                seqs[g].extendleft([("plan", b_), ("plan", a_)])
+                S["bisect"] += 1
+                return
+            e = ed[0]
+            for P in plans[:e]:                                       # planned before any edit: their plans stand
+                no_judge(P)
+            rest = [("plan", keys[e + 1:])] if keys[e + 1:] else []  # planned on the edit's text: replanned
+            if v == "DIFFERS":
+                seqs[g].extendleft(rest + [("serial", [keys[e]])])
+            else:
+                final(plans[e], v, objs, err)
+                if write and v != "UNJUDGED":
+                    rc = max(rc, 1)
+                seqs[g].extendleft(rest)
+
+        ex = ProcessPoolExecutor(max_workers=jobs, mp_context=ctx) if jobs > 1 else None
+        try:
+            while ready or busy:
+                for u in list(ready):
+                    if write and (u["files"] & wr_files or u["objs"] & wr_objs):
+                        ready.remove(u)                               # stale: its tree changed under it; the head stays, replanned
+                        S["stale"] += 1
+                    elif not write and len(u["objs"]) > T_HDR_RECS_CAP:
+                        ready.remove(u)                               # dry run: UNJUDGED, nothing compiled (t_judge)
+                        done(u, _t_judge_job((u["text"], u["tag"], write)))
+                picks = t_pick(ready, list(busy.values()), max(jobs, 1))
+                for u in picks:
+                    ready.remove(u)
+                    if write and JUDGE_STUB is None:
+                        r = subprocess.run(["git", "status", "--porcelain", "--"] + sorted(u["files"]), cwd=REPO, capture_output=True, text=True)
+                        dirty = t_dirty(r.stdout, written)
+                        if dirty:
+                            for P in u["plans"]:
+                                t_show_plan(P["in_key"], P)
+                                print(f"   refused: uncommitted changes in {dirty[:2]} (commit or restore first)")
+                            rc = 2
+                            seqs[u["g"]].popleft()
+                            continue
+                    if ex is None or len(u["objs"]) > T_HDR_RECS_CAP:
+                        S["solo"] += len(u["objs"]) > T_HDR_RECS_CAP
+                        done(u, _t_judge_job((u["text"], u["tag"], write)))  # alone (t_pick): scratch_cmp vs HEAD
+                    else:
+                        busy[ex.submit(_t_judge_job, (u["text"], u["tag"], write))] = u
+                if busy:
+                    fin, _ = wait(list(busy), return_when=FIRST_COMPLETED)
+                    for f in fin:
+                        done(busy.pop(f), f.result())
+                elif ready and not picks:
+                    raise SystemExit("type_groups: no unit can start (t_pick)")
+        finally:
+            if ex is not None:
+                ex.shutdown()
+        S["judge wall"] += time.time() - t0
+        if write and wr_files:
+            t0 = time.time()
+            t_refresh(wr_files, jobs)                                 # T22.c2: only the round's files re-walked (was: a full re-walk)
+            S["warm"] += time.time() - t0
+    wall = time.time() - t_run
+    typed = S["v IDENTICAL"] + S["v IDENTICAL-LINKED"]
+    occ = lambda b, w: f"{b / (w * max(jobs, 1)):.0%}" if w else "-"
+    print(f"group: {S['keys']} keys in {len(groups)} group(s), {rnd} round(s); typed {typed}; units judged {S['judged']} "
+          f"(bisects {S['bisect']}, stale {S['stale']}, solo {S['solo']}, serial {S['serial']} {S['serial s']:.0f} s); plans {S['plans']}")
+    print(f"group: wall {wall:.0f} s = {wall / max(S['keys'], 1):.2f} s/key, {wall / typed if typed else 0:.1f} s/typed key; "
+          f"plan wall {S['plan wall']:.0f} s (warm {S['warm']:.0f} s) busy {S['plan busy']:.0f} s occupancy {occ(S['plan busy'], S['plan wall'] - S['warm'])}; "
+          f"judge wall {S['judge wall']:.0f} s busy {S['judge busy']:.0f} s occupancy {occ(S['judge busy'], S['judge wall'])}; -j {jobs}")
+    print("group: verdicts " + ", ".join(f"{k[2:]} {n}" for k, n in sorted(S.items()) if k.startswith("v ")))
     return rc
 
 
@@ -9788,10 +10270,11 @@ def _t_only(reg, b, only):
     return not only or any(x == o or fnmatch.fnmatch(x, o) for o in only for x in (reg, b or ""))
 
 
-def type_check(only=None, sources_dir=None):
+def type_check(only=None, sources_dir=None, emit=None):
     """--type-check: rung T per region (struct_twins.region_of) and per source — the latest rung-T ledger row per key joined with T14's
     sources.tsv (`--sources-dir`, built there by struct_twins --sources when absent): typed, casts removed by form, kept, pending with
-    reason, walls; totals per region and per binary; one line per ledgered source. Exit 0."""
+    reason, walls; totals per region and per binary; one line per ledgered source. Exit 0. T22.c1 `emit` (--emit-keys FILE): the
+    selected keys whose latest row is not T_DONE, as a --group file batch (t_emit)."""
     import struct_twins as st
     sd = pathlib.Path(sources_dir or T_SOURCES_DIR)
     sd = sd if sd.is_absolute() else REPO / sd
@@ -9812,6 +10295,7 @@ def type_check(only=None, sources_dir=None):
             latest[r.get("source") or r["unit"][len("type:"):]] = r
     reg_c, bin_c, reasons = (collections.defaultdict(collections.Counter) for _ in range(3))
     lines = collections.defaultdict(list)
+    todo = []
 
     def bin_of(k):
         if ":" in k:
@@ -9822,6 +10306,8 @@ def type_check(only=None, sources_dir=None):
         b = bin_of(k)
         if not _t_only(reg, b, only):
             continue
+        if emit is not None and (latest.get(k) or {}).get("verdict") not in T_DONE:
+            todo.append(k)
         C, B = reg_c[reg], bin_c[(reg, b)]
         C["sources"] += 1
         B["sources"] += 1
@@ -9868,13 +10354,39 @@ def type_check(only=None, sources_dir=None):
             print(f"  {b}: " + " · ".join(f"{x} {B[x]}" for x in ("sources", "typed", "pending", "wall", "untried", "other") if B[x] or x == "sources"))
         for ln in lines[reg]:
             print(ln)
+    if emit is not None:
+        groups = t_emit(todo, sd / "casts.tsv")
+        with open(emit, "w") as f:
+            for own, ks in groups:
+                f.write(f"# file {own}\n" + "".join(k + "\n" for k in ks))
+        print(f"restruct --type-check --emit-keys: {len(todo)} key(s) not typed in {len(groups)} file group(s) -> {emit}")
     return 0
+
+
+def t_emit(keys, casts_tsv):
+    """[(owner file, [keys])]: a `tu:fn:…` key's owner is its TU; a global key's is the first file (sorted) citing one of its casts in
+    T14's casts.tsv (none: the key itself). Files sorted, keys sorted within a file: a stable order."""
+    own = {}
+    glob = {k for k in keys if t_parse_key(k) is None}
+    if glob and pathlib.Path(casts_tsv).exists():
+        with open(casts_tsv, errors="surrogateescape") as f:
+            for ln in f:
+                c = ln.rstrip("\n").split("\t")
+                if len(c) > 9 and c[2] in glob:
+                    rel = c[9].rpartition(":")[0]
+                    if rel and (c[2] not in own or rel < own[c[2]]):
+                        own[c[2]] = rel
+    by = collections.defaultdict(list)
+    for k in keys:
+        pk = t_parse_key(k)
+        by[pk[0] if pk else own.get(k, k)].append(k)
+    return [(o, sorted(by[o])) for o in sorted(by)]
 
 
 def type_selftest(ok):
     """Rung T on a planted tree (the stub oracle): (a) a single-type param typed in its definition AND its declarations, casts -> `->`;
     (b) a two-type source -> pending judgment, no edit; (c) a raw `*(s16 *)(p + 0x10)` -> `p->unk10`, the member inserted into pad."""
-    global _canon, _walk, JUDGE_STUB, VISIBLE_OVERRIDE, LEDGER, _t_flows, T_SYMS_OVERRIDE, T_OBJ_STUB
+    global _canon, _walk, JUDGE_STUB, VISIBLE_OVERRIDE, LEDGER, _t_flows, T_SYMS_OVERRIDE, T_OBJ_STUB, _t_inc
     keep = (_canon, _walk, JUDGE_STUB, VISIBLE_OVERRIDE, LEDGER, _t_flows, T_SYMS_OVERRIDE, T_OBJ_STUB)
     _t_flows = collections.defaultdict(set)                       # no live T14 flows in the fixture
     dirp = RUN / "selftest" / "t"
@@ -10024,8 +10536,101 @@ def type_selftest(ok):
         ok("T --type-check --only matches a region or a binary",
            _t_only("md_*", "md_SC02_009", ["md_SC02_009"]) and _t_only("md_*", "md_SC02_009", ["md_*"])
            and not _t_only("md_*", "md_SC02_010", ["md_SC02_009"]) and _t_only("ov_SC02", "x", None))
+        # T22.c1: --group file. The lock rule (t_pick), the bisection cut, the batch's groups (pure)
+        U = lambda o, f=(): dict(objs=set(o), files=set(f))
+        a_, b_, c_, big = U({"o1", "o2"}, {"a.c"}), U({"o3"}, {"b.c"}), U({"o2"}, {"c.c"}), U({f"x{i}" for i in range(41)}, {"h.h"})
+        ok("T group lock: disjoint object and file sets run together, a shared object or file waits, j caps the flight",
+           t_pick([a_, b_, c_], [], 16) == [a_, b_] and t_pick([b_], [a_], 16) == [b_] and t_pick([c_], [a_], 16) == []
+           and t_pick([U(set(), {"a.c"})], [U(set(), {"a.c"})], 16) == [] and t_pick([a_, b_], [], 1) == [a_])
+        ok("T group lock: a unit over T_HDR_RECS_CAP objects runs only alone (nothing else in flight, nothing beside it)",
+           t_pick([big, b_], [a_], 16) == [b_] and t_pick([big, b_], [], 16) == [big] and t_pick([b_], [big], 16) == [])
+        ok("T group bisect cut: the first half of the editing keys, pending keys stay in order",
+           t_split(list("abcde"), [0, 1, 0, 1, 1]) == (list("abc"), list("de")) and t_split(list("ab"), [1, 1]) == (["a"], ["b"]))
+        ok("T group batch: `# file` headers group, else consecutive keys of one TU; a global alone",
+           t_groups(["# file x.h", "x.h:f:a0", "&D_1@ov", "# file y.c", "y.c:g:a1", ""]) == [["x.h:f:a0", "&D_1@ov"], ["y.c:g:a1"]]
+           and t_groups(["a.c:f:a0", "a.c:g:a1", "D_2@ov", "b.c:f:s0", "# x"]) == [["a.c:f:a0", "a.c:g:a1"], ["D_2@ov"], ["b.c:f:s0"]])
+        # g1: one group judged IDENTICAL as a unit (-j 2: the judge in a worker): every key written in order, one row per key, ONE judge
+        tp.write_text(TU); tp2.write_text(TU2); hp.write_text(H)
+        _canon = canon_fx
+        _walk = dict(results={tu: tc.walk_file(TU, tu), tu2: tc.walk_file(TU2, tu2)}, tu_aliases={tu: ("ftbin",), tu2: ("ftbin",)})
+        LEDGER.unlink(missing_ok=True)
+        calls = []
+        JUDGE_STUB = lambda files, tag: (calls.append(sorted(files)), ("IDENTICAL", ""))[1]
+        gk = [f"{tu}:ft_p:a0", f"{tu}:ft_q:a0", f"{tu}:ft_r:p"]
+        rc = type_groups([gk], write=True, label="tst", override="TTyp_A", jobs=1)
+        rows = load_ledger()
+        t1 = tp.read_text()
+        ok("T group IDENTICAL: the unit's keys written in order (each planned on the text the previous left), a row per key, one judge",
+           rc == 0 and [r_["verdict"] for r_ in rows] == ["IDENTICAL", "PENDING", "IDENTICAL"] and len(calls) == 1
+           and "void ft_p(TTyp_A *a0) {" in t1 and "    p->unk10 = 3;" in t1 and "extern void ft_p(TTyp_A *a0);" in tp2.read_text()
+           and "s16 unk10;" in hp.read_text(), str([(r_["source"], r_["verdict"], r_["pending"]) for r_ in rows]) + str(calls))
+        # g2 (dry run, -j 2): the union DIFFERS on one key's site -> bisected; the clean half IDENTICAL; the DIFF key alone -> t_second as
+        # per key (its site kept), planned on the text the clean half left (the overlay); nothing written
+        tp.write_text(TU); tp2.write_text(TU2); hp.write_text(H)
+        _canon = canon_fx
+        _walk = dict(results={tu: tc.walk_file(TU, tu), tu2: tc.walk_file(TU2, tu2)}, tu_aliases={tu: ("ftbin",), tu2: ("ftbin",)})
+        cf = dirp / "calls.txt"                                    # the judges run in worker processes: their calls logged to a file
+        cf.write_text("")
+        JUDGE_STUB = lambda files, tag: (open(cf, "a").write("TF"["p->unk10 = 3" not in files.get(tu, "")]),
+                                         ("DIFFERS", "[build/selftest/ft.o]") if "p->unk10 = 3" in files.get(tu, "") else ("IDENTICAL", ""))[1]
+        T_LAST.clear()
+        rc = type_groups([[gk[0], gk[2]]], write=False, label="tst", override="TTyp_A", jobs=2)
+        Pr_ = T_LAST.get(gk[2]) or {}
+        calls = [c == "T" for c in cf.read_text()]
+        ok("T group bisect: union DIFFERS -> halves; the DIFF key alone gets t_second (kept), on the text the first half left; dry run",
+           rc == 0 and calls[:3] == [True, False, True] and Pr_.get("verdict") == "IDENTICAL" and Pr_.get("attempt") == 2 and Pr_.get("kept") == 1
+           and "void ft_p(TTyp_A *a0) {" in Pr_["files"].get(tu, "") and "CAST_" in Pr_["files"].get(tu, "")
+           and tp.read_text() == TU and hp.read_text() == H and tp2.read_text() == TU2, str(calls) + str({k: Pr_.get(k) for k in ("verdict", "attempt", "kept", "pending")}))
+        # T22.c2: a SHARED_FN param retype carries its instances' declarations (the includer's binary) inside the unit
+        SF = {"shared/sf.h": "void SHARED_FN(void* a0, s32 a1)\n{\n    ((TTyp_A *)a0)->unk4 = a1;\n}\n",
+              "ov/si.c": "#include \"common.h\"\nextern void func_A(void* a0, s32 a1);\n\n#define SHARED_FN func_A\n#include \"../shared/sf.h\"\n"
+                         "#undef SHARED_FN\n",
+              "ov/sd.c": "#include \"common.h\"\nextern void func_A(void *, s32);\nvoid sd(void) { func_A(0, 1); }\n",
+              "ov/sl.c": "#include \"common.h\"\nextern void func_A(s32 a0, s32 a1);\n",
+              "ov2/sx.c": "#include \"common.h\"\nextern void func_A(void* a0, s32 a1);\n"}
+        sf = {}
+        for k, txt in SF.items():
+            (dirp / k).write_text(txt)
+            sf[k] = (dirp / k).relative_to(REPO).as_posix()
+        res_s = {sf[k]: tc.walk_file(v, sf[k]) for k, v in SF.items()}
+        als_s = {r_: (("otherbin",) if "/ov2/" in r_ else ("ftbin",)) for r_ in res_s if r_.endswith(".c")}
+        _canon = canon_fx
+        _walk = dict(results=res_s, tu_aliases=als_s)
+        _t_inc = (als_s, {sf["shared/sf.h"]: [sf["ov/si.c"]]})
+        ok("T shared instances: the `#define SHARED_FN` in force at the includer's #include",
+           dict(t_shared_instances(sf["shared/sf.h"], _walk)) == {"func_A": {sf["ov/si.c"]}})
+        Ps = t_plan(f"{sf['shared/sf.h']}:SHARED_FN:a0")
+        fs = Ps["files"]
+        ok("T shared decls: the body typed; its instance's declarations (includer, sibling, unnamed) typed at the param; "
+           "the other binary's and a lying declaration left",
+           not Ps["blocked"] and "void SHARED_FN(TTyp_A *a0, s32 a1)" in fs.get(sf["shared/sf.h"], "")
+           and "extern void func_A(TTyp_A *a0, s32 a1);" in fs.get(sf["ov/si.c"], "")
+           and "extern void func_A(TTyp_A *, s32);" in fs.get(sf["ov/sd.c"], "")
+           and sf["ov2/sx.c"] not in fs and sf["ov/sl.c"] not in fs
+           and any("shared decls func_A: 2 declaration parameter(s) respelled in 2 file(s)" in x and "left 1" in x for x in Ps["log"]),
+           str(sorted(fs)) + str(Ps["log"]) + str(Ps["pending"]))
+        # T22.c2: a compile error is COMPILE-ERROR, never DIFFERS (scratch_cmp's output; judge_files' objects)
+        out_ = "objects 3 identical 1 differ 1 fail base 0 new 1 base==build/ 1\nDIFF build/a.o\nFAIL new build/b.o | b.c:5: conflicting types for `f'\n"
+        ok("T judge: scratch_cmp `FAIL new` -> COMPILE-ERROR with its first error; a DIFF only -> DIFFERS",
+           t_cmp_verdict(1, out_, 3) == ("COMPILE-ERROR", 3, "scratch_cmp: build/b.o | b.c:5: conflicting types for `f'")
+           and t_cmp_verdict(1, "objects 2 identical 1 differ 1 fail base 0 new 0 base==build/ 1\nDIFF build/a.o\n", 2)
+           == ("DIFFERS", 2, "scratch_cmp rc 1: DIFF build/a.o"))
+        kp = (recs_for, oracle.baseline_bytes, oracle.compile_obj, oracle.reloc_only_diff, JUDGE_STUB)
+        try:
+            JUDGE_STUB = None
+            globals()["recs_for"] = lambda rel: [dict(obj="build/st/a.o"), dict(obj="build/st/b.o")]
+            oracle.baseline_bytes = lambda obj: b"base"
+            oracle.compile_obj = lambda r, _, tag="": ((b"diff", 0.0, "") if r["obj"].endswith("a.o") else (None, 0.0, "b.c:5: conflicting types"))
+            oracle.reloc_only_diff = lambda *a, **k: False
+            vj = t_judge({tu2: TU2}, "stce", False)
+            vd = (judge_files({tu2: TU2}, "stce")["verdict"])
+        finally:
+            globals()["recs_for"], oracle.baseline_bytes, oracle.compile_obj, oracle.reloc_only_diff, JUDGE_STUB = kp
+        ok("T judge: a DIFF object beside a compile error -> t_judge COMPILE-ERROR (judge_files' own verdict unchanged: DIFFERS)",
+           vj[0] == "COMPILE-ERROR" and "conflicting types [build/st/b.o]" in vj[2] and vd == "DIFFERS" and tp2.read_text() == TU2, str(vj) + vd)
     finally:
         _canon, _walk, JUDGE_STUB, VISIBLE_OVERRIDE, LEDGER, _t_flows, T_SYMS_OVERRIDE, T_OBJ_STUB = keep
+        _t_inc = None
 
 # ----------------------------------------------------------------------------------------------------------------------
 # --selftest: the fixture (a stub oracle) + negative controls; --real adds the calibration and the known-true controls
@@ -10943,6 +11548,10 @@ def main():
     ap.add_argument("--type-batch", metavar="FILE", help="P3.45 T15 rung T: --type-source over one key per line (`#` lines skipped), in order")
     ap.add_argument("--type-check", action="store_true", help="P3.45 T15.c2 rung T: per region (--only REGION…) and per source, the latest rung-T "
                     "ledger row joined with T14's sources.tsv: typed, casts removed by form, kept, pending with reason, walls; exit 0")
+    ap.add_argument("--group", choices=("file",), help="P3.45 T22.c1 --type-batch: each file group's keys planned in order and judged as one "
+                    "unit (bisected on a non-IDENTICAL), units in parallel under the object lock (-j N); verdicts as per key")
+    ap.add_argument("--emit-keys", metavar="FILE", help="P3.45 T22.c1 --type-check: write the selected keys not yet typed (latest row not "
+                    "IDENTICAL*/WALL-PENDING) as a --group file batch: `# file <owner>` then its keys, files and keys sorted")
     ap.add_argument("--sources-dir", default=None, help="--type-check: T14's tables (default .run/3.45/t14; built there when absent)")
     ap.add_argument("--fold-stamp", nargs=2, metavar=("KEY[,KEY…]", "COMMIT"), help="P3.45 T6: append ` applied:<commit>` to the rows' reasons")
     ap.add_argument("--check-residue", action="store_true", help="census sites of --forms (--only, default ov_*) not covered PER SITE by a RESIDUAL(<cause>) entry "
@@ -10978,13 +11587,15 @@ def main():
         sys.exit(fold_write(P) if a.write else (1 if P["refusals"] else 0))
     if a.fold_batch:
         sys.exit(fold_batch(a.fold_batch, a.write))
+    if a.type_batch and a.group:
+        sys.exit(type_groups(t_groups(pathlib.Path(a.type_batch).read_text().splitlines()), a.write, a.label, (a.type or [None])[0], a.jobs))
     if a.type_source or a.type_batch:
         keys = [k for k in (a.type_source or "").split(",") if k]
         if a.type_batch:
             keys += [l.strip() for l in pathlib.Path(a.type_batch).read_text().splitlines() if l.strip() and not l.startswith("#")]
         sys.exit(type_sources(keys, a.write, a.label, (a.type or [None])[0]))
     if a.type_check:
-        sys.exit(type_check(a.only, a.sources_dir))
+        sys.exit(type_check(a.only, a.sources_dir, a.emit_keys))
     if a.fold_collapse is not None:
         sys.exit(fold_collapse(a.fold_collapse, a.write))
     if a.fold_stamp:

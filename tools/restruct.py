@@ -387,6 +387,8 @@ def judge_files(files, tag, reloc=False, pool=None, retry=True):
                 continue
             if v != "IDENTICAL" and first is None:
                 first = (v, err, r["obj"])
+            if v.startswith("COMPILE-") and "cerr" not in out:        # T22.c2: rung T reads a compile error first (t_judge)
+                out["cerr"] = (v, err + f" [{r['obj']}]")
         if first:
             out["verdict"], out["err"] = first[0], (first[1] + f" [{first[2]}]" if first[1] else f"[{first[2]}]")
         return out
@@ -1848,6 +1850,29 @@ def walk():
                 res[r] = json.loads(json.dumps(tc.walk_file(t, r)))   # the JSON form walk_all gives (_walk_worker_json)
         _t_ov_walk = (sig, dict(_walk, results=res), _walk)
     return _t_ov_walk[1]
+
+
+def t_refresh(rels, jobs=16):
+    """T22.c2: after a --write wrote `rels`, re-walk only those files (the JSON form walk_all gives) into a new walk dict that keeps
+    tu_aliases / headers / inc (an edit never changes an #include: t_includers stays cached); canon_types re-read only when a
+    canonical header was written; the other caches as before (the full reset kept them too). Was: `_canon, _walk = None, None` -> a full walk_all + includers +
+    canon re-read per round (~50 s, T22.c1)."""
+    global _walk, _canon
+    rels = sorted(set(rels))
+    if _walk is None or not rels:
+        return
+    res = dict(_walk["results"])
+    mine = [r for r in rels if r in res]
+    if len(mine) > 32 and jobs > 1:
+        with ProcessPoolExecutor(max_workers=jobs) as ex:
+            fresh = list(ex.map(tc._walk_worker_json, mine, chunksize=8))
+    else:
+        fresh = [tc._walk_worker_json(r) for r in mine]
+    for r, js in zip(mine, fresh):
+        res[r] = json.loads(js)
+    _walk = dict(_walk, results=res)
+    if any(r in CANON_HEADERS for r in rels):
+        _canon = None
 
 
 def promoted_params(params):
@@ -8747,6 +8772,110 @@ def t_insert_members(text, rel, tname, needs):
     return "\n".join(lines), sl.field_map(res2, rd), inserted, fails
 
 
+SHARED_FN_INC_RX = re.compile(r'(?m)^[ \t]*#[ \t]*(?:define[ \t]+SHARED_FN[ \t]+(\w+)|(undef)[ \t]+SHARED_FN\b|include[ \t]+"([^"]+)")')
+
+
+def _t_param_spans(masked, open_idx):
+    """(pure) The top-level parameter spans [(a, b)] inside the parens opening at masked[open_idx], or None."""
+    inner, close = tc._paren_body(masked, open_idx)
+    if inner is None:
+        return None
+    out, a, depth = [], open_idx + 1, 0
+    for q in range(open_idx + 1, close):
+        c = masked[q]
+        if c in "([":
+            depth += 1
+        elif c in ")]":
+            depth -= 1
+        elif c == "," and depth == 0:
+            out.append((a, q))
+            a = q + 1
+    return out + [(a, close)]
+
+
+def t_shared_instances(hdr, w):
+    """T22.c2: {instance name: {includer}} of a SHARED_FN body `hdr`: the `#define SHARED_FN name` in force at each includer's
+    `#include` of hdr (the path resolved against the includer's dir, src/ and include/)."""
+    out = collections.defaultdict(set)
+    for t in sorted(t_includers(w).get(hdr, ())):
+        try:
+            raw = (REPO / t).read_text(errors="surrogateescape")
+        except OSError:
+            continue
+        cur = None
+        for m in SHARED_FN_INC_RX.finditer(raw):
+            if m.group(1):
+                cur = m.group(1)
+            elif m.group(2):
+                cur = None
+            elif cur and hdr in (os.path.normpath(os.path.join(os.path.dirname(t), m.group(3))), "src/" + m.group(3), "include/" + m.group(3)):
+                out[cur].add(t)
+    return out
+
+
+def t_shared_fn_decls(hdr, old, new, files, w, log):
+    """T22.c2 (C0628/C0684): a SHARED_FN body's head retyped (hdr's text old -> new): every declaration of every instance function
+    (t_shared_instances) in the files of the includers' binaries (all files for a main/resident includer) respelled at the retyped
+    parameter(s), inside the unit (`files`, updated in place) — so the unit compiles (a declaration in the judged TU was `conflicting
+    types`) and sig_evidence finds no new DECL-PARAM row. Only a parameter spelled the old type is respelled; one spelled otherwise
+    (a lie sig_evidence lists already) is left and logged. Was: c1's fixdecl.py after every --write."""
+    def head(text):
+        mk = dl.same_len_mask(text)
+        for m in re.finditer(r"\bSHARED_FN\s*\(", mk):
+            sp = _t_param_spans(mk, m.end() - 1)
+            if sp and re.match(r"\s*\{", mk[sp[-1][1] + 1:sp[-1][1] + 200]):
+                return [text[a:b].strip() for a, b in sp]
+        return None
+    po, pn = head(old), head(new)
+    if po is None or pn is None or len(po) != len(pn):
+        log(f"shared decls {hdr}: SHARED_FN head unreadable or arity changed — declarations left")
+        return files
+    ty = lambda p: _sig_key("void", p)[1][0]
+    diffs = [(i, ty(po[i]), ty(pn[i]), PARAM_DECL.match(pn[i])) for i in range(len(po)) if ty(po[i]) != ty(pn[i])]
+    if not diffs or any(d[3] is None for d in diffs):
+        return files
+    for name, incs in sorted(t_shared_instances(hdr, w).items()):
+        bins = {a_ for t in incs for a_ in (w["tu_aliases"].get(t) or ())}
+        fleet = any(t.count("/") == 1 or t.startswith("src/resident/") for t in incs)
+        n, nf, left = 0, 0, []
+        for rel, r in w["results"].items():
+            if not r or not any(e["name"] == name for e in r.get("extern_fns", [])):
+                continue
+            if not fleet:
+                rb = set(w["tu_aliases"].get(rel, ()))
+                if rel.startswith("src/shared/"):
+                    rb = {a_ for t in t_includers(w).get(rel, []) if t.count("/") >= 2 for a_ in (w["tu_aliases"].get(t) or (t.split("/")[1],))}
+                if not rb or not rb <= bins:
+                    continue
+            text = files.get(rel) or (REPO / rel).read_text(errors="surrogateescape")
+            mk = dl.same_len_mask(text)
+            edits = []
+            for (s, e, ln, _, _, _) in decl_sites(mk, name):
+                hm = re.search(r"\b" + re.escape(name) + r"\s*\(", mk[s:e])
+                sp = _t_param_spans(mk, s + hm.end() - 1) if hm else None
+                if not sp or len(sp) != len(po):
+                    left.append(f"{rel}:{ln}")
+                    continue
+                for i, ot, nt, nm in diffs:
+                    a, b = sp[i]
+                    part = text[a:b]
+                    pt = ty(part)
+                    if pt == nt:
+                        continue
+                    if pt != ot:
+                        left.append(f"{rel}:{ln}")
+                        continue
+                    dm = PARAM_DECL.match(part) if re.search(r"[\s*]", part.strip()) else None
+                    spell = f"{nm.group(1)} {nm.group(2)}{dm.group(3) if dm else ''}".rstrip()
+                    edits.append((a + len(part) - len(part.lstrip()), a + len(part.rstrip()), spell))
+            if edits:
+                files[rel] = compose_text(text, edits)
+                n, nf = n + len(edits), nf + 1
+        log(f"shared decls {name}: {n} declaration parameter(s) respelled in {nf} file(s) ({len(incs)} includer(s))"
+            + (f"; left {len(left)} {left[:3]}" if left else ""))
+    return files
+
+
 def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None):
     """One source's plan: dict(key, tu, fn, base, kind, type, decl, edits[(line, old, new)], inserted, pending[], blocked, files{rel: text},
     log[], casts_removed, kept, forms{form: n}). blocked: the source goes to judgment and nothing is edited. T15.c2: `_compose(sub, macro)`
@@ -8964,6 +9093,8 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None)
                 bf.unlink(missing_ok=True)
                 with contextlib.suppress(OSError):
                     tmp.rmdir()
+            if fn == "SHARED_FN" and tu.endswith(".h") and tu in files:  # T22.c2: the instances' declarations in the unit
+                files = t_shared_fn_decls(tu, raw, files[tu], files, walk(), sig_log.append)
         else:
             files = {tu: new}
         if htext is not None:
@@ -9715,13 +9846,27 @@ def t_second(P, err, tag, write):
     return out
 
 
+def t_cmp_verdict(rc, out, nobj):
+    """(pure, T22.c2) A failed scratch_cmp run (rc != 0, its output) -> (verdict, objects, err): an object that fails to compile on the
+    candidate (`FAIL new …`) is COMPILE-ERROR (its first such line); else DIFFERS (the output's last line, as before)."""
+    lines = out.strip().splitlines()
+    fail = next((l for l in lines if l.startswith("FAIL new ")), None)
+    if fail:
+        return "COMPILE-ERROR", nobj, f"scratch_cmp: {fail[9:][:180]}"
+    return "DIFFERS", nobj, f"scratch_cmp rc {rc}: {(lines[-1:] or [''])[0][:160]}"
+
+
 def t_judge(files, tag, write):
     """(verdict, objects, err): judge_files on the unit; a header reaching more than T_HDR_RECS_CAP objects is judged at --write by
     tools/scratch_cmp.py against HEAD (the files written first, restored unless rc 0 — C0589/C0590). T15.c2: the cap counts every file's
-    objects (a global / ret-of unit's declarations reach many TUs), was: the headers' only."""
+    objects (a global / ret-of unit's declarations reach many TUs), was: the headers' only. T22.c2: a compile error is COMPILE-ERROR, never
+    DIFFERS (no t_second, no wall): scratch_cmp's `fail new` objects, judge_files' first compile error among the unit's objects (was: its
+    first non-IDENTICAL object, so a DIFF beside a compile error read DIFFERS)."""
     nobj = len({r["obj"] for h in files for r in recs_for(h)}) if JUDGE_STUB is None else 0
     if nobj <= T_HDR_RECS_CAP:
         r = judge_files(files, tag)
+        if r["verdict"] == "DIFFERS" and r.get("cerr"):
+            return r["cerr"][0], r["compiles"], r["cerr"][1]
         return r["verdict"], r["compiles"], r["err"]
     if not write:
         return "UNJUDGED", 0, f"a unit reaching {nobj} objects: --write judges it with tools/scratch_cmp.py"
@@ -9729,11 +9874,10 @@ def t_judge(files, tag, write):
     for rel, t in files.items():
         (REPO / rel).write_text(t, errors="surrogateescape")
     rr = subprocess.run([sys.executable, str(REPO / "tools/scratch_cmp.py"), "--files", *sorted(files)], cwd=REPO, capture_output=True, text=True)
-    tail = (rr.stdout + rr.stderr).strip().splitlines()[-1:] or [""]
     if rr.returncode:
         for rel, (t, st) in snaps.items():
             dl.restore_file(REPO / rel, t, st)
-        return "DIFFERS", nobj, f"scratch_cmp rc {rr.returncode}: {tail[0][:160]}"
+        return t_cmp_verdict(rr.returncode, rr.stdout + rr.stderr, nobj)
     return "IDENTICAL", nobj, "written (scratch_cmp)"
 
 
@@ -9830,7 +9974,7 @@ def type_sources(keys, write=False, label="T", override=None, base=None, written
                 for rel, t in P["files"].items():
                     (REPO / rel).write_text(t, errors="surrogateescape")
                 written |= set(P["files"])
-                _canon, _walk = None, None
+                t_refresh(P["files"])                                 # T22.c2: was `_canon, _walk = None, None` (a full re-walk)
             elif write and verdict != "UNJUDGED":
                 rc = max(rc, 1)
         t_show_verdict(P, verdict, objs, err, write)
@@ -9984,8 +10128,6 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
             seqs[g].popleft()
             S["serial"] += 1
             S["serial s"] += time.time() - t0
-        if serial and write:
-            _canon, _walk = None, None
         heads = [(g, sq[0][1]) for g, sq in enumerate(seqs) if sq and sq[0][0] == "plan"]
         if not heads:
             continue
@@ -10094,7 +10236,9 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
                 ex.shutdown()
         S["judge wall"] += time.time() - t0
         if write and wr_files:
-            _canon, _walk = None, None
+            t0 = time.time()
+            t_refresh(wr_files, jobs)                                 # T22.c2: only the round's files re-walked (was: a full re-walk)
+            S["warm"] += time.time() - t0
     wall = time.time() - t_run
     typed = S["v IDENTICAL"] + S["v IDENTICAL-LINKED"]
     occ = lambda b, w: f"{b / (w * max(jobs, 1)):.0%}" if w else "-"
@@ -10242,7 +10386,7 @@ def t_emit(keys, casts_tsv):
 def type_selftest(ok):
     """Rung T on a planted tree (the stub oracle): (a) a single-type param typed in its definition AND its declarations, casts -> `->`;
     (b) a two-type source -> pending judgment, no edit; (c) a raw `*(s16 *)(p + 0x10)` -> `p->unk10`, the member inserted into pad."""
-    global _canon, _walk, JUDGE_STUB, VISIBLE_OVERRIDE, LEDGER, _t_flows, T_SYMS_OVERRIDE, T_OBJ_STUB
+    global _canon, _walk, JUDGE_STUB, VISIBLE_OVERRIDE, LEDGER, _t_flows, T_SYMS_OVERRIDE, T_OBJ_STUB, _t_inc
     keep = (_canon, _walk, JUDGE_STUB, VISIBLE_OVERRIDE, LEDGER, _t_flows, T_SYMS_OVERRIDE, T_OBJ_STUB)
     _t_flows = collections.defaultdict(set)                       # no live T14 flows in the fixture
     dirp = RUN / "selftest" / "t"
@@ -10437,8 +10581,56 @@ def type_selftest(ok):
            rc == 0 and calls[:3] == [True, False, True] and Pr_.get("verdict") == "IDENTICAL" and Pr_.get("attempt") == 2 and Pr_.get("kept") == 1
            and "void ft_p(TTyp_A *a0) {" in Pr_["files"].get(tu, "") and "CAST_" in Pr_["files"].get(tu, "")
            and tp.read_text() == TU and hp.read_text() == H and tp2.read_text() == TU2, str(calls) + str({k: Pr_.get(k) for k in ("verdict", "attempt", "kept", "pending")}))
+        # T22.c2: a SHARED_FN param retype carries its instances' declarations (the includer's binary) inside the unit
+        SF = {"shared/sf.h": "void SHARED_FN(void* a0, s32 a1)\n{\n    ((TTyp_A *)a0)->unk4 = a1;\n}\n",
+              "ov/si.c": "#include \"common.h\"\nextern void func_A(void* a0, s32 a1);\n\n#define SHARED_FN func_A\n#include \"../shared/sf.h\"\n"
+                         "#undef SHARED_FN\n",
+              "ov/sd.c": "#include \"common.h\"\nextern void func_A(void *, s32);\nvoid sd(void) { func_A(0, 1); }\n",
+              "ov/sl.c": "#include \"common.h\"\nextern void func_A(s32 a0, s32 a1);\n",
+              "ov2/sx.c": "#include \"common.h\"\nextern void func_A(void* a0, s32 a1);\n"}
+        sf = {}
+        for k, txt in SF.items():
+            (dirp / k).write_text(txt)
+            sf[k] = (dirp / k).relative_to(REPO).as_posix()
+        res_s = {sf[k]: tc.walk_file(v, sf[k]) for k, v in SF.items()}
+        als_s = {r_: (("otherbin",) if "/ov2/" in r_ else ("ftbin",)) for r_ in res_s if r_.endswith(".c")}
+        _canon = canon_fx
+        _walk = dict(results=res_s, tu_aliases=als_s)
+        _t_inc = (als_s, {sf["shared/sf.h"]: [sf["ov/si.c"]]})
+        ok("T shared instances: the `#define SHARED_FN` in force at the includer's #include",
+           dict(t_shared_instances(sf["shared/sf.h"], _walk)) == {"func_A": {sf["ov/si.c"]}})
+        Ps = t_plan(f"{sf['shared/sf.h']}:SHARED_FN:a0")
+        fs = Ps["files"]
+        ok("T shared decls: the body typed; its instance's declarations (includer, sibling, unnamed) typed at the param; "
+           "the other binary's and a lying declaration left",
+           not Ps["blocked"] and "void SHARED_FN(TTyp_A *a0, s32 a1)" in fs.get(sf["shared/sf.h"], "")
+           and "extern void func_A(TTyp_A *a0, s32 a1);" in fs.get(sf["ov/si.c"], "")
+           and "extern void func_A(TTyp_A *, s32);" in fs.get(sf["ov/sd.c"], "")
+           and sf["ov2/sx.c"] not in fs and sf["ov/sl.c"] not in fs
+           and any("shared decls func_A: 2 declaration parameter(s) respelled in 2 file(s)" in x and "left 1" in x for x in Ps["log"]),
+           str(sorted(fs)) + str(Ps["log"]) + str(Ps["pending"]))
+        # T22.c2: a compile error is COMPILE-ERROR, never DIFFERS (scratch_cmp's output; judge_files' objects)
+        out_ = "objects 3 identical 1 differ 1 fail base 0 new 1 base==build/ 1\nDIFF build/a.o\nFAIL new build/b.o | b.c:5: conflicting types for `f'\n"
+        ok("T judge: scratch_cmp `FAIL new` -> COMPILE-ERROR with its first error; a DIFF only -> DIFFERS",
+           t_cmp_verdict(1, out_, 3) == ("COMPILE-ERROR", 3, "scratch_cmp: build/b.o | b.c:5: conflicting types for `f'")
+           and t_cmp_verdict(1, "objects 2 identical 1 differ 1 fail base 0 new 0 base==build/ 1\nDIFF build/a.o\n", 2)
+           == ("DIFFERS", 2, "scratch_cmp rc 1: DIFF build/a.o"))
+        kp = (recs_for, oracle.baseline_bytes, oracle.compile_obj, oracle.reloc_only_diff, JUDGE_STUB)
+        try:
+            JUDGE_STUB = None
+            globals()["recs_for"] = lambda rel: [dict(obj="build/st/a.o"), dict(obj="build/st/b.o")]
+            oracle.baseline_bytes = lambda obj: b"base"
+            oracle.compile_obj = lambda r, _, tag="": ((b"diff", 0.0, "") if r["obj"].endswith("a.o") else (None, 0.0, "b.c:5: conflicting types"))
+            oracle.reloc_only_diff = lambda *a, **k: False
+            vj = t_judge({tu2: TU2}, "stce", False)
+            vd = (judge_files({tu2: TU2}, "stce")["verdict"])
+        finally:
+            globals()["recs_for"], oracle.baseline_bytes, oracle.compile_obj, oracle.reloc_only_diff, JUDGE_STUB = kp
+        ok("T judge: a DIFF object beside a compile error -> t_judge COMPILE-ERROR (judge_files' own verdict unchanged: DIFFERS)",
+           vj[0] == "COMPILE-ERROR" and "conflicting types [build/st/b.o]" in vj[2] and vd == "DIFFERS" and tp2.read_text() == TU2, str(vj) + vd)
     finally:
         _canon, _walk, JUDGE_STUB, VISIBLE_OVERRIDE, LEDGER, _t_flows, T_SYMS_OVERRIDE, T_OBJ_STUB = keep
+        _t_inc = None
 
 # ----------------------------------------------------------------------------------------------------------------------
 # --selftest: the fixture (a stub oracle) + negative controls; --real adds the calibration and the known-true controls

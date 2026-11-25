@@ -128,7 +128,25 @@ kept, wall, pending).
   is a scratch_cmp), plan phases 27 s (occupancy 48 %), judge phases 56 s (16 %); 17 stale units replanned. Dry run: 76 s.
 - Trap: a SHARED_FN param retype leaves the function's per-instance `extern` declarations untyped (C0628) — chunk 1's
   func_80168640 alone: 1,292 declarations in 1,230 files. After every `--write`: `sig_evidence --check`, retype the named
-  declarations (decl_param -> def_param at decl_file:line), R22 again.
+  declarations (decl_param -> def_param at decl_file:line), R22 again. (Fixed in T22.c2, below.)
+
+## Engine fixes and the batch driver (T22.c2)
+- SHARED_FN declarations in the unit (`t_shared_fn_decls`, `t_shared_instances`): a param retype of a SHARED_FN body (`fn ==
+  SHARED_FN`, a .h) also respells, inside the planned unit, every declaration of every instance (the `#define SHARED_FN name` in
+  force at each includer's `#include`) in the files of the includers' binaries (all files for a main/resident includer; the
+  `signature_change` scope rule). Only the retyped parameter, only where the declaration spells the old type; another spelling (a
+  lie) is left and logged (`shared decls <name>: n respelled in f file(s); left k`). Such a unit is often > T_HDR_RECS_CAP objects:
+  UNJUDGED in a dry run, scratch_cmp alone at `--write`.
+- COMPILE-ERROR is not DIFFERS (`t_judge`, `t_cmp_verdict`): scratch_cmp's `FAIL new` -> COMPILE-ERROR (its first such line); a
+  judge_files unit with a compile error among its objects -> COMPILE-ERROR (judge_files' own verdict unchanged for other rungs).
+  No t_second, no wall.
+- Warm-up: after a write, `t_refresh(files)` re-walks only the written files into the walk (tu_aliases kept: t_includers stays
+  cached; canon_types re-read only for a canonical header). Was a full walk_all + includers + canon: 44 s; now 2.4 s for 100 files.
+- `PY tools/type_batch.py --keys FILE --label L [-j 16] [--task T<n>.c<k> --msg "<line>"]`: the procedure's steps 2-9 in one
+  command (precondition: step 1 green, tree clean): dry run, sources/gate BEFORE, --write, R22, sig_evidence + --check (new
+  DECL-PARAM counted), type_census, struct_twins --write, ghidra (include/ changed), lever_census, residue/restamp/check-residue
+  on the touched binaries, sources after, `--gate --write-ratchet` (green: no FAIL but `ratchet stale`), commit (struct-map.md
+  restored). Stops at the first red; one summary block; logs `<logs>/<label>_<step>.log`.
 
 ## Pilot (T15.c3, md_SC02_009, 51 keys = sources.tsv's 50 + `guess_g_BoxHitNormalX@md_SC02_009`)
 - typed 17 (IDENTICAL; the field unit func_801E5338:a1 through scratch_cmp, 4284 objects), pending 34, wall 0, no real
