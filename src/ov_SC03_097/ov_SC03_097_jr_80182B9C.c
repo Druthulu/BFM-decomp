@@ -2668,7 +2668,7 @@ extern s32 func_800D1EBC(void);
 extern void func_8017E9E0(void);
 extern void (*D_80189B40[])(void);
 extern void func_8017EA00(void *a0);
-extern s32 func_8017EA3C(s32 a0);
+extern s32 func_8017EA3C(Dst *a0);
 extern void (*D_80189B4C[])(void);
 extern void func_8017EAB0(void *a0);
 extern void func_8017EEA0(void);

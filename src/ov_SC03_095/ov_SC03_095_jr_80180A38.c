@@ -2657,7 +2657,7 @@ extern s32 func_800D1EBC(void);
 extern void func_8017CF7C(void);
 extern void (*D_801849D4[])(void);
 extern void func_8017CF9C(void *a0);
-extern s32 func_8017CFD8(s32 a0);
+extern s32 func_8017CFD8(Dst *a0);
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
 extern void func_8012A094(s32 a0);
 extern void func_8017D1CC(void *a0);

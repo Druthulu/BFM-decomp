@@ -963,7 +963,7 @@ extern s32 func_80135004(s32 a0, void *a1, s32 a2);
 extern u32 func_801571C4(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, u16 a10, s32 a11, s32 a12);
 extern void func_801575E4(void *a0);
 extern void func_801574DC(s32 *a0);
-extern void func_80157544(void *a0);
+extern void func_80157544(Unkstruct_80126B58 *a0);
 extern void (*D_80186414[])(void);
 extern s32 func_8014CC28(s32 a0);      /* defined  */
 extern s32 func_8014F3E8(s32 a0);      /* declared */
@@ -1865,7 +1865,7 @@ extern void func_8016E460(void *a0, void *a1);
 extern void func_8016E358(void *a0);
 extern void func_8016E460(void *arg0, void *arg1);
 extern void (*D_801874BC[])(void);
-extern void func_8016E5B8(void *a0);
+extern void func_8016E5B8(Unkstruct_80126B58 *a0);
 extern void func_8016E5F4(s32 arg0);
 extern void func_8016E778(int param_1);
 extern void func_8016E688(void *a0);
@@ -2670,7 +2670,7 @@ extern s32 func_800D1EBC(void);
 extern void func_8017E040(void);
 extern void (*D_80188048[])(void);
 extern void func_8017E060(void *a0);
-extern s32 func_8017E09C(s32 a0);
+extern s32 func_8017E09C(Dst *a0);
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
 extern void func_8012A094(s32 a0);
 extern void func_8017E290(void *a0);

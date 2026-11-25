@@ -1019,7 +1019,7 @@ extern s32 func_8016158C(void *a0);
 extern void func_8015BE04(s32 *a0);
 extern void func_80157BC8(s32 a0);
 extern void func_80157CCC(s32 a0);
-extern void func_80157DC4(void *a0);
+extern void func_80157DC4(Unkstruct_80126B58 *a0);
 extern void func_80157FC4(void *a0);
 extern void func_80157D74(u16 *a0);
 extern void (*D_8018279C[])(void);
@@ -2532,7 +2532,7 @@ s32 func_801747CC(void *a0) {
 
 #include "../shared/ov/func_8017481C.h"
 
-extern s32 func_80174888(void *a0);
+extern s32 func_80174888(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80174824.h"
 
 #include "../shared/ov/func_8017484C.h"

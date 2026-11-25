@@ -1231,7 +1231,7 @@ extern void func_80157D74(u16 *a0);
 #include "../shared/ov/func_80157D20__99380536.h"
 
 
-extern void func_80157DC4(void *a0);
+extern void func_80157DC4(Unkstruct_80126B58 *a0);
 extern void func_80157FC4(void *a0);
 #include "../shared/ov/func_80157D74.h"
 

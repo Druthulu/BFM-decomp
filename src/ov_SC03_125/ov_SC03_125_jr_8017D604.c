@@ -1854,7 +1854,7 @@ extern u8 D_8018702C;
 extern void func_8016DA7C(s32 param_1);
 extern void func_8016DB34(s32 param_1);
 extern void (*D_801870B0[])(void);
-extern void func_8016DEA4(void *a0);
+extern void func_8016DEA4(Unkstruct_80126B58 *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_801870B8[])(void);
 extern void func_8016DF20(void *a0);

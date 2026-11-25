@@ -1018,7 +1018,7 @@ extern s32 func_8016158C(void *a0);
 extern void func_8015BE04(s32 *a0);
 extern void func_80157BC8(s32 a0);
 extern void func_80157CCC(s32 a0);
-extern void func_80157DC4(void *a0);
+extern void func_80157DC4(Unkstruct_80126B58 *a0);
 extern void func_80157FC4(void *a0);
 extern void func_80157D74(u16 *a0);
 extern void (*D_801815C4[])(void);
@@ -2859,13 +2859,13 @@ extern s32 func_80171990(u8 *a0);
 #include "../shared/ov/func_8017E98C__94ae7b9b.h"
 
 
-extern s32 func_8017EC2C(s32 a0);
+extern s32 func_8017EC2C(Unkstruct_80126B58 *a0);
 extern s32 func_80171990(u8 *a0);
 
 #include "../shared/ov/func_8017E9CC__40fe1227.h"
 
 
-extern s32 func_8017EC2C(s32 a0);
+extern s32 func_8017EC2C(Unkstruct_80126B58 *a0);
 extern s32 guess_OpenTextWindow(s32 a0);
 extern void guess_SetAnimScript(s32 *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
@@ -2877,7 +2877,7 @@ extern u8 D_80182D0C[];
 
 
 extern s32 func_80171990(u8 *a0);
-extern s32 func_8017EC2C(s32 a0);
+extern s32 func_8017EC2C(Unkstruct_80126B58 *a0);
 
 #include "../shared/ov/func_8017EA78__afb31368.h"
 
@@ -2885,7 +2885,7 @@ extern s32 func_8017EC2C(s32 a0);
 extern s32 guess_OpenTextWindow(s32 a0);
 extern s32 guess_GetTextWindowResult(s32);
 extern s32 func_80171990(u8 *a0);
-extern s32 func_8017EC2C(s32 a0);
+extern s32 func_8017EC2C(Unkstruct_80126B58 *a0);
 extern u8 D_80183080[];
 extern void guess_CloseTextWindow(s32 a0);
 

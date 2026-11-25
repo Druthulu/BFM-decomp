@@ -1199,7 +1199,7 @@ extern s32 func_8015C128(s32 param_1);
 extern void func_8015C6A4(void);
 extern void func_8015C788(s32 a0);
 extern void func_8015C6AC(s32 *a0);
-extern void func_8015C714(void *a0);
+extern void func_8015C714(Unkstruct_80126B58 *a0);
 extern void guess_EnterState9(s32 *a0);
 extern void (*D_8018D4E8[])(void);
 extern void func_8015C788(s32);

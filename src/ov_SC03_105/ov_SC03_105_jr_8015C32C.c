@@ -1192,7 +1192,7 @@ extern s32 func_8015B950(s32 arg0);
 extern s32 func_8015BEE4(void);
 extern void func_8015BF04(s32 *a0);
 extern void func_8015C0C4(s32 a0);
-extern void func_8015BFF4(void *a0);
+extern void func_8015BFF4(Unkstruct_80126B58 *a0);
 extern void func_8015BF7C(s32 *a0);
 extern void func_8015C030(s32 *a0, s32 a1);
 extern void func_8015BFB0(s32 *a0, s32 a1);
@@ -1326,7 +1326,7 @@ void func_8015C32C(s32 arg0) {
 
 #include "../shared/ov/func_8015C6AC.h"
 
-extern void func_8015C714(void *a0);
+extern void func_8015C714(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8015C6E0.h"
 
 
@@ -1933,7 +1933,7 @@ extern void guess_ApplyVelocity(s32*);
 extern void guess_TransformPosByObjMatrix(s32, s32);
 extern void guess_SetState(s32*, s16);
 extern void func_80159B70(void *);
-extern void func_8015C714(void *);
+extern void func_8015C714(Unkstruct_80126B58 *);
 extern void guess_SaveGroundedPos(unsigned char *self);
 
 extern void (*D_8018C9E4[])(void *);
@@ -2302,7 +2302,7 @@ extern void guess_SetVelocityFromMoveVector(s32);
 extern void guess_ApplyVelocity(s32*);
 extern void guess_SetAnim(s32, s32);
 extern s32 func_8014D738(void);
-extern void func_8015C714(void *a0);
+extern void func_8015C714(Unkstruct_80126B58 *a0);
 extern s32 func_80161208(void *a0);  /* canonical no-proto (§17a-1) */
 extern void guess_SaveGroundedPos(unsigned char *self);
 
@@ -3020,7 +3020,7 @@ extern s32  guess_GetCameraYaw(s32 a0);
 extern void guess_AddMoveVectorThenSetVelocity(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ApplyVelocity(s32 *a0);
 extern s32 func_8014D738(void);
-extern void func_8015C714(void *a0);
+extern void func_8015C714(Unkstruct_80126B58 *a0);
 extern s32  func_80161208(void *a0);
 extern void guess_SetState(s32 *a0, s16 a1);
 extern void func_8015F00C(s32 *a0);

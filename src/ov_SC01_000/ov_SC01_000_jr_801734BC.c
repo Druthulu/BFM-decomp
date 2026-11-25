@@ -2347,7 +2347,7 @@ s32 func_801736FC(void *a0) {
 
 #include "../shared/ov/func_801737B0.h"
 
-extern s32 func_801737E8(void *a0);
+extern s32 func_801737E8(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_801737B8.h"
 
 

@@ -2723,7 +2723,7 @@ extern void guess_RequestSound(s32, s32);
 extern s32 guess_GetGameVarByte(s32);
 extern s32 func_80029524(void);
 extern void func_800D0C48(s32);
-extern s32 func_8017DEA0(s32 param_1);
+extern s32 func_8017DEA0(Dst *param_1);
 extern void (*D_80190D64[])(void);
 extern void func_8017DF34(void *a0);
 extern void (*D_80190D6C[])(void);

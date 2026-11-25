@@ -3720,7 +3720,7 @@ extern s32  D_801CB91C;                                                         
 extern s32  guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);/* TU line 142  */
 /* Defined LATER in this same TU (lines 3918 / 3954); these forward decls are identical
    to those definitions, so no conflict. */
-extern void func_8017CF6C(s32 a0, s16 a1, s16 a2);
+extern void func_8017CF6C(Unkstruct_801202A0 *a0, s16 a1, s16 a2);
 extern void func_8017CFE0(s16 *a0);
 /* --- project-standard engine-core prototypes (src/shared/engine_core.h
        DEFINE_func_8012BB3C / DEFINE_func_8012B8E4); neither symbol is declared
@@ -3839,7 +3839,7 @@ extern s32  func_8012BB3C(s32 arg0, s32 arg1, u32 arg2, s32 arg3);
 /* --- overlay-local; func_8017CF6C / func_8017CFE0 are DEFINED lower in this TU
        (lines 3918 / 3954) -- these forward decls copy those definitions verbatim. --- */
 extern void func_8017D0BC(s32 a0);
-extern void func_8017CF6C(s32 a0, s16 a1, s16 a2);
+extern void func_8017CF6C(Unkstruct_801202A0 *a0, s16 a1, s16 a2);
 extern void func_8017CFE0(s16 *a0);
 extern s32  D_80189210;
 

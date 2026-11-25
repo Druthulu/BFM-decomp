@@ -2661,7 +2661,7 @@ extern s32 func_800D1EBC(void);
 extern void func_8017D2E8(void);
 extern void (*D_8019705C[])(void);
 extern void func_8017D308(void *a0);
-extern s32 func_8017D344(s32 a0);
+extern s32 func_8017D344(Dst *a0);
 extern M2C_UNK D_8019706C;
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
 extern void func_8012A094(s32 a0);
@@ -4643,7 +4643,7 @@ extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32  func_8012AD50(void *arg0);
 extern void func_8018C310(void);
 extern void func_8018AB00(void);
-extern void func_8018A474(void *arg0);
+extern void func_8018A474(Unkstruct_801202A0 *arg0);
 
 void func_8018A28C(s32 param_1) {
 

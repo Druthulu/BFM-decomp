@@ -1193,7 +1193,7 @@ extern s32 func_8015C128(s32 param_1);
 extern void func_8015C6A4(void);
 extern void func_8015C788(s32 a0);
 extern void func_8015C6AC(s32 *a0);
-extern void func_8015C714(void *a0);
+extern void func_8015C714(Unkstruct_80126B58 *a0);
 extern void guess_EnterState9(s32 *a0);
 extern void (*D_8018E200[])(void);
 extern void func_8015C788(s32);
@@ -3781,7 +3781,7 @@ void func_8017C8D0(void *a0) {
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_8017D220(s32 a0, s16 a1, s16 a2);
+extern void func_8017D220(Unkstruct_801202A0 *a0, s16 a1, s16 a2);
 extern void func_8017D294(s16 *a0);
 extern s32 func_8012BB3C(s32 arg0, s32 arg1, u32 arg2, s32 arg3);
 extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
@@ -3890,7 +3890,7 @@ extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 
 extern s32 guess_GetPlayerControlScript(void);
 extern void func_80178B70(s32 param_1, s32 param_2);
 extern void func_8017D370(s32 a0);
-extern void func_8017D220(s32 a0, s16 a1, s16 a2);
+extern void func_8017D220(Unkstruct_801202A0 *a0, s16 a1, s16 a2);
 extern void func_8017D294(s16 *a0);
 
 void func_8017CC70(s32 a0) {

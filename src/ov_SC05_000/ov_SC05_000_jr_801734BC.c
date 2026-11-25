@@ -1869,7 +1869,7 @@ extern void (*D_801815BC[])(void);
 extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_801815C4[])(void);
-extern void func_8016DF20(void *a0);
+extern void func_8016DF20(Unkstruct_80126B58 *a0);
 extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
@@ -2133,13 +2133,13 @@ extern void func_80170FB0(void *a0);
 extern void func_80171028(void *a0);
 extern void func_80170FEC(u8 *a0);
 extern void (*D_801817DC[])(void);
-extern void func_80171064(void *a0);
+extern void func_80171064(Unkstruct_80126B58 *a0);
 extern void func_801710DC(u8 *a0);
 extern void func_801710A0(u8 *a0);
 extern u16 D_8011F73A;
 extern void func_801710DC(u8 * arg0);
 extern void (*D_801817E4[])(void);
-extern void func_80171120(void *a0);
+extern void func_80171120(Unkstruct_80126B58 *a0);
 extern void func_8017118C(u8 *a0);
 extern void func_8017115C(u8 *a0);
 extern void func_80142454(s32 a0);
@@ -2444,7 +2444,7 @@ extern s32 func_80174384(Unkstruct_80126B58 *a0);
 
 #include "../shared/ov/func_80174430.h"
 
-extern s32 func_80174474(void *a0);
+extern s32 func_80174474(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80174438.h"
 
 

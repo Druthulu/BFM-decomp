@@ -2721,7 +2721,7 @@ extern void func_801899F8(void *a0);
 extern void (*D_801B55AC[])(void);
 extern void func_80189FCC(void *a0);
 extern void func_8012AD44(s32 *a0, s16 a1);
-extern void func_8018A474(void *arg0);
+extern void func_8018A474(Unkstruct_801202A0 *arg0);
 extern void (*D_801CD4B0[])(void);
 extern void func_8018B65C(void *a0);
 extern void guess_RequestSound(s32 arg0, s32 arg1);
