@@ -1807,15 +1807,14 @@ s32 func_8014D820(s32 a0, u16 *a1, u16 *a2x)
 {
   /* BLOCK-SCOPE types — see the header note. `Ent` at file scope collides with
      src/shared/engine_types.h:434 and kills the TU's cc1 stage (exit 33). */
-  typedef Unkstruct_800B5CB8 Ent;
   int new_var2;
   s16 new_var3;
 u16 *a2;
   V4 out[3];
   V4 pos;
   Desc desc;
-  Ent *ent;
-  Ent *p;
+  Unkstruct_801202A0 *ent;
+  Unkstruct_801202A0 *p;
   s32 dx;
   s32 dz;
   s32 ex;
@@ -1850,25 +1849,25 @@ a0v = a0;
   desc.x = dx;
   desc.y = a2[1] - a1[1];
   desc.z = a2[2] - a1[2];
-  ent = *((Ent **) (a0v + 0x170));
+  ent = *((Unkstruct_801202A0 **) (a0v + 0x170));
   if (ent->unk0 == 0)
   {
     goto fail;
   }
-  if ((ent->unk5C & 0x1000) == 0)
+  if ((ent->unk5C.u & 0x1000) == 0)
   {
     goto fail;
   }
-  if (ent->unk58 == 0)
+  if (ent->unk58.s == 0)
   {
     goto fail;
   }
-  if (((s32 (*)(s32 a0, s32 a1, s32 *a2, s32 a3))func_80135A4C)(ent->unk20, ent->unk58, (s32) a1, a2x) == 0)
+  if (((s32 (*)(s32 a0, s32 a1, s32 *a2, s32 a3))func_80135A4C)(ent->unk20.val, ent->unk58.s, (s32) a1, a2x) == 0)
   {
     goto fail;
   }
-  ex = ent->unk6 - (*((u16 *) (a0v + 6)));
-  ez = ent->unkE - (*((u16 *) (a0v + 0xE)));
+  ex = ent->unk4.i.hi.u - (*((u16 *) (a0v + 6)));
+  ez = ent->unkC.i.hi.u - (*((u16 *) (a0v + 0xE)));
   r1 = (s16) ratan2((s16) dz, new_var3);
   r2 = (s16) ratan2((s16) ez, (s16) ex);
   r3 = (s16) func_80012A60(r1, r2);
@@ -1879,11 +1878,11 @@ a0v = a0;
   desc.f20 = 0;
   desc.f1C = 0;
   desc.f18 = 0;
-  x0 = ent->unk6;
+  x0 = ent->unk4.i.hi.u;
   pos.unk0 = x0;
-  y0 = ent->unkA;
+  y0 = ent->unk8.i.hi.u;
   pos.unk2 = y0;
-  z0 = ent->unkE;
+  z0 = ent->unkC.i.hi.u;
   tx = x0 + desc.x;
   pos.unk4 = z0;
   tz = z0 + desc.z;
@@ -1893,7 +1892,7 @@ a0v = a0;
   desc.y = ty;
   if (currentLocationId != 0x3008)
   {
-    for (p = (Ent *) guess_g_ObjectTable; p < (Ent *) (guess_g_ObjectTable + 0x6480); p++)
+    for (p = (Unkstruct_801202A0 *) guess_g_ObjectTable; p < (Unkstruct_801202A0 *) (guess_g_ObjectTable + 0x6480); p++)
     {
       if (p == ent)
       {
@@ -1903,15 +1902,15 @@ a0v = a0;
       {
         continue;
       }
-      if (p->unk5C == 0)
+      if (p->unk5C.u == 0)
       {
         continue;
       }
-      if (p->unk58 == 0)
+      if (p->unk58.s == 0)
       {
         continue;
       }
-      func_80135888(p->unk20, p->unk58, (s32) (&pos), (s32) (&desc));
+      func_80135888(p->unk20.val, p->unk58.s, (s32) (&pos), (s32) (&desc));
     }
 
   }
@@ -1930,7 +1929,7 @@ a0v = a0;
     out[2].unk0 += pos.unk0;
     out[2].unk2 = pos.unk2;
     out[2].unk4 += pos.unk4;
-    for (p = (Ent *) guess_g_ObjectTable; p < (Ent *) (guess_g_ObjectTable + 0x6480); p++)
+    for (p = (Unkstruct_801202A0 *) guess_g_ObjectTable; p < (Unkstruct_801202A0 *) (guess_g_ObjectTable + 0x6480); p++)
     {
       if (p == ent)
       {
@@ -1940,11 +1939,11 @@ a0v = a0;
       {
         continue;
       }
-      if (p->unk5C == 0)
+      if (p->unk5C.u == 0)
       {
         continue;
       }
-      if (p->unk58 == 0)
+      if (p->unk58.s == 0)
       {
         continue;
       }
@@ -1958,9 +1957,9 @@ a0v = a0;
   r = func_80133784(0, &pos, (s32) (&desc));
   if ((r == 0) || ((r == 0x2000) && (((*(u16 *) guess_g_BoxHitNormalX) | ((u16) guess_g_BoxHitNormalZ)) == 0)))
   {
-    ent->unk6 = desc.x - desc.f18;
-    ent->unkA = desc.y;
-    ent->unkE = desc.z - desc.f20;
+    ent->unk4.i.hi.u = desc.x - desc.f18;
+    ent->unk8.i.hi.u = desc.y;
+    ent->unkC.i.hi.u = desc.z - desc.f20;
     desc.x -= pos.unk0;
     desc.y -= pos.unk2;
     desc.z -= pos.unk4;

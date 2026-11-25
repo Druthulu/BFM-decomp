@@ -120,9 +120,7 @@ typedef struct {
     u8  rest[14]; /* +6 .. +0x14 */
 } Ent;
 
-typedef Unkstruct_800B5CB8 Entry8014A238;
 
-typedef Unkstruct_800B5CB8 Entry8014C118;
 
 typedef Ramp388C Buf80153978;
 
@@ -174,7 +172,6 @@ typedef void (*code_fn)(void);
 
 
 /* lifted for dedup propagation (Phase 29 T4 type-lift): func_8014E284 / func_80137DD4 */
-typedef Unkstruct_800B5CB8 EntSC01077;
 
 typedef P_TAG P_TAG_80137DD4;
 
@@ -207,7 +204,6 @@ typedef SVECTOR Box;
 typedef DVECTOR DVECTOR2;
 typedef SVECTOR Elem;
 typedef Ent_80164930_80164930 Ent_80164930;
-typedef Unkstruct_800B5CB8 Entry_8012DDA4;
 typedef SVECTOR Foo_80134510;
 typedef SVECTOR Foo_80134510_80134510;
 typedef Src_80016C28 Frame_80166690;
@@ -1261,21 +1257,8 @@ typedef DVECTOR DVec_80184138;
 typedef Elem52_801B5094 D_80195D74_Entry;
 /* T20.c15: typedef DRM E8_8018E450 dropped (scalar: same u32 TMD-list pairs as Pair8) */
 typedef struct Vec Elem_8018F086;
-typedef Unkstruct_800B5CB8 Ent_8014D820;
-typedef Unkstruct_800B5CB8 Ent_8017FD58_8017E52C;
-typedef Unkstruct_800B5CB8 Ent_8018172C_tab;
 typedef Unkstruct_80126B58 Ent_80186E9C;
 typedef Unkstruct_80126B58 Ent_80186E9C_8018BCC4;
-typedef Unkstruct_800B5CB8 Ent_80188E10;
-typedef Unkstruct_800B5CB8 Ent_80188E10_80182F80;
-typedef Unkstruct_800B5CB8 Ent_80188E10_80183BB4;
-typedef Unkstruct_800B5CB8 Ent_80188E10_80183ED4;
-typedef Unkstruct_800B5CB8 Ent_80188E10_80186EA4;
-typedef Unkstruct_800B5CB8 Ent_80188E10_80187898;
-typedef Unkstruct_800B5CB8 Ent_80188E10_80187DF8;
-typedef Unkstruct_800B5CB8 Ent_80188E10_801887EC;
-typedef Unkstruct_800B5CB8 Ent_80188E10_8018937C;
-typedef Unkstruct_800B5CB8 Ent_80188E10_8018A2D0;
 typedef struct Vec Entry8018F07C;
 typedef POLY_FT4 FT4_801857A4;
 typedef struct {

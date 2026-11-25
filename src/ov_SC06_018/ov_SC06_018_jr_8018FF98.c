@@ -2963,7 +2963,7 @@ extern s32 *D_80126B90;
 extern SVECTOR D_801B54D4[];
 extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 extern void func_80188B9C(s32 param_1);
-extern s32 func_80188E10(Ent_80188E10 *self, s32 arg1, s32 arg2, s32 arg3, u16 kind);
+extern s32 func_80188E10(Unkstruct_801202A0 *self, s32 arg1, s32 arg2, s32 arg3, u16 kind);
 extern void (*D_801B5580[])(void);
 extern void func_801894B4(void *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);

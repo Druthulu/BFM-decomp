@@ -5,7 +5,6 @@
 typedef void (*Handler)(struct Entry_8016E95C *);
  /* 0x1C */
  /* 0x1D0 */
-typedef Unkstruct_800B5CB8 Obj8017EBC4;
  /* 0x28 */
             /* 0x58 */
 extern void func_801458E0(void);
@@ -2739,7 +2738,7 @@ extern void func_8001C97C(void *a0);
 extern s32 guess_AllocSpriteObjectHigh(void);
 extern void StoreImage(void *a0, void *a1);
 extern void func_80016450(s32 a0, s32 a1);
-extern void func_8017EBC4(Obj8017EBC4 *a0);
+extern void func_8017EBC4(Unkstruct_801202A0 *a0);
 extern void (*D_80190534[])(void);
 extern void func_8017EDA8(s32 param_1);
 extern void func_8017EE10(s32 param_1);

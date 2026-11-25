@@ -1304,11 +1304,11 @@ s32 func_8012DB84(void)
 s32 func_8012DDA4(void) {
 
     extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-    extern Entry_8012DDA4 * D_801F4D7C;
-    extern Entry_8012DDA4 * D_801F4D78;
+    extern Unkstruct_801202A0 * D_801F4D7C;
+    extern Unkstruct_801202A0 * D_801F4D78;
 
-    Entry_8012DDA4 *p;
-    Entry_8012DDA4 *end = ((Entry_8012DDA4 *)guess_g_BoxHitCenterX);
+    Unkstruct_801202A0 *p;
+    Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)guess_g_BoxHitCenterX);
 
     while (D_801F4D7C != end) {
         p = D_801F4D7C;

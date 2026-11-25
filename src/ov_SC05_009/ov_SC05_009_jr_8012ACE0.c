@@ -479,11 +479,11 @@ extern M2C_UNK D_8017EE10;
 
 s32 func_8012DDA4()
 {
-    extern Entry_8012DDA4 * D_80195774;
-    extern Entry_8012DDA4 * D_80195770;
+    extern Unkstruct_801202A0 * D_80195774;
+    extern Unkstruct_801202A0 * D_80195770;
 
-    Entry_8012DDA4 *p;
-    Entry_8012DDA4 *end = ((Entry_8012DDA4 *)guess_g_BoxHitCenterX);
+    Unkstruct_801202A0 *p;
+    Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)guess_g_BoxHitCenterX);
 
     while (D_80195774 != end) {
         p = D_80195774;

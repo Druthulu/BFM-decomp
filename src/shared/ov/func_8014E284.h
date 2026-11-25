@@ -7,7 +7,7 @@ extern s32 func_80012A60(s32 a0, s32 a1);
 s32 func_8014E284(s32 a0, s16 *arg1, s16 *arg2) {
     u16 *a1 = (u16 *)arg1;
     u16 *a2 = (u16 *)arg2;
-    EntSC01077 *p;
+    Unkstruct_801202A0 *p;
     s16 dx;
     s16 dz;
     s16 ax;
@@ -17,14 +17,14 @@ s32 func_8014E284(s32 a0, s16 *arg1, s16 *arg2) {
     dx = a2[0] - a1[0];
     dz = a2[2] - a1[2];
     if ((s16)(dx | dz) != 0) {
-        for (p = (EntSC01077 *)guess_g_ObjectTable; p < (EntSC01077 *)guess_g_ObjectTable + 96; p++) {
+        for (p = (Unkstruct_801202A0 *)guess_g_ObjectTable; p < (Unkstruct_801202A0 *)guess_g_ObjectTable + 96; p++) {
             if (p->unk0 == 0) continue;
-            if (p->unk58 == 0) continue;
-            if ((p->unk5C & 0x1000) == 0) continue;
+            if (p->unk58.s == 0) continue;
+            if ((p->unk5C.u & 0x1000) == 0) continue;
             /* §17a-1 fn-ptr cast: keep the canonical extern, call with the intended sig. */
-            if (((s32 (*)(s32, s32, u16 *, u16 *))func_80135A4C)(p->unk20, p->unk58, a1, a2) == 0) continue;
-            ax = p->unk6 - *(u16 *)(a0 + 6);
-            az = p->unkE - *(u16 *)(a0 + 0xE);
+            if (((s32 (*)(s32, s32, u16 *, u16 *))func_80135A4C)(p->unk20.val, p->unk58.s, a1, a2) == 0) continue;
+            ax = p->unk4.i.hi.u - *(u16 *)(a0 + 6);
+            az = p->unkC.i.hi.u - *(u16 *)(a0 + 0xE);
             r1 = (s16)ratan2(dz, dx);
             r2 = (s16)ratan2(az, ax);
             if ((s16)func_80012A60(r1, r2) < 0x400) {

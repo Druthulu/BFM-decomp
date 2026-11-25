@@ -624,14 +624,14 @@ void func_801E8A1C(void *a0) {
 void func_801E8A3C(void *a0) {
     extern s32 D_801EF37C;
     extern s32 D_801EF378;
-    Unkstruct_800B5CB8 *p;
-    Unkstruct_800B5CB8 *q;
+    Unkstruct_801202A0 *p;
+    Unkstruct_801202A0 *q;
 
     p = (Unkstruct_801202A0 *)D_801EF378;
     ((Unkstruct_801202A0 *)a0)->unkFC.s = 1;
     q = (Unkstruct_801202A0 *)D_801EF37C;
-    p->unkFC = 3;
-    q->unkFC = 3;
+    p->unkFC.s = 3;
+    q->unkFC.s = 3;
 }
 
 

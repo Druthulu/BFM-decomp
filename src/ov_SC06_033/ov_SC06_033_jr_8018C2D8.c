@@ -2855,7 +2855,7 @@ extern void func_80187138(s32 param_1);
 extern void func_8012B260(u8 *a0);
 extern void func_80187588(s32 p);
 extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-extern s32 func_80187898(Ent_80188E10_80187898 *self, s32 arg1, s32 arg2, s32 arg3, u16 kind);
+extern s32 func_80187898(Unkstruct_801202A0 *self, s32 arg1, s32 arg2, s32 arg3, u16 kind);
 extern void (*D_801AFDA4[])(void);
 extern void func_80187F3C(void *a0);
 extern s32 guess_AllocModelObject(void);

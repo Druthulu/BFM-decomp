@@ -593,14 +593,14 @@ extern s32 D_801F6CAC;
 extern s32 D_801F6CA8;
 
 void func_801F033C(void *a0) {
-    Unkstruct_800B5CB8 *a;
-    Unkstruct_800B5CB8 *b;
+    Unkstruct_801202A0 *a;
+    Unkstruct_801202A0 *b;
 
     a = (Unkstruct_801202A0 *)D_801F6CA8;
     ((Unkstruct_801202A0 *)a0)->unkFC.s = 1;
     b = (Unkstruct_801202A0 *)D_801F6CAC;
-    a->unkFC = 3;
-    b->unkFC = 3;
+    a->unkFC.s = 3;
+    b->unkFC.s = 3;
 }
 
 

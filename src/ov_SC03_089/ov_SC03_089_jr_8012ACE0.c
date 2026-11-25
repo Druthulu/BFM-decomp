@@ -595,11 +595,11 @@ s32 func_8012DB84(void)
 
 s32 func_8012DDA4()
 {
-    extern Entry_8012DDA4 * D_801C5454;
-    extern Entry_8012DDA4 * D_801C5450;
+    extern Unkstruct_801202A0 * D_801C5454;
+    extern Unkstruct_801202A0 * D_801C5450;
 
-    Entry_8012DDA4 *p;
-    Entry_8012DDA4 *end = ((Entry_8012DDA4 *)guess_g_BoxHitCenterX);
+    Unkstruct_801202A0 *p;
+    Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)guess_g_BoxHitCenterX);
 
     while (D_801C5454 != end) {
         p = D_801C5454;

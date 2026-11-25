@@ -4440,7 +4440,7 @@ extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 extern void func_8018956C(s32 a0, s32 a1);
 
 
-s32 func_8018937C(Ent_80188E10_8018937C *self, s32 arg1, s32 arg2, s32 arg3, u16 kind) {
+s32 func_8018937C(Unkstruct_801202A0 *self, s32 arg1, s32 arg2, s32 arg3, u16 kind) {
 
     extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     extern s32 *D_80126B90;
@@ -4449,22 +4449,22 @@ s32 func_8018937C(Ent_80188E10_8018937C *self, s32 arg1, s32 arg2, s32 arg3, u16
     V4_80188E10_8018937C a;              /* 0x18(sp) */
     V4_80188E10_8018937C b;              /* 0x20(sp) */
     V4_80188E10_8018937C c;              /* 0x28(sp) */
-    Ent_80188E10_8018937C *e;
+    Unkstruct_801202A0 *e;
     s32 i;
 
     guess_RotTransSVWithObjMatrix((s32)self, arg1, (s32)&a);
     guess_RotTransSVWithObjMatrix((s32)self, arg2, (s32)&b);
     c = b;                                              /* L2: lwl/lwr block move */
     if (func_80135888((s32)guess_g_PlayerModelPtr, (s32)D_80126B90, (s32)&a, (s32)&b) != 0) {
-        guess_SetPlayerHit(1, 1, *(s16 *)(self->unk20 + 0x12), arg3, (s32)&b, (s32)guess_g_BoxHitNormalX);
+        guess_SetPlayerHit(1, 1, *(s16 *)(self->unk20.val + 0x12), arg3, (s32)&b, (s32)guess_g_BoxHitNormalX);
         return 1;
     }
-    e = (Ent_80188E10_8018937C *)guess_g_ObjectTable;
+    e = (Unkstruct_801202A0 *)guess_g_ObjectTable;
     if (kind != 0xFFFF) {                               /* L3 */
         for (i = 0; i < 0x60; i++, e++) {               /* L2: i=0 HERE, not above */
-            if (e->unk0 == 0x282 && (e->unk70 == kind || e->unk70 == self->unk70) && e != self &&
-                func_80135888(e->unk20, e->unk58, (s32)&a, (s32)&c) != 0) {
-                e->unk2 = 9;                              /* L4: keep identical */
+            if (e->unk0 == 0x282 && (e->unk70.s == kind || e->unk70.s == self->unk70.s) && e != self &&
+                func_80135888(e->unk20.val, e->unk58.s, (s32)&a, (s32)&c) != 0) {
+                e->unk2.s = 9;                              /* L4: keep identical */
                 func_8018956C((s32)e, 0);
                 return 1;
             }
@@ -4472,9 +4472,9 @@ s32 func_8018937C(Ent_80188E10_8018937C *self, s32 arg1, s32 arg2, s32 arg3, u16
         return 0;
     } else {
         for (i = 0; i < 0x60; i++, e++) {               /* L2 */
-            if (e->unk0 == 0x282 && e->unk70 == self->unk70 && e != self &&
-                func_80135888(e->unk20, e->unk58, (s32)&a, (s32)&c) != 0) {
-                e->unk2 = 9;                              /* L4: keep identical */
+            if (e->unk0 == 0x282 && e->unk70.s == self->unk70.s && e != self &&
+                func_80135888(e->unk20.val, e->unk58.s, (s32)&a, (s32)&c) != 0) {
+                e->unk2.s = 9;                              /* L4: keep identical */
                 func_8018956C((s32)e, 0);
                 return 1;
             }

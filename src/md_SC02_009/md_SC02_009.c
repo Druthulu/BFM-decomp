@@ -63,7 +63,7 @@ void func_801E4D7C(s32 *a0) {
 }
 
 
-void func_801E4DF0(Unkstruct_800B5CB8 *a0) {
+void func_801E4DF0(Unkstruct_801202A0 *a0) {
     extern s32 guess_OpenTextWindow(s32);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void *a1);
     extern s32 D_801270C8;
@@ -71,7 +71,7 @@ void func_801E4DF0(Unkstruct_800B5CB8 *a0) {
     extern u8 D_801E60D4[];
 
     if (D_801270C8 == 5) {
-        a0->unkB0 = guess_OpenTextWindow((s32)D_801970B0);
+        a0->extE.kSC02_009_801E4C64.unkB0 = guess_OpenTextWindow((s32)D_801970B0);
         guess_StartActorSequence((s32)a0, D_801E60D4);
         CAST_SIGN(u16, (s32)a0, 2) += 1;
     }
@@ -84,12 +84,12 @@ void func_801E4E58(void *a0) {
     extern void guess_CloseTextWindow(s32);
     extern s32 D_801270C8;
 
-    Unkstruct_800B5CB8 *s0 = (s32 *)a0;
+    Unkstruct_801202A0 *s0 = (s32 *)a0;
     func_801E53E0(a0);
-    if (guess_GetTextWindowResult(s0->unkB0) != 0) {
-        guess_CloseTextWindow(s0->unkB0);
+    if (guess_GetTextWindowResult(s0->extE.kSC02_009_801E4C64.unkB0) != 0) {
+        guess_CloseTextWindow(s0->extE.kSC02_009_801E4C64.unkB0);
         D_801270C8 = 6;
-        s0->unk1C = 8;
+        s0->unk1C.s = 8;
         CAST_SIGN(u16, (s32)s0, 2) += 1;
     }
 }
@@ -518,11 +518,11 @@ void func_801E5894(Unkstruct_801202A0 *a0) {
 }
 
 
-void func_801E58C0(Unkstruct_800B5CB8 *a0) {
+void func_801E58C0(Unkstruct_801202A0 *a0) {
 
     extern s32 func_801439C0(u8 *a0);
     extern void guess_FreeActor(void *a0);
-    if (--a0->unk1C == 0) {
+    if (--a0->unk1C.s == 0) {
         func_801439C0(CAST_SIGN(u8 *, (s32)a0, 0xCC));
         guess_FreeActor(a0);
     }
@@ -582,20 +582,20 @@ void func_801E59A4(void *a0)
 }
 
 
-void func_801E5A58(Unkstruct_800B5CB8 *a0) {
+void func_801E5A58(Unkstruct_801202A0 *a0) {
     s32 *s1 = CAST_SIGN(s32 *, (s32)a0, 0x20);
     guess_ApplyAccelAndVelocity((s32)a0);
     if (CAST_SIGN(s16, (s32)a0, 0xA) >= -0x802) {
         CAST_ALIAS(s16, (s32)a0, 0xA) = -0x802;
         if (guess_SpawnActorNoArg(0x56, (s32)a0) != 0) {
             CAST_WIDTH(s32, (s32)s1, 0x4) = 0x80000000;
-            func_801439C0(a0->unkCC);
+            func_801439C0(a0->unkCC.val);
             guess_RequestSound(0x4FF, 0);
             guess_RequestSound(0x510, 0x105F);
-            a0->unk2 = CAST_SIGN(u16, (s32)a0, 0x2) + 1;
+            a0->unk2.s = CAST_SIGN(u16, (s32)a0, 0x2) + 1;
         }
     } else {
-        a0->unk14 += 0x1C000;
+        a0->unk14.val += 0x1C000;
     }
 }
 
@@ -619,11 +619,11 @@ extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxH
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 
-void func_801E5B3C(Unkstruct_800B5CB8 *a0) {
-    s32 s1 = a0->unk64;
-    s32 s0 = a0->unkCC;
+void func_801E5B3C(Unkstruct_801202A0 *a0) {
+    s32 s1 = (s32)a0->unk64;
+    s32 s0 = a0->unkCC.val;
     s16 sp[3];
-    if (*(s16 *)(s1 + 0x36) != a0->unkFC) {
+    if (*(s16 *)(s1 + 0x36) != a0->unkFC.s) {
         func_801439C0((void *)a0);
         return;
     }

@@ -6,7 +6,6 @@ typedef void (*Handler)(struct Entry_8016E95C *);
           /* 0x08 */
           /* 0x10 */
  /* 0x20 */
-typedef Unkstruct_800B5CB8 Cnt_8018E8A0_80184FF0;
            /* 0x38 */
 extern void func_801458E0(void);
 extern s32 D_800AE6AC;

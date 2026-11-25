@@ -3,14 +3,14 @@
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 s32 func_8014C118(void * a0, s32 a1, s32 a2)
 {
-    Entry8014C118 *p;
+    Unkstruct_801202A0 *p;
     s32 i;
     i = 0;
     a2 = (s16)a2;
-    p = (Entry8014C118 *)guess_g_ObjectTable;
+    p = (Unkstruct_801202A0 *)guess_g_ObjectTable;
     do {
         if (p->unk0 == a1) {
-            if (p->unk70 == a2) {
+            if (p->unk70.s == a2) {
                 return (s32)p;
             }
         }

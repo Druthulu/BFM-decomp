@@ -3653,7 +3653,7 @@ void func_8017E52C(s32 a0) {
     extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     extern s32 D_8018B52C[];
-    Ent_8017FD58_8017E52C *e;
+    Unkstruct_801202A0 *e;
     u16 *cam;
     s32 i;
 
@@ -3708,11 +3708,11 @@ void func_8017E52C(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unkFC.s = 0;
     ((Unkstruct_801202A0 *)a0)->unk5C.u = (((Unkstruct_801202A0 *)a0)->unk5C.u & 0xEFFF) | 0x800;
 
-    e = (Ent_8017FD58_8017E52C *)guess_g_ObjectTable;
+    e = (Unkstruct_801202A0 *)guess_g_ObjectTable;
     for (i = 0; i < 0x60; i++, e++) {
         if (e->unk0 == 0x1BE) {
-            if ((u8)guess_TestGameFlag(D_8018B52C[e->unk70]) == 0) {
-                e->unkFC++;
+            if ((u8)guess_TestGameFlag(D_8018B52C[e->unk70.s]) == 0) {
+                e->unkFC.s++;
             }
         }
     }
