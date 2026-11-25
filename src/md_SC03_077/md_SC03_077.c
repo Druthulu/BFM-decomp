@@ -222,7 +222,7 @@ void func_801EF95C(void *a0) {
 }
 
 
-extern void func_801EF9C0(s32 param_1, s16 *param_2);
+extern void func_801EF9C0(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_801EF998(s32 param_1) {
     extern s16 D_801274E8;

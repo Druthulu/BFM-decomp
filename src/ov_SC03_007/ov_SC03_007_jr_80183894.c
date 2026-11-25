@@ -1861,7 +1861,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8018A710[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2803,7 +2803,7 @@ extern void RotMatrixY(s32 a0, void *a1);
 extern s32 func_8017EF68(void);
 extern s32 func_8012DF34(s32 a0, s32 a1, s32 a2);
 extern s32 func_8017EA48(s32 param_1);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(void *param_1);
 extern void func_8017EE20(s32 arg0);
 extern s32 func_8017EE50(s32 arg0);
@@ -5341,7 +5341,7 @@ void func_80186818(s32 a0)
 extern void func_8002AC00(s32 a0);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void guess_FreeActor(void *a0);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_ApplyAccelAndVelocity(s32 a0);
 
 void func_801868C8(void *a0)

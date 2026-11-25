@@ -1864,7 +1864,7 @@ extern void func_8016DEA4(Unkstruct_80126B58 *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_801837E4[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -3282,7 +3282,7 @@ void func_8017D374(void *a0) {
 
 
 
-extern void func_8017D420(s32 param_1, s16 *param_2);
+extern void func_8017D420(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017D3B0(s32 a0) {
     extern Blk8_80126940_8017D3B0 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
@@ -3689,7 +3689,7 @@ extern void guess_SetForwardVelocity(s32 a0, s32 a1);
 extern s32 func_8017EE7C(s32 a0, s32 a1);
 extern s32 func_8017EC80(s32 a0);
 extern s32 guess_TickWaitTimer(s32 a0);
-extern void func_8017EBD8(s32 a0);
+extern void func_8017EBD8(Unkstruct_801202A0 *a0);
 
 void func_8017DDB0(s32 a0) {
     if (func_8012BD3C(a0, 0x400, 0x20000) == 1) {
@@ -4473,7 +4473,7 @@ s32 func_8017EE7C(s32 a0, s32 a1) {
 
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 arg0);
 extern void guess_FreeActor(void *a0);
 
@@ -4832,7 +4832,7 @@ void func_8017FAB0(void *arg0) {
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 

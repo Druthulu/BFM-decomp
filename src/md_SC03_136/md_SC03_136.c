@@ -195,7 +195,7 @@ void func_801E2ACC(void *a0) {
 
 
 void func_801E2B08(void) {
-    extern void func_801E2B30(s32 param_1, s16 *param_2);
+    extern void func_801E2B30(Unkstruct_80126948 *param_1, s16 *param_2);
     extern s16 D_801274E8;
     s32 x;
 

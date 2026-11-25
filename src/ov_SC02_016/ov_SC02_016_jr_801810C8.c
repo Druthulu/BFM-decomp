@@ -963,7 +963,7 @@ extern s32 func_80135004(s32 a0, void *a1, s32 a2);
 extern u32 func_801571C4(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, u16 a10, s32 a11, s32 a12);
 extern void func_801575E4(void *a0);
 extern void func_801574DC(s32 *a0);
-extern void func_80157544(void *a0);
+extern void func_80157544(Unkstruct_80126B58 *a0);
 extern void (*D_80186760[])(void);
 extern s32 func_8014CC28(s32 a0);      /* defined  */
 extern s32 func_8014F3E8(s32 a0);      /* declared */
@@ -1858,7 +1858,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_801877B4[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2677,14 +2677,14 @@ extern void func_8017ED10(void);
 extern void func_8017ED80(void);
 extern void (*D_801880AC[])(void);
 extern void func_8017EE24(void *a0);
-extern void func_8017EF84(s32 a0, s16 *a1);
+extern void func_8017EF84(Unkstruct_80126948 *a0, s16 *a1);
 extern s16 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 extern s16 D_80126942;
 extern s16 D_80126944;
 extern s16 D_801880B0[];
 extern void func_8017EE60(s32 param_1);
 extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
-extern void func_8017EF84(s32 param_1, s16 *param_2);
+extern void func_8017EF84(Unkstruct_80126948 *param_1, s16 *param_2);
 extern void func_8012AD44(s32 *a0, s16 a1);
 extern void func_8017F11C(s32 param_1);
 extern void func_8012B200(u8 *a0);
@@ -2750,7 +2750,7 @@ extern void func_80180154(s32 param_1);
 extern u8 *func_801290DC(s32 a0, u8 *a1);
 extern void guess_RequestSound(s32 arg0, s32 arg1);
 extern void func_801804D4(void);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(void *a0);
 extern void func_801804F8(int param_1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
@@ -3226,7 +3226,7 @@ extern u8 D_801AFB14[];
 extern void guess_ShowObjectModel(u8 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_UpdateActorModelMatrix(s32 a0);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(void *a0);
 
 void func_80181AE8(s32 param_1) {

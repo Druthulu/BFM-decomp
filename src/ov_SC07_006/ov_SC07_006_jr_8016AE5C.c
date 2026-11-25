@@ -472,7 +472,7 @@ extern void func_801312D0(s32 param_1, void *param_2);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 D_801F4D80;
 extern s32 D_801F4D84;
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_801319E0(s32 arg0);
 extern s32 guess_LookupIdValue(s32 *a0, s32 a1);
 extern int guess_HandleActorEventDefault(int a0, int a1);
@@ -4080,7 +4080,7 @@ void func_8016DF5C(s32 param_1)
     extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
     extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
     extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
-    extern void func_8016E3CC(s32);
+    extern void func_8016E3CC(Unkstruct_8011D030 *);
     extern void RotMatrixY(s32 a0, void *a1);
     extern u8 D_801F5BA0;
     extern u8 D_801F5BA1;
@@ -4159,7 +4159,7 @@ void func_8016DF5C(s32 param_1)
 #include "../shared/ov/func_8016E26C.h"
 
 
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 #include "../shared/ov/func_8016E2E8.h"
 

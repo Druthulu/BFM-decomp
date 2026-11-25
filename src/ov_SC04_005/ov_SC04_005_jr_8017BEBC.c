@@ -1663,7 +1663,7 @@ extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_8018AAA4[])(void);
-extern void func_80166618(void *a0);
+extern void func_80166618(Unkstruct_80126B58 *a0);
 extern void (*D_8018AAB4[])(void);
 extern void func_80166654(void *a0);
 extern s32 func_80166690(s32 param_1, s32 param_2);
@@ -1854,7 +1854,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8018AE2C[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -4301,7 +4301,7 @@ void func_8017EF24(void *a0) {
 /* 8-byte, alignment-1 blob: the target copies it with lwl/lwr + swl/swr,
  * which is gcc's emit_block_move for align < 4. */
 
-extern void func_8017F048(s32, s16*);
+extern void func_8017F048(Unkstruct_80126948 *, s16*);
 
 void func_8017EF60(s32 a0) {
 
@@ -4317,7 +4317,7 @@ void func_8017EF60(s32 a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017F048(s32 param_1, s16 *param_2);
+extern void func_8017F048(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017EFA8(s32 a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
@@ -6405,7 +6405,7 @@ extern void guess_RequestSound(s32 arg0, s32 arg1);
 #undef SHARED_FN
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 extern void func_80165988(void);
 
@@ -6720,7 +6720,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 #undef SHARED_FN
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 extern void func_80165988(void);
 
@@ -8485,7 +8485,7 @@ void func_801854C8(void *arg0) {
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
     extern s32 func_8012C098(void *param_1);
 #define SHARED_FN func_801854FC
 #include "../shared/ov/cls_8c68163eff80.h"

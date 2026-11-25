@@ -1862,7 +1862,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8018A244[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -4516,7 +4516,7 @@ void func_80180CCC(void *a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_80180EA8(s32 param_1, s16 *param_2);
+extern void func_80180EA8(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_80180D08(s32 a0) {
 
@@ -4567,7 +4567,7 @@ void func_80180DA8(s32 a0) {
 /* 8-byte, alignment-1 blob: the target copies it with lwl/lwr + swl/swr,
  * which is gcc's emit_block_move for align < 4. */
 
-extern void func_80180EA8(s32, s16*);
+extern void func_80180EA8(Unkstruct_80126948 *, s16*);
 
 void func_80180E60(s32 a0) {
 

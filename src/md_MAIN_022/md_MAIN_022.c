@@ -396,7 +396,7 @@ void func_800CB68C(s32 param_1)
     extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
     extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
     extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
-    extern void func_800CBAA4(s32);
+    extern void func_800CBAA4(Unkstruct_8011D030 *);
     extern void RotMatrixY(s32 a0, void *a1);
     extern u8 D_800CBDB0;
     extern u8 D_800CBDB1;
@@ -463,7 +463,7 @@ void func_800CB68C(s32 param_1)
 }
 
 
-extern void func_800CBAA4(s32 a0);
+extern void func_800CBAA4(Unkstruct_8011D030 *a0);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_800CB8A4(s32 a0) {
     s32 s1;
@@ -483,7 +483,7 @@ void func_800CB8A4(s32 a0) {
 }
 
 
-extern void func_800CBAA4(s32 a0);
+extern void func_800CBAA4(Unkstruct_8011D030 *a0);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_800CB944(s32 *a0) {
     func_800CBAA4((s32)a0);
@@ -496,7 +496,7 @@ void func_800CB944(s32 *a0) {
 }
 
 
-extern void func_800CBAA4(s32 a0);
+extern void func_800CBAA4(Unkstruct_8011D030 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 void func_800CB9C0(void *a0) {
     s32 *s1 = CAST_SIGN(s32 *, (s32)a0, 0x20);

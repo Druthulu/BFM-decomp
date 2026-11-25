@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_CallActorEventHandler(int);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 /* guess_HandleActorEventDefault: common reply to event a1 & 0xFF: 2/0x1B switch the object to state 0x12; 0x1A/0x1C run its 0x11 handler, else free it
  * Confidence low, code inference: c = a1 & 0xFF: 2, 0x1B -> func_80131E00(a0, 0x12); 0x1A, 0x1C -> guess_CallActorEventHandler(a0, 0x11) or guess_FreeActor(a0)

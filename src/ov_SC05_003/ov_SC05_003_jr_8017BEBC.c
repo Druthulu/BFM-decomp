@@ -1865,7 +1865,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80185898[])(void);
 extern void func_8016DF20(Unkstruct_80126B58 *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -3243,7 +3243,7 @@ extern u16 guess_GetPadPressed(s32 *a0);
 void func_8017E130(void *a0) {
     extern Blk8_80126940_8017E130 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern s16 D_80186408[];
-    extern void func_8017E1E8(s32 param_1, s16 *param_2);
+    extern void func_8017E1E8(Unkstruct_80126948 *param_1, s16 *param_2);
     Blk8_80126940_8017E130 sp10;
     u8 v0;
 
@@ -4010,7 +4010,7 @@ void func_8017F338(s32 arg0, s32 arg1) {
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_UpdateActorModelMatrix(s32 a0);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_801439C0(s32 a0);
 extern void guess_FreeActor(void *a0);
 extern short D_801A410C;

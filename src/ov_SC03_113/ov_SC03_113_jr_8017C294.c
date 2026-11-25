@@ -1862,7 +1862,7 @@ extern void func_8016DEA4(Unkstruct_80126B58 *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80186110[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -3911,7 +3911,7 @@ void func_8017F120(void *a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017F1FC(s32 param_1, s16 *param_2);
+extern void func_8017F1FC(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017F15C(s32 a0) {
 
@@ -4692,7 +4692,7 @@ void func_801806A0(void *arg0) {
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 

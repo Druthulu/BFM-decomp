@@ -727,7 +727,7 @@ extern void func_80151878(void);
 extern void func_80153B58(s32 *a0);
 extern s32 func_80151880(s32 a0);
 extern s32 func_801518D8(s32 a0);
-extern void func_80151944(void *a0);
+extern void func_80151944(Unkstruct_80126B58 *a0);
 extern s32 func_80151924(void);
 extern s32 func_8014E934(s32 a0);
 extern s32 func_8014F3E8(s32 a0);
@@ -1195,7 +1195,7 @@ extern s32 func_8015C128(s32 param_1);
 extern void func_8015C6A4(void);
 extern void func_8015C788(s32 a0);
 extern void func_8015C6AC(s32 *a0);
-extern void func_8015C714(void *a0);
+extern void func_8015C714(Unkstruct_80126B58 *a0);
 extern void guess_EnterState9(s32 *a0);
 extern void (*D_80185C48[])(void);
 extern void func_8015C788(s32);
@@ -1865,7 +1865,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80186758[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2877,7 +2877,7 @@ void func_8017D1D0(void *a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017D364(s32 param_1, s16 *param_2);
+extern void func_8017D364(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017D20C(s32 a0) {
 
@@ -2902,7 +2902,7 @@ void func_8017D20C(s32 a0) {
 
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017D364(s32 param_1, s16 *param_2);
+extern void func_8017D364(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017D2AC(s32 a0) {
 
@@ -3681,7 +3681,7 @@ void func_8017EBB8(s32 arg0) {
  * living in $s0 across the calls — signature and casts copied from it.
  */
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 #define SHARED_FN func_8017EBC0
@@ -4432,7 +4432,7 @@ void func_80180054(void *arg0) {
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 
@@ -5703,7 +5703,7 @@ void func_801818C4(void *a0) {
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_UpdateActorModelMatrix(s32 a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 func_80153BD8(s32 a0);

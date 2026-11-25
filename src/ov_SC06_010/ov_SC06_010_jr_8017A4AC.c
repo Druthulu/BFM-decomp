@@ -728,7 +728,7 @@ extern void func_80151878(void);
 extern void func_80153B58(s32 *a0);
 extern s32 func_80151880(s32 a0);
 extern s32 func_801518D8(s32 a0);
-extern void func_80151944(void *a0);
+extern void func_80151944(Unkstruct_80126B58 *a0);
 extern s32 func_80151924(void);
 extern s32 func_8014E934(s32 a0);
 extern s32 func_8014F3E8(s32 a0);
@@ -1863,7 +1863,7 @@ extern void func_8016DEA4(Unkstruct_80126B58 *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80189D28[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -4935,7 +4935,7 @@ void func_8017E510(void *a0) {
 
 
 
-extern void func_8017E5CC(s32 param_1, s16 *param_2);
+extern void func_8017E5CC(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017E54C(s32 a0) {
 
@@ -6020,7 +6020,7 @@ void func_801804B0(s32 param_1)
 void func_80180598(void) {
 }
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
     void func_801805A0(s32 *a0) {
         ((Unkstruct_801202A0 *)a0)->unk2.s = 0x4;
         ((Unkstruct_801202A0 *)a0)->unk5C.s = 0;
@@ -7194,7 +7194,7 @@ void func_80182138(void *a0) {
 
 
 extern void guess_ZeroMemory(void *a0, s32 a1);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 void func_80182174(a0)
@@ -7875,7 +7875,7 @@ extern void guess_FreeActor(void *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 a0);
 extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern u8 * func_8012913C(s32 arg0);
@@ -8843,7 +8843,7 @@ void func_801848A4(s32 a0) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 
     extern void func_8002AC00(s32 arg0);
-    extern s32 func_8002A04C(s32 arg0);
+    extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 
@@ -9043,7 +9043,7 @@ extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 
 
 void func_80184EFC(s32 a0) {

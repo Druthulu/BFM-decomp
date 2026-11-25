@@ -1860,7 +1860,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80185190[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2675,7 +2675,7 @@ extern void func_8017DABC(void);
 extern void (*D_80185920[])(void);
 extern void func_8017DB94(s32 a0);
 extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
-extern void func_8017DC70(s32 param_1, s16 *param_2);
+extern void func_8017DC70(Unkstruct_80126948 *param_1, s16 *param_2);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
@@ -3290,7 +3290,7 @@ extern s32 func_80180C5C(void);
 
 
 extern void guess_ZeroMemory(void *a0, s32 a1);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(s32 a0);
 
 void func_801804BC(void *a0) {

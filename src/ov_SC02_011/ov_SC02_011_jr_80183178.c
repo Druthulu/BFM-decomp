@@ -3689,7 +3689,7 @@ extern void guess_RequestSound(s32 arg0, s32 arg1);
 
 #include "common.h"
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(void *param_1);
 
 void func_801883EC(s32 a0) {

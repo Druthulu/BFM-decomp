@@ -1746,7 +1746,7 @@ extern void func_80169058(s32 a0);
 extern void func_80169228(s32 arg0);
 extern void func_801691B8(void *a0);
 extern void (*D_80185698[])(void);
-extern void func_801693CC(void *a0);
+extern void func_801693CC(Unkstruct_80126B58 *a0);
 extern void func_80169584(s32 param_1);
 extern void func_80169408(s32 a0);
 extern void func_8016951C(int param_1);
@@ -1870,7 +1870,7 @@ extern void func_8016DEA4(Unkstruct_80126B58 *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_801859B4[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -3230,7 +3230,7 @@ void func_8017DB64(void *a0) {
 }
 
 
-extern void func_8017DC68(s32 param_1, s16 *param_2);
+extern void func_8017DC68(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017DBA0(s32 param_1) {
     extern Blk8_80126940_8017D20C guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos

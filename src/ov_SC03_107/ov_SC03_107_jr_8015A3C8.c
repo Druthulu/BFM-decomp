@@ -530,7 +530,7 @@ extern void func_80131E00(Unkstruct_801202A0*, s32);
 extern void func_80130C08(s32 arg0);
 extern void func_80131170(s32 p, s32 b, s32 c);
 extern void func_801312D0(s32 param_1, void *param_2);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_801319E0(s32 arg0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_LookupIdValue(s32 *a0, s32 a1);
@@ -3100,7 +3100,7 @@ extern s32 func_8015B950(s32 arg0);
 #include "../shared/ov/func_8015BF48.h"
 
 
-extern void func_8015BFF4(void *a0);
+extern void func_8015BFF4(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8015BF7C.h"
 
 

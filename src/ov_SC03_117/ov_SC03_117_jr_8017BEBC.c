@@ -1018,7 +1018,7 @@ extern void func_8015BE04(s32 *a0);
 extern void func_80157BC8(s32 a0);
 extern void func_80157CCC(s32 a0);
 extern void func_80157DC4(void *a0);
-extern void func_80157FC4(void *a0);
+extern void func_80157FC4(Unkstruct_80126B58 *a0);
 extern void func_80157D74(u16 *a0);
 extern void (*D_80186C08[])(void);
 extern void func_80157E38(void *);
@@ -1867,7 +1867,7 @@ extern void func_8016DEA4(Unkstruct_80126B58 *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80187BF4[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -3860,7 +3860,7 @@ void func_8017E1DC(void *a0) {
 
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017E300(s32 param_1, s16 *param_2);
+extern void func_8017E300(Unkstruct_80126948 *param_1, s16 *param_2);
 
 
 void func_8017E218(s32 a0) {

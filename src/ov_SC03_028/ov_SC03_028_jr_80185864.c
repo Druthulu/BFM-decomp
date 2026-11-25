@@ -1858,7 +1858,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8018ED10[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2772,7 +2772,7 @@ extern s16 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_Ca
 extern s16 D_80126942;
 extern s16 D_80126944;
 extern s32 func_800130D0(s32 a0, s32 a1, s32 a2);
-extern void func_8017FF68(s32 param_1, s16 *param_2);
+extern void func_8017FF68(Unkstruct_80126948 *param_1, s16 *param_2);
 extern void func_8017FBE0(s32 param_1);
 extern void func_8017FD64(s32 arg0);
 extern s32 func_8012E544(s32 a0);

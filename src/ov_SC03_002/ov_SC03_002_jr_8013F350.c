@@ -525,7 +525,7 @@ extern s16 D_80185994[];
 extern void func_80130D48(s32 arg0);
 extern void func_80131170(s32 p, s32 b, s32 c);
 extern void func_801312D0(s32 param_1, void *param_2);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_801319E0(s32 arg0);
 extern s32 guess_LookupIdValue(s32 *a0, s32 a1);
 extern void (*D_801859CC[])(Unkstruct_801202A0 *a0);

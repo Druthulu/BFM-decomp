@@ -1011,7 +1011,7 @@ extern s32 func_8016158C(void *a0);
 extern void func_8015BE04(s32 *a0);
 extern void func_80157BC8(s32 a0);
 extern void func_80157CCC(s32 a0);
-extern void func_80157DC4(void *a0);
+extern void func_80157DC4(Unkstruct_80126B58 *a0);
 extern void func_80157FC4(void *a0);
 extern void func_80157D74(u16 *a0);
 extern void (*D_80182FEC[])(void);
@@ -1863,7 +1863,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80183FD8[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -3427,7 +3427,7 @@ void func_801807C8(s32 param_1) {
 extern void func_8012E8C4(s32 a0);
 extern s32 guess_TickWaitTimer(s32 a0);
 extern void func_80180A84(s32 arg0);
-extern s32 func_8002A04C(Unkstruct_80126B58*);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_801808B4(s32 a0);
 
 void func_8018082C(s32 a0) {
@@ -3442,7 +3442,7 @@ void func_8018082C(s32 a0) {
 
 
 extern void func_80180A84(s32 arg0);
-extern s32 func_8002A04C(Unkstruct_80126B58 *a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_801808B4(s32 a0);
 void func_8018087C(void *a0) {
     func_80180A84(a0);

@@ -1280,9 +1280,9 @@ extern void func_8015CC04(void);
 void guess_SetState(s32 *a0, s16 a1);
 s32 func_8015CCD0(s32 param_1);
 extern void func_8015CC0C(s32 *param_1);
-extern void func_8015CC74(s32 *a0);
+extern void func_8015CC74(Unkstruct_80126B58 *a0);
 extern void (*D_80189354[])(void);
-extern void func_8015CC74(s32 * a0);
+extern void func_8015CC74(Unkstruct_80126B58 *a0);
 extern s32 func_8015CCD0(s32 param_1);
 extern s32 func_8015CCB0(void);
 extern s32 func_801725E0(u8 *a0);
@@ -3529,7 +3529,7 @@ extern void (*D_80189E54[])(void);
 
 void func_8016DF5C(s32 param_1)
 {
-    extern void func_8016E3CC(void *a0);
+    extern void func_8016E3CC(Unkstruct_8011D030 *a0);
     extern void RotMatrixY(s32 a0, void *a1);
     extern u8 D_801DA2C8;
     extern u8 D_801DA2C9;

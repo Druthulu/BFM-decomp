@@ -1951,7 +1951,7 @@ extern void func_8016986C(s32 a0);
 extern void func_80169A4C(s32 a0, s32 a1);
 extern void func_80169B80(void *a0);
 extern void func_80169F00(void *a0);
-extern void func_8016A020(void *a0);
+extern void func_8016A020(Unkstruct_80126B58 *a0);
 extern void func_8016A05C(void *a0);
 extern void func_8016A700(void *a0);
 extern void func_80016A5C(void *arg0, void *arg1);
@@ -2014,7 +2014,7 @@ extern void func_8016DBD8(Unkstruct_8011D030 *a0);
 extern void func_8016DA30(int param_1);
 extern void func_8016DEA4(void *a0);
 extern void func_8016DF20(Unkstruct_80126B58 *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E460(void *arg0, void *arg1);
@@ -4281,7 +4281,7 @@ void func_8017DE68(void *a0) {
 /* 8-byte, alignment-1 blob: the target copies it with lwl/lwr + swl/swr,
  * which is gcc's emit_block_move for align < 4. */
 
-extern void func_8017DEEC(s32, s16*);
+extern void func_8017DEEC(Unkstruct_80126948 *, s16*);
 
 void func_8017DEA4(s32 a0) {
 

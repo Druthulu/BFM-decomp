@@ -42,7 +42,7 @@ extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
 extern s32 guess_EaseToward(s32 a0, s32 a1, s32 a2);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void func_801E8070(s32 param_1, s16 *param_2);
+extern void func_801E8070(Unkstruct_80126948 *param_1, s16 *param_2);
 extern u8 func_801E8208(u32 a0);
 
 

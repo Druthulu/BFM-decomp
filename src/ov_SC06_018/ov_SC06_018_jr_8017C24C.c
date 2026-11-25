@@ -1863,7 +1863,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8019690C[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2835,7 +2835,7 @@ void func_8017D4A0(void *a0) {
 
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017D648(s32 param_1, s16 *param_2);
+extern void func_8017D648(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017D4DC(s32 arg0) {
     extern s16 D_80197084[];
@@ -4379,7 +4379,7 @@ void func_8017FA90(void *a0) {
 
 
 extern void guess_ZeroMemory(void *a0, s32 a1);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 void func_8017FACC(s32 a0)
@@ -5066,7 +5066,7 @@ extern void guess_FreeActor(void *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 a0);
 extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern u8 * func_8012913C(s32 arg0);
@@ -6033,7 +6033,7 @@ void func_801821FC(s32 a0) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 
     extern void func_8002AC00(s32 arg0);
-    extern s32 func_8002A04C(s32 arg0);
+    extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 
@@ -6231,7 +6231,7 @@ extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 
 
 void func_80182854(s32 a0) {

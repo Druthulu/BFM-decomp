@@ -1864,7 +1864,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80181DFC[])(void);
 extern void func_8016DF20(Unkstruct_80126B58 *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2904,7 +2904,7 @@ void func_8017D1D4(void *a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017D340(s32 param_1, s16 *param_2);
+extern void func_8017D340(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017D210(s32 a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
@@ -2931,7 +2931,7 @@ void func_8017D210(s32 a0) {
 /* 8-byte, alignment-1 blob: the target copies it with lwl/lwr + swl/swr,
  * which is gcc's emit_block_move for align < 4. */
 
-extern void func_8017D340(s32, s16*);
+extern void func_8017D340(Unkstruct_80126948 *, s16*);
 
 void func_8017D2B0(s32 a0) {
 

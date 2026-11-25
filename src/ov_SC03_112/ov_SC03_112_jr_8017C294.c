@@ -1251,7 +1251,7 @@ extern int func_8015E0D4(int);
 extern void guess_SetTexAnimAndReleaseGrab(s32 a0);
 extern void func_8015DB6C(s32 a0);
 extern void func_8015DA90(s32 *a0);
-extern void func_8015DAF8(s32 *a0);
+extern void func_8015DAF8(Unkstruct_80126B58 *a0);
 extern void func_8015DB6C(s32);
 extern void func_8015DB34(s32 a0);
 extern void func_8015DCB8(s32 a0);
@@ -1865,7 +1865,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80188A60[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -5258,7 +5258,7 @@ s32 func_80180E84(s32 a0, s32 a1) {
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 arg0);
 extern void guess_FreeActor(void *a0);
 

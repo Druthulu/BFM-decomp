@@ -1858,7 +1858,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8018F918[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -8492,7 +8492,7 @@ void func_8018450C(s32 a0, s32 a1) {
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_UpdateActorModelMatrix(s32 a0);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_801439C0(s32 a0);
 extern void guess_FreeActor(void *a0);
 extern short D_801C553C;
@@ -9675,7 +9675,7 @@ found:
 
 #include "common.h"
 
-extern s32 func_8002A04C(s32);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 arg0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 func_801439C0(s32 a0);
@@ -10813,7 +10813,7 @@ extern s32 func_8012E504(s32 a0, s32 a1);
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_80143970(s32 a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_8018893C(s32 arg0);
+extern void func_8018893C(Unkstruct_801202A0 *arg0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 
 extern u16 D_801274E4[];
@@ -10994,7 +10994,7 @@ extern void func_80132288(int *param_1, int *param_2, int param_3);
 extern void func_8013240C(s32 a0);
 extern s32  func_801887B0(s32 a0);
 extern s32 func_801888A8(s32 a0, s32 a1);
-extern void func_8018893C(s32 arg0);
+extern void func_8018893C(Unkstruct_801202A0 *arg0);
 extern s32  func_80188A94(s32 a0);
 extern s32 func_80188AF4(s32, s32);
 
@@ -11080,7 +11080,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_TickWaitTimer(s32 a0);
 extern s32 guess_DistSqToPlayer(s32 a0);
-extern void func_8018893C(s32 arg0);
+extern void func_8018893C(Unkstruct_801202A0 *arg0);
 extern void func_8013240C(s32 a0);
 
 extern s32 D_801CA0E8[];
@@ -12707,7 +12707,7 @@ s32 func_80189E88(s32 a0) {
 
 #include "common.h"
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 arg0);
 extern void guess_FreeActor(void *a0);
 
@@ -12966,7 +12966,7 @@ s32 func_8018A5C4_impl(s32 a0)
 
 #include "common.h"
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 arg0);
 extern s32 func_8012C098(void *param_1);
 
@@ -13083,7 +13083,7 @@ s32 func_80188250_body(s32 a0) {
 
 #include "common.h"
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 arg0);
 extern s32 func_8012C098(void *param_1);
 

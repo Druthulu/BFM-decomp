@@ -1867,7 +1867,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80183268[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2365,7 +2365,7 @@ extern void func_801743F0(u8 *a0);
 extern void func_801743C0(u8 *a0);
 extern void func_801743F0(u8 * a0);
 extern void func_80174430(void);
-extern s32 func_80174474(void *a0);
+extern s32 func_80174474(Unkstruct_80126B58 *a0);
 extern void func_80174438(s32 a0);
 extern void func_801744E0(u8 *a0);
 extern void func_801744B0(u8 *a0);
@@ -3029,7 +3029,7 @@ void func_8017D5F8(void *a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017D774(s32 param_1, s16 *param_2);
+extern void func_8017D774(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017D634(s32 a0) {
 
@@ -3053,7 +3053,7 @@ void func_8017D634(s32 a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017D774(s32 param_1, s16 *param_2);
+extern void func_8017D774(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017D6D4(s32 a0) {
 

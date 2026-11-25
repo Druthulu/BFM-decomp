@@ -31,7 +31,7 @@ extern void func_801EF808(void);
 extern void func_801EF828(u32 arg0);
 extern void func_801EF890(void);
 extern void func_801EF95C(void *a0);
-extern void func_801EF9C0(s32 param_1, s16 *param_2);
+extern void func_801EF9C0(Unkstruct_80126948 *param_1, s16 *param_2);
 extern void func_801EF998(s32 param_1);
 extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
 extern s32 guess_EaseToward(s32 a0, s32 a1, s32 a2);

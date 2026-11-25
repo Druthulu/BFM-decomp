@@ -536,7 +536,7 @@ extern void func_801312D0(s32 param_1, void *param_2);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 D_801E0C80;
 extern s32 D_801E0C84;
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_801319E0(s32 arg0);
 extern s32 guess_LookupIdValue(s32 *a0, s32 a1);
 extern int guess_HandleActorEventDefault(int a0, int a1);

@@ -1859,7 +1859,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8019665C[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2819,7 +2819,7 @@ extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_Player
 extern s16 D_80196DDC[];
 extern Blk8_80126940_8017D4A0 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017D5E4(s32 param_1, s16 *param_2);
+extern void func_8017D5E4(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017D4A0(s32 a0) {
     Blk8_80126940_8017D4A0 sp10;

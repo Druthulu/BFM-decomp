@@ -1865,7 +1865,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8018E8A4[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -5750,7 +5750,7 @@ extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_Player
 extern s16 D_8018F854[];
 extern SVECTOR guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_80183B58(s32 a0, s16 *a1);
+extern void func_80183B58(Unkstruct_80126948 *a0, s16 *a1);
 
 void func_80183A54(s32 a0) {
     SVECTOR sp10;

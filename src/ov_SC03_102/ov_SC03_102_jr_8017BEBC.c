@@ -1015,7 +1015,7 @@ extern s32 func_8016158C(void *a0);
 extern void func_8015BE04(s32 *a0);
 extern void func_80157BC8(s32 a0);
 extern void func_80157CCC(s32 a0);
-extern void func_80157DC4(void *a0);
+extern void func_80157DC4(Unkstruct_80126B58 *a0);
 extern void func_80157FC4(void *a0);
 extern void func_80157D74(u16 *a0);
 extern void (*D_801884CC[])(void);
@@ -1688,7 +1688,7 @@ extern void func_801670E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_801678F0(s32 a0);
 extern void (*D_8018915C[])(void);
-extern void func_80167A9C(void *a0);
+extern void func_80167A9C(Unkstruct_80126B58 *a0);
 extern void func_80167AD8(void);
 extern void func_80167AE0(s32 param_1, s32 param_2, s32 param_3);
 extern void guess_SetSegmentMatrixFacingCamera(s32 a0, s16 *a1, s16 *a2, void *a3);
@@ -1866,7 +1866,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_801894B8[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -3806,7 +3806,7 @@ extern void (*D_80189BE4[])(void);
 
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_80180628(s32 param_1, s16 *param_2);
+extern void func_80180628(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_80180558(s32 param_1)
 {
@@ -5181,7 +5181,7 @@ void func_80182BB4(void) {
  * living in $s0 across the calls — signature and casts copied from it.
  */
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 #define SHARED_FN func_80182BBC
@@ -6501,7 +6501,7 @@ void func_80184624(void *a0) {
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_UpdateActorModelMatrix(s32 a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 func_80153BD8(s32 a0);

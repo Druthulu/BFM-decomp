@@ -1861,7 +1861,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8018E77C[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2694,7 +2694,7 @@ extern void func_8012A094(s32 a0);
 extern void func_8017F3E4(void *a0);
 extern void func_8017F0F0(void);
 extern void (*D_8018F20C[])(void);
-extern void func_8017F9AC(s32 param_1, s16 *param_2);
+extern void func_8017F9AC(Unkstruct_80126948 *param_1, s16 *param_2);
 extern void func_8017F558(s32 a0);
 extern void func_8017F794(s32 a0);
 extern void func_8017F844(s32 a0);
@@ -2822,7 +2822,7 @@ extern void func_80185B1C(s32 a0);
 extern s32 func_8012B70C(s16 *a0, s16 *a1);
 extern void func_80185B8C(s32 a0);
 extern void func_80185C68(void);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_80185C70(s32 arg0);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_80185D28(s32 a0);
@@ -2840,7 +2840,7 @@ extern void func_801863B4(void *a0);
 extern void func_80186A8C(void *a0);
 extern void (*D_801A973C[])(void);
 extern void func_80186D94(void *a0);
-extern void func_80186E88(s32 arg0);
+extern void func_80186E88(Unkstruct_801202A0 *arg0);
 extern void (*D_801A9A58[])(void);
 extern void func_80186EC4(void *a0);
 extern s32 D_801A9788;
@@ -3904,7 +3904,7 @@ void func_801898E8(void *a0) {
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_UpdateActorModelMatrix(s32 a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 func_80153BD8(s32 a0);

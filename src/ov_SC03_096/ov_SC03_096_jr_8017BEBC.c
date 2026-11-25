@@ -1863,7 +1863,7 @@ extern void func_8016DEA4(Unkstruct_80126B58 *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80183DEC[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2829,7 +2829,7 @@ void func_8017D130(s32 a0) {
     extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern s16 D_8018451C[];
     extern Blk8_80126940_8017D130 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-    extern void func_8017D238(s32 param_1, s16 *param_2);
+    extern void func_8017D238(Unkstruct_80126948 *param_1, s16 *param_2);
     Blk8_80126940_8017D130 sp10;
     u8 t;
     s16 c;
@@ -3567,7 +3567,7 @@ void func_8017E8D0(void) {
  * living in $s0 across the calls — signature and casts copied from it.
  */
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 #define SHARED_FN func_8017E8D8
@@ -4374,7 +4374,7 @@ void func_8017FEA8(s32 a0) {
 
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_ZeroMemory(void *a0, s32 a1);
 extern s32 func_8012C098(void *a0);
 extern void guess_HideObjectModel(u8 *a0);

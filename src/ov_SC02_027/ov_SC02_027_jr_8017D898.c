@@ -727,7 +727,7 @@ extern void func_80151878(void);
 extern void func_80153B58(s32 *a0);
 extern s32 func_80151880(s32 a0);
 extern s32 func_801518D8(s32 a0);
-extern void func_80151944(void *a0);
+extern void func_80151944(Unkstruct_80126B58 *a0);
 extern s32 func_80151924(void);
 extern s32 func_8014E934(s32 a0);
 extern s32 func_8014F3E8(s32 a0);
@@ -1865,7 +1865,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8018E578[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -3233,7 +3233,7 @@ void func_8017F27C(void *a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017F918(s32 param_1, s16 *param_2);
+extern void func_8017F918(Unkstruct_80126948 *param_1, s16 *param_2);
 extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
@@ -3283,7 +3283,7 @@ void func_8017F2B8(s32 a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017F918(s32 param_1, s16 *param_2);
+extern void func_8017F918(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017F3E8(s32 a0) {
 
@@ -3307,7 +3307,7 @@ void func_8017F3E8(s32 a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017F918(s32 param_1, s16 *param_2);
+extern void func_8017F918(Unkstruct_80126948 *param_1, s16 *param_2);
 extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
@@ -3387,7 +3387,7 @@ void func_8017F498(s32 a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017F918(s32 param_1, s16 *param_2);
+extern void func_8017F918(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017F624(s32 a0) {
 
@@ -3432,7 +3432,7 @@ void func_8017F6D4(s32 a0) {
 
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017F918(s32 param_1, s16 *param_2);
+extern void func_8017F918(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017F780(s32 a0) {
 
@@ -3465,7 +3465,7 @@ void func_8017F780(s32 a0) {
 
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017F918(s32 param_1, s16 *param_2);
+extern void func_8017F918(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017F858(s32 a0) {
 
@@ -4397,7 +4397,7 @@ void func_80181200(s32 a0)
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_SetGameFlag(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(s32 a0);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 void func_801812CC(s32 a0)
@@ -6964,7 +6964,7 @@ void func_80185284(void) {
  * living in $s0 across the calls — signature and casts copied from it.
  */
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 #define SHARED_FN func_8018528C
@@ -9708,7 +9708,7 @@ void func_80188F04(void *a0) {
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_UpdateActorModelMatrix(s32 a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 func_80153BD8(s32 a0);

@@ -1269,7 +1269,7 @@ extern void func_8015DCB8(s32 param_1);
 extern int func_8015DD74(int arg0);
 extern void func_8015DECC(s32 a0);
 extern void func_8015DDF0(s32 *a0);
-extern void func_8015DE58(s32 *a0);
+extern void func_8015DE58(Unkstruct_80126B58 *a0);
 extern void func_8015DECC(s32);
 extern void func_8015DE94(s32 a0);
 extern void func_8015E018(s32 a0);
@@ -3394,7 +3394,7 @@ extern s32 guess_FreeSmallObject(u8 *a0);
 
 void func_8016DF5C(s32 param_1)
 {
-    extern void func_8016E3CC(void *a0);
+    extern void func_8016E3CC(Unkstruct_8011D030 *a0);
     extern void RotMatrixY(s32 a0, void *a1);
     extern u8 D_801927E8;
     extern u8 D_801927E9;

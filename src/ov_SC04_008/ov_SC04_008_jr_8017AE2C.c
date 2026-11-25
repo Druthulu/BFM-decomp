@@ -1862,7 +1862,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80181DFC[])(void);
 extern void func_8016DF20(Unkstruct_80126B58 *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -3463,7 +3463,7 @@ void func_8017D168(s32 a0) {
     Blk8_80126940_8017D168 sp10;
     u8 t;
 
-    extern void func_8017D210(s32 a0, s16 *a1);
+    extern void func_8017D210(Unkstruct_80126948 *a0, s16 *a1);
 
     if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
         t = (((Unkstruct_80126948 *)a0)->unk5 + 1) & 1;

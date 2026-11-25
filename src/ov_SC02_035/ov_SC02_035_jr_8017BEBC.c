@@ -1770,7 +1770,7 @@ extern void func_8016A08C(s32 param_1);
 extern void func_8016A1CC(int param_1);
 extern void func_8016A290(s32 param_1, void *param_2, void *param_3);
 extern void (*D_801875F4[])(void);
-extern void func_8016A700(void *a0);
+extern void func_8016A700(Unkstruct_80126B58 *a0);
 extern s32 func_8016A73C(s32 arg0);
 extern void func_8016A8FC(s32 a0);
 extern void func_8016A890(s32 arg0);
@@ -1864,7 +1864,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80187808[])(void);
 extern void func_8016DF20(Unkstruct_80126B58 *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2832,7 +2832,7 @@ extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_Player
 extern u16 guess_GetPadPressed(s32 *a0);
 extern s16 D_80187F38[];
 extern SVECTOR guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-extern void func_8017D1D0(s32 param_1, s16 *param_2);
+extern void func_8017D1D0(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017D130(s32 a0) {
     SVECTOR sp10;
@@ -3782,7 +3782,7 @@ void func_8017EDC4(void) {
  * living in $s0 across the calls — signature and casts copied from it.
  */
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 #define SHARED_FN func_8017EDCC
@@ -6182,7 +6182,7 @@ void func_801822E8(void *a0) {
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_UpdateActorModelMatrix(s32 a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 func_80153BD8(s32 a0);

@@ -1865,7 +1865,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80188DA0[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -6162,7 +6162,7 @@ extern s32 guess_TickWaitTimer(s32 a0);
 extern s32 func_801829B0(s32 a0);
 extern s32 func_80182BAC(s32 a0, s32 a1);
 extern void guess_SetForwardVelocity(s32 a0, s32 a1);
-extern void func_80182908(s32);
+extern void func_80182908(Unkstruct_801202A0 *);
 
 void func_80181AE0(s32 a0) {
     s32 r;
@@ -6969,7 +6969,7 @@ s32 func_80182BAC(s32 a0, s32 a1) {
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 arg0);
 extern void guess_FreeActor(void *a0);
 

@@ -789,7 +789,7 @@ extern void func_80152714(s32 a0);
 extern void func_801526D4(s32 a0);
 extern void func_80152790(s32 a0);
 extern void (*D_801850D8[])(void);
-extern void func_8015282C(void *a0);
+extern void func_8015282C(Unkstruct_80126B58 *a0);
 extern void func_801528B0(s32 a0);
 extern void func_80152868(s32 a0);
 extern M2C_UNK D_801850C8;
@@ -825,7 +825,7 @@ extern void guess_EaseToSavedPosThenNextStep_4(s32 a0);
 extern void func_8015327C(s32 a0);
 extern void func_80153204(s32 *a0);
 extern void (*D_80185130[])(void);
-extern void func_80153320(void *a0);
+extern void func_80153320(Unkstruct_80126B58 *a0);
 extern void func_801533A4(s32 a0);
 extern void func_8015335C(s32 a0);
 extern void func_80153410(s32 *a0);
@@ -1368,7 +1368,7 @@ void func_80157D20(void *param_1, s32 param_2)
 }
 
 
-extern void func_80157DC4(void *a0);
+extern void func_80157DC4(Unkstruct_80126B58 *a0);
 extern void func_80157FC4(void *a0);
 #include "../shared/ov/func_80157D74.h"
 

@@ -1850,7 +1850,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8019665C[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2656,7 +2656,7 @@ extern void func_8017D464(void *a0);
 extern void func_8017D3CC(void);
 extern void (*D_80196DD8[])(void);
 extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
-extern void func_8017D5E4(s32 param_1, s16 *param_2);
+extern void func_8017D5E4(Unkstruct_80126948 *param_1, s16 *param_2);
 extern void (*D_80196DE0[])(void);
 extern void func_8017D894(void *a0);
 extern s32 func_8017DBF4(void);
@@ -3255,7 +3255,7 @@ extern s32 func_80184C04(s32 arg0, u16 arg1);
 
 void func_80181C98(s32 a0) {
     extern void func_8002AC00(s32 arg0);
-    extern s32 func_8002A04C(s32 arg0);
+    extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
     extern s32 func_8012C098(void *a0);
 
     switch (CAST_SIGN(u16, a0, 0x70) & 0xF) {

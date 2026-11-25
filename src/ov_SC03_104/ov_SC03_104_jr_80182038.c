@@ -1858,7 +1858,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8018DFF8[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2695,7 +2695,7 @@ extern void func_801811D8(void *a0);
 extern void (*D_8018E7EC[])(void);
 extern void func_80181404(void *a0);
 extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
-extern void func_801815DC(s32 param_1, s16 *param_2);
+extern void func_801815DC(Unkstruct_80126948 *param_1, s16 *param_2);
 extern void func_8013B7F4(void *a0, int a1);
 extern s32 func_801817A4(void);
 extern void (*D_80199DC0[])(void);
@@ -2996,7 +2996,7 @@ extern void guess_ShowObjectModel(u8 *a0);
 #undef SHARED_FN
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8012B200(u8 *a0);
 extern void guess_HideObjectModel(u8 *a0);
 extern void guess_FreeActor(void *a0);
@@ -3867,7 +3867,7 @@ extern u8 D_801C00B0;
 extern u8 D_801C00B1;
 extern u8 D_801C00B2;
 extern void func_80183AF4(void *a0);
-extern void func_80183B90(void *a0);
+extern void func_80183B90(Unkstruct_801202A0 *a0);
 extern void func_80183D54(s32 a0);
 
 void func_801839C0(void *a0)

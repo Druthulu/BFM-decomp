@@ -819,7 +819,7 @@ extern void guess_EaseToSavedPosThenNextStep_3(s32 a0);
 extern void func_80152FBC(s32 a0);
 extern void func_80152F44(s32 *a0);
 extern void (*D_80185698[])(void);
-extern void func_80153060(void *a0);
+extern void func_80153060(Unkstruct_80126B58 *a0);
 extern void func_801530E4(s32 a0);
 extern void func_8015309C(s32 a0);
 extern void func_80155440(s32 *a0);
@@ -1867,7 +1867,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80186C00[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2991,7 +2991,7 @@ void func_8017DFE0(void *a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017E174(s32 param_1, s16 *param_2);
+extern void func_8017E174(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017E01C(s32 a0) {
 
@@ -3783,7 +3783,7 @@ void func_8017F9C8(void *arg0) {
  * living in $s0 across the calls — signature and casts copied from it.
  */
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 #define SHARED_FN func_8017F9D0
@@ -4288,7 +4288,7 @@ void func_80180400(s32 s1)
 extern void func_801806B8(s32 a0);
 extern void func_80180918(s32 a0);
 extern s32 guess_TickWaitTimer(s32 a0);
-extern void func_80180754(void *a0);
+extern void func_80180754(Unkstruct_801202A0 *a0);
 
 extern s16 D_8019A9F8[];
 extern u8 D_8019DCF8;

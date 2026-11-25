@@ -1185,7 +1185,7 @@ extern s32 func_8015C128(s32 param_1);
 extern void func_8015C6A4(void);
 extern void func_8015C788(s32 a0);
 extern void func_8015C6AC(s32 *a0);
-extern void func_8015C714(void *a0);
+extern void func_8015C714(Unkstruct_80126B58 *a0);
 extern void guess_EnterState9(s32 *a0);
 extern void (*D_80187884[])(void);
 extern void func_8015C788(s32);
@@ -1854,7 +1854,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80188394[])(void);
 extern void func_8016DF20(Unkstruct_80126B58 *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2664,7 +2664,7 @@ extern void func_8017D464(void *a0);
 extern void func_8017D3CC(void);
 extern void (*D_80188B10[])(void);
 extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
-extern void func_8017D558(s32 param_1, s16 *param_2);
+extern void func_8017D558(Unkstruct_80126948 *param_1, s16 *param_2);
 extern void (*D_80188B18[])(void);
 extern void func_8017D6F0(void *a0);
 extern s32 func_8017DB68(void);
@@ -2924,7 +2924,7 @@ extern s32 func_80183FD0(s32 arg0, u16 arg1);
     }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 a0);
 extern s32 func_8012C098(void *param_1);
 

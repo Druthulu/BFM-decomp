@@ -1860,7 +1860,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8018A710[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2807,7 +2807,7 @@ extern s32 func_8012DF34(s32 a0, s32 a1, s32 a2);
 extern s32 func_8017EA48(s32 param_1);
 extern s32 func_8017EEA4(s32 a0);
 extern void func_8017EC90(s32 a0, s32 a1);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(void *param_1);
 extern void func_8017EE20(s32 arg0);
 extern s32 func_8017EE50(s32 arg0);
@@ -2990,7 +2990,7 @@ void func_80181F94(s32 arg0)
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
     extern s32 func_8012C098(void *param_1);
 #define SHARED_FN func_801820AC
 #include "../shared/ov/cls_8c68163eff80.h"
@@ -3168,7 +3168,7 @@ void func_801823BC(s32 a0)
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(void *param_1);
 
 void func_80182420(s32 arg0) {
@@ -3634,7 +3634,7 @@ extern void guess_RequestSound(s32 arg0, s32 arg1);
 #undef SHARED_FN
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 a0);
 extern s32 func_8012C098(void *param_1);
 

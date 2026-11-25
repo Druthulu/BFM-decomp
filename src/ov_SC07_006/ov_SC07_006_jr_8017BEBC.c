@@ -476,7 +476,7 @@ extern void func_80130AF0(int param_1);
 extern void func_80130D0C(s32 a0);
 extern void func_80131170(s32 p, s32 b, s32 c);
 extern void func_801312D0(s32 param_1, void *param_2);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_801319E0(s32 arg0);
 extern s32 guess_LookupIdValue(s32 *a0, s32 a1);
 extern int guess_HandleActorEventDefault(int a0, int a1);
@@ -2500,7 +2500,7 @@ extern void func_8016DBD8(Unkstruct_8011D030 *a0);
 extern void func_8016DA30(int param_1);
 extern void func_8016DEA4(Unkstruct_80126B58 *a0);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
@@ -3372,7 +3372,7 @@ void func_8017D0F4(void *a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017D4E4(s32 param_1, s16 *param_2);
+extern void func_8017D4E4(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017D130(s32 a0) {
 
@@ -3394,7 +3394,7 @@ void func_8017D130(s32 a0) {
 
 extern s16 *D_801F6098;
 extern Blk8_80126940_8018008C_SC07_006_8017BEBC D_801274E8;
-extern void func_8017D4E4(s32 param_1, s16 *param_2);
+extern void func_8017D4E4(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017D1D0(s32 param_1) {
     s16 sp10[3];

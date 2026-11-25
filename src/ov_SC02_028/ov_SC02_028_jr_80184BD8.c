@@ -1855,7 +1855,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8018E77C[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2688,7 +2688,7 @@ extern void func_8012A094(s32 a0);
 extern void func_8017F3E4(void *a0);
 extern void func_8017F0F0(void);
 extern void (*D_8018F20C[])(void);
-extern void func_8017F9AC(s32 param_1, s16 *param_2);
+extern void func_8017F9AC(Unkstruct_80126948 *param_1, s16 *param_2);
 extern void func_8017F558(s32 a0);
 extern void func_8017F794(s32 a0);
 extern void func_8017F844(s32 a0);
@@ -3292,7 +3292,7 @@ void func_80185C68(void) {
  * living in $s0 across the calls — signature and casts copied from it.
  */
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 #define SHARED_FN func_80185C70
@@ -3907,7 +3907,7 @@ void func_80186C2C(void *a0) {
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(void *param_1);
 
 /* $v0 at exit: result of func_8012C098 or lhu $v0, 0x88($s0) at ov_SC02_028:0x80186CF0; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x34, ov_SC02_028 objdump */

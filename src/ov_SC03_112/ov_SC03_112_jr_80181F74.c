@@ -1243,7 +1243,7 @@ extern int func_8015E0D4(int);
 extern void guess_SetTexAnimAndReleaseGrab(s32 a0);
 extern void func_8015DB6C(s32 a0);
 extern void func_8015DA90(s32 *a0);
-extern void func_8015DAF8(s32 *a0);
+extern void func_8015DAF8(Unkstruct_80126B58 *a0);
 extern void func_8015DB6C(s32);
 extern void func_8015DB34(s32 a0);
 extern void func_8015DCB8(s32 a0);
@@ -1860,7 +1860,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80188A60[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2721,7 +2721,7 @@ extern void func_8018062C(Unkstruct_801202A0 *a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8018063C(s32 param_1);
 extern void func_80180808(s32 param_1);
-extern void func_80180BE0(s32 arg0);
+extern void func_80180BE0(Unkstruct_801202A0 *arg0);
 extern void func_8018128C(s32 param_1);
 extern void func_801817E0(s32 param_1);
 extern void func_80181B7C(s32 param_1);
@@ -3086,7 +3086,7 @@ void func_8018276C(s32 param_1) {
 #undef SHARED_FN
 
 
-extern s32 func_8002A04C(s32);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(s32 a0);
 extern void func_8012E8C4(s32 a0);
 extern void func_80182858(s32);
@@ -3104,7 +3104,7 @@ void func_801827D0(s32 a0) {
 
 
 extern void func_80182A28(s32 arg0);
-    extern s32 func_8002A04C(s32 a0);
+    extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
     extern void func_80182858(s32 arg0);
     void func_80182820(s32 arg0) {
         func_80182A28(arg0);

@@ -3267,7 +3267,6 @@ func_80181900	src/ov_SC03_117/ov_SC03_117_jr_8017E6EC.c	DECL-ARITY	STRUCT-RETURN
 func_800132BC	src/800.c	DECL-PARAM	PENDING-TYPE: 1343 decl lines; arg0 s32 vs SVECTOR_800 *, arg1 s32 vs SVECTOR_800 * (typing waves T15/T22-T29)	T8	main:0x800132C4 lh $v0, 0x0($a0); main:0x800132C8 lh $v1, 0x0($a1)
 func_8001CC3C	src/800.c	DECL-PARAM	PENDING-TYPE: 1 decl lines; arg0 S800D21C4 * vs s32 (typing waves T15/T22-T29)	T8	main:0x8001CC44 addu $s0, $a0, $zero
 func_8001CE28	src/800.c	DECL-PARAM	PENDING-TYPE: 129 decl lines; arg0 Obj_8016AB6C * vs s32 (typing waves T15/T22-T29)	T8	main:0x8001CE30 addu $s0, $a0, $zero
-func_8002A04C	src/800.c	DECL-PARAM	PENDING-TYPE: 2 decl lines; arg0 struct S * vs s32 (typing waves T15/T22-T29)	T8	main:0x8002A054 lw $v0, 0x78($a0)
 func_8012BC60	src/shared/ov/func_8012BC60.h	DECL-PARAM	PENDING-TYPE: 1 decl lines; arg0 s32 vs struct Vec *, arg1 s32 vs struct Vec * (typing waves T15/T22-T29)	T8	ov_MAIN_012:0x8012BC68 lh $v0, 0x2($a0); ov_MAIN_012:0x8012BC6C lh $v1, 0x2($a1)
 func_80131E00	src/ov_SC03_108/ov_SC03_108_jr_8012ACE0.c	DECL-PARAM	PENDING-TYPE: 5 decl lines; arg0 s32 vs struct S80131E00 * (typing waves T15/T22-T29)	T8	ov_SC03_108:0x80131E08 sw $a1, 0xB0($a0)
 func_80131E00	src/ov_SC03_110/ov_SC03_110_jr_8012ACE0.c	DECL-PARAM	PENDING-TYPE: 5 decl lines; arg0 s32 vs struct S80131E00 * (typing waves T15/T22-T29)	T8	ov_SC03_110:0x80131E08 sw $a1, 0xB0($a0)

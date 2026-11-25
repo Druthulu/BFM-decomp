@@ -1866,7 +1866,7 @@ extern void func_8016DEA4(Unkstruct_80126B58 *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8018C99C[])(void);
 extern void func_8016DF20(Unkstruct_80126B58 *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -3779,7 +3779,7 @@ extern void (*D_8018D348[])(void);
 
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_80181BCC(s32 param_1, s16 *param_2);
+extern void func_80181BCC(Unkstruct_80126948 *param_1, s16 *param_2);
 
 
 void func_801817E0(s32 param_1) {
@@ -3806,7 +3806,7 @@ extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_Pl
 extern u16 guess_GetPadPressed(s32 *a0);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
-extern void func_80181BCC(s32 param_1, s16 *param_2);
+extern void func_80181BCC(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8018188C(s32 param_1) {
     extern s16 D_8018D35C[];
@@ -3869,7 +3869,7 @@ void func_8018188C(s32 param_1) {
 
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_80181BCC(s32 param_1, s16 *param_2);
+extern void func_80181BCC(Unkstruct_80126948 *param_1, s16 *param_2);
 
 
 void func_80181A68(s32 param_1) {
@@ -3892,7 +3892,7 @@ void func_80181A68(s32 param_1) {
 
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_80181BCC(s32 param_1, s16 *param_2);
+extern void func_80181BCC(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_80181B14(s32 param_1) {
     extern s16 D_8018D364[];
@@ -4818,7 +4818,7 @@ void func_80183778(void *arg0) {
  * living in $s0 across the calls — signature and casts copied from it.
  */
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 #define SHARED_FN func_80183780
@@ -5606,7 +5606,7 @@ extern void guess_ShowObjectModel(u8 *a0);
 #undef SHARED_FN
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 extern void func_8012B200(u8 *a0);
 extern void guess_HideObjectModel(u8 *a0);

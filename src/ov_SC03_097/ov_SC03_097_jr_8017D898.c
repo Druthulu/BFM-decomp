@@ -1840,7 +1840,7 @@ extern short func_8016CF04(s32 param_1, s32 param_2);
 extern void (*D_80189120[])(void);
 extern void func_8016D19C(void *a0);
 extern void (*D_80189128[])(void);
-extern void func_8016D428(void *a0);
+extern void func_8016D428(Unkstruct_80126B58 *a0);
 extern void func_8016D464(u8 *a0);
 extern void func_8016D4DC(s32 a0);
 extern void func_8016D5EC(s32 *a0);
@@ -1863,7 +1863,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_801891CC[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -3217,7 +3217,7 @@ void func_8017F2C8(void *a0) {
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s16 D_80189BC0[];
 extern Blk8_80126940_8017D6D0_8017F48C guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-extern void func_8017F53C(s32 param_1, s16 *param_2);
+extern void func_8017F53C(Unkstruct_80126948 *param_1, s16 *param_2);
 extern u16 guess_GetPadPressed(s32 *a0);
 
 void func_8017F304(s32 a0) {
@@ -3250,7 +3250,7 @@ void func_8017F304(s32 a0) {
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s16 D_80189BC4[];
 extern Blk8_80126940_8017D6D0_8017F48C guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
-extern void func_8017F53C(s32 param_1, s16 *param_2);
+extern void func_8017F53C(Unkstruct_80126948 *param_1, s16 *param_2);
 extern u16 guess_GetPadPressed(s32 *a0);
 
 void func_8017F3D4(s32 a0) {
@@ -3274,7 +3274,7 @@ void func_8017F3D4(s32 a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017F53C(s32 param_1, s16 *param_2);
+extern void func_8017F53C(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017F48C(s32 a0) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
@@ -3713,7 +3713,7 @@ extern u8 D_801AAAE0;
 extern u8 D_801AAAE1;
 extern u8 D_801AAAE2;
 extern void func_80180158(s32 a0);
-extern void func_801801F4(void *a0);
+extern void func_801801F4(Unkstruct_801202A0 *a0);
 extern void func_801803B8(s32 a0);
 
 void func_80180024(void *a0)

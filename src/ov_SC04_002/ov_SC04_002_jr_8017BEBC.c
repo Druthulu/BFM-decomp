@@ -1855,7 +1855,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8018B728[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -4793,7 +4793,7 @@ void func_8017FC5C(void *a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017FE28(s32 param_1, s16 *param_2);
+extern void func_8017FE28(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017FC98(s32 a0) {
 
@@ -5992,7 +5992,7 @@ extern void func_8002AC00(s32 arg0);
 
 
 extern void func_80165988(void);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 #define SHARED_FN func_801818DC
@@ -8051,7 +8051,7 @@ void func_801843D4(int param_1)
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(void *param_1);
 extern void guess_HideObjectModel(u8 *a0);
 
@@ -8302,7 +8302,7 @@ void func_801848D8(s32 arg0) {
 
 extern void (*D_801A95E0[])(void);
 extern s32 func_8012C044(s32 a0);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(void *param_1);
 extern void guess_HideObjectModel(u8 *a0);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
@@ -9359,7 +9359,7 @@ void func_801860F8(void *a0) {
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
     extern s32 func_8012C098(void *param_1);
 #define SHARED_FN func_8018612C
 #include "../shared/ov/cls_8c68163eff80.h"

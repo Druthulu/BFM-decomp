@@ -1861,7 +1861,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8018FC68[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -2671,7 +2671,7 @@ extern void func_801824C4(void);
 extern void func_8018255C(void);
 extern void func_801825F4(void);
 extern void (*D_801906FC[])(void);
-extern void func_80182B48(s32 param_1, s16 *param_2);
+extern void func_80182B48(Unkstruct_80126948 *param_1, s16 *param_2);
 extern void func_801828B8(s32 a0);
 extern void func_80182A98(s32 a0);
 extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
@@ -3196,7 +3196,7 @@ void func_801842FC(void *arg0) {
  * living in $s0 across the calls — signature and casts copied from it.
  */
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 #define SHARED_FN func_80184304

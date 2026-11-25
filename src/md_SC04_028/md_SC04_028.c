@@ -197,7 +197,7 @@ void func_801E800C(void *a0) {
 }
 
 
-extern void func_801E8070(s32 param_1, s16 *param_2);
+extern void func_801E8070(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_801E8048(s32 param_1) {
     extern s16 D_801274E8;

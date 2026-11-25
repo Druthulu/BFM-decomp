@@ -1860,7 +1860,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_801879F8[])(void);
 extern void func_8016DF20(Unkstruct_80126B58 *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -4753,7 +4753,7 @@ void func_8017EC08(void *a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017ED84(s32 param_1, s16 *param_2);
+extern void func_8017ED84(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017EC44(s32 a0) {
 
@@ -4777,7 +4777,7 @@ void func_8017EC44(s32 a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017ED84(s32 param_1, s16 *param_2);
+extern void func_8017ED84(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017ECE4(s32 a0) {
 
@@ -7507,7 +7507,7 @@ extern void guess_RequestSound(s32 arg0, s32 arg1);
 #include "common.h"
 
 extern void func_80165988(void);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 #define SHARED_FN func_80182FA8
@@ -7642,7 +7642,7 @@ void func_801831FC(s32 a0) {
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(void *param_1);
 extern void guess_HideObjectModel(u8 *a0);
 
@@ -7897,7 +7897,7 @@ void func_80183750(u8 *a0) {
  * idiom, used as a hint per law 1 (never copied its symbols). */
 
 extern s32 func_8012C044(s32 a0);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(void *param_1);
 extern void guess_HideObjectModel(u8 *a0);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);

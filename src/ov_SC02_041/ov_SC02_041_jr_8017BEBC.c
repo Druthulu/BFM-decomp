@@ -1194,7 +1194,7 @@ extern s32 func_8015C128(s32 param_1);
 extern void func_8015C6A4(void);
 extern void func_8015C788(s32 a0);
 extern void func_8015C6AC(s32 *a0);
-extern void func_8015C714(void *a0);
+extern void func_8015C714(Unkstruct_80126B58 *a0);
 extern void guess_EnterState9(s32 *a0);
 extern void (*D_801875F4[])(void);
 extern void func_8015C788(s32);
@@ -1837,7 +1837,7 @@ extern void func_8016C74C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern short func_8016CF04(s32 a0, s32 a1);
 extern void func_8016C83C(s32 a0);
 extern void (*D_8018803C[])(void);
-extern void func_8016CB84(void *a0);
+extern void func_8016CB84(Unkstruct_80126B58 *a0);
 extern short func_8016CF04(s32 param_1, s32 param_2);
 extern void (*D_80188058[])(void);
 extern void func_8016D19C(void *a0);
@@ -1865,7 +1865,7 @@ extern void func_8016DEA4(Unkstruct_80126B58 *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80188104[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -3646,7 +3646,7 @@ void func_8017E2B8(s32 a0) {
     extern s16 D_80188C80[];
     extern Blk8_80126940_8017E2B8 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern u16 guess_GetPadPressed(s32 *a0);
-    extern void func_8017E414(s32 param_1, s16 *param_2);
+    extern void func_8017E414(Unkstruct_80126948 *param_1, s16 *param_2);
     Blk8_80126940_8017E2B8 sp10;
     u8 t;
     s32 sel;
@@ -3673,7 +3673,7 @@ void func_8017E2B8(s32 a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_8017E414(s32 param_1, s16 *param_2);
+extern void func_8017E414(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_8017E374(s32 a0) {
 
@@ -4721,7 +4721,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 #undef SHARED_FN
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 extern void func_80165988(void);
 
@@ -4870,7 +4870,7 @@ after_switch:
 
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(void *param_1);
 extern void guess_HideObjectModel(u8 *a0);
 
@@ -5126,7 +5126,7 @@ void func_801803F0(void *a0) {
  * idiom, used as a hint per law 1 (never copied its symbols). */
 
 extern s32 func_8012C044(s32 a0);
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(void *param_1);
 extern void guess_HideObjectModel(u8 *a0);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
@@ -6865,7 +6865,7 @@ void func_80182AD4(s32 arg0) {
 }
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(void *param_1);
 
 #define SHARED_FN func_80182B08

@@ -1863,7 +1863,7 @@ extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_8018EDC0[])(void);
 extern void func_8016DF20(void *a0);
-extern void func_8016E3CC(s32 a0);
+extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
@@ -3876,7 +3876,7 @@ void func_801818B0(s32 a0) {
 //   the bound materialised first (`li $v0,-0x540 ; slt $v0,$v0,$v1`).
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_80181D30(s32 param_1, s16 *param_2);
+extern void func_80181D30(Unkstruct_80126948 *param_1, s16 *param_2);
 extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
 
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2)
@@ -3948,7 +3948,7 @@ void func_80181970(s32 a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_80181D30(s32 param_1, s16 *param_2);
+extern void func_80181D30(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_80181AA0(s32 a0) {
 
@@ -3975,7 +3975,7 @@ void func_80181AA0(s32 a0) {
 
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_80181D30(s32 param_1, s16 *param_2);
+extern void func_80181D30(Unkstruct_80126948 *param_1, s16 *param_2);
 extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
 
 void func_80181B50(s32 a0) {
@@ -4038,7 +4038,7 @@ void func_80181B50(s32 a0) {
 /* 8 bytes, align 2 -> lwl/lwr/swl/swr copy (cookbook §48-C2) */
 
 extern u16 guess_GetPadPressed(s32 *a0);
-extern void func_80181D30(s32 param_1, s16 *param_2);
+extern void func_80181D30(Unkstruct_80126948 *param_1, s16 *param_2);
 
 void func_80181C80(s32 a0) {
 
@@ -4784,7 +4784,7 @@ void func_80183454(void) {
  * living in $s0 across the calls — signature and casts copied from it.
  */
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 
 #define SHARED_FN func_8018345C
@@ -5589,7 +5589,7 @@ extern void guess_ShowObjectModel(u8 *a0);
 #undef SHARED_FN
 
 
-extern s32 func_8002A04C(s32 a0);
+extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8012B200(u8 *a0);
 extern void guess_HideObjectModel(u8 *a0);
 extern void guess_FreeActor(void *a0);
