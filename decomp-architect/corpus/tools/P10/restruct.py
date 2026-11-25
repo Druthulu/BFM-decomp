@@ -8959,14 +8959,25 @@ def t_shared_fn_decls(hdr, old, new, files, w, log, wide=None):
                 n, nf = n + len(edits), nf + 1
         log(f"shared decls {name}: {n} declaration parameter(s) respelled in {nf} file(s) ({len(incs)} includer(s))"
             + (f"; left {len(left)} {left[:3]}" if left else ""))
-    if far:     # T22.c6: a left prototype seen by a TU the unit compiles is a certain `conflicting types` -> the name-wide unit (t_name_unit,
-        inc = t_includers(w)   # T22.c4); one not seen is left and the compile judges it (c3; was c4/c5: every left -> t_name_unit, capped)
-        cus = {f for f in files if not f.endswith(".h")} | {t for f in files if f.endswith(".h") for t in inc.get(f, ())}
-        for name, rel in far:
-            if rel in cus or cus & set(inc.get(rel, ())):
+    if far:     # T22.c6: a left prototype seen by a TU the unit compiles and spelling a retyped parameter otherwise (a full list) is a certain
+        inc = t_includers(w)   # `conflicting types` -> the name-wide unit (t_name_unit, T22.c4); else (not seen, or `f()` / already the new
+        cus = {f for f in files if not f.endswith(".h")} | {t for f in files if f.endswith(".h") for t in inc.get(f, ())}   # type) it is
+        for name, rel in far:                                                     # left and the compile judges it (c3; was c4/c5: every
+            seen = rel in cus or bool(cus & set(inc.get(rel, ())))                # left -> t_name_unit, capped at 100/200)
+            clash = False
+            if seen:
+                text = files.get(rel) or (REPO / rel).read_text(errors="surrogateescape")
+                mk = dl.same_len_mask(text)
+                for (s, e, _, _, _, _) in decl_sites(mk, name):
+                    hm = re.search(r"\b" + re.escape(name) + r"\s*\(", mk[s:e])
+                    sp = _t_param_spans(mk, s + hm.end() - 1) if hm else None
+                    if sp and len(sp) == len(po) and any(text[sp[i][0]:sp[i][1]].strip() and ty(text[sp[i][0]:sp[i][1]]) != nt for i, _, nt, _ in diffs):
+                        clash = True
+            if clash:
                 wide.add(name)
             else:
-                log(f"shared decls {name}: {rel} left, not visible in the unit's TUs — judged as planned")
+                log(f"shared decls {name}: {rel} left, " + ("its declaration does not clash" if seen else "not visible in the unit's TUs")
+                    + " — judged as planned")
     return files
 
 
@@ -11076,12 +11087,16 @@ def type_selftest(ok):
                                {"func_N": [g4["ov2/no.c"]]}))
         als_4.update({g4["shared/np.h"]: ("ftbin", "otherbin"), g4["shared/mp.h"]: ("ftbin", "otherbin")})   # a src/shared header's reach
         Pv4, Pw4 = t_plan(f"{g4['shared/nb.h']}:SHARED_FN:a0"), t_plan(f"{g4['shared/mb.h']}:SHARED_FN:a0")   # (its includers' binaries)
+        (dirp / "shared/np.h").write_text("extern void func_N();\n")         # visible but unprototyped: no clash
+        Pu4 = t_plan(f"{g4['shared/nb.h']}:SHARED_FN:a0")
+        (dirp / "shared/np.h").write_text(G4["shared/np.h"])
         for h_ in ("shared/np.h", "shared/mp.h"):
             del als_4[g4[h_]]
-        ok("T T22.c6: a left prototype visible in a TU the unit compiles -> the name unit; one not visible -> planned as is, judged",
+        ok("T T22.c6: a left prototype visible in a TU the unit compiles and clashing -> the name unit; not visible or `f()` -> planned, judged",
            any(e[0] == "name unit" for e in Pv4["edits"]) and not Pw4["blocked"] and not any(e[0] == "name unit" for e in Pw4["edits"])
            and "void SHARED_FN(TTyp_A *a0)" in Pw4["files"].get(g4["shared/mb.h"], "") and g4["shared/mp.h"] not in Pw4["files"]
-           and any("mp.h left, not visible" in x for x in Pw4["log"]),
+           and any("mp.h left, not visible" in x for x in Pw4["log"])
+           and not Pu4["blocked"] and not any(e[0] == "name unit" for e in Pu4["edits"]) and any("does not clash" in x for x in Pu4["log"]),
            str(Pv4["edits"]) + str(Pv4["pending"]) + str(Pw4["edits"]) + str(Pw4["pending"]) + str(Pw4["log"])[-400:])
         _t_ext_idx = (_walk, {"func_N": [g4["shared/np.h"]]})
         _t_name_idx = (als_4, ({"func_N": {g4["shared/nb.h"]}}, {g4["shared/nb.h"]: {"func_N"}}, {"func_N": [g4["ov2/no.c"]]}))
