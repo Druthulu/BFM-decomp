@@ -1754,7 +1754,7 @@ extern void (*D_80184E44[])(void);
 extern void func_80169B80(void *a0);
 extern void func_80169E44(s32 a0);
 extern void (*D_80184E4C[])(void);
-extern void func_80169F00(void *a0);
+extern void func_80169F00(Unkstruct_80126B58 *a0);
 extern char D_80184DFC[];
 extern char D_80184DBC[];
 extern void func_80169F3C(int param_1);
