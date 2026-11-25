@@ -8,6 +8,8 @@ DECL-PARAM rows, seconds per phase). Commits only when every gate is green.
 
 Precondition (not run here): R22 green at HEAD, `delever_oracle.py --snapshot-baseline`, a control key IDENTICAL; `git status
 --short src include` empty (checked). Each step's output: <logs>/<label>_<step>.log (<logs> as tools/run.sh: .run/<phase>/logs).
+BEFORE numbers: a green commit stamps its AFTER numbers with the new HEAD (<logs>/type_batch_after.json); the next batch reuses
+them when HEAD matches and `git status` over src include config tools docs/struct-twins.md is empty, else recomputes (T22.c3).
 The gate step runs `struct_twins --gate --write-ratchet` once: green when no FAIL line other than `ratchet stale` (it never raises
 a row). Without --task the batch stops green before the commit (the tree left written).
 """
@@ -84,9 +86,14 @@ class Batch:
         self.info["dry"] = [l for l in out.splitlines() if l.startswith("group:")]
         if not os.path.exists(os.path.join(REPO, "build/sig_evidence/census.jsonl")):
             raise Red("before_sources: build/sig_evidence/census.jsonl missing: run `tools/sig_evidence.py -j 16` first")
-        _, out = self.run("before_sources", [PY, "tools/struct_twins.py", "--sources", "--check"])
-        self.info["sources before"] = [l for l in out.splitlines() if " cast sites " in l][:1]
-        self.run("before_gate", [PY, "tools/struct_twins.py", "--gate", "-j", "16"])
+        st = self.reusable()
+        if st:
+            self.info["sources before"] = st["sources"]
+            self.info["before"] = [f"reused: the AFTER numbers of {st['label']} at HEAD {st['head'][:10]} (sources --check, gate)"]
+        else:
+            _, out = self.run("before_sources", [PY, "tools/struct_twins.py", "--sources", "--check"])
+            self.info["sources before"] = [l for l in out.splitlines() if " cast sites " in l][:1]
+            self.run("before_gate", [PY, "tools/struct_twins.py", "--gate", "-j", "16"])
         _, out = self.run("write", R + ["--type-batch", a.keys, "--group", "file", "-j", str(a.j), "--write", "--label", a.label], ok_rc=(0, 1))
         self.info["write"] = [l for l in out.splitlines() if l.startswith("group:")]
         ch = self.changed()
@@ -137,6 +144,25 @@ class Batch:
                                                                    "config/ghidra/types", "docs/struct-twins.md", "config/lying_exceptions.tsv").split() if p]))
         self.run("commit", ["bash", "tools/commit_task.sh", a.task, a.msg, *paths])
         self.info["commit"] = [self.git("log", "-1", "--format=%h %s").strip()]
+        with open(self.stamp(), "w") as f:      # this batch's AFTER numbers are the next batch's BEFORE at this HEAD
+            json.dump({"head": self.git("rev-parse", "HEAD").strip(), "label": a.label, "sources": self.info["sources after"]}, f)
+
+    STAMP_CLEAN = ("src", "include", "config", "tools", "docs/struct-twins.md")
+
+    def stamp(self):
+        return os.path.join(self.logs, "type_batch_after.json")
+
+    def reusable(self):
+        """The last green batch's AFTER numbers when stamped at the current HEAD with a clean tree; else None (recompute)."""
+        try:
+            st = json.load(open(self.stamp()))
+        except (OSError, ValueError):
+            return None
+        if st.get("head") != self.git("rev-parse", "HEAD").strip() or not st.get("sources"):
+            return None
+        if self.git("status", "--short", *self.STAMP_CLEAN).strip():
+            return None
+        return st
 
     def ledger_summary(self):
         """The label's latest rung-T rows: verdicts, typed by kind, casts by form, kept, pending heads, walls, compile errors."""
