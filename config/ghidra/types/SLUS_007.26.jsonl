@@ -3578,6 +3578,7 @@
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017C8B0_2","base":"/bfm/RECT"}
 {"k":"type","kind":"struct","path":"/bfm/Unkstruct_8017CA80","size":88,"packed":false,"fields":[{"off":0,"len":24,"name":"pad0","type":"/bfm/u8[24]","comment":null},{"off":24,"len":4,"name":"unk18","type":"/bfm/s32","comment":null},{"off":28,"len":4,"name":"unk1C","type":"/bfm/s32","comment":null},{"off":32,"len":4,"name":"unk20","type":"/bfm/s32","comment":null},{"off":36,"len":44,"name":"pad24","type":"/bfm/u8[44]","comment":null},{"off":80,"len":2,"name":"unk50","type":"/bfm/s16","comment":null},{"off":82,"len":2,"name":"unk52","type":"/bfm/s16","comment":null},{"off":84,"len":2,"name":"unk54","type":"/bfm/s16","comment":null},{"off":86,"len":2,"name":"pad56","type":"/bfm/u8[2]","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017CBC8","base":"/bfm/DVECTOR"}
+{"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017CC48","base":"/bfm/Dst"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017CD9C_5","base":"/bfm/Unkstruct_8017FA5C"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017CDD8_2","base":"/bfm/Dst"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017CE58","base":"/bfm/Dst"}
@@ -3605,6 +3606,7 @@
 {"k":"type","kind":"struct","path":"/bfm/Unkstruct_8017D598_3","size":8,"packed":false,"fields":[{"off":0,"len":6,"name":"pad0","type":"/bfm/u8[6]","comment":null},{"off":6,"len":2,"name":"unk6","type":"/bfm/u16","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017D5C0_2","base":"/bfm/Unkstruct_8017FA5C"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017D5C0_3","base":"/bfm/Unkstruct_8017FA5C_2"}
+{"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017D5D4","base":"/bfm/Dst"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017D604","base":"/bfm/Unkstruct_8017FA5C"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017D604_2","base":"/bfm/Unkstruct_8017FA5C"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8017D604_3","base":"/bfm/Unkstruct_8017FA5C"}
