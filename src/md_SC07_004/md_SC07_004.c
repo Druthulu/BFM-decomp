@@ -99,7 +99,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void *a1);
 extern void func_8012AD44(s32 *a0, s16 a1);
 extern void guess_ApplyAccelAndVelocity(s32 a0);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012B200(u8 *a0);
 extern s32 func_8012B8A4(s16 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
@@ -3478,7 +3478,7 @@ void func_801A53F4(s32 *arg0)
 
 
 void func_801A5414(s32 param_1) {
-    extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+    extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
     extern void func_8012AD44(s32 *a0, s16 a1);
     extern void guess_RequestSound(s32 a0, s32 a1);
 
@@ -4594,7 +4594,7 @@ void func_801A6EF4(void *arg0) {
 
 
 extern void guess_ApplyAccelAndVelocity(s32 a0);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 extern s32 func_801439C0(u8 *a0);

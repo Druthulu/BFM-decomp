@@ -2211,7 +2211,7 @@ extern s32 func_801726AC(s32 *a0);
 extern s32 func_801726B8(s32 *a0);
 extern s32 func_801726C4(s32 *a0);
 extern s32 func_80172760(s32 a0);
-extern s32 func_80174650(s32);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void (*D_80127088)(void);
 extern s32 D_801270BC;
 extern s16 D_80126B0C;
@@ -2377,7 +2377,7 @@ extern void func_801745AC(s32 *a0);
 extern void func_80174604(void);
 extern void func_801745DC(void);
 extern void func_80174630(void);
-extern s32 func_80174650(s32 _arg0);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void func_80174674(void);
 extern void func_801746A4(void);
 extern s32 func_800CF8CC(void);
@@ -3560,7 +3560,7 @@ void func_8017EAF0(void *a0) {
 
 
 extern s32 func_8017F1AC(void *a0);
-extern s32 func_8012E778(s32 a0, s32 a1);
+extern s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 func_8017F010(s32 a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
@@ -4201,7 +4201,7 @@ void func_8017F914(s32 param_1) {
 
 /* callee spellings adopted from the ov_SC05_003 sibling TUs / src/shared canon (law 2) */
 extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);            /* canonical void; $v0 used -> cast at use site */
 extern void func_8012ADE4(u8 *a0);
 extern void func_80180E58(Unkstruct_801202A0 *a0);            /* same-TU INCLUDE_ASM neighbour */
@@ -4266,7 +4266,7 @@ void func_8017F9B4(s32 param_1) {
 
 /* callee spellings adopted verbatim from this TU (law 2) */
 extern s32  func_8012BDBC(s32 a0, s32 a1);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);            /* canonical void; $v0 used -> cast at use site */
 extern void func_8012ADE4(u8 *a0);
 extern s32  guess_TurnStepToTarget(s32 arg0, s32 arg1);
@@ -4295,7 +4295,7 @@ void func_8017FB9C(s32 param_1) {
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 func_80134510(s32 arg);
-extern void func_80180D70(Unkstruct_801202A0 *a0, s32 a1);
+extern void func_80180D70(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
@@ -4329,7 +4329,7 @@ extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void func_80180E34(s32 arg0);
 extern s32 func_801808E8(s32 a0, void *a1, s32 a2, s32 a3);
 extern void func_80180CE8(s32 a0, s32 a1, s32 a2);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 
 extern u8 D_800D3918[];
 extern u8 D_801A45C4[];
@@ -4363,7 +4363,7 @@ void func_8017FD08(s32 a0) {
 extern s32 D_801A4534[];
 extern s32 D_801A9620;
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 
 void func_8017FDC0(a0)
@@ -4422,7 +4422,7 @@ s32 arg0;
 extern s32 D_801A9620;
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void *D_801A4524;
 extern u8 D_801A45DC[];
 
@@ -4476,7 +4476,7 @@ extern s32  func_801808E8(s32 a0, void *a1, s32 a2, s32 a3);
 extern s32 func_80180C44(Unkstruct_801202A0 *a0, void *a1, s32 a2);
 
 extern void func_8012B21C(void *a0);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32  guess_YawToPoint(void *a0, void *a1);
 extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern s32 func_8012CBA4(s32 a0);
@@ -5000,7 +5000,7 @@ s32 func_80180C44(Unkstruct_801202A0 *a0, void *a1, s32 a2) {
 
 
 
-extern void func_80180D70(Unkstruct_801202A0 *a0, s32 a1);
+extern void func_80180D70(Unkstruct_801202A0 *a0, SVECTOR *a1);
 
 void func_80180CE8(s32 a0, s32 a1, s32 a2) {
     s32 s1;

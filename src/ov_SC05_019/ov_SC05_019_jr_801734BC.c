@@ -2220,7 +2220,7 @@ extern s32 func_801726AC(s32 *a0);
 extern s32 func_801726B8(s32 *a0);
 extern s32 func_801726C4(s32 *a0);
 extern s32 func_80172760(s32 a0);
-extern s32 func_80174650(s32);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void (*D_80127088)(void);
 extern s32 D_801270BC;
 extern s16 D_80126B0C;

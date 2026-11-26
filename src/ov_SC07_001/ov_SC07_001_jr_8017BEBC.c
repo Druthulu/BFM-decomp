@@ -2216,7 +2216,7 @@ extern s32 func_801726AC(s32 *a0);
 extern s32 func_801726B8(s32 *a0);
 extern s32 func_801726C4(s32 *a0);
 extern s32 func_80172760(s32 a0);
-extern s32 func_80174650(s32);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void (*D_80127088)(void);
 extern s32 D_801270BC;
 extern s16 D_80126B0C;
@@ -2382,7 +2382,7 @@ extern void func_801745AC(s32 *a0);
 extern void func_80174604(void);
 extern void func_801745DC(void);
 extern void func_80174630(void);
-extern s32 func_80174650(s32 _arg0);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void func_80174674(void);
 extern void func_801746A4(void);
 extern s32 func_800CF8CC(void);
@@ -3304,7 +3304,7 @@ extern void func_8012B0B4(u32 *a0, s32 a1, s32 a2);
 extern s32 func_8012B8A4(s16 *a0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern u8 D_80126B5C;
 extern u8 D_800D3918[];
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
@@ -3959,7 +3959,7 @@ extern s32  guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32  rand(void);
 
 void func_8017F834(void *param_1) {

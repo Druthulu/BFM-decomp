@@ -104,7 +104,7 @@ void func_80188E3C(s32 a0) {
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 D_801960B4[];
 
 void func_80189050(s32 param_1) {
@@ -2877,7 +2877,7 @@ void func_8018C7B8(s32 a0) {
 
 #include "common.h"
 
-extern s32 func_8012E778(s32 a0, s32 a1);
+extern s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8012BD14(s32 a0);
 extern s32 rcos(s32 a0);
@@ -2995,7 +2995,7 @@ void func_8018CA64(s32 s0) {
 
 extern s32 D_801E2900;
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 
 void func_8018CAC4(void *a0) {
@@ -3041,7 +3041,7 @@ void *a0;
 #include "common.h"
 
 extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8018DAA8(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 guess_DistSqToPlayer(s32 a0);
@@ -3212,7 +3212,7 @@ void func_8018CEB0(void *a0) {
 #include "common.h"
 
 extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8018DAA8(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 guess_DistSqToPlayer(s32 a0);
@@ -3308,7 +3308,7 @@ void func_8018CFF4(void *a0)
 #include "common.h"
 
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 D_801E29F8;

@@ -2215,7 +2215,7 @@ extern s32 func_801726AC(s32 *a0);
 extern s32 func_801726B8(s32 *a0);
 extern s32 func_801726C4(s32 *a0);
 extern s32 func_80172760(s32 a0);
-extern s32 func_80174650(s32);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void (*D_80127088)(void);
 extern s32 D_801270BC;
 extern s16 D_80126B0C;
@@ -2381,7 +2381,7 @@ extern void func_801745AC(s32 *a0);
 extern void func_80174604(void);
 extern void func_801745DC(void);
 extern void func_80174630(void);
-extern s32 func_80174650(s32 _arg0);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void func_80174674(void);
 extern void func_801746A4(void);
 extern s32 func_800CF8CC(void);
@@ -4168,7 +4168,7 @@ void func_8017F140(s32 a0) {
 void func_8017F2E8(s32 param_1)
 {
     extern void func_801808B4(s32 a0);
-    extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+    extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8012CBA4(s32 a0);
     extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
@@ -4311,7 +4311,7 @@ void func_8017F640(s32 param_1)
 {
     extern void func_801808B4(s32 a0);
     extern s32 func_8012BDBC(s32 a0, s32 a1);
-    extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+    extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8012CBA4(s32 a0);
     extern void func_8012ADE4(u8 *a0);
 
@@ -4370,7 +4370,7 @@ extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerP
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012B77C(s32 out, s32 from, s32 to);
 
 #define SHARED_FN func_8017F788

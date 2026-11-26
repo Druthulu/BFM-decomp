@@ -2211,7 +2211,7 @@ extern s32 func_801726AC(s32 *a0);
 extern s32 func_801726B8(s32 *a0);
 extern s32 func_801726C4(s32 *a0);
 extern s32 func_80172760(s32 a0);
-extern s32 func_80174650(s32);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void (*D_80127088)(void);
 extern s32 D_801270BC;
 extern s16 D_80126B0C;
@@ -2377,7 +2377,7 @@ extern void func_801745AC(s32 *a0);
 extern void func_80174604(void);
 extern void func_801745DC(void);
 extern void func_80174630(void);
-extern s32 func_80174650(s32 _arg0);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void func_80174674(void);
 extern void func_801746A4(void);
 extern s32 func_800CF8CC(void);
@@ -5983,7 +5983,7 @@ void func_80181574(s32 a0) {
 
 extern s32 func_8012C044(void*);
 extern u32 D_801A8F78[];
-extern void func_80182CE8(void *a0);
+extern void func_80182CE8(Unkstruct_801202A0 *a0);
 
 void func_8018176C(s32 a0) {
     s32 *s0 = (s32 *)a0;
@@ -6161,7 +6161,7 @@ extern s32 func_8012BD3C(s32 a0, s32 a1, s32 a2);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_801829B0(s32 a0);
 extern s32 func_80182BAC(s32 a0, s32 a1);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80182908(Unkstruct_801202A0 *);
 
 void func_80181AE0(s32 a0) {
@@ -6197,7 +6197,7 @@ extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 func_8012BDBC(s32 a0, s32 a1);
 extern s32 func_801829B0(s32 a0);
 extern s32 func_80182BAC(s32 a0, s32 a1);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_80181BB8(s32 a0) {
     s32 r;
@@ -6622,7 +6622,7 @@ void func_8018244C(s32 a0) {
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern void func_80130D48(s32 a0);
-extern void func_80182CE8(void *a0);
+extern void func_80182CE8(Unkstruct_801202A0 *a0);
 
 void func_801824A8(s32 a0) {
     s32 v0;
@@ -6700,7 +6700,7 @@ void func_80182530(s32 param_1) {
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern void func_80130D48(s32 a0);
-extern void func_80182CE8(void *a0);
+extern void func_80182CE8(Unkstruct_801202A0 *a0);
 
 void func_80182600(s32 a0)
 {
@@ -6858,7 +6858,7 @@ s32 func_801829B0(s32 arg0) {
     extern s32 func_8012CBA4(s32 a0);          /* TU spelling, :5685 */
     extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1); /* TU spelling, :5692 */
     extern void func_8012ADE4(u8 *a0);         /* TU spelling, :5688 */
-    extern void func_80182CE8(void *a0);         /* TU spelling, :5107 */
+    extern void func_80182CE8(Unkstruct_801202A0 *a0);         /* TU spelling, :5107 */
     extern s32 func_8012BC60(VECTOR *a0, VECTOR *a1);  /* sibling-TU house form */
     extern s32 func_8012B6D4(s16 *a0, s16 *a1);
     extern void func_8012B0B4(u32 *a0, s32 a1, s32 a2);
@@ -7096,7 +7096,7 @@ extern s32 rsin(s32 a0);
 void func_80182FB4(s32 param_1)
 {
     extern void func_80184580(s32 a0);
-    extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+    extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8012CBA4(s32 a0);
     extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
@@ -7239,7 +7239,7 @@ void func_8018330C(s32 param_1)
 {
     extern void func_80184580(s32 a0);
     extern s32 func_8012BDBC(s32 a0, s32 a1);
-    extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+    extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8012CBA4(s32 a0);
     extern void func_8012ADE4(u8 *a0);
 
@@ -7299,7 +7299,7 @@ extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerP
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012B77C(s32 out, s32 from, s32 to);
 
 #define SHARED_FN func_80183454

@@ -3,7 +3,7 @@
 extern s16 D_80126B30;
 extern s32 func_80171CC4(void *a0, void *a1);
 extern void func_80171A1C(u8 *a0);
-extern s32 func_80174650(s32);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 void func_80172844(u8 *a0) {
     if (func_80171CC4(a0, &D_80126B30)) {
         func_80171A1C(a0);

@@ -209,7 +209,7 @@ void func_80183630(s32 a0) {
     extern s32 func_80183954(s32 a0);
     extern s32 func_80183B30(s32 a0, s32 a1);
     extern s32 func_80183994(s32 a0, s32 a1);
-    extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+    extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
     extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
     extern s32 func_8012CBCC(s32 a0);
     extern s32 func_8012CC1C(s32 arg0, s32 arg1);
@@ -1410,7 +1410,7 @@ void func_80185268(short *a0)
  * func_80185480 / func_801854DC (lines 9519 / 9534) already do. */
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_801852B0(s32 a0)
 {
@@ -1492,7 +1492,7 @@ void func_80185388(void *a0) {
 
 
 extern s32 func_80185548(s32 a0);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_801853CC(s32 a0) {
     u16 v1 = ((Unkstruct_801202A0 *)a0)->unk34.u;
@@ -3805,7 +3805,7 @@ void func_80188554(s32 param_1) {
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void Square0(s32 *a0, s32 *a1);
 extern s32 func_8012BD3C(s32 a0, s32 a1, s32 a2);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);            /* canonical void */
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012ADE4(u8 *a0);
@@ -3987,7 +3987,7 @@ extern void func_80142414(s32 a0, s16 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012ADE4(u8 *a0);

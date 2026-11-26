@@ -402,7 +402,7 @@ void func_801A072C(s32 arg0) {
 
 extern s32  rand(void);
 extern s32  func_8012BA10(s32 a0, s32 a1);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_801A2658(s32 a0, s32 a1);
 extern void func_8013C9C4(void *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -496,7 +496,7 @@ void func_801A0940(void *a0) {
 INCLUDE_RODATA("asm/md_SC07_003/nonmatchings/md_SC07_003", D_801A00D8);
 
 extern s32  func_8012BA10(s32 a0, s32 a1);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0); /* canonical void; return read via fn-ptr cast */
 extern void func_8012ADE4(u8 *a0);
 extern void func_801A2658(s32 a0, s32 a1);
@@ -1430,7 +1430,7 @@ void func_801A1B28(s32 arg0) {
 
 extern void func_801A28AC(s32 arg0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void *a1);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 
 extern u8 D_801F0798[];
 extern u8 D_801F0840[];
@@ -1501,7 +1501,7 @@ void func_801A1E30(s32 a0) {
 #include "common.h"
 
 extern void guess_ZeroMemory(s8 *a0, s32 a1);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_800D0C48(s32 a0);
 extern s32 func_80178B18(s32 a0, s32 a1);
 extern void func_8017C068(void);

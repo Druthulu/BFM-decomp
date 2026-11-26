@@ -1229,7 +1229,7 @@ extern s32 func_8015CD20(s32 arg0);
 extern void func_8015CF24(s32 a0);
 extern void func_8015D01C(int param_1);
 extern void func_8015CF58(s32 *param_1);
-extern void func_8015CFC0(s32 *a0);
+extern void func_8015CFC0(Unkstruct_80126B58 *a0);
 extern void func_8015CFFC(void);
 extern void func_8015D01C(int param_1);
 extern void (*D_801887B8[])(void *);
@@ -2481,7 +2481,7 @@ extern void func_80173220(void *a0);
 extern void guess_StartPadVibration(void *a0);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void func_80171A1C(u8 *a0);
-extern s32 func_80174650(s32);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern M2C_UNK D_80189694;
 
 void func_80173220(void * arg0)

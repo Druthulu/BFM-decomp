@@ -230,7 +230,7 @@ extern int rsin(int a0);
 extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern void guess_SetLocalVelocity(s32 a0, s32 a1);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern void func_8012B21C(void *a0);
@@ -373,7 +373,7 @@ extern s32 func_8012E57C(s32 a0, s32 a1);
 extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 extern void func_8012E688(s32 param_1, u16 param_2, u16 param_3);
-extern s32 func_8012E778(int param_1, int param_2);
+extern s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2);
 extern void guess_ShowObjectModel(u8 *a0);
 extern void guess_HideObjectModel(u8 *a0);
 extern void func_8012E8C4(u8 *a0);
@@ -3237,7 +3237,7 @@ extern void func_80173220(void *a0);
 extern void guess_StartPadVibration(void *a0);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void func_80171A1C(u8 *a0);
-extern s32 func_80174650(s32);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 
 void func_80173220(void * arg0)
 {

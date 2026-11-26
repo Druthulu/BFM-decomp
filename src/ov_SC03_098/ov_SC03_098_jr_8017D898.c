@@ -784,7 +784,7 @@ extern void func_8015BF48(s32 *a0);
 extern void func_80152500(int param_1);
 extern void func_801525F4(s32 a0);
 extern void (*D_80187094[])(void);
-extern void func_80152698(void *a0);
+extern void func_80152698(Unkstruct_80126B58 *a0);
 extern void func_80152714(s32 a0);
 extern void func_801526D4(s32 a0);
 extern void func_80152790(s32 a0);
@@ -2209,7 +2209,7 @@ extern s32 func_801726AC(s32 *a0);
 extern s32 func_801726B8(s32 *a0);
 extern s32 func_801726C4(s32 *a0);
 extern s32 func_80172760(s32 a0);
-extern s32 func_80174650(s32);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void (*D_80127088)(void);
 extern s32 D_801270BC;
 extern s16 D_80126B0C;
@@ -2375,7 +2375,7 @@ extern void func_801745AC(s32 *a0);
 extern void func_80174604(void);
 extern void func_801745DC(void);
 extern void func_80174630(void);
-extern s32 func_80174650(s32 _arg0);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void func_80174674(void);
 extern void func_801746A4(void);
 extern s32 func_800CF8CC(void);
@@ -4209,7 +4209,7 @@ void func_80180EBC(s32 a0) {
 
 extern s32 rsin(s32 a0);
 extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern void func_8012ADE4(u8 *a0);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
@@ -4439,7 +4439,7 @@ void func_801816AC(s32 a0) {
     extern s32 rand(void);
     extern s32 func_80181F88(void *a0, s32 a1, s32 a2, s32 a3);
     extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-    extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+    extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 
     s32 m;
     s32 i;

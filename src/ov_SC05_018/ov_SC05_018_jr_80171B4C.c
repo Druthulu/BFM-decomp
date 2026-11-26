@@ -2480,7 +2480,7 @@ extern void func_80173220(void *a0);
 extern void guess_StartPadVibration(void *a0);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void func_80171A1C(u8 *a0);
-extern s32 func_80174650(s32);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern M2C_UNK D_80189EAC;
 
 void func_80173220(void * arg0)

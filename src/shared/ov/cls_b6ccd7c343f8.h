@@ -3,7 +3,7 @@
 void SHARED_FN(s32 param_1)
 {
     extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-    extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+    extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 
     guess_ClearVelocityAndSetGravity(param_1);
     guess_SetForwardVelocity(param_1, 0xFFFD8000);

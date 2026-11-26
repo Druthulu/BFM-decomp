@@ -3,7 +3,7 @@
 extern void func_80171A1C(u8 *a0);
 extern void func_80147060(u8 *a0);
 extern void guess_SetAnim(s32 a0, s32 a1);
-extern s32 func_80174650(s32);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern s16 D_80126B30;
 void func_801730FC(Unkstruct_80126B58 *a0) {
     if (a0->unkB8.u & 0x8000) {

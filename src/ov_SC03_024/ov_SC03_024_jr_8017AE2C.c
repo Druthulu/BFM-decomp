@@ -2213,7 +2213,7 @@ extern s32 func_801726AC(s32 *a0);
 extern s32 func_801726B8(s32 *a0);
 extern s32 func_801726C4(s32 *a0);
 extern s32 func_80172760(s32 a0);
-extern s32 func_80174650(s32);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void (*D_80127088)(void);
 extern s32 D_801270BC;
 extern s16 D_80126B0C;
@@ -2379,7 +2379,7 @@ extern void func_801745AC(s32 *a0);
 extern void func_80174604(void);
 extern void func_801745DC(void);
 extern void func_80174630(void);
-extern s32 func_80174650(s32 _arg0);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void func_80174674(void);
 extern void func_801746A4(void);
 extern s32 func_800CF8CC(void);
@@ -2603,7 +2603,7 @@ extern s32 func_8017AE08(void);
 
 
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 guess_SnapActorToGround(u8 *a0);
 extern s32 guess_YawToPoint(void *a0, void *a1);
@@ -3326,7 +3326,7 @@ void func_8017BEE4(void *a0) {
 
 extern s32 func_801810D8(void);
 extern void func_80171A1C(u8 *a0);
-extern s32 func_80174650(s32);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 
 void func_8017BF58(void *a0) {
     s32 v0;
@@ -3359,7 +3359,7 @@ void func_8017BFC8(void *a0) {
 
 extern s32 func_801810A4(void);
 extern void func_80171A1C(u8 *a0);
-extern s32 func_80174650(s32 a0);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 
 void func_8017C03C(void *a0) {
     s32 s0 = (s32)a0;
@@ -4526,7 +4526,7 @@ extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void func_80147060(u8 *a0);
 extern void guess_SetGameFlag(s32 a0, s32 a1);
 extern void func_80029514(s32 a0);
-extern s32 func_80174650(s32 a0);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void func_80171A1C(u8 *a0);
 extern s16 D_80126B3A;
 extern s16 D_8011F9C8;

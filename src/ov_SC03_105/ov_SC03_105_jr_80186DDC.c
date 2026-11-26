@@ -2211,7 +2211,7 @@ extern s32 func_801726AC(s32 *a0);
 extern s32 func_801726B8(s32 *a0);
 extern s32 func_801726C4(s32 *a0);
 extern s32 func_80172760(s32 a0);
-extern s32 func_80174650(s32);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void (*D_80127088)(void);
 extern s32 D_801270BC;
 extern s16 D_80126B0C;
@@ -2377,7 +2377,7 @@ extern void func_801745AC(s32 *a0);
 extern void func_80174604(void);
 extern void func_801745DC(void);
 extern void func_80174630(void);
-extern s32 func_80174650(s32 _arg0);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void func_80174674(void);
 extern void func_801746A4(void);
 extern s32 func_800CF8CC(void);
@@ -2708,7 +2708,7 @@ extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);            /* 
 extern s32  rand(void);                       /* TU:958 / TU:3187 */
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);            /* fleet modal x1069 */
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);          /* fleet modal x2791 */
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);            /* fleet modal x1749 */
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);            /* fleet modal x1749 */
 extern s32  func_8012B77C(s32 out, s32 from, s32 to); /* fleet modal x83+ */
 extern u8  D_80126B5C;      /* TU:362 -- scalar u8, s32 view at the use site (camera X) */
 extern s32 D_80126B64;      /* project-canonical decl (camera Z)                        */

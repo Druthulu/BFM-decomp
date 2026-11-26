@@ -2213,7 +2213,7 @@ extern s32 func_801726AC(s32 *a0);
 extern s32 func_801726B8(s32 *a0);
 extern s32 func_801726C4(s32 *a0);
 extern s32 func_80172760(s32 a0);
-extern s32 func_80174650(s32);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void (*D_80127088)(void);
 extern s32 D_801270BC;
 extern s16 D_80126B0C;
@@ -2379,7 +2379,7 @@ extern void func_801745AC(s32 *a0);
 extern void func_80174604(void);
 extern void func_801745DC(void);
 extern void func_80174630(void);
-extern s32 func_80174650(s32 _arg0);
+extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void func_80174674(void);
 extern void func_801746A4(void);
 extern s32 func_800CF8CC(void);
@@ -2603,7 +2603,7 @@ extern s32 func_8017AE08(void);
 
 
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
-extern void guess_SetForwardVelocity(s32 a0, s32 a1);
+extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 guess_SnapActorToGround(u8 *a0);
 extern s32 guess_YawToPoint(void *a0, void *a1);
@@ -4021,7 +4021,7 @@ extern s32  guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32
 extern int  func_80178970(void);                                                    /* TU line 2538 */
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);                                                  /* TU line 2621 */
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);                                       /* TU line 3444 */
-extern s32  func_8012E778(s32 param_1, s32 param_2);                                /* TU line 3665 */
+extern s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2);                                /* TU line 3665 */
 /* The TU declares func_801439C0 BELOW this splice point (line 3667) as s32(s32); the
    engine-core form is void(u8*).  cc1 reported `conflicting types for func_801439C0`.
    Conform to the TU's declaration VERBATIM and push the disagreement to the USE SITE
@@ -4328,7 +4328,7 @@ void func_8017D474(s32 a0)
 
 
 extern s32 func_80178B18(s32 param_1, s32 param_2);
-extern s32 func_8012E778(s32 param_1, s32 param_2);
+extern s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 func_801439C0(s32 a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
