@@ -267,7 +267,7 @@ void func_800CD198(void *a0) {
 
 extern s32 func_80146578(void);
 extern void func_8001CC3C(s32, void *, s32, s32);
-extern void guess_TransformPosByObjMatrix(s32, s32);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *, s32);
 extern void func_800CD5EC(void *);
 extern void func_800CD834(void *);
 extern void guess_SetMoveVector(void *, void *);
@@ -453,7 +453,7 @@ void func_800CD5EC(void *a0) {
 
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
-extern void func_80015A2C(s32 a0, VECTOR *a1);
+extern void func_80015A2C(SVECTOR *a0, VECTOR *a1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void func_80015954(s32 a0, s32 a1);
 

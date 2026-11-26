@@ -2839,7 +2839,7 @@ void func_80141C0C(s32 param_1)
 //   ==0 arm (matches the load2-reused-as-$v1 ordering).
 
 extern void (*D_80187F40[])(void);
-extern void guess_FreeActor(void *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 void func_801424E4(short *param_1) {
     short sVar1;
@@ -2888,7 +2888,7 @@ extern s32 guess_AllocModelObject(void);
 extern s32 func_8012C1DC(s32 a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void guess_FreeActorDuringSpawn(void *a0);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 D_80187F34;
 
 void func_80142608(s32 param_1)
@@ -2930,7 +2930,7 @@ ad50:
 #include "../shared/ov/cls_3ec3edde387d.h"
 #undef SHARED_FN
 
-extern void guess_FreeActor(void *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 #include "../shared/ov/func_80142778.h"
 
@@ -3376,8 +3376,8 @@ void func_80143C98(void *a0)
 
 extern MatEntry D_80188478[];
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 guess_TickWaitTimer(s32 a0);
-extern void guess_FreeActor(void *a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 void func_80143D28(s32 param_1) {
 
@@ -3507,8 +3507,8 @@ extern void guess_ZeroMemory(void *a0, s32 a1);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
 extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
-extern void guess_ApplyAccelAndVelocity(s32 a0);
-extern void guess_FreeActor(void *a0);
+extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 D_80188448;
 
 void func_80144458(void *arg0) {

@@ -3,7 +3,7 @@
 extern s32 func_8012CBF4(s32 a0);
 extern void func_801319E0(int);
 extern int guess_HandleActorEventDefault(int, int);
-extern int guess_TickWaitTimer(int);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 guess_CallActorEventHandler(int);
 void func_80130514(int param_1)
 {

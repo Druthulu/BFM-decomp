@@ -147,7 +147,7 @@ extern void func_80146DF8(s32 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
 extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(s32 a0);
 extern void func_80015954(s32 a0, s32 a1);
-extern void guess_TransformPosByObjMatrix(s32 a0, s32 a1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_80146F58(s32 a0, s32 a1);
 extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s16 func_8012A68C(void);
@@ -314,7 +314,7 @@ extern s32 func_80149284(s32 *a0, s32 a1);
 extern void guess_ObjRotTransSV(s32 arg0);
 extern void func_80149290(s32 a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void guess_TransformPosByObjMatrix(s32 arg0, s32 arg1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
 extern void func_8012F038(int param_1, short *param_2, short *param_3);
 extern void func_8014942C(s32 arg0);
@@ -1131,7 +1131,7 @@ extern void func_801599E0(void *a0);
 extern void func_80159A18(void);
 extern void func_80159BE4(s32);
 extern void func_80159B08(s32 *a0);
-extern void func_80159B70(void *a0);
+extern void func_80159B70(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void * a0);
 extern void (*D_80185198[])(void);
 extern void func_80159BAC(s32 a0);
@@ -1243,7 +1243,7 @@ extern void func_8015D57C(s32 arg0);
 extern s32 func_80161B18(void *a0);
 extern s32 func_80161B84(void *a0);
 extern void guess_SetAnim(int, int);
-extern void guess_TransformPosByObjMatrix(int, int);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern unsigned char D_80185294[];
 extern void func_8015D5E8(int param_1);
 extern int func_8015E0D4(int);
@@ -1340,7 +1340,7 @@ extern s32 func_8015F7D4(s32 a0);
 extern void func_8015F7A0(s32 *arg0);
 extern void func_8015F810(s32 *a0);
 extern void guess_SetState(s32 *, s16);
-extern void func_80159B70(void *);
+extern void func_80159B70(Unkstruct_80126B58 *);
 extern void func_8015F89C(void *arg0);
 extern void func_8015F948(s32 *param_1);
 extern void func_8015F9A4(void *arg0);
@@ -1871,9 +1871,9 @@ extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
-extern void func_8016E460(void *a0, void *a1);
+extern void func_8016E460(Unkstruct_801202A0 *a0, void *a1);
 extern void func_8016E358(void *a0);
-extern void func_8016E460(void *arg0, void *arg1);
+extern void func_8016E460(Unkstruct_801202A0 *arg0, void *arg1);
 extern void (*D_80185D40[])(void);
 extern void func_8016E5B8(void *a0);
 extern void func_8016E5F4(s32 arg0);
@@ -2083,7 +2083,7 @@ extern void func_801708B0(void *a0);
 extern u8 D_800D5DA8;
 extern void func_8017084C(s32 a0);
 extern u8 D_800D5A34[];
-extern void func_80170AD8(void *a0);
+extern void func_80170AD8(Unkstruct_80126B58 *a0);
 extern void func_80171904(s32 a0);
 extern void func_80170B48(int a0);
 extern void func_80170928(void);
@@ -2518,7 +2518,7 @@ extern void func_80178744(s32 a0, s32 a1);
 extern void func_80178840(int param_1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
-extern void guess_UpdateActorModelMatrix(s32 a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
 extern s32 func_801789AC(s32 arg0);
 extern s16 D_801A1270;
@@ -2604,7 +2604,7 @@ extern s32 func_8017AE08(void);
 
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_SetForwardVelocity(s32 a0, s32 a1);
-extern void guess_ApplyAccelAndVelocity(s32 a0);
+extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 guess_SnapActorToGround(u8 *a0);
 extern s32 guess_YawToPoint(void *a0, void *a1);
 extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
@@ -3936,7 +3936,7 @@ void func_8017DE68(void *a0) {
 }
 
 
-extern s32 func_8012AD50(void*);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_8017DEA4
 #include "../shared/ov/cls_7a77436ed05c.h"
 #undef SHARED_FN
@@ -4078,7 +4078,7 @@ extern s32 D_801A1094;
 extern void func_8017E840(void *a0);
 extern void func_8017E6A4(s32 param_1);
 extern void func_8017EAE4(s32);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 void func_8017E354(s32 param_1) {
     s32 var_s0;
@@ -4469,12 +4469,12 @@ extern s32 D_801A10A8;
 extern s32 D_801A10B0;
 extern s32 guess_AllocModelObject(void);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern void guess_UpdateActorModelMatrix(s32 a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 rand(void);
 extern void func_8017EFE4(s32 a0);
 extern void guess_SetWaitTimer(s32 *a0, s32 a1);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 void func_8017EBB8(void *a0) {
     s32 s1;
@@ -4541,8 +4541,8 @@ void func_8017EBB8(void *a0) {
 }
 
 
-extern s32 guess_TickWaitTimer(s32 a0);
-extern s32 func_8012AD50(void *a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void func_8017EFE4(s32 a0);
 
 void func_8017EEAC(void *a0) {
@@ -4682,7 +4682,7 @@ extern void (*D_80186614[])(void);
 
 
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 void func_8017F288(s32 param_1) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
@@ -4808,7 +4808,7 @@ void func_8017F554(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_8017F63C
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -4816,7 +4816,7 @@ extern s32 func_8012AD50(void *a0);
 
 extern s32 guess_AllocModelObject(void);
 extern void func_8018227C(void*, void*);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 D_80199608;
 
 #define SHARED_FN func_8017F65C
@@ -4863,7 +4863,7 @@ void func_8017F724(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_8017F80C
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -4871,7 +4871,7 @@ extern s32 func_8012AD50(void *a0);
 
 extern s32 guess_AllocModelObject(void);
 extern void func_8018227C(void*, void*);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 D_80199608;
 
 #define SHARED_FN func_8017F82C
@@ -4918,7 +4918,7 @@ void func_8017F8F4(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_8017F9DC
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -4926,7 +4926,7 @@ extern s32 func_8012AD50(void *a0);
 
 extern s32 guess_AllocModelObject(void);
 extern void func_8018227C(void*, void*);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 D_80199608;
 
 #define SHARED_FN func_8017F9FC
@@ -4973,14 +4973,14 @@ void func_8017FAC4(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_8017FBAC
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
 
 
 extern s32 guess_AllocModelObject(void);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 D_80199608;
 
 #define SHARED_FN func_8017FBCC
@@ -5027,7 +5027,7 @@ void func_8017FC94(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_8017FD7C
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -5035,7 +5035,7 @@ extern s32 func_8012AD50(void *a0);
 
 extern s32 guess_AllocModelObject(void);
 extern void func_8018227C(void*, void*);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 D_80199608;
 
 #define SHARED_FN func_8017FD9C
@@ -5084,7 +5084,7 @@ void func_8017FE64(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_8017FF10
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -5093,7 +5093,7 @@ extern s32 func_8012AD50(void *a0);
 extern s32 guess_AllocModelObject(void);
 extern void func_80182240(void *a0, void *a1);
 extern void func_8017FF80(void *a0);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 D_8019C678;
 
 void func_8017FF30(s32 param_1) {
@@ -5154,7 +5154,7 @@ void func_8018000C(s32 *p) {
 
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_801800B8
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -5163,7 +5163,7 @@ extern s32 func_8012AD50(void *a0);
 extern s32 guess_AllocModelObject(void);
 extern void func_8018227C(void*, void*);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern u8 D_801963AC[];
 
 void func_801800D8(s32 arg0) {
@@ -5209,17 +5209,17 @@ void func_80180164(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_80180210
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
 
 
-extern s32 func_8012AD50(void*);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern u8 *func_8012913C(s32 a0);
 extern u8 D_801969F4[];
-extern void guess_UpdateActorModelMatrix(s32 a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 guess_AllocModelObject(void);
 extern void func_8018227C(void*, void*);
 
@@ -5315,7 +5315,7 @@ void func_801803B8(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_80180464
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -5324,7 +5324,7 @@ extern s32 func_8012AD50(void *a0);
 extern s32 guess_AllocModelObject(void);
 extern void func_8018227C(void*, void*);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern u8 D_80196E84[];
 
 void func_80180484(s32 arg0) {
@@ -5368,7 +5368,7 @@ void func_80180510(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_801805BC
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -5376,10 +5376,10 @@ extern s32 func_8012AD50(void *a0);
 
 extern s32 guess_AllocModelObject(void);
 extern void func_8018227C(void*, void*);
-extern void guess_UpdateActorModelMatrix(s32 a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern u8 *func_8012913C(s32 a0);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern u8 D_801974CC[];
 
 void func_801805DC(s32 arg0) {
@@ -5474,13 +5474,13 @@ void func_80180764(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_80180810
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
 
 
-extern s32 func_8012AD50(void*);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern u8 D_8019795C[];
 extern s32 guess_AllocModelObject(void);
@@ -5530,7 +5530,7 @@ void func_801808BC(s32 *p) {
 
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_80180968
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -5541,7 +5541,7 @@ extern s32 func_8012AD50(void *a0);
 extern s32 guess_AllocModelObject(void);
 extern void func_8018227C(void*, void*);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern u8 D_80197DEC[];
 
 void func_80180988(s32 arg0) {
@@ -5587,7 +5587,7 @@ void func_80180A14(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_80180AC0
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -5596,7 +5596,7 @@ extern s32 func_8012AD50(void *a0);
 extern s32 guess_AllocModelObject(void);
 extern void func_8018227C(void *a0, void *a1);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern u8 D_8019827C[];
 
 void func_80180AE0(void *a0) {
@@ -5627,7 +5627,7 @@ void func_80180B6C(void *a0) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_80180BA8
 #include "../shared/ov/cls_c30f155148f0.h"
 #undef SHARED_FN
@@ -5688,7 +5688,7 @@ void func_80180CDC(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_80180D88
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -5697,7 +5697,7 @@ extern s32 func_8012AD50(void *a0);
 extern s32 guess_GetGameVarByte(s32 arg);
 extern s32 func_8012C098(void *param_1);
 extern s32 guess_AllocModelObject(void);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void func_8018227C(void*, void*);
 extern u8 D_80199CD0[];
 
@@ -5720,7 +5720,7 @@ void func_80180DA8(s32 arg0) {
 }
 
 
-extern s32 func_8012AD50(void*);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 func_80182334(s32 a0v);
 extern s32 func_80182478(void);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -5788,7 +5788,7 @@ void func_80180F84(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_80181030
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -5798,7 +5798,7 @@ void func_80181050(s32 arg0) {
     extern s32 guess_GetGameVarByte(s32 arg);
     extern s32 func_8012C098(void *param_1);
     extern s32 guess_AllocModelObject(void);
-    extern s32 func_8012AD50(void *a0);
+    extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
     extern void func_8018227C(void*, void*);
     extern u8 D_80199E18[];
     s32 ret;
@@ -5822,7 +5822,7 @@ void func_80181050(s32 arg0) {
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 func_80182334(s32 a0v);
 extern s32 func_80182478(void);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 #define SHARED_FN func_801810D8
 #include "../shared/ov/cls_37037f1f36de.h"
@@ -5887,7 +5887,7 @@ void func_8018122C(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_801812D8
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -5896,7 +5896,7 @@ extern s32 func_8012AD50(void *a0);
 extern s32 guess_GetGameVarByte(s32 arg);
 extern s32 func_8012C098(void *param_1);
 extern s32 guess_AllocModelObject(void);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void func_8018227C(void*, void*);
 extern u8 D_8019A030[];
 
@@ -5919,7 +5919,7 @@ void func_801812F8(s32 arg0) {
 }
 
 
-extern s32 func_8012AD50(void*);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 func_80182334(s32 a0v);
 extern s32 func_80182478(void);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -5984,7 +5984,7 @@ void func_801814D4(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_80181580
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -5993,7 +5993,7 @@ extern s32 func_8012AD50(void *a0);
 extern s32 guess_GetGameVarByte(s32 arg);
 extern s32 func_8012C098(void *param_1);
 extern s32 guess_AllocModelObject(void);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void func_8018227C(void*, void*);
 extern u8 D_8019A248[];
 
@@ -6019,7 +6019,7 @@ void func_801815A0(s32 arg0) {
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 func_80182334(s32 a0v);
 extern s32 func_80182478(void);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 #define SHARED_FN func_80181628
 #include "../shared/ov/cls_37037f1f36de.h"
@@ -6080,7 +6080,7 @@ void func_8018177C(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_80181828
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -6091,7 +6091,7 @@ extern s32 func_8012C098(void *param_1);
 extern s32 guess_AllocModelObject(void);
 extern void func_8018227C(void *a0, void *a1);
 extern s32 D_8019A390;
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 void func_80181848(s32 *a0) {
     if (!((u32)(guess_GetGameVarByte(0xE1) & 0xFF) < 8)) {
@@ -6112,7 +6112,7 @@ void func_80181848(s32 *a0) {
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 func_80182334(s32 a0v);
 extern s32 func_80182478(void);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 #define SHARED_FN func_801818D4
 #include "../shared/ov/cls_9eb60ab81a5f.h"
@@ -6164,7 +6164,7 @@ void func_801819D8(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_80181A84
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -6175,7 +6175,7 @@ extern s32 func_8012C098(void *param_1);
 extern s32 guess_AllocModelObject(void);
 extern void func_8018227C(void *a0, void *a1);
 extern s32 D_8019A4D8;
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 void func_80181AA4(s32 *a0) {
     if (!((u32)(guess_GetGameVarByte(0xE1) & 0xFF) < 8)) {
@@ -6195,7 +6195,7 @@ void func_80181AA4(s32 *a0) {
 
 extern s32 func_80182334(s32 a0v);
 extern s32 func_80182478(void);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 #define SHARED_FN func_80181B30
 #include "../shared/ov/cls_9eb60ab81a5f.h"
@@ -6249,7 +6249,7 @@ void func_80181C38(s32 *p) {
 
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_80181CE4
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -6257,7 +6257,7 @@ extern s32 func_8012AD50(void *a0);
 
 extern s32 guess_AllocModelObject(void);
 extern void func_8018227C(void*, void*);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 D_8019B3D0;
 
 void func_80181D04(void *a0) {
@@ -6311,7 +6311,7 @@ void func_80181DBC(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_80181E68
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -6320,7 +6320,7 @@ extern s32 func_8012AD50(void *a0);
 void func_80181E88(void *a0) {
     extern s32 guess_AllocModelObject(void);
     extern void func_8018227C(void *, void *);
-    extern s32 func_8012AD50(void *);
+    extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
     extern s32 D_8019BA68;
     s32 ret;
 
@@ -6370,7 +6370,7 @@ void func_80181F40(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_80181FEC
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -6378,7 +6378,7 @@ extern s32 func_8012AD50(void *a0);
 
 extern s32 guess_AllocModelObject(void);
 extern void func_8018227C(void*, void*);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern u8 D_8019C798[];
 
 void func_8018200C(s32 arg0) {
@@ -6433,7 +6433,7 @@ void func_801820C0(s32 *p) {
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_8018216C
 #include "../shared/ov/cls_49607c720b12.h"
 #undef SHARED_FN
@@ -6441,7 +6441,7 @@ extern s32 func_8012AD50(void *a0);
 
 extern s32 guess_AllocModelObject(void);
 extern void func_8018227C(void*, void*);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 D_8019C8B8;
 
 void func_8018218C(void *a0) {

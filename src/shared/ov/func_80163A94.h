@@ -10,7 +10,7 @@ void func_80163A94(s32 param_1) {
     extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
     extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
     extern void guess_PlaySoundUnlessSkipped(s32 a0);
-    extern void guess_TransformPosByObjMatrix(int, int);
+    extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
     s32 iVar7;
     s32 iVar1;
     s32 iVar2;

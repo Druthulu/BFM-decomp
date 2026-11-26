@@ -3,7 +3,7 @@
 extern s32 func_80143BDC(u16 *a0);
 extern void func_80187558(s32 arg0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void guess_FreeActor(void *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 void func_80186D88(void *s0) {
     void *a0;
     s16 v0, v1;

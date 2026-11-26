@@ -4,7 +4,7 @@ extern s32 D_801274D4;
 extern s16 D_80126CAC;
 extern s32 D_801274E0;
 extern s32 func_80013478(s32 a0, s32 a1);
-extern void guess_FreeActor(void *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 s32 func_8012C0EC(s32 a0) {
     s32 (*fp)(s32) = (s32 (*)(s32))D_801274D4;
     s32 cond;

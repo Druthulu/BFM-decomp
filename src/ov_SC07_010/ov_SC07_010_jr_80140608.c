@@ -843,7 +843,7 @@ void func_80141C0C(s32 param_1)
 //   __asm__ __volatile__("" : : "r"(a)) on the 0xA read so the pinned load is anchored AFTER it in the
 //   ==0 arm (matches the load2-reused-as-$v1 ordering).
 
-extern void guess_FreeActor(void *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 void func_801424E4(short *param_1) {
 
@@ -897,7 +897,7 @@ extern s32 guess_AllocModelObject(void);
 extern s32 func_8012C1DC(s32 a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void guess_FreeActorDuringSpawn(void *a0);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 void func_80142608(s32 param_1)
 {
@@ -1451,8 +1451,8 @@ void func_80143C98(void *a0) {
      /* size 0x0c */
 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern s32 guess_TickWaitTimer(s32 a0);
-extern void guess_FreeActor(void *a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 void func_80143D28(s32 param_1) {
 
@@ -1532,7 +1532,7 @@ void func_80144054(void *a0) {
 #include "../shared/ov/func_80144090.h"
 
 
-extern void guess_FreeActor(void *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 // @class: struct
 // @unstuck(P36): none — MATCH (relocation-masked match_one); fn-ptr dispatch table + 0x1c counter, sibling idiom (func_801427EC/func_80143B30)
@@ -1597,8 +1597,8 @@ extern void guess_ZeroMemory(void *a0, s32 a1);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
 extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
-extern void guess_ApplyAccelAndVelocity(s32 a0);
-extern void guess_FreeActor(void *a0);
+extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 void func_80144458(void *arg0) {
 

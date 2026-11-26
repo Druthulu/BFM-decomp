@@ -200,7 +200,7 @@ void func_800CB270(int param_1)
 extern s32 func_8014659C(void);
 extern void func_8001C2C4(s32 a0);
 extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
-extern void guess_TransformPosByObjMatrix(s32 a0, s32 a1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_801466B4(u16 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern void guess_NextStep(void *a0);
 extern void func_800CB7FC(s32 a0);
@@ -285,7 +285,7 @@ extern void guess_ClearMoveVector(s32 a0);
 extern s32 func_80148D44(s32 a0);
 extern void func_80162FF4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_800134FC(s32 a0, void *a1, void *a2);
-extern void func_8001599C(void *a0, void *a1);
+extern void func_8001599C(void *a0, VECTOR *a1);
 extern void guess_AddVelocityToPos_2(s32 a0);
 extern void func_800CBCB4(void *a0);
 extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);

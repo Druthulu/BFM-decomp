@@ -1,6 +1,6 @@
 /* func_80130974 — shared body (overlay slot 0x80128158, h_exact 69c020fd). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern int guess_TickWaitTimer(int);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80166244(void* arg0);
 extern void func_801319E0(int);
 extern s32 guess_CallActorEventHandler(int);

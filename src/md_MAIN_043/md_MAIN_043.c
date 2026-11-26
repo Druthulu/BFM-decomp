@@ -194,7 +194,7 @@ void func_800CCF50(void *a0) {
 
     extern s32 func_80146578(void);
     extern void func_8001CD50(s32 a0, s32 a1);
-    extern void guess_TransformPosByObjMatrix(s32 a0, s32 a1);
+    extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
     extern void func_800CD1F4(void *a0, void *a1);
     extern s32 func_800CD258(void *a0, void *a1);

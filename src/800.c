@@ -142,7 +142,7 @@ void func_8001282C(void *a0)
 }
 
 
-extern void func_80014070(void* a0, VECTOR *a1);
+extern void func_80014070(SVECTOR *a0, VECTOR *a1);
 extern void func_800128EC(Blk16_956C *a0, void *a1);
 
 void func_800128B4(void* a0)

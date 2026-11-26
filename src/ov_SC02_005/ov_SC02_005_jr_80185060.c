@@ -228,7 +228,7 @@ void func_801853EC(s32 arg0) {
 
 #include "common.h"
 
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80186B08(s32 param_1);
 extern void func_80186424(s32 arg0);
 extern u16 D_801E43BC;
@@ -380,7 +380,7 @@ void func_80185858(s32 arg0, void *arg1, void *arg2) {
 
 #include "common.h"
 
-extern void guess_FreeActor(void *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 D_801E43C0;
 extern s32 D_801E43C4;
 

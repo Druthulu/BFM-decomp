@@ -8,12 +8,12 @@ extern char D_801A6534[];
 extern char D_801A7054[];
 extern char D_8018E6B0[];
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32  guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_SetLocalVelocity(s32 a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 func_8012C098(void *a0);
-extern void guess_FreeActor(void *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 void func_8017F390(s32 a0)
 {
     u16 state;

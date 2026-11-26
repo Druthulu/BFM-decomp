@@ -6,7 +6,7 @@ extern void func_80015954(s32 a0, s32 a1);
 /* guess_TransformPosByObjMatrix: transforms position a1 (s32 x/y/z) in place by object a0's model matrix with RotTransSV
  * Confidence high, xref chain: guess_CopyVec3HighHalves(a1, &sv); guess_RotTransSVWithMatrix(*(a0 + 0x20) + 0x34, &sv, &out); func_80015954(&out, a1)
  * Names ledger: config/names.tsv guess_TransformPosByObjMatrix */
-void guess_TransformPosByObjMatrix(s32 arg0, s32 arg1)
+void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1)
 {
     u64 sp10;
     u64 sp18;
@@ -14,7 +14,7 @@ void guess_TransformPosByObjMatrix(s32 arg0, s32 arg1)
     {
         void *q = &sp18;
         void *q2;
-        ((void (*)(s32, void*, void*))guess_RotTransSVWithMatrix)(*(s32*)(arg0 + 0x20) + 0x34, &sp10, q);
+        ((void (*)(s32, void*, void*))guess_RotTransSVWithMatrix)(*(s32*)((u8 *)arg0 + 0x20) + 0x34, &sp10, q);
         q = 0;
         q2 = &sp18;
         ((void (*)(void*, s32))func_80015954)(q2, arg1);

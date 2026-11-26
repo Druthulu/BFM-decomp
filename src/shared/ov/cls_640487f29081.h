@@ -3,7 +3,7 @@
 void SHARED_FN(s32 arg0)
 {
     extern s32 rand(void);
-    extern void func_8012B200(u8 *a0);
+    extern void func_8012B200(Unkstruct_801202A0 *a0);
 
     Unkstruct_801202A0 *rec;
     s32 r;

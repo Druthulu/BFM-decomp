@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 guess_YawToPoint(void *a0, void *a1);
 extern void guess_SetForwardVelocity(s32 a0, s32 a1);
-extern void guess_ApplyAccelAndVelocity(s32 a0);
+extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 D_8018EF88[];

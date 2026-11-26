@@ -1,7 +1,7 @@
 /* func_80133298 — shared body (overlay slot 0x80128158, h_exact dd5916cc). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_8012F0BC(s32 *a0, s32 *a1, s32 *a2);
-extern void guess_UpdateActorModelMatrix(s32 a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void func_8013339C(s16 *a0, s16 *a1);
 extern void func_8012F1A4(s32 *a0, s32 a1, s32 *a2);
 void func_80133298(s32 *a0)

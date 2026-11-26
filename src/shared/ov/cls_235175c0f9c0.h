@@ -2,47 +2,47 @@
  * exemplar src/ov_SC06_024/ov_SC06_024_jr_80186F00.c:5004 · rank 1/3 by (raw casts + !FAKE markers, lowest address): casts 6, markers 0
  * rank 2 src/ov_SC06_020/ov_SC06_020_jr_80180B04.c:4956 rejected by type_census --check
  * rank 3 src/ov_SC06_032/ov_SC06_032_jr_80182890.c:4271 rejected by type_census --check */
-void SHARED_FN(void *a0)
+void SHARED_FN(Unkstruct_801202A0 *a0)
 {
     extern Blk20_8018AF88 D_800AE620;
     s32 c;
 
-    if (((Unkstruct_801202A0 *)a0)->unk34.u == 0) {
-        ((Unkstruct_801202A0 *)a0)->unkCC.u.lo = ((Unkstruct_801202A0 *)*(s32 *)((u8 *)a0 + 0x64))->unkCC.u.lo;
-        ((Unkstruct_801202A0 *)a0)->unkCC.u.hi = ((Unkstruct_801202A0 *)*(s32 *)((u8 *)a0 + 0x64))->unkCC.u.hi;
-        ((Unkstruct_801202A0 *)a0)->unkD0.u.lo = ((Unkstruct_801202A0 *)*(s32 *)((u8 *)a0 + 0x64))->unkD0.u.lo;
-        ((Unkstruct_801202A0 *)a0)->unkD4.u.lo = ((Unkstruct_801202A0 *)*(s32 *)((u8 *)a0 + 0x64))->unkD4.u.lo;
-        ((Unkstruct_801202A0 *)a0)->unkD4.u.hi = ((Unkstruct_801202A0 *)*(s32 *)((u8 *)a0 + 0x64))->unkD4.u.hi;
-        ((Unkstruct_801202A0 *)a0)->unkD8.u.lo = ((Unkstruct_801202A0 *)*(s32 *)((u8 *)a0 + 0x64))->unkD8.u.lo;
-        ((Unkstruct_801202A0 *)a0)->unk34.u += 1;
+    if (a0->unk34.u == 0) {
+        a0->unkCC.u.lo = a0->unk64->unkCC.u.lo;
+        a0->unkCC.u.hi = a0->unk64->unkCC.u.hi;
+        a0->unkD0.u.lo = a0->unk64->unkD0.u.lo;
+        a0->unkD4.u.lo = a0->unk64->unkD4.u.lo;
+        a0->unkD4.u.hi = a0->unk64->unkD4.u.hi;
+        a0->unkD8.u.lo = a0->unk64->unkD8.u.lo;
+        a0->unk34.u += 1;
     }
 
-    LOW(((Unkstruct_801202A0 *)a0)->unkFC) = 0x50000000;
+    LOW(a0->unkFC) = 0x50000000; /* REINTERP (was config/cast_views.tsv row, T20.c16; retired T22.c10): actor kind 680 (ov_SC06_024 func_8018A2D0 class) stores one s32 across the u16 unkFC/unkFE halves = flags word +0x30 of the Src_80016C28 quad descriptor at +0xCC (guess_AddPolyG4(a0+0xCC)); every other kind reads unkFC as a halfword (src/ov_SC03_099/ov_SC03_099_jr_80140608.c:1597) */
 
-    c = ((Unkstruct_801202A0 *)a0)->unk1C.s;
+    c = a0->unk1C.s;
     {
         u8 v = (u8)(c * 30);
 
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC06_024_80189F64.unkEC =
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC06_024_80189F64.unkED =
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC06_024_80189F64.unkEE =
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC06_024_80189F64.unkF0 =
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC06_024_80189F64.unkF1 =
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC06_024_80189F64.unkF2 =
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC06_024_80189F64.unkF4 =
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC06_024_80189F64.unkF5 =
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC06_024_80189F64.unkF6 =
-        ((Unkstruct_801202A0 *)a0)->unkF8.b.b0 =
-        ((Unkstruct_801202A0 *)a0)->unkF8.b.b1 =
-        ((Unkstruct_801202A0 *)a0)->unkF8.b.b2 = v;
+        a0->blkDC.f.extC.kSC06_024_80189F64.unkEC =
+        a0->blkDC.f.extC.kSC06_024_80189F64.unkED =
+        a0->blkDC.f.extC.kSC06_024_80189F64.unkEE =
+        a0->blkDC.f.extC.kSC06_024_80189F64.unkF0 =
+        a0->blkDC.f.extC.kSC06_024_80189F64.unkF1 =
+        a0->blkDC.f.extC.kSC06_024_80189F64.unkF2 =
+        a0->blkDC.f.extC.kSC06_024_80189F64.unkF4 =
+        a0->blkDC.f.extC.kSC06_024_80189F64.unkF5 =
+        a0->blkDC.f.extC.kSC06_024_80189F64.unkF6 =
+        a0->unkF8.b.b0 =
+        a0->unkF8.b.b1 =
+        a0->unkF8.b.b2 = v;
     }
 
     guess_AddPolyG4((u8 *)a0 + 0xCC, &D_800AE620);
 
     {
-        s32 d = ((Unkstruct_801202A0 *)a0)->unk1C.s - 1;
+        s32 d = a0->unk1C.s - 1;
 
-        ((Unkstruct_801202A0 *)a0)->unk1C.s = d;
+        a0->unk1C.s = d;
         if (d == 0) {
             ((void (*)(void *))guess_FreeActor)(a0);
         }

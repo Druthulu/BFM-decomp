@@ -145,7 +145,7 @@ void func_800CB108(s32 *a0) {
 // @class: other
 // @unstuck(P36): none — MATCH (proxy gate)
 
-extern void guess_TransformPosByObjMatrix(s32 a0, s32 a1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
 
 void func_800CB13C(s32 param_1) {
 

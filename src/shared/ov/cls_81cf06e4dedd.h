@@ -3,7 +3,7 @@
 void SHARED_FN(void *a0) {
     extern s32 func_8017F2A0(void *a0);
     extern s32 func_801439C0(u8 *a0);
-    extern void guess_FreeActor(void *a0);
+    extern void guess_FreeActor(Unkstruct_801202A0 *a0);
     u8 *p;
     if ((func_8017F2A0(a0) << 16) != 0)
         return;

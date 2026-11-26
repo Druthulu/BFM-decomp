@@ -511,7 +511,7 @@ void func_800CB9C0(void *a0) {
 
 
 extern void guess_AddVelocityToPos_4(s32 a0);
-extern void func_800CBB38(void *a0, void *a1);
+extern void func_800CBB38(Unkstruct_801202A0 *a0, void *a1);
 extern s32 guess_FreeSmallObject(u8 *a0);
 void func_800CBA30(void *a0) {
     s32 v0;

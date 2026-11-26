@@ -187,7 +187,7 @@ void func_8018624C(void *arg0) {
 #include "common.h"
 
 extern s32 rand(void);
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_801871C0(void *a0, s32 a1, s32 a2);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -250,7 +250,7 @@ extern s32 func_8012E544(s32 a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80187434(void *a0);
 extern void func_801870B4(void);
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 D_801BCBBC;
 extern u8 D_8018EDF4[];
 extern u8 D_8018AAA4[];

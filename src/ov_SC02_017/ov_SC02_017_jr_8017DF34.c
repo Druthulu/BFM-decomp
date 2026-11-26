@@ -149,7 +149,7 @@ extern void func_80146DF8(s32 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
 extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(s32 a0);
 extern void func_80015954(s32 a0, s32 a1);
-extern void guess_TransformPosByObjMatrix(s32 a0, s32 a1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_80146F58(s32 a0, s32 a1);
 extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s16 func_8012A68C(void);
@@ -316,7 +316,7 @@ extern s32 func_80149284(s32 *a0, s32 a1);
 extern void guess_ObjRotTransSV(s32 arg0);
 extern void func_80149290(s32 a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void guess_TransformPosByObjMatrix(s32 arg0, s32 arg1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
 extern void func_8012F038(int param_1, short *param_2, short *param_3);
 extern void func_8014942C(s32 arg0);
@@ -1131,7 +1131,7 @@ extern void func_801599E0(void *a0);
 extern void func_80159A18(void);
 extern void func_80159BE4(s32);
 extern void func_80159B08(s32 *a0);
-extern void func_80159B70(void *a0);
+extern void func_80159B70(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void * a0);
 extern void (*D_8018CCB8[])(void);
 extern void func_80159BAC(s32 a0);
@@ -1243,7 +1243,7 @@ extern void func_8015D57C(s32 arg0);
 extern s32 func_80161B18(void *a0);
 extern s32 func_80161B84(void *a0);
 extern void guess_SetAnim(int, int);
-extern void guess_TransformPosByObjMatrix(int, int);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern unsigned char D_8018CDB4[];
 extern void func_8015D5E8(int param_1);
 extern int func_8015E0D4(int);
@@ -1340,7 +1340,7 @@ extern s32 func_8015F7D4(s32 a0);
 extern void func_8015F7A0(s32 *arg0);
 extern void func_8015F810(s32 *a0);
 extern void guess_SetState(s32 *, s16);
-extern void func_80159B70(void *);
+extern void func_80159B70(Unkstruct_80126B58 *);
 extern void func_8015F89C(void *arg0);
 extern void func_8015F948(s32 *param_1);
 extern void func_8015F9A4(void *arg0);
@@ -1681,7 +1681,7 @@ extern s32 func_80166994(s32 param_1, int param_2, int param_3, int param_4);
 extern void func_80166F58(s32 param_1, s32 param_2, s32 param_3, s32 param_4);
 extern s32 func_80167540(s32 arg0);
 extern void (*D_8018D4A4[])(void);
-extern void func_801678B4(void *a0);
+extern void func_801678B4(Unkstruct_80126B58 *a0);
 extern void RotMatrixYXZ(void *a0, void *a1);
 extern void func_80048EAC(void *a0, void *a1);
 extern void func_801670E4(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -1871,9 +1871,9 @@ extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
 extern void func_8016E2E8(void *a0);
-extern void func_8016E460(void *a0, void *a1);
+extern void func_8016E460(Unkstruct_801202A0 *a0, void *a1);
 extern void func_8016E358(void *a0);
-extern void func_8016E460(void *arg0, void *arg1);
+extern void func_8016E460(Unkstruct_801202A0 *arg0, void *arg1);
 extern void (*D_8018D860[])(void);
 extern void func_8016E5B8(void *a0);
 extern void func_8016E5F4(s32 arg0);
@@ -2083,7 +2083,7 @@ extern void func_801708B0(void *a0);
 extern u8 D_800D5DA8;
 extern void func_8017084C(s32 a0);
 extern u8 D_800D5A34[];
-extern void func_80170AD8(void *a0);
+extern void func_80170AD8(Unkstruct_80126B58 *a0);
 extern void func_80171904(s32 a0);
 extern void func_80170B48(int a0);
 extern void func_80170928(void);
@@ -2518,7 +2518,7 @@ extern void func_80178744(s32 a0, s32 a1);
 extern void func_80178840(int param_1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
-extern void guess_UpdateActorModelMatrix(s32 a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
 extern s32 func_801789AC(s32 arg0);
 extern s16 D_801EFCC0;
@@ -2665,7 +2665,7 @@ extern void func_8017C18C(s32 a0);
 extern void func_8017C230(int a0);
 extern void (*D_8018DFF8[])(void);
 extern void func_8017CC90(void *a0);
-extern void guess_FreeActor(void *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void func_8017D038(void);
 extern void (*D_8018E050[])(void);
 extern void func_8017D0E8(void *a0);
@@ -3737,7 +3737,7 @@ extern void guess_FreeActorDuringSpawn(void *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_UpdateActorModelMatrix(s32 a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 
 /* Not declared anywhere in this TU -- typed by access width (law 2 fallback). */
 extern u8 D_801C8558[];
@@ -3788,7 +3788,7 @@ extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void guess_SetLocalVelocity(s32 a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
-extern void guess_UpdateActorModelMatrix(s32 a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 
 extern s32 D_8018E204[];
 extern void (*D_8018E264[])(void);
@@ -3840,7 +3840,7 @@ extern s32 func_801805D4(void *a0);
 extern s32 func_801805D4(void *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_800291A0(s32, s32);
-extern void guess_UpdateActorModelMatrix(s32 a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
 extern s32 func_8012CC40(s32 arg0, s32 arg1);
 
@@ -4039,7 +4039,7 @@ void func_80180554(void *arg0) {
 }
 
 
-extern void guess_FreeActor(void *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 void func_80180590(void *arg0) {
     if (((Unkstruct_801202A0 *)arg0)->unkCC.val != 0) {
@@ -4049,7 +4049,7 @@ void func_80180590(void *arg0) {
 }
 
 
-extern void guess_FreeActor(void*);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 #define SHARED_FN func_801805D4
 #include "../shared/ov/cls_8ffd14aea243.h"
@@ -4132,7 +4132,7 @@ void func_801806C8(void *a0) {
 #include "common.h"
 
 extern s32 func_8018096C(void *a0);
-extern void guess_UpdateActorModelMatrix(s32 a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern Rec801806C8 D_8018E344[];
 
 
@@ -4187,7 +4187,7 @@ extern s32 func_8018096C(void *a0);
     }
 
 
-extern void guess_FreeActor(void *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 #define SHARED_FN func_8018096C
 #include "../shared/ov/cls_8ffd14aea243.h"
@@ -4195,7 +4195,7 @@ extern void guess_FreeActor(void *a0);
 
 
 extern s32 D_8018E39C[];
-extern void guess_FreeActor(void *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 void func_801809A8(void *arg0) {
     typedef void (*FuncPtr)(void);
@@ -4265,8 +4265,8 @@ extern void func_80180C44(s32 param_1);
 extern void func_80180CCC(void *a0);
 extern void func_80180D8C(s32 a0);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void guess_ApplyAccelAndVelocity(s32 a0);
-extern s32 guess_TickWaitTimer(s32 a0);
+extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 
 void func_80180B00(s32 param_1) {
     s32 cnt;
@@ -4355,7 +4355,7 @@ void func_80180CCC(void *a0) {
 
 #include "common.h"
 
-extern void guess_ApplyAccelAndVelocity(s32 a0);
+extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 func_80133784(s32 a0, void *a1, s32 a2);
 
 s32 func_80180CEC(s32 param_1, s32 param_2) {
@@ -4394,7 +4394,7 @@ extern s32 gVecX __asm__("D_80126B5C");
 extern s32 D_80126B60;
 extern s32 D_80126B64;
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern void guess_UpdateActorModelMatrix(s32 a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void func_8012F0BC(s32 *a0, s32 *a1, s32 *a2);
 extern void func_8012F1A4(s32 *a0, s32 a1, s32 *a2);
 extern s32 func_80133784(s32 a0, void *a1, s32 a2);
@@ -4443,7 +4443,7 @@ extern s32 guess_AllocModelObject(void);
 extern void guess_InitModelObject(s32, s32);
 extern s32 func_8012C51C(void *a0, s32 a1);
 extern void guess_FreeActorDuringSpawn(void *a0);
-extern void guess_FreeActor(void *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern u8 D_8018E3B0[];
 
 void func_80180EF4(void *arg0) {
@@ -4493,7 +4493,7 @@ void func_80180F8C(s32 param_1) {
 
 #include "common.h"
 
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 
 void func_8018104C(s32 param_1) {
     if (guess_TickWaitTimer(param_1) != 0) {
@@ -4503,7 +4503,7 @@ void func_8018104C(s32 param_1) {
 }
 
 
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 
 void func_80181090(void *a0) {
     if (guess_TickWaitTimer((s32)a0)) {
@@ -4621,7 +4621,7 @@ extern s32 rand(void);
 extern void func_8017DC70(Unkstruct_801202A0 *a0, s16 *a1, s16 a2);
 extern s32 func_80143BDC(u16 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 
 extern u16 D_8018E40A;
@@ -4755,7 +4755,7 @@ extern s32 rand(void);
 extern s32 func_80143BDC(u16 *a0);
 extern void func_8012F0BC(s32 *a0, s32 *a1, s32 *a2);
 extern void func_8012F1A4(s32 *a0, s32 a1, s32 *a2);
-extern void guess_UpdateActorModelMatrix(s32 a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_80133784(s32 a0, void *a1, s32 a2);
 
 void func_80181604(s32 param_1) {
@@ -5029,7 +5029,7 @@ void func_80181C58(s32 arg0) {
 extern u16 D_8018E55C[];
 extern s16 D_8018E560[];
 extern s32 func_80181E5C(void *a0);
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8018209C(void *a0);
 
 void func_80181CF0(void *a0)
@@ -5311,7 +5311,7 @@ extern void func_8001C2C4(s32 a0);
 extern s32 guess_GetStoryProgress(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
 extern s32 guess_AllocModelObject(void);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 
 void func_80182468(s32 arg0) {
@@ -5351,7 +5351,7 @@ void func_80182468(s32 arg0) {
 extern s32 guess_TestGameFlag(s32 arg);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern void func_80174784(void);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void guess_SetWaitTimer(s32 *a0, s32 a1);
 extern u8 D_8018E5EC[];
 
@@ -5373,9 +5373,9 @@ void func_80182558(void *arg0) {
 
 extern s32 func_801747AC(s32 a0);
 extern void func_8012AD44(s32 *a0, s16 a1);
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8017F59C(void);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 void func_801825F4(s32 arg0) {
     if (((Unkstruct_801202A0 *)arg0)->unk74 == 0) {
@@ -5411,7 +5411,7 @@ void func_80182678(int param_1)
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 /* not declared anywhere in this TU -- typed by access width */
 extern u8 D_801EAB44[];
@@ -5441,7 +5441,7 @@ void func_801826C4(s32 a0) {
 
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 func_8018287C(void *param_1);
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 void func_80182744(void *arg0) {
     s32 *v1;
@@ -5690,7 +5690,7 @@ void func_80182F58(int param_1)
 }
 
 
-extern s32 func_8012AD50(void *a0);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_80182FA4
 #include "../shared/ov/cls_837ec18b7546.h"
 #undef SHARED_FN
@@ -5846,7 +5846,7 @@ void func_801832F4(void *a0) {
 
 
 extern s32 guess_GetStoryProgress(void);
-extern s32 func_8012AD50(void*);
+extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void guess_FreeActorDuringSpawn(void*);
 
 void func_80183330(s32 *a0) {
@@ -6025,7 +6025,7 @@ void func_801836F0(void *a0) {
 #include "common.h"
 
 extern void guess_ShowObjectModel(u8 *a0);
-extern void guess_UpdateActorModelMatrix(s32 a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void guess_SetLocalVelocity(s32 a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -6048,7 +6048,7 @@ extern s16 D_8018EE98;
 
 extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
 extern void guess_HideObjectModel(u8 *a0);
-extern void guess_UpdateActorModelMatrix(s32 a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 
 void func_80183790(s32 param_1)
 {
@@ -6083,7 +6083,7 @@ extern s32 D_801EF9FC;
 
 extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
 extern void guess_ShowObjectModel(u8 *a0);
-extern void guess_UpdateActorModelMatrix(s32 a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
 
@@ -6166,7 +6166,7 @@ void func_801839A8(void *arg0) {
 }
 
 
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 
 s32 func_80183A3C(s32 arg0) {
@@ -6307,7 +6307,7 @@ void func_80183C6C(s32 a0) {
 }
 
 
-extern s32 guess_TickWaitTimer(s32);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
     extern void func_8018372C(void *a0);
     void func_80183D30(s32 arg0) {
         if (guess_TickWaitTimer(arg0)) {
@@ -6320,8 +6320,8 @@ extern u16 D_8018EEC0;     /* lhu */
 extern u16 D_8018EEC2;     /* lhu */
 extern u16 D_8018EEC4;     /* lhu */
 extern void func_80183790(s32 a0);
-extern void guess_ApplyAccelAndVelocity(s32 a0);
-extern s32 guess_TickWaitTimer(s32 a0);
+extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 
 void func_80183D68(s32 param_1) {
     ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u += D_8018EEC0;
@@ -6338,7 +6338,7 @@ void func_80183DFC(s32 param_1)
 {
     extern s16 D_8018EE98;
     extern s16 D_8018EEDC;
-    extern s32 guess_TickWaitTimer(s32 a0);
+    extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
     extern void func_80183800(s32 a0);
 
     if (((Unkstruct_801202A0 *)param_1)->unk34.u == 0) {
@@ -6364,12 +6364,12 @@ void func_80183DFC(s32 param_1)
 
 
 /* decl_prior: destination TU spellings (src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c), adopted verbatim */
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void guess_FreeActor(void *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
-extern void guess_ApplyAccelAndVelocity(s32 a0);
-extern void guess_UpdateActorModelMatrix(s32 a0);
+extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 
 /* not declared anywhere else in the fleet (fresh symbols): type by access width */
 /* DATA-SYMBOL ALIAS (§37/§124, applied P31 S55 recovery). The destination TU spells D_801EF9FC as
@@ -6707,9 +6707,9 @@ void func_80184518(void *arg0)
 }
 
 
-extern void guess_ApplyAccelAndVelocity(s32 a0);
-extern void guess_UpdateActorModelMatrix(s32 a0);
-extern s32 guess_TickWaitTimer(s32 a0);
+extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 
 void func_8018457C(s32 param_1) {
     s32 v0;
@@ -6747,7 +6747,7 @@ void func_8018461C(void *a0) {
     }
 
 
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 
 void func_80184630(s32 param_1) {
     ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u += 0x80;
@@ -6807,7 +6807,7 @@ void func_801846B8(void *arg0)
  * `{s16 a,b,c,d;}` 8-byte struct-copy idiom for the lwl/lwr blocks. */
 
 
-extern void guess_FreeActor(void *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void func_80132288(s32 *param_1, s32 *param_2, s32 param_3);
 extern void func_8013240C(s32 a0);
 
@@ -6888,7 +6888,7 @@ void func_801848B4(s32 param_1) {
 #include "common.h"
 
 
-extern void guess_FreeActor(void *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
 extern u8 D_801CC3BC[];
 
@@ -6991,7 +6991,7 @@ void func_80184B18(s32 a0) {
 #include "common.h"
 
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
-extern void guess_UpdateActorModelMatrix(s32 a0);
+extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_80143970(s32 a0);
 
 extern s32 D_801D0C6C;
@@ -7029,7 +7029,7 @@ extern s32 guess_DistSqToPlayer(s32 a0);
 extern void func_8001C924(s32 a0, void *a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern u8 D_801D29A8;
 extern u8 D_801D5AD4[];
 
@@ -7088,7 +7088,7 @@ void func_80184D28(s32 a0) {
 }
 
 
-extern s32 guess_TickWaitTimer(s32 arg);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 #define SHARED_FN func_80184D9C
 #include "../shared/ov/cls_4242396421c0.h"
 #undef SHARED_FN
@@ -7195,7 +7195,7 @@ void func_8018501C(s32 a0)
 #include "common.h"
 
 extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8012BD3C(s32 a0, s32 a1, s32 a2);
 extern s32 func_80185AF0(s32 arg0);
 extern void func_801859C4(s32 a0);
@@ -7283,7 +7283,7 @@ void func_8018518C(void *a0) {
 
 
 extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 
 void func_80185244(s32 a0) {
     s32 v;
@@ -7523,7 +7523,7 @@ void func_801855CC(s32 param_1) {
 //  the NON-zero arm falls through, i.e. `guess_TickWaitTimer(..) != 0` and `flags & 0x80` are the
 //  fall-through arms (Ghidra's seed for this address was a different function entirely).
 
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_80185680(s32 param_1) {
@@ -7577,7 +7577,7 @@ void func_80185768(s32 param_1) {
 }
 
 
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 arg0);
 extern void func_80130D48(s32 arg0);
 extern void func_80185EE4(s32 a0);
@@ -7650,7 +7650,7 @@ void func_8018583C(s32 param_1) {
 }
 
 
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 arg0);
 extern void func_80130D48(s32 arg0);
 extern void func_80185EE4(s32 a0);
@@ -7844,7 +7844,7 @@ s32 func_80185D10(s32 a0) {
 
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 arg0);
-extern void guess_FreeActor(void *a0);
+extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 #define SHARED_FN func_80185EE4
 #include "../shared/ov/cls_8dd04c3ce13b.h"
@@ -8063,7 +8063,7 @@ extern s32 func_8012CBA4(s32 a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012ADE4(u8 *a0);
 extern s32 func_80185F88(s32 a0);
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80186500(short*);
 extern s32 D_801D6198;
 
@@ -8212,7 +8212,7 @@ void func_801866C8(s32 a0) {
 #include "common.h"
 
 extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
-extern s32 guess_TickWaitTimer(s32 a0);
+extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80142414(s32 a0, s16 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);

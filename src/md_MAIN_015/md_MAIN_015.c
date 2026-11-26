@@ -153,7 +153,7 @@ void func_800CB21C(s32 a0) {
     s32 iVar2;
 
     extern void func_8001C2C4(s32 a0);
-    extern void guess_TransformPosByObjMatrix(s32 a0, s32 a1);
+    extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
     extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
     extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
     extern void guess_NextStep(void *a0);
@@ -269,7 +269,7 @@ void func_800CB4F0(void *arg0) {
     extern s32 func_801465E4(void);
     extern void func_8001C810(s32 a0, s32 a1);
     extern void guess_ObjRotTransSV(s32 arg0);
-    extern void guess_TransformPosByObjMatrix(s32 a0, s32 a1);
+    extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
     extern void func_80017DC4(void *a0, void *a1);
     extern void RotMatrixZ(s32 a0, void *a1);
     extern void MulMatrix0(s32 a0, void *a1, s32 a2);

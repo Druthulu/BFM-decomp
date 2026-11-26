@@ -3,14 +3,14 @@
  * rank 2 src/ov_SC04_016/ov_SC04_016_jr_8017F03C.c:2871 rejected by type_census --check */
 void SHARED_FN(Unkstruct_801202A0 *arg0)
 {
-    s32 sp20;
+    RenderHead *sp20;
     s16 temp;
     s32 q;
 
-    sp20 = arg0->unk20.val;
+    sp20 = arg0->unk20.h;
     temp = arg0->unkFC.u + 0x22;
     arg0->unkFC.u = temp;
     q = rsin(temp) / 0x100;
     arg0->unk8.i.hi.s = arg0->unk14.i.hi.u + q;
-    ((RenderHead *)sp20)->unk10.w.unk12.u = ((RenderHead *)sp20)->unk10.w.unk12.u + 8;
+    sp20->unk10.w.unk12.u = sp20->unk10.w.unk12.u + 8;
 }
