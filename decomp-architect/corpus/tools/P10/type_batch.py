@@ -14,6 +14,11 @@ The gate step runs `struct_twins --gate --write-ratchet` once: green when no FAI
 a row). Without --task the batch stops green before the commit (the tree left written).
 Per-key types (T22.c9): a key line `<key>\\t--type <T>` types that key with T in place of the run's --type; the keys file goes to
 restruct unchanged (dry and --write steps), so the same line types both.
+DECL-PARAM round (T22.c11; c9's C0628 rule, was by hand per batch): when sig_check is red with new unledgered DECL-PARAM rows, the
+rows whose definition head this batch changed (the def file at HEAD lacks the row's def_params) and that no config/lying_exceptions.tsv
+DECL-PARAM row covers get their declaration respelled `<decl param>` -> the definition's param type, keeping the declaration's own
+name (an unnamed `s32` stays unnamed); then r22, sig_census and sig_check rerun once (step names `*_decl`). A declaration line
+without exactly one such spelling is refused (printed): the round stays red. The commit carries every changed config/ file.
 """
 import argparse
 import collections
@@ -45,6 +50,42 @@ def log_dir():
 
 class Red(Exception):
     pass
+
+
+def decl_respell(line, name, decl_param, def_param, i=None):
+    """(pure, T22.c11) One declaration line with `name(…)`'s parameter `decl_param` (the i-th when given, else the one parameter so
+    spelled) respelled as the definition's `def_param`, the declaration's own name kept (`s32 a0` + `T *param_1` -> `T *a0`; an unnamed
+    `s32` / `int` -> `T *`); None unless the line holds one `name(` and that parameter. (restruct --selftest covers it.)"""
+    ms = list(re.finditer(r"\b" + re.escape(name) + r"\s*\(", line))
+    if len(ms) != 1:
+        return None
+    parts, depth, seg = [], 0, ms[0].end()
+    for j in range(ms[0].end(), len(line)):
+        ch = line[j]
+        if ch == "(":
+            depth += 1
+        elif ch == ")" and depth:
+            depth -= 1
+        elif ch in ",)" and not depth:
+            parts.append((seg, j))
+            seg = j + 1
+            if ch == ")":
+                break
+    else:
+        return None
+    hit = [(a, b) for k, (a, b) in enumerate(parts) if line[a:b].strip() == decl_param and (i is None or k == i)]
+    if len(hit) != 1:
+        return None
+    a, b = hit[0]
+    a, b = a + len(line[a:b]) - len(line[a:b].lstrip()), a + len(line[a:b].rstrip())
+    dp = def_param
+    dm = re.search(r"(\w+)\s*$", decl_param)
+    pm = re.match(r"(.*\*)\s*(\w+)\s*$", dp)
+    if dm and dm.group(1) in ("s32", "int", "u32"):                         # an unnamed word: keep it unnamed
+        dp = pm.group(1).rstrip() if pm else dp
+    elif dm and pm:                                                         # keep the declaration's own name
+        dp = pm.group(1) + dm.group(1)
+    return line[:a] + dp + line[b:]
 
 
 class Batch:
@@ -102,19 +143,13 @@ class Batch:
         self.info["files changed"] = [str(len(ch))]
         if not ch:
             raise Red("write: nothing written (no key typed): nothing to gate or commit")
-        _, out = self.run("r22", ["bash", "-c", "make clean && make extract-all JOBS=16 && make check-all JOBS=16"])
-        m = re.search(r"check-all: (\d+) passed, (\d+) failed of (\d+)", out)
-        if not m or m.group(2) != "0" or m.group(1) != m.group(3):
-            raise Red(f"r22: {m.group(0) if m else 'no check-all line'}")
-        self.info["r22"] = [m.group(0)]
-        self.run("sig_census", [PY, "tools/sig_evidence.py", "-j", "16"])
-        try:
-            _, out = self.run("sig_check", [PY, "tools/sig_evidence.py", "--check", "-j", "16"])
-        finally:
-            sc = open(os.path.join(self.logs, f"{a.label}_sig_check.log"), errors="replace").read()
-            m = re.search(r"unledgered by rule:.*DECL-PARAM (\d+)", sc)
-            self.info["new DECL-PARAM"] = [m.group(1) if m else "?"]
-            self.info["sig_check"] = [l for l in sc.splitlines() if re.match(r"(failed cites|unused rows|unledgered disagreements) \d", l)]
+        self.r22("r22")
+        if not self.sig_gate(""):
+            fixed = self.decl_round()                                   # T22.c11: the DECL-PARAM round, then the gates once more
+            self.info["decl round"] = [f"{fixed} declaration(s) respelled"]
+            self.r22("r22_decl")
+            if not self.sig_gate("_decl"):
+                raise Red(f"sig_check_decl: rc 1 after the DECL-PARAM round (new DECL-PARAM {self.info['new DECL-PARAM'][0]})")
         self.run("type_census", [PY, "tools/type_census.py", "-j", "16", "--check", "--check-structs", "--check-casts", "--residue", "--sites"])
         self.run("st_write", [PY, "tools/struct_twins.py", "--write"])
         # every batch (C0689): a src-only batch also moves types (a member insertion, a typedef alias between programs)
@@ -146,12 +181,85 @@ class Batch:
             return
         if self.git("diff", "--name-only", "docs/struct-map.md").strip():
             subprocess.run(["git", "restore", "docs/struct-map.md"], cwd=REPO, check=True)  # only a stamp churns (the procedure, step 9)
-        paths = sorted(set(self.changed() + [p for p in self.git("diff", "--name-only", "config/consolidation_ratchet.tsv",
-                                                                   "config/ghidra/types", "docs/struct-twins.md", "config/lying_exceptions.tsv").split() if p]))
+        paths = sorted(set(self.changed() + [p for p in self.git("diff", "--name-only", "config", "docs/struct-twins.md").split() if p]))  # T22.c11: every config/ file
         self.run("commit", ["bash", "tools/commit_task.sh", a.task, a.msg, *paths])
         self.info["commit"] = [self.git("log", "-1", "--format=%h %s").strip()]
         with open(self.stamp(), "w") as f:      # this batch's AFTER numbers are the next batch's BEFORE at this HEAD
             json.dump({"head": self.git("rev-parse", "HEAD").strip(), "label": a.label, "sources": self.info["sources after"]}, f)
+
+    def r22(self, step):
+        """R22 alone: 218/218 (check-all's line) or red."""
+        _, out = self.run(step, ["bash", "-c", "make clean && make extract-all JOBS=16 && make check-all JOBS=16"])
+        m = re.search(r"check-all: (\d+) passed, (\d+) failed of (\d+)", out)
+        if not m or m.group(2) != "0" or m.group(1) != m.group(3):
+            raise Red(f"{step}: {m.group(0) if m else 'no check-all line'}")
+        self.info["r22"] = [m.group(0)]
+
+    def sig_gate(self, sfx):
+        """sig_evidence census + --check (steps sig_census<sfx>, sig_check<sfx>): True green; False when the first check is red with new
+        unledgered DECL-PARAM rows (the DECL-PARAM round follows); any other red raises."""
+        self.run("sig_census" + sfx, [PY, "tools/sig_evidence.py", "-j", "16"])
+        red = None
+        try:
+            self.run("sig_check" + sfx, [PY, "tools/sig_evidence.py", "--check", "-j", "16"])
+        except Red as ex:
+            red = ex
+        sc = open(os.path.join(self.logs, f"{self.a.label}_sig_check{sfx}.log"), errors="replace").read()
+        m = re.search(r"unledgered by rule:.*DECL-PARAM (\d+)", sc)
+        self.info["new DECL-PARAM"] = [m.group(1) if m else "?"]
+        self.info["sig_check"] = [l for l in sc.splitlines() if re.match(r"(failed cites|unused rows|unledgered disagreements) \d", l)]
+        if red is None:
+            return True
+        if sfx or self.info["new DECL-PARAM"][0] in ("0", "?"):
+            raise red
+        return False
+
+    def decl_round(self):
+        """(T22.c11, C0628; port of c9's declnew/fixdecl/fixname) The new DECL-PARAM rows of build/sig_evidence/compare.jsonl (the
+        definition's file at HEAD lacks the row's def_params) not covered by a config/lying_exceptions.tsv DECL-PARAM row (callee +
+        def file): at decl_file:line, inside `name(...)`, decl_param -> def_param keeping the declaration's own name. Returns the
+        number respelled; a line without exactly one such spelling raises (red)."""
+        at_head, rows = {}, []
+        for l in open(os.path.join(REPO, "build/sig_evidence/compare.jsonl")):
+            r = json.loads(l)
+            if r.get("rule") != "DECL-PARAM" or not r.get("def_params"):
+                continue
+            f = r["def_file"].rsplit(":", 1)[0]
+            if f not in at_head:
+                at_head[f] = subprocess.run(["git", "show", f"HEAD:{f}"], cwd=REPO, capture_output=True, text=True, errors="surrogateescape").stdout
+            if r["def_params"] not in at_head[f]:
+                rows.append(r)
+        led = set()
+        for l in open(os.path.join(REPO, "config/lying_exceptions.tsv"), errors="replace"):
+            c = l.rstrip("\n").split("\t")
+            if len(c) > 2 and c[2] == "DECL-PARAM":
+                led.add((c[0], c[1]))
+        by = collections.defaultdict(list)
+        for r in rows:
+            if (r["name"], r["def_file"].rsplit(":", 1)[0]) not in led:
+                f, ln = r["decl_file"].rsplit(":", 1)
+                by[f].append((int(ln), r))
+        fixed, refused = 0, []
+        for f, items in sorted(by.items()):
+            p = os.path.join(REPO, f)
+            with open(p, errors="surrogateescape") as fh:
+                lines = fh.read().split("\n")
+            for ln, r in sorted(items, key=lambda x: x[0]):
+                t = decl_respell(lines[ln - 1], r["name"], r["decl_param"], r["def_param"], r.get("i"))
+                if t is None:
+                    refused.append(f"{f}:{ln} {lines[ln - 1].strip()[:100]}")
+                    continue
+                lines[ln - 1] = t
+                fixed += 1
+            with open(p, "w", errors="surrogateescape") as fh:
+                fh.write("\n".join(lines))
+        print(f"type_batch: decl round: new DECL-PARAM rows {len(rows)}, unledgered {sum(len(v) for v in by.values())}, "
+              f"respelled {fixed}, refused {len(refused)}", flush=True)
+        for x in refused:
+            print(f"type_batch: decl round REFUSED {x}", flush=True)
+        if refused:
+            raise Red(f"decl round: {len(refused)} declaration(s) refused (first {refused[0]})")
+        return fixed
 
     STAMP_CLEAN = ("src", "include", "config", "tools", "docs/struct-twins.md")
 

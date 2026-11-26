@@ -227,6 +227,30 @@ kept, wall, pending).
 - A first-round plan's width is unknown before it runs (a param key's declaring files over-predict: 141 of 534 vs 65 real), so the
   wide lane serializes replans; the PSS reservation bounds round 1.
 
+## Sub-leaves, judged member chains, the DECL-PARAM round (T22.c11)
+- E7 (`t_sub_leaves`, `t_leaf_pick`, t_plan's `leafed`): a raw site s_edits skips as `no-field` / `aggregate-field` whose offset
+  lands on a scalar / pointer leaf INSIDE a union or struct member (any depth; arrays and named aggregates not entered) is spelled
+  on that leaf: width equal, a load's sign equal (a store: either s/u when one leaf), a pointer leaf's pointee the site's
+  (`*(s16 *)(b + 6)` -> `b->unk4.i.hi.s`). 2+ leaves: the one inside a variant the body owns (`t_own_variants`: `kcls_<h>` for
+  src/shared/ov/cls_<h>.h, `k<SCxx_nnn>_<addr>` for func_<addr> in ov_<SCxx_nnn>), else pending width-view as before.
+- E8 member chain (the TPOM family: player unk178 -> actor, actor unk78 -> Unkstruct_80186C30):
+  - a field unit retyping a member respells the member's other uses outside the unit's files to keep their old meaning
+    (`t_member_uses(…, old=, unit=)`, `t_use_respell`): an rvalue use `(old)expr` (an `assign <scalar>` local `(<its type>)expr`),
+    pointer arithmetic on an integer member `(old)expr`, on a byte-scaled pointer t_noncast's `(u8 *)expr`; `*(T *)(X->m)` kept;
+    an lvalue use (`++`, `op=`), `&`, a dereference, a kept-cast macro, a use in the unit's own files, a nested use stay pending.
+  - a raw 4-byte integer load on a pointer member that holds nested sites of the function (`*(s32 *)(iVar2 + 0x78)` under
+    `*(s16 *)(… + 0xc)`) is kept raw by its base's key (`t_nested_holder`; the base respelled `(u8 *)iVar2`), not pending.
+  - a field key whose holder is such a raw load on a base now declared `S *` (`t_raw_holder`, holder text matched with the
+    `(u8 *)` respell removed, `t_holder_norm`) types S's pointer member at +k: sites `iVar2->unk78->unkC`, the member retyped with
+    the key's `--type` (other uses as above).
+  - a local read `x = (s32)X->m;` of a member already `T *` loses the word cast when x is typed (the first unit's respell undone).
+- Not covered: scalar-union globals (`&D_80127058`, `&D_801270C0`: plain value uses `D_x = 0` pend `non-cast value`), nested union
+  holder paths (`a0->blkDC.f.unkDC.p`: field source no single typed holder), GsGetLw's 1,311 `(s32, s32)` prototypes.
+- type_batch.py DECL-PARAM round (`decl_round`, `decl_respell`; was c9's declnew/fixdecl/fixname by hand): sig_check red with new
+  unledgered DECL-PARAM rows -> each row whose definition head this batch changed and no lying_exceptions row covers gets its
+  declaration's i-th parameter respelled to the definition's type keeping the declaration's own name; then `r22_decl`,
+  `sig_census_decl`, `sig_check_decl`. The commit carries every changed config/ file (`git diff --name-only config`).
+
 ## Pilot (T15.c3, md_SC02_009, 51 keys = sources.tsv's 50 + `guess_g_BoxHitNormalX@md_SC02_009`)
 - typed 17 (IDENTICAL; the field unit func_801E5338:a1 through scratch_cmp, 4284 objects), pending 34, wall 0, no real
   DIFFERS (second attempt not exercised). Casts removed 46, all C; kept 0 written.
@@ -241,3 +265,5 @@ into pad; global `&D_x@bin` over two TUs of its binary, the other binary's same-
 member retyped in the header); (d1) a planted DIFF on one site -> kept as `CAST_ALIAS(s32, (u8 *)a0, 0x8)`, written,
 KEPT row; (d2) every candidate DIFFERS -> WALL-PENDING naming object, function+offset, class; nothing written
 (assembled objects through `T_OBJ_STUB`). T22.c8: one test per fix E1-E6 (fixture `t8_types.h`: a union member with views).
+T22.c11 (fixture `t11_types.h`): E7 leaves and owned variants (2), E8 member chain (4: uses kept / pending, field key on a raw
+holder, word cast dropped), a tag-form union view, type_batch.decl_respell.
