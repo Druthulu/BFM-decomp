@@ -12,6 +12,8 @@ BEFORE numbers: a green commit stamps its AFTER numbers with the new HEAD (<logs
 them when HEAD matches and `git status` over src include config tools docs/struct-twins.md is empty, else recomputes (T22.c3).
 The gate step runs `struct_twins --gate --write-ratchet` once: green when no FAIL line other than `ratchet stale` (it never raises
 a row). Without --task the batch stops green before the commit (the tree left written).
+Per-key types (T22.c9): a key line `<key>\\t--type <T>` types that key with T in place of the run's --type; the keys file goes to
+restruct unchanged (dry and --write steps), so the same line types both.
 """
 import argparse
 import collections
@@ -208,7 +210,7 @@ class Batch:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0], formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__.split("\n\n", 1)[1])
-    ap.add_argument("--keys", required=True, help="the batch (restruct --type-check --emit-keys FILE: `# file` blocks)")
+    ap.add_argument("--keys", required=True, help="the batch (restruct --type-check --emit-keys FILE: `# file` blocks; a line `<key>\\t--type T`: that key's own type)")
     ap.add_argument("--label", required=True, help="the ledger label of the --write run (log names <label>_<step>.log)")
     ap.add_argument("-j", type=int, default=16, help="restruct --group file workers (default 16)")
     ap.add_argument("--task", help="commit id (T<n>.c<k>) — commit only when every gate is green; absent: no commit")

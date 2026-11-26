@@ -211,6 +211,21 @@ kept, wall, pending).
 - Not covered (judge rows `engine` left): local arrays keyed as globals (`not a symbol`), `CAST_SIGN(…)` as a field read, a tag-only
   `struct S8013A0A4` as --type, cls_235175c0f9c0's line map, width-view picks (`unk64->`, `unk208.i.hi`, `unkC1.u`).
 
+## Plan memory and per-key types (T22.c9)
+- Per-key type: a batch line `<key>\t--type <T>` (a TAB, then `--type`; T may hold spaces) types that key with T in place of the
+  run's `--type` (`t_batch_line`, `_T_KEY_TYPE`; t_groups keeps the key only). type_batch.py passes the keys file through unchanged.
+- Plan phase (`t_plan_phase`, -j > 1): one fork per job (was a pool: a worker kept every job's heap and caches), results down a pipe.
+  Lanes (`t_lanes`): a head whose key was planned this run over `T_WIDE_FILES` (300) files or as a name unit is wide: serial lane,
+  one at a time, started first. Admission (`t_plan_next`): parent PSS + each running job's max(PSS, its lane's observed private
+  peak) + the new job's lane peak <= `T_PLAN_PSS_CAP_MB` (20000), else wait; nothing in flight -> start (progress). PSS from
+  `/proc/<pid>/smaps_rollup`. The run ends `group: plan memory: PSS peak …; job private peak …; jobs wide lane n, narrow m`.
+- Measured (c8's 534-key replan, -j 16, 1,799 s): 65 wide plans (name units 964-2,028 files, decl-wide param units 1,392-2,184),
+  private 0.8-1.46 GB each, one 3.7 GB (cls_58c6901041b6 a0, 1,099 files, 244 s). The wall was the PARENT: it held every wide unit's
+  texts until the judge phase (PSS 28.2 GB). Fix: a dry run's unit over T_HDR_RECS_CAP objects (UNJUDGED, texts never read) comes
+  back as names with empty texts. At --write the texts are needed (scratch_cmp, then written): batches of ~100 files.
+- A first-round plan's width is unknown before it runs (a param key's declaring files over-predict: 141 of 534 vs 65 real), so the
+  wide lane serializes replans; the PSS reservation bounds round 1.
+
 ## Pilot (T15.c3, md_SC02_009, 51 keys = sources.tsv's 50 + `guess_g_BoxHitNormalX@md_SC02_009`)
 - typed 17 (IDENTICAL; the field unit func_801E5338:a1 through scratch_cmp, 4284 objects), pending 34, wall 0, no real
   DIFFERS (second attempt not exercised). Casts removed 46, all C; kept 0 written.

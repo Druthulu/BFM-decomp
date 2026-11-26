@@ -10520,7 +10520,7 @@ def type_sources(keys, write=False, label="T", override=None, base=None, written
     written = set() if written is None else written                   # T15.c3: files this run wrote (a later key's guard allows them)
     for key in keys:
         with t_overlay(base):
-            P = t_plan(key, override, allkeys or keys)
+            P = t_plan(key, _T_KEY_TYPE.get(key, override), allkeys or keys)   # T22.c9: a batch line's own --type
         if base and P.get("_compose"):
             P["_compose"] = (lambda f: lambda sub, macro=True: _t_in_overlay(base, f, sub, macro))(P["_compose"])
         if P["blocked"]:
@@ -10608,6 +10608,7 @@ def t_groups(lines):
                 out.append([])
                 hdr = True
             continue
+        l = t_batch_line(l)[0]                                        # T22.c9: `<key>\t--type T` -> the key (its type: main)
         if hdr:
             out[-1].append(l)
             continue
@@ -10648,14 +10649,139 @@ def t_split(keys, edits):
     return keys[:cut], keys[cut:]
 
 
+# T22.c9: memory-aware plan scheduling. c8's 534-key dry re-plan OOM-killed the parent at -j 8 (pool workers kept every job's heap
+# and caches; an E5 name unit holds ~2,000 file texts). Now every plan job is a fresh fork (its memory returns when it exits), wide
+# heads (a plan of theirs touched > T_WIDE_FILES files or ran a name unit, this run) plan in a serial lane one at a time, and a job
+# starts only while the parent's PSS (/proc/<pid>/smaps_rollup) + every running job's max(PSS, its lane's observed peak) + the new
+# job's lane peak stays <= the cap.
+T_WIDE_FILES = 300            # T22.c9: measured on c8's replan: name units 964-2,028 files, decl-wide param units 1,392-2,184
+T_PLAN_PSS_CAP_MB = 20000     # T22.c9: planning PSS cap (parent + plan jobs) on the 31 GB box
+T_PLAN_EST_MB = dict(wide=1500, narrow=1500)   # T22.c9: a lane's job estimate before one of its jobs ends (measured: 0.8-1.46 GB private)
+_T_WIDTH = {}                 # T22.c9: in_key -> the widest file set a plan of it touched this run (name unit: inf)
+_T_KEY_TYPE = {}              # T22.c9: a --type-batch line's own `\t--type T` per key (else the global --type)
+
+
+def t_batch_line(l):
+    """(pure, T22.c9) A --type-batch key line -> (key, T or None): `<key>\\t--type <T>` (a tab before --type; T may hold spaces,
+    `u16 *`), else the stripped line and None."""
+    k, sep, rest = l.strip().partition("\t")
+    m = re.fullmatch(r"\s*--type\s+(.+?)\s*", rest) if sep else None
+    return (k.strip(), m.group(1)) if m else (l.strip(), None)
+
+
+def t_lanes(heads, width, cap=T_WIDE_FILES):
+    """(pure, T22.c9) The plan phase's heads [(g, keys)] -> (wide, narrow), each in order: a head is wide when a key's observed width
+    (`width`: in_key -> files) is over `cap`."""
+    w = [h for h in heads if max((width.get(k, 0) for k in h[1]), default=0) > cap]
+    return w, [h for h in heads if all(h is not x for x in w)]
+
+
+def t_plan_next(nw, nn, inflight, j, pss, est, cap=T_PLAN_PSS_CAP_MB):
+    """(pure, T22.c9) The lane whose next plan job starts now ("wide" | "narrow") or None. nw / nn: jobs queued per lane; inflight:
+    {lane: n}. At most j in flight, the wide lane one at a time (it goes first); a job starts only when pss (MB now) + est[lane] (the
+    lane's observed peak) <= cap, or when nothing is in flight (progress)."""
+    n = inflight["wide"] + inflight["narrow"]
+    if n >= j:
+        return None
+    for lane, q in (("wide", nw), ("narrow", nn)):
+        if q and not (lane == "wide" and inflight["wide"]) and (n == 0 or pss + est[lane] <= cap):
+            return lane
+    return None
+
+
+def _t_mem(pid="self"):
+    """(MB) (PSS, private) of a process from /proc/<pid>/smaps_rollup; (0, 0) when unreadable (an exited job, no /proc)."""
+    try:
+        with open(f"/proc/{pid}/smaps_rollup") as f:
+            txt = f.read()
+    except OSError:
+        return 0, 0
+    kb = lambda k: sum(int(x) for x in re.findall(rf"^{k}:\s+(\d+)", txt, re.M))
+    return kb("Pss") // 1024, (kb("Private_Clean") + kb("Private_Dirty")) // 1024
+
+
+def _t_plan_child(a, conn, dry=False):
+    """A plan job in its own fork: the result (plans, files, s, private MB at the end) or ("error", traceback) down the pipe. A dry run's
+    unit over T_HDR_RECS_CAP objects is UNJUDGED and its texts are never read (t_judge; a bisect replans): sent as names with empty texts
+    (T22.c9: the parent held 65 such units' texts, 28 GB PSS, on c8's 534-key replan)."""
+    import traceback
+    try:
+        r = _t_plan_job(a)
+        if dry and JUDGE_STUB is None and len({x["obj"] for h in r[1] for x in recs_for(h)}) > T_HDR_RECS_CAP:
+            for P in r[0]:
+                P["files"] = dict.fromkeys(P["files"], "")
+            r = (r[0], dict.fromkeys(r[1], "")) + r[2:]
+        conn.send(r + (_t_mem()[1],))
+    except BaseException:                                             # noqa: BLE001 — the parent raises it with the job's keys
+        conn.send(("error", traceback.format_exc()))
+    finally:
+        conn.close()
+
+
+def t_plan_phase(jobs_, jobs, ctx, S, dry=False):
+    """T22.c9: the plan phase's jobs (_t_plan_job args, in head order) -> their results in order: one fork per job, t_lanes +
+    t_plan_next (wide lane serial, PSS cap); a job's width and private peak feed _T_WIDTH and the lane estimate. S: the run's counters."""
+    from multiprocessing.connection import wait as cwait
+    heads = [(i, a[0]) for i, a in enumerate(jobs_)]
+    wide, narrow = t_lanes(heads, _T_WIDTH)
+    q = dict(wide=collections.deque(i for i, _ in wide), narrow=collections.deque(i for i, _ in narrow))
+    est = {k: S["est " + k] or T_PLAN_EST_MB[k] for k in T_PLAN_EST_MB}   # a lane's observed peak, else the starting guess
+    out, run, infl = [None] * len(jobs_), {}, collections.Counter(wide=0, narrow=0)
+    while q["wide"] or q["narrow"] or run:
+        par, kids = _t_mem()[0], [(_t_mem(p.pid)[0], ln) for _, p, ln in run.values()]
+        S["pss peak"] = max(S["pss peak"], par + sum(x for x, _ in kids))
+        pss = par + sum(max(x, est[ln]) for x, ln in kids)            # a running job's growth reserved: the lane's peak (or its PSS)
+        while True:
+            lane = t_plan_next(len(q["wide"]), len(q["narrow"]), infl, jobs, pss, est)
+            if lane is None:
+                break
+            i = q[lane].popleft()
+            r, w = ctx.Pipe(duplex=False)
+            p = ctx.Process(target=_t_plan_child, args=(jobs_[i], w, dry), daemon=True)
+            p.start()
+            w.close()
+            run[r] = (i, p, lane)
+            infl[lane] += 1
+            S["lane " + lane] += 1
+            pss += est[lane]
+        for r in cwait(list(run), timeout=1.0):
+            i, p, lane = run.pop(r)
+            infl[lane] -= 1
+            try:
+                res = r.recv()
+            except EOFError:
+                res = ("error", f"plan job died (exit {p.exitcode}; out of memory?)")
+            r.close()
+            p.join()
+            if res[0] == "error":
+                for _, p2, _ in run.values():
+                    p2.kill()
+                raise SystemExit(f"type_groups: plan job {jobs_[i][0][0]}: {res[1]}")
+            plans, files, dt, priv = res
+            nf = max([len(P["files"]) for P in plans] + [len(files)])
+            nu = any(e[0] == "name unit" for P in plans for e in P.get("edits", ()) if isinstance(e, tuple))
+            for k in jobs_[i][0]:
+                _T_WIDTH[k] = max(_T_WIDTH.get(k, 0), float("inf") if nu else nf)
+            kind = "wide" if nu or nf > T_WIDE_FILES else "narrow"
+            est[kind] = max(est[kind], priv)
+            S["est " + kind] = est[kind]
+            S["priv peak"] = max(S["priv peak"], priv)
+            if kind == "wide":
+                print(f"group: plan {jobs_[i][0][0]} ({lane} lane): {nf} files{', name unit' if nu else ''}, private {priv} MB, {dt:.0f} s; "
+                      f"parent PSS {_t_mem()[0]} MB, in flight {len(run)}", flush=True)
+            out[i] = (plans, files, dt)
+    return out
+
+
 def _t_plan_job(a):
-    """A plan-phase job (a worker, or inline at -j 1): the segment's keys in order, each on the text the previous left."""
+    """A plan-phase job (a worker, or inline at -j 1): the segment's keys in order, each on the text the previous left. T22.c9: a key's
+    own --type (_T_KEY_TYPE, from its batch line) in place of the run's."""
     keys, base, override, allkeys = a
     t0 = time.time()
     acc, plans = dict(base), []
     for key in keys:
         with t_overlay(acc):
-            P = t_plan(key, override, allkeys)
+            P = t_plan(key, _T_KEY_TYPE.get(key, override), allkeys)
         if P["blocked"]:
             P["files"] = {}                                           # blocked: nothing is edited (as type_sources)
         acc.update(P["files"])
@@ -10732,8 +10858,7 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
         S["warm"] += time.time() - t0
         jobs_ = [(keys, gbase[g], override, allkeys) for g, keys in heads]
         if jobs > 1 and len(jobs_) > 1:
-            with ProcessPoolExecutor(max_workers=min(jobs, len(jobs_)), mp_context=ctx) as ex:
-                planned = list(ex.map(_t_plan_job, jobs_))
+            planned = t_plan_phase(jobs_, jobs, ctx, S, not write)             # T22.c9: a fork per job, wide lane serial, PSS cap (was a pool)
         else:
             planned = [_t_plan_job(x) for x in jobs_]
         gc.unfreeze()
@@ -10847,6 +10972,9 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
           f"plan wall {S['plan wall']:.0f} s (warm {S['warm']:.0f} s) busy {S['plan busy']:.0f} s occupancy {occ(S['plan busy'], S['plan wall'] - S['warm'])}; "
           f"judge wall {S['judge wall']:.0f} s busy {S['judge busy']:.0f} s occupancy {occ(S['judge busy'], S['judge wall'])}; -j {jobs}")
     print("group: verdicts " + ", ".join(f"{k[2:]} {n}" for k, n in sorted(S.items()) if k.startswith("v ")))
+    if S["lane wide"] + S["lane narrow"]:
+        print(f"group: plan memory: PSS peak {S['pss peak']} MB (cap {T_PLAN_PSS_CAP_MB}); job private peak {S['priv peak']} MB "
+              f"(wide {S['est wide']}, narrow {S['est narrow']}); jobs wide lane {S['lane wide']}, narrow {S['lane narrow']}")
     return rc
 
 
@@ -11221,6 +11349,22 @@ def type_selftest(ok):
         ok("T group batch: `# file` headers group, else consecutive keys of one TU; a global alone",
            t_groups(["# file x.h", "x.h:f:a0", "&D_1@ov", "# file y.c", "y.c:g:a1", ""]) == [["x.h:f:a0", "&D_1@ov"], ["y.c:g:a1"]]
            and t_groups(["a.c:f:a0", "a.c:g:a1", "D_2@ov", "b.c:f:s0", "# x"]) == [["a.c:f:a0", "a.c:g:a1"], ["D_2@ov"], ["b.c:f:s0"]])
+        # T22.c9: a key line's own --type; the plan lanes and the PSS admission (pure)
+        ok("T batch line: `<key>\\t--type T` -> (key, T) (T with spaces kept), a bare key -> (key, None); t_groups keeps the key only",
+           t_batch_line("x.h:SHARED_FN:a0\t--type Unkstruct_80126B58") == ("x.h:SHARED_FN:a0", "Unkstruct_80126B58")
+           and t_batch_line("a.c:f:b\t--type u16 * ") == ("a.c:f:b", "u16 *") and t_batch_line(" &D_1@ov ") == ("&D_1@ov", None)
+           and t_batch_line("a.c:f:*(s32 *)(p + 0x4)") == ("a.c:f:*(s32 *)(p + 0x4)", None)
+           and t_groups(["# file x.h", "x.h:f:a0\t--type T", "x.h:f:a1"]) == [["x.h:f:a0", "x.h:f:a1"]])
+        hw = [(0, ["a", "b"]), (1, ["c"]), (2, ["d"])]
+        ok("T plan lanes: a head with a key observed wider than the cap (or a name unit, inf) is wide, the rest narrow, both in order",
+           t_lanes(hw, {"b": 301, "c": 300, "d": float("inf")}) == ([hw[0], hw[2]], [hw[1]]) and t_lanes(hw, {}) == ([], hw))
+        E = dict(wide=5000, narrow=1000)
+        C = lambda w=0, n=0: collections.Counter(wide=w, narrow=n)
+        ok("T plan admission: wide lane first and one at a time, at most j, a job only under the PSS cap unless nothing is in flight",
+           t_plan_next(2, 3, C(), 4, 0, E, 20000) == "wide" and t_plan_next(2, 3, C(w=1), 4, 3000, E, 20000) == "narrow"
+           and t_plan_next(2, 0, C(w=1), 4, 3000, E, 20000) is None and t_plan_next(0, 3, C(n=4), 4, 0, E, 20000) is None
+           and t_plan_next(1, 3, C(n=2), 4, 16000, E, 20000) == "narrow" and t_plan_next(1, 3, C(n=2), 4, 19500, E, 20000) is None
+           and t_plan_next(1, 0, C(), 4, 25000, E, 20000) == "wide")
         # g1: one group judged IDENTICAL as a unit (-j 2: the judge in a worker): every key written in order, one row per key, ONE judge
         tp.write_text(TU); tp2.write_text(TU2); hp.write_text(H)
         _canon = canon_fx
@@ -11253,6 +11397,19 @@ def type_selftest(ok):
            rc == 0 and calls[:3] == [True, False, True] and Pr_.get("verdict") == "IDENTICAL" and Pr_.get("attempt") == 2 and Pr_.get("kept") == 1
            and "void ft_p(TTyp_A *a0) {" in Pr_["files"].get(tu, "") and "CAST_" in Pr_["files"].get(tu, "")
            and tp.read_text() == TU and hp.read_text() == H and tp2.read_text() == TU2, str(calls) + str({k: Pr_.get(k) for k in ("verdict", "attempt", "kept", "pending")}))
+        # T22.c9: the plan phase forks one job per head (2 heads, -j 2), each key with its batch line's own --type (no run --type):
+        # the same plans as inline with --type; the widths and lane counters fed
+        import multiprocessing
+        _T_WIDTH.clear()
+        _T_KEY_TYPE.update({gk[0]: "TTyp_A", gk[2]: "TTyp_A"})
+        Sx = collections.Counter()
+        px = t_plan_phase([([gk[0]], {}, None, gk), ([gk[2]], {}, None, gk)], 2, multiprocessing.get_context("fork"), Sx)
+        _T_KEY_TYPE.clear()
+        ix = [_t_plan_job(x) for x in [([gk[0]], {}, "TTyp_A", gk), ([gk[2]], {}, "TTyp_A", gk)]]
+        ok("T plan phase: a fork per job = the inline plans; a key's own --type in force; widths and the narrow lane counted",
+           [p[1] for p in px] == [p[1] for p in ix] and bool(px[0][1]) and Sx["lane narrow"] == 2 and Sx["lane wide"] == 0
+           and _T_WIDTH.get(gk[0], 0) >= 1 and Sx["pss peak"] > 0, str([sorted(p[1]) for p in px]) + str(dict(Sx)))
+        _T_WIDTH.clear()
         # T22.c2: a SHARED_FN param retype carries its instances' declarations (the includer's binary) inside the unit
         SF = {"shared/sf.h": "void SHARED_FN(void* a0, s32 a1)\n{\n    ((TTyp_A *)a0)->unk4 = a1;\n}\n",
               "ov/si.c": "#include \"common.h\"\nextern void func_A(void* a0, s32 a1);\n\n#define SHARED_FN func_A\n#include \"../shared/sf.h\"\n"
@@ -12489,12 +12646,14 @@ def main():
         sys.exit(fold_write(P) if a.write else (1 if P["refusals"] else 0))
     if a.fold_batch:
         sys.exit(fold_batch(a.fold_batch, a.write))
+    if a.type_batch:                                                  # T22.c9: a key line's own `\t--type T`
+        _T_KEY_TYPE.update({k: T for k, T in map(t_batch_line, pathlib.Path(a.type_batch).read_text().splitlines()) if T and not k.startswith("#")})
     if a.type_batch and a.group:
         sys.exit(type_groups(t_groups(pathlib.Path(a.type_batch).read_text().splitlines()), a.write, a.label, (a.type or [None])[0], a.jobs))
     if a.type_source or a.type_batch:
         keys = [k for k in (a.type_source or "").split(",") if k]
         if a.type_batch:
-            keys += [l.strip() for l in pathlib.Path(a.type_batch).read_text().splitlines() if l.strip() and not l.startswith("#")]
+            keys += [t_batch_line(l)[0] for l in pathlib.Path(a.type_batch).read_text().splitlines() if l.strip() and not l.startswith("#")]
         sys.exit(type_sources(keys, a.write, a.label, (a.type or [None])[0]))
     if a.type_check:
         sys.exit(type_check(a.only, a.sources_dir, a.emit_keys))
