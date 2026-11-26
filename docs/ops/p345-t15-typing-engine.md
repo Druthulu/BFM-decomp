@@ -184,6 +184,33 @@ kept, wall, pending).
   A header body's callee slot is placed by its includers' declarations (`t_header_slot_types`; was `unplaced`). Chunks 1-14: 85
   caller keys wait on 25 callee files. Effect shows only at --write (a dry run's groups do not share texts).
 
+## Engine fixes of the judges (T22.c8; T22.j2-j4, C0690)
+- E1 flows (`t_flow_canon`, inside `t_flow_types`: every flow user, callee-first included): a flow type no longer canonical follows
+  config/struct_dispositions.tsv's fold / absorb row (+0x0, or class variant without an offset; chained) to its target, then
+  canon_alias. A nonzero absorb offset is left (parent+off is not the parent's pointer). T14's flows name absorbed placeholders
+  (Unkstruct_800B5CB8 -> the actor): was `conflicting flows` / `not canonical`.
+- E2 union view (`t_union_rhs`, `t_view_pick`, in t_hook_field): a local assigned from `X->u.v` / `((S *)X)->u.v` / a raw
+  `*(T *)((s32)X + k)` (X declared `S *`, +k a top-level union member), or a holder text key `X->u.v [+ k]`, where u is a union of S
+  with struct pointer views: the view whose type t_plan decides (casts, else one flow; `--type` names it) is picked; with no type, the
+  one view whose field map takes every site (no pending, nothing inserted, a cast removed), 2+ -> pending `union view: n views … fit`.
+  The RHS is respelled `.<view>` (a holder key's sites `X->u.V->f`: `_expr["spell"]`); the union member is not retyped, its other
+  uses not read. Raw sites on a sign-union leaf are `aggregate-field` to rung S: a raw-only view fit fails on them (needs `--type`).
+- E3 receiving locals (t_hook_ret): every other `x = f(…);` / `W x = f(…);` in the unit's files whose x is a single-declarator local of
+  a byte-scaled word type (s32 / int / u32, `void *`, `u8 *`) is planned `--type T` as a local (declaration, casts, non-cast uses),
+  chained per file; its pending blocks the unit (`receiving local rel:fn:x: …`). Stores, multi-declarator locals and narrow locals
+  stay `assign` pending. Casts removed and forms include the receivers'.
+- E4 fn-pointer calls (`t_fnptr_slot`, t_noncast): a call through `((R (*)(A, B))F)(…)`, `tbl[k](…)` with `R (*tbl[…])(A, B)`
+  declared, `KR_AS(R, F)(…)` / `((R (*)())F)(…)` (unprototyped: Keep) reads slot i like a named callee's (`void *` / `T *` Keep; a
+  scalar slot -> `arg-int fnptr#i`). Was `other`.
+- E5 name unit (t_name_unit): the closure starts at the visible clashing names and grows only where t_shared_fn_decls, run on each
+  planned header body, finds an instance name's left prototype visible and clashing (c6's rule); the header's other instance names'
+  declarations are respelled inside the unit. The chunk 1-14 name units: 1 name, 133-135 bodies each (was over 100/200).
+- E6 types: `--type u16` (or `'u16 *'`) types a raw-only param / local `u16 *` (P sites of that width/sign -> `*b` / `b[k/w]`, others
+  width-view on `(u8 *)b`; a struct cast, a field / ret-of / global -> pending). A field key with no type whose member is already
+  `T *` / `struct <tag> *` takes T. A field plan whose member keeps its type (already `T *`) no longer reads the member's other uses.
+- Not covered (judge rows `engine` left): local arrays keyed as globals (`not a symbol`), `CAST_SIGN(…)` as a field read, a tag-only
+  `struct S8013A0A4` as --type, cls_235175c0f9c0's line map, width-view picks (`unk64->`, `unk208.i.hi`, `unkC1.u`).
+
 ## Pilot (T15.c3, md_SC02_009, 51 keys = sources.tsv's 50 + `guess_g_BoxHitNormalX@md_SC02_009`)
 - typed 17 (IDENTICAL; the field unit func_801E5338:a1 through scratch_cmp, 4284 objects), pending 34, wall 0, no real
   DIFFERS (second attempt not exercised). Casts removed 46, all C; kept 0 written.
@@ -197,4 +224,4 @@ kept, wall, pending).
 into pad; global `&D_x@bin` over two TUs of its binary, the other binary's same-named object left; ret-of; field (the
 member retyped in the header); (d1) a planted DIFF on one site -> kept as `CAST_ALIAS(s32, (u8 *)a0, 0x8)`, written,
 KEPT row; (d2) every candidate DIFFERS -> WALL-PENDING naming object, function+offset, class; nothing written
-(assembled objects through `T_OBJ_STUB`).
+(assembled objects through `T_OBJ_STUB`). T22.c8: one test per fix E1-E6 (fixture `t8_types.h`: a union member with views).
