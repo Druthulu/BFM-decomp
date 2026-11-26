@@ -398,7 +398,7 @@ extern s32 func_80134510(s32 arg);
 //   schedules store-before-sll, no extra `move`). count is s16 so `count==0` -> `sll 16;bnez`.
 //   else-block obj must be a BLOCK-LOCAL (gcc then picks $a1, not the shared if-branch $a0).
 
-extern s32   D_80186C30;
+extern Unkstruct_80186C30 D_80186C30;
 extern s16 D_801270C4[];
 extern u16   D_801274E4[];
 extern s32   D_8011DB08;

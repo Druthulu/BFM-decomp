@@ -340,7 +340,7 @@ extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_8012C724(s32 a0, s32 a1);
 extern s32 func_8012C750(s32 a0);
 extern s32 func_8012C820(u8 *a0);
-extern s32   D_80186C30;
+extern Unkstruct_80186C30 D_80186C30;
 extern s16 D_801270C4;
 extern u16   D_801274E4[];
 extern s32   D_8011DB08;
