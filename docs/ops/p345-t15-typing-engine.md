@@ -222,7 +222,8 @@ kept, wall, pending).
 - Measured (c8's 534-key replan, -j 16, 1,799 s): 65 wide plans (name units 964-2,028 files, decl-wide param units 1,392-2,184),
   private 0.8-1.46 GB each, one 3.7 GB (cls_58c6901041b6 a0, 1,099 files, 244 s). The wall was the PARENT: it held every wide unit's
   texts until the judge phase (PSS 28.2 GB). Fix: a dry run's unit over T_HDR_RECS_CAP objects (UNJUDGED, texts never read) comes
-  back as names with empty texts. At --write the texts are needed (scratch_cmp, then written): batches of ~100 files.
+  back as names with empty texts; at --write its texts come zlib-compressed (`_t_texts` opens them at the judge and the write) and its
+  plans' files as names. Measured at --write before that (pass 3 batch 1, 100 files): parent PSS 22.5 GB, stopped by the harness.
 - A first-round plan's width is unknown before it runs (a param key's declaring files over-predict: 141 of 534 vs 65 real), so the
   wide lane serializes replans; the PSS reservation bounds round 1.
 

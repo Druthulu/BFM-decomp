@@ -10703,19 +10703,28 @@ def _t_mem(pid="self"):
 def _t_plan_child(a, conn, dry=False):
     """A plan job in its own fork: the result (plans, files, s, private MB at the end) or ("error", traceback) down the pipe. A dry run's
     unit over T_HDR_RECS_CAP objects is UNJUDGED and its texts are never read (t_judge; a bisect replans): sent as names with empty texts
-    (T22.c9: the parent held 65 such units' texts, 28 GB PSS, on c8's 534-key replan)."""
+    (T22.c9: the parent held 65 such units' texts, 28 GB PSS, on c8's 534-key replan); at --write its texts go zlib-compressed (_t_texts
+    opens them at the judge and the write) and its plans' files as names only (the parent reads only their names)."""
     import traceback
+    import zlib
     try:
         r = _t_plan_job(a)
-        if dry and JUDGE_STUB is None and len({x["obj"] for h in r[1] for x in recs_for(h)}) > T_HDR_RECS_CAP:
+        if JUDGE_STUB is None and len({x["obj"] for h in r[1] for x in recs_for(h)}) > T_HDR_RECS_CAP:
             for P in r[0]:
                 P["files"] = dict.fromkeys(P["files"], "")
-            r = (r[0], dict.fromkeys(r[1], "")) + r[2:]
+            z = (lambda s: "") if dry else (lambda s: zlib.compress(s.encode("utf-8", "surrogateescape"), 1))
+            r = (r[0], {k: z(s) for k, s in r[1].items()}) + r[2:]
         conn.send(r + (_t_mem()[1],))
     except BaseException:                                             # noqa: BLE001 — the parent raises it with the job's keys
         conn.send(("error", traceback.format_exc()))
     finally:
         conn.close()
+
+
+def _t_texts(d):
+    """(T22.c9) A unit's {rel: text}, its zlib-compressed texts (bytes, _t_plan_child) opened."""
+    import zlib
+    return {k: zlib.decompress(v).decode("utf-8", "surrogateescape") if isinstance(v, bytes) else v for k, v in d.items()}
 
 
 def t_plan_phase(jobs_, jobs, ctx, S, dry=False):
@@ -10888,7 +10897,7 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
             ed = [i for i, P in enumerate(plans) if P["files"]]
             if v in ("IDENTICAL", "IDENTICAL-LINKED"):
                 if write:
-                    for rel, t in u["text"].items():
+                    for rel, t in _t_texts(u["text"]).items():
                         (REPO / rel).write_text(t, errors="surrogateescape")
                     written.update(u["files"])
                     wr_files.update(u["files"])
@@ -10942,13 +10951,13 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
                             continue
                     if ex is None or len(u["objs"]) > T_HDR_RECS_CAP:
                         S["solo"] += len(u["objs"]) > T_HDR_RECS_CAP
-                        res_ = _t_judge_job((u["text"], u["tag"], write))     # alone (t_pick): scratch_cmp vs HEAD
+                        res_ = _t_judge_job((_t_texts(u["text"]), u["tag"], write))   # alone (t_pick): scratch_cmp vs HEAD
                         if len(u["objs"]) > T_HDR_RECS_CAP:
                             S["solo s"] += res_[3]                            # T22.c2: the scratch_cmp units' seconds
                             print(f"group: solo unit {u['keys'][0]}: {len(u['objs'])} objects, {res_[0]}, {res_[3]:.0f} s")
                         done(u, res_)
                     else:
-                        busy[ex.submit(_t_judge_job, (u["text"], u["tag"], write))] = u
+                        busy[ex.submit(_t_judge_job, (_t_texts(u["text"]), u["tag"], write))] = u
                 if busy:
                     fin, _ = wait(list(busy), return_when=FIRST_COMPLETED)
                     for f in fin:
@@ -11358,6 +11367,10 @@ def type_selftest(ok):
         hw = [(0, ["a", "b"]), (1, ["c"]), (2, ["d"])]
         ok("T plan lanes: a head with a key observed wider than the cap (or a name unit, inf) is wide, the rest narrow, both in order",
            t_lanes(hw, {"b": 301, "c": 300, "d": float("inf")}) == ([hw[0], hw[2]], [hw[1]]) and t_lanes(hw, {}) == ([], hw))
+        import zlib
+        zs = "x \udc82\udca0 y\n"                                    # a surrogateescape'd Shift-JIS byte pair survives
+        ok("T unit texts: a compressed text (an over-cap unit at --write) opens to the same text; a plain one passes",
+           _t_texts({"a.c": zlib.compress(zs.encode("utf-8", "surrogateescape"), 1), "b.c": "t"}) == {"a.c": zs, "b.c": "t"})
         E = dict(wide=5000, narrow=1000)
         C = lambda w=0, n=0: collections.Counter(wide=w, narrow=n)
         ok("T plan admission: wide lane first and one at a time, at most j, a job only under the PSS cap unless nothing is in flight",
