@@ -1141,3 +1141,4 @@ C0688 | Moving shared prototypes into TUs: line-keyed REINTERP rows, block-scope
 C0689 | Rung-T pass 2 traps: name unit on a visible clash only, line-keyed dispositions cites, lie rows, ghidra drift | restruct,rung-T,typing,declarations,struct_twins,ghidra,t22 | 2026-11-25 | 3.45/T22 | P3.45 T22.c6
 C0690 | Judging rung-T leftovers in shared bodies: stale flows, actor vs player helpers, prefix casts, common heads | rung-T,typing,judgment,shared-body,actor,player,flows,t22 | 2026-11-25 | 3.45/T22 | P3.45 T22.j2-j4
 C0691 | Rung-T engine fixes from the judges (E1-E6) and the memory wall of name units | restruct,rung-T,typing,flows,union,memory,t22 | 2026-11-25 | 3.45/T22 | P3.45 T22.c8
+C0692 | Rung-T planning memory (fork per job, compressed wide units); per-key --type; cast_views cites retired by typing | restruct,rung-T,memory,cast_views,reinterp,declarations,t22 | 2026-11-25 | 3.45/T22 | P3.45 T22.c9
