@@ -1812,7 +1812,7 @@ void func_801A2D78(void *a0) {
 
 extern u16 D_8019FF8A;
 extern s16 D_801F8714;
-extern void func_8016AA50(s32 a0, s32 a1);
+extern void func_8016AA50(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8016B3F4(s32 a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 

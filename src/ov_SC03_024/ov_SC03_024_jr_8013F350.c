@@ -415,7 +415,7 @@ extern void guess_ShowObjectModel(u8 *a0);
 extern void guess_HideObjectModel(u8 *a0);
 extern void func_8012E8C4(u8 *a0);
 extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
-extern void func_8016AA50(int, int);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_RespawnSmallObjectType1E(int);
 extern void guess_StartPadVibration(void *);
 extern int D_80187260;

@@ -189,7 +189,7 @@ void func_801853CC(s32 a0) {
 
 
 extern void func_80186A04(s32 arg0);
-extern void func_8016AA50(s32 param_1, s32 param_2);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern void func_80185060(s32 a0, s32 a1);
 extern void func_80186B08(s32 param_1);
 extern void guess_RequestSound(s32 a0, s32 a1);

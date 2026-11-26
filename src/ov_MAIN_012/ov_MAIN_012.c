@@ -1482,7 +1482,7 @@ extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_Came
 // @class: other
 // @unstuck(P36): none — MATCH (branch-polarity invert: `0x78 != 0` puts compute block as fall-through)
 
-extern void func_8016AA50(int, int);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_RespawnSmallObjectType1E(s32);
 extern void guess_StartPadVibration(void *);
 

@@ -1244,23 +1244,23 @@ extern void func_8015DA90(s32 *a0);
 extern void func_8015DAF8(s32 *a0);
 extern void func_8015DB6C(s32);
 extern void func_8015DB34(s32 a0);
-extern void func_8015DCB8(s32 a0);
+extern void func_8015DCB8(Unkstruct_80126B58 *a0);
 extern void func_8014BD60(s32 a0, s32 a1);
 extern int func_8015DD74(int);
 extern void func_8015DBD4(void *arg0);
 extern int func_8015DC84(int a0);
 extern s8 D_80195EF0[];
-extern void func_8015DCB8(s32 param_1);
+extern void func_8015DCB8(Unkstruct_80126B58 *param_1);
 extern int func_8015DD74(int arg0);
 extern void func_8015DECC(s32 a0);
 extern void func_8015DDF0(s32 *a0);
 extern void func_8015DE58(s32 *a0);
 extern void func_8015DECC(s32);
 extern void func_8015DE94(s32 a0);
-extern void func_8015E018(s32 a0);
+extern void func_8015E018(Unkstruct_80126B58 *a0);
 extern void func_8015DF34(void *arg0);
 extern int guess_SetTexAnimAndReleaseGrab_2(int a0);
-extern void func_8015E018(s32 param_1);
+extern void func_8015E018(Unkstruct_80126B58 *param_1);
 extern int func_8015E0D4(int a0);
 extern void func_8015E22C(s32 a0);
 extern void func_8015E150(s32 *a0);
@@ -1770,7 +1770,7 @@ extern void func_8016A890(s32 arg0);
 extern u16 guess_g_PlayerPosX[]; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
-extern void func_8016AA50(s32 param_1, s32 param_2);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern void (*D_80196740[])(void);
 extern void func_8016AB30(void *a0);
 extern void func_8016B234(s32 param_1);
@@ -2759,7 +2759,7 @@ extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 a0);
 extern void func_80180AB4(s32 a0);
 extern void guess_RequestSound(int, int);
-extern void func_8016AA50(int, int);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_RespawnSmallObjectType1E(s32);
 extern void guess_StartPadVibration(void *);
 extern void func_8002A520(int);
@@ -6786,7 +6786,7 @@ void func_8018D654(Unkstruct_801202A0 *self) {
 // the two unconditional guess_FreeActor tail calls.
 
 extern s32 rand(void);
-extern void func_8016AA50(s32, s32);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_RespawnSmallObjectType1E(s32);
 extern void guess_StartPadVibration(void *);
 extern void func_8002A520(int);
@@ -7013,7 +7013,7 @@ void func_8018D870(void *arg) {
 // @class: regalloc-order
 // @unstuck(P36): none -- see match_one output.
 
-extern void func_8016AA50(s32, s32);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_RespawnSmallObjectType1E(s32);
 extern void guess_StartPadVibration(void *);
 extern void func_8002A520(int);
@@ -7092,7 +7092,7 @@ void func_8018DE60(void *arg) {
 // @class: regalloc-order
 // @unstuck(P36): none -- see match_one output.
 
-extern void func_8016AA50(s32, s32);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_RespawnSmallObjectType1E(s32);
 extern void guess_StartPadVibration(void *);
 extern void func_8002A520(int);
@@ -7159,7 +7159,7 @@ void func_8018DFF4(void *arg) {
 //   fall-through) — the OR/De-Morgan form inverted the 2nd branch (bnez v1) and drifted +1 ins.
 
 extern s32 rand(void);
-extern void func_8016AA50(s32, s32);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_RespawnSmallObjectType1E(s32);
 extern void guess_StartPadVibration(void *);
 extern void func_8002A520(int);
@@ -7340,7 +7340,7 @@ void func_8018E188(void *arg) {
  */
 
 extern s32 rand(void);
-extern void func_8016AA50(s32, s32);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_RespawnSmallObjectType1E(s32);
 extern void guess_StartPadVibration(void *);
 extern void func_8002A520(int);
@@ -7528,7 +7528,7 @@ void func_8018E5DC(void *arg) {
  */
 
 extern s32 rand(void);
-extern void func_8016AA50(s32, s32);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_RespawnSmallObjectType1E(s32);
 extern void guess_StartPadVibration(void *);
 extern void func_8002A520(int);
@@ -7725,7 +7725,7 @@ void func_8018E9BC(void *arg) {
  */
 
 extern s32 rand(void);
-extern void func_8016AA50(s32, s32);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_RespawnSmallObjectType1E(s32);
 extern void guess_StartPadVibration(void *);
 extern void func_8002A520(int);

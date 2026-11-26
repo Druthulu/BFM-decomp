@@ -1537,7 +1537,7 @@ extern u8 D_801813A4[];
 
 #include "../shared/ov/func_8015DB34.h"
 
-extern void func_8015DCB8(s32 a0);
+extern void func_8015DCB8(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8015DB6C.h"
 
 
@@ -1549,7 +1549,7 @@ extern int func_8015DD74(int);
 extern void guess_SetState(s32 *a0, s16 a1);
 extern void func_80159B70(Unkstruct_80126B58 *a0);
 extern s32 func_80161208(void *a0);
-extern void func_8015DCB8(s32 a0);
+extern void func_8015DCB8(Unkstruct_80126B58 *a0);
 
 #include "../shared/ov/func_8015DBD4__4a299ae8.h"
 
@@ -1594,7 +1594,7 @@ extern int func_8015E0D4(int);
 extern void guess_SetState(s32 *a0, s16 a1);
 extern void func_80159B70(Unkstruct_80126B58 *a0);
 extern s32 func_80161208(void *a0);
-extern void func_8015E018(s32 a0);
+extern void func_8015E018(Unkstruct_80126B58 *a0);
 
 #include "../shared/ov/func_8015DF34__974d4915.h"
 

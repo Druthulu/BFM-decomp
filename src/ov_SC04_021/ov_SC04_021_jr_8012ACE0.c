@@ -626,7 +626,7 @@ extern M2C_UNK D_8017F5C4;
 // @class: other
 // @stuck: none — MATCH (branch-polarity invert: `0x78 != 0` puts compute block as fall-through)
 
-extern void func_8016AA50(int, int);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_RespawnSmallObjectType1E(int);
 extern void guess_StartPadVibration(void *);
 extern int D_8017F5CC;

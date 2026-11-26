@@ -1255,23 +1255,23 @@ extern void func_8015DA90(s32 *a0);
 extern void func_8015DAF8(s32 *a0);
 extern void func_8015DB6C(s32);
 extern void func_8015DB34(s32 a0);
-extern void func_8015DCB8(s32 a0);
+extern void func_8015DCB8(Unkstruct_80126B58 *a0);
 extern void func_8014BD60(s32 a0, s32 a1);
 extern int func_8015DD74(int);
 extern void func_8015DBD4(void *arg0);
 extern int func_8015DC84(int a0);
 extern s8 D_80188A38[];
-extern void func_8015DCB8(s32 param_1);
+extern void func_8015DCB8(Unkstruct_80126B58 *param_1);
 extern int func_8015DD74(int arg0);
 extern void func_8015DECC(s32 a0);
 extern void func_8015DDF0(s32 *a0);
 extern void func_8015DE58(s32 *a0);
 extern void func_8015DECC(s32);
 extern void func_8015DE94(s32 a0);
-extern void func_8015E018(s32 a0);
+extern void func_8015E018(Unkstruct_80126B58 *a0);
 extern void func_8015DF34(void *arg0);
 extern int guess_SetTexAnimAndReleaseGrab_2(int a0);
-extern void func_8015E018(s32 param_1);
+extern void func_8015E018(Unkstruct_80126B58 *param_1);
 extern int func_8015E0D4(int a0);
 extern void func_8015E22C(s32 a0);
 extern void func_8015E150(s32 *a0);
@@ -1779,7 +1779,7 @@ extern s32 func_8016A73C(s32 arg0);
 extern void func_8016A8FC(s32 a0);
 extern void func_8016A890(s32 arg0);
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-extern void func_8016AA50(s32 param_1, s32 param_2);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern void (*D_80189288[])(void);
 extern void func_8016AB30(void *a0);
 extern void func_8016B234(s32 param_1);
@@ -6103,7 +6103,7 @@ void func_801827A8(void *a0) {
 
 
 extern u8 D_800D3918[];
-extern s32 func_80182B90(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
+extern s32 func_80182B90(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 extern void func_801292C8(u8 *a0);
 
 void func_801827E4(s32 s0) {
@@ -6161,7 +6161,7 @@ void func_801828C8(s32 arg0) {
 extern s32 func_80182CE4(s32 a0, s32 a1);
 extern void func_801292C8(u8 *a0);
 extern void func_80182DBC(s32 a0);
-extern s32 func_80182B90(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
+extern s32 func_80182B90(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 extern s32 func_800132BC(s32 a0, s32 a1);
 extern u8 D_800D3918[];
 

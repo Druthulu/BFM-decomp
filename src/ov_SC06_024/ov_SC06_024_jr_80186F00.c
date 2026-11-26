@@ -1239,23 +1239,23 @@ extern void func_8015DA90(s32 *a0);
 extern void func_8015DAF8(s32 *a0);
 extern void func_8015DB6C(s32);
 extern void func_8015DB34(s32 a0);
-extern void func_8015DCB8(s32 a0);
+extern void func_8015DCB8(Unkstruct_80126B58 *a0);
 extern void func_8014BD60(s32 a0, s32 a1);
 extern int func_8015DD74(int);
 extern void func_8015DBD4(void *arg0);
 extern int func_8015DC84(int a0);
 extern s8 D_8019210C[];
-extern void func_8015DCB8(s32 param_1);
+extern void func_8015DCB8(Unkstruct_80126B58 *param_1);
 extern int func_8015DD74(int arg0);
 extern void func_8015DECC(s32 a0);
 extern void func_8015DDF0(s32 *a0);
 extern void func_8015DE58(s32 *a0);
 extern void func_8015DECC(s32);
 extern void func_8015DE94(s32 a0);
-extern void func_8015E018(s32 a0);
+extern void func_8015E018(Unkstruct_80126B58 *a0);
 extern void func_8015DF34(void *arg0);
 extern int guess_SetTexAnimAndReleaseGrab_2(int a0);
-extern void func_8015E018(s32 param_1);
+extern void func_8015E018(Unkstruct_80126B58 *param_1);
 extern int func_8015E0D4(int a0);
 extern void func_8015E22C(s32 a0);
 extern void func_8015E150(s32 *a0);
@@ -1760,7 +1760,7 @@ extern void func_8016A700(void *a0);
 extern s32 func_8016A73C(s32 arg0);
 extern void func_8016A8FC(s32 a0);
 extern void func_8016A890(s32 arg0);
-extern void func_8016AA50(s32 param_1, s32 param_2);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern void (*D_8019295C[])(void);
 extern void func_8016AB30(void *a0);
 extern void func_8016B234(s32 param_1);
@@ -5524,7 +5524,7 @@ void func_8018AE3C(s32 a0)
 // 0x64, or 0x102/0x20 offsets; the gate compare is `lh $v1, 0xE2($s0)` / `sh $v1(=0xA), 0xE2($s0)`.
 
 extern void guess_RequestSound(int, int);
-extern void func_8016AA50(int, int);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_RespawnSmallObjectType1E(s32);
 extern void guess_StartPadVibration(void *);
 extern void func_8002A520(int);
@@ -6255,7 +6255,7 @@ void func_8018C074(s32 a0)
 //   the `< 1` test.
 
 extern void guess_RequestSound(int, int);
-extern void func_8016AA50(int, int);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_RespawnSmallObjectType1E(s32);
 extern void guess_StartPadVibration(void *);
 extern void func_8002A520(int);

@@ -423,7 +423,7 @@ extern void guess_ShowObjectModel(u8 *a0);
 extern void guess_HideObjectModel(u8 *a0);
 extern void func_8012E8C4(u8 *a0);
 extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
-extern void func_8016AA50(int, int);
+extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_RespawnSmallObjectType1E(s32);
 extern void guess_StartPadVibration(void *);
 extern void func_8012E9C0(int param_1);
@@ -4084,7 +4084,7 @@ void func_8015DAF8(void *a0) {
 #include "../shared/ov/func_8015DB34.h"
 
 
-extern void func_8015DCB8(s32 a0);
+extern void func_8015DCB8(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8015DB6C.h"
 
 
@@ -4096,7 +4096,7 @@ extern int func_8015DD74(int);
 extern void guess_SetState(s32 *a0, s16 a1);
 extern void func_80159B70(Unkstruct_80126B58 *a0);
 extern s32 func_80161208(void *a0);
-extern void func_8015DCB8(s32 a0);
+extern void func_8015DCB8(Unkstruct_80126B58 *a0);
 
 void func_8015DBD4(void *arg0) {
 
@@ -4163,7 +4163,7 @@ extern int func_8015E0D4(int);
 extern void guess_SetState(s32 *a0, s16 a1);
 extern void func_80159B70(Unkstruct_80126B58 *a0);
 extern s32 func_80161208(void *a0);
-extern void func_8015E018(s32 a0);
+extern void func_8015E018(Unkstruct_80126B58 *a0);
 
 void func_8015DF34(void *arg0) {
 
