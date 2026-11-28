@@ -330,10 +330,11 @@ def headers_of(tu):
     return _tu_headers.get(tu, set())
 
 
-def judge_files(files, tag, reloc=False, pool=None, retry=True):
+def judge_files(files, tag, reloc=False, pool=None, retry=True, objs=None):
     """files = {rel: candidate text}. Every file written IN PLACE (snapshotted first), every recipe of every file compiled (a header's
     includers' recipes), the objects compared with the snapshot baseline; a DIFFERS falls to the LINKED judgement when the job is
     flagged relocation-spelling (`reloc`) or the .text words agree modulo relocation operands. Every file restored (R102).
+    T22.c12: `objs` (a set of objects) compiles only those recipes (t_second's localized attempt on a header unit's DIFF objects).
     Returns dict(verdict, seconds, err, compiles, linked=[objs judged IDENTICAL only linked], cand0=first recipe's candidate bytes)."""
     if JUDGE_STUB is not None:
         v, err = JUDGE_STUB(files, tag)
@@ -341,6 +342,8 @@ def judge_files(files, tag, reloc=False, pool=None, retry=True):
     recs, seen = [], set()
     for rel in files:
         for r in recs_for(rel):
+            if objs is not None and r["obj"] not in objs:
+                continue
             if r["obj"] not in seen:
                 seen.add(r["obj"]); recs.append(r)
     if not recs:
@@ -8532,7 +8535,9 @@ def fanout_cost(a):
 # differing object / symbol+offset / residual class. --type-check reports the ledger per region. Doc: docs/ops/p345-t15-typing-engine.md.
 # T22.c11: E7 a raw site on a sub-leaf of a union / struct member spelled on that leaf (t_leaf_pick); E8 a member retype respells the
 # member's other uses to keep their meaning (t_use_respell), a field key's raw holder kept by its base's key (t_nested_holder) and typed
-# by the field key once the base is (t_raw_holder).
+# by the field key once the base is (t_raw_holder). T22.c12: a member's uses through a typedef alias of its struct are its uses (the
+# TPOM DIFF); a member retype whose DIFF object is not the key's own is refused once per run (T_MEMBER_REFUSED: the family's later
+# keys pend `member retype refused <obj>`, no rebuild); t_second on a fleet unit iterates on its DIFF objects, fleet-judges the final.
 # ----------------------------------------------------------------------------------------------------------------------
 T_FLOWS = REPO / ".run/3.45/t14/flows.tsv"   # T14's flows (source flow peer type how cite): a raw-only base's typed flows
 T_HDR_RECS_CAP = 40                          # a header edit reaching more objects than this is judged by tools/scratch_cmp.py vs HEAD (C0589)
@@ -9960,10 +9965,14 @@ def t_member_uses(S, mem, T, skip, old=None, unit=()):
     (pending, n uses read, respell edits {rel: [(a, b, text)]}). A use whose object type is not read here (a chain, a call) is not
     counted; the judge covers its bytes. T22.c11 (E8): with `old` (the member's type before the retype) a use outside the `unit`'s
     files is respelled to keep its meaning instead of pending: pointer arithmetic on an integer member `(old)expr` (on a byte-scaled
-    pointer t_noncast's `(u8 *)expr`), an rvalue use t_use_respell's text; a use it cannot keep stays pending."""
+    pointer t_noncast's `(u8 *)expr`), an rvalue use t_use_respell's text; a use it cannot keep stays pending. T22.c12: a use through
+    a typedef alias of S (`typedef S A;`, canon_alias) is a use of S (was: unread, so `((A *)a0)->unk78 + 2` on a `void *` member kept
+    its text and scaled by the new pointee: SC02_026 func_80181A4C, every TPOM field key's DIFF)."""
     pend, n, uses = [], 0, collections.defaultdict(list)
     rx = re.compile(r"(->|\.)\s*" + re.escape(mem) + r"\b")
-    srx = re.compile(r"\b" + re.escape(S) + r"\b")
+    canon_types()
+    names = [S] + sorted(a for a in _canon_alias[1] if a != S and canon_alias(a) == S)
+    srx = re.compile(r"\b(?:" + "|".join(map(re.escape, names)) + r")\b")
     for rel, r in sorted(walk()["results"].items()):
         p = REPO / rel
         if not r or not p.exists():
@@ -9981,7 +9990,8 @@ def t_member_uses(S, mem, T, skip, old=None, unit=()):
                 continue
             d = next((x for x in fdefs if ls[x["line"] - 1] <= k < (ls[x["end"]] if x["end"] < len(ls) else len(masked))), None)
             expr = masked[k:mm.end()]
-            if t_holder(masked, d, expr, _head_parts(masked, d, d["name"])[0] if d else None) != (S, mem):
+            h = t_holder(masked, d, expr, _head_parts(masked, d, d["name"])[0] if d else None)
+            if not h or (canon_alias(h[0]), h[1]) != (S, mem):
                 continue
             n += 1
             if d is None:
@@ -10323,6 +10333,11 @@ def t_hook_field(ctx):
             return block(f"{T} is defined after {S} in {hdr}", P2)
         mspell = f"{'union' if td.get('kind') == 'union' else 'struct'} {td['tag']} *"  # T22.c4 (gap 2): the tag names T before
         P2["log"].append(f"member {S}.{mem}: {T} is defined after {S}: spelled `{mspell}`")  # its definition (an incomplete type)
+    if retype:                                                          # T22.c12: a member retype is judged once per run
+        P2["member"] = f"{S}.{mem}: {mspell.strip()}"
+        if P2["member"] in T_MEMBER_REFUSED:                            # nothing composed: t_plan's site files dropped
+            P2["files"] = {}
+            return block(f"member retype refused {T_MEMBER_REFUSED[P2['member']]}", P2)
     for (a, b, *_) in P2["_sites"]:
         skip[tu].append((a, b))
     pend, n, uses = (t_member_uses(S, mem, T, skip, old=ftype, unit=set(P2["files"]) | {hdr, tu}) if retype
@@ -10336,6 +10351,7 @@ def t_hook_field(ctx):
         nu_ = sum(len(v) for v in uses.values())
         P2["log"].append(f"member {S}.{mem}: {nu_} other use(s) respelled to keep their {ftype} meaning in {len(uses)} file(s)")
         P2["edits"].append(("member uses", f"{nu_} use(s) of {S}.{mem}", f"({ftype}) / (u8 *) in {len(uses)} file(s)"))
+    P2["member_uses"] = sorted(uses)                                    # T22.c12: the respelled files (t_member_blame)
     inner = P2["_compose"]
 
     def compose(sub, macro=True):
@@ -10537,14 +10553,45 @@ def t_first_diff(cand_path, base_path):
     return None, None
 
 
+def t_err_obj(err):
+    """(pure, T22.c12) The DIFF object a judge's err names: judge_files' `[build/….o]`, scratch_cmp's `DIFF build/….o` (was: only the
+    first, so a header unit's wall read `-` and t_second could not localize); else None."""
+    m = re.search(r"\[(build/[^\]\s]+\.o)\]", err or "") or re.search(r"\bDIFF (build/\S+\.o)\b", err or "")
+    return m.group(1) if m else None
+
+
+T_MEMBER_REFUSED = {}         # T22.c12: {`S.mem: newtype *`: the DIFF object} member retypes refused this run (t_member_blame)
+T_SECOND_ROUNDS = 3           # T22.c12: t_second's localized rounds (a fleet DIFF on a new object adds it, then re-judges locally)
+
+
+def t_fleet(files):
+    """(T22.c12) Is the unit judged fleet-wide (tools/scratch_cmp.py: more than T_HDR_RECS_CAP objects, t_judge)?"""
+    return JUDGE_STUB is None and len({r["obj"] for h in files for r in recs_for(h)}) > T_HDR_RECS_CAP
+
+
+def t_member_blame(P, obj):
+    """(T22.c12) The member retype (`S.mem: T *`) a unit's DIFF object `obj` refuses, else None: P retyped a member and obj is compiled
+    from a file whose member uses it respelled, or from none of the unit's own files (the header's other includers). An object of the
+    key's own files is not blamed (its sites may be the cause; t_second judged them)."""
+    m = P.get("member")
+    if not m or not obj or obj == "-":
+        return None
+    hdr = (canon_types().get(m.split(".")[0]) or ({},))[0].get("file")
+    uses = set(P.get("member_uses") or ())
+    own = {rel for rel in P["files"] if rel not in uses and rel != hdr}
+    if obj in {r["obj"] for rel in uses for r in recs_for(rel)}:
+        return m
+    return None if obj in {r["obj"] for rel in own for r in recs_for(rel)} else m
+
+
 def t_localize(files, err, tag):
     """dict(object, function, offset, cls) of a DIFFERS unit: its first differing object (the judge's `[obj]`) recompiled on the
     candidate, its first differing .text word as symbol+offset, classify_residual's class there."""
-    m = re.search(r"\[(build/[^\]\s]+\.o)\]", err or "")
-    out = dict(object=m.group(1) if m else "-", function="-", offset="-", cls="UNSCORED")
-    if not m:
+    obj = t_err_obj(err)
+    out = dict(object=obj or "-", function="-", offset="-", cls="UNSCORED")
+    if not obj:
         return out
-    obj, src = m.group(1), None
+    src = None
     if T_OBJ_STUB is not None:
         cand, base = T_OBJ_STUB.get(obj, (None, None))
     else:
@@ -10582,23 +10629,44 @@ def t_localize(files, err, tag):
 def t_second(P, err, tag, write):
     """The second attempt on a DIFFERS unit: greedy_kept over the respelled sites -> the minimal kept set spelled as rung-S kept-cast
     macros (t_kept_text); no set -> run_recipes on the source TU's kept view; still DIFFERS -> no edit, the wall localized.
-    dict(files | None, kept [edits], recipe, wall, compiles)."""
+    T22.c12: a fleet unit (t_fleet: scratch_cmp) iterates on its localized DIFF objects (t_err_obj; judge_files objs=) and judges only
+    the final candidate fleet-wide; a fleet DIFF on a new object adds it and re-runs (T_SECOND_ROUNDS) (was: every probe a scratch_cmp
+    run, ~150 s each). dict(files | None, kept [edits], recipe, wall, compiles)."""
     sites, compose = P["_sites"], P["_compose"]
     out = dict(files=None, kept=[], recipe=None, wall=None, compiles=0)
+    loc = {t_err_obj(err)} - {None} if t_fleet(P["files"]) else set()
+    ok_ = ("IDENTICAL", "IDENTICAL-LINKED")
 
     def jc(sub, tg):
         try:
             files = compose(sub)
         except (SystemExit, Refuse):
             return "TOOL-ERROR"
-        v = t_judge(files, tg, write)[0]
-        return "IDENTICAL" if v in ("IDENTICAL", "IDENTICAL-LINKED") else v
-    kept, n, gv = greedy_kept(jc, sites, tag + "g") if sites else ([], 0, "NO-SET")
-    out["compiles"] += n
-    if gv == "IDENTICAL":
+        if loc:
+            r = judge_files(files, tg, objs=loc)
+            v = r["cerr"][0] if r["verdict"] == "DIFFERS" and r.get("cerr") else r["verdict"]
+        else:
+            v = t_judge(files, tg, write)[0]
+        return "IDENTICAL" if v in ok_ else v
+    for rnd in range(T_SECOND_ROUNDS if loc else 1):
+        kept, n, gv = greedy_kept(jc, sites, tag + f"g{rnd or ''}") if sites else ([], 0, "NO-SET")
+        out["compiles"] += n
+        if gv != "IDENTICAL":
+            break
         ids = {id(k) for k in kept}
-        out.update(files=compose([e for e in sites if id(e) not in ids]), kept=kept)
-        return out
+        files = compose([e for e in sites if id(e) not in ids])
+        if not loc:
+            out.update(files=files, kept=kept)
+            return out
+        v, _, e = t_judge(files, tag + f"f{rnd}", write)                # the final candidate, fleet-wide
+        out["compiles"] += 1
+        if v in ok_:
+            out.update(files=files, kept=kept)
+            return out
+        o, err = t_err_obj(e), e
+        if v != "DIFFERS" or not o or o in loc:
+            break
+        loc.add(o)
     tu = P["tu"] if P.get("fn") else None
     mine = [e for e in sites if (e[3].get("tu") or tu) == tu and e[3].get("fn") == P.get("fn")]
     if tu and mine:
@@ -10607,9 +10675,15 @@ def t_second(P, err, tag, write):
         except (SystemExit, Refuse):
             kv = {}
         if tu in kv:
-            hits = run_recipes(tu, P["fn"], kv[tu], mine, lambda cand, tg, reloc=False: judge_files({**kv, tu: cand}, tg, reloc=reloc), tag + "r")
+            ro = (loc | {r["obj"] for r in recs_for(tu)}) if loc else None   # T22.c12: localized as the greedy pass
+            hits = run_recipes(tu, P["fn"], kv[tu], mine, lambda cand, tg, reloc=False: judge_files({**kv, tu: cand}, tg, reloc=reloc, objs=ro),
+                               tag + "r")
             out["compiles"] += len(hits)
             ad = next((h for h in hits if h.get("adopt")), None)
+            if ad and ro is not None:
+                v, _, e = t_judge({**kv, tu: ad["text"]}, tag + "rf", write)
+                out["compiles"] += 1
+                ad, err = (ad, err) if v in ok_ else (None, e)
             if ad:
                 out.update(files={**kv, tu: ad["text"]}, recipe=ad["name"])
                 return out
@@ -10752,6 +10826,10 @@ def type_sources(keys, write=False, label="T", override=None, base=None, written
                     print(f"   attempt 2: no kept set, no recipe ({sec['compiles']} compiles) -> WALL-PENDING {w['object']} {w['function']}"
                           f"{w['offset']} {w['cls']}")
                     verdict = "WALL-PENDING"
+                    mb = t_member_blame(P, w["object"])
+                    if mb:                                            # T22.c12: the family's later keys pend, no rebuild
+                        T_MEMBER_REFUSED[mb] = w["object"]
+                        print(f"   member retype refused for this run: {mb} ({w['object']})")
             if write and verdict in ("IDENTICAL", "IDENTICAL-LINKED"):
                 for rel, t in P["files"].items():
                     (REPO / rel).write_text(t, errors="surrogateescape")
@@ -11120,7 +11198,12 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
         try:
             while ready or busy:
                 for u in list(ready):
-                    if write and (u["files"] & wr_files or u["objs"] & wr_objs):
+                    rf = next((P["member"] for P in u["plans"] if P.get("member") in T_MEMBER_REFUSED), None)
+                    if rf:                                            # T22.c12: planned before the refusal: no judge, replanned
+                        ready.remove(u)
+                        S["refused"] += 1
+                        done(u, ("DIFFERS", 0, f"member retype refused {T_MEMBER_REFUSED[rf]}", 0.0))
+                    elif write and (u["files"] & wr_files or u["objs"] & wr_objs):
                         ready.remove(u)                               # stale: its tree changed under it; the head stays, replanned
                         S["stale"] += 1
                     elif not write and len(u["objs"]) > T_HDR_RECS_CAP:
@@ -11166,7 +11249,7 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
     typed = S["v IDENTICAL"] + S["v IDENTICAL-LINKED"]
     occ = lambda b, w: f"{b / (w * max(jobs, 1)):.0%}" if w else "-"
     print(f"group: {S['keys']} keys in {len(groups)} group(s), {rnd} round(s); typed {typed}; units judged {S['judged']} "
-          f"(bisects {S['bisect']}, stale {S['stale']}, solo {S['solo']} {S['solo s']:.0f} s, serial {S['serial']} {S['serial s']:.0f} s); plans {S['plans']}")
+          f"(bisects {S['bisect']}, stale {S['stale']}, member-refused {S['refused']}, solo {S['solo']} {S['solo s']:.0f} s, serial {S['serial']} {S['serial s']:.0f} s); plans {S['plans']}")
     print(f"group: wall {wall:.0f} s = {wall / max(S['keys'], 1):.2f} s/key, {wall / typed if typed else 0:.1f} s/typed key; "
           f"plan wall {S['plan wall']:.0f} s (warm {S['warm']:.0f} s) busy {S['plan busy']:.0f} s occupancy {occ(S['plan busy'], S['plan wall'] - S['warm'])}; "
           f"judge wall {S['judge wall']:.0f} s busy {S['judge busy']:.0f} s occupancy {occ(S['judge busy'], S['judge wall'])}; -j {jobs}")
@@ -11947,6 +12030,54 @@ def type_selftest(ok):
         ok("T T22.c11 E8: a word cast on a read of a member already `T *` is dropped when the local takes T *",
            not PK["blocked"] and "    TTyp_U *x;\n    x = a1->unk0;\n    x->unk0.i.hi.s = 1;\n" in PK["files"].get(k8, ""),
            str(PK["pending"]) + PK["files"].get(k8, "")[-200:])
+        # T22.c12: a member use through a typedef alias of its struct is respelled; a refused member retype pends; t_member_blame;
+        # t_err_obj; t_second on a fleet unit judges its DIFF objects locally and the final candidate fleet-wide
+        A8 = "#include \"common.h\"\n\nvoid ft_a8(void *a0) {\n    s32 q;\n    q = *(s16 *)(((TTyp_UA *)a0)->unk4 + 2);\n}\n"
+        a8 = (dirp / "ov/a8.c").relative_to(REPO).as_posix()
+        try:
+            (dirp / "ov/a8.c").write_text(A8)
+            _walk["results"][a8] = tc.walk_file(A8, a8)
+            _walk["tu_aliases"][a8] = ("ftbin",)
+            PA0 = t_plan(f"{f8}:ft_f8:*(s32 *)(v + 4) + 0x2", "TTyp_K")
+            _canon_alias = (canon11, {"TTyp_UA": "TTyp_U"})
+            PA = t_plan(f"{f8}:ft_f8:*(s32 *)(v + 4) + 0x2", "TTyp_K")
+            T_MEMBER_REFUSED["TTyp_U.unk4: TTyp_K *"] = "build/st/a8.o"
+            PR = t_plan(f"{f8}:ft_f8:*(s32 *)(v + 4) + 0x2", "TTyp_K")
+        finally:
+            T_MEMBER_REFUSED.clear()
+            _canon_alias = (canon11, {})
+            (dirp / "ov/a8.c").unlink()
+            _walk["results"].pop(a8, None)
+            _walk["tu_aliases"].pop(a8, None)
+        ok("T T22.c12: a member use through a typedef alias (`((TTyp_UA *)a0)->unk4 + 2`) keeps its meaning `(u8 *)`; unread without the alias",
+           not PA["blocked"] and "    q = *(s16 *)((u8 *)((TTyp_UA *)a0)->unk4 + 2);\n" in PA["files"].get(a8, "") and a8 not in PA0["files"]
+           and PA["member"] == "TTyp_U.unk4: TTyp_K *" and a8 in PA["member_uses"], str(PA["pending"]) + PA["files"].get(a8, "")[-120:])
+        ok("T T22.c12: a member retype refused this run -> the key pends `member retype refused <obj>`, nothing composed",
+           PR["blocked"] and PR["pending"] == ["member retype refused build/st/a8.o"] and not PR["files"], str(PR["pending"]))
+        kp2 = (recs_for, judge_files, t_judge, t_fleet)
+        try:
+            globals()["recs_for"] = lambda rel: [dict(obj=f"build/{rel}.o")]
+            PB = dict(member="TTyp_U.unk4: TTyp_K *", member_uses=[g8_], files={f8: "", g8_: "", g11["shared/t11_types.h"]: ""})
+            bl = (t_member_blame(PB, f"build/{g8_}.o"), t_member_blame(PB, f"build/{f8}.o"), t_member_blame(PB, "build/st/other.o"),
+                  t_member_blame(dict(files={}), "build/st/other.o"), t_member_blame(PB, "-"))
+            calls = []
+            globals()["t_fleet"] = lambda files: True
+            globals()["judge_files"] = lambda files, tg, objs=None, **k: (calls.append(("loc", sorted(objs or ()))),
+                                                                          dict(verdict="DIFFERS" if "e1" in files["x.h"] else "IDENTICAL", err=""))[1]
+            fl = iter([("DIFFERS", 9, "scratch_cmp rc 1: DIFF build/b.o"), ("IDENTICAL", 9, "written (scratch_cmp)")])
+            globals()["t_judge"] = lambda files, tg, write: (calls.append(("fleet", files["x.h"])), next(fl))[1]
+            e1, e2 = (0, 1, "e1", dict(form="P")), (2, 3, "e2", dict(form="P"))
+            PS = dict(_sites=[e1, e2], _compose=lambda sub, macro=True: {"x.h": "|".join(e[2] for e in sub)}, files={"x.h": ""}, tu="x.h", fn=None)
+            sec = t_second(PS, "scratch_cmp rc 1: DIFF build/a.o", "stsec", True)
+        finally:
+            globals()["recs_for"], globals()["judge_files"], globals()["t_judge"], globals()["t_fleet"] = kp2
+        ok("T T22.c12: t_member_blame refuses the member on a respelled file's / another includer's object, never on the key's own",
+           bl == ("TTyp_U.unk4: TTyp_K *", None, "TTyp_U.unk4: TTyp_K *", None, None), str(bl))
+        ok("T T22.c12: t_err_obj reads judge_files' `[obj]` and scratch_cmp's `DIFF obj`",
+           t_err_obj("x [build/a.o]") == "build/a.o" and t_err_obj("scratch_cmp rc 1: DIFF build/src/b.o") == "build/src/b.o" and t_err_obj("rc 1") is None)
+        ok("T T22.c12: t_second on a fleet unit: greedy probes on the DIFF objects only; the final fleet-judged; a new DIFF object joins, re-run",
+           sec["files"] == {"x.h": "e2"} and sec["kept"] == [e1] and [c for c in calls if c[0] == "fleet"] == [("fleet", "e2")] * 2
+           and ("loc", ["build/a.o"]) in calls and ("loc", ["build/a.o", "build/b.o"]) in calls and sec["compiles"] == 4, str(calls) + str(sec))
         ok("T T22.c11 (4): a tag-form union view (`struct TTyp_LATE *l`, defined after) is a view of its canonical struct",
            t_union_views("TTyp_U", "unkC") == {"l": "TTyp_LATE"}, str(t_union_views("TTyp_U", "unkC")))
         import type_batch as tb

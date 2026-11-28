@@ -251,6 +251,17 @@ kept, wall, pending).
   declaration's i-th parameter respelled to the definition's type keeping the declaration's own name; then `r22_decl`,
   `sig_census_decl`, `sig_check_decl`. The commit carries every changed config/ file (`git diff --name-only config`).
 
+## Alias uses, member-once, localized second attempt (T22.c12, landed T22.c14)
+- `t_member_uses`: a use through a typedef alias of S (`typedef Unkstruct_801202A0 Unkstruct_80181A4C;`, `canon_alias`) is a
+  use of S and is respelled (was unread: `((A *)a0)->unk78 + 2` kept its text and scaled by the new pointee; SC02_026
+  func_80181A4C `lhu v0,2(v0)` vs `lhu v0,104(v0)`, every TPOM field key's DIFF).
+- Member retype judged once per run: `P["member"]` = `S.mem: T *`; a WALL-PENDING whose DIFF object `t_member_blame` pins on the
+  retype (an object of a respelled-use file or of none of the key's own files) records `T_MEMBER_REFUSED[member] = obj`; the
+  family's later keys pend `member retype refused <obj>` with nothing composed, no rebuild; `type_groups` drops units planned
+  before the refusal (`member-refused` count in the group line).
+- `t_second` on a fleet unit (`t_fleet`: > T_HDR_RECS_CAP objects): greedy probes compile only the DIFF objects (`t_err_obj`,
+  `judge_files(objs=)`), the final candidate fleet-judged; a fleet DIFF on a new object joins and re-runs (`T_SECOND_ROUNDS` 3).
+
 ## Pilot (T15.c3, md_SC02_009, 51 keys = sources.tsv's 50 + `guess_g_BoxHitNormalX@md_SC02_009`)
 - typed 17 (IDENTICAL; the field unit func_801E5338:a1 through scratch_cmp, 4284 objects), pending 34, wall 0, no real
   DIFFERS (second attempt not exercised). Casts removed 46, all C; kept 0 written.
@@ -266,4 +277,5 @@ member retyped in the header); (d1) a planted DIFF on one site -> kept as `CAST_
 KEPT row; (d2) every candidate DIFFERS -> WALL-PENDING naming object, function+offset, class; nothing written
 (assembled objects through `T_OBJ_STUB`). T22.c8: one test per fix E1-E6 (fixture `t8_types.h`: a union member with views).
 T22.c11 (fixture `t11_types.h`): E7 leaves and owned variants (2), E8 member chain (4: uses kept / pending, field key on a raw
-holder, word cast dropped), a tag-form union view, type_batch.decl_respell.
+holder, word cast dropped), a tag-form union view, type_batch.decl_respell. T22.c12: alias use respelled, refused member pends,
+t_member_blame, t_err_obj, t_second fleet-localized (5).
