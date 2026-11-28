@@ -3,7 +3,7 @@
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void guess_SetAnimScript(s32 *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80156648(s32 *a0);
 extern s32 guess_SpawnSmallObjectAtOrigin(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_8014B768(s32 a0, s32 a1);

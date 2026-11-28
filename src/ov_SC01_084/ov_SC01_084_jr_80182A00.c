@@ -2380,7 +2380,7 @@ void func_8018592C(void *a0) {
 }
 
 
-extern void guess_SetWaitTimer(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_80185968
 #include "../shared/ov/cls_85117b5492a4.h"
@@ -2431,7 +2431,7 @@ extern void guess_SetWaitTimer(s32 *a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
 extern u8 *func_801290DC(s32 a0, u8 *a1);
-extern void guess_SetWaitTimer(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 rand(void);
 

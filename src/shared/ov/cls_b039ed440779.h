@@ -6,7 +6,7 @@
  * rank 5 src/shared/ov/func_80146E90.h rejected by type_census --check */
 /* guess_SetWaitTimer (0x8012BF4C), guess_SetWaitTimer_2 (0x80146E90): sets the timer word at +0x1C to a1
  * Confidence high, xref chain: *(a0 + 0x1C) = a1; guess_TickWaitTimer counts that word down to 0
- * Names ledger: config/names.tsv guess_SetWaitTimer, guess_SetWaitTimer_2 */
-void SHARED_FN(s32 *a0, s32 a1) {
-    ((Unkstruct_801202A0 *)a0)->unk1C.s = a1;
+ * Names ledger: config/names.tsv guess_SetWaitTimer, guess_SetWaitTimer_2; REINTERP: every pool sets the s32 timer at +0x1C through this actor view, and md_MAIN_025 func_800CB300 passes an Ent_80164930_80164930 record (src/md_MAIN_025/md_MAIN_025.c:330-332, its own (s32 *) declaration) (was config/cast_views.tsv, P3.45 T20.c13; row retired by typing, T22.c15) */
+void SHARED_FN(Unkstruct_801202A0 *a0, s32 a1) {
+    a0->unk1C.s = a1;
 }

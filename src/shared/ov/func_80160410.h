@@ -7,7 +7,7 @@ extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern void func_8001382C(s32 a0, void *a1, void *a2);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_801553A8(s32 *a0);
 extern s32 guess_GetCameraRelativeYaw(s32 a0);
 extern void guess_NextStep(void *a0);

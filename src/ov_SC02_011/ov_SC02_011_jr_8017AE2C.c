@@ -144,7 +144,7 @@ extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(s32 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(s32 a0);
 extern void func_80015954(s32 a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
@@ -5359,7 +5359,7 @@ void func_8017EB3C(void *a0) {
 
 
 
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8017FA94(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 
 void func_8017ECB0(void *a0) {
@@ -5396,7 +5396,7 @@ extern void func_8017F2AC(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 extern void func_8017F534(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 
 void func_8017ED98(void *a0) {
@@ -5745,14 +5745,14 @@ extern void (*D_80194CC8[])(void);
 #undef SHARED_FN
 
 
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 
 #define SHARED_FN func_8017F5B4
 #include "../shared/ov/cls_bfd94459dcad.h"
 #undef SHARED_FN
 
 
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(s32 a0);
 
 #define SHARED_FN func_8017F630
@@ -5944,7 +5944,7 @@ void func_8017FAD8(void *a0) {
 extern void *guess_AllocSpriteObject(void);
 extern void func_8001CD04(void *a0, void *a1);
 extern void guess_BuildCircle12Points(void *a0, u16 a1);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_FreeSmallObject(u8 *a0);
 
 
@@ -5995,7 +5995,7 @@ void func_8017FB14(void *a0)
 
 extern s32 rsin(s32 a0);
 extern s32 guess_TickWaitTimer_2(s32 a0);
-extern void guess_SetWaitTimer_2(s32*, s32);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *, s32);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern u16 D_80194C44[];
 

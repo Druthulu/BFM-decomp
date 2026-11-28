@@ -138,7 +138,7 @@ extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(s32 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(s32 a0);
 extern void func_80015954(s32 a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
@@ -1257,7 +1257,7 @@ extern void func_8015DCB8(Unkstruct_80126B58 *param_1);
 extern int func_8015DD74(int arg0);
 extern void func_8015DECC(s32 a0);
 extern void func_8015DDF0(s32 *a0);
-extern void func_8015DE58(s32 *a0);
+extern void func_8015DE58(Unkstruct_80126B58 *a0);
 extern void func_8015DECC(s32);
 extern void func_8015DE94(s32 a0);
 extern void func_8015E018(Unkstruct_80126B58 *a0);
@@ -4269,7 +4269,7 @@ void func_80185B1C(s32 a0)
 extern void func_80185FE0(Unkstruct_801202A0 *a0);
 
 void func_80185C1C(void *a0) {
-    extern void func_80186020(s32 *a0);
+    extern void func_80186020(Unkstruct_800B5BD8 *a0);
 
     if (((Unkstruct_801202A0 *)a0)->unkFE.s != ((Unkstruct_801202A0 *)a0)->unk64->unk36.s) {
         func_80185CC8((s32)a0);

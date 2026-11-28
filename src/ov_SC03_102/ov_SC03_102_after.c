@@ -2156,7 +2156,7 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 
 #include "../shared/ov/func_801518D8.h"
 
-extern void func_80151944(void *a0);
+extern void func_80151944(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80151924.h"
 
 
@@ -2264,7 +2264,7 @@ extern void func_801523F4(s32 a0);
 // @unstuck(P36): none — MATCH (67 ins)
 
 
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_StartPadVibration(void *a0);
 extern int func_80151204(int arg, int a1);
 extern s32 func_80012A60(s32 a0, s32 a1);

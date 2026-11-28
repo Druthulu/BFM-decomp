@@ -146,7 +146,7 @@ extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(s32 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(s32 a0);
 extern void func_80015954(s32 a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
@@ -1371,7 +1371,7 @@ extern void func_80160244(s32 *a0);
 extern void func_8016032C(void);
 extern void func_80160410(s32 *a0);
 extern void func_80160334(s32 *a0);
-extern void func_8016039C(s32 *a0);
+extern void func_8016039C(Unkstruct_80126B58 *a0);
 extern void func_80160368(s32 *a0);
 extern void func_801603D8(s32 *a0);
 extern u8 guess_g_RumblePatternShort; // Names ledger: config/names.tsv guess_g_RumblePatternShort
@@ -1976,7 +1976,7 @@ extern void func_8016F804(void *a0);
 extern void func_8016F7D4(u8 *a0);
 extern void func_80171928(void *);
 extern void (*D_80188230[])(void);
-extern void func_8016F834(void *a0);
+extern void func_8016F834(Unkstruct_80126B58 *a0);
 extern void func_8016F8AC(u8 *a0);
 extern void func_8016F870(u8 *a0);
 extern void func_80172358(u8 *a0, u8 *a1);
@@ -2713,7 +2713,7 @@ extern s32 D_80188800;
 extern void *D_801887BC[];
 extern void guess_NextStep(void *a0);
 extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_SetVertSpeed(s32 *a0, s32 a1);
 extern void func_80149020(s32 *a0);
 extern void guess_SetAnimScript(s32 *a0, s32 a1);
@@ -2943,7 +2943,7 @@ extern void (*D_801888B8[])(void);
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_8017D728(Unkstruct_80126B58 *a0);
 extern void func_8017D744(s32 *a0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern s32 D_8018888C;
 
@@ -3103,7 +3103,7 @@ extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
 extern void func_80015954(s32 a0, s32 a1);
 extern void *guess_AllocSpriteObject(void);
 extern s32 guess_FreeSmallObject(u8 *a0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern int rand(void);
@@ -3238,7 +3238,7 @@ void func_8017D7C0(s32 param_1) {
 
 
 extern s32 guess_TickWaitTimer_2(s32 a0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8017DB58(s32 a0);
 extern void func_8017DCDC(s32 a0);
 
@@ -3739,7 +3739,7 @@ void func_8017E5E4(void *a0) {
 }
 
 
-extern void guess_SetWaitTimer(s32 *a0, s16 a1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s16 a1);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_8017E620
 #include "../shared/ov/cls_85117b5492a4.h"
@@ -3752,7 +3752,7 @@ void func_8017E7A4(void *);
    All type disagreement is pushed to a cast at the use site -> zero bytes change. */
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8017267C(s32 *a0);
-extern void guess_SetWaitTimer(s32 *a0, s16 a1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s16 a1);
 extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 rand(void);
@@ -3890,7 +3890,7 @@ extern void (*D_80188CCC[])(void);
 
 extern void func_800159E4(s32 a0, s32 a1);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern int rand(void);
 
 void func_8017E8CC(int param_1)
@@ -4391,7 +4391,7 @@ void func_8017F0D8(void *a0) {
 }
 
 
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 
 #define SHARED_FN func_8017F114
 #include "../shared/ov/cls_25521a8fc415.h"

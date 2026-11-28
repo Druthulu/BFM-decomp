@@ -306,7 +306,7 @@ extern s32 func_800132BC(s32 a0, s32 a1);
 extern s32 guess_DistSqXZToPoint(s32 arg0, u16 * arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8012BF10(s32 a0, s32 a1);
-extern void guess_SetWaitTimer(void *arg0, s32 arg1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void func_8012BF54(void *a0);
 extern void func_8012BF68(void *a0);
 extern s16 D_80126CB0;

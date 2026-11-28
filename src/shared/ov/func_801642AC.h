@@ -3,7 +3,7 @@
 extern void func_80164418(s32 s0);
 extern s32 func_80013328(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(s32 a0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_NextStep(void *a0);
 extern s32 func_80163764(s32 a0);

@@ -144,7 +144,7 @@ extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(s32 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(s32 a0);
 extern void func_80015954(s32 a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
@@ -3645,7 +3645,7 @@ extern void func_8017CE10(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 extern void func_8017D098(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 
 void func_8017C8FC(void *a0) {
@@ -4148,7 +4148,7 @@ void func_8017D63C(void *a0) {
 extern void *guess_AllocSpriteObject(void);
 extern void func_8001CD04(s32, s32);
 extern void guess_BuildCircle12Points(void *a0, u16 a1);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_FreeSmallObject(u8 *a0);
 
 
@@ -4198,7 +4198,7 @@ void func_8017D678(void *a0)
 extern s32 rsin(s32 a0);
 extern s32 guess_TickWaitTimer_2(s32 a0);
 extern u16 D_8018BD2C[];
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 
 void func_8017D75C(s32 param) {
@@ -9151,7 +9151,7 @@ void func_80185318(void *a0) {
 
 extern u8 D_801AED08[];
 extern void func_80185520(void *a0);
-extern void guess_SetWaitTimer(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 rand(void);
 

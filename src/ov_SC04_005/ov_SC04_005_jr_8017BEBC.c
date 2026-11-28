@@ -143,7 +143,7 @@ extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(s32 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(s32 a0);
 extern void func_80015954(s32 a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
@@ -3057,7 +3057,7 @@ extern s32 D_8018B528;
 extern void *D_8018B4E4[];
 extern void guess_NextStep(void *a0);
 extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_SetVertSpeed(s32 *a0, s32 a1);
 extern void func_80149020(s32 *a0);
 extern void guess_SetAnimScript(s32 *a0, s32 a1);
@@ -4578,7 +4578,7 @@ void func_8017F6D4(void *a0) {
 }
 
 
-extern void guess_SetWaitTimer(s32 *a0, s16 a1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s16 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #define SHARED_FN func_8017F710
 #include "../shared/ov/cls_85117b5492a4.h"
@@ -4587,7 +4587,7 @@ extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8017267C(s32 *a0);
-extern void guess_SetWaitTimer(s32 *a0, s16 a1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s16 a1);
 extern s32 rand(void);
 
 void func_8017F744(void *a0)
@@ -4728,7 +4728,7 @@ extern void (*D_8018B96C[])(void);
 
 extern void func_800159E4(s32 a0, s32 a1);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern int rand(void);
 
 void func_8017F9BC(int param_1)
@@ -4756,7 +4756,7 @@ void func_8017F9BC(int param_1)
 }
 
 
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(s32 a0);
 
 
@@ -5234,7 +5234,7 @@ void func_801801C8(void *a0) {
 }
 
 
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 
 #define SHARED_FN func_80180204
 #include "../shared/ov/cls_25521a8fc415.h"

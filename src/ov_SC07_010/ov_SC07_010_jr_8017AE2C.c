@@ -504,7 +504,7 @@ extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(s32 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(s32 a0);
 extern void func_80015954(s32 a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
@@ -1616,7 +1616,7 @@ extern s32 func_8014F1F4(void);
 extern s32 func_8014FCFC(void);
 extern s32 guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
 extern void guess_SetMoveVector(s32*, s32*);
-extern void guess_SetWaitTimer_2(s32*, s32);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *, s32);
 extern s32 func_801725B8(u8*);
 extern void guess_StartPadVibration(void*);
 extern void guess_GetPlayerFramePointsA(s32, s32);
@@ -4487,7 +4487,7 @@ extern void func_80016450(s32 a0, s32 a1);
 extern void func_8017E520(s32 a0);
 extern void guess_StartPadVibration(void *a0);
 extern void func_8013C9C4(void *arg0);
-extern void guess_SetWaitTimer(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void (*D_80185D10[])(void);
 extern void (*D_80185D18[])(void);
@@ -5024,7 +5024,7 @@ extern void guess_FreeActorDuringSpawn(void *a0);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void guess_BuildCircle12Points(void *, unsigned short);
 extern void guess_InitObjectKind6(s32, void *);
-extern void guess_SetWaitTimer(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_AllocSpriteObjectHigh(void);
 extern u32 D_801A7D0C[];
 
@@ -5768,7 +5768,7 @@ void func_80180480(s32 a0) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s32 func_8012E544(s32 a0);
     extern s32 func_8012C098(void *a0);
-    extern void guess_SetWaitTimer(s32 *a0, s32 a1);
+    extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8013D13C(void);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
     register s32 p __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-priority
@@ -5826,7 +5826,7 @@ void func_80180558(s32 a0) {
 
 extern void func_80180694(s32 a0);
 extern s32 func_8017DCC8(void);
-extern void guess_SetWaitTimer(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 void func_80180598(s32 a0) {
@@ -5954,7 +5954,7 @@ void func_8018078C(void *a0) {
 
 
 extern s32 func_8017DCC8(void);
-extern void guess_SetWaitTimer(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 void func_80180834(s32 arg0) {
@@ -6070,7 +6070,7 @@ void func_80180944(s32 param_1)
 
 
 extern void func_800159E4(s32 a0, s32 a1);
-extern void guess_SetWaitTimer(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_80180A50(int param_1)
 {
@@ -6176,7 +6176,7 @@ void func_80180CD4(void *a0) {
 extern void func_80181204(Unkstruct_801202A0 *a0);
 extern void func_80181224(void);
 extern void func_801811C8(s32 a0);
-extern void guess_SetWaitTimer(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 void func_80180D30(Unkstruct_801202A0 *a0) {

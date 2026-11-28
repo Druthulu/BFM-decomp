@@ -4,7 +4,7 @@ extern void func_80149020(s32 *a0);
 extern void guess_SetAnim(s32 a0, s32 a1);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void func_80129248(s16 a0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_NextStep(void *a0);
 extern u16 D_801270C0;
 extern u8 D_800B9A17;

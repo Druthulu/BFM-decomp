@@ -139,7 +139,7 @@ extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(s32 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(s32 a0);
 extern void func_80015954(s32 a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
@@ -1818,7 +1818,7 @@ extern void func_8016BF34(void *a0);
 extern void func_8016BFD0(s32 a0, s32 a1, s32 a2, s32 a3, void *a4);
 extern s32 D_801B32D8;
 extern void (*D_801876E4[])(void);
-extern void func_8016C14C(void *a0);
+extern void func_8016C14C(Unkstruct_80126B58 *a0);
 extern s32 guess_FadeOutColorPair(s32 a0, s32 a1, s32 a2, s32 a3);
 extern u8 D_801B3354[];
 extern u8 D_801B335C[];
@@ -2091,7 +2091,7 @@ extern void (*D_80187994[])(void);
 extern void func_80170B14(int a0);
 extern void func_80170B90(u8 *a0);
 extern void (*D_8018799C[])(void);
-extern void func_80170BD8(void *a0);
+extern void func_80170BD8(Unkstruct_80126B58 *a0);
 extern void func_80170C44(u8 *a0);
 extern void func_80170C14(u8 *a0);
 extern void (*D_801879A4[])(void);
@@ -3942,7 +3942,7 @@ void func_8018279C(void *a0) {
 
 
 void func_801495C4(s32 a0, s32 a1);
-void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 
 #define SHARED_FN func_801827D8
 #include "../shared/ov/cls_25521a8fc415.h"
@@ -4290,7 +4290,7 @@ extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 func_80172688(s32 *a0);
-extern void guess_SetWaitTimer(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 void func_80182D54(void *a0);
 
 void func_801831F0(s32 *a0) {
@@ -4306,7 +4306,7 @@ extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_Player
 extern s32 func_80172688(s32 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80182E14(void);
-extern void guess_SetWaitTimer(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_80183248(s32 arg0) {
     if (func_80172688(&guess_g_PlayerActor) == 0) {

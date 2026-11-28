@@ -139,7 +139,7 @@ extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(s32 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(s32 a0);
 extern void func_80015954(s32 a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
@@ -1150,7 +1150,7 @@ extern void func_8015AC48(s32 arg0);
 extern void func_8015AC90(s32 a0);
 extern void func_8015ADB0(s32 a0);
 extern void func_8015ACC4(s32 *arg0);
-extern void func_8015AD3C(void *a0);
+extern void func_8015AD3C(Unkstruct_80126B58 *a0);
 extern void func_8015AD08(void *arg0);
 extern void (*D_8018D4B4[])(void);
 extern void func_8015ADB0(s32);
@@ -3272,7 +3272,7 @@ void func_80182B08(s32 a0)
 
 extern void func_80182CB4(s32 param_1);
 extern void guess_ShowObjectModel(u8 *a0);
-extern void func_8018300C(s32 arg0);
+extern void func_8018300C(Unkstruct_800B5BD8 *arg0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void func_80182FCC(Unkstruct_801202A0 *param_1);
 
@@ -4471,7 +4471,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_SetGameFlag(s32, s32);
 extern void func_80184574(s32 *arg0);
 extern void func_80184604(void *a0);
-extern s32 func_801846F0(void *a0, s32 a1);
+extern s32 func_801846F0(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_80184800(void *a0)
 {

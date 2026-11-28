@@ -3097,7 +3097,7 @@ L_end:
 extern u8 func_8014BF6C(void);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void guess_SetWaitTimer(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void func_80187654(u8*);
 extern void func_80187724(Unkstruct_801202A0 *a0, u8 *a1);
@@ -3205,7 +3205,7 @@ extern s32 func_8012C098(void *param_1);
 extern s32 func_8012E544(s32);
 extern void func_800D0C48(s32 a0);
 extern void func_8012AD44(s32 *a0, s16 a1);
-extern void guess_SetWaitTimer(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_80187838(void) {
     s32 *s0;

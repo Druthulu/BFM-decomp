@@ -9,7 +9,7 @@ void func_80163C2C(s32 param_1) {
     extern void func_80163194(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4);
     extern void guess_AddVelocityToPos_2(s32 *a0);
     extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
-    extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+    extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
     extern void func_80147364(u16 param_1, u16 param_2);
     extern void guess_NextStep(void *a0);
     extern u16 guess_RollActorEventValue(u16 param_1);

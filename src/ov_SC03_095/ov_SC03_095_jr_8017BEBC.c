@@ -145,7 +145,7 @@ extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(s32 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(s32 a0);
 extern void func_80015954(s32 a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
@@ -1674,7 +1674,7 @@ extern void func_801665B4(s32 *a0);
 extern void (*D_80183EE4[])(void);
 extern void func_80166618(Unkstruct_80126B58 *a0);
 extern void (*D_80183EF4[])(void);
-extern void func_80166654(void *a0);
+extern void func_80166654(Unkstruct_80126B58 *a0);
 extern s32 func_80166690(s32 param_1, s32 param_2);
 extern s32 func_80166994(s32 param_1, int param_2, int param_3, int param_4);
 extern void func_80166F58(s32 param_1, s32 param_2, s32 param_3, s32 param_4);
@@ -4304,7 +4304,7 @@ extern s32 func_8012BE54(s32 a0);
 void func_8017FC14(s32 a0) {
     extern s32 rsin(s32 a0);
     extern s32 rand(void);
-    extern void func_801806EC(s32 arg0);
+    extern void func_801806EC(Unkstruct_800B5BD8 *arg0);
 
     ((Unkstruct_801202A0 *)a0)->unkFC.s = ((Unkstruct_801202A0 *)a0)->unkFE.s = ((Unkstruct_801202A0 *)a0)->extD.kSC03_093_801813E0.unk100 =
         (u32)rsin(((Unkstruct_801202A0 *)a0)->unk1C.s << 4) >> 5 & 0xFF;
@@ -4382,7 +4382,7 @@ extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8018072C(s32 a0);
-extern void func_801806EC(s32 arg0);
+extern void func_801806EC(Unkstruct_800B5BD8 *arg0);
 extern void func_8018070C(void *a0);
 extern s32 func_801807D0(s32 a0, s16 a1);
 
@@ -4541,7 +4541,7 @@ void func_801802CC(s32 a0) {
 
 
 extern void func_80180654(void *arg0, s32 arg1);
-extern void func_801806EC(s32);
+extern void func_801806EC(Unkstruct_800B5BD8 *);
 
 void func_80180328(void *arg0) {
     func_80180654(((Unkstruct_801202A0 *)arg0)->unkD4.s, 0);

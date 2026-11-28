@@ -3,8 +3,8 @@
  * rank 2 src/ov_SC03_093/ov_SC03_093_jr_8017D898.c:4948 rejected by type_census --check
  * rank 3 src/ov_SC03_097/ov_SC03_097_jr_80182B9C.c:4036 rejected by type_census --check
  * rank 4 src/ov_SC03_091/ov_SC03_091_jr_8018326C.c:4487 rejected by type_census --check */
-void SHARED_FN(s32 arg0) {
+void SHARED_FN(Unkstruct_800B5BD8 *arg0) {
         if (arg0 != 0) {
-            ((Unkstruct_800B5BD8 *)arg0)->head.unk4.s &= 0x7FFFFFFF;
+            arg0->head.unk4.s &= 0x7FFFFFFF;
         }
     }
