@@ -8,8 +8,8 @@
 > its platform SDK need the marked adaptation. The last table lists the tools that are project-only in code (their *shape* is a task;
 > their code does not transfer). *TODO(platform): the MIPS and PlayStation SDK hard-codes are the ones another platform replaces first.*
 >
-> **Coverage:** 355 tool files in scope (submodules, vendored and downloaded code excluded), of which 355 live rows
-> below; per phase: P1 2 · P2 26 · P3 17 · P4 9 · P5 26 · P6 51 · P7 20 · P8 86 · P9 27 · P10 47 · PROJECT-ONLY 44. Superseded tools appear only as pointers to their successor (30 pointer rows); one-offs are omitted. Table rows in all: 385 (the installer checks its copy against this figure).
+> **Coverage:** 356 tool files in scope (submodules, vendored and downloaded code excluded), of which 356 live rows
+> below; per phase: P1 2 · P2 26 · P3 17 · P4 9 · P5 26 · P6 51 · P7 20 · P8 86 · P9 27 · P10 47 · PROJECT-ONLY 45. Superseded tools appear only as pointers to their successor (30 pointer rows); one-offs are omitted. Table rows in all: 386 (the installer checks its copy against this figure).
 
 ## P1 — extraction + manifest
 
@@ -414,6 +414,7 @@
 | `pa_ext.py` | run and steer external coders on other providers' models | Sets up, checks, runs and messages external coder backends | Project Architect harness |
 | `card.py` | serve each role its slice of the standing-facts card | Manages the HOW_WE_WORK.md card | Project Architect harness |
 | `launch.py` | start a harness session the one sanctioned way | The only way a PA3 session starts | Project Architect harness |
+| `watchdog.py` | stop a long background run that stalls or overruns instead of waiting it out | Runs a command in its own process group; STALL (group CPU under a floor and the log not growing for N min) or SLOW (2x the stated estimate) appends a WATCHDOG line to the log and stops only that group (rc 124/125); else passes the rc through | Project Architect harness |
 | `discussion.py` | track open developer discussions and their index | Owns .run/DISCUSSION and discussions/INDEX.md | Project Architect harness |
 | `skill_add.py` | turn a captured workflow into a skill | Turns a captured workflow into .claude/skills/<name>/SKILL.md | Project Architect harness |
 | `bfm_extract/test_lzss.py` | unit-test a bespoke compression decoder against known cases | Unit tests for that game-specific compression variant | project-only |

@@ -9,8 +9,19 @@ Recipe: cookbook/C0589.md (make -n -B commands, exit-checked shards), C0590.md (
 - Both sides run in -j serial shards, every compile exit-checked; then cmp base vs new, and base vs build/ (sanity).
 Temp: .run/<phase>/scratch_cmp/ (phase from PHASE_PLAN.md line 1), removed unless --keep.
 Exit 0 only when 0 differ and 0 fail.
+P3.45 T22.c14 (cookbook C0695):
+- Affected set (default; --full: off): an edited header whose diff vs REV is only pointer-member retypes (`old *m;` / 4-byte int ->
+  `T *m;`, same name, no dims, inside a top-level struct/union) keeps only the objects whose preprocessed text OUTSIDE that header names
+  the retyped struct or anything reaching it (its tags and typedef names, every alias, every declaration of the header that references
+  the set, transitively: embedders by value or pointer, globals, prototypes). Any other header edit (a new / removed member, a size,
+  a macro, a typedef, a non-struct line) and every non-header edit keep their full object set. A pointer retype changes no size or
+  layout, so an object whose text names none of the set compiles to the same bytes.
+- Each command runs as cpp > .i then the rest of the pipe < .i (the same pipeline). The REV side reuses a cached object (.run/<phase>/
+  scratch_cmp_cache/<key>.o; --no-cache: off) keyed by sha256 of the pipeline tools (cc1, maspsx, jtbl_rodata_pads, as), the post-cpp
+  command, the .i, every file it `.include`s / `.incbin`s (nested), and for `--derive` the splat yaml and its target; a key input not
+  found -> no cache for that object. A miss compiles and stores.
 """
-import argparse, collections, filecmp, glob, os, re, shutil, subprocess, sys, threading
+import argparse, collections, difflib, filecmp, glob, hashlib, os, re, shlex, shutil, subprocess, sys, threading
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -33,15 +44,227 @@ def edited_files(rev, files):
     return {os.path.normpath(f) for f in out.split()}
 
 
-def object_set(files):
+def object_set(files, deps_out=None):
     out = []
     for d in glob.glob(os.path.join(ROOT, "build/src/**/*.d"), recursive=True):
         t = open(d).read().replace("\\\n", " ").split("\n", 1)[0]
         if ":" in t:
             tgt, deps = t.split(":", 1)
-            if files & {os.path.normpath(x) for x in deps.split()}:
+            hit = files & {os.path.normpath(x) for x in deps.split()}
+            if hit:
                 out.append(tgt.strip())
+                if deps_out is not None:
+                    deps_out.setdefault(tgt.strip(), set()).update(hit)
     return sorted(set(out))
+
+
+# ---- T22.c14: the affected set of a pointer-member retype ---------------------------------------------------------------------
+_KW = set("auto break case char const continue default do double else enum extern float for goto if int long register return short "
+          "signed sizeof static struct switch typedef union unsigned void volatile while inline __inline__ __attribute__ __asm__ asm "
+          "s8 u8 s16 u16 s32 u32 s64 u64 f32 f64".split())
+_INT4 = {"s32", "u32", "int", "unsigned int", "signed int", "unsigned", "long", "unsigned long", "long int", "unsigned long int"}
+_MEMBER = re.compile(r"^\s*((?:(?:const|volatile|signed|unsigned|struct|union|enum)\s+)*[A-Za-z_]\w*(?:\s+(?:int|long))?)\s*(\**)\s*"
+                     r"([A-Za-z_]\w*)\s*;\s*$")
+_ID = re.compile(r"[A-Za-z_]\w*")
+
+
+def _strip_comments(t):
+    """Comments blanked to spaces (newlines kept, so line numbers stand)."""
+    return re.sub(r"/\*.*?\*/|//[^\n]*", lambda m: re.sub(r"[^\n]", " ", m.group(0)), t, flags=re.S)
+
+
+def top_decls(text):
+    """(pure) The top-level declarations of a header's comment-stripped text: [(first line, last line, text)] (0-based lines); a
+    preprocessor line is its own entry. A `;` at brace depth 0 ends a declaration."""
+    out, depth, cur, start = [], 0, [], None
+    for i, ln in enumerate(text.split("\n")):
+        if depth == 0 and not cur and ln.lstrip().startswith("#"):
+            out.append((i, i, ln))
+            continue
+        if not ln.strip() and not cur:
+            continue
+        if start is None:
+            start = i
+        cur.append(ln)
+        for ch in ln:
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+        if depth == 0 and ln.rstrip().endswith(";"):
+            out.append((start, i, "\n".join(cur)))
+            cur, start = [], None
+    if cur:
+        out.append((start, start + len(cur) - 1, "\n".join(cur)))
+    return out
+
+
+def decl_names(d):
+    """(pure) The names a declaration declares (over-approximated): a struct/union/enum tag defined (`tag {`, any depth) or at brace
+    depth 0, and each identifier at brace and paren depth 0 followed by `;`, `,`, `[`, `=`, `(` or `)` (a declarator, a typedef name, a function), or after `(*` (a function
+    pointer)."""
+    names = {m.group(1) for m in re.finditer(r"\b(?:struct|union|enum)\s+([A-Za-z_]\w*)\s*\{", d)}   # a tag defined (any depth)
+    flat, bd = [], 0
+    for ch in d:                                                      # the text at brace depth 0 only
+        if ch == "{": bd += 1; continue
+        if ch == "}": bd -= 1; continue
+        if bd == 0: flat.append(ch)
+    flat = "".join(flat)
+    names |= {m.group(1) for m in re.finditer(r"\b(?:struct|union|enum)\s+([A-Za-z_]\w*)", flat)}   # a tag at brace depth 0
+    top, pd = [], 0
+    for ch in flat:                                                   # ... and paren depth 0 (a parameter is not declared here)
+        if ch == ")": pd -= 1
+        top.append(ch if pd == 0 or ch in "()" else " ")
+        if ch == "(": pd += 1
+    for m in re.finditer(r"([A-Za-z_]\w*)\s*([;,\[=()])", "".join(top)):
+        if m.group(1) not in _KW:
+            names.add(m.group(1))
+    names |= {m.group(1) for m in re.finditer(r"\(\s*\*+\s*([A-Za-z_]\w*)", flat)}
+    return names - _KW
+
+
+def retype_seeds(old, new):
+    """(pure) The names of the structs a header edit retypes, when the edit is ONLY pointer-member retypes (equal-length replaced lines,
+    each the same member name, no dims, new type a pointer, old a pointer or a 4-byte integer; comment-only lines ignored); else None."""
+    ol, nl = _strip_comments(old).split("\n"), _strip_comments(new).split("\n")
+    decls = top_decls("\n".join(nl))
+    seeds = set()
+    for tag, i1, i2, j1, j2 in difflib.SequenceMatcher(None, ol, nl, autojunk=False).get_opcodes():
+        if tag == "equal":
+            continue
+        if tag != "replace" or i2 - i1 != j2 - j1:
+            return None
+        for j, a, b in zip(range(j1, j2), ol[i1:i2], nl[j1:j2]):
+            if a.strip() == b.strip():
+                continue
+            ma, mb = _MEMBER.match(a), _MEMBER.match(b)
+            if not ma or not mb or ma.group(3) != mb.group(3) or not mb.group(2):
+                return None
+            ta = re.sub(r"\s+", " ", ma.group(1)).strip()
+            if not ma.group(2) and ta not in _INT4:
+                return None
+            d = next((d for d in decls if d[0] <= j <= d[1]), None)
+            pre = "\n".join(nl[d[0]:j]) if d else ""
+            if d is None or pre.count("{") - pre.count("}") < 1 or not re.search(r"\b(?:struct|union)\b", d[2]):
+                return None                                           # a changed line outside a struct / union body
+            seeds |= decl_names(d[2])
+    return seeds
+
+
+def reach_closure(text, seeds):
+    """(pure) seeds plus every name declared by a top-level declaration of `text` that references the set, to a fixpoint (aliases,
+    embedders by value or pointer, globals and prototypes of those types)."""
+    ds = [(set(_ID.findall(d)), decl_names(d)) for _, _, d in top_decls(_strip_comments(text)) if not d.lstrip().startswith("#")]
+    cl, grew = set(seeds), True
+    while grew:
+        grew = False
+        for refs, names in ds:
+            if refs & cl and not names <= cl:
+                cl |= names
+                grew = True
+    return cl
+
+
+def pp_names(pp_text, skip):
+    """(pure) The identifiers of a preprocessed text outside the lines of the files in `skip` (cpp line markers `# n "file"`)."""
+    out, cur = set(), None
+    for ln in pp_text.split("\n"):
+        m = re.match(r'#\s*\d+\s+"([^"]*)"', ln)
+        if m:
+            cur = os.path.normpath(m.group(1))
+            continue
+        if cur not in skip:
+            out.update(_ID.findall(ln))
+    return out
+
+
+def narrow_plan(edited, rev):
+    """{header: closure} of the edited headers whose diff vs REV is pointer-member retypes only (retype_seeds); the others absent."""
+    out = {}
+    for f in sorted(edited):
+        if not f.endswith(".h"):
+            continue
+        r = subprocess.run(["git", "show", f"{rev}:{f}"], cwd=ROOT, capture_output=True, text=True, errors="surrogateescape")
+        if r.returncode:
+            continue
+        try:
+            new = open(os.path.join(ROOT, f), errors="surrogateescape").read()
+        except OSError:
+            continue
+        seeds = retype_seeds(r.stdout, new)
+        if seeds is not None:
+            out[f] = reach_closure(new, seeds)
+    return out
+
+
+def narrow_keep(deps, plan, pp_text):
+    """(pure) Does an object (its edited deps, the narrow plan, its new-side preprocessed text or None) need compiling?"""
+    if not deps or any(f not in plan for f in deps) or pp_text is None:
+        return True
+    cl = set().union(*(plan[f] for f in deps))
+    return bool(pp_names(pp_text, set(deps)) & cl)
+
+
+# ---- T22.c14: cpp split and the REV-side object cache -------------------------------------------------------------------------
+_SPLIT = re.compile(r"^(set -o pipefail; )(\S*cpp\s.*?) \| (.*)$")
+
+
+def split_cmd(c):
+    """(pure) (cpp command, rest of the pipe) of a compile command, or None when its first stage is not cpp."""
+    m = _SPLIT.match(c)
+    return (m.group(2), m.group(3)) if m else None
+
+
+def tool_stamp():
+    """sha256 over the pipeline's tools (cc1, maspsx, jtbl_rodata_pads, as): a tool change misses every cached object."""
+    h = hashlib.sha256()
+    paths = [os.path.join(ROOT, "tools/bin/gcc-2.7.2-psx/cc1"), os.path.join(ROOT, "tools/jtbl_rodata_pads.py")]
+    paths += sorted(glob.glob(os.path.join(ROOT, "tools/maspsx/**/*.py"), recursive=True))
+    paths.append(shutil.which("mipsel-linux-gnu-as") or "mipsel-linux-gnu-as")
+    for p in paths:
+        h.update(p.encode() + b"\0")
+        try:
+            h.update(hashlib.sha256(open(p, "rb").read()).digest())
+        except OSError:
+            h.update(b"missing")
+    return h.hexdigest()
+
+
+_INC = re.compile(r'\.(?:include|incbin)\s+\\?"([^"\\]+)\\?"')
+
+
+def cache_key(stamp, rest, pp, cwd):
+    """sha256 of an object's every input (see the module doc), or None when an included input is not found (no cache)."""
+    h = hashlib.sha256()
+    h.update(stamp.encode() + b"\0" + rest.encode() + b"\0")
+    h.update(hashlib.sha256(pp).digest())
+    seen, todo = set(), _INC.findall(pp.decode("utf-8", "surrogateescape"))
+    while todo:
+        f = todo.pop(0)
+        if f in seen:
+            continue
+        seen.add(f)
+        p = next((q for q in (os.path.join(cwd, f), os.path.join(cwd, "include", f)) if os.path.isfile(q)), None)
+        if p is None:
+            return None
+        b = open(p, "rb").read()
+        h.update(f.encode() + b"\0" + hashlib.sha256(b).digest())
+        if f.endswith((".s", ".inc")):
+            todo += _INC.findall(b.decode("utf-8", "surrogateescape"))
+    m = re.search(r"--derive (\S+)", rest)
+    if m:
+        y = os.path.join(cwd, "config/splat.us.exe.yaml" if m.group(1) == "main" else f"config/splat.{m.group(1)}.yaml")
+        try:
+            yt = open(y, "rb").read()
+            t = re.search(rb"^\s*(?:target_)?path:\s*(\S+)", yt, re.M)
+            h.update(hashlib.sha256(yt).digest() + hashlib.sha256(open(os.path.join(cwd, t.group(1).decode()), "rb").read()).digest())
+        except (OSError, AttributeError):
+            return None
+    return h.hexdigest()
+
+
+def cache_dir():
+    return temp_root() + "_cache"
 
 
 def binary_of(obj):
@@ -57,7 +280,7 @@ def compile_cmds(objs):
     cmds, missing = [], []
     for b, bobjs in sorted(by.items()):
         out = subprocess.run(["make", "-n", "-B", "BINARY=" + b] + bobjs, cwd=ROOT,
-                             capture_output=True, text=True).stdout
+                             capture_output=True, text=True, stdin=subprocess.DEVNULL).stdout
         want, got = set(bobjs), set()
         for line in out.splitlines():
             m = re.search(r" -o (build/src/\S+\.o)$", line)
@@ -74,28 +297,72 @@ def make_base(base, rev):
     for e in sorted(os.listdir(ROOT)):
         if e not in ("src", "include"):
             os.symlink(os.path.join(ROOT, e), os.path.join(base, e))
-    arc = subprocess.Popen(["git", "archive", rev, "src", "include"], cwd=ROOT, stdout=subprocess.PIPE)
+    arc = subprocess.Popen(["git", "archive", rev, "src", "include"], cwd=ROOT, stdout=subprocess.PIPE, stdin=subprocess.DEVNULL)
     subprocess.run(["tar", "-x", "-C", base], stdin=arc.stdout, check=True)
     arc.stdout.close()
     if arc.wait() != 0:
         sys.exit("scratch_cmp: git archive %s failed" % rev)
 
 
-def run_side(cwd, outdir, cmds, jobs):
-    """Run every command (serial within a shard, -j shards); return the set of objects whose compile failed."""
+def run_cpp(cwd, ppdir, cmds, jobs):
+    """(T22.c14) The cpp stage of every splittable command to <ppdir>/<obj>.i; {obj: .i path} of those that succeeded."""
+    os.makedirs(ppdir, exist_ok=True)
+    done, lock = {}, threading.Lock()
+
+    def shard(items):
+        for o, c in items:
+            sp = split_cmd(c)
+            if not sp:
+                continue
+            ip = os.path.join(ppdir, o.replace("/", "__") + ".i")
+            with open(ip, "wb") as f:
+                rc = subprocess.run(["bash", "-c", "set -o pipefail; " + sp[0]], cwd=cwd, stdout=f, stderr=subprocess.DEVNULL,
+                                    stdin=subprocess.DEVNULL).returncode
+            if rc == 0:
+                with lock:
+                    done[o] = ip
+    ts = [threading.Thread(target=shard, args=(cmds[i::jobs],)) for i in range(jobs) if cmds[i::jobs]]
+    for t in ts: t.start()
+    for t in ts: t.join()
+    return done
+
+
+def run_side(cwd, outdir, cmds, jobs, pp=None, cache=None, stats=None):
+    """Run every command (serial within a shard, -j shards); return the set of objects whose compile failed. T22.c14: an object with a
+    .i (`pp`) runs the rest of its pipe on it; with `cache` (the REV side) a key hit is copied, a miss compiled and stored."""
     os.makedirs(outdir)
     errdir = outdir + ".err"; os.makedirs(errdir)
     shards = [cmds[i::jobs] for i in range(jobs)]
     fails, lock = set(), threading.Lock()
+    stamp = tool_stamp() if cache else None
+    stats = stats if stats is not None else collections.Counter()
 
     def shard(items):
         for o, c in items:
-            with open(os.path.join(errdir, o.replace("/", "__") + ".txt"), "w") as err:
-                rc = subprocess.run(["bash", "-c", c.replace("OUTDIR", outdir)], cwd=cwd,
-                                    stdout=subprocess.DEVNULL, stderr=err).returncode
-            if rc != 0 or not os.path.isfile(os.path.join(outdir, o.replace("/", "__"))):
+            n = o.replace("/", "__")
+            sp, ip, key = split_cmd(c), (pp or {}).get(o), None
+            if cache and sp and ip:
+                key = cache_key(stamp, sp[1], open(ip, "rb").read(), cwd)
+                if key and os.path.isfile(os.path.join(cache, key + ".o")):
+                    shutil.copyfile(os.path.join(cache, key + ".o"), os.path.join(outdir, n))
+                    with lock:
+                        stats["hit"] += 1
+                    continue
+            # the .i feeds the pipe's FIRST stage (`< f a | b`; was `a | b < f`: the redirect bound to the last stage and cc1 read the
+            # caller's stdin, hanging); every compile's stdin is /dev/null, so a missing input fails at once (T22.c14)
+            run = ("set -o pipefail; < " + shlex.quote(ip) + " " + sp[1]) if sp and ip else c
+            with open(os.path.join(errdir, n + ".txt"), "w") as err:
+                rc = subprocess.run(["bash", "-c", run.replace("OUTDIR", outdir)], cwd=cwd,
+                                    stdout=subprocess.DEVNULL, stderr=err, stdin=subprocess.DEVNULL).returncode
+            if rc != 0 or not os.path.isfile(os.path.join(outdir, n)):
                 with lock:
                     fails.add(o)
+            elif key:
+                tmpo = os.path.join(cache, key + ".o.%d" % threading.get_ident())
+                shutil.copyfile(os.path.join(outdir, n), tmpo)
+                os.replace(tmpo, os.path.join(cache, key + ".o"))
+                with lock:
+                    stats["miss"] += 1
 
     ts = [threading.Thread(target=shard, args=(s,)) for s in shards if s]
     for t in ts: t.start()
@@ -114,6 +381,66 @@ def first_err(tmp, side, o):
     return (" | " + hit[:200]) if hit else ""
 
 
+def selftest():
+    """(T22.c14) The affected set and the cache on planted inputs; prints `scratch_cmp --selftest: n/m OK`; rc 0 when all pass."""
+    checks = []
+    H0 = ("typedef struct S {\n    /* 0x0 */ s32 a;\n    /* 0x4 */ void *m;\n} S;\ntypedef S A;\ntypedef struct E { s32 x; S inner; } E;\n"
+          "typedef struct P { struct S *ps; } P;\ntypedef struct F { s32 y; void *n; } F;\nextern E D_e;\nextern s32 g(F *f);\n#define M 1\n")
+    H1 = H0.replace("/* 0x4 */ void *m;", "/* 0x4 */ struct F *m;")
+    seeds = retype_seeds(H0, H1)
+    cl = reach_closure(H1, seeds or set())
+    checks.append(("a pointer-member retype seeds its struct", seeds == {"S"}))
+    checks.append(("closure: alias, embed by value, by pointer, a global; not an unrelated struct / its prototype",
+                   {"S", "A", "E", "P", "D_e"} <= cl and not cl & {"F", "g", "f", "y", "n", "x"}))
+    checks.append(("fallback: a size change", retype_seeds(H0, H0.replace("void *m;", "s16 m;")) is None))
+    checks.append(("fallback: a new member", retype_seeds(H0, H0.replace("void *m;\n", "void *m;\n    s32 k;\n")) is None))
+    checks.append(("fallback: a macro edit", retype_seeds(H0, H0.replace("#define M 1", "#define M 2")) is None))
+    checks.append(("fallback: a typedef edit", retype_seeds(H0, H0.replace("typedef S A;", "typedef E A;")) is None))
+    checks.append(("a comment-only edit is no retype and no fallback", retype_seeds(H0, H0.replace("/* 0x0 */", "/* 0x00 */")) == set()))
+    plan = {"include/t.h": cl}
+    pp = lambda body: '# 1 "include/t.h"\ntypedef struct S { s32 a; struct F *m; } S;\n# 3 "src/x.c"\n' + body + "\n"
+    checks.append(("narrow_keep: a TU naming an alias is kept", narrow_keep({"include/t.h"}, plan, pp("void f(A *a) { a->m = 0; }"))))
+    checks.append(("narrow_keep: a TU naming only an embedder's global is kept", narrow_keep({"include/t.h"}, plan, pp("s32 h(void) { return D_e.x; }"))))
+    checks.append(("narrow_keep: a TU naming none (the header's own lines skipped) is dropped",
+                   not narrow_keep({"include/t.h"}, plan, pp("s32 h(F *q) { return q->y; }"))))
+    checks.append(("narrow_keep: a dep outside the plan or no .i keeps the object",
+                   narrow_keep({"include/t.h", "src/x.c"}, plan, pp("s32 z;")) and narrow_keep({"include/t.h"}, plan, None)))
+    tmp = temp_root() + "_selftest"
+    shutil.rmtree(tmp, ignore_errors=True)
+    try:
+        os.makedirs(tmp)
+        open(os.path.join(tmp, "fakecpp"), "w").write("#!/bin/sh\ncat \"$1\"\n")
+        os.chmod(os.path.join(tmp, "fakecpp"), 0o755)
+        open(os.path.join(tmp, "x.c"), "w").write('asm(".include \\"inc.s\\"");\n')
+        open(os.path.join(tmp, "inc.s"), "w").write("one\n")
+        cmd = [("build/src/x.o", "set -o pipefail; ./fakecpp x.c | cat - inc.s > OUTDIR/build__src__x.o")]
+        cache = os.path.join(tmp, "cache"); os.makedirs(cache)
+        def side(k):
+            ppd = run_cpp(tmp, os.path.join(tmp, f"i{k}"), cmd, 1)
+            st = collections.Counter()
+            f = run_side(tmp, os.path.join(tmp, f"o{k}"), cmd, 1, pp=ppd, cache=cache, stats=st)
+            return f, st, open(os.path.join(tmp, f"o{k}", "build__src__x.o")).read()
+        r1, r2 = side(1), side(2)
+        open(os.path.join(tmp, "inc.s"), "w").write("two\n")
+        r3 = side(3)
+        checks.append(("cache: a miss compiles and stores", not r1[0] and r1[1] == {"miss": 1} and r1[2].endswith("one\n")))
+        checks.append(("cache: a hit reuses the stored object (same bytes)", not r2[0] and r2[1] == {"hit": 1} and r2[2] == r1[2]))
+        checks.append(("cache: an .include'd file changed -> a miss, the new bytes", r3[1] == {"miss": 1} and r3[2].endswith("two\n")))
+        # a pipeline with no input file fails fast (stdin /dev/null; was: cc1 blocked on the caller's stdin)
+        hang = [("build/src/y.o", "set -o pipefail; ./fakecpp missing.c | cat - > OUTDIR/build__src__y.o"),
+                ("build/src/z.o", "set -o pipefail; cat | cat > OUTDIR/build__src__z.o")]
+        res = {}
+        th = threading.Thread(target=lambda: res.update(f=run_side(tmp, os.path.join(tmp, "oh"), hang, 2,
+                                                                     pp=run_cpp(tmp, os.path.join(tmp, "ih"), hang, 2))), daemon=True)
+        th.start(); th.join(30)
+        checks.append(("a pipeline with no input file fails fast, never waits on stdin", not th.is_alive() and "build/src/y.o" in res.get("f", ())))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    bad = [n for n, ok in checks if not ok]
+    print(f"scratch_cmp --selftest: {len(checks) - len(bad)}/{len(checks)} OK" + "".join(f"\n   FAIL {n}" for n in bad))
+    return 1 if bad else 0
+
+
 def main():
     ap = argparse.ArgumentParser(description="Scratch-compile the objects an edit touches at REV and in the working "
                                  "tree; cmp them. Exit 0 only when 0 differ and 0 fail. Recipe: cookbook C0589/C0590.")
@@ -122,9 +449,15 @@ def main():
     ap.add_argument("-j", "--jobs", type=int, default=16, help="shards per side (default 16)")
     ap.add_argument("--list", action="store_true", help="print the object set only")
     ap.add_argument("--keep", action="store_true", help="keep the temp folder")
+    ap.add_argument("--full", action="store_true", help="every object the edit's files reach (no affected-set narrowing, T22.c14)")
+    ap.add_argument("--no-cache", action="store_true", help="compile the REV side without the object cache (T22.c14)")
+    ap.add_argument("--selftest", action="store_true", help="the affected set and the cache on planted inputs (T22.c14)")
     a = ap.parse_args()
+    if a.selftest:
+        return selftest()
 
-    objs = object_set(edited_files(a.rev, a.files))
+    edited, deps = edited_files(a.rev, a.files), {}
+    objs = object_set(edited, deps)
     if a.list:
         for o in objs: print(o)
         return 0
@@ -136,11 +469,28 @@ def main():
     tmp = temp_root()
     shutil.rmtree(tmp, ignore_errors=True)
     try:
+        jobs = max(1, a.jobs)
+        ppn = run_cpp(ROOT, os.path.join(tmp, "newi"), cmds, jobs)
+        plan = {} if a.full else narrow_plan(edited, a.rev)
+        n0 = len(objs)
+        if plan:
+            keep = {o for o in objs if narrow_keep(deps.get(o, set()), plan,
+                                                   open(ppn[o], errors="surrogateescape").read() if o in ppn else None)}
+            objs = [o for o in objs if o in keep]
+            cmds = [(o, c) for o, c in cmds if o in keep]
+            missing = [o for o in missing if o in keep]
         base = os.path.join(tmp, "base")
         make_base(base, a.rev)
-        jobs = max(1, a.jobs)
-        fb = run_side(base, os.path.join(tmp, "baseo"), cmds, jobs) | set(missing)
-        fn = run_side(ROOT, os.path.join(tmp, "newo"), cmds, jobs) | set(missing)
+        st = collections.Counter()
+        cache = None
+        if not a.no_cache:
+            cache = cache_dir()
+            os.makedirs(cache, exist_ok=True)
+        ppb = run_cpp(base, os.path.join(tmp, "basei"), cmds, jobs)
+        fb = run_side(base, os.path.join(tmp, "baseo"), cmds, jobs, pp=ppb, cache=cache, stats=st) | set(missing)
+        fn = run_side(ROOT, os.path.join(tmp, "newo"), cmds, jobs, pp=ppn) | set(missing)
+        print("affected %d of %d (narrowed headers %d: %s); base cache hit %d miss %d"
+              % (len(objs), n0, len(plan), ",".join(sorted(plan))[:120] or "-", st["hit"], st["miss"]))
         same, diff, bsame = 0, [], 0
         for o in objs:
             if o in fb or o in fn:

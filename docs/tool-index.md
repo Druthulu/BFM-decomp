@@ -5,7 +5,7 @@ freshness). The derived columns come from the tree on every run; the authored on
 dictionary, whose coverage is asserted both ways. Read it by NEED: find the phrase that matches what you are trying to do, then the tool,
 then what proved it. The same data generates the day-one kit's manifest and its verbatim tool corpus.*
 
-**Coverage:** 355 tool files in scope (submodules, vendored and downloaded code excluded; `find` and `git ls-files` agree) + 38 retired under `tools/sunset/`. Classes: LIVE 279 (a runtime consumer), REFERENCED 26 (a SETUP row only), ORPHAN 50 (neither) — of 355. Portability: PORTABLE 23, ADAPT 287, PROJECT-ONLY 45.
+**Coverage:** 356 tool files in scope (submodules, vendored and downloaded code excluded; `find` and `git ls-files` agree) + 38 retired under `tools/sunset/`. Classes: LIVE 279 (a runtime consumer), REFERENCED 26 (a SETUP row only), ORPHAN 51 (neither) — of 356. Portability: PORTABLE 23, ADAPT 287, PROJECT-ONLY 46.
 
 ## P1 — extraction + manifest
 
@@ -155,7 +155,7 @@ then what proved it. The same data generates the day-one kit's manifest and its 
 | repair a shared caller's argument-count conflict for the no-prototype failure class | `fix_arity_callers.py` | Repairs the shared-caller argument-count conflict for the no-prototype failure class | docs/wave-playbook.md, cdecl.py, gate_stage.py, recover_integration.py (+1) | repo shared-header layout | LIVE |
 | repair a stale padding spec by search plus byte proof, never by guessing | `jtbl_pads_fix.py` | Repairs a stale padding spec by search plus byte proof, never by guessing | maintenance.sh | repo config layout | LIVE |
 | report which open stubs became mechanical remaps the moment one was banked | `twin_rescan.py` | After a bank, reports which open stubs just became mechanical remaps instead of drafts | — | repo signature files | REFERENCED |
-| reproduce the original inter-table padding in a multi-table carve | `jtbl_rodata_pads.py` | Post-assembler filter reproducing the original inter-table padding in a multi-table carve | Makefile, compile_only.py, gate_main.py, jtbl_carve.py | compiler/assembler behaviour, repo build paths | LIVE |
+| reproduce the original inter-table padding in a multi-table carve | `jtbl_rodata_pads.py` | Post-assembler filter reproducing the original inter-table padding in a multi-table carve | Makefile, compile_only.py, gate_main.py, jtbl_carve.py (+1) | compiler/assembler behaviour, repo build paths | LIVE |
 | restore file-scope declarations a share propagation deleted with the body | `restore_dropped_decls.py` | Puts back file-scope declarations a share propagation deleted with the body | — | repo src layout | ORPHAN |
 | retype a unit's stale forward declarations to a draft's byte-true return, reverting on failure | `fix_tu_ret_decls.py` | Retypes a binary's own stale forward declarations to a draft's byte-true return, revert-on-fail | maintenance.sh | repo src layout | LIVE |
 | rewrite address-named calls in a draft to their curated symbol names | `canon_resident_calls.py` | Rewrites address-named calls in a draft to the curated symbol name when one exists | gate_stage.py, integration_resolver.py | repo symbol file path | LIVE |
@@ -410,6 +410,7 @@ then what proved it. The same data generates the day-one kit's manifest and its 
 | run and steer external coders on other providers' models | `pa_ext.py` | Sets up, checks, runs and messages external coder backends | bench.py, journal_rollup.py | Project Architect harness | LIVE |
 | serve each role its slice of the standing-facts card | `card.py` | Manages the HOW_WE_WORK.md card | curate.py, phaseend_index.py | Project Architect harness | LIVE |
 | start a harness session the one sanctioned way | `launch.py` | The only way a PA3 session starts | _genplan.py, curate.py | Project Architect harness | LIVE |
+| stop a long background run that stalls or overruns instead of waiting it out | `watchdog.py` | Runs a command in its own process group; STALL (group CPU under a floor and the log not growing for N min) or SLOW (2x the stated estimate) appends a WATCHDOG line to the log and stops only that group (rc 124/125); else passes the rc through | — | Project Architect harness | ORPHAN |
 | track open developer discussions and their index | `discussion.py` | Owns .run/DISCUSSION and discussions/INDEX.md | status.py | Project Architect harness | LIVE |
 | turn a captured workflow into a skill | `skill_add.py` | Turns a captured workflow into .claude/skills/<name>/SKILL.md | — | Project Architect harness | ORPHAN |
 | unit-test a bespoke compression decoder against known cases | `bfm_extract/test_lzss.py` | Unit tests for that game-specific compression variant | .github/workflows/no-rom.yml | project-only | LIVE |

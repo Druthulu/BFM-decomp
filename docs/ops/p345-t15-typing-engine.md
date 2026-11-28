@@ -269,6 +269,9 @@ kept, wall, pending).
   judged by one scratch_cmp; IDENTICAL accepts them all (written), else the stack splits in halves and recurses; a lone unit's verdict
   is its own (DIFFERS -> the serial t_second as before). The member-refused and stale filters run first. Group line: `stacks N calls
   N bisects N s` (was: each alone, ~150 s per 4,284-object unit).
+- scratch_cmp (T22.c14, C0695): the affected set of a pointer-member retype (closure over the header's declarations; objects whose
+  preprocessed text outside it names none are skipped; any other header edit keeps the full set; `--full` off), the pipe split
+  `cpp > .i` / `< .i rest`, a REV-object cache keyed by every input (`--no-cache` off). Proof: equal verdicts to --full on 5 samples.
 
 ## Pilot (T15.c3, md_SC02_009, 51 keys = sources.tsv's 50 + `guess_g_BoxHitNormalX@md_SC02_009`)
 - typed 17 (IDENTICAL; the field unit func_801E5338:a1 through scratch_cmp, 4284 objects), pending 34, wall 0, no real

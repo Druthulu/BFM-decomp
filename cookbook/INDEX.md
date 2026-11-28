@@ -1144,3 +1144,5 @@ C0691 | Rung-T engine fixes from the judges (E1-E6) and the memory wall of name 
 C0692 | Rung-T planning memory (fork per job, compressed wide units); per-key --type; cast_views cites retired by typing | restruct,rung-T,memory,cast_views,reinterp,declarations,t22 | 2026-11-25 | 3.45/T22 | P3.45 T22.c9
 C0693 | Rung-T member retypes and new records: judge the member once, append records, keep it alive | restruct,rung-T,typing,member,scratch_cmp,speed,dispositions,t22 | 2026-11-26 | 3.45/T22 | P3.45 T22.c11
 C0694 | Batch-and-bisect whole-tree judges: stack disjoint-file scratch_cmp units, split on DIFF | restruct,rung-T,typing,scratch_cmp,bisect,batch,speed,t22 | 2026-11-28 | 3.45/T22 | P3.45 T22.c14
+C0695 | scratch_cmp affected set (pointer-member retype closure), cpp-split pipe, REV-object cache | scratch_cmp,judge,cache,cpp,struct,speed,t22 | 2026-11-28 | 3.45/T22 | P3.45 T22.c14
+C0696 | Long runs under tools/watchdog.py: STALL (no CPU, no log growth) / SLOW (2x estimate), own pgid | watchdog,background,harness,hang,speed,t22 | 2026-11-28 | 3.45/T22 | P3.45 T22.c14
