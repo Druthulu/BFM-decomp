@@ -3,6 +3,6 @@
 /* guess_ApplyVertSpeed: adds the vertical speed (+0x34) to the y position word (+0x8)
  * Confidence medium, xref chain: *(a0 + 0x8) += *(a0 + 0x34); +0x8 is the y word guess_g_PlayerPosY reads the integer half of
  * Names ledger: config/names.tsv guess_ApplyVertSpeed */
-void guess_ApplyVertSpeed(s32 a0) {
-    *(s32 *)(a0 + 0x8) += *(s32 *)(a0 + 0x34);
+void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0) {
+    a0->unk8.val += a0->unk34;
 }

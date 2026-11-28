@@ -7,12 +7,12 @@ extern s32 ratan2(s32 a0, s32 a1);
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
-void func_801439FC(s32 a0) {
-    s32 s1 = *(s32 *)(a0 + 0x64);
-    s32 s0 = *(s32 *)(a0 + 0xCC);
+void func_801439FC(Unkstruct_801202A0 *a0) {
+    s32 s1 = *(s32 *)((u8 *)a0 + 0x64);
+    Unkstruct_801202A0 *s0 = a0->unkCC.a;
     s16 sp[3];
     s32 v0;
-    if (*(s16 *)(s1 + 0x36) != *(s16 *)(a0 + 0xFC)) {
+    if (*(s16 *)(s1 + 0x36) != a0->unkFC.s) {
         if (a0 == 0) {
             return;
         }
@@ -24,15 +24,15 @@ void func_801439FC(s32 a0) {
     sp[1] = *(u16 *)(s1 + 0xA) - 0x10;
     sp[2] = *(u16 *)(s1 + 0xE);
     if (func_80134510((s32)&sp[0]) == 0) {
-        *(s32 *)(s0 + 4) = *(s32 *)(s0 + 4) | 0x80000000;
+        s0->unk4.val = s0->unk4.val | 0x80000000;
         return;
     }
-    *(s16 *)(s0 + 8) = sp[0];
-    *(s16 *)(s0 + 0xA) = sp[1];
-    *(s16 *)(s0 + 0xC) = sp[2];
-    *(s32 *)(s0 + 4) = *(s32 *)(s0 + 4) & 0x7FFFFFFF;
-    *(s16 *)(s0 + 0x10) = ratan2(guess_g_BoxHitNormalZ, guess_g_BoxHitNormalY) + 0x400;
-    *(s16 *)(s0 + 0x12) = ratan2(*(s16 *)guess_g_BoxHitNormalX, guess_g_BoxHitNormalY);
+    s0->unk8.i.lo = sp[0];
+    s0->unk8.i.hi.s = sp[1];
+    CAST_ALIAS(s16, (u8 *)s0, 0xC) = sp[2];
+    CAST_ALIAS(s32, (u8 *)s0, 4) = s0->unk4.val & 0x7FFFFFFF;
+    CAST_ALIAS(s16, (u8 *)s0, 0x10) = ratan2(guess_g_BoxHitNormalZ, guess_g_BoxHitNormalY) + 0x400;
+    s0->unk10.i.hi.s = ratan2(*(s16 *)guess_g_BoxHitNormalX, guess_g_BoxHitNormalY);
     v0 = *(s32 *)(s1 + 0x20);
-    *(s16 *)(s0 + 0x14) = -(*(u16 *)(v0 + 0x12));
+    s0->unk14.i.lo = -(*(u16 *)(v0 + 0x12));
 }

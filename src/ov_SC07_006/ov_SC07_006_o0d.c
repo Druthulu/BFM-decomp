@@ -948,7 +948,7 @@ extern void func_801432FC(s32 *a0);
 extern void func_80143390(s32 *a0);
 extern void func_80143458(s32 param_1);
 extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
-extern void func_801433F0(s32 a0);
+extern void func_801433F0(S800D22E4 *a0);
 extern void func_80143458(s32 param_1);
 extern void func_8014358C(s32 param_1);
 extern void func_8014350C(s32 *a0);
@@ -960,7 +960,7 @@ extern s32 func_80143970(s32 a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern void func_801439FC(s32 a0);
+extern void func_801439FC(Unkstruct_801202A0 *a0);
 extern void func_80143B30(void *a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 guess_SpawnActorType1C(s32 arg0, s32 arg1);

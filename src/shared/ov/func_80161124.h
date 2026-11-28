@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void guess_SaveGroundedPos(unsigned char *self);
 extern void guess_ClearStoodOnActor(void *a0);
-extern void guess_ClearTiltVectors(s32 *a0);
+extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
 extern void guess_SetAnim(s32 a0, s32 a1);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);

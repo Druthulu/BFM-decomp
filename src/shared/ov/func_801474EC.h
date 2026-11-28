@@ -3,14 +3,14 @@
 /* guess_ClearTiltVectors: zeroes the three s16 vectors the tilt update uses: current (+0x118), target (+0x120) and offset (+0x128)
  * Confidence medium, xref chain: zeroes +0x118..+0x11C, +0x120..+0x124, +0x128..+0x12C; func_80147514 eases +0x118 toward +0x120 (+ +0x128) and builds a matrix from it
  * Names ledger: config/names.tsv guess_ClearTiltVectors */
-void guess_ClearTiltVectors(s32 *a0) {
-    *(s16 *)((s32)a0 + 0x11C) = 0;
-    *(s16 *)((s32)a0 + 0x11A) = 0;
-    *(s16 *)((s32)a0 + 0x118) = 0;
-    *(s16 *)((s32)a0 + 0x124) = 0;
-    *(s16 *)((s32)a0 + 0x122) = 0;
-    *(s16 *)((s32)a0 + 0x120) = 0;
-    *(s16 *)((s32)a0 + 0x12C) = 0;
-    *(s16 *)((s32)a0 + 0x12A) = 0;
-    *(s16 *)((s32)a0 + 0x128) = 0;
+void guess_ClearTiltVectors(Unkstruct_80126B58 *a0) {
+    a0->unk11C = 0;
+    a0->unk11A = 0;
+    a0->unk118 = 0;
+    a0->unk124 = 0;
+    a0->unk122 = 0;
+    a0->unk120 = 0;
+    a0->unk12C = 0;
+    a0->unk12A = 0;
+    a0->unk128 = 0;
 }

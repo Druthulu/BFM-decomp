@@ -1,7 +1,7 @@
 /* func_80173CB4 — shared body (overlay slot 0x80128158, h_exact fc7be8bd). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s16 func_80171AB0(s32 a0, void *a1);
-extern void func_8014706C(void *a0);
+extern void func_8014706C(Unkstruct_80126B58 *arg0);
 extern void guess_SetAnimScript(s32 *a0, s32 a1);
 extern void func_801553A8(s32 *a0);
 extern void func_8016BADC(void *a0, s32 a1, s32 a2);

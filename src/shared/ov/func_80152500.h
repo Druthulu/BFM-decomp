@@ -6,7 +6,7 @@ extern void func_80159B3C(void *a0);
 extern void guess_SetVelocityFromMoveVector(s32 arg0);
 extern void guess_ApplyVelocity(s32 *a0);
 extern void guess_AddVertSpeed(s32 a0, s32 a1);
-extern void guess_ApplyVertSpeed(s32 a0);
+extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
 extern s32 func_801535F4(void *arg0);
 extern void func_8015BF48(s32 *a0);
 extern void guess_SpawnSmallObjectType2(s32 a0, s32 a1);

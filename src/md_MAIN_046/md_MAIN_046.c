@@ -141,7 +141,7 @@ void func_800CCEB8(void *arg0) {
 #include "common.h"
 
 extern void guess_AddVertSpeed(s32 a0, s32 a1);
-extern void guess_ApplyVertSpeed(s32 a0);
+extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
 extern s32 func_800CD494(void *a0);
 extern s32 func_800CD5CC(void *a0);
 extern s32 func_8016151C(void *a0);
@@ -192,7 +192,7 @@ extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
 extern void func_80147F50(s32 a0);
 extern void guess_ApplyVelocity(s32 *a0);
 extern void guess_AddVertSpeed(s32 a0, s32 a1);
-extern void guess_ApplyVertSpeed(s32 a0);
+extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
 extern s32 func_800CD494(void *a0);
 extern s32 func_800CD5CC(void *a0);
 extern s32 func_8016151C(void *a0);

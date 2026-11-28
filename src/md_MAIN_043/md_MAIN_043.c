@@ -32,7 +32,7 @@ void func_800CCB8C(void *a0) {
 void func_800CCBCC(s32 a0)
 {
     extern void guess_AddVertSpeed(s32 a0, s32 a1);
-    extern void guess_ApplyVertSpeed(s32 a0);
+    extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
     extern void guess_AddMoveVectorThenSetVelocity(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
     extern void guess_ApplyVelocity(s32 *a0);
     extern void func_8014ED28();
@@ -88,7 +88,7 @@ void func_800CCC88(void *a0) {
 
 void func_800CCD04(void *a0) {
     extern void guess_AddVertSpeed(s32 a0, s32 a1);
-    extern void guess_ApplyVertSpeed(s32 a0);
+    extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
     extern void guess_AddMoveVectorThenSetVelocity(s32 a0, s32 a1, s32 a2, s32 a3);
     extern void guess_ApplyVelocity(s32 *a0);
     extern void func_8014ED28(s32);

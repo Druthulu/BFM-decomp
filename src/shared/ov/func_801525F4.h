@@ -4,7 +4,7 @@ extern void func_8014BC44(s32 a0, s32 a1);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void func_801553C0(s32 a0);
 extern void guess_ClearHideRequest222(s32 *a0);
-extern void func_801472B4(void *a0);
+extern void func_801472B4(Unkstruct_80126B58 *a0);
 extern void guess_SetVertSpeed(s32 *a0, s32 a1);
 extern void func_80153C18(void);
 void func_801525F4(s32 a0)

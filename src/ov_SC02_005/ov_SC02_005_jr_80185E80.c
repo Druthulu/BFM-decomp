@@ -4066,7 +4066,7 @@ void func_8018B93C(void) {
 
 #include "common.h"
 
-extern void func_801439FC(s32 a0);
+extern void func_801439FC(Unkstruct_801202A0 *a0);
 
 void func_8018B96C(s32 a0) {
     s32 v0;

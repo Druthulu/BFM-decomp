@@ -3,7 +3,7 @@
 void func_80170B48(int a0)
 {
     extern void *D_8011F738;
-    extern void func_8014706C(void *a0);
+    extern void func_8014706C(Unkstruct_80126B58 *arg0);
     extern void guess_SetAnimScript(s32 *a0, s32 a1);
     extern s32 func_80171990(u8 *a0);
     func_8014706C(a0);

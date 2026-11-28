@@ -135,7 +135,7 @@ extern void func_80146CB4(void *a0);
 extern void func_80146CC8(s32 a0);
 extern void func_80146D30(s32 a0);
 extern void func_80146D80(s32 *a0);
-extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
+extern void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(s32 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
@@ -154,13 +154,13 @@ extern u16 D_80126DB6;
 extern void func_8014704C(s32 *a0);
 extern s32 func_80147054(void *a0);
 extern void func_80147060(u8 * a0);
-extern void func_8014706C(void *arg0);
-extern void guess_SetState(s32 *a0, s16 a1);
-extern void guess_ClearHideRequest221(s32 *a0);
+extern void func_8014706C(Unkstruct_80126B58 *arg0);
+extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
+extern void guess_ClearHideRequest221(Unkstruct_80126B58 *a0);
 extern void func_8014708C(void *arg0);
 extern s32 func_801470A0(void *a0);
 extern void guess_ClearHideRequest222(s32 *a0);
-extern void func_801470B4(s32 arg0);
+extern void func_801470B4(Unkstruct_80126B58 *arg0);
 extern void func_801470C0(s32 a0);
 extern void func_80147118(s32 a0);
 extern s16 D_80126BB8;
@@ -168,7 +168,7 @@ extern s16 D_80126BBA;
 extern s16 D_80126BBC;
 extern void func_80147264(s32 a0);
 extern void func_80147290(void);
-extern void func_801472B4(void *a0);
+extern void func_801472B4(Unkstruct_80126B58 *a0);
 extern s32 func_801472C8(Unkstruct_80126B58 *a0);
 extern void *D_8012707C;
 extern void func_801472DC(void);
@@ -177,12 +177,12 @@ extern void func_80147364(u16, s32);
 extern void guess_PlaySound(u16 arg0);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern void guess_ApplyVelocity(s32 *a0);
-extern void guess_ApplyVertSpeed(s32 a0);
+extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
 extern void func_80147514(s32 arg0);
 extern void func_80147628(s32 a0);
 extern void func_80147478(s32 a0);
-extern void func_801474D8(s32 *a0);
-extern void guess_ClearTiltVectors(s32 *a0);
+extern void func_801474D8(Unkstruct_80126B58 *a0);
+extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
 extern s32 guess_EaseToward(s32 a0, s32 a1, s32 a2);
 extern void func_800129CC(s32 a0, s32 a1);
 extern void func_80147514(s32 arg0);
@@ -763,7 +763,7 @@ extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern u8 guess_g_RumblePatternFade[]; // Names ledger: config/names.tsv guess_g_RumblePatternFade
 extern M2C_UNK D_8018D70C;
 extern void func_801520DC(s32 arg0);
-extern void func_801470B4(s32 a0);
+extern void func_801470B4(Unkstruct_80126B58 *arg0);
 extern void func_8015369C(s32 a0);
 extern void func_80152194(s32 *a0);
 extern s32 func_801536DC(s32 a0);
@@ -1180,7 +1180,7 @@ extern void (*D_8018DCBC[])(void);
 // @unstuck(P36): none — MATCH expected (scalar global store + two sequential calls, param_1 saved across)
 
 extern int D_801EA378;
-extern void guess_SetState(s32 *a0, s16 a1);
+extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_801578C0(s32 a0);
 
 void func_80157788(int param_1)
@@ -1266,7 +1266,7 @@ extern void func_80147A10(int a0, int a1);
 extern void guess_SetVelocityFromMoveVector(int);
 extern void guess_ApplyVelocity(s32 *a0);
 extern void guess_AddVertSpeed(int, int);
-extern void guess_ApplyVertSpeed(int);
+extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
 extern s32 func_8014ED28(s32 _arg0);
 extern void guess_ClearMoveVector(int);
 extern s32 func_80161450(void *a0);
@@ -1360,7 +1360,7 @@ void func_8015795C(int param_1)
  */
 
 extern void func_80156648(s32 *a0);
-extern void guess_SetState(s32 *a0, s16 a1);
+extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_80157D74(u16 *a0);
 
 void func_80157D20(void *param_1, s32 param_2)
@@ -1455,11 +1455,11 @@ void func_8015824C(void *a0) {
 // @unstuck(P36): none — MATCH (branch-polarity invert on both dispatch ifs + goto block-order to put the v1!=0/L508 paths as fallthrough; phantom 0x10 frame via address-taken frame_pad[4] + (void)& — zero code)
 
 extern void guess_ClearStoodOnActor(void *a0);
-extern void guess_ClearTiltVectors(s32 *a0);
+extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
 extern void guess_SetVertSpeed(s32 *a0, s32 a1);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void guess_AddVertSpeed(s32 a0, s32 a1);
-extern void guess_ApplyVertSpeed(s32 a0);
+extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
 extern void guess_AddMoveVectorThenSetVelocity(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ApplyVelocity(s32 *a0);
 extern s32 func_801615C4(void *a0, s32 a1);
@@ -1558,10 +1558,10 @@ extern s32 D_801EA380;
 extern s32 D_801EA38C;
 extern s32 D_801EA390;
 
-extern void guess_ClearHideRequest221(s32 *a0);
+extern void guess_ClearHideRequest221(Unkstruct_80126B58 *a0);
 extern void guess_ClearHideRequest220(s32 *a0);
 extern void guess_ClearHideRequest222(s32 *a0);
-extern void guess_SetState(s32 *a0, s16 a1);
+extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void guess_SetStep(s32 *a0, s16 a1);
 extern void func_80158880(s32 *param);
 
@@ -1587,10 +1587,10 @@ extern s32 D_801EA380;
 extern s32 D_801EA38C;
 extern s32 D_801EA390;
 
-extern void guess_ClearHideRequest221(s32 *a0);
+extern void guess_ClearHideRequest221(Unkstruct_80126B58 *a0);
 extern void guess_ClearHideRequest220(s32 *a0);
 extern void guess_ClearHideRequest222(s32 *a0);
-extern void guess_SetState(s32 *a0, s16 a1);
+extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_80158880(s32 *param);
 
 void func_80158814(void *arg0) {
