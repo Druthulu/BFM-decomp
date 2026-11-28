@@ -2063,7 +2063,7 @@ extern void func_801705C0(u8 *a0);
 extern void func_80170584(u8 *a0);
 extern void func_801705C0(u8 * a0);
 extern void (*D_80186DC0[])(void);
-extern void func_801705F8(void *a0);
+extern void func_801705F8(Unkstruct_80126B58 *a0);
 extern void func_80170670(void *a0);
 extern void func_80170634(u8 *a0);
 extern void func_8012A568(void (*a0)(void));
@@ -3666,7 +3666,7 @@ void func_8017F654(s32 a0) {
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 func_8012B864(Unkstruct_801202A0 *a0);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
 extern void func_8012E688(void*, s32, s32);
 
@@ -3737,7 +3737,7 @@ extern void func_8012E688(void *a0, s32 a1, s32 a2);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 func_8012B70C(s16 *a0, s16 *a1);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
 extern void func_8012E688(void*, s32, s32);
 

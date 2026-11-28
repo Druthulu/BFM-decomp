@@ -2099,7 +2099,7 @@ extern s32 D_8011F740;
 extern void func_801718AC(void *a0);
 extern void func_80170DE0(u8 * _arg0);
 extern void (*D_80189E6C[])(void);
-extern void func_80170E34(void *a0);
+extern void func_80170E34(Unkstruct_80126B58 *a0);
 extern void func_80170EAC(u8 *a0);
 extern void func_80170E70(u8 *a0);
 extern int func_800D0F8C(int a0);
@@ -2737,7 +2737,7 @@ extern void func_8018290C(SVEC_8017EC98_8018290C *p0, SVEC_8017EC98_8018290C *p1
 extern void func_80182BF4(void *a0, void *a1, void *a2, void *a3);
 extern void (*D_8018B0C4[])(void);
 extern void func_80182E38(void *a0);
-extern void func_80182E74(s32 arg0);
+extern void func_80182E74(Unkstruct_8011DB30 *arg0);
 extern void (*D_8018B180[])(void);
 extern void func_80183018(void *a0);
 extern void (*D_8018B198[])(void);

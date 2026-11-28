@@ -2406,7 +2406,7 @@ void func_80172CA0(void *a0) {
 
 #include "../shared/ov/func_80172D60.h"
 
-extern s32 func_80172DAC(void *a0);
+extern s32 func_80172DAC(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80172D68.h"
 
 

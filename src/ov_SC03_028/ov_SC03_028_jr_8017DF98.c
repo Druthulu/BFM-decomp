@@ -2120,7 +2120,7 @@ extern void func_80170FB0(void *a0);
 extern void func_80171028(void *a0);
 extern void func_80170FEC(u8 *a0);
 extern void (*D_8018EF28[])(void);
-extern void func_80171064(void *a0);
+extern void func_80171064(Unkstruct_80126B58 *a0);
 extern void func_801710DC(u8 *a0);
 extern void func_801710A0(u8 *a0);
 extern u16 D_8011F73A;
@@ -4311,7 +4311,7 @@ void func_80180B44(s32 a0, s32 a1) {
 #include "common.h"
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBCC(s32 a0);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
@@ -4860,7 +4860,7 @@ extern s32 D_80126B64;
 extern u8 D_8018F8E4[];
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 func_8014CB2C(void);
 extern s32 ratan2(s32 dx, s32 dy);
@@ -5362,7 +5362,7 @@ extern u8 D_801AE824[];
 extern u8 D_8018F8E4[];
 extern s8 D_8018F9C0[];
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_80182B3C(s32 a0)
 {

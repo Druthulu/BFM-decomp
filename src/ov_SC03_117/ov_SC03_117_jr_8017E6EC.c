@@ -1135,7 +1135,7 @@ extern void func_80159BE4(s32 arg0);
 extern void func_8015A1C8(s32 a0);
 extern void func_8015A2D8(s32);
 extern void func_8015A1FC(s32 *a0);
-extern void func_8015A264(void *a0);
+extern void func_8015A264(Unkstruct_80126B58 *a0);
 extern void func_8015A230(s32 *a0);
 extern void (*D_801870A8[])(void);
 extern void func_8015A2A0(s32 a0);
@@ -1367,7 +1367,7 @@ extern void func_80160244(s32 *a0);
 extern void func_8016032C(void);
 extern void func_80160410(s32 *a0);
 extern void func_80160334(s32 *a0);
-extern void func_8016039C(s32 *a0);
+extern void func_8016039C(Unkstruct_80126B58 *a0);
 extern void func_80160368(s32 *a0);
 extern void func_801603D8(s32 *a0);
 extern u8 guess_g_RumblePatternShort; // Names ledger: config/names.tsv guess_g_RumblePatternShort
@@ -1784,7 +1784,7 @@ extern s32 guess_RespawnSmallObjectType1E(s32 a0);
 extern void guess_FreeSmallObjectAndParts(void *a0);
 extern s32 func_8016B448(s32 arg0, s32 arg1);
 extern void (*D_80187AA4[])(void);
-extern void func_8016B4BC(void *a0);
+extern void func_8016B4BC(Unkstruct_80126B58 *a0);
 extern int func_8016B9F8(int);
 extern int func_8016B834(int, int);
 extern void func_8016B91C(int);
@@ -3337,7 +3337,7 @@ extern u16 D_80126B96;
 extern s16 D_80126B98;
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 func_80132EF4(s32 a0, s32 a1);
-extern void func_80129374(s32 a0, s32 a1);
+extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 extern s32 func_8017F78C(s32 a0);
 
 s16 func_8017F5A4(s32 a0) {

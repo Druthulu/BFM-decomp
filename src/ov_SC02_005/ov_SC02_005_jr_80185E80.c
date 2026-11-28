@@ -264,7 +264,7 @@ void func_801862F0(void * arg0) {
 extern void *D_801959EC[];
 extern void *D_801959F0[];
 extern void func_80132EC4(void *a0, s16 a1);
-extern void func_8012A860(void *a0, s32 a1);
+extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
 
 void func_80186304(param_1, param_2, param_3)
 void *param_1;
@@ -2336,7 +2336,7 @@ extern void func_80188F38(s32 a0);
 extern Blk20 D_800AE620;
 extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 D_801965A0;
-extern void func_8012B21C(void *a0);
+extern void func_8012B21C(Unkstruct_801202A0 *a0);
 extern void RotMatrixY(s32 a0, void *a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern void func_8012AD44(s32 *a0, s16 a1);

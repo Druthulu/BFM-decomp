@@ -6375,7 +6375,7 @@ L_tail:
 
 void func_80180E3C(s32 a0) {
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-    extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+    extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8012CBCC(s32 a0);
     extern u8 D_801B0CFC[];
     extern u8 D_8018C03C[];
@@ -6492,7 +6492,7 @@ void func_80180F4C(s32 a0) {
 
 #include "common.h"
 
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32  func_8012CBCC(s32 a0);
 extern s32  guess_YawToPoint(void *a0, void *a1);
 extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
@@ -6653,7 +6653,7 @@ end:
 
 #include "common.h"
 
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -6874,7 +6874,7 @@ void func_80181A44(s32 a0) {
 
 void func_80181B04(s32 a0) {
     extern u8 D_8018C03C[];
-    extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+    extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8012CBCC(s32 a0);
     extern void guess_RequestSound(s32 a0, s32 a1);
     extern s16 D_80126CB4;

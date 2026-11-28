@@ -3104,7 +3104,7 @@ L80191000:
    K&R form (34 fleet uses) is the only one that both permits the 0-arg call AND stays
    COMPATIBLE with the prototyped form if this TU ever gains one. */
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 rand(void);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);

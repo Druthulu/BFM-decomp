@@ -2959,7 +2959,7 @@ void func_80181BE0(s32 param_1)
 
 
 extern s32 func_8012BE54(s32 a0);
-extern void func_8012B21C(void *a0);
+extern void func_8012B21C(Unkstruct_801202A0 *a0);
 extern void guess_ShowObjectModel(u8 *a0);
 extern s32 func_80143994(s32 a0, s32 a1);
 

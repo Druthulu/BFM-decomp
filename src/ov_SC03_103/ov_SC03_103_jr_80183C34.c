@@ -2721,7 +2721,7 @@ extern void func_8017FAB0(s32 a0);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 func_8012B864(Unkstruct_801202A0 *a0);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8017FB34(s32 a0);
 extern void func_8012E688(void *a0, s32 a1, s32 a2);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);

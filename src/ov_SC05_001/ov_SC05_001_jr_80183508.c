@@ -1027,7 +1027,7 @@ extern s32 func_80161418(void *a0);
 extern void func_801580B4(s32 a0);
 extern void func_801581AC(s32 a0);
 extern void (*D_80187DC8[])(void);
-extern void func_8015824C(void *a0);
+extern void func_8015824C(Unkstruct_80126B58 *a0);
 extern void func_801582C0(void *);
 extern void func_80158288(void *a0);
 extern u8 D_800D52A8[];
@@ -3016,7 +3016,7 @@ void func_80183908(s32 arg0)
 
 
 extern s32 func_8012BE54(void *a0);
-extern void func_8012B21C(void *a0);
+extern void func_8012B21C(Unkstruct_801202A0 *a0);
 extern void guess_ShowObjectModel(u8 *a0);
 extern s32 func_80143994(s32 a0, s32 a1);
 

@@ -2705,7 +2705,7 @@ extern M2C_UNK D_8018D320;
 extern void (*D_8018D340[])(void);
 extern void func_80181438(void *a0);
 extern void func_8012A094(s32 a0);
-extern void func_801817A4(void *a0);
+extern void func_801817A4(Unkstruct_80126948 *a0);
 extern void func_801815D4(void);
 extern void (*D_8018D348[])(void);
 extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
@@ -2750,7 +2750,7 @@ extern void func_80183404(s32 a0);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 func_8012B864(Unkstruct_801202A0 *a0);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80183488(s32 a0);
 extern void func_8012E688(void *a0, s32 a1, s32 a2);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
@@ -2976,7 +2976,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
 extern s32  guess_YawToPoint(void *a0, void *a1);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
@@ -3106,7 +3106,7 @@ void func_80186074(s32 a0) {
  *   rand           TU:957/4154/4189/4214/4622
  *   D_801B3B60     TU:4800/5275/5298 as `extern u8 D_801B3B60[]`
  * D_801B3958 / D_801B32D8 appear nowhere else in the TU; same canonical form. */
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 rsin(s32 a0);
@@ -3255,7 +3255,7 @@ void func_80186428(s32 a0) {
 extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
 extern s32  guess_YawToPoint(void *a0, void *a1);
 extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern s32  func_8012BD3C(s32 a0, s32 a1, s32 a2);
 extern void SetRotMatrix(void *a0);
@@ -3342,7 +3342,7 @@ void func_80186668(s32 a0) {
 
 
 
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 rsin(s32 a0);
@@ -3426,7 +3426,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
 
 
@@ -3516,7 +3516,7 @@ void func_80186A78(s32 a0) {
  * guess_TurnStepToTarget and D_80126B64 are not yet declared in this TU; the forms below are
  * the ones used everywhere else in src/ (s32 return / extern s32). */
 extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
 
 
@@ -3867,7 +3867,7 @@ extern s32 func_8012C098(void *param_1);
 
 
 
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 func_80133784(s32 a0, void *a1, s32 a2);
 
@@ -3968,7 +3968,7 @@ void func_801875D8(void *a0) {
 /* Declarations copied VERBATIM from the TU (ov_SC02_026_jr_8017C180.c:4453-4456),
  * so the splice introduces no conflicting types. Type disagreements are pushed
  * to casts at the use sites (cookbook §37 lever A) — codegen-neutral. */
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 func_80133784(s32 a0, void *a1, s32 a2);
 
@@ -4166,7 +4166,7 @@ void func_801879CC(s32 a0) {
 
 
 
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_RequestSound(s32 a0, s32 a1);

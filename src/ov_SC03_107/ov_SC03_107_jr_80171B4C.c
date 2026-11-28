@@ -125,7 +125,7 @@ extern void func_801292C8(u8 *a0);
 extern void func_8012927C(void);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
 extern void func_80129350(Unkstruct_8011DB30 *a0, s32 a1);
-extern void func_80129374(s32 a0, s32 a1);
+extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority
 extern s16 D_800B9AAE[];
 extern s16 D_800B9AB0[];
@@ -230,8 +230,8 @@ extern void func_8012A7D4(void *arg0, void *arg1);
 extern void func_8012AAAC(void *arg0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern int func_8012ACE0(void *a0);
-extern void func_8012A860(void *a0, int a1);
-extern void guess_StartActorSequence_2(u8 *a0, s32 a1);
+extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
+extern void guess_StartActorSequence_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012A8E8(void);
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u16 D_801270C0;
@@ -260,9 +260,9 @@ extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern void guess_SetLocalVelocity(s32 a0, s32 a1);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
-extern void func_8012B21C(void *a0);
+extern void func_8012B21C(Unkstruct_801202A0 *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void func_8012B260(u8 *a0);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
@@ -1997,7 +1997,7 @@ extern s32 func_80135004(s32 a0, void *a1, s32 a2);
 extern u32 func_801571C4(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, u16 a10, s32 a11, s32 a12);
 extern void func_801575E4(void *a0);
 extern void func_801574DC(s32 *a0);
-extern void func_80157544(void *a0);
+extern void func_80157544(Unkstruct_80126B58 *a0);
 extern s32 func_8014CC28(s32 a0);      /* defined  */
 extern s32 func_8014F3E8(s32 a0);      /* declared */
 extern void func_8015BDD0(s32 *a0);     /* defined  */

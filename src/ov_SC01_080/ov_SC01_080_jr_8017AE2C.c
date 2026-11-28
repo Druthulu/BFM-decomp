@@ -3818,7 +3818,7 @@ extern void guess_StartPadVibration(void *a0);
 extern s32 guess_RespawnSmallObjectType1E(s32 a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_8012B21C(void *a0);
+extern void func_8012B21C(Unkstruct_801202A0 *a0);
 extern s32 rand(void);
 
 
@@ -4168,7 +4168,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern M2C_UNK D_80183884;
 
 /* new to this TU */
-extern void func_8012B21C(void *a0);
+extern void func_8012B21C(Unkstruct_801202A0 *a0);
 extern s32 D_8018703C[];
 
 void func_8017DEB0(s32 arg0) {

@@ -2320,7 +2320,7 @@ extern void func_801737B8(s16 a0);
 extern void func_8017385C(u8 *a0);
 extern void func_80173824(u8 *a0);
 extern void func_801738D4(void);
-extern s32 func_8017390C(void *a0);
+extern s32 func_8017390C(Unkstruct_80126B58 *a0);
 extern void func_801738DC(s16 a0);
 extern void func_80173980(u8 *a0);
 extern void func_80173948(u8 *a0);
@@ -4725,7 +4725,7 @@ extern Unkstruct_801343C4 D_801E076C;
 extern s32 func_8012CBCC(s32 a0);
 extern void func_8017F0E8(u8 *a0, u8 *a1);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_8012B21C(void *a0);
+extern void func_8012B21C(Unkstruct_801202A0 *a0);
 extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 

@@ -2744,7 +2744,7 @@ extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void guess_FreeActorDuringSpawn(void *a0);
 extern void func_8017FAB4(int param_1);
-extern void guess_SetVelocityXZFromLocal(void*, void*);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
 extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
 extern s32 guess_YawToPoint(void *a0, void *a1);
@@ -2884,7 +2884,7 @@ extern void guess_RequestSound(s32, s32);
 extern s32 guess_SpawnActorNoArg(s32, s32);
 extern u8 * func_8012913C(s32 arg0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void guess_SetVelocityXZFromLocal(void *, void *);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void func_801895AC(void *arg);
@@ -4019,7 +4019,7 @@ void func_8018F898(s32 a0)
 
 
 
-extern void guess_SetVelocityXZFromLocal(void*, void*);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
 extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
 extern s32 func_8012BE54(s32 a0);
@@ -4649,7 +4649,7 @@ fail:
 
 
 
-extern void guess_SetVelocityXZFromLocal(void*, void*);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
 extern s32 func_8018F3E0(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);

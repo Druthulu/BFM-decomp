@@ -2805,7 +2805,7 @@ void func_80180F84(s32 arg0)
        function in this TU. Declaration-only move (cookbook §103). */
     extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
     extern s32 guess_DistSqToPlayer(s32 a0);
-    extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+    extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8012CBF4(s32 a0);
     extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
     extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);

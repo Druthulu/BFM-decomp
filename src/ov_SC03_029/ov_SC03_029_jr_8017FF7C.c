@@ -2992,7 +2992,7 @@ extern void func_80131C78(s32 a0);
 extern s32 func_8012BC60(VECTOR *a0, VECTOR *a1);
 extern s32 func_8012B6D4(s16 *a0, s16 *a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_SnapActorToGround(void *a0);
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern s32 D_801D9758;
@@ -3249,7 +3249,7 @@ extern s32 func_80143970(s32 a0);
 extern s32 func_8012BC60(VECTOR *a0, VECTOR *a1);
 extern s32 func_8012B6D4(s16 *a0, s16 *a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_800291C8(s32 a0, s32 a1);
 
 extern s32 D_8018B7E4[];
@@ -3445,7 +3445,7 @@ extern void func_8012E688(s32 a0, u16 a1, u16 a2);
 
 extern s32 func_8012B6D4(s16 *a0, s16 *a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
 extern s32 func_8012BC60(VECTOR *a0, VECTOR *a1);
 extern s32 guess_SnapActorToGround(void *a0);

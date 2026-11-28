@@ -2743,7 +2743,7 @@ void func_8017B1D8(void) {
 void func_8017B238(s32 param_1, s32 param_2)
 {
     extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
-    extern void func_8017BE60(void *a0);
+    extern void func_8017BE60(Unkstruct_80126948 *a0);
     extern u8 D_8018D2A8[];
     extern s16 D_801D41FC;
     extern s16 D_801D41F4;
@@ -2886,7 +2886,7 @@ void func_8017B614(s32 param_1, s32 param_2)
 {
     extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
     extern void guess_UpdateCamera(void);
-    extern void func_8017BE60(void *a0);
+    extern void func_8017BE60(Unkstruct_80126948 *a0);
     extern u8 D_8018D2A8[];
     extern s16 D_801D41FC;
     extern s16 D_801D41FE;

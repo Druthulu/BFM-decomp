@@ -3,12 +3,12 @@
 /* guess_StartActorSequence_2: points an object's sequence at a1 (+0x90), resets its index (+0x94) and return link (+0x9C, +0x9A), then steps it
  * Confidence medium, code inference: sets +0x90 = a1, clears +0x94/+0x9C/+0x9A and bits 0x600 of +0x72, then calls the 8-byte-entry list stepper func_8012AAAC
  * Names ledger: config/names.tsv guess_StartActorSequence_2 */
-void guess_StartActorSequence_2(u8 *a0, s32 a1) {
-    u16 v0 = *(u16 *)(a0 + 0x72);
-    *(s32 *)(a0 + 0x90) = a1;
-    *(s32 *)(a0 + 0x94) = 0;
-    *(s32 *)(a0 + 0x9C) = 0;
-    *(s16 *)(a0 + 0x9A) = 0;
-    *(u16 *)(a0 + 0x72) = v0 & 0xF9FF;
+void guess_StartActorSequence_2(Unkstruct_801202A0 *a0, s32 a1) {
+    u16 v0 = a0->unk72;
+    *(s32 *)((u8 *)a0 + 0x90) = a1;
+    a0->unk94.s = 0;
+    a0->unk9C = 0;
+    a0->unk9A = 0;
+    a0->unk72 = v0 & 0xF9FF;
     KR_AS(void, func_8012AAAC)();
 }

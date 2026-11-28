@@ -810,7 +810,7 @@ extern void func_80152BA8(s32 a0);
 extern void func_80152C80(s32 *a0);
 extern void func_80152C40(s32 *a0);
 extern void (*D_801875D0[])(void);
-extern void func_80152D24(void *a0);
+extern void func_80152D24(Unkstruct_80126B58 *a0);
 extern void func_80152DA8(s32 a0);
 extern void func_80152D60(s32 a0);
 extern M2C_UNK D_801875C0;
@@ -3904,7 +3904,7 @@ void func_8017F100(s32 a0)
 }
 
 
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
 extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
 extern s32 func_8012BE54(s32 a0);
@@ -4571,7 +4571,7 @@ fail:
 
 
 extern s32 D_80126B60;
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
 extern s32 func_8017EC48(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
@@ -5364,7 +5364,7 @@ big:
  */
 
 extern s32 rand(void);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
 extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
 extern s32 guess_YawToPoint(void *a0, void *a1);
@@ -6553,7 +6553,7 @@ void func_80183320(s32 param_1)
 
 #include "common.h"
 
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
 extern int func_80180A98(int param_1, short param_2);
 extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);

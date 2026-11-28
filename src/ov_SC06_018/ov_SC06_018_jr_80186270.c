@@ -2719,7 +2719,7 @@ extern s32  guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern u8 * func_8012913C(s32 arg0);
 extern void func_8017EB8C(s32);
 extern void func_8017EF0C(s32 a0);
-extern void guess_SetVelocityXZFromLocal(void*, void*);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
 extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
 extern s32 func_8012BE54(s32 a0);

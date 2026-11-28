@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern int func_8012ACE0(void *a0);
 extern void func_8012AAAC(void *arg0);
-void func_8012A860(void *a0, int a1) {
+void func_8012A860(Unkstruct_801202A0 *a0, int a1) {
     int v0;
     register char *p asm("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
     *(int *)((char *)a0 + 0x90) = a1;

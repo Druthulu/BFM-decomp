@@ -2697,7 +2697,7 @@ extern void func_8017DDB4(s32 a0);
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_SetLocalVelocity(s32 a0, s32 a1);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBF4(s32 a0);
 extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
@@ -2864,7 +2864,7 @@ extern s32  func_8017D65C(s32 a0);
 extern void guess_SetLocalVelocity(s32 a0, s32 a1);
 extern s32  func_8012BA10(s32 a0, s32 a1);
 extern s32  func_8012BD14(s32 a0);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32  func_8012BDBC(s32 a0, s32 a1);
 
 extern u8 D_8018E3F4[];
@@ -2933,7 +2933,7 @@ void func_8017E710(s32 a0) {
 /* decl_prior: TU-authoritative (law 2) -- copied verbatim from the block that
    precedes func_8017E1D0 / func_8017E710 in this same TU. */
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBF4(s32 a0);
 extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);

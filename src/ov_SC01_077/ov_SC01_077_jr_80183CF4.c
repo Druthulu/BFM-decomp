@@ -1866,7 +1866,7 @@ extern void (*D_80189BF4[])(void);
 extern void func_80169B80(Unkstruct_80126B58 *a0);
 extern void func_80169E44(s32 a0);
 extern void (*D_80189BFC[])(void);
-extern void func_80169F00(void *a0);
+extern void func_80169F00(Unkstruct_80126B58 *a0);
 extern char D_80189BAC[];
 extern char D_80189B6C[];
 extern void func_80169F3C(int param_1);
@@ -4452,7 +4452,7 @@ extern void guess_StartPadVibration(void *a0);
 extern s32 guess_RespawnSmallObjectType1E(s32 a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_8012B21C(void *a0);
+extern void func_8012B21C(Unkstruct_801202A0 *a0);
 extern s32 rand(void);
 
 
@@ -4748,7 +4748,7 @@ extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
 /* new to this TU */
-extern void func_8012B21C(void *a0);
+extern void func_8012B21C(Unkstruct_801202A0 *a0);
 
 void func_801865EC(s32 arg0) {
 

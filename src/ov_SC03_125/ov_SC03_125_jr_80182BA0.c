@@ -750,7 +750,7 @@ extern void func_80151F38(s32 *a0);
 extern void func_801553C0(s32 a0);
 extern void func_80153C18(void);
 extern void (*D_80185AC4[])(void);
-extern void func_80152058(void *a0);
+extern void func_80152058(Unkstruct_80126B58 *a0);
 extern void func_801520DC(s32 a0);
 extern void func_80152094(s32 a0);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
@@ -2710,7 +2710,7 @@ extern void func_8017FE60(SVEC_8017EC98_8017FE60 *p0, SVEC_8017EC98_8017FE60 *p1
 extern void func_80180148(void *a0, void *a1, void *a2, void *a3);
 extern void (*D_80188138[])(void);
 extern void func_8018038C(void *a0);
-extern void func_801803C8(s32 arg0);
+extern void func_801803C8(Unkstruct_8011DB30 *arg0);
 extern void (*D_801881F4[])(void);
 extern void func_8018056C(Unkstruct_80126B58 *a0);
 extern void (*D_8018820C[])(void);

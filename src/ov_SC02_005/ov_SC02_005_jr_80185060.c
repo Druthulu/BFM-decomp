@@ -112,7 +112,7 @@ extern u8 D_801E4AA4[];
 extern u8 D_80063548[];
 
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
-extern void func_8012B21C(void *a0);
+extern void func_8012B21C(Unkstruct_801202A0 *a0);
 extern void func_8012AD44(s32 *a0, s16 a1);
 extern void func_801853CC(s32 a0);
 

@@ -6240,7 +6240,7 @@ extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerP
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 func_80132EF4(s32 a0, s32 a1);
-extern void func_80129374(s32 a0, s32 a1);
+extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 extern s32 func_801818A4(void *a0, Unkstruct_80135EB0 *a1);
 extern s32 D_80188DD8;
 extern u16 D_80126B96;

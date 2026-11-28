@@ -2499,7 +2499,7 @@ extern s16 D_80126B98;
 extern u8 D_80195D30[];
 extern s32 guess_GetGameVarByte(s32 arg);
 extern s32 func_80132EF4(s32 a0, s32 a1);
-extern void func_80129374(s32 a0, s32 a1);
+extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 void func_80186AA0(s32 a0);
 s32 func_80186B1C(void *a0, Unkstruct_80135EB0 *a1);

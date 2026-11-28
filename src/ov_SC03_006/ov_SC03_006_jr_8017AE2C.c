@@ -6361,7 +6361,7 @@ void func_8018163C(s32 arg0) {
 
 void func_80181694(s32 arg0) {
     extern s32 func_80132EF4(s32 a0, s32 a1);
-    extern void func_80129374(s32 a0, s32 a1);
+    extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
     extern void guess_RequestSound(s32 a0, s32 a1);
     extern void func_8018185C(s32 a0);
     extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX

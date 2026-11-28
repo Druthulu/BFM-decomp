@@ -2070,7 +2070,7 @@ extern void func_80170718(void *a0);
 extern void func_801706E8(u8 *a0);
 extern void func_80129FF4(void);
 extern void (*D_80183400[])(void);
-extern void func_80170748(void *a0);
+extern void func_80170748(Unkstruct_80126B58 *a0);
 extern void func_801707D4(void *a0);
 extern void func_80170784(u8 *a0);
 extern s32 func_80174ED4(void);
@@ -3385,7 +3385,7 @@ extern u16 D_80183C68[];
 extern s32 ratan2(s32 dx, s32 dy);
 extern s32 guess_GetGameVarByte(s32 arg);
 extern s32 func_80132EF4(s32 a0, s32 a1);
-extern void func_80129374(s32 a0, s32 a1);
+extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 extern s32 func_8017E69C(s32 a0);
 
 void func_8017E3B8(a0)

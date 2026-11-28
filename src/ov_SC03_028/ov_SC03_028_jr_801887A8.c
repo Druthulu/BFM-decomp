@@ -2122,7 +2122,7 @@ extern void func_80170FB0(void *a0);
 extern void func_80171028(void *a0);
 extern void func_80170FEC(u8 *a0);
 extern void (*D_8018EF28[])(void);
-extern void func_80171064(void *a0);
+extern void func_80171064(Unkstruct_80126B58 *a0);
 extern void func_801710DC(u8 *a0);
 extern void func_801710A0(u8 *a0);
 extern u16 D_8011F73A;
@@ -2961,7 +2961,7 @@ extern void (*D_80190A30[])(void);
 extern void func_80185D34(void *a0);
 extern s32 guess_AllocModelObject(void);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 D_80190A4C;
 extern s32 D_80190ADC;
 extern s32 D_80190B44;
@@ -4272,7 +4272,7 @@ extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_8018A500(void *a0)
 {

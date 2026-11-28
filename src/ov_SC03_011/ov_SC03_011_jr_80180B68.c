@@ -2799,7 +2799,7 @@ extern Rec8_8018A390_8018523C D_801853A8[];
 extern void RotMatrixY(s32 a0, void *a1);
 extern void guess_AddVelocityToPos(void *a0);
 extern void func_8017ECD4(s32 a0);
-extern void func_80129374(s32 a0, s32 a1);
+extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 extern s32 func_8017F14C(s32 a0, s32 a1);
 extern void func_8017F0D0(s32 a0);
 extern u16 D_80126B96;

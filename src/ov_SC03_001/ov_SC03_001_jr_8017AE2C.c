@@ -3728,7 +3728,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 func_8012CBCC(s32 a0);
 extern s32 func_8012E544(s32 a0);
 extern s32 func_8017D5F0(s32 a0, s32 a1);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 rand(void);
 
 extern s16 D_80191010;
@@ -3787,7 +3787,7 @@ void func_8017D734(s32 param_1) {
 #include "common.h"
 
 /* decl_prior: tu spelling adopted verbatim */
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern s32 guess_YawToPoint(void *a0, void *a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -3862,7 +3862,7 @@ void func_8017D8A8(s32 param_1) {
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 D_801BE2F0;
 extern s32 D_801BE5E0;
 extern s32 D_80191038;
@@ -3943,7 +3943,7 @@ extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 extern s32 func_8012E544(s32 a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
 extern s32 guess_YawToPoint(void *a0, void *a1);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);

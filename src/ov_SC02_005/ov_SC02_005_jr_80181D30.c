@@ -2889,7 +2889,7 @@ void func_80181FE8(void *arg0) {
 }
 
 
-extern void func_8012B21C(void *a0);
+extern void func_8012B21C(Unkstruct_801202A0 *a0);
 extern void func_80186178(s32*);
 extern void func_80185B38(s32 a0);
 

@@ -4197,7 +4197,7 @@ void func_8017ECD4(s32 a0) {
 
 
 extern s32 func_80132EF4(s32 a0, s32 a1);
-extern void func_80129374(s32 a0, s32 a1);
+extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 extern s32 func_8017F14C(s32 a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_8017F0D0(s32 a0);
@@ -4603,7 +4603,7 @@ void func_8017F910(s32 arg0) {
 
 
 extern s32 func_80132EF4(s32 a0, s32 a1);
-extern void func_80129374(s32 a0, s32 a1);
+extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 

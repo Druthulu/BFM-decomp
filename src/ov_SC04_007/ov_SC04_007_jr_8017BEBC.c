@@ -1664,7 +1664,7 @@ extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_80188B3C[])(void);
-extern void func_80166618(void *a0);
+extern void func_80166618(Unkstruct_80126B58 *a0);
 extern void (*D_80188B4C[])(void);
 extern void func_80166654(Unkstruct_80126B58 *a0);
 extern s32 func_80166690(s32 param_1, s32 param_2);
@@ -7141,7 +7141,7 @@ extern u8 D_801ABCF8[];
 extern u8 D_801ABDA0[];
 extern u8 D_801ABE48[];
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_SetVelocityXZFromLocal(s32 a0, void *a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 
 void func_801838EC(s32 a0) {
@@ -7199,7 +7199,7 @@ extern s32 func_8018370C(Unkstruct_801202A0 *a0, s32 a1);
 extern u8 D_801ABC70[];
 extern u8 D_801ABDA0[];
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_SetVelocityXZFromLocal(s32 a0, void *a1);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 
 void func_801839FC(s32 a0) {
@@ -7376,7 +7376,7 @@ void func_80183DDC(s32 a0) {
 
 extern u8 D_801ABCF8[];
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_SetVelocityXZFromLocal(s32, void *);
+extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s16 D_80126B96;
 extern s16 D_801A1474;
 extern s32 D_801A1590;
@@ -7651,7 +7651,7 @@ void func_80184708(s32 a0)
 {
     extern s32 guess_YawToPoint(void *a0, void *a1);
     extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
-    extern void guess_SetVelocityXZFromLocal(s32 a0, void *a1);
+    extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8012CBCC(s32 a0);
     extern u8 D_801AC534[];
 
