@@ -7,7 +7,7 @@ extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerP
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern u8 D_80126BE0[];
-void func_80132F40(s32 arg0)
+void func_80132F40(Unkstruct_801202A0 *arg0)
 {
     Svec_80132F40 v[4];
     register Svec_80132F40 *q __asm__("$17");  // !FAKE: pin $17 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
@@ -22,18 +22,18 @@ void func_80132F40(s32 arg0)
     v[0].unk0.v1.unk2 = guess_g_PlayerPosY;
     v[0].unk0.v1.unk4 = guess_g_PlayerPosZ;
     v[1] = v[0];
-    if (func_80135888(*(s32 *)(arg0 + 0x20), *(s32 *)(arg0 + 0x58),
+    if (func_80135888(arg0->unk20.val, arg0->unk58.s,
                       (s32)D_80126BE0, (s32)q) != 0) {
         do { } while (0);
-        p = (s16 *)((*(s32 *)(arg0 + 0x58) & 0x0FFFFFFF) | 0x80000000);
+        p = (s16 *)((arg0->unk58.s & 0x0FFFFFFF) | 0x80000000);
         w = p[4];
         h = p[5];
         hh = h;
         c = (h < w);
         if (c) { m = hh; } else { m = w; }
-        func_8012F038(*(s32 *)(arg0 + 0x20) + 0x34, &v[0], q);
+        func_8012F038(arg0->unk20.val + 0x34, &v[0], q);
         v[1].unk0.v1.unk2 = m;
-        guess_RotTransSVWithMatrix(*(s32 *)(arg0 + 0x20) + 0x34, q, &v[0]);
+        guess_RotTransSVWithMatrix(arg0->unk20.val + 0x34, q, &v[0]);
         guess_g_PlayerPosX = v[0].unk0.v1.unk0;
         guess_g_PlayerPosY = v[0].unk0.v1.unk2;
         guess_g_PlayerPosZ = v[0].unk0.v1.unk4;

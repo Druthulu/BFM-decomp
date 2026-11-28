@@ -4574,7 +4574,7 @@ extern void func_8018F518(void *param_1);
 
 
 extern void func_801319E0(s32 a0);
-extern void func_80131C78(s32 a0);
+extern void func_80131C78(Unkstruct_801202A0 *a0);
 extern void func_8018F518(void *param_1);
 
 void func_8019070C(s32 a0) {

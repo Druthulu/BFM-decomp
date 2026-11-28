@@ -1269,7 +1269,7 @@ void func_8012F8C8(u8* arg0) {
 extern s32 guess_CallActorEventHandler(int);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80131B14(u8 *a0v);
-extern s32 guess_StartActorSequenceById(s32, s32);
+extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_SetLocalVelocity(s32 a0, s32 a1);
 extern int  D_80186EA4;
 
@@ -1311,7 +1311,7 @@ void func_8012FCC4(int param_1) {
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBF4(s32 a0);
 void func_801319E0(int);
-void func_80131C78(int);
+void func_80131C78(Unkstruct_801202A0 *a0);
 extern s32 guess_CallActorEventHandler(int);
 
 #include "../shared/ov/func_8012FDA8.h"
@@ -1723,7 +1723,7 @@ extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 func_8012CBF4(s32 a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_80131C78(s32 a0);
+extern void func_80131C78(Unkstruct_801202A0 *a0);
 extern s32 guess_CallActorEventHandler(int);
 
 extern s32 D_801D94A8;
@@ -3048,7 +3048,7 @@ s32 func_801345F8(s32 arg)
 
 
 s32 func_801347A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    extern s32 guess_Vec3sDotAdd_2(s32 a0, s32 a1, s32 a2);
+    extern s32 guess_Vec3sDotAdd_2(SVECTOR *a0, SVECTOR *a1, s32 a2);
     extern s16 * D_801870B0;
     extern SVec * D_801870AC;
     extern SVec * D_801870B4;

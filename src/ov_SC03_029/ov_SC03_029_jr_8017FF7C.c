@@ -2938,7 +2938,7 @@ void func_801802C4(s32 arg0) {
 extern s32 func_8012CBCC(s32 a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_80131C78(s32 a0);
+extern void func_80131C78(Unkstruct_801202A0 *a0);
 
 void func_801803B0(s32 param_1) {
     s32 v0;
@@ -2988,7 +2988,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_SpawnActorType1C(s32 a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
-extern void func_80131C78(s32 a0);
+extern void func_80131C78(Unkstruct_801202A0 *a0);
 extern s32 func_8012BC60(VECTOR *a0, VECTOR *a1);
 extern s32 func_8012B6D4(s16 *a0, s16 *a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);

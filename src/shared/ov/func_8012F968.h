@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern s32 guess_YawToPoint(void *a0, void *a1);
-extern s32 guess_StartActorSequenceById(s32 a0, s32 a1);
+extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern s32 guess_CallActorEventHandler(int);
 void func_8012F968(s32 param_1) {

@@ -6548,7 +6548,7 @@ void func_80184820(s32 a0) {
 
 extern void func_80131B14(u8 *a0v);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern s32 guess_StartActorSequenceById(s32 a0, s32 a1);
+extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
 #define SHARED_FN func_801848F8

@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_80131B14(u8 *a0v);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern s32 guess_StartActorSequenceById(s32, s32);
+extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_CallActorEventHandler(int);
 void func_8012FC30(s32 a0) {

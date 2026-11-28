@@ -4,50 +4,50 @@ void func_80131B14(u8 *a0v) {
     extern void func_8002A520(void *);
     extern void func_8002A790(void *);
     extern u8 D_8017F738;
-    u8 *p = a0v;
+    Unkstruct_801202A0 *p = a0v;
 
 
-    s32 e = *(u8 *)(p + 0x5E);
+    s32 e = p->unk5E.b;
 
-    if (*(s16 *)(p + 0x60) != 0) {
+    if (p->unk60.s != 0) {
         if (e == 0x1D) {
-            *(s16 *)(p + 0x82) = 0;
-            *(s16 *)(p + 0x7C) = *(u16 *)(p + 0x06);
-            *(s16 *)(p + 0x7E) = *(u16 *)(p + 0x0A);
-            *(s16 *)(p + 0x80) = *(u16 *)(p + 0x0E);
+            p->unk7C.w.unk82 = 0;
+            p->unk7C.w.unk7C = p->unk4.i.hi.u;
+            p->unk7C.w.unk7E = p->unk8.i.hi.u;
+            p->unk7C.w.unk80 = p->unkC.i.hi.u;
         }
         {
             s32 dec;
-            s32 q = *(s32 *)(p + 0x78);
+            s32 q = *(s32 *)((u8 *)p + 0x78);
             if (q != 0) {
-                dec = ((s32)*(s16 *)(p + 0x60) * (s32)*(s16 *)(q + 0x30)) >> 12;
+                dec = ((s32)p->unk60.s * (s32)*(s16 *)(q + 0x30)) >> 12;
                 if (dec <= 0) dec = 1;
             }
-            *(u16 *)(p + 0x76) = *(u16 *)(p + 0x76) - dec;
+            p->unk76.u = p->unk76.u - dec;
         }
         ((void (*)(void *))func_8016AA50)(p);
-        if (*(u16 *)(p + 0x82) & 1) {
+        if (*(u16 *)((u8 *)p + 0x82) & 1) {
             ((void (*)(void *))guess_RespawnSmallObjectType1E)(p);
             ((void(*)(void *))guess_StartPadVibration)(&D_8017F738);
         }
     }
 
-    *(u16 *)(p + 0x5C) = *(u16 *)(p + 0x5C) & 0xFFFE;
+    p->unk5C.u = p->unk5C.u & 0xFFFE;
 
     if (e != 0x1D) {
-        if (*(u8 *)(p + 0xC8)) func_8002A520(p);
-        if (*(u8 *)(p + 0xC9)) func_8002A790(p);
+        if (*(u8 *)((u8 *)p + 0xC8)) func_8002A520(p);
+        if (*(u8 *)((u8 *)p + 0xC9)) func_8002A790(p);
     }
 
-    if (*(s16 *)(p + 0x76) <= 0) *(s16 *)(p + 0x5C) = 0;
+    if (p->unk76.s <= 0) p->unk5C.s = 0;
 
     {
-        s32 r = *(s32 *)(p + 0x20);
-        *(s16 *)(r + 0x12) = (*(u16 *)(p + 0x62) + 0x800) & 0xFFF;
+        RenderHead *r = p->unk20.h;
+        r->unk10.w.unk12.s = (p->unk62 + 0x800) & 0xFFF;
         {
-            s32 r2 = *(s32 *)(p + 0x20);
-            *(s16 *)(r2 + 0x14) = 0;
-            *(s16 *)(r2 + 0x10) = 0;
+            RenderHead *r2 = p->unk20.h;
+            r2->unk10.w.unk14.s = 0;
+            r2->unk10.w.unk10.s = 0;
         }
     }
 

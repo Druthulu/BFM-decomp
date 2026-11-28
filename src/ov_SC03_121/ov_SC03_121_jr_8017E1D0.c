@@ -3603,7 +3603,7 @@ void func_8017FA64(void)
 
 
 extern s32 func_8012CBCC(s32);
-extern void func_80131C78(s32 a0);
+extern void func_80131C78(Unkstruct_801202A0 *a0);
 
 void func_8017FA84(s32 a0) {
     s32 s0;

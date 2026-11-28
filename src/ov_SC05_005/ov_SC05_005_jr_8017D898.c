@@ -3868,7 +3868,7 @@ void func_80180338(s32 arg0) {
 }
 
 
-extern s32 guess_StartActorSequenceById(s32 a0, s32 a1);
+extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void func_8012E9C0(s32 a0);

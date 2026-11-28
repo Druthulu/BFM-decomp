@@ -1665,7 +1665,7 @@ void func_8012F8C8(int param_1)
 extern s32 guess_CallActorEventHandler(int);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80131B14(u8 *a0v);
-extern s32 guess_StartActorSequenceById(s32, s32);
+extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_SetLocalVelocity(s32 a0, s32 a1);
 
 void func_8012FCC4(int param_1) {
@@ -1953,7 +1953,7 @@ void func_80130D48(s32 arg0)
 
 extern void guess_SetLocalVelocity(s32 a0, s32 a1);
 extern s32 guess_DistSqToPlayer(s32 a0);
-extern s32 guess_StartActorSequenceById(s32, s32);
+extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_PlayActorSound(void *a0);
 extern void func_80131B14(u8 *a0v);
 

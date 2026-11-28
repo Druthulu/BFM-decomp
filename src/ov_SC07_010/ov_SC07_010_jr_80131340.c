@@ -407,10 +407,10 @@ extern u16 D_80126B96;
 extern void guess_SetPlayerHit(s32 param_1, s32 param_2, s32 param_3, s32 param_4, s32 param_5, s32 param_6);
 extern void func_80131B14(u8 *a0v);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 guess_StartActorSequenceById(s32, s32);
+extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_CallActorEventHandler(int);
 extern void func_8012F5F4(s32 arg0);
-extern void func_80131C78(s32 a0);
+extern void func_80131C78(Unkstruct_801202A0 *a0);
 extern void func_8012F68C(s32 arg0);
 extern void func_8012F75C(s32 a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
@@ -422,7 +422,7 @@ extern void func_80131340(s32 a0);
 extern void func_8012F87C(s32 a0);
 extern void func_8012F8C8(int param_1);
 extern void func_8012F91C(s32 a0);
-extern s32 guess_StartActorSequenceById(s32 a0, s32 a1);
+extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_CallActorEventHandler(int);
 extern void func_8012F968(s32 param_1);
 extern void func_801319E0(s32 a0);
@@ -474,7 +474,7 @@ extern void func_80166244(void* arg0);
 extern void func_80130974(int param_1);
 extern void func_80130A18(u8 *a0);
 extern void func_80130AC4(s32 a0);
-extern int  guess_StartActorSequenceById(int a0, int a1);
+extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80130AF0(int param_1);
 extern void func_80130D0C(s32 a0);
 extern void func_80131170(s32 p, s32 b, s32 c);
@@ -568,7 +568,7 @@ extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 func_8012CBF4(s32 a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_80131C78(s32 a0);
+extern void func_80131C78(Unkstruct_801202A0 *a0);
 extern s32 guess_CallActorEventHandler(int);
 
 extern s32 D_801A69E0;
@@ -1843,7 +1843,7 @@ s32 func_801345F8(s32 arg)
 s32 func_801347A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
-    extern s32 guess_Vec3sDotAdd_2(s32 a0, s32 a1, s32 a2);
+    extern s32 guess_Vec3sDotAdd_2(SVECTOR *a0, SVECTOR *a1, s32 a2);
     extern s16 * D_80182554;
     extern SVec * D_80182550;
     extern SVec * D_80182558;

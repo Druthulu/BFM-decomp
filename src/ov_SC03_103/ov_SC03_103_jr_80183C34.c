@@ -2804,7 +2804,7 @@ extern s32 func_8012C098(void *param_1);
 extern void func_801826F0(s32 a0);
 extern void func_801827D0(s32 a0);
 extern void func_80131B14(u8 *a0v);
-extern s32 guess_StartActorSequenceById(s32 a0, s32 a1);
+extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_801828A8(s32 a0);
 extern s32 func_80153BD8(s32);
 extern void func_80182910(u8 * arg0);

@@ -6586,7 +6586,7 @@ extern s32 func_801826E8(s32 a0);
 extern void func_80182CBC(s32 a0, void *a1);
 extern void func_8012ADE4(u8 *a0);
 extern void func_80131E00(void *a0, s32 a1);
-extern void func_80131C78(s32 a0);
+extern void func_80131C78(Unkstruct_801202A0 *a0);
 
 void func_801824A4(s32 param_1) {
     s32 flag;

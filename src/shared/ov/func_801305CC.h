@@ -1,6 +1,6 @@
 /* func_801305CC — shared body (overlay slot 0x80128158, h_exact 9a49b315). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 guess_StartActorSequenceById(s32, s32);
+extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_CallActorEventHandler(int);
 void func_801305CC(u8 *a0) {
     *(u8 *)(a0 + 0xC1) = 0xC;

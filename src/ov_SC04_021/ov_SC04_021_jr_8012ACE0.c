@@ -805,7 +805,7 @@ extern void func_80131170(s32 a0, s32 a1, s32 a2);
 
 #include "../shared/ov/func_80130740.h"
 
-extern void func_801312D0(s32 a0, void *a1);
+extern void func_801312D0(s32 param_1, M8_801312D0 *param_2);
 #include "../shared/ov/func_801307B0.h"
 
 #include "../shared/ov/func_80130858.h"
@@ -956,7 +956,7 @@ extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 func_8012CBF4(s32 a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_80131C78(s32 a0);
+extern void func_80131C78(Unkstruct_801202A0 *a0);
 extern s32 guess_CallActorEventHandler(int);
 
 extern s32 D_8018E6A0;
@@ -1444,7 +1444,7 @@ extern int func_80134A74(int, s16, s16, int);
  */
 extern s16 func_80135480(void*, s32, s16*, s16*);
 extern s32 func_80135EB0(void *arg0, s32 arg1_);
-extern void func_80136A94(s32 a0, s32 a1, s32 a2, s32 a3);
+extern void func_80136A94(s32 a0, s32 a1, Vec3s *a2, s32 a3);
 extern int func_80134A74(int, s16, s16, int);
 
 #include "../shared/ov/func_80135260__5a2e0670.h"

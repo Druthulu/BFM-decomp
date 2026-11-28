@@ -4161,7 +4161,7 @@ s32 func_80189D4C(s32 a0, s16 a1, s16 a2) {
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_SnapActorToGround(u8 *a0);
 extern s32 func_8012CBCC(s32);
-extern void func_80131C78(s32 a0);
+extern void func_80131C78(Unkstruct_801202A0 *a0);
 extern s32 guess_SpawnActorType1C(s32 a0, s32 a1);
 extern void func_800291C8(s32, s32);
 extern s32 func_80189D4C(s32 a0, s16 a1, s16 a2);

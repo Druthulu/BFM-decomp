@@ -2771,7 +2771,7 @@ extern void guess_ShowObjectModel(u8 *a0);
 extern void func_8012B21C(Unkstruct_801202A0 *a0);
 extern void func_80186F1C(s32 a0);
 extern s32 func_8012CBF4(s32 a0);
-extern void func_80131C78(s32 a0);
+extern void func_80131C78(Unkstruct_801202A0 *a0);
 extern void func_80131E00(void *a0, s32 a1);
 extern void func_80187198(s32 a0);
 extern s32 func_801879A8(void *a0, s32 a1, s32 a2, s32 a3);
@@ -3892,7 +3892,7 @@ void func_8018A728(s32 a0) {
 
 extern void func_80131B14(u8 *a0v);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern s32 guess_StartActorSequenceById(s32 a0, s32 a1);
+extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
 #define SHARED_FN func_8018A800
