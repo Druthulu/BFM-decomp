@@ -55,6 +55,7 @@ PY = /usr/bin/python3
 | rename_scan | `PY tools/rename_scan.py --range HEAD.. \| --spec TSV \| --ledger \| --worklist FILE [--complete]` | R32: renames land at 0 stale; `--ledger` (tools-health) checks names.tsv |
 | leverage_rank | `PY tools/leverage_rank.py -j 16 [--check]` | naming ranking to docs/leverage.md/.tsv; rerun after names land |
 | run | `bash tools/run.sh` | any command that may print >40 lines |
+| watchdog | `PY tools/watchdog.py --log L --estimate S -- cmd` | every long background run: STALL/SLOW stop of its own pgid, non-zero exit (C0696) |
 | curate | `PY tools/curate.py` | `memory --route\|--reindex`, `rules --reseed\|--demote`, `cookbook --demote`, `claude-md\|card --refresh`, `living-docs --entry`, `how-we-work --retire`; `--dry-run` first |
 | every other tool | `docs/tool-index.md` | generated from `config/tool_dictionary.tsv`; read by need |
 
