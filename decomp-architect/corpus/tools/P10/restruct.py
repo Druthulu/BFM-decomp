@@ -10909,6 +10909,38 @@ def t_pick(ready, busy, j, cap=T_HDR_RECS_CAP):
     return out
 
 
+def t_stack(ready, cap=T_HDR_RECS_CAP):
+    """(pure, T22.c14) The whole-tree units (objs over `cap`) of `ready` that stack into one tree state: file sets pairwise disjoint (each
+    unit planned on the round's base, so disjoint texts compose), in ready order. A unit sharing a file with the stack waits (t_pick)."""
+    out, fs = [], set()
+    for u in ready:
+        if len(u["objs"]) > cap and not (u["files"] & fs):
+            out.append(u)
+            fs |= u["files"]
+    return out
+
+
+def t_stack_judge(us, judge, write, S):
+    """(T22.c14) Batch-and-bisect: the units `us` stacked into one tree state, judged once (`judge` = _t_judge_job: one scratch_cmp,
+    written on IDENTICAL, restored otherwise); IDENTICAL accepts every unit; otherwise the stack splits in halves, each judged the same
+    way (a half written IDENTICAL stays on disk under the next); a lone unit's verdict is its own. [(unit, (v, objs, err, seconds))]."""
+    texts = {}
+    for u in us:
+        texts.update(_t_texts(u["text"]))
+    tag = "s" + hashlib.sha1("|".join(u["tag"] for u in us).encode()).hexdigest()[:6]
+    v, objs, err, dt = judge((texts, tag, write))
+    S["stack calls"] += 1
+    S["stack s"] += dt
+    print(f"group: stack of {len(us)} unit(s) {us[0]['keys'][0]}{' …' if len(us) > 1 else ''}: {objs} objects, {v}, {dt:.0f} s")
+    if len(us) == 1:
+        return [(us[0], (v, objs, err, dt))]
+    if v in ("IDENTICAL", "IDENTICAL-LINKED"):
+        return [(u, (v, len(u["objs"]), f"{err} (stack of {len(us)})", dt / len(us))) for u in us]
+    S["stack bisect"] += 1
+    h = len(us) // 2
+    return t_stack_judge(us[:h], judge, write, S) + t_stack_judge(us[h:], judge, write, S)
+
+
 def t_split(keys, edits):
     """(pure) Bisect a unit judged with 2+ editing keys: (A, B), A the keys up to the first half of the editing keys (edits[i]: key i
     has files), B the rest (planned after A resolves, on the text A left)."""
@@ -11209,6 +11241,26 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
                     elif not write and len(u["objs"]) > T_HDR_RECS_CAP:
                         ready.remove(u)                               # dry run: UNJUDGED, nothing compiled (t_judge)
                         done(u, _t_judge_job((u["text"], u["tag"], write)))
+                st_ = t_stack(ready) if write and not busy else []
+                if len(st_) >= 2:                                     # T22.c14: batch-and-bisect (was: each alone, ~150 s each)
+                    for u in st_:
+                        ready.remove(u)
+                    if JUDGE_STUB is None:
+                        r = subprocess.run(["git", "status", "--porcelain", "--"] + sorted(set().union(*(u["files"] for u in st_))),
+                                           cwd=REPO, capture_output=True, text=True)
+                        dirty = set(t_dirty(r.stdout, written))
+                        for u in [u for u in st_ if u["files"] & dirty]:
+                            for P in u["plans"]:
+                                t_show_plan(P["in_key"], P)
+                                print(f"   refused: uncommitted changes in {sorted(u['files'] & dirty)[:2]} (commit or restore first)")
+                            rc = 2
+                            seqs[u["g"]].popleft()
+                            st_.remove(u)
+                    S["stack"] += 1
+                    S["solo"] += len(st_)
+                    for u, res_ in (t_stack_judge(st_, _t_judge_job, write, S) if st_ else []):
+                        done(u, res_)
+                    continue
                 picks = t_pick(ready, list(busy.values()), max(jobs, 1))
                 for u in picks:
                     ready.remove(u)
@@ -11249,7 +11301,7 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
     typed = S["v IDENTICAL"] + S["v IDENTICAL-LINKED"]
     occ = lambda b, w: f"{b / (w * max(jobs, 1)):.0%}" if w else "-"
     print(f"group: {S['keys']} keys in {len(groups)} group(s), {rnd} round(s); typed {typed}; units judged {S['judged']} "
-          f"(bisects {S['bisect']}, stale {S['stale']}, member-refused {S['refused']}, solo {S['solo']} {S['solo s']:.0f} s, serial {S['serial']} {S['serial s']:.0f} s); plans {S['plans']}")
+          f"(bisects {S['bisect']}, stale {S['stale']}, member-refused {S['refused']}, solo {S['solo']} {S['solo s']:.0f} s, stacks {S['stack']} calls {S['stack calls']} bisects {S['stack bisect']} {S['stack s']:.0f} s, serial {S['serial']} {S['serial s']:.0f} s); plans {S['plans']}")
     print(f"group: wall {wall:.0f} s = {wall / max(S['keys'], 1):.2f} s/key, {wall / typed if typed else 0:.1f} s/typed key; "
           f"plan wall {S['plan wall']:.0f} s (warm {S['warm']:.0f} s) busy {S['plan busy']:.0f} s occupancy {occ(S['plan busy'], S['plan wall'] - S['warm'])}; "
           f"judge wall {S['judge wall']:.0f} s busy {S['judge busy']:.0f} s occupancy {occ(S['judge busy'], S['judge wall'])}; -j {jobs}")
@@ -12078,6 +12130,21 @@ def type_selftest(ok):
         ok("T T22.c12: t_second on a fleet unit: greedy probes on the DIFF objects only; the final fleet-judged; a new DIFF object joins, re-run",
            sec["files"] == {"x.h": "e2"} and sec["kept"] == [e1] and [c for c in calls if c[0] == "fleet"] == [("fleet", "e2")] * 2
            and ("loc", ["build/a.o"]) in calls and ("loc", ["build/a.o", "build/b.o"]) in calls and sec["compiles"] == 4, str(calls) + str(sec))
+        # T22.c14: batch-and-bisect of whole-tree units (a stub judge: DIFFERS when the stacked texts hold `bad`)
+        mk = lambda n, f, t: dict(keys=[f"k{n}"], tag=f"u{n}", text={f: t}, files={f}, objs=set(range(T_HDR_RECS_CAP + 1)))
+        UA, UB, UC, UD = mk("a", "a.h", "ok"), mk("b", "b.h", "ok"), mk("c", "c.h", "bad"), mk("d", "d.h", "ok")
+        UE, US = mk("e", "a.h", "ok"), dict(mk("s", "s.h", "ok"), objs={1})
+        sj, SS = [], collections.Counter()
+        def stub_judge(a):
+            sj.append(sorted(a[0]))
+            return ("DIFFERS" if any("bad" in t for t in a[0].values()) else "IDENTICAL", 9, "", 1.0)
+        out_ = t_stack_judge([UA, UB, UC, UD], stub_judge, True, SS)
+        ok("T T22.c14: batch-and-bisect: a planted bad unit in a stack of 4 is isolated, the 3 good accepted; 5 judges, 2 bisects",
+           [(u["tag"], r[0]) for u, r in out_] == [("ua", "IDENTICAL"), ("ub", "IDENTICAL"), ("uc", "DIFFERS"), ("ud", "IDENTICAL")]
+           and sj == [["a.h", "b.h", "c.h", "d.h"], ["a.h", "b.h"], ["c.h", "d.h"], ["c.h"], ["d.h"]]
+           and SS["stack calls"] == 5 and SS["stack bisect"] == 2, str(sj) + str(out_))
+        ok("T T22.c14: t_stack stacks whole-tree units with disjoint files only (a shared file waits; a local unit is not stacked)",
+           [u["tag"] for u in t_stack([UA, UE, US, UB])] == ["ua", "ub"], str([u["tag"] for u in t_stack([UA, UE, US, UB])]))
         ok("T T22.c11 (4): a tag-form union view (`struct TTyp_LATE *l`, defined after) is a view of its canonical struct",
            t_union_views("TTyp_U", "unkC") == {"l": "TTyp_LATE"}, str(t_union_views("TTyp_U", "unkC")))
         import type_batch as tb

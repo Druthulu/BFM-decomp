@@ -264,6 +264,11 @@ kept, wall, pending).
 - type_batch.py (T22.c14): residue / restamp / check_residue `--only` = the binaries plus every changed non-.c file (a shared
   header is its own census tu; E8's `(u8 *)iVar2` base respell left its 3 raw sites per TPOM header uncovered, 90 in bank401); the
   type_census step may be red before the residue rows (its sites.jsonl feeds them) and is rerun after them (`type_census_res`, rc 0).
+- Batch-and-bisect of whole-tree units (T22.c14, `t_stack`, `t_stack_judge`): at --write, with nothing in flight, the ready units over
+  T_HDR_RECS_CAP objects whose file sets are pairwise disjoint (each planned on the round's base) are stacked into one tree state and
+  judged by one scratch_cmp; IDENTICAL accepts them all (written), else the stack splits in halves and recurses; a lone unit's verdict
+  is its own (DIFFERS -> the serial t_second as before). The member-refused and stale filters run first. Group line: `stacks N calls
+  N bisects N s` (was: each alone, ~150 s per 4,284-object unit).
 
 ## Pilot (T15.c3, md_SC02_009, 51 keys = sources.tsv's 50 + `guess_g_BoxHitNormalX@md_SC02_009`)
 - typed 17 (IDENTICAL; the field unit func_801E5338:a1 through scratch_cmp, 4284 objects), pending 34, wall 0, no real
@@ -281,4 +286,5 @@ KEPT row; (d2) every candidate DIFFERS -> WALL-PENDING naming object, function+o
 (assembled objects through `T_OBJ_STUB`). T22.c8: one test per fix E1-E6 (fixture `t8_types.h`: a union member with views).
 T22.c11 (fixture `t11_types.h`): E7 leaves and owned variants (2), E8 member chain (4: uses kept / pending, field key on a raw
 holder, word cast dropped), a tag-form union view, type_batch.decl_respell. T22.c12: alias use respelled, refused member pends,
-t_member_blame, t_err_obj, t_second fleet-localized (5).
+t_member_blame, t_err_obj, t_second fleet-localized (5). T22.c14: a planted bad unit in a stack of 4 isolated (5 judges,
+2 bisects); t_stack's disjoint-file rule.
