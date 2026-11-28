@@ -1,5 +1,5 @@
 # Journal records -- rebuilt by tools/records.py index; one line per outcome
-# filed through: 2026-11-28T06:35:25.312Z
+# filed through: 2026-11-28T07:20:42.994Z
 # id | date | kind | status | topic | first sentence | entry
 R1 | 2026-11-05 | finding | in force | T11 coder routing: DeepSeek cracks, in-house banks | T11 banks run on one in-house coder, with every DeepSeek cracking lane idle until the bank commits. | .claude-state/journal/2026-11-05.md#183347-014r-claude-record
 R2 | 2026-11-05 | finding | in force | DeepSeek learning mode in T11 | DeepSeek's re-entry into learning mode is earned friction, not a PA3 bug. | .claude-state/journal/2026-11-05.md#195407-017r-claude-record
@@ -295,3 +295,8 @@ R291 | 2026-11-27 | finding | in force | Phase 3.45 absorption waves | T22.c13 (
 R292 | 2026-11-27 | open | in force | Phase 3.45 absorption waves | The expert's pace report after the first memo batch, and whether the unk78 and unk178 retypes go ID… | .claude-state/journal/2026-11-27/215535-044r-claude-record.md
 R293 | 2026-11-27 | finding | in force | Phase 3.45 absorption waves | A `+N -N` line on generated tables in the feed is usually row renumbering from a regeneration, not… | .claude-state/journal/2026-11-27/235110-048r-claude-record.md
 R294 | 2026-11-27 | finding | in force | Phase 3.45 absorption waves | T22.c14 landed c12's alias respell, member-once memo and localized second attempt (790f53676a). | .claude-state/journal/2026-11-27/235110-048r-claude-record.md
+R295 | 2026-11-28 | decision | in force | Phase 3.45 absorption waves | T22 was steered now, not later. | .claude-state/journal/2026-11-28/003637-070r-claude-record.md
+R296 | 2026-11-28 | decision | in force | Phase 3.45 absorption waves | Two card lines in HOW_WE_WORK.md ## Developer: "Make the smartest choice possible": the most effici… | .claude-state/journal/2026-11-28/003637-070r-claude-record.md
+R297 | 2026-11-28 | finding | in force | Phase 3.45 absorption waves | Many binaries is normal for an overlay-loading PS1 game. | .claude-state/journal/2026-11-28/003637-070r-claude-record.md
+R298 | 2026-11-28 | finding | in force | Phase 3.45 absorption waves | commit 5afa8512de again swept the loop's journal files (2026-11-26.md, TOPICS.md) despite `git rese… | .claude-state/journal/2026-11-28/003637-070r-claude-record.md
+R299 | 2026-11-28 | open | in force | Phase 3.45 absorption waves | Timings from the batch-and-bisect, narrowed-check, baseline-reuse and type_census speed-ups -> T22… | .claude-state/journal/2026-11-28/003637-070r-claude-record.md
