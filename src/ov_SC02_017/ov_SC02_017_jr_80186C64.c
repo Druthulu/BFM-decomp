@@ -2853,7 +2853,7 @@ extern void func_80181604(s32 param_1);
 extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern u8 D_8018E328[];
 extern void (*D_8018E52C[])(void);
-extern void func_80181974(void *a0);
+extern void func_80181974(Unkstruct_80126B58 *a0);
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_8001D0E8(s32 a0, s32 a1, s32 a2);

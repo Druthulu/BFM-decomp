@@ -1041,7 +1041,7 @@ extern s32 func_80143C74(s32 a0, s32 a1);
 extern void func_80143C98(Unkstruct_80126B58 *a0);
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
 extern void func_80143D28(s32 param_1);
-extern void func_80143E68(void *a0);
+extern void func_80143E68(Unkstruct_80126B58 *a0);
 extern void func_80143EA4(void);
 extern void func_80143EAC(void);
 extern void func_80143EB4(void);
@@ -5145,7 +5145,7 @@ extern s32 func_8014D738(void);
 extern void func_8015C714(void *a0);
 extern s32  func_80161208(void *a0);
 extern void guess_SetState(s32 *a0, s16 a1);
-extern void func_8015F00C(s32 *a0);
+extern void func_8015F00C(Unkstruct_80126B58 *a0);
 
 void func_80160534(u8 *p) {
 

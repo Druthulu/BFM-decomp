@@ -818,7 +818,7 @@ extern void guess_EaseToSavedPosThenNextStep_4(s32 a0);
 extern void func_8015327C(s32 a0);
 extern void func_80153204(s32 *a0);
 extern void (*D_80184BBC[])(void);
-extern void func_80153320(void *a0);
+extern void func_80153320(Unkstruct_80126B58 *a0);
 extern void func_801533A4(s32 a0);
 extern void func_8015335C(s32 a0);
 extern void func_80153410(s32 *a0);
@@ -1009,7 +1009,7 @@ extern s32 func_8016158C(void *a0);
 extern void func_8015BE04(s32 *a0);
 extern void func_80157BC8(s32 a0);
 extern void func_80157CCC(s32 a0);
-extern void func_80157DC4(void *a0);
+extern void func_80157DC4(Unkstruct_80126B58 *a0);
 extern void func_80157FC4(Unkstruct_80126B58 *a0);
 extern void func_80157D74(u16 *a0);
 extern void (*D_80185124[])(void);
@@ -3019,7 +3019,7 @@ extern s32 func_8014D738(void);
 extern void func_8015C714(void *a0);
 extern s32  func_80161208(void *a0);
 extern void guess_SetState(s32 *a0, s16 a1);
-extern void func_8015F00C(s32 *a0);
+extern void func_8015F00C(Unkstruct_80126B58 *a0);
 
 void func_80160534(u8 *p) {
 

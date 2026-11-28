@@ -2,8 +2,8 @@
  * exemplar src/ov_SC07_007/ov_SC07_007_jr_8017BEBC.c:6444 · rank 3/3 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0
  * rank 1 src/ov_SC03_093/ov_SC03_093_jr_8015AE2C.c:1772 rejected by type_census --check
  * rank 2 src/ov_SC03_112/ov_SC03_112_jr_8015C32C.c:4798 rejected by ov_SC03_093 */
-void SHARED_FN(void *a0) {
+void SHARED_FN(Unkstruct_80126B58 *a0) {
 
     extern void (*D_801886E8[])(void);
-    D_801886E8[((Unkstruct_80126B58 *)a0)->unk2.u]();
+    D_801886E8[a0->unk2.u]();
 }

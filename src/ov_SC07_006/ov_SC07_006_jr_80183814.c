@@ -3182,7 +3182,7 @@ extern s32 func_8017CEB8(u8 *a0);
 extern s32 func_800D1EBC(void);
 extern void func_8017CF34(void);
 extern void func_8017D0F4(void *a0);
-extern void func_8017D868(void *a0);
+extern void func_8017D868(Unkstruct_80126B58 *a0);
 
 /*
  * func_80183814  --  ov_SC07_006 (jr / 21-case jump-table state machine), 5,122 ins.

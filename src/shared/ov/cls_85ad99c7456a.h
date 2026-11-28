@@ -15,19 +15,19 @@
 void SHARED_FN(int param_1)
 {
     UVec_8017EA1C_8017DA78 v;
-    int p;
+    RenderHead *p;
     short ang;
     int siz;
     int wid;
     int col;
 
-    p = ((Unkstruct_80126B58 *)param_1)->unk20.val;
+    p = ((Unkstruct_80126B58 *)param_1)->unk20.h;
     ang = *(unsigned short *)(param_1 + 0x2c) + 0x40;
     *(unsigned short *)(param_1 + 0x2c) = ang;
     v.unk0.v1.unk4 = rsin(ang) / 256;
     v.unk0.v1.unk2 = 0;
     v.unk0.v1.unk0 = 0;
-    func_800139C8(*(short *)(p + 0x12), &v, &v);
+    func_800139C8(p->unk10.w.unk12.s, &v, &v);
 
     *(unsigned short *)(param_1 + 6) = *(unsigned short *)(param_1 + 0x12) + v.unk0.v1.unk0;
     *(unsigned short *)(param_1 + 0xe) = *(unsigned short *)(param_1 + 0x1a) + v.unk0.v1.unk4;
@@ -35,14 +35,14 @@ void SHARED_FN(int param_1)
     siz = *(unsigned short *)(param_1 + 0x2e) + 0x10;
     *(unsigned short *)(param_1 + 0x2e) = siz;
 
-    wid = *(unsigned short *)(p + 0x1a) + siz;
-    *(unsigned short *)(p + 0x1a) = wid;
-    *(unsigned short *)(p + 0x18) = wid;
+    wid = *(unsigned short *)((u8 *)p + 0x1a) + siz;
+    *(unsigned short *)((u8 *)p + 0x1a) = wid;
+    *(unsigned short *)((u8 *)p + 0x18) = wid;
 
-    col = *(unsigned char *)(p + 0x26) - 4;
-    *(unsigned char *)(p + 0x26) = col;
-    *(unsigned char *)(p + 0x25) = col;
-    *(unsigned char *)(p + 0x24) = col;
+    col = *(unsigned char *)((u8 *)p + 0x26) - 4;
+    *(unsigned char *)((u8 *)p + 0x26) = col;
+    *(unsigned char *)((u8 *)p + 0x25) = col;
+    *(unsigned char *)((u8 *)p + 0x24) = col;
 
     if (guess_TickWaitTimer_2(param_1) != 0) {
         ((void (*)(int))func_801292C8)(param_1);

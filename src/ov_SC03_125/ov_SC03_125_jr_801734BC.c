@@ -1832,7 +1832,7 @@ extern void func_8016BF34(void *a0);
 extern void func_8016BFD0(s32 a0, s32 a1, s32 a2, s32 a3, void *a4);
 extern s32 D_801C3480;
 extern void (*D_80186FE8[])(void);
-extern void func_8016C14C(void *a0);
+extern void func_8016C14C(Unkstruct_80126B58 *a0);
 extern s32 guess_FadeOutColorPair(s32 a0, s32 a1, s32 a2, s32 a3);
 extern u8 D_801C34FC[];
 extern u8 D_801C3504[];
