@@ -150,7 +150,9 @@ class Batch:
             self.r22("r22_decl")
             if not self.sig_gate("_decl"):
                 raise Red(f"sig_check_decl: rc 1 after the DECL-PARAM round (new DECL-PARAM {self.info['new DECL-PARAM'][0]})")
-        self.run("type_census", [PY, "tools/type_census.py", "-j", "16", "--check", "--check-structs", "--check-casts", "--residue", "--sites"])
+        tcmd = [PY, "tools/type_census.py", "-j", "16", "--check", "--check-structs", "--check-casts", "--residue", "--sites"]
+        # T22.c14: rc 1 allowed here (sites.jsonl is the residue step's input); a red census is rerun after restamp and must be 0
+        rc_tc, _ = self.run("type_census", tcmd, ok_rc=(0, 1))
         self.run("st_write", [PY, "tools/struct_twins.py", "--write"])
         # every batch (C0689): a src-only batch also moves types (a member insertion, a typedef alias between programs)
         rc, _ = self.run("ghidra_check", [PY, "tools/ghidra_types.py", "--check"], ok_rc=(0, 1))
@@ -162,13 +164,18 @@ class Batch:
         self.run("lever", [PY, "tools/lever_census.py", "--check", "--strict", "--residue", "config/lever_residue.tsv", "-j", "16", "--quiet"])
         bins = self.bins(ch)
         self.info["binaries"] = [str(len(bins))]
+        # T22.c14: a changed shared header is its own census tu (`src/shared/ov/cls_<h>.h`): never matched by a binary dir (was: its
+        # respelled raw sites, E8's `(u8 *)iVar2` base, unseen by residue/check_residue and uncovered in type_census)
+        only = bins + sorted(f for f in ch if not f.endswith(".c"))
         res = a.label + "-res"
-        self.run("residue", R + ["--rung", "S", "--residue", "--forms", "P,I,X,M", "--only", *bins, "--label", res])
-        self.run("restamp", R + ["--rung", "S", "--residue", "--restamp", "--forms", "P,I,X,M", "--only", *bins, "--label", res])
-        _, out = self.run("check_residue", R + ["--check-residue", "--forms", "P,I,X,M", "--only", *bins])
+        self.run("residue", R + ["--rung", "S", "--residue", "--forms", "P,I,X,M", "--only", *only, "--label", res])
+        self.run("restamp", R + ["--rung", "S", "--residue", "--restamp", "--forms", "P,I,X,M", "--only", *only, "--label", res])
+        _, out = self.run("check_residue", R + ["--check-residue", "--forms", "P,I,X,M", "--only", *only])
         m = re.search(r"uncovered (\d+) sites", out)
         if not m or m.group(1) != "0":
             raise Red(f"check_residue: {m.group(0) if m else 'no uncovered line'}")
+        if rc_tc:
+            self.run("type_census_res", tcmd)                            # T22.c14: the census gate, after the residue rows
         _, out = self.run("after_sources", [PY, "tools/struct_twins.py", "--sources", "--check"])
         self.info["sources after"] = [l for l in out.splitlines() if " cast sites " in l][:1]
         rc, out = self.run("gate", [PY, "tools/struct_twins.py", "--gate", "--write-ratchet", "-j", "16"], ok_rc=(0, 1))

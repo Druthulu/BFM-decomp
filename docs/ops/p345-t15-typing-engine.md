@@ -261,6 +261,9 @@ kept, wall, pending).
   before the refusal (`member-refused` count in the group line).
 - `t_second` on a fleet unit (`t_fleet`: > T_HDR_RECS_CAP objects): greedy probes compile only the DIFF objects (`t_err_obj`,
   `judge_files(objs=)`), the final candidate fleet-judged; a fleet DIFF on a new object joins and re-runs (`T_SECOND_ROUNDS` 3).
+- type_batch.py (T22.c14): residue / restamp / check_residue `--only` = the binaries plus every changed non-.c file (a shared
+  header is its own census tu; E8's `(u8 *)iVar2` base respell left its 3 raw sites per TPOM header uncovered, 90 in bank401); the
+  type_census step may be red before the residue rows (its sites.jsonl feeds them) and is rerun after them (`type_census_res`, rc 0).
 
 ## Pilot (T15.c3, md_SC02_009, 51 keys = sources.tsv's 50 + `guess_g_BoxHitNormalX@md_SC02_009`)
 - typed 17 (IDENTICAL; the field unit func_801E5338:a1 through scratch_cmp, 4284 objects), pending 34, wall 0, no real
