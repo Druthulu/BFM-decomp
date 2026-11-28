@@ -1720,7 +1720,7 @@ extern Blk20 D_800AE620;
 extern s32  RotMatrixX(s32 a0, void *a1);
 extern void func_80168664(void *arg0);
 extern void (*D_80185180[])(void);
-extern void func_80168744(void *a0);
+extern void func_80168744(Unkstruct_80126B58 *a0);
 extern void func_80168BDC(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_801687CC(s32 a0);
 extern void func_80168780(s32 a0);
@@ -2514,7 +2514,7 @@ s32 func_80174474(void *a0) {
 
 #include "../shared/ov/func_80174774.h"
 
-extern s32 func_801747CC(void *a0);
+extern s32 func_801747CC(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80174784.h"
 
 #define SHARED_FN func_801747AC

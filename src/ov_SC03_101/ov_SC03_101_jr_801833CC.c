@@ -2730,7 +2730,7 @@ extern s32 func_8012B70C(s16 *a0, s16 *a1);
 extern void func_8017F8EC(s32 a0);
 extern void func_8017F9C8(void *a0);
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
-extern void func_8017F9D0(s32 arg0);
+extern void func_8017F9D0(Unkstruct_801202A0 *arg0);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_8017FA88(s32 a0);
 extern s32 func_8012CBA4(s32 a0);

@@ -975,7 +975,7 @@ extern s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3);
 extern u32 func_801571C4(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, u16 a10, s32 a11, s32 a12);
 extern void func_801575E4(void *a0);
 extern void func_801574DC(s32 *a0);
-extern void func_80157544(void *a0);
+extern void func_80157544(Unkstruct_80126B58 *a0);
 extern void (*D_8018042C[])(void);
 extern s32 func_8014CC28(s32 a0);      /* defined  */
 extern s32 func_8014F3E8(s32 a0);      /* declared */
@@ -2371,7 +2371,7 @@ extern void func_8017427C(void);
 extern void func_80174318(u8 *a0);
 extern void func_801742E0(u8 *a0);
 extern void func_80174354(void);
-extern s32 func_80174384(void *a0);
+extern s32 func_80174384(Unkstruct_80126B58 *a0);
 extern void func_8017435C(void);
 extern void func_801743F0(u8 *a0);
 extern void func_801743C0(u8 *a0);
@@ -2400,7 +2400,7 @@ extern void func_80174714(void);
 extern s32 func_80174754(void);
 extern s16 func_80174764(void);
 extern s16 func_80174774(void);
-extern s32 func_801747CC(void *a0);
+extern s32 func_801747CC(Unkstruct_80126B58 *a0);
 extern void func_80174784(void);
 extern s32 func_801747AC(s32 a0);
 extern s32 func_80174808(u8 *a0);

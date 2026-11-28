@@ -2699,7 +2699,7 @@ extern void func_801819C4(void);
 extern s32 func_80181698(s32 a0);
 extern s32 func_801816DC(void);
 extern void (*D_8018DDA0[])(void);
-extern void func_80181700(void *a0);
+extern void func_80181700(Dst *a0);
 extern void func_801819EC(void);
 extern s32 func_8018173C(s32 a0);
 extern void (*D_8018DDA8[])(void);
