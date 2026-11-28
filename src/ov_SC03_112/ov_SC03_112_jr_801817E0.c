@@ -2684,7 +2684,7 @@ extern u32 func_8017E654(s16 *param_1, s16 *param_2, s16 *param_3);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void func_8017E950(int param_1);
 extern void (*D_801896A4[])(void);
-extern void func_8017EBA8(void *a0);
+extern void func_8017EBA8(Unkstruct_80126B58 *a0);
 extern s32 func_8017F30C(void);
 extern void (*D_80189708[])(void);
 extern void func_8017F3B8(Unkstruct_80126B58 *a0);

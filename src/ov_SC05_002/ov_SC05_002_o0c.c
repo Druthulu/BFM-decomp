@@ -527,7 +527,7 @@ extern void func_80131EE4(void);
 extern void (*D_80180750[])(void);
 extern void func_80131EEC(Unkstruct_80126B58 *a0);
 extern void (*D_80180798[])(void);
-extern void func_80131F28(void *a0);
+extern void func_80131F28(Unkstruct_80126B58 *a0);
 extern void (*D_801807A0[])(void);
 extern void func_80131F64(void *a0);
 extern void (*D_801807A8[])(void);
