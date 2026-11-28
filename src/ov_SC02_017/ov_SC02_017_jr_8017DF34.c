@@ -1365,7 +1365,7 @@ extern void func_8016004C(s32 a0);
 extern void func_8015FF20(void *param_1);
 extern void func_801601AC(s32 *a0);
 extern void func_801600D0(s32 *a0);
-extern void func_80160138(s32 *a0);
+extern void func_80160138(Unkstruct_80126B58 *a0);
 extern void func_80160104(s32 *a0);
 extern void func_80160174(s32 *a0);
 extern void func_801601E4(s32 *a0);
@@ -1373,7 +1373,7 @@ extern void func_80160244(s32 *a0);
 extern void func_8016032C(void);
 extern void func_80160410(s32 *a0);
 extern void func_80160334(s32 *a0);
-extern void func_8016039C(s32 *a0);
+extern void func_8016039C(Unkstruct_80126B58 *a0);
 extern void func_80160368(s32 *a0);
 extern void func_801603D8(s32 *a0);
 extern u8 guess_g_RumblePatternShort; // Names ledger: config/names.tsv guess_g_RumblePatternShort
@@ -6955,7 +6955,7 @@ void func_8018495C(void *a0)
 
 extern u32 D_801D0D78[];
 extern s32 func_8012C044(s32 a0);
-extern void func_80185EE4(s32 a0);
+extern void func_80185EE4(Unkstruct_801202A0 *a0);
 
 void func_80184B18(s32 a0) {
     s32 *s0 = (s32 *)a0;
@@ -7580,7 +7580,7 @@ void func_80185768(s32 param_1) {
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 arg0);
 extern void func_80130D48(s32 arg0);
-extern void func_80185EE4(s32 a0);
+extern void func_80185EE4(Unkstruct_801202A0 *a0);
 
 void func_801857C4(s32 a0)
 {
@@ -7653,7 +7653,7 @@ void func_8018583C(s32 param_1) {
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 arg0);
 extern void func_80130D48(s32 arg0);
-extern void func_80185EE4(s32 a0);
+extern void func_80185EE4(Unkstruct_801202A0 *a0);
 
 void func_8018590C(s32 a0)
 {

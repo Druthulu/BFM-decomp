@@ -3071,7 +3071,7 @@ extern void guess_SetLocalVelocity(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 func_8012CBF4(int);
 extern s32 guess_SpawnActorType1C(s32 arg0, s32 arg1);
-extern void func_8018294C(void *a0);
+extern void func_8018294C(Unkstruct_801202A0 *a0);
 
 extern char D_8018AA8C[];
 extern char D_801AFF18[];

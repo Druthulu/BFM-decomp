@@ -2414,7 +2414,7 @@ extern void func_800D1FC8(s32 a0, s32 a1);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
-extern void func_80166618(void *a0);
+extern void func_80166618(Unkstruct_80126B58 *a0);
 extern void func_80166654(void *a0);
 extern void func_801678B4(Unkstruct_80126B58 *a0);
 extern void func_80167A9C(void *a0);

@@ -1308,7 +1308,7 @@ extern void func_8015EEE0(void *arg0);
 extern void func_8015EF9C(void);
 extern void func_8015F080(s32);
 extern void func_8015EFA4(s32 *a0);
-extern void func_8015F00C(s32 *a0);
+extern void func_8015F00C(Unkstruct_80126B58 *a0);
 extern void func_8015EFD8(s32 *a0);
 extern void func_8015F048(s32 a0);
 extern void func_8015F080(s32 a0);
@@ -4183,7 +4183,7 @@ void func_8017EC70(void *a0) {
 
 
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
-extern void func_8017F104(s32 *a0);
+extern void func_8017F104(Unkstruct_80126B58 *a0);
 extern void func_8017F120(s32 *a0);
 extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
 extern s32 guess_FreeSmallObject(u8 *a0);

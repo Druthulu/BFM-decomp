@@ -3145,7 +3145,7 @@ extern s32 func_8012CBA4(s32 a0);
 extern s32 guess_SpawnActorType1C(s32 a0, s32 a1);
 extern void func_80182FD0(s32 a0);
 extern void func_80182E30(short*);
-extern void func_8018294C(void*);
+extern void func_8018294C(Unkstruct_801202A0 *);
 extern u8 D_8018AB10[];
 
 void func_801824D0(int param_1)

@@ -542,7 +542,7 @@ extern void func_80131F64(void *a0);
 extern void (*D_801846B0[])(void);
 extern void func_80131FA0(void *a0);
 extern void (*D_801846B8[])(void);
-extern void func_80131FDC(void *a0);
+extern void func_80131FDC(Unkstruct_80126B58 *a0);
 extern void func_801320D0(void);
 extern void guess_InitModelObject(int, int);
 extern int D_80184660;

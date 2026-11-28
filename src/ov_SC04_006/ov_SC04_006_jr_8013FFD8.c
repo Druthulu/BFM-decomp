@@ -753,7 +753,7 @@ extern void func_8016A8FC(s32 a0);                        /* match-first, arity 
 extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);                /* match-first, arity 2 */
 extern s32 func_8015E1B8(s32 a0);                        /* match-first, arity 1 */
 extern s32 func_8015EE08(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
-extern s32 func_8015F7D4(s32 a0);                        /* match-first, arity 1 */
+extern s32 func_8015F7D4(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
 extern s32 func_80160B34(s32 a0);                        /* match-first, arity 1 */
 extern void func_80165140(s32 a0);                        /* match-first, arity 1 */
 extern void func_80161CD0(s32 a0, s32 a1);                /* match-first, arity 2 */

@@ -3488,7 +3488,7 @@ void func_8017EE14(void *a0) {
 #include "common.h"
 
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
-extern void func_8017F2A8(s32 *a0);
+extern void func_8017F2A8(Unkstruct_80126B58 *a0);
 extern void func_8017F2C4(s32 *a0);
 extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
 extern s32 guess_FreeSmallObject(u8 *a0);

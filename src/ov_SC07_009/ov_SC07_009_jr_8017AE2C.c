@@ -1273,7 +1273,7 @@ extern void func_8015E018(Unkstruct_80126B58 *param_1);
 extern int func_8015E0D4(int a0);
 extern void func_8015E22C(s32 a0);
 extern void func_8015E150(s32 *a0);
-extern s32 func_8015E1B8(s32 a0);
+extern s32 func_8015E1B8(Unkstruct_80126B58 *a0);
 extern void func_8015E184(s32 *arg0);
 extern void func_8015E22C(s32);
 extern void func_8015E1F4(s32 a0);

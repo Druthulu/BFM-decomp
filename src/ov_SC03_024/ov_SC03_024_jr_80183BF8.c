@@ -5265,7 +5265,7 @@ void func_80186A58(void *a0)
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern s32 func_80132EF4(s32 a0, s32 a1);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
-    extern void func_80186C20(void *a0);
+    extern void func_80186C20(Unkstruct_801202A0 *a0);
     extern s32 rand(void);
     extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
     extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
@@ -5425,7 +5425,7 @@ void func_80186D10(void *a0)
 #include "common.h"
 
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern void func_80186C20(void *a0);
+extern void func_80186C20(Unkstruct_801202A0 *a0);
 
 void func_80186E08(void *a0)
 {

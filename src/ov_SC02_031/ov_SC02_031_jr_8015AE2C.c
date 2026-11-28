@@ -756,7 +756,7 @@ extern void func_80151F38(s32 *a0);
 extern void func_801553C0(s32 a0);
 extern void func_80153C18(void);
 extern void (*D_801869B4[])(void);
-extern void func_80152058(void *a0);
+extern void func_80152058(Unkstruct_80126B58 *a0);
 extern void func_801520DC(s32 a0);
 extern void func_80152094(s32 a0);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
@@ -1791,7 +1791,7 @@ extern s32 func_8015B950(s32 arg0);
 
 #include "../shared/ov/func_8015BF48.h"
 
-extern void func_8015BFF4(void *a0);
+extern void func_8015BFF4(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8015BF7C.h"
 
 #include "../shared/ov/func_8015BFB0.h"

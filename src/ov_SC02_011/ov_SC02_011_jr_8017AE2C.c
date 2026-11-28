@@ -5360,7 +5360,7 @@ void func_8017EB3C(void *a0) {
 
 
 extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
-extern void func_8017FA94(void *a0, s32 a1, s32 a2);
+extern void func_8017FA94(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 
 void func_8017ECB0(void *a0) {
     s32 *a2 = CAST_SIGN(s32 *, (s32)a0, 0x20);

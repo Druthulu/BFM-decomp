@@ -1736,7 +1736,7 @@ extern void func_80168AE4(s32 a0);
 extern void func_800D2318(s32 *p);
 extern void func_80168BDC(s32 param_1, s32 param_2, s32 param_3, s32 param_4);
 extern void (*D_80184E64[])(void);
-extern void func_80168D58(void *a0);
+extern void func_80168D58(Unkstruct_80126B58 *a0);
 extern void func_80168D94(int a0);
 extern void func_80168F40(void *arg0);
 extern void func_80168EC4(s32 a0);
@@ -2402,7 +2402,7 @@ void func_80172CA0(void *a0) {
 
 #include "../shared/ov/func_80172D60.h"
 
-extern s32 func_80172DAC(void *a0);
+extern s32 func_80172DAC(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80172D68.h"
 
 

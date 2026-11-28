@@ -1247,7 +1247,7 @@ extern int func_8015E0D4(int);
 extern void guess_SetTexAnimAndReleaseGrab(s32 a0);
 extern void func_8015DB6C(s32 a0);
 extern void func_8015DA90(s32 *a0);
-extern void func_8015DAF8(s32 *a0);
+extern void func_8015DAF8(Unkstruct_80126B58 *a0);
 extern void func_8015DB6C(s32);
 extern void func_8015DB34(s32 a0);
 extern void func_8015DCB8(Unkstruct_80126B58 *a0);
@@ -4977,7 +4977,7 @@ extern void func_8013B7AC(s32 a0);
 extern s32 func_8012BD14(s32 a0);
 extern s32 func_80183B98(s32 a0);
 extern void func_80183BF0(s32 a0, s32 a1);
-extern void func_80183C3C(s32 a0, s32 a1);
+extern void func_80183C3C(VECTOR *a0, s32 a1);
 
 void func_801839C4(s32 a0) {
 
@@ -5066,7 +5066,7 @@ s32 func_80183B98(s32 arg0) {
 }
 
 
-extern void func_80183C3C(s32 a0, s32 a1);
+extern void func_80183C3C(VECTOR *a0, s32 a1);
 extern void func_80183C80(s32 a0, s32 a1, s32 a2);
 
 void func_80183BF0(s32 a0, s32 a1) {
@@ -5204,7 +5204,7 @@ void func_80183EC4(s32 a0)
     extern s32 func_8012CBF4(s32 a0);
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
     extern s32  func_80184A04(s32 arg0);
-    extern s32  func_80184958(s32 a0);
+    extern s32  func_80184958(Unkstruct_801202A0 *a0);
     extern s32 func_8012BE54(s32 a0);
 
     s32 sp10[2];

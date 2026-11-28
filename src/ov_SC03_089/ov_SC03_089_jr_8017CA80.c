@@ -5009,7 +5009,7 @@ extern void func_8013B7AC(s32 a0);
 extern s32 func_8012BD14(s32 a0);
 extern s32 func_80183EBC(s32 a0);
 extern void func_80183F14(s32 a0, s32 a1);
-extern void func_80183F60(s32 a0, s32 a1);
+extern void func_80183F60(VECTOR *a0, s32 a1);
 
 void func_80183CE8(s32 a0) {
 
@@ -5220,7 +5220,7 @@ void func_801841E8(s32 a0)
     extern s32 func_8012CBF4(s32 a0);
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
     extern s32  func_80184D28(s32 arg0);
-    extern s32  func_80184C7C(s32 a0);
+    extern s32  func_80184C7C(Unkstruct_801202A0 *a0);
     extern s32 func_8012BE54(s32 a0);
 
     s32 sp10[2];

@@ -1,7 +1,7 @@
 /* func_8017C814 — shared body (overlay slot 0x80128158, h_exact 72996053). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
-extern void func_8017D5F8(void *a0, s32 a1, s32 a2);
+extern void func_8017D5F8(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 void func_8017C814(void *a0) {
     s32 *a2 = *(s32 **)((s32)a0 + 0x20);
     s16 sum;

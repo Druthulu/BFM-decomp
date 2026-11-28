@@ -3509,7 +3509,7 @@ void func_8017E0F4(void *a0)
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern s32 func_80132EF4(s32 a0, s32 a1);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
-    extern void func_8017E2BC(void *a0);
+    extern void func_8017E2BC(Unkstruct_801202A0 *a0);
     extern s32 rand(void);
     extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
     extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
@@ -3642,7 +3642,7 @@ void func_8017E3AC(void *a0)
 
 
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern void func_8017E2BC(void *a0);
+extern void func_8017E2BC(Unkstruct_801202A0 *a0);
 
 void func_8017E4A4(s32 a0) {
     CAST_WIDTH(s32, a0, 8) += ((Unkstruct_801202A0 *)a0)->unk14.val;

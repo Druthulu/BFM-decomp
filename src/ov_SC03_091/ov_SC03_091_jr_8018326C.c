@@ -2629,7 +2629,7 @@ extern void func_8017BEB4(void);
 extern void (*D_8019042C[])(void);
 extern void func_8017C8B8(void *a0);
 extern void (*D_80190484[])(void);
-extern void func_8017CD10(void *a0);
+extern void func_8017CD10(Unkstruct_80126B58 *a0);
 extern void (*D_80190498[])(void);
 extern void func_8017D33C(void *a0);
 extern void (*D_801904AC[])(void);
@@ -3385,7 +3385,7 @@ extern void func_8013B7AC(s32 a0);
 extern s32 func_8012BD14(s32 a0);
 extern s32 func_80184A40(s32 a0);
 extern void func_80184A98(s32 a0, s32 a1);
-extern void func_80184AE4(s32 a0, s32 a1);
+extern void func_80184AE4(VECTOR *a0, s32 a1);
 
 void func_8018486C(s32 a0) {
 
@@ -3475,7 +3475,7 @@ s32 a0;
 }
 
 
-extern void func_80184AE4(s32 a0, s32 a1);
+extern void func_80184AE4(VECTOR *a0, s32 a1);
 extern void func_80184B28(s32 a0, s32 a1, s32 a2);
 
 void func_80184A98(s32 a0, s32 a1)
@@ -3618,7 +3618,7 @@ void func_80184D6C(s32 a0)
     extern s32 func_8012CBF4(s32 a0);
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
     extern s32  func_801858AC(void);
-    extern s32  func_80185800(s32 a0);
+    extern s32  func_80185800(Unkstruct_801202A0 *a0);
     extern s32 func_8012BE54(s32 a0);
 
     s32 sp10[2];
