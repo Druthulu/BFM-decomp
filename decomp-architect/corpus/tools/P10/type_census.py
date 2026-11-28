@@ -2054,6 +2054,12 @@ def selftest():
                    and check_casts_verdict(z, [site], row, [], set())[0] == 0))
     checks.append(("check-casts macro unbacked", check_casts_verdict(z, [site], {}, [], set()) [0] == 1 and "(unbacked 1)" in check_casts_verdict(z, [site], {}, [], set())[1]))
     checks.append(("check-casts macro wrong class", "(unbacked 1)" in check_casts_verdict(z, [site], wrong, [], set())[1]))
+    # T22.c15: a rung-T second attempt's kept site backs the macro (same class and off, same base or line); another off or a DIFF row does not
+    trow = lambda off, v: {("T", "src/ov_TEST/k.c", "type:src/ov_TEST/k.c:g:a0"): dict(tu="src/ov_TEST/k.c", fn="g", verdict=v, kept_sites=[
+        dict(form="P", line=9, base="param:a0", off=off, verdict="KEPT(SCHED-ALIAS)")])}
+    checks.append(("check-casts macro backed by a rung-T kept site", check_casts_verdict(z, [site], trow(4, "IDENTICAL"), [], set())[0] == 0
+                   and "(unbacked 1)" in check_casts_verdict(z, [site], trow(8, "IDENTICAL"), [], set())[1]
+                   and "(unbacked 1)" in check_casts_verdict(z, [site], trow(4, "DIFFERS"), [], set())[1]))
     lie = [dict(callee="func_80001000", defined_in="src/ov_TEST/k.c", kind="arity")]
     rl1, ll1 = check_casts_verdict(z, [], {}, lie, {("func_80001000", "src/ov_TEST/k.c", "arity")})
     rl0, ll0 = check_casts_verdict(z, [], {}, lie, set())
@@ -2208,8 +2214,10 @@ def check_casts_verdict(raw_by_form, macro_sites, latest, lying_rows, exceptions
     """(rc, line) — rc 1 iff any raw form > 0, any macro site unbacked, or any lying row not ledgered in the exceptions TSV.
     P39 T10 (--residue): `uncovered` {form: n} — the line adds `(uncovered P=…)` and the rc tests uncovered instead of raw.
     3.44 T5: a RET-VIEW site is backed only by a `ret_views` {(callee, view)} row (default: config/ret_view_casts.tsv).
-    3.44 T6: a KR-VIEW site only by a `kr_views` {callee} row (default: config/kr_view_casts.tsv)."""
+    3.44 T6: a KR-VIEW site only by a `kr_views` {callee} row (default: config/kr_view_casts.tsv).
+    T22.c15: a memory macro is backed by a KEPT(<class>) entry of its body's latest rung-S row, or of an IDENTICAL rung-T row's kept_sites."""
     unbacked = 0
+    t_kept = None
     for s in macro_sites:
         if s["cls"] == RET_VIEW:
             if ret_views is None:
@@ -2234,6 +2242,17 @@ def check_casts_verdict(raw_by_form, macro_sites, latest, lying_rows, exceptions
                     ok = True
                 if ok:
                     break
+        if not ok:      # T22.c15: a rung-T second attempt's kept site (restruct type_sources: KEPT(<class>) in kept_sites) backs it too
+            if t_kept is None:
+                t_kept = collections.defaultdict(list)
+                for k, r in latest.items():
+                    if k[0] == "T" and r.get("verdict") == "IDENTICAL":
+                        t_kept[(r.get("tu"), r.get("fn"))] += r.get("kept_sites") or []
+            want = f"KEPT({s['cls']})"
+            ok = any(e.get("verdict") == want and (e.get("line") == s["line"] if s["cls"] == "REINTERP" else
+                                                    e.get("off") == s["off"] and (e.get("base") == f"{s['bclass']}:{s['base']}"
+                                                                                  or e.get("line") == s["line"]))
+                     for e in t_kept[(s["tu"], s["fn"])])
         unbacked += not ok
     lying = len(lying_rows)
     unledgered = sum(1 for r in lying_rows if (r["callee"], r.get("defined_in"), r["kind"]) not in exceptions)
