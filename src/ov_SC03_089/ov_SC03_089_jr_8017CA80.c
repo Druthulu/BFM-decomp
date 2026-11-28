@@ -5495,8 +5495,8 @@ void func_80184730(s32 a0) {
         guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_089_80183FF0.unkE0);
     }
 
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)(((Unkstruct_801202A0 *)a0)->unk78 + 0x2);
-    ((Unkstruct_801202A0 *)a0)->unk76.s = *(u16 *)(((Unkstruct_801202A0 *)a0)->unk78 + 0x0);
+    ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 0x2);
+    ((Unkstruct_801202A0 *)a0)->unk76.s = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 0x0);
     guess_ShowObjectModel((u8 *)a0);
     guess_StartActorSequence(a0, (s32)D_801A64DC);
 
@@ -5652,7 +5652,7 @@ void *a0;
     } else {
         ((Unkstruct_801202A0 *)a0)->unk2.s = 4;
     }
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)(((Unkstruct_801202A0 *)a0)->unk78 + 0x2);
+    ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 0x2);
     guess_StartActorSequence((s32)a0, (s32)D_801A64DC);
 }
 

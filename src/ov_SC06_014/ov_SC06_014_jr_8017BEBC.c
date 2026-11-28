@@ -3677,7 +3677,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern s32 D_8019E93C;
     void func_8017E874(void *arg0) {
         ((Unkstruct_80126B58 *)arg0)->unk2.u = 1;
-        CAST_WIDTH(s16, (char *)arg0, 0x5c) = *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk78 + 0x2);
+        CAST_WIDTH(s16, (char *)arg0, 0x5c) = *(u16 *)((u8 *)((Unkstruct_801202A0 *)arg0)->unk78 + 0x2);
         guess_StartActorSequence(arg0, &D_8019E93C);
     }
 

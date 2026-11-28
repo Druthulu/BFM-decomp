@@ -4835,7 +4835,7 @@ s32 self;
     ((Unkstruct_801202A0 *)self)->unk5C.u &= 0xFFFE;
     ((Unkstruct_801202A0 *)self)->unkC1.s = 1;
     *(s32 *)(((Unkstruct_801202A0 *)self)->unk20.p + 0x80) = (s32)D_801AD39C;
-    a0 = ((Unkstruct_801202A0 *)self)->unk78;
+    a0 = (s32)((Unkstruct_801202A0 *)self)->unk78;
     ((Unkstruct_801202A0 *)self)->extD.kSC06_022_8018034C.unk100 = 8;
     if (a0 != 0) {
         s1 = (((Unkstruct_801202A0 *)self)->unk60.s * *(s16 *)(a0 + 0x30)) >> 12;

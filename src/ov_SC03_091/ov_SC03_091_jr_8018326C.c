@@ -3896,8 +3896,8 @@ void func_801852B4(s32 a0) {
         guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_089_80183FF0.unkE0);
     }
 
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)(((Unkstruct_801202A0 *)a0)->unk78 + 0x2);
-    ((Unkstruct_801202A0 *)a0)->unk76.s = *(u16 *)(((Unkstruct_801202A0 *)a0)->unk78 + 0x0);
+    ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 0x2);
+    ((Unkstruct_801202A0 *)a0)->unk76.s = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 0x0);
     guess_ShowObjectModel((u8 *)a0);
     guess_StartActorSequence(a0, (s32)D_801A89B0);
 
@@ -4047,7 +4047,7 @@ void func_801856B4(s32 a0) {
     } else {
         ((Unkstruct_801202A0 *)a0)->unk2.s = 4;
     }
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)(((Unkstruct_801202A0 *)a0)->unk78 + 0x2);
+    ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 0x2);
     guess_StartActorSequence(a0, (s32)D_801A89B0);
 }
 
@@ -5081,7 +5081,7 @@ void func_80186E50(s32 param_1)
         return;
     }
     ((Unkstruct_801202A0 *)param_1)->unk2.s = 1;
-    t = ((Unkstruct_801202A0 *)param_1)->unk78;
+    t = (s32)((Unkstruct_801202A0 *)param_1)->unk78;
     ((Unkstruct_801202A0 *)param_1)->unk5C.s = *(u16 *)(t + 2);
 }
 
@@ -5372,8 +5372,8 @@ void func_80187670(s32 a0)
             ((Unkstruct_801202A0 *)a0)->unkC1.s = 0;
             CAST_WIDTH(s16, a0, 0x5E) = 0;
             ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x5A;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)(((Unkstruct_801202A0 *)a0)->unk78 + 0x2);
-            ((Unkstruct_801202A0 *)a0)->unk76.s = *(u16 *)(((Unkstruct_801202A0 *)a0)->unk78 + 0x0);
+            ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 0x2);
+            ((Unkstruct_801202A0 *)a0)->unk76.s = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 0x0);
             ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.u;
             ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8A.u;
             ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8C.u;
@@ -6223,7 +6223,7 @@ void func_8018897C(s32 a0) {
     s32 p;
     s16 t;
 
-    t0 = ((Unkstruct_801202A0 *)a0)->unk78;
+    t0 = (s32)((Unkstruct_801202A0 *)a0)->unk78;
     ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
     t = *(u16 *)(t0 + 2);
     p = ((Unkstruct_801202A0 *)a0)->unk20.val;

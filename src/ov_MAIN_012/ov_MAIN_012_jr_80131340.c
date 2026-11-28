@@ -898,7 +898,7 @@ void func_80131B14(u8 *a0v) {
         }
         {
             s32 dec;
-            s32 q = ((Unkstruct_801202A0 *)p)->unk78;
+            s32 q = (s32)((Unkstruct_801202A0 *)p)->unk78;
             if (q != 0) {
                 dec = ((s32)((Unkstruct_801202A0 *)p)->unk60.s * (s32)*(s16 *)(q + 0x30)) >> 12;
                 if (dec <= 0) dec = 1;

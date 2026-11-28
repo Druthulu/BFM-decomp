@@ -3555,7 +3555,7 @@ void func_80184494(void *a0) {
     u16 val;
 
     ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
-    ptr = ((Unkstruct_801202A0 *)a0)->unk78;
+    ptr = (void *)((Unkstruct_801202A0 *)a0)->unk78;
     val = *(u16 *)(ptr + 2);
     ((Unkstruct_801202A0 *)a0)->unk5C.u = val;
     ((void (*)(s32, void *))guess_StartActorSequence)((s32)a0, D_80185D94);
@@ -3612,7 +3612,7 @@ void func_80184580(s32 a0) {
             ((Unkstruct_801202A0 *)s0)->unk2.s = 8;
             ((Unkstruct_801202A0 *)s0)->unkC1.s = 0;
             CAST_WIDTH(u16, s0, 0x5E) = 0;
-            ((Unkstruct_801202A0 *)s0)->unk5C.u = *(u16 *)(((Unkstruct_801202A0 *)s0)->unk78 + 2);
+            ((Unkstruct_801202A0 *)s0)->unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)s0)->unk78 + 2);
             guess_HideObjectModel((u8 *)a0);
             ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk88.u;
             ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk8A.u;

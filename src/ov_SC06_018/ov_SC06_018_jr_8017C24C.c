@@ -5240,7 +5240,7 @@ void func_80180EB8(int param_1)
             }
             if (((Unkstruct_801202A0 *)param_1)->unk78 != 0) {
                 unaff_s1 = (int)((Unkstruct_801202A0 *)param_1)->unk60.s *
-                           (int)*(short *)(((Unkstruct_801202A0 *)param_1)->unk78 + 0x30) >> 0xc;
+                           (int)*(short *)((u8 *)((Unkstruct_801202A0 *)param_1)->unk78 + 0x30) >> 0xc;
                 if (unaff_s1 < 1) {
                     unaff_s1 = 1;
                 }
@@ -5982,7 +5982,7 @@ void func_80182004(int param_1)
             }
             if (((Unkstruct_801202A0 *)param_1)->unk78 != 0) {
                 unaff_s1 = (int)((Unkstruct_801202A0 *)param_1)->unk60.s *
-                           (int)*(short *)(((Unkstruct_801202A0 *)param_1)->unk78 + 0x30) >> 0xc;
+                           (int)*(short *)((u8 *)((Unkstruct_801202A0 *)param_1)->unk78 + 0x30) >> 0xc;
                 if (unaff_s1 < 1) {
                     unaff_s1 = 1;
                 }
@@ -8565,7 +8565,7 @@ void func_80185F58(s32 p) {
     ((Unkstruct_801202A0 *)p)->unk5C.u = ((Unkstruct_801202A0 *)p)->unk5C.u & 0xFFFE;
     guess_ClearVelocityAndSetGravity(p);
 
-    t = (((Unkstruct_801202A0 *)p)->unk60.s * *(s16 *)(((Unkstruct_801202A0 *)p)->unk78 + 0x30)) >> 12;
+    t = (((Unkstruct_801202A0 *)p)->unk60.s * *(s16 *)((u8 *)((Unkstruct_801202A0 *)p)->unk78 + 0x30)) >> 12;
     iVar1 = t;
     t = t << 16;
     if (t <= 0) {

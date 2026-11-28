@@ -12828,7 +12828,7 @@ void func_8018A2F8(s32 param_1) {
     func_8012B200((u8 *)param_1);
     guess_SetForwardVelocity(param_1, (s32)p[1]);
     ((Unkstruct_801202A0 *)param_1)->unk1C.s = p[2];
-    ((Unkstruct_801202A0 *)param_1)->unk5C.u = *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk78 + 2);
+    ((Unkstruct_801202A0 *)param_1)->unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)param_1)->unk78 + 2);
 }
 
 
@@ -13554,7 +13554,7 @@ void *a0;
     u16 v;
     ((Unkstruct_801202A0 *)a0)->unk2.s = 3;
     guess_StartActorSequence((s32)a0, &D_801E7D24);
-    v = *(u16 *)(((Unkstruct_801202A0 *)a0)->unk78 + 2);
+    v = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 2);
     CAST_WIDTH(u16, (s32)a0, 0x5E) = 0;
     CAST_WIDTH(u16, (s32)a0, 0xDC) = 0;
     ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x3C;

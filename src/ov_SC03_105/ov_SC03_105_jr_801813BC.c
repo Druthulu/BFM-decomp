@@ -2989,7 +2989,7 @@ void func_801813BC(s32 a0) {
                 CAST_WIDTH(s32, a0, 0x10) = tpos;
             }
             ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_105_80180100.unkE0 |= (rand() & 1) << 3;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)(((Unkstruct_801202A0 *)a0)->unk78 + 2);
+            ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 2);
         }
         func_801831E0(a0, 1);
         break;
@@ -3025,7 +3025,7 @@ void func_801813BC(s32 a0) {
         if (guess_TickWaitTimer(a0) != 0) {
             ((Unkstruct_801202A0 *)a0)->unk1C.s = 1;
             ((Unkstruct_801202A0 *)a0)->unk34.u = 5;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)(((Unkstruct_801202A0 *)a0)->unk78 + 2);
+            ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 2);
         }
         KR_AS(void, func_80183174)(a0, 1);
         break;

@@ -1023,7 +1023,7 @@ void func_8012E9C0(int param_1)
         }
         if (((Unkstruct_801202A0 *)param_1)->unk78 != 0) {
             iVar1 = ((Unkstruct_801202A0 *)param_1)->unk60.s *
-                        *(short *)(((Unkstruct_801202A0 *)param_1)->unk78 + 0x30) >> 0xc;
+                        *(short *)((u8 *)((Unkstruct_801202A0 *)param_1)->unk78 + 0x30) >> 0xc;
             if (iVar1 < 1) {
                 iVar1 = 1;
             }
@@ -2012,7 +2012,7 @@ void func_80131B14(u8 *a0v) {
         }
         {
             s32 dec;
-            s32 q = ((Unkstruct_801202A0 *)p)->unk78;
+            s32 q = (s32)((Unkstruct_801202A0 *)p)->unk78;
             if (q != 0) {
                 dec = ((s32)((Unkstruct_801202A0 *)p)->unk60.s * (s32)*(s16 *)(q + 0x30)) >> 12;
                 if (dec <= 0) dec = 1;

@@ -4504,7 +4504,7 @@ void func_801802E0(s32 a0) {
     t = ((Unkstruct_801202A0 *)a0)->unk20.val;
     ((Unkstruct_8001C9D0 *)t)->head.unk18.w.unk1A.u = 0x1800;
     ((Unkstruct_8001C9D0 *)t)->head.unk18.w.unk18.u = 0x1800;
-    v = ((Unkstruct_801202A0 *)a0)->unk78;
+    v = (s32)((Unkstruct_801202A0 *)a0)->unk78;
     ((Unkstruct_801202A0 *)a0)->unk2.s = 3;
     ((Unkstruct_801202A0 *)a0)->unk34.s = 5;
     ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x3F;

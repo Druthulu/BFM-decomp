@@ -3267,7 +3267,7 @@ void func_8017E54C(s32 a0)
 
     func_8012E9C0(a0);
 
-    dmg = ((s32)((Unkstruct_801202A0 *)a0)->unk60.s * (s32)*(s16 *)(((Unkstruct_801202A0 *)a0)->unk78 + 0x30)) >> 12;
+    dmg = ((s32)((Unkstruct_801202A0 *)a0)->unk60.s * (s32)*(s16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 0x30)) >> 12;
     if (dmg <= 0) {
         dmg = 1;
     }

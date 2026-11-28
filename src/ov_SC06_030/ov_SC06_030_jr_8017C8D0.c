@@ -2989,7 +2989,7 @@ void func_8017DF70(s32 a0) {
             ((Unkstruct_801202A0 *)a0)->unk7C.w.unk7E = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
             ((Unkstruct_801202A0 *)a0)->unk7C.w.unk80 = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
         }
-        q = ((Unkstruct_801202A0 *)a0)->unk78;
+        q = (s32)((Unkstruct_801202A0 *)a0)->unk78;
         if (q != 0 && ((Unkstruct_801202A0 *)a0)->unk60.s != 0) {
             dec = ((s32) ((Unkstruct_801202A0 *)a0)->unk60.s * (s32) * (s16 *)(q + 0x30)) >> 12;
             if (dec < 1) {

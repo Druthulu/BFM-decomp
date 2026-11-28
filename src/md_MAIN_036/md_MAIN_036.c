@@ -425,7 +425,7 @@ void func_800CB794(s32 arg0) {
                     buf[3] = 0;
                     if (func_8014C3D0((void *)arg0, (s32)p, 0x33, (s32)buf) != 0) {
                         if (((Unkstruct_801202A0 *)p)->unk0 == 0x219) {
-                            ptr = ((Unkstruct_801202A0 *)p)->unk78;
+                            ptr = (void *)((Unkstruct_801202A0 *)p)->unk78;
                             if (ptr != 0) {
                                 ((Unkstruct_801202A0 *)p)->unk60.s = ((Unkstruct_801202A0 *)p)->unk76.s * 0x1000 /
                                                     *(s16 *)(ptr + 0x30) + 1;

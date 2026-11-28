@@ -387,7 +387,7 @@ typedef struct Unkstruct_801202A0 {
     /* 0x0074 */ u8 unk74;
     /* 0x0075 */ u8 unk75;
     /* 0x0076 */ union { s16 s; u16 u; } unk76;
-    /* 0x0078 */ void *unk78;
+    /* 0x0078 */ struct Unkstruct_80186C30 *unk78;
     /* 0x007c */ union { struct { s16 unk7C; s16 unk7E; s16 unk80; s16 unk82; } w; Unkstruct_801343C4 m; } unk7C; /* m: 8-byte copy unit (T18.c20; written from an event argument, src/shared/ov/func_8014C4AC.h:30) */
     /* 0x0084 */ union { s16 s; u16 u; } unk84;
     /* 0x0086 */ union { u16 u; s16 s; } unk86;

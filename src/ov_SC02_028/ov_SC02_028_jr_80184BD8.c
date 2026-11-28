@@ -3712,7 +3712,7 @@ void func_80186740(void *a0) {
     }
 
     {
-        s32 base = ((Unkstruct_801202A0 *)a0)->unk78;
+        s32 base = (s32)((Unkstruct_801202A0 *)a0)->unk78;
         speed = (((Unkstruct_801202A0 *)a0)->unk60.s * *(s16 *)(base + 0x30)) >> 12;
     }
     if (speed <= 0) {

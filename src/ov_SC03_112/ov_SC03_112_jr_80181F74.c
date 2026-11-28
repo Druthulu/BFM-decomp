@@ -3074,7 +3074,7 @@ void func_8018276C(s32 param_1) {
     extern s32 D_80185A54;
 
     ((Unkstruct_801202A0 *)param_1)->unk2.s = 1;
-    ((Unkstruct_801202A0 *)param_1)->unk5C.u = *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk78 + 2);
+    ((Unkstruct_801202A0 *)param_1)->unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)param_1)->unk78 + 2);
     guess_StartActorSequence(param_1, &D_80185A54);
     guess_SnapActorToGround((u8 *)param_1);
 }
@@ -3128,7 +3128,7 @@ void func_80182858(s32 a0)
             ((Unkstruct_801202A0 *)a0)->unk2.s = 8;
             ((Unkstruct_801202A0 *)a0)->unkC1.s = 0;
             CAST_WIDTH(s16, a0, 0x5E) = 0;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)(((Unkstruct_801202A0 *)a0)->unk78 + 0x2);
+            ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 0x2);
             guess_HideObjectModel((u8 *)a0);
             ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk88.u;
             ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk8A.u;

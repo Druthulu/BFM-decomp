@@ -4654,7 +4654,7 @@ void func_80181D04(int param_1) {
 void func_80181D60(void *arg0) {
     func_8018208C(((Unkstruct_801202A0 *)arg0)->unkD4.s, 0);
     ((Unkstruct_801202A0 *)arg0)->unk2.s = 4;
-    ((Unkstruct_801202A0 *)arg0)->unk5C.s = *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk78 + 0x2);
+    ((Unkstruct_801202A0 *)arg0)->unk5C.s = *(u16 *)((u8 *)((Unkstruct_801202A0 *)arg0)->unk78 + 0x2);
     *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk20.val + 0x18) =
         *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk20.val + 0x1A) = 0x2000;
     func_80182124(CAST_SIGN(s32, (char *)arg0, 0xD4));
@@ -4693,7 +4693,7 @@ void func_80181DC0(void *arg0) {
             s32 a;
             s16 h1, h2, h3;
 
-            p = ((Unkstruct_801202A0 *)s0)->unk78;
+            p = (s32)((Unkstruct_801202A0 *)s0)->unk78;
             ((Unkstruct_801202A0 *)s0)->unk2.s = 1;
             ((Unkstruct_801202A0 *)s0)->unk1C.s = 0x80;
             ((Unkstruct_801202A0 *)s0)->unk76.s = *(u16 *)p;

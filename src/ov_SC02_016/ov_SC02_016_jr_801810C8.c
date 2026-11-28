@@ -3076,7 +3076,7 @@ void func_80181714(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unk34.u += 1;
         guess_ClearVelocityAndSetGravity(a0);
         *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 4) &= 0x7FFFFFFF;
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)(((Unkstruct_801202A0 *)a0)->unk78 + 2);
+        ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 2);
         return;
     case 1:
         if ((func_8012CBCC(a0) & 0x2000) == 0) {

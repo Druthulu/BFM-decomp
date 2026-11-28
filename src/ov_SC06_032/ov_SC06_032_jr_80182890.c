@@ -4732,7 +4732,7 @@ void func_80185860(u8 *arg) {
 
     cc = ((Unkstruct_801202A0 *)arg)->unkCC.val;
     if (((Unkstruct_801202A0 *)arg)->unk78 != 0) {
-        dec = (((Unkstruct_801202A0 *)arg)->unk60.s * *(s16 *)(((Unkstruct_801202A0 *)arg)->unk78 + 0x30)) >> 12;
+        dec = (((Unkstruct_801202A0 *)arg)->unk60.s * *(s16 *)((u8 *)((Unkstruct_801202A0 *)arg)->unk78 + 0x30)) >> 12;
         if (dec < 1) {
             dec = 1;
         }
@@ -6593,7 +6593,7 @@ void func_80188BF8(int param_1)
             }
             if (((Unkstruct_801202A0 *)param_1)->unk78 != 0) {
                 unaff_s1 = (int)((Unkstruct_801202A0 *)param_1)->unk60.s *
-                           (int)*(short *)(((Unkstruct_801202A0 *)param_1)->unk78 + 0x30) >> 0xc;
+                           (int)*(short *)((u8 *)((Unkstruct_801202A0 *)param_1)->unk78 + 0x30) >> 0xc;
                 if (unaff_s1 < 1) {
                     unaff_s1 = 1;
                 }
@@ -7336,7 +7336,7 @@ void func_80189D44(int param_1)
             }
             if (((Unkstruct_801202A0 *)param_1)->unk78 != 0) {
                 unaff_s1 = (int)((Unkstruct_801202A0 *)param_1)->unk60.s *
-                           (int)*(short *)(((Unkstruct_801202A0 *)param_1)->unk78 + 0x30) >> 0xc;
+                           (int)*(short *)((u8 *)((Unkstruct_801202A0 *)param_1)->unk78 + 0x30) >> 0xc;
                 if (unaff_s1 < 1) {
                     unaff_s1 = 1;
                 }
@@ -9573,7 +9573,7 @@ void func_8018D5C0(void *arg) {
         }
         {
             s32 dec;
-            s32 q = ((Unkstruct_801202A0 *)p)->unk78;
+            s32 q = (s32)((Unkstruct_801202A0 *)p)->unk78;
             if (q != 0 && ((Unkstruct_801202A0 *)p)->unk60.s != 0) {
                 dec = ((s32)((Unkstruct_801202A0 *)p)->unk60.s * (s32)*(s16 *)(q + 0x30)) >> 12;
                 if (dec < 1) dec = 1;
@@ -9789,7 +9789,7 @@ void func_8018DBB0(void *arg) {
         }
         {
             s32 dec;
-            s32 q = ((Unkstruct_801202A0 *)p)->unk78;
+            s32 q = (s32)((Unkstruct_801202A0 *)p)->unk78;
             if (q != 0 && ((Unkstruct_801202A0 *)p)->unk60.s != 0) {
                 dec = ((s32)((Unkstruct_801202A0 *)p)->unk60.s * (s32)*(s16 *)(q + 0x30)) >> 12;
                 if (dec < 1) dec = 1;
@@ -9869,7 +9869,7 @@ void func_8018DD44(void *arg) {
         }
         {
             s32 dec;
-            s32 q = ((Unkstruct_801202A0 *)p)->unk78;
+            s32 q = (s32)((Unkstruct_801202A0 *)p)->unk78;
             if (q != 0 && ((Unkstruct_801202A0 *)p)->unk60.s != 0) {
                 dec = ((s32)((Unkstruct_801202A0 *)p)->unk60.s * (s32)*(s16 *)(q + 0x30)) >> 12;
                 if (dec < 1) dec = 1;
@@ -9951,7 +9951,7 @@ void func_8018DED8(void *arg) {
         }
         {
             s32 dec;
-            s32 q = ((Unkstruct_801202A0 *)p)->unk78;
+            s32 q = (s32)((Unkstruct_801202A0 *)p)->unk78;
             if (q != 0 && ((Unkstruct_801202A0 *)p)->unk60.s != 0) {
                 dec = ((s32)((Unkstruct_801202A0 *)p)->unk60.s * (s32)*(s16 *)(q + 0x30)) >> 12;
                 if (dec < 1) dec = 1;
@@ -10109,7 +10109,7 @@ void func_8018E32C(void *arg) {
         }
         {
             s32 dec;
-            s32 q = ((Unkstruct_801202A0 *)p)->unk78;
+            s32 q = (s32)((Unkstruct_801202A0 *)p)->unk78;
             if (q != 0 && ((Unkstruct_801202A0 *)p)->unk60.s != 0) {
                 dec = ((s32)((Unkstruct_801202A0 *)p)->unk60.s * (s32)*(s16 *)(q + 0x30)) >> 12;
                 if (dec < 1) dec = 1;
@@ -10297,7 +10297,7 @@ void func_8018E70C(void *arg) {
         }
         {
             s32 dec;
-            s32 q = ((Unkstruct_801202A0 *)p)->unk78;
+            s32 q = (s32)((Unkstruct_801202A0 *)p)->unk78;
             if (q != 0 && ((Unkstruct_801202A0 *)p)->unk60.s != 0) {
                 dec = ((s32)((Unkstruct_801202A0 *)p)->unk60.s * (s32)*(s16 *)(q + 0x30)) >> 12;
                 if (dec < 1) dec = 1;

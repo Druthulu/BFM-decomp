@@ -4785,7 +4785,7 @@ extern s32 D_801CD3B8;
 
 void func_8018A688(void *arg) {
     u8 *p = (u8 *)arg;
-    s32 q = ((Unkstruct_801202A0 *)p)->unk78;
+    s32 q = (s32)((Unkstruct_801202A0 *)p)->unk78;
     s32 cc = ((Unkstruct_801202A0 *)p)->unkCC.val;
     s32 dec;
     s32 i;
@@ -7387,7 +7387,7 @@ void func_8018E5DC(void *arg) {
         }
         {
             s32 dec;
-            s32 q = ((Unkstruct_801202A0 *)p)->unk78;
+            s32 q = (s32)((Unkstruct_801202A0 *)p)->unk78;
             if (q != 0 && ((Unkstruct_801202A0 *)p)->unk60.s != 0) {
                 dec = ((s32)((Unkstruct_801202A0 *)p)->unk60.s * (s32)*(s16 *)(q + 0x30)) >> 12;
                 if (dec < 1) dec = 1;
@@ -7575,7 +7575,7 @@ void func_8018E9BC(void *arg) {
         }
         {
             s32 dec;
-            s32 q = ((Unkstruct_801202A0 *)p)->unk78;
+            s32 q = (s32)((Unkstruct_801202A0 *)p)->unk78;
             if (q != 0 && CAST_SIGN(s16, p, 0x60) != 0) {
                 dec = ((s32)CAST_SIGN(s16, p, 0x60) * (s32)*(s16 *)(q + 0x30)) >> 12;
                 if (dec < 1) dec = 1;

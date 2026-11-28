@@ -4264,7 +4264,7 @@ void *a0;
     u16 v;
     ((Unkstruct_801202A0 *)a0)->unk2.s = 3;
     guess_StartActorSequence((s32)a0, &D_801E9CCC);
-    v = *(u16 *)(((Unkstruct_801202A0 *)a0)->unk78 + 2);
+    v = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 2);
     CAST_WIDTH(u16, (s32)a0, 0x5E) = 0;
     CAST_WIDTH(u16, (s32)a0, 0xDC) = 0;
     ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x3C;

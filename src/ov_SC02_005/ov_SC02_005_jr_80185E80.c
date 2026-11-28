@@ -739,7 +739,7 @@ void func_80186CA8(void *a0) {
     p = ((s32 *)D_801E43CC);
     while (i < 0x13) {
         s32 ent = *p;
-        if (*(u16 *)(((Unkstruct_801202A0 *)ent)->unk78 + 2) & 0x400) {
+        if (*(u16 *)((u8 *)((Unkstruct_801202A0 *)ent)->unk78 + 2) & 0x400) {
             ((Unkstruct_801202A0 *)ent)->unk5C.u |= 0x400;
         }
         i++;

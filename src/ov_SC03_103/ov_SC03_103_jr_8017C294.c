@@ -4624,7 +4624,7 @@ void func_80180D64(void *arg0) {
                 ((Unkstruct_801202A0 *)arg0)->unk2.s = (t == 0) ? 1 : 3;
             }
             ((Unkstruct_801202A0 *)arg0)->unk5C.u =
-                *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk78 + 0x2);
+                *(u16 *)((u8 *)((Unkstruct_801202A0 *)arg0)->unk78 + 0x2);
             ((Unkstruct_801202A0 *)arg0)->unk76.s =
                 *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk78);
             ((Unkstruct_8001C9D0 *)*(s32 *)((char *)arg0 + 0x20))->head.unk18.w.unk18.u =

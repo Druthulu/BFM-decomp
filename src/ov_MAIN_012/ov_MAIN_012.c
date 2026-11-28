@@ -1501,7 +1501,7 @@ void func_8012E9C0(int param_1)
         }
         if (((Unkstruct_801202A0 *)param_1)->unk78 != 0) {
             iVar1 = ((Unkstruct_801202A0 *)param_1)->unk60.s *
-                        *(short *)(((Unkstruct_801202A0 *)param_1)->unk78 + 0x30) >> 0xc;
+                        *(short *)((u8 *)((Unkstruct_801202A0 *)param_1)->unk78 + 0x30) >> 0xc;
             if (iVar1 < 1) {
                 iVar1 = 1;
             }

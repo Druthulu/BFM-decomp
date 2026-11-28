@@ -3451,7 +3451,7 @@ void func_80184594(s32 param) {
     u16 v;
     ((Unkstruct_801202A0 *)param)->unk2.s = 3;
     ((void (*)(s32, s32))guess_StartActorSequence)(param, (s32)&D_80196F3C);
-    v = *(u16 *)(((Unkstruct_801202A0 *)param)->unk78 + 2);
+    v = *(u16 *)((u8 *)((Unkstruct_801202A0 *)param)->unk78 + 2);
     CAST_WIDTH(s16, param, 0x5e) = 0;
     CAST_WIDTH(s16, param, 0xdc) = 0;
     ((Unkstruct_801202A0 *)param)->unk1C.s = 0x2d;
@@ -3557,7 +3557,7 @@ void func_8018470C(s32 param_1)
         ((Unkstruct_801202A0 *)param_1)->unk1C.s = 0x3c;
         ((Unkstruct_801202A0 *)param_1)->unk2.s = 3;
         guess_StartActorSequence(param_1, &D_80196F3C);
-        uVar1 = *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk78 + 2);
+        uVar1 = *(u16 *)((u8 *)((Unkstruct_801202A0 *)param_1)->unk78 + 2);
         CAST_WIDTH(short, param_1, 0x5e) = 0;
         CAST_WIDTH(short, param_1, 0xdc) = 0;
         ((Unkstruct_801202A0 *)param_1)->unk1C.s = 0x2d;

@@ -5163,7 +5163,7 @@ void func_801915A8(s32 param_1)
             ((Unkstruct_801202A0 *)param_1)->unk7C.w.unk80 = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u;
         }
         if ((((Unkstruct_801202A0 *)param_1)->unk78 != 0) && (((Unkstruct_801202A0 *)param_1)->unk60.s != 0)) {
-            iVar1 = ((Unkstruct_801202A0 *)param_1)->unk60.s * *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk78 + 0x30) >> 12;
+            iVar1 = ((Unkstruct_801202A0 *)param_1)->unk60.s * *(s16 *)((u8 *)((Unkstruct_801202A0 *)param_1)->unk78 + 0x30) >> 12;
             if (iVar1 < 1) {
                 iVar1 = 1;
             }

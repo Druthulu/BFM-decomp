@@ -4380,7 +4380,7 @@ void func_80181200(s32 a0)
 
     if (guess_TickWaitTimer(a0) != 0) {
         ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
-        do { vp = ((Unkstruct_801202A0 *)a0)->unk78; } while (0);  // !FAKE: do-while — a LOOP-note scheduling barrier (sched.c:2058-2074; P36 R7)
+        do { vp = (void *)((Unkstruct_801202A0 *)a0)->unk78; } while (0);  // !FAKE: do-while — a LOOP-note scheduling barrier (sched.c:2058-2074; P36 R7)
         t88 = ((Unkstruct_801202A0 *)a0)->unk88.u;
         t8C = ((Unkstruct_801202A0 *)a0)->unk8C.u;
         ((Unkstruct_801202A0 *)a0)->unk34.u = 0;
@@ -4452,7 +4452,7 @@ s32 func_80181328(s32 arg0)
     ((Unkstruct_801202A0 *)arg0)->unk5C.u = ((Unkstruct_801202A0 *)arg0)->unk5C.u & 0x7FFE;
     i = 0;
     if (CAST_WIDTH(u16, arg0, 0x5E) != 0xC) {
-        ((Unkstruct_801202A0 *)arg0)->unk5C.u = *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk78 + 2);
+        ((Unkstruct_801202A0 *)arg0)->unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)arg0)->unk78 + 2);
         CAST_WIDTH(u16, arg0, 0x5E) = 0;
         req.v[0] = CAST_SIGN(u16, arg0, 0x7C);
         req.v[1] = CAST_SIGN(u16, arg0, 0x7E);
@@ -4478,7 +4478,7 @@ s32 func_80181328(s32 arg0)
                 func_8002A790((void *)arg0);
             }
         }
-        a3 = (((Unkstruct_801202A0 *)arg0)->unk60.s * *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk78 + 0x30)) >> 12;
+        a3 = (((Unkstruct_801202A0 *)arg0)->unk60.s * *(s16 *)((u8 *)((Unkstruct_801202A0 *)arg0)->unk78 + 0x30)) >> 12;
         if (a3 <= 0) {
             a3 = 1;
         }
@@ -7386,7 +7386,7 @@ void func_80185D5C(void *a0) {
     }
 
     {
-        s32 base = ((Unkstruct_801202A0 *)a0)->unk78;
+        s32 base = (s32)((Unkstruct_801202A0 *)a0)->unk78;
         speed = (((Unkstruct_801202A0 *)a0)->unk60.s * *(s16 *)(base + 0x30)) >> 12;
     }
     if (speed <= 0) {

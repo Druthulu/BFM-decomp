@@ -3801,7 +3801,7 @@ extern void func_80184E4C(s32 arg0);
 void func_80184A88(void *arg0) {
     func_80184DB4(((Unkstruct_801202A0 *)arg0)->unkD4.val, 0);
     ((Unkstruct_801202A0 *)arg0)->unk2.s = 4;
-    ((Unkstruct_801202A0 *)arg0)->unk5C.s = *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk78 + 0x2);
+    ((Unkstruct_801202A0 *)arg0)->unk5C.s = *(u16 *)((u8 *)((Unkstruct_801202A0 *)arg0)->unk78 + 0x2);
     ((RenderHead *)*(s32 *)((char *)arg0 + 0x20))->unk18.w.unk18.s =
         ((RenderHead *)*(s32 *)((char *)arg0 + 0x20))->unk18.w.unk1A.s = 0x2000;
     func_80184E4C(((Unkstruct_801202A0 *)arg0)->unkD4.val);
@@ -3840,7 +3840,7 @@ void func_80184AE8(void *arg0) {
             s32 a;
             s16 h1, h2, h3;
 
-            p = ((Unkstruct_801202A0 *)s0)->unk78;
+            p = (s32)((Unkstruct_801202A0 *)s0)->unk78;
             ((Unkstruct_801202A0 *)s0)->unk2.s = 1;
             ((Unkstruct_801202A0 *)s0)->unk1C.s = 0x80;
             ((Unkstruct_801202A0 *)s0)->unk76.s = *(u16 *)p;

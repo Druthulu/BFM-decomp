@@ -3885,7 +3885,7 @@ void func_801804C0(s32 param_1) {
     func_8012E9C0(param_1);
     s0 = param_1;
 
-    v0 = ((Unkstruct_801202A0 *)s0)->unk78;
+    v0 = (s32)((Unkstruct_801202A0 *)s0)->unk78;
     v1 = ((Unkstruct_801202A0 *)s0)->unk60.s;
     v0 = *(s16 *)(v0 + 0x30);
     a2 = v1 * v0;
@@ -4081,7 +4081,7 @@ void func_801808A4(s32 param_1)
     s32 ptr;
     u16 flags;
 
-    ptr = ((Unkstruct_801202A0 *)param_1)->unk78;
+    ptr = (void *)((Unkstruct_801202A0 *)param_1)->unk78;
     flags = ((Unkstruct_801202A0 *)param_1)->unk70.u;
     ((Unkstruct_801202A0 *)param_1)->unkC1.u = 0;
     ((Unkstruct_801202A0 *)param_1)->unk5E.u = 0;

@@ -3671,7 +3671,7 @@ void func_8017EF24(void *arg0) {
                 ((Unkstruct_80126B58 *)arg0)->unk2.u = (t == 0) ? 1 : 3;
             }
             CAST_WIDTH(s16, (char *)arg0, 0x5C) =
-                *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk78 + 0x2);
+                *(u16 *)((u8 *)((Unkstruct_801202A0 *)arg0)->unk78 + 0x2);
             ((Unkstruct_801202A0 *)arg0)->unk76.s =
                 *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk78);
             ((Unkstruct_80126B58 *)arg0)->unk20.m->head.unk18.w.unk18.s =
@@ -3716,7 +3716,7 @@ void func_8017EFE0(void *arg0) {
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern u8 D_8019C4C4[];
     void func_8017F06C(void *arg0) {
-        s32 temp_v1 = ((Unkstruct_801202A0 *)arg0)->unk78;
+        s32 temp_v1 = (s32)((Unkstruct_801202A0 *)arg0)->unk78;
         ((Unkstruct_80126B58 *)arg0)->unk2.u = 1;
         CAST_WIDTH(s16, (char *)arg0, 0x5c) = *(u16 *)(temp_v1 + 0x2);
         guess_StartActorSequence(arg0, (s32)&D_8019C4C4);

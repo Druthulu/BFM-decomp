@@ -2453,7 +2453,7 @@ void func_801A3490(s32 p)
             if (((Unkstruct_801202A0 *)p)->extF.kSC07_003_801A3190.unkC9) func_8002A790(p);
         }
 
-        tbl = ((Unkstruct_801202A0 *)p)->unk78;
+        tbl = (void *)((Unkstruct_801202A0 *)p)->unk78;
         dec = ((s32)((Unkstruct_801202A0 *)p)->unk60.s * (s32)*(s16 *)(tbl + 0x30)) >> 12;
         if (dec <= 0) {
             dec = 1;

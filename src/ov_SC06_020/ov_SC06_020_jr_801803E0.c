@@ -2877,7 +2877,7 @@ void func_801803E0(s32 a0) {
         }
         ((Unkstruct_801202A0 *)a0)->unkC1.s = 0;
         {
-            u16 t = *(u16 *)(((Unkstruct_801202A0 *)a0)->unk78 + 2);
+            u16 t = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 2);
             CAST_WIDTH(u16, a0, 0x5E) = 0;
             ((Unkstruct_801202A0 *)a0)->unk5C.u = t;
         }

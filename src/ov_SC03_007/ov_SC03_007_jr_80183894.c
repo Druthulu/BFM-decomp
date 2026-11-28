@@ -4747,7 +4747,7 @@ s32 func_80185B48(s32 a0)
     mode = CAST_WIDTH(u16, a0, 0x5E);
     if (mode != 0) {
         /* 0x60 (s16) * (*(s32*)(a0+0x78))->0x30 (s16), 12.4 -> integer */
-        spd = (((Unkstruct_801202A0 *)a0)->unk60.s * *(s16 *)(((Unkstruct_801202A0 *)a0)->unk78 + 0x30)) >> 12;
+        spd = (((Unkstruct_801202A0 *)a0)->unk60.s * *(s16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 0x30)) >> 12;
         if (spd <= 0) {
             spd = 1;
         }
