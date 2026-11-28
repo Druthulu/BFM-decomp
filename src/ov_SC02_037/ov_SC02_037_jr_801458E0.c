@@ -1054,7 +1054,7 @@ extern s32 func_801439C0(u8 *a0);
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern void func_801439FC(s32 a0);
-extern void func_80143B30(void *a0);
+extern void func_80143B30(Unkstruct_80126B58 *a0);
 extern s32 guess_SpawnActorType1C(s32 arg0, s32 arg1);
 extern s32 func_80143BDC(u16 *a0);
 extern void func_80143C38(void *a0);

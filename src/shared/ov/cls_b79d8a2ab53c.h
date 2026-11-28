@@ -3,6 +3,6 @@
  * rank 2 src/ov_SC03_124/ov_SC03_124_jr_8017AE2C.c:3861 rejected by type_census --check
  * rank 3 src/shared/ov/func_8017E264__b79d8a2a.h rejected by type_census --check
  * rank 4 src/ov_SC05_017/ov_SC05_017_jr_8017AE2C.c:4167 rejected by type_census --check */
-void SHARED_FN(u8 *a0) {
-        ((Unkstruct_80126948 *)a0)->unkA0.sb = 0;
+void SHARED_FN(Unkstruct_80126948 *a0) {
+        a0->unkA0.sb = 0;
     }

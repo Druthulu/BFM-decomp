@@ -1953,7 +1953,7 @@ extern void func_8016F6B0(void *a0);
 extern void (*D_8019076C[])(void);
 extern void func_8016F6E0(Unkstruct_80126B58 *a0);
 extern s32 func_80171990(u8 *a0);
-extern void func_8016F764(void *a0);
+extern void func_8016F764(Unkstruct_80126B58 *a0);
 extern void func_8016F71C(u8 *a0);
 extern void (*D_80190774[])(void);
 extern void func_8016F798(Unkstruct_80126B58 *a0);
@@ -7411,7 +7411,7 @@ extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
 extern s32 func_8012BE54(s32 a0);
 extern s32 guess_YawToPoint(void *a0, void *a1);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
-extern s32 func_8018B8B0(s32 a0, s32 a1);
+extern s32 func_8018B8B0(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_8018BF50(s32 a0)
 {
@@ -8084,7 +8084,7 @@ fail:
 
 extern void guess_SetVelocityXZFromLocal(s32 a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
-extern s32 func_8018B8B0(s32 a0, s32 a1);
+extern s32 func_8018B8B0(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
 
 void func_8018CD90(s32 a0)

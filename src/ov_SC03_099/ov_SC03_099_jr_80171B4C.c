@@ -815,7 +815,7 @@ extern void guess_EaseToSavedPosThenNextStep_3(s32 a0);
 extern void func_80152FBC(s32 a0);
 extern void func_80152F44(s32 *a0);
 extern void (*D_801851F0[])(void);
-extern void func_80153060(void *a0);
+extern void func_80153060(Unkstruct_80126B58 *a0);
 extern void func_801530E4(s32 a0);
 extern void func_8015309C(s32 a0);
 extern void func_80155440(s32 *a0);
@@ -1998,7 +1998,7 @@ extern void func_8016F6B0(void *a0);
 extern void (*D_80186874[])(void);
 extern void func_8016F6E0(void *a0);
 extern s32 func_80171990(u8 *a0);
-extern void func_8016F764(void *a0);
+extern void func_8016F764(Unkstruct_80126B58 *a0);
 extern void func_8016F71C(u8 *a0);
 extern void (*D_8018687C[])(void);
 extern void func_8016F798(Unkstruct_80126B58 *a0);
@@ -2351,7 +2351,7 @@ s32 func_801728E4(void *a0) {
 
 #include "../shared/ov/func_801729A8.h"
 
-extern s32 func_801729F0(void *a0);
+extern s32 func_801729F0(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_801729B0.h"
 
 

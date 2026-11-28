@@ -7,15 +7,15 @@
  * rank 6 src/ov_SC03_091/ov_SC03_091_jr_8018326C.c:5853 rejected by type_census --check */
 void SHARED_FN(s32 param)
 {
-    s32 base = param;
-    s32 x = ((Unkstruct_8011DB30 *)base)->unk1C.s;
+    Unkstruct_8011DB30 *base = param;
+    s32 x = base->unk1C.s;
     s32 r = rsin((x << 7) & 0x780);
-    s32 y = ((Unkstruct_8011DB30 *)base)->unk34.val.s;
+    s32 y = base->unk34.val.s;
     s32 q = y >> 2;
     s32 prod = q * r;
-    s32 ptr = ((Unkstruct_8011DB30 *)base)->unk20.val;
+    RenderHead *ptr = base->unk20.h;
     s32 hi = prod >> 12;
     y = y - hi;
-    *(s16 *)(ptr + 0x1A) = y;
-    *(s16 *)(ptr + 0x18) = y;
+    ptr->unk18.w.unk1A.s = y;
+    ptr->unk18.w.unk18.s = y;
 }

@@ -1687,7 +1687,7 @@ extern void func_801670E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_801678F0(s32 a0);
 extern void (*D_801965B0[])(void);
-extern void func_80167A9C(void *a0);
+extern void func_80167A9C(Unkstruct_80126B58 *a0);
 extern void func_80167AD8(void);
 extern void func_80167AE0(s32 param_1, s32 param_2, s32 param_3);
 extern void guess_SetSegmentMatrixFacingCamera(s32 a0, s16 *a1, s16 *a2, void *a3);
@@ -1966,7 +1966,7 @@ extern void func_8016F6B0(void *a0);
 extern void (*D_80196A28[])(void);
 extern void func_8016F6E0(void *a0);
 extern s32 func_80171990(u8 *a0);
-extern void func_8016F764(void *a0);
+extern void func_8016F764(Unkstruct_80126B58 *a0);
 extern void func_8016F71C(u8 *a0);
 extern void (*D_80196A30[])(void);
 extern void func_8016F798(void *a0);
@@ -3939,7 +3939,7 @@ extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
 extern s32 func_8012BE54(s32 a0);
 extern s32 guess_YawToPoint(void *a0, void *a1);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
-extern s32 func_8017EA54(s32 a0, s32 a1);
+extern s32 func_8017EA54(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_8017F0F4(s32 a0)
 {
@@ -4588,7 +4588,7 @@ fail:
 
 extern void guess_SetVelocityXZFromLocal(void*, void*);
 extern s32 func_8012CBCC(s32 a0);
-extern s32 func_8017EA54(s32 a0, s32 a1);
+extern s32 func_8017EA54(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
 
 void func_8017FF34(s32 a0)

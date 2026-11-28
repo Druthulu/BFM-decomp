@@ -1974,7 +1974,7 @@ extern void func_8016F6B0(void *a0);
 extern void (*D_801815F0[])(void);
 extern void func_8016F6E0(void *a0);
 extern s32 func_80171990(u8 *a0);
-extern void func_8016F764(void *a0);
+extern void func_8016F764(Unkstruct_80126B58 *a0);
 extern void func_8016F71C(u8 *a0);
 extern void (*D_801815F8[])(void);
 extern void func_8016F798(Unkstruct_80126B58 *a0);
