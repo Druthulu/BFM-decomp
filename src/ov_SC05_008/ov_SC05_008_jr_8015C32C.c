@@ -1097,7 +1097,7 @@ extern s32 D_8019FF20;
 extern void func_8015934C(void *arg0);
 extern void func_801593E4(Unkstruct_80126B58 *a0);
 extern void (*D_80184FA0[])(void);
-extern void func_80159698(void *a0);
+extern void func_80159698(Dst *a0);
 extern s32 func_801596D4(void *a0);
 extern void func_80174B6C(void);
 extern void func_80129248(s16 a0);

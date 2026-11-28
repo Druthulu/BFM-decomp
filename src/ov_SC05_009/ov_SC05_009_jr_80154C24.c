@@ -1109,7 +1109,7 @@ extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 
 #include "../shared/ov/func_801574DC.h"
 
-extern void func_80157544(void *a0);
+extern void func_80157544(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80157510.h"
 
 

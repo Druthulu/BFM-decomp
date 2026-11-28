@@ -1785,7 +1785,7 @@ extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerP
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern void (*D_801812B4[])(void);
-extern void func_8016AB30(void *a0);
+extern void func_8016AB30(Unkstruct_80126B58 *a0);
 extern void func_8016B234(s32 param_1);
 extern void func_8016AFB0(s32 a0);
 extern void func_8016B114(void *arg0);
@@ -2032,10 +2032,10 @@ extern void func_8016FFA8(u8 *a0);
 extern void func_8016FF6C(u8 *a0);
 extern void (*D_80181608[])(void);
 extern void func_8016FFDC(Unkstruct_80126B58 *a0);
-extern void func_80170068(u8 *a0);
+extern void func_80170068(Unkstruct_80126B58 *a0);
 extern void func_80170018(u8 *a0);
 extern void func_801700B8(u8 *a0);
-extern void func_80170100(u8 *a0);
+extern void func_80170100(Unkstruct_80126B58 *a0);
 extern void (*D_80181610[])(void);
 extern void func_80170150(void *a0);
 extern void func_801701C8(u8 *a0);

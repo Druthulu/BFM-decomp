@@ -1356,7 +1356,7 @@ extern void func_80181900(void*);
 #undef SHARED_FN
 
 
-extern void func_80186F58(void *a0);
+extern void func_80186F58(Unkstruct_801202A0 *a0);
 extern void func_80186304(void * param_1, s32 param_2, int param_3);
 extern void func_8012AD44(s32 *a0, s16 a1);
 
@@ -1371,7 +1371,7 @@ void func_80187A38(void *arg0) {
 #include "common.h"
 
 extern void func_8012AD44(s32 *a0, s16 a1);
-extern void func_80186F58(void *a0);
+extern void func_80186F58(Unkstruct_801202A0 *a0);
 
 void func_80187A8C(void *arg0) {
     CAST_SIGN(u32, (s32)arg0, 0xE8) &= ~1;
