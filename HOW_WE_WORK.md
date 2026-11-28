@@ -28,6 +28,8 @@ The developer pushes; agents never do. They ratify rules at the next plan approv
 - Proposed rules: explain each in plain words before approval: what it requires, the incident behind it, for and against.
 - "Make the smartest choice possible": the most efficient sound method now (batch-and-bisect checks, memoized verdicts), never a slow one-at-a-time loop or a fix deferred to later.
 - Use all 16 cores at all times: long work runs in parallel (`-j 16`); a single-core stretch in a tool is a bug to fix, within the memory caps.
+- Long runs watch themselves: a coder launches each one under a watchdog (stall: no CPU or log growth for 10 min; pace: over
+  2x its estimate) that ends the run and wakes the coder, who fixes the cause or the slow path at once and relaunches.
 
 
 ## Tools <!-- roles: expert coder planner review auditor curator -->
