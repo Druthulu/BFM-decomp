@@ -6327,7 +6327,7 @@ extern void func_80180BCC(void *a0);
 extern void func_80180B1C(s32 a0);
 extern s32 func_801788B8(s32 a0, s32 a1);
 extern s32 D_801919BC;
-extern s32 func_80181078(void *a0);
+extern s32 func_80181078(Unkstruct_801202A0 *a0);
 
 void func_80180FF8(void *arg0) {
     if (func_8018727C(arg0, &D_801919BC) == 0) {
@@ -7771,7 +7771,7 @@ extern void func_80187750(s32 a0);
 extern void func_80182898(void);
 extern void func_80187778(s32 *a0, s32 a1);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
-extern s32 func_80182DFC(void *a0);
+extern s32 func_80182DFC(Unkstruct_801202A0 *a0);
 
 extern short D_80191D7C;
 extern s32 D_80191D74;
@@ -8617,7 +8617,7 @@ void func_80183E14(void *a0) {
     extern void func_80187750(s32);
     extern void func_80187778(s32 *a0, s32 a1);
     extern s32 func_801788B8(s32 arg0, s32 arg1);
-    extern s32 func_80183EE4(void *a0);
+    extern s32 func_80183EE4(Unkstruct_801202A0 *a0);
     extern short D_80192330;
     extern short D_80192328;
     extern short D_801CAA80;
@@ -9309,7 +9309,7 @@ extern s32 D_801B9510;
 extern void func_80187778(s32 *a0, s32 a1);
 extern short D_8019254C;
 
-extern s32 func_80184CF0(void *a0);
+extern s32 func_80184CF0(Unkstruct_801202A0 *a0);
 extern s32 func_801788B8(s32 a0, s32 a1);
 
 void func_80184BF4(void *arg0) {

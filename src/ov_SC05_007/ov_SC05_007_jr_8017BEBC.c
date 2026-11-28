@@ -3601,7 +3601,7 @@ extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8012BD3C(s32 a0, s32 a1, s32 a2);
 extern s32 func_8017F020(s32 arg0);
-extern void func_8017EF48(s32 arg0);
+extern void func_8017EF48(Unkstruct_801202A0 *arg0);
 extern s32 func_8017F08C(s32);
 extern void func_8017F1C4(s32 a0);
 
@@ -3706,7 +3706,7 @@ void func_8017E740(s32 a0) {
 }
 
 
-extern void func_8017EF48(s32 arg0);
+extern void func_8017EF48(Unkstruct_801202A0 *arg0);
 
 void func_8017E7D0(a0)
 s32 a0;
@@ -3745,7 +3745,7 @@ void func_8017E874(void *a0) {
 
 
 
-extern void func_8017EF48(s32 arg0);
+extern void func_8017EF48(Unkstruct_801202A0 *arg0);
 extern s32 func_8017F08C(s32);
 
 void func_8017E8A4(s32 arg0) {
@@ -3797,7 +3797,7 @@ void func_8017E930(s32 a0) {
 
 
 
-extern void func_8017EF48(s32 arg0);
+extern void func_8017EF48(Unkstruct_801202A0 *arg0);
 extern s32 func_8017F08C(s32);
 
 void func_8017E9E8(s32 a0) {

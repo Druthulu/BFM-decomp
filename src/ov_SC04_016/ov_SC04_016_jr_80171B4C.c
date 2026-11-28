@@ -725,7 +725,7 @@ extern void func_80151878(void);
 extern void func_80153B58(s32 *a0);
 extern s32 func_80151880(s32 a0);
 extern s32 func_801518D8(s32 a0);
-extern void func_80151944(void *a0);
+extern void func_80151944(Unkstruct_80126B58 *a0);
 extern s32 func_80151924(void);
 extern s32 func_8014E934(s32 a0);
 extern s32 func_8014F3E8(s32 a0);
@@ -1551,7 +1551,7 @@ extern void func_80164930(s32 param_1);
 extern s32 func_8014C308(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_80164ACC(s32 a0);
 extern void (*D_80182C0C[])(void);
-extern void func_80164BA0(void *a0);
+extern void func_80164BA0(Unkstruct_80126B58 *a0);
 extern void func_8001CD50(s32 a0, s32 a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
 extern void func_80164DD0(s32 a0);
@@ -2344,7 +2344,7 @@ extern s32 func_801728E4(Unkstruct_80126B58 *a0);
 
 #include "../shared/ov/func_801729A8.h"
 
-extern s32 func_801729F0(void *a0);
+extern s32 func_801729F0(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_801729B0.h"
 
 

@@ -2876,7 +2876,7 @@ extern void func_80182BE0(int param_1);
 extern void func_80182C30(s32 a0);
 extern void func_80182CE0(void *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern void func_80182D54(void *param_1);
+extern void func_80182D54(Unkstruct_801202A0 *param_1);
 extern s32 func_80182844(void);
 extern void func_80182EC8(void);
 extern void func_80182EE8(int param_1);

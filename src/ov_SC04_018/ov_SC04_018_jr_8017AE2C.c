@@ -2317,7 +2317,7 @@ extern void func_801737B8(s16 a0);
 extern void func_8017385C(u8 *a0);
 extern void func_80173824(u8 *a0);
 extern void func_801738D4(void);
-extern s32 func_8017390C(void *a0);
+extern s32 func_8017390C(Unkstruct_80126B58 *a0);
 extern void func_801738DC(s16 a0);
 extern void func_80173980(u8 *a0);
 extern void func_80173948(u8 *a0);
@@ -5844,7 +5844,7 @@ void func_80180740(void *a0) {
     extern short D_801918F4;
     extern s32 D_801B9DF8;
     extern short D_801B65C8;
-    extern s32 func_80180814(void *a0);
+    extern s32 func_80180814(Unkstruct_801202A0 *a0);
     void *s0 = a0;
     s32 v0;
     void *v1;
@@ -6877,7 +6877,7 @@ void func_80181E04(void *a0) {
     extern void func_80181998(void);
     extern void func_80184CB8(s32 *a0, s32 a1);
     extern s32 func_801788B8(s32 a0, s32 a1);
-    extern s32 func_80181EFC(void *a0);
+    extern s32 func_80181EFC(Unkstruct_801202A0 *a0);
     extern s16 D_80191B44;
     extern s32 D_80191B3C;
     extern short D_80191B34;
@@ -8356,7 +8356,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80184C90(s32 a0);
 extern void func_80184ED4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_80184CB8(s32 *a0, s32 a1);
-extern s32 func_80183D80(void *a0);
+extern s32 func_80183D80(Unkstruct_801202A0 *a0);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
 
 void func_80183CBC(void *arg0) {

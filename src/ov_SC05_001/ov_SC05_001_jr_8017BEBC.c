@@ -1764,7 +1764,7 @@ extern char D_80188AB8[];
 extern void func_80169F3C(int param_1);
 extern void guess_StepPairSequenceAndFree(s32 a0);
 extern void (*D_80188B80[])(void);
-extern void func_8016A020(void *a0);
+extern void func_8016A020(Unkstruct_80126B58 *a0);
 extern void func_8016A05C(void *a0);
 extern void func_8016A290(s32 a, void *b, void *c);
 extern void func_8016A08C(s32 param_1);
@@ -1864,7 +1864,7 @@ extern void (*D_80188D98[])(void);
 extern void func_8016DEA4(void *a0);
 extern void guess_StepPairSequenceAndFree_2(s32 a0);
 extern void (*D_80188DA0[])(void);
-extern void func_8016DF20(void *a0);
+extern void func_8016DF20(Unkstruct_80126B58 *a0);
 extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern void func_8016E1CC(s32 a0);
 extern void func_8016E26C(s32 *a0);
@@ -6242,7 +6242,7 @@ extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8012BD3C(s32 a0, s32 a1, s32 a2);
 extern s32 func_801827A0(s32 a0);
-extern void func_801826C8(s32 a0);
+extern void func_801826C8(Unkstruct_801202A0 *a0);
 extern s32 func_8018280C(s32);
 extern void func_80182944(s32 a0);
 
@@ -6349,7 +6349,7 @@ set_state:
 }
 
 
-extern void func_801826C8(s32 a0);
+extern void func_801826C8(Unkstruct_801202A0 *a0);
 
 void func_80181F50(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val &= ~0x10;
@@ -6425,7 +6425,7 @@ void func_801820B0(s32 a0) {
 
 #include "common.h"
 
-extern void func_801826C8(s32 a0);
+extern void func_801826C8(Unkstruct_801202A0 *a0);
 extern s32 func_8018280C(s32 arg);
 
 void func_80182168(s32 a0) {

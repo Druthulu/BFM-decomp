@@ -2911,7 +2911,7 @@ extern void func_80182BE0(int param_1);
 extern void func_80182C30(s32 a0);
 extern void func_80182CE0(void *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern void func_80182D54(void *param_1);
+extern void func_80182D54(Unkstruct_801202A0 *param_1);
 extern CVECTOR D_801BFD90;
 extern CVECTOR D_801C1360;
 extern u8 D_801C135C;

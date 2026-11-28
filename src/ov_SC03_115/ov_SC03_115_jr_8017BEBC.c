@@ -747,7 +747,7 @@ extern void func_80165718(s32 a0);
 extern u8 D_800D46E4[];
 extern void func_80151AE4(s32 arg0);
 extern void (*D_801821CC[])(void);
-extern void func_80151D24(void *a0);
+extern void func_80151D24(Unkstruct_80126B58 *a0);
 extern void func_80151DB0(s32 a0);
 extern void func_80151D60(void *a0);
 extern s32 func_80172630(u8 *a0);
@@ -1660,7 +1660,7 @@ extern void func_801662F4(void *a0);
 extern void func_8016634C(void *a0);
 extern void func_801663A4(void *a0);
 extern void (*D_80183394[])(void);
-extern void func_801663FC(void *a0);
+extern void func_801663FC(Unkstruct_80126B58 *a0);
 extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
@@ -3759,7 +3759,7 @@ extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8012BD3C(s32 a0, s32 a1, s32 a2);
 extern s32 func_8017EA70(s32 arg0);
-extern void func_8017E998(s32 arg0);
+extern void func_8017E998(Unkstruct_801202A0 *arg0);
 extern s32 func_8017EADC(s32);
 extern void func_8017EC14(s32 a0);
 
@@ -3865,7 +3865,7 @@ store5:
 }
 
 
-extern void func_8017E998(s32 arg0);
+extern void func_8017E998(Unkstruct_801202A0 *arg0);
 
 void func_8017E220(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val &= ~0x10;
@@ -3902,7 +3902,7 @@ void func_8017E2C4(void *a0) {
 
 
 
-extern void func_8017E998(s32 arg0);
+extern void func_8017E998(Unkstruct_801202A0 *arg0);
 extern s32 func_8017EADC(s32);
 
 void func_8017E2F4(s32 arg0) {
@@ -3948,7 +3948,7 @@ void func_8017E380(s32 arg0) {
 
 
 
-extern void func_8017E998(s32 arg0);
+extern void func_8017E998(Unkstruct_801202A0 *arg0);
 extern s32 func_8017EADC(s32);
 
 void func_8017E438(s32 a0) {

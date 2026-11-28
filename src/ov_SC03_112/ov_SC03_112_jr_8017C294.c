@@ -1652,7 +1652,7 @@ extern void func_80165E90(void);
 extern void func_80020F34(s32 a0, s32 a1);
 extern void func_80165FA4(s32 arg0, s32 arg1, s32 arg2);
 extern void (*D_80188608[])(void);
-extern void func_80166018(void *a0);
+extern void func_80166018(Unkstruct_80126B58 *a0);
 extern void func_80166054(s32 arg0);
 extern void func_801661CC(s32 param_1);
 extern void func_80166244(void* arg0);
@@ -4513,7 +4513,7 @@ extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8012BD3C(s32 a0, s32 a1, s32 a2);
 extern int func_80180A78(int a0);
-extern void func_801809A0(s32 a0);
+extern void func_801809A0(Unkstruct_801202A0 *a0);
 extern s32 func_80180AE4(s32);
 extern void func_80180C1C(s32 a0);
 
@@ -4620,7 +4620,7 @@ void func_80180198(int param_1) {
 
 #include "common.h"
 
-extern void func_801809A0(s32 a0);
+extern void func_801809A0(Unkstruct_801202A0 *a0);
 
 void func_80180228(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val &= ~0x10;
@@ -4653,7 +4653,7 @@ void func_801802CC(s32 a0) {
 }
 
 
-extern void func_801809A0(s32 a0);
+extern void func_801809A0(Unkstruct_801202A0 *a0);
 extern s32 func_80180AE4(s32);
 
 void func_801802FC(s32 a0) {
@@ -4701,7 +4701,7 @@ void func_80180388(s32 param_1) {
 
 #include "common.h"
 
-extern void func_801809A0(s32 a0);
+extern void func_801809A0(Unkstruct_801202A0 *a0);
 extern s32 func_80180AE4(s32);
 
 void func_80180440(s32 a0) {
