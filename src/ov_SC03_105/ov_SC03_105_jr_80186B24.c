@@ -2722,7 +2722,7 @@ extern s32 D_8018E054[];    /* 16-entry X-offset table indexed by (0x70 & 0xF)  
 extern void func_8017E7E8(s32 a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 func_8012BA10(s32 a0, s32 a1);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBF4(s32 a0);
 extern void func_8017F140(s32 a0);
@@ -2762,7 +2762,7 @@ extern void guess_FreeActorDuringSpawn(void *a0);          /* TU:3680 */
 extern void guess_InitModelObject(s32 a0, s32 a1);    /* TU:4375 (TU-authoritative) */
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);    /* TU:3685 (fleet modal x1749) */
 extern void guess_HideObjectModel(u8 *a0);            /* fleet modal x329 */
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);  /* fleet modal x300 */
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);  /* fleet modal x300 */
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);                  /* TU:329 */
 extern s32  func_8017FA90(s32 a0, s16 a1, s32 a2);                  /* defined in this TU */
 extern s32 D_8018E148[];   /* 16-entry pointer table indexed by (0x70 & 0xF) */

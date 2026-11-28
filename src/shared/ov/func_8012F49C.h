@@ -4,7 +4,7 @@ extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void RotTransSV(s32 a0, s32 a1, void *a2);
 extern s32 RotTransPers(s32, s32, s32 *, s32 *);
-s32 *func_8012F49C(s32 *param_1, s32 param_2, s32 param_3) {
+s32 *func_8012F49C(s32 *param_1, Unkstruct_801202A0 *param_2, s32 param_3) {
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     s16 sv[4];
@@ -12,7 +12,7 @@ s32 *func_8012F49C(s32 *param_1, s32 param_2, s32 param_3) {
     s32 sxy, p, flag;
     s32 m;
     void *pv;
-    m = *(s32 *)(param_2 + 0x20) + 0x34;
+    m = param_2->unk20.val + 0x34;
     ((void (*)(s32))SetRotMatrix)(m);
     ((void (*)(s32))SetTransMatrix)(m);
     pv = (void *)sv;

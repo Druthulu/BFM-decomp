@@ -3900,7 +3900,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_80132EF4(s32 a0, s32 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void func_8012E8C4(u8 *a0);
+extern void func_8012E8C4(Unkstruct_801202A0 *a0);
 extern void guess_HideObjectModel(u8 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 

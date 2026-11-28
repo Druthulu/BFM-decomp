@@ -3058,7 +3058,7 @@ extern void func_8012AD44(s32 *a0, s16 a1);
 
 extern code_fn D_801AD508[];
 
-extern void func_8012B414(s32 a0);
+extern void func_8012B414(Unkstruct_801202A0 *a0);
 
 void func_801813C8(int param_1)
 {

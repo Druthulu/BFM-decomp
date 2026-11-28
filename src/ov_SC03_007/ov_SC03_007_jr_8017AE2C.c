@@ -4766,7 +4766,7 @@ extern void RotMatrixY(s32 a0, void *a1);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern s32 func_8017EF68(void);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
-extern s32 func_8012DF34(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DF34(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 
 s32 func_8017EA48(s32 param_1)
 {

@@ -5621,7 +5621,7 @@ void func_8018A17C(s32 arg0) {
 
 
 
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 #define SHARED_FN func_8018A368

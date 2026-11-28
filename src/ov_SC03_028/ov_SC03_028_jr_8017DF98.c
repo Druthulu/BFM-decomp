@@ -4418,7 +4418,7 @@ void func_80181000(s32 a0)
 
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 func_8012BA10(s32 a0, s32 a1);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern u8 D_801ADE54[];
 
 void func_80181304(void *a0) {
@@ -4463,7 +4463,7 @@ void func_80181374(void *a0) {
 
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 func_8012BA10(s32 a0, s32 a1);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern u8 D_801ADC24[];
 
 void func_80181414(void *a0) {
@@ -5141,7 +5141,7 @@ skip_escape:;
 #include "common.h"
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 func_8012BA10(s32 a0, s32 a1);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern u8 D_801ADE54[];
 
 void func_80182628(void *a0) {

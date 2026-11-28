@@ -3989,7 +3989,7 @@ void func_80180718(s32 a0)
 
 
 extern void (*D_801A4CA0[])(void);
-extern void func_8012E138(s32 a0);
+extern void func_8012E138(Unkstruct_801202A0 *model);
 
 void func_8018077C(s32 *arg0) {
     s32 temp;
@@ -4513,7 +4513,7 @@ void func_801811A4(void *a0) {
 
 
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern void func_8012E138(s32 a0);
+extern void func_8012E138(Unkstruct_801202A0 *model);
 extern void func_80180860(void *a0);
 
 void func_801811F4(s32 arg0) {

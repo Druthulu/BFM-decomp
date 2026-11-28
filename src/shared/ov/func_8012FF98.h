@@ -3,11 +3,11 @@
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_801319E0(s32 a0);
 extern s32 guess_CallActorEventHandler(int);
-void func_8012FF98(u8 *a0) {
-    if (*(s32 *)(a0 + 0xB4) & 0x20) {
-        s32 p = *(s32 *)(a0 + 0x20);
+void func_8012FF98(Unkstruct_801202A0 *a0) {
+    if (a0->unkB4.s & 0x20) {
+        RenderHead *p = a0->unk20.h;
         if (p != 0) {
-            *(u32 *)(p + 4) ^= 0x80000000;
+            p->unk4.u ^= 0x80000000;
         }
         if (guess_TickWaitTimer((s32)a0)) {
             func_80130D48((s32)a0);

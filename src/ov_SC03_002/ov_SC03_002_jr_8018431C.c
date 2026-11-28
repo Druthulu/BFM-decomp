@@ -2833,7 +2833,7 @@ extern void *func_80184218(void *a0);
 extern void func_80183A70(s32 a0);
 extern void func_8018431C(void *a0);
 extern void func_80183C10(void *a0);
-extern void func_8012E688(s32 param_1, u16 param_2, u16 param_3);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 extern void func_80184498(void *arg0);
 extern void func_80183C8C(s32 a0);
 extern void func_80183D58(void);

@@ -4036,7 +4036,7 @@ extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 
 
 
-extern void func_8012B414(int a0);
+extern void func_8012B414(Unkstruct_801202A0 *a0);
 #define SHARED_FN func_8018360C
 #include "../shared/ov/cls_b0084cd9524d.h"
 #undef SHARED_FN
@@ -5257,7 +5257,7 @@ void func_80184D8C(void *a0) {
 
 extern s32 func_80184894(s32 a0);
 extern void func_8018502C(s32 a0);
-extern void func_8012E688(s32 param_1, u16 param_2, u16 param_3);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 extern void func_80185614(s32 a0);
 
 void func_80184E08(s32 a0) {
@@ -5310,7 +5310,7 @@ extern void func_80185614(s32 a0);
 extern s32 func_80184894(s32 a0);
 extern void func_80184FC4(s32 a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern void func_8012E688(s32 param_1, u16 param_2, u16 param_3);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 extern void func_80185614(s32 a0);
 
 void func_80184EF4(s32 a0) {

@@ -628,7 +628,7 @@ void func_80184134(s32 param_1) {
 
 extern s32 func_8012CBCC(s32 a0);
 extern s32 func_8012CC1C(s32 arg0, s32 arg1);
-extern void func_8012E8C4(u8 *a0);
+extern void func_8012E8C4(Unkstruct_801202A0 *a0);
 extern void func_8013C9C4(void *a0);
 extern s32 func_80172658(s32 *a0);
 extern s32 func_801439C0(s32 a0);

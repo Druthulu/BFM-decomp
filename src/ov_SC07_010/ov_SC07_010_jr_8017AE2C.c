@@ -329,7 +329,7 @@ extern void guess_BuildCircle12Points(void *, unsigned short);
 extern void func_801431E8(s32 param_1);
 extern s32 func_8012C044(s32 a0);
 extern void func_80142C9C(s32 *a0);
-extern s32 func_8012BF10(s32 a0, s32 a1);
+extern s32 func_8012BF10(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012AD44(s32 *a0, s16 a1);
 extern void func_801432FC(s32 *a0);
 extern void func_80143390(s32 *a0);

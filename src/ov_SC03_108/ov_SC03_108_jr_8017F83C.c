@@ -3424,7 +3424,7 @@ void func_801807C8(s32 param_1) {
 #undef SHARED_FN
 
 
-extern void func_8012E8C4(s32 a0);
+extern void func_8012E8C4(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80180A84(s32 arg0);
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);

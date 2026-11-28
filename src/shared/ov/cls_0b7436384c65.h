@@ -2,7 +2,7 @@
 void SHARED_FN(s32 a0, s32 a1, s32 a2, void *a3)
 {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
-    extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+    extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
     extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
     extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
     extern void func_80017E68(void *a0, void *a1);

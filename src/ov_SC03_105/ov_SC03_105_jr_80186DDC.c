@@ -3137,7 +3137,7 @@ void func_801873C8(void) {
 }
 
 
-extern void func_8012EC04(s32 a0, s32 a1, s32 *a2);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 
 void func_80187434(void *a0)
 {

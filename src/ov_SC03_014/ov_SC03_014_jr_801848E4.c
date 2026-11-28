@@ -3660,7 +3660,7 @@ extern s32 rand(void);
 extern s32 rsin(s32 a0);                  /* host TU L2198 */
 extern s32 rcos(s32 a0);                  /* host TU L2197 */
 extern s32 guess_YawToPoint(void *a0, void *a1);      /* engine_core canonical */
-extern s32 func_8012BA10(s32 a0, s32 a1);          /* engine_core canonical */
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);          /* engine_core canonical */
 extern s32 func_8012BE54(s32 a0);                 /* canonical void -> cast at use */
 extern s32 func_8012CBA4(s32 a0);                 /* canonical void */
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);       /* host TU L3203 */
@@ -3827,7 +3827,7 @@ void func_80185EF8(s32 a0) {
  * the raw form matching how their addresses are consumed here (never
  * dereferenced in this function; passed on as a pointer arg only). */
 extern s32 func_8012CBCC(s32 a0);
-extern s32 func_8012BA10(s32 a0, s32 a1);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
@@ -3960,7 +3960,7 @@ void func_801863B8(s32 a0) {
  * where that TU already declares the symbol (law 2/1b). Fresh raw-form decls
  * (u8[]) for the two data symbols the TU does not yet mention. */
 extern s32 func_8012CBCC(s32 a0);
-extern s32 func_8012BA10(s32 a0, s32 a1);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -4865,7 +4865,7 @@ s32 a0;
 }
 
 
-extern s32 func_8012BA10(s32 a0, s32 a1);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_8012CBCC(s32 a0);
 
 void func_80188404(a0)

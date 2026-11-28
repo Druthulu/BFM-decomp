@@ -2801,7 +2801,7 @@ extern s16 D_80126B98;
 extern s16 D_80126B9A;
 extern void RotMatrixY(s32 a0, void *a1);
 extern s32 func_8017EF68(void);
-extern s32 func_8012DF34(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DF34(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_8017EA48(s32 param_1);
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(void *param_1);
@@ -2953,7 +2953,7 @@ extern void func_801824FC(s32 param_1);
 extern void func_80182558(void *a0);
 extern void SetRotMatrix(void *a0);                                   /* TU:3117 verbatim */
 extern void SetTransMatrix(void *a0);                                   /* TU:3118 verbatim */
-extern s32 func_8012DF34(s32 a0, s32 a1, s32 a2);                      /* TU:4488 verbatim */
+extern s32 func_8012DF34(Unkstruct_801202A0 *a0, s32 a1, s32 a2);                      /* TU:4488 verbatim */
 extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5); /* fleet modal x2820 */
 extern void guess_RequestSound(s32 a0, s32 a1);                             /* TU:57   verbatim */
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);                                      /* TU:4320 verbatim */
@@ -5694,7 +5694,7 @@ void func_80187080(s32 arg0) {
 
 
 
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 #define SHARED_FN func_8018726C

@@ -4164,7 +4164,7 @@ void func_80185664(void *a0) {
 
 extern s32 func_8018516C(s32 a0);
 extern void func_80185904(s32 a0);
-extern void func_8012E688(s32 param_1, u16 param_2, u16 param_3);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 extern void func_80185EEC(s32 a0);
 
 void func_801856E0(s32 a0) {
@@ -4218,7 +4218,7 @@ extern void func_80185EEC(s32 a0);
 extern s32 func_8018516C(s32 a0);
 extern void func_8018589C(s32 a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern void func_8012E688(s32 param_1, u16 param_2, u16 param_3);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 extern void func_80185EEC(s32 a0);
 
 void func_801857CC(s32 a0) {

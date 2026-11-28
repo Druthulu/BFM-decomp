@@ -3570,7 +3570,7 @@ extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void func_8018AD9C(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 param_4);
 extern s32 rsin(s32 a0);
 extern s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3);
-extern s32 func_8012DF34(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DF34(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 
 
 void func_8018ECA0(s32 arg0) {

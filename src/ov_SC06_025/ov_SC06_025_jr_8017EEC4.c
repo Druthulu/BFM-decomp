@@ -5587,7 +5587,7 @@ extern u16 D_801890C4[];
 extern void (*D_8018907C[])(void);
 extern s32 func_80181C1C(s16 *a0);
 extern s32 func_80180EE8(void);
-extern void func_8012E688(s32 a0, u16 a1, u16 a2);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 extern void func_801818D8(u16 *pv, s32 arg1, s32 n, s32 col);
 
 void func_80182C74(void *arg0) {

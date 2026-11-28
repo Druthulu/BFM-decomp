@@ -9673,7 +9673,7 @@ void func_801873D8(s32 arg0) {
 extern void guess_ZeroMemory(void *a0, s32 a1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_8012B414(int a0);
+extern void func_8012B414(Unkstruct_801202A0 *a0);
 extern void func_80187D68(void *a0);
 
 extern void *D_801EFD70[4];
@@ -13078,7 +13078,7 @@ void func_8018BEEC(void *a0)
 }
 
 
-extern void func_8012B414(int a0);
+extern void func_8012B414(Unkstruct_801202A0 *a0);
 extern void func_80187D68(void *a0);
 extern void func_8018778C(void *a0);
 extern void func_80187A04(void *a0);

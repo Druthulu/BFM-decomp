@@ -3082,7 +3082,7 @@ extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern u16 D_80126B96;
 extern u8 D_80199C18[];
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_8012B414(int a0);
+extern void func_8012B414(Unkstruct_801202A0 *a0);
 
 void func_8017F1A0(s32 a0) {
     s32 s2;
@@ -3743,7 +3743,7 @@ void func_801805B0(void *a0)
 
 
 extern s32 func_8012CBCC(s32 a0);
-extern void func_8012E688(void*, s32, s32);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 
 void func_801805E0(s32 a0) {
     if (((s32 (*)(s32))func_8012CBCC)(a0) & 0x2000) {
@@ -3767,7 +3767,7 @@ extern s32 func_8012B864(Unkstruct_801202A0 *a0);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
-extern void func_8012E688(void*, s32, s32);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 
 void func_80180664(s32 a0) {
 
@@ -3795,7 +3795,7 @@ void func_80180664(s32 a0) {
 
 
 
-extern void func_8012E688(void *a0, s32 a1, s32 a2);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 
 void func_80180728(void *a0) {
@@ -3825,7 +3825,7 @@ void func_80180728(void *a0) {
 
 extern s32 func_8012BD14(s32 a0);
 extern s32 func_80143970(void *a0);
-extern void func_8012E688(void *a0, s32 a1, s32 a2);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 
 #define SHARED_FN func_80180808
 #include "../shared/ov/cls_a9cb371dedc3.h"
@@ -3838,7 +3838,7 @@ extern s32 func_8012B70C(s16 *a0, s16 *a1);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
-extern void func_8012E688(void*, s32, s32);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 
 void func_80180878(s32 a0) {
 

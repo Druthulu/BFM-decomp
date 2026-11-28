@@ -3043,7 +3043,7 @@ extern u8 D_80195B64;
 extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
 extern s32 func_80187560(s32 a0, s32 a1, s32 a2);
 extern s32 func_80187508(s32 param_1);
-extern s32 func_8012DF34(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DF34(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_80187560(s32 a0, s32 a1, s32 a2);
 extern void func_8018B16C(s32 a0, s32 a1, s32 a2);
 extern Blk8_80133CD4 D_801E2EF0;

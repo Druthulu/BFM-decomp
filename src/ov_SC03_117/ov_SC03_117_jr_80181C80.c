@@ -3302,7 +3302,7 @@ void func_80182B68(s32 e) {
     extern void guess_FreeActor(Unkstruct_801202A0 *a0);
     extern s32 func_8012CC64(s32 a0, void *a1);
     extern s32 func_80133784(s32 a0, void *a1, s32 a2);
-    extern void func_8012E688(s32 arg0, s32 arg1, s32 arg2);
+    extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
     extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
     extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 rand(void);
@@ -3720,7 +3720,7 @@ void func_80183434(s32 a0)
 }
 
 
-extern void func_8012E688(s32 arg0, s32 arg1, s32 arg2);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 #define SHARED_FN func_8018355C
 #include "../shared/ov/cls_1437b04571a0.h"
 #undef SHARED_FN
@@ -3728,7 +3728,7 @@ extern void func_8012E688(s32 arg0, s32 arg1, s32 arg2);
 
 
 
-extern void func_8012E688(s32 arg0, s32 arg1, s32 arg2);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
     extern void func_8002AC00(s32 arg0);
 #define SHARED_FN func_8018358C
 #include "../shared/ov/cls_394a2665a0bb.h"
@@ -3776,7 +3776,7 @@ void func_801835C0(s32 a0)
 
 
 extern s32 rsin(s32 a0);
-extern void func_8012E688(s32, s32, s32);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 
 #define SHARED_FN func_801836AC
 #include "../shared/ov/cls_648a1a392d3c.h"
@@ -3810,7 +3810,7 @@ extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 func_8012BDBC(s32 a0, s32 a1);
-extern void func_8012E688(s32, s32, s32);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 
 void func_801837E0(s32 a0)
 {

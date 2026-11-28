@@ -5,16 +5,16 @@ extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern void guess_RequestSound(s32 a0, s32 a1);
-void func_8012E688(s32 param_1, u16 param_2, u16 param_3)
+void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3)
 {
     struct { short v[3]; short pad; short xy[2]; int sp1c; int flag; } f;
     register void *p __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung A headers1) wall:cse-const-addr
     u16 a = param_2;
     register u16 b __asm__("$17") = param_3;  // !FAKE: pin $17 — NEEDED DIFFERS (P36 rung A headers1) wall:cse-const-addr
-    if (*(s32 *)(param_1 + 0x20) != 0) {
-        f.v[0] = (short)*(s32 *)(*(s32 *)(param_1 + 0x20) + 0x48);
-        f.v[1] = (short)*(s32 *)(*(s32 *)(param_1 + 0x20) + 0x4C);
-        f.v[2] = (short)*(s32 *)(*(s32 *)(param_1 + 0x20) + 0x50);
+    if (param_1->unk20.val != 0) {
+        f.v[0] = (short)*(s32 *)(param_1->unk20.val + 0x48);
+        f.v[1] = (short)*(s32 *)(param_1->unk20.val + 0x4C);
+        f.v[2] = (short)*(s32 *)(param_1->unk20.val + 0x50);
         p = &guess_g_CameraWsMatrix;
         SetRotMatrix(p);
         SetTransMatrix(&guess_g_CameraWsMatrix);

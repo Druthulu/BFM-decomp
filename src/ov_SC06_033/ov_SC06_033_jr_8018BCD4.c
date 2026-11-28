@@ -2803,7 +2803,7 @@ extern void func_8018338C(s32 param_1);
 extern s32  guess_TurnStepToTarget(s32 a0, s32 a1);
 extern s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2);
 extern s32  guess_DistSqToPlayer(s32 a0);
-extern void func_8012EA90(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EA90(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern s32 func_80188BF8(s32, s32);
 extern s32 func_80187DA4(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5);
 extern s32 func_801888E8(s32 arg0, u16 arg1);
@@ -2852,7 +2852,7 @@ extern void (*D_801AFC18[])(void);
 extern void func_801863AC(void *a0);
 extern s32 func_8012CC40(s32 arg0, s32 arg1);   /* fleet-canonical: void; $v0 used -> cast at use */
 extern s32  guess_SpawnActorType1C(s32 a0, s32 a1);       /* fleet-canonical */
-extern void func_8012E8C4(u8 *a0);
+extern void func_8012E8C4(Unkstruct_801202A0 *a0);
 extern void guess_HideObjectModel(u8 *a0);
 extern void func_80187A88(s32 a0, s32 a1);
 extern s32  func_80187ED4(s32 a0, s32 a1, s32 a2);

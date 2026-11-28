@@ -4,11 +4,11 @@ extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_Player
 extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-s32 func_8012DF34(s32 a0, s32 a1, s32 a2) {
+s32 func_8012DF34(Unkstruct_801202A0 *a0, s32 a1, s32 a2) {
     s32 s0 = a2;
     s32 *p = &guess_g_PlayerActor;
     if (a0 != 0) {
-        if (*(s16 *)(a0 + 0xAA) != 0) {
+        if (a0->unkAA != 0) {
             return 0;
         }
     }

@@ -1,11 +1,11 @@
 /* func_8012EA90 — shared body (overlay slot 0x80128158, h_exact fae86808). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8012EA90(s32 param_1, s32 param_2, s32 *param_3)
+void func_8012EA90(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3)
 {
     Pair16 buf;
     s32 iVar4;
     u32 v;      /* $s1 */
-    iVar4 = *(s32 *)(param_1 + 0x20);
+    iVar4 = param_1->unk20.val;
     v = *(u32 *)(iVar4 + 0x20);
     if (v == 0) {
         *(Blk16 *)(param_3)        = *(Blk16 *)(iVar4 + 0x34);

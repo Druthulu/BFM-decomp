@@ -2797,7 +2797,7 @@ extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern s32 guess_AllocSpriteObjectHigh(void);
 extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
 extern void func_80180224(u8 *arg0);
-extern void func_8012B414(int a0);
+extern void func_8012B414(Unkstruct_801202A0 *a0);
 extern void func_801803DC(Unkstruct_801202A0 *arg0);
 extern void func_801805EC(void *a0);
 extern void (*D_80191978[])(void);
@@ -3914,7 +3914,7 @@ void func_80188124(void *a0) {
 
 extern s32 func_80187C2C(s32 a0);
 extern void func_801883C4(s32 a0);
-extern void func_8012E688(s32 param_1, u16 param_2, u16 param_3);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 extern void func_801889AC(s32 a0);
 
 void func_801881A0(s32 a0) {
@@ -3967,7 +3967,7 @@ extern void func_801889AC(s32 a0);
 extern s32 func_80187C2C(s32 a0);
 extern void func_8018835C(s32 a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern void func_8012E688(s32 param_1, u16 param_2, u16 param_3);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 extern void func_801889AC(s32 a0);
 
 void func_8018828C(s32 a0) {

@@ -3126,7 +3126,7 @@ extern s32  rcos(s32 a0);
 extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern s32  guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
-extern s32  func_8012BA10(s32 a0, s32 a1);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void func_800599B8(s32 a0, s32 a1);
 
 extern u8  guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
@@ -3509,7 +3509,7 @@ extern s32  rcos(s32 a0);
 extern s32 func_8012B864(Unkstruct_801202A0 *a0);
 extern s32  guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
-extern s32  func_8012BA10(s32 a0, s32 a1);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 
 extern u8 D_8019EEAC;
 extern u8 D_8019EC8C;
@@ -3568,7 +3568,7 @@ extern s32  rcos(s32 a0);
 extern s32 func_8012B864(Unkstruct_801202A0 *a0);
 extern s32  guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
-extern s32  func_8012BA10(s32 a0, s32 a1);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 
 extern u8 D_8019EF7C;
 extern u8 D_8019EC8C;
@@ -3634,7 +3634,7 @@ extern s32  rand(void);
 extern s32  rsin(s32 a0);
 extern s32  rcos(s32 a0);
 extern s32  func_80047D3C(s32 a0);
-extern s32  func_8012BA10(s32 a0, s32 a1);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32  func_8012BD14(s32 a0);
 extern s32  func_8012B8A4(s32 a0);
 extern s32  func_8012D624(s32 a0, s32 a1, s32 a2);

@@ -4647,7 +4647,7 @@ extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 func_8012CBA4(s32 a0);
-extern s32 func_8012BA10(s32 a0, s32 a1);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void func_800D0C48(s32 a0);
 extern void func_8002AC00(s32 arg0);
 extern int func_8001AAA0(s32 arg0);

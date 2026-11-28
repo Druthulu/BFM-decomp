@@ -3570,7 +3570,7 @@ void func_80184494(void *a0) {
 
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern void func_8012E8C4(s32 a0);
+extern void func_8012E8C4(Unkstruct_801202A0 *a0);
 extern void func_80184580(s32 a0);
 extern void func_80184750(s32);
 
@@ -3997,7 +3997,7 @@ void func_80184F30(s32 arg0) {
 
 
 
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 #define SHARED_FN func_8018511C

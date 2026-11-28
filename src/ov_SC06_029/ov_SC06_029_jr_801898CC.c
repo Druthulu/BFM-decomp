@@ -2871,7 +2871,7 @@ extern s32 D_8019EA38[];
 extern s32 func_8012B70C(s16 *a0, s16 *a1);
 extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 extern void func_801828E4(s32 param_1);
-extern void func_8012EA90(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EA90(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void func_80182BC8(s32 a0);
 extern void (*D_80190940[])(void);
 extern void func_80182D74(Unkstruct_80126B58 *a0);
@@ -3041,7 +3041,7 @@ extern void func_801870B4(void);
 extern s32 func_8012B6D4(s16 *a0, s16 *a1);
 extern s32 func_801870D4(s32 arg0);
 extern s32 func_80187148(s32 arg0);
-extern s32 func_8012BA10(s32 a0, s32 a1);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_801871E8(void);
 extern u16 D_8019126C;
 extern s32 func_80187230(s32 arg0);
@@ -3057,7 +3057,7 @@ extern u8 D_801B2B80;
 extern void func_80187394(void);
 extern s32 func_801873F4(void);
 extern s16 D_80191254[];
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern s32 func_80013350(s32 a0, s32 a1);
 extern s32 func_8018743C(void);
 extern Vec_80187A04 D_8019217C;
@@ -3570,7 +3570,7 @@ void func_8018A084(void *a0) {
 
 
 
-extern void func_8012EA90(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EA90(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void func_80017274(s32 a0, s32 a1);
 extern SVec_8018A180 D_801921E8;

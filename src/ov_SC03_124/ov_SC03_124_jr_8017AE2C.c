@@ -4805,7 +4805,7 @@ void func_8017EED4(void *a0) {
 }
 
 
-extern void func_8012E688(void *, s32, s32);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 extern s32 func_801842F8(u8, u8, u8, u8);
 extern void guess_ShowObjectModel(s32);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);

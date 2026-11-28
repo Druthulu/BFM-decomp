@@ -5737,7 +5737,7 @@ extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 
 
 
-extern void func_8012B414(int a0);
+extern void func_8012B414(Unkstruct_801202A0 *a0);
 #define SHARED_FN func_801803DC
 #include "../shared/ov/cls_b0084cd9524d.h"
 #undef SHARED_FN

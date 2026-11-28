@@ -3828,7 +3828,7 @@ void func_8017EEFC(s32 param_1) {
 
 void func_8017EF7C(s32 a0) {
     extern s32 rsin(s32 a0);
-    extern s32 func_8012BF10(s32 arg0, s32 arg1);
+    extern s32 func_8012BF10(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
     extern u8 D_80183D14;
     u32 v;
@@ -3844,7 +3844,7 @@ void func_8017EF7C(s32 a0) {
 }
 
 
-extern s32 func_8012BF10(s32 arg0, s32 arg1);
+extern s32 func_8012BF10(Unkstruct_801202A0 *a0, s32 a1);
     extern void func_8012AD44(s32 *a0, s16 a1);
 #define SHARED_FN func_8017EFE0
 #include "../shared/ov/cls_11b208d1a5aa.h"

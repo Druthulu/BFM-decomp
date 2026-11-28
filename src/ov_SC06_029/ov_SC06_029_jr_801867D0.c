@@ -2870,7 +2870,7 @@ extern s32 D_8019EA38[];
 extern s32 func_8012B70C(s16 *a0, s16 *a1);
 extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 extern void func_801828E4(s32 param_1);
-extern void func_8012EA90(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EA90(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void func_80182BC8(s32 a0);
 extern void (*D_80190940[])(void);
 extern void func_80182D74(Unkstruct_80126B58 *a0);
@@ -3477,7 +3477,7 @@ s32 func_80187148(s32 arg0) {
 
 
 extern s32 D_801DFF70;
-extern s32 func_8012BA10(s32 a0, s32 a1);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 
 s32 func_801871E8(void) {
     s32 ret;
@@ -3571,7 +3571,7 @@ void func_80187394(void)
 
 
 extern s32 D_801DFF74;
-extern s32 func_8012BA10(s32 a0, s32 a1);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 
 s32 func_801873F4(void) {
     s32 ret;
@@ -3593,7 +3593,7 @@ extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerP
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern s16 D_80191254[];
 
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 func_8012B77C(s32 out, s32 from, s32 to);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
@@ -3855,7 +3855,7 @@ extern s32 D_801DFF88;
 extern s32 D_801DFF80;
 extern s32 D_801DFF84;
 extern s16 D_80191254[];
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
@@ -3882,7 +3882,7 @@ void func_80187B80(void) {
 extern s32 D_801DFF74;
 extern s32 D_801DFF88;
 extern s16 D_80191254[];
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_SetLocalVelocity(s32 a0, s32 a1);
@@ -3941,7 +3941,7 @@ s32 func_80187CE4(void) {
 
 extern s32 rcos(s32 a0);
 extern s32 rsin(s32 a0);
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern u8 *func_8012913C(s32 a0);
 extern s32 rand(void);
@@ -4123,7 +4123,7 @@ void func_80188240(void)
 
 
 extern s32 D_801DFF78;
-extern void func_8012EA90(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EA90(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 func_8018BFC8(s32 a0, s32 a1);
 extern s16 D_801921AC[3];
@@ -4166,7 +4166,7 @@ extern s32 func_8017C8E4(s32 arg);
 extern s32 D_801DFF74;
 extern s32 D_801DFF7C;
 extern s16 D_801921B4[];
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 void func_80188490(void) {

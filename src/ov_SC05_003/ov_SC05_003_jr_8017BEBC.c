@@ -4770,7 +4770,7 @@ extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_80132EF4(s32 a0, s32 a1);
 extern s32 func_80180C44(Unkstruct_801202A0 *a0, void *a1, s32 a2);
 extern void func_80180E34(s32 arg0);
-extern void func_8012E8C4(s32 a0);
+extern void func_8012E8C4(Unkstruct_801202A0 *a0);
 extern void func_80130D48(s32 a0);
 extern void func_801807F8(s32 a0);
 extern s32 func_80047D3C(s32 a0);
@@ -5303,7 +5303,7 @@ void func_80181438(s32 a0) {
 }
 
 
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 extern u8 D_801A4794[];
@@ -5849,7 +5849,7 @@ void func_80182208(s32 arg0) {
 
 
 
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 #define SHARED_FN func_801823F4

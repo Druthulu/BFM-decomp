@@ -2803,7 +2803,7 @@ extern s16 D_80126B98;
 extern s16 D_80126B9A;
 extern void RotMatrixY(s32 a0, void *a1);
 extern s32 func_8017EF68(void);
-extern s32 func_8012DF34(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DF34(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_8017EA48(s32 param_1);
 extern s32 func_8017EEA4(s32 a0);
 extern void func_8017EC90(s32 a0, s32 a1);
@@ -3262,7 +3262,7 @@ extern void SetRotMatrix(void *a0);                                   /* TU:3117
 extern void SetTransMatrix(void *a0);                                   /* TU:3118 verbatim */
 extern void RotTransSV(void *a0, void *a1, void *a2);                  /* TU:3119 verbatim */
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);              /* TU:588  verbatim */
-extern s32 func_8012DF34(s32 a0, s32 a1, s32 a2);                      /* TU:4488 verbatim */
+extern s32 func_8012DF34(Unkstruct_801202A0 *a0, s32 a1, s32 a2);                      /* TU:4488 verbatim */
 extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5); /* fleet modal x2820 */
 extern void guess_RequestSound(s32 a0, s32 a1);                             /* TU:57   verbatim */
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);                                      /* TU:4320 verbatim */
@@ -4039,7 +4039,7 @@ extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
-extern s32 func_8012DF34(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DF34(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 

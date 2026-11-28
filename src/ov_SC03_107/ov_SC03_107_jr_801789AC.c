@@ -266,7 +266,7 @@ extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void RotMatrixYXZ(void *m, void *p);
 extern void func_8012B370(int a0);
 extern void func_8004978C(s16 *a0, void *a1);
-extern void func_8012B414(int a0);
+extern void func_8012B414(Unkstruct_801202A0 *a0);
 extern Mat32 D_800AE620;
 extern void RotMatrixX(int r, void *m);
 extern void RotMatrixY(int r, void *m);
@@ -285,7 +285,7 @@ extern s16 D_80126CB4;
 extern s32 func_8012B864(Unkstruct_801202A0 *a0);
 extern s32 func_8012B8A4(s16 *a0);
 extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
-extern s32 func_8012BA10(s32 arg0, s32 arg1);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_8012BB3C(s32 arg0, s32 arg1, u32 arg2, s32 arg3);
 extern void Square0(s32 *a0, s32 *a1);
 extern s32 func_8012BC60(VECTOR *a0, VECTOR *a1);
@@ -301,7 +301,7 @@ extern s32 func_8012BE54(s32 a0);
 extern s32 func_800132BC(s32 a0, s32 a1);
 extern s32 guess_DistSqXZToPoint(s32 arg0, u16 * arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 func_8012BF10(s32 a0, s32 a1);
+extern s32 func_8012BF10(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012BF54(void *a0);
 extern void func_8012BF68(void *a0);
@@ -384,13 +384,13 @@ extern s32 func_8012DE2C(s32 a0);
 extern s32 func_8012DDA4(void);
 extern s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_8012DDA4(void);
-extern s32 func_8012DF34(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DF34(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s16 D_80126B9A;
 extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern void func_8012DFBC(void);
 extern void func_8012DFCC(void);
 extern void func_8012E014(s32 arg0);
-extern void func_8012E138(int model);
+extern void func_8012E138(Unkstruct_801202A0 *model);
 extern s32 func_8012DFD4(u8 *a0);
 extern void func_8012F0BC(s32 *a0, s32 *a1, s32 *a2);
 extern void func_8012F1A4(s32 *a0, s32 a1, s32 *a2);
@@ -399,7 +399,7 @@ extern void func_8012F038(int param_1, short *param_2, short *param_3);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern void func_8012E138(int model);
+extern void func_8012E138(Unkstruct_801202A0 *model);
 extern s32 func_8012E27C(void);
 extern void func_8012E284(void);
 extern u16 GetTPage(s32, s32, s32, s32);
@@ -416,17 +416,17 @@ extern s32 func_8012E544(s32 a0);
 extern s32 func_8012E57C(s32 a0, s32 a1);
 extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
-extern void func_8012E688(s32 param_1, u16 param_2, u16 param_3);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 extern void guess_ShowObjectModel(u8 *a0);
 extern void guess_HideObjectModel(u8 *a0);
-extern void func_8012E8C4(u8 *a0);
+extern void func_8012E8C4(Unkstruct_801202A0 *a0);
 extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
 extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_RespawnSmallObjectType1E(s32);
 extern void guess_StartPadVibration(void *);
 extern void func_8012E9C0(int param_1);
-extern void func_8012EA90(s32 param_1, s32 param_2, s32 *param_3);
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EA90(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern s32 func_8002A4FC(s32 a0);
 extern s32 func_8012EECC(s32 a0);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
@@ -444,7 +444,7 @@ extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern s32 RotTransPers(s32, s32, s32*, s32*);
 extern s32 * guess_WorldToScreen(s32 *param_1, s32 param_2);
-extern s32 * func_8012F49C(s32 *param_1, s32 param_2, s32 param_3);
+extern s32 * func_8012F49C(s32 *param_1, Unkstruct_801202A0 *param_2, s32 param_3);
 extern void *memcpy(void *, const void *, u32);
 extern u8 D_80126C38;
 extern u8 D_80126C40;
@@ -484,13 +484,13 @@ extern void func_8012FE70(s32 a0);
 extern void func_8012FF00(s32 a0);
 extern void func_8012FF4C(s32 a0);
 extern void func_80130D48(s32 a0);
-extern void func_8012FF98(u8 *a0);
+extern void func_8012FF98(Unkstruct_801202A0 *a0);
 extern s32 guess_PlayActorSound(void *a0);
 extern void func_8013001C(void *a0);
 extern void func_80130088(void *a0);
 extern s32 guess_DistSqToPlayer(s32);
 extern void func_801300F4(s32 a0);
-extern void func_801301E8(u8 *a0);
+extern void func_801301E8(Unkstruct_801202A0 *a0);
 extern void func_80130278(s32 arg0);
 extern void func_80130314(s32 a0);
 extern void func_80130360(s32 a0);
@@ -8088,7 +8088,7 @@ void func_8017FE24(s32 e) {
     extern void guess_FreeActor(Unkstruct_801202A0 *a0);
     extern s32 func_8012CC64(s32, s32);
     extern s32 func_80133784(s32 a0, void *a1, s32 a2);
-    extern void func_8012E688(s32, u16, u16);
+    extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
     extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
     extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 rand(void);
@@ -8502,7 +8502,7 @@ void func_801806F0(s32 a0)
 
 
 
-extern void func_8012E688(s32, u16, u16);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 #define SHARED_FN func_80180818
 #include "../shared/ov/cls_1437b04571a0.h"
 #undef SHARED_FN
@@ -8512,7 +8512,7 @@ extern void func_8012E688(s32, u16, u16);
 
 
 
-extern void func_8012E688(s32, u16, u16);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
     extern void func_8002AC00(s32 arg0);
 #define SHARED_FN func_80180848
 #include "../shared/ov/cls_394a2665a0bb.h"
@@ -8560,7 +8560,7 @@ void func_8018087C(s32 a0)
 
 
 extern s32 rsin(s32 a0);
-extern void func_8012E688(s32, u16, u16);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 
 #define SHARED_FN func_80180968
 #include "../shared/ov/cls_648a1a392d3c.h"
@@ -8594,7 +8594,7 @@ extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 func_8012BDBC(s32 a0, s32 a1);
-extern void func_8012E688(s32, u16, u16);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 
 void func_80180A9C(s32 a0)
 {
@@ -9607,7 +9607,7 @@ void func_80182150(s32 arg0) {
 
 
 
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 #define SHARED_FN func_8018233C

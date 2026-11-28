@@ -3327,7 +3327,7 @@ void func_80180D3C(s32 arg0) {
     extern s32 func_8012B8A4(s16 *a0);
     extern s32 func_801789AC(s32 arg0);
     extern void func_80178D18(void);
-    extern void func_8012E688(s32 param_1, u16 param_2, u16 param_3);
+    extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
     extern u8 D_801C02A8[];
     extern u8 D_801C0178[];
     extern s32 D_8018B878;
@@ -3440,7 +3440,7 @@ void func_80180FEC(s32 a0) {
 }
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_8012E688(s32 a0, u16 a1, u16 a2);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 
 
 extern s32 func_8012B6D4(s16 *a0, s16 *a1);
@@ -6213,7 +6213,7 @@ extern s32 D_801C49E8[];
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 void func_80184C48(void *a0)
@@ -6357,7 +6357,7 @@ extern void guess_AddPolyG4(void *a0, void *a1);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
-extern void func_8012B414(int a0);
+extern void func_8012B414(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
           /* 0x08 */

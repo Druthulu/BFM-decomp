@@ -10092,7 +10092,7 @@ void func_801865E8(void *a0) {
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 extern s32 D_801C5BDC[];
@@ -10238,7 +10238,7 @@ extern void guess_AddPolyG4(void *a0, void *a1);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
-extern void func_8012B414(int a0);
+extern void func_8012B414(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
           /* 0x08 */
@@ -14096,7 +14096,7 @@ void func_8018BDE4(s32 arg0) {
 
 
 
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 #define SHARED_FN func_8018BFD0

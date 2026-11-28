@@ -4414,7 +4414,7 @@ extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2);
 extern s32  guess_DistSqToPlayer(s32 a0);
-extern void func_8012EA90(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EA90(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void func_80184F14(s32, s32);
 extern s32 func_801840C0(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5);

@@ -8349,7 +8349,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
  * only so the standalone match_one compile (no engine_core.h on its -I path) works. */
 
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 func_8012C51C(void *a0, s32 a1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
@@ -8515,7 +8515,7 @@ void func_8018552C(s32 a0) {
  * guess_RotTransSVWithMatrix / func_80135888 / guess_SetPlayerHit call chain. */
 
 
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);

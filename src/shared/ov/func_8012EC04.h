@@ -1,14 +1,14 @@
 /* func_8012EC04 — shared body (overlay slot 0x80128158, h_exact 32bb75a9). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
-void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3)
+void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3)
 {
     struct { s16 h[8]; } buf;
     s32 iVar4;
     s32 M;
     s32 c;
     u32 v;   /* $s1 */
-    iVar4 = *(s32 *)(param_1 + 0x20);
+    iVar4 = param_1->unk20.val;
     v = *(u32 *)(iVar4 + 0x20);
     if (v == 0) {
         *(Blk16 *)(param_3)             = *(Blk16 *)(iVar4 + 0x34);
@@ -40,7 +40,7 @@ void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3)
     }
     /* --- GTE tail --- */
     /* gte_SetRotMatrix(M) */
-    M = *(s32 *)(param_1 + 0x20) + 0x34;
+    M = param_1->unk20.val + 0x34;
     gte_SetRotMatrix(M);
     /* column 0: param_3 in place */
     gte_ldclmv((s32)param_3); gte_rtir();
@@ -54,7 +54,7 @@ void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3)
     gte_ldclmv(c); gte_rtir();
     gte_stclmv(c);
     /* gte_SetTransMatrix(M) — M reloaded */
-    M = *(s32 *)(param_1 + 0x20) + 0x34;
+    M = param_1->unk20.val + 0x34;
     gte_SetTransMatrix(M);
     /* gte_ldlv0(param_3->t) ; gte_rt() ; gte_stlvnl(param_3->t) */
     c = (s32)param_3 + 0x14;

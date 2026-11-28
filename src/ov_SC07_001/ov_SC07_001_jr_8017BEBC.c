@@ -3593,7 +3593,7 @@ void func_8017EDC0(s32 a0, s32 a1, s32 a2, s32 a3)
 
 
 extern s16 D_80185034[];
-extern void func_8012EC04(s32 a0, s32 a1, void *a2);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern u8 *func_8012913C(s32 a0);
 extern s32 func_8012C51C(void *a0, s32 a1);

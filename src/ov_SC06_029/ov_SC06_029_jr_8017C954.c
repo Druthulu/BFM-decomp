@@ -6273,7 +6273,7 @@ void func_801828E4(s32 param_1) {
  * 8, 0xA, 0xC, 0xE) from the pointer synthesized out of entity field +0x58's low 28 bits.
  */
 
-extern void func_8012EA90(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EA90(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 
 
@@ -7362,7 +7362,7 @@ extern u8  guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_Bo
 extern u8  guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern s32 D_801DFD38[];
 
-extern void func_8012EA90(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EA90(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern s32  func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32  func_8012B70C(s16 *a0, s16 *a1);

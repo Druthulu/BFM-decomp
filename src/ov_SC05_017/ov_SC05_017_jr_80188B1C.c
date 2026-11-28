@@ -2927,7 +2927,7 @@ extern void *func_8018596C(void *a0);
 extern void func_801851C4(s32 a0);
 extern void func_80185A70(void *a0);
 extern void func_80185364(void *a0);
-extern void func_8012E688(s32 param_1, u16 param_2, u16 param_3);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 extern void func_80185BEC(s32 a0);
 extern void func_801853E0(s32 a0);
 extern void func_801854AC(void);
@@ -4629,7 +4629,7 @@ extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 
 
-extern void func_8012B414(int a0);
+extern void func_8012B414(Unkstruct_801202A0 *a0);
 #define SHARED_FN func_8018B054
 #include "../shared/ov/cls_b0084cd9524d.h"
 #undef SHARED_FN

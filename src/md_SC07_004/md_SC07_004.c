@@ -9107,7 +9107,7 @@ void func_801AD6C4(void *a0) {
 /* 12-byte arg-block built at sp+0x10 for the ApplyMatrixLV call */
 
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
-extern void func_8012B414(s32 a0);
+extern void func_8012B414(Unkstruct_801202A0 *a0);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 
 void func_801AD700(void *a0)
@@ -9868,7 +9868,7 @@ void func_801AE624(void *a0) {
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(void *a0);
 extern void guess_ApplyAccelAndVelocity(s32 a0);
-extern void func_8012B414(s32 a0);
+extern void func_8012B414(Unkstruct_801202A0 *a0);
 
 void func_801AE6D4(void *arg0) {
     if (guess_TickWaitTimer((s32)arg0) != 0) {

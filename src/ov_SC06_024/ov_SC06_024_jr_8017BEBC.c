@@ -3263,7 +3263,7 @@ void func_8017DAE0(s32 param_1)
 }
 
 
-extern void func_8012EC04(s32, s32, s32 *);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32, s32, s32);
 extern s32 func_80132EF4(s32, s32);
 extern s32 func_80128DB4(s32, s32*);
@@ -3271,7 +3271,7 @@ extern s32 func_8012BE54(s32);
 extern void func_8017EC4C(s32);
 extern void func_8017EADC(s32);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 func_8012BA10(s32, s32);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_8012BDBC(s32, s32);
 extern void guess_RequestSound(s32, s32);
 extern void func_80128D60(s32, s32 *, s32 *);
@@ -3502,7 +3502,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_80128D60(s32 a0, s32 *a1, s32 *a2);
 extern s32 func_80128DB4(s32 a0, s32 *a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern void func_8012EC04(s32 a0, s32 a1, s32 *a2);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 func_8012C51C(void *a0, s32 a1);
 extern s32 func_80132EF4(s32 a0, s32 a1);
@@ -3832,7 +3832,7 @@ s32 func_8017E8F8(s32 a0) {
 }
 
 
-extern void func_8012EC04(s32 a0, s32 a1, s32 *a2);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 func_8012B77C(void *a0, s32 a1, void *a2);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
@@ -3927,7 +3927,7 @@ void func_8017EADC(s32 a0) {
 #include "common.h"
 
 
-extern void func_8012EC04(s32, s32, s32 *);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32, s32, s32);
 extern s32  func_80135888(s32, s32, s32, s32);
 extern void guess_SetPlayerHit(s32, s32, s32, s32, s32, s32);
@@ -4177,7 +4177,7 @@ extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_Frame
 extern s32 D_801E1158;
 extern s32 D_801935B0;
 extern s32 D_801935B8;
-extern void func_8012EC04(s32 a0, s32 a1, s32 *a2);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 func_80132EF4(s32 a0, s32 a1);
 extern s32 rand(void);
@@ -4609,7 +4609,7 @@ void func_80180140(s32 param_1) {
 void func_801801D0(void) {
 }
 
-extern void func_8012E8C4(s32 a0);
+extern void func_8012E8C4(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 #define SHARED_FN func_801801D8

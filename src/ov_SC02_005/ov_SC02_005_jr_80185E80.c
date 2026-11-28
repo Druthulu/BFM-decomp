@@ -1147,7 +1147,7 @@ s32 func_80187508(s32 param_1)
 #include "common.h"
 
 
-extern s32 func_8012DF34(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DF34(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 
 s32 func_80187560(s32 a0, s32 a1, s32 a2) {
     Vec4h_80187560 p1;

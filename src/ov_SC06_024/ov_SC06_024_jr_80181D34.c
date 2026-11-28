@@ -2687,7 +2687,7 @@ extern s32 D_80193418;
 extern s32 D_801933F8;
 extern s32 D_80193338;
 extern void func_8017DAE0(s32 param_1);
-extern void func_8012EC04(s32, s32, s32 *);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32, s32, s32);
 extern s32 func_80132EF4(s32, s32);
 extern s32 func_80128DB4(s32, s32*);
@@ -2695,7 +2695,7 @@ extern s32 func_8012BE54(s32);
 extern void func_8017EC4C(s32);
 extern void func_8017EADC(s32);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 func_8012BA10(s32, s32);
+extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_8012BDBC(s32, s32);
 extern void guess_RequestSound(s32, s32);
 extern u8 D_80193470;
@@ -2753,7 +2753,7 @@ extern void (*D_8019366C[])(void);
 extern void func_80180104(void *a0);
 extern void func_80180140(s32 param_1);
 extern void func_801801D0(void);
-extern void func_8012E8C4(s32 a0);
+extern void func_8012E8C4(Unkstruct_801202A0 *a0);
 extern void func_801801D8(s32 a0);
 extern s32 func_80180218(void);
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
@@ -3817,7 +3817,7 @@ extern void func_8012AD44(s32 *a0, s16 a1);
 
 extern code_fn D_801AC64C[];
 
-extern void func_8012B414(s32 a0);
+extern void func_8012B414(Unkstruct_801202A0 *a0);
 
 void func_801838A0(int param_1)
 {

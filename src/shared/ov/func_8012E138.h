@@ -7,7 +7,7 @@ extern void func_8012F038(int param_1, short *param_2, short *param_3);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-void func_8012E138(int model) {
+void func_8012E138(Unkstruct_801202A0 *model) {
     Vec3s cam;
     int bufB[2];
     int bufA[2];
@@ -16,25 +16,25 @@ void func_8012E138(int model) {
     cam.x = guess_g_PlayerPosX;
     cam.y = guess_g_PlayerPosY;
     cam.z = guess_g_PlayerPosZ;
-    func_8012F038(*(int *)(model + 0x20) + 0x34, &cam, bufA);
-    m = *(int *)(model + 0x20);
+    func_8012F038(model->unk20.val + 0x34, &cam, bufA);
+    m = model->unk20.val;
     if (m != 0) {
         int mm;
         RotMatrixZYX(m + 0x10, m + 0x34);
-        mm = *(int *)(model + 0x20);
-        s = *(u16 *)(model + 6) + *(u16 *)(model + 0x50);
+        mm = model->unk20.val;
+        s = model->unk4.i.hi.u + model->unk50.w.unk50.u;
         *(u16 *)(mm + 8) = s;
         *(int *)(mm + 0x48) = s;
-        s = *(u16 *)(model + 0xA) + *(u16 *)(model + 0x52);
+        s = model->unk8.i.hi.u + model->unk50.w.unk52.u;
         *(u16 *)(mm + 0xA) = s;
         *(int *)(mm + 0x4C) = s;
-        s = *(u16 *)(model + 0xE) + *(u16 *)(model + 0x54);
+        s = model->unkC.i.hi.u + model->unk50.w.unk54.u;
         *(u16 *)(mm + 0xC) = s;
         *(u16 *)(mm + 0x2C) = *(u16 *)(mm + 0x2C) | 1;
         *(int *)(mm + 0x50) = s;
     }
-    guess_RotTransSVWithMatrix(*(int *)(model + 0x20) + 0x34, bufA, bufB);
-    if (func_80135888(*(int *)(model + 0x20), *(int *)(model + 0x58), bufB, &cam)) {
+    guess_RotTransSVWithMatrix(model->unk20.val + 0x34, bufA, bufB);
+    if (func_80135888(model->unk20.val, model->unk58.s, bufB, &cam)) {
         guess_g_PlayerPosX = cam.x;
         guess_g_PlayerPosY = cam.y;
         guess_g_PlayerPosZ = cam.z;

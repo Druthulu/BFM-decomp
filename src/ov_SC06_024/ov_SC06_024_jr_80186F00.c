@@ -2677,7 +2677,7 @@ extern void func_8017FCC0(void *a0);
 extern void (*D_8019366C[])(void);
 extern void func_80180104(void *a0);
 extern void func_801801D0(void);
-extern void func_8012E8C4(s32 a0);
+extern void func_8012E8C4(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void func_801801D8(s32 a0);
@@ -2742,7 +2742,7 @@ extern void func_80183640(void *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void func_801837D0(s32 a0);
 extern code_fn D_801AC64C[];
-extern void func_8012B414(s32 a0);
+extern void func_8012B414(Unkstruct_801202A0 *a0);
 extern void func_801838A0(int param_1);
 extern void func_801838F0(s32 arg0);
 extern void func_80183B34(void);
@@ -3073,7 +3073,7 @@ void func_801875A4(s32 s0) {
 }
 
 
-extern void func_8012EC04(s32 param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 
@@ -3602,7 +3602,7 @@ extern s32 func_8012CC40(s32 arg0, s32 arg1);   /* fleet-canonical: void; $v0 us
 extern s32  guess_SpawnActorType1C(s32 a0, s32 a1);       /* fleet-canonical */
 extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern void func_8012E8C4(s32);
+extern void func_8012E8C4(Unkstruct_801202A0 *a0);
 extern void guess_HideObjectModel(u8 *a0);
 extern void func_8018956C(s32 a0, s32 a1);
 extern s32  func_801899B8(s32 a0, s32 a1, s32 a2);

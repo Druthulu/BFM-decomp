@@ -3012,7 +3012,7 @@ extern struct Vec D_801B8770;
 extern void func_801854C4(s32 a0);
 extern void func_80185D70(void *a0);
 extern void func_80185664(void *a0);
-extern void func_8012E688(s32 param_1, u16 param_2, u16 param_3);
+extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3);
 extern void func_80185EEC(s32 a0);
 extern void func_801856E0(s32 a0);
 extern void func_801857AC(void);

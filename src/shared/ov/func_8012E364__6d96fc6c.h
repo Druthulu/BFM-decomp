@@ -6,7 +6,7 @@ void func_8012E364(s32 arg0_)
     extern s16 D_80126CE0;
     extern s32 D_8018E690;
     extern s32 D_8018E694;
-    s32 arg0;
+    Unkstruct_801202A0 *arg0;
     s32 prev;
     u16 flags;
     s32 a;
@@ -14,18 +14,18 @@ void func_8012E364(s32 arg0_)
     s32 v;
     s16 d;
     s32 spd;
-    s32 e1;
-    s32 e2;
+    RenderHead *e1;
+    RenderHead *e2;
 
     arg0 = arg0_;
-    *(s16 *)(arg0 + 0x5C) = 0;
+    CAST_ALIAS(s16, (u8 *)arg0, 0x5C) = 0;
     a = D_80126CE0;
     if (a == 0) {
         D_8018E690 = 0x1000;
         D_8018E694 = 0x1000;
     }
     a = ((0x90 - a) << 12) / 0x90;
-    ((Unkstruct_801202A0 *)arg0)->unk1C.s += 1;
+    arg0->unk1C.s += 1;
     spd = 0x1000;
 
     diff = D_8018E690 - a;
@@ -36,15 +36,15 @@ void func_8012E364(s32 arg0_)
     }
 
     prev = D_8018E694;
-    e1 = ((Unkstruct_801202A0 *)arg0)->unk20.val;
+    e1 = arg0->unk20.h;
     v = D_8018E690 - prev + spd;
     D_8018E694 = spd;
-    flags = ((RenderHead *)e1)->unk2C.u;
+    flags = e1->unk2C.u;
     D_8018E690 = v;
-    ((RenderHead *)e1)->unk2C.u = flags | 0x10;
-    e2 = ((Unkstruct_801202A0 *)arg0)->unk20.val;
+    e1->unk2C.u = flags | 0x10;
+    e2 = arg0->unk20.h;
     d = abs(v);
-    ((RenderHead *)e2)->unk18.w.unk1C.s = d;
-    ((RenderHead *)e2)->unk18.w.unk18.s = d;
-    *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk20.val + 0x1A) = 0x1000;
+    e2->unk18.w.unk1C.s = d;
+    e2->unk18.w.unk18.s = d;
+    *(s16 *)(arg0->unk20.val + 0x1A) = 0x1000;
 }

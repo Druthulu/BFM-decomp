@@ -2797,7 +2797,7 @@ extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern void (*D_80183D08[])(void *);
 extern void func_8017EEFC(s32 param_1);
 extern void func_8017EF7C(s32 a0);
-extern s32 func_8012BF10(s32 arg0, s32 arg1);
+extern s32 func_8012BF10(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8017EFE0(void *a0);
 extern s32 func_8017F01C(void);
 extern void (*D_80183D58[])(void);
