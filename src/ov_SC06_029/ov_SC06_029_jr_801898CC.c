@@ -3123,7 +3123,7 @@ extern void func_80188BEC(void *a0);
 extern void (*D_801921D0[])(void);
 extern void func_80188C28(void *a0);
 extern void (*D_801921D8[])(void);
-extern void func_80188C64(void *a0);
+extern void func_80188C64(Unkstruct_80126B58 *a0);
 extern void (*D_801921E0[])(void);
 extern void func_80188CA0(void *a0);
 extern void (*D_80192210[])(void);

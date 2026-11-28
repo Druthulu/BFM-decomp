@@ -3709,7 +3709,7 @@ void func_80151878(void) {
 #include "../shared/ov/func_801518D8.h"
 
 
-extern void func_80151944(void *a0);
+extern void func_80151944(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80151924.h"
 
 

@@ -808,7 +808,7 @@ extern void func_80152BA8(s32 a0);
 extern void func_80152C80(s32 *a0);
 extern void func_80152C40(s32 *a0);
 extern void (*D_801807FC[])(void);
-extern void func_80152D24(void *a0);
+extern void func_80152D24(Unkstruct_80126B58 *a0);
 extern void func_80152DA8(s32 a0);
 extern void func_80152D60(s32 a0);
 extern M2C_UNK D_801807EC;

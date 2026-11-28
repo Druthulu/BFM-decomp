@@ -2828,7 +2828,7 @@ extern void func_80186B70(void *a0);
 extern void func_80186E18(s32 param_1);
 extern s32 rcos(s32 a0); /* rsin-like: angle (0..0xFFF) -> 1.12 fixed */
 extern s32 rsin(s32 a0); /* rcos-like: angle (0..0xFFF) -> 1.12 fixed */
-extern s32 func_80187180(s32 out, s32 from, s32 to);
+extern s32 func_80187180(s32 out, SVECTOR *from, SVECTOR *to);
 extern void func_80187A5C(void);
 extern void func_80187E60(void *a0);
 extern void func_80187EDC(void *a0);

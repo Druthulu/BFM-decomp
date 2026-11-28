@@ -1220,7 +1220,7 @@ extern s32 func_8015CD20(s32 arg0);
 extern void func_8015CF24(s32 a0);
 extern void func_8015D01C(int param_1);
 extern void func_8015CF58(s32 *param_1);
-extern void func_8015CFC0(s32 *a0);
+extern void func_8015CFC0(Unkstruct_80126B58 *a0);
 extern void func_8015CF8C(s32 *a0);
 extern void func_8015CFFC(void);
 extern void func_8015D01C(int param_1);

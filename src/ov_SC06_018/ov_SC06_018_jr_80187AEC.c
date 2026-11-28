@@ -5530,7 +5530,7 @@ extern void func_8001C2C4(s32 a0);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s32 func_8018BFA8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8018BFA8(s32 a0, SVECTOR *a1, SVECTOR *a2);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void func_8012F038(s32 a0, s16 *a1, s16 *a2);
 extern void func_8018B8B0(s32 param_1);

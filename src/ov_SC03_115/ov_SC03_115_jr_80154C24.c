@@ -1148,7 +1148,7 @@ void func_80156A1C(s32 param_1, s32 param_2)
 
 #include "../shared/ov/func_801574DC.h"
 
-extern void func_80157544(void *a0);
+extern void func_80157544(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80157510.h"
 
 
