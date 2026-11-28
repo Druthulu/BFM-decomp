@@ -27,6 +27,7 @@ The developer pushes; agents never do. They ratify rules at the next plan approv
 - Every phase plan ends with a docs task (rule T5): story §10, retrospective §7, wiki, timeline, each moved series and README graph, and its lessons into the day-1 guide and wiki. Once per phase, not per session.
 - Proposed rules: explain each in plain words before approval: what it requires, the incident behind it, for and against.
 - "Make the smartest choice possible": the most efficient sound method now (batch-and-bisect checks, memoized verdicts), never a slow one-at-a-time loop or a fix deferred to later.
+- Use all 16 cores at all times: long work runs in parallel (`-j 16`); a single-core stretch in a tool is a bug to fix, within the memory caps.
 
 
 ## Tools <!-- roles: expert coder planner review auditor curator -->
