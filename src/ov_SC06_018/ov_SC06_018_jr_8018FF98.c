@@ -2933,7 +2933,7 @@ extern void func_80187AEC(s32 param_1);
 extern void func_80187DD0(s32 param_1);
 extern void (*D_801B554C[])(void);
 extern void func_80188088(void *a0);
-extern void func_80188234(s32 a0);
+extern void func_80188234(Unkstruct_801202A0 *a0);
 extern s32 guess_AllocModelObject(void);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void func_80188B00(s32 p);

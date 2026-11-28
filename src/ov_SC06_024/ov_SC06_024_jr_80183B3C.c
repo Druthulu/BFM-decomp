@@ -2843,7 +2843,7 @@ extern void func_80182074(s32 p);
 extern void func_801823A8(void *a0);
 extern void func_80143640(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_801437D8(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_80182994(s32 a0, SVECTOR *a1, SVECTOR *a2, s32 a3);
+extern void func_80182994(u16 *a0, SVECTOR *a1, SVECTOR *a2, s32 a3);
 extern s32 D_801AC4E8;
 extern s32 D_801AC4F0;
 extern void func_801823D0(s32 p);

@@ -3100,7 +3100,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80143640(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_801437D8(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_80182994(s32 a0, SVECTOR *a1, SVECTOR *a2, s32 a3);
+extern void func_80182994(u16 *a0, SVECTOR *a1, SVECTOR *a2, s32 a3);
 extern s32 D_801AC4E8;
 extern s32 D_801AC4F0;
 

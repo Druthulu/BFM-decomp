@@ -3,21 +3,21 @@ void SHARED_FN(Unkstruct_80126B58 *param_1) {
 
     extern s8 D_80184DC4[];
     s32 iVar1;
-    s32 iVar2;
+    Unkstruct_801202A0 *iVar2;
 
-    iVar2 = (s32)param_1->unk178;
-
-    iVar1 = param_1->unk234.val;
-    param_1->unk234.val = iVar1 + 1;
-    *(s16 *)(iVar2 + 6) = (s16)D_80184DC4[iVar1] + *(s16 *)(*(s32 *)(iVar2 + 0x78) + 0xc);
+    iVar2 = param_1->unk178;
 
     iVar1 = param_1->unk234.val;
     param_1->unk234.val = iVar1 + 1;
-    *(s16 *)(iVar2 + 10) = (s16)D_80184DC4[iVar1] + *(s16 *)(*(s32 *)(iVar2 + 0x78) + 0xe);
+    iVar2->unk4.i.hi.s = (s16)D_80184DC4[iVar1] + iVar2->unk78->unkC;
 
     iVar1 = param_1->unk234.val;
     param_1->unk234.val = iVar1 + 1;
-    *(s16 *)(iVar2 + 0xe) = (s16)D_80184DC4[iVar1] + *(s16 *)(*(s32 *)(iVar2 + 0x78) + 0x10);
+    iVar2->unk8.i.hi.s = (s16)D_80184DC4[iVar1] + iVar2->unk78->unkE;
 
-    guess_TransformPosByObjMatrix(param_1, iVar2 + 4);
+    iVar1 = param_1->unk234.val;
+    param_1->unk234.val = iVar1 + 1;
+    iVar2->unkC.i.hi.s = (s16)D_80184DC4[iVar1] + iVar2->unk78->unk10;
+
+    guess_TransformPosByObjMatrix(param_1, (u8 *)iVar2 + 4);
 }

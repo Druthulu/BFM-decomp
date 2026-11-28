@@ -3813,7 +3813,7 @@ extern u8 D_801BD3E8[];
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
-extern void func_801862C8(s32 a0);
+extern void func_801862C8(Unkstruct_801202A0 *a0);
 extern void func_80186B94(s32 p);
 
 void func_80186158(s32 a0) {

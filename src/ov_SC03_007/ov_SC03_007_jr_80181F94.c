@@ -2913,7 +2913,7 @@ extern void func_80181544(s32 a0);
 extern void (*D_8018C08C[])(void);
 extern void (*D_8018C074[])(void);
 extern void func_80181668(s32 a0);
-extern void func_801816EC(s32 a0);
+extern void func_801816EC(Unkstruct_801202A0 *a0);
 extern void func_8018178C(s32 a0);
 extern u8 D_801B0DA4[];
 extern u8 D_801B0DD4[];

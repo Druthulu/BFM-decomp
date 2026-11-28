@@ -2792,7 +2792,7 @@ extern u16 D_8018B8E4;
 extern u16 D_8018B8E6;
 extern u16 D_8018B8E8;
 extern void func_801804A0(s32 a0);
-extern void func_80180904(s32 arg0);
+extern void func_80180904(Unkstruct_801202A0 *arg0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void func_801809A4(s32 a0);
 extern void func_80180B44(void *a0);

@@ -3839,7 +3839,7 @@ void func_801885F4(void *a0) {
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_FreeActorDuringSpawn(void *a0);
 extern s32 func_80143994(s32 a0, s32 a1);
-extern void func_801887A0(s32 a0);
+extern void func_801887A0(Unkstruct_801202A0 *a0);
 extern s32 guess_AllocModelObject(void);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void func_8018906C(s32 p);
