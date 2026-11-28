@@ -3768,7 +3768,7 @@ extern char D_80189BE0;
 
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
 extern void func_8012A094(s32 a0);
-extern void func_8018051C(void *a0);
+extern void func_8018051C(Unkstruct_80126948 *a0);
 
 void func_80180484(void) {
 

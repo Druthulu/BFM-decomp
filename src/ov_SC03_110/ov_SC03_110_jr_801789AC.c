@@ -2262,7 +2262,7 @@ extern void func_80172CDC(u8 *a0);
 extern void func_80172D14(u8 * a0);
 extern void func_80172D60(void);
 extern s32 D_80127508;
-extern s32 func_80172DAC(void *a0);
+extern s32 func_80172DAC(Unkstruct_80126B58 *a0);
 extern void func_80172D68(s32 a0);
 extern void func_80172E20(u8 *a0);
 extern void func_80172DE8(u8 *a0);

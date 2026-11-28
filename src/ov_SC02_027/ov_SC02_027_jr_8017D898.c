@@ -5719,7 +5719,7 @@ void func_80182FC8(void *a0)
 }
 
 
-extern void func_80182724(void*);
+extern void func_80182724(Unkstruct_801202A0 *);
 
 void func_8018309C(void *a0) {
     if ((guess_TestGameFlag(0xAE) & 0xFF) == 0) {

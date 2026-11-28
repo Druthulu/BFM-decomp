@@ -8,16 +8,16 @@ s32 SHARED_FN(void *a0) {
     extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
     s16 out[3];
     s16 in[3];
-    void *p;
+    Unkstruct_801202A0 *p;
 
     p = ((Unkstruct_801202A0 *)a0)->unk64;
-    if (((Unkstruct_801202A0 *)*(s32 *)((char *)p + 0xCC))->unk2.u != 0x2) {
+    if (((Unkstruct_801202A0 *)p->unkCC.val)->unk2.u != 0x2) {
         return 0;
     }
 
     in[0] = guess_g_PlayerPosX;
     in[1] = guess_g_PlayerPosY;
     in[2] = guess_g_PlayerPosZ;
-    func_8012F2E8(((Unkstruct_801202A0 *)p)->unkCC.val, (s32)in, (s32)out);
+    func_8012F2E8(p->unkCC.val, (s32)in, (s32)out);
     return func_8012CB64((s32)out, -0xC0, 0x40, -0x60, 0);
 }

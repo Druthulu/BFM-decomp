@@ -4501,7 +4501,7 @@ void func_801810D0(void *a0)
 
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern void func_8018082C(void*);
+extern void func_8018082C(Unkstruct_801202A0 *);
 
 void func_801811A4(void *a0) {
     if ((guess_TestGameFlag(0xAE) & 0xFF) == 0) {

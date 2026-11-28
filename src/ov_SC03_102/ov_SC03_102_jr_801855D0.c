@@ -2671,7 +2671,7 @@ extern s32 func_801803C0(Dst *a0);
 extern char D_80189BE0;
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
 extern void func_8012A094(s32 a0);
-extern void func_8018051C(void *a0);
+extern void func_8018051C(Unkstruct_80126948 *a0);
 extern void func_80180484(void);
 extern void (*D_80189BE4[])(void);
 extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);

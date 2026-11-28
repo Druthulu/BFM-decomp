@@ -1653,7 +1653,7 @@ extern void func_80165E90(void);
 extern void func_80020F34(s32 a0, s32 a1);
 extern void func_80165FA4(s32 arg0, s32 arg1, s32 arg2);
 extern void (*D_80188FFC[])(void);
-extern void func_80166018(void *a0);
+extern void func_80166018(Unkstruct_80126B58 *a0);
 extern void func_80166054(s32 arg0);
 extern void func_801661CC(s32 param_1);
 extern void func_80166244(void* arg0);
@@ -2824,7 +2824,7 @@ extern void guess_ReturnPlayerToStandingState(s32 a0, s32 a1, s32 a2);
 
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
 extern void func_8012A094(s32 a0);
-extern void func_8017D4CC(void *a0);
+extern void func_8017D4CC(Unkstruct_80126948 *a0);
 
 void func_8017D39C(void) {
 
@@ -2854,7 +2854,7 @@ void func_8017D39C(void) {
 
 extern void guess_SetMainCameraHandler(s32 a, s32 b);
 extern void func_8012A094(s32 a0);
-extern void func_8017D4CC(void *a0);
+extern void func_8017D4CC(Unkstruct_80126948 *a0);
 
 void func_8017D434(void) {
 
