@@ -815,7 +815,7 @@ extern void guess_EaseToSavedPosThenNextStep_3(s32 a0);
 extern void func_80152FBC(s32 a0);
 extern void func_80152F44(s32 *a0);
 extern void (*D_80186490[])(void);
-extern void func_80153060(void *a0);
+extern void func_80153060(Unkstruct_80126B58 *a0);
 extern void func_801530E4(s32 a0);
 extern void func_8015309C(s32 a0);
 extern void func_80155440(s32 *a0);

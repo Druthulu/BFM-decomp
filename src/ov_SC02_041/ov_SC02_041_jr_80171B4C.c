@@ -2313,7 +2313,7 @@ extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_Activ
 
 #include "../shared/ov/func_80172760.h"
 
-extern s32 func_801727D0(void *a0);
+extern s32 func_801727D0(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80172780.h"
 
 

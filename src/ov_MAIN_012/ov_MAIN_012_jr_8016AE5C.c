@@ -2655,7 +2655,7 @@ extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
-extern void func_80166618(void *a0);
+extern void func_80166618(Unkstruct_80126B58 *a0);
 extern void func_80166654(Unkstruct_80126B58 *a0);
 extern void guess_AddPolyG4(void *a0, void *a1);
 extern s32 func_80166690(s32 param_1, s32 param_2);

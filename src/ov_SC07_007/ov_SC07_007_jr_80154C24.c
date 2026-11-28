@@ -1854,7 +1854,7 @@ extern void func_801555F4(void *a0);
 #include "../shared/ov/func_80155518.h"
 
 
-extern void func_80155580(void *a0);
+extern void func_80155580(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8015554C.h"
 
 

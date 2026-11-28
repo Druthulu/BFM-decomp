@@ -1982,7 +1982,7 @@ extern void func_8016F804(void *a0);
 extern void func_8016F7D4(u8 *a0);
 extern void func_80171928(void *);
 extern void (*D_80181F28[])(void);
-extern void func_8016F834(void *a0);
+extern void func_8016F834(Unkstruct_80126B58 *a0);
 extern void func_8016F8AC(u8 *a0);
 extern void func_8016F870(u8 *a0);
 extern void func_80172358(u8 *a0, u8 *a1);
@@ -2512,7 +2512,7 @@ extern s32 func_801747CC(void *a0);
 
 #include "../shared/ov/func_8017481C.h"
 
-extern s32 func_80174888(void *a0);
+extern s32 func_80174888(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80174824.h"
 
 #include "../shared/ov/func_8017484C.h"

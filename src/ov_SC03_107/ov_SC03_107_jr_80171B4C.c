@@ -996,7 +996,7 @@ extern s32 func_80142D38(s32 *a0);
 extern void func_801428CC(s32 *a0);
 extern void func_8014292C(int param_1);
 extern void func_80142978(int param_1);
-extern void func_801429C4(int param_1);
+extern void func_801429C4(Unkstruct_801202A0 *param_1);
 extern void func_80142A80(void);
 extern void func_80142A10(int param_1);
 extern void func_80142C84(s32 a0);
@@ -2662,7 +2662,7 @@ extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
-extern void func_80166618(void *a0);
+extern void func_80166618(Unkstruct_80126B58 *a0);
 extern void func_80166654(void *a0);
 extern void guess_AddPolyG4(void *a0, void *a1);
 extern s32 func_80166690(s32 param_1, s32 param_2);
@@ -3422,7 +3422,7 @@ s32 func_80173078(void *a0)
 void func_8017316C(void) {
 }
 
-extern s32 func_8017319C(void *a0);
+extern s32 func_8017319C(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80173174.h"
 
 
