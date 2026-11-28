@@ -1476,7 +1476,7 @@ def run_census(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT, want_sites=False):
     # the lying set (argcheck as a library)
     import argcheck
     ac_defs = argcheck.definitions()
-    ac_rows = argcheck.scan(ac_defs, only_needed_argpins=False, returns=True)
+    ac_rows = argcheck.scan(ac_defs, only_needed_argpins=False, returns=True, jobs=jobs)   # T22.c14: fork workers
     kr_sites = [r for r in ac_rows if r.get("kr_marked")]          # byte-proven K&R sites, marked — counted apart (P37 T4)
     cross = [r for r in ac_rows if r.get("cross_binary") and not r.get("kr_marked")]   # the fleet's definitions disagree and this
     lying = [r for r in ac_rows if not r.get("kr_marked") and not r.get("cross_binary")]  # binary has none: not a lie (R48)

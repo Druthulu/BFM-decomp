@@ -73,6 +73,7 @@ def definitions():
     CAST route — the one that stays body-only at either scope — needs the whole signature, not just the arity."""
     out, binds, aliases = {}, [], []
     _ALL.clear()
+    _RDR.clear()                                                      # T22.c14: the resolver memo reads _ALL / _ALIAS
     for f in sorted(list((REPO / "src").glob("**/*.c")) + list((REPO / "src" / "shared").glob("**/*.h"))):
         rel = str(f.relative_to(REPO))
         try:
@@ -160,9 +161,26 @@ def resolve_definition(name, rel, first):
     return None
 
 
+_RDR = {}                                # T22.c14: resolve_definition_ret memo {(name, binary, first if no candidates): result}
+
+
 def resolve_definition_ret(name, rel, first):
     """resolve_definition with the RETURN type in the fleet signature set (P41 T3): one fleet-wide (arity, params, norm(ret))
-    -> it; else the declaring TU's own binary's; else main's/resident's; else None (cross-binary)."""
+    -> it; else the declaring TU's own binary's; else main's/resident's; else None (cross-binary). T22.c14: memoized per (name,
+    the TU's binary, `first` only when the name has no definition) — the result reads rel only through _binary_of (was: 4.1 M
+    calls recomputing the signature set, ~5 min of type_census's single core)."""
+    k = (name, _binary_of(rel), None if (_ALL.get(name) or _ALIAS.get(name)) else first)
+    try:
+        return _RDR[k]
+    except KeyError:
+        pass
+    except TypeError:                                                 # an unhashable `first`: not memoized
+        return _resolve_definition_ret(name, rel, first)
+    r = _RDR[k] = _resolve_definition_ret(name, rel, first)
+    return r
+
+
+def _resolve_definition_ret(name, rel, first):
     cands = (_ALL.get(name, []) + _ALIAS.get(name, [])) or ([first] if first else [])
     if not cands:
         return None
@@ -211,9 +229,20 @@ def typedefs():
     return _TD
 
 
+_NR = {}                                 # T22.c14: norm_ret memo {spelling: canonical} (typedefs() is read once per process)
+
+
 def norm_ret(t):
     """A return-type spelling in canonical form (P41 T3): static/extern/inline/__inline__/const dropped, canonical typedefs
-    expanded, `T*` == `T *`, `unsigned` == `unsigned int`, `signed int` == `int`; `long`, `char`, `signed char` stay distinct."""
+    expanded, `T*` == `T *`, `unsigned` == `unsigned int`, `signed int` == `int`; `long`, `char`, `signed char` stay distinct.
+    T22.c14: memoized on the spelling (was: 110 M calls re-tokenizing the same few hundred spellings)."""
+    r = _NR.get(t)
+    if r is None:
+        r = _NR[t] = _norm_ret(t)
+    return r
+
+
+def _norm_ret(t):
     td = typedefs()
     toks = [x for x in re.findall(r"\w+|\*", t or "") if x not in _RET_DROP]
     for _ in range(8):
@@ -326,19 +355,49 @@ KR_DEF = re.compile(r"^[ \t]*[A-Za-z_][\w \t*]*?\b(" + NAME + r")\s*\(\s*(" + NA
                     r"((?:[ \t]*[A-Za-z_][^;{}()]*;[ \t]*\n)+)\s*\{", re.M)
 
 
-def scan(defs, only_needed_argpins=True, returns=False):
+_SCAN = {}                               # T22.c14: scan's arguments for its fork workers (inherited, never pickled)
+
+
+def _scan_chunk(files):
+    return [_scan_file(f, *_SCAN["args"]) for f in files]
+
+
+def scan(defs, only_needed_argpins=True, returns=False, jobs=1):
     """[row] — one row per narrower-than-real declaration, with the scope that decides whether it is bankable.
     `returns` (P41 T3; type_census only): also one kind="return" row per declaration whose normalized return type differs
-    from its definition's (other callers read declared/real and get the arity rows only)."""
+    from its definition's (other callers read declared/real and get the arity rows only). T22.c14: `jobs` > 1 scans the files in
+    fork workers (each file independent; defs / _ALL / _ALIAS read-only, inherited), the rows merged in the sorted file order (was:
+    one core, ~3 min of type_census)."""
+    files = sorted(list((REPO / "src").glob("**/*.c")) + list((REPO / "src" / "shared").glob("**/*.h")))
+    if jobs <= 1:
+        return [r for f in files for r in _scan_file(f, defs, only_needed_argpins, returns)]
+    import gc
+    import multiprocessing
+    _SCAN["args"] = (defs, only_needed_argpins, returns)
+    typedefs()                                                        # built once in the parent, shared by the forks
+    chunks = [files[i:i + 64] for i in range(0, len(files), 64)]
+    gc.collect()
+    gc.freeze()                                                       # fewer copy-on-write pages in the workers
+    try:
+        with multiprocessing.get_context("fork").Pool(jobs) as pool:
+            out = pool.map(_scan_chunk, chunks, chunksize=1)
+    finally:
+        gc.unfreeze()
+        _SCAN.clear()
+    return [r for ch in out for rows in ch for r in rows]
+
+
+def _scan_file(f, defs, only_needed_argpins, returns):
+    """scan's rows of one file (T22.c14: the loop body, unchanged)."""
     rows = []
-    for f in sorted(list((REPO / "src").glob("**/*.c")) + list((REPO / "src" / "shared").glob("**/*.h"))):
+    if True:
         rel = str(f.relative_to(REPO))
         try:
             txt = f.read_text(errors="surrogateescape")
         except OSError:
-            continue
+            return rows
         if "extern" not in txt:
-            continue
+            return rows
         masked = lc.sc.mask_text(txt)
         lines = masked.split("\n")
         raw_lines = txt.split("\n")             # the K&R marker lives in a comment, which the mask blanks

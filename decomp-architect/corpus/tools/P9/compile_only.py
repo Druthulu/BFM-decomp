@@ -65,10 +65,11 @@ def tus_of(alias, dirs):
         sys.exit(f"compile_only: {alias}: source dir {dirs[alias]} does not exist (R43)")
     nested = [REPO / v for a, v in dirs.items() if a != alias and (REPO / v).is_relative_to(d) and (REPO / v) != d]
     out = []
-    for p in sorted(d.rglob("*.c")):
+    pre = tuple(str(n) + os.sep for n in nested)                       # T22.c14: a string prefix (was: pathlib is_relative_to per
+    for p in sorted(d.rglob("*.c")):                                  # file per nested dir, 40 s for main over 217 dirs; same list)
         if p.name.startswith("."):
             continue
-        if any(p.is_relative_to(n) for n in nested):
+        if str(p).startswith(pre):
             continue
         out.append(p)
     return out

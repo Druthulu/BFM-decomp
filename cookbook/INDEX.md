@@ -1146,3 +1146,4 @@ C0693 | Rung-T member retypes and new records: judge the member once, append rec
 C0694 | Batch-and-bisect whole-tree judges: stack disjoint-file scratch_cmp units, split on DIFF | restruct,rung-T,typing,scratch_cmp,bisect,batch,speed,t22 | 2026-11-28 | 3.45/T22 | P3.45 T22.c14
 C0695 | scratch_cmp affected set (pointer-member retype closure), cpp-split pipe, REV-object cache | scratch_cmp,judge,cache,cpp,struct,speed,t22 | 2026-11-28 | 3.45/T22 | P3.45 T22.c14
 C0696 | Long runs under tools/watchdog.py: STALL (no CPU, no log growth) / SLOW (2x estimate), own pgid | watchdog,background,harness,hang,speed,t22 | 2026-11-28 | 3.45/T22 | P3.45 T22.c14
+C0697 | type_census single-core stretch: memoize argcheck resolvers, fork the per-file scan | type_census,argcheck,speed,parallel,memo,determinism,t22 | 2026-11-28 | 3.45/T22 | P3.45 T22.c14
