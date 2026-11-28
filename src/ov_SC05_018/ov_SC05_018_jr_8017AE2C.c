@@ -2382,7 +2382,7 @@ extern void func_80174714(void);
 extern s32 func_80174754(void);
 extern s16 func_80174764(void);
 extern s16 func_80174774(void);
-extern s32 func_801747CC(void *a0);
+extern s32 func_801747CC(Unkstruct_80126B58 *a0);
 extern void func_80174784(void);
 extern s32 func_801747AC(s32 a0);
 extern s32 func_80174808(u8 *a0);

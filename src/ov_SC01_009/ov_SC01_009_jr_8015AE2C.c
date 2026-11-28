@@ -805,7 +805,7 @@ extern void func_80152BA8(s32 a0);
 extern void func_80152C80(s32 *a0);
 extern void func_80152C40(s32 *a0);
 extern void (*D_80184734[])(void);
-extern void func_80152D24(void *a0);
+extern void func_80152D24(Unkstruct_80126B58 *a0);
 extern void func_80152DA8(s32 a0);
 extern void func_80152D60(s32 a0);
 extern M2C_UNK D_80184724;
@@ -1789,7 +1789,7 @@ extern s32 func_8015B950(s32 arg0);
 
 #include "../shared/ov/func_8015BF48.h"
 
-extern void func_8015BFF4(void *a0);
+extern void func_8015BFF4(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8015BF7C.h"
 
 #include "../shared/ov/func_8015BFB0.h"

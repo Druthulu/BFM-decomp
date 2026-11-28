@@ -2,8 +2,8 @@
  * exemplar src/ov_SC05_005/ov_SC05_005_jr_801734BC.c:2366 · rank 2/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0
  * rank 1 src/ov_SC03_107/ov_SC03_107_jr_80171B4C.c:3317 rejected by ov_SC05_005 */
 /* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_SC03_107 objdump */
-s32 SHARED_FN(void *a0) {
+s32 SHARED_FN(Unkstruct_80126B58 *a0) {
 
     extern void (*D_80185A50[])(void);
-    D_80185A50[((Unkstruct_80126B58 *)a0)->unk214.u]();
+    D_80185A50[a0->unk214.u]();
 }

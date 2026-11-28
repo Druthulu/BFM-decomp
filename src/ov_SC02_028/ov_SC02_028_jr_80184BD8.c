@@ -1763,7 +1763,7 @@ extern void func_8016A08C(s32 param_1);
 extern void func_8016A1CC(int param_1);
 extern void func_8016A290(s32 param_1, void *param_2, void *param_3);
 extern void (*D_8018E568[])(void);
-extern void func_8016A700(void *a0);
+extern void func_8016A700(Unkstruct_80126B58 *a0);
 extern s32 func_8016A73C(s32 arg0);
 extern void func_8016A8FC(s32 a0);
 extern void func_8016A890(s32 arg0);
@@ -4128,7 +4128,7 @@ extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);  /* TU:329 file 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);                  /* TU:4993/5216/7272, verbatim */
 extern s32 func_8012CC1C(s32 arg0, s32 arg1);      /* fleet-canonical void; $v0 used -> cast */
 extern s32 func_80187414(void *a0);
-extern void func_8018754C(s32 a0, s32 a1);
+extern void func_8018754C(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80187490(s32 a0);
 extern s32 func_801873A4(s32 param_1);
 extern void func_801875F0(s32 a0);

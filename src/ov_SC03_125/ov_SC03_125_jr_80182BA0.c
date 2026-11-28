@@ -2733,7 +2733,7 @@ extern void func_80180E58(s32 a0);
 extern void (*D_80188450[])(void);
 extern void func_80181084(void *a0);
 extern void (*D_80188470[])(void);
-extern void func_801810C0(void *a0);
+extern void func_801810C0(Unkstruct_80126B58 *a0);
 extern s32 guess_AllocRenderWorkRecord(s32 arg0);
 extern char D_80188478;
 extern void func_801811E0(void);

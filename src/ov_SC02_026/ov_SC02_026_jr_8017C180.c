@@ -794,7 +794,7 @@ extern void func_80152714(s32 a0);
 extern void func_801526D4(s32 a0);
 extern void func_80152790(s32 a0);
 extern void (*D_80187EA8[])(void);
-extern void func_8015282C(void *a0);
+extern void func_8015282C(Unkstruct_80126B58 *a0);
 extern void func_801528B0(s32 a0);
 extern void func_80152868(s32 a0);
 extern M2C_UNK D_80187E98;
@@ -1018,7 +1018,7 @@ extern void func_8015BE04(s32 *a0);
 extern void func_80157BC8(s32 a0);
 extern void func_80157CCC(s32 a0);
 extern void func_80157DC4(Unkstruct_80126B58 *a0);
-extern void func_80157FC4(void *a0);
+extern void func_80157FC4(Unkstruct_80126B58 *a0);
 extern void func_80157D74(u16 *a0);
 extern void (*D_80188468[])(void);
 extern void func_80157E38(void *);
@@ -1375,7 +1375,7 @@ extern void func_80160244(s32 *a0);
 extern void func_8016032C(void);
 extern void func_80160410(s32 *a0);
 extern void func_80160334(s32 *a0);
-extern void func_8016039C(s32 *a0);
+extern void func_8016039C(Unkstruct_80126B58 *a0);
 extern void func_80160368(s32 *a0);
 extern void func_801603D8(s32 *a0);
 extern u8 guess_g_RumblePatternShort; // Names ledger: config/names.tsv guess_g_RumblePatternShort
@@ -1792,7 +1792,7 @@ extern s32 guess_RespawnSmallObjectType1E(s32 a0);
 extern void guess_FreeSmallObjectAndParts(void *a0);
 extern s32 func_8016B448(s32 arg0, s32 arg1);
 extern void (*D_80189304[])(void);
-extern void func_8016B4BC(void *a0);
+extern void func_8016B4BC(Unkstruct_80126B58 *a0);
 extern int func_8016B9F8(int);
 extern int func_8016B834(int, int);
 extern void func_8016B91C(int);
@@ -4037,7 +4037,7 @@ extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);  /* TU:329 file 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);                  /* TU:4993/5216/7272, verbatim */
 extern s32 func_8012CC1C(s32 arg0, s32 arg1);      /* fleet-canonical void; $v0 used -> cast */
 extern s32 func_8017F400(s32 a0);
-extern void func_8017F538(s32 a0, s32 a1);
+extern void func_8017F538(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8017F47C(s32 a0);
 extern s32 func_8017F390(s32 param_1);
 extern void func_8017F5DC(s32 a0);

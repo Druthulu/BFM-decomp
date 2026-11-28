@@ -2,8 +2,8 @@
  * exemplar src/ov_SC05_001/ov_SC05_001_jr_8017BEBC.c:3239 · rank 2/3 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0
  * rank 1 src/shared/ov/func_8017D378__f93a4aa3.h rejected by type_census --check
  * rank 3 src/shared/ov/func_8017C560.h rejected by type_census --check */
-void SHARED_FN(void *a0)
+void SHARED_FN(Unkstruct_8011D030 *a0)
 {
-    guess_PlaySoundUnlessSkipped(((Unkstruct_8011D030 *)a0)->unk2C.i.hi);
-    ((Unkstruct_8011D030 *)a0)->unk2.u = ((Unkstruct_8011D030 *)a0)->unk2.u + 1;
+    guess_PlaySoundUnlessSkipped(a0->unk2C.i.hi);
+    a0->unk2.u = a0->unk2.u + 1;
 }

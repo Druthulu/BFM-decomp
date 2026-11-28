@@ -1256,7 +1256,7 @@ extern int func_8015E0D4(int);
 extern void guess_SetTexAnimAndReleaseGrab(s32 a0);
 extern void func_8015DB6C(s32 a0);
 extern void func_8015DA90(s32 *a0);
-extern void func_8015DAF8(s32 *a0);
+extern void func_8015DAF8(Unkstruct_80126B58 *a0);
 extern void func_8015DB6C(s32);
 extern void func_8015DB34(s32 a0);
 extern void func_8015DCB8(Unkstruct_80126B58 *a0);
@@ -2371,7 +2371,7 @@ s32 func_801729F0(void *a0) {
 
 #include "../shared/ov/func_80172B0C.h"
 
-extern s32 func_80172B44(void *a0);
+extern s32 func_80172B44(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80172B14.h"
 
 
