@@ -761,7 +761,7 @@ extern void func_80151F38(s32 *a0);
 extern void func_801553C0(s32 a0);
 extern void func_80153C18(void);
 extern void (*D_80182FAC[])(void);
-extern void func_80152058(void *a0);
+extern void func_80152058(Unkstruct_80126B58 *a0);
 extern void func_801520DC(s32 a0);
 extern void func_80152094(s32 a0);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);

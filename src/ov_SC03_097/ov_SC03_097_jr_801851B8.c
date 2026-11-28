@@ -2772,7 +2772,7 @@ extern void func_8018277C(s32 a0);
 extern s32 func_8012B6D4(s16 *a0, s16 *a1);
 extern void func_80182A14(void *arg0);
 extern void func_80182B9C(s32 a0);
-extern void func_80183048(void *a0);
+extern void func_80183048(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 guess_SpawnActorType1C(s32 a0, s32 a1);
 extern void func_801831DC(void *a0);

@@ -1215,7 +1215,7 @@ extern void func_8015CBF4(void);
 extern void func_8015CBFC(void);
 extern void func_8015CC04(void);
 extern void func_8015CC0C(s32 *param_1);
-extern void func_8015CC74(s32 *a0);
+extern void func_8015CC74(Unkstruct_80126B58 *a0);
 extern void func_8015CC40(s32 *a0);
 extern s32 func_8015CCD0(s32 param_1);
 extern s32 func_8015CCB0(void);

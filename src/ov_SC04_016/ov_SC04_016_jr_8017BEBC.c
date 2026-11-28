@@ -1675,7 +1675,7 @@ extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_80182FAC[])(void);
-extern void func_80166618(void *a0);
+extern void func_80166618(Unkstruct_80126B58 *a0);
 extern void (*D_80182FBC[])(void);
 extern void func_80166654(void *a0);
 extern s32 func_80166690(s32 param_1, s32 param_2);
@@ -3055,7 +3055,7 @@ void func_8017D588(void *a0) {
 
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_8017DD18(void *arg0);
+extern void func_8017DD18(Unkstruct_801202A0 *arg0);
 extern s32 guess_TestGameFlag(s32 arg);
 extern void guess_SetGameFlag(s32 a0, s32 a1);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);

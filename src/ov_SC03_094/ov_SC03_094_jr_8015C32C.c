@@ -897,7 +897,7 @@ extern s32 func_801659DC(u8 *a0);
 extern s32 func_801554B8(void *arg0);
 extern void func_801555F4(void *a0);
 extern void func_80155518(s32 *a0);
-extern void func_80155580(void *a0);
+extern void func_80155580(Unkstruct_80126B58 *a0);
 extern void (*D_80189744[])(void);
 extern s32 func_80161104(void);
 extern void func_801555F4(void *);
@@ -3023,7 +3023,7 @@ extern s32 func_8014D738(void);
 extern void func_8015C714(void *a0);
 extern s32  func_80161208(void *a0);
 extern void guess_SetState(s32 *a0, s16 a1);
-extern void func_8015F00C(s32 *a0);
+extern void func_8015F00C(Unkstruct_80126B58 *a0);
 
 void func_80160534(u8 *p) {
 

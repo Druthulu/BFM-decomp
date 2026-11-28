@@ -2371,7 +2371,7 @@ extern void func_8015F9A4(void *arg0);
 extern void func_8015FA24(s32 arg0);
 extern void func_8015FBE0(s32 *a0);
 extern void func_8015FA44(s32 *a0);
-extern void func_8015FAAC(void *a0);
+extern void func_8015FAAC(Unkstruct_80126B58 *a0);
 extern void func_8015FA78(s32 *a0);
 extern s32 func_801612B8(void *a0, s32 a1);
 extern void func_8016007C(s32 a0);
@@ -2397,7 +2397,7 @@ extern void func_801602A4(s32 *a0);
 extern void func_8016032C(void);
 extern void func_80160410(s32 *a0);
 extern void func_80160334(s32 *a0);
-extern void func_8016039C(void *a0);
+extern void func_8016039C(Unkstruct_80126B58 *a0);
 extern void func_80160368(s32 *a0);
 extern void func_801603D8(s32 *a0);
 extern u8 guess_g_RumblePatternShort; // Names ledger: config/names.tsv guess_g_RumblePatternShort

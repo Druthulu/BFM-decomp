@@ -1038,7 +1038,7 @@ extern void func_801439FC(s32 a0);
 extern void func_80143B30(Unkstruct_80126B58 *a0);
 extern s32 guess_SpawnActorType1C(s32 arg0, s32 arg1);
 extern s32 func_80143BDC(u16 *a0);
-extern void func_80143C38(void *a0);
+extern void func_80143C38(Unkstruct_80126B58 *a0);
 extern s32 func_80143C74(s32 a0, s32 a1);
 extern void func_80143C98(void *a0);
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);

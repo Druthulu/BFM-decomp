@@ -1650,7 +1650,7 @@ extern void func_80165E90(void);
 extern void func_80020F34(s32 a0, s32 a1);
 extern void func_80165FA4(s32 arg0, s32 arg1, s32 arg2);
 extern void (*D_80186164[])(void);
-extern void func_80166018(void *a0);
+extern void func_80166018(Unkstruct_80126B58 *a0);
 extern void func_80166054(s32 arg0);
 extern void func_801661CC(s32 param_1);
 extern void func_80166244(void* arg0);
@@ -5763,7 +5763,7 @@ extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2);
 extern s32 func_8018159C(s32 a0);
 extern s32 func_801816DC(s32 a0);
-extern s32 func_8018175C(void *a0);
+extern s32 func_8018175C(Unkstruct_801202A0 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
 void func_80181310(void *a0) {

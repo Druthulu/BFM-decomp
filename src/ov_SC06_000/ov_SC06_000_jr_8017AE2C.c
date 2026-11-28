@@ -1671,7 +1671,7 @@ extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_8018B238[])(void);
-extern void func_80166618(void *a0);
+extern void func_80166618(Unkstruct_80126B58 *a0);
 extern void (*D_8018B248[])(void);
 extern void func_80166654(void *a0);
 extern s32 func_80166690(s32 param_1, s32 param_2);
@@ -8841,7 +8841,7 @@ extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_801844AC(s32 a0);
 extern void func_80184808(void*);
-extern void func_80184818(s32 a0);
+extern void func_80184818(Unkstruct_801202A0 *a0);
 extern int func_80178970(void);
 extern void func_80187200(void);
 
@@ -8913,7 +8913,7 @@ extern void func_80184578(s32 a0);
 
 
     extern int func_80178970(void);
-    extern void func_80184818(int a0);
+    extern void func_80184818(Unkstruct_801202A0 *a0);
     extern int func_801848A4(int a0, void *a1);
     extern void func_801845CC(int a0);
     extern char D_8018C9BC[];

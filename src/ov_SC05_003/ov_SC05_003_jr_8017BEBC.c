@@ -1366,7 +1366,7 @@ extern void func_8016004C(s32 a0);
 extern void func_8015FF20(void *param_1);
 extern void func_801601AC(s32 *a0);
 extern void func_801600D0(s32 *a0);
-extern void func_80160138(s32 *a0);
+extern void func_80160138(Unkstruct_80126B58 *a0);
 extern void func_80160104(s32 *a0);
 extern void func_80160174(s32 *a0);
 extern void func_801601E4(s32 *a0);
@@ -1689,7 +1689,7 @@ extern void func_801670E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_801678F0(s32 a0);
 extern void (*D_8018553C[])(void);
-extern void func_80167A9C(void *a0);
+extern void func_80167A9C(Unkstruct_80126B58 *a0);
 extern void func_80167AD8(void);
 extern void func_80167AE0(s32 param_1, s32 param_2, s32 param_3);
 extern void guess_SetSegmentMatrixFacingCamera(s32 a0, s16 *a1, s16 *a2, void *a3);
@@ -2013,7 +2013,7 @@ extern s32 func_80172658(s32 *a0);
 extern void func_8016FD08(u8 *s0);
 extern void func_8016FD7C(s32 *a0);
 extern void (*D_80185A00[])(void);
-extern void func_8016FDB4(void *a0);
+extern void func_8016FDB4(Unkstruct_80126B58 *a0);
 extern void func_8016FE2C(u8 *a0);
 extern void func_8016FDF0(u8 *a0);
 extern void func_8016FE2C(u8 * a0);
@@ -3559,7 +3559,7 @@ void func_8017EAF0(void *a0) {
 }
 
 
-extern s32 func_8017F1AC(void *a0);
+extern s32 func_8017F1AC(Unkstruct_801202A0 *a0);
 extern s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 func_8017F010(s32 a0);

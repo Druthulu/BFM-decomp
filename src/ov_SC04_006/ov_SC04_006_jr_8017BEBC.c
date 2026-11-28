@@ -3955,7 +3955,7 @@ extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2);
 extern s32 func_8017EE34(s32 a0);
 extern s32 func_8017EF74(s32 a0);
-extern s32 func_8017EFF4(void *a0);
+extern s32 func_8017EFF4(Unkstruct_801202A0 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
 void func_8017EBA8(void *a0) {

@@ -1207,7 +1207,7 @@ extern void func_8015CBF4(void);
 extern void func_8015CBFC(void);
 extern void func_8015CC04(void);
 extern void func_8015CC0C(s32 *param_1);
-extern void func_8015CC74(s32 *a0);
+extern void func_8015CC74(Unkstruct_80126B58 *a0);
 extern void func_8015CC40(s32 *a0);
 extern s32 func_8015CCD0(s32 param_1);
 extern s32 func_8015CCB0(void);
@@ -5839,7 +5839,7 @@ extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_801822E8(void*);
 extern void func_8018264C(void*);
-extern void func_8018265C(s32 a0);
+extern void func_8018265C(Unkstruct_801202A0 *a0);
 extern int func_80178970(void);
 extern void func_801864C8(void);
 
@@ -5910,7 +5910,7 @@ extern void func_801823B4(s32 a0);
 
 
     extern int func_80178970(void);
-    extern void func_8018265C(int a0);
+    extern void func_8018265C(Unkstruct_801202A0 *a0);
     extern int func_801826E8(int a0, void *a1);
     extern void func_80182408(int a0);
     extern char D_8018B164[];

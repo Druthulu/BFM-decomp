@@ -2794,7 +2794,7 @@ extern void (*D_8018E014[])(void);                         /* matches decl used 
 extern void func_801825EC(s32 a0);
 extern void func_80182704(void *a0);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern void func_80182714(s32 a0);
+extern void func_80182714(Unkstruct_801202A0 *a0);
 extern s32 func_8018283C(s32 arg0, s32 arg1, s32 arg2);
 extern s32 func_801827A0(s32 a0, void *a1);
 extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr

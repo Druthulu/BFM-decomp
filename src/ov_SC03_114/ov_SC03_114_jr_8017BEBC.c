@@ -2111,7 +2111,7 @@ extern s32 func_8017197C(u8 *a0);
 extern void func_80170CF0(void *a0);
 extern void func_80170CB0(u8 *a0);
 extern void (*D_80181F70[])(void);
-extern void func_80170D68(void *a0);
+extern void func_80170D68(Unkstruct_80126B58 *a0);
 extern void func_80170DE0(u8 *a0);
 extern void func_80170DA4(u8 *a0);
 extern s32 D_8011F73C;
@@ -2361,7 +2361,7 @@ extern void func_8017427C(void);
 extern void func_80174318(u8 *a0);
 extern void func_801742E0(u8 *a0);
 extern void func_80174354(void);
-extern s32 func_80174384(void *a0);
+extern s32 func_80174384(Unkstruct_80126B58 *a0);
 extern void func_8017435C(void);
 extern void func_801743F0(u8 *a0);
 extern void func_801743C0(u8 *a0);
@@ -3166,7 +3166,7 @@ void func_8017DA28(void) {
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern s32 rand(void);
-extern void func_8017D740(void *arg0);
+extern void func_8017D740(Unkstruct_801202A0 *arg0);
 extern void (*D_80182908[])(s32);
 extern s32 D_80182A60;
 extern s32 D_80182BD0;
@@ -3217,7 +3217,7 @@ e58_chk:
 
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_8017D740(void *arg0);
+extern void func_8017D740(Unkstruct_801202A0 *arg0);
 extern void (*D_80182F88[])(void);
 extern void (*D_80183050[])(void);
 extern u8 D_801A5EFC[];

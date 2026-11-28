@@ -4135,7 +4135,7 @@ extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void func_80182380(s32 a0);
 extern void func_80182704(void*);
-extern void func_80182714(s32 a0);
+extern void func_80182714(Unkstruct_801202A0 *a0);
 extern void func_80185FD4(void);
 
 void func_80182B18(s32 *a0) {
@@ -4205,7 +4205,7 @@ extern void func_8018244C(s32 a0);
 
 
     extern int func_80178970(void);
-    extern void func_80182714(int a0);
+    extern void func_80182714(Unkstruct_801202A0 *a0);
     extern int func_801827A0(int a0, void *a1);
     extern void func_801824A0(int a0);
     extern char D_8018DE60[];
