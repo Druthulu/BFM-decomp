@@ -2726,7 +2726,7 @@ extern void func_80180A4C(s32 a0);
 extern void func_80180AF0(void *a0);
 extern u8 D_801A9E84[];
 extern void func_80180B0C(void *a0);
-extern void func_80180B90(s32 *a0);
+extern void func_80180B90(Unkstruct_801202A0 *a0);
 extern void func_80180BCC(void *a0);
 extern s32 func_8012CBCC(s32 a0);
 extern void func_8012E688(void*, s32, s32);

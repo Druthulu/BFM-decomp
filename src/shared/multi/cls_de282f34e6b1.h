@@ -4,11 +4,11 @@
 void SHARED_FN(Unkstruct_8011D030 *a0) {
     s16 src[4];
     u8 mtx[8];
-    s32 p;
-    p = a0->unk34.val;
-    src[0] = ((Unkstruct_801202A0 *)p)->unk4.i.hi.u;
-    src[1] = ((Unkstruct_801202A0 *)p)->unk8.i.hi.u - 0x28;
-    src[2] = ((Unkstruct_801202A0 *)p)->unkC.i.hi.u;
+    Unkstruct_801202A0 *p;
+    p = a0->unk34.act;
+    src[0] = p->unk4.i.hi.u;
+    src[1] = p->unk8.i.hi.u - 0x28;
+    src[2] = p->unkC.i.hi.u;
     func_800D20C0((void *)src, (void *)mtx, 6);
     a0->unk4.i.hi.s = src[0];
     a0->unk8.i.hi.s = src[1];

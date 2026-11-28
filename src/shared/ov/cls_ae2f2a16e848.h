@@ -3,7 +3,7 @@ void SHARED_FN(Unkstruct_80126B58 *param_1) {
     s32 iVar1;
     s32 iVar2;
 
-    iVar2 = param_1->unk178;
+    iVar2 = (s32)param_1->unk178;
 
     iVar1 = param_1->unk234.val;
     param_1->unk234.val = iVar1 + 1;

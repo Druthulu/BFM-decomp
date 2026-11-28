@@ -1886,7 +1886,7 @@ void func_8015D5E8(int param_1)
         guess_SetAnim(param_1, 0x1a);
         ((void (*)(int))guess_NextStep)(param_1);
     } else {
-        iVar1 = ((Unkstruct_80126B58 *)param_1)->unk178;
+        iVar1 = (s32)((Unkstruct_80126B58 *)param_1)->unk178;
         if (iVar1 != 0) {
             iVar2 = ((Unkstruct_80126B58 *)param_1)->unk234.val;
             ((Unkstruct_80126B58 *)param_1)->unk234.val = iVar2 + 1;
@@ -1949,10 +1949,10 @@ void func_8015D738(void *arg0) {
     if (func_80161B18(arg0) != 0) return;
     if (func_80161B84(arg0) != 0) return;
     do {
-        s1 = ((Unkstruct_80126B58 *)arg0)->unk178;
+        s1 = (s32)((Unkstruct_80126B58 *)arg0)->unk178;
     } while (0);
     if (s1 != 0 && *(u16 *)s1 == 0x360) goto block_808;
-    s1 = ((Unkstruct_80126B58 *)arg0)->unk178;
+    s1 = (s32)((Unkstruct_80126B58 *)arg0)->unk178;
     if (s1 == 0 || *(u16 *)s1 == 0) {
         D_80191E8C[((Unkstruct_80126B58 *)arg0)->unk0](arg0);
         ((void (*)(void *, s32))guess_SetState)(arg0, 0);
@@ -1989,7 +1989,7 @@ void func_8015D738(void *arg0) {
     }
     ((void (*)(void *))guess_SetVelocityFromMoveVector)(arg0);
     ((void (*)(void *))guess_ApplyVelocity)(arg0);
-    s1 = ((Unkstruct_80126B58 *)arg0)->unk178;
+    s1 = (s32)((Unkstruct_80126B58 *)arg0)->unk178;
     *(s16 *)(s1 + 6) = (s16)((s8)D_801920D0[((Unkstruct_80126B58 *)arg0)->unk234.val] + *(u16 *)(*(s32 *)(s1 + 0x78) + 0xc));
     *(s16 *)(s1 + 0xa) = (s16)((s8)D_801920D0[((Unkstruct_80126B58 *)arg0)->unk234.val + 1] + *(u16 *)(*(s32 *)(s1 + 0x78) + 0xe));
     *(s16 *)(s1 + 0xe) = (s16)((s8)D_801920D0[((Unkstruct_80126B58 *)arg0)->unk234.val + 2] + *(u16 *)(*(s32 *)(s1 + 0x78) + 0x10));

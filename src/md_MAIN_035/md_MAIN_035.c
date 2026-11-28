@@ -153,7 +153,7 @@ void func_800CB13C(s32 param_1) {
     s32 iVar1;
     s32 iVar2;
 
-    iVar2 = ((Unkstruct_80126B58 *)param_1)->unk178;
+    iVar2 = (s32)((Unkstruct_80126B58 *)param_1)->unk178;
 
     iVar1 = ((Unkstruct_80126B58 *)param_1)->unk234.val;
     ((Unkstruct_80126B58 *)param_1)->unk234.val = iVar1 + 1;
@@ -182,7 +182,7 @@ void func_800CB1F8(void *a0) {
     u16 uVar2;
     s16 buf[4];
 
-    iVar1 = ((Unkstruct_80126B58 *)a0)->unk178;
+    iVar1 = (s32)((Unkstruct_80126B58 *)a0)->unk178;
     if (iVar1 != 0) {
         func_8014C1A0((s32)a0, iVar1);
         guess_CopyVec3HighHalves(iVar1 + 4, (s32 *)buf);

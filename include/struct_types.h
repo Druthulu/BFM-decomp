@@ -233,7 +233,7 @@ typedef struct {
     /* 0x016e */ u16 unk16E;
     /* 0x0170 */ s32 unk170;
     /* 0x0174 */ s32 unk174;
-    /* 0x0178 */ s32 unk178;
+    /* 0x0178 */ struct Unkstruct_801202A0 *unk178;
     /* 0x017c */ u8 pad17C[0x4];
     /* 0x0180 */ s32 unk180;
     /* 0x0184 */ union { s32 s; u32 u; } unk184;

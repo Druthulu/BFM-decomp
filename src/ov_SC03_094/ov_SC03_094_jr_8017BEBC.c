@@ -6435,7 +6435,7 @@ void *a0;
 extern s32 rsin(s32 a0);
 extern s32 func_8014CB0C(void);
 extern s32 rand(void);
-extern void func_801839C4(s32 a0, s32 a1);
+extern void func_801839C4(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBF4(s32 a0);
 extern s32 func_80183CC4(s16 *a0, s32 a1);
 extern s32 func_80183910(s32 a0);

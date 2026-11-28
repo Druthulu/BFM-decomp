@@ -4331,7 +4331,7 @@ void func_8017FC90(s32 a0) {
 extern s32 rsin(s32 a0);
 extern s32 func_8014CB0C(void);
 extern s32 rand(void);
-extern void func_80180550(s32 a0, s32 a1);
+extern void func_80180550(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBF4(s32 a0);
 extern void func_80180850(s16 *a0, s32 a1);
 extern s32 func_8018049C(s32 a0);
