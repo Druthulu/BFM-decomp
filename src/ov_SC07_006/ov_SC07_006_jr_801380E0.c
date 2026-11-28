@@ -627,7 +627,7 @@ s32 func_801380E0(s32 arg0) {
     extern void func_801391F0(void *a0, s32 arg1);
     extern s32 func_80139220(s32);
     extern void func_80139788(s32 arg0);
-    extern void guess_CloseTextWindow(s32);
+    extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
     extern s32 guess_TestGameFlag(s32);
     extern void func_80139A8C(s32);
     extern void func_80139B18(s32);
@@ -1293,7 +1293,7 @@ void func_8013A378(void) {
 
 extern void func_8013AD38(void *a0, s32 a1, void *a2, void *a3);
 extern void func_8013B274(s32 a0, s32 a1, void *a2);
-extern void func_8013AF20(u32 *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
+extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 #include "../shared/ov/func_8013AB54.h"
 
 

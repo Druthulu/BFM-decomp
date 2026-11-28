@@ -2109,7 +2109,7 @@ void func_800D3274(u8 *arg0) {
 }
 
 extern s32 func_801399F0(s32);
-extern void func_80139914(s32);
+extern void func_80139914(Unkstruct_801202A0 *);
 
 void func_800D32D4(void *arg0) {
     if (func_801399F0(((Unkstruct_80126B58 *)arg0)->unk198) != 0) {

@@ -537,7 +537,7 @@ extern s32 D_80126B50;
 extern void func_8014C968(void);
 extern void func_8014C978(void);
 extern s32 func_8014C98C(void);
-extern void guess_CloseTextWindow(s32 a0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern s32 func_8014CA00(s32 a0);
 extern u16 func_8014CA70(s32 a0, s32 a1);
 extern s32 func_8014CA14(s32 a0, s32 a1);
@@ -1084,7 +1084,7 @@ extern s32 guess_OpenTextWindow(s32 a0);
 extern void func_80158F00(int param_1);
 extern u8 guess_g_StartPromptText[]; // Names ledger: config/names.tsv guess_g_StartPromptText
 extern s32 guess_GetTextWindowResult(s32);
-extern void guess_CloseTextWindow(s32);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern s32 func_80159464(void);
 extern void func_801594E8(s32, s32);
 extern void func_80158FA4(s32 param_1);
@@ -3462,7 +3462,7 @@ void func_8017DED4(u8 *a0) {
 extern s32 D_80185F04;
 
 extern s32 guess_GetTextWindowResult(s32 a0);
-extern void guess_CloseTextWindow(s32 a0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern void guess_SetGameFlag(s32 a0, s32 a1);
 extern s32 guess_OpenTextWindow(s32 a0);
 extern s32 func_80171990(u8 *a0);
@@ -3481,7 +3481,7 @@ void func_8017DF14(s32 param_1)
 
 extern s32 D_80185F44;
 extern s32 guess_GetTextWindowResult(s32 a0);
-extern void guess_CloseTextWindow(s32 a0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern s32 guess_OpenTextWindow(s32 a0);
 extern s32 func_80171990(u8 *a0);
 
@@ -3524,7 +3524,7 @@ void func_8017DFE4(s32 param_1)
 
 extern s32 D_80186068;
 extern s32 guess_GetTextWindowResult(s32 a0);
-extern void guess_CloseTextWindow(s32 a0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern s32 guess_OpenTextWindow(s32 a0);
 extern s32 func_80171990(u8 *a0);
 
@@ -3539,7 +3539,7 @@ void func_8017E08C(s32 param_1)
 
 
 extern s32 guess_GetTextWindowResult(s32 a0);
-extern void guess_CloseTextWindow(s32 a0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern s32 func_80171990(u8*);
 void func_8017E0EC(u8 *a0) {
     if (guess_GetTextWindowResult(((Unkstruct_80126B58 *)a0)->unk198) != 0) {

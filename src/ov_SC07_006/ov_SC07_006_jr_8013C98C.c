@@ -636,7 +636,7 @@ extern void func_80139788(s32 arg0);
 extern void GsSortSprite(void *a0, u8 *a1, s32 a2);
 extern void func_801397B0(s32 arg0);
 extern void func_8013A8B0(s32 *a0);
-extern void guess_CloseTextWindow(s32 arg0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern u16 D_80126A08;
 extern s32 *D_80126A30;
 extern void guess_CloseTextWindow0(void);
@@ -680,11 +680,11 @@ extern void func_8013A9B4(s32 a0, s32 a1);
 extern s32 func_8013A8FC(s32 arg0);
 extern void func_8013AD38(void *a0, s32 a1, void *a2, void *a3);
 extern void func_8013B204(s32 a0, s32 a1);
-extern void func_8013AF20(u32 *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
+extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 extern void func_8013B274(s32 a0, s32 a1, void *a2);
 extern s32 func_8013AB54(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_8013AD38(void *flag, s32 a1, void *out2, void *out3);
-extern void func_8013AF20(u32 *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
+extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 
 
 extern void guess_ZeroMemory(void *a0, s32 a1);

@@ -4,7 +4,7 @@ extern void guess_GetPlayerFramePointsA(s32 a0, s32 a1);
 extern void guess_ObjRotTransSV(s32 arg0);
 extern void func_80015954(s32 a0, s32 a1);
 extern s32 guess_GetTextWindowResult(s32 a0);
-extern void guess_CloseTextWindow(s32 a0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern void guess_SetAnimScript(s32 *a0, s32 a1);
 extern void func_80171A1C(u8 *a0);
 extern s32 D_80127508;

@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 guess_GetStoryProgress(void);
 extern s32 guess_GetTextWindowResult(s32);
-extern void guess_CloseTextWindow(s32 a0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern s32 func_80029A94(s32);
 extern void func_80175454(void);
 extern void func_801458E0(void);

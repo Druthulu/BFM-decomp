@@ -688,7 +688,7 @@ extern u8 D_80180ADC;
 extern void GsSortSprite(void *a0, u8 *a1, s32 a2);
 extern void func_801397B0(s32 arg0);
 extern void func_8013A8B0(s32 *a0);
-extern void guess_CloseTextWindow(s32 arg0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern u16 D_80126A08;
 extern s32 guess_g_TextBoxes; // Names ledger: config/names.tsv guess_g_TextBoxes
 extern s32 *D_80126A30;
@@ -731,14 +731,14 @@ extern void func_8013A9B4(s32 a0, s32 a1);
 extern s32 func_8013A8FC(s32 arg0);
 extern void func_8013AD38(void *a0, s32 a1, void *a2, void *a3);
 extern void func_8013B204(s32 a0, s32 a1);
-extern void func_8013AF20(u32 *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
+extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 extern void func_8013B274(s32 a0, s32 a1, void *a2);
 extern s32 D_800A5E60;
 extern s32 func_8013AB54(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s16 D_800D45F4[];   /* src0 (flat: [2*i]=x, [2*i+1]=y) */
 extern u8  D_80180B20[];   /* sign table, alt (when a1 < 0xC00) */
 extern void func_8013AD38(void *flag, s32 a1, void *out2, void *out3);
-extern void func_8013AF20(u32 *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
+extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 extern s16 D_80180B98, D_80180B9A, D_80180B9C, D_80180B9E, D_80180BA0, D_80180BA2;
 extern u16 D_800D45F6;
 
@@ -829,7 +829,7 @@ void func_8013B83C(s32 a0, s32 a1, s32 a2) {
     extern s32 D_801ABD50;
     extern s16 D_800B9A0E;
     extern void GsInitCoordinate2(s32 a0, void *a1);
-    extern void guess_InitPacketModel(void *a0, s32 a1);
+    extern void guess_InitPacketModel(Unkstruct_8017FA5C *a0, void *a1);
     s32 i;
 
     D_801ABCE8 = 0;

@@ -999,7 +999,7 @@ void func_8013A378(void) {
 
 extern void func_8013AD38(void *a0, s32 a1, void *a2, void *a3);
 extern void func_8013B274(s32 a0, s32 a1, void *a2);
-extern void func_8013AF20(u32 *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
+extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 #include "../shared/ov/func_8013AB54.h"
 
 

@@ -14,7 +14,7 @@ s32 func_801380E0(s32 arg0) {
     extern void func_801391F0(s32, s32);
     extern s32 func_80139220(s32 a0);
     extern void func_80139788(s32);
-    extern void guess_CloseTextWindow(s32);
+    extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
     extern void func_80139A8C(s32);
     extern void func_80139B18(s32);
     extern s16 D_8012752C;

@@ -87,7 +87,7 @@ void func_8013B83C(s32 a0, s32 a1, s32 a2) {
     extern s32 D_801A9540;
     extern s16 D_800B9A0E;
     extern void GsInitCoordinate2(s32 a0, void *a1);
-    extern void guess_InitPacketModel(void *a0, s32 a1);
+    extern void guess_InitPacketModel(Unkstruct_8017FA5C *a0, void *a1);
     s32 i;
 
     D_801A94D8 = 0;

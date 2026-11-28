@@ -529,7 +529,7 @@ extern s32 D_80126B50;
 extern void func_8014C968(void);
 extern void func_8014C978(void);
 extern s32 func_8014C98C(void);
-extern void guess_CloseTextWindow(s32 a0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern s32 func_8014CA00(s32 a0);
 extern u16 func_8014CA70(s32 a0, s32 a1);
 extern s32 func_8014CA14(s32 a0, s32 a1);
@@ -1075,7 +1075,7 @@ extern s32 guess_OpenTextWindow(s32 a0);
 extern void func_80158F00(int param_1);
 extern u8 guess_g_StartPromptText[]; // Names ledger: config/names.tsv guess_g_StartPromptText
 extern s32 guess_GetTextWindowResult(s32);
-extern void guess_CloseTextWindow(s32);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern s32 func_80159464(void);
 extern void func_801594E8(s32, s32);
 extern void func_80158FA4(s32 param_1);
@@ -4021,7 +4021,7 @@ void func_8017F244(int param_1)
 
 
 extern s32 guess_GetTextWindowResult(s32);
-extern void guess_CloseTextWindow(s32 a0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 
 #define SHARED_FN func_8017F2C4
 #include "../shared/ov/cls_8c5875d38295.h"
@@ -4129,7 +4129,7 @@ void func_8017F530(void *arg0) {
 
 
 extern s32 guess_GetTextWindowResult(s32 a0);
-extern void guess_CloseTextWindow(s32 a0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
 extern s16 guess_g_MainCameraYawTarget; // Names ledger: config/names.tsv guess_g_MainCameraYawTarget
 extern s16 guess_g_MainCameraRefOffsetTargetX; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetX
@@ -4188,7 +4188,7 @@ void func_8017F6A4(void) {
 void func_8017F6E8(s32 param_1)
 {
     extern s32 guess_GetTextWindowResult(s32 a0);
-    extern void guess_CloseTextWindow(s32 a0);
+    extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
     extern s32 D_801270C8[0];
 
     if (guess_GetTextWindowResult(((Unkstruct_80126B58 *)param_1)->unk198) != 0) {
@@ -4274,7 +4274,7 @@ void func_8017F898(s32 arg0) {
 
 
 extern s32 guess_GetTextWindowResult(s32 a0);
-extern void guess_CloseTextWindow(s32 a0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern void guess_SetAnimScript(s32 *a0, s32 a1);
 extern s32 guess_OpenTextWindow(s32 a0);
 extern u16 D_801943B0[];
@@ -4292,7 +4292,7 @@ void func_8017F924(s32 arg0) {
 
 
 extern s32 guess_GetTextWindowResult(s32 a0);
-extern void guess_CloseTextWindow(s32 a0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern void func_8017E26C(void);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 D_801270C8[0];
@@ -4336,7 +4336,7 @@ void func_8017FA3C(void) {
 #include "common.h"
 
 extern s32 guess_GetTextWindowResult(s32 a0);
-extern void guess_CloseTextWindow(s32 a0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern void func_80175414(s32 _arg0);
 extern void func_8012A100(s8 a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -4357,7 +4357,7 @@ void func_8017FA94(s32 arg0) {
 
 
 extern s32 guess_GetTextWindowResult(s32 a0);
-extern void guess_CloseTextWindow(s32 a0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern void func_80147060(u8 *a0);
 
 void func_8017FB14(s32 param_1) {
@@ -4434,7 +4434,7 @@ void func_8017FC64(u8 *a0) {
 
 extern s32 func_80012B04(s32 a0, s32 a1, s32 a2);
 extern s32 guess_GetTextWindowResult(s32 a0);
-extern void guess_CloseTextWindow(s32 a0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern void func_80147060(u8 * a0);
 extern void func_8017E26C(void);
 extern s32 D_801270C8[0];
@@ -4491,7 +4491,7 @@ void func_8017FE08(void *a0) {
 
 void func_8017FEA0(s32 arg0) {
     extern s32 guess_GetTextWindowResult(s32 a0);
-    extern void guess_CloseTextWindow(s32 a0);
+    extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
     extern void guess_SetAnimScript(s32 *a0, s32 a1);
     extern s32 guess_OpenTextWindow(s32 a0);
     extern void func_8014706C(void *a0);
@@ -4512,7 +4512,7 @@ void func_8017FEA0(s32 arg0) {
 
 
 extern s32 guess_GetTextWindowResult(s32 a0);
-extern void guess_CloseTextWindow(s32 a0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern void func_80147060(u8 *a0);
 
 void func_8017FF2C(s32 param_1) {
@@ -4610,7 +4610,7 @@ void func_801800CC(s32 s0)
 
 
 extern s32 guess_GetTextWindowResult(s32);
-extern void guess_CloseTextWindow(s32);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern void func_80147060(u8 * a0);
 extern void func_801903DC(void *arg0);
 extern void func_8017E4F8(void);
@@ -4663,7 +4663,7 @@ void func_80180234(void *arg0) {
 
 
 extern s32 guess_GetTextWindowResult(s32 a0);
-extern void guess_CloseTextWindow(s32 a0);
+extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern void func_8017DE5C(void);
 
 void func_801802CC(s32 param_1) {
