@@ -317,9 +317,9 @@ extern void func_80149290(s32 a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
-extern void func_8012F038(int param_1, short *param_2, short *param_3);
+extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 extern void func_8014942C(s32 arg0);
-extern s32 func_8012EF70(s32 a0, s32 a1);
+extern s32 func_8012EF70(s32 a0, Vec3s *a1);
 extern void func_80149544(s32 arg0, s32 arg1, s32 arg2);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 extern void func_80149584(s32 arg0, s32 arg1, s32 arg2);
@@ -2505,7 +2505,7 @@ extern void func_80178608(void);
 extern void func_80178744(s32 a0, s32 a1);
 extern void func_80178840(int param_1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
 extern s32 func_801789AC(s32 arg0);
@@ -2624,7 +2624,7 @@ extern short D_801D4EFC;
 extern short D_801D4EFE;
 extern short D_801D4F00;
 extern void func_8017B940(void *arg0);
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
@@ -4321,7 +4321,7 @@ extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBCC(s32 a0);
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 
 void func_8017F91C(s32 a0)
 {
@@ -7390,7 +7390,7 @@ void func_801844C0(void *arg0) {
 
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern void guess_RotTransSVWithObjMatrix(s32, s32, s32);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32  func_80189284(void *a0, s32 a1, s32 a2);
 extern s32 D_80126B9C;
 extern u8 D_801B5164[];
@@ -7964,7 +7964,7 @@ extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32  func_8018765C(s32 a0);
 extern void func_801877E4(s32 a0);
-extern void guess_RotTransSVWithObjMatrix(s32, s32, s32);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32  guess_DistSqToPlayer(s32 a0);
 extern s32  func_80189284(void *a0, s32 a1, s32 a2);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);   /* TU-canonical: an earlier call site passes zero args */
@@ -8007,7 +8007,7 @@ s32 a0;
 
 
 extern u8 D_801B5164[];
-extern void guess_RotTransSVWithObjMatrix(s32, s32, s32);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_80189284(void *a0, s32 a1, s32 a2);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
@@ -8054,7 +8054,7 @@ extern s32 func_80132EF4(s32 a0, s32 a1);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern VECTOR *ApplyMatrixLV(s32, s32, s32);
 extern s32 func_80189E60(s32 arg0, u16 arg1);
-extern void guess_RotTransSVWithObjMatrix(s32, s32, s32);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 func_80189284(void *a0, s32 a1, s32 a2);
 extern s32 rand(void);
@@ -8538,7 +8538,7 @@ extern void *D_801B534C[];
 
 extern void func_8012E9C0(s32 a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void guess_RotTransSVWithObjMatrix(s32, s32, s32);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32  func_80189284(void *a0, s32 a1, s32 a2);
 extern s32  guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80189380(s32 a0, void *a1, void *a2, s32 a3);

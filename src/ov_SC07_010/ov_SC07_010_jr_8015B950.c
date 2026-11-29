@@ -672,7 +672,7 @@ extern s32 func_80149284(s32 *a0, s32 a1);
 extern void guess_ObjRotTransSV(s32 arg0);
 extern void func_80149290(s32 a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void func_8012F038(int param_1, short *param_2, short *param_3);
+extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 extern void func_8014942C(s32 arg0);
 extern s32 guess_IsConfirmPressed(Unkstruct_80126B58 *a0);
 extern void func_8015AD08(void *arg0);

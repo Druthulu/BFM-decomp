@@ -1,6 +1,6 @@
 /* func_80132F40 — shared body (overlay slot 0x80128158, h_exact c5b3a460). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_8012F038(int param_1, short *param_2, short *param_3);
+extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 func_80135888(s32, s32, s32, s32);
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX

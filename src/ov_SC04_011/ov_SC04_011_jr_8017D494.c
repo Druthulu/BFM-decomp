@@ -317,9 +317,9 @@ extern void func_80149290(s32 a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
-extern void func_8012F038(int param_1, short *param_2, short *param_3);
+extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 extern void func_8014942C(s32 arg0);
-extern s32 func_8012EF70(s32 a0, s32 a1);
+extern s32 func_8012EF70(s32 a0, Vec3s *a1);
 extern void func_80149544(s32 arg0, s32 arg1, s32 arg2);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 extern void func_80149584(s32 arg0, s32 arg1, s32 arg2);
@@ -2508,7 +2508,7 @@ extern void func_80178608(void);
 extern void func_80178744(s32 a0, s32 a1);
 extern void func_80178840(int param_1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
 extern s32 func_801789AC(s32 arg0);
@@ -2627,7 +2627,7 @@ extern short D_801EECE4;
 extern short D_801EECE6;
 extern short D_801EECE8;
 extern void func_8017B940(void *arg0);
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
@@ -7064,7 +7064,7 @@ extern s32 aFC4C[] __asm__("D_801EFC4C");
 extern Mtx32_80183A28 aAE620_80183A28[1] __asm__("D_800AE620");
 extern void RotMatrixZ(s32 a0, void *a1);
 extern void RotMatrixY(s32 a0, void *a1);
-extern void func_8012F038(int param_1, short *param_2, short *param_3);
+extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 extern s32 ratan2(s32 a0, s32 a1);
 
 /* $v0 at exit: andi $v0, $v0, 0xFFF at ov_SC04_011:0x80183B84; no byte-neutral return: `return 0;` moved `andi v1,v0,0xfff` at +0xE4, ov_SC04_011 objdump */
@@ -7814,7 +7814,7 @@ void func_8018489C(s32 arg0, s32 arg1, s32 arg2)
  *      volatile asm (no "memory") 5 off; pins + "memory" clobber = MATCH.
  */
 
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32  func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_SetPlayerHit(s32 param_1, s32 param_2, s32 param_3, s32 param_4, s32 param_5, s32 param_6);
 extern u16  D_801EFD40;
@@ -9386,7 +9386,7 @@ s32 func_80186DCC(s32 a0) {
 
 #include "common.h"
 
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32  func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 
 #define SHARED_FN func_80186E54
@@ -10605,7 +10605,7 @@ void func_801888B8(u8 *a0)
     extern Mat32 D_800AE620;
     extern void RotMatrixZ(s32 a0, void *a1);
     extern void RotMatrixY(s32 a0, void *a1);
-    extern void func_8012F038(int param_1, short *param_2, short *param_3);
+    extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
     extern s32 ratan2(s32 a0, s32 a1);
 
     Mat32 m;
@@ -13981,7 +13981,7 @@ end_func:
 
 
 extern void guess_ObjRotTransSV(s32 arg0);
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_8012E544(s32 a0);
 extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
 

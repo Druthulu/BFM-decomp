@@ -1499,7 +1499,7 @@ void func_801845A0(void *arg0) {
 
 
 
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_8012C51C(void *a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern u8 D_8018AA6C[];
@@ -1550,7 +1550,7 @@ s32 func_801845EC(s32 a0, s32 a1)
 extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_80185E68(s32 a0, s32 a1);
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_8012C51C(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -2594,7 +2594,7 @@ extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
  * This call site consumes the $v0 that leaks out of its tail call, so the draft must
  * declare an s32 return.  The destination TU declares func_8012EF34 nowhere, so there
  * is no in-TU conflict to reconcile (see notes). */
-extern s32 func_8012EF34(s32 a0, s32 a1);
+extern s32 func_8012EF34(s32 a0, Vec3s *a1);
 extern void func_80017D98(void *a0);
 extern void func_8001739C(void *a0);
 
@@ -3045,7 +3045,7 @@ void func_801865A8(s32 param_1) {
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);

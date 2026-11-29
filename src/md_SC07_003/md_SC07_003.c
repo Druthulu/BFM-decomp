@@ -673,7 +673,7 @@ extern u16 D_801F4314;
 extern s32 rand(void);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_8012C51C(void *a0, s32 a1);
 extern s32 func_8012BD14(s32 a0);
 extern void func_8012EC04(Unkstruct_801202A0 *a0, s32 a1, s32 *a2);

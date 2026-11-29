@@ -672,7 +672,7 @@ extern s32 func_80149284(s32 *a0, s32 a1);
 extern void guess_ObjRotTransSV(s32 arg0);
 extern void func_80149290(s32 a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void func_8012F038(int param_1, short *param_2, short *param_3);
+extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 extern void func_8014942C(s32 arg0);
 extern s32 guess_IsConfirmPressed(Unkstruct_80126B58 *a0);
 extern void func_8015AD08(void *arg0);
@@ -2693,7 +2693,7 @@ extern void func_80178744(s32 a0, s32 a1);
 extern void func_80178840(int param_1);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80178840(int param_1);
-extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
 extern s32 func_801789AC(s32 arg0);
@@ -2900,7 +2900,7 @@ void func_80178D18(void) {
 
 
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80175414(s32 _arg0);
 extern void func_80175454(void);
 
@@ -2997,7 +2997,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, s32 arg1)
 {
     extern void guess_CloseTextWindowIfOpen(s32);
     extern s32 guess_OpenTextWindowWithFlags(s32, s32, s32);
-    extern void guess_RotTransSVWithObjMatrix(void *, void *, void *);
+    extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
     extern s32 *guess_WorldToScreen(void *, void *);
     extern void func_80179D30(void *);
     extern void func_80179D78(void *);
@@ -3046,8 +3046,8 @@ void func_80178D40(Unkstruct_801202A0 *arg0, s32 arg1)
     extern void func_8017BB34(void *, s32);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern s32 func_8012B8A4(void *);
-    extern void guess_ShowObjectModel(void *);
-    extern void guess_HideObjectModel(void *);
+    extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
+    extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
     extern void func_8001AAD0(s32, s32);
     extern s16 D_801A7C5C;
     extern s16 D_801A7C60;

@@ -315,9 +315,9 @@ extern void func_80149290(s32 a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
-extern void func_8012F038(int param_1, short *param_2, short *param_3);
+extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 extern void func_8014942C(s32 arg0);
-extern s32 func_8012EF70(s32 a0, s32 a1);
+extern s32 func_8012EF70(s32 a0, Vec3s *a1);
 extern void func_80149544(s32 arg0, s32 arg1, s32 arg2);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 extern void func_80149584(s32 arg0, s32 arg1, s32 arg2);
@@ -2507,7 +2507,7 @@ extern void func_80178608(void);
 extern void func_80178744(s32 a0, s32 a1);
 extern void func_80178840(int param_1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
 extern s32 func_801789AC(s32 arg0);
@@ -2738,7 +2738,7 @@ void func_8017B1D8(void) {
 
 void func_8017B238(s32 param_1, s32 param_2)
 {
-    extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+    extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
     extern void func_8017BE60(void *a0);
     extern u8 D_8018FF20[];
     extern s16 D_801F7354;
@@ -2787,7 +2787,7 @@ void func_8017B238(s32 param_1, s32 param_2)
 s32 func_8017B368(s32 param)
 {
     extern void func_8017BA3C(s32 param_1, s32 param_2);
-    extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+    extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
     extern SV4_8017B368 D_801F72FC;
     extern SV4_8017B368 D_801F7304;
     extern s16 D_801F7354;
@@ -2824,7 +2824,7 @@ s32 func_8017B368(s32 param)
 s32 func_8017B490(s32 param)
 {
     extern void func_8017BA3C(s32 param_1, s32 param_2);
-    extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+    extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
     extern SV4_8017B368 D_801F72FC;
     extern SV4_8017B368 D_801F7304;
     extern s16 D_801F7354;
@@ -2880,7 +2880,7 @@ s32 func_8017B490(s32 param)
 
 void func_8017B614(s32 param_1, s32 param_2)
 {
-    extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+    extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
     extern void guess_UpdateCamera(void);
     extern void func_8017BE60(void *a0);
     extern u8 D_8018FF20[];
@@ -3085,7 +3085,7 @@ void func_8017B940(void *arg0)
 // @class: struct
 // @unstuck(P36): none — MATCH (62 ins)
 
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
@@ -7531,8 +7531,8 @@ void func_801830D0(void *arg0) {
 }
 
 
-extern void guess_SetObjectPosAndYaw(s32, s32);
-extern void guess_HideObjectModel(u8 *);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
 void func_80183118(void *arg0) {
@@ -7554,7 +7554,7 @@ void func_8018316C(void *a0) {
 }
 
 
-extern void guess_ShowObjectModel(s32 a0);
+extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *arg0, SVECTOR *arg1);
@@ -7848,8 +7848,8 @@ extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
-extern void guess_HideObjectModel(u8 *a0);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
 
 void func_80183864(void *a0) {
     extern u8 D_801BD274[];
@@ -9304,7 +9304,7 @@ L_call0xD:
 }
 
 
-extern void guess_HideObjectModel(u8 *);
+extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 D_801C5A58;
 
@@ -13247,7 +13247,7 @@ void func_8018AAE4(s32 a0)
 #include "common.h"
 
 extern s32 guess_DistSqToPlayer(s32 a0);
-extern void guess_ShowObjectModel(s32 a0);
+extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void func_8018A2F8(s32 a0);
 extern s32 D_801D7F0C;
 
@@ -13289,7 +13289,7 @@ void func_8018ACD0(s32 param_1) {
     extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
-    extern void guess_HideObjectModel(u8 *a0);
+    extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
     extern s32 func_80143970(s32 a0);
     extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
     extern void func_8018A3D4(s32 param_1);
@@ -13666,7 +13666,7 @@ kill:
 
 
 extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_8012C51C(void *a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
@@ -13848,7 +13848,7 @@ void func_8018B7F8(int param_1)
 
 
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 D_801E82FC;
 extern s32 D_801E01A0;
 

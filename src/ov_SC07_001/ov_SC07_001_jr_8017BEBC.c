@@ -319,9 +319,9 @@ extern void func_80149290(s32 a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
-extern void func_8012F038(int param_1, short *param_2, short *param_3);
+extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 extern void func_8014942C(s32 arg0);
-extern s32 func_8012EF70(s32 a0, s32 a1);
+extern s32 func_8012EF70(s32 a0, Vec3s *a1);
 extern void func_80149544(s32 arg0, s32 arg1, s32 arg2);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 extern void func_80149584(s32 arg0, s32 arg1, s32 arg2);
@@ -2520,7 +2520,7 @@ extern void func_80178608(void);
 extern void func_80178744(s32 a0, s32 a1);
 extern void func_80178840(int param_1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
 extern s32 func_801789AC(s32 arg0);
@@ -2639,7 +2639,7 @@ extern short D_801AAB84;
 extern short D_801AAB86;
 extern short D_801AAB88;
 extern void func_8017B940(void *arg0);
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
@@ -3170,7 +3170,7 @@ void func_8017E4DC(s32 arg0)
     extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
     extern void func_8001D0E8(s32 a0, s32 a1, s32 a2);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-    extern void guess_HideObjectModel(u8 *a0);
+    extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
     extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
     extern s32 func_8012C51C(void *a0, s32 a1);
     extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
@@ -3268,7 +3268,7 @@ void func_8017E6EC(void *arg0) {
 
 
 
-extern void guess_HideObjectModel(u8 *a0);
+extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
     void func_8017E734(s32 arg0) {
         *(s32 *)(arg0 + 0x1c) = 128;
         *(s16 *)(arg0 + 0x2) = 0x4;
@@ -3277,7 +3277,7 @@ extern void guess_HideObjectModel(u8 *a0);
 
 
 extern s32 func_8012E544(s32 a0);
-extern void guess_ShowObjectModel(u8 *a0);
+extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 
 void func_8017E760(s32 param_1)
@@ -3298,7 +3298,7 @@ void func_8017E760(s32 param_1)
 }
 
 
-extern void guess_ShowObjectModel(u8 *a0);
+extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 extern void func_8012B0B4(u32 *a0, s32 a1, s32 a2);
 extern s32 func_8012B8A4(s16 *a0);
@@ -4538,7 +4538,7 @@ extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80132288(int *a0, int *a1, int a2);
-extern void guess_HideObjectModel(u8 *a0);
+extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
 extern void (*D_80184FD0[])(void);
 extern void (*D_80185440[])(void);
 extern s32 D_801AAD90;

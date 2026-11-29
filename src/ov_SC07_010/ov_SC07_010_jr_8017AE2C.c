@@ -674,7 +674,7 @@ extern s32 func_80149284(s32 *a0, s32 a1);
 extern void guess_ObjRotTransSV(s32 arg0);
 extern void func_80149290(s32 a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void func_8012F038(int param_1, short *param_2, short *param_3);
+extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 extern void func_8014942C(s32 arg0);
 extern s32 guess_IsConfirmPressed(Unkstruct_80126B58 *a0);
 extern void func_8015AD08(void *arg0);
@@ -2618,7 +2618,7 @@ extern void func_80178744(s32 a0, s32 a1);
 extern void func_80178840(int param_1);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80178840(int param_1);
-extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
 extern s32 func_801789AC(s32 arg0);
@@ -2836,7 +2836,7 @@ void func_8017B238(s32 param_1, s32 param_2)
 
     extern s16 D_801A7C54;
     extern s16 D_801A94D0;
-    extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+    extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
     extern void func_8017BE60(void *a0);
     extern u8 D_80185900[];
     extern s16 D_801A7CCC;
@@ -2887,7 +2887,7 @@ s32 func_8017B368(s32 param)
     extern s16 D_801A7C54;
     extern s16 D_801A94D0;
     extern void func_8017BA3C(s32 param_1, s32 param_2);
-    extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+    extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
     extern SV4_8017B368 D_801A7C74;
     extern SV4_8017B368 D_801A7C7C;
     extern s16 D_801A7CCC;
@@ -2923,7 +2923,7 @@ s32 func_8017B368(s32 param)
 s32 func_8017B490(s32 param)
 {
     extern void func_8017BA3C(s32 param_1, s32 param_2);
-    extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+    extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
     extern SV4_8017B368 D_801A7C74;
     extern SV4_8017B368 D_801A7C7C;
     extern s16 D_801A7CCC;
@@ -2985,7 +2985,7 @@ void func_8017B614(s32 param_1, s32 param_2)
     extern s32 guess_g_MainCameraRefPointY; // Names ledger: config/names.tsv guess_g_MainCameraRefPointY
     extern s16 D_801A7C54;
     extern s16 D_801A94D0;
-    extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+    extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
     extern void guess_UpdateCamera(void);
     extern void func_8017BE60(void *a0);
     extern u8 D_80185900[];
@@ -3188,7 +3188,7 @@ void func_8017B940(void *arg0)
 // @class: struct
 // @unstuck(P36): none — MATCH (62 ins)
 
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);

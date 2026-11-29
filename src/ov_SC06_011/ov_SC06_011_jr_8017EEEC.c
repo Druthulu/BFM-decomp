@@ -321,7 +321,7 @@ extern s32 D_801ABBD8;
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
 extern s32 func_80013328(s32 a0, s32 a1);
-extern void func_8012F2E8(s32 a0, s32 a1, s32 a2);
+extern void func_8012F2E8(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 
 void func_8017F5F0(s32 arg0)
 {
@@ -814,7 +814,7 @@ void func_80180098(s32 a0)
 
 
 extern s32 guess_DistSqToPlayer(s32 a0);
-extern void guess_ShowObjectModel(s32 a0);
+extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void func_8017FE34(s32 a0);
 extern s32 D_801A0858;
 
@@ -913,7 +913,7 @@ extern s32 func_80143970(s32 a0);
 extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern short D_801A89A0;
-extern void guess_HideObjectModel(u8 *a0);
+extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
 extern void func_8017F8F8(void *param_1);
 
 void func_80180360(void *a0) {

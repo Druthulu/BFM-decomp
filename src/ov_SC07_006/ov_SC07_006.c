@@ -1205,7 +1205,7 @@ void func_8012D3AC(void) {
 
 
 /* de-macroized: per-overlay-local decl for guess_WorldToScreen (byte-true sig); do NOT re-macroize */
-    extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+    extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
     extern s32 AddPrim(s32, void *);
     extern s32 RotTransPers(s32, s32*, s32*, s32*);
     extern void SetLineF2(void *);

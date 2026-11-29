@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 /* $v0 at exit: result of guess_WorldToScreenFlag; asm body, no C return */
-s32 func_8012EF70(s32 a0, s32 a1) {
+s32 func_8012EF70(s32 a0, Vec3s *a1) {
     s32 sp10;
     register s32 v1 __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_hdr1) wall:decl-change
     KR_AS(s32, guess_WorldToScreenFlag)(a0);
@@ -11,5 +11,5 @@ s32 func_8012EF70(s32 a0, s32 a1) {
         gte_stszotz(p);
     }
     v1 = sp10;
-    *(s16 *)(a1 + 4) = v1;
+    a1->z = v1;
 }

@@ -1392,7 +1392,7 @@ extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 #include "../shared/ov/func_801493D0.h"
 
 
-extern void func_8012F038(int param_1, short *param_2, short *param_3);
+extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 #include "../shared/ov/func_8014942C.h"
 
 

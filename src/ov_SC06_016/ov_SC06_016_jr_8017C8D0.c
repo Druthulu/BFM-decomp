@@ -318,9 +318,9 @@ extern void func_80149290(s32 a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
-extern void func_8012F038(int param_1, short *param_2, short *param_3);
+extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 extern void func_8014942C(s32 arg0);
-extern s32 func_8012EF70(s32 a0, s32 a1);
+extern s32 func_8012EF70(s32 a0, Vec3s *a1);
 extern void func_80149544(s32 arg0, s32 arg1, s32 arg2);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 extern void func_80149584(s32 arg0, s32 arg1, s32 arg2);
@@ -2515,7 +2515,7 @@ extern void func_80178608(void);
 extern void func_80178744(s32 a0, s32 a1);
 extern void func_80178840(int param_1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
 extern s32 func_801789AC(s32 arg0);
@@ -2634,7 +2634,7 @@ extern short D_8019F614;
 extern short D_8019F616;
 extern short D_8019F618;
 extern void func_8017B940(void *arg0);
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
@@ -3422,7 +3422,7 @@ void func_8017E910(s32 arg0) {
 extern void func_8017EEFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s16 D_8019F708;
 extern s16 D_80188A22[];
-extern void guess_HideObjectModel(u8 *a0);
+extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
 
 void func_8017E96C(s32 arg0) {
     s32 v0;
@@ -3443,7 +3443,7 @@ extern s16 D_8019F708;
 extern s16 D_8019F7B0;
 extern u8 D_80188B74[];
 extern s16 D_80188B94[];
-extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void func_8017ECE0(s32 a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -3635,9 +3635,9 @@ s32 func_8017EEB4(s32 arg0)
 }
 
 
-extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_ShowObjectModel(u8 *a0);
+extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void func_8017F124(void *a0);
 extern void func_8017F13C(void *a0);
 extern u8 D_80188D38[];
@@ -3675,8 +3675,8 @@ void func_8017EEFC(s32 param_1, s32 param_2, s32 param_3, s32 param_4) {
 /* decl_prior: no "tu" row for either callee -> fleet-dominant spelling,
  * which is also the spelling used by the sibling TUs of this overlay
  * (ov_SC06_016_jr_80135A4C.c:424-425). */
-extern void guess_HideObjectModel(u8 *a0);
-extern void guess_ShowObjectModel(u8 *a0);
+extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
+extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 /* decl_prior: tu row -> authoritative spelling for this TU
  * (ov_SC06_016_jr_8017C8D0.c:906). */
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
@@ -4004,12 +4004,12 @@ extern s16 D_8019FB60;
 extern u16 D_80188E6C[];
 extern s32 D_80188E8C[];
 extern s16 D_80188A18;
-extern void guess_ShowObjectModel(u8 *a0);
+extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void func_8017F694(s32 a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern void guess_HideObjectModel(u8 *a0);
+extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
 extern s32 func_80180BF0(void*);
 extern void func_801807C4(void *a0);
 extern void func_801803FC(void);
@@ -4507,7 +4507,7 @@ extern u8    D_8019FAD8[];  /* two 0x40-stride records */
 extern u8    D_8019E28C[];  /* 4-byte template header  */
 
 extern void guess_BuildCircle12Points(void *, unsigned short);
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 
 void func_8018048C(void *a0) {
     Unkstruct_800B5BD8 *a = (Unkstruct_800B5BD8 *)D_8019FB58;
@@ -4900,7 +4900,7 @@ void func_80180DE8(void *a0) {
  *   L2648 extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);        */
 extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 
 /* Not declared anywhere in the destination TU; fleet-modal spelling
  * (decl_prior n=1565, 1590 occurrences in src/). */

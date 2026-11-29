@@ -574,7 +574,7 @@ s32 func_80183C2C(s32 param_1, s32 param_2, u32 param_3)
 }
 
 
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 
 s32 func_801840C0(s32 a0, s32 a1, s32 a2, s32 a3) {
@@ -1184,7 +1184,7 @@ extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_Box
 
 extern s32 func_80185098(s32 a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_8014C978(void);
 extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
@@ -1232,7 +1232,7 @@ void func_80184E00(s32 param_1)
 extern u8 D_801957DC;
 extern s32 func_80185098(s32 a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_8001AAD0(s32 a0, s32 a1);
 
@@ -2407,7 +2407,7 @@ int func_801865E4(int a0, void* a1)
 extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 
 #define SHARED_FN func_80186680
 #include "../shared/ov/cls_528ec07e7704.h"
@@ -3143,7 +3143,7 @@ extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_Pl
 extern s32 D_80195DB0[];
 
 extern u8 func_8014BF6C(void);
-extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern void func_8012B260(Unkstruct_801202A0 *a0);
 
 void func_80187654(u8 *param_1)

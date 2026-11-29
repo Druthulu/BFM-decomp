@@ -4,7 +4,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, s32 arg1)
 {
     extern void guess_CloseTextWindowIfOpen(s32);
     extern s32 guess_OpenTextWindowWithFlags(s32 a0, s32 a1, s32 a2);
-    extern void guess_RotTransSVWithObjMatrix(void *, void *, void *);
+    extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
     extern s32 *guess_WorldToScreen(void *, void *);
     extern void func_80179D30(void *);
     extern void func_80179D78(void *);
@@ -53,8 +53,8 @@ void func_80178D40(Unkstruct_801202A0 *arg0, s32 arg1)
     extern void func_8017BB34(void *, s32);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern s32 func_8012B8A4(void *);
-    extern void guess_ShowObjectModel(void *);
-    extern void guess_HideObjectModel(void *);
+    extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
+    extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
     extern void func_8001AAD0(s32, s32);
     extern s32 D_8018F504;
     extern s32 D_8018F918;
