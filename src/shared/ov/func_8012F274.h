@@ -11,11 +11,11 @@ static inline void tail_8012F274(s32 *in, s32 e) {
     ((void (*)(s32 *, s32 *, s32 *))RotTransSV)(in, out, flag);
     ((void (*)(s32 *, s32))func_80015954)(out, e);
 }
-void func_8012F274(s32 a0, s32 a1) {
+void func_8012F274(Unkstruct_801202A0 *a0, s32 a1) {
     s32 v[2];
     s32 p;
     guess_CopyVec3HighHalves(a1, v);
-    p = *(s32 *)(a0 + 0x20) + 0x34;
+    p = a0->unk20.val + 0x34;
     SetRotMatrix((void *)p);
     SetTransMatrix((void *)p);
     tail_8012F274(v, a1);

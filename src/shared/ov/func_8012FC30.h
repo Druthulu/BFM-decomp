@@ -5,12 +5,12 @@ extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_CallActorEventHandler(int);
-void func_8012FC30(s32 a0) {
-    *(s8 *)(a0 + 0xC1) = 0xA;
-    if (*(s32 *)(a0 + 0xB4) & 0x400) {
+void func_8012FC30(Unkstruct_801202A0 *a0) {
+    a0->unkC1.s = 0xA;
+    if (a0->unkB4.s & 0x400) {
         KR_AS(void, func_80131B14)();
-        *(s8 *)(a0 + 0xC2) = 0;
-        *(u16 *)(a0 + 0x98) = 0;
+        a0->unkC2.s = 0;
+        a0->unk98.u = 0;
         guess_ClearVelocityAndSetGravity(a0);
         guess_StartActorSequenceById(a0, 8);
         guess_RequestSound(0xA74, 0);
