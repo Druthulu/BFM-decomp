@@ -634,6 +634,29 @@ def pass_hint(residual):
 _canon = None
 
 
+def canon_names(d):
+    """(pure, T22.c16 G2) The names canon_types keys a definition under: its typedef names; a tag-only definition (`struct S {…};`, no
+    typedef name) as `struct S` / `union S`, the one spelling C accepts for it."""
+    if d.get("names"):
+        return list(d["names"])
+    return [f"{'union' if d.get('kind') == 'union' else 'struct'} {d['tag']}"] if d.get("tag") else []
+
+
+def canon_tag_aliases(recs, names):
+    """(pure, T22.c16 G2) {`struct <tag>`: the canonical name} of the tagged definitions (a typedef-named one: its first name; a tag-only
+    one is keyed `struct <tag>` itself) and {bare tag: `struct <tag>`} of a tag-only one whose tag names nothing else (`--type S`)."""
+    out = {}
+    for d in recs:
+        if not d.get("tag") or d.get("kind") == "enum" or not d.get("fields"):
+            continue
+        sp = f"{'union' if d.get('kind') == 'union' else 'struct'} {d['tag']}"
+        if d.get("names"):
+            out.setdefault(sp, d["names"][0])
+        elif d["tag"] not in names:
+            out.setdefault(d["tag"], sp)
+    return out
+
+
 def canon_types():
     """{name: (definition record, Resolver, field_map)} for every canonical type file's struct/union definitions (T5 adds files to
     tc.CANON_HEADERS; the writer appends definitions). Re-read per process."""
@@ -657,11 +680,14 @@ def canon_types():
             if d["kind"] == "enum" or not d["fields"]:
                 continue
             fm = sl.field_map(res, d)
-            for n in d["names"]:
+            for n in canon_names(d):                                    # T22.c16 (G2): a tag-only struct as `struct <tag>`
                 out[n] = (d, res, fm)
         _canon = out
         global _canon_alias
         al = {a: d_["alias_of"] for a, d_ in defs.items() if d_.get("kind") == "alias" and not d_.get("alias_stars") and not d_.get("alias_dims")}
+        tdn = {n for d in recs for n in d["names"]} | {a for a, d_ in defs.items() if d_.get("kind") == "alias"}
+        for a, c in canon_tag_aliases(recs, tdn).items():               # T22.c16 (G2): `struct <tag>` -> its typedef name; a
+            al.setdefault(a, c)                                         # tag-only struct's bare tag -> `struct <tag>`
         _canon_alias = (out, al)
     return _canon
 
@@ -8612,16 +8638,32 @@ def _t_is_type(name):
 
 
 def t_local_decl(masked, s0, s1, base):
-    """The single-declarator declaration of `base` in masked[s0:s1]: (type_start, stars_end, type_text, init) or None."""
+    """The single-declarator declaration of `base` in masked[s0:s1]: (type_start, stars_end, type_text, init) or None. T22.c16 (G3): a
+    register-pinned local `register T *b __asm__("$4");` too; its type_start after `register` (a pinned local keeps it)."""
     rx = re.compile(r"(?<![\w.])((?:(?:const|volatile|unsigned|signed|struct|union|register)\s+)*[A-Za-z_]\w*)(\s*\**\s*)\b" + re.escape(base)
-                    + r"\b\s*(=[^;]*)?;")
+                    + r"\b\s*((?:__asm__|asm)\s*\(\s*\"[^\"]*\"\s*\)\s*)?(=[^;]*)?;")
     for m in rx.finditer(masked, s0, s1):
         if m.group(1).split()[-1] in T_NOT_TYPES or not (m.group(2).strip() or re.search(r"\s", m.group(2))):
             continue
         pre = masked[s0:m.start()].rstrip()
         if pre and pre[-1] not in ";{}":
             continue
-        return m.start(1), m.end(2), sl._norm_type(m.group(1) + " " + m.group(2).strip()), (m.group(3) or "")[1:].strip()
+        a = m.start(1)
+        if m.group(3) and (rm := re.match(r"register\s+", m.group(1))):
+            a += rm.end()
+        return a, m.end(2), sl._norm_type(m.group(1) + " " + m.group(2).strip()), (m.group(4) or "")[1:].strip()
+    return None
+
+
+def t_local_array(masked, s0, s1, base):
+    """(T22.c16, G3) A local array `E base[N];` (E a scalar, N a constant, no initializer) in masked[s0:s1] -> (decl_start, decl_end,
+    `E [N]`, "", E, N), else None: a stack buffer keyed `tu:fn:base` is a local (its declaration becomes `T base;`), never a global."""
+    rx = re.compile(r"(?<![\w.])((?:(?:unsigned|signed)\s+)*[A-Za-z_]\w*)\s+" + re.escape(base) + r"\s*\[\s*(0x[0-9A-Fa-f]+|\d+)\s*\]\s*;")
+    for m in rx.finditer(masked, s0, s1):
+        pre = masked[s0:m.start()].rstrip()
+        if (pre and pre[-1] not in ";{}") or not sl.scalar_of(m.group(1)) or m.group(1) in T_NOT_TYPES:
+            continue
+        return m.start(1), m.end() - 1, f"{sl._norm_type(m.group(1))} [{m.group(2)}]", "", sl._norm_type(m.group(1)), int(m.group(2), 0)
     return None
 
 
@@ -8632,6 +8674,9 @@ def t_kind(masked, d, fn, base, params_of, s0, s1):
         return "param", None
     ld = t_local_decl(masked, s0, s1, base)
     if ld is None:
+        la = t_local_array(masked, s0, s1, base)                       # T22.c16 (G3): a stack buffer is a local
+        if la:
+            return "local-array", la
         return ("multi-declarator" if declared_type(masked, d, base, "local", None) else "global"), None
     rhss = [ld[3]] if ld[3] else []
     rhss += [m.group(1) for m in re.finditer(r"(?<![\w.>])" + re.escape(base) + r"\s*=(?!=)\s*([^;]+);", masked[s0:s1])]
@@ -8643,8 +8688,11 @@ def t_kind(masked, d, fn, base, params_of, s0, s1):
             if not m or m.group(0).strip("() *").split()[0] in T_NOT_TYPES:
                 break
             r = r[m.end():].strip()
+        cmac = re.match(r"^(CAST_[A-Z]+)\s*\(", r)                     # T22.c16 (G6): a kept-cast macro read is a field read
         if r in params_of.get(fn, ()):
             kinds.add("param-copy")
+        elif cmac and cmac.group(1) in tc.KEPT_MACROS:
+            kinds.add("field")
         elif re.match(r"^[A-Za-z_]\w*\s*\(", r) and not r.startswith("M2C_FIELD"):
             kinds.add("ret-of")
         elif "->" in r or r.startswith("*") or r.startswith("M2C_FIELD") or re.search(r"\)\s*\.\s*\w+$|\]\s*$", r):
@@ -8714,11 +8762,14 @@ def _t_enclosing_call(masked, p, lo, at=False):
     return (None, None, None) if at else (None, None)
 
 
-def t_fnptr_slot(masked, j, i):
+def t_fnptr_slot(masked, j, i, span=False):
     """(T22.c8, E4) The callee of a call whose argument list opens at masked[j] when it is not a plain name: `((R (*)(A, B))F)(…)` (a
     function-pointer cast), `KR_AS(R, F)(…)` / `((R (*)())F)(…)` (unprototyped: an argument passes without conversion -> "unproto"),
     `tbl[k](…)` with `R (*tbl[…])(A, B)` declared in the text. -> the slot type list ([type] or [None] past the list), "unproto", or None
-    (not such a call)."""
+    (not such a call). T22.c16 (G1): span=True -> (that, the (start, end) of slot i's text in a cast's parameter list, else None)."""
+    if span:
+        r = t_fnptr_slot(masked, j, i)
+        return r, (_t_fnptr_part_span(masked, j, i) if isinstance(r, list) and r != [None] else None)
     pre = masked[:j].rstrip()
     if re.search(r"\bKR_AS\s*\([^()]*\)$", pre):
         return "unproto"
@@ -8757,6 +8808,37 @@ def t_fnptr_slot(masked, j, i):
     return [t.rstrip("* ").strip() + (" " + "*" * t.count("*") if "*" in t else "")]      # an unnamed `void*` -> `void *`
 
 
+def _t_fnptr_part_span(masked, j, i):
+    """(T22.c16, G1) The (start, end) in masked of parameter i's text in the cast `((R (*)(A, B))F)` whose call's argument list opens
+    at masked[j], else None (a table / KR_AS call has no cast to respell)."""
+    pre = masked[:j].rstrip()
+    if not pre or pre[-1] != ")":
+        return None
+    depth, k = 0, None
+    for q in range(len(pre) - 1, max(-1, len(pre) - 2000), -1):
+        if pre[q] in ")]":
+            depth += 1
+        elif pre[q] in "([":
+            depth -= 1
+            if depth == 0:
+                k = q
+                break
+    cm = re.fullmatch(r"\(\s*\(\s*[^()]*?\(\s*\*\s*\)\s*\(([^()]*)\)\s*\)\s*\(?\s*&?\s*[A-Za-z_]\w*\s*\)?\s*\)", pre[k:]) if k is not None else None
+    if not cm:
+        return None
+    a, n = k + cm.start(1), 0
+    for part in sl._split_top(cm.group(1), ","):
+        if n == i:
+            lead = len(part) - len(part.lstrip())
+            return a + lead, a + len(part.rstrip())
+        a += len(part) + 1
+        n += 1
+    return None
+
+
+T_WORD_INTS = ("s32", "u32", "int", "unsigned int", "signed int", "long", "unsigned long", "unsigned", "signed")  # T22.c16 (G1)
+
+
 def _t_use_rx(base):
     """A use of `base` (a name, or T15.c2 an expression: `X->m`, `f(…)`); the closing `\\b` only after a word character."""
     return re.compile(r"(?<![\w.$])(?<!->)" + re.escape(base) + (r"\b" if re.search(r"\w$", base) else ""))
@@ -8784,6 +8866,9 @@ def t_noncast(masked, d, base, tname, s0, s1, covered, skip, old=None, rel=None)
             keeps += 1                                                  # `(u8 *)b`, `(s32)b`, `(T *)b`
             continue
         what = None
+        if re.match(r"\s*->", after) and old and re.sub(r"\s*\*", " *", sl._norm_type(old)).strip() == f"{tname} *":
+            keeps += 1                                                  # T22.c16 (G7): `b->m` on a b already `T *`
+            continue
         if re.search(r"(\+\+|--)\s*$", before) or re.match(r"\s*(\+\+|--)", after) or re.match(r"\s*(<<|>>|[-+*/%&|^])=", after):
             what = "arith"
         elif re.match(r"\s*=(?!=)", after):
@@ -8812,7 +8897,7 @@ def t_noncast(masked, d, base, tname, s0, s1, covered, skip, old=None, rel=None)
             continue
         elif re.search(r"[(,]\s*$", before) and re.match(r"\s*[,)]", after):
             callee, i, jo = _t_enclosing_call(masked, p, s0, at=True)
-            fp = t_fnptr_slot(masked, jo, i) if jo is not None and (not callee or callee in T_NOT_TYPES) else None
+            fp, fsp = t_fnptr_slot(masked, jo, i, span=True) if jo is not None and (not callee or callee in T_NOT_TYPES) else (None, None)
             if callee == "M2C_FIELD" and i == 0:
                 keeps += 1                                              # M2C_FIELD casts its base to `s8 *` itself
                 continue
@@ -8824,6 +8909,9 @@ def t_noncast(masked, d, base, tname, s0, s1, covered, skip, old=None, rel=None)
             elif fp is not None:                                        # T22.c8 (E4): a fn-pointer cast / table / KR_AS call
                 if fp == "unproto" or all(t in want for t in fp):
                     keeps += 1
+                    continue
+                if fsp and fp[0] and sl._norm_type(fp[0]) in T_WORD_INTS:   # T22.c16 (G1): a word slot of the cast -> `void *`
+                    edits.append((fsp[0], fsp[1], "void *"))               # (the argument passes in a register: no byte change)
                     continue
                 what = (f"arg-int fnptr#{i}" if any(t and sl.scalar_of(t) and not t.endswith("*") for t in fp) else
                         f"arg fnptr#{i} {'/'.join(sorted({t or '?' for t in fp}))}")
@@ -8858,6 +8946,76 @@ def t_noncast(masked, d, base, tname, s0, s1, covered, skip, old=None, rel=None)
             what = "other"
         pend.append(f"non-cast {what} {line(p)}")
     return edits, keeps, pend
+
+
+def t_split_decl(raw, masked, s0, s1, base):
+    """(T22.c16, G7) raw with the multi-declarator statement `E a, *b, c = 1;` in masked[s0:s1] naming `base` split into one
+    declaration per declarator, in order, on its indentation (`E a;\n    E *b;\n    E c = 1;`), else None."""
+    rx = re.compile(r"((?:(?:const|volatile|unsigned|signed|struct|union|register|static)\s+)*[A-Za-z_]\w*)\s+([^;{}()]*(?:\([^;{}]*\)[^;{}()]*)*);")
+    for m in rx.finditer(masked, s0, s1):
+        pre = masked[s0:m.start()].rstrip()
+        if (pre and pre[-1] not in ";{}") or m.group(1).split()[-1] in T_NOT_TYPES or m.group(1).split()[-1] in ("return", "goto", "case"):
+            continue
+        parts = sl._split_top(raw[m.start(2):m.end(2)], ",")
+        if len(parts) < 2:
+            continue
+        ds = [re.fullmatch(r"\s*(\**)\s*([A-Za-z_]\w*)\s*((?:\[[^\]]*\]\s*)*)(=.*)?\s*", x, re.S) for x in parts]
+        if not all(ds) or base not in [x.group(2) for x in ds]:
+            continue
+        ind = re.search(r"[ \t]*$", raw[:m.start()]).group(0)
+        ty = raw[m.start(1):m.end(1)]
+        new = (";\n" + ind).join(f"{ty} {x.group(1)}{x.group(2)}{x.group(3).rstrip()}" + (f" {x.group(4).strip()}" if x.group(4) else "") for x in ds) + ";"
+        return raw[:m.start()] + new + raw[m.end():]
+    return None
+
+
+def t_const_subscripts(raw, masked, s0, s1, base, dt):
+    """(T22.c16, G7) raw with every constant subscript `base[k]` in masked[s0:s1] of a base declared `E *` (E a 1/2/4-byte integer)
+    spelled `*(E *)((u8 *)base + k * sizeof E)` (the same load / store: a raw site the type's field map respells), else None."""
+    t = re.sub(r"\s*\*", " *", sl._norm_type(dt or "")).strip()
+    sc = sl.scalar_of(t[:-2]) if t.endswith(" *") and t.count("*") == 1 else None
+    if not sc or sc[0] not in (1, 2, 4) or sc[1] not in ("s", "u"):
+        return None
+    E = t[:-2]
+    es = []
+    for m in re.finditer(r"(?<![\w.>$])" + re.escape(base) + r"\s*\[\s*(0x[0-9A-Fa-f]+|\d+)\s*\]", masked[:s1]):
+        if m.start() >= s0:
+            es.append((m.start(), m.end(), f"*({E} *)((u8 *){base} + {int(m.group(1), 0) * sc[0]:#x})"))
+    return compose_text(raw, es) if es else None
+
+
+def t_truth_use(masked, p, e):
+    """(pure, T22.c16 G7c) Is the expression masked[p:e] only tested for truth: `== 0` / `!= 0` / NULL, `!x`, `if (x)` / `while (x)`,
+    an operand of `&&` / `||`? A word read and a pointer read then compile to the same load and branch."""
+    before, after = masked[max(0, p - 60):p], masked[e:e + 60]
+    if re.match(r"\s*[=!]=\s*(0|NULL)\b", after) or re.search(r"\b(0|NULL)\s*[=!]=\s*$", before):
+        return True
+    if re.search(r"(?<![=!<>])!\s*$", before):
+        return True
+    if re.search(r"\b(if|while)\s*\(\s*$", before) and re.match(r"\s*\)", after):
+        return True
+    return bool((re.search(r"(&&|\|\|)\s*$", before) and re.match(r"\s*(&&|\|\||\))", after))
+                or (re.search(r"[(]\s*$", before) and re.match(r"\s*(&&|\|\|)", after)))
+
+
+def t_array_uses(masked, base, arr, s0, s1, covered):
+    """(T22.c16, G3) A local array `E base[N]` retyped `T base;`: every use of base in masked[s0:s1] outside `covered` (respelled
+    sites) and its declaration -> `((E *)&base)`, the pointer the array decayed to (same value, same type: `base[i]`, `base + k`, a
+    call argument all keep their meaning). -> (edits, pending): `sizeof base` / `&base` pend (their meaning changes)."""
+    edits, pend = [], []
+    line = lambda q: masked.count("\n", 0, q) + 1
+    for m in _t_use_rx(base).finditer(masked, s0, s1):
+        p, e = m.start(), m.end()
+        if arr[0] <= p < arr[1] or any(a <= p < b for (a, b) in covered):
+            continue
+        before = masked[max(s0, p - 40):p]
+        if re.search(r"\bsizeof\s*\(?\s*$", before):
+            pend.append(f"non-cast sizeof {line(p)}")
+        elif re.search(r"(?<!&)&\s*$", before):
+            pend.append(f"non-cast addr-of {line(p)}")
+        else:
+            edits.append((p, e, f"(({arr[4]} *)&{base})"))
+    return edits, pend
 
 
 def t_byte_scaled(t):
@@ -8910,7 +9068,7 @@ def t_insert_members(text, rel, tname, needs):
     if not inserted:
         return text, fm, [], fails
     dtext = "\n".join(lines[lo:hi])
-    rd = next((x for x in tc.walk_file(dtext + "\n", rel)["definitions"] if tname in x["names"]), None)
+    rd = next((x for x in tc.walk_file(dtext + "\n", rel)["definitions"] if tname in canon_names(x)), None)
     if rd is None:
         return text, fm, [], {o: "re-walk lost the definition" for o in needs}
     res2 = sl.Resolver(dict(res.defs, **{n: rd for n in rd["names"] + ([rd["tag"]] if rd["tag"] else [])}))
@@ -8973,10 +9131,27 @@ def t_extern_files(name):
     if _t_ext_idx[0] is not w:
         idx = collections.defaultdict(list)
         for rel, r in w["results"].items():
-            for nm in {e["name"] for e in (r or {}).get("extern_fns", [])}:
-                idx[nm].append(rel)
-        _t_ext_idx = (w, idx)
+            for nm in {e["name"] for e in (r or {}).get("extern_fns", [])} | {"@asm:" + e["alias"] for e in (r or {}).get("extern_fns", [])
+                                                                             if e.get("alias")}:
+                idx[nm].append(rel)                                     # T22.c16 (G5): `@asm:<label>` -> the files declaring an
+        _t_ext_idx = (w, idx)                                           # asm-label alias of <label>
     return _t_ext_idx[1].get(name, [])
+
+
+T_ASM_DECL_RX_T = r"\b([A-Za-z_]\w*)\s*\(([^;{{)]*)\)\s*__asm__\s*\(\s*\"{label}\"\s*\)\s*;"
+
+
+def t_fn_decl_sites(mk, name):
+    """(T22.c16, G5) [(start, end, line, the C name declared)] of every declaration of function `name` in a masked text: decl_sites'
+    (`name(…);`) and the asm-label aliases `[extern] R alias(…) __asm__("name");` (decl_sites skips those: its whole-declaration
+    rewrite would drop the label; a parameter respell keeps it)."""
+    out = [(s_, e_, ln, name) for (s_, e_, ln, _, _, _) in decl_sites(mk, name)]
+    if "__asm__" in mk:
+        for m in re.finditer(T_ASM_DECL_RX_T.format(label=re.escape(name)), mk):
+            ret = re.split(r"[;{}]", mk[max(0, m.start() - 200):m.start()])[-1].strip()
+            if ret and not re.search(r"\b(return|goto|else|case)\b|[=(]", ret):
+                out.append((m.start(), m.end(), mk.count("\n", 0, m.start()) + 1, m.group(1)))
+    return out
 
 
 def t_word_spelling(pt):
@@ -9020,7 +9195,7 @@ def t_shared_fn_decls(hdr, old, new, files, w, log, wide=None):
         bins = {a_ for t in incs for a_ in (w["tu_aliases"].get(t) or ())}
         fleet = any(t.count("/") == 1 or t.startswith("src/resident/") for t in incs)
         n, nf, left = 0, 0, []
-        for rel in sorted(set(t_extern_files(name)) | set(incs)):      # T22.c4: an includer's own prototype without `extern`
+        for rel in sorted(set(t_extern_files(name)) | set(incs) | set(t_extern_files("@asm:" + name))):   # T22.c4: an includer's own prototype
             if not fleet:
                 rb = set(w["tu_aliases"].get(rel, ()))
                 if rel.startswith("src/shared/"):
@@ -9034,8 +9209,8 @@ def t_shared_fn_decls(hdr, old, new, files, w, log, wide=None):
             text = files.get(rel) or (REPO / rel).read_text(errors="surrogateescape")
             mk = dl.same_len_mask(text)
             edits = []
-            for (s, e, ln, _, _, _) in decl_sites(mk, name):
-                hm = re.search(r"\b" + re.escape(name) + r"\s*\(", mk[s:e])
+            for (s, e, ln, cn) in t_fn_decl_sites(mk, name):         # T22.c16 (G5): asm-label aliases too
+                hm = re.search(r"\b" + re.escape(cn) + r"\s*\(", mk[s:e])
                 sp = _t_param_spans(mk, s + hm.end() - 1) if hm else None
                 if not sp or len(sp) != len(po):
                     left.append(f"{rel}:{ln}")
@@ -9066,8 +9241,8 @@ def t_shared_fn_decls(hdr, old, new, files, w, log, wide=None):
             if seen:
                 text = files.get(rel) or (REPO / rel).read_text(errors="surrogateescape")
                 mk = dl.same_len_mask(text)
-                for (s, e, _, _, _, _) in decl_sites(mk, name):
-                    hm = re.search(r"\b" + re.escape(name) + r"\s*\(", mk[s:e])
+                for (s, e, _, cn) in t_fn_decl_sites(mk, name):
+                    hm = re.search(r"\b" + re.escape(cn) + r"\s*\(", mk[s:e])
                     sp = _t_param_spans(mk, s + hm.end() - 1) if hm else None
                     if sp and len(sp) == len(po) and any(text[sp[i][0]:sp[i][1]].strip() and ty(text[sp[i][0]:sp[i][1]]) != nt for i, _, nt, _ in diffs):
                         clash = True
@@ -9126,8 +9301,8 @@ def t_respell_decl_param(text, name, i, T, olds, left, rel):
     nt = ty(T + " *")
     mk = dl.same_len_mask(text)
     edits = []
-    for (s, e, ln, _, _, _) in decl_sites(mk, name):
-        hm = re.search(r"\b" + re.escape(name) + r"\s*\(", mk[s:e])
+    for (s, e, ln, cn) in t_fn_decl_sites(mk, name):                    # T22.c16 (G5): asm-label aliases too
+        hm = re.search(r"\b" + re.escape(cn) + r"\s*\(", mk[s:e])
         sp = _t_param_spans(mk, s + hm.end() - 1) if hm else None
         if not sp or len(sp) <= i:
             left.append(f"{rel}:{ln}")
@@ -9278,6 +9453,16 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None,
         kind, ld = t_kind(masked, d, fn, base, params_of, brace, d_end)
         P["kind"] = kind
         ctx["ld"] = ld
+        pre_t = None
+        if kind == "multi-declarator":                                  # T22.c16 (G7): one declaration per line, then planned
+            pre_t, why_ = t_split_decl(raw, masked, brace, d_end, base), "multi-declarator split: one declaration per line"
+        elif kind in ("param", "param-copy", "local") and not t_scalar_pointee(override):
+            dt_ = declared_type(masked, d, base, "param", _head_parts(masked, d, fn)[0]) if kind == "param" else (ld[2] if ld else None)
+            pre_t, why_ = t_const_subscripts(raw, masked, brace, d_end, base, dt_), "constant subscripts spelled as byte-offset reads"
+        if pre_t is not None:
+            P2 = t_plan(key, override, keys, _as_local, pre_t, _expr, _decls)
+            P2["log"].insert(0, why_)
+            return P2
         if kind == "global" and ld is None and not _as_local:
             # a global named in the function: the object's key `name@binary` (the TU's binary)
             bins = walk()["tu_aliases"].get(tu) or [tu.split("/")[1] if tu.count("/") >= 2 else "main"]
@@ -9291,7 +9476,8 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None,
                 return T_KIND_HOOKS[kind](ctx)
             else:
                 return block("kind not yet supported")
-    if kind not in ("param", "param-copy", "local") and not (_as_local and ld) and not _expr and kind != "global":
+    arr = ld if kind == "local-array" else None                         # T22.c16 (G3): (…, E, N) of `E base[N];`
+    if kind not in ("param", "param-copy", "local", "local-array") and not (_as_local and ld) and not _expr and kind != "global":
         return block(f"kind {kind}: judgment")
     if kind == "global" and ld is None:
         return block("a global without a local declaration")
@@ -9306,6 +9492,8 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None,
     types = set()
     for s in bs:
         pt = (s.get("ctype") or "").rstrip("* ").strip()
+        if s.get("off") and not _expr:                                  # T22.c16 (G7b): a view at +k (k != 0) is a member's
+            continue                                                    # type, not the base's: only +0 / `->` views decide
         if s["form"] == "C" and s.get("stars") == 1 or (s["form"] in RAW_FORMS and s.get("stars") == 1 and pt and not sl.scalar_of(pt) and pt != "void"):
             types.add(pt)
     cspans = [(s["pos"], s["end"]) for s in bs if s["form"] == "C"]
@@ -9331,6 +9519,12 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None,
         T = sc_t or canon_alias(override)
     else:
         ft = {canon_alias(t) for t in t_flow_types(key, keys)}        # T22.c4: a typedef alias is its canonical struct
+        dt0 = (None if _expr or kind not in ("param", "param-copy", "local") else
+               declared_type(masked, d, base, bcls, head_inner) if kind == "param" else (ld[2] if ld else None))
+        st0 = canon_alias(dt0[:-2].strip()) if dt0 and dt0.endswith(" *") and dt0.count("*") == 1 else None
+        if not ft and st0 in canon_types():                             # T22.c16 (G7): a base already `S *` (S canonical), no
+            ft = {st0}                                                  # cast and no flow: typed as it is (NO-EDIT when nothing
+            P["log"].append(f"declared {dt0}: typed as it is")          # else changes), not pending `no type`
         if len(ft) != 1:
             return block("no type" if not ft else f"conflicting flows ({'/'.join(sorted(ft))})")
         T = ft.pop()
@@ -9339,6 +9533,14 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None,
         return block(f"type {T} not canonical")
     if not sc_t and not type_visible(tu, T):
         return block(f"type {T} not visible in {tu}")
+    if arr:                                                             # T22.c16 (G3): the frame keeps its size
+        if sc_t:
+            return block(f"--type {override}: a local array takes a struct")
+        ad = canon_types()[T]
+        lay = ad[1].layout_of_fields(ad[0]["fields"], ad[0]["kind"])
+        nb = arr[5] * sl.scalar_of(arr[4])[0]
+        if not lay or lay[0] != nb:
+            return block(f"local array {arr[2]}: {nb:#x} bytes, {T} is {(lay[0] if lay else 0):#x}")
     want = T + " *"
     decl = want if _expr else declared_type(masked, d, base, bcls, head_inner) if kind == "param" else (ld[2] if ld else None)
     kr = None
@@ -9411,11 +9613,12 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None,
             htext = None
     pre = f"(({T} *){base})->"
     spell = (_expr or {}).get("spell") or base                         # T22.c8 (E2): a union holder's sites spelled on its view
-    sedits = [(a, b, (f"{spell}->" + r[len(pre):]) if r.startswith(pre) else r, s) for (a, b, r, s) in es]
+    acc = "." if arr else "->"                                          # T22.c16 (G3): `T buf;` -> `buf.f`
+    sedits = [(a, b, (f"{spell}{acc}" + r[len(pre):]) if r.startswith(pre) else r, s) for (a, b, r, s) in es]
     for s in bs:
         if s["form"] == "C":
             if (s.get("text") or "").strip() == base and not s.get("off") and s.get("index") is None:
-                sedits.append((s["pos"], s["end"], f"{spell}->{s['member']}", s))
+                sedits.append((s["pos"], s["end"], f"{spell}{acc}{s['member']}", s))
             else:
                 P["pending"].append(f"C-view {s.get('text')} {s['line']}")
         elif s["form"] in RAW_FORMS and id(s) in why:
@@ -9423,14 +9626,22 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None,
                 P["kept"] += 1                                          # T22.c11 (E8): a field key's holder, left for that key
                 P["log"].append(f"holder {raw[s['pos']:s['end']]} {s['line']}: a pointer member read as a word, kept for its field key")
                 continue
+            f_ = (fm or {}).get(s.get("off") or 0)
+            if (why[id(s)] not in ("index", "negative-offset") and f_ and f_.get("sign") == "p" and not f_.get("dims") and s.get("width") == 4
+                    and s.get("sign") in ("s", "u") and s.get("access") != "store" and t_truth_use(masked, s["pos"], s["end"])):
+                sedits.append((s["pos"], s["end"], f"{spell}{acc}{f_['name']}", s))   # T22.c16 (G7c): a pointer member's word
+                continue                                                # read only tested against 0: the member itself
             cls = {"index": "index", "negative-offset": "negative"}.get(why[id(s)], "width-view")
             P["pending"].append(f"{cls} {s['form']} +{(s.get('off') or 0):#x} {s['line']}")
             P["kept"] += 1
     sedits, dropped = drop_overlaps(sedits)
     P["kept"] += len(dropped)
     # the non-cast uses
-    skip = {ld[1] + len(masked[ld[1]:]) - len(masked[ld[1]:].lstrip())} if ld else set()
-    nedits, _, npend = t_noncast(masked, d, base, T, brace, d_end, [(a, b) for (a, b, *_ ) in sedits], skip, old=None if _expr else decl, rel=tu)
+    skip = {ld[1] + len(masked[ld[1]:]) - len(masked[ld[1]:].lstrip())} if ld and not arr else set()
+    if arr:                                                             # T22.c16 (G3): every other use of the array's value
+        nedits, npend = t_array_uses(masked, base, arr, brace, d_end, [(a, b) for (a, b, *_ ) in sedits])
+    else:
+        nedits, _, npend = t_noncast(masked, d, base, T, brace, d_end, [(a, b) for (a, b, *_ ) in sedits], skip, old=None if _expr else decl, rel=tu)
     if npend:
         P["pending"] += npend
         P["blocked"] = True
@@ -9468,6 +9679,8 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None,
                     break
             else:
                 return block("parameter not found in the head")
+        elif arr:
+            other.append((ld[0], ld[1], f"{T} {base}"))
         else:
             other.append((ld[0], ld[1], f"{T} *"))
     edits = [(a, b, r) for (a, b, r, _) in sedits] + other
@@ -9478,6 +9691,9 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None,
     P["edits"] = [(line(a), raw[a:b], r) for (a, b, r) in sorted(edits)]
     P["_sites"] = sedits
     P["_kept_text"] = {id(e): (t_kept_text(raw, masked, e, base, True), t_kept_text(raw, masked, e, base, False)) for e in sedits}
+    if arr:                                                             # T22.c16 (G3): a kept site on the struct's address
+        ax = re.compile(r"\(u8 \*\)" + re.escape(base) + r"\b")
+        P["_kept_text"] = {k: tuple(ax.sub(f"(u8 *)&{base}", t) if t else t for t in v) for k, v in P["_kept_text"].items()}
     sig_log = []
 
     def compose(sub, macro=True):
@@ -9768,6 +9984,18 @@ def t_hook_global(ctx):
     drx = re.compile(r"(?<![\w.])((?:extern|static)\s+)?" + T_DECL_TYPE + r"(\s*\**\s*)\b" + re.escape(name) + r"\s*((?:\[[^\]]*\])*)\s*(=[^;]*)?;")
     other, sites_all, rel_of, decls, pend = collections.defaultdict(list), [], {}, set(), []
     disp = []
+    dm_ = [(rel, m) for rel, v in views.items() for m in drx.finditer(v[1]) if _t_stmt_start(v[1], m.start()) and m.group(2).split()[-1] not in T_NOT_TYPES]
+    arrays = None                                                       # T22.c16 (G6): every declaration an array `E D_x[n]`
+    if dm_ and all(m.group(4) for _, m in dm_):
+        ads = {(sl._norm_type(m.group(2)), t_array_retype(sl._norm_type(m.group(2) + (" " + m.group(3).strip() if m.group(3).strip() else "")),
+                                                          m.group(4), T)) for _, m in dm_}
+        bad = next((a for _, a in ads if a not in ("", "[]") and not a.startswith("[0x")), None)
+        if bad or len({a for _, a in ads}) != 1 or len({e for e, _ in ads}) != 1:
+            return block(f"array declaration {dm_[0][0]}: {bad or 'declarations disagree'}")
+        arrays = ads.pop()                                              # (E, new dims): "" = one T object
+    elif any(m.group(4) for _, m in dm_):
+        r_, m_ = next((r_, m_) for r_, m_ in dm_ if m_.group(4))
+        return block(f"array declaration {r_}:{views[r_][1].count(chr(10), 0, m_.start()) + 1} beside non-array declarations")
     for rel, (t, masked, defs, _, params_of, sites) in views.items():
         ls = dl.line_starts(masked)
         line = lambda q: masked.count("\n", 0, q) + 1
@@ -9775,11 +10003,15 @@ def t_hook_global(ctx):
         for m in drx.finditer(masked):
             if not _t_stmt_start(masked, m.start()) or m.group(2).split()[-1] in T_NOT_TYPES:
                 continue
-            if m.group(4):
-                return block(f"array declaration {rel}:{line(m.start())}")
             if m.group(5):
                 return block(f"definition with an initializer {rel}:{line(m.start())}")
             old = sl._norm_type(m.group(2) + (" " + m.group(3).strip() if m.group(3).strip() else ""))
+            if arrays:                                                  # T22.c16 (G6): `E D_x[n]` -> `T D_x[n * sizeof E / sizeof T]`
+                decls.add(f"{old} {m.group(4)}")
+                dspans.append((m.start(), m.end()))
+                other[rel].append((m.start(2), m.end(4), f"{T} {name}{arrays[1]}"))
+                disp.append((f"{rel}:{line(m.start())}", t[m.start(2):m.end(4)], f"{T} {name}{arrays[1]}"))
+                continue
             decls.add(old)
             dspans.append((m.start(), m.end()))
             if old != want:
@@ -9790,15 +10022,22 @@ def t_hook_global(ctx):
             fn = d["name"]
             brace, d_end = _t_fn_span(masked, ls, d)
             fspans.append((brace, d_end))
-            bs = [s for s in sites if s.get("fn") == fn and s.get("bclass") == bcls and str(s.get("base")) == name]
+            bcs = ("gaddr", "global") if arrays else (bcls,)            # T22.c16 (G6): an array's casts on `D_x` and `&D_x` alike
+            bs = [s for s in sites if s.get("fn") == fn and s.get("bclass") in bcs and str(s.get("base")) == name]
             head_inner, _ = _head_parts(masked, d, fn)
             why = {}
-            es, _ = s_edits(t, masked, d, bs, T, fm, f"{bcls}:{name}", head_inner, why=why)
-            pre, npre = f"(({T} *){bexpr})->", (f"{name}." if gaddr else f"{name}->")
-            sed = [(a, b, (npre + r[len(pre):]) if r.startswith(pre) else r, s) for (a, b, r, s) in es]
+            es = []
+            for bc_ in bcs:
+                es += s_edits(t, masked, d, [s for s in bs if s.get("bclass") == bc_], T, fm, f"{bc_}:{name}", head_inner, why=why)[0]
+            pres = [f"(({T} *){bexpr})->"] if not arrays else [f"(({T} *)&{name})->", f"(({T} *){name})->"]
+            npre = f"{name}." if (gaddr and not arrays) or (arrays and not arrays[1]) else f"{name}->"   # an array of T: element 0
+            sed = []
+            for (a, b, r, s) in es:
+                pm_ = next((x for x in pres if r.startswith(x)), None)
+                sed.append((a, b, (npre + r[len(pm_):]) if pm_ else r, s))
             for s in bs:
                 if s["form"] == "C":
-                    if (s.get("text") or "").strip() == bexpr and not s.get("off") and s.get("index") is None:
+                    if (s.get("text") or "").strip() in ((name, "&" + name) if arrays else (bexpr,)) and not s.get("off") and s.get("index") is None:
                         sed.append((s["pos"], s["end"], npre + s["member"], s))
                     else:
                         P["pending"].append(f"C-view {s.get('text')} {rel}:{s['line']}")
@@ -9808,6 +10047,23 @@ def t_hook_global(ctx):
             sed, dropped = drop_overlaps(sed)
             P["kept"] += len(dropped)
             covered = [(a, b) for (a, b, *_) in sed]
+            if arrays:                                                  # T22.c16 (G6): every other use keeps the array's value
+                ne, npend = [], []
+                for m in word.finditer(masked, brace, d_end):
+                    q = m.start()
+                    if any(a <= q < b for (a, b) in covered + dspans):
+                        continue
+                    if re.search(r"\bsizeof\s*\(?\s*$", masked[max(0, q - 40):q]):
+                        npend.append(f"non-cast sizeof {line(q)}")
+                    elif not re.search(r"(?<!&)&\s*$", masked[max(0, q - 4):q]):   # `&D_x`: the same address
+                        ne.append((q, m.end(), f"(({arrays[0]} *){'&' if not arrays[1] else ''}{name})"))
+                pend += _t_at(npend, rel)
+                other[rel] += ne
+                for e in sed:
+                    rel_of[id(e)] = rel
+                    disp.append((f"{rel}:{line(e[0])}", t[e[0]:e[1]], e[2]))
+                sites_all += sed
+                continue
             ne, _, npend = t_noncast(masked, d, bexpr, T, brace, d_end, covered, set())
             pend += _t_at(npend, rel)
             if gaddr:                                                   # a value use of the object (its type changes to a struct)
@@ -9859,6 +10115,25 @@ def t_hook_global(ctx):
     return P
 
 
+def t_array_retype(E, dims, T):
+    """(pure-ish, T22.c16 G6) The dims of a global array `E D_x<dims>` retyped to elements of canonical T (the object's bytes kept):
+    `[n]` -> `[n * sizeof E / sizeof T]` (hex), `[]` -> `[]`; a reason (str) when E is no scalar, 2+ dims, or the bytes are no whole
+    number of T."""
+    dm = re.findall(r"\[\s*([^\]]*?)\s*\]", dims)
+    if len(dm) != 1 or not sl.scalar_of(E) or "*" in E:
+        return "not a one-dimension scalar array"
+    if not dm[0]:
+        return "[]"
+    if not re.fullmatch(r"0x[0-9A-Fa-f]+|\d+", dm[0]):
+        return f"dimension {dm[0]} not a constant"
+    ad = canon_types()[T]
+    lay = ad[1].layout_of_fields(ad[0]["fields"], ad[0]["kind"])
+    nb = int(dm[0], 0) * sl.scalar_of(E)[0]
+    if not lay or not lay[0] or nb % lay[0]:
+        return f"{nb:#x} bytes are no whole number of {T} ({(lay[0] if lay else 0):#x})"
+    return f"[{nb // lay[0]:#x}]" if nb // lay[0] != 1 else ""
+
+
 def t_nested_holder(s, f, raw, sites, fn):
     """(T22.c11, E8) A raw 4-byte integer LOAD `*(s32 *)(b + k)` on a pointer member f (`T *m` / `void *m`) that is the holder of nested
     raw sites in fn (census `nested` sites based on its text): the base's key leaves it raw (its base respelled `(u8 *)b`) for the
@@ -9892,6 +10167,25 @@ def t_raw_holder(masked, d, holder, head_inner):
     if not f or f.get("sign") != "p" or f.get("dims") or f.get("stars") != 1:
         return None
     return S, f["name"], f"{X}->{f['name']}"
+
+
+def t_raw_union_holder(masked, d, holder, head_inner):
+    """(T22.c16, G4) A raw word-load holder `*(W *)(X + k)` (W a 4-byte integer) on an X declared `S *` (S canonical) whose +k is a
+    top-level union member u with struct pointer views: (S, u, X, the texts the holder may live as: the raw one and `X->u.<w>` for
+    each 4-byte integer view w, E7's respell once X is typed), else None. The field key enters u's pointer view picked by offsets."""
+    m = T_RAW_HOLDER.fullmatch(holder.strip())
+    if not m or d is None or (sl.scalar_of(sl._norm_type(m.group(1))) or (0,))[0] != 4:
+        return None
+    X = m.group(2)
+    dt = declared_type(masked, d, X, "param", head_inner) or declared_type(masked, d, X, "local", None)
+    S = t_ptr_canon(dt[:-2].strip(), 1) if dt and dt.endswith(" *") and dt.count("*") == 1 else None
+    ent = canon_types().get(S) if S else None
+    f = (ent[2] or {}).get(int(m.group(3), 0)) if ent else None
+    if not f or f.get("type") != "union" or f.get("width") != 4 or not t_union_views(S, f["name"]):
+        return None
+    u = f["name"]
+    words = [x[5] for x in t_sub_leaves(S) if x[5].startswith(u + ".") and x[5].count(".") == 1 and x[1] == 4 and x[2] in ("s", "u")]
+    return S, u, X, [t_holder_norm(holder)] + [f"{X}->{w}" for w in words]
 
 
 def t_holder(masked, d, holder, head_inner):
@@ -10165,13 +10459,18 @@ def t_union_rhs(masked, d, r_, head_inner):
             return h[0], h[1], mm.group(1).strip()
     rm = re.fullmatch(r"\*\s*\(\s*[A-Za-z_][\w\s]*\*\s*\*?\s*\)\s*\(\s*\(\s*([A-Za-z_][\w\s]*\**)\s*\)\s*([A-Za-z_]\w*)\s*\+\s*(0x[0-9A-Fa-f]+|\d+)\s*\)",
                       r_.strip())
-    if rm and d is not None and t_byte_scaled(rm.group(1)):
-        dt = declared_type(masked, d, rm.group(2), "param", head_inner) or declared_type(masked, d, rm.group(2), "local", None)
+    xk = (rm.group(2), rm.group(3)) if rm and t_byte_scaled(rm.group(1)) else None
+    km = re.fullmatch(r"(CAST_[A-Z]+)\s*\(\s*([A-Za-z_][\w\s]*?\**)\s*,\s*\(\s*u8\s*\*\s*\)\s*([A-Za-z_]\w*)\s*,\s*(0x[0-9A-Fa-f]+|\d+)\s*\)",
+                      r_.strip())                                       # T22.c16 (G6): `CAST_SIGN(u8 *, (u8 *)X, k)`: a byte offset
+    if km and km.group(1) in tc.KEPT_MACROS and (sl.scalar_of(sl._norm_type(km.group(2))) or (0,))[0] == 4:
+        xk = (km.group(3), km.group(4))
+    if xk and d is not None:
+        dt = declared_type(masked, d, xk[0], "param", head_inner) or declared_type(masked, d, xk[0], "local", None)
         S = dt[:-2] if dt and dt.endswith(" *") and dt.count("*") == 1 else None
         ent = canon_types().get(S) if S else None
-        f = (ent[2] or {}).get(int(rm.group(3), 0)) if ent else None
+        f = (ent[2] or {}).get(int(xk[1], 0)) if ent else None
         if f and f.get("type") == "union" and f.get("width") == 4 and t_union_views(S, f["name"]) is not None:
-            return S, f["name"], f"{rm.group(2)}->{f['name']}"
+            return S, f["name"], f"{xk[0]}->{f['name']}"
     return None
 
 
@@ -10270,7 +10569,15 @@ def t_hook_field(ctx):
         H = hm.group(1).strip() if hm else base
         h = t_holder(masked, d, H, head_inner)
         rh = None if h else t_raw_holder(masked, d, t_holder_norm(H), head_inner)   # T22.c11 (E8): `*(s32 *)(X + k)`, X typed
-        nz = t_holder_norm if rh else (lambda t: (t or "").strip())
+        ru = None if h or rh else t_raw_union_holder(masked, d, t_holder_norm(H), head_inner)   # T22.c16 (G4): +k a union
+        if ru:
+            lrx = re.compile(r"^(" + "|".join(re.escape(a) for a in ru[3]) + r")(?:\s*\+\s*(?:0x[0-9A-Fa-f]+|\d+))?$")
+            live = sorted({(str(s.get("base") or "").strip() if s.get("bclass") == "nested" else lm.group(1)) for s in sites
+                           if s.get("fn") == fn and (lm := lrx.match(t_holder_norm(s.get("text") or s.get("base"))))})
+            if len(live) > 1:
+                return block(f"field holder {H}: {len(live)} live spellings ({' / '.join(live)})")
+            H = live[0] if live else H                                  # the holder as the text spells it now
+        nz = t_holder_norm if rh or ru else (lambda t: (t or "").strip())
         hrx = re.compile(r"^" + re.escape(nz(H)) + r"(?:\s*\+\s*(0x[0-9A-Fa-f]+|\d+))?$")
         bs = []
         for s in sites:
@@ -10280,7 +10587,13 @@ def t_hook_field(ctx):
             c = dict(s, bclass="nested", base=H)
             if s["form"] != "C":
                 c["off"] = int(tm.group(1), 0) if tm.group(1) else 0
+            if ru and s.get("bclass") != "nested":                      # T22.c16 (G4): `X->u.val + k` read on X: H is the base
+                c["index"] = None
             bs.append(c)
+        if ru:
+            S, u, X = ru[:3]
+            return viewed(S, u, lambda v, T: t_plan(key, T, keys, _expr=dict(holder=H, sites=bs, decl=f"{S}.{u}.{v}", spell=f"{X}->{u}.{v}")),
+                          lambda v: [])
         if rh:
             S, mem, sp = rh
             live = sorted({str(s.get("base") or "").strip() for s in sites if s.get("fn") == fn and s.get("bclass") == "nested"
@@ -10329,7 +10642,7 @@ def t_hook_field(ctx):
     mspell = T + " *"                                                   # the member's new spelling
     if retype and td.get("tag") and f["stars"] == 1 and re.sub(r"^(struct|union)\s+", "", sl._norm_type(f["type"])) == td["tag"]:
         retype = False                                                  # already `struct <T's tag> *` (T22.c4)
-    if retype and td["file"] == hdr and td["line"] > sd["line"]:
+    if retype and td["file"] == hdr and td["line"] >= sd["line"]:     # T22.c16 (G7): T == S too (its name is not yet declared)
         if not td.get("tag"):
             return block(f"{T} is defined after {S} in {hdr}", P2)
         mspell = f"{'union' if td.get('kind') == 'union' else 'struct'} {td['tag']} *"  # T22.c4 (gap 2): the tag names T before
@@ -10446,7 +10759,8 @@ def t_hook_ret(ctx):
                 tmp.rmdir()
     # the call's other uses (every file of the unit): a discarded call keeps; a receiving word local is typed too (T22.c8, E3);
     # anything else through t_noncast
-    pend, recv = [], []
+    pend, recv, ned = [], [], {}
+    bsc = t_byte_scaled(f["ret"])                                       # T22.c16 (G6): the old return a byte offset base
     crx = re.compile(r"(?<![\w.>$])" + re.escape(callee) + r"\s*\(")
     for rel in sorted(set(sig_files) | {tu}):
         text = sig_files.get(rel) or (REPO / rel).read_text(errors="surrogateescape")
@@ -10479,13 +10793,21 @@ def t_hook_ret(ctx):
                     recv.append((rel, d["name"], rm.group(1)))
                     continue
             others = {x.start() for x in _t_use_rx(expr).finditer(mk, s0, s1) if x.start() != k}
-            ne, _, pp = t_noncast(mk, d, expr, T, s0, s1, [], others)
-            pend += _t_at(pp, rel) + [f"non-cast ptr-arith {rel}:{mk.count(chr(10), 0, a) + 1}" for (a, _, _) in ne]
+            ne, _, pp = t_noncast(mk, d, expr, T, s0, s1, [], others, old=f["ret"] if bsc else None)
+            if bsc:                                                     # T22.c16 (G6): `CAST_*(U, f(), k)` / `f() + k` -> `(u8 *)f()`
+                ned.setdefault(rel, (text, []))[1].extend(ne)
+                pend += _t_at(pp, rel)
+            else:
+                pend += _t_at(pp, rel) + [f"non-cast ptr-arith {rel}:{mk.count(chr(10), 0, a) + 1}" for (a, _, _) in ne]
     P2["log"] += sig_log
     if pend:
         P2["pending"] += pend
         P2["blocked"] = True
         return P2
+    for rel, (text, ne) in sorted(ned.items()):
+        if ne:
+            sig_files[rel] = compose_text(text, sorted({(a, b, "(u8 *)" + text[a:b]) for (a, b, _) in ne}))   # the call as written
+            P2["log"].append(f"{callee}(): {len(ne)} use(s) on its byte-scaled return spelled `(u8 *){callee}(…)` in {rel}")
     cur, rn, rc, rf = dict(sig_files), 0, 0, collections.Counter()
     for (rel, rfn, x) in sorted(set(recv)):                            # T22.c8 (E3): each receiving local planned `T *`, chained per file
         if (rel, rfn, x) == (tu, fn, base):
@@ -11954,7 +12276,9 @@ def type_selftest(ok):
               "ov/e3n.c": "#include \"common.h\"\nextern void *ft_mk3(void);\n\nvoid ft_r3n(void) {\n    s16 h;\n    h = ft_mk3();\n}\n",
               "ov/e4.c": "#include \"common.h\"\nextern void (*D_tbl4[])(void *);\n\nvoid ft_e4(void *a0) {\n    ((TTyp_A *)a0)->unk4 = 1;\n"
                          "    ((void (*)(void *))ft_cb)(a0);\n    KR_AS(void, ft_cb2)(a0);\n    D_tbl4[((TTyp_A *)a0)->unk0](a0);\n}\n\n"
-                         "void ft_e4n(void *a0) {\n    ((TTyp_A *)a0)->unk4 = 1;\n    ((void (*)(s32))ft_cb3)(a0);\n}\n",
+                         "void ft_e4n(void *a0) {\n    ((TTyp_A *)a0)->unk4 = 1;\n    ((void (*)(s32))ft_cb3)(a0);\n}\n\n"
+                         "void ft_e4s(void *a0) {\n    ((TTyp_A *)a0)->unk4 = 1;\n    ((void (*)(s32, s16))ft_cb5)(0, a0);\n}\n\n"
+                         "void ft_e4w(void *a0) {\n    ((TTyp_A *)a0)->unk4 = 1;\n    ((void (*)(int a, s32 b))ft_cb6)(a0, a0);\n}\n",
               "ov/e6.c": "#include \"common.h\"\n\nvoid ft_e6(s32 a0) {\n    if (*(u16 *)(a0 + 0) != 0) {\n        *(u16 *)(a0 + 2) += 1;\n    }\n"
                          "    *(u8 *)(a0 + 4) = 0;\n}\n\nvoid ft_e6n(s32 a0) {\n    ((TTyp_A *)a0)->unk4 = 1;\n}\n\n"
                          "void ft_e6b(TTyp_H *a0) {\n    s32 v;\n    v = a0->unk8;\n    *(s16 *)(v + 0x4) = 1;\n}\n",
@@ -12023,10 +12347,21 @@ def type_selftest(ok):
         e4 = g8["ov/e4.c"]
         P4, P4n = t_plan(f"{e4}:ft_e4:a0"), t_plan(f"{e4}:ft_e4n:a0")
         mk4 = dl.same_len_mask(G8["ov/e4.c"])
-        ok("T T22.c8 E4: a `void *` slot of a fn-pointer cast, a `void (*T[])(void *)` table and KR_AS are kept; an `s32` slot pends arg-int",
-           not P4["blocked"] and "void ft_e4(TTyp_A *a0) {" in P4["files"].get(e4, "") and P4n["blocked"]
-           and P4n["pending"] == ["non-cast arg-int fnptr#0 13"] and t_fnptr_slot(mk4, mk4.index("(a0);\n    KR_AS"), 0) == ["void *"]
+        ok("T T22.c8 E4: a `void *` slot of a fn-pointer cast, a `void (*T[])(void *)` table and KR_AS are kept (T22.c16 G1: an `s32` "
+           "slot is respelled `void *`, below)",
+           not P4["blocked"] and "void ft_e4(TTyp_A *a0) {" in P4["files"].get(e4, "")
+           and t_fnptr_slot(mk4, mk4.index("(a0);\n    KR_AS"), 0) == ["void *"]
            and t_fnptr_slot(mk4, mk4.index("(a0);\n    D_tbl4"), 0) == "unproto", str(P4["pending"]) + str(P4n["pending"]))
+        P4s = t_plan(f"{e4}:ft_e4s:a0")
+        P4w = t_plan(f"{e4}:ft_e4w:a0")
+        f4n, f4w = P4n["files"].get(e4, ""), P4w["files"].get(e4, "")
+        ok("T T22.c16 G1: a word slot of a fn-pointer cast call on the typed base -> the cast's slot `void *` (named or not, each slot); "
+           "a narrow slot still pends arg-int",
+           not P4n["blocked"] and "void ft_e4n(TTyp_A *a0) {\n    a0->unk4 = 1;\n    ((void (*)(void *))ft_cb3)(a0);\n}" in f4n
+           and not P4w["blocked"] and "    a0->unk4 = 1;\n    ((void (*)(void *, void *))ft_cb6)(a0, a0);\n}" in f4w
+           and P4s["blocked"] and P4s["pending"] == ["non-cast arg-int fnptr#1 18"]
+           and _t_fnptr_part_span(mk4, mk4.index("(a0);\n}\n\nvoid ft_e4s"), 0) is not None
+           and _t_fnptr_part_span(mk4, mk4.index("(a0);\n    D_tbl4"), 0) is None, str(P4n["pending"]) + str(P4s["pending"]) + f4n[-200:] + f4w[-120:])
         e6 = g8["ov/e6.c"]
         P6, P6n, P6b = t_plan(f"{e6}:ft_e6:a0", "u16"), t_plan(f"{e6}:ft_e6n:a0", "u16 *"), t_plan(f"{e6}:ft_e6b:v")
         ok("T T22.c8 E6: `--type u16` types a raw-only param `u16 *` (`*a0`, `a0[1]`; another width kept on `(u8 *)a0`); a struct cast refuses it",
@@ -12204,6 +12539,130 @@ def type_selftest(ok):
            and tb.decl_respell("extern void f(s32);", "f", "s32", "TTyp_A *param_1") == "extern void f(TTyp_A *);"
            and tb.decl_respell("    extern void g(void *a0);", "g", "void *a0", "TTyp_A *") == "    extern void g(TTyp_A *);")
         ok("T T22.c11 plans wrote nothing", all((dirp / k).read_text() == v for k, v in G11.items()))
+        # T22.c16: the judges' rung-T engine gaps (T22.j5-j8): G2 tag-only types, G3 locals keyed as globals, G4 a raw holder on a
+        # union member, G5 declaration respells, G6 ret-of, G7 smaller ones
+        H16 = ("typedef struct {\n    /* 0x0000 */ s16 x0;\n    /* 0x0002 */ s16 x2;\n    /* 0x0004 */ s32 x4;\n} TTyp_W; /* size = 0x8 */\n"
+               "struct TTyp_TG {\n    /* 0x0000 */ s32 t0;\n    /* 0x0004 */ s16 t4;\n    /* 0x0006 */ u8 pad6[0x2];\n}; /* size = 0x8 */\n"
+               "typedef struct TTyp_TG TTyp_TGA;\n"
+               "typedef struct {\n    /* 0x0000 */ s32 n0;\n} TTyp_HM; /* size = 0x4 */\n"
+               "typedef struct {\n    /* 0x0000 */ s32 m0;\n    /* 0x0004 */ s32 m4;\n    /* 0x0008 */ s16 m8;\n    /* 0x000a */ u8 padA[0x2];\n} TTyp_MM; /* size = 0xC */\n"
+               "typedef struct {\n    /* 0x0000 */ s32 j0;\n    /* 0x0004 */ union { s32 val; TTyp_HM *h; TTyp_MM *m; } unk4;\n} TTyp_J; /* size = 0x8 */\n"
+               "typedef struct TTyp_SR {\n    /* 0x0000 */ s32 r0;\n    /* 0x0004 */ s32 unk4;\n} TTyp_SR; /* size = 0x8 */\n")
+        G16 = {"shared/t16_types.h": H16,
+               "ov/c2.c": "#include \"common.h\"\n\nvoid ft_c2(void *a0) {\n    ((struct TTyp_TG *)a0)->t4 = 1;\n}\n\n"
+                          "void ft_c2b(void *a0) {\n    ((TTyp_TGA *)a0)->t0 = 2;\n}\n\nvoid ft_c2c(void *a0) {\n    *(s32 *)(a0 + 0) = 1;\n}\n",
+               "ov/c3.c": "#include \"common.h\"\n\nvoid ft_c3(void) {\n    s32 buf[2];\n    s32 *q;\n    ((TTyp_W *)buf)->x2 = 1;\n"
+                          "    *(s32 *)((u8 *)buf + 4) = 2;\n    q = buf + 1;\n    ft_take(buf);\n}\n\n"
+                          "void ft_c3n(void) {\n    s32 big[4];\n    ((TTyp_W *)big)->x2 = 1;\n}\n\n"
+                          "void ft_c3r(void *a0) {\n    register void *p __asm__(\"$4\");\n    p = a0;\n    ((TTyp_W *)p)->x0 = 3;\n}\n",
+               "ov/c4.c": "#include \"common.h\"\n\nvoid ft_c4(TTyp_J *s1) {\n    *(s32 *)(s1->unk4.val + 4) = 1;\n    *(s16 *)(s1->unk4.val + 8) = 2;\n}\n\n"
+                          "void ft_c4r(TTyp_J *s1) {\n    *(s32 *)(*(s32 *)((u8 *)s1 + 0x4) + 4) = 1;\n}\n",
+               "ov/c6.c": "#include \"common.h\"\nextern u8 D_80078F40[0x10];\nextern u8 D_80078F44[0xC];\n\nvoid ft_c6(void) {\n"
+                          "    ((TTyp_W *)D_80078F40)->x2 = 1;\n    ((TTyp_W *)&D_80078F40)->x4 = 2;\n    ft_take(D_80078F40 + 8);\n}\n\n"
+                          "void ft_c6n(void) {\n    ((TTyp_W *)&D_80078F44)->x2 = 1;\n}\n",
+               "ov/c6b.c": "#include \"common.h\"\nu8 D_80078F40[0x10];\n",
+               "ov/c8.c": "#include \"common.h\"\n\nvoid ft_c8(TTyp_SR *a0) {\n    s32 v;\n    v = a0->unk4;\n    ((TTyp_SR *)v)->r0 = 1;\n}\n\n"
+                          "void ft_c8n(TTyp_W *a0) {\n    a0->x2 = 1;\n    ft_take(a0->x4);\n}\n\n"
+                          "void ft_c8v(void *a0) {\n    *(TTyp_HM *)((u8 *)a0 + 4) = *(TTyp_HM *)0;\n    ((TTyp_J *)a0)->j0 = 1;\n}\n\n"
+                          "void ft_c8t(void *a0) {\n    if (*(s32 *)(a0 + 0) != 0) {\n        ((TTyp_Q *)a0)->unk0 = 0;\n    }\n}\n\n"
+                          "void ft_c8m(void *a1) {\n    s32 i, *q, j = 2;\n    q = a1;\n    ((TTyp_W *)q)->x0 = j;\n}\n\n"
+                          "void ft_c8s(s16 *a0) {\n    a0[1] = 5;\n    ((TTyp_W *)a0)->x4 = a0[0];\n}\n",
+               "ov/c7.c": "#include \"common.h\"\n\nvoid ft_c7(TTyp_J *a0) {\n    u8 *p = CAST_SIGN(u8 *, (u8 *)a0, 0x4);\n    ((TTyp_MM *)p)->m8 = 1;\n}\n\n"
+                          "void *ft_mk7(void) {\n    return 0;\n}\n\nvoid ft_r7(void) {\n    void *r;\n    r = ft_mk7();\n    ((TTyp_A *)r)->unk4 = 1;\n}\n\n"
+                          "void ft_u7(void) {\n    s16 h;\n    h = CAST_SIGN(s16, ft_mk7(), 4);\n}\n"}
+        g16 = {}
+        for k, txt in G16.items():
+            (dirp / k).write_text(txt)
+            g16[k] = (dirp / k).relative_to(REPO).as_posix()
+        w16 = tc.walk_file(H16, g16["shared/t16_types.h"])
+        defs16 = dict(defs11)
+        for d_ in w16["definitions"]:
+            d_["file"] = g16["shared/t16_types.h"]
+            for n_ in d_["names"] + ([d_["tag"]] if d_["tag"] else []):
+                defs16.setdefault(n_, d_)
+        for a_ in w16["typedef_aliases"]:
+            defs16.setdefault(a_["name"], dict(kind="alias", alias_of=a_["alias_of"], alias_stars=a_["alias_stars"], alias_dims=a_["alias_dims"]))
+        res16 = sl.Resolver(defs16)
+        canon16 = dict(canon11, **{n_: (d_, res16, sl.field_map(res16, d_)) for d_ in w16["definitions"] for n_ in canon_names(d_)})
+        al16 = {a_["name"]: a_["alias_of"] for a_ in w16["typedef_aliases"]}
+        al16.update(canon_tag_aliases(w16["definitions"], {n_ for d_ in w16["definitions"] for n_ in d_["names"]} | set(al16)))
+        res_16 = {g16[k]: tc.walk_file(v, g16[k]) for k, v in G16.items()}
+        _canon, _canon_alias = canon16, (canon16, al16)
+        _walk = dict(results=res_16, tu_aliases={r_: ("ftbin",) for r_ in res_16 if r_.endswith(".c")})
+        c2, c3, c4, c6, c6b, c7, c8 = (g16[f"ov/{x}.c"] for x in ("c2", "c3", "c4", "c6", "c6b", "c7", "c8"))
+        _t_inc = (_walk["tu_aliases"], {})
+        T_SYMS_OVERRIDE = dict(T_SYMS_OVERRIDE, ftbin=dict(T_SYMS_OVERRIDE["ftbin"], D_80078F40=0x80078F40, D_80078F44=0x80078F44))
+        Q2, Q2b, Q2c = t_plan(f"{c2}:ft_c2:a0"), t_plan(f"{c2}:ft_c2b:a0"), t_plan(f"{c2}:ft_c2c:a0", "TTyp_TG")
+        f2 = [x["files"].get(c2, "") for x in (Q2, Q2b, Q2c)]
+        ok("T T22.c16 G2: a tag-only struct is canonical as `struct <tag>`: its cast, a typedef alias of `struct <tag>` and `--type <tag>` "
+           "type the base `struct <tag> *`",
+           canon_names(dict(names=[], tag="X", kind="struct")) == ["struct X"] and "struct TTyp_TG" in canon16 and "TTyp_TG" not in canon16
+           and canon_alias("TTyp_TGA") == "struct TTyp_TG" and canon_alias("TTyp_TG") == "struct TTyp_TG" and canon_alias("struct TTyp_D") == "struct TTyp_D"
+           and not Q2["blocked"] and "void ft_c2(struct TTyp_TG *a0) {\n    a0->t4 = 1;\n}" in f2[0]
+           and not Q2b["blocked"] and "void ft_c2b(struct TTyp_TG *a0) {\n    a0->t0 = 2;\n}" in f2[1]
+           and not Q2c["blocked"] and "void ft_c2c(struct TTyp_TG *a0) {\n    a0->t0 = 1;\n}" in f2[2],
+           str([x["pending"] for x in (Q2, Q2b, Q2c)]) + f2[0][-120:])
+        ok("T T22.c16 G2: `struct <tag>` of a typedef-named definition is its typedef name",
+           canon_tag_aliases([dict(names=["TTyp_D"], tag="TTyp_D", kind="struct", fields=[1]), dict(names=[], tag="Q", kind="union", fields=[1]),
+                              dict(names=[], tag="E", kind="enum", fields=[1])], {"TTyp_D"}) == {"struct TTyp_D": "TTyp_D", "Q": "union Q"})
+        Q3, Q3n, Q3r = t_plan(f"{c3}:ft_c3:buf", "TTyp_W"), t_plan(f"{c3}:ft_c3n:big"), t_plan(f"{c3}:ft_c3r:p")
+        f3 = Q3["files"].get(c3, "")
+        ok("T T22.c16 G3: a local array keyed `tu:fn:buf` is a local: `T buf;` (same size), its casts `buf.f`, every other use `((E *)&buf)`",
+           Q3["kind"] == "local-array" and not Q3["blocked"] and "    TTyp_W buf;\n    s32 *q;\n    buf.x2 = 1;\n    buf.x4 = 2;\n"
+           "    q = ((s32 *)&buf) + 1;\n    ft_take(((s32 *)&buf));\n" in f3, str(Q3["pending"]) + f3[-260:])
+        ok("T T22.c16 G3: a local array of another size pends (the frame would move); a register-pinned local keeps `register … __asm__`",
+           Q3n["blocked"] and Q3n["pending"] == ["local array s32 [4]: 0x10 bytes, TTyp_W is 0x8"]
+           and not Q3r["blocked"] and "    register TTyp_W *p __asm__(\"$4\");\n    p = a0;\n    p->x0 = 3;\n" in Q3r["files"].get(c3, ""),
+           str(Q3n["pending"]) + str(Q3r["pending"]) + str(Q3r["kind"]))
+        Q4, Q4r = t_plan(f"{c4}:ft_c4:*(s32 *)(s1 + 0x4) + 0x4"), t_plan(f"{c4}:ft_c4r:*(s32 *)(s1 + 0x4) + 0x4")
+        ok("T T22.c16 G4: a raw holder on a union member of a typed base (raw, or E7's `.val` respell) enters the pointer view the "
+           "offsets fit",
+           not Q4["blocked"] and "    s1->unk4.m->m4 = 1;\n    s1->unk4.m->m8 = 2;\n" in Q4["files"].get(c4, "")
+           and not Q4r["blocked"] and "    s1->unk4.m->m4 = 1;\n}" in Q4r["files"].get(c4, ""),
+           str(Q4["pending"]) + str(Q4r["pending"]) + str(Q4["log"])[-300:])
+        Q6, Q6n = t_plan("&D_80078F40@ftbin"), t_plan("&D_80078F44@ftbin")
+        f6, f6b = Q6["files"].get(c6, ""), Q6["files"].get(c6b, "")
+        ok("T T22.c16 G6: a global array `E D_x[n]` takes T elements (the bytes kept): every declaration `T D_x[n']`, casts on `D_x` and "
+           "`&D_x` -> `D_x->f`, every other use `((E *)D_x)`; bytes no whole number of T pend",
+           not Q6["blocked"] and "extern TTyp_W D_80078F40[0x2];\n" in f6 and "    D_80078F40->x2 = 1;\n    D_80078F40->x4 = 2;\n"
+           "    ft_take(((u8 *)D_80078F40) + 8);\n" in f6 and f6b.endswith("TTyp_W D_80078F40[0x2];\n")
+           and Q6n["blocked"] and Q6n["pending"] == [f"array declaration {c6}: 0xc bytes are no whole number of TTyp_W (0x8)"],
+           str(Q6["pending"]) + str(Q6n["pending"]) + f6[-300:])
+        Q7, Q7r = t_plan(f"{c7}:ft_c7:p"), t_plan(f"{c7}:ft_r7:r")
+        f7 = Q7r["files"].get(c7, "")
+        ok("T T22.c16 G6: a local initialised from a kept-cast macro read `CAST_SIGN(u8 *, (u8 *)X, k)` is a field key (a union view)",
+           Q7["kind"] == "field" and not Q7["blocked"] and "    TTyp_MM *p = a0->unk4.m;\n    p->m8 = 1;\n" in Q7["files"].get(c7, ""),
+           str(Q7["pending"]) + str(Q7["kind"]) + Q7["files"].get(c7, "")[-200:])
+        ok("T T22.c16 G6: ret-of: the callee's call inside a kept-cast macro on its byte-scaled old return -> `(u8 *)f()`",
+           not Q7r["blocked"] and "TTyp_A *ft_mk7(void) {" in f7 and "    h = CAST_SIGN(s16, (u8 *)ft_mk7(), 4);\n" in f7
+           and "    TTyp_A *r;\n    r = ft_mk7();\n    r->unk4 = 1;\n" in f7, str(Q7r["pending"]) + f7[-300:])
+        Q8 = {x: t_plan(f"{c8}:ft_c8{x}:{b_}") for x, b_ in (("", "v"), ("n", "a0"), ("v", "a0"), ("t", "a0"), ("m", "q"), ("s", "a0"))}
+        f8_ = {x: q_["files"].get(c8, "") for x, q_ in Q8.items()}
+        ok("T T22.c16 G7: a member retyped to its own struct is spelled by its tag (`struct S *`: S's name is not declared inside S)",
+           not Q8[""]["blocked"] and "    /* 0x0004 */ struct TTyp_SR *unk4;\n} TTyp_SR;" in Q8[""]["files"].get(g16["shared/t16_types.h"], ""),
+           str(Q8[""]["pending"]) + str(Q8[""]["log"])[-200:])
+        ok("T T22.c16 G7: a base already `T *` used only as `b->m` (no cast, no flow) is typed as it is: nothing to edit, not pending",
+           not Q8["n"]["blocked"] and Q8["n"]["type"] == "TTyp_W" and not Q8["n"]["files"] and not Q8["n"]["pending"], str(Q8["n"]["pending"]))
+        ok("T T22.c16 G7: a struct view at +k (k != 0) does not decide the base's type; a pointer member's word read tested against 0 "
+           "is the member",
+           Q8["v"]["type"] == "TTyp_J" and not any(x.startswith("2+ cast types") for x in Q8["v"]["pending"])
+           and not Q8["t"]["blocked"] and "    if (a0->unk0 != 0) {\n        a0->unk0 = 0;\n" in f8_["t"]
+           and t_truth_use("if (x) {", 4, 5) and t_truth_use("y = !x;", 5, 6) and not t_truth_use("y = x + 1;", 4, 5),
+           str(Q8["v"]["pending"]) + str(Q8["t"]["pending"]) + f8_["t"][-200:])
+        ok("T T22.c16 G7: a multi-declarator statement is split one declaration per line; a constant subscript on a word / half pointer "
+           "is a raw site (`a0[1]` -> `a0->x2`)",
+           not Q8["m"]["blocked"] and "    s32 i;\n    TTyp_W *q;\n    s32 j = 2;\n    q = a1;\n    q->x0 = j;\n" in f8_["m"]
+           and not Q8["s"]["blocked"] and "void ft_c8s(TTyp_W *a0) {\n    a0->x2 = 5;\n    a0->x4 = a0->x0;\n}" in f8_["s"],
+           str(Q8["m"]["pending"]) + str(Q8["s"]["pending"]) + f8_["m"][-200:] + f8_["s"][-200:])
+        lf5 = []
+        A5 = ("extern s32 aF801848DC(void *) __asm__(\"func_801848DC\");\nvoid aF801843E0(s32 *a0, s32 a1) __asm__(\"func_801843E0\");\n"
+              "extern void func_801848DC(void*);\n    return aF801848DC(x) __asm__(\"func_801848DC\");\n")
+        r5 = (t_respell_decl_param(A5, "func_801848DC", 0, "TTyp_A", {"void*"}, lf5, "x.c"), t_respell_decl_param(A5, "func_801843E0", 0, "TTyp_A", {"s32*"}, lf5, "x.c"))
+        ok("T T22.c16 G5: an asm-label alias prototype `R aF…(…) __asm__(\"f\")` is a declaration of f: its parameter respelled, the label kept",
+           r5[0] == (A5.replace("aF801848DC(void *) __asm__", "aF801848DC(TTyp_A *) __asm__").replace("func_801848DC(void*)", "func_801848DC(TTyp_A *)"), 2)
+           and r5[1][0].split("\n")[1] == "void aF801843E0(TTyp_A *a0, s32 a1) __asm__(\"func_801843E0\");" and r5[1][1] == 1 and not lf5
+           and [x[3] for x in t_fn_decl_sites(dl.same_len_mask(A5), "func_801848DC")] == ["func_801848DC", "aF801848DC"], str(r5) + str(lf5))
+        ok("T T22.c16 plans wrote nothing", all((dirp / k).read_text() == v for k, v in G16.items()))
         _t_inc = None
         _canon_alias, _t_ext_idx, _t_name_idx = (None, {}), (None, None), (None, None)
         _walk = dict(results=res_s, tu_aliases=als_s)
