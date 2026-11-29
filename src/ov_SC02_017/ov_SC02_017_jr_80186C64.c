@@ -2939,7 +2939,7 @@ extern void guess_AddVelocityToPos(S800D22E4*);
 extern void func_80182EB0(s32 arg0);
 extern void (*D_8018E90C[])();
 extern void func_80182F58(int param_1);
-extern void func_80182FA4(s32 *param);
+extern void func_80182FA4(Unkstruct_801202A0 *param);
 extern void func_80183168(u8 *a0, u8 *a1);
 extern void func_801831FC(s32 a0);
 extern u8 D_8018E8DC[];

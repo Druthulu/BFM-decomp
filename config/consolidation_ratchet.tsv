@@ -3,8 +3,8 @@
 # "ratchet stale" when below it (lower it with --gate --write-ratchet, which never raises a row). --final: every count 0.
 metric	count	task	note
 pending_types	0	T8	-
-casts_C	285293	T8	T21.c19: the 12 ((Sprt24 *)((s32)sp - 4))->f wall sites (src/800.c func_80017B98, ADDRESS-FOLD, ledger row Sprt_80017B98) are not placed by the census: not in this count
-casts_P	92903	T8	-
+casts_C	285288	T8	T21.c19: the 12 ((Sprt24 *)((s32)sp - 4))->f wall sites (src/800.c func_80017B98, ADDRESS-FOLD, ledger row Sprt_80017B98) are not placed by the census: not in this count
+casts_P	92834	T8	-
 casts_I	43677	T8	T19: +6 obj-0xA sites T19.c11 4dab4ddf4b hid from the census (casts_C -6, same sites); net 0; T21.c22: +7 scalar views of Unkstruct_800B5CB8 carry sources judged scalar (rows 24 u16 *, 50 u16, 207/208 s16: ((V *)x)->unk0 -> *(T *)x; casts_C -7, same sites)
 casts_X	10268	T8	T21.c22: +12 indexed views of Unkstruct_800B5CB8 carry sources (rows 77/131/144 u16 * stream ((u16 *)a1)[3..5], row 151 ((DVECTOR *)a1)[1..2]; casts_C -12, same sites)
 casts_M	3888	T8	-
