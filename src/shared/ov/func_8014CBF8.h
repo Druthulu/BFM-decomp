@@ -3,11 +3,11 @@
 /* guess_ClearStoodOnActor: drops the object's link to the actor it stands on (+0x174): clears the link and that actor's byte +0x74 when the actor is live
  * Confidence low, xref chain: p = +0x174; p && *(u16 *)p != 0 -> +0x174 = 0, p[+0x74] = 0; func_8014CD80 does the same when p no longer carries the object
  * Names ledger: config/names.tsv guess_ClearStoodOnActor */
-void guess_ClearStoodOnActor(void *a0) {
-    s32 v1 = *(s32 *)((s32)a0 + 0x174);
+void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0) {
+    s32 v1 = a0->unk174;
     if (v1 != 0) {
         if (*(u16 *)(v1 + 0) != 0) {
-            *(s32 *)((s32)a0 + 0x174) = 0;
+            a0->unk174 = 0;
             *(s8 *)(v1 + 0x74) = 0;
         }
     }

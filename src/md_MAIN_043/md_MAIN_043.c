@@ -359,7 +359,7 @@ void func_800CD27C(s32 a0) {
 }
 
 
-extern s32 func_8014C308(s32 a0, s32 a1, s32 a2, s32 a3);
+extern s32 func_8014C308(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
 extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
 extern s32 func_8014C3A4(void *a0, s32 a1, s32 a2, s32 a3);

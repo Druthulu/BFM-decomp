@@ -408,7 +408,7 @@ void guess_FreeObjectAndSubObject_14(void) {
 void func_800CB794(s32 arg0) {
     extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-    extern s32 func_8014C308(s32 a0, s32 a1, s32 a2, s32 a3);
+    extern s32 func_8014C308(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
     extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
     extern s32 func_8014C3D0(void *a0, s32 a1, s32 a2, s32 a3);
 

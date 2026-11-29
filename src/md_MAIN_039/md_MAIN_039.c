@@ -272,7 +272,7 @@ s32 func_800CB4D4(s32 a0) {
     extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
     extern s32 func_8012E778(Unkstruct_801202A0 *a0, s32 a1);
-    extern s32 func_8014C308(s32 a0, s32 a1, s32 a2, s32 a3);
+    extern s32 func_8014C308(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
     extern s32 func_80013328(s32 *a0, s32 *a1);
 
     u8 *p;
@@ -317,7 +317,7 @@ void func_800CB5CC(void *a0) {
 void func_800CB61C(s32 a0, s32 a1)
 {
     extern u8 D_800CAE0C[8];
-    extern s32 func_8014C5FC(s32, s32, void *);
+    extern s32 func_8014C5FC(Unkstruct_80126B58 *, s32, void *);
     extern s32 func_8014C59C(void *, void *);
     extern s32 func_80012DBC(s32, s32, s32, s32);
 

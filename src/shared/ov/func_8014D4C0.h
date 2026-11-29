@@ -2,10 +2,10 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3);
 extern s32 func_8014C918(s32 a0, s32 a1);
-s32 func_8014D4C0(s32 a0, void *a1, void *a2) {
+s32 func_8014D4C0(s32 a0, void *a1, Vec3s *a2) {
     s32 psVar3;
     ((u16 *)a1)[1] = ((u16 *)a1)[1] - 3;
-    ((u16 *)a2)[1] = ((u16 *)a2)[1] + 8;
+    a2->y = ((u16 *)a2)[1] + 8;
     psVar3 = *(s32 *)(a0 + 0x174);
     if (*(u16 *)psVar3 != 0) {
         if ((*(u16 *)(psVar3 + 0x5c) & 0x400) &&

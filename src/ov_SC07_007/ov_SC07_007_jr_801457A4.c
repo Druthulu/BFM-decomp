@@ -2529,7 +2529,7 @@ s32 aF8014C4AC(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4) __asm__("guess_PostActor
 
 
 
-extern s32 func_8014C5FC(s32 a0, s32 a1, void *a2);
+extern s32 func_8014C5FC(Unkstruct_80126B58 *a0, s32 a1, void * a2);
 
 s16 func_8014C5D0(s32 a0, s32 a1) {
 
@@ -3674,7 +3674,7 @@ extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
 extern void guess_SetVertSpeed(s32 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
-extern void guess_ClearStoodOnActor(void *a0);
+extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
 extern int func_80151204(int arg, int a1);
 
 void func_801520DC(s32 arg0)
@@ -3819,7 +3819,7 @@ extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
 extern void guess_SetVertSpeed(s32 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
-extern void guess_ClearStoodOnActor(void *a0);
+extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
 extern int func_80151204(int arg, int a1);
 extern void guess_SetAnimScript(s32 *a0, s32 a1);
 
@@ -3895,7 +3895,7 @@ extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
 extern void guess_SetVertSpeed(s32 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
-extern void guess_ClearStoodOnActor(void *a0);
+extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
 extern int func_80151204(int arg, int a1);
 extern void guess_SetAnimScript(s32 *a0, s32 a1);
 

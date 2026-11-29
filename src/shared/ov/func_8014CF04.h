@@ -1,10 +1,10 @@
 /* func_8014CF04 — shared body (overlay slot 0x80128158, h_exact 22579236). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_8014DD8C(s32 arg0, void *arg1, void *arg2);
+extern s32 func_8014DD8C(s32 arg0, void *arg1, Vec3s *arg2);
 extern s32 func_8014EA4C(void * a0, void * a1, void * a2, s32 _arg3);
 extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3);
 extern s32 func_8014C918(s32 a0, s32 a1);
-s32 func_8014CF04(s32 a0, s32 a1, void *a2) {
+s32 func_8014CF04(s32 a0, s32 a1, Vec3s *a2) {
     extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     u8 *p;

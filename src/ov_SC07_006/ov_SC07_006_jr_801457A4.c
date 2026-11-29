@@ -2598,7 +2598,7 @@ s32 aF8014C4AC(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4) __asm__("guess_PostActor
 
 
 
-extern s32 func_8014C5FC(s32 a0, s32 a1, void *a2);
+extern s32 func_8014C5FC(Unkstruct_80126B58 *a0, s32 a1, void * a2);
 
 s16 func_8014C5D0(s32 a0, s32 a1) {
 
@@ -2895,7 +2895,7 @@ extern s32 func_8014D438(s32);
 
 /* de-macroized: per-overlay-local decl for func_8014D610 (byte-true sig); do NOT re-macroize */
     extern s32 func_8014D610(s32, s32, u16*);
-    extern s32 func_8014D4C0(s32 a0, void *a1, void *a2);
+    extern s32 func_8014D4C0(s32 a0, void *a1, Vec3s *a2);
 #include "../shared/ov/func_8014D438.h"
 
 
@@ -3937,7 +3937,7 @@ extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
 extern void guess_SetVertSpeed(s32 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
-extern void guess_ClearStoodOnActor(void *a0);
+extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
 extern int func_80151204(int arg, int a1);
 
 void func_801520DC(s32 arg0)
@@ -4082,7 +4082,7 @@ extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
 extern void guess_SetVertSpeed(s32 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
-extern void guess_ClearStoodOnActor(void *a0);
+extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
 extern int func_80151204(int arg, int a1);
 extern void guess_SetAnimScript(s32 *a0, s32 a1);
 
@@ -4160,7 +4160,7 @@ extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
 extern void guess_SetVertSpeed(s32 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
-extern void guess_ClearStoodOnActor(void *a0);
+extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
 extern int func_80151204(int arg, int a1);
 extern void guess_SetAnimScript(s32 *a0, s32 a1);
 

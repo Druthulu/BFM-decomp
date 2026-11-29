@@ -464,7 +464,7 @@ s32 func_800CD494(void *a0) {
 
 
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
-extern s32 func_8014C308(s32 a0, s32 a1, s32 a2, s32 a3);
+extern s32 func_8014C308(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
 extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
 extern s32 func_8014C3A4(void *a0, s32 a1, s32 a2, s32 a3);
@@ -515,7 +515,7 @@ void func_800CD6A4(void *arg0, void *arg1) {
 extern s16 D_800CE8D4;
 extern void (*D_800CE080[])(void);
 extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
-extern void func_8014ACC0(s32 a0, s32 a1);
+extern void func_8014ACC0(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_80161A30(s32 a0);
 extern void guess_FreeObjectAndSubObject_26(void);
 
@@ -788,7 +788,7 @@ extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
 extern void guess_NextStep(void *a0);
-extern void func_8014ACC0(s32 a0, s32 a1);
+extern void func_8014ACC0(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_FreeObjectAndSubObject_28(void);
 
 void func_800CDD9C(s32 param_1) {
