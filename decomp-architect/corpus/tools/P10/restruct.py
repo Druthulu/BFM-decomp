@@ -9346,8 +9346,9 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None,
         kr = t_kr_ansi(masked, h0, brace, fn)
         if isinstance(kr, str):
             return block(kr)
-        decl = kr["types"].get(base)
-        P["log"].append(f"K&R head -> ANSI ({', '.join(t + ' ' + n for t, n in kr['parts'])})")
+        if kr:                                                          # T22.c15: None = not a K&R head (was a TypeError) -> unreadable below
+            decl = kr["types"].get(base)
+            P["log"].append(f"K&R head -> ANSI ({', '.join(t + ' ' + n for t, n in kr['parts'])})")
     P["decl"] = _expr["decl"] if _expr else decl
     if decl is None:
         return block("declaration unreadable (K&R head / multi-declarator)")
