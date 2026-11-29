@@ -2672,7 +2672,7 @@ extern void func_8017C150(void *a0);
 extern void func_800176F0(void *a0);
 extern void func_8017C43C(void *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32  func_80143970(s32 a0);
 extern void func_8017C8D0(void *a0);

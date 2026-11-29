@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
 extern void func_8012D3B4(s32 arg0, s32 arg1, s32 arg2);
-void func_8012D098(u16 *param_1, u32 param_2)
+void func_8012D098(u16 *param_1, Unkstruct_80135EB0 *param_2)
 {
     s32 bufA[2];
     s32 bufB[2];
@@ -20,37 +20,37 @@ void func_8012D098(u16 *param_1, u32 param_2)
             }
             param_2 = (*(u32 *)(param_1 + 0x2c) & 0xfffffff) | 0x80000000;
         }
-        scratch[0] = *(u16 *)(param_2 + 4);
-        scratch[1] = *(u16 *)(param_2 + 8);
-        scratch[2] = *(u16 *)(param_2 + 0xc);
+        scratch[0] = param_2->unk4.u;
+        scratch[1] = param_2->unk8.u;
+        scratch[2] = param_2->unkC.u;
         guess_RotTransSVWithObjMatrix(param_1, scratch, bufA);
-        scratch[0] = *(u16 *)(param_2 + 6);
-        scratch[1] = *(u16 *)(param_2 + 8);
-        scratch[2] = *(u16 *)(param_2 + 0xc);
+        scratch[0] = param_2->unk6.u;
+        scratch[1] = param_2->unk8.u;
+        scratch[2] = param_2->unkC.u;
         guess_RotTransSVWithObjMatrix(param_1, scratch, bufB);
-        scratch[0] = *(u16 *)(param_2 + 4);
-        scratch[1] = *(u16 *)(param_2 + 0xa);
-        scratch[2] = *(u16 *)(param_2 + 0xc);
+        scratch[0] = param_2->unk4.u;
+        scratch[1] = param_2->unkA.u;
+        scratch[2] = param_2->unkC.u;
         guess_RotTransSVWithObjMatrix(param_1, scratch, bufC);
-        scratch[0] = *(u16 *)(param_2 + 6);
-        scratch[1] = *(u16 *)(param_2 + 0xa);
-        scratch[2] = *(u16 *)(param_2 + 0xc);
+        scratch[0] = param_2->unk6.u;
+        scratch[1] = param_2->unkA.u;
+        scratch[2] = param_2->unkC.u;
         guess_RotTransSVWithObjMatrix(param_1, scratch, bufD);
-        scratch[0] = *(u16 *)(param_2 + 4);
-        scratch[1] = *(u16 *)(param_2 + 8);
-        scratch[2] = *(u16 *)(param_2 + 0xe);
+        scratch[0] = param_2->unk4.u;
+        scratch[1] = param_2->unk8.u;
+        scratch[2] = param_2->unkE.u;
         guess_RotTransSVWithObjMatrix(param_1, scratch, bufE);
-        scratch[0] = *(u16 *)(param_2 + 6);
-        scratch[1] = *(u16 *)(param_2 + 8);
-        scratch[2] = *(u16 *)(param_2 + 0xe);
+        scratch[0] = param_2->unk6.u;
+        scratch[1] = param_2->unk8.u;
+        scratch[2] = param_2->unkE.u;
         guess_RotTransSVWithObjMatrix(param_1, scratch, bufF);
-        scratch[0] = *(u16 *)(param_2 + 4);
-        scratch[1] = *(u16 *)(param_2 + 0xa);
-        scratch[2] = *(u16 *)(param_2 + 0xe);
+        scratch[0] = param_2->unk4.u;
+        scratch[1] = param_2->unkA.u;
+        scratch[2] = param_2->unkE.u;
         guess_RotTransSVWithObjMatrix(param_1, scratch, bufG);
-        scratch[0] = *(u16 *)(param_2 + 6);
-        scratch[1] = *(u16 *)(param_2 + 0xa);
-        scratch[2] = *(u16 *)(param_2 + 0xe);
+        scratch[0] = param_2->unk6.u;
+        scratch[1] = param_2->unkA.u;
+        scratch[2] = param_2->unkE.u;
         guess_RotTransSVWithObjMatrix(param_1, scratch, bufH);
         func_8012D3B4(bufA, bufB, 0xffffff);
         func_8012D3B4(bufB, bufD, 0xffffff);

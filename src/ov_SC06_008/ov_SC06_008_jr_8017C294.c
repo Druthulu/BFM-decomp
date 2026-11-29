@@ -3017,7 +3017,7 @@ void func_8017DA3C(s32 param_1)
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern s32 guess_AllocModelObject(void);
     extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 
     s32 pad[4];
 
@@ -4518,7 +4518,7 @@ extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern s32 guess_AllocModelObject(void);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_ZeroMemory(void *a0, s32 a1);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 
 void func_80180000(s32 a0) {
 
@@ -4625,7 +4625,7 @@ void func_80180128(s32 a0)
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
@@ -4695,7 +4695,7 @@ void func_8018037C(s32 a0)
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 rcos(s32 a0);
 extern s32 rsin(s32 a0);
 extern s32 rand(void);
@@ -5263,7 +5263,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 
 
 void func_80181220(int param_1) {
@@ -5864,7 +5864,7 @@ extern void (*D_8019EEC0[])(void);
 
 extern s32 func_8012C044(s32 a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(void *a0);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 /* func_80143C74: the TU's decl `extern int func_80143C74(short *, int);` is at L5082 — BELOW this
    splice point (§17a-1 D2), so dropping our own left it undeclared. Declare it in the TU's EXACT
    shape (compatible with the later decl) and cast at the use — codegen-neutral. */
@@ -7734,7 +7734,7 @@ void func_80184B5C(void *a0) {
 
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 func_80184E94(void *);
@@ -7936,7 +7936,7 @@ extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 /* not declared anywhere in the TU */
 extern s32 func_801856D0(void *);

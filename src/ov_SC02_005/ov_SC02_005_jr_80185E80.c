@@ -1271,7 +1271,7 @@ extern void func_8018655C(s32 a0);
 extern void func_801838A8(u8* a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 func_8012CE2C(s32 a0);
+extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBCC(s32 a0);
 
 void func_801877FC(s32 s0) {
@@ -1813,7 +1813,7 @@ void func_801883C4(void)
 
 
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
 extern void func_80183D54(s32 a0);
 extern void func_80132288(s32 *a0, s32 *a1, s32 a2);
@@ -1889,7 +1889,7 @@ void func_8018850C(s32 *s0) {
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_80184480(s32 a0);
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
@@ -2616,7 +2616,7 @@ void func_801895E0(void *a0) {
 
 extern s32 func_8018B300(void);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C2C4(s32 a0);
 extern u8 *func_8012913C(s32 a0);
 extern void func_801292C8(Unkstruct_8011DB30 *a0);
@@ -3780,7 +3780,7 @@ void func_8018B344(void *arg0) {
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80188A5C(void *arg0);
@@ -3877,7 +3877,7 @@ void func_8018B4D0(s32 a0) {
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C2C4(s32 a0);
 extern u8 *func_8012913C(s32 a0);
 
@@ -4104,7 +4104,7 @@ void func_8018B96C(s32 a0) {
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 rand(void);
@@ -4686,7 +4686,7 @@ void func_8018C66C(void *a0) {
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CA88(s32 a0, void *a1);
 extern void func_8018BDD0(s32 param_1);
 extern void func_8018C008(s32 arg0);
@@ -4887,7 +4887,7 @@ void func_8018CA3C(s32 a0) {
  * cast at the call site, exactly as the banked family exemplar in
  * src/ov_SC03_006/ov_SC03_006_jr_80140608.c does. */
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
@@ -5099,7 +5099,7 @@ void func_8018CEE0(void *param_1)
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C810(s32 a0, s32 a1);
 extern void func_8018C394(s32 *a0);
 
@@ -5241,7 +5241,7 @@ void func_8018D21C(void *a0) {
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_8001C1E4(void* a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);

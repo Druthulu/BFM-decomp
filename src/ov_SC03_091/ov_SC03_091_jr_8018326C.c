@@ -2692,7 +2692,7 @@ extern void func_801830E4(void *arg0);
 
 void func_8018326C(s32 a0) {
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
     extern u16 D_801A3EC0[];
     extern u16 D_801A3EC2[];
@@ -2906,7 +2906,7 @@ tail:
 
 
 
-extern s32 func_8012D624(void *a0, s32 a1, s32 a2);
+extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 
 void func_80183C5C(void *a0) {
@@ -3275,7 +3275,7 @@ void func_801844D4(s32 a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 rand(void);
@@ -4139,7 +4139,7 @@ void func_801858C4(void *a0) {
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 guess_AllocSpriteObjectHigh(void); /* real global sig is void(void); cast-called for its $v0 side effect */
 extern void guess_InitObjectKind6(int, void *);
@@ -4467,7 +4467,7 @@ void func_80186104(void *a0) {
 void func_80186140(s32 a0)
 {
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern u8 D_801A608C[];
@@ -4622,7 +4622,7 @@ void func_80186404(void *a0) {
 
 extern s32 rand(void);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
@@ -4794,7 +4794,7 @@ void func_80186850(void *a0) {
 
 
 extern s32 func_80187954(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_HideObjectModel(u8 *a0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
@@ -5359,7 +5359,7 @@ void func_80187410(s32 a0) {
 
 
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_80187670(s32 a0)
 {
@@ -5427,7 +5427,7 @@ s32 func_8018771C(s32 arg0, s32 arg1)
 }
 
 
-extern s32 func_8012CC88(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 
 /* func_801877EC -- ov_SC02_026 / ov_SC02_026_jr_8017C180
  * Same TU declares this at line 4712 (extern void func_801877EC(s32 a0);) and
@@ -5874,7 +5874,7 @@ extern u8 D_801ABFC8[];
 extern u8 D_801ABFFC[];
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 
 void func_80188364(s32 param_1)
 {
@@ -6232,7 +6232,7 @@ void func_8018897C(s32 a0) {
 }
 
 
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern void guess_HideObjectModel(u8 *a0);
 
 void func_801889A0(s32 a0) {

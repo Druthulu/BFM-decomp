@@ -2745,7 +2745,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8017FAB4(int param_1);
 extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
@@ -2764,7 +2764,7 @@ extern void func_801803B4(s32 a0);
 extern s32 func_801823F0(s32 a0);
 extern void func_80180584(s32 a0);
 extern s32 func_8012C044(s32 a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 func_80143C74(s32 a0, s32 a1);
 extern void func_80180774(s32 a0);
 extern void func_80180A8C(int param_1);
@@ -3551,7 +3551,7 @@ extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_801860E4(s32 a0);
 extern void func_8018626C(s32 a0);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2); /* loose decl, real body is (void*,void*)->s32; call via cast */
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_80184860(s32 a0) {
     s32 r;

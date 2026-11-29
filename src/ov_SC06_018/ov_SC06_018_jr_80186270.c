@@ -2775,7 +2775,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern u8 D_801AD470[];
 extern u8 D_801AD3B4[];
 extern u8 D_801AD374[];
@@ -2795,7 +2795,7 @@ extern void func_8018192C(s32 a0);
 extern s32 func_801823F0(s32 a0);
 extern void func_80181AFC(s32 a0);
 extern s32 func_8012C044(s32 a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 func_80143C74(s32 a0, s32 a1);
 extern void func_80181CEC(s32 a0);
 extern unsigned char D_801AD450[];
@@ -2834,7 +2834,7 @@ extern u16 D_801CC4CC;
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_80143994(s32 a0, s32 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern void func_80183A70(s32 param_1);
 extern u8 D_801CCCA0[];
@@ -3399,7 +3399,7 @@ extern s32 func_80189E60(s32 arg0, u16 arg1);
 
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_80186EF4(s32 a0) {
     switch (CAST_SIGN(u16, a0, 0x70) & 0xF) {
@@ -3646,7 +3646,7 @@ extern s32  func_8012B6D4(s16 *a0, s16 *a1);
 extern void func_8012B0B4(unsigned int *p, int a1, int a2);
 extern s32  func_8012CEB0(void *a0, void *a1, s32 a2);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_80187320(s32 a0) {
     u8 *p;
@@ -3923,7 +3923,7 @@ void func_80187924(void *a0) {
 
 void func_80187960(void *a0) {
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
     extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);

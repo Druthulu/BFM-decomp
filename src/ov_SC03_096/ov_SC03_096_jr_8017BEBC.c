@@ -3064,7 +3064,7 @@ void func_8017D6B8(void *arg0) {
 
 void func_8017D840(s32 a0) {
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
     extern u16 D_80190810[];
     extern u16 D_80190812[];
@@ -3278,7 +3278,7 @@ tail:
 
 
 
-extern s32 func_8012D624(void *a0, s32 a1, s32 a2);
+extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 
 void func_8017E230(void *a0) {
@@ -3646,7 +3646,7 @@ void func_8017EAA8(s32 a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 rand(void);
@@ -3981,7 +3981,7 @@ void func_8017F3AC(s32 a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void (*D_80192A58[])(void);
@@ -4031,7 +4031,7 @@ void func_8017F528(s32 *arg0) {
 
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern s32 func_80180208(s32 a0);
 extern void func_8018028C(s32);
@@ -4376,7 +4376,7 @@ void func_8017FEA8(s32 a0) {
 
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_ZeroMemory(void *a0, s32 a1);
-extern s32 func_8012C098(void *a0);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern void guess_HideObjectModel(u8 *a0);
 extern void func_801801D4(s32 a0, s32 a1);
 extern void func_8012B260(Unkstruct_801202A0 *a0);

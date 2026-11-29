@@ -2795,7 +2795,7 @@ extern void func_80178CBC(s32, s32);
 extern void func_8017EE40(s32 *a0);
 extern void func_8017EE8C(s32 arg0);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(void *a0, void *a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern u8 D_80188C88[];
@@ -2828,7 +2828,7 @@ extern void func_8017F7FC(s32 arg0);
 extern s32 func_8017F87C(void);
 extern s32 D_801B2E70;
 extern void func_8018074C(s32 a0, s32 a1);
-extern s32 func_8012CB64(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+extern s32 func_8012CB64(SVECTOR *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern s32 func_80178B18(s32 a0, s32 a1);
 extern void (*D_80188FB8[])(void);
 extern void (*D_80189190[])(void);
@@ -3120,7 +3120,7 @@ void func_80180380(s32 a0)
 void func_801803F4(void *a0)
 {
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern void guess_ShowObjectModel(s32 a0);
     extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
@@ -3219,7 +3219,7 @@ extern void func_8018074C(s32 a0, s32 a1);
 void func_8018066C(void *a0)
 {
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);
     extern s32 D_80189480[];
@@ -3423,7 +3423,7 @@ s32 func_80180AE0(void *a0, s32 *p) {
 
 extern s32 guess_GetStoryProgress(void);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 func_80180AE0(void *a0, s32 *p);
 
@@ -3470,7 +3470,7 @@ void func_80180BF4(void) {
  * hint only (law 1) — none of its per-location symbols are reused here. */
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 guess_TestGameFlag(s32 a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
@@ -3614,7 +3614,7 @@ s32 func_80180EC8(u8 *a0)
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);

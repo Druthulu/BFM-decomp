@@ -3659,7 +3659,7 @@ void func_8017EF34(s32 a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C2C4(s32 a0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
@@ -3711,7 +3711,7 @@ void func_8017EF9C(void *a0) {
 
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 func_80143970(s32 a0);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
@@ -3925,7 +3925,7 @@ void func_8017F5FC() {
 
 
 extern s32 func_8017F7E8(void);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern void (*D_80184F18[])(void *);
 
 void func_8017F664(void *a0) {

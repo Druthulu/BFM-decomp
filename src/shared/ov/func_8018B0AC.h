@@ -1,7 +1,7 @@
 /* func_8018B0AC — shared body (overlay slot 0x80128158, h_exact f9bb0ccf). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32, s32);
 extern s32 guess_SpawnActorNoArg(s32, s32);
 extern void func_8018A0B4(void);

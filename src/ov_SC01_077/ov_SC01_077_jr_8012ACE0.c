@@ -612,12 +612,12 @@ s32 func_8012C890(s32 a0, s32 a1, s32 a2) {
 #include "../shared/ov/func_8012CB64.h"
 
 
-extern s32 func_8012CC88(s32 a, s32 b, s32 c);
+extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 extern u8 D_800D3918[];
 
 #include "../shared/ov/func_8012CBA4.h"
 
-extern s32 func_8012CC88(s32 a, s32 b, s32 c);
+extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 extern u8 D_800D3918[];
 
 #include "../shared/ov/func_8012CBCC.h"
@@ -2160,7 +2160,7 @@ s32 func_80131FDC(s16 *a0) {
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(int, int);
 
 /* §37 asm-label aliases: D_80187044 is declared in this TU as `void (*[])(void)`
@@ -2195,7 +2195,7 @@ void func_80132018(int param_1)
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(int, int);
 extern int D_8018704C;
 
@@ -2217,7 +2217,7 @@ void func_801320D8(int param_1)
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(int, int);
 extern int D_8018705C;
 
@@ -2242,7 +2242,7 @@ void func_80132144(int param_1)
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(int, int);
 extern int D_8018706C;
 
@@ -2268,7 +2268,7 @@ void func_801321B0(int param_1)
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(int, int);
 extern int D_8018707C;
 

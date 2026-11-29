@@ -12,9 +12,9 @@ void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3)
     u16 a = param_2;
     register u16 b __asm__("$17") = param_3;  // !FAKE: pin $17 — NEEDED DIFFERS (P36 rung A headers1) wall:cse-const-addr
     if (param_1->unk20.val != 0) {
-        f.v[0] = (short)*(s32 *)(param_1->unk20.val + 0x48);
-        f.v[1] = (short)*(s32 *)(param_1->unk20.val + 0x4C);
-        f.v[2] = (short)*(s32 *)(param_1->unk20.val + 0x50);
+        f.v[0] = (short)param_1->unk20.m->unk34.f.unk48;
+        f.v[1] = (short)param_1->unk20.m->unk34.f.unk4C;
+        f.v[2] = (short)param_1->unk20.m->unk34.f.unk50;
         p = &guess_g_CameraWsMatrix;
         SetRotMatrix(p);
         SetTransMatrix(&guess_g_CameraWsMatrix);

@@ -1120,35 +1120,35 @@ s32 func_8012C890(s32 a0, s32 a1, s32 a2) {
 
 
 /* de-macroized: per-overlay-local decl for func_8012CC88 (byte-true sig); do NOT re-macroize */
-    extern s32 func_8012CC88(s32, s32, s32);
+    extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
     extern u8 D_800D3918[];
 #include "../shared/ov/func_8012CBA4.h"
 
 
 /* de-macroized: per-overlay-local decl for func_8012CC88 (byte-true sig); do NOT re-macroize */
-    extern s32 func_8012CC88(s32, s32, s32);
+    extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
     extern u8 D_800D3918[];
 #include "../shared/ov/func_8012CBCC.h"
 
 
 /* de-macroized: per-overlay-local decl for func_8012CC88 (byte-true sig); do NOT re-macroize */
     extern u8 D_800D3918[];
-    extern s32 func_8012CC88(s32, s32, s32);
+    extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 #include "../shared/ov/func_8012CBF4.h"
 
 
 /* de-macroized: per-overlay-local decl for func_8012CC88 (byte-true sig); do NOT re-macroize */
-    extern s32 func_8012CC88(s32, s32, s32);
+    extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 #include "../shared/ov/func_8012CC1C.h"
 
 
 /* de-macroized: per-overlay-local decl for func_8012CC88 (byte-true sig); do NOT re-macroize */
-    extern s32 func_8012CC88(s32, s32, s32);
+    extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 #include "../shared/ov/func_8012CC40.h"
 
 
 /* de-macroized: per-overlay-local decl for func_8012CC88 (byte-true sig); do NOT re-macroize */
-    extern s32 func_8012CC88(s32, s32, s32);
+    extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 #include "../shared/ov/func_8012CC64.h"
 
 

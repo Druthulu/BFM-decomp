@@ -3472,7 +3472,7 @@ void func_8017D960(s32 param_1, s32 param_2)
  *     residual was priority/boost-driven, not LUID/statement-order-driven.
  */
 extern s32 guess_GetGameVarByte(s32 arg);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8001C810(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -4295,7 +4295,7 @@ void func_8017EF68(void *a0) {
 void func_8017EFA4(void *a0)
 {
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern s32 func_80132EF4(s32 a0, s32 a1);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
@@ -4409,7 +4409,7 @@ extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern u8 D_80183090[];
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 
 void func_8017F25C(void *a0)
 {

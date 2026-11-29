@@ -3263,7 +3263,7 @@ s32 a0p;
  * called through an (s32(*)(void)) cast.  Adopted to agree with the sibling
  * draft func_8017EA20 landing in the same TU.  Byte-neutral (re-verified). */
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C810(s32 a0, s32 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void func_8001C2C4(s32 a0);
@@ -3546,7 +3546,7 @@ s32 func_8017E2F4(s32 a0, s32 a1) {
  *      guess_AllocModelObject/CAE4/C810/AD50 reuse the verbatim decls from the
  *      func_8017DE84 block above) --- */
 extern s32 guess_AllocModelObject(void);        /* §183 SIGNATURE-cast-at-call */
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C810(s32 a0, s32 a1);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_8017DE00(s32 a0);
@@ -3822,7 +3822,7 @@ void func_8017E910(void *a0)
 
 /* --- callees (spelled from asm/ov_SC02_039/nonmatchings/.../func_8017EA20.s) --- */
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);   /* §183 SIGNATURE-cast-at-call: dominant spelling (3780) */
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);   /* §183 SIGNATURE-cast-at-call: dominant spelling (3780) */
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
@@ -4119,7 +4119,7 @@ s32 func_8017EF5C(s32 a0, s32 a1) {
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C2C4(s32 a0);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 

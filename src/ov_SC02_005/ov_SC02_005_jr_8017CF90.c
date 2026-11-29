@@ -5525,7 +5525,7 @@ extern Unkstruct_801202A0 *D_801E43A4;
 extern void guess_RequestSound(s32, s32);
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_SpawnActorNoArg(s32, s32);
-extern void guess_FreeActorDuringSpawn(void *);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 func_80183C7C(s32);
 extern void func_801871E4(void);
 extern s32 func_8018692C(s32);

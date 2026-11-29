@@ -3269,7 +3269,7 @@ void func_80182FD4(void *a0) {
     extern void (*D_80192AEC[])(void);
     extern u16 D_80126B96;
     extern s16 D_80126B98;
-    extern s32 func_8012D624(void *a0, s32 a1, s32 a2);
+    extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
     extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
     D_80192AEC[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -3394,7 +3394,7 @@ void func_80183274(s32 a0) {
     extern void (*D_80192CB8[])(void);
     extern s32 D_801C7E5C;
     extern s32 D_801C7E70;
-    extern s32 func_8012D624(void *a0, s32 a1, s32 a2);
+    extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
     s32 pad[4];
     s32 r;
     s32 i;

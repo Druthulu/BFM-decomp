@@ -4095,7 +4095,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 guess_AllocModelObject(void);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 
 void func_80182A34(a0)
 void *a0;

@@ -4067,7 +4067,7 @@ void func_8017EF34(void *arg0) {
 
 void func_8017F0BC(s32 a0) {
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
     extern u16 D_801A6C14[];
     extern u16 D_801A6C16[];
@@ -4281,7 +4281,7 @@ tail:
 
 
 
-extern s32 func_8012D624(void *a0, s32 a1, s32 a2);
+extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 
 void func_8017FAAC(void *a0) {
@@ -4650,7 +4650,7 @@ void func_80180324(s32 a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 rand(void);
@@ -4760,7 +4760,7 @@ void func_80180628(void *a0) {
 
 
 extern s32 func_8018172C(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_HideObjectModel(u8 *a0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
@@ -5390,7 +5390,7 @@ s32 func_801814F4(s32 arg0, s32 arg1)
 }
 
 
-extern s32 func_8012CC88(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 
 /* func_801815C4 -- ov_SC02_026 / ov_SC02_026_jr_8017C180
  * Same TU declares this at line 4712 (extern void func_801815C4(s32 a0);) and
@@ -6308,7 +6308,7 @@ void func_80182E1C(void *arg0) {
 
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern s32 func_80183AFC(s32 a0);
 extern void func_80183B80(s32);
@@ -6660,7 +6660,7 @@ void func_8018379C(void *arg0) {
 
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_ZeroMemory(void *a0, s32 a1);
-extern s32 func_8012C098(void *a0);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern void guess_HideObjectModel(u8 *a0);
 extern void func_80183AC8(void *a0, s32 a1);
 extern void func_8012B260(Unkstruct_801202A0 *a0);

@@ -3529,7 +3529,7 @@ s32 func_8017E69C(s32 a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C2C4(s32 arg);
 extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
@@ -3790,7 +3790,7 @@ void func_8017EE30(void) {
 
 void func_8017EE98(s32 arg0) {
     extern s32 func_8017F01C(void);
-    extern s32 func_8012C098(void *a0);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
     extern void (*D_80183D40[])(s32);
 
     if (KR_AS(s32, func_8017F01C)(arg0) != 0) {

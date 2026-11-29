@@ -307,7 +307,7 @@ extern int func_8012BFA8(short *a0);
 extern s32 D_801274E0;
 extern s32 func_8012C044(s32 a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 func_8012C0EC(s32 a0);
 extern s32 guess_AllocSpriteObjectHigh(void);
 extern void *func_8001CFDC(s32 a, s32 b);
@@ -319,7 +319,7 @@ extern u16 * func_8012C284(u16 *a0);
 extern u8 D_80120194[];
 extern s32 func_8012C2D0(void);
 extern s32 func_8012C31C(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern u8 D_80078EAE;
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
@@ -333,8 +333,8 @@ extern void func_8012C724(s32 a0, s32 a1);
 extern s32 func_8012C750(s32 a0);
 extern s32 func_8012C820(u8 *a0);
 extern u16 D_801274E4[];
-extern s32 func_8012CB64(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
-extern s32 func_8012CC88(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CB64(SVECTOR *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
+extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 extern u8 D_800D3918[];
 extern s32 func_8012CBA4(s32 a0);
 extern s32 func_8012CBCC(s32 a0);
@@ -343,14 +343,14 @@ extern s32 func_8012CC1C(s32 arg0, s32 arg1);
 extern s32 func_8012CC40(s32 arg0, s32 arg1);
 extern s32 func_8012CC64(s32 a0, s32 a1);
 extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
-extern s32 func_8012CC88(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 extern s32 func_80133784(s32 a0, void *a1, s32 a2);
-extern s32 func_8012CE2C(s32 a0);
+extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
 extern void func_8012CFA8(s32 arg0);
 extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
 extern void func_8012D3B4(s32 arg0, s32 arg1, s32 arg2);
-extern void func_8012D098(u16 *param_1, u32 param_2);
-extern void func_8012D098(u16 *param_1, u32 param_2);
+extern void func_8012D098(u16 *param_1, Unkstruct_80135EB0 *param_2);
+extern void func_8012D098(u16 *param_1, Unkstruct_80135EB0 *param_2);
 extern void func_8012D38C(int a0);
 extern void func_8012D3AC(void);
 extern s32 AddPrim(s32, void *);
@@ -368,7 +368,7 @@ extern s16 D_80126B98;
 extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
 extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern int func_8012D664(int arg0, int arg1, int arg2);
-extern s32 func_8012D624(s32 a0, s32 arg1, s32 arg2);
+extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
 extern s32 func_8012D714(s32 param_1, u32 param_2);
 extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 extern void func_8014C978(void);
@@ -382,12 +382,12 @@ extern s16 D_80126B9A;
 extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern void func_8012DFBC(void);
 extern void func_8012DFCC(void);
-extern void func_8012E014(s32 arg0);
+extern void func_8012E014(Unkstruct_801202A0 *a0);
 extern void func_8012E138(Unkstruct_801202A0 *model);
 extern s32 func_8012DFD4(u8 *a0);
 extern void func_8012F0BC(s32 *a0, s32 *a1, s32 *a2);
 extern void func_8012F1A4(s32 *a0, s32 a1, s32 *a2);
-extern void func_8012E014(s32 a0);
+extern void func_8012E014(Unkstruct_801202A0 *a0);
 extern void func_8012F038(int param_1, short *param_2, short *param_3);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
@@ -402,8 +402,8 @@ extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void func_8012E32C(void);
 extern void func_8012E364(s32 arg0_);
-extern s32 func_8012E470(s32 a0);
-extern void func_8012E4C8(s32 a0);
+extern s32 func_8012E470(Unkstruct_801202A0 *a0);
+extern void func_8012E4C8(Unkstruct_801202A0 *a0);
 extern s32 func_8012E504(s32 a0, s32 a1);
 extern s32 func_8012E544(s32 a0);
 extern s32 func_8012E57C(s32 a0, s32 a1);
@@ -2221,7 +2221,7 @@ void func_801425CC(void *a0) {
 extern s32 guess_AllocModelObject(void);
 extern s32 func_8012C1DC(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 void func_80142608(s32 param_1)
@@ -2407,7 +2407,7 @@ void func_80142A80(void)
 extern s32 func_801439C0(u8 *a0);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 #include "../shared/ov/func_80142BB4.h"
 
@@ -2432,7 +2432,7 @@ void func_80142C7C(void) {
 // @unstuck(P36): none — MATCH (combined store-assign `*(p)=v0=call()` keeps test/store on $v0, copy to $s0 for the else)
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void func_80142B2C(void *arg0);
 
@@ -2461,7 +2461,7 @@ void func_80142DC4(int param_1)
 // @unstuck(P36): none — MATCH
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void func_80142B2C(void *arg0);
 
@@ -2492,7 +2492,7 @@ void func_80142E38(int param_1)
 // @unstuck(P36): none — MATCH
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80142B2C(void *arg0);
@@ -2536,7 +2536,7 @@ void func_80142EC0(s32 param_1) {
 //         store BEFORE the s1 copy so the store keeps $v0 (not the saved copy).
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80142B2C(void *arg0);
@@ -2578,7 +2578,7 @@ void func_8014305C(int param_1)
 extern void *memcpy(void *, const void *, u32);
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CA88(int, void *);
 extern s32 func_8012E504(s32 a0, s32 a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
@@ -2944,7 +2944,7 @@ void func_801442F8(int param_1)
 
 
 extern s32 guess_AllocSpriteObjectHigh(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 
 void func_80144364(int param_1) {
@@ -3029,7 +3029,7 @@ void func_80144458(void *arg0) {
 // @class: struct
 // @unstuck(P36): none — MATCH (65 ins, match_one). Levers: uVar2/$2 + addr/$3 pins; split (uVar2&0xFFFFFFF) into addr then (addr|0x80000000)+8 deref; %hi/%lo of 0x80000008 via plain 0x80000000+8 (match_one masks the target's D_80000008 reloc, real bytes identical); v1/3 magic-divide; gv+fv reassoc (field-0x30 in own temp) loads field first
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
@@ -3073,7 +3073,7 @@ void func_8014477C(void *param_1) {
 
 
 extern s32 guess_AllocSpriteObjectHigh(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 
 

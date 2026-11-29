@@ -2731,7 +2731,7 @@ extern s32 D_801DFD38[];
 extern s32 D_801DFD4C;
 extern s32 D_801DFD50;
 extern s32 guess_AllocModelObject(void);     /* §183 SIGNATURE-adopted-TU */
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);        /* §183 SIGNATURE-adopted-TU */
 extern void func_8001D0E8(s32 arg0, s32 arg1, s32 arg2); /* §183 SIGNATURE-adopted-TU */
 extern void func_8001C97C(void *a0);
@@ -3283,7 +3283,7 @@ extern u8 D_801B5EC8;
 extern u8 D_801B90F4;
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_HideObjectModel(u8 *a0);
@@ -3331,7 +3331,7 @@ void func_80189CE4(void) {
 
 extern Blk20 D_800AE620;
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_HideObjectModel(u8 *a0);
@@ -3384,7 +3384,7 @@ extern u8 D_801C5C70[];
 extern u8 D_801C8E38[];
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_HideObjectModel(u8 *a0);
@@ -3438,7 +3438,7 @@ void func_80189F50(void) {
 #include "../shared/engine_types.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_HideObjectModel(u8 *a0);
@@ -3491,7 +3491,7 @@ extern s32 D_801A7A34;
 extern u8 D_801B23E8[];
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_8001D0E8(s32 arg0, s32 arg1, s32 arg2);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -3623,7 +3623,7 @@ void func_8018A180(s32 a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_80132288(int *param_1, int *param_2, int param_3);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -3705,7 +3705,7 @@ extern Blk20 D_800AE620;
 extern s16 D_801D4F0C;
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32, s32);
 extern void func_8001D0E8(s32 arg0, s32 arg1, s32 arg2);
 extern void RotMatrixY(s32 a0, void *a1);
@@ -3756,7 +3756,7 @@ void func_8018A564(void) {
 
 void func_8018A56C(void *a0) {
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void func_8001C810(s32 a0, s32 a1);
     extern void func_8001D0E8(s32 arg0, s32 arg1, s32 arg2);
     extern void guess_HideObjectModel(u8 *a0);
@@ -3783,7 +3783,7 @@ void func_8018A5E8(void) {
 }
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C810(s32 a0, s32 a1);
 extern u16 D_800DF2E0;
 extern u16 D_8019127C[];
@@ -3874,7 +3874,7 @@ void func_8018A6A4(s32 p) {
 #include "common.h"
 
 extern s32 guess_AllocSpriteObjectHigh(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_BuildCircle12Points(void *, unsigned short);
 extern void func_8001CD50(s32 a0, s32 a1);
 extern void func_80189244(Obj_80189244 *p);

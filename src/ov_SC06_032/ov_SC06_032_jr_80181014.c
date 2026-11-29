@@ -3256,7 +3256,7 @@ extern s32 func_80184C04(s32 arg0, u16 arg1);
 void func_80181C98(s32 a0) {
     extern void func_8002AC00(s32 arg0);
     extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
-    extern s32 func_8012C098(void *a0);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
     switch (CAST_SIGN(u16, a0, 0x70) & 0xF) {
     case 0:
@@ -3444,7 +3444,7 @@ extern s32  func_8012B6D4(s16 *a0, s16 *a1);
 extern void func_8012B0B4(unsigned int *p, int a1, int a2);
 extern s32  func_8012CEB0(void *a0, void *a1, s32 a2);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_801820C4(s32 a0) {
     u8 *p;
@@ -3697,11 +3697,11 @@ extern void guess_InitModelObject(s32 a0, s32 a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 
 void func_80182704(void *a0) {
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
     extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);

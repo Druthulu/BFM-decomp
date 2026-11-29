@@ -3623,7 +3623,7 @@ s32 func_8017E4EC(void *a0, s32 *p) {
 
 void func_8017E534(void *a0) {
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern s32 func_8017E4EC(void *a0, s32 *p);
     extern u8 D_80184278;

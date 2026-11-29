@@ -2689,7 +2689,7 @@ extern void func_8017F4B0(void);
 extern void (*D_80191070[])(void);
 extern void func_8017F4D0(void *a0);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32, s32);
 extern u32 D_80191060;
 extern void func_8017F50C(s32 arg0);
@@ -3489,7 +3489,7 @@ extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_801856F0(s32 a0);
 extern void func_80185878(s32 a0);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2); /* loose decl, real body is (void*,void*)->s32; call via cast */
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_80183E6C(s32 a0) {
     s32 r;

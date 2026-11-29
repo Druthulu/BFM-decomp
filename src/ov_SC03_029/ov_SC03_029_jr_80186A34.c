@@ -2744,7 +2744,7 @@ extern s32 func_8012E504(s32 a0, s32 a1);
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_80143970(s32 a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern u8 D_8018B720[];
 extern u8 D_80187B3C[];
 extern void func_8017FCE0(void *a0);
@@ -2844,7 +2844,7 @@ extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_Frame
 extern Block8_80181600 D_801D80B0;
 extern void func_80181600(void *a0);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern void func_801816C8(s32 a0);
 extern void (*D_8018B9B8[])(void);
 extern void func_80181838(Unkstruct_80126B58 *a0);

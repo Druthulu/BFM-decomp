@@ -2946,7 +2946,7 @@ extern void func_80184D80(Unkstruct_801202A0 *a0);
 extern void func_80184D98(void *arg0);
 extern void func_8018AF58(s32 a0);
 extern void func_80184E30(s32 arg0);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 guess_AllocModelObject(void);
 extern void func_8001C2C4(s32 a0);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
@@ -3053,7 +3053,7 @@ extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_Objec
 extern void func_801876B0(s32 arg0);
 extern void func_80187768(void *a0);
 extern void func_801838A8(u8* a0);
-extern s32 func_8012CE2C(s32 a0);
+extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
 extern void func_801877FC(s32 s0);
 extern void func_801878C0(void *arg0);
 extern void func_80182810(void *arg0);
@@ -3990,7 +3990,7 @@ void func_8018F704(void) {
  * func_8018CA74 in this same TU): guess_AllocModelObject is `void` returning; the
  * value in $v0 is taken via a cast at the call site. */
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_SetFlatLightOrDefault(s32, void *);
 extern s32 func_800CF854(s32 arg0);
 

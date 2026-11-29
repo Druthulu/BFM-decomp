@@ -1616,7 +1616,7 @@ void func_80131FDC(void *a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(int, int);
 
 /* §37 asm-label aliases: D_80189E90 is declared in this TU as `void (*[])(void)`
@@ -1653,7 +1653,7 @@ void func_80132018(int param_1)
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(int, int);
 extern int D_80189E98;
 
@@ -1701,7 +1701,7 @@ s32 func_80132144(s32 param_1)
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(int, int);
 extern int D_80189EB8;
 
@@ -1727,7 +1727,7 @@ void func_801321B0(int param_1)
 // @unstuck(P36): none — MATCH expected; simple if/else, param saved in $s0 across call
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(int, int);
 extern int D_80189EC8;
 

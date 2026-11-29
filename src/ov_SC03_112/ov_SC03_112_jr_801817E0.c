@@ -2781,7 +2781,7 @@ void func_801817E0(s32 param_1)
     extern s32 func_8012CBF4(s32 a0);
     extern s32 func_8012CBA4(s32 a0);
     extern s32 func_8012CBCC(s32 a0);
-    extern s32 func_8012D624(s32 a0, s32 a1, s32 a2);
+    extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
     extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
     extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
     extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
@@ -2933,7 +2933,7 @@ void func_80181B7C(s32 param_1)
 void func_80181BE0(s32 param_1)
 {
     extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-    extern s32 func_8012D624(s32 a0, s32 a1, s32 a2);
+    extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
     extern void func_8018290C(s32 a0);
     extern u16 D_80126B96;
     extern s16 D_80126B9A;

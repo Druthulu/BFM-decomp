@@ -2782,7 +2782,7 @@ extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void func_80180B44(s32 arg0);
 extern void (*D_801927B8[])(void);
 extern void func_80180DEC(void *a0);
-extern s32 func_8012D624(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
 extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern u16 D_8019244C[][2];
 extern void func_80180E28(s32 param_1);
@@ -3170,7 +3170,7 @@ void func_80181670(void *a0)
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C2C4(s32 a0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void func_80181670(void *a0);

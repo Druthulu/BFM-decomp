@@ -5494,7 +5494,7 @@ void func_8017FD14(void *a0)
 //   D_8018A940/942/944 indexed halfword reads; two-pseudo (arg=iVar3) hoists `move a0,v0`
 //   before the branch; dead int[4] local reserves the 0x28 frame (16 unused bytes).
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern int rand(void);
@@ -5576,7 +5576,7 @@ void func_801802CC(s32 *param_1)
 
 // @class: other
 // @unstuck(P36): none — MATCH (straight reconstruction, single $s0 call-crossing local)
-extern s32 func_8012CE2C(s32 a0);
+extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBCC(s32 a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
@@ -5605,7 +5605,7 @@ void func_8018031C(int param_1)
 // @unstuck(P36): none — MATCH expected; simple if/else, no call-crossing locals beyond param in $s0
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_8001D0E8(int, int, int);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
@@ -5689,7 +5689,7 @@ void func_80180588(void) {
 // @unstuck(P36): none — MATCH (70 ins). Twin of matched func_801807B8 + 0x70==4 branching. Two §17 levers: (1) memory barrier between the 0x5c store and the *(p+0x20+0x10)=0 store stops gcc folding the if/else 0xc800 into the bne delay slot and keeps the merged value in $v0 (the missing-instruction class); (2) pin uVar3 (the D_8018A8x symbol selected by the branch, OR'd with 0x40000000 for the 0x58 store) to $v0 so the OR is `or $v0,$v0($v0=sym),$v1(const)` — natural alloc put the symbol in $v1.
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_8001D0E8(s32 a0, s32 a1, s32 a2);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -5789,7 +5789,7 @@ void func_801806D8(int param_1) {
 // @unstuck(P36): none — straight if/else mirroring Ghidra-C; expect MATCH
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_8001D0E8(s32 a0, s32 a1, s32 a2);
 extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);

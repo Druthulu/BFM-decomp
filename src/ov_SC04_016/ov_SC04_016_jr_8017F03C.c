@@ -2845,7 +2845,7 @@ extern s32 guess_AllocModelObject(void);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_8001D0E8(s32 a0, s32 a1, s32 a2);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
-extern s32 func_8012C098(void *a0);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 D_801A35B4[];
 
 void func_8017F35C(s32 s1)
@@ -2885,7 +2885,7 @@ extern s32 guess_AllocSpriteObjectHigh(void);
 extern void guess_InitObjectKind6(s32 a0, void *a1);
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
-extern s32 func_8012C098(void *a0);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern void func_8017F5D0(void *a0, void *a1);
 extern u8 D_801AC130[];
 

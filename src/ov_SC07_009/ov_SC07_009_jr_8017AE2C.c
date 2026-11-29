@@ -4015,7 +4015,7 @@ void func_8017DCE4(s32 param_1)
 
 
 extern s32 func_80016978(s32 a0);
-extern s32 func_8012C098(void *a0);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_8017DD18(void *param_1) {
     if ((func_80016978(0) & 0xFFFF) != 0) {

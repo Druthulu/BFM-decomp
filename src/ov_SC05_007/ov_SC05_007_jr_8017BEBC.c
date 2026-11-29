@@ -2865,7 +2865,7 @@ void func_8017D380(void *a0) {
 
 
 extern s32 guess_GetStoryProgress(void);
-extern s32 func_8012C098(void *a0);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 guess_AllocModelObject(void);
 extern void func_8001C2C4(s32 a0);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
@@ -3040,7 +3040,7 @@ void func_8017D764(void *a0) {
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, void *a1);
 extern s32 guess_TestGameFlag(s32 arg);
 extern void MoveImage(void *a0, s32 a1, s32 a2);
@@ -4822,7 +4822,7 @@ void func_8018033C(void *a0) {
 
 extern s32 func_80180898(s32 arg0);
 extern s32 guess_AllocSpriteObjectHigh(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_801808F0(Unkstruct_801202A0 *arg0);

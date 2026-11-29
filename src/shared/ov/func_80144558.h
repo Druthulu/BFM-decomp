@@ -1,7 +1,7 @@
 /* func_80144558 — shared body (overlay slot 0x80128158, h_exact bdf0919a). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 guess_AllocSpriteObjectHigh(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_8012B200(Unkstruct_801202A0 *a0);

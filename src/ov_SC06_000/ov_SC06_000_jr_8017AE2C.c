@@ -6385,7 +6385,7 @@ void func_80180EE0(void *a0) {
 
 
 extern s32 func_8012E544(s32 a0);
-extern s32 func_8012C098(void *a0);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern void func_80185D7C(void);
 extern void func_80181554(void);
 extern void func_80171928(void *a0);
@@ -7550,7 +7550,7 @@ void func_80182C10(s32 a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C810(s32 a0, s32 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
@@ -7606,7 +7606,7 @@ void func_80182E38(int param_1)
     extern unsigned char D_8018C644;
     extern void func_8004978C(s16 *a0, void *a1);
     extern void func_8018325C(s32 a0, void *a1, void *a2);
-    extern void func_8012E014(s32 a0);
+    extern void func_8012E014(Unkstruct_801202A0 *a0);
     extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 
     short *dst;
@@ -7901,7 +7901,7 @@ void func_8018371C(s32 a0)
     s32 v0;
     u16 v1;
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void func_8001C2C4(s32 a0);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
     extern s32 D_801AECB0;
@@ -7987,7 +7987,7 @@ void func_80183884(s32 arg0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C810(s32 a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
@@ -8053,7 +8053,7 @@ void func_80183A1C(s32 a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C2C4(s32 a0);
 extern void func_80182384(void);
 extern void func_8018242C(void);
@@ -8088,7 +8088,7 @@ void func_80183B20(s32 a0)
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C2C4(s32 a0);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
@@ -8122,7 +8122,7 @@ void func_80183BC4(s32 a0)
 
 extern void func_8004978C(s16 *a0, void *a1);
 extern u16 D_8018C7BC[];
-extern void func_8012E014(s32 a0);
+extern void func_8012E014(Unkstruct_801202A0 *a0);
 
 void func_80183C9C(void *a0)
 {
@@ -8152,7 +8152,7 @@ void func_80183C9C(void *a0)
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -8214,7 +8214,7 @@ extern void (*D_8018C964[])(void);
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 guess_AllocSpriteObjectHigh(void);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
@@ -8772,7 +8772,7 @@ extern s32 guess_AllocModelObject(void);
 extern s32  guess_TestGameFlag(s32 a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32  guess_SpawnActorNoArg(s32 a0, s32 a1);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 extern u8 D_801AAF60[];
@@ -9864,7 +9864,7 @@ void func_80186468(void *a0)
     extern s32 D_801AAA58[];
 
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern void RotMatrixY(s32 a0, void *a1);
     extern void ApplyMatrixSV(void *a0, void *a1, void *a2);

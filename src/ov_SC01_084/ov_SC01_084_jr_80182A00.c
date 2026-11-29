@@ -37,7 +37,7 @@ extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(void *a0);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern void func_8012E9C0(s32 a0);
 extern void func_80130088(void *a0);
 extern s32 guess_SpawnActorType1C(s32 a0, s32 a1);
@@ -350,7 +350,7 @@ extern u8 D_801A2940[];
 extern u8 D_801A21E0[];
 extern u8 D_801A2848[];
 
-extern s32 func_8012C098(void *a0);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 func_801845EC(s32 a0, s32 a1);
 extern s32 func_80185E68(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
@@ -1644,7 +1644,7 @@ void func_80184834(s32 param_1) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
@@ -1682,7 +1682,7 @@ void func_801849D8(void *a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_8001D0E8(s32 a0, s32 a1, s32 a2);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -1855,7 +1855,7 @@ void func_80184D88(void) {
 }
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8012B21C(Unkstruct_801202A0 *a0);
@@ -1949,8 +1949,8 @@ extern void func_8012E364(s32 arg0_);
 #undef SHARED_FN
 
 
-extern s32 func_8012E470(s32 a0);
-extern void func_8012E4C8(void *a0);
+extern s32 func_8012E470(Unkstruct_801202A0 *a0);
+extern void func_8012E4C8(Unkstruct_801202A0 *a0);
 #define SHARED_FN func_80184F8C
 #include "../shared/ov/cls_01cc737e5888.h"
 #undef SHARED_FN
@@ -2036,7 +2036,7 @@ extern s32 D_801270E4;
 
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(void *a0);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_80185150(s32 param_1) {
     s32 v1;
@@ -2057,7 +2057,7 @@ void func_80185150(s32 param_1) {
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80130D48(s32 a0);
-extern s32 func_8012C098(void *a0);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 D_801270D4;
 extern s32 D_801270E4;
 
@@ -2135,7 +2135,7 @@ void func_801853C4(void) {
 }
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_8001D0E8(s32, s32, s32);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -2190,7 +2190,7 @@ void func_8018544C(s32 arg0)
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void func_80183DA4(SVec_80183DA4 *arg0);
 extern void func_8005C2C8(s32 a0, s32 a1);
-extern s32 func_8012C098(void *a0);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 D_8018ABF4;
 
 void func_80185528(void *arg0)
@@ -2215,7 +2215,7 @@ void func_80185528(void *arg0)
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void func_8005C2C8(s32 a0, s32 a1);
@@ -2301,7 +2301,7 @@ void func_801856D8(int param_1)
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s16 D_8018AC1C;
 
@@ -2332,7 +2332,7 @@ void func_80185834(s32 param_1) {
     s32 pad[2];
 
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern u8 D_8018CE0C[];
     extern void guess_InitModelObject(s32, s32);
     extern void func_8001D0E8(s32, s32, s32);
@@ -2918,7 +2918,7 @@ void func_8018637C(void *a0) {
 //   `case 2: break;` after case 3 so gcc emits the `beq $v1,2` test with case1 falling into case3.
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_RequestSound(s32, s32);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -3093,7 +3093,7 @@ void func_80186688(int param_1)
 // @unstuck(P36): none — MATCH (expected); 16-bit sh stores via short* casts, s0=param_1 call-crossing
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 
 extern int D_801A3058;

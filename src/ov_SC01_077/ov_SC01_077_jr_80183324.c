@@ -2938,7 +2938,7 @@ extern s32 func_8012B4B8(int param_1);
 extern s32 func_8012C0EC(s32 a0);
 extern void func_8017F780(s32 *arg0);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void *D_801D20B4;
 extern u8 D_8018A800[];
@@ -2954,7 +2954,7 @@ extern void func_80180294(void *a0);
 extern void func_8017F114(void);
 extern void func_8017F290(void);
 extern void func_801802CC(s32 *param_1);
-extern s32 func_8012CE2C(s32 a0);
+extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBCC(s32 a0);
 extern void func_8018031C(int param_1);
 extern int func_8012D714(int, int);
@@ -3337,7 +3337,7 @@ extern u8 D_8018AB18[];
 extern u8 D_801B0330[];
 extern void (*D_8018ADC4[])();
 extern s32 func_8012C044(s32 a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 D_801270CC;
 
@@ -3413,8 +3413,8 @@ extern void func_8012E364(s32 arg0_);
 #include "../shared/ov/cls_5f67a0123204.h"
 #undef SHARED_FN
 
-extern s32 func_8012E470(s32);
-extern void func_8012E4C8(s32);
+extern s32 func_8012E470(Unkstruct_801202A0 *a0);
+extern void func_8012E4C8(Unkstruct_801202A0 *a0);
 
 #define SHARED_FN func_80183A70
 #include "../shared/ov/cls_01cc737e5888.h"

@@ -3646,7 +3646,7 @@ void func_80185008(void *a0) {
 
 extern s32 func_80185564(s32 arg0);
 extern s32 guess_AllocSpriteObjectHigh(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_801855BC(Unkstruct_801202A0 *arg0);

@@ -2730,7 +2730,7 @@ extern s32 D_801DFD38[];
 extern s32 D_801DFD4C;
 extern s32 D_801DFD50;
 extern s32 guess_AllocModelObject(void);     /* §183 SIGNATURE-adopted-TU */
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);        /* §183 SIGNATURE-adopted-TU */
 extern void func_8001D0E8(s32 arg0, s32 arg1, s32 arg2); /* §183 SIGNATURE-adopted-TU */
 extern void func_8001C97C(void *a0);

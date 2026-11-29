@@ -2722,7 +2722,7 @@ extern void func_8017F294(void *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8017F2D0(void *arg0);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_8001D0E8(s32, s32, s32);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -3114,7 +3114,7 @@ void func_8017FF2C(void *a0) {
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
@@ -4233,7 +4233,7 @@ extern s32  rcos(s32 a0);
 extern s32  rsin(s32 a0);
 extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(void *a0);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern void func_80181DEC(s32 param_1);
 extern void func_80181ED4(s32 a0);
 extern s16  D_801C7748;
@@ -4442,7 +4442,7 @@ extern s32  func_80047D3C(s32 a0);
 extern s32  func_801807D8(s16 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
-extern s32 func_8012C098(void *a0);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32  guess_SpawnActorType1C(s32 a0, s32 a1);
 extern void func_801822A4(void *a0);
 extern s16  D_801C7748;

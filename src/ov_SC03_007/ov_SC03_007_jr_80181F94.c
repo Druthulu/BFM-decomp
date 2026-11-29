@@ -2808,7 +2808,7 @@ extern s32 func_8017EA48(s32 param_1);
 extern s32 func_8017EEA4(s32 a0);
 extern void func_8017EC90(s32 a0, s32 a1);
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern void func_8017EE20(s32 arg0);
 extern s32 func_8017EE50(s32 arg0);
 extern s32 func_8012B864(Unkstruct_801202A0 *a0);
@@ -2939,7 +2939,7 @@ extern s32 func_80181E30(void *a0);
 extern void (*D_8018C230[])(void);
 extern void func_80181E8C(void *a0);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(int, int);
 extern int D_8018C220;
 extern int *D_8018C1F0[];
@@ -2991,7 +2991,7 @@ void func_80181F94(s32 arg0)
 
 
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 #define SHARED_FN func_801820AC
 #include "../shared/ov/cls_8c68163eff80.h"
 #undef SHARED_FN
@@ -3169,7 +3169,7 @@ void func_801823BC(s32 a0)
 
 
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_80182420(s32 arg0) {
     if (((Unkstruct_801202A0 *)arg0)->unk72 & 0x4000) {
@@ -3555,7 +3555,7 @@ void func_80182BFC(s32 a0)
 // @unstuck(P36): none — MATCH expected (folded %lo via extern array decay; a0 carries iVar2 into guess_InitModelObject)
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 
 extern int D_8018C36C[];
@@ -3636,7 +3636,7 @@ extern void guess_RequestSound(s32 arg0, s32 arg1);
 
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_80182F24(void *arg0) {
     s32 var_a0;
@@ -3683,7 +3683,7 @@ void func_80182FB8(s32 param_1) {
 
 
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern s32  func_8012CE2C(s32 a0);
+extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32  rand(void);
 extern u8   D_801E3AE0[];
@@ -3725,7 +3725,7 @@ void func_80183004(s32 a0) {
 
 /* decl_prior fleet-modal spellings (no TU decl found in ov_SC03_007_jr_8017AE2C.c) */
 extern s32 guess_DistSqToPlayer(s32 a0);
-extern s32 func_8012CE2C(s32 a0);
+extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
 
 /* func_801832B4 is an INCLUDE_ASM stub in THIS TU with no established arity yet;
    the asm shows it called with one arg (pv) so we declare it that way (the "def"
@@ -3885,7 +3885,7 @@ extern s32 func_8012CBA4(s32 a0);
 extern s32  func_8012CBCC(s32 a0);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern s32  func_8012CE2C(s32 a0);
+extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
 extern s32  func_8012BD3C(s32 a0, s32 a1, s32 a2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_80142414(s32 a0, s16 a1);

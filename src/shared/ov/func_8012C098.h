@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 /* $v0 at exit: leftover of void guess_FreeActor; no byte-neutral return: `return 0;` puts `move v0,zero` at +0x48 and moves `addiu sp` into the jr delay slot +0x50, ov_SC02_027 objdump */
-s32 func_8012C098(void *param_1)
+s32 func_8012C098(Unkstruct_801202A0 *param_1)
 {
     int iVar1;
     iVar1 = *(int *)((char *)param_1 + 0x68);

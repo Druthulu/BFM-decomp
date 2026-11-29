@@ -2654,7 +2654,7 @@ extern u8 D_80190EF8[];
 extern void func_8017C100(s32 param_1);
 extern void func_8017C1AC(s32 param_1);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8012B260(Unkstruct_801202A0 *a0);
 extern u8 D_80190F74[];
@@ -3035,7 +3035,7 @@ extern void func_80187318(void *a0);
 extern void func_80187344(void *a0);
 extern void func_80187370(void *a0);
 extern void func_8012F2E8(s32 a0, s32 a1, s32 a2);
-extern s32 func_8012CB64(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+extern s32 func_8012CB64(SVECTOR *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern s32 aF801848DC(void *a0);
 extern s32 func_801875C4(s32 arg0);
 extern s32 func_80187420(s32 a0);
@@ -3258,7 +3258,7 @@ void func_80188B44(void *a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32, s32);
 
 void func_80188B80(void *a0)
@@ -3419,7 +3419,7 @@ s32 func_80188D1C(void *a0) {
 
 extern s32 func_80188E74(s32 a0);
 extern void func_8012F2E8(s32 a0, s32 a1, s32 a2);
-extern s32 func_8012CB64(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+extern s32 func_8012CB64(SVECTOR *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 
 s32 func_80188D68(void *a0) {
 

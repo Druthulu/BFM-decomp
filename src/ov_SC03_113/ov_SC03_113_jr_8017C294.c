@@ -2979,7 +2979,7 @@ void func_8017D174(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_GetStoryProgress(void);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32  func_80143970(s32 a0);
 
@@ -4201,7 +4201,7 @@ extern void (*D_801871A8[])(void);
 extern u8 D_80186FA4[];
 extern u8 D_8018715C[];
 extern s32 guess_AllocSpriteObjectHigh(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern void func_8017F6CC(void *a0);
 extern s32 guess_TestGameFlag(s32 arg);
@@ -4245,7 +4245,7 @@ extern s32 guess_AllocModelObject(void);
 extern u8 D_80187198[];
 extern void func_8001C810(s32 a0, s32 a1);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 
 void func_8017F9FC(a0)
 void *a0;
@@ -4284,7 +4284,7 @@ void *a0;
 
 
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern void func_8012E014(s32 a0);
+extern void func_8012E014(Unkstruct_801202A0 *a0);
 extern u16 D_80187164[];
 extern s16 D_80187154[];
 
@@ -4814,7 +4814,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);

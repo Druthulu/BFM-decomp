@@ -3151,7 +3151,7 @@ void func_80182858(s32 a0)
 
 
 extern void guess_ZeroMemory(void *a0, s32 a1);
-    extern s32 func_8012C098(void *a0);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 #define SHARED_FN func_8018290C
 #include "../shared/ov/cls_21267b84115c.h"
 #undef SHARED_FN

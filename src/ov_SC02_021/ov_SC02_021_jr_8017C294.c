@@ -2894,7 +2894,7 @@ void func_8017D7E0(void *a0) {
 }
 
 
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 guess_AllocModelObject(void);
 extern void func_8001C2C4(s32 a0);
 extern void guess_BuildCircle12Points(void *, unsigned short);

@@ -4040,7 +4040,7 @@ s32 func_8017FFD0(s32 param_1)
 {
     extern u8 D_801ED4B4[];
     extern s32 D_801ED4E4[];
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern s32 guess_AllocModelObject(void);
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);

@@ -4863,7 +4863,7 @@ void func_8018079C(s32 a0) {
 
 
 extern void func_8002AC00(s32 arg0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_801807F8(s32 a0) {
     func_8002AC00(0x19);
@@ -5088,7 +5088,7 @@ void func_80181020(void *a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, void *a1);
 extern void func_801814D8(Unkstruct_801202A0 *arg0, s32 arg1);
 extern u8 D_801A4764[];
@@ -5664,7 +5664,7 @@ void func_80181E40(void *a0) {
 
 extern s32 func_8018239C(s32 arg0);
 extern s32 guess_AllocSpriteObjectHigh(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_801823F4(Unkstruct_801202A0 *arg0);

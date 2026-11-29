@@ -383,7 +383,7 @@ s32 func_8017F6CC(s32 a0) {
 
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 arg0);
-extern s32 func_8012C098(void*);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 #define SHARED_FN func_8017F760
 #include "../shared/ov/cls_01aff3bded90.h"
@@ -703,7 +703,7 @@ void func_8017FE34(s32 arg0) {
 extern s32 D_801A0874[];
 extern s32 func_8012C044(s32 arg0);
 extern void func_8002AC00(s32 arg0);
-extern s32 func_8012C098(void *arg0);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_8017FEB4(s32 arg0) {
     void (*handler)(s32);
@@ -871,7 +871,7 @@ void func_801801AC(s32 a0) {
 
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 arg0);
-extern s32 func_8012C098(void*);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 func_8012CBF4(s32 a0);
 extern void func_8017F8F8(void *param_1);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);

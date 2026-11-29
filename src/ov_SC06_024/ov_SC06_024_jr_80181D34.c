@@ -2721,7 +2721,7 @@ extern s32 func_8012CBF4(s32 a0);
 extern void func_8017FB84(s32 a0);
 extern void guess_HideObjectModel(u8 *a0);
 extern void func_8017FA1C(s32 arg0);
-extern s32 func_8012D624(void *a0, s32 a1, s32 a2);
+extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
 extern u16 D_80126B96;
 extern void func_8017FB28(s32 param_1);
 extern void func_8017FB84(s32 self);
@@ -2734,7 +2734,7 @@ extern s32 func_8017FC8C(s32 arg0);
 extern void (*D_80193608[])(void);
 extern void func_8017FCC0(void *a0);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(s32 a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern u16 D_801E1130[];
@@ -2835,7 +2835,7 @@ void func_80181D34(void *a0) {
     extern u8 D_801AC4D8[];
     extern u8 D_80063548[];
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(s32 a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void func_8001C2C4(s32 a0);
     extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
     extern void func_80181ED4(s32 arg0);
@@ -3735,7 +3735,7 @@ void func_80183640(void *a0) {
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(s32 a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_801837D0(s32 a0);
 

@@ -2670,7 +2670,7 @@ extern s32 D_801A72C4;
 extern void func_8017F5E4(s32 param_1);
 extern void func_8017FC9C(Unkstruct_801202A0 *a0);
 extern s32 D_801270CC;
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void func_8017FCB0(void *a0);
 extern void func_8017FD2C(Unkstruct_801202A0 *a0);
@@ -2989,7 +2989,7 @@ extern u8 D_8018E718[];
 extern u8 D_801A68A4[];
 extern void (*D_8018E9C4[])();
 extern s32 func_8012C044(s32 a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 D_801270CC;
 
@@ -3064,8 +3064,8 @@ extern void func_8012E364(s32 arg0_);
 #undef SHARED_FN
 
 
-extern s32 func_8012E470(s32 a0);
-extern void func_8012E4C8(void *a0);
+extern s32 func_8012E470(Unkstruct_801202A0 *a0);
+extern void func_8012E4C8(Unkstruct_801202A0 *a0);
 #define SHARED_FN func_801814B8
 #include "../shared/ov/cls_01cc737e5888.h"
 #undef SHARED_FN

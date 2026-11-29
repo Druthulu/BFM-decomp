@@ -7,7 +7,7 @@ extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
 extern s32 AddPrim(s32, void *);
-void func_80144090(s32 param_1) {
+void func_80144090(Unkstruct_801202A0 *param_1) {
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -25,12 +25,12 @@ void func_80144090(s32 param_1) {
     } L;
     iVar1 = func_80010A08(0x140);
     if (iVar1 != 0) {
-        *(s32 *)(param_1 + 4) = *(s32 *)(param_1 + 4) + *(s32 *)(param_1 + 0x10);
-        *(s32 *)(param_1 + 8) = *(s32 *)(param_1 + 8) + *(s32 *)(param_1 + 0x14);
-        *(s32 *)(param_1 + 0xc) = *(s32 *)(param_1 + 0xc) + *(s32 *)(param_1 + 0x18);
-        L.v10[0] = *(u16 *)(param_1 + 6);
-        L.v10[1] = *(u16 *)(param_1 + 0xa);
-        L.v10[2] = *(u16 *)(param_1 + 0xe);
+        param_1->unk4.val = param_1->unk4.val + param_1->unk10.val;
+        param_1->unk8.val = param_1->unk8.val + param_1->unk14.val;
+        param_1->unkC.val = param_1->unkC.val + param_1->unk18.val;
+        L.v10[0] = param_1->unk4.i.hi.u;
+        L.v10[1] = param_1->unk8.i.hi.u;
+        L.v10[2] = param_1->unkC.i.hi.u;
         SetRotMatrix(&guess_g_CameraWsMatrix);
         SetTransMatrix(&guess_g_CameraWsMatrix);
         iVar2 = RotTransPers((s32)L.v10, (s32)L.sxy, &L.p, &L.flag);
@@ -43,17 +43,17 @@ void func_80144090(s32 param_1) {
             *(s32 *)((u8 *)iVar1 + 4) = 0xffffff;
             *(u8 *)((u8 *)iVar1 + 3) = 4;
             *(u8 *)((u8 *)iVar1 + 7) = 0x20;
-            if (*(s32 *)(param_1 + 0x1c) - 6 < 1) {
+            if (param_1->unk1C.s - 6 < 1) {
                 *(s16 *)((u8 *)iVar1 + 8) = L.sxy[0];
                 *(s16 *)((u8 *)iVar1 + 0xa) = L.sxy[1];
             } else {
                 iVar5 = rsin(iVar6);
-                *(s16 *)((u8 *)iVar1 + 8) = L.sxy[0] + ((iVar5 * ((*(s32 *)(param_1 + 0x1c) - 6) << 4)) >> 0xc);
+                *(s16 *)((u8 *)iVar1 + 8) = L.sxy[0] + ((iVar5 * ((param_1->unk1C.s - 6) << 4)) >> 0xc);
                 iVar5 = rcos(iVar6);
-                *(s16 *)((u8 *)iVar1 + 0xa) = L.sxy[1] + ((iVar5 * ((*(s32 *)(param_1 + 0x1c) - 6) << 4)) >> 0xc);
+                *(s16 *)((u8 *)iVar1 + 0xa) = L.sxy[1] + ((iVar5 * ((param_1->unk1C.s - 6) << 4)) >> 0xc);
             }
-            iVar3 = rsin(iVar6) * (*(s32 *)(param_1 + 0x1c) << 4);
-            iVar4 = rcos(iVar6) * (*(s32 *)(param_1 + 0x1c) << 4);
+            iVar3 = rsin(iVar6) * (param_1->unk1C.s << 4);
+            iVar4 = rcos(iVar6) * (param_1->unk1C.s << 4);
             iVar6 = iVar6 + 0x100;
             *(s16 *)((u8 *)iVar1 + 0x10) = L.sxy[0] + ((iVar3 + (iVar4 >> 6)) >> 0xc);
             *(s16 *)((u8 *)iVar1 + 0x12) = L.sxy[1] + ((iVar4 + (iVar3 >> 6)) >> 0xc);

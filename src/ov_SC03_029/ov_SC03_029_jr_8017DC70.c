@@ -3677,7 +3677,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_80143970(s32 a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 
 extern u8 D_8018B720[];
 extern u8 D_80187B3C[];

@@ -4637,7 +4637,7 @@ extern u8 D_80182AE8[];
 extern void guess_InitModelObjectKind3(s32, s32);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 
     void func_8017ECC8(void *a0) {
         s32 v0 = ((s32 (*)(void *))guess_AllocModelObject)(a0);
@@ -4670,7 +4670,7 @@ void func_8017ED30(s32 a0)
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32, s32);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 rand(void);

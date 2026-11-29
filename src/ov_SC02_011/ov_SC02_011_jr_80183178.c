@@ -1016,7 +1016,7 @@ extern s32 func_800D0CE0(void);
 
 
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_80184A54(void)
 {
@@ -1048,7 +1048,7 @@ void func_80184ACC(void *a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
@@ -1338,7 +1338,7 @@ void func_8018515C(void *param_1)
     extern u8 D_80195834[];
     extern u16 D_801958A8[];
     extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern s32 guess_AllocModelObject(void);
     extern void func_8001C810(s32 a0, s32 a1);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -1779,7 +1779,7 @@ void func_801859E0(void *a0) {
 extern s32 guess_AllocModelObject(void);
 extern u8 D_801958D8[];
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 
 void func_80185A1C(void *a0) {
     s32 ret;
@@ -1920,7 +1920,7 @@ void func_80185C40(void *a0) {
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 guess_AllocSpriteObjectHigh(void);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
@@ -2598,7 +2598,7 @@ void func_80186AE0(void *a0) {
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C2C4(s32 a0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
@@ -2636,7 +2636,7 @@ void func_80186C30(s32 a0) {
     extern s32 guess_AllocModelObject(void);
     extern void guess_InitModelObject(s32, s32);
     extern s32 guess_SpawnActorNoArg(s32, s32);
-    extern void guess_FreeActorDuringSpawn(void *);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void func_80185A8C(void);
     extern s32 D_801E4D54;
 
@@ -3130,7 +3130,7 @@ void func_8018754C(s32 *a0)
 
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 #define SHARED_FN func_80187614
 #include "../shared/ov/cls_fa96f43d4267.h"
 #undef SHARED_FN
@@ -3196,7 +3196,7 @@ extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 
 extern s32 func_800D0CE0(void);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 #define SHARED_FN func_80187800
 #include "../shared/ov/cls_3958d867cae6.h"
 #undef SHARED_FN
@@ -3690,7 +3690,7 @@ extern void guess_RequestSound(s32 arg0, s32 arg1);
 #include "common.h"
 
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_801883EC(s32 a0) {
     if (*(s16 *)(a0 + 0x102) == 0) {
@@ -3810,7 +3810,7 @@ extern s32 func_8012CBA4(s32 a0);            /* canonical void */
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 func_8012C044(s32 a0);
 
 extern s32 func_80188250(s32 a0);

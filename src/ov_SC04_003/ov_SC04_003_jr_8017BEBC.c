@@ -3256,7 +3256,7 @@ extern s32 guess_AllocModelObject(void);            /* already declared this way
 extern s32  guess_TestGameFlag(s32 arg);         /* already declared this way in this TU */
 extern void func_8017E07C(void *a0, s32 a1);/* stub in this TU, not yet declared: typed by call-site usage */
 extern void func_8017E2E8(void);            /* stub in this TU, not yet declared: called with no live args */
-extern void guess_FreeActorDuringSpawn(void *a0);        /* already declared this way in this TU */
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);        /* already declared this way in this TU */
 extern void guess_ZeroMemory(void *a0, s32 a1);/* already declared this way in this TU */
 extern void func_8001C2C4(s32 a0);          /* canonical def: src/800.c:5718 void func_8001C2C4(s32 a0) */
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2); /* already declared this way in this TU */
@@ -4776,7 +4776,7 @@ extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 
 void func_8018025C(s32 param_1) {
     s32 iVar1;
@@ -5192,7 +5192,7 @@ void func_80180B78(s32 arg0)
 
 extern s32 D_80190E5C;
 extern void (*D_80190E6C[])(void);
-extern void func_8012E014(void *a0);
+extern void func_8012E014(Unkstruct_801202A0 *a0);
 extern void func_80180FB8(s32 a0, s32 a1);
 
 void func_80180C40(void *a0) {
@@ -5452,7 +5452,7 @@ void func_80181184(s32 p)
 void func_801812C4(void *param_1)
 {
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void func_8001C810(s32 a0, s32 a1);
     extern s32 func_80143994(s32 a0, s32 a1);
     extern void func_80180B44(s32 a0);
@@ -5590,7 +5590,7 @@ void func_80181454(s32 a0) {
 //   `case 2: break;` after case 3 so gcc emits the `beq $v1,2` test with case1 falling into case3.
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_RequestSound(s32, s32);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -5765,7 +5765,7 @@ void func_801817E8(int param_1)
 // @unstuck(P36): none — MATCH (expected); 16-bit sh stores via short* casts, s0=param_1 call-crossing
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 
 extern int D_8019852C;
@@ -5803,7 +5803,7 @@ extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 /* not declared anywhere in the TU */
 extern s32 func_80182048(s32 arg0);

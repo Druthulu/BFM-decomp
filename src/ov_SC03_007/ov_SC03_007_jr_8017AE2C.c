@@ -4886,7 +4886,7 @@ join:
 
 
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 #define SHARED_FN func_8017EE20
 #include "../shared/ov/cls_8c68163eff80.h"
@@ -7044,7 +7044,7 @@ void func_80181E8C(void *a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(int, int);
 extern int rand(void);
 extern int D_8018C220;

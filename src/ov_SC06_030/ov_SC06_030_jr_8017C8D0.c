@@ -3637,7 +3637,7 @@ extern s32  func_80047D3C(s32 a0);
 extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32  func_8012BD14(s32 a0);
 extern s32  func_8012B8A4(s32 a0);
-extern s32  func_8012D624(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
 extern s32 func_80143C74(s32 a0, s32 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);

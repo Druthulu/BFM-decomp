@@ -2736,7 +2736,7 @@ void func_8017FBC8(s32 param_1)
     extern s32 func_8012CBF4(s32 a0);
     extern s32 func_8012CBA4(s32 a0);
     extern s32 func_8012CBCC(s32 a0);
-    extern s32 func_8012D624(s32 a0, s32 a1, s32 a2);
+    extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
     extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
     extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
     extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
@@ -2893,7 +2893,7 @@ s32 param_1;
 void func_8017FFC8(s32 param_1)
 {
     extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-    extern s32 func_8012D624(s32 a0, s32 a1, s32 a2);
+    extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
     extern void func_80180CF4(s32 a0);
     extern u16 D_80126B96;
     extern s16 D_80126B9A;
@@ -3481,7 +3481,7 @@ void func_80180C40(s32 a0)
 
 
 extern void guess_ZeroMemory(void *a0, s32 a1);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 #define SHARED_FN func_80180CF4
 #include "../shared/ov/cls_21267b84115c.h"
 #undef SHARED_FN

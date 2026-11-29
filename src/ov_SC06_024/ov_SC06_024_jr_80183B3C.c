@@ -2721,7 +2721,7 @@ extern s32 func_8012CBF4(s32 a0);
 extern void func_8017FB84(s32 a0);
 extern void guess_HideObjectModel(u8 *a0);
 extern void func_8017FA1C(s32 arg0);
-extern s32 func_8012D624(void *a0, s32 a1, s32 a2);
+extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
 extern u16 D_80126B96;
 extern void func_8017FB28(s32 param_1);
 extern void func_8017FB84(s32 self);
@@ -2734,7 +2734,7 @@ extern s32 func_8017FC8C(s32 arg0);
 extern void (*D_80193608[])(void);
 extern void func_8017FCC0(void *a0);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(s32 a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern u16 D_801E1130[];
@@ -2906,7 +2906,7 @@ extern void func_80183B34(void);
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(s32 a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void func_80183188(s32 arg0);
 
@@ -2989,7 +2989,7 @@ void func_80183CA8(void) {
  * DEFINE_func_80142DC4 idiom in engine_core.h, which this function's shape
  * mirrors closely for its opening branch). */
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(s32 a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void RotMatrixY(s32 a0, void *a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
@@ -3133,7 +3133,7 @@ extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_80143994(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void guess_FreeActorDuringSpawn(s32 a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 

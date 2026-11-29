@@ -4831,7 +4831,7 @@ void func_8017ECFC(void *a0) {
 void func_8017ED38(void *a0) {
     extern void (*D_80188DD0[])(void);
     extern u16 D_80126B96;
-    extern s32 func_8012D624(void *a0, s32 a1, s32 a2);
+    extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
     u16 *q;
 
     D_80188DD0[((Unkstruct_80126B58 *)a0)->unk2.u]();
@@ -4913,7 +4913,7 @@ void func_8017EE8C(s32 arg0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(void *a0, void *a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
@@ -5092,7 +5092,7 @@ void func_8017F2BC(void *a0) {
 void func_8017F2F8(void *a0)
 {
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern s32 guess_TestGameFlag(s32 a0);
     extern void MoveImage(void *a0, s32 a1, s32 a2);
@@ -5187,7 +5187,7 @@ void func_8017F508(void *a0) {
 void func_8017F544(s32 param_1)
 {
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void func_8001C2C4(s32 a0);
     extern s32 guess_TestGameFlag(s32 a0);
     extern void func_8017F088(void);
@@ -5364,7 +5364,7 @@ extern s32 D_801B2E70;
 extern void func_8018074C(s32 a0, s32 a1);
 extern s32 guess_GetStoryProgress(void);
 extern s32 guess_TestGameFlag(s32 a0);
-extern s32 func_8012CB64(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+extern s32 func_8012CB64(SVECTOR *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern s32 func_80178B18(s32 a0, s32 a1);
 extern void (*D_80188FB8[])(void);
 extern void (*D_80189190[])(void);
@@ -5520,7 +5520,7 @@ void func_8017FA74(s32 arg0)
 
 
 extern s32 guess_GetStoryProgress(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 guess_AllocModelObject(void);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_SetObjectPosAndYaw(s32 a0, s32 a1);

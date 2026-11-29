@@ -3011,7 +3011,7 @@ void func_8017FE9C(void *a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C2C4(s32 a0);
 extern u16 D_801865D8;
 extern u16 D_801865DA;
@@ -3074,7 +3074,7 @@ extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 rsin(s32 a0);
 extern void func_80180200(void *a0);
 extern void func_801802E4(void *a0);
-extern void func_8012E014(s32 a0);
+extern void func_8012E014(Unkstruct_801202A0 *a0);
 extern u16 D_801865DA;
 
 void func_8018006C(void *a0) {
@@ -3371,7 +3371,7 @@ void func_8018096C(void *a0) {
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void D_801B9C88;
 extern void D_80186550;
@@ -3500,7 +3500,7 @@ void func_80180B90(s32 ent) {
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8017F888(s32 *a0, s32 *a1);
@@ -3781,7 +3781,7 @@ void func_80181304(u8 *a1) {
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern u16 D_801D0BB8;
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern void func_8012E014(s32 a0);
+extern void func_8012E014(Unkstruct_801202A0 *a0);
 extern void func_8018000C(s32 arg0);
 
 void func_801813D4(s32 a0)

@@ -2775,7 +2775,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern u8 D_801AD470[];
 extern u8 D_801AD3B4[];
 extern u8 D_801AD374[];
@@ -2795,7 +2795,7 @@ extern void func_8018192C(s32 a0);
 extern s32 func_801823F0(s32 a0);
 extern void func_80181AFC(s32 a0);
 extern s32 func_8012C044(s32 a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 func_80143C74(s32 a0, s32 a1);
 extern void func_80181CEC(s32 a0);
 extern unsigned char D_801AD450[];
@@ -2834,7 +2834,7 @@ extern u16 D_801CC4CC;
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_80143994(s32 a0, s32 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern void func_80183A70(s32 param_1);
 extern u8 D_801CCCA0[];
@@ -3205,7 +3205,7 @@ void func_80188088(void *a0) {
  * is a raw s32 cast of the address), so element type is codegen-irrelevant.
  */
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 func_80143994(s32 a0, s32 a1);
 extern void func_80188234(Unkstruct_801202A0 *a0);
 extern s32 guess_AllocModelObject(void);
@@ -3732,7 +3732,7 @@ extern void guess_HideObjectModel(u8*);
 
 void func_80188D90(s32 a0)
 {
-    extern s32 func_8012D624(s32 a0, s32 a1, s32 a2);
+    extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
     extern s32 func_8018944C(s32 a0, s32 a1, s32 a2);
     extern void guess_FreeActor(Unkstruct_801202A0 *a0);
     extern u16 D_80126B96;
@@ -4087,7 +4087,7 @@ void func_801894B4(void *a0) {
 
 extern s32 rand(void);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
@@ -4281,7 +4281,7 @@ void func_801899F8(void *a0) {
 
 extern s32  rand(void);
 extern s32 guess_AllocModelObject(void);   /* TU-canonical (ov_SC06_018_jr_8017C24C) */
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_8012B0B4(unsigned int *p, int a1, int a2);  /* TU-canonical */
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
@@ -4638,7 +4638,7 @@ L8018A270:
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void func_8018C310(void);
@@ -5206,7 +5206,7 @@ void func_8018AE64(s32 param_1) {
        TU-canonical ones from the atlas tu rows -- '?' lists stay unspecified. */
     extern s32 rand(void);
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
     extern void func_8018AF88(s32 a0);
@@ -5525,7 +5525,7 @@ void func_8018B698(s32 arg0)
 
 extern u8 D_801CD4C8[];
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C2C4(s32 a0);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);

@@ -2733,7 +2733,7 @@ extern void guess_RotTransSVWithMatrix(int a0, int a1, int a2);
 extern void (*D_8018DE08[])(void);
 extern void func_80181E1C(void *a0);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32  guess_AllocSpriteObjectHigh(void);
 extern void func_8018276C(s32 a0);

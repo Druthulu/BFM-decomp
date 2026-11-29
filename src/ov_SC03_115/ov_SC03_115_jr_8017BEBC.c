@@ -3407,7 +3407,7 @@ void func_8017D7CC(s32 a0) {
     extern void (*D_80183F48[][2])(void);
     extern s32 guess_GetStoryProgress(void);
     extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern s32 guess_GetGameVarByte(s32 a0);
     extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -4966,7 +4966,7 @@ void func_8017FD8C(void *a0) {
 
 extern s32 func_801802E8(s32 arg0);
 extern s32 guess_AllocSpriteObjectHigh(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_80180340(Unkstruct_801202A0 *arg0);

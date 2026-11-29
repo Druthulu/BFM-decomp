@@ -3680,7 +3680,7 @@ s32 func_8017FFC8(void) {
  * hint only (law 1) — none of its per-location symbols are reused here. */
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 guess_TestGameFlag(s32 a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
@@ -3824,7 +3824,7 @@ s32 func_8018030C(u8 *a0)
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
@@ -4071,7 +4071,7 @@ extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerP
 void func_80180970(void *a0)
 {
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern s32 guess_TestGameFlag(s32);
     extern void func_80180B4C(void *a0);
@@ -4187,7 +4187,7 @@ void func_80180BAC(void *a0)
  * Both read $0, so the guard is semantically the retail always-true test.
  */
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern void func_8012E014(s32 arg0);
+extern void func_8012E014(Unkstruct_801202A0 *a0);
 extern void func_80180E54(u8 *a0, u8 *a1, s32 a2);
 extern s32 func_8012DB84(void);
 extern void func_80180D80(void *a0);
@@ -4382,7 +4382,7 @@ void func_80180E54(u8 *a0, u8 *a1, s32 a2)
  */
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_SetGameFlag(s32 a0, s32 a1);
 extern void func_801806B8(s32 *a0);
@@ -4464,7 +4464,7 @@ extern s32 D_801A6360;
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 
 void func_801810D0(void *a0)
 {
@@ -4676,7 +4676,7 @@ s32 func_80181520(void *a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C810(s32 a0, s32 a1);
 extern void func_80178B18(s32, s32);
 extern void func_801817B8(Unkstruct_801202A0 *arg0);
@@ -4895,7 +4895,7 @@ extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 extern void (*D_801A4E14[])(void);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern void func_8012E014(s32 arg0);
+extern void func_8012E014(Unkstruct_801202A0 *a0);
 
 void func_80181A40(void *a0)
 {
@@ -4936,7 +4936,7 @@ s32 func_80181B90(s32 *a0)
 #include "common.h"
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
 
@@ -5601,7 +5601,7 @@ s32 param_1;
 void func_8018292C(void *a0)
 {
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void func_8001C2C4(s32 a0);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
     extern u8 D_801A4EF0;
@@ -5630,7 +5630,7 @@ void func_801829B4(void) {
 }
 
 extern s32 guess_AllocSpriteObjectHigh(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern void func_8001CF00(s32 a0);
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);

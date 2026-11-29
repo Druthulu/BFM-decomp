@@ -3775,7 +3775,7 @@ extern void (*D_80185380[])(void);
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern void guess_FreeActorDuringSpawn(void *);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 
 void func_8017F3E4(arg0)
 void *arg0;
@@ -3956,7 +3956,7 @@ extern void (*D_80185388[])(void);
 #include "common.h"
 
 extern s32  guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
@@ -4182,7 +4182,7 @@ void func_80180404(void *a0)
     extern u8 *func_8012913C(s32 a0);
     extern void RotTransSV(void *a0, void *a1, void *a2);
     extern s32 rand(void);
-    extern void func_8012E014(s32 a0);
+    extern void func_8012E014(Unkstruct_801202A0 *a0);
     extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
     s16 sv[4];
@@ -4418,7 +4418,7 @@ void func_8018088C(s32 a0)
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 rand(void);
 
@@ -4477,7 +4477,7 @@ extern void (*D_80185690[])(void);
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 
 void func_80180B90(void *a0) {
@@ -4512,7 +4512,7 @@ extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerP
 extern u16 D_80126BE2;
 extern u16 D_80126BE4;
 extern u8 D_80126BE0[];
-extern void func_8012E014(s32 a0);
+extern void func_8012E014(Unkstruct_801202A0 *a0);
 
 void func_80180C2C(void *a0)
 {
@@ -4533,7 +4533,7 @@ void func_80180C2C(void *a0)
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -4610,7 +4610,7 @@ void func_80180D74(void *a0) {
 extern s16 D_801AAD6E[];
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void func_8018088C(s32 a0);
-extern void func_8012E014(s32 a0);
+extern void func_8012E014(Unkstruct_801202A0 *a0);
 
 void func_80180E78(void *a0) {
     if (D_801AAD6E[((Unkstruct_801202A0 *)a0)->unk70.s * 4] >= 0x400) {

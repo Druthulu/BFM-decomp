@@ -3330,7 +3330,7 @@ void func_8017D0B8(s32 param_1, s32 param_2)
  *     residual was priority/boost-driven, not LUID/statement-order-driven.
  */
 extern s32 guess_GetGameVarByte(s32 arg);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8001C810(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -5426,7 +5426,7 @@ extern s32 guess_AllocModelObject(void);            /* already declared this way
 extern s32  guess_TestGameFlag(s32 arg);         /* already declared this way in this TU */
 extern void func_80180BDC(void *a0, s32 a1);/* stub in this TU, not yet declared: typed by call-site usage */
 extern void func_80180E48(void);            /* stub in this TU, not yet declared: called with no live args */
-extern void guess_FreeActorDuringSpawn(void *a0);        /* already declared this way in this TU */
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);        /* already declared this way in this TU */
 extern void guess_ZeroMemory(void *a0, s32 a1);/* already declared this way in this TU */
 extern void func_8001C2C4(s32 a0);          /* canonical def: src/800.c:5718 void func_8001C2C4(s32 a0) */
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2); /* already declared this way in this TU */
@@ -7160,7 +7160,7 @@ extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 /* not declared anywhere in the TU */
 extern s32 func_80183D1C(void *);
@@ -7556,7 +7556,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_InitModelObject(s32, s32);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern s32 func_8012D624(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
 extern int rand(void);
 
 
@@ -8486,7 +8486,7 @@ void func_801854C8(void *arg0) {
 
 
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 #define SHARED_FN func_801854FC
 #include "../shared/ov/cls_8c68163eff80.h"
 #undef SHARED_FN
@@ -9165,7 +9165,7 @@ extern void D_801B811C;
 extern void guess_InitModelObject(s32, s32);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 
 void func_80186544(s32 *s0)
 {
@@ -9607,7 +9607,7 @@ void func_80187108(s32 a0)
 
 extern s32 D_801BEE54;
 extern void (*D_801BEE64[])(void);
-extern void func_8012E014(void *a0);
+extern void func_8012E014(Unkstruct_801202A0 *a0);
 extern void func_80187548(s32 a0, s32 a1);
 
 void func_801871D0(void *a0) {
@@ -9873,7 +9873,7 @@ void func_80187714(s32 a0)
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C810(s32 a0, s32 a1);
 extern void func_801870D4(s32 param_1);
 extern void func_801870A0(s32 param_1);

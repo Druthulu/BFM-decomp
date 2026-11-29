@@ -2704,7 +2704,7 @@ extern void (*D_8018DED0[])(void);
 extern void func_8017E758(void *a0);
 extern void func_8017E794(void *a0);
 extern s32 guess_AllocModelObject(void);              /* TU:4202 (return taken via a cast, TU house style) */
-extern void guess_FreeActorDuringSpawn(void *a0);          /* TU:4203 */
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);          /* TU:4203 */
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);            /* TU:2535 */
 extern s32  rand(void);                       /* TU:958 / TU:3187 */
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);            /* fleet modal x1069 */
@@ -2738,7 +2738,7 @@ extern s32 func_8017EBA8(void *a0);
 extern void (*D_8018E12C[])(void);
 extern void func_8017EC5C(void *a0);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8017F0C8(s32 a0, s32 a1);
@@ -2758,7 +2758,7 @@ extern s32 func_80132EF4(s32 a0, s32 a1);
 extern void (*D_8018E258[])(void);
 extern void func_8017F1F8(void *a0);
 extern s32 guess_AllocModelObject(void);              /* TU:3679 house style -- return via a cast */
-extern void guess_FreeActorDuringSpawn(void *a0);          /* TU:3680 */
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);          /* TU:3680 */
 extern void guess_InitModelObject(s32 a0, s32 a1);    /* TU:4375 (TU-authoritative) */
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);    /* TU:3685 (fleet modal x1749) */
 extern void guess_HideObjectModel(u8 *a0);            /* fleet modal x329 */

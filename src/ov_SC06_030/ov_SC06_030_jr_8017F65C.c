@@ -2949,7 +2949,7 @@ void func_8017FBA4(s32 param_1)
 
 extern void (*D_80185DDC[])(void);
 extern u16 D_80126B96;
-extern s32 func_8012D624(s16*, s32, s32);
+extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
 extern void guess_RequestSound(s32, s32);
 
 void func_8017FCF4(void *param_1) {
@@ -3075,7 +3075,7 @@ void func_8017FE9C(s32 a0) {
 
 extern void (*D_80185E24[])(void);
 extern s16 D_80126B9A;
-extern s32 func_8012D624(s16 *a0, s32 a1, s32 a2);
+extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
 extern s32 func_8012B8A4(s16 *a0);
 
 void func_80180058(s16 *param_1) {
@@ -3305,7 +3305,7 @@ void func_801804BC(void *a0) {
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_80143970(s32 a0);
@@ -3415,7 +3415,7 @@ extern u8 D_80185DA0[];
 extern void guess_InitModelObjectKind3(s32, s32);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 
     void func_801807B4(void *a0) {
         s32 v0 = ((s32 (*)(void *))guess_AllocModelObject)(a0);
@@ -3504,7 +3504,7 @@ void func_801809DC(s32 a0)
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 func_80143970(s32 a0);
 
@@ -3549,7 +3549,7 @@ void func_80180B50(s32 a0) {
 
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 func_80143970(s32 a0);
 

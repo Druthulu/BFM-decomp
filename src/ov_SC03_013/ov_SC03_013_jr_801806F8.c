@@ -2773,7 +2773,7 @@ extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
 extern s16 D_80184D2C[];
 extern void func_8017EF34(s32 a0);
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C2C4(s32 a0);
 extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
@@ -2810,7 +2810,7 @@ extern u16 D_80184ECC[];
 extern void func_8017F5A4(void);
 extern void func_8017F5FC(void);
 extern s32 func_8017F7E8(void);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern void (*D_80184F18[])(void *);
 extern void func_8017F664(void *a0);
 extern void func_8001CEC0(s32 a0, void *a1);
@@ -2969,7 +2969,7 @@ extern M2C_UNK D_801A5CF8;
 extern s16 *D_801AD3E4;
 
 extern s32 guess_AllocModelObject(void);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
 void func_80180958(s32 a0) {

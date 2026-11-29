@@ -4563,7 +4563,7 @@ void func_8017EEAC(void *a0) {
 
 extern void func_8017EFE4(s32 a0);
 extern s32 func_8012E544(s32 a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_8017EF50(s32 arg0) {
     u8 *s0;
@@ -4828,7 +4828,7 @@ void func_8017F6A4(void *a0) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s32 func_801823B8(void *a0, s32 a1, void *a2);
     extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
     if (*(s32 *)((s32)a0 + 0xDC) - 10 == ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk38.u) {
         guess_RequestSound(0x894, 2);
@@ -4883,7 +4883,7 @@ void func_8017F874(void *a0) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s32 func_801823B8(void *a0, s32 a1, void *a2);
     extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
     if (*(s32 *)((s32)a0 + 0xDC) - 10 == ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk38.u) {
         guess_RequestSound(0x894, 3);
@@ -4938,7 +4938,7 @@ void func_8017FA44(void *a0) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s32 func_801823B8(void *a0, s32 a1, void *a2);
     extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
     if (*(s32 *)((s32)a0 + 0xDC) - 10 == ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk38.u) {
         guess_RequestSound(0x894, 4);
@@ -4992,7 +4992,7 @@ void func_8017FC14(void *a0) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s32 func_801823B8(void *a0, s32 a1, void *a2);
     extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
     if (*(s32 *)((s32)a0 + 0xDC) - 10 == ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk38.u) {
         guess_RequestSound(0x894, 5);
@@ -5049,7 +5049,7 @@ void func_8017FDE4(void *a0) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s32 func_801823B8(void *a0, s32 a1, void *a2);
     extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
     if (*(s32 *)((s32)a0 + 0xDC) - 10 == ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk38.u) {
         guess_RequestSound(0x894, 6);
@@ -5109,7 +5109,7 @@ void func_8017FF30(s32 param_1) {
 }
 
 
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 
 void func_8017FF80(void *a0) {
@@ -5182,7 +5182,7 @@ void func_801800D8(s32 arg0) {
 
 
 extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 #define SHARED_FN func_8018012C
 #include "../shared/ov/cls_90abd3ea8d74.h"
 #undef SHARED_FN
@@ -5262,7 +5262,7 @@ s32 arg0;
 void func_801802EC(void *param_1) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
     extern void guess_RequestSound(s32 a0, s32 a1);
     extern u8 D_801A10B8[];
 
@@ -5341,7 +5341,7 @@ void func_80180484(s32 arg0) {
 
 
 extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 #define SHARED_FN func_801804D8
 #include "../shared/ov/cls_90abd3ea8d74.h"
 #undef SHARED_FN
@@ -5421,7 +5421,7 @@ void func_801805DC(s32 arg0) {
 void func_80180698(void *param_1) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
     extern void guess_RequestSound(s32 a0, s32 a1);
     extern u8 D_801A10B8[];
 
@@ -5502,7 +5502,7 @@ s32 arg0;
 
 
 extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 #define SHARED_FN func_80180884
 #include "../shared/ov/cls_90abd3ea8d74.h"
 #undef SHARED_FN
@@ -5560,7 +5560,7 @@ void func_80180988(s32 arg0) {
 
 
 extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 #define SHARED_FN func_801809DC
 #include "../shared/ov/cls_90abd3ea8d74.h"
 #undef SHARED_FN
@@ -5613,7 +5613,7 @@ void func_80180AE0(void *a0) {
 
 
 extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 #define SHARED_FN func_80180B34
 #include "../shared/ov/cls_90abd3ea8d74.h"
 #undef SHARED_FN
@@ -5695,7 +5695,7 @@ extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 
 extern s32 guess_GetGameVarByte(s32 arg);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 guess_AllocModelObject(void);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void func_8018227C(void*, void*);
@@ -5737,7 +5737,7 @@ void func_80180E84(s32 a0)
 {
     extern s32 func_801823B8(void *a0, s32 a1, void *a2);
     extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
     s32 s1 = a0;
     s32 s0;
@@ -5796,7 +5796,7 @@ extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 void func_80181050(s32 arg0) {
     extern s32 guess_GetGameVarByte(s32 arg);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
     extern s32 guess_AllocModelObject(void);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
     extern void func_8018227C(void*, void*);
@@ -5836,7 +5836,7 @@ void func_8018112C(s32 a0)
 {
     extern s32 func_801823B8(void *a0, s32 a1, void *a2);
     extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
     s32 s1 = a0;
     s32 s0;
@@ -5894,7 +5894,7 @@ extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 
 extern s32 guess_GetGameVarByte(s32 arg);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 guess_AllocModelObject(void);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void func_8018227C(void*, void*);
@@ -5933,7 +5933,7 @@ void func_801813D4(s32 a0)
 {
     extern s32 func_801823B8(void *a0, s32 a1, void *a2);
     extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
     s32 s1 = a0;
     s32 s0;
@@ -5991,7 +5991,7 @@ extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 
 extern s32 guess_GetGameVarByte(s32 arg);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 guess_AllocModelObject(void);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void func_8018227C(void*, void*);
@@ -6030,7 +6030,7 @@ void func_8018167C(s32 a0)
 {
     extern s32 func_801823B8(void *a0, s32 a1, void *a2);
     extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
     s32 s1 = a0;
     s32 s0;
@@ -6087,7 +6087,7 @@ extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 
 extern s32 guess_GetGameVarByte(s32 arg);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 guess_AllocModelObject(void);
 extern void func_8018227C(void *a0, void *a1);
 extern s32 D_8019A390;
@@ -6123,7 +6123,7 @@ void func_80181928(s32 arg0) {
     s16 temp_v0;
     s16 temp_v1;
     extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
     temp_v0 = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.s - 10;
     ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.s = temp_v0;
@@ -6171,7 +6171,7 @@ extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 
 extern s32 guess_GetGameVarByte(s32 arg);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 guess_AllocModelObject(void);
 extern void func_8018227C(void *a0, void *a1);
 extern s32 D_8019A4D8;
@@ -6206,7 +6206,7 @@ void func_80181B84(s32 arg0) {
     s16 temp_v0;
     s16 temp_v1;
     extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
     temp_v0 = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.s + 10;
     ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.s = temp_v0;
@@ -6277,7 +6277,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 void func_80181D4C(s32 arg0) {
     extern u16 D_80126980[0];
     extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
     extern s32 func_801823B8(void *a0, s32 a1, void *a2);
 
     if (((Unkstruct_801202A0 *)arg0)->blkDC.w[0] - 0xA == D_80126980[0]) {
@@ -6336,7 +6336,7 @@ void func_80181E88(void *a0) {
 void func_80181ED0(s32 arg0) {
     extern u16 D_80126980[0];
     extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
     extern s32 func_801823B8(void *a0, s32 a1, void *a2);
 
     if (((Unkstruct_801202A0 *)arg0)->blkDC.w[0] - 0xA == D_80126980[0]) {
@@ -6398,7 +6398,7 @@ void func_8018200C(s32 arg0) {
 void func_80182054(void *a0) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
     s32 wp = guess_g_ActiveCamera;
 
@@ -6459,7 +6459,7 @@ void func_8018218C(void *a0) {
 void func_801821D4(void *a0) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s32 func_80182334(s32 a0v);
-    extern s32 func_8012C098(void *param_1);
+    extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
     s32 wp = guess_g_ActiveCamera;
 

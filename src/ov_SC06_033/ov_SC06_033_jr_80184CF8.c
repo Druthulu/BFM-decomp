@@ -2743,7 +2743,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern void guess_FreeActorDuringSpawn(void *a0);
+extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8017FAB4(int param_1);
 extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
@@ -2762,7 +2762,7 @@ extern void func_801803B4(s32 a0);
 extern s32 func_801823F0(s32 a0);
 extern void func_80180584(s32 a0);
 extern s32 func_8012C044(s32 a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 func_80143C74(s32 a0, s32 a1);
 extern void func_80180774(s32 a0);
 extern void func_80180A8C(int param_1);
@@ -3336,7 +3336,7 @@ void func_8018595C(s32 a0) {
 
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_8002AC00(s32 a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_8018597C(s32 a0) {
     switch (CAST_SIGN(u16, a0, 0x70) & 0xF) {
@@ -3582,7 +3582,7 @@ extern s32  func_8012B6D4(s16 *a0, s16 *a1);
 extern void func_8012B0B4(unsigned int *p, int a1, int a2);
 extern s32  func_8012CEB0(void *a0, void *a1, s32 a2);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
-extern s32 func_8012C098(void *param_1);
+extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_80185DA8(s32 a0) {
 
@@ -3861,7 +3861,7 @@ void func_801863AC(void *a0) {
 
 void func_801863E8(void *a0) {
     extern s32 guess_AllocModelObject(void);
-    extern void guess_FreeActorDuringSpawn(void *a0);
+    extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
     extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
