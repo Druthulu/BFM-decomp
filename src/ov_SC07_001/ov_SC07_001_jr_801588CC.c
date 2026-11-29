@@ -1480,7 +1480,7 @@ extern void func_80159A20(unsigned char *param_1);
 extern void (*D_80183C6C[])(unsigned char *);
 
 extern void func_80150B28(int param_1);
-extern void func_80158638(unsigned char *);
+extern void func_80158638(Unkstruct_80126B58 *a0);
 extern void func_8015126C(unsigned short *);
 extern void func_8014900C(int *a0);
 

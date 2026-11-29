@@ -12,7 +12,7 @@ extern void func_8014BB0C(void);
 extern void func_8014BDC8(void);
 extern void func_8014B2A8(void);
 extern s32 guess_OpenTextWindow(s32 a0);
-void func_80158638(void *a0) {
+void func_80158638(Unkstruct_80126B58 *a0) {
     extern u8 D_800B9A64;
     extern s16 g_PlayerHp;
     extern u8 D_800B9A17;
@@ -21,16 +21,16 @@ void func_80158638(void *a0) {
     if (D_800B9A64 != 0) {
         return;
     }
-    if (*(s32 *)((s32)a0 + 0x44) & 0x10) {
+    if (a0->unk44.s & 0x10) {
         return;
     }
-    if (*(u16 *)((s32)a0 + 0) == 0x1A) {
+    if (a0->unk0 == 0x1A) {
         return;
     }
-    if (*(u16 *)((s32)a0 + 0) == 0x1E) {
+    if (a0->unk0 == 0x1E) {
         return;
     }
-    v1 = *(s32 *)((s32)a0 + 0x1F8);
+    v1 = a0->unk1F8.s;
     if (v1 != 0 && (v1 & 0x08000000) == 0) {
         return;
     }
@@ -47,7 +47,7 @@ void func_80158638(void *a0) {
         func_8014BB0C();
         func_8014BDC8();
         func_8014B2A8();
-        *(s32 *)((s32)a0 + 0x198) = guess_OpenTextWindow((s32)&D_80110EC0);
+        a0->unk198 = guess_OpenTextWindow((s32)&D_80110EC0);
         D_800B9A17 = 1;
     } else {
         func_801599A4(a0);
