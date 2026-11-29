@@ -10958,6 +10958,8 @@ def t_split(keys, edits):
 T_WIDE_FILES = 300            # T22.c9: measured on c8's replan: name units 964-2,028 files, decl-wide param units 1,392-2,184
 T_PLAN_PSS_CAP_MB = 20000     # T22.c9: planning PSS cap (parent + plan jobs) on the 31 GB box
 T_PLAN_EST_MB = dict(wide=1500, narrow=1500)   # T22.c9: a lane's job estimate before one of its jobs ends (measured: 0.8-1.46 GB private)
+T_PLAN_MARGIN_MB = 3000       # T22.c15: MemAvailable kept free after the running jobs' reserved growth and the new job's estimate
+T_PLAN_MEM = RUN / "plan_mem.json"   # T22.c15: {in_key: private MB} of the last plan job of each key (an estimate cache; rebuilt when absent)
 _T_WIDTH = {}                 # T22.c9: in_key -> the widest file set a plan of it touched this run (name unit: inf)
 _T_KEY_TYPE = {}              # T22.c9: a --type-batch line's own `\t--type T` per key (else the global --type)
 
@@ -10977,17 +10979,38 @@ def t_lanes(heads, width, cap=T_WIDE_FILES):
     return w, [h for h in heads if all(h is not x for x in w)]
 
 
-def t_plan_next(nw, nn, inflight, j, pss, est, cap=T_PLAN_PSS_CAP_MB):
+def t_plan_next(nw, nn, inflight, j, pss, est, cap=T_PLAN_PSS_CAP_MB, avail=None, reserve=0, margin=T_PLAN_MARGIN_MB):
     """(pure, T22.c9) The lane whose next plan job starts now ("wide" | "narrow") or None. nw / nn: jobs queued per lane; inflight:
-    {lane: n}. At most j in flight, the wide lane one at a time (it goes first); a job starts only when pss (MB now) + est[lane] (the
-    lane's observed peak) <= cap, or when nothing is in flight (progress)."""
+    {lane: n}. At most j in flight, the wide lane first; a job starts only when pss (MB now, running jobs at max(PSS, estimate)) +
+    est[lane] (the lane's next job's estimate) <= cap and (T22.c15) avail (MemAvailable MB, None = unknown) - reserve (the running
+    jobs' growth still to come) - est[lane] >= margin, or when nothing is in flight (progress). T22.c15: wide jobs run concurrently
+    (was: one at a time — 134 of 154 wide plans ran alone, plan occupancy 10%)."""
     n = inflight["wide"] + inflight["narrow"]
     if n >= j:
         return None
     for lane, q in (("wide", nw), ("narrow", nn)):
-        if q and not (lane == "wide" and inflight["wide"]) and (n == 0 or pss + est[lane] <= cap):
+        if q and (n == 0 or (pss + est[lane] <= cap and (avail is None or avail - reserve - est[lane] >= margin))):
             return lane
     return None
+
+
+def _t_avail():
+    """(MB) MemAvailable from /proc/meminfo; None when unreadable (the PSS cap alone then)."""
+    try:
+        with open("/proc/meminfo") as f:
+            m = re.search(r"^MemAvailable:\s+(\d+)", f.read(), re.M)
+    except OSError:
+        return None
+    return int(m.group(1)) // 1024 if m else None
+
+
+def t_plan_mem_load():
+    """(T22.c15) {in_key: private MB} measured by earlier plan jobs (a dry run's, then --write's) — a key's own estimate; {} when absent
+    (the lane peak then: rebuilt by the next plan phase)."""
+    try:
+        return json.loads(T_PLAN_MEM.read_text())
+    except (OSError, ValueError):
+        return {}
 
 
 def _t_mem(pid="self"):
@@ -11030,19 +11053,29 @@ def _t_texts(d):
 
 def t_plan_phase(jobs_, jobs, ctx, S, dry=False):
     """T22.c9: the plan phase's jobs (_t_plan_job args, in head order) -> their results in order: one fork per job, t_lanes +
-    t_plan_next (wide lane serial, PSS cap); a job's width and private peak feed _T_WIDTH and the lane estimate. S: the run's counters."""
+    t_plan_next (PSS cap, MemAvailable; T22.c15: wide jobs concurrent, was serial); a job's width and private peak feed _T_WIDTH, the lane
+    estimate and (T22.c15) T_PLAN_MEM, the key's own estimate next time. S: the run's counters."""
     from multiprocessing.connection import wait as cwait
+    global _inc, _tu_headers
+    if JUDGE_STUB is None:      # T22.c15: the include graph built once here at the phase's disk state, shared copy-on-write by every fork
+        recipes()               # (was: each fork built dl.includers() itself, 97% of a wide plan's 23 s, then dropped it at exit)
+        _inc, _tu_headers = dl.includers(), None
+        headers_of("")
     heads = [(i, a[0]) for i, a in enumerate(jobs_)]
     wide, narrow = t_lanes(heads, _T_WIDTH)
     q = dict(wide=collections.deque(i for i, _ in wide), narrow=collections.deque(i for i, _ in narrow))
     est = {k: S["est " + k] or T_PLAN_EST_MB[k] for k in T_PLAN_EST_MB}   # a lane's observed peak, else the starting guess
+    mem = t_plan_mem_load()                                             # T22.c15: a key's own measured private MB (dry run, earlier round)
+    job_est = lambda i, ln: (max(mem[k] for k in jobs_[i][0]) if all(k in mem for k in jobs_[i][0]) else est[ln])
     out, run, infl = [None] * len(jobs_), {}, collections.Counter(wide=0, narrow=0)
     while q["wide"] or q["narrow"] or run:
-        par, kids = _t_mem()[0], [(_t_mem(p.pid)[0], ln) for _, p, ln in run.values()]
+        par, kids = _t_mem()[0], [(_t_mem(p.pid)[0], e) for _, p, _, e in run.values()]
         S["pss peak"] = max(S["pss peak"], par + sum(x for x, _ in kids))
-        pss = par + sum(max(x, est[ln]) for x, ln in kids)            # a running job's growth reserved: the lane's peak (or its PSS)
+        pss = par + sum(max(x, e) for x, e in kids)                    # a running job's growth reserved: its estimate (or its PSS)
+        reserve, avail = sum(max(0, e - x) for x, e in kids), _t_avail()
         while True:
-            lane = t_plan_next(len(q["wide"]), len(q["narrow"]), infl, jobs, pss, est)
+            nxt = {ln: job_est(q[ln][0], ln) if q[ln] else 0 for ln in q}
+            lane = t_plan_next(len(q["wide"]), len(q["narrow"]), infl, jobs, pss, nxt, avail=avail, reserve=reserve)
             if lane is None:
                 break
             i = q[lane].popleft()
@@ -11050,12 +11083,14 @@ def t_plan_phase(jobs_, jobs, ctx, S, dry=False):
             p = ctx.Process(target=_t_plan_child, args=(jobs_[i], w, dry), daemon=True)
             p.start()
             w.close()
-            run[r] = (i, p, lane)
+            run[r] = (i, p, lane, nxt[lane])
             infl[lane] += 1
             S["lane " + lane] += 1
-            pss += est[lane]
+            pss += nxt[lane]
+            reserve += nxt[lane]
+            S["wide in flight peak"] = max(S["wide in flight peak"], infl["wide"])
         for r in cwait(list(run), timeout=1.0):
-            i, p, lane = run.pop(r)
+            i, p, lane, _ = run.pop(r)
             infl[lane] -= 1
             try:
                 res = r.recv()
@@ -11064,7 +11099,7 @@ def t_plan_phase(jobs_, jobs, ctx, S, dry=False):
             r.close()
             p.join()
             if res[0] == "error":
-                for _, p2, _ in run.values():
+                for _, p2, _, _ in run.values():
                     p2.kill()
                 raise SystemExit(f"type_groups: plan job {jobs_[i][0][0]}: {res[1]}")
             plans, files, dt, priv = res
@@ -11072,6 +11107,7 @@ def t_plan_phase(jobs_, jobs, ctx, S, dry=False):
             nu = any(e[0] == "name unit" for P in plans for e in P.get("edits", ()) if isinstance(e, tuple))
             for k in jobs_[i][0]:
                 _T_WIDTH[k] = max(_T_WIDTH.get(k, 0), float("inf") if nu else nf)
+                mem[k] = priv
             kind = "wide" if nu or nf > T_WIDE_FILES else "narrow"
             est[kind] = max(est[kind], priv)
             S["est " + kind] = est[kind]
@@ -11080,6 +11116,10 @@ def t_plan_phase(jobs_, jobs, ctx, S, dry=False):
                 print(f"group: plan {jobs_[i][0][0]} ({lane} lane): {nf} files{', name unit' if nu else ''}, private {priv} MB, {dt:.0f} s; "
                       f"parent PSS {_t_mem()[0]} MB, in flight {len(run)}", flush=True)
             out[i] = (plans, files, dt)
+    if JUDGE_STUB is None and mem:                                      # T22.c15: the next plan phase's (and run's) own estimates
+        tmp = T_PLAN_MEM.with_suffix(".tmp")
+        tmp.write_text(json.dumps(mem, sort_keys=True))
+        os.replace(tmp, T_PLAN_MEM)
     return out
 
 
@@ -11168,7 +11208,7 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
         S["warm"] += time.time() - t0
         jobs_ = [(keys, gbase[g], override, allkeys) for g, keys in heads]
         if jobs > 1 and len(jobs_) > 1:
-            planned = t_plan_phase(jobs_, jobs, ctx, S, not write)             # T22.c9: a fork per job, wide lane serial, PSS cap (was a pool)
+            planned = t_plan_phase(jobs_, jobs, ctx, S, not write)             # T22.c9: a fork per job, PSS cap (was a pool); T22.c15: wide concurrent by MemAvailable
         else:
             planned = [_t_plan_job(x) for x in jobs_]
         gc.unfreeze()
@@ -11309,7 +11349,8 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
     print("group: verdicts " + ", ".join(f"{k[2:]} {n}" for k, n in sorted(S.items()) if k.startswith("v ")))
     if S["lane wide"] + S["lane narrow"]:
         print(f"group: plan memory: PSS peak {S['pss peak']} MB (cap {T_PLAN_PSS_CAP_MB}); job private peak {S['priv peak']} MB "
-              f"(wide {S['est wide']}, narrow {S['est narrow']}); jobs wide lane {S['lane wide']}, narrow {S['lane narrow']}")
+              f"(wide {S['est wide']}, narrow {S['est narrow']}); jobs wide lane {S['lane wide']}, narrow {S['lane narrow']}; "
+              f"wide in flight peak {S['wide in flight peak']}")
     return rc
 
 
@@ -11699,11 +11740,19 @@ def type_selftest(ok):
            _t_texts({"a.c": zlib.compress(zs.encode("utf-8", "surrogateescape"), 1), "b.c": "t"}) == {"a.c": zs, "b.c": "t"})
         E = dict(wide=5000, narrow=1000)
         C = lambda w=0, n=0: collections.Counter(wide=w, narrow=n)
-        ok("T plan admission: wide lane first and one at a time, at most j, a job only under the PSS cap unless nothing is in flight",
-           t_plan_next(2, 3, C(), 4, 0, E, 20000) == "wide" and t_plan_next(2, 3, C(w=1), 4, 3000, E, 20000) == "narrow"
-           and t_plan_next(2, 0, C(w=1), 4, 3000, E, 20000) is None and t_plan_next(0, 3, C(n=4), 4, 0, E, 20000) is None
+        ok("T plan admission: wide lane first, at most j, a job only under the PSS cap unless nothing is in flight",
+           t_plan_next(2, 3, C(), 4, 0, E, 20000) == "wide" and t_plan_next(2, 3, C(w=1), 4, 16000, E, 20000) == "narrow"
+           and t_plan_next(2, 0, C(w=1), 4, 16000, E, 20000) is None and t_plan_next(0, 3, C(n=4), 4, 0, E, 20000) is None
            and t_plan_next(1, 3, C(n=2), 4, 16000, E, 20000) == "narrow" and t_plan_next(1, 3, C(n=2), 4, 19500, E, 20000) is None
            and t_plan_next(1, 0, C(), 4, 25000, E, 20000) == "wide")
+        # T22.c15: wide jobs concurrent, admitted by MemAvailable - reserved growth - the job's estimate >= margin (3000)
+        ok("T plan admission: a second and third wide job start while memory allows; MemAvailable and reserved growth refuse one",
+           t_plan_next(3, 0, C(w=1), 16, 3000, E, 20000, avail=20000, reserve=4000) == "wide"
+           and t_plan_next(3, 0, C(w=2), 16, 8000, E, 20000, avail=20000, reserve=8000) == "wide"
+           and t_plan_next(3, 0, C(w=2), 16, 8000, E, 20000, avail=20000, reserve=12500) is None
+           and t_plan_next(3, 0, C(w=2), 16, 8000, E, 20000, avail=7900, reserve=0) is None
+           and t_plan_next(3, 0, C(), 16, 0, E, 20000, avail=100, reserve=0) == "wide"
+           and t_plan_next(3, 0, C(w=1), 16, 3000, E, 20000, avail=None) == "wide")
         # g1: one group judged IDENTICAL as a unit (-j 2: the judge in a worker): every key written in order, one row per key, ONE judge
         tp.write_text(TU); tp2.write_text(TU2); hp.write_text(H)
         _canon = canon_fx
