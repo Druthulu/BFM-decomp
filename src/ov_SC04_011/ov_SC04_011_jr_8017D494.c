@@ -5668,7 +5668,7 @@ void func_8018214C(s32 a0, s32 a1) {
     extern u16 D_801EFD40;
     extern u8 D_80194C14[];
     extern void func_80184CCC(s32 a0, s32 a1);
-    extern void func_80132EC4(s32 a0, s32 a1);
+    extern void func_80132EC4(M8_801312D0 *a0, s16 a1);
     extern struct { s32 f0; s32 f1; s32 f2; } D_801944E8[];
 
     s32 s0 = a0;
@@ -6255,7 +6255,7 @@ L_end:
 
 #include "common.h"
 
-extern void func_80132EC4(s32 a0, s32 a1);
+extern void func_80132EC4(M8_801312D0 *a0, s16 a1);
 extern void func_8018637C(s32 arg0, s32 arg1);
 extern void func_80186EBC(void *a0);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);

@@ -2806,7 +2806,7 @@ extern void func_80183768(void *a0, s32 a1, s32 a2);
 extern s32 D_801BA5A0;
 extern void func_8018383C(s32 a0, s32 a1);
 extern s32 *D_80126B90;
-extern s32 func_8013361C(s16 *a0, s16 *a1, s16 *a2, s16 *a3);
+extern s32 func_8013361C(Unkstruct_80135EB0 *a0, Unkstruct_80135EB0 *a1, SVECTOR *a2, SVECTOR *a3);
 extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 extern s32 func_8018388C(void *a0, s32 a1);
 extern s32 func_80183A64(s32 *a0, s32 a1, s32 a2);

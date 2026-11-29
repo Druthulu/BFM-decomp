@@ -2,21 +2,21 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 guess_CallActorEventHandler(int);
 extern s32 func_80133784(s32 a0, void *a1, s32 a2);
-void func_80130A18(u8 *a0) {
+void func_80130A18(Unkstruct_801202A0 *a0) {
     s16 b1[4];
     s16 b2[4];
-    *(u16 *)(a0 + 0x5C) = *(u16 *)(a0 + 0x5C) & 0xFFFE;
+    a0->unk5C.u = a0->unk5C.u & 0xFFFE;
     if (((s32 (*)(int, int))guess_CallActorEventHandler)((int)a0, 0x34) != 0) {
         return;
     }
-    b1[0] = *(u16 *)(a0 + 6);
-    b1[1] = *(u16 *)(a0 + 0xA) - 0x10;
-    b1[2] = *(u16 *)(a0 + 0xE);
-    b2[0] = *(u16 *)(a0 + 6);
-    b2[1] = *(u16 *)(a0 + 0xA) + 8;
-    b2[2] = *(u16 *)(a0 + 0xE);
+    b1[0] = a0->unk4.i.hi.u;
+    b1[1] = a0->unk8.i.hi.u - 0x10;
+    b1[2] = a0->unkC.i.hi.u;
+    b2[0] = a0->unk4.i.hi.u;
+    b2[1] = a0->unk8.i.hi.u + 8;
+    b2[2] = a0->unkC.i.hi.u;
     if ((func_80133784(0x11, b1, (s32)b2) & 0x6000) != 0) {
-        *(s8 *)(a0 + 0xC1) = 0x11;
-        *(s16 *)(a0 + 0xAC) = 0x78;
+        a0->unkC1.s = 0x11;
+        *(s16 *)((u8 *)a0 + 0xAC) = 0x78;
     }
 }

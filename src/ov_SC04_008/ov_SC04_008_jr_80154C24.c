@@ -671,7 +671,7 @@ extern s32 guess_g_MainCameraRefPointY; // Names ledger: config/names.tsv guess_
 extern u8 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 func_80021174(s32 a0, s32 a1);
 extern s32 func_8015094C(s32 param_1);
-extern void func_80150B28(int param_1);
+extern void func_80150B28(Unkstruct_80126B58 *param_1);
 extern void func_80150B9C(void);
 extern s32 func_80151184(s32 a0, s32 a1, s32 a2);
 extern s32 func_80150BA4(s32 a0);

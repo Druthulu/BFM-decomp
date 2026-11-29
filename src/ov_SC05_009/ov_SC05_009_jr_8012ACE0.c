@@ -893,7 +893,7 @@ extern void func_80131170(s32 a0, s32 a1, s32 a2);
 
 #include "../shared/ov/func_80130740.h"
 
-extern void func_801312D0(s32 param_1, M8_801312D0 *param_2);
+extern void func_801312D0(Unkstruct_801202A0 *param_1, M8_801312D0 *param_2);
 #include "../shared/ov/func_801307B0.h"
 
 #include "../shared/ov/func_80130858.h"

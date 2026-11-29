@@ -263,7 +263,7 @@ void func_801862F0(void * arg0) {
 
 extern void *D_801959EC[];
 extern void *D_801959F0[];
-extern void func_80132EC4(void *a0, s16 a1);
+extern void func_80132EC4(M8_801312D0 *a0, s16 a1);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
 
 void func_80186304(param_1, param_2, param_3)
