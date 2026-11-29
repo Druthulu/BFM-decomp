@@ -3,9 +3,9 @@
 extern s32 guess_g_CurrentEvent; // Names ledger: config/names.tsv guess_g_CurrentEvent
 extern void func_801599A4(void *a0);
 extern void func_8015FA78(s32 *a0);
-s32 func_80161B18(void *a0) {
+s32 func_80161B18(Unkstruct_80126B58 *a0) {
     if ((guess_g_CurrentEvent & 0x80FFFFFF) != 0) return 0;
-    if (*(s32 *)((u8 *)a0 + 0x44) & 0x10) {
+    if (a0->unk44.s & 0x10) {
         func_801599A4(a0);
         func_8015FA78((s32 *)a0);
         return 1;

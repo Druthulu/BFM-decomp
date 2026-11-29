@@ -1074,7 +1074,7 @@ extern void func_80158AB4(void *a0);
 extern void func_8016F264(void);
 extern void func_80165840(void);
 extern void func_801658DC(void);
-extern void func_80165A78(s32);
+extern void func_80165A78(Unkstruct_80126B58 *arg0);
 extern void func_80158AE4(void * a0);
 extern M2C_UNK D_800D58D8;
 extern void func_80158BB0(void *arg0);
@@ -1162,10 +1162,10 @@ extern void func_80159BE4(s32 arg0);
 
 /* $v0 at exit: result of 0x800CCCC0 or result of guess_EnterJumpState or result of guess_StartSquareAction or result of guess_StartTriangleAction or result of func_80149FA8 or result of func_8014A830 or result of func_8015A230 or result of guess_EnterState11 or result of func_80161208 or result of func_80161B18 or result of func_80161B84 or result of guess_TryStartCircleAction or result of func_80172590; no byte-neutral return: `return 0;` moved `bnez v0,<func_80159C84+0x530>` at +0x64, ov_SC01_001 objdump */
 s32 func_80159C84(s32 p) {
-    extern s32 func_80161B18(void *a0);
+    extern s32 func_80161B18(Unkstruct_80126B58 *a0);
     extern s32 func_80161B84(void *a0);
     extern int guess_TryStartCircleAction(void *a0);
-    extern s32 func_801619A4(s32 *a0);
+    extern s32 func_801619A4(Unkstruct_80126B58 *a0);
     extern s32 func_8014A738(Unkstruct_80126B58 *arg0);
     extern void func_800CCCC0(u8 *a0);
     extern void func_8015A230(s32 *a0);

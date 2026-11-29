@@ -7,7 +7,7 @@ extern void func_8016F264(void);
 extern void func_80165840(void);
 extern void func_801658DC(void);
 extern s32 func_80165A20(s32 a0);
-extern void func_80165A78(s32);
+extern void func_80165A78(Unkstruct_80126B58 *arg0);
 extern void func_8014BF48(void);
 extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
 extern void func_8014B160(s32 a0);

@@ -80,7 +80,7 @@ void func_800CB0C8(void *a0) {
     extern s32 D_800CC580;
     extern void func_800CB1A0(void);
     extern s32 func_80161208(void *a0);
-    extern void func_80165A78(s32 a0);
+    extern void func_80165A78(Unkstruct_80126B58 *a0);
     extern void func_80159B3C(void *a0);
     extern s32 func_800CB170(s32 a0);
     s32 v0;

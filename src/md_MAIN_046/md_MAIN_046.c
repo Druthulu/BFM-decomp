@@ -516,7 +516,7 @@ extern s16 D_800CE8D4;
 extern void (*D_800CE080[])(void);
 extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
 extern void func_8014ACC0(Unkstruct_80126B58 *a0, s32 a1);
-extern s32 func_80161A30(s32 a0);
+extern s32 func_80161A30(Unkstruct_80126B58 *a0);
 extern void guess_FreeObjectAndSubObject_26(void);
 
 void func_800CD708(s32 param_1)
@@ -655,7 +655,7 @@ void func_800CDA44(s32 *a0) {
 }
 
 
-extern s32 func_80161A30(s32 a0);
+extern s32 func_80161A30(Unkstruct_80126B58 *a0);
 extern void (*D_800CE0AC[])(void);
 extern void guess_FreeObjectAndSubObject_27(void);
 
@@ -767,7 +767,7 @@ void func_800CDCA8(void *arg0) {
 }
 
 
-extern s32 func_80161A30(s32 a0);
+extern s32 func_80161A30(Unkstruct_80126B58 *a0);
 extern void (*D_800CE0C0[])(void);
 extern void guess_FreeObjectAndSubObject_28(void);
 

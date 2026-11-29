@@ -1058,7 +1058,7 @@ extern void func_80158AB4(void *a0);
 extern void func_8016F264(void);
 extern void func_80165840(void);
 extern void func_801658DC(void);
-extern void func_80165A78(s32);
+extern void func_80165A78(Unkstruct_80126B58 *arg0);
 extern void func_80158AE4(void * a0);
 extern M2C_UNK D_800D58D8;
 extern void func_80158BB0(void *arg0);
@@ -1158,8 +1158,8 @@ extern void (*D_801812B8[])(void);
 extern void func_8015ADB0(s32);
 extern void func_8015AD78(s32 a0);
 extern void func_8015ADB0(s32 arg0);
-extern s32 func_80161A60(s32 a0);
-extern s32 func_801619A4(s32 *a0);
+extern s32 func_80161A60(Unkstruct_80126B58 *a0);
+extern s32 func_801619A4(Unkstruct_80126B58 *a0);
 extern s32 func_80149C08(s32 a0);
 extern s32 func_8015B6F4(s32 a0);
 extern s32 func_8015B7B4(s32 a0);
@@ -1208,7 +1208,7 @@ extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_Frame
 extern s32 func_80149FB0(s32 a0);
 extern s32 guess_IsConfirmPressed(Unkstruct_80126B58 *a0);
 extern void guess_EnterJumpState(void);
-extern s32 func_801619A4(s32*);
+extern s32 func_801619A4(Unkstruct_80126B58 *a0);
 extern s32 guess_IsSquarePressed(s32*);
 extern void guess_StartSquareAction(s32*);
 extern s32 guess_IsTrianglePressed(s32*);
@@ -1258,7 +1258,7 @@ extern void (*D_801812EC[])(void);
 // @class: struct
 // @unstuck(P36): none — MATCH (match_one 88/88); fn-ptr-array dispatch, top-level if/else needed branch-polarity invert (small block falls through, big block at L854)
 
-extern s32 func_80161B18(void *a0);
+extern s32 func_80161B18(Unkstruct_80126B58 *a0);
 extern s32 func_80161B84(void *a0);
 extern s32 guess_IsConfirmPressed(Unkstruct_80126B58 *a0);
 extern u16 guess_GetPadHeld(Unkstruct_80126B58 *a0);
@@ -1305,7 +1305,7 @@ extern void func_80161C24(s32, s32);
 
 
 extern s32 func_80149FB0(s32 a0);
-extern s32 func_80161B18(void *a0);
+extern s32 func_80161B18(Unkstruct_80126B58 *a0);
 extern s32 func_80161B84(void *a0);
 extern s32 guess_IsConfirmPressed(Unkstruct_80126B58 *a0);
 extern u16 guess_GetPadHeld(Unkstruct_80126B58 *a0);
@@ -1476,7 +1476,7 @@ extern void guess_SetTexAnim(s32 a0, s32 a1);
 // @class: loose-typing
 // @unstuck(P36): none — MATCH (field 0xb8 compared as u16 == 0x8000, not s16 == -0x8000)
 
-extern s32 func_80161B18(void *a0);
+extern s32 func_80161B18(Unkstruct_80126B58 *a0);
 extern s32 func_80161B84(void *a0);
 extern void guess_SetTexAnim(int, int);
 extern s32 func_80161208(void *a0);
@@ -1491,7 +1491,7 @@ extern unsigned char D_801813A4[];
 
 
 extern int func_80148AFC(void*);
-extern s32 func_80161B18(void *);
+extern s32 func_80161B18(Unkstruct_80126B58 *a0);
 extern s32 func_80161B84(void *);
 extern u16 guess_GetPadPressed(s32*);
 extern u8 func_8014BEF8(void);
@@ -1642,7 +1642,7 @@ extern void func_8015E4B0(s32 a0);
 
 
 extern void func_8015E40C(s32 a0);
-extern s32 func_80161B18(void *a0);
+extern s32 func_80161B18(Unkstruct_80126B58 *a0);
 extern s32 func_80161B84(void *a0);
 extern s32 func_80161208(void *a0);
 extern void func_8015E5B0(u8*);
@@ -3133,7 +3133,7 @@ extern void (*D_801816D4[])(void);
 extern s32 func_80146578(void);
 extern void func_8001CD50(s32 a0, s32 a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
-extern void func_80164DD0(s32 a0);
+extern void func_80164DD0(Ent_80164930_80164930 *a0);
 extern void guess_NextStep(void *a0);
 extern void guess_FreeObjectAndSubObject(void);
 
@@ -3289,7 +3289,7 @@ void func_80165140(s32 param_1) {
 // @class: schedule
 // @unstuck(P36): none — MATCH (pins $s2/$s1/$s0 + zero-code barrier hoists $a0 copy into beqz delay slot)
 
-extern void func_80165240(void *param_1, void *param_2, void *param_3);
+extern void func_80165240(void *param_1, void *param_2, CVECTOR *param_3);
 extern s32 D_80190E98;
 
 void func_801651B8(void * param_1)

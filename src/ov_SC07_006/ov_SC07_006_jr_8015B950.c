@@ -1929,7 +1929,7 @@ extern void func_80158AB4(void *a0);
 extern void func_8016F264(void);
 extern void func_80165840(void);
 extern void func_801658DC(void);
-extern void func_80165A78(s32);
+extern void func_80165A78(Unkstruct_80126B58 *arg0);
 extern void func_80158AE4(void * a0);
 extern void func_80158BB0(void *arg0);
 extern s32 func_80159404(s32 a0, s32 a1);
@@ -2123,8 +2123,8 @@ extern s32 func_8015AE2C(s32);
  */
 extern s32 D_8011F9C4;
 
-extern s32 func_80161B18(void *a0);
-extern s32 func_801619A4(s32*);
+extern s32 func_80161B18(Unkstruct_80126B58 *a0);
+extern s32 func_801619A4(Unkstruct_80126B58 *a0);
 extern s32 guess_IsSquarePressed(s32*);
 extern void guess_StartSquareAction(s32*);
 extern s32 guess_IsTrianglePressed(s32*);

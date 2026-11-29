@@ -14,11 +14,11 @@ void func_8015126C(u16 *p)
     extern s32 func_801619D0(void *a0);
     extern s32 func_80151880(s32 a0);
     extern void func_800CCF68(void *);
-    extern s32 func_80161A00(s32 a0);
+    extern s32 func_80161A00(Unkstruct_80126B58 *a0);
     extern s32 func_801518D8(s32 a0);
     extern void func_800CCF58(void *);
-    extern s32 func_80161A30(s32 a0);
-    extern s32 func_80161A60(s32 a0);
+    extern s32 func_80161A30(Unkstruct_80126B58 *a0);
+    extern s32 func_80161A60(Unkstruct_80126B58 *a0);
     extern void func_801599A4(void *);
     extern void func_801607B8(s32 *a0);
     extern void guess_ClearHideRequest221(Unkstruct_80126B58 *a0);

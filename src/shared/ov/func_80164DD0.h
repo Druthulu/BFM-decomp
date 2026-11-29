@@ -3,12 +3,12 @@
 extern void guess_GetPlayerFramePointsB(s32 a0, s32 a1);
 extern void func_80015954(s32 a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
-void func_80164DD0(s32 a0) {
+void func_80164DD0(Ent_80164930_80164930 *a0) {
     s32 sp10[2];
     s32 sp18[2];
-    s32 s2 = *(s32 *)(a0 + 0x4C);
+    s32 s2 = a0->unk4C.val;
     guess_GetPlayerFramePointsB((s32)sp10, (s32)sp18);
-    func_80015954((s32)sp10, a0 + 4);
-    guess_TransformPosByObjMatrix(s2, a0 + 4);
-    *(s16 *)(a0 + 0xA) = *(u16 *)(a0 + 0xA) - 0x40;
+    func_80015954((s32)sp10, (u8 *)a0 + 4);
+    guess_TransformPosByObjMatrix(s2, (u8 *)a0 + 4);
+    a0->unk8.i.hi.s = a0->unk8.i.hi.u - 0x40;
 }

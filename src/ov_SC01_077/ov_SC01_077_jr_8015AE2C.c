@@ -1113,7 +1113,7 @@ extern void func_80158AB4(void *a0);
 extern void func_8016F264(void);
 extern void func_80165840(void);
 extern void func_801658DC(void);
-extern void func_80165A78(s32);
+extern void func_80165A78(Unkstruct_80126B58 *arg0);
 extern void func_80158AE4(void * a0);
 extern M2C_UNK D_800D58D8;
 extern void func_80158BB0(void *arg0);
@@ -1236,10 +1236,10 @@ extern void func_8015ADB0(s32 arg0);
  * object emits exactly 28 B; the pad must stay in the raw post-carve data piece.
  */
 extern void (*D_801891B8[])(void *);
-extern s32 func_80161A60(s32 a0);
+extern s32 func_80161A60(Unkstruct_80126B58 *a0);
 extern u16 guess_GetPadHeld(Unkstruct_80126B58 *a0);
 extern s32 func_80149FB0(s32 a0);
-extern s32 func_801619A4(s32 *a0);
+extern s32 func_801619A4(Unkstruct_80126B58 *a0);
 extern s32 func_80149C08(s32 a0);
 extern void func_801577C8(s32 arg0);
 extern s32 func_8015B6F4(s32 a0);
@@ -1654,8 +1654,8 @@ extern void (*D_801891B8[])(void *);
 extern s32 D_8011F9C4;
 extern s32 D_8018914C;
 
-extern s32 func_80161B18(void *a0);
-extern s32 func_801619A4(s32*);
+extern s32 func_80161B18(Unkstruct_80126B58 *a0);
+extern s32 func_801619A4(Unkstruct_80126B58 *a0);
 extern s32 guess_IsSquarePressed(s32*);
 extern void guess_StartSquareAction(s32*);
 extern s32 guess_IsTrianglePressed(s32*);
