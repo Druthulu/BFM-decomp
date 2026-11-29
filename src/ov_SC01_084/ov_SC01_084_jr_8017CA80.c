@@ -3466,7 +3466,7 @@ extern s16 D_8018A6D6;
 extern u8 D_8018A6C8[];
 
 extern void func_8012B0B4(u32 *a0, s32 a1, s32 a2);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 func_8012B77C(void *a0, s32 a1, void *a2);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
@@ -3677,7 +3677,7 @@ extern s32 D_8018A6F8;
 extern s32 D_8018A704;
 extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);

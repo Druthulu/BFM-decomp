@@ -2726,7 +2726,7 @@ void func_8017FCB0(void *a0) {
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern unsigned char D_801A6F44;
 extern unsigned char D_8018E6EC;
 
@@ -2751,7 +2751,7 @@ void func_8017FD80(int param_1) {
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 
 extern unsigned char D_801A6F44;
 extern unsigned char D_8018E6EC;
@@ -2781,7 +2781,7 @@ void func_8017FDE8(int param_1)
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
 extern unsigned char D_801A6F44;
@@ -2950,7 +2950,7 @@ extern s32 func_8012CBA4(s32);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_801803B0(int arg0);
 extern int rand(void);

@@ -4581,7 +4581,7 @@ void func_8017F3E4(void *a0) {
  */
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32  func_8012B77C(s32 out, s32 from, s32 to);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 
 /* stride-8 per-index table; only halfwords +0x0/+0x2/+0x4 of each row are read here. Kept
  * as a raw s16 table (not an array-of-struct) and indexed through a POINTER computed once
@@ -6049,7 +6049,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern void func_8001C924(s32 a0, void *a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 
 // @class: straight-derive
@@ -6155,7 +6155,7 @@ void func_80181A1C(void *a0) {
 
 
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
-extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 func_8012BD3C(s32 a0, s32 a1, s32 a2);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
@@ -6192,7 +6192,7 @@ void func_80181AE0(s32 a0) {
 
 
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
-extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 func_8012BDBC(s32 a0, s32 a1);
 extern s32 func_801829B0(s32 a0);
@@ -6238,7 +6238,7 @@ void func_80181C98(s32 a0)
 
 
 
-extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8012BD3C(s32 a0, s32 a1, s32 a2);
 extern s32 func_801827A0(s32 a0);
@@ -6329,7 +6329,7 @@ void func_80181E08(void *a0) {
 
 void func_80181EC0(s32 a0)
 {
-    extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+    extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 
     if (CAST_SIGN(u32, a0, 0xDC) & 8) {
@@ -7233,7 +7233,7 @@ void func_80182FB4(s32 param_1)
 
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 rsin(s32 a0);
-extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 
 void func_8018330C(s32 param_1)
 {

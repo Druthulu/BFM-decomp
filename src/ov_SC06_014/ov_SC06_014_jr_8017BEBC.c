@@ -3523,7 +3523,7 @@ extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
  * pushed to casts at the use sites below. Zero codegen change. */
 extern void func_8017E8D8(s32 *a0, s32 a1, s32 a2);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
-extern void func_8012B370(s32 a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_8017E4B4(s32 a0) {
@@ -3555,7 +3555,7 @@ void func_8017E4B4(s32 a0) {
 
 #include "common.h"
 
-extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);

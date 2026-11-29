@@ -14,7 +14,7 @@ extern s32 func_8012B4B8(int param_1);                        /* match-first, ar
 extern void func_801670E4(s32 a0, s32 a1, s32 a2, s32 a3); /* derive-decl, arity 4 */
 extern void func_80169A4C(s32 a0, s32 a1);                /* match-first, arity 2 */
 extern void func_8016A8FC(s32 a0);                        /* match-first, arity 1 */
-extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);                /* match-first, arity 2 */
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);                /* match-first, arity 2 */
 extern s32 func_8015E1B8(s32 a0);                        /* match-first, arity 1 */
 extern s32 func_8015EE08(s32 a0);                        /* match-first, arity 1 */
 extern s32 func_8015F7D4(s32 a0);                        /* match-first, arity 1 */
@@ -2751,9 +2751,9 @@ extern s32 func_8017AE08(void);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern s32 guess_SnapActorToGround(u8 *a0);
-extern s32 guess_YawToPoint(void *a0, void *a1);
-extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
+extern s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *arg0, SVECTOR *arg1);
 extern s32 func_80012A60(s32 a0, s32 a1);
 
 extern s16 D_801DAA88;
@@ -5321,7 +5321,7 @@ extern s32 func_8012BC60(VECTOR *a0, VECTOR *a1);
 extern s32 func_8012B77C(s32 a0, s32 a1, s32 a2);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 func_8012C0EC(s32 a0);
 extern void func_8017FD14(void *a0);
@@ -5792,7 +5792,7 @@ extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_8001D0E8(s32 a0, s32 a1, s32 a2);
-extern s32 guess_SnapActorToGround(u8 *a0);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
 extern int D_801D100C;

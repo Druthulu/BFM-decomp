@@ -4630,7 +4630,7 @@ s32 func_8017F81C(s32 a0, s32 a1) {
 
 
 extern s32 rsin(s32 a0);
-extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 func_8017F81C(s32 a0, s32 a1);
 extern u8 D_801A3560[];
@@ -4759,7 +4759,7 @@ void func_8017FC70(s32 a0) {
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
-extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_8012CBCC(s32 a0);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 func_8017F690(Unkstruct_801202A0 *a0, s32 a1);
@@ -5334,7 +5334,7 @@ void func_801808E0(s32 param_1)
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected (single call-crossing local pins to $s0 naturally; lhu via unsigned short)
 
-extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80180228(s32*);
 
@@ -6502,12 +6502,12 @@ extern s32 func_8012CBCC(s32 a0);
 extern u8 D_801AD1A8[];
 extern u8 D_801B628C[];
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 
 void func_801824BC(s32 a0) {
     extern void func_8012B200(Unkstruct_801202A0 *a0);
-    extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+    extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern u8 D_801AD1A8[];
     extern u8 D_801B628C[];

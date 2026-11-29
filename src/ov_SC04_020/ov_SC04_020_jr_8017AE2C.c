@@ -2600,9 +2600,9 @@ extern s32 func_8017AE08(void);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern s32 guess_SnapActorToGround(u8 *a0);
-extern s32 guess_YawToPoint(void *a0, void *a1);
-extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
+extern s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *arg0, SVECTOR *arg1);
 extern s32 func_80012A60(s32 a0, s32 a1);
 
 extern s16 D_801BC6F0;
@@ -3569,7 +3569,7 @@ extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
 extern void func_8001C810(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_8012B260(u8 *a0);
+extern void func_8012B260(Unkstruct_801202A0 *a0);
 
 
 void func_8017C4D0(s32 a0)
@@ -3699,7 +3699,7 @@ extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 
 extern void func_8017CF6C(Unkstruct_801202A0 *a0, s16 a1, s16 a2);
 extern void func_8017CFE0(s16 *a0);
 extern s32 func_8012BB3C(s32 arg0, s32 arg1, u32 arg2, s32 arg3);
-extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 
 /*
  * §136 note (the lever that closed this one): the copy-loop counter and the 8/2
@@ -4166,7 +4166,7 @@ extern int func_80178970(void);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_8017D2D0(s32 a0) {
 
@@ -4210,7 +4210,7 @@ extern s32 func_8012CBCC(s32 a0);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_8017D3A4(s32 a0) {
 

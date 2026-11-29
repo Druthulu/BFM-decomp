@@ -6625,7 +6625,7 @@ s32 func_80182728(s32 a0, s32 a1) {
 
 extern s32 rsin(s32 a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 func_80182728(s32 a0, s32 a1);
@@ -6776,7 +6776,7 @@ void func_80182B7C(s32 a0) {
 }
 
 
-extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 func_8018259C(Unkstruct_801202A0 *a0, s32 a1);
 extern u8 D_801AD498[];
@@ -7097,7 +7097,7 @@ extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_Objec
 #undef SHARED_FN
 
 
-extern s32 guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 
 void func_801834E4(s32 a0)
@@ -7116,7 +7116,7 @@ void func_801834E4(s32 a0)
 
 void func_80183564(s32 a0)
 {
-    extern s32  guess_YawToPoint(void *a0, void *a1);
+    extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
     extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
     extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8012CBCC(s32 a0);
@@ -8208,12 +8208,12 @@ extern s32 func_8012CBCC(s32 a0);
 extern u8 D_801B59C0[];
 extern u8 D_801BEAA4[];
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 
 void func_80184EB0(s32 a0) {
     extern void func_8012B200(Unkstruct_801202A0 *a0);
-    extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+    extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern u8 D_801B59C0[];
     extern u8 D_801BEAA4[];

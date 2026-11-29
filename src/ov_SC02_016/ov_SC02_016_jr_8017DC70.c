@@ -4175,7 +4175,7 @@ void func_801806DC(s32 a0) {
 
 
 
-extern s32 guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void Square0(s32 *a0, s32 *a1);
 extern u8 D_801AFB14[];
@@ -4284,7 +4284,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
 extern s32 rand(void);
 extern s32 guess_DistSqToPlayer(s32 a0);
-extern s32 guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void Square0(s32 *a0, s32 *a1);
 extern void func_80180B30(s32 a0);
@@ -4378,7 +4378,7 @@ void func_80180B30(s32 a0) {
 }
 
 
-extern s32  guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
@@ -4395,7 +4395,7 @@ extern void func_8018109C(s32 a0, s32 a1);
 extern void func_80180F6C(s32 a0);
 extern void func_80180F98(s32 a0);
 extern void func_80180FE0(s32 a0);
-extern s32  guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 extern void Square0(s32 *a0, s32 *a1);
 extern s32  rand(void);
 

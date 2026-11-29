@@ -3935,9 +3935,9 @@ void func_8017EF0C(s32 a0)
 
 extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
-extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
+extern s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *arg0, SVECTOR *arg1);
 extern s32 func_8012BE54(s32 a0);
-extern s32 guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern s32 func_8017EA54(Unkstruct_801202A0 *a0, s32 a1);
 
@@ -4098,7 +4098,7 @@ end_switch:
 extern void func_80180354(s32, s32);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void func_8012B370(int a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
@@ -4316,7 +4316,7 @@ void func_8017F8E0(void *a0) {
 
 
 extern s32 D_801AAF90;
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
@@ -4589,7 +4589,7 @@ fail:
 extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
 extern s32 func_8017EA54(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 
 void func_8017FF34(s32 a0)
 {
@@ -4674,8 +4674,8 @@ void func_801800C8(s32 param_1) {
 
 
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
-extern void func_8012B370(s32 a0);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 
@@ -5277,7 +5277,7 @@ extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_800599B8();
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 func_80143970(s32 a0);
-extern s32 guess_SnapActorToGround(u8 *a0);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
@@ -5386,8 +5386,8 @@ big:
 extern s32 rand(void);
 extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
-extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
-extern s32 guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *arg0, SVECTOR *arg1);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern s32 func_8012BE54(s32 a0);
 extern int func_801808A4(int param_1, short param_2);
@@ -5629,7 +5629,7 @@ void func_80181468(s32 a0) {
 
 
 
-extern void func_8012B370(int a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -5736,7 +5736,7 @@ extern s32 func_801823F0(void);
  * "dead aggregate sizes the frame" idiom (comment there: idiom 6).
  */
 
-extern void func_8012B370(int a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -6522,7 +6522,7 @@ s32 param_1;
 extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
 extern int func_801808A4(int param_1, short param_2);
-extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
 void func_8018314C(s32 a0) {
@@ -6579,7 +6579,7 @@ void func_8018324C(s32 a0) {
 
 
 
-extern void func_8012B370(int a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern s32 rand(void);
@@ -6667,7 +6667,7 @@ extern u8 D_801B244C[];
 extern u8 D_801B4A8C[];
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 guess_SnapActorToGround(u8 *a0);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 
 void func_80183464(a0)
@@ -6708,7 +6708,7 @@ void func_80183554(void) {
 
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
-extern void func_8012B370(int a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 
 void func_8018355C(s32 a0) {
     u16 cnt;
@@ -6738,7 +6738,7 @@ void func_8018355C(s32 a0) {
 
 
 
-extern void func_8012B370(int a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern s32 rand(void);
@@ -6772,7 +6772,7 @@ void func_80183630(s32 a0)
 }
 
 
-extern void func_8012B370(int);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 #define SHARED_FN func_801836F0
 #include "../shared/ov/cls_f35c28b5f2ef.h"
 #undef SHARED_FN
@@ -6805,7 +6805,7 @@ void func_80183730(s32 a0) {
 
     extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
     extern void guess_InitModelObject(s32 a0, s32 a1);
-    extern s32 guess_SnapActorToGround(u8 *a0);
+    extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 
@@ -6844,7 +6844,7 @@ void func_80183824(s32 arg0) {
 
 extern s32 rcos(s32 a0);
 extern s32 rsin(s32 a0);
-extern void func_8012B370(s32 a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 
 void func_8018382C(s32 a0) {
     s16 ang;
@@ -6890,7 +6890,7 @@ tail:
 
 
 
-extern void func_8012B370(int a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern s32 rand(void);
@@ -6924,7 +6924,7 @@ void func_80183920(s32 a0)
 }
 
 
-extern void func_8012B370(int a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 #define SHARED_FN func_801839E0
 #include "../shared/ov/cls_f35c28b5f2ef.h"
 #undef SHARED_FN
@@ -6960,7 +6960,7 @@ extern s32 func_80143994(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_FreeActorDuringSpawn(void *a0);
-extern s32 guess_SnapActorToGround(u8 *a0);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 
 void func_80183A70(s32 param_1) {
@@ -7141,7 +7141,7 @@ void func_80183F10(s32 param_1)
 
 #include "common.h"
 
-extern s32  guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern u16  guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s32  guess_SpawnActorType1C(s32 a0, s32 a1);
@@ -7559,7 +7559,7 @@ void func_80184904(s32 param_1)
 #include "common.h"
 
 extern s32  guess_DistSqToPlayer(s32 a0);
-extern s32  guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32  func_8012B8A4(s16 *a0);
 extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
@@ -7697,7 +7697,7 @@ s32 a0;
 
 #include "common.h"
 
-extern s32  guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2);
@@ -8047,7 +8047,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void func_80189380(s32 a0, void *a1, void *a2, s32 a3);
 extern s32 func_8018931C(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5);
 extern s32 func_80132EF4(s32 a0, s32 a1);
@@ -8238,7 +8238,7 @@ extern u8        D_801B5184;
 extern int  rand(void);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8012B0B4(unsigned int *p, int a1, int a2);
-extern s32  guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32  func_8018765C(s32 a0);
@@ -8544,7 +8544,7 @@ extern s32  guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32
 extern void func_80189380(s32 a0, void *a1, void *a2, s32 a3);
 extern s32 func_8018931C(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5);
 extern void func_8001C924(s32 a0, void *a1);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);  /* TU-canonical: matches the decl at ov_SC06_018_jr_8017C24C.c:7883 */
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);  /* TU-canonical: matches the decl at ov_SC06_018_jr_8017C24C.c:7883 */
 extern void func_8002A520(s32 a0);
 extern void func_8002A790(s32 a0);
 extern void func_80131E00(s32 a0, s32 a1);

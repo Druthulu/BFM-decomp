@@ -3358,7 +3358,7 @@ void func_80186B78(s32 a0)
 
 #include "common.h"
 
-extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
 extern s32 guess_DistSqToPlayer(s32 a0);
@@ -3856,8 +3856,8 @@ extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3)
 
 void func_80187D0C(s32 a0)
 {
-    extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
-    extern s32  guess_YawToPoint(void *a0, void *a1);
+    extern s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *arg0, SVECTOR *arg1);
+    extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
     extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
     extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
     extern s32  func_8012BD3C(s32 a0, s32 a1, s32 a2);
@@ -4354,7 +4354,7 @@ extern s32 func_800291DC(s32 a0);
 extern void func_800291C8(s32 a0, s32 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 func_80143970(void *a0);
-extern s32 guess_SnapActorToGround(u8 *a0);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u16 D_801D099C;
 extern u16 D_801D099E;
@@ -4461,7 +4461,7 @@ void func_80188E8C(s32 arg0) {
 
 
 void func_80188EB0(void *arg0) {
-    extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+    extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_801887DC(s32 a0, s16 a1, s16 a2);
     extern u8 D_801D0990[];
 
@@ -4536,7 +4536,7 @@ void func_80188FB0(void *param_1) {
 }
 
 
-extern s32 guess_SnapActorToGround(u8 *a0);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern u16 D_801D099C;
 extern u16 D_801D099E;
 extern u16 D_801D09A0;

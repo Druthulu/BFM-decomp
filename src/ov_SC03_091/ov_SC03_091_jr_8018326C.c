@@ -3743,7 +3743,7 @@ s32 a0;
  * here the source-level factoring is what has to be REMOVED. */
 
 extern s32 func_8012CBF4(s32 a0);   /* canonical `void`; $v0 is used in case 0 -> cast at the site */
-extern s32  guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -4931,13 +4931,13 @@ void func_801868DC(s32 a0) {
  */
 
 extern s32 rsin(s32 a0);
-extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 guess_SnapActorToGround(u8 *a0);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern s32 rand(void);
 extern void func_801877EC(s32 a0);
 extern s32 func_8018771C(s32 arg0, s32 arg1);
@@ -5053,7 +5053,7 @@ void func_80186A8C(s32 a0) {
 
 
 
-extern s32 guess_SnapActorToGround(u8 *a0);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
     void func_80186E24(s32 arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk1C.s = 1;
         ((Unkstruct_801202A0 *)arg0)->unk2.s = 0x4;
@@ -6517,7 +6517,7 @@ extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern s32 guess_SnapActorToGround(u8 *a0);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 
 void func_80188F98(void *a0) {
 

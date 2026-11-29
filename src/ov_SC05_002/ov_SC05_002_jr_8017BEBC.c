@@ -3590,7 +3590,7 @@ s32 func_8017EC7C(s32 a0) {
 
 
 extern void func_8017F0D0(s32 *a0, s32 a1, s32 a2);
-extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBF4(s32 a0);
 extern void func_8012B200(Unkstruct_801202A0 *a0);

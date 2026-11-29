@@ -4635,7 +4635,7 @@ extern s32 rsin(s32 a0);
 extern s32 func_8017ECE4(s32 arg0);
 extern s32 func_8012D624(s32 a0, s32 a1, s32 a2);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_8012B370(int a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern s16 D_801C7E28;
 extern s16 D_801C7E2C;
 extern u16 D_8019244C[][2];

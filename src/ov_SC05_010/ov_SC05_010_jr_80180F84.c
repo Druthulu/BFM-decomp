@@ -2783,7 +2783,7 @@ extern void func_80180B44(s32 arg0);
 extern void (*D_801927B8[])(void);
 extern void func_80180DEC(void *a0);
 extern s32 func_8012D624(s32 a0, s32 a1, s32 a2);
-extern void func_8012B370(int a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern u16 D_8019244C[][2];
 extern void func_80180E28(s32 param_1);
 
@@ -2803,7 +2803,7 @@ void func_80180F84(s32 arg0)
 {
     /* [T51] block-scoped: a file-scope decl of these would constrain every LATER
        function in this TU. Declaration-only move (cookbook §103). */
-    extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+    extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
     extern s32 guess_DistSqToPlayer(s32 a0);
     extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8012CBF4(s32 a0);

@@ -2594,9 +2594,9 @@ extern s32 func_8017AE08(void);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern s32 guess_SnapActorToGround(u8 *a0);
-extern s32 guess_YawToPoint(void *a0, void *a1);
-extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
+extern s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *arg0, SVECTOR *arg1);
 extern s16 D_801EB220;
 extern s16 D_801EB222;
 extern s16 D_801EB22C;
@@ -2838,7 +2838,7 @@ extern void func_8017F95C(s32 a0);
 extern u8 D_8018BF30[];
 extern u8 D_8018BF3C[];
 extern u8 D_801BEC20[];
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8017F99C(s32 param_1);
 extern s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_8012CC64(s32 a0, s32 a1);
@@ -2973,7 +2973,7 @@ extern void (*D_8018C37C[])(void);
 extern void func_801829DC(void *a0);
 extern void func_80182A18(int param_1);
 extern void func_80182AC4(s32 param_1);
-extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void func_80182558(void*);
 extern void func_80182BA4(int param_1);
 extern u8 D_8018C248[];
@@ -3017,7 +3017,7 @@ extern void func_801836B8(s32 param_1, s32 param_2);
 
 
 extern void func_801836B8(s32 a0, s32 a1);
-extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 func_8012CBCC(s32 a0);
@@ -3132,7 +3132,7 @@ void func_80183894(s32 param_1) {
 extern s32 guess_GetGameVarByte(s32 arg);
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_80143970(s32 a0);
-extern s32 guess_SnapActorToGround(u8 *a0);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 
 extern u16 D_801274E4[];
 extern u8 D_8018C394[];
@@ -3809,7 +3809,7 @@ extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 
 extern void func_801858D4(Unkstruct_801202A0 *a0, s16 a1, s16 a2);
 extern void func_80185948(s16 *a0);
 extern s32 func_8012BB3C(s32 arg0, s32 arg1, u32 arg2, s32 arg3);
-extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_80185DD8(void);
 
 /*
@@ -4077,7 +4077,7 @@ void func_80184AFC(s32 a0) {
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
-extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_8012BD3C(s32 a0, s32 a1, s32 a2);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 func_80185B48(s32 a0);
@@ -4384,7 +4384,7 @@ s32 func_80185230(s32 a0v) {
 #include "common.h"
 
 extern s32 func_80185B48(s32 a0);
-extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_8012B864(Unkstruct_801202A0 *a0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
@@ -4978,7 +4978,7 @@ void func_80185FE0(s32 a0) {
 
 
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_80186074(void *a0) {
     s32 sp10[3];

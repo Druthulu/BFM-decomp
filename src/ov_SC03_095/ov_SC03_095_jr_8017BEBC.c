@@ -4566,7 +4566,7 @@ extern void guess_ZeroMemory(void *a0, s32 a1);
 extern s32 func_8012C098(void *a0);
 extern void guess_HideObjectModel(u8 *a0);
 extern void func_80180654(void *arg0, s32 arg1);
-extern void func_8012B260(u8 *a0);
+extern void func_8012B260(Unkstruct_801202A0 *a0);
 
 void func_80180388(void *arg0) {
     s32 s0;

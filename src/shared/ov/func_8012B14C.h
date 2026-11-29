@@ -4,6 +4,6 @@ extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 /* guess_SetLocalVelocity: sets object a0's velocity (+0x10) to vector a1 rotated by its model matrix
  * Confidence high, xref chain: ApplyMatrixLV(model + 0x34, a1, a0 + 0x10); ApplyMatrixLV is libgte ApplyMatrixLV per the SLUS map
  * Names ledger: config/names.tsv guess_SetLocalVelocity */
-void guess_SetLocalVelocity(s32 a0, s32 a1) {
-    ApplyMatrixLV(*(s32 *)((s32)a0 + 0x20) + 0x34, a1, (s32)a0 + 0x10);
+void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1) {
+    ApplyMatrixLV(a0->unk20.val + 0x34, a1, (s32)a0 + 0x10);
 }

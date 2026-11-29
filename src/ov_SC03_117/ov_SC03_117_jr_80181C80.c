@@ -2754,7 +2754,7 @@ extern void func_801810C4(s32 a0);
 extern s32 func_8012B77C(s32 out, s32 from, s32 to);
 extern void func_80181258(s32 a0);
 extern void func_801814AC(s32 a0);
-extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_801818D4(s32 a0);
 extern void func_801815B8(s32 a0);
 extern s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2);
@@ -3236,7 +3236,7 @@ void func_8018242C(s32 a0)
 
 
 
-extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
 extern s32 guess_DistSqToPlayer(s32 a0);
@@ -3741,8 +3741,8 @@ void func_801835B8(void) {
 
 void func_801835C0(s32 a0)
 {
-    extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
-    extern s32  guess_YawToPoint(void *a0, void *a1);
+    extern s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *arg0, SVECTOR *arg1);
+    extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
     extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
     extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
     extern s32  func_8012BD3C(s32 a0, s32 a1, s32 a2);

@@ -442,7 +442,7 @@ void func_8017F8AC(int param_1)
 #include "common.h"
 
 extern s32 rand(void);
-extern s32 guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void Square0(s32 *a0, s32 *a1);
@@ -518,7 +518,7 @@ void func_8017FA30(s32 a0) {
 
 #include "common.h"
 
-extern s32  guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
@@ -619,7 +619,7 @@ int param_1;
 
 void func_8017FCC0(void *a0) {
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-    extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+    extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
     extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
     extern s32 func_8012BD3C(s32 a0, s32 a1, s32 a2);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -910,7 +910,7 @@ extern s32 D_801A07CC;
 extern u8 D_801A0800[];
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_80143970(s32 a0);
-extern s32 guess_SnapActorToGround(u8 *a0);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern short D_801A89A0;
 extern void guess_HideObjectModel(u8 *a0);

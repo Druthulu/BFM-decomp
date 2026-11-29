@@ -2706,7 +2706,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8017FB4C(short *a0);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern void func_8001C924(s32 a0, void *a1);
-extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8017FB7C(s32 a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
@@ -2880,7 +2880,7 @@ void func_801822D0(s32 a0) {
 
 extern s32 D_801A82E8;
 extern void func_80182708(Unkstruct_801202A0 *a0);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern u8 D_801A8440[];
 extern u8 D_801A8450[];
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -3070,7 +3070,7 @@ LAB_80180740:
 
 
 void func_8018276C(s32 param_1) {
-    extern s32 guess_SnapActorToGround(u8 *a0);
+    extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
     extern s32 D_80185A54;
 
     ((Unkstruct_801202A0 *)param_1)->unk2.s = 1;

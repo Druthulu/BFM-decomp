@@ -2571,9 +2571,9 @@ extern s32 func_8017AE08(void);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern s32 guess_SnapActorToGround(u8 *a0);
-extern s32 guess_YawToPoint(void *a0, void *a1);
-extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
+extern s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *arg0, SVECTOR *arg1);
 extern s16 D_801E2528;
 extern s16 D_801E252A;
 extern s16 D_801E2534;
@@ -2649,7 +2649,7 @@ extern void func_8017C1AC(s32 param_1);
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_8012B260(u8 *a0);
+extern void func_8012B260(Unkstruct_801202A0 *a0);
 extern void func_8017C1EC(s32 a0);
 extern void func_8017C2B0(s32 a0);
 extern void (*D_8018E660[])(void);
@@ -4159,7 +4159,7 @@ s32 func_80189D4C(s32 a0, s16 a1, s16 a2) {
  */
 
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 guess_SnapActorToGround(u8 *a0);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBCC(s32);
 extern void func_80131C78(Unkstruct_801202A0 *a0);
 extern s32 guess_SpawnActorType1C(s32 a0, s32 a1);
@@ -4296,7 +4296,7 @@ extern void func_800291C8(s32 a0, s32 a1);
 extern void func_80029514(s32 a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 func_80143970(s32 a0);
-extern s32 guess_SnapActorToGround(u8 *a0);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern void func_8018A470(s32 a0);
 
 extern s16 currentLocationId;
@@ -4489,7 +4489,7 @@ extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 void func_8018A6B8(void) {
 }
 
-extern s32 guess_SnapActorToGround(u8 *a0);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 
 void func_8018A6C0(s32 a0) {
     extern u16 D_801DE494;

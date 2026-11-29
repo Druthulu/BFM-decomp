@@ -3025,7 +3025,7 @@ void func_80181CDC(Unkstruct_801202A0 *obj) {
 extern void (*D_80192934[])(void);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
-extern void func_8012B370(int a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 
 void func_801828E0(s32 param_1) {
     volatile s32 pad;
@@ -3057,7 +3057,7 @@ void func_801828E0(s32 param_1) {
 extern void (*D_80192990[])(void);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern u8 D_80192924[];
-extern void func_8012B370(int a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 
 void func_801829F0(s32 param_1) {
     struct { s16 vx, vy, vz, pad; } pos;
@@ -3090,7 +3090,7 @@ void func_801829F0(s32 param_1) {
 extern void (*D_801929DC[])(void);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
-extern void func_8012B370(int a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 
 void func_80182AC0(void *a0) {
     void *q;
@@ -3130,7 +3130,7 @@ void func_80182AC0(void *a0) {
 extern void (*D_80192A28[])(void);
 extern u8 D_80192924[];
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void func_8012B370(int a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 
 void func_80182BD0(Unkstruct_801202A0 *obj) {
     u16 out[3];

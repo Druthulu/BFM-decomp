@@ -4107,7 +4107,7 @@ void func_8017F68C(void *a0) {
 
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8001C97C(s32 a0);
-extern s32 guess_SnapActorToGround(u8 *a0);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern s32 func_80143994(s32 a0, s32 a1);
 
 void func_8017F738(void *a0) {
@@ -4171,7 +4171,7 @@ void func_8017F880(void *arg0) {
 
 
 extern s16 D_80126CB4;
-extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
+extern s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *arg0, SVECTOR *arg1);
 
 #define SHARED_FN func_8017F8B8
 #include "../shared/ov/cls_078b92a94665.h"
@@ -4205,7 +4205,7 @@ extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);            /* canonical void; $v0 used -> cast at use site */
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern void func_80180E58(Unkstruct_801202A0 *a0);            /* same-TU INCLUDE_ASM neighbour */
-extern s32  guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32  rand(void);
 
@@ -4269,7 +4269,7 @@ extern s32  func_8012BDBC(s32 a0, s32 a1);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);            /* canonical void; $v0 used -> cast at use site */
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
-extern s32  guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 
 extern s32 D_801A45AC[];
 
@@ -4477,7 +4477,7 @@ extern s32 func_80180C44(Unkstruct_801202A0 *a0, void *a1, s32 a2);
 
 extern void func_8012B21C(Unkstruct_801202A0 *a0);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
-extern s32  guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 func_8012CBCC(s32 a0);
@@ -5015,7 +5015,7 @@ void func_80180CE8(s32 a0, s32 a1, s32 a2) {
 extern void func_80013F3C(s32 a0);
 extern s32 ratan2(s32 a0, s32 a1);
 extern s32 func_80047D3C(s32 a0);
-extern void func_8012B260(u8 *a0);
+extern void func_8012B260(Unkstruct_801202A0 *a0);
 extern void RotMatrixY(s32, void *);
 extern void RotMatrixZ(s32, void *);
 extern s32 RotMatrixX(s32, void *);
@@ -5156,7 +5156,7 @@ void func_8018111C(s32 param_1)
 
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32  func_80013328(s32 a0, s32 a1);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBF4(s32 a0);
 extern s32  func_80181CDC(s32 a0, s32 a1);
 

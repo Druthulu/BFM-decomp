@@ -321,7 +321,7 @@ extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
 extern void func_8012F038(int param_1, short *param_2, short *param_3);
 extern void func_8014942C(s32 arg0);
 extern void func_80149450(s32 a0, s16 *a1);
-extern void func_801494CC(s32 a0, u16 *a1, u16 *a2);
+extern void func_801494CC(Unkstruct_80126B58 *a0, u16 *a1, u16 *a2);
 extern s32 func_8012EF70(s32 a0, s32 a1);
 extern void func_80149544(s32 arg0, s32 arg1, s32 arg2);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);

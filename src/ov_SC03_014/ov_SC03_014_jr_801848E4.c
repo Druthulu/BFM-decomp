@@ -3659,7 +3659,7 @@ extern void *D_801904F0[];
 extern s32 rand(void);
 extern s32 rsin(s32 a0);                  /* host TU L2198 */
 extern s32 rcos(s32 a0);                  /* host TU L2197 */
-extern s32 guess_YawToPoint(void *a0, void *a1);      /* engine_core canonical */
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);      /* engine_core canonical */
 extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);          /* engine_core canonical */
 extern s32 func_8012BE54(s32 a0);                 /* canonical void -> cast at use */
 extern s32 func_8012CBA4(s32 a0);                 /* canonical void */
@@ -4492,7 +4492,7 @@ void func_80187884(s32 a0) {
 
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBCC(s32 a0);
-extern void func_8012B370(s32 a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
 

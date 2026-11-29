@@ -2976,7 +2976,7 @@ void func_8017FCF4(void *param_1) {
 
 
 extern void (*D_80185E08[])(void *);
-extern void func_8012B370(s32 a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
 extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);

@@ -7,21 +7,21 @@ extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0)
 {
     s32 a1;
-    s32 p;
+    Unkstruct_8001C9D0 *p;
     s16 v;
     a1 = *(s32 *)((u8 *)a0 + 0x20);
     if (a1 != 0) {
         RotMatrixZYX(a1 + 0x10, a1 + 0x34);
-        p = *(s32 *)((u8 *)a0 + 0x20);
+        p = a0->unk20.m;
         v = *(u16 *)((u8 *)a0 + 0x6) + *(u16 *)((u8 *)a0 + 0x50);
-        *(s16 *)(p + 0x8) = v;
-        *(s32 *)(p + 0x48) = v;
+        *(s16 *)((u8 *)p + 0x8) = v;
+        p->unk34.f.unk48 = v;
         v = *(u16 *)((u8 *)a0 + 0xA) + *(u16 *)((u8 *)a0 + 0x52);
-        *(s16 *)(p + 0xA) = v;
-        *(s32 *)(p + 0x4C) = v;
+        *(s16 *)((u8 *)p + 0xA) = v;
+        p->unk34.f.unk4C = v;
         v = *(u16 *)((u8 *)a0 + 0xE) + *(u16 *)((u8 *)a0 + 0x54);
-        *(s16 *)(p + 0xC) = v;
-        *(u16 *)(p + 0x2C) = *(u16 *)(p + 0x2C) | 1;
-        *(s32 *)(p + 0x50) = v;
+        *(s16 *)((u8 *)p + 0xC) = v;
+        *(u16 *)((u8 *)p + 0x2C) = *(u16 *)((u8 *)p + 0x2C) | 1;
+        p->unk34.f.unk50 = v;
     }
 }

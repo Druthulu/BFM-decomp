@@ -4641,7 +4641,7 @@ extern void func_801292C8(Unkstruct_8011DB30 *a0);
 #undef SHARED_FN
 
 
-extern s32 guess_YawToPoint(s32 a0, s32 a1);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);

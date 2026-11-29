@@ -8,7 +8,7 @@ s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1) {
     s32 s1ang;  /* $s1 -- pinned: ptr+0x12 angle, live across the jal */
     s32 u5; s32 u6; s32 iVar4; s32 q; s32 t;
     d = arg1;
-    s1ang = *(s16 *)(arg0->unk20.val + 0x12);
+    s1ang = arg0->unk20.h->unk10.w.unk12.s;
     u5 = (ratan2(arg0->unkC.i.hi.s - (s16)guess_g_PlayerPosZ, (s16)guess_g_PlayerPosX - arg0->unk4.i.hi.s) - 0x400) & 0xFFF;
     __asm__ __volatile__("" : : "r"(u5));   /* scheduling barrier: anchor u5 before the (s16)d cast */  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B headers1) wall:lreg-priority
     d = (s16)d;

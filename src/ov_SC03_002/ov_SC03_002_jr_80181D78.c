@@ -2650,7 +2650,7 @@ extern s32 func_8017E708(s32 a0, Unkstruct_8017F14C *a1);
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
 extern void func_8001C2C4(s32 a0);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 D_801892A0;
 extern void func_8017E7FC(void *a0);
@@ -2769,7 +2769,7 @@ extern void func_80180C00(s32 param_1);
 extern void guess_ShowObjectModel(s32 a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80183480(s32 a0, s32 a1, s32 a2, s32 a3);
-extern s32 guess_SnapActorToGround(u8*);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern s32 D_80189904;
 extern s32 D_801BD8B0;
 extern s32 D_801BDC00;
@@ -2826,8 +2826,8 @@ void func_80181D78(s32 a0) {
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
     extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
     extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-    extern s32 guess_SnapActorToGround(u8 *a0);
-    extern s32 guess_YawToPoint(void *a0, void *a1);
+    extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
+    extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
     extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
     extern s32 func_8012B6D4(s16 *a0, s16 *a1);
     extern s32 func_8012BC60(void *a0, void *a1);
@@ -3920,7 +3920,7 @@ extern s32 guess_GetStoryProgress(void);
 
 
 
-extern s32 guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 
 void func_80183480(s32 a0, s32 a1, s32 a2, s32 a3) {
@@ -3981,9 +3981,9 @@ extern s32 func_8014B12C(void);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern s32 guess_SnapActorToGround(u8 *a0);
-extern s32 guess_YawToPoint(void *a0, void *a1);
-extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
+extern s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *arg0, SVECTOR *arg1);
 
 s32 func_80183550(s32 a0) {
     u16 vals[3];

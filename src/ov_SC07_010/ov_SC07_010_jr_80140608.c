@@ -894,7 +894,7 @@ void func_801424E4(short *param_1) {
 // @unstuck(P36): none — MATCH expected; CAE4 block fallthrough, AD50 block goto-tail
 
 extern s32 guess_AllocModelObject(void);
-extern s32 func_8012C1DC(s32 a0);
+extern s32 func_8012C1DC(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void guess_FreeActorDuringSpawn(void *a0);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);

@@ -5895,7 +5895,7 @@ s32 func_801814F4(s32 a0, s32 a1) {
 
 extern s32 rsin(s32 a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 func_801814F4(s32 a0, s32 a1);
@@ -6042,7 +6042,7 @@ s32 a0;
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
-extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 func_8012CBCC(s32 a0);
 extern s32 func_80181368(Unkstruct_801202A0 *a0, s32 a1);
@@ -6689,7 +6689,7 @@ s32 func_80182618(s32 a0, s32 *a1) {
  *                site — the same idiom this TU already uses for func_8012BD14
  *                (decl TU:3485, cast-call TU:3556).
  */
-extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
+extern s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *arg0, SVECTOR *arg1);
 
 /* func_801826E8 — scan the 0x60-entry entity table at guess_g_ObjectTable (stride
  * 0x10C), skipping the caller's own entity. Two entity "kind" values (the u16
@@ -7085,7 +7085,7 @@ void func_80182E64(void *a0) {
 
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_80143970(s32 a0);
-extern s32 guess_SnapActorToGround(u8 *a0);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern void func_80182180(void *arg0);
 extern void func_80181C20(void *a0);
 extern void func_80181C7C(void *a0);
@@ -7936,7 +7936,7 @@ void func_8018419C(void *a0) {
 
 
 
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBF4(s32 a0);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern s32 func_80132EF4(s32 a0, s32 a1);
@@ -7981,7 +7981,7 @@ void func_801841D8(s32 param_1) {
 
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
@@ -8508,7 +8508,7 @@ void func_80184DC8(s32 param_1)
 // @class: plumbing
 // @unstuck(P36): none — MATCH expected (single call-crossing local pins to $s0 naturally; lhu via unsigned short)
 
-extern s32 guess_TurnStepToTarget(s32 arg0, s32 arg1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80184710(void*);
 
@@ -9076,7 +9076,7 @@ extern s32 func_8012CBCC(s32 a0);
 
 void func_80185AE0(s32 a0) {
     extern void func_8012B200(Unkstruct_801202A0 *a0);
-    extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+    extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern u8 D_801B4F34[];
     extern u8 D_801BE018[];

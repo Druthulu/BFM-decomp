@@ -2754,7 +2754,7 @@ extern s32 func_80143994(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_FreeActorDuringSpawn(s32 a0);
-extern s32 guess_SnapActorToGround(s32 a0);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern void func_80183FDC(s32 param_1);
 extern void func_80184248(s32 param_1);
 extern void func_8018447C(s32 param_1);
@@ -2771,7 +2771,7 @@ extern s32  func_8012BDBC(s32 a0, s32 a1);
 extern void func_80142414(s32 a0, s16 a1);
 extern void func_80184DB0(s32 p);
 extern void func_80184E70(s32 param_1);
-extern s32  guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2);
 extern s32  guess_DistSqToPlayer(s32 a0);
 extern void func_8012EA90(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
@@ -2794,7 +2794,7 @@ extern void func_8018588C(s32 p);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80185A2C(short *a0);
 extern void func_8012B0B4(unsigned int *p, int a1, int a2);
-extern s32  guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 extern void func_801898EC(s32, void*, void*, s32);
 extern s32 func_80189888(s32, void*, s32, s32, s32, s32);
 extern s32  func_80013478(s32 a0, s32 a1);
@@ -2995,7 +2995,7 @@ void func_801867DC(s32 a0) {
 extern s32 D_801BC278;
 extern u8 D_801D3E04[];
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80131B14(u8 *a0v);
 extern s32 func_80187A50(s32 a0, s32 a1);
 
@@ -3081,7 +3081,7 @@ void func_80186E48(s32 a0) {
 
 extern s32 D_801BC408;
 extern s32 D_801BC418;
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80131B14(u8 *a0v);
 
 void func_80186E94(a0)

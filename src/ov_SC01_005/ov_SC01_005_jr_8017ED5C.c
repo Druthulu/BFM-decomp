@@ -4673,7 +4673,7 @@ extern void func_8018203C(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_801820F8(s32 a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_8012B260(s32 a0);
+extern void func_8012B260(Unkstruct_801202A0 *a0);
 extern void RotMatrixYXZ(void *a0, void *a1);
 extern void func_8004974C(void *a0, void *a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);

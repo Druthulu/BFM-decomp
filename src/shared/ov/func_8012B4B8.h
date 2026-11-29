@@ -7,14 +7,14 @@ extern void RotMatrixZ(int r, void *m);
 /* $v0 at exit: entry $v0, unset or sra $v0, $v0, 16 at ov_MAIN_012:0x8012B5E4; asm body, no C return */
 s32 func_8012B4B8(int param_1)
 {
-    int self;
+    Unkstruct_801202A0 *self;
     register int obj  __asm__("$16");  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B headers1) wall:lreg-priority
     register int *src __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B headers1) wall:lreg-priority
     int m[8];
     short sVar1;
     int o2, t0, t1, t2;
     self = param_1;
-    obj = *(int *)(self + 0x20);
+    obj = self->unk20.val;
     if (obj != 0) {
         src = (int *)&D_800AE620;
         __asm__("" : "=r"(src) : "0"(src));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B headers1) wall:reload-reg-choice
@@ -25,14 +25,14 @@ s32 func_8012B4B8(int param_1)
         RotMatrixZ((int)*(short *)(obj + 0x14), (void *)m);
         RotMatrixY((int)*(short *)(obj + 0x12), (void *)m);
         *(Mat32 *)(obj + 0x34) = *(Mat32 *)m;
-        o2 = *(int *)(self + 0x20);
-        sVar1 = *(unsigned short *)(self + 6) + *(unsigned short *)(self + 0x50);
+        o2 = self->unk20.val;
+        sVar1 = *(unsigned short *)((u8 *)self + 6) + *(unsigned short *)((u8 *)self + 0x50);
         *(short *)(o2 + 8) = sVar1;
         *(int *)(o2 + 0x48) = (int)sVar1;
-        sVar1 = *(unsigned short *)(self + 0xa) + *(unsigned short *)(self + 0x52);
+        sVar1 = *(unsigned short *)((u8 *)self + 0xa) + *(unsigned short *)((u8 *)self + 0x52);
         *(short *)(o2 + 0xa) = sVar1;
         *(int *)(o2 + 0x4c) = (int)sVar1;
-        sVar1 = *(unsigned short *)(self + 0xe) + *(unsigned short *)(self + 0x54);
+        sVar1 = *(unsigned short *)((u8 *)self + 0xe) + *(unsigned short *)((u8 *)self + 0x54);
         *(short *)(o2 + 0xc) = sVar1;
         *(unsigned short *)(o2 + 0x2c) = *(unsigned short *)(o2 + 0x2c) | 1;
         *(int *)(o2 + 0x50) = (int)sVar1;

@@ -3895,9 +3895,9 @@ extern u8 D_8018F20A;
 extern s32 D_801BCA48;
 
 void func_801886C8(s32 a0) {
-    extern s32 func_8012C438(s32 a0, s32 a1);
+    extern s32 func_8012C438(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 guess_AllocSpriteObjectHigh(void);
-    extern void func_8012B260(u8 *a0);
+    extern void func_8012B260(Unkstruct_801202A0 *a0);
 
     s32 v0;
 

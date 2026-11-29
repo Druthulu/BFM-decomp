@@ -3957,7 +3957,7 @@ void func_8017FEA4(void *a0) {
 
 #include "common.h"
 
-extern s32 func_8012C438(s32 a0, s32 a1);
+extern s32 func_8012C438(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_8001D0E8(s32 arg0, s32 arg1, s32 arg2);

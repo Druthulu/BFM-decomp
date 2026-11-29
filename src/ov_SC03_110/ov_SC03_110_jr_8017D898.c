@@ -3428,7 +3428,7 @@ void func_8017F674(s32 param_1)
 
 extern s32 guess_DistSqToPlayer(s32 a0);
 extern s32 rsin(s32 a0);
-extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
+extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 
 void func_8017F9CC(s32 param_1)
 {

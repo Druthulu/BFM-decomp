@@ -2691,7 +2691,7 @@ extern u8   D_8019292C[];
 extern u8  *D_801C7E54;
 extern void func_80181CDC(Unkstruct_801202A0 *obj);
 extern void (*D_80192934[])(void);
-extern void func_8012B370(int a0);
+extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void func_801828E0(s32 param_1);
 extern void (*D_80192990[])(void);
 extern u8 D_80192924[];

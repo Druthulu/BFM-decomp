@@ -2827,7 +2827,7 @@ extern void func_8017F6B8(s32 arg0);
 extern void func_80016450(s32 a0, s32 a1);
 extern void func_8017F718(s32 arg0);
 extern void func_8001C2C4(s32 a0);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_GetGameVarByte(s32 a0);
 extern void func_8017F790(void *a0);
 extern void func_8017F84C(void *a0);

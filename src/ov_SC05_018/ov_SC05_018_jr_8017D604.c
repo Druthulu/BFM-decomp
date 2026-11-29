@@ -6675,7 +6675,7 @@ extern s32 D_801A10E4;
 extern s32 D_801A1164;
 extern s32 D_801DA908;
 extern s32 D_801DAC58;
-extern s32 guess_SnapActorToGround(u8*);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_ShowObjectModel(s32 a0);
@@ -7408,7 +7408,7 @@ extern s32 guess_GetStoryProgress(void);
 
 
 
-extern s32 guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 
 void func_801848B8(s32 a0, s32 a1, s32 a2, s32 a3) {
@@ -7469,9 +7469,9 @@ extern s32 func_8014B12C(void);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern s32 guess_SnapActorToGround(u8 *a0);
-extern s32 guess_YawToPoint(void *a0, void *a1);
-extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
+extern s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *arg0, SVECTOR *arg1);
 
 s32 func_80184988(s32 a0) {
     u16 vals[3];

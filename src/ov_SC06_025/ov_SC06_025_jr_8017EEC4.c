@@ -3433,7 +3433,7 @@ s32 func_8017FD28(void *arg0, s32 arg1, s32 arg2) {
     extern s16 D_801B1744;
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);   /* TU spelling, :3475/:4416 */
     extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);             /* TU spelling, :3393 */
-    extern s32 guess_YawToPoint(void *a0, void *a1);                    /* unspecified params: the TU calls it with
+    extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);                    /* unspecified params: the TU calls it with
                                                     * ONE arg at :3876 */
     extern void func_80181B90(s32 a0);             /* TU definition, :3934 */
     extern void func_8017FF4C(s32 arg0, s16 *arg1, s32 arg2);  /* TU definition, :3069 */
@@ -5399,7 +5399,7 @@ void func_80182720(s32 arg0) {
 void func_80182850(s32 *a0) {
     extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
     extern void func_8012B200(Unkstruct_801202A0 *a0);
-    extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+    extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
     extern void (*D_80188EE4)(void *);
     extern s32 D_80188EF0;
     s32 v0;

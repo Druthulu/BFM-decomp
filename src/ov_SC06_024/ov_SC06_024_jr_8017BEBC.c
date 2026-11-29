@@ -4246,7 +4246,7 @@ void func_8017F7F4(s32 param_1) {
     extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
     extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
     extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-    extern s32 guess_YawToPoint(void *a0, void *a1);
+    extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
     extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
     extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
     extern s32 func_80132EF4(s32 a0, s32 a1);
@@ -4437,7 +4437,7 @@ extern void guess_FreeActorDuringSpawn(s32 a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 rand(void);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern u16 D_801E1130[];
 extern u16 D_80193610[];
 extern u16 D_8019364C[];

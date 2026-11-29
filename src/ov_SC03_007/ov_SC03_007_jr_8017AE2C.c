@@ -2604,9 +2604,9 @@ extern s32 func_8017AE08(void);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern s32 guess_SnapActorToGround(u8 *a0);
-extern s32 guess_YawToPoint(void *a0, void *a1);
-extern s32 guess_DistSqXZToPoint(s32 a0, u16 *a1);
+extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
+extern s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *arg0, SVECTOR *arg1);
 extern s32 func_80012A60(s32 a0, s32 a1);
 
 extern s16 D_801EB220;
@@ -4910,7 +4910,7 @@ s32 func_8017EE50(s32 arg0)
 
 extern s32  func_8017EF68(void);
 extern s32 D_801270C8[];
-extern s32 guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 extern s32 func_8012B864(Unkstruct_801202A0 *a0);
 
 s32 func_8017EEA4(s32 a0) {
@@ -5440,7 +5440,7 @@ extern u8 D_8018BF30[];
 extern u8 D_8018BF3C[];
 extern u8 D_801BEC20[];
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 
 void func_8017F99C(s32 param_1) {
@@ -5917,7 +5917,7 @@ s32 func_80180388(s32 arg0)
 extern s32 D_801270C8[];
 extern s32 func_80180AF4(void);
 extern s32 func_8012B864(Unkstruct_801202A0 *a0);
-extern s32 guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 
 s32 func_801803DC(s32 a0) {
     s16 buf[3]; s32 r;
@@ -6418,11 +6418,11 @@ void func_80180E3C(s32 a0) {
 
 
 void func_80180F4C(s32 a0) {
-    extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+    extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8012CBA4(s32 a0);
     extern void guess_RequestSound(s32 a0, s32 a1);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-    extern s32  guess_YawToPoint(void *a0, void *a1);
+    extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
     extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
     extern s32  rand(void);
     extern u8   D_8018C048[];
@@ -6494,7 +6494,7 @@ void func_80180F4C(s32 a0) {
 
 extern void guess_SetVelocityXZFromLocal(Unkstruct_801202A0 *a0, s32 a1);
 extern s32  func_8012CBCC(s32 a0);
-extern s32  guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32  guess_GetGameVarByte(s32 arg);
@@ -6582,7 +6582,7 @@ void func_801810E4(s32 a0) {
 
 #include "common.h"
 
-extern void guess_SetLocalVelocity(s32 a0, s32 a1);
+extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_GetGameVarByte(s32 a0);
