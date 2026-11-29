@@ -27,7 +27,7 @@
     },
     ".claude/agents/pa-planner.md": {
       "base": "3.32.8",
-      "sha": "b348fa819b384b594a00065d86320cfdcc4da1415dc57c8d5b2902b86b535655",
+      "sha": "52119841ea7a7ca5c556573f8f379c47539b31ccad29261d096a5e9976b1c48b",
       "user": null
     },
     ".claude/agents/pa-thinker.md": {
@@ -272,7 +272,7 @@
     },
     "tools/pa_bugreport.py": {
       "base": null,
-      "sha": "e9ae45e022f51bca70e62885a8f707dd1ace28dab84954dd21d38122e25b08cb",
+      "sha": "8e25bb8663581e302f019e5d5a58b03631eadda5ff9f129a50d77c34daba52e2",
       "user": null
     },
     "tools/pa_ext.py": {
@@ -337,9 +337,9 @@
     }
   },
   "format": 1,
-  "git": "9cfb3f1e",
-  "installed": "2026-11-26T09:11:35Z",
+  "git": "6d8b66e1",
+  "installed": "2026-11-29T08:21:50Z",
   "package": null,
-  "phase": "3.33.1",
-  "upstream_version": "3.33.1"
+  "phase": "3.33.3",
+  "upstream_version": "3.33.3"
 }
