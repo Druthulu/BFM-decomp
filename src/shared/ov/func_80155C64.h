@@ -1,6 +1,6 @@
 /* func_80155C64 — shared body (overlay slot 0x80128158, h_exact 1cd0519c). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void guess_AddVertSpeed(s32 a0, s32 a1);
+extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
 extern s32 func_8014ED28();
 extern void guess_ClearMoveVector(s32 a0);

@@ -3,6 +3,6 @@
 /* guess_GetPadHeld: returns the object's held pad buttons (u16 at +0xAA)
  * Confidence medium, xref chain: returns +0xAA, which func_80148648 fills from the pad record's +0x32 word (held, per guess_g_MenuPadHeld)
  * Names ledger: config/names.tsv guess_GetPadHeld */
-u16 guess_GetPadHeld(s32 *a0) {
-    return *(u16*)((s32)a0 + 0xAA);
+u16 guess_GetPadHeld(Unkstruct_80126B58 *a0) {
+    return a0->unkAA.u;
 }

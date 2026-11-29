@@ -3,7 +3,7 @@
 extern s32 D_80062C14;
 extern void guess_StartPadVibration(void *a0);
 extern int func_80151204(int arg, int a1);
-extern void func_80149020(s32 *a0);
+extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
 void func_80152BF0(s32 a0)
 {

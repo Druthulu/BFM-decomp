@@ -4,7 +4,7 @@ extern u8 D_80078EC0;
 extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
 extern void func_80160818(s32 *a0);
 extern void guess_SetAnim(s32 a0, s32 a1);
-extern void func_80149034(s32 *a0);
+extern void func_80149034(Unkstruct_80126B58 *a0);
 extern void func_801553A8(s32 *a0);
 extern s32 guess_GetCameraRelativeYaw(s32 a0);
 extern void guess_NextStep(void *a0);

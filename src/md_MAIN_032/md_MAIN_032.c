@@ -46,7 +46,7 @@ void func_800CAEC0(u8 *a0) {
 void func_800CAF60(void *a0) {
     extern void guess_SetVelocityFromMoveVector(s32 a0);
     extern void guess_ApplyVelocity(s32 *a0);
-    extern void guess_AddVertSpeed(s32 a0, s32 a1);
+    extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
     extern s32  func_80161418(void *a0);
     extern s32  func_80155FD4(s32 a0, s32 a1);

@@ -3,7 +3,7 @@
 void func_800CCB20(void) {
 }
 
-extern void func_80149020(s32 a0);
+extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void (*D_800CE1E4[])(s32);
 
 void func_800CCB28(s32 param_1) {
