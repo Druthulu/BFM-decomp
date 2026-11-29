@@ -1661,11 +1661,11 @@ extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_80184D5C[])(void);
@@ -2421,7 +2421,7 @@ extern void func_80174EF0(s32 a0, s16 a1);
 extern s32 func_80175014(u8 *a0, u8 *a1, s32 a2);
 extern void func_80174F64(u8 *a0);
 extern void func_80174FBC(u8 *a0);
-extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, u8 *a2, u8 *a3);
+extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3);
 extern void func_80175184(s32* arg0);
 extern void func_80175114(s32 *a0);
 extern void func_80175184(s32* arg0);
@@ -2654,7 +2654,7 @@ extern void func_8017BEBC(s32 arg0);
 extern void (*D_801857E8[])(void);
 extern void func_8017CD9C(void *a0);
 extern void func_8017D0AC(void);
-extern s32 func_8017CDD8(s32 a0);
+extern s32 func_8017CDD8(Dst *a0);
 extern s32 func_8017CE1C(void);
 extern void (*D_801857F0[])(void);
 extern void func_8017CE40(void *a0);
@@ -5098,7 +5098,7 @@ extern s32 func_8014C050(s32 a0, s32 a1);
 extern void func_801815DC(void *a0);
 extern void func_80181658(void *a0);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 void func_801814DC(void *a0) {
     if (CAST_SIGN(u16, (s32)a0, 0x2) == 0) {
@@ -5328,7 +5328,7 @@ int func_80181C84(short *pos, int a1, int a2)
 }
 
 
-extern u8 *func_801290DC(s32 a0, u8 *a1);
+extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
 
 #define SHARED_FN func_80181CB8
 #include "../shared/multi/cls_ac6da29da753.h"

@@ -1235,7 +1235,7 @@ void func_801876B0(s32 arg0)
 
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void func_80186304(void * param_1, s32 param_2, int param_3);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_80186F14(void *a0);
 extern u8 D_80195B2C[];
 
@@ -1358,7 +1358,7 @@ extern void func_80181900(void*);
 
 extern void func_80186F58(Unkstruct_801202A0 *a0);
 extern void func_80186304(void * param_1, s32 param_2, int param_3);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 void func_80187A38(void *arg0) {
     CAST_SIGN(u32, (s32)arg0, 0xE8) |= 1;
@@ -1370,7 +1370,7 @@ void func_80187A38(void *arg0) {
 
 #include "common.h"
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_80186F58(Unkstruct_801202A0 *a0);
 
 void func_80187A8C(void *arg0) {
@@ -1860,7 +1860,7 @@ void func_801884C8(s32 a0) {
 
 extern void func_8013240C(s32 a0);
 extern void func_80183FCC(s32 param_1);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
 extern s32 D_801E44E0;
 extern u32 D_801E44EC;
@@ -2113,7 +2113,7 @@ void *func_80188A10(void *a0) {
 }
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
     void func_80188A5C(void *arg0) {
         ((void (*)(s32, s32))func_8012AD44)((s32)arg0, 1);
     }
@@ -2339,7 +2339,7 @@ extern s32 D_801965A0;
 extern void func_8012B21C(Unkstruct_801202A0 *a0);
 extern void RotMatrixY(s32 a0, void *a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 void func_80188F38(s32 a0)
 {
@@ -2619,7 +2619,7 @@ extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
 extern void func_8001C2C4(s32 a0);
 extern u8 *func_8012913C(s32 a0);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern u16 D_801965DC[];
 extern u16 D_801965DE[];
 extern u16 D_801965E0[];
@@ -2958,7 +2958,7 @@ extern s32 func_80132EF4(s32 a0, s32 a1);
 #include "common.h"
 
 extern u8 *func_8012913C(s32 a0);
-extern void func_80129350(Unkstruct_8011DB30 *a0, s32 a1);
+extern void func_80129350(Unkstruct_8011DB30 *a0, S800D22E4 *a1);
 extern void RotMatrixY(s32 a0, void *a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 
@@ -3080,7 +3080,7 @@ void func_8018A1D8(s32 a0)
 #include "common.h"
 
 extern u8 *func_8012913C(s32 a0);
-extern void func_80129350(Unkstruct_8011DB30 *a0, s32 a1);
+extern void func_80129350(Unkstruct_8011DB30 *a0, S800D22E4 *a1);
 
 u8 * func_8018A30C(s32 a0, s32 a1) {
     u8 *s0;
@@ -3371,7 +3371,7 @@ void func_8018AA88(void) {
 extern s32 D_801E4A58[];
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 void func_8018AAAC(void) {
     s32 *p;
@@ -3517,7 +3517,7 @@ s32 func_8018AD20(s32 a0) {
 
 #include "common.h"
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_8018A4C4(s32 a0);
 extern s32 D_801E4A58[];
 
@@ -3539,7 +3539,7 @@ void func_8018AD8C(s32 arg0, s32 arg1)
 
 #include "common.h"
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
 extern s32 D_801E4A58[];
@@ -3567,7 +3567,7 @@ void func_8018ADF0(s32 arg0) {
 #include "common.h"
 
 extern void func_8001C924(s32 a0, void *a1);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 func_80132EF4(s32 a0, s32 a1);
 extern s32 D_801E4A58[];
@@ -3605,7 +3605,7 @@ extern Blk20 D_800AE620;
 extern Blk16_956C D_801E2F08;
 
 extern u8 *func_8012913C(s32 a0);
-extern void func_80129350(Unkstruct_8011DB30 *a0, s32 a1);
+extern void func_80129350(Unkstruct_8011DB30 *a0, S800D22E4 *a1);
 extern void RotMatrixY(s32 a0, void *a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 
@@ -3938,7 +3938,7 @@ void func_8018B638(s32 arg0) {
 }
 
 
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern void func_801895E0(void *a0);
 
 void func_8018B6A0(s32 arg0) {
@@ -3957,7 +3957,7 @@ extern u8 D_80196614[];
 extern u8 D_80196620[];
 extern u8 D_80196660[];
 
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 
 void func_8018B6E8(s32 param_1) {
     s32 temp;
@@ -3981,8 +3981,8 @@ void func_8018B6E8(s32 param_1) {
 }
 
 
-extern s32 guess_StepPairSequence(s32, s32*);
-extern void func_801292C8(u8*);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 void func_8018B7A4(s32 param_1)
 {
@@ -3998,7 +3998,7 @@ void func_8018B7A4(s32 param_1)
 #include "common.h"
 
 extern u8 D_800D387C[];
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 
 void func_8018B7F8(s32 param_1)
 {
@@ -4055,7 +4055,7 @@ void func_8018B8CC(s32 param_1)
 
 
 extern s32 D_801270C8[0];
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 void func_8018B93C(void) {
     if (D_801270C8[0] == 0x13) {
@@ -4160,8 +4160,8 @@ void func_8018BAE4(s32 arg0) {
 
 
 extern void guess_AddVelocityToPos(void *);
-extern s32 guess_StepPairSequence(s32, s32*);
-extern void func_801292C8(u8*);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 #define SHARED_FN func_8018BB58
 #include "../shared/multi/cls_9d74594f1906.h"
@@ -4170,7 +4170,7 @@ extern void func_801292C8(u8*);
 
 #include "common.h"
 
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern s32 D_80196768;
 extern s32 D_80196774;
 
@@ -4211,8 +4211,8 @@ void func_8018BB9C(s32 param_1)
 
 
 extern void guess_AddVelocityToPos(void *);
-extern s32 guess_StepPairSequence(s32, s32*);
-extern void func_801292C8(u8*);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 void func_8018BC48(s32 a0) {
     guess_AddVelocityToPos((void *)a0);
@@ -4245,7 +4245,7 @@ extern s32 func_80128DB4(s32 a0, s32 *a1);
 extern u8 D_8019681C[];
 extern u8 D_80196828[];
 
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 
 void func_8018BD14(s32 param_1)
 {
@@ -4261,8 +4261,8 @@ void func_8018BD14(s32 param_1)
 }
 
 
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
-extern void func_801292C8(u8*);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 #define SHARED_FN func_8018BD90
 #include "../shared/ov/cls_c38bc40b159c.h"
 #undef SHARED_FN
@@ -4272,7 +4272,7 @@ extern void func_801292C8(u8*);
 
 /* ---- externs ------------------------------------------------------------ */
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 extern u8 D_801E4918;
 extern u8 D_801E491C;
@@ -4306,7 +4306,7 @@ extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerP
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
 
@@ -4350,7 +4350,7 @@ void func_8018BE88(s32 arg0) {
 }
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
     void func_8018BF88(u8 *a0) {
         ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x20;
         ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_8018C08C.unk102 |= 2;
@@ -4365,7 +4365,7 @@ void func_8018BFBC(s32 a0) {
 }
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
     void func_8018BFDC(u8 *a0) {
         CAST_SIGN(u16, a0, 0x102) |= 0x1;
         ((void (*)(void *, s32))func_8012AD44)(a0, 0x5);
@@ -4375,7 +4375,7 @@ extern void func_8012AD44(s32 *a0, s16 a1);
 #include "common.h"
 
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 void func_8018C008(s32 arg0) {
     s32 self = arg0;
@@ -4405,7 +4405,7 @@ void func_8018C08C(void *a0) {
 #include "common.h"
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern short D_80196B30;
 
 void func_8018C0C8(void *arg0) {
@@ -4557,14 +4557,14 @@ void func_8018C358(void *a0) {
 
 #include "common.h"
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 #define SHARED_FN func_8018C394
 #include "../shared/ov/cls_6f0784d64fc8.h"
 #undef SHARED_FN
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
     void func_8018C3C4(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unkFC.sb = 0x8;
         ((void (*)(s32, s32))func_8012AD44)((int)arg0, 0x2);
@@ -4587,7 +4587,7 @@ extern void func_8012AD44(s32 *a0, s16 a1);
 
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern s32 D_801270C8[0];
 void func_8018C3EC(void)
 {
@@ -5019,7 +5019,7 @@ void func_8018CCF8(s32 param_1)
 #include "common.h"
 
 extern u8 D_801E4958[];
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern void func_8018C2B0(u8 *a0, s8 a1);
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
 
@@ -5076,7 +5076,7 @@ void func_8018CE04(s32 param_1)
 
 extern void func_8018C2B0(u8 *a0, s8 a1);
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern u8 D_801E491C;
 
 void func_8018CEE0(void *param_1)

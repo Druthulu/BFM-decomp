@@ -1659,11 +1659,11 @@ extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_80187C20[])(void);
@@ -2420,7 +2420,7 @@ extern void func_80174EF0(s32 a0, s16 a1);
 extern s32 func_80175014(u8 *a0, u8 *a1, s32 a2);
 extern void func_80174F64(u8 *a0);
 extern void func_80174FBC(u8 *a0);
-extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, u8 *a2, u8 *a3);
+extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3);
 extern void func_80175184(s32* arg0);
 extern void func_80175114(s32 *a0);
 extern void func_80175184(s32* arg0);
@@ -4775,7 +4775,7 @@ void func_8017E538(s32 a0) {
 
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_8012ADE4(u8 *a0);
+extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern s32 func_8012B864(Unkstruct_801202A0 *a0);
 extern s32 func_8012BB3C(s32 arg0, s32 arg1, u32 arg2, s32 arg3);
@@ -6426,7 +6426,7 @@ void func_80181BB4(void *a0) {
 
 extern s32 func_80181EF0(void);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_8012AD44(void *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_80181DEC(s16 *param_1);
 extern void func_80181E88(void *a0);
 extern u8 D_801B7840[];
@@ -6977,8 +6977,8 @@ extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 extern u8 D_800D387C[];
 extern u8 D_800D3888[];
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
-extern u8 *func_801290DC(s32 a0, u8 *a1);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
 
 s32 func_80182AB4(s32 a0, s16 a1, s32 a2) {
     s32 ret;
@@ -7025,7 +7025,7 @@ void func_80182BA0(void *arg)
 }
 
 
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 #define SHARED_FN func_80182BE0
 #include "../shared/ov/cls_994388c8ff5f.h"
@@ -7752,7 +7752,7 @@ void func_80183D84(void *a0) {
 
 
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);   /* TU spelling (line 329) — cast at use */
 extern s32  rand(void);
 

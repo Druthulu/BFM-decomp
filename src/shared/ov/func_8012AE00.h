@@ -5,19 +5,19 @@ extern s32 *D_80126B90;
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_80013478(s32 a0, s32 a1);
-s32 func_8012AE00(s32 a0) {
+s32 func_8012AE00(Unkstruct_801202A0 *a0) {
     s16 sp10[3];
     s16 sp18[4];
     Blk8_80133CD4 sp20;
     s32 r1, r2;
     s32 base;
     s32 p18 = (s32)sp18;
-    sp10[0] = *(u16 *)(a0 + 0x3A);
-    sp10[1] = *(u16 *)(a0 + 0x3E);
-    sp10[2] = *(u16 *)(a0 + 0x42);
-    sp18[0] = *(u16 *)(a0 + 0x6);
-    sp18[1] = *(u16 *)(a0 + 0xA);
-    sp18[2] = *(u16 *)(a0 + 0xE);
+    sp10[0] = a0->unk3A.u;
+    sp10[1] = a0->unk3E.u;
+    sp10[2] = a0->unk42.u;
+    sp18[0] = a0->unk4.i.hi.u;
+    sp18[1] = a0->unk8.i.hi.u;
+    sp18[2] = a0->unkC.i.hi.u;
     base = (s32)&guess_g_PlayerActor;
     sp20 = *(Blk8_80133CD4 *)sp18;
     if (func_80135888((s32)guess_g_PlayerModelPtr, (s32)D_80126B90, (s32)sp10, (s32)&sp20) == 0) {
@@ -29,8 +29,8 @@ s32 func_8012AE00(s32 a0) {
     if (r1 < r2) {
         return 0;
     }
-    *(s32 *)(a0 + 0x4) = *(s32 *)(a0 + 0x38);
-    *(s32 *)(a0 + 0x8) = *(s32 *)(a0 + 0x3C);
-    *(s32 *)(a0 + 0xC) = *(s32 *)(a0 + 0x40);
+    a0->unk4.val = *(s32 *)((u8 *)a0 + 0x38);
+    a0->unk8.val = *(s32 *)((u8 *)a0 + 0x3C);
+    a0->unkC.val = *(s32 *)((u8 *)a0 + 0x40);
     return 1;
 }

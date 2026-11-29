@@ -1652,11 +1652,11 @@ extern void (*D_80187F44[])(void);
 extern void func_801663FC(Unkstruct_80126B58 *a0);
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_8018800C[])(void);
@@ -2406,7 +2406,7 @@ extern void func_80174EF0(s32 a0, s16 a1);
 extern s32 func_80175014(u8 *a0, u8 *a1, s32 a2);
 extern void func_80174F64(u8 *a0);
 extern void func_80174FBC(u8 *a0);
-extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, u8 *a2, u8 *a3);
+extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3);
 extern void func_80175184(s32* arg0);
 extern void func_80175114(s32 *a0);
 extern void func_80175184(s32* arg0);
@@ -3158,7 +3158,7 @@ extern s32  func_8012BC60(void *a0, void *a1);
 extern s32  func_8012B6D4(s16 *a0, s16 *a1);
 extern void func_8012B0B4(unsigned int *p, int a1, int a2);
 extern s32  func_8012CEB0(void *a0, void *a1, s32 a2);
-extern void func_8012ADE4(u8 *a0);
+extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(void *param_1);
 
 void func_80181490(s32 a0) {
@@ -5047,7 +5047,7 @@ void func_8018413C(void *a0) {
 
 
 
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 
 #define SHARED_FN func_80184178
 #include "../shared/ov/cls_1417d7c5fb18.h"
@@ -5056,8 +5056,8 @@ extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
 
 
 extern void guess_AddVelocityToPos(s32 a0);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
-extern void func_801292C8(s32 a0);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 #define SHARED_FN func_80184228
 #include "../shared/ov/cls_95772dbd671a.h"

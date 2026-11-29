@@ -1664,11 +1664,11 @@ extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_801897FC[])(void);
@@ -2425,7 +2425,7 @@ extern void func_80174EF0(s32 a0, s16 a1);
 extern s32 func_80175014(u8 *a0, u8 *a1, s32 a2);
 extern void func_80174F64(u8 *a0);
 extern void func_80174FBC(u8 *a0);
-extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, u8 *a2, u8 *a3);
+extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3);
 extern void func_80175184(s32* arg0);
 extern void func_80175114(s32 *a0);
 extern void func_80175184(s32* arg0);
@@ -2746,7 +2746,7 @@ extern void func_8017F5E4(s32 param_1);
 
 
 extern u8 *func_8012913C(s32 a0);
-extern void func_80129350(Unkstruct_8011DB30 *a0, s32 a1);
+extern void func_80129350(Unkstruct_8011DB30 *a0, S800D22E4 *a1);
 extern s32 D_801270D8;
 
 void func_8017F690(s32 param_1)
@@ -2804,8 +2804,8 @@ void func_8017F7A4(s32 arg0) {
 }
 
 
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
-extern void func_801292C8(u8 *a0);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 #define SHARED_FN func_8017F83C
 #include "../shared/ov/cls_c38bc40b159c.h"
 #undef SHARED_FN
@@ -3034,7 +3034,7 @@ void *param_1;
 #include "common.h"
 
 extern s32 D_801270D8;
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 void func_8017FDB0(void) {
     if (D_801270D8 > 5) {
@@ -3069,7 +3069,7 @@ extern s16 D_80126960;
 extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern void func_8004974C(void *a0, void *a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 void func_8017FE64(void *a0) {
     u8 *s0 = (u8 *)a0;

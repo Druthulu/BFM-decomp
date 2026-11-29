@@ -3,9 +3,9 @@
  * rank 1 src/ov_SC06_006/ov_SC06_006_jr_8017BEBC.c:2714 rejected by ov_SC04_003 */
 extern void func_8017D0AC(void);
 extern void func_800167B8(s32 a0);
-s32 SHARED_FN(s32 a0) {
+s32 SHARED_FN(Dst *a0) {
     func_8017D0AC();
     func_800167B8(0);
-    *(u8 *)(a0 + 0x15) += 1;
+    a0->unk15 += 1;
     return 0;
 }

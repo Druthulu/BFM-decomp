@@ -1667,11 +1667,11 @@ extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_801890CC[])(void);
@@ -2419,7 +2419,7 @@ extern void func_80174EF0(s32 a0, s16 a1);
 extern s32 func_80175014(u8 *a0, u8 *a1, s32 a2);
 extern void func_80174F64(u8 *a0);
 extern void func_80174FBC(u8 *a0);
-extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, u8 *a2, u8 *a3);
+extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3);
 extern void func_80175184(s32* arg0);
 extern void func_80175114(s32 *a0);
 extern void func_80175184(s32* arg0);
@@ -4339,7 +4339,7 @@ void func_8017F6B0(void *a0, s32 a1) {
  *                    the `Blk20` / `Mat32` spellings other TUs use.
  */
 
-extern u8 *func_801290DC(s32 a0, u8 *a1);
+extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern s32 rand(void);
@@ -4417,7 +4417,7 @@ s32 func_8017F76C(s16 *a0, s32 a1, s32 a2, s32 a3) {
 }
 
 
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
 
 void func_8017F9D4(a0)
@@ -5460,7 +5460,7 @@ extern s32 rsin(s32 a0);
 extern s32 guess_TurnStepToTarget(s32 a0, s32 a1);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
-extern void func_8012ADE4(u8 *a0);
+extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 guess_SnapActorToGround(u8 *a0);
@@ -5965,7 +5965,7 @@ extern s32 func_8012BC60(VECTOR *a0, VECTOR *a1);
 extern s32 func_8012B6D4(s16 *a0, s16 *a1);
 extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
 extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
-extern void func_8012ADE4(u8 *a0);
+extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 
 void func_801823E8(s32 a0) {
     Unkstruct_801202A0 *e;
@@ -6016,7 +6016,7 @@ extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_Objec
 #undef SHARED_FN
 
 
-extern u8 *func_801290DC(s32 a0, u8 *a1);
+extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern s32 rand(void);
@@ -6104,7 +6104,7 @@ void func_801827A8(void *a0) {
 
 extern u8 D_800D3918[];
 extern s32 func_80182B90(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 void func_801827E4(s32 s0) {
     s32 v1;
@@ -6159,7 +6159,7 @@ void func_801828C8(s32 arg0) {
 #include "../shared/engine_prelude.h"  /* match_one-only: gives SV3_8012CC88; the real TU (ov_SC02_026_jr_8017C180.c) already includes "../shared/engine_core.h" at file top */
 
 extern s32 func_80182CE4(s32 a0, s32 a1);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern void func_80182DBC(s32 a0);
 extern s32 func_80182B90(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 extern s32 func_800132BC(s32 a0, s32 a1);
@@ -6204,7 +6204,7 @@ void func_8018291C(s32 a0) {
 }
 
 
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 /* $v0 at exit: result of func_801292C8 or addiu $v0, $v0, -0x1 at ov_SC02_026:0x80182A38; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x28, ov_SC02_026 objdump */
     s32 func_80182A28(s32 arg0) {
         ((Unkstruct_8011DB30 *)arg0)->unk1C.s -= 1;
@@ -6227,7 +6227,7 @@ void func_80182A5C(s32 a0) {
 }
 
 
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern void func_80182DBC(s32 a0);
 
 void func_80182A9C(s32 arg0) {
@@ -6241,7 +6241,7 @@ void func_80182A9C(s32 arg0) {
 
 extern void func_80182DBC(s32 a0);
 extern s32 func_8012C51C(void *a0, s32 a1);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 
 void func_80182AF4(s32 a0) {

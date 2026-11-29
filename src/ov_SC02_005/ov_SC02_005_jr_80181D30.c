@@ -1666,11 +1666,11 @@ extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_80193890[])(void);
@@ -2420,7 +2420,7 @@ extern void func_80174EF0(s32 a0, s16 a1);
 extern s32 func_80175014(u8 *a0, u8 *a1, s32 a2);
 extern void func_80174F64(u8 *a0);
 extern void func_80174FBC(u8 *a0);
-extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, u8 *a2, u8 *a3);
+extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3);
 extern void func_80175184(s32* arg0);
 extern void func_80175114(s32 *a0);
 extern void func_80175184(s32* arg0);
@@ -2828,7 +2828,7 @@ void func_80181D30(u8* arg0) {
 }
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern void func_80181F68(void *a0);
 extern s16 D_801E43A8;
@@ -3025,7 +3025,7 @@ extern u8 D_80195B2C[];
 
 extern void guess_StartPadVibration(void *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void func_80183B0C(void);
 extern void func_80186304(void * param_1, s32 param_2, int param_3);
@@ -3103,7 +3103,7 @@ void func_801822EC(u8 *arg0) {
 #include "common.h"
 
 extern s32 func_8012CBCC(s32 a0);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_80186304(void * param_1, s32 param_2, int param_3);
@@ -3280,7 +3280,7 @@ void func_80182810(void *arg0) {
 
 #include "common.h"
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_80186F14(void *a0);
 
 void func_801828D8(void *arg0) {
@@ -3322,7 +3322,7 @@ void func_80182918(s32 a0) {
 #include "common.h"
 
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_80186304(void * param_1, s32 param_2, int param_3);
 extern void func_80184C20(s32 a0);
 extern void func_80186F58(Unkstruct_801202A0 *a0);
@@ -3378,7 +3378,7 @@ extern void func_8018415C(void *a0);
 extern void func_80182810(void *a0);
 extern void func_801828D8(void *arg0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_80186F14(void *a0);
 extern void func_80186C0C(void *a0);
 
@@ -3507,7 +3507,7 @@ void func_80182A8C(s32 s0) {
 
 extern void func_80186178(s32 *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_80186304(void * param_1, s32 param_2, int param_3);
 
 void func_80182D80(s32 arg0) {
@@ -3562,7 +3562,7 @@ void func_80182E78(void *a0) {
 
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void func_80186304(void * param_1, s32 param_2, int param_3);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_80186F14(void *a0);
 extern u8 D_80195B2C[];
 extern void func_8017BEE8(void *a0, void *a1, s32 a2, s32 a3);
@@ -3736,7 +3736,7 @@ extern void func_8018415C(void *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void func_80186F58(Unkstruct_801202A0 *a0);
 extern void func_80184C20(s32 a0);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_80186304(void * param_1, s32 param_2, int param_3);
 extern void func_80186BB8(void);
 extern void func_80186D00(void);
@@ -3907,7 +3907,7 @@ extern s32 D_80195B1C[];
 extern s32 func_8012CBF4(s32 a0);
 extern s32 func_8012CBA4(s32 a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80186304(void * param_1, s32 param_2, int param_3);
@@ -4001,7 +4001,7 @@ extern void func_80182740(void *a0);
 extern void func_801827A8(void *a0);
 extern void func_80182810(void *a0);
 extern void func_801828D8(void *arg0);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void func_80186304(void * param_1, s32 param_2, int param_3);
 extern void func_80186F14(void *a0);
@@ -4170,7 +4170,7 @@ extern void (*D_80196320[])(void);
 
 
 extern void (*D_80196328[])(void);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 void func_80183D54(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unkC1.s = 0;
@@ -4494,7 +4494,7 @@ void func_80184404(s32 a0) {
 }
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern s32 D_801963FC;
 
@@ -4602,7 +4602,7 @@ extern s16 D_80126CB8;
 extern u16 D_801E4BBC;
 extern void *func_8018ABE0(s32 a0);
 extern void func_80132DC4(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 void func_801846CC(void *a0)
 {
@@ -4772,7 +4772,7 @@ void func_80184828(void *a0)
 }
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_8018B058(s32 a0);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern void func_8018AF58(s32 a0);
@@ -4790,7 +4790,7 @@ void func_801849E4(s32 arg0)
 }
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 void func_80184A34(void *arg0) {
     CAST_WIDTH(u16, (s32)arg0, 0xDC) = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u;
@@ -4806,7 +4806,7 @@ void func_80184A34(void *arg0) {
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern s32 D_801963FC;
 
@@ -4882,7 +4882,7 @@ void func_80184A8C(void *a0) {
 
 
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern s32 D_801963FC;
 
@@ -4914,7 +4914,7 @@ void func_80184C20(s32 a0) {
 #include "common.h"
 
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern u8 D_80196414[];
 
 void func_80184CA4(void *arg0)
@@ -4933,7 +4933,7 @@ void func_80184CA4(void *arg0)
 }
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
     void func_80184D24(void *arg0) {
         ((void (*)(s32, s32))func_8012AD44)((s32)arg0, 0x7);
     }

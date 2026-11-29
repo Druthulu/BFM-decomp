@@ -2430,7 +2430,7 @@ extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
-extern u8 *func_801290DC(s32 a0, u8 *a1);
+extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
 extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 rand(void);
@@ -2517,7 +2517,7 @@ void func_80185B34(s32 param_1) {
 
 extern void func_80185C0C(s32 arg0);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 void func_80185B78(void *a0) {
     s8 *s0;

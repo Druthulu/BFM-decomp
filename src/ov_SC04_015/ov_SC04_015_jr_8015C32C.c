@@ -5775,7 +5775,7 @@ extern u8 *func_800D222C(void *a0, void *a1, s32 a2);
 extern void ApplyTransposeMatrixLV(void *a0, void *a1, void *a2);
 extern s32 ratan2(s32 a0, s32 a1);
 extern void func_80048D9C(void *a0, void *a1);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern s32 guess_FreeSmallObject(u8 *a0);
 
 void func_80169BBC(s32 arg0) {
@@ -5860,7 +5860,7 @@ void func_80169F00(void *a0) {
 
 extern void func_800D1FC8(s32 a0, s32 a1);
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern s32 guess_FreeSmallObject(u8 *a0);
 
 extern char D_801875C8[];

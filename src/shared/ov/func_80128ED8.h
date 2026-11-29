@@ -3,7 +3,7 @@
 /* guess_StepPairSequence: advances the cursor a1 {table, index, count} one tick through 8-byte entries {u16 a, u16 b, u32 flags} and writes a, b to a0 +0x28/+0x2A
  * Confidence medium, code inference: count--; at 0: flags & 0xC0 == 0xC0 -> end (1); & 0x80 -> index 0 else index+1; count = flags & 0x3F; a0+0x28/+0x2A = entry halves
  * Names ledger: config/names.tsv guess_StepPairSequence */
-s32 guess_StepPairSequence(s32 param_1, s32 *param_2) {
+s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2) {
     s32 iVar4;   /* base ptr, lives whole fn in $t0 */
     register s32 cnt   __asm__("$2");   /* decremented count in $v0 */  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
     register s32 cc    __asm__("$3");   /* preserved count copy in $v1 (forces the bne-delay-slot copy) */  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
@@ -38,8 +38,8 @@ s32 guess_StepPairSequence(s32 param_1, s32 *param_2) {
         }
         *(u16 *)((s32)param_2 + 6) =
             (u16)(*(u32 *)((s16)param_2[1] * 8 + iVar4 + 4) & 0x3f);
-        *(u16 *)(param_1 + 0x28) = *(u16 *)((s16)param_2[1] * 8 + iVar4);
-        *(u16 *)(param_1 + 0x2a) = *(u16 *)((s16)param_2[1] * 8 + iVar4 + 2);
+        param_1->unk28.w.unk28.u = *(u16 *)((s16)param_2[1] * 8 + iVar4);
+        param_1->unk28.w.unk2A.u = *(u16 *)((s16)param_2[1] * 8 + iVar4 + 2);
     }
     return 0;
 }

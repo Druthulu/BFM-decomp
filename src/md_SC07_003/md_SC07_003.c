@@ -3953,7 +3953,7 @@ void func_801A5A10(s32 param_1)
 }
 
 
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void func_801292C8(u8 *a0);
 extern void guess_AddVelocityToPos(void *);
 

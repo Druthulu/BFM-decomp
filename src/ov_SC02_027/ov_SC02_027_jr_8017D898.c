@@ -1664,11 +1664,11 @@ extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_8018E1F0[])(void);
@@ -2417,7 +2417,7 @@ extern void func_80174EF0(s32 a0, s16 a1);
 extern s32 func_80175014(u8 *a0, u8 *a1, s32 a2);
 extern void func_80174F64(u8 *a0);
 extern void func_80174FBC(u8 *a0);
-extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, u8 *a2, u8 *a3);
+extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3);
 extern void func_80175184(s32* arg0);
 extern void func_80175114(s32 *a0);
 extern void func_80175184(s32* arg0);
@@ -3725,7 +3725,7 @@ extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_Pl
 extern unsigned char guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern s32 rand(void);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern s32 func_80133784(s32 a0, void *a1, s32 a2);
 extern void RotMatrixY(s32 a0, void *a1);
 extern void RotTransSV(void *a0, void *a1, void *a2);
@@ -3894,7 +3894,7 @@ void func_80180538(void *a0) {
 
 extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 void func_801805EC(s32 a0)
 {
@@ -3967,7 +3967,7 @@ s32 func_801806FC(void *a0)
  * same TU.
  */
 
-extern u8 *func_801290DC(s32 a0, u8 *a1);
+extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern void RotMatrixY(s32 a0, void *a1);
@@ -5188,7 +5188,7 @@ void func_801824AC(s32 arg0)
 }
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
     void func_801825B0(void *arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk1C.s = 0x20;
         ((void (*)(s32, s32))func_8012AD44)((s32)arg0, 0x1);
@@ -5196,7 +5196,7 @@ extern void func_8012AD44(s32 *a0, s16 a1);
 
 
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 #define SHARED_FN func_801825D8
 #include "../shared/ov/cls_aebc1a3cf374.h"
@@ -5236,7 +5236,7 @@ void func_80182674(s32 *arg0) {
 
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 #define SHARED_FN func_801826FC
 #include "../shared/ov/cls_71c351e41207.h"
@@ -5250,7 +5250,7 @@ extern void func_8012AD44(s32 *a0, s16 a1);
 
 extern void (*D_8018B99C)(void *);
 extern void func_8013C9C4(void *arg0);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s16 D_801AB624[];
 
@@ -5373,7 +5373,7 @@ void func_80182868(void *a0)
 
 
 extern s32 guess_TestGameFlag(s32 arg0);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 void func_80182A44(void *arg0) {
     if (((guess_TestGameFlag(0xAE) & 0xFF) != 0) || (((Unkstruct_801202A0 *)arg0)->unk70.s == 0)) {
@@ -5388,7 +5388,7 @@ void func_80182A44(void *arg0) {
 
 void func_80182AA4(void *a0) {
     extern s16 D_801AB676[][4]; /* 4 x s16 records, not a RECT (judge c1: decided apart, T19.c13) */
-    extern void func_8012AD44(s32 *a0, s16 a1);
+    extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
     extern void guess_RequestSound(s32 a0, s32 a1);
     s32 v0;
 
@@ -5819,7 +5819,7 @@ void func_801832B0(u8 *a0)
 }
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
     void func_801832D8(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unkFC.s = 0;
         ((void (*)(void *, s32))func_8012AD44)((void *)a0, 0x1);
@@ -5827,7 +5827,7 @@ extern void func_8012AD44(s32 *a0, s16 a1);
 
 
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 #define SHARED_FN func_801832FC
 #include "../shared/ov/cls_5c7a3349dbaf.h"
@@ -5835,7 +5835,7 @@ extern void func_8012AD44(s32 *a0, s16 a1);
 
 
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 #define SHARED_FN func_80183344
 #include "../shared/ov/cls_67e86f007bee.h"
@@ -5968,19 +5968,19 @@ void func_801834E8(void *a0)
 }
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 #define SHARED_FN func_80183658
 #include "../shared/ov/cls_71c351e41207.h"
 #undef SHARED_FN
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 #define SHARED_FN func_80183680
 #include "../shared/ov/cls_5e8384473cfa.h"
 #undef SHARED_FN
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_80178D18(void);
 
 #define SHARED_FN func_801836B0
@@ -6113,7 +6113,7 @@ L801838C0:
 }
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
     void func_801838E8(s32 *a0) {
         ((Unkstruct_801202A0 *)a0)->unk14.val = 0xFFF80000;
         ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x50;
@@ -6121,7 +6121,7 @@ extern void func_8012AD44(s32 *a0, s16 a1);
     }
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 #define SHARED_FN func_80183918
 #include "../shared/ov/cls_2e3772ddf907.h"
 #undef SHARED_FN
@@ -6291,7 +6291,7 @@ void func_80183CF4(s32 arg0)
 extern s32 func_800CF8B4(void);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
 #define SHARED_FN func_80183D5C
@@ -8115,7 +8115,7 @@ s32 a1;
  *                    the `Blk20` / `Mat32` spellings other TUs use.
  */
 
-extern u8 *func_801290DC(s32 a0, u8 *a1);
+extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern s32 rand(void);

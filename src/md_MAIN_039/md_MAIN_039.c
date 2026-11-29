@@ -399,7 +399,7 @@ void func_800CB804(void *arg0) {
 
 extern void *guess_AllocSpriteObject(void);
 extern void func_8001CC3C(s32, s32, s32, s32);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
@@ -464,7 +464,7 @@ extern void guess_AddVelocityToPos_5(s32 a0);
 extern void func_800CBC40(void*, s32);
 extern s32 guess_TickWaitTimer_2(s32 a0);
 extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 
 void func_800CBAAC(s32 param_1)
 {
@@ -485,7 +485,7 @@ void func_800CBAAC(s32 param_1)
 }
 
 
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern s32 guess_TickWaitTimer_2(s32 a0);
 extern void guess_AddVelocityToPos_5(s32 a0);
 extern void func_800CBC10(void*);
@@ -558,7 +558,7 @@ void func_800CBC60(void *arg0) {
 extern void *guess_AllocSpriteObject(void);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern s32 guess_FreeSmallObject(u8 *a0);
 
 void func_800CBCBC(void *a0)
@@ -595,7 +595,7 @@ void func_800CBCBC(void *a0)
 
 
 extern s32 guess_FreeSmallObject(u8 *a0);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 
 void func_800CBD90(void *arg0) {
     s32 q;

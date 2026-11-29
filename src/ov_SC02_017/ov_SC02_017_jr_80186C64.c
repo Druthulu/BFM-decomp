@@ -1657,11 +1657,11 @@ extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_8018D484[])(void);
@@ -2419,7 +2419,7 @@ extern void func_80174EF0(s32 a0, s16 a1);
 extern s32 func_80175014(u8 *a0, u8 *a1, s32 a2);
 extern void func_80174F64(u8 *a0);
 extern void func_80174FBC(u8 *a0);
-extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, u8 *a2, u8 *a3);
+extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3);
 extern void func_80175184(s32* arg0);
 extern void func_80175114(s32 *a0);
 extern void func_80175184(s32* arg0);
@@ -2907,7 +2907,7 @@ extern void func_80182468(s32 arg0);
 extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern u8 D_8018E5EC[];
 extern void func_80182558(void *arg0);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_801825F4(s32 arg0);
 extern void func_80182670(void *a0);
 extern void (*D_8018E60C[])();
@@ -2934,7 +2934,7 @@ extern void func_80182A54(void *a0);
 extern s32 D_8018E768[];
 extern void func_80182A90(s32 a0);
 extern void func_80182B44(s32 a0);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern void guess_AddVelocityToPos(S800D22E4*);
 extern void func_80182EB0(s32 arg0);
 extern void (*D_8018E90C[])();
@@ -2946,7 +2946,7 @@ extern u8 D_8018E8DC[];
 extern u16 guess_g_ScreenWidth; // Names ledger: config/names.tsv guess_g_ScreenWidth
 extern u16 guess_g_ScreenHeight; // Names ledger: config/names.tsv guess_g_ScreenHeight
 extern void func_80182FD0(int param);
-extern u8 *func_801290DC(s32 a0, u8 *a1);
+extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
 extern u8 D_8018E8EC[];
 extern void func_801831FC(s32 arg0);
 extern void (*D_8018E914[])(void);
@@ -3131,7 +3131,7 @@ extern char D_801D0DA8;
 extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 extern s32 func_80185B5C(s32 a0);
 extern void func_80185C68(Unkstruct_801202A0 *arg0);
-extern void func_8012ADE4(u8 *a0);
+extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void func_80185EE4(Unkstruct_801202A0 *a0);
@@ -3184,7 +3184,7 @@ extern s32  func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);   /* TU spelling (§376); calls are fn-ptr cast */
-extern void func_8012ADE4(u8*);
+extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern s32 func_80185F88(s32 a0);   /* TU spelling (§376); call is fn-ptr cast */
 extern s32  guess_SpawnActorType1C(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);   /* TU spelling (§376) */
@@ -5438,7 +5438,7 @@ extern s32 func_8018A310(s32 arg0);
 extern s32 guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_8018A368(Unkstruct_801202A0 *arg0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
@@ -5480,7 +5480,7 @@ void func_80189DF0(s32 a0) {
 
 
 extern s32 rand(void);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern s32 func_80132EF4(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8018A368(Unkstruct_801202A0 *arg0);
@@ -5557,7 +5557,7 @@ void func_80189EEC(s32 arg0) {
 
 
 extern s32 rand(void);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern s32 func_80132EF4(s32 a0, s32 a1);
 extern void func_8018A368(Unkstruct_801202A0 *arg0);
 extern void func_8018A3E4(void *arg0);

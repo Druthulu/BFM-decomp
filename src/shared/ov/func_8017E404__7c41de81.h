@@ -4,7 +4,7 @@ extern s32 func_8012BC60(VECTOR *a0, VECTOR *a1);
 extern s32 ratan2(s32, s32);
 extern void func_8012B0B4(SVEC *, s32, s32);
 extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
-extern void func_8012ADE4(u8 *a0);
+extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 s32 func_8017E404(s32 param_1, s32 param_2)
 {
     s32 p1 = param_1;

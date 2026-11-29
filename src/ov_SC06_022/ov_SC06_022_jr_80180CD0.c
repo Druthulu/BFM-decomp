@@ -1651,11 +1651,11 @@ extern void (*D_80190200[])(void);
 extern void func_801663FC(Unkstruct_80126B58 *a0);
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_801902C8[])(void);
@@ -2413,7 +2413,7 @@ extern void func_80174EF0(s32 a0, s16 a1);
 extern s32 func_80175014(u8 *a0, u8 *a1, s32 a2);
 extern void func_80174F64(u8 *a0);
 extern void func_80174FBC(u8 *a0);
-extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, u8 *a2, u8 *a3);
+extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3);
 extern void func_80175184(s32* arg0);
 extern void func_80175114(s32 *a0);
 extern void func_80175184(s32* arg0);
@@ -2696,7 +2696,7 @@ extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void func_8017E2B0(void *arg0);
 extern void (*D_80190F7C[])(void);
 extern void func_8017E2F4(void *a0);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern void func_8017E3C8(Unkstruct_8011DB30 *arg0);
 extern void (*D_80190F84[])(void);
 extern void func_8017E40C(void *a0);
@@ -2764,7 +2764,7 @@ extern s32 func_8017F804(s16 *a0);
 extern s16 D_80126CB0;
 extern s32 func_8017F830(s16 *a0);
 extern void func_801800CC(s32 a0);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern s16 D_801AD2E2[];
 extern u8 D_801AD318[];
 extern void func_8017FA1C(s32 arg0);
@@ -2809,7 +2809,7 @@ void func_80180CD0(s32 s0)
 {
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern void func_8001C1E4(void *a0, void *a1);
-    extern void func_8012AD44(s32 *a0, s16 a1);
+    extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
     extern u8 D_801AD394[];
     extern void (*D_801AD3DC[])(void);
 
@@ -3038,14 +3038,14 @@ void func_801811A4(s32 param_1) {
 
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 rand(void);
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 #define SHARED_FN func_801812F8
 #include "../shared/ov/cls_68d72a52b3dc.h"
 #undef SHARED_FN
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 #define SHARED_FN func_80181394
 #include "../shared/ov/cls_1051be3275dd.h"

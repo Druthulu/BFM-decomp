@@ -1667,11 +1667,11 @@ extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_80186508[])(void);
@@ -2429,7 +2429,7 @@ extern void func_80174EF0(s32 a0, s16 a1);
 extern s32 func_80175014(u8 *a0, u8 *a1, s32 a2);
 extern void func_80174F64(u8 *a0);
 extern void func_80174FBC(u8 *a0);
-extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, u8 *a2, u8 *a3);
+extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3);
 extern void func_80175184(s32* arg0);
 extern void func_80175114(s32 *a0);
 extern void func_80175184(s32* arg0);
@@ -6324,7 +6324,7 @@ void func_80180FA8(void *a0)
 
 
 extern s32 D_80127190;
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 void func_80181040(void *a0) {
     u16 v0;
@@ -6363,7 +6363,7 @@ extern void RotMatrixYXZ(void *a0, void *a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_800D23D0(void *a0);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
 extern void func_801696D8(s32 a0, s32 a1);
 extern void func_80169A4C(s32 a0, s32 a1);
@@ -6477,7 +6477,7 @@ extern s32 rand(void);
 extern void RotMatrixYXZ(void *a0, void *a1);
 extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_800D23D0(void *a0);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
 extern void func_801696D8(s32 a0, s32 a1);
 extern s32 func_80135168(u16 a0, u16 *a1, u16 *a2);
@@ -6632,7 +6632,7 @@ void func_801816E4(void *a0)
 
 
 extern Poly12Obj D_801C5B00[];
-extern void func_801292C8(u8 *arg0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 void func_80181770(u8 *arg0) {
     u16 sp1E;
@@ -6649,7 +6649,7 @@ void func_80181770(u8 *arg0) {
 }
 
 
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
 
 void func_801817CC(s32 *a0) {
@@ -6669,7 +6669,7 @@ void func_801817CC(s32 *a0) {
 
 extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_800D23D0(void *a0);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern void func_801696D8(s32 a0, s32 a1);
 extern void RotMatrixYXZ(void *a0, void *a1);
 extern s32 rand(void);
@@ -7655,7 +7655,7 @@ void func_80183054(s32 arg0)
   extern u32 D_801C7598;
   extern s32 guess_AllocSpriteObjectHigh(void);
   extern s32 func_8012C098(void *);
-  extern void func_8012AD44(s32 *, s16);
+  extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
   extern void guess_SetWaitTimer(Unkstruct_801202A0 *, s32);
   extern void func_80183258(s32 *);
   s32 iVar1;

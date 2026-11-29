@@ -3254,7 +3254,7 @@ extern void func_80143458(s32 param_1);
 extern u8 D_800D387C[];
 extern u32 D_80188318[];
 
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 
 void func_80143458(s32 param_1)
 {
@@ -3292,7 +3292,7 @@ extern void func_8014358C(s32 param_1);
 // @unstuck(P36): none — MATCH (pending gate)
 
 
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 
 void func_8014358C(s32 param_1)
 {
@@ -3506,7 +3506,7 @@ void func_80144364(int param_1) {
 extern void guess_ZeroMemory(void *a0, s32 a1);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 D_80188448;

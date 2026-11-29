@@ -1664,11 +1664,11 @@ extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_8018DBAC[])(void);
@@ -2431,7 +2431,7 @@ extern void func_80174EF0(s32 a0, s16 a1);
 extern s32 func_80175014(u8 *a0, u8 *a1, s32 a2);
 extern void func_80174F64(u8 *a0);
 extern void func_80174FBC(u8 *a0);
-extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, u8 *a2, u8 *a3);
+extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3);
 extern void func_80175184(s32* arg0);
 extern void func_80175114(s32 *a0);
 extern void func_80175184(s32* arg0);
@@ -2656,7 +2656,7 @@ extern void func_8001CF30(void *a0);
 extern u8 D_8018E650;
 extern void func_8017CD50(s32 a0);
 extern s32 func_8017E404(s32 a0, s32 a1);
-extern s32 func_8012AE00(s32 a0);
+extern s32 func_8012AE00(Unkstruct_801202A0 *a0);
 extern void func_8017E51C(s32 a0);
 extern s16 D_8018E6CC;
 extern s16 D_8018E6D0;
@@ -3359,7 +3359,7 @@ void func_80188754(void *a0) {
 #include "../shared/ov/func_80188790.h"
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 #define SHARED_FN func_801888CC
 #include "../shared/ov/cls_71c351e41207.h"
 #undef SHARED_FN
@@ -3464,7 +3464,7 @@ void func_801888F4(void *arg0)
 s32 func_80188A18(s32 param_1)
 {
     extern void guess_AddVelocityToPos(S800D22E4 *a0);
-    extern void func_801292C8(u8 *a0);
+    extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
     register unsigned short c __asm__("$5");  // !FAKE: pin $5 c — local-alloc find_free_reg, local-alloc.c:2073 (P36 S105 f7 minimum-lever) wall:lreg-priority
     int d;
@@ -3532,7 +3532,7 @@ void func_80188AEC(void *a0) {
 
 
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 #define SHARED_FN func_80188BAC
 #include "../shared/ov/cls_eeb60d4631f0.h"
@@ -3556,8 +3556,8 @@ extern void func_801292C8(u8 *a0);
  * `__asm__(...)`. The two C identifiers never collide, so cc1 never runs the conflicting-
  * types check at all, and the emitted symbol/instructions are unaffected. */
 
-extern u8 *func_801290DC(s32 a0, u8 *a1);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 
@@ -3590,8 +3590,8 @@ extern void (*D_8018F5A0[])(void);
 #undef SHARED_FN
 
 
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
-extern void func_801292C8(u8*);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 #define SHARED_FN func_80188CD8
 #include "../shared/ov/cls_c38bc40b159c.h"
 #undef SHARED_FN

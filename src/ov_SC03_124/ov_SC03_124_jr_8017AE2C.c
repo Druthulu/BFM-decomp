@@ -1653,11 +1653,11 @@ extern void (*D_8018DA98[])(void);
 extern void func_801663FC(void *a0);
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_8018DB60[])(void);
@@ -2403,7 +2403,7 @@ extern void func_80174EF0(s32 a0, s16 a1);
 extern s32 func_80175014(u8 *a0, u8 *a1, s32 a2);
 extern void func_80174F64(u8 *a0);
 extern void func_80174FBC(u8 *a0);
-extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, u8 *a2, u8 *a3);
+extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3);
 extern void func_80175184(s32* arg0);
 extern void func_80175114(s32 *a0);
 extern void func_80175184(s32* arg0);
@@ -5117,10 +5117,10 @@ extern void (*D_8018FBB8)(void);
 extern s32 D_8018FBC4;
 extern s16 D_8018FBC8;
 extern s16 D_8018FBC2;
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos(void *a0);
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 void func_8017F63C(void *s1) {
     s32 base;
@@ -5184,7 +5184,7 @@ void func_8017F768(s32 a0v) {
     extern s32 D_8018FBCC;
     extern s16 D_8018FBC0;
     extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
-    extern u8 *func_801290DC(s32 a0, u8 *a1);
+    extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
     /* §272/index-L15: this TU declares `extern void func_8017F768(void);` (line 5667) and calls
      * it with no args, so the definition MUST keep the (void) signature; the real incoming
      * argument is read off $a0 with a register pin (§42/§73 PARAMS axis) and copied into an

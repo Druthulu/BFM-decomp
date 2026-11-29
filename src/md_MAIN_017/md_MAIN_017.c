@@ -72,7 +72,7 @@ void func_800CAFA0(void *a0) {
     extern void RotMatrixY(s32, void *);
     extern s32 rcos(s32);
     extern void guess_RotTransSVWithMatrix(s32, s32, s32);
-    extern s32 guess_StepPairSequence(s32, s32 *);
+    extern s32 guess_StepPairSequence(RenderHead *, s32 *);
 
     struct { s16 x, y, z; } sv;
     Blk20 m;
@@ -119,7 +119,7 @@ void func_800CB1CC(void *arg0) {
     extern void *guess_AllocSpriteObject(void);
     extern s32 func_80146AB4(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s32 a6);
     extern void func_8001CC3C(s32 a0, void *a1, s32 a2, s32 a3);
-    extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+    extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
     extern u8 D_800CB324[];
     extern u8 D_800CB330[];
 

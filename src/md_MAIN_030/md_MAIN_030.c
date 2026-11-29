@@ -170,7 +170,7 @@ void func_800CB1EC(void *a0) {
     extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
     extern s16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
     extern void guess_ZeroMemory(void *a0, s32 a1);
-    extern s32 guess_StepPairSequence(s32 a0, s32 *a1);
+    extern s32 guess_StepPairSequence(RenderHead *a0, s32 *a1);
     extern void RotMatrixY(s32 a0, void *a1);
     extern s32 rcos(s32 a0);
     extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);

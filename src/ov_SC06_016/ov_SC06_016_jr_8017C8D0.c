@@ -1666,11 +1666,11 @@ extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_80187E48[])(void);
@@ -2425,7 +2425,7 @@ extern void func_80174EF0(s32 a0, s16 a1);
 extern s32 func_80175014(u8 *a0, u8 *a1, s32 a2);
 extern void func_80174F64(u8 *a0);
 extern void func_80174FBC(u8 *a0);
-extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, u8 *a2, u8 *a3);
+extern s32 func_8017509C(Unkstruct_80180FE8 *a0, s32 a1, SVECTOR *a2, SVECTOR *a3);
 extern void func_80175184(s32* arg0);
 extern void func_80175114(s32 *a0);
 extern void func_80175184(s32* arg0);
@@ -3850,7 +3850,7 @@ extern void func_8017F5FC(s32 param_1);
 extern void func_801845E8(s32 a0);
 extern void func_80184660(s32 a0, s32 a1);
 extern void func_80184804(void);
-extern u8 *func_801290DC(s32 a0, u8 *a1);
+extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
 extern s32 rand(void);
 
@@ -4898,13 +4898,13 @@ void func_80180DE8(void *a0) {
  *   L1680 extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
  *   L1684 extern s32  guess_StepPairSequence(s32 param_1, s32 *param_2);
  *   L2648 extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);        */
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_RotTransSVWithObjMatrix(s32 a0, s32 a1, s32 a2);
 
 /* Not declared anywhere in the destination TU; fleet-modal spelling
  * (decl_prior n=1565, 1590 occurrences in src/). */
-extern void func_801292C8(u8 *a0);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 /* Address-taken only (lui/addiu, never dereferenced here), so the raw word
  * form + &-at-the-use-site is the law-4 spelling; `extern s32 D_x;` is also
@@ -5072,10 +5072,10 @@ void func_80181068(void *a0) {
 
 extern u8 D_801890F0[];
 extern u8 D_801890FC[];
-extern void guess_StartPairSequence(s32 a0, s32 a1, s32 a2);
-extern s32 guess_StepPairSequence(s32 param_1, s32 *param_2);
-extern void func_801292C8(u8 *a0);
-extern void func_80129350(Unkstruct_8011DB30 *a0, s32 a1);
+extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern void func_801292C8(Unkstruct_8011DB30 *a0);
+extern void func_80129350(Unkstruct_8011DB30 *a0, S800D22E4 *a1);
 
 void func_801810A4(s32 a0) {
     s32 obj = CAST_WIDTH(s32, a0, 0x2C);
