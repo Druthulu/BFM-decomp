@@ -3,7 +3,7 @@
 int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4)
 {
     extern u16 D_8018E6F8;
-    extern s32 func_80134C20(s32, s32, s32, s32);
+    extern s32 func_80134C20(s32 arg0, S0_801347A0 *arg1, s32 arg2, s32 arg3);
 
     Map_80133AB0 *map = (Map_80133AB0 *)param_4;
     u32 X, Y;

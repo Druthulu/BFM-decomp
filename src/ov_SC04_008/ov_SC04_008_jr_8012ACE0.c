@@ -1039,7 +1039,7 @@ extern s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
 extern s32 func_8012CC64(s32 a0, s32 a1);
 extern int guess_HandleActorEventDefault(int, int);
-extern s32 guess_SpawnActorType1C(s32 a0, s32 a1);
+extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 func_8012CBF4(s32 a0);
@@ -2207,7 +2207,7 @@ int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4)
 
 
 s32 func_80134C20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    extern s32 guess_Vec3sDotAdd_3(s32 a0, s32 a1, s32 a2);
+    extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
     extern void * D_8017F054;
     extern void * D_8017F058;
     extern void * D_8017F05C;
@@ -2431,7 +2431,7 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
  */
 extern s16 func_80135480(void*, s32, s16*, s16*);
 extern s32 func_80135EB0(void *arg0, s32 arg1_);
-extern void func_80136A94(s32 a0, s32 a1, Vec3s *a2, s32 a3);
+extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
 extern int func_80134A74(int, s16, s16, int);
 
 s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3)

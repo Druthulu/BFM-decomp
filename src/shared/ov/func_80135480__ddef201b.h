@@ -1,6 +1,6 @@
 /* func_80135480 — shared body (overlay slot 0x80128158, h_exact ddef201b). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
+s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, s16 *param_4)
 {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
@@ -27,8 +27,8 @@ s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
     s32 t18, t1A, t1C;
     s32 *m;
 
-    in0.a = param_3[0] - *(s32 *)((s32)param_1 + 0x48);
-    in0.c = param_3[2] - *(s32 *)((s32)param_1 + 0x50);
+    in0.a = param_3[0] - param_1->unk34.f.unk48;
+    in0.c = param_3[2] - param_1->unk34.f.unk50;
     if ((param_2 & 0x10000000) == 0) {
         if (in0.a * in0.a + in0.c * in0.c > 0x40000) {
             return 0;
@@ -40,10 +40,10 @@ s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
         if (param_2 >= 0) {
             mode &= 0x40000000;
         }
-        in0.b = param_3[1] - *(s32 *)((s32)param_1 + 0x4C);
-        in1.a = param_4[0] - *(s32 *)((s32)param_1 + 0x48);
-        in1.b = param_4[1] - *(s32 *)((s32)param_1 + 0x4C);
-        in1.c = param_4[2] - *(s32 *)((s32)param_1 + 0x50);
+        in0.b = param_3[1] - param_1->unk34.f.unk4C;
+        in1.a = param_4[0] - param_1->unk34.f.unk48;
+        in1.b = param_4[1] - param_1->unk34.f.unk4C;
+        in1.c = param_4[2] - param_1->unk34.f.unk50;
         switch (mode) {
         case 0x60000000:
             m = &D_8018E6FC;
@@ -110,14 +110,14 @@ s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
     {
         s16 *p = *(s16 **)&D_8017F808;
         p[0] = in0.a;
-        p[1] = ((u16 *)param_3)[1] - *(s32 *)((s32)param_1 + 0x4C);
+        p[1] = ((u16 *)param_3)[1] - param_1->unk34.f.unk4C;
         p[2] = in0.c;
     }
     {
         s16 *p = *(s16 **)&D_8017F80C;
-        p[0] = ((u16 *)param_4)[0] - *(s32 *)((s32)param_1 + 0x48);
-        p[1] = ((u16 *)param_4)[1] - *(s32 *)((s32)param_1 + 0x4C);
-        p[2] = ((u16 *)param_4)[2] - *(s32 *)((s32)param_1 + 0x50);
+        p[0] = ((u16 *)param_4)[0] - param_1->unk34.f.unk48;
+        p[1] = ((u16 *)param_4)[1] - param_1->unk34.f.unk4C;
+        p[2] = ((u16 *)param_4)[2] - param_1->unk34.f.unk50;
     }
     return 1;
 }

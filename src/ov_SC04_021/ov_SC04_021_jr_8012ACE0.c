@@ -951,7 +951,7 @@ extern s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
 extern s32 func_8012CC64(s32 a0, s32 a1);
 extern int guess_HandleActorEventDefault(int, int);
-extern s32 guess_SpawnActorType1C(s32 a0, s32 a1);
+extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 func_8012CBF4(s32 a0);
@@ -1442,9 +1442,9 @@ extern int func_80134A74(int, s16, s16, int);
  *    is still live in $a1 from the 0xFF80 compare).
  *  - func_80135D20's §5a cross-jump barrier is NOT needed here (ablated: MATCH either way).
  */
-extern s16 func_80135480(void*, s32, s16*, s16*);
-extern s32 func_80135EB0(void *arg0, s32 arg1_);
-extern void func_80136A94(s32 a0, s32 a1, Vec3s *a2, s32 a3);
+extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, s16 *param_4);
+extern s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1);
+extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
 extern int func_80134A74(int, s16, s16, int);
 
 #include "../shared/ov/func_80135260__5a2e0670.h"

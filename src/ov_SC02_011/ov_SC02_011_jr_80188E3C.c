@@ -528,7 +528,7 @@ void func_80189880(void *a0) {
 
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 guess_SpawnActorType1C(s32 a0, s32 a1);
+extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
 extern s16 D_801D3D64;
@@ -3450,7 +3450,7 @@ extern s32 func_8012CC64(s32 a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern s32 guess_SpawnActorType1C(s32 a0, s32 a1);
+extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 
 extern s32 D_801DF7A8;
 

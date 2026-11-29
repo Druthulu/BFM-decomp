@@ -471,7 +471,7 @@ extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_CallActorEventHandler(int a0);
 extern void func_8012F968(s32 param_1);
 extern void func_801319E0(s32 a0);
-extern s32 guess_SpawnActorType1C(s32 a0, s32 a1);
+extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void func_8012FB54(s32 a0);
 extern void func_8012FC30(Unkstruct_801202A0 *a0);
 extern void func_8012FCA4(int a0);
@@ -602,7 +602,7 @@ extern s32 func_801347A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 guess_Vec3sDotAdd_2(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4);
 extern s32 func_80134C20(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern s32 guess_Vec3sDotAdd_3(s32 a0, s32 a1, s32 a2);
+extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern s32 func_80135004(s32 arg0, s32 p1, s32 p2);
 extern u8 D_8017E2AC;
 extern u8 D_8017E2A8;
@@ -1439,7 +1439,7 @@ extern int D_8017E318;
 extern int guess_g_TextBoxes; // Names ledger: config/names.tsv guess_g_TextBoxes
 
 extern void func_801392FC(s32 arg0, s32 arg1, u8 *arg2);
-extern void func_80137DD4(s32 a0, u8 *a1, u8 *a2);
+extern void func_80137DD4(s32 ent, CVECTOR *arg, GsOT *work);
 extern void func_80139680(s32 a0, u8 *a1);
 
 int func_80137D08(int arg0, int arg1, short arg2)

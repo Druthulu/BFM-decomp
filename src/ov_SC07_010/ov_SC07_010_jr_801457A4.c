@@ -375,7 +375,7 @@ extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_Box
 extern void func_801439FC(Unkstruct_801202A0 *a0);
 extern void func_80143B30(void *a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern s32 guess_SpawnActorType1C(s32 arg0, s32 arg1);
+extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_80143BDC(u16 *a0);
 extern void func_80143C38(void *a0);
 extern s32 func_80143C74(s32 a0, s32 a1);
@@ -782,7 +782,7 @@ void func_80146360(void)
 #include "../shared/ov/func_801469C8.h"
 
 
-extern s32 func_80146AFC(void *arg0);
+extern s32 func_80146AFC(D_87298 *arg0);
 s32 aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s32 a6) __asm__("guess_SpawnSmallObject");
 #include "../shared/ov/func_80146A6C.h"
 
@@ -790,7 +790,7 @@ s32 aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s32 a6) __asm__("
 #include "../shared/ov/func_80146AB4.h"
 
 
-extern s32 func_80146B9C(void * arg0);
+extern s32 func_80146B9C(D_87298 *arg0);
 
 /* func_80146AFC — ASCENDING twin of the byte-proven DEFINE_func_80146B9C()
  * in src/shared/engine_core.h (cookbook §71: find the already-matched sibling first).

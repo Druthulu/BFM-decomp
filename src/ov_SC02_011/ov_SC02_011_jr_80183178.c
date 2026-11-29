@@ -3992,7 +3992,7 @@ extern s32 func_8012CBA4(s32 a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern s32 func_80188250(s32 a0);
-extern s32  guess_SpawnActorType1C(s32 a0, s32 a1);
+extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void Square0(s32 *a0, s32 *a1);
 extern s32  guess_DistSqToPlayer(s32 a0);
 extern s32  rand(void);

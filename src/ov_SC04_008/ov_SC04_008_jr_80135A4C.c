@@ -471,7 +471,7 @@ extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_CallActorEventHandler(int a0);
 extern void func_8012F968(s32 param_1);
 extern void func_801319E0(s32 a0);
-extern s32 guess_SpawnActorType1C(s32 a0, s32 a1);
+extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void func_8012FB54(s32 a0);
 extern void func_8012FC30(Unkstruct_801202A0 *a0);
 extern void func_8012FCA4(int a0);
@@ -602,7 +602,7 @@ extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 arg3);
 extern s32 guess_Vec3sDotAdd_2(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4);
 extern s32 func_80134C20(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern s32 guess_Vec3sDotAdd_3(s32 a0, s32 a1, s32 a2);
+extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern s32 func_80135004(s32 arg0, s32 p1, s32 p2);
 extern u8 D_8017F058;
 extern u8 D_8017F054;
@@ -618,7 +618,7 @@ extern s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
 s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3) {
     extern s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4);
     extern s32 func_80135EB0(void *arg0, s32 arg1_);
-    extern void func_80136A94(s32 a0, s32 a1, Vec3s *a2, s32 a3);
+    extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
     extern s32 func_80133AB0(s16, s16, s16, s32);
     extern u8 D_8017F054;
     extern u8 D_8017F058;

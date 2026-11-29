@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_801392FC(s32 arg0, s32 arg1, u8 *arg2);
 extern void func_801397B0(s32 a0);
-extern void func_80137DD4(s32 a0, u8 *a1, u8 *a2);
+extern void func_80137DD4(s32 ent, CVECTOR *arg, GsOT *work);
 extern void func_80139680(s32 a0, u8 *a1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables

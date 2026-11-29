@@ -131,10 +131,10 @@ extern s32 func_80146924(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern s32 guess_SpawnSmallObjectAtOrigin(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_801469C8(int a0, void *a1, int a2, int a3, u16 arg5, int arg6, int arg7, int arg8);
-extern s32 func_80146B9C(void *a0);
+extern s32 func_80146B9C(D_87298 *arg0);
 extern s32 func_80146AB4(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s32 a6);
 extern u16 D_8011DA28;
-extern s32 func_80146B9C(void * arg0);
+extern s32 func_80146B9C(D_87298 *arg0);
 extern void guess_SetStep(s32 *a0, s16 a1);
 extern void guess_NextStep(void *a0);
 extern void func_80146CB4(void *a0);
@@ -419,7 +419,7 @@ extern void func_8014AC10(s32 arg0);
 extern void func_8014ACC0(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_8014AD30(s32 a0, u16 *a1, s32 a2, s32 a3);
 extern void guess_SpawnSmallObjectType1DAbove(void *a0, s32 a1, s32 a2);
-extern s32 func_80146AFC(void *a0);
+extern s32 func_80146AFC(D_87298 *arg0);
 extern void func_8014ADA8(s32 a0, s32 a1);
 extern void func_8014AD7C(s32 a0);
 extern s32 D_80078E8C;
@@ -3247,7 +3247,7 @@ void func_8017E080(s32 param_1)
 
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
-extern s32  guess_SpawnActorType1C(s32 a0, s32 a1);
+extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32  func_801817CC(s32 a0);
 extern s32  func_8012BDBC(s32 a0, s32 a1);
 extern s32  guess_DistSqToPlayer(s32 a0);
@@ -3445,7 +3445,7 @@ void func_8017E48C(s32 p) {
 
 extern s32  func_801812A0(s32 a0, s32 a1);
 extern s32  func_801817CC(s32 a0);
-extern s32  guess_SpawnActorType1C(s32 a0, s32 a1);
+extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_80183FD0(s32 arg0, u16 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 

@@ -6,8 +6,8 @@ extern void guess_ZeroMemory(void *a0, s32 a1);
  * Confidence low, xref chain: guess_ZeroMemory(sub, 0x84 or 0x38 by the sub's type halfword), then guess_ZeroMemory(a0, 0x58); the guess_FreeActor pattern at 0x58 bytes
  * Names ledger: config/names.tsv guess_FreeSmallObject */
 s32 guess_FreeSmallObject(u8 *a0) {
-    u8 *s0 = a0;
-    u16 *p = *(u16 **)(s0 + 0x20);
+    Unkstruct_8011D030 *s0 = a0;
+    u16 *p = *(u16 **)((u8 *)s0 + 0x20);
     if (p != 0) {
         s32 a1;
         if (*p == 1) {

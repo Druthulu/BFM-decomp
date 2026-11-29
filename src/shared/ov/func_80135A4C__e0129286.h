@@ -1,9 +1,9 @@
 /* func_80135A4C — shared body (overlay slot 0x80128158, h_exact e0129286). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3) {
-    extern s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4);
-    extern s32 func_80135EB0(void *arg0, s32 arg1_);
-    extern void func_80136A94(s32 a0, s32 a1, Vec3s *a2, s32 a3);
+    extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, s16 *param_4);
+    extern s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1);
+    extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
     extern s32 func_80133AB0(s16, s16, s16, s32);
     extern u8 D_8017F808;
     extern u8 D_8017F80C;
