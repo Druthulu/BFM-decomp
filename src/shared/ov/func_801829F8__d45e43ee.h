@@ -3,7 +3,7 @@
 extern void func_80182BD0(u8 *a0);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void func_80182CB4(s32 a0);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SetTexAnimScript(u8 *a0, s32 a1);
 extern u8 D_8018EC34[];
 extern u8 D_8018ED10[];

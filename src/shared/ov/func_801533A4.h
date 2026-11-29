@@ -3,7 +3,7 @@
 extern s32 func_801472C8(Unkstruct_80126B58 *a0);
 extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
 extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
-extern void func_80155440(s32 *a0);
+extern void func_80155440(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
 extern u8 guess_g_RumblePatternFade[]; // Names ledger: config/names.tsv guess_g_RumblePatternFade
 void func_801533A4(s32 a0)

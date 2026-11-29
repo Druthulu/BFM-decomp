@@ -1,7 +1,7 @@
 /* func_801575E4 — shared body (overlay slot 0x80128158, h_exact 0e84cbe4). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void guess_SetTexAnim(s32 a0, s32 a1);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80156648(s32 *a0);

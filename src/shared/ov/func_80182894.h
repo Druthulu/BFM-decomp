@@ -7,7 +7,7 @@ extern s32 func_80171CC4(void *a0, void *a1);
 extern void func_8014BB0C(void);
 extern void func_8014BDC8(void);
 extern void func_8014BEC0(void);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SetTexAnimScript(u8 *a0, s32 a1);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_80182894(void *a0) {

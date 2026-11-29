@@ -173,7 +173,7 @@ void func_800CB1A0(s32 a0) {
 }
 
 
-extern void func_801553C0(s32 a0);
+extern void func_801553C0(Unkstruct_80126B58 *a0);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 
 void func_800CB234(void *a0) {

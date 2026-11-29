@@ -3,7 +3,7 @@
 extern void guess_SetAnim(s32 a0, s32 a1);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void guess_PlaySound(u16 arg0);
-extern void func_801553A8(s32 *a0);
+extern void func_801553A8(Unkstruct_80126B58 *a0);
 extern void func_8014BD60(s32 a0, s32 a1);
 extern void guess_NextStep(void *a0);
 void func_8015DB6C(s32 a0) {

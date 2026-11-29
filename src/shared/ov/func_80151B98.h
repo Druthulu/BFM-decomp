@@ -3,7 +3,7 @@
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void func_80151C54(s32 a0);
 extern void func_80159B3C(void *a0);
-extern s32 func_801535F4(void *arg0);
+extern s32 func_801535F4(Unkstruct_80126B58 *arg0);
 extern void func_8015BF48(s32 *a0);
 extern void guess_SpawnSmallObjectType2(s32 a0, s32 a1);
 extern void func_80165718(s32 a0);

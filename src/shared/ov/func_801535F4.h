@@ -4,7 +4,7 @@ extern s32 func_8014ED28();
 extern void guess_ClearMoveVector(s32 a0);
 extern s32 func_8014CC28(s32 a0);
 extern s32 func_8014FA04(s32 a0);
-s32 func_801535F4(void *arg0) {
+s32 func_801535F4(Unkstruct_80126B58 *arg0) {
     s32 var_s1;
     u32 flags;
     register u32 fcopy __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-hardreg-reserve
@@ -13,7 +13,7 @@ s32 func_801535F4(void *arg0) {
     if (((s32 (*)(void))func_8014ED28)() != 0) {
         guess_ClearMoveVector((s32)arg0);
     }
-    if ((*(s32 *)((u8 *)arg0 + 0x34) > 0) &&
+    if ((arg0->unk34 > 0) &&
         (((s32 (*)(s32))func_8014CC28)((s32)arg0) != 0)) {
         var_s1 = 1;
     }

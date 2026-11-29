@@ -8,7 +8,7 @@ extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern void func_8001382C(s32 a0, void *a1, void *a2);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_801553A8(s32 *a0);
+extern void func_801553A8(Unkstruct_80126B58 *a0);
 extern s32 guess_GetCameraRelativeYaw(s32 a0);
 extern void guess_NextStep(void *a0);
 extern u8 guess_g_RumblePatternShort; // Names ledger: config/names.tsv guess_g_RumblePatternShort

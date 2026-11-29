@@ -4,7 +4,7 @@ extern u8 D_800D5098[];
 extern u8 D_800D5060[];
 extern s32 func_80161208(void *a0);
 extern s32 func_8014A850(s32 a0);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_8015E40C(s32 a0);
 extern void func_8015E588(void);
 extern s32 guess_SpawnSmallObjectAtOrigin(s32 a0, s32 a1, s32 a2, s32 a3);

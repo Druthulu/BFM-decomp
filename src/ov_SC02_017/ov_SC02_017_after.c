@@ -2133,7 +2133,7 @@ void func_80150B28(int param_1) {
 extern void func_80151664(s32 a0v);
 
 extern void guess_SetTexAnim(s32 a0, s32 a1);
-extern void func_801553C0(s32 a0);
+extern void func_801553C0(Unkstruct_80126B58 *a0);
 extern void guess_ClearHideRequest222(s32 *a0);
 extern void func_801472B4(Unkstruct_80126B58 *a0);
 extern void guess_SetVertSpeed(s32 *a0, s32 a1);
@@ -2270,7 +2270,7 @@ extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_StartPadVibration(void *a0);
 extern int func_80151204(int arg, int a1);
 extern s32 func_80012A60(s32 a0, s32 a1);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void func_8001382C(s32 a0, void *a1, void *a2);
@@ -2352,7 +2352,7 @@ extern void guess_SetVertSpeed(s32 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
 extern int func_80151204(int arg, int a1);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern u8 guess_g_RumblePatternFade[]; // Names ledger: config/names.tsv guess_g_RumblePatternFade
 extern M2C_UNK D_800D5880;
 extern M2C_UNK D_8018C250;
@@ -2418,7 +2418,7 @@ extern void guess_SetVertSpeed(s32 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
 extern int func_80151204(int arg, int a1);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 D_80062C14;
 extern M2C_UNK D_800D5880;
 extern M2C_UNK D_8018C280;
@@ -2547,7 +2547,7 @@ extern void func_80153D7C(s32 a0);
 // @unstuck(P36): none — MATCH (33/33)
 
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
 extern s16 currentLocationId;

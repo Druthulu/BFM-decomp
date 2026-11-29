@@ -17,7 +17,7 @@ extern void func_80154134(u8 *a0);
 extern void func_801599A4(void *a0);
 extern void func_80159B3C(void *a0);
 /* $v0 at exit: result of guess_EnterJumpState or result of func_80149B14 or result of func_80155FF8 or result of func_80159B3C or result of func_8015A230 or result of func_80161208 or ori $v0, $v0, 0x3 at ov_MAIN_012:0x80155930; no byte-neutral return: `return 0;` moved `bnez v0,<func_80155800+0x234>` at +0x21C, ov_MAIN_012 objdump */
-s32 func_80155800(s32 arg0) {
+s32 func_80155800(Unkstruct_80126B58 *arg0) {
     extern s32 D_8011F730;
     extern int func_80155A44(int);
     extern s32 func_80155F80(s32 a0);
@@ -28,33 +28,33 @@ s32 func_80155800(s32 arg0) {
     u8 temp_v0;
     u8 temp_v1;
     s32 var_v1;
-    ((Unkstruct_80126B58 *)arg0)->unk44.s |= 2;
-    if (((Unkstruct_80126B58 *)arg0)->unkB8.u == 0x8000) {
+    arg0->unk44.s |= 2;
+    if (arg0->unkB8.u == 0x8000) {
         ((void(*)(void *))func_801599A4)(((Unkstruct_80126B58 *)arg0));
         ((void(*)(void *))func_80159B3C)(((Unkstruct_80126B58 *)arg0));
         return;
     }
     ((void (*)(void *))func_80155A44)(((Unkstruct_80126B58 *)arg0));
     if (((s32(*)(void *))guess_GetPadPressed)(((Unkstruct_80126B58 *)arg0)) & 0x80) {
-        temp_v1 = ((Unkstruct_80126B58 *)arg0)->unk1A9;
+        temp_v1 = arg0->unk1A9;
         if (temp_v1 >= 4U) {
-            if (((Unkstruct_80126B58 *)arg0)->unk1C0 != 0) {
+            if (arg0->unk1C0 != 0) {
                 ((void(*)(void *))func_80148AFC)(((Unkstruct_80126B58 *)arg0));
                 ((void (*)(void *))func_80155F80)(((Unkstruct_80126B58 *)arg0));
                 ((void(*)(void *))func_80154134)(((Unkstruct_80126B58 *)arg0));
-                temp_v0 = ((Unkstruct_80126B58 *)arg0)->unk1AA;
+                temp_v0 = arg0->unk1AA;
                 var_v1 = temp_v0 + 1;
                 if (temp_v0 == 0) {
                     var_v1 = 2;
                 } else if (var_v1 >= 5U) {
                     var_v1 = 1;
                 }
-                ((Unkstruct_80126B58 *)arg0)->unk1AA = var_v1;
+                arg0->unk1AA = var_v1;
                 ((void(*)(void *))func_80149B14)(((Unkstruct_80126B58 *)arg0));
                 return;
             }
-            if (((Unkstruct_80126B58 *)arg0)->unk1AA >= 2U) {
-                if (((Unkstruct_80126B58 *)arg0)->unk1A8 == 0) {
+            if (arg0->unk1AA >= 2U) {
+                if (arg0->unk1A8 == 0) {
                     if (temp_v1 != 0) {
                         goto block_13;
                     }
@@ -72,7 +72,7 @@ block_13:
         }
     }
 block_15:
-    if ((((Unkstruct_80126B58 *)arg0)->unk1A8 == 0) && (((Unkstruct_80126B58 *)arg0)->unk1A9 != 0)) {
+    if ((arg0->unk1A8 == 0) && (arg0->unk1A9 != 0)) {
         if (((s32(*)(void *))guess_IsConfirmPressed)(((Unkstruct_80126B58 *)arg0)) != 0) {
             ((void(*)(void *))func_801599A4)(((Unkstruct_80126B58 *)arg0));
             ((void(*)(void *))guess_EnterJumpState)(((Unkstruct_80126B58 *)arg0));
@@ -87,12 +87,12 @@ block_15:
     }
 block_22:
     if (((s32(*)(void *))guess_TickWaitTimer_2)(((Unkstruct_80126B58 *)arg0)) == 0) {
-        ((void(*)(s16, void *, void *))func_8001382C)((s16) -(s32) ((Unkstruct_80126B58 *)arg0)->unk20.m->head.unk10.w.unk12.u, &((Unkstruct_80126B58 *)arg0)->unk234, &sp10);
+        ((void(*)(s16, void *, void *))func_8001382C)((s16) -(s32) arg0->unk20.m->head.unk10.w.unk12.u, &arg0->unk234, &sp10);
         ((void(*)(void *, void *))guess_SetMoveVector)(((Unkstruct_80126B58 *)arg0), &sp10);
         ((void(*)(void *))guess_SetVelocityFromMoveVector)(((Unkstruct_80126B58 *)arg0));
         ((void(*)(void *))guess_ApplyVelocity)(((Unkstruct_80126B58 *)arg0));
     }
     if (func_80161208(((Unkstruct_80126B58 *)arg0)) == 0) {
-        ((void (*)(void *, u8))func_80155FF8)(((Unkstruct_80126B58 *)arg0), ((Unkstruct_80126B58 *)arg0)->unk1AA);
+        ((void (*)(void *, u8))func_80155FF8)(((Unkstruct_80126B58 *)arg0), arg0->unk1AA);
     }
 }

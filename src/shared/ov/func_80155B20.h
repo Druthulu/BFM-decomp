@@ -3,7 +3,7 @@
 extern int func_80161208(void *a0);
 extern void func_80146D80(s32 *a0);
 extern void guess_SetVertSpeed(s32 *a0, s32 a1);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_NextStep(void *a0);
 extern u8 D_800D4DA8[];
 void func_80155B20(s32 *a0) {

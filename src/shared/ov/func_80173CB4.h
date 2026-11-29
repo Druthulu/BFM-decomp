@@ -2,8 +2,8 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s16 func_80171AB0(s32 a0, void *a1);
 extern void func_8014706C(Unkstruct_80126B58 *arg0);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
-extern void func_801553A8(s32 *a0);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
+extern void func_801553A8(Unkstruct_80126B58 *a0);
 extern void func_8016BADC(void *a0, s32 a1, s32 a2);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern s32 guess_OpenTextWindow(s32 a0);

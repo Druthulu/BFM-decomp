@@ -277,7 +277,7 @@ void func_800CD0DC(void *arg0) {
 }
 
 
-extern void func_801553C0(s32 a0);
+extern void func_801553C0(Unkstruct_80126B58 *a0);
 extern void func_801553A8(s32 *a0);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 

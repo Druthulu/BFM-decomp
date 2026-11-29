@@ -3,8 +3,8 @@
 extern s32 func_80133784(s32 a0, void *a1, s32 a2);
 extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
 extern s32 guess_PostActorEvent(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4);
-extern void func_801553C0(s32 a0);
-extern void func_80155440(s32 *a0);
+extern void func_801553C0(Unkstruct_80126B58 *a0);
+extern void func_80155440(Unkstruct_80126B58 *a0);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 void func_8015E714(s32 *a0) {
     s16 sp18[4];

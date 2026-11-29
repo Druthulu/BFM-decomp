@@ -1164,7 +1164,7 @@ extern s32 func_80012A60(s32 a0, s32 a1);
 extern void func_80148094(int param_1, short *param_2, int *param_3);
 extern void func_801485B8(s32 a0, s32 a1, s32 a2);
 extern void guess_GetPlayerFramePointsA(s32 a0, s32 a1);
-extern s32 func_80154358(void *a0);
+extern s32 func_80154358(Unkstruct_80126B58 *arg0);
 extern void func_801484E8(s32 a0, s32 a1);
 extern void guess_GetPlayerFramePointsB(s32 a0, s32 a1);
 extern void func_8014856C(s32 a0, s32 a1);
@@ -1609,7 +1609,7 @@ extern void func_801519C8(s32 a0);
 extern void func_80151980(s32 a0);
 extern M2C_UNK D_800D5880;
 extern s32 D_800D58AC;
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void func_801519C8(s32 arg0);
 extern void func_80151C54(s32 a0);
@@ -1628,7 +1628,7 @@ extern void func_80151E78(s32 *a0);
 extern void func_80151ECC(Unkstruct_80126B58 *a0);
 extern void func_80151FB4(s32 a0);
 extern void func_80151F38(s32 *a0);
-extern void func_801553C0(s32 a0);
+extern void func_801553C0(Unkstruct_80126B58 *a0);
 extern void func_80153C18(void);
 extern void func_80152058(void *a0);
 extern void func_801520DC(s32 a0);
@@ -1636,7 +1636,7 @@ extern void func_80152094(s32 a0);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void func_801520DC(s32 arg0);
 extern void func_801470B4(Unkstruct_80126B58 *arg0);
-extern void func_8015369C(s32 a0);
+extern void func_8015369C(Unkstruct_80126B58 *a0);
 extern void func_80152194(s32 *a0);
 extern s32 func_801536DC(s32 a0);
 extern void guess_EaseToSavedPosThenNextStep(s32 a0);
@@ -1649,7 +1649,7 @@ extern void func_801523AC(s32 a0);
 extern void func_8001382C(s32 a0, void *a1, void *a2);
 extern void func_801523F4(s32 arg0);
 extern void func_801525F4(int);
-extern s32 func_801535F4(void *arg0);
+extern s32 func_801535F4(Unkstruct_80126B58 *arg0);
 extern void func_8015BF48(s32 *a0);
 extern void func_80152500(int param_1);
 extern void func_801525F4(s32 a0);
@@ -1682,7 +1682,7 @@ extern void func_80152F44(s32 *a0);
 extern void func_80153060(void *a0);
 extern void func_801530E4(s32 a0);
 extern void func_8015309C(s32 a0);
-extern void func_80155440(s32 *a0);
+extern void func_80155440(Unkstruct_80126B58 *a0);
 extern u8 guess_g_RumblePatternFade[]; // Names ledger: config/names.tsv guess_g_RumblePatternFade
 extern void func_801530E4(s32 arg0);
 extern void func_80153150(Unkstruct_80126B58 *a0);
@@ -1725,17 +1725,17 @@ extern void func_8015410C(s32 a0);
 extern void func_80153E00(s32 param_1);
 extern void func_80151664(s32 a0v);
 extern void func_80154134(u8 *a0);
-extern void func_80154190(u8 *a0, s32 a1);
+extern void func_80154190(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SetAnim(s32 a0, s32 a1);
 extern void func_80154218(u8 *a0, s32 a1, s32 a2);
 extern void guess_SetAnimFromIndex(u8 *a0, s32 a1, s32 a2);
 extern s32 func_801549F8(s32 a0, s32 a1, s32 a2);
-extern void func_801542A4(s32 *a0, s32 a1);
-extern void func_801542A4(s32 *a0, s32 a1);
+extern void func_801542A4(Unkstruct_80126B58 *a0, s32 a1);
+extern void func_801542A4(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_8015430C(u8 *arg0, s32 arg1, s32 arg2);
 extern void func_8015430C(u8 *arg0, s32 arg1, s32 arg2);
 extern void func_8015444C(void *a0, s32 *a1, s32 *a2, s32 *a3);
-extern s32 func_80154358(void * arg0);
+extern s32 func_80154358(Unkstruct_80126B58 *arg0);
 extern void func_80154AB4(s32 a0, s32 a1);
 extern void func_80154B20(s32 a0, s32 a1, s32 a2);
 extern void func_80154AE0(s32 a0, s32 a1, s32 a2);
@@ -1756,7 +1756,7 @@ extern s32 guess_g_PlayerTmdList[]; // Names ledger: config/names.tsv guess_g_Pl
 extern void func_801552F4(s32 a0);
 extern void func_80155344(s32 a0);
 extern s32 func_80155394(s32 *a0);
-extern void func_801553A8(s32 *a0);
+extern void func_801553A8(Unkstruct_80126B58 *a0);
 extern s32 func_80155458(s32 param_1);
 extern s32 func_801659DC(u8 *a0);
 extern s32 func_801554B8(void *arg0);
@@ -7783,7 +7783,7 @@ void func_80182C78(u8 *a0)
 
 
 extern void func_8014706C(Unkstruct_80126B58 *arg0);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80171928(void*);
 void func_80182CBC(s32 a0) {
 
@@ -7795,7 +7795,7 @@ void func_80182CBC(s32 a0) {
 
 
 extern void func_8014706C(Unkstruct_80126B58 *arg0);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80171928(void*);
 void func_80182CFC(s32 a0) {
 
@@ -7807,7 +7807,7 @@ void func_80182CFC(s32 a0) {
 
 
 extern void func_8014706C(Unkstruct_80126B58 *arg0);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80171928(void*);
 void func_80182D3C(s32 a0) {
 
@@ -7819,7 +7819,7 @@ void func_80182D3C(s32 a0) {
 
 
 extern void func_8014706C(Unkstruct_80126B58 *arg0);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80171928(void*);
 void func_80182D7C(s32 a0) {
 
@@ -7831,7 +7831,7 @@ void func_80182D7C(s32 a0) {
 
 
 extern void func_8014706C(Unkstruct_80126B58 *arg0);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80171928(void*);
 void func_80182DBC(s32 a0) {
 
@@ -7843,7 +7843,7 @@ void func_80182DBC(s32 a0) {
 
 
 extern void func_8014706C(Unkstruct_80126B58 *arg0);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80171928(void*);
 void func_80182DFC(s32 a0) {
 
@@ -7855,7 +7855,7 @@ void func_80182DFC(s32 a0) {
 
 
 extern void func_8014706C(Unkstruct_80126B58 *arg0);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80171928(void*);
 void func_80182E3C(s32 a0) {
 
@@ -7867,7 +7867,7 @@ void func_80182E3C(s32 a0) {
 
 
 extern void func_8014706C(Unkstruct_80126B58 *arg0);
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80171928(void*);
 void func_80182E7C(s32 a0) {
 
