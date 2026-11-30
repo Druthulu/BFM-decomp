@@ -7,7 +7,7 @@ extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxH
 extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
 extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3);
-s32 func_8014EA4C(void * a0, void * a1, void * a2, s32 _arg3)
+s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, void * a2, s32 _arg3)
 {
     u8 buf[24];
     s32 acc;
@@ -40,33 +40,33 @@ s32 func_8014EA4C(void * a0, void * a1, void * a2, s32 _arg3)
         if (func_80135A4C(q[-0xe], ((Unkstruct_801202A0 *)p)->unk58.s, (s32 *)a1, (s32)a2) != 0) {
             if ((guess_g_BoxHitFlags & 1) != 0) {
                 if ((*(u16 *)(p + 0x5C) & 0x10) == 0) {
-                    if ((*(s16 *)&guess_g_BoxHitCenterX) - *(s16 *)((u8 *)a1 + 0x0) >= 0)
-                        *(s16 *)((u8 *)a0 + 0x6) = *(u16 *)((u8 *)a2 + 0x0) - d5;
+                    if ((*(s16 *)&guess_g_BoxHitCenterX) - a1->x >= 0)
+                        a0->unk4.i.hi.s = *(u16 *)((u8 *)a2 + 0x0) - d5;
                     else
-                        *(s16 *)((u8 *)a0 + 0x6) = *(u16 *)((u8 *)a2 + 0x0) + d5;
-                    if (guess_g_BoxHitCenterZ - *(s16 *)((u8 *)a1 + 0x4) >= 0)
-                        *(s16 *)((u8 *)a0 + 0xE) = *(u16 *)((u8 *)a2 + 0x4) - d4;
+                        a0->unk4.i.hi.s = *(u16 *)((u8 *)a2 + 0x0) + d5;
+                    if (guess_g_BoxHitCenterZ - a1->z >= 0)
+                        a0->unkC.i.hi.s = *(u16 *)((u8 *)a2 + 0x4) - d4;
                     else
-                        *(s16 *)((u8 *)a0 + 0xE) = *(u16 *)((u8 *)a2 + 0x4) + d4;
+                        a0->unkC.i.hi.s = *(u16 *)((u8 *)a2 + 0x4) + d4;
                 }
                 acc |= 2;
             } else {
-                *(s16 *)((u8 *)a0 + 0x6) = *(u16 *)((u8 *)a2 + 0x0);
-                *(s16 *)((u8 *)a0 + 0xA) = *(u16 *)((u8 *)a2 + 0x2) + 0x10;
-                *(s16 *)((u8 *)a0 + 0xE) = *(u16 *)((u8 *)a2 + 0x4);
+                a0->unk4.i.hi.s = *(u16 *)((u8 *)a2 + 0x0);
+                a0->unk8.i.hi.s = *(u16 *)((u8 *)a2 + 0x2) + 0x10;
+                a0->unkC.i.hi.s = *(u16 *)((u8 *)a2 + 0x4);
                 acc |= 1;
                 if (q[0] < 0) {
                     s32 t = guess_g_BoxHitNormalY;
                     if (t < 0) t = -t;
                     if (0x800 < (s16)t) {
                         if ((*(s16 *)&guess_g_BoxHitCenterX) - *(s16 *)((u8 *)a2 + 0x0) >= 0)
-                            *(s16 *)((u8 *)a0 + 0x6) = *(s16 *)((u8 *)a2 + 0x0) - d5;
+                            a0->unk4.i.hi.s = *(s16 *)((u8 *)a2 + 0x0) - d5;
                         else
-                            *(s16 *)((u8 *)a0 + 0x6) = *(s16 *)((u8 *)a2 + 0x0) + d5;
+                            a0->unk4.i.hi.s = *(s16 *)((u8 *)a2 + 0x0) + d5;
                         if (guess_g_BoxHitCenterZ - *(s16 *)((u8 *)a2 + 0x4) >= 0)
-                            *(s16 *)((u8 *)a0 + 0xE) = *(s16 *)((u8 *)a2 + 0x4) - d4;
+                            a0->unkC.i.hi.s = *(s16 *)((u8 *)a2 + 0x4) - d4;
                         else
-                            *(s16 *)((u8 *)a0 + 0xE) = *(s16 *)((u8 *)a2 + 0x4) + d4;
+                            a0->unkC.i.hi.s = *(s16 *)((u8 *)a2 + 0x4) + d4;
                     }
                 }
             }

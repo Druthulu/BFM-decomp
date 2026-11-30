@@ -1424,7 +1424,7 @@ extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
 #include "../shared/ov/func_80143458__4deffe40.h"
 
 
-extern void func_8014358C(s32 param_1);
+extern void func_8014358C(Unkstruct_8011DB30 *param_1);
 #include "../shared/ov/func_8014350C.h"
 
 

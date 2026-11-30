@@ -4,7 +4,7 @@ extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_Objec
 extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3);  /* canonical (engine_core.h:11555) */
 extern s32 ratan2(s32 a0, s32 a1);
 extern s32 func_80012A60(s32 a0, s32 a1);
-s32 func_8014E284(s32 a0, s16 *arg1, s16 *arg2) {
+s32 func_8014E284(Unkstruct_80126B58 *a0, s16 *arg1, s16 *arg2) {
     u16 *a1 = (u16 *)arg1;
     u16 *a2 = (u16 *)arg2;
     Unkstruct_801202A0 *p;
@@ -23,15 +23,15 @@ s32 func_8014E284(s32 a0, s16 *arg1, s16 *arg2) {
             if ((p->unk5C.u & 0x1000) == 0) continue;
             /* §17a-1 fn-ptr cast: keep the canonical extern, call with the intended sig. */
             if (((s32 (*)(s32, s32, u16 *, u16 *))func_80135A4C)(p->unk20.val, p->unk58.s, a1, a2) == 0) continue;
-            ax = p->unk4.i.hi.u - *(u16 *)(a0 + 6);
-            az = p->unkC.i.hi.u - *(u16 *)(a0 + 0xE);
+            ax = p->unk4.i.hi.u - a0->unk4.i.hi.u;
+            az = p->unkC.i.hi.u - a0->unkC.i.hi.u;
             r1 = (s16)ratan2(dz, dx);
             r2 = (s16)ratan2(az, ax);
             if ((s16)func_80012A60(r1, r2) < 0x400) {
-                *(s32 *)(a0 + 0x170) = (s32)p;
-                *(u16 *)(a0 + 6) = a2[0];
-                *(u16 *)(a0 + 0xA) = a2[1] + 0x10;
-                *(u16 *)(a0 + 0xE) = a2[2];
+                a0->unk170 = (s32)p;
+                a0->unk4.i.hi.u = a2[0];
+                a0->unk8.i.hi.u = a2[1] + 0x10;
+                a0->unkC.i.hi.u = a2[2];
                 return 1;
             }
         }

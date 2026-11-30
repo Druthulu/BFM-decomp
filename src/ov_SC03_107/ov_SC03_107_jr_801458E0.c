@@ -2915,7 +2915,7 @@ extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3);
 extern s32 func_80012A60(s32 a0, s32 a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern s32 func_8014DCE0(s32 a0, s32 a1, s32 a2);
+extern s32 func_8014DCE0(Unkstruct_801202A0 *arg0, s32 arg1, s32 arg2);
 extern s32 func_80133784(s32 a0, void *a1, s32 a2);
 s32 func_8014D820(s32 a0, u16 *a1, u16 *a2x)
 {
@@ -3208,7 +3208,7 @@ extern s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 /* §37/§124 asm-label alias: the fleet canon declares this `extern void` (engine_core.h:13392,
  * inside DEFINE_func_8014E48C()); the byte-true body must return s32. Aliasing the C name
  * sidesteps the RETURN-axis conflict with no header edit. This line MUST travel with the body. */
-extern s32 func_8014E5B4(s32 a0, void *a1, void *a2);
+extern s32 func_8014E5B4(Unkstruct_80126B58 *a0, void *a1, void *a2);
 
 #include "../shared/ov/func_8014E5B4.h"
 
@@ -3283,7 +3283,7 @@ extern s32 func_8014F24C(Unkstruct_80126B58*);
 
 
 extern int D_8019A8A4;
-extern s32 func_8014F4C0(s32);
+extern s32 func_8014F4C0(Unkstruct_80126B58 *arg0);
 
 #define SHARED_FN func_8014F468
 #define SHARED_SLOT D_8019A8A4
@@ -3296,7 +3296,7 @@ extern s32 func_8014F4C0(s32);
 
 
 extern int D_8019A8A4;
-extern int func_8014F74C(s32 arg0);
+extern int func_8014F74C(Unkstruct_80126B58 *arg0);
 
 #define SHARED_FN func_8014F6F4
 #define SHARED_SLOT D_8019A8A4
@@ -3312,7 +3312,7 @@ extern int func_8014F74C(s32 arg0);
 // @class: other
 // @unstuck(P36): none — MATCH (full inline-asm $sp-switch trampoline w/ 0x40000 guard, jal func_8014FA70, stash D_8019A8A4; maspsx auto-fills jal delay slot)
 
-extern s32 func_8014FA70(s32 a0);
+extern s32 func_8014FA70(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_8014FA04
 #define SHARED_SLOT D_8019A8A4
@@ -3325,7 +3325,7 @@ extern s32 func_8014FA70(s32 a0);
 
 
 
-extern s32 func_8014FC18(u8*);
+extern s32 func_8014FC18(Unkstruct_80126B58 *self);
 
 #define SHARED_FN func_8014FBC0
 #define SHARED_SLOT D_8019A8A4
@@ -3498,7 +3498,7 @@ s32 func_8015094C(s32 param_1) {
 
 
 
-extern s32 func_8014FA70(s32 a0);
+extern s32 func_8014FA70(Unkstruct_80126B58 *a0);
 extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
 
 #define SHARED_FN func_80150A70

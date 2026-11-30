@@ -1,6 +1,6 @@
 /* func_8014D790 — shared body (overlay slot 0x80128158, h_exact 42c8a718). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_8014DD8C(s32 arg0, void *arg1, Vec3s *arg2);
+extern s32 func_8014DD8C(Unkstruct_80126B58 *arg0, Vec3s *arg1, Vec3s *arg2);
 extern s32 func_8014D820(s32 a0, u16 *a1, u16 *a2);
 s32 func_8014D790(s32 a0) {
     s32 r;

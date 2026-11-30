@@ -5,28 +5,28 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern s16 D_801152B0;
 extern s32 D_801152BC;
-s32 func_8014FA70(s32 a0) {
+s32 func_8014FA70(Unkstruct_80126B58 *a0) {
     s32 s1;
     s32 v0;
     u8 in[8];
     u8 out[8];
-    *(s16 *)(in + 0x0) = *(u16 *)(a0 + 0x88);
-    *(s16 *)(in + 0x2) = *(u16 *)(a0 + 0x8A);
-    *(s16 *)(in + 0x4) = *(u16 *)(a0 + 0x8C);
-    *(s16 *)(out + 0x0) = *(u16 *)(a0 + 0x6);
-    *(s16 *)(out + 0x2) = *(u16 *)(a0 + 0xA);
-    *(s16 *)(out + 0x4) = *(u16 *)(a0 + 0xE);
+    *(s16 *)(in + 0x0) = a0->unk88.u;
+    *(s16 *)(in + 0x2) = CAST_ALIAS(u16, (u8 *)a0, 0x8A);
+    *(s16 *)(in + 0x4) = CAST_ALIAS(u16, (u8 *)a0, 0x8C);
+    *(s16 *)(out + 0x0) = CAST_ALIAS(u16, (u8 *)a0, 0x6);
+    *(s16 *)(out + 0x2) = CAST_ALIAS(u16, (u8 *)a0, 0xA);
+    *(s16 *)(out + 0x4) = CAST_ALIAS(u16, (u8 *)a0, 0xE);
     s1 = func_80133784(1, &in[0], (s32)&out[0]);
     if (s1 != 0) {
-        *(s16 *)(a0 + 0x6) = *(u16 *)(out + 0x0);
-        *(s16 *)(a0 + 0xA) = *(u16 *)(out + 0x2);
-        *(s16 *)(a0 + 0xE) = *(u16 *)(out + 0x4);
+        CAST_ALIAS(s16, (u8 *)a0, 0x6) = *(u16 *)(out + 0x0);
+        CAST_ALIAS(s16, (u8 *)a0, 0xA) = *(u16 *)(out + 0x2);
+        a0->unkC.i.hi.s = *(u16 *)(out + 0x4);
         v0 = *(u8 *)(out + 0x6);
         if (v0 != 0) {
-            *(s16 *)(a0 + 0x16C) = v0;
+            a0->unk16C = v0;
         }
-        *(s16 *)(a0 + 0x16E) = *(u16 *)(out + 0x6) >> 13;
-        if (*(u16 *)(a0 + 0x16C) == 0x1D) {
+        a0->unk16E = *(u16 *)(out + 0x6) >> 13;
+        if (a0->unk16C == 0x1D) {
             if ((guess_TestGameFlag(0x21) & 0xFF) == 0) {
                 s1 &= ~0x2000;
                 s1 |= 0x4000;
@@ -38,7 +38,7 @@ s32 func_8014FA70(s32 a0) {
     }
     v0 = *(u8 *)(out + 0x6);
     if (v0 != 0) {
-        *(s16 *)(a0 + 0x16C) = v0;
+        a0->unk16C = v0;
     }
     return 0;
 }
