@@ -1384,7 +1384,7 @@ void func_8014C1A0(s32 arg0, s32 arg1) {
 
 #include "../shared/ov/func_8014C278.h"
 
-extern s32 func_8014C59C(Unkstruct_80126B58 *a0, void *a1);
+extern s32 func_8014C59C(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1);
 extern s32 func_80012A60(s32 a0, s32 a1);
 
 #include "../shared/ov/func_8014C2B0.h"
@@ -1475,7 +1475,7 @@ s32 aF8014C4AC(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4) __asm__("guess_PostActor
 #include "../shared/ov/func_8014C59C.h"
 
 extern u8 D_80188764;
-extern s32 func_8014C5FC(Unkstruct_80126B58 *a0, s32 a1, void * a2);
+extern s32 func_8014C5FC(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1, SVECTOR *a2);
 
 s16 func_8014C5D0(s32 a0, s32 a1) {
     return func_8014C5FC(a0, a1, &D_80188764);
@@ -1582,7 +1582,7 @@ extern void guess_SetGameFlag(s32, s32);
 // @unstuck(P36): fully-handwritten scratchpad-stack-switch sequencer (manipulates $sp) — modeled on the byte-proven DEFINE_func_80128678 inline-asm precedent
 #include "common.h"
 
-extern s32 func_8014CD0C(u8 *a0);
+extern s32 func_8014CD0C(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_8014CCB4
 #define SHARED_SLOT D_801D9618

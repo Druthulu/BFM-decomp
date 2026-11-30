@@ -2530,7 +2530,7 @@ s32 aF8014C4AC(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4) __asm__("guess_PostActor
 
 
 
-extern s32 func_8014C5FC(Unkstruct_80126B58 *a0, s32 a1, void * a2);
+extern s32 func_8014C5FC(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1, SVECTOR *a2);
 
 s16 func_8014C5D0(s32 a0, s32 a1) {
 
@@ -2662,7 +2662,7 @@ s16 func_8014C5D0(s32 a0, s32 a1) {
 
 
 
-extern s32 func_8014CD0C(u8 *a0);
+extern s32 func_8014CD0C(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_8014CCB4
 #define SHARED_SLOT D_8018F1E8

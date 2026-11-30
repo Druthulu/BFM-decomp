@@ -2598,7 +2598,7 @@ s32 aF8014C4AC(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4) __asm__("guess_PostActor
 
 
 
-extern s32 func_8014C5FC(Unkstruct_80126B58 *a0, s32 a1, void * a2);
+extern s32 func_8014C5FC(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1, SVECTOR *a2);
 
 s16 func_8014C5D0(s32 a0, s32 a1) {
 
@@ -2677,7 +2677,7 @@ s16 func_8014C5D0(s32 a0, s32 a1) {
 
 
 /* de-macroized: per-overlay-local decl for func_80147364 (byte-true sig); do NOT re-macroize */
-    extern u16 func_8014CA70(s32 a0, s32 a1);
+    extern u16 func_8014CA70(Unkstruct_801202A0 *a0, s32 a1);
     extern void func_80147364(u16 param_1, u16 param_2);
     extern void *D_8012707C;
 #include "../shared/ov/func_8014CA14.h"
