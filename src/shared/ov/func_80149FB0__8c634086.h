@@ -1,6 +1,6 @@
 /* func_80149FB0 — shared body (overlay slot 0x80128158, h_exact 8c634086). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 func_80149FB0(s32 a0) {
+s32 func_80149FB0(Unkstruct_80126B58 *a0) {
     s32 *p = &D_80180E30[0];
     s32 v = *p;
     u8 *q = &guess_g_PlayerRecord[0];
@@ -18,13 +18,13 @@ s32 func_80149FB0(s32 a0) {
         } while (v != 0);
     }
 
-    if ((*(u32 *)(a0 + 0x44) & 0x400) != 0) {
+    if ((a0->unk44.u & 0x400) != 0) {
         return 0;
     }
-    if (*(s16 *)(a0 + 0x1C8) != 0) {
+    if (a0->unk1C8.s != 0) {
         return 0;
     }
-    if ((*(u16 *)(a0 + 0xAC) & 0x100) == 0) {
+    if ((a0->unkAC.u & 0x100) == 0) {
     ret0:
         return 0;
     }

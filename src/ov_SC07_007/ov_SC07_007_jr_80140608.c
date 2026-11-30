@@ -1541,7 +1541,7 @@ void func_801427EC(int param_1)
 }
 
 
-extern s32 func_80142DB8(s32 *a0);
+extern s32 func_80142DB8(Unkstruct_801202A0 *a0);
 extern s32 func_8012C0EC(s32 a0);
 extern void func_80142BB4(s32 *a0, s32 a1, s32 a2);
 extern void func_80142C9C(Unkstruct_801202A0 *arg0);
@@ -1778,7 +1778,7 @@ void func_80142EC0(s32 param_1) {
 }
 
 
-extern s32 func_80142DB8(s32 *a0);
+extern s32 func_80142DB8(Unkstruct_801202A0 *a0);
 extern s32 func_8012C0EC(s32 a0);
 extern void func_80142BB4(s32 *a0, s32 a1, s32 a2);
 extern void func_80142C9C(Unkstruct_801202A0 *arg0);
@@ -1826,7 +1826,7 @@ void func_8014305C(int param_1)
 }
 
 
-extern s32 func_80142DB8(s32 *a0);
+extern s32 func_80142DB8(Unkstruct_801202A0 *a0);
 extern s32 func_8012C0EC(s32 a0);
 extern void func_80142BB4(s32 *a0, s32 a1, s32 a2);
 extern void func_80142C9C(Unkstruct_801202A0 *arg0);

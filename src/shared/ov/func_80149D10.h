@@ -3,8 +3,8 @@
 extern u8 func_8014B5B8(s32 *a0);
 extern u8 D_80078EBF;
 extern u8 D_80078EC0;
-s32 func_80149D10(s32 a0) {
-    if (*(s32 *)(a0 + 0x44) & 0x400) {
+s32 func_80149D10(Unkstruct_80126B58 *a0) {
+    if (a0->unk44.s & 0x400) {
         return 0;
     }
     if (D_80078EBF != 0x80) {
@@ -13,7 +13,7 @@ s32 func_80149D10(s32 a0) {
     if ((D_80078EC0 & 0x7F) == 0) {
         return 0;
     }
-    if (*(u16 *)(a0 + 0xAC) & 0x10) {
+    if (a0->unkAC.u & 0x10) {
         if ((func_8014B5B8((s32 *)a0) & 0xFF) != 0) {
             return 2;
         }

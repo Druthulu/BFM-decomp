@@ -3,11 +3,11 @@
 extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
 extern u16 guess_RollActorEventValue(u16 a0);
 extern s32 guess_PostActorEvent(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4);
-void func_8014A1B0(s32 a0, s32 a1) {
+void func_8014A1B0(Unkstruct_80126B58 *a0, s32 a1) {
     s16 sp18[4];
     u16 tmp;
-    guess_CopyVec3HighHalves(a0 + 4, (s32 *)sp18);
+    guess_CopyVec3HighHalves((u8 *)a0 + 4, (s32 *)sp18);
     sp18[3] = 0;
     tmp = guess_RollActorEventValue(0xA);
-    guess_PostActorEvent(a1, 0xA, tmp, sp18, *(s16 *)(*(s32 *)(a0 + 0x20) + 0x12));
+    guess_PostActorEvent(a1, 0xA, tmp, sp18, *(s16 *)(a0->unk20.val + 0x12));
 }
