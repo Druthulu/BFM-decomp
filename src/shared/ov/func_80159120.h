@@ -18,25 +18,25 @@ extern u8 D_80078E50;
 extern s32 D_80078E8C;
 extern u8 D_80110D0C[];
 extern u8 guess_g_StartPromptText[]; // Names ledger: config/names.tsv guess_g_StartPromptText
-void func_80159120(s32 a0) {
+void func_80159120(Unkstruct_80126B58 *a0) {
     s32 r;
     s32 v1;
     s32 base;
     guess_GetStoryProgress();
-    base = *(s32 *)(a0 + 0x20);
+    base = a0->unk20.val;
     *(u16 *)(base + 0x12) = (*(u16 *)(base + 0x12) + 0x16) & 0xFFF;
-    r = guess_GetTextWindowResult(*(s32 *)(a0 + 0x198));
+    r = guess_GetTextWindowResult(a0->unk198);
     if (r == 0) {
         return;
     }
-    guess_CloseTextWindow(*(s32 *)(a0 + 0x198));
-    *(s32 *)(a0 + 0x198) = 0;
+    guess_CloseTextWindow(a0->unk198);
+    a0->unk198 = 0;
     if (r != 1) {
         if (r == 2) {
             goto L290;
         }
     }
-    v1 = *(s16 *)(a0 + 0x244);
+    v1 = a0->unk244.s;
     if (v1 != 1) {
         if (v1 == 2) {
             goto L224;
@@ -52,7 +52,7 @@ void func_80159120(s32 a0) {
         D_80078E8C = t / 2;
         goto L270;
     }
-    *(s32 *)(a0 + 0x198) = guess_OpenTextWindow((s32)D_80110D0C);
+    a0->unk198 = guess_OpenTextWindow((s32)D_80110D0C);
     guess_SetStep((s32 *)a0, 0xB);
     return;
 L224:
@@ -62,7 +62,7 @@ L224:
         func_80145A2C();
         goto L270;
     }
-    *(s32 *)(a0 + 0x198) = guess_OpenTextWindow((s32)D_80110D0C);
+    a0->unk198 = guess_OpenTextWindow((s32)D_80110D0C);
     guess_SetStep((s32 *)a0, 0xB);
     return;
 L270:
@@ -71,6 +71,6 @@ L270:
     func_800CF818();
     return;
 L290:
-    *(s32 *)(a0 + 0x198) = guess_OpenTextWindow((s32)guess_g_StartPromptText);
+    a0->unk198 = guess_OpenTextWindow((s32)guess_g_StartPromptText);
     guess_SetStep((s32 *)a0, 0x9);
 }

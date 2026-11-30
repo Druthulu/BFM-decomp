@@ -1060,14 +1060,14 @@ extern u8 D_801815A8;
 extern u8 D_800D533C;
 extern void func_80158434(s32 param_1);
 extern void func_80158548(Unkstruct_80126B58 *param_1);
-extern void func_801585EC(u8 *a0);
+extern void func_801585EC(Unkstruct_80126B58 *a0);
 extern void func_80158794(void);
 extern s32 D_8018E850;
 extern s32 D_8018E85C;
 extern s32 D_8018E860;
 extern void func_80158880(s32 *param);
-extern void func_8015879C(s32 param_1);
-extern void func_80158814(void *arg0);
+extern void func_8015879C(Unkstruct_80126B58 *param_1);
+extern void func_80158814(Unkstruct_80126B58 *arg0);
 extern void (*D_80181614[])(s32 *);
 
 

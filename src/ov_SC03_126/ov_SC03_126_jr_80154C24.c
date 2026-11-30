@@ -1355,7 +1355,7 @@ extern u8 D_800D533C;
  *   g_PlayerHp=0x80078EB4  D_800B9A17=0x800B9A17  D_800B9A64=0x800B9A64  D_80110EC0=0x80110EC0
  */
 
-extern void func_80158814(void *a0);
+extern void func_80158814(Unkstruct_80126B58 *arg0);
 #include "../shared/ov/func_80158638.h"
 
 

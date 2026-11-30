@@ -3,8 +3,8 @@
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void func_801553C0(Unkstruct_80126B58 *a0);
 extern void func_801553A8(Unkstruct_80126B58 *a0);
-void func_801585EC(u8 *a0) {
-    *(s32 *)(a0 + 0x44) &= ~2;
+void func_801585EC(Unkstruct_80126B58 *a0) {
+    a0->unk44.s &= ~2;
     guess_SetTexAnim((s32)a0, 0x11);
     func_801553C0((s32)a0);
     func_801553A8((s32 *)a0);

@@ -1,7 +1,7 @@
 /* func_80158E24 — shared body (overlay slot 0x80128158, h_exact a6b2616c). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern u16 guess_GetPadHeld(Unkstruct_80126B58 *a0);
-extern s32 func_80159434(s32 a0, s32 a1);
+extern s32 func_80159434(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);

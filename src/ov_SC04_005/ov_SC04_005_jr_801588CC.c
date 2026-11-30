@@ -1060,7 +1060,7 @@ extern u8 D_80189E24;
 extern u8 D_800D533C;
 extern void func_80158434(s32 param_1);
 extern void func_80158548(Unkstruct_80126B58 *param_1);
-extern void func_801585EC(u8 *a0);
+extern void func_801585EC(Unkstruct_80126B58 *a0);
 extern void func_80158794(void);
 extern s32 D_801C0850;
 extern s32 D_801C085C;
