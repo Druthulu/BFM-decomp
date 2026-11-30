@@ -2366,7 +2366,7 @@ void func_80144A90(void) {
 
 
 /* de-macroized: per-overlay-local decl for func_80144B14 (byte-true sig); do NOT re-macroize */
-    extern int func_80144B14(int);
+    extern int func_80144B14(Unkstruct_801202A0 *param_s0);
 #include "../shared/ov/func_80144AEC.h"
 
 

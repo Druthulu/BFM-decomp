@@ -1068,10 +1068,10 @@ extern void func_80144A2C(void *a0);
 extern void func_80144A68(Unkstruct_801202A0 *a0);
 extern void func_80144A90(void);
 extern void func_80144A98(Unkstruct_801202A0 *a0);
-extern int func_80144B14(int param_1);
+extern int func_80144B14(Unkstruct_801202A0 *param_s0);
 extern void func_80144AEC(Unkstruct_801202A0 *a0);
 extern s32 func_80013294(void *a0, void *a1);
-extern int func_80144B14(int param_s0);
+extern int func_80144B14(Unkstruct_801202A0 *param_s0);
 extern void func_801458E0(void);
 extern s32 D_800AE6AC;
 extern s32 guess_g_CurrentEvent; // Names ledger: config/names.tsv guess_g_CurrentEvent
@@ -1953,7 +1953,7 @@ extern void guess_EnterState11(s32 *a0);
 extern void func_80155D70(Unkstruct_80126B58 *param_1);
 extern void func_80155E30(void *a0);
 extern s32 func_80161208(void *a0);
-extern void func_80155EA4(void *arg0);
+extern void func_80155EA4(Unkstruct_80126B58 *arg0);
 extern void func_80155F58(void);
 extern s32 func_80155F80(s32 a0);
 extern s32 func_80155F60(void);
@@ -1972,12 +1972,12 @@ extern u16 D_801152B8;
 extern u32 func_8015616C(s32 param_1, u16 param_2);
 extern u16 guess_RollActorEventValue(u16 param_1);
 extern S801563EC * func_801563EC(u16 idx);
-extern s32 func_801564B0(s32 a0);
+extern s32 func_801564B0(Unkstruct_80126B58 *a0);
 extern s32 D_801151E0[];
 extern s32 func_801565C0(s32 arg0);
 extern SVECTOR D_80126AF0[];
 extern s32 func_80156600(void* _arg0);
-extern void func_80156A14(s32 *a0);
+extern void func_80156A14(Unkstruct_80126B58 *a0);
 extern void func_80156648(s32 *a0);
 extern void func_80156B74(s32 param_1, u32 param_2, u8 *param_3);
 extern s32 func_80157158(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, u16 a10, s32 a11, s32 a12);
@@ -1995,20 +1995,20 @@ extern void func_80156ECC(int param_1, int param_2, int param_3, int param_4, in
 extern void func_80156FA8(s16 *param_1, s16 *param_2, s16 *param_3);
 extern s32 func_80135004(s32 a0, void *a1, s32 a2);
 extern u32 func_801571C4(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, u16 a10, s32 a11, s32 a12);
-extern void func_801575E4(void *a0);
+extern void func_801575E4(Unkstruct_80126B58 *a0);
 extern void func_801574DC(s32 *a0);
 extern void func_80157544(Unkstruct_80126B58 *a0);
 extern s32 func_8014CC28(s32 a0);      /* defined  */
 extern s32 func_8014F3E8(Unkstruct_80126B58 *param_1);      /* declared */
 extern void func_8015BDD0(s32 *a0);     /* defined  */
-extern void func_801575E4(void *a0);    /* defined  */
+extern void func_801575E4(Unkstruct_80126B58 *a0);    /* defined  */
 extern void func_80157580(s32 arg0);
 extern u8 D_800D4F14[];
 extern s32 D_8011F730;
-extern void func_801576A8(void *arg0);
-extern s32 func_8015773C(u8 *a0);
+extern void func_801576A8(Unkstruct_80126B58 *arg0);
+extern s32 func_8015773C(Unkstruct_80126B58 *arg0);
 extern s32 func_8015771C(u8 *a0);
-extern s32 func_8015773C(u8 * arg0);
+extern s32 func_8015773C(Unkstruct_80126B58 *arg0);
 extern void func_801578C0(s32 a0);
 extern void func_80157788(int param_1);
 extern void func_80157808(void *param_1);
@@ -2029,7 +2029,7 @@ extern void func_80161D20(int param_1, u32 param_2);
 extern void func_80157A8C(s32 a0);
 extern void func_8016706C(s32 a0);
 extern u8 D_800D51AC[];
-extern void func_80157AC8(s32 param_1);
+extern void func_80157AC8(Unkstruct_80126B58 *param_1);
 extern void func_80157B74(int param_1);
 extern s32 func_8016158C(void *a0);
 extern void func_8015BE04(s32 *a0);

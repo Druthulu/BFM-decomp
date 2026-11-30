@@ -11,15 +11,15 @@ extern void guess_PlaySound(u16 arg0);
 extern void guess_NextStep(void *a0);
 extern u8 D_800D4F14[];
 extern s32 D_8011F730;
-void func_801575E4(void *a0) {
+void func_801575E4(Unkstruct_80126B58 *a0) {
     s32 v;
     guess_SetTexAnim((s32)a0, 0x15);
-    v = *(u8 *)((u8 *)a0 + 0x1AB) ^ 1;
-    *(u8 *)((u8 *)a0 + 0x1AB) = v;
+    v = a0->unk1AB ^ 1;
+    a0->unk1AB = v;
     if (v != 0) {
-        *(u8 *)((u8 *)a0 + 0x1AA) = 0xA;
+        a0->unk1AA = 0xA;
     } else {
-        *(u8 *)((u8 *)a0 + 0x1AA) = 0xB;
+        a0->unk1AA = 0xB;
     }
     guess_SetAnimScript((s32 *)a0, (s32)D_800D4F14);
     guess_PlaySoundUnlessSkipped(0x455);

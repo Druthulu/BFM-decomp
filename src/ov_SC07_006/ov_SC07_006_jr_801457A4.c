@@ -1013,7 +1013,7 @@ extern int func_80013294(void *a0, void *a1);
 extern unsigned short guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern unsigned short guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern unsigned short guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
-extern int func_80144B14(int param_1);
+extern int func_80144B14(Unkstruct_801202A0 *param_s0);
 
 /* func_801457A4 (@0x801457A4) is an -O0 function; its definition lives in ov_SC07_006_o0d.c (the -O0
  * whale object). Mirrors ov_SC01_077 (rollout_o0, generalizing §116/T85). */

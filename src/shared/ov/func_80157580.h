@@ -3,7 +3,7 @@
 extern s32 func_8014CC28(s32 a0);      /* defined  */
 extern s32 func_8014F3E8(Unkstruct_80126B58 *param_1);      /* declared */
 extern void func_8015BDD0(s32 *a0);     /* defined  */
-extern void func_801575E4(void *a0);    /* defined  */
+extern void func_801575E4(Unkstruct_80126B58 *a0);    /* defined  */
 void func_80157580(s32 arg0) {
     s32 temp_s1;
     /* return-cast: canonical func_8014CC28 is void, but its $v0 is used here */

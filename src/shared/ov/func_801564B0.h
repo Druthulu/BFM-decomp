@@ -6,10 +6,10 @@ extern s32 func_8002A400(void);
 extern s32 func_8002A670(void);
 extern s32 func_8002A8E0(void);
 extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
-s32 func_801564B0(s32 a0) {
+s32 func_801564B0(Unkstruct_80126B58 *a0) {
     s32 s0 = (s32)guess_g_PlayerRecord;
     s32 v1;
-    if (*(s32 *)(a0 + 0x44) & 0x200) {
+    if (a0->unk44.s & 0x200) {
         if (rand() & 0x1) {
             return 0x8000;
         }

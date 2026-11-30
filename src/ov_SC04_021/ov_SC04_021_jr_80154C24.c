@@ -987,7 +987,7 @@ extern void (*D_801810E8[])(void);
 
 #include "../shared/ov/func_80155FD4.h"
 
-extern void func_80156044(int arg, int a1);
+extern void func_80156044(Unkstruct_80126B58 *param_1, int param_2);
 #include "../shared/ov/func_80155FF8.h"
 
 
@@ -1112,7 +1112,7 @@ void func_80157544(void *a0) {
 
 extern int D_8018E848;
 extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
-extern void func_801578C0(s32 a0);
+extern void func_801578C0(Unkstruct_80126B58 *param_1);
 
 #include "../shared/ov/func_80157788__8503ac15.h"
 

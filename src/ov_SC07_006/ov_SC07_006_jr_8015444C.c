@@ -1016,7 +1016,7 @@ extern int func_80013294(void *a0, void *a1);
 extern unsigned short guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern unsigned short guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern unsigned short guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
-extern int func_80144B14(int param_1);
+extern int func_80144B14(Unkstruct_801202A0 *param_s0);
 extern void func_801458E0(void);
 extern s32 D_800AE6AC;
 extern s32 guess_g_CurrentEvent; // Names ledger: config/names.tsv guess_g_CurrentEvent

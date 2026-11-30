@@ -1089,10 +1089,10 @@ extern void func_80144A2C(void *a0);
 extern void func_80144A68(Unkstruct_801202A0 *a0);
 extern void func_80144A90(void);
 extern void func_80144A98(Unkstruct_801202A0 *a0);
-extern int func_80144B14(int param_1);
+extern int func_80144B14(Unkstruct_801202A0 *param_s0);
 extern void func_80144AEC(Unkstruct_801202A0 *a0);
 extern s32 func_80013294(void *a0, void *a1);
-extern int func_80144B14(int param_s0);
+extern int func_80144B14(Unkstruct_801202A0 *param_s0);
 extern void func_801458E0(void);
 extern s32 D_800AE6AC;
 extern s32 guess_g_CurrentEvent; // Names ledger: config/names.tsv guess_g_CurrentEvent
