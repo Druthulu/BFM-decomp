@@ -1166,7 +1166,7 @@ extern s32 func_8015B6F4(s32 a0);
 extern s32 func_8015B7B4(s32 a0);
 extern void func_8015B8F8(s32 *a0);
 extern void func_800CCCC0(s32 a0);
-extern s32 func_8015B858(u8 *a0);
+extern s32 func_8015B858(Unkstruct_80126B58 *a0);
 extern s32 func_800CF8B4(void);
 extern void guess_SetVelocityFromMoveVector(s32 a0);
 extern s32 func_80172644(u8 *a0);

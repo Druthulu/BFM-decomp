@@ -1202,7 +1202,7 @@ extern s32 func_80149954(s32 s0);
 extern s32 guess_IsSquareOrTrianglePressed(s32 *a0);
 extern void func_800CCCC0(s32 a0);
 extern int func_80155FF8(int arg, int a1);
-extern s32 func_8015B858(u8 *a0);
+extern s32 func_8015B858(Unkstruct_80126B58 *a0);
 extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
 extern void guess_AddVertSpeedClamped(Unkstruct_80126B58 *a0, s32 a1);

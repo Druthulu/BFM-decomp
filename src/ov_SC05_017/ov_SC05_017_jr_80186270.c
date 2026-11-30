@@ -1157,7 +1157,7 @@ extern u8 D_800D4F8C[];
 extern s32 func_8015B7B4(s32 a0);
 extern u8 D_800D4BE0[];
 extern s32 func_8014A51C(int param_1);
-extern s32 func_8015B858(u8 *a0);
+extern s32 func_8015B858(Unkstruct_80126B58 *a0);
 extern s32 D_800D4B48;
 extern void func_8015B8F8(s32 *a0);
 extern void func_8015BD8C(s32 *a0);

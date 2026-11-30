@@ -1064,7 +1064,7 @@ extern void func_80143EA4(void);
 extern void func_80143EAC(void);
 extern void func_80143EB4(void);
 extern s32 rsin(s32 a0);
-extern void func_80143EBC(s32 a0);
+extern void func_80143EBC(Unkstruct_801202A0 *a0);
 extern void func_80144054(void *a0);
 extern s32 rcos(s32 a0);
 extern void func_80144090(s32 param_1);

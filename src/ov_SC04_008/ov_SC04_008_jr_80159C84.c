@@ -320,7 +320,7 @@ extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
 extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 extern void func_8014942C(Unkstruct_80126B58 *arg0);
-extern void func_80149450(s32 a0, s16 *a1);
+extern void func_80149450(Unkstruct_80126B58 *a0, s16 *a1);
 extern void func_801494CC(Unkstruct_80126B58 *a0, u16 *a1, u16 *a2);
 extern s32 func_8012EF70(s32 a0, Vec3s *a1);
 extern void func_80149544(Unkstruct_80126B58 *arg0, s32 arg1, s32 arg2);
@@ -929,7 +929,7 @@ extern void func_80155344(Unkstruct_80126B58 *a0);
 extern s32 guess_TestGameFlag(s32);
 extern int (*D_80180930[])(void);
 extern s32 func_80155458(s32 param_1);
-extern s32 func_801659DC(u8 *a0);
+extern s32 func_801659DC(Unkstruct_80126B58 *a0);
 extern s32 func_801554B8(void *arg0);
 extern void func_801555F4(void *a0);
 extern void func_80155518(s32 *a0);
@@ -1337,7 +1337,7 @@ extern M2C_UNK D_801810F4;
 
 #include "../shared/ov/func_8015ACC4.h"
 
-extern void func_8015AD3C(void *a0);
+extern void func_8015AD3C(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8015AD08.h"
 
 

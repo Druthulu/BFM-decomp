@@ -8,12 +8,12 @@ extern s32 rsin(s32 a0);
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
-void func_80143EBC(s32 a0) {
-    s32 s1 = *(s32 *)(a0 + 0x64);
-    s32 s0 = *(s32 *)(a0 + 0xCC);
+void func_80143EBC(Unkstruct_801202A0 *a0) {
+    s32 s1 = *(s32 *)((u8 *)a0 + 0x64);
+    s32 s0 = a0->unkCC.val;
     s16 sp[3];
     s32 v0;
-    if (*(s16 *)(s1 + 0x36) != *(s16 *)(a0 + 0xFC)) {
+    if (*(s16 *)(s1 + 0x36) != a0->unkFC.s) {
         if (a0 == 0) {
             return;
         }
@@ -32,7 +32,7 @@ void func_80143EBC(s32 a0) {
     *(s16 *)(s0 + 0xA) = sp[1];
     *(s16 *)(s0 + 0xC) = sp[2];
     *(s32 *)(s0 + 4) = *(s32 *)(s0 + 4) & 0x7FFFFFFF;
-    if (*(s16 *)(a0 + 0x70) == 1) {
+    if (a0->unk70.s == 1) {
         *(s16 *)(s0 + 0x10) = 0x400;
         *(s16 *)(s0 + 0x12) = 0;
     } else {
