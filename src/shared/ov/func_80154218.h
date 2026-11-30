@@ -3,14 +3,14 @@
 extern s32 func_801549F8(s32 a0, s32 a1, s32 a2);
 extern void func_80154418(void *a0);
 void func_80154218(u8 *a0, s32 a1, s32 a2) {
-    u8 *s0 = a0;
-    s32 *base = *(s32 **)(s0 + 0xB0);
+    Unkstruct_80126B58 *s0 = a0;
+    s32 *base = *(s32 **)((u8 *)s0 + 0xB0);
     s32 v1 = base[a1];
-    *(u16 *)(s0 + 0xBA) = 1;
-    *(u16 *)(s0 + 0xB8) = 1;
-    *(s8 *)(s0 + 0xBC) = a2;
-    *(s8 *)(s0 + 0xBD) = a2;
-    *(s32 *)(s0 + 0xB4) = v1;
-    s0[0xDC] = func_801549F8((s32)a0, (s32)&base[a1], a2);
+    s0->unkBA = 1;
+    s0->unkB8.u = 1;
+    s0->unkBC = a2;
+    s0->unkBD = a2;
+    s0->unkB4.val = v1;
+    s0->unkDC = func_801549F8((s32)a0, (s32)&base[a1], a2);
     func_80154418(s0);
 }

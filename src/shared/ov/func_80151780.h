@@ -6,7 +6,7 @@ extern s32 D_801151FC;
 extern s32 func_801725CC(u8 *a0);
 extern s32 func_80029D3C(s32 n);
 extern void func_80151878(void);
-extern void func_80153B58(s32 *a0);
+extern void func_80153B58(Unkstruct_80126B58 *a0);
 void func_80151780(s32 a0) {
     u8 idx;
     s32 *tbl;

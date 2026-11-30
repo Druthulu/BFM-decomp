@@ -3,14 +3,14 @@
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-void func_80144A98(u8 *a0) {
+void func_80144A98(Unkstruct_801202A0 *a0) {
     s32 v0;
     v0 = ((s32 (*)(void))guess_AllocModelObject)();
-    *(s32 *)(a0 + 0x20) = v0;
+    a0->unk20.val = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(a0);
     } else {
         guess_InitModelObject(v0, 0);
-        *(s16 *)(a0 + 0x2) = 1;
+        a0->unk2.s = 1;
     }
 }

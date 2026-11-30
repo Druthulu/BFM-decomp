@@ -1,15 +1,15 @@
 /* func_80153D7C — shared body (overlay slot 0x80128158, h_exact ab751e1b). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_80153D7C(s32 param_1)
+void func_80153D7C(Unkstruct_80126B58 *param_1)
 {
     guess_PlaySoundUnlessSkipped(0x451);
     guess_SetAnimScript((s32 *)param_1, (s32)&D_80181078);
     func_80149020((s32 *)param_1);
-    *(u16 *)(param_1 + 0x244) = *(u16 *)(param_1 + 6);
-    *(u16 *)(param_1 + 0x246) = *(u16 *)(param_1 + 10);
-    *(u16 *)(param_1 + 0x248) = *(u16 *)(param_1 + 0xe);
-    if (currentLocationId == 0x3075) *(u8 *)(param_1 + 0xde) = 0x14;
-    else *(u8 *)(param_1 + 0xde) = 10;
-    *(u8 *)(param_1 + 0xdf) = 0;
+    CAST_ALIAS(u16, (u8 *)param_1, 0x244) = param_1->unk4.i.hi.u;
+    param_1->unk246.u = param_1->unk8.i.hi.u;
+    CAST_ALIAS(u16, (u8 *)param_1, 0x248) = param_1->unkC.i.hi.u;
+    if (currentLocationId == 0x3075) param_1->unkDE.u = 0x14;
+    else param_1->unkDE.u = 10;
+    param_1->unkDF = 0;
     guess_NextStep((void *)param_1);
 }

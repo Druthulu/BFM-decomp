@@ -6,13 +6,13 @@ extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
 extern void func_801470B4(Unkstruct_80126B58 *arg0);
 extern void func_8015369C(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
-void func_80153410(s32 *a0) {
+void func_80153410(Unkstruct_80126B58 *a0) {
     func_80149020(a0);
     guess_AddVertSpeed((s32)a0, 0x18000);
     guess_ApplyVertSpeed((s32)a0);
-    if (*(s16 *)((u8 *)a0 + 0xA) < 0x201) {
-        u8 v1 = *(u8 *)((u8 *)a0 + 0xDE);
-        *(u8 *)((u8 *)a0 + 0xDE) = v1 + 0xFF;
+    if (a0->unk8.i.hi.s < 0x201) {
+        u8 v1 = a0->unkDE.u;
+        a0->unkDE.u = v1 + 0xFF;
         if (v1 != 0) {
             return;
         }

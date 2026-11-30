@@ -1084,7 +1084,7 @@ extern s32 func_80144A04(Unkstruct_801202A0 *a0);
 extern void func_80144A2C(Unkstruct_80126B58 *a0);
 extern void func_80144A68(Unkstruct_801202A0 *a0);
 extern void func_80144A90(void);
-extern void func_80144A98(u8 *a0);
+extern void func_80144A98(Unkstruct_801202A0 *a0);
 extern int func_80144B14(int param_1);
 extern void func_80144AEC(s32 *a0);
 extern s32 func_80013294(void *a0, void *a1);

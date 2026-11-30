@@ -1907,7 +1907,7 @@ extern u16 D_8011F748;
 #include "../shared/ov/func_80153CCC__6f825b34.h"
 
 
-extern void func_80153D7C(s32 a0);
+extern void func_80153D7C(Unkstruct_80126B58 *param_1);
 #include "../shared/ov/func_80153D34.h"
 
 
