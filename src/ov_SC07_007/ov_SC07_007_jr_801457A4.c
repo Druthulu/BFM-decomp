@@ -2485,7 +2485,7 @@ void func_8014BDE0(void) {
 #include "../shared/ov/func_8014C168.h"
 
 
-extern void func_8014C1C8(s32 arg0, s32 arg1, void *arg2);
+extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern s32 D_80184B70;
 
 void func_8014C1A0(s32 arg0, s32 arg1) {
@@ -3287,7 +3287,7 @@ extern void func_801506A4(s32 arg0, s32 arg1);
 
 
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
-extern void guess_SpawnSmallObjectType1DAbove(void *a0, s32 a1, s32 a2);
+extern void guess_SpawnSmallObjectType1DAbove(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 extern void func_8014ADA8(s32 a0, s32 a1);
 extern void func_8014BB24(s32 a0, s32 a1, s32 a2);
 

@@ -17,7 +17,7 @@ extern void func_8015410C(s32 a0);
 extern void func_80159B3C(void *a0);
 extern void func_80165718(s32 a0);
 extern void func_8014BC44(s32 a0, s32 a1);
-extern void guess_SpawnSmallObjectType1DAbove(void *a0, s32 a1, s32 a2);
+extern void guess_SpawnSmallObjectType1DAbove(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 extern void func_8014B310(void);
 extern s32 guess_SpawnSmallObjectAtOrigin(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);

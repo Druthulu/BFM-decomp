@@ -4,7 +4,7 @@ extern u8 D_80062BF4[];
 extern M2C_UNK D_800D5880;
 extern s32 D_800D58AC;
 extern void guess_StartPadVibration(void *a0);
-extern void guess_SpawnSmallObjectType1DAbove(void *a0, s32 a1, s32 a2);
+extern void guess_SpawnSmallObjectType1DAbove(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 extern int func_80151204(int arg, int a1);
 extern s32 func_80012A60(s32 a0, s32 a1);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);

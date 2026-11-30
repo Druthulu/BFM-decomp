@@ -4,10 +4,10 @@ extern void func_8014AD30(s32 a0, u16 *a1, s32 a2, s32 a3);
 /* guess_SpawnSmallObjectType1DAbove: spawns a small object of kind 0x1D owned by a0 at a0's position raised by 0x20, with the parameters a1 and a2
  * Confidence medium, xref chain: pos = (+0x6, +0xA - 0x20, +0xE); func_8014AD30 packs kind 0x1D, a0, a1, a2, pos and calls func_80146AFC as guess_SpawnSmallObject does
  * Names ledger: config/names.tsv guess_SpawnSmallObjectType1DAbove */
-void guess_SpawnSmallObjectType1DAbove(void *a0, s32 a1, s32 a2) {
+void guess_SpawnSmallObjectType1DAbove(Unkstruct_80126B58 *a0, s32 a1, s32 a2) {
     u16 sp[4];
-    sp[0] = *(u16 *)((s32)a0 + 0x6);
-    sp[1] = *(u16 *)((s32)a0 + 0xA) - 0x20;
-    sp[2] = *(u16 *)((s32)a0 + 0xE);
+    sp[0] = a0->unk4.i.hi.u;
+    sp[1] = a0->unk8.i.hi.u - 0x20;
+    sp[2] = a0->unkC.i.hi.u;
     func_8014AD30((s32)a0, sp, a1, a2);
 }

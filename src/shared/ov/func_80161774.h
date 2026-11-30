@@ -4,7 +4,7 @@ extern void guess_SpawnSmallObjectType2(s32 a0, s32 a1);
 extern void func_80161D20();
 extern void func_801599A4(void *a0);
 extern void func_8015BF48(s32 *a0);
-extern s32 func_8014A6C4(s32 a0);
+extern s32 func_8014A6C4(Unkstruct_80126B58 *a0);
 extern void func_8015F2F0(s32 *a0);
 extern s16 D_801152B0;
 extern s16 D_801152B4;

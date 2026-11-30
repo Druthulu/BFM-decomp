@@ -848,7 +848,7 @@ extern s16 currentLocationId;
 
 
 
-extern void func_8014C1C8(s32 arg0, s32 arg1, void *arg2);
+extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern u8 D_80180EB8[];
 
 #include "../shared/ov/func_8014C1A0__6684567d.h"

@@ -1,6 +1,6 @@
 /* func_8014477C — shared body (overlay slot 0x80128158, h_exact aced5c11). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8014477C(void *param_1) {
+void func_8014477C(Unkstruct_801202A0 *param_1) {
     s32 v0;
     s32 v1;
     s32 uVar2;
@@ -9,27 +9,27 @@ void func_8014477C(void *param_1) {
     s32 fv;
 
     v0 = ((s32 (*)(void))guess_AllocModelObject)();
-    *(s32 *)((s32)param_1 + 0x20) = v0;
+    param_1->unk20.val = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(param_1);
         return;
     }
     ((void (*)(s32, void *))guess_InitModelObjectKind3)(v0, &D_80180BB8);
     if (*(u16 *)(*(s32 *)((s32)param_1 + 0x64)) != 0) {
-        *(s16 *)((s32)param_1 + 0xFC) = *(u16 *)(*(s32 *)((s32)param_1 + 0x64) + 0x36);
+        param_1->unkFC.s = *(u16 *)(*(s32 *)((s32)param_1 + 0x64) + 0x36);
         uVar2 = *(s32 *)(*(s32 *)((s32)param_1 + 0x64) + 0x58);
         if (uVar2 != 0) {
             addr = uVar2 & 0xFFFFFFF;
             gv = *(u16 *)((addr | 0x80000000) + 8);
-            fv = *(u16 *)((s32)param_1 + 0xA) - 0x30;
-            *(u16 *)((s32)param_1 + 0xA) = gv + fv;
+            fv = param_1->unk8.i.hi.u - 0x30;
+            param_1->unk8.i.hi.u = gv + fv;
         } else {
-            *(u16 *)((s32)param_1 + 0xA) = *(u16 *)((s32)param_1 + 0xA) - 0x60;
+            param_1->unk8.i.hi.u = param_1->unk8.i.hi.u - 0x60;
         }
     }
     ((void (*)(void *, void *))guess_StartActorSequence)(param_1, &D_80180BC4);
-    v1 = (s32)*(s16 *)((s32)param_1 + 0x70) << 0xC;
-    *(s16 *)((s32)param_1 + 0x2) = 1;
-    *(s16 *)(*(s32 *)((s32)param_1 + 0x20) + 0x12) = v1 / 3;
-    *(s32 *)((s32)param_1 + 0x1C) = 0x78;
+    v1 = (s32)param_1->unk70.s << 0xC;
+    param_1->unk2.s = 1;
+    *(s16 *)(param_1->unk20.val + 0x12) = v1 / 3;
+    param_1->unk1C.s = 0x78;
 }

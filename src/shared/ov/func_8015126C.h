@@ -28,13 +28,13 @@ void func_8015126C(u16 *p)
     extern void func_8015173C(s32 *a0);
     extern s32 func_801725CC(u8 *a0);
     extern void func_8014B310(void);
-    extern void func_8014B4D4(void *a0);
+    extern void func_8014B4D4(Unkstruct_80126B58 *a0);
     extern void func_8014B944(s32 a0, s32 a1, s32 a2);
     extern void func_80146D80(Unkstruct_80126B58 *a0);
     extern void guess_SetVertSpeed(s32 *a0, s32 a1);
     extern void guess_PlaySoundUnlessSkipped(s32 arg0);
     extern void func_8014BD24(s32 a0, s32 a1);
-    extern void guess_SpawnSmallObjectType1DAbove(void *a0, s32 a1, s32 a2);
+    extern void guess_SpawnSmallObjectType1DAbove(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
     u8  *r = guess_g_PlayerRecord;     /* $s2 */
     s32 *q = &D_800AE6A8;   /* $s1 */
     register s32 sh16 __asm__("$2");                 /* $v0 */  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_hdr1) wall:lreg-priority

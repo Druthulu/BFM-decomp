@@ -1138,7 +1138,7 @@ s32 func_80149FB0(s32 a0) {
 
 
 
-extern void func_8014C1C8(s32 arg0, s32 arg1, void *arg2);
+extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern u8 D_8018C7F0[];
 
 void func_8014C1A0(s32 arg0, s32 arg1) {

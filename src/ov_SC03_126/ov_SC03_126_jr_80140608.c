@@ -1409,7 +1409,7 @@ extern u8 D_8018E7CC;
 
 #include "../shared/ov/func_80143390.h"
 
-extern void func_80143458(s32 param_1);
+extern void func_80143458(Unkstruct_8011DB30 *param_1);
 #include "../shared/ov/func_801433F0.h"
 
 
