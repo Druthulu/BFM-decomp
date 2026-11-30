@@ -184,7 +184,7 @@ void func_800CB564(int param_1)
 
 
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_800CB684(s32 a0, s32 a1);
 
 void func_800CB59C(s32 a0) {

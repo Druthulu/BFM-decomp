@@ -128,7 +128,7 @@ void func_800CB028(s32 a0) {
 
 extern void func_80162FF4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_AddVelocityToPos_2(s32 *a0);
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern s32 func_801638A0(u8 *a0, s32 a1);
 extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
 extern void guess_NextStep(void *a0);
@@ -185,7 +185,7 @@ void func_800CB118(s32 a0) {
 }
 
 
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
 
 void func_800CB2B4(s32 *a0) {

@@ -310,7 +310,7 @@ void func_800CD1D4(s32 *s1) {
 
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s16 currentLocationId;
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_800CD57C(void *arg0);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_800CD848(s32 param_1);
@@ -403,7 +403,7 @@ void func_800CD494(void *arg0) {
 }
 
 
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void guess_ClearObjectAndSubObject(u8 *);
 extern void func_800CD7A8(s32 a0, s32 a1);
 extern void func_80163194(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4);
@@ -585,7 +585,7 @@ void func_800CD984(s32 a0) {
 }
 
 
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern s32 guess_FreeSmallObject(void *a0);
 void func_800CDA0C(int param_1)
 {
@@ -634,7 +634,7 @@ void func_800CDA80(int param_1)
 }
 
 
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern s32 guess_FreeSmallObject(void *a0);
 void func_800CDB4C(int param_1)
 {

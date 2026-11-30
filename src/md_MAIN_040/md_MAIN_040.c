@@ -126,7 +126,7 @@ void func_800CB038(void *a0) {
 void func_800CB114(void *a0) {
     extern void func_80162FF4(s32 a0, s32 a1, s32 a2, s32 a3);
     extern void guess_AddVelocityToPos_2(s32 a0);
-    extern s32 guess_TickWaitTimer_2(s32 a0);
+    extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
     extern void guess_FreeObjectAndSubObject_6(void);
     extern s32 func_80163950(s32 a0);
     extern s32 func_801638A0(s32 a0, s32 *a1);
@@ -207,7 +207,7 @@ L2E4:
 
 void func_800CB304(void *a0) {
     extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    extern s32 guess_TickWaitTimer_2(s32 a0);
+    extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
     extern void guess_NextStep(void *a0);
     extern void func_800CB3DC(void *a0);
     s32 pad[2];
@@ -352,7 +352,7 @@ void func_800CB4E4(s32 param_1) {
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_6(s32 param_1);
 extern void func_800CB8A8(void*, s16);
-extern s32 guess_TickWaitTimer_2(s32 param_1);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *param_1);
 extern void guess_SetWaitTimer_2(s32 *param_1, s32 param_2);
 
 void func_800CB710(s32 param_1) {
@@ -376,7 +376,7 @@ void func_800CB710(s32 param_1) {
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_6(s32 param_1);
 extern void func_800CB8A8(void*, s16);
-extern s32 guess_TickWaitTimer_2(s32 param_1);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *param_1);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_800CB874(s32 param_1);
 

@@ -650,7 +650,7 @@ extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3);
  *    `sll/sra` and shortens it by one instruction.
  */
 extern s16 func_80135480(void*, s32, s16*, s16*);
-extern s32 func_80135EB0(void *arg0, s32 arg1_);
+extern s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1);
 extern s32 func_801345F8(s32 arg);
 extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
 extern s32 D_801957D4;

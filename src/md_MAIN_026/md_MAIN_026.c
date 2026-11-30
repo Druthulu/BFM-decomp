@@ -165,7 +165,7 @@ void func_800CB190(void *arg0) {
 
 #include "common.h"
 
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern s32 func_80146578(void);
 extern void guess_InitObjectKind6(int a0, void *a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);

@@ -119,7 +119,7 @@ void func_800CCD04(void *a0) {
 }
 
 
-extern s32 guess_TickWaitTimer_2(s32 arg0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *arg0);
 extern void func_801599A4(void *arg0);
 extern void func_80159B3C(void *arg0);
 extern s32 func_80161208(void *a0);
@@ -246,7 +246,7 @@ void func_800CD054(void *a0) {
                               s32 a4, s32 a5, s32 a6, s32 a7);
     extern void guess_PlaySoundUnlessSkipped(s32 a0);
     extern s32 func_80012FC8(s32 a0, s32 a1, s32 a2, s32 a3);
-    extern s32 guess_TickWaitTimer_2(s32 a0);
+    extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
     extern void guess_NextStep(void *a0);
     extern u8 D_800CD704[];
     u8 *dp;
@@ -460,7 +460,7 @@ void func_800CD404(void *a0) {
 extern void func_800CD6D4(void);
 extern s32 func_80012FC8(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 rsin(s32 a0);
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
 extern u8 D_800CD764[];
 

@@ -8,7 +8,7 @@ extern void func_800126C4(s32 a0, s32 a1);
 extern void func_80012558(s32 a0, s32 a1);
 extern void func_800123F0(s32 a0, s32 a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
-extern void func_80146D30(s32 a0);
+extern void func_80146D30(Unkstruct_80126B58 *a0);
 extern s32 aD_80127090 __asm__("D_80127090");
 extern s32 aD_80127094 __asm__("D_80127094");
 extern s32 aD_80127098 __asm__("D_80127098");

@@ -145,7 +145,7 @@ void func_800CB184(void *a0) {
 }
 
 
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern s32 func_80146578(void);
 extern void guess_InitObjectKind6(void *a0, void *a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
@@ -352,7 +352,7 @@ void func_800CB550(void *a0) {
 }
 
 
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 
 void func_800CB5E4(void *a0) {

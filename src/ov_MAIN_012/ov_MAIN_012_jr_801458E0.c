@@ -1215,8 +1215,8 @@ void func_80145CEC(void) {
     extern s32 guess_GetStoryProgress(void);
     extern void func_801552F4(s32 a0);
     extern void guess_ClearHideRequest221(Unkstruct_80126B58 *a0);
-    extern void guess_ClearHideRequest220(s32 *a0);
-    extern void guess_ClearHideRequest222(s32 *a0);
+    extern void guess_ClearHideRequest220(Unkstruct_80126B58 *a0);
+    extern void guess_ClearHideRequest222(Unkstruct_80126B58 *a0);
     extern void func_80149210(s32 a0, s32 a1);
     extern void func_8014BE9C(void);
     extern void func_8016533C(void);
@@ -1377,7 +1377,7 @@ extern void func_801463A0(void);
 extern void *memcpy(void *dst, const void *src, u32 n);
 extern void func_80146FC4(s32 a0);
 extern void func_80150A70(s32 a0);
-extern void guess_ClearHideRequest220(s32 *a0);
+extern void guess_ClearHideRequest220(Unkstruct_80126B58 *a0);
 extern void func_8014A638(s32 arg0);
 extern s32  func_80155458(s32 a0);
 extern u8 func_80029104(void);
@@ -1404,7 +1404,7 @@ extern void func_8014A680(s32 a0);
 extern void func_8014A6A8(s32 a0);
 extern void func_8014A71C(s32 a0);
 extern void func_80172588(s32 *a0);
-extern void func_801473DC(s32 *a0);
+extern void func_801473DC(Unkstruct_80126B58 *a0);
 extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
 #include "../shared/ov/func_80146128.h"
 
@@ -3669,7 +3669,7 @@ extern void func_80151664(s32 a0v);
 
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void func_801553C0(Unkstruct_80126B58 *a0);
-extern void guess_ClearHideRequest222(s32 *a0);
+extern void guess_ClearHideRequest222(Unkstruct_80126B58 *a0);
 extern void func_801472B4(Unkstruct_80126B58 *a0);
 extern void guess_SetVertSpeed(s32 *a0, s32 a1);
 extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_core.h:75, :1682 defines it (void));

@@ -30,7 +30,7 @@ void func_8015126C(u16 *p)
     extern void func_8014B310(void);
     extern void func_8014B4D4(void *a0);
     extern void func_8014B944(s32 a0, s32 a1, s32 a2);
-    extern void func_80146D80(s32 *a0);
+    extern void func_80146D80(Unkstruct_80126B58 *a0);
     extern void guess_SetVertSpeed(s32 *a0, s32 a1);
     extern void guess_PlaySoundUnlessSkipped(s32 arg0);
     extern void func_8014BD24(s32 a0, s32 a1);

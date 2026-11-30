@@ -237,7 +237,7 @@ extern void guess_ApplyVelocity(s32 *a0);
 extern s32 func_800CD494(void *a0);
 extern s32 func_800CD5CC(void *a0);
 extern s32 func_801612B8(void *a0, s32 a1);
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void guess_SetVertSpeed(s32 *a0, s32 a1);
 extern s16 D_801152B0;
 extern s16 D_801152B4;
@@ -747,7 +747,7 @@ void func_800CDBF4(s32 s0) {
 
 
 extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 
 void func_800CDCA8(void *arg0) {
     s16 *ptr = CAST_SIGN(s16 *, (s32)arg0, 0x20);
@@ -827,7 +827,7 @@ void func_800CDD9C(s32 param_1) {
 }
 
 
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
 extern void func_800CDF84(s32, s32);
 extern void func_80163194(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);

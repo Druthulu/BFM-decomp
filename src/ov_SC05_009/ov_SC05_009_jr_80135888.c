@@ -617,7 +617,7 @@ extern s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
 
 
 extern s16 func_80135480(void*, s32, s16*, s16*);
-extern s32 func_80135EB0(void *arg0, s32 arg1_);
+extern s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1);
 extern int func_80134A74(int, s16, s16, int);
 extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
 

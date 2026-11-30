@@ -13,7 +13,7 @@ extern u8 D_801150F0[];
 extern void *memcpy(void *dst, const void *src, u32 n);
 extern void func_80146FC4(s32 a0);
 extern void func_80150A70(s32 a0);
-extern void guess_ClearHideRequest220(s32 *a0);
+extern void guess_ClearHideRequest220(Unkstruct_80126B58 *a0);
 extern void func_8014A638(s32 arg0);
 extern s32  func_80155458(s32 a0);
 extern u8 func_80029104(void);
@@ -40,7 +40,7 @@ extern void func_8014A680(s32 a0);
 extern void func_8014A6A8(s32 a0);
 extern void func_8014A71C(s32 a0);
 extern void func_80172588(s32 *a0);
-extern void func_801473DC(s32 *a0);
+extern void func_801473DC(Unkstruct_80126B58 *a0);
 extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
 s32 func_80146128(void)
 {

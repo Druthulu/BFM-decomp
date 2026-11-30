@@ -890,7 +890,7 @@ void func_800CC424(void *a0) {
 
 #include "common.h"
 
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
 extern void func_800CC6C4(void *a0, void *a1, void *a2, void *a3);
 

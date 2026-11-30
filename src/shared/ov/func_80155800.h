@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_8001382C(s32 a0, void *a1, void *a2);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void guess_ApplyVelocity(s32 *a0);
 extern void guess_SetVelocityFromMoveVector(s32 arg0);
 extern u16 guess_GetPadHeld(Unkstruct_80126B58 *a0);

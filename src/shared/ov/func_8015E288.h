@@ -9,7 +9,7 @@ extern void func_8015E40C(s32 a0);
 extern void func_8015E588(void);
 extern s32 guess_SpawnSmallObjectAtOrigin(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_NextStep(void *a0);
-extern void guess_SetStep(s32 *a0, s16 a1);
+extern void guess_SetStep(Unkstruct_80126B58 *a0, s16 a1);
 void func_8015E288(s32 a0) {
     if (KR_AS(s32, func_80161208)() != 0) {
         return;

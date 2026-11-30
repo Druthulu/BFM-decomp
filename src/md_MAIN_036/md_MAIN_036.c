@@ -177,7 +177,7 @@ extern s32 guess_g_PlayerActor[]; // Names ledger: config/names.tsv guess_g_Play
 extern s32 rsin(s32);
 extern s32 func_80012DBC(s32, s32, s32, s32);
 extern u16 guess_GetPadPressed(s32 *);
-extern s32 guess_TickWaitTimer_2(s32);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *);
 extern void guess_SetWaitTimer_2(s32 *, s32);
 extern void guess_PlaySoundUnlessSkipped(s32);
 extern void guess_NextStep(void *);
@@ -293,7 +293,7 @@ void func_800CB3B4(void *arg0) {
 }
 
 
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
 void func_800CB570(int param_1)
 {
@@ -370,7 +370,7 @@ void func_800CB634(void *a0) {
 
 extern void func_80162F08(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_AddVelocityToPos_2(s32 *a0);
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
 
 void func_800CB708(void *arg0) {
@@ -564,7 +564,7 @@ void func_800CB910(s32 param_1) {
 void func_800CBC14(s32 arg0) {
     extern void func_800CBD2C(s32 param_1);
     extern void func_800CBEB0(s32 a0);
-    extern s32 guess_TickWaitTimer_2(s32 a0);
+    extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
     extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
 
     func_800CBD2C(arg0);
@@ -582,7 +582,7 @@ void func_800CBC14(s32 arg0) {
 extern void func_800CBD2C(s32 param_1);
 extern void func_800CBEB0(s32 a0);
 extern void func_800CBF3C(void);
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 
 void func_800CBC90(s32 arg0) {

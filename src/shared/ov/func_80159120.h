@@ -11,7 +11,7 @@ extern void func_801458E8(void);
 extern s32 guess_OpenTextWindow(s32 a0);
 extern void func_8002992C(s32);
 extern void func_80145A2C(void);
-extern void guess_SetStep(s32 *a0, s16 a1);
+extern void guess_SetStep(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_800CF804(void);
 extern void func_800CF818(void);
 extern u8 D_80078E50;

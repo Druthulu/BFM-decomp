@@ -177,7 +177,7 @@ void func_800CB360(void *arg0) {
     s32 unk60;
     u8 mat[0x40];
 
-    extern s32 guess_TickWaitTimer_2(s32 a0);
+    extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
     extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     extern void guess_NextStep(void *a0);
     extern void func_80013F3C(void *a0);

@@ -242,7 +242,7 @@ void func_800CB2CC(s32 arg0) {
 
 
 extern void func_800CB82C(s32 a0, s32 a1);
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_NextStep(void *a0);
 

@@ -156,8 +156,8 @@ s32 func_80145CEC() {
     extern void func_8001C320(s32 a0, s32 a1);
     extern void func_801552F4(s32 a0);
     extern void guess_ClearHideRequest221(Unkstruct_80126B58 *a0);
-    extern void guess_ClearHideRequest220(s32 *a0);
-    extern void guess_ClearHideRequest222(s32 *a0);
+    extern void guess_ClearHideRequest220(Unkstruct_80126B58 *a0);
+    extern void guess_ClearHideRequest222(Unkstruct_80126B58 *a0);
     extern void func_80149210(s32 a0, s32 a1);
     extern void func_8014BE9C(void);
     extern void func_8016533C(void);
@@ -2736,7 +2736,7 @@ extern void func_80151664(s32 a0v);
 
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void func_801553C0(Unkstruct_80126B58 *a0);
-extern void guess_ClearHideRequest222(s32 *a0);
+extern void guess_ClearHideRequest222(Unkstruct_80126B58 *a0);
 extern void func_801472B4(Unkstruct_80126B58 *a0);
 extern void guess_SetVertSpeed(s32 *a0, s32 a1);
 extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_core.h:75, :1682 defines it (void));

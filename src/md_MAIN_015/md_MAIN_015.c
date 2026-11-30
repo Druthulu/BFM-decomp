@@ -179,7 +179,7 @@ void func_800CB21C(s32 a0) {
 
 
 void func_800CB2E0(void *arg0) {
-    extern s32 guess_TickWaitTimer_2(s32 a0);
+    extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
     extern void func_80013F3C(void *a0);
     extern void func_800126C4(s32 a0, s32 a1);
     extern void func_800123F0(s32 a0, s32 a1);

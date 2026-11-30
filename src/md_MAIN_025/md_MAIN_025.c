@@ -43,7 +43,7 @@ void func_800CAED8(u8 *a0) {
 
 
 void func_800CAF3C(void *a0) {
-    extern s32 guess_TickWaitTimer_2(s32 a0);
+    extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
     if (guess_TickWaitTimer_2((s32)a0) != 0) {
         ((Unkstruct_80126B58 *)a0)->unk197 += 1;
     }
@@ -220,7 +220,7 @@ void func_800CB300(s32 arg0) {
     extern u8 D_80114EC8[];
     extern s32 D_801151D8;
 
-    extern s32 guess_TickWaitTimer_2(s32 a0);
+    extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
     extern void func_80013F3C(void *a0);
     extern void func_800126C4(s32 a0, s32 a1);
     extern void func_800123F0(s32 a0, s32 a1);
@@ -351,7 +351,7 @@ void func_800CB6CC(void *a0) {
 
 #include "common.h"
 
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void guess_ClearObjectAndSubObject(u8 * a0);
 
 void func_800CB708(void *a0) {
@@ -460,7 +460,7 @@ void func_800CB8A4(void *a0) {
 }
 
 
-extern s32 guess_TickWaitTimer_2(s32 a0);
+extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_8001CBDC(s32 a0, void *a1, s32 a2, s32 a3);
 extern void func_800CBB50(void *a0);
 extern void guess_NextStep(void *a0);
@@ -504,7 +504,7 @@ void func_800CBA2C(s32 *a0) {
 
 
 void func_800CBA60(void *a0) {
-    extern s32 guess_TickWaitTimer_2(s32 a0);
+    extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
     extern void func_8001CB00(s32 a0, void *a1, s32 a2, s32 a3);
     extern void func_800CBB50(void *a0);
     extern void guess_SetWaitTimer_2(s32 *a0, s16 a1);
@@ -530,7 +530,7 @@ void func_800CBA60(void *a0) {
 void func_800CBAF4(void *a0)
 {
     s32 s0;
-    extern s32 guess_TickWaitTimer_2(s32 a0);
+    extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
     extern void func_800CBBF8(void);
 
     s0 = ((Unkstruct_80126B58 *)a0)->unk10.val;

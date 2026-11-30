@@ -144,7 +144,7 @@ fail:
 void func_800CB190(void *arg0) {
     extern void guess_PlaySoundUnlessSkipped(s32);
     extern void guess_NextStep(s32 *);
-    extern s32 guess_TickWaitTimer_2(s32);
+    extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *);
     extern void func_8001382C(s32, void *, void *);
     extern s32 func_80012ABC(s32, s32, s32);
     extern void guess_AddVelocityToPos_2(s32 *);
