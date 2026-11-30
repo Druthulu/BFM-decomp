@@ -7048,7 +7048,7 @@ extern s16 D_80126B9A;
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
 extern s32 func_8012BD14(s32 a0);
-extern s32 func_8012D714(s32 a0, u32 a1);
+extern s32 func_8012D714(Unkstruct_801202A0 *param_1, u32 param_2);
 extern void func_80181FAC(s32 a0);
 extern void func_80182290(u8 *a0);
 

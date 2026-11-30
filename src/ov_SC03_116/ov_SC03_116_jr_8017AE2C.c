@@ -4800,7 +4800,7 @@ void func_80181A5C(s32 a0) {
 
 
 extern u16 D_80126B96;
-extern s32 func_8012D714(s32 param_1, u32 param_2);
+extern s32 func_8012D714(Unkstruct_801202A0 *param_1, u32 param_2);
 
 void func_80181B44(s32 a0) {
     if (func_8012D714(a0, 7) == 1) {

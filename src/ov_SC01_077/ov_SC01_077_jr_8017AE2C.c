@@ -5646,7 +5646,7 @@ void func_801803B0(int param_1)
 // @unstuck(P36): none — MATCH
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern int func_8012D714(int, int);
+extern s32 func_8012D714(Unkstruct_801202A0 *param_1, u32 param_2);
 extern void func_8017F694(void *arg0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern unsigned short D_80126B96;
@@ -5751,7 +5751,7 @@ void func_801806A8(void) {
 // @unstuck(P36): none — MATCH (56 ins). D_80126B96 reloaded between two stores => volatile u16; signed-short*0x10 via int temp forces lh (not lhu)
 
 extern s32 func_8012CC1C(s32 arg0, s32 arg1);
-extern int func_8012D714(int, int);
+extern s32 func_8012D714(Unkstruct_801202A0 *param_1, u32 param_2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
 extern unsigned char D_8018A92C[];

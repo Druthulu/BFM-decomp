@@ -363,7 +363,7 @@ void func_8018655C(s32 a0) {
 }
 
 
-extern s32 func_8012D714(s32 param_1, u32 param_2);
+extern s32 func_8012D714(Unkstruct_801202A0 *param_1, u32 param_2);
     extern u16 D_80126B96;
     void func_801865D0(void *arg0) {
         if (func_8012D714((s32)arg0, 0x5)) {
@@ -862,7 +862,7 @@ void func_80186F14(void *a0)
 void func_80186F60(s32 a0) {
     extern u16 D_80126B96;
     extern s16 D_80126B98;
-    extern s32 func_8012D714(s32 param_1, u32 param_2);
+    extern s32 func_8012D714(Unkstruct_801202A0 *param_1, u32 param_2);
     if (func_8012D714(a0, 1)) {
         D_80126B96 = 0x4002;
         D_80126B98 = 10;
@@ -2121,7 +2121,7 @@ extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 #include "common.h"
 
-extern s32 func_8012D714(s32 param_1, u32 param_2);
+extern s32 func_8012D714(Unkstruct_801202A0 *param_1, u32 param_2);
 extern u16 D_80126B96;
 extern s16 D_80126B98;
 extern s32 func_8012CBCC(s32 a0);
@@ -2243,7 +2243,7 @@ void func_80188BF0(void *a0)
 
 #include "common.h"
 
-extern s32 func_8012D714(s32 param_1, u32 param_2);
+extern s32 func_8012D714(Unkstruct_801202A0 *param_1, u32 param_2);
 extern u16 D_80126B96;
 extern s16 D_80126B98;
 extern s32 func_8012CBCC(s32 a0);
@@ -5794,7 +5794,7 @@ void func_8018DB40(void *a0) {
 
 #include "common.h"
 
-extern s32 func_8012D714(s32 param_1, u32 param_2);
+extern s32 func_8012D714(Unkstruct_801202A0 *param_1, u32 param_2);
 extern u16 D_80126B96;
 extern s16 D_80126B98;
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);

@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_801397B0(s32 arg0)
 {
-    u8 *e;
+    struct S8013A0A4 *e;
     s32 off;
     s32 buf[12];
     u8 *b164;
@@ -17,7 +17,7 @@ void func_801397B0(s32 arg0)
 
     e = (u8 *)arg0;
     b164 = (u8 *)&D_8017F10C;
-    off = ((s32)*(u8 *)(e + 0x20) - 1) << 2;
+    off = ((s32)e->unk20 - 1) << 2;
     b164 = off + b164;
 
     *(s32 *)((u8 *)buf + 0x00) = 0;
@@ -35,7 +35,7 @@ void func_801397B0(s32 arg0)
         *(u8 *)((u8 *)buf + 0x16) = 0x80;
         *(u8 *)((u8 *)buf + 0x15) = 0x80;
         *(u8 *)((u8 *)buf + 0x14) = 0x80;
-        *(s16 *)((u8 *)buf + 0x06) = *(u16 *)(e + 0x32);
+        *(s16 *)((u8 *)buf + 0x06) = CAST_ALIAS(u16, (u8 *)e, 0x32);
         *(s16 *)((u8 *)buf + 0x08) = 0x20;
         *(s16 *)((u8 *)buf + 0x0A) = 0x28;
     } while (0);
@@ -45,20 +45,20 @@ void func_801397B0(s32 arg0)
     vv = *(u16 *)(b164 + 2);
     *(u8 *)((u8 *)buf + 0x0F) = vv;
 
-    if (*(u8 *)(e + 0x22) & 8) {
+    if (e->unk22 & 8) {
         *(s16 *)((u8 *)buf + 0x04) =
-            *(u16 *)(e + 0x30) + *(u16 *)(e + 0x34) + 0x28;
-        sc = -*(u16 *)(e + 0x28);
+            e->unk30 + e->unk34.u + 0x28;
+        sc = -CAST_ALIAS(u16, (u8 *)e, 0x28);
     } else {
-        *(s16 *)((u8 *)buf + 0x04) = *(u16 *)(e + 0x30) - 0x28;
-        sc = *(u16 *)(e + 0x28);
+        *(s16 *)((u8 *)buf + 0x04) = e->unk30 - 0x28;
+        sc = CAST_ALIAS(u16, (u8 *)e, 0x28);
     }
     *(s16 *)((u8 *)buf + 0x1C) = sc;
-    *(s16 *)((u8 *)buf + 0x1E) = *(u16 *)(e + 0x2A);
+    *(s16 *)((u8 *)buf + 0x1E) = CAST_ALIAS(u16, (u8 *)e, 0x2A);
     *(s16 *)((u8 *)buf + 0x1A) = 0;
     *(s16 *)((u8 *)buf + 0x18) = 0;
     *(s32 *)((u8 *)buf + 0x20) = 0;
 
     GsSortSprite(buf, &guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex * 20],
-                 *(u16 *)(e + 0x1A));
+                 e->unk1A);
 }

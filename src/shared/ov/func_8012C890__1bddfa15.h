@@ -1,7 +1,7 @@
 /* func_8012C890 — shared body (overlay slot 0x80128158, h_exact 1bddfa15). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_8012C890(s32 a0, s32 a1, s32 a2) {
-    u8 *src = (u8 *)a0;
+    struct S8012C658 *src = (u8 *)a0;
     u8 *dst = (u8 *)a1;
     u16 *d;
     s16 count;
@@ -9,23 +9,23 @@ s32 func_8012C890(s32 a0, s32 a1, s32 a2) {
     s32 v10;
     void *obj;
 
-    *(u16 *)(dst + 0x0)  = *(u16 *)(src + 0x6);
-    v2 = *(u16 *)(src + 0x0);
+    *(u16 *)(dst + 0x0)  = src->unk6.u;
+    v2 = src->unk0.u;
     *(u16 *)(dst + 0x6)  = v2;
     *(u16 *)(dst + 0x88) = v2;
-    v2 = *(u16 *)(src + 0x2);
+    v2 = src->unk2.u;
     *(u16 *)(dst + 0xA)  = v2;
     *(u16 *)(dst + 0x8A) = v2;
-    v4 = *(u16 *)(src + 0x4);
+    v4 = src->unk4.u;
     *(u16 *)(dst + 0xC)  = 0;
     *(u16 *)(dst + 0x8)  = 0;
     *(u16 *)(dst + 0x4)  = 0;
     *(u16 *)(dst + 0xE)  = v4;
     *(u16 *)(dst + 0x8C) = v4;
-    *(u16 *)(dst + 0x70) = *(u16 *)(src + 0x8);
-    *(u16 *)(dst + 0x72) = *(u16 *)(src + 0xA) & 0xF7FF;
-    *(u16 *)(dst + 0xFC) = *(u16 *)(src + 0xE);
-    v10 = *(s32 *)(src + 0x10);
+    *(u16 *)(dst + 0x70) = src->unk8.u;
+    *(u16 *)(dst + 0x72) = src->unkA.u & 0xF7FF;
+    *(u16 *)(dst + 0xFC) = src->unkE.u;
+    v10 = src->unk10;
     *(s32 *)(dst + 0x78) = (s32)&D_80182A88;
     *(s32 *)(dst + 0xDC) = v10;
 
@@ -48,7 +48,7 @@ s32 func_8012C890(s32 a0, s32 a1, s32 a2) {
         *(s32 *)(dst + 0x68) = (s32)src;
     }
 
-    *(u16 *)(src + 0xA) |= 0x8000;
+    src->unkA.u |= 0x8000;
     *(u16 *)(dst + 0x2) = 0;
     d = D_801274E4;
     *d &= 0xFFFE;
@@ -71,7 +71,7 @@ s32 func_8012C890(s32 a0, s32 a1, s32 a2) {
         done:;
         }
         guess_ZeroMemory(dst, 0x10C);
-        *(u16 *)(src + 0xA) &= 0x7FFF;
+        src->unkA.u &= 0x7FFF;
         return 0;
     }
 
@@ -81,7 +81,7 @@ s32 func_8012C890(s32 a0, s32 a1, s32 a2) {
             return (s32)dst;
         }
         if (*(u16 *)o == 1) {
-            s16 c = *(s16 *)(src + 0xC);
+            s16 c = src->unkC.s;
             if (c != 0x7FFF) {
                 *(s16 *)((u8 *)o + 0x12) = c;
             }

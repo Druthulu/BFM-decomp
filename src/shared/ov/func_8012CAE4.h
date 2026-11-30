@@ -7,14 +7,14 @@ extern u16 D_801274E4[];
  * Names ledger: config/names.tsv guess_FreeActorDuringSpawn */
 void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0) {
     u16 *d;
-    void *p;
+    RenderHead *p;
     s32 t;
     s32 a1;
     d = D_801274E4;
     *d |= 1;
-    p = a0->unk20.p;
+    p = a0->unk20.h;
     if (p != 0) {
-        t = *(u16 *)p;
+        t = p->unk0.u;
         if (t != 1) {
             if (t != 2) {
                 goto done;

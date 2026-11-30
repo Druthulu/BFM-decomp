@@ -9,7 +9,7 @@ s32 func_8012BDBC(s32 a0, s32 a1) {
     s32 angle;
     v0 = ratan2(s0->unkC.i.hi.s - D_80126CB8, D_80126CB4 - s0->unk4.i.hi.s);
     v0 = (v0 - 0x400) & 0xFFF;
-    v0 = v0 - *(s16 *)(s0->unk20.val + 0x12);
+    v0 = v0 - s0->unk20.h->unk10.w.unk12.s;
     angle = v0 & 0xFFF;
     if (angle < 0x800) {
         return angle < (s16)a1;
