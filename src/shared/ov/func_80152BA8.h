@@ -3,7 +3,7 @@
 extern s32 func_8014E934(s32 a0);
 extern s32 func_8014CC28(s32 a0);
 extern s32 func_8014F3E8(Unkstruct_80126B58 *param_1);
-extern void func_80152BF0(s32 a0);
+extern void func_80152BF0(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
 void func_80152BA8(s32 a0) {
     func_8014E934(a0);

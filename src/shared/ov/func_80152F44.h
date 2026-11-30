@@ -6,17 +6,17 @@ extern void guess_ClearMoveVector(s32 a0);
 extern void func_80152FBC(s32 a0);
 extern void func_80159B3C(void *a0);
 extern void func_80165718(s32 a0);
-void func_80152F44(s32 *a0) {
+void func_80152F44(Unkstruct_80126B58 *a0) {
     /* reserved stack local sets frame 0x28 (16-byte local region) */
     s32 pad[4];
     func_80149020(a0);
     if (func_80153800((s32)a0) == 0) {
-        *(u16 *)((u8 *)a0 + 0x4) = 0;
-        *(u16 *)((u8 *)a0 + 0x8) = 0;
-        *(u16 *)((u8 *)a0 + 0xC) = 0;
-        *(u16 *)((u8 *)a0 + 0x6) = *(u16 *)((u8 *)a0 + 0x88);
-        *(u16 *)((u8 *)a0 + 0xA) = *(u16 *)((u8 *)a0 + 0x8A);
-        *(u16 *)((u8 *)a0 + 0xE) = *(u16 *)((u8 *)a0 + 0x8C);
+        a0->unk4.i.lo = 0;
+        a0->unk8.i.lo = 0;
+        a0->unkC.i.lo = 0;
+        a0->unk4.i.hi.u = a0->unk88.u;
+        a0->unk8.i.hi.u = a0->unk8A.u;
+        a0->unkC.i.hi.u = a0->unk8C.u;
         guess_ClearMoveVector((s32)a0);
         func_80152FBC((s32)a0);
         func_80159B3C((s32)a0);

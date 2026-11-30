@@ -1,6 +1,6 @@
 /* func_8013BD74 — shared body (overlay slot 0x80128158, h_exact 85c0b52f). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8013BD74(Unkstruct_8017FA5C *a0, s32 a1) {
+void func_8013BD74(Unkstruct_8017FA5C *a0, Unkstruct_8013B83C *a1) {
     /* §100 draft-LOCAL types: file-scope typedefs are NOT carried by extract_unit/remap_hseq, so a
        file-scope E_13BD74 banks the exemplar and then fails every sibling with `E_13BD74'
        undeclared (the §94 type-carry class, measured on ov_SC01_000). Block scope travels with the
@@ -21,8 +21,8 @@ void func_8013BD74(Unkstruct_8017FA5C *a0, s32 a1) {
     D_8018F9C4 = 0x140;
     D_8018F9C6 = 0xF0;
     a0->unk8 = (s32)a1;
-    a0->unkC = (void *)(a1 + 8);
-    base = a1 + 0x4008;
+    a0->unkC = (void *)((u8 *)a1 + 8);
+    base = (u8 *)a1 + 0x4008;
     if (((u8 *)a1)[4] == 0) {
         p = (s32 *)a0->unkC;
         for (i = 0; i < 0x1000; i++) {
