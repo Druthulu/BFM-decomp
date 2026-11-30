@@ -964,7 +964,7 @@ extern void func_8014358C(s32 param_1);
 extern void func_8014350C(s32 *a0);
 extern void func_8014358C(s32 param_1);
 extern s32 rand(void);
-extern void func_80143640(s32 a0, s32 a1, s32 a2, s32 a3);
+extern void func_80143640(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern void func_801437D8(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_80143970(s32 a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
@@ -1003,7 +1003,7 @@ extern void func_8014477C(void *param_1);
 extern void func_80144880(s32 param_1);
 extern void func_80144988(Unkstruct_801202A0 *a0);
 extern void func_801449C8(void *a0);
-extern s32 func_80144A04(s32 *a0);
+extern s32 func_80144A04(Unkstruct_801202A0 *a0);
 extern void func_80144A2C(Unkstruct_80126B58 *a0);
 extern void func_80144A68(s32 *a0);
 extern void func_80144A90(void);
@@ -2154,7 +2154,7 @@ extern s32 func_80149F2C(s32 a0, s32 a1);
 #include "../shared/ov/func_80149E94.h"
 
 
-extern s32 func_80144A04(s32 *a0);
+extern s32 func_80144A04(Unkstruct_801202A0 *a0);
 extern void func_801599A4(void *a0);
 extern void func_80159B3C(void *a0);
 extern void func_8016EDEC(s32 _arg0, s32 _arg1, s32 _arg2);
