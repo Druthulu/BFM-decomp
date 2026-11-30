@@ -3,6 +3,6 @@
 /* guess_GetPadPressed: returns the object's newly-pressed pad buttons (u16 at +0xAC)
  * Confidence medium, xref chain: returns +0xAC, which func_80148648 fills from the pad record's +0x3A word (newly pressed, per guess_g_MenuPadPressed)
  * Names ledger: config/names.tsv guess_GetPadPressed */
-u16 guess_GetPadPressed(s32 *a0) {
-    return *(u16*)((s32)a0 + 0xAC);
+u16 guess_GetPadPressed(Unkstruct_80126B58 *a0) {
+    return a0->unkAC.u;
 }

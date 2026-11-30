@@ -163,7 +163,7 @@ s32 func_800CB17C(Unkstruct_80126B58 *a0) {
     extern void guess_SetAnimScript(s32 *a0, s32 a1);
     extern void guess_PlaySoundUnlessSkipped(s32 a0);
     extern void guess_SpawnSmallObjectType2(s32 a0, s32 a1);
-    extern void guess_SaveGroundedPos(s32 a0);
+    extern void guess_SaveGroundedPos(Unkstruct_80126B58 *a0);
     extern void guess_StartPadVibration(void *a0);
     extern s32 D_800CB1F4[];
     extern u8 guess_g_RumblePatternShort[]; // Names ledger: config/names.tsv guess_g_RumblePatternShort

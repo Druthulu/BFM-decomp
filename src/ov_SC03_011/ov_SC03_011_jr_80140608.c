@@ -1802,7 +1802,7 @@ void func_80142A80(void)
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
-extern void func_80142B2C(void *arg0);
+extern void func_80142B2C(Unkstruct_801202A0 *arg0);
 
 extern int D_801826A4;
 
@@ -1831,7 +1831,7 @@ void func_80142DC4(int param_1)
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
-extern void func_80142B2C(void *arg0);
+extern void func_80142B2C(Unkstruct_801202A0 *arg0);
 
 extern unsigned char D_801826C0[];
 
@@ -1862,7 +1862,7 @@ extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_80142B2C(void *arg0);
+extern void func_80142B2C(Unkstruct_801202A0 *arg0);
 
 
 void func_80142EC0(s32 param_1) {
@@ -1904,7 +1904,7 @@ extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_80142B2C(void *arg0);
+extern void func_80142B2C(Unkstruct_801202A0 *arg0);
 
 extern unsigned char D_801828AC[];
 extern unsigned char D_8018290C[];
@@ -1949,7 +1949,7 @@ extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CA88(int, void *);
 extern s32 func_8012E504(s32 a0, s32 a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
-extern void func_80142B2C(void *arg0);
+extern void func_80142B2C(Unkstruct_801202A0 *arg0);
 
 extern u8 D_801A0660;
 extern u8 D_801A0FE0;

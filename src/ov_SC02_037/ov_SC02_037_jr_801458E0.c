@@ -1018,7 +1018,7 @@ extern void func_80142A80(void);
 extern void func_80142A10(int param_1);
 extern void func_80142C84(s32 a0);
 extern s32 func_80143994(s32 a0, s32 a1);
-extern void func_80142B2C(void *arg0);
+extern void func_80142B2C(Unkstruct_801202A0 *arg0);
 s32 func_801439C0(u8 *a0);
 void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 void guess_FreeActor(Unkstruct_801202A0 *a0);
