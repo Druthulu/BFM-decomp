@@ -3195,7 +3195,7 @@ extern void func_8018C638(s32 a0);
 extern void func_8018C69C(void);
 extern signed char D_801E3AD0[];
 extern void func_8018C6A4(s32 *a0);
-extern void func_8018C6F0(s32 a0);
+extern void func_8018C6F0(Unkstruct_801202A0 *a0);
 extern void (*D_801E3BA4[])(void);
 extern void func_8018C78C(void *a0);
 extern s32 func_8018C8A8(void);

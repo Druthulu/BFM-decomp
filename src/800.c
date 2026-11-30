@@ -11427,7 +11427,7 @@ void func_80021120(s32 *arg0) {
 }
 
 
-extern s32 GsWSMATRIX[];
+extern MATRIX GsWSMATRIX[];
 s32 func_80021174(s32 a0, s32 a1)
 {
     struct {
@@ -11440,7 +11440,7 @@ s32 func_80021174(s32 a0, s32 a1)
     if (a0 == 0x7FFF7FFF) {
         return 1;
     }
-    gte_SetRotTransMatrix(GsWSMATRIX);
+    gte_SetRotTransMatrix(((s32 *)GsWSMATRIX));
     gte_ldlv0((SV_80021174 *)a1);
     gte_rtps();
     gte_stsxy(&r.sx);

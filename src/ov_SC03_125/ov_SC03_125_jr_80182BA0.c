@@ -2729,7 +2729,7 @@ extern void func_80017714(void *);
 extern void (*D_80188438[])(void);
 extern void func_80180CB0(Unkstruct_80126B58 *a0);
 extern void func_80180DB8(void *a0);
-extern void func_80180E58(s32 a0);
+extern void func_80180E58(Unkstruct_801202A0 *a0);
 extern void (*D_80188450[])(void);
 extern void func_80181084(void *a0);
 extern void (*D_80188470[])(void);

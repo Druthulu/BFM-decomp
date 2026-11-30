@@ -157,7 +157,7 @@ extern s8 D_801150D6;            /* canonical (engine_core macro): s8 — access
 extern s32 D_80126F04[];
 extern s32 D_80126FA8[];
 extern BigCopy D_80126DB8;/* canonical (engine_core macro): struct BigCopy — (s32*)& at use */
-extern s32 GsWSMATRIX[];
+extern MATRIX GsWSMATRIX[];
 extern void guess_SetMainCameraHandler(s32 a, s32 b);
 extern void func_80129FF4(void);
 extern s32 func_8012A048(void *a0, s32 a1, u8 a2);

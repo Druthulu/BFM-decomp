@@ -2,15 +2,15 @@
  * exemplar src/ov_SC03_003/ov_SC03_003_jr_8017AE2C.c:3368 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0
  * rank 2 src/shared/ov/func_8017C294__dc415768.h rejected by type_census --check */
 void SHARED_FN(u16 *a0, void *a1) {
-    s32 mat[8];
+    MATRIX mat;
     s32 buf[8];
     s16 sv[4];
-    ReadRotMatrix((void *)mat);
+    ReadRotMatrix((void *)((s32 *)&mat));
     PushMatrix();
-    sv[0] = (s16)(a0[0] - ((MATRIX *)mat)->t[0]);
-    sv[1] = (s16)(a0[1] - ((MATRIX *)mat)->t[1]);
-    sv[2] = (s16)(a0[2] - ((MATRIX *)mat)->t[2]);
-    func_8004974C((void *)mat, (void *)buf);
+    sv[0] = (s16)(a0[0] - mat.t[0]);
+    sv[1] = (s16)(a0[1] - mat.t[1]);
+    sv[2] = (s16)(a0[2] - mat.t[2]);
+    func_8004974C((void *)((s32 *)&mat), (void *)buf);
     ApplyMatrixSV((void *)buf, (void *)sv, a1);
     PopMatrix();
 }

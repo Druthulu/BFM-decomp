@@ -11,7 +11,7 @@ s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1) {
     s32 s1ang;
     s32 u5; s32 u6; s32 iVar4; s32 q; s32 t;
     d = arg1;
-    s1ang = *(s16 *)(arg0->unk20.val + 0x12);
+    s1ang = arg0->unk20.h->unk10.w.unk12.s;
     u5 = (ratan2(arg0->unkC.i.hi.s - D_80126CB8, D_80126CB4 - arg0->unk4.i.hi.s) - 0x400) & 0xFFF;
     do { d = (s16)d; } while (0);  // !FAKE: do-while
     u6 = s1ang & 0xFFF;

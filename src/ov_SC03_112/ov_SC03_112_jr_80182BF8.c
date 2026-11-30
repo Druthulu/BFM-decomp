@@ -2697,7 +2697,7 @@ extern void func_8017F458(void);
 extern void func_80178CBC(s32 a0, s32 a1);
 extern M2C_UNK D_801896F0;
 extern void func_8017F460(void * arg0);
-extern void func_8017F498(s32 a0);
+extern void func_8017F498(Unkstruct_801202A0 *a0);
 extern void func_8017F598(s32 param_1, s32 *param_2);
 extern void func_8017F534(s32 a0, void *a1, void *a2);
 extern void func_8017F598(s32 param_1, s32 *param_2);

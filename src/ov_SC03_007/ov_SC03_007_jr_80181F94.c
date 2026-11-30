@@ -2932,7 +2932,7 @@ extern s32 func_80181E30(void *);
 extern void func_80181CF8(s32 a0);
 extern void func_80181DB0(void);
 extern void func_80181DB8(int param_1);
-extern void func_80181DF0(s32 a0);
+extern void func_80181DF0(Unkstruct_801202A0 *a0);
 extern s32 func_8012BD14(s32 a0);
 extern void func_80178BF8(void);
 extern s32 func_80181E30(void *a0);

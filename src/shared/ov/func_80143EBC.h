@@ -10,7 +10,7 @@ extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxH
 extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 void func_80143EBC(Unkstruct_801202A0 *a0) {
     s32 s1 = *(s32 *)((u8 *)a0 + 0x64);
-    s32 s0 = a0->unkCC.val;
+    Unkstruct_801202A0 *s0 = a0->unkCC.a;
     s16 sp[3];
     s32 v0;
     if (*(s16 *)(s1 + 0x36) != a0->unkFC.s) {
@@ -25,24 +25,24 @@ void func_80143EBC(Unkstruct_801202A0 *a0) {
     sp[1] = *(u16 *)(s1 + 0xA) - 0x10;
     sp[2] = *(u16 *)(s1 + 0xE);
     if (func_80134510((s32)&sp[0]) == 0) {
-        *(s32 *)(s0 + 4) = *(s32 *)(s0 + 4) | 0x80000000;
+        s0->unk4.val = s0->unk4.val | 0x80000000;
         return;
     }
-    *(s16 *)(s0 + 8) = sp[0];
-    *(s16 *)(s0 + 0xA) = sp[1];
-    *(s16 *)(s0 + 0xC) = sp[2];
-    *(s32 *)(s0 + 4) = *(s32 *)(s0 + 4) & 0x7FFFFFFF;
+    s0->unk8.i.lo = sp[0];
+    s0->unk8.i.hi.s = sp[1];
+    s0->unkC.i.lo = sp[2];
+    s0->unk4.val = s0->unk4.val & 0x7FFFFFFF;
     if (a0->unk70.s == 1) {
-        *(s16 *)(s0 + 0x10) = 0x400;
-        *(s16 *)(s0 + 0x12) = 0;
+        s0->unk10.i.lo = 0x400;
+        s0->unk10.i.hi.s = 0;
     } else {
-        *(s16 *)(s0 + 0x10) = ratan2(guess_g_BoxHitNormalZ, guess_g_BoxHitNormalY) + 0x400;
-        *(s16 *)(s0 + 0x12) = ratan2(*(s16 *)guess_g_BoxHitNormalX, guess_g_BoxHitNormalY);
+        CAST_ALIAS(s16, (u8 *)s0, 0x10) = ratan2(guess_g_BoxHitNormalZ, guess_g_BoxHitNormalY) + 0x400;
+        s0->unk10.i.hi.s = ratan2(*(s16 *)guess_g_BoxHitNormalX, guess_g_BoxHitNormalY);
     }
     v0 = *(s32 *)(s1 + 0x20);
-    *(s16 *)(s0 + 0x14) = -(*(u16 *)(v0 + 0x12));
+    s0->unk14.i.lo = -(*(u16 *)(v0 + 0x12));
     v0 = *(s32 *)(s1 + 0x20);
-    *(s16 *)(s0 + 0x18) = rsin((*(u16 *)(v0 + 0x14) & 0x3FF) << 1) + 0x4000;
+    s0->unk18.i.lo = rsin((*(u16 *)(v0 + 0x14) & 0x3FF) << 1) + 0x4000;
     v0 = *(s32 *)(s1 + 0x20);
-    *(s16 *)(s0 + 0x1A) = rsin((*(u16 *)(v0 + 0x10) & 0x3FF) << 1) + 0x4000;
+    s0->unk18.i.hi.s = rsin((*(u16 *)(v0 + 0x10) & 0x3FF) << 1) + 0x4000;
 }
