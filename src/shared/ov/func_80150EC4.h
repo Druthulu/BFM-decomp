@@ -10,12 +10,12 @@ extern s16 D_800AE6CE;
 extern u8 D_800AE6BE;
 extern s32 guess_g_CurrentEvent; // Names ledger: config/names.tsv guess_g_CurrentEvent
 extern u8 D_801201F8[];
-void func_80150EC4(s32 a0, s32 a1) {
+void func_80150EC4(Unkstruct_80126B58 *a0, s32 a1) {
     D_800AE6C0 = 1;
-    D_800AE6C8 = *(u16 *)(a0 + 0x6);
-    D_800AE6CA = *(u16 *)(a0 + 0xA);
-    D_800AE6CC = *(u16 *)(a0 + 0xE);
-    D_800AE6CE = *(u16 *)(*(s32 *)(a0 + 0x20) + 0x12);
+    D_800AE6C8 = CAST_ALIAS(u16, (u8 *)a0, 0x6);
+    D_800AE6CA = CAST_ALIAS(u16, (u8 *)a0, 0xA);
+    D_800AE6CC = CAST_ALIAS(u16, (u8 *)a0, 0xE);
+    D_800AE6CE = *(u16 *)(CAST_ALIAS(s32, (u8 *)a0, 0x20) + 0x12);
     guess_g_CurrentEvent = *(s32 *)(((a1 << 2) + D_800AE6C4) + 4);
     D_800AE6BE = a1 + 1;
     *(copy00 *)D_801201F8 = *(copy00 *)guess_g_MainCamera;

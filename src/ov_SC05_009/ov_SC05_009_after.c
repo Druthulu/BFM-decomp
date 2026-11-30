@@ -1631,7 +1631,7 @@ extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_co
 
 #include "../shared/ov/func_801518D8.h"
 
-extern void func_80151944(void *a0);
+extern void func_80151944(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80151924.h"
 
 

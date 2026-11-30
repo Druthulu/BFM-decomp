@@ -3,10 +3,10 @@
 extern void func_8014C8F0(SVECTOR *arg0);
 extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_80151780(s32 a0);
-void func_8015173C(s32 *a0)
+void func_8015173C(Unkstruct_80126B58 *a0)
 {
     func_8014C8F0((s32)a0);
-    *((u8 *)a0 + 0xDE) = *(u16 *)a0;
+    *((u8 *)a0 + 0xDE) = a0->unk0;
     guess_SetState(a0, 0x19);
     func_80151780((s32)a0);
 }

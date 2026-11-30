@@ -1440,7 +1440,7 @@ extern void func_801506A4(s32 arg0, Unkstruct_801202A0 *arg1);
 
 #include "../shared/ov/func_801508B4.h"
 
-extern s32 func_8015094C(s32 a0);
+extern s32 func_8015094C(Unkstruct_80126B58 *param_1);
 #include "../shared/ov/func_801508F8.h"
 
 
