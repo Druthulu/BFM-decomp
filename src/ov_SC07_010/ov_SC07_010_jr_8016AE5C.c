@@ -308,7 +308,7 @@ extern void func_80142A80(void);
 extern void func_80142C7C(void);
 extern void func_80142C84(s32 a0);
 extern s32 func_8012CBF4(s32 a0);
-extern void func_80142C9C(s32 * arg0);
+extern void func_80142C9C(Unkstruct_801202A0 *arg0);
 extern void func_80142B2C(Unkstruct_801202A0 *arg0);
 extern void func_80142DC4(int param_1);
 extern void func_80142E38(int param_1);
@@ -323,7 +323,7 @@ extern s32 func_8012E504(s32 a0, s32 a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
 extern void func_801431E8(s32 param_1);
 extern s32 func_8012C044(s32 a0);
-extern void func_80142C9C(s32 *a0);
+extern void func_80142C9C(Unkstruct_801202A0 *arg0);
 extern s32 func_8012BF10(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_801432FC(s32 *a0);
@@ -650,11 +650,11 @@ extern s32 func_80149004(void);
 extern void func_8014900C(Unkstruct_80126B58 *a0);
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void func_80149034(Unkstruct_80126B58 *a0);
-extern void func_80149048(s32 *a0);
-extern void func_8014905C(u8 *a0);
-extern void func_801490E0(s32 *a0, s16 a1);
-extern void func_801490E8(s32 *a0, s16 a1);
-extern void func_801490F0(s32 *a0, s16 a1);
+extern void func_80149048(Unkstruct_80126B58 *a0);
+extern void func_8014905C(Unkstruct_80126B58 *a0);
+extern void func_801490E0(Unkstruct_80126B58 *a0, s16 a1);
+extern void func_801490E8(Unkstruct_80126B58 *a0, s16 a1);
+extern void func_801490F0(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_80149078(s32 *a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_80012B04(s32 a0, s32 a1, s32 a2);
 extern void func_801490F8(s32 a0, s32 a1);
@@ -663,12 +663,12 @@ extern s32 guess_GetCameraRelativeYaw(s32 a0);
 extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern void func_80149204(s32 *a0);
 extern void func_80149210(s32 a0, s32 a1);
-extern s32 func_80149284(s32 *a0, s32 a1);
-extern void guess_ObjRotTransSV(s32 arg0);
+extern s32 func_80149284(Unkstruct_80126B58 *a0, s32 a1);
+extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 extern void func_80149290(s32 a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
-extern void func_8014942C(s32 arg0);
+extern void func_8014942C(Unkstruct_80126B58 *arg0);
 extern s32 guess_IsConfirmPressed(Unkstruct_80126B58 *a0);
 extern void func_8015AD08(void *arg0);
 extern void guess_EnterJumpState(void);
@@ -1737,7 +1737,7 @@ extern s32 func_801615C4(void * arg0, s32 arg1);
 extern s32 func_801619A4(Unkstruct_80126B58 *a0);
 extern s32 func_80161A00(Unkstruct_80126B58 *a0);
 extern s32 func_80161A30(Unkstruct_80126B58 *a0);
-extern int func_801497A8(s32 *a0);
+extern s32 func_801497A8(Unkstruct_80126B58 *a0);
 extern int guess_TryStartCircleAction(void *param_1);
 extern void func_80161C98(int param_1, u32 param_2);
 extern void func_80161E08(s32);
@@ -1937,7 +1937,7 @@ extern void func_80166654(void *a0);
 extern void guess_AddPolyG4(void *a0, void *a1);
 extern s32 func_80166690(s32 param_1, s32 param_2);
 extern s32 func_80166994(s32 param_1, int param_2, int param_3, int param_4);
-extern void guess_ObjRotTransSV(s32);
+extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
@@ -2523,7 +2523,7 @@ s32 func_8016BEA0(s32 param_1)
 /* §71 sibling-first: this is the head of the already-matched func_8016C2C4
  * (src/ov_SC03_099/ov_SC03_099_jr_8016AB6C.c L2707) lifted into its own leaf. */
 
-extern void guess_ObjRotTransSV(s32 arg0);
+extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 extern void func_80015954(s32 a0, s32 a1);
 
 void aF8016BF50(s32 param) __asm__("guess_UpdateAttachedPos");
@@ -2607,7 +2607,7 @@ void func_8016BFD0(s32 a0, s32 a1, s32 a2, s32 a3, void *a4) {
 
 
 extern void *guess_AllocSpriteObject(void);
-extern void guess_ObjRotTransSV(s32 arg0);
+extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 
 void func_8016C188(s32 param)
 {
@@ -2675,7 +2675,7 @@ void func_8016C188(s32 param)
 // @class: schedule
 // @unstuck(P36): none — MATCH (44 ins; pins $s0/$s1 + hoist call-arg into a temp so its load fills the buf-store delay slot)
 
-extern void guess_ObjRotTransSV(s32 arg0);
+extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 extern void func_80015954(s32 a0, s32 a1);
 extern s32 guess_FadeOutColorPair(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_FreeSmallObject(u8 *a0);

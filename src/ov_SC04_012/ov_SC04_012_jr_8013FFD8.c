@@ -669,7 +669,7 @@ extern void (*D_8017EC04[])(void);
 extern void func_8013A9F8(s32 a0, s32 a1);
 extern void func_80138D58(s32 a0, u16 a1);
 extern s32 func_80014E80(s32 a0, s32 a1);
-extern s32 func_8013914C(s32 a0, s32 a1);
+extern s32 func_8013914C(s32 a0, DVECTOR *a1);
 extern void func_800599B8(u16 *);
 extern u16 D_80127C0C[];
 extern s32 func_80138ED0(u8 *param_1, u32 param_2, u8 *param_3);

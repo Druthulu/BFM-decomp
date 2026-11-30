@@ -1,6 +1,6 @@
 /* func_80138ED0 — shared body (overlay slot 0x80128158, h_exact 241c3964). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_8013914C(s32 a0, s32 a1);
+extern s32 func_8013914C(s32 a0, DVECTOR *a1);
 extern void func_800599B8(u16 *);
 extern u16 D_80127C0C[];
 extern s32 guess_g_GlyphUploadsLeft[]; // Names ledger: config/names.tsv guess_g_GlyphUploadsLeft

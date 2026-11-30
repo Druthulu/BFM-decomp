@@ -1,7 +1,7 @@
 /* func_80173E1C — shared body (overlay slot 0x80128158, h_exact 20877d86). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void guess_GetPlayerFramePointsA(s32 a0, s32 a1);
-extern void guess_ObjRotTransSV(s32 arg0);
+extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 extern void func_80015954(s32 a0, s32 a1);
 extern s32 guess_GetTextWindowResult(s32 a0);
 extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);

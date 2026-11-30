@@ -679,7 +679,7 @@ extern void func_8013A9F8(s32 a0, s32 a1);
 extern void func_80138D58(s32 a0, u16 a1);
 extern s32 func_80014E80(s32 a0, s32 a1);
 extern s32 func_80138ED0(u8 *param_1, u32 param_2, u8 *param_3);
-extern s32 func_8013914C(s32 a0, s32 a1);
+extern s32 func_8013914C(s32 a0, DVECTOR *a1);
 extern void func_800599B8(u16 *);
 extern u16 D_80127C0C[];
 extern s32 func_80139220(s32 a0);
@@ -990,7 +990,7 @@ extern void func_801427E4(void);
 extern void func_801427EC(int param_1);
 extern s32 func_80142DB8(s32 *a0);
 extern void func_80142BB4(s32 *a0, s32 a1, s32 a2);
-extern void func_80142C9C(s32 *a0);
+extern void func_80142C9C(Unkstruct_801202A0 *arg0);
 extern void func_80142838(s32 *a0);
 extern s32 func_80142D38(s32 *a0);
 extern void func_801428CC(s32 *a0);
@@ -1005,7 +1005,7 @@ extern void func_80142B2C(Unkstruct_801202A0 *arg0);
 extern s32 func_801439C0(u8 *a0);
 extern void func_80142BB4(s32 *param_1, s32 param_2, s32 param_3);
 extern void func_80142C7C(void);
-extern void func_80142C9C(s32 * arg0);
+extern void func_80142C9C(Unkstruct_801202A0 *arg0);
 extern void func_80142DC4(int param_1);
 extern void func_80142E38(int param_1);
 extern void func_80142EC0(s32 param_1);
@@ -1055,7 +1055,7 @@ extern void func_80144458(void *arg0);
 extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern void func_80144558(Unkstruct_801202A0 *param_1);
-extern void func_8014462C(u8 *a0);
+extern void func_8014462C(Unkstruct_801202A0 *a0);
 extern void func_801446A4(int param_1);
 extern void func_8014477C(void *param_1);
 extern void func_80144880(s32 param_1);
@@ -1336,11 +1336,11 @@ extern s32 func_80149004(void);
 extern void func_8014900C(Unkstruct_80126B58 *a0);
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void func_80149034(Unkstruct_80126B58 *a0);
-extern void func_80149048(s32 *a0);
-extern void func_8014905C(u8 *a0);
-extern void func_801490E0(s32 *a0, s16 a1);
-extern void func_801490E8(s32 *a0, s16 a1);
-extern void func_801490F0(s32 *a0, s16 a1);
+extern void func_80149048(Unkstruct_80126B58 *a0);
+extern void func_8014905C(Unkstruct_80126B58 *a0);
+extern void func_801490E0(Unkstruct_80126B58 *a0, s16 a1);
+extern void func_801490E8(Unkstruct_80126B58 *a0, s16 a1);
+extern void func_801490F0(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_80149078(s32 *a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_80012B04(s32 a0, s32 a1, s32 a2);
 extern void func_801490F8(s32 a0, s32 a1);
@@ -1348,17 +1348,17 @@ extern s32 guess_GetCameraYaw(s32 a0);
 extern s32 guess_GetCameraRelativeYaw(s32 a0);
 extern void func_80149204(s32 *a0);
 extern void func_80149210(s32 a0, s32 a1);
-extern s32 func_80149284(s32 *a0, s32 a1);
-extern void guess_ObjRotTransSV(s32 arg0);
+extern s32 func_80149284(Unkstruct_80126B58 *a0, s32 a1);
+extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 extern void func_80149290(s32 a0);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
-extern void func_8014942C(s32 arg0);
+extern void func_8014942C(Unkstruct_80126B58 *arg0);
 extern void func_80149450(s32 a0, s16 *a1);
 extern void func_801494CC(Unkstruct_80126B58 *a0, u16 *a1, u16 *a2);
-extern void func_80149544(s32 a0, s32 a1, s32 a2);
-extern void func_80149584(s32 a0, s32 a1, s32 a2);
-extern void func_8014964C(s32 param_1, s32 param_2);
+extern void func_80149544(Unkstruct_80126B58 *arg0, s32 arg1, s32 arg2);
+extern void func_80149584(Unkstruct_80126B58 *arg0, s32 arg1, s32 arg2);
+extern void func_8014964C(Unkstruct_80126B58 *param_1, s32 param_2);
 extern s32 func_8012EF70(s32 a0, Vec3s *a1);
 extern void func_801495C4(s32 a0, s32 a1);
 extern s32 guess_IsConfirmPressed(Unkstruct_80126B58 *a0);
@@ -1374,7 +1374,7 @@ extern u8 D_80078EC1;
 extern s32 func_8014CB7C(void);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern u8 func_80165658(s32 a0, s32 a1);
-extern s32 func_801497A8(s32 *a0);
+extern s32 func_801497A8(Unkstruct_80126B58 *a0);
 extern void func_801653B8(s32 *a0);
 extern void func_80149864(void);
 extern s32 guess_GetPlayerControlScript(void);
@@ -4268,7 +4268,7 @@ void func_8015E344(u16 *param_1)
 // @unstuck(P36): none — MATCH (pending whole-binary gate); s16 v[3] array forces all 3 locals addressable (reload-from-stack), u16* psVar1 → lhu null/flag check
 
 
-extern void guess_ObjRotTransSV(s32 arg0);
+extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 extern void func_80013E94(void *a0, void *a1);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
@@ -5568,7 +5568,7 @@ extern void func_8015BF48(s32*);
 #include "../shared/ov/func_80161B84.h"
 
 
-s32 func_801497A8(s32 *a0);
+s32 func_801497A8(Unkstruct_80126B58 *a0);
 void func_801599A4(void *a0);
 void func_80149864(void);
 
@@ -6294,7 +6294,7 @@ extern void guess_NextStep(void *a0);
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
-extern void guess_ObjRotTransSV(s32 arg0);
+extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 extern void func_8014AD30(s32 a0, u16 *a1, s32 a2, s32 a3);
 extern s32 func_8014CA00(s32 a0);
 extern u16 guess_RollActorEventValue(u16 a0);
@@ -7262,7 +7262,7 @@ s32 func_80166690(s32 param_1, s32 param_2)
 
 extern void guess_GetPlayerFramePointsA(s32 a0, s32 a1);
 extern void guess_GetPlayerFramePointsB(s32 a0, s32 a1);
-extern void guess_ObjRotTransSV(s32 arg0);
+extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 extern void func_80165FA4(s32 a0, s32 a1, s32 a2);
 
 /* func_80166994 — trail/afterimage ring recorder (0xC4-stride Trail records at D_80184418).
@@ -7446,7 +7446,7 @@ extern s32 guess_FreeSmallObject(u8 *a0);
 
 
 
-extern void guess_ObjRotTransSV(s32);
+extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
@@ -7838,7 +7838,7 @@ void func_80167DBC(s32 arg0, s32 arg1, s32 arg2) {
 }
 
 
-extern void guess_ObjRotTransSV(s32 arg0);
+extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_80017E68(void *a0, void *a1);
 extern void func_800D23D0(void *a0);
@@ -8607,7 +8607,7 @@ extern void guess_AddPolyG4(void *a0, void *a1);
 extern void func_80017E68(void *a0, void *a1);
 extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_800D23D0(void *a0);
-extern void guess_ObjRotTransSV(s32 arg0);
+extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 
 
 

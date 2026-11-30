@@ -268,7 +268,7 @@ void func_800CB494(void *arg0) {
 void func_800CB4F0(void *arg0) {
     extern s32 func_801465E4(void);
     extern void func_8001C810(s32 a0, s32 a1);
-    extern void guess_ObjRotTransSV(s32 arg0);
+    extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
     extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
     extern void func_80017DC4(void *a0, void *a1);
     extern void RotMatrixZ(s32 a0, void *a1);

@@ -582,7 +582,7 @@ extern void func_80138C30(void *a0);
 extern void func_8013A9F8(s32 a0, s32 a1);
 extern void func_80138D58(s32 a0, u16 a1);
 extern s32 func_80014E80(s32 a0, s32 a1);
-extern s32 func_8013914C(s32 a0, s32 a1);
+extern s32 func_8013914C(s32 a0, DVECTOR *a1);
 extern void func_800599B8(u16 *);
 extern u16 D_80127C0C[];
 extern s32 guess_g_GlyphUploadsLeft[]; // Names ledger: config/names.tsv guess_g_GlyphUploadsLeft
@@ -1544,7 +1544,7 @@ void func_801427EC(int param_1)
 extern s32 func_80142DB8(s32 *a0);
 extern s32 func_8012C0EC(s32 a0);
 extern void func_80142BB4(s32 *a0, s32 a1, s32 a2);
-extern void func_80142C9C(s32 *a0);
+extern void func_80142C9C(Unkstruct_801202A0 *arg0);
 extern s32 func_8012BF10(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 #include "../shared/ov/func_80142838.h"
@@ -1781,7 +1781,7 @@ void func_80142EC0(s32 param_1) {
 extern s32 func_80142DB8(s32 *a0);
 extern s32 func_8012C0EC(s32 a0);
 extern void func_80142BB4(s32 *a0, s32 a1, s32 a2);
-extern void func_80142C9C(s32 *a0);
+extern void func_80142C9C(Unkstruct_801202A0 *arg0);
 extern s32 func_8012BF10(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 #include "../shared/ov/func_80142F68.h"
@@ -1829,7 +1829,7 @@ void func_8014305C(int param_1)
 extern s32 func_80142DB8(s32 *a0);
 extern s32 func_8012C0EC(s32 a0);
 extern void func_80142BB4(s32 *a0, s32 a1, s32 a2);
-extern void func_80142C9C(s32 *a0);
+extern void func_80142C9C(Unkstruct_801202A0 *arg0);
 extern s32 func_8012BF10(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 #include "../shared/ov/func_801430F4.h"
