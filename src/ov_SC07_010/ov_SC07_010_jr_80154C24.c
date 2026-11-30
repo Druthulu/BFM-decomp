@@ -393,7 +393,7 @@ extern void func_80144A90(void);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_80144A98(Unkstruct_801202A0 *a0);
 extern int func_80144B14(int param_s0);
-extern void func_80144AEC(s32 *a0);
+extern void func_80144AEC(Unkstruct_801202A0 *a0);
 extern void func_801458E0(void);
 extern s32 D_800AE6AC;
 extern s32 guess_g_CurrentEvent; // Names ledger: config/names.tsv guess_g_CurrentEvent
@@ -1191,7 +1191,7 @@ extern void func_80154AE0(s32 a0, s32 a1, s32 a2);
 extern void func_80154B7C(u8 *a0, s32 a1);
 extern void guess_SetTexAnimScript(u8 *a0, s32 a1);
 extern void func_80154BC8(void *a0, s32 a1, s32 a2);
-extern void func_80154B98(void *a0, s32 a1, s32 a2);
+extern void func_80154B98(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 
 
 extern void func_80154ED8(s32 a0, s32 a1);

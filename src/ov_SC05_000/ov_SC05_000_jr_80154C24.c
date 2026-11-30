@@ -887,7 +887,7 @@ extern void func_80154B20(s32 a0, s32 a1, s32 a2);
 extern void func_80154AE0(s32 a0, s32 a1, s32 a2);
 extern void func_80154B7C(u8 *a0, s32 a1);
 extern void func_80154BC8(void *a0, s32 a1, s32 a2);
-extern void func_80154B98(void *a0, s32 a1, s32 a2);
+extern void func_80154B98(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 
 extern void func_80154ED8(s32 a0, s32 a1);
 

@@ -1008,7 +1008,7 @@ extern void func_80144A2C(void *a0);
 extern void func_80144A68(Unkstruct_801202A0 *a0);
 extern void func_80144A90(void);
 extern void func_80144A98(Unkstruct_801202A0 *a0);
-extern void func_80144AEC(s32 *a0);
+extern void func_80144AEC(Unkstruct_801202A0 *a0);
 extern int func_80013294(void *a0, void *a1);
 extern unsigned short guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern unsigned short guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
@@ -1147,7 +1147,7 @@ void func_80145A2C(void) {
 void func_80145CEC(void) {
     extern void func_8001C320(s32 a0, s32 a1);
     extern s32 guess_GetStoryProgress(void);
-    extern void func_801552F4(s32 a0);
+    extern void func_801552F4(Unkstruct_80126B58 *a0);
     extern void guess_ClearHideRequest221(Unkstruct_80126B58 *a0);
     extern void guess_ClearHideRequest220(Unkstruct_80126B58 *a0);
     extern void guess_ClearHideRequest222(Unkstruct_80126B58 *a0);

@@ -421,7 +421,7 @@ extern void func_80144A90(void);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_80144A98(Unkstruct_801202A0 *a0);
 extern int func_80144B14(int param_1);
-extern void func_80144AEC(s32 *a0);
+extern void func_80144AEC(Unkstruct_801202A0 *a0);
 extern int func_80013294(void *a0, void *a1);
 
 /* func_801457A4 (@0x801457A4) is an -O0 function; its definition lives in ov_SC07_010_o0c.c (the -O0
@@ -551,7 +551,7 @@ void func_80145A2C(void) {
 void func_80145CEC(void) {
     extern void func_8001C320(s32 a0, s32 a1);
     extern s32 guess_GetStoryProgress(void);
-    extern void func_801552F4(s32 a0);
+    extern void func_801552F4(Unkstruct_80126B58 *a0);
     extern void guess_ClearHideRequest221(Unkstruct_80126B58 *a0);
     extern void guess_ClearHideRequest220(Unkstruct_80126B58 *a0);
     extern void guess_ClearHideRequest222(Unkstruct_80126B58 *a0);

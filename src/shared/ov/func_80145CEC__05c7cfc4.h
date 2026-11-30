@@ -4,7 +4,7 @@
 s32 func_80145CEC() {
     extern void guess_ZeroMemory(void *ptr, s32 len);
     extern void func_8001C320(s32 a0, s32 a1);
-    extern void func_801552F4(s32 a0);
+    extern void func_801552F4(Unkstruct_80126B58 *a0);
     extern void guess_ClearHideRequest221(Unkstruct_80126B58 *a0);
     extern void guess_ClearHideRequest220(Unkstruct_80126B58 *a0);
     extern void guess_ClearHideRequest222(Unkstruct_80126B58 *a0);
