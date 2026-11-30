@@ -1,6 +1,6 @@
 /* func_801365B8 — shared body (overlay slot 0x80128158, h_exact e5db37c5). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 func_801365B8(void *arg0, s32 arg1, s32 arg2) {
+s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
@@ -39,17 +39,17 @@ s32 func_801365B8(void *arg0, s32 arg1, s32 arg2) {
     temp_v0 = ac[2] + (temp_a1 * b8[2]) / var_a3;
     b4[2] = temp_v0;
     var_v0 = 0;
-    if (temp_v0 < M2C_FIELD(arg0, s16 *, 0xC)) {
+    if (temp_v0 < arg0->unkC.s) {
         return var_v0;
     }
-    if (M2C_FIELD(arg0, s16 *, 0xE) < temp_v0) {
+    if (arg0->unkE.s < temp_v0) {
         return var_v0;
     }
     temp_v1 = b4[1];
-    if (temp_v1 < M2C_FIELD(arg0, s16 *, 8)) {
+    if (temp_v1 < arg0->unk8.s) {
         return var_v0;
     }
-    if (M2C_FIELD(arg0, s16 *, 0xA) < temp_v1) {
+    if (arg0->unkA.s < temp_v1) {
         return var_v0;
     }
     if (a1c & 0x8000) {
@@ -65,8 +65,8 @@ s32 func_801365B8(void *arg0, s32 arg1, s32 arg2) {
         *(s16 *)guess_g_BoxHitNormalX = -0xFFF;
         M2C_FIELD(D_8017F810, s16 *, 0) = a2c - 2;
     }
-    *(s16 *)guess_g_BoxHitCenterX = (s16) ((s32) (M2C_FIELD(arg0, s16 *, 4) + M2C_FIELD(arg0, s16 *, 6)) >> 1);
-    guess_g_BoxHitCenterY = (s16) ((s32) (M2C_FIELD(arg0, s16 *, 8) + M2C_FIELD(arg0, s16 *, 0xA)) >> 1);
+    *(s16 *)guess_g_BoxHitCenterX = (s16) ((s32) (arg0->unk4.s + arg0->unk6.s) >> 1);
+    guess_g_BoxHitCenterY = (s16) ((s32) (arg0->unk8.s + M2C_FIELD(arg0, s16 *, 0xA)) >> 1);
     guess_g_BoxHitCenterZ = (s16) ((s32) (M2C_FIELD(arg0, s16 *, 0xC) + M2C_FIELD(arg0, s16 *, 0xE)) >> 1);
     return (1);
 }

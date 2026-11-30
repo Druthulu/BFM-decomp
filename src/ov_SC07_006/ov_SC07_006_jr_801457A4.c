@@ -996,7 +996,7 @@ extern void func_80144364(int param_1);
 extern void func_80144458(void *arg0);
 extern u8 D_800D387C[];
 extern u8 D_800D3888[];
-extern void func_80144558(u8 *param_1);
+extern void func_80144558(Unkstruct_801202A0 *param_1);
 extern void func_8014462C(u8 *a0);
 extern void func_801446A4(int param_1);
 extern void func_8014477C(void *param_1);

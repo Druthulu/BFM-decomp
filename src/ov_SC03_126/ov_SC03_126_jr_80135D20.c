@@ -691,7 +691,7 @@ extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHit
 extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 
 extern s32 VectorNormalSS(void *a0, void *a1);
-extern s32 func_801365B8(void *arg0, s32 arg1, s32 arg2);
+extern s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
 extern s32 func_80136334(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
 extern s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
 

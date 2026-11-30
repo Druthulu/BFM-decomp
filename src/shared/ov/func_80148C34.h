@@ -3,7 +3,7 @@
 /* guess_SetYawToAnglePlus90: sets the facing yaw (+0x12 of the +0x20 model) to the angle a1 plus a quarter turn (0x400) and returns 1
  * Confidence medium, xref chain: model +0x12 = (a1 + 0x400) & 0xFFF; +0x12 is guess_TurnStepToTarget's facing; table entry; twin 0x80148C9C (guess_SetYawToAnglePlus90_2)
  * Names ledger: config/names.tsv guess_SetYawToAnglePlus90 */
-s32 guess_SetYawToAnglePlus90(s32 a0, s32 a1) {
-    *(s16 *)(*(s32 *)(a0 + 0x20) + 0x12) = (a1 + 0x400) & 0xFFF;
+s32 guess_SetYawToAnglePlus90(Unkstruct_80126B58 *a0, s32 a1) {
+    *(s16 *)(a0->unk20.val + 0x12) = (a1 + 0x400) & 0xFFF;
     return 1;
 }
