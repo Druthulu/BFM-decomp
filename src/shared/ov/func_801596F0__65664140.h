@@ -1,13 +1,13 @@
 /* func_801596F0 — shared body (overlay slot 0x80128158, h_exact 65664140). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 func_801596F0(s32 param_1) {
+s32 func_801596F0(Dst *param_1) {
     u8 *base = &(*(u8 *)&guess_g_RenderWork);
     s32 v;
     u32 *p;
     u32 *q;
 
-    v = *(s32 *)(param_1 + 0x28) - 1;
-    *(s32 *)(param_1 + 0x28) = v;
+    v = param_1->unk28 - 1;
+    param_1->unk28 = v;
     if (v == -1) {
         func_80174B6C();
         (*(s16 *)&guess_g_BackgroundLayerPriority) = 0x7fff;
@@ -39,8 +39,8 @@ s32 func_801596F0(s32 param_1) {
         guess_SetFlatLightOrDefault(0, &(*(u8 *)&D_80181684));
         guess_SetFlatLightOrDefault(1, &(*(u8 *)&D_80181684) + 0x10);
         guess_SetFlatLightOrDefault(2, &(*(u8 *)&D_80181684) + 0x20);
-        *(s32 *)(param_1 + 0x28) = 0xff;
-        *(u8 *)(param_1 + 0x15) = *(u8 *)(param_1 + 0x15) + 1;
+        param_1->unk28 = 0xff;
+        param_1->unk15 = param_1->unk15 + 1;
     }
     return 0;
 }

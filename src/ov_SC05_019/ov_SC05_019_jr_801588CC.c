@@ -1249,7 +1249,7 @@ extern char D_80181684[];
 #include "../shared/multi/cls_25c5aa9bdbfa.h"
 #undef SHARED_FN
 
-extern void func_80159968(void *a0);
+extern void func_80159968(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_801598E0.h"
 
 
