@@ -672,7 +672,7 @@ extern u16 D_80127C0C[];
 extern s32 guess_g_GlyphUploadsLeft[]; // Names ledger: config/names.tsv guess_g_GlyphUploadsLeft
 extern s32 func_80139220(s32 a0);
 extern void func_801391F0(void *a0, s32 arg1);
-extern void func_801392C8(void *a0);
+extern void func_801392C8(struct S8013A0A4 *a0);
 extern void func_801395D4(void *);
 extern u16 GetTPage(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_80052460(s32 a0, s32 a1, s32 a2);

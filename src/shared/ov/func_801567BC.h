@@ -10,7 +10,7 @@ void func_801567BC(s32 a0) {
     s32 *p = D_801151E0;
     do {
         if (*p & 1) {
-            *(s16 *)(obj->unk20.val + 0x12) =
+            obj->unk20.h->unk10.w.unk12.s =
                 ((s32 (*)(void *, void *))func_8014C568)((void *)obj, q);
         }
         q += 8;
