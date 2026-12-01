@@ -5,50 +5,50 @@ extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
 extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern s32 guess_CallActorEventHandler(int);
-void func_8012F968(s32 param_1) {
+void func_8012F968(Unkstruct_801202A0 *param_1) {
     s32 iVar3;
     s32 iVar2;
     u32 uVar4;
     struct { s16 a; s16 b; s16 c; } sp;
     iVar3 = guess_g_ActiveCamera;
-    *(u8 *)(param_1 + 0xc1) = 0x12;
-    if ((*(u32 *)(param_1 + 0xb4) & 0x10000) != 0) {
+    param_1->unkC1.u = 0x12;
+    if ((param_1->unkB4.u & 0x10000) != 0) {
         sp.a = *(s32 *)(iVar3 + 0x5c);
         sp.b = *(s32 *)(iVar3 + 0x60);
         sp.c = *(s32 *)(iVar3 + 0x64);
-        iVar2 = *(s32 *)(param_1 + 0x20);
-        *(s16 *)(param_1 + 0x5c) = 0;
-        *(s16 *)(param_1 + 0x54) = 0;
-        *(s16 *)(param_1 + 0x52) = 0;
-        *(s16 *)(param_1 + 0x50) = 0;
+        iVar2 = param_1->unk20.val;
+        param_1->unk5C.s = 0;
+        param_1->unk50.w.unk54.s = 0;
+        param_1->unk50.w.unk52.s = 0;
+        param_1->unk50.w.unk50.s = 0;
         *(s16 *)(iVar2 + 0x14) = 0;
         *(s16 *)(iVar2 + 0x10) = 0;
-        *(s16 *)(*(s32 *)(param_1 + 0x20) + 0x12) = ((s16 (*)(s32, s32))guess_YawToPoint)(param_1 + 4, (s32)&sp);
-        *(s32 *)(param_1 + 0x1c) = 0x2d;
-        if (*(u32 *)(param_1 + 0x58) != 0) {
-            uVar4 = *(u32 *)(param_1 + 0x58) & 0xfffffff | 0x80000000;
-            *(s16 *)(param_1 + 0xac) =
+        *(s16 *)(param_1->unk20.val + 0x12) = ((s16 (*)(s32, s32))guess_YawToPoint)((u8 *)param_1 + 4, (s32)&sp);
+        param_1->unk1C.s = 0x2d;
+        if (param_1->unk58.u != 0) {
+            uVar4 = param_1->unk58.u & 0xfffffff | 0x80000000;
+            *(s16 *)((u8 *)param_1 + 0xac) =
                 (s16)((s32)*(s16 *)(uVar4 + 8) + (s32)*(s16 *)(uVar4 + 10) >> 1);
         } else {
-            *(s16 *)(param_1 + 0xac) = 0;
+            *(s16 *)((u8 *)param_1 + 0xac) = 0;
         }
-        *(s32 *)(param_1 + 0x10) =
-            ((*(s32 *)(iVar3 + 0x5c) - (s32)*(s16 *)(param_1 + 6)) * 0x10000) / 0x1e;
-        *(s32 *)(param_1 + 0x14) =
-            (((*(s32 *)(iVar3 + 0x60) - (s32)*(s16 *)(param_1 + 10)) -
-              (s32)*(s16 *)(param_1 + 0xac)) * 0x10000) / 0x1e;
-        *(s32 *)(param_1 + 0x18) =
-            ((*(s32 *)(iVar3 + 0x64) - (s32)*(s16 *)(param_1 + 0xe)) * 0x10000) / 0x1e;
-        *(s16 *)(param_1 + 0x98) = 0;
+        param_1->unk10.val =
+            ((*(s32 *)(iVar3 + 0x5c) - (s32)param_1->unk4.i.hi.s) * 0x10000) / 0x1e;
+        param_1->unk14.val =
+            (((*(s32 *)(iVar3 + 0x60) - (s32)param_1->unk8.i.hi.s) -
+              (s32)*(s16 *)((u8 *)param_1 + 0xac)) * 0x10000) / 0x1e;
+        param_1->unk18.val =
+            ((*(s32 *)(iVar3 + 0x64) - (s32)param_1->unkC.i.hi.s) * 0x10000) / 0x1e;
+        param_1->unk98.s = 0;
         if (guess_StartActorSequenceById(param_1, 0x24) == 0) {
-            *(u32 *)(param_1 + 0xc4) = *(u32 *)(param_1 + 0xc4) & 0xfffffffb;
+            param_1->unkC4 = *(u32 *)((u8 *)param_1 + 0xc4) & 0xfffffffb;
             if (guess_StartActorSequenceById(param_1, 0x20) != 0) {
-                *(u32 *)(param_1 + 0xc4) = *(u32 *)(param_1 + 0xc4) | 4;
+                param_1->unkC4 = *(u32 *)((u8 *)param_1 + 0xc4) | 4;
             } else {
-                *(s16 *)(param_1 + 0x98) = 0;
+                param_1->unk98.s = 0;
             }
         }
-        ((void (*)(s32, s32))guess_SpawnActorNoArg)(0x289, param_1);
+        ((void (*)(s32, void *))guess_SpawnActorNoArg)(0x289, param_1);
     }
     KR_AS(s32, guess_CallActorEventHandler)(param_1, 0x35);
 }

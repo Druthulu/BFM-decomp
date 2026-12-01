@@ -5,19 +5,19 @@ extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80131C78(Unkstruct_801202A0 *a0);
 extern s32 guess_CallActorEventHandler(int);
-void func_8012F68C(s32 arg0) {
+void func_8012F68C(Unkstruct_801202A0 *arg0) {
     s32 flag;
     u32 cond;
     flag = 0;
-    if (!(*(u32 *)(arg0 + 0xC4) & 2) && (*(u32 *)(arg0 + 0xB4) & 1)) {
-        if ((u8)((s32 (*)(s32))func_8012CBCC)(arg0) == 2) {
+    if (!(*(u32 *)((u8 *)arg0 + 0xC4) & 2) && (arg0->unkB4.u & 1)) {
+        if ((u8)((s32 (*)(void *))func_8012CBCC)(arg0) == 2) {
             func_80131E00((Unkstruct_801202A0 *)arg0, 0x12);
             return;
         }
-        if (*(u8 *)(arg0 + 0xC2) != 0) {
+        if (arg0->unkC2.u != 0) {
             cond = guess_TickWaitTimer(arg0);
         } else {
-            cond = *(u16 *)(arg0 + 0x72) & 0x4000;
+            cond = arg0->unk72 & 0x4000;
         }
         if (cond != 0) {
             flag = 1;

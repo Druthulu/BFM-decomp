@@ -6,11 +6,11 @@ extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
  * Names ledger: config/names.tsv guess_SetObjectPosAndYaw */
 void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1)
 {
-    s32 v1;
+    RenderHead *v1;
     s32 p;
     s16 v;
     u16 e;
-    v1 = a0->unk20.val;
+    v1 = a0->unk20.h;
     a0->unk4.i.hi.s = *(u16 *)(a1 + 0x0);
     a0->unk8.i.hi.s = *(u16 *)(a1 + 0x2);
     e = *(u16 *)(a1 + 0x4);
@@ -19,7 +19,7 @@ void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1)
     a0->unk4.i.lo = 0;
     a0->unkC.i.hi.s = e;
     if (v1 != 0) {
-        *(s16 *)(v1 + 0x12) = *(u16 *)(a1 + 0x6);
+        v1->unk10.w.unk12.s = *(u16 *)(a1 + 0x6);
         a1 = a0->unk20.val;
         if (a1 != 0) {
             RotMatrixZYX(a1 + 0x10, a1 + 0x34);

@@ -2665,7 +2665,7 @@ extern s32 guess_AllocModelObject(void);
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_8017D994(s32 a0);
 extern void func_8017DA48(s32 a0);
-extern void func_8017DAB4(s32 a0);
+extern void func_8017DAB4(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void func_8017DB40(void);
 extern void func_8017DB60(s32 a0);

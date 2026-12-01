@@ -8,12 +8,12 @@ void func_8012F374(Unkstruct_801202A0 *a0, s32 a1) {
     SVECTOR *s0 = a1;
     s32 in[3];
     s32 out[3];
-    s32 mtx;
-    mtx = a0->unk20.val;
-    in[0] = D_80126CB4 - *(s32 *)(mtx + 0x48);
-    in[1] = D_80126CB6 - *(s32 *)(mtx + 0x4C);
-    in[2] = D_80126CB8 - *(s32 *)(mtx + 0x50);
-    ApplyTransposeMatrixLV((void *)(mtx + 0x34), in, out);
+    Unkstruct_8001C9D0 *mtx;
+    mtx = a0->unk20.m;
+    in[0] = D_80126CB4 - mtx->unk34.f.unk48;
+    in[1] = D_80126CB6 - mtx->unk34.f.unk4C;
+    in[2] = D_80126CB8 - mtx->unk34.f.unk50;
+    ApplyTransposeMatrixLV((void *)((u8 *)mtx + 0x34), in, out);
     s0->vx = out[0];
     s0->vy = out[1];
     s0->vz = out[2];
