@@ -4,8 +4,8 @@ extern s32 func_8012E470(Unkstruct_801202A0 *a0);
 extern void func_8012E4C8(Unkstruct_801202A0 *a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_CallActorEventHandler(int);
-void func_80131E7C(s32 a0) {
-    if (*(s32 *)(a0 + 0xB4) & 0x40000) {
+void func_80131E7C(Unkstruct_801202A0 *a0) {
+    if (a0->unkB4.s & 0x40000) {
         if (func_8012E470(a0)) {
             func_8012E4C8(a0);
             func_80131E00((Unkstruct_801202A0 *)a0, 1);

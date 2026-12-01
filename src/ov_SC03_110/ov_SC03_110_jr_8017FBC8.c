@@ -2894,7 +2894,7 @@ void func_8017FFC8(s32 param_1)
 {
     extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
     extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
-    extern void func_80180CF4(s32 a0);
+    extern void func_80180CF4(Unkstruct_801202A0 *a0);
     extern u16 D_80126B96;
     extern s16 D_80126B9A;
 
@@ -3449,7 +3449,7 @@ extern void func_80180E10(s32 arg0);
 void func_80180C40(s32 a0)
 {
     extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
-    extern void func_80180CF4(s32);
+    extern void func_80180CF4(Unkstruct_801202A0 *);
     extern s32 func_801439C0(u8 *a0);
 
     u16 flags = CAST_SIGN(u16, a0, 0x70);

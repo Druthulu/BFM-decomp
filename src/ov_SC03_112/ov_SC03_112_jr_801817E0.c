@@ -2934,7 +2934,7 @@ void func_80181BE0(s32 param_1)
 {
     extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
     extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
-    extern void func_8018290C(s32 a0);
+    extern void func_8018290C(Unkstruct_801202A0 *a0);
     extern u16 D_80126B96;
     extern s16 D_80126B9A;
 

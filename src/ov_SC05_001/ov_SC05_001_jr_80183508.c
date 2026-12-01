@@ -2988,7 +2988,7 @@ void func_80183908(s32 arg0)
     extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
     extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-    extern void func_80184634(s32 a0);
+    extern void func_80184634(Unkstruct_801202A0 *a0);
     extern u16 D_80126B96;
     extern s16 D_80126B9A;
 
@@ -3600,7 +3600,7 @@ void func_80184580(s32 a0) {
     extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
     extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
     extern s32 func_801439C0(u8 *a0);
-    extern void func_80184634(s32 a0);
+    extern void func_80184634(Unkstruct_801202A0 *a0);
 
     s32 s0 = a0;
     u16 flags;

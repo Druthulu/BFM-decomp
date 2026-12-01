@@ -5269,7 +5269,7 @@ extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 extern s32 func_8012C044(void *);
 extern void (*D_801A83E8[])(void);
-extern void func_8018290C(void *);
+extern void func_8018290C(Unkstruct_801202A0 *);
 extern void func_80182944(void *arg0);
 
 void func_80181054(void *a0)

@@ -3118,7 +3118,7 @@ extern void func_80182A28(s32 arg0);
 void func_80182858(s32 a0)
 {
     extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
-    extern void func_8018290C(s32);
+    extern void func_8018290C(Unkstruct_801202A0 *);
     extern s32 func_801439C0(u8 *a0);
 
     u16 flags = CAST_SIGN(u16, a0, 0x70);

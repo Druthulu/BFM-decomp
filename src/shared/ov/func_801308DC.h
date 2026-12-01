@@ -9,10 +9,10 @@ void func_801308DC(Unkstruct_801202A0 *a0) {
         a0->unkAA = 0;
         a0->unk5C.s = 0;
         a0->unk98.s = 0;
-        *(s16 *)(a0->unk20.val + 0x18) = 0x400;
-        *(s16 *)(a0->unk20.val + 0x1C) = 0x400;
-        *(s16 *)(a0->unk20.val + 0x1A) = 0x200;
-        *(u16 *)(a0->unk20.val + 0x2C) |= 0x10;
+        a0->unk20.h->unk18.w.unk18.s = 0x400;
+        a0->unk20.h->unk18.w.unk1C.s = 0x400;
+        a0->unk20.h->unk18.w.unk1A.s = 0x200;
+        a0->unk20.h->unk2C.u |= 0x10;
         guess_RequestSound(0x68A, 0);
     }
     KR_AS(s32, guess_CallActorEventHandler)(a0, 0x2A);

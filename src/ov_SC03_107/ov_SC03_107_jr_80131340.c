@@ -498,7 +498,7 @@ extern void func_80130278(s32 arg0);
 extern void func_80130314(s32 a0);
 extern void func_80130360(Unkstruct_801202A0 *a0);
 extern void func_8012E364(s32 arg0_);
-extern void func_801303A0(s32 a0);
+extern void func_801303A0(Unkstruct_801202A0 *a0);
 extern void func_801303EC(Unkstruct_801202A0 *a0);
 extern void func_80143CD4(s32 a0);
 extern void func_800CB0E8(s32 a0);

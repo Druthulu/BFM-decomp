@@ -4054,7 +4054,7 @@ s32 func_8017F004(u32 a0v)
 
 extern s32 func_801809A0(void *arg0);
 extern s32 func_8012C044(void *);
-extern void func_80180968(void *);
+extern void func_80180968(Unkstruct_801202A0 *);
 extern void (*D_8019E7AC[])(void);
 
 void func_8017F0B0(void *a0)
