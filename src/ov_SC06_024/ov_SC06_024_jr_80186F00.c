@@ -3842,7 +3842,7 @@ extern s32 func_80143994(s32 a0, s32 a1);
 extern void func_801887A0(Unkstruct_801202A0 *a0);
 extern s32 guess_AllocModelObject(void);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
-extern void func_8018906C(s32 p);
+extern void func_8018906C(Unkstruct_801202A0 *p);
 
 
 void func_80188630(s32 a0) {

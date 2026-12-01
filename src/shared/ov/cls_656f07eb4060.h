@@ -8,22 +8,22 @@ void SHARED_FN(void *a0)
     extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
     extern s32 rand(void);
 
-    s32 e = (s32)a0;
+    Unkstruct_801202A0 *e = (s32)a0;
     s32 o;
     s32 r;
     s32 st;
 
-    if (((s32 (*)(s32))func_8012BE54)(e) > 0x23FFFF) {
+    if (((s32 (*)(void *))func_8012BE54)(e) > 0x23FFFF) {
         return;
     }
-    if (--*(s32 *)(e + 0x1C) != 0) {
+    if (--e->unk1C.s != 0) {
         return;
     }
 
     o = guess_SpawnActor(0x1EA, 0xF, e);
     r = rand() & 0x1F;
-    st = *(s16 *)(e + 0x70);
-    *(s32 *)(e + 0x1C) = r + 0x2D;
+    st = e->unk70.s;
+    e->unk1C.s = r + 0x2D;
     if (st == 0x18 && o != 0) {
         ((Unkstruct_8001C9D0 *)*(s32 *)(o + 0x20))->head.unk10.w.unk12.u = 0x400;
     }

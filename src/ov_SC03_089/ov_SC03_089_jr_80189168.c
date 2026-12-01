@@ -2854,7 +2854,7 @@ extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80187E3C(int param_1);
 extern void func_80187E64(Unkstruct_801202A0 *a0);
 extern void func_80187EB0(s32 param_1);
-extern void func_80187F9C(s32 a0);
+extern void func_80187F9C(Unkstruct_801202A0 *a0);
 extern void func_80188020(s32 a0);
 extern void func_8018812C(void *a0);
 extern void func_80188164(Unkstruct_801202A0 *a0);

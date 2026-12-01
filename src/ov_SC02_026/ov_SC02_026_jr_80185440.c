@@ -2894,7 +2894,7 @@ extern u8 D_801AF9C8[];
 extern u8 D_801AF9E0[];
 extern u8 D_801AF9F8[];
 extern void func_801850E4(s32 param_1);
-extern void func_801851D0(s32 a0);
+extern void func_801851D0(Unkstruct_801202A0 *a0);
 extern s32 D_801AFA10;
 extern s32 D_801AFAD0;
 extern s32 D_801AFB58;

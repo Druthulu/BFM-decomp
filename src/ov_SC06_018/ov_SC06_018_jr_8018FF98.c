@@ -2936,7 +2936,7 @@ extern void func_80188088(void *a0);
 extern void func_80188234(Unkstruct_801202A0 *a0);
 extern s32 guess_AllocModelObject(void);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
-extern void func_80188B00(s32 p);
+extern void func_80188B00(Unkstruct_801202A0 *p);
 extern u8 D_801B545C[];
 extern u8 D_801B5490[];
 extern u8 D_801B5430[];

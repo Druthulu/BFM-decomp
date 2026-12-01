@@ -2774,7 +2774,7 @@ extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);   /* flee
 extern void guess_ZeroMemory(void*, s32);
 extern void func_80183454(s32 param_1);
 extern void func_8012B260(Unkstruct_801202A0 *a0);
-extern void func_801838A4(s32 p);
+extern void func_801838A4(Unkstruct_801202A0 *p);
 extern void (*D_801A6A10[])(void);
 extern void func_80184258(void *a0);
 extern s32 guess_AllocModelObject(void);

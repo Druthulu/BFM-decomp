@@ -2843,7 +2843,7 @@ extern void func_8018B0C0(s32 a0);
 extern void func_8018B108(int param_1);
 extern void func_8018B130(Unkstruct_801202A0 *a0);
 extern void func_8018B17C(s32 param_1);
-extern void func_8018B268(s32 a0);
+extern void func_8018B268(Unkstruct_801202A0 *a0);
 extern void func_8018B2EC(s32 a0);
 extern void func_8018B3F8(void *a0);
 extern void func_8018B430(Unkstruct_801202A0 *a0);

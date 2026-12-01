@@ -3116,7 +3116,7 @@ extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_80186CBC(Unkstruct_801202A0 *a0);
-extern void func_80187588(s32 p);
+extern void func_80187588(Unkstruct_801202A0 *p);
 
 void func_80186B4C(s32 a0) {
     s32 v1;
