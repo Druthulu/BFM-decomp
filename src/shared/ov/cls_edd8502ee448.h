@@ -5,9 +5,9 @@ extern s32 func_8012CBCC(s32 a0);
 extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 /* $v0 at exit: result of func_8012CBCC or addiu $v0, $v0, 0x1 at ov_SC02_000:0x80187044; no byte-neutral return: `return 0;` moved `lui v0,0xffe8` at +0x30, ov_SC02_000 objdump */
 s32 SHARED_FN(Unkstruct_801202A0 *param_1) {
-    s32 p;
-    p = param_1->unk20.val;
-    *(s16 *)(p + 0x12) = *(u16 *)(p + 0x12) + 0x100;
+    RenderHead *p;
+    p = param_1->unk20.h;
+    p->unk10.w.unk12.s = p->unk10.w.unk12.u + 0x100;
     if (((s32 (*)(void))func_8012CBCC)() != 0) {
         param_1->unk18.val = 0xFFE80000;
         param_1->unk14.val = 0xFFC80000;

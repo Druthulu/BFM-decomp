@@ -19,7 +19,7 @@ void func_80142608(Unkstruct_801202A0 *param_1)
             goto ad50;
         }
         if (*(s32 *)((u8 *)param_1 + 100) != 0) {
-            param_1->unkFE.s = *(short *)(*(s32 *)((u8 *)param_1 + 100) + 0x36);
+            param_1->unkFE.s = param_1->unk64->unk36.s;
             goto ad50;
         }
     }
