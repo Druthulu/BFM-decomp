@@ -13146,7 +13146,7 @@ extern void func_8018A4B4(s32 param_1);
 extern s32 func_8018A5C4(s32 a0);
 extern s32 func_8018A6F4(s32 a0);
 extern void func_8018A484(short *a0);
-extern void func_8018A624(s32 arg0);
+extern void func_8018A624(Unkstruct_801202A0 *arg0);
 
 extern s32 D_801D7E80;
 

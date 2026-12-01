@@ -3416,7 +3416,7 @@ void func_80182D10(void *a0)
                 ((Unkstruct_801202A0 *)s0)->unk64->unk8.i.hi.u;
             ((Unkstruct_801202A0 *)*(s32 *)((s32)s0 + 0x6C))->unkC.i.hi.u =
                 ((Unkstruct_801202A0 *)s0)->unk64->unkC.i.hi.u;
-            func_801831A8(((Unkstruct_801202A0 *)s0)->unk6C);
+            func_801831A8((s32)((Unkstruct_801202A0 *)s0)->unk6C);
         }
         ((Unkstruct_801202A0 *)s0)->unk34.u += 1;
         return;
@@ -3604,7 +3604,7 @@ void func_801831A8(s32 s0)
         ((Unkstruct_801202A0 *)s0)->unkCC.val = ((Unkstruct_801202A0 *)s0)->unk64;
         ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u - 0x20;
         if (((Unkstruct_801202A0 *)s0)->unk6C != 0) {
-            func_801831A8(((Unkstruct_801202A0 *)s0)->unk6C);
+            func_801831A8((s32)((Unkstruct_801202A0 *)s0)->unk6C);
         }
         ((Unkstruct_801202A0 *)s0)->unk50.w.unk54.u = 0x80;
         a0 = s0;
@@ -3737,7 +3737,7 @@ void func_80183640(void *a0) {
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern void func_801837D0(s32 a0);
+extern void func_801837D0(Unkstruct_801202A0 *a0);
 
 void func_8018367C(s32 param_1) {
     /* The four u16 tables all share one 8-byte stride -- they are the four

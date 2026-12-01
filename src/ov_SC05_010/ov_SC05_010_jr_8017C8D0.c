@@ -4360,7 +4360,7 @@ void func_80180450(s32 arg0) {
             ((Unkstruct_801202A0 *)arg0)->unkFC.u = cnt;
             if (cnt == 0) {
                 ((Unkstruct_801202A0 *)arg0)->unk34.u += 1;
-                if (*(u8 *)(((Unkstruct_801202A0 *)arg0)->unk6C + 0x74) != 0) {
+                if (*(u8 *)((s32)((Unkstruct_801202A0 *)arg0)->unk6C + 0x74) != 0) {
                     guess_RequestSound(0x904, 0);
                     ((Unkstruct_801202A0 *)arg0)->unkFC.u = guess_g_PlayerPosY;
                 }

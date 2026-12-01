@@ -2960,7 +2960,7 @@ void func_801830A8(s32 a0)
     case 0:
         break;
     case 1:
-        ret = func_8012BB3C(a0 + 4, ((Unkstruct_801202A0 *)a0)->unk6C + 4,
+        ret = func_8012BB3C(a0 + 4, (s32)((Unkstruct_801202A0 *)a0)->unk6C + 4,
                             *(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12), 4);
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u =
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u + ret;

@@ -3087,7 +3087,7 @@ void func_801A4724(void *arg0)
             break;
         }
         func_801A4A18((s32)arg0);
-        func_801A4A18(((Unkstruct_801202A0 *)arg0)->unk6C);
+        func_801A4A18((s32)((Unkstruct_801202A0 *)arg0)->unk6C);
         break;
     }
 
@@ -3252,7 +3252,7 @@ void func_801A4ACC(void *a0)
             goto end;
         }
         v0 = ((Unkstruct_801202A0 *)s0)->unk34.u;
-        v1 = ((Unkstruct_801202A0 *)s0)->unk6C;
+        v1 = (s32)((Unkstruct_801202A0 *)s0)->unk6C;
         ((Unkstruct_801202A0 *)s0)->unk34.u = v0 + 1;
         if (v1 == 0) {
             goto end;

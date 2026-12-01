@@ -4850,7 +4850,7 @@ void func_80182BCC(s32 e) {
                 ((Unkstruct_801202A0 *)e)->unk8C.u = t3;
                 guess_ClearVelocityAndSetGravity(e);
                 guess_SetVelocityXZFromLocal(e, (s32)&D_801B1C64);
-                p = ((Unkstruct_801202A0 *)e)->unk6C;
+                p = (s32)((Unkstruct_801202A0 *)e)->unk6C;
                 if (p != 0) {
                     do {
                         *(s16 *)(p + 0x2) = 2;
@@ -5095,7 +5095,7 @@ void func_80183498(s32 a0)
         guess_SetVelocityXZFromLocal(a0, (s32)D_801B1C64);
 
         {
-            s32 n = ((Unkstruct_801202A0 *)a0)->unk6C;
+            s32 n = (s32)((Unkstruct_801202A0 *)a0)->unk6C;
             while (n != 0) {
                 *(u16 *)(n + 0x2) = 2;
                 *(u16 *)(n + 0x70) = *(u16 *)(n + 0x70) - 0x10;

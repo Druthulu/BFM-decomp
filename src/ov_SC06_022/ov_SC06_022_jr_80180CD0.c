@@ -2978,7 +2978,7 @@ void func_80181168(void *a0) {
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern void func_801812F8(s32 a0);
+extern void func_801812F8(Unkstruct_801202A0 *a0);
 
 void func_801811A4(s32 param_1) {
     /* The four u16 tables all share one 8-byte stride -- they are the four

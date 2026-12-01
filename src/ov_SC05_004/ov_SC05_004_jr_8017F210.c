@@ -3277,13 +3277,13 @@ void func_801800F8(s32 e) {
         n = 0;
         p = e;
         do {
-            p = ((Unkstruct_801202A0 *)p)->unk6C;
+            p = (s32)((Unkstruct_801202A0 *)p)->unk6C;
             n++;
         } while (p != 0);
         if (n < 7) {
             p = e;
             while (p != 0) {
-                s32 next = ((Unkstruct_801202A0 *)p)->unk6C;
+                s32 next = (s32)((Unkstruct_801202A0 *)p)->unk6C;
                 guess_FreeActor((void *)p);
                 p = next;
             }
@@ -3414,13 +3414,13 @@ void func_801800F8(s32 e) {
                 ((Unkstruct_801202A0 *)e)->unk8C.u = t3;
                 guess_ClearVelocityAndSetGravity(e);
                 guess_SetVelocityXZFromLocal(e, (s32)&D_8019AEA4);
-                p = ((Unkstruct_801202A0 *)e)->unk6C;
+                p = (s32)((Unkstruct_801202A0 *)e)->unk6C;
                 if (p != 0) {
                     do {
                         ((Unkstruct_801202A0 *)p)->unk2.s = 2;
                         ((Unkstruct_801202A0 *)p)->unk70.s -= 0x10;
                         *(s16 *)(((Unkstruct_801202A0 *)p)->unk20.p + 0x14) = 0;
-                        p = ((Unkstruct_801202A0 *)p)->unk6C;
+                        p = (s32)((Unkstruct_801202A0 *)p)->unk6C;
                     } while (p != 0);
                 }
                 ((Unkstruct_801202A0 *)e)->unkFC.s = 0;
@@ -3664,7 +3664,7 @@ void func_801809C4(s32 a0)
         guess_SetVelocityXZFromLocal(a0, (s32)D_8019AEA4);
 
         {
-            s32 n = ((Unkstruct_801202A0 *)a0)->unk6C;
+            s32 n = (s32)((Unkstruct_801202A0 *)a0)->unk6C;
             while (n != 0) {
                 *(u16 *)(n + 0x2) = 2;
                 *(u16 *)(n + 0x70) = *(u16 *)(n + 0x70) - 0x10;

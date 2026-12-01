@@ -205,7 +205,7 @@ void func_80186680(s32 a0)
     if (guess_TickWaitTimer(a0) != 0) {
         if ((rand() & 1) == 0) {
             guess_StartActorSequence(a0, D_8018E8E4);
-            v0 = ((Unkstruct_801202A0 *)a0)->unk6C;
+            v0 = (s32)((Unkstruct_801202A0 *)a0)->unk6C;
             guess_StartActorSequence(v0, D_8018E9CC);
             ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x72;
             func_801871C0((void *)a0, 7, 3);

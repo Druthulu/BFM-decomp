@@ -3154,7 +3154,7 @@ void func_80185380(s32 param_1) {
     state = ((Unkstruct_801202A0 *)param_1)->unk34.u;
     switch (state) {
     case 0:
-        obj = ((Unkstruct_801202A0 *)param_1)->unk6C;
+        obj = (s32)((Unkstruct_801202A0 *)param_1)->unk6C;
         if (((Unkstruct_801202A0 *)obj)->unk76.s > 0) {
             return;
         }
@@ -3167,14 +3167,14 @@ void func_80185380(s32 param_1) {
             u16 v6;
             u16 *p10;
 
-            o = ((Unkstruct_801202A0 *)param_1)->unk6C;
+            o = (s32)((Unkstruct_801202A0 *)param_1)->unk6C;
             v6 = ((Unkstruct_801202A0 *)o)->unk4.i.hi.u;
             __asm__ __volatile__("" : "=r"(v6) : "0"(v6) : "memory");  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus10) wall:reload-reg-choice
             p10 = &D_80190048;
             __asm__ __volatile__("" : "=r"(p10) : "0"(p10) : "memory");  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus10) wall:reload-reg-choice
             *p10 = v6;
 
-            o = ((Unkstruct_801202A0 *)param_1)->unk6C;
+            o = (s32)((Unkstruct_801202A0 *)param_1)->unk6C;
             D_8019004A = ((Unkstruct_801202A0 *)o)->unk8.i.hi.u - 0x40;
 
             o = CAST_ALIAS(s32, param_1, 0x6C);

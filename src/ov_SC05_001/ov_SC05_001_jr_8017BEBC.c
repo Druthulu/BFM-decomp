@@ -5189,7 +5189,7 @@ void func_80180364(void *a0) {
     s32 q;
 
     ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u += 0xA0;
-    v1 = ((Unkstruct_801202A0 *)a0)->unk6C;
+    v1 = (s32)((Unkstruct_801202A0 *)a0)->unk6C;
     if (v1 != 0) {
         *(u16 *)(v1 + 0xA) -= 0xA0;
     }

@@ -23,7 +23,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     }
 
     {
-        s32 obj;
+        Unkstruct_801202A0 *obj;
         obj = a0->unk6C;
         if (obj != 0) {
             s32 diff;
@@ -33,7 +33,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
                 s32 v;
                 s16 result;
                 v = (diff << 5) + 0x4000;
-                dst = ((Unkstruct_801202A0 *)obj)->unkCC.s;
+                dst = obj->unkCC.s;
                 if (v > 0x7000) {
                     v = 0x7000;
                 }

@@ -4985,7 +4985,7 @@ void func_80180838(void *a0)
                 ((Unkstruct_801202A0 *)*(s32 *)((s32)s0 + 0x64))->unk8.i.hi.u;
             ((Unkstruct_801202A0 *)*(s32 *)((s32)s0 + 0x6C))->unkC.i.hi.u =
                 ((Unkstruct_801202A0 *)*(s32 *)((s32)s0 + 0x64))->unkC.i.hi.u;
-            func_80180CD0(((Unkstruct_801202A0 *)s0)->unk6C);
+            func_80180CD0((s32)((Unkstruct_801202A0 *)s0)->unk6C);
         }
         ((Unkstruct_801202A0 *)s0)->unk34.u += 1;
         return;

@@ -5,23 +5,23 @@ void func_8014358C(Unkstruct_8011DB30 *param_1)
 
     extern u8 D_80180A84[];
     extern u32 D_80180B80[];
-    s32 p;
+    RenderHead *p;
     u16 v;
 
     *(u32 *)(param_1->unk20.val + 0x20) = (u32)&D_80180A84;
 
-    p = param_1->unk20.val;
-    if (*(s32 *)(p + 4) == 0) {
-        *(s32 *)(p + 4) = 0x50000000;
+    p = param_1->unk20.h;
+    if (p->unk4.s == 0) {
+        p->unk4.s = 0x50000000;
     }
 
     *(u8 *)(param_1->unk20.val + 0x27) = 0x90;
 
     v = param_1->unk34.i.lo.u & 0x7fff;
     if (v != 0) {
-        p = param_1->unk20.val;
-        *(u16 *)(p + 0x1a) = v;
-        *(u16 *)(p + 0x18) = v;
+        p = param_1->unk20.h;
+        p->unk18.w.unk1A.u = v;
+        p->unk18.w.unk18.u = v;
     }
 
     guess_StartPairSequence(*(u32 *)((u8 *)param_1 + 0x20), (u8 *)param_1 + 0x24,

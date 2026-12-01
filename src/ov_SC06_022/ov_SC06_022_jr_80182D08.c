@@ -2710,7 +2710,7 @@ extern void func_80180F30(s32 target, u16 *cur, s32 step);
 extern void (*D_801AD44C[])(void);
 extern void func_80181168(void *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void func_801812F8(s32 a0);
+extern void func_801812F8(Unkstruct_801202A0 *a0);
 extern code_fn D_801AD508[];
 extern void func_8012B414(Unkstruct_801202A0 *a0);
 extern void func_801813C8(int param_1);

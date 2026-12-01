@@ -3253,11 +3253,11 @@ void func_8017DB30(s32 param_1)
         }
         break;
     case 1:
-        ((Unkstruct_801202A0 *)*(s32 *)(s0 + 0x6C))->unk4.i.hi.s = *(u16 *)(((Unkstruct_801202A0 *)s0)->unk6C + 6) + 0x10;
+        ((Unkstruct_801202A0 *)*(s32 *)(s0 + 0x6C))->unk4.i.hi.s = *(u16 *)((s32)((Unkstruct_801202A0 *)s0)->unk6C + 6) + 0x10;
         if (((Unkstruct_801202A0 *)*(s32 *)(s0 + 0x6C))->unk4.i.hi.s >= -0x300) {
             ((Unkstruct_801202A0 *)*(s32 *)(s0 + 0x6C))->unk4.i.hi.s = -0x300;
             if (((Unkstruct_801202A0 *)s0)->unk84.s != 0) {
-                if (func_8012E778(((Unkstruct_801202A0 *)s0)->unk6C, 0xAA0300) == 1) {
+                if (func_8012E778((s32)((Unkstruct_801202A0 *)s0)->unk6C, 0xAA0300) == 1) {
                     guess_RequestSound(0x977, 0);
                 }
                 guess_RequestSound(4, 0x976);
@@ -3266,7 +3266,7 @@ void func_8017DB30(s32 param_1)
             ((Unkstruct_801202A0 *)s0)->unk34.u = 2;
             ((Unkstruct_801202A0 *)s0)->unk1C.s = 0x96;
         } else {
-            if (((Unkstruct_801202A0 *)s0)->unk84.s == 0 && func_8012E778(((Unkstruct_801202A0 *)s0)->unk6C, 0xAA0300) == 1) {
+            if (((Unkstruct_801202A0 *)s0)->unk84.s == 0 && func_8012E778((s32)((Unkstruct_801202A0 *)s0)->unk6C, 0xAA0300) == 1) {
                 guess_RequestSound(0x976, 0);
                 ((Unkstruct_801202A0 *)s0)->unk84.s = 1;
             }
@@ -3289,13 +3289,13 @@ void func_8017DB30(s32 param_1)
             if (((Unkstruct_801202A0 *)*(s32 *)(s0 + 0x6C))->unk4.i.hi.s < -0x47F) {
                 ((Unkstruct_801202A0 *)*(s32 *)(s0 + 0x6C))->unk4.i.hi.s = -0x480;
                 if (((Unkstruct_801202A0 *)s0)->unk84.s != 0) {
-                    if (func_8012E778(((Unkstruct_801202A0 *)s0)->unk6C, 0xAA0300) == 1) {
+                    if (func_8012E778((s32)((Unkstruct_801202A0 *)s0)->unk6C, 0xAA0300) == 1) {
                         guess_RequestSound(0x977, 0);
                     }
                     guess_RequestSound(4, 0x976);
                     ((Unkstruct_801202A0 *)s0)->unk84.s = 0;
                 }
-            } else if (((Unkstruct_801202A0 *)s0)->unk84.s == 0 && func_8012E778(((Unkstruct_801202A0 *)s0)->unk6C, 0xAA0300) == 1) {
+            } else if (((Unkstruct_801202A0 *)s0)->unk84.s == 0 && func_8012E778((s32)((Unkstruct_801202A0 *)s0)->unk6C, 0xAA0300) == 1) {
                 guess_RequestSound(0x976, 0);
                 ((Unkstruct_801202A0 *)s0)->unk84.s = 1;
             }

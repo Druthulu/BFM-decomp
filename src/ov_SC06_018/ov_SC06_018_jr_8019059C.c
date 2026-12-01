@@ -3601,7 +3601,7 @@ void func_80191A78(s32 arg0) {
         d1 = *(s16 *)&guess_g_PlayerPosZ - CAST_SIGN(s16, arg0, 0xE);
         if (d0 * d0 + d1 * d1 < 0x40000) {
             ((Unkstruct_801202A0 *)arg0)->unk34.u = ((Unkstruct_801202A0 *)arg0)->unk34.u + 1;
-            r = ((Unkstruct_801202A0 *)arg0)->unk6C;
+            r = (s32)((Unkstruct_801202A0 *)arg0)->unk6C;
             *(u16 *)(r + 0x34) = *(u16 *)(r + 0x34) + 1;
         }
         break;

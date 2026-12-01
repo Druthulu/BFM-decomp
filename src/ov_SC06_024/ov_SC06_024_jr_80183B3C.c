@@ -2889,7 +2889,7 @@ extern void func_8018348C(s32 self);
 extern void func_80183598(s32 self);
 extern void (*D_801AC590[])(void);
 extern void func_80183640(void *a0);
-extern void func_801837D0(s32 a0);
+extern void func_801837D0(Unkstruct_801202A0 *a0);
 extern void func_8018367C(s32 param_1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void func_8018386C(Unkstruct_801202A0 *arg0);

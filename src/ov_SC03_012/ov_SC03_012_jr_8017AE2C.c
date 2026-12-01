@@ -4024,7 +4024,7 @@ void func_8017DB28(void *param_1) {
 
     if (((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC03_012_8017D890.unkE0.s == 2) {
         guess_InitModelObject(((Unkstruct_801202A0 *)param_1)->unk20.val, (s32)D_8018E418);
-        guess_InitModelObject(*(s32 *)(((Unkstruct_801202A0 *)param_1)->unk6C + 0x20), (s32)D_8018F458);
+        guess_InitModelObject(*(s32 *)((s32)((Unkstruct_801202A0 *)param_1)->unk6C + 0x20), (s32)D_8018F458);
         guess_RequestSound(0x557, 0);
         ((Unkstruct_801202A0 *)param_1)->blkDC.f.extC.kSC03_012_8017D890.unkE2 = 0;
         ((Unkstruct_801202A0 *)param_1)->unk2.u = ((Unkstruct_801202A0 *)param_1)->unk2.u + 1;

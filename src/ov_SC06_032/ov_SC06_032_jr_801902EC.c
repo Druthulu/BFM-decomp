@@ -3902,7 +3902,7 @@ void func_801917C8(s32 param_1)
         }
         {
             u16 t = ((Unkstruct_801202A0 *)param_1)->unk34.u;
-            eNew = ((Unkstruct_801202A0 *)param_1)->unk6C;
+            eNew = (s32)((Unkstruct_801202A0 *)param_1)->unk6C;
             ((Unkstruct_801202A0 *)param_1)->unk34.u = t + 1;
             *(u16 *)(eNew + 0x34) = *(u16 *)(eNew + 0x34) + 1;
         }
