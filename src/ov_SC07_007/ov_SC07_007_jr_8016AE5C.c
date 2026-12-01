@@ -1131,7 +1131,7 @@ extern void guess_ApplyVelocity(s32 *a0);
 extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
 extern void func_80147514(SVECTOR *arg0);
 extern void func_80147628(Unkstruct_80126B58 *a0);
-extern void func_80147478(s32 a0);
+extern void func_80147478(Unkstruct_80126B58 *a0);
 extern void func_801474D8(Unkstruct_80126B58 *a0);
 extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
 extern s32 guess_EaseToward(s32 a0, s32 a1, s32 a2);

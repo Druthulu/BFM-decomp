@@ -11,6 +11,6 @@ void func_80146FC4(s32 a0) {
         s0 = (s32)D_80126DB0;
         func_80015954(s0, (u8 *)s1 + 0x4);
         memcpy((void *)((u8 *)s1 + 0x88), (void *)s0, 8);
-        *(s16 *)(s1->unk20.val + 0x12) = D_80126DB6;
+        s1->unk20.h->unk10.w.unk12.s = D_80126DB6;
     }
 }

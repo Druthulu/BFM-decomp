@@ -17,7 +17,7 @@ void func_80147118(Unkstruct_80126B58 *a0) {
     if (0xFFFF < vec[2]) {
         vec[2] = 0xFFFF;
     }
-    *(u16 *)(a0->unk20.val + 0x18) = vec[0];
-    *(u16 *)(a0->unk20.val + 0x1A) = vec[1];
-    *(u16 *)(a0->unk20.val + 0x1C) = vec[2];
+    a0->unk20.h->unk18.w.unk18.u = vec[0];
+    a0->unk20.h->unk18.w.unk1A.u = vec[1];
+    a0->unk20.h->unk18.w.unk1C.u = vec[2];
 }

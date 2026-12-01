@@ -1151,7 +1151,7 @@ extern void (*D_80183F98[])(void *);
 extern void func_8014C6F4(u8 *a);
 extern void func_80155150(s32 a0);
 extern void func_801470C0(Unkstruct_80126B58 *a0);
-extern void func_80147478(s32 a0);
+extern void func_80147478(Unkstruct_80126B58 *a0);
 extern void func_80147118(Unkstruct_80126B58 *a0);
 extern void func_8014BDE8(s32 a0);
 extern short func_801508F8(s32 a0);

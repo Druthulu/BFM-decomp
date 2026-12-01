@@ -3,13 +3,13 @@
 void func_8012EA90(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3)
 {
     Pair16 buf;
-    s32 iVar4;
+    Unkstruct_8001C9D0 *iVar4;
     u32 v;      /* $s1 */
-    iVar4 = param_1->unk20.val;
-    v = *(u32 *)(iVar4 + 0x20);
+    iVar4 = param_1->unk20.m;
+    v = *(u32 *)((u8 *)iVar4 + 0x20);
     if (v == 0) {
-        *(Blk16 *)(param_3)        = *(Blk16 *)(iVar4 + 0x34);
-        *(Blk16 *)((s32)param_3 + 0x10) = *(Blk16 *)(iVar4 + 0x44);
+        *(Blk16 *)(param_3)        = *(Blk16 *)((u8 *)iVar4 + 0x34);
+        *(Blk16 *)((s32)param_3 + 0x10) = *(Blk16 *)((u8 *)iVar4 + 0x44);
     } else if ((v & 0x1000000) != 0) {
         s32 p;
         s32 w;
