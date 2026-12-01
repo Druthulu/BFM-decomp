@@ -1148,3 +1148,5 @@ C0695 | scratch_cmp affected set (pointer-member retype closure), cpp-split pipe
 C0696 | Long runs under tools/watchdog.py: STALL (no CPU, no log growth) / SLOW (2x estimate), own pgid | watchdog,background,harness,hang,speed,t22 | 2026-11-28 | 3.45/T22 | P3.45 T22.c14
 C0697 | type_census single-core stretch: memoize argcheck resolvers, fork the per-file scan | type_census,argcheck,speed,parallel,memo,determinism,t22 | 2026-11-28 | 3.45/T22 | P3.45 T22.c14
 C0698 | Rung-T plan phase: include graph built pre-fork; wide plan jobs concurrent by MemAvailable | restruct,rung-T,plan,memory,fork,includers,speed,t22 | 2026-11-28 | 3.45/T22 | P3.45 T22.c15
+C0699 | Rung-T engine gaps from the shared judges: fn-ptr slots, tag-only types, local arrays, union holders | restruct,rung-T,typing,judgment,fnptr,union,shared-body,t22 | 2026-11-29 | 3.45/T22 | P3.45 T22.j5-j8, T22.c16
+C0700 | Rung-T passes on judged rows: casts_C/untypeable/P rises, member-insert cites, solo-unit chunking | restruct,rung-T,typing,gate,ratchet,casts,chunking,t22 | 2026-12-01 | 3.45/T22 | P3.45 T22.c17
