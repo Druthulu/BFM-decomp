@@ -2,7 +2,7 @@
  * exemplar src/ov_SC02_028/ov_SC02_028_jr_8017D898.c:4968 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 2, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *param_1)
 {
-    void **fp = *(void ***)(*(int *)((u8 *)param_1 + 0x64) + 0xDC);
+    void **fp = param_1->unk64->blkDC.f.unkDC.p;
 
     if (fp != 0 && *fp != 0)
         (*(void (*)(void))*fp)();

@@ -14,6 +14,6 @@ void func_80142B2C(Unkstruct_801202A0 *arg0) {
     }
     arg0->unkCC.val =
         ((s32 (*)(s32, s32))func_80143994)(
-            (s32)arg0, (s32)*(s16 *)(arg0->unk20.val + 0x18));
+            (s32)arg0, (s32)arg0->unk20.h->unk18.w.unk18.s);
     func_8012AD50(arg0);
 }
