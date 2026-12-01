@@ -10,11 +10,11 @@ void func_800CAE0C(void) {
 
 
 
-void func_800CAE34(void *a0) {
+void func_800CAE34(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CB4FC[])(void);
-    ((Unkstruct_800CAE34 *)a0)->unk44.u |= 8;
-    D_800CB4FC[((Unkstruct_800CAE34 *)a0)->unk197]();
+    a0->unk44.u |= 8;
+    D_800CB4FC[a0->unk197]();
 }
 
 
@@ -75,7 +75,7 @@ void func_800CAF94(s32 arg0) {
     s16 sv[4];
     s16 rot[4];
     s16 mtx[16];
-    s32 node;
+    Unkstruct_800B5BD8 *node;
     s32 ent;
     s32 v;
     s16 t;
@@ -83,9 +83,9 @@ void func_800CAF94(s32 arg0) {
 
     node = (void *)((Unkstruct_8011D030 *)arg0)->unk20;
     if (D_80078EC1 == 2) {
-        t = ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk1A.u + 0xC0;
-        ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk1A.u = t;
-        ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk18.s = t;
+        t = node->head.unk18.w.unk1A.u + 0xC0;
+        node->head.unk18.w.unk1A.u = t;
+        node->head.unk18.w.unk18.s = t;
         ent = ((Unkstruct_8011D030 *)arg0)->unk34.val;
         sv[2] = 0x1000;
         sv[1] = 0x1000;
@@ -142,7 +142,7 @@ void func_800CB0C8(s32 arg0) {
     s16   sv[4];
     s16   rot[4];
     s16   mtx[16];
-    s32 node;
+    Unkstruct_800B5BD8 *node;
     s32 ent;
     s32 e;
     s16 i;
@@ -151,8 +151,8 @@ void func_800CB0C8(s32 arg0) {
 
     node = (void *)((Unkstruct_8011D030 *)arg0)->unk20;
     if (D_80078EC1 == 2) {
-        t = ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk1E.u + 0x100;
-        ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk1E.u = t;
+        t = node->head.unk18.w.unk1E.u + 0x100;
+        node->head.unk18.w.unk1E.u = t;
         if (t < 0x1000) {
             ent = ((Unkstruct_8011D030 *)arg0)->unk34.val;
             sv[2] = 0x1000;
@@ -201,10 +201,10 @@ void func_800CB0C8(s32 arg0) {
 
 
 
-void func_800CB33C(void *a0) {
+void func_800CB33C(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CB508[])(void);
-    D_800CB508[((Unkstruct_80126B58 *)a0)->unk2.u]();
+    D_800CB508[a0->unk2.u]();
 }
 
 

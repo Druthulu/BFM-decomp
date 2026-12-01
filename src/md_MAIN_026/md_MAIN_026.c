@@ -14,11 +14,11 @@ void func_800CAE0C(void)
 
 
 
-void func_800CAE44(void *a0) {
+void func_800CAE44(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CBB10[])(void);
-    ((Unkstruct_800CAE34 *)a0)->unk44.u |= 8;
-    D_800CBB10[((Unkstruct_800CAE34 *)a0)->unk197]();
+    a0->unk44.u |= 8;
+    D_800CBB10[a0->unk197]();
 }
 
 
@@ -124,12 +124,12 @@ void func_800CB108(s32 *arg0) {
 
 extern void guess_FreeObjectAndSubObject_12(void);
 
-void func_800CB134(void *arg0) {
+void func_800CB134(Ent_80164930_80164930 *arg0) {
 
     extern u8 D_80078EC1;
     extern void (*D_800CBB24[])(void);
     if (D_80078EC1 == 0x16) {
-        u16 v0 = ((Ent_80164930_80164930 *)arg0)->unk2.u;
+        u16 v0 = arg0->unk2.u;
         D_800CBB24[v0]();
     } else {
         guess_FreeObjectAndSubObject_12();
@@ -138,7 +138,7 @@ void func_800CB134(void *arg0) {
 
 
 void func_800CB190(void *arg0) {
-    extern void func_800CB5F4(s32 a0);
+    extern void func_800CB5F4(Unkstruct_80126B58 *a0);
     extern s32 guess_SpawnObject(s32, s32, s32, s32, s32, s32, s32, s32);
     extern void guess_SetWaitTimer_2(s32 *, s32);
     extern void guess_NextStep(void *);
@@ -181,28 +181,28 @@ extern u8 D_800CBBDD;
 extern u8 D_800CBBDE;
 extern u8 D_800CBBDF;
 
-void func_800CB278(s32 param_1)
+void func_800CB278(Unkstruct_80126B58 *param_1)
 {
     s32 p1;
     s32 iVar1;
-    s32 base;  /* $s2 */
+    Poly12Obj *base;  /* $s2 */
     s32 ivar3;
 
     base = (s32)&D_800CBBD8;
     if (((s32 (*)(void))guess_TickWaitTimer_2)() == 0) {
         return;
     }
-    ((Unkstruct_80126B58 *)param_1)->unk20.val = (iVar1 = ((s32 (*)(void))func_80146578)());
+    param_1->unk20.val = (iVar1 = ((s32 (*)(void))func_80146578)());
     ivar3 = iVar1;
     if (iVar1 != 0) {
         guess_InitObjectKind6(iVar1, (void *)base);
         guess_BuildCircle12Points((void *)base, 0x80);
         *(s16 *)(iVar1 + 0x18) = 0;
         *(s16 *)(iVar1 + 0x1a) = 0;
-        CAST_ALIAS(s16, param_1, 0x60) = 0;
+        CAST_ALIAS(s16, (u8 *)param_1, 0x60) = 0;
         D_800CBBDB = 0;
         D_800CBBDF = 0;
-        if (CAST_ALIAS(s32, param_1, 0x50) == 0) {
+        if (CAST_ALIAS(s32, (u8 *)param_1, 0x50) == 0) {
             *(u8 *)base = 0xFF;
             do { D_800CBBD9 = 0xFF; } while (0);
             D_800CBBDA = 0xFF;
@@ -221,14 +221,14 @@ void func_800CB278(s32 param_1)
         }
         guess_NextStep((void *)param_1);
     } else {
-        ((void (*)(s32))guess_ClearObjectAndSubObject)(param_1);
+        ((void (*)(void *))guess_ClearObjectAndSubObject)(param_1);
     }
 }
 
 
 #include "common.h"
 
-extern void func_800CB5F4(s32 a0);
+extern void func_800CB5F4(Unkstruct_80126B58 *a0);
 
 void func_800CB3C0(void *arg0) {
     void *s0;
@@ -255,7 +255,7 @@ void func_800CB3C0(void *arg0) {
 
 
 void func_800CB470(void *arg0) {
-    extern void func_800CB5F4(s32 a0);
+    extern void func_800CB5F4(Unkstruct_80126B58 *a0);
     extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
     extern void guess_NextStep(void *a0);
     extern u8 D_800CBBD8;
@@ -300,23 +300,23 @@ void guess_FreeObjectAndSubObject_12(void) {
 }
 
 
-void func_800CB5F4(s32 a0) {
+void func_800CB5F4(Unkstruct_80126B58 *a0) {
     extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
     extern void (*D_800CBB38[])(void);
     extern u8 D_800CBB40;
-    func_80146EC0(*(s32 *)(a0 + 0x4C), a0 + 4, (s32)&D_800CBB40, (s32)&D_800CBB38);
+    func_80146EC0(*(s32 *)((u8 *)a0 + 0x4C), (u8 *)a0 + 4, (s32)&D_800CBB40, (s32)&D_800CBB38);
 }
 
 
 
 extern void guess_FreeObjectAndSubObject_15(void);
 
-void func_800CB62C(void *arg0) {
+void func_800CB62C(Ent_80164930_80164930 *arg0) {
 
     extern u8 D_80078EC1;
     extern void (*D_800CBB48[])(void);
     if (D_80078EC1 == 0x16) {
-        u16 v0 = ((Ent_80164930_80164930 *)arg0)->unk2.u;
+        u16 v0 = arg0->unk2.u;
         D_800CBB48[v0]();
     } else {
         guess_FreeObjectAndSubObject_15();
@@ -326,11 +326,11 @@ void func_800CB62C(void *arg0) {
 
 extern void guess_NextStep(void *arg0);
 
-void func_800CB688(void *a0) {
+void func_800CB688(Unkstruct_80126B58 *a0) {
     s32 v1 = -0x100;
-    *(u16 *)((s32)a0 + 0x12) = v1;
+    a0->unk10.i.hi = v1;
     *(u16 *)((s32)a0 + 0x16) = v1;
-    v1 = ((Unkstruct_80126B58 *)a0)->unk50;
+    v1 = a0->unk50;
     CAST_WIDTH(u16, (s32)a0, 0x14) = 8;
     CAST_WIDTH(u16, (s32)a0, 0x10) = 0;
     CAST_WIDTH(u8, (s32)a0, 0x58) = 0xFF;
@@ -350,12 +350,12 @@ extern void guess_NextStep(void *a0);
 extern void func_800CB8C4(void *a0, void *a1);
 extern void func_800CB900(void *arg0, void *trns, void *vsrc, void *dsrc, void *oncep, void *twicep, s16 *angp);
 
-void func_800CB6E8(void *arg0) {
+void func_800CB6E8(Unkstruct_801202A0 *arg0) {
     s16 w;
     s32 pad[2];
 
-    w = ((Unkstruct_801202A0 *)arg0)->unk10.i.hi.u + 0x18;
-    ((Unkstruct_801202A0 *)arg0)->unk10.i.hi.u = w;
+    w = arg0->unk10.i.hi.u + 0x18;
+    arg0->unk10.i.hi.u = w;
     if ((s16)w >= -7) {
         CAST_ALIAS(s16, (u8 *)arg0, 0x12) = -8;
         guess_NextStep(arg0);
@@ -368,7 +368,7 @@ void func_800CB6E8(void *arg0) {
 }
 
 
-void func_800CB77C(void *arg0) {
+void func_800CB77C(Unkstruct_80126B58 *arg0) {
     extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
     extern void guess_NextStep(void *a0);
     extern void func_800CB8C4(void *a0, void *a1);
@@ -384,7 +384,7 @@ void func_800CB77C(void *arg0) {
     CAST_WIDTH(u8, (u8 *)arg0, 0x5C) = func_80012F74(CAST_WIDTH(u8, (u8 *)arg0, 0x5C), 0, 10, 1);
     *(u8 *)((u8 *)arg0 + 0x5D) = func_80012F74(*(u8 *)((u8 *)arg0 + 0x5D), 0, 10, 1);
     *(u8 *)((u8 *)arg0 + 0x5E) = func_80012F74(*(u8 *)((u8 *)arg0 + 0x5E), 0, 10, 1);
-    if (((Unkstruct_80126B58 *)arg0)->unk58 == 0 && ((Unkstruct_80126B58 *)arg0)->unk5C == 0) {
+    if (arg0->unk58 == 0 && arg0->unk5C == 0) {
         guess_NextStep(arg0);
     }
     w = CAST_WIDTH(u16, (u8 *)arg0, 0x18) + 0x2D;
