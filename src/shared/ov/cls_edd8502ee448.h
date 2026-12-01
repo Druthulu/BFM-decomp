@@ -4,18 +4,18 @@
 extern s32 func_8012CBCC(s32 a0);
 extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 /* $v0 at exit: result of func_8012CBCC or addiu $v0, $v0, 0x1 at ov_SC02_000:0x80187044; no byte-neutral return: `return 0;` moved `lui v0,0xffe8` at +0x30, ov_SC02_000 objdump */
-s32 SHARED_FN(s32 param_1) {
+s32 SHARED_FN(Unkstruct_801202A0 *param_1) {
     s32 p;
-    p = *(s32 *)(param_1 + 0x20);
+    p = param_1->unk20.val;
     *(s16 *)(p + 0x12) = *(u16 *)(p + 0x12) + 0x100;
     if (((s32 (*)(void))func_8012CBCC)() != 0) {
-        *(s32 *)(param_1 + 0x18) = 0xFFE80000;
-        *(s32 *)(param_1 + 0x14) = 0xFFC80000;
-        *(s32 *)(param_1 + 0x44) = 0;
-        *(s32 *)(param_1 + 0x48) = 0x80000;
-        *(s32 *)(param_1 + 0x4C) = 0;
+        param_1->unk18.val = 0xFFE80000;
+        param_1->unk14.val = 0xFFC80000;
+        param_1->unk44.w.unk44 = 0;
+        param_1->unk44.w.unk48 = 0x80000;
+        param_1->unk4C = 0;
         guess_SpawnActorType1C(param_1, 0);
-        *(s16 *)(param_1 + 0xFC) = 0x40;
-        *(s16 *)(param_1 + 0x2) = *(u16 *)(param_1 + 0x2) + 1;
+        param_1->unkFC.s = 0x40;
+        param_1->unk2.s = param_1->unk2.u + 1;
     }
 }

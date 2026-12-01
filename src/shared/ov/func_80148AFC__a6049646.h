@@ -5,7 +5,7 @@ int func_80148AFC(void *a0) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s32 (*D_801805BC[])(void *, s32);
     Unkstruct_80126B58 *p = (s32)a0;
-    s32 iVar5 = p->unk20.val;
+    RenderHead *iVar5 = p->unk20.h;
     s32 tmp = (ratan2(*(s32 *)(guess_g_ActiveCamera + 0x44) - *(s32 *)(guess_g_ActiveCamera + 0x50),
                       *(s32 *)(guess_g_ActiveCamera + 0x48) - *(s32 *)(guess_g_ActiveCamera + 0x3C)) - 0x400) & 0xFFF;
     s32 ang = tmp;
@@ -19,7 +19,7 @@ int func_80148AFC(void *a0) {
             return 0;
         }
         tmp = ratan2((p->unkAE & 0xFF) - 0x80, 0x80 - (p->unkAE >> 8));
-        *(u16 *)(iVar5 + 0x12) = (ang + tmp) & 0xFFF;
+        iVar5->unk10.w.unk12.u = (ang + tmp) & 0xFFF;
         return 1;
     }
 }

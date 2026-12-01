@@ -7,7 +7,7 @@ extern void func_80012558(s32 a0, s32 a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern s32 func_80012A60(s32 a0, s32 a1);
 void func_80148094(Unkstruct_80126B58 *param_1, short *param_2, int *param_3) {
-    s32 s4 = param_1->unk20.val;
+    RenderHead *s4 = param_1->unk20.h;
     s32 out[3];
     s32 buf[8];
     s32 bp;
@@ -20,7 +20,7 @@ void func_80148094(Unkstruct_80126B58 *param_1, short *param_2, int *param_3) {
         t1 = ratan2(-(int)param_2[2], -(int)*param_2) + 0x400;
         bp = (s32)buf;
         func_80013F3C(bp);
-        func_80012558(bp, (s32)*(short *)(s4 + 0x12));
+        func_80012558(bp, (s32)s4->unk10.w.unk12.s);
         ApplyMatrixLV(bp, (u8 *)param_1 + 0x24, (s32)out);
         sVar1 = (s16)func_80012A60((s16)t1, (s16)(ratan2(out[2], out[0]) + 0x400));
         out[0] = param_1->unk24.val;

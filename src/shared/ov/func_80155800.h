@@ -7,7 +7,7 @@ extern void guess_ApplyVelocity(s32 *a0);
 extern void guess_SetVelocityFromMoveVector(s32 arg0);
 extern u16 guess_GetPadHeld(Unkstruct_80126B58 *a0);
 extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
-extern s32 guess_IsDirectionHeld(u8 *a0);
+extern s32 guess_IsDirectionHeld(Unkstruct_80126B58 *a0);
 extern int func_80148AFC(void *a0);
 extern s32 guess_IsConfirmPressed(Unkstruct_80126B58 *a0);
 extern void guess_EnterJumpState(void);

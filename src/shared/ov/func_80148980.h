@@ -3,17 +3,17 @@
 /* guess_IsDownHeld: returns non-zero while down is held: D-pad down (0x4000 of the held word +0xAA) on a digital pad, left stick y above 0xC0 on an analog one
  * Confidence medium, xref chain: pad type +0xA9: 0x41 -> +0xAA & 0x4000; 0x53/0x73 -> (u16 +0xAE >> 8) >= 0xC1; 0 for other types
  * Names ledger: config/names.tsv guess_IsDownHeld */
-s32 guess_IsDownHeld(u8 *a0) {
+s32 guess_IsDownHeld(Unkstruct_80126B58 *a0) {
     u8 c;
     s32 v0;
-    c = a0[0xA9];
+    c = a0->unkA9;
     switch (c) {
     case 0x41:
-        v0 = *(u16 *)(a0 + 0xAA) & 0x4000;
+        v0 = a0->unkAA.u & 0x4000;
         break;
     case 0x53:
     case 0x73:
-        v0 = ((u32)*(u16 *)(a0 + 0xAE) >> 8) < 0xC1;
+        v0 = ((u32)a0->unkAE >> 8) < 0xC1;
         v0 = v0 ^ 1;
         break;
     default:

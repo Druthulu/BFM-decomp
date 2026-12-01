@@ -3,9 +3,9 @@
 extern int func_80148AFC(void *a0);
 /* $v0 at exit: andi $v0, $v0, 0xFF at ov_MAIN_012:0x80148AC0 or andi $v0, $v0, 0xFF8 at ov_MAIN_012:0x80148AE0; no byte-neutral return: `return 0;` moved `beqz v0,<func_80148AAC+0x40>` at +0x18, ov_MAIN_012 objdump */
 s32 func_80148AAC(Unkstruct_80126B58 *a0) {
-    u8 *v1;
+    RenderHead *v1;
     if ((func_80148AFC(a0) & 0xff) != 0) {
-        v1 = *(u8 **)((u8 *)a0 + 0x20);
-        *(u16 *)(v1 + 0x12) = (*(u16 *)(v1 + 0x12) + 0xFA) & 0xFF8;
+        v1 = a0->unk20.h;
+        v1->unk10.w.unk12.u = (v1->unk10.w.unk12.u + 0xFA) & 0xFF8;
     }
 }

@@ -280,7 +280,7 @@ void func_800CB3E0(s32 a0) {
 
 extern s32 D_80078EC8;
 extern void func_800CB82C(s32 a0, s32 a1);
-extern s32 guess_IsDirectionHeld(s32 a0);
+extern s32 guess_IsDirectionHeld(Unkstruct_80126B58 *a0);
 extern void guess_ClearMoveVector(s32 a0);
 extern s32 func_80148D44(s32 a0);
 extern void func_80162FF4(s32 a0, s32 a1, s32 a2, s32 a3);

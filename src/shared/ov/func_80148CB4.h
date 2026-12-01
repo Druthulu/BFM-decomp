@@ -4,7 +4,7 @@
  * Confidence medium, xref chain: model +0x12 = (a1 - 0x400) & 0xFFF; +0x12 is guess_TurnStepToTarget's facing; table entry; twin 0x80148D0C (guess_SetYawToAngleMinus90_2)
  * Names ledger: config/names.tsv guess_SetYawToAngleMinus90 */
 s32 guess_SetYawToAngleMinus90(Unkstruct_80126B58 *a0, s32 a1) {
-    s32 v0 = a0->unk20.val;
-    *(s16 *)(v0 + 0x12) = (a1 - 0x400) & 0xFFF;
+    RenderHead *v0 = a0->unk20.h;
+    v0->unk10.w.unk12.s = (a1 - 0x400) & 0xFFF;
     return 1;
 }

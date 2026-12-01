@@ -9,7 +9,7 @@ extern s16 D_8011DB1A;
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
 extern s32 func_8014891C(Unkstruct_801202A0 *a0);
-extern s32 guess_IsDownHeld(u8 *a0);
+extern s32 guess_IsDownHeld(Unkstruct_80126B58 *a0);
 extern s32 func_801489E8(Unkstruct_801202A0 *a0);
 extern s32 func_80148A48(Unkstruct_801202A0 *a0);
 extern void func_80153C18(void);
