@@ -2,9 +2,9 @@
  * exemplar src/ov_SC03_012/ov_SC03_012_jr_8017AE2C.c:4266 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0
  * rank 2 src/ov_SC03_094/ov_SC03_094_jr_8017BEBC.c:7608 rejected by type_census --check */
 void SHARED_FN(s32 a0) {
-    s32 s0 = a0;
+    Unkstruct_8011DB30 *s0 = a0;
     guess_AddVelocityToPos((void *)a0);
-    if (((s32 (*)(s32, void *))guess_StepPairSequence)(((Unkstruct_8011DB30 *)s0)->unk20.val, (void *)(s0 + 0x24)) != 0) {
-        ((void (*)(s32))func_801292C8)(s0);
+    if (((s32 (*)(s32, void *))guess_StepPairSequence)(s0->unk20.val, (void *)((u8 *)s0 + 0x24)) != 0) {
+        ((void (*)(void *))func_801292C8)(s0);
     }
 }

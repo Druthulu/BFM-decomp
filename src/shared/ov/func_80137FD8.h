@@ -1,6 +1,6 @@
 /* func_80137FD8 — shared body (overlay slot 0x80128158, h_exact 0efd6373). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_80137FD8(s32 a0, CVECTOR *a1, P_TAG *a2, s32 a3) {
+void func_80137FD8(struct S8013A0A4 *a0, CVECTOR *a1, P_TAG *a2, s32 a3) {
     s32 v;
     u16 h30;
     *(u8 *)((u8 *)a2 + 0x3) = 8;
@@ -17,15 +17,15 @@ void func_80137FD8(s32 a0, CVECTOR *a1, P_TAG *a2, s32 a3) {
     *(u8 *)((u8 *)a2 + 0x1C) = 0xFF;
     *(u8 *)((u8 *)a2 + 0x1D) = 0xFF;
     *(u8 *)((u8 *)a2 + 0x1E) = 0xFF;
-    h30 = *(u16 *)(a0 + 0x30);
+    h30 = a0->unk30;
     *(u16 *)((u8 *)a2 + 0x18) = h30;
     *(u16 *)((u8 *)a2 + 0x8) = h30;
-    if (*(u32 *)(a0 + 0x8) & 0x2000) {
-        v = (*(u16 *)(a0 + 0x30) + *(u16 *)(a0 + 0x34)) - 0xC;
+    if (*(u32 *)((u8 *)a0 + 0x8) & 0x2000) {
+        v = (a0->unk30 + a0->unk34.u) - 0xC;
         *(u16 *)((u8 *)a2 + 0x20) = v;
         *(u16 *)((u8 *)a2 + 0x10) = v;
     } else {
-        s32 w = *(u16 *)(a0 + 0x30) + *(u16 *)(a0 + 0x34);
+        s32 w = a0->unk30 + a0->unk34.u;
         *(u16 *)((u8 *)a2 + 0x20) = w;
         *(u16 *)((u8 *)a2 + 0x10) = w;
     }

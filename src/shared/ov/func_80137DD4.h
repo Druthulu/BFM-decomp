@@ -1,7 +1,7 @@
 /* func_80137DD4 — shared body (overlay slot 0x80128158, h_exact 9b03676a). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 func_80010A08(s32);
-extern void func_80137FD8(s32 a0, CVECTOR *a1, P_TAG *a2, s32 a3);
+extern void func_80137FD8(struct S8013A0A4 *a0, CVECTOR *a1, P_TAG *a2, s32 a3);
 void func_80137DD4(s32 ent, CVECTOR *arg, GsOT *work) {
     register s32 t __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
     s32 d, c, c1, sub, y;

@@ -885,7 +885,7 @@ extern s32 guess_OpenTextWindowWithFlags(s32 a0, s32 a1, s32 a2);
 
 
 extern void func_801377B4(s32 a0, s32 a1, s32 a2);
-extern void func_80139BE0(s32 a0);
+extern void func_80139BE0(struct S8013A0A4 *param_1);
 
 s32 aF801376E8(int a0, int a1) __asm__("guess_OpenTextWindowCenteredAt");
 

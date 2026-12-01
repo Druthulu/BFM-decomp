@@ -1506,7 +1506,7 @@ void func_80158F00(int param_1) {
 
 
 extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
-extern s32 guess_GetTextWindowResult(s32);
+extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
 extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern s32 func_80159464(void);
 extern void func_801594E8(s32, s32);

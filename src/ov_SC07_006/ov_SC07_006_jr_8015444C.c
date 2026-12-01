@@ -570,7 +570,7 @@ extern void func_80137DD4(s32 ent, CVECTOR *arg, GsOT *work);
 extern void func_80139680(s32 a0, u8 *a1);
 extern u16 D_800B99D8;
 extern int func_80137D08(int arg0, int arg1, short arg2);
-extern void func_80137FD8(s32 a0, CVECTOR *a1, P_TAG *a2, s32 a3);
+extern void func_80137FD8(struct S8013A0A4 *a0, CVECTOR *a1, P_TAG *a2, s32 a3);
 extern void func_80137DD4(s32 ent, CVECTOR *arg, GsOT *work);
 extern void func_801387B8(s32 arg0);
 extern void func_80138948(struct S8013A0A4 *a0);
@@ -582,7 +582,7 @@ extern s32 func_80139D04(s32 a0, s32 a1);
 extern s32 func_80138DE0(s32 a0, s32 a1, s32 a2);
 extern void func_80139B18(struct S8013A0A4 *a0);
 extern void func_80138AB4(s32 a0, s32 arg1);
-extern void func_80138C30(void *a0);
+extern void func_80138C30(struct S8013A0A4 *a0);
 extern void func_8013A9F8(s32 a0, s32 a1);
 extern void func_80138D58(s32 a0, u16 a1);
 extern s32 func_80014E80(s32 a0, s32 a1);
@@ -614,7 +614,7 @@ extern s32 guess_g_TextBoxes; // Names ledger: config/names.tsv guess_g_TextBoxe
 extern s32 *D_80126A30;
 extern void guess_CloseTextWindow0(void);
 extern s32 D_80126A3C;
-extern s32 guess_GetTextWindowResult(s32 a0);
+extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
 extern s32 D_80127520;
 extern void func_80139A34(s32 a0);
 extern s32 D_80127530[4];
@@ -1095,7 +1095,7 @@ extern u16 D_80126C92;
 extern u16 D_80126C94;
 extern s32 D_80126BA0;
 extern u8 D_80126BE0[];     /* identical to the decl DEFINE_func_80146128() already emits in this TU */
-extern u8 D_80126BE8[];
+extern SVECTOR D_80126BE8[];
 extern u16 D_80126BE0_hw __asm__("D_80126BE0");   /* halfword view of BE0 — see NEW IDIOM above */
 extern u16 D_80126BE2;
 extern u16 D_80126BE4;

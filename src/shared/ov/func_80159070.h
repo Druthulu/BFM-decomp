@@ -1,6 +1,6 @@
 /* func_80159070 — shared body (overlay slot 0x80128158, h_exact ed5b882c). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 guess_GetTextWindowResult(s32 a0);
+extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
 extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern s32 guess_OpenTextWindow(s32 a0);
 extern void guess_NextStep(void *a0);

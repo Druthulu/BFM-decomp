@@ -649,7 +649,7 @@ extern short D_80126A0A;
 extern s16 D_801269F4;
 extern int D_800A5E60;
 extern int func_80137D08(int arg0, int arg1, short arg2);
-extern void func_80137FD8(s32 a0, CVECTOR *a1, P_TAG *a2, s32 a3);
+extern void func_80137FD8(struct S8013A0A4 *a0, CVECTOR *a1, P_TAG *a2, s32 a3);
 
 /* func_801380E0 (ov_SC01_077_a, 438 ins, jtbl_801D81F0) — Phase 26 crack
  * Script-command interpreter: for(;;) fetch cmd byte, dispatch (>=0x20 -> extern

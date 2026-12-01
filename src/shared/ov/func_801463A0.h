@@ -22,7 +22,7 @@ void func_801463A0(void)
     extern s32 D_80126B9C;
     extern s32 D_80126BA0;
     extern u8 D_80126BE0[];     /* identical to the decl DEFINE_func_80146128() already emits in this TU */
-    extern u8 D_80126BE8[];
+    extern SVECTOR D_80126BE8[];
     extern u16 D_80126BE0_hw __asm__("D_80126BE0");   /* halfword view of BE0 — see NEW IDIOM above */
     extern u16 D_80126BE2;
     extern u16 D_80126BE4;

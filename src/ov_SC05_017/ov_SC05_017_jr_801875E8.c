@@ -1067,12 +1067,12 @@ extern int rand(void);
 extern s32 guess_OpenTextWindow(s32 a0);
 extern void func_80158F00(int param_1);
 extern u8 guess_g_StartPromptText[]; // Names ledger: config/names.tsv guess_g_StartPromptText
-extern s32 guess_GetTextWindowResult(s32);
+extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
 extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern s32 func_80159464(void);
 extern void func_801594E8(s32, s32);
 extern void func_80158FA4(s32 param_1);
-extern s32 guess_GetTextWindowResult(s32 a0);
+extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
 extern u8 D_80110C94[];
 extern u8 D_80110CD4[];
 extern void func_80159070(Unkstruct_80126B58 *a0);
@@ -2996,7 +2996,7 @@ extern void func_80137B80(void);
 extern s32 guess_OpenTextWindowCenteredAt(s32 a0, s32 a1);
 extern void guess_CloseTextWindow0(void);
 extern void func_80139A68(s32 a0, u16 a1);
-extern s32 guess_GetTextWindowResult(s32 a0);
+extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
 extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
 extern s32 func_8017ADE8(s32 a0);
 extern void func_80188478(void);
@@ -3248,7 +3248,7 @@ extern void func_80188478(void);
 extern void func_80137B80(void);
 extern s32 guess_OpenTextWindowCenteredAt(s32 a0, s32 a1);
 extern int func_8001AAA0(s32 arg0);
-extern s32 guess_GetTextWindowResult(s32 a0);
+extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
 void func_80187DEC(void)

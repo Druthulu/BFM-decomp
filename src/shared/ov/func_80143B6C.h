@@ -8,7 +8,7 @@ s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1) {
     s32 iVar1;
     iVar1 = guess_SpawnActor(0x1C, arg1, arg0);
     if (((iVar1 != 0) && (arg0->unk20.val != 0)) && (arg1 == 0)) {
-        *(s16*)(iVar1 + 0xFC) = *(u16*)(arg0->unk20.val + 0x12);
+        *(s16*)(iVar1 + 0xFC) = arg0->unk20.h->unk10.w.unk12.u;
     }
     return iVar1;
 }

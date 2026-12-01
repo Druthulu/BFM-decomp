@@ -1227,7 +1227,7 @@ extern s32 D_801E8B80;
 extern u8 guess_g_StartPromptText[]; // Names ledger: config/names.tsv guess_g_StartPromptText
 
 extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
-extern s32 guess_GetTextWindowResult(s32);
+extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
 extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern s32 func_80159464(void);
 extern void func_801594E8(s32, s32);

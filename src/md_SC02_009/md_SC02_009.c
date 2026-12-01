@@ -47,7 +47,7 @@ void func_801E4D14(s32 a0) {
 void func_801E4D7C(s32 *a0) {
     s32 *s0 = a0;
     extern void func_801E53E0(s32);
-    extern s32 guess_GetTextWindowResult(s32 a0);
+    extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
     extern void guess_CloseTextWindow(Unkstruct_801202A0 *a0);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void *a1);
     extern s32 D_801270C8;
@@ -80,7 +80,7 @@ void func_801E4DF0(Unkstruct_801202A0 *a0) {
 
 void func_801E4E58(void *a0) {
     extern void func_801E53E0(void *a0);
-    extern s32 guess_GetTextWindowResult(s32);
+    extern s32 guess_GetTextWindowResult(struct S8013A0A4 *);
     extern void guess_CloseTextWindow(Unkstruct_801202A0 *);
     extern s32 D_801270C8;
 
@@ -152,7 +152,7 @@ void func_801E4FC8(s32 a0) {
 void func_801E5030(s32 *a0) {
     s32 *s0 = a0;
     extern void func_801E53E0(s32);
-    extern s32 guess_GetTextWindowResult(s32 a0);
+    extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
     extern void guess_CloseTextWindow(Unkstruct_801202A0 *a0);
     extern s32 D_801270C8;
 
@@ -215,7 +215,7 @@ void func_801E514C(s32 a0) {
 
 void func_801E51C0(s32 a0) {
     extern void func_801E53E0(s32);
-    extern s32 guess_GetTextWindowResult(s32);
+    extern s32 guess_GetTextWindowResult(struct S8013A0A4 *);
     extern void guess_CloseTextWindow(Unkstruct_801202A0 *);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void *a1);
     extern void func_8017E454(void);
@@ -236,7 +236,7 @@ void func_801E51C0(s32 a0) {
 
 void func_801E5240(s32 a0) {
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void *a1);
-    extern s32 guess_GetTextWindowResult(s32);
+    extern s32 guess_GetTextWindowResult(struct S8013A0A4 *);
     extern void guess_CloseTextWindow(Unkstruct_801202A0 *);
     extern void D_801E5DB4;
 
@@ -380,7 +380,7 @@ void func_801E5518(s32 a0) {
 void func_801E5580(s32 *a0) {
     Unkstruct_801202A0 *s0 = a0;
     extern void func_801E590C(void *a0);
-    extern s32 guess_GetTextWindowResult(s32 a0);
+    extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
     extern void guess_CloseTextWindow(Unkstruct_801202A0 *a0);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void *a1);
     extern s32 D_801270C8;
@@ -416,7 +416,7 @@ void func_801E55F4(s32 a0) {
 void func_801E5664(s32 *a0) {
     Unkstruct_801202A0 *s0 = a0;
     extern void func_801E590C(void *a0);
-    extern s32 guess_GetTextWindowResult(s32 a0);
+    extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
     extern void guess_CloseTextWindow(Unkstruct_801202A0 *a0);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void *a1);
     extern s32 D_801270C8;
@@ -452,7 +452,7 @@ void func_801E56D8(s32 a0) {
 void func_801E5748(s32 *a0) {
     Unkstruct_801202A0 *s0 = a0;
     extern void func_801E590C(void *a0);
-    extern s32 guess_GetTextWindowResult(s32 a0);
+    extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
     extern void guess_CloseTextWindow(Unkstruct_801202A0 *a0);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void *a1);
     extern s32 D_801270C8;
