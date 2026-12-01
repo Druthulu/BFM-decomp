@@ -6,5 +6,5 @@ void func_8014A380(Unkstruct_80126B58 *a0, s32 a1) {
     s16 buf[4];
     guess_CopyVec3HighHalves((u8 *)a0 + 4, (s32 *)buf);
     buf[3] = 0;
-    guess_PostActorEvent(a1, 0x1F, 0, buf, *(s16 *)(a0->unk20.val + 0x12));
+    guess_PostActorEvent(a1, 0x1F, 0, buf, a0->unk20.h->unk10.w.unk12.s);
 }

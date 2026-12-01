@@ -5,7 +5,7 @@ s32 func_8014A454(Unkstruct_80126B58 *a0) {
     s32 v0;
     if (a0->unk3C & 0x4000) {
         v0 = (s16)func_80012A60(a0->unk42.s,
-                                (*(u16 *)(a0->unk20.val + 0x12) + 0x800) & 0xFFF);
+                                (a0->unk20.h->unk10.w.unk12.u + 0x800) & 0xFFF);
         if (v0 < 0x2AA) {
             return 1;
         }

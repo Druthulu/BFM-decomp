@@ -3283,7 +3283,7 @@ extern s32 func_8018BCEC(void *a0);
 extern u8 D_8019681C[];
 extern u8 D_80196828[];
 extern void func_8018BD14(s32 param_1);
-extern void func_8018BD90(s32 a0);
+extern void func_8018BD90(Unkstruct_8011DB30 *a0);
 extern u8 D_801E4918;
 extern u8 D_801E491C;
 extern u8 D_801E2F50;

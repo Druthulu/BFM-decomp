@@ -665,7 +665,7 @@ extern void func_80138AB4(s32 a0, s32 arg1);
 extern void (*D_8018D818[])(void);
 extern void func_80138C30(struct S8013A0A4 *a0);
 extern void func_8013A9F8(s32 a0, s32 a1);
-extern void func_80138D58(s32 a0, u16 a1);
+extern void func_80138D58(struct S8013A0A4 *a0, u16 a1);
 extern s32 func_80014E80(s32 a0, s32 a1);
 extern s32 func_8013914C(s32 a0, DVECTOR *a1);
 extern void func_800599B8(u16 *);

@@ -662,7 +662,7 @@ extern void func_80138C30(struct S8013A0A4 *a0);
 extern void func_80139BE0(struct S8013A0A4 *param_1);
 extern s32 func_80138C60(s32 arg0, s32 arg1);
 extern void func_8013A9F8(s32 a0, s32 a1);
-extern void func_80138D58(s32 a0, u16 a1);
+extern void func_80138D58(struct S8013A0A4 *a0, u16 a1);
 extern s32 func_80014E80(s32 a0, s32 a1);
 extern s32 func_80138ED0(u8 *param_1, u32 param_2, u8 *param_3);
 extern s32 func_8013914C(s32 a0, DVECTOR *a1);
