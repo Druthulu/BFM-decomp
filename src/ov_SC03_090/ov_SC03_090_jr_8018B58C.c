@@ -2877,7 +2877,7 @@ extern s32 func_80153BD8(s32);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8018A218(s32 a0);
 extern void func_8018A260(int param_1);
-extern void func_8018A288(s32 a0);
+extern void func_8018A288(Unkstruct_801202A0 *a0);
 extern void func_8018A2D4(s32 param_1);
 extern void func_8018A3C0(s32 a0);
 extern void func_8018A444(s32 a0);

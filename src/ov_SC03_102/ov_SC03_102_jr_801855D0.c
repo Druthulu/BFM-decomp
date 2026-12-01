@@ -2801,7 +2801,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_801851B8(s32 a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80185200(int param_1);
-extern void func_80185228(s32 a0);
+extern void func_80185228(Unkstruct_801202A0 *a0);
 extern void func_80185274(s32 param_1);
 extern void func_80185360(s32 a0);
 extern void func_801853E4(s32 a0);

@@ -7761,7 +7761,7 @@ void func_8018325C(s32 a0, void *a1, void *a2)
 }
 
 
-extern void func_80133298(s32 *arg);
+extern void func_80133298(Unkstruct_801202A0 *a0);
 
 void func_80183338(void *a0) {
     extern void (*D_8018C69C[])(void *);

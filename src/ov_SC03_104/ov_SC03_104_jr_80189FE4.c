@@ -2877,7 +2877,7 @@ extern s32 func_80153BD8(s32);
 extern void func_80189BCC(s32 a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80189C14(int param_1);
-extern void func_80189C3C(s32 a0);
+extern void func_80189C3C(Unkstruct_801202A0 *a0);
 extern void func_80189C88(s32 param_1);
 extern void func_80189D74(s32 a0);
 extern void func_80189DF8(s32 a0);

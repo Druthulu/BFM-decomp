@@ -570,7 +570,7 @@ extern void func_801330E0(void * param_1, s16 * param_2, int param_3);
 extern void func_80133060(u8 *a0, s32 *a1, s32 a2);
 extern void func_801330E0(void * param_1, s16 * param_2, int param_3);
 extern void func_8013339C(s16 *a0, s16 *a1);
-extern void func_80133298(s32 *a0);
+extern void func_80133298(Unkstruct_801202A0 *a0);
 extern void func_8013339C(short *param_1, short *param_2);
 extern s32 func_8013361C(Unkstruct_80135EB0 *a0, Unkstruct_80135EB0 *a1, SVECTOR *a2, SVECTOR *a3);
 extern void guess_RelocateHeaderOffsets(s32 a0);

@@ -13272,7 +13272,7 @@ void func_8018C310(void *a0)
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern void func_80133298(s32 *a0);
+extern void func_80133298(Unkstruct_801202A0 *a0);
 extern s32 func_8018985C(void *a0, void *a1);
 extern s32 D_80194818;
 
