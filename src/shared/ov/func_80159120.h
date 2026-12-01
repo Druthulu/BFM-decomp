@@ -21,10 +21,10 @@ extern u8 guess_g_StartPromptText[]; // Names ledger: config/names.tsv guess_g_S
 void func_80159120(Unkstruct_80126B58 *a0) {
     s32 r;
     s32 v1;
-    s32 base;
+    RenderHead *base;
     guess_GetStoryProgress();
-    base = a0->unk20.val;
-    *(u16 *)(base + 0x12) = (*(u16 *)(base + 0x12) + 0x16) & 0xFFF;
+    base = a0->unk20.h;
+    base->unk10.w.unk12.u = (base->unk10.w.unk12.u + 0x16) & 0xFFF;
     r = guess_GetTextWindowResult(a0->unk198);
     if (r == 0) {
         return;

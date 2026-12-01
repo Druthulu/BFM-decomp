@@ -2110,7 +2110,7 @@ extern s32 func_80159404(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80158C40(s32 *a0);
 extern void func_80158CD8(Unkstruct_80126B58 *a0);
 extern s32 func_80159434(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_80158D60(s32 a0);
+extern void func_80158D60(Unkstruct_80126B58 *a0);
 extern M2C_UNK D_800D5904;
 extern void func_80158E24(s32 *a0);
 extern int rand(void);

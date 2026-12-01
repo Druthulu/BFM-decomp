@@ -7,12 +7,12 @@ extern void guess_NextStep(void *a0);
 extern u8 D_80110C94[];
 extern u8 D_80110CD4[];
 void func_80159070(Unkstruct_80126B58 *a0) {
-    s32 obj;
+    RenderHead *obj;
     s32 r;
     s32 v;
     u8 *tbl;
-    obj = a0->unk20.val;
-    *(u16 *)(obj + 0x12) = (*(u16 *)(obj + 0x12) + 0x16) & 0xFFF;
+    obj = a0->unk20.h;
+    obj->unk10.w.unk12.u = (obj->unk10.w.unk12.u + 0x16) & 0xFFF;
     r = guess_GetTextWindowResult(a0->unk198);
     a0->unk244.s = r;
     if ((s16)r != 0) {

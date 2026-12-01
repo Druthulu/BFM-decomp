@@ -6,12 +6,12 @@ void func_80143D28(Unkstruct_801202A0 *param_1) {
     s32 iVar2 = *(s32 *)((u8 *)param_1 + 0x64); /* $s1 */
     MatEntry *p = &D_80180420[param_1->unk70.s];
     u16 uVar5 = p->f8;
-    s32 iVar3 = param_1->unk20.val;
+    RenderHead *iVar3 = param_1->unk20.h;
     s32 sVar4;
     s32 iVar1;
 
-    *(s16 *)(iVar3 + 0x14) = uVar5;
-    *(u16 *)(iVar3 + 0x12) = *(u16 *)(iVar3 + 0x12) + p->fa;
+    iVar3->unk10.w.unk14.s = uVar5;
+    iVar3->unk10.w.unk12.u = iVar3->unk10.w.unk12.u + p->fa;
     sVar4 = 0x1000;
     ((void (*)(void *, void *, void *))ApplyMatrixSV)((void *)(param_1->unk20.val + 0x34), p, (void *)((u8 *)param_1 + 0x50));
 
@@ -31,7 +31,7 @@ void func_80143D28(Unkstruct_801202A0 *param_1) {
     if (0x73 < iVar1) {
         sVar4 = (0x78 - iVar1) << 10;
     }
-    *(s16 *)(iVar3 + 0x18) = *(s16 *)(iVar3 + 0x1a) = *(s16 *)(iVar3 + 0x1c) = sVar4;
+    iVar3->unk18.w.unk18.s = iVar3->unk18.w.unk1A.s = iVar3->unk18.w.unk1C.s = sVar4;
 
     if (guess_TickWaitTimer(param_1)) {
         guess_FreeActor((void *)param_1);

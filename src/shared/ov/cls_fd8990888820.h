@@ -2,17 +2,17 @@
 void SHARED_FN(Unkstruct_8011DB30 *arg0) {
 
     extern u8 D_800D387C[];
-    s32 iVar1;
+    Unkstruct_800B5BD8 *iVar1;
 
-    iVar1 = arg0->unk20.val;
-    ((void (*)(s32, s32, s32, s32))func_8001CC3C)(iVar1, (s32)&D_800D387C, 0x270, 0x120);
-    ((Unkstruct_800B5BD8 *)iVar1)->head.unk24.b.unk27.u = 0x9C;
-    ((Unkstruct_800B5BD8 *)iVar1)->head.unk18.w.unk1A.u = 0x7000;
-    ((Unkstruct_800B5BD8 *)iVar1)->head.unk18.w.unk18.u = 0x7000;
-    ((Unkstruct_800B5BD8 *)iVar1)->head.unk24.b.unk26 = 0x90;
-    ((Unkstruct_800B5BD8 *)iVar1)->head.unk24.b.unk25.u = 0x90;
-    ((Unkstruct_800B5BD8 *)iVar1)->head.unk24.b.unk24.u = 0x90;
-    ((Unkstruct_800B5BD8 *)iVar1)->head.unk4.u = ((Unkstruct_800B5BD8 *)iVar1)->head.unk4.u | 0x50000000;
+    iVar1 = arg0->unk20.spr;
+    ((void (*)(void *, s32, s32, s32))func_8001CC3C)(iVar1, (s32)&D_800D387C, 0x270, 0x120);
+    iVar1->head.unk24.b.unk27.u = 0x9C;
+    iVar1->head.unk18.w.unk1A.u = 0x7000;
+    iVar1->head.unk18.w.unk18.u = 0x7000;
+    iVar1->head.unk24.b.unk26 = 0x90;
+    iVar1->head.unk24.b.unk25.u = 0x90;
+    iVar1->head.unk24.b.unk24.u = 0x90;
+    iVar1->head.unk4.u = iVar1->head.unk4.u | 0x50000000;
     arg0->unk2C.i.lo.s = 0x20;
     arg0->unk2.s += 1;
 }
