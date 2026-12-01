@@ -67,7 +67,7 @@
     },
     ".claude/skills/pa-planning/SKILL.md": {
       "base": null,
-      "sha": "e177b44ff4287140a710be134d944f27803cb5132520164d6632e334ec16cd76",
+      "sha": "f688e55d3e46ea089d748795eeb1df7bfc5578c7bdf04c74fb4f69bbb22f70c9",
       "user": null
     },
     ".claude/skills/project-architect/SKILL.md": {
@@ -267,7 +267,7 @@
     },
     "tools/pa3_update.py": {
       "base": null,
-      "sha": "09ec6c51ce47c60e1d7df60da305428b08b40db117ddec2519148300336c5de3",
+      "sha": "2fc4d4fb1eaedd82f3f0c16c45d32e03c41dd1abb22e37bdd3ffde84053cf648",
       "user": null
     },
     "tools/pa_bugreport.py": {
@@ -277,7 +277,7 @@
     },
     "tools/pa_ext.py": {
       "base": null,
-      "sha": "c32a5b3972ea97ee095a3433aab94fec06d4c00c444e322f7fd77b688afb3378",
+      "sha": "5a83e90c9f3ef4814ddf938c5f1ec3b162a7e0f855c5f07309c161fe06737af7",
       "user": null
     },
     "tools/phaseend_index.py": {
@@ -337,9 +337,9 @@
     }
   },
   "format": 1,
-  "git": "6d8b66e1",
-  "installed": "2026-11-29T08:21:50Z",
+  "git": "668745ef",
+  "installed": "2026-12-01T19:02:04Z",
   "package": null,
-  "phase": "3.33.3",
-  "upstream_version": "3.33.3"
+  "phase": "3.33.4",
+  "upstream_version": "3.33.4"
 }
