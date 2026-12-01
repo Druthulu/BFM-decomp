@@ -542,7 +542,7 @@ extern void func_801320D0(void);
 extern void guess_InitModelObject(int, int);
 extern int D_8017EFF4;
 extern void func_801320D8(int param_1);
-extern s32 func_80132144(s32 param_1);
+extern s32 func_80132144(Unkstruct_801202A0 *param_1);
 extern int D_8017F014;
 extern void func_801321B0(int param_1);
 extern int D_8017F024;
@@ -722,7 +722,7 @@ extern void (*D_8017F0C8[])(void);
 #include "../shared/ov/func_80138C30.h"
 
 
-extern void func_80139BE0(s32);
+extern void func_80139BE0(struct S8013A0A4 *param_1);
 
 #include "../shared/ov/func_80138C60__2c7bdced.h"
 

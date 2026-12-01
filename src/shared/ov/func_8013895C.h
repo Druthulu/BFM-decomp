@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 D_80127524;
 extern s16 func_80138DB8(s32 a0, u8 a1, s32 a2);
-extern void func_80138B88(s32 a0);
+extern void func_80138B88(struct S8013A0A4 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 void func_8013895C(s32 a0) {
     if ((s32)D_80127524 == a0 || (*(s32 *)(a0 + 8) & 0x2000)) {

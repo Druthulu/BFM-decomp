@@ -558,7 +558,7 @@ extern void func_801320D0(void);
 extern void guess_InitModelObject(int, int);
 extern int D_8017EFF4;
 extern void func_801320D8(int param_1);
-extern s32 func_80132144(s32 param_1);
+extern s32 func_80132144(Unkstruct_801202A0 *param_1);
 extern int D_8017F014;
 extern void func_801321B0(int param_1);
 extern int D_8017F024;
@@ -958,7 +958,7 @@ extern s32 guess_OpenTextWindowWithFlags(s32 a0, s32 a1, s32 a2);
 
 
 extern void func_801377B4(s32 a0, s32 a1, s32 a2);
-extern void func_80139BE0(s32 a0);
+extern void func_80139BE0(struct S8013A0A4 *param_1);
 
 s32 aF801376E8(int a0, int a1) __asm__("guess_OpenTextWindowCenteredAt");
 

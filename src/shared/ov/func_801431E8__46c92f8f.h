@@ -6,7 +6,7 @@ void func_801431E8(s32 param_1) {
     u16 uVar2;
     s16 sVar4;
 
-    s32 d;
+    Unkstruct_8001C9D0 *d;
     memcpy(buf, &D_8018DE84, 4);
     iVar5 = ((s32 (*)(void))guess_AllocModelObject)();
     d = iVar5;
@@ -14,13 +14,13 @@ void func_801431E8(s32 param_1) {
     if (iVar5 == 0) {
         ((void (*)(s32))guess_FreeActorDuringSpawn)(param_1);
     } else {
-        ((void (*)(s32, void *))func_8001CA88)(d, &D_8018E7C8);
+        ((void (*)(void *, void *))func_8001CA88)(d, &D_8018E7C8);
         uVar2 = *(u16 *)(param_1 + 0x70);
-        *(s16 *)(d + 0x76) = -0x10;
+        d->unk74.w.unk76 = -0x10;
         sVar4 = (uVar2 & 0xf) * 0x600 + 0xc00;
-        *(s16 *)(d + 0x1a) = sVar4;
-        *(s16 *)(d + 0x18) = sVar4;
-        *(u32 *)(d + 4) = *(u32 *)(d + 4) | 0x50000000;
+        *(s16 *)((u8 *)d + 0x1a) = sVar4;
+        *(s16 *)((u8 *)d + 0x18) = sVar4;
+        *(u32 *)((u8 *)d + 4) = *(u32 *)((u8 *)d + 4) | 0x50000000;
         if (func_8012E504(param_1, 0x33) == 0) {
             *(s16 *)(param_1 + 0xfc) = 1;
             guess_BuildCircle12Points(&D_8018E7C8, 0x10);

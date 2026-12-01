@@ -558,7 +558,7 @@ extern void func_801320D0(void);
 extern void guess_InitModelObject(int, int);
 extern int D_8017EFF4;
 extern void func_801320D8(int param_1);
-extern s32 func_80132144(s32 param_1);
+extern s32 func_80132144(Unkstruct_801202A0 *param_1);
 extern int D_8017F014;
 extern void func_801321B0(int param_1);
 extern int D_8017F024;

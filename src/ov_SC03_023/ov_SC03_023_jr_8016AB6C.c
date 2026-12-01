@@ -1767,7 +1767,7 @@ extern void func_80169F00(void *a0);
 extern char D_80181F78[];
 extern char D_80181F38[];
 extern void func_80169F3C(int param_1);
-extern void guess_StepPairSequenceAndFree(s32 a0);
+extern void guess_StepPairSequenceAndFree(Unkstruct_8011D030 *a0);
 extern void (*D_80182000[])(void);
 extern void func_8016A020(void *a0);
 extern void func_8016A05C(void *a0);

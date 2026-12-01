@@ -3,7 +3,7 @@
 extern void func_8013B274(s32 a0, s32 a1, void *a2);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 D_800A651C;
-void func_8013B204(s32 a0, s32 a1)
+void func_8013B204(struct S8013A0A4 *a0, s32 a1)
 {
     void *a2;
     s32 idx;
@@ -17,7 +17,7 @@ void func_8013B204(s32 a0, s32 a1)
     a2 = (u8 *)a2 + 8;
     idx = (u16)guess_g_DoubleBufferIndex;
     func_8013B274(
-        (&D_800A651C)[idx * 5] + ((u16)(*(u16 *)((u8 *)a0 + 0x1A)) << 2),
-        *(s16 *)((u8 *)a0 + 0x1C),
+        (&D_800A651C)[idx * 5] + ((u16)(a0->unk1A) << 2),
+        a0->unk1C,
         a2);
 }

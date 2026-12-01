@@ -6,8 +6,8 @@
 /* guess_StepPairSequenceAndFree (0x80169FE0, md_MAIN_013 0x800CB7F0), guess_StepPairSequenceAndFree_2 (0x8016DEE0): steps the pair sequence at a0 +0x24 (table +0x20) with guess_StepPairSequence and frees a0 (guess_FreeSmallObject) when it ends
  * Confidence medium, xref chain: if (guess_StepPairSequence(+0x20, a0 + 0x24) != 0) guess_FreeSmallObject(a0)
  * Names ledger: config/names.tsv guess_StepPairSequenceAndFree, guess_StepPairSequenceAndFree_2 */
-void SHARED_FN(s32 a0) {
-    if (((s32 (*)(void *, void *))guess_StepPairSequence)(((Unkstruct_8011D030 *)a0)->unk20, (void *)(a0 + 0x24)) != 0) {
-        ((void (*)(s32))guess_FreeSmallObject)(a0);
+void SHARED_FN(Unkstruct_8011D030 *a0) {
+    if (((s32 (*)(void *, void *))guess_StepPairSequence)(a0->unk20, (void *)((u8 *)a0 + 0x24)) != 0) {
+        ((void (*)(void *))guess_FreeSmallObject)(a0);
     }
 }
