@@ -7,7 +7,7 @@ extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern s32 guess_CallActorEventHandler(int);
 void func_8012F968(Unkstruct_801202A0 *param_1) {
     s32 iVar3;
-    s32 iVar2;
+    RenderHead *iVar2;
     u32 uVar4;
     struct { s16 a; s16 b; s16 c; } sp;
     iVar3 = guess_g_ActiveCamera;
@@ -16,13 +16,13 @@ void func_8012F968(Unkstruct_801202A0 *param_1) {
         sp.a = *(s32 *)(iVar3 + 0x5c);
         sp.b = *(s32 *)(iVar3 + 0x60);
         sp.c = *(s32 *)(iVar3 + 0x64);
-        iVar2 = param_1->unk20.val;
+        iVar2 = param_1->unk20.h;
         param_1->unk5C.s = 0;
         param_1->unk50.w.unk54.s = 0;
         param_1->unk50.w.unk52.s = 0;
         param_1->unk50.w.unk50.s = 0;
-        *(s16 *)(iVar2 + 0x14) = 0;
-        *(s16 *)(iVar2 + 0x10) = 0;
+        iVar2->unk10.w.unk14.s = 0;
+        iVar2->unk10.w.unk10.s = 0;
         *(s16 *)(param_1->unk20.val + 0x12) = ((s16 (*)(s32, s32))guess_YawToPoint)((u8 *)param_1 + 4, (s32)&sp);
         param_1->unk1C.s = 0x2d;
         if (param_1->unk58.u != 0) {
