@@ -10,5 +10,5 @@ void func_801553C0(Unkstruct_80126B58 *a0) {
     } else {
         *flags = *flags | 0x10000000;
     }
-    func_8001D150(*(s32 *)(a0->unk20.val + 0x24), 0x15);
+    func_8001D150(a0->unk20.h->unk24.w, 0x15);
 }

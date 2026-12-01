@@ -24,7 +24,7 @@ s32 func_80154358(Unkstruct_80126B58 *arg0)
     temp_s2 = arg0->unkB4.val;
     temp_s3 = arg0->unkB8.u;
     temp_s1 = arg0->unkBA;
-    temp_s4 = *(s32 *)(arg0->unk20.val + 0x20);
+    temp_s4 = arg0->unk20.h->unk20.s;
     func_8015444C(arg0, &sp10, &sp14, &sp18);
     v1 = arg0->unk20.h;
     arg0->unkB4.val = temp_s2;
