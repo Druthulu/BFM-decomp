@@ -8,12 +8,12 @@ extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
 extern void func_80155440(Unkstruct_80126B58 *a0);
 extern u8 guess_g_RumblePatternFade[]; // Names ledger: config/names.tsv guess_g_RumblePatternFade
-void func_801530E4(s32 arg0)
+void func_801530E4(Unkstruct_80126B58 *arg0)
 {
     guess_StartPadVibration(&guess_g_RumblePatternFade);
     func_80149020(arg0);
     func_801472C8(arg0);
-    M2C_FIELD(arg0, s8 *, 0xDE) = 0x40;
+    arg0->unkDE.s = 0x40;
     guess_ClearStoodOnActor(arg0);
     guess_ClearTiltVectors(arg0);
     func_80155440(arg0);

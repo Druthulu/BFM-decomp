@@ -1880,11 +1880,11 @@ extern void guess_EaseToSavedPosThenNextStep_3(s32 a0);
 extern void func_80152FBC(s32 a0);
 extern void func_80152F44(Unkstruct_80126B58 *a0);
 extern void func_80153060(void *a0);
-extern void func_801530E4(s32 a0);
+extern void func_801530E4(Unkstruct_80126B58 *arg0);
 extern void func_8015309C(s32 a0);
 extern void func_80155440(Unkstruct_80126B58 *a0);
 extern u8 guess_g_RumblePatternFade[]; // Names ledger: config/names.tsv guess_g_RumblePatternFade
-extern void func_801530E4(s32 arg0);
+extern void func_801530E4(Unkstruct_80126B58 *arg0);
 extern void func_80153150(Unkstruct_80126B58 *a0);
 extern void guess_EaseToSavedPosThenNextStep_4(s32 a0);
 extern void func_8015327C(s32 a0);
