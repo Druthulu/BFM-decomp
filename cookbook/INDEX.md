@@ -1150,3 +1150,4 @@ C0697 | type_census single-core stretch: memoize argcheck resolvers, fork the pe
 C0698 | Rung-T plan phase: include graph built pre-fork; wide plan jobs concurrent by MemAvailable | restruct,rung-T,plan,memory,fork,includers,speed,t22 | 2026-11-28 | 3.45/T22 | P3.45 T22.c15
 C0699 | Rung-T engine gaps from the shared judges: fn-ptr slots, tag-only types, local arrays, union holders | restruct,rung-T,typing,judgment,fnptr,union,shared-body,t22 | 2026-11-29 | 3.45/T22 | P3.45 T22.j5-j8, T22.c16
 C0700 | Rung-T passes on judged rows: casts_C/untypeable/P rises, member-insert cites, solo-unit chunking | restruct,rung-T,typing,gate,ratchet,casts,chunking,t22 | 2026-12-01 | 3.45/T22 | P3.45 T22.c17
+C0701 | Rung-T arg-int slots: callee first, no new cast on game callees; library word APIs by splat segment | restruct,rung-T,typing,callee,cast,sdk,t22 | 2026-12-01 | 3.45/T22 | P3.45 T22.j10, T22.c19
