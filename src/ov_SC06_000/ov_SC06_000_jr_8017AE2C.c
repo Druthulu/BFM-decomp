@@ -4248,7 +4248,7 @@ extern u8 D_801AE66E;
 void func_8017D890(void *arg0, void *a1) {
     s16 var;
 
-    a1 = ((Unkstruct_8017D890_4 *)arg0)->unk20;
+    a1 = (void *)((Unkstruct_8017D890_4 *)arg0)->unk20;
     var = ((Unkstruct_8017D890_3 *)a1)->head.unk18.w.unk1A.u + 0x200;
     ((Unkstruct_8017D890_3 *)a1)->head.unk18.w.unk1A.u = var;
     ((Unkstruct_8017D890_3 *)a1)->head.unk18.w.unk18.u = var;

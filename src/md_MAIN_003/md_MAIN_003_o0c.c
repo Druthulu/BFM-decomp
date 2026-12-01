@@ -99,7 +99,7 @@ extern u8 D_800AF680;
 extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_800AA60C[];
 
-extern u32 D_800EC8B4;
+extern PrimTag D_800EC8B4;
 extern u8  D_800EC8B7;
 extern u32 D_800EC8B8;
 extern u8  D_800EC8BC;
@@ -114,7 +114,7 @@ extern s16 D_800EC8C6;
 extern s16 D_800EC8C8;
 extern s16 D_800EC8CA;
 
-extern u32 D_800EC8CC;
+extern PrimTag D_800EC8CC;
 extern u8  D_800EC8CF;
 extern u32 D_800EC8D0;
 extern u8  D_800EC8D4;
@@ -131,7 +131,7 @@ extern s16 D_800EC8E2;
 
 extern s16 D_800EC894;
 
-extern u32 D_800EC944;
+extern PrimTag D_800EC944;
 extern u8  D_800EC947;
 extern u32 D_800EC948;
 extern u8  D_800EC94C;
@@ -146,7 +146,7 @@ extern s16 D_800EC956;
 extern s16 D_800EC958;
 extern s16 D_800EC95A;
 
-extern u32 D_800EC98C;
+extern PrimTag D_800EC98C;
 extern u8  D_800EC98F;
 extern u32 D_800EC990;
 extern u8  D_800EC994;
@@ -208,7 +208,7 @@ void func_800D0D6C(void) {
     D_800EC95A = 0x3C;
     D_800EC956 = 0x7A00;
 
-    ((PrimTag *)&D_800EC944)->b.addr =
+    D_800EC944.b.addr =
         ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
     ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
         (u32)&D_800EC944;
@@ -228,17 +228,17 @@ void func_800D0D6C(void) {
     D_800EC9A2 = 0x14;
     D_800EC99E = 0x7A00;
 
-    ((PrimTag *)&D_800EC98C)->b.addr =
+    D_800EC98C.b.addr =
         ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
     ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
         (u32)&D_800EC98C;
 
-    ((PrimTag *)&D_800EC8CC)->b.addr =
+    D_800EC8CC.b.addr =
         ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
     ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
         (u32)&D_800EC8CC;
 
-    ((PrimTag *)&D_800EC8B4)->b.addr =
+    D_800EC8B4.b.addr =
         ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
     ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
         (u32)&D_800EC8B4;

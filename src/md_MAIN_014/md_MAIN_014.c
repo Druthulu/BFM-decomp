@@ -10,11 +10,11 @@ void func_800CAE0C(void) {
 
 
 
-void func_800CAE34(void *a0) {
+void func_800CAE34(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CB5BC[])(void);
-    ((Unkstruct_800CAE34 *)a0)->unk44.u |= 8;
-    D_800CB5BC[((Unkstruct_800CAE34 *)a0)->unk197]();
+    a0->unk44.u |= 8;
+    D_800CB5BC[a0->unk197]();
 }
 
 
@@ -52,16 +52,16 @@ void func_800CAF4C(void) {
 
 
 
-void func_800CAF54(void *a0) {
+void func_800CAF54(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CB5DC[])(void);
-    D_800CB5DC[((Unkstruct_80126B58 *)a0)->unk2.u]();
+    D_800CB5DC[a0->unk2.u]();
 }
 
 
 #include "common.h"
 
-void func_800CAF90(void *a0) {
+void func_800CAF90(Unkstruct_8011D030 *a0) {
     extern void func_80017DC4(void *a0, void *a1);
     extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
     extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
@@ -84,7 +84,7 @@ void func_800CAF90(void *a0) {
     s8 last;
     s16 i;
 
-    fld = ((Unkstruct_8011D030 *)a0)->unk28.u;
+    fld = a0->unk28.u;
     vecA[2] = fld;
     vecA[1] = fld;
     vecA[0] = fld;
@@ -105,7 +105,7 @@ void func_800CAF90(void *a0) {
     ((Src_80016C28 *)info)->unk0.v0.v[2].vz = 0;
     ((Src_80016C28 *)info)->unk0.v0.v[0].vz = 0;
 
-    fld2 = ((Unkstruct_8011D030 *)a0)->unk28.u;
+    fld2 = a0->unk28.u;
 
     ((Src_80016C28 *)info)->unk20.v0.unk24.v1.unk1 = 0;
     ((Src_80016C28 *)info)->unk20.v0.unk20.v1.unk2 = 0;
@@ -146,7 +146,7 @@ void func_800CAF90(void *a0) {
 void func_800CB164(void *a0) {
     extern u8 D_80078EC1;
     extern s32 guess_FreeSmallObject(u8 *a0);
-    extern void func_800CAF90(void *a0);
+    extern void func_800CAF90(Unkstruct_8011D030 *a0);
 
     s32 src;
     s32 obj;
@@ -179,7 +179,7 @@ void func_800CB164(void *a0) {
 void func_800CB254(void *a0) {
     extern u8 D_80078EC1;
     extern s32 guess_FreeSmallObject(u8 *a0);
-    extern void func_800CAF90(void *a0);
+    extern void func_800CAF90(Unkstruct_8011D030 *a0);
     s32 a1;
     s32 n;
     s32 m;
@@ -214,7 +214,7 @@ void func_800CB254(void *a0) {
 void func_800CB358(void *param_1) {
     extern u8 D_80078EC1;
     extern s32 guess_FreeSmallObject(u8 *a0);
-    extern void func_800CAF90(void *a0);
+    extern void func_800CAF90(Unkstruct_8011D030 *a0);
     s32 iVar2;
     s32 cnt;
 
@@ -250,7 +250,7 @@ LAB_800CB454:
 
 void func_800CB470(void *a0) {
     extern u8 D_80078EC1;
-    extern void func_800CAF90(void *);
+    extern void func_800CAF90(Unkstruct_8011D030 *a0);
     extern s32 guess_FreeSmallObject(u8 *a0);
     u16 uVar1;
 
@@ -270,7 +270,7 @@ void func_800CB470(void *a0) {
 
 
 
-extern void func_800CAF90(void *a0);
+extern void func_800CAF90(Unkstruct_8011D030 *a0);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern u8 D_80078EC1;

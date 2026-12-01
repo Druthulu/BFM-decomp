@@ -468,7 +468,7 @@ extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 
 void func_800CB8A4(s32 a0) {
     s32 s1;
     s32 v;
-    s1 = ((Unkstruct_8011D030 *)a0)->unk20;
+    s1 = (s32)((Unkstruct_8011D030 *)a0)->unk20;
     func_800CBAA4(a0);
     v = ((Unkstruct_8011D030 *)a0)->unk1C.s - 1;
     ((Unkstruct_8011D030 *)a0)->unk1C.s = v;

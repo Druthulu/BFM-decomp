@@ -499,7 +499,7 @@ s32 param_1;
     s32 node;
 
     p = param_1;
-    node = ((Unkstruct_8011D030 *)p)->unk20;
+    node = (void *)((Unkstruct_8011D030 *)p)->unk20;
     ((void (*)(s32))func_800CBC10)(param_1);
     guess_StepPairSequence(node, (s32 *)(p + 0x24));
     *(u8 *)(node + 0x27) = ((Unkstruct_8011D030 *)p)->unk28.b - 0x70;

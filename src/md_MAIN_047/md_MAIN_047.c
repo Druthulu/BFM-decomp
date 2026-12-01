@@ -244,7 +244,7 @@ void func_800CD314(void *arg0) {
 
     s0 = (s32)arg0;
     cnt = ((Unkstruct_8011D030 *)s0)->unk1C.s;
-    p = ((Unkstruct_8011D030 *)s0)->unk20;
+    p = (s32)((Unkstruct_8011D030 *)s0)->unk20;
 
     if (cnt < 0x20) {
         if ((cnt & 7) == 0) {

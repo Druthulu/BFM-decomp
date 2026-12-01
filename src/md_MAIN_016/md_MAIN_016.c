@@ -10,11 +10,11 @@ void func_800CAE0C(void) {
 
 
 
-void func_800CAE34(void *a0) {
+void func_800CAE34(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CB51C[])(void);
-    ((Unkstruct_800CAE34 *)a0)->unk44.u |= 8;
-    D_800CB51C[((Unkstruct_800CAE34 *)a0)->unk197]();
+    a0->unk44.u |= 8;
+    D_800CB51C[a0->unk197]();
 }
 
 
@@ -229,15 +229,15 @@ void func_800CB304(s32 arg0) {
 }
 
 
-void func_800CB400(void *a0)
+void func_800CB400(Unkstruct_8011D030 *a0)
 {
     extern void func_800CAF84(void);
     s16 var;
 
-    var = ((Unkstruct_8011D030 *)a0)->unk28.u - 0x100;
-    ((Unkstruct_8011D030 *)a0)->unk28.u = var;
+    var = a0->unk28.u - 0x100;
+    a0->unk28.u = var;
     if (var > 0) {
-        ((Unkstruct_8011D030 *)a0)->unk38.f.unk50 -= 2;
+        a0->unk38.f.unk50 -= 2;
         func_800CAF84();
     } else {
         KR_AS(s32, guess_FreeSmallObject)();
@@ -248,23 +248,23 @@ void func_800CB400(void *a0)
 void func_800CB458(s32 arg0) {
     extern void func_800CAF84(void);
     extern s32 guess_SpawnSmallObject(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    s32 s0 = arg0;
+    Unkstruct_8011D030 *s0 = arg0;
     s32 s1;
     Unkstruct_8001C9D0 *v0; /* the model record (player unk20.m); was Blk16_956C * */
     s32 id;
 
-    s1 = ((Unkstruct_8011D030 *)s0)->unk34.val;
+    s1 = s0->unk34.val;
     v0 = ((Unkstruct_80126B58 *)s1)->unk20.m;
 
-    *(Blk16_956C *)(s0 + 0x38) = *(Blk16_956C *)((u8 *)v0 + 0x34);
-    *(Blk16_956C *)(s0 + 0x48) = *(Blk16_956C *)((u8 *)v0 + 0x44);
+    *(Blk16_956C *)((u8 *)s0 + 0x38) = *(Blk16_956C *)((u8 *)v0 + 0x34);
+    *(Blk16_956C *)((u8 *)s0 + 0x48) = *(Blk16_956C *)((u8 *)v0 + 0x44);
 
     ((void (*)(s32))func_800CAF84)(arg0);
 
-    if ((((Unkstruct_8011D030 *)s0)->unk1C.s -= 1) == -1) {
+    if ((s0->unk1C.s -= 1) == -1) {
         id = 0x4B;
         guess_SpawnSmallObject(id, s1, 0, 0, 0, 0x8000, 0);
-        ((Unkstruct_8011D030 *)s0)->unk1C.s = 0x18;
+        s0->unk1C.s = 0x18;
     }
 }
 

@@ -13,11 +13,11 @@ void func_800CAE0C(void) {
 
 
 
-void func_800CAE44(void *a0) {
+void func_800CAE44(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CB318[])(void);
-    ((Unkstruct_800CAE34 *)a0)->unk44.u |= 8;
-    D_800CB318[((Unkstruct_800CAE34 *)a0)->unk197]();
+    a0->unk44.u |= 8;
+    D_800CB318[a0->unk197]();
 }
 
 
@@ -108,10 +108,10 @@ void func_800CAFA0(void *a0) {
 
 
 
-void func_800CB190(void *a0) {
+void func_800CB190(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CB350[])(void);
-    D_800CB350[((Unkstruct_80126B58 *)a0)->unk2.u]();
+    D_800CB350[a0->unk2.u]();
 }
 
 

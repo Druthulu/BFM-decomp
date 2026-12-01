@@ -3187,7 +3187,7 @@ extern s32 guess_FreeSmallObject(u8 *a0);
 void func_8017EFA8(s32 param_1)
 {
     s32 iVar2;
-    iVar2 = ((Unkstruct_8011D030 *)param_1)->unk20;
+    iVar2 = (void *)((Unkstruct_8011D030 *)param_1)->unk20;
     if (((s32 (*)(s32, s32))guess_StepPairSequence)(iVar2, param_1 + 0x24) != 0) {
         ((void (*)(s32))guess_FreeSmallObject)(param_1);
     } else {

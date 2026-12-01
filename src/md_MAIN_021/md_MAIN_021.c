@@ -81,7 +81,7 @@ void func_800CAF94(s32 arg0) {
     s16 t;
     void *q;
 
-    node = ((Unkstruct_8011D030 *)arg0)->unk20;
+    node = (void *)((Unkstruct_8011D030 *)arg0)->unk20;
     if (D_80078EC1 == 2) {
         t = ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk1A.u + 0xC0;
         ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk1A.u = t;
@@ -149,7 +149,7 @@ void func_800CB0C8(s32 arg0) {
     s16 t;
     void *q;
 
-    node = ((Unkstruct_8011D030 *)arg0)->unk20;
+    node = (void *)((Unkstruct_8011D030 *)arg0)->unk20;
     if (D_80078EC1 == 2) {
         t = ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk1E.u + 0x100;
         ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk1E.u = t;

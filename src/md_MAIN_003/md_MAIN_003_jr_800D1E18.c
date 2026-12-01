@@ -371,7 +371,7 @@ void func_800D24D0(void) {
 }
 
 
-extern s32 func_800D27A0(void* arg0, Blk20_8016DF5C* arg1);
+extern s32 func_800D27A0(S_D2394 *arg0, Blk20_8016DF5C* arg1);
 extern void func_800D3234(s32 a0, s32 a1);
 extern void StFreeRing(s32 a0);
 
@@ -404,7 +404,7 @@ extern s32 D_800D9484;
 extern s32 D_800D9488;
 
 
-s32 func_800D27A0(void* arg0, Blk20_8016DF5C* arg1) {
+s32 func_800D27A0(S_D2394 *arg0, Blk20_8016DF5C* arg1) {
     s32 sp10[2];
     u16 sp18[4];
     s32 ret;
@@ -447,11 +447,11 @@ found:
         u16 g;
         ret = sp10[0];
         g = *(u16*)&D_800D9488;
-        CAST_ALIAS(u16, arg0, 0x24) = t;
-        ((S_D2394 *)arg0)->f1C = t;
-        ((S_D2394 *)arg0)->f26 = g;
-        ((S_D2394 *)arg0)->f1E = g;
-        ((S_D2394 *)arg0)->f32 = g;
+        CAST_ALIAS(u16, (u8 *)arg0, 0x24) = t;
+        arg0->f1C = t;
+        arg0->f26 = g;
+        arg0->f1E = g;
+        arg0->f32 = g;
     }
     return ret;
 }

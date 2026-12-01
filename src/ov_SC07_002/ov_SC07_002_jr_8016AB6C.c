@@ -2448,7 +2448,7 @@ s32 func_8016BD78(s32 param_1)
     u8 *p1;
     u8 *p2;
 
-    iVar2 = ((Unkstruct_8011D030 *)param_1)->unk20;
+    iVar2 = (void *)((Unkstruct_8011D030 *)param_1)->unk20;
     guess_UpdateAttachedPos(param_1);
 
     p1 = &(*(u8 *)&D_8019AAF4);
@@ -2484,7 +2484,7 @@ s32 func_8016BEA0(s32 param_1)
     int iVar2;
     unsigned short uVar1;
 
-    iVar2 = ((Unkstruct_8011D030 *)param_1)->unk20;
+    iVar2 = (void *)((Unkstruct_8011D030 *)param_1)->unk20;
     guess_UpdateAttachedPos(param_1);
     uVar1 = *(unsigned short *)(((int)param_1) + 0x10) - 0x18;
     *(unsigned short *)(((int)param_1) + 0x10) = uVar1;
@@ -2670,7 +2670,7 @@ void func_8016C2C4(s32 param)
     s32 arg;
 
     s1 = param;
-    s0 = ((Unkstruct_8011D030 *)s1)->unk20;
+    s0 = (s32)((Unkstruct_8011D030 *)s1)->unk20;
     arg = ((Unkstruct_8011D030 *)s1)->unk34.val;
     buf[0] = ((Unkstruct_8011D030 *)s1)->unk10.i.hi.u;
     buf[1] = ((Unkstruct_8011D030 *)s1)->unk14.i.hi.u;

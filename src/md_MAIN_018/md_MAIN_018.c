@@ -27,15 +27,15 @@ void func_800CAE0C(void) {
 
 
 
-void func_800CAEB4(void *a0) {
+void func_800CAEB4(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CB5E8[])(void);
-    ((Unkstruct_800CAE34 *)a0)->unk44.u |= 8;
-    D_800CB5E8[((Unkstruct_800CAE34 *)a0)->unk197]();
+    a0->unk44.u |= 8;
+    D_800CB5E8[a0->unk197]();
 }
 
 
-extern void func_800CAF30(u8 *a0);
+extern void func_800CAF30(Unkstruct_80126B58 *a0);
 void func_800CAEF8(void *a0) {
     func_800CAF30(a0);
     ((Unkstruct_80126B58 *)a0)->unk197 += 1;
@@ -46,12 +46,12 @@ extern s32 func_80165910(void);
 extern void func_801655E4(s32 a0);
 extern void func_800CAFB4(void *arg);
 
-void func_800CAF30(u8 *a0) {
+void func_800CAF30(Unkstruct_80126B58 *a0) {
     if (func_80165910() == 0) {
         func_801655E4((s32)a0);
     }
     func_800CAFB4(a0);
-    ((Unkstruct_80126B58 *)a0)->unk197 = ((Unkstruct_80126B58 *)a0)->unk197 + 1;
+    a0->unk197 = a0->unk197 + 1;
 }
 
 
@@ -237,8 +237,8 @@ void func_800CB328(void *a0) {
     extern u16 D_80126BCC;
     extern Mtx32b D_800AE620;
 
-    void *obj = a0;
-    register void *pf20 __asm__("$20");  // !FAKE: pin $20 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
+    Unkstruct_8011D030 *obj = a0;
+    register Unkstruct_800B5BD8 *pf20 __asm__("$20");  // !FAKE: pin $20 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
     void *pf34;
     Svec3 rot;
     Mtx32b m;
@@ -246,12 +246,12 @@ void func_800CB328(void *a0) {
     s32 cnt;
     u16 t18;
 
-    pf20 = ((Unkstruct_8011D030 *)obj)->unk20;
-    pf34 = ((Unkstruct_8011D030 *)obj)->unk34.val;
+    pf20 = obj->unk20;
+    pf34 = obj->unk34.val;
 
     if (D_80078EC1 == 3) {
-        cnt = ((Unkstruct_8011D030 *)obj)->unk2C.val.s - 4;
-        ((Unkstruct_8011D030 *)obj)->unk2C.val.s = cnt;
+        cnt = obj->unk2C.val.s - 4;
+        obj->unk2C.val.s = cnt;
         if ((u32)cnt < 0x1C) {
             guess_SpawnSmallObject(3, obj,
                           CAST_SIGN(s16, (s32)obj, 0x6),
@@ -263,20 +263,20 @@ void func_800CB328(void *a0) {
             D_80126BCA = D_80126BCA - 0x100;
         } else {
             mask = 0x7FFFFFFF;
-            t18 = ((Unkstruct_800B5BD8 *)pf20)->head.unk18.w.unk1A.u;
-            ((Unkstruct_800B5BD8 *)pf20)->head.unk4.u &= mask;
+            t18 = pf20->head.unk18.w.unk1A.u;
+            pf20->head.unk4.u &= mask;
             t18 = t18 - 0x2C;
-            ((Unkstruct_800B5BD8 *)pf20)->head.unk18.w.unk1A.u = t18;
-            ((Unkstruct_800B5BD8 *)pf20)->head.unk18.w.unk18.u = t18;
+            pf20->head.unk18.w.unk1A.u = t18;
+            pf20->head.unk18.w.unk18.u = t18;
 
-            ((Unkstruct_8011D030 *)obj)->unk30.val.s +=
-                0xA00000u / (((Unkstruct_8011D030 *)obj)->unk2C.val.s * 804);
+            obj->unk30.val.s +=
+                0xA00000u / (obj->unk2C.val.s * 804);
 
             m = D_800AE620;
-            RotMatrixY(((Unkstruct_8011D030 *)obj)->unk30.val.s, &m);
+            RotMatrixY(obj->unk30.val.s, &m);
             rot.x = 0;
             rot.y = -(CAST_SIGN(u32, (s32)obj, 0x2C) >> 1);
-            rot.z = ((Unkstruct_8011D030 *)obj)->unk2C.val.s;
+            rot.z = obj->unk2C.val.s;
             m.t[0] = guess_g_PlayerPosX;
             m.t[1] = guess_g_PlayerPosY - 0x1C;
             m.t[2] = guess_g_PlayerPosZ;
@@ -284,14 +284,14 @@ void func_800CB328(void *a0) {
 
             CAST_ALIAS(u16, (s32)obj, 0x6) = *(u16 *)&rot.x;
             CAST_ALIAS(u16, (s32)obj, 0xA) = *(u16 *)&rot.y;
-            ((Unkstruct_8011D030 *)obj)->unkC.i.hi.u = *(u16 *)&rot.z;
+            obj->unkC.i.hi.u = *(u16 *)&rot.z;
 
             ((Unkstruct_800B5BD8 *)pf34)->head.unk4.u &= mask;
-            ((Unkstruct_800B5BD8 *)pf34)->head.unk18.w.unk18.u = ((Unkstruct_800B5BD8 *)pf20)->head.unk18.w.unk18.u;
-            ((Unkstruct_800B5BD8 *)pf34)->head.unk18.w.unk1A.u = ((Unkstruct_800B5BD8 *)pf20)->head.unk18.w.unk1A.u;
-            ((Unkstruct_800B5BD8 *)pf34)->head.unk8.w.unk8.u = ((Unkstruct_8011D030 *)obj)->unk4.i.hi.u;
-            ((Unkstruct_800B5BD8 *)pf34)->head.unk8.w.unkA.u = ((Unkstruct_8011D030 *)obj)->unk8.i.hi.u;
-            ((Unkstruct_800B5BD8 *)pf34)->head.unk8.w.unkC.u = ((Unkstruct_8011D030 *)obj)->unkC.i.hi.u;
+            ((Unkstruct_800B5BD8 *)pf34)->head.unk18.w.unk18.u = pf20->head.unk18.w.unk18.u;
+            ((Unkstruct_800B5BD8 *)pf34)->head.unk18.w.unk1A.u = pf20->head.unk18.w.unk1A.u;
+            ((Unkstruct_800B5BD8 *)pf34)->head.unk8.w.unk8.u = obj->unk4.i.hi.u;
+            ((Unkstruct_800B5BD8 *)pf34)->head.unk8.w.unkA.u = obj->unk8.i.hi.u;
+            ((Unkstruct_800B5BD8 *)pf34)->head.unk8.w.unkC.u = obj->unkC.i.hi.u;
             return;
         }
     }
@@ -304,9 +304,9 @@ void func_800CB328(void *a0) {
 
 
 
-void func_800CB5AC(void *a0) {
+void func_800CB5AC(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CB614[])(void);
-    D_800CB614[((Unkstruct_80126B58 *)a0)->unk2.u]();
+    D_800CB614[a0->unk2.u]();
 }
 
