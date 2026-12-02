@@ -19,14 +19,14 @@ extern s32 func_80178970(s32 *a0);
 extern void guess_SetGameFlag(s32 a0, s32 a1);
 extern void func_80029514(s32 a0);
 extern void func_80178D18(u8 *a0);
-extern void func_801EF560(void *a0);
+extern void func_801EF560(Unkstruct_801202A0 *a0);
 extern s32 D_801F0C34;
 extern s32 D_801F0D24;
 
-void func_801EF49C(void *a0) {
+void func_801EF49C(Unkstruct_801202A0 *a0) {
     s32 v1;
 
-    v1 = ((Unkstruct_801202A0 *)a0)->unk34.u;
+    v1 = a0->unk34.u;
 
     if (v1 != 0) {
         if (v1 == 1) {
@@ -41,7 +41,7 @@ void func_801EF49C(void *a0) {
     }
     if (v1 == 1) {
         func_80178CBC((s32)a0, (s32)&D_801F0C34);
-        ((Unkstruct_801202A0 *)a0)->unk34.u = 1;
+        a0->unk34.u = 1;
     } else {
         func_80178CBC((s32)a0, (s32)&D_801F0D24);
     }
@@ -59,8 +59,8 @@ L801EF51C:
 
 
 
-void func_801EF560(void *a0) {
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 0x10;   /* NEAR-COUSIN constant from the real-TU diff (li v0,0x10) */
+void func_801EF560(Unkstruct_801202A0 *a0) {
+        a0->unk2.s = 0x10;   /* NEAR-COUSIN constant from the real-TU diff (li v0,0x10) */
     }
 
 
@@ -75,11 +75,11 @@ void func_801EF56C(void *a0, void *a1, void *a2) {
 
 
 
-void func_801EF58C(void *a0) {
+void func_801EF58C(Unkstruct_801202A0 *a0) {
     extern short D_801F0900;
     extern short D_801F0D84;
     s32 s0 = (s32)a0;
-    ((Unkstruct_801202A0 *)a0)->unk2.s = 0x15;
+    a0->unk2.s = 0x15;
     guess_SetObjectPosAndYaw((s32)a0, (s32)&D_801F0900);
     guess_ShowObjectModel((s32)a0);
     func_80187344((s32)a0);
@@ -129,10 +129,10 @@ extern void guess_SetGameFlag(s32 a0, s32 a1);
 extern void func_80178D18(u8 *a0);
 extern void func_801858F8(void *a0);
 
-void func_801EF6B0(void *a0) {
+void func_801EF6B0(Unkstruct_801202A0 *a0) {
     u16 v1;
 
-    v1 = ((Unkstruct_801202A0 *)a0)->unk34.u;
+    v1 = a0->unk34.u;
 
     switch (v1) {
     case 0:
@@ -195,8 +195,8 @@ extern short D_801F099C;
 extern short D_801F0A3C;
 extern short D_801F0A0C;
 
-void func_801EF7E4(u8 *a0) {
-    switch (((Unkstruct_801202A0 *)a0)->unk34.u) {
+void func_801EF7E4(Unkstruct_801202A0 *a0) {
+    switch (a0->unk34.u) {
     case 0:
     case 3:
         if (func_80178970((s32 *)a0)) {
@@ -210,20 +210,20 @@ void func_801EF7E4(u8 *a0) {
         if (v0 != 0) {
             if (v0 == 1) {
                 guess_SetGameFlag(0xDF, 1);
-                if (((Unkstruct_801202A0 *)a0)->unk34.u == 1) {
+                if (a0->unk34.u == 1) {
                     func_80178CBC((s32)a0, (s32)&D_801F09D4);
                 } else {
                     func_80178CBC((s32)a0, (s32)&D_801F099C);
                 }
             } else {
                 guess_SetGameFlag(0xE0, 1);
-                if (((Unkstruct_801202A0 *)a0)->unk34.u == 1) {
+                if (a0->unk34.u == 1) {
                     func_80178CBC((s32)a0, (s32)&D_801F0A3C);
                 } else {
                     func_80178CBC((s32)a0, (s32)&D_801F0A0C);
                 }
             }
-            ((Unkstruct_801202A0 *)a0)->unk34.u = 3;
+            a0->unk34.u = 3;
         }
         break;
     }
@@ -235,11 +235,11 @@ void func_801EF7E4(u8 *a0) {
 
 
 
-void func_801EF904(void *a0) {
+void func_801EF904(Unkstruct_801202A0 *a0) {
     extern short D_801F0900;
     extern short D_801F0ACC;
     s32 s0 = (s32)a0;
-    ((Unkstruct_801202A0 *)a0)->unk2.s = 0xA;
+    a0->unk2.s = 0xA;
     guess_SetObjectPosAndYaw((s32)a0, (s32)&D_801F0900);
     guess_ShowObjectModel((s32)a0);
     func_80187344((s32)a0);

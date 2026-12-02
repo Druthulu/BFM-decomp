@@ -528,7 +528,7 @@ typedef struct Unkstruct_8011D030 {
         struct { u16 lo; union { u16 u; s16 s; } hi; } i;
     } unk18;
     /* 0x001c */ union { s32 s; u32 u; } unk1C;
-    /* 0x0020 */ Unkstruct_800B5BD8 *unk20; /* holds sprite records (C0626); was s16 *; T18.c13 */
+    /* 0x0020 */ RenderHead *unk20; /* holds sprite records (C0626); was s16 *; T18.c13 */
     /* 0x0024 */ union {
         u8 b;
         s16 s;

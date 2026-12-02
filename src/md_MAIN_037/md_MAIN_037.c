@@ -35,11 +35,11 @@ void func_800CAE70(void) {
 
 
 
-void func_800CAEC0(void *a0) {
+void func_800CAEC0(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CB610[])(void);
-    ((Unkstruct_800CAE34 *)a0)->unk44.u |= 8;
-    D_800CB610[((Unkstruct_800CAE34 *)a0)->unk197]();
+    a0->unk44.u |= 8;
+    D_800CB610[a0->unk197]();
 }
 
 
@@ -70,10 +70,10 @@ extern s32 guess_SpawnObject(s32 a0, s32 a1, s32 a2, s32 a3,
                           s32 sp4, s32 sp5, s32 sp6, s32 sp7);
 extern s32 func_80161208(void *a0);  /* canonical no-proto (§17a-1) */
 
-void func_800CAF94(void *a0) {
+void func_800CAF94(Unkstruct_80126B58 *a0) {
     u16 flag;
 
-    flag = ((Unkstruct_80126B58 *)a0)->unkB8.u;
+    flag = a0->unkB8.u;
     if (flag == 0x8000) {
         func_801599A4(a0);
         func_80159B3C(a0);
@@ -126,25 +126,25 @@ extern void guess_NextStep(void *a0);
 extern void guess_FreeObjectAndSubObject_4(void);
 extern u32 D_800CB61C[];
 
-void func_800CB09C(s32 a0) {
+void func_800CB09C(Unkstruct_80126B58 *a0) {
     s32 iVar1;
     s32 iVar2;
     u16 uVar1;
 
-    iVar1 = *(s32 *)(a0 + 0x4C);
+    iVar1 = *(s32 *)((u8 *)a0 + 0x4C);
     iVar2 = ((s32 (*)(void))func_8014659C)();
-    ((Unkstruct_80126B58 *)a0)->unk20.val = iVar2;
+    a0->unk20.val = iVar2;
     if (iVar2 != 0) {
         guess_InitModelObjectKind3(iVar2, (s32)&D_800CB61C);
         uVar1 = ((Unkstruct_80126B58 *)iVar1)->unk20.m->head.unk10.w.unk12.u;
         *(u16 *)(iVar2 + 0x12) = uVar1;
-        guess_TransformPosByObjMatrix(iVar1, a0 + 4);
+        guess_TransformPosByObjMatrix(iVar1, (u8 *)a0 + 4);
         func_80146DE8((s32 *)a0, 0, 0xFFF40000, 0xFFE80000);
         guess_SetWaitTimer_2((s32 *)a0, 0x3C);
         guess_PlaySoundUnlessSkipped(0x912);
         guess_NextStep((void *)a0);
     } else {
-        ((void (*)(s32))guess_FreeObjectAndSubObject_4)(a0);
+        ((void (*)(void *))guess_FreeObjectAndSubObject_4)(a0);
     }
 }
 
@@ -166,7 +166,7 @@ extern void func_80163328(void *a0);
 extern void guess_FreeObjectAndSubObject_4(void);
 extern u8 D_800CB628[];
 
-void func_800CB150(void *a0) {
+void func_800CB150(Unkstruct_80126B58 *a0) {
     s32 sp20;
     s32 flags;
     s32 sh;
@@ -187,45 +187,45 @@ void func_800CB150(void *a0) {
     if (t != 0x8000) {
         goto alloc;
     }
-    ((Unkstruct_80126B58 *)a0)->unk2C = 0;
+    a0->unk2C = 0;
     CAST_WIDTH(s32, (s32)a0, 0x24) = 0;
     goto tail;
 alloc:
     guess_ZeroMemory(CAST_SIGN(s8 *, (s32)a0, 0x20), 0x84);
-    ((Unkstruct_80126B58 *)a0)->unk20.val = 0;
+    a0->unk20.val = 0;
     t = ((s32 (*)(void))func_80146578)();
-    ((Unkstruct_80126B58 *)a0)->unk20.val = t;
+    a0->unk20.val = t;
     if (t != 0) {
         func_8001CB6C((u8 *)t, (s32)D_800CB628, 0x1A0, 0x100);
         *(u8 *)((s32)t + 0x27) = 0x1B;
         *(u16 *)((s32)t + 0x10) = 0x400;
         guess_SetWaitTimer_2((s32 *)a0, 0x20);
         for (t = 0; t < 4; t++) {
-            guess_SpawnSmallObject(0x45, a0, ((Unkstruct_80126B58 *)a0)->unk4.i.hi.s, ((Unkstruct_80126B58 *)a0)->unk8.i.hi.s,
-                          ((Unkstruct_80126B58 *)a0)->unkC.i.hi.s, t, 0);
+            guess_SpawnSmallObject(0x45, a0, a0->unk4.i.hi.s, a0->unk8.i.hi.s,
+                          a0->unkC.i.hi.s, t, 0);
         }
         guess_PlaySoundUnlessSkipped(0x913);
         guess_NextStep(a0);
         return;
     }
-    ((void (*)(s32))guess_FreeObjectAndSubObject_4)(a0);
+    ((void (*)(void *))guess_FreeObjectAndSubObject_4)(a0);
 tail:
     func_80163408((s32)a0, 0x27, 0, 0x80);
-    ((void (*)(s32))func_80163328)(a0);
+    ((void (*)(void *))func_80163328)(a0);
 }
 
 
 extern void func_800CB378(s32 a0);
 
 void func_800CB2A8(s32 a0) {
-    s32 v1;
+    RenderHead *v1;
     u16 v0;
 
-    v1 = ((Unkstruct_80126B58 *)a0)->unk20.val;
-    v0 = *(u16 *)(v1 + 0x1A);
+    v1 = ((Unkstruct_80126B58 *)a0)->unk20.h;
+    v0 = v1->unk18.w.unk1A.u;
     v0 = v0 + 0x80;
-    *(u16 *)(v1 + 0x1A) = v0;
-    *(u16 *)(v1 + 0x18) = v0;
+    v1->unk18.w.unk1A.u = v0;
+    v1->unk18.w.unk18.u = v0;
     if (guess_TickWaitTimer_2((s32)a0) != 0) {
         guess_NextStep((void *)a0);
     } else {

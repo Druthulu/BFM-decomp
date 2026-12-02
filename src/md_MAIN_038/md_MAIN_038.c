@@ -12,11 +12,11 @@ void func_800CAE0C(void) {
 
 
 
-void func_800CAE44(void *a0) {
+void func_800CAE44(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CBBA8[])(void);
-    ((Unkstruct_800CAE34 *)a0)->unk44.u |= 8;
-    D_800CBBA8[((Unkstruct_800CAE34 *)a0)->unk197]();
+    a0->unk44.u |= 8;
+    D_800CBBA8[a0->unk197]();
 }
 
 
@@ -69,15 +69,15 @@ extern s32 func_80165624(void *a0);
 extern u8 D_800CBB84[];
 extern u8 D_800CBB64[];
 
-void func_800CAFAC(void *a0) {
-    s32 temp = ((Unkstruct_80126B58 *)a0)->unk20.val;
-    ((Unkstruct_80126B58 *)a0)->unk44.u |= 2;
+void func_800CAFAC(Unkstruct_80126B58 *a0) {
+    RenderHead *temp = a0->unk20.h;
+    a0->unk44.u |= 2;
     if (KR_AS(s32, func_80161208)() == 0) {
-        switch (((Unkstruct_80126B58 *)a0)->unkA9) {
+        switch (a0->unkA9) {
         case 0x41: {
             s16 r = func_80148E54(a0);
             if (r > 0) {
-                *(s16 *)(temp + 0x12) = func_80012ABC(*(s16 *)(temp + 0x12), r, 4);
+                temp->unk10.w.unk12.s = func_80012ABC(temp->unk10.w.unk12.s, r, 4);
             }
             break;
         }
@@ -86,7 +86,7 @@ void func_800CAFAC(void *a0) {
             func_80148AFC(a0);
             break;
         }
-        if (((Unkstruct_80126B58 *)a0)->unkB8.u & 0x4000) {
+        if (a0->unkB8.u & 0x4000) {
             s32 mf = -0xF;
             s32 one = 1;
             guess_SpawnObject(0x1F, a0, 0, -0x18, mf, 0, 0, one);
@@ -96,12 +96,12 @@ void func_800CAFAC(void *a0) {
             guess_PlaySoundUnlessSkipped(0xA64);
             func_801655E4(a0);
         }
-        if (((Unkstruct_80126B58 *)a0)->unkB8.u & 0x8000) {
+        if (a0->unkB8.u & 0x8000) {
             if (func_80165624(a0) == 0 && (guess_GetPadHeld((s32 *)a0) & 0x20)) {
                 guess_SetAnimScript((s32 *)a0, (s32)D_800CBB84);
             } else {
                 guess_SetAnimScript((s32 *)a0, (s32)D_800CBB64);
-                ((Unkstruct_80126B58 *)a0)->unk197 += 1;
+                a0->unk197 += 1;
             }
         }
     }
@@ -126,12 +126,12 @@ extern void guess_SetTexAnim(s32 a0, s32 a1);
 
 extern void guess_FreeObjectAndSubObject_11(void);
 
-void func_800CB214(void *arg0) {
+void func_800CB214(Ent_80164930_80164930 *arg0) {
 
     extern u8 D_80078EC1;
     extern void (*D_800CBBC8[])(void);
     if (D_80078EC1 == 0x1b) {
-        u16 v0 = ((Ent_80164930_80164930 *)arg0)->unk2.u;
+        u16 v0 = arg0->unk2.u;
         D_800CBBC8[v0]();
     } else {
         guess_FreeObjectAndSubObject_11();
@@ -173,7 +173,7 @@ void func_800CB270(s32 a0) {
 }
 
 
-void func_800CB360(void *arg0) {
+void func_800CB360(Unkstruct_80126B58 *arg0) {
     s32 unk60;
     u8 mat[0x40];
 
@@ -197,8 +197,8 @@ void func_800CB360(void *arg0) {
     s32 v1 = CAST_SIGN(u32, (s32)arg0, 0x20);
     *(u16 *)(v1 + 0x14) += 0x200;
     if (guess_TickWaitTimer_2((s32)arg0)) {
-        guess_SpawnSmallObject(3, arg0, ((Unkstruct_80126B58 *)arg0)->unk4.i.hi.s, ((Unkstruct_80126B58 *)arg0)->unk8.i.hi.s,
-                      ((Unkstruct_80126B58 *)arg0)->unkC.i.hi.s, 0, 0x1C00);
+        guess_SpawnSmallObject(3, arg0, arg0->unk4.i.hi.s, arg0->unk8.i.hi.s,
+                      arg0->unkC.i.hi.s, 0, 0x1C00);
     } else {
         void *r16 = mat + 0x20;
         u32 ret;
@@ -244,12 +244,12 @@ void guess_FreeObjectAndSubObject_11(void) {
 
 extern s32 guess_FreeSmallObject(u8 *a0);
 
-void func_800CB518(void *arg0) {
+void func_800CB518(Unkstruct_8011D030 *arg0) {
 
     extern u8 D_80078EC1;
     extern void (*D_800CBBE8[])(void);
     if (D_80078EC1 == 0x1b) {
-        u16 v0 = ((Unkstruct_8011D030 *)arg0)->unk2.u;
+        u16 v0 = arg0->unk2.u;
         D_800CBBE8[v0]();
     } else {
         KR_AS(s32, guess_FreeSmallObject)();
@@ -380,12 +380,12 @@ void func_800CB780(s32 param_1) {
 
 extern s32 guess_FreeSmallObject(u8 *a0);
 
-void func_800CB8B4(void *arg0) {
+void func_800CB8B4(Unkstruct_8011D030 *arg0) {
 
     extern u8 D_80078EC1;
     extern void (*D_800CBBF0[])(void);
     if (D_80078EC1 == 0x1b) {
-        u16 v0 = ((Unkstruct_8011D030 *)arg0)->unk2.u;
+        u16 v0 = arg0->unk2.u;
         D_800CBBF0[v0]();
     } else {
         KR_AS(s32, guess_FreeSmallObject)();

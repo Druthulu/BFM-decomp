@@ -246,7 +246,7 @@ void func_800CB328(void *a0) {
     s32 cnt;
     u16 t18;
 
-    pf20 = obj->unk20;
+    pf20 = (Unkstruct_800B5BD8 *)obj->unk20;
     pf34 = obj->unk34.val;
 
     if (D_80078EC1 == 3) {

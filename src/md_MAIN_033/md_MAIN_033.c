@@ -415,7 +415,7 @@ void func_800CB76C(void *arg0) {
     s32 q;
 
     s3 = s2->unk34.e;
-    s0 = s2->unk20;
+    s0 = (Unkstruct_800B5BD8 *)s2->unk20;
     s1 = s3->unk20.h;
     if (s0 != 0) {
         s0->head.unk10.w.unk12.u = s1->unk10.w.unk12.u;
