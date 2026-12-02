@@ -2014,12 +2014,12 @@ void func_80155F58(void) {
 #include "../shared/ov/func_80155FD4.h"
 
 
-extern void func_80156044(int arg, int a1);
+extern void func_80156044(Unkstruct_80126B58 *param_1, int param_2);
 #include "../shared/ov/func_80155FF8.h"
 
 
 
-void func_80156044(int param_1, int param_2)
+void func_80156044(Unkstruct_80126B58 *param_1, int param_2)
 {
     extern u32 func_8015616C(s32 a0, u16 a1);
     extern void func_80156670(s32, s32, s32, s32, s32, u16);
@@ -2042,7 +2042,7 @@ void func_80156044(int param_1, int param_2)
         puVar4 = (u8 *)(((((u32)param_2) & 0xffff) * 0x14) + ((s32)&D_80180240));
     }
     uVar1 = func_8015616C(((s32)param_1), *(u16 *)puVar4) & 0xffff;
-    if (((Unkstruct_80156044_3 *)param_1)->unk1A8 != 0) {
+    if (param_1->unk1A8 != 0) {
         ((void (*)(s32, s32, s32, s32, s32, s32))func_80156670)(((s32)param_1), *(s32 *)puVar4, uVar1, *(s32 *)(puVar4 + 4),
                       *(u8 *)(puVar4 + 0xA), *(u16 *)(puVar4 + 0x12));
         if (*(u8 *)(puVar4 + 0x10) != 0) {
@@ -2051,7 +2051,7 @@ void func_80156044(int param_1, int param_2)
         ((void (*)(s32, s32, s32))func_80156848)(((s32)param_1), (s32)puVar4, uVar1);
         func_80156A88(((s32)param_1), (s32)puVar4);
         if (((s32 (*)(s32))func_801565C0)(((s32)param_1)) != 0) {
-            ((Unkstruct_80156044_3 *)param_1)->unk1C0 = 1;
+            param_1->unk1C0 = 1;
         }
     }
 }
@@ -2164,7 +2164,7 @@ extern void func_80157544(Unkstruct_80126B58 *a0);
 
 
 extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
-extern void func_801578C0(s32 a0);
+extern void func_801578C0(Unkstruct_80126B58 *param_1);
 
 void func_80157788(s32 *a0)
 {
@@ -2225,13 +2225,13 @@ extern s32 guess_SpawnSmallObjectAtOrigin(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_NextStep(void *a0);
 extern s32 func_801725A4(u8 *a0);
 
-void func_801578C0(s32 param_1)
+void func_801578C0(Unkstruct_80126B58 *param_1)
 {
 
     extern u8 D_800D5128;
     extern u8 D_8018066C;
     ((void (*)(void))func_80156648)();
-    ((Unkstruct_80126B58 *)param_1)->unk1AA = 9;
+    param_1->unk1AA = 9;
     guess_SetAnimScript((s32 *)param_1, (s32)&D_800D5128);
     ((void (*)(s32 *, s32))guess_SetTexAnim)((s32 *)param_1, 0x15);
     guess_PlaySoundUnlessSkipped(0xC20);
@@ -2369,17 +2369,17 @@ void func_80157D20(void *param_1, s32 param_2)
 }
 
 
-extern void func_80157DC4(void *a0);
-extern void func_80157FC4(void *a0);
+extern void func_80157DC4(Unkstruct_80126B58 *a0);
+extern void func_80157FC4(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80157D74.h"
 
 
 
 
-void func_80157DC4(void *a0) {
+void func_80157DC4(Unkstruct_80126B58 *a0) {
 
     extern void (*D_801806CC[])(void);
-    D_801806CC[((Unkstruct_80126B58 *)a0)->unk2.u]();
+    D_801806CC[a0->unk2.u]();
 }
 
 
@@ -2397,10 +2397,10 @@ void func_80157DC4(void *a0) {
 
 
 
-void func_80157FC4(void *a0) {
+void func_80157FC4(Unkstruct_80126B58 *a0) {
 
     extern void (*D_801806D4[])(void);
-    D_801806D4[((Unkstruct_80126B58 *)a0)->unk2.u]();
+    D_801806D4[a0->unk2.u]();
 }
 
 
@@ -2444,10 +2444,10 @@ void func_80158038(void * param)
 
 
 
-void func_8015824C(void *a0) {
+void func_8015824C(Unkstruct_80126B58 *a0) {
 
     extern void (*D_801806E0[])(void);
-    D_801806E0[((Unkstruct_80126B58 *)a0)->unk2.u]();
+    D_801806E0[a0->unk2.u]();
 }
 
 
@@ -2561,7 +2561,7 @@ LAB_80158528:
  */
 
 
-extern void func_80158814(void *a0);
+extern void func_80158814(Unkstruct_80126B58 *arg0);
 #include "../shared/ov/func_80158638.h"
 
 
@@ -2579,7 +2579,7 @@ extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void guess_SetStep(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_80158880(s32 *param);
 
-void func_8015879C(s32 param_1) {
+void func_8015879C(Unkstruct_80126B58 *param_1) {
 
     extern s32 D_80184288;
     extern s32 D_80184294;
@@ -2587,13 +2587,13 @@ void func_8015879C(s32 param_1) {
     D_80184288 = 0;
     D_80184294 = 1;
     D_80184298 = 0;
-    ((Unkstruct_8015879C_2 *)param_1)->unkA8.u = 0;
+    param_1->unkA8.u = 0;
     ((void (*)(void))guess_ClearHideRequest221)();
-    ((void (*)(s32))guess_ClearHideRequest220)(param_1);
-    ((void (*)(s32))guess_ClearHideRequest222)(param_1);
-    ((void (*)(s32, s32))guess_SetState)(param_1, 0x1a);
-    ((void (*)(s32, s32))guess_SetStep)(param_1, 1);
-    ((void (*)(s32))func_80158880)(param_1);
+    ((void (*)(void *))guess_ClearHideRequest220)(param_1);
+    ((void (*)(void *))guess_ClearHideRequest222)(param_1);
+    ((void (*)(void *, s32))guess_SetState)(param_1, 0x1a);
+    ((void (*)(void *, s32))guess_SetStep)(param_1, 1);
+    ((void (*)(void *))func_80158880)(param_1);
 }
 
 
@@ -2607,7 +2607,7 @@ extern void guess_ClearHideRequest222(Unkstruct_80126B58 *a0);
 extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_80158880(s32 *param);
 
-void func_80158814(void *arg0) {
+void func_80158814(Unkstruct_80126B58 *arg0) {
 
     extern s32 D_80184288;
     extern s32 D_80184294;
@@ -2615,7 +2615,7 @@ void func_80158814(void *arg0) {
     D_80184288 = 0;
     D_80184294 = 1;
     D_80184298 = 0;
-    ((Unkstruct_80158814_2 *)arg0)->unkA8.s = 0;
+    arg0->unkA8.s = 0;
     ((void (*)(void))guess_ClearHideRequest221)();
     ((void (*)(void *))guess_ClearHideRequest220)(arg0);
     ((void (*)(void *))guess_ClearHideRequest222)(arg0);
@@ -2767,7 +2767,7 @@ extern int rand(void);
 extern s32 guess_OpenTextWindow(s32 a0);
 extern void guess_NextStep(void *a0);
 
-void func_80158F00(int param_1) {
+void func_80158F00(Unkstruct_80126B58 *param_1) {
 
     extern s32 D_80184294;
     extern s32 D_801806F0[];
@@ -2779,8 +2779,8 @@ void func_80158F00(int param_1) {
 
     if (gate == 0) {
         s32 r = rand();
-        ((Unkstruct_80158F00_2 *)param_1)->unk198 = guess_OpenTextWindow(D_801806F0[r % 0xb]);
-        ((void (*)(int))guess_NextStep)(param_1);
+        param_1->unk198 = guess_OpenTextWindow(D_801806F0[r % 0xb]);
+        ((void (*)(void *))guess_NextStep)(param_1);
     }
 }
 
