@@ -1936,7 +1936,7 @@ extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
 extern int func_8016B9F8(int);
 extern int func_8016B834(int, int);
 extern void guess_FreeSmallObjectAndParts(void *a0);
-extern void func_8016B91C(int);
+extern void func_8016B91C(Unkstruct_8011D030 *arg0);
 extern int D_8018EC80;
 
 #include "../shared/ov/func_8016B4F8__0b2cc462.h"
@@ -1950,7 +1950,7 @@ extern int D_8018EC80;
 extern s32 func_8016B9F8(s32 param_1);
 extern void guess_FreeSmallObjectAndParts(void *a0);
 extern void func_8016B6BC(s32, s32, s32, s32);
-extern void func_8016B91C(s32);
+extern void func_8016B91C(Unkstruct_8011D030 *arg0);
 
 extern s16 D_80182454[];
 
