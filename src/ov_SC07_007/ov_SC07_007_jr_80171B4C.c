@@ -2532,7 +2532,7 @@ extern void func_80168BDC(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_801687CC(s32 a0);
 extern void func_80168780(s32 a0);
 extern void func_801689D8(void *a0);
-extern void func_80168A14(s32 *a0);
+extern void func_80168A14(Unkstruct_8011D030 *a0);
 extern void func_80168AA8(void *a0);
 extern void func_80168AE4(s32 a0);
 extern void func_80168D58(void *a0);

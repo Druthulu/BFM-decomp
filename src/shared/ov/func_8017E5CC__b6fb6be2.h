@@ -6,9 +6,9 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80184C90(s32);
 extern short D_80191074;
 extern short D_801B99A8;
-void func_8017E5CC(void *arg0) {
-    *(short *)((char *)arg0 + 0x2) = 5;
-    *(short *)((char *)arg0 + 0x34) = 0;
+void func_8017E5CC(Unkstruct_801202A0 *arg0) {
+    arg0->unk2.s = 5;
+    arg0->unk34.s = 0;
     guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_80191074);
     guess_ShowObjectModel((s32)arg0);
     guess_StartActorSequence((s32 *)arg0, (s32)&D_801B99A8);

@@ -1835,7 +1835,7 @@ extern void func_80168828(s32 param_1);
 extern void func_801687CC(s32 param_1);
 extern s32 (*D_80189B18[])();
 extern s32 func_801689D8(s16 *a0);
-extern void func_80168A14(s32 *a0);
+extern void func_80168A14(Unkstruct_8011D030 *a0);
 extern void func_80168A88(void);
 extern s32 (*D_80189B20[])();
 extern s32 func_80168AA8(s16 *a0);

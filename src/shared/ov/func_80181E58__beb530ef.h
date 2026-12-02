@@ -20,22 +20,22 @@ extern u8 D_8018DE50;
 extern u8 D_8018DF4C;
 void func_80181E58(void *a0)
 {
-    void *self;
+    Unkstruct_801202A0 *self;
     void *obj;
     s32 pad[8];
     void *a02;
     a02 = a0;
     self = a02;
-    if ((*(s32 *)((s32)self + 0x20) = ((s32 (*)(void))guess_AllocModelObject)()) == 0) {
+    if ((self->unk20.val = ((s32 (*)(void))guess_AllocModelObject)()) == 0) {
         guess_FreeActorDuringSpawn(self);
         return;
     }
-    *(u16 *)((s32)self + 0x72) |= 0x1000;
-    if (*(s16 *)((s32)self + 0x70) == 0) {
-        guess_InitModelObject(*(s32 *)((s32)self + 0x20), (s32)&D_801C6410);
-        *(u16 *)(*(s32 *)((s32)self + 0x20) + 0x12) = 0x400;
+    self->unk72 |= 0x1000;
+    if (self->unk70.s == 0) {
+        guess_InitModelObject(self->unk20.val, (s32)&D_801C6410);
+        *(u16 *)(self->unk20.val + 0x12) = 0x400;
         obj = (void *)guess_AllocSpriteObjectHigh();
-        *(s32 *)((s32)self + 0xCC) = (s32)obj;
+        self->unkCC.val = (s32)obj;
         if (obj == 0) {
             guess_FreeActorDuringSpawn(self);
             return;
@@ -47,34 +47,34 @@ void func_80181E58(void *a0)
             void *p2 = &D_8018DE20;
             *(u16 *)((s32)obj + 0x18) = 0x2200;
             *(u16 *)((s32)obj + 0x1A) = 0x1600;
-            *(u16 *)((s32)obj + 0x12) = *(u16 *)(*(s32 *)((s32)self + 0x20) + 0x12);
+            *(u16 *)((s32)obj + 0x12) = *(u16 *)(self->unk20.val + 0x12);
             *(u32 *)((s32)obj + 4) |= 0x51000000;
             *(u8 *)((s32)obj + 0x27) = 0xED;
             guess_StartPairSequence((s32)obj, (s32)p1, (s32)p2);
         }
-        *(u8 *)((s32)self + 0xC0) = 1;
-        *(s32 *)((s32)self + 0xBC) = (s32)&D_8018DE70;
-        *(s32 *)((s32)self + 0x58) = (s32)&D_8018DE50 | 0x40000000;
-        *(u16 *)((s32)self + 0x5C) = 0x8000;
+        self->unkC0.u = 1;
+        self->unkBC = (s32)&D_8018DE70;
+        self->unk58.s = (s32)&D_8018DE50 | 0x40000000;
+        self->unk5C.u = 0x8000;
         *(s16 *)((s32)self + 0xAE) = -3;
         {
-            s32 v0 = *(s32 *)((s32)self + 0xC4);
-            u16 v1 = *(u16 *)((s32)self + 0xA);
-            *(s32 *)((s32)self + 0xB4) = 0;
-            *(u8 *)((s32)self + 0xC1) = 0;
-            *(s32 *)((s32)self + 0xC4) = v0 | 2;
-            *(u16 *)((s32)self + 0xFE) = v1;
+            s32 v0 = self->unkC4;
+            u16 v1 = self->unk8.i.hi.u;
+            self->unkB4.s = 0;
+            self->unkC1.u = 0;
+            self->unkC4 = v0 | 2;
+            self->unkFE.u = v1;
         }
         func_8012AD50(self);
         return;
     }
-    guess_InitModelObjectKind3(*(s32 *)((s32)self + 0x20), 0);
-    *(u16 *)(*(s32 *)((s32)self + 0x20) + 0x18) = 0x2C00;
-    *(u16 *)(*(s32 *)((s32)self + 0x20) + 0x1A) = 0x3800;
-    *(u32 *)(*(s32 *)((s32)self + 0x20) + 4) |= 0x71000000;
-    *(s32 *)((s32)self + 0x10) = 0xFFFD0000;
-    *(s32 *)((s32)self + 0x14) = 0xFFFE0000;
-    *(u16 *)((s32)self + 0xFC) = 0;
+    guess_InitModelObjectKind3(self->unk20.val, 0);
+    *(u16 *)(self->unk20.val + 0x18) = 0x2C00;
+    *(u16 *)(self->unk20.val + 0x1A) = 0x3800;
+    *(u32 *)(self->unk20.val + 4) |= 0x71000000;
+    self->unk10.val = 0xFFFD0000;
+    self->unk14.val = 0xFFFE0000;
+    self->unkFC.u = 0;
     guess_StartActorSequence(self, &D_8018DF4C);
     func_8012AD44((s32 *)self, 9);
 }

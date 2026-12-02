@@ -1723,7 +1723,7 @@ extern void func_801687CC(s32 param_1);
 extern void func_80168828(s32 param_1);
 extern void (*D_80190210[])(void);
 extern void func_801689D8(void *a0);
-extern void func_80168A14(s32 *a0);
+extern void func_80168A14(Unkstruct_8011D030 *a0);
 extern void func_80168A88(void);
 extern void (*D_80190218[])(void);
 extern void func_80168AA8(void *a0);
@@ -4453,7 +4453,7 @@ void func_8017E9C0(void *arg0) {
 extern s32 func_80184BAC(s32 arg0, s32 arg1);
 extern s32 func_80184BD0(u8 a0, u8 a1, u8 a2, u8 a3);
 extern void func_80184CB8(s32*, s32);
-extern void func_8017E5CC(void *arg0);
+extern void func_8017E5CC(Unkstruct_801202A0 *arg0);
 
 void func_8017EA0C(void *arg0) {
     extern short D_80191074;
@@ -6185,7 +6185,7 @@ void func_80180EE8(void *a0)
 extern s32 guess_GetStoryProgress(void);
 extern s32 func_80184BAC(s32 arg0, s32 arg1);
 extern s32 func_80184DD0(void);
-extern void func_80180954(void *arg0);
+extern void func_80180954(Unkstruct_801202A0 *arg0);
 
 void func_80180F7C(void *arg0)
 {
@@ -6702,7 +6702,7 @@ void func_80181A68(void *arg0) {
 extern s32 func_80185BE0(s32 a0);
 extern s32 func_80184FA4(s32 a0);
 extern void func_80184ED4(s32, s32, s32, s32);
-extern void func_80181648(void *a0);
+extern void func_80181648(Unkstruct_801202A0 *a0);
 extern u8 D_801B6638[];
 
 void func_80181AA8(void *a0) {
@@ -6803,7 +6803,7 @@ void func_80181C78(void *arg0) {
 extern s32 func_80185BE0(s32 a0);
 extern s32 func_80184FA4(s32 a0);
 extern void func_80184ED4(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_8018178C(void *arg0);
+extern void func_8018178C(Unkstruct_801202A0 *arg0);
 extern u8 D_801B662C[];
 extern u8 D_801B6670[];
 extern u8 D_801B66C0[];
@@ -7372,7 +7372,7 @@ void func_8018276C(void *a0)
 extern s32 guess_GetStoryProgress(void);
 extern s32 func_80184BAC(s32 arg0, s32 arg1);
 extern s32 func_80184DD0(void);
-extern void func_80182120(void *arg0);
+extern void func_80182120(Unkstruct_801202A0 *arg0);
 
 void func_80182800(void *arg0)
 {
@@ -7691,7 +7691,7 @@ void func_80182E40(s32 a0) {
  * §3-T4: target branch is `bnez $v0, ret` => the C condition is `== 0`. */
 
 extern s32 func_80184BAC(s32 arg0, s32 arg1);
-extern void func_80182C24(void *arg0);
+extern void func_80182C24(Unkstruct_801202A0 *arg0);
 
 void func_80182ED8(void *arg0) {
     if (func_80184BAC(7, 0xE) == 0) {
