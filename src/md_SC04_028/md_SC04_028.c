@@ -27,12 +27,12 @@ extern s32 func_800167F0(s32 a0);
 
 
 extern void func_8016EDEC(s32 a0, s32 a1, s32 a2);
-extern void func_801E7E7C(void *arg0);
+extern void func_801E7E7C(Unkstruct_80126B58 *a0);
 
-s32 func_801E7BCC(s32 param_1) {
+s32 func_801E7BCC(Dst *param_1) {
     ((void (*)(void *, s32))func_8016EDEC)((void *)func_801E7E7C, 0x1000000);
-    ((Dst *)param_1)->unk15 = ((Dst *)param_1)->unk15 + 1;
-    ((Dst *)param_1)->unk28 = 16;
+    param_1->unk15 = param_1->unk15 + 1;
+    param_1->unk28 = 16;
     return 0;
 }
 
@@ -59,28 +59,28 @@ extern s32 func_800D1EBC(void);
 
 
 
-void func_801E7CD8(void *a0) {
+void func_801E7CD8(Dst *a0) {
 
     extern void (*D_801E873C[])(void);
-    D_801E873C[((Unkstruct_80159698_2 *)a0)->unk15]();
+    D_801E873C[a0->unk15]();
 }
 
 
 
 
-void func_801E7D14(void *a0) {
+void func_801E7D14(Dst *a0) {
 
     extern void (*D_801E8744[])(void);
-    D_801E8744[((Unkstruct_80159698_2 *)a0)->unk15]();
+    D_801E8744[a0->unk15]();
 }
 
 
 
 
-void func_801E7D50(void *a0) {
+void func_801E7D50(Unkstruct_80126B58 *a0) {
 
     extern void (*D_801E87C8[])(void);
-    D_801E87C8[((Unkstruct_80172CA0_2 *)a0)->unk214.u]();
+    D_801E87C8[a0->unk214.u]();
 }
 
 
@@ -124,10 +124,10 @@ void func_801E7E74(void) {
 
 
 
-void func_801E7E7C(void *a0) {
+void func_801E7E7C(Unkstruct_80126B58 *a0) {
 
     extern void (*D_801E87D8[])(void);
-    D_801E87D8[((Unkstruct_80172CA0_2 *)a0)->unk214.u]();
+    D_801E87D8[a0->unk214.u]();
 }
 
 
@@ -152,7 +152,7 @@ void func_801E7F40(void) {
 
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
 extern void func_8012A094(s32 a0);
-extern void func_801E800C(void *a0);
+extern void func_801E800C(Unkstruct_80126948 *a0);
 
 void func_801E7F48(void) {
 
@@ -190,10 +190,10 @@ void func_801E7F48(void) {
 
 
 
-void func_801E800C(void *a0) {
+void func_801E800C(Unkstruct_80126948 *a0) {
 
     extern void (*D_801E87E4[])(void);
-    D_801E87E4[((Unkstruct_80126948 *)a0)->unk4]();
+    D_801E87E4[a0->unk4]();
 }
 
 

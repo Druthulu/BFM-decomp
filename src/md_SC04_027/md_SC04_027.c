@@ -574,7 +574,7 @@ void func_801E88D0(void) {
     extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
     extern s32 *func_801E9BE0(s32 *);
-    extern s32 func_801E8A80(s32, u8 *, s16);
+    extern s32 func_801E8A80(s32 ot, Unkstruct_8017C120 *s, s16 c);
     extern s32 func_8005A600(s32, s32, s32, s32, s32);
     s32 ot;
     u8 *s2;
@@ -671,7 +671,7 @@ extern u8 *func_800D27DC(s32, s32, void *, s16, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s16, s32);
 extern s32 func_801E8D70(s32, s16, s16, s16, s32 *);
 
-s32 func_801E8A80(s32 ot, u8 *s, s16 c) {
+s32 func_801E8A80(s32 ot, Unkstruct_8017C120 *s, s16 c) {
 
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern u8  D_801EBAEC[];
@@ -698,20 +698,20 @@ s32 func_801E8A80(s32 ot, u8 *s, s16 c) {
         flag = -(guess_g_MenuPanel != c) & 0xFF;
     }
 
-    t = ((Unkstruct_8017C120 *)s)->unk14.v0.unk14;
+    t = s->unk14.v0.unk14;
     if (t < 0) {
         guess_SjisToGlyphCodes((u8 *)t, sp18);
-        ot = func_800D2650(ot, sp18, ((Unkstruct_8017C120 *)s)->unk10, ((Unkstruct_8017C120 *)s)->unk12, 1,
+        ot = func_800D2650(ot, sp18, s->unk10, s->unk12, 1,
                            flag ? 0x585858 : 0x808080);
     } else {
         p = D_801EBA64[t];
-        for (k = 0; k < D_801EBAEC[((Unkstruct_8017C120 *)s)->unk14.v0.unk14]; k++) {
+        for (k = 0; k < D_801EBAEC[s->unk14.v0.unk14]; k++) {
             bp = sp18;
             dim = flag;
             for (i = 0; i < 5; i++) {
                 if (i == 0) {
-                    sp60[0] = (((DVECTOR *)p)->vx + ((Unkstruct_8017C120 *)s)->unk10) & 0xFFFF |
-                              ((((DVECTOR *)p)->vy + ((Unkstruct_8017C120 *)s)->unk12) << 16);
+                    sp60[0] = (((DVECTOR *)p)->vx + s->unk10) & 0xFFFF |
+                              ((((DVECTOR *)p)->vy + s->unk12) << 16);
                 } else {
                     *(s32 *)(bp + 0x48 + i * 4) = p[i];
                 }
@@ -725,10 +725,10 @@ s32 func_801E8A80(s32 ot, u8 *s, s16 c) {
     }
 
     i = 0;
-    q = *(s16 **)(s + 0x18);
+    q = ((s16 *)s->unk18);
     dim2 = flag;
     for (;;) {
-        r = func_801E8D70(((Unkstruct_8017C120 *)s)->unk1C.v0.unk1C, ((Unkstruct_8017C120 *)s)->unk0, c, i++, sp78);
+        r = func_801E8D70(s->unk1C.v0.unk1C, s->unk0, c, i++, sp78);
         if (r == 0) {
             break;
         }
@@ -748,9 +748,9 @@ s32 func_801E8A80(s32 ot, u8 *s, s16 c) {
 
     dim3 = flag;
     return func_800D29F8(dim3,
-                         func_800D27DC(dim3 != 0, ot, (void *)((Unkstruct_8017C120 *)s)->unk4.v0.unk4,
-                                       ((Unkstruct_8017C120 *)s)->unkC, 0),
-                         (void *)((Unkstruct_8017C120 *)s)->unk8.v0.unk8, ((Unkstruct_8017C120 *)s)->unkE, 0);
+                         func_800D27DC(dim3 != 0, ot, (void *)s->unk4.v0.unk4,
+                                       s->unkC, 0),
+                         (void *)s->unk8.v0.unk8, s->unkE, 0);
 }
 
 
@@ -1438,15 +1438,15 @@ extern s32 func_800167F0(s32 a0);
 #undef SHARED_FN
 
 
-s32 func_801EA188(s32 param_1) {
+s32 func_801EA188(Dst *param_1) {
     extern void func_8016EDEC(s32 a0, s32 a1, s32 a2);
-    extern void func_801EA470(void *a0);
+    extern void func_801EA470(Unkstruct_80126B58 *a0);
     extern s32 D_801F249C;
 
     D_801F249C = 0;
     ((void (*)(void *, s32))func_8016EDEC)((void *)func_801EA470, 0x1000000);
-    ((Unkstruct_801EA188 *)param_1)->unk15 = ((Unkstruct_801EA188 *)param_1)->unk15 + 1;
-    ((Unkstruct_801EA188 *)param_1)->unk28 = 0x10;
+    param_1->unk15 = param_1->unk15 + 1;
+    param_1->unk28 = 0x10;
     return 0;
 }
 
@@ -1473,10 +1473,10 @@ extern s32 func_800D1EBC(void);
 
 
 
-void func_801EA29C(void *a0) {
+void func_801EA29C(Dst *a0) {
 
     extern void (*D_801EBB50[])(void);
-    D_801EBB50[((Unkstruct_80159698_2 *)a0)->unk15]();
+    D_801EBB50[a0->unk15]();
 }
 
 
@@ -1496,10 +1496,10 @@ s32 func_801EA2D8(void *a0) {
 
 
 
-void func_801EA344(void *a0) {
+void func_801EA344(Unkstruct_80126B58 *a0) {
 
     extern void (*D_801EBBDC[])(void);
-    D_801EBBDC[((Unkstruct_80172CA0_2 *)a0)->unk214.u]();
+    D_801EBBDC[a0->unk214.u]();
 }
 
 
@@ -1547,10 +1547,10 @@ void func_801EA468(void) {
 
 
 
-void func_801EA470(void *a0) {
+void func_801EA470(Unkstruct_80126B58 *a0) {
 
     extern void (*D_801EBBEC[])(void);
-    D_801EBBEC[((Unkstruct_80172CA0_2 *)a0)->unk214.u]();
+    D_801EBBEC[a0->unk214.u]();
 }
 
 
@@ -1582,7 +1582,7 @@ void func_801EA534(void) {
 
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
 extern void func_8012A094(s32 a0);
-extern void func_801EA600(void *a0);
+extern void func_801EA600(Unkstruct_80126948 *a0);
 
 void func_801EA53C(void) {
 
@@ -1620,10 +1620,10 @@ void func_801EA53C(void) {
 
 
 
-void func_801EA600(void *a0) {
+void func_801EA600(Unkstruct_80126948 *a0) {
 
     extern void (*D_801EBBF8[])(void);
-    D_801EBBF8[((Unkstruct_80126948 *)a0)->unk4]();
+    D_801EBBF8[a0->unk4]();
 }
 
 

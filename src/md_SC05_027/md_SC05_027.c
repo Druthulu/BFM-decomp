@@ -25,12 +25,12 @@ extern s32 func_800167F0(s32 a0);
 
 
 extern void func_8016EDEC(s32 a0, s32 a1, s32 a2);
-extern void func_801EDCF4(void *arg0);
+extern void func_801EDCF4(Unkstruct_80126B58 *a0);
 
-s32 func_801EDA2C(s32 param_1) {
+s32 func_801EDA2C(Dst *param_1) {
     ((void (*)(void *, s32))func_8016EDEC)((void *)func_801EDCF4, 0x1000000);
-    ((Dst *)param_1)->unk15 = ((Dst *)param_1)->unk15 + 1;
-    ((Dst *)param_1)->unk28 = 16;
+    param_1->unk15 = param_1->unk15 + 1;
+    param_1->unk28 = 16;
     return 0;
 }
 
@@ -55,28 +55,28 @@ extern s32 func_800D1EBC(void);
 
 
 
-void func_801EDB50(void *a0) {
+void func_801EDB50(Dst *a0) {
 
     extern void (*D_801EE5C4[])(void);
-    D_801EE5C4[((Unkstruct_80159698_2 *)a0)->unk15]();
+    D_801EE5C4[a0->unk15]();
 }
 
 
 
 
-void func_801EDB8C(void *a0) {
+void func_801EDB8C(Dst *a0) {
 
     extern void (*D_801EE5CC[])(void);
-    D_801EE5CC[((Unkstruct_80159698_2 *)a0)->unk15]();
+    D_801EE5CC[a0->unk15]();
 }
 
 
 
 
-void func_801EDBC8(void *a0) {
+void func_801EDBC8(Unkstruct_80126B58 *a0) {
 
     extern void (*D_801EE650[])(void);
-    D_801EE650[((Unkstruct_80172CA0_2 *)a0)->unk214.u]();
+    D_801EE650[a0->unk214.u]();
 }
 
 
@@ -120,10 +120,10 @@ void func_801EDCEC(void) {
 
 
 
-void func_801EDCF4(void *a0) {
+void func_801EDCF4(Unkstruct_80126B58 *a0) {
 
     extern void (*D_801EE660[])(void);
-    D_801EE660[((Unkstruct_80172CA0_2 *)a0)->unk214.u]();
+    D_801EE660[a0->unk214.u]();
 }
 
 
@@ -162,7 +162,7 @@ void func_801EDDC0(void) {
     extern s16 D_801274EC;
     extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
     extern void func_8012A094(s32 a0);
-    extern void func_801EDE84(void *a0);
+    extern void func_801EDE84(Unkstruct_80126948 *a0);
 
     D_80126954 = 0x190;
     D_80126950 = 0x190;
@@ -184,10 +184,10 @@ void func_801EDDC0(void) {
 
 
 
-void func_801EDE84(void *a0) {
+void func_801EDE84(Unkstruct_80126948 *a0) {
 
     extern void (*D_801EE66C[])(void);
-    D_801EE66C[((Unkstruct_80126948 *)a0)->unk4]();
+    D_801EE66C[a0->unk4]();
 }
 
 
