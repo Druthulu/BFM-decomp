@@ -1,6 +1,7 @@
 {
   "$schema": "https://recomp.fyi/schema/v1.json",
   "game": "Brave Fencer Musashi",
+  "project": "BFM-decomp",
   "wikidata": "Q2426211",
   "system": "PS1",
   "type": "decomp",
