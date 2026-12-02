@@ -1,0 +1,20 @@
+{
+  "$schema": "https://recomp.fyi/schema/v1.json",
+  "game": "Brave Fencer Musashi",
+  "wikidata": "Q2426211",
+  "system": "PS1",
+  "type": "decomp",
+  "original": {
+    "region": "USA",
+    "serial": "SLUS-00726",
+    "sha1": "143dbb89f34491258bbc27810d0a12ec8b43a8dd"
+  },
+  "status": "complete",
+  "toolchain": "splat",
+  "approach": "Matching decomp with GCC 2.7.2 and maspsx, run by an AI agent workflow (Project Architect)",
+  "help": [
+    "names from gameplay knowledge",
+    "testing in PCSX-Redux"
+  ],
+  "notes": "All 218 binaries rebuild byte-identical from C. Now making it readable to the SOTN decomp's standard: struct consolidation and typing, then names, data in C and the file layout."
+}
