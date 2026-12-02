@@ -24,7 +24,7 @@ void func_800CAE44(Unkstruct_80126B58 *a0) {
 
 
 extern s32 func_80161104(void);
-extern void func_800CAED0(u8 *a0);
+extern void func_800CAED0(Unkstruct_80126B58 *a0);
 #include "../shared/slot_800CAE08/func_800CAE88__34360208.h"
 
 

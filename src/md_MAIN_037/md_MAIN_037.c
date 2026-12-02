@@ -44,7 +44,7 @@ void func_800CAEC0(Unkstruct_80126B58 *a0) {
 
 
 extern s32 func_80161104(void);
-extern void func_800CAF4C(u8 *a0);
+extern void func_800CAF4C(Unkstruct_80126B58 *a0);
 void func_800CAF04(u8 *a0) {
     if (func_80161104()) {
         func_800CAF4C(a0);

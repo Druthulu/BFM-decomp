@@ -16,7 +16,7 @@ extern s32 guess_GetStoryProgress(void);
 extern void guess_RequestSound(s32, s32);
 extern void func_800D0C48(s32);
 extern void func_800D1E28(void);
-extern s32 func_801EDA78(s32 param_1);
+extern s32 func_801EDA78(Dst *param_1);
 extern s32 func_800D1EBC(void);
 extern void func_801EDB30(void);
 extern void func_801EDB50(Dst *a0);
