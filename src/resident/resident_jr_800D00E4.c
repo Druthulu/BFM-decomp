@@ -145,7 +145,7 @@ void func_800D00E4(s32 arg0) {
     extern u8 D_800C8500;
     extern u8 D_800C8514;
     extern u8 D_800C9140;
-    extern void func_8002F5C8(u8 *arg0);
+    extern void func_8002F5C8(Unkstruct_8002F4E4 *a0);
     u8 *p;
     switch (arg0 - 1) {                                /* jtbl_80113ED8 */
     case 0:  p = &D_800CA23C; break;

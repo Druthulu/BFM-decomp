@@ -2336,22 +2336,22 @@ s32 func_8002F4E4(u8 *a0) {
     idx = a0[2];
     lvl = D_800A4640[idx].unk0.v0.unk00;
 
-    if (lvl < ((Unkstruct_8002F4E4 *)a2)->unk4) {
+    if (lvl < a2->unk4) {
         return 0;
     }
-    lvl -= ((Unkstruct_8002F4E4 *)a2)->unk4;
+    lvl -= a2->unk4;
 
-    if (lvl >= ((Unkstruct_8002F4E4 *)a2)->unk2) {
+    if (lvl >= a2->unk2) {
         return 0;
     }
 
-    val = (*(s16 **)((u8 *)a2 + 0x08))[lvl];
+    val = (((s16 *)a2->unk8))[lvl];
     if (val == 0) {
         return 0;
     }
 
     idx2 = a0[3];
-    if (idx2 >= ((Unkstruct_8002F4E4 *)a2)->unkC) {
+    if (idx2 >= a2->unkC) {
         return 0;
     }
     val -= 1;
@@ -2366,8 +2366,8 @@ s32 func_8002F4E4(u8 *a0) {
      * and reorders the mult delay shadow (sll before lw). Cookbook lever C:
      * the fix was to UNPIN.
      */
-    rowBytes = ((Unkstruct_8002F4E4 *)a2)->unkE * 2;
-    row = (u16 *)((u8 *)(*(u16 **)((u8 *)a2 + 0x10)) + idx2 * rowBytes);
+    rowBytes = a2->unkE * 2;
+    row = (u16 *)((u8 *)(((u16 *)a2->unk10)) + idx2 * rowBytes);
     word = row[val];
 
     if (word != 0x7F) {
@@ -2381,7 +2381,7 @@ s32 func_8002F4E4(u8 *a0) {
 extern s16 D_800A4EF0;
 extern void func_8002F620(void);
 
-void func_8002F5C8(u8 *a0) {
+void func_8002F5C8(Unkstruct_8002F4E4 *a0) {
     extern Unkstruct_8002F4E4 *D_800A4EE8;
     s16 *p = &D_800A4EF0;
     u16 temp;
@@ -2389,7 +2389,7 @@ void func_8002F5C8(u8 *a0) {
     if (*p != 0) {
         func_8002F620();
     }
-    temp = ((Unkstruct_8002F4E4 *)a0)->unk0;
+    temp = a0->unk0;
     D_800A4EE8 = a0;
     *p = temp;
 }
@@ -3906,7 +3906,7 @@ void func_800314DC(Ent30D80 *p) {
 
 void func_800316F8(s32 arg0)
 {
-    s32 base;
+    Ent30D80 *base;
     u16 *ptr;
     u16 speed;
     u16 delta;
@@ -3915,11 +3915,11 @@ void func_800316F8(s32 arg0)
 
     base = arg0;
     delta = 0;
-    ptr = *(u16 **)(base + 0x14);
+    ptr = *(u16 **)((u8 *)base + 0x14);
     speed = 0;
-    ((Ent30D80 *)base)->unk37 = 0;
-    ((Ent30D80 *)base)->unk18.val = 0;
-    ((Ent30D80 *)base)->unk1C.f.unk20 = CAST_SIGN(u32, base, 0x24);
+    base->unk37 = 0;
+    base->unk18.val = 0;
+    base->unk1C.f.unk20 = CAST_SIGN(u32, (u8 *)base, 0x24);
     if (ptr == NULL) {
         return;
     }
@@ -3927,103 +3927,103 @@ void func_800316F8(s32 arg0)
     case 1:
         speed = ptr[1];
         delta = ptr[2];
-        ((Ent30D80 *)base)->unk1C.f.unk30 = 0;
-        ((Ent30D80 *)base)->unk38.v0.unk38 = 1;
-        ((Ent30D80 *)base)->unk38.v0.unk3A = ptr[3];
-        ((Ent30D80 *)base)->unk38.v0.unk3C = ptr[4];
-        ((Ent30D80 *)base)->unkC.v0.unk10.h.hi = ptr[7];
+        base->unk1C.f.unk30 = 0;
+        base->unk38.v0.unk38 = 1;
+        base->unk38.v0.unk3A = ptr[3];
+        base->unk38.v0.unk3C = ptr[4];
+        base->unkC.v0.unk10.h.hi = ptr[7];
         break;
     case 9:
         speed = ptr[1];
         tmp1 = ptr[2];
-        ((Ent30D80 *)base)->unk1C.f.unk30 = 0;
-        ((Ent30D80 *)base)->unk38.v0.unk38 = 1;
-        ((Ent30D80 *)base)->unk38.v0.unk3A = ptr[3];
-        ((Ent30D80 *)base)->unk38.v0.unk3C = ptr[4] + ((Ent30D80 *)base)->unk1C.f.unk20;
-        delta = tmp1 + ((Ent30D80 *)base)->unk1C.f.unk20;
-        ((Ent30D80 *)base)->unkC.v0.unk10.h.hi = ptr[7];
+        base->unk1C.f.unk30 = 0;
+        base->unk38.v0.unk38 = 1;
+        base->unk38.v0.unk3A = ptr[3];
+        base->unk38.v0.unk3C = ptr[4] + base->unk1C.f.unk20;
+        delta = tmp1 + base->unk1C.f.unk20;
+        base->unkC.v0.unk10.h.hi = ptr[7];
         break;
     case 6:
         speed = ptr[2];
         delta = ptr[3];
-        ((Ent30D80 *)base)->unk1C.f.unk30 = 0;
-        ((Ent30D80 *)base)->unk38.v0.unk38 = 1;
-        ((Ent30D80 *)base)->unk38.v0.unk3A = ptr[4];
-        ((Ent30D80 *)base)->unk38.v0.unk3C = ptr[5];
-        ((Ent30D80 *)base)->unkC.v0.unk10.h.hi = ptr[8];
+        base->unk1C.f.unk30 = 0;
+        base->unk38.v0.unk38 = 1;
+        base->unk38.v0.unk3A = ptr[4];
+        base->unk38.v0.unk3C = ptr[5];
+        base->unkC.v0.unk10.h.hi = ptr[8];
         goto L188c;
     case 10:
         speed = ptr[2];
         tmp = ptr[3];
-        ((Ent30D80 *)base)->unk1C.f.unk30 = 0;
-        ((Ent30D80 *)base)->unk38.v0.unk38 = 1;
-        ((Ent30D80 *)base)->unk38.v0.unk3A = ptr[4];
-        ((Ent30D80 *)base)->unk38.v0.unk3C = ptr[5] + ((Ent30D80 *)base)->unk1C.f.unk20;
-        ((Ent30D80 *)base)->unkC.v0.unk10.h.hi = ptr[8];
+        base->unk1C.f.unk30 = 0;
+        base->unk38.v0.unk38 = 1;
+        base->unk38.v0.unk3A = ptr[4];
+        base->unk38.v0.unk3C = ptr[5] + base->unk1C.f.unk20;
+        base->unkC.v0.unk10.h.hi = ptr[8];
         goto L18ac;
     case 0:
-        ((Ent30D80 *)base)->unk38.v0.unk38 = 0;
+        base->unk38.v0.unk38 = 0;
         speed = ptr[1];
         delta = ptr[2];
-        ((Ent30D80 *)base)->unkC.v0.unk10.h.hi = ptr[5];
-        ((Ent30D80 *)base)->unk1C.f.unk30 = 0;
+        base->unkC.v0.unk10.h.hi = ptr[5];
+        base->unk1C.f.unk30 = 0;
         break;
     case 7:
-        ((Ent30D80 *)base)->unk38.v0.unk38 = 0;
+        base->unk38.v0.unk38 = 0;
         speed = ptr[1];
-        delta = ptr[2] + ((Ent30D80 *)base)->unk1C.f.unk20;
-        ((Ent30D80 *)base)->unkC.v0.unk10.h.hi = ptr[5];
-        ((Ent30D80 *)base)->unk1C.f.unk30 = 0;
+        delta = ptr[2] + base->unk1C.f.unk20;
+        base->unkC.v0.unk10.h.hi = ptr[5];
+        base->unk1C.f.unk30 = 0;
         break;
     case 5:
-        ((Ent30D80 *)base)->unk38.v0.unk38 = 0;
+        base->unk38.v0.unk38 = 0;
         speed = ptr[2];
         delta = ptr[3];
-        ((Ent30D80 *)base)->unkC.v0.unk10.h.hi = ptr[6];
+        base->unkC.v0.unk10.h.hi = ptr[6];
     L188c:
-        ((Ent30D80 *)base)->unk1C.f.unk30 = ptr[1];
+        base->unk1C.f.unk30 = ptr[1];
         break;
     case 8:
-        ((Ent30D80 *)base)->unk38.v0.unk38 = 0;
+        base->unk38.v0.unk38 = 0;
         speed = ptr[2];
         tmp = ptr[3];
-        ((Ent30D80 *)base)->unkC.v0.unk10.h.hi = ptr[6];
+        base->unkC.v0.unk10.h.hi = ptr[6];
     L18ac:
-        delta = tmp + ((Ent30D80 *)base)->unk1C.f.unk20;
-        ((Ent30D80 *)base)->unk1C.f.unk30 = ptr[1];
+        delta = tmp + base->unk1C.f.unk20;
+        base->unk1C.f.unk30 = ptr[1];
         break;
     case 2:
-        ((Ent30D80 *)base)->unk38.v0.unk38 = 0;
+        base->unk38.v0.unk38 = 0;
         goto L18f4;
     case 3:
-        ((Ent30D80 *)base)->unk37 |= 2;
-        ((Ent30D80 *)base)->unk1C.f.unk1C = (s32)(s16)ptr[2] << 8;
-        ((Ent30D80 *)base)->unk1C.f.unk32.u = ptr[3];
-        ((Ent30D80 *)base)->unk38.v0.unk38 = 0;
+        base->unk37 |= 2;
+        base->unk1C.f.unk1C = (s32)(s16)ptr[2] << 8;
+        base->unk1C.f.unk32.u = ptr[3];
+        base->unk38.v0.unk38 = 0;
     L18f4:
-        ((Ent30D80 *)base)->unkC.v0.unk10.h.hi = ptr[1];
-        ((Ent30D80 *)base)->unk1C.f.unk30 = 0;
+        base->unkC.v0.unk10.h.hi = ptr[1];
+        base->unk1C.f.unk30 = 0;
         return;
     case 4:
-        ((Ent30D80 *)base)->unk37 |= 2;
-        ((Ent30D80 *)base)->unk1C.f.unk1C = (s32)(s16)ptr[1] << 8;
-        ((Ent30D80 *)base)->unk1C.f.unk32.u = ptr[2];
-        ((Ent30D80 *)base)->unk38.v0.unk38 = 0;
-        ((Ent30D80 *)base)->unk1C.f.unk30 = 0;
+        base->unk37 |= 2;
+        base->unk1C.f.unk1C = (s32)(s16)ptr[1] << 8;
+        base->unk1C.f.unk32.u = ptr[2];
+        base->unk38.v0.unk38 = 0;
+        base->unk1C.f.unk30 = 0;
         return;
     }
     if (speed == 0) {
         return;
     }
-    if (((Ent30D80 *)base)->unk1C.f.unk24.val == delta) {
+    if (base->unk1C.f.unk24.val == delta) {
         return;
     }
-    ((Ent30D80 *)base)->unk1C.f.unk28.val = delta;
-    ((Ent30D80 *)base)->unk37 |= 1;
-    if (delta < ((Ent30D80 *)base)->unk1C.f.unk24.val) {
-        ((Ent30D80 *)base)->unk1C.f.unk2C.val = -speed;
+    base->unk1C.f.unk28.val = delta;
+    base->unk37 |= 1;
+    if (delta < base->unk1C.f.unk24.val) {
+        base->unk1C.f.unk2C.val = -speed;
     } else {
-        ((Ent30D80 *)base)->unk1C.f.unk2C.val = speed;
+        base->unk1C.f.unk2C.val = speed;
     }
 }
 
@@ -4042,7 +4042,7 @@ void func_80031988(Ent30D80 *arg0) {
             rec = (u16 *)rec[4];
             break;
         case 7:
-            base = ((Ent30D80 *)arg0)->unk1C.f.unk20;
+            base = arg0->unk1C.f.unk20;
             n = rec[3] + base;
             rec = (u16 *)rec[4];
             break;
@@ -4051,7 +4051,7 @@ void func_80031988(Ent30D80 *arg0) {
             rec = (u16 *)rec[5];
             break;
         case 8:
-            base = ((Ent30D80 *)arg0)->unk1C.f.unk20;
+            base = arg0->unk1C.f.unk20;
             n = rec[4] + base;
             rec = (u16 *)rec[5];
             break;
@@ -4060,7 +4060,7 @@ void func_80031988(Ent30D80 *arg0) {
             rec = (u16 *)rec[6];
             break;
         case 9:
-            base = ((Ent30D80 *)arg0)->unk1C.f.unk20;
+            base = arg0->unk1C.f.unk20;
             n = rec[5] + base;
             rec = (u16 *)rec[6];
             break;
@@ -4069,21 +4069,21 @@ void func_80031988(Ent30D80 *arg0) {
             rec = (u16 *)rec[7];
             break;
         case 10:
-            base = ((Ent30D80 *)arg0)->unk1C.f.unk20;
+            base = arg0->unk1C.f.unk20;
             n = rec[6] + base;
             rec = (u16 *)rec[7];
             break;
         default:
             return;
         }
-        if (((Ent30D80 *)arg0)->unk1C.f.unk24.val != (n & 0xFFFF)) {
-            ((Ent30D80 *)arg0)->unk38.v0.unk38 = 0;
-            ((Ent30D80 *)arg0)->unk1C.f.unk28.val = n & 0xFFFF;
-            ((Ent30D80 *)arg0)->unk37 |= 1;
-            if (((Ent30D80 *)arg0)->unk1C.f.unk24.val > (n & 0xFFFF)) {
-                ((Ent30D80 *)arg0)->unk1C.f.unk2C.val = -(s32)rec;
+        if (arg0->unk1C.f.unk24.val != (n & 0xFFFF)) {
+            arg0->unk38.v0.unk38 = 0;
+            arg0->unk1C.f.unk28.val = n & 0xFFFF;
+            arg0->unk37 |= 1;
+            if (arg0->unk1C.f.unk24.val > (n & 0xFFFF)) {
+                arg0->unk1C.f.unk2C.val = -(s32)rec;
             } else {
-                ((Ent30D80 *)arg0)->unk1C.f.unk2C.val = (s32)rec;
+                arg0->unk1C.f.unk2C.val = (s32)rec;
             }
         }
     }
@@ -4190,7 +4190,7 @@ void func_80031BE0(void)
 void func_80031CC8(void) {
     extern u16 D_800A46E8[];
     extern void func_8003350C(s32 a0, s32 a1);
-    extern void func_80034650(u8 *a0, s32 a1);
+    extern void func_80034650(Ent30D80 *param_1, s32 param_2);
     u8 *p;
     s32 i;
 
@@ -4272,7 +4272,7 @@ void func_80031E94(void) {
 
 extern u16 D_800A46E8[];
 extern void func_8003350C(s32, s32);
-extern void func_80034AE0(void *);
+extern void func_80034AE0(Ent30D80 *a0);
 
 void func_80031F14(void) {
     u8 *p;
@@ -4298,7 +4298,7 @@ void func_80031F14(void) {
 
 void func_80031FC8(void) {
     extern u16 D_800A46E8[];
-    extern void func_80034B0C(s32 a0);
+    extern void func_80034B0C(Ent30D80 *a0);
     u16 *p;
     s32 i;
 
@@ -5528,7 +5528,7 @@ s32 func_800331D4(s32 arg0) {
 extern u16 D_800A46E8[];
 
 extern void func_80030D80(Ent30D80 *arg0, s16 arg1);
-extern void func_80034650(u8 *, s32);
+extern void func_80034650(Ent30D80 *param_1, s32 param_2);
 
 void func_8003324C(s32 arg0) {
     u8 *base;
@@ -5593,7 +5593,7 @@ extern u16 D_800A46E8[];
 extern void func_80030D80(Ent30D80 *arg0, s16 arg1);
 /* TU already declares func_80034650 as (u8 *, s32) above func_8003324C
  * (src/800.c) — a `void *` redeclaration here would conflict with it. */
-extern void func_80034650(u8 *a0, s32 a1);
+extern void func_80034650(Ent30D80 *param_1, s32 param_2);
 
 void func_80033398(u32 arg0)
 {
@@ -5615,7 +5615,7 @@ void func_80033398(u32 arg0)
     u8 *s3v;
     u8 *s2v;
     s32 s1v;
-    u8 *s0v;
+    Ent30D80 *s0v;
     s32 t0;
 
     s7v = arg0;
@@ -5640,14 +5640,14 @@ void func_80033398(u32 arg0)
                     u8 *p = s2v + s1v;
                     if (p[0xE] != 0) {
                         p[0xE] = 0;
-                        ((Ent30D80 *)s0v)->unk38.v0.unk40.v2.unk0 = 0;
-                        if (s0v[0x4E] != 0) {
+                        s0v->unk38.v0.unk40.v2.unk0 = 0;
+                        if (s0v->unk4E != 0) {
                             func_80030D80((Ent30D80 *)s0v, 0);
                         }
                     }
                 }
                 s1v++;
-                s0v += 0x54;
+                s0v += 1;
                 if (s1v < 8) goto inner;
                 *(u16 *)s2v = 0;
                 break;
@@ -5924,7 +5924,7 @@ extern const u16 D_800731A0[];
 extern u16 D_8007321E;
 extern s16 D_800A4EF6;
 
-extern void func_80034650(u8 *, s32);
+extern void func_80034650(Ent30D80 *param_1, s32 param_2);
 extern void func_800336A8(Ent30D80 *arg);
 extern s32  func_80030CA4(u16);
 extern s16  func_8003F144(s32, s32, s32, VagAtr *);
@@ -6412,7 +6412,7 @@ extern s16 D_800A4EF0;
 
 extern s32 func_8003310C(s32);
 extern s32 func_800348A8(u32);
-extern void func_80034650(u8 *, s32);
+extern void func_80034650(Ent30D80 *param_1, s32 param_2);
 
 s32 func_80034314(u32 arg0, u8 *p, u32 arg2) {
     u32 flags;
@@ -6542,18 +6542,18 @@ extern u8 D_800A4988[];
 
 void func_80030D80(Ent30D80 *arg0, s16 arg1);
 
-void func_80034650(u8 *param_1, s32 param_2)
+void func_80034650(Ent30D80 *param_1, s32 param_2)
 {
     s32 i;
     s32 pm;
 
     pm = (param_2 & 0xFF) << 16;
     for (i = 0; i < 8; i++) {
-        if (*(param_1 + i + 0x3A) != 0) {
+        if (*((u8 *)param_1 + i + 0x3A) != 0) {
             func_80030D80((Ent30D80 *)(D_800A4988 + i * 0x54), pm >> 16);
         }
     }
-    *(u16 *)param_1 = 0;
+    param_1->unk00.u = 0;
 }
 
 /* TU decls (src/800.c): `typedef struct Ent30D80 {...} Ent30D80;` and
@@ -6702,16 +6702,16 @@ void func_8003491C(s32 arg0)
 extern s8 D_800A4F17;
 
 void func_80034A54(s32 a0) {
-    s32 self = a0;
-    u8 v0 = ((Ent30D80 *)self)->unk37;
+    Ent30D80 *self = a0;
+    u8 v0 = self->unk37;
 
     if ((v0 & 0x1) != 0) {
         s8 *p = &D_800A4F17;
         s8 old = *p;
         *p = 1;
-        ((Ent30D80 *)self)->unk1C.f.unk32.b = 1;
-        ((Ent30D80 *)self)->unk1C.f.unk2C.h.hi = 0x3FF;
-        ((Ent30D80 *)self)->unk1C.f.unk30 = 0xFFF;
+        self->unk1C.f.unk32.b = 1;
+        self->unk1C.f.unk2C.h.hi = 0x3FF;
+        self->unk1C.f.unk30 = 0xFFF;
         *p = old;
     }
 }
@@ -6720,26 +6720,26 @@ void func_80034A54(s32 a0) {
 extern s8 D_800A4F17;
 
 void func_80034A9C(void *a0) {
-    void *a1 = a0;
+    Ent30D80 *a1 = a0;
     u8 *v1;
     u8 old;
 
-    if (((Ent30D80 *)a1)->unk1C.f.unk30 == 0x3FFF) {
+    if (a1->unk1C.f.unk30 == 0x3FFF) {
         return;
     }
     v1 = (u8 *)&D_800A4F17;
     old = *v1;
     *v1 = 1;
-    ((Ent30D80 *)a1)->unk1C.f.unk32.s = 1;
-    ((Ent30D80 *)a1)->unk1C.f.unk2C.h.hi = 0x3FF;
-    ((Ent30D80 *)a1)->unk1C.f.unk30 = 0x3FFF;
+    a1->unk1C.f.unk32.s = 1;
+    a1->unk1C.f.unk2C.h.hi = 0x3FF;
+    a1->unk1C.f.unk30 = 0x3FFF;
     *v1 = old;
 }
 
 
 extern s8 D_800A4F17;
 
-void func_80034AE0(void *a0)
+void func_80034AE0(Ent30D80 *a0)
 {
     s8 *v1;
     s8 orig;
@@ -6747,22 +6747,22 @@ void func_80034AE0(void *a0)
     v1 = &D_800A4F17;
     orig = *v1;
     *v1 = 1;
-    ((Ent30D80 *)a0)->unk1C.f.unk28.h.b2.s = 1;
-    ((Ent30D80 *)a0)->unk1C.f.unk24.h.hi = 0x3FF;
-    ((Ent30D80 *)a0)->unk1C.f.unk28.h.lo = 0;
+    a0->unk1C.f.unk28.h.b2.s = 1;
+    a0->unk1C.f.unk24.h.hi = 0x3FF;
+    a0->unk1C.f.unk28.h.lo = 0;
     *v1 = orig;
 }
 
 
 extern s8 D_800A4F17;
 
-void func_80034B0C(s32 a0) {
+void func_80034B0C(Ent30D80 *a0) {
     s8 *p = &D_800A4F17;
     s8 old = *p;
     *p = 1;
-    ((Ent30D80 *)a0)->unk1C.f.unk28.h.b2.u = 1;
-    ((Ent30D80 *)a0)->unk1C.f.unk24.h.hi = 0x3FF;
-    ((Ent30D80 *)a0)->unk1C.f.unk28.h.lo = 0x3FFF;
+    a0->unk1C.f.unk28.h.b2.u = 1;
+    a0->unk1C.f.unk24.h.hi = 0x3FF;
+    a0->unk1C.f.unk28.h.lo = 0x3FFF;
     *p = old;
 }
 
@@ -6872,7 +6872,7 @@ extern s32 D_8006AEF8;
 extern s32 D_8006AEFC;
 extern u8 D_80076118[];
 
-s32 func_80034CF0(u8 *p) {
+s32 func_80034CF0(Unkstruct_80034DFC *p) {
     s32 idx = D_8006AEFC;
     u8 saved = D_8006AEF5;
     s32 limit = D_8006AEF8;
@@ -6894,15 +6894,15 @@ s32 func_80034CF0(u8 *p) {
 
     self = D_80076118 + D_8006AEFC * 0x30;
 
-    ((Unkstruct_80034DFC *)self)->unk8 = ((Unkstruct_80034DFC *)p)->unk8;
-    ((Unkstruct_80034DFC *)self)->unkC = ((Unkstruct_80034DFC *)p)->unkC;
-    ((Unkstruct_80034DFC *)self)->unk10 = ((Unkstruct_80034DFC *)p)->unk10;
-    ((Unkstruct_80034DFC *)self)->unk14 = ((Unkstruct_80034DFC *)p)->unk14;
-    ((Unkstruct_80034DFC *)self)->unk18 = ((Unkstruct_80034DFC *)p)->unk18;
-    ((Unkstruct_80034DFC *)self)->unk1C = ((Unkstruct_80034DFC *)p)->unk1C;
-    ((Unkstruct_80034DFC *)self)->unk20 = ((Unkstruct_80034DFC *)p)->unk20;
-    ((Unkstruct_80034DFC *)self)->unk24 = ((Unkstruct_80034DFC *)p)->unk24;
-    f28 = ((Unkstruct_80034DFC *)p)->unk28;
+    ((Unkstruct_80034DFC *)self)->unk8 = p->unk8;
+    ((Unkstruct_80034DFC *)self)->unkC = p->unkC;
+    ((Unkstruct_80034DFC *)self)->unk10 = p->unk10;
+    ((Unkstruct_80034DFC *)self)->unk14 = p->unk14;
+    ((Unkstruct_80034DFC *)self)->unk18 = p->unk18;
+    ((Unkstruct_80034DFC *)self)->unk1C = p->unk1C;
+    ((Unkstruct_80034DFC *)self)->unk20 = p->unk20;
+    ((Unkstruct_80034DFC *)self)->unk24 = p->unk24;
+    f28 = p->unk28;
 
     self[0] = 1;
     self[1] = 0;
