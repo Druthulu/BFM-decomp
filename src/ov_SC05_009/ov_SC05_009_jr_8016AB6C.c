@@ -2372,7 +2372,7 @@ s32 func_8016BEA0(s32 param_1)
 
 
 
-extern void func_8016BFD0(s32 a0, s32 a1, s32 a2, s32 a3, void *a4);
+extern void func_8016BFD0(s32 a0, struct packed_word *a1, struct packed_word *a2, s32 a3, void *a4);
 extern s32 D_80195E20;
 
 void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3) {

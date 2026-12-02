@@ -1839,7 +1839,7 @@ extern void func_8016BCC0(void *arg0);
 extern s32 func_8016BD78(s32 param_1);
 extern s32 func_8016BEA0(s32 param_1);
 extern void func_8016BF34(void *a0);
-extern void func_8016BFD0(s32 a0, s32 a1, s32 a2, s32 a3, void *a4);
+extern void func_8016BFD0(s32 a0, struct packed_word *a1, struct packed_word *a2, s32 a3, void *a4);
 extern s32 D_80191280;
 extern void (*D_80181D2C[])(void);
 extern void func_8016C14C(Unkstruct_80126B58 *a0);

@@ -2088,7 +2088,7 @@ extern M2C_UNK D_8018EDC0;
 
 
 
-extern void func_8016BFD0(s32 a0, s32 a1, s32 a2, s32 a3, void *a4);
+extern void func_8016BFD0(s32 a0, struct packed_word *a1, struct packed_word *a2, s32 a3, void *a4);
 extern s32 D_8018ED48;
 
 #include "../shared/ov/func_8016BFA8__8fca9ba6.h"
