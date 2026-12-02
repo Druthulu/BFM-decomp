@@ -1878,7 +1878,7 @@ extern void func_8016E728(u8 *a0);
 extern void func_8016E7C8(int param_1, short *p1, unsigned int *p2);
 extern void func_8016E778(int param_1);
 extern void func_8016E7C8(int param_1, short *param_2, unsigned int *param_3);
-extern s32 D_80115218;
+extern struct Entry_8016E95C D_80115218;
 extern void func_8016E8F0(void);
 extern void func_8016E918(short param_1, short param_2);
 extern void func_8016E95C(void);
@@ -1923,7 +1923,7 @@ extern s16 D_80126D20;
 extern void func_8016EE94(s32 a0, s32 a1);
 extern void func_8016EFC8(s32 a0, s32 a1);
 extern s32 func_8016EFA8(s32 a0);
-extern void func_8016F094(s32 *a0);
+extern void func_8016F094(Unkstruct_80126B58 *a0);
 extern s32 func_8016F0AC(void);
 extern s32 D_8019410C;
 extern void func_8016F250(void);
@@ -7573,7 +7573,7 @@ void func_80182344(s32 param_1) {
 extern void guess_ReturnPlayerToStandingState(s32 a0, s32 a1, s32 a2);
 extern s32 D_80195028;
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern void func_8016F094(s32 *a0);
+extern void func_8016F094(Unkstruct_80126B58 *a0);
 
 void func_80182380(void) {
     ((void (*)(void *, s32))guess_ReturnPlayerToStandingState)(&D_80195028, 0x1000000);

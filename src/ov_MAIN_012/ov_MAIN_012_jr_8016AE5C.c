@@ -4454,7 +4454,7 @@ typedef void (*Handler)(Entry_tag *);
 
 void func_8016E95C() {
 
-    extern s32 D_80115218;
+    extern struct Entry_8016E95C D_80115218;
     extern Handler D_8018174C[];
 
     Entry_tag *p;
