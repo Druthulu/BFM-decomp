@@ -35,8 +35,8 @@ cause: 2 names (16 B, all members placeholders) bound to 3 distinct objects, non
 
 ### 8d605044e3bf
 names: Tbl8_801AFF3C, Unkstruct_801343C4
-cause: 2 names (8 B, all members placeholders) bound to 90 distinct objects, none bound to two names: 0x800599B8(arg0), 0x801343C4(arg1), 0x801343C4(arg2), 0x80143640(arg1), 0x801437D8(arg1), 0x801850D8(arg4), 0x801888CC, 0x801888EC …; full list: tools/struct_twins.py --show 8d605044e3bf
+cause: 2 names (8 B, all members placeholders) bound to 93 distinct objects, none bound to two names: 0x800599B8(arg0), 0x801343C4(arg1), 0x801343C4(arg2), 0x80143640(arg1), 0x801437D8(arg1), 0x801850D8(arg4), 0x801888CC, 0x801888EC …; full list: tools/struct_twins.py --show 8d605044e3bf
 - `Tbl8_801AFF3C`: 2 obj — 0x801AFF3C, ov_SC06_025/0x8017EA74:tbl
-- `Unkstruct_801343C4`: 88 obj — 0x800599B8(arg0), 0x801343C4(arg1), 0x801343C4(arg2), 0x80143640(arg1), 0x801437D8(arg1), 0x801850D8(arg4), 0x801888CC, 0x801888EC (+80)
+- `Unkstruct_801343C4`: 91 obj — 0x800599B8(arg0), 0x801343C4(arg1), 0x801343C4(arg2), 0x80143640(arg1), 0x801437D8(arg1), 0x801850D8(arg4), 0x801888CC, 0x801888EC (+83)
 
 ## Dead kept
