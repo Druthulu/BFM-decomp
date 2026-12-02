@@ -2409,7 +2409,7 @@ extern void func_80172BC8(void *a0);
 extern void func_80172B80(u8 *a0);
 extern void func_80172C48(void);
 extern void func_80172CA0(void *a0);
-extern void func_80172C50(void *a0);
+extern void func_80172C50(SVECTOR *a0);
 extern void func_80172D14(u8 *a0);
 extern void func_80172CDC(u8 *a0);
 extern void func_80172D14(u8 * a0);

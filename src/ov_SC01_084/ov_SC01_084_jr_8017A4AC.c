@@ -2604,7 +2604,7 @@ extern void func_80172780(void*);
 extern void func_80172894(void*);
 extern void func_801729B0(s32);
 extern void func_80172B14(s16);
-extern void func_80172C50(u16 *);
+extern void func_80172C50(SVECTOR *a0);
 extern void func_80172D68(s32);
 extern void func_80172E94(void);
 extern void func_80172ED4(void);
