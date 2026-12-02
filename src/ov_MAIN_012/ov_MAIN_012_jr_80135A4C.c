@@ -89,7 +89,7 @@ extern void func_800190AC(void);
 extern void func_8012956C(void);
 extern void func_8016E95C(void);
 extern void func_801754A8(void);
-extern void func_8013BC7C(void *arg0);
+extern void func_8013BC7C(Unkstruct_8017FA5C *arg0);
 extern void func_8013BCDC(void);
 extern void func_801379FC(void);
 extern void func_8001212C(void);
@@ -601,8 +601,8 @@ extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3,
 
 s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3) {
     extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, s16 *param_4);
-    extern s32 func_80135EB0(void *arg0, s32 arg1_);
-    extern void func_80136A94(s32 a0, s32 a1, s32 a2, s32 a3);
+    extern s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1);
+    extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
     extern s32 func_80133AB0(s16, s16, s16, s32);
     extern u8 D_8017E910;
     extern u8 D_8017E914;
@@ -726,9 +726,9 @@ docall:
  *    `sll/sra` and shortens it by one instruction.
  */
 extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, s16 *param_4);
-extern s32 func_80135EB0(void *arg0, s32 arg1_);
+extern s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1);
 extern s32 func_801345F8(s32 arg);
-extern void func_80136A94(s32 a0, s32 a1, s32 a2, s32 a3);
+extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
 extern s32 D_80184134;
 extern s32 D_80184154;
 

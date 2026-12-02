@@ -89,7 +89,7 @@ extern void func_800190AC(void);
 extern void func_8012956C(void);
 extern void func_8016E95C(void);
 extern void func_801754A8(void);
-extern void func_8013BC7C(void *arg0);
+extern void func_8013BC7C(Unkstruct_8017FA5C *arg0);
 extern void func_8013BCDC(void);
 extern void func_801379FC(void);
 extern void func_8001212C(void);
@@ -596,10 +596,10 @@ extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern int func_80134A74(int, s16, s16, int);
 extern int func_80135168(u16 arg0, u16 *p1, u16 *p2);
 extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, s16 *param_4);
-extern s32 func_80136334(void *arg0, s32 arg1, s32 arg2);
-extern s32 func_801365B8(void *arg0, s32 arg1, s32 arg2);
-extern s32 func_80136824(s32 arg0, s32 arg1, s32 arg2);
-extern void func_80136A94(s32 a0, s32 a1, s32 a2, s32 a3);
+extern s32 func_80136334(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
+extern s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
+extern s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
+extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
 extern void func_80136C3C(void);
 extern void func_80136C1C(void);
 extern void func_80136C44(void);
@@ -632,7 +632,7 @@ extern void func_801377B4(s32 a0, s32 a1, s32 a2);
 extern s32 guess_OpenTextWindow(s32 a0);
 extern s32 guess_OpenTextWindowCenteredAt(int a0, int a1);
 extern void func_801376C8(int a0);
-extern void func_80139BE0(s32 a0);
+extern void func_80139BE0(struct S8013A0A4 *param_1);
 extern s32 aF801376E8(int a0, int a1);
 extern s32 D_80127524;
 extern s32 D_80127528;
@@ -749,7 +749,7 @@ void func_80138BE0(int p)
 
 extern void func_80139C7C(u8 *a0);
 extern s32 func_8013A8FC(s32 arg0);
-extern void func_80139BE0(s32 a0);
+extern void func_80139BE0(struct S8013A0A4 *param_1);
 
 s32 func_80138C60(s32 arg0)
 {
@@ -842,7 +842,7 @@ void func_801397B0(s32 arg0)
     extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
     extern u8 D_8017E9C8;
     extern u8 D_8017EA0C;
-    u8 *e;
+    struct S8013A0A4 *e;
     s32 off;
     s32 buf[12];
     u8 *b164;
@@ -857,7 +857,7 @@ void func_801397B0(s32 arg0)
 
     e = (u8 *)arg0;
     b164 = (u8 *)&D_8017E9C8;
-    off = ((s32)((Unkstruct_801397B0_6 *)e)->unk20 - 1) << 2;
+    off = ((s32)e->unk20 - 1) << 2;
     b164 = off + b164;
 
     ((Unkstruct_801397B0_5 *)buf)->unk0 = 0;
@@ -875,7 +875,7 @@ void func_801397B0(s32 arg0)
         ((Unkstruct_801397B0_5 *)buf)->unk16 = 0x80;
         ((Unkstruct_801397B0_5 *)buf)->unk15 = 0x80;
         ((Unkstruct_801397B0_5 *)buf)->unk14 = 0x80;
-        ((Unkstruct_801397B0_5 *)buf)->unk6 = ((Unkstruct_801397B0_6 *)e)->unk32;
+        ((Unkstruct_801397B0_5 *)buf)->unk6 = e->unk32;
         ((Unkstruct_801397B0_5 *)buf)->unk8 = 0x20;
         ((Unkstruct_801397B0_5 *)buf)->unkA = 0x28;
     } while (0);
@@ -885,22 +885,22 @@ void func_801397B0(s32 arg0)
     vv = CAST_SIGN(u16, b164, 2);
     ((Unkstruct_801397B0_5 *)buf)->unkF = vv;
 
-    if (((Unkstruct_801397B0_6 *)e)->unk22 & 8) {
+    if (e->unk22 & 8) {
         ((Unkstruct_801397B0_5 *)buf)->unk4 =
-            ((Unkstruct_801397B0_6 *)e)->unk30 + ((Unkstruct_801397B0_6 *)e)->unk34.u + 0x28;
-        sc = -((Unkstruct_801397B0_6 *)e)->unk28.u;
+            e->unk30 + e->unk34.u + 0x28;
+        sc = -e->unk28.u;
     } else {
-        ((Unkstruct_801397B0_5 *)buf)->unk4 = ((Unkstruct_801397B0_6 *)e)->unk30 - 0x28;
-        sc = ((Unkstruct_801397B0_6 *)e)->unk28.u;
+        ((Unkstruct_801397B0_5 *)buf)->unk4 = e->unk30 - 0x28;
+        sc = e->unk28.u;
     }
     ((Unkstruct_801397B0_5 *)buf)->unk1C = sc;
-    ((Unkstruct_801397B0_5 *)buf)->unk1E = ((Unkstruct_801397B0_6 *)e)->unk2A.u;
+    ((Unkstruct_801397B0_5 *)buf)->unk1E = e->unk2A.u;
     ((Unkstruct_801397B0_5 *)buf)->unk1A = 0;
     ((Unkstruct_801397B0_5 *)buf)->unk18 = 0;
     ((Unkstruct_801397B0_5 *)buf)->unk20 = 0;
 
     GsSortSprite(buf, &guess_g_OrderingTables[(u16)guess_g_DoubleBufferIndex * 20],
-                 ((Unkstruct_801397B0_6 *)e)->unk1A);
+                 e->unk1A);
 }
 
 
@@ -933,15 +933,15 @@ void func_801397B0(s32 arg0)
 
 extern unsigned char D_8017E94C[];
 
-    void func_80139BE0(int param_1)
+    void func_80139BE0(struct S8013A0A4 *param_1)
 {
 
     extern unsigned char D_8017E94C[];
     int v;
 
-    if ((*(unsigned int *)(param_1 + 8) & 0x2000) == 0) {
-        short t = *(unsigned char *)(param_1 + 0x22) & 0x60;
-        int h = *(unsigned short *)(param_1 + 0x18);
+    if ((*(unsigned int *)((u8 *)param_1 + 8) & 0x2000) == 0) {
+        short t = *(unsigned char *)((u8 *)param_1 + 0x22) & 0x60;
+        int h = *(unsigned short *)((u8 *)param_1 + 0x18);
 
         if (h < 7) {
             if (h >= 2) {
@@ -952,13 +952,13 @@ extern unsigned char D_8017E94C[];
         } else {
             v = D_8017E94C[0];
         }
-        ((struct S8013A0A4 *)param_1)->field_2E = 3;
-        ((struct S8013A0A4 *)param_1)->unk2C = v;
+        param_1->field_2E = 3;
+        param_1->unk2C = v;
     }
-    ((struct S8013A0A4 *)param_1)->unk34.s = ((struct S8013A0A4 *)param_1)->unk2C * 6;
+    param_1->unk34.s = param_1->unk2C * 6;
     {
-        int x = ((struct S8013A0A4 *)param_1)->field_2E;
-        ((struct S8013A0A4 *)param_1)->unk36 = x * 12 + (x - 1) * 2;
+        int x = param_1->field_2E;
+        param_1->unk36 = x * 12 + (x - 1) * 2;
     }
 }
 

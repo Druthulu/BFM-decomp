@@ -89,7 +89,7 @@ extern void func_800190AC(void);
 extern void func_8012956C(void);
 extern void func_8016E95C(void);
 extern void func_801754A8(void);
-extern void func_8013BC7C(void *arg0);
+extern void func_8013BC7C(Unkstruct_8017FA5C *arg0);
 extern void func_8013BCDC(void);
 extern void func_801379FC(void);
 extern void func_8001212C(void);
@@ -595,10 +595,10 @@ extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern int func_80134A74(int, s16, s16, int);
 extern int func_80135168(u16 arg0, u16 *p1, u16 *p2);
 extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, s16 *param_4);
-extern s32 func_80136334(void *arg0, s32 arg1, s32 arg2);
-extern s32 func_801365B8(void *arg0, s32 arg1, s32 arg2);
-extern s32 func_80136824(s32 arg0, s32 arg1, s32 arg2);
-extern void func_80136A94(s32 a0, s32 a1, s32 a2, s32 a3);
+extern s32 func_80136334(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
+extern s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
+extern s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
+extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
 extern void func_80136C3C(void);
 extern void func_80136C1C(void);
 extern void func_80136C44(void);
@@ -631,7 +631,7 @@ extern void func_801377B4(s32 a0, s32 a1, s32 a2);
 extern s32 guess_OpenTextWindow(s32 a0);
 extern s32 guess_OpenTextWindowCenteredAt(int a0, int a1);
 extern void func_801376C8(int a0);
-extern void func_80139BE0(s32 a0);
+extern void func_80139BE0(struct S8013A0A4 *param_1);
 extern s32 aF801376E8(int a0, int a1);
 extern s32 D_80127524;
 extern s32 D_80127528;
@@ -712,7 +712,7 @@ extern void func_80139A44(s32 a0, u16 a1);
 extern void func_80139A68(s32 a0, u16 a1);
 extern void func_80139A8C(s32 a0);
 extern unsigned char D_8017E94C[];
-extern void func_80139BE0(int param_1);
+extern void func_80139BE0(struct S8013A0A4 *param_1);
 extern s16 D_8012811A;
 extern void func_80139DEC(void);
 extern void func_80139DF4(s32 a0);
@@ -779,13 +779,13 @@ void func_8013B568(s32 arg0) {
  *
  * 66/66 instructions byte-identical (match_one --o0).
  */
-void func_8013B598(s32 a0, u16 *a1) {
+void func_8013B598(s32 a0, Vec3s *a1) {
     extern Spr_8013B598 D_80185B58[];
 
     D_80185B58[a0].f0 = 1;
-    D_80185B58[a0].unk4 = ((Src_8013B598 *)a1)->x;
-    D_80185B58[a0].unk6 = ((Src_8013B598 *)a1)->y;
-    D_80185B58[a0].unk8 = ((Src_8013B598 *)a1)->z;
+    D_80185B58[a0].unk4 = a1->x;
+    D_80185B58[a0].unk6 = a1->y;
+    D_80185B58[a0].unk8 = a1->z;
     D_80185B58[a0].unkC = 0x100;
 }
 
@@ -793,14 +793,14 @@ void func_8013B598(s32 a0, u16 *a1) {
                     /* size 0x14 */
 
 
-void func_8013B6A0(s32 idx, u16 *src, s32 val)
+void func_8013B6A0(s32 idx, Vec3s *src, s32 val)
 {
     extern Ent_8013B6A0 D_80185B58[];
 
     D_80185B58[idx].f0 = 1;
-    D_80185B58[idx].unk4 = ((Src_8013B6A0 *)src)->x;
-    D_80185B58[idx].unk6 = ((Src_8013B6A0 *)src)->y;
-    D_80185B58[idx].unk8 = ((Src_8013B6A0 *)src)->z;
+    D_80185B58[idx].unk4 = src->x;
+    D_80185B58[idx].unk6 = src->y;
+    D_80185B58[idx].unk8 = src->z;
     D_80185B58[idx].unkC = val;
 }
 
@@ -920,8 +920,8 @@ void func_8013B83C(s32 a0, s32 a1, s32 a2) {
 
 extern void (*D_8017E338[])(void *);
 
-void func_8013BC7C(void *arg0) {
-    D_8017E338[((S_8013BC7C *)arg0)->unk68](arg0);
+void func_8013BC7C(Unkstruct_8017FA5C *arg0) {
+    D_8017E338[arg0->unk68](arg0);
 }
 
 
@@ -956,7 +956,7 @@ extern s16 D_80185B1A;
 extern s16 D_80185B1C;
 extern s16 D_80185B1E;
 
-void func_8013BD74(void *a0, s32 a1) {
+void func_8013BD74(Unkstruct_8017FA5C *a0, Unkstruct_8013B83C *a1) {
     /* §100 draft-LOCAL types: file-scope typedefs are NOT carried by extract_unit/remap_hseq, so a
        file-scope E_13BD74 banks the exemplar and then fails every sibling with `E_13BD74'
        undeclared (the §94 type-carry class, measured on ov_SC01_000). Block scope travels with the
@@ -976,14 +976,14 @@ void func_8013BD74(void *a0, s32 a1) {
     D_80185B1A = -0x78;
     D_80185B1C = 0x140;
     D_80185B1E = 0xF0;
-    ((Unkstruct_8017FA5C *)a0)->unk8 = (s32)a1;
-    ((Unkstruct_8017FA5C *)a0)->unkC = (void *)(a1 + 8);
-    base = a1 + 0x4008;
+    a0->unk8 = (s32)a1;
+    a0->unkC = (void *)((u8 *)a1 + 8);
+    base = (u8 *)a1 + 0x4008;
     if (((u8 *)a1)[4] == 0) {
-        p = (s32 *)((Unkstruct_8017FA5C *)a0)->unkC;
+        p = (s32 *)a0->unkC;
         for (i = 0; i < 0x1000; i++) {
             if (*p != 0) {
-                *p += (s32)((Unkstruct_8017FA5C *)a0)->unkC;
+                *p += (s32)a0->unkC;
                 q = (s32 *)*p;
                 q[0] += (s32)q;
                 q[5] += (s32)q;

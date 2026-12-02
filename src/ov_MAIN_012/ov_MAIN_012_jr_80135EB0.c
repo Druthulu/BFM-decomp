@@ -89,7 +89,7 @@ extern void func_800190AC(void);
 extern void func_8012956C(void);
 extern void func_8016E95C(void);
 extern void func_801754A8(void);
-extern void func_8013BC7C(void *arg0);
+extern void func_8013BC7C(Unkstruct_8017FA5C *arg0);
 extern void func_8013BCDC(void);
 extern void func_801379FC(void);
 extern void func_8001212C(void);
@@ -630,11 +630,11 @@ extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHit
 extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 
 extern s32 VectorNormalSS(void *a0, void *a1);
-extern s32 func_801365B8(void *arg0, s32 arg1, s32 arg2);
-extern s32 func_80136334(void *arg0, s32 arg1, s32 arg2);
-extern s32 func_80136824(s32, s32, s32);
+extern s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
+extern s32 func_80136334(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
+extern s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
 
-s32 func_80135EB0(void *arg0, s32 arg1) {
+s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
     extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s16 guess_g_BoxHitNormalY[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
@@ -653,25 +653,25 @@ s32 func_80135EB0(void *arg0, s32 arg1) {
     s32 r;
 
     t1 = (*(s16 **)&D_8017E910)[0];
-    if (t1 < ((Unkstruct_80135EB0 *)arg0)->unk4.s) {
+    if (t1 < arg0->unk4.s) {
         m1 = 1;
     } else {
-        m1 = (((Unkstruct_80135EB0 *)arg0)->unk6.s < t1) << 1;
+        m1 = (arg0->unk6.s < t1) << 1;
     }
     t2 = (*(s16 **)&D_8017E910)[2];
-    if (t2 < ((Unkstruct_80135EB0 *)arg0)->unkC.s) {
+    if (t2 < arg0->unkC.s) {
         m1 |= 4;
-    } else if (((Unkstruct_80135EB0 *)arg0)->unkE.s < t2) {
+    } else if (arg0->unkE.s < t2) {
         m1 |= 8;
     }
     t3 = (*(s16 **)&D_8017E910)[1];
     /* The do-while(0) is NOT inert: flow.c counts every ref inside it at loop depth 2 (flow.c:2067), which
      * lifts m2 to 11 refs and ranks it above arg1 in global.c allocno_compare -> m2 $s2, arg1 $s3. */
     do {
-        if (t3 < ((Unkstruct_80135EB0 *)arg0)->unk8.s) {
+        if (t3 < arg0->unk8.s) {
             m2 = 0x10;
         } else {
-            m2 = -(((Unkstruct_80135EB0 *)arg0)->unkA.s < t3);
+            m2 = -(arg0->unkA.s < t3);
             m2 &= 0x20;
         }
     } while (0);
@@ -687,39 +687,39 @@ s32 func_80135EB0(void *arg0, s32 arg1) {
         b4 = D_8017E918;
         c0 = ac[0];
         b4[0] = c0;
-        h0 = (((Unkstruct_80135EB0 *)arg0)->unk4.s + ((Unkstruct_80135EB0 *)arg0)->unk6.s) >> 1;
+        h0 = (arg0->unk4.s + arg0->unk6.s) >> 1;
         guess_g_BoxHitNormalY[0] = 0;
         ((SVECTOR *)guess_g_BoxHitCenterX)->vx = h0;
         (*(s16 *)guess_g_BoxHitNormalX) = c0 - h0;
         c1 = ac[2];
         b4[2] = c1;
-        h1 = (((Unkstruct_80135EB0 *)arg0)->unkC.s + ((Unkstruct_80135EB0 *)arg0)->unkE.s) >> 1;
+        h1 = (arg0->unkC.s + arg0->unkE.s) >> 1;
         guess_g_BoxHitCenterZ[0] = h1;
         guess_g_BoxHitNormalZ[0] = c1 - h1;
         b4[1] = ac[1];
-        guess_g_BoxHitCenterY[0] = (((Unkstruct_80135EB0 *)arg0)->unk8.s + ((Unkstruct_80135EB0 *)arg0)->unkA.s) >> 1;
+        guess_g_BoxHitCenterY[0] = (arg0->unk8.s + arg0->unkA.s) >> 1;
         VectorNormalSS(guess_g_BoxHitNormalX, guess_g_BoxHitNormalX);
         guess_g_BoxHitFlags |= 1;
         return 1;
     }
 
     t4 = (*(s16 **)&D_8017E914)[0];
-    if (t4 < ((Unkstruct_80135EB0 *)arg0)->unk4.s) {
+    if (t4 < arg0->unk4.s) {
         n1 = 1;
     } else {
-        n1 = (((Unkstruct_80135EB0 *)arg0)->unk6.s < t4) << 1;
+        n1 = (arg0->unk6.s < t4) << 1;
     }
     t5 = (*(s16 **)&D_8017E914)[2];
-    if (t5 < ((Unkstruct_80135EB0 *)arg0)->unkC.s) {
+    if (t5 < arg0->unkC.s) {
         n1 |= 4;
-    } else if (((Unkstruct_80135EB0 *)arg0)->unkE.s < t5) {
+    } else if (arg0->unkE.s < t5) {
         n1 |= 8;
     }
     t6 = (*(s16 **)&D_8017E914)[1];
-    if (t6 < ((Unkstruct_80135EB0 *)arg0)->unk8.s) {
+    if (t6 < arg0->unk8.s) {
         n2 = 0x10;
     } else {
-        n2 = (((Unkstruct_80135EB0 *)arg0)->unkA.s < t6) << 5;
+        n2 = (arg0->unkA.s < t6) << 5;
     }
     if (((m1 | m2) & (n1 | n2)) != 0) {
         goto ret0;
@@ -736,35 +736,35 @@ s32 func_80135EB0(void *arg0, s32 arg1) {
 
     switch (m1) {
     case 4:
-        r = func_80136334(arg0, (s16) arg1, ((Unkstruct_80135EB0 *)arg0)->unkC.s);
+        r = func_80136334(arg0, (s16) arg1, arg0->unkC.s);
         goto test;
     case 1:
-        if (func_801365B8(arg0, (s16) arg1, ((Unkstruct_80135EB0 *)arg0)->unk4.s) != 0) goto ret1;
+        if (func_801365B8(arg0, (s16) arg1, arg0->unk4.s) != 0) goto ret1;
         break;
     case 2:
-        if (func_801365B8(arg0, (s16) (arg1 | 1), ((Unkstruct_80135EB0 *)arg0)->unk6.s) != 0) goto ret1;
+        if (func_801365B8(arg0, (s16) (arg1 | 1), arg0->unk6.s) != 0) goto ret1;
         break;
     case 5:
-        if (func_80136334(arg0, (s16) arg1, ((Unkstruct_80135EB0 *)arg0)->unkC.s) != 0) goto ret1;
-        if (func_801365B8(arg0, (s16) arg1, ((Unkstruct_80135EB0 *)arg0)->unk4.s) != 0) goto ret1;
+        if (func_80136334(arg0, (s16) arg1, arg0->unkC.s) != 0) goto ret1;
+        if (func_801365B8(arg0, (s16) arg1, arg0->unk4.s) != 0) goto ret1;
         break;
     case 6:
-        if (func_80136334(arg0, (s16) arg1, ((Unkstruct_80135EB0 *)arg0)->unkC.s) != 0) goto ret1;
-        if (func_801365B8(arg0, (s16) (arg1 | 1), ((Unkstruct_80135EB0 *)arg0)->unk6.s) != 0) goto ret1;
+        if (func_80136334(arg0, (s16) arg1, arg0->unkC.s) != 0) goto ret1;
+        if (func_801365B8(arg0, (s16) (arg1 | 1), arg0->unk6.s) != 0) goto ret1;
         break;
     case 9:
-        if (func_801365B8(arg0, (s16) arg1, ((Unkstruct_80135EB0 *)arg0)->unk4.s) != 0) goto ret1;
+        if (func_801365B8(arg0, (s16) arg1, arg0->unk4.s) != 0) goto ret1;
         /* fallthrough */
     case 8:
-        r = func_80136334(arg0, (s16) (arg1 | 1), ((Unkstruct_80135EB0 *)arg0)->unkE.s);
+        r = func_80136334(arg0, (s16) (arg1 | 1), arg0->unkE.s);
     test:
         if (r != 0) goto ret1;
         break;
     ret0:
         return 0;
     case 10:
-        if (func_801365B8(arg0, (s16) (arg1 | 1), ((Unkstruct_80135EB0 *)arg0)->unk6.s) != 0) goto ret1;
-        if (func_80136334(arg0, (s16) (arg1 | 1), ((Unkstruct_80135EB0 *)arg0)->unkE.s) != 0) goto ret1;
+        if (func_801365B8(arg0, (s16) (arg1 | 1), arg0->unk6.s) != 0) goto ret1;
+        if (func_80136334(arg0, (s16) (arg1 | 1), arg0->unkE.s) != 0) goto ret1;
         break;
     case 0:
         break;
@@ -775,11 +775,11 @@ s32 func_80135EB0(void *arg0, s32 arg1) {
         goto ret0;
     }
     if (m2 == 0x10) {
-        if (((s32 (*)(void *, s32, s32))func_80136824)(arg0, (s16) arg1, ((Unkstruct_80135EB0 *)arg0)->unk8.s) == 0) {
+        if (((s32 (*)(void *, s32, s32))func_80136824)(arg0, (s16) arg1, arg0->unk8.s) == 0) {
             goto ret0;
         }
     } else {
-        if (((s32 (*)(void *, s32, s32))func_80136824)(arg0, (s16) (arg1 | 1), ((Unkstruct_80135EB0 *)arg0)->unkA.s) == 0) {
+        if (((s32 (*)(void *, s32, s32))func_80136824)(arg0, (s16) (arg1 | 1), arg0->unkA.s) == 0) {
             goto ret0;
         }
     }
@@ -789,7 +789,7 @@ ret1:
 
 
 
-s32 func_80136334(void *arg0, s32 arg1, s32 arg2) {
+s32 func_80136334(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     extern u8 D_8017E910;
     extern u8 D_8017E914;
@@ -832,10 +832,10 @@ s32 func_80136334(void *arg0, s32 arg1, s32 arg2) {
         b4[2] = ac[2] + dx;
     }
 
-    if (b4[0] < ((Unkstruct_80135EB0 *)arg0)->unk4.s) return 0;
-    if (((Unkstruct_80135EB0 *)arg0)->unk6.s < b4[0]) return 0;
-    if (b4[1] < ((Unkstruct_80135EB0 *)arg0)->unk8.s) return 0;
-    if (((Unkstruct_80135EB0 *)arg0)->unkA.s < b4[1]) return 0;
+    if (b4[0] < arg0->unk4.s) return 0;
+    if (arg0->unk6.s < b4[0]) return 0;
+    if (b4[1] < arg0->unk8.s) return 0;
+    if (arg0->unkA.s < b4[1]) return 0;
     if (a1v & 0x8000) {
         u16 *b0 = *(u16 **)&D_8017E914;
         b4[0] = b0[0];
@@ -850,8 +850,8 @@ s32 func_80136334(void *arg0, s32 arg1, s32 arg2) {
         guess_g_BoxHitNormalZ[0] = -0xFFF;
         D_8017E918[2] = a2v - 2;
     }
-    (*(s16 *)guess_g_BoxHitCenterX) = (((Unkstruct_80135EB0 *)arg0)->unk4.s + ((Unkstruct_80135EB0 *)arg0)->unk6.s) >> 1;
-    guess_g_BoxHitCenterY = (((Unkstruct_80135EB0 *)arg0)->unk8.s + M2C_FIELD(arg0, s16 *, 0xA)) >> 1;
+    (*(s16 *)guess_g_BoxHitCenterX) = (arg0->unk4.s + arg0->unk6.s) >> 1;
+    guess_g_BoxHitCenterY = (arg0->unk8.s + M2C_FIELD(arg0, s16 *, 0xA)) >> 1;
     result = 1;
     guess_g_BoxHitCenterZ = (M2C_FIELD(arg0, s16 *, 0xC) + M2C_FIELD(arg0, s16 *, 0xE)) >> 1;
     return result;
@@ -864,7 +864,7 @@ s32 func_80136334(void *arg0, s32 arg1, s32 arg2) {
 // D_8017E918 file-scope `extern s16*` -> use directly. guess_g_BoxHitCenterX file-scope `extern u8[]`
 // -> single store via *(s16*)guess_g_BoxHitCenterX. guess_g_BoxHitNormalX/AA/AC, guess_g_BoxHitCenterY/24 block-scope externs
 // (siblings use block-scope; gcc-2.7.2 does not cross-conflict block-scope externs).
-s32 func_801365B8(void *arg0, s32 arg1, s32 arg2) {
+s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     extern u8 D_8017E910;
     extern u8 D_8017E914;
@@ -908,17 +908,17 @@ s32 func_801365B8(void *arg0, s32 arg1, s32 arg2) {
     temp_v0 = ac[2] + (temp_a1 * b8[2]) / var_a3;
     b4[2] = temp_v0;
     var_v0 = 0;
-    if (temp_v0 < ((Unkstruct_80135EB0 *)arg0)->unkC.s) {
+    if (temp_v0 < arg0->unkC.s) {
         return var_v0;
     }
-    if (((Unkstruct_80135EB0 *)arg0)->unkE.s < temp_v0) {
+    if (arg0->unkE.s < temp_v0) {
         return var_v0;
     }
     temp_v1 = b4[1];
-    if (temp_v1 < ((Unkstruct_80135EB0 *)arg0)->unk8.s) {
+    if (temp_v1 < arg0->unk8.s) {
         return var_v0;
     }
-    if (((Unkstruct_80135EB0 *)arg0)->unkA.s < temp_v1) {
+    if (arg0->unkA.s < temp_v1) {
         return var_v0;
     }
     if (a1c & 0x8000) {
@@ -934,8 +934,8 @@ s32 func_801365B8(void *arg0, s32 arg1, s32 arg2) {
         *(s16 *)guess_g_BoxHitNormalX = -0xFFF;
         M2C_FIELD(D_8017E918, s16 *, 0) = a2c - 2;
     }
-    *(s16 *)guess_g_BoxHitCenterX = (s16) ((s32) (((Unkstruct_80135EB0 *)arg0)->unk4.s + ((Unkstruct_80135EB0 *)arg0)->unk6.s) >> 1);
-    guess_g_BoxHitCenterY = (s16) ((s32) (((Unkstruct_80135EB0 *)arg0)->unk8.s + M2C_FIELD(arg0, s16 *, 0xA)) >> 1);
+    *(s16 *)guess_g_BoxHitCenterX = (s16) ((s32) (arg0->unk4.s + arg0->unk6.s) >> 1);
+    guess_g_BoxHitCenterY = (s16) ((s32) (arg0->unk8.s + M2C_FIELD(arg0, s16 *, 0xA)) >> 1);
     guess_g_BoxHitCenterZ = (s16) ((s32) (M2C_FIELD(arg0, s16 *, 0xC) + M2C_FIELD(arg0, s16 *, 0xE)) >> 1);
     return (1);
 }
@@ -950,7 +950,7 @@ s32 func_801365B8(void *arg0, s32 arg1, s32 arg2) {
 // pointer it folds %lo (lui;lw %lo). Retype all 3 file-TU occurrences (byte-neutral: the
 // siblings read it once via *(u16**)&sym == direct lw either way).
 
-s32 func_80136824(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
 
     extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     extern u8 D_8017E910;
@@ -1001,16 +1001,16 @@ s32 func_80136824(s32 arg0, s32 arg1, s32 arg2) {
     temp_v0 = ac[2] + r;
     b4[2] = temp_v0;
     temp_v1 = b4[0];
-    if (temp_v1 < ((Unkstruct_80136824_7 *)arg0)->unk4.s) {
+    if (temp_v1 < arg0->unk4.s) {
         return 0;
     }
-    if (((Unkstruct_80136824_7 *)arg0)->unk6.s < temp_v1) {
+    if (arg0->unk6.s < temp_v1) {
         return 0;
     }
-    if (temp_v0 < ((Unkstruct_80136824_7 *)arg0)->unkC.s) {
+    if (temp_v0 < arg0->unkC.s) {
         return 0;
     }
-    if (((Unkstruct_80136824_7 *)arg0)->unkE.s < temp_v0) {
+    if (arg0->unkE.s < temp_v0) {
         return 0;
     }
     if (arg1 & 0x8000) {
@@ -1033,8 +1033,8 @@ s32 func_80136824(s32 arg0, s32 arg1, s32 arg2) {
     }
     b4b[1] = var_v0_3;
     __asm__ __volatile__("" :: "r"(pos));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_rj1) wall:jump2-crossjump
-    (*(s16 *)guess_g_BoxHitCenterX) = (s16) ((s32) (((Unkstruct_80136824_7 *)arg0)->unk4.s + ((Unkstruct_80136824_7 *)arg0)->unk6.s) >> 1);
-    guess_g_BoxHitCenterY = (s16) ((s32) (((Unkstruct_80136824_7 *)arg0)->unk8.s + M2C_FIELD(((void *)arg0), s16 *, 0xA)) >> 1);
+    (*(s16 *)guess_g_BoxHitCenterX) = (s16) ((s32) (arg0->unk4.s + arg0->unk6.s) >> 1);
+    guess_g_BoxHitCenterY = (s16) ((s32) (arg0->unk8.s + M2C_FIELD(((void *)arg0), s16 *, 0xA)) >> 1);
     guess_g_BoxHitCenterZ = (s16) ((s32) (M2C_FIELD(((void *)arg0), s16 *, 0xC) + M2C_FIELD(((void *)arg0), s16 *, 0xE)) >> 1);
     return 1;
 }
@@ -1054,7 +1054,7 @@ s32 func_80136824(s32 arg0, s32 arg1, s32 arg2) {
 
 
 
-void func_80136A94(s32 a0, s32 a1, s32 a2, s32 a3) {
+void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3) {
 
     extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
@@ -1079,13 +1079,13 @@ void func_80136A94(s32 a0, s32 a1, s32 a2, s32 a3) {
     }
 
     pb4 = *(u16 **)&D_8017E918;
-    ((Unkstruct_80136A94_2 *)a2)->x     = pb4[0] + ((Unkstruct_8001C9D0 *)a1)->unk34.f.unk48;
-    ((Unkstruct_80136A94_2 *)a2)->y = pb4[1] + ((Unkstruct_8001C9D0 *)a1)->unk34.f.unk4C;
-    ((Unkstruct_80136A94_2 *)a2)->z = pb4[2] + ((Unkstruct_8001C9D0 *)a1)->unk34.f.unk50;
+    a2->x     = pb4[0] + a1->unk34.f.unk48;
+    a2->y = pb4[1] + a1->unk34.f.unk4C;
+    a2->z = pb4[2] + a1->unk34.f.unk50;
 
-    *(u16 *)guess_g_BoxHitCenterX = *(u16 *)guess_g_BoxHitCenterX + ((Unkstruct_8001C9D0 *)a1)->unk34.f.unk48;
-    guess_g_BoxHitCenterY = guess_g_BoxHitCenterY + ((Unkstruct_8001C9D0 *)a1)->unk34.f.unk4C;
-    guess_g_BoxHitCenterZ = guess_g_BoxHitCenterZ + CAST_ALIAS(s32, a1, 0x50);
+    *(u16 *)guess_g_BoxHitCenterX = *(u16 *)guess_g_BoxHitCenterX + a1->unk34.f.unk48;
+    guess_g_BoxHitCenterY = guess_g_BoxHitCenterY + a1->unk34.f.unk4C;
+    guess_g_BoxHitCenterZ = guess_g_BoxHitCenterZ + CAST_ALIAS(s32, (u8 *)a1, 0x50);
 }
 
 
@@ -1251,7 +1251,7 @@ extern s32 guess_OpenTextWindowWithFlags(s32 a0, s32 a1, s32 a2);
 
 
 extern void func_801377B4(s32 a0, s32 a1, s32 a2);
-extern void func_80139BE0(s32 a0);
+extern void func_80139BE0(struct S8013A0A4 *param_1);
 
 s32 aF801376E8(int a0, int a1) __asm__("guess_OpenTextWindowCenteredAt");
 
