@@ -1736,7 +1736,7 @@ extern void (*D_8018E580[])(void);
 extern void func_8016901C(void *a0);
 extern void func_80169058(s32 a0);
 extern void func_80169228(s32 arg0);
-extern void func_801691B8(void *a0);
+extern void func_801691B8(S800D22E4 *a0);
 extern void (*D_8018E588[])(void);
 extern void func_801693CC(Unkstruct_80126B58 *a0);
 extern void func_80169584(Unkstruct_8011D030 *param_1);
@@ -2744,7 +2744,7 @@ extern void func_80184440(void);
 #include "../shared/ov/func_801848E4__dac153f2.h"
 
 
-extern s32 func_80184E4C(s32 a0, s32 a1, s16 a2, s16 a3, s32 a4);
+extern s32 func_80184E4C(Unkstruct_801202A0 *a0, s32 a1, s16 a2, s16 a3, s32 a4);
 extern void guess_ZeroMemory(void *a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 arg);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
@@ -5019,7 +5019,7 @@ extern u8 D_80191928[];
 extern s32 func_80143970(s32 a0);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_8018A31C(s32 a0);
-extern void func_80189104(void *a0);
+extern void func_80189104(Unkstruct_801202A0 *a0);
 extern void func_8018AD5C(void);
 extern void func_8018AD80(s32 a0);
 extern void guess_RequestSound(s32 a0, s32 a1);

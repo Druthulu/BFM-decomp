@@ -1,6 +1,6 @@
 /* func_80187DB8 — shared body (overlay slot 0x80128158, h_exact 2dfcb449). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_80187F30(void*, s32);
+extern s32 func_80187F30(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_80143BDC(u16*);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);

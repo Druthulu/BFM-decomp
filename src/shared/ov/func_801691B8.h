@@ -3,11 +3,11 @@
 extern void func_80169228(s32 arg0);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
-void func_801691B8(void *a0) {
+void func_801691B8(S800D22E4 *a0) {
     if (*(s32 *)((s32)a0 + 0x1C) < 10) {
         func_80169228((s32)a0);
         guess_AddVelocityToPos_4((s32)a0);
-        *(s32 *)((s32)a0 + 0x14) += 0x10000;
+        a0->f14 += 0x10000;
         *(s32 *)((s32)a0 + 0x1C) += 1;
     } else {
         ((void (*)(s32))guess_FreeSmallObject)((s32)a0);

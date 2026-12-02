@@ -1741,7 +1741,7 @@ extern void (*D_8018DC10[])(void);
 extern void func_8016901C(void *a0);
 extern void func_80169058(s32 a0);
 extern void func_80169228(s32 arg0);
-extern void func_801691B8(void *a0);
+extern void func_801691B8(S800D22E4 *a0);
 extern void (*D_8018DC18[])(void);
 extern void func_801693CC(void *a0);
 extern void func_80169584(Unkstruct_8011D030 *param_1);
@@ -5215,7 +5215,7 @@ void func_801863AC(void *a0) {
 
 void func_80186530(s32 self)
 {
-    extern void func_80186424(s32 a0);
+    extern void func_80186424(Unkstruct_801202A0 *param_1);
     extern void guess_RequestSound(s32 a0, s32 a1);
     extern s32 func_8012BD14(s32 a0);
     extern void func_8016EDEC(s32 a0, s32 a1, s32 a2);

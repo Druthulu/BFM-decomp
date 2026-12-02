@@ -11,12 +11,12 @@ extern s32 D_801E8288;
 extern s32 D_801E8290;
 extern s32 D_801E8294;
 extern s32 D_801E8298;
-void func_80186424(s32 param_1)
+void func_80186424(Unkstruct_801202A0 *param_1)
 {
     extern s32 rand(void);
     SV4_L_8017C294 vec;   /* sp+0x10 */
     MTX_L_8017C294 mtx;   /* sp+0x18 */
-    s32 prim;
+    RenderHead *prim;
     s32 mode;
     s32 code;
     s32 hi;
@@ -26,15 +26,15 @@ void func_80186424(s32 param_1)
     } else {
         mode = 0x50000000;
     }
-    prim = *(s32 *)(param_1 + 0x20);
-    code = *(s32 *)(prim + 4) & 0xCFFFFFFF;
+    prim = param_1->unk20.h;
+    code = prim->unk4.s & 0xCFFFFFFF;
     hi = 0x40000000;
-    *(s32 *)(prim + 4) = code | (mode | hi);
-    val = *(u16 *)(param_1 + 0x108) + 0x80;
-    *(u16 *)(param_1 + 0x108) = val;
+    prim->unk4.s = code | (mode | hi);
+    val = *(u16 *)((u8 *)param_1 + 0x108) + 0x80;
+    *(u16 *)((u8 *)param_1 + 0x108) = val;
     vec.vx = val;
-    val = *(u16 *)(param_1 + 0x10A) + 0x100;
-    *(u16 *)(param_1 + 0x10A) = val;
+    val = param_1->unk10A.u + 0x100;
+    param_1->unk10A.u = val;
     vec.vy = val;
     vec.vz = 0;
     RotMatrixYXZ(&vec, &mtx);
