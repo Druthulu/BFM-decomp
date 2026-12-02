@@ -2130,7 +2130,7 @@ extern void func_80159B08(s32 *a0);
 extern void func_80159B70(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void * a0);
 extern void func_80159BAC(s32 a0);
-extern s32 func_80172590(u8 *a0);
+extern s32 func_80172590(Unkstruct_80126B58 *a0);
 extern void func_80159BE4(s32 arg0);
 extern void func_8015A1C8(s32 a0);
 extern void func_8015A2D8(s32);
@@ -3241,15 +3241,15 @@ extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_Activ
 #include "../shared/ov/func_80172760.h"
 
 
-extern s32 func_801727D0(void *a0);
+extern s32 func_801727D0(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80172780.h"
 
 
 /* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_MAIN_012 objdump */
-s32 func_801727D0(void *a0)
+s32 func_801727D0(Unkstruct_80126B58 *a0)
 {
     extern void (*D_80181900[])(void);
-    D_80181900[((Unkstruct_80126B58 *)a0)->unk214.u]();
+    D_80181900[a0->unk214.u]();
 }
 
 
@@ -3301,15 +3301,15 @@ extern s32 func_801729F0(Unkstruct_80126B58 *a0);
 void func_80172B0C(void) {
 }
 
-extern s32 func_80172B44(void *a0);
+extern s32 func_80172B44(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80172B14.h"
 
 
 /* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_MAIN_012 objdump */
-s32 func_80172B44(void *a0) {
+s32 func_80172B44(Unkstruct_80126B58 *a0) {
 
     extern void (*D_80181928[])(void);
-    D_80181928[((Unkstruct_80126B58 *)a0)->unk214.u]();
+    D_80181928[a0->unk214.u]();
 }
 
 
@@ -3322,16 +3322,16 @@ s32 func_80172B44(void *a0) {
 void func_80172C48(void) {
 }
 
-extern void func_80172CA0(void*);
+extern void func_80172CA0(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80172C50.h"
 
 
 
 
-void func_80172CA0(void *a0) {
+void func_80172CA0(Unkstruct_80126B58 *a0) {
 
     extern void (*D_80181934[])(void);
-    D_80181934[((Unkstruct_80172CA0_2 *)a0)->unk214.u]();
+    D_80181934[a0->unk214.u]();
 }
 
 
@@ -3386,15 +3386,15 @@ void func_80172E8C(void) {
 #include "../shared/ov/func_80172FEC.h"
 
 
-extern s32 func_80173078(void *a0);
+extern s32 func_80173078(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8017303C.h"
 
 
 /* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_MAIN_012 objdump */
-s32 func_80173078(void *a0)
+s32 func_80173078(Unkstruct_80126B58 *a0)
 {
     extern void (*D_8018194C[])(void);
-    D_8018194C[((Unkstruct_80126B58 *)a0)->unk214.u]();
+    D_8018194C[a0->unk214.u]();
 }
 
 
@@ -3407,19 +3407,19 @@ s32 func_80173078(void *a0)
 void func_8017316C(void) {
 }
 
-extern s32 func_8017319C(void *a0);
+extern s32 func_8017319C(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80173174.h"
 
 
 extern void func_80174684(void *);
-extern s32 func_8017319C(void *a0);
+extern s32 func_8017319C(Unkstruct_80126B58 *a0);
 
 extern void (*D_80181958[])(void);
 
 /* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_MAIN_012 objdump */
-s32 func_8017319C(void *a0)
+s32 func_8017319C(Unkstruct_80126B58 *a0)
 {
-    D_80181958[((Unkstruct_801727D0_2 *)a0)->unk214.u]();
+    D_80181958[a0->unk214.u]();
 }
 
 
@@ -3490,10 +3490,10 @@ extern void func_80174684(void *);
 
 
 
-void func_80173544(void *a0) {
+void func_80173544(Unkstruct_80126B58 *a0) {
 
     extern void (*D_80181964[])(void);
-    D_80181964[((Unkstruct_80172CA0_2 *)a0)->unk214.u]();
+    D_80181964[a0->unk214.u]();
 }
 
 
@@ -3554,15 +3554,15 @@ s32 func_801737E8(void *a0)
 void func_801738D4(void) {
 }
 
-extern s32 func_8017390C(void *a0);
+extern s32 func_8017390C(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_801738DC.h"
 
 
 /* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_MAIN_012 objdump */
-s32 func_8017390C(void *a0) {
+s32 func_8017390C(Unkstruct_80126B58 *a0) {
 
     extern void (*D_80181990[])(void);
-    D_80181990[((Unkstruct_80126B58 *)a0)->unk214.u]();
+    D_80181990[a0->unk214.u]();
 }
 
 
@@ -3582,16 +3582,16 @@ void func_80173A20(void) {
 
 
 
-extern void func_80173B4C(void*);
+extern void func_80173B4C(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80173A60.h"
 
 
 
 
-void func_80173B4C(void *a0) {
+void func_80173B4C(Unkstruct_80126B58 *a0) {
 
     extern void (*D_801819A0[])(void);
-    D_801819A0[((Unkstruct_80172CA0_2 *)a0)->unk214.u]();
+    D_801819A0[a0->unk214.u]();
 }
 
 
@@ -3651,16 +3651,16 @@ s32 func_801742A4(void *a0) {
 void func_80174354(void) {
 }
 
-extern s32 func_80174384(void *a0);
+extern s32 func_80174384(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8017435C.h"
 
 
 /* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_MAIN_012 objdump */
-s32 func_80174384(void* a0)
+s32 func_80174384(Unkstruct_80126B58 *a0)
 {
 
     extern void (*D_801819CC[])(void);
-    D_801819CC[((Unkstruct_80174384_2 *)a0)->unk214.u]();
+    D_801819CC[a0->unk214.u]();
 }
 
 
@@ -3673,16 +3673,16 @@ s32 func_80174384(void* a0)
 void func_80174430(void) {
 }
 
-extern s32 func_80174474(void *a0);
+extern s32 func_80174474(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80174438.h"
 
 
 extern void (*D_801819D8[])(void);
 
 /* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_MAIN_012 objdump */
-s32 func_80174474(void* a0)
+s32 func_80174474(Unkstruct_80126B58 *a0)
 {
-    D_801819D8[((Unkstruct_80174384 *)a0)->unk214.u]();
+    D_801819D8[a0->unk214.u]();
 }
 
 
@@ -3743,7 +3743,7 @@ void func_80174524(void) {
 #include "../shared/ov/func_80174774.h"
 
 
-extern s32 func_801747CC(void *a0);
+extern s32 func_801747CC(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80174784.h"
 
 
@@ -3753,11 +3753,11 @@ extern s32 func_801747CC(void *a0);
 
 
 /* $v0 at exit: result of an indirect call; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, ov_MAIN_012 objdump */
-s32 func_801747CC(void* a0)
+s32 func_801747CC(Unkstruct_80126B58 *a0)
 {
 
     extern void (*D_801819E4[])(void);
-    D_801819E4[((Unkstruct_80174384_2 *)a0)->unk214.u]();
+    D_801819E4[a0->unk214.u]();
 }
 
 
@@ -3767,7 +3767,7 @@ s32 func_801747CC(void* a0)
 void func_8017481C(void) {
 }
 
-extern s32 func_80174888(void *a0);
+extern s32 func_80174888(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80174824.h"
 
 
@@ -3776,9 +3776,9 @@ extern s32 func_80174888(void *a0);
 
 extern s32 (*D_801819EC[])(void *);
 
-s32 func_80174888(void *a0)
+s32 func_80174888(Unkstruct_80126B58 *a0)
 {
-    return D_801819EC[((Unkstruct_801727D0_3 *)a0)->unk214.u](a0);
+    return D_801819EC[a0->unk214.u](a0);
 }
 
 
@@ -3818,7 +3818,7 @@ extern s32 func_801749C8(s32 param_1);
 #include "../shared/ov/func_801749C8.h"
 
 
-extern void func_80174BF4(void *a0);
+extern void func_80174BF4(Unkstruct_80126948 *arg0);
 #include "../shared/ov/func_80174B6C.h"
 
 
@@ -3830,20 +3830,20 @@ extern void func_80174BF4(void *a0);
 // @unstuck(P36): none — MATCH (27 ins) via func-ptr array fold extern void(*D_801819F8[])()
 
 
-void func_80174BF4(void * arg0)
+void func_80174BF4(Unkstruct_80126948 *arg0)
 {
 
     extern void (*D_801819F8[])();
-    ((Unkstruct_80174BF4_2 *)arg0)->unkC.v0.unkC.val = 0x12C;
-    ((Unkstruct_80174BF4_2 *)arg0)->unk14.v0.unk14 = 0x12C;
-    ((Unkstruct_80174BF4_2 *)arg0)->unk20.s = 0x155;
-    ((Unkstruct_80174BF4_2 *)arg0)->unk22.s = 0x800;
-    ((Unkstruct_80174BF4_2 *)arg0)->unk24.s = 0;
-    ((Unkstruct_80174BF4_2 *)arg0)->unk2E = 0;
-    ((Unkstruct_80174BF4_2 *)arg0)->unk30 = -0x28;
-    ((Unkstruct_80174BF4_2 *)arg0)->unk32 = 0;
-    ((Unkstruct_80174BF4_2 *)arg0)->unk54 = 0;
-    D_801819F8[((Unkstruct_80174BF4_2 *)arg0)->unk4]();
+    arg0->unkC.v0.unkC.val = 0x12C;
+    arg0->unk14.v0.unk14 = 0x12C;
+    arg0->unk20.s = 0x155;
+    arg0->unk22.s = 0x800;
+    arg0->unk24.s = 0;
+    arg0->unk2E = 0;
+    arg0->unk30 = -0x28;
+    arg0->unk32 = 0;
+    arg0->unk54 = 0;
+    D_801819F8[arg0->unk4]();
 }
 
 
@@ -3996,10 +3996,10 @@ extern void func_801758FC(void);
 extern void func_80175820(void);
 extern s32 func_801759D8(void);
 
-void func_8017553C(s32 *param) {
+void func_8017553C(Unkstruct_8011F7A8 *param) {
 
     extern void (*D_80181B78[])();
-    D_80181B78[((Unkstruct_8011F7A8 *)param)->unk1]();
+    D_80181B78[param->unk1]();
     ((void (*)(void))func_801758FC)();
     ((void (*)(void))func_80175820)();
     ((void (*)(void))func_801759D8)();
@@ -4020,10 +4020,10 @@ extern void func_801758FC(void);
 extern void func_80175820(void);
 extern s32 func_801759D8(void);
 
-void func_80175690(s32 *param) {
+void func_80175690(Unkstruct_8011F7A8 *param) {
 
     extern void (*D_80181B84[])();
-    D_80181B84[((Unkstruct_8011F7A8 *)param)->unk1]();
+    D_80181B84[param->unk1]();
     ((void (*)(void))func_801758FC)();
     ((void (*)(void))func_80175820)();
     ((void (*)(void))func_801759D8)();

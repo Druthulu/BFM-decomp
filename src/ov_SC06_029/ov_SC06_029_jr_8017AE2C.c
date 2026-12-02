@@ -1135,7 +1135,7 @@ extern void func_80159B70(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void * a0);
 extern void (*D_8018ED4C[])(void);
 extern void func_80159BAC(s32 a0);
-extern s32 func_80172590(u8 *a0);
+extern s32 func_80172590(Unkstruct_80126B58 *a0);
 extern unsigned char D_8018EB68;
 extern void func_80159BE4(s32 arg0);
 extern void func_8015A1C8(s32 a0);

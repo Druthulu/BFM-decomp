@@ -1146,7 +1146,7 @@ extern void func_80159B70(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void * a0);
 extern void (*D_80186C60[])(void);
 extern void func_80159BAC(s32 a0);
-extern s32 func_80172590(u8 *a0);
+extern s32 func_80172590(Unkstruct_80126B58 *a0);
 extern unsigned char D_80186A7C;
 extern void func_80159BE4(s32 arg0);
 
@@ -1198,7 +1198,7 @@ extern void guess_ApplyVelocity(s32 *a0);
 extern void guess_SpawnSmallObjectType2(s32 a0, s32 a1);
 extern s32 func_80161208(void *a0);
 extern void guess_SaveGroundedPos(Unkstruct_80126B58 *self);
-extern s32 func_80172590(u8 *a0);
+extern s32 func_80172590(Unkstruct_80126B58 *a0);
 
 void func_80159C84(u8 *p) {
 
