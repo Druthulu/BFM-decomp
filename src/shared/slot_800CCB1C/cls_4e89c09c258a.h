@@ -2,14 +2,14 @@
  * exemplar src/md_MAIN_046/md_MAIN_046.c:864 · rank 1/3 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0
  * rank 2 src/md_MAIN_045/md_MAIN_045.c:420 rejected by type_census --check
  * rank 3 src/md_MAIN_044/md_MAIN_044.c:499 rejected by type_census --check */
-void SHARED_FN(s32 a0, s32 a1)
+void SHARED_FN(Ent_80164930_80164930 *a0, s32 a1)
 {
     s32 q;
-    q = ((Ent_80164930_80164930 *)a0)->unk20.val;
+    q = a0->unk20.val;
     func_80013F3C(a1);
-    func_800126C4(a1, ((Ent_80164930_80164930 *)a0)->unk60.s);
-    func_800123F0(a1, ((Ent_80164930_80164930 *)a0)->unk64.s);
-    func_80012558(a1, ((Ent_80164930_80164930 *)a0)->unk62.s);
+    func_800126C4(a1, a0->unk60.s);
+    func_800123F0(a1, a0->unk64.s);
+    func_80012558(a1, a0->unk62.s);
     func_80012558(a1, ((RenderHead *)q)->unk10.w.unk12.s);
     func_800126C4(a1, ((RenderHead *)q)->unk10.w.unk10.s);
     func_800123F0(a1, ((RenderHead *)q)->unk10.w.unk14.s);

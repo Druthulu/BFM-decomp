@@ -315,7 +315,7 @@ extern void func_800CD57C(Unkstruct_80126B58 *arg0);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_800CD848(Unkstruct_80126B58 *param_1);
 extern void func_800CD780(s32 param_1);
-extern void func_800CD7A8(s32 a0, s32 a1);
+extern void func_800CD7A8(Ent_80164930_80164930 *a0, s32 a1);
 extern void func_80163194(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4);
 extern void guess_AddVelocityToPos_2(s32 *a0);
 extern void func_800CD758(s32 param_1);
@@ -405,7 +405,7 @@ void func_800CD494(Unkstruct_80126B58 *arg0) {
 
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void guess_ClearObjectAndSubObject(u8 *);
-extern void func_800CD7A8(s32 a0, s32 a1);
+extern void func_800CD7A8(Ent_80164930_80164930 *a0, s32 a1);
 extern void func_80163194(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4);
 extern void guess_AddVelocityToPos_2(s32 *a0);
 

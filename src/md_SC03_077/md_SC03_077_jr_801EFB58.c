@@ -9,13 +9,13 @@ extern int func_801EF490(u8 *arg);
 extern s32 func_800167F0(s32 a0);
 extern s32 func_801EF4E8(void);
 extern void func_8016EDEC(s32 a0, s32 a1, s32 a2);
-extern void func_801EF7CC(void *arg0);
-extern s32 func_801EF50C(s32 param_1);
+extern void func_801EF7CC(Unkstruct_80126B58 *a0);
+extern s32 func_801EF50C(Dst *param_1);
 extern s32 func_800D1EBC(void);
 extern void func_801EF608(void);
-extern void func_801EF628(void *a0);
-extern void func_801EF664(void *a0);
-extern void func_801EF6A0(void *a0);
+extern void func_801EF628(Dst *a0);
+extern void func_801EF664(Dst *a0);
+extern void func_801EF6A0(Unkstruct_80126B58 *a0);
 extern void func_80171A1C(void*);
 extern void func_80175414(s32 _arg0);
 extern void func_801EF6DC(void);
@@ -26,11 +26,11 @@ extern s32 func_80014C54(s32, s32, s32);
 extern void func_800D1724(void *);
 extern void func_801EF76C(void *arg0);
 extern void func_801EF7C4(void);
-extern void func_801EF7CC(void *a0);
+extern void func_801EF7CC(Unkstruct_80126B58 *a0);
 extern void func_801EF808(void);
 extern void func_801EF828(u32 arg0);
 extern void func_801EF890(void);
-extern void func_801EF95C(void *a0);
+extern void func_801EF95C(Unkstruct_80126948 *a0);
 extern void func_801EF9C0(Unkstruct_80126948 *param_1, s16 *param_2);
 extern void func_801EF998(s32 param_1);
 extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
@@ -45,7 +45,7 @@ extern void func_80174438(s32 a0);
 extern s32 func_80188F10(void);
 extern void func_80188F20(s32 a0);
 
-void func_801EFB58(void *param_1) {
+void func_801EFB58(Unkstruct_801202A0 *param_1) {
 
     extern s32 D_801F0224;
     extern s32 D_801F023C;
@@ -53,21 +53,21 @@ void func_801EFB58(void *param_1) {
     extern s16 D_801F01C0;
     extern u8 *D_80126B10;
 
-    switch (((Unkstruct_801202A0 *)param_1)->unk34.u) {
+    switch (param_1->unk34.u) {
     case 0: {
         s32 v0 = func_801789AC((s32)param_1);
         switch (v0) {
         case 1:
-            ((Unkstruct_801202A0 *)param_1)->unk34.u = 2;
+            param_1->unk34.u = 2;
             func_80188F20(2);
             break;
         case 2:
             func_80178CBC((s32)param_1, (s32)&D_801F0224);
-            ((Unkstruct_801202A0 *)param_1)->unk34.u = 0;
+            param_1->unk34.u = 0;
             break;
         case 3:
             func_80178CBC((s32)param_1, (s32)&D_801F023C);
-            ((Unkstruct_801202A0 *)param_1)->unk34.u = 3;
+            param_1->unk34.u = 3;
             break;
         }
         break;
@@ -78,22 +78,22 @@ void func_801EFB58(void *param_1) {
         s32 v0 = (s16)func_80188F10();
         if (v0 != 0) {
             func_80178CBC((s32)param_1, (s32)D_801F0438[v0]);
-            ((Unkstruct_801202A0 *)param_1)->unk34.u = 4;
+            param_1->unk34.u = 4;
         } else {
             func_80178CBC((s32)param_1, (s32)&D_801F01C0);
-            ((Unkstruct_801202A0 *)param_1)->unk34.u = 0;
+            param_1->unk34.u = 0;
         }
         break;
     }
     case 3:
         if (func_801789AC((s32)param_1) != 0) {
             func_80174438((s32)D_80126B10);
-            ((Unkstruct_801202A0 *)param_1)->unk34.u = 1;
+            param_1->unk34.u = 1;
         }
         break;
     case 4:
         if (func_801789AC((s32)param_1) != 0) {
-            ((Unkstruct_801202A0 *)param_1)->unk34.u = 2;
+            param_1->unk34.u = 2;
             func_80188F20(2);
         }
         break;
@@ -103,10 +103,10 @@ void func_801EFB58(void *param_1) {
 
 
 
-void func_801EFCB4(void *a0) {
+void func_801EFCB4(Unkstruct_80126B58 *a0) {
 
     extern void (*D_801F0450[])(void);
-    D_801F0450[((Unkstruct_80126B58 *)a0)->unk2.u]();
+    D_801F0450[a0->unk2.u]();
 }
 
 
@@ -149,7 +149,7 @@ extern s32 func_80187890(void);
 extern s32 func_80187904(void);
 extern void func_80187960(void);
 
-void func_801EFD60(s32 a0) {
+void func_801EFD60(Unkstruct_801202A0 *a0) {
 
     extern s32 D_801F01E0[];
     extern s32 D_801F01F4[];
@@ -171,13 +171,13 @@ void func_801EFD60(s32 a0) {
         } else {
             v0 = 4;
         }
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_077_801EFCB4.unkE4 = D_801F01E0[v0];
+        a0->blkDC.f.extC.kSC03_077_801EFCB4.unkE4 = D_801F01E0[v0];
     } else if (v1 < 0x384) {
         s32 v0 = func_80187890();
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_077_801EFCB4.unkE4 = D_801F01F4[v0];
+        a0->blkDC.f.extC.kSC03_077_801EFCB4.unkE4 = D_801F01F4[v0];
     } else {
         s32 v0 = func_80187904();
-        ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_077_801EFCB4.unkE4 = D_801F0210[v0];
+        a0->blkDC.f.extC.kSC03_077_801EFCB4.unkE4 = D_801F0210[v0];
         func_80187960();
     }
 }
@@ -239,7 +239,7 @@ void func_801EFF50(void) {
     extern s16 D_801EF318;
     extern u8 D_801F0340[];
     extern u8 D_801F0360[];
-    s32 p;
+    Cmd_80178D40 *p;
     s32 v;
 
     func_8018D0E4();
@@ -250,7 +250,7 @@ void func_801EFF50(void) {
         p = D_801EF3EC;
         v = (s32)&D_801F0360;
     }
-    ((Cmd_80178D40 *)p)->a.w = v;
+    p->a.w = v;
 }
 
 
@@ -262,7 +262,7 @@ extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *, s32);
 extern void func_80178B18(s32, s32);
 extern s32 guess_GetStoryProgress(void);
 
-void func_801EFFAC(void *a0) {
+void func_801EFFAC(Unkstruct_801202A0 *a0) {
     extern s32 D_801F742C;
     extern s32 D_801C4188;
     extern s32 D_801F0138;
@@ -273,18 +273,18 @@ void func_801EFFAC(void *a0) {
     s32 ptr;
 
     v0 = guess_AllocModelObject();
-    ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
+    a0->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn(a0);
     } else {
         guess_InitModelObject(v0, (s32)&D_801F742C);
-        ptr = ((Unkstruct_801202A0 *)a0)->unk68;
+        ptr = a0->unk68;
         *(s32 *)&D_801F7460 = 0;
         *(s16 *)(ptr + 0xC) = 0x7FFF;
-        ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
+        a0->unk2.s = 1;
         guess_StartActorSequence((s32)a0, (s32)&D_801C4188);
         guess_SetObjectPosAndYaw((s32)a0, (s32)&D_801F0138);
-        ((Unkstruct_801202A0 *)a0)->unk34.u = 0;
+        a0->unk34.u = 0;
         func_80178B18((s32)a0, (s32)&D_801F0168);
         v0 = guess_GetStoryProgress();
         *(s32 *)&D_801F745C = v0;

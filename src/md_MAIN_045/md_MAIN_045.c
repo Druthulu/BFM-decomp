@@ -378,7 +378,7 @@ void func_800CD390(Unkstruct_80126B58 *param_1) {
 
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
-extern void func_800CD5DC(s32 a0, s32 a1);
+extern void func_800CD5DC(Ent_80164930_80164930 *a0, s32 a1);
 extern void func_80163194(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern void guess_AddVelocityToPos_2(s32 *a0);
 extern s32 func_80163408(s32 a0, s32 a1, s32 a2, s32 a3);

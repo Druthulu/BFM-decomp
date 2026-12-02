@@ -27,12 +27,12 @@ extern s32 func_800167F0(s32 a0);
 
 
 extern void func_8016EDEC(s32 a0, s32 a1, s32 a2);
-extern void func_801EF7CC(void *arg0);
+extern void func_801EF7CC(Unkstruct_80126B58 *a0);
 
-s32 func_801EF50C(s32 param_1) {
+s32 func_801EF50C(Dst *param_1) {
     ((void (*)(void *, s32))func_8016EDEC)((void *)func_801EF7CC, 0x1000000);
-    ((Dst *)param_1)->unk15 = ((Dst *)param_1)->unk15 + 1;
-    ((Dst *)param_1)->unk28 = 16;
+    param_1->unk15 = param_1->unk15 + 1;
+    param_1->unk28 = 16;
     return 0;
 }
 
@@ -45,8 +45,8 @@ extern s32 guess_TestGameFlag(s32);
 extern void guess_SetGameFlag(s32, s32);
 extern void func_800D0C48(s32);
 
-s32 func_801EF558(s32 param_1) {
-    if ((((Dst *)param_1)->unk28 = ((Dst *)param_1)->unk28 - 1) == -1) {
+s32 func_801EF558(Dst *param_1) {
+    if ((param_1->unk28 = param_1->unk28 - 1) == -1) {
         func_800D1E28();
         guess_RequestSound(0x1C, 0);
         func_8001BFD0();
@@ -58,7 +58,7 @@ s32 func_801EF558(s32 param_1) {
             guess_RequestSound(0x1D, 0);
             func_800D0C48(1);
         }
-        ((Dst *)param_1)->unk15 = ((Dst *)param_1)->unk15 + 1;
+        param_1->unk15 = param_1->unk15 + 1;
     }
     return 0;
 }
@@ -72,28 +72,28 @@ extern s32 func_800D1EBC(void);
 
 
 
-void func_801EF628(void *a0) {
+void func_801EF628(Dst *a0) {
 
     extern void (*D_801F008C[])(void);
-    D_801F008C[((Unkstruct_80159698_2 *)a0)->unk15]();
+    D_801F008C[a0->unk15]();
 }
 
 
 
 
-void func_801EF664(void *a0) {
+void func_801EF664(Dst *a0) {
 
     extern void (*D_801F0094[])(void);
-    D_801F0094[((Unkstruct_80159698_2 *)a0)->unk15]();
+    D_801F0094[a0->unk15]();
 }
 
 
 
 
-void func_801EF6A0(void *a0) {
+void func_801EF6A0(Unkstruct_80126B58 *a0) {
 
     extern void (*D_801F0118[])(void);
-    D_801F0118[((Unkstruct_80172CA0_2 *)a0)->unk214.u]();
+    D_801F0118[a0->unk214.u]();
 }
 
 
@@ -141,10 +141,10 @@ void func_801EF7C4(void) {
 
 
 
-void func_801EF7CC(void *a0) {
+void func_801EF7CC(Unkstruct_80126B58 *a0) {
 
     extern void (*D_801F0128[])(void);
-    D_801F0128[((Unkstruct_80172CA0_2 *)a0)->unk214.u]();
+    D_801F0128[a0->unk214.u]();
 }
 
 
@@ -180,7 +180,7 @@ void func_801EF890(void) {
 void func_801EF898(void) {
     extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
     extern void func_8012A094(s32 a0);
-    extern void func_801EF95C(void *a0);
+    extern void func_801EF95C(Unkstruct_80126948 *a0);
     extern s32 D_80126950;
     extern s32 D_80126954;
     extern s32 D_8012695C;
@@ -215,10 +215,10 @@ void func_801EF898(void) {
 
 
 
-void func_801EF95C(void *a0) {
+void func_801EF95C(Unkstruct_80126948 *a0) {
 
     extern void (*D_801F0134[])(void);
-    D_801F0134[((Unkstruct_80126948 *)a0)->unk4]();
+    D_801F0134[a0->unk4]();
 }
 
 
