@@ -17,18 +17,18 @@ void func_800CAE0C(void) {
 
 
 
-void func_800CAE64(void *a0) {
+void func_800CAE64(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CB49C[])(void);
-    ((Unkstruct_800CAE34 *)a0)->unk44.u |= 8;
-    D_800CB49C[((Unkstruct_800CAE34 *)a0)->unk197]();
+    a0->unk44.u |= 8;
+    D_800CB49C[a0->unk197]();
 }
 
 
-extern void func_800CAEE0(void *a0);
-void func_800CAEA8(void *a0) {
+extern void func_800CAEE0(Unkstruct_80126B58 *a0);
+void func_800CAEA8(Unkstruct_80126B58 *a0) {
     func_800CAEE0(a0);
-    ((Unkstruct_80126B58 *)a0)->unk197 += 1;
+    a0->unk197 += 1;
 }
 
 
@@ -36,12 +36,12 @@ extern s32 func_80165910(void);
 extern void func_801655E4(s32 a0);
 extern void func_800CAF64(s32 a0);
 
-void func_800CAEE0(void *a0) {
+void func_800CAEE0(Unkstruct_80126B58 *a0) {
     if (func_80165910() == 0) {
         func_801655E4((s32) a0);
     }
     func_800CAF64((s32) a0);
-    ((Unkstruct_80126B58 *)a0)->unk197 += 1;
+    a0->unk197 += 1;
 }
 
 
@@ -218,9 +218,9 @@ void func_800CB2AC(void *a0)
 
 
 
-void func_800CB460(void *a0) {
+void func_800CB460(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CB4BC[])(void);
-    D_800CB4BC[((Unkstruct_80126B58 *)a0)->unk2.u]();
+    D_800CB4BC[a0->unk2.u]();
 }
 

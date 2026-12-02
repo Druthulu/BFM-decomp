@@ -1,7 +1,7 @@
 #include "common.h"
 
 void func_800CAE0C(void) {
-    extern void func_800CAE74(s32 arg0, s32 arg1, s32 *arg2);
+    extern void func_800CAE74(Unkstruct_800CAE74 *arg0, s32 arg1, s32 *arg2);
     extern s32 guess_AllocRenderWorkRecord(s32 a0);
     extern u8 D_800CC09C[];
     extern u8 D_800CBF3C[];
@@ -19,7 +19,7 @@ void func_800CAE0C(void) {
 
 extern s32 guess_TestGameFlag(s32 arg0);
 
-void func_800CAE74(s32 arg0, s32 arg1, s32 *arg2) {
+void func_800CAE74(Unkstruct_800CAE74 *arg0, s32 arg1, s32 *arg2) {
     s32 base;
     u8 *p; /* T20.c15: byte table (was Unkstruct_800CAE74_3 view of an s32) */
     u8 *z;
@@ -29,13 +29,13 @@ void func_800CAE74(s32 arg0, s32 arg1, s32 *arg2) {
     extern s32 guess_AllocRenderWorkRecord(s32 a0);
 
     base = ((Unkstruct_800CAE74 *)arg1)->unkC;
-    ((Unkstruct_800CAE74 *)arg1)->unk2 = ((Unkstruct_800CAE74 *)arg0)->unk2;
-    ((Unkstruct_800CAE74 *)arg1)->unk4 = ((Unkstruct_800CAE74 *)arg0)->unk4;
-    ((Unkstruct_800CAE74 *)arg1)->unk6 = ((Unkstruct_800CAE74 *)arg0)->unk6;
-    ((Unkstruct_800CAE74 *)arg1)->unk8 = ((Unkstruct_800CAE74 *)arg0)->unk8;
-    ((Unkstruct_800CAE74 *)arg1)->unkA = ((Unkstruct_800CAE74 *)arg0)->unkA;
+    ((Unkstruct_800CAE74 *)arg1)->unk2 = arg0->unk2;
+    ((Unkstruct_800CAE74 *)arg1)->unk4 = arg0->unk4;
+    ((Unkstruct_800CAE74 *)arg1)->unk6 = arg0->unk6;
+    ((Unkstruct_800CAE74 *)arg1)->unk8 = arg0->unk8;
+    ((Unkstruct_800CAE74 *)arg1)->unkA = arg0->unkA;
     p = base;
-    s = ((Unkstruct_800CAE74 *)arg0)->unkC;
+    s = arg0->unkC;
     do {
         *p = *(u8 *)s;
         p += 1;
@@ -61,16 +61,16 @@ void func_800CAE74(s32 arg0, s32 arg1, s32 *arg2) {
 
 
 
-void func_800CAF58(void *a0) {
+void func_800CAF58(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CBFE4[])(void);
-    ((Unkstruct_800CAE34 *)a0)->unk44.u |= 8;
-    D_800CBFE4[((Unkstruct_800CAE34 *)a0)->unk197]();
+    a0->unk44.u |= 8;
+    D_800CBFE4[a0->unk197]();
 }
 
 
 extern s32 func_80161104(void);
-extern void func_800CAFE4(u8 *a0);
+extern void func_800CAFE4(Unkstruct_80126B58 *a0);
 void func_800CAF9C(u8 *a0) {
     if (func_80161104()) {
         func_800CAFE4(a0);
@@ -83,7 +83,7 @@ extern u16 D_801270C0;
 extern void guess_SetAnim(s32 a0, s32 a1);
 extern void func_801655E4(s32 a0);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
-extern void func_800CAE74(s32 arg0, s32 arg1, s32 *arg2);
+extern void func_800CAE74(Unkstruct_800CAE74 *arg0, s32 arg1, s32 *arg2);
 extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern u8 D_800CC09C[];
@@ -94,30 +94,30 @@ extern u8 D_800CBF5C[];
 extern u8 D_800CBFA8[];
 extern u8 D_800CC05C[];
 
-void func_800CAFE4(u8 *a0) {
+void func_800CAFE4(Unkstruct_80126B58 *a0) {
     D_801270C0 = 2;
     guess_SetAnim((s32)a0, 3);
     func_801655E4((s32)a0);
     func_800CAE74((void *)&D_800CC09C, (void *)&D_800CBF3C, (void *)&D_800CBF7C);
     func_800CAE74((void *)&D_800CC0DC, (void *)&D_800CBF5C, (void *)&D_800CBFA8);
     guess_AllocRenderWorkRecord((s32)&D_800CC05C);
-    CAST_WIDTH(u16, a0, 0x234) = 0;
-    *(u16 *)(a0 + 0x236) = 0x10;
-    ((Unkstruct_80126B58 *)a0)->unk238.val = 0;
-    ((Unkstruct_80126B58 *)a0)->unkBE = 0;
-    ((Unkstruct_80126B58 *)a0)->unkBF = 0;
+    CAST_WIDTH(u16, (u8 *)a0, 0x234) = 0;
+    a0->unk234.i.hi = 0x10;
+    a0->unk238.val = 0;
+    a0->unkBE = 0;
+    a0->unkBF = 0;
     guess_SetWaitTimer_2((s32 *)a0, 0x10);
     guess_PlaySoundUnlessSkipped(0x8EA);
-    ((Unkstruct_80126B58 *)a0)->unk197 = ((Unkstruct_80126B58 *)a0)->unk197 + 1;
+    a0->unk197 = a0->unk197 + 1;
 }
 
 
 extern void func_800CB428(void *a0);
-extern void func_800CB6A0(void *a0, void *a1, void *a2, s32 a3);
-extern void func_800CB964(void *a0, void *a1, void *a2);
+extern void func_800CB6A0(void *a0, DVECTOR *a1, void *a2, s32 a3);
+extern void func_800CB964(void *a0, DVECTOR *a1, void *a2);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 
-void func_800CB0B0(void *arg) {
+void func_800CB0B0(Unkstruct_80126B58 *arg) {
     u16 sp10[3];
     u16 sp18[3];
     u16 temp;
@@ -127,31 +127,31 @@ void func_800CB0B0(void *arg) {
     sp10[0] = 0;
     sp10[1] = 0;
     sp10[2] = 0;
-    sp18[0] = ((Unkstruct_80126B58 *)arg)->unk234.i.lo;
-    sp18[2] = ((Unkstruct_80126B58 *)arg)->unk234.i.hi;
+    sp18[0] = arg->unk234.i.lo;
+    sp18[2] = arg->unk234.i.hi;
     sp18[1] = sp18[2];
     KR_AS(void, func_800CB428)(arg, sp10, sp18);
     func_800CB6A0(arg, sp10, sp18, 1);
     func_800CB6A0(arg, sp10, sp18, 0);
     func_800CB964(arg, sp10, sp18);
     if (CAST_SIGN(s16, (u8 *)arg, 0x234) != 0x2000) {
-        temp = ((Unkstruct_80126B58 *)arg)->unk238.i.lo + 0x100;
+        temp = arg->unk238.i.lo + 0x100;
         cur = *(volatile u16 *)((u8 *)arg + 0x234) + temp;
-        ((Unkstruct_80126B58 *)arg)->unk234.i.lo = cur;
-        ((Unkstruct_80126B58 *)arg)->unk238.i.lo = temp;
+        arg->unk234.i.lo = cur;
+        arg->unk238.i.lo = temp;
         if ((s16)cur >= 0x2001) {
             guess_PlaySoundUnlessSkipped(0x8EB);
-            ((Unkstruct_80126B58 *)arg)->unk234.i.lo = 0x2000;
+            arg->unk234.i.lo = 0x2000;
         }
     } else {
-        temp = ((Unkstruct_80126B58 *)arg)->unk238.i.hi + 0x200;
-        cur = ((Unkstruct_80126B58 *)arg)->unk234.i.hi + temp;
-        ((Unkstruct_80126B58 *)arg)->unk234.i.hi = cur;
-        ((Unkstruct_80126B58 *)arg)->unk238.i.hi = temp;
+        temp = arg->unk238.i.hi + 0x200;
+        cur = arg->unk234.i.hi + temp;
+        arg->unk234.i.hi = cur;
+        arg->unk238.i.hi = temp;
         if ((s16)cur >= 0x2001) {
-            b = ((Unkstruct_80126B58 *)arg)->unk197;
-            ((Unkstruct_80126B58 *)arg)->unk234.i.hi = 0x2000;
-            ((Unkstruct_80126B58 *)arg)->unk197 = b + 1;
+            b = arg->unk197;
+            arg->unk234.i.hi = 0x2000;
+            arg->unk197 = b + 1;
         }
     }
 }
@@ -160,23 +160,23 @@ void func_800CB0B0(void *arg) {
 extern u16 guess_GetPadPressed(s32 *a0);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void func_800CB428(void *a0);
-extern void func_800CB6A0(void *a0, void *a1, void *a2, s32 a3);
-extern void func_800CB964(void *a0, void *a1, void *a2);
+extern void func_800CB6A0(void *a0, DVECTOR *a1, void *a2, s32 a3);
+extern void func_800CB964(void *a0, DVECTOR *a1, void *a2);
 
-void func_800CB1CC(void *arg0) {
+void func_800CB1CC(Unkstruct_80126B58 *arg0) {
     u16 sp10[3];
     u16 sp18[3];
 
     if (guess_GetPadPressed((s32 *) arg0) & 0x20) {
-        ((Unkstruct_80126B58 *)arg0)->unk238.val = 0;
-        ((Unkstruct_80126B58 *)arg0)->unk197 = ((Unkstruct_80126B58 *)arg0)->unk197 + 1;
+        arg0->unk238.val = 0;
+        arg0->unk197 = arg0->unk197 + 1;
         guess_PlaySoundUnlessSkipped(0x991);
     }
     sp10[0] = 0;
     sp10[1] = 0;
     sp10[2] = 0;
     sp18[0] = CAST_WIDTH(u16, (u8 *)arg0, 0x234);
-    sp18[2] = *(u16 *)((u8 *)arg0 + 0x236);
+    sp18[2] = arg0->unk234.i.hi;
     sp18[1] = sp18[2];
     KR_AS(void, func_800CB428)(arg0, sp10, sp18);
     func_800CB6A0(arg0, sp10, sp18, 1);
@@ -355,7 +355,7 @@ extern void func_80016ED4(void *a0);
 extern u16 D_800CBFFC[];
 extern u16 D_800CBFF8[];
 
-void func_800CB6A0(void *a0, void *a1, void *a2, s32 a3) {
+void func_800CB6A0(void *a0, DVECTOR *a1, void *a2, s32 a3) {
     s16 mat[4][4];
     u16 vin[3];
     u16 vec[4][4];
@@ -372,29 +372,29 @@ void func_800CB6A0(void *a0, void *a1, void *a2, s32 a3) {
     o0 = &vec[0][0];
 
     vin[2] = 0;
-    vin[0] = ((DVECTOR *)a1)->vx - 0x30;
-    vin[1] = ((DVECTOR *)a1)->vy - 0x20;
+    vin[0] = a1->vx - 0x30;
+    vin[1] = a1->vy - 0x20;
     gte_SetRotMatrix(mat);
     gte_ldv0(vin);
     gte_rtv0();
     gte_stsv(o0);
 
-    vin[0] = ((DVECTOR *)a1)->vx + 0x30;
-    vin[1] = ((DVECTOR *)a1)->vy - 0x20;
+    vin[0] = a1->vx + 0x30;
+    vin[1] = a1->vy - 0x20;
     gte_SetRotMatrix(mat);
     gte_ldv0(vin);
     gte_rtv0();
     gte_stsv(vec[1]);
 
-    vin[0] = ((DVECTOR *)a1)->vx - 0x30;
-    vin[1] = ((DVECTOR *)a1)->vy + 0x20;
+    vin[0] = a1->vx - 0x30;
+    vin[1] = a1->vy + 0x20;
     gte_SetRotMatrix(mat);
     gte_ldv0(vin);
     gte_rtv0();
     gte_stsv(vec[2]);
 
-    vin[0] = ((DVECTOR *)a1)->vx + 0x30;
-    vin[1] = ((DVECTOR *)a1)->vy + 0x20;
+    vin[0] = a1->vx + 0x30;
+    vin[1] = a1->vy + 0x20;
     gte_SetRotMatrix(mat);
     gte_ldv0(vin);
     gte_rtv0();
@@ -428,7 +428,7 @@ void func_800CB6A0(void *a0, void *a1, void *a2, s32 a3) {
 extern void func_80017DC4(void *a0, void *a1);
 extern void func_80017714(void *a0);
 
-void func_800CB964(void *a0, void *a1, void *a2) {
+void func_800CB964(void *a0, DVECTOR *a1, void *a2) {
     s16 mat[4][4];
     u16 vin[4];
     u16 vec[4][4];
@@ -439,29 +439,29 @@ void func_800CB964(void *a0, void *a1, void *a2) {
     o0 = &vec[0][0];
 
     vin[2] = 0;
-    vin[0] = ((DVECTOR *)a1)->vx - 0x38;
-    vin[1] = ((DVECTOR *)a1)->vy - 0x28;
+    vin[0] = a1->vx - 0x38;
+    vin[1] = a1->vy - 0x28;
     gte_SetRotMatrix(mat);
     gte_ldv0(vin);
     gte_rtv0();
     gte_stsv(o0);
 
-    vin[0] = ((DVECTOR *)a1)->vx + 0x38;
-    vin[1] = ((DVECTOR *)a1)->vy - 0x28;
+    vin[0] = a1->vx + 0x38;
+    vin[1] = a1->vy - 0x28;
     gte_SetRotMatrix(mat);
     gte_ldv0(vin);
     gte_rtv0();
     gte_stsv(vec[1]);
 
-    vin[0] = ((DVECTOR *)a1)->vx - 0x38;
-    vin[1] = ((DVECTOR *)a1)->vy + 0x28;
+    vin[0] = a1->vx - 0x38;
+    vin[1] = a1->vy + 0x28;
     gte_SetRotMatrix(mat);
     gte_ldv0(vin);
     gte_rtv0();
     gte_stsv(vec[2]);
 
-    vin[0] = ((DVECTOR *)a1)->vx + 0x38;
-    vin[1] = ((DVECTOR *)a1)->vy + 0x28;
+    vin[0] = a1->vx + 0x38;
+    vin[1] = a1->vy + 0x28;
     gte_SetRotMatrix(mat);
     gte_ldv0(vin);
     gte_rtv0();
@@ -500,7 +500,7 @@ void func_800CBBB8(void *arg0) {
 }
 
 
-void func_800CBC14(void *arg0) {
+void func_800CBC14(Unkstruct_80126B58 *arg0) {
     extern s32 func_80146578(void);
     extern void func_8001CB00(s32, void *, s32, s32);
     extern void func_80146DE8(s32 *, s32, s32, s32);
@@ -510,10 +510,10 @@ void func_800CBC14(void *arg0) {
     s32 v0;
 
     v0 = ((s32 (*)(void))func_80146578)();
-    ((Unkstruct_80126B58 *)arg0)->unk20.val = v0;
+    arg0->unk20.val = v0;
     if (v0 != 0) {
         func_8001CB00(v0,
-            (void *)((s32)&D_800CC00C + (((Unkstruct_80126B58 *)arg0)->unk50) * 12),
+            (void *)((s32)&D_800CC00C + (arg0->unk50) * 12),
             0x200, 0x100);
         *(s16 *)(v0 + 0x2C) = 1;
         *(u8 *)(v0 + 0x27) = 8;

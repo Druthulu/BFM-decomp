@@ -10,11 +10,11 @@ void func_800CAE0C(void) {
 
 
 
-void func_800CAE34(void *a0) {
+void func_800CAE34(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CB278[])(void);
-    ((Unkstruct_800CAE34 *)a0)->unk44.u |= 8;
-    D_800CB278[((Unkstruct_800CAE34 *)a0)->unk197]();
+    a0->unk44.u |= 8;
+    D_800CB278[a0->unk197]();
 }
 
 
@@ -47,7 +47,7 @@ void func_800CAEE0(s32 *a0) {
 
 
 extern void guess_SetState(s32 *a0, s16 a1);
-extern void func_800CAF48(void *a0);
+extern void func_800CAF48(Unkstruct_80126B58 *a0);
 void func_800CAF14(s32 *a0) {
     guess_SetState(a0, 35);
     func_800CAF48(a0);
@@ -56,10 +56,10 @@ void func_800CAF14(s32 *a0) {
 
 
 
-void func_800CAF48(void *a0) {
+void func_800CAF48(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CB284[])(void);
-    D_800CB284[((Unkstruct_80126B58 *)a0)->unk2.u]();
+    D_800CB284[a0->unk2.u]();
 }
 
 
@@ -86,7 +86,7 @@ void func_800CAFEC(s32 *a0) {
     extern s16 func_80171AB0(s32 a0, void *a1);
     extern void guess_SetAnim(s32 a0, s32 a1);
     extern void guess_SetTexAnim(s32 *a0, s16 a1);
-    extern void func_800CB13C(s32 param_1);
+    extern void func_800CB13C(Unkstruct_80126B58 *param_1);
     extern void guess_PlaySoundUnlessSkipped(s32 a0);
     extern void func_801553A8(s32 *a0);
     extern void guess_NextStep(void *a0);
@@ -111,8 +111,8 @@ void func_800CAFEC(s32 *a0) {
 }
 
 
-extern void func_800CB1F8(void *a0);
-extern void func_800CB13C(s32 param_1);
+extern void func_800CB1F8(Unkstruct_80126B58 *a0);
+extern void func_800CB13C(Unkstruct_80126B58 *param_1);
 extern void func_801599A4(void *a0);
 extern void func_80159B3C(void *a0);
 extern s32 func_80161208(void *a0);
@@ -134,7 +134,7 @@ void func_800CB080(void *arg0) {
 
 
 extern void guess_SetTexAnim(s32 *a0, s16 a1);
-extern void func_800CB1F8(void *a0);
+extern void func_800CB1F8(Unkstruct_80126B58 *a0);
 void func_800CB108(s32 *a0) {
     guess_SetTexAnim(a0, 17);
     func_800CB1F8(a0);
@@ -147,31 +147,31 @@ void func_800CB108(s32 *a0) {
 
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
 
-void func_800CB13C(s32 param_1) {
+void func_800CB13C(Unkstruct_80126B58 *param_1) {
 
     extern s8 D_800CB290[];
     s32 iVar1;
-    s32 iVar2;
+    Unkstruct_801202A0 *iVar2;
 
-    iVar2 = (s32)((Unkstruct_80126B58 *)param_1)->unk178;
+    iVar2 = param_1->unk178;
 
-    iVar1 = ((Unkstruct_80126B58 *)param_1)->unk234.val;
-    ((Unkstruct_80126B58 *)param_1)->unk234.val = iVar1 + 1;
-    *(s16 *)(iVar2 + 6) = (s16)D_800CB290[iVar1] + *(s16 *)(*(s32 *)(iVar2 + 0x78) + 0xc);
+    iVar1 = param_1->unk234.val;
+    param_1->unk234.val = iVar1 + 1;
+    iVar2->unk4.i.hi.s = (s16)D_800CB290[iVar1] + *(s16 *)(*(s32 *)((u8 *)iVar2 + 0x78) + 0xc);
 
-    iVar1 = ((Unkstruct_80126B58 *)param_1)->unk234.val;
-    ((Unkstruct_80126B58 *)param_1)->unk234.val = iVar1 + 1;
-    *(s16 *)(iVar2 + 10) = (s16)D_800CB290[iVar1] + *(s16 *)(*(s32 *)(iVar2 + 0x78) + 0xe);
+    iVar1 = param_1->unk234.val;
+    param_1->unk234.val = iVar1 + 1;
+    iVar2->unk8.i.hi.s = (s16)D_800CB290[iVar1] + *(s16 *)(*(s32 *)((u8 *)iVar2 + 0x78) + 0xe);
 
-    iVar1 = ((Unkstruct_80126B58 *)param_1)->unk234.val;
-    ((Unkstruct_80126B58 *)param_1)->unk234.val = iVar1 + 1;
-    *(s16 *)(iVar2 + 0xe) = (s16)D_800CB290[iVar1] + *(s16 *)(*(s32 *)(iVar2 + 0x78) + 0x10);
+    iVar1 = param_1->unk234.val;
+    param_1->unk234.val = iVar1 + 1;
+    iVar2->unkC.i.hi.s = (s16)D_800CB290[iVar1] + *(s16 *)(*(s32 *)((u8 *)iVar2 + 0x78) + 0x10);
 
-    guess_TransformPosByObjMatrix(param_1, iVar2 + 4);
+    guess_TransformPosByObjMatrix(param_1, (u8 *)iVar2 + 4);
 }
 
 
-void func_800CB1F8(void *a0) {
+void func_800CB1F8(Unkstruct_80126B58 *a0) {
 
     extern void func_8014C1A0(s32 arg0, s32 arg1);
     extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
@@ -182,14 +182,14 @@ void func_800CB1F8(void *a0) {
     u16 uVar2;
     s16 buf[4];
 
-    iVar1 = (s32)((Unkstruct_80126B58 *)a0)->unk178;
+    iVar1 = (s32)a0->unk178;
     if (iVar1 != 0) {
         func_8014C1A0((s32)a0, iVar1);
         guess_CopyVec3HighHalves(iVar1 + 4, (s32 *)buf);
         buf[3] = 0;
         uVar2 = guess_RollActorEventValue(0x29);
-        guess_PostActorEvent(iVar1, 0x29, uVar2, buf, ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk10.w.unk12.s);
-        ((Unkstruct_80126B58 *)a0)->unk178 = 0;
+        guess_PostActorEvent(iVar1, 0x29, uVar2, buf, a0->unk20.m->head.unk10.w.unk12.s);
+        a0->unk178 = 0;
     }
 }
 

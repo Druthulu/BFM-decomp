@@ -14,15 +14,15 @@ void func_800CAE0C(void) {
 
 
 
-void func_800CAE44(void *a0) {
+void func_800CAE44(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CB458[])(void);
-    ((Unkstruct_800CAE34 *)a0)->unk44.u |= 8;
-    D_800CB458[((Unkstruct_800CAE34 *)a0)->unk197]();
+    a0->unk44.u |= 8;
+    D_800CB458[a0->unk197]();
 }
 
 
-extern void func_800CAEC0(void *a0);
+extern void func_800CAEC0(Unkstruct_80126B58 *a0);
 #include "../shared/slot_800CAE08/func_800CAE88__3eeb9c91.h"
 
 
@@ -35,17 +35,17 @@ extern void func_8014B33C(void);
 extern s32 guess_SpawnSmallObjectAtOrigin(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 
-void func_800CAEC0(void *a0) {
+void func_800CAEC0(Unkstruct_80126B58 *a0) {
     func_801657A0();
     if (KR_AS(s32, func_80165910)((s32)a0) == 0) {
         func_801655E4((s32)a0);
     }
     KR_AS(void, func_8014B33C)((s32)a0);
-    ((Unkstruct_80126B58 *)a0)->unk44.u |= 0x100;
-    ((Unkstruct_80126B58 *)a0)->unk1AC.u = 0;
+    a0->unk44.u |= 0x100;
+    a0->unk1AC.u = 0;
     guess_SpawnSmallObjectAtOrigin(0x37, (s32)a0, 0x8000, 0);
     guess_PlaySoundUnlessSkipped(0x83F);
-    ((Unkstruct_80126B58 *)a0)->unk197 += 1;
+    a0->unk197 += 1;
 }
 
 
@@ -239,9 +239,9 @@ void func_800CB1EC(void *a0) {
 
 
 
-void func_800CB41C(void *a0) {
+void func_800CB41C(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CB490[])(void);
-    D_800CB490[((Unkstruct_80126B58 *)a0)->unk2.u]();
+    D_800CB490[a0->unk2.u]();
 }
 

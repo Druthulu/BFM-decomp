@@ -11,11 +11,11 @@ void func_800CAE0C(void) {
 
 
 
-void func_800CAE34(void *a0) {
+void func_800CAE34(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CB29C[])(void);
-    ((Unkstruct_800CAE34 *)a0)->unk44.u |= 8;
-    D_800CB29C[((Unkstruct_800CAE34 *)a0)->unk197]();
+    a0->unk44.u |= 8;
+    D_800CB29C[a0->unk197]();
 }
 
 
@@ -43,7 +43,7 @@ void func_800CAEC0(u8 *a0) {
 }
 
 
-void func_800CAF60(void *a0) {
+void func_800CAF60(Unkstruct_80126B58 *a0) {
     extern void guess_SetVelocityFromMoveVector(s32 a0);
     extern void guess_ApplyVelocity(s32 *a0);
     extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
@@ -51,13 +51,13 @@ void func_800CAF60(void *a0) {
     extern s32  func_80161418(void *a0);
     extern s32  func_80155FD4(s32 a0, s32 a1);
 
-    ((Unkstruct_80126B58 *)a0)->unk44.u |= 2;
+    a0->unk44.u |= 2;
     guess_SetVelocityFromMoveVector((s32)a0);
     guess_ApplyVelocity((s32 *)a0);
     guess_AddVertSpeed((s32)a0, 0x20000);
     guess_ApplyVertSpeed((s32)a0);
     if (func_80161418(a0) == 0) {
-        func_80155FD4((s32)a0, ((Unkstruct_80126B58 *)a0)->unk1AA);
+        func_80155FD4((s32)a0, a0->unk1AA);
     }
 }
 
@@ -104,7 +104,7 @@ extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_NextStep(void *a0);
 extern void guess_FreeObjectAndSubObject_2(void);
 
-void func_800CB0B0(void *arg0) {
+void func_800CB0B0(Unkstruct_80126B58 *arg0) {
     extern u16 D_800CC3C4;
     s32 s0;
     s32 s2;
@@ -113,7 +113,7 @@ void func_800CB0B0(void *arg0) {
 
     s2 = *(s32 *)((s32)arg0 + 0x4C);
     s0 = ((s32 (*)(void))func_8014659C)();
-    ((Unkstruct_80126B58 *)arg0)->unk20.val = s0;
+    arg0->unk20.val = s0;
     if (s0 != 0) {
         func_8001C810(s0, (s32)&D_800CC3C4);
         flag = *(s32 *)(s0 + 4);
@@ -135,26 +135,26 @@ void func_800CB0B0(void *arg0) {
 
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
 
-void func_800CB188(void *arg0) {
+void func_800CB188(Ent_80164930_80164930 *arg0) {
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-    s32 s0;
-    s32 s1;
+    Unkstruct_80126B58 *s0;
+    Unkstruct_8001C9D0 *s1;
     s32 v0;
     s32 v1;
 
-    s0 = ((Ent_80164930_80164930 *)arg0)->unk4C.val;
-    s1 = ((Ent_80164930_80164930 *)arg0)->unk20.val;
-    ((Ent_80164930_80164930 *)arg0)->unkC.val = 0;
-    ((Ent_80164930_80164930 *)arg0)->unk8.val = 0;
-    ((Ent_80164930_80164930 *)arg0)->unk4.val = 0;
+    s0 = arg0->unk4C.p;
+    s1 = arg0->unk20.p;
+    arg0->unkC.val = 0;
+    arg0->unk8.val = 0;
+    arg0->unk4.val = 0;
     guess_TransformPosByObjMatrix(s0, (s32)arg0 + 4);
-    v0 = *(s32 *)(s0 + 0x20);
-    *(Blk16_956C *)(s1 + 0x34) = *(Blk16_956C *)(v0 + 0x34);
-    *(Blk16_956C *)(s1 + 0x44) = *(Blk16_956C *)(v0 + 0x44);
-    v1 = ((Unkstruct_8001C9D0 *)s1)->head.unk4.s & 0x7FFFFFFF;
-    CAST_ALIAS(s32, s1, 4) = v1;
+    v0 = s0->unk20.val;
+    *(Blk16_956C *)((u8 *)s1 + 0x34) = *(Blk16_956C *)(v0 + 0x34);
+    *(Blk16_956C *)((u8 *)s1 + 0x44) = *(Blk16_956C *)(v0 + 0x44);
+    v1 = s1->head.unk4.s & 0x7FFFFFFF;
+    CAST_ALIAS(s32, (u8 *)s1, 4) = v1;
     if (guess_g_FrameCounter & 1) {
-        ((Unkstruct_8001C9D0 *)s1)->head.unk4.s = v1 | 0x80000000;
+        s1->head.unk4.s = v1 | 0x80000000;
     }
 }
 
