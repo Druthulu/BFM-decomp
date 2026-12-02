@@ -1,7 +1,7 @@
 /* func_80169584 — shared body (overlay slot 0x80128158, h_exact c462f0a5). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void guess_AddPolyG4(void *a0, void *a1);
-void func_80169584(s32 param_1) {
+void func_80169584(Unkstruct_8011D030 *param_1) {
     u8 buf[0x60];   /* spans $sp+0x10 .. (named local_<0x78-off>) */
     s32 v1;
     s32 v0;
@@ -24,15 +24,15 @@ void func_80169584(s32 param_1) {
     *(u8 *)(buf + 0x2c) = 0;      /* 0x3C = local_3c */
     *(u8 *)(buf + 0x2d) = 0;      /* 0x3D = local_3b */
     *(u8 *)(buf + 0x21) = 0;      /* 0x31 = local_47 */
-    if (*(s32 *)(param_1 + 0x2c) == 0) {
-        v1 = -0x40 - (*(s32 *)(param_1 + 0x1c) << 4);
+    if (CAST_ALIAS(s32, (u8 *)param_1, 0x2c) == 0) {
+        v1 = -0x40 - (param_1->unk1C.s << 4);
         v0 = ((u32)(v1 & 0xff)) >> 2;
         *(s8 *)(buf + 0x29) = v1;    /* 0x39 = local_3f */
         *(s8 *)(buf + 0x25) = v1;    /* 0x35 = local_43 */
         *(s8 *)(buf + 0x2a) = v0;    /* 0x3A = local_3e */
         *(s8 *)(buf + 0x26) = v0;    /* 0x36 = local_42 */
     } else {
-        v1 = -0x40 - (*(s32 *)(param_1 + 0x1c) << 4);
+        v1 = -0x40 - (param_1->unk1C.s << 4);
         v0 = ((u32)(v1 & 0xff)) >> 2;
         *(s8 *)(buf + 0x29) = v1;    /* 0x39 */
         *(s8 *)(buf + 0x25) = v1;    /* 0x35 */
@@ -42,10 +42,10 @@ void func_80169584(s32 param_1) {
     do { *(s8 *)(buf + 0x28) = v0;        /* 0x38 = local_40 */ } while (0);  // !FAKE: do-while — a LOOP-note scheduling barrier (sched.c:2058-2074; P36 R7)
     *(s8 *)(buf + 0x24) = v0;        /* 0x34 = local_44 */
     *(s32 *)(buf + 0x30) = 0x50000000;   /* 0x40 = local_38 */
-    s0 = param_1 + 0x38;
-    *(s32 *)(param_1 + 0x4c) = (s32)*(s16 *)(param_1 + 0x06);
-    *(s32 *)(param_1 + 0x50) = (s32)*(s16 *)(param_1 + 0x0a);
-    *(s32 *)(param_1 + 0x54) = (s32)*(s16 *)(param_1 + 0x0e);
+    s0 = (u8 *)param_1 + 0x38;
+    param_1->unk38.f.unk4C = (s32)CAST_ALIAS(s16, (u8 *)param_1, 0x06);
+    param_1->unk38.f.unk50 = (s32)param_1->unk8.i.hi.s;
+    param_1->unk38.f.unk54 = (s32)param_1->unkC.i.hi.s;
     guess_AddPolyG4(buf + 0x00, (void *)s0);
     *(s16 *)(buf + 0x02) = 7;     /* 0x12 = local_66 */
     *(s16 *)(buf + 0x1a) = -7;    /* 0x2A = local_4e */

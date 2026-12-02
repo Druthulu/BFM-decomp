@@ -7170,7 +7170,7 @@ extern void func_80048EAC(void *a0, void *a1);
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
 extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_800D23D0(void *a0);
-extern void func_80169584(s32 param_1);
+extern void func_80169584(Unkstruct_8011D030 *param_1);
 void func_80169408(s32 a0) {
     s32 s2 = a0;
     s32 s1;
@@ -7204,7 +7204,7 @@ void func_80169408(s32 a0) {
 }
 
 
-extern void func_80169584(s32 param_1);
+extern void func_80169584(Unkstruct_8011D030 *param_1);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 #include "../shared/ov/func_8016951C.h"

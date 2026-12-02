@@ -1860,7 +1860,7 @@ extern void func_80169228(s32 arg0);
 extern void func_801691B8(void *a0);
 extern void (*D_80189B38[])(void);
 extern void func_801693CC(void *a0);
-extern void func_80169584(s32 param_1);
+extern void func_80169584(Unkstruct_8011D030 *param_1);
 extern void func_80169408(s32 a0);
 extern void func_8016951C(int param_1);
 extern void func_80017DC4(void *a0, void *a1);

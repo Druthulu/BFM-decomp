@@ -6364,7 +6364,7 @@ extern s32 guess_FreeSmallObject(u8*);
 #include "../shared/ov/func_80169408.h"
 
 
-extern void func_80169584(s32 param_1);
+extern void func_80169584(Unkstruct_8011D030 *param_1);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern s32 guess_FreeSmallObject(u8*);
 #include "../shared/ov/func_8016951C.h"
