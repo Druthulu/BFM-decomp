@@ -3,7 +3,7 @@
 extern void func_8016B234(s32 param_1);
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
-void func_8016B114(void *arg0)
+void func_8016B114(S800D22E4 *arg0)
 {
     s32 s1;
     u32 state;
@@ -30,12 +30,12 @@ void func_8016B114(void *arg0)
         s32 r24;
         guess_AddVelocityToPos_4((s32)arg0);
         r26 = *(u16 *)((u8 *)arg0 + 0x26);
-        r14 = *(s32 *)((u8 *)arg0 + 0x14);
+        r14 = arg0->f14;
         r24 = *(u16 *)((u8 *)arg0 + 0x24);
         r26 += 1;
         r14 += 0x18000;
         r24 -= 0x10;
-        *(s32 *)((u8 *)arg0 + 0x14) = r14;
+        arg0->f14 = r14;
         *(u16 *)((u8 *)arg0 + 0x26) = r26;
         *(u16 *)((u8 *)arg0 + 0x24) = r24;
         break;

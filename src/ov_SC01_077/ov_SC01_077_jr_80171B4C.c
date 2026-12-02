@@ -1883,7 +1883,7 @@ extern void func_8016A1CC(int param_1);
 extern void func_8016A290(s32 param_1, void *param_2, void *param_3);
 extern void (*D_80189C40[])(void);
 extern void func_8016A700(void *a0);
-extern s32 func_8016A73C(s32 arg0);
+extern s32 func_8016A73C(Unkstruct_8011D030 *arg0);
 extern void func_8016A8FC(s32 a0);
 extern void func_8016A890(s32 arg0);
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
@@ -1896,7 +1896,7 @@ extern s32 func_8016AB6C(s32 arg0);
 extern void func_8016B234(s32 param_1);
 extern void func_8016AE5C(s32 param_1);
 extern void func_8016AFB0(s32 a0);
-extern void func_8016B114(void *arg0);
+extern void func_8016B114(S800D22E4 *arg0);
 extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern u8 D_80189C80;
 extern void SetRotMatrix(void *a0);

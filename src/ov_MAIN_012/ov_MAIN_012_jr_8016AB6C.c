@@ -2801,7 +2801,7 @@ extern void func_8016A08C(s32 param_1);
 extern void func_8016A1CC(int param_1);
 extern void func_8016A290(Unkstruct_8011D030 *param_1, void *param_2, void *param_3);
 extern void func_8016A700(Unkstruct_80126B58 *a0);
-extern s32 func_8016A73C(s32 arg0);
+extern s32 func_8016A73C(Unkstruct_8011D030 *arg0);
 extern void func_8016A8FC(Unkstruct_8011D030 *a0);
 extern void func_8016A890(s32 arg0);
 extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
