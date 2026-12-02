@@ -3538,7 +3538,7 @@ void func_8017C404(int param_1)
 
 
 extern void func_8017BEBC(s32 a0, s32 a1);
-extern void func_8017C4C4(void *a0);
+extern void func_8017C4C4(Unkstruct_80126B58 *arg0);
 extern u8 D_800D5DF4[];
 
 #include "../shared/ov/func_8017C454.h"

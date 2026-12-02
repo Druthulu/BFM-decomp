@@ -50,7 +50,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, s32 arg1)
     extern void func_8017B880(void);
     extern void func_8017B940(void *);
     extern void func_8017BA3C(void *, s32);
-    extern void func_8017BB34(void *, s32);
+    extern void func_8017BB34(s32 param_1, SVECTOR *param_2);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern s32 func_8012B8A4(void *);
     extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
