@@ -2607,7 +2607,7 @@ extern s32 func_80171CC4(void *a0, void *a1);
 extern s32 func_80171D1C(void *a0, void *a1, s32 a2);
 extern u16 D_8011F73E;
 extern void func_8016F9C4(void *a0);
-extern void func_80171B44(s32 *a0);
+extern void func_80171B44(Unkstruct_80126B58 *a0);
 extern void func_8016FA44(s32 a0);
 extern void func_8016FA00(s32 a0);
 extern s32 func_80171C64(s32 a0, s32 a1);
@@ -2649,7 +2649,7 @@ extern void func_801701C8(u8 * a0);
 extern void func_80170240(Unkstruct_80126B58 *a0);
 extern void func_801702B8(s32 a0);
 extern void func_8017027C(u8 *a0);
-extern s16 func_80171AB0(s32 a0, void *a1);
+extern s16 func_80171AB0(Unkstruct_80126B58 *param_1, void * _arg1);
 extern void func_801702FC(Unkstruct_80126B58 *a0);
 extern void func_80170374(u8 *a0);
 extern void func_80170338(u8 *a0);
@@ -2760,13 +2760,13 @@ extern void func_80171928(void * a0);
 extern void func_8017196C(s32 *a0, s8 a1);
 extern void func_80171A04(s32 *a0);
 extern void func_80171A10(s32 *a0);
-extern void func_80171A34(s32 *a0, s8 a1);
+extern void func_80171A34(Unkstruct_80126B58 *a0, s8 a1);
 extern s32 func_80171A44(u8 *a0);
 extern s32 func_80171A58(u8 *a0);
 extern s32 func_80171A6C(u8 *a0);
 extern void func_80171A80(s32 *a0, s32 a1);
-extern s32 func_80171A88(s32 a0);
-extern s16 func_80171AB0(s32 param_1, void * _arg1);
+extern s32 func_80171A88(Unkstruct_80126B58 *a0);
+extern s16 func_80171AB0(Unkstruct_80126B58 *param_1, void * _arg1);
 extern void func_80171B10(void *a0);
 extern void func_80171EC8(s32 a0);
 extern s32 func_80171C64(s32 param_1, s32 param_2);
@@ -3553,7 +3553,7 @@ extern s32 func_80171990(u8*);
 #undef SHARED_FN
 
 
-extern s32 func_80171A88(s32 a0);
+extern s32 func_80171A88(Unkstruct_80126B58 *a0);
 extern s32 func_80171990(u8*);
 #define SHARED_FN func_8017D5DC
 #include "../shared/ov/cls_2289f5a10915.h"
@@ -3585,7 +3585,7 @@ extern s32 func_80171990(u8*);
 #undef SHARED_FN
 
 
-extern s32 func_80171A88(s32 a0);
+extern s32 func_80171A88(Unkstruct_80126B58 *a0);
 extern s32 func_80171990(u8*);
 #define SHARED_FN func_8017D6AC
 #include "../shared/ov/cls_2289f5a10915.h"
@@ -3617,7 +3617,7 @@ extern s32 func_80171990(u8*);
 #undef SHARED_FN
 
 
-extern s32 func_80171A88(s32 a0);
+extern s32 func_80171A88(Unkstruct_80126B58 *a0);
 extern s32 func_80171990(u8*);
 #define SHARED_FN func_8017D77C
 #include "../shared/ov/cls_2289f5a10915.h"

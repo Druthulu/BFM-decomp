@@ -1993,7 +1993,7 @@ extern s32 func_80171D1C(void *a0, void *a1, s32 a2);
 extern u16 D_8011F73E;
 extern void (*D_801869CC[])(void);
 extern void func_8016F9C4(void *a0);
-extern void func_80171B44(s32 *a0);
+extern void func_80171B44(Unkstruct_80126B58 *a0);
 extern void func_8016FA44(s32 a0);
 extern void func_8016FA00(s32 a0);
 extern s32 func_80171C64(s32 a0, s32 a1);
@@ -2043,7 +2043,7 @@ extern void (*D_80186A28[])(void);
 extern void func_80170240(void *a0);
 extern void func_801702B8(s32 a0);
 extern void func_8017027C(u8 *a0);
-extern s16 func_80171AB0(s32 a0, void *a1);
+extern s16 func_80171AB0(Unkstruct_80126B58 *param_1, void * _arg1);
 extern void (*D_80186A30[])(void);
 extern void func_801702FC(void *a0);
 extern void func_80170374(u8 *a0);
@@ -2174,13 +2174,13 @@ extern void func_80171928(void * a0);
 extern void func_8017196C(s32 *a0, s8 a1);
 extern void func_80171A04(s32 *a0);
 extern void func_80171A10(s32 *a0);
-extern void func_80171A34(s32 *a0, s8 a1);
+extern void func_80171A34(Unkstruct_80126B58 *a0, s8 a1);
 extern s32 func_80171A44(u8 *a0);
 extern s32 func_80171A58(u8 *a0);
 extern s32 func_80171A6C(u8 *a0);
 extern void func_80171A80(s32 *a0, s32 a1);
-extern s32 func_80171A88(s32 a0);
-extern s16 func_80171AB0(s32 param_1, void * _arg1);
+extern s32 func_80171A88(Unkstruct_80126B58 *a0);
+extern s16 func_80171AB0(Unkstruct_80126B58 *param_1, void * _arg1);
 extern void func_80171B10(void *a0);
 extern void func_80171EC8(s32 a0);
 extern s32 func_80171C64(s32 param_1, s32 param_2);
@@ -4865,7 +4865,7 @@ void func_8017EEE0(void *a0) {
 
 
 extern void func_8016F398(void);
-extern void func_80171B44(s32 *a0);
+extern void func_80171B44(Unkstruct_80126B58 *a0);
 void func_8017EF1C(u8 *a0)
 {
   s32 p = (s32) a0;
@@ -4976,7 +4976,7 @@ void func_8017F184(void *a0) {
 }
 
 
-extern void func_80171B44(s32 *a0);
+extern void func_80171B44(Unkstruct_80126B58 *a0);
 extern void func_8017F204(s32 a0);
 
 void func_8017F1C0(s32 a0)
@@ -5099,7 +5099,7 @@ void func_8017F480(void *a0) {
 }
 
 
-extern s16 func_80171AB0(s32 a0, void *a1);
+extern s16 func_80171AB0(Unkstruct_80126B58 *param_1, void * _arg1);
 extern void func_80171928(void *a0);
 void func_8017F4BC(s32 a0) {
 
