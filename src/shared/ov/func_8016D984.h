@@ -2,13 +2,13 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void guess_AddVelocityToPos_4(s32 a0);
-void func_8016D984(s32 *a0) {
+void func_8016D984(S800D22E4 *a0) {
     if ((--*(s32 *)((char *)a0 + 0x1C)) == 0) {
         KR_AS(s32, guess_FreeSmallObject)();
     } else {
         guess_AddVelocityToPos_4((s32)a0);
-        *(s32 *)((char *)a0 + 0x10) -= *(s32 *)((char *)a0 + 0x10) >> 4;
-        *(s32 *)((char *)a0 + 0x14) -= *(s32 *)((char *)a0 + 0x14) >> 4;
-        *(s32 *)((char *)a0 + 0x18) -= *(s32 *)((char *)a0 + 0x18) >> 4;
+        a0->f10 -= a0->f10 >> 4;
+        a0->f14 -= a0->f14 >> 4;
+        a0->f18 -= a0->f18 >> 4;
     }
 }

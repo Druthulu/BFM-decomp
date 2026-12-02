@@ -1854,7 +1854,7 @@ extern void func_8016D64C(int param_1);
 extern void func_8016D778(s32 a0);
 extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_8016D848(s32 *a0);
-extern void func_8016D984(s32 *a0);
+extern void func_8016D984(S800D22E4 *a0);
 extern void func_8016DBD8(Unkstruct_8011D030 *a0);
 extern void (*D_80186BC4[])(int);
 extern void func_8016DA30(int param_1);
