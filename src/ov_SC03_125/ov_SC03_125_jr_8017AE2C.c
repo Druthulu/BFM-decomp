@@ -1675,7 +1675,7 @@ extern void func_80166654(void *a0);
 extern s32 func_80166690(s32 param_1, s32 param_2);
 extern s32 func_80166994(s32 param_1, int param_2, int param_3, int param_4);
 extern void func_80166F58(s32 param_1, s32 param_2, s32 param_3, s32 param_4);
-extern s32 func_80167540(s32 arg0);
+extern s32 func_80167540(Unkstruct_8011D030 *arg0);
 extern void (*D_80186D50[])(void);
 extern void func_801678B4(void *a0);
 extern void RotMatrixYXZ(void *a0, void *a1);
@@ -3804,7 +3804,7 @@ extern s32 func_8012CBA4(s32 a0);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern s32 guess_GetPlayerControlScript(void);
 extern void func_80178B70(s32 param_1, s32 param_2);
-extern void func_8017D0BC(s32 a0);
+extern void func_8017D0BC(Unkstruct_801202A0 *a0);
 extern void func_8017CF6C(Unkstruct_801202A0 *a0, s16 a1, s16 a2);
 extern void func_8017CFE0(s16 *a0);
 

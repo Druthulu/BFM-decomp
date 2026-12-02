@@ -1683,7 +1683,7 @@ extern void func_80166654(void *a0);
 extern s32 func_80166690(s32 param_1, s32 param_2);
 extern s32 func_80166994(s32 param_1, int param_2, int param_3, int param_4);
 extern void func_80166F58(s32 param_1, s32 param_2, s32 param_3, s32 param_4);
-extern s32 func_80167540(s32 arg0);
+extern s32 func_80167540(Unkstruct_8011D030 *arg0);
 extern void (*D_80184E1C[])(void);
 extern void func_801678B4(void *a0);
 extern void RotMatrixYXZ(void *a0, void *a1);
