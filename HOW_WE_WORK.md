@@ -20,6 +20,7 @@ The developer pushes; agents never do. They ratify rules at the next plan approv
 - A misconception in a request is corrected before any costly or hard-to-reverse step.
 - A new tool or dependency: what it does, what ours already does, the delta. Environment needs stated plainly.
 - Live co-op: end the turn with the answer he waits on before any long work; say plainly when his part is done.
+- "Pause all work" includes running shells: Claude stops a paused task's leftover shells by pid himself, then checks the tree.
 - The agent cap is his live dial; the latest word binds from the next spawn.
 - Names: a prefixed best guess beats a bare placeholder; he wants structs-as-you-go and pure C taught as rules for new projects.
 - Readability bar is the SOTN decomp: real organized structs, typed pointers, no cast that isn't needed. Gen 3 finishes its work; no Gen 4 deferral.
