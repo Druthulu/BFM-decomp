@@ -998,7 +998,7 @@ extern void func_801A3B08(s32 a0);
 extern void func_801A3EEC(s32 a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 func_801A395C(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_801A1C38(s32 a0);
+extern void func_801A1C38(Unkstruct_801202A0 *a0);
 extern s32 func_801A861C(s32 a0, s16 a1);
 extern void func_801A8DCC(s32 a0, s32 a1);
 extern void func_80184E20(void *a0);
@@ -1077,8 +1077,8 @@ extern void func_801A36F0(Unkstruct_801202A0 *a0);
 extern void func_801A3744(Unkstruct_801202A0 *a0);
 extern void func_8012AD44(s32 *a0, s16 a1);
 
-void func_801A1C38(s32 a0) {
-    ((Unkstruct_801202A0 *)a0)->extE.kSC07_004_801A2D78.unkAE = -1;
+void func_801A1C38(Unkstruct_801202A0 *a0) {
+    a0->extE.kSC07_004_801A2D78.unkAE = -1;
     func_801A36F0(a0);
     func_801A3744(a0);
     func_8012AD44((s32 *)a0, 0xB);
@@ -1955,15 +1955,15 @@ extern void func_8012AD44(s32 *a0, s16 a1);
 
 void func_801A30C8(s32 a0)
 {
-    s32 s0;
+    Unkstruct_801202A0 *s0;
     u16 v0;
 
     s0 = a0;
-    v0 = ((Unkstruct_801202A0 *)s0)->unk5C.u;
-    ((Unkstruct_801202A0 *)s0)->unkC1.u = 0;
-    ((Unkstruct_801202A0 *)s0)->unk5E.u = 0;
-    ((Unkstruct_801202A0 *)s0)->unk10A.u = 0;
-    ((Unkstruct_801202A0 *)s0)->unk5C.u = v0 & 0xDFFF;
+    v0 = s0->unk5C.u;
+    s0->unkC1.u = 0;
+    s0->unk5E.u = 0;
+    s0->unk10A.u = 0;
+    s0->unk5C.u = v0 & 0xDFFF;
     func_801A46B8(s0);
     func_8012AD44((s32 *)s0, 8);
 }
@@ -4968,7 +4968,7 @@ extern Blk4_801A7358 D_801F8938;
  * not dropped from the link. Same form as D_801A0214 in this TU (:6516). */
 __asm__(".section .rodata\nD_801A01EC:\n.word 0x00A06060\n.section .text");  // !FAKE: instruction .section — REFUSED asm-data: a `.section` block defines data as assembly (a rodata carve, not a compiler steer) — T7 (P36 rung B tus11) wall:no-c-spelling
 
-void func_801A788C(s32 a0) {
+void func_801A788C(Unkstruct_8011DB30 *a0) {
     /* Block scope on purpose: md_SC07_004.c declares these four at FILE scope with
        other types further down (u8[3] / Blk4_801AB8C0 / s32[] / u8[4]); a file-scope
        Blk4_801A7358 decl here would be a conflicting-types error for the whole TU. */
@@ -4979,16 +4979,16 @@ void func_801A788C(s32 a0) {
     void *s0;
     Unkstruct_800B5BD8 *v1;
 
-    switch (((Unkstruct_8011DB30 *)a0)->unk2C.i.hi.s) {
+    switch (a0->unk2C.i.hi.s) {
     case 0:
         s0 = &D_801F88B8;
         guess_BuildCircle12Points(s0, 0x80);
         D_801F88B8 = D_801A01E8;
         D_801F88BC = D_801A01E8;
-        guess_InitObjectKind6(((Unkstruct_8011DB30 *)a0)->unk20.val, (s32)s0);
-        v1 = ((Unkstruct_8011DB30 *)a0)->unk20.spr;
+        guess_InitObjectKind6(a0->unk20.val, (s32)s0);
+        v1 = a0->unk20.spr;
         v1->head.unk2C.u = 0xC020;
-        v1 = ((Unkstruct_8011DB30 *)a0)->unk20.spr;
+        v1 = a0->unk20.spr;
         v1->head.unk4.s = 0x50000000;
         func_801A7AF8(a0);
         break;
@@ -4997,50 +4997,50 @@ void func_801A788C(s32 a0) {
         guess_BuildCircle12Points(s0, 0x80);
         D_801F8978 = D_801A01EC;
         D_801F897C = D_801A01E8;
-        guess_InitObjectKind6(((Unkstruct_8011DB30 *)a0)->unk20.val, (s32)s0);
-        v1 = ((Unkstruct_8011DB30 *)a0)->unk20.spr;
+        guess_InitObjectKind6(a0->unk20.val, (s32)s0);
+        v1 = a0->unk20.spr;
         v1->head.unk2C.u = 0xC020;
-        v1 = ((Unkstruct_8011DB30 *)a0)->unk20.spr;
+        v1 = a0->unk20.spr;
         v1->head.unk4.s = 0x50800000;
         func_801A7C34(a0);
         break;
     case 2:
-        ((Unkstruct_8011DB30 *)a0)->unk24 = (s32)&D_801F88F8;
+        a0->unk24 = (s32)&D_801F88F8;
         func_801A7D34(a0);
         break;
     case 3:
-        ((Unkstruct_8011DB30 *)a0)->unk24 = (s32)&D_801F8938;
+        a0->unk24 = (s32)&D_801F8938;
         func_801A7D34(a0);
         break;
     case 4:
-        ((Unkstruct_8011DB30 *)a0)->unk24 = (s32)&D_801F88F8;
-        ((Unkstruct_8011DB30 *)a0)->unk30.val.s = 0x404;
+        a0->unk24 = (s32)&D_801F88F8;
+        a0->unk30.val.s = 0x404;
         func_801A7F84(a0);
         break;
     case 5:
-        ((Unkstruct_8011DB30 *)a0)->unk24 = (s32)&D_801F8938;
-        ((Unkstruct_8011DB30 *)a0)->unk30.val.s = 0x40004;
+        a0->unk24 = (s32)&D_801F8938;
+        a0->unk30.val.s = 0x40004;
         func_801A7F84(a0);
         break;
     case 6:
         s0 = &D_801F89B8;
         guess_BuildCircle12Points(s0, 0x80);
-        guess_InitObjectKind6(((Unkstruct_8011DB30 *)a0)->unk20.val, (s32)s0);
-        v1 = ((Unkstruct_8011DB30 *)a0)->unk20.spr;
+        guess_InitObjectKind6(a0->unk20.val, (s32)s0);
+        v1 = a0->unk20.spr;
         v1->head.unk2C.u = 0xC020;
-        v1 = ((Unkstruct_8011DB30 *)a0)->unk20.spr;
+        v1 = a0->unk20.spr;
         v1->head.unk4.s = 0x50000000;
-        v1 = ((Unkstruct_8011DB30 *)a0)->unk20.spr;
+        v1 = a0->unk20.spr;
         v1->head.unk18.w.unk1E.s = 0xE00;
         func_801A8054(a0);
         break;
     case 7:
         s0 = &D_801F89F8;
         guess_BuildCircle12Points(s0, 0x80);
-        guess_InitObjectKind6(((Unkstruct_8011DB30 *)a0)->unk20.val, (s32)s0);
-        v1 = ((Unkstruct_8011DB30 *)a0)->unk20.spr;
+        guess_InitObjectKind6(a0->unk20.val, (s32)s0);
+        v1 = a0->unk20.spr;
         v1->head.unk2C.u = 0xC080;
-        v1 = ((Unkstruct_8011DB30 *)a0)->unk20.spr;
+        v1 = a0->unk20.spr;
         v1->head.unk4.s = 0x50800000;
         func_801A8228(a0);
         break;
