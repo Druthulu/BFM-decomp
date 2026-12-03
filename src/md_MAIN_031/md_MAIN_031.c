@@ -71,10 +71,10 @@ void func_800CAF58(Unkstruct_80126B58 *a0) {
 
 extern s32 func_80161104(void);
 extern void func_800CAFE4(Unkstruct_80126B58 *a0);
-void func_800CAF9C(u8 *a0) {
+void func_800CAF9C(Unkstruct_80126B58 *a0) {
     if (func_80161104()) {
         func_800CAFE4(a0);
-        ((Unkstruct_80126B58 *)a0)->unk197 = ((Unkstruct_80126B58 *)a0)->unk197 + 1;
+        a0->unk197 = a0->unk197 + 1;
     }
 }
 

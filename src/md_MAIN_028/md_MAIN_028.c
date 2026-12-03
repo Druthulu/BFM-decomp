@@ -107,7 +107,7 @@ extern void func_8001CC3C(s32 a0, void *a1, s32 a2, s32 a3);
 extern void func_8001CB00(s32 a0, void *a1, s32 a2, s32 a3);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_8014964C(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_800CB620(s32 arg0);
+extern void func_800CB620(Unkstruct_80126B58 *arg0);
 extern void guess_NextStep(void *a0);
 extern s32 guess_FreeObjectAndSubObject_13(void);
 extern u8 D_800CBEA0[];
@@ -217,15 +217,15 @@ void func_800CB59C(Unkstruct_80126B58 *a0) {
     }
 
 
-void func_800CB620(s32 arg0) {
+void func_800CB620(Unkstruct_80126B58 *arg0) {
     s32 v;
-    CAST_WIDTH(u16, arg0, 0x10) = CAST_SIGN(u16, arg0, 6);
-    *(u16 *)(arg0 + 0x12) = CAST_SIGN(u16, arg0, 0xA);
-    CAST_WIDTH(u16, arg0, 0x14) = CAST_SIGN(u16, arg0, 0xE);
+    CAST_WIDTH(u16, (u8 *)arg0, 0x10) = CAST_SIGN(u16, (u8 *)arg0, 6);
+    arg0->unk10.i.hi = CAST_SIGN(u16, (u8 *)arg0, 0xA);
+    CAST_WIDTH(u16, (u8 *)arg0, 0x14) = CAST_SIGN(u16, (u8 *)arg0, 0xE);
     v = rand() & 0x1F;
     v <<= 7;
-    ((Unkstruct_80126B58 *)arg0)->unk64.u = v;
-    ((Unkstruct_80126B58 *)arg0)->unk66 = v;
+    arg0->unk64.u = v;
+    arg0->unk66 = v;
     func_800CB684(arg0, 0x200);
     func_800CB6D4(arg0);
 }

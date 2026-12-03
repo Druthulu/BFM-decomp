@@ -230,23 +230,23 @@ void func_800CB278(Unkstruct_80126B58 *param_1)
 
 extern void func_800CB5F4(Unkstruct_80126B58 *a0);
 
-void func_800CB3C0(void *arg0) {
-    void *s0;
+void func_800CB3C0(Unkstruct_80126B58 *arg0) {
+    RenderHead *s0;
     s16 w;
     void *v1;
 
-    s0 = CAST_SIGN(void *, (u8 *)arg0, 0x20);
+    s0 = arg0->unk20.h;
     func_800CB5F4(arg0);
-    if (((Unkstruct_80126B58 *)arg0)->unk50 != 0) {
-        *(u16 *)((u8 *)s0 + 0x1e) += 0x100;
+    if (arg0->unk50 != 0) {
+        s0->unk18.w.unk1E.u += 0x100;
     }
-    ((Unkstruct_80126B58 *)arg0)->unk60.u += 0x40;
-    w = *(u16 *)((u8 *)s0 + 0x1a) + ((Unkstruct_80126B58 *)arg0)->unk60.u;
-    *(u16 *)((u8 *)s0 + 0x1a) = w;
-    *(u16 *)((u8 *)s0 + 0x18) = w;
+    arg0->unk60.u += 0x40;
+    w = s0->unk18.w.unk1A.u + arg0->unk60.u;
+    s0->unk18.w.unk1A.u = w;
+    s0->unk18.w.unk18.u = w;
     if ((s16)w >= 0x1001) {
-        *(u16 *)((u8 *)s0 + 0x1a) = 0x1000;
-        *(u16 *)((u8 *)s0 + 0x18) = 0x1000;
+        s0->unk18.w.unk1A.u = 0x1000;
+        s0->unk18.w.unk18.u = 0x1000;
         v1 = *(void **)((u8 *)arg0 + 0x4c);
         ((Unkstruct_80126B58 *)v1)->unkBE = 1;
         guess_NextStep(arg0);

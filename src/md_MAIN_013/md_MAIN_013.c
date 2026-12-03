@@ -367,20 +367,20 @@ void func_800CB56C(Unkstruct_8011D030 *arg0) {
 void func_800CB6E4(Unkstruct_8011D030 *arg0) {
     extern s32 guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);
     extern s32 guess_FreeSmallObject(u8 *a0);
-    u8 *a0 = *(u8 **)((s32)arg0 + 0x34);
-    if (arg0->unk30.val.s == ((Unkstruct_801202A0 *)a0)->unk36.s) {
+    Unkstruct_801202A0 *a0 = arg0->unk34.act;
+    if (arg0->unk30.val.s == a0->unk36.s) {
         s16 var;
-        if (((Unkstruct_801202A0 *)a0)->unk58.s < 0) {
-            u8 *p = (u8 *)(((Unkstruct_801202A0 *)a0)->unk58.s & (s32)0x8FFFFFFF);
+        if (a0->unk58.s < 0) {
+            u8 *p = (u8 *)(a0->unk58.s & (s32)0x8FFFFFFF);
             var = ((*(s16 *)(p + 8) + *(s16 *)(p + 0xA)) >> 1) - 0x10;
         } else {
             var = -0x30;
         }
-        arg0->unk38.f.unk4C = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.s;
-        arg0->unk38.f.unk50 = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.s + (s16)var;
-        arg0->unk38.f.unk54 = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.s;
+        arg0->unk38.f.unk4C = a0->unk4.i.hi.s;
+        arg0->unk38.f.unk50 = a0->unk8.i.hi.s + (s16)var;
+        arg0->unk38.f.unk54 = a0->unkC.i.hi.s;
     }
-    if (arg0->unk1C.s < 0x18 && ((Unkstruct_801202A0 *)a0)->unk0 != 0) {
+    if (arg0->unk1C.s < 0x18 && a0->unk0 != 0) {
         if (arg0->unk1C.s < 0xE) {
             guess_SpawnSmallObject(0x15, arg0, 0, 0, 0, 0x8000, arg0->unk1C.s);
         }

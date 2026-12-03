@@ -117,15 +117,15 @@ extern void func_801599A4(void *a0);
 extern void func_80159B3C(void *a0);
 extern s32 func_80161208(void *a0);
 
-void func_800CB080(void *arg0) {
-    if (((Unkstruct_80126B58 *)arg0)->unkB8.u & 0x4000) {
+void func_800CB080(Unkstruct_80126B58 *arg0) {
+    if (arg0->unkB8.u & 0x4000) {
         ((void (*)(void))func_800CB1F8)();
     }
-    if (((Unkstruct_80126B58 *)arg0)->unkB8.u == 0x8000) {
+    if (arg0->unkB8.u == 0x8000) {
         func_801599A4(arg0);
         func_80159B3C(arg0);
     } else {
-        if (((Unkstruct_80126B58 *)arg0)->unk178 != 0) {
+        if (arg0->unk178 != 0) {
             func_800CB13C(arg0);
         }
         func_80161208(arg0);
