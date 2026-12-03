@@ -22,10 +22,10 @@ void func_800CAE4C(Unkstruct_80126B58 *a0) {
 
 extern s32 func_80161104(void);
 extern void func_800CAED8(Unkstruct_80126B58 *a0);
-void func_800CAE90(u8 *a0) {
+void func_800CAE90(Unkstruct_80126B58 *a0) {
     if (func_80161104()) {
         func_800CAED8(a0);
-        ((Unkstruct_80126B58 *)a0)->unk197 = ((Unkstruct_80126B58 *)a0)->unk197 + 1;
+        a0->unk197 = a0->unk197 + 1;
     }
 }
 
@@ -168,7 +168,7 @@ extern s32  guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32
 extern void guess_SetStep(s32 *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern s32 func_800CB6F4(Unkstruct_80126B58 *param_1, int param_2);
-extern void func_800CB5CC(void *a0);
+extern void func_800CB5CC(Unkstruct_80126B58 *a0);
 extern s32  func_800CB4D4(s32 a0);
 extern void func_80013F3C(void *a0);
 extern void func_80012558(void *a0, s32 a1);
@@ -305,10 +305,10 @@ s32 func_800CB4D4(s32 a0) {
 }
 
 
-void func_800CB5CC(void *a0) {
-    if (((Unkstruct_80126B58 *)a0)->unk54 != 0) {
-        if (func_8014C308((s32)a0, ((Unkstruct_80126B58 *)a0)->unk54, 0x2B, 0x40) != 0) {
-            func_800CB61C(a0, ((Unkstruct_80126B58 *)a0)->unk54);
+void func_800CB5CC(Unkstruct_80126B58 *a0) {
+    if (a0->unk54 != 0) {
+        if (func_8014C308((s32)a0, a0->unk54, 0x2B, 0x40) != 0) {
+            func_800CB61C(a0, a0->unk54);
         }
     }
 }
@@ -466,21 +466,21 @@ extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 
-void func_800CBAAC(s32 param_1)
+void func_800CBAAC(Unkstruct_80126B58 *param_1)
 {
     RenderHead *s0;
 
-    s0 = ((Unkstruct_80126B58 *)param_1)->unk20.h;
-    guess_StepPairSequence(s0, (s32 *)(param_1 + 0x24));
-    s0->unk24.b.unk27.s = CAST_WIDTH(u8, param_1, 0x28) - 0x70;
+    s0 = param_1->unk20.h;
+    guess_StepPairSequence(s0, (s32 *)((u8 *)param_1 + 0x24));
+    s0->unk24.b.unk27.s = CAST_WIDTH(u8, (u8 *)param_1, 0x28) - 0x70;
     guess_AddVelocityToPos_5(param_1);
-    ((void (*)(s32, s32))func_800CBC40)(param_1, 0x30);
+    ((void (*)(void *, s32))func_800CBC40)(param_1, 0x30);
     if (guess_TickWaitTimer_2(param_1) != 0) {
-        ((Unkstruct_80126B58 *)param_1)->unk10.val >>= 2;
-        ((Unkstruct_80126B58 *)param_1)->unk14 >>= 2;
-        ((Unkstruct_80126B58 *)param_1)->unk18.val >>= 2;
+        param_1->unk10.val >>= 2;
+        param_1->unk14 >>= 2;
+        param_1->unk18.val >>= 2;
         guess_SetWaitTimer_2((s32 *)param_1, 8);
-        ((Unkstruct_80126B58 *)param_1)->unk2.u = CAST_SIGN(s16, param_1, 2) + 1;
+        param_1->unk2.u = CAST_SIGN(s16, (u8 *)param_1, 2) + 1;
     }
 }
 

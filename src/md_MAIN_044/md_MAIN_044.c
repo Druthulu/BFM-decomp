@@ -57,21 +57,21 @@ extern void func_800CCE88(Ent_80164930_80164930 *param_1);
 extern void guess_NextStep(void *);
 extern void guess_FreeObjectAndSubObject_21(void);
 
-void func_800CCCA0(s32 param_1) {
+void func_800CCCA0(Ent_80164930_80164930 *param_1) {
     s32 p1;
     s32 iVar1; /* $s0 */
 
     iVar1 = ((s32 (*)(void))func_8014659C)();
-    ((Ent_80164930_80164930 *)param_1)->unk20.val = iVar1;
+    param_1->unk20.val = iVar1;
     if (iVar1 != 0) {
         func_8001C810(iVar1, &D_800CEBEC);
         *(u32 *)(iVar1 + 4) |= 0x40010000;
         func_800CCF58(iVar1, 0);
         func_800CCE88(param_1);
-        ((Ent_80164930_80164930 *)param_1)->unk60.s = 0;
+        param_1->unk60.s = 0;
         ((s32 (*)(void *))guess_NextStep)(param_1);
     } else {
-        ((void (*)(s32))guess_FreeObjectAndSubObject_21)(param_1);
+        ((void (*)(void *))guess_FreeObjectAndSubObject_21)(param_1);
     }
 }
 
@@ -79,14 +79,14 @@ void func_800CCCA0(s32 param_1) {
 extern s32 func_800CCF30(Ent_80164930_80164930 *a0);
 
 void func_800CCD2C(s32 param_1) {
-    s32 p1;
+    Ent_80164930_80164930 *p1;
     s32 s0;
     s16 v0;
     s32 param_12;
     param_12 = param_1;
 
     p1 = param_12;
-    s0 = ((Ent_80164930_80164930 *)p1)->unk20.val;
+    s0 = p1->unk20.val;
     if (func_800CCF30((void *)param_12) == 0) {
         v0 = CAST_SIGN(u16, s0, 0x18) + 0x100;
         ((Unkstruct_8001C9D0 *)s0)->head.unk18.w.unk18.s = v0;
@@ -107,9 +107,9 @@ extern s32 func_800CCF30(Ent_80164930_80164930 *a0);
 extern void guess_FreeObjectAndSubObject_21(void);
 extern void func_800CCE88(Ent_80164930_80164930 *param_1);
 
-void func_800CCDB0(s32 param_1) {
-    Unkstruct_80126B58 *s2 = ((Ent_80164930_80164930 *)param_1)->unk4C.p;
-    s32 s1 = ((Ent_80164930_80164930 *)param_1)->unk20.val;
+void func_800CCDB0(Ent_80164930_80164930 *param_1) {
+    Unkstruct_80126B58 *s2 = param_1->unk4C.p;
+    s32 s1 = param_1->unk20.val;
     s32 a1val;
     s32 v0;
 
@@ -125,7 +125,7 @@ void func_800CCDB0(s32 param_1) {
         return;
     }
     if (s2->unk1C8.s == 0) {
-        ((void (*)(s32))guess_FreeObjectAndSubObject_21)(param_1);
+        ((void (*)(void *))guess_FreeObjectAndSubObject_21)(param_1);
     } else {
         s2->unk1C8.s -= 1;
         func_800CCE88(param_1);
@@ -144,12 +144,12 @@ void guess_FreeObjectAndSubObject_21(void) {
 
 void func_800CCE88(Ent_80164930_80164930 *param_1) {
     Unkstruct_80126B58 *s2 = param_1->unk4C.p;
-    s32 a0 = s2->unk20.val;
+    Unkstruct_8001C9D0 *a0 = s2->unk20.m;
     RenderHead *s1 = param_1->unk20.h;
     s32 s0 = (u8 *)s1 + 0x34;
-    param_1->unk4.i.hi.s = ((Unkstruct_8001C9D0 *)a0)->unk34.f.unk48;
-    param_1->unk8.i.hi.s = ((Unkstruct_8001C9D0 *)a0)->unk34.f.unk4C - 0x20;
-    param_1->unkC.i.hi.s = ((Unkstruct_8001C9D0 *)a0)->unk34.f.unk50;
+    param_1->unk4.i.hi.s = a0->unk34.f.unk48;
+    param_1->unk8.i.hi.s = a0->unk34.f.unk4C - 0x20;
+    param_1->unkC.i.hi.s = a0->unk34.f.unk50;
     func_80013F3C((void *)s0);
     RotMatrixY(s1->unk10.w.unk12.s, (void *)s0);
     func_80048D9C((void *)s0, (void *)(s2->unk20.val + 0x34));

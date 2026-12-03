@@ -190,7 +190,7 @@ void func_800CCF14(Unkstruct_80126B58 *a0) {
 }
 
 
-void func_800CCF50(void *a0) {
+void func_800CCF50(Unkstruct_80126B58 *a0) {
 
     extern s32 func_80146578(void);
     extern void func_8001CD50(s32 a0, s32 a1);
@@ -209,23 +209,23 @@ void func_800CCF50(void *a0) {
     s32 s2;
     s32 s3;
 
-    s2 = *(s32 *)(a0 + 0x4C);
+    s2 = *(s32 *)((u8 *)a0 + 0x4C);
     s0 = (s32)((void *(*)(void))func_80146578)();
     s3 = (s32)&D_800CD704;
-    ((Unkstruct_80126B58 *)a0)->unk20.val = s0;
+    a0->unk20.val = s0;
 
     if (s0 != 0) {
         func_8001CD50(s0, s3);
         *(s32 *)(s0 + 0x34) = (s32)&D_800CD744;
         *(s32 *)(s0 + 4) |= 0x50000000;
         *(u16 *)(s0 + 0x1C) = 0;
-        guess_TransformPosByObjMatrix(s2, a0 + 4);
+        guess_TransformPosByObjMatrix(s2, (u8 *)a0 + 4);
         *(u16 *)(s0 + 0x10) = ((Unkstruct_80126B58 *)s2)->unk100;
         *(u16 *)(s0 + 0x14) = ((Unkstruct_80126B58 *)s2)->unk104;
         *(u16 *)(s0 + 0x12) = ((Unkstruct_80126B58 *)s2)->unk20.m->head.unk10.w.unk12.u;
         guess_SetWaitTimer_2((s32 *)a0, 0x10);
-        ((Unkstruct_80126B58 *)a0)->unk60.u = 0;
-        ((Unkstruct_80126B58 *)a0)->unk62.u = 0;
+        a0->unk60.u = 0;
+        a0->unk62.u = 0;
         func_800CD1F4((void *)a0, (void *)s3);
         func_800CD258((void *)a0, (void *)s3);
         func_800CD27C(a0);

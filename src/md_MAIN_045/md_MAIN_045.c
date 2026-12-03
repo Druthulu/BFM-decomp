@@ -286,7 +286,7 @@ void func_800CD204(Ent_80164930_80164930 *arg0) {
     u16 sp10[3];
     Unkstruct_80126B58 *y;
     RenderHead *x;
-    s32 w;
+    Unkstruct_8001C9D0 *w;
     s32 t;
     s32 v1;
     s16 ang;
@@ -296,11 +296,11 @@ void func_800CD204(Ent_80164930_80164930 *arg0) {
     ang = func_8012A758();
     func_80013694(x->unk10.w.unk10.s, D_800CD6BC, sp10);
     func_800139C8((s16)(ang + 0x400), sp10, sp10);
-    w = y->unk20.val;
-    sp10[0] = sp10[0] + ((Unkstruct_8001C9D0 *)w)->unk34.f.unk48;
+    w = y->unk20.m;
+    sp10[0] = sp10[0] + w->unk34.f.unk48;
     t = sp10[1] - 0x20;
-    sp10[1] = t + ((Unkstruct_8001C9D0 *)w)->unk34.f.unk4C;
-    sp10[2] = sp10[2] + ((Unkstruct_8001C9D0 *)w)->unk34.f.unk50;
+    sp10[1] = t + w->unk34.f.unk4C;
+    sp10[2] = sp10[2] + w->unk34.f.unk50;
     v1 = rcos(arg0->unk60.s);
     if (v1 < 0) {
         v1 += 0x1FF;

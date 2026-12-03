@@ -146,7 +146,7 @@ extern s32 func_800CD494(void *a0);
 extern s32 func_800CD5CC(void *a0);
 extern s32 func_8016151C(void *a0);
 
-void func_800CCEEC(void *arg0) {
+void func_800CCEEC(Unkstruct_80126B58 *arg0) {
     s32 v1;
     s32 v0;
 
@@ -169,7 +169,7 @@ void func_800CCEEC(void *arg0) {
         return;
     }
     if (v1 != 0) {
-        ((Unkstruct_80126B58 *)arg0)->unk2.u = 1;
+        arg0->unk2.u = 1;
         return;
     }
     CAST_SIGN(s32, (s32)arg0, 0x44) |= 0x1000;
@@ -550,12 +550,12 @@ extern s32 D_800CE8CC;
 extern s16 D_800CE8D4;
 extern void guess_FreeObjectAndSubObject_26(void);
 
-void func_800CD7D8(s32 a0) {
+void func_800CD7D8(Unkstruct_80126B58 *a0) {
     s32 s0;
     s32 s2;
-    s2 = *(s32 *)(a0 + 0x4C);
+    s2 = *(s32 *)((u8 *)a0 + 0x4C);
     s0 = func_8014659C();
-    ((Unkstruct_80126B58 *)a0)->unk20.val = s0;
+    a0->unk20.val = s0;
     if (s0 != 0) {
         guess_InitModelObject(s0, (s32)&D_800CE8CC);
         *(s32 *)(s0 + 4) |= 0x50000000;
@@ -566,7 +566,7 @@ void func_800CD7D8(s32 a0) {
         D_800CE8D4 = ((Unkstruct_80126B58 *)s2)->unk20.m->head.unk10.w.unk12.u;
         guess_NextStep((void *)a0);
     } else {
-        ((void (*)(s32))guess_FreeObjectAndSubObject_26)(a0);
+        ((void (*)(void *))guess_FreeObjectAndSubObject_26)(a0);
     }
 }
 
