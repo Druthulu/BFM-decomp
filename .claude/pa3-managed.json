@@ -282,7 +282,7 @@
     },
     "tools/pa_guard.py": {
       "base": null,
-      "sha": "8b7e7b9be81b01fe47cb966d601998d08726057b19f902fb07d841c009624407",
+      "sha": "19fbbb78acd9e13e05efebe0c51f0be65e6f6482725cf1978e41a980d029c9c6",
       "user": null
     },
     "tools/phaseend_index.py": {
@@ -342,9 +342,9 @@
     }
   },
   "format": 1,
-  "git": "30efbfdc",
-  "installed": "2026-12-03T08:01:29Z",
+  "git": "a5ca9e07",
+  "installed": "2026-12-03T09:14:25Z",
   "package": null,
-  "phase": "3.34.2",
-  "upstream_version": "3.34.2"
+  "phase": "3.34.3",
+  "upstream_version": "3.34.3"
 }
