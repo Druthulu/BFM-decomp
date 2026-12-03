@@ -9,17 +9,17 @@ extern void guess_FreeActor(Unkstruct_801202A0 *a0);
  * Names ledger: config/names.tsv guess_HandleActorEventDefault */
 int guess_HandleActorEventDefault(int a0, int a1)
 {
-    s32 s0 = a0;
+    Unkstruct_801202A0 *s0 = a0;
     s32 c = a1 & 0xFF;
     if (c == 2 || c == 0x1B) {
         func_80131E00((Unkstruct_801202A0 *)s0, 0x12);
         return 1;
     }
     if (c == 0x1A || c == 0x1C) {
-        if (((s32 (*)(int, int))guess_CallActorEventHandler)(s0, 0x11) != 0) {
+        if (((s32 (*)(void *, int))guess_CallActorEventHandler)(s0, 0x11) != 0) {
             return 1;
         }
-        if (*(s32 *)(s0 + 0x78) != 0) {
+        if (s0->unk78 != 0) {
             func_8002A04C(s0);
         }
         guess_FreeActor((void *)s0);

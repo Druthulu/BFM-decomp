@@ -6581,7 +6581,7 @@ void func_80182424(void *a0) {
 #include "common.h"
 
 extern s32 func_8012CBF4(s32 a0);
-extern void func_801319E0(s32 a0);
+extern void func_801319E0(Unkstruct_801202A0 *arg0);
 extern s32 func_801826E8(s32 a0);
 extern void func_80182CBC(s32 a0, void *a1);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);

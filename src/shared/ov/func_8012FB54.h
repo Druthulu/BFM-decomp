@@ -1,6 +1,6 @@
 /* func_8012FB54 — shared body (overlay slot 0x80128158, h_exact d27da4c5). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_801319E0(s32 a0);
+extern void func_801319E0(Unkstruct_801202A0 *arg0);
 extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_CallActorEventHandler(int);

@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80166244(void* arg0);
-extern void func_801319E0(int);
+extern void func_801319E0(Unkstruct_801202A0 *arg0);
 extern s32 guess_CallActorEventHandler(int);
 void func_80130974(int param_1) {
     short sVar1;

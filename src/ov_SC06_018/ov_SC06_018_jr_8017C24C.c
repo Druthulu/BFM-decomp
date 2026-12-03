@@ -4500,7 +4500,7 @@ extern void func_8017EB8C(s32 arg0);
 
 void func_8017FD80(s32 a0)
 {
-    extern void func_801319E0(s32 a0);
+    extern void func_801319E0(Unkstruct_801202A0 *arg0);
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
     extern s32 func_8012CBF4(s32 a0);
     extern void func_80131C78(Unkstruct_801202A0 *a0);

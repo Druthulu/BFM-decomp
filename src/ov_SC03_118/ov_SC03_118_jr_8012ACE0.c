@@ -1164,7 +1164,7 @@ void func_801312D0(s32 param_1, void *param_2)
 //   - guess_LookupIdValue is declared 2-arg `(int,int)`, mirroring func_801312D0's already-matched
 //     block-scope decl at L1619 (the engine_core canonical 1-arg form is the stale one).
 
-extern void func_801319E0(s32 a0);
+extern void func_801319E0(Unkstruct_801202A0 *arg0);
 extern s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
 extern s32 func_8012CC64(s32 a0, s32 a1);
