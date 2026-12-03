@@ -16,13 +16,13 @@
       "user": null
     },
     ".claude/agents/pa-coder.md": {
-      "base": "3.34.10",
-      "sha": "5820a156b67dad4a208f8b7283f435a68009ee74363f7ed1840f99a8c9ceba23",
+      "base": "3.34.11",
+      "sha": "d9655230029e4be925baafb91a1077f97ec11a868aa933fecacd398060865693",
       "user": null
     },
     ".claude/agents/pa-expert.md": {
-      "base": "3.34.11",
-      "sha": "148a7a2f7cbeda6a1c2e99e492cfd8e04c0f86ba1bb3f10228d839c3768911a5",
+      "base": "3.34.12",
+      "sha": "c6cb8312197379efba268495dd744cb99887b9af880ea198345ae68db8209c8a",
       "user": null
     },
     ".claude/agents/pa-planner.md": {
@@ -72,7 +72,7 @@
     },
     ".claude/skills/project-architect/SKILL.md": {
       "base": null,
-      "sha": "aa4412fcbe9f69ed2e04a0b7e3a73a88f1bcaedc6aa42aef50e1e19ff6ea9631",
+      "sha": "b9485d12cd9ecd16d4781812cfd3a2f6542af6aa7b0d386373b16592b15dc766",
       "user": null
     },
     "docs/project-architect.md": {
@@ -282,7 +282,7 @@
     },
     "tools/pa_guard.py": {
       "base": null,
-      "sha": "74cf5e2ac14647f2f2a8208d8b0b91e9c6439af368c20f3626e81b8df3e08899",
+      "sha": "8b7e7b9be81b01fe47cb966d601998d08726057b19f902fb07d841c009624407",
       "user": null
     },
     "tools/phaseend_index.py": {
@@ -342,9 +342,9 @@
     }
   },
   "format": 1,
-  "git": "f4440a61",
-  "installed": "2026-12-03T03:54:34Z",
+  "git": "30efbfdc",
+  "installed": "2026-12-03T08:01:29Z",
   "package": null,
-  "phase": "3.34.1",
-  "upstream_version": "3.34.1"
+  "phase": "3.34.2",
+  "upstream_version": "3.34.2"
 }
