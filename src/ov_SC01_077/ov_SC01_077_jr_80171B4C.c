@@ -2516,7 +2516,7 @@ s32 func_80172B44(void *a0) {
 extern void func_80174684(void *);
 extern s32 func_80172CA0(void*);
 
-extern s16 D_80126B30;
+extern SVECTOR D_80126B30;
 
 void func_80172C50(ElemK *a0) {
     (*(ElemK *)&D_80126B30) = *a0;

@@ -4,7 +4,7 @@ extern s32 func_80171D1C(void *a0, void *a1, s32 a2);
 extern void func_80171A1C(u8 *a0);
 extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern s16 D_80126B36;
-extern s16 D_80126B30;
+extern SVECTOR D_80126B30;
 void func_80172958(u8 * a0)
 {
     if (func_80171D1C(a0, &D_80126B30, *(u8 *)&D_80126B36)) {

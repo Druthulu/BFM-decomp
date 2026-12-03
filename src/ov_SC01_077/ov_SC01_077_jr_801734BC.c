@@ -2349,15 +2349,15 @@ extern void func_801726D0(void * _arg0);
 extern void func_80172710(void);
 extern void func_80174684(void *);
 extern void func_80172738(void);
-extern s16 D_80126B30;
+extern SVECTOR D_80126B30;
 extern s32 func_801727D0(void *a0);
-extern void func_80172780(void *a0);
+extern void func_80172780(SVECTOR *a0);
 extern s32 (*D_8018A09C[])(void *);
 extern void func_80172844(u8 *a0);
 extern void func_8017280C(u8 *a0);
 extern void func_8017288C(void);
 extern s32 func_801728E4(void *a0);
-extern void func_80172894(void *a0);
+extern void func_80172894(SVECTOR *a0);
 extern s32 (*D_8018A0A8[])(void *);
 extern void func_80172958(u8 *a0);
 extern void func_80172920(u8 *a0);
@@ -2476,7 +2476,7 @@ s32 func_801736FC(void *a0) {
 
 #include "../shared/ov/func_801737B0.h"
 
-extern s16 D_80126B30;
+extern SVECTOR D_80126B30;
 extern s32 func_801737E8(void *a0);
 extern void func_80174684(void *);
 
@@ -2495,7 +2495,7 @@ s32 func_801737E8(void *a0) {
 
 #include "../shared/ov/func_801738D4.h"
 
-extern s16 D_80126B30;
+extern SVECTOR D_80126B30;
 extern s32 func_8017390C(void *a0);
 extern void func_80174684(void *);
 
@@ -2521,7 +2521,7 @@ extern s32 func_8014C118(void*, s32, s32);
 extern void func_80174684(void *);
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 D_80127508;
-extern s16 D_80126B30;
+extern SVECTOR D_80126B30;
 extern SVECTOR D_80126B38;
 extern s16 D_80126B3A;
 extern s16 D_80126B3C;

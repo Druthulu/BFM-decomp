@@ -2215,14 +2215,14 @@ extern void func_801726D0(void * _arg0);
 extern void func_80172710(void);
 extern void func_80174684(void *);
 extern void func_80172738(void);
-extern s16 D_80126B30;
+extern SVECTOR D_80126B30;
 extern s32 func_801727D0(void *a0);
-extern void func_80172780(void *a0);
+extern void func_80172780(SVECTOR *a0);
 extern void func_80172844(u8 *a0);
 extern void func_8017280C(u8 *a0);
 extern void func_8017288C(void);
 extern s32 func_801728E4(void *a0);
-extern void func_80172894(void *a0);
+extern void func_80172894(SVECTOR *a0);
 extern void func_80172958(u8 *a0);
 extern void func_80172920(u8 *a0);
 extern s16 D_80126B36;
@@ -2569,8 +2569,8 @@ extern void func_8017A388(void);
 extern s16 D_801DCB30;
 extern s32 func_8017A3B0(void);
 extern void func_80172310(u8*);
-extern void func_80172780(void*);
-extern void func_80172894(void*);
+extern void func_80172780(SVECTOR *a0);
+extern void func_80172894(SVECTOR *a0);
 extern void func_801729B0(s32);
 extern void func_80172B14(s16);
 extern void func_80172C50(SVECTOR *a0);
@@ -3692,17 +3692,17 @@ void func_8017E584(s32 param_1) {
 }
 
 
-extern s16 D_80126B30;
+extern SVECTOR D_80126B30;
 extern void func_8017303C(void *);
 extern u8 D_8019003C[];
 
 void func_8017E610(void) {
     func_8017303C((void *)D_8019003C);
-    D_80126B30 = 0;
+    D_80126B30.vx = 0;
 }
 
 
-extern s16 D_80126B30;
+extern SVECTOR D_80126B30;
 extern void func_8017303C(void *);
 extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 void func_8017E640(void) {
@@ -3713,28 +3713,28 @@ void func_8017E640(void) {
 
     extern u8 D_801900B4[];
     func_8017303C((void *)D_801900B4);
-    D_80126B30 = 0;
+    D_80126B30.vx = 0;
     func_80174650((s32)&guess_g_PlayerActor);
 }
 
 
 extern s32 D_801900D8;
-extern s16 D_80126B30;
+extern SVECTOR D_80126B30;
 extern void func_8017303C(void *);
 
 void func_8017E680(void) {
     func_8017303C(&D_801900D8);
-    D_80126B30 = 0;
+    D_80126B30.vx = 0;
 }
 
 
-extern s16 D_80126B30;
+extern SVECTOR D_80126B30;
 extern void func_8017303C(void *);
 extern u8 D_80190148[];
 
 void func_8017E6B0(void) {
     func_8017303C((void *)D_80190148);
-    D_80126B30 = 0;
+    D_80126B30.vx = 0;
 }
 
 
