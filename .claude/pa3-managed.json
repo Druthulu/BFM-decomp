@@ -16,13 +16,13 @@
       "user": null
     },
     ".claude/agents/pa-coder.md": {
-      "base": "3.34.12",
-      "sha": "7c088c8497882347e41282bf8ee631bf322dcd88a042a9e1c24688bee969d08c",
+      "base": "3.35.13",
+      "sha": "eaf3540dd0d5a7dc23eb7d8c7ab99b9d8a7347d145d348b6794a841b9c919070",
       "user": null
     },
     ".claude/agents/pa-expert.md": {
-      "base": "3.34.13",
-      "sha": "68e61c2156c3e4a7543a56304019b615320ada8deed21752b07049cfc3b1d0bf",
+      "base": "3.35.14",
+      "sha": "a5e6a6778f39d4b0fa24cc49b97d9690f1b586c65b859bba5f79e0a9eb5327a0",
       "user": null
     },
     ".claude/agents/pa-planner.md": {
@@ -72,7 +72,7 @@
     },
     ".claude/skills/project-architect/SKILL.md": {
       "base": null,
-      "sha": "14029703f760a05ed801938d7e9f5f2c1d1ae0182d2348fe811081138fba95c3",
+      "sha": "aa1daffc0d3a3b6b56eb837fffe66211893f6239ee25a2339dfaceddac82eeea",
       "user": null
     },
     "docs/project-architect.md": {
@@ -342,9 +342,9 @@
     }
   },
   "format": 1,
-  "git": "886d9ff5",
-  "installed": "2026-12-03T21:34:17Z",
+  "git": "64b12975",
+  "installed": "2026-12-03T22:22:34Z",
   "package": null,
-  "phase": "3.34.4",
-  "upstream_version": "3.34.4"
+  "phase": "3.35.0",
+  "upstream_version": "3.35.0"
 }
