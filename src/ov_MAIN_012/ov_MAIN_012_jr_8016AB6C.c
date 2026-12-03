@@ -2609,7 +2609,7 @@ extern void func_80164530(s32 arg0);
 extern void func_80164744(Ent_80164930_80164930 *param_1);
 extern void func_80164A74(s32 *a0);
 extern void func_80164930(Ent_80164930_80164930 *param_1);
-extern void func_801647A4(int param_1);
+extern void func_801647A4(Ent_80164930_80164930 *param_1);
 extern void func_80164ACC(s32 a0);
 extern void func_80164864(void *a0);
 extern void func_80164930(Ent_80164930_80164930 *param_1);

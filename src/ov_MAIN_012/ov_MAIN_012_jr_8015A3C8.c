@@ -6473,7 +6473,7 @@ extern void guess_NextStep(void *a0);
 extern void func_80164930(Ent_80164930_80164930 *param_1);
 
 
-void func_801647A4(int param_1) {
+void func_801647A4(Ent_80164930_80164930 *param_1) {
 
     extern u16 D_800DF2E0;
     extern s32 D_80180F4C;
@@ -6483,7 +6483,7 @@ void func_801647A4(int param_1) {
     Unkstruct_8001C9D0 *iVar1;
 
     iVar1 = ((s32 (*)(void))func_8014659C)();
-    ((Unkstruct_801647A4_5 *)param_1)->unk20.p = iVar1;
+    param_1->unk20.p = iVar1;
     if (iVar1 != 0) {
         ((void (*)(void *, void *))func_8001C810)(iVar1, &D_800DF2E0);
         *(s32 **)((u8 *)iVar1 + 0x80) = &D_80180F4C;
@@ -6493,10 +6493,10 @@ void func_801647A4(int param_1) {
         D_80180F7E = 0x80;
         D_80180F7C = 0x80;
         CAST_ALIAS(u16, (u8 *)iVar1, 0x1a) = 0;
-        ((Unkstruct_801647A4_5 *)param_1)->unk60.u = 0;
-        ((Unkstruct_801647A4_5 *)param_1)->unk62.u = 0x200;
-        ((s32 (*)(s32))func_80164A74)(param_1);
-        ((void (*)(s32))guess_NextStep)(param_1);
+        param_1->unk60.u = 0;
+        param_1->unk62.u = 0x200;
+        ((s32 (*)(void *))func_80164A74)(param_1);
+        ((void (*)(void *))guess_NextStep)(param_1);
     } else {
         func_80164930(param_1);
     }
@@ -6522,13 +6522,13 @@ void func_80164930(Ent_80164930_80164930 *param_1) {
     extern s16 D_80180F7C;
     extern s16 D_80180F7E;
     extern u16 D_80180F80;
-    int iVar3 = param_1->unk20.val;
+    Unkstruct_8001C9D0 *iVar3 = param_1->unk20.p;
     if (param_1->f50 == 0) {
-        short sVar1 = ((Unkstruct_80164930_2 *)iVar3)->head.unk18.w.unk1C.u + 0x100;
+        short sVar1 = iVar3->head.unk18.w.unk1C.u + 0x100;
         short nv;
-        CAST_ALIAS(short, iVar3, 0x1c) = sVar1;
-        CAST_ALIAS(short, iVar3, 0x18) = sVar1;
-        CAST_ALIAS(short, iVar3, 0x12) = CAST_SIGN(u16, iVar3, 0x12) + 0x71;
+        CAST_ALIAS(short, (u8 *)iVar3, 0x1c) = sVar1;
+        CAST_ALIAS(short, (u8 *)iVar3, 0x18) = sVar1;
+        CAST_ALIAS(short, (u8 *)iVar3, 0x12) = CAST_SIGN(u16, (u8 *)iVar3, 0x12) + 0x71;
         nv = D_80180F80 - 8;
         D_80180F80 = nv;
         D_80180F7E = nv;
@@ -6547,16 +6547,16 @@ void func_80164930(Ent_80164930_80164930 *param_1) {
             ((void(*)(int))func_80164ACC)(((int)param_1));
         }
     } else {
-        short sVar1 = ((Unkstruct_80164930_2 *)iVar3)->head.unk18.w.unk1C.u + 0x40;
+        short sVar1 = iVar3->head.unk18.w.unk1C.u + 0x40;
         u16 uVar2;
-        ((Unkstruct_80164930_2 *)iVar3)->head.unk18.w.unk1C.u = sVar1;
-        ((Unkstruct_80164930_2 *)iVar3)->head.unk18.w.unk18.s = sVar1;
-        uVar2 = ((Unkstruct_80164930_2 *)iVar3)->head.unk18.w.unk1A.u - 0x200;
-        ((Unkstruct_80164930_2 *)iVar3)->head.unk18.w.unk1A.u = uVar2;
+        iVar3->head.unk18.w.unk1C.u = sVar1;
+        iVar3->head.unk18.w.unk18.s = sVar1;
+        uVar2 = iVar3->head.unk18.w.unk1A.u - 0x200;
+        iVar3->head.unk18.w.unk1A.u = uVar2;
         if ((int)((unsigned)uVar2 << 0x10) < 0) {
-            ((Unkstruct_80164930_2 *)iVar3)->head.unk18.w.unk1A.u = 0;
+            iVar3->head.unk18.w.unk1A.u = 0;
         }
-        ((Unkstruct_80164930_2 *)iVar3)->head.unk10.w.unk12.s = CAST_SIGN(u16, iVar3, 0x12) - 0x71;
+        iVar3->head.unk10.w.unk12.s = CAST_SIGN(u16, (u8 *)iVar3, 0x12) - 0x71;
     }
 }
 
@@ -8335,14 +8335,14 @@ extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_800D23D0(void *a0);
 extern void func_80169584(Unkstruct_8011D030 *param_1);
 void func_80169408(s32 a0) {
-    s32 s2 = a0;
+    Unkstruct_8011D030 *s2 = a0;
     s32 s1;
     s16 v10[4];   /* sp+0x10 SVECTOR */
     s16 out[4];   /* sp+0x18 SVECTOR */
     s16 m[32];    /* sp+0x20 MATRIX_L48 (+ trailing reserve to 0x60 — matches target frame) */
-    if (CAST_WIDTH(s32, s2, 0x2C) == 0) {
+    if (CAST_WIDTH(s32, (u8 *)s2, 0x2C) == 0) {
         s32 r = rand();
-        s1 = s2 + 0x38;
+        s1 = (u8 *)s2 + 0x38;
         v10[0] = (r & 0x7F) << 5;
         v10[1] = ((u32)(r & 0x7F00)) >> 3;
         v10[2] = 0;
@@ -8352,18 +8352,18 @@ void func_80169408(s32 a0) {
         v10[1] = 0;
         v10[2] = 2;
         ((void (*)(void *, void *, void *))ApplyMatrixSV)(m, v10, v10);
-        ((Unkstruct_8011D030 *)s2)->unk10.i.hi.s = v10[0];
-        *(u16 *)(s2 + 0x16) = v10[1];
-        ((Unkstruct_8011D030 *)s2)->unk18.i.hi.s = v10[2];
-        v10[0] = *(u16 *)(s2 + 0x6);
-        v10[1] = CAST_SIGN(u16, s2, 0xA);
-        v10[2] = *(u16 *)(s2 + 0xE);
+        s2->unk10.i.hi.s = v10[0];
+        s2->unk14.i.hi.u = v10[1];
+        s2->unk18.i.hi.s = v10[2];
+        v10[0] = s2->unk4.i.hi.u;
+        v10[1] = CAST_SIGN(u16, (u8 *)s2, 0xA);
+        v10[2] = s2->unkC.i.hi.u;
         func_800D20C0(v10, out, 1);
         func_800D23D0(out);
         RotMatrixYXZ(out, (void *)s1);
     }
     do { func_80169584(s2); } while (0);
-    ((Unkstruct_8011D030 *)s2)->unk2.s = CAST_SIGN(u16, s2, 0x2) + 1;
+    s2->unk2.s = CAST_SIGN(u16, (u8 *)s2, 0x2) + 1;
 }
 
 
