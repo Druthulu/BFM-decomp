@@ -2150,8 +2150,8 @@ extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 
 
 /* de-macroized: per-overlay-local decl for func_80146750 (byte-true sig); do NOT re-macroize */
-    extern s32 guess_IsSquarePressed(s32 *a0);
-    extern s32 guess_IsTrianglePressed(s32 *a0);
+    extern s32 guess_IsSquarePressed(Unkstruct_80126B58 *a0);
+    extern s32 guess_IsTrianglePressed(Unkstruct_80126B58 *arg0);
     extern u16 *func_80146750(u16*);
 #include "../shared/ov/func_801498E0.h"
 

@@ -3,12 +3,12 @@
 /* guess_IsSquarePressed: returns 1 when Square (0x80) is newly pressed (+0xAC), 0 when bits 0x404 of +0x44 are set
  * Confidence medium, xref chain: +0x44 & 0x404 -> 0; else (+0xAC & 0x80) != 0; 0x80 is Square in the PlayStation button word
  * Names ledger: config/names.tsv guess_IsSquarePressed */
-s32 guess_IsSquarePressed(s32 *a0) {
+s32 guess_IsSquarePressed(Unkstruct_80126B58 *a0) {
     s32 v0;
-    if (a0[0x44 / 4] & 0x404) {
+    if (a0->unk44.s & 0x404) {
         v0 = 0;
     } else {
-        v0 = *(u16 *)((s32)a0 + 0xAC) & 0x80;
+        v0 = a0->unkAC.u & 0x80;
         v0 = v0 != 0;
     }
     return v0;

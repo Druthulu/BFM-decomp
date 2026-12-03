@@ -9,8 +9,8 @@ s32 func_8014A3E0(Unkstruct_80126B58 *a0) {
     if (sp[0] >= 0 && sp[2] >= 0) {
         return 1;
     }
-    *(s16 *)((char *)a0 + 0x6) = a0->unk88.u;
-    *(s16 *)((char *)a0 + 0xA) = a0->unk8A.u;
-    *(s16 *)((char *)a0 + 0xE) = a0->unk8C.u;
+    a0->unk4.i.hi.s = a0->unk88.u;
+    a0->unk8.i.hi.s = a0->unk8A.u;
+    a0->unkC.i.hi.s = a0->unk8C.u;
     return 0;
 }
