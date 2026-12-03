@@ -12422,7 +12422,7 @@ void func_800226C0(Unkstruct_800B5BD8 *arg0, u8 *col, DVec_80021D38 *pts, u8 *ot
     s32 shadow;
     register s32 *zp __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:loop-iv
 
-    f16 = ((Unkstruct_800B5BD8 *)arg0)->head.unk18.w.unk1E.u;
+    f16 = arg0->head.unk18.w.unk1E.u;
     flags = arg0->head.unk4.u;
     useIdx = f16 & 0x8000;
     shadow = 0;
@@ -12501,7 +12501,7 @@ void func_800226C0(Unkstruct_800B5BD8 *arg0, u8 *col, DVec_80021D38 *pts, u8 *ot
         }
     }
 
-    f16 = ((Unkstruct_800B5BD8 *)arg0)->head.unk18.w.unk1E.u;
+    f16 = arg0->head.unk18.w.unk1E.u;
     p = D_800A5E60;
     tt = f16 & 0x1FFF;
     t = tt;
@@ -12598,7 +12598,7 @@ void func_800226C0(Unkstruct_800B5BD8 *arg0, u8 *col, DVec_80021D38 *pts, u8 *ot
         *(u16 *)(p - 0x04) = ((DVECTOR *)work)->vx;
         *(u16 *)(p - 0x02) = ((DVECTOR *)work)->vy;
 
-        if (((Unkstruct_800B5BD8 *)arg0)->head.unk18.w.unk1E.u & 0x4000) {
+        if (arg0->head.unk18.w.unk1E.u & 0x4000) {
             u32 maskAddr;
             u32 maskLen;
             s32 mm;
