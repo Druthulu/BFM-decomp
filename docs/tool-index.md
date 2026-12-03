@@ -5,7 +5,7 @@ freshness). The derived columns come from the tree on every run; the authored on
 dictionary, whose coverage is asserted both ways. Read it by NEED: find the phrase that matches what you are trying to do, then the tool,
 then what proved it. The same data generates the day-one kit's manifest and its verbatim tool corpus.*
 
-**Coverage:** 357 tool files in scope (submodules, vendored and downloaded code excluded; `find` and `git ls-files` agree) + 38 retired under `tools/sunset/`. Classes: LIVE 279 (a runtime consumer), REFERENCED 26 (a SETUP row only), ORPHAN 52 (neither) — of 357. Portability: PORTABLE 23, ADAPT 287, PROJECT-ONLY 47.
+**Coverage:** 357 tool files in scope (submodules, vendored and downloaded code excluded; `find` and `git ls-files` agree) + 38 retired under `tools/sunset/`. Classes: LIVE 280 (a runtime consumer), REFERENCED 26 (a SETUP row only), ORPHAN 51 (neither) — of 357. Portability: PORTABLE 23, ADAPT 287, PROJECT-ONLY 47.
 
 ## P1 — extraction + manifest
 
@@ -411,7 +411,7 @@ then what proved it. The same data generates the day-one kit's manifest and its 
 | run and steer external coders on other providers' models | `pa_ext.py` | Sets up, checks, runs and messages external coder backends | bench.py, journal_rollup.py | Project Architect harness | LIVE |
 | serve each role its slice of the standing-facts card | `card.py` | Manages the HOW_WE_WORK.md card | curate.py, phaseend_index.py | Project Architect harness | LIVE |
 | start a harness session the one sanctioned way | `launch.py` | The only way a PA3 session starts | _genplan.py, curate.py | Project Architect harness | LIVE |
-| stop a long background run that stalls or overruns instead of waiting it out | `watchdog.py` | Runs a command in its own process group; STALL (group CPU under a floor and the log not growing for N min) or SLOW (2x the stated estimate) appends a WATCHDOG line to the log and stops only that group (rc 124/125); else passes the rc through | — | Project Architect harness | ORPHAN |
+| stop a long background run that stalls or overruns instead of waiting it out | `watchdog.py` | Runs a command in its own process group; STALL (group CPU under a floor and the log not growing for N min) or SLOW (2x the stated estimate) appends a WATCHDOG line to the log and stops only that group (rc 124/125); else passes the rc through | pa_guard.py | Project Architect harness | LIVE |
 | track open developer discussions and their index | `discussion.py` | Owns .run/DISCUSSION and discussions/INDEX.md | status.py | Project Architect harness | LIVE |
 | turn a captured workflow into a skill | `skill_add.py` | Turns a captured workflow into .claude/skills/<name>/SKILL.md | — | Project Architect harness | ORPHAN |
 | unit-test a bespoke compression decoder against known cases | `bfm_extract/test_lzss.py` | Unit tests for that game-specific compression variant | .github/workflows/no-rom.yml | project-only | LIVE |

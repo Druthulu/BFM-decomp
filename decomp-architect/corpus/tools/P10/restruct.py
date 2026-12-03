@@ -1138,6 +1138,15 @@ def file_view(tu, text):
     return masked, defs, span_of_line, params_of, sites
 
 
+def t_member_value_site(masked, s):
+    """T22.c22 (GMV): a raw site whose operand goes on past the cast base is a view of the member VALUE, not of the base:
+    `*(T *)(((S *)b)->m.p + k)` (the census splits at the `-` of `->`: index `>m.p + k`) and `*(T *)((S *)b)->m.val` (the site
+    ends before `->`). Not a site of b's own (its type vote, its respell); the `((S *)b)->m` C site stays and is respelled `b->m`.
+    The union-holder (field) kind still reads these sites from file_view."""
+    return s.get("form") in RAW_FORMS and (str(s.get("index") or "").startswith(">") or s.get("end") is not None
+                                          and bool(re.match(r"\s*(?:->|\.(?![.\d]))", masked[s["end"]:s["end"] + 16])))
+
+
 def site_row(s, verdict, tname=None, field=None, cause=None):
     return dict(form=s.get("form"), line=s.get("line"), base=f"{s.get('bclass')}:{s.get('base')}", off=s.get("off"), width=s.get("width"),
                 sign=s.get("sign"), access=s.get("access"), type=tname, field=field, verdict=verdict, cause=cause)
@@ -1878,11 +1887,11 @@ _REPO_S = str(REPO) + os.sep
 def t_overlay(files):
     """T22.c1: plan on `files` ({rel: text}) without writing them: Path.read_text and walk() read through the overlay, canon_types
     re-read when it holds a canonical header. Planning only: a judge (snapshot + restore) must never run inside one."""
-    global T_OVERLAY, _canon
+    global T_OVERLAY, _canon, _canon_alias
     if not files:
         yield
         return
-    old, oc = T_OVERLAY, _canon
+    old, oc, oca = T_OVERLAY, _canon, _canon_alias                  # T22.c22 (A1): canon_alias checks `_canon_alias[0] is _canon`
     T_OVERLAY = {**old, **files}
     pathlib.Path.read_text = _t_overlay_read
     if any(r in CANON_HEADERS for r in files):
@@ -1893,7 +1902,7 @@ def t_overlay(files):
         T_OVERLAY = old
         if not old:
             pathlib.Path.read_text = _T_PATH_READ
-        _canon = oc
+        _canon, _canon_alias = oc, oca
 
 
 def walk():
@@ -8643,6 +8652,18 @@ def t_flow_canon(t):
     return canon_alias(cur)
 
 
+_t_walls = None              # T22.c23 (GWALL): the names of config/struct_dispositions.tsv's wall rows (a fold the oracle refused)
+
+
+def t_wall_types():
+    global _t_walls
+    if _t_walls is None:
+        p = REPO / FOLD_DISPO
+        _t_walls = frozenset(c[0] for c in (ln.split("\t") for ln in (p.read_text(errors="surrogateescape").splitlines() if p.exists() else []))
+                             if len(c) > 4 and not c[0].startswith("#") and c[4] == "wall")
+    return _t_walls
+
+
 def t_scalar_pointee(t):
     """(pure, T22.c8, E6) A `--type` naming a scalar pointee: `u16` or `u16 *` -> 'u16' (the base is declared `u16 *`); else None (a
     struct / union type, or no --type)."""
@@ -8650,6 +8671,22 @@ def t_scalar_pointee(t):
         return None
     s = re.sub(r"\s*\*$", "", sl._norm_type(t)).strip()
     return s if s in sl.SCALARS and sl.SCALARS[s][0] > 0 else None
+
+
+_t_fnptrs = None             # T22.c23: the fn-pointer typedef names of the canonical type files (`typedef R (*name)(…);`)
+
+
+def t_fnptr_type(t):
+    """(T22.c23) A `--type` naming a fn-pointer typedef of the canonical type files (`code`, `VoidFn`): the name (a word element), else None."""
+    global _t_fnptrs
+    if _t_fnptrs is None:
+        _t_fnptrs = set()
+        for h in sorted(CANON_HEADERS):
+            if (REPO / h).exists():
+                _t_fnptrs |= set(re.findall(r"\btypedef\s+[^;(){}]*\(\s*\*\s*([A-Za-z_]\w*)\s*\)\s*\([^;{}]*\)\s*;",
+                                            dl.same_len_mask((REPO / h).read_text(errors="surrogateescape"))))
+    s = re.sub(r"\s*\*$", "", (t or "").strip()).strip()
+    return s if s and s in _t_fnptrs else None
 
 
 def _t_is_type(name):
@@ -9830,6 +9867,16 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None,
         if kind == "global" and ld is None and not _as_local:
             # a global named in the function: the object's key `name@binary` (the TU's binary)
             bins = walk()["tu_aliases"].get(tu) or [tu.split("/")[1] if tu.count("/") >= 2 else "main"]
+            if not re.fullmatch(r"[A-Za-z_]\w*", base) or t_sym_addr(bins[0], base) is not None:
+                pass                                                    # a symbol: the global hook as before
+            elif re.search(r"\}\s*" + re.escape(base) + r"\s*;", masked[brace:d_end]):  # T22.c23: an anonymous-struct local
+                return block(f"{base} is a local aggregate (`struct {{…}} {base};`), not a pointer: judgment")   # (was: `not a symbol`)
+            else:
+                for t_ in [raw] + [(REPO / r_).read_text(errors="surrogateescape") for r_ in sorted(t_includers(walk()).get(tu, ()))[:4]
+                                   if (REPO / r_).exists()]:            # T22.c23: a macro keyed as a symbol (was: `not a symbol`)
+                    mac = re.search(r"(?m)^[ \t]*#[ \t]*define[ \t]+" + re.escape(base) + r"\b(.*)$", t_)
+                    if mac:
+                        return block(f"{base} is a macro (#define {base}{mac.group(1)[:60]}): key the object it names")
             P["log"].append(f"a global: typed as {base}@{bins[0]}")
             Pg = dict(P, key=f"{base}@{bins[0]}", pending=[], log=list(P["log"]))
             return T_KIND_HOOKS["global"](dict(P=Pg, key=Pg["key"], override=override, keys=keys)) if "global" in T_KIND_HOOKS else block("kind not yet supported")
@@ -9842,6 +9889,10 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None,
                 return block("kind not yet supported")
     arr = ld if kind == "local-array" else None                         # T22.c16 (G3): (…, E, N) of `E base[N];`
     if kind not in ("param", "param-copy", "local", "local-array") and not (_as_local and ld) and not _expr and kind != "global":
+        ld2 = t_local_decl(masked, ld[1], d_end, base) if kind == "mixed" and ld else None   # T22.c23 (GSHADOW): a second
+        if ld2:                                                         # declaration of the name (a block-scope local) is another
+            return block(f"kind {kind}: judgment (2 declarations of {base}: lines "   # variable; its values made the kind mixed
+                         f"{masked.count(chr(10), 0, ld[0]) + 1}, {masked.count(chr(10), 0, ld2[0]) + 1}; the key is the first)")
         return block(f"kind {kind}: judgment")
     if kind == "global" and ld is None:
         return block("a global without a local declaration")
@@ -9851,7 +9902,8 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None,
         bcls, base = "nested", _expr["holder"]                       # the holder `X->m` is the base the sites are respelled on
         bs = list(_expr["sites"])
     else:
-        bs = [s for s in sites if s.get("fn") == fn and s.get("bclass") == bcls and str(s.get("base")) == base]
+        bs = [s for s in sites if s.get("fn") == fn and s.get("bclass") == bcls and str(s.get("base")) == base
+              and not t_member_value_site(masked, s)]                   # T22.c22 (GMV)
     # the type: one struct named by the struct-view casts on this base (C sites, plain `(T *)b` casts, aggregate raw views)
     types = set()
     for s in bs:
@@ -9933,6 +9985,11 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None,
             if krl:                                                     # own declaration line retyped in place
                 kr, decl = dict(inplace=krl), krl[2]
                 P["log"].append(f"K&R head kept ({decl} {base} retyped in place)")
+        if isinstance(kr, dict) and "parts" in kr and fn != "SHARED_FN" and t_kr_fewer(masked, fn, h0, len(kr["parts"])):
+            krl = t_kr_line(masked, h0, brace, base)                    # T22.c22 (GKRF): called / prototyped with fewer arguments
+            if krl:                                                     # than its K&R head names: an ANSI head is a CE; kept K&R
+                kr, decl = dict(inplace=krl), krl[2]
+                P["log"].append(f"K&R head kept: fewer-argument calls ({decl} {base} retyped in place)")
         if isinstance(kr, str):
             return block(kr)
         if kr and "inplace" not in kr:                                  # T22.c15: None = not a K&R head (was a TypeError) -> unreadable below
@@ -10192,6 +10249,26 @@ def t_kr_ansi(masked, h0, brace, fn):
     return dict(span=(h0 + hm.end() - 1, brace), parts=parts, types={n: t for t, n in parts})
 
 
+def t_kr_fewer(masked, fn, h0, n):
+    """(T22.c22, GKRF) Does the text call fn with fewer than n arguments (`fn()`, `fn(a)` for n = 2) or prototype it `fn(void)`?
+    A K&R definition takes those (no prototype checks its calls); an ANSI head makes them `too few arguments`. The head at h0 is skipped."""
+    for m in re.finditer(r"(?<![\w.>])" + re.escape(fn) + r"\s*\(", masked):
+        if h0 <= m.start() < masked.find("{", h0):
+            continue
+        inner, _ = tc._paren_body(masked, m.end() - 1)
+        if inner is None:
+            continue
+        if inner.strip() == "void":
+            return True
+        pre = masked[:m.start()].rstrip()
+        if pre and (pre[-1].isalnum() or pre[-1] in "_*"):            # `void fn(…)` / `R *fn(…)`: a declaration, not a call
+            continue
+        args = 0 if not inner.strip() else len(sl._split_top(inner.strip(), ","))
+        if args < n:
+            return True
+    return False
+
+
 def t_kr_line(masked, h0, brace, base):
     """(T22.c19, GKR) A K&R head's declaration of parameter `base` alone on its statement (`s32 *out;`, between the `)` and the `{`),
     a word (a pointer or a 4-byte integer) -> (type start, stars end, type), else None (several declarators, undeclared, narrow)."""
@@ -10252,6 +10329,24 @@ def t_sym_addr(b, name):
                         tab.setdefault(m.group(1), int(m.group(2), 16))
         _t_syms[b] = tab
     return _t_syms[b].get(name)
+
+
+def t_resident_at(a):
+    """T22.c24: address a lies in an always-loaded image (main's or resident's linked ELF LOAD segments): one object fleet-wide, whatever
+    binary names it. The selftest gives the segments as T_SYMS_OVERRIDE["@img"] {binary: ((lo, hi), ...)}."""
+    if T_SYMS_OVERRIDE is not None:
+        return any(lo <= a < hi for b in ("main", "resident") for lo, hi in T_SYMS_OVERRIDE.get("@img", {}).get(b, ()))
+    if "@img" not in _t_syms:
+        segs = []
+        for b in ("main", "resident"):
+            elf = REPO / (T_ELF_MAIN if b == "main" else f"build/{b}/{b}.elf")
+            if not elf.exists():
+                raise SystemExit(f"restruct: {elf.relative_to(REPO)} missing (GOV needs main's and resident's images): run `make` first")
+            r = subprocess.run(["mipsel-linux-gnu-readelf", "-lW", str(elf)], capture_output=True, text=True)
+            for m in re.finditer(r"(?m)^\s*LOAD\s+0x[0-9a-f]+\s+0x([0-9a-f]+)\s+0x[0-9a-f]+\s+0x[0-9a-f]+\s+0x([0-9a-f]+)", r.stdout):
+                segs.append((int(m.group(1), 16), int(m.group(1), 16) + int(m.group(2), 16)))
+        _t_syms["@img"] = segs
+    return any(lo <= a < hi for lo, hi in _t_syms["@img"])
 
 
 def t_file_bins(rel):
@@ -10342,6 +10437,21 @@ def t_hook_global(ctx):
         if name not in t or not word.search(t):
             continue
         named.append((rel, t, {b: t_sym_addr(b, name) for b in sorted(t_file_bins(rel))}))
+    if (a0 is None and "/" in b0 and t_sym_addr("resident", name) is None
+            and not any(t_resident_at(a) for (_, _, ad) in named for a in ad.values() if a is not None)):
+        # T22.c23 (GOV): overlay data (no resident symbol) keyed by a shared directory is the object of the binaries built from that
+        # directory's files naming it; the same VRAM in another overlay is another object (was: every file at the address merged).
+        # T22.c24: never for an address inside main's / resident's image (D_800AE620 main .bss, D_80126BE0 resident data): every
+        # binary naming it (md_* too) sees that one object
+        B = {b for (rel, _, ad) in named if f"/{b0}/" in "/" + rel for b in ad}
+        if B:
+            for rel, _, ad in named:
+                ob = sorted(b for b, a in ad.items() if b not in B and a is not None)
+                if set(ad) & B and ob:
+                    return block(f"{rel} also builds {ob[0]}, outside the binaries of the {b0} files naming {name} (GOV)")
+            n0 = len(named)
+            named = [x for x in named if set(x[2]) & B]
+            P["log"].append(f"GOV: {name}: {len(named)} of {n0} naming file(s) in the {len(B)} binaries of its {b0} files")
     if a0 is None and "/" in b0:
         # T14 keys a shared / resident file's global by its directory (`shared/ov`, `src/resident`), not a binary: the one address
         # the name has in every binary of the files naming it
@@ -10364,21 +10474,45 @@ def t_hook_global(ctx):
     P["log"].append(f"{name} @ {a0:#x}: {len(vtext)} file(s) of the object")
     if t_scalar_pointee(override) and gaddr:                            # T22.c19 (GSG): `--type s32` on `&D_x`: a scalar object
         return t_global_scalar(P, name, vtext, t_scalar_pointee(override))
+    if t_fnptr_type(override):                                          # T22.c23: a fn-pointer typedef: a word table / word
+        return t_global_scalar(P, name, vtext, t_fnptr_type(override))  # (was: `type <E> not canonical`)
     # T16.c9: the type is planned before any file is fully viewed (a 2+ / non-canonical / invisible type blocks in seconds, was ~87 s
     # per key over 3797 files): a file whose every use of the name has no `)` / CAST_ between its statement start and the name holds
     # no cast on it (t_cast_free) and adds no type; the per-file types are memoized on the text across the run's keys (_t_gtypes)
+    drx = re.compile(r"(?<![\w.])((?:extern|static)\s+)?" + T_DECL_TYPE + r"(\s*\**\s*)\b" + re.escape(name) + r"\s*((?:\[[^\]]*\])*)\s*(=[^;]*)?;")
+    vcls = [(bcls, bexpr)]
+    if not gaddr:                                                       # T22.c23 (GRNA): a name declared both `E X[]` and `S X`
+        kinds, pre_ = set(), re.compile(r"\b" + re.escape(name) + r"\s*(?:\[[^\]]*\]\s*)*[;=]")   # is one object at its address:
+        for rel, t in vtext.items():                                    # the key is `&X` (an array name is its address; was:
+            if not pre_.search(t):                                      # blocked before GR)
+                continue
+            mt = dl.same_len_mask(t)
+            kinds |= {bool(m.group(4)) for m in drx.finditer(mt) if _t_stmt_start(mt, m.start()) and m.group(2).split()[-1] not in T_NOT_TYPES}
+            if len(kinds) == 2:
+                break
+        if len(kinds) == 2:
+            gaddr, bexpr, bcls = True, "&" + name, "gaddr"
+            vcls = [(bcls, bexpr), ("global", name)]                     # the array files' `(T *)X` casts vote too
+            P["base"] = bexpr
+            P["log"].append(f"GRNA: {name} declared as an array and as an object: keyed &{name}")
     views, types = {}, set()
     for rel, t in vtext.items():
-        mk = (rel, bcls, name, hashlib.sha1(t.encode(errors="surrogateescape")).hexdigest())
-        if mk not in _t_gtypes:
-            if t_cast_free(t, name):
-                _t_gtypes[mk] = frozenset()
-            else:
-                views[rel] = (t,) + file_view(rel, t)
-                _, masked, _, _, _, sites = views[rel]
-                _t_gtypes[mk] = frozenset(_t_types_of([s for s in sites if s.get("bclass") == bcls and str(s.get("base")) == name],
-                                                      masked, bexpr, 0, len(masked)))
-        types |= _t_gtypes[mk]
+        for bc_, be_ in vcls:
+            mk = (rel, bc_, name, hashlib.sha1(t.encode(errors="surrogateescape")).hexdigest())
+            if mk not in _t_gtypes:
+                if t_cast_free(t, name):
+                    _t_gtypes[mk] = frozenset()
+                else:
+                    views[rel] = views.get(rel) or ((t,) + file_view(rel, t))
+                    _, masked, _, _, _, sites = views[rel]
+                    _t_gtypes[mk] = frozenset(_t_types_of([s for s in sites if s.get("bclass") == bc_ and str(s.get("base")) == name],
+                                                          masked, be_, 0, len(masked)))
+            types |= _t_gtypes[mk]
+    wout = set()
+    if len(types) > 1 and len(types - t_wall_types()) == 1:             # T22.c23 (GWALL): a wall type's casts (a fold refused,
+        wout = types & t_wall_types()                                   # its sites kept as they are) do not vote (was: `2+ cast
+        P["log"].append(f"GWALL: wall cast type(s) {'/'.join(sorted(wout))} out of the vote; their sites kept")   # types`)
+        types -= wout
     if len(types) > 1:
         ts = sorted(types)
         return block(f"2+ cast types ({'/'.join(ts[:4])}{f' +{len(ts) - 4}' if len(ts) > 4 else ''})")
@@ -10404,36 +10538,80 @@ def t_hook_global(ctx):
         return block(f"type {T}: field map unknown")
     views = {rel: views.get(rel) or ((t,) + file_view(rel, t)) for rel, t in vtext.items()}   # the edit plan: every file, in order
     want = T if gaddr else T + " *"
-    drx = re.compile(r"(?<![\w.])((?:extern|static)\s+)?" + T_DECL_TYPE + r"(\s*\**\s*)\b" + re.escape(name) + r"\s*((?:\[[^\]]*\])*)\s*(=[^;]*)?;")
     other, sites_all, rel_of, decls, pend = collections.defaultdict(list), [], {}, set(), []
     disp = []
     dm_ = [(rel, m) for rel, v in views.items() for m in drx.finditer(v[1]) if _t_stmt_start(v[1], m.start()) and m.group(2).split()[-1] not in T_NOT_TYPES]
+    fsp_ = {}                                                           # T22.c23 (GRS): {rel: [(brace, end, fn)]}
+
+    def scope_of(rel, q):                                               # the function whose body holds masked[q], else None (file)
+        if rel not in fsp_:
+            v_ = views[rel]
+            ls_ = dl.line_starts(v_[1])
+            fsp_[rel] = [_t_fn_span(v_[1], ls_, d_) + (d_["name"],) for d_ in v_[2]]
+        return next((f_ for (a_, b_, f_) in fsp_[rel] if a_ <= q < b_), None)
+    dsc = [(r_, scope_of(r_, m_.start()), m_) for r_, m_ in dm_]       # each declaration with its scope
+    own = {(r_, s_) for r_, s_, _ in dsc}                               # the declaration scopes of the object's name
+    narr = {(r_, s_) for r_, s_, m_ in dsc if not m_.group(4)}          # the scopes (and files, s_ None ...) with a non-array one
+    nfil = {r_ for r_, _, m_ in dsc if not m_.group(4)}
     arrays = None                                                       # T22.c16 (G6): every declaration an array `E D_x[n]`
+    farr, ffile = {}, {}                                                # T22.c23: {(rel, scope): (E, dims)}; T22.c19 (GR) {rel: (E, "")}
     if dm_ and all(m.group(4) for _, m in dm_):
         ads = {(sl._norm_type(m.group(2)), t_array_retype(sl._norm_type(m.group(2) + (" " + m.group(3).strip() if m.group(3).strip() else "")),
                                                           m.group(4), T)) for _, m in dm_}
         bad = next((a for _, a in ads if a not in ("", "[]") and not a.startswith("[0x")), None)
-        if bad or len({a for _, a in ads}) != 1 or len({e for e, _ in ads}) != 1:
+        if not bad and len({a for _, a in ads}) == 2 and "[]" in {a for _, a in ads}:   # T22.c23: an unsized declaration takes
+            ns_ = next(a for _, a in ads if a != "[]")                  # the size the sized ones give (was: `declarations disagree`)
+            P["log"].append(f"unsized declaration(s) take the sized ones' {T} {name}{ns_}")
+            ads = {(e, ns_) for e, _ in ads}
+        if bad or len({a for _, a in ads}) != 1:
             return block(f"array declaration {dm_[0][0]}: {bad or 'declarations disagree'}")
+        if len({e for e, _ in ads}) != 1:                               # T22.c23 (GE): element types differ across scopes: each
+            ge = {}                                                     # scope keeps its own element view (was: `declarations
+            for r_, m_ in dm_:                                          # disagree`); one scope, one element width
+                ge.setdefault((r_, scope_of(r_, m_.start())), []).append(sl._norm_type(m_.group(2)))
+            if any(len({sl.scalar_of(e) for e in es}) != 1 for es in ge.values()):
+                return block(f"array declaration {dm_[0][0]}: declarations disagree")
+            ofl = {k_[0] for k_ in own}
+            nod = [r_ for r_ in views if r_ not in ofl]
+            if nod and len({sl.scalar_of(e) for es in ge.values() for e in es}) != 1:
+                return block(f"array declaration {nod[0]}: declarations disagree (no declaration of its own)")
+            nd_ = next(iter(ads))[1]
+            farr = {k_: (es[0], nd_) for k_, es in ge.items()}
+            P["log"].append(f"GE: element views {'/'.join(sorted({e for es in ge.values() for e in es}))} kept per scope")
+            ads = {farr[min(farr)]}
         arrays = ads.pop()                                              # (E, new dims): "" = one T object
-    farr = {}                                                           # T22.c19 (GR): {rel: (E, "")} of array-declaring files
     if not arrays and any(m.group(4) for _, m in dm_):
         r_, m_ = next((r_, m_) for r_, m_ in dm_ if m_.group(4))
         why_ = f"array declaration {r_}:{views[r_][1].count(chr(10), 0, m_.start()) + 1} beside non-array declarations"
         if not gaddr:
             return block(why_)
-        for r2, m2 in dm_:                                              # GR: one T object; each array-declaring file keeps its
+        part = 0
+        for r2, s2, m2 in dsc:                                          # GR: one T object; each array-declaring scope keeps its
             if not m2.group(4):                                         # old element view `((E *)&D_x)` for its other uses
-                continue
+                continue                                                # T22.c23 (GRS): by declaration scope (was: by file)
             E_ = sl._norm_type(m2.group(2) + (" " + m2.group(3).strip() if m2.group(3).strip() else ""))
             a_ = t_array_retype(E_, m2.group(4), T)
-            if a_ not in ("", "[]") or any(not m3.group(4) for r3, m3 in dm_ if r3 == r2) or farr.get(r2, (E_,))[0] != E_:
-                return block(why_ + (f" ({a_})" if a_ not in ("", "[]") else ""))
-            farr[r2] = (E_, "")
-        P["log"].append(f"mixed declarations: one {T} object; {len(farr)} array-declaring file(s) keep their element view")
+            pa_ = t_part_array(E_, m2.group(4), T) if a_ not in ("", "[]") else False   # T22.c23: `E X[n]` short of one T
+            if (a_ not in ("", "[]") and not pa_) or (r2, s2) in narr or farr.get((r2, s2), (E_,))[0] != E_:
+                why_ = f"array declaration {r2}:{views[r2][1].count(chr(10), 0, m2.start()) + 1} beside non-array declarations"
+                return block(why_ + (f" ({a_})" if a_ not in ("", "[]") else f" (scope {s2 or 'file'})"))
+            part += bool(pa_)
+            farr[(r2, s2)] = (E_, "")
+            fv_ = ffile.get(r2, (E_, ""))                               # c19's per-file view: every declaration of the file an array
+            ffile[r2] = fv_ if fv_ and fv_[0] == E_ and r2 not in nfil else None
+        ffile = {k_: v_ for k_, v_ in ffile.items() if v_}
+        P["log"].append(f"mixed declarations: one {T} object; {len(farr)} array-declaring scope(s) keep their element view"
+                        + (f" ({part} sized short of one {T})" if part else ""))
     arrays0 = arrays
+
+    def arr_of(rel, sc):                                                # a scope's view: its own declarations, the file's, c19's
+        if (rel, sc) in own:
+            return farr.get((rel, sc), arrays0)
+        if (rel, None) in own:
+            return farr.get((rel, None), arrays0)
+        return ffile.get(rel, arrays0)
     for rel, (t, masked, defs, _, params_of, sites) in views.items():
-        arrays = farr.get(rel, arrays0)
+        arrays = ffile.get(rel, arrays0)
         ls = dl.line_starts(masked)
         line = lambda q: masked.count("\n", 0, q) + 1
         dspans, fold = [], set()                                        # T22.c19 (GWI): this file's old declaration types
@@ -10443,6 +10621,7 @@ def t_hook_global(ctx):
             if m.group(5):
                 return block(f"definition with an initializer {rel}:{line(m.start())}")
             old = sl._norm_type(m.group(2) + (" " + m.group(3).strip() if m.group(3).strip() else ""))
+            arrays = arr_of(rel, scope_of(rel, m.start()))              # T22.c23 (GRS/GE): the declaration's own scope
             if arrays:                                                  # T22.c16 (G6): `E D_x[n]` -> `T D_x[n * sizeof E / sizeof T]`
                 decls.add(f"{old} {m.group(4)}")
                 dspans.append((m.start(), m.end()))
@@ -10460,8 +10639,11 @@ def t_hook_global(ctx):
             fn = d["name"]
             brace, d_end = _t_fn_span(masked, ls, d)
             fspans.append((brace, d_end))
+            arrays = arr_of(rel, fn)                                    # T22.c23 (GRS/GE): the function's declaration scope
             bcs = ("gaddr", "global") if arrays else (bcls,)            # T22.c16 (G6): an array's casts on `D_x` and `&D_x` alike
             bs = [s for s in sites if s.get("fn") == fn and s.get("bclass") in bcs and str(s.get("base")) == name]
+            wk = [s for s in bs if wout and canon_alias((s.get("ctype") or "").rstrip("* ").strip()) in wout]   # T22.c23 (GWALL)
+            bs = [s for s in bs if not any(s is w_ for w_ in wk)]
             head_inner, _ = _head_parts(masked, d, fn)
             why = {}
             es = []
@@ -10484,7 +10666,7 @@ def t_hook_global(ctx):
                     P["kept"] += 1
             sed, dropped = drop_overlaps(sed)
             P["kept"] += len(dropped)
-            covered = [(a, b) for (a, b, *_) in sed]
+            covered = [(a, b) for (a, b, *_) in sed] + [(s["pos"], s["end"]) for s in wk]   # T22.c23: a wall site as it is
             if arrays:                                                  # T22.c16 (G6): every other use keeps the array's value
                 ne, npend = [], []
                 for m in word.finditer(masked, brace, d_end):
@@ -10493,6 +10675,8 @@ def t_hook_global(ctx):
                         continue
                     if re.search(r"\bsizeof\s*\(?\s*$", masked[max(0, q - 40):q]):
                         npend.append(f"non-cast sizeof {line(q)}")
+                    elif canon_alias(arrays[0]) == T and arrays[1]:             # T22.c23: an array of T already: its value kept
+                        continue
                     elif not re.search(r"(?<!&)&\s*$", masked[max(0, q - 4):q]):   # `&D_x`: the same address
                         ne.append((q, m.end(), f"(({arrays[0]} *){'&' if not arrays[1] else ''}{name})"))
                 pend += _t_at(npend, rel)
@@ -10566,7 +10750,8 @@ def t_global_scalar(P, name, vtext, E):
     indexed view makes every declaration `extern E D_x[]` (`[n]` keeps its bytes), `*(E *)&D_x` -> `D_x[0]`; with none, `extern E D_x`
     and `*(E *)&D_x` -> `D_x`. Pending (no edit): a definition / initializer, a pointer declaration, any other use of the name (a value,
     `&D_x` of a table, a view of another width). Byte-safe: one symbol (-G0), each access the same width at the same address."""
-    w_ = sl.scalar_of(E)[0]
+    wd_ = lambda e: 4 if t_fnptr_type(e) else (sl.scalar_of(e) or (None,))[0]   # T22.c23: a fn-pointer typedef is a word
+    w_ = wd_(E)
     ty_ = r"((?:(?:const|volatile|unsigned|signed)\s+)*[A-Za-z_]\w*)"
     nm = re.escape(name)
     pats = [("idx", re.compile(r"\(\s*\(\s*" + ty_ + r"\s*\*\s*\)\s*&?\s*" + nm + r"\s*\)\s*\[")),
@@ -10639,7 +10824,11 @@ def t_global_scalar(P, name, vtext, E):
                     P["pending"].append(f"array declaration {rel}: {dims}")
                     P["blocked"] = True
                     return P
-                nb = int(dm.group(1), 0) * sl.scalar_of(sl._norm_type(m.group(2)))[0] if dm and dm.group(1) else None
+                if dm and dm.group(1) and not wd_(sl._norm_type(m.group(2))):
+                    P["pending"].append(f"array declaration {rel}: {m.group(2).strip()} of no known width")   # T22.c23
+                    P["blocked"] = True
+                    return P
+                nb = int(dm.group(1), 0) * wd_(sl._norm_type(m.group(2))) if dm and dm.group(1) else None
                 if nb is not None and nb % w_:
                     P["pending"].append(f"array declaration {rel}: {nb:#x} bytes are no whole number of {E}")
                     P["blocked"] = True
@@ -10671,6 +10860,8 @@ def t_array_retype(E, dims, T):
     `[n]` -> `[n * sizeof E / sizeof T]` (hex), `[]` -> `[]`; a reason (str) when E is no scalar, 2+ dims, or the bytes are no whole
     number of T."""
     dm = re.findall(r"\[\s*([^\]]*?)\s*\]", dims)
+    if len(dm) == 1 and "*" not in E and canon_alias(E) == T and (not dm[0] or re.fullmatch(r"0x[0-9A-Fa-f]+|\d+", dm[0])):
+        return f"[{int(dm[0], 0):#x}]" if dm[0] else "[]"              # T22.c23: an array of T already (was: no scalar array)
     if len(dm) != 1 or not sl.scalar_of(E) or "*" in E:
         return "not a one-dimension scalar array"
     if not dm[0]:
@@ -10683,6 +10874,16 @@ def t_array_retype(E, dims, T):
     if not lay or not lay[0] or nb % lay[0]:
         return f"{nb:#x} bytes are no whole number of {T} ({(lay[0] if lay else 0):#x})"
     return f"[{nb // lay[0]:#x}]" if nb // lay[0] != 1 else ""
+
+
+def t_part_array(E, dims, T):
+    """(T22.c23, GRS) Is `E D_x[n]` (E a scalar, n a constant) a sized partial view of one T: fewer bytes than sizeof T (a mixed-declaration
+    object's file keeps its element view, as `E D_x[]`)?"""
+    dm = re.findall(r"\[\s*([^\]]*?)\s*\]", dims)
+    if len(dm) != 1 or not sl.scalar_of(E) or "*" in E or not re.fullmatch(r"0x[0-9A-Fa-f]+|\d+", dm[0]):
+        return False
+    n = t_sizeof(T)
+    return bool(n) and 0 < int(dm[0], 0) * sl.scalar_of(E)[0] < n
 
 
 def t_nested_holder(s, f, raw, sites, fn):
@@ -12434,7 +12635,7 @@ def t_callee_first(groups, pend, callees):
 def type_selftest(ok):
     """Rung T on a planted tree (the stub oracle): (a) a single-type param typed in its definition AND its declarations, casts -> `->`;
     (b) a two-type source -> pending judgment, no edit; (c) a raw `*(s16 *)(p + 0x10)` -> `p->unk10`, the member inserted into pad."""
-    global _canon, _walk, JUDGE_STUB, VISIBLE_OVERRIDE, LEDGER, _t_flows, T_SYMS_OVERRIDE, T_OBJ_STUB, _t_inc, _canon_alias, _t_ext_idx, _t_name_idx, _t_dispo
+    global _canon, _walk, JUDGE_STUB, VISIBLE_OVERRIDE, LEDGER, _t_flows, T_SYMS_OVERRIDE, T_OBJ_STUB, _t_inc, _canon_alias, _t_ext_idx, _t_name_idx, _t_dispo, _t_walls, _t_fnptrs
     keep = (_canon, _walk, JUDGE_STUB, VISIBLE_OVERRIDE, LEDGER, _t_flows, T_SYMS_OVERRIDE, T_OBJ_STUB)
     _t_flows = collections.defaultdict(set)                       # no live T14 flows in the fixture
     dirp = RUN / "selftest" / "t"
@@ -13388,6 +13589,155 @@ def type_selftest(ok):
            and Kr2["blocked"] and Kr2["pending"] == ["K&R head: non-word parameter (s16 a)"],
            str(Kr["pending"]) + str(Kr["log"])[-300:] + str(Kr2["pending"]) + Kr["files"].get(c19k, "")[-200:])
         ok("T T22.c19 plans wrote nothing", all((dirp / k).read_text() == v for k, v in G19.items()))
+        # T22.c22: A1 (alias cache across an overlay), GMV (member-value casts), GKRF (K&R head with fewer-argument calls)
+        a22 = next(a_ for a_ in sorted(al16) if canon_alias(a_) != a_)
+        c22a = canon_alias(a22)
+        with t_overlay({next(iter(sorted(CANON_HEADERS))): "/* overlay */\n"}):
+            _canon_alias = ({}, {})                                     # what canon_types() rebuilds inside the overlay
+        ok("T T22.c22 A1: t_overlay restores `_canon_alias` with `_canon`: a typedef alias stays canonical after an overlay of a canon header",
+           _canon is canon19 and canon_alias(a22) == c22a != a22, f"{a22} -> {canon_alias(a22)}")
+        G22 = {"ov/c22m.c": "#include \"common.h\"\n\nvoid ft_mv(void *a0) {\n    TTyp_W x;\n    ((TTyp_C *)a0)->unk0 = 1;\n"
+                            "    x = *(TTyp_W *)(((TTyp_C *)a0)->unk4 + 0x10);\n    *(s16 *)((TTyp_C *)a0)->unk4 = 3;\n}\n",
+               "ov/c22k.c": "#include \"common.h\"\n\nvoid ft_krf(a0)\n    void *a0;\n{\n    ((TTyp_W *)a0)->x2 = 1;\n}\n\n"
+                            "void ft_krc(void) {\n    extern void ft_krf(void);\n    ft_krf();\n}\n"}
+        g22 = {}
+        for k, txt in G22.items():
+            (dirp / k).write_text(txt)
+            g22[k] = (dirp / k).relative_to(REPO).as_posix()
+        res_22 = dict(res_19, **{g22[k]: tc.walk_file(v, g22[k]) for k, v in G22.items()})
+        _walk = dict(results=res_22, tu_aliases={r_: ("ftbin",) for r_ in res_22 if r_.endswith(".c")})
+        _t_inc = (_walk["tu_aliases"], {g19["ov/c19t.h"]: {g19["ov/c19ti.c"]}})
+        c22m, c22k = g22["ov/c22m.c"], g22["ov/c22k.c"]
+        Mv = t_plan(f"{c22m}:ft_mv:a0")
+        fmv = Mv["files"].get(c22m, "")
+        ok("T T22.c22 GMV: a raw cast on a member VALUE (`*(T *)(((S *)b)->m + k)`, `*(T *)((S *)b)->m`) is no view of b: one type, "
+           "the member access respelled `b->m`",
+           not Mv["blocked"] and "    a0->unk0 = 1;\n    x = *(TTyp_W *)(a0->unk4 + 0x10);\n    *(s16 *)a0->unk4 = 3;\n}" in fmv,
+           str(Mv["pending"]) + str(Mv["log"])[-300:] + fmv[-300:])
+        Kf = t_plan(f"{c22k}:ft_krf:a0")
+        fkf = Kf["files"].get(c22k, "")
+        ok("T T22.c22 GKRF: a K&R head called / prototyped with fewer arguments stays K&R (its declaration retyped in place); "
+           "`(void)` prototypes and `f()` calls kept",
+           not Kf["blocked"] and "void ft_krf(a0)\n    TTyp_W *a0;\n{\n    a0->x2 = 1;\n}\n" in fkf
+           and "    extern void ft_krf(void);\n    ft_krf();\n" in fkf,
+           str(Kf["pending"]) + str(Kf["log"])[-300:] + fkf[-300:])
+        ok("T T22.c22 plans wrote nothing", all((dirp / k).read_text() == v for k, v in G22.items()))
+        # T22.c23: GOV (overlay data by its shared files' binaries), GRS (GR by declaration scope, sized partial arrays), GRNA (an
+        # array-declared name keyed bare), GE (element views per scope), GWALL (wall casts out of the vote), the smalls
+        G23 = {"shared/ov/c23s.c": "#include \"common.h\"\nextern s32 D_80190000;\nextern s32 D_80190010;\n\nvoid ft_ov1(void) {\n"
+                                   "    ((TTyp_W *)&D_80190000)->x2 = 1;\n    ((TTyp_W *)&D_80190010)->x2 = 1;\n}\n",
+               "ov/c23a.c": "#include \"common.h\"\nextern s32 D_80190000;\n\nvoid ft_ov2(void) {\n    ((TTyp_W *)&D_80190000)->x4 = 2;\n}\n",
+               "ov3/c23b.c": "#include \"common.h\"\nextern u8 D_80190000[];\n\nvoid ft_ov3(void) {\n    ((TTyp_K *)D_80190000)->k0 = 1;\n}\n",
+               "ov/c23d.c": "#include \"common.h\"\nextern s32 D_80190010;\n\nvoid ft_ov4(void) {\n    D_80190010 = 1;\n}\n",
+               "ov/c23r.c": "#include \"common.h\"\n\nvoid ft_rs1(void) {\n    extern s32 D_80190020[];\n    ((TTyp_W *)D_80190020)->x2 = 1;\n"
+                            "    ft_take(D_80190020 + 1);\n}\n\nvoid ft_rs2(void) {\n    extern u8 D_80190020[];\n    ft_take(D_80190020 + 1);\n}\n\n"
+                            "void ft_rs3(void) {\n    extern s16 D_80190020;\n    ((TTyp_W *)&D_80190020)->x4 = 3;\n}\n",
+               "ov/c23r2.c": "#include \"common.h\"\nextern s32 D_80190020[1];\n\nvoid ft_rs4(void) {\n    ft_take(D_80190020);\n}\n",
+               "ov/c23n.c": "#include \"common.h\"\nextern u8 D_80190030[];\n\nvoid ft_na(void) {\n    ((TTyp_W *)D_80190030)->x2 = 1;\n}\n",
+               "ov/c23n2.c": "#include \"common.h\"\nextern TTyp_W D_80190030;\n\nvoid ft_na2(void) {\n    ((TTyp_W *)&D_80190030)->x4 = 2;\n}\n",
+               "ov/c23e.c": "#include \"common.h\"\nextern u8 D_80190040[];\n\nvoid ft_ge(void) {\n    ((TTyp_W *)D_80190040)->x2 = 1;\n"
+                            "    ft_take(D_80190040 + 2);\n}\n",
+               "ov/c23e2.c": "#include \"common.h\"\nextern unsigned char D_80190040[];\n\nvoid ft_ge2(void) {\n    ((TTyp_W *)&D_80190040)->x4 = 1;\n}\n",
+               "ov/c23e3.c": "#include \"common.h\"\nextern u16 D_80190040[];\n\nvoid ft_ge3(void) {\n    ft_take(D_80190040 + 1);\n}\n",
+               "ov/c23u.c": "#include \"common.h\"\nextern u8 D_80190050[8];\n\nvoid ft_u(void) {\n    ((TTyp_W *)D_80190050)->x2 = 1;\n}\n",
+               "ov/c23u2.c": "#include \"common.h\"\nextern u8 D_80190050[];\n\nvoid ft_u2(void) {\n    ft_take(D_80190050 + 1);\n}\n",
+               "ov/c23t.c": "#include \"common.h\"\nextern TTyp_W D_80190060[];\n\nvoid ft_t1(void) {\n    D_80190060[1].x2 = 1;\n    ft_take(D_80190060);\n}\n",
+               "ov/c23t2.c": "#include \"common.h\"\nextern u8 D_80190060[];\n\nvoid ft_t2(void) {\n    ((TTyp_W *)D_80190060)->x4 = 2;\n"
+                             "    ft_take(D_80190060 + 8);\n}\n",
+               "ov/c23w.c": "#include \"common.h\"\nextern s32 D_80190070;\n\nvoid ft_w(void) {\n    ((TTyp_W *)&D_80190070)->x2 = 1;\n"
+                            "    ((TTyp_K *)&D_80190070)->k0 = 2;\n}\n",
+               "ov/c23h.c": "#include \"common.h\"\nextern u8 D_80190080[];\n\nvoid ft_h(s32 i) {\n    ((TFn23 *)D_80190080)[i]();\n}\n",
+               "ov/c23m.c": "#include \"common.h\"\n#define OTE23 ((TTyp_W *)(D_tbl23 + 0x10))\n\nvoid ft_m(void) {\n    OTE23->x2 = 1;\n}\n\n"
+                            "void ft_ag(void) {\n    struct { s16 xy[2]; s32 f; } out;\n    *(s32 *)out.xy = 1;\n}\n\n"
+                            "void ft_sh(s32 a0) {\n    s32 p = a0 | 0x80000000;\n    *(s16 *)(p + 4) = 1;\n    if (a0 != 0) {\n        s16 *p;\n"
+                            "        p = (s16 *)ft_mk19();\n    }\n}\n"}
+        (dirp / "shared" / "ov").mkdir(parents=True, exist_ok=True)
+        (dirp / "ov3").mkdir(parents=True, exist_ok=True)
+        g23 = {}
+        for k, txt in G23.items():
+            (dirp / k).write_text(txt)
+            g23[k] = (dirp / k).relative_to(REPO).as_posix()
+        res_23 = dict(res_22, **{g23[k]: tc.walk_file(v, g23[k]) for k, v in G23.items()})
+        bins23 = {g23["shared/ov/c23s.c"]: ("ovA",), g23["ov/c23a.c"]: ("ovA",), g23["ov3/c23b.c"]: ("ovB",), g23["ov/c23d.c"]: ("ovA", "ovB")}
+        _walk = dict(results=res_23, tu_aliases={r_: bins23.get(r_, ("ftbin",)) for r_ in res_23 if r_.endswith(".c")})
+        _t_inc = (_walk["tu_aliases"], {g19["ov/c19t.h"]: {g19["ov/c19ti.c"]}})
+        ov23 = {"D_80190000": 0x80190000, "D_80190010": 0x80190010}
+        T_SYMS_OVERRIDE = dict(T_SYMS_OVERRIDE, ovA=ov23, ovB=ov23, ftbin=dict(T_SYMS_OVERRIDE["ftbin"], **{f"D_801900{k:X}0": 0x80190000 + k * 0x10
+                                                                                                         for k in range(2, 9)}))
+        kw, kf = _t_walls, _t_fnptrs
+        try:
+            f23 = lambda P_, k: P_["files"].get(g23[k], G23[k])
+            Ov, Ov2 = t_plan("&D_80190000@shared/ov"), t_plan("&D_80190010@shared/ov")
+            ok("T T22.c23 GOV: overlay data keyed `@shared/ov` is the object of the binaries of the shared/ov files naming it: another "
+               "overlay's object at the same address left out; a file also building another binary where it resolves blocks",
+               not Ov["blocked"] and g23["ov3/c23b.c"] not in Ov["files"]
+               and "extern TTyp_W D_80190000;\nextern s32 D_80190010;\n" in f23(Ov, "shared/ov/c23s.c") and "    D_80190000.x2 = 1;\n" in f23(Ov, "shared/ov/c23s.c")
+               and "extern TTyp_W D_80190000;\n\nvoid ft_ov2(void) {\n    D_80190000.x4 = 2;\n" in f23(Ov, "ov/c23a.c")
+               and Ov2["blocked"] and Ov2["pending"] == [f"{g23['ov/c23d.c']} also builds ovB, outside the binaries of the shared/ov files naming "
+                                                         "D_80190010 (GOV)"],
+               str(Ov["pending"]) + str(Ov2["pending"]) + str(Ov["log"]))
+            T_SYMS_OVERRIDE = dict(T_SYMS_OVERRIDE, **{"@img": {"resident": ((0x80190000, 0x80190020),)}})
+            try:
+                Ri, Ri2 = t_plan("&D_80190000@shared/ov"), t_plan("&D_80190010@shared/ov")
+            finally:
+                T_SYMS_OVERRIDE = {k_: v_ for k_, v_ in T_SYMS_OVERRIDE.items() if k_ != "@img"}
+            ok("T T22.c24 GOV: an address inside main's / resident's image is one object fleet-wide: GOV leaves no file out",
+               not any("GOV" in x for x in Ri["log"] + Ri["pending"] + Ri2["log"] + Ri2["pending"])
+               and g23["ov3/c23b.c"] in Ri["files"] and Ri2["pending"] == [f"non-cast value {g23['ov/c23d.c']}:5"],
+               str(Ri["pending"]) + str(Ri["log"]) + str(Ri2["pending"]))
+            Rs = t_plan("&D_80190020@ftbin")
+            ok("T T22.c23 GRS: GR by declaration scope: block-scope `s32 X[]` / `u8 X[]` / `s16 X` in one file's functions -> one T, each "
+               "array scope keeps its element view; a sized `E X[n]` short of one T keeps its view too",
+               not Rs["blocked"] and "    extern TTyp_W D_80190020;\n    D_80190020.x2 = 1;\n    ft_take(((s32 *)&D_80190020) + 1);\n" in f23(Rs, "ov/c23r.c")
+               and "    extern TTyp_W D_80190020;\n    ft_take(((u8 *)&D_80190020) + 1);\n" in f23(Rs, "ov/c23r.c")
+               and "    extern TTyp_W D_80190020;\n    D_80190020.x4 = 3;\n" in f23(Rs, "ov/c23r.c")
+               and "extern TTyp_W D_80190020;\n\nvoid ft_rs4(void) {\n    ft_take(((s32 *)&D_80190020));\n" in f23(Rs, "ov/c23r2.c")
+               and t_part_array("s32", "[1]", "TTyp_W") and not t_part_array("s32", "[2]", "TTyp_W"),
+               str(Rs["pending"]) + str(Rs["log"]) + f23(Rs, "ov/c23r.c")[-500:] + f23(Rs, "ov/c23r2.c"))
+            Na = t_plan("D_80190030@ftbin")
+            ok("T T22.c23 GRNA: a bare key whose name is declared `E X[]` and `T X` is keyed `&X`: one T, the array file's `(T *)X` casts vote",
+               not Na["blocked"] and Na["type"] == "TTyp_W" and "extern TTyp_W D_80190030;\n\nvoid ft_na(void) {\n    D_80190030.x2 = 1;\n" in f23(Na, "ov/c23n.c")
+               and "    D_80190030.x4 = 2;\n" in f23(Na, "ov/c23n2.c"),
+               str(Na["pending"]) + str(Na["log"]) + f23(Na, "ov/c23n.c"))
+            Ge = t_plan("&D_80190040@ftbin")
+            ok("T T22.c23 GE: array declarations of 2+ element types (`u8` / `unsigned char` / `u16`) -> one T array, each scope's other "
+               "uses keep its own element view",
+               not Ge["blocked"] and "extern TTyp_W D_80190040[];\n\nvoid ft_ge(void) {\n    D_80190040->x2 = 1;\n    ft_take(((u8 *)D_80190040) + 2);\n" in f23(Ge, "ov/c23e.c")
+               and "extern TTyp_W D_80190040[];\n\nvoid ft_ge2(void) {\n    D_80190040->x4 = 1;\n" in f23(Ge, "ov/c23e2.c")
+               and "extern TTyp_W D_80190040[];\n\nvoid ft_ge3(void) {\n    ft_take(((u16 *)D_80190040) + 1);\n" in f23(Ge, "ov/c23e3.c"),
+               str(Ge["pending"]) + str(Ge["log"]) + f23(Ge, "ov/c23e.c")[-200:] + f23(Ge, "ov/c23e3.c")[-120:])
+            Un, Et = t_plan("&D_80190050@ftbin", "TTyp_W"), t_plan("&D_80190060@ftbin", "TTyp_W")
+            ok("T T22.c23 unsized / E == T: `E X[]` beside `E X[n]` takes its size (one T); an array of T already keeps its declaration "
+               "and its plain uses",
+               not Un["blocked"] and "extern TTyp_W D_80190050;\n\nvoid ft_u(void) {\n    D_80190050.x2 = 1;\n" in f23(Un, "ov/c23u.c")
+               and "extern TTyp_W D_80190050;\n\nvoid ft_u2(void) {\n    ft_take(((u8 *)&D_80190050) + 1);\n" in f23(Un, "ov/c23u2.c")
+               and not Et["blocked"] and f23(Et, "ov/c23t.c") == G23["ov/c23t.c"]
+               and "extern TTyp_W D_80190060[];\n\nvoid ft_t2(void) {\n    D_80190060->x4 = 2;\n    ft_take(((u8 *)D_80190060) + 8);\n" in f23(Et, "ov/c23t2.c"),
+               str(Un["pending"]) + str(Et["pending"]) + f23(Un, "ov/c23u2.c") + f23(Et, "ov/c23t.c") + f23(Et, "ov/c23t2.c"))
+            _t_walls = frozenset({"TTyp_K"})
+            Wa = t_plan("&D_80190070@ftbin")
+            _t_walls = frozenset()
+            Wn = t_plan("&D_80190070@ftbin")
+            ok("T T22.c23 GWALL: a wall type's casts do not vote and their sites stay; without the wall: `2+ cast types`",
+               not Wa["blocked"] and Wa["type"] == "TTyp_W"
+               and "extern TTyp_W D_80190070;\n\nvoid ft_w(void) {\n    D_80190070.x2 = 1;\n    ((TTyp_K *)&D_80190070)->k0 = 2;\n" in f23(Wa, "ov/c23w.c")
+               and Wn["blocked"] and Wn["pending"] == ["2+ cast types (TTyp_K/TTyp_W)"],
+               str(Wa["pending"]) + str(Wn["pending"]) + f23(Wa, "ov/c23w.c"))
+            _t_fnptrs = {"TFn23"}
+            Hf = t_plan("D_80190080@ftbin", "TFn23")
+            ok("T T22.c23 fn-pointer element: `--type F` (a fn-pointer typedef) on a table: `extern F X[]`, `((F *)X)[i]` -> `X[i]`",
+               not Hf["blocked"] and "extern TFn23 D_80190080[];\n\nvoid ft_h(s32 i) {\n    D_80190080[i]();\n" in f23(Hf, "ov/c23h.c"),
+               str(Hf["pending"]) + f23(Hf, "ov/c23h.c"))
+            c23m = g23["ov/c23m.c"]
+            Mc, Ag, Sh = t_plan(f"{c23m}:ft_m:OTE23"), t_plan(f"{c23m}:ft_ag:out"), t_plan(f"{c23m}:ft_sh:p")
+            ok("T T22.c23 smalls: a macro keyed as a symbol, an anonymous-struct local, two same-name locals: each pends with its reason",
+               Mc["blocked"] and Mc["pending"] == ["OTE23 is a macro (#define OTE23 ((TTyp_W *)(D_tbl23 + 0x10))): key the object it names"]
+               and Ag["blocked"] and Ag["pending"] == ["out is a local aggregate (`struct {…} out;`), not a pointer: judgment"]
+               and Sh["blocked"] and Sh["pending"] == ["kind mixed: judgment (2 declarations of p: lines 14, 17; the key is the first)"],
+               str(Mc["pending"]) + str(Ag["pending"]) + str(Sh["pending"]))
+        finally:
+            _t_walls, _t_fnptrs = kw, kf
+        ok("T T22.c23 plans wrote nothing", all((dirp / k).read_text() == v for k, v in G23.items()))
         _t_inc = None
         _canon_alias, _t_ext_idx, _t_name_idx = (None, {}), (None, None), (None, None)
         _walk = dict(results=res_s, tu_aliases=als_s)
