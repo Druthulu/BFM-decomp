@@ -1303,6 +1303,9 @@ def s_base_norm(key):
 _NB_MACRO = re.compile(r"CAST_[A-Z]+\(\s*[A-Za-z_][\w\s]*\**\s*,\s*([^(),]*?)\s*,\s*0x([0-9A-Fa-f]+)\s*\)")
 _NB_CAST = re.compile(r"\(\s*[A-Za-z_]\w*(?:\s+[A-Za-z_]\w*)*\s*\**\s*\)\s*(?=[A-Za-z_@])")
 _NB_PAREN = re.compile(r"\(\s*(@\[[^\[\]()]*\]|[A-Za-z_]\w*)\s*\)")
+# T22.c25: a typed base's member read `X->unkNN` (+ one union view at offset 0, nothing after it) is `@[X+NN]` too (md_SC07_004
+# func_801AD068: rung T typed arg0, `*(void **)((u8 *)arg0 + 0x20)` became `arg0->unk20.p` under 5 CAST_NONSTRUCT; was unbacked)
+_NB_TMEMBER = re.compile(r"(?<![\w.>])(@\[[^\[\]()]*\]|[A-Za-z_]\w*)\s*->\s*unk([0-9A-Fa-f]+)(?:\s*\.\s*(?:s|u|i|val|p|w|m|h)\b)?(?!\s*[.\[]|\w)")
 
 
 def s_ptr_norm(expr):
@@ -1315,7 +1318,7 @@ def s_ptr_norm(expr):
     while prev != expr:
         prev = expr
         expr = _NB_MACRO.sub(hx, _NB_DEREF.sub(hx, _NB_MEMBER.sub(hx, expr)))
-        expr = _NB_PAREN.sub(r"\1", _NB_CAST.sub("", expr))
+        expr = _NB_TMEMBER.sub(hx, _NB_PAREN.sub(r"\1", _NB_CAST.sub("", expr)))   # T22.c25: after the casts drop (`(u8 *)a0->unk20.p`)
     return re.sub(r"\s+", "", expr)
 
 
@@ -14143,6 +14146,23 @@ def selftest(real=False):
     ok("carry: a census-re-keyed pointer (param:a0) meets its earlier nested KEPT entry by pointer + off; another off stays unbacked",
        [(s_["bclass"], s_["base"]) for s_ in mk7] == [("param", "a0")] * 2 and "(unbacked 1)" in line7
        and [e.get("macro_of") for e in row7["sites"]] == ["t4_md_S2"], f"{[(s_['bclass'], s_['base'], s_['off']) for s_ in mk7]} {line7}")
+    # T22.c25: func_801AD068 shape — rung T typed the base, the nested pointer became `(u8 *)a0->unk20.p` (a union view); a sub-field
+    # (`.v1`, offset unknown) is not the same pointer and stays unbacked
+    txt8 = FIXTURE_TU_S3.replace("void func_8FF00000_impl(s32 param_1) __asm__", "void fx_h(Unkstruct_TEST *a0) {\n"
+                                 "    CAST_NONSTRUCT(u16, (u8 *)a0->unk20.p, 0x18) += 0x1C0;\n"
+                                 "    CAST_NONSTRUCT(u16, (u8 *)a0->unk20.v1, 0x1A) += 0x80;\n}\n\n"
+                                 "void func_8FF00000_impl(s32 param_1) __asm__", 1)
+    mk8 = [s_ for s_ in file_view(tu3, txt8)[4] if s_["form"] == "K" and s_.get("fn") == "fx_h"]
+    S_PRIOR = {(tu3, "fx_h"): [dict(rung="S", tu=tu3, unit="fx_h", label="r10161016", verdict="MEMBERS", sites=[
+        dict(base="nested:*(void **)((u8 *)a0 + 0x20)", off=0x18, line=999, verdict="KEPT(NON-STRUCT)"),
+        dict(base="nested:*(void **)((u8 *)a0 + 0x20)", off=0x1A, line=998, verdict="KEPT(NON-STRUCT)")])]}
+    row8 = dict(fn="fx_h", verdict="MEMBERS", sites=[], bases=[])
+    s_macro_rows(tu3, txt8, [row8])
+    line8 = tc.check_casts_verdict({}, mk8, {("S", tu3, "fx_h"): row8}, [], set())[1]
+    ok("carry: a typed base's union-view member `a0->unk20.p` meets its nested KEPT entry; a `.v1` sub-field stays unbacked",
+       len(mk8) == 2 and "(unbacked 1)" in line8 and [(e.get("macro_of"), e.get("line")) for e in row8["sites"]] == [("r10161016", mk8[0]["line"])]
+       and s_ptr_norm("(u8 *)a0->unk20.p") == s_ptr_norm("*(void **)((u8 *)a0 + 0x20)") == "@[a0+20]"
+       and s_ptr_norm("a0->unk20.f.x") != "@[a0+20]", f"{[(s_['bclass'], s_['base'], s_['off'], s_['text']) for s_ in mk8]} {line8} {row8['sites']}")
     S_PRIOR = {}
     ok("respell_edit: a lower-precedence p or a non-literal k stays raw", respell_edit("*(s32 *)(a << 2 + 4)", "*(s32 *)(a << 2 + 4)",
        dict(form="P", pos=0, end=20, base=None, off=4), "SIGN") is None and respell_edit("*(s32 *)(a + i)", "*(s32 *)(a + i)", dict(form="P", pos=0, end=15, base="a", off=0), "SIGN") is None)

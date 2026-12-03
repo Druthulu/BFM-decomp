@@ -1,5 +1,5 @@
 # Journal records -- rebuilt by tools/records.py index; one line per outcome
-# filed through: 2026-12-03T08:50:43.625Z
+# filed through: 2026-12-03T09:50:39.977Z
 # id | date | kind | status | topic | first sentence | entry
 R1 | 2026-11-05 | finding | in force | T11 coder routing: DeepSeek cracks, in-house banks | T11 banks run on one in-house coder, with every DeepSeek cracking lane idle until the bank commits. | .claude-state/journal/2026-11-05.md#183347-014r-claude-record
 R2 | 2026-11-05 | finding | in force | DeepSeek learning mode in T11 | DeepSeek's re-entry into learning mode is earned friction, not a PA3 bug. | .claude-state/journal/2026-11-05.md#195407-017r-claude-record
@@ -366,6 +366,9 @@ R362 | 2026-12-03 | decision | superseded by R364 | Phase 3.45 T22 typing wave B
 R363 | 2026-12-03 | open | superseded by R366 | Phase 3.45 T22 typing wave B1 | c22's engine-gap patch (t_overlay not restoring _canon_alias, plus the j11/j12/j13 gaps) -> Claude… | .claude-state/journal/2026-12-03/011941-005r-claude-record.md
 R364 | 2026-12-03 | decision | superseded by R368 | Phase 3.45 T22 typing wave B1 | T22 is pausing for a PA3 hotfix after shell bsyn4x3v5 ends, with Loop A's pass02 batch stopped and… | .claude-state/journal/2026-12-03/014713-009r-claude-record.md
 R365 | 2026-12-03 | finding | in force | Phase 3.45 T22 typing wave B1 | c23 (the engine-gap dev patch after c22) closed the GMV, K&R, GOV, GRS, HTAB/GSG fn-pointer element… | .claude-state/journal/2026-12-03/014713-009r-claude-record.md
-R366 | 2026-12-03 | open | in force | Phase 3.45 T22 typing wave B1 | c23's patch -> Claude applies it per R358 after its proof legs pass and no batch uses tools/restruc… | .claude-state/journal/2026-12-03/014713-009r-claude-record.md
-R367 | 2026-12-03 | open | in force | Phase 3.45 T22 typing wave B1 | T22 resume after the hotfix -> on the developer's word, release({hold: "question"}) with a note: re… | .claude-state/journal/2026-12-03/014713-009r-claude-record.md
+R366 | 2026-12-03 | open | superseded by R371 | Phase 3.45 T22 typing wave B1 | c23's patch -> Claude applies it per R358 after its proof legs pass and no batch uses tools/restruc… | .claude-state/journal/2026-12-03/014713-009r-claude-record.md
+R367 | 2026-12-03 | open | superseded by R371 | Phase 3.45 T22 typing wave B1 | T22 resume after the hotfix -> on the developer's word, release({hold: "question"}) with a note: re… | .claude-state/journal/2026-12-03/014713-009r-claude-record.md
 R368 | 2026-12-03 | finding | in force | Phase 3.45 T22 typing wave B1 | pass02 is committed as 6c1a853d74: 249 keys, 19 typed (13 params, 3 param copies, 2 fields, 1 local… | .claude-state/journal/2026-12-03/020606-013r-claude-record.md
+R369 | 2026-12-03 | finding | in force | Phase 3.45 T22 typing wave B1 | The engine-gap patch (c22+c23+c24, .run/3.45/t22/c22/engine.patch; 378 lines added and 28 deleted i… | .claude-state/journal/2026-12-03/030628-009r-claude-record.md
+R370 | 2026-12-03 | finding | in force | Phase 3.45 T22 typing wave B1 | commit_task.sh swept the loop's journal files into a partner commit again: 21a8527066 carries .clau… | .claude-state/journal/2026-12-03/030628-009r-claude-record.md
+R371 | 2026-12-03 | decision | in force | Phase 3.45 T22 typing wave B1 | T22 resumed on the landed engine: STOP removed, Loop A batches 3-7, then the 337 global keys. | .claude-state/journal/2026-12-03/030628-009r-claude-record.md
