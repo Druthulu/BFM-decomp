@@ -1981,7 +1981,7 @@ extern void (*D_8018D938[])(void);
 extern void func_8016F834(void *a0);
 extern void func_8016F8AC(u8 *a0);
 extern void func_8016F870(u8 *a0);
-extern void func_80172358(u8 *a0, u8 *a1);
+extern void func_80172358(Unkstruct_80126B58 *a0, SVECTOR *a1);
 extern void (*D_8018D940[])(void);
 extern void func_8016F8E4(void *a0);
 extern void func_8016F95C(void *a0);
@@ -2192,7 +2192,7 @@ extern s32 func_80171E08(s32 arg0, s32 arg1, s32 arg2);
 extern s32 rcos(s32 a0);
 extern s32 rsin(s32 a0);
 extern void func_80172170(s32 a0, s32 a1);
-extern s32 func_8017209C(void *arg0, void *arg1, s32 arg2, s32 arg3);
+extern s32 func_8017209C(Unkstruct_80126B58 *arg0, void *arg1, s32 arg2, s32 arg3);
 extern void func_801722CC(s32 *a0);
 extern void func_80172304(s32 *a0);
 extern void func_80172310(u8 *a0);
@@ -3321,7 +3321,7 @@ void func_8017F3B0(s32 param_1) {
 s32 func_8017F474(void *a0)
 {
     extern struct { void *f0; void *f1; } D_8018E194[];
-    extern s32 func_8017209C(void *arg0, void *arg1, s32 arg2, s32 arg3);
+    extern s32 func_8017209C(Unkstruct_80126B58 *arg0, void *arg1, s32 arg2, s32 arg3);
     return func_8017209C(a0, &D_8018E194[((Unkstruct_80126B58 *)a0)->unk210.s], 0x80, 0xA);
 }
 

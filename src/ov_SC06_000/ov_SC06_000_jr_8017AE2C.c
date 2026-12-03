@@ -1979,7 +1979,7 @@ extern void (*D_8018B6EC[])(void);
 extern void func_8016F834(void *a0);
 extern void func_8016F8AC(u8 *a0);
 extern void func_8016F870(u8 *a0);
-extern void func_80172358(u8 *a0, u8 *a1);
+extern void func_80172358(Unkstruct_80126B58 *a0, SVECTOR *a1);
 extern void (*D_8018B6F4[])(void);
 extern void func_8016F8E4(void *a0);
 extern void func_8016F95C(void *a0);
@@ -2190,7 +2190,7 @@ extern s32 func_80171E08(s32 arg0, s32 arg1, s32 arg2);
 extern s32 rcos(s32 a0);
 extern s32 rsin(s32 a0);
 extern void func_80172170(s32 a0, s32 a1);
-extern s32 func_8017209C(void *arg0, void *arg1, s32 arg2, s32 arg3);
+extern s32 func_8017209C(Unkstruct_80126B58 *arg0, void *arg1, s32 arg2, s32 arg3);
 extern void func_801722CC(s32 *a0);
 extern void func_80172304(s32 *a0);
 extern void func_80172310(u8 *a0);
@@ -6428,7 +6428,7 @@ extern void (*D_8018C084[])(void);
 extern s32 guess_GetCameraRelativeYaw(s32 a0);
 extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
 extern void func_80183674(void *a0);
-extern void func_80172358(u8 *a0, u8 *a1);
+extern void func_80172358(Unkstruct_80126B58 *a0, SVECTOR *a1);
 
 void func_80180FC8(void *a0)
 {

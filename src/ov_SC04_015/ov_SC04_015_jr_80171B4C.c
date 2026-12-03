@@ -2008,7 +2008,7 @@ extern void (*D_8018799C[])(void);
 extern void func_8016F834(Unkstruct_80126B58 *a0);
 extern void func_8016F8AC(u8 *a0);
 extern void func_8016F870(u8 *a0);
-extern void func_80172358(u8 *a0, u8 *a1);
+extern void func_80172358(Unkstruct_80126B58 *a0, SVECTOR *a1);
 extern void (*D_801879A4[])(void);
 extern void func_8016F8E4(void *a0);
 extern void func_8016F95C(void *a0);
