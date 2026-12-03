@@ -726,6 +726,17 @@ def type_visible(tu, tname):
 PARAM_DECL = re.compile(r"^\s*((?:(?:const|volatile|unsigned|signed|struct|union)\s+)*[A-Za-z_]\w*)\s*(\**)\s*([A-Za-z_]\w*)\s*$")
 
 
+_T_LS = [None, None]          # T22.c20: (text, dl.line_starts(text)) of the last text asked (read-only users only)
+
+
+def _t_line_starts(text):
+    """(T22.c20) dl.line_starts memoized on the last text (by identity): declared_type / _head_parts run once per site on one file's
+    masked text (a 2,189-file global plan: 116,083 calls, 194 of 406 s). The list is shared: callers only index it."""
+    if _T_LS[0] is not text:
+        _T_LS[0], _T_LS[1] = text, dl.line_starts(text)
+    return _T_LS[1]
+
+
 def declared_type(masked, d, base, bclass, fn_head_inner):
     """The declared type text of a base as the TU spells it ('Unkstruct_X *' / 's32' / None): a parameter from the definition's head,
     a local from its declaration line in the body, a global from `extern T D_x;` in the TU."""
@@ -735,7 +746,7 @@ def declared_type(masked, d, base, bclass, fn_head_inner):
             if m and m.group(3) == base:
                 return sl._norm_type(m.group(1) + (" " + m.group(2) if m.group(2) else ""))
         return None
-    ls = dl.line_starts(masked)
+    ls = _t_line_starts(masked)
     if bclass == "local":
         s0, s1 = ls[d["line"] - 1], (ls[d["end"]] if d["end"] < len(ls) else len(masked))
         body = masked[s0:s1]
@@ -1088,7 +1099,7 @@ def try_body(tu, fn, base_key=None, tname_hint=None, tag="p37", want_sa=True, wa
     return row
 
 def _head_parts(masked, d, fn):
-    ls = dl.line_starts(masked)
+    ls = _t_line_starts(masked)
     head_start = ls[d["line"] - 1]
     brace = masked.find("{", head_start)
     head = masked[head_start:brace] if brace != -1 else ""
@@ -1846,6 +1857,7 @@ def im_row_merge(row, ents, st, fresh):
 _walk = None
 T_OVERLAY = {}               # T22.c1: {rel: text} while a group plan runs: the texts its earlier keys left (nothing on disk); see t_overlay
 _t_ov_walk = (None, None, None)
+_t_ov_file = {}              # T22.c20: {rel: (text, its walk result)} of the last overlay walk (walk(): unchanged files not re-walked)
 _T_PATH_READ = pathlib.Path.read_text
 
 
@@ -1885,17 +1897,24 @@ def t_overlay(files):
 
 
 def walk():
-    global _walk, _t_ov_walk
+    global _walk, _t_ov_walk, _t_ov_file
     if _walk is None:
         _walk = tc.walk_all(16, use_cache=True)
     if not T_OVERLAY:
         return _walk
     sig = tuple(sorted((r, hash(t)) for r, t in T_OVERLAY.items()))  # T22.c1: a group plan's overlay: its files re-walked from the texts
     if _t_ov_walk[0] != sig or _t_ov_walk[2] is not _walk:
-        res = dict(_walk["results"])
+        if _t_ov_walk[2] is not _walk:
+            _t_ov_file = {}
+        res, cache = dict(_walk["results"]), {}
         for r, t in T_OVERLAY.items():
             if r in res:
-                res[r] = json.loads(json.dumps(tc.walk_file(t, r)))   # the JSON form walk_all gives (_walk_worker_json)
+                c = _t_ov_file.get(r)                                 # T22.c20: a file whose text the last overlay walk already
+                if c is None or (c[0] is not t and c[0] != t):        # walked is reused (was: every overlaid file re-walked on each
+                    c = (t, json.loads(json.dumps(tc.walk_file(t, r))))   # new overlay: a 2,189-file global unit then cost ~350 s per
+                cache[r] = c                                          # later key of its group, 3,595 s for md_MAIN_039's)
+                res[r] = c[1]                                         # the JSON form walk_all gives (_walk_worker_json)
+        _t_ov_file = cache
         _t_ov_walk = (sig, dict(_walk, results=res), _walk)
     return _t_ov_walk[1]
 

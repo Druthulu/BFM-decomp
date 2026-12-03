@@ -5,7 +5,7 @@ freshness). The derived columns come from the tree on every run; the authored on
 dictionary, whose coverage is asserted both ways. Read it by NEED: find the phrase that matches what you are trying to do, then the tool,
 then what proved it. The same data generates the day-one kit's manifest and its verbatim tool corpus.*
 
-**Coverage:** 356 tool files in scope (submodules, vendored and downloaded code excluded; `find` and `git ls-files` agree) + 38 retired under `tools/sunset/`. Classes: LIVE 279 (a runtime consumer), REFERENCED 26 (a SETUP row only), ORPHAN 51 (neither) — of 356. Portability: PORTABLE 23, ADAPT 287, PROJECT-ONLY 46.
+**Coverage:** 357 tool files in scope (submodules, vendored and downloaded code excluded; `find` and `git ls-files` agree) + 38 retired under `tools/sunset/`. Classes: LIVE 279 (a runtime consumer), REFERENCED 26 (a SETUP row only), ORPHAN 52 (neither) — of 357. Portability: PORTABLE 23, ADAPT 287, PROJECT-ONLY 47.
 
 ## P1 — extraction + manifest
 
@@ -406,6 +406,7 @@ then what proved it. The same data generates the day-one kit's manifest and its 
 | record credit notes for the governance scripts | `_credit.py` | Writes credit note files for the governance scripts | card.py, cookbook_add.sh, curate.py, discussion.py (+9) | Project Architect harness | LIVE |
 | record which files the harness manages | `managed.py` | The managed-file record .claude/pa3-managed.json | — | Project Architect harness | ORPHAN |
 | roll the agent journal up by month | `journal_rollup.py` | Rolls dated .claude-state/journal day dirs into the monthly INDEX-<YYYY-MM>.md | pa_bugreport.py, records.py | Project Architect harness | LIVE |
+| run a long command under a guard that shows its progress and stops it on a stall or overrun | `pa_guard.py` | Runs one command in its own process group with PROGRESS: tracking, an ETA and a status file; STALL or 2x-estimate overrun stops the whole group (rc 124/125) | — | Project Architect harness | ORPHAN |
 | run a long or noisy command with its log on disk and only the tail printed | `run.sh` | The house pattern for long or noisy commands | _credit.py, share_body_cycle.sh, task_log.py, type_batch.py | Project Architect harness | LIVE |
 | run and steer external coders on other providers' models | `pa_ext.py` | Sets up, checks, runs and messages external coder backends | bench.py, journal_rollup.py | Project Architect harness | LIVE |
 | serve each role its slice of the standing-facts card | `card.py` | Manages the HOW_WE_WORK.md card | curate.py, phaseend_index.py | Project Architect harness | LIVE |

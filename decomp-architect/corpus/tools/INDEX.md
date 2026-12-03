@@ -8,8 +8,8 @@
 > its platform SDK need the marked adaptation. The last table lists the tools that are project-only in code (their *shape* is a task;
 > their code does not transfer). *TODO(platform): the MIPS and PlayStation SDK hard-codes are the ones another platform replaces first.*
 >
-> **Coverage:** 356 tool files in scope (submodules, vendored and downloaded code excluded), of which 356 live rows
-> below; per phase: P1 2 · P2 26 · P3 17 · P4 9 · P5 26 · P6 51 · P7 20 · P8 86 · P9 27 · P10 47 · PROJECT-ONLY 45. Superseded tools appear only as pointers to their successor (30 pointer rows); one-offs are omitted. Table rows in all: 386 (the installer checks its copy against this figure).
+> **Coverage:** 357 tool files in scope (submodules, vendored and downloaded code excluded), of which 357 live rows
+> below; per phase: P1 2 · P2 26 · P3 17 · P4 9 · P5 26 · P6 51 · P7 20 · P8 86 · P9 27 · P10 47 · PROJECT-ONLY 46. Superseded tools appear only as pointers to their successor (30 pointer rows); one-offs are omitted. Table rows in all: 387 (the installer checks its copy against this figure).
 
 ## P1 — extraction + manifest
 
@@ -410,6 +410,7 @@
 | `_credit.py` | record credit notes for the governance scripts | Writes credit note files for the governance scripts | Project Architect harness |
 | `managed.py` | record which files the harness manages | The managed-file record .claude/pa3-managed.json | Project Architect harness |
 | `journal_rollup.py` | roll the agent journal up by month | Rolls dated .claude-state/journal day dirs into the monthly INDEX-<YYYY-MM>.md | Project Architect harness |
+| `pa_guard.py` | run a long command under a guard that shows its progress and stops it on a stall or overrun | Runs one command in its own process group with PROGRESS: tracking, an ETA and a status file; STALL or 2x-estimate overrun stops the whole group (rc 124/125) | Project Architect harness |
 | `run.sh` | run a long or noisy command with its log on disk and only the tail printed | The house pattern for long or noisy commands | Project Architect harness |
 | `pa_ext.py` | run and steer external coders on other providers' models | Sets up, checks, runs and messages external coder backends | Project Architect harness |
 | `card.py` | serve each role its slice of the standing-facts card | Manages the HOW_WE_WORK.md card | Project Architect harness |
