@@ -1544,7 +1544,7 @@ extern void func_8014BD60(s32 param_1, s32 param_2);
 extern void func_8014BD98(s32 a0, u16 a1);
 extern void func_8014BDC8(void);
 extern void func_8014BDE0(void);
-extern s32 func_8017267C(s32 *a0);
+extern s32 func_8017267C(Unkstruct_80126B58 *a0);
 extern void func_80029ED4(s32 a0);
 extern void func_8014BE78(void);
 extern void func_8014BE9C(void);

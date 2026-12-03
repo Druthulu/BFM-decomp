@@ -630,7 +630,7 @@ extern s32 func_8012CBCC(s32 a0);
 extern s32 func_8012CC1C(s32 arg0, s32 arg1);
 extern void func_8012E8C4(Unkstruct_801202A0 *a0);
 extern void func_8013C9C4(void *a0);
-extern s32 func_80172658(s32 *a0);
+extern s32 func_80172658(Unkstruct_80126B58 *a0);
 extern s32 func_801439C0(s32 a0);
 extern s32 func_801789AC(s32 a0);
 extern void func_80178D18(void);
@@ -742,8 +742,8 @@ void func_80184414(void *arg0) {
 
 void func_8018446C(s32 param_1) {
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-    extern s32 func_80172670(s32 *a0);
-    extern s32 func_80172658(s32 *a0);
+    extern s32 func_80172670(Unkstruct_80126B58 *a0);
+    extern s32 func_80172658(Unkstruct_80126B58 *a0);
     extern void func_801472DC(void);
     extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
@@ -816,8 +816,8 @@ void func_801845C0(s32 param_1) {
 
 
 s32 func_801845F4(s32 param_1) {
-    extern s32 func_80172670(s32 *a0);
-    extern s32 func_80172658(s32 *a0);
+    extern s32 func_80172670(Unkstruct_80126B58 *a0);
+    extern s32 func_80172658(Unkstruct_80126B58 *a0);
     extern void func_801746DC(void);
     extern void func_8018490C(s32 *a0, s32 a1, s16 a2);
     extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor

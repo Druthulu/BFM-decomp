@@ -476,7 +476,7 @@ extern void func_8014BD60(s32 param_1, s32 param_2);
 extern void func_8014BD98(s32 a0, u16 a1);
 extern void func_8014BDC8(void);
 extern void func_8014BDE0(void);
-extern s32 func_8017267C(s32 *a0);
+extern s32 func_8017267C(Unkstruct_80126B58 *a0);
 extern s32 func_80013294(void *a0, void *a1);
 extern void func_80029ED4(s32 a0);
 extern void func_8014BDE8(s32 a0);
@@ -746,7 +746,7 @@ extern void (*D_801807E4[])(void);
 extern void func_80151D24(Unkstruct_80126B58 *a0);
 extern void func_80151DB0(s32 a0);
 extern void func_80151D60(Unkstruct_80126B58 *a0);
-extern s32 func_80172630(u8 *a0);
+extern s32 func_80172630(Unkstruct_80126B58 *a0);
 extern s32 D_80062C14;
 extern void func_80151DB0(s32 param_1);
 extern void func_80151E78(s32 *a0);
@@ -992,7 +992,7 @@ extern void func_801577C8(s32 arg0);
 extern void (*D_80180DD0[])(void);
 extern void func_80157808(void *param_1);
 extern void func_80157880(s32 a0);
-extern s32 func_801725A4(u8 *a0);
+extern s32 func_801725A4(Unkstruct_80126B58 *a0);
 extern u8 D_800D5128;
 extern u8 D_80180DB0;
 extern void func_801578C0(Unkstruct_80126B58 *param_1);
@@ -1232,7 +1232,7 @@ extern void func_8015CC40(s32 *a0);
 extern s32 func_8014A69C(Unkstruct_80126B58 *a0);
 extern s32 func_8014E6A0(void);
 extern void func_8015CF8C(s32 *a0);
-extern s32 func_801725A4(u8 *a0);
+extern s32 func_801725A4(Unkstruct_80126B58 *a0);
 
 #include "../shared/ov/func_8015AE2C__t5dd6c0e7.h"
 
@@ -1371,7 +1371,7 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern void guess_SetMoveVector(s32*, s32*);
 extern void func_80161CD0(s32, s32);
 extern s32 func_80161208(void *a0);
-extern s32 func_801725A4(u8*);
+extern s32 func_801725A4(Unkstruct_80126B58 *a0);
 
 #include "../shared/ov/func_8015B950__t154619a5.h"
 

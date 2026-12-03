@@ -13,7 +13,7 @@ extern void func_8016706C(s32 a0);
 extern void func_801599A4(void *a0);
 extern void func_80159B3C(void *a0);
 extern void func_8015BE04(s32 *a0);
-extern s32 func_801725A4(u8 *a0);
+extern s32 func_801725A4(Unkstruct_80126B58 *a0);
 void func_80157BC8(s32 a0) {
     s32 s1;
     guess_AddMoveVectorThenSetVelocity(a0, 0, 0, 0x10000);

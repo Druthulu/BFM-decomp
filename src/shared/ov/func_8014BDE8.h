@@ -1,7 +1,7 @@
 /* func_8014BDE8 — shared body (overlay slot 0x80128158, h_exact db10e052). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 guess_GetPlayerControlScript(void);
-extern s32 func_8017267C(s32 *a0);
+extern s32 func_8017267C(Unkstruct_80126B58 *a0);
 extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
 extern s32 func_80013294(void *a0, void *a1);
 extern void func_80029ED4(s32 a0);

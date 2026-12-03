@@ -7,7 +7,7 @@ extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern void guess_NextStep(void *a0);
-extern s32 func_80172630(u8 *a0);
+extern s32 func_80172630(Unkstruct_80126B58 *a0);
 extern s32 D_80062C14;
 extern M2C_UNK D_800D5880;
 extern s32 D_800D58AC;

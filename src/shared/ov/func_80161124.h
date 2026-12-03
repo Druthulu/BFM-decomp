@@ -8,7 +8,7 @@ extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_GetCameraRelativeYaw(s32 a0);
 extern void func_801553A8(Unkstruct_80126B58 *a0);
-extern s32 func_801725A4(u8 *a0);
+extern s32 func_801725A4(Unkstruct_80126B58 *a0);
 extern s32 func_80161A60(Unkstruct_80126B58 *a0);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw

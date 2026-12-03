@@ -4,7 +4,7 @@ extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void func_80151FB4(s32 a0);
 extern void func_80159B3C(void *a0);
 extern void func_80165718(s32 a0);
-extern s32 func_80172630(u8 *a0);
+extern s32 func_80172630(Unkstruct_80126B58 *a0);
 void func_80151F38(Unkstruct_80126B58 *a0) {
     func_80149020(a0);
     a0->unk64.s = a0->unk64.u - (a0->unkDE.u << 6);

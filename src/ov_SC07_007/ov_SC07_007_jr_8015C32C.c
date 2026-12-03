@@ -1393,7 +1393,7 @@ extern void func_8014BD60(s32 param_1, s32 param_2);
 extern void func_8014BD98(s32 a0, u16 a1);
 extern void func_8014BDC8(void);
 extern void func_8014BDE0(void);
-extern s32 func_8017267C(s32 *a0);
+extern s32 func_8017267C(Unkstruct_80126B58 *a0);
 extern s32 func_80013294(void *a0, void *a1);
 extern void func_80029ED4(s32 a0);
 extern void func_8014BDE8(s32 a0);
@@ -1631,7 +1631,7 @@ extern void func_80151AE4(s32 arg0);
 extern void func_80151D24(Unkstruct_80126B58 *a0);
 extern void func_80151DB0(s32 a0);
 extern void func_80151D60(Unkstruct_80126B58 *a0);
-extern s32 func_80172630(u8 *a0);
+extern s32 func_80172630(Unkstruct_80126B58 *a0);
 extern s32 D_80062C14;
 extern void func_80151DB0(s32 param_1);
 extern void func_80151E78(s32 *a0);
@@ -1849,7 +1849,7 @@ extern void func_80157788(int param_1);
 extern void func_80157808(s32 a0);
 extern void func_801577C8(int param_1);
 extern void func_80157880(s32 a0);
-extern s32 func_801725A4(u8 *a0);
+extern s32 func_801725A4(Unkstruct_80126B58 *a0);
 extern void func_801578C0(s32 param_1);
 extern void guess_SetVelocityFromMoveVector(int);
 extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
@@ -3336,7 +3336,7 @@ extern void guess_ApplyVelocity(s32 *a0);
 extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_80159B70(Unkstruct_80126B58 *a0);
 extern s32 func_80161418(void *a0);
-extern s32 func_801725A4(u8 *a0);
+extern s32 func_801725A4(Unkstruct_80126B58 *a0);
 
 void func_8015EEE0(void *arg0)
 {

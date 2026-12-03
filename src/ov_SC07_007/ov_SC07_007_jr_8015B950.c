@@ -1409,7 +1409,7 @@ extern void func_8014BD60(s32 param_1, s32 param_2);
 extern void func_8014BD98(s32 a0, u16 a1);
 extern void func_8014BDC8(void);
 extern void func_8014BDE0(void);
-extern s32 func_8017267C(s32 *a0);
+extern s32 func_8017267C(Unkstruct_80126B58 *a0);
 extern s32 func_80013294(void *a0, void *a1);
 extern void func_80029ED4(s32 a0);
 extern void func_8014BDE8(s32 a0);
@@ -1648,7 +1648,7 @@ extern void func_80151AE4(s32 arg0);
 extern void func_80151D24(Unkstruct_80126B58 *a0);
 extern void func_80151DB0(s32 a0);
 extern void func_80151D60(Unkstruct_80126B58 *a0);
-extern s32 func_80172630(u8 *a0);
+extern s32 func_80172630(Unkstruct_80126B58 *a0);
 extern s32 D_80062C14;
 extern void func_80151DB0(s32 param_1);
 extern void func_80151E78(s32 *a0);
@@ -1867,7 +1867,7 @@ extern void func_80157788(int param_1);
 extern void func_80157808(s32 a0);
 extern void func_801577C8(int param_1);
 extern void func_80157880(s32 a0);
-extern s32 func_801725A4(u8 *a0);
+extern s32 func_801725A4(Unkstruct_80126B58 *a0);
 extern void func_801578C0(s32 param_1);
 extern void guess_SetVelocityFromMoveVector(int);
 extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
@@ -2154,7 +2154,7 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern void guess_SetMoveVector(s32*, s32*);
 extern void func_80161CD0(s32, s32);
 extern s32 func_80161208(void *a0);
-extern s32 func_801725A4(u8*);
+extern s32 func_801725A4(Unkstruct_80126B58 *a0);
 
 /* $v0 at exit: result of 0x800CCCC0 or result of guess_StartChargedSquareAction or result of guess_StartSquareAction or result of guess_StartTriangleAction or result of func_80159B70 or result of guess_EnterState11 or result of func_80161208 or result of func_80161B18 or result of func_80161CD0 or result of func_801725A4 or addiu $v0, $zero, 0x1 at ov_SC07_007:0x8015BB98 or negu $v0, $v0 at ov_SC07_007:0x8015BC34; no byte-neutral return: `return 0;` moved `bnez v0,<func_8015B950+0x424>` at +0x20, ov_SC07_007 objdump */
 s32 func_8015B950(s32 arg0)
