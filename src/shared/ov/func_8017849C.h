@@ -9,16 +9,16 @@ extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_Objec
 extern u16 D_801270C0;
 extern s32 D_8011DB08;
 void func_8017849C(void) {
-    u8 *p;   /* $s1 base */
+    Unkstruct_801202A0 *p;   /* $s1 base */
     register u8 *q __asm__("$16");   /* $s0 = base + 0x54 */  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B headers1) wall:loop-iv
     s32 i;   /* $s2 counter */
     p = (u8 *)guess_g_ObjectTable;
     func_801787D4();
     i = 0;
     func_8012A908();
-    q = p + 0x54;
+    q = (u8 *)p + 0x54;
     do {
-        if (*(u16 *)p != 0 &&
+        if (p->unk0 != 0 &&
             (*(s16 *)&D_801270C0 == 1 || (*(u16 *)(q + 0x1E) & 0x1000) != 0)) {
             register s32 tbl __asm__("$3"); register s32 c6c __asm__("$2");  // !FAKE: pin $3 — NEEDED DIFFERS; pin $2 — NEEDED DIFFERS (P36 rung B headers1) wall:loop-iv
             func_8017869C((s32)p);
@@ -30,7 +30,7 @@ void func_8017849C(void) {
             if (c6c != 0 && *(u8 *)(q + 0x6D) != 0) {
                 func_80130D0C((s32)p);
             } else {
-                (*(void (**)(s32))(tbl + *(u16 *)p * 4))((s32)p);
+                (*(void (**)(s32))(tbl + p->unk0 * 4))((s32)p);
             }
             if (*(s32 *)(q - 0x34) != 0) {
                 *(s16 *)(*(s32 *)(q - 0x34) + 8) =
@@ -43,7 +43,7 @@ void func_8017849C(void) {
         }
         i++;
         q += 0x10C;
-        p += 0x10C;
+        p += 1;
     } while (i < 0x60);
     if (*(s16 *)&D_801270C0 == 1) {
         func_8013E370();
