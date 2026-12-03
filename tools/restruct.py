@@ -10483,24 +10483,23 @@ def t_hook_global(ctx):
     # per key over 3797 files): a file whose every use of the name has no `)` / CAST_ between its statement start and the name holds
     # no cast on it (t_cast_free) and adds no type; the per-file types are memoized on the text across the run's keys (_t_gtypes)
     drx = re.compile(r"(?<![\w.])((?:extern|static)\s+)?" + T_DECL_TYPE + r"(\s*\**\s*)\b" + re.escape(name) + r"\s*((?:\[[^\]]*\])*)\s*(=[^;]*)?;")
-    vcls = [(bcls, bexpr)]
+    vcls = [(bcls, bexpr, None)]
+    gfk, gptr = {}, False                                               # T22.c26 (GPTR): {rel: {array declaration?}} of a GRNA name
     if not gaddr:                                                       # T22.c23 (GRNA): a name declared both `E X[]` and `S X`
         kinds, pre_ = set(), re.compile(r"\b" + re.escape(name) + r"\s*(?:\[[^\]]*\]\s*)*[;=]")   # is one object at its address:
         for rel, t in vtext.items():                                    # the key is `&X` (an array name is its address; was:
             if not pre_.search(t):                                      # blocked before GR)
                 continue
             mt = dl.same_len_mask(t)
-            kinds |= {bool(m.group(4)) for m in drx.finditer(mt) if _t_stmt_start(mt, m.start()) and m.group(2).split()[-1] not in T_NOT_TYPES}
-            if len(kinds) == 2:
-                break
-        if len(kinds) == 2:
-            gaddr, bexpr, bcls = True, "&" + name, "gaddr"
-            vcls = [(bcls, bexpr), ("global", name)]                     # the array files' `(T *)X` casts vote too
-            P["base"] = bexpr
-            P["log"].append(f"GRNA: {name} declared as an array and as an object: keyed &{name}")
-    views, types = {}, set()
+            gfk[rel] = {bool(m.group(4)) for m in drx.finditer(mt) if _t_stmt_start(mt, m.start()) and m.group(2).split()[-1] not in T_NOT_TYPES}
+            kinds |= gfk[rel]                                           # T22.c26: every file's kinds (was: stop at both)
+        if len(kinds) == 2:                                             # T22.c26 (GPTR): `(T *)X` votes by value only where X is
+            vcls = [("gaddr", "&" + name, None), ("global", name, "arr"), ("global", name, "ptr")]   # an array (its address); in
+        else:                                                           # a scalar-declaring file it casts X's value: a `T *`
+            gfk = {}
+    views, types, ptypes, pmix = {}, set(), set(), []
     for rel, t in vtext.items():
-        for bc_, be_ in vcls:
+        for bc_, be_, fl_ in vcls:
             mk = (rel, bc_, name, hashlib.sha1(t.encode(errors="surrogateescape")).hexdigest())
             if mk not in _t_gtypes:
                 if t_cast_free(t, name):
@@ -10510,7 +10509,28 @@ def t_hook_global(ctx):
                     _, masked, _, _, _, sites = views[rel]
                     _t_gtypes[mk] = frozenset(_t_types_of([s for s in sites if s.get("bclass") == bc_ and str(s.get("base")) == name],
                                                           masked, be_, 0, len(masked)))
-            types |= _t_gtypes[mk]
+            if fl_ is None:
+                types |= _t_gtypes[mk]
+            elif fl_ == "arr" and gfk.get(rel) == {True}:
+                types |= _t_gtypes[mk]
+            elif fl_ == "ptr" and gfk.get(rel) == {False}:
+                ptypes |= _t_gtypes[mk]
+            elif fl_ == "ptr" and gfk.get(rel) != {True} and _t_gtypes[mk]:
+                pmix.append(rel)                                        # value casts where X's declaration is mixed / elsewhere
+    if gfk:
+        if ptypes and (types or pmix):
+            return block(f"GPTR: {name}'s value cast to {'/'.join(sorted(ptypes))} * beside by-value views"
+                         f" ({'/'.join(sorted(types)) or pmix[0]})")
+        if pmix:
+            return block(f"GPTR: `(T *){name}` casts in {pmix[0]}, whose declarations of {name} are mixed or elsewhere")
+        if ptypes:
+            gptr, types = True, set(ptypes)
+            P["log"].append(f"GPTR: {name} declared as an array and as an object, its value a {'/'.join(sorted(ptypes))} * base: "
+                            f"typed a pointer, the array scopes keep their word view")
+        else:
+            gaddr, bexpr, bcls = True, "&" + name, "gaddr"
+            P["base"] = bexpr
+            P["log"].append(f"GRNA: {name} declared as an array and as an object: keyed &{name}")
     wout = set()
     if len(types) > 1 and len(types - t_wall_types()) == 1:             # T22.c23 (GWALL): a wall type's casts (a fold refused,
         wout = types & t_wall_types()                                   # its sites kept as they are) do not vote (was: `2+ cast
@@ -10586,13 +10606,20 @@ def t_hook_global(ctx):
     if not arrays and any(m.group(4) for _, m in dm_):
         r_, m_ = next((r_, m_) for r_, m_ in dm_ if m_.group(4))
         why_ = f"array declaration {r_}:{views[r_][1].count(chr(10), 0, m_.start()) + 1} beside non-array declarations"
-        if not gaddr:
+        if not gaddr and not gptr:
             return block(why_)
         part = 0
         for r2, s2, m2 in dsc:                                          # GR: one T object; each array-declaring scope keeps its
             if not m2.group(4):                                         # old element view `((E *)&D_x)` for its other uses
                 continue                                                # T22.c23 (GRS): by declaration scope (was: by file)
             E_ = sl._norm_type(m2.group(2) + (" " + m2.group(3).strip() if m2.group(3).strip() else ""))
+            if gptr:                                                    # T22.c26 (GPTR): `E X[]` / `E X[1]` (E a word) is the one
+                if (re.sub(r"\s", "", m2.group(4)) not in ("[]", "[1]") or E_ not in T_WORD_INTS or (r2, s2) in narr):   # pointer word
+                    return block(f"array declaration {r2}:{views[r2][1].count(chr(10), 0, m2.start()) + 1} beside a {T} * (not one word)")
+                farr[(r2, s2)] = (E_, "")
+                fv_ = ffile.get(r2, (E_, ""))
+                ffile[r2] = fv_ if fv_ and fv_[0] == E_ and r2 not in nfil else None
+                continue
             a_ = t_array_retype(E_, m2.group(4), T)
             pa_ = t_part_array(E_, m2.group(4), T) if a_ not in ("", "[]") else False   # T22.c23: `E X[n]` short of one T
             if (a_ not in ("", "[]") and not pa_) or (r2, s2) in narr or farr.get((r2, s2), (E_,))[0] != E_:
@@ -10603,7 +10630,7 @@ def t_hook_global(ctx):
             fv_ = ffile.get(r2, (E_, ""))                               # c19's per-file view: every declaration of the file an array
             ffile[r2] = fv_ if fv_ and fv_[0] == E_ and r2 not in nfil else None
         ffile = {k_: v_ for k_, v_ in ffile.items() if v_}
-        P["log"].append(f"mixed declarations: one {T} object; {len(farr)} array-declaring scope(s) keep their element view"
+        P["log"].append(f"mixed declarations: one {T}{' *' if gptr else ''} object; {len(farr)} array-declaring scope(s) keep their element view"
                         + (f" ({part} sized short of one {T})" if part else ""))
     arrays0 = arrays
 
@@ -10628,8 +10655,9 @@ def t_hook_global(ctx):
             if arrays:                                                  # T22.c16 (G6): `E D_x[n]` -> `T D_x[n * sizeof E / sizeof T]`
                 decls.add(f"{old} {m.group(4)}")
                 dspans.append((m.start(), m.end()))
-                other[rel].append((m.start(2), m.end(4), f"{T} {name}{arrays[1]}"))
-                disp.append((f"{rel}:{line(m.start())}", t[m.start(2):m.end(4)], f"{T} {name}{arrays[1]}"))
+                nd_ = f"{T} *{name}" if gptr else f"{T} {name}{arrays[1]}"   # T22.c26 (GPTR): the word is the pointer
+                other[rel].append((m.start(2), m.end(4), nd_))
+                disp.append((f"{rel}:{line(m.start())}", t[m.start(2):m.end(4)], nd_))
                 continue
             decls.add(old)
             fold.add(old)
@@ -10647,12 +10675,27 @@ def t_hook_global(ctx):
             bs = [s for s in sites if s.get("fn") == fn and s.get("bclass") in bcs and str(s.get("base")) == name]
             wk = [s for s in bs if wout and canon_alias((s.get("ctype") or "").rstrip("* ").strip()) in wout]   # T22.c23 (GWALL)
             bs = [s for s in bs if not any(s is w_ for w_ in wk)]
+            if gptr and arrays:                                         # T22.c26 (GPTR): an array scope's sites read the pointer
+                bs = []                                                 # word, not T: its element view keeps them
             head_inner, _ = _head_parts(masked, d, fn)
             why = {}
             es = []
             for bc_ in bcs:
                 es += s_edits(t, masked, d, [s for s in bs if s.get("bclass") == bc_], T, fm, f"{bc_}:{name}", head_inner, why=why)[0]
-            pres = [f"(({T} *){bexpr})->"] if not arrays else [f"(({T} *)&{name})->", f"(({T} *){name})->"]
+            kms = []
+            if not gaddr and not arrays:                                # T22.c26 (GPTR): X's value a T * base: sub-leaf raw sites,
+                bsc = bool(fold) and all(t_byte_scaled(o) for o in fold)   # kept-cast macros (X byte-scaled before: `(p) + (k)` a byte
+                le_, kk_ = t_ptr_leaf_edits(T, fm, name, [s for s in bs if bsc or s["form"] != "K"], why,   # offset) and nested
+                                            [s for s in sites if s.get("fn") == fn and s.get("bclass") == "nested"])   # word reads ->
+                es += le_                                               # `X->path`; a macro with no leaf keeps `(u8 *)X`
+                for s in kk_:
+                    m_ = word.search(masked, s["pos"], s["end"])
+                    if m_:
+                        kms.append((m_.start(), m_.end(), f"(u8 *){name}"))
+                        disp.append((f"{rel}:{line(m_.start())}", name, f"(u8 *){name}"))
+                P["kept"] += len(kms)
+                other[rel] += kms
+            pres =[f"(({T} *){bexpr})->"] if not arrays else [f"(({T} *)&{name})->", f"(({T} *){name})->"]
             npre = f"{name}." if (gaddr and not arrays) or (arrays and not arrays[1]) else f"{name}->"   # an array of T: element 0
             sed = []
             for (a, b, r, s) in es:
@@ -10669,7 +10712,7 @@ def t_hook_global(ctx):
                     P["kept"] += 1
             sed, dropped = drop_overlaps(sed)
             P["kept"] += len(dropped)
-            covered = [(a, b) for (a, b, *_) in sed] + [(s["pos"], s["end"]) for s in wk]   # T22.c23: a wall site as it is
+            covered = [(a, b) for (a, b, *_) in sed] + [(s["pos"], s["end"]) for s in wk] + [(a, b) for (a, b, _) in kms]   # T22.c23: a wall site as it is
             if arrays:                                                  # T22.c16 (G6): every other use keeps the array's value
                 ne, npend = [], []
                 for m in word.finditer(masked, brace, d_end):
@@ -10731,6 +10774,10 @@ def t_hook_global(ctx):
     P["_sites"] = sites_all
     P["_kept_text"] = {id(e): (t_kept_text(views[rel_of[id(e)]][0], views[rel_of[id(e)]][1], e, bexpr, True),
                                t_kept_text(views[rel_of[id(e)]][0], views[rel_of[id(e)]][1], e, bexpr, False)) for e in sites_all}
+    for e in sites_all:                                                 # T22.c26 (GPTR): a kept-cast macro respelled `X->path`
+        if e[3].get("form") == "K":                                     # is kept as the macro on `(u8 *)X` (the same address)
+            kt_ = word.sub(f"(u8 *){name}", views[rel_of[id(e)]][0][e[0]:e[1]], count=1)
+            P["_kept_text"][id(e)] = (kt_, kt_)
 
     def compose(sub, macro=True):
         ids = {id(e) for e in sub}
@@ -11201,6 +11248,47 @@ def t_leaf_pick(T, s, own=()):
     if len(m) > 1 and own:
         m = [x for x in m if set(x[5].split(".")) & set(own)] or m
     return m[0][5] if len(m) == 1 else None
+
+
+def t_word_leaf(T, fm, s):
+    """(T22.c26, GPTR) The member path of canonical T (field map fm) a site lands on: a top-level scalar / pointer field of its width
+    under s_edits' sign and pointee rules, else t_leaf_pick's one sub-leaf; None when none fits."""
+    off = s.get("off") or 0
+    f = fm.get(off)
+    if f and f["sign"] != "agg":
+        if f["width"] != s.get("width") or not (f["sign"] == s.get("sign") or s.get("access") == "store" and {s.get("sign"), f["sign"]} <= {"s", "u"}):
+            return None
+        if f["sign"] == "p" and (s.get("ctype") or "").rstrip("* ").strip() + " *" != sl._norm_type(f["type"]) + " " + "*" * f["stars"]:
+            return None
+        return f["name"]
+    return t_leaf_pick(T, s)
+
+
+def t_ptr_leaf_edits(T, fm, name, bs, why, nested):
+    """(T22.c26, GPTR) On a global X retyped `T *`: (edits [(pos, end, `((T *)X)->path`, site)], kept macros [site]) — a raw site
+    s_edits skipped on a sub-leaf (`*(s32 *)(X + 4)` -> `X->u.w`), a kept-cast macro `CAST_*(W, X, k)` (form K) and a nested word
+    read `*(W *)(*(s32 *)&X + k)` (`nested` sites; W a word: X's value) landing on one field / sub-leaf: the same load / store as the
+    member. A K site with none fitting stays a macro (its pointer `(u8 *)X`, the caller)."""
+    out, kept = [], []
+    wrx = re.compile(r"\*\s*\(\s*(?:" + "|".join(re.escape(w).replace(r"\ ", r"\s+") for w in T_WORD_INTS) + r")\s*\*\s*\)\s*&\s*"
+                     + re.escape(name))
+    for s in bs:
+        if s.get("index") is not None or s.get("refused") or (s.get("off") or 0) < 0:
+            continue
+        if s["form"] in RAW_FORMS and why.get(id(s)) in ("no-field", "aggregate-field") and (p_ := t_leaf_pick(T, s)):
+            out.append((s["pos"], s["end"], f"(({T} *){name})->{p_}", s))
+            del why[id(s)]
+        elif s["form"] == "K":
+            p_ = t_word_leaf(T, fm, s)
+            if p_:
+                out.append((s["pos"], s["end"], f"(({T} *){name})->{p_}", s))
+            else:
+                kept.append(s)
+    for s in nested:
+        if (s["form"] == "P" and wrx.fullmatch(str(s.get("base"))) and s.get("index") is None and (s.get("off") or 0) >= 0
+                and (p_ := t_word_leaf(T, fm, s))):
+            out.append((s["pos"], s["end"], f"(({T} *){name})->{p_}", s))
+    return out, kept
 
 
 def t_union_rhs(masked, d, r_, head_inner):
@@ -13650,6 +13738,13 @@ def type_selftest(ok):
                "ov/c23w.c": "#include \"common.h\"\nextern s32 D_80190070;\n\nvoid ft_w(void) {\n    ((TTyp_W *)&D_80190070)->x2 = 1;\n"
                             "    ((TTyp_K *)&D_80190070)->k0 = 2;\n}\n",
                "ov/c23h.c": "#include \"common.h\"\nextern u8 D_80190080[];\n\nvoid ft_h(s32 i) {\n    ((TFn23 *)D_80190080)[i]();\n}\n",
+               "ov/c26p.c": "#include \"common.h\"\n\nvoid ft_gp1(void) {\n    extern s32 D_801900A0;\n    ((TTyp_U *)D_801900A0)->unk4 = 0;\n}\n\n"
+                            "void ft_gp2(void) {\n    extern s32 D_801900A0;\n    *(s32 *)(*(s32 *)&D_801900A0 + 8) = 1;\n}\n\n"
+                            "void ft_gp3(void) {\n    extern s32 D_801900A0;\n    CAST_ALIAS(s32, D_801900A0, 8) = 2;\n    CAST_ALIAS(s16, D_801900A0, 6) = 3;\n}\n\n"
+                            "void ft_gp4(void) {\n    extern s32 D_801900A0;\n    TTyp_U *p;\n    p = D_801900A0;\n    p->unk4 = 0;\n}\n",
+               "ov/c26p2.c": "#include \"common.h\"\nextern s32 D_801900A0[];\n\nvoid ft_gp5(void) {\n    s32 *p;\n    p = D_801900A0[0];\n    p[1] = 3;\n}\n",
+               "ov/c26c.c": "#include \"common.h\"\nextern s32 D_801900B0;\n\nvoid ft_gc(void) {\n    ((TTyp_W *)D_801900B0)->x2 = 1;\n}\n",
+               "ov/c26c2.c": "#include \"common.h\"\nextern u8 D_801900B0[];\n\nvoid ft_gc2(void) {\n    ((TTyp_W *)D_801900B0)->x4 = 2;\n}\n",
                "ov/c23m.c": "#include \"common.h\"\n#define OTE23 ((TTyp_W *)(D_tbl23 + 0x10))\n\nvoid ft_m(void) {\n    OTE23->x2 = 1;\n}\n\n"
                             "void ft_ag(void) {\n    struct { s16 xy[2]; s32 f; } out;\n    *(s32 *)out.xy = 1;\n}\n\n"
                             "void ft_sh(s32 a0) {\n    s32 p = a0 | 0x80000000;\n    *(s16 *)(p + 4) = 1;\n    if (a0 != 0) {\n        s16 *p;\n"
@@ -13666,7 +13761,7 @@ def type_selftest(ok):
         _t_inc = (_walk["tu_aliases"], {g19["ov/c19t.h"]: {g19["ov/c19ti.c"]}})
         ov23 = {"D_80190000": 0x80190000, "D_80190010": 0x80190010}
         T_SYMS_OVERRIDE = dict(T_SYMS_OVERRIDE, ovA=ov23, ovB=ov23, ftbin=dict(T_SYMS_OVERRIDE["ftbin"], **{f"D_801900{k:X}0": 0x80190000 + k * 0x10
-                                                                                                         for k in range(2, 9)}))
+                                                                                                         for k in range(2, 12)}))   # T22.c26: was range(2, 9)
         kw, kf = _t_walls, _t_fnptrs
         try:
             f23 = lambda P_, k: P_["files"].get(g23[k], G23[k])
@@ -13702,6 +13797,23 @@ def type_selftest(ok):
                not Na["blocked"] and Na["type"] == "TTyp_W" and "extern TTyp_W D_80190030;\n\nvoid ft_na(void) {\n    D_80190030.x2 = 1;\n" in f23(Na, "ov/c23n.c")
                and "    D_80190030.x4 = 2;\n" in f23(Na, "ov/c23n2.c"),
                str(Na["pending"]) + str(Na["log"]) + f23(Na, "ov/c23n.c"))
+            Gp, Gpa, Gc = t_plan("D_801900A0@ftbin"), t_plan("&D_801900A0@ftbin"), t_plan("D_801900B0@ftbin")
+            fgp = f23(Gp, "ov/c26p.c")
+            ok("T T22.c26 GPTR: a bare key declared `s32 X` / `s32 X[]` whose value is cast `(T *)X` holds a pointer: `extern T *X`, "
+               "`((T *)X)->f` / `*(s32 *)(*(s32 *)&X + k)` / `CAST_ALIAS(s32, X, k)` -> `X->f` / `X->u.v`, a macro on no leaf keeps "
+               "`(u8 *)X`; the array scope keeps its word view `((s32 *)&X)[0]`",
+               not Gp["blocked"] and Gp["type"] == "TTyp_U" and Gp["base"] == "D_801900A0" and any("GPTR" in x for x in Gp["log"])
+               and "    extern TTyp_U *D_801900A0;\n    D_801900A0->unk4 = 0;\n" in fgp
+               and "    extern TTyp_U *D_801900A0;\n    D_801900A0->unk8.s = 1;\n" in fgp
+               and "    D_801900A0->unk8.s = 2;\n    CAST_ALIAS(s16, (u8 *)D_801900A0, 6) = 3;\n" in fgp
+               and "    p = D_801900A0;\n    p->unk4 = 0;\n" in fgp
+               and "extern TTyp_U *D_801900A0;\n\nvoid ft_gp5(void) {\n    s32 *p;\n    p = ((s32 *)&D_801900A0)[0];\n" in f23(Gp, "ov/c26p2.c"),
+               str(Gp["pending"]) + str(Gp["log"]) + fgp[-400:] + f23(Gp, "ov/c26p2.c"))
+            ok("T T22.c26 GPTR: the by-value type comes from `&X` views only: `&X` on the pointer global takes no type from its value "
+               "casts; value casts beside an array file's by-value `(T *)X` block; the by-value GRNA case stays GRNA",
+               Gpa["blocked"] and Gpa["type"] != "TTyp_U" and Gc["blocked"] and Gc["pending"][:1] == ["GPTR: D_801900B0's value cast to "
+               "TTyp_W * beside by-value views (TTyp_W)"] and any("GRNA" in x for x in Na["log"]) and not any("GPTR" in x for x in Na["log"]),
+               str(Gpa["pending"]) + str(Gpa.get("type")) + str(Gc["pending"]) + str(Na["log"]))
             Ge = t_plan("&D_80190040@ftbin")
             ok("T T22.c23 GE: array declarations of 2+ element types (`u8` / `unsigned char` / `u16`) -> one T array, each scope's other "
                "uses keep its own element view",

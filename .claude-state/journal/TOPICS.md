@@ -1,5 +1,5 @@
 # Journal records -- rebuilt by tools/records.py index; one line per outcome
-# filed through: 2026-12-03T09:50:39.977Z
+# filed through: 2026-12-03T11:30:07.260Z
 # id | date | kind | status | topic | first sentence | entry
 R1 | 2026-11-05 | finding | in force | T11 coder routing: DeepSeek cracks, in-house banks | T11 banks run on one in-house coder, with every DeepSeek cracking lane idle until the bank commits. | .claude-state/journal/2026-11-05.md#183347-014r-claude-record
 R2 | 2026-11-05 | finding | in force | DeepSeek learning mode in T11 | DeepSeek's re-entry into learning mode is earned friction, not a PA3 bug. | .claude-state/journal/2026-11-05.md#195407-017r-claude-record
@@ -371,4 +371,7 @@ R367 | 2026-12-03 | open | superseded by R371 | Phase 3.45 T22 typing wave B1 | 
 R368 | 2026-12-03 | finding | in force | Phase 3.45 T22 typing wave B1 | pass02 is committed as 6c1a853d74: 249 keys, 19 typed (13 params, 3 param copies, 2 fields, 1 local… | .claude-state/journal/2026-12-03/020606-013r-claude-record.md
 R369 | 2026-12-03 | finding | in force | Phase 3.45 T22 typing wave B1 | The engine-gap patch (c22+c23+c24, .run/3.45/t22/c22/engine.patch; 378 lines added and 28 deleted i… | .claude-state/journal/2026-12-03/030628-009r-claude-record.md
 R370 | 2026-12-03 | finding | in force | Phase 3.45 T22 typing wave B1 | commit_task.sh swept the loop's journal files into a partner commit again: 21a8527066 carries .clau… | .claude-state/journal/2026-12-03/030628-009r-claude-record.md
-R371 | 2026-12-03 | decision | in force | Phase 3.45 T22 typing wave B1 | T22 resumed on the landed engine: STOP removed, Loop A batches 3-7, then the 337 global keys. | .claude-state/journal/2026-12-03/030628-009r-claude-record.md
+R371 | 2026-12-03 | decision | superseded by R374 | Phase 3.45 T22 typing wave B1 | T22 resumed on the landed engine: STOP removed, Loop A batches 3-7, then the 337 global keys. | .claude-state/journal/2026-12-03/030628-009r-claude-record.md
+R372 | 2026-12-03 | finding | in force | Phase 3.45 T22 typing wave B1 | pass03 (md_03) is committed as 7de1a4f129: 212 keys, 7 typed (4 params, 3 param copies), 40 struct-… | .claude-state/journal/2026-12-03/044538-014r-claude-record.md
+R373 | 2026-12-03 | finding | in force | Phase 3.45 T22 typing wave B1 | The second engine patch (c25, .run/3.45/t22/c25/engine.patch: an _NB_TMEMBER rule in s_ptr_norm, 21… | .claude-state/journal/2026-12-03/044538-014r-claude-record.md
+R374 | 2026-12-03 | decision | in force | Phase 3.45 T22 typing wave B1 | T22 was released to run pass04-07 on the landed engine under pa_guard, then the held func_801AD068:… | .claude-state/journal/2026-12-03/044538-014r-claude-record.md
