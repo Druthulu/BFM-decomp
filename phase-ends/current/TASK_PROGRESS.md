@@ -33,6 +33,10 @@ Attempt: c20   Agent: pa-coder   Commit: 941039a314 (last green batch, chunk45)
 5. End: make tools-health; c20_r22 clean extract-all + check-all 218/218; per-region --type-check into notes; log T22.c20.md.
 
 ## Gotchas
+- Pause (expert, attempt 11): if the restart (or the developer) cut pass01 off mid-batch (out file ends with no GREEN/RED line), the
+  batch did neither: `git status --short src include config` -> restore to HEAD, drop T22c18-pass01's rows from the restruct
+  ledger as a RED would, check no scratch_cmp/make of it remains, then rerun from md_01 (`loop.sh 1 pass ...md_01.txt ...`).
+- lane.patch (tools/restruct.py) is NOT applied: per R327 it goes to Claude for the developer to apply himself.
 - loop.sh estimate = keys x rate x 1.5 + 1900; rate = (screens+batch)/keys of the latest GREEN out file + 1: small wide batches inflate it.
 - md_* pass files were renamed md_NN.txt (no `*` in names).
 - Disk: 6.6 GB free; .run/P37/restruct is 12 GB (restruct's RUN, not this task's scratch).
