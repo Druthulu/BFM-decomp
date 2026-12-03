@@ -7250,7 +7250,7 @@ extern s32 D_801B7AA0;
 
 extern void func_8013B598(s32 a0, u16 *a1);
 extern void func_8013C0F8(s32 a0);
-extern void func_8017F53C(s32 a0);
+extern void func_8017F53C(Unkstruct_8017CA80 *a0);
 extern void func_8017F5B4(s32 arg0, s32 arg1, s32 arg2);
 extern void func_8013CB84(void);
 extern void func_800D06E8(void);

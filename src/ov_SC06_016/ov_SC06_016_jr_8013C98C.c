@@ -234,7 +234,7 @@ extern void guess_StartActorSequence_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012A8E8(void);
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u16 D_801270C0;
-extern void func_8012A988(u8 *a0);
+extern void func_8012A988(Unkstruct_801202A0 *a0);
 extern void func_8012A908(void);
 extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
 extern M2C_UNK D_801851C4;

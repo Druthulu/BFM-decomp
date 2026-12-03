@@ -2,8 +2,8 @@
  * exemplar src/ov_SC07_009/ov_SC07_009_jr_8017AE2C.c:3344 · rank 1/3 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0
  * rank 2 src/ov_SC05_008/ov_SC05_008_jr_8017AE2C.c:3337 rejected by type_census --check
  * rank 3 src/shared/ov/func_8017D464__4e0fdb97.h rejected by type_census --check */
-s32 SHARED_FN(u8 *a0) {
-        ((Unkstruct_8017CE58 *)a0)->unk28 = 0xA;
-        a0[0x15] += 1;
+s32 SHARED_FN(Dst *a0) {
+        a0->unk28 = 0xA;
+        a0->unk15 += 1;
         return 0;
     }

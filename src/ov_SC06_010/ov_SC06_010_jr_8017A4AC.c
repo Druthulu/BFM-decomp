@@ -6219,7 +6219,7 @@ extern s32 func_80180A88(void);
 
 
 extern void func_8013C0F8(s32);
-extern void func_8017CA80(s32);
+extern void func_8017CA80(Unkstruct_8017CA80 *);
 extern s16 D_801B25CC;
 extern s16 D_801B2624;
 extern s16 D_801B267C;

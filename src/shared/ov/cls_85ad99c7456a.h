@@ -12,7 +12,7 @@
  * rank 11 src/ov_SC04_004/ov_SC04_004_jr_8017AE2C.c:5623 rejected by type_census --check
  * rank 12 src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c:5301 rejected by type_census --check
  * rank 13 src/ov_SC04_011/ov_SC04_011_jr_8017D494.c:14159 rejected by type_census --check */
-void SHARED_FN(int param_1)
+void SHARED_FN(Unkstruct_80126B58 *param_1)
 {
     UVec_8017EA1C_8017DA78 v;
     RenderHead *p;
@@ -21,19 +21,19 @@ void SHARED_FN(int param_1)
     int wid;
     int col;
 
-    p = ((Unkstruct_80126B58 *)param_1)->unk20.h;
-    ang = *(unsigned short *)(param_1 + 0x2c) + 0x40;
-    *(unsigned short *)(param_1 + 0x2c) = ang;
+    p = param_1->unk20.h;
+    ang = *(unsigned short *)((u8 *)param_1 + 0x2c) + 0x40;
+    *(unsigned short *)((u8 *)param_1 + 0x2c) = ang;
     v.unk0.v1.unk4 = rsin(ang) / 256;
     v.unk0.v1.unk2 = 0;
     v.unk0.v1.unk0 = 0;
     func_800139C8(p->unk10.w.unk12.s, &v, &v);
 
-    *(unsigned short *)(param_1 + 6) = *(unsigned short *)(param_1 + 0x12) + v.unk0.v1.unk0;
-    *(unsigned short *)(param_1 + 0xe) = *(unsigned short *)(param_1 + 0x1a) + v.unk0.v1.unk4;
-    *(unsigned short *)(param_1 + 0xa) = *(unsigned short *)(param_1 + 0xa) - *(unsigned short *)(param_1 + 0x30);
-    siz = *(unsigned short *)(param_1 + 0x2e) + 0x10;
-    *(unsigned short *)(param_1 + 0x2e) = siz;
+    *(unsigned short *)((u8 *)param_1 + 6) = *(unsigned short *)((u8 *)param_1 + 0x12) + v.unk0.v1.unk0;
+    *(unsigned short *)((u8 *)param_1 + 0xe) = *(unsigned short *)((u8 *)param_1 + 0x1a) + v.unk0.v1.unk4;
+    *(unsigned short *)((u8 *)param_1 + 0xa) = *(unsigned short *)((u8 *)param_1 + 0xa) - *(unsigned short *)((u8 *)param_1 + 0x30);
+    siz = *(unsigned short *)((u8 *)param_1 + 0x2e) + 0x10;
+    *(unsigned short *)((u8 *)param_1 + 0x2e) = siz;
 
     wid = *(unsigned short *)((u8 *)p + 0x1a) + siz;
     *(unsigned short *)((u8 *)p + 0x1a) = wid;
@@ -45,6 +45,6 @@ void SHARED_FN(int param_1)
     *(unsigned char *)((u8 *)p + 0x24) = col;
 
     if (guess_TickWaitTimer_2(param_1) != 0) {
-        ((void (*)(int))func_801292C8)(param_1);
+        ((void (*)(void *))func_801292C8)(param_1);
     }
 }

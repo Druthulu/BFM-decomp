@@ -3069,7 +3069,7 @@ void func_8017E2D0(void) {
     extern s32 D_80184FA8[];
     extern s32 D_80184FBC[];
     extern void func_8013C0F8(s32 a0);
-    extern void func_8017CD9C(s32 a0);
+    extern void func_8017CD9C(Unkstruct_8017CA80 *a0);
     extern void func_8017CDF0(s32 a0, s32 a1, s32 a2);
 
     s32 i;

@@ -7224,7 +7224,7 @@ extern u8  D_8018CD3C[];
 
 extern void func_8013B598(s32 a0, u16 *a1);
 extern void func_8013C0F8(s32 a0);
-extern void func_8017F498(s32 a0);
+extern void func_8017F498(Unkstruct_8017CA80 *a0);
 extern void func_8017F510(s32 arg0, s32 arg1, s32 arg2);
 extern s32  guess_TestGameFlag(s32 arg);
 extern void func_8013C9C4(void *a0);
