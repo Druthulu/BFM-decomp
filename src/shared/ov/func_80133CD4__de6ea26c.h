@@ -3,7 +3,7 @@
 s32 func_80133CD4(arg0, cmd, base, arr)
     s16 arg0;
     s16 *cmd;
-    s16 *base;
+    SVECTOR *base;
     s32 *arr;
 {
 

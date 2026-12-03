@@ -575,7 +575,7 @@ extern void func_801336E8(void *a0, int a1, int a2);
 extern void guess_RelocateHeaderOffsets(s32);
 extern void func_8013373C(s16 arg0);
 extern s32 func_80133784(s32 arg0, void *arg1, s32 arg2);
-extern s32 func_80133CD4(int arg0, s16 * cmd, s16 * base, s32 * arr);
+extern s32 func_80133CD4(int arg0, s16 * cmd, SVECTOR *base, s32 * arr);
 extern s32 guess_PlaneDistBelowLimit(s16 *a0, s16 *a1, s32 a2, s16 *a3);
 extern s32 func_801343C4(s32 angle, Unkstruct_801343C4 *p1, Unkstruct_801343C4 *p2);
 extern s32 func_80134510(s32 param);
