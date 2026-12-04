@@ -172,7 +172,7 @@
     },
     "templates/pa.json.template": {
       "base": null,
-      "sha": "2bd9cbc2495cc3317af6d0440733adfb5195d5a7e48769f2e170e1c9f7fd7c5f",
+      "sha": "5b5f7f01cb773a545df3fd5d114117a90c19adb83c98f1f52caf7ae7e64a1a7a",
       "user": null
     },
     "templates/phase-ends-README.md": {
@@ -267,7 +267,7 @@
     },
     "tools/pa3_update.py": {
       "base": null,
-      "sha": "2fc4d4fb1eaedd82f3f0c16c45d32e03c41dd1abb22e37bdd3ffde84053cf648",
+      "sha": "93dee1da923d94a614b611fbf292f0219ff1f71e367cc5f1dcb8d6ae30d6e6c0",
       "user": null
     },
     "tools/pa_bugreport.py": {
@@ -342,9 +342,9 @@
     }
   },
   "format": 1,
-  "git": "2af5af06",
-  "installed": "2026-12-04T03:16:03Z",
+  "git": "22ebc6d6",
+  "installed": "2026-12-04T22:32:09Z",
   "package": null,
-  "phase": "3.35.3",
-  "upstream_version": "3.35.3"
+  "phase": "3.36",
+  "upstream_version": "3.36.1"
 }
