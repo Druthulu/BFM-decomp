@@ -168,14 +168,16 @@ LOCK_STALE_S = 20 * 60
 
 
 def _record(root):
-    """The project record's phase and git (``.claude/pa3-managed.json``), for "from X to Y"."""
+    """The project record's version and git (``.claude/pa3-managed.json``), for "from X to Y". 3.36.2: the installed
+    package's version (``upstream_version``) first; ``phase`` is the changelog's newest heading, "3.36" under 3.36.1,
+    and the mod compares this with the installed VERSION."""
     try:
         with open(os.path.join(root, ".claude", "pa3-managed.json"), encoding="utf-8") as fh:
             rec = json.load(fh)
     except (OSError, ValueError):
         rec = None
     rec = rec if isinstance(rec, dict) else {}
-    return {"phase": str(rec.get("phase") or rec.get("upstream_version") or ""), "git": str(rec.get("git") or "")}
+    return {"phase": str(rec.get("upstream_version") or rec.get("phase") or ""), "git": str(rec.get("git") or "")}
 
 
 def _take_lock(lock):
