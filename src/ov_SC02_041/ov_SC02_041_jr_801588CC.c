@@ -594,14 +594,14 @@ extern s32 func_8014E790(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2);
 extern s32 func_8014E790(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2);
 extern s32 func_8014E83C(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2);
 extern s32 func_8014E934(s32 _arg0);
-extern s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, void * a2, s32 _arg3);
+extern s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3);
 extern s32 func_8014E98C(Unkstruct_80126B58 *a0);
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHitFlags
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
-extern s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, void * a2, s32 _arg3);
+extern s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3);
 extern s32 func_8014ED80(SubED80 *a0);
 extern int D_801B7E58;
 extern s32 func_8014ED28(s32 _arg0);
