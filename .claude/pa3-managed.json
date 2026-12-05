@@ -267,7 +267,7 @@
     },
     "tools/pa3_update.py": {
       "base": null,
-      "sha": "53e4c141fff7caf429a7d664dd2457cd29e1506da5e0268cd16bc01336b3a6f7",
+      "sha": "122adf6bf09e97d90fdbe6c8e1cfd7a5abe22dc42e82fc58b07d91246aedf47b",
       "user": null
     },
     "tools/pa_bugreport.py": {
@@ -342,9 +342,9 @@
     }
   },
   "format": 1,
-  "git": "59615d5d",
-  "installed": "2026-12-05T00:33:05Z",
+  "git": "c5fd0dc0",
+  "installed": "2026-12-05T04:48:42Z",
   "package": null,
-  "phase": "3.36.3",
-  "upstream_version": "3.36.3"
+  "phase": "3.36.4",
+  "upstream_version": "3.36.4"
 }
