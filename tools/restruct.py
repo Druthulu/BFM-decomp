@@ -9335,7 +9335,9 @@ def t_const_subscripts(raw, masked, s0, s1, base, dt):
 
 def t_const_fold(x):
     """(pure, T22.c19 GOTH a) The value of a constant subscript `k`, `k1 / k2`, `k1 * k2 + k3` (C integer arithmetic on non-negative
-    literals, `/` exact or truncating as C), else None (negative, a division by 0)."""
+    literals, `/` exact or truncating as C), else None (negative, a division by 0, not a constant expression: `i`, `i + 1`)."""
+    if not re.fullmatch(r"\s*(?:0x[0-9A-Fa-f]+|\d+)(?:\s*[-+*/]\s*(?:0x[0-9A-Fa-f]+|\d+))*\s*", x):   # T22 a14: t_gadd_view passes any subscript
+        return None
     toks = re.findall(r"0x[0-9A-Fa-f]+|\d+|[-+*/]", x)
     vals, ops = [int(toks[0], 0)], []
     for op, v in zip(toks[1::2], toks[2::2]):
@@ -9693,17 +9695,32 @@ def t_decl_reach(fn, i, T, old, tu, files, log):
     """(T22.c19, GD) A named definition's parameter-i retype to `T *` in `tu`: every other prototype of fn in the files of its binaries
     that signature_change does not rewrite (an asm-label alias `R aF…(…) __asm__("fn")`, a `fn_x(…) __asm__("fn")` in a .c; by name in
     a file signature_change skipped) -> slot i respelled by t_respell_decl_param (where it reads a word or `old`). Files reaching a binary
-    outside the definition's are left (G41: there fn may be another body). Returns files with those added."""
+    outside the definition's are left (G41: there fn may be another body). Returns files with those added. T22.c28 (GDX, names are
+    per binary): such a file is respelled when each of its other binaries has no body of fn and links fn to the definition's single
+    address (t_sym_addr); one needing that respell while another binary's body of fn shares the file -> SystemExit `GDX: …`."""
     w = walk()
     bins_of = lambda r: ({a_ for t in t_includers(w).get(r, []) if t.count("/") >= 2 for a_ in (w["tu_aliases"].get(t) or (t.split("/")[1],))}
                          if r.startswith("src/shared/") else set(w["tu_aliases"].get(r, ())))
     db = bins_of(tu)
     olds = {re.sub(r"\s*\*\s*", "*", _sig_key("void", old)[1][0])} if old else set()
     left, n = [], 0
+    own = None                                                          # T22.c28 (GDX): the binaries with another body of fn
     for rel in sorted(set(t_extern_files(fn)) | set(t_extern_files("@asm:" + fn)) | {tu}):
         rb = bins_of(rel) if rel != tu else db                         # the definition's TU: its own aliases too
-        if not rb or not db or not rb <= db:
+        if not rb or not db:
             continue
+        if not rb <= db:
+            if own is None:
+                _, by_name, defs = t_name_index()
+                own = {b for r in sorted(set(defs.get(fn, ())) | set(by_name.get(fn, ()))) if r != tu for b in bins_of(r)}
+                da = {t_link_addr(b, fn) for b in db} - {None}
+            ex = rb - db
+            linked = {b for b in ex if b not in own and len(da) == 1 and t_link_addr(b, fn) in da}
+            if linked and ex & own:
+                raise SystemExit(f"GDX: {rel} declares {fn} for {sorted(linked)[0]} (linked to the definition) and "
+                                 f"{sorted(ex & own)[0]} (its own body)")
+            if linked != ex:
+                continue
         text = files.get(rel)
         if text is None:
             try:
@@ -10302,6 +10319,102 @@ def t_kept_text(raw, masked, e, base_expr, macro=True):
     return rx.sub("(u8 *)" + base_expr, orig, count=1)
 
 
+T_GADD_FORMS = (("P", tc.FORM_P), ("I", tc.FORM_I), ("X", tc.FORM_X), ("M", tc.FORM_M))   # T22.c27: the ratchet's raw forms
+_T_GADD2 = False              # T22.c27 (GADD): the second attempt (t_gadd) — t_hook_global spells the old element views on the new type
+
+
+def t_gadd_delta(old, new):
+    """(pure, T22.c27, GADD) {form: net count change} of the raw cast forms P / I / X / M (type_census FORM_*, the ratchet's casts_*)
+    over the changed lines of one file, old -> new."""
+    a, b = old.split("\n"), new.split("\n")
+    if len(a) == len(b):
+        hunks = [(a[i], b[i]) for i in range(len(a)) if a[i] != b[i]]
+    else:
+        hunks = [("\n".join(a[i1:i2]), "\n".join(b[j1:j2]))
+                 for op, i1, i2, j1, j2 in difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if op != "equal"]
+    d = collections.Counter()
+    for o, n in hunks:
+        for f, rx in T_GADD_FORMS:
+            d[f] += len(rx.findall(n)) - len(rx.findall(o))
+    return {f: v for f, v in d.items() if v}
+
+
+def t_gadd_fmt(d):
+    return " ".join(f"{f}{v:+d}" for f, v in sorted(d.items()))
+
+
+def t_gadd(P, replan):
+    """(T22.c27, GADD) A plan whose unit adds raw casts (a form P / I / X / M count rising over the unit's files, e.g. `*(T *)X` ->
+    `*(T *)((u8 *)X)`, `X[k]` -> `*(s32 *)((u8 *)X + k)`) is not IDENTICAL-typed: the batch's ratchet would refuse it. A global key gets a
+    second attempt (`replan()` under _T_GADD2: t_gadd_view's spellings); a plan still adding casts -> pending `GADD: <n> raw casts added`.
+    Called inside the plan's overlay (the old texts read through it)."""
+    global _T_GADD2
+
+    def added(Q):
+        tot = collections.Counter()
+        for rel, new in (Q["files"] if not Q["blocked"] else {}).items():
+            try:
+                old = (REPO / rel).read_text(errors="surrogateescape")
+            except OSError:
+                old = ""
+            tot.update(t_gadd_delta(old, new))
+        return {f: v for f, v in tot.items() if v}
+    d = added(P)
+    if not any(v > 0 for v in d.values()):
+        return P
+    if P.get("kind") == "global":
+        _T_GADD2 = True
+        try:
+            Q = replan()
+        finally:
+            _T_GADD2 = False
+        d2 = added(Q)
+        if not Q["blocked"] and Q["files"] and not any(v > 0 for v in d2.values()):
+            Q["log"].append(f"GADD: the first spelling added raw casts ({t_gadd_fmt(d)}); second attempt on the new type ({t_gadd_fmt(d2) or 'net 0'})")
+            return Q
+    P["pending"].append(f"GADD: {sum(v for v in d.values() if v > 0)} raw casts added ({t_gadd_fmt(d)})")
+    P["blocked"] = True
+    return P
+
+
+def t_gadd_view(masked, q, e, name, arrays, T, fm, gptr):
+    """(T22.c27, GADD second attempt) A use masked[q:e] of global `name` whose declaration `E name<dims>` became T (arrays = (E, new
+    dims); "" = one T object, or with gptr its pointer word) spelled without the old element view `((E *)[&]name)`: the whole operand of
+    a cast `(U *)name` -> `(U *)name` / `(U *)&name` (the same address); a constant element `((E *)&name)[k]` -> `(E)name` (gptr, k 0, a
+    read: the word's value) or the member of T (one object / element k * sizeof E / sizeof T) at its byte offset of E's width and sign;
+    else None (the view stays). Returns the edit (pos, end, text)."""
+    E, dims = arrays
+    after = masked[e:e + 200]
+    cm = T_CAST_RX.search(masked[max(0, q - 120):q])
+    if (cm and (cm.group(2) or _t_is_type(sl._norm_type(cm.group(1)))) and cm.group(1) not in T_NOT_TYPES
+            and not re.match(r"\s*(\[|\(|\.|->|\+\+|--)", after)):
+        return (q, e, name if dims else "&" + name)
+    mb = re.match(r"\s*\[", after)
+    if not mb:
+        return None
+    j, dep = e + mb.end() - 1, 0
+    for z in range(j, min(len(masked), j + 200)):
+        dep += {"[": 1, "]": -1}.get(masked[z], 0)
+        if dep == 0:
+            break
+    else:
+        return None
+    k = t_const_fold(masked[j + 1:z].strip())
+    sc_ = sl.scalar_of(E)
+    if k is None or not sc_ or re.search(r"(\+\+|--)\s*$", masked[max(0, q - 8):q]):
+        return None
+    store = bool(re.match(r"\s*(=(?!=)|[-+*/%&|^]=|<<=|>>=|\+\+|--)", masked[z + 1:z + 8]))
+    if gptr and not dims:
+        return (q, z + 1, f"(({E}){name})") if k == 0 and E in T_WORD_INTS and not store else None
+    o = k * sc_[0]
+    st = t_sizeof(T) if dims else None
+    if dims and not st:
+        return None
+    off, pre = (o % st, f"{name}[{o // st}].") if dims else (o, f"{name}.")
+    p_ = t_word_leaf(T, fm, dict(off=off, width=sc_[0], sign=sc_[1], access="store" if store else "load", ctype=E))
+    return (q, z + 1, pre + p_) if p_ else None
+
+
 # ---- T15.c2: the kinds global / field / ret-of (T_KIND_HOOKS) --------------------------------------------------------------------------
 T_SYMS_OVERRIDE = None        # the selftest: {binary: {name: address}} in place of the linked ELFs' symtabs
 T_ELF_MAIN = "build/us/SLUS_007.26.elf"
@@ -10332,6 +10445,26 @@ def t_sym_addr(b, name):
                         tab.setdefault(m.group(1), int(m.group(2), 16))
         _t_syms[b] = tab
     return _t_syms[b].get(name)
+
+
+_t_undef = {}
+
+
+def t_link_addr(b, name):
+    """(T22.c28, GDX) The address binary b links `name` to: t_sym_addr, else the linker's undefined-symbol file splat wrote for b
+    (build/<b>/undefined_funcs_auto.txt, undefined_syms_auto.txt: an md overlay has no linked ELF). None: b does not link it."""
+    a = t_sym_addr(b, name)
+    if a is not None or T_SYMS_OVERRIDE is not None:
+        return a
+    if b not in _t_undef:
+        tab = {}
+        for f in ("undefined_funcs_auto.txt", "undefined_syms_auto.txt"):
+            fp = REPO / "build" / b / f
+            if fp.exists():
+                for m in re.finditer(r"(?m)^\s*(\w+)\s*=\s*0x([0-9A-Fa-f]+)\s*;", fp.read_text(errors="replace")):
+                    tab.setdefault(m.group(1), int(m.group(2), 16))
+        _t_undef[b] = tab
+    return _t_undef[b].get(name)
 
 
 def t_resident_at(a):
@@ -10724,7 +10857,8 @@ def t_hook_global(ctx):
                     elif canon_alias(arrays[0]) == T and arrays[1]:             # T22.c23: an array of T already: its value kept
                         continue
                     elif not re.search(r"(?<!&)&\s*$", masked[max(0, q - 4):q]):   # `&D_x`: the same address
-                        ne.append((q, m.end(), f"(({arrays[0]} *){'&' if not arrays[1] else ''}{name})"))
+                        g2 = t_gadd_view(masked, q, m.end(), name, arrays, T, fm, gptr) if _T_GADD2 else None   # T22.c28 (GADD)
+                        ne.append(g2 or (q, m.end(), f"(({arrays[0]} *){'&' if not arrays[1] else ''}{name})"))
                 pend += _t_at(npend, rel)
                 other[rel] += ne
                 for e in sed:
@@ -11955,6 +12089,7 @@ def type_sources(keys, write=False, label="T", override=None, base=None, written
     for key in keys:
         with t_overlay(base):
             P = t_plan(key, _T_KEY_TYPE.get(key, override), allkeys or keys)   # T22.c9: a batch line's own --type
+            P = t_gadd(P, lambda: t_plan(key, _T_KEY_TYPE.get(key, override), allkeys or keys))   # T22.c28 (GADD)
         if base and P.get("_compose"):
             P["_compose"] = (lambda f: lambda sub, macro=True: _t_in_overlay(base, f, sub, macro))(P["_compose"])
         if P["blocked"]:
@@ -12301,6 +12436,7 @@ def _t_plan_job(a):
     for key in keys:
         with t_overlay(acc):
             P = t_plan(key, _T_KEY_TYPE.get(key, override), allkeys)
+            P = t_gadd(P, lambda: t_plan(key, _T_KEY_TYPE.get(key, override), allkeys))   # T22.c28 (GADD)
         if P["blocked"]:
             P["files"] = {}                                           # blocked: nothing is edited (as type_sources)
         acc.update(P["files"])
@@ -13640,6 +13776,7 @@ def type_selftest(ok):
         Go, Gc, Gcn = t_plan(f"{c19o}:ft_go:a0"), t_plan(f"{c19o}:ft_gc:s1"), t_plan(f"{c19o}:ft_gcn:s1")
         ok("T T22.c19 GOTH (a): a constant-expression subscript `b[0x4 / 4]` folds to a raw site at k * sizeof E",
            t_const_fold("0x44 / 4") == 0x11 and t_const_fold("2 * 3 + 1") == 7 and t_const_fold("1 - 2") is None
+           and t_const_fold("i") is None and t_const_fold("i + 1") is None and t_const_fold("") is None
            and not Go["blocked"] and "void ft_go(TTyp_W *a0) {\n    a0->x4 |= 2;\n    a0->x2 = 1;\n}" in Go["files"].get(c19o, ""),
            str(Go["pending"]) + Go["files"].get(c19o, "")[:300])
         ok("T T22.c19 GCOPY: a param-copy with no type of its own takes its param's declared `S *` (its word cast dropped); an untyped "
@@ -13745,23 +13882,38 @@ def type_selftest(ok):
                "ov/c26p2.c": "#include \"common.h\"\nextern s32 D_801900A0[];\n\nvoid ft_gp5(void) {\n    s32 *p;\n    p = D_801900A0[0];\n    p[1] = 3;\n}\n",
                "ov/c26c.c": "#include \"common.h\"\nextern s32 D_801900B0;\n\nvoid ft_gc(void) {\n    ((TTyp_W *)D_801900B0)->x2 = 1;\n}\n",
                "ov/c26c2.c": "#include \"common.h\"\nextern u8 D_801900B0[];\n\nvoid ft_gc2(void) {\n    ((TTyp_W *)D_801900B0)->x4 = 2;\n}\n",
+               "ov/c28g.c": "#include \"common.h\"\nextern u8 D_801900C0[];\n\nvoid ft_ga(void) {\n    ((TTyp_W *)D_801900C0)->x2 = 1;\n"
+                            "    *(s32 *)D_801900C0 = 5;\n    ft_take(((u8 *)D_801900C0)[4]);\n    ft_take(D_801900C0 + 2);\n}\n",   # T22.c28 (GADD)
+               "ov/c28q.c": "#include \"common.h\"\n\nvoid ft_gq(s32 *a0) {\n    ((TTyp_W *)a0)->x2 = 1;\n    ft_take(a0[0x20 / 4]);\n}\n",
+               "ov/c28d.c": "#include \"common.h\"\n\nvoid ft_dx(void *a0) {\n    ((TTyp_W *)a0)->x2 = 1;\n}\n\n"   # T22.c28 (GDX)
+                            "void ft_dy(void *a0) {\n    ((TTyp_W *)a0)->x4 = 2;\n}\n",
+               "md/c28m.c": "#include \"common.h\"\nextern void ft_dx(void *a0);\nextern void ft_dy(void *a0);\n\nvoid ft_mx(void) {\n"
+                            "    ft_dx(0);\n    ft_dy(0);\n}\n",
+               "md/c28o.c": "#include \"common.h\"\nextern void ft_dx(void *a0);\n\nvoid ft_mo(void) {\n    ft_dx(0);\n}\n",
+               "md/c28y.c": "#include \"common.h\"\nextern void ft_dy(void *a0);\n\nvoid ft_my(void) {\n    ft_dy(0);\n}\n",
+               "md/c28b.c": "#include \"common.h\"\n\nvoid ft_dy(s32 a0) {\n}\n",
                "ov/c23m.c": "#include \"common.h\"\n#define OTE23 ((TTyp_W *)(D_tbl23 + 0x10))\n\nvoid ft_m(void) {\n    OTE23->x2 = 1;\n}\n\n"
                             "void ft_ag(void) {\n    struct { s16 xy[2]; s32 f; } out;\n    *(s32 *)out.xy = 1;\n}\n\n"
                             "void ft_sh(s32 a0) {\n    s32 p = a0 | 0x80000000;\n    *(s16 *)(p + 4) = 1;\n    if (a0 != 0) {\n        s16 *p;\n"
                             "        p = (s16 *)ft_mk19();\n    }\n}\n"}
         (dirp / "shared" / "ov").mkdir(parents=True, exist_ok=True)
         (dirp / "ov3").mkdir(parents=True, exist_ok=True)
+        (dirp / "md").mkdir(parents=True, exist_ok=True)                 # T22.c28 (GDX)
         g23 = {}
         for k, txt in G23.items():
             (dirp / k).write_text(txt)
             g23[k] = (dirp / k).relative_to(REPO).as_posix()
         res_23 = dict(res_22, **{g23[k]: tc.walk_file(v, g23[k]) for k, v in G23.items()})
-        bins23 = {g23["shared/ov/c23s.c"]: ("ovA",), g23["ov/c23a.c"]: ("ovA",), g23["ov3/c23b.c"]: ("ovB",), g23["ov/c23d.c"]: ("ovA", "ovB")}
+        bins23 = {g23["shared/ov/c23s.c"]: ("ovA",), g23["ov/c23a.c"]: ("ovA",), g23["ov3/c23b.c"]: ("ovB",), g23["ov/c23d.c"]: ("ovA", "ovB"),
+                  g23["ov/c28d.c"]: ("ovG",), g23["md/c28m.c"]: ("mdA",), g23["md/c28o.c"]: ("mdC",), g23["md/c28y.c"]: ("mdA", "mdB"),
+                  g23["md/c28b.c"]: ("mdB",)}                            # T22.c28 (GDX)
         _walk = dict(results=res_23, tu_aliases={r_: bins23.get(r_, ("ftbin",)) for r_ in res_23 if r_.endswith(".c")})
         _t_inc = (_walk["tu_aliases"], {g19["ov/c19t.h"]: {g19["ov/c19ti.c"]}})
         ov23 = {"D_80190000": 0x80190000, "D_80190010": 0x80190010}
         T_SYMS_OVERRIDE = dict(T_SYMS_OVERRIDE, ovA=ov23, ovB=ov23, ftbin=dict(T_SYMS_OVERRIDE["ftbin"], **{f"D_801900{k:X}0": 0x80190000 + k * 0x10
-                                                                                                         for k in range(2, 12)}))   # T22.c26: was range(2, 9)
+                                                                                                         for k in range(2, 13)}),   # T22.c28: was range(2, 12)
+                               ovG=dict(ft_dx=0x80190100, ft_dy=0x80190110), mdA=dict(ft_dx=0x80190100, ft_dy=0x80190110),
+                               mdB=dict(ft_dy=0x801A0000), mdC=dict(ft_dx=0x80190180))   # T22.c28 (GDX): mdA links ovG's bodies
         kw, kf = _t_walls, _t_fnptrs
         try:
             f23 = lambda P_, k: P_["files"].get(g23[k], G23[k])
@@ -13821,6 +13973,27 @@ def type_selftest(ok):
                and "extern TTyp_W D_80190040[];\n\nvoid ft_ge2(void) {\n    D_80190040->x4 = 1;\n" in f23(Ge, "ov/c23e2.c")
                and "extern TTyp_W D_80190040[];\n\nvoid ft_ge3(void) {\n    ft_take(((u16 *)D_80190040) + 1);\n" in f23(Ge, "ov/c23e3.c"),
                str(Ge["pending"]) + str(Ge["log"]) + f23(Ge, "ov/c23e.c")[-200:] + f23(Ge, "ov/c23e3.c")[-120:])
+            c28g, c28q = g23["ov/c28g.c"], g23["ov/c28q.c"]             # T22.c28 (GADD)
+            rp = lambda k_, t_=None: (lambda: t_plan(k_, t_))
+            Ga1 = t_plan("&D_801900C0@ftbin", "TTyp_W")
+            Ga = t_gadd(t_plan("&D_801900C0@ftbin", "TTyp_W"), rp("&D_801900C0@ftbin", "TTyp_W"))
+            Gq = t_gadd(t_plan(f"{c28q}:ft_gq:a0"), rp(f"{c28q}:ft_gq:a0"))
+            fga1, fga = Ga1["files"].get(c28g, ""), Ga["files"].get(c28g, "")
+            ok("T T22.c28 GADD: a plan whose write adds raw casts (the array path's `*(s32 *)((u8 *)X)`: I -> P) gets a second attempt "
+               "spelling the old element views on the new type (`*(s32 *)X`, net 0); a param key still adding (`a0[0x20 / 4]` -> P) pends GADD",
+               "    *(s32 *)((u8 *)D_801900C0) = 5;\n" in fga1 and t_gadd_delta(G23["ov/c28g.c"], fga1).get("P") == 1
+               and not Ga["blocked"] and "    D_801900C0->x2 = 1;\n    *(s32 *)D_801900C0 = 5;\n    ft_take(((u8 *)D_801900C0)[4]);\n" in fga
+               and not any(v > 0 for v in t_gadd_delta(G23["ov/c28g.c"], fga).values()) and any(x.startswith("GADD: ") for x in Ga["log"])
+               and Gq["blocked"] and Gq["pending"][-1] == "GADD: 1 raw casts added (P+1)",
+               str(Ga["pending"]) + str(Ga["log"][-2:]) + fga[-200:] + str(Gq["pending"]))
+            Dx, Dy = t_plan(f"{g23['ov/c28d.c']}:ft_dx:a0"), t_plan(f"{g23['ov/c28d.c']}:ft_dy:a0")   # T22.c28 (GDX)
+            fdx = Dx["files"].get(g23["md/c28m.c"], "")
+            ok("T T22.c28 GDX: a declaring file of another binary with no body of fn that links fn to the definition's address is respelled "
+               "(names are per binary); one linking another address is left; one shared with another binary's own body blocks GDX",
+               not Dx["blocked"] and "extern void ft_dx(TTyp_W *a0);\nextern void ft_dy(void *a0);\n" in fdx and g23["md/c28o.c"] not in Dx["files"]
+               and Dy["blocked"] and Dy["pending"] == [f"signature: GDX: {g23['md/c28y.c']} declares ft_dy for mdA (linked to the definition) "
+                                                       "and mdB (its own body)"],
+               str(Dx["pending"]) + str(sorted(Dx["files"])) + fdx + str(Dy["pending"]))
             Un, Et = t_plan("&D_80190050@ftbin", "TTyp_W"), t_plan("&D_80190060@ftbin", "TTyp_W")
             ok("T T22.c23 unsized / E == T: `E X[]` beside `E X[n]` takes its size (one T); an array of T already keeps its declaration "
                "and its plain uses",
