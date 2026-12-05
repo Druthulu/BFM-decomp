@@ -6,7 +6,7 @@ extern s32 D_80115200;
 void func_80163328(s32 arg0) {
     u32 i;
     s32 *table;
-    u16 *src;
+    SVECTOR *src;
     s32 *flags;
     i = 0;
     table = &D_80115100;
@@ -19,7 +19,7 @@ void func_80163328(s32 arg0) {
             *(s16 *)((u8 *)*table + 0x82) = 0;
         }
         table += 1;
-        src += 4;
+        src += 1;
         i += 1;
         flags += 1;
     } while (i < 3);
