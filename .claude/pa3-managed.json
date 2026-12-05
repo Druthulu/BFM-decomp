@@ -197,7 +197,7 @@
     },
     "tools/_credit.py": {
       "base": null,
-      "sha": "086265ec8571afab94ed80f459ea93732e88bedd69627f38dddcb509c1603aee",
+      "sha": "0448df6e990c302b0c26f2325a6807a3e7bcc7f5beda4de3efccd269e4ed29aa",
       "user": null
     },
     "tools/_genplan.py": {
@@ -342,9 +342,9 @@
     }
   },
   "format": 1,
-  "git": "c5fd0dc0",
-  "installed": "2026-12-05T04:48:42Z",
+  "git": "e3db61e9",
+  "installed": "2026-12-05T06:04:10Z",
   "package": null,
-  "phase": "3.36.4",
-  "upstream_version": "3.36.4"
+  "phase": "3.36.5",
+  "upstream_version": "3.36.5"
 }
