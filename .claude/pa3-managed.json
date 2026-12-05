@@ -11,8 +11,8 @@
       "user": null
     },
     ".claude/agents/pa-claude.md": {
-      "base": "3.35.27",
-      "sha": "d7db191da1aa34ec0789c05ede5450b6a0c719bc4cbfab325049ce1f646c1d8a",
+      "base": "3.36.28",
+      "sha": "3efa473410a1c4ddeb16ba454c92bdc761ea0c4afe6d8b7669c2b1e3f2610e37",
       "user": null
     },
     ".claude/agents/pa-coder.md": {
@@ -21,8 +21,8 @@
       "user": null
     },
     ".claude/agents/pa-expert.md": {
-      "base": "3.35.14",
-      "sha": "a5e6a6778f39d4b0fa24cc49b97d9690f1b586c65b859bba5f79e0a9eb5327a0",
+      "base": "3.36.15",
+      "sha": "117922cf9166da189d2946862909cf7f3ae8695a1c578544efa205c195a5d8a2",
       "user": null
     },
     ".claude/agents/pa-planner.md": {
@@ -285,6 +285,11 @@
       "sha": "4925edd73774fb8c56d5f8b8e70396297f464d77803afc79b0f74fa36d339200",
       "user": null
     },
+    "tools/pa_park.py": {
+      "base": null,
+      "sha": "b2d5634c1a301020a75e2b595afe140088231032dbce7b363c0d6d29618b18c9",
+      "user": null
+    },
     "tools/phaseend_index.py": {
       "base": null,
       "sha": "3de4121b2ce0b669367c23be0a8da82f48e0d5e3cabadc7a84f303e47b997285",
@@ -342,9 +347,9 @@
     }
   },
   "format": 1,
-  "git": "c9721198",
-  "installed": "2026-12-05T08:49:43Z",
+  "git": "4b92aed9",
+  "installed": "2026-12-05T21:35:42Z",
   "package": null,
-  "phase": "3.36.6",
-  "upstream_version": "3.36.6"
+  "phase": "3.36.7",
+  "upstream_version": "3.36.7"
 }
