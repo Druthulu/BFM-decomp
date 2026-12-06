@@ -347,9 +347,9 @@
     }
   },
   "format": 1,
-  "git": "42dcb617",
-  "installed": "2026-12-06T01:51:28Z",
+  "git": "a23605f5",
+  "installed": "2026-12-06T02:10:58Z",
   "package": null,
-  "phase": "3.36.8",
-  "upstream_version": "3.36.8"
+  "phase": "3.36.9",
+  "upstream_version": "3.36.9"
 }
