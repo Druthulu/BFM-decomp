@@ -2,15 +2,15 @@
  * exemplar src/ov_SC02_011/ov_SC02_011_jr_8017AE2C.c:4122 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0
  * rank 2 src/shared/ov/func_8017CA34.h rejected by type_census --check */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
-    void *v1 = a0->blkDC.f.unkDC.p;
+    Unkstruct_8017D0D0_2 *v1 = a0->blkDC.f.unkDC.k;
     s16 v0;
 
-    if (((Unkstruct_8017D0D0_2 *)v1)->unk1 == 0) {
+    if (v1->unk1 == 0) {
         v0 = 1;
     } else {
         v0 = a0->extD.kcls_0dc7d970a3a5.unk108;
         if (v0 == 0) {
-            u16 arg = ((Unkstruct_8017D0D0_2 *)v1)->unk2;
+            u16 arg = v1->unk2;
             v0 = func_80128CFC(arg);
             a0->extD.kcls_0dc7d970a3a5.unk108 = v0;
         }

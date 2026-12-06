@@ -2,7 +2,7 @@
  * exemplar src/ov_SC05_007/ov_SC05_007_jr_8017BEBC.c:4133 · rank 1/4 by (raw casts + !FAKE markers, lowest address): casts 2, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *arg0) {
     s32 i;
-    s32 q;
+    Unkstruct_801202A0 *q;
     u16 sp10[3];
     u32 buf[2];
     s32 v;
@@ -18,7 +18,7 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
             sp10[2] = arg0->unkC.i.hi.u + (v >> 16);
             q = func_80143BDC(sp10);
             if (q != 0) {
-                ((Unkstruct_800B5BD8 *)*(s32 *)(q + 0xCC))->head.unk24.b.unk27.u = 0x5B;
+                q->unkCC.s->head.unk24.b.unk27.u = 0x5B;
             }
         }
         guess_RequestSound(0x521, 0);

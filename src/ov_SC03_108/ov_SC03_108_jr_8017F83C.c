@@ -308,7 +308,7 @@ extern void func_80149204(s32 *a0);
 extern void func_80149210(s32 a0, s32 a1);
 extern s32 func_80149284(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
-extern void func_80149290(s32 a0);
+extern void func_80149290(Unkstruct_80126B58 *a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
@@ -2753,7 +2753,7 @@ void func_8017F83C(s32 param_1)
     extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
     extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
     extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-    extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
+    extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
     extern void func_80131E00(s32 a0, s32 a1);
     extern u16 D_80126B96;
     extern s16 D_80126B9A;
@@ -2957,7 +2957,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 void func_8017FD64(s32 param_1)
 {
     extern s32 func_8012CBF4(s32 a0);
-    extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
+    extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 
     /* block-scope so it cannot collide with engine_types.h's SVECTOR_8016E7C8;
      * the 8-byte (vx,vy,vz,pad) shape is what puts `in` at 0x10(sp) and
@@ -3068,7 +3068,7 @@ void func_8017FFD0(s32 param_1)
     extern s32 func_8012CC1C(s32 a0, void *a1);
     extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
     extern void func_80131C78(Unkstruct_801202A0 *a0);
-    extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
+    extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
     extern void func_80131E00(s32 a0, s32 a1);
     extern s32 func_801809A0(void *arg0);
     extern s32 D_8019E704;
@@ -3252,7 +3252,7 @@ void func_801803E0(s32 param_1) {
     extern s32 func_8012CBA4(s32 a0);
     extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
     extern void func_80131C78(Unkstruct_801202A0 *a0);
-    extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
+    extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
     extern void func_80131E00(s32 a0, s32 a1);
     extern s32 D_8019E704;
 

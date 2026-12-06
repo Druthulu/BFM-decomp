@@ -313,7 +313,7 @@ extern void func_80149204(s32 *a0);
 extern void func_80149210(s32 a0, s32 a1);
 extern s32 func_80149284(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
-extern void func_80149290(s32 a0);
+extern void func_80149290(Unkstruct_80126B58 *a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
@@ -5200,7 +5200,7 @@ void func_8017F414(void *a0)
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
-extern s32 func_80143BDC(u16 *a0);
+extern Unkstruct_801202A0 *func_80143BDC(u16 *a0);
 extern void func_8017FE04(s32 a0);
 
 void func_8017F444(s32 param_1)
@@ -5235,12 +5235,12 @@ void func_8017F444(s32 param_1)
             sp10[1] = ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u - 0x38;
             sp10[2] = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u;
             {
-                s32 e;
+                Unkstruct_801202A0 *e;
                 s32 q;
 
                 e = func_80143BDC(sp10);
                 if (e != 0) {
-                    q = *(s32 *)(e + 0xCC);
+                    q = e->unkCC.val;
                     if (q != 0) {
                         *(s16 *)(q + 0x1A) = 0x5000;
                         *(s16 *)(q + 0x18) = 0x5000;
@@ -5528,7 +5528,7 @@ void func_8017FB40(s32 param_1)
 #include "common.h"
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 func_80143BDC(u16 *a0);
+extern Unkstruct_801202A0 *func_80143BDC(u16 *a0);
 extern void func_80130D48(s32 a0);
 extern void func_8018022C(s32 a0);
 extern s32 rsin(s32 a0);

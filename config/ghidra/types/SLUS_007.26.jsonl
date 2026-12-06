@@ -4437,6 +4437,7 @@
 {"k":"type","kind":"typedef","path":"/bfm/buf_80187DA4","base":"/bfm/S8012C658"}
 {"k":"type","kind":"typedef","path":"/bfm/buf_80189888","base":"/bfm/S8012C658"}
 {"k":"type","kind":"typedef","path":"/bfm/code","base":"/void *"}
+{"k":"type","kind":"typedef","path":"/bfm/copy00","base":"/bfm/Unkstruct_80126948"}
 {"k":"type","kind":"typedef","path":"/bfm/f32","base":"/float"}
 {"k":"type","kind":"typedef","path":"/bfm/f64","base":"/double"}
 {"k":"type","kind":"typedef","path":"/bfm/imgrect","base":"/bfm/Unkstruct_801343C4"}

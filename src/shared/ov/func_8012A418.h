@@ -3,16 +3,5 @@
 extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern BigCopy D_80114EE8;
 void func_8012A418(void) {
-    Blk16_956C *src;
-    Blk16_956C *dst;
-    Blk16_956C *end;
-    src = (Blk16_956C *)guess_g_ActiveCamera;
-    dst = &D_80114EE8;
-    end = src + 10;
-    do {
-        *dst = *src;
-        src++;
-        dst++;
-    } while (src != end);
-    *(s32 *)dst = *(s32 *)src;
+    D_80114EE8 = *(BigCopy *)guess_g_ActiveCamera; /* T22.c33: GCC's 0xA4 block move (was the 10 x Blk16_956C + 4 tail loop) */
 }

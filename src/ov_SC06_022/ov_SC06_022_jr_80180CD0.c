@@ -304,7 +304,7 @@ extern void func_80149204(s32 *a0);
 extern void func_80149210(s32 a0, s32 a1);
 extern s32 func_80149284(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
-extern void func_80149290(s32 a0);
+extern void func_80149290(Unkstruct_80126B58 *a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
@@ -3589,7 +3589,7 @@ void func_80181FA4(s32 param_1)
 
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
+extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32  func_801856F0(s32 a0);
 extern s32  func_8012BDBC(s32 a0, s32 a1);
 extern s32  guess_DistSqToPlayer(s32 a0);
@@ -3601,7 +3601,7 @@ void func_80181FE4(s32 p)
     extern u16  guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     extern s32  D_801E1FB0;
     s32 s1;
-    s32 e;
+    Unkstruct_801202A0 *e;
 
     ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->head.unk10.w.unk12.u += guess_TurnStepToTarget(p, 8);
     guess_SetForwardVelocity(p, 0xFFF90000);
@@ -3609,8 +3609,8 @@ void func_80181FE4(s32 p)
     if ((u32)guess_g_FrameCounter % 10 == 0) {
         e = guess_SpawnActorType1C(p, 0);
         if (e != 0) {
-            *(s16 *)(*(s32 *)(e + 0xCC) + 0x18) = 0x5000;
-            *(s16 *)(*(s32 *)(e + 0xCC) + 0x1A) = 0x5000;
+            *(s16 *)(e->unkCC.val + 0x18) = 0x5000;
+            *(s16 *)(e->unkCC.val + 0x1A) = 0x5000;
         }
     }
 
@@ -3787,7 +3787,7 @@ void func_801823B0(s32 p)
 
 extern s32  func_801851C4(s32 a0, s32 a1);
 extern s32  func_801856F0(s32 a0);
-extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
+extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_80187EF4(s32 arg0, u16 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 
@@ -3796,7 +3796,7 @@ void func_80182404(s32 p)
 
     extern u16  D_80126B96;
     extern u16  guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-    s32 e;
+    Unkstruct_801202A0 *e;
 
     if (func_801851C4(p, 0x64) == 1) {
         D_80126B96 = 4;
@@ -3809,8 +3809,8 @@ void func_80182404(s32 p)
     if ((u32)guess_g_FrameCounter % 6 == 0) {
         e = guess_SpawnActorType1C(p, 0);
         if (e != 0) {
-            ((Unkstruct_800B5BD8 *)*(s32 *)(e + 0xCC))->head.unk18.w.unk18.u = 0x5000;
-            ((Unkstruct_800B5BD8 *)*(s32 *)(e + 0xCC))->head.unk18.w.unk1A.u = 0x5000;
+            e->unkCC.s->head.unk18.w.unk18.u = 0x5000;
+            e->unkCC.s->head.unk18.w.unk1A.u = 0x5000;
         }
     }
 

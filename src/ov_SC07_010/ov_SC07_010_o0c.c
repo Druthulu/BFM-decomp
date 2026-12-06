@@ -381,8 +381,8 @@ extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_Box
 extern void func_801439FC(Unkstruct_801202A0 *a0);
 extern void func_80143B30(void *a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
-extern s32 func_80143BDC(u16 *a0);
+extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
+extern Unkstruct_801202A0 *func_80143BDC(u16 *a0);
 extern void func_80143C38(void *a0);
 extern s32 func_80143C74(s32 a0, s32 a1);
 extern void func_80143C98(void *a0);

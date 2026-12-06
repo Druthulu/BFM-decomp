@@ -969,11 +969,11 @@ void func_80184918(s32 arg0, s32 arg1) {
 }
 
 
-extern s32 func_80143BDC(u16 *a0);
+extern Unkstruct_801202A0 *func_80143BDC(u16 *a0);
 
 void func_80184964(s32 a0) {
     u16 pos[3];
-    s32 hit;
+    Unkstruct_801202A0 *hit;
     u32 ptr;
 
     pos[0] = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
@@ -984,7 +984,7 @@ void func_80184964(s32 a0) {
     func_80143BDC(pos);
     hit = func_80143BDC(pos);
     if (hit != 0) {
-        ptr = CAST_SIGN(u32, hit, 0xCC);
+        ptr = CAST_SIGN(u32, (u8 *)hit, 0xCC);
         ((Unkstruct_800B5BD8 *)ptr)->head.unk18.w.unk1A.s = 0x6000;
         ((Unkstruct_800B5BD8 *)ptr)->head.unk18.w.unk18.s = 0x6000;
     }
@@ -3992,7 +3992,7 @@ extern s32 func_8012CBA4(s32 a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern s32 func_80188250(s32 a0);
-extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
+extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void Square0(s32 *a0, s32 *a1);
 extern s32  guess_DistSqToPlayer(s32 a0);
 extern s32  rand(void);

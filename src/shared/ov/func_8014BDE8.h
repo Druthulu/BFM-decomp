@@ -18,6 +18,6 @@ void func_8014BDE8(s32 a0) {
     sp10 = *(Blk8_80133CD4 *)((u8 *)s0 + 0x98);
     guess_CopyVec3HighHalves((u8 *)s0 + 4, (s32 *)sp18);
     sp18[1] = 0;
-    *(s16 *)((s32)&sp10 + 0x2) = 0;
+    sp10.vy = 0;
     func_80029ED4((func_80013294(&sp10, sp18) << 16) >> 16);
 }

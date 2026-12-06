@@ -313,7 +313,7 @@ extern void func_80149204(s32 *a0);
 extern void func_80149210(s32 a0, s32 a1);
 extern s32 func_80149284(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
-extern void func_80149290(s32 a0);
+extern void func_80149290(Unkstruct_80126B58 *a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
@@ -5250,7 +5250,7 @@ s32 aF801848DC(void *a0) __asm__("func_8018170C");
 
 /* func_80181790 — 76 instructions */
 
-extern s32 func_80181934(s32 arg0);
+extern s32 func_80181934(Unkstruct_801202A0 *arg0);
 
 s32 func_80181790(s32 a0) {
     extern s32 aD_801C43B0[] __asm__("D_801C43B0"); /* one-word view without a struct cast (T18.c20, was E4) */

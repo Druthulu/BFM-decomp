@@ -3,9 +3,9 @@
  * rank 2 src/ov_SC04_015/ov_SC04_015_jr_801820DC.c:4363 rejected by type_census --check
  * rank 3 src/ov_SC05_017/ov_SC05_017_jr_80188B1C.c:4676 rejected by type_census --check
  * rank 4 src/ov_SC04_018/ov_SC04_018_jr_80188E1C.c:4787 rejected by type_census --check */
-void SHARED_FN(s32 arg0)
+void SHARED_FN(Unkstruct_801202A0 *arg0)
 {
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     extern s32 rsin(s32 a0);
-    ((RenderHead *)*(s32 *)(arg0 + 0x20))->unk10.w.unk10.s = (u32)rsin(guess_g_FrameCounter * 48) >> 5;
+    arg0->unk20.h->unk10.w.unk10.s = (u32)rsin(guess_g_FrameCounter * 48) >> 5;
 }

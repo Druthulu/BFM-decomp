@@ -462,7 +462,7 @@ extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_CallActorEventHandler(int);
 extern void func_8012F968(Unkstruct_801202A0 *param_1);
 extern void func_801319E0(Unkstruct_801202A0 *arg0);
-extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
+extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void func_8012FB54(s32 a0);
 extern void func_8012FC30(Unkstruct_801202A0 *a0);
 extern void func_8012FCA4(int a0);
@@ -1053,8 +1053,8 @@ extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxH
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern void func_801439FC(Unkstruct_801202A0 *a0);
 extern void func_80143B30(Unkstruct_80126B58 *a0);
-extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
-extern s32 func_80143BDC(u16 *a0);
+extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
+extern Unkstruct_801202A0 *func_80143BDC(u16 *a0);
 extern void func_80143C38(Unkstruct_80126B58 *a0);
 extern s32 func_80143C74(s32 a0, s32 a1);
 extern void func_80143C98(Unkstruct_80126B58 *a0);

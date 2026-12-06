@@ -310,7 +310,7 @@ extern void func_80149204(s32 *a0);
 extern void func_80149210(s32 a0, s32 a1);
 extern s32 func_80149284(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
-extern void func_80149290(s32 a0);
+extern void func_80149290(Unkstruct_80126B58 *a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
@@ -2723,7 +2723,7 @@ extern void func_8017EBB8(void *a0);                                 /* def=('vo
 extern void func_8017F13C(void *a0);                                 /* defined later in TU: void func_8017F13C(void *a0) */
 extern void guess_RequestSound(s32 a0, s32 a1);                           /* TU spelling (law 2) */
 extern void func_8017EEFC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);   /* TU spelling (law 2) */
-extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);                           /* fleet ('s32',('s32','s32')) n=1704 */
+extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);                           /* fleet ('s32',('s32','s32')) n=1704 */
 extern s16 D_8019F720;
 extern s16 D_8019F718;
 extern u8  D_80196974;

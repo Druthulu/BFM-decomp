@@ -304,7 +304,7 @@ extern void func_80149204(s32 *a0);
 extern void func_80149210(s32 a0, s32 a1);
 extern s32 func_80149284(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
-extern void func_80149290(s32 a0);
+extern void func_80149290(Unkstruct_80126B58 *a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
@@ -2784,7 +2784,7 @@ extern s32  func_8012DBD0(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32  func_8012CBF4(s32 a0);
 extern s32  func_8012CBA4(s32 a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
+extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_80187EF4(s32 arg0, u16 arg1);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80131C78(Unkstruct_801202A0 *a0);
@@ -2793,7 +2793,7 @@ extern u8 D_801D4CC0[];
 
 void func_80184304(s32 a0) {
     s32 s1;
-    s32 p;
+    Unkstruct_801202A0 *p;
 
     if (CAST_SIGN(s16, a0, 0xA) >= 0x10) {
         func_80184F88(a0);
@@ -2853,8 +2853,8 @@ void func_80184304(s32 a0) {
         if ((((Unkstruct_801202A0 *)a0)->unk1C.s & 3) == 3) {
             p = guess_SpawnActorType1C(a0, 1);
             if (p != 0) {
-                ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk18.w.unk18.u = 0x6000;
-                ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk18.w.unk1A.u = 0x6000;
+                p->unkCC.s->head.unk18.w.unk18.u = 0x6000;
+                p->unkCC.s->head.unk18.w.unk1A.u = 0x6000;
             }
         }
         ((Unkstruct_801202A0 *)a0)->unk1C.s += 1;
@@ -2888,8 +2888,8 @@ void func_80184304(s32 a0) {
         if ((((Unkstruct_801202A0 *)a0)->unk1C.s & 3) == 3) {
             p = guess_SpawnActorType1C(a0, 1);
             if (p != 0) {
-                ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk18.w.unk18.u = 0x6000;
-                ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk18.w.unk1A.u = 0x6000;
+                p->unkCC.s->head.unk18.w.unk18.u = 0x6000;
+                p->unkCC.s->head.unk18.w.unk1A.u = 0x6000;
             }
         }
         ((Unkstruct_801202A0 *)a0)->unk1C.s += 1;
@@ -2914,8 +2914,8 @@ void func_80184304(s32 a0) {
         if ((((Unkstruct_801202A0 *)a0)->unk1C.s & 3) == 3) {
             p = guess_SpawnActorType1C(a0, 1);
             if (p != 0) {
-                ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk18.w.unk18.u = 0x6000;
-                ((Unkstruct_800B5BD8 *)*(s32 *)(p + 0xCC))->head.unk18.w.unk1A.u = 0x6000;
+                p->unkCC.s->head.unk18.w.unk18.u = 0x6000;
+                p->unkCC.s->head.unk18.w.unk1A.u = 0x6000;
             }
         }
         ((Unkstruct_801202A0 *)a0)->unk1C.s += 1;

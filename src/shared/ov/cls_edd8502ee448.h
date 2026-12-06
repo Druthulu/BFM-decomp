@@ -2,7 +2,7 @@
  * exemplar src/shared/ov/func_80186FDC__edd8502e.h · rank 2/2 by (raw casts + !FAKE markers, lowest address): casts 11, markers 0
  * rank 1 src/ov_SC02_000/ov_SC02_000_jr_8018173C.c:5579 rejected by ov_SC02_000 */
 extern s32 func_8012CBCC(s32 a0);
-extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
+extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 /* $v0 at exit: result of func_8012CBCC or addiu $v0, $v0, 0x1 at ov_SC02_000:0x80187044; no byte-neutral return: `return 0;` moved `lui v0,0xffe8` at +0x30, ov_SC02_000 objdump */
 s32 SHARED_FN(Unkstruct_801202A0 *param_1) {
     RenderHead *p;

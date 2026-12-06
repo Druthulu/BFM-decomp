@@ -307,7 +307,7 @@ extern void func_80149204(s32 *a0);
 extern void func_80149210(s32 a0, s32 a1);
 extern s32 func_80149284(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
-extern void func_80149290(s32 a0);
+extern void func_80149290(Unkstruct_80126B58 *a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
 extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
@@ -2986,7 +2986,7 @@ void func_80180444(void *arg0) {
 extern void func_800291C8(s32, s32);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
+extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_8012CBCC(s32 a0);
 extern void func_80131C78(Unkstruct_801202A0 *a0);
 extern s32 func_8012BC60(VECTOR *a0, VECTOR *a1);
@@ -4967,7 +4967,7 @@ L_store:
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
-extern s32 func_80143BDC(u16 *a0);
+extern Unkstruct_801202A0 *func_80143BDC(u16 *a0);
 extern void func_80184008(s32 a0);
 
 void func_801833EC(s32 param_1)
@@ -5002,12 +5002,12 @@ void func_801833EC(s32 param_1)
             sp10[1] = ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u - 0x38;
             sp10[2] = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u;
             {
-                s32 e;
+                Unkstruct_801202A0 *e;
                 s32 q;
 
                 e = func_80143BDC(sp10);
                 if (e != 0) {
-                    q = *(s32 *)(e + 0xCC);
+                    q = e->unkCC.val;
                     if (q != 0) {
                         *(s16 *)(q + 0x1A) = 0x5000;
                         *(s16 *)(q + 0x18) = 0x5000;
@@ -5294,7 +5294,7 @@ extern s32 func_8012CC64(s32 a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
+extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 
 extern s32 D_801C494C;
 
@@ -5444,7 +5444,7 @@ extern void func_8002AC00(s32 arg0);
 extern void func_80130D48(s32 arg0);
 extern void func_80184344(s32);
 extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
-extern s32 func_80143BDC(u16 *a0);
+extern Unkstruct_801202A0 *func_80143BDC(u16 *a0);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 rand(void);
 
@@ -7411,7 +7411,7 @@ extern s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_8012CC64(s32 a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern s32 func_8012CBF4(s32 a0);
-extern s32 guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
+extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8013240C(s32 a0);
 extern void func_80186D90(s32 a0);

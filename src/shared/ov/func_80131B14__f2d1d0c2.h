@@ -18,9 +18,9 @@ void func_80131B14(u8 *a0v) {
         }
         {
             s32 dec;
-            s32 q = *(s32 *)((u8 *)p + 0x78);
+            Unkstruct_80186C30 *q = p->unk78;
             if (q != 0) {
-                dec = ((s32)p->unk60.s * (s32)*(s16 *)(q + 0x30)) >> 12;
+                dec = ((s32)p->unk60.s * (s32)q->unk30) >> 12;
                 if (dec <= 0) dec = 1;
             }
             p->unk76.u = p->unk76.u - dec;

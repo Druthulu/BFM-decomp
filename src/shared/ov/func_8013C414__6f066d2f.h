@@ -35,20 +35,20 @@ void func_8013C414(s32 param_1, s32 param_2)
                     case 0x2C:
                     case 0x34:
                     case 0x3C:
-                        if ((*(u32 *)r) & 0x800000) {
-                            (*(u32 *)r) = ((*(u32 *)r) & 0x7FFFFF) + lo;
+                        if (r->unk0.v0.a & 0x800000) {
+                            r->unk0.v0.a = (r->unk0.v0.a & 0x7FFFFF) + lo;
                         } else {
-                            (*(u32 *)r) = ((*(u32 *)r) & 0xFFFFFF) + base4008;
+                            r->unk0.v0.a = (r->unk0.v0.a & 0xFFFFFF) + base4008;
                         }
                         break;
                     case 0x26:
                     case 0x2E:
                     case 0x36:
                     case 0x3E:
-                        if ((*(u32 *)r) & 0x800000) {
-                            (*(u32 *)r) = ((*(u32 *)r) & 0x7FFFFF) + lo;
+                        if (r->unk0.v0.a & 0x800000) {
+                            r->unk0.v0.a = (r->unk0.v0.a & 0x7FFFFF) + lo;
                         } else {
-                            (*(u32 *)r) = ((*(u32 *)r) & 0xFFFFFF) + base4008;
+                            r->unk0.v0.a = (r->unk0.v0.a & 0xFFFFFF) + base4008;
                         }
                         break;
                     }

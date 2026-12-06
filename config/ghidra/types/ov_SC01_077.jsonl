@@ -1640,7 +1640,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/W","base":"/bfm/packed_word"}
 {"k":"type","kind":"typedef","path":"/bfm/code","base":"/void *"}
 {"k":"type","kind":"typedef","path":"/bfm/code_fn","base":"/void *"}
-{"k":"type","kind":"typedef","path":"/bfm/copy00","base":"/bfm/Unkstruct_80126948"}
 {"k":"type","kind":"typedef","path":"/bfm/f32","base":"/float"}
 {"k":"type","kind":"typedef","path":"/bfm/f64","base":"/double"}
 {"k":"type","kind":"struct","path":"/bfm/packed_word","size":4,"packed":false,"fields":[{"off":0,"len":4,"name":"w","type":"/int","comment":null}]}
