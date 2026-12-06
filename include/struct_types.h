@@ -6,6 +6,8 @@
 
 /* T18.c13: SVECTOR moved ahead of the model record (unk80 SVECTOR *; byte-neutral) */
 typedef struct { short vx, vy, vz, pad; } SVECTOR;
+/* HiLo32: a fixed-point position word: .val the word, .i.hi its integer half (T22.j9; actor/player/small object unk4/unk8/unkC) */
+typedef union { s32 val; struct { u16 lo; union { u16 u; s16 s; } hi; } i; } HiLo32;
 
 /* T18.c20: Unkstruct_801343C4 moved ahead of RenderHead and the actor (byte-neutral): their 8-byte copy-unit unions spell it. */
 typedef struct {
@@ -64,9 +66,9 @@ typedef struct {
     /* T16.c5: 0x254 bytes: guess_ZeroMemory(&guess_g_PlayerActor, 0x254) (src/shared/ov/func_80145CEC__05c7cfc4.h:51) */
     /* 0x0000 */ u16 unk0;
     /* 0x0002 */ union { u16 u; s16 s; } unk2;
-    /* 0x0004 */ union { s32 val; struct { u16 lo; union { s16 s; u16 u; } hi; } i; } unk4;
-    /* 0x0008 */ union { s32 val; struct { u16 lo; union { s16 s; u16 u; } hi; } i; } unk8;
-    /* 0x000c */ union { s32 val; struct { u16 lo; union { s16 s; u16 u; } hi; } i; } unkC;
+    /* 0x0004 */ HiLo32 unk4;
+    /* 0x0008 */ HiLo32 unk8;
+    /* 0x000c */ HiLo32 unkC;
     /* 0x0010 */ union { s32 val; struct { u16 lo; u16 hi; } i; struct { s16 lo; s16 hi; } s; } unk10; /* s: S_8014A3E0 view (T21.c13) */
     /* 0x0014 */ s32 unk14;
     /* 0x0018 */ union { s32 val; struct { u16 lo; u16 hi; } i; struct { s16 lo; s16 hi; } s; } unk18;
@@ -368,12 +370,12 @@ typedef struct Unkstruct_801202A0 {
     /* T16.c5 + T17.c19: actor slot; gaps extA 0x24 (0x10), extB 0xA0 (0xA), extE 0xAC (0x8), extF 0xC8 (0x4), extC 0xE0 (0x18), extD 0x100 (0xA) */
     /* 0x0000 */ u16 unk0;
     /* 0x0002 */ union { u16 u; s16 s; } unk2;
-    /* 0x0004 */ union { s32 val; struct { u16 lo; union { u16 u; s16 s; } hi; } i; } unk4;
-    /* 0x0008 */ union { s32 val; struct { u16 lo; union { u16 u; s16 s; } hi; } i; } unk8;
-    /* 0x000c */ union { s32 val; struct { u16 lo; union { u16 u; s16 s; } hi; } i; } unkC;
-    /* 0x0010 */ union { s32 val; struct { u16 lo; union { u16 u; s16 s; } hi; } i; } unk10;
-    /* 0x0014 */ union { s32 val; struct { u16 lo; union { u16 u; s16 s; } hi; } i; } unk14;
-    /* 0x0018 */ union { s32 val; struct { u16 lo; union { u16 u; s16 s; } hi; } i; } unk18;
+    /* 0x0004 */ HiLo32 unk4;
+    /* 0x0008 */ HiLo32 unk8;
+    /* 0x000c */ HiLo32 unkC;
+    /* 0x0010 */ HiLo32 unk10;
+    /* 0x0014 */ HiLo32 unk14;
+    /* 0x0018 */ HiLo32 unk18;
     /* 0x001c */ union { s32 s; u32 u; } unk1C;
     /* 0x0020 */ union { void *p; Unkstruct_8001C9D0 *m; struct Unkstruct_800B5BD8 *s; RenderHead *h; s32 val; } unk20; /* render pointer: slot init tags model 1 / sprite 2 (func_8012C890__1bddfa15.h:55-70) */
     /* 0x0024 */ union { u8 raw[0x10]; struct { u8 pad0[0x4]; s16 unk28; } kcls_08c5824beac9; struct { u8 pad0[0x8]; u16 unk2C; u16 unk2E; } kcls_ae1124e6e4cc; struct { u8 pad0[0x4]; s16 unk28; } kSC01_077_801867E0; struct { u8 unk24; u8 unk25; u8 unk26; u8 unk27; u8 pad4[0x2]; u16 unk2A; u16 unk2C; u16 unk2E; } kSC04_003_8017E040; struct { u8 pad0[0x8]; u16 unk2C; u16 unk2E; } kSC04_007_8017FF08; struct { u8 pad0[0x4]; s16 unk28; } kcls_fbecc647cdc0; struct { u8 unk24; u8 unk25; u8 unk26; u8 unk27; u8 pad4[0x2]; u16 unk2A; } kSC04_007_80180324; } extA;
@@ -523,12 +525,9 @@ typedef struct Unkstruct_8011D030 {
         u16 u;
         s16 s;
     } unk2;
-    /* 0x0004 */ union { s32 val; struct { u16 lo; union { s16 s; u16 u; } hi; } i; } unk4; /* position words: s32 writes (T20.c10, judge c4 8017F04C) */
-    /* 0x0008 */ union {
-        s32 val;
-        struct { u16 lo; union { s16 s; u16 u; } hi; } i;
-    } unk8;
-    /* 0x000c */ union { s32 val; struct { u16 lo; union { s16 s; u16 u; } hi; } i; } unkC;
+    /* 0x0004 */ HiLo32 unk4; /* position words: s32 writes (T20.c10, judge c4 8017F04C) */
+    /* 0x0008 */ HiLo32 unk8;
+    /* 0x000c */ HiLo32 unkC;
     /* 0x0010 */ union {
         s32 val;
         struct { union { u16 u; s16 s; } lo; union { s16 s; u16 u; u8 b; } hi; } i;
