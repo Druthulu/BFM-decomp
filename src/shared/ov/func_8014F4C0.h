@@ -29,10 +29,10 @@ s32 func_8014F4C0(Unkstruct_80126B58 *arg0)
     }
     ret = func_80133784(0, &sp10, (s32)&sp18);
     if (ret != 0) {
-        if (*(u8 *)&sp18.unk6 != 0) {
-            arg0->unk16C = *(u8 *)&sp18.unk6;
+        if (sp18.unk6.b != 0) {
+            arg0->unk16C = sp18.unk6.b;
         }
-        arg0->unk16E = (u32)sp18.unk6 >> 13;
+        arg0->unk16E = (u32)sp18.unk6.u >> 13;
         if (ret == 0x2000) {
             __builtin_memcpy((void *)((u8 *)arg0 + 0x120), (void *)guess_g_BoxHitNormalX, 8);
         } else if (ret == 0x4000) {
@@ -52,8 +52,8 @@ s32 func_8014F4C0(Unkstruct_80126B58 *arg0)
     }
     /* ret == 0 */
     __builtin_memcpy((void *)((u8 *)arg0 + 0x120), (void *)D_800D3918, 8);
-    if (*(u8 *)&sp18.unk6 != 0) {
-        arg0->unk16C = *(u8 *)&sp18.unk6;
+    if (sp18.unk6.b != 0) {
+        arg0->unk16C = sp18.unk6.b;
     }
     return 0;
 }

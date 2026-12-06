@@ -5276,7 +5276,7 @@ void func_80182194(s32 a0) {
     arg.unk0 = 0x100;
     arg.unk4 = 0x80;
     arg.unk2 = a0;
-    arg.unk6 = 1;
+    arg.unk6.u = 1;
     func_80183AA0((void *)&arg, (void *)&sp10, (void *)&sp18);
 }
 

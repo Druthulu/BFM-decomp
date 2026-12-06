@@ -271,7 +271,8 @@ typedef MATRIX MATRIX_c2;
 
 /* Phase-29 crack-wave lift (func_8012956C family) */
 typedef struct {
-    u8 pad0[0x1C];
+    Blk16_956C map; /* GsMAP 16-byte copy unit (func_8012956C `*(Blk16_956C *)sp0 = base->map`) */
+    u8 pad10[0xC];
     s16 f1C;
     s16 f1E;
     u8 pad20[0x14];

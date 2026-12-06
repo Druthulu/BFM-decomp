@@ -5365,7 +5365,7 @@ void func_8018D4D8(void *param_1)
         img.unk0 = src[0];
         img.unk2 = src[1];
         img.unk4 = 6;
-        img.unk6 = 0x28;
+        img.unk6.u = 0x28;
         MoveImage(&img, 0x298, 0x1C0);
     }
 }

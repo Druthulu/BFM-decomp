@@ -3796,7 +3796,7 @@ void func_80184F18(s16 *arg0, s32 arg1, s32 arg2)
         d->unk0.v1.unk0[1].vx = sxy[0].unk0.v1.unk0;
         d->unk0.v1.unk0[1].vy = sxy[0].unk0.v1.unk2;
         d->unk0.v1.unk0[2].vx = sxy[1].unk0.v1.unk0 + p->unk2;
-        d->unk0.v1.unk0[2].vy = sxy[1].unk0.v1.unk2 + p->unk6;
+        d->unk0.v1.unk0[2].vy = sxy[1].unk0.v1.unk2 + p->unk6.u;
         d->unk0.v1.unk0[3].vx = sxy[0].unk0.v1.unk0 + p->unk0;
         d->unk0.v1.unk0[3].vy = sxy[0].unk0.v1.unk2;
         d->unk20.v1.unk0[0].vx = u;

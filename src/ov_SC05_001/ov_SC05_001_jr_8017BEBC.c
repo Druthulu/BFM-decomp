@@ -4549,7 +4549,7 @@ void func_8017F3E4(void *a0) {
         ((Unkstruct_801202A0 *)p)->unkC.i.hi.u = ((Unkstruct_801202A0 *)p)->unkC.i.hi.u + e->unk4;
 
         ctx = ((Unkstruct_801202A0 *)p)->unk20.p;
-        val = e->unk6;                     /* == D_8018974E[idx].f0 */
+        val = e->unk6.u;                     /* == D_8018974E[idx].f0 */
         CAST_WIDTH(u16, ctx, 0x1C) = val;
         ((Unkstruct_8001C9D0 *)ctx)->head.unk18.w.unk1A.u = val;
         ((Unkstruct_8001C9D0 *)ctx)->head.unk18.w.unk18.u = val;

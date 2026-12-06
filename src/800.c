@@ -6627,7 +6627,7 @@ void CdReadSectorReadyCB(u8 reason) {
         case 5:
             p->texIdx = 0;
             func_80043994(p->mask, 0x10);
-            p->rect.unk6 = 0x20;
+            p->rect.unk6.u = 0x20;
             p->rect.unk4 = 0x20;
             p->rect.unk2 = 0;
             p->rect.unk0 = 0;

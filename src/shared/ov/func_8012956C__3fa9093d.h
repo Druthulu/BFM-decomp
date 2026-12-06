@@ -14,12 +14,12 @@ void func_8012956C(void) {
     extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
     s32 *sp10;
     u8 *afbase;
-    s32 *sp0;
+    Blk16_956C *sp0;
     Ent_956C *base;
     s32 i;
 
     sp10 = (s32 *)0x1F800010;
-    sp0 = (s32 *)0x1F800000;
+    sp0 = (Blk16_956C *)0x1F800000;
     afbase = (u8 *)&guess_g_RenderWork;
     if (D_80114EE0 == 0) {
         return;
@@ -55,7 +55,7 @@ void func_8012956C(void) {
             base->f1C = base->f40 + base->f38;
             base->f1E = base->f42 + base->f3A;
             func_801299C8(D_8018FA98, (s16)(i + 3), base);
-            *(Blk16_956C *)sp0 = *(Blk16_956C *)base;
+            *sp0 = base->map;
             {
                 s32 *dst = sp10;
                 s32 *src = (s32 *)((u8 *)base + 0x10);

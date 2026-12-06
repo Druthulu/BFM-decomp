@@ -15,7 +15,7 @@ typedef struct {
     /* 0x0000 */ u16 unk0;
     /* 0x0002 */ u16 unk2;
     /* 0x0004 */ u16 unk4;
-    /* 0x0006 */ u16 unk6;
+    /* 0x0006 */ union { u16 u; u8 b; } unk6; /* b: result flag byte written by func_80133784 */
 } Unkstruct_801343C4; /* size = 0x8 */
 
 /* T17.c24b: MATRIX moved ahead of its aliases (byte-neutral) */
@@ -567,7 +567,7 @@ typedef struct Unkstruct_8011D030 {
         union { s32 s; u32 u; } val;
         struct { u16 lo; u16 hi; } i;
     } unk30;
-    /* 0x0034 */ union { s32 val; struct Ent_80164930_80164930 *e; struct Unkstruct_8011D030 *a; struct Unkstruct_801202A0 *act; } unk34; /* owner / linked record per kind (T20.c10) */
+    /* 0x0034 */ union { s32 val; struct { u16 lo; u16 hi; } i; struct Ent_80164930_80164930 *e; struct Unkstruct_8011D030 *a; struct Unkstruct_801202A0 *act; } unk34; /* owner / linked record per kind (T20.c10) */
     /* 0x0038 */ union { struct { u8 pad0[0x14]; s32 unk4C; s32 unk50; s32 unk54; } f; MATRIX mat; } unk38; /* mat: kinds keeping a MATRIX (RotMatrixYXZ into +0x38; t[] = f.unk4C..54, T18.c19 func_801670E4) (T20.c10) */
 } Unkstruct_8011D030; /* size = 0x58 */
 
@@ -4919,14 +4919,17 @@ typedef struct { struct { s16 x, y, w, h; } disp, screen; u8 isinter, isrgb24, p
    D_80186C30 (src/ov_SC03_099/ov_SC03_099_jr_8012ACE0.c:401, stored :433; 0x34 bytes, asm/ov_SC03_099/data/tail.data.s:7078-7092);
    reads u16 +0/+2 (ov_SC03_099_jr_8017BEBC.c), s32 +8, s16 +0xC/+0xE/+0x10 (TPOM position offsets), s16 +0x30 (scale). */
 typedef struct Unkstruct_80186C30 {
-    /* 0x0000 */ u16 unk0;
+    /* 0x0000 */ union { u16 u; s16 s; } unk0;
     /* 0x0002 */ u16 unk2;
-    /* 0x0004 */ u8 pad4[0x4];
+    /* 0x0004 */ s32 unk4; /* model data (guess_InitModelObject) */
     /* 0x0008 */ s32 unk8;
     /* 0x000c */ s16 unkC;
     /* 0x000e */ s16 unkE;
     /* 0x0010 */ s16 unk10;
-    /* 0x0012 */ u8 pad12[0x1e];
+    /* 0x0012 */ u8 pad12[0x2];
+    /* 0x0014 */ u16 unk14[0xC]; /* indexed by func_8014CA70 a1; length inferred (to +0x2C) */
+    /* 0x002c */ s16 unk2C;
+    /* 0x002e */ u8 pad2E[0x2];
     /* 0x0030 */ s16 unk30;
     /* 0x0032 */ u8 pad32[0x2];
 } Unkstruct_80186C30; /* size = 0x34 */

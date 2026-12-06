@@ -2772,7 +2772,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, s32 arg1)
         v10.vy = 0;
         v10.vz = ((Unkstruct_801343C4 *)((Cmd_80178D40 *)arg1)->a.p)->unk4;
         guess_RotTransSVWithObjMatrix(((Unkstruct_801202A0 *)arg0), &v10, &v18);
-        v18.pad = ((Unkstruct_801343C4 *)((Cmd_80178D40 *)arg1)->a.p)->unk6;
+        v18.pad = ((Unkstruct_801343C4 *)((Cmd_80178D40 *)arg1)->a.p)->unk6.u;
         func_80179D78(&v18);
         (*(s16*)D_801AAECC) = 3;
         break;

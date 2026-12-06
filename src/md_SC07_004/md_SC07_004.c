@@ -3694,15 +3694,15 @@ void func_801A57E8(void *a0) {
     /* NOTE: 0xD4 is written THIRD in the source but the scheduler sinks/raises
      * it to land between the 0x102 and 0xFE stores, exactly as in the target. */
     if (((Unkstruct_801202A0 *)a0)->extD.kSC07_004_801A5B20.unk104 != 0) {
-        ((Unkstruct_801202A0 *)a0)->extD.kSC07_004_801A5B20.unk102 = D_801B0174[((Unkstruct_801202A0 *)a0)->unk70.s].unk6 & 0xF000;
-        ((Unkstruct_801202A0 *)a0)->unkFE.s = D_801B0174[((Unkstruct_801202A0 *)a0)->unk70.s].unk6 & 0xFFF;
+        ((Unkstruct_801202A0 *)a0)->extD.kSC07_004_801A5B20.unk102 = D_801B0174[((Unkstruct_801202A0 *)a0)->unk70.s].unk6.u & 0xF000;
+        ((Unkstruct_801202A0 *)a0)->unkFE.s = D_801B0174[((Unkstruct_801202A0 *)a0)->unk70.s].unk6.u & 0xFFF;
         ((Unkstruct_801202A0 *)a0)->unkD4.p = (s32)D_801B01C4;
         ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = D_801B0174[((Unkstruct_801202A0 *)a0)->unk70.s].unk0;
         ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = D_801B0174[((Unkstruct_801202A0 *)a0)->unk70.s].unk2;
         ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = D_801B0174[((Unkstruct_801202A0 *)a0)->unk70.s].unk4;
     } else {
-        ((Unkstruct_801202A0 *)a0)->extD.kSC07_004_801A5B20.unk102 = D_801AFE44[((Unkstruct_801202A0 *)a0)->unk70.s].unk6 & 0xF000;
-        ((Unkstruct_801202A0 *)a0)->unkFE.s = D_801AFE44[((Unkstruct_801202A0 *)a0)->unk70.s].unk6 & 0xFFF;
+        ((Unkstruct_801202A0 *)a0)->extD.kSC07_004_801A5B20.unk102 = D_801AFE44[((Unkstruct_801202A0 *)a0)->unk70.s].unk6.u & 0xF000;
+        ((Unkstruct_801202A0 *)a0)->unkFE.s = D_801AFE44[((Unkstruct_801202A0 *)a0)->unk70.s].unk6.u & 0xFFF;
         ((Unkstruct_801202A0 *)a0)->unkD4.p = (s32)D_801AFEBC;
         ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = D_801AFE44[((Unkstruct_801202A0 *)a0)->unk70.s].unk0;
         ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = D_801AFE44[((Unkstruct_801202A0 *)a0)->unk70.s].unk2;
@@ -7065,7 +7065,7 @@ void func_801AAA6C(Unkstruct_801202A0 *a0)
     r1.unk2 = a0->unk8.i.hi.u + a0->unk50.w.unk52.u;
     r1.unk4 = a0->unkC.i.hi.u + a0->unk50.w.unk54.u;
     r2.unk4 = 0x24;
-    r2.unk6 = 5;
+    r2.unk6.u = 5;
     for (; j < 2; j++) {
         for (i = 0; i < 4; i++) {
             r2.unk0 = yOff;
@@ -7107,7 +7107,7 @@ void func_801AAB28(Unkstruct_801343C4 *a0, Unkstruct_801343C4 *a1, s32 a2)
     s32 r;
     u16 offY;
 
-    count = a1->unk6;
+    count = a1->unk6.u;
     num = a1->unk4;
     /* The `& 0xFFFF` is load-bearing, not cosmetic.  `count` is a u32 fed by an
        `lhu`, so combine folds the mask away for free -- but at cse time the
@@ -8918,7 +8918,7 @@ void func_801AD2CC(void) {
     Unkstruct_801343C4 rect;
 
     rect.unk4 = 0x10;
-    rect.unk6 = 1;
+    rect.unk6.u = 1;
     rect.unk0 = *(u16 *)D_801B07F0;
     rect.unk2 = (*(u16 *)D_801B07F2);
     func_800599B8(&rect, D_801F8A78);
@@ -9448,7 +9448,7 @@ void func_801ADE1C(void *a0, u16 *a1, s8 *a2, u8 *a3) {
     rect.unk0 = pos->vx;
     rect.unk2 = pos->vy;
     rect.unk4 = 16;
-    rect.unk6 = 1;
+    rect.unk6.u = 1;
 
     func_800599B8(&rect, data);
 }

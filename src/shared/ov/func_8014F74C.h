@@ -29,10 +29,10 @@ int func_8014F74C(Unkstruct_80126B58 *arg0)
         arg0->unk4.i.hi.s   = sp18.unk0;
         arg0->unk8.i.hi.s = sp18.unk2;
         CAST_ALIAS(s16, (u8 *)arg0, 0xE) = sp18.unk4;
-        if (*(u8 *)&sp18.unk6 != 0) {
-            arg0->unk16C = *(u8 *)&sp18.unk6;
+        if (sp18.unk6.b != 0) {
+            arg0->unk16C = sp18.unk6.b;
         }
-        arg0->unk16E = (u32)sp18.unk6 >> 13;
+        arg0->unk16E = (u32)sp18.unk6.u >> 13;
         if (ret == 0x2000) {
             __builtin_memcpy((void *)((u8 *)arg0 + 0x120), (void *)guess_g_BoxHitNormalX, 8);
         } else if (ret == 0x4000) {
@@ -50,8 +50,8 @@ int func_8014F74C(Unkstruct_80126B58 *arg0)
     }
     /* ret == 0 */
     __builtin_memcpy((void *)((u8 *)arg0 + 0x120), (void *)D_800D3918, 8);
-    if (*(u8 *)&sp18.unk6 != 0) {
-        arg0->unk16C = *(u8 *)&sp18.unk6;
+    if (sp18.unk6.b != 0) {
+        arg0->unk16C = sp18.unk6.b;
     }
     if (((sp10.vx != sp20.vx) || (sp10.vy != sp20.vy) || (sp10.vz != sp20.vz)) &&
         (sp10.vx == (s16)sp18.unk0) && (sp10.vy == (s16)sp18.unk2) && (sp10.vz == (s16)sp18.unk4)) {

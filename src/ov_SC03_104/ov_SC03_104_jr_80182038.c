@@ -3952,7 +3952,7 @@ void func_80183AF4(void *a0) {
     prm.unk0 = 0x100;
     prm.unk4 = 0x80;
     prm.unk2 = (u16)(s32)a0;
-    prm.unk6 = 1;
+    prm.unk6.u = 1;
 
     func_80185400(&prm, &pos, &vel);
 }
