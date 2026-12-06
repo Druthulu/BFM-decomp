@@ -778,7 +778,7 @@ def s_edits(raw, masked, d, sites, tname, fields, base_key, fn_head_inner, allow
     filled {id(site): skip reason} for the per-site class (s_site_rows)."""
     edits, skips = [], collections.Counter()
     bcls, bname = base_key.split(":", 1)
-    decl = declared_type(masked, d, bname, bcls, fn_head_inner)
+    decl = []           # T22.c32: declared at the first edit (was: every call; a global's `extern` search over the whole TU per body)
     for s in sites:
         if s["form"] not in RAW_FORMS or s.get("bclass") != bcls or str(s.get("base")) != bname:
             continue
@@ -824,7 +824,9 @@ def s_edits(raw, masked, d, sites, tname, fields, base_key, fn_head_inner, allow
                     why[id(s)] = "pointee"
                 continue
         base_expr = ("&" + bname) if bcls == "gaddr" else bname
-        edits.append((s["pos"], s["end"], member_spelling(tname, base_expr, bcls, decl, f["name"]), s))
+        if not decl:
+            decl.append(declared_type(masked, d, bname, bcls, fn_head_inner))
+        edits.append((s["pos"], s["end"], member_spelling(tname, base_expr, bcls, decl[0], f["name"]), s))
     edits.sort(key=lambda e: e[0])
     kept, last = [], 0
     for e in edits:
@@ -1112,8 +1114,54 @@ def _head_parts(masked, d, fn):
 # ----------------------------------------------------------------------------------------------------------------------
 # rung S: one file (bottom-up over its bodies so positions stay valid; the last accepted candidate is the final text)
 # ----------------------------------------------------------------------------------------------------------------------
+_FV_DIR = None          # T22.c32: a type_groups run's file_view cache (fv_open), shared by its plan forks; None = no cache
+
+
+def fv_open():
+    """(T22.c32) The run's file_view cache: RUN/fv_<pid>/, removed at the run's exit (a dead run's left dir removed here)."""
+    global _FV_DIR
+    import atexit
+    import shutil
+    for d in RUN.glob("fv_*"):
+        try:
+            os.kill(int(d.name[3:]), 0)
+        except (ValueError, ProcessLookupError):
+            shutil.rmtree(d, ignore_errors=True)
+        except OSError:
+            pass
+    _FV_DIR = RUN / f"fv_{os.getpid()}"
+    _FV_DIR.mkdir(parents=True, exist_ok=True)
+    pid = os.getpid()
+    atexit.register(lambda: os.getpid() == pid and shutil.rmtree(_FV_DIR, ignore_errors=True))
+
+
 def file_view(tu, text):
-    """(masked, defs, span_of_line, params_of, sites) — the census's view of one text (T2's body_sites, once per file)."""
+    """(masked, defs, span_of_line, params_of, sites) — the census's view of one text (T2's body_sites, once per file). T22.c32: with
+    _FV_DIR set, cached there by sha1(tu, text) across the run's keys, plans and fork jobs (file_view is pure in (tu, text); a hit is a
+    fresh unpickled copy, a changed text another key; was: recomputed per key, 105 s of a main-wide global's ~1250 files)."""
+    if _FV_DIR is None:
+        return _file_view(tu, text)
+    import pickle
+    import zlib
+    h = hashlib.sha1(tu.encode("utf-8", "surrogateescape") + b"\0" + text.encode("utf-8", "surrogateescape")).hexdigest()
+    p = _FV_DIR / h
+    try:
+        with open(p, "rb") as f:
+            return pickle.loads(zlib.decompress(f.read()))
+    except (OSError, zlib.error, pickle.UnpicklingError, EOFError):
+        pass
+    v = _file_view(tu, text)
+    tmp = p.with_name(f"{h}.{os.getpid()}.tmp")
+    try:
+        with open(tmp, "wb") as f:
+            f.write(zlib.compress(pickle.dumps(v, protocol=pickle.HIGHEST_PROTOCOL), 1))
+        os.replace(tmp, p)
+    except OSError:
+        pass
+    return v
+
+
+def _file_view(tu, text):
     masked = dl.same_len_mask(text)
     line_of = lambda idx: masked.count("\n", 0, idx) + 1
     recs = sc.scan_text(text, tu, shared_defs=None)
@@ -12627,6 +12675,7 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
     ctx = multiprocessing.get_context("fork")
     allkeys = [k for g in groups for k in g]
     seqs = [collections.deque([("plan", list(g))]) for g in groups]
+    fv_open()                                                         # T22.c32: file_view shared across the run's keys and jobs
     gbase = [{} for _ in groups]                                      # dry run: the texts a group's IDENTICAL units left (unwritten)
     rc, written, S = 0, set(), collections.Counter()
     t_run = time.time()
@@ -14592,6 +14641,25 @@ def selftest(real=False):
     fx3.write_text(FIXTURE_TU_S3)
     tu3 = fx3.relative_to(REPO).as_posix()
     v3 = file_view(tu3, FIXTURE_TU_S3)[4]
+    # ---- T22.c32: file_view's run cache: a hit is the same view (a fresh copy: a key's edits to it never reach the next key), a changed
+    # text misses (its own view)
+    fv0_, fvd_ = _FV_DIR, dirp / "fv_cache"
+    fvd_.mkdir(exist_ok=True)
+    globals()["_FV_DIR"] = fvd_
+    try:
+        txt9 = FIXTURE_TU_S3 + "\nvoid fx_fv(s32 *a0) { *(s16 *)((u8 *)a0 + 0x2) = 1; }\n"
+        fa_ = file_view(tu3, FIXTURE_TU_S3)
+        n1_ = len(list(fvd_.iterdir()))
+        fb_ = file_view(tu3, FIXTURE_TU_S3)
+        fb_[4][0]["form"] = "mutated"
+        fc_ = file_view(tu3, FIXTURE_TU_S3)
+        fd_ = file_view(tu3, txt9)
+        n2_ = len(list(fvd_.iterdir()))
+        ok("file_view cache: a hit is the uncached view, a fresh copy; a changed text misses and views its own text",
+           n1_ == 1 and fa_ == _file_view(tu3, FIXTURE_TU_S3) and fb_ is not fa_ and fc_ == fa_ and n2_ == 2
+           and fd_ == _file_view(tu3, txt9) and fd_ != fa_, f"entries {n1_} {n2_}")
+    finally:
+        globals()["_FV_DIR"] = fv0_
     ok("alias-named def: param_1 is a param base (census rule; was local:param_1)", [s_["bclass"] for s_ in v3 if s_.get("fn") == "func_8FF00000" and s_["form"] == "P"] == ["param"],
        str([(s_.get("fn"), s_["form"], s_["bclass"]) for s_ in v3]))
     mk5 = [s_ for s_ in v3 if s_["form"] == "K"]
