@@ -1,5 +1,9 @@
 /* func_8013F350 — shared body (overlay slot 0x80128158, h_exact ac64fadf). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+extern s16 aMenuSwapSlot_s __asm__("guess_g_MenuSwapSlot");
+extern u16 aD8011515C_u __asm__("D_8011515C");
+extern u16 aMenuPanelSizes_h __asm__("guess_g_MenuPanelSizes");
+extern s16 aD80115152_s __asm__("D_80115152");
 s32 func_8013F350(void) {
     u16 *pd = &guess_g_MenuPadHeld;
     u16 *ps;
@@ -48,7 +52,7 @@ s32 func_8013F350(void) {
         }
         i = i + 1;
     } while (i < 6);
-    *(u16 *)guess_g_MenuPanelSizes = i | 0x100;
+    aMenuPanelSizes_h = i | 0x100;
 
     switch (guess_g_MenuPanel) { /* jtbl_801D8860 */
     case 0:
@@ -82,25 +86,25 @@ s32 func_8013F350(void) {
             r = ((s32 (*)(s32))guess_GetMenuPanelCursorIndex)(2);
             pf = &guess_g_MenuPadPressed;
             if ((*pf & 0x40) != 0) {
-                if ((*(s16 *)&guess_g_MenuSwapSlot) == 0) {
+                if (aMenuSwapSlot_s == 0) {
                     if ((guess_GetGameVarByte(D_8018032C[(s16)r]) & 0xFF) != 0 && (*pf & 0x40) != 0) {
                         guess_g_MenuPanel = 5;
-                        *(s16 *)&D_80115152 = 0;
+                        aD80115152_s = 0;
                         func_80141C0C(3);
                         return 1;
                     }
                     func_80141C0C(5);
                 } else {
-                    guess_SwapGameVarSlots((s16)r, (*(s16 *)&guess_g_MenuSwapSlot) & 0xF);
+                    guess_SwapGameVarSlots((s16)r, aMenuSwapSlot_s & 0xF);
                     guess_g_MenuSwapSlot = 0;
                     func_80141C0C(3);
                     return 1;
                 }
             } else if ((*pf & 0x20) != 0) {
-                if ((*(s16 *)&guess_g_MenuSwapSlot) == 0) {
+                if (aMenuSwapSlot_s == 0) {
                     guess_g_MenuSwapSlot = r | 0x8000;
                 } else {
-                    guess_SwapGameVarSlots((s16)r, (*(s16 *)&guess_g_MenuSwapSlot) & 0xF);
+                    guess_SwapGameVarSlots((s16)r, aMenuSwapSlot_s & 0xF);
                     guess_g_MenuSwapSlot = 0;
                 }
                 func_80141C0C(3);
@@ -233,7 +237,7 @@ s32 func_8013F350(void) {
                 D_8011514C = 0;
             }
         }
-        *(u16 *)&D_8011515C = D_80180230[guess_g_MenuCategory];
+        aD8011515C_u = D_80180230[guess_g_MenuCategory];
         if ((chg << 0x10) != 0) {
             func_80141C0C(1);
         }

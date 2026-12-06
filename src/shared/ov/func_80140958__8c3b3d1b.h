@@ -7,7 +7,7 @@ s16 n;
 {
 
     extern s16 D_8011514E;
-    extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    extern u8 guess_g_MenuPanelSizes[]; extern s8 aMenuPanelSizes_s[] __asm__("guess_g_MenuPanelSizes"); /* T22.c33: the signed view */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern Hw4 D_8011516A[];
     extern Prim4 D_801800E8[];
     extern Prim4 *D_801801DC[];
@@ -99,7 +99,7 @@ u32 mhi;
             else
             {
               s32 k2 = k * 2;
-              if ((((s8 *) guess_g_MenuPanelSizes)[k2] - ((s8 *) guess_g_MenuPanelScrollTops)[k]) < 2)
+              if ((aMenuPanelSizes_s[k2] - ((s8 *) guess_g_MenuPanelScrollTops)[k]) < 2)
               {
                 continue;
               }

@@ -1,5 +1,6 @@
 /* func_8013EF88 — shared body (overlay slot 0x80128158, h_exact 48bc7f10). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+extern s16 aD80115124_s __asm__("D_80115124");
 void func_8013EF88(void)
 {
 
@@ -36,7 +37,7 @@ void func_8013EF88(void)
     }
 
     {
-        s16 *pv = &(*(s16 *)&D_80115124);
+        s16 *pv = &aD80115124_s;
         if (*pv != 0) {
             if (func_800D0488(*pv) == 0) return;
             *pv = 0;

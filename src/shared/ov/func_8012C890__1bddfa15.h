@@ -1,5 +1,6 @@
 /* func_8012C890 — shared body (overlay slot 0x80128158, h_exact 1bddfa15). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+extern u16 aD801270C4_u __asm__("D_801270C4");
 s32 func_8012C890(s32 a0, s32 a1, s32 a2) {
     struct S8012C658 *src = (u8 *)a0;
     u8 *dst = (u8 *)a1;
@@ -31,7 +32,7 @@ s32 func_8012C890(s32 a0, s32 a1, s32 a2) {
 
     {
         u16 *pc;
-        pc = &(*(u16 *)&D_801270C4);
+        pc = &aD801270C4_u;
         *(u16 *)(dst + 0x36) = *(u16 *)pc;
         count = *(volatile u16 *)pc + 1;
         *pc = count;

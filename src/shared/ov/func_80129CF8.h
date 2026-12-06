@@ -5,6 +5,7 @@ extern void GsSetProjection(s32);
 extern s32 func_80012F74(s32, s32, s32, s32);  /* canonical s32 (engine_core); (s16)-cast the return for the sll/sra */
 extern void GsSetRefView2L(void *);
 extern s8 D_801150D6;            /* canonical (engine_core macro): s8 — access via *(u8*)& for lbu */
+extern u8 aD801150D6_u __asm__("D_801150D6");
 extern u8 D_80127504;
 extern s32 D_80126E60[];
 extern s32 D_80126F04[];
@@ -29,13 +30,13 @@ void guess_UpdateCamera(void)
     func_8012A328();
     p2 = (s32 *)guess_g_RenderWork;
     p1 = (s32 *)&D_80126DB8;
-    if (*(u8 *)&D_801150D6 == 1) {
+    if (aD801150D6_u == 1) {
         cam = D_80126E60;
-    } else if (*(u8 *)&D_801150D6 == 2) {
+    } else if (aD801150D6_u == 2) {
         cam = D_80126F04;
     } else {
         cam = (s32 *)guess_g_MainCamera;
-        if (*(u8 *)&D_801150D6 == 3) {
+        if (aD801150D6_u == 3) {
             cam = D_80126FA8;
         }
     }

@@ -11,6 +11,7 @@ void SHARED_FN(Unkstruct_801202A0 *p)
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 
    /* 0x20 */
@@ -30,7 +31,7 @@ void SHARED_FN(Unkstruct_801202A0 *p)
     u32 *otp;
 
     pkt = D_800A5E60;
-    d = *(u16 *)&guess_g_DoubleBufferIndex;
+    d = aD800B9A02;
     D_800A5E60 = pkt + 0x28;
     *(u8 *)(pkt + 3) = 9;
     *(u32 *)(pkt + 4) = 0x808080;

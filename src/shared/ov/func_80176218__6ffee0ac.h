@@ -1,5 +1,6 @@
 /* func_80176218 — shared body (overlay slot 0x80128158, h_exact 6ffee0ac). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+extern u16 ag_PlayerHp_u __asm__("g_PlayerHp");
 void func_80176218(s32 param_1)
 {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
@@ -25,11 +26,11 @@ void func_80176218(s32 param_1)
     /* ---- block 1: raw-global pair 0x3A/0x3C ---- */
     sA = g_PlayerHpMax;
     t = (sA != D_8011F82A);
-    if (guess_g_HudShownHp == (*(u16 *)&g_PlayerHp)) {
+    if (guess_g_HudShownHp == (ag_PlayerHp_u)) {
         ne = t;
         if (ne == 0 && D_8011F8C4 == 0) goto L340;
     } else {
-        s32 d = (s16)(guess_g_HudShownHp - (*(u16 *)&g_PlayerHp));
+        s32 d = (s16)(guess_g_HudShownHp - (ag_PlayerHp_u));
         u16 nv;
         if (d < 0) {
             if (d < -10) nv = guess_g_HudShownHp + 2;

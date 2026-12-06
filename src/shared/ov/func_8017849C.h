@@ -7,6 +7,7 @@ extern void func_80130D0C(s32 a0);
 extern void func_8013E370(void);
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u16 D_801270C0;
+extern s16 aD801270C0_s __asm__("D_801270C0");
 extern s32 D_8011DB08;
 void func_8017849C(void) {
     Unkstruct_801202A0 *p;   /* $s1 base */
@@ -19,7 +20,7 @@ void func_8017849C(void) {
     q = (u8 *)p + 0x54;
     do {
         if (p->unk0 != 0 &&
-            (*(s16 *)&D_801270C0 == 1 || (*(u16 *)(q + 0x1E) & 0x1000) != 0)) {
+            (aD801270C0_s == 1 || (*(u16 *)(q + 0x1E) & 0x1000) != 0)) {
             register s32 tbl __asm__("$3"); register s32 c6c __asm__("$2");  // !FAKE: pin $3 — NEEDED DIFFERS; pin $2 — NEEDED DIFFERS (P36 rung B headers1) wall:loop-iv
             func_8017869C((s32)p);
             *(s32 *)(q - 0x1C) = *(s32 *)(q - 0x50);
@@ -45,7 +46,7 @@ void func_8017849C(void) {
         q += 0x10C;
         p += 1;
     } while (i < 0x60);
-    if (*(s16 *)&D_801270C0 == 1) {
+    if (aD801270C0_s == 1) {
         func_8013E370();
     }
 }

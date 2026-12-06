@@ -1,6 +1,7 @@
 /* func_801416D4 — shared body (overlay slot 0x80128158, h_exact 7589d537). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s16 D_8011514C;
+extern u8 aD8011514C_b __asm__("D_8011514C");
 extern u8 D_8011514D;
 extern u8 D_8011515C;
 extern s32 func_800D11F0(s32 a0);
@@ -12,7 +13,7 @@ s32 func_801416D4(s16 param_1) {
     s32 two;
     two = 2;
     iVar1 = 0;
-    cVar2 = *(u8 *)&D_8011514C + D_8011514D * D_8011515C;
+    cVar2 = aD8011514C_b + D_8011514D * D_8011515C;
     if (param_1 == 1) goto c1;
     if (param_1 < 2) {
         if (param_1 == 0) goto c0;

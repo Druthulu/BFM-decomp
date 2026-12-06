@@ -3,6 +3,7 @@
 s32 SHARED_FN(u8 a0, u8 a1, u8 a2, u8 a3) {
 
     extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMinute
+    extern s16 aClockMinute_s __asm__("guess_g_ClockMinute");
     s32 pad[8];
     s32 v0, h0, l0, h1, l1, x, y;
 
@@ -14,9 +15,9 @@ s32 SHARED_FN(u8 a0, u8 a1, u8 a2, u8 a3) {
     l1 = a3;
     y = (h1 << 8) | l1;
 
-    if ((s16)x <= *(s16 *)&guess_g_ClockMinute) {
+    if ((s16)x <= aClockMinute_s) {
         v0 = (s16)y;
-        v0 = *(s16 *)&guess_g_ClockMinute < v0;
+        v0 = aClockMinute_s < v0;
     }
     return v0;
 }

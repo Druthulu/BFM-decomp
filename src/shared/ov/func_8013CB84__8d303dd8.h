@@ -14,6 +14,7 @@ void func_8013CB84(void) {
     extern u8 D_8018FA94;
     extern RecDA34 D_8017FBE0[];
     extern Rec9 D_8017FBA8[];
+    extern Rec9 aD8018FA70_r __asm__("D_8018FA70");
     extern u8 D_8018FA70;  /* canonical (§8d); Rec9 block-move via cast-at-use */
     s32 loc = currentLocationId;
     s32 s0 = guess_g_DayPeriod;
@@ -28,7 +29,7 @@ void func_8013CB84(void) {
         D_8018F9D9 = tc;
         D_8018FB2C = ta;
         D_8018FA94 = tb;
-        *(Rec9 *)&D_8018FA70 = D_8017FBA8[s0];
+        aD8018FA70_r = D_8017FBA8[s0];
         D_8018E784 = 1;
         D_8018E778 = 1;
         if (D_8018E798 & 2) {

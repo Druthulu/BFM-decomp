@@ -5,8 +5,9 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
 {
 
     extern u16 D_801270C0;
+    extern s16 aD801270C0_s __asm__("D_801270C0");
     extern void (*D_80183B94[])();
-    if (*(s16 *)&D_801270C0 != 3) {
+    if (aD801270C0_s != 3) {
         D_80183B94[param_1->unk2.u]();
     }
 }

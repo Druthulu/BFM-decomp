@@ -1,5 +1,6 @@
 /* func_801596F0 — shared body (overlay slot 0x80128158, h_exact 65664140). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+extern s16 aD801270C0_s __asm__("D_801270C0");
 s32 func_801596F0(Dst *param_1) {
     u8 *base = &(*(u8 *)&guess_g_RenderWork);
     s32 v;
@@ -30,7 +31,7 @@ s32 func_801596F0(Dst *param_1) {
             } while (q < (u32 *)(base + 0x65AC));
         }
 
-        (*(s16 *)&D_801270C0) = 3;
+        aD801270C0_s = 3;
         ((void (*)(s32))func_80129248)(0);
         func_8013C938();
         func_8013CB20();

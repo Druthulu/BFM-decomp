@@ -6,12 +6,14 @@ void func_8013D53C(void *arg0v) {
     extern RecDA34 D_8017FBE0[];
     extern u8 guess_g_DayPeriod; // Names ledger: config/names.tsv guess_g_DayPeriod
     extern u8 D_8018FA70;
+    extern Rec9 aD8018FA70_r __asm__("D_8018FA70");
     extern s32 D_8018E78C;
     Cmd_8013D53C *arg0 = arg0v;
 
     extern u8 D_8017FBE4[];
     extern u8 D_8017FBE8[];
     extern unsigned char D_8018F9D0;
+    extern Rec9 aD8018F9D0_r __asm__("D_8018F9D0");
     extern s16 *D_8018E774;
     extern s32 D_8018E7A4;
     extern s32 D_8018E7A8;
@@ -38,8 +40,8 @@ void func_8013D53C(void *arg0v) {
     D_8018F9B8 = b2;
     D_8018F9D9 = b2;
 
-    (*(Rec9 *)&D_8018F9D0) = ((Rec9 *)D_8017FBA8)[D_8018E780];
-    (*(Rec9 *)&D_8018FA70) = *(Rec9 *)(&D_8018F9B8 + 0x18);  /* same addr as (*(S9 *)&D_8018F9D0); distinct sym defeats cse, keeps %hi/%lo */
+    aD8018F9D0_r = ((Rec9 *)D_8017FBA8)[D_8018E780];
+    aD8018FA70_r = *(Rec9 *)(&D_8018F9B8 + 0x18);  /* same addr as (*(S9 *)&D_8018F9D0); distinct sym defeats cse, keeps %hi/%lo */
 
     D_8018FA98 = 1;
     D_8018E794 = -1;

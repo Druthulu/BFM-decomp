@@ -4,6 +4,7 @@ extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_Play
 extern s32 D_80127518;
 extern s16 currentLocationId;
 extern s16 D_8011DB0C;
+extern u16 D_8011DB0C_r __asm__("D_8011DB0C");
 extern u16 D_8011F748;
 extern s16 D_8011DB1A;
 extern void func_80149020(Unkstruct_80126B58 *a0);
@@ -80,7 +81,7 @@ LAB_EC8:
         func_80165718(param_1);
         return;
     }
-    db0c = *(u16 *)&D_8011DB0C;
+    db0c = D_8011DB0C_r;
     if (db0c == 1) goto LAB_FA8;
     if (db0c < 2) goto LAB_AC;
     if (db0c == 2) goto LAB_FD4;

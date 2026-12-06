@@ -15,6 +15,7 @@ extern s32 guess_OpenTextWindow(s32 a0);
 void func_80158638(Unkstruct_80126B58 *a0) {
     extern u8 D_800B9A64;
     extern s16 g_PlayerHp;
+    extern u16 ag_PlayerHp_u __asm__("g_PlayerHp");
     extern u8 D_800B9A17;
     extern u8 D_80110EC0;
     s32 v1;
@@ -34,7 +35,7 @@ void func_80158638(Unkstruct_80126B58 *a0) {
     if (v1 != 0 && (v1 & 0x08000000) == 0) {
         return;
     }
-    if (*(u16 *)&g_PlayerHp != 0) {
+    if (ag_PlayerHp_u != 0) {
         return;
     }
     if (((s16)KR_AS(s32, func_80159464)(a0) <= 0 || (s16)KR_AS(s32, func_80159464)(a0) >= 6) &&

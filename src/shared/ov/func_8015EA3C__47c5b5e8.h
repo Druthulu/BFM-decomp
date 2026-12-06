@@ -3,6 +3,7 @@
 void func_8015EA3C(void *arg0) {
 
     extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
+    extern u16 aCameraRelativeYaw_u __asm__("guess_g_CameraRelativeYaw");
     s32 invec[4];
     s32 outbuf[4];
     s32 temp;
@@ -52,7 +53,7 @@ Ldefault:
     }
     if (func_800CF8B4() != 0) {
         *(u16 *)(*(s32 *)((u8 *)arg0 + 0x20) + 0x12) =
-            ((*(u16 *)&guess_g_CameraRelativeYaw) + ((s32 (*)(void *))guess_GetCameraYaw)(arg0)) & 0xFFF;
+            (aCameraRelativeYaw_u + ((s32 (*)(void *))guess_GetCameraYaw)(arg0)) & 0xFFF;
     }
     temp = func_80148E54(arg0);
     if ((s16)temp >= 0) {

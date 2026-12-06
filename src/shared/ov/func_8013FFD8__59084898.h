@@ -1,5 +1,6 @@
 /* func_8013FFD8 — shared body (overlay slot 0x80128158, h_exact 59084898). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
+extern s16 aMenuCategory_s __asm__("guess_g_MenuCategory");
 s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
 
     extern u8  D_80180314[];
@@ -43,7 +44,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
         break;
     }
     case 2:
-        switch ((*(s16 *)&guess_g_MenuCategory)) {                         /* jtbl_801D88B8 */
+        switch (aMenuCategory_s) {                         /* jtbl_801D88B8 */
         case 0: {
             s16 v1 = (s16) arg1;
             if (v1 < 5) {
