@@ -1156,3 +1156,4 @@ C0703 | pa_guard around watchdog.py batches false-stalls: inner setsid group hid
 C0704 | Shared or overlay-own data: test the address against main/resident LOAD segments, not names | restruct,rung-T,overlay,global,resident,elf,address,t22 | 2026-12-03 | 3.45/T22 | P3.45 T22.c24 GOV fix
 C0705 | Byte-identical but wrong: a pointer-holding global retyped as the pointee by value | restruct,rung-T,global,pointer,meaning,review,t22 | 2026-12-03 | 3.45/T22 | P3.45 T22 pass08 (expert review of red diff)
 C0706 | git reads beside a committing batch: --no-optional-locks; restore with reset then checkout | git,index.lock,commit,restore,batch,race,t22 | 2026-12-03 | 3.45/T22 | P3.45 T22 pass11 commit refused
+C0707 | Pinpoint a ratchet casts_untypeable rise: source census on HEAD vs the red diff | ratchet,untypeable,struct_twins,rung-T,diagnosis,t22 | 2026-12-06 | 3.45/T22 | P3.45 T22 attempt 14
