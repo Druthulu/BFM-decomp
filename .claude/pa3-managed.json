@@ -11,8 +11,8 @@
       "user": null
     },
     ".claude/agents/pa-claude.md": {
-      "base": "3.36.29",
-      "sha": "065c46d4ea176cc90655fd13029d1f187d18b7af84164db955f2ae3d88d7330f",
+      "base": "3.36.30",
+      "sha": "daf5e8b1443e434a924ddaea94843106a989895668a6bf0350f1ab9344c178e8",
       "user": null
     },
     ".claude/agents/pa-coder.md": {
@@ -21,8 +21,8 @@
       "user": null
     },
     ".claude/agents/pa-expert.md": {
-      "base": "3.36.16",
-      "sha": "1ebc731eb0165eb2c8127e86dfcc339d3e96d5cc7fd56ec876883fd116aeb7f6",
+      "base": "3.36.17",
+      "sha": "2aff57cd9de1a98b122bbc41cdc3cbd2521f3bfbb7f69be7ab2b1328501ec77f",
       "user": null
     },
     ".claude/agents/pa-planner.md": {
@@ -347,9 +347,9 @@
     }
   },
   "format": 1,
-  "git": "d6855231",
-  "installed": "2026-12-06T09:42:44Z",
+  "git": "8bfa90cc",
+  "installed": "2026-12-06T18:31:16Z",
   "package": null,
-  "phase": "3.36.11",
-  "upstream_version": "3.36.11"
+  "phase": "3.36.12",
+  "upstream_version": "3.36.12"
 }
