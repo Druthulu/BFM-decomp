@@ -4550,7 +4550,7 @@ void func_80181414(void *a0) {
  * pairs, counted as emitted) identical to the target .s in order.
  */
 
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_8012CBCC(s32 a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -4849,7 +4849,7 @@ extern u8   D_8018F9A0[];
 extern u8   guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 
 
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern u8 D_8018F990[];
 extern u8 D_8018F998[];
 extern void (*D_8018F9CC)(void *);

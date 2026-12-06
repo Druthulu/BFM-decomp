@@ -375,7 +375,7 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 extern void func_8012D4B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_8012D5DC(void);
 extern s16 D_80126B98;
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern int func_8012D664(int arg0, int arg1, int arg2);
 extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
@@ -7070,18 +7070,18 @@ void func_80165E2C(u16 *arg0) {
 }
 
 
-extern void func_80165FA4(s32 a0, s32 a1, s32 a2);
+extern void func_80165FA4(Unkstruct_80126B58 *arg0, s32 arg1, s32 arg2);
 #include "../shared/ov/func_80165E90.h"
 
 
 extern void func_80013F3C(s32 a0);
 extern void func_80020F34(s32 a0, s32 a1);
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
-void func_80165FA4(s32 arg0, s32 arg1, s32 arg2)
+void func_80165FA4(Unkstruct_80126B58 *arg0, s32 arg1, s32 arg2)
 {
     s32 buf[8];
     func_80013F3C((s32)buf);
-    func_80020F34((s32)buf, ((Unkstruct_80165FA4 *)arg0)->unk20.val + 0x18);
+    func_80020F34((s32)buf, arg0->unk20.val + 0x18);
     ((void (*)(void *, void *, void *))ApplyMatrixSV)(buf, arg1, arg1);
     ((void (*)(void *, void *, void *))ApplyMatrixSV)(buf, arg2, arg2);
 }
@@ -7263,7 +7263,7 @@ s32 func_80166690(s32 param_1, s32 param_2)
 extern void guess_GetPlayerFramePointsA(s32 a0, s32 a1);
 extern void guess_GetPlayerFramePointsB(s32 a0, s32 a1);
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
-extern void func_80165FA4(s32 a0, s32 a1, s32 a2);
+extern void func_80165FA4(Unkstruct_80126B58 *arg0, s32 arg1, s32 arg2);
 
 /* func_80166994 — trail/afterimage ring recorder (0xC4-stride Trail records at D_80184418).
  * param_2: 0=init, 1=advance(record), 2=fadeout; param_3: trail index (s16); param_4: divisor (s16).

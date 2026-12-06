@@ -3990,7 +3990,7 @@ extern void (*D_80188118[])(void);
 #undef SHARED_FN
 
 
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 
 
 #define SHARED_FN func_8017FB08

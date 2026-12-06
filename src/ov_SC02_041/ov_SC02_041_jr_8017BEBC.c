@@ -4813,7 +4813,7 @@ void func_8017FD14(s32 a0)
 
 extern s16 D_80126B98;
 extern s16 D_80126B9A;
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s16 D_80126B96;
 extern u8 D_8019AD74[];
 extern u8 D_8019AD7C[];

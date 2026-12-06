@@ -3331,7 +3331,7 @@ void func_8017F228() {
 }
 
 
-extern s32 func_8012DEB8(s32, s32, s32);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern u16 D_801880E0;
 extern u16 D_801880E2;
 extern u16 D_801880E4;

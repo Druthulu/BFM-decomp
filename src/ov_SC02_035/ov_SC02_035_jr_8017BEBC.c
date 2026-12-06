@@ -3132,7 +3132,7 @@ void func_8017D85C(s32 a0) {
  * func_80180AF0); same `void (*[])(...)` form as D_801A9EB8 (TU:3653).
  * func_8002D59C is declared nowhere in this TU. */
 
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_8012BD14(s32 a0);
 extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
 
@@ -6388,7 +6388,7 @@ void func_8018288C(s32 a0)
 extern s32 func_80153BD8(s32 a0);
 extern s32 func_80153BF0(s32 a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_80153C74(s16 a0, s16 a1);
 
@@ -6459,7 +6459,7 @@ void func_801829C0(void *a0) {
 extern s32 func_80153BD8(s32 a0);
 extern s32 func_80153BF0(s32 a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_80153C74(s16 a0, s16 a1);
 
@@ -6588,7 +6588,7 @@ void func_80182CEC(void) {
 
 
 void func_80182CF4(s32 entity) {
-    extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+    extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
     extern u16 D_80126B96;
@@ -6641,7 +6641,7 @@ void func_80182D94(s32 a0) {
 
 
 void func_80182DE8(s32 a0) {
-    extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+    extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
     extern u16 D_80126B96;

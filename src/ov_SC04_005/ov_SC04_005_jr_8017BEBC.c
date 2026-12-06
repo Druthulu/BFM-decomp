@@ -6840,7 +6840,7 @@ s32 a0;
  */
 
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 

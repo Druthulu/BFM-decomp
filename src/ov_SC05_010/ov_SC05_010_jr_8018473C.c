@@ -3942,7 +3942,7 @@ void func_801861D0(s32 a0) {
 }
 
 
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern u16 D_80126B96;
 extern s16 D_80126B98;
 extern s32 D_80127078;
@@ -4019,7 +4019,7 @@ void func_801863E0(s32 a0) {
 }
 
 
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern u16 D_80126B96;
 extern s16 D_80126B98;
 extern s32 D_80127078;

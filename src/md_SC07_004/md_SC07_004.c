@@ -6851,7 +6851,7 @@ void func_801AA540(void *arg0) {
 }
 
 
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 
 s32 func_801AA584(s32 a0) {
     s16 local_10[3]; /* sp+0x10 */

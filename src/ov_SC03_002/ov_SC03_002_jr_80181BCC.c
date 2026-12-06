@@ -2645,7 +2645,7 @@ extern void func_8017D604(s32 arg0);
 extern void func_8017E68C(Unkstruct_801202A0 *a0);
 extern void (*D_801892B0[])(void);
 extern void func_8017E6CC(void *a0);
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_8017E708(s32 a0, Unkstruct_8017F14C *a1);
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);

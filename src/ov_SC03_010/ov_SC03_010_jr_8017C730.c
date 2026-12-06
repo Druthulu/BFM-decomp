@@ -3503,7 +3503,7 @@ void func_8017E660(void *a0) {
 
 
 
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern u8 D_80183C2C[];
 
 s32 func_8017E69C(s32 a0) {

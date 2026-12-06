@@ -4651,7 +4651,7 @@ void func_801814A4(s32 s0) {
 }
 
 
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 
 s32 func_80181520(void *a0) {
     short arr[4][4];
@@ -7241,7 +7241,7 @@ void func_801844D4(s32 a0) {
  * func_80180AF0); same `void (*[])(...)` form as D_801A9EB8 (TU:3653).
  * func_8002D59C is declared nowhere in this TU. */
 
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_8012BD14(s32 a0);
 extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
 

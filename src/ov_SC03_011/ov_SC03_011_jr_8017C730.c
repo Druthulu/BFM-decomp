@@ -4272,7 +4272,7 @@ extern void (*D_80185458[])(void);
 #include "common.h"
 
 
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 
 s32 func_8017F14C(s32 a0, s32 a1) {
     Vec4h_8017F14C p1;

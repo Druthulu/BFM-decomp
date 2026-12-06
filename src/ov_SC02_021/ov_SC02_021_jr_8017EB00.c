@@ -2693,7 +2693,7 @@ extern u8 D_800A6610[];
 extern u8 *D_800A5E60;
 extern s32 func_8017DC10(s32 *a);
 extern s32 func_8017E4DC(s32 arg0, s32 arg1, s32 *arg2);
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_8017E608(s32 a0, s32 a1, s16 a2);
 extern u16 D_800B99D8;
 extern u8 *func_8012913C(s32 arg);

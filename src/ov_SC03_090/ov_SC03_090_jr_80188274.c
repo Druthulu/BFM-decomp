@@ -2718,7 +2718,7 @@ extern void func_80181EC8(int param_1);
 extern void func_8013B7F4(void *a0, int a1);
 extern unsigned char D_8018F7A8[];
 extern s32 func_80181F84(void);
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_8012BD14(s32 a0);
 extern void func_8002D59C(s32 a0, u16 a1, s32 a2);
 extern void func_80181FA4(s32 a0);
@@ -4087,7 +4087,7 @@ void func_80189C28(s32 a0)
 extern s32 func_80153BD8(s32 a0);
 extern s32 func_80153BF0(s32 a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_80153C74(s16 a0, s16 a1);
 
@@ -4158,7 +4158,7 @@ void func_80189D5C(void *a0) {
 extern s32 func_80153BD8(s32 a0);
 extern s32 func_80153BF0(s32 a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_80153C74(s16 a0, s16 a1);
 
@@ -4287,7 +4287,7 @@ void func_8018A088(void) {
 
 
 void func_8018A090(s32 entity) {
-    extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+    extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
     extern u16 D_80126B96;
@@ -4340,7 +4340,7 @@ void func_8018A130(s32 a0) {
 
 
 void func_8018A184(s32 a0) {
-    extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+    extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
     extern u16 D_80126B96;

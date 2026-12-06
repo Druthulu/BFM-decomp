@@ -3410,7 +3410,7 @@ extern void (*D_801887D4[])(void);
 
 
 
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern u16 D_801887A8;
 extern u16 D_801887AA;
 extern u16 D_801887AC;

@@ -4704,7 +4704,7 @@ void func_8017FF9C(void *a0) {
 
 
 extern s16 D_80126B98;
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern u16 D_80190E34[];
 extern u16 D_80190E36[];
 extern u16 D_80190E38[];

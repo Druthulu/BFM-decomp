@@ -3842,7 +3842,7 @@ writereg:
  * allocno_compare breaks by allocno number, and the swap survives.)
  */
 
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 
 
 s32 func_8017EFAC(s32 a0, s32 a1) {

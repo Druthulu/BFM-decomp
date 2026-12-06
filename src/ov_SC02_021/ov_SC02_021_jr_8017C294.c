@@ -3439,7 +3439,7 @@ s32 func_8017E4DC(s32 arg0, s32 arg1, s32 *arg2)
 }
 
 
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 
 
 s32 func_8017E608(s32 a0, s32 a1, s16 a2) {

@@ -1089,7 +1089,7 @@ void func_80187348(s32 a0, s32 a1) {
  * Returns 1 on the first nonzero collision result, else 0.
  */
 
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 
 
 s32 func_801873FC(s32 a0) {
@@ -4471,7 +4471,7 @@ void func_8018C1C0(void *a0) {
 
 #include "common.h"
 
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern u16 D_80126B96;
 extern s16 D_80126B98;
 

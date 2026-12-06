@@ -3498,7 +3498,7 @@ void func_8017E25C(s32 a0)
 
 #include "common.h"
 
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 
 
 s32 func_8017E2F4(s32 a0, s32 a1) {
@@ -4082,7 +4082,7 @@ void func_8017EED8(s32 a0in) {
 
 /* func_8012DEB8: shared engine-core collision-probe routine, verified sig at
  * src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c:3492 (also used TU:375,6408,6479). */
-extern s32 func_8012DEB8(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 
 /* a1 is a "hit-list" record: u16 count @0x0, u16 half-width @0x2, u16
  * arr[count] @0x8 (fields @0x4/@0x6 exist per the caller in
