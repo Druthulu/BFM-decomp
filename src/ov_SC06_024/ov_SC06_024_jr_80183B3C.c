@@ -2934,7 +2934,7 @@ void func_80183B3C(void *a0) {
         break;
     case 4:
     case 5:
-        ((Unkstruct_80126B58 *)a0)->unkD0 = guess_SpawnActor(0x2F9, 6, (s32)a0);
+        ((Unkstruct_80126B58 *)a0)->unkD0.val = guess_SpawnActor(0x2F9, 6, (s32)a0);
         break;
     case 6:
         break;
@@ -3653,7 +3653,7 @@ void func_80184AE8(s32 p)
         }
         return;
     case 2:
-        s1 = ((Unkstruct_80126B58 *)p)->unkD0;
+        s1 = ((Unkstruct_80126B58 *)p)->unkD0.val;
         if (s1 == 0 || CAST_SIGN(s16, s1, 0x36) != ((Unkstruct_801202A0 *)p)->blkDC.f.extC.kSC06_018_80183A00.unkEE ||
             guess_TickWaitTimer(p) != 0) {
             ((Unkstruct_80126B58 *)p)->unk2.u = 4;
@@ -3665,8 +3665,8 @@ void func_80184AE8(s32 p)
         ((Unkstruct_801202A0 *)p)->blkDC.f.extC.kSC06_018_80183A00.unkE8 = r;
         goto LAB_80184738;
     case 3:
-        ((void (*)(void *))guess_FreeActor)((void *)((Unkstruct_80126B58 *)p)->unkD0);
-        ((Unkstruct_80126B58 *)p)->unkD0 = 0;
+        ((void (*)(void *))guess_FreeActor)((void *)((Unkstruct_80126B58 *)p)->unkD0.val);
+        ((Unkstruct_80126B58 *)p)->unkD0.val = 0;
         func_8001C924(((Unkstruct_80126B58 *)p)->unk20.val, &D_801BEF54);
         guess_StartActorSequence(p, D_801D3284);
         ((Unkstruct_801202A0 *)p)->unk44.w.unk48 = 0x4650;

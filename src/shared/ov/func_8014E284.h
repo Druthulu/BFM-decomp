@@ -28,7 +28,7 @@ s32 func_8014E284(Unkstruct_80126B58 *a0, s16 *arg1, s16 *arg2) {
             r1 = (s16)ratan2(dz, dx);
             r2 = (s16)ratan2(az, ax);
             if ((s16)func_80012A60(r1, r2) < 0x400) {
-                a0->unk170 = (s32)p;
+                a0->unk170 = p;
                 a0->unk4.i.hi.u = a2[0];
                 a0->unk8.i.hi.u = a2[1] + 0x10;
                 a0->unkC.i.hi.u = a2[2];

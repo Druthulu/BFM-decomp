@@ -5515,7 +5515,7 @@ void func_80181398(s32 param_1) {
     ret = ((s32 (*)(s32))func_8012CBF4)(param_1);
     s0 = param_1;
     h = ((Unkstruct_80126B58 *)s0)->unk8.i.hi.s;
-    p = ((Unkstruct_80126B58 *)s0)->unkD0;
+    p = ((Unkstruct_80126B58 *)s0)->unkD0.val;
     if (h >= 0x81) {
         if (p != 0) {
             func_801439C0((u8 *)p);

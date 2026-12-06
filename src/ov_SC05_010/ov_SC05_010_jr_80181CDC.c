@@ -4049,7 +4049,7 @@ void func_801843C4(s32 param_1)
         goto fail;
     }
     v0 = func_801849DC(param_1, (s32)D_80193ECC, 0x310, 0x100, 0xA2);
-    ((Unkstruct_80126B58 *)param_1)->unkD0 = v0;
+    ((Unkstruct_80126B58 *)param_1)->unkD0.val = v0;
     if (v0 == 0) {
         guess_ZeroMemory((void *)CAST_SIGN(s32, param_1, 0xCC), 0x38);
     fail:

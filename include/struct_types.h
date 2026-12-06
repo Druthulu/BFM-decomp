@@ -89,7 +89,8 @@ typedef struct {
         u32 u;
         s32 s;
     } unk44;
-    /* 0x0048 */ u8 pad48[0x5];
+    /* 0x0048 */ u8 pad48[0x4];
+    /* 0x004c */ s8 unk4C;
     /* 0x004d */ u8 unk4D;
     /* 0x004e */ u8 unk4E;
     /* 0x004f */ u8 unk4F;
@@ -141,7 +142,13 @@ typedef struct {
     /* 0x0090 */ union { s32 val; struct { u16 lo; u16 hi; } i; } unk90; /* i: P10 u16 views (T21.c13) */
     /* 0x0094 */ union { s32 val; struct { u16 lo; u16 hi; } i; } unk94;
     /* 0x0098 */ s16 unk98;
-    /* 0x009a */ u8 pad9A[0xe];
+    /* 0x009a */ u8 pad9A[0x2];
+    /* 0x009c */ u16 unk9C;
+    /* 0x009e */ u8 pad9E[0x2];
+    /* 0x00a0 */ union { s16 s; u16 u; } unkA0;
+    /* 0x00a2 */ union { s16 s; u16 u; } unkA2;
+    /* 0x00a4 */ union { s16 s; u16 u; } unkA4;
+    /* 0x00a6 */ u8 padA6[0x2];
     /* 0x00a8 */ union { u8 u; s8 s; } unkA8;
     /* 0x00a9 */ u8 unkA9;
     /* 0x00aa */ union { u16 u; s16 s; } unkAA;
@@ -150,9 +157,9 @@ typedef struct {
         s16 s;
     } unkAC;
     /* 0x00ae */ u16 unkAE;
-    /* 0x00b0 */ union { s32 s; u32 u; } unkB0;
+    /* 0x00b0 */ union { s32 s; u32 u; s32 *p; } unkB0; /* p: anim table (func_80154190) */
     /* 0x00b4 */ union { s32 val; s32 *p; } unkB4;
-    /* 0x00b8 */ union { u16 u; s16 s; } unkB8;
+    /* 0x00b8 */ union { u16 u; s16 s; struct { u8 lo; u8 hi; } b; } unkB8; /* b: as unk20C/unk244 */
     /* 0x00ba */ u16 unkBA;
     /* 0x00bc */ u8 unkBC;
     /* 0x00bd */ s8 unkBD;
@@ -164,10 +171,11 @@ typedef struct {
     /* 0x00c9 */ u8 unkC9;
     /* 0x00ca */ u8 padCA[0x2];
     /* 0x00cc */ union { u32 u; s32 s; } unkCC;
-    /* 0x00d0 */ s32 unkD0;
+    /* 0x00d0 */ union { s32 val; s32 *p; } unkD0; /* p: texanim table indexed by unkD8 (func_80154C24) */
     /* 0x00d4 */ u16 unkD4;
     /* 0x00d6 */ s16 unkD6;
-    /* 0x00d8 */ u8 padD8[0x2];
+    /* 0x00d8 */ union { u8 u; s8 s; } unkD8;
+    /* 0x00d9 */ s8 unkD9;
     /* 0x00da */ u8 unkDA;
     /* 0x00db */ u8 padDB[0x1];
     /* 0x00dc */ s8 unkDC;
@@ -231,11 +239,11 @@ typedef struct {
     /* 0x0162 */ u8 pad162[0xa];
     /* 0x016c */ u16 unk16C;
     /* 0x016e */ u16 unk16E;
-    /* 0x0170 */ s32 unk170;
-    /* 0x0174 */ s32 unk174;
+    /* 0x0170 */ struct Unkstruct_801202A0 *unk170; /* ObjectTable walk slot (func_8014DD8C.h:33) */
+    /* 0x0174 */ struct Unkstruct_801202A0 *unk174; /* stood-on actor (guess_ClearStoodOnActor) */
     /* 0x0178 */ struct Unkstruct_801202A0 *unk178;
-    /* 0x017c */ u8 pad17C[0x4];
-    /* 0x0180 */ s32 unk180;
+    /* 0x017c */ struct Unkstruct_801202A0 *unk17C;
+    /* 0x0180 */ struct Unkstruct_801202A0 *unk180;
     /* 0x0184 */ union { s32 s; u32 u; } unk184;
     /* 0x0188 */ s16 unk188;
     /* 0x018a */ s16 unk18A;
@@ -247,7 +255,8 @@ typedef struct {
     /* 0x0198 */ s32 unk198;
     /* 0x019c */ s32 unk19C;
     /* 0x01a0 */ u8 unk1A0;
-    /* 0x01a1 */ u8 pad1A1[0x7];
+    /* 0x01a1 */ u8 pad1A1[0x3];
+    /* 0x01a4 */ struct Unkstruct_801202A0 *unk1A4; /* an actor: read at +0xDC, +0xFC (func_80150C48.h) */
     /* 0x01a8 */ u8 unk1A8;
     /* 0x01a9 */ u8 unk1A9;
     /* 0x01aa */ u8 unk1AA;
@@ -262,7 +271,10 @@ typedef struct {
     /* 0x01be */ u8 unk1BE;
     /* 0x01bf */ u8 pad1BF[0x1];
     /* 0x01c0 */ u8 unk1C0;
-    /* 0x01c1 */ u8 pad1C1[0x5];
+    /* 0x01c1 */ u8 pad1C1[0x2];
+    /* 0x01c3 */ u8 unk1C3;
+    /* 0x01c4 */ union { s8 s; u8 u; } unk1C4; /* s8 func_8014B5B0, u8 func_8014B5B8 */
+    /* 0x01c5 */ u8 unk1C5;
     /* 0x01c6 */ u8 unk1C6;
     /* 0x01c7 */ s8 unk1C7;
     /* 0x01c8 */ union { u16 u; s16 s; } unk1C8;
@@ -273,7 +285,9 @@ typedef struct {
     /* 0x01d2 */ u8 pad1D2[0x2];
     /* 0x01d4 */ s32 unk1D4;
     /* 0x01d8 */ s32 unk1D8;
-    /* 0x01dc */ u8 pad1DC[0xc];
+    /* 0x01dc */ u8 pad1DC[0x4];
+    /* 0x01e0 */ s32 unk1E0;
+    /* 0x01e4 */ union { s32 val; struct { s16 lo; union { s16 s; u16 u; } hi; } i; } unk1E4; /* s32 func_80149204; s16/u16 +0x1E6 func_80149210/_8228 */
     /* 0x01e8 */ s32 unk1E8;
     /* 0x01ec */ u8 pad1EC[0x4];
     /* 0x01f0 */ s32 unk1F0;

@@ -14,7 +14,7 @@ s32 func_8014E83C(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
             if (*(u16 *)p != 0 && (*(u16 *)(p + 92) & 0x20) &&
                 (t = *(s32 *)(p + 88), t != 0) &&
                 func_80135888(*(s32 *)(p + 32), t, arg1, arg2) != 0) {
-                arg0->unk180 = (s32)p;
+                arg0->unk180 = (Unkstruct_801202A0 *)p;
                 arg0->unk4.i.hi.u = *(u16 *)(p + 6);
                 arg0->unk8.i.hi.u = *(u16 *)(p + 10);
                 arg0->unkC.i.hi.u = *(u16 *)(p + 14);

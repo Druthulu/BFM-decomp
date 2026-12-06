@@ -1280,13 +1280,13 @@ void func_80159C84(u8 *p) {
     if ((((Unkstruct_80126B58 *)p)->unk44.u & 0x200) == 0 && ((Unkstruct_80126B58 *)p)->unkD4 == 0x8000) {
         if (((Unkstruct_80126B58 *)p)->unk234.val >= 3) {
             t = (s32)&D_800D5F44;
-            if (((Unkstruct_80126B58 *)p)->unkD0 == t) {
+            if (((Unkstruct_80126B58 *)p)->unkD0.val == t) {
                 guess_SetTexAnimScript(p, (s32)&D_800D5F34);
                 goto after_b4c;
             }
         } else {
             t = (s32)&D_800D5F14;
-            if (((Unkstruct_80126B58 *)p)->unkD0 == t) {
+            if (((Unkstruct_80126B58 *)p)->unkD0.val == t) {
                 guess_SetTexAnimScript(p, (s32)&D_800D5F04);
                 goto after_b4c;
             }

@@ -5452,7 +5452,7 @@ void func_8017F438(s32 param_1) {
             *(u32 *)(p + 4) &= 0x7FFFFFFF;
         }
 
-        p = ((Unkstruct_80126B58 *)s0)->unkD0;
+        p = ((Unkstruct_80126B58 *)s0)->unkD0.val;
         *(u16 *)(p + 0x8) = CAST_SIGN(u16, s0, 0x6);
         *(u16 *)(p + 0xA) = CAST_SIGN(u16, s0, 0xA);
         *(u16 *)(p + 0xC) = CAST_SIGN(u16, s0, 0xE);
@@ -5559,7 +5559,7 @@ void func_8017F600(s32 param_1) {
             *(u32 *)(p + 4) &= 0x7FFFFFFF;
         }
 
-        p = ((Unkstruct_80126B58 *)s0)->unkD0;
+        p = ((Unkstruct_80126B58 *)s0)->unkD0.val;
         *(u16 *)(p + 0x8) = CAST_SIGN(u16, s0, 0x6);
         *(u16 *)(p + 0xA) = CAST_SIGN(u16, s0, 0xA);
         *(u16 *)(p + 0xC) = CAST_SIGN(u16, s0, 0xE);
@@ -5688,7 +5688,7 @@ void func_8017FC80(s32 param_1) {
             *(u32 *)(p + 4) &= 0x7FFFFFFF;
         }
 
-        p = ((Unkstruct_80126B58 *)s0)->unkD0;
+        p = ((Unkstruct_80126B58 *)s0)->unkD0.val;
         *(u16 *)(p + 0x8) = CAST_SIGN(u16, s0, 0x6);
         *(u16 *)(p + 0xA) = CAST_SIGN(u16, s0, 0xA);
         *(u16 *)(p + 0xC) = CAST_SIGN(u16, s0, 0xE);
