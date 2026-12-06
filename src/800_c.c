@@ -1643,7 +1643,7 @@ void func_80036FB0(s32 arg0, s32 arg1) {
 extern Slot16 D_80076240[];
 extern Slot16 D_80076244[];
 extern struct Vec   D_80064D49[];
-extern Rsc24   D_800A463C[];
+extern Rsc24 D_800A463C[];
 extern u8  D_80076251;
 extern s32 D_8007622C[];
 extern s32 D_80076228;
@@ -1898,7 +1898,7 @@ extern u8   D_8006AEF4;
 extern u8   D_80076298;
 extern Slot16 D_80076244[];   /* T21.c19: was a 16-byte view based at D_80076248 (+4): .unk09 = .unkC.v0.unk0D, .unk0A = .unkC.v0.unk0E */
 extern struct Vec D_80064D4A[];
-extern Rsc24  D_800A4640[];
+extern Rsc24 D_800A4640[];
 extern s16  D_800C5328[];
 extern s16  D_800C532A[];
 

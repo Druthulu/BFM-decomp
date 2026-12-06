@@ -64,7 +64,7 @@ extern u32 D_80076040;
 extern u8 D_80076044[];     /* 0x28-byte record per port */
 extern s32 D_80076094[];
 extern char D_80072DFC[];   /* "BASLUS-00726MUSASHI" */
-extern u8 D_80072E10[];     /* SJIS title, 41 bytes */
+extern Blk41 D_80072E10[];     /* SJIS title, 41 bytes */
 extern char D_80072E3C[];   /* "*" */
 extern u8 D_80063AEC[];     /* icon source: clut @0, frames @0x2C / 0xEC / 0x1AC */
 extern u32 lzss_sectorStagingBuf[];
