@@ -3,7 +3,7 @@
 extern s16 D_8012752C;
 void func_8013A164(struct S8013A0A4 *a0) {
     s32 flags;
-    if (a0->unk40 == 0 || a0->unk18.u == 0 || *a0->unk40 == 2) {
+    if (a0->unk40 == 0 || a0->unk18.u == 0 || a0->unk40->unk0 == 2) {
         flags = a0->field_8 | 0x1000;
         a0->field_8 = flags;
         if (flags & 0x10000) {

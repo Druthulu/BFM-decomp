@@ -2364,7 +2364,9 @@ struct S8013A0A4 {
     /* 0x000c */ u8 unkC;
     /* 0x000d */ u8 padD[0x1];
     /* 0x000e */ u16 unkE;
-    /* 0x0010 */ u8 pad10[0x6];
+    /* 0x0010 */ u8 pad10[0x2];
+    /* 0x0012 */ union { s16 s; u16 u; } unk12;
+    /* 0x0014 */ union { s16 s; u16 u; } unk14;
     /* 0x0016 */ u16 field_16;
     /* 0x0018 */ union {
         s16 s;
@@ -2377,7 +2379,9 @@ struct S8013A0A4 {
     /* 0x0020 */ u8 unk20;
     /* 0x0021 */ u8 pad21[0x1];
     /* 0x0022 */ u8 unk22;
-    /* 0x0023 */ u8 pad23[0x5];
+    /* 0x0023 */ u8 pad23[0x1];
+    /* 0x0024 */ union { s16 s; u16 u; } unk24;
+    /* 0x0026 */ union { s16 s; u16 u; } unk26;
     /* 0x0028 */ union {
         u16 u;
         s16 s;
@@ -2392,9 +2396,15 @@ struct S8013A0A4 {
     /* 0x0032 */ u16 unk32;
     /* 0x0034 */ union { s16 s; u16 u; } unk34;
     /* 0x0036 */ s16 unk36;
-    /* 0x0038 */ u8 pad38[0x8];
-    /* 0x0040 */ s16 *unk40;
-    /* 0x0044 */ u8 pad44[0x8];
+    /* 0x0038 */ u8 pad38[0x2];
+    /* 0x003a */ u16 unk3A;
+    /* 0x003c */ u16 unk3C;
+    /* 0x003e */ u16 unk3E;
+    /* 0x0040 */ struct Cursor_8013A9B4 *unk40; /* the box's cursor slot (func_8013A9B4.h:11); was s16 * */
+    /* 0x0044 */ u8 pad44[0x2];
+    /* 0x0046 */ s16 unk46;
+    /* 0x0048 */ s16 unk48;
+    /* 0x004a */ union { s16 s; u16 u; } unk4A;
 }; /* size = 0x4c */ /* size = 0x4c; T18.c16: text box record, guess_g_TextBoxes stride 0x4C (was 0x38) */
 
 typedef struct {
@@ -4933,5 +4943,15 @@ typedef struct Unkstruct_80186C30 {
     /* 0x0030 */ s16 unk30;
     /* 0x0032 */ u8 pad32[0x2];
 } Unkstruct_80186C30; /* size = 0x34 */
+
+/* Cursor_8013A9B4 — text box cursor (0x10): element of D_8011DA80 (2 x 0x10, func_8013A8FC.h:15-19); box +0x40 holds one (T22.j9) */
+typedef struct Cursor_8013A9B4 {
+    /* 0x0000 */ s16 unk0; /* state */
+    /* 0x0002 */ u16 unk2; /* tick */
+    /* 0x0004 */ struct S8013A0A4 *unk4; /* box */
+    /* 0x0008 */ union { DVECTOR v; struct { u16 x; u16 y; } u; } unk8; /* scale pair: s16 copy from box +0x28 / u16 reads */
+    /* 0x000c */ s16 unkC;
+    /* 0x000e */ s16 unkE;
+} Cursor_8013A9B4; /* size = 0x10 */
 
 #endif /* STRUCT_TYPES_H */
