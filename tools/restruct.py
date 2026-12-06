@@ -9697,7 +9697,9 @@ def t_decl_reach(fn, i, T, old, tu, files, log):
     a file signature_change skipped) -> slot i respelled by t_respell_decl_param (where it reads a word or `old`). Files reaching a binary
     outside the definition's are left (G41: there fn may be another body). Returns files with those added. T22.c28 (GDX, names are
     per binary): such a file is respelled when each of its other binaries has no body of fn and links fn to the definition's single
-    address (t_sym_addr); one needing that respell while another binary's body of fn shares the file -> SystemExit `GDX: …`."""
+    address (t_sym_addr); one needing that respell while another binary's body of fn shares the file -> SystemExit `GDX: …`. T22.c30
+    (GD(a)): a file reaching the definition's binary and another it cannot respell for (its own body, or not linked to the definition:
+    another function's shared header) -> SystemExit `GDX: …` when its prototype needs the respell (was: left)."""
     w = walk()
     bins_of = lambda r: ({a_ for t in t_includers(w).get(r, []) if t.count("/") >= 2 for a_ in (w["tu_aliases"].get(t) or (t.split("/")[1],))}
                          if r.startswith("src/shared/") else set(w["tu_aliases"].get(r, ())))
@@ -9709,7 +9711,8 @@ def t_decl_reach(fn, i, T, old, tu, files, log):
         rb = bins_of(rel) if rel != tu else db                         # the definition's TU: its own aliases too
         if not rb or not db:
             continue
-        if not rb <= db:
+        gdx = None                                                      # T22.c30 (GD(a)): a file declaring fn for the definition's
+        if not rb <= db:                                                # binary and for another it cannot respell for
             if own is None:
                 _, by_name, defs = t_name_index()
                 own = {b for r in sorted(set(defs.get(fn, ())) | set(by_name.get(fn, ()))) if r != tu for b in bins_of(r)}
@@ -9720,14 +9723,22 @@ def t_decl_reach(fn, i, T, old, tu, files, log):
                 raise SystemExit(f"GDX: {rel} declares {fn} for {sorted(linked)[0]} (linked to the definition) and "
                                  f"{sorted(ex & own)[0]} (its own body)")
             if linked != ex:
-                continue
+                if not rb & db:
+                    continue
+                b_ = sorted(ex - linked)[0]                             # T22.c30 (GD(a)): e.g. a shared header's prototype of fn
+                gdx = (f"GDX: {rel} declares {fn} for {sorted(rb & db)[0]} (the definition's binary) and {b_} "   # included by
+                       f"({'its own body' if b_ in own else 'not linked to the definition'})")   # the definition's binary and others
         text = files.get(rel)
         if text is None:
             try:
                 text = (REPO / rel).read_text(errors="surrogateescape")
             except OSError:
                 continue
-        new, k = t_respell_decl_param(text, fn, i, T, olds, left, rel)
+        new, k = t_respell_decl_param(text, fn, i, T, olds, [] if gdx else left, rel)
+        if gdx:
+            if k:                                                       # a prototype the definition's binary reads needs the
+                raise SystemExit(gdx)                                   # respell another binary must not get (was: left as it was,
+            continue                                                    # sig_check_decl DECL-PARAM)
         if k:
             files = dict(files, **{rel: new})
             n += k
@@ -10336,7 +10347,41 @@ def t_gadd_delta(old, new):
     for o, n in hunks:
         for f, rx in T_GADD_FORMS:
             d[f] += len(rx.findall(n)) - len(rx.findall(o))
+        d["U"] += t_arith_rhs(n) - t_arith_rhs(o)                      # T22.c30 (GADD-U): sources turned arith (casts_untypeable)
     return {f: v for f, v in d.items() if v}
+
+
+_T_ASSIGN_RX = re.compile(r"(?<![\w$.>\]*])([A-Za-z_]\w*)\s*=(?!=)")
+
+
+def t_arith_rhs(text):
+    """(pure, T22.c30, GADD-U) The assignments / initialisers `v = rhs` of a plain name in text whose right side struct_twins' source
+    census reads as arith (rhs_flow: parens and the lead cast stripped, no typed form, RHS_ARITH): v's cast sites count casts_untypeable.
+    E.g. `p = (u8 *)&(*(s32 *)&X)` (`)&` reads as a binary and; was `(u8 *)&(*(s32 *)X)`, not arith)."""
+    import struct_twins as st_
+    n = 0
+    for m in _T_ASSIGN_RX.finditer(text):
+        if m.group(1) in tc.KEYWORDS:
+            continue
+        j, d, z = m.end(), 0, len(text)
+        for z in range(j, len(text)):
+            c = text[z]
+            if c in "([{":
+                d += 1
+            elif c in ")]}":
+                if not d:
+                    break
+                d -= 1
+            elif c in ";," and not d:
+                break
+        r = st_.LEAD_CAST.sub("", tc._strip_parens(text[j:z].strip()))
+        if not r or re.fullmatch(st_.ID, r) or any(rx.match(r) for rx in (st_.RHS_CV, st_.RHS_ARROW, st_.RHS_PP, st_.RHS_MPP, st_.RHS_ADDR)):
+            continue
+        mc = st_.RHS_CALL.match(r)
+        if mc and mc.group(1) not in tc.KEYWORDS:
+            continue
+        n += bool(st_.RHS_ARITH.search(r))
+    return n
 
 
 def t_gadd_fmt(d):
@@ -10413,6 +10458,97 @@ def t_gadd_view(masked, q, e, name, arrays, T, fm, gptr):
     off, pre = (o % st, f"{name}[{o // st}].") if dims else (o, f"{name}.")
     p_ = t_word_leaf(T, fm, dict(off=off, width=sc_[0], sign=sc_[1], access="store" if store else "load", ctype=E))
     return (q, z + 1, pre + p_) if p_ else None
+
+
+T_GARR_CAST = r"\(\s*(?:const\s+)?((?:struct\s+|union\s+|unsigned\s+|signed\s+)?[A-Za-z_]\w*)\s*\*\s*\)"
+
+
+def t_garr_extent(masked, name, elem):
+    """(pure-ish, T22.c30, GARR) [(bytes, pos)]: how far past its start the code reaches into the object through `name`: a constant
+    addend on a pointer to it (`(U *)&X + k`, `(U *)&(*(V *)X) + k`, `((U *)X) + k`, `X + k` on an array scope's X: k * sizeof U, a loop
+    bound's one-past-the-end) or a constant element (`X[k]`, `((U *)&X)[k]`: (k + 1) * sizeof U). elem(pos) -> the element type E of the
+    array declaration in scope at pos, else None (a scalar scope: X is its value, &X the address). Variable strides are not read."""
+    word = re.compile(r"(?<![\w$])" + re.escape(name) + r"\b")
+    if not word.search(masked):
+        return []
+
+    def size_of(u):
+        u = sl._norm_type(u)
+        sc_ = sl.scalar_of(u)
+        return (sc_[0] or 1) if sc_ else t_sizeof(canon_alias(u))    # void: GNU byte arithmetic
+
+    def left(j, postfix):                                               # start of the operand ending at masked[:j], else None
+        i = len(masked[:j].rstrip())
+        if masked[i - 1:i] == ")":
+            k, d = i - 1, 0
+            while k >= 0:
+                d += {")": 1, "(": -1}.get(masked[k], 0)
+                if not d:
+                    break
+                k -= 1
+            if k < 0:
+                return None
+            pw = re.search(r"([A-Za-z_]\w*)\s*$", masked[max(0, k - 40):k])
+            if pw and pw.group(1) not in ("return", "case", "else", "do"):
+                return None                                             # a call / sizeof
+            s = k
+        else:
+            mw = re.search(r"[A-Za-z_]\w*$", masked[max(0, i - 80):i])
+            if not mw:
+                return None
+            s = i - len(mw.group(0))
+        pre = masked[max(0, s - 4):s].rstrip()
+        if pre.endswith(".") or pre.endswith("->"):
+            return None
+        while not postfix:
+            pre = masked[max(0, s - 80):s]
+            mc = re.search(T_GARR_CAST + r"\s*$", pre)
+            mu = re.search(r"[&*]\s*$", pre)
+            if mc:
+                s -= len(pre) - mc.start()
+            elif mu and (not re.search(r"[\w)\]]\s*$", pre[:mu.start()]) or re.search(T_GARR_CAST + r"\s*$", pre[:mu.start()])):
+                s -= len(pre) - mu.start()
+            else:
+                break
+        if re.search(r"(?:[\w)\]]\s*[*/%]|->|\.)\s*$", masked[max(0, s - 40):s]):
+            return None                                                 # `a * X + k`: the left operand is not X's
+        return s
+
+    def scale(op, q):                                                   # the pointee size of op (its pointer arithmetic's step)
+        s2 = re.sub(T_GARR_CAST, " ", op)
+        if op.count("(") != op.count(")") or not re.fullmatch(r"[\s&*()]*" + re.escape(name) + r"[\s)]*", s2):
+            return None
+        pre_ = s2[:s2.index(name)]
+        if (1 if elem(q) else 0) + pre_.count("&") - pre_.count("*") != 1:
+            return None                                                 # not the object's address (a scalar scope's value)
+        op = tc._strip_parens(op)
+        m = re.match(T_GARR_CAST, op)
+        if m:
+            return size_of(m.group(1))
+        if op.startswith("&"):
+            r = tc._strip_parens(op[1:])
+            if r.startswith("*"):
+                m = re.match(T_GARR_CAST, tc._strip_parens(r[1:]))
+                return size_of(m.group(1)) if m else None
+            return None
+        return size_of(elem(q)) if op == name and elem(q) else None
+    out = []
+    for m in re.finditer(r"\+(?![+=])\s*(0x[0-9A-Fa-f]+|\d+)[uUlL]*\b(?!\s*[*/%\[(.]|\s*->)", masked):
+        j = m.start()
+        if masked[j - 1:j] == "+" or not re.search(r"[\w)\]]\s*$", masked[max(0, j - 8):j]):
+            continue
+        s = left(j, False)
+        mn = word.search(masked, s, j) if s is not None else None
+        sz = scale(masked[s:j], mn.start()) if mn else None
+        if sz:
+            out.append((int(m.group(1), 0) * sz, mn.start()))
+    for m in re.finditer(r"\[\s*(0x[0-9A-Fa-f]+|\d+)\s*\]", masked):
+        s = left(m.start(), True)
+        mn = word.search(masked, s, m.start()) if s is not None else None
+        sz = scale(masked[s:m.start()], mn.start()) if mn else None
+        if sz:
+            out.append(((int(m.group(1), 0) + 1) * sz, mn.start()))
+    return out
 
 
 # ---- T15.c2: the kinds global / field / ret-of (T_KIND_HOOKS) --------------------------------------------------------------------------
@@ -10766,6 +10902,35 @@ def t_hook_global(ctx):
         P["log"].append(f"mixed declarations: one {T}{' *' if gptr else ''} object; {len(farr)} array-declaring scope(s) keep their element view"
                         + (f" ({part} sized short of one {T})" if part else ""))
     arrays0 = arrays
+    if gaddr and not gptr:                                              # T22.c30 (GARR): an object the code walks past sizeof T
+        st_ = t_sizeof(T)                                               # (pointer stride loops / bounds, constant elements) is
+        dsp_ = {}                                                       # `T X[n]`, never one T by value
+
+        def elem_at(rel, q):
+            sc_ = scope_of(rel, q)
+            ds_ = [m_ for r_, s_, m_ in dsc if r_ == rel and s_ == sc_] or [m_ for r_, s_, m_ in dsc if r_ == rel and s_ is None]
+            if not ds_:
+                return arrays0[0] if arrays0 else None
+            return sl._norm_type(ds_[0].group(2) + (" " + ds_[0].group(3).strip() if ds_[0].group(3).strip() else "")) if ds_[0].group(4) else None
+        for r_, m_ in dm_:
+            dsp_.setdefault(r_, []).append((m_.start(), m_.end()))
+        ext_ = max(((e_, r_, q_) for r_, v_ in views.items() for e_, q_ in t_garr_extent(v_[1], name, lambda q, r=r_: elem_at(r, q))
+                    if not any(a_ <= q_ < b_ for a_, b_ in dsp_.get(r_, ()))), default=None)
+        if st_ and ext_ and ext_[0] > st_:
+            n_, rm_ = divmod(ext_[0], st_)
+            at_ = f"{ext_[1]}:{views[ext_[1]][1].count(chr(10), 0, ext_[2]) + 1}"
+            d0_ = arrays0[1] if arrays0 else None
+            if d0_ == "[]" or (d0_ and int(d0_[1:-1], 0) * st_ >= ext_[0]):
+                P["log"].append(f"GARR: extent {ext_[0]:#x} ({at_}) within {T} {name}{d0_}")
+            elif d0_ == "" and not rm_ and not farr and all("extern" in (m_.group(1) or "") for _, m_ in dm_):
+                arrays0 = (arrays0[0], f"[{n_:#x}]")
+                P["log"].append(f"GARR: extent {ext_[0]:#x} ({at_}) = {n_} x sizeof {T}: typed {T} {name}[{n_:#x}]")
+            else:
+                why_ = ("no whole number of " + T if rm_ else ("mixed array / object declarations" if any(m_.group(4) for _, m_ in dm_)
+                                                              else "declared one object") if not arrays0 else
+                        "a defining declaration" if d0_ == "" and not farr else f"declared {T} {name}{d0_ or ''}")
+                return block(f"GARR: extent {ext_[0]:#x} > sizeof {T} {st_:#x} ({at_}): "
+                             + (f"{T} {name}[{n_:#x}] not typed ({why_})" if not rm_ else why_))
 
     def arr_of(rel, sc):                                                # a scope's view: its own declarations, the file's, c19's
         if (rel, sc) in own:
@@ -13892,6 +14057,17 @@ def type_selftest(ok):
                "md/c28o.c": "#include \"common.h\"\nextern void ft_dx(void *a0);\n\nvoid ft_mo(void) {\n    ft_dx(0);\n}\n",
                "md/c28y.c": "#include \"common.h\"\nextern void ft_dy(void *a0);\n\nvoid ft_my(void) {\n    ft_dy(0);\n}\n",
                "md/c28b.c": "#include \"common.h\"\n\nvoid ft_dy(s32 a0) {\n}\n",
+               "ov/c30a.c": "#include \"common.h\"\nextern s32 D_801900D0;\n\nvoid ft_ar(void) {\n    u8 *p;\n"   # T22.c30 (GARR)
+                            "    for (p = (u8 *)&D_801900D0; p < (u8 *)&D_801900D0 + 0x10; p += 8) {\n        ((TTyp_W *)p)->x2 = 1;\n    }\n"
+                            "    ((TTyp_W *)&D_801900D0)->x4 = 2;\n}\n",
+               "ov/c30b.c": "#include \"common.h\"\nextern u8 D_801900E0[8];\n\nvoid ft_br(void) {\n    u8 *p;\n"
+                            "    ((TTyp_W *)D_801900E0)->x2 = 1;\n    for (p = D_801900E0; p < D_801900E0 + 0x18; p += 8) {\n        ft_take(p);\n    }\n}\n",
+               "ov/c30u.c": "#include \"common.h\"\nextern s32 D_801900F0[];\n\nvoid ft_gu(void) {\n    u8 *p;\n"   # T22.c30 (GADD-U)
+                            "    ((TTyp_W *)D_801900F0)->x2 = 1;\n    p = (u8 *)&(*(s32 *)D_801900F0);\n    ft_take(p);\n}\n",
+               "ov/c30u2.c": "#include \"common.h\"\nextern s32 D_801900F0;\n\nvoid ft_gu2(void) {\n    ((TTyp_W *)&D_801900F0)->x4 = 1;\n}\n",
+               "ov/c30d.c": "#include \"common.h\"\n\nvoid ft_dz(void *a0) {\n    ((TTyp_W *)a0)->x2 = 1;\n}\n",   # T22.c30 (GD(a))
+               "md/c30y.c": "#include \"common.h\"\nextern void ft_dz(s32 a0);\n\nvoid ft_hz(void) {\n    ft_dz(0);\n}\n",
+               "md/c30k.c": "#include \"common.h\"\n\nvoid ft_dz(s32 a0) {\n}\n",
                "ov/c23m.c": "#include \"common.h\"\n#define OTE23 ((TTyp_W *)(D_tbl23 + 0x10))\n\nvoid ft_m(void) {\n    OTE23->x2 = 1;\n}\n\n"
                             "void ft_ag(void) {\n    struct { s16 xy[2]; s32 f; } out;\n    *(s32 *)out.xy = 1;\n}\n\n"
                             "void ft_sh(s32 a0) {\n    s32 p = a0 | 0x80000000;\n    *(s16 *)(p + 4) = 1;\n    if (a0 != 0) {\n        s16 *p;\n"
@@ -13906,13 +14082,15 @@ def type_selftest(ok):
         res_23 = dict(res_22, **{g23[k]: tc.walk_file(v, g23[k]) for k, v in G23.items()})
         bins23 = {g23["shared/ov/c23s.c"]: ("ovA",), g23["ov/c23a.c"]: ("ovA",), g23["ov3/c23b.c"]: ("ovB",), g23["ov/c23d.c"]: ("ovA", "ovB"),
                   g23["ov/c28d.c"]: ("ovG",), g23["md/c28m.c"]: ("mdA",), g23["md/c28o.c"]: ("mdC",), g23["md/c28y.c"]: ("mdA", "mdB"),
-                  g23["md/c28b.c"]: ("mdB",)}                            # T22.c28 (GDX)
+                  g23["md/c28b.c"]: ("mdB",),                            # T22.c28 (GDX)
+                  g23["ov/c30d.c"]: ("ovH",), g23["md/c30y.c"]: ("ovH", "ovJ"), g23["md/c30k.c"]: ("ovJ",)}   # T22.c30 (GD(a))
         _walk = dict(results=res_23, tu_aliases={r_: bins23.get(r_, ("ftbin",)) for r_ in res_23 if r_.endswith(".c")})
         _t_inc = (_walk["tu_aliases"], {g19["ov/c19t.h"]: {g19["ov/c19ti.c"]}})
         ov23 = {"D_80190000": 0x80190000, "D_80190010": 0x80190010}
         T_SYMS_OVERRIDE = dict(T_SYMS_OVERRIDE, ovA=ov23, ovB=ov23, ftbin=dict(T_SYMS_OVERRIDE["ftbin"], **{f"D_801900{k:X}0": 0x80190000 + k * 0x10
-                                                                                                         for k in range(2, 13)}),   # T22.c28: was range(2, 12)
+                                                                                                         for k in range(2, 16)}),   # T22.c30: was range(2, 13)
                                ovG=dict(ft_dx=0x80190100, ft_dy=0x80190110), mdA=dict(ft_dx=0x80190100, ft_dy=0x80190110),
+                               ovH=dict(ft_dz=0x80190200), ovJ=dict(ft_dz=0x80190300),   # T22.c30 (GD(a))
                                mdB=dict(ft_dy=0x801A0000), mdC=dict(ft_dx=0x80190180))   # T22.c28 (GDX): mdA links ovG's bodies
         kw, kf = _t_walls, _t_fnptrs
         try:
@@ -13994,6 +14172,31 @@ def type_selftest(ok):
                and Dy["blocked"] and Dy["pending"] == [f"signature: GDX: {g23['md/c28y.c']} declares ft_dy for mdA (linked to the definition) "
                                                        "and mdB (its own body)"],
                str(Dx["pending"]) + str(sorted(Dx["files"])) + fdx + str(Dy["pending"]))
+            Ar, Br = t_plan("&D_801900D0@ftbin"), t_plan("&D_801900E0@ftbin", "TTyp_W")   # T22.c30 (GARR)
+            fbr = f23(Br, "ov/c30b.c")
+            ok("T T22.c30 GARR: an object the code walks past sizeof T (a pointer loop's bound `(u8 *)&X + 0x10`, T 8 bytes) is never one T "
+               "by value: declared one object -> pending GARR; a sized extern `u8 X[8]` walked to +0x18 -> `T X[0x3]` with element respells",
+               Ar["blocked"] and Ar["pending"] == [f"GARR: extent 0x10 > sizeof TTyp_W 0x8 ({g23['ov/c30a.c']}:6): TTyp_W D_801900D0[0x2] not "
+                                                   "typed (declared one object)"]
+               and not Br["blocked"] and "extern TTyp_W D_801900E0[0x3];\n" in fbr and "    D_801900E0->x2 = 1;\n" in fbr
+               and "p < ((u8 *)D_801900E0) + 0x18;" in fbr
+               and sorted(e_ for e_, _ in t_garr_extent("    q = (u8 *)&(*(s32 *)X) + 0x820;\n    r = ((s32 *)X)[3];\n    s = X + 2;\n"
+                                                        "    t = a * X + 9;\n    u = f(X) + 9;\n", "X", lambda q: "s32")) == [8, 16, 0x820]
+               and t_garr_extent("    q = (u8 *)&(*(s32 *)X) + 0x820;\n", "X", lambda q: None) == [],
+               str(Ar["pending"]) + str(Ar["log"]) + str(Br["pending"]) + str(Br["log"]) + fbr[-300:])
+            Gu = t_gadd(t_plan("&D_801900F0@ftbin", "TTyp_W"), rp("&D_801900F0@ftbin", "TTyp_W"))   # T22.c30 (GADD-U)
+            ok("T T22.c30 GADD-U: a write turning a typeable source arith (`p = (u8 *)&(*(s32 *)X)` -> `(u8 *)&(*(s32 *)&X)`: `)&` reads as "
+               "a binary and, p's casts count untypeable) is refused like a raw cast added: the second attempt's spelling, P/I net 0, no longer passes",
+               Gu["blocked"] and Gu["pending"][-1:] == ["GADD: 2 raw casts added (I-1 P+1 U+1)"]
+               and t_gadd_delta("    p = (u8 *)&(*(s32 *)X);\n", "    p = (u8 *)&(*(s32 *)&X);\n") == {"U": 1}
+               and t_gadd_delta("    p = X;\n", "    p = ((u8 *)&X);\n") == {},
+               str(Gu["pending"]) + str(Gu["log"][-3:]) + str(t_plan("&D_801900F0@ftbin", "TTyp_W")["files"].get(g23["ov/c30u.c"], "")))
+            Dz = t_plan(f"{g23['ov/c30d.c']}:ft_dz:a0")                 # T22.c30 (GD(a))
+            ok("T T22.c30 GD(a): a prototype in a file reaching the definition's binary and another binary with its own body of fn (another "
+               "function's shared header) needs the respell -> blocks GDX (was: left, sig_check_decl DECL-PARAM)",
+               Dz["blocked"] and Dz["pending"] == [f"signature: GDX: {g23['md/c30y.c']} declares ft_dz for ovH (the definition's binary) "
+                                                   "and ovJ (its own body)"],
+               str(Dz["pending"]) + str(Dz["log"][-3:]) + str(sorted(Dz["files"])))
             Un, Et = t_plan("&D_80190050@ftbin", "TTyp_W"), t_plan("&D_80190060@ftbin", "TTyp_W")
             ok("T T22.c23 unsized / E == T: `E X[]` beside `E X[n]` takes its size (one T); an array of T already keeps its declaration "
                "and its plain uses",

@@ -8,8 +8,8 @@
 > its platform SDK need the marked adaptation. The last table lists the tools that are project-only in code (their *shape* is a task;
 > their code does not transfer). *TODO(platform): the MIPS and PlayStation SDK hard-codes are the ones another platform replaces first.*
 >
-> **Coverage:** 357 tool files in scope (submodules, vendored and downloaded code excluded), of which 357 live rows
-> below; per phase: P1 2 · P2 26 · P3 17 · P4 9 · P5 26 · P6 51 · P7 20 · P8 86 · P9 27 · P10 47 · PROJECT-ONLY 46. Superseded tools appear only as pointers to their successor (30 pointer rows); one-offs are omitted. Table rows in all: 387 (the installer checks its copy against this figure).
+> **Coverage:** 358 tool files in scope (submodules, vendored and downloaded code excluded), of which 358 live rows
+> below; per phase: P1 2 · P2 26 · P3 17 · P4 9 · P5 26 · P6 51 · P7 20 · P8 86 · P9 27 · P10 47 · PROJECT-ONLY 47. Superseded tools appear only as pointers to their successor (30 pointer rows); one-offs are omitted. Table rows in all: 388 (the installer checks its copy against this figure).
 
 ## P1 — extraction + manifest
 
@@ -420,6 +420,7 @@
 | `skill_add.py` | turn a captured workflow into a skill | Turns a captured workflow into .claude/skills/<name>/SKILL.md | Project Architect harness |
 | `bfm_extract/test_lzss.py` | unit-test a bespoke compression decoder against known cases | Unit tests for that game-specific compression variant | project-only |
 | `pa3_update.py` | update the harness as one allow-listed command | `update pa3` as one allow-listed command | Project Architect harness |
+| `pa_park.py` | wait at a safe point while a harness update installs, then say to go on | Polls .run/mod/park.json and prints one go-on line once the PA3 update is in or put off | Project Architect harness |
 | `bfm_extract/extract.py` | walk the whole medium and extract every file deterministically | Full-disc extractor bound to one disc's root file list and audio-track handling | project-only |
 | `pa_bugreport.py` | write one Markdown bug report when the harness stalls | Bundles harness state into one attachable Markdown file | Project Architect harness |
 

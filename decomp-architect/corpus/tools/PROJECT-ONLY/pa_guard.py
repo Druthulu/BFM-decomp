@@ -15,13 +15,16 @@ size; new log text read for `PROGRESS:` lines (`n/m`, commas allowed; `<count> <
 sample, the last 20 kept.
 ETA: from progress when two points span 60 s or more, else estimate - elapsed while the estimate lasts (then none);
 `eta_basis` says which.
-Stall: cores under --cpu-pct/100 and the log unchanged, both for --stall-min minutes: `PA_GUARD STALL ...` appended
+Stall: cores under --cpu-pct/100 and nothing new in the log, both for --stall-min minutes (3.36.11: a `PROGRESS:` line
+repeating its count's last text is nothing new, so a reporter printing the same count on a timer hides no stall):
+`PA_GUARD STALL ...` appended
 to the log, the run stopped, its group and its processes outside it (TERM, then KILL after --grace; Windows:
 CTRL_BREAK, then TerminateJobObject), exit 124. The stall is the only stop: 3.34.2 removed the overrun stop (twice
 the estimate, exit 125); a long run is never cut off for its time. Else the command's own exit code.
 Status file `<log>.guard.json` (atomic, each sample and the end): v, cmd, log, pid, started, estimate, updated, state
-(running|done|stalled|stopped), rc, cores, log_bytes, progress {text, n, m, left, unit, at} | null, eta_s, eta_basis,
-last_line, ended, reason. Prints at the end `pa_guard: rc <n> · <elapsed> · <state>` and the log's last --tail lines.
+(running|done|stalled|stopped), rc, cores, log_bytes, progress {text, n, m, left, unit, label, at} | null,
+levels [{label, text, n, m, at}] (3.34.4: nested counts, outermost first), progress_new (3.36.11: when a count
+last changed, else null; the statusline's "no progress" mark), eta_s, eta_basis, last_line, ended, reason. Prints at the end `pa_guard: rc <n> · <elapsed> · <state>` and the log's last --tail lines.
 Contract: docs/pa3-build/3.3/3.34-shell-status-and-titles.md C1. Stdlib only.
 """
 
@@ -52,6 +55,7 @@ READ_CAP = 1 << 20            # new log text read per sample at most (the newest
 PROGRESS_RE = re.compile(r"^\s*PROGRESS:\s*(.*)")
 PAIR_RE = re.compile(r"(\d[\d,]*)\s*/\s*(\d[\d,]*)")
 LEFT_RE = re.compile(r"(\d[\d,]*)\s+([A-Za-z_][\w-]*)\s+left\b")
+MAX_LEVELS = 3                # 3.34.4: nested counts kept (outermost first)
 
 
 def _int(s):
@@ -59,23 +63,61 @@ def _int(s):
 
 
 def parse_progress(line):
-    """A `PROGRESS:` line -> {text, n, m, left, unit} (absent parts None); any other line -> None."""
+    """A `PROGRESS:` line -> {text, n, m, left, unit, label} (absent parts None); any other line -> None.
+    3.34.4: `label` names the count (`batches` in `batches 2/7`, `keys` in `keys 41/187`, the unit of `<n> <unit>
+    left`), so nested counts keep a level each."""
     mo = PROGRESS_RE.match(line)
     if not mo:
         return None
     text = mo.group(1).strip()
-    p = {"text": text[:200], "n": None, "m": None, "left": None, "unit": None}
+    p = {"text": text[:200], "n": None, "m": None, "left": None, "unit": None, "label": ""}
     pair = PAIR_RE.search(text)
     if pair:
         p["n"], p["m"] = _int(pair.group(1)), _int(pair.group(2))
+        before = text[:pair.start()].strip().rstrip(":").strip()
+        after = text[pair.end():].split()
+        p["label"] = (before or (after[0] if after else "")).lower()
     left = LEFT_RE.search(text)
     if left:
         p["left"], p["unit"] = _int(left.group(1)), left.group(2)
+        p["label"] = p["label"] or left.group(2).lower()
     return p
 
 
-def compute_eta(points, estimate, elapsed):
-    """(eta_s, basis): from the pace when two points span PACE_SPAN_S or more, else from the estimate."""
+def take_level(levels, p):
+    """3.34.4: `p` into `levels` (a list, outermost first, in order of each label's first line, at most MAX_LEVELS).
+    A level whose count moves clears the levels inside it until they print again, so a finished inner count is never
+    read against the next outer step."""
+    for i, lv in enumerate(levels):
+        if lv["label"] == p["label"]:
+            if lv.get("n") != p.get("n"):
+                for inner in levels[i + 1:]:
+                    inner.update(text=None, n=None, m=None, left=None)
+            lv.update(p)
+            return
+    if len(levels) < MAX_LEVELS:
+        levels.append(dict(p))
+
+
+def overall_fraction(levels):
+    """3.34.4: the run's done fraction from two or more nested `n/m` levels (an outer step plus the inner share of it),
+    else None."""
+    counted = [lv for lv in levels if lv.get("n") is not None and lv.get("m")]
+    if len(counted) < 2:
+        return None
+    f = 0.0
+    for lv in reversed(counted):
+        f = (lv["n"] + min(1.0, max(0.0, f))) / float(lv["m"])
+    return min(1.0, max(0.0, f))
+
+
+def compute_eta(points, estimate, elapsed, fractions=()):
+    """(eta_s, basis): from the pace when two points span PACE_SPAN_S or more, else from the estimate. 3.34.4: with
+    nested counts, from the pace of the overall fraction (`fractions`: {at, f} points), which the inner count moves."""
+    if len(fractions) >= 2 and fractions[-1]["at"] - fractions[0]["at"] >= PACE_SPAN_S:
+        rate = (fractions[-1]["f"] - fractions[0]["f"]) / float(fractions[-1]["at"] - fractions[0]["at"])
+        if rate > 0:
+            return max(0, int(round((1.0 - fractions[-1]["f"]) / rate))), "progress"
     nm = [p for p in points if p.get("n") is not None and p.get("m") is not None]
     if len(nm) >= 2 and nm[-1]["at"] - nm[0]["at"] >= PACE_SPAN_S:
         rate = (nm[-1]["n"] - nm[0]["n"]) / float(nm[-1]["at"] - nm[0]["at"])
@@ -506,8 +548,8 @@ def main(argv=None):
     started = time.time()
     status = {"v": 1, "cmd": cmd_text[:300], "log": log, "pid": None, "started": started, "estimate": a.estimate,
               "updated": started, "state": "running", "rc": None, "cores": None, "log_bytes": _size(log),
-              "progress": None, "eta_s": None, "eta_basis": None, "last_line": None, "ended": None,
-              "reason": None}
+              "progress": None, "levels": [], "progress_new": None, "eta_s": None, "eta_basis": None,
+              "last_line": None, "ended": None, "reason": None}
 
     job = None
     kw = {}
@@ -537,25 +579,48 @@ def main(argv=None):
         status["pid"] = proc.pid
         rc, state, reason = None, "running", None
     points = []
+    levels = []                   # 3.34.4: nested PROGRESS counts, outermost first
+    fractions = []                # 3.34.4: {at, f} points of the overall fraction
+    seen = {}                     # 3.36.11: each count's last text, by label
     cpu_prev, t_prev = run_cpu(proc.pid, job) if proc else None, started
-    size_prev, last_active = _size(log), started
+    last_active = started
     write_status(spath, status)
 
     def take_sample(now, final=False):
+        """Reads the log's new lines into the status; returns whether they held anything new: a line that is not a
+        `PROGRESS:` line, or a count whose text changed (3.36.11, bfm's side reporter: the same counts appended every
+        90 s kept the log growing, so a stuck run would never read as a stall)."""
         latest = None
+        fresh = False
         for ln in reader.lines(final):
             p = parse_progress(ln)
             if p:
+                p["at"] = now
                 latest = p
+                take_level(levels, p)
+                if seen.get(p["label"]) != p["text"]:
+                    seen[p["label"]] = p["text"]
+                    status["progress_new"] = now
+                    fresh = True
+            elif ln.strip():
+                fresh = True
         if latest:
-            latest["at"] = now
             status["progress"] = latest
             points.append(latest)
             del points[:-KEEP_POINTS]
-        status["eta_s"], status["eta_basis"] = compute_eta(points, a.estimate, now - started)
+        # 3.34.4: the levels (outermost first) for the row, and the overall fraction's pace for the time left
+        status["levels"] = [{k: lv.get(k) for k in ("label", "text", "n", "m", "at")} for lv in levels
+                            if lv.get("text")]
+        f = overall_fraction(levels)
+        if f is not None:
+            f = max(f, fractions[-1]["f"]) if fractions else f      # never backwards (an inner count printed first)
+            fractions.append({"at": now, "f": f})
+            del fractions[:-KEEP_POINTS]
+        status["eta_s"], status["eta_basis"] = compute_eta(points, a.estimate, now - started, fractions)
         status["log_bytes"] = _size(log)
         status["last_line"] = last_line(log)
         status["updated"] = now
+        return fresh
 
     caught = []
     if proc is not None:
@@ -573,12 +638,13 @@ def main(argv=None):
             if cpu is not None and cpu_prev is not None:
                 cores = max(0.0, cpu - cpu_prev) / max(1e-6, now - t_prev)
             cpu_prev, t_prev = cpu, now
-            size = _size(log)
-            if cores is None or cores >= a.cpu_pct / 100.0 or size != size_prev:
+            partial = reader.buf
+            fresh = take_sample(now)
+            # 3.36.11: activity is new text in the log (a partial line still being written counts), never a repeated
+            # count; was any growth of the log's size
+            if cores is None or cores >= a.cpu_pct / 100.0 or fresh or reader.buf != partial:
                 last_active = now
-            size_prev = size
             status["cores"] = None if cores is None else round(cores, 3)
-            take_sample(now)
             elapsed = now - started
             # The log keeps the greppable `PA_GUARD STALL <elapsed>s: …` line; `reason` (the statusline's red row and
             # the conversation's stop line) is the plain part. 3.34.2: a stall is the only stop; a run past its

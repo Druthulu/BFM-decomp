@@ -5,7 +5,7 @@ freshness). The derived columns come from the tree on every run; the authored on
 dictionary, whose coverage is asserted both ways. Read it by NEED: find the phrase that matches what you are trying to do, then the tool,
 then what proved it. The same data generates the day-one kit's manifest and its verbatim tool corpus.*
 
-**Coverage:** 357 tool files in scope (submodules, vendored and downloaded code excluded; `find` and `git ls-files` agree) + 38 retired under `tools/sunset/`. Classes: LIVE 280 (a runtime consumer), REFERENCED 26 (a SETUP row only), ORPHAN 51 (neither) — of 357. Portability: PORTABLE 23, ADAPT 287, PROJECT-ONLY 47.
+**Coverage:** 358 tool files in scope (submodules, vendored and downloaded code excluded; `find` and `git ls-files` agree) + 38 retired under `tools/sunset/`. Classes: LIVE 280 (a runtime consumer), REFERENCED 26 (a SETUP row only), ORPHAN 52 (neither) — of 358. Portability: PORTABLE 23, ADAPT 287, PROJECT-ONLY 48.
 
 ## P1 — extraction + manifest
 
@@ -416,6 +416,7 @@ then what proved it. The same data generates the day-one kit's manifest and its 
 | turn a captured workflow into a skill | `skill_add.py` | Turns a captured workflow into .claude/skills/<name>/SKILL.md | — | Project Architect harness | ORPHAN |
 | unit-test a bespoke compression decoder against known cases | `bfm_extract/test_lzss.py` | Unit tests for that game-specific compression variant | .github/workflows/no-rom.yml | project-only | LIVE |
 | update the harness as one allow-listed command | `pa3_update.py` | `update pa3` as one allow-listed command | pa_ext.py | Project Architect harness | LIVE |
+| wait at a safe point while a harness update installs, then say to go on | `pa_park.py` | Polls .run/mod/park.json and prints one go-on line once the PA3 update is in or put off | — | Project Architect harness | ORPHAN |
 | walk the whole medium and extract every file deterministically | `bfm_extract/extract.py` | Full-disc extractor bound to one disc's root file list and audio-track handling | Makefile, extract_exe.py, verify_worktree.py | project-only | LIVE |
 | write one Markdown bug report when the harness stalls | `pa_bugreport.py` | Bundles harness state into one attachable Markdown file | — | Project Architect harness | ORPHAN |
 
