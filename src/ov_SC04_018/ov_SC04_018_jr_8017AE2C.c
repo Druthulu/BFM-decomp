@@ -4397,18 +4397,18 @@ void func_8017E8A4(void *a0) {
 
 extern s16 D_80191110[];
 extern s32 D_80191270;
-extern s32 D_801E7AAC;
+extern Cmd_80178D40 *D_801E7AAC;
 extern s32 guess_GetStoryProgress(void);
 
 void func_8017E8FC() {
     extern s16 D_80191110[];
     extern s32 D_80191270;
-    extern s32 D_801E7AAC;
+    extern Cmd_80178D40 *D_801E7AAC;
 
     if (guess_GetStoryProgress() < 0x2BC) {
-        ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)D_80191110;
+        D_801E7AAC->a.w = (s32)D_80191110;
     } else {
-        ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)&D_80191270;
+        D_801E7AAC->a.w = (s32)&D_80191270;
     }
 }
 
@@ -4659,7 +4659,7 @@ extern s32 D_8019151C;
 extern s32 D_8019152C;
 extern s32 D_8019153C;
 extern s32 D_8019154C;
-extern s32 D_801E7AAC;
+extern Cmd_80178D40 *D_801E7AAC;
 
 void func_8017EE6C(void)
 {
@@ -4670,38 +4670,38 @@ void func_8017EE6C(void)
     if (t < 0x276) {
         c = guess_TestGameFlag(0x10C) & 0xFF;
         if (c != 0) {
-            ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)&D_80191364;
+            D_801E7AAC->a.w = (s32)&D_80191364;
         } else {
             c = guess_TestGameFlag(0x10D) & 0xFF;
             if (c != 0) {
-                ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)&D_80191484;
+                D_801E7AAC->a.w = (s32)&D_80191484;
             } else {
-                ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)&D_8019133C;
+                D_801E7AAC->a.w = (s32)&D_8019133C;
             }
         }
     } else if (t < 0x280) {
         c = guess_TestGameFlag(0x10C) & 0xFF;
         if (c != 0) {
-            ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)&D_8019138C;
+            D_801E7AAC->a.w = (s32)&D_8019138C;
         } else {
             c = guess_TestGameFlag(0x10D) & 0xFF;
             if (c != 0) {
-                ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)&D_80191494;
+                D_801E7AAC->a.w = (s32)&D_80191494;
             } else {
-                ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)&D_801913B4;
+                D_801E7AAC->a.w = (s32)&D_801913B4;
             }
         }
     } else if (t < 0x294) {
         if (func_800D0F8C(0x63) != 0 || func_800D0F8C(0x64) != 0 ||
             func_800D0F8C(0x65) != 0 || func_800D0F8C(0x66) != 0) {
-            ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)&D_8019152C;
+            D_801E7AAC->a.w = (s32)&D_8019152C;
         } else {
-            ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)&D_8019151C;
+            D_801E7AAC->a.w = (s32)&D_8019151C;
         }
     } else if (t < 0x2E4) {
-        ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)&D_8019153C;
+        D_801E7AAC->a.w = (s32)&D_8019153C;
     } else {
-        ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)&D_8019154C;
+        D_801E7AAC->a.w = (s32)&D_8019154C;
     }
 }
 
@@ -4749,15 +4749,15 @@ extern void guess_SetGameFlag(s32 arg0, s32 arg1);
 
 
 extern s32 D_801E79A0;
-extern s32 D_801E7AAC;
+extern Cmd_80178D40 *D_801E7AAC;
 
 void func_8017F138() {
     extern s32 D_801E79A0;
 
     if (D_801E79A0 == 1) {
-        ((Cmd_80178D40 *)D_801E7AAC)->a.w = D_801E7AAC + 8;
+        D_801E7AAC->a.w = (u8 *)D_801E7AAC + 8;
     } else {
-        ((Cmd_80178D40 *)D_801E7AAC)->a.w = D_801E7AAC + 0x18;
+        D_801E7AAC->a.w = (u8 *)D_801E7AAC + 0x18;
     }
 }
 
@@ -5217,7 +5217,7 @@ void func_8017F898(void *a0) {
 
 
 extern int func_800D0F8C(int a0);
-extern s32 D_801E7AAC;
+extern Cmd_80178D40 *D_801E7AAC;
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_GetStoryProgress(void);
 extern void (*D_801915D4[])(void);
@@ -5249,7 +5249,7 @@ void func_8017F978()
         v1 = 5;
     }
 
-    ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)D_801915D4[v1];
+    D_801E7AAC->a.w = (s32)D_801915D4[v1];
 }
 
 

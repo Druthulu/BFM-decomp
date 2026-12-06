@@ -197,45 +197,45 @@ void func_801EFE5C(void) {
 
 void func_801EFE7C(void) {
     extern s16 D_801EF318;
-    extern s32 D_801EF3EC;
+    extern Cmd_80178D40 *D_801EF3EC;
     extern u8 D_801F0340[];
     extern u8 D_801F0378[];
     extern u8 D_801F03AC[];
 
     switch (D_801EF318) {
     case 0:
-        *(s32 *)(*(s32 *)&D_801EF3EC + 4) = (s32)D_801F0340;
+        D_801EF3EC->a.w = (s32)D_801F0340;
         break;
     case 1:
-        *(s32 *)(*(s32 *)&D_801EF3EC + 4) = (s32)D_801F0378;
+        D_801EF3EC->a.w = (s32)D_801F0378;
         break;
     case 2:
-        *(s32 *)(*(s32 *)&D_801EF3EC + 4) = (s32)D_801F03AC;
+        D_801EF3EC->a.w = (s32)D_801F03AC;
         break;
     }
 }
 
 
 void func_801EFF08(void) {
-    extern s32 D_801EF3EC;
+    extern Cmd_80178D40 *D_801EF3EC;
     extern s32 D_801EF31C;
-    ((Cmd_80178D40 *)D_801EF3EC)->a.w = D_801EF31C;
+    D_801EF3EC->a.w = D_801EF31C;
 }
 
 
 void func_801EFF20(void) {
-    extern s32 D_801EF3EC;
+    extern Cmd_80178D40 *D_801EF3EC;
     extern s32 D_801EF324;
     extern s32 D_801EF320;
     extern s32 D_801F03A8;
 
-    CAST_ALIAS(s32, D_801EF3EC, 4) = D_801EF324;
+    CAST_ALIAS(s32, (u8 *)D_801EF3EC, 4) = D_801EF324;
     D_801F03A8 = D_801EF320;
 }
 
 
 void func_801EFF50(void) {
-    extern s32 D_801EF3EC;
+    extern Cmd_80178D40 *D_801EF3EC;
     extern s16 D_801EF318;
     extern u8 D_801F0340[];
     extern u8 D_801F0360[];

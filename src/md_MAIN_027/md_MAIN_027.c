@@ -435,7 +435,7 @@ extern s32 func_800CBA44(SV_CBA44_t *out, P2_CBA44_t *in, Base_CBA44_t *b, P2_CB
 extern void func_800CBBF8(Src_80017930 *a0, DVECTOR *a1);
 extern s32 rcos(s32);
 
-extern u8 D_800CC290[];
+extern BlockData D_800CC290[];
 extern u8 D_800CC190[];
 extern u8 D_800CC1C0[];
 extern u8 D_800CC1B0[];
@@ -707,7 +707,7 @@ extern s32 rcos(s32 a0);
 extern s32 rsin(s32 a0);
 
 void func_800CC024(s32 a0p) {
-    extern u8 D_800CC290[];
+    extern BlockData D_800CC290[];
     s32 s2;
     s32 s3;
     s32 m;

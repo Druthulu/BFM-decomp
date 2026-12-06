@@ -3040,7 +3040,7 @@ extern s32 func_801863B4(s32 a0);
 extern s16 D_801B8A44[];
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 D_801B87D8;
-extern s32 D_801E7AAC;
+extern Cmd_80178D40 *D_801E7AAC;
 extern void func_80186410(void);
 extern s16 D_801E7030;
 extern s32 func_80186450(void);

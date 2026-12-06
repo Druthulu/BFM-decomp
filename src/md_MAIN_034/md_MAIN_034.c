@@ -812,7 +812,7 @@ extern void guess_FreeObjectAndSubObject_19(void);   /* TU later defines this vo
                                  * above) avoids a 1-arg-vs-0-arg prototype conflict when this
                                  * function's INCLUDE_ASM slot (earlier in file) is replaced. */
 
-extern Quad4_800CCAD0 D_800CCAD0;   /* struct base passed to guess_InitObjectKind6; D_800CCAD4 below is its +4 quad */
+extern CVECTOR D_800CCAD0;   /* struct base passed to guess_InitObjectKind6; D_800CCAD4 below is its +4 quad */
 extern Quad4_800CCAD0 D_800CCAD4;
 extern CVECTOR D_800CCB14;
 extern u8 D_800CCB10;
@@ -1078,7 +1078,7 @@ void func_800CC968(Ent_80164930_80164930 *a0) {
 
 void func_800CC9AC(void *a0) {
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-    extern Quad4_800CCAD0 D_800CCAD0;
+    extern CVECTOR D_800CCAD0;
     extern u8 D_800CCAD1;
     extern u8 D_800CCAD2;
     int col;
@@ -1089,7 +1089,7 @@ void func_800CC9AC(void *a0) {
     } else {
         col = 0xEF;
     }
-    (*(u8 *)&D_800CCAD0) = col;
+    (D_800CCAD0.r) = col;
     D_800CCAD1 = col;
     D_800CCAD2 = col;
 }

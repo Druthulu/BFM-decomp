@@ -1386,7 +1386,7 @@ void func_801E48B8(s32 arg0) {
     extern u8  D_800AE648[];   /* live: u8[64]                                                       */
     extern u8  D_800BA1B8[];   /* live: u8[256]                                                      */
     extern u8  D_800BA2B8[];   /* live: 4-byte struct[24], align 1                                   */
-    extern u8  D_801EA984[];   /* shadow: +0x000 */
+    extern Unkstruct_80078E78 D_801EA984[];   /* shadow: +0x000 */
     extern u16 D_801EAA1C[];   /* shadow: +0x098 */
     extern u8  D_801EAA9C[];   /* shadow: +0x118 */
     extern u8  D_801EAADC[];   /* shadow: +0x158 */

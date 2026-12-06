@@ -824,7 +824,7 @@ void func_8013B83C(s32 a0, s32 a1, s32 a2) {
     extern s32 D_801A01E4;
     extern s32 D_801A01E8;
     extern s32 D_801A01EC;
-    extern s32 D_801A0210;
+    extern struct packed_word D_801A0210;
     extern s32 D_801A0260;
     extern s32 D_801A0268;
     extern s16 D_800B9A0E;

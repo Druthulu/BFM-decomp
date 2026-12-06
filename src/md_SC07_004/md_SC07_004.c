@@ -13,7 +13,7 @@ extern s32 func_801A44C4(s32 a0);
 extern void func_801A1E74(s32 a0);
 
 extern s32 D_801AFBE4;
-extern s32 D_801F871C;
+extern Unkstruct_801202A0 *D_801F871C;
 extern s32 D_801B6E94[0x11];
 extern s32 D_801F86D0[0x11];
 extern s32 D_801B872C;
@@ -1379,11 +1379,11 @@ extern void func_8017F578(void);
 #undef SHARED_FN
 
 
-extern s32 D_801F871C;
+extern Unkstruct_801202A0 *D_801F871C;
 
 void func_801A2330(void) {
     if (D_801F871C != 0) {
-        ((Unkstruct_801202A0 *)D_801F871C)->unk34.u = 6;
+        D_801F871C->unk34.u = 6;
     }
 }
 
@@ -4125,7 +4125,7 @@ extern s16 D_801AFBCC;
 extern s16 D_801AFBCE;
 extern s16 D_801AFBD0;
 extern s16 D_801AFBD2;
-extern s32 D_801F871C;
+extern Unkstruct_801202A0 *D_801F871C;
 
 void func_801A64DC(s32 arg0) {
     Unkstruct_801202A0 *var = D_801F871C;
@@ -5403,7 +5403,7 @@ __asm__(".section .rodata\nD_801A0210:\n.word 0x00C0C0C0\n.section .text");  // 
 void func_801A8228(Unkstruct_8011DB30 *a0)
 {
 
-    extern s32 D_801A0210;
+    extern struct packed_word D_801A0210;
     extern s32 D_801F89FC;
     extern u8 D_801F89F8[];
     extern Blk4_801A7358 D_801A01E8;
@@ -7767,7 +7767,7 @@ extern void func_801A881C(s32 a0);
 extern u8 D_801F8978[3];
 extern Blk4_801AB8C0 D_801F897C;
 extern Blk4_801A7358 D_801A01E8;
-extern u8 D_801A0214;
+extern struct packed_word D_801A0214;
 
 /* §8 rodata island: D_801A0214 (0x00800000) lives only in this function's
  * migrated .s and has no INCLUDE_RODATA line in the TU; while the function
@@ -8727,13 +8727,13 @@ extern u8 D_801F8AB8[];
 extern u8 D_801F8AE8[];
 
 extern s32 D_801F8D18;
-extern s32 D_801F8D1C;
+extern struct packed_word D_801F8D1C;
 extern s32 D_801F8D58;
-extern s32 D_801F8D5C;
+extern struct packed_word D_801F8D5C;
 
 void func_801ACE5C(void *a0) {
     /* §160a / §48-C2: align-1 4-byte block copy => lwl/lwr + swl/swr */
-    extern s32 D_801A0218;
+    extern struct packed_word D_801A0218;
     extern s32 D_801A021C;
     extern s32 D_801A0220;
 

@@ -211,15 +211,15 @@ void func_801EFBC0(void) {
 
     extern u8 D_80078EBA;
     extern s32 D_801F6CA4;
-    extern s32 D_801EF3EC;
+    extern Cmd_80178D40 *D_801EF3EC;
     extern s32 D_801F0940[];
     extern s32 D_801F0900[];
 
     D_801F6CA4 = 0;
     if (D_80078EBA == 4) {
-        ((Cmd_80178D40 *)D_801EF3EC)->a.w = (s32)D_801F0940;
+        D_801EF3EC->a.w = (s32)D_801F0940;
     } else {
-        ((Cmd_80178D40 *)D_801EF3EC)->a.w = (s32)D_801F0900;
+        D_801EF3EC->a.w = (s32)D_801F0900;
     }
 }
 

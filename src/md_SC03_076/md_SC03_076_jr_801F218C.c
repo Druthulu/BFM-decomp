@@ -168,7 +168,7 @@ s32 func_801F2348(void) {
     extern s32 guess_TestGameFlag(s32);
     extern u8 D_801F375C[];
     extern u8 D_801F379C[];
-    extern s32 D_801EF3EC;
+    extern Cmd_80178D40 *D_801EF3EC;
     s32 x;
     s32 t;
     Cmd_80178D40 *p;
@@ -199,7 +199,7 @@ s32 func_801F23D0(void) {
     extern s32 guess_TestGameFlag(s32);
     extern u8 D_801F3830[];
     extern u8 D_801F3864[];
-    extern s32 D_801EF3EC;
+    extern Cmd_80178D40 *D_801EF3EC;
     s32 x;
     s32 t;
     Cmd_80178D40 *p;

@@ -3975,7 +3975,7 @@ extern void func_8001CD50(s32 a0, s32 a1);
 extern void guess_BuildCircle12Points(void *a0, u16 a1);
 
 extern u8 D_801F4444[];
-extern u8 D_801F4448[];
+extern CVECTOR D_801F4448[];
 
 
 const Blk4_md_SC07_003 D_801A01CC = {{0x00, 0x00, 0x00, 0x00}};
@@ -4007,7 +4007,7 @@ extern void func_801A4FB4(u8 *, s8);
 extern void guess_BuildCircle12Points(void *, u16);
 extern void func_801292C8(u8 *);
 
-extern u8 D_801F4448[];
+extern CVECTOR D_801F4448[];
 
 void func_801A5BBC(Unkstruct_8011DB30 *arg0) {
     s16 var;
@@ -4015,8 +4015,8 @@ void func_801A5BBC(Unkstruct_8011DB30 *arg0) {
     var = CAST_SIGN(s16, (u8 *)arg0, 0x2C);
     if (var < 0x700) {
         arg0->unk2C.i.lo.u = var + 0x30;
-        func_801A4FB4(D_801F4448, -4);
-        guess_BuildCircle12Points(D_801F4448 - 4, arg0->unk2C.i.lo.u);
+        func_801A4FB4(((u8 *)D_801F4448), -4);
+        guess_BuildCircle12Points(((u8 *)D_801F4448) - 4, arg0->unk2C.i.lo.u);
     } else {
         func_801292C8((u8 *)arg0);
     }

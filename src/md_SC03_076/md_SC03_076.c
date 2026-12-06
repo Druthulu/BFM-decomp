@@ -1357,11 +1357,11 @@ void func_801F1738(s32 arg0) {
     extern u8  D_800AE648[];   /* live: u8[64]                                                       */
     extern u8  D_800BA1B8[];   /* live: u8[256]                                                      */
     extern u8  D_800BA2B8[];   /* live: 4-byte struct[24], align 1                                   */
-    extern u8  D_801F9AE8[];   /* shadow: +0x000 */
+    extern Unkstruct_80078E78 D_801F9AE8[];   /* shadow: +0x000 */
     extern u16 D_801F9B80[];   /* shadow: +0x098 */
     extern u8  D_801F9C00[];   /* shadow: +0x118 */
     extern u8  D_801F9C40[];   /* shadow: +0x158 */
-    extern u8  D_801F9D40[];   /* shadow: +0x258 */
+    extern CVECTOR D_801F9D40[];   /* shadow: +0x258 */
     s16 i;
 
     if ((s16)arg0 == 0) {
@@ -1376,7 +1376,7 @@ void func_801F1738(s32 arg0) {
             D_800BA1B8[i] = D_801F9C40[i];
         }
         for (i = 0; i < 24; i++) {
-            ((Blk4_8017DF40_801F1738 *)D_800BA2B8)[i] = ((Blk4_8017DF40_801F1738 *)D_801F9D40)[i];
+            ((Blk4_8017DF40_801F1738 *)D_800BA2B8)[i] = ((Blk4_8017DF40_801F1738 *)((u8 *)D_801F9D40))[i];
         }
     } else {
         *(Blk152_8017DF40_801F1738 *)D_801F9AE8 = *(Blk152_8017DF40_801F1738 *)guess_g_PlayerRecord;
@@ -1390,7 +1390,7 @@ void func_801F1738(s32 arg0) {
             D_801F9C40[i] = D_800BA1B8[i];
         }
         for (i = 0; i < 24; i++) {
-            ((Blk4_8017DF40_801F1738 *)D_801F9D40)[i] = ((Blk4_8017DF40_801F1738 *)D_800BA2B8)[i];
+            ((Blk4_8017DF40_801F1738 *)((u8 *)D_801F9D40))[i] = ((Blk4_8017DF40_801F1738 *)D_800BA2B8)[i];
         }
     }
 }

@@ -316,7 +316,7 @@ void func_800CB5CC(Unkstruct_80126B58 *a0) {
 
 void func_800CB61C(Unkstruct_80126B58 *a0, s32 a1)
 {
-    extern u8 D_800CAE0C[8];
+    extern SVECTOR D_800CAE0C;
     extern s32 func_8014C5FC(Unkstruct_80126B58 *, Unkstruct_801202A0 *, void *);
     extern s32 func_8014C59C(void *, void *);
     extern s32 func_80012DBC(s32, s32, s32, s32);
@@ -325,7 +325,7 @@ void func_800CB61C(Unkstruct_80126B58 *a0, s32 a1)
     Blk8 buf;
     s32 r1, r2, x, y;
 
-    buf = *(Blk8 *)D_800CAE0C;
+    buf = *(Blk8 *)&D_800CAE0C;
     if (*(u16 *)a1 == 0x2CE) {
         buf.vy = -0x1AB;
     }

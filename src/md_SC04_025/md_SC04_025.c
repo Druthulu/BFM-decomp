@@ -232,15 +232,15 @@ void func_801E82C0(void) {
 
     extern u8 D_80078EB1;
     extern s32 D_801EE5D4;
-    extern s32 D_801E7AAC;
+    extern Cmd_80178D40 *D_801E7AAC;
     extern s32 D_801E8828[];
     extern s32 D_801E87F8[];
 
     D_801EE5D4 = 0;
     if ((u32)D_80078EB1 >= 0x12) {
-        ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)D_801E8828;
+        D_801E7AAC->a.w = (s32)D_801E8828;
     } else {
-        ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)D_801E87F8;
+        D_801E7AAC->a.w = (s32)D_801E87F8;
     }
 }
 

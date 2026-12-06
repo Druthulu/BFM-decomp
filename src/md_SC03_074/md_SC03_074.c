@@ -210,16 +210,16 @@ void func_801EFB84(Unkstruct_80126B58 *a0) {
 void func_801EFBC0(void) {
 
     extern u8 D_80078EB1;
-    extern s32 D_801EF3EC;
+    extern Cmd_80178D40 *D_801EF3EC;
     extern s32 D_801F5F04;
     extern s32 D_801F0234[];
     extern s32 D_801F0204[];
 
     D_801F5F04 = 0;
     if ((u32)D_80078EB1 >= 0x12) {
-        ((Cmd_80178D40 *)D_801EF3EC)->a.w = (s32)D_801F0234;
+        D_801EF3EC->a.w = (s32)D_801F0234;
     } else {
-        ((Cmd_80178D40 *)D_801EF3EC)->a.w = (s32)D_801F0204;
+        D_801EF3EC->a.w = (s32)D_801F0204;
     }
 }
 

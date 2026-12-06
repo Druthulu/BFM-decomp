@@ -200,7 +200,7 @@ s32 func_801EAA7C(void) {
     extern s32 guess_TestGameFlag(s32);
     extern u8 D_801EBD50[];
     extern u8 D_801EBD90[];
-    extern s32 D_801E7AAC;
+    extern Cmd_80178D40 *D_801E7AAC;
     s32 x;
     s32 t;
     Cmd_80178D40 *p;
@@ -227,7 +227,7 @@ s32 func_801EAA7C(void) {
 
 
 void func_801EAB04(void) {
-    extern s32 D_801E7AAC;
+    extern Cmd_80178D40 *D_801E7AAC;
     extern s32 D_801EBE24;
     extern s32 D_801EBE58;
     s32 r;
@@ -242,9 +242,9 @@ void func_801EAB04(void) {
         v = 0;
     }
     if (v) {
-        ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)&D_801EBE24;
+        D_801E7AAC->a.w = (s32)&D_801EBE24;
     } else {
-        ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)&D_801EBE58;
+        D_801E7AAC->a.w = (s32)&D_801EBE58;
     }
 }
 

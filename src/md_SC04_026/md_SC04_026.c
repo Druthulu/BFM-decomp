@@ -232,16 +232,16 @@ void func_801E8284(Unkstruct_80126B58 *a0) {
 
 void func_801E82C0(void) {
     extern u8 D_80078EBA;
-    extern s32 D_801E7AAC;
+    extern Cmd_80178D40 *D_801E7AAC;
     extern u8 *D_801E8EF4[];
     extern u8 *D_801E8F34[];
     extern s32 D_801EF374;
 
     D_801EF374 = 0;
     if (D_80078EBA == 4) {
-        ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)D_801E8F34;
+        D_801E7AAC->a.w = (s32)D_801E8F34;
     } else {
-        ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)D_801E8EF4;
+        D_801E7AAC->a.w = (s32)D_801E8EF4;
     }
 }
 

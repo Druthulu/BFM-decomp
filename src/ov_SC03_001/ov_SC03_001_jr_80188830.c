@@ -3484,7 +3484,7 @@ extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2
 void func_80188ED0(void) {
 
     extern s32 D_801C0BB8;
-    extern s32 D_801EF3EC[];
+    extern Cmd_80178D40 *D_801EF3EC;
     s32 a0;
     u16 buffer[4];
     s32 val;
@@ -3494,7 +3494,7 @@ void func_80188ED0(void) {
 
     val = buffer[0] | (((s16)buffer[2]) << 16);
 
-    p = D_801EF3EC[0];
+    p = ((s32)D_801EF3EC);
     p[1] = val;
 }
 

@@ -227,7 +227,7 @@ s32 func_800CCDE8(param_1, param_2, param_3, param_4)
 
 
 void func_800CD314(void *arg0) {
-    extern u8 D_8011F75C[];
+    extern MATRIX D_8011F75C[];
     extern volatile s32 D_8011F758;
     extern u8 D_800CD7A4;
     extern void guess_PlaySoundUnlessSkipped(s32 a0);

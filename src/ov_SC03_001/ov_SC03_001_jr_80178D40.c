@@ -2695,7 +2695,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, s32 arg1)
     extern s32 D_801EE624[10];
     extern s32 D_801EF2D8;
     extern s16 D_801EF3A8;
-    extern s32 D_801EF3EC;
+    extern Cmd_80178D40 *D_801EF3EC;
 
 
     SV3_80178D40 v10, v18, v20, v28, v30, v38, v40, v48;

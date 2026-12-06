@@ -208,7 +208,7 @@ void func_800CB23C(void *a0) {
 
 void func_800CB300(s32 arg0) {
 
-    extern u8 D_800CAE0C[];
+    extern SVECTOR D_800CAE0C;
     extern s16 D_800CBEA0;
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     extern s16 D_800CBEA2;
@@ -255,7 +255,7 @@ void func_800CB300(s32 arg0) {
 
     s1 = arg0;
     s0 = ((Ent_80164930_80164930 *)s1)->unk20.val;
-    work[0] = *(W8_md_MAIN_025_800CB300 *)D_800CAE0C;
+    work[0] = *(W8_md_MAIN_025_800CB300 *)&D_800CAE0C;
     s2 = (s32)&work;
     if (guess_TickWaitTimer_2(s1) != 0) {
         goto L6A8;

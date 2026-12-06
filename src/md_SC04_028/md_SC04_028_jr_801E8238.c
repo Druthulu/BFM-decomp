@@ -200,7 +200,7 @@ void func_801E853C(void) {
 
 
 void func_801E855C(void) {
-    extern s32 D_801E7AAC;
+    extern Cmd_80178D40 *D_801E7AAC;
     extern s32 D_801E79D8;
     extern s32 D_801E89F0;
     extern s32 D_801E8A28;
@@ -208,13 +208,13 @@ void func_801E855C(void) {
 
     switch (*(s16 *)&D_801E79D8) {
     case 0:
-        ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)&D_801E89F0;
+        D_801E7AAC->a.w = (s32)&D_801E89F0;
         break;
     case 1:
-        ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)&D_801E8A28;
+        D_801E7AAC->a.w = (s32)&D_801E8A28;
         break;
     case 2:
-        ((Cmd_80178D40 *)D_801E7AAC)->a.w = (s32)&D_801E8A5C;
+        D_801E7AAC->a.w = (s32)&D_801E8A5C;
         break;
     }
 }
@@ -222,24 +222,24 @@ void func_801E855C(void) {
 
 
 void func_801E85E8(void) {
-    extern s32 D_801E7AAC;
+    extern Cmd_80178D40 *D_801E7AAC;
     extern char D_801E79DC[10];
-    ((Cmd_80178D40 *)D_801E7AAC)->a.w = *(s32 *)&D_801E79DC;
+    D_801E7AAC->a.w = *(s32 *)&D_801E79DC;
 }
 
 
 void func_801E8600(void) {
-    extern s32 D_801E7AAC;
+    extern Cmd_80178D40 *D_801E7AAC;
     extern s32 D_801E79E4;
     extern s32 D_801E79E0;
     extern s32 D_801E8A58;
-    CAST_ALIAS(s32, D_801E7AAC, 4) = D_801E79E4;
+    CAST_ALIAS(s32, (u8 *)D_801E7AAC, 4) = D_801E79E4;
     D_801E8A58 = D_801E79E0;
 }
 
 
 extern void func_8018CDEC(void);
-extern s32 D_801E7AAC;
+extern Cmd_80178D40 *D_801E7AAC;
 extern s32 D_801E89F0;
 extern s32 D_801E8A10;
 extern s16 D_801E79D8;
@@ -247,9 +247,9 @@ extern s16 D_801E79D8;
 void func_801E8630(void) {
     func_8018CDEC();
     if (D_801E79D8 == 0) {
-        *(s32 *)(*(s32 *)&D_801E7AAC + 4) = (s32)&D_801E89F0;
+        D_801E7AAC->a.w = (s32)&D_801E89F0;
     } else {
-        *(s32 *)(*(s32 *)&D_801E7AAC + 4) = (s32)&D_801E8A10;
+        D_801E7AAC->a.w = (s32)&D_801E8A10;
     }
 }
 
