@@ -1,6 +1,6 @@
 /* func_801596F0 — shared body (overlay slot 0x80128158, h_exact 65664140). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s16 aD801270C0_s __asm__("D_801270C0");
+extern s16 aD801270C0_s __asm__("D_801270C0"); extern BgLayer_800B9AAC aBgLayers[2] __asm__("guess_g_BackgroundLayerPriority");
 s32 func_801596F0(Dst *param_1) {
     u8 *base = &(*(u8 *)&guess_g_RenderWork);
     s32 v;
@@ -11,7 +11,7 @@ s32 func_801596F0(Dst *param_1) {
     param_1->unk28 = v;
     if (v == -1) {
         func_80174B6C();
-        (*(s16 *)&guess_g_BackgroundLayerPriority) = 0x7fff;
+        aBgLayers[0].prio = 0x7fff;
         D_800B9B00 = 0x7fff;
 
 

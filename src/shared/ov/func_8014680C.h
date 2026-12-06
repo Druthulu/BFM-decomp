@@ -4,7 +4,7 @@ extern s32 D_8011F9D0;
 extern unsigned short D_8011F9D6;
 extern unsigned short D_8011F9DA;
 extern unsigned short D_8011F9DE;
-extern int   D_8011FA1C;
+extern int   D_8011FA1C; extern Ent_80164930_80164930 aD8011F9D0[0x14] __asm__("D_8011F9D0");
 extern int   D_8011FA20;
 extern int   D_8011FA24;
 unsigned short *func_8014680C(short *param_1)
@@ -19,13 +19,13 @@ unsigned short *func_8014680C(short *param_1)
     for (; iVar2 < 8;
          psVar4 = psVar4 + 0x34, psVar3 = psVar3 + 0x34, iVar2 = iVar2 + 1, iVar1 = iVar1 + 0x68) {
         if (*psVar3 == 0) {
-            *(int *)((char *)&D_8011FA1C + iVar1) = *(int *)(param_1 + 4);
+            aD8011F9D0[iVar2].unk4C.val = *(int *)(param_1 + 4);
             *psVar3 = *param_1;
-            *(short *)((char *)&D_8011F9D6 + iVar1) = param_1[1];
-            *(short *)((char *)&D_8011F9DA + iVar1) = param_1[2];
-            *(short *)((char *)&D_8011F9DE + iVar1) = param_1[3];
-            *(int *)((char *)&D_8011FA20 + iVar1) = *(int *)(param_1 + 6);
-            *(int *)((char *)&D_8011FA24 + iVar1) = *(int *)(param_1 + 8);
+            aD8011F9D0[iVar2].unk4.i.hi.s = param_1[1];
+            aD8011F9D0[iVar2].unk8.i.hi.s = param_1[2];
+            aD8011F9D0[iVar2].unkC.i.hi.s = param_1[3];
+            aD8011F9D0[iVar2].f50 = *(int *)(param_1 + 6);
+            aD8011F9D0[iVar2].unk54 = *(int *)(param_1 + 8);
             return psVar4;
         }
     }

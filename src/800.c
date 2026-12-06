@@ -2869,7 +2869,7 @@ extern void func_80016638(void *a0, s32 a1, s32 a2);
 
 void func_80016224(s32 a0, s32 a1)
 {
-    extern struct { s32 a; s32 b[4]; } D_800A651C[];
+    extern OtPair_800A651C D_800A651C[];
     extern struct { s32 a; s32 b[4]; } guess_g_FrontOrderingTablesOrg[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
     extern u8 guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
 
@@ -4331,7 +4331,7 @@ void func_80017E8C(s32 arg0)
 void func_80017F14(void *a0, s32 a1, s32 a2)
 {
     extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    extern struct { s32 a; s32 b[4]; } D_800A651C[];
+    extern OtPair_800A651C D_800A651C[];
     extern s32 func_80010A08(s32);
     extern s32 AddPrim(s32, void *);
     extern u16 GetTPage(s32, s32, s32, s32);
@@ -4401,7 +4401,7 @@ void func_80018194(void *arg0, s32 arg1, u32 arg2)
 {
     extern s32 AddPrim(s32, void *);
     extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    extern struct { s32 a; s32 b[4]; } D_800A651C[];
+    extern OtPair_800A651C D_800A651C[];
     void *a3;
     s32 sz;
 

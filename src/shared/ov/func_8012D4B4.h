@@ -7,7 +7,7 @@ extern void SetLineF2(void *);
 extern s32 func_80010A08(s32);
 extern void SetRotMatrix(void *);
 extern void SetTransMatrix(void *);
-extern s32 D_800A651C;
+extern OtPair_800A651C aD800A651C[] __asm__("D_800A651C");
 extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 void func_8012D4B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
@@ -27,6 +27,6 @@ void func_8012D4B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_v0_2 = RotTransPers((s32)sp10, temp_v0 + 8, &sp20, &sp24);
     if ((temp_v0_2 > 0) && (sp24 >= 0) &&
         (RotTransPers((s32)sp18, temp_v0 + 0xC, &sp20, &sp24) > 0) && (sp24 >= 0)) {
-        AddPrim(*(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + (temp_v0_2 * 4), temp_v0);
+        AddPrim(aD800A651C[(u16)guess_g_DoubleBufferIndex].a + (temp_v0_2 * 4), temp_v0);
     }
 }

@@ -2484,7 +2484,7 @@ typedef struct Ent_80164930_80164930 {
     /* 0x0030 */ u8 pad30[0x1c];
     /* 0x004c */ union { s32 val; Unkstruct_80126B58 *p; } unk4C; /* p: Node_80167540 view (T21.c13) */
     /* 0x0050 */ int f50;
-    /* 0x0054 */ u8 pad54[0x4];
+    /* 0x0054 */ s32 unk54;
     /* 0x0058 */ s32 unk58;
     /* 0x005c */ u8 pad5C[0x4];
     /* 0x0060 */ union {
@@ -4953,5 +4953,23 @@ typedef struct Cursor_8013A9B4 {
     /* 0x000c */ s16 unkC;
     /* 0x000e */ s16 unkE;
 } Cursor_8013A9B4; /* size = 0x10 */
+
+/* T22.j9 B6 records (R01-R09, R11); each non-PsyQ type has its survivor row in config/struct_dispositions.tsv */
+typedef struct { union { s32 w; struct { u16 a; u16 b; } h; } v; u32 flags; /* & 0x3F count, 0x80 loop, 0xC0 end */ } PairSeqEnt_80128EA8; /* size = 0x8 */
+typedef struct { PairSeqEnt_80128EA8 *table; s16 idx; s16 cnt; } PairSeqCur_80128D60; /* size = 0x8; lives at fx +0x24 and actor extA */
+typedef struct { union { s32 w; struct { u8 b0, b1, b2; s8 tx; } b; } u; s8 ty; s8 tz; s16 rx; } RotKeyPk_8012EA90; /* size = 0x8 */
+typedef struct { s16 tx, ty, tz; s16 rx, ry, rz; } RotKey_8012EA90; /* size = 0xc */
+typedef struct { s32 *node; s16 len; s16 rate; } AnimStep_80132288; /* size = 0x8 */
+typedef struct { AnimStep_80132288 *steps; s16 step; s16 tick; s32 model; u32 flags; } AnimPlayer_80132288; /* size = 0x10; object D_801F7730 */
+typedef struct { u8 pad0[0x4]; s32 mode; u8 pad8[0x4]; union { s32 p; u32 ofs; } vtx; s32 nvtx; union { s32 p; u32 ofs; } vtx2; s32 nvtx2; } ModelBlk_80132288; /* size = 0x1c */
+typedef struct { s32 *dst; union { s32 val; Unkstruct_8013C414_3 *q; } unk4; s32 saved; } RelocEnt_8013C414; /* size = 0xc */
+typedef struct { u8 pad0[0x4]; s32 done; u32 count; s32 ofs; RelocEnt_8013C414 ent[1]; /* [count] */ } RelocBlob_8013C414;
+typedef struct { u8 pad0[0x4]; u8 relocated; u8 pad5[0x3]; u32 count; s32 ofs; s32 ofs2; } ModelBlob_8013C0F8; /* size = 0x14, data follows */
+typedef struct { u32 tag; u32 tpage; u8 r0, g0, b0, code; s16 x0, y0; u8 u0, v0; u16 clut; s16 w, h; } PktTpSprt_8013DD68; /* size = 0x18: DR_TPAGE word + SPRT */
+typedef struct { u32 tag; u8 r0, g0, b0, code; s16 x0, y0; s16 x1, y1; s16 x2, y2; } POLY_F3; /* libgpu POLY_F3 (LIBGPU.H) */
+typedef struct { u16 unk0; u8 pad2[0x2]; s32 unk4; u8 unk8, unk9, unkA; u8 padB; s32 unkC; u8 unk10; u8 pad11; u16 unk12; } Rec14_80156044; /* size = 0x14 */
+typedef struct { u8 pad0[0x8]; u16 unk8, unkA, unkC; u8 padE[0x2]; u16 unk10, unk12, unk14; u8 pad16[0x2]; SVECTOR unk18; } Rec_801AD1B8; /* size = 0x20 */
+typedef struct { s32 a; s32 b[4]; } OtPair_800A651C; /* size = 0x14: ordering-table pair x2 by guess_g_DoubleBufferIndex */
+typedef struct { s16 prio; s16 unk2; u16 unk4; s16 unk6, unk8, unkA; u16 unkC; s16 unkE; u8 pad10[0x44]; } BgLayer_800B9AAC; /* size = 0x54: one per background layer */
 
 #endif /* STRUCT_TYPES_H */

@@ -34,3 +34,18 @@ cause: 2 names (16 B, all members placeholders) bound to 3 distinct objects, non
 - `Unkstruct_8018893C`: 2 obj — ov_SC01_004/0x8017E804:a3p, ov_SC03_124/0x8018893C:w
 
 ## Dead kept
+
+- PairSeqEnt_80128EA8 — new record (T22.j9 R01, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
+- PairSeqCur_80128D60 — new record (T22.j9 R01, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
+- RotKeyPk_8012EA90 — new record (T22.j9 R02, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
+- RotKey_8012EA90 — new record (T22.j9 R02, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
+- AnimStep_80132288 — new record (T22.j9 R03, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
+- AnimPlayer_80132288 — new record (T22.j9 R03, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
+- ModelBlk_80132288 — new record (T22.j9 R03, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
+- RelocEnt_8013C414 — new record (T22.j9 R04, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
+- RelocBlob_8013C414 — new record (T22.j9 R04, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
+- ModelBlob_8013C0F8 — new record (T22.j9 R04, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
+- PktTpSprt_8013DD68 — new record (T22.j9 R05, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
+- POLY_F3 — new record (T22.j9 R06, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
+- Rec14_80156044 — new record (T22.j9 R07, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
+- Rec_801AD1B8 — new record (T22.j9 R08, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
