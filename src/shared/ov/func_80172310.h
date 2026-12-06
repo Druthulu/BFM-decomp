@@ -3,7 +3,7 @@
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void func_80172358(Unkstruct_80126B58 *a0, SVECTOR *a1);
-void func_80172310(u8 *a0) {
+void func_80172310(SVECTOR *a0) {
     func_80172358((u8 *)&guess_g_PlayerActor, a0);
-    *(u16 *)((u8 *)guess_g_PlayerModelPtr + 0x12) = *(u16 *)(a0 + 6);
+    *(u16 *)((u8 *)guess_g_PlayerModelPtr + 0x12) = *(u16 *)((u8 *)a0 + 6);
 }
