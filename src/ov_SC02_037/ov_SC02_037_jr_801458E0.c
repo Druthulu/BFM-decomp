@@ -654,11 +654,11 @@ extern void func_80138B88(struct S8013A0A4 *a0);
 extern void func_8013895C(s32 a0);
 extern s16 D_80127540[4];
 extern s32 func_80139D04(s32 a0, s32 a1);
-extern s32 func_80138DE0(u8 *arg0, u8 arg1, s32 arg2);
+extern s32 func_80138DE0(struct S8013A0A4 *arg0, u8 arg1, s32 arg2);
 extern void func_80139B18(struct S8013A0A4 *a0);
 extern void func_80138AB4(s32 a0, s32 arg1);
 extern void func_80138C30(struct S8013A0A4 *a0);
-extern void func_80139C7C(u8 *a0);
+extern void func_80139C7C(struct S8013A0A4 *a0);
 extern s32 func_8013A8FC(s32 arg0);
 extern s32 func_80138C60(s32 arg0);
 extern void func_8013A9F8(Cursor_8013A9B4 *a0, s32 a1);
@@ -2830,7 +2830,7 @@ extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_Objec
 extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 
 s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3);
-extern s32 func_8014C918(s32 a0, s32 a1);
+extern s32 func_8014C918(Unkstruct_80126B58 *a0, s32 a1);
 
 #include "../shared/ov/func_8014D610.h"
 

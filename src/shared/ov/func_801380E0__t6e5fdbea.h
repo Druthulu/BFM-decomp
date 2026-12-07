@@ -10,7 +10,7 @@ s32 func_801380E0(s32 arg0) {
     extern void func_80138AB4(s32, s32);
     extern s32 func_80138C60(s32 arg0);
     extern void func_80138D58(struct S8013A0A4 *a0, u16 a1);
-    extern s32 func_80138DE0(u8 *arg0, u8 arg1, s32 arg2);
+    extern s32 func_80138DE0(struct S8013A0A4 *arg0, u8 arg1, s32 arg2);
     extern void func_801391F0(struct S8013A0A4 *a0, s32 arg1);
     extern s32 func_80139220(struct S8013A0A4 *a0);
     extern void func_80139788(s32);

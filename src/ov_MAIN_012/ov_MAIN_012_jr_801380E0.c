@@ -747,7 +747,7 @@ void func_80138BE0(int p)
 #include "../shared/ov/func_80138C30.h"
 
 
-extern void func_80139C7C(u8 *a0);
+extern void func_80139C7C(struct S8013A0A4 *a0);
 extern s32 func_8013A8FC(s32 arg0);
 extern void func_80139BE0(struct S8013A0A4 *param_1);
 

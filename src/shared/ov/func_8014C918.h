@@ -1,7 +1,7 @@
 /* func_8014C918 — shared body (overlay slot 0x80128158, h_exact 9b204ab4). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern u8 D_801151F0[];
-s32 func_8014C918(s32 a0, s32 a1) {
+s32 func_8014C918(Unkstruct_80126B58 *a0, s32 a1) {
     s32 v1;
     s32 ret;
     if (a1 == 0x18) {

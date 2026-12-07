@@ -5,13 +5,13 @@ extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1
 extern void func_80146F58(s32 a0, s32 a1);
 void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 s2 = a0;
-    s32 s0 = a1;
+    HiLo32 *s0 = a1;
     s32 s1 = a3;
     u16 buf[3];
     func_80015954(a2, a1);
     guess_TransformPosByObjMatrix(s2, s0);
     func_80146F58(s1, (s32)&buf[0]);
-    *(u16 *)(s0 + 2) = *(u16 *)(s0 + 2) + buf[0];
-    *(u16 *)(s0 + 6) = *(u16 *)(s0 + 6) + buf[1];
-    *(u16 *)(s0 + 0xA) = *(u16 *)(s0 + 0xA) + buf[2];
+    s0->i.hi.u = s0->i.hi.u + buf[0];
+    *(u16 *)((u8 *)s0 + 6) = *(u16 *)((u8 *)s0 + 6) + buf[1];
+    *(u16 *)((u8 *)s0 + 0xA) = *(u16 *)((u8 *)s0 + 0xA) + buf[2];
 }

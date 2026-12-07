@@ -623,7 +623,7 @@ s32 func_801380E0(s32 arg0) {
     extern void func_80138AB4(s32 a0, s32 arg1);
     extern s32 func_80138C60(s32);
     extern void func_80138D58(struct S8013A0A4 *a0, u16 a1);
-    extern s32 func_80138DE0(u8 *arg0, u8 arg1, s32 arg2);
+    extern s32 func_80138DE0(struct S8013A0A4 *arg0, u8 arg1, s32 arg2);
     extern void func_801391F0(struct S8013A0A4 *a0, s32 arg1);
     extern s32 func_80139220(struct S8013A0A4 *a0);
     extern void func_80139788(s32 arg0);
@@ -940,7 +940,7 @@ done:
 /* de-macroized: per-overlay-local decl for func_80138DE0 (byte-true sig); do NOT re-macroize */
     extern s16 D_80127540[4];
     extern s32 func_80139D04(s32 a0, s32 a1);
-    extern s32 func_80138DE0(u8*, u8, s32);
+    extern s32 func_80138DE0(struct S8013A0A4 *arg0, u8 arg1, s32 arg2);
     extern void func_80139B18(struct S8013A0A4 *a0);
 #include "../shared/ov/func_80138AB4.h"
 
