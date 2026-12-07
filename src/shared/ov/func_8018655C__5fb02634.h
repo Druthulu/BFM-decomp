@@ -7,7 +7,7 @@ extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
 extern s32 rand(void);
-extern s32 func_8012B77C(s32 out, s32 from, s32 to);
+extern s32 func_8012B77C(s32 out, HiLo32 *from, HiLo32 *to);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);

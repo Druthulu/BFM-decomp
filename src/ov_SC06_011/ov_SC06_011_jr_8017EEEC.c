@@ -442,7 +442,7 @@ void func_8017F8AC(int param_1)
 #include "common.h"
 
 extern s32 rand(void);
-extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
+extern s32 guess_YawToPoint(HiLo32 *a0, SVECTOR *a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void Square0(s32 *a0, s32 *a1);

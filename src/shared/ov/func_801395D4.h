@@ -1,14 +1,14 @@
 /* func_801395D4 — shared body (overlay slot 0x80128158, h_exact 16b2a102). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_80059888(void *a0, s32 a1, s32 a2, s32 a3);
-void func_801395D4(void * a0)
+void func_801395D4(struct S8013A0A4 *a0)
 {
     RECT sp10;
     u16 mul;
     u16 base;
-    sp10.x = *(u16 *)(a0 + 0x38);
-    mul = *(u16 *)(a0 + 0x12);
-    base = *(u16 *)(a0 + 0x3A);
+    sp10.x = *(u16 *)((u8 *)a0 + 0x38);
+    mul = a0->unk12.u;
+    base = a0->unk3A;
     sp10.w = 0x38;
     sp10.h = 0xC;
     sp10.y = base + mul * 12;

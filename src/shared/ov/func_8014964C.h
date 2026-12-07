@@ -6,15 +6,15 @@ void func_8014964C(Unkstruct_80126B58 *param_1, s32 param_2) {
     SVECTOR in;
     SVECTOR out;
     s32 mid[2];
-    s32 p2;
+    HiLo32 *p2;
     SVECTOR *pin;
     s32 *m1;
     s32 *m2;
     s32 mtx;
     p2 = param_2;
-    in.vx = *(s16 *)(p2 + 2);
-    in.vy = *(s16 *)(p2 + 6);
-    in.vz = *(s16 *)(p2 + 0xA);
+    in.vx = p2->i.hi.s;
+    in.vy = *(s16 *)((u8 *)p2 + 6);
+    in.vz = *(s16 *)((u8 *)p2 + 0xA);
     pin = &in;
     mtx = param_1->unk20.val;
     m1 = mid;
@@ -22,7 +22,7 @@ void func_8014964C(Unkstruct_80126B58 *param_1, s32 param_2) {
     m1 = 0;
     m2 = mid;
     ((void (*)(s32 *, SVECTOR *))guess_WorldToScreenFlag)(m2, &out);
-    *(s16 *)(p2 + 2) = out.vx;
-    *(s16 *)(p2 + 6) = out.vy;
-    *(s16 *)(p2 + 0xA) = out.vz;
+    p2->i.hi.s = out.vx;
+    *(s16 *)((u8 *)p2 + 6) = out.vy;
+    *(s16 *)((u8 *)p2 + 0xA) = out.vz;
 }

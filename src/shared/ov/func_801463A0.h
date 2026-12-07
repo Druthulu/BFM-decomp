@@ -1,13 +1,13 @@
 /* func_801463A0 — shared body (overlay slot 0x80128158, h_exact f5c34dee). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_8014C6F4(u8 *a);
+extern void func_8014C6F4(Unkstruct_80126B58 *a);
 extern void func_80155150(s32 a0);
 extern void func_801470C0(Unkstruct_80126B58 *a0);
 extern void func_80147478(Unkstruct_80126B58 *a0);
 extern void func_80147118(Unkstruct_80126B58 *a0);
 extern void func_8014BDE8(s32 a0);
 extern short func_801508F8(s32 a0);
-extern void func_8014B5B0(s32 *a0);
+extern void func_8014B5B0(Unkstruct_80126B58 *a0);
 extern void func_80161D88();
 void func_801463A0(void)
 {

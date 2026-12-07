@@ -6,7 +6,7 @@ extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern OtPair_800A651C aD800A651C[] __asm__("D_800A651C");
 void func_8013AA24(s32 a0, s32 a1) {
-    s32 s2 = a0;
+    struct S8013A0A4 *s2 = a0;
     s32 s0 = a1;
     u8 buf[0xE0];          /* spans 0x10 .. 0xF0 */
     s16 m00 = *(u16 *)(s0 + 8);
@@ -21,8 +21,8 @@ void func_8013AA24(s32 a0, s32 a1) {
     *(s16 *)(buf + 0x0E) = 0;                       /* 0x1E */
     *(s16 *)(buf + 0x10) = 0x1000;                  /* 0x20 */
     *(s16 *)(buf + 0x08) = m11;                     /* 0x18 */
-    *(s32 *)(buf + 0x14) = *(s16 *)(s2 + 0x24);    /* 0x24 */
-    *(s32 *)(buf + 0x18) = *(s16 *)(s2 + 0x26);    /* 0x28 */
+    *(s32 *)(buf + 0x14) = CAST_ALIAS(s16, (u8 *)s2, 0x24);    /* 0x24 */
+    *(s32 *)(buf + 0x18) = CAST_ALIAS(s16, (u8 *)s2, 0x26);    /* 0x28 */
     *(s32 *)(buf + 0x1C) = 0;                       /* 0x2C */
     {
         s32 *p = (s32 *)(buf + 0x00);
@@ -31,6 +31,6 @@ void func_8013AA24(s32 a0, s32 a1) {
     func_8013AD38((void *)(s0 + 8), *(s16 *)(s0 + 0xC), buf + 0x20, buf + 0xA0);
     func_8013B204(s2, s0);
     func_8013AF20(aD800A651C[(u16)guess_g_DoubleBufferIndex].a +
-                      *(u16 *)(s2 + 0x1A) * 4,
-                  s2 + 0x24, buf + 0x20, buf + 0xA0);
+                      s2->unk1A * 4,
+                  (u8 *)s2 + 0x24, buf + 0x20, buf + 0xA0);
 }

@@ -1461,7 +1461,7 @@ extern u8 D_8018A27C[];
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);            /* :135  */
 extern void func_801A34C4(s32 a0);           /* :80   */
 extern void func_801A34FC(Unkstruct_801202A0 *arg0, u16 *arg1); /* :924 */
-extern s32 guess_YawToPoint(void *a0, void *a1);   /* :919 */
+extern s32 guess_YawToPoint(HiLo32 *a0, void *a1);   /* :919 */
 extern void RotMatrixY(s32 a0, void *a1);       /* :921 */
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2); /* :923 */
 extern s32 rsin(s32 a0);            /* :1132 */
@@ -2011,7 +2011,7 @@ extern void guess_ApplyAccelAndVelocity(s32 a0);
 extern s32 func_801A3594(Unkstruct_801202A0 *a0);
 extern void func_801A34C4(s32 a0);
 extern s32 func_80047D3C(s32 a0);
-extern s32 guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_YawToPoint(HiLo32 *a0, void *a1);
 extern s32 ratan2(s32 a0, s32 a1);
 extern void RotMatrixY(s32 a0, void *a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
@@ -3427,7 +3427,7 @@ void func_801A5094(void)
 
 #include "common.h"
 
-extern void func_80133060(u8 *a0, s32 *a1, s32 a2);
+extern void func_80133060(HiLo32 *a0, s32 *a1, s32 a2);
 
 
 void func_801A5194(s32 arg0) {
@@ -5885,7 +5885,7 @@ extern s32 guess_g_MainCameraAppliedViewPointX; // Names ledger: config/names.ts
 extern s32 guess_g_MainCameraAppliedViewPointY; // Names ledger: config/names.tsv guess_g_MainCameraAppliedViewPointY
 extern s32 guess_g_MainCameraAppliedViewPointZ; // Names ledger: config/names.tsv guess_g_MainCameraAppliedViewPointZ
 extern s32 func_80132EF4(s32 a0, s32 a1);
-extern s32 guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_YawToPoint(HiLo32 *a0, void *a1);
 extern void RotMatrixYXZ(void *a0, void *a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 
@@ -5940,7 +5940,7 @@ extern s32 guess_g_MainCameraAppliedViewPointX; // Names ledger: config/names.ts
 extern s32 guess_g_MainCameraAppliedViewPointY; // Names ledger: config/names.tsv guess_g_MainCameraAppliedViewPointY
 extern s32 guess_g_MainCameraAppliedViewPointZ; // Names ledger: config/names.tsv guess_g_MainCameraAppliedViewPointZ
 extern s32 func_80132EF4(s32 a0, s32 a1);
-extern s32 guess_YawToPoint(void *a0, void *a1);
+extern s32 guess_YawToPoint(HiLo32 *a0, void *a1);
 extern void func_8004978C(s16 *a0, void *a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 

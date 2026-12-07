@@ -1,6 +1,6 @@
 /* func_8014C6F4 — shared body (overlay slot 0x80128158, h_exact 1ac65d84). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8014C6F4(u8 *a) {
+void func_8014C6F4(Unkstruct_80126B58 *a) {
     extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
     extern s32 D_8011F9D0;
     extern s32 guess_GetPlayerControlScript(void);
@@ -10,16 +10,16 @@ void func_8014C6F4(u8 *a) {
     u8 *lim;
     s32 want;
     u8 *src;
-    if ((*(u32 *)(a + 0x44) & 2) != 0) {
-        a[0x1C3] = 1;
+    if ((a->unk44.u & 2) != 0) {
+        a->unk1C3 = 1;
     }
-    if (((*(u32 *)(a + 0x44) ^ *(u32 *)(a + 0x48)) & *(u32 *)(a + 0x44) & 0x200) != 0) {
-        a[0x1C3] = 0;
+    if (((a->unk44.u ^ *(u32 *)((u8 *)a + 0x48)) & a->unk44.u & 0x200) != 0) {
+        a->unk1C3 = 0;
     }
-    *(Blk8_80133CD4 *)(a + 0x164) = *(Blk8_80133CD4 *)(*(u8 **)(a + 0x20) + 0x10);
+    *(Blk8_80133CD4 *)((u8 *)a + 0x164) = *(Blk8_80133CD4 *)(*(u8 **)((u8 *)a + 0x20) + 0x10);
     if (guess_GetPlayerControlScript() != 0
-        || (((*(u32 *)(a + 0x44) & 0x200) != 0) && a[0x1C3] == 0)) {
-        *(s16 *)(a + 0x162) = 1;
+        || (((a->unk44.u & 0x200) != 0) && a->unk1C3 == 0)) {
+        *(s16 *)((u8 *)a + 0x162) = 1;
         goto tail;
     }
     if (p[0x49] == 0x17) {
@@ -35,23 +35,23 @@ void func_8014C6F4(u8 *a) {
         e = 0;
     found:
         if (e != 0) {
-            guess_CopyVec3HighHalves((s32)(e + 4), (s32 *)(a + 0x15C));
+            guess_CopyVec3HighHalves((s32)(e + 4), (s32 *)((u8 *)a + 0x15C));
             goto done;
         }
     }
-    if (*(u16 *)a == 0x19) {
+    if (a->unk0 == 0x19) {
         goto done;
     }
-    src = a + 4;
+    src = (u8 *)a + 4;
 call:
-    guess_CopyVec3HighHalves((s32)src, (s32 *)(a + 0x15C));
+    guess_CopyVec3HighHalves((s32)src, (s32 *)((u8 *)a + 0x15C));
 done:
-    *(s16 *)(a + 0x162) = 0;
+    *(s16 *)((u8 *)a + 0x162) = 0;
 tail:
-    if (*(s16 *)(a + 0x15A) == 0) {
-        *(u16 *)(a + 0x154) = *(u16 *)(a + 0x6);
-        *(u16 *)(a + 0x156) = *(u16 *)(a + 0xA);
-        *(u16 *)(a + 0x158) = *(u16 *)(a + 0xE);
+    if (*(s16 *)((u8 *)a + 0x15A) == 0) {
+        a->unk154 = *(u16 *)((u8 *)a + 0x6);
+        a->unk156 = *(u16 *)((u8 *)a + 0xA);
+        a->unk158 = *(u16 *)((u8 *)a + 0xE);
     }
-    *(s16 *)(a + 0x15A) = 0;
+    a->unk15A = 0;
 }

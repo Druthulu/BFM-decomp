@@ -2482,7 +2482,7 @@ void func_801867CC(int param_1)
 
 
 extern void func_80129350(Unkstruct_8011DB30 *a0, S800D22E4 *a1);
-extern void func_80133060(s32 *a0, s32 a1, s32 a2);
+extern void func_80133060(HiLo32 *a0, s32 *a1, s32 a2);
 
 #define SHARED_FN func_80186818
 #include "../shared/ov/cls_1a8a4f21da67.h"
@@ -3758,7 +3758,7 @@ void func_80188508(s32 a0) {
 #include "../shared/engine_prelude.h"
 
 extern s32 rand(void);
-extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
+extern s32 guess_YawToPoint(HiLo32 *a0, SVECTOR *a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void Square0(s32 *a0, s32 *a1);
 extern u8 D_801D3CBC[];
@@ -3889,7 +3889,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
 extern s32 rand(void);
 extern s32 guess_DistSqToPlayer(s32 a0);
-extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
+extern s32 guess_YawToPoint(HiLo32 *a0, SVECTOR *a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void Square0(s32 *a0, s32 *a1);
 extern u8 D_801D3CBC[];
@@ -3996,7 +3996,7 @@ extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 
 extern void Square0(s32 *a0, s32 *a1);
 extern s32  guess_DistSqToPlayer(s32 a0);
 extern s32  rand(void);
-extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
+extern s32 guess_YawToPoint(HiLo32 *a0, SVECTOR *a1);
 extern s32  func_8012BD3C(s32 a0, s32 a1, s32 a2);
 extern void func_80188D54(s32 a0);
 extern void func_80188D80(s32 a0);

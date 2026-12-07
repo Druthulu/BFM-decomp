@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern u16 GetTPage(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_80052460(s32 a0, s32 a1, s32 a2);
-void func_801392FC(s32 arg0, s32 arg1, u8 *arg2)
+void func_801392FC(struct S8013A0A4 *arg0, s32 arg1, u8 *arg2)
 {
     s32 buf[16];
     s32 i;
@@ -14,24 +14,24 @@ void func_801392FC(s32 arg0, s32 arg1, u8 *arg2)
     *(s16 *)((u8 *)buf + 0x0C) = GetTPage(0, 1,
         *(s16 *)((u8 *)arg0 + 0x38) & 0xFFC0,
         *(s16 *)((u8 *)arg0 + 0x3A) & 0xFF00);
-    *(s16 *)((u8 *)buf + 0x10) = *(u16 *)((u8 *)arg0 + 0x3C);
-    *(s16 *)((u8 *)buf + 0x12) = *(u16 *)((u8 *)arg0 + 0x3E);
+    *(s16 *)((u8 *)buf + 0x10) = CAST_ALIAS(u16, (u8 *)arg0, 0x3C);
+    *(s16 *)((u8 *)buf + 0x12) = CAST_ALIAS(u16, (u8 *)arg0, 0x3E);
     *(u8 *)((u8 *)buf + 0x16) = 0x80;
     *(u8 *)((u8 *)buf + 0x15) = 0x80;
     *(u8 *)((u8 *)buf + 0x14) = 0x80;
     i = 0;
     cnt = *(volatile u16 *)((u8 *)arg0 + 0x2E);
-    if (*(s16 *)((u8 *)arg0 + 0x2E) > 0) {
+    if (arg0->field_2E > 0) {
         s32 c12 = 0xC;
         s32 c12ma = 0xC - arg1;
         acc = 0;
         do {
-            rem = (*(u16 *)((u8 *)arg0 + 0x16) + i) % ((s16)cnt + 1);
-            *(s16 *)((u8 *)buf + 0x04) = *(u16 *)((u8 *)arg0 + 0x30);
+            rem = (arg0->field_16 + i) % ((s16)cnt + 1);
+            *(s16 *)((u8 *)buf + 0x04) = arg0->unk30;
             if (i != 0) {
-                *(s16 *)((u8 *)buf + 0x06) = (*(u16 *)((u8 *)arg0 + 0x32) + acc - arg1) + i * 2;
+                *(s16 *)((u8 *)buf + 0x06) = (arg0->unk32 + acc - arg1) + i * 2;
             } else {
-                *(s16 *)((u8 *)buf + 0x06) = *(u16 *)((u8 *)arg0 + 0x32);
+                *(s16 *)((u8 *)buf + 0x06) = arg0->unk32;
             }
             if (i == 0) {
                 *(s16 *)((u8 *)buf + 0x0A) = c12ma;
@@ -46,41 +46,41 @@ void func_801392FC(s32 arg0, s32 arg1, u8 *arg2)
                 s32 t = rem * 12 + *(u8 *)((u8 *)arg0 + 0x3A) + arg1;
                 *(u8 *)((u8 *)buf + 0x0F) = t;
             }
-            *(s16 *)((u8 *)buf + 0x08) = *(u16 *)((u8 *)arg0 + 0x34);
-            func_80052460((s32)buf, (s32)arg2, *(u16 *)((u8 *)arg0 + 0x1A));
+            *(s16 *)((u8 *)buf + 0x08) = arg0->unk34.u;
+            func_80052460((s32)buf, (s32)arg2, CAST_ALIAS(u16, (u8 *)arg0, 0x1A));
             acc += 0xC;
             i++;
             cnt = *(volatile u16 *)((u8 *)arg0 + 0x2E);
-        } while (i < *(s16 *)((u8 *)arg0 + 0x2E));
+        } while (i < arg0->field_2E);
     }
     if (arg1 != 0) {
         s16 w;
-        rem = (*(u16 *)((u8 *)arg0 + 0x16) + i) % (*(s16 *)((u8 *)arg0 + 0x2E) + 1);
-        *(s16 *)((u8 *)buf + 0x04) = *(u16 *)((u8 *)arg0 + 0x30);
-        *(s16 *)((u8 *)buf + 0x06) = (*(u16 *)((u8 *)arg0 + 0x32) + i * 12) - arg1 + i * 2;
+        rem = (arg0->field_16 + i) % (arg0->field_2E + 1);
+        *(s16 *)((u8 *)buf + 0x04) = arg0->unk30;
+        *(s16 *)((u8 *)buf + 0x06) = (CAST_ALIAS(u16, (u8 *)arg0, 0x32) + i * 12) - arg1 + i * 2;
         *(s16 *)((u8 *)buf + 0x0A) = arg1 - 2;
         *(u8 *)((u8 *)buf + 0x0E) = 0;
         {
             s32 t = rem * 12 + *(u8 *)((u8 *)arg0 + 0x3A);
             *(u8 *)((u8 *)buf + 0x0F) = t;
         }
-        w = *(s16 *)((u8 *)arg0 + 0x34);
+        w = arg0->unk34.s;
         if (w >= 0xFD) {
             *(s16 *)((u8 *)buf + 0x08) = 0x100;
-            func_80052460((s32)buf, (s32)arg2, *(u16 *)((u8 *)arg0 + 0x1A));
+            func_80052460((s32)buf, (s32)arg2, CAST_ALIAS(u16, (u8 *)arg0, 0x1A));
             {
                 s32 t2;
-                *(s16 *)((u8 *)buf + 0x04) = *(u16 *)((u8 *)arg0 + 0x30) + *(u16 *)((u8 *)buf + 0x08);
+                *(s16 *)((u8 *)buf + 0x04) = CAST_ALIAS(u16, (u8 *)arg0, 0x30) + *(u16 *)((u8 *)buf + 0x08);
                 *(s16 *)((u8 *)buf + 0x08) = 0x20;
                 *(u8 *)((u8 *)buf + 0x0E) = rem << 5;
-                t2 = (*(s16 *)((u8 *)arg0 + 0x2E) + 1) * 12 + *(u8 *)((u8 *)arg0 + 0x3A);
+                t2 = (CAST_ALIAS(s16, (u8 *)arg0, 0x2E) + 1) * 12 + *(u8 *)((u8 *)arg0 + 0x3A);
                 *(u8 *)((u8 *)buf + 0x0F) = t2;
             }
             a1c = (s32)arg2;
-            func_80052460((s32)buf, a1c, *(u16 *)((u8 *)arg0 + 0x1A));
+            func_80052460((s32)buf, a1c, arg0->unk1A);
         } else {
             *(s16 *)((u8 *)buf + 0x08) = w;
-            func_80052460((s32)buf, (s32)arg2, *(u16 *)((u8 *)arg0 + 0x1A));
+            func_80052460((s32)buf, (s32)arg2, CAST_ALIAS(u16, (u8 *)arg0, 0x1A));
         }
     }
 }

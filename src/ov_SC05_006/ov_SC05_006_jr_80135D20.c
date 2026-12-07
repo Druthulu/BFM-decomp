@@ -281,14 +281,14 @@ extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern s32 func_8012B6D4(s16 *a0, s16 *a1);
 extern s32 func_8012B70C(s16 *a0, s16 *a1);
 extern s32 ratan2(s32 x, s32 y);
-extern s32 guess_YawToPoint(void *a0, SVECTOR *a1);
+extern s32 guess_YawToPoint(HiLo32 *a0, SVECTOR *a1);
 extern s16 D_80126CB8;
 extern s16 D_80126CB4;
 extern s32 func_8012B864(Unkstruct_801202A0 *a0);
 extern s32 func_8012B8A4(s16 *a0);
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
-extern s32 func_8012BB3C(s32 arg0, s32 arg1, u32 arg2, s32 arg3);
+extern s32 func_8012BB3C(HiLo32 *arg0, HiLo32 *arg1, u32 arg2, s32 arg3);
 extern void Square0(s32 *a0, s32 *a1);
 extern s32 func_8012BC60(VECTOR *a0, VECTOR *a1);
 extern s16 D_80126CBA;
@@ -581,7 +581,7 @@ extern s32 func_80132E6C(s16 *a0);
 extern void func_80132EC4(M8_801312D0 *a0, s16 a1);
 extern s32 func_80132EF4(s32 a0, s32 a1);
 extern void func_801330E0(void * param_1, s16 * param_2, s32 param_3);
-extern void func_80133060(u8 *a0, s32 *a1, s32 a2);
+extern void func_80133060(HiLo32 *a0, s32 *a1, s32 a2);
 extern void func_8013339C(short *param_1, short *param_2);
 extern s32 func_8013361C(Unkstruct_80135EB0 *a0, Unkstruct_80135EB0 *a1, SVECTOR *a2, SVECTOR *a3);
 extern s32 D_8018EAA0;
@@ -1438,9 +1438,9 @@ extern int D_800A5E60;
 extern int D_8017FA60;
 extern int guess_g_TextBoxes; // Names ledger: config/names.tsv guess_g_TextBoxes
 
-extern void func_801392FC(s32 arg0, s32 arg1, u8 *arg2);
-extern void func_80137DD4(s32 ent, CVECTOR *arg, GsOT *work);
-extern void func_80139680(s32 a0, u8 *a1);
+extern void func_801392FC(struct S8013A0A4 *arg0, s32 arg1, u8 *arg2);
+extern void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work);
+extern void func_80139680(struct S8013A0A4 *arg0, u8 * arg1);
 
 int func_80137D08(int arg0, int arg1, short arg2)
 {
