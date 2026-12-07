@@ -9,7 +9,7 @@
 #define SHARED_STR(x) SHARED_STR_(x)
 #endif
 
-s32 SHARED_FN(s32 _arg0)
+s32 SHARED_FN(Unkstruct_80126B58 *_arg0)
 {
     __asm__ __volatile__(
         ".set noreorder\n"

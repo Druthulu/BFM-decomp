@@ -494,7 +494,7 @@ extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_80015954(s32 a0, s32 a1);
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void func_80146F58(s32 a0, s32 a1);
 extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
 extern u8 D_80126DB0[];
@@ -962,7 +962,7 @@ extern s32 func_80151184(s32 a0, s32 a1, s32 a2);
 extern s32 func_80150BA4(s32 a0);
 extern s32 func_801619D0(void *a0);
 extern void func_80150BC8(s32 *a0);
-extern s32 func_80150480(s32 a0);
+extern s32 func_80150480(Unkstruct_80126B58 *a0);
 extern u16 D_800AE6DC;
 extern void func_80150C48(s32 a0);
 extern int func_80151184(int arg, int a1, int a2);
@@ -1178,7 +1178,7 @@ extern void func_80154B98(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 extern u8 D_800D8D10[];
 extern s16 D_80078E9E;
 extern void func_801550FC(s32 a0);
-extern void func_80154ED8(s32 a0, s32 a1);
+extern void func_80154ED8(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80154F9C(s32 a0);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern void func_801550FC(s32 arg0);
@@ -2153,7 +2153,7 @@ extern void guess_SetTexAnim(int, int);
 extern s32 func_80161208(void *a0);
 extern void guess_SetAnim(int, int);
 extern void guess_NextStep(void *a0);
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 
 
 void func_8015D5E8(int param_1)
@@ -2219,7 +2219,7 @@ extern void guess_SetAnim(s32, s32);
 extern void guess_SetMoveVector(s32*, s32*);
 extern void guess_SetVelocityFromMoveVector(s32);
 extern void guess_ApplyVelocity(s32*);
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_80159B70(Unkstruct_80126B58 *);
 extern void func_8015C714(void *);
@@ -2357,7 +2357,7 @@ void func_8015DBD4(void *arg0) {
 // @class: other
 // @unstuck(P36): none — MATCH (proxy gate)
 
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 
 #define SHARED_FN func_8015DCB8
 #include "../shared/ov/cls_9fb86b852ddc.h"
@@ -2424,7 +2424,7 @@ void func_8015DF34(void *arg0) {
 // @class: other
 // @unstuck(P36): none — MATCH (proxy gate)
 
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 
 #define SHARED_FN func_8015E018
 #include "../shared/ov/cls_9fb86b852ddc.h"

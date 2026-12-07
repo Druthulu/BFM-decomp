@@ -83,7 +83,7 @@ void func_800CAFD4(Ent_80164930_80164930 *arg0) {
 void func_800CB030(Unkstruct_80126B58 *param_1) {
     extern s32 func_8014659C(void);
     extern void guess_InitModelObjectKind3(void *a0, void *a1);
-    extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
+    extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
     extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
     extern void guess_NextStep(void *a0);
     extern void func_800CB5A8(void);

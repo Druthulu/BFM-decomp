@@ -142,7 +142,7 @@ extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_80015954(s32 a0, s32 a1);
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void func_80146F58(s32 a0, s32 a1);
 extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s16 func_8012A68C(void);
@@ -309,7 +309,7 @@ extern s32 func_80149284(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 extern void func_80149290(Unkstruct_80126B58 *a0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void func_801493D0(s32 param_1, s32 param_2, s32 param_3);
 extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 extern void func_8014942C(Unkstruct_80126B58 *arg0);
@@ -634,7 +634,7 @@ extern s32 func_80134510(s32 arg);
 extern s32 func_80150150(s32 a, s32 b);
 extern s32 func_80150460(s32 a, s32 b);
 extern s32 func_801504D8(u16 *a0);
-extern s32 func_80150480(s32 _arg0);
+extern s32 func_80150480(Unkstruct_80126B58 *_arg0);
 extern s32 func_80150528(Unkstruct_80126B58 *arg0, void *arg1, void *arg2);
 extern s32 func_80150528(Unkstruct_80126B58 *arg0, void *arg1, void *arg2);
 extern void func_801506A4(s32 a0, s32 a1);
@@ -656,7 +656,7 @@ extern s32 func_80151184(s32 a0, s32 a1, s32 a2);
 extern s32 func_80150BA4(s32 a0);
 extern s32 func_801619D0(void *a0);
 extern void func_80150BC8(s32 *a0);
-extern s32 func_80150480(s32 a0);
+extern s32 func_80150480(Unkstruct_80126B58 *a0);
 extern u16 D_800AE6DC;
 extern void func_80150C48(s32 a0);
 extern int func_80151184(int arg, int a1, int a2);
@@ -891,7 +891,7 @@ extern void func_80154B7C(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80154BC8(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 extern void func_80154B98(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 
-extern void func_80154ED8(s32 a0, s32 a1);
+extern void func_80154ED8(Unkstruct_80126B58 *a0, s32 a1);
 
 #include "../shared/ov/func_80154C24__t09f0cdf7.h"
 

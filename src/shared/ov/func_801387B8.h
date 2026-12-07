@@ -4,7 +4,7 @@ void func_801387B8(s32 arg0) {
     extern s32 func_80138DE0(u8 *arg0, u8 arg1, s32 arg2);
     extern s32 func_80139220(struct S8013A0A4 *a0);
     extern void func_80138948(struct S8013A0A4 *a0);
-    extern void func_80139A8C(s32 a0);
+    extern void func_80139A8C(struct S8013A0A4 *a0);
     extern void func_80139B18(struct S8013A0A4 *a0);
     extern s32 D_80127530[];
     u16 *p;

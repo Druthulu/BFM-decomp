@@ -1,7 +1,7 @@
 /* func_80146EC0 — shared body (overlay slot 0x80128158, h_exact 4722b653). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_80015954(s32 a0, s32 a1);
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void func_80146F58(s32 a0, s32 a1);
 void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 s2 = a0;

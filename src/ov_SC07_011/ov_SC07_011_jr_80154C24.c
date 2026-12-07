@@ -603,11 +603,11 @@ extern void func_80138C30(struct S8013A0A4 *a0);
 extern void func_8013A9F8(Cursor_8013A9B4 *a0, s32 a1);
 extern void func_80138D58(struct S8013A0A4 *a0, u16 a1);
 extern s32 func_80014E80(s32 a0, s32 a1);
-extern s32 func_8013914C(s32 a0, DVECTOR *a1);
+extern s32 func_8013914C(struct S8013A0A4 *a0, DVECTOR *a1);
 extern void func_800599B8(u16 *);
 extern u16 D_80127C0C[];
 extern s32 guess_g_GlyphUploadsLeft[]; // Names ledger: config/names.tsv guess_g_GlyphUploadsLeft
-extern s32 func_80138ED0(u8 *param_1, u32 param_2, u8 *param_3);
+extern s32 func_80138ED0(struct S8013A0A4 *param_1, u32 param_2, u8 *param_3);
 extern s32 func_80139220(struct S8013A0A4 *a0);
 extern void func_801391F0(struct S8013A0A4 *a0, s32 arg1);
 extern void func_801392C8(struct S8013A0A4 *a0);
@@ -637,7 +637,7 @@ extern void func_80139A34(s32 a0);
 extern s32 D_80127530[4];
 extern void func_80139A44(s32 a0, u16 a1);
 extern void func_80139A68(s32 a0, u16 a1);
-extern void func_80139A8C(s32 a0);
+extern void func_80139A8C(struct S8013A0A4 *a0);
 extern void func_80139C7C(u8 *a0);
 extern s16 D_8012811A;
 extern void func_80139DEC(void);
@@ -666,7 +666,7 @@ extern s32 func_8013A8BC(void);
 extern void func_8013A9B4(s32 a0, s32 a1);
 extern s32 func_8013A8FC(s32 arg0);
 extern void func_8013AD38(void *a0, s32 a1, void *a2, void *a3);
-extern void func_8013B204(struct S8013A0A4 *a0, s32 a1);
+extern void func_8013B204(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1);
 extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 extern void func_8013B274(s32 a0, s32 a1, void *a2);
 extern s32 func_8013AB54(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -1106,7 +1106,7 @@ extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_80015954(s32 a0, s32 a1);
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, s32 arg1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void func_80146F58(s32 a0, s32 a1);
 extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
 extern u8 D_80126DB0[];
@@ -1562,7 +1562,7 @@ extern s32 func_80151184(s32 a0, s32 a1, s32 a2);
 extern s32 func_80150BA4(s32 a0);
 extern s32 func_801619D0(void *a0);
 extern void func_80150BC8(s32 *a0);
-extern s32 func_80150480(s32 a0);
+extern s32 func_80150480(Unkstruct_80126B58 *a0);
 extern u16 D_800AE6DC;
 extern void func_80150C48(s32 a0);
 extern int func_80151184(int arg, int a1, int a2);
@@ -1774,7 +1774,7 @@ extern void func_80154BC8(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 extern void func_80154B98(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 
 
-extern void func_80154ED8(s32 a0, s32 a1);
+extern void func_80154ED8(Unkstruct_80126B58 *a0, s32 a1);
 
 #include "../shared/ov/func_80154C24__t09f0cdf7.h"
 

@@ -1,10 +1,10 @@
 /* func_80138ED0 — shared body (overlay slot 0x80128158, h_exact 241c3964). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_8013914C(s32 a0, DVECTOR *a1);
+extern s32 func_8013914C(struct S8013A0A4 *a0, DVECTOR *a1);
 extern void func_800599B8(u16 *);
 extern u16 D_80127C0C[];
 extern s32 guess_g_GlyphUploadsLeft[]; // Names ledger: config/names.tsv guess_g_GlyphUploadsLeft
-s32 func_80138ED0(u8 *param_1, u32 param_2, u8 *param_3)
+s32 func_80138ED0(struct S8013A0A4 *param_1, u32 param_2, u8 *param_3)
 {
     u16 local[4];
     u16 uVar1;
@@ -19,12 +19,12 @@ s32 func_80138ED0(u8 *param_1, u32 param_2, u8 *param_3)
     u32 tmp;
     s32 shift;
     pb = param_3;
-    uVar1 = *(u8 *)(param_1 + 0x23) & 0xf;
-    result = ((s32 (*)(u8 *, u16 *))func_8013914C)(param_1, local);
+    uVar1 = *(u8 *)((u8 *)param_1 + 0x23) & 0xf;
+    result = ((s32 (*)(void *, u16 *))func_8013914C)(param_1, local);
     if (result != 0) {
         return 1;
     }
-    uVar4 = local[0] - *(u16 *)(param_1 + 0x38);
+    uVar4 = local[0] - *(u16 *)((u8 *)param_1 + 0x38);
     pbVar7 = pb + (param_2 & 0xffff) * 0xc;
     base = D_80127C0C + uVar4;
     iVar2 = 0;

@@ -3,7 +3,7 @@
 extern s32 func_80014E80(s32 a0, s32 a1);
 extern void func_8001931C(void);
 extern s16 D_8012752C;
-void func_80139A8C(s32 a0) {
+void func_80139A8C(struct S8013A0A4 *a0) {
     struct S8013A0A4 *s0 = a0;
     s32 v0;
     s32 v1;

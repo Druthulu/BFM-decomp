@@ -200,7 +200,7 @@ void func_800CB270(Ent_80164930_80164930 *param_1)
 extern s32 func_8014659C(void);
 extern void func_8001C2C4(s32 a0);
 extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 extern void func_801466B4(u16 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern void guess_NextStep(void *a0);
 extern void func_800CB7FC(s32 a0);

@@ -1,7 +1,7 @@
 /* func_8013AA24 — shared body (overlay slot 0x80128158, h_exact 79bd864d). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_8013AD38(void *a0, s32 a1, void *a2, void *a3);
-extern void func_8013B204(struct S8013A0A4 *a0, s32 a1);
+extern void func_8013B204(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1);
 extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern OtPair_800A651C aD800A651C[] __asm__("D_800A651C");

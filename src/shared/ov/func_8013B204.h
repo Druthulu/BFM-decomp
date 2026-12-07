@@ -3,7 +3,7 @@
 extern void func_8013B274(s32 a0, s32 a1, void *a2);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern OtPair_800A651C aD800A651C[] __asm__("D_800A651C");
-void func_8013B204(struct S8013A0A4 *a0, s32 a1)
+void func_8013B204(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1)
 {
     void *a2;
     s32 idx;

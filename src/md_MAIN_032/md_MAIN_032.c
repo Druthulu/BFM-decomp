@@ -100,7 +100,7 @@ void func_800CB054(void *arg0) {
 
 extern s32 func_8014659C(void);
 extern void func_8001C810(s32 a0, s32 a1);
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 extern void guess_NextStep(void *a0);
 extern void guess_FreeObjectAndSubObject_2(void);
 
@@ -133,7 +133,7 @@ void func_800CB0B0(Unkstruct_80126B58 *arg0) {
 #include "common.h"
 
 
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 
 void func_800CB188(Ent_80164930_80164930 *arg0) {
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter

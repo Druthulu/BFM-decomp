@@ -216,7 +216,7 @@ void func_800CB324(Unkstruct_80126B58 *a0) {
 extern void func_800CB578(Unkstruct_80126B58 *arg0);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_80015954(s32 a0, s32 a1);
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void guess_NextStep(void *a0);
 extern void func_800CBC0C(Unkstruct_80126B58 *a0);
@@ -253,7 +253,7 @@ void guess_FreeObjectAndSubObject_9(void) {
 
 
 extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 extern u8 D_800CC5B0[];
 
 void func_800CB4C8(void *arg0) {
@@ -413,7 +413,7 @@ void func_800CB9F8(u16 *a0, u16 *a1, s32 *a2, s32 *a3, s32 stg) {
 
 extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
 extern void func_80015954(s32 a0, s32 a1);
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 extern s32 func_8014C308(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
 extern s32 func_8014C3A4(void *a0, s32 a1, s32 a2, s32 a3);
@@ -474,7 +474,7 @@ void func_800CBD68(Unkstruct_80126B58 *a0) {
     extern void guess_InitObjectKind6(s32 a0, s32 a1);
     extern void guess_BuildCircle12Points(void *a0, u16 a1);
     extern void func_800CBF80(void *a0);
-    extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, s32 a1);
+    extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
     extern void func_800D1FC8(void *a0, s32 a1);
     extern void guess_NextStep(void *a0);
     extern void func_80162CCC_w19(void *a0) __asm__("guess_ClearObjectAndSubObject");

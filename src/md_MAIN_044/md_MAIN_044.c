@@ -267,7 +267,7 @@ void func_800CD198(Unkstruct_80126B58 *a0) {
 
 extern s32 func_80146578(void);
 extern void func_8001CC3C(s32, void *, s32, s32);
-extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *, s32);
+extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *, HiLo32 *);
 extern void func_800CD5EC(Unkstruct_80126B58 *a0);
 extern void func_800CD834(Unkstruct_80126B58 *a0);
 extern void guess_SetMoveVector(void *, void *);
