@@ -1654,7 +1654,7 @@ extern void (*D_8018E8C0[])(void);
 extern void func_801663FC(void *a0);
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
@@ -3152,7 +3152,7 @@ void func_8017EE90(int param_1)
 extern void *guess_AllocSpriteObject(void);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 
 extern void (*D_8018F718[])(void);
 extern s8 D_8018F724[];

@@ -14,29 +14,29 @@ void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3)
         *(Blk16 *)(param_3)             = *(Blk16 *)((u8 *)iVar4 + 0x34);
         *(Blk16 *)((s32)param_3 + 0x10) = *(Blk16 *)((u8 *)iVar4 + 0x44);
     } else if ((v & 0x1000000) != 0) {
-        s32 p;
+        RotKeyPk_8012EA90 *p;
         s32 w;
-        p = (s32)(v & 0xfeffffff);
-        p = p + param_2 * 8;
-        buf.h[0] = *(s16 *)(p + 6);
-        w = *(s32 *)p;
-        buf.h[1] = (s16)(*(u8 *)(p + 1) | ((w & 0xf) << 8));
+        p = (RotKeyPk_8012EA90 *)((s32)(v & 0xfeffffff));
+        p = (RotKeyPk_8012EA90 *)((u8 *)p + param_2 * 8);
+        buf.h[0] = p->rx;
+        w = p->u.w;
+        buf.h[1] = (s16)(p->u.b.b1 | ((w & 0xf) << 8));
         buf.h[2] = (s16)(((w >> 0x10) & 0xff) | ((w & 0xf0) << 4));
         RotMatrixZYX((s32)&buf, (s32)param_3);
-        param_3[5] = *(s8 *)(p + 3);
-        param_3[6] = *(s8 *)(p + 4);
-        param_3[7] = *(s8 *)(p + 5);
+        param_3[5] = p->u.b.tx;
+        param_3[6] = p->ty;
+        param_3[7] = p->tz;
     } else {
-        s32 q;
+        RotKey_8012EA90 *q;
         v = v + param_2 * 0xc;
         q = (s32)v;
-        buf.h[0] = *(s16 *)(q + 6);
-        buf.h[1] = *(s16 *)(q + 8);
-        buf.h[2] = *(s16 *)(q + 0xa);
+        buf.h[0] = q->rx;
+        buf.h[1] = q->ry;
+        buf.h[2] = q->rz;
         RotMatrixZYX((s32)&buf, (s32)param_3);
-        param_3[5] = *(s16 *)(q + 0);
-        param_3[6] = *(s16 *)(q + 2);
-        param_3[7] = *(s16 *)(q + 4);
+        param_3[5] = q->tx;
+        param_3[6] = q->ty;
+        param_3[7] = q->tz;
     }
     /* --- GTE tail --- */
     /* gte_SetRotMatrix(M) */

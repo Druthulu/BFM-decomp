@@ -103,9 +103,9 @@ extern s32 func_80128C98(s32 arg0);
 extern s32 func_80128CFC(s32 arg0);
 extern s32 func_80018450(s32 a0, s32 a1);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
-extern void func_80128D60(s32 a0, s32 *a1, s32 *a2);
-extern s32 func_80128DB4(s32 a0, s32 *a1);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
+extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void func_80128FAC(u16 *arg0);
 extern s16 D_8011DB2C;
@@ -552,7 +552,7 @@ extern void func_801321B0(int param_1);
 extern void func_8013221C(int param_1);
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
 extern void func_801325B8(int a0, int a1, int a2, int a3, int a4);
-extern void func_80132288(int *param_1, int *param_2, int param_3);
+extern void func_80132288(AnimPlayer_80132288 *param_1, AnimStep_80132288 *param_2, int param_3);
 extern void func_801325B8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern void func_8013240C(s32 a0);
 extern void gteMIMefunc(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -4104,7 +4104,7 @@ void func_8016DA30(int param_1)
 extern void *guess_AllocSpriteObject(void);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 
 
 void func_8016DA7C(s32 param_1)
@@ -4144,7 +4144,7 @@ extern void func_800D1FC8(s32 a0, s32 a1);
 extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D23D0(void *a0);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern s32 guess_FreeSmallObject(u8 *a0);

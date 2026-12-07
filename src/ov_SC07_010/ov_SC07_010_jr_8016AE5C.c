@@ -328,7 +328,7 @@ extern s32 func_8012BF10(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_801432FC(s32 *a0);
 extern void func_80143390(s32 *a0);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern void func_80143458(s32 param_1);
 extern void func_8014358C(s32 param_1);
 extern u8 *func_8012913C(s32 a0);
@@ -3346,7 +3346,7 @@ void func_8016DA30(int param_1)
 extern void *guess_AllocSpriteObject(void);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 
 
 void func_8016DA7C(s32 param_1)
@@ -3388,7 +3388,7 @@ extern void func_800D1FC8(s32 a0, s32 a1);
 extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D23D0(void *a0);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern s32 guess_FreeSmallObject(u8 *a0);

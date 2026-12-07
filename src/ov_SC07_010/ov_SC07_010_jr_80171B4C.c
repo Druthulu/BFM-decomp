@@ -330,7 +330,7 @@ extern s32 func_8012BF10(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_801432FC(s32 *a0);
 extern void func_80143390(s32 *a0);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern void func_80143458(s32 param_1);
 extern void func_8014358C(s32 param_1);
 extern u8 *func_8012913C(s32 a0);

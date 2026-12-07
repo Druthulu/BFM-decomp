@@ -1663,7 +1663,7 @@ extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
@@ -8062,7 +8062,7 @@ void func_801845B4(void *a0) {
 
 
 
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 
 void func_801845F0(s32 param_1)
 {
@@ -8102,7 +8102,7 @@ extern s32 func_80184C08(s32 arg0);
 extern s32 guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern void func_80184C60(Unkstruct_801202A0 *arg0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 

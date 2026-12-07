@@ -127,9 +127,9 @@ extern s32 D_8019EB08;
 extern void func_80010AE0(s32 a0);
 extern s32 func_80018450(s32 a0, s32 a1);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
-extern void func_80128D60(s32 a0, s32 *a1, s32 *a2);
-extern s32 func_80128DB4(s32 a0, s32 *a1);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
+extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern M2C_UNK D_8019D9AC;
 extern void func_80128FAC(u16 *arg0);
 extern s16 D_8011DB2C;
@@ -549,7 +549,7 @@ extern int D_80180788;
 extern void func_8013221C(int param_1);
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
 extern void func_801325B8(int a0, int a1, int a2, int a3, int a4);
-extern void func_80132288(int *param_1, int *param_2, int param_3);
+extern void func_80132288(AnimPlayer_80132288 *param_1, AnimStep_80132288 *param_2, int param_3);
 extern void func_801325B8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern void func_8013240C(s32 a0);
 extern void func_8013277C(void);
@@ -1964,7 +1964,7 @@ extern void func_80143458(s32 param_1);
 extern u8 D_800D387C[];
 extern u32 D_80181A24[];
 
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 
 void func_80143458(s32 param_1)
 {
@@ -2002,7 +2002,7 @@ extern void func_8014358C(s32 param_1);
 // @unstuck(P36): none — MATCH (pending gate)
 
 
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 
 void func_8014358C(s32 param_1)
 {

@@ -1657,7 +1657,7 @@ extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
@@ -4755,7 +4755,7 @@ extern void (*D_801885C0[])(void);
 
 extern s32 func_8001D074(s32, s32);
 extern void func_8001CB00(s32 a0, void *a1, s32 a2, s32 a3);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
@@ -5139,7 +5139,7 @@ void func_8017ED28(void) {
 
 
 extern s32 guess_AllocSpriteObjectHigh(void);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_8012C51C(void *a0, s32 a1);
 extern void (*D_80188838[])(void);
@@ -5347,7 +5347,7 @@ extern void (*D_801888F4[])(void);
 #undef SHARED_FN
 
 
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
@@ -5496,7 +5496,7 @@ extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32, s32);
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern u8 D_80188748[];
 extern u32 D_80188858;
 extern u8 D_80188868[];

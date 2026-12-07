@@ -1307,7 +1307,7 @@ extern void func_80143458(s32 param_1);
 // @unstuck(P36): none — MATCH (pending gate)
 
 
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 
 void func_80143458(s32 param_1)
 {
@@ -1352,7 +1352,7 @@ extern void func_801292C8(Unkstruct_8011DB30 *a0);
 // @unstuck(P36): none — MATCH (pending gate)
 
 
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 
 void func_8014358C(s32 param_1)
 {

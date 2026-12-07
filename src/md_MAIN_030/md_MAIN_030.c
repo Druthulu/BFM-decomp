@@ -80,7 +80,7 @@ void func_800CAFA8(void *a0) {
     extern s32 func_80146AB4(s32, void *, s32, s32, s32, s32, s32);
     extern void *guess_AllocSpriteObject(void);
     extern void func_8001CC3C(void *, void *, s32, s32);
-    extern void guess_StartPairSequence(void *, void *, void *);
+    extern void guess_StartPairSequence(void *, PairSeqCur_80128D60 *, void *);
     extern s32 guess_FreeSmallObject(u8 *a0);
     extern void guess_InitObjectKind6(void *, void *);
 

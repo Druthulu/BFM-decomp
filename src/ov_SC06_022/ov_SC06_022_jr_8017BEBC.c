@@ -1659,7 +1659,7 @@ extern void (*D_80190200[])(void);
 extern void func_801663FC(Unkstruct_80126B58 *a0);
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
@@ -3239,7 +3239,7 @@ void func_8017DB74(int param_1)
 
 
 extern void (*D_80190F04[])(void);
-extern s32 func_80128DB4(s32 a0, s32 *a1);
+extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
 extern s32 D_801E1F98;
 
 void func_8017DBA4(void *a0) {
@@ -3253,7 +3253,7 @@ void func_8017DBA4(void *a0) {
 void func_8017DC0C(s32 param_1) {
     extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8012E504(s32 a0, s32 a1);
-    extern void func_80128D60(s32 a0, s32 *a1, s32 *a2);
+    extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
     extern void func_8001C97C(s32 *a0);
     extern void (*D_80190E58)(void *);
     extern void (*D_80190E8C)(void *);
@@ -3768,7 +3768,7 @@ void func_8017E87C(s32 param_1) {
 
 
 extern void (*D_80191038[])(void);
-extern s32 func_80128DB4(s32 a0, s32 *a1);
+extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
 extern s32 D_801E1FA0;
 extern s32 D_801E1FA8;
 
@@ -3783,7 +3783,7 @@ void func_8017E920(void *a0) {
 
 void func_8017E998(s32 param_1) {
     extern s32 func_8012E504(s32 a0, s32 a1);
-    extern void func_80128D60(s32 a0, s32 *a1, s32 *a2);
+    extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
     extern void func_8001C97C(s32 *a0);
     extern void (*D_80190F9C)(void *);
     extern void (*D_80190F8C)(void *);

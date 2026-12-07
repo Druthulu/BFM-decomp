@@ -1663,7 +1663,7 @@ extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
@@ -2756,7 +2756,7 @@ extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 D_8018B774;
 extern void func_8017FE60(s32 a0);
-extern void func_80132288(s32 *param_1, s32 *param_2, s32 param_3);
+extern void func_80132288(AnimPlayer_80132288 *param_1, AnimStep_80132288 *param_2, int param_3);
 extern s32 D_801ADB78;
 extern s32 D_8018B6A8;
 extern void func_8017FF7C(s32 a0in);
@@ -3108,7 +3108,7 @@ extern void func_80185FE8(void *a0);
 extern s32 D_801C915C;
 extern s32 D_801C931C;   /* VECTOR.z at 0x801C9314 + 8 */
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
-extern void func_80132288(int *param_1, int *param_2, int param_3);
+extern void func_80132288(AnimPlayer_80132288 *param_1, AnimStep_80132288 *param_2, int param_3);
 extern s32  func_801870B8(s32 a0);
 extern s32 func_80187118(s32 a0, s32 a1);
 extern void func_801860C0(s32 obj);
@@ -3276,7 +3276,7 @@ merge2:
 }
 
 
-extern void func_80132288(s32 *param_1, s32 *param_2, s32 param_3);
+extern void func_80132288(AnimPlayer_80132288 *param_1, AnimStep_80132288 *param_2, int param_3);
 extern s32 func_80186ECC(s32 a0, s32 a1);
 extern s32 D_801D98C8;
 extern s32 D_801C920C[];
@@ -3423,7 +3423,7 @@ extern s32 rand(void);
 #include "common.h"
 
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern void func_80132288(s32 *param_1, s32 *param_2, s32 param_3);
+extern void func_80132288(AnimPlayer_80132288 *param_1, AnimStep_80132288 *param_2, int param_3);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
 
 extern s32 D_801D98C8;

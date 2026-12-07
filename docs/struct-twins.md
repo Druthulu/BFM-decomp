@@ -35,12 +35,6 @@ cause: 2 names (16 B, all members placeholders) bound to 3 distinct objects, non
 
 ## Dead kept
 
-- PairSeqEnt_80128EA8 — new record (T22.j9 R01, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
-- PairSeqCur_80128D60 — new record (T22.j9 R01, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
-- RotKeyPk_8012EA90 — new record (T22.j9 R02, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
-- RotKey_8012EA90 — new record (T22.j9 R02, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
-- AnimStep_80132288 — new record (T22.j9 R03, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
-- AnimPlayer_80132288 — new record (T22.j9 R03, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
 - ModelBlk_80132288 — new record (T22.j9 R03, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
 - RelocEnt_8013C414 — new record (T22.j9 R04, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
 - RelocBlob_8013C414 — new record (T22.j9 R04, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes

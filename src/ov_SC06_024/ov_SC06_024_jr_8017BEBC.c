@@ -1658,7 +1658,7 @@ extern void (*D_801926D8[])(void);
 extern void func_801663FC(void *a0);
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
@@ -3132,7 +3132,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8001D0E8(s32 arg0, s32 arg1, s32 arg2);
 extern void guess_InitObjectKind6(int, void *);
 extern s32 guess_AllocSpriteObjectHigh(void);
-extern void func_80128D60(s32, s32 *, s32 *);
+extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
 
 extern u8 D_80193304[];
 extern u8 D_801AA430[];
@@ -3225,8 +3225,8 @@ void func_8017DA9C(s32 a0) {
 }
 
 
-extern s32 func_80128DB4(s32, s32 *);
-extern void func_80128D60(s32, s32 *, s32 *);
+extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
+extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 D_801E1120[];
 extern s32 D_80193418;
@@ -3266,7 +3266,7 @@ void func_8017DAE0(s32 param_1)
 extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32, s32, s32);
 extern s32 func_80132EF4(s32, s32);
-extern s32 func_80128DB4(s32, s32*);
+extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
 extern s32 func_8012BE54(s32);
 extern void func_8017EC4C(s32);
 extern void func_8017EADC(s32);
@@ -3274,7 +3274,7 @@ extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_8012BDBC(s32, s32);
 extern void guess_RequestSound(s32, s32);
-extern void func_80128D60(s32, s32 *, s32 *);
+extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
 
 extern u8 D_80193470;
 extern u8 D_80193471;
@@ -3499,8 +3499,8 @@ void func_8017DBFC(s32 arg0)
 
 
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_80128D60(s32 a0, s32 *a1, s32 *a2);
-extern s32 func_80128DB4(s32 a0, s32 *a1);
+extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
+extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
@@ -3644,8 +3644,8 @@ void func_8017E1F0(s32 param_)
 }
 
 
-extern s32 func_80128DB4(s32, s32 *);
-extern void func_80128D60(s32, s32 *, s32 *);
+extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
+extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 func_8012BE54(s32 a0);
 extern s32 D_801E1120[];
@@ -3679,11 +3679,11 @@ void func_8017E548(s32 param_1) {
 }
 
 
-extern void func_80128D60(s32, s32*, s32*);
+extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
 extern void func_8001C924(s32, void*);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern s32 func_80128DB4(s32, s32*);
+extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern s32 func_8012E57C(s32, s32);

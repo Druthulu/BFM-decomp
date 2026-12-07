@@ -1660,7 +1660,7 @@ extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_800D1FC8(s32 a0, s32 a1);
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_80166438(u8 *a0);
@@ -2979,7 +2979,7 @@ extern u8 D_80189130[];
 extern u8 D_8018913C[];
 
 /* copied VERBATIM from src/ov_SC06_016/ov_SC06_016_jr_8017C8D0.c:1680/1684 (law 2) */
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 /* not declared in the destination TU -> fleet-modal signatures from the card */
 extern void func_801292C8(Unkstruct_8011DB30 *a0);

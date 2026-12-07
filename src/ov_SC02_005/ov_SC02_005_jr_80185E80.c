@@ -1816,7 +1816,7 @@ extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
 extern void func_80183D54(s32 a0);
-extern void func_80132288(s32 *a0, s32 *a1, s32 a2);
+extern void func_80132288(AnimPlayer_80132288 *param_1, AnimStep_80132288 *param_2, int param_3);
 extern s32 D_80196348;
 extern s32 D_8019637C;
 extern s32 D_801963B8;
@@ -3957,7 +3957,7 @@ extern u8 D_80196614[];
 extern u8 D_80196620[];
 extern u8 D_80196660[];
 
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 
 void func_8018B6E8(s32 param_1) {
     s32 temp;
@@ -3998,7 +3998,7 @@ void func_8018B7A4(s32 param_1)
 #include "common.h"
 
 extern u8 D_800D387C[];
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 
 void func_8018B7F8(s32 param_1)
 {
@@ -4170,7 +4170,7 @@ extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 #include "common.h"
 
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern s32 D_80196768;
 extern s32 D_80196774;
 
@@ -4224,7 +4224,7 @@ void func_8018BC48(s32 a0) {
 }
 
 
-extern void func_80128D60(s32 a0, s32 *a1, s32 *a2);
+extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
 extern s32 D_801967D4;
 
 void func_8018BCA4(s32 param_1)
@@ -4234,7 +4234,7 @@ void func_8018BCA4(s32 param_1)
 }
 
 
-extern s32 func_80128DB4(s32 a0, s32 *a1);
+extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
     s32 func_8018BCEC(void *a0) {
         return ((int (*)(void *, void *))func_80128DB4)(*(void **)((char *)a0 + 0x20), (void *)((char *)a0 + 0x24));
     }
@@ -4245,7 +4245,7 @@ extern s32 func_80128DB4(s32 a0, s32 *a1);
 extern u8 D_8019681C[];
 extern u8 D_80196828[];
 
-extern void guess_StartPairSequence(RenderHead *a0, s32 a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 
 void func_8018BD14(s32 param_1)
 {
