@@ -815,7 +815,7 @@ void func_80138BE0(int p)
 #include "../shared/ov/func_80138C30.h"
 
 extern void func_80139BE0(int param_1);
-void func_80139C7C(u8*);
+extern void func_80139C7C(u8*);
 s32 func_8013A8FC(s32);
 
 s32 func_80138C60(s32 arg0)

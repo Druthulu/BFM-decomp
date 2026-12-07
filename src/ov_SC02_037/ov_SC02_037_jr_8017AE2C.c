@@ -1618,7 +1618,7 @@ extern s32 func_8014D610(s32 a0, s32 a1, u16 *a2);
 extern s32 func_8014D4C0(s32 a0, Unkstruct_80126B58 *a1, Vec3s *a2);
 extern s32 func_8014D438(s32 a0);
 s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3);
-s32 func_8014C918(s32 a0, s32 a1);
+extern s32 func_8014C918(s32 a0, s32 a1);
 extern s32 func_8014D610(s32 a0, s32 a1, u16* a2);
 extern s32 func_8014D790(s32);
 extern s32 func_8014D738(void);

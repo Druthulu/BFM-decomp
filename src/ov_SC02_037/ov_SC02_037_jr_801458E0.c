@@ -2830,7 +2830,7 @@ extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_Objec
 extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 
 s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3);
-s32 func_8014C918(s32 a0, s32 a1);
+extern s32 func_8014C918(s32 a0, s32 a1);
 
 #include "../shared/ov/func_8014D610.h"
 
