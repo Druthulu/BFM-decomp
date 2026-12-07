@@ -568,7 +568,7 @@ extern u16 D_800B99D8;
 extern int func_80137D08(int arg0, int arg1, short arg2);
 extern void func_80137FD8(struct S8013A0A4 *a0, CVECTOR *a1, P_TAG *a2, s32 a3);
 extern void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work);
-extern void func_801387B8(s32 arg0);
+extern void func_801387B8(struct S8013A0A4 *arg0);
 extern void func_80138948(struct S8013A0A4 *a0);
 extern s16 func_80138DB8(s32 a0, u8 a1, s32 a2);
 extern void func_80138B88(struct S8013A0A4 *a0);
