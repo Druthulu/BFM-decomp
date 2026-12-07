@@ -5,7 +5,7 @@ extern void func_8013B204(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1);
 extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern OtPair_800A651C aD800A651C[] __asm__("D_800A651C");
-void func_8013AA24(s32 a0, s32 a1) {
+void func_8013AA24(s32 a0, Cursor_8013A9B4 *a1) {
     struct S8013A0A4 *s2 = a0;
     Cursor_8013A9B4 *s0 = a1;
     u8 buf[0xE0];          /* spans 0x10 .. 0xF0 */
