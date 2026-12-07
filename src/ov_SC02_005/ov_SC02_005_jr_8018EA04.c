@@ -951,12 +951,12 @@ extern u8 D_8011DAD8[];
 extern s32 func_8014C568(s16 *a0, s16 *a1);
 extern void func_801567BC(s32 a0);
 extern u8 D_80126730[];
-extern void func_80156848(s32 param_1, s32 param_2, s32 arg2);
+extern void func_80156848(s32 param_1, Rec14_80156044 *param_2, s32 arg2);
 extern unsigned char D_8011520C[];
 extern unsigned short D_80192BB4[];
 extern void func_80156A1C(s32 param_1, s32 param_2);
 extern s32 D_801150E0[];
-extern void func_80156A88(s32 a0, s32 a1);
+extern void func_80156A88(s32 a0, Rec14_80156044 *a1);
 extern void func_80156B74(s32 param_1, u32 param_2, u8 *param_3);
 extern void func_80156ECC(int param_1, int param_2, int param_3, int param_4, int param_5);
 extern void func_80156FA8(s16 *param_1, s16 *param_2, s16 *param_3);
@@ -2918,7 +2918,7 @@ extern s32 D_801E44E0;
 extern s32 D_801963D0;
 extern s32 *D_801D6D94;
 extern void func_80184358(u8 *arg0);
-extern void func_8013240C(s32 a0);
+extern void func_8013240C(AnimPlayer_80132288 *a0);
 extern void func_80184404(s32 a0);
 extern s32 D_801963FC;
 extern void func_80184480(s32 arg0);
@@ -3834,7 +3834,7 @@ void func_8018F2C4(s32 a0)
 }
 
 
-extern void func_8013C414(void *a0, void *a1);
+extern void func_8013C414(s32 param_1, RelocBlob_8013C414 *param_2);
 extern s32 D_8019AA5C;
 extern s32 D_801D91D4;
 
@@ -3843,7 +3843,7 @@ void func_8018F414(void) {
 }
 
 
-extern void func_8013C414(void *a0, void *a1);
+extern void func_8013C414(s32 param_1, RelocBlob_8013C414 *param_2);
     extern s32 D_8019AA5C;
     extern s32 D_801DA5FC;
     void func_8018F444(void) {
@@ -3851,7 +3851,7 @@ extern void func_8013C414(void *a0, void *a1);
     }
 
 
-extern void func_8013C414(void *a0, void *a1);
+extern void func_8013C414(s32 param_1, RelocBlob_8013C414 *param_2);
     extern s32 D_8019AA5C;
     extern s32 D_801DB658;
     void func_8018F474(void) {
@@ -3859,7 +3859,7 @@ extern void func_8013C414(void *a0, void *a1);
     }
 
 
-extern void func_8013C414(void *a0, void *a1);
+extern void func_8013C414(s32 param_1, RelocBlob_8013C414 *param_2);
 extern s32 D_8019AA5C;
 
 void func_8018F4A4(void) {
@@ -3871,7 +3871,7 @@ void func_8018F4A4(void) {
 }
 
 
-extern void func_8013C414(void *a0, void *a1);
+extern void func_8013C414(s32 param_1, RelocBlob_8013C414 *param_2);
 extern s32 D_8019AA5C;
 extern s32 D_801DCD04;
 
@@ -3880,7 +3880,7 @@ void func_8018F4D4(void) {
 }
 
 
-extern void func_8013C414(void *a0, void *a1);
+extern void func_8013C414(s32 param_1, RelocBlob_8013C414 *param_2);
 extern s32 D_8019AA5C;
 extern s32 D_801DD2D4;
 
@@ -3889,7 +3889,7 @@ void func_8018F504(void) {
 }
 
 
-extern void func_8013C414(void *a0, void *a1);
+extern void func_8013C414(s32 param_1, RelocBlob_8013C414 *param_2);
     extern s32 D_8019AA5C;
     extern s32 D_801DDD30;
     void func_8018F534(void) {
@@ -3898,7 +3898,7 @@ extern void func_8013C414(void *a0, void *a1);
 
 
 
-extern void func_8013C414(void *a0, void *a1);
+extern void func_8013C414(s32 param_1, RelocBlob_8013C414 *param_2);
 extern s32 D_8019AA5C;
 
 void func_8018F564(void) {
@@ -3910,7 +3910,7 @@ void func_8018F564(void) {
 }
 
 
-extern void func_8013C414(void *a0, void *a1);
+extern void func_8013C414(s32 param_1, RelocBlob_8013C414 *param_2);
     extern s32 D_8019AA5C;
     extern s32 D_801DF3B4;
     void func_8018F594(void) {
@@ -3918,28 +3918,28 @@ extern void func_8013C414(void *a0, void *a1);
     }
 
 
-extern void func_8013C360(void *a0);
+extern void func_8013C360(RelocBlob_8013C414 *a0);
     extern s32 D_801D91D4;
     void func_8018F5C4(void) {
         func_8013C360(&D_801D91D4);
     }
 
 
-extern void func_8013C360(void *a0);
+extern void func_8013C360(RelocBlob_8013C414 *a0);
     extern s32 D_801DA5FC;
     void func_8018F5EC(void) {
         func_8013C360(&D_801DA5FC);
     }
 
 
-extern void func_8013C360(void *a0);
+extern void func_8013C360(RelocBlob_8013C414 *a0);
     extern s32 D_801DB658;
     void func_8018F614(void) {
         func_8013C360(&D_801DB658);
     }
 
 
-extern void func_8013C360(void*);
+extern void func_8013C360(RelocBlob_8013C414 *a0);
 void func_8018F63C(void) {
 
     extern s32 D_801DC180;
@@ -3947,28 +3947,28 @@ void func_8018F63C(void) {
 }
 
 
-extern void func_8013C360(void *a0);
+extern void func_8013C360(RelocBlob_8013C414 *a0);
     extern s32 D_801DCD04;
     void func_8018F664(void) {
         func_8013C360(&D_801DCD04);
     }
 
 
-extern void func_8013C360(void *a0);
+extern void func_8013C360(RelocBlob_8013C414 *a0);
     extern s32 D_801DD2D4;
     void func_8018F68C(void) {
         func_8013C360(&D_801DD2D4);
     }
 
 
-extern void func_8013C360(void *);
+extern void func_8013C360(RelocBlob_8013C414 *a0);
     extern s32 D_801DDD30;
     void func_8018F6B4(void) {
         func_8013C360(&D_801DDD30);
     }
 
 
-extern void func_8013C360(void*);
+extern void func_8013C360(RelocBlob_8013C414 *a0);
 void func_8018F6DC(void) {
 
     extern s32 D_801DE674;
@@ -3976,7 +3976,7 @@ void func_8018F6DC(void) {
 }
 
 
-extern void func_8013C360(void*);
+extern void func_8013C360(RelocBlob_8013C414 *a0);
 void func_8018F704(void) {
 
     extern s32 D_801DF3B4;

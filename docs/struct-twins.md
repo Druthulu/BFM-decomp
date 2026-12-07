@@ -36,10 +36,4 @@ cause: 2 names (16 B, all members placeholders) bound to 3 distinct objects, non
 ## Dead kept
 
 - ModelBlk_80132288 — new record (T22.j9 R03, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
-- RelocEnt_8013C414 — new record (T22.j9 R04, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
-- RelocBlob_8013C414 — new record (T22.j9 R04, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
-- ModelBlob_8013C0F8 — new record (T22.j9 R04, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
 - PktTpSprt_8013DD68 — new record (T22.j9 R05, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
-- POLY_F3 — new record (T22.j9 R06, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
-- Rec14_80156044 — new record (T22.j9 R07, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes
-- Rec_801AD1B8 — new record (T22.j9 R08, T22.c34 B6); its keys type in B7 (T22.c34), then this bullet goes

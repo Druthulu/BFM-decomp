@@ -959,12 +959,12 @@ extern u8 D_8011DAD8[];
 extern s32 func_8014C568(s16 *a0, s16 *a1);
 extern void func_801567BC(s32 a0);
 extern u8 D_80126730[];
-extern void func_80156848(s32 param_1, s32 param_2, s32 arg2);
+extern void func_80156848(s32 param_1, Rec14_80156044 *param_2, s32 arg2);
 extern unsigned char D_8011520C[];
 extern unsigned short D_80188ABC[];
 extern void func_80156A1C(s32 param_1, s32 param_2);
 extern s32 D_801150E0[];
-extern void func_80156A88(s32 a0, s32 a1);
+extern void func_80156A88(s32 a0, Rec14_80156044 *a1);
 extern void func_80156B74(s32 param_1, u32 param_2, u8 *param_3);
 extern void func_80156ECC(int param_1, int param_2, int param_3, int param_4, int param_5);
 extern void func_80156FA8(s16 *param_1, s16 *param_2, s16 *param_3);
@@ -6368,7 +6368,7 @@ void func_801831FC(s32 param_1)
  */
 extern void func_801831FC(s32 param_1);
 extern void func_8013C9C4(void *a0);
-extern void func_8013240C(s32 a0);
+extern void func_8013240C(AnimPlayer_80132288 *a0);
 extern s32 func_80132EF4(s32 a0, s32 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);

@@ -105,7 +105,7 @@ extern s32 func_8012B8A4(s16 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 guess_SpawnActor(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
 extern void func_80132288(AnimPlayer_80132288 *a0, AnimStep_80132288 *a1, s32 a2);
-extern void func_8013240C(s32 a0);
+extern void func_8013240C(AnimPlayer_80132288 *a0);
 extern void func_801A3180(s32 a0, s32 a1);
 extern void func_801A3624(s32 a0, u16 *a1, s32 a2);
 extern void func_801A36A8(Unkstruct_801202A0 *a0);
@@ -1088,7 +1088,7 @@ void func_801A1C38(Unkstruct_801202A0 *a0) {
 #include "common.h"
 
 extern s32 func_801A395C(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_8013240C(s32 a0);
+extern void func_8013240C(AnimPlayer_80132288 *a0);
 extern void func_8001C924(s32 a0, void *a1);
 extern void func_8012A860(void *a0, int a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void *a1);
@@ -1890,7 +1890,7 @@ void func_801A2E90(s32 a0)
 
 #include "common.h"
 
-extern void func_8013240C(s32 a0);
+extern void func_8013240C(AnimPlayer_80132288 *a0);
 extern void func_8001C924(s32 a0, void *a1);
 extern void func_80132288(AnimPlayer_80132288 *a0, AnimStep_80132288 *a1, s32 a2);
 extern void func_8014CBD8(void);
@@ -2283,7 +2283,7 @@ void func_801A3744(Unkstruct_801202A0 *a0) {
 #include "common.h"
 
 extern s32 func_801A395C(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_8013240C(s32 a0);
+extern void func_8013240C(AnimPlayer_80132288 *a0);
 extern void func_8001C924(s32 a0, void *a1);
 extern void func_8012A860(void *a0, int a1);
 extern void func_801A3A6C(u8 *s0);
@@ -3007,7 +3007,7 @@ void func_801A46F0(s32 *a0) {
 #include "common.h"
 
 extern void func_80132288(AnimPlayer_80132288 *a0, AnimStep_80132288 *a1, s32 a2);
-extern void func_8013240C(s32 a0);
+extern void func_8013240C(AnimPlayer_80132288 *a0);
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
 extern void func_801A4A18(Unkstruct_801202A0 *a0);
 
@@ -3150,7 +3150,7 @@ void func_801A4AAC(void *a0) {
 
 #include "common.h"
 
-extern void func_8013240C(s32 a0);
+extern void func_8013240C(AnimPlayer_80132288 *a0);
 extern void func_80132288(AnimPlayer_80132288 *a0, AnimStep_80132288 *a1, s32 a2);
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -4210,7 +4210,7 @@ extern s32 func_801A8528(s32 a0);
 extern s32 func_801A85A8(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_801A8A64(s32 a0);
 extern void func_8017FA74(void);
-extern void func_8013240C(s32 a0);
+extern void func_8013240C(AnimPlayer_80132288 *a0);
 extern void func_801A18F4(Unkstruct_801202A0 *a0);
 
 extern s32 D_801BF01C;
@@ -4467,7 +4467,7 @@ void func_801A6BC0(void *a0) {
 
 #include "common.h"
 
-extern void func_8013240C(s32 a0);
+extern void func_8013240C(AnimPlayer_80132288 *a0);
 extern void func_801A4EBC(u8 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
@@ -4509,7 +4509,7 @@ void func_801A6CA8(void *arg0) {
 
 #include "common.h"
 
-extern void func_8013240C(s32 a0);
+extern void func_8013240C(AnimPlayer_80132288 *a0);
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
 
 extern s32 D_801F8888;

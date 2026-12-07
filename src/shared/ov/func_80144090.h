@@ -11,7 +11,7 @@ void func_80144090(Unkstruct_801202A0 *param_1) {
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    void *iVar1;
+    POLY_F3 *iVar1;
     s32 iVar2;
     s32 iVar3;
     s32 iVar4;
@@ -23,7 +23,7 @@ void func_80144090(Unkstruct_801202A0 *param_1) {
         s32 p;
         s32 flag;
     } L;
-    iVar1 = func_80010A08(0x140);
+    iVar1 = (POLY_F3 *)(func_80010A08(0x140));
     if (iVar1 != 0) {
         param_1->unk4.val = param_1->unk4.val + param_1->unk10.val;
         param_1->unk8.val = param_1->unk8.val + param_1->unk14.val;
@@ -42,25 +42,25 @@ void func_80144090(Unkstruct_801202A0 *param_1) {
         do {
             *(s32 *)((u8 *)iVar1 + 4) = 0xffffff;
             *(u8 *)((u8 *)iVar1 + 3) = 4;
-            *(u8 *)((u8 *)iVar1 + 7) = 0x20;
+            iVar1->code = 0x20;
             if (param_1->unk1C.s - 6 < 1) {
-                *(s16 *)((u8 *)iVar1 + 8) = L.sxy[0];
-                *(s16 *)((u8 *)iVar1 + 0xa) = L.sxy[1];
+                iVar1->x0 = L.sxy[0];
+                iVar1->y0 = L.sxy[1];
             } else {
                 iVar5 = rsin(iVar6);
-                *(s16 *)((u8 *)iVar1 + 8) = L.sxy[0] + ((iVar5 * ((param_1->unk1C.s - 6) << 4)) >> 0xc);
+                iVar1->x0 = L.sxy[0] + ((iVar5 * ((param_1->unk1C.s - 6) << 4)) >> 0xc);
                 iVar5 = rcos(iVar6);
-                *(s16 *)((u8 *)iVar1 + 0xa) = L.sxy[1] + ((iVar5 * ((param_1->unk1C.s - 6) << 4)) >> 0xc);
+                iVar1->y0 = L.sxy[1] + ((iVar5 * ((param_1->unk1C.s - 6) << 4)) >> 0xc);
             }
             iVar3 = rsin(iVar6) * (param_1->unk1C.s << 4);
             iVar4 = rcos(iVar6) * (param_1->unk1C.s << 4);
             iVar6 = iVar6 + 0x100;
-            *(s16 *)((u8 *)iVar1 + 0x10) = L.sxy[0] + ((iVar3 + (iVar4 >> 6)) >> 0xc);
-            *(s16 *)((u8 *)iVar1 + 0x12) = L.sxy[1] + ((iVar4 + (iVar3 >> 6)) >> 0xc);
-            *(s16 *)((u8 *)iVar1 + 0xc) = L.sxy[0] + ((iVar3 - (iVar4 >> 6)) >> 0xc);
-            *(s16 *)((u8 *)iVar1 + 0xe) = L.sxy[1] + ((iVar4 - (iVar3 >> 6)) >> 0xc);
+            iVar1->x2 = L.sxy[0] + ((iVar3 + (iVar4 >> 6)) >> 0xc);
+            iVar1->y2 = L.sxy[1] + ((iVar4 + (iVar3 >> 6)) >> 0xc);
+            iVar1->x1 = L.sxy[0] + ((iVar3 - (iVar4 >> 6)) >> 0xc);
+            iVar1->y1 = L.sxy[1] + ((iVar4 - (iVar3 >> 6)) >> 0xc);
             AddPrim(((s32)aOrderingTables[(u16)guess_g_DoubleBufferIndex].unk4.v0.org) + (iVar2 * 4), iVar1);
-            iVar1 = (u8 *)iVar1 + 0x14;
+            iVar1 = (POLY_F3 *)((u8 *)iVar1 + 0x14);
         } while (iVar6 < 0x1000);
     }
 }

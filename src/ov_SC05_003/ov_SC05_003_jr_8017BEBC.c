@@ -958,12 +958,12 @@ extern u8 D_8011DAD8[];
 extern s32 func_8014C568(s16 *a0, s16 *a1);
 extern void func_801567BC(s32 a0);
 extern u8 D_80126730[];
-extern void func_80156848(s32 param_1, s32 param_2, s32 arg2);
+extern void func_80156848(s32 param_1, Rec14_80156044 *param_2, s32 arg2);
 extern unsigned char D_8011520C[];
 extern unsigned short D_80184834[];
 extern void func_80156A1C(s32 param_1, s32 param_2);
 extern s32 D_801150E0[];
-extern void func_80156A88(s32 a0, s32 a1);
+extern void func_80156A88(s32 a0, Rec14_80156044 *a1);
 extern void func_80156B74(s32 param_1, u32 param_2, u8 *param_3);
 extern void func_80156ECC(int param_1, int param_2, int param_3, int param_4, int param_5);
 extern void func_80156FA8(s16 *param_1, s16 *param_2, s16 *param_3);
@@ -3375,7 +3375,7 @@ extern s32 D_801ACA44;
 extern s32 D_801AC958;
 extern s32 D_801ACA60[];
 extern unsigned char D_8019B394[];
-extern void func_8013C0F8(s32 a0);
+extern void func_8013C0F8(ModelBlob_8013C0F8 *param_1);
 
 void func_8017E684(void)
 {

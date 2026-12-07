@@ -5,8 +5,8 @@ extern s32 func_8014CA88(s32 *a0, s32 a1);
 extern s32 func_8014CA14(s32 a0, s32 a1);
 extern s32 D_801150E0[];
 extern s32 D_801151E0[];
-void func_80156A88(s32 a0, s32 a1) {
-    s32 v1 = *(s32 *)(a1 + 0xC);
+void func_80156A88(s32 a0, Rec14_80156044 *a1) {
+    s32 v1 = a1->unkC;
     s32 s3 = v1 & 0xF0FFFFFF;
     s32 s5, s4;
     s32 *s0;

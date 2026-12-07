@@ -956,12 +956,12 @@ extern u8 D_8011DAD8[];
 extern s32 func_8014C568(s16 *a0, s16 *a1);
 extern void func_801567BC(s32 a0);
 extern u8 D_80126730[];
-extern void func_80156848(s32 param_1, s32 param_2, s32 arg2);
+extern void func_80156848(s32 param_1, Rec14_80156044 *param_2, s32 arg2);
 extern unsigned char D_8011520C[];
 extern unsigned short D_801870A0[];
 extern void func_80156A1C(s32 param_1, s32 param_2);
 extern s32 D_801150E0[];
-extern void func_80156A88(s32 a0, s32 a1);
+extern void func_80156A88(s32 a0, Rec14_80156044 *a1);
 extern void func_80156B74(s32 param_1, u32 param_2, u8 *param_3);
 extern void func_80156ECC(int param_1, int param_2, int param_3, int param_4, int param_5);
 extern void func_80156FA8(s16 *param_1, s16 *param_2, s16 *param_3);
@@ -7800,7 +7800,7 @@ void func_80183D78(s32 a0, void *a1, s32 a2)
     extern u8 D_801AD1F8[];
     extern u8 D_801AD20C[];
     extern void guess_AddPolyG4(void *a0, void *a1);   /* canon, TU line 1761 */
-    extern void func_8018428C(s32 a0, void *a1, s32 a2, MATRIX *a3);
+    extern void func_8018428C(s32 a0, Rec_801AD1B8 *a1, s32 a2, MATRIX *a3);
     MATRIX m;               /* sp+0x10 */
     Src_80016C28 pkt;
     s32 tail[1]; /* T21.c18: frame tail of the 0x38 request (never touched) */       /* sp+0x30 */
@@ -7894,7 +7894,7 @@ void func_80183FE0(s32 a0, s32 a1, s32 a2)
 
          /* 0x34 */
 
-    extern void func_8018428C(s32 a0, s32 a1, s32 a2, void *a3);
+    extern void func_8018428C(s32 a0, Rec_801AD1B8 *a1, s32 a2, void *a3);
     extern void guess_AddPolyG4(void *a0, void *a1);
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     extern u8 D_80187EB4[];

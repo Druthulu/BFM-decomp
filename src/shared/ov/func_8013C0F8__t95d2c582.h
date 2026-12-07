@@ -1,6 +1,6 @@
 /* func_8013C0F8 — shared body (overlay slot 0x80128158, h_text 95d2c582). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8013C0F8(int param_1) {
+void func_8013C0F8(ModelBlob_8013C0F8 *param_1) {
     int iVar1;
     int iVar2;
     unsigned int local_18;
@@ -8,13 +8,13 @@ void func_8013C0F8(int param_1) {
     Blk12 *local_10;
     Part *local_c;
 
-    iVar1 = param_1 + 0x14;
-    if (*(char *)(param_1 + 4) == '\0') {
-        iVar2 = iVar1 + *(int *)(param_1 + 0xc);
-        *(int *)(param_1 + 0xc) = iVar2;
-        *(int *)(param_1 + 0x10) = *(int *)(param_1 + 0x10) + iVar1;
+    iVar1 = (u8 *)param_1 + 0x14;
+    if (*(char *)((u8 *)param_1 + 4) == '\0') {
+        iVar2 = iVar1 + CAST_ALIAS(int, (u8 *)param_1, 0xc);
+        CAST_ALIAS(int, (u8 *)param_1, 0xc) = iVar2;
+        CAST_ALIAS(int, (u8 *)param_1, 0x10) = CAST_ALIAS(int, (u8 *)param_1, 0x10) + iVar1;
         local_c = (Part *)iVar1;
-        for (local_18 = 0; local_18 < *(unsigned int *)(param_1 + 8); local_18++, local_c++) {
+        for (local_18 = 0; local_18 < *(unsigned int *)((u8 *)param_1 + 8); local_18++, local_c++) {
             local_c->unk10.v1.unk0 = local_c->unk10.v1.unk0 + iVar1;
             local_10 = (Blk12 *)local_c->unk10.v1.unk0;
             for (local_14 = 0; local_14 < local_c->nprim; local_14++, local_10++) {
@@ -34,6 +34,6 @@ void func_8013C0F8(int param_1) {
                 }
             }
         }
-        *(unsigned char *)(param_1 + 4) = 1;
+        *(unsigned char *)((u8 *)param_1 + 4) = 1;
     }
 }

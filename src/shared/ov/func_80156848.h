@@ -5,7 +5,7 @@ extern Unkstruct_8013B83C D_80128120[];
 extern Unkstruct_8013B83C D_80128138[];
 extern SVECTOR D_80126AF0[];
 extern u8 D_80126730[];
-void func_80156848(s32 param_1, s32 param_2, s32 arg2) {
+void func_80156848(s32 param_1, Rec14_80156044 *param_2, s32 arg2) {
     extern s32 D_801151E0[];
     extern u8 D_80126730[];
     extern SVECTOR D_80126AF0[];
@@ -25,9 +25,9 @@ void func_80156848(s32 param_1, s32 param_2, s32 arg2) {
         uVar1 = D_801151E0[uVar3];
         if (uVar1 & 1) {
             func_80013E94(&D_80128120[i], local_20);
-            ((s32 (*)(s32, s32, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(*(u8 *)(param_2 + 8), param_1, (s32)D_80126AF0[i].vx,
+            ((s32 (*)(s32, s32, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(param_2->unk8, param_1, (s32)D_80126AF0[i].vx,
                           (s32)D_80126AF0[i].vy, (s32)D_80126AF0[i].vz, local_20[0],
-                          *(u8 *)(param_2 + 9));
+                          param_2->unk9);
         } else if (uVar1 & 6) {
             func_80156A1C(param_1, uVar3);
             func_80013E94(&D_80128138[i], local_20);

@@ -956,12 +956,12 @@ extern u8 D_8011DAD8[];
 extern s32 func_8014C568(s16 *a0, s16 *a1);
 extern void func_801567BC(s32 a0);
 extern u8 D_80126730[];
-extern void func_80156848(s32 param_1, s32 param_2, s32 arg2);
+extern void func_80156848(s32 param_1, Rec14_80156044 *param_2, s32 arg2);
 extern unsigned char D_8011520C[];
 extern unsigned short D_80189AE4[];
 extern void func_80156A1C(s32 param_1, s32 param_2);
 extern s32 D_801150E0[];
-extern void func_80156A88(s32 a0, s32 a1);
+extern void func_80156A88(s32 a0, Rec14_80156044 *a1);
 extern void func_80156B74(s32 param_1, u32 param_2, u8 *param_3);
 extern void func_80156ECC(int param_1, int param_2, int param_3, int param_4, int param_5);
 extern void func_80156FA8(s16 *param_1, s16 *param_2, s16 *param_3);
@@ -2749,7 +2749,7 @@ extern u8 D_8018B720[];
 extern u8 D_80187B3C[];
 extern void func_8017FCE0(void *a0);
 extern s32 guess_DistSqToPlayer(s32 a0);
-extern void func_8013240C(s32 a0);
+extern void func_8013240C(AnimPlayer_80132288 *a0);
 extern s32 D_801D9740;
 extern void func_8017FDB4(s32 a0);
 extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -3201,7 +3201,7 @@ extern s32 func_8012CBCC(s32 a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_8013240C(s32 a0);
+extern void func_8013240C(AnimPlayer_80132288 *a0);
 extern void func_80186D90(s32 a0);
 
 extern s32 D_801C92DC;
@@ -3288,7 +3288,7 @@ void func_80186CE4(s32 a0) {
 }
 
 
-extern void func_8013240C(s32 a0);
+extern void func_8013240C(AnimPlayer_80132288 *a0);
 extern s32 D_801D98C8;
 
 #define SHARED_FN func_80186D34

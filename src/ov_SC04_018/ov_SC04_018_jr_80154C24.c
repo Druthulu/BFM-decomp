@@ -1016,8 +1016,8 @@ void func_80156044(int param_1, int param_2) {
     extern u32 func_8015616C(s32 a0, u16 a1);
     extern void func_80156670(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     extern void func_801567BC(s32 a0);
-    extern void func_80156848(s32 a0, s32 a1, s32 a2);
-    extern void func_80156A88(s32 a0, s32 a1);
+    extern void func_80156848(s32 param_1, Rec14_80156044 *param_2, s32 arg2);
+    extern void func_80156A88(s32 a0, Rec14_80156044 *a1);
     extern s32 func_801565C0(s32 a0);
     extern u8 D_8018F23C;
     extern u8 D_8018F250;

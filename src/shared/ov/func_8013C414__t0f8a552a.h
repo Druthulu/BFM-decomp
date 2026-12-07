@@ -1,6 +1,6 @@
 /* func_8013C414 — shared body (overlay slot 0x80128158, h_text 0f8a552a). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8013C414(s32 param_1, s32 param_2)
+void func_8013C414(s32 param_1, RelocBlob_8013C414 *param_2)
 {
     s32 base10;      /* 0x00 */
     s32 p;           /* 0x04 */
@@ -13,13 +13,13 @@ void func_8013C414(s32 param_1, s32 param_2)
     Blk12 *r;      /* 0x20 */
     Blk12 *s;      /* 0x24 */
 
-    if (*(s32 *)(param_2 + 4) == 0) {
-        base10 = param_2 + 0x10;
+    if (CAST_ALIAS(s32, (u8 *)param_2, 4) == 0) {
+        base10 = (u8 *)param_2 + 0x10;
         base4008 = param_1 + 0x4008;
-        lo = *(s32 *)(param_2 + 0xC) + base10;
+        lo = CAST_ALIAS(s32, (u8 *)param_2, 0xC) + base10;
         base8 = param_1 + 8;
         p = base10;
-        for (i = 0; i < *(u32 *)(param_2 + 8); i++) {
+        for (i = 0; i < CAST_ALIAS(u32, (u8 *)param_2, 8); i++) {
             *(s32 *)p = *(s32 *)p + base8;
             if (*(s32 *)(p + 4) != 0) {
                 *(s32 *)(p + 4) = *(s32 *)(p + 4) + base10;
@@ -57,17 +57,17 @@ void func_8013C414(s32 param_1, s32 param_2)
             }
             p = p + 0xC;
         }
-        *(s32 *)(param_2 + 4) = 1;
-        p = param_2 + 0x10;
-        for (i = 0; i < *(u32 *)(param_2 + 8); i++) {
+        CAST_ALIAS(s32, (u8 *)param_2, 4) = 1;
+        p = (u8 *)param_2 + 0x10;
+        for (i = 0; i < CAST_ALIAS(u32, (u8 *)param_2, 8); i++) {
             if (*(s32 *)(p + 8) == 0) {
                 *(s32 *)(p + 8) = *(s32 *)(*(s32 *)p);
             }
             p = p + 0xC;
         }
     } else {
-        p = param_2 + 0x10;
-        for (i = 0; i < *(u32 *)(param_2 + 8); i++) {
+        p = (u8 *)param_2 + 0x10;
+        for (i = 0; i < CAST_ALIAS(u32, (u8 *)param_2, 8); i++) {
             *(s32 *)(*(s32 *)p) = *(s32 *)(p + 8);
             p = p + 0xC;
         }

@@ -555,7 +555,7 @@ extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-
 extern void func_801325B8(int a0, int a1, int a2, int a3, int a4);
 extern void func_80132288(AnimPlayer_80132288 *param_1, AnimStep_80132288 *param_2, int param_3);
 extern void func_801325B8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
-extern void func_8013240C(s32 a0);
+extern void func_8013240C(AnimPlayer_80132288 *a0);
 extern void gteMIMefunc(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_801325B8(int dst, int src, int m0, int mm, int arg5);
 extern void func_8013277C(void);
@@ -2024,8 +2024,8 @@ void func_80156044(Unkstruct_80126B58 *param_1, int param_2)
     extern u32 func_8015616C(s32 a0, u16 a1);
     extern void func_80156670(s32, s32, s32, s32, s32, u16);
     extern void func_801567BC(s32 a0);
-    extern void func_80156848(s32 param_1, s32 param_2, s32 arg2);
-    extern void func_80156A88(s32 a0, s32 a1);
+    extern void func_80156848(s32 param_1, Rec14_80156044 *param_2, s32 arg2);
+    extern void func_80156A88(s32 a0, Rec14_80156044 *a1);
     extern s32 func_801565C0(s32 arg0);
     extern u8 D_801803A8;
     extern u8 D_801803BC;
