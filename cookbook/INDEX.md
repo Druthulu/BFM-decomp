@@ -1160,3 +1160,5 @@ C0707 | Pinpoint a ratchet casts_untypeable rise: source census on HEAD vs the r
 C0708 | Plan tail on one core: measure per-key plan cost; reuse beats splitting when work repeats | restruct,rung-T,performance,parallel,cache,profile,t22 | 2026-12-06 | 3.45/T22 | P3.45 T22.c31
 C0709 | Applying judged struct units by hand: byte traps (%hi, void* arithmetic, unions) and gate traps | struct,union,applier,bytes,cites,reinterp,gate,t22 | 2026-12-06 | 3.45/T22 | P3.45 T22.c33
 C0710 | Ratchet casts_I/P rise without new cast text: a typed holder moves dependents into a counted kind | ratchet,casts,rung-T,diagnosis,struct_twins,t22 | 2026-12-07 | 3.45/T22 | P3.45 T22.c37
+C0711 | Rung-T leftovers: dedupe vs earlier judges, rerun keys last run before an engine patch | rung-T,typing,judgment,ledger,stale,t22 | 2026-12-19 | 3.45/T22 | P3.45 T22.j15
+C0712 | Rung-T fixed-point pass: exit on an all-PENDING screen, merge small key files | rung-T,typing,speed,batch,t22 | 2026-12-19 | 3.45/T22 | P3.45 T22.c39
