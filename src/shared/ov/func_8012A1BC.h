@@ -1,7 +1,7 @@
 /* func_8012A1BC — shared body (overlay slot 0x80128158, h_exact 497f8cc9). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8012A1BC(void) {
-    extern s16 D_80120218;
+    extern SVECTOR D_80120218;
     extern s16 D_80120222;
     extern u16 aD80120222_u __asm__("D_80120222");
     extern s16 D_80120224;
@@ -15,7 +15,7 @@ void func_8012A1BC(void) {
     extern s16 D_8012029A;
     extern u16 aD8012029A_u __asm__("D_8012029A");
     extern s32 D_80120200, D_80120204, D_80120208, D_8012020C;
-    extern s16 D_80120210;
+    extern SVECTOR D_80120210;
     extern s16 D_80120220;
     extern u16 aD80120220_u __asm__("D_80120220");
     extern s32 D_80120294;
