@@ -113,24 +113,24 @@ extern s32 guess_FreeObjectAndSubObject_13(void);
 extern u8 D_800CBEA0[];
 extern void (*D_800CBEAC[])(void);
 
-void func_800CB3AC(s32 a0) {
+void func_800CB3AC(Unkstruct_80126B58 *a0) {
     s32 s2;
     s32 s1;
 
-    s2 = *(s32 *)(a0 + 0x4C);
+    s2 = *(s32 *)((u8 *)a0 + 0x4C);
     s1 = ((s32 (*)(void))func_80146578)();
-    ((Unkstruct_80126B58 *)a0)->unk20.val = s1;
+    a0->unk20.val = s1;
     if (s1 != 0) {
-        if (((Unkstruct_80126B58 *)a0)->unk54 == 0) {
+        if (a0->unk54 == 0) {
             func_8001CC3C(s1, D_800CBEA0, 0x1A8, 0x100);
-            guess_TransformPosByObjMatrix(s2, a0 + 4);
+            guess_TransformPosByObjMatrix(s2, (u8 *)a0 + 4);
         } else {
             func_8001CB00(s1, D_800CBEAC, 0x1A0, 0x100);
             *(u16 *)(s1 + 0x2C) = 1;
-            func_8014964C(s2, a0 + 4);
+            func_8014964C(s2, (u8 *)a0 + 4);
         }
         *(u8 *)(s1 + 0x27) = 0x19;
-        CAST_WIDTH(u16, a0, 0x18) = 0;
+        CAST_WIDTH(u16, (u8 *)a0, 0x18) = 0;
         func_800CB620(a0);
         guess_NextStep((void *)a0);
     } else {
