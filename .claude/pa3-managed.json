@@ -62,7 +62,7 @@
     },
     ".claude/skills/pa-external-agents/SKILL.md": {
       "base": null,
-      "sha": "0987f828a9b49d118937238f85c068d6694b03bc7e6734bfe5fa2ac385321f9f",
+      "sha": "acc9bbee000bf847854eb38dd6749e4aac30261b1a2a4884bb8c79fd9f70d4ad",
       "user": null
     },
     ".claude/skills/pa-planning/SKILL.md": {
@@ -277,7 +277,7 @@
     },
     "tools/pa_ext.py": {
       "base": null,
-      "sha": "d238219eab7f41ac2e7ea6421a8b7878889e48e870d6c8eafd7601dc26ba7c49",
+      "sha": "a34fd5af8bde21d95c270cbcd938a0f50866f11036730ce5ce49ca9783dff9cf",
       "user": null
     },
     "tools/pa_guard.py": {
@@ -347,9 +347,9 @@
     }
   },
   "format": 1,
-  "git": "dd5b01a3",
-  "installed": "2026-12-18T03:35:09Z",
+  "git": "126a45b9",
+  "installed": "2026-12-19T19:43:15Z",
   "package": null,
-  "phase": "3.36.14",
-  "upstream_version": "3.36.14"
+  "phase": "3.36.16",
+  "upstream_version": "3.36.16"
 }

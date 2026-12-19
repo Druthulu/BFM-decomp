@@ -57,6 +57,8 @@ import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_URL = "https://openrouter.ai/api"
+COMMON_URLS = ("Common addresses: https://openrouter.ai/api (OpenRouter), https://api.anthropic.com (Anthropic's API, on "
+               "a Claude Console key), or a local server's, such as http://localhost:1234 (LM Studio).")
 KEY_FILE = "key"        # 3.36.14: <folder>/key, the key alone, mode 0600 on POSIX; the settings' apiKeyHelper prints it
 NAME_RE = re.compile(r"[a-z0-9][a-z0-9-]*\Z")
 
@@ -366,9 +368,14 @@ def _edit(current, configs, ask, ask_secret, out):
         cname, cfolder, cmeta = current
         cur_url = cmeta.get("url") or DEFAULT_URL
         cur_models = cmeta.get("models") if isinstance(cmeta.get("models"), dict) else {}
-    else:
-        cname, cfolder, cur_url, cur_models = "", "", DEFAULT_URL, {}
-    url = _ask(ask, "URL", cur_url).rstrip("/")
+    else:       # 3.36.15: a new config has no default address (an Enter once picked OpenRouter's for any key)
+        cname, cfolder, cur_url, cur_models = "", "", "", {}
+        out(COMMON_URLS)
+    url = ""
+    while not url:
+        url = _ask(ask, "URL", cur_url).rstrip("/")
+        if not url:
+            out("Type the backend's address.")
     existing = {n: m.get("url", "") for n, _, m in configs}
     dname = cname
     if not dname:
@@ -388,6 +395,10 @@ def _edit(current, configs, ask, ask_secret, out):
     out("The key is written only to %s on this machine and sent only to %s for the test requests."
         % (key_path(folder), url))
     old_key = _read_key(cfolder)
+    # 3.36.16 (#29): a saved key goes only to the address it was saved with; another URL, even the same host's, asks
+    if old_key and url != cur_url.rstrip("/"):
+        out("New address for %s: type its key (the saved key stays with %s)." % (cname, cur_url))
+        old_key = ""
     key = ask_secret("Key (Enter keeps the current one): " if old_key else "Key: ").strip() or old_key
     if not key:
         out("no key given, nothing saved")
