@@ -3,7 +3,7 @@
 void func_80143D28(Unkstruct_801202A0 *param_1) {
 
     extern MatEntry D_80180420[];
-    s32 iVar2 = *(s32 *)((u8 *)param_1 + 0x64); /* $s1 */
+    Unkstruct_801202A0 *iVar2 = param_1->unk64; /* $s1 */
     MatEntry *p = &D_80180420[param_1->unk70.s];
     u16 uVar5 = p->f8;
     RenderHead *iVar3 = param_1->unk20.h;
@@ -16,8 +16,8 @@ void func_80143D28(Unkstruct_801202A0 *param_1) {
     ((void (*)(void *, void *, void *))ApplyMatrixSV)((void *)(param_1->unk20.val + 0x34), p, (void *)((u8 *)param_1 + 0x50));
 
     if (param_1->unkFE.s == 0 &&
-        (iVar2 == 0 || *(s16 *)(iVar2 + 0x36) != param_1->unkFC.s ||
-         *(u8 *)(iVar2 + 0xc1) != 6)) {
+        (iVar2 == 0 || iVar2->unk36.s != param_1->unkFC.s ||
+         iVar2->unkC1.u != 6)) {
         if (0x10 < param_1->unk1C.s) {
             param_1->unk1C.s = 0x10;
         }

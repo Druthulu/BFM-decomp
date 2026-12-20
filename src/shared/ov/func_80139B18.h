@@ -5,7 +5,7 @@ extern s32 func_80014E80(s32 a0, s32 a1);
 extern void func_8001931C(void);
 void func_80139B18(struct S8013A0A4 *a0) {
     s32 m;
-    s32 p;
+    Cursor_8013A9B4 *p;
     if (a0->field_8 & 0x6000) {
         return;
     }
@@ -23,7 +23,7 @@ void func_80139B18(struct S8013A0A4 *a0) {
         return;
     }
     a0->field_4 = 0xC;
-    p = *(s32 *)((u8 *)a0 + 0x40);
+    p = a0->unk40;
     a0->field_8 = a0->field_8 & 0xFFFFEFFF;
     if (p == 0) {
         return;
@@ -31,5 +31,5 @@ void func_80139B18(struct S8013A0A4 *a0) {
     if (a0->unk18.u == 0) {
         return;
     }
-    *(s16 *)p = 3;
+    p->unk0 = 3;
 }

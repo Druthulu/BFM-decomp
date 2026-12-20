@@ -19,19 +19,19 @@ void func_8012E138(Unkstruct_801202A0 *model) {
     func_8012F038(model->unk20.val + 0x34, &cam, bufA);
     m = model->unk20.val;
     if (m != 0) {
-        int mm;
+        Unkstruct_8001C9D0 *mm;
         RotMatrixZYX(m + 0x10, m + 0x34);
-        mm = model->unk20.val;
+        mm = model->unk20.m;
         s = model->unk4.i.hi.u + model->unk50.w.unk50.u;
-        *(u16 *)(mm + 8) = s;
-        *(int *)(mm + 0x48) = s;
+        mm->head.unk8.w.unk8.u = s;
+        mm->unk34.f.unk48 = s;
         s = model->unk8.i.hi.u + model->unk50.w.unk52.u;
-        *(u16 *)(mm + 0xA) = s;
-        *(int *)(mm + 0x4C) = s;
+        mm->head.unk8.w.unkA.u = s;
+        mm->unk34.f.unk4C = s;
         s = model->unkC.i.hi.u + model->unk50.w.unk54.u;
-        *(u16 *)(mm + 0xC) = s;
-        *(u16 *)(mm + 0x2C) = *(u16 *)(mm + 0x2C) | 1;
-        *(int *)(mm + 0x50) = s;
+        mm->head.unk8.w.unkC.u = s;
+        mm->head.unk2C.u = mm->head.unk2C.u | 1;
+        mm->unk34.f.unk50 = s;
     }
     guess_RotTransSVWithMatrix(model->unk20.val + 0x34, bufA, bufB);
     if (func_80135888(model->unk20.val, model->unk58.s, bufB, &cam)) {
