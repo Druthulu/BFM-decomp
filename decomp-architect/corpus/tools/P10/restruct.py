@@ -9052,6 +9052,11 @@ def t_is_head(H, T):
     if not sh or not st_ or sh > st_:
         return False
     fh, ft = ct[H][2], ct[T][2]
+    if any(f.get("bits") is not None for f in ct[H][0]["fields"]):      # T22.c43 (GHEAD-P_TAG): field_map drops bitfields (P_TAG's
+        lay = ct[H][1].layout_of_fields(ct[H][0]["fields"], ct[H][0]["kind"])   # `u32 addr : 24, len : 8` head word): H's layout
+        lv = lay[2] if lay else []                                      # leaves; a bitfield unit on an int or same-width aggregate of T
+        return bool(lv) and all(o in ft and ft[o]["width"] == w and (ft[o]["sign"] in ("s", "u", "agg") if str(s_).startswith("bf")
+                                                                       else ft[o]["sign"] == s_) for (o, w, s_) in lv)
     return bool(fh) and all(o in ft and ft[o]["width"] == f["width"] and ft[o]["sign"] == f["sign"] for o, f in fh.items())
 
 
@@ -9371,19 +9376,32 @@ def t_split_decl(raw, masked, s0, s1, base):
 
 def t_const_subscripts(raw, masked, s0, s1, base, dt):
     """(T22.c16, G7) raw with every constant subscript `base[k]` in masked[s0:s1] of a base declared `E *` (E a 1/2/4-byte integer)
-    spelled `*(E *)((u8 *)base + k * sizeof E)` (the same load / store: a raw site the type's field map respells), else None."""
+    spelled `*(E *)((u8 *)base + k * sizeof E)` (the same load / store: a raw site the type's field map respells), else None.
+    T22.c43 (GSCALE): a cast's operand `(V *)(base + k)` on a base declared `E *` (E as above) or `S *` (S canonical, sizeof > 1) is the
+    byte address k * sizeof: spelled `(V *)((u8 *)base + k * sizeof)` (the census read k as bytes: `*(u8 *)(p + 0x54)`, u16 *p, +0xA8)."""
     t = re.sub(r"\s*\*", " *", sl._norm_type(dt or "")).strip()
     sc = sl.scalar_of(t[:-2]) if t.endswith(" *") and t.count("*") == 1 else None
     if not sc or sc[0] not in (1, 2, 4) or sc[1] not in ("s", "u"):
+        sc = None
+    S_ = None if sc or not (t.endswith(" *") and t.count("*") == 1) else t_ptr_canon(t[:-2].strip(), 1)   # T22.c43 (GSCALE)
+    zs = t_sizeof(S_) if S_ else None
+    if not sc and not zs:
         return None
-    E = t[:-2]
     es = []
     k_ = r"(?:0x[0-9A-Fa-f]+|\d+)"
-    for m in re.finditer(r"(?<![\w.>$])" + re.escape(base) + r"\s*\[\s*(" + k_ + r"(?:\s*[-+*/]\s*" + k_ + r")*)\s*\]", masked[:s1]):
-        k = t_const_fold(m.group(1))                                    # T22.c19 (GOTH a): `a0[0x44 / 4]` folds to 0x11
-        if m.start() >= s0 and k is not None:
-            es.append((m.start(), m.end(), f"*({E} *)((u8 *){base} + {k * sc[0]:#x})"))
-    return compose_text(raw, es) if es else None
+    if sc:
+        E = t[:-2]
+        for m in re.finditer(r"(?<![\w.>$])" + re.escape(base) + r"\s*\[\s*(" + k_ + r"(?:\s*[-+*/]\s*" + k_ + r")*)\s*\]", masked[:s1]):
+            k = t_const_fold(m.group(1))                                # T22.c19 (GOTH a): `a0[0x44 / 4]` folds to 0x11
+            if m.start() >= s0 and k is not None:
+                es.append((m.start(), m.end(), f"*({E} *)((u8 *){base} + {k * sc[0]:#x})"))
+    w_ = sc[0] if sc else zs
+    if w_ > 1:                                                          # T22.c43 (GSCALE): `(V *)(base + k)`, k scaled
+        for m in re.finditer(r"\(\s*(?:(?:struct|union)\s+)?[A-Za-z_]\w*(?:\s+[A-Za-z_]\w*)*\s*\*+\s*\)\s*(\(\s*" + re.escape(base)
+                             + r"\s*\+\s*(" + k_ + r")\s*\))", masked[:s1]):
+            if m.start() >= s0:
+                es.append((m.start(1), m.end(1), f"((u8 *){base} + {int(m.group(2), 0) * w_:#x})"))
+    return compose_text(raw, sorted(es)) if es else None
 
 
 def t_const_fold(x):
@@ -11367,6 +11385,23 @@ def t_raw_holder(masked, d, holder, head_inner):
     return S, f["name"], f"{X}->{f['name']}"
 
 
+def t_raw_local_holder(masked, d, r, head_inner):
+    """(T22.c43, LRAW) A local's value read raw off a typed holder: `*(T **)((u8 *)X + k)` (a pointer load), `*(W *)((u8 *)X + k)` (W a
+    4-byte integer) or `M2C_FIELD(X, T *, k)` / `M2C_FIELD(X, W *, k)` on an X declared `S *` (S canonical) whose +k member is a pointer:
+    t_raw_holder's (S, member, `X->member`), else None. A byte cast `(u8 *)X` or an int cast `(s32)X` is required (`X + k` on a typed
+    X is k * sizeof S)."""
+    k_ = r"(0x[0-9A-Fa-f]+|\d+)"
+    m = re.fullmatch(r"\*\s*\(\s*([A-Za-z_][\w ]*?)\s*(\*{1,2})\s*\)\s*\(\s*\(\s*(?:(?:u8|s8|char)\s*\*|s32|int|u32)\s*\)\s*([A-Za-z_]\w*)\s*\+\s*"
+                     + k_ + r"\s*\)", r.strip())
+    g = (m.group(1), m.group(2), m.group(3), m.group(4)) if m else None
+    if not g:
+        m = re.fullmatch(r"M2C_FIELD\s*\(\s*([A-Za-z_]\w*)\s*,\s*([A-Za-z_][\w ]*?)\s*(\*{1,2})\s*,\s*" + k_ + r"\s*\)", r.strip())
+        g = (m.group(2), m.group(3), m.group(1), m.group(4)) if m else None
+    if not g or (len(g[1]) == 1 and (sl.scalar_of(sl._norm_type(g[0])) or (0,))[0] != 4):
+        return None
+    return t_raw_holder(masked, d, f"*(s32 *)((u8 *){g[2]} + {g[3]})", head_inner)
+
+
 def t_raw_union_holder(masked, d, holder, head_inner):
     """(T22.c16, G4) A raw word-load holder `*(W *)(X + k)` (W a 4-byte integer) on an X declared `S *` (S canonical) whose +k is a
     top-level union member u with struct pointer views: (S, u, X, the texts the holder may live as: the raw one and `X->u.<w>` for
@@ -11583,8 +11618,8 @@ _t_leaf_cache = {}
 
 def t_sub_leaves(T):
     """(T22.c11, E7) The scalar / pointer leaves INSIDE canonical T's aggregate members (a union or struct member, nested to any depth;
-    arrays and named aggregate types not entered): [(off, width, sign, type, stars, path)], path from T (`unk4.i.hi.s`). Top-level
-    scalars are s_edits' own."""
+    arrays not entered; T22.c43 (GNAMED): a by-value member of a named canonical struct / union type (`HiLo32 unk4`, `DVECTOR v`) is
+    entered like an inline one): [(off, width, sign, type, stars, path)], path from T (`unk4.i.hi.s`). Top-level scalars are s_edits' own."""
     c = canon_types()
     ent = c.get(T)
     if not ent:
@@ -11594,16 +11629,19 @@ def t_sub_leaves(T):
         return hit[1]
     res, out = ent[1], []
 
-    def walk_(rec, base, prefix, depth):
-        offs = dict(sl.field_offsets(res, rec))
+    def walk_(rec, base, prefix, depth, seen=(T,), rs=res):
+        offs = dict(sl.field_offsets(rs, rec))
         for f in rec.get("fields", []):
             n = f.get("name")
             if not n or n not in offs or f.get("bits") is not None or f.get("dims"):
                 continue
             o, p, nd = base + offs[n], prefix + n, f.get("nested")
+            nt = None if nd or f.get("stars") or sl.scalar_of(f["type"]) else canon_alias(sl._norm_type(f["type"]))
             if nd:
                 if nd.get("kind") in ("struct", "union"):
-                    walk_(nd, o, p + ".", depth + 1)
+                    walk_(nd, o, p + ".", depth + 1, seen, rs)
+            elif nt in c and nt not in seen and c[nt][0].get("kind") in ("struct", "union"):   # T22.c43 (GNAMED)
+                walk_(c[nt][0], o, p + ".", depth + 1, seen + (nt,), c[nt][1])
             elif depth and f.get("stars"):
                 out.append((o, 4, "p", f["type"], f["stars"], p))
             elif depth and sl.scalar_of(f["type"]):
@@ -11631,7 +11669,8 @@ def t_own_variants(tu, fn):
 def t_leaf_pick(T, s, own=()):
     """(T22.c11, E7) The member path of the one sub-leaf of T a raw site lands on: its offset and width, the load's sign (a store: either
     of s/u when only one leaf has the width), a pointer leaf's pointee the site's; None when none or 2+ fit. 2+ fitting with one inside
-    a variant the body owns (`own`, t_own_variants): that one."""
+    a variant the body owns (`own`, t_own_variants): that one. T22.c44 (GLEAF): 2+ fitting of one width and sign, none inside a per-kind
+    variant (`kcls_<h>` / `k<bin>_<addr>`): the first declared (RenderHead.unk8 `w.unk8.s` before `sv.vx`; the same load / store)."""
     off, w, sg = s.get("off") or 0, s.get("width"), s.get("sign")
     cands = [x for x in t_sub_leaves(T) if x[0] == off and x[1] == w]
     if sg == "p":
@@ -11643,7 +11682,13 @@ def t_leaf_pick(T, s, own=()):
             m = [x for x in cands if x[2] in ("s", "u")]
     if len(m) > 1 and own:
         m = [x for x in m if set(x[5].split(".")) & set(own)] or m
+    if (len(m) > 1 and len({x[2] for x in m}) == 1                     # T22.c44 (GLEAF): t_sub_leaves walks in declaration order
+            and not any(T_VARIANT_RX.fullmatch(p_) for x in m for p_ in x[5].split("."))):
+        return m[0][5]
     return m[0][5] if len(m) == 1 else None
+
+
+T_VARIANT_RX = re.compile(r"k(?:cls_[0-9a-f]{12}|[A-Z0-9]+_\d+_[0-9A-F]{8})")   # T22.c44: t_own_variants' member names
 
 
 def t_word_leaf(T, fm, s):
@@ -11771,17 +11816,28 @@ def t_hook_field(ctx):
         for m in re.finditer(r"(?<![\w.>])" + re.escape(base) + r"\s*=(?!=)\s*([^;]+);", masked[:d_end]):
             if m.start() < brace:
                 continue
-            r_, words = m.group(1).strip(), True
-            while (cm := re.match(r"^\(\s*[A-Za-z_][\w\s]*\**\s*\)\s*", r_)) and cm.group(0).strip("() *").split()[0] not in T_NOT_TYPES:
+            r_, words, peel = m.group(1).strip(), True, False
+            while True:
+                if r_.startswith("(") and tc._paren_body(r_, 0)[1] == len(r_) - 1:   # T22.c43 (GPAREN): `((s32)X->m)`, `(s32)(X->m)`
+                    r_, peel = r_[1:-1].strip(), True
+                    continue
+                cm = re.match(r"^\(\s*[A-Za-z_][\w\s]*\**\s*\)\s*", r_)
+                if not cm or cm.group(0).strip("() *").split()[0] in T_NOT_TYPES:
+                    break
                 words = words and "*" not in cm.group(0) and (sl.scalar_of(sl._norm_type(cm.group(0).strip("() "))) or (0,))[0] == 4
                 r_ = r_[cm.end():].strip()
             h = t_holder(masked, d, r_, head_inner)
+            rl = None if h else t_raw_local_holder(masked, d, r_, head_inner)   # T22.c43 (LRAW): `*(T **)((u8 *)X + k)`, X typed
+            if rl:
+                h, words, peel, r_ = rl[:2], True, True, rl[2]
             if h:
                 hs.add(h)
                 skip[tu].append((m.start(1), m.end(1)))
                 a0 = m.start(1) + len(m.group(1)) - len(m.group(1).lstrip())
-                if words and len(m.group(1).strip()) > len(r_):            # T22.c11 (E8): `x = (s32)X->m;` (a word cast)
-                    wc.append((a0, a0 + len(m.group(1).strip()) - len(r_)))
+                if words and peel:                                      # T22.c43: the whole value respelled as the member read
+                    wc.append((a0, a0 + len(m.group(1).strip()), r_))
+                elif words and len(m.group(1).strip()) > len(r_):          # T22.c11 (E8): `x = (s32)X->m;` (a word cast)
+                    wc.append((a0, a0 + len(m.group(1).strip()) - len(r_), ""))
             elif (ur := t_union_rhs(masked, d, r_, head_inner)):
                 e1 = m.start(1) + len(m.group(1).rstrip())
                 uv.append((ur, e1 - len(r_), e1))
@@ -11794,7 +11850,7 @@ def t_hook_field(ctx):
             return block("field source: no single typed holder" if not hs else f"field source: {len(hs)} holders")
         S, mem = hs.pop()
         fx = next((x for x in ((canon_types().get(S) or (None, None, {}))[2] or {}).values() if x["name"] == mem), None)
-        tx = compose_text(raw, [(a, b, "") for (a, b) in wc]) if wc and fx and fx.get("stars") else None
+        tx = compose_text(raw, wc) if wc and fx and fx.get("stars") else None
         P2 = t_plan(key, override, keys, _as_local=True, _text=tx)        # T22.c11 (E8): a word cast on a pointer member's read
         mt = None if override or not P2["blocked"] or P2["pending"] != ["no type"] else t_member_ptr_type(S, mem)
         if mt:                                                          # T22.c8 (E6): the member already points to a struct
@@ -11802,7 +11858,7 @@ def t_hook_field(ctx):
             P2["log"].append(f"type {mt}: {S}.{mem} is declared a {mt} pointer")
         if tx is not None:                                              # dropped: the local takes the pointer itself
             P2["log"].append(f"{len(wc)} word cast(s) on {S}.{mem} dropped")
-            P2["edits"] = [(line(a), raw[a:b], "") for (a, b) in wc] + P2["edits"]
+            P2["edits"] = [(line(a), raw[a:b], r) for (a, b, r) in wc] + P2["edits"]
     else:                                                               # T14's holder text `H` / `H + k`
         hm = re.match(r"^(.*?)\s*\+\s*(0x[0-9A-Fa-f]+|\d+)$", base)
         H = hm.group(1).strip() if hm else base
@@ -13908,7 +13964,14 @@ def type_selftest(ok):
         # T22.c19: the judge T22.j10 rung-T engine gaps (parser GF1/GB, fn-pointer slots GF2/GF3, unprototyped GU/GX, int slots GA,
         # GKIND, GARI, GHEAD, ...)
         H19 = ("typedef struct {\n    /* 0x0000 */ s32 k0;\n} TTyp_KH; /* size = 0x4 */\n"
-               "typedef struct {\n    /* 0x0000 */ s32 k0;\n    /* 0x0004 */ s16 k4;\n    /* 0x0006 */ s16 k6;\n} TTyp_K; /* size = 0x8 */\n")
+               "typedef struct {\n    /* 0x0000 */ s32 k0;\n    /* 0x0004 */ s16 k4;\n    /* 0x0006 */ s16 k6;\n} TTyp_K; /* size = 0x8 */\n"
+               "typedef union { s32 val; struct { s16 lo; s16 hi; } i; } TTyp_N2;\n"   # T22.c43 (GNAMED, LRAW, GHEAD-P_TAG)
+               "typedef struct {\n    /* 0x0000 */ s32 n0;\n    /* 0x0004 */ TTyp_N2 n4;\n    /* 0x0008 */ TTyp_W *n8;\n} TTyp_NM; /* size = 0xC */\n"
+               "typedef struct { u32 addr : 24; u32 len : 8; u8 r0, g0, b0, code; } TTyp_PT;\n"
+               "typedef struct {\n    /* 0x0000 */ union { struct { s16 a; u16 b; } w; struct { s16 vx; s16 vy; } sv; } u0;\n"
+               "} TTyp_LP; /* size = 0x4 */\n"                          # T22.c44 (GLEAF)
+               "typedef struct {\n    /* 0x0000 */ u32 tag;\n    /* 0x0004 */ u8 r0;\n    /* 0x0005 */ u8 g0;\n    /* 0x0006 */ u8 b0;\n"
+               "    /* 0x0007 */ u8 code;\n    /* 0x0008 */ s16 x0;\n    /* 0x000a */ s16 y0;\n} TTyp_PF; /* size = 0xC */\n")
         G19 = {"shared/t19_types.h": H19,
                "ov/c19.c": "#include \"common.h\"\nextern void ft_i19(int);\nextern void GsGetLw(s32 a0, s32 a1);\n\n"
                            "void ft_w19(s32 a0) {\n}\n\n"
@@ -13944,6 +14007,13 @@ def type_selftest(ok):
                "ov/c19k.c": "#include \"common.h\"\n\nvoid ft_kr(a, out)\n    s16 a;\n    s32 *out;\n{\n    ((TTyp_W *)out)->x2 = a;\n}\n\n"
                             "void ft_kr2(a, b)\n    s16 a, *b;\n{\n    ((TTyp_W *)b)->x2 = a;\n}\n",
                "ov/c19kp.c": "#include \"common.h\"\nextern void ft_kr(s32, void *);\n",
+               "ov/c43.c": "#include \"common.h\"\n\nvoid ft_nm(void *a0) {\n    *(s16 *)((u8 *)a0 + 6) = 1;\n    ((TTyp_NM *)a0)->n0 = 2;\n}\n\n"   # T22.c43
+                           "void ft_pt(void *a0) {\n    ((TTyp_PT *)a0)->addr = 1;\n    ((TTyp_PF *)a0)->x0 = 2;\n}\n\n"
+                           "void ft_sc(u16 *p) {\n    *(s32 *)(p + 2) = 1;\n    *(s16 *)(p + 1) = 2;\n    p[0] = 3;\n}\n\n"
+                           "void ft_lr(TTyp_NM *a0) {\n    u8 *p;\n    p = *(u8 **)((u8 *)a0 + 8);\n    *(s16 *)(p + 2) = 1;\n}\n\n"
+                           "void ft_lm(TTyp_NM *a0) {\n    s32 q;\n    q = M2C_FIELD(a0, s32 *, 8);\n    *(s16 *)(q + 2) = 1;\n}\n\n"
+                           "void ft_lp(TTyp_NM *a0) {\n    s32 p = ((s32)a0->n8);\n    *(s16 *)(p + 2) = 1;\n}\n\n"
+                           "void ft_li(TTyp_NM *a0) {\n    s32 *p = *(s32 **)((s32)a0 + 8);\n    *(s16 *)((s32)p + 2) = 1;\n}\n",
                "ov/c19o.c": "#include \"common.h\"\n\nvoid ft_go(s32 *a0) {\n    a0[0x4 / 4] |= 2;\n    ((TTyp_W *)a0)->x2 = 1;\n}\n\n"
                             "void ft_gc(TTyp_W *a0) {\n    s32 s1 = (s32)a0;\n    *(s16 *)(s1 + 2) = 1;\n}\n\n"
                             "void ft_gcn(s32 a0) {\n    s32 s1 = a0;\n    *(s16 *)(s1 + 2) = 1;\n}\n\n"
@@ -14016,6 +14086,44 @@ def type_selftest(ok):
         v41 = t_value_casts(m41, None, "dst", "SVECTOR", m41.index("{"), len(m41), "")
         ok("T T22.c41 GSTORE: GKIND's value casts skip stores through the base (`*(U *)dst = v`, `* dst = v`); `if (c) dst = v` cast",
            [m41[a - 6:a + 5] for (a, _, t) in v41 if t.startswith("(")] == ["dst = a + 8", "dst = b + 4"] and len(v41) == 4, str(v41))
+        c43 = g19["ov/c43.c"]                                           # T22.c43: the j16 / j17 engine gaps
+        f43 = lambda P_: P_["files"].get(c43, "")
+        Nm = t_plan(f"{c43}:ft_nm:a0")
+        ok("T T22.c43 GNAMED: t_sub_leaves enters a by-value member of a named union / struct typedef (`TTyp_N2 n4`): a raw site on an "
+           "inner leaf is that leaf (was: no leaf, width-view)",
+           (4, 4, "s", "s32", 0, "n4.val") in t_sub_leaves("TTyp_NM") and (6, 2, "s", "s16", 0, "n4.i.hi") in t_sub_leaves("TTyp_NM")
+           and not Nm["blocked"] and "void ft_nm(TTyp_NM *a0) {\n    a0->n4.i.hi = 1;\n    a0->n0 = 2;\n}" in f43(Nm),
+           str(t_sub_leaves("TTyp_NM")) + str(Nm["pending"]) + f43(Nm)[:200])
+        Pt, Ptn = t_plan(f"{c43}:ft_pt:a0", "TTyp_PF"), t_plan(f"{c43}:ft_pt:a0")
+        ok("T T22.c43 GHEAD-P_TAG: a bitfield head (`u32 addr : 24; u32 len : 8; u8 r0..code`) is a head of a struct with an integer "
+           "word at its storage unit: --type T keeps the view (was: `--type T != cast type`); no --type: 2+ cast types",
+           t_is_head("TTyp_PT", "TTyp_PF") and not t_is_head("TTyp_PT", "TTyp_K") and not t_is_head("TTyp_PF", "TTyp_PT")
+           and not Pt["blocked"] and "void ft_pt(TTyp_PF *a0) {\n    ((TTyp_PT *)a0)->addr = 1;\n    a0->x0 = 2;\n}" in f43(Pt)
+           and Ptn["blocked"] and Ptn["pending"] == ["2+ cast types (TTyp_PF/TTyp_PT)"],
+           str(Pt["pending"]) + str(Ptn["pending"]) + f43(Pt)[:300])
+        Sc = t_plan(f"{c43}:ft_sc:p", "TTyp_W")
+        ok("T T22.c43 GSCALE: `(V *)(p + k)` on a `u16 *p` is byte k * 2: `*(s32 *)(p + 2)` -> p->x4, `*(s16 *)(p + 1)` -> p->x2 "
+           "(was: bytes 2 / 1, width-view)",
+           not Sc["blocked"] and "void ft_sc(TTyp_W *p) {\n    p->x4 = 1;\n    p->x2 = 2;\n    p->x0 = 3;\n}" in f43(Sc)
+           and t_const_subscripts("(s16 *)(q + 3); *(u8 *)(q + 1)", "(s16 *)(q + 3); *(u8 *)(q + 1)", 0, 99, "q", "TTyp_W *")
+           == "(s16 *)((u8 *)q + 0x18); *(u8 *)((u8 *)q + 0x8)",
+           str(Sc["pending"]) + str(Sc["log"]) + f43(Sc)[:400])
+        Lr, Lm, Lp, Li = t_plan(f"{c43}:ft_lr:p"), t_plan(f"{c43}:ft_lm:q"), t_plan(f"{c43}:ft_lp:p"), t_plan(f"{c43}:ft_li:p")
+        ok("T T22.c43 LRAW/GPAREN: a local read raw off a typed holder (`*(u8 **)((u8 *)a0 + 8)`, `*(s32 **)((s32)a0 + 8)`, "
+           "`M2C_FIELD(a0, s32 *, 8)`) or through "
+           "outer parens (`((s32)a0->n8)`) is the field source a0->n8: the local typed as the member's pointee, the value respelled "
+           "(was: `field source: no single typed holder`)",
+           not Lr["blocked"] and "    TTyp_W *p;\n    p = a0->n8;\n    p->x2 = 1;\n" in f43(Lr)
+           and not Lm["blocked"] and "    TTyp_W *q;\n    q = a0->n8;\n    q->x2 = 1;\n" in f43(Lm)
+           and not Lp["blocked"] and "    TTyp_W *p = a0->n8;\n    p->x2 = 1;\n" in f43(Lp)
+           and not Li["blocked"] and "    TTyp_W *p = a0->n8;\n    p->x2 = 1;\n" in f43(Li),
+           str(Lr["pending"]) + str(Lm["pending"]) + str(Lp["pending"]) + str(Li["pending"]) + f43(Lr)[-600:] + f43(Li)[-200:])
+        lp0, lp2 = dict(off=0, width=2, sign="s", access="load"), dict(off=2, width=2, sign="s", access="load")
+        ok("T T22.c44 GLEAF: 2+ sub-leaves of one width and sign at one offset (`w.a` / `sv.vx`) -> the first declared (was: none, "
+           "`no view fits`); one sign apart (`w.b` u16 / `sv.vy` s16) -> the matching one (variant leaves: the T22.c11 case)",
+           t_leaf_pick("TTyp_LP", lp0) == "u0.w.a" and t_leaf_pick("TTyp_LP", lp2) == "u0.sv.vy"
+           and t_leaf_pick("TTyp_LP", dict(lp2, sign="u")) == "u0.w.b",
+           str(t_sub_leaves("TTyp_LP")))
         Rh, Rhn, Rhw =t_plan(f"{c19}:ft_gh:a0", "TTyp_K"), t_plan(f"{c19}:ft_gh:a0"), t_plan(f"{c19}:ft_gh:a0", "TTyp_W")
         ok("T T22.c19 GHEAD: --type T wins over a view of T's head struct (the view kept); with no --type or a T the views do not "
            "prefix, 2+ cast types",
