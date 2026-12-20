@@ -888,10 +888,10 @@ typedef VECTOR S_AF634_801758FC;
 typedef VECTOR S_AF634_801759D8;
 typedef struct {
         u32 tag;    /* 0x00 */
-        u32 code;   /* 0x04 */
+        union { u32 w; struct { u8 r0, g0, b0, code; } c; } code;   /* 0x04 (c: TILE rgb/code bytes, func_8017742C; T22.c45) */
         u16 x;      /* 0x08 */
         u16 y;      /* 0x0A */
-        u32 uv;     /* 0x0C */
+        union { u32 w; struct { u16 w, h; } tile; } uv;     /* 0x0C (tile: TILE w/h, func_8017742C; T22.c45) */
         u32 wh;     /* 0x10 */
     } Sp_80175DA8;
 typedef E_3B7AC_8013B7AC Spr_8013B598_8013B598;
