@@ -4,20 +4,20 @@ void func_80142EC0(s32 param_1) {
 
     extern s32 D_8018089C[];
     Unkstruct_801202A0 *d = param_1;
-    s32 obj;
-    s32 ret;
+    Unkstruct_8001C9D0 *obj;
+    Unkstruct_8001C9D0 *ret;
     s16 sVar2;
 
-    do { ret = ((s32 (*)(void))guess_AllocModelObject)(); } while (0);
+    do { ret = ((Unkstruct_8001C9D0 *(*)(void))guess_AllocModelObject)(); } while (0);
     obj = ret;
-    d->unk20.val = ret;
+    d->unk20.m = ret;
     if (ret == 0) {
         ((void (*)(void *))guess_FreeActorDuringSpawn)(d);
     } else {
-        guess_InitModelObjectKind3(obj, 0);
+        guess_InitModelObjectKind3((s32)obj, 0);
         sVar2 = (s16)((d->unk70.u & 0xf) * 0x600 + 0xc00);
-        *(s16 *)(obj + 0x1a) = sVar2;
-        *(s16 *)(obj + 0x18) = sVar2;
+        obj->head.unk18.w.unk1A.s = sVar2;
+        obj->head.unk18.w.unk18.s = sVar2;
         d->unkFC.s = 0;
         ((void (*)(void *, s32))guess_StartActorSequence)(d, D_8018089C[d->unk70.u & 0xf]);
         ((void (*)(void *))func_80142B2C)(d);

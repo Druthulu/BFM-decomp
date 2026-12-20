@@ -3,16 +3,16 @@
 void func_80142E38(int param_1)
 {
     short sVar1;
-    int iVar2;
+    Unkstruct_8001C9D0 *iVar2;
 
-    *(int *)(param_1 + 0x20) = iVar2 = ((int (*)(void))guess_AllocModelObject)();
+    *(Unkstruct_8001C9D0 **)(param_1 + 0x20) = iVar2 = ((Unkstruct_8001C9D0 *(*)(void))guess_AllocModelObject)();
     if (iVar2 == 0) {
         ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);
     } else {
-        ((void (*)(int, void *))guess_InitModelObjectKind3)(iVar2, &D_8017FF1C);
+        ((void (*)(void *, void *))guess_InitModelObjectKind3)(iVar2, &D_8017FF1C);
         sVar1 = (*(unsigned short *)(param_1 + 0x70) & 0xf) * 0x600 + 0x1200;
-        *(short *)(iVar2 + 0x1a) = sVar1;
-        *(short *)(iVar2 + 0x18) = sVar1;
+        iVar2->head.unk18.w.unk1A.s = sVar1;
+        iVar2->head.unk18.w.unk18.s = sVar1;
         *(short *)(param_1 + 0xfc) = 0;
         ((void (*)(int))func_80142B2C)(param_1);
     }

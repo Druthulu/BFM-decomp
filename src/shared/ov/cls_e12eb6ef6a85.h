@@ -2,14 +2,14 @@
  * exemplar src/ov_SC03_097/ov_SC03_097_jr_8017D898.c:4432 · rank 1/3 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
 void SHARED_FN(void) {
 
-    extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
-    u8 *p;
+    extern Unkstruct_801202A0 aGObjectTable[] __asm__("guess_g_ObjectTable"); // Names ledger: config/names.tsv guess_g_ObjectTable
+    Unkstruct_801202A0 *p;
     s32 i;
 
-    p = guess_g_ObjectTable;
-    for (i = 0; i < 0x60; i++, p += 0x10C) {
-        if (((Unkstruct_801202A0 *)p)->unk0 == 0x1E1) {
-            CAST_SIGN(u16, p, 0x70) |= 0x1000;
+    p = aGObjectTable;
+    for (i = 0; i < 0x60; i++, p++) {
+        if (p->unk0 == 0x1E1) {
+            p->unk70.u |= 0x1000;
         }
     }
 }

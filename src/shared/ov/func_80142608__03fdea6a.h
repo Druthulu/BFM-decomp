@@ -2,23 +2,23 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80142608(Unkstruct_801202A0 *param_1)
 {
-    s32 iVar1;
+    Unkstruct_8001C9D0 *iVar1;
 
     if (param_1->unk70.s != 0) {
-        iVar1 = ((s32 (*)(void))guess_AllocModelObject)();
+        iVar1 = ((Unkstruct_8001C9D0 *(*)(void))guess_AllocModelObject)();
     } else {
-        iVar1 = func_8012C1DC(*(s32 *)((u8 *)param_1 + 100));
+        iVar1 = (Unkstruct_8001C9D0 *)func_8012C1DC(param_1->unk64);
     }
-    param_1->unk20.val = iVar1;
+    param_1->unk20.m = iVar1;
     if (iVar1 != 0) {
-        guess_InitModelObjectKind3(iVar1, (s32)&D_8017FEDC);
-        *(short *)(iVar1 + 0x1a) = 0x200;
-        *(short *)(iVar1 + 0x18) = 0x200;
+        guess_InitModelObjectKind3((s32)iVar1, (s32)&D_8017FEDC);
+        iVar1->head.unk18.w.unk1A.s = 0x200;
+        iVar1->head.unk18.w.unk18.s = 0x200;
         param_1->unkFC.s = 0x40;
         if (param_1->unk70.s != 0) {
             goto ad50;
         }
-        if (*(s32 *)((u8 *)param_1 + 100) != 0) {
+        if (param_1->unk64 != 0) {
             param_1->unkFE.s = param_1->unk64->unk36.s;
             goto ad50;
         }
@@ -27,6 +27,6 @@ void func_80142608(Unkstruct_801202A0 *param_1)
     return;
 ad50:
     param_1->unk98.s = 0;
-    *(s32 *)((u8 *)param_1 + 0x90) = 0;
+    param_1->unk90 = 0;
     ((void (*)(void *))func_8012AD50)(param_1);
 }

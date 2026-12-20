@@ -3,20 +3,20 @@
 void func_8014305C(int param_1)
 {
     int s0_param = param_1;
-    int s1_copy;
-    int iVar2;
+    Unkstruct_8001C9D0 *s1_copy;
+    Unkstruct_8001C9D0 *iVar2;
     short sVar1;
 
-    do { iVar2 = ((int (*)(void))guess_AllocModelObject)(); } while (0);
+    do { iVar2 = ((Unkstruct_8001C9D0 *(*)(void))guess_AllocModelObject)(); } while (0);
     s1_copy = iVar2;
-    *(int *)(s0_param + 0x20) = iVar2;
+    *(Unkstruct_8001C9D0 **)(s0_param + 0x20) = iVar2;
     if (iVar2 == 0) {
         ((void (*)(int))guess_FreeActorDuringSpawn)(s0_param);
     } else {
-        ((void (*)(int, void *))guess_InitModelObjectKind3)(s1_copy, D_80180108);
+        ((void (*)(void *, void *))guess_InitModelObjectKind3)(s1_copy, D_80180108);
         sVar1 = (*(unsigned short *)(s0_param + 0x70) & 0xf) * 0x600 + 0xc00;
-        *(short *)(s1_copy + 0x1a) = sVar1;
-        *(short *)(s1_copy + 0x18) = sVar1;
+        s1_copy->head.unk18.w.unk1A.s = sVar1;
+        s1_copy->head.unk18.w.unk18.s = sVar1;
         *(short *)(s0_param + 0xfc) = 0;
         guess_StartActorSequence(s0_param, D_80180168);
         ((void (*)(int))func_80142B2C)(s0_param);
