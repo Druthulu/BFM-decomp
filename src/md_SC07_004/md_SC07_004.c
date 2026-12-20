@@ -4732,7 +4732,7 @@ extern u8 D_801F8744[];
 void func_801A72DC(void *a0)
 {
     extern void func_801292C8(u8 *a0);
-    extern void guess_AddVelocityToPos(S800D22E4 *a0);
+    extern void guess_AddVelocityToPos(Unkstruct_8011DB30 *a0);
 
     s32 v0;
 
@@ -4742,7 +4742,7 @@ void func_801A72DC(void *a0)
         func_801292C8((u8 *)a0);
         return;
     }
-    guess_AddVelocityToPos((S800D22E4 *)a0);
+    guess_AddVelocityToPos(a0);
     ((Unkstruct_800B5BD8 *)*(s32 *)((s32)a0 + 0x20))->head.unk20.s =
         (s32)D_801F8744 + (*(s16 *)((s32)a0 + 0x2C) << 6);
 }
@@ -7921,7 +7921,7 @@ void func_801ABC04(void *a0) {
 void func_801ABC8C(void *a0)
 {
     extern void func_801292C8(u8 *a0);
-    extern void guess_AddVelocityToPos(S800D22E4 *a0);
+    extern void guess_AddVelocityToPos(Unkstruct_8011DB30 *a0);
     extern void func_801A8B64(Unkstruct_8011DB30 *arg0, s32 arg1);
 
     u16 local[3];
@@ -7933,14 +7933,14 @@ void func_801ABC8C(void *a0)
         local[2] = ((Unkstruct_8011DB30 *)a0)->unkC.i.hi.u;
 
         if (CAST_SIGN(s16, (s32)a0, 0x2C) == 0) {
-            guess_AddVelocityToPos((Unkstruct_801202A0 *)a0);
+            guess_AddVelocityToPos(a0);
         } else {
             void *s1 = CAST_WIDTH(void *, (s32)a0, 0x34);
 
             ((Unkstruct_8011DB30 *)a0)->unk4.i.hi.u = ((Unkstruct_8011DB30 *)a0)->unk2C.i.hi.u;
             ((Unkstruct_8011DB30 *)a0)->unk8.i.hi.u = CAST_WIDTH(u16, (s32)a0, 0x30);
             ((Unkstruct_8011DB30 *)a0)->unkC.i.hi.u = *(u16 *)((s32)a0 + 0x32);
-            guess_AddVelocityToPos((Unkstruct_801202A0 *)a0);
+            guess_AddVelocityToPos(a0);
 
             ((Unkstruct_8011DB30 *)a0)->unk2C.i.hi.u = ((Unkstruct_8011DB30 *)a0)->unk4.i.hi.u;
             CAST_WIDTH(u16, (s32)a0, 0x30) = ((Unkstruct_8011DB30 *)a0)->unk8.i.hi.u;
@@ -8176,9 +8176,9 @@ extern s32 guess_StepPairSequence(RenderHead *a0, s32 *a1);
 void func_801AC234(void *a0)
 {
     extern void func_801292C8(u8 *a0);
-    extern void guess_AddVelocityToPos(S800D22E4 *a0);
+    extern void guess_AddVelocityToPos(Unkstruct_8011DB30 *a0);
 
-    guess_AddVelocityToPos((S800D22E4 *)a0);
+    guess_AddVelocityToPos(a0);
     if (guess_StepPairSequence(((Unkstruct_8011DB30 *)a0)->unk20.val, (s32 *)((char *)a0 + 0x24)) != 0 ||
         (CAST_SIGN(s16, (char *)a0, 0x2C) != 2 && CAST_SIGN(s16, (char *)a0, 0xA) >= -0x200)) {
         func_801292C8((u8 *)a0);
@@ -8471,7 +8471,7 @@ extern Blk4_801A7358 D_801F88B8;
 void func_801AC940(s32 arg0)
 {
     extern void func_801292C8(u8 *a0);
-    extern void guess_AddVelocityToPos(S800D22E4 *a0);
+    extern void guess_AddVelocityToPos(Unkstruct_8011DB30 *a0);
 
     s32 a1 = arg0;
     s32 v0;
@@ -8490,7 +8490,7 @@ void func_801AC940(s32 arg0)
         ((Unkstruct_8011DB30 *)a1)->unk2C.i.lo.s = v1;
         *(s32 *)(((Unkstruct_8011DB30 *)a1)->unk20.val + 0x20) = (s32)&D_801F88B8 + (v1 << 6);
     }
-    guess_AddVelocityToPos((S800D22E4 *)a1);
+    guess_AddVelocityToPos((Unkstruct_8011DB30 *)a1);
 }
 
 
@@ -8529,7 +8529,7 @@ void func_801AC9CC(Unkstruct_8011DB30 *arg0) {
 void func_801ACA88(void *a0)
 {
     extern void func_801292C8(u8 *a0);
-    extern void guess_AddVelocityToPos(S800D22E4 *a0);
+    extern void guess_AddVelocityToPos(Unkstruct_8011DB30 *a0);
     extern void func_8017E5D4(void *a0);
     extern void func_8017E1E8(void *a0, void *a1, void *a2);
 
@@ -8544,7 +8544,7 @@ void func_801ACA88(void *a0)
         func_801292C8((u8 *)a0);
     } else {
         ((Unkstruct_8011DB30 *)a0)->unk1C.s = v0 - 1;
-        guess_AddVelocityToPos((S800D22E4 *)a0);
+        guess_AddVelocityToPos(a0);
 
         buf[0] = ((Unkstruct_8011DB30 *)a0)->unk4.i.hi.u;
         buf[1] = ((Unkstruct_8011DB30 *)a0)->unk8.i.hi.u;
@@ -8604,7 +8604,7 @@ void func_801ACB2C(Unkstruct_8011DB30 *a0)
 void func_801ACC24(void *a0)
 {
     extern void func_801292C8(u8 *a0);
-    extern void guess_AddVelocityToPos(S800D22E4 *a0);
+    extern void guess_AddVelocityToPos(Unkstruct_8011DB30 *a0);
     extern void func_8017E5D4(void *a0);
     extern void func_8017E1E8(void *a0, void *a1, void *a2);
 
@@ -8622,7 +8622,7 @@ void func_801ACC24(void *a0)
     }
 
     *(s32 *)((s32)a0 + 0x1C) = v0 - 1;
-    guess_AddVelocityToPos((S800D22E4 *)a0);
+    guess_AddVelocityToPos(a0);
 
     buf[0] = t0 = *(u16 *)((s32)a0 + 0x6);
     buf[1] = t1 = *(u16 *)((s32)a0 + 0xA);
@@ -10283,7 +10283,7 @@ void func_801AEC38(s32 a0, Unkstruct_801AE734 *a1, s32 a2)
 
 extern void func_801AF2EC(void *a0);
 extern void func_801AF368(Unkstruct_800B5BD8 *a0);
-extern void guess_AddVelocityToPos(S800D22E4 *a0);
+extern void guess_AddVelocityToPos(Unkstruct_8011DB30 *a0);
 extern void func_801292C8(u8 *a0);
 
 void func_801AF1EC(void *a0) {
@@ -10294,7 +10294,7 @@ void func_801AF1EC(void *a0) {
 
     if (*(s32 *)((s32)a0 + 0x1C) != 0) {
         *(s32 *)((s32)a0 + 0x1C) -= 1;
-        guess_AddVelocityToPos((S800D22E4 *)a0);
+        guess_AddVelocityToPos(a0);
 
         if (*(s16 *)((s32)a0 + 0x32) == 0) {
             u16 t = *(u16 *)((s32)a0 + 0xA) + 0x1000;

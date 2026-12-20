@@ -10,7 +10,7 @@ void func_8017C710(s32 arg0)
     extern u8 D_800A6610[];
     extern short guess_g_DoubleBufferIndex;   /* TU-visible spelling (engine_core.h + ov_SC01_000.c col-0); unsigned access forced at use — §8d sub-class (b) */ extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
-    DVECTOR2 tmpxy[4];
+    union { DVECTOR2 v[4]; u32 w[4]; } tmpxy;
     SVECTOR2 box[8];
     SVECTOR2 sxy[8];
     MATRIX2 mtx;
@@ -23,7 +23,7 @@ void func_8017C710(s32 arg0)
     u32 i;
     Part *part;
     Blk12 *prim;
-    u8 *pkt;
+    union { u8 *b; POLY_F4 *f4; PolyFT3 *ft3; Unkstruct_8018234C *f3; POLY_FT4 *ft4; u32 *w; u32 a; } pkt;
     u32 ot;
     u8 *vtx;
     u8 *va, *vb, *vc, *vd;
@@ -38,7 +38,7 @@ void func_8017C710(s32 arg0)
     func_800547D8(arg0 + 0x10, &mtx);
     func_80052E38(&mtx);
 
-    pkt = D_800A5E60;
+    pkt.b = D_800A5E60;
     part = *(Part **)(arg0 + 0xC);
     nparts = *(s32 *)(*(s32 *)(arg0 + 8) + 8);
     vtx = *(u8 **)(*(s32 *)(arg0 + 8) + 0x10);
@@ -144,27 +144,27 @@ void func_8017C710(s32 arg0)
                                 switch (code) {
                                 case 4:
                                 case 5:
-                                    gte_stsxy3_f3(pkt);
+                                    gte_stsxy3_f3(pkt.b);
                                     gte_stsz3(&g.sz0, &g.sz1, &g.sz2);
-                                    if (((Unkstruct_8018234C *)pkt)->unk8 > ((Unkstruct_8018234C *)pkt)->unkC) {
-                                        mx = ((Unkstruct_8018234C *)pkt)->unk8;
-                                        mn = ((Unkstruct_8018234C *)pkt)->unkC;
+                                    if (pkt.f3->unk8 > pkt.f3->unkC) {
+                                        mx = pkt.f3->unk8;
+                                        mn = pkt.f3->unkC;
                                     } else {
-                                        mn = ((Unkstruct_8018234C *)pkt)->unk8;
-                                        mx = ((Unkstruct_8018234C *)pkt)->unkC;
+                                        mn = pkt.f3->unk8;
+                                        mx = pkt.f3->unkC;
                                     }
-                                    if (((Unkstruct_8018234C *)pkt)->unk10 > mx) mx = ((Unkstruct_8018234C *)pkt)->unk10;
-                                    else if (((Unkstruct_8018234C *)pkt)->unk10 < mn) mn = ((Unkstruct_8018234C *)pkt)->unk10;
+                                    if (pkt.f3->unk10 > mx) mx = pkt.f3->unk10;
+                                    else if (pkt.f3->unk10 < mn) mn = pkt.f3->unk10;
                                     if (mx >= -0xA0 && mn < 0xA1) {
-                                        if (((Unkstruct_8018234C *)pkt)->unkA > ((Unkstruct_8018234C *)pkt)->unkE) {
-                                            my = ((Unkstruct_8018234C *)pkt)->unkA;
-                                            mny = ((Unkstruct_8018234C *)pkt)->unkE;
+                                        if (pkt.f3->unkA > pkt.f3->unkE) {
+                                            my = pkt.f3->unkA;
+                                            mny = pkt.f3->unkE;
                                         } else {
-                                            mny = ((Unkstruct_8018234C *)pkt)->unkA;
-                                            my = ((Unkstruct_8018234C *)pkt)->unkE;
+                                            mny = pkt.f3->unkA;
+                                            my = pkt.f3->unkE;
                                         }
-                                        if (((Unkstruct_8018234C *)pkt)->unk12 > my) my = ((Unkstruct_8018234C *)pkt)->unk12;
-                                        else if (((Unkstruct_8018234C *)pkt)->unk12 < mny) mny = ((Unkstruct_8018234C *)pkt)->unk12;
+                                        if (pkt.f3->unk12 > my) my = pkt.f3->unk12;
+                                        else if (pkt.f3->unk12 < mny) mny = pkt.f3->unk12;
                                         if (my >= -0x78 && mny < 0x79) {
                                             s32 za, zb;
                                             u32 *otp;
@@ -177,37 +177,37 @@ void func_8017C710(s32 arg0)
                                             }
                                             g.opz = za;
                                             if (code != 4) g.opz = za + 0x20;
-                                            ((Unkstruct_8018234C *)pkt)->unk4.v1.unk0 = prim->unk0.v0.a;
+                                            pkt.f3->unk4.v1.unk0 = prim->unk0.v0.a;
                                             otp = (u32 *)(((g.opz >> 2) << 2) + ot);
-                                            *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x4000000;
-                                            *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
-                                            pkt += 0x14;
+                                            *pkt.w = (*otp & 0xFFFFFF) | 0x4000000;
+                                            *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                            pkt.b += 0x14;
                                         }
                                     }
                                     break;
                                 case 6:
                                 case 7:
-                                    gte_stsxy3_ft3(pkt);
+                                    gte_stsxy3_ft3(pkt.b);
                                     gte_stsz3(&g.sz0, &g.sz1, &g.sz2);
-                                    if (((PolyFT3 *)pkt)->unk8.v0.x0 > ((PolyFT3 *)pkt)->unk10.v0.x1) {
-                                        mx = ((PolyFT3 *)pkt)->unk8.v0.x0;
-                                        mn = ((PolyFT3 *)pkt)->unk10.v0.x1;
+                                    if (pkt.ft3->unk8.v0.x0 > pkt.ft3->unk10.v0.x1) {
+                                        mx = pkt.ft3->unk8.v0.x0;
+                                        mn = pkt.ft3->unk10.v0.x1;
                                     } else {
-                                        mn = ((PolyFT3 *)pkt)->unk8.v0.x0;
-                                        mx = ((PolyFT3 *)pkt)->unk10.v0.x1;
+                                        mn = pkt.ft3->unk8.v0.x0;
+                                        mx = pkt.ft3->unk10.v0.x1;
                                     }
-                                    if (((PolyFT3 *)pkt)->unk18.v0.x2 > mx) mx = ((PolyFT3 *)pkt)->unk18.v0.x2;
-                                    else if (((PolyFT3 *)pkt)->unk18.v0.x2 < mn) mn = ((PolyFT3 *)pkt)->unk18.v0.x2;
+                                    if (pkt.ft3->unk18.v0.x2 > mx) mx = pkt.ft3->unk18.v0.x2;
+                                    else if (pkt.ft3->unk18.v0.x2 < mn) mn = pkt.ft3->unk18.v0.x2;
                                     if (mx >= -0xA0 && mn < 0xA1) {
-                                        if (((PolyFT3 *)pkt)->unk8.v0.y0 > ((PolyFT3 *)pkt)->unk10.v0.y1) {
-                                            my = ((PolyFT3 *)pkt)->unk8.v0.y0;
-                                            mny = ((PolyFT3 *)pkt)->unk10.v0.y1;
+                                        if (pkt.ft3->unk8.v0.y0 > pkt.ft3->unk10.v0.y1) {
+                                            my = pkt.ft3->unk8.v0.y0;
+                                            mny = pkt.ft3->unk10.v0.y1;
                                         } else {
-                                            mny = ((PolyFT3 *)pkt)->unk8.v0.y0;
-                                            my = ((PolyFT3 *)pkt)->unk10.v0.y1;
+                                            mny = pkt.ft3->unk8.v0.y0;
+                                            my = pkt.ft3->unk10.v0.y1;
                                         }
-                                        if (((PolyFT3 *)pkt)->unk18.v0.y2 > my) my = ((PolyFT3 *)pkt)->unk18.v0.y2;
-                                        else if (((PolyFT3 *)pkt)->unk18.v0.y2 < mny) mny = ((PolyFT3 *)pkt)->unk18.v0.y2;
+                                        if (pkt.ft3->unk18.v0.y2 > my) my = pkt.ft3->unk18.v0.y2;
+                                        else if (pkt.ft3->unk18.v0.y2 < mny) mny = pkt.ft3->unk18.v0.y2;
                                         if (my >= -0x78 && mny < 0x79) {
                                             s32 za, zb;
                                             u32 *otp;
@@ -222,49 +222,49 @@ void func_8017C710(s32 arg0)
                                             g.opz = za;
                                             if (code == 7) g.opz = za + 0x20;
                                             tp = (u32 *)prim->unk0.v0.a;
-                                            ((PolyFT3 *)pkt)->unk4.v0.rgbc = tp[0];
-                                            ((PolyFT3 *)pkt)->unkC.v0.uvc0 = tp[1];
-                                            ((PolyFT3 *)pkt)->unk14.v0.uvp1 = tp[2];
-                                            ((PolyFT3 *)pkt)->unk1C.v0.uv2 = tp[3];
+                                            pkt.ft3->unk4.v0.rgbc = tp[0];
+                                            pkt.ft3->unkC.v0.uvc0 = tp[1];
+                                            pkt.ft3->unk14.v0.uvp1 = tp[2];
+                                            pkt.ft3->unk1C.v0.uv2 = tp[3];
                                             otp = (u32 *)(((g.opz >> 2) << 2) + ot);
-                                            *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x7000000;
-                                            *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
-                                            pkt += 0x20;
+                                            *pkt.w = (*otp & 0xFFFFFF) | 0x7000000;
+                                            *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                            pkt.b += 0x20;
                                         }
                                     }
                                     break;
                                 case 0:
                                 case 1:
-                                    gte_stsxy3_f4(pkt);
+                                    gte_stsxy3_f4(pkt.b);
                                     gte_ldv0(vd);
                                     gte_rtps();
-                                    if (((POLY_F4 *)pkt)->x0 > ((POLY_F4 *)pkt)->x1) {
-                                        mx = ((POLY_F4 *)pkt)->x0;
-                                        mn = ((POLY_F4 *)pkt)->x1;
+                                    if (pkt.f4->x0 > pkt.f4->x1) {
+                                        mx = pkt.f4->x0;
+                                        mn = pkt.f4->x1;
                                     } else {
-                                        mn = ((POLY_F4 *)pkt)->x0;
-                                        mx = ((POLY_F4 *)pkt)->x1;
+                                        mn = pkt.f4->x0;
+                                        mx = pkt.f4->x1;
                                     }
-                                    if (((POLY_F4 *)pkt)->x2 > mx) mx = ((POLY_F4 *)pkt)->x2;
-                                    else if (((POLY_F4 *)pkt)->x2 < mn) mn = ((POLY_F4 *)pkt)->x2;
-                                    if (((POLY_F4 *)pkt)->y0 > ((POLY_F4 *)pkt)->y1) {
-                                        my = ((POLY_F4 *)pkt)->y0;
-                                        mny = ((POLY_F4 *)pkt)->y1;
+                                    if (pkt.f4->x2 > mx) mx = pkt.f4->x2;
+                                    else if (pkt.f4->x2 < mn) mn = pkt.f4->x2;
+                                    if (pkt.f4->y0 > pkt.f4->y1) {
+                                        my = pkt.f4->y0;
+                                        mny = pkt.f4->y1;
                                     } else {
-                                        mny = ((POLY_F4 *)pkt)->y0;
-                                        my = ((POLY_F4 *)pkt)->y1;
+                                        mny = pkt.f4->y0;
+                                        my = pkt.f4->y1;
                                     }
-                                    if (((POLY_F4 *)pkt)->y2 > my) my = ((POLY_F4 *)pkt)->y2;
-                                    else if (((POLY_F4 *)pkt)->y2 < mny) mny = ((POLY_F4 *)pkt)->y2;
+                                    if (pkt.f4->y2 > my) my = pkt.f4->y2;
+                                    else if (pkt.f4->y2 < mny) mny = pkt.f4->y2;
                                     gte_stflg(&g.flag);
                                     if (!(g.flag & 0x7F85E000)) {
                                         gte_stsz4(&g.sz0, &g.sz1, &g.sz2, &g.sz3);
-                                        gte_stsxy((long *)&((POLY_F4 *)pkt)->x3);
-                                        if (((POLY_F4 *)pkt)->x3 < mn) mn = ((POLY_F4 *)pkt)->x3;
-                                        else if (mx < ((POLY_F4 *)pkt)->x3) mx = ((POLY_F4 *)pkt)->x3;
+                                        gte_stsxy(&pkt.w[5]);
+                                        if (pkt.f4->x3 < mn) mn = pkt.f4->x3;
+                                        else if (mx < pkt.f4->x3) mx = pkt.f4->x3;
                                         if (mx >= -0xA0 && mn < 0xA1) {
-                                            if (((POLY_F4 *)pkt)->y3 < mny) mny = ((POLY_F4 *)pkt)->y3;
-                                            else if (my < ((POLY_F4 *)pkt)->y3) my = ((POLY_F4 *)pkt)->y3;
+                                            if (pkt.f4->y3 < mny) mny = pkt.f4->y3;
+                                            else if (my < pkt.f4->y3) my = pkt.f4->y3;
                                             if (my >= -0x78 && mny < 0x79) {
                                                 s32 za, zb, zc;
                                                 u32 *otp;
@@ -275,47 +275,47 @@ void func_8017C710(s32 arg0)
                                                 zc = za;
                                                 if (zc < zb) zc = zb;
                                                 g.opz = zc;
-                                                LOWU(((POLY_F4 *)pkt)->r0) = prim->unk0.v0.a;
+                                                LOWU(pkt.f4->r0) = prim->unk0.v0.a;
                                                 otp = (u32 *)(((zc >> 2) << 2) + ot);
-                                                *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x5000000;
-                                                *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
-                                                pkt += 0x18;
+                                                *pkt.w = (*otp & 0xFFFFFF) | 0x5000000;
+                                                *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                                pkt.b += 0x18;
                                             }
                                         }
                                     }
                                     break;
                                 case 2:
                                 case 3:
-                                    gte_stsxy3c(&tmpxy[0]);
+                                    gte_stsxy3c(&tmpxy.v[0]);
                                     gte_ldv0(vd);
                                     gte_rtps();
-                                    if (tmpxy[0].vx > tmpxy[1].vx) {
-                                        mx = tmpxy[0].vx;
-                                        mn = tmpxy[1].vx;
+                                    if (tmpxy.v[0].vx > tmpxy.v[1].vx) {
+                                        mx = tmpxy.v[0].vx;
+                                        mn = tmpxy.v[1].vx;
                                     } else {
-                                        mn = tmpxy[0].vx;
-                                        mx = tmpxy[1].vx;
+                                        mn = tmpxy.v[0].vx;
+                                        mx = tmpxy.v[1].vx;
                                     }
-                                    if (tmpxy[2].vx > mx) mx = tmpxy[2].vx;
-                                    else if (tmpxy[2].vx < mn) mn = tmpxy[2].vx;
-                                    if (tmpxy[0].vy > tmpxy[1].vy) {
-                                        my = tmpxy[0].vy;
-                                        mny = tmpxy[1].vy;
+                                    if (tmpxy.v[2].vx > mx) mx = tmpxy.v[2].vx;
+                                    else if (tmpxy.v[2].vx < mn) mn = tmpxy.v[2].vx;
+                                    if (tmpxy.v[0].vy > tmpxy.v[1].vy) {
+                                        my = tmpxy.v[0].vy;
+                                        mny = tmpxy.v[1].vy;
                                     } else {
-                                        mny = tmpxy[0].vy;
-                                        my = tmpxy[1].vy;
+                                        mny = tmpxy.v[0].vy;
+                                        my = tmpxy.v[1].vy;
                                     }
-                                    if (tmpxy[2].vy > my) my = tmpxy[2].vy;
-                                    else if (tmpxy[2].vy < mny) mny = tmpxy[2].vy;
+                                    if (tmpxy.v[2].vy > my) my = tmpxy.v[2].vy;
+                                    else if (tmpxy.v[2].vy < mny) mny = tmpxy.v[2].vy;
                                     gte_stflg(&g.flag);
                                     if (!(g.flag & 0x7F85E000)) {
                                         gte_stsz4(&g.sz0, &g.sz1, &g.sz2, &g.sz3);
-                                        gte_stsxy((long *)&((POLY_FT4 *)pkt)->x3);
-                                        if (((POLY_FT4 *)pkt)->x3 < mn) mn = ((POLY_FT4 *)pkt)->x3;
-                                        else if (mx < ((POLY_FT4 *)pkt)->x3) mx = ((POLY_FT4 *)pkt)->x3;
+                                        gte_stsxy(&pkt.w[8]);
+                                        if (pkt.ft4->x3 < mn) mn = pkt.ft4->x3;
+                                        else if (mx < pkt.ft4->x3) mx = pkt.ft4->x3;
                                         if (mx >= -0xA0 && mn < 0xA1) {
-                                            if (((POLY_FT4 *)pkt)->y3 < mny) mny = ((POLY_FT4 *)pkt)->y3;
-                                            else if (my < ((POLY_FT4 *)pkt)->y3) my = ((POLY_FT4 *)pkt)->y3;
+                                            if (pkt.ft4->y3 < mny) mny = pkt.ft4->y3;
+                                            else if (my < pkt.ft4->y3) my = pkt.ft4->y3;
                                             if (my >= -0x78 && mny < 0x79) {
                                                 s32 za, zb;
                                                 u32 *otp;
@@ -328,20 +328,20 @@ void func_8017C710(s32 arg0)
                                                 if (za < zb) za = zb;
                                                 g.opz = za;
                                                 if (code == 3) g.opz = za + 0x20;
-                                                *(u32 *)&((POLY_FT4 *)pkt)->x0 = *(u32 *)&tmpxy[0];
-                                                *(u32 *)&((POLY_FT4 *)pkt)->x1 = *(u32 *)&tmpxy[1];
-                                                *(u32 *)&((POLY_FT4 *)pkt)->x2 = *(u32 *)&tmpxy[2];
+                                                pkt.w[2] = tmpxy.w[0];
+                                                pkt.w[4] = tmpxy.w[1];
+                                                pkt.w[6] = tmpxy.w[2];
                                                 tp = (u32 *)prim->unk0.v0.a;
-                                                LOWU(((POLY_FT4 *)pkt)->r0) = tp[0];
-                                                LOWU(((POLY_FT4 *)pkt)->u0) = tp[1];
-                                                LOWU(((POLY_FT4 *)pkt)->u1) = tp[2];
+                                                LOWU(pkt.ft4->r0) = tp[0];
+                                                LOWU(pkt.ft4->u0) = tp[1];
+                                                LOWU(pkt.ft4->u1) = tp[2];
                                                 uvw = tp[3];
-                                                LOHU(((POLY_FT4 *)pkt)->u2) = uvw;
-                                                LOHU(((POLY_FT4 *)pkt)->u3) = uvw >> 16;
+                                                LOHU(pkt.ft4->u2) = uvw;
+                                                LOHU(pkt.ft4->u3) = uvw >> 16;
                                                 otp = (u32 *)(((g.opz >> 2) << 2) + ot);
-                                                *(u32 *)pkt = (*otp & 0xFFFFFF) | 0x9000000;
-                                                *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
-                                                pkt += 0x28;
+                                                *pkt.w = (*otp & 0xFFFFFF) | 0x9000000;
+                                                *otp = (*otp & 0xFF000000) | (pkt.a & 0xFFFFFF);
+                                                pkt.b += 0x28;
                                             }
                                         }
                                     }
@@ -354,5 +354,5 @@ void func_8017C710(s32 arg0)
             }
         }
     }
-    D_800A5E60 = pkt;
+    D_800A5E60 = pkt.b;
 }
