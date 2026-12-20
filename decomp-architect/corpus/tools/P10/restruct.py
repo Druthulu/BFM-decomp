@@ -9172,6 +9172,14 @@ def _t_use_rx(base):
     return re.compile(r"(?<![\w.$])(?<!->)" + re.escape(base) + (r"\b" if re.search(r"\w$", base) else ""))
 
 
+def _t_in_string(masked, q):
+    """(pure, T22.c49) True when position q of masked lies inside a string literal on its line (an odd count of unescaped `"` before
+    it): a global's name in an asm label `__asm__("guess_g_MainCamera")` is the symbol, not a use (pass155: the G6 value respell
+    wrote `__asm__("((u8 *)guess_g_MainCamera)")`, assembler `bad expression`)."""
+    ln = masked[masked.rfind("\n", 0, q) + 1:q]
+    return len(re.findall(r'(?<!\\)"', re.sub(r"'(?:\\.|[^'\\])'", "", ln))) % 2 == 1
+
+
 def t_noncast(masked, d, base, tname, s0, s1, covered, skip, old=None, rel=None):
     """The base's non-cast uses in masked[s0:s1] (positions inside `covered` spans — respelled sites — and the `skip` positions are not
     uses): (edits [(pos, end, repl)], keeps n, pending ['non-cast <what> <line>']). T22.c4 (gap 5): `old` = the base's declared type
@@ -9185,7 +9193,7 @@ def t_noncast(masked, d, base, tname, s0, s1, covered, skip, old=None, rel=None)
     done = set()                                                        # T22.c19 (GF3): a slot span respelled once
     for m in _t_use_rx(base).finditer(masked, s0, s1):
         p, e = m.start(), m.end()
-        if p in skip or any(a <= p < b for (a, b) in covered):
+        if p in skip or any(a <= p < b for (a, b) in covered) or _t_in_string(masked, p):   # T22.c49: an asm label's "name"
             continue
         before, after = masked[max(s0, p - 120):p], masked[e:e + 120]
         if re.match(r"\s*(extern|typedef)\b", re.split(r"[;{}]", masked[max(s0, p - 400):p])[-1]):
@@ -11130,7 +11138,7 @@ def t_hook_global(ctx):
                 ne, npend = [], []
                 for m in word.finditer(masked, brace, d_end):
                     q = m.start()
-                    if any(a <= q < b for (a, b) in covered + dspans):
+                    if any(a <= q < b for (a, b) in covered + dspans) or _t_in_string(masked, q):   # T22.c49: `__asm__("D_x")` kept
                         continue
                     if re.search(r"\bsizeof\s*\(?\s*$", masked[max(0, q - 40):q]):
                         npend.append(f"non-cast sizeof {line(q)}")
@@ -13910,7 +13918,8 @@ def type_selftest(ok):
                "ov/c4.c": "#include \"common.h\"\n\nvoid ft_c4(TTyp_J *s1) {\n    *(s32 *)(s1->unk4.val + 4) = 1;\n    *(s16 *)(s1->unk4.val + 8) = 2;\n}\n\n"
                           "void ft_c4r(TTyp_J *s1) {\n    *(s32 *)(*(s32 *)((u8 *)s1 + 0x4) + 4) = 1;\n}\n",
                "ov/c6.c": "#include \"common.h\"\nextern u8 D_80078F40[0x10];\nextern u8 D_80078F44[0xC];\n\nvoid ft_c6(void) {\n"
-                          "    ((TTyp_W *)D_80078F40)->x2 = 1;\n    ((TTyp_W *)&D_80078F40)->x4 = 2;\n    ft_take(D_80078F40 + 8);\n}\n\n"
+                          "    ((TTyp_W *)D_80078F40)->x2 = 1;\n    ((TTyp_W *)&D_80078F40)->x4 = 2;\n    ft_take(D_80078F40 + 8);\n"
+                          "    { extern TTyp_W aW_c __asm__(\"D_80078F40\"); ft_take(&aW_c); }\n}\n\n"
                           "void ft_c6n(void) {\n    ((TTyp_W *)&D_80078F44)->x2 = 1;\n}\n",
                "ov/c6b.c": "#include \"common.h\"\nu8 D_80078F40[0x10];\n",
                "ov/c8.c": "#include \"common.h\"\n\nvoid ft_c8(TTyp_SR *a0) {\n    s32 v;\n    v = a0->unk4;\n    ((TTyp_SR *)v)->r0 = 1;\n}\n\n"
@@ -13978,6 +13987,7 @@ def type_selftest(ok):
            "`&D_x` -> `D_x->f`, every other use `((E *)D_x)`; bytes no whole number of T pend",
            not Q6["blocked"] and "extern TTyp_W D_80078F40[0x2];\n" in f6 and "    D_80078F40->x2 = 1;\n    D_80078F40->x4 = 2;\n"
            "    ft_take(((u8 *)D_80078F40) + 8);\n" in f6 and f6b.endswith("TTyp_W D_80078F40[0x2];\n")
+           and '{ extern TTyp_W aW_c __asm__("D_80078F40"); ft_take(&aW_c); }' in f6       # T22.c49: an asm label keeps the symbol
            and Q6n["blocked"] and Q6n["pending"] == [f"array declaration {c6}: 0xc bytes are no whole number of TTyp_W (0x8)"],
            str(Q6["pending"]) + str(Q6n["pending"]) + f6[-300:])
         Q7, Q7r = t_plan(f"{c7}:ft_c7:p"), t_plan(f"{c7}:ft_r7:r")
