@@ -1033,7 +1033,7 @@ extern void func_80157E38(Unkstruct_80126B58 *a0);
 extern void func_80157E00(void *a0);
 extern void func_80157E38(Unkstruct_80126B58 *a0);
 extern s32 func_80157F64(s32 *a0);
-extern s32 func_80156600(void *a0);
+extern SVECTOR *func_80156600(void* _arg0);
 extern void func_80157EA4(Unkstruct_80126B58 *a0);
 extern void (*D_8018F568[])(void);
 extern void func_80158038(void *);

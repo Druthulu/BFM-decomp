@@ -114,7 +114,7 @@ extern void func_8012A110(void);
 void func_80144B9C(void) {
     Unkstruct_80126B58 *p10 = (Unkstruct_80126B58 *)guess_g_PlayerActor;
     Unkstruct_80078E78 *p14 = (Unkstruct_80078E78 *)guess_g_PlayerRecord;
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
     Dst *p18 = &D_800AE6A8;
     Unkstruct_80126948 *p1C = (Unkstruct_80126948 *)guess_g_MainCamera;
     HDR *hdr;
@@ -127,7 +127,7 @@ void func_80144B9C(void) {
     func_80019018();
     func_80018E78();
     if (p18->w8 == 0) {
-        hdr = (HDR *)func_801457A4(*(s16 *)(p + 0xA3D8));
+        hdr = (HDR *)func_801457A4(p->unkA3D8);
         p18->b16 = 0;
         flag = 1;
         D_8011DB14 = p14->hp_max.u;
@@ -135,7 +135,7 @@ void func_80144B9C(void) {
         D_80128150 = 100;
         func_8002AB64();
     } else {
-        hdr = (HDR *)func_801457A4(*(s16 *)(p + 0xA3D8));
+        hdr = (HDR *)func_801457A4(p->unkA3D8);
         flag = 0;
     }
     p18->unk1C = hdr->fC8;
@@ -151,7 +151,7 @@ void func_80144B9C(void) {
     if (ent->unk0.v1.unkC != (s32)guess_g_PlaceholderText) {
         p10->unk198 = ent->unk0.v1.unkC;
     }
-    if (*(s16 *)(p + 0xA3DA) == 0x1000 && *(s16 *)(p + 0xA3DC) == 0x1000) {
+    if (p->unkA3DA == 0x1000 && p->unkA3DC == 0x1000) {
         p10->unk4.i.hi.u = p10->unk88.u = p10->unk90.i.lo = p18->unk20;
         p10->unk8.i.hi.u = p10->unk8A.u = p10->unk90.i.hi = p18->unk22;
         p10->unkC.i.hi.u = p10->unk8C.u = p10->unk94.i.lo = p18->unk24;
@@ -168,19 +168,19 @@ void func_80144B9C(void) {
     p10->unk158 = p10->unk160 = p10->unkC.i.hi.u;
     guess_CopyVec3HighHalves((void *)((s32)p10 + 4), D_80126DB0);
     D_80126DB6 = p10->unk20.h->unk10.w.unk12.u;
-    if (*(s16 *)(p + 0xA3DA) == 0x1000 &&
-        (*(s16 *)(p + 0xA3DC) == 0x1000 || *(s16 *)(p + 0xA3DC) == 0x2000) && flag == 0) {
+    if (p->unkA3DA == 0x1000 &&
+        (p->unkA3DC == 0x1000 || p->unkA3DC == 0x2000) && flag == 0) {
         ent->unk0.v1.unk18();
         func_8012A1BC();
     } else {
-        if (*(s16 *)(p + 0xA3DA) == 0x1000 && *(s16 *)(p + 0xA3DC) == 0x3000) {
+        if (p->unkA3DA == 0x1000 && p->unkA3DC == 0x3000) {
             p1C->unkA0.b = ent->unk0.v1.unk3;
         } else {
             p1C->unkA0.b = 0;
         }
         ent->unk0.v1.unk18();
     }
-    if (*(s16 *)(p + 0xA3D8) == 0x3069) {
+    if (p->unkA3D8 == 0x3069) {
         p1C->unkA0.b = ent->unk0.v1.unk3;
     }
     guess_g_ActiveCamera = (s32)p1C;

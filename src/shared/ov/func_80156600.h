@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern SVECTOR D_80126AF0[];
 extern s32 D_801151E0[];
-s32 func_80156600(void* _arg0)
+SVECTOR *func_80156600(void* _arg0)
 {
     u32 i = 0;
     SVECTOR *ptr = D_80126AF0;

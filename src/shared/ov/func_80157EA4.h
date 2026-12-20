@@ -4,10 +4,10 @@ extern void func_801599A4(void *a0);
 extern void func_80159B3C(void *a0);
 extern s32 func_80157F64(s32 *a0);
 extern int func_80155FF8(int arg, int a1);
-extern s32 func_80156600(void *a0);
+extern SVECTOR *func_80156600(void* _arg0);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_80157EA4(Unkstruct_80126B58 *a0) {
-    s32 *v1;
+    SVECTOR *v1;
     a0->unk44.s = a0->unk44.s | 2;
     if (a0->unkB8.u == 0x8000) {
         func_801599A4(a0);
@@ -26,5 +26,5 @@ void func_80157EA4(Unkstruct_80126B58 *a0) {
         return;
     }
     a0->unk244.s = 1;
-    guess_SpawnSmallObject(0x54, a0, *(s16 *)v1, *(s16 *)((u8 *)v1 + 2), *(s16 *)((u8 *)v1 + 4), 0, 0);
+    guess_SpawnSmallObject(0x54, a0, v1->vx, v1->vy, v1->vz, 0, 0);
 }
