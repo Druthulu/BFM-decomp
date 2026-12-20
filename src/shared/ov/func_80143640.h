@@ -2,14 +2,14 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern u8 *func_8012913C(s32 a0);
 extern s32 rand(void);
-void func_80143640(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3) {
+void func_80143640(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3) {
     u8 *s0;
     s32 r;
     s32 d0, d1, d2;
     s32 t;
     s32 pad[6];
     (void)pad;
-    if ((*(u16 *)(a0 + 0) & (s16)((1 << a3) - 1)) == 0) {
+    if ((*a0 & (s16)((1 << a3) - 1)) == 0) {
         s0 = func_8012913C(0x22);
         if (s0 != 0) {
             r = rand();
@@ -29,5 +29,5 @@ void func_80143640(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3) {
             *(u16 *)(*(s32 *)(s0 + 0x20) + 0x2C) = 0xC008;
         }
     }
-    *(u16 *)(a0 + 0) += 1;
+    *a0 += 1;
 }

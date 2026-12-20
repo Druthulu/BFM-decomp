@@ -2076,7 +2076,7 @@ s32 func_80134510(s32 param) {
 
 s32 func_801345F8(s32 arg)
 {
-    extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 arg3);
+    extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
     extern u16 * D_8017F054;
     extern u16 D_80190C30;
 

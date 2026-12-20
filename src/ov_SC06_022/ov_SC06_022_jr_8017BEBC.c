@@ -4671,8 +4671,8 @@ extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
  */
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern void func_80143640(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
-extern void func_801437D8(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
+extern void func_80143640(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
+extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern void func_801804BC(u16 *a0, SVECTOR *a1, SVECTOR *a2, s32 a3);
 
 void func_8017FEF8(s32 p) {

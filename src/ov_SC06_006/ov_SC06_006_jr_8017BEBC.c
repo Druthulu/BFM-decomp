@@ -3230,7 +3230,7 @@ void func_8017D9AC(u8 *a0) {
 extern s16 D_80185E28[];
 extern s16 D_80185E3A;
 extern u8 D_80185E40[];
-extern void func_801437D8(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
+extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern void func_80015D4C(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8);
 
 void func_8017D9E4(void) {

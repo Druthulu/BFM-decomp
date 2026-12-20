@@ -1,6 +1,6 @@
 /* func_80134C20 — shared body (overlay slot 0x80128158, h_exact b2c5a2f9). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 func_80134C20(s32 arg0, S0_801347A0 *arg1, s32 arg2, s32 arg3) {
+s32 func_80134C20(s32 arg0, S0_801347A0 *arg1, s32 arg2, s32 *arg3) {
     extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
     extern void * D_8017F808;
     extern void * D_8017F80C;
@@ -18,7 +18,7 @@ s32 func_80134C20(s32 arg0, S0_801347A0 *arg1, s32 arg2, s32 arg3) {
     u16 c = arg0;
 
     temp_s4 = arg2 + (arg1->f2 * 8);
-    temp_s1 = *(s32 *)(arg3 + (arg1->f4 * 4));
+    temp_s1 = *(s32 *)((u8 *)arg3 + (arg1->f4 * 4));
     var_v0 = 0;
     if (guess_Vec3sDotAdd_3(temp_s4, (s32) D_8017F80C, temp_s1) >= 0) {
         return var_v0;
@@ -37,21 +37,21 @@ s32 func_80134C20(s32 arg0, S0_801347A0 *arg1, s32 arg2, s32 arg3) {
         pB4[1] = pAC[1] + (temp_a3 * pB8[1]) / temp_v0_2;
         pB4[2] = pAC[2] + (temp_a3 * pB8[2]) / temp_v0_2;
         var_v0 = 0;
-        if (guess_Vec3sDotAdd_3(arg2 + (arg1->f6 * 8), (s32) pB4, *(s32 *)(arg3 + (arg1->f8 * 4))) < -0x2F00) {
+        if (guess_Vec3sDotAdd_3(arg2 + (arg1->f6 * 8), (s32) pB4, *(s32 *)((u8 *)arg3 + (arg1->f8 * 4))) < -0x2F00) {
             return var_v0;
         }
     }
     var_v0 = 0;
-    if (guess_Vec3sDotAdd_3(arg2 + (arg1->fa * 8), (s32) D_8017F810, *(s32 *)(arg3 + (arg1->fc * 4))) < -0x2F00) {
+    if (guess_Vec3sDotAdd_3(arg2 + (arg1->fa * 8), (s32) D_8017F810, *(s32 *)((u8 *)arg3 + (arg1->fc * 4))) < -0x2F00) {
         return var_v0;
     }
     var_v0 = 0;
-    if (guess_Vec3sDotAdd_3(arg2 + (arg1->fe * 8), (s32) D_8017F810, *(s32 *)(arg3 + (arg1->f10 * 4))) < -0x2F00) {
+    if (guess_Vec3sDotAdd_3(arg2 + (arg1->fe * 8), (s32) D_8017F810, *(s32 *)((u8 *)arg3 + (arg1->f10 * 4))) < -0x2F00) {
         return var_v0;
     }
     if ((arg0 << 16) < 0) {
         var_v0 = 0;
-        if (guess_Vec3sDotAdd_3(arg2 + (arg1->f12 * 8), (s32) D_8017F810, *(s32 *)(arg3 + (arg1->f14 * 4))) < -0x2F00) {
+        if (guess_Vec3sDotAdd_3(arg2 + (arg1->f12 * 8), (s32) D_8017F810, *(s32 *)((u8 *)arg3 + (arg1->f14 * 4))) < -0x2F00) {
             return var_v0;
         }
     }

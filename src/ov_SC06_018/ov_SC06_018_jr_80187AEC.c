@@ -5105,7 +5105,7 @@ void func_8018ABD4(s32 target, u16 *cur, s32 step)
 }
 
 
-extern void func_801437D8(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
+extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern u8 D_801CD460[];
 
@@ -5493,7 +5493,7 @@ void func_8018B65C(void *a0) {
 }
 
 
-extern void func_801437D8(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
+extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern u8 D_801CD4C0[];
 
@@ -6167,7 +6167,7 @@ void func_8018C88C(s32 param_1)
 
 
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern void func_801437D8(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
+extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);

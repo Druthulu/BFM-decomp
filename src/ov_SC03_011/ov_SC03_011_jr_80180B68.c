@@ -2789,7 +2789,7 @@ extern s32 D_80185298[4];
 extern u8 D_801852A8[];
 extern u8 D_801852D8[];
 extern u8 D_80185308[];
-extern void func_801437D8(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
+extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern void func_8017F3F0(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_8017EB88(s32 arg0);
 extern Blk32_8017ECD4 D_800AE620;

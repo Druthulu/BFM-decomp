@@ -4079,7 +4079,7 @@ extern s32 D_80185298[4];
 extern u8 D_801852A8[];
 extern u8 D_801852D8[];
 extern u8 D_80185308[];
-extern void func_801437D8(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
+extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_8017F3F0(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -4479,7 +4479,7 @@ void func_8017F64C(s32 a0)
 
 
 extern void func_8017EB88(s32 arg0);
-extern void func_801437D8(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
+extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern s8 D_801852D0[];
 extern u8 D_80185300[];
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
@@ -4496,7 +4496,7 @@ void func_8017F6B8(s32 arg0) {
 
 
 extern void func_8017EB88(s32 arg0);
-extern void func_801437D8(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
+extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern s8 D_801852D0[];
 extern u8 D_80185300[];
 extern void func_80016450(s32 a0, s32 a1);

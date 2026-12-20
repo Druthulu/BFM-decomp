@@ -6974,7 +6974,7 @@ extern void func_8002AC00(s32 arg0);
 #undef SHARED_FN
 
 
-extern void func_801437D8(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
+extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern s16 D_801A1F24[];
 
 void func_80182C5C(void *a0) {

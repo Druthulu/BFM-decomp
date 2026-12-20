@@ -4940,7 +4940,7 @@ void func_80185DAC(s32 target, u16 *cur, s32 step)
 }
 
 
-extern void func_801437D8(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
+extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern u8 D_801BEF14[];
 
 void func_80185E30(s32 param_1)
@@ -5369,7 +5369,7 @@ void func_80186834(void *a0) {
 }
 
 
-extern void func_801437D8(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
+extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern u8 D_801BEF74[];
 
 void func_80186870(s32 param_1)
@@ -6033,7 +6033,7 @@ void func_80187A64(s32 param_1) {
 
 
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern void func_801437D8(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
+extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern u8 D_801BEEF0[];
 
 void func_80187B88(s32 param_1)
