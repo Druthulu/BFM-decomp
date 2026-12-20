@@ -14,7 +14,7 @@ s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3)
     s16 d5;
     s16 d4;
     s32 mode;
-    u8 *p;
+    Unkstruct_801202A0 *p;
     acc = 0;
     __builtin_memcpy(buf + 16, a2, 8);
     d5 = 8;
@@ -29,17 +29,16 @@ s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3)
         d4 = 7;
         break;
     }
-    for (p = guess_g_ObjectTable; p < guess_g_ObjectTable + 0x6480; p += 0x10C) {
-        s32 *q = (s32 *)(p + 0x58);
-        if (*(u16 *)p == 0) continue;
-        if (q[0] == 0) continue;
-        if (p == *(u8 **)((u8 *)a0 + 0x178)) continue;
-        if (p == *(u8 **)((u8 *)a0 + 0x174)) continue;
-        if ((q[1] & 0x1800) == 0) continue;
+    for (p = (Unkstruct_801202A0 *)guess_g_ObjectTable; p < (Unkstruct_801202A0 *)(guess_g_ObjectTable + 0x6480); p++) {
+        if (p->unk0 == 0) continue;
+        if (p->unk58.s == 0) continue;
+        if ((u8 *)p == *(u8 **)((u8 *)a0 + 0x178)) continue;
+        if ((u8 *)p == *(u8 **)((u8 *)a0 + 0x174)) continue;
+        if ((p->unk5C.w.w5C & 0x1800) == 0) continue;
         guess_g_BoxHitFlags = 0;
-        if (func_80135A4C(q[-0xe], ((Unkstruct_801202A0 *)p)->unk58.s, (s32 *)a1, (s32)a2) != 0) {
+        if (func_80135A4C(p->unk20.val, p->unk58.s, (s32 *)a1, (s32)a2) != 0) {
             if ((guess_g_BoxHitFlags & 1) != 0) {
-                if ((*(u16 *)(p + 0x5C) & 0x10) == 0) {
+                if ((p->unk5C.h.unk5C.u & 0x10) == 0) {
                     if ((*(s16 *)&guess_g_BoxHitCenterX) - a1->x >= 0)
                         a0->unk4.i.hi.s = *(u16 *)((u8 *)a2 + 0x0) - d5;
                     else
@@ -55,7 +54,7 @@ s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3)
                 a0->unk8.i.hi.s = *(u16 *)((u8 *)a2 + 0x2) + 0x10;
                 a0->unkC.i.hi.s = *(u16 *)((u8 *)a2 + 0x4);
                 acc |= 1;
-                if (q[0] < 0) {
+                if (p->unk58.s < 0) {
                     s32 t = guess_g_BoxHitNormalY;
                     if (t < 0) t = -t;
                     if (0x800 < (s16)t) {
