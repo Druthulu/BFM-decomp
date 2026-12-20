@@ -8313,7 +8313,7 @@ void func_801840E0(void *a0) {
 #include "common.h"
 
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
-extern s32 func_8012AF0C(s32 a0, s32 a1);
+extern s32 func_8012AF0C(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(s32 a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable

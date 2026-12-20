@@ -5777,7 +5777,7 @@ extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
 extern s32  func_8012CEB0(s32 a0, s32 a1, s32 a2);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern s32 func_8012CC1C(s32 arg0, s32 arg1);
-extern s32  func_8012AF0C(s32 a0, s32 a1);
+extern s32 func_8012AF0C(Unkstruct_801202A0 *a0, s32 a1);
 extern s32  func_80180AF4(void);
 
 s32 func_80180064(s32 arg0, s32 arg1) {

@@ -3832,7 +3832,7 @@ extern s32 func_8012CBA4(s32 a0);            /* canonical void; $v0 used -> cast
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8017F338(s32 a0, s32 a1);
-extern s32 func_8012AF0C(s32 a0, s32 a1);
+extern s32 func_8012AF0C(Unkstruct_801202A0 *a0, s32 a1);
 
 /* func_8017F010 -- same "aggro/hostility" broadcast shape as the banked twin
  * func_801841E4 (ov_SC03_006, sim 0.9007): query the entity's own status

@@ -4971,5 +4971,6 @@ typedef struct { u16 unk0; u8 pad2[0x2]; s32 unk4; u8 unk8, unk9, unkA; u8 padB;
 typedef struct { u8 pad0[0x8]; u16 unk8, unkA, unkC; u8 padE[0x2]; u16 unk10, unk12, unk14; u8 pad16[0x2]; SVECTOR unk18; } Rec_801AD1B8; /* size = 0x20 */
 typedef struct { s32 a; s32 b[4]; } OtPair_800A651C; /* size = 0x14: ordering-table pair x2 by guess_g_DoubleBufferIndex */
 typedef struct { s16 prio; s16 unk2; u16 unk4; s16 unk6, unk8, unkA; u16 unkC; s16 unkE; u8 pad10[0x44]; } BgLayer_800B9AAC; /* size = 0x54: one per background layer */
+typedef struct { s32 w[0xB7]; } GameState_80075CC0; /* size = 0x2DC: the game-state block D_80075CC0 copied whole (func_8002B00C, src/800.c; j14:15 T22.c48) */
 
 #endif /* STRUCT_TYPES_H */

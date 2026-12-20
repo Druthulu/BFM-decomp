@@ -17930,17 +17930,17 @@ void func_8002AF70(void *a0, u32 a1) {
 extern Blk16 D_80075CC0[];
 
 void func_8002B00C(void *dest) {
-    Blk16 *d = (Blk16 *)dest;
-    Blk16 *s = D_80075CC0;
-    Blk16 *end = s + (0x2D0 / 0x10);
+    extern GameState_80075CC0 aD80075CC0 __asm__("D_80075CC0"); /* the game-state block, typed alias (j14:15) */
+    GameState_80075CC0 *d = dest;
 
-    do {
-        *d = *s;
-        s++;
-        d++;
-    } while (s != end);
-
-    *(Blk12 *)d = *(Blk12 *)s;
+    /* One 0x2DC struct assignment: gcc 2.7 expands it as the 16-byte block loop over
+     * 0x2D0 bytes plus a 12-byte tail (45 x 16 + 12), the shape the
+     * decompiled loop spelled with Blk16 / Blk12 views
+     * (was: do *d++ = *s++ while (s != end); *(Blk12 *)d = *(Blk12 *)s).
+     * Callers pass md data, e.g. &D_801F9AC4 (src/md_SC03_076/md_SC03_076.c:827),
+     * so dest stays void * at the signature.
+     */
+    *d = aD80075CC0;
 }
 
 
