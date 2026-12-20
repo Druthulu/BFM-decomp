@@ -347,7 +347,7 @@ void func_800CB688(Unkstruct_80126B58 *a0) {
 
 
 extern void guess_NextStep(void *a0);
-extern void func_800CB8C4(void *a0, void *a1);
+extern void func_800CB8C4(Unkstruct_801202A0 *a0, void *a1);
 extern void func_800CB900(void *arg0, void *trns, void *vsrc, void *dsrc, void *oncep, void *twicep, s16 *angp);
 
 void func_800CB6E8(Unkstruct_801202A0 *arg0) {
@@ -371,7 +371,7 @@ void func_800CB6E8(Unkstruct_801202A0 *arg0) {
 void func_800CB77C(Unkstruct_80126B58 *arg0) {
     extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
     extern void guess_NextStep(void *a0);
-    extern void func_800CB8C4(void *a0, void *a1);
+    extern void func_800CB8C4(Unkstruct_801202A0 *a0, void *a1);
     extern void func_800CB900(void *arg0, void *trns, void *vsrc, void *dsrc, void *oncep, void *twicep, s16 *angp);
     s16 w;
     s32 pad[2];
@@ -407,8 +407,8 @@ void guess_FreeObjectAndSubObject_15(void) {
 extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 
-void func_800CB8C4(void *a0, void *a1) {
-    guess_CopyVec3HighHalves(*(s32 *)((s32)a0 + 0x4C) + 4, (s32 *)a1);
+void func_800CB8C4(Unkstruct_801202A0 *a0, void *a1) {
+    guess_CopyVec3HighHalves(a0->unk4C + 4, (s32 *)a1);
     guess_WorldToScreenFlag(a1, a1);
 }
 

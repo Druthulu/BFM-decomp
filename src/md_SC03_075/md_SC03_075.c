@@ -542,13 +542,13 @@ void func_801F02B0(s32 a0_) {
     extern s32 D_801F6CAC;
 
     s32 c = 1;
-    s32 a0 = a0_;
+    Unkstruct_801202A0 *a0 = (Unkstruct_801202A0 *)(a0_);
     Unkstruct_801202A0 *p1 = D_801F6CA8;
 
-    *(s16 *)((s32)a0 + 0xFC) = 0;
-    a0 = D_801F6CAC;
+    a0->unkFC.s = 0;
+    a0 = (Unkstruct_801202A0 *)(D_801F6CAC);
     do { p1->unkFC.s = c; } while (0);
-    *(s16 *)((s32)a0 + 0xFC) = 0;
+    a0->unkFC.s = 0;
 }
 
 
