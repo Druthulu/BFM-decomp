@@ -8756,8 +8756,8 @@ def t_local_decl(masked, s0, s1, base):
         if pre and pre[-1] not in ";{}":
             continue
         a = m.start(1)
-        if m.group(3) and (rm := re.match(r"register\s+", m.group(1))):
-            a += rm.end()
+        if rm := re.match(r"register\s+", m.group(1)):      # T22.c46 (GKIND-REG): every `register` local keeps it (was: pinned only;
+            a += rm.end()                                   # `register u8 *p` -> `T *p` moved $s0, pass145 COUNT)
         return a, m.end(2), sl._norm_type(m.group(1) + " " + m.group(2).strip()), (m.group(4) or "")[1:].strip()
     return None
 
@@ -9069,7 +9069,7 @@ def t_stride(tname, old, before, after):
     sz = t_sizeof(tname)
     if not sc or not sz:
         return None
-    m = re.match(r"(\s*[-+]=\s*)(0x[0-9A-Fa-f]+|\d+)(?=\s*;)", after)
+    m = re.match(r"(\s*[-+]=\s*)(0x[0-9A-Fa-f]+|\d+)(?=\s*[;,)])", after)    # T22.c46 (GARI-COMMA): `i++, p += k)` too (was `;`)
     if m:
         k = int(m.group(2), 0) * sc
         if k % sz:
@@ -9951,7 +9951,7 @@ def t_plan(key, override=None, keys=(), _as_local=False, _text=None, _expr=None,
             return T_KIND_HOOKS["field"](ctx) if "field" in T_KIND_HOOKS else block("kind not yet supported")
     else:
         kind, ld = t_kind(masked, d, fn, base, params_of, brace, d_end)
-        if kind in ("arith", "mixed") and override and ld and not _as_local and not ld[2].startswith("register "):
+        if kind in ("arith", "mixed") and override and ld and not _as_local:    # T22.c46: register too (its keyword kept)
             P["log"].append(f"kind {kind} with --type: planned as a local, its values `(T *)(…)`")   # T22.c19 (GKIND)
             kind, wrap = "local", True
         P["kind"] = kind
@@ -11984,6 +11984,56 @@ def t_hook_field(ctx):
     return P2
 
 
+def t_alias_rets(callee, drel, old, T, files, log):
+    """(T22.c46, GALIAS) A ret-of retype's asm-label aliases `[extern] R aF…(…) __asm__("callee");` (signature_change's decl_sites skips
+    them; a file-scope alias has no `extern`, so the walk's `@asm:` index misses it): in the definition's file, its includers and the
+    `@asm:` files, inside the definition's binaries, R respelled `T *` where it reads `old` or an untyped word (t_word_spelling).
+    Returns (files with those added, pending): an alias spelling another return (sig_check DECL-RET) pends. Was: left `s32` (pass143
+    red DECL-RET x138: `s32 aF80156600(void* _arg0) __asm__("func_80156600")`)."""
+    w = walk()
+    bins_of = lambda r: ({a_ for t in t_includers(w).get(r, []) if t.count("/") >= 2 for a_ in (w["tu_aliases"].get(t) or (t.split("/")[1],))}
+                         if r.startswith("src/shared/") else set(w["tu_aliases"].get(r, ())))
+    db = bins_of(drel)
+    ty = lambda p: re.sub(r"\s*\*\s*", "*", sl._norm_type(p))
+    olds = {ty(old)} if old else set()
+    n, pend, out = 0, [], dict(files)
+    for rel in sorted({drel} | set(t_includers(w).get(drel, ())) | set(t_extern_files("@asm:" + callee)) | set(files)):
+        rb = bins_of(rel) if rel != drel else db
+        if not rb or not db or not rb <= db:
+            continue                                                    # another binary's label: another body (G41)
+        text = out.get(rel)
+        if text is None:
+            try:
+                text = (REPO / rel).read_text(errors="surrogateescape")
+            except OSError:
+                continue
+        if "__asm__" not in text or callee not in text:
+            continue
+        mk = dl.same_len_mask(text)
+        edits = []
+        for (s, e, ln, cn) in t_fn_decl_sites(mk, callee):
+            if cn == callee:
+                continue                                                # decl_sites' own: signature_change respelled it
+            l0 = mk.rfind("\n", 0, s) + 1
+            hm = re.match(r"(\s*(?:(?:extern|static)\s+)*)(.*?)\s*$", mk[l0:s], re.S)
+            rt = hm.group(2) if hm else ""
+            if not rt or re.search(r"[;{}=()]", rt):
+                pend.append(f"asm-label alias {rel}:{ln}: return unreadable")
+                continue
+            if ty(rt) == ty(T + " *"):
+                continue
+            if ty(rt) not in olds and not t_word_spelling(ty(rt)):
+                pend.append(f"asm-label alias {rel}:{ln} returns {rt}")
+                continue
+            edits.append((l0 + hm.end(1), s, f"{T} *"))
+        if edits:
+            out[rel] = compose_text(text, edits)
+            n += len(edits)
+    if n:
+        log(f"signature {callee}: {n} asm-label alias return(s) respelled `{T} *`")
+    return out, pend
+
+
 def t_hook_ret(ctx):
     """kind ret-of (a local assigned from a call): the callee's return type `T *` (signature_change: its definition + declarations, one
     judged unit), the receiving local's declaration and its casts; the call's other uses through t_noncast. T22.c8 (E3): every other
@@ -12052,6 +12102,10 @@ def t_hook_ret(ctx):
             bf.unlink(missing_ok=True)
             with contextlib.suppress(OSError):
                 tmp.rmdir()
+        sig_files, apend = t_alias_rets(callee, drel, f["ret"], T, sig_files, sig_log.append)   # T22.c46 (GALIAS)
+        if apend:
+            P2["pending"] += apend[:-1]
+            return block(apend[-1], P2)
     # the call's other uses (every file of the unit): a discarded call keeps; a receiving word local is typed too (T22.c8, E3);
     # anything else through t_noncast
     pend, recv, ned = [], [], {}
@@ -14014,6 +14068,14 @@ def type_selftest(ok):
                            "void ft_lm(TTyp_NM *a0) {\n    s32 q;\n    q = M2C_FIELD(a0, s32 *, 8);\n    *(s16 *)(q + 2) = 1;\n}\n\n"
                            "void ft_lp(TTyp_NM *a0) {\n    s32 p = ((s32)a0->n8);\n    *(s16 *)(p + 2) = 1;\n}\n\n"
                            "void ft_li(TTyp_NM *a0) {\n    s32 *p = *(s32 **)((s32)a0 + 8);\n    *(s16 *)((s32)p + 2) = 1;\n}\n",
+               "ov/c46.c": "#include \"common.h\"\ns32 aF46(void) __asm__(\"ft_mk46\");\nu16 aF46b(void) __asm__(\"ft_mk46b\");\n\n"   # T22.c46
+                           "void *ft_mk46(void) {\n    return 0;\n}\n\nvoid *ft_mk46b(void) {\n    return 0;\n}\n\n"
+                           "void ft_r46(void) {\n    void *r;\n    r = ft_mk46();\n    ((TTyp_A *)r)->unk4 = 1;\n}\n\n"
+                           "void ft_r46b(void) {\n    void *r;\n    r = ft_mk46b();\n    ((TTyp_A *)r)->unk4 = 1;\n}\n\n"
+                           "void ft_gc46(void *a1) {\n    void *p;\n    s32 i;\n    p = a1;\n    for (i = 0; i < 4; i++, p += 0x10) {\n"
+                           "        ((TTyp_W *)p)->x2 = 1;\n    }\n    for (i = 0; i < 4; p += 0x10, i++) {\n        ((TTyp_W *)p)->x2 = 2;\n    }\n}\n\n"
+                           "void ft_gr46(void *a0) {\n    register void *v1 = a0 + 0x60;\n    ((TTyp_W *)v1)->x4 = 1;\n}\n",
+               "ov/c46a.c": "#include \"common.h\"\nextern void *aF46a(void) __asm__(\"ft_mk46\");\n",
                "ov/c19o.c": "#include \"common.h\"\n\nvoid ft_go(s32 *a0) {\n    a0[0x4 / 4] |= 2;\n    ((TTyp_W *)a0)->x2 = 1;\n}\n\n"
                             "void ft_gc(TTyp_W *a0) {\n    s32 s1 = (s32)a0;\n    *(s16 *)(s1 + 2) = 1;\n}\n\n"
                             "void ft_gcn(s32 a0) {\n    s32 s1 = a0;\n    *(s16 *)(s1 + 2) = 1;\n}\n\n"
@@ -14124,6 +14186,27 @@ def type_selftest(ok):
            t_leaf_pick("TTyp_LP", lp0) == "u0.w.a" and t_leaf_pick("TTyp_LP", lp2) == "u0.sv.vy"
            and t_leaf_pick("TTyp_LP", dict(lp2, sign="u")) == "u0.w.b",
            str(t_sub_leaves("TTyp_LP")))
+        c46, c46a = g19["ov/c46.c"], g19["ov/c46a.c"]                   # T22.c46: GALIAS, GARI-COMMA, GKIND-REG
+        f46 = lambda P_, f_=c46: P_["files"].get(f_, "")
+        Al, Alb = t_plan(f"{c46}:ft_r46:r"), t_plan(f"{c46}:ft_r46b:r")
+        ok("T T22.c46 GALIAS: a ret-of respells the callee's asm-label aliases' return (`s32 aF(void) __asm__(\"f\")`, `extern void *` "
+           "too) `T *`; an alias returning another type pends (was: left, sig_check DECL-RET)",
+           not Al["blocked"] and "TTyp_A *ft_mk46(void) {" in f46(Al) and "\nTTyp_A *aF46(void) __asm__(\"ft_mk46\");\n" in f46(Al)
+           and "u16 aF46b(void) __asm__" in f46(Al) and "extern TTyp_A *aF46a(void) __asm__(\"ft_mk46\");" in f46(Al, c46a)
+           and Alb["blocked"] and Alb["pending"][-1:] == [f"asm-label alias {c46}:3 returns u16"],
+           str(Al["pending"]) + str(Alb["pending"]) + f46(Al)[:300] + f46(Al, c46a))
+        Gc = t_plan(f"{c46}:ft_gc46:p")
+        ok("T T22.c46 GARI-COMMA: a whole-T byte step in a for-increment comma (`i++, p += 0x10)`, `p += 0x10, i++)`) -> `p += 2` "
+           "(was: non-cast arith)",
+           not Gc["blocked"] and "for (i = 0; i < 4; i++, p += 2) {\n        p->x2 = 1;" in f46(Gc)
+           and "for (i = 0; i < 4; p += 2, i++) {\n        p->x2 = 2;" in f46(Gc)
+           and t_stride("TTyp_W", "u8 *", "", " += 8)") == (4, 5, "1") and t_stride("TTyp_W", "u8 *", "", " += 8 + i;") is None,
+           str(Gc["pending"]) + f46(Gc)[-300:])
+        Gr = t_plan(f"{c46}:ft_gr46:v1", "TTyp_W")
+        ok("T T22.c46 GKIND-REG: a `register` arith local with a --type is planned as a local and keeps `register` (was: GKIND "
+           "skipped it, kind arith: judgment; a typed register local lost the keyword)",
+           not Gr["blocked"] and "    register TTyp_W *v1 = (TTyp_W *)(a0 + 0x60);\n    v1->x4 = 1;\n}" in f46(Gr),
+           str(Gr["pending"]) + f46(Gr)[-200:])
         Rh, Rhn, Rhw =t_plan(f"{c19}:ft_gh:a0", "TTyp_K"), t_plan(f"{c19}:ft_gh:a0"), t_plan(f"{c19}:ft_gh:a0", "TTyp_W")
         ok("T T22.c19 GHEAD: --type T wins over a view of T's head struct (the view kept); with no --type or a T the views do not "
            "prefix, 2+ cast types",
