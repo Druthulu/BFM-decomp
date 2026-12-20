@@ -41,7 +41,7 @@ extern void func_8014A6A8(Unkstruct_80126B58 *a0);
 extern void func_8014A71C(Unkstruct_80126B58 *a0);
 extern void func_80172588(s32 *a0);
 extern void func_801473DC(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 s32 func_80146128(void)
 {
     s32 base;

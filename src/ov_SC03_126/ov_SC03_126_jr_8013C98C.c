@@ -684,7 +684,7 @@ extern void func_80139680(struct S8013A0A4 *arg0, u8 * arg1);
 extern void func_8001931C(void);
 extern s16 D_8012752C;
 extern void func_80139788(s32 arg0);
-extern u8 D_8017F8C0;
+extern DVECTOR D_8017F8C0;
 extern u8 D_8017F904;
 extern void GsSortSprite(void *a0, u8 *a1, s32 a2);
 extern void func_801397B0(s32 arg0);

@@ -105,7 +105,7 @@ extern void func_8014A6A8(Unkstruct_80126B58 *a0);
 extern void func_8014A71C(Unkstruct_80126B58 *a0);
 extern void func_80172588(s32 *a0);
 extern void func_801473DC(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void (*D_801800E8[])(void *);
 extern u8 D_80126BA4;
 extern s32 D_80127098;
@@ -149,7 +149,7 @@ extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void func_80146F58(s32 a0, s32 a1);
 extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -3520,7 +3520,7 @@ void func_8017D918(s32 a0)
 {
     extern s16 D_801821D8;
     extern s32 func_8012E544(s32 arg);
-    extern void func_80015954(s32 a0, s32 a1);
+    extern void func_80015954(SVECTOR *a0, s32 a1);
     s32 v0;
 
     v0 = func_8012E544(0x19C);
@@ -3544,7 +3544,7 @@ void func_8017D964(void) {
 
 
 
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern s32 func_8012E544(s32 arg);
 
 void func_8017D98C(void *a0, s32 a1, s32 a2, s32 a3) {
@@ -3792,7 +3792,7 @@ extern SVEC_8017E07C D_8019A8B8;
    only ever passes an address in $a0/$a1 -- byte-identical codegen
    either way (cookbook §43/§99). */
 extern void func_8017E158(SVEC_8017E158 *p0, SVEC_8017E158 *p1);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 
 void func_8017E07C(s32 param_1) {
     SVEC_8017E07C sv0;

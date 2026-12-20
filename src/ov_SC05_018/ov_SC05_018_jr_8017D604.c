@@ -102,7 +102,7 @@ extern void func_8014A6A8(Unkstruct_80126B58 *a0);
 extern void func_8014A71C(Unkstruct_80126B58 *a0);
 extern void func_80172588(s32 *a0);
 extern void func_801473DC(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void (*D_80188424[])(void *);
 extern u8 D_80126BA4;
 extern s32 D_80127098;
@@ -146,7 +146,7 @@ extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void func_80146F58(s32 a0, s32 a1);
 extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -3413,7 +3413,7 @@ extern void func_80129FF4(void);
 extern void func_801805E0(void);
 extern void func_8013C9C4(void *a0);
 extern s16 func_8012A758(void);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_80182CDC(void *a0, void *a1, s32 a2, s32 a3);
 extern void func_8017F818(void *a0, s32 a1, s32 a2, s32 a3);
 extern void func_8017F990(s32 arg0, s32 arg1);
@@ -3831,7 +3831,7 @@ extern s16 D_8018A928;
 extern s16 D_8018A92A;
 extern s16 D_8018A92C;
 
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern s32 func_8012E544(s32 arg);
 
 void func_8017F818(void *a0, s32 a1, s32 a2, s32 a3) {
@@ -5866,7 +5866,7 @@ extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 extern Unkstruct_8013B83C D_801E4F60;
 extern Unkstruct_8013B83C D_801E4F68;
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_8018290C(SVEC_8017EC98_8018290C *p0, SVEC_8017EC98_8018290C *p1);
 
 void func_80182844(void *a0)

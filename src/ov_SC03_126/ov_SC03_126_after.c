@@ -1456,7 +1456,7 @@ extern s32 func_80021174(s32 a0, s32 a1);
 
 
 extern s32 func_8014FA70(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern s32 D_8018E814;
 
 #define SHARED_FN func_80150A70

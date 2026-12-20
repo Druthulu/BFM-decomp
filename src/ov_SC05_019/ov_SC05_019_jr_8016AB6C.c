@@ -99,7 +99,7 @@ extern void func_8014A6A8(Unkstruct_80126B58 *a0);
 extern void func_8014A71C(Unkstruct_80126B58 *a0);
 extern void func_80172588(s32 *a0);
 extern void func_801473DC(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void (*D_80180D68[])(void *);
 extern u8 D_80126BA4;
 extern s32 D_80127098;
@@ -143,7 +143,7 @@ extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void func_80146F58(s32 a0, s32 a1);
 extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -1932,7 +1932,7 @@ extern void (*D_80182460[])(void);
 // @class: struct
 // @unstuck(P36): none — MATCH
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern int func_8016B9F8(int);
 extern int func_8016B834(int, int);
 extern void guess_FreeSmallObjectAndParts(void *a0);
@@ -1987,7 +1987,7 @@ extern s16 D_80182454[];
                /* the 8-byte D_8018243C[] row */
 
 extern void func_80013CFC(s32 a0, s32 a1, void *a2);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_8001739C(void *a0);
 
 /* Def sig is deliberately (s32,s32,s32,s32) — byte-identical to the (int,unsigned,short,int)
@@ -2024,7 +2024,7 @@ extern unsigned char D_8018EC88[];
 
 extern s32 D_8018EC80;
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 
 #include "../shared/ov/func_8016B9F8__32a9602d.h"
 
@@ -2125,7 +2125,7 @@ extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 
 
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern s32 guess_FadeOutColorPair(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_FreeSmallObject(u8 *a0);
 

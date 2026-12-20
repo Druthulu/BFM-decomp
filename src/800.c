@@ -2203,19 +2203,19 @@ s16 *func_80015908(s32 a0, s32 a1)
     }
 }
 
-void func_80015954(s32 a0, s32 a1) {
-    *(u16 *)(a1 + 0x2) = ((SVECTOR *)a0)->vx;
-    *(u16 *)(a1 + 0x6) = ((SVECTOR *)a0)->vy;
-    *(u16 *)(a1 + 0xA) = ((SVECTOR *)a0)->vz;
+void func_80015954(SVECTOR *a0, s32 a1) {
+    *(u16 *)(a1 + 0x2) = a0->vx;
+    *(u16 *)(a1 + 0x6) = a0->vy;
+    *(u16 *)(a1 + 0xA) = a0->vz;
 }
 
 /* guess_CopyVec3HighHalves: copies the high halfwords of the three words at a0 (+0x2, +0x6, +0xA) to the s16 vector a1 (+0x0, +0x2, +0x4)
  * Confidence high, code inference: a1[0..2] = u16 at a0 +0x2/+0x6/+0xA; func_80015954 is the reverse
  * Names ledger: config/names.tsv guess_CopyVec3HighHalves */
-void guess_CopyVec3HighHalves(s32 *a0, s32 *a1) {
-    ((SVECTOR *)a1)->vx = *(u16 *)((s32)a0 + 0x2);
-    ((SVECTOR *)a1)->vy = *(u16 *)((s32)a0 + 0x6);
-    ((SVECTOR *)a1)->vz = *(u16 *)((s32)a0 + 0xA);
+void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1) {
+    a1->vx = *(u16 *)((s32)a0 + 0x2);
+    a1->vy = *(u16 *)((s32)a0 + 0x6);
+    a1->vz = *(u16 *)((s32)a0 + 0xA);
 }
 
 #define SHARED_FN func_8001599C

@@ -105,7 +105,7 @@ extern void func_8014A6A8(Unkstruct_80126B58 *a0);
 extern void func_8014A71C(Unkstruct_80126B58 *a0);
 extern void func_80172588(s32 *a0);
 extern void func_801473DC(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void (*D_80182D58[])(void *);
 extern u8 D_80126BA4;
 extern s32 D_80127098;
@@ -149,7 +149,7 @@ extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void func_80146F58(s32 a0, s32 a1);
 extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -4915,7 +4915,7 @@ extern s32 D_80127058;
 
 extern Blk8_801800F8 D_801A0E64;
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 
 /* $v0 at exit: lhu $v0, 0x12($v0) at ov_SC03_011:0x80180180; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x94, ov_SC03_011 objdump */
 s32 func_801800F8(s32 *a0)

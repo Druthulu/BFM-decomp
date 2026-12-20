@@ -424,8 +424,8 @@ extern s32 func_8012EF34(s32 a0, Vec3s *a1);
 extern s32 func_8012EF70(s32 a0, Vec3s *a1);
 extern void ApplyTransposeMatrixLV(void *a0, void *a1, void *a2);
 extern void RotTransSV(s32 a0, s32 a1, void *a2);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
-extern void func_80015954(s32 a0, s32 a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void func_8012F274(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012F2E8(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 extern s16 D_80126CB6;
@@ -1405,7 +1405,7 @@ extern void func_8014A6A8(Unkstruct_80126B58 *a0);
 extern void func_8014A71C(Unkstruct_80126B58 *a0);
 extern void func_80172588(s32 *a0);
 extern void func_801473DC(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 #include "../shared/ov/func_80146128.h"
 
 
@@ -1599,7 +1599,7 @@ void func_80146F58(s32 a0, s32 a1) {
 }
 
 
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void *memcpy(void *dst, const void *src, u32 n);
 #include "../shared/ov/func_80146FC4.h"
 
@@ -3487,7 +3487,7 @@ s32 func_8015094C(s32 param_1) {
 
 
 extern s32 func_8014FA70(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 
 #define SHARED_FN func_80150A70
 #define SHARED_SLOT D_8018424C
@@ -4100,8 +4100,8 @@ void func_80153320(Unkstruct_80126B58 *a0) {
 #include "../shared/ov/func_801536DC.h"
 
 
-extern void func_80015954(s32 a0, s32 a1);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 func_80153978(s32 a0, u16 *src);
 extern void *memcpy(void *dst, const void *src, u32 n);

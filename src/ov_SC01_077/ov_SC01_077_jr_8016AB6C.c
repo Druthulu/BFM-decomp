@@ -129,7 +129,7 @@ extern void func_8014A6A8(Unkstruct_80126B58 *a0);
 extern void func_8014A71C(Unkstruct_80126B58 *a0);
 extern void func_80172588(s32 *a0);
 extern void func_801473DC(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void (*D_8018860C[])(void *);
 extern u8 D_80126BA4;
 extern s32 D_80127098;
@@ -173,7 +173,7 @@ extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void func_80146F58(s32 a0, s32 a1);
 extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -1344,7 +1344,7 @@ extern void func_8015DF34(void *arg0);
 extern int guess_SetTexAnimAndReleaseGrab_2(int a0);
 extern void func_8015E018(Unkstruct_80126B58 *param_1);
 void func_8014C1A0(s32 arg0, s32 arg1);
-void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 s32 func_80029AAC(void);
 s32 guess_PostActorEvent(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4);
 extern int func_8015E0D4(int a0);
@@ -2276,7 +2276,7 @@ extern void (*D_80189D04[])(void);
 // @class: struct
 // @unstuck(P36): none — MATCH
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern int func_8016B9F8(int);
 extern int func_8016B834(int, int);
 extern void guess_FreeSmallObjectAndParts(void *a0);
@@ -2403,7 +2403,7 @@ LOOP:
 
 extern int D_80189CE0;
 extern void func_80013CFC(s32 a0, s32 a1, void *a2);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_8001739C(void *a0);
 
 /* Def sig is deliberately (s32,s32,s32,s32) — byte-identical to the (int,unsigned,short,int)
@@ -2490,7 +2490,7 @@ int func_8016B834(int param_1, int param_2) {
 
 extern s32 D_801D9A88;
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 
 s32 func_8016B9F8(s32 param_1)
 {
@@ -2745,7 +2745,7 @@ void func_8016C188(s32 param)
     s16 *pBD4;
     s32 t34;
 
-    extern void func_80015954(s32, s32);
+    extern void func_80015954(SVECTOR *a0, s32 a1);
     extern s32 guess_FadeOutColorPair(s32, s32, s32, s32);
     extern s32 guess_FreeSmallObject(u8 *a0);
     extern void guess_InitObjectKind6(s32, void *);
@@ -2800,7 +2800,7 @@ void func_8016C188(s32 param)
 // @unstuck(P36): none — MATCH (44 ins; pins $s0/$s1 + hoist call-arg into a temp so its load fills the buf-store delay slot)
 
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern s32 guess_FadeOutColorPair(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_FreeSmallObject(u8 *a0);
 

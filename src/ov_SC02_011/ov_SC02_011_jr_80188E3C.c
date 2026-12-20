@@ -1137,7 +1137,7 @@ void func_8018A72C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
@@ -1573,7 +1573,7 @@ void func_8018ADE4(void) {
 
 
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_8018AE30(s32 a0);
 
 void func_8018AE08(s32 a0) {
@@ -1677,7 +1677,7 @@ void func_8018AF24(void *a0, void *a1, s16 a2) {
 
 
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);

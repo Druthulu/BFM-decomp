@@ -1017,7 +1017,7 @@ void func_800CC6C4(void *a0, void *a1, void *a2, SVECTOR *a3) {
 #include "common.h"
 
 
-extern void guess_CopyVec3HighHalves(s32 a0, void *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 extern void func_80013F3C(s32 a0);
 extern void func_800123F0(s32 a0, s32 a1);

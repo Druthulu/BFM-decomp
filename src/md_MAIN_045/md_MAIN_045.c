@@ -277,7 +277,7 @@ void func_800CD1A8(Ent_80164930_80164930 *arg0) {
 extern s16 func_8012A758(void);
 extern void func_80013694(s16 a0, void *a1, void *a2);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
-extern void func_80015954(void *a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
 extern u8 D_800CD6BC[];

@@ -3375,7 +3375,7 @@ extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
  * $2-pinned `ok2` temp: without it gcc reuses the x-temp's $v1 as the
  * destination of the second `slt` in each pair (target wants $v0 both times).
  * That single change closed the last 2-instruction REGALLOC-PERM/$v1>$v0. */
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_80187FA0(u8 *a0, u8 *a1);
 extern void func_80188034(s32 a0);
 
@@ -3476,7 +3476,7 @@ void func_80187FA0(u8 *a0, u8 *a1) {
 extern u8 D_80195FC8[];
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern s32 func_80013294(void *a0, void *a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 

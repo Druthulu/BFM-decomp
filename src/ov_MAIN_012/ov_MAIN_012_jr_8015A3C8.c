@@ -437,8 +437,8 @@ extern s32 func_8012EF34(s32 a0, Vec3s *a1);
 extern s32 func_8012EF70(s32 a0, Vec3s *a1);
 extern void ApplyTransposeMatrixLV(void *a0, void *a1, void *a2);
 extern void RotTransSV(s32 a0, s32 a1, void *a2);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
-extern void func_80015954(s32 a0, s32 a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void func_8012F274(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012F2E8(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 extern s16 D_80126CB6;
@@ -1215,7 +1215,7 @@ extern void func_801472F0(void *a0);
 extern void func_80147364(u16 param_1, u16 param_2);
 extern void guess_PlaySound(u16 arg0);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
-extern void guess_CopyVec3HighHalves(s32, s32*);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void aF8012E5CC(s32, s32, s32) __asm__("func_8012E5CC");
 extern void guess_ApplyVelocity(s32 *a0);
 extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
@@ -1271,7 +1271,7 @@ extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 csqrt(s32 a0);
 extern s32 func_80012A60(s32 a0, s32 a1);
 extern void func_80148094(Unkstruct_80126B58 *param_1, short *param_2, int *param_3);
-extern void guess_CopyVec3HighHalves(int a0, int *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern int func_80133784(int a0, void *a1, int a2);
 extern void guess_SaveGroundedPos(Unkstruct_80126B58 *self);
 extern void func_801485B8(u8 *arg0, s16 *arg1, s16 *arg2);
@@ -6264,9 +6264,9 @@ void func_801634D8(s32 param_1, u16 param_2, u16 param_3, s32 param_4, u16 param
 #include "../shared/ov/func_8016380C.h"
 
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern s32 func_80135004(s32 a0, void *a1, s32 a2);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void *memcpy(void *, const void *, u32);
 #include "../shared/ov/func_801638A0.h"
 
@@ -6305,7 +6305,7 @@ void func_80163EC8(s32 param_1) {
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     extern u8 func_801656D0(s32 a0, s32 a1);
     extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
-    extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     extern s32 guess_PostActorEvent(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4);
 
     Blk8 in;

@@ -259,7 +259,7 @@ extern void func_80017DC4(void *a0, void *a1);
 extern void func_80017DF8(s16 *a0, void *a1);
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern u8 D_800CBCBC[];
 extern u8 D_800CBCC4[];
 

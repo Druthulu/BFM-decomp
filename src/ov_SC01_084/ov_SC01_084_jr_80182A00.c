@@ -2429,7 +2429,7 @@ extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
  */
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
 extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -2589,7 +2589,7 @@ void func_80185B78(void *a0) {
  * triangle fan through func_8001739C using an identity rot-matrix.
  */
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 /* NOTE: the shared DEFINE_func_8012EF34() spells this `void func_8012EF34(s32,s32)`.
  * This call site consumes the $v0 that leaks out of its tail call, so the draft must
  * declare an s32 return.  The destination TU declares func_8012EF34 nowhere, so there

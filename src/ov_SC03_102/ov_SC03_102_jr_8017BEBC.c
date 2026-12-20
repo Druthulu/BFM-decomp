@@ -105,7 +105,7 @@ extern void func_8014A6A8(Unkstruct_80126B58 *a0);
 extern void func_8014A71C(Unkstruct_80126B58 *a0);
 extern void func_80172588(s32 *a0);
 extern void func_801473DC(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void (*D_80187C70[])(void *);
 extern u8 D_80126BA4;
 extern s32 D_80127098;
@@ -149,7 +149,7 @@ extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void func_80146F58(s32 a0, s32 a1);
 extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -4439,7 +4439,7 @@ void func_8018153C(void *a0)
 {
     extern s32 guess_AllocSpriteObjectHigh(void);
     extern void func_8001CEC0(s32 a0, s32 a1);
-    extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     extern void func_801815D4(void *a0);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
     extern s32 D_80189CB8[];
@@ -4472,7 +4472,7 @@ void func_8018153C(void *a0)
 void func_801815D4(void *a0)
 {
     extern s32 func_8012EF70(s32 a0, Vec3s *a1);
-    extern void func_80015954(s32 a0, s32 a1);
+    extern void func_80015954(SVECTOR *a0, s32 a1);
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     extern CVECTOR D_80189C3C;
     extern CVECTOR D_80189C58;

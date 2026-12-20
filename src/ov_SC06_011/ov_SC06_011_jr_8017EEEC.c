@@ -319,7 +319,7 @@ void *arg0;
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern s32 D_801ABBD8;
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern s32 func_80013328(s32 a0, s32 a1);
 extern void func_8012F2E8(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 
@@ -360,7 +360,7 @@ loop:
 
 s32 func_8017F6CC(s32 a0) {
     extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-    extern void func_80015954(s32 a0, s32 a1);
+    extern void func_80015954(SVECTOR *a0, s32 a1);
     s32 t;
     s16 out[4];
     u16 w;

@@ -463,7 +463,7 @@ extern void func_8014A6A8(Unkstruct_80126B58 *a0);
 extern void func_8014A71C(Unkstruct_80126B58 *a0);
 extern void func_80172588(s32 *a0);
 extern void func_801473DC(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern s32 D_80127098;
 extern s32 D_80127094;
 extern s32 D_80127090;
@@ -506,7 +506,7 @@ extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void func_80146F58(s32 a0, s32 a1);
 extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -4007,7 +4007,7 @@ void func_8017D85C(s32 *a0) {
 
 
 extern s32 func_80171A88(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern s32 func_8017EBB8(s32 a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void func_8014706C(Unkstruct_80126B58 *arg0);
@@ -4570,7 +4570,7 @@ void func_8017E5B8(s32 a0, s32 a1) {
     extern SVECTOR D_80185D2E[];
     extern DVECTOR D_80185D5A[];
     extern s32 guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
-    extern void func_80015954(s32 a0, s32 a1);
+    extern void func_80015954(SVECTOR *a0, s32 a1);
     extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
     Unkstruct_801202A0 *p;
     s32 i;
@@ -4594,7 +4594,7 @@ void func_8017E5B8(s32 a0, s32 a1) {
 }
 
 
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern s32 rand(void);
 
@@ -4763,7 +4763,7 @@ void func_8017EAF4(s32 arg0) {
 
 extern u8 D_801A7D00[];
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 
 s32 func_8017EBB8(s32 a0, s32 a1)
 {
@@ -5288,8 +5288,8 @@ void func_8017F638(s32 arg0) {
     extern void (*D_80185E54[])(void *);
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     extern u8 D_801A7D00[];
-    extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
-    extern void func_80015954(s32 a0, s32 a1);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+    extern void func_80015954(SVECTOR *a0, s32 a1);
     extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 
     switch (*(s16 *)(arg0 + 0xFC)) {
@@ -5575,7 +5575,7 @@ void func_8017FD54(void *param_1) {
 #undef SHARED_FN
 
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 
 void func_8017FF68(s32 a0, void *a1) {
     s32 sp18[2];

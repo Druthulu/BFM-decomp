@@ -102,7 +102,7 @@ extern void func_8014A6A8(Unkstruct_80126B58 *a0);
 extern void func_8014A71C(Unkstruct_80126B58 *a0);
 extern void func_80172588(s32 *a0);
 extern void func_801473DC(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void (*D_801844A4[])(void *);
 extern u8 D_80126BA4;
 extern s32 D_80127098;
@@ -146,7 +146,7 @@ extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void func_80146F58(s32 a0, s32 a1);
 extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -4135,7 +4135,7 @@ void func_8017E464(s32 param_1) {
     extern u8 func_8014BFD4(void);
     extern void func_8014BF8C(u8 arg0);
     extern void guess_RequestSound(s32 a0, s32 a1);
-    extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
     extern void func_8017E850(s32 arg0, s32 arg1);
     extern void func_8017E6A4(s32 param_1);
@@ -4278,7 +4278,7 @@ void func_8017E464(s32 param_1) {
 extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 
 void func_8017E6A4(s32 param_1)
 {
@@ -4410,7 +4410,7 @@ void func_8017E850(s32 arg0, s32 arg1) {
 
 
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 
 void func_8017EAB0(s32 param_1) {
     s16 buf[4];
@@ -4662,7 +4662,7 @@ void func_8017F17C(s32 param_1) {
 
 
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 
 void func_8017F20C(s32 param_1)
 {
@@ -6686,7 +6686,7 @@ void func_8018264C(void) {
 }
 
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 
 void func_80182654(s32 param_1)
 {
@@ -6702,7 +6702,7 @@ extern s32 func_8001D074(s32 a0, s32 a1);
 extern void func_8001CF00(s32 a0);
 extern void *func_8001CFDC(s32 a0, s32 a1);
 extern void func_8001C2C4(s32 a0);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 void func_80182694(s32 a0, s32 a1) {

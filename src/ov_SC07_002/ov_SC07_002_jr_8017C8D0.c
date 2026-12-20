@@ -104,7 +104,7 @@ extern void func_8014A6A8(Unkstruct_80126B58 *a0);
 extern void func_8014A71C(Unkstruct_80126B58 *a0);
 extern void func_80172588(s32 *a0);
 extern void func_801473DC(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void (*D_801882D8[])(void *);
 extern u8 D_80126BA4;
 extern s32 D_80127098;
@@ -148,7 +148,7 @@ extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void func_80146F58(s32 a0, s32 a1);
 extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -3521,7 +3521,7 @@ void func_8017E7E8(void *arg0) {
 
 
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
@@ -4350,7 +4350,7 @@ void func_8017FB84(s32 a0) {
 void func_8017FBD0(s32 s0) {
     extern SVfbd0 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern s32 func_8012E544(s32 a0);
-    extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     extern s32 ratan2(s32 dx, s32 dy);
     extern void func_80181394(s32 a0, s16 *param_2, s32 a2);
 
@@ -4378,7 +4378,7 @@ void func_8017FCA8(s32 a0)
 {
     extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern s32 func_8012E544(s32 a0);
-    extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     extern s32 func_80013294(void *a0, void *a1);
     extern s32 ratan2(s32 dx, s32 dy);
     extern void func_80181394(s32 a0, s16 *param_2, s32 a2);
@@ -4439,7 +4439,7 @@ void func_8017FE78(s32 a0) {
 void func_8017FEC4(s32 s0) {
     extern SVfec4 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern s32 func_8012E544(s32 a0);
-    extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     extern s32 ratan2(s32 dx, s32 dy);
     extern void func_80181394(s32 a0, s16 *param_2, s32 a2);
 
@@ -4461,7 +4461,7 @@ void func_8017FEC4(s32 s0) {
 void func_8017FF84(s32 s1) {
     extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern s32 func_8012E544(s32 a0);
-    extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     extern s32 ratan2(s32 dx, s32 dy);
     extern void func_80181394(s32 a0, s16 *param_2, s32 a2);
 
@@ -4499,7 +4499,7 @@ void func_80180090(s32 a0)
 {
     extern SV180090 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern s32 func_8012E544(s32 a0);
-    extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     extern s32 ratan2(s32 dx, s32 dy);
     extern s32 rsin(s32 a0);
     extern void func_80181394(s32 a0, s16 *param_2, s32 a2);
@@ -4539,7 +4539,7 @@ void func_80180248(s32 s0)
 {
     extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern s32 func_8012E544(s32 a0);
-    extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     extern void func_801804D4(void*, s32);
     extern void func_801808E0(s32 a0, s32 a1);
     extern s32 func_8018059C(s32 a0);
@@ -4756,7 +4756,7 @@ s32 func_8018094C(s32 s1)
 {
     extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern s32 func_8012E544(s32 a0);
-    extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     extern s32 ratan2(s32 dx, s32 dy);
     extern void func_80181394(s32 a0, s16 *param_2, s32 a2);
 
@@ -4785,7 +4785,7 @@ extern s32 func_80180A2C(s32 s1);
 s32 func_80180A2C(s32 s1) {
     extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern s32 func_8012E544(s32 a0);
-    extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     extern s32 ratan2(s32 dx, s32 dy);
     extern void func_80181394(s32 a0, s16 *param_2, s32 a2);
 
@@ -4813,7 +4813,7 @@ void func_80180AEC(void) {
 void func_80180B0C(s32 s1) {
     extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern s32 func_8012E544(s32 a0);
-    extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     extern s32 ratan2(s32 dx, s32 dy);
     extern void func_80181394(s32 a0, s16 *param_2, s32 a2);
 
@@ -4865,7 +4865,7 @@ void func_80180BCC(s32 a0) {
 void func_80180BEC(s32 s1) {
     extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern s32 func_8012E544(s32 a0);
-    extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     extern s32 ratan2(s32 dx, s32 dy);
     extern void func_80181394(s32 a0, s16 *param_2, s32 a2);
 
@@ -4895,7 +4895,7 @@ void func_80180CAC(void) {
 void func_80180CCC(s32 s1) {
     extern s16 guess_g_CameraFollowPos[4]; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern s32 func_8012E544(s32 a0);
-    extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     extern s32 ratan2(s32 dx, s32 dy);
     extern void func_80181394(s32 a0, s16 *param_2, s32 a2);
 
@@ -6910,7 +6910,7 @@ void func_801845B8(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
@@ -7350,7 +7350,7 @@ void func_80184C70(void) {
 
 
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_80184CBC(s32 a0);
 
 void func_80184C94(s32 a0) {
@@ -7454,7 +7454,7 @@ void func_80184DB0(void *a0, void *a1, s16 a2) {
 
 
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);

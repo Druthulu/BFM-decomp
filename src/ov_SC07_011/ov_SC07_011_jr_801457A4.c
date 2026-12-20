@@ -1986,15 +1986,15 @@ extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 #include "../shared/ov/func_80149350.h"
 
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 #include "../shared/ov/func_80149374.h"
 
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 #include "../shared/ov/func_801493D0.h"
 
 
@@ -2098,7 +2098,7 @@ extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 #include "../shared/ov/func_801498E0.h"
 
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_80147364(u16 param_1, u16 param_2);
@@ -3393,7 +3393,7 @@ s32 func_8015094C(s32 param_1) {
 
 
 extern s32 func_8014FA70(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 
 #define SHARED_FN func_80150A70
 #define SHARED_SLOT D_8018F1EC

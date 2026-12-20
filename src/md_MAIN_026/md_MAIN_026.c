@@ -404,7 +404,7 @@ void guess_FreeObjectAndSubObject_15(void) {
 }
 
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 
 void func_800CB8C4(void *a0, void *a1) {

@@ -3,7 +3,7 @@
 extern void func_801599A4(void*);
 extern void func_8015BDD0(s32*);
 extern void func_8015BF48(s32*);
-extern void func_80015954(s32, s32);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 int func_80161374(int param_1, unsigned int param_2) {
     extern int D_801152BC;
     if ((param_2 == 0) || (param_2 == 0x8000)) {

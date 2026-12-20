@@ -466,7 +466,7 @@ s32 func_800CD494(void *a0) {
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern s32 func_8014C308(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern s32 func_8014C3A4(void *a0, s32 a1, s32 a2, s32 a3);
 
 /* $v0 at exit: addu $v0, $s2, $zero at md_MAIN_046:0x800CD67C; asm body, no C return */
@@ -723,7 +723,7 @@ void guess_FreeObjectAndSubObject_27(void) {
 
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern void ApplyMatrixSV(void *m0, void *m1, void *m2);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern s16 D_800CE0B8[4];
 
 void func_800CDBF4(Ent_80164930_80164930 *s0) {

@@ -1128,7 +1128,7 @@ extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
  * that reason). No file-scope typedefs are used, so rule D is satisfied.
  */
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 /* RECONCILE (§17a-1/§20/§8d): this TU already declares RotTransSV and
@@ -1139,7 +1139,7 @@ extern void SetTransMatrix(void *a0);
  * use is cast to the pointer-taking shape at the call site, which is codegen-neutral
  * (same argument registers, same widths). match_one still prints MATCH. */
 extern void RotTransSV(s32 a0, s32 a1, void *a2);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 
 static inline void tail_8012F274(s32 *in, s32 e) {
     s32 out[2];

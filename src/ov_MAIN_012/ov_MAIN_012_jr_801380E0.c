@@ -437,8 +437,8 @@ extern s32 func_8012EF34(s32 a0, Vec3s *a1);
 extern s32 func_8012EF70(s32 a0, Vec3s *a1);
 extern void ApplyTransposeMatrixLV(void *a0, void *a1, void *a2);
 extern void RotTransSV(s32 a0, s32 a1, void *a2);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
-extern void func_80015954(s32 a0, s32 a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void func_8012F274(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012F2E8(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 extern s16 D_80126CB6;
@@ -840,7 +840,7 @@ void func_801397B0(s32 arg0)
 {
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    extern u8 D_8017E9C8;
+    extern DVECTOR D_8017E9C8;
     extern u8 D_8017EA0C;
     struct S8013A0A4 *e;
     s32 off;

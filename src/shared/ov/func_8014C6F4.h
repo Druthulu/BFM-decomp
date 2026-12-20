@@ -4,7 +4,7 @@ void func_8014C6F4(Unkstruct_80126B58 *a) {
     extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
     extern s32 D_8011F9D0;
     extern s32 guess_GetPlayerControlScript(void);
-    extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     u8 *p = guess_g_PlayerRecord;
     u8 *e;
     u8 *lim;

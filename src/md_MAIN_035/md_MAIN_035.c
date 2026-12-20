@@ -174,7 +174,7 @@ void func_800CB13C(Unkstruct_80126B58 *param_1) {
 void func_800CB1F8(Unkstruct_80126B58 *a0) {
 
     extern void func_8014C1A0(s32 arg0, s32 arg1);
-    extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     extern u16 guess_RollActorEventValue(u16 a0);
     extern s32 guess_PostActorEvent(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4);
 

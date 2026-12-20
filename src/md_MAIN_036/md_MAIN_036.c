@@ -461,8 +461,8 @@ void func_800CB8B4(void *arg0) {
   /* 16 bytes, align 4 */
 
 extern void func_8001CF00(s32 a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
-extern void func_80015954(s32 a0, s32 a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void *guess_AllocSpriteObject(void);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
@@ -613,7 +613,7 @@ void func_800CBD2C(s32 param_1) {
 
 extern void func_80017DC4(void *a0, void *a1);
 extern void func_80017DF8(s16 *a0, void *a1);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_80017E68(void *a0, void *a1);
 extern void func_80016EF8(void *a0, void *a1);
 

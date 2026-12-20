@@ -468,7 +468,7 @@ extern void guess_ShowObjectModel(u8 *a0);
 extern s32 func_80178B18(s32 a0, s32 a1);
 
 extern s32 D_801F6CAC;
-extern s32 D_801F6CA8;
+extern Unkstruct_801202A0 *D_801F6CA8;
 extern s32 D_801F0640[];
 extern s32 D_801F0628[][2];
 extern s32 D_801F0658[];
@@ -524,7 +524,7 @@ void func_801F0250(Unkstruct_80126B58 *a0) {
 }
 
 
-extern s32 D_801F6CA8;
+extern Unkstruct_801202A0 *D_801F6CA8;
 extern s32 D_801F6CAC;
 
 void func_801F028C(s32 arg0) {
@@ -538,7 +538,7 @@ void func_801F028C(s32 arg0) {
 
 void func_801F02B0(s32 a0_) {
 
-    extern s32 D_801F6CA8;
+    extern Unkstruct_801202A0 *D_801F6CA8;
     extern s32 D_801F6CAC;
 
     s32 c = 1;
@@ -553,7 +553,7 @@ void func_801F02B0(s32 a0_) {
 
 
 void func_801F02D4(void *a0) {
-    extern s32 D_801F6CA8;
+    extern Unkstruct_801202A0 *D_801F6CA8;
     extern s32 D_801F6CAC;
     Unkstruct_801202A0 *v0;
     Unkstruct_801202A0 *p;
@@ -566,7 +566,7 @@ void func_801F02D4(void *a0) {
 
 
 void func_801F02F8(void *a0) {
-    extern s32 D_801F6CA8;
+    extern Unkstruct_801202A0 *D_801F6CA8;
     extern s32 D_801F6CAC;
 
     Unkstruct_801202A0 *var_v0 = D_801F6CA8;
@@ -579,7 +579,7 @@ void func_801F02F8(void *a0) {
 
 
 void func_801F031C(void *arg0) {
-    extern s32 D_801F6CA8;
+    extern Unkstruct_801202A0 *D_801F6CA8;
     extern s32 D_801F6CAC;
     Unkstruct_801202A0 *a = D_801F6CA8;
     Unkstruct_801202A0 *b = D_801F6CAC;
@@ -590,7 +590,7 @@ void func_801F031C(void *arg0) {
 
 
 extern s32 D_801F6CAC;
-extern s32 D_801F6CA8;
+extern Unkstruct_801202A0 *D_801F6CA8;
 
 void func_801F033C(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *a;

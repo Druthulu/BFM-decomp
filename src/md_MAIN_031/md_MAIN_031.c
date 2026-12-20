@@ -537,7 +537,7 @@ void func_800CBCD4(u8 *s0) {
     extern s32 func_800CBED8(s32 *);
     extern void func_80146DE8(s32 *, s32, s32, s32);
     extern s32 rand(void);
-    extern u8 D_800CC13C[];
+    extern SVECTOR D_800CC13C[];
     extern u8 D_800CC140[];
     s32 v0, v1, flag;
     u8 *s1;
@@ -571,7 +571,7 @@ void func_800CBCD4(u8 *s0) {
             ((Unkstruct_80126B58 *)s0)->unk60.u = v1;
         }
         i = 0xF;
-        v0 = (s32)D_800CC13C;
+        v0 = (s32)((u8 *)D_800CC13C);
         a3 = (u8 *)v0 + 0x78;
         a2 = (u8 *)v0 + 0x70;
         do {
@@ -580,18 +580,18 @@ void func_800CBCD4(u8 *s0) {
             i--;
             a2 -= 8;
         } while (i > 0);
-        *(u16 *)D_800CC13C = CAST_SIGN(u16, s0, 0x6);
-        *(u16 *)(D_800CC13C + 2) = CAST_SIGN(u16, s0, 0xA);
+        D_800CC13C->vx = CAST_SIGN(u16, s0, 0x6);
+        D_800CC13C->vy = CAST_SIGN(u16, s0, 0xA);
         *(u16 *)D_800CC140 = CAST_SIGN(u16, s0, 0xE);
         *(u16 *)(D_800CC140 + 2) = *(u16 *)(s1 + 0x14);
     } else {
         v0 = ((Unkstruct_80126B58 *)s0)->unk54;
         v0 = (v0 - 1) << 4;
-        v1 = *(u16 *)(D_800CC13C + v0);
+        v1 = *(u16 *)(((u8 *)D_800CC13C) + v0);
         ((Unkstruct_80126B58 *)s0)->unk4.i.hi.s = v1;
         v0 = ((Unkstruct_80126B58 *)s0)->unk54;
         v0 = (v0 - 1) << 4;
-        v1 = *(u16 *)(D_800CC13C + 2 + v0);
+        v1 = *(u16 *)(((u8 *)D_800CC13C) + 2 + v0);
         ((Unkstruct_80126B58 *)s0)->unk8.i.hi.s = v1;
         v0 = ((Unkstruct_80126B58 *)s0)->unk54;
         v0 = (v0 - 1) << 4;

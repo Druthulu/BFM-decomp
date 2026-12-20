@@ -260,8 +260,8 @@ void func_800CB3A4(void *arg0) {
 
 s32 func_800CB3D8(s32 arg0, s32 arg1) {
     extern void guess_RotTransSVWithMatrix(s32, s32, s32);
-    extern void guess_CopyVec3HighHalves(s32, s32 *);
-    extern void func_80015954(s32, s32);
+    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+    extern void func_80015954(SVECTOR *a0, s32 a1);
     extern s32 func_800CB4EC(s32 a0);
 
     MATRIX st;

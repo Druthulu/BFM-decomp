@@ -428,7 +428,7 @@ void func_800CB7FC(s32 a0) {
 
 
 
-extern void guess_CopyVec3HighHalves(s32, s32 *);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern s32 func_8012EF34(s32, Vec3s *);
 extern void func_80017DC4(void *, void *);
 extern s32 func_800CBA44(SV_CBA44_t *out, P2_CBA44_t *in, Base_CBA44_t *b, P2_CBA44_t *off, s32 *res, s32 *d);
@@ -702,7 +702,7 @@ void guess_FreeObjectAndSubObject_18(void) {
 }
 
 
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern s32 rcos(s32 a0);
 extern s32 rsin(s32 a0);
 

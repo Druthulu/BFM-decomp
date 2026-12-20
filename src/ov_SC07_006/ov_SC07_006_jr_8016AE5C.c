@@ -1053,7 +1053,7 @@ extern void func_8014A6A8(Unkstruct_80126B58 *a0);
 extern void func_8014A71C(Unkstruct_80126B58 *a0);
 extern void func_80172588(s32 *a0);
 extern void func_801473DC(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern s32 D_80127098;
 extern s32 D_80127094;
 extern s32 D_80127090;
@@ -1095,7 +1095,7 @@ extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
 extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void func_80146F58(s32 a0, s32 a1);
 extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -2299,7 +2299,7 @@ extern int D_801152BC;
 extern void func_801599A4(void*);
 extern void func_8015BDD0(s32*);
 extern void func_8015BF48(s32*);
-extern void func_80015954(s32, s32);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern int func_80161374(int param_1, unsigned int param_2);
 extern s32 func_80161488(void *a0);
 extern void func_801614E4(void *a0);
@@ -2669,7 +2669,7 @@ void func_8016B234(s32 param_1) {
 // @class: struct
 // @unstuck(P36): none — MATCH
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern int func_8016B9F8(int);
 extern int func_8016B834(int, int);
 extern void guess_FreeSmallObjectAndParts(void *a0);
@@ -2801,7 +2801,7 @@ LOOP:
                /* the 8-byte D_8018D5D0[] row */
 
 extern void func_80013CFC(s32 a0, s32 a1, void *a2);
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_8001739C(void *a0);
 
 /* Def sig is deliberately (s32,s32,s32,s32) — byte-identical to the (int,unsigned,short,int)
@@ -2898,7 +2898,7 @@ extern s32 guess_FreeSmallObject(u8 *a0);
 // @unstuck(P36): none — MATCH (result is guess_WorldToScreenFlag's return saved in $s0 across the func_80015954 call; the save-move fills the 2nd call's delay slot. func_80015954's return is discarded.)
 
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 
 s32 func_8016B9F8(s32 param_1)
 {
@@ -3097,7 +3097,7 @@ s32 func_8016BEA0(s32 param_1)
  * (src/ov_SC03_099/ov_SC03_099_jr_8016AB6C.c L2707) lifted into its own leaf. */
 
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 
 void aF8016BF50(Unkstruct_8011D030 *param) __asm__("guess_UpdateAttachedPos");
 #include "../shared/ov/func_8016BF50.h"
@@ -3194,7 +3194,7 @@ void func_8016C188(s32 param)
     s16 *pBD4;
     s32 t34;
 
-    extern void func_80015954(s32, s32);
+    extern void func_80015954(SVECTOR *a0, s32 a1);
     extern s32 guess_FadeOutColorPair(s32, s32, s32, s32);
     extern s32 guess_FreeSmallObject(u8 *a0);
     extern void guess_InitObjectKind6(s32, void *);
@@ -3251,7 +3251,7 @@ void func_8016C188(s32 param)
 // @unstuck(P36): none — MATCH (44 ins; pins $s0/$s1 + hoist call-arg into a temp so its load fills the buf-store delay slot)
 
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 extern s32 guess_FadeOutColorPair(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_FreeSmallObject(u8 *a0);
 
@@ -4187,10 +4187,10 @@ extern s32 guess_FreeSmallObject(u8 *a0);
 #undef SHARED_FN
 
 
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 extern s32 guess_FreeSmallObject(u8 *a0);
-extern void func_80015954(s32 a0, s32 a1);
+extern void func_80015954(SVECTOR *a0, s32 a1);
 #include "../shared/ov/func_8016E5F4.h"
 
 

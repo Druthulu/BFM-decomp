@@ -758,7 +758,7 @@ extern void func_80139BE0(struct S8013A0A4 *param_1);
 
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-extern u8 D_8017F10C;
+extern DVECTOR D_8017F10C;
 extern u8 D_8017F150;
 extern void GsSortSprite(void *a0, u8 *a1, s32 a2);
 

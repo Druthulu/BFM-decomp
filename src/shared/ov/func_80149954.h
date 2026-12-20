@@ -1,6 +1,6 @@
 /* func_80149954 — shared body (overlay slot 0x80128158, h_exact 7921cb4a). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void guess_CopyVec3HighHalves(s32 a0, s32 *a1);
+extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_80147364(u16 param_1, u16 param_2);
