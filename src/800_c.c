@@ -2960,7 +2960,7 @@ void func_80038A58(void)
                         v1 = v1 << 1;
                         v0 = v0 + v1;
                         v0 = v0 + a1;
-                        *(u8 *)(v0 + 0x23) = 0;
+                        CAST_NONSTRUCT(u8, v0, 0x23) = 0;
                         a0[0] = 0;
                     }
                 }

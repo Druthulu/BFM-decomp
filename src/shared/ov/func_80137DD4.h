@@ -36,7 +36,7 @@ void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work) {
     ((P_TAG_80137DD4 *)((u32)ent->unk1A * 4 + *(s32 *)((u8 *)work + 4)))->addr = (u32)q;
     r = (P_TAG_80137DD4 *)func_80010A08(8);
     r->len = 1;
-    *(u32 *)((u8 *)r + 4) = 0xe100000a;
+    CAST_WIDTH(u32, (u8 *)r, 4) = 0xe100000a;
     r->addr = ((P_TAG_80137DD4 *)((u32)ent->unk1A * 4 + *(s32 *)((u8 *)work + 4)))->addr;
     ((P_TAG_80137DD4 *)((u32)ent->unk1A * 4 + *(s32 *)((u8 *)work + 4)))->addr = (u32)r;
 }

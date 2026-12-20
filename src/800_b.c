@@ -330,7 +330,7 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
             cp = (s32)D_80075CC0;
             end = cp + 0x300;
             do {
-                sum += *(u8 *)cp;
+                sum += CAST_NONSTRUCT(u8, cp, 0);
                 cp++;
             } while (cp < end);
             if ((sum & 0xFFFF) != D_800760C0) {
@@ -371,7 +371,7 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
             cp = (s32)&D_80075FC0[0x10];
             end = cp + 0x70;
             do {
-                sum += *(u8 *)cp;
+                sum += CAST_NONSTRUCT(u8, cp, 0);
                 cp++;
             } while (cp < end);
             if ((sum & 0xFFFF) == D_800760BC) {
@@ -496,7 +496,7 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
             cp = (s32)D_80075CC0;
             end = cp + 0x300;
             do {
-                sum += *(u8 *)cp;
+                sum += CAST_NONSTRUCT(u8, cp, 0);
                 cp++;
             } while (cp < end);
             if ((sum & 0xFFFF) == D_800760C0) {
