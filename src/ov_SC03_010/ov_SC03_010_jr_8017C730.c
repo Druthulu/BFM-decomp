@@ -3876,7 +3876,7 @@ void func_8017F090(s32 param_1) {
     if (v0 != 0) {
         ((Unkstruct_801202A0 *)param_1)->unk20.val = v0;
         func_8001CB6C((u8 *)v0, (s32)D_80183D4C, 0x2F0, 0x198);
-        v1 = *(u16 *)(((Unkstruct_801202A0 *)param_1)->unk68 + 0xC);
+        v1 = ((Unkstruct_801202A0 *)param_1)->unk68->unkC.u;
         ((Unkstruct_800B5BD8 *)v0)->head.unk24.b.unk27.u = 0x3C;
         ((Unkstruct_800B5BD8 *)v0)->head.unk10.w.unk12.u = v1;
         func_8012AD50((void *)param_1);

@@ -374,7 +374,7 @@ void func_801EFEA4(Unkstruct_801202A0 *a0) {
         guess_FreeActorDuringSpawn(a0);
     } else {
         guess_InitModelObject(v0, (s32)&D_801F66FC);
-        *(s16 *)(a0->unk68 + 0xC) = 0x7FFF;
+        a0->unk68->unkC.s = 0x7FFF;
         guess_SetObjectPosAndYaw((s32)a0, (s32)&D_801F04B4);
         a0->unk2.s = 1;
         a0->unk34.u = 0;
@@ -497,7 +497,7 @@ void func_801F00F8(Unkstruct_801202A0 *a0) {
     }
 
     guess_InitModelObject(v0, D_801F0640[a0->unk70.s]);
-    *(s16 *)(a0->unk68 + 0xC) = 0x7FFF;
+    a0->unk68->unkC.s = 0x7FFF;
     guess_SetObjectPosAndYaw((s32)a0, (s32)&D_801F0628[a0->unk70.s]);
     a0->unk2.s = 1;
     guess_SetObjectPosAndYaw((s32)a0, (s32)&D_801F0628[a0->unk70.s]);

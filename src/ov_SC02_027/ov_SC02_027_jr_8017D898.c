@@ -4582,7 +4582,7 @@ void func_801815E8(s32 a0)
     ((Unkstruct_801202A0 *)a0)->unk58.s = (s32)&D_8018F440 | 0x40000000 | 0x20000000;
 
     ((Unkstruct_801202A0 *)a0)->unkFE.s = ((Unkstruct_801202A0 *)a0)->unk64->unk36.u;
-    ((Unkstruct_801202A0 *)a0)->extD.kcls_19b9a1afce73.unk100 = *(u16 *)(((Unkstruct_801202A0 *)a0)->unk64->unk68 + 0xC);
+    ((Unkstruct_801202A0 *)a0)->extD.kcls_19b9a1afce73.unk100 = ((Unkstruct_801202A0 *)a0)->unk64->unk68->unkC.u;
     guess_RotTransSVWithObjMatrix(((Unkstruct_801202A0 *)a0)->unk64, ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val, (s32)&vec1);
 
     ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = vec1.unk0;

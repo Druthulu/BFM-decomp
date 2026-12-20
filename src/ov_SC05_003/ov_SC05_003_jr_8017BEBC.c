@@ -5606,7 +5606,7 @@ void func_80181C00(s32 arg0) {
             sp.unk6.s = 0x1FB;
             sp.unk8.s = ((Unkstruct_801202A0 *)arg0)->unk70.u;
             sp.unkA.s = 0;
-            sp.unkE.s = *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk68 + 0x0C);
+            sp.unkE.s = ((Unkstruct_801202A0 *)arg0)->unk68->unkC.u;
             sp.unk10 = ((Unkstruct_801202A0 *)arg0)->blkDC.w[0];
             sp.unkC.s = 0x7FFF;
             func_8012C51C(&sp, arg0);

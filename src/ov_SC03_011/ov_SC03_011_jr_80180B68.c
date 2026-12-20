@@ -3211,7 +3211,7 @@ void func_801810EC(void *a0) {
     }
     guess_InitModelObject(v0, (s32)D_8019EBA4);
     func_8001D0E8(((Unkstruct_801202A0 *)a0)->unk20.p, 0x7FFF, 0x7FFF);
-    *(s16 *)(((Unkstruct_801202A0 *)a0)->unk68 + 0xC) = 0x7FFF;
+    ((Unkstruct_801202A0 *)a0)->unk68->unkC.s = 0x7FFF;
     ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
     ((Unkstruct_801202A0 *)a0)->unk34.u = 0;
     guess_ShowObjectModel((u8 *)a0);

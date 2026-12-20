@@ -7720,7 +7720,7 @@ void func_80183564(void *arg0)
     }
 
     guess_InitModelObject(v0, (s32)D_801F9F30);
-    *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk68 + 0xC) = 0x7FFF;
+    ((Unkstruct_801202A0 *)arg0)->unk68->unkC.s = 0x7FFF;
     func_80183118(arg0);
     guess_SpawnActorNoArg(0x3C9, (s32)arg0);
 }

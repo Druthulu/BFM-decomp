@@ -3542,7 +3542,7 @@ void func_801838B4(void *arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk58.s =
             (s32)&D_801C158C[((Unkstruct_801202A0 *)arg0)->unk70.s * 0x10] | 0x40000000;
         guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_801C157C[((Unkstruct_801202A0 *)arg0)->unk70.s * 8]);
-        *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk68 + 0xC) = 0x7FFF;
+        ((Unkstruct_801202A0 *)arg0)->unk68->unkC.s = 0x7FFF;
         t = guess_GetStoryProgress();
         if ((guess_TestGameFlag(0xF6) & 0xFF) == 0 && t < 0xE6) {
             if (((Unkstruct_801202A0 *)arg0)->unk70.s == 0) {

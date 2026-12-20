@@ -4097,7 +4097,7 @@ void func_801804F8(int param_1)
         CAST_WIDTH(short, (int)prims, 0x14) = 0;
         ((Unkstruct_8001C9D0 *)prims)->head.unk10.w.unk10.u = 0;
         ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk10.w.unk12.u =
-            *(unsigned short *)(((Unkstruct_801202A0 *)param_1)->unk68 + 0xC);
+            ((Unkstruct_801202A0 *)param_1)->unk68->unkC.u;
         ((Unkstruct_8001C9D0 *)*(int *)(param_1 + 0x20))->head.unk2C.u &= ~0x10;
         ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u = *(unsigned short *)(param_1 + 0x88);
         ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u = *(unsigned short *)(param_1 + 0x8A);

@@ -6340,7 +6340,7 @@ void func_80180FF8(void *arg0) {
         func_80180B1C((s32)arg0);
     }
 
-    *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk68 + 0xC) = 0x7FFF;
+    ((Unkstruct_801202A0 *)arg0)->unk68->unkC.s = 0x7FFF;
     ((Unkstruct_801202A0 *)arg0)->unkD4.p = func_801788B8((s32)arg0, (s32)func_80181078);
 }
 

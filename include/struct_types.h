@@ -396,7 +396,7 @@ typedef struct Unkstruct_801202A0 {
     /* 0x0060 */ union { s16 s; u16 u; } unk60;
     /* 0x0062 */ u16 unk62;
     /* 0x0064 */ struct Unkstruct_801202A0 *unk64;
-    /* 0x0068 */ void *unk68;
+    /* 0x0068 */ struct S8012C658 *unk68; /* A01 (T22.c48): was void * */
     /* 0x006c */ struct Unkstruct_801202A0 *unk6C;
     /* 0x0070 */ union { u16 u; s16 s; u8 b; } unk70; /* b: byte read by kind 38 (SC01_084 func_8017EDBC, T20.c14) */
     /* 0x0072 */ u16 unk72;

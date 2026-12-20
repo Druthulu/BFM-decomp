@@ -2769,9 +2769,9 @@ L8018498C:
     return;
 L8018499C:
     ((Unkstruct_800B5BD8 *)*(s32 *)((s32)param_1 + 0xCC))->head.unk10.w.unk12.u =
-        *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk68 + 0xC);
+        ((Unkstruct_801202A0 *)param_1)->unk68->unkC.s;
     ((Unkstruct_800B5BD8 *)*(s32 *)((s32)param_1 + 0xD0))->head.unk10.w.unk12.u =
-        *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk68 + 0xC);
+        ((Unkstruct_801202A0 *)param_1)->unk68->unkC.s;
     ((Unkstruct_801202A0 *)param_1)->extD.kSC03_014_801848E4.unk100 = 0;
     v0 = guess_TestGameFlag(0xB9) & 0xFF;
     if (v0 == 0) {

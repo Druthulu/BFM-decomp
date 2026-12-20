@@ -4890,7 +4890,7 @@ void func_8017F0A4(void *arg0) {
         func_801843E0(arg0, &D_8018F1DC);
     }
 
-    *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk68 + 0xC) = 0x7FFF;
+    ((Unkstruct_801202A0 *)arg0)->unk68->unkC.s = 0x7FFF;
     t = func_801788B8((s32)arg0, (s32)func_8017F1A0);
     ((Unkstruct_801202A0 *)arg0)->unkD4.p = t;
     guess_SetObjectPosAndYaw(t, (s32)&D_8018F1DC);
@@ -4987,7 +4987,7 @@ void func_8017F2E8(void *arg0) {
     if (func_80183EE4(arg0, &D_8018F358) == 0) {
         return;
     }
-    *(short *)(((Unkstruct_801202A0 *)arg0)->unk68 + 0xC) = 0x7FFF;
+    ((Unkstruct_801202A0 *)arg0)->unk68->unkC.s = 0x7FFF;
     ((Unkstruct_801202A0 *)arg0)->unk2.s = 1;
     guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_8018F350);
     guess_ShowObjectModel((s32)arg0);
@@ -5068,7 +5068,7 @@ void func_8017F438(void *arg0) {
     }
     guess_InitModelObject(v0, (s32)&D_801CA44C);
     s2 = (s32)&(*(s32 *)&D_8018F498);
-    *(s16 *)(((Unkstruct_801202A0 *)s0)->unk68 + 0xC) = 0x7FFF;
+    ((Unkstruct_801202A0 *)s0)->unk68->unkC.s = 0x7FFF;
     guess_SetObjectPosAndYaw(s0, s2);
     if ((u32)(s1 - 0x181) < 5) {
         ((Unkstruct_801202A0 *)s0)->unk2.s = 1;
@@ -5093,7 +5093,7 @@ void func_8017F438(void *arg0) {
         guess_StartActorSequence(s0, (s32)&D_801BF388);
         ((Unkstruct_801202A0 *)s0)->unk34.u = 0;
     }
-    *(s16 *)(((Unkstruct_801202A0 *)s0)->unk68 + 0xC) = 0x7FFF;
+    ((Unkstruct_801202A0 *)s0)->unk68->unkC.s = 0x7FFF;
 }
 
 
@@ -5239,7 +5239,7 @@ void func_8017F884(int param_1)
     } else {
         guess_InitModelObject(v0, (s32)&D_801BB9B0);
         *(short *)(((Unkstruct_801202A0 *)param_1)->unk20.val + 0x12) = (short)D_8018FBE0;
-        *(short *)(((Unkstruct_801202A0 *)param_1)->unk68 + 0xC) = 0x7FFF;
+        ((Unkstruct_801202A0 *)param_1)->unk68->unkC.s = 0x7FFF;
         ((Unkstruct_801202A0 *)param_1)->unk1C.s = 2;
         ((Unkstruct_801202A0 *)param_1)->unk34.s = 0;
         ((Unkstruct_801202A0 *)param_1)->unk2.u += 1;
@@ -6105,7 +6105,7 @@ init:
     }
     guess_InitModelObject(t, (s32)&D_801BA6D4[0]);
     guess_SetObjectPosAndYaw(s0, (s32)&D_8018FE14);
-    *(s16 *)(((Unkstruct_801202A0 *)s0)->unk68 + 0xC) = 0x7FFF;
+    ((Unkstruct_801202A0 *)s0)->unk68->unkC.s = 0x7FFF;
     ((Unkstruct_801202A0 *)s0)->unk2.s = 1;
 }
 
@@ -6169,7 +6169,7 @@ void func_80180C0C(void *a0) {
         return;
     }
     guess_InitModelObject(v0, (s32)&D_801BA0BC);
-    *(s16 *)(((Unkstruct_801202A0 *)a0)->unk68 + 0xC) = 0x7FFF;
+    ((Unkstruct_801202A0 *)a0)->unk68->unkC.s = 0x7FFF;
     guess_SetObjectPosAndYaw((s32)a0, (s32)&D_8018FE24);
     ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
     ((Unkstruct_801202A0 *)a0)->unk58.s = (s32)&D_8018FE2C | 0x40000000;
@@ -6589,7 +6589,7 @@ void func_8018158C(void *arg0) {
     }
     guess_InitModelObject(v0, (s32)D_801D71F0);
     guess_StartActorSequence((s32)arg0, (s32)D_801DE0E8);
-    *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk68 + 0xC) = 0x7FFF;
+    ((Unkstruct_801202A0 *)arg0)->unk68->unkC.s = 0x7FFF;
     guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_80190018);
     ((Unkstruct_801202A0 *)arg0)->unk58.s = (s32)&D_80190008 | 0x40000000;
     ((Unkstruct_801202A0 *)arg0)->unk5C.u = 0x810;
@@ -6764,7 +6764,7 @@ void func_80181870(void *arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk58.s =
             (s32)&D_801900A0[((Unkstruct_801202A0 *)arg0)->unk70.s * 0x10] | 0x40000000;
         guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_80190090[((Unkstruct_801202A0 *)arg0)->unk70.s * 8]);
-        *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk68 + 0xC) = 0x7FFF;
+        ((Unkstruct_801202A0 *)arg0)->unk68->unkC.s = 0x7FFF;
         t = guess_GetStoryProgress();
         if ((guess_TestGameFlag(0xF6) & 0xFF) == 0 && t < 0xE6) {
             if (((Unkstruct_801202A0 *)arg0)->unk70.s == 0) {

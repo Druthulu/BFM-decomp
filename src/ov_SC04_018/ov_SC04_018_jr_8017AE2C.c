@@ -4597,7 +4597,7 @@ void func_8017ECF4(void *arg0) {
     guess_InitModelObject(((Unkstruct_801202A0 *)arg0)->unk20.p, (s32)&D_801C7A90);
     ((Unkstruct_801202A0 *)arg0)->unk2.s = 1;
     ((Unkstruct_801202A0 *)arg0)->unk34.u = 0;
-    *(short *)(((Unkstruct_801202A0 *)arg0)->unk68 + 0xC) = 0x7FFF;
+    ((Unkstruct_801202A0 *)arg0)->unk68->unkC.s = 0x7FFF;
     guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_80191074);
     guess_UpdateActorModelMatrix((s32)arg0);
     guess_ShowObjectModel((s32)arg0);

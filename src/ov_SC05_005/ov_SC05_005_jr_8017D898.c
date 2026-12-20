@@ -4830,7 +4830,7 @@ void func_80181D08(void *arg0) {
         sp.unk16 = 0x1FB;
         sp.u70 = ((Unkstruct_801202A0 *)arg0)->unk70.u;
         sp.zero1A = 0;
-        sp.unk1E = *(u16 *)(((Unkstruct_801202A0 *)arg0)->unk68 + 0xC);
+        sp.unk1E = ((Unkstruct_801202A0 *)arg0)->unk68->unkC.u;
         sp.unk20 = ((Unkstruct_801202A0 *)arg0)->blkDC.w[0];
         sp.unk1C = 0x7FFF;
         func_8012C51C(&sp, (s32)arg0);

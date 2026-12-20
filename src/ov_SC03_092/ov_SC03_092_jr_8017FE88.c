@@ -3140,7 +3140,7 @@ void func_801803F4(void *a0)
     *(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x14) = 0x400;
     ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.w.unk12.u = 0;
     ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.w.unk10.u = D_80189444[((Unkstruct_801202A0 *)a0)->unk70.s];
-    *(s16 *)(((Unkstruct_801202A0 *)a0)->unk68 + 0xC) = 0x7FFF;
+    ((Unkstruct_801202A0 *)a0)->unk68->unkC.s = 0x7FFF;
 }
 
 
@@ -3246,7 +3246,7 @@ void func_8018066C(void *a0)
     if (((Unkstruct_801202A0 *)a0)->unk70.s != 0) {
         guess_StartActorSequence((s32)a0, D_801AFB90);
     }
-    *(u16 *)(((Unkstruct_801202A0 *)a0)->unk68 + 0xC) = 0x7FFF;
+    ((Unkstruct_801202A0 *)a0)->unk68->unkC.u = 0x7FFF;
 }
 
 

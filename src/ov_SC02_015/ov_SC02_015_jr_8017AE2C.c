@@ -4030,7 +4030,7 @@ void func_8017E148(s32 param) {
     ((Unkstruct_801202A0 *)param)->unk2.s = 1;
     guess_SetObjectPosAndYaw(param, (s32)D_80181DBC);
     guess_StartActorSequence(param, (void *)D_8018B074);
-    *(u16 *)(((Unkstruct_801202A0 *)param)->unk68 + 0xC) = 0x7FFF;
+    ((Unkstruct_801202A0 *)param)->unk68->unkC.u = 0x7FFF;
 }
 
 

@@ -3261,7 +3261,7 @@ void func_801867A8(void *a0) {
             ((Unkstruct_801202A0 *)a0)->unk2.s = 2;
         }
         func_80187778((s32 *)a0, (s32)&D_801929E8);
-        *(s16 *)(((Unkstruct_801202A0 *)a0)->unk68 + 0xC) = 0x7FFF;
+        ((Unkstruct_801202A0 *)a0)->unk68->unkC.s = 0x7FFF;
         ((Unkstruct_801202A0 *)a0)->unkD4.p = func_801788B8((s32)a0, (s32)func_80186828);
     }
 }
@@ -3407,7 +3407,7 @@ void func_80186A8C(void *arg0) {
         func_80187750((s32)arg0);
         guess_StartActorSequence((s32)arg0, (s32)&D_801C3C90);
         func_8001C97C(&D_801EB318);
-        *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk68 + 0xC) = 0x7FFF;
+        ((Unkstruct_801202A0 *)arg0)->unk68->unkC.s = 0x7FFF;
         ((Unkstruct_801202A0 *)arg0)->unkD4.p = func_801788B8((s32)arg0, (s32)func_80186C54);
     }
 }
@@ -3560,7 +3560,7 @@ void func_80186DDC(void *arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk58.s =
             (s32)&D_801C050C[((Unkstruct_801202A0 *)arg0)->unk70.s * 0x10] | 0x40000000;
         guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_801C04FC[((Unkstruct_801202A0 *)arg0)->unk70.s * 8]);
-        *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk68 + 0xC) = 0x7FFF;
+        ((Unkstruct_801202A0 *)arg0)->unk68->unkC.s = 0x7FFF;
         t = guess_GetStoryProgress();
         if ((guess_TestGameFlag(0xF6) & 0xFF) == 0 && t < 0xE6) {
             if (((Unkstruct_801202A0 *)arg0)->unk70.s == 0) {

@@ -3929,7 +3929,7 @@ void func_80184054(void *arg0) {
             ((Unkstruct_801202A0 *)arg0)->unk2.s = 2;
         }
         func_801849B8((s32 *)arg0, (s32)&D_80191FD0);
-        *(short *)(((Unkstruct_801202A0 *)arg0)->unk68 + 0xC) = 0x7FFF;
+        ((Unkstruct_801202A0 *)arg0)->unk68->unkC.s = 0x7FFF;
         ((Unkstruct_801202A0 *)arg0)->unkD4.p = func_801788B8((s32)arg0, (s32)&func_801840DC);
     }
 }
@@ -4082,7 +4082,7 @@ void func_80184360(void *arg0) {
             ((Unkstruct_801202A0 *)arg0)->unk2.s = 2;
         }
         func_801849B8((s32 *)arg0, (s32)&D_80192160);
-        *(short *)(((Unkstruct_801202A0 *)arg0)->unk68 + 0xC) = 0x7FFF;
+        ((Unkstruct_801202A0 *)arg0)->unk68->unkC.s = 0x7FFF;
         ((Unkstruct_801202A0 *)arg0)->unkD4.p = func_801788B8((s32)arg0, (s32)&func_801843E0);
     }
 }

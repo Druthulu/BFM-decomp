@@ -4471,7 +4471,7 @@ void func_80182958(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
         guess_SetObjectPosAndYaw((s32)a0, (s32)&D_8018BD04);
         guess_StartActorSequence((s32)a0, (s32)&D_801D3318);
-        *(s16 *)(((Unkstruct_801202A0 *)a0)->unk68 + 0xC) = 0x7FFF;
+        ((Unkstruct_801202A0 *)a0)->unk68->unkC.s = 0x7FFF;
     }
 }
 

@@ -4663,7 +4663,7 @@ void func_8017EB30(void *a0) {
         func_80185CB8((s32)a0, 0xC, 1);
     }
 
-    *(s16 *)(((Unkstruct_801202A0 *)a0)->unk68 + 0xC) = 0x7FFF;
+    ((Unkstruct_801202A0 *)a0)->unk68->unkC.s = 0x7FFF;
     ((Unkstruct_801202A0 *)a0)->unkD4.p = func_801788B8((s32)a0, (s32)func_8017EE10);
 }
 
@@ -5067,7 +5067,7 @@ void func_8017F58C(void *a0) {
             }
             ((Unkstruct_801202A0 *)a0)->unk2.s = (flag != 0) ? 2 : 1;
             func_801849B8((s32 *)a0, (s32)&D_801912E8);
-            *(s16 *)(((Unkstruct_801202A0 *)a0)->unk68 + 0xC) = 0x7FFF;
+            ((Unkstruct_801202A0 *)a0)->unk68->unkC.s = 0x7FFF;
             ((Unkstruct_801202A0 *)a0)->unkD4.p = func_801788B8((s32)a0, (s32)&func_8017F650);
         }
     }
