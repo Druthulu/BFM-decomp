@@ -732,7 +732,7 @@ extern void func_80015F04(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 a
 extern void func_8013AA24(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1);
 extern void func_8013A530(Cursor_8013A9B4 *param_1);
 extern s32 func_8013A8BC(void);
-extern void func_8013A9B4(s32 a0, s32 a1);
+extern void func_8013A9B4(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1);
 extern void func_8013AD38(void *a0, s32 a1, void *a2, void *a3);
 extern void func_8013B204(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1);
 extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
