@@ -558,7 +558,7 @@ extern s32 func_8014CCB4(void);
 extern s32 func_8014CC28(s32 a0);
 extern s32 func_8014CD0C(Unkstruct_80126B58 *a0);
 extern s32 func_8014CF04(s32 a0, s32 a1, Vec3s *a2);
-extern int func_8014CD80(s32 a0, void *a1, void *a2);
+extern int func_8014CD80(Unkstruct_80126B58 *param_1, unsigned short *param_2, unsigned short *param_3);
 extern s32 func_8014D0A4(s32 a0);
 extern s32 func_8014D2A0(s32 a0, void *a1, void *a2);
 extern s32 func_8014D12C(s32 a0, void *a1, void *a2);
@@ -2088,7 +2088,7 @@ extern M2C_UNK D_8018EDC0;
 
 
 
-extern void func_8016BFD0(s32 a0, struct packed_word *a1, struct packed_word *a2, s32 a3, void *a4);
+extern void func_8016BFD0(Unkstruct_8011D030 *a0, struct packed_word *a1, struct packed_word *a2, s32 a3, void *a4);
 extern s32 D_8018ED48;
 
 #include "../shared/ov/func_8016BFA8__8fca9ba6.h"

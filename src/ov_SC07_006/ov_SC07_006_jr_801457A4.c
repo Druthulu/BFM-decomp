@@ -638,7 +638,7 @@ extern void func_8013A448(Cursor_8013A9B4 *a0);
 extern void func_8013A4C4(struct S8013A4C4 *a0);
 extern void func_80015D4C(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 arg6, u16 arg7, u16 arg8);
 extern void func_80015F04(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 arg6, u16 arg7, u16 arg8);
-extern void func_8013AA24(s32 a0, Cursor_8013A9B4 *a1);
+extern void func_8013AA24(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1);
 extern void func_8013A530(Cursor_8013A9B4 *param_1);
 extern void func_8013A860(void);
 extern s32 func_8013A8BC(void);
@@ -2747,7 +2747,7 @@ extern s32 func_8014CD0C(u8 *a0);
 
 /* de-macroized: per-overlay-local decl for func_8014CF04 (byte-true sig); do NOT re-macroize */
     extern s32 func_8014CF04(s32, void*, void*);
-    extern int func_8014CD80(s32 a0, u16 *a1, u16 *a2);
+    extern int func_8014CD80(Unkstruct_80126B58 *param_1, unsigned short *param_2, unsigned short *param_3);
     s32 func_8014CD0C(u8 *a0) {
         s32 r;
         u16 sp10[3];
