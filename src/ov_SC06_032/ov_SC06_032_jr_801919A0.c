@@ -3774,7 +3774,7 @@ void func_8019303C(s32 arg0)
         b = b - 1;
         ((Unkstruct_801202A0 *)arg0)->unkC2.u = b;
         if ((b & 0xFF) == 0) {
-            ((Unkstruct_801202A0 *)arg0)->unk5E.u = 0;
+            ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5E.u = 0;
         }
     }
     D_801CC89C[((Unkstruct_801202A0 *)arg0)->unk2.u]();

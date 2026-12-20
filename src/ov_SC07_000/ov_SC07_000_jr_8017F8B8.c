@@ -3037,7 +3037,7 @@ void func_8017FEEC(void *a0)
 
     ((Unkstruct_801202A0 *)a0)->unkFE.s = *(u16 *)((u8 *)&D_801865D8 + (((Unkstruct_801202A0 *)a0)->unk70.s << 3)) & 0xFF00;
     t = *(u16 *)((u8 *)&D_801865D8 + (((Unkstruct_801202A0 *)a0)->unk70.s << 3)) & 0x7;
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8C00;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8C00;
     ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = 0;
     ((Unkstruct_801202A0 *)a0)->extD.kcls_e0c08fca20f2.unk102 = t;
     ((Unkstruct_801202A0 *)a0)->unk58.s = ((s32)((u8 *)&D_801866C8 + (t << 4))) | 0x40000000;

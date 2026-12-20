@@ -3144,11 +3144,11 @@ void aF80185EEC(s32 a0) {
 
 void func_80185F20(void *a0) {
     if (((Unkstruct_801202A0 *)a0)->unk2.u != 4) {
-        ((Unkstruct_801202A0 *)a0)->unk5C.s = 0x800;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = 0x800;
     } else if (((Unkstruct_801202A0 *)a0)->unkCC.val != 1) {
-        ((Unkstruct_801202A0 *)a0)->unk5C.s = 0;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = 0;
     } else {
-        ((Unkstruct_801202A0 *)a0)->unk5C.s = 0x800;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = 0x800;
     }
 }
 
@@ -3246,7 +3246,7 @@ void func_8018613C(void *a0)
 
     s0 = s4;
     if (s1 == 0x7FFF) {
-        ((Unkstruct_8018613C *)s2)->unk5C.s = 0;
+        ((Unkstruct_8018613C *)s2)->unk5C.h.unk5C.s = 0;
     } else {
         ((Unkstruct_8018613C *)s2)->unk4.val = ((Unkstruct_8018613C_2 *)s0)->unk4.val;
         ((Unkstruct_8018613C *)s2)->unk8.val = ((Unkstruct_8018613C_2 *)s0)->unk8.val;
@@ -3259,7 +3259,7 @@ void func_8018613C(void *a0)
         a0p = *(u8 **)(s2 + 0x20);
         ((Unkstruct_8018613C_3 *)a0p)->head.unk10.w.unk12.u = ((Unkstruct_8018613C_3 *)a0p)->head.unk10.w.unk12.u - ((Unkstruct_8018613C_2 *)s0)->unkFE.u;
 
-        ((Unkstruct_8018613C *)s2)->unk5C.s = 0x800;
+        ((Unkstruct_8018613C *)s2)->unk5C.h.unk5C.s = 0x800;
     }
 }
 

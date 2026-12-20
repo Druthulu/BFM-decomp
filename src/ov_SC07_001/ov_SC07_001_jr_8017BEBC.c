@@ -4442,14 +4442,14 @@ void func_80180A2C(void *a0) {
         if (v1 == v0) {
             ((Unkstruct_801202A0 *)a0)->unk58.s = (s32)&D_801854F8 | 0x10000000 | 0x40000000;
             v0_2 = ((Unkstruct_801202A0 *)a0)->unk2.u;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x800;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x800;
             ((Unkstruct_801202A0 *)a0)->unkC.val = 0;
             ((Unkstruct_801202A0 *)a0)->unk8.val = 0;
             ((Unkstruct_801202A0 *)a0)->unk4.val = 0;
             ((Unkstruct_801202A0 *)a0)->unk2.u = v0_2 + 2;
         } else {
             ((Unkstruct_801202A0 *)a0)->unk58.s = ((v1 * 16) + (s32)&D_80185478) | 0x50000000;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = 0xC00;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0xC00;
             ((Unkstruct_801202A0 *)a0)->unk75 = 2;
             ((Unkstruct_801202A0 *)a0)->unk1C.s = rand();
             ((Unkstruct_801202A0 *)a0)->unk2.u = ((Unkstruct_801202A0 *)a0)->unk2.u + 1;
@@ -4493,7 +4493,7 @@ void func_80180B90(void *a0) {
     } else {
         guess_InitModelObject(v0, (s32)&D_8019E510);
         ((Unkstruct_801202A0 *)a0)->unk58.s = (s32)&D_801853EC | 0x40000000;
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = 0xC00;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0xC00;
         CAST_ALIAS(s16, (u8 *)a0, 0xA) = -0x1100;
         CAST_ALIAS(s16, (u8 *)a0, 0xE) = -0x240;
         ((Unkstruct_801202A0 *)a0)->unk14.val = 0x60000;

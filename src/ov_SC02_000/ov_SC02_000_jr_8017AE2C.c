@@ -4287,7 +4287,7 @@ void func_8017E5AC(int param_1)
     L_default:
         CAST_WIDTH(s16, param_1, 0xe4) = 0x1e;
         CAST_WIDTH(s16, param_1, 0x5e) = 0;
-        ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0xaa10;
+        ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0xaa10;
         guess_UpdateActorModelMatrix(param_1);
         guess_ClearVelocityAndSetGravity(param_1);
         guess_SetLocalVelocity(param_1, D_8018E68C);
@@ -4348,7 +4348,7 @@ void func_8017E6D8(int param_1)
         L_defA:
             CAST_WIDTH(s16, param_1, 0xe4) = 0x1e;
             CAST_WIDTH(s16, param_1, 0x5e) = 0;
-            ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0xaa10;
+            ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0xaa10;
             guess_UpdateActorModelMatrix(param_1);
             guess_ClearVelocityAndSetGravity(param_1);
             guess_SetLocalVelocity(param_1, D_8018E68C);
@@ -4387,7 +4387,7 @@ void func_8017E6D8(int param_1)
         L_defB:
             CAST_WIDTH(s16, param_1, 0xe4) = 0x1e;
             CAST_WIDTH(s16, param_1, 0x5e) = 0;
-            ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0xaa10;
+            ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0xaa10;
             guess_UpdateActorModelMatrix(param_1);
             guess_ClearVelocityAndSetGravity(param_1);
             guess_SetLocalVelocity(param_1, D_8018E68C);

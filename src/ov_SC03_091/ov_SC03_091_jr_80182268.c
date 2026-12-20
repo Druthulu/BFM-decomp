@@ -3152,7 +3152,7 @@ void func_80182D9C(s32 param_1) {
             guess_FreeActorDuringSpawn((void *)param_1);
         } else {
             func_8001C2C4(iVar1);
-            ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0x40;
+            ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0x40;
             ((Unkstruct_801202A0 *)param_1)->unk75 = 4;
             ((Unkstruct_801202A0 *)param_1)->unk2.s = CAST_SIGN(u16, param_1, 2) + 1;
             ((Unkstruct_801202A0 *)param_1)->unk58.s = (s32)&D_80190758 + (((Unkstruct_801202A0 *)param_1)->unk70.s * 0x10);

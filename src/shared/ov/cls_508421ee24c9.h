@@ -4,8 +4,8 @@
 void SHARED_FN(Unkstruct_801202A0 *arg0) {
         RenderHead *var_v1;
         arg0->unkC1.s = 0;
-        arg0->unk5E.s = 0;
-        arg0->unk5C.s = 0;
+        arg0->unk5C.h.unk5E.s = 0;
+        arg0->unk5C.h.unk5C.s = 0;
         arg0->extD.kSC04_008_8017E628.unk102 = 3;
         var_v1 = arg0->unk20.h;
         var_v1->unk2C.s |= 0x10;

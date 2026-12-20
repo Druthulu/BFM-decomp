@@ -2731,7 +2731,7 @@ extern unsigned char D_801A6F44;
 extern unsigned char D_8018E6EC;
 
 void func_8017FD80(int param_1) {
-    ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0;
+    ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0;
     ((Unkstruct_801202A0 *)param_1)->unk2.s = 6;
     guess_StartActorSequence(param_1, ((unsigned char *)&D_801A6F44));
     guess_UpdateActorModelMatrix(param_1);
@@ -2760,7 +2760,7 @@ extern unsigned char D_8018E6F8;
 void func_8017FDE8(int param_1)
 {
     *(unsigned char *)(param_1 + 0xc1) = 7;
-    ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0;
+    ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0;
     ((Unkstruct_801202A0 *)param_1)->unk2.s = 6;
     guess_StartActorSequence(param_1, &D_801A6F44);
     guess_UpdateActorModelMatrix(param_1);
@@ -2790,9 +2790,9 @@ extern unsigned char D_8018E704;
 
 void func_8017FE68(int param_1)
 {
-    ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0;
+    ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0;
     ((Unkstruct_801202A0 *)param_1)->unk76.s = 0;
-    ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0;
+    ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0;
     ((Unkstruct_801202A0 *)param_1)->unk2.s = 6;
     guess_StartActorSequence(param_1, &D_801A6F44);
     guess_UpdateActorModelMatrix(param_1);
@@ -3167,7 +3167,7 @@ lab_ab0:
             ((Unkstruct_801202A0 *)arg0)->unk2.s = 0xb;
             ((Unkstruct_801202A0 *)arg0)->unk34.u = 0;
             CAST_WIDTH(s16, arg0, 0x5e) = 0;
-            ((Unkstruct_801202A0 *)arg0)->unk5C.u = 0xaa10;
+            ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u = 0xaa10;
             guess_StartActorSequence(arg0, &D_801A6344);
             CAST_WIDTH(u8, arg0, 0x102) = 0;
         }

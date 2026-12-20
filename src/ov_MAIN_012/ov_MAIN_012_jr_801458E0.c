@@ -2965,7 +2965,7 @@ a0v = a0;
   {
     goto fail;
   }
-  if ((ent->unk5C.u & 0x1000) == 0)
+  if ((ent->unk5C.h.unk5C.u & 0x1000) == 0)
   {
     goto fail;
   }
@@ -3013,7 +3013,7 @@ a0v = a0;
       {
         continue;
       }
-      if (p->unk5C.u == 0)
+      if (p->unk5C.h.unk5C.u == 0)
       {
         continue;
       }
@@ -3050,7 +3050,7 @@ a0v = a0;
       {
         continue;
       }
-      if (p->unk5C.u == 0)
+      if (p->unk5C.h.unk5C.u == 0)
       {
         continue;
       }
@@ -3400,7 +3400,7 @@ void func_801506A4(s32 arg0, Unkstruct_801202A0 *arg1) {
     int mode;
 
     mode = arg1->unk0;
-    arg1->unk5C.u |= 1;
+    arg1->unk5C.h.unk5C.u |= 1;
     switch (mode) {
     case 0x31:
         ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);

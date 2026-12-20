@@ -301,7 +301,7 @@ void *arg0;
     best = 0x7FFFFFFF;
     for (i = 0; i < 0x60; i++) {
         p = &guess_g_ObjectTable[i * 0x10C];
-        if ((((Unkstruct_801202A0 *)p)->unk0 != 0) && ((((Unkstruct_801202A0 *)p)->unk5C.u & 0x80) != 0)) {
+        if ((((Unkstruct_801202A0 *)p)->unk0 != 0) && ((((Unkstruct_801202A0 *)p)->unk5C.h.unk5C.u & 0x80) != 0)) {
             t = (s16)func_80013328((s32)arg0 + 4, (s32)p + 4);
             if (t < best) {
                 best = t;
@@ -454,7 +454,7 @@ void func_8017F8F8(void *param_1) {
 
     ((Unkstruct_801202A0 *)param_1)->unk2.s = 1;
     ((Unkstruct_801202A0 *)param_1)->unk34.u = 0;
-    ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0xAA10;
+    ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0xAA10;
     ((Unkstruct_801202A0 *)param_1)->unk1C.s = (rand() & 0x1F) + 0x24;
 
     target = (void *)((s32)param_1 + 0x88);

@@ -4,13 +4,13 @@
 void SHARED_FN(s32 a0) {
     Unkstruct_801202A0 *s0 = a0;
     u16 v0 = s0->extD.kSC03_099_80181474.unk100;
-    u16 v1 = s0->unk60.u;
+    u16 v1 = s0->unk5C.h.unk60.u;
 
     v0 |= 0x8000;
     v1 <<= 2;
 
     s0->extD.kSC03_099_80181474.unk100 = v0;
-    s0->unk60.u = v1;
+    s0->unk5C.h.unk60.u = v1;
     KR_AS(void, func_80131B14)();
 
     s0->unkC2.u = 0;

@@ -3700,7 +3700,7 @@ void func_801932EC(void *arg0) {
     if (((Unkstruct_801202A0 *)arg0)->unkC2.u != 0) {
         ((Unkstruct_801202A0 *)arg0)->unkC2.u -= 1;
         if ((((Unkstruct_801202A0 *)arg0)->unkC2.u & 0xFF) == 0) {
-            ((Unkstruct_801202A0 *)arg0)->unk5E.u = 0;
+            ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5E.u = 0;
         }
     }
     D_801D12C8[((Unkstruct_801202A0 *)arg0)->unk2.u]();

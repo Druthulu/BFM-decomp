@@ -15,5 +15,5 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     q->head.unk18.w.unk1A.u = 0x1000;
     q->head.unk18.w.unk18.u = 0x1000;
     a0->unk76.u = 0x1E0;
-    a0->unk5C.u = 0x8810;
+    a0->unk5C.h.unk5C.u = 0x8810;
 }

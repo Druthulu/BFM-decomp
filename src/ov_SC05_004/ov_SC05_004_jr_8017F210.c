@@ -3632,7 +3632,7 @@ void func_801809C4(s32 a0)
     u16 pos[4];
     u16 t0, t1, t2;
 
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0xA810;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0xA810;
     ((Unkstruct_801202A0 *)a0)->unk2.s = ((Unkstruct_801202A0 *)a0)->unk34.u;
 
     t0 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;

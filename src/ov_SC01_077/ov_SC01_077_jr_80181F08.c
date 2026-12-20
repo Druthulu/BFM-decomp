@@ -3091,7 +3091,7 @@ void func_80181F08(s32 arg0)
     extern St801D9204 D_801D9204;
     St801D9204 local = D_801D9204;
 
-    if (((Unkstruct_801202A0 *)arg0)->unk5E.b == 5) {
+    if (((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5E.b == 5) {
         guess_StartPadVibration(&D_80062BDC);
     }
     if (CAST_WIDTH(u16, arg0, 0x5E) == 0x1F) {
@@ -3101,13 +3101,13 @@ void func_80181F08(s32 arg0)
     ((Unkstruct_801202A0 *)arg0)->unkC1.s = 0;
     func_8012E9C0(arg0);
     ((Unkstruct_801202A0 *)arg0)->unk76.s = CAST_SIGN(u16, arg0, 0x76) - CAST_SIGN(u16, arg0, 0x60);
-    ((Unkstruct_801202A0 *)arg0)->unk5C.u &= 0xFFFE;
-    ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk10.w.unk12.u = (((Unkstruct_801202A0 *)arg0)->unk62 + 0x800) & 0xFFF;
+    ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u &= 0xFFFE;
+    ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk10.w.unk12.u = (((Unkstruct_801202A0 *)arg0)->unk5C.h.unk62 + 0x800) & 0xFFF;
     guess_UpdateActorModelMatrix(arg0);
     guess_ClearVelocityAndSetGravity(arg0);
     ((Unkstruct_801202A0 *)arg0)->unk2.s = 3;
     guess_SpawnActorType1C(arg0, 0);
-    switch (((Unkstruct_801202A0 *)arg0)->unk5E.b) {
+    switch (((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5E.b) {
     case 13:
         func_80182254(arg0);
         return;

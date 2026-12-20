@@ -5265,7 +5265,7 @@ void func_80186530(s32 self)
         }
         ((Unkstruct_801202A0 *)self)->unkFE.s = 1;
         *(s32 *)(((Unkstruct_801202A0 *)self)->unk20.p + 4) |= 0x80000000;
-        ((Unkstruct_801202A0 *)self)->unk5C.u = 0;
+        ((Unkstruct_801202A0 *)self)->unk5C.h.unk5C.u = 0;
         if (func_8012BD14(self) < 0x901) {
             ((void (*)(void *, s32))func_8016EDEC)(func_801827C0, 0x1000000);
             D_801270D4 = 1;
@@ -5278,7 +5278,7 @@ void func_80186530(s32 self)
             guess_RequestSound(0x4C7, 0);
         }
         ((Unkstruct_801202A0 *)self)->unkFE.s = 0;
-        ((Unkstruct_801202A0 *)self)->unk5C.u = 0x800;
+        ((Unkstruct_801202A0 *)self)->unk5C.h.unk5C.u = 0x800;
         *(s32 *)(((Unkstruct_801202A0 *)self)->unk20.p + 4) &= 0x7FFFFFFF;
     }
     v0 = *(s32 *)(((Unkstruct_801202A0 *)self)->unk20.p + 4);

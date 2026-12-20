@@ -5,7 +5,7 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0) {
     s32 ret;
     ret = 0xA810;
     do { a0->unkC1.u = 0; } while (0);
-    a0->unk5E.u = 0;
-    a0->unk5C.u = ret;
+    a0->unk5C.h.unk5E.u = 0;
+    a0->unk5C.h.unk5C.u = ret;
     return ret;
 }

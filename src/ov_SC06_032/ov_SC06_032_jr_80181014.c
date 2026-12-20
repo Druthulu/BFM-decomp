@@ -2903,7 +2903,7 @@ void func_80181014(s32 a0) {
         {
             u16 t = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 2);
             CAST_WIDTH(u16, a0, 0x5E) = 0;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = t;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = t;
         }
         if (CAST_SIGN(u16, a0, 2) == 0xD) {
             return;
@@ -3010,7 +3010,7 @@ extern void func_80183DA4(s32 a0, s32 a1);
 
 void func_80181638(s32 a0) {
     s32 s0 = a0;
-    ((Unkstruct_801202A0 *)s0)->unk5C.u = 0;
+    ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u = 0;
     guess_HideObjectModel(s0);
     ((Unkstruct_801202A0 *)s0)->unk1C.s = 0xA;
     func_80183DA4(s0, (CAST_SIGN(u16, s0, 0x70) & 0xF) + 2);
@@ -3224,9 +3224,9 @@ void func_80181B24(Unkstruct_801202A0 *a0, s32 a1)
     V8_80181B24 sp18;
     V8_80181B24 sp20;
 
-    sp10.unk0.v1.unk0 = a0->unk3A.u;
-    sp10.unk0.v1.unk2 = a0->unk3E.u;
-    sp10.unk0.v1.unk4 = a0->unk42.u;
+    sp10.unk0.v1.unk0 = a0->unk38.h.unk3A.u;
+    sp10.unk0.v1.unk2 = a0->unk38.h.unk3E.u;
+    sp10.unk0.v1.unk4 = a0->unk38.h.unk42.u;
     sp18 = sp10;
     sp18.unk0.v1.unk0 += *(u16 *)(a1 + 0x0);
     sp18.unk0.v1.unk2 += *(u16 *)(a1 + 0x2);
@@ -3236,9 +3236,9 @@ void func_80181B24(Unkstruct_801202A0 *a0, s32 a1)
     sp18.unk0.v1.unk0 -= *(u16 *)(a1 + 0x0);
     sp18.unk0.v1.unk2 -= *(u16 *)(a1 + 0x2);
     sp18.unk0.v1.unk4 -= *(u16 *)(a1 + 0x4);
-    a0->unk3A.u = sp18.unk0.v1.unk0;
-    a0->unk3E.u = sp18.unk0.v1.unk2;
-    a0->unk42.u = sp18.unk0.v1.unk4;
+    a0->unk38.h.unk3A.u = sp18.unk0.v1.unk0;
+    a0->unk38.h.unk3E.u = sp18.unk0.v1.unk2;
+    a0->unk38.h.unk42.u = sp18.unk0.v1.unk4;
     a0->unk4.i.hi = sp18.unk0.v1.unk0;
     a0->unk8.i.hi = sp18.unk0.v1.unk2;
     a0->unkC.i.hi = sp18.unk0.v1.unk4;
@@ -3304,7 +3304,7 @@ void func_80181D1C(s32 param_1) {
     CAST_WIDTH(s16, param_1, 0x5e) = 0;
     ((Unkstruct_801202A0 *)param_1)->extE.kSC06_018_80183A00.unkAE.s = CAST_SIGN(u16, param_1, 0xae) & 0xfffe;
     ((Unkstruct_801202A0 *)param_1)->unkC4 = CAST_SIGN(u32, param_1, 0xc4) & 0xfffffffb;
-    ((Unkstruct_801202A0 *)param_1)->unk5C.u = uVar1;
+    ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = uVar1;
 }
 
 
@@ -3475,9 +3475,9 @@ void func_801820C4(s32 a0) {
                     v18[0] += sp20[0];
                     v18[2] += sp20[0] >> 16;
                     v18[1] = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
-                    v10[0] = ((Unkstruct_801202A0 *)a0)->unk3A.u;
-                    v10[1] = ((Unkstruct_801202A0 *)a0)->unk3E.u;
-                    v10[2] = ((Unkstruct_801202A0 *)a0)->unk42.u;
+                    v10[0] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A.u;
+                    v10[1] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3E.u;
+                    v10[2] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk42.u;
                     if ((func_8012CEB0(v10, v18, 0) & 0x2000) == 0) {
                         func_8012ADE4((u8 *)a0);
                         return;

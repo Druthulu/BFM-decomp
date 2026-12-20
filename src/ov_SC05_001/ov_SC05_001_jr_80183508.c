@@ -3108,8 +3108,8 @@ void func_80183BB0(s32 param_1)
     func_80184430((s32 *)param_1);
     switch (CAST_WIDTH(u16, param_1, 0x5e)) {
     case 1:
-        if (((Unkstruct_801202A0 *)param_1)->unk60.s == 0) {
-            ((Unkstruct_801202A0 *)param_1)->unk76.s = CAST_SIGN(u16, param_1, 0x76) - ((Unkstruct_801202A0 *)param_1)->unk60.s;
+        if (((Unkstruct_801202A0 *)param_1)->unk5C.h.unk60.s == 0) {
+            ((Unkstruct_801202A0 *)param_1)->unk76.s = CAST_SIGN(u16, param_1, 0x76) - ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk60.s;
             if ((s32)(CAST_SIGN(u16, param_1, 0x76) << 16) <= 0) {
                 func_80131E00(param_1, 0xe);
             }
@@ -3557,7 +3557,7 @@ void func_80184494(void *a0) {
     ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
     ptr = (void *)((Unkstruct_801202A0 *)a0)->unk78;
     val = *(u16 *)(ptr + 2);
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = val;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = val;
     ((void (*)(s32, void *))guess_StartActorSequence)((s32)a0, D_80185D94);
     guess_SnapActorToGround((u8 *)a0);
 }
@@ -3612,7 +3612,7 @@ void func_80184580(s32 a0) {
             ((Unkstruct_801202A0 *)s0)->unk2.s = 8;
             ((Unkstruct_801202A0 *)s0)->unkC1.s = 0;
             CAST_WIDTH(u16, s0, 0x5E) = 0;
-            ((Unkstruct_801202A0 *)s0)->unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)s0)->unk78 + 2);
+            ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)s0)->unk78 + 2);
             guess_HideObjectModel((u8 *)a0);
             ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk88.u;
             ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk8A.u;
@@ -3880,11 +3880,11 @@ void func_80184CA0(s32 arg0) {
     if (((Unkstruct_801202A0 *)arg0)->unk10A.s == CAST_SIGN(s16, p, 0x36) && ((Unkstruct_801202A0 *)p)->unk76.s > 0) {
         if (((Unkstruct_801202A0 *)arg0)->unk1C.s == (((Unkstruct_801202A0 *)arg0)->unk1C.s / 0x30) * 0x30 &&
             CAST_SIGN(u8, p, 0xC1) == 0) {
-            ((Unkstruct_801202A0 *)p)->unk60.s = 0xA;
-            ((Unkstruct_801202A0 *)p)->unk5C.u |= 1;
+            ((Unkstruct_801202A0 *)p)->unk5C.h.unk60.s = 0xA;
+            ((Unkstruct_801202A0 *)p)->unk5C.h.unk5C.u |= 1;
             v = ((RenderHead *)*(s32 *)(p + 0x20))->unk10.w.unk12.u;
             CAST_WIDTH(s16, p, 0x5E) = 1;
-            ((Unkstruct_801202A0 *)p)->unk62 = v + 0x800;
+            ((Unkstruct_801202A0 *)p)->unk5C.h.unk62 = v + 0x800;
             ((Unkstruct_801202A0 *)p)->unk7C.w.unk7C = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u;
             ((Unkstruct_801202A0 *)p)->unk7C.w.unk7E = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u;
             ((Unkstruct_801202A0 *)p)->unk7C.w.unk80 = ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u;
@@ -4347,7 +4347,7 @@ void func_801857F4(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk2.s = 2;
         ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x20;
         ((void (*)(s32, void *))guess_StartActorSequence)((s32)a0, D_801B2E90);
-        ((Unkstruct_801202A0 *)a0)->unk5C.s = 0;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = 0;
         guess_RequestSound(0x5BF, 0);
     } else if (mode == 2) {
         ((Unkstruct_801202A0 *)a0)->unk2.s = 2;

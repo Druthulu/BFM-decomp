@@ -17,7 +17,7 @@ void func_8012F968(Unkstruct_801202A0 *param_1) {
         sp.b = iVar3->unk60;
         sp.c = iVar3->unk64;
         iVar2 = param_1->unk20.h;
-        param_1->unk5C.s = 0;
+        param_1->unk5C.h.unk5C.s = 0;
         param_1->unk50.w.unk54.s = 0;
         param_1->unk50.w.unk52.s = 0;
         param_1->unk50.w.unk50.s = 0;

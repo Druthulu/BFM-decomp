@@ -3362,7 +3362,7 @@ void func_80184700(s32 arg0) {
     if ((u32)guess_GetStoryProgress() >= 0x460) {
         guess_UpdateActorModelMatrix(arg0);
         *(s32 *)(((Unkstruct_801202A0 *)arg0)->unk20.p + 0x4) |= 0x80000000;
-        ((Unkstruct_801202A0 *)arg0)->unk5C.u = 0;
+        ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u = 0;
         return;
     }
     func_80143970(arg0);
@@ -5246,7 +5246,7 @@ void func_80186A1C(void *a0) {
  * Declarations: guess_AllocModelObject / guess_FreeActorDuringSpawn / guess_InitModelObject are already
  * file-scope in this TU with these EXACT signatures (grepped), so re-declared
  * identically here (law 2). func_80132EF4 is declared identically across many
- * sibling TUs (extern s32 func_80132EF4(s32 a0, s32 a1);) though not yet in
+ * sibling TUs (extern s32 func_80132EF4(void *a0, s32 a1);) though not yet in
  * THIS TU — adopting that convention. func_80186C20 is defined later in this
  * same TU (INCLUDE_ASM) with no separate prototype anywhere else, so this is
  * a fresh forward declaration by access shape (one pointer arg, no return
@@ -5411,7 +5411,7 @@ void func_80186D10(void *a0)
         ((Unkstruct_801202A0 *)a0)->extD.kSC03_024_80186A1C.unk100 = 1;
     }
 
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8400;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8400;
     ((Unkstruct_801202A0 *)a0)->unk75 = 2;
 
     {

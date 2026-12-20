@@ -7,7 +7,7 @@ void func_801308DC(Unkstruct_801202A0 *a0) {
     if ((a0->unkB4.s & 0x8000) != 0) {
         a0->unk1C.s = 0x10;
         a0->unkAA = 0;
-        a0->unk5C.s = 0;
+        a0->unk5C.h.unk5C.s = 0;
         a0->unk98.s = 0;
         a0->unk20.h->unk18.w.unk18.s = 0x400;
         a0->unk20.h->unk18.w.unk1C.s = 0x400;

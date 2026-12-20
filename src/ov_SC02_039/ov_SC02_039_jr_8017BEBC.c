@@ -3336,7 +3336,7 @@ void func_8017DE84(void *a0)
         func_8001C1E4(((Unkstruct_801202A0 *)s0)->unk20.p, *(s32 *)(v0 + 0x20));
         ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u = 0x90;
         ((Unkstruct_801202A0 *)s0)->unk58.s = (s32)D_8019B57C | 0x40000000;
-        ((Unkstruct_801202A0 *)s0)->unk5C.u = 0x4400;
+        ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u = 0x4400;
         ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u = 0;
         ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u = 0;
         ((Unkstruct_801202A0 *)s0)->unk75 = 4;
@@ -3900,7 +3900,7 @@ void func_8017EA20(s32 param_1) {
     {
         s32 r = rand();
         ((Unkstruct_801202A0 *)param_1)->unk58.s = ((u32)D_8019B624 | 0x20000000) | 0x40000000;
-        ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0xC000;
+        ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0xC000;
         ((Unkstruct_801202A0 *)param_1)->unk75 = 0;
         ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u - (r & 0x1F);
     }

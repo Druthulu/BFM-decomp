@@ -3863,7 +3863,7 @@ void func_80180304(s32 arg0) {
 
     ((Unkstruct_801202A0 *)s0)->unkC1.s = 0;
     CAST_WIDTH(s16, s0, 0x5E) = 0;
-    ((Unkstruct_801202A0 *)s0)->unk5C.u = 0x800;
+    ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u = 0x800;
     *(CVECTOR *)&D_801AAAE0 = *(CVECTOR *)&D_801A94BC;
     KR_AS(void, func_801818DC)();
     func_801819A0((s32)&sp10, 0x1000, 0);
@@ -4132,7 +4132,7 @@ void func_801808F0(s32 arg0) {
     }
     func_8001C2C4(ret);
     ((Unkstruct_801202A0 *)s0)->unk58.s = 0x40000000 | (u32)&D_8019AF34;
-    ((Unkstruct_801202A0 *)s0)->unk5C.u = 0x800;
+    ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u = 0x800;
     ((Unkstruct_801202A0 *)s0)->unk72 |= 0x1000;
     D_8019AEE8 = ((Unkstruct_801202A0 *)s0)->blkDC.f.unkDC.val;
     func_8012AD50((void *)s0);

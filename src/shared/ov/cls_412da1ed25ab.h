@@ -3,5 +3,5 @@
  * rank 2 src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c:4495 rejected by type_census --check */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
         a0->unk1C.s = 6;
-        a0->unk5C.s = 0;
+        a0->unk5C.h.unk5C.s = 0;
     }

@@ -3182,7 +3182,7 @@ void func_80181BE4(s32 p)
     case 2:
     default:
     reset:
-        ((Unkstruct_801202A0 *)p)->unk5C.u = 0xAA10;
+        ((Unkstruct_801202A0 *)p)->unk5C.h.unk5C.u = 0xAA10;
         ((Unkstruct_801202A0 *)p)->unk2.s = 1;
         ((Unkstruct_801202A0 *)p)->unk34.u = 2;
         CAST_WIDTH(s16, p, 0x5E) = 0;

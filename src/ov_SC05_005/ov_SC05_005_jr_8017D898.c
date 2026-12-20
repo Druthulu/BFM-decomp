@@ -3123,7 +3123,7 @@ void func_8017F1F8(s32 arg0) {
     } else {
         guess_InitModelObject(v0, 0);
         ((Unkstruct_801202A0 *)arg0)->unk2.s = 1;
-        ((Unkstruct_801202A0 *)arg0)->unk5C.s = 0x20;
+        ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.s = 0x20;
         ((Unkstruct_801202A0 *)arg0)->unk58.s = (u32)&D_801860B0 | 0x40000000;
         *(s16*)((u8*)(((Unkstruct_801202A0 *)arg0)->unk20.val) + 0x12) = ((Unkstruct_801202A0 *)arg0)->unkFC.u;
     }
@@ -3886,7 +3886,7 @@ void func_801804C0(s32 param_1) {
     s0 = param_1;
 
     v0 = (s32)((Unkstruct_801202A0 *)s0)->unk78;
-    v1 = ((Unkstruct_801202A0 *)s0)->unk60.s;
+    v1 = ((Unkstruct_801202A0 *)s0)->unk5C.h.unk60.s;
     v0 = *(s16 *)(v0 + 0x30);
     a2 = v1 * v0;
     v0 = a2 >> 12;
@@ -3898,10 +3898,10 @@ void func_801804C0(s32 param_1) {
     v0 = CAST_SIGN(u16, s0, 0x76) - v1;
     ((Unkstruct_801202A0 *)s0)->unk76.s = v0;
 
-    v0 = ((Unkstruct_801202A0 *)s0)->unk5C.u & 0xFFFE;
-    ((Unkstruct_801202A0 *)s0)->unk5C.u = v0;
+    v0 = ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u & 0xFFFE;
+    ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u = v0;
     if (((Unkstruct_801202A0 *)s0)->unk76.s <= 0) {
-        ((Unkstruct_801202A0 *)s0)->unk5C.u = 0;
+        ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u = 0;
     }
 
     v1 = CAST_SIGN(u16, s0, 0x70);
@@ -3909,7 +3909,7 @@ void func_801804C0(s32 param_1) {
         if ((v1 & 0xE000) != 0) {
             goto label_468;
         }
-        v0 = ((Unkstruct_801202A0 *)s0)->unk62;
+        v0 = ((Unkstruct_801202A0 *)s0)->unk5C.h.unk62;
         p = ((Unkstruct_801202A0 *)s0)->unk20.p;
         v0 = (v0 + 0x800) & 0xFFF;
         ((Unkstruct_8001C9D0 *)p)->head.unk10.w.unk12.u = v0;
@@ -3983,7 +3983,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 
 void func_801806A0(s32 param_1) {
     guess_StartActorSequence(param_1, (s32)&D_801AB3AC);
-    ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0;
+    ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0;
     ((Unkstruct_801202A0 *)param_1)->unk34.u = 0;
     ((Unkstruct_801202A0 *)param_1)->unk1C.s = 0x10;
     guess_RequestSound(0x84D, 0);
@@ -4084,8 +4084,8 @@ void func_801808A4(s32 param_1)
     ptr = (void *)((Unkstruct_801202A0 *)param_1)->unk78;
     flags = ((Unkstruct_801202A0 *)param_1)->unk70.u;
     ((Unkstruct_801202A0 *)param_1)->unkC1.u = 0;
-    ((Unkstruct_801202A0 *)param_1)->unk5E.u = 0;
-    ((Unkstruct_801202A0 *)param_1)->unk5C.u = *(u16 *)(ptr + 2);
+    ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5E.u = 0;
+    ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = *(u16 *)(ptr + 2);
     if (flags & 1) {
         if (flags & 0x8000) {
             ((Unkstruct_801202A0 *)param_1)->unk2.u = 6;
@@ -4149,9 +4149,9 @@ s32 func_801809F0(s32 a0, s32 a1, s32 a2, s32 a3) {
     s32 v0;
 
     if (a3 == 0) {
-        sp10[0] = ((Unkstruct_801202A0 *)a0)->unk3A.u;
-        sp10[1] = ((Unkstruct_801202A0 *)a0)->unk3E.u;
-        sp10[2] = ((Unkstruct_801202A0 *)a0)->unk42.u;
+        sp10[0] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A.u;
+        sp10[1] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3E.u;
+        sp10[2] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk42.u;
         guess_ApplyAccelAndVelocity((S800D22E4 *)a0);
     } else {
         sp10[0] = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
@@ -4416,7 +4416,7 @@ void func_801812F4(s32 a0) {
  *                     src/shared/engine_core.h DEFINE_func_8012CBF4); callers
  *                     that need its $v0 side value cast the call, e.g.
  *                     src/ov_SC03_099/ov_SC03_099_jr_8017BEBC.c:4793.
- *   - func_80132EF4 : extern s32 func_80132EF4(s32 a0, s32 a1); (used earlier
+ *   - func_80132EF4 : extern s32 func_80132EF4(void *a0, s32 a1); (used earlier
  *                     in this same TU, e.g. line 4553/4586).
  *   - ratan2, func_80047D3C : per this TU's own externs (lines 247/270 area).
  *   - func_80181DE4 : DEFINED earlier in this same TU (line 4454) as

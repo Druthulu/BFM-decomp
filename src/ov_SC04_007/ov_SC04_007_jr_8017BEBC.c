@@ -3377,15 +3377,15 @@ void func_8017D258(s32 a0) {
     rand_val = rand();
     func_8017CD9C(a0, rand_val & 0xF);
 
-    if (((Unkstruct_801202A0 *)a0)->unk5E.u != 0) {
+    if (((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E.u != 0) {
         for (i = 0; (u16)i < 8; i++) {
-            if (((Unkstruct_801202A0 *)a0)->unk5E.u == D_801895D4[i]) {
+            if (((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E.u == D_801895D4[i]) {
                 func_801746A4();
                 ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x20;
                 ((Unkstruct_801202A0 *)a0)->unk2.u += 1;
             }
         }
-        ((Unkstruct_801202A0 *)a0)->unk5E.u = 0;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E.u = 0;
         return;
     }
 
@@ -3593,7 +3593,7 @@ void func_8017D994(s32 a0) {
     guess_InitModelObject(v0, s0_ptr[1]);
     ((void (*)(s32, void *))guess_StartActorSequence)(a0, (void *)s0_ptr[2]);
 
-    ((Unkstruct_801202A0 *)a0)->unk5C.s = 0;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = 0;
     ((Unkstruct_801202A0 *)a0)->unk58.s = 0;
 
     sp[0] = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
@@ -6038,7 +6038,7 @@ void func_80181B34(s32 a0) {
     } else {
         ((Unkstruct_801202A0 *)a0)->unk2.u = 1;
     }
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)((s32)((Unkstruct_801202A0 *)a0)->unk78 + 2);
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = *(u16 *)((s32)((Unkstruct_801202A0 *)a0)->unk78 + 2);
     ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC02_041_80181B04.unkE0.u = 0;
 }
 
@@ -6327,9 +6327,9 @@ void func_80182074(s32 a0) {
                 v18[2] = *(u16 *)(p + 0xE);
                 v18[0] += sp20[0];
                 v18[2] += sp20[0] >> 16;
-                v10[0] = ((Unkstruct_801202A0 *)a0)->unk3A.u;
-                v10[1] = ((Unkstruct_801202A0 *)a0)->unk3E.u;
-                v10[2] = ((Unkstruct_801202A0 *)a0)->unk42.u;
+                v10[0] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A.u;
+                v10[1] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3E.u;
+                v10[2] = ((Unkstruct_801202A0 *)a0)->unk38.h.unk42.u;
                 if (func_8012CEB0((s32)v10, (s32)v18, 0) & 0x2000) {
                     ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = v18[0];
                     ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u = v18[1];
@@ -6349,7 +6349,7 @@ void func_80182074(s32 a0) {
 extern s32 func_80132EF4(void *a0, s32 a1);
    /* == the TU's own `SV3` (engine_types.h:612); renamed only because
 
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 rand(void);
 /* func_80182358 is the NEXT stub in this same TU (INCLUDE_ASM at the line below
  * func_801821DC's).  Its own .s takes TWO args ($a0 = entity-owner, $a1 = id):
@@ -7268,7 +7268,7 @@ void func_80183B84(s32 a0) {
     } else {
         ((Unkstruct_801202A0 *)a0)->unk98.s = 0;
     }
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0xAA10;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0xAA10;
     ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
     ((Unkstruct_801202A0 *)a0)->unkFC.s = 0xF;
 }
@@ -7987,7 +7987,7 @@ void func_80184D90(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk2.s = 2;
         ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x20;
         ((void (*)(s32, void *))guess_StartActorSequence)((s32)a0, D_801AF8B4);
-        ((Unkstruct_801202A0 *)a0)->unk5C.s = 0;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = 0;
         guess_RequestSound(0x5BF, 0);
     } else if (mode == 2) {
         ((Unkstruct_801202A0 *)a0)->unk2.s = 2;

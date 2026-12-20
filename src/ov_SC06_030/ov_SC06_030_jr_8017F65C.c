@@ -2913,7 +2913,7 @@ void func_8017F98C(s32 a0) {
         }
         if (((Unkstruct_801202A0 *)a0)->unkC2.u != 0) {
             if (--((Unkstruct_801202A0 *)a0)->unkC2.u == 0) {
-                ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8800;
+                ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8800;
             }
         }
     }
@@ -3766,7 +3766,7 @@ void *arg0;
     best = 0x7FFFFFFF;
     for (i = 0; i < 0x60; i++) {
         p = &guess_g_ObjectTable[i * 0x10C];
-        if ((((Unkstruct_801202A0 *)p)->unk0 != 0) && ((((Unkstruct_801202A0 *)p)->unk5C.u & 0x80) != 0)) {
+        if ((((Unkstruct_801202A0 *)p)->unk0 != 0) && ((((Unkstruct_801202A0 *)p)->unk5C.h.unk5C.u & 0x80) != 0)) {
             t = (s16)func_80013328((s32)arg0 + 4, (s32)p + 4);
             if (t < best) {
                 best = t;
@@ -4106,11 +4106,11 @@ void func_80181938(void *a0) {
 
         if (((Unkstruct_801202A0 *)a0)->unk70.s == 8 || ((Unkstruct_801202A0 *)a0)->unk70.s == 0xA) {
             ((Unkstruct_801202A0 *)a0)->unk34.u = 3;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8800;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8800;
         }
         if (((Unkstruct_801202A0 *)a0)->unk70.s == 9) {
             ((Unkstruct_801202A0 *)a0)->unk34.u = 2;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8800;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8800;
         }
         if (((Unkstruct_801202A0 *)a0)->unk70.s == 0xB) {
             ((Unkstruct_801202A0 *)a0)->unk34.u = 4;

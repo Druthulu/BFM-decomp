@@ -2989,7 +2989,7 @@ void func_8017F920(s32 a0) {
 
     addr = ((Unkstruct_801202A0 *)a0)->unk20.p;
     *(s32 *)(addr + 0x4) |= 0x8040;
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0xCC00;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0xCC00;
     guess_StartActorSequence(a0, (void *)&D_8019D200);
 
     ((Unkstruct_801202A0 *)a0)->unk34.u = 1;

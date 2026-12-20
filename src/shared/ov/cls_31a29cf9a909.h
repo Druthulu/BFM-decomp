@@ -7,8 +7,8 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
 
     Unkstruct_8001C9D0 *ptr;
 
-    a0->unk5C.u = a0->unk5C.u & 0xFFFE;
-    ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.w.unk12.u = (a0->unk62 + 0x800) & 0xFFF;
+    a0->unk5C.h.unk5C.u = a0->unk5C.h.unk5C.u & 0xFFFE;
+    ((Unkstruct_8001C9D0 *)*(s32 *)((s32)a0 + 0x20))->head.unk10.w.unk12.u = (a0->unk5C.h.unk62 + 0x800) & 0xFFF;
     ptr = a0->unk20.m;
     CAST_WIDTH(u16, (u8 *)ptr, 0x14) = 0;
     ptr->head.unk10.w.unk10.u = 0;

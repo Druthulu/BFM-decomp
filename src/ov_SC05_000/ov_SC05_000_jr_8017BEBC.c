@@ -3409,7 +3409,7 @@ void func_8017D754(void *a0) {
     v0 = (s32)D_80181E00;
     ((Unkstruct_801202A0 *)a0)->unk58.s = v0;
     v0 = CAST_SIGN(u16, (s32)a0, 0x2) + 1;
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x80;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x80;
     ((Unkstruct_801202A0 *)a0)->unk2.s = v0;
 
     if (s1 >= 0x384) {

@@ -3497,9 +3497,9 @@ void func_8017C2B0(s32 a0)
     s0 = ((Unkstruct_801202A0 *)a0)->unk20.val;
 
     if ((s32)((Unkstruct_801202A0 *)a0)->unk8.i.hi.s - (s32)(*(s16 *)&guess_g_PlayerPosY) >= 0x40) {
-        ((Unkstruct_801202A0 *)a0)->unk5C.s = 0x40;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = 0x40;
     } else {
-        ((Unkstruct_801202A0 *)a0)->unk5C.s = 0x800;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = 0x800;
     }
 
     if (((Unkstruct_8001C9D0 *)s0)->head.unk10.w.unk12.s != D_801E19F8) {
@@ -6137,7 +6137,7 @@ void func_80180BB0(void *a0) {
         ((void (*)(s32))func_80178D18)((s32)a0);
         ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
         ((Unkstruct_801202A0 *)a0)->unk58.s = (s32)&D_8018FE2C | 0x40000000;
-        ((Unkstruct_801202A0 *)a0)->unk5C.s = 0x800;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = 0x800;
     }
 }
 
@@ -6173,7 +6173,7 @@ void func_80180C0C(void *a0) {
     guess_SetObjectPosAndYaw((s32)a0, (s32)&D_8018FE24);
     ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
     ((Unkstruct_801202A0 *)a0)->unk58.s = (s32)&D_8018FE2C | 0x40000000;
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x800;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x800;
     ((Unkstruct_801202A0 *)a0)->unkD4.p = func_801788B8((s32)a0, (s32)func_80180CC8);
 }
 
@@ -6592,7 +6592,7 @@ void func_8018158C(void *arg0) {
     ((Unkstruct_801202A0 *)arg0)->unk68->unkC.s = 0x7FFF;
     guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_80190018);
     ((Unkstruct_801202A0 *)arg0)->unk58.s = (s32)&D_80190008 | 0x40000000;
-    ((Unkstruct_801202A0 *)arg0)->unk5C.u = 0x810;
+    ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u = 0x810;
     ((Unkstruct_801202A0 *)arg0)->unk2.s = 1;
 }
 
@@ -6760,7 +6760,7 @@ void func_80181870(void *arg0) {
         guess_FreeActorDuringSpawn(arg0);
     } else {
         guess_InitModelObject(v0, ((Unkstruct_801202A0 *)arg0)->unk70.s == 0 ? (s32)&D_801BA7F4[0] : (s32)&D_801BA8E4[0]);
-        ((Unkstruct_801202A0 *)arg0)->unk5C.u = 0x800;
+        ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u = 0x800;
         ((Unkstruct_801202A0 *)arg0)->unk58.s =
             (s32)&D_801900A0[((Unkstruct_801202A0 *)arg0)->unk70.s * 0x10] | 0x40000000;
         guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_80190090[((Unkstruct_801202A0 *)arg0)->unk70.s * 8]);

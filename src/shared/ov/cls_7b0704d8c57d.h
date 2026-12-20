@@ -2,7 +2,7 @@
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     guess_RequestSound(0xA9C, 0);
     func_8002AC00(0x15);
-    if ((a0->unk5E.b != 0x33) && (a0->unk70.s == 3)) {
+    if ((a0->unk5C.h.unk5E.b != 0x33) && (a0->unk70.s == 3)) {
         a0->unk70.s = 0;
         guess_RequestSound(0xB6B, 0);
     }

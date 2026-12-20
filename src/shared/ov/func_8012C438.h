@@ -13,7 +13,7 @@ s32 func_8012C438(Unkstruct_801202A0 *a0, s32 a1) {
         v = *(u16*)(a1 + 0x0);
     }
     a0->unk76.s = v;
-    a0->unk5C.s = *(u16*)(a1 + 0x2);
+    a0->unk5C.h.unk5C.s = *(u16*)(a1 + 0x2);
     if (*(s32*)(a1 + 0x4) != 0) {
         a0->unk20.val = ((s32 (*)(s32, s32))func_8001CFDC)(0x26, 0x85);
         if (a0->unk20.val == 0) {

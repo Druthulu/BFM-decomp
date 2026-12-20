@@ -381,20 +381,20 @@ typedef struct Unkstruct_801202A0 {
     /* 0x0024 */ union { u8 raw[0x10]; struct { u8 pad0[0x4]; s16 unk28; } kcls_08c5824beac9; struct { u8 pad0[0x8]; u16 unk2C; u16 unk2E; } kcls_ae1124e6e4cc; struct { u8 pad0[0x4]; s16 unk28; } kSC01_077_801867E0; struct { u8 unk24; u8 unk25; u8 unk26; u8 unk27; u8 pad4[0x2]; u16 unk2A; u16 unk2C; u16 unk2E; } kSC04_003_8017E040; struct { u8 pad0[0x8]; u16 unk2C; u16 unk2E; } kSC04_007_8017FF08; struct { u8 pad0[0x4]; s16 unk28; } kcls_fbecc647cdc0; struct { u8 unk24; u8 unk25; u8 unk26; u8 unk27; u8 pad4[0x2]; u16 unk2A; } kSC04_007_80180324; } extA;
     /* 0x0034 */ union { u16 u; s16 s; } unk34;
     /* 0x0036 */ union { u16 u; s16 s; } unk36;
-    /* 0x0038 */ s16 unk38;
-    /* 0x003a */ union { u16 u; s16 s; } unk3A;
-    /* 0x003c */ s16 unk3C;
-    /* 0x003e */ union { u16 u; s16 s; } unk3E;
-    /* 0x0040 */ s16 unk40;
-    /* 0x0042 */ union { u16 u; s16 s; } unk42;
+    /* 0x0038 */ union { /* X01 (T22.c48, j17:9): three s32 words (func_8012AF0C.h:25-27) over s16 lo / u16|s16 hi pairs; 12 B, BLKmode */
+        struct {
+            s16 unk38; union { u16 u; s16 s; } unk3A; s16 unk3C; union { u16 u; s16 s; } unk3E;
+            s16 unk40; union { u16 u; s16 s; } unk42;
+        } h;
+        struct { s32 w38; s32 w3C; s32 w40; } w; } unk38;
     /* 0x0044 */ union { struct { s32 unk44; s32 unk48; } w; Unkstruct_8013B83C m; struct { s16 unk44; s16 unk46; s16 unk48; s16 unk4A; } h; } unk44; /* m: 8-byte record copy (func_8016380C.h) */
     /* 0x004c */ s32 unk4C;
     /* 0x0050 */ union { struct { union { u16 u; s16 s; } unk50; union { u16 u; s16 s; } unk52; union { u16 u; s16 s; } unk54; u8 pad56[0x2]; } w; Unkstruct_801343C4 m; } unk50; /* m: 8-byte copy unit (T18.c20; copied actor to actor, e.g. src/ov_SC06_024/ov_SC06_024_jr_80186F00.c:3784) */
     /* 0x0058 */ union { s32 s; u32 u; } unk58;
-    /* 0x005c */ union { s16 s; u16 u; } unk5C;
-    /* 0x005e */ union { u8 b; u16 u; s16 s; } unk5E;
-    /* 0x0060 */ union { s16 s; u16 u; } unk60;
-    /* 0x0062 */ u16 unk62;
+    /* 0x005c */ union { /* X02 (T22.c48, j17:10): the s32 word at +0x5C (`& 0xC100` tests) over the halves; 8 B with +0x60, BLKmode */
+        struct { union { s16 s; u16 u; } unk5C; union { u8 b; u16 u; s16 s; } unk5E; union { s16 s; u16 u; } unk60; u16 unk62; } h;
+        struct { s32 w5C; s32 w60; } w;
+    } unk5C;
     /* 0x0064 */ struct Unkstruct_801202A0 *unk64;
     /* 0x0068 */ struct S8012C658 *unk68; /* A01 (T22.c48): was void * */
     /* 0x006c */ struct Unkstruct_801202A0 *unk6C;

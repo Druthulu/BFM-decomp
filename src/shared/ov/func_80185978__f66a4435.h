@@ -10,6 +10,6 @@ void func_80185978(Unkstruct_801202A0 *a0) {
     *(s16 *)((u8 *)a0 + 0x102) = 2;
     *(s32 *)(a0->unk20.val + 0x24) = D_801B8748[D_801B8788[a0->unk70.s]][0];
     a0->unk84.s = 0;
-    a0->unk5C.s = 0x800;
+    a0->unk5C.h.unk5C.s = 0x800;
     *(s32 *)((u8 *)a0 + 0xB0) = 0;
 }

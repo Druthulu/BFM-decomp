@@ -4545,7 +4545,7 @@ void func_8017F790(void *a0) {
     buf[2] = 0xE0000;
     guess_SetLocalVelocity((s32)s0, (s32)buf);
     ((Unkstruct_801202A0 *)s0)->unk58.s = (u32)&D_80185448 | 0x40000000;
-    ((Unkstruct_801202A0 *)s0)->unk5C.u = 0x800;
+    ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u = 0x800;
     func_8012AD50(s0);
 }
 
@@ -4990,7 +4990,7 @@ void func_80180228(void *a0) {
 
     guess_InitModelObject(v0, 0);
     ((Unkstruct_801202A0 *)a0)->unk58.s = (s32)D_80185558;
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x80;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x80;
 
     v0 = CAST_SIGN(u16, (s32)a0, 0x2) + 1;
     v1 = ((Unkstruct_801202A0 *)a0)->unk70.s;
@@ -5310,7 +5310,7 @@ void func_80180830(void *a0) {
     func_8001D0E8(((Unkstruct_801202A0 *)s0)->unk20.p, 0x7FFF, 0x7FFF);
 
     ((Unkstruct_801202A0 *)s0)->unk58.s = (s32)&D_80185834 | 0x40000000;
-    ((Unkstruct_801202A0 *)s0)->unk5C.u = 0x800;
+    ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u = 0x800;
 
     if (v1 < 0x3CA) {
         ((Unkstruct_801202A0 *)s0)->unk2.s = 1;

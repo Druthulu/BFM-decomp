@@ -2,6 +2,6 @@
 void SHARED_FN(Unkstruct_801202A0 *a0) {
         RenderHead *v1 = a0->unk20.h;
         a0->unk1C.s = 0x1E;
-        a0->unk5C.s = 0;
+        a0->unk5C.h.unk5C.s = 0;
         v1->unk10.w.unk10.s = 0;
     }

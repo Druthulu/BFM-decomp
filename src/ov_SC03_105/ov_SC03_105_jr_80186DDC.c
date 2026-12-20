@@ -4017,7 +4017,7 @@ void func_801889D4(s32 arg0)
     ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u = out[1];
     ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u = out[2];
     func_80188A94(arg0);
-    if ((((Unkstruct_801202A0 *)arg0)->unk5C.u & 1) == 0) {
+    if ((((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u & 1) == 0) {
         return;
     }
     guess_RequestSound(0xBC1, 0);
@@ -4427,7 +4427,7 @@ void func_80189350(int param_1)
     } else {
         guess_InitModelObject(v0, 0);
         ((Unkstruct_801202A0 *)param_1)->unk58.s = (int)&D_8018F304;
-        ((Unkstruct_801202A0 *)param_1)->unk5C.s = 0x80;
+        ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.s = 0x80;
         *(unsigned short *)(param_1 + 2) += 1;
     }
 }

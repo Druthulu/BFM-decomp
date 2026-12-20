@@ -2,7 +2,7 @@
 void SHARED_FN(void *arg0) {
     Unkstruct_801202A0 *s0 = arg0;
 
-    if ((s0->unk5E.b == 0x33) && (s0->unk70.s == 3)) {
+    if ((s0->unk5C.h.unk5E.b == 0x33) && (s0->unk70.s == 3)) {
         func_80165988();
     }
     if (s0->unk78 != 0) {

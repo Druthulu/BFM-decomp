@@ -571,7 +571,7 @@ void func_801E59A4(void *a0)
         guess_RelocateHeaderOffsets(&D_801E66C4);
 
         ((Unkstruct_801202A0 *)s1)->unk58.s = (s32)&D_801E66C4 & 0x7FFFFFFF;
-        ((Unkstruct_801202A0 *)s1)->unk5C.u = 0x800;
+        ((Unkstruct_801202A0 *)s1)->unk5C.h.unk5C.u = 0x800;
         ((Unkstruct_801202A0 *)s1)->unk75 = 1;
         ((Unkstruct_801202A0 *)s1)->unkCC.val = func_80143994(s1, 0x3000);
 

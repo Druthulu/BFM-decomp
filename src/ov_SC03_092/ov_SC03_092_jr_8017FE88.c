@@ -3234,7 +3234,7 @@ void func_8018066C(void *a0)
 
     guess_InitModelObject(((Unkstruct_801202A0 *)a0)->unk20.p,
                   D_80189480[((Unkstruct_801202A0 *)a0)->unk70.s]);
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0xC00;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0xC00;
     ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
     ((Unkstruct_801202A0 *)a0)->unk58.s =
         (s32)&D_80189460[((Unkstruct_801202A0 *)a0)->unk70.s] | 0x40000000;
@@ -3444,7 +3444,7 @@ void func_80180B28(void *a0) {
 
     guess_InitModelObject(((Unkstruct_801202A0 *)a0)->unk20.p, 0);
     ((Unkstruct_801202A0 *)a0)->unk58.s = (s32)D_80189508;
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x80;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x80;
 
     ((Unkstruct_801202A0 *)a0)->unk2.s = CAST_SIGN(u16, (s32)a0, 0x2) + 1;
 
@@ -3517,7 +3517,7 @@ void func_80180BFC(s32 a0)
         ((Unkstruct_801202A0 *)a0)->unkC0.u = 1;
         ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_801AC600;
         ((Unkstruct_801202A0 *)a0)->unk58.s = (s32)&D_801AC5F0 | 0x40000000;
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8800;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8800;
         ((Unkstruct_801202A0 *)a0)->unkB4.s = 0;
         ((Unkstruct_801202A0 *)a0)->unkC1.s = 0;
         ((Unkstruct_801202A0 *)a0)->extE.kSC02_026_8017DC3C.unkAE = 0x7FFF;
@@ -3554,8 +3554,8 @@ void func_80180DD0(s32 a0)
     s32 temp;
 
     ((Unkstruct_801202A0 *)a0)->unkC1.u = 0;
-    ((Unkstruct_801202A0 *)a0)->unk5E.u = 0;
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E.u = 0;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0;
     guess_SetGameFlag(D_801AC610[((Unkstruct_801202A0 *)a0)->unk70.s], 1);
     temp = ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val;
     if (temp != 0) {

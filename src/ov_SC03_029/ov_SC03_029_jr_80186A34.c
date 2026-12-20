@@ -3332,7 +3332,7 @@ void func_80186D90(s32 a0) {
     extern u8 D_80187B3C[];
     ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
     guess_StartActorSequence(a0, D_80187B3C);
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0xAA10;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0xAA10;
     *(s16 *)(a0 + 0xEA) = 0;
 }
 
@@ -3445,9 +3445,9 @@ void func_80186F9C(s32 a0, s32 a1, s32 a2) {
         guess_AllocRenderWorkRecord((s32)&D_801CA248);
         CAST_WIDTH(u16, s1, 0xDC) = s0;
     }
-    ((Unkstruct_801202A0 *)s1)->unk5C.u &= 0xFFFE;
+    ((Unkstruct_801202A0 *)s1)->unk5C.h.unk5C.u &= 0xFFFE;
     ((Unkstruct_801202A0 *)s1)->unk1C.s = s2;
-    ((Unkstruct_8001C9D0 *)*(s32 *)(s1 + 0x20))->head.unk10.w.unk12.u = (((Unkstruct_801202A0 *)s1)->unk62 + 0x800) & 0xFFF;
+    ((Unkstruct_8001C9D0 *)*(s32 *)(s1 + 0x20))->head.unk10.w.unk12.u = (((Unkstruct_801202A0 *)s1)->unk5C.h.unk62 + 0x800) & 0xFFF;
     p = ((Unkstruct_801202A0 *)s1)->unk20.p;
     *(s16 *)(p + 0x14) = 0;
     *(s16 *)(p + 0x10) = 0;
@@ -3502,7 +3502,7 @@ s32 func_80187118(s32 a0, s32 a1)
         u16 roz;
         u16 riz;
 
-        rix = ((Unkstruct_801202A0 *)a0)->unk3A.u;
+        rix = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A.u;
         roy = *((u16 *)&pos[1] + 1);
         roz = *((u16 *)&pos[2] + 1);
         *(u16 *)(rotIn + 0) = rix;

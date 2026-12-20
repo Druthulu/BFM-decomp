@@ -3221,7 +3221,7 @@ void func_8018FF98(s32 arg0) {
     case 1:
         guess_InitModelObject(((Unkstruct_801202A0 *)arg0)->unk20.p, (s32)D_801D1F80);
         ((Unkstruct_801202A0 *)arg0)->unk58.s = (s32)D_801D10DC | 0x40000000 | 0x20000000;
-        ((Unkstruct_801202A0 *)arg0)->unk5C.u = 0;
+        ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u = 0;
         guess_StartActorSequence(arg0, D_801D11C8);
         ((Unkstruct_801202A0 *)arg0)->unk2.s = 3;
         ((Unkstruct_801202A0 *)arg0)->unk75 = 4;

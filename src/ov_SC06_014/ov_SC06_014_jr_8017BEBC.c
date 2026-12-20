@@ -3829,8 +3829,8 @@ void func_8017EBA0(void *param) {
     s32 vp;
     s32 count;
 
-    if (((Unkstruct_801202A0 *)param)->unk5E.u != 0x1D) {
-        ((Unkstruct_801202A0 *)param)->unk5C.u = 0;
+    if (((Unkstruct_801202A0 *)param)->unk5C.h.unk5E.u != 0x1D) {
+        ((Unkstruct_801202A0 *)param)->unk5C.h.unk5C.u = 0;
         snd = 0xADC;
         if (*(s32 *)(((Unkstruct_801202A0 *)param)->unk20.val + 4) < 0) {
             ((Unkstruct_801202A0 *)param)->unk2.u = 3;
@@ -3853,10 +3853,10 @@ void func_8017EBA0(void *param) {
         }
         ((Unkstruct_801202A0 *)param)->unkC1.u = 0;
     } else {
-        ((Unkstruct_801202A0 *)param)->unk5C.u = 0x8000;
+        ((Unkstruct_801202A0 *)param)->unk5C.h.unk5C.u = 0x8000;
         ((Unkstruct_801202A0 *)param)->unkC1.u = 0;
     }
-    ((Unkstruct_801202A0 *)param)->unk5E.u = 0;
+    ((Unkstruct_801202A0 *)param)->unk5C.h.unk5E.u = 0;
 }
 
 
@@ -3872,7 +3872,7 @@ void func_8017EC78(void *a0) {
     if (*(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.val + 0x1a) < 0x81) {
         ((Unkstruct_800B5BD8 *)*(s32 *)(a0 + 0x20))->head.unk4.u |= 0x80000000;
         ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8000;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8000;
     }
 }
 
@@ -3882,7 +3882,7 @@ void func_8017ECEC(void *a0) {
     ((RenderHead *)*(s32 *)(a0 + 0x20))->unk18.w.unk1A.s = ((RenderHead *)*(s32 *)(a0 + 0x20))->unk18.w.unk1A.s + 0x100;
     if (((RenderHead *)*(s32 *)(a0 + 0x20))->unk18.w.unk1A.s >= 0x2000) {
         ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8000;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8000;
     }
 }
 
@@ -4529,7 +4529,7 @@ loop:
     p = (u8 *)((s32)guess_g_ObjectTable + off);
     if (((Unkstruct_801202A0 *)p)->unk0 == 0)
         goto next;
-    if ((((Unkstruct_801202A0 *)p)->unk5C.u & 128) == 0)
+    if ((((Unkstruct_801202A0 *)p)->unk5C.h.unk5C.u & 128) == 0)
         goto next;
     {
         s16 v = ((s16 (*)(s32, s32))func_80013328)((s32)a0 + 4, (s32)p + 4);

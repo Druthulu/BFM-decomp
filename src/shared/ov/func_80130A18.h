@@ -5,7 +5,7 @@ extern s32 func_80133784(s32 a0, void *a1, s32 a2);
 void func_80130A18(Unkstruct_801202A0 *a0) {
     s16 b1[4];
     s16 b2[4];
-    a0->unk5C.u = a0->unk5C.u & 0xFFFE;
+    a0->unk5C.h.unk5C.u = a0->unk5C.h.unk5C.u & 0xFFFE;
     if (((s32 (*)(int, int))guess_CallActorEventHandler)((int)a0, 0x34) != 0) {
         return;
     }

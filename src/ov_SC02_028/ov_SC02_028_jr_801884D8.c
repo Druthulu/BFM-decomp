@@ -3802,7 +3802,7 @@ void func_80189800(void *a0) {
     } else {
         guess_StartActorSequence((s32)a0, (s32)&D_801BCD04);
         ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = (u16)0xAA10;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = (u16)0xAA10;
         ((Unkstruct_801202A0 *)a0)->unkBC = (s32)&D_801AF5CC;
         ((Unkstruct_801202A0 *)a0)->unkFC.s = 0;
         ((Unkstruct_801202A0 *)a0)->unk58.s = (s32)&D_801AF464 | 0x40000000 | 0x20000000;
@@ -3899,7 +3899,7 @@ void func_801898E8(void *a0) {
             ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
         }
         ((Unkstruct_801202A0 *)a0)->unkFC.s = 0;
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = (u16)0xAA10;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = (u16)0xAA10;
     }
 }
 
@@ -3932,9 +3932,9 @@ void func_80189AE4(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unkFE.s = 1;
         guess_SetVelocityXZFromLocal(a0, (s32)D_801AF448);
         if ((((s32 (*)(s32))func_8012CBA4)(a0) & 0x6000) == 0) {
-            sp10.unk0 = ((Unkstruct_801202A0 *)a0)->unk3A.u;
-            sp10.unk2 = ((Unkstruct_801202A0 *)a0)->unk3E.u;
-            sp10.unk4 = ((Unkstruct_801202A0 *)a0)->unk42.u;
+            sp10.unk0 = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3A.u;
+            sp10.unk2 = ((Unkstruct_801202A0 *)a0)->unk38.h.unk3E.u;
+            sp10.unk4 = ((Unkstruct_801202A0 *)a0)->unk38.h.unk42.u;
             sp18 = sp10;
             sp18.unk2 += 8;
             if (func_80133784(1, &sp10, (s32)&sp18) != 0) {
@@ -4010,7 +4010,7 @@ void func_80189C60(void *a0) {
     } else {
         guess_StartActorSequence((s32)a0, (s32)&D_801BCDEC);
         ((Unkstruct_801202A0 *)a0)->unk2.s = 6;
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = (u16)0xA810;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = (u16)0xA810;
     }
 }
 
@@ -4038,9 +4038,9 @@ void func_80189D04(s32 *s0) {
     }
 
     // Load halfwords from s0
-    buf_src.unk0 = ((Unkstruct_801202A0 *)s0)->unk3A.u;
-    buf_src.unk2 = ((Unkstruct_801202A0 *)s0)->unk3E.u;
-    buf_src.unk4 = ((Unkstruct_801202A0 *)s0)->unk42.u;
+    buf_src.unk0 = ((Unkstruct_801202A0 *)s0)->unk38.h.unk3A.u;
+    buf_src.unk2 = ((Unkstruct_801202A0 *)s0)->unk38.h.unk3E.u;
+    buf_src.unk4 = ((Unkstruct_801202A0 *)s0)->unk38.h.unk42.u;
 
     // Struct assignment generates lwl/lwr + swl/swr
     buf_dst = buf_src;

@@ -205,10 +205,10 @@ void func_801853EC(s32 arg0) {
     r76 = CAST_SIGN(u16, s0, 0x76);
     r60 = CAST_SIGN(u16, s0, 0x60);
     cnt = r76 - r60;
-    flags = ((Unkstruct_801202A0 *)s0)->unk5C.u & 0xFFFE;
+    flags = ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u & 0xFFFE;
     ((Unkstruct_801202A0 *)s0)->unk76.s = cnt;
-    ((Unkstruct_801202A0 *)s0)->unk5C.u = flags;
-    func_8016AA50(arg0, ((Unkstruct_801202A0 *)s0)->unk60.s);
+    ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u = flags;
+    func_8016AA50(arg0, ((Unkstruct_801202A0 *)s0)->unk5C.h.unk60.s);
 
     if (((Unkstruct_801202A0 *)s0)->unk76.s <= 0) {
         CAST_WIDTH(u16, s0, 0x5E) = 0;
@@ -287,7 +287,7 @@ void func_8018550C(void *a0)
         }
 
         if (((Unkstruct_801202A0 *)a0)->unk70.s == 0x11) {
-            if (((Unkstruct_801202A0 *)a0)->unk5C.u & 0x400) {
+            if (((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u & 0x400) {
                 func_80132F40((s32)a0);
             }
         }
@@ -454,7 +454,7 @@ void func_80185A04(s32 param_1, s32 param_2, s16 param_3) {
     if ((((Unkstruct_801202A0 *)param_2)->blkDC.f.extC.kSC02_005_801831A4.unkE8.u & 4) == 0) {
         ((Unkstruct_801202A0 *)param_2)->blkDC.f.extC.kSC02_005_801831A4.unkE8.u |= 0x10;
         ret = func_80185A88(param_2, param_3);
-        ((Unkstruct_801202A0 *)param_2)->unk60.u = ((Unkstruct_801202A0 *)param_2)->unk60.u + ret;
+        ((Unkstruct_801202A0 *)param_2)->unk5C.h.unk60.u = ((Unkstruct_801202A0 *)param_2)->unk5C.h.unk60.u + ret;
         func_8016AA50(param_1, (s16)ret);
         ((Unkstruct_801202A0 *)param_2)->blkDC.f.unkDC.i.hi.s = 8;
         func_801869E0((s32 *)param_2);
@@ -471,7 +471,7 @@ s32 func_80185A88(s32 param_1, s32 param_2) {
     u16 m;
     int h;
     int d;
-    t = (u16)((Unkstruct_801202A0 *)param_1)->unk76.u - (u16)((Unkstruct_801202A0 *)param_1)->unk60.u;
+    t = (u16)((Unkstruct_801202A0 *)param_1)->unk76.u - (u16)((Unkstruct_801202A0 *)param_1)->unk5C.h.unk60.u;
     x = t - param_2;
     d = t + 0;
     m = x + 0;

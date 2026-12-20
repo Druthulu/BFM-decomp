@@ -2,5 +2,5 @@
 void SHARED_FN(Unkstruct_801202A0 *arg0)
 {
     arg0->unk2.u = 7;
-    arg0->unk5C.u = 0xAA10;
+    arg0->unk5C.h.unk5C.u = 0xAA10;
 }

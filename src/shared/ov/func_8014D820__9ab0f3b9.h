@@ -54,7 +54,7 @@ a0v = a0;
   {
     goto fail;
   }
-  if ((ent->unk5C.u & 0x1000) == 0)
+  if ((ent->unk5C.h.unk5C.u & 0x1000) == 0)
   {
     goto fail;
   }
@@ -102,7 +102,7 @@ a0v = a0;
       {
         continue;
       }
-      if (p->unk5C.u == 0)
+      if (p->unk5C.h.unk5C.u == 0)
       {
         continue;
       }
@@ -139,7 +139,7 @@ a0v = a0;
       {
         continue;
       }
-      if (p->unk5C.u == 0)
+      if (p->unk5C.h.unk5C.u == 0)
       {
         continue;
       }

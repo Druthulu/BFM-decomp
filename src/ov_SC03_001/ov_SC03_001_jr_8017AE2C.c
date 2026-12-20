@@ -3521,9 +3521,9 @@ void func_8017C2B0(s32 a0)
     s0 = ((Unkstruct_8017C2B0_4 *)a0)->unk20.val;
 
     if ((s32)((Unkstruct_8017C2B0_4 *)a0)->unk8.i.hi.s - (s32)(*(s16 *)&guess_g_PlayerPosY) >= 0x40) {
-        ((Unkstruct_8017C2B0_4 *)a0)->unk5C.s = 0x40;
+        ((Unkstruct_8017C2B0_4 *)a0)->unk5C.h.unk5C.s = 0x40;
     } else {
-        ((Unkstruct_8017C2B0_4 *)a0)->unk5C.s = 0x800;
+        ((Unkstruct_8017C2B0_4 *)a0)->unk5C.h.unk5C.s = 0x800;
     }
 
     if (((Unkstruct_8017C2B0_5 *)s0)->head.unk10.w.unk12.s != D_801EE880) {
@@ -3672,9 +3672,9 @@ s32 func_8017D5F0(s32 a0, s32 a1) {
     SVECTOR spB;  /* sp+0x18 (src) */
     SVECTOR spC;  /* sp+0x20 (dst) */
 
-    spA[0] = ((Unkstruct_801202A0 *)s0)->unk3A.u;
-    spA[1] = ((Unkstruct_801202A0 *)s0)->unk3E.u;
-    spA[2] = ((Unkstruct_801202A0 *)s0)->unk42.u;
+    spA[0] = ((Unkstruct_801202A0 *)s0)->unk38.h.unk3A.u;
+    spA[1] = ((Unkstruct_801202A0 *)s0)->unk38.h.unk3E.u;
+    spA[2] = ((Unkstruct_801202A0 *)s0)->unk38.h.unk42.u;
     spB.vx = ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u;
     spB.vy = ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u;
     spB.vz = ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u;
@@ -4010,7 +4010,7 @@ void func_8017DE28(s32 arg0) {
     } else {
         guess_InitModelObject(v0, 0);
         ((Unkstruct_801202A0 *)arg0)->unk2.s = 1;
-        ((Unkstruct_801202A0 *)arg0)->unk5C.s = 0x20;
+        ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.s = 0x20;
         ((Unkstruct_801202A0 *)arg0)->unk58.s = (u32)&D_8019105C | 0x40000000;
         *(s16*)((u8*)(((Unkstruct_801202A0 *)arg0)->unk20.val) + 0x12) = ((Unkstruct_801202A0 *)arg0)->unkFC.u;
     }

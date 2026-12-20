@@ -2923,7 +2923,7 @@ void func_80183A60(void *a0)
 
     guess_InitModelObject(((Unkstruct_801202A0 *)a0)->unk20.p, (s32)&D_8018E850);
     ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x40;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x40;
     ((Unkstruct_801202A0 *)a0)->unk58.s =
         ((Unkstruct_801202A0 *)a0)->unk70.s * 16 + (s32)&D_8018E210;
     func_80143994((s32)a0, 0x1000);
@@ -2979,7 +2979,7 @@ void func_80183B84(void *a0) {
 
     guess_InitModelObject(((Unkstruct_801202A0 *)a0)->unk20.p, 0);
     ((Unkstruct_801202A0 *)a0)->unk58.s = (s32)D_8018E890;
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x80;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x80;
 
     ((Unkstruct_801202A0 *)a0)->unk2.s = CAST_SIGN(u16, (s32)a0, 0x2) + 1;
 

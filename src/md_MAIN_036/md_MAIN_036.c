@@ -427,7 +427,7 @@ void func_800CB794(s32 arg0) {
                         if (((Unkstruct_801202A0 *)p)->unk0 == 0x219) {
                             ptr = (void *)((Unkstruct_801202A0 *)p)->unk78;
                             if (ptr != 0) {
-                                ((Unkstruct_801202A0 *)p)->unk60.s = ((Unkstruct_801202A0 *)p)->unk76.s * 0x1000 /
+                                ((Unkstruct_801202A0 *)p)->unk5C.h.unk60.s = ((Unkstruct_801202A0 *)p)->unk76.s * 0x1000 /
                                                     ptr->unk30 + 1;
                             }
                         }
@@ -632,15 +632,15 @@ void func_800CBD54(Unkstruct_801202A0 *param_1, s32 *param_2)
     func_80017E68((void *)buf, &mtx);
     func_80016EF8((void *)param_2, &mtx);
 
-    mtx.t[0] += param_1->unk38;
-    mtx.t[1] += param_1->unk3A.s;
-    mtx.t[2] += param_1->unk3C;
+    mtx.t[0] += param_1->unk38.h.unk38;
+    mtx.t[1] += param_1->unk38.h.unk3A.s;
+    mtx.t[2] += param_1->unk38.h.unk3C;
     func_80016EF8((void *)param_2, &mtx);
     func_80017E68((void *)buf, &mtx);
 
-    mtx.t[0] += param_1->unk3E.s;
-    mtx.t[1] += param_1->unk40;
-    mtx.t[2] += param_1->unk42.s;
+    mtx.t[0] += param_1->unk38.h.unk3E.s;
+    mtx.t[1] += param_1->unk38.h.unk40;
+    mtx.t[2] += param_1->unk38.h.unk42.s;
     func_80016EF8((void *)param_2, &mtx);
     func_80017E68((void *)buf, &mtx);
 

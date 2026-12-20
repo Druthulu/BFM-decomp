@@ -3130,7 +3130,7 @@ s32 func_8018FCE8(s32 arg0) {
     case 1:
         ((void(*)(s32, s32))guess_InitModelObject)(((Unkstruct_801202A0 *)arg0)->unk20.p, (s32)D_801CD554);
         ((Unkstruct_801202A0 *)arg0)->unk58.s = (s32)D_801CC6B0 | 0x40000000 | 0x20000000;
-        ((Unkstruct_801202A0 *)arg0)->unk5C.u = 0;
+        ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u = 0;
         ((void(*)(s32, void *))guess_StartActorSequence)(arg0, D_801CC79C);
         ((Unkstruct_801202A0 *)arg0)->unk2.s = 3;
         ((Unkstruct_801202A0 *)arg0)->unk75 = 4;

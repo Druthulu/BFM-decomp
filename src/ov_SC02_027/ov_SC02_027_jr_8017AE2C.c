@@ -3644,15 +3644,15 @@ void func_8017C378(s32 a0) {
     rand_val = rand();
     func_8017BEBC(a0, rand_val & 0xF);
 
-    if (((Unkstruct_8017BEBC_2 *)a0)->unk5E.u != 0) {
+    if (((Unkstruct_8017BEBC_2 *)a0)->unk5C.h.unk5E.u != 0) {
         for (i = 0; (u16)i < 8; i++) {
-            if (((Unkstruct_8017BEBC_2 *)a0)->unk5E.u == D_8018EC88[i]) {
+            if (((Unkstruct_8017BEBC_2 *)a0)->unk5C.h.unk5E.u == D_8018EC88[i]) {
                 func_801746A4();
                 ((Unkstruct_8017BEBC_2 *)a0)->unk1C.s = 0x20;
                 ((Unkstruct_8017BEBC_2 *)a0)->unk2.u += 1;
             }
         }
-        ((Unkstruct_8017BEBC_2 *)a0)->unk5E.u = 0;
+        ((Unkstruct_8017BEBC_2 *)a0)->unk5C.h.unk5E.u = 0;
         return;
     }
 

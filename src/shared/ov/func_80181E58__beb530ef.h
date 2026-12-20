@@ -55,7 +55,7 @@ void func_80181E58(void *a0)
         self->unkC0.u = 1;
         self->unkBC = (s32)&D_8018DE70;
         self->unk58.s = (s32)&D_8018DE50 | 0x40000000;
-        self->unk5C.u = 0x8000;
+        self->unk5C.h.unk5C.u = 0x8000;
         *(s16 *)((s32)self + 0xAE) = -3;
         {
             s32 v0 = self->unkC4;

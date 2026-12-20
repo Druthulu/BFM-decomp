@@ -4792,7 +4792,7 @@ void func_80181A5C(s32 a0) {
     CAST_WIDTH(s32, s0, 0x4) |= 0x50000000;
     ((Unkstruct_8001C9D0 *)s0)->head.unk2C.u |= 0x10;
     ((Unkstruct_801202A0 *)a0)->unk58.s = (s32)&D_801864AC | 0x40000000 | 0x20000000;
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8000;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8000;
     CAST_SIGN(u16, a0, 2) += 1;
     guess_StartActorSequence(a0, (s32)&D_80186424);
     ((Unkstruct_801202A0 *)a0)->extE.kSC03_116_801819F4.unkAE = -9;
@@ -4953,7 +4953,7 @@ void func_80181FA8(void *arg0) {
     func_8001C810(CAST_SIGN(u32, (s32)arg0, 0x20), &D_80194EE0);
     CAST_WIDTH(u32, *(u32 *)((s32)arg0 + 0x20), 4) |= 0x8000;
     ((Unkstruct_801202A0 *)arg0)->unk58.s = 0x40000000 | (u32)&D_801864E0;
-    ((Unkstruct_801202A0 *)arg0)->unk5C.u = 0xC800;
+    ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u = 0xC800;
     *(u16 *)&D_801864C8 = 0;
     *(u16 *)&D_801864D4 = 0;
     ((Unkstruct_8001C9D0 *)*(u32 *)((s32)arg0 + 0x20))->head.unk20.s = (u32)&D_801864C8;
@@ -5020,7 +5020,7 @@ void func_8018213C(void *a0) {
     case 3:
         func_8018234C();
         guess_SetGameFlag(0x11C, 1);
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = 0;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0;
         ((Unkstruct_801202A0 *)a0)->unk34.u = 0;
         guess_HideObjectModel((u8 *)a0);
         break;

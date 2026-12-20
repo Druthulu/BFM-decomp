@@ -3414,11 +3414,11 @@ void func_8017E080(void *a0) {
 
         if (((Unkstruct_801202A0 *)a0)->unk70.s == 8 || ((Unkstruct_801202A0 *)a0)->unk70.s == 0xA) {
             ((Unkstruct_801202A0 *)a0)->unk34.u = 3;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8800;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8800;
         }
         if (((Unkstruct_801202A0 *)a0)->unk70.s == 9) {
             ((Unkstruct_801202A0 *)a0)->unk34.u = 2;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8800;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8800;
         }
         if (((Unkstruct_801202A0 *)a0)->unk70.s == 0xB) {
             ((Unkstruct_801202A0 *)a0)->unk34.u = 4;
@@ -3714,7 +3714,7 @@ void func_8017E7EC(void *arg0) {
     best = 0x7FFFFFFF;
     for (k = 0; k < 0x60; k++) {
         s0 = (u8 *)guess_g_ObjectTable + k * 0x10C;
-        if (((Unkstruct_801202A0 *)s0)->unk0 != 0 && (((Unkstruct_801202A0 *)s0)->unk5C.u & 0x80)) {
+        if (((Unkstruct_801202A0 *)s0)->unk0 != 0 && (((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u & 0x80)) {
             s16 ret = func_80013328((s32)s5 + 4, (s32)s0 + 4);
             if (ret < best) {
                 best = ret;

@@ -2886,7 +2886,7 @@ void func_801822A0(s32 a0) {
         guess_SetForwardVelocity(a0, ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_089_80183FF0.unkE0);
     }
 
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 0x2);
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 0x2);
     ((Unkstruct_801202A0 *)a0)->unk76.s = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 0x0);
     guess_ShowObjectModel((u8 *)a0);
     guess_StartActorSequence(a0, (s32)D_8019C84C);
@@ -3012,7 +3012,7 @@ void func_801825E4(s32 arg0) {
         ((Unkstruct_801202A0 *)arg0)->unkC1.s = 0;
         ((Unkstruct_801202A0 *)arg0)->unk1C.s = 0x40;
         CAST_WIDTH(s16, arg0, 0x5E) = 0;
-        ((Unkstruct_801202A0 *)arg0)->unk5C.u = 0;
+        ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u = 0;
         ((Unkstruct_8001C9D0 *)temp)->head.unk10.w.unk12.u = 0;
         ((Unkstruct_8001C9D0 *)temp)->head.unk10.w.unk10.u = 0;
         ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk2C.u &= 0xFFEF;
@@ -3046,7 +3046,7 @@ void func_801826A0(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk2.s = t;
     t = (s32)((Unkstruct_801202A0 *)a0)->unk78;
     t = *(u16 *)(t + 0x2);
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = t;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = t;
     guess_StartActorSequence(a0, (s32)D_8019C84C);
 }
 
@@ -4022,7 +4022,7 @@ void func_80183CA0(s32 a0) {
 
     ((Unkstruct_801202A0 *)s0)->unkC1.s = 0;
     CAST_WIDTH(u16, s0, 0x5E) = 0;
-    ((Unkstruct_801202A0 *)s0)->unk5C.u = 0x800;
+    ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u = 0x800;
     *(Blk4_80181EDC_8018383C *)&D_801C00B0 = *(Blk4_80181EDC_8018383C *)&D_801BED0C;
     func_80185278();
     func_8018533C((s32)&sp0, 0x1000, 0);
@@ -4281,7 +4281,7 @@ void func_8018428C(void *a0)
 
     func_8001C2C4(v0);
     ((Unkstruct_801202A0 *)s0)->unk58.s = (s32)&D_8019CA60 | 0x40000000;
-    ((Unkstruct_801202A0 *)s0)->unk5C.u = 0x800;
+    ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u = 0x800;
     ((Unkstruct_801202A0 *)s0)->unk72 |= 0x1000;
     D_8019CA14[0] = ((Unkstruct_801202A0 *)s0)->blkDC.f.unkDC.val;
     func_8012AD50((void *)s0);

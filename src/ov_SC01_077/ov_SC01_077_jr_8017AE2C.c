@@ -5203,7 +5203,7 @@ extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 void func_8017F694(void *arg0) {
     ((Unkstruct_801202A0 *)arg0)->unk2.s = 3;
     M2C_FIELD(((Unkstruct_801202A0 *)arg0)->unk20.p, s16 *, 0x10) = 0x400;
-    ((Unkstruct_801202A0 *)arg0)->unk5C.u = (u16) (((Unkstruct_801202A0 *)arg0)->unk5C.u | 0xCC00);
+    ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u = (u16) (((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u | 0xCC00);
     guess_SpawnActorNoArg(0x25, 0);
 }
 
@@ -5811,7 +5811,7 @@ void func_801807B8(int param_1) {
         ((int (*)(int, void *))guess_InitModelObject)(iVar1, &D_801D100C);
         func_8001D0E8(((Unkstruct_801202A0 *)param_1)->unk20.p, 0x140, 0xF0);
         ((Unkstruct_801202A0 *)param_1)->unk58.s = (int)&D_8018A914 | 0x40000000;
-        ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0x800;
+        ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0x800;
         ((int (*)(int))guess_SnapActorToGround)(param_1);
         CAST_WIDTH(int, param_1, 8) = CAST_WIDTH(int, param_1, 8) - 0x200000;
         CAST_WIDTH(int, param_1, 0xC) = CAST_WIDTH(int, param_1, 0xC) - 0x200000;
@@ -5920,9 +5920,9 @@ s32 func_801809BC(s32 param_1, s32 param_2)
     out.unk0.v1.unk4 = pz;
     out.unk0.v1.unk0 = px + d;
     out.unk0.v1.unk4 = pz + (d >> 16);
-    in.unk0.v1.unk0 = ((Unkstruct_801202A0 *)p1)->unk3A.u;
-    in.unk0.v1.unk2 = ((Unkstruct_801202A0 *)p1)->unk3E.u;
-    in.unk0.v1.unk4 = ((Unkstruct_801202A0 *)p1)->unk42.u;
+    in.unk0.v1.unk0 = ((Unkstruct_801202A0 *)p1)->unk38.h.unk3A.u;
+    in.unk0.v1.unk2 = ((Unkstruct_801202A0 *)p1)->unk38.h.unk3E.u;
+    in.unk0.v1.unk4 = ((Unkstruct_801202A0 *)p1)->unk38.h.unk42.u;
     if ((((s32 (*)(SVEC *, SVEC *, s32))func_8012CEB0)(&in, &out, 0) & 0x2000) == 0) {
         ((void (*)(s32))func_8012ADE4)(p1);
         return 1;

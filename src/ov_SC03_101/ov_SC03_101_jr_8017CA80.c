@@ -3334,7 +3334,7 @@ void func_8017E938(s32 a0) {
         ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk18.w.unk1A.u = 0x3C00;
         ((Unkstruct_801202A0 *)a0)->unkC0.u = 1;
         CAST_SIGN(u8 *, a0, 0x58) = D_80196860;
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8000;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8000;
         ((Unkstruct_801202A0 *)a0)->extE.kSC02_026_801808D0.unkAE = -9;
         CAST_SIGN(u8 *, a0, 0xBC) = D_80196884;
         ((Unkstruct_801202A0 *)a0)->unkB4.s = 0;
@@ -3544,8 +3544,8 @@ void func_8017F450(void *a0) {
 
 void func_8017F48C(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unkC1.s = 0;
-        ((Unkstruct_801202A0 *)a0)->unk5E.s = 0;
-        ((Unkstruct_801202A0 *)a0)->unk5C.s &= 0xc800;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E.s = 0;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s &= 0xc800;
     }
 
 
@@ -3630,15 +3630,15 @@ extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 
 void func_8017F624(void *a0)
 {
-    u16 v = ((Unkstruct_801202A0 *)a0)->unk5E.u;
+    u16 v = ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E.u;
     if (v != 0x1D) {
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = 0;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0;
         ((Unkstruct_801202A0 *)a0)->unk2.u = 0x7;
     } else {
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8000;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8000;
     }
     ((Unkstruct_801202A0 *)a0)->unkC1.u = 0;
-    ((Unkstruct_801202A0 *)a0)->unk5E.u = 0;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E.u = 0;
 }
 
 
@@ -4457,7 +4457,7 @@ void func_80180864(void *arg0) {
 
     ((Unkstruct_801202A0 *)arg0)->unkC1.s = 0;
     CAST_WIDTH(s16, (s32)arg0, 0x5E) = 0;
-    ((Unkstruct_801202A0 *)arg0)->unk5C.u = 0x800;
+    ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u = 0x800;
     *(Blk4_80181EDC_80180400 *)&D_8019DCF8 = *(Blk4_80181EDC_80180400 *)&D_8019C978;
     func_80181E3C();
     func_80181F00((s32)&sp10, 0x1000, 0);
@@ -4726,7 +4726,7 @@ void func_80180E50(void *a0)
     } else {
         func_8001C2C4(v0);
         ((Unkstruct_801202A0 *)s0)->unk58.s = (s32)&D_8019AA28 | 0x40000000;
-        ((Unkstruct_801202A0 *)s0)->unk5C.u = 0x800;
+        ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u = 0x800;
         ((Unkstruct_801202A0 *)s0)->unk72 |= 0x1000;
         D_8019A9DC = ((Unkstruct_801202A0 *)s0)->blkDC.f.unkDC.val;
         func_8012AD50(s0);

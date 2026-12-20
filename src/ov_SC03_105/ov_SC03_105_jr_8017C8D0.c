@@ -3393,7 +3393,7 @@ void func_8017E7E8(s32 a0) {
     /* two separate `or`s: the ADDR_EXPR is not an INTEGER_CST so fold never
      * associates 0x20000000|0x40000000 into a single lui 0x6000 */
     ((Unkstruct_801202A0 *)a0)->unk58.s = ((s32)&D_8018E028 | 0x20000000) | 0x40000000;
-    ((Unkstruct_801202A0 *)a0)->unk5C.u |= 0x8000;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u |= 0x8000;
 }
 
 
@@ -3481,10 +3481,10 @@ void func_8017EB08(s32 param_1) {
 extern void func_8017F140(s32);
 
 s32 func_8017EBA8(void *a0) {
-    if (!(((Unkstruct_801202A0 *)a0)->unk5C.u & 1)) {
+    if (!(((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u & 1)) {
         return 0;
     }
-    if (((Unkstruct_801202A0 *)a0)->unk5E.u != 0x24) {
+    if (((Unkstruct_801202A0 *)a0)->unk5C.h.unk5E.u != 0x24) {
         ((void (*)(void))func_8017F140)();
         return 1;
     }
@@ -3554,7 +3554,7 @@ void func_8017EC98(void *a0) {
     *(s16 *)(obj + 0x1A) = ((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.val;
     *(s32 *)(obj + 0x4) |= 0x50000000;
     *(u16 *)(obj + 0x2C) |= 0x10;
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8000;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8000;
     ((Unkstruct_801202A0 *)a0)->extE.kSC03_105_8017EC5C.unkAE = -1;
     if (CAST_SIGN(u16, a0, 0x70) & 1) {
         func_8017F0C8((s32)a0, 0xFFF40000);
@@ -4417,7 +4417,7 @@ void func_80180100(void *a0)
         s32 v0;
         s32 v1;
 
-        ((Unkstruct_801202A0 *)s0)->unk5C.u &= 0xFFFE;
+        ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u &= 0xFFFE;
         if (((Unkstruct_801202A0 *)s0)->extE.kSC03_105_80180100.unkAC != 0) {
             ((Unkstruct_801202A0 *)s0)->extE.kSC03_105_80180100.unkAC--;
             v0 = ((Unkstruct_801202A0 *)s0)->extE.kSC03_105_80180100.unkAC;
@@ -4508,7 +4508,7 @@ void func_801802E0(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk2.s = 3;
     ((Unkstruct_801202A0 *)a0)->unk34.s = 5;
     ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x3F;
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)(v + 0x2);
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = *(u16 *)(v + 0x2);
     func_801824CC(a0, 0x1800, 0, -0x20, 0x800000);
     *(s16 *)&D_801BA5A0 = 0;
     *(s16 *)&D_801BA5A2 = 0;

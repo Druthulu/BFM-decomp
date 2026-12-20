@@ -3,6 +3,6 @@
 void SHARED_FN(s32 *a0, s32 a1) {
     guess_HideObjectModel((u8 *)a0);
     ((Unkstruct_801202A0 *)a0)->unk98.s = 0;
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0;
     guess_SetObjectPosAndYaw((s32)a0, a1);
 }

@@ -3119,9 +3119,9 @@ void func_8017D804(s32 a0) {
         func_8017E8F8(a0);
         func_8017F4FC((void *)a0);
         if (func_8012BDBC(a0, 0x200) == 0) {
-            ((Unkstruct_801202A0 *)a0)->unk5C.u |= 0x4000;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u |= 0x4000;
         } else {
-            ((Unkstruct_801202A0 *)a0)->unk5C.u &= 0xBFFF;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u &= 0xBFFF;
         }
     }
 }
@@ -3789,14 +3789,14 @@ s32 func_8017E8F8(s32 a0) {
             q[1] = 0;
         }
         CAST_WIDTH(s16, a0, 0x5E) = 0;
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = ((Unkstruct_801202A0 *)a0)->unk5C.u & 0xFFFE;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u & 0xFFFE;
         return 0;
     }
 
     if (((Unkstruct_801202A0 *)a0)->unk76.s <= 0) {
         return 0;
     }
-    if ((((Unkstruct_801202A0 *)a0)->unk5C.u & 1) == 0) {
+    if ((((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u & 1) == 0) {
         return 0;
     }
 
@@ -3805,18 +3805,18 @@ s32 func_8017E8F8(s32 a0) {
        and cross_jump (jump2, after sched2) merges the identical `sh` suffix
        into the single one the target shows at .L8017EA20.  (§193-C) */
     if (st == 0x23 || st == 0x24) {
-        ((Unkstruct_801202A0 *)a0)->unk60.s = 8;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk60.s = 8;
     } else if (st == 0x2A) {
-        ((Unkstruct_801202A0 *)a0)->unk60.s = (s16) CAST_SIGN(u16, a0, 0x60) / 10;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk60.s = (s16) CAST_SIGN(u16, a0, 0x60) / 10;
     } else {
-        ((Unkstruct_801202A0 *)a0)->unk60.s = (s16) CAST_SIGN(u16, a0, 0x60) / 5;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk60.s = (s16) CAST_SIGN(u16, a0, 0x60) / 5;
     }
-    func_8016AA50(a0, ((Unkstruct_801202A0 *)a0)->unk60.s);
+    func_8016AA50(a0, ((Unkstruct_801202A0 *)a0)->unk5C.h.unk60.s);
 
     ((Unkstruct_801202A0 *)a0)->extD.kSC06_024_8017D804.unk106 = 8;
     CAST_WIDTH(s16, a0, 0x5E) = 0;
     ((Unkstruct_801202A0 *)a0)->unk76.s = CAST_SIGN(u16, a0, 0x76) - CAST_SIGN(u16, a0, 0x60);
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = ((Unkstruct_801202A0 *)a0)->unk5C.u & 0xFFFE;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u & 0xFFFE;
 
     if (CAST_SIGN(u16, a0, 0x76) >= 0x1F && CAST_SIGN(u16, a0, 0x76) <= 0x32) {
         ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC06_024_8017D804.unkE4 |= 1;
@@ -4599,7 +4599,7 @@ void func_80180140(s32 param_1) {
 
     v0 = 0x800;
     a0 = CAST_SIGN(u16, param_1, 0x2) + 1;
-    ((Unkstruct_801202A0 *)param_1)->unk5C.u = v0;
+    ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = v0;
     v0 = ((Unkstruct_801202A0 *)param_1)->unk70.s;
     ((Unkstruct_801202A0 *)param_1)->unk58.s = ((v0 << 4) + (s32)&D_801935E8) | 0x50000000;
     ((Unkstruct_801202A0 *)param_1)->unk2.s = a0;
@@ -5106,7 +5106,7 @@ void func_80180D98(void *arg) {
                 ((Unkstruct_801202A0 *)arg)->unk6C = (s32) ptr;
                 temp = *(u16 *) ((s32) ptr + 0x36);
                 p20 = CAST_SIGN(s32 *, (s32) arg, 0x20);
-                ((Unkstruct_801202A0 *)arg)->unk5C.u = 0x800;
+                ((Unkstruct_801202A0 *)arg)->unk5C.h.unk5C.u = 0x800;
                 ((Unkstruct_801202A0 *)arg)->unkFE.s = temp;
                 *(s32 *) ((s32) p20 + 4) &= 0x7FFFFFFF;
             }
@@ -5225,9 +5225,9 @@ void func_80181068(s32 arg0) {
         case 0x263:
         case 0x25D:
         case 0x27A:
-            buf1[0] = ((Unkstruct_801202A0 *)p)->unk3A.u;
-            buf1[1] = ((Unkstruct_801202A0 *)p)->unk3E.u;
-            buf1[2] = ((Unkstruct_801202A0 *)p)->unk42.u;
+            buf1[0] = ((Unkstruct_801202A0 *)p)->unk38.h.unk3A.u;
+            buf1[1] = ((Unkstruct_801202A0 *)p)->unk38.h.unk3E.u;
+            buf1[2] = ((Unkstruct_801202A0 *)p)->unk38.h.unk42.u;
             buf2[0] = ((Unkstruct_801202A0 *)p)->unk4.i.hi.u;
             buf2[1] = ((Unkstruct_801202A0 *)p)->unk8.i.hi.u;
             buf2[2] = ((Unkstruct_801202A0 *)p)->unkC.i.hi.u;

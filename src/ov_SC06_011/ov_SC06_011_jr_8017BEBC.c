@@ -3639,7 +3639,7 @@ void func_8017E534(void *a0) {
     } else {
         guess_InitModelObject(v0, 0);
         CAST_SIGN(u8 *, (s32)a0, 0x58) = &D_80184278;
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x80;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x80;
         g = D_801ABBF4;
         CAST_SIGN(u16, (s32)a0, 0x2) += 1;
         if (g == 0) {
@@ -3994,11 +3994,11 @@ void func_8017EDA4(void *a0) {
 
         if (((Unkstruct_801202A0 *)a0)->unk70.s == 8 || ((Unkstruct_801202A0 *)a0)->unk70.s == 0xA) {
             ((Unkstruct_801202A0 *)a0)->unk34.u = 3;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8800;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8800;
         }
         if (((Unkstruct_801202A0 *)a0)->unk70.s == 9) {
             ((Unkstruct_801202A0 *)a0)->unk34.u = 2;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8800;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8800;
         }
         if (((Unkstruct_801202A0 *)a0)->unk70.s == 0xB) {
             ((Unkstruct_801202A0 *)a0)->unk34.u = 4;

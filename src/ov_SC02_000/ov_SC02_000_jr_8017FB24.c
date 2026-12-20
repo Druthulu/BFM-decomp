@@ -2811,7 +2811,7 @@ void func_8017FB24(int arg0)
             }
             CAST_WIDTH(u16, arg0, 0xe4) = 0x1e;
             CAST_WIDTH(u16, arg0, 0x5e) = 0;
-            ((Unkstruct_801202A0 *)arg0)->unk5C.u = 0xaa10;
+            ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u = 0xaa10;
             guess_UpdateActorModelMatrix(arg0);
             guess_ClearVelocityAndSetGravity(arg0);
             ((void (*)(int, void *))guess_SetLocalVelocity)(arg0, &(*(char *)D_8018E68C));

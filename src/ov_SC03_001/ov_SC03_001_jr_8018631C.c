@@ -3556,7 +3556,7 @@ void func_80186DDC(void *arg0) {
         guess_FreeActorDuringSpawn(arg0);
     } else {
         guess_InitModelObject(v0, ((Unkstruct_801202A0 *)arg0)->unk70.s == 0 ? (s32)&D_801C0404[0] : (s32)&D_801C04F4[0]);
-        ((Unkstruct_801202A0 *)arg0)->unk5C.u = 0x800;
+        ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u = 0x800;
         ((Unkstruct_801202A0 *)arg0)->unk58.s =
             (s32)&D_801C050C[((Unkstruct_801202A0 *)arg0)->unk70.s * 0x10] | 0x40000000;
         guess_SetObjectPosAndYaw((s32)arg0, (s32)&D_801C04FC[((Unkstruct_801202A0 *)arg0)->unk70.s * 8]);

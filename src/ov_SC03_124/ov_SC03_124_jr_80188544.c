@@ -4430,7 +4430,7 @@ void func_8018A4B8(s32 arg0) {
 
 void func_8018A594(s32 arg0)
 {
-    ((Unkstruct_801202A0 *)arg0)->unk5C.u = 0x8E10;
+    ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u = 0x8E10;
     if (((Unkstruct_801202A0 *)arg0)->unk76.s < 0x320) {
         ((Unkstruct_801202A0 *)arg0)->unk76.s = 0x384;
     }
@@ -4440,7 +4440,7 @@ void func_8018A594(s32 arg0)
 void func_8018A5B8(s32 arg0) {
     extern s32 D_801DE488;
 
-    ((Unkstruct_801202A0 *)arg0)->unk5C.u &= 0xFFFE;
+    ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u &= 0xFFFE;
     ((Unkstruct_801202A0 *)arg0)->unkC1.s = 4;
     ((Unkstruct_801202A0 *)arg0)->unkC2.u = 0;
     guess_SetLocalVelocity(arg0, (s32)&D_801DE488);
@@ -4513,7 +4513,7 @@ void func_8018A6C0(s32 a0) {
         CAST_ALIAS(u16, a0, 0xA) = D_801DE496;
         ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = D_801DE498;
         guess_SnapActorToGround((u8 *)a0);
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8E10;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8E10;
         if (((Unkstruct_801202A0 *)a0)->unk76.s < 0x320) {
             ((Unkstruct_801202A0 *)a0)->unk76.s = 0x384;
         }

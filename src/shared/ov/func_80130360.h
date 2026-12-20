@@ -4,7 +4,7 @@ extern s32 guess_CallActorEventHandler(int);
 void func_80130360(Unkstruct_801202A0 *a0) {
     a0->unkC1.u = 2;
     if (a0->unkB4.s & 2) {
-        a0->unk5C.s = 0;
+        a0->unk5C.h.unk5C.s = 0;
         a0->unk98.s = 0;
         a0->unk1C.s = 0;
     }

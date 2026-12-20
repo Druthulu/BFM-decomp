@@ -5317,7 +5317,7 @@ void func_80181A14(int param_1)
         guess_InitModelObject(((Unkstruct_801202A0 *)param_1)->unk20.p, D_8018A3AC[(s16)v1]);
         *(s32 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x28) = 0xB000D0;
         ((Unkstruct_801202A0 *)param_1)->unk58.s = (s32)D_8018A3D4 | 0x40000000;
-        ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0xC800;
+        ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0xC800;
         ((Unkstruct_801202A0 *)param_1)->unk75 = 0;
         ((void (*)(s32, s32))func_80181F98)(param_1, (s32)D_80196C04 + (((Unkstruct_801202A0 *)param_1)->unk70.s) * 12);
 

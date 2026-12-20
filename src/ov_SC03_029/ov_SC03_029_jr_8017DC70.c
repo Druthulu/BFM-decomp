@@ -3658,7 +3658,7 @@ void func_8017FC50(void *param_1) {
     extern void func_8017FF7C(s32 a0in);
     extern void func_801800D0(s32 a0);
 
-    if (((Unkstruct_801202A0 *)param_1)->unk5C.u & 1) {
+    if (((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u & 1) {
         KR_AS(void, func_8017FF7C)();
     }
     func_801800D0(param_1);

@@ -3775,7 +3775,7 @@ void func_8018F230(void *param_1)
     if (v0 != 0) {
         func_8001C2C4(v0);
         ((Unkstruct_801202A0 *)param_1)->unk58.s = (s32)D_80196C24 | 0x10000000;
-        ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0x800;
+        ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0x800;
         func_8018F2C4((s32)param_1);
         *(u16 *)((s32)param_1 + 0xDE) = CAST_NONSTRUCT(u16, *(s32 *)&D_801270CC, 6);
         CAST_ALIAS(s16, (s32)param_1, 0xA) = -0x880;
@@ -3803,21 +3803,21 @@ void func_8018F2C4(s32 a0)
     }
 
     if ((CAST_NONSTRUCT(u8, *(s32 *)&D_801270CC, 0xC1) - 3U) < 2) {
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = 0;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0;
         return;
     }
 
     p8 = &D_801270C8;
     if (*p8 == 0x1B) {
         ((Unkstruct_801202A0 *)a0)->unk58.s = (s32)D_80196C34;
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = 0;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0;
         return;
     }
 
     if (func_80185D6C() != 0) {
         var_s1 = 0x80;
     }
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x800;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x800;
     if (*p8 < 0x1B) {
         if (CAST_SIGN(s16, a0, 0xE) < CAST_NONSTRUCT(s16, *(s32 *)&D_801270CC, 0xE)) {
             CAST_WIDTH(u16, a0, 0xDC) = CAST_NONSTRUCT(s16, *(s32 *)&D_801270CC, 0xE);

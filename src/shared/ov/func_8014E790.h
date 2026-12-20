@@ -5,7 +5,7 @@ s32 func_8014E790(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
     s32 temp_a1;
     Unkstruct_801202A0 *temp_s0;
     temp_s0 = arg0->unk180;
-    if ((temp_s0->unk0 == 0) || !(temp_s0->unk5C.u & 0x20) || (temp_a1 = temp_s0->unk58.s, (temp_a1 == 0)) || (func_80135888(temp_s0->unk20.val, temp_a1, arg1, arg2) == 0)) {
+    if ((temp_s0->unk0 == 0) || !(temp_s0->unk5C.h.unk5C.u & 0x20) || (temp_a1 = temp_s0->unk58.s, (temp_a1 == 0)) || (func_80135888(temp_s0->unk20.val, temp_a1, arg1, arg2) == 0)) {
         arg0->unk180 = NULL;
         return 0;
     }

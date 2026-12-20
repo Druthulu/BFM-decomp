@@ -3126,18 +3126,18 @@ s32 func_8018233C(s32 arg0) {
     s32 target;
     s16 *p;
 
-    flags = ((Unkstruct_801202A0 *)arg0)->unk5C.u;
+    flags = ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u;
     if (!(flags & 1)) {
         return 0;
     }
     if (CAST_WIDTH(u16, arg0, 0x5E) == 0x22) {
-        ((Unkstruct_801202A0 *)arg0)->unk5C.u = flags & 0xFFFE;
+        ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u = flags & 0xFFFE;
         CAST_WIDTH(u16, arg0, 0x5E) = 0;
         return 0;
     }
 
     p = &D_8018EDFC;
-    ((Unkstruct_801202A0 *)arg0)->unk60.s = 8;
+    ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk60.s = 8;
     func_8012E9C0(arg0);
     *p -= CAST_SIGN(u16, arg0, 0x60);
 
@@ -3159,7 +3159,7 @@ s32 func_8018233C(s32 arg0) {
         *p = 0;
         target = ((Unkstruct_801202A0 *)arg0)->unk64;
         *(s16 *)(target + 0x2) = 4;
-        ((Unkstruct_801202A0 *)arg0)->unk5C.u = 0;
+        ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u = 0;
         ((Unkstruct_801202A0 *)arg0)->unk2.s = 0xA;
         return 1;
     }
@@ -3986,9 +3986,9 @@ s32 func_80183CA4(s32 a0) {
     s32 ret;
     s16 sp[7];
 
-    sp[0] = ((Unkstruct_801202A0 *)s0)->unk3A.u;
-    sp[1] = ((Unkstruct_801202A0 *)s0)->unk3E.u;
-    sp[2] = ((Unkstruct_801202A0 *)s0)->unk42.u;
+    sp[0] = ((Unkstruct_801202A0 *)s0)->unk38.h.unk3A.u;
+    sp[1] = ((Unkstruct_801202A0 *)s0)->unk38.h.unk3E.u;
+    sp[2] = ((Unkstruct_801202A0 *)s0)->unk38.h.unk42.u;
     guess_ApplyAccelAndVelocity(s0);
     sp[4] = ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u;
     sp[5] = ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u;
@@ -4084,7 +4084,7 @@ void func_80183F0C(void *a0) {
     ((Unkstruct_801202A0 *)a0)->unk2.s = 3;
     ((Unkstruct_801202A0 *)a0)->unk34.u = 0;
     ((Unkstruct_801202A0 *)a0)->unk1C.s = 30;
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = *(u16 *)((char *)t + 2);
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = *(u16 *)((char *)t + 2);
     t = CAST_SIGN(void *, (char *)a0, 0x20);
     *(u16 *)((char *)t + 0x1A) = 0x1800;
     *(u16 *)((char *)t + 0x18) = 0x1800;

@@ -3420,10 +3420,10 @@ s32 a0;
     s0 = ((Unkstruct_801202A0 *)a0)->unkFC.s;
     if (s0 != 0) {
         if ((guess_GetGameVarByte(0xCE) & 0xFF) >= s0) {
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = 0;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0;
             return;
         }
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x800;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x800;
         if (((Unkstruct_801202A0 *)a0)->unkFC.s != 0) {
             goto L474;
         }

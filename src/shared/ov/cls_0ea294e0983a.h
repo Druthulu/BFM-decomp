@@ -5,7 +5,7 @@ void SHARED_FN(Unkstruct_801202A0 *arg0)
 {
     arg0->unk98.s = 1;
     arg0->unk1C.s = 1;
-    arg0->unk5C.u = 0x8810;
+    arg0->unk5C.h.unk5C.u = 0x8810;
     arg0->unkB4.s &= ~1;
     arg0->unkC4 |= 2;
     if (arg0->unk76.s < 0x370) {

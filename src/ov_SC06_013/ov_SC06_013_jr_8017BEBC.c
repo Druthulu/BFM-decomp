@@ -3080,7 +3080,7 @@ void func_8017D700(void *a0)
         guess_FreeActorDuringSpawn(s0);
     } else {
         func_8001C2C4(v0);
-        ((Unkstruct_801202A0 *)s0)->unk5C.u = 0x20;
+        ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u = 0x20;
         ((Unkstruct_801202A0 *)s0)->unk58.s = (s32)D_8018278C;
         ((Unkstruct_801202A0 *)s0)->unk75 = 4;
         CAST_SIGN(u16, (u8 *)s0, 0x2) += 1;
@@ -3186,7 +3186,7 @@ void func_8017D964(s32 arg0) {
     } else {
         guess_InitModelObject(v0, 0);
         ((Unkstruct_801202A0 *)arg0)->unk2.s = 1;
-        ((Unkstruct_801202A0 *)arg0)->unk5C.s = 0x20;
+        ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.s = 0x20;
         ((Unkstruct_801202A0 *)arg0)->unk58.s = (u32)&D_8018279C | 0x40000000;
         *(s16*)((u8*)(((Unkstruct_801202A0 *)arg0)->unk20.val) + 0x12) = ((Unkstruct_801202A0 *)arg0)->unkFC.u;
     }
@@ -3534,11 +3534,11 @@ void func_8017E1C4(void *a0) {
 
         if (((Unkstruct_801202A0 *)a0)->unk70.s == 8 || ((Unkstruct_801202A0 *)a0)->unk70.s == 0xA) {
             ((Unkstruct_801202A0 *)a0)->unk34.u = 3;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8800;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8800;
         }
         if (((Unkstruct_801202A0 *)a0)->unk70.s == 9) {
             ((Unkstruct_801202A0 *)a0)->unk34.u = 2;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8800;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8800;
         }
         if (((Unkstruct_801202A0 *)a0)->unk70.s == 0xB) {
             ((Unkstruct_801202A0 *)a0)->unk34.u = 4;
@@ -3830,7 +3830,7 @@ void func_8017E930(void *arg0) {
     best = 0x7FFFFFFF;
     for (i = 0; i < 0x60; i++) {
         p = &guess_g_ObjectTable[i * 0x10C];
-        if ((((Unkstruct_8017E930_2 *)p)->unk0 != 0) && ((((Unkstruct_8017E930_2 *)p)->unk5C.u & 0x80) != 0)) {
+        if ((((Unkstruct_8017E930_2 *)p)->unk0 != 0) && ((((Unkstruct_8017E930_2 *)p)->unk5C.h.unk5C.u & 0x80) != 0)) {
             t = (s16)func_80013328((s32)arg0 + 4, (s32)p + 4);
             if (t < best) {
                 best = t;

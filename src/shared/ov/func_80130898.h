@@ -4,7 +4,7 @@ extern s32 guess_CallActorEventHandler(int);
 void func_80130898(Unkstruct_801202A0 *a0) {
     if (a0->unkB4.s & 0x4000) {
         a0->unkAA = 0x100;
-        a0->unk5C.u = a0->unk5C.u & 0xFFFE;
+        a0->unk5C.h.unk5C.u = a0->unk5C.h.unk5C.u & 0xFFFE;
     }
     KR_AS(s32, guess_CallActorEventHandler)((int)a0, 0x28);
 }

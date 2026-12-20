@@ -3787,7 +3787,7 @@ void func_80187B80(s32 a0)
     u16 pos[4];
     u16 t0, t1, t2;
 
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0xA810;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0xA810;
     ((Unkstruct_801202A0 *)a0)->unk2.s = ((Unkstruct_801202A0 *)a0)->unk34.u;
 
     t0 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
@@ -4453,7 +4453,7 @@ void func_80188DE4(void *a0) {
 
 
 void func_80188E8C(s32 arg0) {
-    ((Unkstruct_801202A0 *)arg0)->unk5C.u = 0x8E10;
+    ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u = 0x8E10;
     if (((Unkstruct_801202A0 *)arg0)->unk76.s < 800) {
         ((Unkstruct_801202A0 *)arg0)->unk76.s = 900;
     }
@@ -4467,7 +4467,7 @@ void func_80188EB0(void *arg0) {
 
     ((Unkstruct_801202A0 *)arg0)->unkC1.s = 4;
     ((Unkstruct_801202A0 *)arg0)->unkC2.u = 0;
-    ((Unkstruct_801202A0 *)arg0)->unk5C.u &= ~1;
+    ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u &= ~1;
     guess_SetLocalVelocity((s32)arg0, (s32)D_801D0990);
     ((Unkstruct_801202A0 *)arg0)->unk1C.s = 0;
     ((Unkstruct_801202A0 *)arg0)->extD.kSC03_118_80188DE4.unk108 = 0x28;
@@ -4562,7 +4562,7 @@ void *a0;
         CAST_ALIAS(u16, (s32)a0, 0xA) = D_801D099E;
         ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = D_801D09A0;
         guess_SnapActorToGround(a0);
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8E10;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8E10;
         if (((Unkstruct_801202A0 *)a0)->unk76.s < 0x320) {
             ((Unkstruct_801202A0 *)a0)->unk76.s = 0x384;
         }
@@ -4882,7 +4882,7 @@ void func_801896F4(void *a0) {
         ((Unkstruct_801202A0 *)a0)->unk2.s = 2;
         ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x20;
         ((void (*)(s32, void *))guess_StartActorSequence)((s32)a0, D_801D1548);
-        ((Unkstruct_801202A0 *)a0)->unk5C.s = 0;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = 0;
         guess_RequestSound(0x5BF, 0);
     } else if (mode == 2) {
         ((Unkstruct_801202A0 *)a0)->unk2.s = 2;

@@ -4145,7 +4145,7 @@ void func_8017DF1C(s32 a0) {
 
 void func_8017DFA0(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unkAA = 0;
-    ((Unkstruct_801202A0 *)a0)->unk5C.s = 0;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.s = 0;
     ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk18.w.unk18.s = 0x1800;
     ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk18.w.unk1C.s = 0x1800;
     ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk18.w.unk1A.s = 0x100;
@@ -4198,7 +4198,7 @@ void func_8017E014(s32 a0)
             ((Unkstruct_801202A0 *)a0)->unkC1.s = 0;
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk2C.u &= 0xFFEF;
             ((Unkstruct_801202A0 *)a0)->unk98.s = 1;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8810;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8810;
             ((Unkstruct_801202A0 *)a0)->unk1C.s = 1;
             ((Unkstruct_801202A0 *)a0)->unkB4.s &= ~1;
             ((Unkstruct_801202A0 *)a0)->unkC4 |= 2;
@@ -4296,16 +4296,16 @@ void func_8017E414(s32 arg0) {
 
     pa = (s32 *) &guess_g_PlayerActor;
     if (D_801270C8 == 0) {
-        ((Unkstruct_801202A0 *)arg0)->unk5C.u &= ~0x1000;
+        ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u &= ~0x1000;
         return;
     }
     if (*(s16 *)((s8 *)guess_g_PlayerModelPtr + 0x12) == 0x800) {
-        ((Unkstruct_801202A0 *)arg0)->unk5C.u |= 0x1000;
+        ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u |= 0x1000;
     } else {
-        ((Unkstruct_801202A0 *)arg0)->unk5C.u &= ~0x1000;
+        ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u &= ~0x1000;
     }
     if (arg0 == ((Unkstruct_80126B58 *)pa)->unk170) {
-        ((Unkstruct_801202A0 *)arg0)->unk5C.u &= ~0x1000;
+        ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u &= ~0x1000;
         func_8017D6C0();
         ((Unkstruct_801202A0 *)arg0)->unk2.s = 2;
         CAST_ALIAS(s32, arg0, 0x1C) = 0x28;
@@ -4529,7 +4529,7 @@ void func_8017E988(s32 param_1) {
     }
     ((Unkstruct_801202A0 *)param_1)->unk84.s = 0xA;
     ((Unkstruct_801202A0 *)param_1)->extD.kSC03_023_8017DF1C.unk102 = 1;
-    ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0;
+    ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0;
     if ((guess_GetGameVarByte(0xCC) & 0xFF) != 0xF) {
         func_800291A0(0xCC, 1);
     }

@@ -3267,7 +3267,7 @@ void func_8017F4CC(s32 a0) {
 
         if (v0 & 0x1) {
             ((Unkstruct_801202A0 *)a0)->unk2.s = 6;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u &= 0x5FFF;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u &= 0x5FFF;
         } else {
             ((Unkstruct_801202A0 *)a0)->unkC0.u = 1;
             CAST_SIGN(void *, a0, 0xBC) = &D_8019C00C;

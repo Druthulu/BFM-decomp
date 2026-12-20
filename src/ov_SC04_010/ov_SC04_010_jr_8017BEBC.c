@@ -2990,7 +2990,7 @@ extern u8 D_80181D00[];
 void func_8017D560(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unkC1.s = 0;
     CAST_WIDTH(s16, a0, 0x5E) = 0;
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0;
     guess_SetGameFlag(0xBC, 1);
     if (((Unkstruct_801202A0 *)a0)->unkCC.val != 0) {
         guess_ZeroMemory((void *)((Unkstruct_801202A0 *)a0)->unkCC.val, 0x38);

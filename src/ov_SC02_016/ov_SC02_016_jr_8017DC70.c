@@ -3519,7 +3519,7 @@ void func_8017F630(s32 param_1)
         return;
     }
     func_8001C2C4(v0);
-    ((Unkstruct_801202A0 *)param_1)->unk5C.s = 0x40;
+    ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.s = 0x40;
     ((Unkstruct_801202A0 *)param_1)->unk2.u = ((Unkstruct_801202A0 *)param_1)->unk2.u + 1;
     v1 = ((Unkstruct_801202A0 *)param_1)->unk70.s;
     ((Unkstruct_801202A0 *)param_1)->unk58.s = (s32)&D_80188104[v1 << 4];
@@ -4103,7 +4103,7 @@ void func_801804F8(int param_1)
         ((Unkstruct_801202A0 *)param_1)->unk8.i.hi.u = *(unsigned short *)(param_1 + 0x8A);
         ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = *(unsigned short *)(param_1 + 0x8C);
         guess_UpdateActorModelMatrix(param_1);
-        ((Unkstruct_801202A0 *)param_1)->unk5C.u &= ~1;
+        ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u &= ~1;
         ((Unkstruct_801202A0 *)param_1)->unkC1.s = 0;
         CAST_WIDTH(short, param_1, 0x5E) = 0;
         ((Unkstruct_801202A0 *)param_1)->unkAA = 0;
@@ -4167,7 +4167,7 @@ extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 void func_801806DC(s32 a0) {
     ((Unkstruct_801202A0 *)a0)->unk2.s = 5;
     ((Unkstruct_801202A0 *)a0)->unk34.u = 0;
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0xAA10;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0xAA10;
     ((void (*)(s32, void *))guess_StartActorSequence)(a0, &D_801AFF2C);
     guess_ClearVelocityAndSetGravity(a0);
 }
@@ -4185,7 +4185,7 @@ void func_80180728(s32 param_1) {
 
     ((Unkstruct_801202A0 *)param_1)->unk2.s = 1;
     ((Unkstruct_801202A0 *)param_1)->unk34.u = 0;
-    ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0xAA10;
+    ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0xAA10;
     ((Unkstruct_801202A0 *)param_1)->unk1C.s = (rand() & 0x1F) + 0x28;
 
     {
@@ -4319,7 +4319,7 @@ void func_8018099C(s32 param_1)
 
         ((Unkstruct_801202A0 *)param_1)->unk2.s = v0;
         ((Unkstruct_801202A0 *)param_1)->unk34.s = 0;
-        ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0xAA10;
+        ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0xAA10;
         r = rand();
         p = &d;
         r = r & 0x1F;
@@ -4487,7 +4487,7 @@ void func_80180BD8(s32 a0)
         if (d[0] + d[2] > 0x8FFFF || guess_DistSqToPlayer(a0) > 0x10000) {
             ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
             ((Unkstruct_801202A0 *)a0)->unk34.u = 0;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = 0xAA10;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0xAA10;
             ((Unkstruct_801202A0 *)a0)->unk1C.s = (rand() & 0x1F) + 0x28;
 
             d[0] = CAST_SIGN(s16, a0, 0x6) - CAST_SIGN(s16, a0, 0x88);

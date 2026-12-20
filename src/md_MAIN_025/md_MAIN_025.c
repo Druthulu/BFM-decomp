@@ -179,7 +179,7 @@ void func_800CB23C(void *a0) {
     extern void guess_InitModelObjectKind3(void *a0, void *a1);
     extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
     extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
-    extern void guess_SetWaitTimer_2(s32 *a0, s16 a1);
+    extern void guess_SetWaitTimer_2(void *a0, s16 a1);
     extern void guess_NextStep(void *a0);
     extern void func_800CB758(Unkstruct_80126B58 *a0);
     extern void func_800CB6CC(void *a0);
@@ -238,7 +238,7 @@ void func_800CB300(s32 arg0) {
     extern s32 func_800CB7B0(s32 a0);
     extern void func_800CB760(Unkstruct_801202A0 *a0, s16 a1);
     extern s32 func_8016380C(s32 a0, s32 a1);
-    extern void guess_SetWaitTimer_2(s32 *a0, s16 a1);
+    extern void guess_SetWaitTimer_2(void *a0, s16 a1);
     extern void func_80147364(u16 a0, s32 a1);
     extern void guess_PlaySoundUnlessSkipped(s32 arg0);
     extern void guess_NextStep(void *a0);
@@ -369,9 +369,9 @@ void func_800CB758(Unkstruct_80126B58 *a0) {
 
 
 void func_800CB760(Unkstruct_801202A0 *a0, s16 a1) {
-    if (a0->unk60.s != a1) {
+    if (a0->unk5C.h.unk60.s != a1) {
         guess_PlaySoundUnlessSkipped((u16)a1);
-        a0->unk60.s = a1;
+        a0->unk5C.h.unk60.s = a1;
     }
 }
 
@@ -495,7 +495,7 @@ void func_800CBA14(void *a0) {
 }
 
 
-extern void guess_SetWaitTimer_2(s32 *a0, s16 a1);
+extern void guess_SetWaitTimer_2(void *a0, s16 a1);
 extern void guess_NextStep(void *a0);
 void func_800CBA2C(s32 *a0) {
     guess_SetWaitTimer_2(a0, 8);
@@ -507,7 +507,7 @@ void func_800CBA60(void *a0) {
     extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
     extern void func_8001CB00(s32 a0, void *a1, s32 a2, s32 a3);
     extern void func_800CBB50(Unkstruct_800B5BD8 *a0);
-    extern void guess_SetWaitTimer_2(s32 *a0, s16 a1);
+    extern void guess_SetWaitTimer_2(void *a0, s16 a1);
     extern void guess_NextStep(void *a0);
     extern u8 D_800CBF20[];
     void *s2;

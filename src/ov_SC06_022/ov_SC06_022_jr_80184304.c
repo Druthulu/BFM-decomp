@@ -2926,7 +2926,7 @@ void func_80184304(s32 a0) {
         {
             u16 t = *(u16 *)((u8 *)((Unkstruct_801202A0 *)a0)->unk78 + 2);
             CAST_WIDTH(u16, a0, 0x5E) = 0;
-            ((Unkstruct_801202A0 *)a0)->unk5C.u = t;
+            ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = t;
         }
         if (CAST_SIGN(u16, a0, 2) == 0xD) {
             return;
@@ -3025,7 +3025,7 @@ extern void func_80187094(s32 a0, s32 a1);
 
 void func_80184928(s32 *a0) {
     s32 s0 = a0;
-    ((Unkstruct_801202A0 *)s0)->unk5C.u = 0;
+    ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u = 0;
     guess_HideObjectModel((u8 *)s0);
     ((Unkstruct_801202A0 *)s0)->unk1C.s = 0xA;
     func_80187094(s0, (((Unkstruct_801202A0 *)s0)->unk70.u & 0xF) + 2);
@@ -3060,7 +3060,7 @@ void func_801849BC(s32 *a0) {
     ((Unkstruct_801202A0 *)s0)->unkC3 = 0;
     ((Unkstruct_801202A0 *)s0)->unk1C.u = 0;
     KR_AS(void, func_80131B14)();
-    switch (((Unkstruct_801202A0 *)s0)->unk5E.u) {
+    switch (((Unkstruct_801202A0 *)s0)->unk5C.h.unk5E.u) {
     case 9:
     case 0x1C:
         guess_SetLocalVelocity(s0, (s32)&D_801BD2C4);

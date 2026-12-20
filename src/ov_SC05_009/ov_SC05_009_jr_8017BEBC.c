@@ -3077,7 +3077,7 @@ void func_8017D6AC(void *param_1)
         func_8001C2C4((s32)s0);
         CAST_SIGN(u8 *, (s32)param_1, 0x58) = D_80182554;
         ((Unkstruct_801202A0 *)param_1)->unk75 = 5;
-        ((Unkstruct_801202A0 *)param_1)->unk5C.u |= 0x400;
+        ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u |= 0x400;
         func_8012AD44((s32 *)param_1, 4);
         return;
     }
@@ -3490,7 +3490,7 @@ extern void (*D_80193894[])(void);
  * Declarations: guess_AllocModelObject / guess_FreeActorDuringSpawn / guess_InitModelObject are already
  * file-scope in this TU with these EXACT signatures (grepped), so re-declared
  * identically here (law 2). func_80132EF4 is declared identically across many
- * sibling TUs (extern s32 func_80132EF4(s32 a0, s32 a1);) though not yet in
+ * sibling TUs (extern s32 func_80132EF4(void *a0, s32 a1);) though not yet in
  * THIS TU — adopting that convention. func_8017E2BC is defined later in this
  * same TU (INCLUDE_ASM) with no separate prototype anywhere else, so this is
  * a fresh forward declaration by access shape (one pointer arg, no return
@@ -3630,7 +3630,7 @@ void func_8017E3AC(void *a0)
         ((Unkstruct_801202A0 *)a0)->extD.kcls_4a3ca2577184.unk100 = 1;
     }
 
-    ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8400;
+    ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8400;
     ((Unkstruct_801202A0 *)a0)->unk75 = 2;
 
     {
@@ -3746,13 +3746,13 @@ void func_8017E70C(s32 param_1) {
         ((Unkstruct_801202A0 *)param_1)->unk2.s = 6;
         ((Unkstruct_801202A0 *)param_1)->unk1C.s = 0x20;
         guess_StartActorSequence(param_1, D_80193E94);
-        ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0;
+        ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0;
         guess_RequestSound(0x5BF, 0);
     } else if (((Unkstruct_801202A0 *)param_1)->unkFE.s == 2) {
         ((Unkstruct_801202A0 *)param_1)->unk2.s = 6;
         ((Unkstruct_801202A0 *)param_1)->unk1C.s = 0x20;
         guess_StartActorSequence(param_1, D_80193F9C);
-        ((Unkstruct_801202A0 *)param_1)->unk5C.u = 0x8C00;
+        ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u = 0x8C00;
     }
 }
 

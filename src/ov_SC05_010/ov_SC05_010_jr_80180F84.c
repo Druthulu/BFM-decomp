@@ -2995,7 +2995,7 @@ void func_801814AC(s32 param_1) {
     s32 var;
     u8 t;
 
-    func_8016AA50(param_1, ((Unkstruct_801202A0 *)param_1)->unk60.s);
+    func_8016AA50(param_1, ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk60.s);
     if (CAST_SIGN(u16, param_1, 0x82) & 1) {
         guess_RespawnSmallObjectType1E(param_1);
         guess_StartPadVibration(D_80192860);
@@ -3019,7 +3019,7 @@ void func_801814AC(s32 param_1) {
         *(u16 *)(D_801C7E30 + 0x70) &= 0xFFFE;
     }
     guess_RequestSound(0x8A0, 0);
-    if (((Unkstruct_801202A0 *)param_1)->unk5E.b != 0x1D) {
+    if (((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5E.b != 0x1D) {
         if (((Unkstruct_801202A0 *)param_1)->extF.kSC05_010_80181B4C.unkC8 != 0) {
             func_8002A520(param_1);
         }
@@ -3192,7 +3192,7 @@ void func_80181B4C(void *a0)
             return;
         }
         func_8001C2C4(v0);
-        ((Unkstruct_801202A0 *)a0)->unk5C.u = 0x8000;
+        ((Unkstruct_801202A0 *)a0)->unk5C.h.unk5C.u = 0x8000;
         ((Unkstruct_801202A0 *)a0)->unk58.s = (s32)D_801928B8 | 0x40000000 | 0x20000000;
         ((Unkstruct_801202A0 *)a0)->unk76.s = 10000;
         ((Unkstruct_801202A0 *)a0)->unkC0.u = 1;
