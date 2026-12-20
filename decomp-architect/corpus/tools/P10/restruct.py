@@ -9317,9 +9317,14 @@ def t_noncast(masked, d, base, tname, s0, s1, covered, skip, old=None, rel=None)
 def t_value_casts(masked, d, base, T, s0, s1, head_inner):
     """(T22.c19, GKIND) Insertions casting every value assigned to the local `base` in masked[s0:s1] (its initializer, `base = rhs;`)
     to `(T *)(rhs)`: [(pos, pos, text)] pairs. Not cast: 0 / NULL, a value already spelled `(T *)…`, a plain name declared `void *` /
-    `T *`. A pointer cast emits no code."""
+    `T *`. A pointer cast emits no code. T22.c41 (GSTORE): a store through the base (`*base = v`, `*(U *)base = v`) assigns no value
+    to it: skipped (was wrapped: `(T *)(<struct value>)`, `cannot convert to a pointer type`)."""
     out = []
     for m in re.finditer(r"(?<![\w.>$])" + re.escape(base) + r"\s*=(?!=)\s*([^;]+);", masked[s0:s1]):
+        pre = masked[s0:s0 + m.start()].rstrip()
+        dm = re.search(r"([A-Za-z_]\w*)?\s*\*[\s*]*$", pre)                  # `T *base =` declares; `*base =` / `else *base =` stores
+        if (dm and (dm.group(1) is None or dm.group(1) in ("else", "do", "return"))) or re.search(r"\(\s*(?:struct\s+)?[A-Za-z_]\w*\s*\*+\s*\)$", pre):
+            continue
         a, b = s0 + m.start(1), s0 + m.start(1) + len(m.group(1).rstrip())
         r = masked[a:b]
         if re.fullmatch(r"0|NULL|\(\s*void\s*\*\s*\)\s*0", r) or r.startswith(f"({T} *)"):
@@ -14006,7 +14011,12 @@ def type_selftest(ok):
            not Rk["blocked"] and "    TTyp_W *v1 = (TTyp_W *)(a0 + 0x60);\n    v1->x4 = 1;\n}" in Rk["files"].get(c19, "")
            and Rkn["blocked"] and Rkn["pending"] == ["kind arith: judgment"],
            str(Rk["pending"]) + str(Rkn["pending"]) + Rk["files"].get(c19, "")[-160:])
-        Rh, Rhn, Rhw = t_plan(f"{c19}:ft_gh:a0", "TTyp_K"), t_plan(f"{c19}:ft_gh:a0"), t_plan(f"{c19}:ft_gh:a0", "TTyp_W")
+        m41 = ("void ft_gs(u8 *a, u8 *b, s32 c) {\n    u8 *dst;\n    dst = a + 8;\n    *(Blk8 *)dst = *(Blk8 *)(a + 0x10);\n"
+               "    * dst = 1;\n    if (c) dst = b + 4;\n}\n")
+        v41 = t_value_casts(m41, None, "dst", "SVECTOR", m41.index("{"), len(m41), "")
+        ok("T T22.c41 GSTORE: GKIND's value casts skip stores through the base (`*(U *)dst = v`, `* dst = v`); `if (c) dst = v` cast",
+           [m41[a - 6:a + 5] for (a, _, t) in v41 if t.startswith("(")] == ["dst = a + 8", "dst = b + 4"] and len(v41) == 4, str(v41))
+        Rh, Rhn, Rhw =t_plan(f"{c19}:ft_gh:a0", "TTyp_K"), t_plan(f"{c19}:ft_gh:a0"), t_plan(f"{c19}:ft_gh:a0", "TTyp_W")
         ok("T T22.c19 GHEAD: --type T wins over a view of T's head struct (the view kept); with no --type or a T the views do not "
            "prefix, 2+ cast types",
            t_is_head("TTyp_KH", "TTyp_K") and not t_is_head("TTyp_K", "TTyp_KH") and not t_is_head("TTyp_KH", "TTyp_W")
