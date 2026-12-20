@@ -886,7 +886,7 @@ extern u8 D_800D8D10[];
 extern s16 D_80078E9E;
 extern void func_801550FC(s32 a0);
 extern void func_80154ED8(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_80154F9C(s32 a0);
+extern void func_80154F9C(Unkstruct_80126B58 *a0);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern void func_801550FC(s32 arg0);
 extern s32 func_8001D150(s32, s32);
@@ -5033,8 +5033,8 @@ extern s32 func_8012B77C(s32 out, HiLo32 *from, HiLo32 *to);
 
 /* same-TU INCLUDE_ASM neighbours -- no decl in the TU, free */
 extern void func_80180F30(s32 target, u16 *cur, s32 step);   /* DEFINED in TU L4503 */
-extern void func_80180FB4(s32 a0);
-extern void func_801810C0(s32 a0);
+extern void func_80180FB4(Unkstruct_801202A0 *a0);
+extern void func_801810C0(Unkstruct_801202A0 *a0);
 extern void func_80180EE0(Unkstruct_801202A0 *a0);
 
 /* ---- data ---- */

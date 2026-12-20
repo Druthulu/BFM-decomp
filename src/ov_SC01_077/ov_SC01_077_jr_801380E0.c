@@ -816,7 +816,7 @@ void func_80138BE0(int p)
 
 extern void func_80139BE0(int param_1);
 extern void func_80139C7C(struct S8013A0A4 *a0);
-extern s32 func_8013A8FC(s32);
+extern s32 func_8013A8FC(struct S8013A0A4 *arg0);
 
 s32 func_80138C60(s32 arg0)
 {

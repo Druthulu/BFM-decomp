@@ -895,7 +895,7 @@ extern void func_80154C24(s32 param_1, s32 *param_2, s32 *param_3);
 extern u8 D_800D8D10[];
 extern s16 D_80078E9E;
 extern void func_801550FC(s32 a0);
-extern void func_80154F9C(s32 a0);
+extern void func_80154F9C(Unkstruct_80126B58 *a0);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern Unkstruct_8013B83C D_801808B4[];
 extern void func_801550FC(s32 arg0);

@@ -681,25 +681,25 @@ extern void func_800CDBF4(Ent_80164930_80164930 *s0);
 extern u8 D_800CE068[];
 extern u8 D_800CE08C[];
 
-void func_800CDAB4(s32 *param_1) {
+void func_800CDAB4(Unkstruct_80126B58 *param_1) {
     s32 s0;
     s32 v0;
 
     s0 = func_80146578();
-    ((Unkstruct_80126B58 *)param_1)->unk20.val = s0;
+    param_1->unk20.val = s0;
     if (s0 != 0) {
         func_8001CC3C(s0, D_800CE068, 0x234, 0x1C0);
         *(u8 *)((s32)s0 + 0x27) = 0x26;
         *(u16 *)((s32)s0 + 0x1A) = 0x2000;
         *(u16 *)((s32)s0 + 0x18) = 0x2000;
         *(u32 *)((s32)s0 + 4) |= 0x8000000;
-        v0 = ((Unkstruct_80126B58 *)param_1)->unk50 * 8;
+        v0 = param_1->unk50 * 8;
         CAST_WIDTH(U8x, (s32)param_1, 0x60) = *(U8x *)(&D_800CE08C[v0]);
         guess_SetWaitTimer_2(param_1, 0);
-        ((void (*)(s32 *))func_800CDBF4)(param_1);
+        ((void (*)(void *))func_800CDBF4)(param_1);
         guess_NextStep(param_1);
     } else {
-        ((void (*)(s32 *))guess_FreeObjectAndSubObject_27)(param_1);
+        ((void (*)(void *))guess_FreeObjectAndSubObject_27)(param_1);
     }
 }
 

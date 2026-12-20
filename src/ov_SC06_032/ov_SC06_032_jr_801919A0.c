@@ -878,7 +878,7 @@ extern u8 D_800D8D10[];
 extern s16 D_80078E9E;
 extern void func_801550FC(s32 a0);
 extern void func_80154ED8(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_80154F9C(s32 a0);
+extern void func_80154F9C(Unkstruct_80126B58 *a0);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern void func_801550FC(s32 arg0);
 extern s32 func_8001D150(s32, s32);
@@ -2809,7 +2809,7 @@ extern void (*D_801BEF64[])(void);
 extern void func_80186834(void *a0);
 extern void guess_RequestSound(s32 arg0, s32 arg1);
 extern void func_80186B70(void *a0);
-extern void func_80186E18(s32 param_1);
+extern void func_80186E18(Unkstruct_801202A0 *param_1);
 extern s32 rcos(s32 a0); /* rsin-like: angle (0..0xFFF) -> 1.12 fixed */
 extern s32 rsin(s32 a0); /* rcos-like: angle (0..0xFFF) -> 1.12 fixed */
 extern s32 func_80187180(s32 out, SVECTOR *from, SVECTOR *to);

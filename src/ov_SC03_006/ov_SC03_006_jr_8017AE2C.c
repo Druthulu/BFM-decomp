@@ -883,7 +883,7 @@ extern u8 D_800D8D10[];
 extern s16 D_80078E9E;
 extern void func_801550FC(s32 a0);
 extern void func_80154ED8(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_80154F9C(s32 a0);
+extern void func_80154F9C(Unkstruct_80126B58 *a0);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern void func_801550FC(s32 arg0);
 extern s32 func_8001D150(s32, s32);
@@ -12045,7 +12045,7 @@ extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8012BD3C(s32 a0, s32 a1, s32 a2);
 extern s32 func_80189C68(s32 *arg0);
-extern void func_80189B3C(s32 a0);
+extern void func_80189B3C(Unkstruct_801202A0 *a0);
 extern s32 func_80189CD4(s32 a0);
 extern void func_80189E1C(s32 a0);
 
@@ -12156,7 +12156,7 @@ void func_801893BC(void *a0)
 }
 
 
-extern void func_80189B3C(s32);
+extern void func_80189B3C(Unkstruct_801202A0 *);
 /* $v0 at exit: result of func_80189B3C; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x20, ov_SC03_006 objdump */
     s32 func_8018944C(s32 *a0) {
         *(s32 *)((char *)a0 + 0xdc) &= ~0x10;
@@ -12195,7 +12195,7 @@ extern s32 func_80189CD4(s32 a0);
 #undef SHARED_FN
 
 
-extern void func_80189B3C(s32 a0);
+extern void func_80189B3C(Unkstruct_801202A0 *a0);
 extern s32 func_80189CD4(s32 a0);
 
 void func_801894DC(s32 a0) {
@@ -12240,7 +12240,7 @@ void func_80189554(s32 param_1) {
 
 #include "common.h"
 
-extern void func_80189B3C(s32 a0);
+extern void func_80189B3C(Unkstruct_801202A0 *a0);
 extern s32 func_80189CD4(s32 a0);
 
 void func_8018960C(s32 a0) {

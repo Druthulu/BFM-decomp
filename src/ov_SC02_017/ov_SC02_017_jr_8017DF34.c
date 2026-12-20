@@ -889,7 +889,7 @@ extern u8 D_800D8D10[];
 extern s16 D_80078E9E;
 extern void func_801550FC(s32 a0);
 extern void func_80154ED8(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_80154F9C(s32 a0);
+extern void func_80154F9C(Unkstruct_80126B58 *a0);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern void func_801550FC(s32 arg0);
 extern s32 func_8001D150(s32, s32);
@@ -7198,7 +7198,7 @@ extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8012BD3C(s32 a0, s32 a1, s32 a2);
 extern s32 func_80185AF0(s32 arg0);
-extern void func_801859C4(s32 a0);
+extern void func_801859C4(Unkstruct_801202A0 *a0);
 extern s32 func_80185B5C(s32 a0);   /* RETYPED P31 S54: the asm reads $a0 and sets $v0 on every exit;
                               * unspecified params keep every existing call site legal (C89 6.5.4.3). */
 extern void func_80185CA4(s32 a0);
@@ -7304,7 +7304,7 @@ void func_80185244(s32 a0) {
 }
 
 
-extern void func_801859C4(s32);
+extern void func_801859C4(Unkstruct_801202A0 *);
     void func_801852D4(s32 *a0) {
         *(s32 *)((s32)a0 + 0xdc) &= ~0x10;
         ((void (*)(void))func_801859C4)();
@@ -7345,7 +7345,7 @@ extern s32 func_80185B5C(s32 a0);   /* RETYPED P31 S54: the asm reads $a0 and se
 #undef SHARED_FN
 
 
-extern void func_801859C4(s32 a0);
+extern void func_801859C4(Unkstruct_801202A0 *a0);
 extern s32 func_80185B5C(s32 a0);
 
 void func_80185364(s32 a0) {
@@ -7391,7 +7391,7 @@ void func_801853DC(s32 param_1) {
 
 
 extern s32 func_80185B5C(s32 a0);
-extern void func_801859C4(s32 a0);
+extern void func_801859C4(Unkstruct_801202A0 *a0);
 
 void func_80185494(s32 a0) {
     s32 p;

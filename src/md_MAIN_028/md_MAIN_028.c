@@ -146,9 +146,9 @@ extern void guess_NextStep(void *a0);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 rand(void);
 
-void func_800CB484(s32 *a0) {
+void func_800CB484(Unkstruct_80126B58 *a0) {
     u16 *p = CAST_SIGN(u16 *, (u8 *)a0, 0x20);
-    if (((Unkstruct_80126B58 *)a0)->unk54 != 0) {
+    if (a0->unk54 != 0) {
         if (guess_g_FrameCounter & 1) {
             p[0x15] = 0x100;
         } else {
@@ -163,9 +163,9 @@ void func_800CB484(s32 *a0) {
             guess_NextStep(a0);
             return;
         }
-        if (((Unkstruct_80126B58 *)a0)->unk54 != 0 && (rand() & 3) == 0) {
+        if (a0->unk54 != 0 && (rand() & 3) == 0) {
             guess_SetWaitTimer_2(a0, 0x20);
-            ((Unkstruct_80126B58 *)a0)->unk2.u = 3;
+            a0->unk2.u = 3;
         } else {
             func_800CB684((s32)a0, 0x80);
         }
