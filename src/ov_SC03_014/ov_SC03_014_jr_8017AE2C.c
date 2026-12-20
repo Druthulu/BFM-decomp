@@ -145,7 +145,7 @@ extern void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
@@ -2982,7 +2982,7 @@ void func_8017B824(void) {
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
-    D_801EA82C = (s16) ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk48;
+    D_801EA82C = (s16) ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk48;
     D_801EA82E = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x4C);
     D_801EA830 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x50);
     D_801EA834 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x3C);
@@ -3673,7 +3673,7 @@ extern void func_8017CE10(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 extern void func_8017D098(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern s32 guess_g_SmallObjectPool; // Names ledger: config/names.tsv guess_g_SmallObjectPool
 extern u16 D_8018EFD4[][2];
@@ -4253,7 +4253,7 @@ void func_8017D63C(void *a0) {
 extern void *guess_AllocSpriteObject(void);
 extern void func_8001CD04(void *a0, void *a1);
 extern void guess_BuildCircle12Points(void *a0, u16 a1);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_FreeSmallObject(u8 *a0);
 
 extern u8 D_801EA880;
@@ -4302,7 +4302,7 @@ void func_8017D678(void *a0)
 extern s32 rsin(s32 a0);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern u16 D_8018F010[];
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 
 void func_8017D75C(s32 param) {

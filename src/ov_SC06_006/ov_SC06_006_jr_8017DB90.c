@@ -141,7 +141,7 @@ extern void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
@@ -4942,14 +4942,14 @@ s32 func_80180FE8(u8 *a0, u8 *a1, s32 a2) {
         (((Unkstruct_80126948 *)a0)->unk38.u)--;
         p -= 14;
     }
-    ((Unkstruct_80126948 *)a0)->unk3C = (((Unkstruct_80180FE8 *)p)->unk0.s * D_801F89E0 >> 12) + pa->x;
-    ((Unkstruct_80126948 *)a0)->unk40 = (((Unkstruct_80180FE8 *)p)->unk2.s * D_801F89E0 >> 12) + pa->y;
-    ((Unkstruct_80126948 *)a0)->unk44 = (((Unkstruct_80180FE8 *)p)->unk4.s * D_801F89E0 >> 12) + pa->z;
-    ((Unkstruct_80126948 *)a0)->unk48 = (((Unkstruct_80180FE8 *)p)->unk6.s * D_801F89E0 >> 12) + pa->x;
-    ((Unkstruct_80126948 *)a0)->unk4C = (((Unkstruct_80180FE8 *)p)->unk8.s * D_801F89E0 >> 12) + D_801F8A12;
-    ((Unkstruct_80126948 *)a0)->unk50 = (((Unkstruct_80180FE8 *)p)->unkA.s * D_801F89E0 >> 12) + D_801F8A14;
+    ((Unkstruct_80126948 *)a0)->unk3C.w.unk3C = (((Unkstruct_80180FE8 *)p)->unk0.s * D_801F89E0 >> 12) + pa->x;
+    ((Unkstruct_80126948 *)a0)->unk3C.w.unk40 = (((Unkstruct_80180FE8 *)p)->unk2.s * D_801F89E0 >> 12) + pa->y;
+    ((Unkstruct_80126948 *)a0)->unk3C.w.unk44 = (((Unkstruct_80180FE8 *)p)->unk4.s * D_801F89E0 >> 12) + pa->z;
+    ((Unkstruct_80126948 *)a0)->unk3C.w.unk48 = (((Unkstruct_80180FE8 *)p)->unk6.s * D_801F89E0 >> 12) + pa->x;
+    ((Unkstruct_80126948 *)a0)->unk3C.w.unk4C = (((Unkstruct_80180FE8 *)p)->unk8.s * D_801F89E0 >> 12) + D_801F8A12;
+    ((Unkstruct_80126948 *)a0)->unk3C.w.unk50 = (((Unkstruct_80180FE8 *)p)->unkA.s * D_801F89E0 >> 12) + D_801F8A14;
     aec = D_801F8AEC;
-    ((Unkstruct_80126948 *)a0)->unk54 = ((Unkstruct_80180FE8 *)p)->unkC << 5;
+    ((Unkstruct_80126948 *)a0)->unk3C.w.unk54 = ((Unkstruct_80180FE8 *)p)->unkC << 5;
     ((Unkstruct_80126948 *)a0)->unk8.v0.unk8 = aec;
     return 0;
 }

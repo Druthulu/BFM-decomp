@@ -271,7 +271,7 @@ extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *, HiLo32 *);
 extern void func_800CD5EC(Unkstruct_80126B58 *a0);
 extern void func_800CD834(Unkstruct_80126B58 *a0);
 extern void guess_SetMoveVector(void *, void *);
-extern void guess_SetWaitTimer_2(s32*, s32);
+extern void guess_SetWaitTimer_2(void *, s32);
 extern void guess_NextStep(void *);
 extern void func_800CD494(Unkstruct_80126B58 *arg0);
 extern u8 D_800CE1E8[];
@@ -322,7 +322,7 @@ extern void func_800CD758(s32 param_1);
 extern void func_800CD63C(Unkstruct_80126B58 *a0, MATRIX *a1);
 extern s32 func_800CD894(void *a0);
 extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_SetStep(s32 *a0, s16 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern s32 func_80163408(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -564,7 +564,7 @@ void func_800CD948(Unkstruct_80126B58 *a0) {
 
 
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_FreeSmallObject(void *a0);
 extern s32 D_800CE240;
 
@@ -606,7 +606,7 @@ void func_800CDA44(Unkstruct_80126B58 *a0) {
 
 extern void *func_800D2294(s32 a0, s32 a1);
 extern void guess_BuildCircle12Points(void *a0, u16 a1);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_FreeSmallObject(void *a0);
 extern s32 rand(void);
 

@@ -84,7 +84,7 @@ void func_800CB030(Unkstruct_80126B58 *param_1) {
     extern s32 func_8014659C(void);
     extern void guess_InitModelObjectKind3(void *a0, void *a1);
     extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
-    extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+    extern void guess_SetWaitTimer_2(void *a0, s32 a1);
     extern void guess_NextStep(void *a0);
     extern void func_800CB5A8(void);
     extern u8 D_800CBFA0[];
@@ -178,7 +178,7 @@ extern s32 rsin(s32);
 extern s32 func_80012DBC(s32, s32, s32, s32);
 extern u16 guess_GetPadPressed(s32 *);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *);
-extern void guess_SetWaitTimer_2(s32 *, s32);
+extern void guess_SetWaitTimer_2(void *, s32);
 extern void guess_PlaySoundUnlessSkipped(s32);
 extern void guess_NextStep(void *);
 extern int rand(void);
@@ -228,7 +228,7 @@ void func_800CB218(Unkstruct_80126B58 *arg0) {
 
 void func_800CB3B4(Unkstruct_80126B58 *arg0) {
     extern s32 rsin(s32);
-    extern void guess_SetWaitTimer_2(s32 *, s32);
+    extern void guess_SetWaitTimer_2(void *, s32);
     extern void guess_PlaySoundUnlessSkipped(s32);
     extern void guess_NextStep(void *);
     extern s16 D_800CC134;
@@ -332,7 +332,7 @@ void func_800CB5D8(Ent_80164930_80164930 *arg0) {
 extern s32 func_8014659C(void);
 extern void guess_InitModelObjectKind3(void *a0, void *a1);
 extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_NextStep(void *a0);
 extern void guess_FreeObjectAndSubObject_14(void);
 extern int rand(void);
@@ -465,7 +465,7 @@ extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void *guess_AllocSpriteObject(void);
 extern s32 guess_FreeSmallObject(u8 *a0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern void func_800CBF24(void);
@@ -565,7 +565,7 @@ void func_800CBC14(s32 arg0) {
     extern void func_800CBD2C(s32 param_1);
     extern void func_800CBEB0(Unkstruct_80126B58 *a0);
     extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-    extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+    extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 
     func_800CBD2C(arg0);
     func_800CBEB0(arg0);

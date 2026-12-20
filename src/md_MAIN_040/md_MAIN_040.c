@@ -99,7 +99,7 @@ void func_800CB038(Unkstruct_80126B58 *a0) {
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
     extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
-    extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+    extern void guess_SetWaitTimer_2(void *a0, s32 a1);
     extern void guess_PlaySoundUnlessSkipped(s32 a0);
     extern void guess_NextStep(void *a0);
     extern void guess_FreeObjectAndSubObject_6(void);
@@ -130,7 +130,7 @@ void func_800CB114(Unkstruct_80126B58 *a0) {
     extern void guess_FreeObjectAndSubObject_6(void);
     extern s32 func_80163950(s32 a0);
     extern s32 func_801638A0(s32 a0, s32 *a1);
-    extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+    extern void guess_SetWaitTimer_2(void *a0, s32 a1);
     extern void guess_PlaySoundUnlessSkipped(s32 a0);
     extern void guess_NextStep(void *a0);
     extern s32 func_80163408(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -295,7 +295,7 @@ extern void func_8001CC3C(s32 a0, void *a1, s32 a2, s32 a3);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern int rand(void);
 
@@ -353,7 +353,7 @@ extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_6(Unkstruct_80126B58 *param_1);
 extern void func_800CB8A8(void*, s16);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *param_1);
-extern void guess_SetWaitTimer_2(s32 *param_1, s32 param_2);
+extern void guess_SetWaitTimer_2(void *param_1, s32 param_2);
 
 void func_800CB710(Unkstruct_80126B58 *param_1) {
     RenderHead *node;

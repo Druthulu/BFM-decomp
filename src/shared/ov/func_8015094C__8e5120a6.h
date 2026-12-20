@@ -23,7 +23,7 @@ s32 func_8015094C(Unkstruct_80126B58 *param_1) {
         }
         {
             short cur = param_1->unkC.i.hi.s;
-            s32 diff = cam->unk50 - cur;
+            s32 diff = cam->unk3C.w.unk50 - cur;
             s32 av = (diff < 0) ? -diff : diff;
             if (av >= 5) {
                 param_1->unkC.i.hi.s = (diff >= 0) ? cur + 4 : cur - 4;

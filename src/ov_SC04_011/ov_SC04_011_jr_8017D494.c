@@ -145,7 +145,7 @@ extern void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
@@ -3490,7 +3490,7 @@ void func_8017EE14(void *a0) {
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void func_8017F2A8(Unkstruct_80126B58 *a0);
 extern void func_8017F2C4(s32 *a0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern s32 D_80193F58;
 
@@ -3650,7 +3650,7 @@ extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void *guess_AllocSpriteObject(void);
 extern s32 guess_FreeSmallObject(u8 *a0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern int rand(void);
@@ -3735,7 +3735,7 @@ void func_8017F340(s32 param_1) {
 extern void func_8017F6D8(s32 arg0);
 extern void func_8017F85C(s32*);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 
 void func_8017F614(s32 param_1) {
     func_8017F6D8(param_1);
@@ -13875,10 +13875,10 @@ void func_8018CF2C(void)
     s16 ang;
 
     base = (s32 *)guess_g_ActiveCamera;
-    dz = (s16)(((Unkstruct_80126948 *)base)->unk48 - ((Unkstruct_80126948 *)base)->unk5C);
-    dx = (s16)(((Unkstruct_80126948 *)base)->unk50 - ((Unkstruct_80126948 *)base)->unk64);
+    dz = (s16)(((Unkstruct_80126948 *)base)->unk3C.w.unk48 - ((Unkstruct_80126948 *)base)->unk5C);
+    dx = (s16)(((Unkstruct_80126948 *)base)->unk3C.w.unk50 - ((Unkstruct_80126948 *)base)->unk64);
     r = func_80047D3C(dz * dz + dx * dx);
-    ang = (((s16)ratan2(((Unkstruct_80126948 *)base)->unk4C - ((Unkstruct_80126948 *)base)->unk60, (s16)r)) >> 2) + 0x58;
+    ang = (((s16)ratan2(((Unkstruct_80126948 *)base)->unk3C.w.unk4C - ((Unkstruct_80126948 *)base)->unk60, (s16)r)) >> 2) + 0x58;
     D_800B9AB2[0] = ang;
     D_800B9AB0[0] = ((s16)ratan2(dz, dx)) >> 1;
 }
@@ -14044,7 +14044,7 @@ void func_8018D2DC(void *a0) {
 
 extern void func_800159E4(s32 a0, s32 a1);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern int rand(void);
 
 void func_8018D318(int param_1)
@@ -14072,7 +14072,7 @@ void func_8018D318(int param_1)
 }
 
 
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 
 

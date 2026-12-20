@@ -140,7 +140,7 @@ void func_800CB134(Ent_80164930_80164930 *arg0) {
 void func_800CB190(void *arg0) {
     extern void func_800CB5F4(Unkstruct_80126B58 *a0);
     extern s32 guess_SpawnObject(s32, s32, s32, s32, s32, s32, s32, s32);
-    extern void guess_SetWaitTimer_2(s32 *, s32);
+    extern void guess_SetWaitTimer_2(void *, s32);
     extern void guess_NextStep(void *);
     extern s32 rand(void);
 

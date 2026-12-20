@@ -143,7 +143,7 @@ extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_Frame
 extern s32 func_800CB6D4(Unkstruct_80126B58 *a0);
 extern void func_800CB684(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_NextStep(void *a0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 rand(void);
 
 void func_800CB484(s32 *a0) {

@@ -146,7 +146,7 @@ extern void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
@@ -3566,9 +3566,9 @@ void func_80180B80(Unkstruct_80126948* arg0, s16* arg1, u16 arg2) {
     arg0->unk28 = guess_EaseToward(arg0->unk28, arg0->unk2E, 0x10);
     arg0->unk2A = guess_EaseToward(arg0->unk2A, arg0->unk30, 0x10);
     arg0->unk2C = guess_EaseToward(arg0->unk2C, arg0->unk32, 0x10);
-    arg0->unk48 = arg0->unk28 + *arg1;
-    arg0->unk4C = arg0->unk2A + arg1[1];
-    arg0->unk50 = arg0->unk2C + arg1[2];
+    arg0->unk3C.w.unk48 = arg0->unk28 + *arg1;
+    arg0->unk3C.w.unk4C = arg0->unk2A + arg1[1];
+    arg0->unk3C.w.unk50 = arg0->unk2C + arg1[2];
     sp0x40[0] = arg0->unk18.u;
     sp0x40[1] = arg0->unk1A.u + arg2;
     sp0x40[2] = arg0->unk1C.u;
@@ -3577,9 +3577,9 @@ void func_80180B80(Unkstruct_80126948* arg0, s16* arg1, u16 arg2) {
     sp0x30[1] = 0;
     sp0x30[2] = arg0->unk10.val;
     ApplyMatrixSV(sp0x10, sp0x30, sp0x38);
-    arg0->unk3C = (((s16)sp0x38[0] >> 3) + arg0->unk28) + *arg1;
-    arg0->unk40 = (((s16)sp0x38[1] >> 3) + arg0->unk2A) + arg1[1];
-    arg0->unk44 = (((s16)sp0x38[2] >> 3) + arg0->unk2C) + arg1[2];
+    arg0->unk3C.w.unk3C = (((s16)sp0x38[0] >> 3) + arg0->unk28) + *arg1;
+    arg0->unk3C.w.unk40 = (((s16)sp0x38[1] >> 3) + arg0->unk2A) + arg1[1];
+    arg0->unk3C.w.unk44 = (((s16)sp0x38[2] >> 3) + arg0->unk2C) + arg1[2];
 }
 
 

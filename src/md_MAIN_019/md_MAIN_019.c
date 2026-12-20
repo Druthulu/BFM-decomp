@@ -185,7 +185,7 @@ void func_800CB324(Unkstruct_80126B58 *a0) {
     extern s32 func_8014659C(void);
     extern void func_8001C2C4(s32 a0);
     extern void func_800CB4C8(void *a0);
-    extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+    extern void guess_SetWaitTimer_2(void *a0, s32 a1);
     extern void guess_NextStep(void *a0);
     extern void guess_FreeObjectAndSubObject_9(void);
 
@@ -505,7 +505,7 @@ void func_800CBD68(Unkstruct_80126B58 *a0) {
 
 
 extern void func_800CBF80(void *a0);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_NextStep(void *a0);
 
 void func_800CBE38(Unkstruct_80126B58 *arg0)

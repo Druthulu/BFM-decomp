@@ -139,7 +139,7 @@ extern void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
@@ -3136,7 +3136,7 @@ void func_80183D68(s32 a0) {
                     t34 = ((Unkstruct_801202A0 *)a0)->unk34.u + 1;
                     CAST_SIGN(u16, a0, 0x100) |= 1;
                     ((Unkstruct_801202A0 *)a0)->unk34.u = t34;
-                    D_801D4348 = ((Unkstruct_80126948 *)p)->unk48;
+                    D_801D4348 = ((Unkstruct_80126948 *)p)->unk3C.w.unk48;
                     D_801D434A = CAST_ALIAS(s32, p, 0x4C);
                     D_801D434C = CAST_ALIAS(s32, p, 0x50);
                     D_801D4350 = CAST_ALIAS(s32, p, 0x3C);
@@ -3263,14 +3263,14 @@ void func_801842DC(s32 arg0) {
     s32 t;
 
     a = (s16 *) D_801D4358;
-    ((Unkstruct_80126948 *)arg0)->unk48 = a[0];
-    ((Unkstruct_80126948 *)arg0)->unk4C = a[1];
+    ((Unkstruct_80126948 *)arg0)->unk3C.w.unk48 = a[0];
+    ((Unkstruct_80126948 *)arg0)->unk3C.w.unk4C = a[1];
     t = a[2];
     b = (s16 *) D_801D435C;
-    ((Unkstruct_80126948 *)arg0)->unk50 = t;
-    ((Unkstruct_80126948 *)arg0)->unk3C = b[0];
-    ((Unkstruct_80126948 *)arg0)->unk40 = b[1];
-    ((Unkstruct_80126948 *)arg0)->unk44 = b[2];
+    ((Unkstruct_80126948 *)arg0)->unk3C.w.unk50 = t;
+    ((Unkstruct_80126948 *)arg0)->unk3C.w.unk3C = b[0];
+    ((Unkstruct_80126948 *)arg0)->unk3C.w.unk40 = b[1];
+    ((Unkstruct_80126948 *)arg0)->unk3C.w.unk44 = b[2];
 }
 
 
@@ -3281,12 +3281,12 @@ extern s32 guess_EaseToward(s32 a0, s32 a1, s32 a2);
 void func_80184334(int param_1) {
     Unkstruct_80126948 *p = (Unkstruct_80126948 *)param_1;
 
-    p->unk48 = (short)guess_EaseToward((int)*(short *)&p->unk48, (int)((SVECTOR *)D_801D4358)->vx, 0x20);
-    p->unk4C = (short)guess_EaseToward((int)*(short *)&p->unk4C, (int)((SVECTOR *)D_801D4358)->vy, 0x20);
-    p->unk50 = (short)guess_EaseToward((int)*(short *)&p->unk50, (int)((SVECTOR *)D_801D4358)->vz, 0x20);
-    p->unk3C = (short)guess_EaseToward((int)*(short *)&p->unk3C, (int)((SVECTOR *)D_801D435C)->vx, 0x20);
-    p->unk40 = (short)guess_EaseToward((int)*(short *)&p->unk40, (int)((SVECTOR *)D_801D435C)->vy, 0x20);
-    p->unk44 = (short)guess_EaseToward((int)*(short *)&p->unk44, (int)((SVECTOR *)D_801D435C)->vz, 0x20);
+    p->unk3C.w.unk48 = (short)guess_EaseToward((int)*(short *)&p->unk3C.w.unk48, (int)((SVECTOR *)D_801D4358)->vx, 0x20);
+    p->unk3C.w.unk4C = (short)guess_EaseToward((int)*(short *)&p->unk3C.w.unk4C, (int)((SVECTOR *)D_801D4358)->vy, 0x20);
+    p->unk3C.w.unk50 = (short)guess_EaseToward((int)*(short *)&p->unk3C.w.unk50, (int)((SVECTOR *)D_801D4358)->vz, 0x20);
+    p->unk3C.w.unk3C = (short)guess_EaseToward((int)*(short *)&p->unk3C.w.unk3C, (int)((SVECTOR *)D_801D435C)->vx, 0x20);
+    p->unk3C.w.unk40 = (short)guess_EaseToward((int)*(short *)&p->unk3C.w.unk40, (int)((SVECTOR *)D_801D435C)->vy, 0x20);
+    p->unk3C.w.unk44 = (short)guess_EaseToward((int)*(short *)&p->unk3C.w.unk44, (int)((SVECTOR *)D_801D435C)->vz, 0x20);
 }
 
 

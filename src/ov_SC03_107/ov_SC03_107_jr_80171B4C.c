@@ -1190,7 +1190,7 @@ extern void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void func_80146F58(s32 a0, s32 a1);
@@ -2355,7 +2355,7 @@ extern void guess_SetVertSpeed(s32*, s32);
 extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
 extern s32 guess_IsDownHeld(Unkstruct_80126B58 *a0);
 extern s32 guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *, s32);
+extern void guess_SetWaitTimer_2(void *, s32);
 extern s32 func_801725B8(u8*);
 extern void guess_StartPadVibration(void*);
 extern void guess_GetPlayerFramePointsA(s32, s32);
@@ -3856,7 +3856,7 @@ void func_80174BF4(void * arg0)
     ((Unkstruct_80174BF4_2 *)arg0)->unk2E = 0;
     ((Unkstruct_80174BF4_2 *)arg0)->unk30 = -0x28;
     ((Unkstruct_80174BF4_2 *)arg0)->unk32 = 0;
-    ((Unkstruct_80174BF4_2 *)arg0)->unk54 = 0;
+    ((Unkstruct_80174BF4_2 *)arg0)->unk3C.w.unk54 = 0;
     D_80185B20[((Unkstruct_80174BF4_2 *)arg0)->unk4]();
 }
 

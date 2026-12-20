@@ -2043,14 +2043,14 @@ typedef struct {
     /* 0x0034 */ s32 unk34;
     /* 0x0038 */ union { u16 u; s16 s; } unk38;
     /* 0x003a */ s16 unk3A;
-    /* 0x003c */ s32 unk3C;
-    /* 0x0040 */ s32 unk40;
-    /* 0x0044 */ s32 unk44;
-    /* 0x0048 */ s32 unk48;
-    /* 0x004c */ s32 unk4C;
-    /* 0x0050 */ s32 unk50;
-    /* 0x0054 */ s32 unk54;
-    /* 0x0058 */ u8 pad58[0x4];
+    /* 0x003c */ union {
+        struct {
+            s32 unk3C; s32 unk40;
+            s32 unk44; s32 unk48;
+            s32 unk4C; s32 unk50;
+            s32 unk54; u8 pad58[0x4];
+        } w;
+        MATRIX m; } unk3C; /* m: the view matrix copied whole (func_8012A464.h:7; j17:92, T22.c48) */
     /* 0x005c */ s32 unk5C;
     /* 0x0060 */ s32 unk60;
     /* 0x0064 */ s32 unk64;

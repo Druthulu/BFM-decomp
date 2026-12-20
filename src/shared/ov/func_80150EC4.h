@@ -3,7 +3,7 @@
 extern u8 D_800AE6C0;
 extern s16 D_800AE6C8;
 extern s16 D_800AE6CA;
-extern u8 guess_g_MainCamera[]; extern Unkstruct_80126948 aMainCamera_c __asm__("guess_g_MainCamera"); // Names ledger: config/names.tsv guess_g_MainCamera
+extern u8 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s16 D_800AE6CC;
 extern s32 D_800AE6C4;
 extern s16 D_800AE6CE;
@@ -18,5 +18,5 @@ void func_80150EC4(Unkstruct_80126B58 *a0, s32 a1) {
     D_800AE6CE = CAST_ALIAS(RenderHead *, (u8 *)a0, 0x20)->unk10.w.unk12.u;
     guess_g_CurrentEvent = *(s32 *)(((a1 << 2) + D_800AE6C4) + 4);
     D_800AE6BE = a1 + 1;
-    aD801201F8_c = aMainCamera_c;
+    { extern Unkstruct_80126948 aMainCamera_c __asm__("guess_g_MainCamera"); aD801201F8_c = aMainCamera_c; } /* block-scope alias (T22.c48) */
 }

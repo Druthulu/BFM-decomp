@@ -1690,9 +1690,9 @@ void func_801E5124(Unkstruct_80126948 *param_1, s16 *param_2) {
     param_1->unk2A = guess_EaseToward((s32)param_1->unk2A, (s32)param_1->unk30, 0xA);
     param_1->unk2C = guess_EaseToward((s32)param_1->unk2C, (s32)param_1->unk32, 0xA);
 
-    param_1->unk48 = (s32)param_1->unk28 + (s32)param_2[0];
-    param_1->unk4C = (s32)param_1->unk2A + (s32)param_2[1];
-    param_1->unk50 = (s32)param_1->unk2C + (s32)param_2[2];
+    param_1->unk3C.w.unk48 = (s32)param_1->unk28 + (s32)param_2[0];
+    param_1->unk3C.w.unk4C = (s32)param_1->unk2A + (s32)param_2[1];
+    param_1->unk3C.w.unk50 = (s32)param_1->unk2C + (s32)param_2[2];
     RotMatrixZYX((u8 *)param_1 + 0x18, (s32)&m1);
 
     m1.t[0] = param_1->unk28 + param_2[0];
@@ -1703,9 +1703,9 @@ void func_801E5124(Unkstruct_80126948 *param_1, s16 *param_2) {
     svec_in.vz = param_1->unk10.val;
     ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m1, (s32)&svec_in, (s32)&svec_out);
 
-    param_1->unk3C = (s32)svec_out.vx;
-    param_1->unk40 = (s32)svec_out.vy;
-    param_1->unk44 = (s32)svec_out.vz;
+    param_1->unk3C.w.unk3C = (s32)svec_out.vx;
+    param_1->unk3C.w.unk40 = (s32)svec_out.vy;
+    param_1->unk3C.w.unk44 = (s32)svec_out.vz;
 }
 
 

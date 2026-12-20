@@ -155,7 +155,7 @@ void func_800CB21C(s32 a0) {
     extern void func_8001C2C4(s32 a0);
     extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
     extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
-    extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+    extern void guess_SetWaitTimer_2(void *a0, s32 a1);
     extern void guess_NextStep(void *a0);
     extern void guess_ClearObjectAndSubObject(u8 *);
 

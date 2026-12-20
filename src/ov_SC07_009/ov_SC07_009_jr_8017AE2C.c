@@ -145,7 +145,7 @@ extern void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
@@ -2976,7 +2976,7 @@ extern s16 D_801A3C5E;
 extern s16 D_801A3C60;
 
 void func_8017B824(void) {
-    D_801A3C54 = (s16) ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk48;
+    D_801A3C54 = (s16) ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk48;
     D_801A3C56 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x4C);
     D_801A3C58 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x50);
     D_801A3C5C = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x3C);
@@ -3561,12 +3561,12 @@ void func_8017D374(int param_1) {
 
 
 void func_8017D39C(int param_1, short *param_2, short *param_3) {
-    ((Unkstruct_80126948 *)param_1)->unk48 = param_3[0];
-    ((Unkstruct_80126948 *)param_1)->unk4C = param_3[1];
-    ((Unkstruct_80126948 *)param_1)->unk50 = param_3[2];
-    ((Unkstruct_80126948 *)param_1)->unk3C = param_2[0];
-    ((Unkstruct_80126948 *)param_1)->unk40 = param_2[1];
-    ((Unkstruct_80126948 *)param_1)->unk44 = param_2[2];
+    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk48 = param_3[0];
+    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk4C = param_3[1];
+    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk50 = param_3[2];
+    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk3C = param_2[0];
+    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk40 = param_2[1];
+    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk44 = param_2[2];
 }
 
 

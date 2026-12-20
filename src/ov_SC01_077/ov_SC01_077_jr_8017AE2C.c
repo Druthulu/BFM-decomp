@@ -175,7 +175,7 @@ extern void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
@@ -3125,7 +3125,7 @@ extern s16 D_801DA7B6;
 extern s16 D_801DA7B8;
 
 void func_8017B824(void) {
-    D_801DA7AC = (s16) ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk48;
+    D_801DA7AC = (s16) ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk48;
     D_801DA7AE = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x4C);
     D_801DA7B0 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x50);
     D_801DA7B4 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x3C);
@@ -4153,8 +4153,8 @@ s32 func_8017DAEC(s32 param_1)
     b66 = guess_g_PlayerPosZ;
 
     *(s32 *)((s8 *)s + 0x48) = s->unk28 + b5e;
-    s->unk50 = s->unk2C + (s16)b66;
-    s->unk4C = s->unk2A + (s16)guess_g_PlayerPosY;
+    s->unk3C.w.unk50 = s->unk2C + (s16)b66;
+    s->unk3C.w.unk4C = s->unk2A + (s16)guess_g_PlayerPosY;
     func_80013F3C((s32)&m);
     func_800123F0((s32)&m, s->unk1C.s);
     func_80012558((s32)&m, s->unk1A.s);
@@ -4167,9 +4167,9 @@ s32 func_8017DAEC(s32 param_1)
     in.vy = 0;
     in.vz = *(s32 *)&s->unk10.i.lo;
     guess_RotTransSVWithMatrix((s32)&m, (s32)&in, (s32)&out);
-    s->unk3C = out.vx;
-    s->unk40 = out.vy;
-    s->unk44 = out.vz;
+    s->unk3C.w.unk3C = out.vx;
+    s->unk3C.w.unk40 = out.vy;
+    s->unk3C.w.unk44 = out.vz;
 }
 
 

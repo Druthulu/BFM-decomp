@@ -144,7 +144,7 @@ extern void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
@@ -4278,9 +4278,9 @@ void func_80180220(s32 arg0, s32 arg1)
     ((Unkstruct_80126948 *)arg0)->unk2C = guess_EaseToward(((Unkstruct_80126948 *)arg0)->unk2C, ((Unkstruct_80126948 *)arg0)->unk32, 0x10);
 
     {
-        ((Unkstruct_80126948 *)arg0)->unk48 = (s32)((Unkstruct_80126948 *)arg0)->unk28 + *(s16 *)(arg1 + 0);
-        ((Unkstruct_80126948 *)arg0)->unk4C = (s32)((Unkstruct_80126948 *)arg0)->unk2A + *(s16 *)(arg1 + 2);
-        ((Unkstruct_80126948 *)arg0)->unk50 = (s32)((Unkstruct_80126948 *)arg0)->unk2C + *(s16 *)(arg1 + 4);
+        ((Unkstruct_80126948 *)arg0)->unk3C.w.unk48 = (s32)((Unkstruct_80126948 *)arg0)->unk28 + *(s16 *)(arg1 + 0);
+        ((Unkstruct_80126948 *)arg0)->unk3C.w.unk4C = (s32)((Unkstruct_80126948 *)arg0)->unk2A + *(s16 *)(arg1 + 2);
+        ((Unkstruct_80126948 *)arg0)->unk3C.w.unk50 = (s32)((Unkstruct_80126948 *)arg0)->unk2C + *(s16 *)(arg1 + 4);
         RotMatrixZYX(arg0 + 0x18, (s32)&m1);
 
         m1.t[0] = ((Unkstruct_80126948 *)arg0)->unk28 + *(s16 *)(arg1 + 0);
@@ -4292,9 +4292,9 @@ void func_80180220(s32 arg0, s32 arg1)
     svec_in.vz = ((Unkstruct_80126948 *)arg0)->unk10.val;
     ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m1, (s32)&svec_in, (s32)&svec_out);
 
-    ((Unkstruct_80126948 *)arg0)->unk3C = (s32)svec_out.vx;
-    ((Unkstruct_80126948 *)arg0)->unk40 = (s32)svec_out.vy;
-    ((Unkstruct_80126948 *)arg0)->unk44 = (s32)svec_out.vz;
+    ((Unkstruct_80126948 *)arg0)->unk3C.w.unk3C = (s32)svec_out.vx;
+    ((Unkstruct_80126948 *)arg0)->unk3C.w.unk40 = (s32)svec_out.vy;
+    ((Unkstruct_80126948 *)arg0)->unk3C.w.unk44 = (s32)svec_out.vz;
 }
 
 

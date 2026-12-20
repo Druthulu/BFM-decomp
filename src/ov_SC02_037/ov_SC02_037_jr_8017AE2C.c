@@ -1190,7 +1190,7 @@ extern void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
 extern void func_80146F58(s32 a0, s32 a1);
@@ -2357,7 +2357,7 @@ extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
 extern s32 guess_IsDownHeld(Unkstruct_80126B58 *a0);
 extern s32 guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
 extern void guess_SetVelocityFromMoveVector(s32 a0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *, s32);
+extern void guess_SetWaitTimer_2(void *, s32);
 extern s32 func_801725B8(u8*);
 extern void guess_StartPadVibration(void*);
 extern void guess_GetPlayerFramePointsA(s32, s32);
@@ -3942,7 +3942,7 @@ void func_8017B824(void) {
     extern s16 D_801C96DC;
     extern s16 D_801C96DE;
     extern s16 D_801C96E0;
-    D_801C96D4 = (s16) ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk48;
+    D_801C96D4 = (s16) ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk48;
     D_801C96D6 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x4C);
     D_801C96D8 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x50);
     D_801C96DC = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x3C);
@@ -5834,9 +5834,9 @@ s32 func_8017EEC4(s32 arg0, void *arg1)
     ((Unkstruct_80126948 *)arg0)->unk28 = func_800130D0((s32)((Unkstruct_80126948 *)arg0)->unk28, (s32)((Unkstruct_80126948 *)arg0)->unk2E, 4);
     ((Unkstruct_80126948 *)arg0)->unk2A = func_800130D0((s32)((Unkstruct_80126948 *)arg0)->unk2A, (s32)((Unkstruct_80126948 *)arg0)->unk30, 4);
     ((Unkstruct_80126948 *)arg0)->unk2C = func_800130D0((s32)((Unkstruct_80126948 *)arg0)->unk2C, (s32)((Unkstruct_80126948 *)arg0)->unk32, 4);
-    ((Unkstruct_80126948 *)arg0)->unk48 = (s32)((Unkstruct_80126948 *)arg0)->unk28 + (s32)param_2[0];
-    ((Unkstruct_80126948 *)arg0)->unk4C = (s32)((Unkstruct_80126948 *)arg0)->unk2A + (s32)param_2[1];
-    ((Unkstruct_80126948 *)arg0)->unk50 = (s32)((Unkstruct_80126948 *)arg0)->unk2C + (s32)param_2[2];
+    ((Unkstruct_80126948 *)arg0)->unk3C.w.unk48 = (s32)((Unkstruct_80126948 *)arg0)->unk28 + (s32)param_2[0];
+    ((Unkstruct_80126948 *)arg0)->unk3C.w.unk4C = (s32)((Unkstruct_80126948 *)arg0)->unk2A + (s32)param_2[1];
+    ((Unkstruct_80126948 *)arg0)->unk3C.w.unk50 = (s32)((Unkstruct_80126948 *)arg0)->unk2C + (s32)param_2[2];
     RotMatrixZYX(arg0 + 0x18, (s32)&m1);
     m1.t[0] = ((Unkstruct_80126948 *)arg0)->unk28 + param_2[0];
     m1.t[1] = ((Unkstruct_80126948 *)arg0)->unk2A + param_2[1];
@@ -5845,9 +5845,9 @@ s32 func_8017EEC4(s32 arg0, void *arg1)
     svec_in.vy = 0;
     svec_in.vz = ((Unkstruct_80126948 *)arg0)->unk10.val;
     guess_RotTransSVWithMatrix((s32)&m1, (s32)&svec_in, (s32)&svec_out);
-    ((Unkstruct_80126948 *)arg0)->unk3C = (s32)svec_out.vx;
-    ((Unkstruct_80126948 *)arg0)->unk40 = (s32)svec_out.vy;
-    ((Unkstruct_80126948 *)arg0)->unk44 = (s32)svec_out.vz;
+    ((Unkstruct_80126948 *)arg0)->unk3C.w.unk3C = (s32)svec_out.vx;
+    ((Unkstruct_80126948 *)arg0)->unk3C.w.unk40 = (s32)svec_out.vy;
+    ((Unkstruct_80126948 *)arg0)->unk3C.w.unk44 = (s32)svec_out.vz;
 }
 
 

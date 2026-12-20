@@ -142,7 +142,7 @@ extern void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
@@ -2982,7 +2982,7 @@ void func_8017B824(void) {
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
-    D_801C8944 = (s16) ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk48;
+    D_801C8944 = (s16) ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk48;
     D_801C8946 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x4C);
     D_801C8948 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x50);
     D_801C894C = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x3C);
@@ -4440,7 +4440,7 @@ void func_8017DD2C(s32 param_1)
         s16 *p940 = &guess_g_CameraFollowPos;
         CAST_ALIAS(s32, param_1, 0x48) = (s32)((Unkstruct_80126948 *)param_1)->unk28 + *p940;
         CAST_ALIAS(s32, param_1, 0x4C) = (s32)((Unkstruct_80126948 *)param_1)->unk2A + D_80126942;
-        ((Unkstruct_80126948 *)param_1)->unk50 = (s32)((Unkstruct_80126948 *)param_1)->unk2C + D_80126944;
+        ((Unkstruct_80126948 *)param_1)->unk3C.w.unk50 = (s32)((Unkstruct_80126948 *)param_1)->unk2C + D_80126944;
         RotMatrixZYX(param_1 + 0x18, (s32)&m1);
 
         m1.t[0] = ((Unkstruct_80126948 *)param_1)->unk28 + *p940;
@@ -4452,9 +4452,9 @@ void func_8017DD2C(s32 param_1)
     svec_in.vz = ((Unkstruct_80126948 *)param_1)->unk10.val;
     ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m1, (s32)&svec_in, (s32)&svec_out);
 
-    ((Unkstruct_80126948 *)param_1)->unk3C = (s32)svec_out.vx;
-    ((Unkstruct_80126948 *)param_1)->unk40 = (s32)svec_out.vy;
-    ((Unkstruct_80126948 *)param_1)->unk44 = (s32)svec_out.vz;
+    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk3C = (s32)svec_out.vx;
+    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk40 = (s32)svec_out.vy;
+    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk44 = (s32)svec_out.vz;
 }
 
 

@@ -143,7 +143,7 @@ extern void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
@@ -3271,7 +3271,7 @@ void func_80189B74(void *a0) {
     p = (s16 *)&guess_g_PlayerPosX;
     CAST_ALIAS(s32, (s32)a0, 0x3C) = p[0];
     p = (s16 *)&guess_g_PlayerPosZ;
-    ((Unkstruct_80126948 *)a0)->unk44 = p[0];
+    ((Unkstruct_80126948 *)a0)->unk3C.w.unk44 = p[0];
 }
 
 
@@ -4745,7 +4745,7 @@ void func_8018B820(void *a0) {
 }
 
 
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 
 #define SHARED_FN func_8018B85C
 #include "../shared/ov/cls_25521a8fc415.h"

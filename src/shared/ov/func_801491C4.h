@@ -9,6 +9,6 @@ s32 guess_GetCameraYaw(s32 a0) {
     Unkstruct_80126948 *p;
     s32 v0;
     p = guess_g_ActiveCamera;
-    v0 = ratan2(p->unk3C - p->unk48, p->unk44 - p->unk50);
+    v0 = ratan2(p->unk3C.w.unk3C - p->unk3C.w.unk48, p->unk3C.w.unk44 - p->unk3C.w.unk50);
     return (s16)v0;
 }

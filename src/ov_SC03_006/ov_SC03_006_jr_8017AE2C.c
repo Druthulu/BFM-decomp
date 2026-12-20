@@ -143,7 +143,7 @@ extern void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
@@ -2972,7 +2972,7 @@ extern s16 D_801F7376;
 extern s16 D_801F7378;
 
 void func_8017B824(void) {
-    D_801F736C = (s16) ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk48;
+    D_801F736C = (s16) ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk48;
     D_801F736E = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x4C);
     D_801F7370 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x50);
     D_801F7374 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x3C);
@@ -5377,7 +5377,7 @@ void func_8017F220(int param_1) {
  *  - the 0x10 phantom frame slot is an address-taken pad (cookbook S17/S36#3).
  */
 
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_NextStep(void *a0);
 
 #define SHARED_FN func_8017F2D0

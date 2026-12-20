@@ -84,7 +84,7 @@ extern void guess_SetAnim(s32 a0, s32 a1);
 extern void func_801655E4(s32 a0);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern void func_800CAE74(Unkstruct_800CAE74 *arg0, s32 arg1, s32 *arg2);
-extern void guess_SetWaitTimer_2(s32 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern u8 D_800CC09C[];
 extern u8 D_800CBF3C[];

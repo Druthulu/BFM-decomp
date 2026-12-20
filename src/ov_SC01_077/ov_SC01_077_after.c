@@ -719,8 +719,8 @@ extern ActorFn D_80188614[];
 int func_80148AFC(void *a0) {
     s32 p = (s32)a0;
     s32 iVar5 = *(s32 *)(p + 0x20);
-    register s32 tmp __asm__("$5") = (ratan2(((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk44 - ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk50,  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B t8_rj0) wall:combine-copy-merge
-                        ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk48 - ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C) - 0x400) & 0xFFF;
+    register s32 tmp __asm__("$5") = (ratan2(((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk44 - ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk50,  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B t8_rj0) wall:combine-copy-merge
+                        ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk48 - ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk3C) - 0x400) & 0xFFF;
     u16 sVar3;
     u8 bVar1;
     sVar3 = tmp;
@@ -814,8 +814,8 @@ s32 func_80148D44(void) {
     s32 d;
 
     p = guess_g_ActiveCamera;
-    a = (ratan2(((Unkstruct_80126948 *)p)->unk44 - ((Unkstruct_80126948 *)p)->unk50,
-                  ((Unkstruct_80126948 *)p)->unk48 - ((Unkstruct_80126948 *)p)->unk3C) - 0x400) & 0xFFF;
+    a = (ratan2(((Unkstruct_80126948 *)p)->unk3C.w.unk44 - ((Unkstruct_80126948 *)p)->unk3C.w.unk50,
+                  ((Unkstruct_80126948 *)p)->unk3C.w.unk48 - ((Unkstruct_80126948 *)p)->unk3C.w.unk3C) - 0x400) & 0xFFF;
     d = (s32)D_80126C01;
     ang = a;
     if (d == 0x53) {
@@ -854,8 +854,8 @@ s32 func_80148E54(s32 arg0) {
 
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s16 (*D_80188694[])(s32);
-    s32 tmp = (ratan2(((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk44 - ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk50,
-                      ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk48 - ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C) - 0x400) & 0xFFF;
+    s32 tmp = (ratan2(((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk44 - ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk50,
+                      ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk48 - ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk3C) - 0x400) & 0xFFF;
     s32 ang = tmp;
 
     switch (*(u8 *)(arg0 + 0xA9)) {
@@ -2571,7 +2571,7 @@ s32 func_8015094C(s32 param_1) {
         }
         {
             short cur = *(short *)(param_1 + 0xe);
-            s32 diff = ((Unkstruct_80126948 *)cam)->unk50 - cur;
+            s32 diff = ((Unkstruct_80126948 *)cam)->unk3C.w.unk50 - cur;
             s32 av = (diff < 0) ? -diff : diff;
             if (av >= 5) {
                 *(short *)(param_1 + 0xe) = (diff >= 0) ? cur + 4 : cur - 4;
@@ -2891,7 +2891,7 @@ extern void func_801523F4(s32 a0);
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (67 ins)
 
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_StartPadVibration(void *a0);
 extern int func_80151204(int arg, int a1);
 extern s32 func_80012A60(s32 a0, s32 a1);

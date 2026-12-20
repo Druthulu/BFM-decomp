@@ -4,10 +4,10 @@ extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_Activ
 void func_8012A7D4(SVECTOR *arg0, SVECTOR *arg1) {
     Unkstruct_80126948 *p;
     p = guess_g_ActiveCamera;
-    arg0->vx = p->unk3C;
-    arg0->vy = p->unk40;
-    arg0->vz = p->unk44;
-    arg1->vx = p->unk48;
-    arg1->vy = p->unk4C;
-    arg1->vz = p->unk50;
+    arg0->vx = p->unk3C.w.unk3C;
+    arg0->vy = p->unk3C.w.unk40;
+    arg0->vz = p->unk3C.w.unk44;
+    arg1->vx = p->unk3C.w.unk48;
+    arg1->vy = p->unk3C.w.unk4C;
+    arg1->vz = p->unk3C.w.unk50;
 }

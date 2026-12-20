@@ -1472,7 +1472,7 @@ s32 func_8015094C(s32 param_1) {
         }
         {
             short cur = *(short *)(param_1 + 0xe);
-            s32 diff = ((Unkstruct_80126948 *)cam)->unk50 - cur;
+            s32 diff = ((Unkstruct_80126948 *)cam)->unk3C.w.unk50 - cur;
             s32 av = (diff < 0) ? -diff : diff;
             if (av >= 5) {
                 *(short *)(param_1 + 0xe) = (diff >= 0) ? cur + 4 : cur - 4;
@@ -1719,7 +1719,7 @@ extern void func_801523F4(s32 a0);
 // @unstuck(P36): none — MATCH (67 ins)
 
 
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_StartPadVibration(void *a0);
 extern int func_80151204(int arg, int a1);
 extern s32 func_80012A60(s32 a0, s32 a1);

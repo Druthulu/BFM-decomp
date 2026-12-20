@@ -139,7 +139,7 @@ extern void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_ClearMoveVector(s32 a0);
 extern void guess_SetMoveVector(s32 *a0, s32 *a1);
 extern void func_80146DF8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3, s32 t0);
-extern void guess_SetWaitTimer_2(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
@@ -5564,16 +5564,16 @@ void func_80181708(int param_1) {
     SV *p1 = (SV *)D_801DFD8C;
     SV *p2 = (SV *)D_801DFD90;
 
-    ((Unkstruct_80126948 *)param_1)->unk48 = p1->vx;
-    ((Unkstruct_80126948 *)param_1)->unk50 = p1->vz;
-    ((Unkstruct_80126948 *)param_1)->unk3C = p2->vx;
-    ((Unkstruct_80126948 *)param_1)->unk44 = p2->vz;
-    ((Unkstruct_80126948 *)param_1)->unk4C += (s16)func_80012CB8(D_801904C6_a[0], p1->vy, 0xC0);
-    ((Unkstruct_80126948 *)param_1)->unk40 += (s16)func_80012CB8(D_801904CE_a[0], ((SV *)D_801DFD90)->vy, 0xC0);
-    if (((Unkstruct_80126948 *)param_1)->unk4C < ((SV *)D_801DFD8C)->vy)
-        ((Unkstruct_80126948 *)param_1)->unk4C = ((SV *)D_801DFD8C)->vy;
-    if (((Unkstruct_80126948 *)param_1)->unk40 < ((SV *)D_801DFD90)->vy)
-        ((Unkstruct_80126948 *)param_1)->unk40 = ((SV *)D_801DFD90)->vy;
+    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk48 = p1->vx;
+    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk50 = p1->vz;
+    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk3C = p2->vx;
+    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk44 = p2->vz;
+    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk4C += (s16)func_80012CB8(D_801904C6_a[0], p1->vy, 0xC0);
+    ((Unkstruct_80126948 *)param_1)->unk3C.w.unk40 += (s16)func_80012CB8(D_801904CE_a[0], ((SV *)D_801DFD90)->vy, 0xC0);
+    if (((Unkstruct_80126948 *)param_1)->unk3C.w.unk4C < ((SV *)D_801DFD8C)->vy)
+        ((Unkstruct_80126948 *)param_1)->unk3C.w.unk4C = ((SV *)D_801DFD8C)->vy;
+    if (((Unkstruct_80126948 *)param_1)->unk3C.w.unk40 < ((SV *)D_801DFD90)->vy)
+        ((Unkstruct_80126948 *)param_1)->unk3C.w.unk40 = ((SV *)D_801DFD90)->vy;
 }
 
 
