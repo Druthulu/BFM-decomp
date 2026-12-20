@@ -110,7 +110,7 @@ s32 arg0;
             guess_SetAnim(arg0, 0xA);
             guess_SetTexAnim(arg0, 0x1C);
         }
-        ((void (*)(s32, s32))guess_SetMoveVector)(arg0, (s32)&(*(s32 *)&D_80181898));
+        ((void (*)(s32, s32))guess_SetMoveVector)(arg0, (s32)&D_80181898);
         guess_AddMoveVectorThenSetVelocity(arg0, 0, 0, 0);
     } else {
         switch (*(u8 *)(arg0 + 0xA9)) {

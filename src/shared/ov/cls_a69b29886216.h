@@ -15,7 +15,7 @@ s32 SHARED_FN(void *arg0, s32 arg1) {
         if (val < lim && (u32)val < (u32)(u16)best) {
             best = w;
         }
-        p = (SVECTOR *)((u8 *)p + 8);
+        p++;
     }
     return best & 0xFFFF;
 }

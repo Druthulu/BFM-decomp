@@ -10,7 +10,7 @@ extern void func_80137BD8(s32 a0);
 extern void func_8013A380(void);
 void func_801379FC(void) {
     s32 i;
-    (*(s32 *)guess_g_GlyphUploadsLeft) = 0x24;
+    guess_g_GlyphUploadsLeft[0] = 0x24;
     if ((D_80127524 != 0) && (*(s32 *)D_80127524 != 0)) {
         s32 p;
         s32 idx;

@@ -33,7 +33,7 @@ s32 func_8012C890(s32 a0, s32 a1, s32 a2) {
     {
         u16 *pc;
         pc = &aD801270C4_u;
-        *(u16 *)(dst + 0x36) = *(u16 *)pc;
+        *(u16 *)(dst + 0x36) = *pc;
         count = *(volatile u16 *)pc + 1;
         *pc = count;
         if (count == 0) {

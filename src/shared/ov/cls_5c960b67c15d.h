@@ -3,9 +3,9 @@ void SHARED_FN(short *a0, short *a1) {
     Unkstruct_800B5BD8 *dst = a0;
 
     if (dst != NULL) {
-        *(short *)((u8 *)dst + 0x8) = a1[0];
-        *(short *)((u8 *)dst + 0xa) = a1[1];
-        *(short *)((u8 *)dst + 0xc) = a1[2];
+        dst->head.unk8.w.unk8.s = a1[0];
+        dst->head.unk8.w.unkA.s = a1[1];
+        dst->head.unk8.w.unkC.s = a1[2];
         dst->head.unk4.s = dst->head.unk4.s & 0x7FFFFFFF;
     }
 }

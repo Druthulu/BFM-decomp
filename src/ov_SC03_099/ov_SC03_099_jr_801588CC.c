@@ -1253,7 +1253,7 @@ void func_80158FA4(s32 param_1)
             func_801594E8(param_1, sVar1);
             ((void (*)(s32, s32))guess_SetStep)(param_1, 0xc);
         } else {
-            ((Unkstruct_80126B58 *)param_1)->unk198 = ((s32 (*)(u8 *))guess_OpenTextWindow)(&(*(u8 *)&guess_g_StartPromptText));
+            ((Unkstruct_80126B58 *)param_1)->unk198 = ((s32 (*)(u8 *))guess_OpenTextWindow)(guess_g_StartPromptText);
             ((void (*)(s32))guess_NextStep)(param_1);
         }
     }

@@ -32,5 +32,5 @@ loop:
         *(s32 *)((char *)&guess_g_MenuPanelSlideStep + (i << 2)) = v;
     }
     func_80141C0C(7);
-    (*(u16*)&guess_g_MenuStep) = 4;
+    guess_g_MenuStep = 4;
 }

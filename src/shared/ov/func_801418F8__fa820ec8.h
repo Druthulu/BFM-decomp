@@ -23,7 +23,7 @@ void func_801418F8(void)
     func_800D24A0(1);
     guess_g_MenuPanel = 2;
     t = guess_g_MenuPanel;
-    (*(s16 *)&guess_g_MenuTransitionTimer) = 0;
+    guess_g_MenuTransitionTimer = 0;
     guess_g_MenuHelpText = 0;
     if (t >= 4) {
         guess_g_MenuPanel = t - 3;

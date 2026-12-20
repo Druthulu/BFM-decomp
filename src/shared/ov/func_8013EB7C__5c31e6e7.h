@@ -23,7 +23,7 @@ void func_8013EB7C(void) {
             if (iVar4 != *p130) {
                 *p130 = iVar4;
                 guess_CloseTextWindow0();
-                guess_OpenTextWindowCenteredAt(iVar4, (s32)&(*(u8 *)&D_801805F4));
+                guess_OpenTextWindowCenteredAt(iVar4, (s32)&D_801805F4);
             }
         }
         func_80137B80();
@@ -31,9 +31,9 @@ void func_8013EB7C(void) {
             aMenuCategory_s = 0;
             guess_RequestSound(0x466, 0);
             if (guess_g_MenuPanel != 4) {
-                guess_OpenTextWindowCenteredAt((s32)((s32 (*)(void))guess_GetStoryGoalText)(), (s32)&(*(u8 *)&D_801805F4));
+                guess_OpenTextWindowCenteredAt((s32)((s32 (*)(void))guess_GetStoryGoalText)(), (s32)&D_801805F4);
             }
-            (*(unsigned short *)&guess_g_MenuStep) -= 1;
+            guess_g_MenuStep -= 1;
         } else {
             if ((guess_g_MenuPadPressed & 0x800) != 0 || guess_g_MenuExitRequest != 0) {
                 func_8013E958();
