@@ -1117,7 +1117,7 @@ extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv 
 extern s16 D_800B9B00;
 extern u16 D_801270C0;
 extern u32 guess_g_PlayerModelObject[]; // Names ledger: config/names.tsv guess_g_PlayerModelObject
-extern char D_80181684[];
+extern Blk16_8018A8B8 D_80181684[];
 extern s32 func_801596F0(Dst *param_1);
 extern s32 func_80159874(void);
 extern void func_800167B8(s32 a0);

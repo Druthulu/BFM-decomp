@@ -2943,7 +2943,7 @@ extern s32 guess_FreeSmallObject(u8 *a0);
 /* $v0 at exit: result of guess_FreeSmallObject or addiu $v0, $v0, 0x1 at ov_SC07_006:0x8016BC94; no byte-neutral return: `return 0;` moved `move v0,zero` at +0xC8, ov_SC07_006 objdump */
 s32 func_8016BBE0(s32 param_1) {
     extern void func_8016BF34(void *a0);
-    extern void guess_UpdateAttachedPos(s32 param);
+    extern void guess_UpdateAttachedPos(Unkstruct_8011D030 *param);
     extern void func_8001CF00(s32);
     extern M2C_UNK D_801F549C;
     extern u8 D_801F549D;
@@ -3010,7 +3010,7 @@ extern void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3);
     }
 
 
-extern void guess_UpdateAttachedPos(s32 param);
+extern void guess_UpdateAttachedPos(Unkstruct_8011D030 *param);
 extern void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3);
 
 // @class: struct
@@ -3060,7 +3060,7 @@ s32 func_8016BD78(s32 param_1)
 
 
 extern s32 guess_FreeSmallObject(u8 *a0);
-extern void guess_UpdateAttachedPos(s32 param);
+extern void guess_UpdateAttachedPos(Unkstruct_8011D030 *param);
 extern void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3);
 
 
@@ -3099,7 +3099,7 @@ s32 func_8016BEA0(s32 param_1)
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 extern void func_80015954(s32 a0, s32 a1);
 
-void aF8016BF50(s32 param) __asm__("guess_UpdateAttachedPos");
+void aF8016BF50(Unkstruct_8011D030 *param) __asm__("guess_UpdateAttachedPos");
 #include "../shared/ov/func_8016BF50.h"
 
 

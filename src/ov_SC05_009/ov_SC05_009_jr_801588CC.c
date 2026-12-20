@@ -1381,7 +1381,7 @@ extern s16 D_800B9B00;
 extern u16 D_801270C0;
 extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u32 guess_g_PlayerModelObject[]; // Names ledger: config/names.tsv guess_g_PlayerModelObject
-extern char D_80180ED0[];
+extern Blk16_8018A8B8 D_80180ED0[];
 
 #include "../shared/ov/func_801596F0__501091d3.h"
 

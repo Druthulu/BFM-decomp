@@ -18,7 +18,7 @@ void SHARED_FN(Unkstruct_801202A0 *p)
 
     MTX_8017FE38 mat;                       /* sp+0x00 */
     struct { s32 flag, flag2, otz; } g;     /* sp+0x20 */
-    u8 *pkt;
+    POLY_FT4 *pkt;
     u32 ot;
     u32 d;
     MTX_8017FE38 *r0;
@@ -30,13 +30,13 @@ void SHARED_FN(Unkstruct_801202A0 *p)
     s32 z;
     u32 *otp;
 
-    pkt = D_800A5E60;
+    pkt = (POLY_FT4 *)(D_800A5E60);
     d = aD800B9A02;
-    D_800A5E60 = pkt + 0x28;
-    *(u8 *)(pkt + 3) = 9;
-    *(u32 *)(pkt + 4) = 0x808080;
+    D_800A5E60 = (u8 *)pkt + 0x28;
+    *(u8 *)((u8 *)pkt + 3) = 9;
+    *(u32 *)((u8 *)pkt + 4) = 0x808080;
     va = (u8 *)((u8 *)p + 0xDC);
-    *(u8 *)(pkt + 7) = 0x2C;
+    pkt->code = 0x2C;
     ot = (u32)&D_800A6610[d << 14];
 
     r0 = (MTX_8017FE38 *)&guess_g_CameraWsMatrix;
@@ -59,12 +59,12 @@ void SHARED_FN(Unkstruct_801202A0 *p)
     gte_ldv3(va, (u8 *)p + 0xE4, (u8 *)p + 0xEC);
     gte_rtpt();
     gte_stflg(&g.flag);
-    gte_stsxy3(pkt + 8, pkt + 0x10, pkt + 0x18);
+    gte_stsxy3((u8 *)pkt + 8, (u8 *)pkt + 0x10, (u8 *)pkt + 0x18);
     gte_ldv0((u8 *)p + 0xF4);
     gte_rtps();
     gte_stflg(&g.flag2);
     g.flag = g.flag | g.flag2;
-    gte_stsxy(pkt + 0x20);
+    gte_stsxy((u8 *)pkt + 0x20);
     gte_avsz4();
     gte_stotz(&g.otz);
 
@@ -75,30 +75,30 @@ void SHARED_FN(Unkstruct_801202A0 *p)
         a = (y & 0x100) >> 4;
         b = ((x & 0x3C0) >> 6) | 0x80;
         w = a | b | ((y & 0x200) << 2);
-        *(u16 *)(pkt + 0xE) = 0x7800;
+        pkt->clut = 0x7800;
         tp = w + 0;
-        *(u16 *)(pkt + 0x16) = tp;
+        pkt->tpage = tp;
         tp = tp & 0xF;
         x -= tp << 6;
         x <<= 1;
         tp = y & 0xFFFF;
-        *(u8 *)(pkt + 0xC) = x;
+        pkt->u0 = x;
         if (w & 0x10) {
             tp = tp - 0x100;
         }
-        *(u8 *)(pkt + 0xD) = tp;
-        *(u8 *)(pkt + 0x14) = *(u8 *)(pkt + 0xC) + 0x1F;
-        *(u8 *)(pkt + 0x1D) = *(u8 *)(pkt + 0xD) + 0x1F;
-        *(u8 *)(pkt + 0x15) = *(u8 *)(pkt + 0xD);
-        *(u8 *)(pkt + 0x1C) = *(u8 *)(pkt + 0xC);
-        *(u8 *)(pkt + 0x24) = *(u8 *)(pkt + 0x14);
-        *(u8 *)(pkt + 0x25) = *(u8 *)(pkt + 0x1D);
+        pkt->v0 = tp;
+        pkt->u1 = pkt->u0 + 0x1F;
+        pkt->v2 = pkt->v0 + 0x1F;
+        pkt->v1 = pkt->v0;
+        pkt->u2 = pkt->u0;
+        pkt->u3 = pkt->u1;
+        pkt->v3 = pkt->v2;
         z = g.otz + 1;
         if (z >= 0x1000) {
             z = 0x1000;
         }
         otp = (u32 *)(z * 4 + ot);
-        *(u32 *)pkt = (*(u32 *)pkt & 0xFF000000) | (*otp & 0xFFFFFF);
+        pkt->tag = (POLY_FT4 *)((pkt->tag & 0xFF000000) | (*otp & 0xFFFFFF));
         *otp = (*otp & 0xFF000000) | ((u32)pkt & 0xFFFFFF);
     }
 }

@@ -100,7 +100,7 @@ void func_800CB00C(s32 arg0, GsOT *arg1, s32 arg2)
     extern PktGT4_800CBE28 * func_800CBE28(FaceGT4_800CBE28 *face, SVEC8_800CBE28 *vtx, SVEC8_800CBE28 *nrm, PktGT4_800CBE28 *arg3, s32 count, s32 shift, s32 ot);
 
     s32 v0;
-    s32 a3;
+    Unkstruct_800CB00C_3 *a3;
     s32 s3;
     s32 s2;
     s32 s1;
@@ -109,15 +109,15 @@ void func_800CB00C(s32 arg0, GsOT *arg1, s32 arg2)
     s32 s0;
 
     v0 = *(s32 *)(arg0 + 8);
-    a3 = *(s32 *)(arg0 + 0xC);
+    a3 = (Unkstruct_800CB00C_3 *)(*(s32 *)(arg0 + 0xC));
     s3 = ((Unkstruct_800CB00C_2 *)v0)->unk0;
     s2 = ((Unkstruct_800CB00C_2 *)v0)->unk8;
     s1 = ((Unkstruct_800CB00C_2 *)v0)->unk10;
 
     do {
-        s6 = ((Unkstruct_800CB00C_3 *)a3)->unk0;
-        s0 = ((Unkstruct_800CB00C_3 *)a3)->unk4;
-        a3 += 8;
+        s6 = a3->unk0;
+        s0 = a3->unk4;
+        a3 += 1;
         code = s6 >> 24;
         switch ((code & 0xFC) - 0x20) {
         case 0:
@@ -163,7 +163,7 @@ void func_800CB00C(s32 arg0, GsOT *arg1, s32 arg2)
             s1 += (s0 * 9) << 2;
             break;
         }
-        a3 = (s6 & 0xFFFFFF) | (s32)0x80000000;
+        a3 = (Unkstruct_800CB00C_3 *)((s6 & 0xFFFFFF) | (s32)0x80000000);
     } while ((s6 & 0xFFFFFF) != 0);
 }
 

@@ -1869,7 +1869,7 @@ extern void ApplyMatrixSV(void *a, void *b, void *c);
 extern void func_8016D1D8(int param_1);
 extern void (*D_8018CBFC[])(void);
 extern void func_8016D428(void *a0);
-extern void func_8016D464(u8 *a0);
+extern void func_8016D464(Unkstruct_8011D030 *a0);
 extern void func_8016D4DC(s32 a0);
 extern void func_8016D5EC(s32 *a0);
 extern void func_8016D64C(int param_1);

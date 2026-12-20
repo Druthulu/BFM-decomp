@@ -1112,7 +1112,7 @@ extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv 
 extern s16 D_800B9B00;
 extern u16 D_801270C0;
 extern u32 guess_g_PlayerModelObject[]; // Names ledger: config/names.tsv guess_g_PlayerModelObject
-extern char D_80180ED0[];
+extern Blk16_8018A8B8 D_80180ED0[];
 extern s32 func_801596F0(Dst *param_1);
 extern s32 func_80159874(void);
 extern void func_800167B8(s32 a0);
@@ -1869,7 +1869,7 @@ extern void ApplyMatrixSV(void *a, void *b, void *c);
 extern void func_8016D1D8(int param_1);
 extern void (*D_80181D58[])(void);
 extern void func_8016D428(Unkstruct_80126B58 *a0);
-extern void func_8016D464(u8 *a0);
+extern void func_8016D464(Unkstruct_8011D030 *a0);
 extern void func_8016D4DC(s32 a0);
 extern void func_8016D5EC(s32 *a0);
 extern void func_8016D64C(int param_1);

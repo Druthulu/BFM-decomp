@@ -1111,7 +1111,7 @@ extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv 
 extern s16 D_800B9B00;
 extern u16 D_801270C0;
 extern u32 guess_g_PlayerModelObject[]; // Names ledger: config/names.tsv guess_g_PlayerModelObject
-extern char D_80181684[];
+extern Blk16_8018A8B8 D_80181684[];
 extern s32 func_801596F0(Dst *param_1);
 extern s32 func_80159874(void);
 extern void func_800167B8(s32 a0);
@@ -1571,13 +1571,13 @@ extern void (*D_80181E98[])(void);
 extern void func_80164EA4(Unkstruct_80126B58 *a0);
 extern void func_80165124(void *a0);
 extern void func_80164EE0(int param_1);
-extern void func_80165140(s32 a0);
+extern void func_80165140(Ent_80164930_80164930 *param_1);
 extern void func_801651B8(void *a0);
 extern void func_80164F44(void *arg0);
 extern void func_80165024(void *a0);
 extern void func_80165064(s32 *a0);
 extern void func_801650C4(s32 *a0);
-extern void func_80165140(s32 param_1);
+extern void func_80165140(Ent_80164930_80164930 *param_1);
 extern void func_80165240(void *param_1, void *param_2, CVECTOR *param_3);
 extern s32 D_8018E960;
 extern void func_801651B8(void * param_1);

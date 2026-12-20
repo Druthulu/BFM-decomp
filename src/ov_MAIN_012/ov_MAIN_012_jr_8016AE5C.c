@@ -3120,7 +3120,7 @@ extern s32 guess_FreeSmallObject(u8 *a0);
 /* $v0 at exit: result of guess_FreeSmallObject or addiu $v0, $v0, 0x1 at ov_MAIN_012:0x8016BC94; no byte-neutral return: `return 0;` moved `move v0,zero` at +0xC8, ov_MAIN_012 objdump */
 s32 func_8016BBE0(Unkstruct_8011D030 *param_1) {
     extern void func_8016BF34(void *a0);
-    extern void guess_UpdateAttachedPos(s32 param);
+    extern void guess_UpdateAttachedPos(Unkstruct_8011D030 *param);
     extern void func_8001CF00(s32);
     extern M2C_UNK D_801847F4;
     extern u8 D_801847F5;
@@ -3185,7 +3185,7 @@ extern void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3);
     }
 
 
-extern void guess_UpdateAttachedPos(s32 param);
+extern void guess_UpdateAttachedPos(Unkstruct_8011D030 *param);
 extern void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3);
 
 // @class: struct
@@ -3195,7 +3195,7 @@ extern void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3);
 
 
 /* $v0 at exit: result of func_8016BFA8; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x110, ov_MAIN_012 objdump */
-s32 func_8016BD78(s32 param_1)
+s32 func_8016BD78(Unkstruct_8011D030 *param_1)
 {
 
     extern M2C_UNK D_801847F4;
@@ -3210,7 +3210,7 @@ s32 func_8016BD78(s32 param_1)
     u8 *p1;
     u8 *p2;
 
-    iVar2 = (void *)((Unkstruct_8016BD78_4 *)param_1)->unk20;
+    iVar2 = (void *)param_1->unk20;
     guess_UpdateAttachedPos(param_1);
 
     p1 = &(*(u8 *)&D_801847F4);
@@ -3226,16 +3226,16 @@ s32 func_8016BD78(s32 param_1)
     ((Unkstruct_8016BD78_3 *)iVar2)->head.unk18.w.unk18.u = uVar1;
     if ((s32)((unsigned int)uVar1 << 0x10) < 0) {
         ((Unkstruct_8016BD78_3 *)iVar2)->head.unk18.w.unk18.u = 0;
-        ((Unkstruct_8016BD78_4 *)param_1)->unk2.s = ((Unkstruct_8016BD78_4 *)param_1)->unk2.s + 1;
+        param_1->unk2.s = param_1->unk2.s + 1;
     }
     ((Unkstruct_8016BD78_3 *)iVar2)->head.unk10.w.unk12.u = (((Unkstruct_8016BD78_3 *)iVar2)->head.unk10.w.unk12.u + 0x22) & 0xfff;
 
-    ((void (*)(s32, u8 *, u8 *, s32))func_8016BFA8)(param_1, p1, p2, iVar2 + 0x18);
+    ((void (*)(void *, u8 *, u8 *, s32))func_8016BFA8)(param_1, p1, p2, iVar2 + 0x18);
 }
 
 
 extern s32 guess_FreeSmallObject(u8 *a0);
-extern void guess_UpdateAttachedPos(s32 param);
+extern void guess_UpdateAttachedPos(Unkstruct_8011D030 *param);
 extern void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3);
 
 
@@ -3243,7 +3243,7 @@ extern void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3);
 // @unstuck(P36): none — MATCH
 
 /* $v0 at exit: result of guess_FreeSmallObject or lh $v0, 0x1A($s0) at ov_MAIN_012:0x8016BF04; no byte-neutral return: `return 0;` moved `bgez v0,<func_8016BEA0+0x80>` at +0x6C, ov_MAIN_012 objdump */
-s32 func_8016BEA0(s32 param_1)
+s32 func_8016BEA0(Unkstruct_8011D030 *param_1)
 {
 
     extern M2C_UNK D_801847F4;
@@ -3251,7 +3251,7 @@ s32 func_8016BEA0(s32 param_1)
     int iVar2;
     unsigned short uVar1;
 
-    iVar2 = (void *)((Unkstruct_8016BEA0_4 *)param_1)->unk20;
+    iVar2 = (void *)param_1->unk20;
     guess_UpdateAttachedPos(param_1);
     uVar1 = *(unsigned short *)(((int)param_1) + 0x10) - 0x18;
     *(unsigned short *)(((int)param_1) + 0x10) = uVar1;
@@ -3276,7 +3276,7 @@ s32 func_8016BEA0(s32 param_1)
 
 
 
-extern void func_8016BFD0(s32 a0, s32 a1, s32 a2, s32 a3, void *a4);
+extern void func_8016BFD0(s32 a0, struct packed_word *a1, struct packed_word *a2, s32 a3, void *a4);
 
 void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3) {
 
@@ -3300,7 +3300,7 @@ extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 
 
-void func_8016BFD0(s32 a0, s32 a1, s32 a2, s32 a3, void *a4) {
+void func_8016BFD0(s32 a0, struct packed_word *a1, struct packed_word *a2, s32 a3, void *a4) {
     extern void func_80017714(void *arg0);
     extern s32 D_801815C8;
     extern s32 D_801815D0;
@@ -3361,7 +3361,7 @@ extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 
 void func_8016C188(s32 param)
 {
-    s32 s1;
+    Unkstruct_8011D030 *s1;
     s32 s2;
     u8 *s0;
     u16 buf[3];
@@ -3386,17 +3386,17 @@ void func_8016C188(s32 param)
 
     s1 = param2;
     s2 = ((s32 (*)(void))guess_AllocSpriteObject)();
-    ((Unkstruct_8016C188_3 *)s1)->unk20 = s2;
+    s1->unk20 = s2;
     if (s2 != 0) {
-        ((Unkstruct_8016C188_3 *)s1)->unk10.i.hi.u = ((Unkstruct_8016C188_3 *)s1)->unk4.i.hi.u;
-        ((Unkstruct_8016C188_3 *)s1)->unk14.i.hi.u = ((Unkstruct_8016C188_3 *)s1)->unk8.i.hi.u;
-        ((Unkstruct_8016C188_3 *)s1)->unk18.i.hi.u = ((Unkstruct_8016C188_3 *)s1)->unkC.i.hi.u;
-        t34 = ((Unkstruct_8016C188_3 *)s1)->unk34.val;
-        buf[0] = ((Unkstruct_8016C188_3 *)s1)->unk10.i.hi.u;
-        buf[1] = ((Unkstruct_8016C188_3 *)s1)->unk14.i.hi.u;
-        buf[2] = ((Unkstruct_8016C188_3 *)s1)->unk18.i.hi.u;
+        s1->unk10.i.hi.u = s1->unk4.i.hi.u;
+        s1->unk14.i.hi.u = s1->unk8.i.hi.u;
+        s1->unk18.i.hi.u = s1->unkC.i.hi.u;
+        t34 = s1->unk34.val;
+        buf[0] = s1->unk10.i.hi.u;
+        buf[1] = s1->unk14.i.hi.u;
+        buf[2] = s1->unk18.i.hi.u;
         ((void (*)(s32, void *, void *))guess_ObjRotTransSV)(t34, buf, buf);
-        ((void (*)(void *, s32))func_80015954)(buf, s1 + 4);
+        ((void (*)(void *, s32))func_80015954)(buf, (u8 *)s1 + 4);
         s0 = D_801847B4;
         ((void (*)(s32, void *))guess_InitObjectKind6)(s2, s0);
         ((Unkstruct_800B5BD8 *)s2)->head.unk18.w.unk1E.s = 0xCCC;
@@ -3404,7 +3404,7 @@ void func_8016C188(s32 param)
         ((void (*)(void *, s32))guess_BuildCircle12Points)(s0, 0x80);
         ((Unkstruct_800B5BD8 *)s2)->head.unk18.w.unk1A.s = 0;
         ((Unkstruct_800B5BD8 *)s2)->head.unk18.w.unk18.s = 0;
-        ((Unkstruct_8016C188_3 *)s1)->unk10.i.lo.s = 0;
+        s1->unk10.i.lo.s = 0;
         pBCC = &D_801847FC;
         pBD4 = &D_80184804;
         *pBCC = 0x20;
@@ -3413,10 +3413,10 @@ void func_8016C188(s32 param)
         *pBD4 = 0xC0;
         D_80184806 = 0xC0;
         D_80184808 = 0;
-        ((s32 (*)(s32, void *, void *, void *))guess_FadeOutColorPair)(s1, pBCC, pBD4, s0);
-        ((Unkstruct_8016C188_3 *)s1)->unk2.u = ((Unkstruct_8016C188_3 *)s1)->unk2.u + 1;
+        ((s32 (*)(void *, void *, void *, void *))guess_FadeOutColorPair)(s1, pBCC, pBD4, s0);
+        s1->unk2.u = s1->unk2.u + 1;
     } else {
-        ((void (*)(s32))guess_FreeSmallObject)(s1);
+        ((void (*)(void *))guess_FreeSmallObject)(s1);
     }
 }
 
@@ -3437,7 +3437,7 @@ void func_8016C2C4(s32 param)
     extern u8 D_801847FC[];
     extern u8 D_80184804[];
     extern u8 D_801847B4[];
-    s32 s1;
+    Unkstruct_8011D030 *s1;
     s32 s0;
     u16 buf[3];
     s16 v;
@@ -3445,21 +3445,21 @@ void func_8016C2C4(s32 param)
     s32 arg;
 
     s1 = param;
-    s0 = (s32)((Unkstruct_8016C2C4_3 *)s1)->unk20;
-    arg = ((Unkstruct_8016C2C4_3 *)s1)->unk34.val;
-    buf[0] = ((Unkstruct_8016C2C4_3 *)s1)->unk10.i.hi.u;
-    buf[1] = ((Unkstruct_8016C2C4_3 *)s1)->unk14.i.hi.u;
-    buf[2] = ((Unkstruct_8016C2C4_3 *)s1)->unk18.i.hi.u;
+    s0 = (s32)s1->unk20;
+    arg = s1->unk34.val;
+    buf[0] = s1->unk10.i.hi.u;
+    buf[1] = s1->unk14.i.hi.u;
+    buf[2] = s1->unk18.i.hi.u;
     ((void (*)(s32, void *, void *))guess_ObjRotTransSV)(arg, buf, buf);
-    ((void (*)(void *, s32))func_80015954)(buf, s1 + 4);
-    v = ((Unkstruct_8016C2C4_3 *)s1)->unk10.i.lo.s + 0x10;
-    ((Unkstruct_8016C2C4_3 *)s1)->unk10.i.lo.s = v;
+    ((void (*)(void *, s32))func_80015954)(buf, (u8 *)s1 + 4);
+    v = s1->unk10.i.lo.s + 0x10;
+    s1->unk10.i.lo.s = v;
     v = ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1A.s + v;
     ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1A.s = v;
     ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.s = v;
-    r = ((s32 (*)(s32, void *, void *, void *))guess_FadeOutColorPair)(s1, D_801847FC, D_80184804, D_801847B4);
+    r = ((s32 (*)(void *, void *, void *, void *))guess_FadeOutColorPair)(s1, D_801847FC, D_80184804, D_801847B4);
     if (r == 0) {
-        ((void (*)(s32))guess_FreeSmallObject)(s1);
+        ((void (*)(void *))guess_FreeSmallObject)(s1);
     }
 }
 

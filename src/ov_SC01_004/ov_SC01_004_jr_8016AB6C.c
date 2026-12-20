@@ -2362,7 +2362,7 @@ extern void (*D_80182454[])(void);
 /* $v0 at exit: result of guess_FreeSmallObject or addiu $v0, $v0, 0x1 at ov_SC01_004:0x8016BC94; no byte-neutral return: `return 0;` moved `move v0,zero` at +0xC8, ov_SC01_004 objdump */
 s32 func_8016BBE0(s32 param_1) {
     extern void func_8016BF34(void *a0);
-    extern void guess_UpdateAttachedPos(s32 param);
+    extern void guess_UpdateAttachedPos(Unkstruct_8011D030 *param);
     extern void func_8001CF00(s32);
     extern M2C_UNK D_8018F514;
     extern u8 D_8018F515;
@@ -2438,7 +2438,7 @@ void func_8016BCC0(void *arg0) {
 /* $v0 at exit: result of func_8016BFA8; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x110, ov_SC01_004 objdump */
 s32 func_8016BD78(s32 param_1)
 {
-    extern void guess_UpdateAttachedPos(s32 param);
+    extern void guess_UpdateAttachedPos(Unkstruct_8011D030 *param);
     extern u8 D_8018F515;
     extern u8 D_8018F516;
     extern u8 D_8018F519;
@@ -2480,7 +2480,7 @@ s32 func_8016BD78(s32 param_1)
 /* $v0 at exit: result of guess_FreeSmallObject or lh $v0, 0x1A($s0) at ov_SC01_004:0x8016BF04; no byte-neutral return: `return 0;` moved `bgez v0,<func_8016BEA0+0x80>` at +0x6C, ov_SC01_004 objdump */
 s32 func_8016BEA0(s32 param_1)
 {
-    extern void guess_UpdateAttachedPos(s32 param);
+    extern void guess_UpdateAttachedPos(Unkstruct_8011D030 *param);
 
     int iVar2;
     unsigned short uVar1;
