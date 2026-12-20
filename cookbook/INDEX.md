@@ -1163,3 +1163,4 @@ C0710 | Ratchet casts_I/P rise without new cast text: a typed holder moves depen
 C0711 | Rung-T leftovers: dedupe vs earlier judges, rerun keys last run before an engine patch | rung-T,typing,judgment,ledger,stale,t22 | 2026-12-19 | 3.45/T22 | P3.45 T22.j15
 C0712 | Rung-T fixed-point pass: exit on an all-PENDING screen, merge small key files | rung-T,typing,speed,batch,t22 | 2026-12-19 | 3.45/T22 | P3.45 T22.c39
 C0713 | Raw-site offsets scale by element size; named member typedefs hide union leaves | rung-T,typing,judgment,offset,union,leaves,t22 | 2026-12-19 | 3.45/T22 | P3.45 T22.j17
+C0714 | Retypes keep register on locals and respell asm-label aliases of the callee | rung-T,typing,register,asm-label,alias,sig_evidence,t22 | 2026-12-20 | 3.45/T22 | P3.45 T22.c46
