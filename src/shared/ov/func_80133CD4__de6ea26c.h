@@ -72,10 +72,10 @@ s32 func_80133CD4(arg0, cmd, base, arr)
         s32 t0, t1, t2, o2;
 
         {
-            s32 *pw = D_8017F81C;
-            ((VECTOR *)pw)->vx = s3[0];
-            pw[1] = s3[1];
-            pw[2] = s3[2];
+            VECTOR *pw = (VECTOR *)D_8017F81C;
+            pw->vx = s3[0];
+            pw->vy = s3[1];
+            pw->vz = s3[2];
         }
         s1var = -ret;
 

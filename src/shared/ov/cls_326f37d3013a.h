@@ -2,12 +2,12 @@
  * exemplar src/ov_SC03_107/ov_SC03_107_jr_801789AC.c:9056 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 1, markers 0
  * rank 2 src/shared/ov/func_80188748.h rejected by type_census --check */
     void SHARED_FN(Unkstruct_8011DB30 *a0) {
-            s32 *p = *(s32 **)((s32)a0 + 0x20);
-            p[1] = p[1] | 0x58000000;
-            ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk1E.s = 0;
-            ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk18.s = 0;
-            ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk1A.s = 0;
-            ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk1C.s = 0;
+            Unkstruct_800B5BD8 *p = a0->unk20.spr;
+            p->head.unk4.s = p->head.unk4.s | 0x58000000;
+            p->head.unk18.w.unk1E.s = 0;
+            p->head.unk18.w.unk18.s = 0;
+            p->head.unk18.w.unk1A.s = 0;
+            p->head.unk18.w.unk1C.s = 0;
             a0->unk2C.val.s = 0x400;
             a0->unk2.u = a0->unk2.u + 1;
         }

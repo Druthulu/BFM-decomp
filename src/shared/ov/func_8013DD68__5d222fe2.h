@@ -18,15 +18,15 @@ void func_8013DD68() {
     s32 tail[1]; /* T21.c18: frame tail of the 0x68 env buffer (never touched); split 1+2 keeps 4-byte placement */
     s32 tail2[2];
     u8 *pbase;
-    u8 *base;
+
 
     pbase = ((u8 *)guess_g_RenderWork);
     puVar16 = (*(u16 * *)&D_8018E774);
     p = (*(u32 * *)&D_800A5E60);
     uVar1 = *puVar16;
     puVar16 = puVar16 + 1;
-    base = pbase + (u32)D_800AF7B8 * 0x5C;
-    buf = *(DrawEnv_8013DD68 *)(base + 0x38);
+
+    buf = ((DrawEnv_8013DD68 *)(pbase + 0x38))[D_800AF7B8];
     *((u8 *)&buf + 0x18) = 0;
     SetDrawEnv(p, &buf);
     ((P_TAG_8013DD68 *)p)->addr = *(u32 *)OTE;

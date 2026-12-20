@@ -7,7 +7,7 @@ extern s32 func_8012C51C(void *a0, s32 a1);
 void func_80142454(s32 a0) {
     s32 s0 = a0;
     u16 *s1 = &guess_g_PlayerPosX;
-    s32 ret;
+    Unkstruct_801202A0 *ret;
     s16 st[10];
     st[3] = 0x13;
     st[0] = *s1;
@@ -17,9 +17,9 @@ void func_80142454(s32 a0) {
     st[5] = 0;
     st[7] = 0;
     *(s32 *)&st[8] = 0;
-    ret = ((s32 (*)(void *, s32))func_8012C51C)(st, 0);
+    ret = ((Unkstruct_801202A0 *(*)(void *, s32))func_8012C51C)(st, 0);
     if (ret != 0) {
-        *(s16 *)(ret + 0x52) = s0;
-        *(s32 *)(ret + 0x64) = (s32)s1 - 6;
+        ret->unk50.w.unk52.s = s0;
+        ret->unk64 = (Unkstruct_801202A0 *)((s32)s1 - 6);
     }
 }
