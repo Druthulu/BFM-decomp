@@ -544,7 +544,7 @@ void func_800CBCD4(u8 *s0) {
     s32 i;
     s32 sp10[3];
     SVECTOR *a2;
-    u8 *a3;
+    SVECTOR *a3;
     u16 w;
 
     v0 = ((Unkstruct_80126B58 *)s0)->unk54;
@@ -573,11 +573,11 @@ void func_800CBCD4(u8 *s0) {
         }
         i = 0xF;
         v0 = (s32)((u8 *)D_800CC13C);
-        a3 = (u8 *)v0 + 0x78;
+        a3 = (SVECTOR *)((u8 *)v0 + 0x78);
         a2 = (SVECTOR *)((u8 *)v0 + 0x70);
         do {
             *(Blk8_80133CD4 *)a3 = *(Blk8_80133CD4 *)a2;
-            a3 -= 8;
+            a3 -= 1;
             i--;
             a2 -= 1;
         } while (i > 0);
