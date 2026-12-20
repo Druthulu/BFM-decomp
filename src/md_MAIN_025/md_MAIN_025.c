@@ -23,7 +23,7 @@ void func_800CAE5C(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_800CAED8(u8 *a0);
+extern void func_800CAED8(Unkstruct_80126B58 *a0);
 void func_800CAEA0(void *a0) {
     func_800CAED8(a0);
     ((Unkstruct_80126B58 *)a0)->unk197 += 1;
@@ -31,14 +31,14 @@ void func_800CAEA0(void *a0) {
 
 
 extern u8 D_800CBD2C[];
-void func_800CAED8(u8 *a0) {
+void func_800CAED8(Unkstruct_80126B58 *a0) {
     guess_SetAnimScript(a0, D_800CBD2C);
     func_800CBB70(a0);
-    ((Unkstruct_80126B58 *)a0)->unkBF = 0;
-    ((Unkstruct_80126B58 *)a0)->unkBE = 0;
+    a0->unkBF = 0;
+    a0->unkBE = 0;
     func_801655E4(a0);
     guess_SetWaitTimer_2(a0, 0x12);
-    ((Unkstruct_80126B58 *)a0)->unk197 += 1;
+    a0->unk197 += 1;
 }
 
 
@@ -434,22 +434,22 @@ void func_800CB8A4(void *a0) {
     extern u8 D_800CBF20[];
 
     s32 s0;
-    void *s1;
+    Ent_80164930_80164930 *s1;
 
     s1 = a0;
-    ((Ent_80164930_80164930 *)s1)->unk20.val = 0;
-    ((Ent_80164930_80164930 *)s1)->unk4C.val = 0;
+    s1->unk20.val = 0;
+    s1->unk4C.val = 0;
     s0 = ((s32 (*)(void))func_80146578)();
     if (s0) {
-        ((Ent_80164930_80164930 *)s1)->unk20.val = s0;
+        s1->unk20.val = s0;
         func_8001CEC0(s0, D_800CBECC);
         ((Unkstruct_800B5BD8 *)s0)->head.unk2C.u = 1;
         ((Unkstruct_800B5BD8 *)s0)->head.unk4.s |= 0x80000000;
-        ((Ent_80164930_80164930 *)s1)->unk4.i.hi.s = -0x28;
-        ((Ent_80164930_80164930 *)s1)->unk8.i.hi.s = -0x40;
+        s1->unk4.i.hi.s = -0x28;
+        s1->unk8.i.hi.s = -0x40;
         s0 = ((s32 (*)(void))func_80146578)();
         if (s0) {
-            ((Ent_80164930_80164930 *)s1)->unk10 = s0;
+            s1->unk10 = s0;
             func_8001CB00(s0, D_800CBF20, 0x1A0, 0x170);
             func_800CBB50(s0);
             ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u = 0;

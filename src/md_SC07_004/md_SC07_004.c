@@ -6182,13 +6182,13 @@ extern s32 rand(void);
  * returns s0 (beqz delay slot holds `addu $v0,$s0,$zero`, §162f1) — a void
  * definition loses that slot (near 9 / 23 ins). Private C name, same symbol. */
 
-s32 func_801A93F4(void *a0)
+s32 func_801A93F4(Unkstruct_801202A0 *a0)
 {
     s32 s0;
 
     s0 = func_80132EF4(a0, 0x2D);
     if (s0 != 0) {
-        ((Unkstruct_8011DB30 *)s0)->unk14.val.s = *(s32 *)(a0 + 0x14) >> 1;
+        ((Unkstruct_8011DB30 *)s0)->unk14.val.s = a0->unk14.val >> 1;
         ((Unkstruct_8011DB30 *)s0)->unk2C.i.lo.u = rand() & 1;
     }
     return s0;
@@ -8031,7 +8031,7 @@ extern void guess_ApplyAccelAndVelocity(s32 a0);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void func_801A9270(Unkstruct_801202A0 *a0);
 extern void func_801A9378(void *a0);
-extern s32 func_801A93F4(void *a0);
+extern s32 func_801A93F4(Unkstruct_801202A0 *a0);
 extern void func_801AA60C(s32 param_1, s32 param_2);
 
 void func_801ABEE0(void *a0) {
