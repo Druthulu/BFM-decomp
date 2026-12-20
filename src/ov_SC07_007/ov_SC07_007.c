@@ -488,7 +488,7 @@ void func_8012956C(void) {
     extern u8 D_801C64C9[];
     extern u8 D_801C64CA[];
     extern u8 D_801C7AA8;
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
     s32 *sp10;
     u8 *afbase;

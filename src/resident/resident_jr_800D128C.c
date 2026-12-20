@@ -33,7 +33,7 @@ extern void func_800CEFD0(void);
 extern s32 D_80114E98;
 extern s32 D_80114E9C;
 extern void (*D_800D3488[])(void);
-extern u8  guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern s32 D_800A651C[];
 extern void func_8001B85C(void);
 extern s32  func_8001B86C(s32);

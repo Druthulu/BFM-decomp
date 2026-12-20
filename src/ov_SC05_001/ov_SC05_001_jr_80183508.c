@@ -32,7 +32,7 @@ extern void func_80162120(void);
 extern void guess_SetGameFlag(s32, s32);
 extern s32 func_80165A50(s32);
 extern void func_80029514(s32);
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_80078EC0;
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u8 func_80028FBC(void);
@@ -3639,7 +3639,7 @@ extern void guess_ZeroMemory(void *a0, s32 a1);
 #undef SHARED_FN
 
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_801AE3A0[];
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 rsin(s32 a0);
@@ -3649,7 +3649,7 @@ extern s32 rsin(s32 a0);
 s32 func_8018466C(void *arg0)
 {
     s32 s1 = (s32)arg0;
-    s32 s2 = (s32)guess_g_RenderWork;
+    s32 s2 = (s32)((u8 *)guess_g_RenderWork);
     u8 buf[16];
     s32 r;
     s32 s0;

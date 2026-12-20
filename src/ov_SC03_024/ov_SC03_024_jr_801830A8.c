@@ -2805,7 +2805,7 @@ extern s32 guess_AllocSpriteObjectHigh(void);
 extern s32 D_801C1280;
 extern s32 D_801C1284;
 extern void func_80181230(void *a0);
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern void func_801812C4(s32 param_1);
 extern void (*D_8018B0A4[])(void);
 extern void func_80181394(void *a0);

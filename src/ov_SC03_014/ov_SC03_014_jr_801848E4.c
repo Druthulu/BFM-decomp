@@ -32,7 +32,7 @@ extern void func_80162120(void);
 extern void guess_SetGameFlag(s32, s32);
 extern s32 func_80165A50(s32);
 extern void func_80029514(s32);
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_80078EC0;
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u8 func_80028FBC(void);
@@ -4650,7 +4650,7 @@ void func_80187EA8(s32 a0) {
  * OT slot must not run past &D_800AE610, and (flag & ~0x1000)==0.
  */
 
-extern u8 guess_g_RenderWork[];   /* TU line 46, verbatim */ // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[];   /* TU line 46, verbatim */ // Names ledger: config/names.tsv guess_g_RenderWork
 
 
 /* every macro is suffixed: this TU already #defines gte_SetRotMatrix (line 4315),
@@ -4688,7 +4688,7 @@ void func_80187EE8(s32 a0)
     s32 d;
 
     c = ((Unkstruct_801202A0 *)a0)->unk1C.s * 15;
-    base = guess_g_RenderWork;
+    base = ((u8 *)guess_g_RenderWork);
     p = c;
     d = c >> 1;
     q = d;

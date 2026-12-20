@@ -96,7 +96,7 @@ extern u8 D_800AF680;
  *    the target frame is 8 bytes (only the $fp save), so no local may take a slot.
  */
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_800AA60C[];
 
 extern PrimTag D_800EC8B4;
@@ -163,7 +163,7 @@ extern s16 D_800EC9A2;
 
 void func_800D0D6C(void) {
 
-    register u8 *base = guess_g_RenderWork;
+    register u8 *base = ((u8 *)guess_g_RenderWork);
 
     D_800EC8B7 = 5;
     D_800EC8B8 = 0xE100010A;

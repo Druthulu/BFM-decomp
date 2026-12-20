@@ -36,7 +36,7 @@ extern void func_80162120(void);
 extern void guess_SetGameFlag(s32, s32);
 extern s32 func_80165A50(s32);
 extern void func_80029514(s32);
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_80078EC0;
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u8 func_80028FBC(void);
@@ -3726,7 +3726,7 @@ void func_8017D6EC(void *arg0) {
  * (idiom 9); do NOT change its definition.                                                  */
 extern u8 D_80078EB1;
 extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern s32 rsin(s32 a0);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_8017D9B8(s32 arg0);
@@ -3738,7 +3738,7 @@ extern Ent_8017D6EC D_801E6F58[];
 
 void func_8017D77C(s32 *arg0)
 {
-    u8 *m = guess_g_RenderWork;
+    u8 *m = ((u8 *)guess_g_RenderWork);
     u8 *q = guess_g_PlayerRecord;
     Ent_8017D6EC *p;
     Ent_8017D6EC *r;

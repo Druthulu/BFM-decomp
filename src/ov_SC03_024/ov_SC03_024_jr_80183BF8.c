@@ -2796,7 +2796,7 @@ extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void func_80181884(void *arg0);
 extern u8 D_80078EB1;
 extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_80181B50(void);
 extern void func_80181C5C(void *arg0);

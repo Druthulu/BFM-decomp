@@ -32,7 +32,7 @@ extern void func_80162120(void);
 extern void guess_SetGameFlag(s32, s32);
 extern s32 func_80165A50(s32);
 extern void func_80029514(s32);
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_80078EC0;
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u8 func_80028FBC(void);
@@ -3169,7 +3169,7 @@ void func_801801E8(s32 a0) {
  * statements (right-to-left evaluation), b/r/g.
  */
 
-extern u8 guess_g_RenderWork[];   /* TU line 53, verbatim */ // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[];   /* TU line 53, verbatim */ // Names ledger: config/names.tsv guess_g_RenderWork
 
 
 /* every macro is suffixed: this TU already #defines the unsuffixed gte_* family
@@ -3204,7 +3204,7 @@ void func_80180228(s32 a0)
     s32 d;
 
     c = *(s32 *)(a0 + 0x1C) * 15;
-    base = guess_g_RenderWork;
+    base = ((u8 *)guess_g_RenderWork);
     p = c;
     d = c >> 1;
     q = d;

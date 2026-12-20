@@ -996,7 +996,7 @@ void func_800141F0(void) {
     func_800142C8();
 }
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 void func_80014238(void) {
     func_80014928();
     func_80059234(1);
@@ -1125,7 +1125,7 @@ extern void GsInitCoordinate2(s32 a0, void *a1);
 extern void func_800538EC(s32 a0);
 
 extern s32 D_80126950;
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80014444(void) {
     u8 *s0;
@@ -1283,7 +1283,7 @@ void func_80014774(void) {
 }
 
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u16 guess_g_ScreenHeight; // Names ledger: config/names.tsv guess_g_ScreenHeight
 extern u16 guess_g_ScreenWidth; // Names ledger: config/names.tsv guess_g_ScreenWidth
 
@@ -1306,7 +1306,7 @@ extern void func_80014960(void);
 
 void func_800147B8(void) {
     s32 raw_h = guess_g_ScreenHeight;
-    u8 *base = guess_g_RenderWork;
+    u8 *base = ((u8 *)guess_g_RenderWork);
     s32 h_offset = raw_h;
     u16 halfW;
     u16 halfH;
@@ -1366,13 +1366,13 @@ void func_80014960(void) {
     func_80014998();
 }
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80014998(void) {
     u8 *p;
     s32 i;
 
-    p = guess_g_RenderWork;
+    p = ((u8 *)guess_g_RenderWork);
     for (i = 0; i < 2; i++) {
         p[i * 0x5C + 0x51] = p[0x192];
         p[i * 0x5C + 0x52] = p[0x193];
@@ -1784,11 +1784,11 @@ extern s32 func_8001AA78(void);
 extern void func_8002F67C(void);
 extern void LoaderResetReadState(void);
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern s16 D_800B9A04[];
 
 s32 func_80015144(void) {
-    u8* base = guess_g_RenderWork;
+    u8* base = ((u8 *)guess_g_RenderWork);
 
     if (CdQueueBusy() != 0) {
         guess_RequestSound(2, 0);
@@ -1825,14 +1825,14 @@ extern u8 D_800B9A16;
 extern u8 guess_g_ActiveMenu; // Names ledger: config/names.tsv guess_g_ActiveMenu
 extern u8 D_80078DD2;
 extern s32 D_800A5E78;
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern void func_801281D8(void);
 
 void func_80015208(void) {
     s32 v;
     u8 *base;
 
-    base = guess_g_RenderWork;
+    base = ((u8 *)guess_g_RenderWork);
 
     if (D_800B9A64) {
         return;
@@ -1893,13 +1893,13 @@ void func_80015310(void) {
     }
 }
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_8001534C(s32 idx, s32 a1, s16 x, s16 y, u8 arg4, u8 arg5) {
     u8 *p;
     s32 off;
 
-    p = guess_g_RenderWork;
+    p = ((u8 *)guess_g_RenderWork);
     off = (s16)idx * 16 + 0x9DA8;
     func_800153A4(p + off, a1, x, y, arg4, arg5);
 }
@@ -1914,12 +1914,12 @@ void func_800153A4(void *a0, s32 a1, s16 a2, s16 a3, u8 arg4, u8 arg5) {
     ((Obj_80015760 *)a0)->unkD.u = arg5;
 }
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 /* $v0 at exit: leftover of void func_80015424; no byte-neutral return: `return 0;` puts `move v0,zero` at +0x4C and moves `addiu sp` into the jr delay slot +0x54, main objdump */
 s32 func_800153CC(s32 arg0, s32 arg1, s16 arg2, s16 arg3, u8 arg4, u8 arg5) {
     u8 *base;
-    base = guess_g_RenderWork;
+    base = ((u8 *)guess_g_RenderWork);
     func_80015424(&base[((arg0 << 16) >> 12) + 0x9DA8], arg1, arg2, arg3, arg4, arg5);
 }
 
@@ -1962,7 +1962,7 @@ s16 *func_8001544C(void) {
 
 extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 D_800B9A11;
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 *D_800A5E60;
 extern u16 GetTPage(s32, s32, s32, s32);
 extern void func_80015608(s32, s32);
@@ -1981,7 +1981,7 @@ void func_80015498(void)
     register u32 tag0 __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-hoist-sink
     register u32 maskLo __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-hoist-sink
 
-    base = guess_g_RenderWork;
+    base = ((u8 *)guess_g_RenderWork);
     ot = (u32 *)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org;
 
     if (D_800B9A11 != 1) {
@@ -2716,7 +2716,7 @@ void func_80015D4C(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 arg6, u1
 
 extern s32 func_80010A08(s32);
 extern void func_80016638(void *a0, s32 a1, s32 a2);
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 
 void func_80015F04(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 arg6, u16 arg7, u16 arg8)
@@ -2736,7 +2736,7 @@ void func_80015F04(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 arg6, u1
     u32 m24;
     u32 mFF;
 
-    base = guess_g_RenderWork;
+    base = ((u8 *)guess_g_RenderWork);
 
     /* LEVER 8.  Emitting the argument load from asm (rather than `sz = 0x40;`)
      * is what stops cse folding REG_EQUAL 64 onto the call-site no-op move and
@@ -3203,7 +3203,7 @@ void func_800167B8(s32 a0) {
     func_80016224(a0, 0);
 }
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_80062BA0[];
 extern s32 D_800B9A18;
 extern u16 D_800AF7CE;
@@ -3211,7 +3211,7 @@ extern void func_80016224(s32 a0, s32 a1);
 
 s32 func_800167F0(s32 arg0) {
     u16 x = arg0;
-    u8 *base = guess_g_RenderWork;
+    u8 *base = ((u8 *)guess_g_RenderWork);
     s32 mask = arg0 & 3;
     u32 raw;
     u32 v;
@@ -3238,13 +3238,13 @@ void func_800168B4(int arg0) {
     D_800AF7CE = 0;
 }
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u16 D_800AF7CE;
 extern s32 D_800B9A18;
 extern u8 D_80062BA0[];
 
 s32 func_800168C4(s32 arg0) {
-    u8 *base = guess_g_RenderWork;
+    u8 *base = ((u8 *)guess_g_RenderWork);
 
     arg0 &= 3;
     if (arg0 == 0) {
@@ -3268,7 +3268,7 @@ void func_80016940(s32 a0) {
     func_80016450(param, 0);
 }
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_80062BA0[];
 extern s32 D_800B9A18;
 extern u16 D_800AF7CE;
@@ -3276,7 +3276,7 @@ extern void func_80016450(s32 a0, s32 a1);
 
 s32 func_80016978(s32 arg0) {
     u16 x = arg0;
-    u8 *base = guess_g_RenderWork;
+    u8 *base = ((u8 *)guess_g_RenderWork);
     s32 mask = arg0 & 3;
     u32 raw;
     u32 v;
@@ -4204,7 +4204,7 @@ void func_80017930(Src_80017930 *arg0, s32 arg1, s32 arg2)
 /* the caller's request block == engine_types.h T8016EC0C */
 
 extern s32 func_80010A08(s32 a0);
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80017B98(void *arg0)
 {
@@ -4234,7 +4234,7 @@ void func_80017B98(void *arg0)
     ((Sprt24 *)((s32)sp - 4))->x0 = s->x.u - (s->w.u >> 1);
     ((Sprt24 *)((s32)sp - 4))->y0 = s->y.u - (s->h.u >> 1);
     ((Sprt24 *)((s32)sp - 4))->u0 = s->u.u;
-    pbase = guess_g_RenderWork;
+    pbase = ((u8 *)guess_g_RenderWork);
     ((Sprt24 *)((s32)sp - 4))->v0 = s->v.u;
     n = s->tp;
     t = (n + 0x100) << 6;
@@ -4467,7 +4467,7 @@ void func_80018384(void *a0, void *a1) {
     *a2 = (*a2 & 0xFF000000) | ((u32)a3 & 0x00FFFFFF);
 }
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 /* guess_AllocRenderWorkRecord: claims the first free of the 0x20 records at guess_g_RenderWork +0xA1A8 (flag 0 -> 1, id = a0, +0xD = 0); returns 1, or 0 when full
  * Confidence medium, code inference: scans rec[0..0x1F] for flag == 0, sets flag 1, id a0, d 0; func_80018450 is the twin that also stores x, y, c
@@ -4475,7 +4475,7 @@ extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_Render
 s32 guess_AllocRenderWorkRecord(s32 a0)
 {
 
-    Unkstruct_8012956C *b = (Unkstruct_8012956C *)guess_g_RenderWork;
+    Unkstruct_8012956C *b = (Unkstruct_8012956C *)((u8 *)guess_g_RenderWork);
     s32 i;
     s32 ret;
 
@@ -4497,8 +4497,8 @@ out:
 
 s32 func_80018450(void *a0, s32 a1)
 {
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-    Unkstruct_8012956C *b = (Unkstruct_8012956C *)guess_g_RenderWork;
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    Unkstruct_8012956C *b = (Unkstruct_8012956C *)((u8 *)guess_g_RenderWork);
     s32 i;
     s32 ret;
 
@@ -7647,7 +7647,7 @@ extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 extern u8 D_800A6610[];
 extern u8 *D_800A5E60;
 extern u8 D_8007BA70[];
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 extern void func_80059BFC(s32 a0, s32 a1);
 extern void func_8001BA84(void);
@@ -7662,7 +7662,7 @@ s32 func_8001B86C(s32 arg0)
     extern u8 D_800A651C[];
     extern u8 D_800A6528[];                      /* = D_800A651C + 12 */
     extern s32 otTbl[] __asm__("D_800A651C");    /* s32 view of D_800A651C — see note 3 */
-    u8 *p = guess_g_RenderWork;
+    u8 *p = ((u8 *)guess_g_RenderWork);
 
     switch ((u32)D_800747FC) {
     case 0: {
@@ -8107,13 +8107,13 @@ void func_8001C00C(void) {
 #undef SHARED_FN
 
 extern void guess_ZeroMemory(void *a0, s32 a1);
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_8001C14C(void) {
     u8 *base;
     u8 *p;
 
-    base = guess_g_RenderWork;
+    base = ((u8 *)guess_g_RenderWork);
     p = base + 0x65A8;
     while (p < base + 0x6688) {
         guess_ZeroMemory(p, 0x38);
@@ -8199,7 +8199,7 @@ void func_8001C320(s32 a0, s32 a1)
     extern void GsMapModelingData(u32 *p);
     extern void GsLinkObject5(s32 arg0, s32 arg1, s32 arg2);
     extern void *GsPresetObject(s32 arg0, s32 arg1);
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern u8 D_80063548[];
     extern u16 D_800AF7CC;
     extern s32 *D_800AF7C8;
@@ -8216,7 +8216,7 @@ void func_8001C320(s32 a0, s32 a1)
     ((Unkstruct_8001C9D0 *)a0)->head.unk2.u = 1;
     GsInitCoordinate2(0, (void *)(a0 + 0x30));
     GsGetLw(a0 + 0x30, (s32)&sp10[0]);
-    work = (s32)guess_g_RenderWork;
+    work = (s32)((u8 *)guess_g_RenderWork);
     ((Unkstruct_8001C9D0 *)a0)->head.unk24.w = a1;
     if (a1 != 0) {
         CAST_ALIAS(s32, a0, 0x20) = (s32)D_80063548;
@@ -8313,7 +8313,7 @@ void func_8001C5B8(s32 a0, s32 a1)
     extern void GsMapModelingData(unsigned long *p);
     extern void GsLinkObject5(s32 arg0, s32 arg1, s32 arg2);
     extern void *GsPresetObject(s32 arg0, s32 arg1);
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern u8 D_80063548[];
     extern u16 D_800AF7CC;
     extern s32 *D_800AF7C8;
@@ -8330,7 +8330,7 @@ void func_8001C5B8(s32 a0, s32 a1)
     ((Unkstruct_8001C9D0 *)a0)->head.unk2.u = 8;
     GsInitCoordinate2(0, (void *)(a0 + 0x30));
     GsGetLw(a0 + 0x30, (s32)&sp10[0]);
-    work = (s32)guess_g_RenderWork;
+    work = (s32)((u8 *)guess_g_RenderWork);
     ((Unkstruct_8001C9D0 *)a0)->head.unk24.w = a1;
     if (a1 != 0) {
         CAST_ALIAS(s32, a0, 0x20) = (s32)D_80063548;
@@ -8766,12 +8766,12 @@ void func_8001CFB8(void) {
     func_8001CFDC(0, 4);
 }
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void *func_8001CFDC_impl(s32 start, s32 end) __asm__("func_8001CFDC");
 
 void *func_8001CFDC_impl(s32 start, s32 end) {
-    u8 *base = guess_g_RenderWork;
+    u8 *base = ((u8 *)guess_g_RenderWork);
     u8 *p;
     s32 off;
     s32 i;
@@ -8799,12 +8799,12 @@ void func_8001D050(void) {
     func_8001D074(0, 4);
 }
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 s32 func_8001D074_impl(s32 arg0, s32 arg1) __asm__("func_8001D074");
 
 s32 func_8001D074_impl(s32 arg0, s32 arg1) {
-    u8* base = guess_g_RenderWork;
+    u8* base = ((u8 *)guess_g_RenderWork);
     s32 off;
     u8* ptr;
 
@@ -10058,7 +10058,7 @@ void func_8001EA14(Unkstruct_800B5BD8 *p)
 
 
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_800A6610[];
 extern u8 *D_800A5E60;
 extern u32 D_80072784;
@@ -10116,7 +10116,7 @@ void func_8001EFE0(s32 arg0)
     attr = ((Unkstruct_8001C9D0 *)arg0)->head.unk4.u;
     c2.super = ((Unkstruct_8001C9D0 *)arg0)->unk78;
     c2.flg.u = 0;
-    base = guess_g_RenderWork;
+    base = ((u8 *)guess_g_RenderWork);
     if (((Unkstruct_8001C9D0 *)arg0)->head.unk2C.u & 1) {
         ((Unkstruct_8001C9D0 *)arg0)->head.unk2C.u &= 0xFFFE;
         c2.coord = *(MATRIX_8001EFE0 *)(arg0 + 0x34);
@@ -12049,7 +12049,7 @@ void func_800215F4(Unkstruct_800B5BD8 *obj)
     /* 32 bytes */
 
 
-extern u8  guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8  D_800A6610[];
 extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_800226C0(Unkstruct_800B5BD8 *arg0, u8 *col, DVec_80021D38 *pts, u8 *ot);
@@ -12084,7 +12084,7 @@ void func_80021D38(Unkstruct_800B5BD8 *p)
     s32           d;
     u32           t;
 
-    base  = guess_g_RenderWork;
+    base  = ((u8 *)guess_g_RenderWork);
     ot    = (u8 *)((guess_g_DoubleBufferIndex << 14) + (u32)D_800A6610);
     flags = p->head.unk4.u;
     pts   = p->head.unk20.s;
@@ -12240,7 +12240,7 @@ void func_80021D38(Unkstruct_800B5BD8 *p)
 
 
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_800A6610[];
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern void func_8004901C(void *a0, void *a1);
@@ -12270,7 +12270,7 @@ void func_800221A8(Unkstruct_8001C9D0 *o) {
 
     cd.super = o->unk78;
     cd.flg.s = 0;
-    p = guess_g_RenderWork;
+    p = ((u8 *)guess_g_RenderWork);
 
     if (o->head.unk2C.u & 1) {
         o->head.unk2C.u &= 0xFFFE;
@@ -13397,7 +13397,7 @@ void func_8002374C(s32 arg0)
  * Symbols audited against this target's own relocation lines (law 1c): the .s
  * carries %hi/%lo of guess_g_RenderWork, D_800A6610, guess_g_DoubleBufferIndex, D_800A5E60 and no jal.
  */
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_800A6610[];
 extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 *D_800A5E60;
@@ -13426,7 +13426,7 @@ void func_80023BF0(s32 arg0)
     u8 *mat;
     register u32 base __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-hardreg-reserve
 
-    mat = guess_g_RenderWork;
+    mat = ((u8 *)guess_g_RenderWork);
     prims = *(u16 **)(arg0 + 0x20);
     b9 = guess_g_DoubleBufferIndex;
     flags = ((Unkstruct_800B5BD8 *)arg0)->head.unk4.u;
@@ -14993,7 +14993,7 @@ u8 *func_80026514(Face_26514_t *face, char *verts, char *norms, PolyGT3 *p, s32 
     u8 *base;
     u32 *tag;
 
-    base = guess_g_RenderWork;
+    base = ((u8 *)guess_g_RenderWork);
     tex = &D_8006388C[idx];
     c = D_8006389C[idx];
     clut = ((c + 256) << 6) | (c < 224 ? 0x16 : 0x10);
@@ -15064,7 +15064,7 @@ u8 *func_800268D0(Face_268D0_t *face, char *verts, char *norms, PolyGT4 *p, s32 
     u8 *base;
     u32 *tag;
 
-    base = guess_g_RenderWork;
+    base = ((u8 *)guess_g_RenderWork);
     tex = &D_8006388C[idx];
     c = D_8006389C[idx];
     clut = ((c + 256) << 6) | (c < 224 ? 0x16 : 0x10);
@@ -16057,10 +16057,10 @@ extern u16 D_800AF790[];
 extern u16 D_800AF794[];
 extern u16 D_800AF7A4[];
 extern u16 D_800AF7A8[];
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80028694(void) {
-    u8 *s0 = guess_g_RenderWork;
+    u8 *s0 = ((u8 *)guess_g_RenderWork);
     u32 m;
 
     if (D_800B9A15 != 0) {

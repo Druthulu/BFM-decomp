@@ -2941,7 +2941,7 @@ extern void func_80017254(void *a0);
 extern SVEC_8018EDB0 D_801CC7FC[];
 extern u8 D_800A651C[];
 extern u8 D_800AE610[];
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern void func_8018EDB0(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 param_4);
 extern void func_8018F3E4(void);
 

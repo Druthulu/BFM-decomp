@@ -31,7 +31,7 @@ void func_80161E08(s32 param_1) {
     extern u8 D_8018E89C[];
     extern u8 D_8018E8B4[];
 
-    u8 *base = &(*(u8 *)&guess_g_RenderWork);
+    u8 *base = &(guess_g_RenderWork->unk0);
     u8 *p;
     s32 a2;
 

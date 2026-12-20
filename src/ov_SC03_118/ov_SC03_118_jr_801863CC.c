@@ -32,7 +32,7 @@ extern void func_80162120(void);
 extern void guess_SetGameFlag(s32, s32);
 extern s32 func_80165A50(s32);
 extern void func_80029514(s32);
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_80078EC0;
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u8 func_80028FBC(void);
@@ -4355,7 +4355,7 @@ extern void func_800291C8(s32 a0, s32 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 func_80143970(void *a0);
 extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u16 D_801D099C;
 extern u16 D_801D099E;
 extern u16 D_801D09A0;
@@ -4369,7 +4369,7 @@ void func_80188C8C(s32 arg0)
     s32 w;
     u16 t;
 
-    s1 = guess_g_RenderWork;
+    s1 = ((u8 *)guess_g_RenderWork);
     if (guess_InitActorModel(arg0, (s32)D_801D095C) == 0) {
         return;
     }

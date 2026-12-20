@@ -5,14 +5,14 @@ extern void aGsSortLine(GsLINE *p, void *ot, s32 z) __asm__("GsSortLine");
 extern void aF80137030(s32 x, s32 y) __asm__("func_80137030");
 extern void func_80137178(s32 x, s32 y);
 extern u8  D_800B9A11;
-extern u8  guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8  guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
 void func_801372B0(void) {
     Svec_801372B0 in;
     Svec_801372B0 out;
     GsLINE prim;
-    register u8 *mat __asm__("$23") = guess_g_RenderWork;            /* $s7 = base; +0x18 after branch */  // !FAKE: pin $23 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-priority
+    register u8 *mat __asm__("$23") = ((u8 *)guess_g_RenderWork);            /* $s7 = base; +0x18 after branch */  // !FAKE: pin $23 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-priority
     s32 white;                       /* $s3, assigned lazily in-if */
     s16 ax;                          /* $s0 = out.vx+0x7B */
     s16 ay;                          /* $s1 = out.vx+0x75 */

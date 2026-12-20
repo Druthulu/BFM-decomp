@@ -2,12 +2,12 @@
 
 #include "common.h"
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 extern void (*D_800D4C54[][1])(void); /* T21.c19: was FnEntry {fn}[]; code-pointer table. The [1] row keeps -O0 folding the symbol into the load (`lw $17,D_800D4C54($2)`); a flat `void (*[])(void)` emits la+addu+lw 0 */
 
 void func_800CEE74(void) {
-    register u8 *base = (u8 *)guess_g_RenderWork;
+    register u8 *base = (u8 *)((u8 *)guess_g_RenderWork);
     if (((Unkstruct_8012956C *)base)->unkA3B4 < 5u) {
         D_800D4C54[((Unkstruct_8012956C *)base)->unkA3B4][0]();
     }
@@ -15,7 +15,7 @@ void func_800CEE74(void) {
 
 
 void func_800CEF00(void) {
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern u8 D_800D31FC[];
     extern u8 D_800D31F8[];
     extern u8 D_800D3248[];
@@ -43,7 +43,7 @@ void func_800CEF00(void) {
     extern u16 D_800D4C9C;
     extern u16 D_800D4C98;
     extern s32 D_800D3344;
-    register u8 *v0 = guess_g_RenderWork;
+    register u8 *v0 = ((u8 *)guess_g_RenderWork);
 
     v0[0xA3E1] = 1;
     func_8001C044();
@@ -84,7 +84,7 @@ void func_800CEF00(void) {
 INCLUDE_RODATA("asm/md_MAIN_011/nonmatchings/md_MAIN_011", D_800CEDF8);
 
 void func_800CF28C(void) {
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
     extern u8 D_800D31F8[];
     extern u8 D_800D3334[];
@@ -107,7 +107,7 @@ void func_800CF28C(void) {
     extern void func_800CFBF0(void);
     extern void func_800CFB88(void);
 
-    register u8 *v0 = guess_g_RenderWork;
+    register u8 *v0 = ((u8 *)guess_g_RenderWork);
     Unkstruct_80078E78 *sp18 = (Unkstruct_80078E78 *)guess_g_PlayerRecord;
     s32 sp1C;
 
@@ -327,7 +327,7 @@ void func_800CFCBC(void) {
 
 #include "common.h"
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
 
 /* rodata this function alone references (its .s carried this block; section 304: the C body must define it
@@ -355,7 +355,7 @@ void func_800CFDB4(void) {
     extern void func_80011928(s32);
     extern void func_8001534C(int, void *, int, int, int, int);
 
-    register u8 *v0 = guess_g_RenderWork;
+    register u8 *v0 = ((u8 *)guess_g_RenderWork);
     Unkstruct_80078E78 *sp18 = (Unkstruct_80078E78 *)guess_g_PlayerRecord;
     u8 sp1C;
 
@@ -425,10 +425,10 @@ void func_800CFDB4(void) {
 }
 
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_800D03F8(void) {
-    register u8 *v0 = guess_g_RenderWork;
+    register u8 *v0 = ((u8 *)guess_g_RenderWork);
 
     ((Unkstruct_8012956C *)v0)->unkA3B6 = 1;
 }

@@ -5618,7 +5618,7 @@ void func_8017F510(s32 arg0, s32 arg1, s32 arg2)
     extern void func_80052E38(MATRIX2 *);
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
     DVECTOR2 tmpxy[4];
     SVECTOR2 box[8];
@@ -5662,7 +5662,7 @@ void func_8017F510(s32 arg0, s32 arg1, s32 arg2)
     u32 uvw;
     s32 amb;
 
-    base = guess_g_RenderWork;
+    base = ((u8 *)guess_g_RenderWork);
 
     if (((Unkstruct_8017FA5C *)arg0)->unk0 != 0) {
         return;
@@ -6655,7 +6655,7 @@ void func_80181C9C(void *arg0)
 
 
 extern u8 D_80078EB1;
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
 
 /* 0x24-stride record at D_801F7618 (4 entries; asm/ov_SC03_006/data/tail18.data.s).
@@ -6676,7 +6676,7 @@ void func_80181D38(s32 *arg0)
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
     extern Ent_8017D6EC D_801F7618[];
-    u8 *m = guess_g_RenderWork;
+    u8 *m = ((u8 *)guess_g_RenderWork);
     u8 *q = guess_g_PlayerRecord;
     Ent_8017D6EC *p;
     Ent_8017D6EC *r;

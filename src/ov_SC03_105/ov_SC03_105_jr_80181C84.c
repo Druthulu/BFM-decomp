@@ -34,7 +34,7 @@ extern void func_80162120(void);
 extern void guess_SetGameFlag(s32, s32);
 extern s32 func_80165A50(s32);
 extern void func_80029514(s32);
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_80078EC0;
 extern u8 func_80028FBC(void);
 extern u8 func_80029000(void);
@@ -3434,7 +3434,7 @@ void func_80182BD8(s32 a0, u16 *a1, s32 a2, s32 a3)
  *    between `base` and `range` in all three preheaders (last 7 mismatches).
  */
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s32 rand(void);
 extern s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, Unkstruct_801343C4 *a5, s32 a6, s32 a7, s32 a8);
@@ -3442,7 +3442,7 @@ extern s32 D_8018E59C[];
 
 void func_80182DCC(void *arg0) {
     u16 sp20[3];
-    u8 *p = guess_g_RenderWork;
+    u8 *p = ((u8 *)guess_g_RenderWork);
     s32 i, j;
     u32 base;
     s32 range1;
@@ -5191,7 +5191,7 @@ void func_8018574C(void *a0) {
 
 
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern MATRIX_80188114 D_801BC9B4;
 extern u8 *D_800A5E60;
 extern u8 D_800A6610[];
@@ -5235,7 +5235,7 @@ extern void func_8001F730(s32 a0, void *a1, void *a2);
 typedef struct { short m[3][3]; long t[3]; } MATRIX_80188114;
 #endif
 
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern MATRIX_80188114 D_801BC9B4;
 extern u8 *D_800A5E60;
 extern u8 D_800A6610[];
@@ -5292,7 +5292,7 @@ void func_80185810(s32 a0)
     u16 t20;
     u16 t22;
 
-    base  = guess_g_RenderWork;
+    base  = ((u8 *)guess_g_RenderWork);
     flags = ((Unkstruct_8018364C *)((s32)a0 - 0x20))->unk20;
     spr   = ((Unkstruct_8018364C *)((s32)a0 - 0x20))->unk44;
 

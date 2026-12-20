@@ -402,7 +402,7 @@ extern void func_80162120(void);
 extern void guess_SetGameFlag(s32, s32);
 extern s32 func_80165A50(s32);
 extern void func_80029514(s32);
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern void func_80145BF8(void);
 extern void func_80145C54(void);
@@ -3948,7 +3948,7 @@ extern s32 func_800291DC(s32);
 
 
 void func_80161E08(s32 param_1) {
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
     extern void func_8001CE28(void *a0, void *a1);
     extern void func_800242D0(s32 a0, void *a1, s32 a2);
@@ -3979,7 +3979,7 @@ void func_80161E08(s32 param_1) {
     extern u8 D_801A6BDC[];
     extern u8 D_801A6BF4[];
 
-    u8 *base = &(((Unkstruct_8012956C *)&guess_g_RenderWork)->unk0);
+    u8 *base = &(guess_g_RenderWork->unk0);
     u8 *p;
     s32 a2;
 
@@ -4173,7 +4173,7 @@ extern s32 func_800291DC(s32);
 /* $v0 at exit: result of func_80162760 or andi $v0, $s3, 0x8000 at ov_SC07_010:0x80162464 or andi $v0, $s3, 0x7FFF at ov_SC07_010:0x80162684; no caller reads $v0 (census unused); void failed to compile: void value not ignored as it ought to be */
 s32 func_80162438(s32 _unused0) {
     extern s16 guess_g_ClockMinute[0]; // Names ledger: config/names.tsv guess_g_ClockMinute
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern s32 guess_SjisToGlyphCodes(void *, void *);
     extern void func_8001CE28(void *, void *);
     extern void func_8001CE68(void *, void *);
@@ -4207,7 +4207,7 @@ s32 func_80162438(s32 _unused0) {
     u8 *base;
     u8 *item;
 
-    base = &(((Unkstruct_8012956C *)&guess_g_RenderWork)->unk0);
+    base = &(guess_g_RenderWork->unk0);
     uVar2 = func_800291DC(0x12);
     if ((uVar2 & 0x8000) != 0) {
         if (guess_g_TargetTimeLabel1 == 0) {

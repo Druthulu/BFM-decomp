@@ -4305,11 +4305,11 @@ extern s32 D_801DE49C;
 extern u16 D_801DE494;
 extern u16 D_801DE496;
 extern u16 D_801DE498;
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_8018A250(s32 a0) {
     s32 v0, v1;
-    u8 *p = guess_g_RenderWork;
+    u8 *p = ((u8 *)guess_g_RenderWork);
 
     if (guess_InitActorModel(a0, (s32)&D_801DE454) != 0) {
         if ((u32)guess_GetStoryProgress() < 0x1D7) {

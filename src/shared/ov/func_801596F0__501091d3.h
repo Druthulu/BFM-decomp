@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s16 aD801270C0_s __asm__("D_801270C0"); extern BgLayer_800B9AAC aBgLayers[2] __asm__("guess_g_BackgroundLayerPriority");
 s32 func_801596F0(Dst *param_1) {
-    u8 *base = &(*(u8 *)&guess_g_RenderWork);
+    u8 *base = &(guess_g_RenderWork->unk0);
     s32 v;
     u32 *p;
     u32 *q;

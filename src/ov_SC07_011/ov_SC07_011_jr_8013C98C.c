@@ -1534,7 +1534,7 @@ void func_8013DBE4(int param_1)
 
 void func_8013DD68() {
     extern void SetDrawEnv(void *p, void *env);
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern s32 D_800A5E60;
     extern s16 *D_8018F14C;
     extern s32 D_8018F17C;
@@ -1559,7 +1559,7 @@ void func_8013DD68() {
     u8 *pbase;
     u8 *base;
 
-    pbase = guess_g_RenderWork;
+    pbase = ((u8 *)guess_g_RenderWork);
     puVar16 = (*(u16 * *)&D_8018F14C);
     p = (*(u32 * *)&D_800A5E60);
     uVar1 = *puVar16;

@@ -1996,7 +1996,7 @@ extern u16 D_801F43C0;
 extern s32 D_801F4360[];
 extern u8 D_801A6C50[];
 extern u8 D_801A6C98[];
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_800A6610[];
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 D_800A5E60;
@@ -2079,7 +2079,7 @@ void func_801A293C(void *arg0)
 
     i = 0;
     s5v = (s32)sp58;
-    __asm__("addiu %0,%1,0x18" : "=r"(m) : "r"(guess_g_RenderWork));  // !FAKE: instruction addiu — NEEDED DIFFERS (P36 rung B tus10) wall:no-c-spelling
+    __asm__("addiu %0,%1,0x18" : "=r"(m) : "r"(((u8 *)guess_g_RenderWork)));  // !FAKE: instruction addiu — NEEDED DIFFERS (P36 rung B tus10) wall:no-c-spelling
     s7 = (s32)&flag;
     fp = -0x1001;
     base = (s32)D_800A6610 + (*(u16 *)&guess_g_DoubleBufferIndex << 14);

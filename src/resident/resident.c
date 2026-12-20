@@ -119,7 +119,7 @@ void func_800CEFD0(void) {
     extern s32 D_80114E9C;
     extern u16 D_800B99F6;
     extern void (*D_800D3488[])(void);
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern s32 D_800A651C;
 
     Unkstruct_8012956C *base = (Unkstruct_8012956C *)&guess_g_RenderWork;
@@ -173,7 +173,7 @@ extern s32 D_80114E98;
 extern s32 D_80114E9C;
 extern u16 D_800B99F6;
 extern void (*D_800D3488[])(void);
-extern u8  guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern s32 D_800A651C[];
 extern void func_8001B85C(void);
 extern s32  func_8001B86C(s32);
@@ -184,7 +184,7 @@ extern s32  func_80059CF4(s32);
 extern void func_8001AF34(void);
 
 void func_800CF104(void) {
-    u8 *p = guess_g_RenderWork;
+    u8 *p = ((u8 *)guess_g_RenderWork);
     D_80114E98 = 0;
     D_80114E9C = 0;
     func_8001B85C();
@@ -229,7 +229,7 @@ loop:
  */
 extern s32 D_80114E98;
 extern u16 D_800B99F6;
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern s32 D_800A651C[];
 extern void (*D_800D3488[])(void);
 extern void func_8001B85C(void);
@@ -241,7 +241,7 @@ extern void func_800596F4(s32 arg0);
 extern s32 func_80059CF4(s32 arg0);
 
 void func_800CF238(void) {
-    u8 *p = guess_g_RenderWork;
+    u8 *p = ((u8 *)guess_g_RenderWork);
     D_80114E98 = 0;
     func_8001B85C();
 L25C:
@@ -311,7 +311,7 @@ extern void func_80011A3C(void);
 extern s32 D_80114E98;
 extern s32 D_80114E9C;
 extern u16 D_800B99F6;
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern void (*D_800D3488[])(void);
 extern void func_8001B85C(void);
 extern void func_8001AF34(void);
@@ -320,7 +320,7 @@ extern void func_80011B7C(s32 arg0);
 extern s32 VSync(s32 arg0);
 
 void func_800CF3B8(void) {
-    u8 *p = guess_g_RenderWork;
+    u8 *p = ((u8 *)guess_g_RenderWork);
     D_80114E98 = 0;
     D_80114E9C = 0;
     func_8001B85C();
@@ -937,7 +937,7 @@ s32 func_800CFE60(void) {
     extern s16 currentLocationId;
     extern s32 D_800D34AC[];
     extern s16 D_800D34AE[];
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern Unkstruct_80180CD4 cdFileLocTable[];
     extern void *D_80072C74;
     extern s32 guess_g_CdReadList; // Names ledger: config/names.tsv guess_g_CdReadList
@@ -961,7 +961,7 @@ s32 func_800CFE60(void) {
     s32 res;
     s32 *p;
 
-    base = guess_g_RenderWork;
+    base = ((u8 *)guess_g_RenderWork);
 
     file = D_800D34AC[currentLocationId & 0xFFFF0FFF] & 0xFFF;
     val = D_800D34AE[(currentLocationId & 0xFFFF0FFF) * 2];

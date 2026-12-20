@@ -39,7 +39,7 @@ extern void func_80162120(void);
 extern void guess_SetGameFlag(s32, s32);
 extern s32 func_80165A50(s32);
 extern void func_80029514(s32);
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_80078EC0;
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u8 func_80028FBC(void);
@@ -4121,7 +4121,7 @@ epilogue:
 
 void func_80180B3C(s32 a0)
 {
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -4155,7 +4155,7 @@ void func_80180B3C(s32 a0)
     u32 vv;
     u32 c40;
 
-    p = guess_g_RenderWork;
+    p = ((u8 *)guess_g_RenderWork);
     base = *(u8 **)(a0 + 0x10);
     frame = base + CAST_SIGN(s16, a0, 4) * 12;
     w = ((Unkstruct_801809A8 *)a0)->unk0;

@@ -35,7 +35,7 @@ extern void func_80162120(void);
 extern void guess_SetGameFlag(s32, s32);
 extern s32 func_80165A50(s32);
 extern void func_80029514(s32);
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_80078EC0;
 extern u8 func_80028FBC(void);
 extern u8 func_80029000(void);
@@ -2909,7 +2909,7 @@ extern void func_8002AC00(s32 a0);
 extern int func_8001AAA0(s32 arg0);
 extern s32 func_801789AC(s32 a0);
 extern void func_80178D18(void);
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u8 D_801B3158[];
 extern u8 D_801B3640[];
 extern u8 D_8018EDF4[];
@@ -2929,7 +2929,7 @@ void func_80186DDC(void *arg0)
     s32 pad2[8];
 
     ent = (s32)arg0;
-    tbl = guess_g_RenderWork;
+    tbl = ((u8 *)guess_g_RenderWork);
     switch (((Unkstruct_801202A0 *)ent)->unk34.u) {
     case 0:
     case 4:

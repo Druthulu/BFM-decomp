@@ -4721,7 +4721,7 @@ void func_80181230(void *a0)
 extern s32 rand(void);
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern s32 D_801C1280;
 
 void func_801812C4(s32 param_1)
@@ -4733,7 +4733,7 @@ void func_801812C4(s32 param_1)
     s32 r;
     s32 cond;
 
-    m = guess_g_RenderWork;
+    m = ((u8 *)guess_g_RenderWork);
     cond = guess_g_FrameCounter & 1;
     cnt = &D_801C1280;
     *cnt = cond ? 0xC0 : 0xB0;
@@ -4981,7 +4981,7 @@ void func_80181884(void *arg0) {
 
 extern u8 D_80078EB1;
 extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern s32 rsin(s32 a0);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_80181B50(void);
@@ -4995,7 +4995,7 @@ void func_80181914(s32 *arg0)
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
     extern Ent_80181914 D_801C12C0[];
-    u8 *m = guess_g_RenderWork;
+    u8 *m = ((u8 *)guess_g_RenderWork);
     u8 *q = guess_g_PlayerRecord;
     Ent_80181914 *p;
     Ent_80181914 *r;

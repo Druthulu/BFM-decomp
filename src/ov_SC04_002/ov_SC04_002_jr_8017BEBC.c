@@ -9951,7 +9951,7 @@ extern void func_80017714(void *);
 void func_80186DD4(s32 a0)
 {
 
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     Src_80016C28 pkt;
     s32 tail[1]; /* T21.c18: frame tail of the 0x38 request (never touched) */   /* 0x10 */
     s32 flag1;          /* 0x48 */
@@ -9963,7 +9963,7 @@ void func_80186DD4(s32 a0)
     s32 d;
 
     c = ((Unkstruct_801202A0 *)a0)->unk1C.s * 15;
-    base = guess_g_RenderWork;
+    base = ((u8 *)guess_g_RenderWork);
     p = c;
     d = c >> 1;
     q = d;

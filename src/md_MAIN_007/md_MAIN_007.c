@@ -6,11 +6,11 @@ extern u8 D_800CFAC4[];
 extern u8 D_800CFAD4[];
 extern void (*D_800CFADC[])(void);
 extern s32 D_800D1364;
-extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern void func_8001534C(int, void *, int, int, int, int);
 
 void func_800CEE2C(void) {
-    Unkstruct_8012956C *base = guess_g_RenderWork;
+    Unkstruct_8012956C *base = ((u8 *)guess_g_RenderWork);
     u8 *p;
     u8 v1;
     u16 idx;

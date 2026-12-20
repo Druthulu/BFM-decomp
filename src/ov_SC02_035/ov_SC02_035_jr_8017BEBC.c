@@ -4123,10 +4123,10 @@ extern s32 func_8018016C(s32 a0, s32 a1);
 
 void func_8017F4DC(s32 a0) {
 
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern s32 D_80198DFC[];
     s32 pad[4];   /* idiom 6: 16 bytes of dead locals at sp+0x10 => frame 0x30 */
-    u8 *m = guess_g_RenderWork;
+    u8 *m = ((u8 *)guess_g_RenderWork);
     s32 ang;
     s32 off;
     s32 base;

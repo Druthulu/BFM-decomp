@@ -2866,7 +2866,7 @@ void func_8017D960(s32 arg0)
     extern void func_80052E38(MATRIX2 *);
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
     DVECTOR2 tmpxy[4];
     SVECTOR2 box[8];
@@ -2915,7 +2915,7 @@ void func_8017D960(s32 arg0)
     u32 cb;
     u32 rgbw;
 
-    base = guess_g_RenderWork;
+    base = ((u8 *)guess_g_RenderWork);
     lim = func_800491EC() + ((Unkstruct_8017FA5C *)arg0)->unk64;
     func_800547D8(arg0 + 0x10, &mtx);
     func_80052E38(&mtx);
@@ -6542,10 +6542,10 @@ extern void func_80186874(s32 a0, s32 a1);
 
 void func_80185BE4(s32 a0) {
 
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern s32 D_801A5BE0[];
     s32 pad[4];   /* idiom 6: 16 bytes of dead locals at sp+0x10 => frame 0x30 */
-    u8 *m = guess_g_RenderWork;
+    u8 *m = ((u8 *)guess_g_RenderWork);
     s32 ang;
     s32 off;
     s32 base;

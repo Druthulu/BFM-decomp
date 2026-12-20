@@ -4086,7 +4086,7 @@ void func_801800F4(void *arg0)
 
     extern u8 D_80078EB1;
     extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
-    extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
+    extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
@@ -4095,7 +4095,7 @@ void func_801800F4(void *arg0)
     u8 *e78;
     s32 k;
 
-    m = guess_g_RenderWork;
+    m = ((u8 *)guess_g_RenderWork);
     e78 = guess_g_PlayerRecord;
 
     if (D_80078EB1 >= 9) {

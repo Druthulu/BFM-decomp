@@ -36,7 +36,7 @@ s32 func_80162438(s32 _unused0) {
     u8 *base;
     u8 *item;
 
-    base = &(*(u8 *)&guess_g_RenderWork);
+    base = &(guess_g_RenderWork->unk0);
     uVar2 = func_800291DC(0x12);
     if ((uVar2 & 0x8000) != 0) {
         if (guess_g_TargetTimeLabel1 == 0) {
