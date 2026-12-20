@@ -8,24 +8,24 @@ void func_80165240(void *param_1, void *param_2, CVECTOR *param_3)
     extern u32 D_80181ECC, D_80181ED0, D_80181ED4, D_80181ED8;
     extern u32 D_80181ECC, D_80181ED0, D_80181ED4, D_80181ED8;
     extern u32 D_80181ECC, D_80181ED0, D_80181ED4, D_80181ED8;
-    u8 prim[0x40];   /* $sp+0x10 .. 0x50 */
+    S16F18 prim; s32 tail[1];   /* $sp+0x10 .. 0x50 */
     u8 mat[0x20];    /* $sp+0x50 .. 0x70 */
-    u8 *p = prim;
+    S16F18 *p = &prim;
 
     func_80017DC4(param_2, mat);
     ApplyMatrixSV(mat, &D_80181EAC[0x00], p);
-    ApplyMatrixSV(mat, &D_80181EAC[0x08], prim + 0x08);
-    ApplyMatrixSV(mat, &D_80181EAC[0x10], prim + 0x10);
-    ApplyMatrixSV(mat, &D_80181EAC[0x18], prim + 0x18);
+    ApplyMatrixSV(mat, &D_80181EAC[0x08], &prim.v[1]);
+    ApplyMatrixSV(mat, &D_80181EAC[0x10], &prim.v[2]);
+    ApplyMatrixSV(mat, &D_80181EAC[0x18], &prim.v[3]);
 
-    *(s16 *)(prim + 0x04) = 3;
-    prim[0x38] = 0x2c;
-    *(u32 *)(prim + 0x20) = D_80181ED4;
-    *(u32 *)(prim + 0x24) = D_80181ECC;
-    *(u32 *)(prim + 0x28) = D_80181ED8;
-    *(u32 *)(prim + 0x2c) = D_80181ED0;
-    *(CVECTOR *)(prim + 0x30) = *(CVECTOR *)param_3;
-    *(u32 *)(prim + 0x34) = 0x50000000;
+    prim.v[0].vz = 3;
+    prim.clut = 0x2c;
+    prim.unk20.v1.unk0 = D_80181ED4;
+    prim.unk20.v1.unk4 = D_80181ECC;
+    prim.unk20.v1.unk8 = D_80181ED8;
+    prim.unk20.v1.unkC = D_80181ED0;
+    prim.unk30.c = *param_3;
+    prim.attr = 0x50000000;
 
     func_80016ED4(p);
 }

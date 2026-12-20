@@ -3,7 +3,7 @@
 void func_80160920(unsigned short *param_1)
 {
     if ((((int (*)(void))guess_GetPadHeld)() & 8) == 0) {
-        ((code *)D_80181914)[*param_1](param_1);
+        D_80181914[*param_1](param_1);
         ((void (*)(unsigned short *))func_80160A74)(param_1);
     } else {
         if (((int (*)(unsigned short *))func_80161208)(param_1) == 0 && param_1[0x5c] == 0x8000) {

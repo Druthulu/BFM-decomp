@@ -2113,7 +2113,7 @@ typedef struct {
     } unk20;
     /* 0x0030 */ union {
         struct { u32 rgbc; } v0;
-        struct { u8 r, g, b, cd; } v1;
+        struct { u8 r, g, b, cd; } v1; CVECTOR c; /* c: the colour copied whole (T22.c42 j14:88) */
     } unk30;
     /* 0x0034 */ u32 attr;
     /* 0x0038 */ u8 clut;
