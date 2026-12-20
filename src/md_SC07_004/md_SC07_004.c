@@ -9970,31 +9970,31 @@ void func_801AE908(Unkstruct_8011DB30 *a0) {
 extern void guess_ZeroMemory(void *a0, s32 a1);
 
 
-extern Unkstruct_801343C4 D_801F8EA0[];
+extern Unkstruct_801AE990 D_801F8EA0[];
 extern u16 D_801F8EA2;
 extern u16 D_801F8EA4;
 
 void func_801AE990(Unkstruct_801343C4 *a0) {
-    Unkstruct_801343C4 *dst;
+    Unkstruct_801AE990 *dst;
     s32 i;
     u8 *p;
 
     dst = D_801F8EA0;
 
     if (a0 != NULL) {
-        *dst = *(Unkstruct_801343C4 *)a0;
+        dst->unk0 = *a0;
     } else {
         D_801F8EA4 = 0;
         D_801F8EA2 = 0;
-        ((Unkstruct_801AE990 *)dst)->unk0 = 0;
+        dst->unk0.unk0 = 0;
     }
 
-    ((Unkstruct_801AE990 *)dst)->unkC = 0x1000;
-    ((Unkstruct_801AE990 *)dst)->unkA = 0x1000;
-    ((Unkstruct_801AE990 *)dst)->unk8 = 0x1000;
-    ((Unkstruct_801AE990 *)dst)->unk14 = 0;
-    ((Unkstruct_801AE990 *)dst)->unk12 = 0;
-    ((Unkstruct_801AE990 *)dst)->unk10 = 0;
+    dst->unkC = 0x1000;
+    dst->unkA = 0x1000;
+    dst->unk8 = 0x1000;
+    dst->unk14 = 0;
+    dst->unk12 = 0;
+    dst->unk10 = 0;
 
     p = (u8 *)dst + 0x18;
     i = 0;
@@ -10062,7 +10062,7 @@ void func_801AEB04(Unkstruct_801AE734 *a0, s16 a1, Unkstruct_8013B83C *a2, s32 a
 
 
 
-extern Unkstruct_801343C4 D_801F8EA0[];
+extern Unkstruct_801AE990 D_801F8EA0[];
 extern u16 D_801F8EA2;
 extern u16 D_801F8EA4;
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);

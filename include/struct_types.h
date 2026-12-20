@@ -430,7 +430,7 @@ typedef struct Unkstruct_801202A0 {
     /* 0x00c3 */ u8 unkC3;
     /* 0x00c4 */ s32 unkC4;
     /* 0x00c8 */ union { u8 raw[0x4]; struct { u8 unkC8; } kMAIN_func_8002A520; struct { u8 unkC8; u8 unkC9; } kSC06_018_80183A00; struct { u8 unkC8; u8 unkC9; } kMAIN_012_80131B14; struct { u8 unkC8; u8 unkC9; } kSC02_027_80181328; struct { u8 unkC8; u8 unkC9; } kSC05_010_80181B4C; struct { u8 unkC8; u8 unkC9; } kSC06_016_8017EC50; struct { u8 unkC8; u8 unkC9; } kSC06_018_801932EC; struct { u8 unkC8; u8 unkC9; } kSC06_030_8017DF70; struct { u8 unkC8; u8 unkC9; } kSC06_033_801895AC; struct { u8 unkC8; u8 unkC9; } kSC06_033_80189B9C; struct { u8 unkC8; u8 unkC9; } kSC06_033_80189D30; struct { u8 unkC8; u8 unkC9; } kSC06_033_80189EC4; struct { u8 unkC8; u8 unkC9; } kSC06_033_8018A318; struct { u8 unkC8; u8 unkC9; } kSC06_033_8018A6F8; struct { u8 unkC8; u8 unkC9; } kSC07_003_801A3190; struct { u8 unkC8; u8 unkC9; } kSC06_033_8018AAF4; struct { u8 unkC8; u8 unkC9; } kSC02_026_8017E130; struct { u8 unkC8; } kSC03_028_80183020; struct { u8 unkC8; u8 unkC9; } kSC06_032_8019303C; struct { u8 unkC8; } kSC05_010_80183C84; } extF;
-    /* 0x00cc */ union { s32 val; void *p; struct { s16 lo; s16 hi; } i; struct { u16 lo; u16 hi; } u; struct Unkstruct_801202A0 *a; struct Unkstruct_800B5BD8 *s; } unkCC; /* a: actor link (cls_085da4b59da4.h:11), s: sprite (cls_290930e82a15.h:8); T22.c11 */
+    /* 0x00cc */ union { s32 val; void *p; struct { s16 lo; s16 hi; } i; struct { u16 lo; u16 hi; } u; struct Unkstruct_801202A0 *a; struct Unkstruct_800B5BD8 *s; Unkstruct_8001C9D0 *m; } unkCC; /* a: actor link (cls_085da4b59da4.h:11), s: sprite (cls_290930e82a15.h:8); T22.c11 */
     /* 0x00d0 */ union { s32 val; void *p; struct { s16 lo; s16 hi; } i; struct { u16 lo; u16 hi; } u; struct Unkstruct_80180CCC_2 *r; } unkD0; /* r: cls_30a60e301291.h:10 (T22.c11) */
     /* 0x00d4 */ union { struct Unkstruct_801202A0 *p; struct { u16 lo; u16 hi; } u; s32 val; struct Unkstruct_800B5BD8 *s; } unkD4; /* s: kind 418 (SC03_093-097) keeps a sprite here (func_80180208 and copies); its +0x28/+0x2A writes were extA variants until T18.c15 */
     /* 0x00d8 */ union { s32 val; void *p; struct { u16 lo; u16 hi; } u; } unkD8;
@@ -2357,12 +2357,12 @@ typedef struct {
 } Unkstruct_801397B0; /* size = 0x24 */
 
 struct S8013A0A4 {
-    /* 0x0000 */ u8 pad0[0x4];
+    /* 0x0000 */ s32 unk0;
     /* 0x0004 */ s16 field_4;
     /* 0x0006 */ u8 pad6[0x2];
     /* 0x0008 */ s32 field_8;
     /* 0x000c */ u8 unkC;
-    /* 0x000d */ u8 padD[0x1];
+    /* 0x000d */ u8 unkD;
     /* 0x000e */ u16 unkE;
     /* 0x0010 */ u8 pad10[0x2];
     /* 0x0012 */ union { s16 s; u16 u; } unk12;
@@ -2377,9 +2377,9 @@ struct S8013A0A4 {
     /* 0x001e */ u8 field_1E;
     /* 0x001f */ u8 pad1F[0x1];
     /* 0x0020 */ u8 unk20;
-    /* 0x0021 */ u8 pad21[0x1];
+    /* 0x0021 */ u8 unk21;
     /* 0x0022 */ u8 unk22;
-    /* 0x0023 */ u8 pad23[0x1];
+    /* 0x0023 */ u8 unk23;
     /* 0x0024 */ union { s16 s; u16 u; } unk24;
     /* 0x0026 */ union { s16 s; u16 u; } unk26;
     /* 0x0028 */ union {
@@ -2401,7 +2401,7 @@ struct S8013A0A4 {
     /* 0x003c */ u16 unk3C;
     /* 0x003e */ u16 unk3E;
     /* 0x0040 */ struct Cursor_8013A9B4 *unk40; /* the box's cursor slot (func_8013A9B4.h:11); was s16 * */
-    /* 0x0044 */ u8 pad44[0x2];
+    /* 0x0044 */ u16 unk44;
     /* 0x0046 */ s16 unk46;
     /* 0x0048 */ s16 unk48;
     /* 0x004a */ union { s16 s; u16 u; } unk4A;
@@ -2504,7 +2504,7 @@ typedef struct Ent_80164930_80164930 {
 
 typedef struct {
     /* Unkstruct_fc43506c: P3.40 T3 band rank 41; 504 TNC sites in 126 bodies; struct map 504 sites; restruct.py --decide-band */
-    /* 0x0000 */ u8 pad0[0x8];
+    /* 0x0000 */ SVECTOR unk0; /* the pose position (struct_dispositions survivor row; T22.c42 j15:50) */
     /* 0x0008 */ u16 unk8;
     /* 0x000a */ s16 unkA;
     /* 0x000c */ s16 unkC;
@@ -3692,8 +3692,8 @@ typedef Unkstruct_801202A0 Unkstruct_80185808; /* size = 0x44 */
 
 typedef struct {
     /* Unkstruct_42bcd6ef: P3.40 T3 band rank 2088; 8 TNC sites in 2 bodies; struct map 8 sites; restruct.py --decide-band */
-    /* 0x0000 */ u16 unk0;
-    /* 0x0002 */ u8 pad2[0x6];
+    /* 0x0000 */ Unkstruct_801343C4 unk0; /* the 8-byte position unit: `dst->unk0 = *a0` (T22.c42 j14:20) */
+    /* was u16 unk0; u8 pad2[0x6] */
     /* 0x0008 */ u16 unk8;
     /* 0x000a */ u16 unkA;
     /* 0x000c */ u16 unkC;
@@ -4050,10 +4050,10 @@ typedef Unkstruct_801202A0 Unkstruct_80132018_3; /* size = 0x100 */
 
 typedef struct {
     /* Unkstruct_1ff6c6a0: P3.40 T3 band rank 3217; 5 TNC sites in 1 bodies; struct map 5 sites; restruct.py --decide-band */
-    /* 0x0000 */ u8 pad0[0x8];
+    /* 0x0000 */ PrimTag tag; /* 0x0004 */ u32 unk4; /* SPRT tag + rgb/code word (T22.c42 SPRTTAG) */
     /* 0x0008 */ s16 unk8;
     /* 0x000a */ s16 unkA;
-    /* 0x000c */ u8 padC[0x2];
+    /* 0x000c */ u8 unkC; /* 0x000d */ u8 unkD; /* u0, v0 */
     /* 0x000e */ u16 unkE;
     /* 0x0010 */ s16 unk10;
     /* 0x0012 */ s16 unk12;
