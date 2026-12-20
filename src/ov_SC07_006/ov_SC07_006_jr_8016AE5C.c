@@ -2956,7 +2956,7 @@ s32 func_8016BBE0(s32 param_1) {
     int temp;
 
     iVar1 = ((s32 (*)(void))guess_AllocSpriteObject)();
-    ((Unkstruct_8011D030 *)param_1)->unk20 = iVar1;
+    ((Unkstruct_8011D030 *)param_1)->unk20.s = iVar1;
     if (iVar1 != 0) {
         ((void (*)(s32))func_8016BF34)(((int)param_1));
         guess_UpdateAttachedPos(((int)param_1));
@@ -3035,7 +3035,7 @@ s32 func_8016BD78(s32 param_1)
     u8 *p1;
     u8 *p2;
 
-    iVar2 = (void *)((Unkstruct_8016BD78_4 *)param_1)->unk20;
+    iVar2 = (void *)((Unkstruct_8016BD78_4 *)param_1)->unk20.s;
     guess_UpdateAttachedPos(param_1);
 
     p1 = &(*(u8 *)&D_801F549C);
@@ -3076,7 +3076,7 @@ s32 func_8016BEA0(s32 param_1)
     int iVar2;
     unsigned short uVar1;
 
-    iVar2 = (void *)((Unkstruct_8016BEA0_4 *)param_1)->unk20;
+    iVar2 = (void *)((Unkstruct_8016BEA0_4 *)param_1)->unk20.s;
     guess_UpdateAttachedPos(param_1);
     uVar1 = *(unsigned short *)(((int)param_1) + 0x10) - 0x18;
     *(unsigned short *)(((int)param_1) + 0x10) = uVar1;
@@ -3211,7 +3211,7 @@ void func_8016C188(s32 param)
 
     s1 = param2;
     s2 = ((s32 (*)(void))guess_AllocSpriteObject)();
-    ((Unkstruct_8016C188_3 *)s1)->unk20 = s2;
+    ((Unkstruct_8016C188_3 *)s1)->unk20.s = s2;
     if (s2 != 0) {
         ((Unkstruct_8016C188_3 *)s1)->unk10.i.hi.u = ((Unkstruct_8016C188_3 *)s1)->unk4.i.hi.u;
         ((Unkstruct_8016C188_3 *)s1)->unk14.i.hi.u = ((Unkstruct_8016C188_3 *)s1)->unk8.i.hi.u;
@@ -3270,7 +3270,7 @@ void func_8016C2C4(s32 param)
     s32 arg;
 
     s1 = param;
-    s0 = (s32)((Unkstruct_8016C2C4_3 *)s1)->unk20;
+    s0 = (s32)((Unkstruct_8016C2C4_3 *)s1)->unk20.s;
     arg = ((Unkstruct_8016C2C4_3 *)s1)->unk34.val;
     buf[0] = ((Unkstruct_8016C2C4_3 *)s1)->unk10.i.hi.u;
     buf[1] = ((Unkstruct_8016C2C4_3 *)s1)->unk14.i.hi.u;
@@ -3718,7 +3718,7 @@ void func_8016D1D8(int param_1) {
         iVar5 = ((int (*)(void))guess_AllocSpriteObject)();
         if (iVar5 != 0) {
             int pp;
-            ((Unkstruct_8011D030 *)param_1)->unk20 = iVar5;
+            ((Unkstruct_8011D030 *)param_1)->unk20.s = iVar5;
             ((void (*)(void *, int))guess_BuildCircle12Points)(D_801F54F8, 0x28);
             ((void (*)(void *, void *))guess_InitObjectKind6)((void *)iVar5, D_801F54F8);
             *(short *)(iVar5 + 0x1a) = 0x1400;
@@ -3742,7 +3742,7 @@ void func_8016D1D8(int param_1) {
         D_801F5538[4] = 0;
         iVar2 = ((int (*)(void))guess_AllocSpriteObject)();
         if (iVar2 != 0) {
-            ((Unkstruct_8011D030 *)param_1)->unk20 = iVar2;
+            ((Unkstruct_8011D030 *)param_1)->unk20.s = iVar2;
             ((void (*)(void *, int))guess_BuildCircle12Points)(D_801F5538, 0x18);
             ((void (*)(void *, void *))guess_InitObjectKind6)((void *)iVar2, D_801F5538);
             *(u32 *)(iVar2 + 4) |= 0x50000000;
@@ -3816,7 +3816,7 @@ void func_8016D688(int param_1)
     D_801F54F8[4] = 0;
     iVar2 = ((int (*)(void))guess_AllocSpriteObject)();
     if (iVar2 != 0) {
-        ((Unkstruct_8011D030 *)param_1)->unk20 = iVar2;
+        ((Unkstruct_8011D030 *)param_1)->unk20.s = iVar2;
         ((void (*)(void *, int))guess_BuildCircle12Points)(D_801F54F8, 0x28);
         guess_InitObjectKind6(iVar2, D_801F54F8);
         *(unsigned short *)(iVar2 + 0x1a) = 0x1400;
@@ -3863,7 +3863,7 @@ void func_8016D848(s32 *a0) {
             i = i + 1;
         } while (i < 5);
     }
-    p = (s32)((Unkstruct_8011D030 *)a0)->unk20;
+    p = (s32)((Unkstruct_8011D030 *)a0)->unk20.s;
     if ((s2 << 16) == 0) {
         ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk18.s = CAST_SIGN(u16, p, 0x18) ^ 0x400;
         ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk1A.s = CAST_SIGN(u16, p, 0x1A) ^ 0x200;
@@ -4125,7 +4125,7 @@ void func_8016DF5C(s32 param_1)
         {
             s32 t10;
             t10 = 0x10;
-            ((Unkstruct_8011D030 *)param_1)->unk20 = iNew;
+            ((Unkstruct_8011D030 *)param_1)->unk20.s = iNew;
             ((Unkstruct_8011D030 *)param_1)->unk1C.s = t10;
         }
         ((Unkstruct_8011D030 *)param_1)->unk2.s = (*(u16 *)((u8 *)((void *)param_1) + 2) + 1);

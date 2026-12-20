@@ -8,7 +8,7 @@ extern void func_801550FC(s32 a0);
 void func_80154ED8(Unkstruct_80126B58 *a0, s32 a1) {
     *(s32 *)((u8 *)a0 + 0xC8) = a1;
     if (D_80078E96 & 0x8000) {
-        *(s32 *)((u8 *)a0 + 0xC8) = a1 | 0x1000000;
+        a0->unkC8.w = a1 | 0x1000000;
         func_801550FC((s32)D_800D8D10);
         return;
     }
@@ -20,10 +20,10 @@ void func_80154ED8(Unkstruct_80126B58 *a0, s32 a1) {
     if ((a0->unk44.s & 0xC0) != 0) {
         goto and_path;
     }
-    *(s32 *)((u8 *)a0 + 0xC8) = a1 | 0x1000000;
+    a0->unkC8.w = a1 | 0x1000000;
     func_801550FC(0x40000002);
     return;
 and_path:
-    *(s32 *)((u8 *)a0 + 0xC8) = *(s32 *)((u8 *)a0 + 0xC8) & 0xC0FFFFFF;
+    a0->unkC8.w = a0->unkC8.w & 0xC0FFFFFF;
     func_801550FC(a1);
 }

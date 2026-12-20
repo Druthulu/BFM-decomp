@@ -7052,8 +7052,8 @@ void func_8018DE60(void *arg) {
     }
 
     if (e != 0x1D) {
-        if (((Unkstruct_80126B58 *)p)->unkC8) func_8002A520(p);
-        if (((Unkstruct_80126B58 *)p)->unkC9) func_8002A790(p);
+        if (((Unkstruct_80126B58 *)p)->unkC8.b.unkC8) func_8002A520(p);
+        if (((Unkstruct_80126B58 *)p)->unkC8.b.unkC9) func_8002A790(p);
     }
 
     if (*(s16 *)(p + 0x76) < 0) {
@@ -7130,8 +7130,8 @@ void func_8018DFF4(void *arg) {
     }
 
     if (e != 0x1D) {
-        if (((Unkstruct_80126B58 *)p)->unkC8) func_8002A520(p);
-        if (((Unkstruct_80126B58 *)p)->unkC9) func_8002A790(p);
+        if (((Unkstruct_80126B58 *)p)->unkC8.b.unkC8) func_8002A520(p);
+        if (((Unkstruct_80126B58 *)p)->unkC8.b.unkC9) func_8002A790(p);
     }
 
     if (*(s16 *)(p + 0x76) < 0) {
@@ -7772,8 +7772,8 @@ void func_8018EDB8(void *arg) {
     }
 
     if (e != 0x1D) {
-        if (((Unkstruct_80126B58 *)p)->unkC8) func_8002A520(p);
-        if (((Unkstruct_80126B58 *)p)->unkC9) func_8002A790(p);
+        if (((Unkstruct_80126B58 *)p)->unkC8.b.unkC8) func_8002A520(p);
+        if (((Unkstruct_80126B58 *)p)->unkC8.b.unkC9) func_8002A790(p);
     }
 
     if (*(s16 *)(p + 0x76) < 0) {

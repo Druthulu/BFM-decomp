@@ -3,30 +3,30 @@
 extern void guess_ZeroMemory(void *a0, s32 a1);
 extern s32 guess_g_SmallObjectPool; // Names ledger: config/names.tsv guess_g_SmallObjectPool
 void func_8014AC10(s32 arg0) {
-    u8 *p;
-    u8 *end;
-    u8 *t;
+    Unkstruct_8011D030 *p;
+    Unkstruct_8011D030 *end;
+    Unkstruct_8011D030 *t;
     s32 one;
-    void *a0;
+    RenderHead *a0;
     s32 a1;
-    p = (u8 *)&guess_g_SmallObjectPool;
-    t = p + 0xA50;
+    p = (Unkstruct_8011D030 *)&guess_g_SmallObjectPool;
+    t = p + 30; /* 0xA50 bytes: 30 x 0x58 */
     if (p < t) {
         one = 1;
         end = t;
         do {
-            if (*(u16 *)p == arg0) {
-                a0 = *(void **)(p + 0x20);
+            if (p->unk0 == arg0) {
+                a0 = p->unk20.h;
                 if (a0 != 0) {
                     a1 = 0x38;
-                    if (*(u16 *)a0 == one) {
+                    if (a0->unk0.u == one) {
                         a1 = 0x84;
                     }
                     guess_ZeroMemory(a0, a1);
                 }
                 guess_ZeroMemory(p, 0x58);
             }
-            p += 0x58;
+            p++;
         } while (p < end);
     }
 }

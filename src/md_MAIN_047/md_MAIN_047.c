@@ -244,7 +244,7 @@ void func_800CD314(void *arg0) {
 
     s0 = (s32)arg0;
     cnt = s0->unk1C.s;
-    p = s0->unk20;
+    p = s0->unk20.s;
 
     if (cnt < 0x20) {
         if ((cnt & 7) == 0) {
@@ -356,7 +356,7 @@ void func_800CD5F8(Unkstruct_8011D030 *arg0) {
     if (s1 != 0) {
         s0 = (s32)&D_800CD7A4;
         func_8001CD50(s1, s0);
-        arg0->unk20 = s1;
+        arg0->unk20.s = s1;
         ((Unkstruct_800B5BD8 *)s1)->unk34.s = (s32)arg0 + 0x38;
         ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk1E.s = -0x7400;
         CAST_ALIAS(s32, s1, 4) |= 0x50000000;

@@ -3926,7 +3926,7 @@ void func_8017CFBC(void *a0)
     s32 v1;
 
     s2 = a0;
-    s1 = ((Unkstruct_8011D030 *)s2)->unk20;
+    s1 = ((Unkstruct_8011D030 *)s2)->unk20.s;
     D_801D4228.r = func_80012F74(D_801D4228.r, 0, 10, 1);
     D_801D4228.g = func_80012F74(D_801D4228.g, 0, 10, 1);
     D_801D4228.b = func_80012F74(D_801D4228.b, 0, 10, 1);
@@ -4254,7 +4254,7 @@ void *a1;
 {
     s16 var;
 
-    a1 = ((Unkstruct_8011D030 *)arg0)->unk20;
+    a1 = ((Unkstruct_8011D030 *)arg0)->unk20.s;
     var = ((Unkstruct_800B5BD8 *)a1)->head.unk18.w.unk1A.u + 0x200;
     ((Unkstruct_800B5BD8 *)a1)->head.unk18.w.unk1A.u = var;
     ((Unkstruct_800B5BD8 *)a1)->head.unk18.w.unk18.u = var;

@@ -3,7 +3,7 @@
 extern void func_8016E3CC(Unkstruct_8011D030 *a0);
 extern s32 guess_FreeSmallObject(u8 *a0);
 void func_8016E2E8(Unkstruct_8011D030 *a0) {
-    s32 *s1 = ((s32 *)a0->unk20);
+    s32 *s1 = ((s32 *)a0->unk20.s);
     func_8016E3CC((s32)a0);
     if (--a0->unk1C.s != 0) {
         *(u16 *)((s32)s1 + 0x18) -= 0x100;

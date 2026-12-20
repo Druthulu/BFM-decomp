@@ -320,7 +320,7 @@ void func_800CB56C(Unkstruct_8011D030 *arg0) {
     s32 ang;
     register s32 ang2 __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:sched1-order
 
-    obj = (void *)arg0->unk20;
+    obj = (void *)arg0->unk20.s;
     __asm__ __volatile__("" : : : "memory");  // !FAKE: barrier memory — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-const-addr
     ent = arg0->unk34.val;
     __asm__ __volatile__("" : : : "memory");  // !FAKE: barrier memory — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-const-addr

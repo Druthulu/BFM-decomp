@@ -5539,7 +5539,7 @@ void func_8018150C(int param_1)
     iVar5 = (int)D_801E1174 + ((Unkstruct_8011D030 *)param_1)->unk2C.val.s * 0x40;
     iVar3 = ((int (*)(void))guess_AllocSpriteObject)();
     iVar3b = iVar3;
-    ((Unkstruct_8011D030 *)param_1)->unk20 = iVar3;
+    ((Unkstruct_8011D030 *)param_1)->unk20.s = iVar3;
     if (iVar3 != 0) {
         ((void (*)(int, int))guess_InitObjectKind6)(iVar3, iVar5);
         ((void (*)(int, int))guess_BuildCircle12Points)(iVar5, 0x10);

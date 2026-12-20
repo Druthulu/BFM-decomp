@@ -3133,7 +3133,7 @@ s32 func_8016BBE0(Unkstruct_8011D030 *param_1) {
     int temp;
 
     iVar1 = ((s32 (*)(void))guess_AllocSpriteObject)();
-    param_1->unk20 = iVar1;
+    param_1->unk20.s = iVar1;
     if (iVar1 != 0) {
         ((void (*)(s32))func_8016BF34)(((int)param_1));
         guess_UpdateAttachedPos(((int)param_1));
@@ -3167,7 +3167,7 @@ extern void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3);
         u16 temp_a2;
         u16 temp_v0;
         void *temp_s0;
-        temp_s0 = ((Unkstruct_8011D030 *)arg0)->unk20;
+        temp_s0 = ((Unkstruct_8011D030 *)arg0)->unk20.s;
         guess_UpdateAttachedPos((s32)arg0);
         temp_a2 = ((Unkstruct_8011D030 *)arg0)->unk10.i.lo.u + 0x60;
         ((Unkstruct_8011D030 *)arg0)->unk10.i.lo.u = temp_a2;
@@ -3210,7 +3210,7 @@ s32 func_8016BD78(Unkstruct_8011D030 *param_1)
     u8 *p1;
     u8 *p2;
 
-    iVar2 = (void *)param_1->unk20;
+    iVar2 = (void *)param_1->unk20.s;
     guess_UpdateAttachedPos(param_1);
 
     p1 = &(*(u8 *)&D_801847F4);
@@ -3251,7 +3251,7 @@ s32 func_8016BEA0(Unkstruct_8011D030 *param_1)
     int iVar2;
     unsigned short uVar1;
 
-    iVar2 = (void *)param_1->unk20;
+    iVar2 = (void *)param_1->unk20.s;
     guess_UpdateAttachedPos(param_1);
     uVar1 = *(unsigned short *)(((int)param_1) + 0x10) - 0x18;
     *(unsigned short *)(((int)param_1) + 0x10) = uVar1;
@@ -3386,7 +3386,7 @@ void func_8016C188(s32 param)
 
     s1 = param2;
     s2 = ((s32 (*)(void))guess_AllocSpriteObject)();
-    s1->unk20 = s2;
+    s1->unk20.s = s2;
     if (s2 != 0) {
         s1->unk10.i.hi.u = s1->unk4.i.hi.u;
         s1->unk14.i.hi.u = s1->unk8.i.hi.u;
@@ -3445,7 +3445,7 @@ void func_8016C2C4(s32 param)
     s32 arg;
 
     s1 = param;
-    s0 = (s32)s1->unk20;
+    s0 = (s32)s1->unk20.s;
     arg = s1->unk34.val;
     buf[0] = s1->unk10.i.hi.u;
     buf[1] = s1->unk14.i.hi.u;
@@ -3983,7 +3983,7 @@ void func_8016D688(Unkstruct_8011D030 *param_1)
     D_80184854 = 0;
     iVar2 = ((int (*)(void))guess_AllocSpriteObject)();
     if (iVar2 != 0) {
-        param_1->unk20 = iVar2;
+        param_1->unk20.s = iVar2;
         guess_BuildCircle12Points(&D_80184851[-1], 0x28);
         guess_InitObjectKind6(iVar2, &D_80184851[-1]);
         *(unsigned short *)(iVar2 + 0x1A) = 0x1400;
@@ -4027,7 +4027,7 @@ void func_8016D848(s32 *a0) {
             i = i + 1;
         } while (i < 5);
     }
-    p = ((Unkstruct_8011D030 *)a0)->unk20;
+    p = ((Unkstruct_8011D030 *)a0)->unk20.s;
     if ((s2 << 16) == 0) {
         p->head.unk18.w.unk18.s = CAST_SIGN(u16, (u8 *)p, 0x18) ^ 0x400;
         p->head.unk18.w.unk1A.s = CAST_SIGN(u16, (u8 *)p, 0x1A) ^ 0x200;
@@ -4294,7 +4294,7 @@ void func_8016DF5C(Unkstruct_8011D030 *param_1)
         {
             s32 t10;
             t10 = 0x10;
-            param_1->unk20 = iNew;
+            param_1->unk20.s = iNew;
             param_1->unk1C.s = t10;
         }
         param_1->unk2.s = (param_1->unk2.u + 1);

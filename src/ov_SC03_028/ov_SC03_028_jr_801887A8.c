@@ -4753,7 +4753,7 @@ void func_8018AF9C(void *a0) {
         s32 idx;
         u8 uVar1;
 
-        ((Unkstruct_8011D030 *)a0)->unk20 = (s32)s1;
+        ((Unkstruct_8011D030 *)a0)->unk20.s = (s32)s1;
         idx = ((Unkstruct_8011D030 *)a0)->unk2C.val.s;
         func_8001CBDC((s32)s1, (s32)D_80190D18, D_80190CB4[idx][0], D_80190CB4[idx][1]);
         uVar1 = D_80190CE0[((Unkstruct_8011D030 *)a0)->unk2C.val.s];

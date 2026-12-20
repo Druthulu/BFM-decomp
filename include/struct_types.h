@@ -169,9 +169,9 @@ typedef struct {
     /* 0x00bf */ u8 unkBF;
     /* 0x00c0 */ s32 unkC0;
     /* 0x00c4 */ u8 padC4[0x4];
-    /* 0x00c8 */ u8 unkC8;
-    /* 0x00c9 */ u8 unkC9;
-    /* 0x00ca */ u8 padCA[0x2];
+    /* 0x00c8 */ union { s32 w; /* whole-word flags: | 0x1000000, & 0xC0FFFFFF (func_80154ED8, func_80154F9C; X04 T22.c48) */
+                         struct { u8 unkC8; u8 unkC9; u8 padCA[0x2]; } b; /* byte tests (ov_SC06_018_jr_80187AEC.c:7055) */
+    } unkC8;
     /* 0x00cc */ union { u32 u; s32 s; } unkCC;
     /* 0x00d0 */ union { s32 val; s32 *p; } unkD0; /* p: texanim table indexed by unkD8 (func_80154C24) */
     /* 0x00d4 */ union { u16 u; u8 b; } unkD4; /* b: func_80154C24 byte read (j17:56) */
@@ -541,7 +541,7 @@ typedef struct Unkstruct_8011D030 {
         struct { u16 lo; union { u16 u; s16 s; } hi; } i;
     } unk18;
     /* 0x001c */ union { s32 s; u32 u; } unk1C;
-    /* 0x0020 */ Unkstruct_800B5BD8 *unk20; /* holds sprite records (C0626); was s16 *; T18.c13 */
+    /* 0x0020 */ union { void *p; Unkstruct_8001C9D0 *m; struct Unkstruct_800B5BD8 *s; RenderHead *h; } unk20; /* one slot: model 0x84 (tag 1) or sprite 0x38 (tag 2), func_8014AC10.h; S01 T22.c48; was Unkstruct_800B5BD8 * (T18.c13), s16 * */
     /* 0x0024 */ union {
         u8 b;
         s16 s;
