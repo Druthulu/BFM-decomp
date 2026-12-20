@@ -3614,7 +3614,7 @@ extern u8 *D_80115134;
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
 
-extern s32 *func_8017DD28(s32 *out);
+extern s32 *func_8017DD28(Unkstruct_8017DD28 *out);
 extern s32 func_8017CBC8(s32 ot, Unkstruct_8017C120 *s, s16 c);
 extern s32 func_8005A600(s32, s32, s32, s32, s32);
 
@@ -3629,7 +3629,7 @@ void func_8017CA18(void) {
     s2 = D_80115134;
 
     if (D_8011512C == 1 || D_8011512C == 2) {
-        ot = (s32)func_8017DD28((s32 *)ot);
+        ot = (s32)func_8017DD28((Unkstruct_8017DD28 *)ot);
     }
 
     switch (D_8011512C) {

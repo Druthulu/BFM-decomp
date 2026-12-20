@@ -3167,7 +3167,7 @@ extern void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3);
         u16 temp_a2;
         u16 temp_v0;
         void *temp_s0;
-        temp_s0 = M2C_FIELD(arg0, void **, 0x20);
+        temp_s0 = ((Unkstruct_8011D030 *)arg0)->unk20;
         guess_UpdateAttachedPos((s32)arg0);
         temp_a2 = ((Unkstruct_8011D030 *)arg0)->unk10.i.lo.u + 0x60;
         ((Unkstruct_8011D030 *)arg0)->unk10.i.lo.u = temp_a2;
@@ -3179,8 +3179,8 @@ extern void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3);
         if ((s16) ((Unkstruct_800B5BD8 *)temp_s0)->head.unk18.w.unk1A.u >= 0x1001) {
             ((Unkstruct_800B5BD8 *)temp_s0)->head.unk18.w.unk18.u = 0x1000U;
             ((Unkstruct_800B5BD8 *)temp_s0)->head.unk18.w.unk1A.u = 0x1000U;
-            guess_SetWaitTimer_2(arg0, ((Unkstruct_80126B58 *)arg0)->unk30);
-            ((Unkstruct_80126B58 *)arg0)->unk2.u = (u16) (((Unkstruct_80126B58 *)arg0)->unk2.u + 1);
+            guess_SetWaitTimer_2(arg0, ((Unkstruct_8011D030 *)arg0)->unk30.val.s);
+            ((Unkstruct_8011D030 *)arg0)->unk2.u = (u16) (((Unkstruct_8011D030 *)arg0)->unk2.u + 1);
         }
     }
 

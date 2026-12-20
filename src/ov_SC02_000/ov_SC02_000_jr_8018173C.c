@@ -3389,21 +3389,21 @@ void func_80182BD0(u8 *a0) {
 
 void func_80182CB4(s32 _arg0)
 {
-    extern u8 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-    extern s32 D_80126E60[];
-    Blk16_SC02_000_80182CB4 *src;
-    Blk16_SC02_000_80182CB4 *dst;
-    Blk16_SC02_000_80182CB4 *end;
-
-    dst = (Blk16_SC02_000_80182CB4 *)&guess_g_MainCamera;
-    src = (Blk16_SC02_000_80182CB4 *)D_80126E60;
-    end = src + 10;
-    do {
-        *dst = *src;
-        src++;
-        dst++;
-    } while (src != end);
-    ((Unkstruct_80126948 *)dst)->unk0 = ((Unkstruct_80126948 *)src)->unk0;
+    extern BigCopy aMainCamera __asm__("guess_g_MainCamera"); // Names ledger: config/names.tsv guess_g_MainCamera
+    extern BigCopy aD80126E60 __asm__("D_80126E60"); /* typed aliases: no cast (B5 first try `*(BigCopy *)X` raised casts_I +4) */
+    /* T22.c42 (j14:10): GCC's 0xA4 block move into the camera (was the 10 x Blk16_SC02_000_80182CB4 + word tail
+     * loop, Blk16_SC02_000_80182CB4 = Blk16_956C); precedent func_8012A418.h:6. Comment lines keep the file's line
+     * numbers (its REINTERP kept macros are backed by line).
+     *
+     *
+     *
+     *
+     *
+     *
+     *
+     *
+     */
+    aMainCamera = aD80126E60;
 }
 
 

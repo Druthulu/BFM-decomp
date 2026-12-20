@@ -122,7 +122,7 @@ void func_800CEFD0(void) {
     extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern s32 D_800A651C;
 
-    u8 *base = &(((Unkstruct_8012956C *)&guess_g_RenderWork)->unk0);
+    Unkstruct_8012956C *base = (Unkstruct_8012956C *)&guess_g_RenderWork;
 
     D_80114E98 = 0;
     D_80114E9C = 0;
@@ -140,8 +140,8 @@ loop:
         return;
     }
     func_800596F4(0);
-    VSync(*(s32 *)(base + 0xA3E8));
-    func_80059CF4(*(s32 *)((u8 *)&D_800A651C + *(u16 *)(base + 0xA3D2) * 20) + 4);
+    VSync(base->unkA3E8);
+    func_80059CF4(*(s32 *)((u8 *)&D_800A651C + base->unkA3D2 * 20) + 4);
     func_8001AF34();
     goto loop;
 }

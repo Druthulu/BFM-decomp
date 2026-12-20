@@ -556,7 +556,7 @@ Lmid:
 
 void func_801E3390(void) {
     extern s32 aMenuPacketPtr[] __asm__("guess_g_MenuPacketPtr"); /* one-word view without a struct cast (T18.c20, was E4) */
-    extern s32 *func_801E46A0(s32 *);
+    extern s32 *func_801E46A0(Unkstruct_8017DD28 *);
     extern s32 func_801E3540(s32 ot, Unkstruct_8017C120 *s, s16 c);
     extern s32 func_8005A600(s32, s32, s32, s32, s32);
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
@@ -574,7 +574,7 @@ void func_801E3390(void) {
     s2 = D_80115134;
 
     if (D_8011512C == 1 || D_8011512C == 2) {
-        ot = (s32)func_801E46A0((s32 *)ot);
+        ot = (s32)func_801E46A0((Unkstruct_8017DD28 *)ot);
     }
 
     switch (D_8011512C) {
@@ -1302,7 +1302,7 @@ short flag;
 }
 
 
-s32 *func_801E46A0(s32 *out) {
+s32 *func_801E46A0(Unkstruct_8017DD28 *out) {
    /* 0x14 stride */
                /* 0x20 stride */
 
@@ -1327,27 +1327,27 @@ s32 *func_801E46A0(s32 *out) {
         n = 0;
     }
 
-    out[0] = 0x04000000;
-    *((u8 *)out + 0xC) = 0x70;
-    *((u8 *)out + 0xD) = 0x10;
-    out[1] = 0x64808080;
+    out->tag.w = 0x04000000;
+    out->unkC = 0x70;
+    out->unkD = 0x10;
+    out->unk4 = 0x64808080;
     pb = (u16 *)&guess_g_DoubleBufferIndex;
-    ((Unkstruct_8017DD28 *)out)->unkE = 0x4056;
+    out->unkE = 0x4056;
 
     d = n - 0x60;                                   /* [L2] */
-    ((Unkstruct_8017DD28 *)out)->unk8 = q->vx + d;
-    ((Unkstruct_8017DD28 *)out)->unkA = q->vy - 2;
-    ((Unkstruct_8017DD28 *)out)->unk12 = 0x10;
-    ((Unkstruct_8017DD28 *)out)->unk10 = 0x10;
+    out->unk8 = q->vx + d;
+    out->unkA = q->vy - 2;
+    out->unk12 = 0x10;
+    out->unk10 = 0x10;
 
-    ((PTag_801E46A0 *)out)->b.addr =
+    out->tag.b.addr =
         ((PTag_801E46A0 *)(((u32 *)aFrontOrderingTables[*pb].unk4.v0.org) + 2))->b.addr;
     ((PTag_801E46A0 *)(((u32 *)aFrontOrderingTables[*pb].unk4.v0.org) + 2))->b.addr = (u32)out;
 
-    out += 5;                                       /* [L1] */
+    out++;                                       /* [L1] */
     func_8005A600((s32)out, 0, 0, 0x15, 0);
 
-    ((PTag_801E46A0 *)out)->b.addr =
+    out->tag.b.addr =
         ((PTag_801E46A0 *)(((u32 *)aFrontOrderingTables[*pb].unk4.v0.org) + 2))->b.addr;
     {
         u32 *op;
@@ -1358,7 +1358,7 @@ s32 *func_801E46A0(s32 *out) {
         op[2] = v;
     }
 
-    return out + 2;
+    return (s32 *)out + 2;
 }
 
 
