@@ -314,7 +314,7 @@ blk1:
     b1c = 0xE100008C;
     { Sprt24 *b_ = D_800EC7C8; pA = &b_[idx]; }
     q5 = 5;
-    pA->len = q5;
+    pA->unk0.b.len = q5;
     ((u32 *)&D_800EC7C8[idx])[1] = b1a;
     pA->code = 0x64;
     pA->r0 = pA->g0 = pA->b0 = D_800EC68C;
@@ -329,7 +329,7 @@ blk1:
     ADDPRIM2(OTG, pA, mq2, 0xFF000000);
 
     { Sprt24 *b_ = D_800EC7F8; pC = &b_[idx]; }
-    pC->len = q5;
+    pC->unk0.b.len = q5;
     ((u32 *)&D_800EC7F8[idx])[1] = b1c;
     pC->code = 0x64;
     pC->r0 = pC->g0 = pC->b0 = D_800EC68C;
@@ -348,7 +348,7 @@ blk1:
     goto final;
 blk2:
     { Sprt24 *b_ = D_800EC828; pF = &b_[idx]; }
-    pF->len = 5;
+    pF->unk0.b.len = 5;
     ((u32 *)&D_800EC828[idx])[1] = 0xE100008F;
     mq2 = 0xFFFFFF;
     pF->code = 0x64;
@@ -364,7 +364,7 @@ blk2:
     ADDPRIM2(OTG, pF, mq2, 0xFF000000);
 
     { Sprt24 *b_ = D_800EC858; pD = &b_[idx]; }
-    pD->len = 5;
+    pD->unk0.b.len = 5;
     ((u32 *)&D_800EC858[idx])[1] = 0xE100008D;
     pD->code = 0x64;
     pD->r0 = pD->g0 = pD->b0 = D_800EC68C;
@@ -386,7 +386,7 @@ final:
     tv4 = 0xE100009C;
     { Sprt24 *b_ = D_800EC6A8; p1 = &b_[idx]; }
     c5 = 5;
-    p1->len = c5;
+    p1->unk0.b.len = c5;
     ((u32 *)&D_800EC6A8[idx])[1] = tv0;
     p1->code = 0x64;
     p1->r0 = p1->g0 = p1->b0 = D_800EC68C;
@@ -399,7 +399,7 @@ final:
     p1->w = 0x100;
     p1->h = 0xDC;
     { Sprt24 *b_ = D_800EC6D8; p2 = &b_[idx]; }
-    p2->len = c5;
+    p2->unk0.b.len = c5;
     ((u32 *)&D_800EC6D8[idx])[1] = tv1;
     p2->code = 0x64;
     p2->r0 = p2->g0 = p2->b0 = D_800EC68C;
@@ -411,7 +411,7 @@ final:
     p2->w = 0x100;
     p2->h = 0xDC;
     { Sprt24 *b_ = D_800EC708; p3 = &b_[idx]; }
-    p3->len = c5;
+    p3->unk0.b.len = c5;
     ((u32 *)&D_800EC708[idx])[1] = tv2;
     p3->code = 0x64;
     p3->r0 = p3->g0 = p3->b0 = D_800EC68C;
@@ -424,7 +424,7 @@ final:
     p3->h = 0xDC;
     tv2 = 0xE100009E;
     { Sprt24 *b_ = D_800EC738; p4 = &b_[idx]; }
-    p4->len = c5;
+    p4->unk0.b.len = c5;
     ((u32 *)&D_800EC738[idx])[1] = tv3;
     p4->code = 0x64;
     p4->r0 = p4->g0 = p4->b0 = D_800EC68C;
@@ -436,7 +436,7 @@ final:
     p4->w = 0x100;
     p4->h = 0xDC;
     { Sprt24 *b_ = D_800EC768; p5 = &b_[idx]; }
-    p5->len = c5;
+    p5->unk0.b.len = c5;
     ((u32 *)&D_800EC768[idx])[1] = tv4;
     p5->code = 0x64;
     p5->r0 = p5->g0 = p5->b0 = D_800EC68C;
@@ -448,9 +448,9 @@ final:
     p5->clut = 0x78C0;
     p5->w = 0x100;
     p5->h = 0xDC;
-    p6->len = c5;
+    p6->unk0.b.len = c5;
     ((u32 *)&D_800EC798[idx])[1] = tv2;
-    tag6 = *(u32 *)p6;
+    tag6 = p6->unk0.tag;
     p6->code = 0x64;
     p6->r0 = p6->g0 = p6->b0 = D_800EC68C;
     p6->x0 = 0xC0;
@@ -462,7 +462,7 @@ final:
     p6->h = 0xDC;
     ot = (u32 *)(D_800AA60C + idx * 0x4000);
     tag6 &= 0xFF000000;
-    *(u32 *)p6 = tag6 | (*ot & 0xFFFFFF);
+    p6->unk0.tag = tag6 | (*ot & 0xFFFFFF);
     *ot = (*ot & 0xFF000000) | ((u32)p6 & 0xFFFFFF);
     ADDPRIMB(ot, p5)
     ADDPRIMB(ot, p4)

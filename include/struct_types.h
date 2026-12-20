@@ -897,8 +897,8 @@ typedef struct {
 typedef Unkstruct_8017FA5C E_13C08C;
 typedef E_3B7AC_8013B7AC Ent_8013B6A0;
 typedef struct {
-        u8  pad0[3];
-        u8  code;
+        union { u32 w; /* the 24-bit link relocated whole (T22.c42, j14:62) */
+                struct { u8 addr[3]; u8 code; } b; } unk0;
         s32 f4;
         s32 f8;
     } P_13BD74;
@@ -1344,8 +1344,8 @@ typedef struct S_D2394 {
     s32 f38;
 } S_D2394;
 typedef struct {
-    /* 0x0000 */ u8 pad0[0x3];
-    /* 0x0003 */ u8 len;
+    /* 0x0000 */ union { u32 tag; /* OT link word: 24-bit addr + len (T22.c42, j14:90) */
+                 struct { u8 addr[0x3]; u8 len; } b; } unk0;
     /* 0x0004 */ u32 tpage;
     /* 0x0008 */ u8 r0;
     /* 0x0009 */ u8 g0;

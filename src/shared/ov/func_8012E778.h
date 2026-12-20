@@ -8,17 +8,17 @@ s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2)
     int iVarY;
     int iVar3;
     int iVar4;
-    int sp[6];
-    sp[0] = (int)*(short *)((u8 *)param_1 + 6);
-    sp[1] = (int)*(short *)((u8 *)param_1 + 10);
-    sp[2] = (int)*(short *)((u8 *)param_1 + 0xe);
+    struct { VECTOR in; s32 pad; DVECTOR sxy; s32 pad2; } sp;
+    sp.in.vx = (int)*(short *)((u8 *)param_1 + 6);
+    sp.in.vy = (int)*(short *)((u8 *)param_1 + 10);
+    sp.in.vz = (int)*(short *)((u8 *)param_1 + 0xe);
     r0 = (MATRIX *)&guess_g_CameraWsMatrix;
     gte_SetRotMatrix(r0);
     gte_SetTransMatrix(r0);
-    gte_ldlv0((VECTOR *)sp);
+    gte_ldlv0(&sp.in);
     gte_rtps();
-    gte_stsxy((long *)((int)sp + 0x10));
-    iVarX = (int)*(short *)((int)sp + 0x10);
+    gte_stsxy((long *)&sp.sxy);
+    iVarX = (int)sp.sxy.vx;
     iVar3 = (short)param_2;
     if (iVarX >= 0) {
         if (iVar3 >= iVarX) goto cy;
@@ -26,7 +26,7 @@ s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2)
     }
     if (iVar3 < -iVarX) return 0;
 cy:
-    iVarY = (int)*(short *)((int)sp + 0x12);
+    iVarY = (int)sp.sxy.vy;
     iVar4 = param_2 >> 0x10;
     if (iVarY >= 0) {
         if (iVar4 >= iVarY) goto c1;

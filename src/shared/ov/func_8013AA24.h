@@ -8,29 +8,29 @@ extern OtPair_800A651C aD800A651C[] __asm__("D_800A651C");
 void func_8013AA24(s32 a0, Cursor_8013A9B4 *a1) {
     struct S8013A0A4 *s2 = a0;
     Cursor_8013A9B4 *s0 = a1;
-    u8 buf[0xE0];          /* spans 0x10 .. 0xF0 */
+    struct { MATRIX m; DVECTOR out2[0x20]; s8 out3[0x40]; } buf;          /* spans 0x10 .. 0xF0 */
     s16 m00 = s0->unk8.u.x;
     s16 m11;
-    *(s16 *)(buf + 0x02) = 0;                       /* 0x12 */
-    *(s16 *)(buf + 0x04) = 0;                       /* 0x14 */
-    *(s16 *)(buf + 0x06) = 0;                       /* 0x16 */
-    *(s16 *)(buf + 0x00) = m00;                     /* 0x10 */
+    buf.m.m[0][1] = 0;                       /* 0x12 */
+    buf.m.m[0][2] = 0;                       /* 0x14 */
+    buf.m.m[1][0] = 0;                       /* 0x16 */
+    buf.m.m[0][0] = m00;                     /* 0x10 */
     m11 = CAST_ALIAS(u16, (u8 *)s0, 0xA);
-    *(s16 *)(buf + 0x0A) = 0;                       /* 0x1A */
-    *(s16 *)(buf + 0x0C) = 0;                       /* 0x1C */
-    *(s16 *)(buf + 0x0E) = 0;                       /* 0x1E */
-    *(s16 *)(buf + 0x10) = 0x1000;                  /* 0x20 */
-    *(s16 *)(buf + 0x08) = m11;                     /* 0x18 */
-    *(s32 *)(buf + 0x14) = CAST_ALIAS(s16, (u8 *)s2, 0x24);    /* 0x24 */
-    *(s32 *)(buf + 0x18) = CAST_ALIAS(s16, (u8 *)s2, 0x26);    /* 0x28 */
-    *(s32 *)(buf + 0x1C) = 0;                       /* 0x2C */
+    buf.m.m[1][2] = 0;                       /* 0x1A */
+    buf.m.m[2][0] = 0;                       /* 0x1C */
+    buf.m.m[2][1] = 0;                       /* 0x1E */
+    buf.m.m[2][2] = 0x1000;                  /* 0x20 */
+    buf.m.m[1][1] = m11;                     /* 0x18 */
+    buf.m.t[0] = CAST_ALIAS(s16, (u8 *)s2, 0x24);    /* 0x24 */
+    buf.m.t[1] = CAST_ALIAS(s16, (u8 *)s2, 0x26);    /* 0x28 */
+    buf.m.t[2] = 0;                       /* 0x2C */
     {
-        s32 *p = (s32 *)(buf + 0x00);
+        MATRIX *p = &buf.m;
         gte_SetRotTransMatrix(p);
     }
-    func_8013AD38((void *)((u8 *)s0 + 8), s0->unkC, buf + 0x20, buf + 0xA0);
+    func_8013AD38((void *)((u8 *)s0 + 8), s0->unkC, buf.out2, buf.out3);
     func_8013B204(s2, s0);
     func_8013AF20(aD800A651C[(u16)guess_g_DoubleBufferIndex].a +
                       s2->unk1A * 4,
-                  (u8 *)s2 + 0x24, buf + 0x20, buf + 0xA0);
+                  (u8 *)s2 + 0x24, buf.out2, buf.out3);
 }

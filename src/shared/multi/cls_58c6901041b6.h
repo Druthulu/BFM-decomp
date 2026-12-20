@@ -2,66 +2,66 @@
  * exemplar src/md_MAIN_022/md_MAIN_022.c:599 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 5, markers 0
  * rank 2 src/shared/ov/func_8016E460.h rejected by type_census --check */
 void SHARED_FN(Unkstruct_801202A0 *a0, void *a1) {
-    u8 buf[0x60];
-    u8 *p;
+    struct { Src_80016C28 prim; s32 pad; MATRIX m; SVECTOR rot; } buf;
+    MATRIX *p;
     u8 c, c2, c4;
     u16 ang;
 
-    p = buf + 0x38;
+    p = &buf.m;
 
-    ((Src_80016C28 *)buf)->unk0.v0.v[0].vx = 7;
-    ((Src_80016C28 *)buf)->unk0.v0.v[2].vx = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[1].vx = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[3].vx = -7;
-    ((Src_80016C28 *)buf)->unk0.v0.v[1].vy = 3;
-    ((Src_80016C28 *)buf)->unk0.v0.v[3].vy = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[0].vy = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[2].vy = -3;
-    ((Src_80016C28 *)buf)->unk0.v0.v[3].vz = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[2].vz = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[1].vz = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[0].vz = 0;
+    buf.prim.unk0.v0.v[0].vx = 7;
+    buf.prim.unk0.v0.v[2].vx = 0;
+    buf.prim.unk0.v0.v[1].vx = 0;
+    buf.prim.unk0.v0.v[3].vx = -7;
+    buf.prim.unk0.v0.v[1].vy = 3;
+    buf.prim.unk0.v0.v[3].vy = 0;
+    buf.prim.unk0.v0.v[0].vy = 0;
+    buf.prim.unk0.v0.v[2].vy = -3;
+    buf.prim.unk0.v0.v[3].vz = 0;
+    buf.prim.unk0.v0.v[2].vz = 0;
+    buf.prim.unk0.v0.v[1].vz = 0;
+    buf.prim.unk0.v0.v[0].vz = 0;
 
     c  = *(u8 *)((s32)a0 + 0x30);
     c2 = c >> 2;
     c4 = c2 >> 2;
 
-    ((Src_80016C28 *)buf)->unk20.v0.unk28.v1.unk2 = c;
-    ((Src_80016C28 *)buf)->unk20.v0.unk24.v1.unk2 = c;
-    ((Src_80016C28 *)buf)->unk20.v0.unk28.v1.unk0 = c;
-    ((Src_80016C28 *)buf)->unk20.v0.unk24.v1.unk0 = c;
-    ((Src_80016C28 *)buf)->unk20.v0.unk28.v1.unk1 = c2;
-    ((Src_80016C28 *)buf)->unk20.v0.unk24.v1.unk1 = c2;
-    ((Src_80016C28 *)buf)->unk20.v0.unk2C.v1.unk0 = c4;
-    ((Src_80016C28 *)buf)->unk20.v0.unk20.v1.unk0 = c4;
-    ((Src_80016C28 *)buf)->unk20.v0.unk2C.v1.unk2 = c4;
-    ((Src_80016C28 *)buf)->unk20.v0.unk20.v1.unk2 = c4;
-    ((Src_80016C28 *)buf)->unk20.v0.unk2C.v1.unk1 = c4;
-    ((Src_80016C28 *)buf)->unk20.v0.unk20.v1.unk1 = c4;
+    buf.prim.unk20.v0.unk28.v1.unk2 = c;
+    buf.prim.unk20.v0.unk24.v1.unk2 = c;
+    buf.prim.unk20.v0.unk28.v1.unk0 = c;
+    buf.prim.unk20.v0.unk24.v1.unk0 = c;
+    buf.prim.unk20.v0.unk28.v1.unk1 = c2;
+    buf.prim.unk20.v0.unk24.v1.unk1 = c2;
+    buf.prim.unk20.v0.unk2C.v1.unk0 = c4;
+    buf.prim.unk20.v0.unk20.v1.unk0 = c4;
+    buf.prim.unk20.v0.unk2C.v1.unk2 = c4;
+    buf.prim.unk20.v0.unk20.v1.unk2 = c4;
+    buf.prim.unk20.v0.unk2C.v1.unk1 = c4;
+    buf.prim.unk20.v0.unk20.v1.unk1 = c4;
 
-    ((Src_80016C28 *)buf)->flags.u = 0x50000000;
+    buf.prim.flags.u = 0x50000000;
 
     ang = *(u16 *)((s32)a0 + 0x2C);
-    ((SVECTOR *)(buf + 0x58))->vy = ang;
-    ((SVECTOR *)(buf + 0x58))->vx = ang;
-    func_80017DC4((void *)(buf + 0x58), p);
+    buf.rot.vy = ang;
+    buf.rot.vx = ang;
+    func_80017DC4(&buf.rot, p);
 
     func_80048EAC(a1, p);
 
-    ((MATRIX *)(buf + 0x38))->t[0] = *(s16 *)((s32)a0 + 0x6);
-    ((MATRIX *)(buf + 0x38))->t[1] = *(s16 *)((s32)a0 + 0xA);
-    ((MATRIX *)(buf + 0x38))->t[2] = *(s16 *)((s32)a0 + 0xE);
+    buf.m.t[0] = *(s16 *)((s32)a0 + 0x6);
+    buf.m.t[1] = *(s16 *)((s32)a0 + 0xA);
+    buf.m.t[2] = *(s16 *)((s32)a0 + 0xE);
 
-    guess_AddPolyG4(buf, p);
+    guess_AddPolyG4(&buf.prim, p);
 
-    ((Src_80016C28 *)buf)->unk0.v0.v[0].vx = 3;
-    ((Src_80016C28 *)buf)->unk0.v0.v[2].vx = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[1].vx = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[3].vx = -3;
-    ((Src_80016C28 *)buf)->unk0.v0.v[1].vy = 7;
-    ((Src_80016C28 *)buf)->unk0.v0.v[3].vy = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[0].vy = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[2].vy = -7;
+    buf.prim.unk0.v0.v[0].vx = 3;
+    buf.prim.unk0.v0.v[2].vx = 0;
+    buf.prim.unk0.v0.v[1].vx = 0;
+    buf.prim.unk0.v0.v[3].vx = -3;
+    buf.prim.unk0.v0.v[1].vy = 7;
+    buf.prim.unk0.v0.v[3].vy = 0;
+    buf.prim.unk0.v0.v[0].vy = 0;
+    buf.prim.unk0.v0.v[2].vy = -7;
 
-    guess_AddPolyG4(buf, p);
+    guess_AddPolyG4(&buf.prim, p);
 }

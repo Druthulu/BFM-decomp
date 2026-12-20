@@ -10,7 +10,7 @@ s32 func_8012B4B8(int param_1)
     Unkstruct_801202A0 *self;
     register Unkstruct_8001C9D0 *obj  __asm__("$16");  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B headers1) wall:lreg-priority
     register int *src __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B headers1) wall:lreg-priority
-    int m[8];
+    union { s32 w[8]; MATRIX m; } m;
     short sVar1;
     int o2, t0, t1, t2;
     self = param_1;
@@ -18,13 +18,13 @@ s32 func_8012B4B8(int param_1)
     if (obj != 0) {
         src = (int *)&D_800AE620;
         __asm__("" : "=r"(src) : "0"(src));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B headers1) wall:reload-reg-choice
-        t0 = src[0]; t1 = src[1]; t2 = src[2]; m[0] = t0; m[1] = t1; m[2] = t2;
-        t0 = src[3]; t1 = src[4]; t2 = src[5]; m[3] = t0; m[4] = t1; m[5] = t2;
-        t0 = src[6]; t1 = src[7];              m[6] = t0; m[7] = t1;
-        RotMatrixX((int)*(short *)((u8 *)obj + 0x10), (void *)m);
-        RotMatrixZ((int)*(short *)((u8 *)obj + 0x14), (void *)m);
-        RotMatrixY((int)*(short *)((u8 *)obj + 0x12), (void *)m);
-        *(Mat32 *)((u8 *)obj + 0x34) = *(Mat32 *)m;
+        t0 = src[0]; t1 = src[1]; t2 = src[2]; m.w[0] = t0; m.w[1] = t1; m.w[2] = t2;
+        t0 = src[3]; t1 = src[4]; t2 = src[5]; m.w[3] = t0; m.w[4] = t1; m.w[5] = t2;
+        t0 = src[6]; t1 = src[7];              m.w[6] = t0; m.w[7] = t1;
+        RotMatrixX((int)*(short *)((u8 *)obj + 0x10), &m.m);
+        RotMatrixZ((int)*(short *)((u8 *)obj + 0x14), &m.m);
+        RotMatrixY((int)*(short *)((u8 *)obj + 0x12), &m.m);
+        obj->unk34.coord = m.m;
         o2 = self->unk20.val;
         sVar1 = *(unsigned short *)((u8 *)self + 6) + *(unsigned short *)((u8 *)self + 0x50);
         *(short *)(o2 + 8) = sVar1;

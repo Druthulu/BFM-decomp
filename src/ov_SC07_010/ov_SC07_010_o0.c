@@ -243,18 +243,18 @@ void func_8013BD74(void *a0, s32 a1) {
                 q[6] = q[6] * 12 + q[5];
                 end = (P_13BD74 *)q[6];
                 while (e < end) {
-                    switch (e->code) {
+                    switch (e->unk0.b.code) {
                     case 0x24:
                     case 0x2C:
                     case 0x34:
                     case 0x3C:
-                        *(s32 *)e = (*(s32 *)e & 0xFFFFFF) + base;
+                        e->unk0.w = (e->unk0.w & 0xFFFFFF) + base;
                         break;
                     case 0x26:
                     case 0x2E:
                     case 0x36:
                     case 0x3E:
-                        *(s32 *)e = (*(s32 *)e & 0xFFFFFF) + base;
+                        e->unk0.w = (e->unk0.w & 0xFFFFFF) + base;
                         break;
                     }
                     e++;

@@ -1124,7 +1124,7 @@ void func_8001212C(void) {
     p = (Sprt24 *)D_800A5E60;
     ot = (u32 *)(D_800A6610 + ((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000);
 
-    p->len = 5;
+    p->unk0.b.len = 5;
     ((u32 *)p)[1] = 0xE1000018;
     p->code = 0x66;
     p->clut = 0x77D6;
@@ -1141,7 +1141,7 @@ void func_8001212C(void) {
     ((PrimTag *)(ot + 1))->b.addr = (u32)p;
     p++;
 
-    p->len = 5;
+    p->unk0.b.len = 5;
     ((u32 *)p)[1] = 0xE1000018;
     p->code = 0x66;
     p->clut = 0x77D6;
