@@ -16,10 +16,10 @@ void func_8014C6F4(Unkstruct_80126B58 *a) {
     if (((a->unk44.u ^ *(u32 *)((u8 *)a + 0x48)) & a->unk44.u & 0x200) != 0) {
         a->unk1C3 = 0;
     }
-    *(Blk8_80133CD4 *)((u8 *)a + 0x164) = *(Blk8_80133CD4 *)(*(u8 **)((u8 *)a + 0x20) + 0x10);
+    a->unk164 = a->unk20.h->unk10.m;
     if (guess_GetPlayerControlScript() != 0
         || (((a->unk44.u & 0x200) != 0) && a->unk1C3 == 0)) {
-        *(s16 *)((u8 *)a + 0x162) = 1;
+        a->unk162 = 1;
         goto tail;
     }
     if (p[0x49] == 0x17) {
@@ -46,12 +46,12 @@ void func_8014C6F4(Unkstruct_80126B58 *a) {
 call:
     guess_CopyVec3HighHalves((s32)src, (s32 *)((u8 *)a + 0x15C));
 done:
-    *(s16 *)((u8 *)a + 0x162) = 0;
+    a->unk162 = 0;
 tail:
     if (*(s16 *)((u8 *)a + 0x15A) == 0) {
-        a->unk154 = *(u16 *)((u8 *)a + 0x6);
-        a->unk156 = *(u16 *)((u8 *)a + 0xA);
-        a->unk158 = *(u16 *)((u8 *)a + 0xE);
+        a->unk154 = a->unk4.i.hi.u;
+        a->unk156 = a->unk8.i.hi.u;
+        a->unk158 = a->unkC.i.hi.u;
     }
     a->unk15A = 0;
 }

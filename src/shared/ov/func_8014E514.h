@@ -11,7 +11,7 @@ s32 func_8014E514(Unkstruct_80126B58 *a0, s32 a1, s32 a2) {
         func_80135888(p->unk20.val, q, a1, a2) != 0) {
         goto success;
     }
-    *(s32 *)((u8 *)a0 + 0x17C) = 0;
+    a0->unk17C = 0;
     return 0;
 success:
     a0->unk4.i.hi.u = p->unk4.i.hi.u;

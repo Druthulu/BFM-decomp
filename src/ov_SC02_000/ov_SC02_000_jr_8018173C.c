@@ -3314,7 +3314,7 @@ void func_80182AE4(void *a0) {
         func_801553A8((s32 *)a0);
         guess_PlaySoundUnlessSkipped(0x445);
     } else if (flags & 0x4000) {
-        ((Unkstruct_80126B58 *)a0)->unkD4 += 1;
+        ((Unkstruct_80126B58 *)a0)->unkD4.u += 1;
     }
     if (((Unkstruct_80126B58 *)a0)->unkB8.u == 0x8000) {
         ((Unkstruct_80126B58 *)a0)->unk214.u += 1;

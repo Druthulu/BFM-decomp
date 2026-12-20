@@ -19,7 +19,7 @@ void func_8015444C(void* a0v, s32* arg1x, s32* arg2x, s32* arg3x)
     u8 *img;
 
     if (p != NULL) {
-        t = *(u8 *)&arg0->unkB8.u;
+        t = arg0->unkB8.b.lo;
         if (t != 0) {
             if (*arg1 == 0) {
                 arg0->unkB8.u = t;

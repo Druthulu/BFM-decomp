@@ -3,8 +3,8 @@
 void func_80154AB4(Unkstruct_80126B58 *a0, s32 a1) {
     s32 *base = *(s32 **)((u8 *)a0 + 0xCC);
     s32 v1 = base[a1];
-    a0->unkD6 = 1;
-    a0->unkD4 = 1;
+    a0->unkD6.s = 1;
+    a0->unkD4.u = 1;
     a0->unkD8.s = 0;
     a0->unkD9 = 0;
     a0->unkD0.val = v1;

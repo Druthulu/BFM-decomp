@@ -2288,7 +2288,7 @@ void func_80159C84(u8 *p) {
         return;
     }
 
-    if ((((Unkstruct_80126B58 *)p)->unk44.u & 0x200) == 0 && ((Unkstruct_80126B58 *)p)->unkD4 == 0x8000) {
+    if ((((Unkstruct_80126B58 *)p)->unk44.u & 0x200) == 0 && ((Unkstruct_80126B58 *)p)->unkD4.u == 0x8000) {
         if (((Unkstruct_80126B58 *)p)->unk234.val >= 3) {
             t = (s32)&D_800D5F44;
             if (((Unkstruct_80126B58 *)p)->unkD0.val == t) {
