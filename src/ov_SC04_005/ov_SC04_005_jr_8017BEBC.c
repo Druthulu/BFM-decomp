@@ -8788,7 +8788,7 @@ void func_80185A08(s32 a0) {
 }
 
 
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
    /* == the TU's own `SV3` (engine_types.h:612); renamed only because
 
 extern s32 func_80132EF4(s32 a0, s32 a1);
@@ -9834,7 +9834,7 @@ extern s32 D_801BEE74;
 extern s32 D_801BEE7C;
 
 extern void SetTransMatrix(void *a0);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void RotMatrixY(s32 a0, void *a1);
 extern void SetRotMatrix(void *a0);
 extern void RotTransSV(void *a0, void *a1, void *a2);

@@ -3507,7 +3507,7 @@ void func_8017E0F4(void *a0)
     extern s32 guess_AllocModelObject(void);
     extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_InitModelObject(s32 a0, s32 a1);
-    extern s32 func_80132EF4(s32 a0, s32 a1);
+    extern s32 func_80132EF4(void *a0, s32 a1);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
     extern void func_8017E2BC(Unkstruct_801202A0 *a0);
     extern s32 rand(void);

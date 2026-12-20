@@ -563,7 +563,7 @@ extern s32 VectorNormalSS(void *a0, void *a1);
 extern void func_80132DC4(Unkstruct_801202A0 *a0, Vec3s *a1, s32 a2);
 extern s32 func_80132E6C(s16 *a0);
 extern void func_80132EC4(M8_801312D0 *a0, s16 a1);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_80132F40(Unkstruct_801202A0 *arg0);
 extern void func_801330E0(void * param_1, s16 * param_2, int param_3);
@@ -9466,7 +9466,7 @@ void func_80181DC4(s32 a0) {
 
 extern s32 rand(void);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8018233C(Unkstruct_801202A0 *arg0);
 extern void func_801823B8(void *arg0);
@@ -9544,7 +9544,7 @@ void func_80181EC0(s32 arg0) {
 
 extern s32 rand(void);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_8018233C(Unkstruct_801202A0 *arg0);
 extern void func_801823B8(void *arg0);
 

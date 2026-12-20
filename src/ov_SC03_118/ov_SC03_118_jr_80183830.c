@@ -2758,7 +2758,7 @@ extern void func_8018219C(s32 a0);
 extern s32 D_801D4300;
 extern void func_8018201C(s32 a0);
 extern u16 D_800B99D8;
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_8018219C(s32 arg0);
 extern u8 D_8018DE80[];
 extern s32 func_80143970(s32 a0);
@@ -2786,7 +2786,7 @@ extern void (*D_8018E0E4[])(void);
 extern void func_801825B0(void *a0);
 extern s32 func_80178B18(s32 param_1, s32 param_2);        /* TU:2538 */
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);                /* TU:3822 */
-extern s32 func_80132EF4(s32 a0, s32 a1);                  /* consistent tree-wide signature */
+extern s32 func_80132EF4(void *a0, s32 a1);                  /* consistent tree-wide signature */
 extern void guess_RequestSound(s32 a0, s32 a1);                 /* TU:59 */
 extern int func_8001AAA0(s32 arg0);                            /* TU:2592 -- called via cast, see TU:4288 */
 extern u8 D_8018E10C[];

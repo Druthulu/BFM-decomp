@@ -3992,7 +3992,7 @@ void func_801806A0(s32 param_1) {
 
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 func_80180D4C(Unkstruct_801202A0 *a0, u8 *a1, s32 a2);
 extern void func_80180F3C(void*);
 extern void func_8012E8C4(Unkstruct_801202A0 *a0);
@@ -4433,7 +4433,7 @@ void func_801812F4(s32 a0) {
 
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBF4(s32 a0);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 ratan2(s32 a0, s32 a1);
 extern s32 func_80047D3C(s32 a0);
 extern s32 func_80181DE4(s32 a0, s32 a1);
@@ -4494,7 +4494,7 @@ void func_801813B4(s32 a0) {
 
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBF4(s32 a0);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 func_80181DE4(s32 a0, s32 a1);
 
 void func_80181540(s32 a0) {

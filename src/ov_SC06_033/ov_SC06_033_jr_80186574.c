@@ -2817,7 +2817,7 @@ extern void func_80183DA8(s32 p);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80183F48(short *a0);
 extern void func_80187E08(s32 a0, void *a1, void *a2, s32 a3);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern VECTOR *ApplyMatrixLV(s32, s32, s32);
 extern void func_80183F80(s32 p);
@@ -3537,7 +3537,7 @@ void func_80187624(s32 param_1)
     extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
     extern s32  func_8012CBF4(s32 a0);
     extern s32  guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    extern s32  func_80132EF4(s32 a0, s32 a1);
+    extern s32 func_80132EF4(void *a0, s32 a1);
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
     extern void guess_FreeActor(Unkstruct_801202A0 *a0);
     MATRIX mat;
@@ -3754,7 +3754,7 @@ s32 func_80187898(Unkstruct_801202A0 *self, s32 arg1, s32 arg2, s32 arg3, u16 ki
 
 
 
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_8012B0B4(unsigned int *p, int a1, int a2);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern VECTOR *ApplyMatrixLV(s32, s32, s32);
@@ -3922,7 +3922,7 @@ s32 func_80187E54(s32 a0, s16 a1)
 
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 
 s32 func_80187ED4(s32 a0, s32 a1, s32 a2)
 {

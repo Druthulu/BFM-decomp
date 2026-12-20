@@ -3941,7 +3941,7 @@ void func_80187084(void *a0)
 extern s32 func_801789AC(s32 arg0);
 extern void func_8017C068(void);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
 void func_801871EC(s32 a0) {

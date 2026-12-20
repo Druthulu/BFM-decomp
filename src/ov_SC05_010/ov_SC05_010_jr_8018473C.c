@@ -2782,7 +2782,7 @@ extern void func_801844AC(s32 param_1);
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32  func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);   /* TU spelling (line 329) — cast at use */
 extern void func_800D1724(s32 a0);
 extern s32  func_801789AC(s32 arg0);

@@ -6360,7 +6360,7 @@ void func_8018163C(s32 arg0) {
 #include "common.h"
 
 void func_80181694(s32 arg0) {
-    extern s32 func_80132EF4(s32 a0, s32 a1);
+    extern s32 func_80132EF4(void *a0, s32 a1);
     extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
     extern void guess_RequestSound(s32 a0, s32 a1);
     extern void func_8018185C(s32 a0);
@@ -7643,7 +7643,7 @@ void func_801833E4(s32 a0)
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     extern s16 D_801910D8;
     extern s16 D_801910DA;
-    extern s32 func_80132EF4(s32 a0, s32 a1);
+    extern s32 func_80132EF4(void *a0, s32 a1);
     u32 buf[2];
     s32 ang;
     s32 full;
@@ -12540,7 +12540,7 @@ void func_80189A84(s32 a0)
 #include "common.h"
 
 extern s32 rand(void);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_8012B0B4(u32 *param_1, s32 param_2, s32 param_3);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
@@ -13956,7 +13956,7 @@ void func_8018BA58(s32 a0) {
 
 extern s32 rand(void);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8018BFD0(Unkstruct_801202A0 *arg0);
 extern void func_8018C04C(void *arg0);
@@ -14033,7 +14033,7 @@ void func_8018BB54(s32 arg0) {
 
 extern s32 rand(void);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_8018BFD0(Unkstruct_801202A0 *arg0);
 extern void func_8018C04C(void *arg0);
 

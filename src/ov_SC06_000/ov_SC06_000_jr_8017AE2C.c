@@ -7740,7 +7740,7 @@ void func_801831E4(s32 *param_1)
 
 
 
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 
 void func_8018325C(s32 a0, void *a1, void *a2)
 {

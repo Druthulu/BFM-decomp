@@ -6390,7 +6390,7 @@ void func_801810E4(void *a0)
     extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
     extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
     extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-    extern s32 func_80132EF4(s32 a0, s32 a1);
+    extern s32 func_80132EF4(void *a0, s32 a1);
     extern u8 D_80190020;
     extern s32 D_80190024[];
     extern s16 D_8018FF68;

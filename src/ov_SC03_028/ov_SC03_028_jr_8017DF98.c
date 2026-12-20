@@ -4198,7 +4198,7 @@ out:
 
 #include "common.h"
 
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 rand(void);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);

@@ -3025,7 +3025,7 @@ extern void func_80186FA4(void *a0);
 extern u8  *func_8012913C(s32 a0);
 extern s16  D_8018F960[];
 extern void func_80187084(void *a0);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_801871EC(s32 a0);
 extern void func_8002AC00(s32 a0);
 extern M2C_UNK D_8018BD04;

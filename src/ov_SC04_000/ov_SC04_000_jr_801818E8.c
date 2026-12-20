@@ -3045,7 +3045,7 @@ void func_80181C58(s32 a0) {
 
 extern s32 rand(void);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_801821D0(Unkstruct_801202A0 *arg0);
 extern void func_8018224C(void *arg0);
@@ -3122,7 +3122,7 @@ void func_80181D54(s32 arg0) {
 
 extern s32 rand(void);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_801821D0(Unkstruct_801202A0 *arg0);
 extern void func_8018224C(void *arg0);
 

@@ -2724,7 +2724,7 @@ extern u16 D_80126B96;
 extern s16 D_80126B98;
 extern void func_8017F1C0(s32 a0);
 extern s32 func_8017F30C(s32 a0);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 extern s32 func_8017F0D4(s32 param_1);
 extern void (*D_80191058[])(void);
@@ -2951,7 +2951,7 @@ void func_80180F30(s32 target, u16 *cur, s32 step)
 
 
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
@@ -3076,13 +3076,13 @@ extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 #undef SHARED_FN
 
 
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 
 s32 func_80181468(a0, a1)
 s32 a0;
 s32 a1;
 {
-    extern s32 func_80132EF4(s32 a0, s32 a1);
+    extern s32 func_80132EF4(void *a0, s32 a1);
     extern s32 rand(void);
     s32 s0;
     s32 rr;
@@ -3295,7 +3295,7 @@ void func_801817D8(s32 a0) {
 extern s32 func_8012CBCC(s32 a0);
 extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 

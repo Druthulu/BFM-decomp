@@ -4767,7 +4767,7 @@ void func_80180598(s32 param_1) {
 #include "common.h"
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 func_80180C44(Unkstruct_801202A0 *a0, void *a1, s32 a2);
 extern void func_80180E34(s32 arg0);
 extern void func_8012E8C4(Unkstruct_801202A0 *a0);
@@ -5218,7 +5218,7 @@ extern s16 D_801152B0;
 extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBF4(s32 a0);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 ratan2(s32 a0, s32 a1);
 extern s32 func_80047D3C(s32 a0);
 extern s32 func_80181CDC(s32 a0, s32 a1);
@@ -5275,7 +5275,7 @@ void func_801812AC(s32 a0) {
 
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBF4(s32 a0);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 func_80181CDC(s32 a0, s32 a1);
 
 void func_80181438(s32 a0) {
@@ -5709,7 +5709,7 @@ void func_80181E7C(s32 a0) {
 
 extern s32 rand(void);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_801823F4(Unkstruct_801202A0 *arg0);
 extern void func_80182470(void *arg0);
@@ -5786,7 +5786,7 @@ void func_80181F78(s32 arg0) {
 
 extern s32 rand(void);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_801823F4(Unkstruct_801202A0 *arg0);
 extern void func_80182470(void *arg0);
 

@@ -3817,7 +3817,7 @@ void func_8017EA6C(s32 p) {
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
     extern void func_8012E9C0(s32 a0);
     extern void guess_RequestSound(s32 a0, s32 a1);
-    extern s32 func_80132EF4(s32 a0, s32 a1);
+    extern s32 func_80132EF4(void *a0, s32 a1);
     extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
     s32 obj;
     s32 i;
@@ -3898,7 +3898,7 @@ void func_8017EA6C(s32 p) {
 extern s32 rand(void);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void func_8012E8C4(Unkstruct_801202A0 *a0);
 extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
@@ -4040,7 +4040,7 @@ extern u16 D_80126B96;
 extern s16 D_80126B98;
 extern void func_8017F1C0(s32 a0);
 extern s32 func_8017F30C(s32 a0);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 
 /* $v0 at exit: result of func_8017F30C or slti $v0, $v0, 0x401 at ov_SC06_022:0x8017F130 or addiu $v0, $v0, 0x6B96 at ov_SC06_022:0x8017F190; no byte-neutral return: `return 0;` moved `beqz v0,<func_8017F0D4+0xd8>` at +0x60, ov_SC06_022 objdump */

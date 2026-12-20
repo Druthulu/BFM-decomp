@@ -5352,7 +5352,7 @@ void func_80181F7C(s32 a0) {
 }
 
 
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 
 void func_80182108(s32 arg0)
 {
@@ -5586,7 +5586,7 @@ extern s32 D_801C1358;          /* TU already declares this exact symbol */
 extern s32 D_8018B318;
 
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 func_80178B18(s32 param_1, s32 param_2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 /* §183 SIGNATURE-cast-at-call. The TU already carries `extern int func_8001AAA0(s32 arg0);`

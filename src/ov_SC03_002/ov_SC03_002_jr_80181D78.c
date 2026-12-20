@@ -2961,7 +2961,7 @@ void func_80181D78(s32 a0) {
 }
 
 
-extern s32 func_80132EF4(s32 param_1, s32 param_2);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
 
 void func_801821B4(s32 arg0)

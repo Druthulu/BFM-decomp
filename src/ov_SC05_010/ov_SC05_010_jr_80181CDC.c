@@ -3618,7 +3618,7 @@ extern u16  guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_Player
 
 /* not declared in the TU */
 extern s32  guess_SpawnActorNoArg(s32 a0, s32 a1);
-extern s32  func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_8013373C(s16 a0);
 extern void func_8017C068(void);
 extern void func_80187874(void);

@@ -2689,7 +2689,7 @@ extern s32 D_80193338;
 extern void func_8017DAE0(s32 param_1);
 extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32, s32, s32);
-extern s32 func_80132EF4(s32, s32);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
 extern s32 func_8012BE54(s32);
 extern void func_8017EC4C(s32);
@@ -3703,7 +3703,7 @@ void func_80183408(s32 target, u16 *cur, s32 step)
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
@@ -3717,7 +3717,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 
 #define SHARED_FN func_80183598
 #include "../shared/ov/cls_9b9f6fec2556.h"
@@ -3836,7 +3836,7 @@ extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 
 
 s32 func_80183940(s32 a0, s32 a1) {
-    extern s32 func_80132EF4(s32 a0, s32 a1);
+    extern s32 func_80132EF4(void *a0, s32 a1);
     extern s32 rand(void);
     s32 s0;
     s32 rr;

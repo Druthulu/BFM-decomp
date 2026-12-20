@@ -4731,7 +4731,7 @@ extern void (*D_80189848[])(void);
 
 #include "common.h"
 
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 rand(void);
 
 void func_8017F964(s32 param_1)
@@ -5055,7 +5055,7 @@ void func_8017FFF8(void *a0) {
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
@@ -5403,7 +5403,7 @@ extern void guess_InitModelObject(s32 a0, s32 a1);
 extern s32 D_801A6494;
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern u16 D_80189B00[];
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 (*D_80189ACC[])();
 extern s32 guess_TestGameFlag(s32);
 extern void func_80180364(void *a0);

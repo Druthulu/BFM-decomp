@@ -2749,7 +2749,7 @@ extern s32 func_8012C51C(void *a0, s32 a1);
 extern s32 func_8017F018(s32 a0);
 extern void func_8017EE34(s32 a0);
 extern void func_8017EF94(s32 a0);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_8017F140(s32 a0);
 extern void (*D_8018E258[])(void);
 extern void func_8017F1F8(void *a0);
@@ -2902,7 +2902,7 @@ extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_8013373C(s16 a0);
 extern void func_8014704C(Unkstruct_80126B58 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_8013C9C4(void *a0);
 extern s16 func_80174774(void);
 extern void func_8002AC00(s32 a0);
@@ -3433,7 +3433,7 @@ extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_Came
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s32 rcos(s32 a0);
 extern s32 rsin(s32 a0);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_80016ED4(void *a0);
 extern s32 rand(void);
 

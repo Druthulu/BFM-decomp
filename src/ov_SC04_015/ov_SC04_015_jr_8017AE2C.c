@@ -5241,7 +5241,7 @@ void func_8017F0EC(s32 a0) {
     extern s32 VectorNormalSS(void *a0, void *a1);
     extern s32 func_800132BC(void *a0, void *a1);
     extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-    extern s32 func_80132EF4(s32 arg0, s32 arg1);
+    extern s32 func_80132EF4(void *a0, s32 a1);
     extern u8 D_80126B5C;
     extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
     extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
@@ -5423,7 +5423,7 @@ void func_8017F588(s32 arg0) {
 }
 
 
-extern s32 func_80132EF4(s32 arg0, s32 arg1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 

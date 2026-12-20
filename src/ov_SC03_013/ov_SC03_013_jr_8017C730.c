@@ -3328,7 +3328,7 @@ extern s16 D_80184D2C[];
 extern u8  D_80184CEC;
 extern s32 ratan2(s32 a0, s32 a1);
 extern s32 guess_GetGameVarByte(s32 arg);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 extern void func_8017EBA0(s32 a0, s32 a1);
 extern s32 func_8017EAB0(s32 a0);

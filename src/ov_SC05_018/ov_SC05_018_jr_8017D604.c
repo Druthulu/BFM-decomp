@@ -4537,7 +4537,7 @@ found:
 }
 
 
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 rand(void);
 extern void (*D_8018A9A4[])(void *);
 extern void guess_RequestSound(s32 a0, s32 a1);

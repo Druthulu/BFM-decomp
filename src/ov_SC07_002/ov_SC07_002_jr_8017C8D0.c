@@ -5693,7 +5693,7 @@ void func_8018247C(s32 a0)
 }
 
 
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 rand(void);
 
 void func_80182538(s32 param_1)
@@ -6369,7 +6369,7 @@ void func_801831FC(s32 param_1)
 extern void func_801831FC(s32 param_1);
 extern void func_8013C9C4(void *a0);
 extern void func_8013240C(AnimPlayer_80132288 *a0);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_8012B864(Unkstruct_801202A0 *a0);

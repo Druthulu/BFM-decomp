@@ -6239,7 +6239,7 @@ void func_801814E4(s32 param_1, s16 *param_2) {
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 extern s32 func_801818A4(void *a0, Unkstruct_80135EB0 *a1);
 extern s32 D_80188DD8;
@@ -6843,7 +6843,7 @@ ret0:
 }
 
 
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 
 
 void func_80182674(s32 a0, s16 *vec, s32 count, s32 flag) {
@@ -7508,7 +7508,7 @@ void func_80183458(s32 a0) {
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);   /* TU spelling (line 334) — cast at use */
 extern void func_800D1724(s32 a0);
 extern s32 func_801789AC(s32 a0);

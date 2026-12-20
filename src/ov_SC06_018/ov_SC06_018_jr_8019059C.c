@@ -3319,7 +3319,7 @@ extern s32  func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32  func_80133784(s32 a0, void *a1, s32 a2);
 extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
-extern s32  func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 func_80143C74(s32 a0, s32 a1);
 extern s32  rand(void);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);

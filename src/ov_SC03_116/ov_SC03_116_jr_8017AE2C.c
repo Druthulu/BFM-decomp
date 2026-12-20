@@ -4830,7 +4830,7 @@ void func_80181B88(s32 a0) {
 
 
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 
 s32 func_80181C4C(s32 a0) {
     s32 pad[2];

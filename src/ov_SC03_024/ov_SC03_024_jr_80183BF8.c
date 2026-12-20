@@ -2840,7 +2840,7 @@ extern void func_801824F8(void *a0);
 extern u8 D_8018B408[];
 extern s32 D_801C1358;          /* TU already declares this exact symbol */
 extern s32 D_8018B318;
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_80182534(s32 a0);
 extern void func_8018264C(void *a0);
 extern void func_8018265C(Unkstruct_801202A0 *a0);
@@ -5263,7 +5263,7 @@ void func_80186A58(void *a0)
     extern s32 guess_AllocModelObject(void);
     extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_InitModelObject(s32 a0, s32 a1);
-    extern s32 func_80132EF4(s32 a0, s32 a1);
+    extern s32 func_80132EF4(void *a0, s32 a1);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
     extern void func_80186C20(Unkstruct_801202A0 *a0);
     extern s32 rand(void);

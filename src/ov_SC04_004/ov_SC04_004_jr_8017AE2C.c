@@ -6288,7 +6288,7 @@ extern s32 D_8019979C;
 extern s32 D_801B3AA0[4];
 extern s32 D_801B3AB0[3];
 extern s32 D_801B3ABC;
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern u8 D_80195254[0x20];
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
@@ -6656,7 +6656,7 @@ tail:
 }
 
 
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
@@ -6941,7 +6941,7 @@ void func_801821E0(s32 param_1)
     extern void ApplyRotMatrixLV(void *a0, void *a1);
     extern void SetRotMatrix(void *a0);
     extern void SetTransMatrix(void *a0);
-    extern s32 func_80132EF4(s32 a0, s32 a1);
+    extern s32 func_80132EF4(void *a0, s32 a1);
     extern void RotTransSV(void *a0, void *a1, void *a2);
     extern void RotMatrixY(s32 a0, void *a1);
 
@@ -7194,7 +7194,7 @@ void func_80182728(void *a0) {
 extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBF4(s32 a0);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
@@ -8298,7 +8298,7 @@ void func_80183FDC(s32 a0) {
 
 extern s32 rand(void);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80184554(Unkstruct_801202A0 *arg0);
 extern void func_801845D0(void *arg0);
@@ -8375,7 +8375,7 @@ void func_801840D8(s32 arg0) {
 
 extern s32 rand(void);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void func_80184554(Unkstruct_801202A0 *arg0);
 extern void func_801845D0(void *arg0);
 

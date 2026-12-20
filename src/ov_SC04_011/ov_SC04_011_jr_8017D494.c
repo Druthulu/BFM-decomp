@@ -10445,7 +10445,7 @@ extern void (*D_801947F4[])(void);
 
 #include "common.h"
 
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
 /* TU decl at L5304 says `void func_80188560(s32,s32)`; the asm copies $s0 -> $v0
@@ -10667,7 +10667,7 @@ s32 func_80188A30(s32 a0) {
 }
 
 
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern int func_8018AD3C(s16 *param_1, s32 *param_2, s32 param_3);
 
 void func_80188AC4(s32 *param_1) {
@@ -11201,7 +11201,7 @@ void func_801896BC(void *a0) {
 
 #include "common.h"
 
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 
 void func_801896F8(s32 a0)
 {
@@ -11222,7 +11222,7 @@ void func_801896F8(s32 a0)
 
 #include "common.h"
 
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 func_8018985C(void *a0, void *a1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern unsigned char D_80194950;
@@ -11621,7 +11621,7 @@ void func_8018A0E0(s32 arg0)
     extern Mtx_8018A0E0 D_800AE620;
     extern u8 D_80194A68[];
     extern void RotMatrixZ(s32 a0, void *a1);
-    extern s32 func_80132EF4(s32 a0, s32 a1);
+    extern s32 func_80132EF4(void *a0, s32 a1);
     extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 
     Mtx_8018A0E0 m;     /* sp+0x10 */
@@ -12949,7 +12949,7 @@ extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern void ApplyRotMatrixLV(void *in, void *out);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 
 extern u16 D_80194BF4[];
 extern u16 D_80194BFC[];

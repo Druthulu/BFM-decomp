@@ -3092,7 +3092,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void func_80187414(s32 a0, void *a1, void *a2, s32 a3);
 extern s32 func_801873B0(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern VECTOR *ApplyMatrixLV(s32, s32, s32);
 extern s32 func_80187EF4(s32 arg0, u16 arg1);

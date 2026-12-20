@@ -4072,7 +4072,7 @@ void func_8017DBE4(void *a0) {
 }
 
 
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 void func_8017DCB4(s32 a0) {
     extern u16 D_800B99DC;
     extern u16 D_800B99D8;

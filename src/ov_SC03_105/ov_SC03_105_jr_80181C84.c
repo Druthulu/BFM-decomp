@@ -2760,7 +2760,7 @@ extern s32 func_8012C51C(void *a0, s32 a1);
 extern s32 func_8017F018(s32 a0);
 extern void func_8017EE34(s32 a0);
 extern void func_8017EF94(s32 a0);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern void (*D_8018E258[])(void);
 extern void func_8017F1F8(void *a0);
 extern s32 guess_AllocModelObject(void);              /* TU:3679 house style -- return via a cast */
@@ -3117,7 +3117,7 @@ void func_80182334(void) {
 extern void func_8012E9C0(s32 a0);
 extern s16 D_8018EDFC;
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 rand(void);
 
 s32 func_8018233C(s32 arg0) {

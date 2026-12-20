@@ -3141,7 +3141,7 @@ extern s32  func_801897F0(void *a0, s32 a1, s32 a2);
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32  guess_DistSqToPlayer(s32 a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32  func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32  rand(void);
 extern u8   D_801BC200[];
 extern u8   D_801BC218[];

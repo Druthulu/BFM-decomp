@@ -5199,7 +5199,7 @@ void func_80188DC4(void *a0) {
 #include "common.h"
 
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
-extern s32 func_80132EF4(s32 a0, s32 a1);
+extern s32 func_80132EF4(void *a0, s32 a1);
 extern s32 func_80178B18(s32 param_1, s32 param_2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 func_8001AAA0(s32 arg);
