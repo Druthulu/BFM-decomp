@@ -896,12 +896,6 @@ typedef struct {
 } Unkstruct_80180CD4; /* size = 0x8 */
 typedef Unkstruct_8017FA5C E_13C08C;
 typedef E_3B7AC_8013B7AC Ent_8013B6A0;
-typedef struct {
-        union { u32 w; /* the 24-bit link relocated whole (T22.c42, j14:62) */
-                struct { u8 addr[3]; u8 code; } b; } unk0;
-        s32 f4;
-        s32 f8;
-    } P_13BD74;
 typedef E_3B7AC_8013B7AC Spr_8013B598;
 typedef Vec3s Src_8013B598;
 typedef Vec3s Src_8013B6A0;

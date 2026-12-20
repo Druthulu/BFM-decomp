@@ -957,8 +957,8 @@ void func_8013BD74(void *a0, s32 a1) {
     s32 i;
     s32 unused0;
     s32 unused1;
-    P_13BD74 *e;
-    P_13BD74 *end;
+    Blk12 *e;
+    Blk12 *end;
     s32 unused2;
     s32 base;
     s32 unused3;
@@ -978,22 +978,22 @@ void func_8013BD74(void *a0, s32 a1) {
                 q = (s32 *)*p;
                 q[0] += (s32)q;
                 q[5] += (s32)q;
-                e = (P_13BD74 *)q[5];
+                e = (Blk12 *)q[5];
                 q[6] = q[6] * 12 + q[5];
-                end = (P_13BD74 *)q[6];
+                end = (Blk12 *)q[6];
                 while (e < end) {
-                    switch (e->unk0.b.code) {
+                    switch (e->unk0.v1.unk3) {
                     case 0x24:
                     case 0x2C:
                     case 0x34:
                     case 0x3C:
-                        e->unk0.w = (e->unk0.w & 0xFFFFFF) + base;
+                        e->unk0.v0.a = (e->unk0.v0.a & 0xFFFFFF) + base;
                         break;
                     case 0x26:
                     case 0x2E:
                     case 0x36:
                     case 0x3E:
-                        e->unk0.w = (e->unk0.w & 0xFFFFFF) + base;
+                        e->unk0.v0.a = (e->unk0.v0.a & 0xFFFFFF) + base;
                         break;
                     }
                     e++;
