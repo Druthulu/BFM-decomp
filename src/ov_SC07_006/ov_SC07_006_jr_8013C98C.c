@@ -606,7 +606,7 @@ extern void func_80138948(struct S8013A0A4 *a0);
 extern s16 func_80138DB8(s32 a0, u8 a1, s32 a2);
 extern void func_80138B88(struct S8013A0A4 *a0);
 extern void func_8013895C(s32 a0);
-extern void func_80138AB4(s32 a0, s32 arg1);
+extern void func_80138AB4(struct S8013A0A4 *a0, s32 arg1);
 extern void func_80138C30(struct S8013A0A4 *a0);
 extern void func_80139BE0(s32);
 extern s32 func_80138C60(s32 arg0);

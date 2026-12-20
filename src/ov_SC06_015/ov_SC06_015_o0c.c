@@ -656,7 +656,7 @@ extern s16 D_80127540[4];
 extern s32 func_80139D04(s32 a0, s32 a1);
 extern s32 func_80138DE0(struct S8013A0A4 *arg0, u8 arg1, s32 arg2);
 extern void func_80139B18(struct S8013A0A4 *a0);
-extern void func_80138AB4(s32 a0, s32 arg1);
+extern void func_80138AB4(struct S8013A0A4 *a0, s32 arg1);
 extern void (*D_8017F08C[])(void);
 extern void func_80138C30(struct S8013A0A4 *a0);
 extern void func_80139BE0(s32);
