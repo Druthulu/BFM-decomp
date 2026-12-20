@@ -7,7 +7,7 @@ extern s16 D_80078EB8;
 extern u16 D_80078EA6;
 extern u8 D_80078EC1;
 void func_8014B190(Unkstruct_80126B58 *s0) {
-    s16 *s1 = (s16 *)guess_g_PlayerRecord;
+    Unkstruct_80078E78 *s1 = (s16 *)guess_g_PlayerRecord;
     s32 v0;
     s0->unk68 = 0x1000;
     s0->unk6A = 0x1000;

@@ -15,7 +15,7 @@ void func_801594E8(s32 param_1, s32 param_2)
     extern u8 D_800D3A20[];
 
 
-    u8 *p = guess_g_PlayerRecord;
+    Unkstruct_80078E78 *p = guess_g_PlayerRecord;
 
     func_80175454();
     switch (param_2) {
@@ -27,7 +27,7 @@ void func_801594E8(s32 param_1, s32 param_2)
         t.c = ((s32(*)(s32))guess_TestGameFlag)(0xD);
         t.d = ((s32(*)(s32))guess_GetGameVarByte)(0x2C);
         t.e = ((s32(*)(s32))guess_GetGameVarByte)(0x2D);
-        saved = *(s32 *)(p + 0x4);
+        saved = p->unk4.v2.unk0;
         func_80029274();
         func_80029044();
         func_8002906C();
@@ -38,7 +38,7 @@ void func_801594E8(s32 param_1, s32 param_2)
         ((void(*)(s32, s32))guess_SetGameFlag)(0xD, t.c);
         func_800291A0(0x2C, t.d);
         func_800291A0(0x2D, t.e);
-        *(s32 *)(p + 0x4) = saved;
+        p->unk4.v2.unk0 = saved;
         ((void (*)(s32))func_8014BEC0)(param_1);
         func_8002AB64();
         func_80029514(2);
@@ -47,9 +47,9 @@ void func_801594E8(s32 param_1, s32 param_2)
         break;
     }
     case 1:
-        *(s16 *)(p + 0x3C) = 0x96;
-        *(s16 *)(p + 0x40) = 0x96;
-        *(s32 *)(p + 0x14) = D_80128150;
+        p->hp_current.s = 0x96;
+        p->bp_current.s = 0x96;
+        p->gold.s = D_80128150;
         break;
     case 2:
     case 3:

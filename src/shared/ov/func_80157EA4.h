@@ -6,10 +6,10 @@ extern s32 func_80157F64(s32 *a0);
 extern int func_80155FF8(int arg, int a1);
 extern s32 func_80156600(void *a0);
 extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-void func_80157EA4(void *a0) {
+void func_80157EA4(Unkstruct_80126B58 *a0) {
     s32 *v1;
-    *(s32 *)((u8 *)a0 + 0x44) = *(s32 *)((u8 *)a0 + 0x44) | 2;
-    if (*(u16 *)((u8 *)a0 + 0xB8) == 0x8000) {
+    a0->unk44.s = a0->unk44.s | 2;
+    if (a0->unkB8.u == 0x8000) {
         func_801599A4(a0);
         func_80159B3C(a0);
         return;
@@ -17,14 +17,14 @@ void func_80157EA4(void *a0) {
     if (func_80157F64((s32 *)a0) != 0) {
         return;
     }
-    func_80155FF8((int)a0, *(u8 *)((u8 *)a0 + 0x1AA));
+    func_80155FF8((int)a0, a0->unk1AA);
     v1 = (s32 *)func_80156600(a0);
     if (v1 == 0) {
         return;
     }
-    if (*(s16 *)((u8 *)a0 + 0x244) != 0) {
+    if (a0->unk244.s != 0) {
         return;
     }
-    *(s16 *)((u8 *)a0 + 0x244) = 1;
+    a0->unk244.s = 1;
     guess_SpawnSmallObject(0x54, a0, *(s16 *)v1, *(s16 *)((u8 *)v1 + 2), *(s16 *)((u8 *)v1 + 4), 0, 0);
 }

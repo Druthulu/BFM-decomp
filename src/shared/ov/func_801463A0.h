@@ -27,7 +27,7 @@ void func_801463A0(void)
     extern u16 D_80126BE2;
     extern u16 D_80126BE4;
     extern s16 D_80126C9E;
-    s32 obj;
+    Unkstruct_8001C9D0 *obj;
     short v;
     obj = (s32)guess_g_PlayerModelPtr;
     func_8014C6F4((s32)&guess_g_PlayerActor);
@@ -37,15 +37,15 @@ void func_801463A0(void)
     func_80147118((s32)&guess_g_PlayerActor);
     if (obj != 0) {
         v = guess_g_PlayerPosX + D_80126C90;
-        *(short *)(obj + 8) = v;
-        *(s32 *)(obj + 0x48) = (s32)v;
+        CAST_ALIAS(short, (u8 *)obj, 8) = v;
+        CAST_ALIAS(s32, (u8 *)obj, 0x48) = (s32)v;
         v = guess_g_PlayerPosY + D_80126C92;
-        *(short *)(obj + 0xA) = v;
-        *(s32 *)(obj + 0x4C) = (s32)v;
+        CAST_ALIAS(short, (u8 *)obj, 0xA) = v;
+        CAST_ALIAS(s32, (u8 *)obj, 0x4C) = (s32)v;
         v = guess_g_PlayerPosZ + D_80126C94;
-        *(short *)(obj + 0xC) = v;
-        *(u16 *)(obj + 0x2C) = *(u16 *)(obj + 0x2C) | 0x11;
-        *(s32 *)(obj + 0x50) = (s32)v;
+        obj->head.unk8.w.unkC.s = v;
+        obj->head.unk2C.u = obj->head.unk2C.u | 0x11;
+        obj->unk34.f.unk50 = (s32)v;
     }
     func_8014BDE8((s32)&guess_g_PlayerActor);
     *(Blk8_80133CD4 *)&D_80126BE8 = *(Blk8_80133CD4 *)&D_80126BE0;

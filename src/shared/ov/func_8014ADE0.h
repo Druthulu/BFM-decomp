@@ -20,7 +20,7 @@ void func_8014ADE0(s32 a0)
      * to `lui %hi / lw %lo`; taking the address instead materializes it and CSE hoists it
      * into a reg across all 4 uses (§18 &sym trap) — measured, it shifts ~100 insns. */
     extern s32 D_80078E90;
-    u8 *p = guess_g_PlayerRecord;
+    Unkstruct_80078E78 *p = guess_g_PlayerRecord;
     s32 temp_s2;
     s32 var_a1;
     if (func_8016F1C4() != 0) {
@@ -35,12 +35,12 @@ void func_8014ADE0(s32 a0)
     } else {
         D_80078E90 = D_80078E90 + 0x1555;
     }
-    if ((*(s16 *)(p + 0x1A) - (temp_s2 >> 16)) > 0) {
-        if (p[0x49] == 3) {
+    if ((p->unk18.v0.unk1A - (temp_s2 >> 16)) > 0) {
+        if (p->unk49 == 3) {
             func_8014BD24(a0, 1);
         }
     }
-    if (((s16)(*(s16 *)(p + 0x1A) / 60) - (s16)((s16)(temp_s2 >> 16) / 60)) > 0) {
+    if (((s16)(p->unk18.v0.unk1A / 60) - (s16)((s16)(temp_s2 >> 16) / 60)) > 0) {
         if (func_8014B154((s32 *)a0) == 0) {
             var_a1 = 4;
         } else if (guess_TestGameFlag(0x1B) & 0xFF) {
@@ -48,13 +48,13 @@ void func_8014ADE0(s32 a0)
         } else {
             var_a1 = 4;
         }
-        if (*(u16 *)(p + 0x40) != 0) {
+        if (p->bp_current.u != 0) {
             func_8014BB24(a0, var_a1, 0);
-        } else if (*(u16 *)(p + 0x3C) != 0) {
-            if (*(u16 *)(p + 0x3C) >= 5U) {
+        } else if (p->hp_current.u != 0) {
+            if (p->hp_current.u >= 5U) {
                 func_8014BC80(a0, 4);
             } else {
-                *(u16 *)(p + 0x3C) = 1;
+                p->hp_current.u = 1;
             }
         }
         if (func_8014B154((s32 *)a0) != 0) {
@@ -67,8 +67,8 @@ void func_8014ADE0(s32 a0)
             func_8014BD60(a0, 4);
         }
     }
-    if (*(s16 *)(p + 0x1A) >= 0x5A0) {
-        *(s32 *)(p + 0x18) = 0;
+    if (p->unk18.v0.unk1A >= 0x5A0) {
+        p->unk18.v2.unk0 = 0;
         func_8014B084();
     }
 }

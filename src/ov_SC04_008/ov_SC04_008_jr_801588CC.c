@@ -1056,7 +1056,7 @@ extern void func_80157E00(void *a0);
 extern void func_80157E38(Unkstruct_80126B58 *a0);
 extern s32 func_80157F64(s32 *a0);
 extern s32 func_80156600(void *a0);
-extern void func_80157EA4(void *a0);
+extern void func_80157EA4(Unkstruct_80126B58 *a0);
 extern void (*D_80180E18[])(void);
 extern void func_80158038(void *);
 extern void func_80158000(void *a0);

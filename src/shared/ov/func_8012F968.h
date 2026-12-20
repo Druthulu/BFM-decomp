@@ -6,16 +6,16 @@ extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern s32 guess_CallActorEventHandler(int);
 void func_8012F968(Unkstruct_801202A0 *param_1) {
-    s32 iVar3;
+    Unkstruct_80126948 *iVar3;
     RenderHead *iVar2;
     u32 uVar4;
     struct { s16 a; s16 b; s16 c; } sp;
     iVar3 = guess_g_ActiveCamera;
     param_1->unkC1.u = 0x12;
     if ((param_1->unkB4.u & 0x10000) != 0) {
-        sp.a = *(s32 *)(iVar3 + 0x5c);
-        sp.b = *(s32 *)(iVar3 + 0x60);
-        sp.c = *(s32 *)(iVar3 + 0x64);
+        sp.a = iVar3->unk5C;
+        sp.b = iVar3->unk60;
+        sp.c = iVar3->unk64;
         iVar2 = param_1->unk20.h;
         param_1->unk5C.s = 0;
         param_1->unk50.w.unk54.s = 0;
@@ -33,12 +33,12 @@ void func_8012F968(Unkstruct_801202A0 *param_1) {
             *(s16 *)((u8 *)param_1 + 0xac) = 0;
         }
         param_1->unk10.val =
-            ((*(s32 *)(iVar3 + 0x5c) - (s32)param_1->unk4.i.hi.s) * 0x10000) / 0x1e;
+            ((iVar3->unk5C - (s32)param_1->unk4.i.hi.s) * 0x10000) / 0x1e;
         param_1->unk14.val =
-            (((*(s32 *)(iVar3 + 0x60) - (s32)param_1->unk8.i.hi.s) -
+            (((iVar3->unk60 - (s32)param_1->unk8.i.hi.s) -
               (s32)*(s16 *)((u8 *)param_1 + 0xac)) * 0x10000) / 0x1e;
         param_1->unk18.val =
-            ((*(s32 *)(iVar3 + 0x64) - (s32)param_1->unkC.i.hi.s) * 0x10000) / 0x1e;
+            ((iVar3->unk64 - (s32)param_1->unkC.i.hi.s) * 0x10000) / 0x1e;
         param_1->unk98.s = 0;
         if (guess_StartActorSequenceById(param_1, 0x24) == 0) {
             param_1->unkC4 = *(u32 *)((u8 *)param_1 + 0xc4) & 0xfffffffb;

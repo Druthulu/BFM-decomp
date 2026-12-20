@@ -3,7 +3,7 @@
 void func_80130D48(s32 arg0)
 {
     s16 *tbl;
-    u8 *p = guess_g_PlayerRecord;
+    Unkstruct_80078E78 *p = guess_g_PlayerRecord;
     s32 val;
     s32 i;
     s32 j;
@@ -32,8 +32,8 @@ void func_80130D48(s32 arg0)
                 val = 3;
             }
 
-            b = *(u16 *)(p + 0x40);
-            a = *(u16 *)(p + 0x3E);
+            b = p->bp_current.u;
+            a = p->bp_max.u;
             if (b == a) {
                 val += 0x18;
             } else if ((a >> 1) >= b) {
@@ -55,8 +55,8 @@ void func_80130D48(s32 arg0)
                 val = 0x31;
                 break;
             case 1: {
-                s32 mx = *(u16 *)(p + 0x3A);
-                s32 cur = *(u16 *)(p + 0x3C);
+                s32 mx = p->hp_max.u;
+                s32 cur = p->hp_current.u;
                 if (((mx * 7) / 10) >= cur) {
                     val = 4;
                     if ((mx / 2) >= cur) {
@@ -71,8 +71,8 @@ void func_80130D48(s32 arg0)
                 break;
             }
             case 2: {
-                s32 mx = *(u16 *)(p + 0x3E);
-                s32 cur = *(u16 *)(p + 0x40);
+                s32 mx = p->bp_max.u;
+                s32 cur = p->bp_current.u;
                 if (((mx * 7) / 10) >= cur) {
                     val = 4;
                     if ((mx / 2) >= cur) {
@@ -117,7 +117,7 @@ void func_80130D48(s32 arg0)
                 tbl += 3;
             }
             id = tbl[1];
-            if (*(u16 *)(p + 0x40) < 4U) {
+            if (p->bp_current.u < 4U) {
                 id = 0x33;
             }
             ret = guess_SpawnActor(id, tbl[2], arg0);

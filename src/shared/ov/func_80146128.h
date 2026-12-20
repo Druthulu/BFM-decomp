@@ -45,7 +45,7 @@ extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 s32 func_80146128(void)
 {
     s32 base;
-    s32 *p;
+    Unkstruct_8001C9D0 *p;
     p = guess_g_PlayerModelPtr;
     base = (s32)&guess_g_PlayerActor;
     func_80146FC4(base);
@@ -57,10 +57,10 @@ s32 func_80146128(void)
     D_801152B8 = 0;
     D_8012693A = 0;
     if (D_80078EC1 == 0x10 && D_80078EC8 != 0) {
-        *(u16 *)((s32)p + 2) = 6;
+        CAST_ALIAS(u16, (s32)p, 2) = 6;
         D_80126B9C |= 0x800;
     } else {
-        *(u16 *)((s32)p + 2) = 1;
+        p->head.unk2.u = 1;
         *(s32 *)(base + 0x44) &= ~0x800;
     }
     if (*(s32 *)(base + 0x1B0) != 0) {

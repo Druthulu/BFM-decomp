@@ -9,8 +9,8 @@ extern s16 currentLocationId;
 extern s32 D_80078EA4;
 void func_8014B7A4(s16 *param_1) {
     s32 s0 = (s32)param_1;
-    u8 *s2 = ((u8 *)guess_g_RenderWork);
-    s32 s1 = (s32)guess_g_PlayerRecord;
+    Unkstruct_8012956C *s2 = ((u8 *)guess_g_RenderWork);
+    Unkstruct_80078E78 *s1 = (s32)guess_g_PlayerRecord;
     s32 v0;
     s32 v1;
     if (func_8016F1C4() != 0) {
@@ -44,18 +44,18 @@ void func_8014B7A4(s16 *param_1) {
         }
     }
 check_end:
-    if (*(s32 *)(s1 + 0x2C) < 0) {
-        *(s32 *)(s1 + 0x2C) = 0;
+    if (s1->unk2C.v0.tiredness_raw.val < 0) {
+        s1->unk2C.v0.tiredness_raw.val = 0;
         if (*(s32 *)(s0 + 0x44) & 0x80) {
             v1 = 0xAAA8;
-            v0 = *(s32 *)(s1 + 0x30) + v1;
+            v0 = s1->unk30.s + v1;
         } else {
-            v0 = *(s32 *)(s1 + 0x30) + 0x1555;
+            v0 = s1->unk30.s + 0x1555;
         }
-        *(s32 *)(s1 + 0x30) = v0;
-        if (*(s16 *)(s1 + 0x32) >= 0x3C) {
-            *(s32 *)(s1 + 0x30) = 0;
-            if (*(s16 *)(s2 + 0xA3D8) != 0x3051) {
+        s1->unk30.s = v0;
+        if (*(s16 *)((u8 *)s1 + 0x32) >= 0x3C) {
+            s1->unk30.s = 0;
+            if (s2->unkA3D8 != 0x3051) {
                 *(s32 *)(s0 + 0x44) = *(s32 *)(s0 + 0x44) | 0x100;
             }
         }

@@ -7,9 +7,9 @@ s32 func_80148D44(void) {
     extern u16 D_80126C02;
     extern u16 guess_g_PadLeftStick; // Names ledger: config/names.tsv guess_g_PadLeftStick
     extern s16 (*D_80180DB0[])(s32);
-    s32 p = guess_g_ActiveCamera;
-    s32 tmp = (ratan2(*(s32 *)(p + 0x44) - *(s32 *)(p + 0x50),
-                      *(s32 *)(p + 0x48) - *(s32 *)(p + 0x3C)) - 0x400) & 0xFFF;
+    Unkstruct_80126948 *p = guess_g_ActiveCamera;
+    s32 tmp = (ratan2(p->unk44 - p->unk50,
+                      p->unk48 - p->unk3C) - 0x400) & 0xFFF;
     s32 ang = tmp;
 
     switch (D_80126C01) {

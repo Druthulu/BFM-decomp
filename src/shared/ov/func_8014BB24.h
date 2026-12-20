@@ -5,7 +5,7 @@ extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_Play
 extern s16 g_PlayerHp;
 void func_8014BB24(s32 a0, s32 a1, s32 a2)
 {
-    u8 *base = guess_g_PlayerRecord;
+    Unkstruct_80078E78 *base = guess_g_PlayerRecord;
     u16 cur;
     if (a2 != 0) {
         g_PlayerHp = (u16)g_PlayerHp + a1;
@@ -28,7 +28,7 @@ void func_8014BB24(s32 a0, s32 a1, s32 a2)
             }
         }
     }
-    if (*(u16 *)(base + 0x3A) < *(u16 *)(base + 0x3C)) {
-        *(u16 *)(base + 0x3C) = *(u16 *)(base + 0x3A);
+    if (base->hp_max.u < base->hp_current.u) {
+        base->hp_current.u = base->hp_max.u;
     }
 }

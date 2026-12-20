@@ -8,7 +8,7 @@ extern u8 D_800D8D10[];
 extern s32 guess_GetPlayerControlScript(void);
 extern void func_801550FC(s32 a0);
 void func_80154F9C(s32 a0) {
-    u8 *base = guess_g_PlayerRecord;
+    Unkstruct_80078E78 *base = guess_g_PlayerRecord;
     if (*(s32 *)(a0 + 0xC8) & 0x1000000) {
         if ((D_80078E96 & 0x8000) || D_80078E9E < 0x10 || (s16)D_80078EA6 < 0x10) {
             if (guess_GetPlayerControlScript() == 0) {
@@ -23,7 +23,7 @@ void func_80154F9C(s32 a0) {
             func_801550FC((s32)D_800D8D10);
             return;
         }
-        if (!(*(s16 *)(base + 0x26) < 0x10) && !(*(s16 *)(base + 0x2E) < 0x10)) {
+        if (!(*(s16 *)((u8 *)base + 0x26) < 0x10) && !(*(s16 *)((u8 *)base + 0x2E) < 0x10)) {
             return;
         }
         if (*(s32 *)(a0 + 0x44) & 0xC0) {

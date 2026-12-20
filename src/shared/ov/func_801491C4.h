@@ -6,9 +6,9 @@ extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_Activ
  * Confidence medium, code inference: (s16)ratan2 of the active camera's view-point minus reference-point x/z words, the words guess_UpdateCamera passes to GsSetRefView2L
  * Names ledger: config/names.tsv guess_GetCameraYaw */
 s32 guess_GetCameraYaw(s32 a0) {
-    s32 p;
+    Unkstruct_80126948 *p;
     s32 v0;
     p = guess_g_ActiveCamera;
-    v0 = ratan2(*(s32*)(p + 0x3C) - *(s32*)(p + 0x48), *(s32*)(p + 0x44) - *(s32*)(p + 0x50));
+    v0 = ratan2(p->unk3C - p->unk48, p->unk44 - p->unk50);
     return (s16)v0;
 }

@@ -5,7 +5,7 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern void func_8014BC80(s32 a0, s32 a1);
 extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
 void func_8014B5D8(s32 s1) {
-    s32 *s0 = (s32 *)guess_g_PlayerRecord;
+    Unkstruct_80078E78 *s0 = (s32 *)guess_g_PlayerRecord;
     s32 v0;
     s32 a0;
     v0 = func_8016F1C4();
@@ -30,25 +30,25 @@ void func_8014B5D8(s32 s1) {
     } else {
         a0 = 0x16C;
     }
-    if (*(u8 *)((s32)s0 + 0x49) == 0x12) {
+    if (s0->unk49 == 0x12) {
         a0 = a0 << 1;
     }
-    v0 = *(s32 *)((s32)s0 + 0x24) - a0;
-    *(s32 *)((s32)s0 + 0x24) = v0;
+    v0 = s0->unk24.s - a0;
+    s0->unk24.s = v0;
     if (v0 < 0) {
-        *(s32 *)((s32)s0 + 0x24) = 0;
+        s0->unk24.s = 0;
         if (*(s32 *)(s1 + 0x44) & 0x80) {
-            *(s32 *)((s32)s0 + 0x28) = *(s32 *)((s32)s0 + 0x28) + 0xAAA8;
+            s0->unk28.s = s0->unk28.s + 0xAAA8;
         } else {
-            *(s32 *)((s32)s0 + 0x28) = *(s32 *)((s32)s0 + 0x28) + 0x1555;
+            s0->unk28.s = s0->unk28.s + 0x1555;
         }
         if (*(s16 *)((s32)s0 + 0x2A) < 0x3C) {
             return;
         }
-        *(s32 *)((s32)s0 + 0x28) = 0;
+        s0->unk28.s = 0;
         func_8014BC80(s1, 0x4);
     } else {
-        *(s32 *)((s32)s0 + 0x28) = 0;
-        *(s8 *)((s32)s0 + 0x43) = 0;
+        s0->unk28.s = 0;
+        s0->unk43 = 0;
     }
 }

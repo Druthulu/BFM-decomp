@@ -26,7 +26,7 @@ void func_80153E00(s32 param_1) {
     s32 b;
     u16 uVar3;
     u32 s2;
-    u8 *s3;
+    Unkstruct_80078E78 *s3;
     u32 t;
     s32 iVar4;
     s32 db0c;
@@ -107,7 +107,7 @@ LAB_AC:
     if (D_8011F748 != 0) {
         ((void (*)(s32))func_8015410C)(param_1);
         func_80159B3C((void *)param_1);
-        func_8014BC44(param_1, *(u16 *)(s3 + 0x3C));
+        func_8014BC44(param_1, s3->hp_current.u);
         D_8011DB0C = 0;
         D_8011F748 = 0;
     }
