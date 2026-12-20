@@ -18,7 +18,7 @@ void func_8012E014(Unkstruct_801202A0 *a0) {
     s32 out[4];
     s32 tmp[4];
     s32 v;
-    s32 w;
+    Unkstruct_8001C9D0 *w;
     s16 t;
     in[0] = gVecX;
     in[1] = gVecY;
@@ -27,17 +27,17 @@ void func_8012E014(Unkstruct_801202A0 *a0) {
     v = a0->unk20.val;
     if (v != 0) {
         RotMatrixZYX(v + 0x10, v + 0x34);
-        w = a0->unk20.val;
+        w = a0->unk20.m;
         t = a0->unk4.i.hi.u + a0->unk50.w.unk50.u;
-        *(s16 *)(w + 0x8) = t;
-        *(s32 *)(w + 0x48) = t;
+        w->head.unk8.w.unk8.s = t;
+        w->unk34.f.unk48 = t;
         t = a0->unk8.i.hi.u + a0->unk50.w.unk52.u;
-        *(s16 *)(w + 0xA) = t;
-        *(s32 *)(w + 0x4C) = t;
+        w->head.unk8.w.unkA.s = t;
+        w->unk34.f.unk4C = t;
         t = a0->unkC.i.hi.u + a0->unk50.w.unk54.u;
-        *(s16 *)(w + 0xC) = t;
-        *(u16 *)(w + 0x2C) |= 1;
-        *(s32 *)(w + 0x50) = t;
+        w->head.unk8.w.unkC.s = t;
+        w->head.unk2C.u |= 1;
+        w->unk34.f.unk50 = t;
     }
     func_8012F1A4((s32 *)(a0->unk20.val + 0x34), (s32)tmp, out);
     gVecX = out[0];

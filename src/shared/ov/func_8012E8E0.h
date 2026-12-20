@@ -7,7 +7,7 @@ extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1)
 {
     RenderHead *v1;
-    s32 p;
+    Unkstruct_8001C9D0 *p;
     s16 v;
     u16 e;
     v1 = a0->unk20.h;
@@ -23,17 +23,17 @@ void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1)
         a1 = a0->unk20.val;
         if (a1 != 0) {
             RotMatrixZYX(a1 + 0x10, a1 + 0x34);
-            p = a0->unk20.val;
+            p = a0->unk20.m;
             v = a0->unk4.i.hi.u + a0->unk50.w.unk50.u;
-            *(s16 *)(p + 0x8) = v;
-            *(s32 *)(p + 0x48) = v;
+            p->head.unk8.w.unk8.s = v;
+            p->unk34.f.unk48 = v;
             v = a0->unk8.i.hi.u + a0->unk50.w.unk52.u;
-            *(s16 *)(p + 0xA) = v;
-            *(s32 *)(p + 0x4C) = v;
+            p->head.unk8.w.unkA.s = v;
+            p->unk34.f.unk4C = v;
             v = a0->unkC.i.hi.u + a0->unk50.w.unk54.u;
-            *(s16 *)(p + 0xC) = v;
-            *(u16 *)(p + 0x2C) = *(u16 *)(p + 0x2C) | 1;
-            *(s32 *)(p + 0x50) = v;
+            p->head.unk8.w.unkC.s = v;
+            p->head.unk2C.u = p->head.unk2C.u | 1;
+            p->unk34.f.unk50 = v;
         }
     }
 }
