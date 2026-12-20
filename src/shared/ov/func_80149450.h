@@ -9,7 +9,7 @@ void func_80149450(Unkstruct_80126B58 *a0, s16 *a1) {
     sp18[1] = *(u16 *)((char *)s0 + 0x6);
     sp18[2] = *(u16 *)((char *)s0 + 0xA);
     ((void (*)(s32, s32, s32))func_8012F038)(a0->unk20.val + 0x34, (s32)sp18, (s32)sp10);
-    CAST_ALIAS(s16, (char *)s0, 0x2) = *(u16 *)((char *)sp10 + 0x0);
-    *(s16 *)((char *)s0 + 0x6) = *(u16 *)((char *)sp10 + 0x2);
-    *(s16 *)((char *)s0 + 0xA) = *(u16 *)((char *)sp10 + 0x4);
+    CAST_ALIAS(s16, (char *)s0, 0x2) = (u16)sp10[0];
+    *(s16 *)((char *)s0 + 0x6) = (u16)sp10[1];
+    *(s16 *)((char *)s0 + 0xA) = (u16)sp10[2];
 }

@@ -5,12 +5,12 @@ extern s32 D_801151E0[];
 s32 func_80156600(void* _arg0)
 {
     u32 i = 0;
-    s8 *ptr = &((s8 *)D_80126AF0)[0];
+    SVECTOR *ptr = D_80126AF0;
     do {
         if (D_801151E0[i] & 1) {
             return ptr;
         }
-        ptr += 8;
+        ptr++;
         i++;
     } while (i < 3);
     return (s8 *)0;

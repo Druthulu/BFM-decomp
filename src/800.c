@@ -1125,7 +1125,7 @@ extern void GsInitCoordinate2(s32 a0, void *a1);
 extern void func_800538EC(s32 a0);
 
 extern s32 D_80126950;
-extern u8 guess_g_RenderWork[0x300]; // Names ledger: config/names.tsv guess_g_RenderWork
+extern u8 guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80014444(void) {
     u8 *s0;

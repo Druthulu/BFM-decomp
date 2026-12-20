@@ -4,21 +4,21 @@ extern u16 GetTPage(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_80052460(s32 a0, s32 a1, s32 a2);
 void func_801392FC(struct S8013A0A4 *arg0, s32 arg1, u8 *arg2)
 {
-    s32 buf[16];
+    Unkstruct_801397B0 buf; s32 tail[6];
     s32 i;
     s32 acc;
     s32 rem;
     u16 cnt;
     s32 a1c;
-    *(s32 *)((u8 *)buf + 0x00) = 0;
-    *(s16 *)((u8 *)buf + 0x0C) = GetTPage(0, 1,
+    buf.unk0 = 0;
+    buf.unkC = GetTPage(0, 1,
         *(s16 *)((u8 *)arg0 + 0x38) & 0xFFC0,
         *(s16 *)((u8 *)arg0 + 0x3A) & 0xFF00);
-    *(s16 *)((u8 *)buf + 0x10) = CAST_ALIAS(u16, (u8 *)arg0, 0x3C);
-    *(s16 *)((u8 *)buf + 0x12) = CAST_ALIAS(u16, (u8 *)arg0, 0x3E);
-    *(u8 *)((u8 *)buf + 0x16) = 0x80;
-    *(u8 *)((u8 *)buf + 0x15) = 0x80;
-    *(u8 *)((u8 *)buf + 0x14) = 0x80;
+    buf.unk10 = CAST_ALIAS(u16, (u8 *)arg0, 0x3C);
+    buf.unk12 = CAST_ALIAS(u16, (u8 *)arg0, 0x3E);
+    buf.unk16 = 0x80;
+    buf.unk15 = 0x80;
+    buf.unk14 = 0x80;
     i = 0;
     cnt = *(volatile u16 *)((u8 *)arg0 + 0x2E);
     if (arg0->field_2E > 0) {
@@ -27,27 +27,27 @@ void func_801392FC(struct S8013A0A4 *arg0, s32 arg1, u8 *arg2)
         acc = 0;
         do {
             rem = (arg0->field_16 + i) % ((s16)cnt + 1);
-            *(s16 *)((u8 *)buf + 0x04) = arg0->unk30;
+            buf.unk4 = arg0->unk30;
             if (i != 0) {
-                *(s16 *)((u8 *)buf + 0x06) = (arg0->unk32 + acc - arg1) + i * 2;
+                buf.unk6 = (arg0->unk32 + acc - arg1) + i * 2;
             } else {
-                *(s16 *)((u8 *)buf + 0x06) = arg0->unk32;
+                buf.unk6 = arg0->unk32;
             }
             if (i == 0) {
-                *(s16 *)((u8 *)buf + 0x0A) = c12ma;
+                buf.unkA = c12ma;
             } else {
-                *(s16 *)((u8 *)buf + 0x0A) = c12;
+                buf.unkA = c12;
             }
-            *(u8 *)((u8 *)buf + 0x0E) = 0;
+            buf.unkE = 0;
             if (i != 0) {
                 s32 t = rem * 12 + *(u8 *)((u8 *)arg0 + 0x3A);
-                *(u8 *)((u8 *)buf + 0x0F) = t;
+                buf.unkF = t;
             } else {
                 s32 t = rem * 12 + *(u8 *)((u8 *)arg0 + 0x3A) + arg1;
-                *(u8 *)((u8 *)buf + 0x0F) = t;
+                buf.unkF = t;
             }
-            *(s16 *)((u8 *)buf + 0x08) = arg0->unk34.u;
-            func_80052460((s32)buf, (s32)arg2, CAST_ALIAS(u16, (u8 *)arg0, 0x1A));
+            buf.unk8 = arg0->unk34.u;
+            func_80052460((s32)&buf, (s32)arg2, CAST_ALIAS(u16, (u8 *)arg0, 0x1A));
             acc += 0xC;
             i++;
             cnt = *(volatile u16 *)((u8 *)arg0 + 0x2E);
@@ -56,31 +56,31 @@ void func_801392FC(struct S8013A0A4 *arg0, s32 arg1, u8 *arg2)
     if (arg1 != 0) {
         s16 w;
         rem = (arg0->field_16 + i) % (arg0->field_2E + 1);
-        *(s16 *)((u8 *)buf + 0x04) = arg0->unk30;
-        *(s16 *)((u8 *)buf + 0x06) = (CAST_ALIAS(u16, (u8 *)arg0, 0x32) + i * 12) - arg1 + i * 2;
-        *(s16 *)((u8 *)buf + 0x0A) = arg1 - 2;
-        *(u8 *)((u8 *)buf + 0x0E) = 0;
+        buf.unk4 = arg0->unk30;
+        buf.unk6 = (CAST_ALIAS(u16, (u8 *)arg0, 0x32) + i * 12) - arg1 + i * 2;
+        buf.unkA = arg1 - 2;
+        buf.unkE = 0;
         {
             s32 t = rem * 12 + *(u8 *)((u8 *)arg0 + 0x3A);
-            *(u8 *)((u8 *)buf + 0x0F) = t;
+            buf.unkF = t;
         }
         w = arg0->unk34.s;
         if (w >= 0xFD) {
-            *(s16 *)((u8 *)buf + 0x08) = 0x100;
-            func_80052460((s32)buf, (s32)arg2, CAST_ALIAS(u16, (u8 *)arg0, 0x1A));
+            buf.unk8 = 0x100;
+            func_80052460((s32)&buf, (s32)arg2, CAST_ALIAS(u16, (u8 *)arg0, 0x1A));
             {
                 s32 t2;
-                *(s16 *)((u8 *)buf + 0x04) = CAST_ALIAS(u16, (u8 *)arg0, 0x30) + *(u16 *)((u8 *)buf + 0x08);
-                *(s16 *)((u8 *)buf + 0x08) = 0x20;
-                *(u8 *)((u8 *)buf + 0x0E) = rem << 5;
+                buf.unk4 = CAST_ALIAS(u16, (u8 *)arg0, 0x30) + (u16)buf.unk8;
+                buf.unk8 = 0x20;
+                buf.unkE = rem << 5;
                 t2 = (CAST_ALIAS(s16, (u8 *)arg0, 0x2E) + 1) * 12 + *(u8 *)((u8 *)arg0 + 0x3A);
-                *(u8 *)((u8 *)buf + 0x0F) = t2;
+                buf.unkF = t2;
             }
             a1c = (s32)arg2;
-            func_80052460((s32)buf, a1c, arg0->unk1A);
+            func_80052460((s32)&buf, a1c, arg0->unk1A);
         } else {
-            *(s16 *)((u8 *)buf + 0x08) = w;
-            func_80052460((s32)buf, (s32)arg2, CAST_ALIAS(u16, (u8 *)arg0, 0x1A));
+            buf.unk8 = w;
+            func_80052460((s32)&buf, (s32)arg2, CAST_ALIAS(u16, (u8 *)arg0, 0x1A));
         }
     }
 }

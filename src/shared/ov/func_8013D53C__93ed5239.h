@@ -40,7 +40,7 @@ void func_8013D53C(void *arg0v) {
     D_8018F9B8 = b2;
     D_8018F9D9 = b2;
 
-    aD8018F9D0_r = ((Rec9 *)D_8017FBA8)[D_8018E780];
+    aD8018F9D0_r = D_8017FBA8[D_8018E780];
     aD8018FA70_r = *(Rec9 *)(&D_8018F9B8 + 0x18);  /* same addr as (*(S9 *)&D_8018F9D0); distinct sym defeats cse, keeps %hi/%lo */
 
     D_8018FA98 = 1;

@@ -2659,7 +2659,7 @@ extern s16 D_80188724;
 extern Blk16 D_80188728;
 extern Blk16 D_80188738;
 extern Blk16 D_80188748;
-extern Blk16 D_800A5E88[3];
+extern Blk16 D_800A5E88;
 extern u8 D_80189ED8[];
 extern u8 D_80189F28[];
 extern u8 *D_801274C8;

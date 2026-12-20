@@ -563,7 +563,7 @@ s32 func_800CFC1C(u16 *param_1)
         return (u16 *)gate;
     }
     __asm__ __volatile__("" : "=r"(cursor) : "0"(cursor));  // !FAKE: launder — NEEDED DIFFERS (P37 S+A t5_md_S1) wall:cse-copy-merge
-    tag = *(u16 *)cursor;
+    tag = *cursor;
     D_800EC69C = 0;
     if (tag != 0xff) {
         mask = -0x8000;
@@ -638,7 +638,7 @@ s32 func_800CFC1C(u16 *param_1)
             }
             cursor = cursor + 8;
             psVar14 = psVar14 + 8;
-            tag = *(u16 *)cursor;
+            tag = *cursor;
         } while (tag != 0xff);
     }
     return (u16 *)uVar16;

@@ -12,7 +12,7 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
         for (i = 0; i < 20; i++) {
             bp = buf;
             func_8012B0B4(bp, rand() % 4096, 64);
-            v = *(s32 *)buf;
+            v = buf[0];
             sp10[0] = arg0->unk4.i.hi.u + v;
             sp10[1] = arg0->unk8.i.hi.u - 0x60;
             sp10[2] = arg0->unkC.i.hi.u + (v >> 16);

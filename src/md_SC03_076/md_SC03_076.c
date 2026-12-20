@@ -808,7 +808,7 @@ s32 func_801F0734(void) {
     extern u8  D_801F9DAE;
     extern u8  D_801F9DAF;
     extern u8 *func_8002AF48(s32);
-    extern void *D_801F9DBC[];
+    extern u8 *D_801F9DBC[];
     extern s32 D_801F9DC0;
     extern s32 D_801F9DC4;
     extern s32 D_801F9DC8;
@@ -894,13 +894,13 @@ s32 func_801F0734(void) {
         }
         for (i = 0; i < 4; i++) {
             if (D_801F9DAC[i] == 1) {
-                ((s32 *)D_801F9DBC)[i] = func_8002AF48(i);
+                D_801F9DBC[i] = func_8002AF48(i);
             } else {
-                ((s32 *)D_801F9DBC)[i] = 0;
+                D_801F9DBC[i] = 0;
             }
         }
-        if (((Blk16_956C *)D_801F9DBC)->a == 0 && ((Blk16_956C *)D_801F9DBC)->b == 0 && ((Blk16_956C *)D_801F9DBC)->c == 0 &&
-            ((Blk16_956C *)D_801F9DBC)->d == 0) {
+        if (D_801F9DBC[0] == 0 && D_801F9DBC[1] == 0 && D_801F9DBC[2] == 0 &&
+            D_801F9DBC[3] == 0) {
             goto reset_state;
         }
         D_8011512C = 1;
@@ -923,7 +923,7 @@ void func_801F0A9C(void) {
     extern u8 D_801F9DAC[];
     extern u8 D_801F9DB0[];
     extern u8 D_801F9DB1;
-    extern s32 D_801F9DBC[];
+    extern u8 *D_801F9DBC[];
     extern s16 D_8011512C;
     extern unsigned short guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
@@ -1079,7 +1079,7 @@ extern char *strcpy(char *, const char *);
 extern u32 guess_IntToBcd_7(s32 a0, s32 a1);
 extern void func_801F14A8(unsigned int val, int n, unsigned short * dst, int flag);
 
-extern void *D_801F9DBC[]; /* status ptr per slot */
+extern u8 *D_801F9DBC[]; /* status ptr per slot */
 extern void *D_801F32BC[]; /* HUD prim ptr array per slot */
 extern char *D_801F31C4[]; /* label strings */
 extern s32 D_801F3450[];   /* level thresholds */
@@ -1100,7 +1100,7 @@ void func_801F0F28(void) {
     u16 *ico;
 
     for (k = 0; k < 4; k++) {
-        p = (u8 *)D_801F9DBC[k];
+        p = D_801F9DBC[k];
         arr = (void **)D_801F32BC[k];
         if (p != NULL) {
             for (i = 0; i < 7; i++) {

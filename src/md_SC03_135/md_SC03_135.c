@@ -792,7 +792,7 @@ s32 func_801E38B4(void)
     extern u8  D_801EAC44[];
     extern u8  D_801EAC4C[];
     extern u8  D_801EAC48[];
-    extern void *D_801EAC58[];
+    extern u8 *D_801EAC58[];
     extern s32 D_801E6448;
 
     s32 ret;
@@ -874,13 +874,13 @@ s32 func_801E38B4(void)
         }
         for (i = 0; i < 4; i++) {
             if (D_801EAC48[i] == 1) {
-                ((s32 *)D_801EAC58)[i] = func_8002AF48(i);
+                D_801EAC58[i] = func_8002AF48(i);
             } else {
-                ((s32 *)D_801EAC58)[i] = 0;
+                D_801EAC58[i] = 0;
             }
         }
-        if (((Blk16_956C *)D_801EAC58)->a == 0 && ((Blk16_956C *)D_801EAC58)->b == 0 && ((Blk16_956C *)D_801EAC58)->c == 0 &&
-            ((Blk16_956C *)D_801EAC58)->d == 0) {
+        if (D_801EAC58[0] == 0 && D_801EAC58[1] == 0 && D_801EAC58[2] == 0 &&
+            D_801EAC58[3] == 0) {
             goto reset_state;
         }
         D_8011512C = 1;
@@ -949,7 +949,7 @@ int func_801E3C1C() {
     extern u16 D_801EAC44[];
     extern u8 D_801EAC4C[];
     extern u8 D_801EAC48[];
-    extern void *D_801EAC58[];
+    extern u8 *D_801EAC58[];
     extern s32 D_801EAC5C;
     extern s32 D_801EAC60;
     extern s32 D_801EAC64;
@@ -1058,7 +1058,7 @@ int func_801E3C1C() {
             *q = 1;
         }
         for (i = 0; i < 4; i++) {
-            ((s32 *)D_801EAC58)[i] = 0;
+            D_801EAC58[i] = 0;
         }
         guess_g_MenuPanel = 1;
         func_801E40A8();
@@ -1074,9 +1074,9 @@ int func_801E3C1C() {
         }
         for (i = 0; i < 4; i++) {
             if (D_801EAC48[i] == 1) {
-                ((s32 *)D_801EAC58)[i] = func_8002AF48(i);
+                D_801EAC58[i] = func_8002AF48(i);
             } else {
-                ((s32 *)D_801EAC58)[i] = 0;
+                D_801EAC58[i] = 0;
             }
         }
         q = &D_8011512C;
@@ -1087,8 +1087,8 @@ int func_801E3C1C() {
             } else {
                 guess_g_MenuPanel = (func_8002AF60() & 3) + 1;
             }
-            if ((((Blk16_956C *)D_801EAC58)->a == 0) && (((Blk16_956C *)D_801EAC58)->b == 0) && (((Blk16_956C *)D_801EAC58)->c == 0) &&
-                (((Blk16_956C *)D_801EAC58)->d == 0)) {
+            if ((D_801EAC58[0] == 0) && (D_801EAC58[1] == 0) && (D_801EAC58[2] == 0) &&
+                (D_801EAC58[3] == 0)) {
                 D_801150D4 = 0;
                 guess_g_MenuPanel = 1;
             }
@@ -1109,7 +1109,7 @@ extern char *strcpy(char *, const char *);
 extern u32 guess_IntToBcd_4(s32 a0, s32 a1);
 extern void func_801E4628(val, n, dst, flag);
 
-extern void *D_801EAC58[]; /* status ptr per slot */
+extern u8 *D_801EAC58[]; /* status ptr per slot */
 extern void *D_801E6424[]; /* HUD prim ptr array per slot */
 extern char *D_801E632C[]; /* label strings */
 extern s32 D_801E65B8[];   /* level thresholds */
@@ -1130,7 +1130,7 @@ void func_801E40A8(void) {
     u16 *ico;
 
     for (k = 0; k < 4; k++) {
-        p = (u8 *)D_801EAC58[k];
+        p = D_801EAC58[k];
         arr = (void **)D_801E6424[k];
         if (p != NULL) {
             for (i = 0; i < 7; i++) {

@@ -12,7 +12,7 @@ void SHARED_FN(s32 a0) {
             q = func_80132EF4(a0, 0x22);
             if (q != 0) {
                 func_8012B0B4(buf, rand() % 4096, rand() % 64);
-                v = *(s32 *)buf;
+                v = buf[0];
                 ((Unkstruct_8011DB30 *)q)->unk4.i.hi.u += v;
                 ((Unkstruct_8011DB30 *)q)->unk8.i.hi.u -= 0x60;
                 ((Unkstruct_8011DB30 *)q)->unkC.i.hi.u += v >> 16;

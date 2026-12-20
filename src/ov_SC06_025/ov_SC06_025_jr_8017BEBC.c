@@ -2739,7 +2739,7 @@ extern s16 D_80188724;
 extern Blk16 D_80188728;
 extern Blk16 D_80188738;
 extern Blk16 D_80188748;
-extern Blk16 D_800A5E88[3];
+extern Blk16 D_800A5E88;
 
 extern u8 D_80189ED8[];
 extern u8 D_80189F28[];
@@ -2753,7 +2753,7 @@ void func_8017CDE4(void)
 
     func_8002850C(D_80188720, D_80188722, D_80188724);
 
-    s0 = (u8 *)D_800A5E88;
+    s0 = (u8 *)&D_800A5E88;
 
     *(Blk16 *)s0 = D_80188728;
     guess_SetFlatLightOrDefault(0, s0);
