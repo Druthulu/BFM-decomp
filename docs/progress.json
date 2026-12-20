@@ -110,20 +110,20 @@
    "check_casts": {
     "census": ".run/P37/census/residue_census.json",
     "date": "2026-12-20",
-    "head": "ae7f89d479",
-    "gate_line": "check-casts: raw P=105235 I=45587 X=10276 M=3757 (uncovered P=0 I=0 X=0 M=0); macros CAST_ALIAS=4071 CAST_SIGN=12201 CAST_WIDTH=11025 CAST_MISALIGNED=1989 CAST_NONSTRUCT=631 LOBU=8 LOH=5 HIH=44 LOHU=273 HIHU=29 LOW=64 LOWU=603 RET_AS=1502 KR_AS=2247 (unbacked 0); lying=0 (ledgered 0)",
+    "head": "47e8ad1d83",
+    "gate_line": "check-casts: raw P=104968 I=45548 X=10276 M=3748 (uncovered P=0 I=0 X=0 M=0); macros CAST_ALIAS=4076 CAST_SIGN=12199 CAST_WIDTH=11024 CAST_MISALIGNED=1989 CAST_NONSTRUCT=631 LOBU=8 LOH=5 HIH=44 LOHU=273 HIHU=29 LOW=64 LOWU=603 RET_AS=1502 KR_AS=2247 (unbacked 0); lying=0 (ledgered 0)",
     "what": "type_census --check-casts --residue: raw dereference sites per form, split into covered (a rung-S RESIDUAL(<cause>) ledger entry) and uncovered; reinterpret-macro sites KEPT (backed by a rung-S KEPT entry) and unbacked; lying declarations ledgered",
     "raw": {
-     "P": 105235,
-     "I": 45587,
+     "P": 104968,
+     "I": 45548,
      "X": 10276,
-     "M": 3757
+     "M": 3748
     },
     "covered": {
-     "P": 105235,
-     "I": 45587,
+     "P": 104968,
+     "I": 45548,
      "X": 10276,
-     "M": 3757
+     "M": 3748
     },
     "uncovered": {
      "P": 0,
@@ -131,7 +131,7 @@
      "X": 0,
      "M": 0
     },
-    "macro_sites": 34692,
+    "macro_sites": 34694,
     "macro_unbacked": 0,
     "lying": 0,
     "lying_ledgered": 0
