@@ -1115,7 +1115,7 @@ extern s32 func_80149228(Unkstruct_80126B58 *a0);
 extern void func_8014A59C(Unkstruct_80126B58 *a0);
 extern void func_8016F14C(void *a0);
 extern void func_80154418(void *a0);
-extern void func_80154BE4(s32 a0);
+extern void func_80154BE4(Unkstruct_80126B58 *a0);
 extern void func_80165694(s32 arg0);
 extern void func_801654A8(s32 a0);
 extern void func_8014A680(Unkstruct_80126B58 *a0);
@@ -3163,14 +3163,14 @@ extern M2C_UNK D_801847F4;
 extern M2C_UNK D_801847F8;
 extern void func_8016BFA8(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3);
 
-    void func_8016BCC0(void *arg0) {
+    void func_8016BCC0(Unkstruct_8011D030 *arg0) {
         u16 temp_a2;
         u16 temp_v0;
         void *temp_s0;
-        temp_s0 = ((Unkstruct_8011D030 *)arg0)->unk20.s;
+        temp_s0 = arg0->unk20.s;
         guess_UpdateAttachedPos((s32)arg0);
-        temp_a2 = ((Unkstruct_8011D030 *)arg0)->unk10.i.lo.u + 0x60;
-        ((Unkstruct_8011D030 *)arg0)->unk10.i.lo.u = temp_a2;
+        temp_a2 = arg0->unk10.i.lo.u + 0x60;
+        arg0->unk10.i.lo.u = temp_a2;
         temp_v0 = ((Unkstruct_800B5BD8 *)temp_s0)->head.unk18.w.unk1A.u + temp_a2;
         ((Unkstruct_800B5BD8 *)temp_s0)->head.unk18.w.unk1A.u = temp_v0;
         ((Unkstruct_800B5BD8 *)temp_s0)->head.unk18.w.unk18.u = temp_v0;
@@ -3179,8 +3179,8 @@ extern void func_8016BFA8(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3);
         if ((s16) ((Unkstruct_800B5BD8 *)temp_s0)->head.unk18.w.unk1A.u >= 0x1001) {
             ((Unkstruct_800B5BD8 *)temp_s0)->head.unk18.w.unk18.u = 0x1000U;
             ((Unkstruct_800B5BD8 *)temp_s0)->head.unk18.w.unk1A.u = 0x1000U;
-            guess_SetWaitTimer_2(arg0, ((Unkstruct_8011D030 *)arg0)->unk30.val.s);
-            ((Unkstruct_8011D030 *)arg0)->unk2.u = (u16) (((Unkstruct_8011D030 *)arg0)->unk2.u + 1);
+            guess_SetWaitTimer_2(arg0, arg0->unk30.val.s);
+            arg0->unk2.u = (u16) (arg0->unk2.u + 1);
         }
     }
 
