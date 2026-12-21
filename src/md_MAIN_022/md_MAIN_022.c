@@ -328,7 +328,7 @@ void func_800CB4F4(int param_1)
 
 #include "common.h"
 
-extern void *func_800D2294(s32 a0, s32 a1);
+extern void *func_800D2294(s32 a0, void *a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_FreeSmallObject(u8 *a0);
@@ -339,7 +339,7 @@ void func_800CB550(Unkstruct_80126B58 *a0) {
     void *ptr;
 
     base = &D_800CBCCC;
-    ptr = func_800D2294((s32)a0, (s32)base);
+    ptr = func_800D2294((s32)a0, base);
     CAST_SIGN(void *, (s32)a0, 0x20) = ptr;
     if (ptr != NULL) {
         guess_BuildCircle12Points(base, 0x20);

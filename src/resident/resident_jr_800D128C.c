@@ -1255,9 +1255,9 @@ u8 *func_800D222C(s32 arg0, s32 arg1, s32 arg2) {
 // `bnez s0,.L22C0` with the `return 0` (v0=0) in the j delay slot of the false path,
 // and the call arm inlined after (a1=s1 in the jal delay, v0=s0 the return move).
 extern void *func_801465C0(void) __asm__("func_801465C0");  /* the slot overlay's guess_AllocSpriteObject; resident keeps the placeholder (T9 B1: symbols.resident.txt is stacked by every overlay) */
-extern void guess_InitObjectKind6(void *arg0, s32 arg1);
+extern void guess_InitObjectKind6(void *arg0, void *arg1);
 
-void *func_800D2294(s32 arg0, s32 arg1) {
+void *func_800D2294(s32 arg0, void *arg1) {
     void *p = KR_AS(void *, func_801465C0)(arg0);
     if (p) {
         guess_InitObjectKind6(p, arg1);

@@ -604,7 +604,7 @@ void func_800CDA44(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void *func_800D2294(s32 a0, s32 a1);
+extern void *func_800D2294(s32 a0, void *a1);
 extern void guess_BuildCircle12Points(void *a0, u16 a1);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_FreeSmallObject(void *a0);
@@ -614,18 +614,18 @@ void func_800CDA80(int param_1)
 {
     extern Poly12Obj D_800CEBF4[];
     void *ptr;
-    s32 base;
+    Poly12Obj *base;
     s32 r;
 
-    base = (int)((unsigned char *)D_800CEBF4) + ((Unkstruct_80126B58 *)param_1)->unk2C * 0x40;
+    base = &D_800CEBF4[((Unkstruct_80126B58 *)param_1)->unk2C];
     ptr = func_800D2294(param_1, base);
     ((Unkstruct_80126B58 *)param_1)->unk20.m = ptr;
     if (ptr != 0) {
         r = rand();
         guess_BuildCircle12Points(base, (r & 0x1F) | 0x20);
         *(u32 *)((int)ptr + 4) |= 0x50000000;
-        *(s32 *)base = ((r & 0x3F) + 0x40) << 16;
-        *(s32 *)(base + 4) = 0;
+        LOW(base->c0) = ((r & 0x3F) + 0x40) << 16;
+        LOW(base->c1) = 0;
         guess_SetWaitTimer_2((s32 *)param_1, 4);
         ((Unkstruct_80126B58 *)param_1)->unk2.u += 1;
     } else {
