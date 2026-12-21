@@ -2870,7 +2870,7 @@ extern void func_80016638(void *a0, s32 a1, s32 a2);
 void func_80016224(s32 a0, s32 a1)
 {
     extern OtPair_800A651C D_800A651C[];
-    extern struct { s32 a; s32 b[4]; } guess_g_FrontOrderingTablesOrg[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
+    extern struct { u32 *a; s32 b[4]; } guess_g_FrontOrderingTablesOrg[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
     extern u8 guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
 
     void *p;
@@ -2916,9 +2916,9 @@ void func_80016224(s32 a0, s32 a1)
         register u32 pv __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
         u32 *ot;
         pv = *(u32 *)p;
-        *(u32 *)p = (pv & 0xFF000000) | (*(u32 *)guess_g_FrontOrderingTablesOrg[guess_g_DoubleBufferIndex].a & m24);
+        *(u32 *)p = (pv & 0xFF000000) | (*guess_g_FrontOrderingTablesOrg[guess_g_DoubleBufferIndex].a & m24);
         __asm__ __volatile__("" : "=r"(pv));  // !FAKE: launder out-only — NEEDED DIFFERS (P36 rung B tus9) wall:sched-load-delay-fill
-        ot = (u32 *)guess_g_FrontOrderingTablesOrg[guess_g_DoubleBufferIndex].a;
+        ot = guess_g_FrontOrderingTablesOrg[guess_g_DoubleBufferIndex].a;
         *ot = (*ot & 0xFF000000) | ((u32)p & m24);
         func_80016638(&guess_g_FrontOrderingTables[guess_g_DoubleBufferIndex * 20], 0, 2);
     }

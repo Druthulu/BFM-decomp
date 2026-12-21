@@ -2917,7 +2917,7 @@ extern s32 func_80010A08(s32 a0);
 extern u16 GetTPage(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_8005A600(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern s32 AddPrim(s32 a0, void *a1);
-extern s32 D_800A651C;
+extern OtPair_800A651C D_800A651C[];
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 /* $v0 at exit: result of func_80010A08 or result of AddPrim; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x14C, ov_SC06_030 objdump */
@@ -2927,7 +2927,7 @@ s32 func_8017DE08(s32 a0)
     s32 ot;
     s32 tp;
 
-    ot = *(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14));
+    ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a;
 
     p = (u8 *)func_80010A08(0x30);
     if (p != 0) {

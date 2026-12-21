@@ -17,7 +17,7 @@ extern u8 D_801E828E;
 extern u8 D_801E829E;
 extern u8 D_801E82AC;
 extern u8 D_801DD528;
-extern M2C_UNK D_8018AF28;
+extern s32 D_8018AF28[];
 extern s32 D_801270C8;
 void func_80186764(s32 param_1)
 {
@@ -48,9 +48,9 @@ void func_80186764(s32 param_1)
     s0 = ((s32 (*)(void))guess_AllocModelObject)();
     *(s32 *)(param_1 + 0xCC) = s0;
     ((void (*)(s32, void *))guess_InitModelObject)(s0, &D_801DD528);
-    *(s32 *)(s0 + 0x20) = (*(s32 *)&D_8018AF28);
+    *(s32 *)(s0 + 0x20) = D_8018AF28[0];
     func_8001D0E8(s0, 0xDC, 0x98);
-    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, &(*(s32 *)&D_8018AF28));
+    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, D_8018AF28);
     *(s16 *)(param_1 + 2) = 1;
     *(u16 *)(param_1 + 0xFC) = 0x10;
     *(s32 *)(param_1 + 0xDC) = D_801270C8;

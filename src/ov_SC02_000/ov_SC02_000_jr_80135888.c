@@ -245,7 +245,7 @@ extern u16 D_801270C0;
 extern void func_8012A988(Unkstruct_801202A0 *a0);
 extern void func_8012A908(void);
 extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
-extern M2C_UNK D_8018AF28;
+extern s32 D_8018AF28[];
 extern void func_8012ACA0(void *arg0);
 extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);

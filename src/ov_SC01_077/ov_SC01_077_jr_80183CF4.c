@@ -4389,7 +4389,7 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern s32 AddPrim(s32, void *);
 extern void func_8012E28C(s32 arg0, s32 arg1);
 extern u32 D_801D55F4[];
-extern s32 D_800A651C;
+extern OtPair_800A651C D_800A651C[];
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_80185BA4(void* p)
@@ -4440,7 +4440,7 @@ void func_80185BA4(void* p)
         RotTransPers((s32)&v[1], (s32)(prim + 4), &sp40, &sp44);
         RotTransPers((s32)&v[2], (s32)(prim + 6), &sp40, &sp44);
         RotTransPers((s32)&v[3], (s32)(prim + 8), &sp40, &sp44);
-        AddPrim(*(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + r * 4, prim);
+        AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex].a + r * 4, prim);
         func_8012E28C(r, 1);
         i++;
         ang = ang + 0x2AA;

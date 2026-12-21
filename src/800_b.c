@@ -142,7 +142,7 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
             switch (D_800760C4) {
             case 0:
                 D_8007609C[D_800760B0 >> 4].stat = 8;
-                D_8007609C[D_800760B0 >> 4].val = func_8002C320();
+                D_8007609C[D_800760B0 >> 4].val.w = func_8002C320();
                 goto close;
             case 1:
                 func_800603BC();
@@ -257,7 +257,7 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
             switch (D_800760C4) {
             case 0:
                 D_8007609C[D_800760B0 >> 4].stat = 8;
-                D_8007609C[D_800760B0 >> 4].val = 0;
+                D_8007609C[D_800760B0 >> 4].val.w = 0;
                 func_800603BC();
                 D_800760AC = 7;
                 break;
@@ -336,7 +336,7 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
             if ((sum & 0xFFFF) != D_800760C0) {
                 D_8007609C[D_800760B0 >> 4].stat = 8;
                 ret = 2;
-                D_8007609C[D_800760B0 >> 4].val = func_8002C320();
+                D_8007609C[D_800760B0 >> 4].val.w = func_8002C320();
                 D_800760AC = 0;
                 break;
             }
@@ -386,7 +386,7 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
                 ret = 2;
             }
             D_8007609C[D_800760B0 >> 4].stat = 8;
-            D_8007609C[D_800760B0 >> 4].val = func_8002C320();
+            D_8007609C[D_800760B0 >> 4].val.w = func_8002C320();
             D_800760AC = 0;
             break;
           }
@@ -549,17 +549,17 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
                 }
                 func_8005FFB4(port);
                 D_8007609C[D_800760B0 >> 4].stat = 1;
-                D_8007609C[D_800760B0 >> 4].val = 0;
+                D_8007609C[D_800760B0 >> 4].val.w = 0;
                 break;
               }
             case 3:
                 func_8005FFB4(D_800760B0);
                 D_8007609C[D_800760B0 >> 4].stat = 1;
-                D_8007609C[D_800760B0 >> 4].val = 0;
+                D_8007609C[D_800760B0 >> 4].val.w = 0;
                 break;
             default:
                 D_8007609C[D_800760B0 >> 4].stat = 2;
-                D_8007609C[D_800760B0 >> 4].val = 0;
+                D_8007609C[D_800760B0 >> 4].val.w = 0;
                 break;
             }
             break;
@@ -632,10 +632,10 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
     }
     out[0] = 0;
     out[1] = D_8007609C[0].stat;
-    out[4] = D_8007609C[0].val;
-    out[5] = D_8007609C[0].val >> 8;
-    out[6] = *(u16 *)((u8 *)D_8007609C + 6);
-    out[7] = ((u8 *)D_8007609C)[7];
+    out[4] = D_8007609C[0].val.w;
+    out[5] = D_8007609C[0].val.w >> 8;
+    out[6] = D_8007609C[0].val.h[1];
+    out[7] = D_8007609C[0].val.b[3];
     return ret;
 }
 

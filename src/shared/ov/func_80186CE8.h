@@ -7,7 +7,7 @@ extern void func_8001D0E8(s32 arg0, s32 arg1, s32 arg2);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern s16 D_801E0294[];
-extern M2C_UNK D_8018AF28;
+extern s32 D_8018AF28[];
 extern u8 D_8018F39C[];
 void func_80186CE8(s32 a0) {
     s32 v0;
@@ -23,7 +23,7 @@ void func_80186CE8(s32 a0) {
     v1 = (s32)D_8018F39C;
     *(s32 *)(a0 + 0x58) = v1;
     *(u16 *)(a0 + 0x5C) = (u16)((*(u16 *)(a0 + 0x5C)) | 0xC00);
-    guess_StartActorSequence(a0, &(*(s32 *)&D_8018AF28));
+    guess_StartActorSequence(a0, D_8018AF28);
     func_8012B200((u8 *)a0);
     v0 = *(u16 *)(a0 + 0x2);
     v0 = v0 + 1;

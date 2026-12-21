@@ -2788,7 +2788,7 @@ extern void func_80180120(s32 a0);
 extern s32 D_801EC44C;
 extern s32 func_801802B8(void);
 extern s32 func_801802F4(s32 a0);
-extern s32  D_800A651C;
+extern OtPair_800A651C D_800A651C[];
 extern u8   guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern u8   D_8018F958[];
 extern u32  D_8018FF24[];
@@ -2994,7 +2994,7 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 
 /* ---- new decls (canonical forms from src/shared/engine_core.h) ---- */
-extern s32  D_800A651C;
+extern OtPair_800A651C D_800A651C[];
 extern u8   guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern u8   D_8018F968[];
 extern u32  D_801902C8[];
@@ -3076,7 +3076,7 @@ void func_80183E04(void *a0)
         d = ((D_80126950 + 0x1F4) * 24) / ret;
         x = o.sxy[0];
         y = o.sxy[1];
-        ot = *(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + ret;
+        ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret;
         e = (d * 179) >> 8;
 
         xs[2] = x;

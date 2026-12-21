@@ -4864,7 +4864,7 @@ extern s32 AddPrim(s32, void *);
 extern s32 func_80010A08(s32);
 extern s32 GetClut(s32, s32);
 extern u16 GetTPage(s32, s32, s32, s32);
-extern s32 D_800A651C;
+extern OtPair_800A651C D_800A651C[];
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 D_801C8C60;
 
@@ -4928,7 +4928,7 @@ void func_8017E830(s32 a0)
         *(s16 *)(p + 0x20) = x_hi;
         *(s16 *)(p + 0x22) = y_hi;
 
-        AddPrim(*(s32 *)((u8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + 4, p);
+        AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex].a + 4, p);
     }
 }
 
@@ -5024,7 +5024,7 @@ extern s32 AddPrim(s32, void *);
 extern s32 func_80010A08(s32);
 extern s32 GetClut(s32, s32);
 extern u16 GetTPage(s32, s32, s32, s32);
-extern s32 D_800A651C;
+extern OtPair_800A651C D_800A651C[];
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_8017EB78(void *arg0)
@@ -5076,7 +5076,7 @@ void func_8017EB78(void *arg0)
     *(s16 *)(p + 0x20) = ((Unkstruct_8017EB78 *)s)->unkC;
     *(s16 *)(p + 0x22) = ((Unkstruct_8017EB78 *)s)->unkE;
 
-    AddPrim(*(s32 *)((u8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + 4, p);
+    AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex].a + 4, p);
 }
 
 

@@ -678,7 +678,7 @@ extern void func_8012AAAC(void *arg0);
 
 
 extern void func_8012AAAC(void *arg0);
-extern M2C_UNK D_8018AF28;
+extern s32 D_8018AF28[];
 
 void func_8012ACA0(void *arg0) {
     M2C_FIELD(arg0, M2C_UNK **, 0x90) = &D_8018AF28;

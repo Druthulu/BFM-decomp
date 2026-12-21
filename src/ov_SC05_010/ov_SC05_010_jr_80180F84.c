@@ -3044,7 +3044,7 @@ extern u8 D_801928B0[];
 extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern s16 D_80192870;
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s32 D_800A651C;
+extern OtPair_800A651C D_800A651C[];
 extern s32 D_80126950;
 extern u32 D_80192874[];
 extern u8 D_801928A0[];
@@ -3100,7 +3100,7 @@ void func_80181670(void *a0)
     ret = RotTransPers((s32)sv, (s32)o.sxy, &o.pz, &o.flag);
     if ((ret > 0) && (o.flag >= 0)) {
         sc = D_80192870;
-        ot = *(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + ret * 4;
+        ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret * 4;
         CAST_SIGN(u16, (s32)a0, 0xDE) += 0x100;
         e = (rsin(((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.i.hi.s) * 3 / 8) - 0x800;
         if (e < 0) {

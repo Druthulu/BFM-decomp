@@ -163,7 +163,7 @@ extern s32 D_800A466C;
 extern s32 D_800A4684;
 extern s32 D_800A469C;
 
-extern s32 D_800A64B0;
+extern Timer_800A64B0 D_800A64B0[8];
 extern u8  D_800A4650[];
 extern s16 D_800A4644[];
 extern s16 D_800A4642[];
@@ -504,7 +504,7 @@ void func_8002CFE4(void) {
 extern u8 D_800A46BA;
 extern void func_8002D29C(void);
 
-extern s32 D_800A64B0;
+extern Timer_800A64B0 D_800A64B0[8];
 
 extern u8 D_8006A980;
 extern void func_8002DF80(void);
@@ -522,17 +522,17 @@ extern u16 D_800A4E74;
 extern s16 D_800A4E78;
 
 void func_8002D034(void) {
-    s32 *ptr;
+    Timer_800A64B0 *ptr;
     s32 i;
 
     if (D_800A46BA) {
         func_8002D29C();
     }
 
-    ptr = &D_800A64B0;
-    for (i = 0; i < 8; i++, ptr = (s32 *)((u8 *)ptr + 0xC)) {
-        if (ptr[0] != 0 && --ptr[0] == 0) {
-            void (*func)(void *) = (void (*)(void *))ptr[2];
+    ptr = D_800A64B0;
+    for (i = 0; i < 8; i++, ptr++) {
+        if (ptr->count != 0 && --ptr->count == 0) {
+            void (*func)(void *) = ptr->fn;
             func(ptr);
         }
     }
@@ -869,7 +869,7 @@ void func_8002D6D8(u32 a0) {
 void func_8002D7F4(void) {
 }
 
-extern s32 D_800A4E7C;
+extern s32 *D_800A4E7C;
 void func_8002D7FC(s32 arg0) {
     D_800A4E7C = arg0;
 }
@@ -988,7 +988,7 @@ extern u16 D_80068B66[][8];
 extern H2  D_80065438[];
 extern s32 D_800652F0[];
 extern s32 D_800760E0;
-extern s32 D_800A4E7C;
+extern s32 *D_800A4E7C;
 extern s16 D_800A4E84;
 extern s16 D_800A4E86;
 extern s16 D_800A4E8A;
@@ -1032,13 +1032,13 @@ void func_8002D904(s32 arg0) {
     if (id == 0x18E) {
         p = D_800760E0;
     } else if (D_80068B62[i][0] != 0) {
-        t = *(s32 *)(D_800A4E7C + D_80068B62[i][0] * 4);
+        t = D_800A4E7C[D_80068B62[i][0]];
         if (t == 0) {
             return;
         }
-        p = D_800A4E7C + t + 4;
+        p = (u8 *)D_800A4E7C + t + 4;
     } else {
-        p = D_800A4E7C + 0x10;
+        p = (u8 *)(D_800A4E7C + 4);
     }
 
     pa2 = &D_800A4EA2;
@@ -2100,7 +2100,7 @@ void func_8002F064(s32 a0, s32 a1) {
     }
 }
 
-extern s32 D_800A64B0;
+extern Timer_800A64B0 D_800A64B0[8];
 
 void func_8002F0D0(void) {
     s32 i = 0x54;
@@ -2111,19 +2111,19 @@ void func_8002F0D0(void) {
 }
 
 
-extern s32 D_800A64B0;
+extern Timer_800A64B0 D_800A64B0[8];
 
 void *func_8002F0F4(void) {
-    s32 *ptr = (s32 *)&D_800A64B0;
+    Timer_800A64B0 *ptr = D_800A64B0;
     s32 i = 0;
 
     while (i < 8) {
-        s32 val = *ptr;
+        s32 val = ptr->count;
         if (val == 0) {
             return (void *)ptr;
         }
         i++;
-        ptr = (s32 *)((s32)ptr + 0xC);
+        ptr++;
     }
 
     return 0;
@@ -6441,7 +6441,7 @@ s32 func_80034314(u32 arg0, u8 *p, u32 arg2) {
         if (D_800A4EF0 != b1) {
             return 0;
         }
-        rec = *(Rec12_800_b_2 **)((u8 *)D_800A4EE8 + 0x18) + p[3];
+        rec = D_800A4EE8->unk18 + p[3];
     }
 
     idx = func_800348A8(arg0);

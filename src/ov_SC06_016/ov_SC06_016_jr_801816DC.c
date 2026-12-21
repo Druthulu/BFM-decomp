@@ -4118,7 +4118,7 @@ extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
-extern s32  D_800A651C;
+extern OtPair_800A651C D_800A651C[];
 extern u8   guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern u8   D_8019A49C[];
 extern u32  D_8019A4A4[];
@@ -4183,7 +4183,7 @@ void func_801830B4(void *a0)
         d = ((D_80126950 + 0x1F4) * 48) / ret;
         x = o.sxy[0];
         y = o.sxy[1];
-        ot = *(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + ret;
+        ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret;
         e = (d * 179) >> 8;
 
         xs[2] = x;

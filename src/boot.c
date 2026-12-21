@@ -185,12 +185,12 @@ extern s16 D_800C7C74;
 extern s32 D_800A5E60;
 extern u8  D_8007BA70[];
 extern u8  D_800A4F48[];
-extern s32 D_800A651C;
+extern OtPair_800A651C D_800A651C[];
 extern u8  D_800A6528[];
 extern u8  D_800A6610[];
 extern u8  D_800AA60C[];
-extern s32 guess_g_FrontOrderingTablesOrg; // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
-extern s32 D_800AE7C8;
+extern OtPair_800A651C guess_g_FrontOrderingTablesOrg[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
+extern s32 D_800AE7C8[][5];
 extern u8  D_800BA0D8[];
 extern u8  D_800BA0E4[];
 
@@ -313,16 +313,16 @@ void main(void) {
                 (((Unkstruct_8012956C *)p)->unkA3A8)++;
                 ((Unkstruct_8012956C *)p)->unkA3AC += ((Unkstruct_8012956C *)p)->unkA3A8;
 
-                *(s32 *)((u8 *)&D_800A651C + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) =
+                D_800A651C[((Unkstruct_8012956C *)p)->unkA3D2].a =
                     (s32)(D_800A6610 + ((Unkstruct_8012956C *)p)->unkA3D2 * 16384);
                 *(s32 *)(D_800A6528 + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) =
                     ((Unkstruct_8012956C *)p)->unkA3D2 * 16384 + (s32)D_800AA60C;
-                func_80059BFC(*(s32 *)((u8 *)&D_800A651C + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)), 0x1000);
-                *(s32 *)((u8 *)&guess_g_FrontOrderingTablesOrg + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) =
+                func_80059BFC(D_800A651C[((Unkstruct_8012956C *)p)->unkA3D2].a, 0x1000);
+                guess_g_FrontOrderingTablesOrg[((Unkstruct_8012956C *)p)->unkA3D2].a =
                     (s32)(D_800BA0D8 + ((Unkstruct_8012956C *)p)->unkA3D2 * 16);
-                *(s32 *)((u8 *)&D_800AE7C8 + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) =
+                D_800AE7C8[((Unkstruct_8012956C *)p)->unkA3D2][0] =
                     ((Unkstruct_8012956C *)p)->unkA3D2 * 16 + (s32)D_800BA0E4;
-                func_80059BFC(*(s32 *)((u8 *)&guess_g_FrontOrderingTablesOrg + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)), 4);
+                func_80059BFC(guess_g_FrontOrderingTablesOrg[((Unkstruct_8012956C *)p)->unkA3D2].a, 4);
                 GameModeDispatch();
 
                 __asm__ __volatile__(  // !FAKE: instruction lui — REFUSED instruction `lui` has no C spelling in the table (P36 rung B tus9) wall:no-c-spelling
@@ -349,11 +349,11 @@ void main(void) {
                     "addiu $sp, $sp, 4\n"
                     "lw    $sp, 0($sp)\n" : : : "memory");
             } else {
-                *(s32 *)((u8 *)&guess_g_FrontOrderingTablesOrg + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) =
+                guess_g_FrontOrderingTablesOrg[((Unkstruct_8012956C *)p)->unkA3D2].a =
                     (s32)(D_800BA0D8 + ((Unkstruct_8012956C *)p)->unkA3D2 * 16);
-                *(s32 *)((u8 *)&D_800AE7C8 + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) =
+                D_800AE7C8[((Unkstruct_8012956C *)p)->unkA3D2][0] =
                     ((Unkstruct_8012956C *)p)->unkA3D2 * 16 + (s32)D_800BA0E4;
-                func_80059BFC(*(s32 *)((u8 *)&guess_g_FrontOrderingTablesOrg + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)), 4);
+                func_80059BFC(guess_g_FrontOrderingTablesOrg[((Unkstruct_8012956C *)p)->unkA3D2].a, 4);
 
                 __asm__ __volatile__(  // !FAKE: instruction lui — REFUSED instruction `lui` has no C spelling in the table (P36 rung B tus9) wall:no-c-spelling
                     "lui   $a2, 0x1f80\n"
@@ -380,10 +380,10 @@ void main(void) {
             func_80059FC0(&p[((Unkstruct_8012956C *)p)->unk188 * 20 + 0x14C]);
             func_80059D68(&p[((Unkstruct_8012956C *)p)->unk18A * 92 + 0x38]);
 
-            CatPrim(*(s32 *)((u8 *)&D_800A651C + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) + 0x3FF0,
-                    *(s32 *)((u8 *)&D_800A651C + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) + D_80074778 * 4);
-            func_80059CF4(*(s32 *)((u8 *)&D_800A651C + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) + 0x3FFC);
-            func_80059CF4(*(s32 *)((u8 *)&guess_g_FrontOrderingTablesOrg + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) + 0xC);
+            CatPrim(D_800A651C[((Unkstruct_8012956C *)p)->unkA3D2].a + 0x3FF0,
+                    D_800A651C[((Unkstruct_8012956C *)p)->unkA3D2].a + D_80074778 * 4);
+            func_80059CF4(D_800A651C[((Unkstruct_8012956C *)p)->unkA3D2].a + 0x3FFC);
+            func_80059CF4(guess_g_FrontOrderingTablesOrg[((Unkstruct_8012956C *)p)->unkA3D2].a + 0xC);
             func_8003500C();
             func_8002D034();
             func_8001AF34();

@@ -5539,7 +5539,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern u8 D_801E14AC;
 extern u8 D_801E10B4;
-extern M2C_UNK D_8018AF28;
+extern s32 D_8018AF28[];
 
 void func_80187118(s32 param_1) {
     s32 v0;
@@ -5557,7 +5557,7 @@ void func_80187118(s32 param_1) {
     }
     ((void (*)(s32, void *))guess_InitModelObject)(v0, a1);
     func_8001D0E8(((Unkstruct_801202A0 *)param_1)->unk20.p, 0x140, 0xF0);
-    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, &(*(u8 *)&D_8018AF28));
+    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, D_8018AF28);
     func_8012B200((u8 *)param_1);
     ((Unkstruct_801202A0 *)param_1)->unk2.s = CAST_SIGN(u16, param_1, 2) + 1;
 }
@@ -5829,7 +5829,7 @@ extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void func_8001D0E8(s32 a0, s32 a1, s32 a2);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8012B21C(Unkstruct_801202A0 *a0);
-extern M2C_UNK D_8018AF28;
+extern s32 D_8018AF28[];
 extern s32 D_801E1714[];
 extern s32 D_801E1944[];
 extern s32 D_801E1B94[];
@@ -5858,7 +5858,7 @@ void func_80187988(s32 param_1) {
     }
     ((void (*)(s32, void *))guess_InitModelObject)(((Unkstruct_801202A0 *)param_1)->unk20.p, a1);
     func_8001D0E8(((Unkstruct_801202A0 *)param_1)->unk20.p, 0x140, 0xF0);
-    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, &(*(u8 *)&D_8018AF28));
+    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, D_8018AF28);
     func_8012B21C((void *)param_1);
     r = rand();
     nudge = r << 4;

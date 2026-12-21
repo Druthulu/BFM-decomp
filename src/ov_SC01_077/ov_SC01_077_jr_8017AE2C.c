@@ -5388,7 +5388,7 @@ extern s32 AddPrim(s32 a0, void *a1);
 
 extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s32 D_800A651C;
+extern OtPair_800A651C D_800A651C[];
 extern s32 D_80126950;
 extern u8 D_8018A9E0[];
 extern u8 D_8018AA0C[];
@@ -5434,7 +5434,7 @@ void func_8017FD14(void *a0)
     vin[2] = ((Unkstruct_801202A0 *)av)->unkC.i.hi.s;
     ret = RotTransPers((s32)vin, (s32)o.sxy, &o.p, &o.flag);
     if ((ret > 0) && (o.flag >= 0)) {
-        ot = *(s32 *)((s8 *)&D_800A651C + (u16)guess_g_DoubleBufferIndex * 0x14) + ret * 4;
+        ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret * 4;
         d = func_8017F7E8((s32)av);
         d = d * (D_80126950 + 0x1F4) / (ret * 4);
 

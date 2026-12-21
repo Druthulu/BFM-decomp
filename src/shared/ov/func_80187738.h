@@ -9,7 +9,7 @@ extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern u8 D_801E0CBC;
 extern u8 D_801E087C;
 extern u8 D_801E0B5C;
-extern M2C_UNK D_8018AF28;
+extern s32 D_8018AF28[];
 extern u16 D_800B99DC;
 void func_80187738(s32 param_1) {
     s32 v0;

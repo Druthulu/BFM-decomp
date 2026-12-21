@@ -3906,7 +3906,7 @@ extern s32 func_8017ED4C(void);
 
 extern s32 D_80126950;
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s32 D_800A651C;
+extern OtPair_800A651C D_800A651C[];
 
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern void SetRotMatrix(void *a0);
@@ -4003,7 +4003,7 @@ void func_8017ED54(param_1)
 
     {
         register s32 t1 __asm__("$9") =  // !FAKE: pin $9 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:loop-iv
-            *(s32 *)((s8 *)&D_800A651C + (u16)guess_g_DoubleBufferIndex * 0x14);
+            D_800A651C[(u16)guess_g_DoubleBufferIndex].a;
         s6 = t1 + zcount;
     }
 

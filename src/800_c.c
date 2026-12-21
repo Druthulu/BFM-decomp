@@ -35,7 +35,7 @@
  * will compile.
  */
 
-extern s32 D_8006A69C;
+extern Rec48_8006A69C D_8006A69C[];
 extern u8  D_8006A6A0[][0x48];
 extern s32 D_8006AEE8;
 extern u8  D_8006AEEC;
@@ -176,7 +176,7 @@ s32 func_80035270(Unkstruct_80034DFC *arg0) {
             D_800A4698 == 0 && D_800A4688 == 0x2B) {
             goto Lvol;
         }
-        rec = (u8 *)*(s32 *)((u8 *)&D_8006A69C + hi * 0x48);
+        rec = D_8006A69C[hi].unk0;
         rec2 = (u8 *)(((s32)h << 6) + (s32)rec);
         b = *(u8 *)(rec2 + (idx << 2) + 1);
         if ((b & 0x20) == 0) {
@@ -269,7 +269,7 @@ s32 func_80035270(Unkstruct_80034DFC *arg0) {
             D_800760F8++;
             goto Lcheck;
         }
-        rec = (u8 *)*(s32 *)((u8 *)&D_8006A69C + hi * 0x48);
+        rec = D_8006A69C[hi].unk0;
         rec = rec + ((s32)h << 6);
         D_80076210 = 0;
         D_800760F8 = 0;
@@ -305,7 +305,7 @@ s32 func_80035270(Unkstruct_80034DFC *arg0) {
         if ((st & 0x20) == 0) {
             goto Lret0;
         }
-        rec = (u8 *)*(s32 *)((u8 *)&D_8006A69C + hi * 0x48);
+        rec = D_8006A69C[hi].unk0;
         rec = rec + ((s32)h << 6);
         t = D_800A4638;
         arg0->unk18 = t;
@@ -1362,7 +1362,7 @@ int StreamLoadStateMachine(int arg0, void *loc, int n) {
 #endif
 
 
-extern s32 D_8006A69C;
+extern Rec48_8006A69C D_8006A69C[];
 extern u8  D_8006A6A0[][0x48];
 extern s32 D_8006A6A4;
 extern s32 D_8006AEE8;
@@ -1410,7 +1410,7 @@ void func_80036AF8(CdlLOC *loc, s32 flags) { extern union { s32 w; s16 h[2]; } a
     }
 
     h = h >> 1;
-    rec = (u8 *)*(s32 *)((u8 *)&D_8006A69C + drv * 0x48);
+    rec = D_8006A69C[drv].unk0;
     rec2 = rec + (h << 6);
     b = *(u8 *)(rec2 + (idx << 2) + 1);
     if ((b & 0xF0) == 0) {

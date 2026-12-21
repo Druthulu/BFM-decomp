@@ -3875,7 +3875,7 @@ extern u8  guess_g_CameraWsMatrix[]; // Names ledger: config/names.tsv guess_g_C
 extern u16 D_8018F6E4[];
 extern s32 D_80126950;
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern s32 D_800A651C;
+extern OtPair_800A651C D_800A651C[];
 
 extern void  SetRotMatrix(void *a0);
 extern void  SetTransMatrix(void *a0);
@@ -3915,7 +3915,7 @@ void func_80189340(s32 p)
     sv[2] = D_8018F6E4[2] + *q--;
     ret = RotTransPers(sv, &xy[2], &rgb, &flag);
     if (ret > 0 && flag >= 0) {
-        ot = *(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + ret * 4;
+        ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret * 4;
         prim = (u8 *)func_80010A08(0x3FC);
         if (prim != 0) {
             tp = GetTPage(0, 1, 0, 0);

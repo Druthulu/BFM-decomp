@@ -1419,7 +1419,7 @@ typedef struct {
 } Blob36; /* size = 0x24 */
 typedef Unkstruct_801343C4 COL_8001EFE0;
 typedef Col4_8017F8BC CVecDA34;
-typedef struct { s32 stat; u32 val; } CardSlot;
+typedef struct { s32 stat; union { u32 w; u16 h[2]; u8 b[4]; } val; } CardSlot; /* val.h[1] / val.b[3]: its upper half / top byte read apart (src/800_b.c:637-638; T22.c53 j18) */
 typedef struct {
     /* 0x0000 */ union {
         struct { union { struct { u16 id; u8 w; u8 h; } v0; struct { u32 unk0; } v1; } unk0; } v0;
@@ -3564,7 +3564,7 @@ typedef struct {
     /* 0x000e */ s16 unkE;
     /* 0x0010 */ void * unk10;
     /* 0x0014 */ Rec14 **unk14;
-    /* 0x0018 */ void * unk18;
+    /* 0x0018 */ Rec12_800_b_2 *unk18; /* T22.c53 (j18): was void *; 12-byte records indexed by p[3] (src/800_b_2.c:6444) */
 } Unkstruct_8002F4E4; /* size = 0x1c */
 
 typedef struct Entry_8016E95C Unkstruct_8016EC0C_2; /* size = 0x8 */
@@ -4969,4 +4969,6 @@ typedef struct { s32 a; s32 b[4]; } OtPair_800A651C; /* size = 0x14: ordering-ta
 typedef struct { s16 prio; s16 unk2; u16 unk4; s16 unk6, unk8, unkA; u16 unkC; s16 unkE; u8 pad10[0x44]; } BgLayer_800B9AAC; /* size = 0x54: one per background layer */
 typedef struct { s32 w[0xB7]; } GameState_80075CC0; /* size = 0x2DC: the game-state block D_80075CC0 copied whole (func_8002B00C, src/800.c; j14:15 T22.c48) */
 
+typedef struct { u8 *unk0; /* 0x40-byte blocks of 4-byte entries {u8 vol; u8 flags; s16 val} */ u8 unk4; u8 pad5[3]; s32 unk8[0x10]; } Rec48_8006A69C; /* size = 0x48: D_8006A69C[] driver records (T22.j18/c53; +0x4 D_8006A6A0 / +0x8 D_8006A6A4 keep their own symbols, C0719) */
+typedef struct { s32 count; s32 unk4; void (*fn)(void *); } Timer_800A64B0; /* size = 0xC: D_800A64B0[8] tick timers, fn(slot) at count 1 -> 0 (T22.j18/c53) */
 #endif /* STRUCT_TYPES_H */

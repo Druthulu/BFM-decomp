@@ -5,7 +5,7 @@ extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32, s32);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern u8 D_801DCA30[];
-extern M2C_UNK D_8018AF28;
+extern s32 D_8018AF28[];
 void func_80186C44(void *a0) {
     s32 v0 = ((s32 (*)(void *))guess_AllocModelObject)(a0);
     *(int *)((char *)a0 + 0x20) = v0;
