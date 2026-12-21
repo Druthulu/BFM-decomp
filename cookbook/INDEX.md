@@ -1172,3 +1172,4 @@ C0719 | Field-by-field symbol globals keep neighbour names; line-keyed KEPT rows
 C0720 | md handlers: find the real object by dispatch table index and free call, not the declared type | typing,judgment,handlers,pool,ent,small-object,player,t22 | 2026-12-21 | 3.45/T22 | P3.45 T22.j20
 C0721 | Rung T callee deadlock: callers pend on a callee no caller types; hand --type the callee first | typing,rung-t,pending,deadlock,callee,dispatch-table,t22 | 2026-12-21 | 3.45/T22 | P3.45 T22.j34
 C0722 | Hand typing gate traps: survivor cites name the type, one alias decl per fn, re-back outer KEPT rows | typing,gate,survivor,cite,asm-label,alias,kept,t22 | 2026-12-21 | 3.45/T22 | P3.45 T22.c55
+C0723 | RETOF: retype a word-int return, keep unreachable uses as (s32)f(); DECL-RET, param-list and & walls | typing,rung-t,ret-of,signature,walls,memory,t22 | 2026-12-21 | 3.45/T22 | P3.45 T22.c56
