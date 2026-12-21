@@ -6,15 +6,15 @@ extern void func_80015F04(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 a
 extern void func_8013AA24(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1);
 void func_8013A530(Cursor_8013A9B4 *param_1)
 {
-    int iVar11;
+    struct S8013A0A4 *iVar11;
     u16 uVar2;
     int sVar2;
     register u8 bVar1 __asm__("$8");  // !FAKE: pin $8 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-priority
     int deadlocal[2];
-    iVar11 = ((int)param_1->unk4);
-    uVar2 = *(u16 *)(iVar11 + 0x18);
+    iVar11 = param_1->unk4;
+    uVar2 = iVar11->unk18.u;
     sVar2 = uVar2;
-    bVar1 = *(u8 *)(iVar11 + 0x22);
+    bVar1 = iVar11->unk22;
     if (uVar2 != 0 && uVar2 < 7) {
         if (uVar2 != 1) {
             if (sVar2 != 0 && sVar2 < 7) {
@@ -25,13 +25,13 @@ void func_8013A530(Cursor_8013A9B4 *param_1)
                 int fc;
                 register int zr __asm__("$0");  // !FAKE: pin $0 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-priority
                 int iVar7;
-                f34 = *(u16 *)(iVar11 + 0x34);
+                f34 = iVar11->unk34.u;
                 uVar6 = f34 + 0x10;
-                uVar2b = *(u16 *)(iVar11 + 0x36) + 0x10;
-                if (*(u8 *)(iVar11 + 0x20) != 0) {
+                uVar2b = CAST_SIGN(u16, (u8 *)iVar11, 0x36) + 0x10;
+                if (iVar11->unk20 != 0) {
                     uVar6 = f34 + 0x38;
                 }
-                sVar5 = (short)((int)((int)*(s16 *)(iVar11 + 0x28) * (uVar6 & 0xffff)) / 0x9a);
+                sVar5 = (short)((int)((int)iVar11->unk28.s * (uVar6 & 0xffff)) / 0x9a);
                 param_1->unk8.v.vx = sVar5;
                 if ((bVar1 & 8) == 0) {
                     param_1->unk8.v.vx = -sVar5;
@@ -39,7 +39,7 @@ void func_8013A530(Cursor_8013A9B4 *param_1)
                 if ((bVar1 & 0x60) == 0 || (bVar1 & 0x80) != 0) {
                     param_1->unk8.v.vx = -param_1->unk8.v.vx;
                 }
-                sVar5 = (short)((int)((int)*(s16 *)(iVar11 + 0x2a) * (uVar2b & 0xffff)) / 0x2a);
+                sVar5 = (short)((int)((int)iVar11->unk2A.s * (uVar2b & 0xffff)) / 0x2a);
                 param_1->unk8.v.vy = sVar5;
                 if ((bVar1 & 0x10) != 0) {
                     param_1->unk8.v.vy = -sVar5;
@@ -67,18 +67,18 @@ void func_8013A530(Cursor_8013A9B4 *param_1)
         } else {
             int iVar7, iVar8;
             u32 uVar6, uVar4;
-            memcpy((void *)((u8 *)param_1 + 8), (void *)(iVar11 + 0x28), 4);
-            uVar6 = ((*(s16 *)(iVar11 + 0x34) + 0x10) * (int)param_1->unk8.v.vx) >> 0xc;
-            uVar4 = ((*(s16 *)(iVar11 + 0x36) + 0x10) * (int)param_1->unk8.v.vy) >> 0xc;
-            iVar7 = *(u16 *)(iVar11 + 0x24) - ((uVar6 & 0xffff) >> 1);
-            iVar8 = *(u16 *)(iVar11 + 0x26) - ((uVar4 & 0xffff) >> 1);
+            memcpy((void *)((u8 *)param_1 + 8), (void *)((s32)iVar11 + 0x28), 4); /* int address: memcpy keeps the lwl/lwr pair (a typed source is word-aligned) */
+            uVar6 = ((iVar11->unk34.s + 0x10) * (int)param_1->unk8.v.vx) >> 0xc;
+            uVar4 = ((iVar11->unk36 + 0x10) * (int)param_1->unk8.v.vy) >> 0xc;
+            iVar7 = iVar11->unk24.u - ((uVar6 & 0xffff) >> 1);
+            iVar8 = iVar11->unk26.u - ((uVar4 & 0xffff) >> 1);
             func_80015F04((int)(s16)iVar7, (int)(s16)iVar8, (int)(s16)uVar6, (int)(s16)uVar4,
-                          0xb3, 0x99, 0x4c, *(u16 *)(iVar11 + 0x1a), 4);
+                          0xb3, 0x99, 0x4c, iVar11->unk1A, 4);
             func_80015F04((int)(s16)(iVar7 + 1), (int)(s16)(iVar8 + 1),
                           (int)(s16)(uVar6 - 2), (int)(s16)(uVar4 - 2),
-                          0xe6, 0xcc, 0x73, *(u16 *)(iVar11 + 0x1a), 4);
+                          0xe6, 0xcc, 0x73, iVar11->unk1A, 4);
             func_80015D4C((int)(s16)iVar7, (int)(s16)iVar8, (int)(s16)uVar6, (int)(s16)uVar4,
-                          0xff, 0xe6, 0x99, *(u16 *)(iVar11 + 0x1a), 4);
+                          0xff, 0xe6, 0x99, iVar11->unk1A, 4);
         }
     }
     return;

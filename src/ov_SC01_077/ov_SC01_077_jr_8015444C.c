@@ -1021,7 +1021,7 @@ extern u8 D_80126848;
 
 #include "../shared/ov/func_80154BC8.h"
 
-void func_80154C24(s32 a0, s32 *a1, s32 *a2);
+void func_80154C24(Unkstruct_80126B58 *a0, s32 *a1, s32 *a2);
 void func_80154F9C(s32 a0);
 
 #include "../shared/ov/func_80154BE4.h"
