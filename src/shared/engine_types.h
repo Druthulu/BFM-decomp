@@ -886,7 +886,7 @@ typedef SVECTOR SVec_80181CDC_80181DE4;
 typedef VECTOR S_AF634_80175820_80175820;
 typedef VECTOR S_AF634_801758FC;
 typedef VECTOR S_AF634_801759D8;
-typedef struct {
+typedef struct Sp_80175DA8 {
         u32 tag;    /* 0x00 */
         union { u32 w; struct { u8 r0, g0, b0, code; } c; } code;   /* 0x04 (c: TILE rgb/code bytes, func_8017742C; T22.c45) */
         u16 x;      /* 0x08 */

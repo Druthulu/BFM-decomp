@@ -2249,7 +2249,7 @@ typedef struct {
 /* provenance (head_types-hand): T2 (P3.40) canonical definitions, one per `define` target of config/type_folds.tsv, flat max-site layout renamed to the target, by tools/head_types.py --type <map type> --map .run/P37/census/struct_map.json --header .run/P40/t2/per/<map type>.h, one run per type, hand-copied at 504802c32e (P3.40 T2.c2); order: by name; generator retired P3.45 T6; hand-edited since */
 typedef struct {
     /* Unkstruct_8011F7A8: P37 struct map 1742 sites in 270 bodies; evidence {'L': 18, 'AT': 1}; type_folds.tsv evidence E2-anchor; P3.40 T2 */
-    /* 0x0000 */ u8 pad0[0x1];
+    /* 0x0000 */ u8 unk0; /* T22.c51: the state byte guess_g_HudState names (func_801754A8 dispatch index) */
     /* 0x0001 */ u8 unk1;
     /* 0x0002 */ u8 pad2[0x5];
     /* 0x0007 */ u8 unk7;
@@ -2261,7 +2261,9 @@ typedef struct {
     /* 0x0012 */ u16 unk12;
     /* 0x0014 */ u16 unk14;
     /* 0x0016 */ u16 unk16;
-    /* 0x0018 */ u8 pad18[0x30];
+    /* 0x0018 */ u8 pad18[0x10];
+    /* 0x0028 */ struct Sp_80175DA8 *unk28[2]; /* T22.c51: per-buffer SPRT block (x5 + TILE), func_80175DA8 stores it (ov_MAIN_012_jr_80171B4C.c:4173) */
+    /* 0x0030 */ u8 pad30[0x18];
     /* 0x0048 */ Unkstruct_80078E78 unk48; /* T18.c16: 0x98 copy of guess_g_PlayerRecord (func_80175308.h:28; judge c6b); was u16 unk82 = its hp_max */
     /* 0x00e0 */ u8 padE0[0x14]; /* T18.c16: +0xE0 sub-block (was view Unkstruct_8011F888, judge c7), fields below */
     /* 0x00f4 */ s32 unkF4;

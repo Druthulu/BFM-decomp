@@ -2463,7 +2463,7 @@ extern void (*D_80186F58[])(s32);
 extern s32 func_80175218(void * param_1);
 extern s32 func_80175268(s32 param_1);
 extern void func_801752BC(s32 *a0);
-extern u8  guess_g_HudState; // Names ledger: config/names.tsv guess_g_HudState
+extern Unkstruct_8011F7A8 guess_g_HudState; // Names ledger: config/names.tsv guess_g_HudState
 extern u8  D_8011F7A9;
 extern u8  D_8011F7AE;
 extern u16 guess_g_HudHpPanelX; // Names ledger: config/names.tsv guess_g_HudHpPanelX

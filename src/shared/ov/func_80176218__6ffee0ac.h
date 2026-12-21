@@ -11,7 +11,7 @@ void func_80176218(s32 param_1)
     extern u16 D_8011F82A;
     extern u16 guess_g_HudShownHp; // Names ledger: config/names.tsv guess_g_HudShownHp
     extern u16 D_8011F8C4;
-    extern u8  guess_g_HudState;   /* st base  ($s3) */ // Names ledger: config/names.tsv guess_g_HudState
+    extern Unkstruct_8011F7A8 guess_g_HudState;   /* st base  ($s3) */ // Names ledger: config/names.tsv guess_g_HudState
     extern u8  D_80182260[];
     extern u8 *D_801821E4[];
     s32 st   = (s32)&guess_g_HudState;   /* $s3 */

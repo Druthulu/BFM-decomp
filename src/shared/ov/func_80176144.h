@@ -4,7 +4,7 @@ void func_80176144(s32 a0)
 {
     extern VECTOR guess_g_PacketBufferUsed[]; // Names ledger: config/names.tsv guess_g_PacketBufferUsed
     extern VECTOR guess_g_PacketBufferBase[]; // Names ledger: config/names.tsv guess_g_PacketBufferBase
-    extern u8  guess_g_HudState; // Names ledger: config/names.tsv guess_g_HudState
+    extern Unkstruct_8011F7A8 guess_g_HudState; // Names ledger: config/names.tsv guess_g_HudState
     extern s16 guess_g_HudGoldPanelX; // Names ledger: config/names.tsv guess_g_HudGoldPanelX
     extern s16 guess_g_HudGoldPanelY; // Names ledger: config/names.tsv guess_g_HudGoldPanelY
     extern s32 func_80178004(uint *param_1, uint param_2, int param_3);

@@ -2708,11 +2708,11 @@ extern s32 guess_GetStoryProgress(void);
 
 void func_801754A8(void) {
 
-    extern u8 guess_g_HudState; // Names ledger: config/names.tsv guess_g_HudState
+    extern Unkstruct_8011F7A8 guess_g_HudState; // Names ledger: config/names.tsv guess_g_HudState
     extern unsigned char guess_g_ActiveMenu; // Names ledger: config/names.tsv guess_g_ActiveMenu
     extern s32 D_80126B9C;
     extern DispatchFn D_80187C68[];
-    u8 *p = &guess_g_HudState;
+    u8 *p = &guess_g_HudState.unk0;
     s32 r = guess_GetStoryProgress();
     s32 flag = 0;
 
@@ -3106,7 +3106,7 @@ void func_80176218(s32 param_1)
     extern u16 D_8011F82A;
     extern u16 guess_g_HudShownHp; // Names ledger: config/names.tsv guess_g_HudShownHp
     extern u16 D_8011F8C4;
-    extern u8  guess_g_HudState;   /* st base  ($s3) */ // Names ledger: config/names.tsv guess_g_HudState
+    extern Unkstruct_8011F7A8 guess_g_HudState;   /* st base  ($s3) */ // Names ledger: config/names.tsv guess_g_HudState
     extern u8  D_80187C18[];
     extern u8 *D_80187B9C[];
     s32 st   = (s32)&guess_g_HudState;   /* $s3 */
@@ -3289,7 +3289,7 @@ L63C:
 
 void func_80176734(s32 param_1)
 {
-    extern u8  guess_g_HudState;      /* st base  ($s3) */ // Names ledger: config/names.tsv guess_g_HudState
+    extern Unkstruct_8011F7A8 guess_g_HudState;      /* st base  ($s3) */ // Names ledger: config/names.tsv guess_g_HudState
     extern u8  guess_g_PlayerRecord[];    /* cur base ($s4) */ // Names ledger: config/names.tsv guess_g_PlayerRecord
     extern s16 D_801152BA;
     extern u8  D_8011F7B0;      /* == *(u8 *)(st + 8), read absolutely (mixed addressing) */

@@ -5,7 +5,7 @@ s32 func_801759D8(void)
     extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
     extern S_AF634_801759D8 guess_g_PacketBufferUsed[]; // Names ledger: config/names.tsv guess_g_PacketBufferUsed
-    extern u8 guess_g_HudState; // Names ledger: config/names.tsv guess_g_HudState
+    extern Unkstruct_8011F7A8 guess_g_HudState; // Names ledger: config/names.tsv guess_g_HudState
     u8 *p = (u8 *)&guess_g_HudState;
     u32 *ptr;
     u32 old;

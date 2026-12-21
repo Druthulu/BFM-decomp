@@ -2596,7 +2596,7 @@ extern s32 func_80175218(void * param_1);
 extern VoidFn D_8018A1C4[];
 extern s32 func_80175268(s32 param_1);
 extern void func_801752BC(s32 *a0);
-extern u8  guess_g_HudState; // Names ledger: config/names.tsv guess_g_HudState
+extern Unkstruct_8011F7A8 guess_g_HudState; // Names ledger: config/names.tsv guess_g_HudState
 extern u8  D_8011F7A9;
 extern u8  D_8011F7AE;
 extern u16 guess_g_HudHpPanelX; // Names ledger: config/names.tsv guess_g_HudHpPanelX
@@ -2638,7 +2638,7 @@ extern void func_801757E0(s32 a0);
 extern u16 D_8011F82A;
 extern u16 guess_g_HudShownHp; // Names ledger: config/names.tsv guess_g_HudShownHp
 extern u16 D_8011F8C4;
-extern u8  guess_g_HudState;   /* st base  ($s3) */ // Names ledger: config/names.tsv guess_g_HudState
+extern Unkstruct_8011F7A8 guess_g_HudState;   /* st base  ($s3) */ // Names ledger: config/names.tsv guess_g_HudState
 extern u8 guess_g_PlayerRecord[];   /* cur base ($s5) */ // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern u8  D_8018A2B8[];
 extern u8 *D_8018A23C[];
