@@ -1,0 +1,536 @@
+# T22.c52 kept re-judge: tu fn line macro T base off type member verdict
+src/md_MAIN_019/md_MAIN_019.c	func_800CB578	310	CAST_SIGN	s16	arg0	100	Unkstruct_80126B58	unk64.s	MEMBER IDENTICAL
+src/md_MAIN_019/md_MAIN_019.c	func_800CB578	321	CAST_SIGN	s16	arg0	98	Unkstruct_80126B58	unk62.s	MEMBER IDENTICAL
+src/md_MAIN_019/md_MAIN_019.c	func_800CB578	322	CAST_SIGN	s16	arg0	96	Unkstruct_80126B58	unk60.s	MEMBER IDENTICAL
+src/md_MAIN_019/md_MAIN_019.c	func_800CB578	324	CAST_SIGN	s16	arg0	96	Unkstruct_80126B58	unk60.s	MEMBER IDENTICAL
+src/md_MAIN_025/md_MAIN_025.c	func_800CBB50	549	CAST_ALIAS	s16	a0	10	Unkstruct_800B5BD8	head.unk8.w.unkA.s	MEMBER IDENTICAL
+src/md_MAIN_026/md_MAIN_026.c	func_800CB688	335	CAST_WIDTH	u16	a0	16	Unkstruct_80126B58	unk10.i.lo	MEMBER IDENTICAL
+src/md_MAIN_026/md_MAIN_026.c	func_800CB688	344	CAST_WIDTH	u16	a0	24	Unkstruct_80126B58	unk18.i.lo	MEMBER IDENTICAL
+src/md_MAIN_027/md_MAIN_027.c	func_800CB82C	490	CAST_SIGN	s16	a0	96	Unkstruct_80126B58	unk60.s	MEMBER IDENTICAL
+src/md_MAIN_027/md_MAIN_027.c	func_800CB82C	508	CAST_SIGN	s16	a0	98	Unkstruct_80126B58	unk62.s	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CB3AC	133	CAST_WIDTH	u16	a0	24	Unkstruct_80126B58	unk18.i.lo	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CB484	159	CAST_WIDTH	u16	a0	24	Unkstruct_80126B58	unk18.i.lo	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CB484	160	CAST_WIDTH	u16	a0	24	Unkstruct_80126B58	unk18.i.lo	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CB620	222	CAST_SIGN	u16	arg0	6	Unkstruct_80126B58	unk4.i.hi.u	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CB620	222	CAST_WIDTH	u16	arg0	16	Unkstruct_80126B58	unk10.i.lo	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CB620	223	CAST_SIGN	u16	arg0	10	Unkstruct_80126B58	unk8.i.hi.u	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CB620	224	CAST_SIGN	u16	arg0	14	Unkstruct_80126B58	unkC.i.hi.u	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CB6D4	258	CAST_SIGN	s16	a0	100	Unkstruct_80126B58	unk64.s	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CB6D4	259	CAST_SIGN	s16	a0	96	Unkstruct_80126B58	unk60.s	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CB6D4	264	CAST_SIGN	s16	a0	100	Unkstruct_80126B58	unk64.s	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CB6D4	265	CAST_SIGN	s16	a0	98	Unkstruct_80126B58	unk62.s	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CB6D4	268	CAST_SIGN	s16	a0	100	Unkstruct_80126B58	unk64.s	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CB6D4	269	CAST_SIGN	s16	a0	98	Unkstruct_80126B58	unk62.s	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CB6D4	274	CAST_WIDTH	u16	a0	16	Unkstruct_80126B58	unk10.i.lo	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CBC7C	461	CAST_SIGN	s16	param_1	40	Unkstruct_8011D030	unk28.s	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CBC7C	461	CAST_SIGN	s16	param_1	42	Unkstruct_8011D030	unk2A.s	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CBC7C	479	CAST_SIGN	s16	param_1	18	Unkstruct_8011D030	unk10.i.hi.s	MEMBER IDENTICAL
+src/md_MAIN_028/md_MAIN_028.c	func_800CBC7C	481	CAST_SIGN	s16	param_1	26	Unkstruct_8011D030	unk18.i.hi.s	MEMBER IDENTICAL
+src/md_MAIN_031/md_MAIN_031.c	func_800CAFE4	104	CAST_WIDTH	u16	a0	564	Unkstruct_80126B58	unk234.i.lo	MEMBER IDENTICAL
+src/md_MAIN_031/md_MAIN_031.c	func_800CB1CC	178	CAST_WIDTH	u16	arg0	564	Unkstruct_80126B58	unk234.i.lo	MEMBER IDENTICAL
+src/md_MAIN_033/md_MAIN_033.c	func_800CAF24	52	CAST_SIGN	s32	a0	68	Unkstruct_80126B58	unk44.s	MEMBER IDENTICAL
+src/md_MAIN_033/md_MAIN_033.c	func_800CB76C	427	CAST_SIGN	s16	s0	18	Unkstruct_800B5BD8	head.unk10.w.unk12.s	MEMBER IDENTICAL
+src/md_MAIN_034/md_MAIN_034.c	func_800CC7FC	1048	CAST_SIGN	s16	a3	6	SVECTOR	pad	MEMBER IDENTICAL
+src/md_MAIN_036/md_MAIN_036.c	func_800CB030	104	CAST_SIGN	u16	param_1	10	Unkstruct_80126B58	unk8.i.hi.u	MEMBER IDENTICAL
+src/md_MAIN_036/md_MAIN_036.c	func_800CB030	105	CAST_SIGN	u16	param_1	10	Unkstruct_80126B58	unk8.i.hi.u	MEMBER IDENTICAL
+src/md_MAIN_036/md_MAIN_036.c	func_800CB11C	134	CAST_WIDTH	s32	arg0	8	Unkstruct_80126B58	unk8.val	MEMBER IDENTICAL
+src/md_MAIN_036/md_MAIN_036.c	func_800CB11C	136	CAST_SIGN	s16	arg0	96	Unkstruct_80126B58	unk60.s	MEMBER IDENTICAL
+src/md_MAIN_036/md_MAIN_036.c	func_800CB11C	140	CAST_SIGN	s16	arg0	98	Unkstruct_80126B58	unk62.s	MEMBER IDENTICAL
+src/md_MAIN_036/md_MAIN_036.c	func_800CB11C	141	CAST_SIGN	s16	arg0	98	Unkstruct_80126B58	unk62.s	MEMBER IDENTICAL
+src/md_MAIN_036/md_MAIN_036.c	func_800CB218	206	CAST_SIGN	s16	arg0	96	Unkstruct_80126B58	unk60.s	MEMBER IDENTICAL
+src/md_MAIN_036/md_MAIN_036.c	func_800CB708	383	CAST_WIDTH	s32	arg0	36	Unkstruct_80126B58	unk24.val	MEMBER IDENTICAL
+src/md_MAIN_036/md_MAIN_036.c	func_800CBEB0	658	CAST_WIDTH	s32	a0	4	Unkstruct_80126B58	unk4.val	MEMBER IDENTICAL
+src/md_MAIN_036/md_MAIN_036.c	func_800CBEB0	659	CAST_WIDTH	s32	a0	8	Unkstruct_80126B58	unk8.val	MEMBER IDENTICAL
+src/md_MAIN_036/md_MAIN_036.c	func_800CBEB0	660	CAST_WIDTH	s32	a0	12	Unkstruct_80126B58	unkC.val	MEMBER IDENTICAL
+src/md_MAIN_037/md_MAIN_037.c	func_800CB150	191	CAST_WIDTH	s32	a0	36	Unkstruct_80126B58	unk24.val	MEMBER IDENTICAL
+src/md_MAIN_038/md_MAIN_038.c	func_800CB360	207	CAST_SIGN	s16	arg0	96	Unkstruct_80126B58	unk60.s	MEMBER IDENTICAL
+src/md_MAIN_038/md_MAIN_038.c	func_800CB360	208	CAST_SIGN	s16	arg0	98	Unkstruct_80126B58	unk62.s	MEMBER IDENTICAL
+src/md_MAIN_038/md_MAIN_038.c	func_800CB360	209	CAST_SIGN	s16	arg0	100	Unkstruct_80126B58	unk64.s	MEMBER IDENTICAL
+src/md_MAIN_039/md_MAIN_039.c	func_800CAF80	81	CAST_SIGN	s32	a0	68	Unkstruct_80126B58	unk44.s	MEMBER IDENTICAL
+src/md_MAIN_039/md_MAIN_039.c	func_800CBAAC	483	CAST_SIGN	s16	param_1	2	Unkstruct_80126B58	unk2.s	MEMBER IDENTICAL
+src/md_MAIN_039/md_MAIN_039.c	guess_AddVelocityToPos_5	519	CAST_WIDTH	s32	a0	4	Unkstruct_80126B58	unk4.val	MEMBER IDENTICAL
+src/md_MAIN_039/md_MAIN_039.c	guess_AddVelocityToPos_5	520	CAST_WIDTH	s32	a0	8	Unkstruct_80126B58	unk8.val	MEMBER IDENTICAL
+src/md_MAIN_039/md_MAIN_039.c	guess_AddVelocityToPos_5	521	CAST_WIDTH	s32	a0	12	Unkstruct_80126B58	unkC.val	MEMBER IDENTICAL
+src/md_MAIN_040/md_MAIN_040.c	guess_AddVelocityToPos_6	405	CAST_WIDTH	s32	param_1	4	Unkstruct_80126B58	unk4.val	MEMBER IDENTICAL
+src/md_MAIN_040/md_MAIN_040.c	guess_AddVelocityToPos_6	406	CAST_WIDTH	s32	param_1	8	Unkstruct_80126B58	unk8.val	MEMBER IDENTICAL
+src/md_MAIN_040/md_MAIN_040.c	guess_AddVelocityToPos_6	407	CAST_WIDTH	s32	param_1	12	Unkstruct_80126B58	unkC.val	MEMBER IDENTICAL
+src/md_MAIN_042/md_MAIN_042.c	func_800CCBF0	78	CAST_SIGN	s16	a0	582	Unkstruct_80126B58	unk246.s	MEMBER IDENTICAL
+src/md_MAIN_043/md_MAIN_043.c	func_800CD054	263	CAST_SIGN	s16	a0	98	Unkstruct_80126B58	unk62.s	MEMBER IDENTICAL
+src/md_MAIN_043/md_MAIN_043.c	func_800CD57C	488	CAST_SIGN	s16	arg0	98	Unkstruct_80126B58	unk62.s	MEMBER IDENTICAL
+src/md_MAIN_044/md_MAIN_044.c	func_800CCDB0	116	CAST_SIGN	u16	s2	456	Unkstruct_80126B58	unk1C8.u	MEMBER IDENTICAL
+src/md_MAIN_045/md_MAIN_045.c	func_800CD204	314	CAST_SIGN	u16	arg0	96	Ent_80164930_80164930	unk60.u	MEMBER IDENTICAL
+src/md_MAIN_046/md_MAIN_046.c	func_800CCEEC	175	CAST_SIGN	s32	arg0	68	Unkstruct_80126B58	unk44.s	MEMBER IDENTICAL
+src/md_SC02_009/md_SC02_009.c	func_801E4D14	42	CAST_SIGN	u16	a0	2	Unkstruct_801202A0	unk2.u	MEMBER IDENTICAL
+src/md_SC02_009/md_SC02_009.c	func_801E4EC0	114	CAST_SIGN	u16	a0	2	Unkstruct_801202A0	unk2.u	MEMBER IDENTICAL
+src/md_SC02_009/md_SC02_009.c	func_801E4FC8	147	CAST_SIGN	u16	a0	2	Unkstruct_801202A0	unk2.u	MEMBER IDENTICAL
+src/md_SC03_076/md_SC03_076.c	func_801F1F94	1664	CAST_WIDTH	s32	param_1	12	Unkstruct_80126948	unkC.v0.unkC.val	MEMBER IDENTICAL
+src/md_SC03_076/md_SC03_076.c	func_801F1F94	1668	CAST_WIDTH	s32	param_1	8	Unkstruct_80126948	unk8.v0.unk8	MEMBER IDENTICAL
+src/md_SC03_076/md_SC03_076.c	func_801F1F94	1669	CAST_WIDTH	s16	param_1	16	Unkstruct_80126948	unk10.i.lo	MEMBER IDENTICAL
+src/md_SC03_079/md_SC03_079.c	func_801EF99C	251	CAST_WIDTH	s32	param_1	12	Unkstruct_80126948	unkC.v0.unkC.val	MEMBER IDENTICAL
+src/md_SC03_079/md_SC03_079.c	func_801EF99C	255	CAST_WIDTH	s32	param_1	8	Unkstruct_80126948	unk8.v0.unk8	MEMBER IDENTICAL
+src/md_SC03_079/md_SC03_079.c	func_801EF99C	256	CAST_WIDTH	s16	param_1	16	Unkstruct_80126948	unk10.i.lo	MEMBER IDENTICAL
+src/md_SC03_132/md_SC03_132.c	func_801E2B14	228	CAST_WIDTH	s32	param_1	12	Unkstruct_80126948	unkC.v0.unkC.val	MEMBER IDENTICAL
+src/md_SC03_132/md_SC03_132.c	func_801E2B14	232	CAST_WIDTH	s32	param_1	8	Unkstruct_80126948	unk8.v0.unk8	MEMBER IDENTICAL
+src/md_SC03_132/md_SC03_132.c	func_801E2B14	233	CAST_WIDTH	s16	param_1	16	Unkstruct_80126948	unk10.i.lo	MEMBER IDENTICAL
+src/md_SC03_135/md_SC03_135.c	func_801E5124	1680	CAST_WIDTH	s32	param_1	12	Unkstruct_80126948	unkC.v0.unkC.val	MEMBER IDENTICAL
+src/md_SC03_135/md_SC03_135.c	func_801E5124	1684	CAST_WIDTH	s32	param_1	8	Unkstruct_80126948	unk8.v0.unk8	MEMBER IDENTICAL
+src/md_SC03_135/md_SC03_135.c	func_801E5124	1685	CAST_WIDTH	s16	param_1	16	Unkstruct_80126948	unk10.i.lo	MEMBER IDENTICAL
+src/md_SC07_003/md_SC07_003.c	func_801A01D4	12	CAST_SIGN	u16	a0	2	Unkstruct_801202A0	unk2.u	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A2DC4	1831	CAST_ALIAS	u16	var	118	Unkstruct_801202A0	unk76.u	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A2DC4	1836	CAST_WIDTH	u16	var	94	Unkstruct_801202A0	unk5C.h.unk5E.u	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A370C	2260	CAST_SIGN	u16	a0	266	Unkstruct_801202A0	unk10A.u	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A370C	2265	CAST_WIDTH	u16	v1	28	Unkstruct_8001C9D0	head.unk18.w.unk1C.u	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A395C	2389	CAST_SIGN	s16	a0	10	Unkstruct_801202A0	unk8.i.hi.s	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A4060	2690	CAST_SIGN	u16	a0	254	Unkstruct_801202A0	unkFE.u	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A445C	2871	CAST_WIDTH	u16	arg0	94	Unkstruct_801202A0	unk5C.h.unk5E.u	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A5414	3485	CAST_WIDTH	s32	param_1	240	Unkstruct_801202A0	blkDC.f.extC.kSC01_080_8017F500.unkF0	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A5B5C	3780	CAST_WIDTH	s32	s1	4	Unkstruct_800B5BD8	head.unk4.s	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A5B5C	3787	CAST_WIDTH	s32	s1	4	Unkstruct_800B5BD8	head.unk4.s	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A5B5C	3789	CAST_WIDTH	s32	s1	4	Unkstruct_800B5BD8	head.unk4.s	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A6FD4	4640	CAST_SIGN	void *	arg0	204	Unkstruct_801202A0	unkCC.p	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A7358	4806	CAST_SIGN	u16	s2	112	Unkstruct_801202A0	unk70.u	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A7604	4876	CAST_SIGN	u16	arg0	254	Unkstruct_801202A0	unkFE.u	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A7604	4889	CAST_SIGN	u16	arg0	254	Unkstruct_801202A0	unkFE.u	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A7604	4896	CAST_SIGN	void *	arg0	204	Unkstruct_801202A0	unkCC.p	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A7604	4897	CAST_SIGN	void *	arg0	204	Unkstruct_801202A0	unkCC.p	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A7604	4899	CAST_SIGN	void *	arg0	208	Unkstruct_801202A0	unkD0.p	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A7604	4900	CAST_SIGN	void *	arg0	208	Unkstruct_801202A0	unkD0.p	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A8440	5495	CAST_WIDTH	s32	a0	52	Unkstruct_8011DB30	unk34.val.s	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A88AC	5704	CAST_SIGN	s16	arg0	6	Unkstruct_801202A0	unk4.i.hi.s	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A88AC	5705	CAST_SIGN	s16	arg0	10	Unkstruct_801202A0	unk8.i.hi.s	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A88AC	5706	CAST_SIGN	s16	arg0	14	Unkstruct_801202A0	unkC.i.hi.s	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A88AC	5709	CAST_WIDTH	s32	arg0	16	Unkstruct_801202A0	unk10.val	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801A88AC	5711	CAST_WIDTH	s32	arg0	24	Unkstruct_801202A0	unk18.val	MEMBER IDENTICAL
+src/md_SC07_004/md_SC07_004.c	func_801ADA10	9250	CAST_WIDTH	s32	a0	52	Unkstruct_8011DB30	unk34.val.s	MEMBER IDENTICAL
+src/ov_MAIN_012/ov_MAIN_012_jr_80131340.c	func_80131B14	906	CAST_SIGN	u16	p	118	Unkstruct_801202A0	unk76.u	MEMBER IDENTICAL
+src/ov_MAIN_012/ov_MAIN_012_jr_80131340.c	func_80131B14	909	CAST_SIGN	u16	p	130	Unkstruct_801202A0	unk7C.m.unk6.u	MEMBER IDENTICAL
+src/ov_MAIN_012/ov_MAIN_012_jr_80131340.c	func_80131B14	929	CAST_WIDTH	s16	r2	20	Unkstruct_8001C9D0	head.unk10.w.unk14.s	MEMBER IDENTICAL
+src/ov_MAIN_012/ov_MAIN_012_jr_80131340.c	func_80135480	2439	CAST_SIGN	u16	param_1	28	Unkstruct_8001C9D0	head.unk18.w.unk1C.u	MEMBER IDENTICAL
+src/ov_MAIN_012/ov_MAIN_012_jr_8015A3C8.c	func_8015B858	2831	CAST_WIDTH	u8	a0	580	Unkstruct_80126B58	unk244.b.lo	MEMBER IDENTICAL
+src/ov_MAIN_012/ov_MAIN_012_jr_8015A3C8.c	func_80161124	5429	CAST_WIDTH	s32	self	36	Unkstruct_80126B58	unk24.val	MEMBER IDENTICAL
+src/ov_MAIN_012/ov_MAIN_012_jr_8016AE5C.c	func_8016D848	4032	CAST_SIGN	u16	p	24	Unkstruct_800B5BD8	head.unk18.w.unk18.u	MEMBER IDENTICAL
+src/ov_MAIN_012/ov_MAIN_012_jr_8016AE5C.c	func_8016D848	4033	CAST_SIGN	u16	p	26	Unkstruct_800B5BD8	head.unk18.w.unk1A.u	MEMBER IDENTICAL
+src/ov_MAIN_012/ov_MAIN_012_jr_8016AE5C.c	func_8016D848	4035	CAST_SIGN	u16	p	24	Unkstruct_800B5BD8	head.unk18.w.unk18.u	MEMBER IDENTICAL
+src/ov_MAIN_012/ov_MAIN_012_jr_8016AE5C.c	func_8016D848	4036	CAST_SIGN	u16	p	26	Unkstruct_800B5BD8	head.unk18.w.unk1A.u	MEMBER IDENTICAL
+src/shared/multi/cls_89463c3facc6.h	SHARED_FN	8	CAST_WIDTH	s32	param_1	8	Unkstruct_80126948	unk8.v0.unk8	MEMBER IDENTICAL
+src/shared/multi/cls_89463c3facc6.h	SHARED_FN	9	CAST_WIDTH	s16	param_1	16	Unkstruct_80126948	unk10.i.lo	MEMBER IDENTICAL
+src/shared/ov/cls_01c30e83e58d.h	SHARED_FN	21	CAST_SIGN	u16	a0	252	Unkstruct_801202A0	unkFC.u	MEMBER IDENTICAL
+src/shared/ov/cls_078b92a94665.h	SHARED_FN	5	CAST_SIGN	u16	param_1	112	Unkstruct_801202A0	unk70.u	MEMBER IDENTICAL
+src/shared/ov/cls_129ffc19bd73.h	SHARED_FN	33	CAST_SIGN	u16	param_1	252	Unkstruct_801202A0	unkFC.u	MEMBER IDENTICAL
+src/shared/ov/cls_18dbf2c0dc17.h	SHARED_FN	12	CAST_SIGN	u16	a0	112	Unkstruct_801202A0	unk70.u	MEMBER IDENTICAL
+src/shared/ov/cls_1a8a4f21da67.h	SHARED_FN	7	CAST_WIDTH	s32	s0	52	Unkstruct_8011DB30	unk34.val.s	MEMBER IDENTICAL
+src/shared/ov/cls_290930e82a15.h	SHARED_FN	12	CAST_SIGN	u32	a0	28	Unkstruct_801202A0	unk1C.u	MEMBER IDENTICAL
+src/shared/ov/cls_2c2e2dc6e51a.h	SHARED_FN	4	CAST_SIGN	u16	a0	252	Unkstruct_801202A0	unkFC.u	MEMBER IDENTICAL
+src/shared/ov/cls_31a29cf9a909.h	SHARED_FN	13	CAST_WIDTH	u16	ptr	20	Unkstruct_8001C9D0	head.unk10.w.unk14.u	MEMBER IDENTICAL
+src/shared/ov/cls_3dd0811a95cb.h	SHARED_FN	4	CAST_SIGN	u16	a0	252	Unkstruct_801202A0	unkFC.u	MEMBER IDENTICAL
+src/shared/ov/cls_4105883f012a.h	SHARED_FN	3	CAST_SIGN	u16	a0	112	Unkstruct_801202A0	unk70.u	MEMBER IDENTICAL
+src/shared/ov/cls_5a24360045e6.h	SHARED_FN	33	CAST_WIDTH	s32	a0	4	Unkstruct_801202A0	unk4.val	MEMBER IDENTICAL
+src/shared/ov/cls_5a24360045e6.h	SHARED_FN	33	CAST_WIDTH	s32	a0	56	Unkstruct_801202A0	unk38.w.w38	MEMBER IDENTICAL
+src/shared/ov/cls_5a24360045e6.h	SHARED_FN	34	CAST_WIDTH	s32	a0	12	Unkstruct_801202A0	unkC.val	MEMBER IDENTICAL
+src/shared/ov/cls_62ffa82e5d5f.h	SHARED_FN	12	CAST_SIGN	u16	s0	252	Unkstruct_801202A0	unkFC.u	MEMBER IDENTICAL
+src/shared/ov/cls_62ffa82e5d5f.h	SHARED_FN	13	CAST_SIGN	u16	s0	254	Unkstruct_801202A0	unkFE.u	MEMBER IDENTICAL
+src/shared/ov/cls_62ffa82e5d5f.h	SHARED_FN	16	CAST_WIDTH	s32	s0	16	Unkstruct_801202A0	unk10.val	MEMBER IDENTICAL
+src/shared/ov/cls_62ffa82e5d5f.h	SHARED_FN	16	CAST_WIDTH	s32	s0	16	Unkstruct_801202A0	unk10.val	MEMBER IDENTICAL
+src/shared/ov/cls_62ffa82e5d5f.h	SHARED_FN	17	CAST_WIDTH	s32	s0	24	Unkstruct_801202A0	unk18.val	MEMBER IDENTICAL
+src/shared/ov/cls_62ffa82e5d5f.h	SHARED_FN	17	CAST_WIDTH	s32	s0	24	Unkstruct_801202A0	unk18.val	MEMBER IDENTICAL
+src/shared/ov/cls_62ffa82e5d5f.h	SHARED_FN	24	CAST_SIGN	u16	s0	252	Unkstruct_801202A0	unkFC.u	MEMBER IDENTICAL
+src/shared/ov/cls_62ffa82e5d5f.h	SHARED_FN	25	CAST_SIGN	u16	s0	254	Unkstruct_801202A0	unkFE.u	MEMBER IDENTICAL
+src/shared/ov/cls_640487f29081.h	SHARED_FN	14	CAST_SIGN	u16	rec	252	Unkstruct_801202A0	unkFC.u	MEMBER IDENTICAL
+src/shared/ov/cls_648a1a392d3c.h	SHARED_FN	5	CAST_SIGN	u16	a0	252	Unkstruct_801202A0	unkFC.u	MEMBER IDENTICAL
+src/shared/ov/cls_648a1a392d3c.h	SHARED_FN	7	CAST_WIDTH	s32	a0	8	Unkstruct_801202A0	unk8.val	MEMBER IDENTICAL
+src/shared/ov/cls_6648fb4fd80f.h	SHARED_FN	6	CAST_SIGN	s16	a0	220	Unkstruct_801202A0	blkDC.f.unkDC.i.lo.s	MEMBER IDENTICAL
+src/shared/ov/cls_68d72a52b3dc.h	SHARED_FN	4	CAST_WIDTH	s32	a0	16	Unkstruct_801202A0	unk10.val	MEMBER IDENTICAL
+src/shared/ov/cls_68d72a52b3dc.h	SHARED_FN	6	CAST_WIDTH	s32	a0	24	Unkstruct_801202A0	unk18.val	MEMBER IDENTICAL
+src/shared/ov/cls_6d2ffa14de65.h	SHARED_FN	8	CAST_SIGN	u16	a0	252	Unkstruct_801202A0	unkFC.u	MEMBER IDENTICAL
+src/shared/ov/cls_6d2ffa14de65.h	SHARED_FN	11	CAST_SIGN	u16	a0	252	Unkstruct_801202A0	unkFC.u	MEMBER IDENTICAL
+src/shared/ov/cls_765d1171e4fd.h	SHARED_FN	8	CAST_SIGN	u16	param_1	254	Unkstruct_801202A0	unkFE.u	MEMBER IDENTICAL
+src/shared/ov/cls_7c7851413170.h	SHARED_FN	16	CAST_SIGN	u16	param_1	112	Unkstruct_801202A0	unk70.u	MEMBER IDENTICAL
+src/shared/ov/cls_7c7851413170.h	SHARED_FN	25	CAST_WIDTH	s32	param_1	16	Unkstruct_801202A0	unk10.val	MEMBER IDENTICAL
+src/shared/ov/cls_7c7851413170.h	SHARED_FN	26	CAST_WIDTH	s32	param_1	24	Unkstruct_801202A0	unk18.val	MEMBER IDENTICAL
+src/shared/ov/cls_8db295f44749.h	SHARED_FN	3	CAST_WIDTH	s32	a0	4	Unkstruct_80126B58	unk4.val	MEMBER IDENTICAL
+src/shared/ov/cls_8db295f44749.h	SHARED_FN	4	CAST_WIDTH	s32	a0	8	Unkstruct_80126B58	unk8.val	MEMBER IDENTICAL
+src/shared/ov/cls_8db295f44749.h	SHARED_FN	5	CAST_WIDTH	s32	a0	12	Unkstruct_80126B58	unkC.val	MEMBER IDENTICAL
+src/shared/ov/cls_8fc6bdf01a89.h	SHARED_FN	10	CAST_WIDTH	u16	v1	28	Unkstruct_8001C9D0	head.unk18.w.unk1C.u	MEMBER IDENTICAL
+src/shared/ov/cls_9212f2c13ba1.h	SHARED_FN	23	CAST_SIGN	s16	a0	10	Unkstruct_801202A0	unk8.i.hi.s	MEMBER IDENTICAL
+src/shared/ov/cls_a5af90662c87.h	SHARED_FN	10	CAST_SIGN	u16	s0	252	Unkstruct_801202A0	unkFC.u	MEMBER IDENTICAL
+src/shared/ov/cls_a5af90662c87.h	SHARED_FN	11	CAST_SIGN	u16	s0	254	Unkstruct_801202A0	unkFE.u	MEMBER IDENTICAL
+src/shared/ov/cls_a5af90662c87.h	SHARED_FN	15	CAST_SIGN	s16	s0	10	Unkstruct_801202A0	unk8.i.hi.s	MEMBER IDENTICAL
+src/shared/ov/cls_ae1124e6e4cc.h	SHARED_FN	18	CAST_SIGN	s16	s1	16	Unkstruct_800B5BD8	head.unk10.w.unk10.s	MEMBER IDENTICAL
+src/shared/ov/cls_ae1124e6e4cc.h	SHARED_FN	22	CAST_WIDTH	s32	a0	8	Unkstruct_801202A0	unk8.val	MEMBER IDENTICAL
+src/shared/ov/cls_ae15a405313d.h	SHARED_FN	14	CAST_SIGN	s16	a0	6	Unkstruct_801202A0	unk4.i.hi.s	MEMBER IDENTICAL
+src/shared/ov/cls_ae15a405313d.h	SHARED_FN	16	CAST_SIGN	s16	a0	14	Unkstruct_801202A0	unkC.i.hi.s	MEMBER IDENTICAL
+src/shared/ov/cls_bb092e2ab9f0.h	SHARED_FN	34	CAST_WIDTH	s16	arg0	220	Unkstruct_801202A0	blkDC.f.unkDC.i.lo.s	MEMBER IDENTICAL
+src/shared/ov/cls_bfd94459dcad.h	SHARED_FN	9	CAST_WIDTH	u16	param_1	16	Unkstruct_80126B58	unk10.i.lo	MEMBER IDENTICAL
+src/shared/ov/cls_c1e5e73bd257.h	SHARED_FN	48	CAST_WIDTH	s16	arg0	220	Unkstruct_801202A0	blkDC.f.unkDC.i.lo.s	MEMBER IDENTICAL
+src/shared/ov/cls_c7445a3f6219.h	SHARED_FN	9	CAST_SIGN	u16	a0	2	Unkstruct_801202A0	unk2.u	MEMBER IDENTICAL
+src/shared/ov/cls_ccdec2e8d845.h	SHARED_FN	15	CAST_SIGN	u16	arg0	96	Unkstruct_801202A0	unk5C.h.unk60.u	MEMBER IDENTICAL
+src/shared/ov/cls_ccdec2e8d845.h	SHARED_FN	15	CAST_SIGN	u16	arg0	118	Unkstruct_801202A0	unk76.u	MEMBER IDENTICAL
+src/shared/ov/cls_ccdec2e8d845.h	SHARED_FN	21	CAST_WIDTH	u16	p	20	Unkstruct_8001C9D0	head.unk10.w.unk14.u	MEMBER IDENTICAL
+src/shared/ov/cls_d47f0640740a.h	SHARED_FN	10	CAST_SIGN	u16	s0	252	Unkstruct_801202A0	unkFC.u	MEMBER IDENTICAL
+src/shared/ov/cls_d47f0640740a.h	SHARED_FN	11	CAST_SIGN	u16	s0	254	Unkstruct_801202A0	unkFE.u	MEMBER IDENTICAL
+src/shared/ov/cls_d47f0640740a.h	SHARED_FN	14	CAST_WIDTH	s32	s0	16	Unkstruct_801202A0	unk10.val	MEMBER IDENTICAL
+src/shared/ov/cls_d47f0640740a.h	SHARED_FN	14	CAST_WIDTH	s32	s0	16	Unkstruct_801202A0	unk10.val	MEMBER IDENTICAL
+src/shared/ov/cls_d47f0640740a.h	SHARED_FN	15	CAST_WIDTH	s32	s0	24	Unkstruct_801202A0	unk18.val	MEMBER IDENTICAL
+src/shared/ov/cls_d47f0640740a.h	SHARED_FN	15	CAST_WIDTH	s32	s0	24	Unkstruct_801202A0	unk18.val	MEMBER IDENTICAL
+src/shared/ov/cls_d47f0640740a.h	SHARED_FN	22	CAST_SIGN	u16	s0	252	Unkstruct_801202A0	unkFC.u	MEMBER IDENTICAL
+src/shared/ov/cls_d47f0640740a.h	SHARED_FN	23	CAST_SIGN	u16	s0	254	Unkstruct_801202A0	unkFE.u	MEMBER IDENTICAL
+src/shared/ov/cls_df850af5e2b2.h	SHARED_FN	3	CAST_SIGN	u16	param_1	252	Unkstruct_801202A0	unkFC.u	MEMBER IDENTICAL
+src/shared/ov/cls_e21d5c1a17d3.h	SHARED_FN	7	CAST_SIGN	u16	a0	252	Unkstruct_801202A0	unkFC.u	MEMBER IDENTICAL
+src/shared/ov/cls_e21d5c1a17d3.h	SHARED_FN	8	CAST_SIGN	u16	a0	112	Unkstruct_801202A0	unk70.u	MEMBER IDENTICAL
+src/shared/ov/cls_f04182b14800.h	SHARED_FN	15	CAST_SIGN	void *	arg0	204	Unkstruct_801202A0	unkCC.p	MEMBER IDENTICAL
+src/shared/ov/cls_fed17b629198.h	SHARED_FN	4	CAST_SIGN	u8	param_1	193	Unkstruct_801202A0	unkC1.u	MEMBER IDENTICAL
+src/shared/ov/func_801392FC.h	func_801392FC	17	CAST_ALIAS	u16	arg0	60	struct S8013A0A4	unk3C	MEMBER IDENTICAL
+src/shared/ov/func_801392FC.h	func_801392FC	18	CAST_ALIAS	u16	arg0	62	struct S8013A0A4	unk3E	MEMBER IDENTICAL
+src/shared/ov/func_801392FC.h	func_801392FC	50	CAST_ALIAS	u16	arg0	26	struct S8013A0A4	unk1A	MEMBER IDENTICAL
+src/shared/ov/func_801392FC.h	func_801392FC	60	CAST_ALIAS	u16	arg0	50	struct S8013A0A4	unk32	MEMBER IDENTICAL
+src/shared/ov/func_801392FC.h	func_801392FC	70	CAST_ALIAS	u16	arg0	26	struct S8013A0A4	unk1A	MEMBER IDENTICAL
+src/shared/ov/func_801392FC.h	func_801392FC	73	CAST_ALIAS	u16	arg0	48	struct S8013A0A4	unk30	MEMBER IDENTICAL
+src/shared/ov/func_801392FC.h	func_801392FC	76	CAST_ALIAS	s16	arg0	46	struct S8013A0A4	field_2E	MEMBER IDENTICAL
+src/shared/ov/func_801392FC.h	func_801392FC	83	CAST_ALIAS	u16	arg0	26	struct S8013A0A4	unk1A	MEMBER IDENTICAL
+src/shared/ov/func_80139680.h	func_80139680	15	CAST_ALIAS	u16	arg0	60	struct S8013A0A4	unk3C	MEMBER IDENTICAL
+src/shared/ov/func_80139680.h	func_80139680	16	CAST_ALIAS	u16	arg0	62	struct S8013A0A4	unk3E	MEMBER IDENTICAL
+src/shared/ov/func_80139680.h	func_80139680	21	CAST_ALIAS	u16	arg0	20	struct S8013A0A4	unk14.u	MEMBER IDENTICAL
+src/shared/ov/func_80139680.h	func_80139680	39	CAST_ALIAS	u16	arg0	26	struct S8013A0A4	unk1A	MEMBER IDENTICAL
+src/shared/ov/func_8013AA24.h	func_8013AA24	18	CAST_ALIAS	u16	s0	10	Cursor_8013A9B4	unk8.u.y	MEMBER IDENTICAL
+src/shared/ov/func_8013AA24.h	func_8013AA24	24	CAST_ALIAS	s16	s2	36	struct S8013A0A4	unk24.s	MEMBER IDENTICAL
+src/shared/ov/func_8013AA24.h	func_8013AA24	25	CAST_ALIAS	s16	s2	38	struct S8013A0A4	unk26.s	MEMBER IDENTICAL
+src/shared/ov/func_80149450.h	func_80149450	12	CAST_ALIAS	s16	s0	2	HiLo32	i.hi.s	MEMBER IDENTICAL
+src/md_MAIN_003/md_MAIN_003_jr_800D1E18.c	func_800D27A0	450	CAST_ALIAS	u16	arg0	36	S_D2394	f24	KEPT: member DIFF (func_800D27A0 DIFF in 1 object(s))
+src/md_MAIN_018/md_MAIN_018.c	func_800CB328	257	CAST_SIGN	s16	obj	6	Unkstruct_8011D030	unk4.i.hi.s	KEPT: member DIFF (func_800CB328 DIFF in 1 object(s))
+src/md_MAIN_018/md_MAIN_018.c	func_800CB328	258	CAST_SIGN	s16	obj	10	Unkstruct_8011D030	unk8.i.hi.s	KEPT: member DIFF (func_800CB328 DIFF in 1 object(s))
+src/md_MAIN_018/md_MAIN_018.c	func_800CB328	259	CAST_SIGN	s16	obj	14	Unkstruct_8011D030	unkC.i.hi.s	KEPT: member DIFF (func_800CB328 DIFF in 1 object(s))
+src/md_MAIN_018/md_MAIN_018.c	func_800CB328	278	CAST_SIGN	u32	obj	44	Unkstruct_8011D030	unk2C.val.u	KEPT: member DIFF (func_800CB328 DIFF in 1 object(s))
+src/md_MAIN_018/md_MAIN_018.c	func_800CB328	285	CAST_ALIAS	u16	obj	6	Unkstruct_8011D030	unk4.i.hi.u	KEPT: member DIFF (func_800CB328 DIFF in 1 object(s))
+src/md_MAIN_018/md_MAIN_018.c	func_800CB328	286	CAST_ALIAS	u16	obj	10	Unkstruct_8011D030	unk8.i.hi.u	KEPT: member DIFF (func_800CB328 DIFF in 1 object(s))
+src/md_MAIN_019/md_MAIN_019.c	func_800CBEC0	548	CAST_ALIAS	u16	arg0	96	Unkstruct_80126B58	unk60.u	KEPT: member DIFF (func_800CBEC0 DIFF in 1 object(s))
+src/md_MAIN_026/md_MAIN_026.c	func_800CB278	202	CAST_ALIAS	s16	param_1	96	Unkstruct_80126B58	unk60.s	KEPT: member DIFF (func_800CB278 DIFF in 1 object(s))
+src/md_MAIN_026/md_MAIN_026.c	func_800CB278	205	CAST_ALIAS	s32	param_1	80	Unkstruct_80126B58	unk50	KEPT: member DIFF (func_800CB278 DIFF in 1 object(s))
+src/md_MAIN_026/md_MAIN_026.c	func_800CB6E8	360	CAST_ALIAS	s16	arg0	18	Unkstruct_801202A0	unk10.i.hi.s	KEPT: member DIFF (func_800CB6E8 DIFF in 1 object(s))
+src/md_MAIN_026/md_MAIN_026.c	func_800CB6E8	363	CAST_WIDTH	u16	arg0	24	Unkstruct_801202A0	unk18.i.lo	KEPT: member DIFF (func_800CB6E8 DIFF in 1 object(s))
+src/md_MAIN_026/md_MAIN_026.c	func_800CB6E8	364	CAST_WIDTH	u16	arg0	24	Unkstruct_801202A0	unk18.i.lo	KEPT: member DIFF (func_800CB6E8 DIFF in 1 object(s))
+src/md_MAIN_032/md_MAIN_032.c	func_800CB188	155	CAST_ALIAS	s32	s1	4	Unkstruct_8001C9D0	head.unk4.s	KEPT: member DIFF (func_800CB188 DIFF in 1 object(s))
+src/md_MAIN_046/md_MAIN_046.c	func_800CCFA8	185	CAST_ALIAS	s32	a0	564	Unkstruct_80126B58	unk234.val	KEPT: member DIFF (func_800CCFA8 DIFF in 1 object(s))
+src/md_MAIN_046/md_MAIN_046.c	func_800CCFDC	221	CAST_ALIAS	s32	arg0	564	Unkstruct_80126B58	unk234.val	KEPT: member DIFF (func_800CCFDC DIFF in 1 object(s))
+src/md_MAIN_046/md_MAIN_046.c	func_800CCFDC	229	CAST_SIGN	s32	arg0	68	Unkstruct_80126B58	unk44.s	KEPT: member DIFF (func_800CCFDC DIFF in 1 object(s))
+src/md_MAIN_046/md_MAIN_046.c	func_800CD0DC	261	CAST_ALIAS	s32	arg0	564	Unkstruct_80126B58	unk234.val	KEPT: member DIFF (func_800CD0DC DIFF in 1 object(s))
+src/md_MAIN_046/md_MAIN_046.c	func_800CD0DC	275	CAST_SIGN	s32	arg0	68	Unkstruct_80126B58	unk44.s	KEPT: member DIFF (func_800CD0DC DIFF in 1 object(s))
+src/md_MAIN_046/md_MAIN_046.c	func_800CD884	583	CAST_SIGN	s16	arg0	96	Unkstruct_80126B58	unk60.s	KEPT: member DIFF (func_800CD884 DIFF in 1 object(s))
+src/md_MAIN_047/md_MAIN_047.c	func_800CD314	252	CAST_ALIAS	s32	p	4	RenderHead	unk4.s	KEPT: member DIFF (func_800CD314 DIFF in 1 object(s))
+src/md_MAIN_047/md_MAIN_047.c	func_800CD314	253	CAST_ALIAS	u16	p	24	RenderHead	unk18.w.unk18.u	KEPT: member DIFF (func_800CD314 DIFF in 1 object(s))
+src/md_SC02_009/md_SC02_009.c	func_801E5030	163	CAST_ALIAS	u16	s0	2	Unkstruct_801202A0	unk2.u	KEPT: member DIFF (func_801E5030 DIFF in 1 object(s))
+src/md_SC02_009/md_SC02_009.c	func_801E514C	211	CAST_SIGN	u16	a0	2	Unkstruct_801202A0	unk2.u	KEPT: member DIFF (func_801E514C DIFF in 1 object(s))
+src/md_SC02_009/md_SC02_009.c	func_801E51C0	232	CAST_SIGN	u16	a0	2	Unkstruct_801202A0	unk2.u	KEPT: member DIFF (func_801E51C0 DIFF in 1 object(s))
+src/md_SC02_009/md_SC02_009.c	func_801E5240	249	CAST_SIGN	u16	a0	2	Unkstruct_801202A0	unk2.u	KEPT: member DIFF (func_801E5240 DIFF in 1 object(s))
+src/md_SC02_009/md_SC02_009.c	func_801E52BC	266	CAST_SIGN	u16	a0	2	Unkstruct_801202A0	unk2.u	KEPT: member DIFF (func_801E52BC DIFF in 1 object(s))
+src/md_SC02_009/md_SC02_009.c	func_801E548C	360	CAST_SIGN	u16	a0	2	Unkstruct_801202A0	unk2.u	KEPT: member DIFF (func_801E548C DIFF in 1 object(s))
+src/md_SC02_009/md_SC02_009.c	func_801E5518	375	CAST_SIGN	u16	a0	2	Unkstruct_801202A0	unk2.u	KEPT: member DIFF (func_801E5518 DIFF in 1 object(s))
+src/md_SC02_009/md_SC02_009.c	func_801E55F4	411	CAST_SIGN	u16	a0	2	Unkstruct_801202A0	unk2.u	KEPT: member DIFF (func_801E55F4 DIFF in 1 object(s))
+src/md_SC02_009/md_SC02_009.c	func_801E56D8	447	CAST_SIGN	u16	a0	2	Unkstruct_801202A0	unk2.u	KEPT: member DIFF (func_801E56D8 DIFF in 1 object(s))
+src/md_SC02_009/md_SC02_009.c	func_801E5B3C	634	CAST_WIDTH	s32	s0	4	Unkstruct_800B5BD8	head.unk4.s	KEPT: member DIFF (func_801E5B3C DIFF in 1 object(s))
+src/md_SC02_009/md_SC02_009.c	func_801E5B3C	634	CAST_WIDTH	s32	s0	4	Unkstruct_800B5BD8	head.unk4.s	KEPT: member DIFF (func_801E5B3C DIFF in 1 object(s))
+src/md_SC02_009/md_SC02_009.c	func_801E5B3C	639	CAST_ALIAS	s16	s0	12	Unkstruct_800B5BD8	head.unk8.w.unkC.s	KEPT: member DIFF (func_801E5B3C DIFF in 1 object(s))
+src/md_SC02_009/md_SC02_009.c	func_801E5B3C	640	CAST_WIDTH	s32	s0	4	Unkstruct_800B5BD8	head.unk4.s	KEPT: member DIFF (func_801E5B3C DIFF in 1 object(s))
+src/md_SC02_009/md_SC02_009.c	func_801E5B3C	640	CAST_WIDTH	s32	s0	4	Unkstruct_800B5BD8	head.unk4.s	KEPT: member DIFF (func_801E5B3C DIFF in 1 object(s))
+src/md_SC02_009/md_SC02_009.c	func_801E5B3C	641	CAST_ALIAS	s16	s0	16	Unkstruct_800B5BD8	head.unk10.w.unk10.s	KEPT: member DIFF (func_801E5B3C DIFF in 1 object(s))
+src/md_SC02_009/md_SC02_009.c	func_801E5B3C	643	CAST_WIDTH	s16	s0	20	Unkstruct_800B5BD8	head.unk10.w.unk14.s	KEPT: member DIFF (func_801E5B3C DIFF in 1 object(s))
+src/md_SC03_074/md_SC03_074.c	func_801EFE5C	357	CAST_ALIAS	u16	a0	6	Unkstruct_801202A0	unk4.i.hi.u	KEPT: member DIFF (func_801EFE5C DIFF in 1 object(s))
+src/md_SC03_074/md_SC03_074.c	func_801EFE5C	358	CAST_ALIAS	u16	a0	10	Unkstruct_801202A0	unk8.i.hi.u	KEPT: member DIFF (func_801EFE5C DIFF in 1 object(s))
+src/md_SC03_077/md_SC03_077_jr_801EFB58.c	func_801EFF20	232	CAST_ALIAS	s32	D_801EF3EC	4	Cmd_80178D40	a.w	KEPT: member DIFF (func_801EFF20 DIFF in 1 object(s))
+src/md_SC03_133/md_SC03_133.c	func_801E2FF4	379	CAST_ALIAS	s16	a0	6	Unkstruct_801202A0	unk4.i.hi.s	KEPT: member DIFF (func_801E2FF4 DIFF in 1 object(s))
+src/md_SC03_133/md_SC03_133.c	func_801E2FF4	380	CAST_ALIAS	s16	a0	10	Unkstruct_801202A0	unk8.i.hi.s	KEPT: member DIFF (func_801E2FF4 DIFF in 1 object(s))
+src/md_SC04_025/md_SC04_025.c	func_801E855C	381	CAST_ALIAS	s16	a0	6	Unkstruct_801202A0	unk4.i.hi.s	KEPT: member DIFF (func_801E855C DIFF in 1 object(s))
+src/md_SC04_025/md_SC04_025.c	func_801E855C	383	CAST_ALIAS	s16	a0	10	Unkstruct_801202A0	unk8.i.hi.s	KEPT: member DIFF (func_801E855C DIFF in 1 object(s))
+src/md_SC04_028/md_SC04_028_jr_801E8238.c	func_801E8600	236	CAST_ALIAS	s32	D_801E7AAC	4	Cmd_80178D40	a.w	KEPT: member DIFF (func_801E8600 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A1F38	1526	CAST_ALIAS	s32	s0	32	Unkstruct_801202A0	unk20.val	KEPT: member DIFF (func_801A1F38 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A3334	2407	CAST_WIDTH	s32	s1	4	Unkstruct_801202A0	unk4.val	KEPT: member DIFF (func_801A3334 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A3334	2408	CAST_WIDTH	s32	s1	8	Unkstruct_801202A0	unk8.val	KEPT: member DIFF (func_801A3334 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A3334	2409	CAST_WIDTH	s32	s1	12	Unkstruct_801202A0	unkC.val	KEPT: member DIFF (func_801A3334 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A3638	2567	CAST_WIDTH	u16	s0	94	Unkstruct_801202A0	unk5C.h.unk5E.u	KEPT: member DIFF (func_801A3638 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A3638	2573	CAST_SIGN	void *	s0	32	Unkstruct_801202A0	unk20.p	KEPT: member DIFF (func_801A3638 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A3638	2579	CAST_WIDTH	s32	s0	4	Unkstruct_801202A0	unk4.val	KEPT: member DIFF (func_801A3638 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A3638	2580	CAST_WIDTH	s32	s0	8	Unkstruct_801202A0	unk8.val	KEPT: member DIFF (func_801A3638 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A3638	2581	CAST_WIDTH	s32	s0	12	Unkstruct_801202A0	unkC.val	KEPT: member DIFF (func_801A3638 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A43E8	2986	CAST_WIDTH	u16	a0	94	Unkstruct_801202A0	unk5C.h.unk5E.u	KEPT: member DIFF (func_801A43E8 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A4CF4	3372	CAST_WIDTH	s32	a0	4	Unkstruct_801202A0	unk4.val	KEPT: member DIFF (func_801A4CF4 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A4CF4	3373	CAST_WIDTH	s32	a0	8	Unkstruct_801202A0	unk8.val	KEPT: member DIFF (func_801A4CF4 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A4CF4	3374	CAST_WIDTH	s32	a0	12	Unkstruct_801202A0	unkC.val	KEPT: member DIFF (func_801A4CF4 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A5674	3808	CAST_SIGN	s16	e	10	Unkstruct_801202A0	unk8.i.hi.s	KEPT: member DIFF (func_801A5674 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A58D8	3908	CAST_SIGN	u16	a0	2	Unkstruct_801202A0	unk2.u	KEPT: member DIFF (func_801A58D8 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A5BBC	4015	CAST_SIGN	s16	arg0	44	Unkstruct_8011DB30	unk2C.i.lo.s	KEPT: member DIFF (func_801A5BBC DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A5E44	4128	CAST_WIDTH	u8	param_1	252	Unkstruct_801202A0	unkFC.b	KEPT: member DIFF (func_801A5E44 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A5E44	4129	CAST_WIDTH	u8	param_1	252	Unkstruct_801202A0	unkFC.b	KEPT: member DIFF (func_801A5E44 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A5E44	4145	CAST_WIDTH	u8	param_1	252	Unkstruct_801202A0	unkFC.b	KEPT: member DIFF (func_801A5E44 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A5F6C	4190	CAST_SIGN	u16	a0	2	Unkstruct_801202A0	unk2.u	KEPT: member DIFF (func_801A5F6C DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A6038	4224	CAST_ALIAS	u16	s0	6	Unkstruct_801202A0	unk4.i.hi.u	KEPT: member DIFF (func_801A6038 DIFF in 1 object(s))
+src/md_SC07_003/md_SC07_003.c	func_801A6038	4230	CAST_ALIAS	s16	s0	14	Unkstruct_801202A0	unkC.i.hi.s	KEPT: member DIFF (func_801A6038 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801A4570	2964	CAST_ALIAS	s16	arg0	254	Unkstruct_801202A0	unkFE.s	KEPT: member DIFF (func_801A4570 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801A4570	2966	CAST_WIDTH	u16	arg0	80	Unkstruct_801202A0	unk50.w.unk50.u	KEPT: member DIFF (func_801A4570 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801A90D8	6062	CAST_ALIAS	s16	a0	10	Unkstruct_801202A0	unk8.i.hi.s	KEPT: member DIFF (func_801A90D8 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801A90D8	6088	CAST_ALIAS	u16	a0	6	Unkstruct_801202A0	unk4.i.hi.u	KEPT: member DIFF (func_801A90D8 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801A90D8	6096	CAST_WIDTH	s32	a0	16	Unkstruct_801202A0	unk10.val	KEPT: member DIFF (func_801A90D8 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801A94A0	6233	CAST_ALIAS	s16	s1	10	Unkstruct_801202A0	unk8.i.hi.s	KEPT: member DIFF (func_801A94A0 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801A94A0	6243	CAST_ALIAS	s16	s1	6	Unkstruct_801202A0	unk4.i.hi.s	KEPT: member DIFF (func_801A94A0 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801A9CAC	6576	CAST_WIDTH	s16	r	28	Unkstruct_8001C9D0	head.unk18.w.unk1C.s	KEPT: member DIFF (func_801A9CAC DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801A9CAC	6585	CAST_WIDTH	s16	r	28	Unkstruct_8001C9D0	head.unk18.w.unk1C.s	KEPT: member DIFF (func_801A9CAC DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AAA6C	7064	CAST_WIDTH	u16	a0	80	Unkstruct_801202A0	unk50.w.unk50.u	KEPT: member DIFF (func_801AAA6C DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801ABC8C	7935	CAST_SIGN	s16	a0	44	Unkstruct_8011DB30	unk2C.i.lo.s	KEPT: member DIFF (func_801ABC8C DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801ABC8C	7941	CAST_WIDTH	u16	a0	48	Unkstruct_8011DB30	unk30.i.lo.u	KEPT: member DIFF (func_801ABC8C DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801ABC8C	7946	CAST_WIDTH	u16	a0	48	Unkstruct_8011DB30	unk30.i.lo.u	KEPT: member DIFF (func_801ABC8C DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801ABFF8	8106	CAST_SIGN	void *	arg0	204	Unkstruct_801202A0	unkCC.p	KEPT: member DIFF (func_801ABFF8 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AC234	8183	CAST_SIGN	s16	a0	10	Unkstruct_8011DB30	unk8.i.hi.s	KEPT: member DIFF (func_801AC234 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AC234	8183	CAST_SIGN	s16	a0	44	Unkstruct_8011DB30	unk2C.i.lo.s	KEPT: member DIFF (func_801AC234 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AC3C8	8263	CAST_SIGN	void *	a0	204	Unkstruct_801202A0	unkCC.p	KEPT: member DIFF (func_801AC3C8 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801ACE5C	8758	CAST_WIDTH	s16	v1	28	Unkstruct_8001C9D0	head.unk18.w.unk1C.s	KEPT: member DIFF (func_801ACE5C DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AD068	8835	CAST_SIGN	void *	arg0	204	Unkstruct_801202A0	unkCC.p	KEPT: member DIFF (func_801AD068 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AD068	8836	CAST_SIGN	void *	arg0	208	Unkstruct_801202A0	unkD0.p	KEPT: member DIFF (func_801AD068 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AD068	8864	CAST_SIGN	void *	arg0	204	Unkstruct_801202A0	unkCC.p	KEPT: member DIFF (func_801AD068 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AD068	8869	CAST_SIGN	void *	arg0	208	Unkstruct_801202A0	unkD0.p	KEPT: member DIFF (func_801AD068 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AD914	9221	CAST_WIDTH	u16	inner	28	Unkstruct_8001C9D0	head.unk18.w.unk1C.u	KEPT: member DIFF (func_801AD914 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AE060	9577	CAST_SIGN	s16	s0	254	Unkstruct_801202A0	unkFE.s	KEPT: member DIFF (func_801AE060 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AE060	9582	CAST_ALIAS	u16	s0	52	Unkstruct_801202A0	unk34.u	KEPT: member DIFF (func_801AE060 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AE138	9621	CAST_SIGN	s16	d	10	Unkstruct_801202A0	unk8.i.hi.s	KEPT: member DIFF (func_801AE138 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AE138	9622	CAST_SIGN	s16	d	14	Unkstruct_801202A0	unkC.i.hi.s	KEPT: member DIFF (func_801AE138 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AE220	9674	CAST_WIDTH	u16	v20	28	Unkstruct_8001C9D0	head.unk18.w.unk1C.u	KEPT: member DIFF (func_801AE220 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AE220	9680	CAST_WIDTH	u16	r	28	Unkstruct_8001C9D0	head.unk18.w.unk1C.u	KEPT: member DIFF (func_801AE220 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AE324	9710	CAST_WIDTH	s16	v1	28	Unkstruct_8001C9D0	head.unk18.w.unk1C.s	KEPT: member DIFF (func_801AE324 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AE734	9906	CAST_SIGN	s16	s0	44	Unkstruct_8011DB30	unk2C.i.lo.s	KEPT: member DIFF (func_801AE734 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AE82C	9918	CAST_WIDTH	s32	a0	52	Unkstruct_8011DB30	unk34.val.s	KEPT: member DIFF (func_801AE82C DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AE82C	9925	CAST_SIGN	u16	a0	2	Unkstruct_8011DB30	unk2.u	KEPT: member DIFF (func_801AE82C DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AE8B0	9938	CAST_SIGN	u16	a0	2	Unkstruct_8011DB30	unk2.u	KEPT: member DIFF (func_801AE8B0 DIFF in 1 object(s))
+src/md_SC07_004/md_SC07_004.c	func_801AE908	9954	CAST_WIDTH	s32	a0	52	Unkstruct_8011DB30	unk34.val.s	KEPT: member DIFF (func_801AE908 DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012.c	func_8012E364	1403	CAST_ALIAS	s16	arg0	92	Unkstruct_801202A0	unk5C.h.unk5C.s	KEPT: member DIFF (func_8012E364 DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_80135EB0.c	func_80136A94	1088	CAST_ALIAS	s32	a1	80	Unkstruct_8001C9D0	unk34.f.unk50	KEPT: member DIFF (func_80136A94 DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_8013F350.c	func_80143D28	2792	CAST_WIDTH	s16	iVar3	20	Unkstruct_8001C9D0	head.unk10.w.unk14.s	KEPT: member DIFF (func_80143D28 DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_8013F350.c	func_80143D28	2813	CAST_WIDTH	s16	iVar3	28	Unkstruct_8001C9D0	head.unk18.w.unk1C.s	KEPT: member DIFF (func_80143D28 DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_8013F350.c	func_801442F8	2936	CAST_SIGN	u16	param_1	2	Unkstruct_801202A0	unk2.u	KEPT: member DIFF (func_801442F8 DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_801458E0.c	func_80153D7C	4188	CAST_ALIAS	u16	param_1	580	Unkstruct_80126B58	unk244.u	KEPT: member DIFF (func_80153D7C DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_801458E0.c	func_80153D7C	4188	CAST_SIGN	u16	param_1	6	Unkstruct_80126B58	unk4.i.hi.u	KEPT: member DIFF (func_80153D7C DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_801458E0.c	func_80153D7C	4189	CAST_SIGN	u16	param_1	10	Unkstruct_80126B58	unk8.i.hi.u	KEPT: member DIFF (func_80153D7C DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_801458E0.c	func_80153D7C	4190	CAST_ALIAS	u16	param_1	584	Unkstruct_80126B58	unk248.u	KEPT: member DIFF (func_80153D7C DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_801458E0.c	func_80153D7C	4190	CAST_SIGN	u16	param_1	14	Unkstruct_80126B58	unkC.i.hi.u	KEPT: member DIFF (func_80153D7C DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_8015A3C8.c	func_801647A4	6491	CAST_ALIAS	u16	iVar1	44	Unkstruct_8001C9D0	head.unk2C.u	KEPT: member DIFF (func_801647A4 DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_8015A3C8.c	func_801647A4	6495	CAST_ALIAS	u16	iVar1	26	Unkstruct_8001C9D0	head.unk18.w.unk1A.u	KEPT: member DIFF (func_801647A4 DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_8015A3C8.c	func_80164930	6529	CAST_ALIAS	short	iVar3	28	Unkstruct_8001C9D0	head.unk18.w.unk1C.s	KEPT: member DIFF (func_80164930 DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_8015A3C8.c	func_80164930	6530	CAST_ALIAS	short	iVar3	24	Unkstruct_8001C9D0	head.unk18.w.unk18.s	KEPT: member DIFF (func_80164930 DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_8015A3C8.c	func_80164930	6531	CAST_ALIAS	short	iVar3	18	Unkstruct_8001C9D0	head.unk10.w.unk12.s	KEPT: member DIFF (func_80164930 DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_8015A3C8.c	func_80164930	6531	CAST_SIGN	u16	iVar3	18	Unkstruct_8001C9D0	head.unk10.w.unk12.u	KEPT: member DIFF (func_80164930 DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_8015A3C8.c	func_80164930	6559	CAST_SIGN	u16	iVar3	18	Unkstruct_8001C9D0	head.unk10.w.unk12.u	KEPT: member DIFF (func_80164930 DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_8015A3C8.c	func_80169408	8343	CAST_WIDTH	s32	s2	44	Unkstruct_8011D030	unk2C.val.s	KEPT: member DIFF (func_80169408 DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_8015A3C8.c	func_80169408	8359	CAST_SIGN	u16	s2	10	Unkstruct_8011D030	unk8.i.hi.u	KEPT: member DIFF (func_80169408 DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_8015A3C8.c	func_80169408	8366	CAST_SIGN	u16	s2	2	Unkstruct_8011D030	unk2.u	KEPT: member DIFF (func_80169408 DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_8015A3C8.c	func_8016A290	8644	CAST_ALIAS	u16	param_1	6	Unkstruct_8011D030	unk4.i.hi.u	KEPT: member DIFF (func_8016A290 DIFF in 1 object(s))
+src/ov_MAIN_012/ov_MAIN_012_jr_8015A3C8.c	func_8016A290	8645	CAST_ALIAS	u16	param_1	10	Unkstruct_8011D030	unk8.i.hi.u	KEPT: member DIFF (func_8016A290 DIFF in 1 object(s))
+src/shared/ov/cls_001ead61eeb5.h	SHARED_FN	7	CAST_WIDTH	s16	param_1	8	Unkstruct_80126948	unk8.v1.unk0	KEPT: member DIFF (shared body: 1 DIFF object(s))
+src/shared/ov/cls_001ead61eeb5.h	SHARED_FN	8	CAST_WIDTH	s16	param_1	16	Unkstruct_80126948	unk10.i.lo	KEPT: member DIFF (shared body: 1 DIFF object(s))
+src/shared/ov/cls_001ead61eeb5.h	SHARED_FN	8	CAST_WIDTH	s16	param_1	20	Unkstruct_80126948	unk14.v1.unk0	KEPT: member DIFF (shared body: 1 DIFF object(s))
+src/shared/ov/cls_1a8ff18bfb76.h	SHARED_FN	23	CAST_ALIAS	u16	a0	2	Unkstruct_801202A0	unk2.u	KEPT: member DIFF (shared body: 4 DIFF object(s))
+src/shared/ov/cls_1a8ff18bfb76.h	SHARED_FN	24	CAST_ALIAS	u16	a0	52	Unkstruct_801202A0	unk34.u	KEPT: member DIFF (shared body: 4 DIFF object(s))
+src/shared/ov/cls_1a8ff18bfb76.h	SHARED_FN	25	CAST_ALIAS	s32	a0	28	Unkstruct_801202A0	unk1C.s	KEPT: member DIFF (shared body: 4 DIFF object(s))
+src/shared/ov/cls_4771362e4429.h	SHARED_FN	8	CAST_WIDTH	s32	a0	16	Unkstruct_801202A0	unk10.val	KEPT: member DIFF (shared body: 4 DIFF object(s))
+src/shared/ov/cls_4771362e4429.h	SHARED_FN	9	CAST_WIDTH	s32	a0	24	Unkstruct_801202A0	unk18.val	KEPT: member DIFF (shared body: 4 DIFF object(s))
+src/shared/ov/func_8012E364__6d96fc6c.h	func_8012E364	21	CAST_ALIAS	s16	arg0	92	Unkstruct_801202A0	unk5C.h.unk5C.s	KEPT: member DIFF (func_8012E364 DIFF in 3 object(s))
+src/shared/ov/func_80136A94__71c439bf.h	func_80136A94	30	CAST_ALIAS	s32	a1	80	Unkstruct_8001C9D0	unk34.f.unk50	KEPT: member DIFF (func_80136A94 DIFF in 3 object(s))
+src/shared/ov/func_80136A94__b58271ec.h	func_80136A94	30	CAST_ALIAS	s32	a1	80	Unkstruct_8001C9D0	unk34.f.unk50	KEPT: member DIFF (func_80136A94 DIFF in 2 object(s))
+src/shared/ov/func_801397B0__8593e641.h	func_801397B0	38	CAST_ALIAS	u16	e	50	struct S8013A0A4	unk32	KEPT: member DIFF (func_801397B0 DIFF in 3 object(s))
+src/shared/ov/func_801397B0__8593e641.h	func_801397B0	51	CAST_ALIAS	u16	e	40	struct S8013A0A4	unk28.u	KEPT: member DIFF (func_801397B0 DIFF in 3 object(s))
+src/shared/ov/func_801397B0__8593e641.h	func_801397B0	54	CAST_ALIAS	u16	e	40	struct S8013A0A4	unk28.u	KEPT: member DIFF (func_801397B0 DIFF in 3 object(s))
+src/shared/ov/func_801397B0__8593e641.h	func_801397B0	57	CAST_ALIAS	u16	e	42	struct S8013A0A4	unk2A.u	KEPT: member DIFF (func_801397B0 DIFF in 3 object(s))
+src/shared/ov/func_801397B0__ff08ee75.h	func_801397B0	38	CAST_ALIAS	u16	e	50	struct S8013A0A4	unk32	KEPT: member DIFF (func_801397B0 DIFF in 2 object(s))
+src/shared/ov/func_801397B0__ff08ee75.h	func_801397B0	51	CAST_ALIAS	u16	e	40	struct S8013A0A4	unk28.u	KEPT: member DIFF (func_801397B0 DIFF in 2 object(s))
+src/shared/ov/func_801397B0__ff08ee75.h	func_801397B0	54	CAST_ALIAS	u16	e	40	struct S8013A0A4	unk28.u	KEPT: member DIFF (func_801397B0 DIFF in 2 object(s))
+src/shared/ov/func_801397B0__ff08ee75.h	func_801397B0	57	CAST_ALIAS	u16	e	42	struct S8013A0A4	unk2A.u	KEPT: member DIFF (func_801397B0 DIFF in 2 object(s))
+src/shared/ov/func_8013C0F8__6e43c7c8.h	func_8013C0F8	13	CAST_ALIAS	int	param_1	12	ModelBlob_8013C0F8	ofs	KEPT: member DIFF (func_8013C0F8 DIFF in 3 object(s))
+src/shared/ov/func_8013C0F8__6e43c7c8.h	func_8013C0F8	14	CAST_ALIAS	int	param_1	12	ModelBlob_8013C0F8	ofs	KEPT: member DIFF (func_8013C0F8 DIFF in 3 object(s))
+src/shared/ov/func_8013C0F8__6e43c7c8.h	func_8013C0F8	15	CAST_ALIAS	int	param_1	16	ModelBlob_8013C0F8	ofs2	KEPT: member DIFF (func_8013C0F8 DIFF in 3 object(s))
+src/shared/ov/func_8013C0F8__6e43c7c8.h	func_8013C0F8	15	CAST_ALIAS	int	param_1	16	ModelBlob_8013C0F8	ofs2	KEPT: member DIFF (func_8013C0F8 DIFF in 3 object(s))
+src/shared/ov/func_8013C0F8__t95d2c582.h	func_8013C0F8	13	CAST_ALIAS	int	param_1	12	ModelBlob_8013C0F8	ofs	KEPT: member DIFF (func_8013C0F8 DIFF in 137 object(s))
+src/shared/ov/func_8013C0F8__t95d2c582.h	func_8013C0F8	14	CAST_ALIAS	int	param_1	12	ModelBlob_8013C0F8	ofs	KEPT: member DIFF (func_8013C0F8 DIFF in 137 object(s))
+src/shared/ov/func_8013C0F8__t95d2c582.h	func_8013C0F8	15	CAST_ALIAS	int	param_1	16	ModelBlob_8013C0F8	ofs2	KEPT: member DIFF (func_8013C0F8 DIFF in 137 object(s))
+src/shared/ov/func_8013C0F8__t95d2c582.h	func_8013C0F8	15	CAST_ALIAS	int	param_1	16	ModelBlob_8013C0F8	ofs2	KEPT: member DIFF (func_8013C0F8 DIFF in 137 object(s))
+src/shared/ov/func_8013C360.h	func_8013C360	7	CAST_ALIAS	u32	a0	8	RelocBlob_8013C414	count	KEPT: member DIFF (func_8013C360 DIFF in 141 object(s))
+src/shared/ov/func_8013C360.h	func_8013C360	8	CAST_ALIAS	s32	p	4	RelocEnt_8013C414	unk4.val	KEPT: member DIFF (func_8013C360 DIFF in 141 object(s))
+src/shared/ov/func_8013C414__6f066d2f.h	func_8013C414	16	CAST_ALIAS	s32	param_2	4	RelocBlob_8013C414	done	KEPT: member DIFF (func_8013C414 DIFF in 3 object(s))
+src/shared/ov/func_8013C414__6f066d2f.h	func_8013C414	19	CAST_ALIAS	s32	param_2	12	RelocBlob_8013C414	ofs	KEPT: member DIFF (func_8013C414 DIFF in 3 object(s))
+src/shared/ov/func_8013C414__6f066d2f.h	func_8013C414	22	CAST_ALIAS	u32	param_2	8	RelocBlob_8013C414	count	KEPT: member DIFF (func_8013C414 DIFF in 3 object(s))
+src/shared/ov/func_8013C414__6f066d2f.h	func_8013C414	60	CAST_ALIAS	s32	param_2	4	RelocBlob_8013C414	done	KEPT: member DIFF (func_8013C414 DIFF in 3 object(s))
+src/shared/ov/func_8013C414__6f066d2f.h	func_8013C414	62	CAST_ALIAS	u32	param_2	8	RelocBlob_8013C414	count	KEPT: member DIFF (func_8013C414 DIFF in 3 object(s))
+src/shared/ov/func_8013C414__6f066d2f.h	func_8013C414	70	CAST_ALIAS	u32	param_2	8	RelocBlob_8013C414	count	KEPT: member DIFF (func_8013C414 DIFF in 3 object(s))
+src/shared/ov/func_8013C414__t0f8a552a.h	func_8013C414	16	CAST_ALIAS	s32	param_2	4	RelocBlob_8013C414	done	KEPT: member DIFF (func_8013C414 DIFF in 137 object(s))
+src/shared/ov/func_8013C414__t0f8a552a.h	func_8013C414	19	CAST_ALIAS	s32	param_2	12	RelocBlob_8013C414	ofs	KEPT: member DIFF (func_8013C414 DIFF in 137 object(s))
+src/shared/ov/func_8013C414__t0f8a552a.h	func_8013C414	22	CAST_ALIAS	u32	param_2	8	RelocBlob_8013C414	count	KEPT: member DIFF (func_8013C414 DIFF in 137 object(s))
+src/shared/ov/func_8013C414__t0f8a552a.h	func_8013C414	60	CAST_ALIAS	s32	param_2	4	RelocBlob_8013C414	done	KEPT: member DIFF (func_8013C414 DIFF in 137 object(s))
+src/shared/ov/func_8013C414__t0f8a552a.h	func_8013C414	62	CAST_ALIAS	u32	param_2	8	RelocBlob_8013C414	count	KEPT: member DIFF (func_8013C414 DIFF in 137 object(s))
+src/shared/ov/func_8013C414__t0f8a552a.h	func_8013C414	70	CAST_ALIAS	u32	param_2	8	RelocBlob_8013C414	count	KEPT: member DIFF (func_8013C414 DIFF in 137 object(s))
+src/shared/ov/func_801439FC.h	func_801439FC	32	CAST_ALIAS	s16	s0	12	Unkstruct_801202A0	unkC.i.lo	KEPT: member DIFF (func_801439FC DIFF in 141 object(s))
+src/shared/ov/func_801439FC.h	func_801439FC	33	CAST_ALIAS	s32	s0	4	Unkstruct_801202A0	unk4.val	KEPT: member DIFF (func_801439FC DIFF in 141 object(s))
+src/shared/ov/func_801439FC.h	func_801439FC	34	CAST_ALIAS	s16	s0	16	Unkstruct_801202A0	unk10.i.lo	KEPT: member DIFF (func_801439FC DIFF in 141 object(s))
+src/shared/ov/func_80143EBC.h	func_80143EBC	39	CAST_ALIAS	s16	s0	16	Unkstruct_801202A0	unk10.i.lo	KEPT: member DIFF (func_80143EBC DIFF in 141 object(s))
+src/shared/ov/func_80146128.h	func_80146128	60	CAST_ALIAS	u16	p	2	Unkstruct_8001C9D0	head.unk2.u	KEPT: member DIFF (func_80146128 DIFF in 141 object(s))
+src/shared/ov/func_801463A0.h	func_801463A0	40	CAST_ALIAS	short	obj	8	Unkstruct_8001C9D0	head.unk8.w.unk8.s	KEPT: member DIFF (func_801463A0 DIFF in 141 object(s))
+src/shared/ov/func_801463A0.h	func_801463A0	41	CAST_ALIAS	s32	obj	72	Unkstruct_8001C9D0	unk34.f.unk48	KEPT: member DIFF (func_801463A0 DIFF in 141 object(s))
+src/shared/ov/func_801463A0.h	func_801463A0	43	CAST_ALIAS	short	obj	10	Unkstruct_8001C9D0	head.unk8.w.unkA.s	KEPT: member DIFF (func_801463A0 DIFF in 141 object(s))
+src/shared/ov/func_801463A0.h	func_801463A0	44	CAST_ALIAS	s32	obj	76	Unkstruct_8001C9D0	unk34.f.unk4C	KEPT: member DIFF (func_801463A0 DIFF in 141 object(s))
+src/shared/ov/func_80146CC8.h	func_80146CC8	8	CAST_ALIAS	s32	a0	16	Unkstruct_80126B58	unk10.val	KEPT: member DIFF (func_80146CC8 DIFF in 141 object(s))
+src/shared/ov/func_80146CC8.h	func_80146CC8	9	CAST_ALIAS	s32	a0	20	Unkstruct_80126B58	unk14	KEPT: member DIFF (func_80146CC8 DIFF in 141 object(s))
+src/shared/ov/func_80146CC8.h	func_80146CC8	10	CAST_ALIAS	s32	a0	24	Unkstruct_80126B58	unk18.val	KEPT: member DIFF (func_80146CC8 DIFF in 141 object(s))
+src/shared/ov/func_80146D30.h	func_80146D30	8	CAST_ALIAS	s32	a0	16	Unkstruct_80126B58	unk10.val	KEPT: member DIFF (func_80146D30 DIFF in 141 object(s))
+src/shared/ov/func_80146D30.h	func_80146D30	9	CAST_ALIAS	s32	a0	20	Unkstruct_80126B58	unk14	KEPT: member DIFF (func_80146D30 DIFF in 141 object(s))
+src/shared/ov/func_80146D30.h	func_80146D30	10	CAST_ALIAS	s32	a0	24	Unkstruct_80126B58	unk18.val	KEPT: member DIFF (func_80146D30 DIFF in 141 object(s))
+src/shared/ov/func_80147B5C.h	func_80147B5C	22	CAST_ALIAS	s32	arg0	16	Unkstruct_80126B58	unk10.val	KEPT: member DIFF (func_80147B5C DIFF in 141 object(s))
+src/shared/ov/func_80147B5C.h	func_80147B5C	23	CAST_ALIAS	s32	arg0	20	Unkstruct_80126B58	unk14	KEPT: member DIFF (func_80147B5C DIFF in 141 object(s))
+src/shared/ov/func_80147B5C.h	func_80147B5C	24	CAST_ALIAS	s32	arg0	24	Unkstruct_80126B58	unk18.val	KEPT: member DIFF (func_80147B5C DIFF in 141 object(s))
+src/shared/ov/func_80149290.h	func_80149290	9	CAST_ALIAS	Unkstruct_8001C9D0 *	a0	32	Unkstruct_80126B58	unk20.m	KEPT: member DIFF (func_80149290 DIFF in 141 object(s))
+src/shared/ov/func_80149290.h	func_80149290	10	CAST_ALIAS	Unkstruct_8001C9D0 *	a0	32	Unkstruct_80126B58	unk20.m	KEPT: member DIFF (func_80149290 DIFF in 141 object(s))
+src/shared/ov/func_80149290.h	func_80149290	11	CAST_ALIAS	Unkstruct_8001C9D0 *	a0	32	Unkstruct_80126B58	unk20.m	KEPT: member DIFF (func_80149290 DIFF in 141 object(s))
+src/shared/ov/func_8014F74C.h	func_8014F74C	31	CAST_ALIAS	s16	arg0	14	Unkstruct_80126B58	unkC.i.hi.s	KEPT: member DIFF (func_8014F74C DIFF in 141 object(s))
+src/shared/ov/func_8014FA70.h	func_8014FA70	14	CAST_ALIAS	u16	a0	138	Unkstruct_80126B58	unk8A.u	KEPT: member DIFF (func_8014FA70 DIFF in 141 object(s))
+src/shared/ov/func_8014FA70.h	func_8014FA70	15	CAST_ALIAS	u16	a0	140	Unkstruct_80126B58	unk8C.u	KEPT: member DIFF (func_8014FA70 DIFF in 141 object(s))
+src/shared/ov/func_8014FA70.h	func_8014FA70	16	CAST_ALIAS	u16	a0	6	Unkstruct_80126B58	unk4.i.hi.u	KEPT: member DIFF (func_8014FA70 DIFF in 141 object(s))
+src/shared/ov/func_8014FA70.h	func_8014FA70	17	CAST_ALIAS	u16	a0	10	Unkstruct_80126B58	unk8.i.hi.u	KEPT: member DIFF (func_8014FA70 DIFF in 141 object(s))
+src/shared/ov/func_8014FA70.h	func_8014FA70	18	CAST_ALIAS	u16	a0	14	Unkstruct_80126B58	unkC.i.hi.u	KEPT: member DIFF (func_8014FA70 DIFF in 141 object(s))
+src/shared/ov/func_8014FA70.h	func_8014FA70	21	CAST_ALIAS	s16	a0	6	Unkstruct_80126B58	unk4.i.hi.s	KEPT: member DIFF (func_8014FA70 DIFF in 141 object(s))
+src/shared/ov/func_8014FA70.h	func_8014FA70	22	CAST_ALIAS	s16	a0	10	Unkstruct_80126B58	unk8.i.hi.s	KEPT: member DIFF (func_8014FA70 DIFF in 141 object(s))
+src/shared/ov/func_8014FC18.h	func_8014FC18	19	CAST_ALIAS	u16	self	14	Unkstruct_80126B58	unkC.i.hi.u	KEPT: member DIFF (func_8014FC18 DIFF in 141 object(s))
+src/shared/ov/func_80150EC4.h	func_80150EC4	15	CAST_ALIAS	u16	a0	6	Unkstruct_80126B58	unk4.i.hi.u	KEPT: member DIFF (func_80150EC4 DIFF in 141 object(s))
+src/shared/ov/func_80150EC4.h	func_80150EC4	16	CAST_ALIAS	u16	a0	10	Unkstruct_80126B58	unk8.i.hi.u	KEPT: member DIFF (func_80150EC4 DIFF in 141 object(s))
+src/shared/ov/func_80150EC4.h	func_80150EC4	17	CAST_ALIAS	u16	a0	14	Unkstruct_80126B58	unkC.i.hi.u	KEPT: member DIFF (func_80150EC4 DIFF in 141 object(s))
+src/shared/ov/func_80150EC4.h	func_80150EC4	18	CAST_ALIAS	RenderHead *	a0	32	Unkstruct_80126B58	unk20.h	KEPT: member DIFF (func_80150EC4 DIFF in 141 object(s))
+src/shared/ov/func_80153D7C__04630c30.h	func_80153D7C	8	CAST_ALIAS	u16	param_1	580	Unkstruct_80126B58	unk244.u	KEPT: member DIFF (func_80153D7C DIFF in 2 object(s))
+src/shared/ov/func_80153D7C__04630c30.h	func_80153D7C	10	CAST_ALIAS	u16	param_1	584	Unkstruct_80126B58	unk248.u	KEPT: member DIFF (func_80153D7C DIFF in 2 object(s))
+src/shared/ov/func_80153D7C__ab751e1b.h	func_80153D7C	8	CAST_ALIAS	u16	param_1	580	Unkstruct_80126B58	unk244.u	KEPT: member DIFF (func_80153D7C DIFF in 3 object(s))
+src/shared/ov/func_80153D7C__ab751e1b.h	func_80153D7C	10	CAST_ALIAS	u16	param_1	584	Unkstruct_80126B58	unk248.u	KEPT: member DIFF (func_80153D7C DIFF in 3 object(s))
+src/shared/ov/func_80169584.h	func_80169584	27	CAST_ALIAS	s32	param_1	44	Unkstruct_8011D030	unk2C.val.s	KEPT: member DIFF (func_80169584 DIFF in 141 object(s))
+src/shared/ov/func_80169584.h	func_80169584	46	CAST_ALIAS	s16	param_1	6	Unkstruct_8011D030	unk4.i.hi.s	KEPT: member DIFF (func_80169584 DIFF in 141 object(s))
+src/shared/ov/func_8017D0BC__4f23330c.h	func_8017D0BC	20	CAST_ALIAS	u16	a0	10	Unkstruct_801202A0	unk8.i.hi.u	KEPT: member DIFF (func_8017D0BC DIFF in 4 object(s))
+src/shared/ov/func_8017D0BC__4f23330c.h	func_8017D0BC	21	CAST_ALIAS	u16	a0	26	Unkstruct_801202A0	unk18.i.hi.u	KEPT: member DIFF (func_8017D0BC DIFF in 4 object(s))
+src/shared/ov/func_8017D0BC__4f23330c.h	func_8017D0BC	22	CAST_ALIAS	u16	a0	6	Unkstruct_801202A0	unk4.i.hi.u	KEPT: member DIFF (func_8017D0BC DIFF in 4 object(s))
+src/shared/ov/func_8017D0BC__4f23330c.h	func_8017D0BC	23	CAST_ALIAS	u16	a0	10	Unkstruct_801202A0	unk8.i.hi.u	KEPT: member DIFF (func_8017D0BC DIFF in 4 object(s))
+src/shared/ov/func_8017D0BC__4f23330c.h	func_8017D0BC	24	CAST_ALIAS	u16	a0	14	Unkstruct_801202A0	unkC.i.hi.u	KEPT: member DIFF (func_8017D0BC DIFF in 4 object(s))
+src/shared/ov/func_8017D0BC__4f23330c.h	func_8017D0BC	38	CAST_ALIAS	u16	a0	10	Unkstruct_801202A0	unk8.i.hi.u	KEPT: member DIFF (func_8017D0BC DIFF in 4 object(s))
+src/shared/ov/func_8017D0BC__4f23330c.h	func_8017D0BC	39	CAST_ALIAS	u16	a0	14	Unkstruct_801202A0	unkC.i.hi.u	KEPT: member DIFF (func_8017D0BC DIFF in 4 object(s))
+src/shared/ov/func_8017D0BC__4f23330c.h	func_8017D0BC	43	CAST_ALIAS	u16	a0	22	Unkstruct_801202A0	unk14.i.hi.u	KEPT: member DIFF (func_8017D0BC DIFF in 4 object(s))
+src/shared/ov/func_8017D0BC__4f23330c.h	func_8017D0BC	44	CAST_ALIAS	u16	a0	26	Unkstruct_801202A0	unk18.i.hi.u	KEPT: member DIFF (func_8017D0BC DIFF in 4 object(s))
+src/shared/ov/func_8017D0BC__4f23330c.h	func_8017D0BC	49	CAST_ALIAS	u16	a0	14	Unkstruct_801202A0	unkC.i.hi.u	KEPT: member DIFF (func_8017D0BC DIFF in 4 object(s))
+src/shared/ov/func_8017D0BC__4f23330c.h	func_8017D0BC	51	CAST_ALIAS	s16	a0	6	Unkstruct_801202A0	unk4.i.hi.s	KEPT: member DIFF (func_8017D0BC DIFF in 4 object(s))
+src/shared/ov/func_8017D0BC__4f23330c.h	func_8017D0BC	52	CAST_ALIAS	s16	a0	10	Unkstruct_801202A0	unk8.i.hi.s	KEPT: member DIFF (func_8017D0BC DIFF in 4 object(s))
+src/800_b_2.c	func_800316F8	3922	CAST_SIGN	u32	base	36	Ent30D80	-	KEPT: no load u32 member at +0x24
+src/md_MAIN_019/md_MAIN_019.c	func_800CB3FC	227	CAST_WIDTH	u16	arg0	20	Unkstruct_80126B58	-	KEPT: no store u16 member at +0x14
+src/md_MAIN_019/md_MAIN_019.c	func_800CB578	319	CAST_WIDTH	Unkstruct_8013B83C	arg0	16	Unkstruct_80126B58	-	KEPT: access type Unkstruct_8013B83C
+src/md_MAIN_022/md_MAIN_022.c	func_800CB1BC	173	CAST_SIGN	void *	a0	32	Unkstruct_80126B58	-	KEPT: no store void * member at +0x20
+src/md_MAIN_022/md_MAIN_022.c	func_800CB2F4	216	CAST_SIGN	void *	a0	32	Unkstruct_80126B58	-	KEPT: no load void * member at +0x20
+src/md_MAIN_022/md_MAIN_022.c	func_800CB354	236	CAST_SIGN	void *	a0	32	Unkstruct_80126B58	-	KEPT: no load void * member at +0x20
+src/md_MAIN_022/md_MAIN_022.c	func_800CB550	343	CAST_SIGN	void *	a0	32	Unkstruct_80126B58	-	KEPT: no store void * member at +0x20
+src/md_MAIN_022/md_MAIN_022.c	func_800CB9C0	502	CAST_SIGN	s32 *	a0	32	Unkstruct_8011D030	-	KEPT: no load s32 * member at +0x20
+src/md_MAIN_026/md_MAIN_026.c	func_800CB688	334	CAST_WIDTH	u16	a0	20	Unkstruct_80126B58	-	KEPT: no store u16 member at +0x14
+src/md_MAIN_026/md_MAIN_026.c	func_800CB688	336	CAST_WIDTH	u8	a0	88	Unkstruct_80126B58	-	KEPT: no store u8 member at +0x58
+src/md_MAIN_026/md_MAIN_026.c	func_800CB688	340	CAST_WIDTH	u8	a0	92	Unkstruct_80126B58	-	KEPT: no store u8 member at +0x5c
+src/md_MAIN_027/md_MAIN_027.c	func_800CB82C	468	CAST_SIGN	s32 *	a0	32	Unkstruct_80126B58	-	KEPT: no load s32 * member at +0x20
+src/md_MAIN_028/md_MAIN_028.c	func_800CB484	150	CAST_SIGN	u16 *	a0	32	Unkstruct_80126B58	-	KEPT: no load u16 * member at +0x20
+src/md_MAIN_028/md_MAIN_028.c	func_800CB620	224	CAST_WIDTH	u16	arg0	20	Unkstruct_80126B58	-	KEPT: no store u16 member at +0x14
+src/md_MAIN_028/md_MAIN_028.c	func_800CB6D4	280	CAST_WIDTH	u16	a0	20	Unkstruct_80126B58	-	KEPT: no load u16 member at +0x14
+src/md_MAIN_028/md_MAIN_028.c	func_800CB6D4	283	CAST_WIDTH	s16	a0	68	Unkstruct_80126B58	-	KEPT: no load s16 member at +0x44
+src/md_MAIN_031/md_MAIN_031.c	func_800CB0B0	137	CAST_SIGN	s16	arg	564	Unkstruct_80126B58	-	KEPT: no load s16 member at +0x234
+src/md_MAIN_033/md_MAIN_033.c	func_800CB2C8	220	CAST_SIGN	void *	arg0	76	Unkstruct_80126B58	-	KEPT: no load void * member at +0x4c
+src/md_MAIN_034/md_MAIN_034.c	func_800CC310	828	CAST_SIGN	void *	a0	32	Unkstruct_80126B58	-	KEPT: no store void * member at +0x20
+src/md_MAIN_034/md_MAIN_034.c	func_800CC310	844	CAST_WIDTH	s16	a0	88	Unkstruct_80126B58	-	KEPT: no store s16 member at +0x58
+src/md_MAIN_034/md_MAIN_034.c	func_800CC424	878	CAST_WIDTH	u16	a0	88	Unkstruct_80126B58	-	KEPT: no store u16 member at +0x58
+src/md_MAIN_034/md_MAIN_034.c	func_800CC424	883	CAST_WIDTH	u16	a0	88	Unkstruct_80126B58	-	KEPT: no store u16 member at +0x58
+src/md_MAIN_034/md_MAIN_034.c	func_800CC4E8	907	CAST_SIGN	void *	a0	32	Unkstruct_80126B58	-	KEPT: no load void * member at +0x20
+src/md_MAIN_034/md_MAIN_034.c	func_800CC4E8	910	CAST_WIDTH	u16	a0	88	Unkstruct_80126B58	-	KEPT: no load u16 member at +0x58
+src/md_MAIN_034/md_MAIN_034.c	func_800CC4E8	912	CAST_WIDTH	s16	a0	88	Unkstruct_80126B58	-	KEPT: no store s16 member at +0x58
+src/md_MAIN_034/md_MAIN_034.c	func_800CC4E8	914	CAST_WIDTH	s16	a0	88	Unkstruct_80126B58	-	KEPT: no store s16 member at +0x58
+src/md_MAIN_036/md_MAIN_036.c	func_800CB218	194	CAST_SIGN	void *	arg0	32	Unkstruct_80126B58	-	KEPT: no load void * member at +0x20
+src/md_MAIN_036/md_MAIN_036.c	func_800CB3B4	248	CAST_SIGN	void *	arg0	32	Unkstruct_80126B58	-	KEPT: no load void * member at +0x20
+src/md_MAIN_037/md_MAIN_037.c	func_800CB150	194	CAST_SIGN	s8 *	a0	32	Unkstruct_80126B58	-	KEPT: no load s8 * member at +0x20
+src/md_MAIN_038/md_MAIN_038.c	func_800CB360	197	CAST_SIGN	u32	arg0	32	Unkstruct_80126B58	-	KEPT: no load u32 member at +0x20
+src/md_MAIN_039/md_MAIN_039.c	func_800CB0B4	141	CAST_WIDTH	u16	param_1	88	Unkstruct_80126B58	-	KEPT: no store u16 member at +0x58
+src/md_MAIN_039/md_MAIN_039.c	func_800CB0B4	143	CAST_WIDTH	u16	param_1	92	Unkstruct_80126B58	-	KEPT: no store u16 member at +0x5c
+src/md_MAIN_039/md_MAIN_039.c	func_800CBAAC	475	CAST_WIDTH	u8	param_1	40	Unkstruct_80126B58	-	KEPT: no load u8 member at +0x28
+src/md_MAIN_040/md_MAIN_040.c	func_800CB114	147	CAST_SIGN	void *	a0	32	Unkstruct_80126B58	-	KEPT: no load void * member at +0x20
+src/md_MAIN_040/md_MAIN_040.c	func_800CB710	363	CAST_WIDTH	u8	param_1	40	Unkstruct_80126B58	-	KEPT: no load u8 member at +0x28
+src/md_MAIN_043/md_MAIN_043.c	func_800CD054	262	CAST_SIGN	u32	a0	28	Unkstruct_80126B58	-	KEPT: no load u32 member at +0x1c
+src/md_MAIN_044/md_MAIN_044.c	func_800CD63C	470	CAST_SIGN	s16	a0	102	Unkstruct_80126B58	-	KEPT: no load s16 member at +0x66
+src/md_MAIN_044/md_MAIN_044.c	func_800CD63C	472	CAST_SIGN	s16	a0	102	Unkstruct_80126B58	-	KEPT: no load s16 member at +0x66
+src/md_MAIN_046/md_MAIN_046.c	func_800CDAB4	697	CAST_WIDTH	U8x	param_1	96	Unkstruct_80126B58	-	KEPT: access type U8x
+src/md_SC02_009/md_SC02_009.c	func_801E53E0	320	CAST_SIGN	void *	arg0	144	Unkstruct_801202A0	-	KEPT: no load void * member at +0x90
+src/md_SC02_009/md_SC02_009.c	func_801E53E0	322	CAST_SIGN	void *	arg0	144	Unkstruct_801202A0	-	KEPT: no load void * member at +0x90
+src/md_SC07_003/md_SC07_003.c	func_801A1B28	1417	CAST_WIDTH	s32	arg0	236	Unkstruct_801202A0	-	KEPT: no store s32 member at +0xec
+src/md_SC07_003/md_SC07_003.c	func_801A1E30	1469	CAST_SIGN	u32	a0	224	Unkstruct_801202A0	-	KEPT: no load u32 member at +0xe0
+src/md_SC07_003/md_SC07_003.c	func_801A1E30	1472	CAST_SIGN	u32	a0	224	Unkstruct_801202A0	-	KEPT: no store u32 member at +0xe0
+src/md_SC07_003/md_SC07_003.c	func_801A1E30	1490	CAST_SIGN	u32	a0	224	Unkstruct_801202A0	-	KEPT: no load u32 member at +0xe0
+src/md_SC07_003/md_SC07_003.c	func_801A1E30	1492	CAST_WIDTH	u32	a0	236	Unkstruct_801202A0	-	KEPT: no store u32 member at +0xec
+src/md_SC07_003/md_SC07_003.c	func_801A1E30	1493	CAST_SIGN	u32	a0	224	Unkstruct_801202A0	-	KEPT: no store u32 member at +0xe0
+src/md_SC07_003/md_SC07_003.c	func_801A1E30	1496	CAST_SIGN	u32	a0	224	Unkstruct_801202A0	-	KEPT: no store u32 member at +0xe0
+src/md_SC07_003/md_SC07_003.c	func_801A2EC8	2186	CAST_WIDTH	s32	a0	236	Unkstruct_801202A0	-	KEPT: no load s32 member at +0xec
+src/md_SC07_003/md_SC07_003.c	func_801A2EC8	2188	CAST_WIDTH	s32	a0	236	Unkstruct_801202A0	-	KEPT: no store s32 member at +0xec
+src/md_SC07_003/md_SC07_003.c	func_801A2EC8	2191	CAST_WIDTH	s32	a0	236	Unkstruct_801202A0	-	KEPT: no store s32 member at +0xec
+src/md_SC07_003/md_SC07_003.c	func_801A3334	2378	CAST_SIGN	void *	s1	100	Unkstruct_801202A0	-	KEPT: no load void * member at +0x64
+src/md_SC07_003/md_SC07_003.c	func_801A3638	2549	CAST_SIGN	void *	s0	100	Unkstruct_801202A0	-	KEPT: no load void * member at +0x64
+src/md_SC07_003/md_SC07_003.c	func_801A4268	2966	CAST_WIDTH	s32	self	236	Unkstruct_801202A0	-	KEPT: no load s32 member at +0xec
+src/md_SC07_003/md_SC07_003.c	func_801A52DC	3707	CAST_WIDTH	u16	param_1	224	Unkstruct_801202A0	-	KEPT: no load u16 member at +0xe0
+src/md_SC07_003/md_SC07_003.c	func_801A5674	3838	CAST_WIDTH	s32	e	236	Unkstruct_801202A0	-	KEPT: no store s32 member at +0xec
+src/md_SC07_003/md_SC07_003.c	func_801A5674	3839	CAST_WIDTH	s32	e	236	Unkstruct_801202A0	-	KEPT: no load s32 member at +0xec
+src/md_SC07_003/md_SC07_003.c	func_801A5674	3859	CAST_WIDTH	s32	e	236	Unkstruct_801202A0	-	KEPT: no load s32 member at +0xec
+src/md_SC07_004/md_SC07_004.c	func_801A2DC4	1829	CAST_ALIAS	s16	var	174	Unkstruct_801202A0	-	KEPT: no store s16 member at +0xae
+src/md_SC07_004/md_SC07_004.c	func_801A34FC	2132	CAST_WIDTH	u16	arg0	232	Unkstruct_801202A0	-	KEPT: no store u16 member at +0xe8
+src/md_SC07_004/md_SC07_004.c	func_801A34FC	2135	CAST_WIDTH	u16	arg0	232	Unkstruct_801202A0	-	KEPT: no load u16 member at +0xe8
+src/md_SC07_004/md_SC07_004.c	func_801A3594	2166	CAST_WIDTH	u16	a0	232	Unkstruct_801202A0	-	KEPT: no load u16 member at +0xe8
+src/md_SC07_004/md_SC07_004.c	func_801A5C44	3808	CAST_SIGN	u16	s0	256	Unkstruct_801202A0	-	KEPT: no store u16 member at +0x100
+src/md_SC07_004/md_SC07_004.c	func_801A7184	4693	CAST_SIGN	void *	arg0	100	Unkstruct_801202A0	-	KEPT: no load void * member at +0x64
+src/md_SC07_004/md_SC07_004.c	func_801A7184	4698	CAST_SIGN	void *	arg0	100	Unkstruct_801202A0	-	KEPT: no load void * member at +0x64
+src/md_SC07_004/md_SC07_004.c	func_801A7604	4878	CAST_SIGN	u16	arg0	256	Unkstruct_801202A0	-	KEPT: no store u16 member at +0x100
+src/md_SC07_004/md_SC07_004.c	func_801A7604	4880	CAST_SIGN	u16	arg0	258	Unkstruct_801202A0	-	KEPT: no store u16 member at +0x102
+src/md_SC07_004/md_SC07_004.c	func_801A7604	4891	CAST_SIGN	u16	arg0	256	Unkstruct_801202A0	-	KEPT: no store u16 member at +0x100
+src/md_SC07_004/md_SC07_004.c	func_801A7604	4893	CAST_SIGN	u16	arg0	258	Unkstruct_801202A0	-	KEPT: no store u16 member at +0x102
+src/md_SC07_004/md_SC07_004.c	func_801A7604	4902	CAST_SIGN	void *	arg0	212	Unkstruct_801202A0	-	KEPT: no load void * member at +0xd4
+src/md_SC07_004/md_SC07_004.c	func_801A7604	4903	CAST_SIGN	void *	arg0	212	Unkstruct_801202A0	-	KEPT: no load void * member at +0xd4
+src/md_SC07_004/md_SC07_004.c	func_801A7D34	5194	CAST_WIDTH	Blk4_801A7358	a0	48	Unkstruct_8011DB30	-	KEPT: access type Blk4_801A7358
+src/md_SC07_004/md_SC07_004.c	func_801A8494	5511	CAST_WIDTH	void *	a0	52	Unkstruct_8011DB30	-	KEPT: no load void * member at +0x34
+src/md_SC07_004/md_SC07_004.c	func_801A8990	5748	CAST_SIGN	s16	a0	264	Unkstruct_801202A0	-	KEPT: no load s16 member at +0x108
+src/md_SC07_004/md_SC07_004.c	func_801A8B64	5853	CAST_SIGN	s32 *	arg0	32	Unkstruct_8011DB30	-	KEPT: no load s32 * member at +0x20
+src/md_SC07_004/md_SC07_004.c	func_801AB54C	7578	CAST_SIGN	s16	a0	24	Unkstruct_8011DB30	-	KEPT: no load s16 member at +0x18
+src/md_SC07_004/md_SC07_004.c	func_801ABC8C	7938	CAST_WIDTH	void *	a0	52	Unkstruct_8011DB30	-	KEPT: no load void * member at +0x34
+src/md_SC07_004/md_SC07_004.c	func_801AC3C8	8269	CAST_WIDTH	s16	a0	244	Unkstruct_801202A0	-	KEPT: no load s16 member at +0xf4
+src/md_SC07_004/md_SC07_004.c	func_801AC3C8	8271	CAST_WIDTH	s16	a0	244	Unkstruct_801202A0	-	KEPT: no load s16 member at +0xf4
+src/md_SC07_004/md_SC07_004.c	func_801ACA88	8541	CAST_WIDTH	void *	a0	44	Unkstruct_8011DB30	-	KEPT: no load void * member at +0x2c
+src/md_SC07_004/md_SC07_004.c	func_801ACA88	8542	CAST_WIDTH	void *	a0	44	Unkstruct_8011DB30	-	KEPT: no load void * member at +0x2c
+src/md_SC07_004/md_SC07_004.c	func_801ACA88	8553	CAST_WIDTH	void *	a0	44	Unkstruct_8011DB30	-	KEPT: no load void * member at +0x2c
+src/md_SC07_004/md_SC07_004.c	func_801ACA88	8554	CAST_WIDTH	void *	a0	44	Unkstruct_8011DB30	-	KEPT: no load void * member at +0x2c
+src/md_SC07_004/md_SC07_004.c	func_801AD068	8848	CAST_NONSTRUCT	u16	arg0	28	Unkstruct_801202A0	-	KEPT: no load u16 member at +0x1c
+src/md_SC07_004/md_SC07_004.c	func_801AD55C	9031	CAST_WIDTH	void *	a0	52	Unkstruct_8011DB30	-	KEPT: no load void * member at +0x34
+src/shared/ov/cls_033644294f53.h	SHARED_FN	7	CAST_SIGN	s32 *	a0	32	Unkstruct_801202A0	-	KEPT: no load s32 * member at +0x20
+src/shared/ov/cls_08c5824beac9.h	SHARED_FN	7	CAST_ALIAS	s16	a0	42	Unkstruct_801202A0	-	KEPT: no store s16 member at +0x2a
+src/shared/ov/cls_08c5824beac9.h	SHARED_FN	10	CAST_WIDTH	s16	a0	38	Unkstruct_801202A0	-	KEPT: no store s16 member at +0x26
+src/shared/ov/cls_08c5824beac9.h	SHARED_FN	11	CAST_WIDTH	s16	a0	36	Unkstruct_801202A0	-	KEPT: no store s16 member at +0x24
+src/shared/ov/cls_0b021a360555.h	SHARED_FN	9	CAST_SIGN	u16	param_1	262	Unkstruct_801202A0	-	KEPT: no load u16 member at +0x106
+src/shared/ov/cls_62ffa82e5d5f.h	SHARED_FN	14	CAST_SIGN	u16	s0	256	Unkstruct_801202A0	-	KEPT: no load u16 member at +0x100
+src/shared/ov/cls_62ffa82e5d5f.h	SHARED_FN	26	CAST_SIGN	u16	s0	256	Unkstruct_801202A0	-	KEPT: no load u16 member at +0x100
+src/shared/ov/cls_648a1a392d3c.h	SHARED_FN	6	CAST_SIGN	u16	a0	256	Unkstruct_801202A0	-	KEPT: no load u16 member at +0x100
+src/shared/ov/cls_68d72a52b3dc.h	SHARED_FN	12	CAST_WIDTH	s16	a0	228	Unkstruct_801202A0	-	KEPT: no store s16 member at +0xe4
+src/shared/ov/cls_7d23846950fc.h	SHARED_FN	13	CAST_SIGN	short	a0	114	Unkstruct_801202A0	-	KEPT: no load short member at +0x72
+src/shared/ov/cls_8dd04c3ce13b.h	SHARED_FN	16	CAST_SIGN	short	a0	114	Unkstruct_801202A0	-	KEPT: no load short member at +0x72
+src/shared/ov/cls_a43335e76e75.h	SHARED_FN	6	CAST_SIGN	s16	arg0	114	Unkstruct_801202A0	-	KEPT: no load s16 member at +0x72
+src/shared/ov/cls_a5af90662c87.h	SHARED_FN	12	CAST_SIGN	u16	s0	256	Unkstruct_801202A0	-	KEPT: no load u16 member at +0x100
+src/shared/ov/cls_ac421feceed8.h	SHARED_FN	16	CAST_SIGN	s16 *	p	88	Unkstruct_80126B58	-	KEPT: no load s16 * member at +0x58
+src/shared/ov/cls_ae1124e6e4cc.h	SHARED_FN	16	CAST_SIGN	s16	a0	44	Unkstruct_801202A0	-	KEPT: no load s16 member at +0x2c
+src/shared/ov/cls_ae1124e6e4cc.h	SHARED_FN	19	CAST_SIGN	s16	a0	44	Unkstruct_801202A0	-	KEPT: no load s16 member at +0x2c
+src/shared/ov/cls_b55f2b3bac9c.h	SHARED_FN	6	CAST_WIDTH	s16	a0	40	Unkstruct_80126B58	-	KEPT: no store s16 member at +0x28
+src/shared/ov/cls_bfd94459dcad.h	SHARED_FN	11	CAST_WIDTH	u8	param_1	48	Unkstruct_80126B58	-	KEPT: no load u8 member at +0x30
+src/shared/ov/cls_bfd94459dcad.h	SHARED_FN	14	CAST_SIGN	u32	param_1	48	Unkstruct_80126B58	-	KEPT: no load u32 member at +0x30
+src/shared/ov/cls_d47f0640740a.h	SHARED_FN	12	CAST_SIGN	u16	s0	256	Unkstruct_801202A0	-	KEPT: no load u16 member at +0x100
+src/shared/ov/cls_d47f0640740a.h	SHARED_FN	24	CAST_SIGN	u16	s0	256	Unkstruct_801202A0	-	KEPT: no load u16 member at +0x100
+src/shared/ov/cls_d596d36c3d83.h	SHARED_FN	13	CAST_SIGN	u32	param_1	32	Unkstruct_8011DB30	-	KEPT: no load u32 member at +0x20
+src/shared/ov/func_80147264.h	func_80147264	8	CAST_ALIAS	u16	a0	2	u16	-	KEPT: type not canonical
+src/shared/ov/func_80147264.h	func_80147264	9	CAST_ALIAS	u16	a0	4	u16	-	KEPT: type not canonical
+src/shared/ov/func_80150C48.h	func_80150C48	10	CAST_ALIAS	s32	a0	420	Unkstruct_80126B58	-	KEPT: no load s32 member at +0x1a4
+src/md_SC07_004/md_SC07_004.c	func_801AB54C	7579	CAST_SIGN	s16	a0	24	Unkstruct_8011DB30	unk18.i.lo	KEPT: macro base is not the plain typed base (field/nested cast), not respelled
+src/md_SC07_004/md_SC07_004.c	func_801AB54C	7582	CAST_SIGN	s16	a0	26	Unkstruct_8011DB30	unk18.i.hi.s	KEPT: macro base is not the plain typed base (field/nested cast), not respelled
+src/md_SC07_004/md_SC07_004.c	func_801AB54C	7583	CAST_SIGN	s16	a0	26	Unkstruct_8011DB30	unk18.i.hi.s	KEPT: macro base is not the plain typed base (field/nested cast), not respelled
+src/md_SC07_004/md_SC07_004.c	func_801AD068	8847	CAST_NONSTRUCT	u16	arg0	24	Unkstruct_801202A0	unk18.i.lo	KEPT: macro base is not the plain typed base (field/nested cast), not respelled
+src/md_SC07_004/md_SC07_004.c	func_801AD068	8849	CAST_NONSTRUCT	u16	arg0	24	Unkstruct_801202A0	unk18.i.lo	KEPT: macro base is not the plain typed base (field/nested cast), not respelled
+src/md_SC07_004/md_SC07_004.c	func_801AD068	8850	CAST_NONSTRUCT	u16	arg0	26	Unkstruct_801202A0	unk18.i.hi.u	KEPT: macro base is not the plain typed base (field/nested cast), not respelled
+src/md_SC07_004/md_SC07_004.c	func_801AD068	8851	CAST_NONSTRUCT	u16	arg0	18	Unkstruct_801202A0	unk10.i.hi.u	KEPT: macro base is not the plain typed base (field/nested cast), not respelled
+src/ov_MAIN_012/ov_MAIN_012_jr_8016AE5C.c	func_8016BBE0	3142	CAST_WIDTH	int	param_1	44	Unkstruct_8011D030	unk2C.val.s	KEPT: macro base is not the plain typed base (field/nested cast), not respelled
+src/ov_MAIN_012/ov_MAIN_012_jr_8016AE5C.c	func_8016BBE0	3147	CAST_ALIAS	s16	param_1	16	Unkstruct_8011D030	unk10.i.lo.s	KEPT: macro base is not the plain typed base (field/nested cast), not respelled
+src/ov_MAIN_012/ov_MAIN_012_jr_8016AE5C.c	func_8016BBE0	3148	CAST_ALIAS	s16	param_1	20	Unkstruct_8011D030	unk14.i.lo	KEPT: macro base is not the plain typed base (field/nested cast), not respelled
+src/ov_MAIN_012/ov_MAIN_012_jr_8016AE5C.c	func_8016BBE0	3155	CAST_SIGN	u16	param_1	2	Unkstruct_8011D030	unk2.u	KEPT: macro base is not the plain typed base (field/nested cast), not respelled
