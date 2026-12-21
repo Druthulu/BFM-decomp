@@ -2588,11 +2588,15 @@ def _sig_key(r_, p_):
 
 
 def signature_change(callee, signature, label, calib_id, log, pool=None, body_file=None, all_defs=False, only_tu=None, with_files=None,
-                     map_data=False, plan_only=False):
+                     map_data=False, plan_only=False, ret_only=False):
     """A DEFINITION-side change (`--callee F --signature "ret F(params)"`, or `--callee F --body FILE` — the pack's lever-free function text
     replaces the whole definition and the new signature is read from ITS head): the definition in its TU + every declaration of F in every
     TU of F's scope, ONE judged unit — every recipe IDENTICAL or nothing is written. Returns (rows, verdict, files_written).
-    plan_only (P3.45 T15.c1, rung T): return (files {rel: text}, def_files) before the judge — the caller judges and writes the unit."""
+    plan_only (P3.45 T15.c1, rung T): return (files {rel: text}, def_files) before the judge — the caller judges and writes the unit.
+    ret_only (T22.c58, rung T's ret-of): each declaration's RETURN is respelled, its parameter list kept as it spells it (was: the
+    definition's, `s32 a4` -> `u16 a4`: callers narrowed their arguments, DIFF ov_SC07_011 func_8016B448+0x44); a declaring file
+    outside the definitions' binaries is in the unit when each of its other binaries links callee to the definitions' address (one
+    function: md_SC07_003.c:102 was left `s32`, sig_check DECL-RET), else left and logged."""
     body_text = None
     if body_file:
         body_text = pathlib.Path(body_file).read_text(errors="surrogateescape")
@@ -2691,6 +2695,7 @@ def signature_change(callee, signature, label, calib_id, log, pool=None, body_fi
             def_bins |= {a_ for t in t_includers(w).get(dtu, []) if t.count("/") >= 2
                          for a_ in (w["tu_aliases"].get(t) or (t.split("/")[1],))}
     fleet_wide = any(d_.count("/") == 1 or d_.startswith("src/resident/") or d_.startswith("src/shared/main") for d_ in def_files)
+    def_addr = {t_link_addr(b_, callee) for b_ in def_bins} if ret_only else set()      # T22.c58: the one function's address
     n_decl = 0
     for rel, r in results.items():
         if not r:
@@ -2703,14 +2708,24 @@ def signature_change(callee, signature, label, calib_id, log, pool=None, body_fi
                 rb = {a_ for t in t_includers(w).get(rel, []) if t.count("/") >= 2
                       for a_ in (w["tu_aliases"].get(t) or (t.split("/")[1],))}
             if not rb or not rb <= def_bins:
-                if rb & def_bins:
-                    log(f"signature {callee}: {rel} reaches binaries outside the definitions' ({sorted(rb - def_bins)[:3]}) — left as is")
-                continue
+                if ret_only and rb and len(def_addr) == 1 and None not in def_addr \
+                        and all(t_link_addr(b_, callee) in def_addr for b_ in rb - def_bins):
+                    pass                        # T22.c58: every other binary links callee to the definitions' address: the same function
+                else:
+                    if rb & def_bins or ret_only:
+                        log(f"signature {callee}: {rel} reaches binaries outside the definitions' ({sorted(rb - def_bins)[:3]}) — left as is")
+                    continue
         text = files.get(rel) or (REPO / rel).read_text(errors="surrogateescape")
         ds_ = decl_sites(dl.same_len_mask(text), callee)
         if not ds_:
             continue
-        new_ = compose_text(text, [(s, e, f"{'extern ' if ext else ''}{ret} {callee}({params});") for (s, e, ln, ext, r_, p) in ds_])
+        if ret_only:                    # T22.c58: the return only; the declaration's own parameter list and storage words stay
+            mk_ = dl.same_len_mask(text)
+            drx_ = re.compile(DECL_RX_T.format(name=re.escape(callee)))
+            new_ = compose_text(text, [(m_.start(2), m_.end(2), re.match(r"(?:static\s+)*", m_.group(2)).group(0) + f"{ret} ")
+                                       for (s, e, *_) in ds_ for m_ in [drx_.match(mk_, s)] if m_])
+        else:
+            new_ = compose_text(text, [(s, e, f"{'extern ' if ext else ''}{ret} {callee}({params});") for (s, e, ln, ext, r_, p) in ds_])
         if new_ == text and rel not in files:
             continue                    # already spelled so: nothing to judge (P3.39 T6 — a fleet-wide callee's 2,000 canonical TUs)
         files[rel] = new_
@@ -12179,6 +12194,54 @@ def t_alias_rets(callee, drel, old, T, files, log):
     return out, pend
 
 
+T_INT_OP_AFTER = re.compile(r"\s*(?:<<|>>|&(?!&)|\|(?!\|)|[\^%*/])")
+T_INT_OP_BEFORE = re.compile(r"(?:[\w)\]]\s*(?:<<|>>|(?<!\|)\||[\^%/])|(?<![\w$])(?!(?:return|case|sizeof|else|do|goto)\b)(?:[A-Za-z_]\w*|\d\w*)\s*"
+                             r"(?:(?<!&)&|\*)|\]\s*(?:(?<!&)&|\*)|~)\s*$")       # a binary `*` / `&` follows an operand, never `)` (a cast)
+
+
+def t_int_operands(rel, text, fn, x, word):
+    """(T22.c58, wall 3) A local x typed `T *` in fn, used as an integer operand (`x & k`, `(x + k) & k`, `~x`, `x << k`, `x %= k`:
+    a pointer there does not compile, ov_SC03_011_jr_8017C730.c:4578 `invalid operands to binary &`): `(word)x` at each such use,
+    `(u8 *)x` respelled `(word)x` (the same value, no code). Returns (text, n); n -1: x is a compound assignment's target
+    (`x &= k`: no cast makes it an lvalue; the caller keeps the receiver's word)."""
+    mk, defs, *_ = file_view(rel, text)
+    d = next((y for y in defs if y["name"] == fn), None)
+    if d is None:
+        return text, 0
+    s0, s1 = _t_fn_span(mk, dl.line_starts(mk), d)
+    edits = []
+    for m in re.finditer(r"(?<![\w.>$])" + re.escape(x) + r"\b", mk[s0:s1]):
+        a, b = s0 + m.start(), s0 + m.end()
+        if re.match(r"\s*(?:->|\[|\.|\(|=(?!=))", mk[b:]):
+            continue                                                    # a member / element / call / an assignment's target
+        if re.match(r"\s*(?:<<|>>|[&|^%*/])=", mk[b:]):
+            return text, -1
+        if re.search(r"\(\s*" + re.escape(word) + r"\s*\)\s*$", mk[max(s0, a - 40):a]):
+            continue                                                    # already `(word)x`
+        cm = re.search(r"\(\s*u8\s*\*\s*\)\s*$", mk[s0:a])
+        a0 = s0 + cm.start() if cm else a
+        st_ = re.split(r"[;{}]", mk[max(s0, a0 - 200):a0])[-1]
+        if re.fullmatch(r"\s*(?:(?:register|const|volatile|static|struct|union|unsigned|signed)\s+)*(?!(?:return|case|sizeof|else|do|goto)\b)[A-Za-z_]\w*[\s*]*", st_):
+            continue                                                    # its declaration `T *x`
+        hit = bool(T_INT_OP_AFTER.match(mk, b) or T_INT_OP_BEFORE.search(mk[max(s0, a0 - 80):a0]))
+        if not hit:                                                     # the innermost grouping paren around it: `(x + k) & m`
+            dep, o = 0, a0 - 1
+            while o > s0 and mk[o] not in ";{}":
+                if mk[o] == ")":
+                    dep += 1
+                elif mk[o] == "(":
+                    if dep == 0:
+                        break
+                    dep -= 1
+                o -= 1
+            if o > s0 and mk[o] == "(" and not re.search(r"[\w\]]\s*$", mk[max(s0, o - 40):o]):
+                _, c = tc._paren_body(mk, o)
+                hit = c > 0 and bool(T_INT_OP_AFTER.match(mk, c + 1) or T_INT_OP_BEFORE.search(mk[max(s0, o - 80):o]))
+        if hit:
+            edits.append((a0, b, f"({word}){x}"))
+    return (compose_text(text, edits), len(edits)) if edits else (text, 0)
+
+
 def t_hook_ret(ctx):
     """kind ret-of (a local assigned from a call): the callee's return type `T *` (signature_change: its definition + declarations, one
     judged unit), the receiving local's declaration and its casts; the call's other uses through t_noncast. T22.c8 (E3): every other
@@ -12242,7 +12305,7 @@ def t_hook_ret(ctx):
         bf = tmp / f"{callee}.c"
         bf.write_text(body, errors="surrogateescape")
         try:
-            sig_files, _ = signature_change(callee, None, "T", None, sig_log.append, body_file=str(bf), plan_only=True)
+            sig_files, _ = signature_change(callee, None, "T", None, sig_log.append, body_file=str(bf), plan_only=True, ret_only=True)
             srx = re.compile(r"\b" + re.escape(T) + r" \* " + re.escape(callee) + r"\(")    # rung D spells `T * f(`: the house `T *f(`
             sig_files = {rel: srx.sub(f"{T} *{callee}(", x) for rel, x in sig_files.items()}
             if hn != callee:                                            # T22.c56: the body went in under callee (--body names it);
@@ -12330,6 +12393,13 @@ def t_hook_ret(ctx):
         if (rel, rfn, x) == (tu, fn, base):
             continue
         Pl = t_plan(f"{rel}:{rfn}:{x}", T, keys, _as_local=True, _text=cur.get(rel))
+        if wrap and not Pl["blocked"] and Pl["files"].get(rel) and not set(Pl["files"]) - {rel}:   # T22.c58 (wall 3): its integer-
+            itext_, ni_ = t_int_operands(rel, Pl["files"][rel], rfn, x, wrap)                      # operand uses keep `(s32)`
+            if ni_ < 0:
+                Pl = dict(Pl, blocked=True, pending=[f"compound assignment on {x} (an integer operand)"])
+            elif ni_:
+                Pl = dict(Pl, files={rel: itext_})
+                P2["log"].append(f"receiving local {rel}:{rfn}:{x}: {ni_} integer-operand use(s) kept `({wrap}){x}`")
         if (Pl["blocked"] or set(Pl["files"]) - {rel}) and wrap:       # T22.c54 (RETOF): a receiver its own plan cannot type keeps
             rtext = cur.get(rel) or (REPO / rel).read_text(errors="surrogateescape")   # its word: `x = (s32)f(…);`
             rmk, rdefs, *_ = file_view(rel, rtext)
@@ -14318,6 +14388,12 @@ def type_selftest(ok):
                "ov/c56a.c": "#include \"common.h\"\ns32 aF56(void) __asm__(\"ft_mk56\");\n"   # T22.c56: a body under its C alias
                             "s32 aF56(void) {\n    return 0;\n}\n\n"
                             "void ft_r56(void) {\n    void *r;\n    r = ft_mk56();\n    ((TTyp_W *)r)->x2 = 1;\n}\n",
+               "ov/c58.c": "#include \"common.h\"\n\ns32 ft_mk58(s16 a0, u16 a1) {\n    return 0;\n}\n\n"   # T22.c58: ret-of
+                           "void ft_r58(void) {\n    void *r;\n    r = ft_mk58(1, 2);\n    ((TTyp_W *)r)->x2 = 1;\n}\n\n"
+                           "void ft_i58(void) {\n    s32 v0;\n    v0 = ft_mk58(3, 4);\n    *(s16 *)(v0 + 2) = (v0 + 0x400) & 0xFFF;\n}\n",
+               "ov/c58b.c": "#include \"common.h\"\nextern s32 ft_mk58(s32 a0, s32 a1);\n",
+               "ov/c58o.c": "#include \"common.h\"\nextern s32  ft_mk58(s32, s32);\n",          # another binary, the same address
+               "ov/c58x.c": "#include \"common.h\"\nextern s32 ft_mk58(s32, s32);\n",           # another binary, another address
                "ov/c19o.c": "#include \"common.h\"\n\nvoid ft_go(s32 *a0) {\n    a0[0x4 / 4] |= 2;\n    ((TTyp_W *)a0)->x2 = 1;\n}\n\n"
                             "void ft_gc(TTyp_W *a0) {\n    s32 s1 = (s32)a0;\n    *(s16 *)(s1 + 2) = 1;\n}\n\n"
                             "void ft_gcn(s32 a0) {\n    s32 s1 = a0;\n    *(s16 *)(s1 + 2) = 1;\n}\n\n"
@@ -14492,6 +14568,31 @@ def type_selftest(ok):
            _c54x() and not Xv["blocked"]
            and "    o[0] = a0->ext.kSC07_004_801A2D78.unk6.u;\n    o[1] = a0->ext.kSC07_004_801A2D78.unk6.s;\n" in f54(Xv),
            str(Xv["pending"]) + f54(Xv)[-300:])
+        c58, c58b, c58o, c58x = (g19[k_] for k_ in ("ov/c58.c", "ov/c58b.c", "ov/c58o.c", "ov/c58x.c"))   # T22.c58: ret-of
+        tsv58 = T_SYMS_OVERRIDE
+        T_SYMS_OVERRIDE = dict(T_SYMS_OVERRIDE, ftbin=dict(T_SYMS_OVERRIDE["ftbin"], ft_mk58=0x80170000), ovO58={"ft_mk58": 0x80170000},
+                               ovX58={"ft_mk58": 0x80180000})
+        _walk["tu_aliases"][c58o], _walk["tu_aliases"][c58x] = ("ovO58",), ("ovX58",)
+        R58 = t_plan(f"{c58}:ft_r58:r", "TTyp_W")
+        T_SYMS_OVERRIDE = tsv58
+        _walk["tu_aliases"][c58o] = _walk["tu_aliases"][c58x] = ("ftbin",)
+        f58 = lambda f_: R58["files"].get(f_, "")
+        ok("T T22.c58 RETPARAM: a ret-of respells each declaration's return only; its parameter list stays as it spells it (was: "
+           "the definition's `s16 a0, u16 a1`, callers' arguments narrowed)",
+           not R58["blocked"] and "TTyp_W *ft_mk58(s16 a0, u16 a1) {" in f58(c58)
+           and "extern TTyp_W *ft_mk58(s32 a0, s32 a1);" in f58(c58b),
+           str(R58["pending"]) + str(R58["log"])[-300:] + f58(c58b))
+        ok("T T22.c58 RETBIN: a declaration in another binary is respelled when that binary links the callee to the definition's "
+           "address; another address leaves it, logged (was: every other binary left, sig_check DECL-RET)",
+           not R58["blocked"] and "extern TTyp_W *ft_mk58(s32, s32);" in f58(c58o) and c58x not in R58["files"]
+           and any(c58x in str(l_) and "left as is" in str(l_) for l_ in R58["log"]),
+           str(R58["log"])[-400:] + f58(c58o))
+        ok("T T22.c58 RETINT: a typed receiving local's integer-operand uses keep `(s32)` (`((s32)v0 + 0x400) & 0xFFF`; "
+           "was: `((u8 *)v0 + 0x400) & 0xFFF`, invalid operands to binary &)",
+           not R58["blocked"] and "    TTyp_W *v0;\n    v0 = ft_mk58(3, 4);\n    v0->x2 = ((s32)v0 + 0x400) & 0xFFF;\n}" in f58(c58)
+           and t_int_operands(c58, "void ft_q58(void) {\n    TTyp_W *v0;\n    q = v0 << 2;\n    q = 1 | v0;\n    q = *v0;\n}\n",
+                              "ft_q58", "v0", "s32")[0].count("(s32)v0") == 2,
+           str(R58["log"])[-400:] + f58(c58)[-300:])
         c56t, c56a = g19["ov/c56t.h"], g19["ov/c56a.c"]                 # T22.c56: GTBL (judge j28), the asm-label callee head
         Tg = t_plan(f"{c56t}:ft_tb56:a0")
         ok("T T22.c56 GTBL: a table call `X[i](a0)` / `(*X[i])(a0)` reads the table's file-scope declarations only (`void*` and `()`: "
