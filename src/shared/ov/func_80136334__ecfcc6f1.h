@@ -20,18 +20,18 @@ s32 func_80136334(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     a2v = arg2;
 
     if (!(a1v & 1)) {
-        dx = a2v - (*(s16 **)&D_8017F808)[2];
+        dx = a2v - D_8017F808->vz;
         d = dx;
-        denom = -(*(s16 **)&D_8017F814)[2];
+        denom = -D_8017F814->vz;
     } else {
-        denom = (*(s16 **)&D_8017F814)[2];
-        d = (*(s16 **)&D_8017F808)[2] - a2v;
+        denom = D_8017F814->vz;
+        d = D_8017F808->vz - a2v;
         dx = -d;
     }
     n = -d;
     {
-        s16 *b8 = *(s16 **)&D_8017F814;
-        u16 *ac = *(u16 **)&D_8017F808;
+        s16 *b8 = ((s16 *)D_8017F814);
+        u16 *ac = ((u16 *)D_8017F808);
         b4 = D_8017F810;
         b4[0] = ac[0] + n * b8[0] / denom;
         b4[1] = ac[1] + n * b8[1] / denom;
@@ -43,7 +43,7 @@ s32 func_80136334(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     if (b4[1] < arg0->unk8.s) return 0;
     if (arg0->unkA.s < b4[1]) return 0;
     if (a1v & 0x8000) {
-        u16 *b0 = *(u16 **)&D_8017F80C;
+        u16 *b0 = ((u16 *)D_8017F80C);
         b4[0] = b0[0];
         b4[1] = b0[1];
     }

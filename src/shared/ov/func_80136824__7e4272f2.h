@@ -25,16 +25,16 @@ s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     a1v = arg1;
     pos = arg2;
     if (!(arg1 & 1)) {
-        var_t0 = (s16) arg2 - (*(s16 **)&D_8017F054)[1];
+        var_t0 = (s16) arg2 - D_8017F054->vy;
         var_v1 = var_t0;
-        var_a3 = -(*(s16 **)&D_8017F060)[1];
+        var_a3 = -D_8017F060->vy;
     } else {
-        var_a3 = (*(s16 **)&D_8017F060)[1];
-        var_v1 = (*(s16 **)&D_8017F054)[1] - (s16) arg2;
+        var_a3 = D_8017F060->vy;
+        var_v1 = D_8017F054->vy - (s16) arg2;
         var_t0 = -var_v1;
     }
-    b8 = (*(s16 **)&D_8017F060);
-    ac = (*(u16 **)&D_8017F054);
+    b8 = ((s16 *)D_8017F060);
+    ac = ((u16 *)D_8017F054);
     b4 = D_8017F05C;
     temp_a1 = -var_v1;
     r = (temp_a1 * b8[0]) / var_a3;
@@ -57,7 +57,7 @@ s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
         return 0;
     }
     if (a1v & 0x8000) {
-        p = (*(u16 **)&D_8017F058);
+        p = ((u16 *)D_8017F058);
         b4[0] = (s16) p[0];
         b4[2] = (s16) p[2];
     }

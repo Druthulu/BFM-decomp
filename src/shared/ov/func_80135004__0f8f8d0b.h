@@ -5,7 +5,7 @@ s32 func_80135004(s32 arg0, s32 p1, s32 p2)
     extern int func_80134A74(int, s16, s16, int);
     extern s16 * D_8017F80C;
     extern s16 * D_8017F808;
-    extern u8 D_8017F814;
+    extern SVECTOR *D_8017F814;
     extern s16 *D_8017F810;
     extern u16 D_8018E6F8;
 
@@ -19,7 +19,7 @@ s32 func_80135004(s32 arg0, s32 p1, s32 p2)
 
     pb0 = D_8017F80C;
 
-    ax = ((u16 *)p2)[0]; pac = D_8017F808; pb0[0] = ax; bx = ((u16 *)p1)[0]; pb8 = (*(s16 * *)&D_8017F814); pac[0] = bx; pb8[0] = ax - bx;
+    ax = ((u16 *)p2)[0]; pac = D_8017F808; pb0[0] = ax; bx = ((u16 *)p1)[0]; pb8 = ((s16 *)D_8017F814); pac[0] = bx; pb8[0] = ax - bx;
     ay = ((u16 *)p2)[1]; pb0[1] = ay; by = ((u16 *)p1)[1]; pac[1] = by; pb8[1] = ay - by;
     az = ((u16 *)p2)[2]; pb0[2] = az; bz = ((u16 *)p1)[2]; pac[2] = bz; pb8[2] = az - bz;
 

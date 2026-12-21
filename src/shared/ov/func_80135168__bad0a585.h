@@ -5,9 +5,9 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §100); the whole-binary byte-gate is the arbiter. */
-    extern u8 D_8017F808;
-    extern u8 D_8017F80C;
-    extern u8 D_8017F814;
+    extern SVECTOR *D_8017F808;
+    extern SVECTOR *D_8017F80C;
+    extern SVECTOR *D_8017F814;
     s16 *pb0;
     s16 *pac;
     s16 *pb8;
@@ -15,9 +15,9 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
     u16 ax, bx, ay, by, az, bz;
     int a1v, a2v, d94;
 
-    pb0 = (*(s16 * *)&D_8017F80C);
+    pb0 = ((s16 *)D_8017F80C);
 
-    ax = p2[0]; pac = (*(s16 * *)&D_8017F808); pb0[0] = ax; bx = p1[0]; pb8 = (*(s16 * *)&D_8017F814); pac[0] = bx; pb8[0] = ax - bx;
+    ax = p2[0]; pac = ((s16 *)D_8017F808); pb0[0] = ax; bx = p1[0]; pb8 = ((s16 *)D_8017F814); pac[0] = bx; pb8[0] = ax - bx;
     ay = p2[1]; pb0[1] = ay; by = p1[1]; pac[1] = by; pb8[1] = ay - by;
     az = p2[2]; pb0[2] = az; bz = p1[2]; pac[2] = bz; pb8[2] = az - bz;
 

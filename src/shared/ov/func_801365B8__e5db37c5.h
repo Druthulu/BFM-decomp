@@ -22,17 +22,17 @@ s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     a1c = arg1;
     a2c = arg2 + 0;
     if (!(arg1 & 1)) {
-        var_v1 = (s16) arg2 - (*(s16 **)&D_8017F808)[0];
+        var_v1 = (s16) arg2 - D_8017F808->vx;
         var_a1 = var_v1;
-        var_a3 = -(*(s16 **)&D_8017F814)[0];
+        var_a3 = -D_8017F814->vx;
     } else {
-        var_a3 = (*(s16 **)&D_8017F814)[0];
-        var_v1 = (*(s16 **)&D_8017F808)[0] - (s16) arg2;
+        var_a3 = D_8017F814->vx;
+        var_v1 = D_8017F808->vx - (s16) arg2;
         var_a1 = -var_v1;
     }
-    ac = *(u16 **)&D_8017F808;
+    ac = ((u16 *)D_8017F808);
     b4 = D_8017F810;
-    b8 = *(s16 **)&D_8017F814;
+    b8 = ((s16 *)D_8017F814);
     b4[0] = ac[0] + var_a1;
     temp_a1 = -var_v1;
     b4[1] = ac[1] + (temp_a1 * b8[1]) / var_a3;
@@ -53,8 +53,8 @@ s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
         return var_v0;
     }
     if (a1c & 0x8000) {
-        b4[1] = (s16) (*(u16 **)&D_8017F80C)[1];
-        b4[2] = (s16) (*(u16 **)&D_8017F80C)[2];
+        b4[1] = D_8017F80C->vy;
+        b4[2] = D_8017F80C->vz;
     }
     guess_g_BoxHitNormalZ = 0;
     guess_g_BoxHitNormalY = 0;

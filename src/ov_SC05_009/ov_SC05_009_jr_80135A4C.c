@@ -604,10 +604,10 @@ extern int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4);
 extern s32 func_80134C20(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern s32 func_80135004(s32 arg0, s32 p1, s32 p2);
-extern u8 D_8017F058;
-extern u8 D_8017F054;
+extern SVECTOR *D_8017F058;
+extern SVECTOR *D_8017F054;
 extern s16 *D_8017F05C;
-extern u8 D_8017F060;
+extern SVECTOR *D_8017F060;
 extern int D_801957C0;
 extern u16 D_801957D0;
 extern int func_80134A74(int, s16, s16, int);
@@ -620,8 +620,8 @@ s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3) {
     extern s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1);
     extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
     extern s32 func_80133AB0(s16, s16, s16, s32);
-    extern u8 D_8017F054;
-    extern u8 D_8017F058;
+    extern SVECTOR *D_8017F054;
+    extern SVECTOR *D_8017F058;
     extern s16 *D_8017F05C;
     extern s16 D_801957CC;
     extern u16 D_801957D0;
@@ -679,14 +679,14 @@ docall:
     } else {
         acc = 0;
         i = 0;
-        *(s16 *)((*(u8 **)&D_8017F054) + 6) = -0x7FFF;
-        *(s16 *)((*(u8 **)&D_8017F058) + 6) = 0x7FFF;
+        D_8017F054->pad = -0x7FFF;
+        D_8017F058->pad = 0x7FFF;
         D_801957D0 = 0;
         D_801957CC = 0;
         eq = ((V3 *)a2)->x == ((V3 *)a3)->x && ((V3 *)a2)->y == ((V3 *)a3)->y && ((V3 *)a2)->z == ((V3 *)a3)->z;
 
         while (1) {
-            ret = func_80133AB0(0, (s16)(u16)(*(Box **)&D_8017F054)->vx, (s16)(u16)(*(Box **)&D_8017F054)->vz, (s32)p);
+            ret = func_80133AB0(0, (s16)(u16)D_8017F054->vx, (s16)(u16)D_8017F054->vz, (s32)p);
             if (ret == 0) break;
             acc |= ret;
             if (eq != 0) break;
@@ -694,12 +694,12 @@ docall:
         }
 
         if ((s16)acc != 0 || D_801957CC != 0) {
-            if ((*(Box **)&D_8017F054)->pad >= -0xBCB) {
+            if (D_8017F054->pad >= -0xBCB) {
                 *(Blk8_SC05_009_80135A4C *)guess_g_BoxHitNormalX = *(Blk8_SC05_009_80135A4C *)&D_801152B0;
             }
-            (*(Box **)&D_8017F05C)->vx = (u16)(*(Box **)&D_8017F058)->vx;
-            (*(Box **)&D_8017F05C)->vy = (u16)(*(Box **)&D_8017F058)->vy;
-            (*(Box **)&D_8017F05C)->vz = (u16)(*(Box **)&D_8017F058)->vz;
+            (*(Box **)&D_8017F05C)->vx = (u16)D_8017F058->vx;
+            (*(Box **)&D_8017F05C)->vy = (u16)D_8017F058->vy;
+            (*(Box **)&D_8017F05C)->vz = (u16)D_8017F058->vz;
             goto docall;
         }
     }

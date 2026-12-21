@@ -5,8 +5,8 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, s16 *p
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §100); the whole-binary byte-gate is the arbiter. */
-    extern u8 D_8017F808;
-    extern u8 D_8017F80C;
+    extern SVECTOR *D_8017F808;
+    extern SVECTOR *D_8017F80C;
         extern void func_80048EAC(void *m0, void *m1);
     extern void SetRotMatrix(void *m);
     extern void ApplyTransposeMatrixLV(void *m, void *in, void *out);
@@ -94,13 +94,13 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, s16 *p
             break;
         }
         {
-            s16 *p = *(s16 **)&D_8017F808;
+            s16 *p = ((s16 *)D_8017F808);
             p[0] = in0.a;
             p[1] = in0.b;
             p[2] = in0.c;
         }
         {
-            s16 *p = *(s16 **)&D_8017F80C;
+            s16 *p = ((s16 *)D_8017F80C);
             p[0] = in1.a;
             p[1] = in1.b;
             p[2] = in1.c;
@@ -108,13 +108,13 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, s16 *p
         return result;
     }
     {
-        s16 *p = *(s16 **)&D_8017F808;
+        s16 *p = ((s16 *)D_8017F808);
         p[0] = in0.a;
         p[1] = ((u16 *)param_3)[1] - param_1->unk34.f.unk4C;
         p[2] = in0.c;
     }
     {
-        s16 *p = *(s16 **)&D_8017F80C;
+        s16 *p = ((s16 *)D_8017F80C);
         p[0] = ((u16 *)param_4)[0] - param_1->unk34.f.unk48;
         p[1] = ((u16 *)param_4)[1] - param_1->unk34.f.unk4C;
         p[2] = ((u16 *)param_4)[2] - param_1->unk34.f.unk50;

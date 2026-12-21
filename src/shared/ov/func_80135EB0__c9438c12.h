@@ -18,19 +18,19 @@ s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
     s32 n2;
     s32 r;
 
-    t1 = (*(s16 **)&D_8017F808)[0];
+    t1 = D_8017F808->vx;
     if (t1 < arg0->unk4.s) {
         m1 = 1;
     } else {
         m1 = (arg0->unk6.s < t1) << 1;
     }
-    t2 = (*(s16 **)&D_8017F808)[2];
+    t2 = D_8017F808->vz;
     if (t2 < arg0->unkC.s) {
         m1 |= 4;
     } else if (arg0->unkE.s < t2) {
         m1 |= 8;
     }
-    t3 = (*(s16 **)&D_8017F808)[1];
+    t3 = D_8017F808->vy;
     /* The do-while(0) is NOT inert: flow.c counts every ref inside it at loop depth 2 (flow.c:2067), which
      * lifts m2 to 11 refs and ranks it above arg1 in global.c allocno_compare -> m2 $s2, arg1 $s3. */
     do {
@@ -49,7 +49,7 @@ s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
         s32 h0;
         s32 h1;
 
-        ac = *(u16 **)&D_8017F808;
+        ac = ((u16 *)D_8017F808);
         b4 = D_8017F810;
         c0 = ac[0];
         b4[0] = c0;
@@ -69,19 +69,19 @@ s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
         return 1;
     }
 
-    t4 = (*(s16 **)&D_8017F80C)[0];
+    t4 = D_8017F80C->vx;
     if (t4 < arg0->unk4.s) {
         n1 = 1;
     } else {
         n1 = (arg0->unk6.s < t4) << 1;
     }
-    t5 = (*(s16 **)&D_8017F80C)[2];
+    t5 = D_8017F80C->vz;
     if (t5 < arg0->unkC.s) {
         n1 |= 4;
     } else if (arg0->unkE.s < t5) {
         n1 |= 8;
     }
-    t6 = (*(s16 **)&D_8017F80C)[1];
+    t6 = D_8017F80C->vy;
     if (t6 < arg0->unk8.s) {
         n2 = 0x10;
     } else {
@@ -91,9 +91,9 @@ s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
         goto ret0;
     }
     {
-        u16 *b0 = *(u16 **)&D_8017F80C;
-        u16 *ac = *(u16 **)&D_8017F808;
-        s16 *b8 = *(s16 **)&D_8017F814;
+        u16 *b0 = ((u16 *)D_8017F80C);
+        u16 *ac = ((u16 *)D_8017F808);
+        s16 *b8 = ((s16 *)D_8017F814);
 
         b8[0] = b0[0] - ac[0];
         b8[1] = b0[1] - ac[1];

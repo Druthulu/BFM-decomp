@@ -5,8 +5,8 @@ s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3) {
     extern s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1);
     extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
     extern s32 func_80133AB0(s16, s16, s16, s32);
-    extern u8 D_8017F808;
-    extern u8 D_8017F80C;
+    extern SVECTOR *D_8017F808;
+    extern SVECTOR *D_8017F80C;
     extern s16 *D_8017F810;
     extern s16 D_8018E6F4;
     extern u16 D_8018E6F8;
@@ -64,14 +64,14 @@ docall:
     } else {
         acc = 0;
         i = 0;
-        *(s16 *)((*(u8 **)&D_8017F808) + 6) = -0x7FFF;
-        *(s16 *)((*(u8 **)&D_8017F80C) + 6) = 0x7FFF;
+        D_8017F808->pad = -0x7FFF;
+        D_8017F80C->pad = 0x7FFF;
         D_8018E6F8 = 0;
         D_8018E6F4 = 0;
         eq = ((V3 *)a2)->x == ((V3 *)a3)->x && ((V3 *)a2)->y == ((V3 *)a3)->y && ((V3 *)a2)->z == ((V3 *)a3)->z;
 
         while (1) {
-            ret = func_80133AB0(0, (s16)(u16)(*(Box **)&D_8017F808)->vx, (s16)(u16)(*(Box **)&D_8017F808)->vz, (s32)p);
+            ret = func_80133AB0(0, (s16)(u16)D_8017F808->vx, (s16)(u16)D_8017F808->vz, (s32)p);
             if (ret == 0) break;
             acc |= ret;
             if (eq != 0) break;
@@ -79,12 +79,12 @@ docall:
         }
 
         if ((s16)acc != 0 || D_8018E6F4 != 0) {
-            if ((*(Box **)&D_8017F808)->pad >= -0xBCB) {
+            if (D_8017F808->pad >= -0xBCB) {
                 *(Blk8_80135A4C_e0129286 *)guess_g_BoxHitNormalX = *(Blk8_80135A4C_e0129286 *)&D_801152B0;
             }
-            (*(Box **)&D_8017F810)->vx = (u16)(*(Box **)&D_8017F80C)->vx;
-            (*(Box **)&D_8017F810)->vy = (u16)(*(Box **)&D_8017F80C)->vy;
-            (*(Box **)&D_8017F810)->vz = (u16)(*(Box **)&D_8017F80C)->vz;
+            (*(Box **)&D_8017F810)->vx = (u16)D_8017F80C->vx;
+            (*(Box **)&D_8017F810)->vy = (u16)D_8017F80C->vy;
+            (*(Box **)&D_8017F810)->vz = (u16)D_8017F80C->vz;
             goto docall;
         }
     }

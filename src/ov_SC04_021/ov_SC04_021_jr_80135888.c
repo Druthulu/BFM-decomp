@@ -604,10 +604,10 @@ extern int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4);
 extern s32 func_80134C20(s32 arg0, S0_801347A0 *arg1, s32 arg2, s32 *arg3);
 extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern s32 func_80135004(s32 arg0, s32 p1, s32 p2);
-extern u8 D_8017F80C;
-extern u8 D_8017F808;
+extern SVECTOR *D_8017F80C;
+extern SVECTOR *D_8017F808;
 extern s16 *D_8017F810;
-extern u8 D_8017F814;
+extern SVECTOR *D_8017F814;
 extern int D_8018E6E8;
 extern u16 D_8018E6F8;
 extern int func_80134A74(int, s16, s16, int);
@@ -621,9 +621,9 @@ extern s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1);
 extern int func_80134A74(int, s16, s16, int);
 extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
 
-extern u8 D_8017F808;
-extern u8 D_8017F80C;
-extern u8 D_8017F814;
+extern SVECTOR *D_8017F808;
+extern SVECTOR *D_8017F80C;
+extern SVECTOR *D_8017F814;
 extern s32 D_8018E6FC;
 extern s32 D_8018E71C;
 

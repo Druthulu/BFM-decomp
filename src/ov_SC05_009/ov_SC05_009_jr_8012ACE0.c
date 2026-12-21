@@ -1733,17 +1733,17 @@ s32 func_80133784(s32 arg0, void *arg1, s32 arg2) {
 
 s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3)
 {
-    extern u8 D_8017F058;
-    extern u8 D_8017F054;
-    extern u8 D_8017F060;
+    extern SVECTOR *D_8017F058;
+    extern SVECTOR *D_8017F054;
+    extern SVECTOR *D_8017F060;
     extern u16 D_801957D0;
     extern s16 D_801957CC;
     extern s32 func_80133CD4(int arg0, s16 * cmd, s16 * base, s32 * arr);
 
     Map_80133AB0 *map = (Map_80133AB0 *)arg3;
-    u16 *pA = (*(u16 * *)&D_8017F058);
-    u16 *pB = (*(u16 * *)&D_8017F054);
-    u16 *pC = (*(u16 * *)&D_8017F060);
+    u16 *pA = ((u16 *)D_8017F058);
+    u16 *pB = ((u16 *)D_8017F054);
+    u16 *pC = ((u16 *)D_8017F060);
     u32 X, Y, cell;
     u16 Xc, Yc;
     u16 k, off;
@@ -2302,7 +2302,7 @@ s32 func_80135004(s32 arg0, s32 p1, s32 p2)
     extern int func_80134A74(int, s16, s16, int);
     extern s16 * D_8017F058;
     extern s16 * D_8017F054;
-    extern u8 D_8017F060;
+    extern SVECTOR *D_8017F060;
     extern s16 *D_8017F05C;
     extern u16 D_801957D0;
 
@@ -2316,7 +2316,7 @@ s32 func_80135004(s32 arg0, s32 p1, s32 p2)
 
     pb0 = D_8017F058;
 
-    ax = ((SVECTOR *)p2)->vx; pac = D_8017F054; pb0[0] = ax; bx = ((u16 *)p1)[0]; pb8 = (*(s16 * *)&D_8017F060); pac[0] = bx; pb8[0] = ax - bx;
+    ax = ((SVECTOR *)p2)->vx; pac = D_8017F054; pb0[0] = ax; bx = ((u16 *)p1)[0]; pb8 = ((s16 *)D_8017F060); pac[0] = bx; pb8[0] = ax - bx;
     ay = ((SVECTOR *)p2)->vy; pb0[1] = ay; by = ((u16 *)p1)[1]; pac[1] = by; pb8[1] = ay - by;
     az = ((SVECTOR *)p2)->vz; pb0[2] = az; bz = ((u16 *)p1)[2]; pac[2] = bz; pb8[2] = az - bz;
 
@@ -2367,9 +2367,9 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §100); the whole-binary byte-gate is the arbiter. */
-    extern u8 D_8017F054;
-    extern u8 D_8017F058;
-    extern u8 D_8017F060;
+    extern SVECTOR *D_8017F054;
+    extern SVECTOR *D_8017F058;
+    extern SVECTOR *D_8017F060;
     s16 *pb0;
     s16 *pac;
     s16 *pb8;
@@ -2377,9 +2377,9 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
     u16 ax, bx, ay, by, az, bz;
     int a1v, a2v, d94;
 
-    pb0 = (*(s16 * *)&D_8017F058);
+    pb0 = ((s16 *)D_8017F058);
 
-    ax = p2[0]; pac = (*(s16 * *)&D_8017F054); pb0[0] = ax; bx = p1[0]; pb8 = (*(s16 * *)&D_8017F060); pac[0] = bx; pb8[0] = ax - bx;
+    ax = p2[0]; pac = ((s16 *)D_8017F054); pb0[0] = ax; bx = p1[0]; pb8 = ((s16 *)D_8017F060); pac[0] = bx; pb8[0] = ax - bx;
     ay = p2[1]; pb0[1] = ay; by = p1[1]; pac[1] = by; pb8[1] = ay - by;
     az = p2[2]; pb0[2] = az; bz = p1[2]; pac[2] = bz; pb8[2] = az - bz;
 
@@ -2560,8 +2560,8 @@ s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §100); the whole-binary byte-gate is the arbiter. */
-    extern u8 D_8017F054;
-    extern u8 D_8017F058;
+    extern SVECTOR *D_8017F054;
+    extern SVECTOR *D_8017F058;
         extern void func_80048EAC(void *m0, void *m1);
     extern void SetRotMatrix(void *m);
     extern void ApplyTransposeMatrixLV(void *m, void *in, void *out);
@@ -2649,13 +2649,13 @@ s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
             break;
         }
         {
-            s16 *p = *(s16 **)&D_8017F054;
+            s16 *p = ((s16 *)D_8017F054);
             p[0] = in0.a;
             p[1] = in0.b;
             p[2] = in0.c;
         }
         {
-            s16 *p = *(s16 **)&D_8017F058;
+            s16 *p = ((s16 *)D_8017F058);
             p[0] = in1.a;
             p[1] = in1.b;
             p[2] = in1.c;
@@ -2663,13 +2663,13 @@ s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4)
         return result;
     }
     {
-        s16 *p = *(s16 **)&D_8017F054;
+        s16 *p = ((s16 *)D_8017F054);
         p[0] = in0.a;
         p[1] = ((u16 *)param_3)[1] - ((Unkstruct_8001C9D0 *)param_1)->unk34.f.unk4C;
         p[2] = in0.c;
     }
     {
-        s16 *p = *(s16 **)&D_8017F058;
+        s16 *p = ((s16 *)D_8017F058);
         p[0] = ((u16 *)param_4)[0] - ((Unkstruct_8001C9D0 *)param_1)->unk34.f.unk48;
         p[1] = ((u16 *)param_4)[1] - ((Unkstruct_8001C9D0 *)param_1)->unk34.f.unk4C;
         p[2] = ((u16 *)param_4)[2] - ((Unkstruct_8001C9D0 *)param_1)->unk34.f.unk50;

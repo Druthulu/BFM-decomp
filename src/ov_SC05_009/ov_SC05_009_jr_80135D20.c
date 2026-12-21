@@ -604,10 +604,10 @@ extern int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4);
 extern s32 func_80134C20(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern s32 func_80135004(s32 arg0, s32 p1, s32 p2);
-extern u8 D_8017F058;
-extern u8 D_8017F054;
+extern SVECTOR *D_8017F058;
+extern SVECTOR *D_8017F054;
 extern s16 *D_8017F05C;
-extern u8 D_8017F060;
+extern SVECTOR *D_8017F060;
 extern int D_801957C0;
 extern u16 D_801957D0;
 extern int func_80134A74(int, s16, s16, int);
@@ -746,10 +746,10 @@ elsepath:
 //  7. `ret0:` sits between case 8 and case 10 and `done:`/`case 0:` after case 10 — that is the
 //     target's basic-block order; reorg then produces the inline `move $v0,$zero` delay slots.
 
-extern u8 D_8017F054;
-extern u8 D_8017F058;
+extern SVECTOR *D_8017F054;
+extern SVECTOR *D_8017F058;
 extern s16 *D_8017F05C;
-extern u8 D_8017F060;
+extern SVECTOR *D_8017F060;
 extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHitFlags
 extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 
@@ -773,10 +773,10 @@ extern s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
 // D_8017F05C file-scope `extern s16*` -> use directly. guess_g_BoxHitCenterX file-scope `extern u8[]`
 // -> single store via *(s16*)guess_g_BoxHitCenterX. guess_g_BoxHitNormalX/AA/AC, guess_g_BoxHitCenterY/24 block-scope externs
 // (siblings use block-scope; gcc-2.7.2 does not cross-conflict block-scope externs).
-extern u8 D_8017F058;
-extern u8 D_8017F054;
+extern SVECTOR *D_8017F058;
+extern SVECTOR *D_8017F054;
 extern s16 *D_8017F05C;
-extern u8 D_8017F060;
+extern SVECTOR *D_8017F060;
 extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 
 #include "../shared/ov/func_801365B8__e5c67c7d.h"
