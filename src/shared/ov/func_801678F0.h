@@ -9,7 +9,7 @@ extern s32 guess_FreeSmallObject(u8 *a0);
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 void func_801678F0(s32 a0) {
     s32 p;
-    s32 r;
+    Unkstruct_8011D030 *r;
     s16 buf[4];
     p = *(s32 *)(a0 + 0x34);
     if ((*(s32 *)(p + 0x44) & 0x10) != 0) {
@@ -34,9 +34,9 @@ void func_801678F0(s32 a0) {
         RotMatrixYXZ((void *)buf, (void *)(a0 + 0x38));
         ((void (*)(s32, s32))func_80048EAC)(*(s32 *)(p + 0x20) + 0x34, a0 + 0x38);
         func_801670E4(a0, -6, -0x44, -0x18);
-        r = ((s32 (*)(s32, s32, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(0xE, a0, *(s16 *)(a0 + 6), *(s16 *)(a0 + 0xA), *(s16 *)(a0 + 0xE), 0, 0);
+        r = (Unkstruct_8011D030 *)(((s32 (*)(s32, s32, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(0xE, a0, *(s16 *)(a0 + 6), *(s16 *)(a0 + 0xA), *(s16 *)(a0 + 0xE), 0, 0));
         if (r != 0) {
-            *(Blk32 *)(r + 0x38) = *(Blk32 *)(a0 + 0x38);
+            r->unk38.mat = *(Blk32 *)(a0 + 0x38);
         }
     } else {
         ((void (*)(s32))guess_FreeSmallObject)(a0);

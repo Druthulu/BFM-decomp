@@ -11,9 +11,9 @@ void func_8016DF5C(Unkstruct_8011D030 *param_1)
     extern u8 D_8018F4C5;
     extern u8 D_8018F4C6;
 
-    s32 iVar8;
+    Unkstruct_8011D030 *iVar8;
 
-    iVar8 = param_1->unk34.val;
+    iVar8 = param_1->unk34.a;
     if ((param_1->unk2C.val.u & 0x8000) == 0) {
         unsigned short uVar7 = 0;
         u16 *psVar6 = (u16 *)&guess_g_SmallObjectPool;
@@ -66,7 +66,7 @@ void func_8016DF5C(Unkstruct_8011D030 *param_1)
         param_1->unk4.i.hi.s = guess_g_PlayerPosX + asStack_60[0];
         param_1->unk8.i.hi.s = guess_g_PlayerPosY - ((u16)uVar2 & 0x3f);
         param_1->unkC.i.hi.s = guess_g_PlayerPosZ + asStack_60[2];
-        *(MATRIX *)((u8 *)((void *)param_1) + 0x38) = *(MATRIX *)((u8 *)iVar8 + 0x38);
+        *(MATRIX *)((u8 *)((void *)param_1) + 0x38) = iVar8->unk38.mat;
         param_1->unk2C.val.s = 0x1000;
         param_1->unk30.val.s = 0xff;
         param_1->unk1C.s = 0x10;

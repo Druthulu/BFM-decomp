@@ -5919,7 +5919,7 @@ void func_801A8CE0(s32 a0, s16 a1, s32 a2, s32 a3)
 
 
 extern int rand(void);
-extern void func_801A8E34(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+extern void func_801A8E34(s32 a0, SVECTOR *a1, s32 a2, s32 a3, s32 a4);
 
 void func_801A8DCC(s32 a0, s32 a1)
 {
@@ -5957,7 +5957,7 @@ extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
    and the stack-arg load, and sched1's backward birthing boost then emits them
    last, reversed: sw $s6/lw $s6 / li $a1,0x70 / sw $s5/move $s5 / sw $s4/move
    $s4.  Widening a2 to s32 re-pins all four copies and costs 7 mismatches. */
-void func_801A8E34(a0, a1, a2, a3, a4) s32 a0; s32 a1; s16 a2; s32 a3; s32 a4; {
+void func_801A8E34(a0, a1, a2, a3, a4) s32 a0; SVECTOR *a1; s16 a2; s32 a3; s32 a4; {
     ElemK h;
     Blk16_956C st;
     MATRIX buf;
@@ -6001,9 +6001,9 @@ void func_801A8E34(a0, a1, a2, a3, a4) s32 a0; s32 a1; s16 a2; s32 a3; s32 a4; {
     *(u16 *) (s1 + 0x32) = ((Unkstruct_8011DB30 *)s1)->unkC.i.hi.u - *(u16 *) (a0 + 0xE);
 
     if (a1 != 0) {
-        ((Unkstruct_8011DB30 *)s1)->unk2C.i.hi.u += *(u16 *) (a1 + 0x0);
-        CAST_WIDTH(u16, s1, 0x30) += *(u16 *) (a1 + 0x2);
-        *(u16 *) (s1 + 0x32) += *(u16 *) (a1 + 0x4);
+        ((Unkstruct_8011DB30 *)s1)->unk2C.i.hi.u += *(u16 *) ((u8 *)a1 + 0x0);
+        CAST_WIDTH(u16, s1, 0x30) += *(u16 *) ((u8 *)a1 + 0x2);
+        *(u16 *) (s1 + 0x32) += *(u16 *) ((u8 *)a1 + 0x4);
     }
 }
 

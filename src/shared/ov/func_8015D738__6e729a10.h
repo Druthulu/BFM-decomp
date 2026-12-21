@@ -1,6 +1,6 @@
 /* func_8015D738 — shared body (overlay slot 0x80128158, h_exact 6e729a10). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8015D738(void *arg0) {
+void func_8015D738(Unkstruct_80126B58 *arg0) {
 
     extern u8 D_801818D8[];
     extern u8 D_801818E8[];
@@ -15,7 +15,7 @@ void func_8015D738(void *arg0) {
     if (s1 != 0 && *(u16 *)s1 == 0x360) goto block_808;
     s1 = *(s32 *)((char *)arg0 + 0x178);
     if (s1 == 0 || *(u16 *)s1 == 0) {
-        D_80181914[*(u16 *)arg0](arg0);
+        D_80181914[arg0->unk0](arg0);
         ((void (*)(void *, s32))guess_SetState)(arg0, 0);
         func_80159B70(arg0);
         return;
@@ -51,13 +51,13 @@ void func_8015D738(void *arg0) {
     ((void (*)(void *))guess_SetVelocityFromMoveVector)(arg0);
     ((void (*)(void *))guess_ApplyVelocity)(arg0);
     s1 = *(s32 *)((char *)arg0 + 0x178);
-    *(s16 *)(s1 + 6) = (s16)((s8)D_80181B58[*(s32 *)((char *)arg0 + 0x234)] + *(u16 *)(*(s32 *)(s1 + 0x78) + 0xc));
-    *(s16 *)(s1 + 0xa) = (s16)((s8)D_80181B58[*(s32 *)((char *)arg0 + 0x234) + 1] + *(u16 *)(*(s32 *)(s1 + 0x78) + 0xe));
-    *(s16 *)(s1 + 0xe) = (s16)((s8)D_80181B58[*(s32 *)((char *)arg0 + 0x234) + 2] + *(u16 *)(*(s32 *)(s1 + 0x78) + 0x10));
+    *(s16 *)(s1 + 6) = (s16)((s8)D_80181B58[arg0->unk234.val] + *(u16 *)(*(s32 *)(s1 + 0x78) + 0xc));
+    *(s16 *)(s1 + 0xa) = (s16)((s8)D_80181B58[arg0->unk234.val + 1] + *(u16 *)(*(s32 *)(s1 + 0x78) + 0xe));
+    *(s16 *)(s1 + 0xe) = (s16)((s8)D_80181B58[arg0->unk234.val + 2] + *(u16 *)(*(s32 *)(s1 + 0x78) + 0x10));
     ((void (*)(void *, void *))guess_TransformPosByObjMatrix)(arg0, (void *)(s1 + 4));
-    *(s16 *)(*(s32 *)(s1 + 0x20) + 0x12) = (*(u16 *)(*(s32 *)((char *)arg0 + 0x20) + 0x12) + 0x800) & 0xFFF;
+    *(s16 *)(*(s32 *)(s1 + 0x20) + 0x12) = (*(u16 *)(arg0->unk20.val + 0x12) + 0x800) & 0xFFF;
     if (((s32 (*)(void *))func_8014D738)(arg0) != 0) {
-        D_80181914[*(u16 *)arg0](arg0);
+        D_80181914[arg0->unk0](arg0);
         ((void (*)(void *, s32))guess_SetState)(arg0, 9);
         func_8015C714(arg0);
         return;
