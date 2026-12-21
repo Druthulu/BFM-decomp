@@ -712,15 +712,15 @@ extern void func_80147A10(int a0, int a1);
 // @class: regalloc-order
 // @stuck: none — MATCH (71 ins). switch binary-tree; s1 angle = pin-source-of-copy ($5 temp + retie); 2nd-block double-load + 0x80-clobber via $v1/$v0/$a0 pins + lazy hi-pin reusing dead c80 reg
 
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern s32 ratan2(s32 a0, s32 a1);
 extern ActorFn D_80188614[];
 
 int func_80148AFC(void *a0) {
     s32 p = (s32)a0;
     s32 iVar5 = *(s32 *)(p + 0x20);
-    register s32 tmp __asm__("$5") = (ratan2(((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk44 - ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk50,  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B t8_rj0) wall:combine-copy-merge
-                        ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk48 - ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk3C) - 0x400) & 0xFFF;
+    register s32 tmp __asm__("$5") = (ratan2(guess_g_ActiveCamera->unk3C.w.unk44 - guess_g_ActiveCamera->unk3C.w.unk50,  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B t8_rj0) wall:combine-copy-merge
+                        guess_g_ActiveCamera->unk3C.w.unk48 - guess_g_ActiveCamera->unk3C.w.unk3C) - 0x400) & 0xFFF;
     u16 sVar3;
     u8 bVar1;
     sVar3 = tmp;
@@ -800,7 +800,7 @@ int func_80148AFC(void *a0) {
 // @class: schedule
 // @stuck: none — MATCH (68 ins)
 extern s32 ratan2(s32 a0, s32 a1);
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern u8 D_80126C01;
 extern u16 D_80126C02;
 extern u16 guess_g_PadLeftStick; // Names ledger: config/names.tsv guess_g_PadLeftStick
@@ -813,7 +813,7 @@ s32 func_80148D44(void) {
     s32 res;
     s32 d;
 
-    p = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    p = guess_g_ActiveCamera;
     a = (ratan2(p->unk3C.w.unk44 - p->unk3C.w.unk50,
                   p->unk3C.w.unk48 - p->unk3C.w.unk3C) - 0x400) & 0xFFF;
     d = (s32)D_80126C01;
@@ -845,17 +845,17 @@ final:
 }
 
 extern s32 ratan2(s32, s32);
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 /* derived from asm: lui/addu/lw %lo(D_80188694) indexed by (u16>>12)*4, then jalr with no args;
  * the result is sign-extended from 16 bits => the table's functions return s16. */
 extern s16 (*D_80188694[])();
 
 s32 func_80148E54(s32 arg0) {
 
-    extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s16 (*D_80188694[])(s32);
-    s32 tmp = (ratan2(((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk44 - ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk50,
-                      ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk48 - ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk3C) - 0x400) & 0xFFF;
+    s32 tmp = (ratan2(guess_g_ActiveCamera->unk3C.w.unk44 - guess_g_ActiveCamera->unk3C.w.unk50,
+                      guess_g_ActiveCamera->unk3C.w.unk48 - guess_g_ActiveCamera->unk3C.w.unk3C) - 0x400) & 0xFFF;
     s32 ang = tmp;
 
     switch (*(u8 *)(arg0 + 0xA9)) {

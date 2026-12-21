@@ -303,7 +303,7 @@ extern s32 func_80012B04(s32 a0, s32 a1, s32 a2);
 extern void func_801490F8(s32 a0, s32 a1);
 extern s32 guess_GetCameraYaw(s32 a0);
 extern s32 guess_GetCameraRelativeYaw(s32 a0);
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern void func_80149204(Unkstruct_80126B58 *a0);
 extern void func_80149210(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_80149284(Unkstruct_80126B58 *a0, s32 a1);
@@ -2836,7 +2836,7 @@ extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8017FA4C(u8 *a0);
 
 
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern s32 rand(void);
 extern s32 VectorNormalSS(void *a0, void *a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -2860,7 +2860,7 @@ extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 void func_8017FAA8(s32 param_1) {
     s32 *ptr;
     s32 i;
-    Unkstruct_80126948 *p = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    Unkstruct_80126948 *p = guess_g_ActiveCamera;
     SV3_8017FAA8 sv;
     SV3_8017FAA8 *svp;
     switch (((Unkstruct_801202A0 *)param_1)->unk34.u) {

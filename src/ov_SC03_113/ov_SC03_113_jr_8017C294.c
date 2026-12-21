@@ -309,7 +309,7 @@ extern s32 func_80012B04(s32 a0, s32 a1, s32 a2);
 extern void func_801490F8(s32 a0, s32 a1);
 extern s32 guess_GetCameraYaw(s32 a0);
 extern s32 guess_GetCameraRelativeYaw(s32 a0);
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern void func_80149204(Unkstruct_80126B58 *a0);
 extern void func_80149210(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_80149284(Unkstruct_80126B58 *a0, s32 a1);
@@ -5676,7 +5676,7 @@ void func_80182038(void *a0)
 }
 
 
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern s32 func_8012B77C(s32 out, HiLo32 *from, HiLo32 *to);
 extern void (*D_8019F348[1])(s32);
 
@@ -5687,7 +5687,7 @@ void func_8018209C(s32 arg0)
     Unkstruct_80126948 *p;
     s32 t;
 
-    p = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    p = guess_g_ActiveCamera;
     *(s16 *)((s32)sp10 + 0x2) = p->unk5C;
     *(s16 *)((s32)sp10 + 0x6) = CAST_ALIAS(s32, (u8 *)p, 0x60);
     *(s16 *)((s32)sp10 + 0xA) = CAST_ALIAS(s32, (u8 *)p, 0x64);

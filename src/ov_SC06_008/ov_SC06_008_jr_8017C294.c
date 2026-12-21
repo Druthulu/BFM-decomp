@@ -309,7 +309,7 @@ extern s32 func_80012B04(s32 a0, s32 a1, s32 a2);
 extern void func_801490F8(s32 a0, s32 a1);
 extern s32 guess_GetCameraYaw(s32 a0);
 extern s32 guess_GetCameraRelativeYaw(s32 a0);
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern void func_80149204(Unkstruct_80126B58 *a0);
 extern void func_80149210(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_80149284(Unkstruct_80126B58 *a0, s32 a1);
@@ -3844,7 +3844,7 @@ void func_8017EF54(a0)
 
 #include "common.h"
 
-extern s32  guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern s32  rand(void);
 extern s32  VectorNormalSS(void *a0, void *a1);
 extern s32  guess_SpawnActorNoArg(s32 a0, s32 a1);
@@ -3858,7 +3858,7 @@ void func_8017F100(s32 a0)
     s32 s0;
     s32 idx;
 
-    g = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    g = guess_g_ActiveCamera;
 
     if (((Unkstruct_801202A0 *)a0)->unk0 != 0) {
         idx = ((Unkstruct_801202A0 *)a0)->unk1C.s & 3;
@@ -5041,7 +5041,7 @@ docopy:
  * RotTransPers / guess_g_CameraWsMatrix / func_8002A04C are not in this TU -> fleet-dominant forms.
  */
 
-extern s32  guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern s32  rand(void);
 extern s32  VectorNormalSS(void *a0, void *a1);
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
@@ -5074,7 +5074,7 @@ void func_80180CA8(s32 a0)
     s32 s0;
     s32 i;
 
-    g = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    g = guess_g_ActiveCamera;
 
     if (((Unkstruct_801202A0 *)a0)->unkFC.s == 0) {
         s0 = guess_SpawnActor(0x33, 3, a0);
@@ -6053,7 +6053,7 @@ void func_801821F8(int param_1)
 }
 
 
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
@@ -6086,7 +6086,7 @@ void func_801823F0(s32 a0) {
     s32 t;
     s32 r;
 
-    base = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    base = guess_g_ActiveCamera;
 
     if (((Unkstruct_801202A0 *)a0)->unkFC.s >= 0x1F) {
         iv = guess_SpawnActor(0x33, 3, a0);
@@ -6259,7 +6259,7 @@ void func_80182838(short *param_1)
 
 #include "common.h"
 
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 
 extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32  guess_SpawnActorNoArg(s32 a0, s32 a1);
@@ -6293,7 +6293,7 @@ void func_80182A48(s32 a0) {
     s32 s0;
     s32 i;
 
-    p = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    p = guess_g_ActiveCamera;
 
     if (((Unkstruct_801202A0 *)a0)->unkFC.s >= 0x1F) {
         s0 = guess_SpawnActor(0x33, 3, a0);

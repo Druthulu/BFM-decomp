@@ -293,7 +293,7 @@ extern s32 func_801489E8(Unkstruct_801202A0 *a0);
 extern s32 func_80148A48(Unkstruct_801202A0 *a0);
 extern int func_80148AFC(void *a0);
 extern s32 func_80148AAC(Unkstruct_80126B58 *a0);
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern s32 func_80148C18(void);
 extern s32 func_80148C20(Unkstruct_80126B58 *a0, s16 a1);
 extern s32 guess_SetYawToAnglePlus90(Unkstruct_80126B58 *a0, s32 a1);
@@ -3116,7 +3116,7 @@ void func_8017B7A8(void *arg0)
     D_801DA790 = (s16) guess_g_StoredViewPointZ;
 }
 
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern s16 D_801DA7AC;
 extern s16 D_801DA7AE;
 extern s16 D_801DA7B0;
@@ -3125,7 +3125,7 @@ extern s16 D_801DA7B6;
 extern s16 D_801DA7B8;
 
 void func_8017B824(void) {
-    D_801DA7AC = (s16) ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk48;
+    D_801DA7AC = (s16) guess_g_ActiveCamera->unk3C.w.unk48;
     D_801DA7AE = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x4C);
     D_801DA7B0 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x50);
     D_801DA7B4 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x3C);

@@ -307,7 +307,7 @@ extern s32 func_80012B04(s32 a0, s32 a1, s32 a2);
 extern void func_801490F8(s32 a0, s32 a1);
 extern s32 guess_GetCameraYaw(s32 a0);
 extern s32 guess_GetCameraRelativeYaw(s32 a0);
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern void func_80149204(Unkstruct_80126B58 *a0);
 extern void func_80149210(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_80149284(Unkstruct_80126B58 *a0, s32 a1);
@@ -3318,14 +3318,14 @@ void func_8017EB84(void *a0) {
 }
 
 
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern s32 func_80171990(u8 *);
 
 void func_8017EBFC(void *a0) {
     Unkstruct_80126948 *ptr;
     s16 val;
     s32 cnt;
-    ptr = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    ptr = guess_g_ActiveCamera;
     val = ptr->unk22.u + 4;
     ptr->unk22.u = val;
     ptr->unk1A.u = val;
@@ -3349,13 +3349,13 @@ void func_8017EBFC(void *a0) {
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_8017FE44(void);
 extern s32 func_80171990(u8 *a0);
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 
 void func_8017EC80(s32 a0) {
     s32 v0, v02;
     Unkstruct_80126948 *v1;
 
-    v1 = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    v1 = guess_g_ActiveCamera;
     v0 = v1->unk22.u + 4;
     v1->unk22.u = v0;
     v1->unk1A.u = v0;
@@ -3503,10 +3503,10 @@ void func_8017F038(void) {
 }
 
 
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 
 void func_8017F060(void) {
-    (((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk14.v0.unk14) -= 8;
+    (guess_g_ActiveCamera->unk14.v0.unk14) -= 8;
 }
 
 

@@ -2981,8 +2981,8 @@ void func_8017B824(void) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
-    D_801C8944 = (s16) ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk48;
+    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+    D_801C8944 = (s16) guess_g_ActiveCamera->unk3C.w.unk48;
     D_801C8946 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x4C);
     D_801C8948 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x50);
     D_801C894C = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x3C);
@@ -3406,10 +3406,10 @@ extern void func_800D23D0(void *a0);
 
 void func_8017C0B4(void) {
 
-    extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s16 D_801C8B58;
     s16 diffs[3];
-    Unkstruct_80126948 *ptr = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    Unkstruct_80126948 *ptr = guess_g_ActiveCamera;
 
     diffs[0] = (s16)(ptr->unk68 - ptr->unk5C);
     diffs[1] = (s16)(ptr->unk6C - ptr->unk60);

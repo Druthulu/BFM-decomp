@@ -5018,7 +5018,7 @@ extern s32 rand(void);
 void func_80182218(s32 param_1)
 {
 
-    extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     s32 sp10[4];
     s32 sp20;
     s32 v0;

@@ -288,7 +288,7 @@ extern s32 func_801489E8(Unkstruct_801202A0 *a0);
 extern s32 func_80148A48(Unkstruct_801202A0 *a0);
 extern int func_80148AFC(void *a0);
 extern s32 func_80148AAC(Unkstruct_80126B58 *a0);
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern s32 func_80148C18(void);
 extern s32 func_80148C20(Unkstruct_80126B58 *a0, s16 a1);
 extern s32 guess_SetYawToAnglePlus90(Unkstruct_80126B58 *a0, s32 a1);

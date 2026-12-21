@@ -3153,8 +3153,8 @@ void func_8017B824(void) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
-    D_801B2014 = (s16) ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk48;
+    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+    D_801B2014 = (s16) guess_g_ActiveCamera->unk3C.w.unk48;
     D_801B2016 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x4C);
     D_801B2018 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x50);
     D_801B201C = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x3C);
@@ -5478,7 +5478,7 @@ extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 
 void func_8017F600(s32 param_1) {
 
-    extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 
     u8 *s0 = (u8 *)param_1;
     u16 nv[4];
@@ -5489,7 +5489,7 @@ void func_8017F600(s32 param_1) {
     s32 t2;
     s32 p;
 
-    g = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    g = guess_g_ActiveCamera;
 
     if (((Unkstruct_80126B58 *)s0)->unk0 == 0) {
         return;
@@ -6664,13 +6664,13 @@ extern void func_80181234(void *param_1);
 void func_801815B4(s32 a0)
 {
 
-    extern s32  guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     u16 nv[4];
     Unkstruct_80126948 *g;
     s32 s0;
     s32 idx;
 
-    g = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    g = guess_g_ActiveCamera;
 
     if (((Unkstruct_801202A0 *)a0)->unk0 != 0) {
         idx = ((Unkstruct_801202A0 *)a0)->unk1C.s & 3;
@@ -7883,7 +7883,7 @@ extern u8 * func_8012913C(s32 arg0);
 void func_8018315C(s32 a0)
 {
 
-    extern s32  guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern u8 D_800AF648_b __asm__("guess_g_CameraWsMatrix"); // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 
@@ -7901,7 +7901,7 @@ void func_8018315C(s32 a0)
     s32 s0;
     s32 i;
 
-    g = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    g = guess_g_ActiveCamera;
 
     if (((Unkstruct_801202A0 *)a0)->unkFC.s == 0) {
         s0 = guess_SpawnActor(0x33, 3, a0);
@@ -8840,7 +8840,7 @@ extern s32 rand(void);
 
 void func_801848A4(s32 a0) {
 
-    extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 
     extern void func_8002AC00(s32 arg0);
     extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
@@ -8858,7 +8858,7 @@ void func_801848A4(s32 a0) {
     s32 t;
     s32 r;
 
-    base = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    base = guess_g_ActiveCamera;
 
     if (((Unkstruct_801202A0 *)a0)->unkFC.s >= 0x1F) {
         iv = guess_SpawnActor(0x33, 3, a0);
@@ -9048,7 +9048,7 @@ extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 
 void func_80184EFC(s32 a0) {
 
-    extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 
@@ -9066,7 +9066,7 @@ void func_80184EFC(s32 a0) {
     s32 s0;
     s32 i;
 
-    p = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    p = guess_g_ActiveCamera;
 
     if (((Unkstruct_801202A0 *)a0)->unkFC.s >= 0x1F) {
         s0 = guess_SpawnActor(0x33, 3, a0);
