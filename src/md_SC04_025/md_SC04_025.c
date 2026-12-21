@@ -370,7 +370,7 @@ void func_801E855C(Unkstruct_801202A0 *a0) {
     extern s16 D_801B9B50;
     extern s32 D_801E86EC;
     s32 v0;
-    s32 v1;
+    struct S8012C658 *v1;
 
     v0 = ((int (*)(void))guess_AllocModelObject)();
     a0->unk20.p = v0;
@@ -382,7 +382,7 @@ void func_801E855C(Unkstruct_801202A0 *a0) {
         v1 = a0->unk68;
         CAST_ALIAS(s16, (s32)a0, 0xA) = D_801E86BE;
         a0->unkC.i.hi.u = D_801E86C0;
-        *(s16 *)(v1 + 0xC) = 0x7FFF;
+        v1->unkC.s = 0x7FFF;
         a0->unk2.s = 1;
         guess_StartActorSequence((s32)a0, (void *)&D_801B9B50);
         a0->unk34.u = 0;

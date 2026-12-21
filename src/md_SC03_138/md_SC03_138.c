@@ -337,7 +337,7 @@ void func_801E2EC4(s32 a0) {
     extern s32 D_801E33F4;
     extern s32 D_801E342C;
     s32 v0;
-    s32 ptr;
+    struct S8012C658 *ptr;
     s32 flag;
 
     v0 = ((s32 (*)(void))guess_AllocModelObject)();
@@ -348,7 +348,7 @@ void func_801E2EC4(s32 a0) {
     }
     guess_InitModelObject(v0, 0);
     ptr = ((Unkstruct_801202A0 *)a0)->unk68;
-    *(s16 *)(ptr + 0xC) = 0x7FFF;
+    ptr->unkC.s = 0x7FFF;
     flag = 1;
     ((Unkstruct_801202A0 *)a0)->unk2.s = flag;
     guess_SetObjectPosAndYaw(a0, (s32)&D_801E33A4);
@@ -524,7 +524,7 @@ void func_801E3258(Unkstruct_801202A0 *a0) {
     extern s32 D_801E346C;
     extern s32 D_801E349C;
     s32 v0;
-    s32 ptr;
+    struct S8012C658 *ptr;
 
     v0 = ((s32 (*)(void))guess_AllocModelObject)();
     a0->unk20.p = v0;
@@ -533,7 +533,7 @@ void func_801E3258(Unkstruct_801202A0 *a0) {
     } else {
         guess_InitModelObject(v0, (s32)&D_801EB4C0);
         ptr = a0->unk68;
-        *(s16 *)(ptr + 0xC) = 0x7FFF;
+        ptr->unkC.s = 0x7FFF;
         a0->unk2.s = 1;
         guess_StartActorSequence((s32)a0, (s32)&D_801EC26C);
         guess_SetObjectPosAndYaw((s32)a0, (s32)&D_801E346C);

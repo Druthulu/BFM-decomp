@@ -496,13 +496,13 @@ void func_800CBB54(param_1)
 s32 param_1;
 {
     s32 p;
-    s32 node;
+    RenderHead *node;
 
     p = param_1;
-    node = (void *)((Unkstruct_8011D030 *)p)->unk20.s;
+    node = (void *)((Unkstruct_8011D030 *)p)->unk20.h;
     ((void (*)(s32))func_800CBC10)(param_1);
     guess_StepPairSequence(node, (s32 *)(p + 0x24));
-    *(u8 *)(node + 0x27) = ((Unkstruct_8011D030 *)p)->unk28.b - 0x70;
+    node->unk24.b.unk27.u = ((Unkstruct_8011D030 *)p)->unk28.b - 0x70;
     ((void (*)(s32, s32))func_800CBC40)((void *)p, 0x40);
     ((Unkstruct_8011D030 *)p)->unk14.val -= 0x4000;
     guess_AddVelocityToPos_5(p);
