@@ -4289,7 +4289,7 @@ void func_801850B4(s32 a0) {
 }
 
 
-extern u8 D_80126B5C;
+extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 extern s32 D_80126B64;
 extern void (*D_8018C728)(s32);
 extern unsigned char D_8018C700[];
@@ -4321,7 +4321,7 @@ s32 func_80185230(s32 a0v) {
     s32 c2;
     s16 i;
     if (CAST_SIGN(u16, arg0, 2) == 0xC) {
-        g1 = *(s32 *)&D_80126B5C;
+        g1 = aD80126B5C_w;
         g2 = D_80126B64;
     } else {
         g1 = 0;
@@ -4626,7 +4626,7 @@ extern s32 func_8012B6D4(s16 *a0, s16 *a1);
 
 void func_80185948(s16 *a0) {
 
-    extern u8 D_80126B5C;
+    extern u8 D_80126B5C; extern s16 aD80126B5C_s __asm__("D_80126B5C");
     extern s16 D_801EB140;
     extern s32 D_801EB14C;
     extern s32 D_801EB154;
@@ -4640,7 +4640,7 @@ void func_80185948(s16 *a0) {
     s32 sp10[2];
     s32 a, b, t, r, off, x, y;
 
-    a = (func_8012B6D4((s16 *)&D_80126B5C, &D_801EB140) >> 7) & 0x18;
+    a = (func_8012B6D4(&aD80126B5C_s, &D_801EB140) >> 7) & 0x18;
     b = func_8012B6D4(a0 + 2, &D_801EB140);
     t = a | ((b >> 9) & 7);
     off = D_8018C7AC[t] << 2;

@@ -15,8 +15,8 @@ void func_80180954(Unkstruct_801202A0 *arg0) {
     v1 = arg0->unk20.h;
     v1->unk10.w.unk12.s = v1->unk10.w.unk12.s + 0x800;
     guess_ShowObjectModel((s32)arg0);
-    ((void (*)(s32 *, s32))guess_StartActorSequence)((s32 *)arg0, (s32)&(*(short *)&D_801B9AA8));
+    ((void (*)(s32 *, s32))guess_StartActorSequence)((s32 *)arg0, (s32)&D_801B9AA8);
     func_80184C90((s32)arg0);
     arg0->unk34.s = 0;
-    func_80184ED4((s32)arg0, (s32)&(*(short *)D_801B6620), 0x1, 0x40);
+    func_80184ED4((s32)arg0, (s32)D_801B6620, 0x1, 0x40);
 }

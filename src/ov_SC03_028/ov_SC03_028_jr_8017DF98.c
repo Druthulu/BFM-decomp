@@ -4319,7 +4319,7 @@ extern s32 guess_YawToPoint(HiLo32 *a0, SVECTOR *a1);
 extern void Square0(s32 *a0, s32 *a1);
 extern s32 rand(void);
 
-extern u8  D_80126B5C;
+extern u8  D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 extern s32 D_80126B64;
 extern u8  D_8018F8E4[];
 extern void (*D_8018F9A8)(void *);
@@ -4384,7 +4384,7 @@ void func_80181000(s32 a0)
             guess_StartActorSequence(a0, D_801AE824);
             guess_ClearVelocityAndSetGravity(a0);
             *(s16 *)(a0 + 0x16) = -0x1E;
-            CAST_WIDTH(s32, a0, 0x10) = (*(s32 *)&D_80126B5C - CAST_WIDTH(s32, a0, 4)) >> 5;
+            CAST_WIDTH(s32, a0, 0x10) = (aD80126B5C_w - CAST_WIDTH(s32, a0, 4)) >> 5;
             CAST_WIDTH(s32, a0, 0x18) = (D_80126B64 - CAST_WIDTH(s32, a0, 0xC)) >> 5;
             ((Unkstruct_801202A0 *)a0)->unk58.s = (s32)D_8018F8E4 | 0x40000000 | 0x20000000;
             break;
@@ -4693,7 +4693,7 @@ void func_80181850(s32 a0) {
             guess_StartActorSequence(a0, D_801AE824);
             guess_ClearVelocityAndSetGravity(a0);
             *(s16 *)(a0 + 0x16) = -0x1E;
-            CAST_WIDTH(s32, a0, 0x10) = (*(s32 *)&D_80126B5C - CAST_WIDTH(s32, a0, 4)) >> 5;
+            CAST_WIDTH(s32, a0, 0x10) = (aD80126B5C_w - CAST_WIDTH(s32, a0, 4)) >> 5;
             CAST_WIDTH(s32, a0, 0x18) = (D_80126B64 - CAST_WIDTH(s32, a0, 0xC)) >> 5;
             ((Unkstruct_801202A0 *)a0)->unk58.s = (s32)D_8018F8E4 | 0x40000000 | 0x20000000;
         } else {
@@ -4937,7 +4937,7 @@ void func_80181EBC(s32 a0)
             guess_StartActorSequence(a0, D_801AE824);
             guess_ClearVelocityAndSetGravity(a0);
             *(s16 *)(a0 + 0x16) = -0x10;
-            CAST_WIDTH(s32, a0, 0x10) = (*(s32 *)&D_80126B5C - CAST_WIDTH(s32, a0, 4)) >> 5;
+            CAST_WIDTH(s32, a0, 0x10) = (aD80126B5C_w - CAST_WIDTH(s32, a0, 4)) >> 5;
             CAST_WIDTH(s32, a0, 0x18) = (D_80126B64 - CAST_WIDTH(s32, a0, 0xC)) >> 5;
             ((Unkstruct_801202A0 *)a0)->unk58.s = (s32)D_8018F8E4 | 0x40000000 | 0x20000000;
         }

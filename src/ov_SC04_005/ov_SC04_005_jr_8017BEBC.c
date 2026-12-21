@@ -9216,7 +9216,7 @@ extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 void func_801865BC(s32 a0)
 {
 
-    extern u8 D_80126B5C;
+    extern u8 D_80126B5C; extern s16 aD80126B5C_s __asm__("D_80126B5C");
     extern u8 D_801B59D0[];
     s16 sp10[4];
     s32 v0;
@@ -9225,7 +9225,7 @@ void func_801865BC(s32 a0)
         if (func_8012BDBC(((Unkstruct_801202A0 *)a0)->unk64, 0x200) == 0) {
             goto skip_update;
         }
-        v0 = func_8012B6D4((s16 *)((s32)((Unkstruct_801202A0 *)a0)->unk64 + 4), (s16 *)&D_80126B5C);
+        v0 = func_8012B6D4((s16 *)((s32)((Unkstruct_801202A0 *)a0)->unk64 + 4), &aD80126B5C_s);
         {
             s32 r = guess_GetAngleStepToward(*(s16 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x12), v0, 1);
             ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u =

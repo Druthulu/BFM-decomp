@@ -4475,13 +4475,13 @@ extern u8 D_8018A994;
 extern void *D_8018A99C;
 extern void func_80180ACC(s32, s32, s32, s32);
 extern s32 func_800133E4(s16 *, s16 *);
-extern u8 D_80126B5C;
+extern u8 D_80126B5C; extern s16 aD80126B5C_s __asm__("D_80126B5C");
 extern void guess_SetPlayerHit(s32, s32, s32, s32, void *, u8 *);
 
 void func_8018083C(s32 a0) {
     s32 r;
     func_80180ACC(a0, 1, &D_8018A98C, &r);
-    if (func_800133E4((s16 *)&r, (s16 *)&D_80126B5C) < 0x4000) {
+    if (func_800133E4((s16 *)&r, &aD80126B5C_s) < 0x4000) {
         guess_SetPlayerHit(1, 0x4001, 0, 0x1E, &D_8018A99C, &D_8018A994);
     }
 }

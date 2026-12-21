@@ -4987,7 +4987,7 @@ extern void func_8012F0BC(s32 *, s32 *, s32 *);
 extern void func_8012F1A4(s32 *, s32 *, s32 *);
 extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
-extern u8 D_80126B5C;
+extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern s32 D_80126B60;
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
@@ -5136,7 +5136,7 @@ void func_8017E764(s32 param_1)
             + rcos(*(s16 *)(((Unkstruct_801202A0 *)self)->unk20.p + 0x14)) * 0x1A40;
         CAST_WIDTH(s32, self, 0xC) = D_80126B64;
         if (found != 0) {
-            src3[0] = *(s32 *)&D_80126B5C;
+            src3[0] = aD80126B5C_w;
             src3[1] = D_80126B60;
             src3[2] = *(s32 *)(&D_80126B5C + 8);
             midp = mid;
@@ -5144,7 +5144,7 @@ void func_8017E764(s32 param_1)
             midp = 0;
             guess_UpdateActorModelMatrix(self);
             func_8012F1A4((s32 *)(((Unkstruct_801202A0 *)self)->unk20.p + 0x34), mid, dst2);
-            *(s32 *)&D_80126B5C = dst2[0];
+            aD80126B5C_w = dst2[0];
             D_80126B60 = dst2[1];
             CAST_WIDTH(u16, *(s32 *)(self + 0x20), 0x14) = angle;
             CAST_WIDTH(s32, self, 4) = CAST_WIDTH(s32, param_1, 4)
@@ -5157,7 +5157,7 @@ void func_8017E764(s32 param_1)
             i = *(s16 *)&guess_g_PlayerPosX - CAST_SIGN(s16, param_1, 6);
             j = *(s16 *)&guess_g_PlayerPosY - CAST_SIGN(s16, param_1, 0xA);
             if (i * i + j * j > 0x14D10) {
-                *(s32 *)&D_80126B5C = CAST_WIDTH(s32, param_1, 4) - rsin(angle2) * 0x1240;
+                aD80126B5C_w = CAST_WIDTH(s32, param_1, 4) - rsin(angle2) * 0x1240;
                 D_80126B60 = CAST_WIDTH(s32, param_1, 8) + rcos(angle2) * 0x1240;
             }
         }

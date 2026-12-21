@@ -6282,7 +6282,7 @@ extern s32 D_801270C8[];
 extern u8 D_8018BFE0[];
 extern u8 D_8018C014[];
 extern u8 D_801B101C[];
-extern u8 D_80126B5C;
+extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 extern s32 D_80126B64;
 
 void func_80180C74(s32 a0)
@@ -6366,7 +6366,7 @@ L_tail:
     CAST_WIDTH(s16, s0, 0xDC) = ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u;
     *(s16 *)(s0 + 0xDE) = ((Unkstruct_801202A0 *)s0)->unkC.i.hi.u;
 
-    CAST_WIDTH(s32, s0, 0x4) = *(s32 *)&D_80126B5C;
+    CAST_WIDTH(s32, s0, 0x4) = aD80126B5C_w;
     CAST_WIDTH(s32, s0, 0xC) = D_80126B64;
 
     D_801270C8[0] = s0;
@@ -6791,7 +6791,7 @@ void func_8018178C(s32 a0)
 
 #include "common.h"
 
-extern u8 D_80126B5C;
+extern u8 D_80126B5C; extern s16 aD80126B5C_s __asm__("D_80126B5C");
 extern s32 func_8012B6D4(s16 *a0, s16 *a1);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -6810,7 +6810,7 @@ void func_80181954(s32 a0) {
     u8 flag;
 
     s0 = a0;
-    ret = func_8012B6D4((s16 *)(s0 + 0x4), (s16 *)&D_80126B5C);
+    ret = func_8012B6D4((s16 *)(s0 + 0x4), &aD80126B5C_s);
     ret = guess_GetAngleStepToward(((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.w.unk12.s, ret, 4);
     v1 = ((Unkstruct_80126B58 *)s0)->unk20.val;
     *(u16 *)(v1 + 0x12) = *(u16 *)(v1 + 0x12) + ret;

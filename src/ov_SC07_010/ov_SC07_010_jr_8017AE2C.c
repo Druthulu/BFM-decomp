@@ -5780,7 +5780,7 @@ void func_80180480(s32 a0) {
     p->unk10.val = v0;
     p->unk14.v0.unk14 = v0;
     if (((s32 (*)(s32))func_8013D13C)(10) == 0) {
-        (*(s16 *)&guess_g_BackgroundLayerPriority) = 0x7FFF;
+        guess_g_BackgroundLayerPriority[0] = 0x7FFF;
         D_800B9B00 = 0x7FFF;
         func_8013C938();
         v0 = func_8012E544(0x397);

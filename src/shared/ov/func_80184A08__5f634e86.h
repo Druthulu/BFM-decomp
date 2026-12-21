@@ -26,7 +26,7 @@ void func_80184A08(s32 p) {
     *(s16 *)(p + 0xDC) = t;
     if (t == 0) {
         func_80185E00();
-        guess_StartActorSequence(p, &(*(s32 *)D_8018EDDC));
+        guess_StartActorSequence(p, D_8018EDDC);
         D_801E8820 = 0x3E8;
         func_80181934();
         *(s16 *)(*(s32 *)(p + 0x20) + 0x14) = -0x400;

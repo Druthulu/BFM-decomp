@@ -947,7 +947,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
         break;
     }
     case 2:
-        switch ((*(s16 *)&guess_g_MenuCategory)) {                         /* jtbl_801D88B8 */
+        switch ((guess_g_MenuCategory)) {                         /* jtbl_801D88B8 */
         case 0: {
             s16 v1 = (s16) arg1;
             if (v1 < 5) {
@@ -1091,7 +1091,7 @@ s32 func_8014032C(s32 param_1, s32 param_2) {
         result = D_801803E4[((short)param_2)];
         break;
     case 2:
-        switch ((*(s16*)&guess_g_MenuCategory)) {
+        switch ((guess_g_MenuCategory)) {
         case 0:
             if (D_801806A8[((short)param_2)]() == 0) {
                 ((short)param_2) = 5;

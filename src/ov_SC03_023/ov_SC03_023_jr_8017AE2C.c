@@ -4359,7 +4359,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern u8 D_80182A84;
 extern u8 D_80182A3C;
 extern s16 D_80193608[];
-extern u8 D_80126B5C;
+extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 extern s32 D_80126B64;
 extern s32 D_801270C8;
 
@@ -4392,7 +4392,7 @@ void func_8017E614(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
         guess_ClearVelocityAndSetGravity(a0);
         guess_StartActorSequence(a0, D_80193608);
-        CAST_WIDTH(s32, a0, 4) = *(s32 *)&D_80126B5C;
+        CAST_WIDTH(s32, a0, 4) = aD80126B5C_w;
         CAST_ALIAS(u16, a0, 6) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - 0x40;
         CAST_WIDTH(s32, a0, 0xC) = D_80126B64;
         CAST_WIDTH(s16, a0, 0xDC) = -0x40;

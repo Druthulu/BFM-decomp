@@ -2932,7 +2932,7 @@ void func_8015F448(s32 arg0) {
             ((void (*)(void *, void *))guess_GetPlayerFramePointsB)(sp20, sp28);
             guess_PlaySoundUnlessSkipped(0x56E);
         }
-        ((void (*)(s32 *))guess_StartPadVibration)(&(*(s32 *)&guess_g_RumblePatternShort));
+        ((void (*)(s32 *))guess_StartPadVibration)(&guess_g_RumblePatternShort);
         ((void (*)(s32, s32, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(0x25, arg0, ((Unkstruct_8015F448_2 *)arg0)->unk4.i.hi.s,
                       (s16)(((Unkstruct_8015F448_2 *)arg0)->unk8.i.hi.u - 0x14),
                       ((Unkstruct_8015F448_2 *)arg0)->unkC.i.hi.s, 0, 0);

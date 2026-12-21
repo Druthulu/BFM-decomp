@@ -3338,7 +3338,7 @@ extern s32 rcos(s32 a0);
 
 void func_8017E224(s32 a0)
 {
-    extern u8 D_80126B5C;
+    extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
     extern s32 D_80126B64;
 
     s32 s0;
@@ -3398,7 +3398,7 @@ void func_8017E224(s32 a0)
         s0 = func_8012B8A4((s16 *)a0);
         v1 = rsin(s0);
         v0 = CAST_WIDTH(s32, a0, 4) - (v1 + v1 * 2) * 0x400;
-        *(s32 *)&D_80126B5C = v0;
+        aD80126B5C_w = v0;
         v1 = rcos(s0);
         v0 = CAST_WIDTH(s32, a0, 0xC) - (v1 + v1 * 2) * 0x400;
         D_80126B64 = v0;
@@ -3416,7 +3416,7 @@ extern s32 rcos(s32 a0);
 
 void func_8017E3EC(s32 a0)
 {
-    extern u8 D_80126B5C;
+    extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
     extern s32 D_80126B64;
 
     s32 s0;
@@ -3467,7 +3467,7 @@ void func_8017E3EC(s32 a0)
         s0 = func_8012B8A4((s16 *)a0);
         v1 = rsin(s0);
         v0 = CAST_WIDTH(s32, a0, 4) - (v1 + v1 * 2) * 0x400;
-        *(s32 *)&D_80126B5C = v0;
+        aD80126B5C_w = v0;
         v1 = rcos(s0);
         v0 = CAST_WIDTH(s32, a0, 0xC) - (v1 + v1 * 2) * 0x400;
         D_80126B64 = v0;

@@ -4670,7 +4670,7 @@ L_end:
 
 extern Unkstruct_801343C4 D_801E0764;
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-extern u8 D_80126B5C;
+extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 extern s32 D_80126B60;
 extern s32 D_80126B64;
 extern void (*D_8018598C)(void);
@@ -4693,7 +4693,7 @@ void func_8017EDD4(s32 a0) {
     do { v0 = ((s32 (*)(void))func_8014BF6C)() & 0xFF; } while (0);
 
     if (((Unkstruct_801202A0 *)a0)->unk70.s >= v0) {
-        CAST_WIDTH(s32, a0, 0x4) = *(s32 *)&D_80126B5C;
+        CAST_WIDTH(s32, a0, 0x4) = aD80126B5C_w;
         CAST_WIDTH(s32, a0, 0x8) = D_80126B60;
         CAST_WIDTH(s32, a0, 0xC) = D_80126B64;
         guess_ClearVelocityAndSetGravity(a0);

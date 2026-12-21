@@ -7161,7 +7161,7 @@ void impl_80183BF0(s32 a0)
 
 extern void func_80185960(s32 target, u16 *cur, s32 step);
 extern s32 func_8012B6D4(s16 *a0, s16 *a1);
-extern u8 D_80126B5C;
+extern u8 D_80126B5C; extern s16 aD80126B5C_s __asm__("D_80126B5C");
 extern s32 D_801EFC48;
 
 void func_80183C74(s32 a0, u16 a1)
@@ -7169,7 +7169,7 @@ void func_80183C74(s32 a0, u16 a1)
     s32 id;
     s32 v;
 
-    v = func_8012B6D4((s16 *)(a0 + 4), (s16 *)&D_80126B5C);
+    v = func_8012B6D4((s16 *)(a0 + 4), &aD80126B5C_s);
     id = v & 0xFFF;
     if (id < 0x800) {
         id = (id < 0x221) ? id : 0x220;

@@ -36,7 +36,7 @@
  */
 
 extern s32 D_8006A69C;
-extern u8  D_8006A6A0;
+extern u8  D_8006A6A0[][0x48];
 extern s32 D_8006AEE8;
 extern u8  D_8006AEEC;
 extern s32 D_80078F10;
@@ -106,7 +106,7 @@ s32 func_80035270(Unkstruct_80034DFC *arg0) {
     drv = (flags >> 9) & 0x1F;
     hi = drv + zr;
     if (lo & 1) {
-        if (*(u8 *)((u8 *)&D_8006A6A0 + drv * 0x48) != 0) {
+        if (D_8006A6A0[drv][0] != 0) {
             idx = n + 4;
         } else {
             idx = n + 8;
@@ -890,7 +890,7 @@ extern int   D_800A4F38;            /* end/abort flag */
 extern int   D_800A6544;
 extern u16   D_800A4E8E;            /* 16-bit status flags */
 extern u8    D_8006AEF4;            /* 8-bit status flags */
-extern u8    D_80068B60[];          /* per-resource descriptor table (0x10 stride) */
+extern s16   D_80068B60[][8];          /* per-resource descriptor table (0x10 stride) */
 
 /* Second CD loader, DISTINCT from CdReadStateMachine: an 18-state machine (streamLoad_state) with
  * its OWN ready-callback (func_800377D8). Runs SetMode(0xA0)/SeekL/ReadN with retry + CdMode
@@ -908,7 +908,7 @@ int StreamLoadStateMachine(int param_1, void *param_2, int param_3) {  /* param_
     int local_18;
     int local_14;
 
-    sVar1 = *(short *)(D_80068B60 + (param_1 - 0x100) * 0x10);
+    sVar1 = D_80068B60[param_1 - 0x100][0];
     D_800A4F28++;
     switch (streamLoad_state) {
     case 0:
@@ -1121,7 +1121,7 @@ extern int  D_800A4F2C;            /* CdMode-derived settle budget              
 extern int  D_800A4F30;            /* remaining sub-stream repeat count (from n)   */
 extern int  D_800A4F34;            /* last sector position (stall detection)       */
 extern int  D_800A4F38; extern u8 aD800A4F38_b __asm__("D_800A4F38");   /* §376: TU spelling (src/800_c.c:890); reached as a byte below */
-extern u8   D_80068B60[];          /* per-resource descriptor table (0x10 stride)  */
+extern s16  D_80068B60[][8];          /* per-resource descriptor table (0x10 stride)  */
 
 /* Second CD loader, DISTINCT from CdReadStateMachine: an 18-state machine (streamLoad_state) with
  * its OWN ready-callback (func_800377D8). Runs SetMode(0xA0)/SeekL/ReadN with retry + CdMode
@@ -1157,7 +1157,7 @@ int StreamLoadStateMachine(int arg0, void *loc, int n) {
     int   idx;
 
     idx = arg0 - 0x100;
-    resKind = *(short *)(D_80068B60 + idx * 0x10);
+    resKind = D_80068B60[idx][0];
     p28 = &D_800A4F28;
     *p28 += 1;
     switch (streamLoad_state) {
@@ -1363,7 +1363,7 @@ int StreamLoadStateMachine(int arg0, void *loc, int n) {
 
 
 extern s32 D_8006A69C;
-extern u8  D_8006A6A0;
+extern u8  D_8006A6A0[][0x48];
 extern s32 D_8006A6A4;
 extern s32 D_8006AEE8;
 extern s32 D_80078F10;
@@ -1377,7 +1377,7 @@ extern void func_80036D24(void);
 extern void func_80036FB0(s32, s32);
 
 
-void func_80036AF8(CdlLOC *loc, s32 flags) {
+void func_80036AF8(CdlLOC *loc, s32 flags) { extern union { s32 w; s16 h[2]; } aD80078F10_u[] __asm__("D_80078F10");
     Unkstruct_80034DFC req;
     s16 mode;
     s16 idx;
@@ -1402,7 +1402,7 @@ void func_80036AF8(CdlLOC *loc, s32 flags) {
     drv = (mode >> 9) & 0x1F;
     h = lo & 0x1F;
     if (lo & 1) {
-        if (*(u8 *)((u8 *)&D_8006A6A0 + drv * 0x48) != 0) {
+        if (D_8006A6A0[drv][0] != 0) {
             idx += 4;
         } else {
             idx += 8;
@@ -1423,8 +1423,8 @@ void func_80036AF8(CdlLOC *loc, s32 flags) {
         }
         if ((b & 0xF) == 1) {
             for (i = 0; i < D_8006AEE8; i++) {
-                func_80034DFC(*(short *)(&D_80078F10 + i));
-                (&D_80078F10)[i] = 0;
+                func_80034DFC(aD80078F10_u[i].h[0]);
+                aD80078F10_u[i].w = 0;
             }
             D_8006AEE8 = 0;
         }
@@ -1476,7 +1476,7 @@ void func_80036D24(void) {
 
 
 extern s32 D_8006AEE8;
-extern s32 D_80078F10;
+extern s32 D_80078F10; extern s16 aD80078F10_h[][2] __asm__("D_80078F10");
 extern s32 D_800C6D28;
 extern u8 D_800A46BA;
 extern u8 D_800A4F1A;
@@ -1505,7 +1505,7 @@ void func_80036D58(s16 arg0)
         if (D_8006AEE8 != 0) {
             i = 0;
             if (D_8006AEE8 > 0) {
-                p = (s16 *)&D_80078F10;
+                p = aD80078F10_h[0];
                 do {
                     func_80034DFC(*p);
                     i++;
@@ -1566,14 +1566,14 @@ extern s32 D_800A63E8;
 extern s32 D_8006AEE8;
 extern void func_80034DFC(short);
 
-void func_80036F18(void) {
+void func_80036F18(void) { extern union { s32 w; s16 h[2]; } aD80078F10_u[] __asm__("D_80078F10");
     s32 i;
 
     if (D_8006AEE8 != 0) {
         D_800C6D28 = D_800A63E8;
         for (i = 0; i < D_8006AEE8; i++) {
-            func_80034DFC(*(short *)(&D_80078F10 + i));
-            (&D_80078F10)[i] = 0;
+            func_80034DFC(aD80078F10_u[i].h[0]);
+            aD80078F10_u[i].w = 0;
         }
         D_8006AEE8 = 0;
     }
@@ -3733,7 +3733,7 @@ void func_80039C70(Unkstruct_80039C70 *arg0, s16 arg1, s16 arg2) {
         switch (((Unkstruct_80039C70_2 *)rec)->unk8) {
         case 0x10: {
             s32 old = D_80079A68;
-            s32 val = *(s32 *)((u8 *)D_8006B008 + ((arg2 << 16) >> 14));
+            s32 val = D_8006B008[(s16)arg2];
             if (old != val) {
                 s32 *p = &D_800A4ECC;
                 D_80079A68 = val;
@@ -3746,7 +3746,7 @@ void func_80039C70(Unkstruct_80039C70 *arg0, s16 arg1, s16 arg2) {
         case 0x11: {
             s32 *p = &D_800A4ECC;
             *p = 6;
-            D_800A4ED4 = *(u16 *)((u8 *)D_8006ADD8 + ((arg2 << 16) >> 15));
+            D_800A4ED4 = D_8006ADD8[(s16)arg2];
             D_800A4ED6 = D_800A4ED4;
             func_8003B45C(p);
             break;

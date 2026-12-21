@@ -3616,7 +3616,7 @@ extern u8 D_8018B7A4[];
 extern u8 D_801BBF94[];
 extern u8 D_8018B7D8[];
 extern u8 D_801C13A8[];
-extern u8 D_80126B5C;
+extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 extern s32 D_80126B60;
 extern s32 D_80126B64;
 extern u8 D_801C1458[];
@@ -3646,7 +3646,7 @@ void func_80184CB0(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->extE.kSC03_024_80185334.unkAE = -3;
         *(s32 *)(((Unkstruct_801202A0 *)a0)->unk20.p + 4) |= 0x80000000;
     }
-    CAST_WIDTH(s32, a0, 4) = *(s32 *)&D_80126B5C;
+    CAST_WIDTH(s32, a0, 4) = aD80126B5C_w;
     CAST_WIDTH(s32, a0, 8) = D_80126B60;
     CAST_WIDTH(s32, a0, 0xC) = D_80126B64;
     guess_UpdateActorModelMatrix(a0);

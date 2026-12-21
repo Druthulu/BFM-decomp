@@ -5854,7 +5854,7 @@ void func_80180740(void *a0) {
         if (v0 != 0) {
             ((Unkstruct_801202A0 *)s0)->unk2.s = 3;
             guess_ShowObjectModel((s32)s0);
-            ((void (*)(s32, s32))guess_StartActorSequence)((s32)s0, (s32)&(*(short *)&D_801B9DF8));
+            ((void (*)(s32, s32))guess_StartActorSequence)((s32)s0, (s32)&D_801B9DF8);
             func_80184C90((s32)s0);
             func_80184ED4((s32)s0, (s32)&D_801B65C8, 0, 0x40);
         } else {
@@ -7862,7 +7862,7 @@ void func_801831D8(s32* a0)
     ((Unkstruct_801202A0 *)a0)->unk2.s = 5;
     guess_SetObjectPosAndYaw((s32)a0, (s32)&D_80192030);
     guess_ShowObjectModel((s32)a0);
-    guess_StartActorSequence(a0, (s32)&(*(short *)&D_801B9AA8));
+    guess_StartActorSequence(a0, (s32)&D_801B9AA8);
     func_80184C90((s32)a0);
     func_80184ED4((s32)a0, (s32)&D_801B6730, 0, 0x40);
 }

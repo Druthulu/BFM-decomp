@@ -8,5 +8,5 @@ void func_80183838(s32 *a0) {
         return;
     }
     *(short *)((char *)a0 + 0x2) = 1;
-    ((void (*)(s32 *, void *))func_80184CB8)(a0, (void *)&(*(s32 *)&D_80192030));
+    ((void (*)(s32 *, void *))func_80184CB8)(a0, (void *)&D_80192030);
 }

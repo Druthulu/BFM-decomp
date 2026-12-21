@@ -11,5 +11,5 @@ void func_8018042C(s32 a0) {
     guess_ShowObjectModel(a0);
     ((void (*)(s32, s32))guess_StartActorSequence)(a0, (s32)&D_801B9DF8);
     func_80184C90(a0);
-    func_80184ED4(a0, (s32)&(*(s32 *)&D_801B65B8), 1, 0x60);
+    func_80184ED4(a0, (s32)&D_801B65B8, 1, 0x60);
 }

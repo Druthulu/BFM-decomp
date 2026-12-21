@@ -3550,7 +3550,7 @@ extern s32 func_8012CBCC(s32 a0);
 
 void func_801890E8(s32 a0) {
 
-    extern u8 D_80126B5C;
+    extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
     extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
     extern s32 D_80126B64;
     /* sp10[0..3] is the 4-word block handed to guess_SetVelocityXZFromLocal ($a1 = sp+0x10).
@@ -3570,7 +3570,7 @@ void func_801890E8(s32 a0) {
     sp10[0] = 0;
     sp10[1] = 0;
 
-    sp10[2] = CAST_WIDTH(s32, a0, 0x4) - *(s32 *)&D_80126B5C;
+    sp10[2] = CAST_WIDTH(s32, a0, 0x4) - aD80126B5C_w;
     if (sp10[2] > 0) {
         sp10[2] = -sp10[2];
     }

@@ -15,6 +15,6 @@ void func_80187354(s32 a0) {
         vec[1] = buf[1] + D_8018F424[rand() % 3];
         vec[2] = buf[2] + D_8018F430[rand() % 5];
         vec[0] = buf[0] + i * 0x20;
-        func_80188C0C(vec, *(s16 *)((s32)D_8018F3E4 + i * 4));
+        func_80188C0C(vec, D_8018F3E4[i * 2]);
     }
 }

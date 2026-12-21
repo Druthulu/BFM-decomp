@@ -3652,7 +3652,7 @@ extern s32 *guess_g_PlayerModelPtr;   /* host TU L72  : extern s32 *guess_g_Play
 extern u16 guess_g_PlayerPosX;    /* host TU L1785: extern u16 guess_g_PlayerPosX;    */ // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosY;    /* host TU L1786: extern u16 guess_g_PlayerPosY;    */ // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern u16 guess_g_PlayerPosZ;    /* host TU L1787: extern u16 guess_g_PlayerPosZ;    */ // Names ledger: config/names.tsv guess_g_PlayerPosZ
-extern u8  D_80126B5C;    /* host TU L356 : extern u8  D_80126B5C;    */
+extern u8  D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");    /* host TU L356 : extern u8  D_80126B5C;    */
 extern s32 D_80126B64;    /* project-canonical decl                   */
 extern void *D_801904F0[];
 
@@ -3768,7 +3768,7 @@ void func_80185EF8(s32 a0) {
             CAST_ALIAS(u16, a0, 0x2) = 0xC;
             CAST_ALIAS(u16, a0, 0x34) = 0;
             anim = 8;
-            CAST_WIDTH(s32, a0, 0x10) = (*(s32 *)&D_80126B5C - CAST_WIDTH(s32, a0, 0x4)) / 32;
+            CAST_WIDTH(s32, a0, 0x10) = (aD80126B5C_w - CAST_WIDTH(s32, a0, 0x4)) / 32;
             CAST_WIDTH(s32, a0, 0x18) = (D_80126B64 - CAST_WIDTH(s32, a0, 0xC)) / 32;
             CAST_WIDTH(u16, a0, 0xDC) = 0;
             ((Unkstruct_801202A0 *)a0)->extD.kSC03_014_80187CA8.unk102 = 0;
@@ -3799,7 +3799,7 @@ void func_80185EF8(s32 a0) {
                     CAST_ALIAS(u16, a0, 0x34) = 0;
                     anim = 8;
                     CAST_WIDTH(s32, a0, 0x10) =
-                        (*(s32 *)&D_80126B5C - CAST_WIDTH(s32, a0, 0x4)) / 32;
+                        (aD80126B5C_w - CAST_WIDTH(s32, a0, 0x4)) / 32;
                     CAST_WIDTH(s32, a0, 0x18) = (D_80126B64 - CAST_WIDTH(s32, a0, 0xC)) / 32;
                     CAST_WIDTH(u16, a0, 0xDC) = 0;
                     ((Unkstruct_801202A0 *)a0)->extD.kSC03_014_80187CA8.unk102 = 0;

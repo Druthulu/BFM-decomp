@@ -3449,7 +3449,7 @@ extern void func_80183598(Unkstruct_801202A0 *a0);
 extern void func_801833B8(Unkstruct_801202A0 *a0);
 
 /* ---- data ---- */
-extern u8  D_80126B5C;    /* canonical engine_core.h spelling; s32 view at use site */
+extern u8  D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");    /* canonical engine_core.h spelling; s32 view at use site */
 extern s32 D_80126B60;
 extern s32 D_80126B64;
 
@@ -3500,7 +3500,7 @@ void func_80182ECC(s32 p) {
         break;
 
     case 2:
-        vec[0] = *(s32 *)&D_80126B5C;
+        vec[0] = aD80126B5C_w;
         vec[1] = D_80126B60 - 0x480000;
         vec[2] = D_80126B64;
         func_8012B77C(out, (s32)&((Unkstruct_801202A0 *)p)->unk64->unk4, vec);

@@ -1286,7 +1286,7 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         p = &D_80180CF8[i];
         if (i != 5) {
             if (i == 2) {
-                addr = ((s32 *)&D_80180E9C)[*(s16 *)&guess_g_MenuCategory];
+                addr = ((s32 *)&D_80180E9C)[guess_g_MenuCategory];
             } else {
                 addr = D_80180E7C[i];
             }
@@ -1299,7 +1299,7 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         p = D_80180E5C[i];
         j = 0;
         if (p != 0) {
-            if (i == 2 && *(s16 *)&guess_g_MenuCategory != 0) {
+            if (i == 2 && guess_g_MenuCategory != 0) {
                 p = D_80180D68;
             }
             flag2 = flag;

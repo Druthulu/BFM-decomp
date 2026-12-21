@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8016B6BC(s32 param_1, s32 param_2, s32 param_3, s32 param_4) {
 
-    extern int D_8018243C;
+    extern SVECTOR *D_8018243C[];
     int iVar1;
     SVECTOR *q;
     Src_80016B60 prim;
@@ -11,7 +11,7 @@ void func_8016B6BC(s32 param_1, s32 param_2, s32 param_3, s32 param_4) {
     unsigned int v;
     unsigned int c;
 
-    q = (SVECTOR *)*(int *)((int)&D_8018243C + ((param_4 << 0x10) >> 0xe));
+    q = D_8018243C[(s16)param_4];
     p->flags = 0x50000000;
     c = (unsigned int)param_2;
     v = 0x20;

@@ -3063,7 +3063,7 @@ extern s32 func_8012B6D4(s16 *a0, s16 *a1);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
 extern s32 func_80133784(s32, void*, s32);
-extern u8 D_80126B5C;
+extern u8 D_80126B5C; extern s16 aD80126B5C_s __asm__("D_80126B5C");
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 
@@ -3073,7 +3073,7 @@ void func_8017DBB0(s32 param_1)
     SVECTOR sv1;
     SVECTOR sv2;
 
-    x = func_8012B6D4((s16 *)(param_1 + 4), (s16 *)&D_80126B5C);
+    x = func_8012B6D4((s16 *)(param_1 + 4), &aD80126B5C_s);
     sv1.vx = ((Unkstruct_801202A0 *)param_1)->unk4.i.hi.u - ((rsin(x) << 4) >> 12);
     sv1.vy = -0x200;
     sv1.vz = ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u - ((rcos(x) << 4) >> 12);

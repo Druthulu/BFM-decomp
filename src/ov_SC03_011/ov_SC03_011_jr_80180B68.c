@@ -3072,14 +3072,14 @@ void func_80180E04(void) {
 
 
 extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
-extern u8 D_80126B5C;
+extern u8 D_80126B5C; extern s16 aD80126B5C_s __asm__("D_80126B5C");
 extern s32 guess_GetAngleStepToward(s32, s32, s32);
 extern s32 func_8012B6D4(s16 *, s16 *);
 
 void func_80180E4C(void *arg0) {
     s32 r;
 
-    r = func_8012B6D4((s16 *)&D_80126B5C, (s16 *)((s32)arg0 + 4));
+    r = func_8012B6D4(&aD80126B5C_s, (s16 *)((s32)arg0 + 4));
     r = guess_GetAngleStepToward(((Unkstruct_8001C9D0 *)guess_g_PlayerModelPtr)->head.unk10.w.unk12.s, r, 6);
     ((Unkstruct_8001C9D0 *)guess_g_PlayerModelPtr)->head.unk10.w.unk12.s = CAST_SIGN(u16, (s32)guess_g_PlayerModelPtr, 0x12) + r;
 }

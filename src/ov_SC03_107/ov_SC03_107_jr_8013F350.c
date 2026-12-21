@@ -1203,7 +1203,7 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         p = &D_801832A8[i];
         if (i != 5) {
             if (i == 2) {
-                addr = ((s32 *)&D_8018344C)[*(s16 *)&guess_g_MenuCategory];
+                addr = ((s32 *)&D_8018344C)[guess_g_MenuCategory];
             } else {
                 addr = D_8018342C[i];
             }
@@ -1216,7 +1216,7 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         p = D_8018340C[i];
         j = 0;
         if (p != 0) {
-            if (i == 2 && *(s16 *)&guess_g_MenuCategory != 0) {
+            if (i == 2 && guess_g_MenuCategory != 0) {
                 p = D_80183318;
             }
             flag2 = flag;
@@ -1313,7 +1313,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
         break;
     }
     case 2:
-        switch ((*(s16 *)&guess_g_MenuCategory)) {                         /* jtbl_801D88B8 */
+        switch ((guess_g_MenuCategory)) {                         /* jtbl_801D88B8 */
         case 0: {
             s16 v1 = (s16) arg1;
             if (v1 < 5) {
@@ -1456,7 +1456,7 @@ s32 func_8014032C(s32 param_1, s32 param_2) {
         result = D_801835C8[((short)param_2)];
         break;
     case 2:
-        switch ((*(s16*)&guess_g_MenuCategory)) {
+        switch ((guess_g_MenuCategory)) {
         case 0:
             if (D_8018388C[((short)param_2)]() == 0) {
                 ((short)param_2) = 5;

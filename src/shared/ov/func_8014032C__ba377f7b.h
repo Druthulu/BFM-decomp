@@ -1,6 +1,6 @@
 /* func_8014032C — shared body (overlay slot 0x80128158, h_exact ba377f7b). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 func_8014032C(s32 param_1, s32 param_2) {
+s32 func_8014032C(s32 param_1, s32 param_2) { extern s16 aMenuCategory_s __asm__("guess_g_MenuCategory");
     extern int (*D_8018065C[])(void);
     extern int (*D_8018064C[])(void);
     extern void * D_80180368[];
@@ -36,7 +36,7 @@ s32 func_8014032C(s32 param_1, s32 param_2) {
         result = D_80180398[((short)param_2)];
         break;
     case 2:
-        switch ((*(s16*)&guess_g_MenuCategory)) {
+        switch ((aMenuCategory_s)) {
         case 0:
             if (D_8018065C[((short)param_2)]() == 0) {
                 ((short)param_2) = 5;

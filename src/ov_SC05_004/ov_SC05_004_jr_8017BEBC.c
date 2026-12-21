@@ -3617,7 +3617,7 @@ extern s32 func_8012B6D4(s16 *a0, s16 *a1);
 
 void func_8017DA24(s16 *a0) {
 
-    extern u8 D_80126B5C;
+    extern u8 D_80126B5C; extern s16 aD80126B5C_s __asm__("D_80126B5C");
     extern s16 D_8019EFD0;
     extern s32 D_8019EFDC;
     extern s32 D_8019EFE4;
@@ -3631,7 +3631,7 @@ void func_8017DA24(s16 *a0) {
     s32 sp10[2];
     s32 a, b, t, r, off, x, y;
 
-    a = (func_8012B6D4((s16 *)&D_80126B5C, &D_8019EFD0) >> 7) & 0x18;
+    a = (func_8012B6D4(&aD80126B5C_s, &D_8019EFD0) >> 7) & 0x18;
     b = func_8012B6D4(a0 + 2, &D_8019EFD0);
     t = a | ((b >> 9) & 7);
     off = D_8018526C[t] << 2;

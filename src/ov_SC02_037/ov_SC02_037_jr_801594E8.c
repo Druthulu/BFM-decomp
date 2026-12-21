@@ -2193,7 +2193,7 @@ s32 func_801596F0(s32 param_1) {
     ((Unkstruct_801596F0_2 *)param_1)->unk28 = v;
     if (v == -1) {
         func_80174B6C();
-        (*(s16 *)&guess_g_BackgroundLayerPriority) = 0x7fff;
+        guess_g_BackgroundLayerPriority[0] = 0x7fff;
         D_800B9B00 = 0x7fff;
 
 

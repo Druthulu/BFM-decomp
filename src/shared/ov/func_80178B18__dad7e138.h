@@ -5,9 +5,9 @@ s32 func_80178B18(s32 param_1, s32 param_2)
 {
     extern void func_80178BF8(void);
     extern void func_80178CBC(s32 arg0, s32 arg1);
-    extern u16 D_80182BB4;
+    extern s32 D_80182BB4;
 
-    int *p = &(*(int *)&D_80182BB4);
+    s32 *p = &D_80182BB4;
     *p = ((int)param_2);
     func_80178BF8();
     func_801746A4();

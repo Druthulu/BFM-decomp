@@ -3174,7 +3174,7 @@ extern void func_8012F1A4(s32 *a0, s32 a1, s32 *a2);
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
 
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern u8  D_80126B5C;
+extern u8  D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 extern s32 D_80126B60;
 extern s32 D_80126B64;
 extern u8  D_801A04F0[];
@@ -3215,7 +3215,7 @@ void func_8017DB0C(s32 a0)
         *(s16 *)(a0 + 0xE) = vout.c;
     } else {
         if (*(u8 *)(a0 + 0x74)) {
-            vin.a = *(s32 *)&D_80126B5C;
+            vin.a = aD80126B5C_w;
             vin.b = D_80126B60;
             vin.c = D_80126B64;
             func_8012F0BC((s32 *)(*(s32 *)(a0 + 0x20) + 0x34), (s32 *)&vin, (s32 *)&res);

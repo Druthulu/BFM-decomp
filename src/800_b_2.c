@@ -401,7 +401,7 @@ extern u16 D_800A4EE4;
 extern u8  D_800A4F16;
 extern u8  D_800A4EFE[];
 extern u16 D_800A4E8E;
-extern u16 D_800A4E8A;
+extern s16 D_800A4E8A;
 extern s16 D_800A4E86;
 extern s8  D_800A4F17; extern u8 aD800A4F17_b __asm__("D_800A4F17");
 extern u8  D_800A4F18;
@@ -457,7 +457,7 @@ void func_8002CDD8(void)
 
     if (D_800A4E8E & 8) {
         func_80037FC4();
-        t = *(s16 *)&D_800A4E8A;
+        t = D_800A4E8A;
         if (t != 0) {
             t--;
             D_800A4E8A = t;
@@ -907,7 +907,7 @@ int func_8002D858(void) {
 s32 func_8002D8A8(void) {
     extern void (*D_800A4F24)(void);
     extern s16 D_800760EC;
-    extern s16 D_800760E8;
+    extern u16 D_800760E8;
     extern void func_8002FA3C(void);
 
     D_800760EC = 6;
@@ -982,7 +982,7 @@ extern void func_80038638(s32, s32);
 extern s16 D_800A4642[];
 extern s16 D_80068B5C[][8];
 extern u16 D_80068B5E[][8];
-extern u8  D_80068B60[];
+extern s16 D_80068B60[][8];
 extern s16 D_80068B62[][8];
 extern u16 D_80068B66[][8];
 extern H2  D_80065438[];
@@ -991,7 +991,7 @@ extern s32 D_800760E0;
 extern s32 D_800A4E7C;
 extern s16 D_800A4E84;
 extern s16 D_800A4E86;
-extern u16 D_800A4E8A;
+extern s16 D_800A4E8A;
 extern u16 D_800A4E8C;
 extern u16 D_800A4E8E;
 extern s16 D_800A4E9A;
@@ -1042,7 +1042,7 @@ void func_8002D904(s32 arg0) {
     }
 
     pa2 = &D_800A4EA2;
-    q = D_800652F0[D_80065438[*(s16 *)(D_80068B60 + i * 0x10)].h];
+    q = D_800652F0[D_80065438[D_80068B60[i][0]].h];
     if ((*pa2 & 4) != 0 && D_800A4EA0 == i) {
         D_800A4EA0 = 0;
         D_800A4E8E = *pa2;
@@ -1595,7 +1595,7 @@ void func_8002E638(s32 a0) {
     a0_masked = s0 & 0xFFFF;
 
     if (a0_masked < 5) {
-        v1 = *(u16 *)((u8 *)D_8006A99C + a0_masked * 4);
+        v1 = D_8006A99C[a0_masked * 2];
     } else {
         v1 = 0x1F;
     }
@@ -1609,7 +1609,7 @@ void func_8002E638(s32 a0) {
 
 
 extern u16 D_800A4E8E;
-extern u16 D_800A4E8A;
+extern s16 D_800A4E8A;
 extern s16 D_800A4E86;
 extern s16 D_8006A9BC[];
 extern u16 D_8006A9B0[];
@@ -1863,7 +1863,7 @@ extern s16 D_800A4E86;
 extern u16 D_800A4E8C;
 extern u16 D_800A4F20;
 extern u16 D_800A4F22;
-extern u16 D_800A4E8A;
+extern s16 D_800A4E8A;
 extern u16 D_80068B66[][8];
 extern u16 D_800A4EA2;
 extern s16 D_800A4E9A;
@@ -2434,7 +2434,7 @@ void func_8002F67C(void) {
 
     if (*p == 0) {
         v0 = D_800A4688;
-        *(s16 *)((u8 *)D_800C5328 + (v0 << 2)) = -1;
+        D_800C5328[v0 * 2] = -1;
         *p = 1;
     }
 
@@ -2595,7 +2595,7 @@ void func_8002F80C(void) {
 }
 
 void func_8002FA3C(void) {
-    extern s16 D_800760E8;
+    extern u16 D_800760E8;
     extern s16 D_800760E4;
     extern s16 D_800760EC;
     extern void (*D_800A4F24)(void);
@@ -2603,7 +2603,7 @@ void func_8002FA3C(void) {
     u16 w;
     s16 t;
 
-    w = *(u16 *)&D_800760E8;
+    w = D_800760E8;
     w = w + 1;
     D_800760E8 = (s16)w;
     if ((s16)w < 0x10) {
@@ -2910,7 +2910,7 @@ s32 func_8002FF0C(s32 a0, s32 a1) {
         v1 = *(s16 *)((u8 *)D_800A4644 + i);
         if (v1 != 0 && v1 != D_80064D4A[a0 * 12]) {
             t = *(s16 *)((u8 *)D_800A4648 + i);
-            *(s16 *)((u8 *)D_800C532A + t * 4) = -1;
+            D_800C532A[t * 2] = -1;
             do {  // !FAKE: do-while — sched1 LOOP-note barrier, sched.c:2058-2074: keeps the zero stores after the D_800C532A store (the Rsc24 field spelling D_800A4640[b].unk04/.unk08 needs none; identical only after linking) (P36 S104 e31 minimum-lever)
                 *(s16 *)((u8 *)D_800A4644 + i) = 0;
                 *(s16 *)((u8 *)D_800A4648 + i) = 0;
@@ -2919,7 +2919,7 @@ s32 func_8002FF0C(s32 a0, s32 a1) {
         idx24 = (b * 3) << 3;
         if (D_800A4650[idx24] == 0) {
             t = *(s16 *)((u8 *)D_800A4640 + idx24);
-            *(s16 *)((u8 *)D_800C5328 + t * 4) = -1;
+            D_800C5328[t * 2] = -1;
             func_80031A98();
         }
         q = D_800A46CE;
@@ -2960,7 +2960,7 @@ s32 func_8002FF0C(s32 a0, s32 a1) {
         s16 *p = &D_800A46D2;
         func_800415A8(*p);
         *p = -1;
-        *(s16 *)((u8 *)D_800A4642 + *(s16 *)D_800A46CE * 24) = -1;
+        *(s16 *)((u8 *)D_800A4642 + D_800A46CE[0] * 24) = -1;
         return 1;
     }
     return 0;
@@ -3159,7 +3159,7 @@ s32 func_80030538(void) {
     s16 ret;
 
     idx = D_800A46CE[0];
-    ret = func_80042154(D_800A46C0 + D_800A46C4, 0x8000, *(s16 *)((u8 *)D_800A4642 + idx * 24));
+    ret = func_80042154(D_800A46C0 + D_800A46C4, 0x8000, D_800A4642[idx * 12]);
     switch (ret) {
     case -2: {
         s16 t2 = D_800A46CC + 1;
@@ -6991,7 +6991,7 @@ extern u8 D_8006AEF5;
 extern s32 D_8006AEF8;
 extern s32 D_8006AEFC;
 extern u8 D_80076118[];
-extern u8 D_80076138[];
+extern s32 D_80076138[][12];
 extern s32 D_80076114;
 extern u8 D_8007620C;
 
@@ -7019,7 +7019,7 @@ void func_8003500C(void) {
 
                 D_80076114 = type2;
                 if (fn1C != NULL) {
-                    fn1C(*(s32 *)(D_80076138 + D_8006AEF8 * 0x30));
+                    fn1C(D_80076138[D_8006AEF8][0]);
                 }
             }
 

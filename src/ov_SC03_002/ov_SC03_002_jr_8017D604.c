@@ -3183,7 +3183,7 @@ extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void func_800291C8(s32 a0, s32 a1);
 extern void func_80029514(s32 a0);
 extern void guess_SetGameFlag(s32 a0, s32 a1);
-extern u8 D_80126B5C;
+extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 
 void func_8017E8B0(void *a0) {
     s32 v1;
@@ -3199,7 +3199,7 @@ void func_8017E8B0(void *a0) {
     guess_ClearVelocityAndSetGravity((s32)a0);
     guess_StartActorSequence((s32)a0, (s32)&D_801A7F4C);
     v1 = ((Unkstruct_801202A0 *)a0)->unk20.p;
-    CAST_WIDTH(s32, (s32)a0, 4) = *(s32 *)&D_80126B5C;
+    CAST_WIDTH(s32, (s32)a0, 4) = aD80126B5C_w;
     CAST_WIDTH(s32, (s32)a0, 8) = D_80126B60;
     CAST_WIDTH(s32, (s32)a0, 0xC) = D_80126B64;
     ((Unkstruct_8001C9D0 *)v1)->head.unk10.w.unk12.u = 0xF00;

@@ -3,5 +3,5 @@
 extern s32 D_801E7018;
 extern s32 D_801D2200;
 void func_801819B0(void) {
-    *(s32 *)&D_801D2200 = D_801E7018;
+    D_801D2200 = D_801E7018;
 }

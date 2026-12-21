@@ -2919,7 +2919,7 @@ void func_80180818(void *a0)
     extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
     extern void *D_801AD3D8;
     extern void *D_801AD3E0;
-    extern u8 D_80126B5C;
+    extern u8 D_80126B5C; extern s16 aD80126B5C_s __asm__("D_80126B5C");
     void **p;
     s32 s0;
     s32 v1;
@@ -2943,7 +2943,7 @@ void func_80180818(void *a0)
         p = &D_801AD3D8;
         *p = 0;
         D_801AD3E0 = 0;
-        v1 = func_8012B6D4((s16 *)p, (s16 *)&D_80126B5C);
+        v1 = func_8012B6D4((s16 *)p, &aD80126B5C_s);
         if (v1 >= 0x801) {
             v1 = 0x1000 - v1;
         }

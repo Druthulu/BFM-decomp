@@ -5308,7 +5308,7 @@ s32 func_8017F7E8(s32 a0) {
 
 extern s32 rand(void);
 extern u8 D_80078EC1;
-extern u8 D_80126B5C;
+extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 extern s32 D_80126B60;
 extern s32 D_80126B64;
 extern u8 D_8018A9B0[];
@@ -5340,7 +5340,7 @@ void func_8017FAAC(void *arg0)
 
     if ((D_80078EC1 & 0x7F) == 5) {
         s32 k = *(u8 *)(a0 + 0x70);
-        v[0] = *(s32 *)&D_80126B5C;
+        v[0] = aD80126B5C_w;
         v[1] = D_80126B60;
         v[2] = D_80126B64 + *(s16 *)(D_8018A9B0 + k * 4 + 2);
         ((u16 *)v)[1] += *(u16 *)(D_8018A9B0 + k * 4);

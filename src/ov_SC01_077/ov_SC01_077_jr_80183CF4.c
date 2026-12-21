@@ -4062,7 +4062,7 @@ extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern M2C_UNK D_801B1430;
 extern u8   D_801B1208;
-extern u8 D_80126B5C;
+extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 extern s32  D_80126B60;
 extern s32  D_80126B64;
 
@@ -4092,7 +4092,7 @@ void func_80185428(s32 param_1) {
 
     in.vy = D_80126B60;
     HIH(in.vy) -= 0x20;
-    in.vx = (*(s32 *)&D_80126B5C);
+    in.vx = (aD80126B5C_w);
     in.vz = D_80126B64;
     func_8012B77C(out, param_1 + 4, &in);
 

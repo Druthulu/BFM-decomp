@@ -2814,8 +2814,8 @@ void func_8017FB24(int arg0)
             ((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5C.u = 0xaa10;
             guess_UpdateActorModelMatrix(arg0);
             guess_ClearVelocityAndSetGravity(arg0);
-            ((void (*)(int, void *))guess_SetLocalVelocity)(arg0, &(*(char *)D_8018E68C));
-            guess_StartActorSequence(arg0, &(*(char *)D_801A648C));
+            ((void (*)(int, void *))guess_SetLocalVelocity)(arg0, D_8018E68C);
+            guess_StartActorSequence(arg0, D_801A648C);
         }
         break;
     case 1:

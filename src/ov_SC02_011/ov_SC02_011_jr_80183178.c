@@ -798,19 +798,19 @@ void func_8018452C(s32 a0)
 
 
 void func_80184590(s32 param_1) {
-    extern u8 D_80126B5C;
+    extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
     extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
 
-    CAST_WIDTH(s32, param_1, 4) = *(s32 *)&D_80126B5C;
+    CAST_WIDTH(s32, param_1, 4) = aD80126B5C_w;
     guess_SpawnActorNoArg(0xBA, param_1);
 }
 
 
 void func_801845C0(s32 param_1) {
-    extern u8 D_80126B5C;
+    extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
     extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 
-    *(s32 *)&D_80126B5C = CAST_WIDTH(s32, param_1, 4);
+    aD80126B5C_w = CAST_WIDTH(s32, param_1, 4);
     guess_SpawnActor(0xBA, 1, param_1);
 }
 
@@ -1058,7 +1058,7 @@ void func_80184B08(s32 param_1) {
     extern u8 D_80195648;
     extern u8 D_80195734;
     extern s32 D_8019105C;
-    extern u8 D_80126B5C;
+    extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
     extern s32 D_80126B60;
     extern s32 D_80126B64;
     s32 v0;
@@ -1077,7 +1077,7 @@ void func_80184B08(s32 param_1) {
             ((Unkstruct_801202A0 *)param_1)->unk2.s = 2;
             ((Unkstruct_801202A0 *)param_1)->unk5C.h.unk5C.u |= 0x200;
             guess_StartActorSequence(param_1, (void *)&D_8019105C);
-            CAST_WIDTH(s32, param_1, 4) = *(s32 *)&D_80126B5C;
+            CAST_WIDTH(s32, param_1, 4) = aD80126B5C_w;
             CAST_WIDTH(s32, param_1, 8) = D_80126B60;
             CAST_WIDTH(s32, param_1, 0xC) = D_80126B64;
         } else {

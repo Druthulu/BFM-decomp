@@ -3319,7 +3319,7 @@ extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);           
 extern s32 func_8012B77C(s32 out, HiLo32 *from, HiLo32 *to); /* fleet modal x83+ */
 
 /* ---- data ---- */
-extern u8  D_80126B5C;      /* TU:362 -- scalar u8, s32 view at the use site (camera X) */
+extern u8  D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");      /* TU:362 -- scalar u8, s32 view at the use site (camera X) */
 extern s32 D_80126B64;      /* project-canonical decl (camera Z)                        */
 extern u8  D_8018DED8[];
 extern u8  D_8018DF38[];
@@ -3352,7 +3352,7 @@ void func_8017E7E8(s32 a0) {
             ((Unkstruct_801202A0 *)a0)->unk1C.s = 8;
             CAST_ALIAS(s16, a0, 0xFE) = r % 9 + 8;    /* magic 0x38E38E39 => signed /9 */
 
-            sp10[0] = *(s32 *)&D_80126B5C
+            sp10[0] = aD80126B5C_w
                     + D_8018E054[CAST_SIGN(u16, a0, 0x70) & 0xF];    /* X */
             sp10[1] = 0xFEFE0000;                               /* Y (16.16)     */
             sp10[2] = D_80126B64;                               /* Z             */

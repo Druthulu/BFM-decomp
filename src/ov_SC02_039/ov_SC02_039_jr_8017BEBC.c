@@ -3390,7 +3390,7 @@ extern void func_80132784(s32 a0, s32 a1, u32 a2);
 /* data -- guess_g_PlayerActor / D_80126B5C adopted VERBATIM from the destination TU (lines 55 / 363);
  * the rest declared in the rawest form and cast at the use site (law 4). */
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern u8  D_80126B5C;
+extern u8  D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 extern s32 D_80126B60;
 extern s32 D_80126B64;
 extern u8  D_8019F93C[];   /* byte symbol -> alignment 2 -> lwl/lwr block-move path */
@@ -3441,7 +3441,7 @@ void func_8017E024(s32 a0)
         *(s16 *)(a0 + 0xE) = vout.c;
     } else {
         if (*(u8 *)(a0 + 0x74)) {
-            vin.a = *(s32 *)&D_80126B5C;   /* TU declares D_80126B5C as u8 -- cast at the use */
+            vin.a = aD80126B5C_w;   /* TU declares D_80126B5C as u8 -- cast at the use */
             vin.b = D_80126B60;
             vin.c = D_80126B64;
             func_8012F0BC((s32 *)(*(s32 *)(a0 + 0x20) + 0x34), (s32 *)&vin, (s32 *)&res);

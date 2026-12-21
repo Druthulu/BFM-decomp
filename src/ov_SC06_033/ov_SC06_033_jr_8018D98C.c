@@ -5067,7 +5067,7 @@ extern s32 rsin(s32);
 extern s32 rcos(s32);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
-extern u8 D_80126B5C;
+extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 extern u8 D_80126B64;
 
 void func_8019131C(s32 arg0) {
@@ -5085,7 +5085,7 @@ void func_8019131C(s32 arg0) {
     case 1:
         if (((s32 (*)(s32))func_8012BE54)(arg0) <= 0x9000) {
             s0 = ((s32 (*)(s32))func_8012B8A4)(arg0);
-            *(s32 *)&D_80126B5C = CAST_WIDTH(s32, arg0, 4) - ((s32 (*)(s32))rsin)(s0) * 0xC00;
+            aD80126B5C_w = CAST_WIDTH(s32, arg0, 4) - ((s32 (*)(s32))rsin)(s0) * 0xC00;
             *(s32 *)&D_80126B64 = CAST_WIDTH(s32, arg0, 0xC) - ((s32 (*)(s32))rcos)(s0) * 0xC00;
         }
         ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u = t = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u + 4;

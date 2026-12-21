@@ -1257,7 +1257,7 @@ void func_8013EB7C(void) {
         }
         func_80137B80();
         if ((guess_g_MenuPadPressed & 0x10) != 0 && guess_g_MenuPanel < 5 && sVar1 == 0) {
-            (*(s16 *)&guess_g_MenuCategory) = 0;
+            (guess_g_MenuCategory) = 0;
             guess_RequestSound(0x466, 0);
             if (guess_g_MenuPanel != 4) {
                 guess_OpenTextWindowCenteredAt((s32)((s32 (*)(void))guess_GetStoryGoalText)(), (s32)&(*(u8 *)&D_80187E98));
@@ -1817,7 +1817,7 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         p = &D_8018791C[i];
         if (i != 5) {
             if (i == 2) {
-                addr = ((s32 *)&D_80187AC0)[*(s16 *)&guess_g_MenuCategory];
+                addr = ((s32 *)&D_80187AC0)[guess_g_MenuCategory];
             } else {
                 addr = D_80187AA0[i];
             }
@@ -1830,7 +1830,7 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         p = D_80187A80[i];
         j = 0;
         if (p != 0) {
-            if (i == 2 && *(s16 *)&guess_g_MenuCategory != 0) {
+            if (i == 2 && guess_g_MenuCategory != 0) {
                 p = D_8018798C;
             }
             flag2 = flag;
@@ -1924,7 +1924,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
         break;
     }
     case 2:
-        switch ((*(s16 *)&guess_g_MenuCategory)) {                         /* jtbl_801D88B8 */
+        switch ((guess_g_MenuCategory)) {                         /* jtbl_801D88B8 */
         case 0: {
             s16 v1 = (s16) arg1;
             if (v1 < 5) {
@@ -2061,7 +2061,7 @@ s32 func_8014032C(s32 param_1, s32 param_2) {
         result = D_80187C3C[((short)param_2)];
         break;
     case 2:
-        switch ((*(s16*)&guess_g_MenuCategory)) {
+        switch ((guess_g_MenuCategory)) {
         case 0:
             if (D_80187F00[((short)param_2)]() == 0) {
                 ((short)param_2) = 5;

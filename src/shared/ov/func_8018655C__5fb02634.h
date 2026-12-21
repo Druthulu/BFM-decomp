@@ -11,7 +11,7 @@ extern s32 func_8012B77C(s32 out, HiLo32 *from, HiLo32 *to);
 extern s32 guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
-extern u8  D_80126B5C;
+extern u8  D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 extern s32 D_80126B60;
 extern s32 D_80126B64;
 extern u8 D_801905C4[];
@@ -31,7 +31,7 @@ void func_8018655C(s32 a0) {
         ((void (*)(void))guess_FreeActor)();
         return;
     }
-    sp10[0] = *(s32 *)&D_80126B5C;
+    sp10[0] = aD80126B5C_w;
     sp10[1] = D_80126B60 + 0xFFC00000;
     sp10[2] = D_80126B64;
     func_8012B77C((s32)sp20, a0 + 4, (s32)sp10);

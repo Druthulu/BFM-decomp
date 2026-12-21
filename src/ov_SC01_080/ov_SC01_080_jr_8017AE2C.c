@@ -4392,7 +4392,7 @@ void func_8017E448(s32 arg0) {
     extern void guess_SetMainCameraHandler(s32 a, s32 b);
     extern void func_8017E578(void *a0);
     extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-    extern u8 D_80126B5C;
+    extern u8 D_80126B5C; extern s16 aD80126B5C_s __asm__("D_80126B5C");
     extern s32 D_80126950;
     extern s32 D_80126954;
     extern s32 D_8012695C;
@@ -4411,7 +4411,7 @@ void func_8017E448(s32 arg0) {
     arr[1] = 0;
     arr[0] = 0;
     guess_g_MainCameraPitchTarget = 0x120;
-    guess_g_MainCameraYawTarget = func_8012B6D4((s16 *)&D_80126B5C, (s16 *)arr);
+    guess_g_MainCameraYawTarget = func_8012B6D4(&aD80126B5C_s, (s16 *)arr);
     guess_g_MainCameraRollTarget = 0;
     guess_g_MainCameraRefOffsetTargetX = 0;
     guess_g_MainCameraRefOffsetTargetY = -0x80;

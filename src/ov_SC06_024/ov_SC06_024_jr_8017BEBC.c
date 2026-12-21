@@ -3842,7 +3842,7 @@ extern void func_8012D3B4(s32 a0, s32 a1, s32 a2);
 extern s32 D_801E1158;
 extern u16 D_80193440[];
 extern u16 D_80193468[];
-extern u8 D_80126B5C;
+extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
 extern s32 D_80126B64;
 extern s32 D_80126B60;
 
@@ -3860,7 +3860,7 @@ void func_8017EADC(s32 a0) {
     guess_RotTransSVWithMatrix((s32)m, (s32)&D_80193468, (s32)s1);
     guess_RotTransSVWithMatrix((s32)m, (s32)&D_80193440, (s32)&((Unkstruct_801202A0 *)a0)->unkD4.p->unk8);
 
-    s2[0] = *(s32 *)&D_80126B5C;
+    s2[0] = aD80126B5C_w;
     s2[1] = D_80126B60 + 0xFFD00000;
     s2[2] = D_80126B64;
     s3[1] = s1[0];

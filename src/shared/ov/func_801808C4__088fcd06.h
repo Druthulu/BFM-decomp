@@ -2752,8 +2752,8 @@ void func_801808C4(s32 param_1)
                 *(u16 *)(param_1 + 0x5c) = 0xaa10;
                 guess_UpdateActorModelMatrix(param_1);
                 guess_ClearVelocityAndSetGravity(param_1);
-                ((void (*)(s32, void *))guess_SetLocalVelocity)(param_1, &(*(u8 *)D_8018E68C));
-                ((s32 (*)(s32, void *))guess_StartActorSequence)(param_1, &(*(u8 *)D_801A648C));
+                ((void (*)(s32, void *))guess_SetLocalVelocity)(param_1, D_8018E68C);
+                ((s32 (*)(s32, void *))guess_StartActorSequence)(param_1, D_801A648C);
                 break;
             }
         }

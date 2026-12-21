@@ -2931,7 +2931,7 @@ void func_801863B8(s32 param_1) {
 
     extern M2C_UNK D_801A2F28;
     extern u8   D_801A2D00;
-    extern u8 D_80126B5C;
+    extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
     extern s32  D_80126B60;
     extern s32  D_80126B64;
     s32 iVar1;
@@ -2958,7 +2958,7 @@ void func_801863B8(s32 param_1) {
 
     in.vy = D_80126B60;
     HIH(in.vy) -= 0x20;
-    in.vx = (*(s32 *)&D_80126B5C);
+    in.vx = (aD80126B5C_w);
     in.vz = D_80126B64;
     func_8012B77C(out, param_1 + 4, &in);
 
