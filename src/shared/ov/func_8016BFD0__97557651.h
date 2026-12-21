@@ -1,6 +1,6 @@
 /* func_8016BFD0 — shared body (overlay slot 0x80128158, h_exact 97557651). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8016BFD0(s32 a0, struct packed_word *a1, struct packed_word *a2, s32 a3, void *a4) {
+void func_8016BFD0(Unkstruct_8011D030 *a0, struct packed_word *a1, struct packed_word *a2, s32 a3, void *a4) {
     extern void func_80017714(void *arg0);
     extern s32 D_80181D0C;
     extern s32 D_80181D14;
@@ -11,7 +11,7 @@ void func_8016BFD0(s32 a0, struct packed_word *a1, struct packed_word *a2, s32 a
     s32 rest[8]; /* T21.c18: frame tail of the 0x40 matrix buffer (never touched) */
     Vec3_8016BFD0 v1;
     Vec3_8016BFD0 v2;
-    s32 iVar5 = *(s32 *)(a0 + 0x20);
+    s32 iVar5 = *(s32 *)((u8 *)a0 + 0x20);
 
     *(u32 *)((s32)a4 + 0x30) = 0x50000000;
     *(struct packed_word *)((s32)a4 + 0x20) = *(struct packed_word *)a1;
@@ -19,9 +19,9 @@ void func_8016BFD0(s32 a0, struct packed_word *a1, struct packed_word *a2, s32 a
     *(struct packed_word *)((s32)a4 + 0x28) = *(struct packed_word *)a2;
     *(struct packed_word *)((s32)a4 + 0x2c) = *(struct packed_word *)a2;
 
-    v1.x = *(u16 *)(a0 + 6);
-    v1.y = *(u16 *)(a0 + 0xa);
-    v1.z = *(u16 *)(a0 + 0xe);
+    v1.x = a0->unk4.i.hi.u;
+    v1.y = a0->unk8.i.hi.u;
+    v1.z = a0->unkC.i.hi.u;
     ((void(*)())guess_WorldToScreenFlag)(&v1, &v1);
     ((void(*)())func_80013F3C)(&buf);
     ((void(*)())func_800123F0)(&buf, (s32)*(s16 *)(iVar5 + 0x12));

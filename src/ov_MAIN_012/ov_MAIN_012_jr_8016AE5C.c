@@ -3161,7 +3161,7 @@ s32 func_8016BBE0(Unkstruct_8011D030 *param_1) {
 
 extern M2C_UNK D_801847F4;
 extern M2C_UNK D_801847F8;
-extern void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3);
+extern void func_8016BFA8(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3);
 
     void func_8016BCC0(void *arg0) {
         u16 temp_a2;
@@ -3186,7 +3186,7 @@ extern void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3);
 
 
 extern void guess_UpdateAttachedPos(Unkstruct_8011D030 *param);
-extern void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3);
+extern void func_8016BFA8(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3);
 
 // @class: struct
 // @unstuck(P36): none — MATCH (74 ins, relocation-masked)
@@ -3236,7 +3236,7 @@ s32 func_8016BD78(Unkstruct_8011D030 *param_1)
 
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void guess_UpdateAttachedPos(Unkstruct_8011D030 *param);
-extern void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3);
+extern void func_8016BFA8(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3);
 
 
 // @class: plumbing
@@ -3276,9 +3276,9 @@ s32 func_8016BEA0(Unkstruct_8011D030 *param_1)
 
 
 
-extern void func_8016BFD0(s32 a0, struct packed_word *a1, struct packed_word *a2, s32 a3, void *a4);
+extern void func_8016BFD0(Unkstruct_8011D030 *a0, struct packed_word *a1, struct packed_word *a2, s32 a3, void *a4);
 
-void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3) {
+void func_8016BFA8(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3) {
 
     extern s32 D_80184780;
     func_8016BFD0(a0, a1, a2, a3, &D_80184780);
@@ -3300,7 +3300,7 @@ extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 
 
-void func_8016BFD0(s32 a0, struct packed_word *a1, struct packed_word *a2, s32 a3, void *a4) {
+void func_8016BFD0(Unkstruct_8011D030 *a0, struct packed_word *a1, struct packed_word *a2, s32 a3, void *a4) {
     extern void func_80017714(void *arg0);
     extern s32 D_801815C8;
     extern s32 D_801815D0;
@@ -3311,7 +3311,7 @@ void func_8016BFD0(s32 a0, struct packed_word *a1, struct packed_word *a2, s32 a
     s32 rest[8]; /* T21.c18: frame tail of the 0x40 matrix buffer (never touched) */
     Vec3_8016BFD0 v1;
     Vec3_8016BFD0 v2;
-    s32 iVar5 = *(s32 *)(a0 + 0x20);
+    s32 iVar5 = *(s32 *)((u8 *)a0 + 0x20);
 
     *(u32 *)((s32)a4 + 0x30) = 0x50000000;
     *(W *)((s32)a4 + 0x20) = *(W *)a1;
@@ -3319,9 +3319,9 @@ void func_8016BFD0(s32 a0, struct packed_word *a1, struct packed_word *a2, s32 a
     *(W *)((s32)a4 + 0x28) = *(W *)a2;
     *(W *)((s32)a4 + 0x2c) = *(W *)a2;
 
-    v1.x = *(u16 *)(a0 + 6);
-    v1.y = *(u16 *)(a0 + 0xa);
-    v1.z = *(u16 *)(a0 + 0xe);
+    v1.x = a0->unk4.i.hi.u;
+    v1.y = a0->unk8.i.hi.u;
+    v1.z = a0->unkC.i.hi.u;
     ((void(*)())guess_WorldToScreenFlag)(&v1, &v1);
     ((void(*)())func_80013F3C)(&buf);
     ((void(*)())func_800123F0)(&buf, (s32)*(s16 *)(iVar5 + 0x12));

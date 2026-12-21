@@ -2054,7 +2054,7 @@ extern void (*D_801824B0[])(void);
 
 
 
-extern void func_8016BFA8(s32 a0, s32 a1, s32 a2, s32 a3);
+extern void func_8016BFA8(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3);
 extern M2C_UNK D_8018EDBC;
 extern M2C_UNK D_8018EDC0;
 
