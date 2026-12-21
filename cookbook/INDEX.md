@@ -1166,3 +1166,4 @@ C0713 | Raw-site offsets scale by element size; named member typedefs hide union
 C0714 | Retypes keep register on locals and respell asm-label aliases of the callee | rung-T,typing,register,asm-label,alias,sig_evidence,t22 | 2026-12-20 | 3.45/T22 | P3.45 T22.c46
 C0715 | Packet unions: array members on store and load; hand kept-casts on local I sites need KEPT rows | typing,union,packet,kept,cast,restruct,tools-health,t22 | 2026-12-20 | 3.45/T22 | P3.45 T22.c47
 C0716 | Word unions spanning adjacent words dodge the 4-byte SImode trap; rung D calibrate per HEAD | union,SImode,typing,rung-D,oracle,actor,t22 | 2026-12-20 | 3.45/T22 | P3.45 T22.c48
+C0717 | Rung D limits (variant headers, resident decls, clean src) and memcpy alignment via casts | rung-D,typing,signature,memcpy,alignment,kept,t22 | 2026-12-20 | 3.45/T22 | P3.45 T22.c49
