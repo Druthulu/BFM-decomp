@@ -11766,7 +11766,8 @@ def t_ptr_leaf_edits(T, fm, name, bs, why, nested):
     """(T22.c26, GPTR) On a global X retyped `T *`: (edits [(pos, end, `((T *)X)->path`, site)], kept macros [site]) — a raw site
     s_edits skipped on a sub-leaf (`*(s32 *)(X + 4)` -> `X->u.w`), a kept-cast macro `CAST_*(W, X, k)` (form K) and a nested word
     read `*(W *)(*(s32 *)&X + k)` (`nested` sites; W a word: X's value) landing on one field / sub-leaf: the same load / store as the
-    member. A K site with none fitting stays a macro (its pointer `(u8 *)X`, the caller)."""
+    member. A K site with none fitting stays a macro (its pointer `(u8 *)X`, the caller). T22.c51 (R398): every K site stays a macro
+    (`(u8 *)X`): a kept-cast macro is a byte-proven keep (rule 5, its KEPT row); a member read hoists over scalar stores (C0718)."""
     out, kept = [], []
     wrx = re.compile(r"\*\s*\(\s*(?:" + "|".join(re.escape(w).replace(r"\ ", r"\s+") for w in T_WORD_INTS) + r")\s*\*\s*\)\s*&\s*"
                      + re.escape(name))
@@ -11777,11 +11778,7 @@ def t_ptr_leaf_edits(T, fm, name, bs, why, nested):
             out.append((s["pos"], s["end"], f"(({T} *){name})->{p_}", s))
             del why[id(s)]
         elif s["form"] == "K":
-            p_ = t_word_leaf(T, fm, s)
-            if p_:
-                out.append((s["pos"], s["end"], f"(({T} *){name})->{p_}", s))
-            else:
-                kept.append(s)
+            kept.append(s)                                              # T22.c51 (R398): was a member when t_word_leaf fit
     for s in nested:
         if (s["form"] == "P" and wrx.fullmatch(str(s.get("base"))) and s.get("index") is None and (s.get("off") or 0) >= 0
                 and (p_ := t_word_leaf(T, fm, s))):
@@ -14528,15 +14525,17 @@ def type_selftest(ok):
             Gp, Gpa, Gc = t_plan("D_801900A0@ftbin"), t_plan("&D_801900A0@ftbin"), t_plan("D_801900B0@ftbin")
             fgp = f23(Gp, "ov/c26p.c")
             ok("T T22.c26 GPTR: a bare key declared `s32 X` / `s32 X[]` whose value is cast `(T *)X` holds a pointer: `extern T *X`, "
-               "`((T *)X)->f` / `*(s32 *)(*(s32 *)&X + k)` / `CAST_ALIAS(s32, X, k)` -> `X->f` / `X->u.v`, a macro on no leaf keeps "
-               "`(u8 *)X`; the array scope keeps its word view `((s32 *)&X)[0]`",
+               "`((T *)X)->f` / `*(s32 *)(*(s32 *)&X + k)` -> `X->f` / `X->u.v`, a kept macro `CAST_ALIAS(s32, X, k)` keeps "
+               "`(u8 *)X` on a leaf and off one (T22.c51); the array scope keeps its word view `((s32 *)&X)[0]`",
                not Gp["blocked"] and Gp["type"] == "TTyp_U" and Gp["base"] == "D_801900A0" and any("GPTR" in x for x in Gp["log"])
                and "    extern TTyp_U *D_801900A0;\n    D_801900A0->unk4 = 0;\n" in fgp
                and "    extern TTyp_U *D_801900A0;\n    D_801900A0->unk8.s = 1;\n" in fgp
-               and "    D_801900A0->unk8.s = 2;\n    CAST_ALIAS(s16, (u8 *)D_801900A0, 6) = 3;\n" in fgp
+               and "    CAST_ALIAS(s32, (u8 *)D_801900A0, 8) = 2;\n    CAST_ALIAS(s16, (u8 *)D_801900A0, 6) = 3;\n" in fgp
                and "    p = D_801900A0;\n    p->unk4 = 0;\n" in fgp
                and "extern TTyp_U *D_801900A0;\n\nvoid ft_gp5(void) {\n    s32 *p;\n    p = ((s32 *)&D_801900A0)[0];\n" in f23(Gp, "ov/c26p2.c"),
                str(Gp["pending"]) + str(Gp["log"]) + fgp[-400:] + f23(Gp, "ov/c26p2.c"))
+            ok("T T22.c51 R398: a kept-cast macro on a holder whose leaf fits (`CAST_ALIAS(s32, X, 8)`, unk8.s) stays a macro, never a "
+               "member", "D_801900A0->unk8.s = 2;" not in fgp and "CAST_ALIAS(s32, (u8 *)D_801900A0, 8) = 2;" in fgp, fgp[-400:])
             ok("T T22.c26 GPTR: the by-value type comes from `&X` views only: `&X` on the pointer global takes no type from its value "
                "casts; value casts beside an array file's by-value `(T *)X` block; the by-value GRNA case stays GRNA",
                Gpa["blocked"] and Gpa["type"] != "TTyp_U" and Gc["blocked"] and Gc["pending"][:1] == ["GPTR: D_801900B0's value cast to "
