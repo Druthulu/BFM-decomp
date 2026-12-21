@@ -14,7 +14,7 @@ Previous digest: logs/T22.progress17.md. Coder logs: logs/T22.c39.md .. T22.c52.
 - Judgment wave on the 2,135 never-judged pending sources (w17/pend.py -> pending.tsv; w17/src = fresh --sources census:
   B1 left 4,210 sources / 18,181 casts). Inputs: in01-in04 (old split) + r01..r21 (w17/rechunk.py, ~75 keys, j1-j17 dupes dropped
   into w17/prior_judged.tsv: 70 keys to re-check, not re-judge). Judge brief template w17/judge_brief.md (sed <J>/<j>/<IN>).
-  DONE rows: j18 (in01), j19 (in02), j20 (in03, j20b finished), j21 (in04, j21b finished), j22 (r01), j23 (r02), j24 (r03, j24b),
+  DONE rows: j27 (r06, after handoff), j18 (in01), j19 (in02), j20 (in03, j20b finished), j21 (in04, j21b finished), j22 (r01), j23 (r02), j24 (r03, j24b),
   j25 (r04), j26 (r05). Each .run/3.45/t22/j<N>/{rows.tsv,summary.md}.
 
 ## In flight at handoff (agents of this expert; they keep running and write to disk)
