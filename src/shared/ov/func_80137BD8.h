@@ -6,7 +6,7 @@ extern void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work);
 extern void func_80139680(struct S8013A0A4 *arg0, u8 * arg1);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-extern s32 D_80127524;
+extern struct S8013A0A4 *D_80127524;
 extern u16 D_800B99D8;
 void func_80137BD8(s32 a0) {
     u8 buf[8];
@@ -17,7 +17,7 @@ void func_80137BD8(s32 a0) {
             func_801397B0(a0);
         }
     }
-    if (D_80127524 == a0) {
+    if ((s32)D_80127524 == a0) {
         if (*(s16 *)(a0 + 4) == 7) {
             buf[0] = 0x39;
             buf[1] = 0xFF;

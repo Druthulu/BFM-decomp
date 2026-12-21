@@ -3,11 +3,11 @@
 extern s16 func_80138DB8(s32 a0, u8 a1, s32 a2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_80139B18(struct S8013A0A4 *a0);
-extern s32 D_80127524;
+extern struct S8013A0A4 *D_80127524;
 void func_80139F0C(s32 a0) {
     s32 s0 = a0;
     s32 a2;
-    if (D_80127524 != s0 && (*(s32 *)(s0 + 8) & 0x2000) == 0) {
+    if ((s32)D_80127524 != s0 && (*(s32 *)(s0 + 8) & 0x2000) == 0) {
         *(s16 *)(s0 + 4) = 4;
         return;
     }
