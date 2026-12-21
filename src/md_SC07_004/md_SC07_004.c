@@ -9642,7 +9642,7 @@ extern void func_801AD7EC(s32 a0);
 
 void func_801AE220(s32 a0) {
     Unkstruct_8001C9D0 *v20;
-    s32 r;
+    Unkstruct_8001C9D0 *r;
     u16 tmp;
     s16 val0;
 
@@ -9673,12 +9673,12 @@ void func_801AE220(s32 a0) {
         tmp = v20->head.unk18.w.unk18.u;
         CAST_WIDTH(u16, (u8 *)v20, 0x1C) = tmp;
         v20->head.unk18.w.unk1A.u = tmp;
-        r = ((Unkstruct_801202A0 *)a0)->unkCC.val;
+        r = ((Unkstruct_801202A0 *)a0)->unkCC.m;
         if (r != 0) {
-            u16 tmp2 = ((Unkstruct_8001C9D0 *)r)->head.unk18.w.unk18.u + 0xC0;
-            ((Unkstruct_8001C9D0 *)r)->head.unk18.w.unk18.u = tmp2;
-            CAST_WIDTH(u16, r, 0x1C) = tmp2;
-            ((Unkstruct_8001C9D0 *)r)->head.unk18.w.unk1A.u = tmp2;
+            u16 tmp2 = r->head.unk18.w.unk18.u + 0xC0;
+            r->head.unk18.w.unk18.u = tmp2;
+            CAST_WIDTH(u16, (u8 *)r, 0x1C) = tmp2;
+            r->head.unk18.w.unk1A.u = tmp2;
         }
     }
 }
