@@ -26,6 +26,15 @@ Previous digest: logs/T22.progress17.md. Coder logs: logs/T22.c39.md .. T22.c52.
 - Respawn: before any tree edit, `pgrep -af 'loop.sh|type_batch|restruct|scratch_cmp|make'` and check c53's log/progress for its
   end; a judge that handed off leaves j<N>/TASK_PROGRESS.md + w/notes.tsv: brief a j<N>b to finish (as j20b/j21b/j24b).
 
+## State after the session restart (2026-12-21, checked by the expert; no work started)
+- c53's agent is gone, but its gate shell still runs: pid 3107692 `pa_guard ... gates.sh T22c53-SVIEW` (log .run/3.45/t22/c53/
+  gates_S.log, at "steps 2/12 (type_census)" when checked). src/ has 1,060 modified files = c53's uncommitted SVIEW batch (scripts
+  c53/sview.py, rows sview_rows.txt, held sview_held.tsv, compares cmp_S*.log). Respawn: let the gate end (never kill it); GREEN ->
+  commit that batch via a coder (`bash tools/commit_task.sh T22.c53 ...` with an explicit path list, ledgers + regenerated docs);
+  RED -> save the diff, restore src/include/config to HEAD, re-brief. No logs/T22.c53.md was written: the next coder writes it.
+- j28 (r07), j29 (r08): no rows.tsv (died at restart; only w/ partials): rerun both judges.
+- c54: dev copy exists (c54/dev/restruct.py) but no logs/T22.c54.md: a new coder re-checks/finishes it from its files.
+
 ## Hypotheses rejected
 - Rung T alone finishes B1: pass 4 typed 0; the remainder is judgment (2,135 sources never judged).
 - Judging a key list from scratch: many keys were already judged by earlier judges (C0711); dedupe first.
