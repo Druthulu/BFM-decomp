@@ -53,6 +53,20 @@ import lever_census as lc          # noqa: E402  (enumerate_files, header_includ
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 OUT_DIR_DEFAULT = ".run/P37/census"
+_PROG = dict(on=False, at=0.0, last=None)   # T22.c56: main() turns on `PROGRESS: <stage> n/m` on stderr (a library walk stays quiet)
+
+
+def _progress(word, n, m):
+    """(T22.c56) `PROGRESS: <word> n/m` on stderr when main() runs: a changed count at most every 10 s, n == m and every `stages` count
+    always (pa_guard's statusline; stdout and every output file unchanged)."""
+    if not _PROG["on"] or _PROG["last"] == (word, n):
+        return
+    t = time.time()
+    if word == "stages" or n == m or n == 0 or t - _PROG["at"] >= 10:
+        _PROG["at"], _PROG["last"] = t, (word, n)
+        print(f"PROGRESS: {word} {n}/{m}", file=sys.stderr, flush=True)
+
+
 TOOL_STAMP = hashlib.sha1(pathlib.Path(__file__).read_bytes()).hexdigest()[:10] + "-" + lc.TOOL_STAMP.rsplit("-", 1)[1]   # + the rename map
 _ph = lc.placeholder                 # 3.43 T7.c3 (C0572): a renamed placeholder classifies as its placeholder (D_ global/gaddr, func_ func)
 CANON_HEADERS = ("src/shared/engine_types.h", "include/struct_types.h")  # the canonical type files (T3 added include/struct_types.h; T5 may add more)
@@ -825,6 +839,7 @@ def build_struct_map(results, tu_aliases, space_of_tu, shared_fn_header, sites_a
             pindex[(f["tu"], f["fn"])] = {pn: i for i, pn in enumerate(f["pnames"])}
     # 1. bases of cast sites (the raw dereference forms only — A and C are counted apart)
     for i, s in enumerate(sites_all):
+        _progress("map-sites", i + 1, len(sites_all))                   # T22.c56
         if s["form"] not in RAW:
             continue
         if s["bclass"] == "nested":
@@ -1097,6 +1112,7 @@ def walk_all(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT):
             for js in ex.map(_walk_worker_json, work, chunksize=8):
                 r = json.loads(js)
                 fresh[r["rel"]] = r
+                _progress("walk", len(fresh), len(work))
     # results in `files` order, whatever hit the cache: the struct map's union-find is order-sensitive (a vetoed merge depends on
     # what merged before), and filling fresh walks first put cache misses ahead of hits (T2 3.44: 14373 vs 14376 types)
     results, new_cache = {}, {}
@@ -1285,9 +1301,12 @@ def check_casts_counts(sites, raw_counts):
 
 def run_census(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT, want_sites=False):
     t0 = time.time()
+    NST = 8                                                             # T22.c56: the census's stages, for PROGRESS
+    _progress("stages", 0, NST)
     w = walk_all(jobs, use_cache=use_cache, out_dir=out_dir)
     results, tu_aliases, headers, inc, inc_tus, files = w["results"], w["tu_aliases"], w["headers"], w["inc"], w["inc_tus"], w["files"]
     t_walk = time.time() - t0
+    _progress("stages", 1, NST)
     space_of = spaces(tu_aliases)
     # ---- shared bodies: fn -> header (one function fleet-wide)
     shared_fn_header = {}
@@ -1319,7 +1338,8 @@ def run_census(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT, want_sites=False):
         by_file_defs[a["file"]].setdefault(a["name"], dict(kind="alias", alias_of=a["alias_of"], alias_stars=a["alias_stars"], alias_dims=a["alias_dims"]))
     layouts = {}
     unknown_layout = 0
-    for d in defs_all:
+    for i_, d in enumerate(defs_all, 1):
+        _progress("layouts", i_, len(defs_all))
         scope_defs = dict(global_defs)
         scope_defs.update(by_file_defs[d["file"]])
         res = Resolver(scope_defs)
@@ -1423,9 +1443,11 @@ def run_census(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT, want_sites=False):
     shadow = sorted({n for d in in_c_defs for n in names_of(d) if n in canon_names})
     twins_p = REPO / TWINS_DOC
     ledger_p = REPO / LEDGER
+    _progress("stages", 2, NST)
     structs = structs_reading(results, defs_all, td_all, dup_layout_classes, dup_full_names, twins_p.read_text() if twins_p.exists() else "",
                               load_ledger_disp(ledger_p.read_text()) if ledger_p.exists() else {})
     # ---- 2. sites
+    _progress("stages", 3, NST)
     sites_all = []
     raw_counts = collections.Counter()
     for rel in files:
@@ -1449,7 +1471,9 @@ def run_census(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT, want_sites=False):
     # the readability series' own regex over the RAW text (continuity with docs/readability-progress.tsv)
     import readability_progress as rp
     raw_readability = 0
-    for rel in files:
+    _progress("stages", 4, NST)
+    for i_, rel in enumerate(files, 1):
+        _progress("readability", i_, len(files))
         if rel.startswith("include/"):
             continue
         raw_readability += len(rp.CAST.findall((REPO / rel).read_text(errors="surrogateescape")))
@@ -1474,6 +1498,7 @@ def run_census(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT, want_sites=False):
         data_types[e["name"]].add(e["type"] + e["dims"])
     multi_typed_data = sum(1 for n, s in data_types.items() if len(s) > 1)
     # the lying set (argcheck as a library)
+    _progress("stages", 5, NST)
     import argcheck
     ac_defs = argcheck.definitions()
     ac_rows = argcheck.scan(ac_defs, only_needed_argpins=False, returns=True, jobs=jobs)   # T22.c14: fork workers
@@ -1530,11 +1555,13 @@ def run_census(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT, want_sites=False):
                                   widths=dict(collections.Counter(w for _, _, w in run))))
     global_blocks.sort(key=lambda b: -b["members"])
     # ---- 4. the struct map
+    _progress("stages", 6, NST)
     ident = Identity(fndefs, tu_aliases, space_of, shared_fn_header)
     types, uf = build_struct_map(results, tu_aliases, space_of, shared_fn_header, sites_all, ident)
     explained = sum(t["sites"] for t in types)
     unassigned = sum(1 for s in deref_sites if s.get("node") is None)
     # ---- 5. controls
+    _progress("stages", 7, NST)
     ctrl = controls(defs_all, sites_all, extern_data, by_text, name_layouts)
     parked = write_parked(out_dir)
     # ---- render + write
@@ -1622,6 +1649,7 @@ def run_census(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT, want_sites=False):
     txt = render(summary, dup_layout_classes, variants, types)
     (out / "type_census.txt").write_text(txt)
     render_struct_map_md(summary, types, REPO / "docs" / "struct-map.md")
+    _progress("stages", NST, NST)
     return summary, txt
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -2352,6 +2380,7 @@ def main():
     a = ap.parse_args()
     if a.selftest:
         sys.exit(selftest())
+    _PROG["on"] = True                                                  # T22.c56
     want_residue = a.check_casts and a.residue
     summary, txt = run_census(a.jobs, use_cache=not a.no_cache, out_dir=a.out_dir, want_sites=a.sites or want_residue)
     if a.quiet:
