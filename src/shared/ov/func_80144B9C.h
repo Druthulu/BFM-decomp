@@ -87,7 +87,8 @@ extern u8  D_800B9ABC, D_800B9ABD, D_800B9ABE, D_800B9B10, D_800B9B11, D_800B9B1
 extern u8  D_800B9ABF, D_800B9AC0, D_800B9AC1, D_800B9B13, D_800B9B14, D_800B9B15;
 extern s32 D_80126728, D_8011DB08, D_80126AEC;
 extern s32 D_801274C8, D_801274CC, D_801274D0, D_801274D4, D_801270B8, D_80127520;
-extern s32 D_801151D8, D_8011DB28, guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern s32 D_801151D8, D_8011DB28;
+extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 
 extern void *func_801457A4(s32 a0);
 extern void func_80019018(void);

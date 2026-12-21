@@ -4,5 +4,5 @@ extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_Activ
 extern MATRIX guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_StoredViewPointX
 void func_8012A464(void)
 {
-    guess_g_StoredViewPointX = *(MATRIX *)(*(s32 *)&guess_g_ActiveCamera + 0x3C);
+    guess_g_StoredViewPointX = ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.m;
 }

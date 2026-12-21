@@ -5771,14 +5771,14 @@ void func_80180480(s32 a0) {
     extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8013D13C(void);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
-    register s32 p __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-priority
+    register Unkstruct_80126948 *p __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-priority
     s32 v0;
 
-    p = guess_g_ActiveCamera;
-    v0 = ((Unkstruct_80126948 *)p)->unk10.val;
+    p = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    v0 = p->unk10.val;
     v0 = v0 - 3;
-    ((Unkstruct_80126948 *)p)->unk10.val = v0;
-    ((Unkstruct_80126948 *)p)->unk14.v0.unk14 = v0;
+    p->unk10.val = v0;
+    p->unk14.v0.unk14 = v0;
     if (((s32 (*)(s32))func_8013D13C)(10) == 0) {
         (*(s16 *)&guess_g_BackgroundLayerPriority) = 0x7FFF;
         D_800B9B00 = 0x7FFF;

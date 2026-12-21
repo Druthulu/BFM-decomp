@@ -4,12 +4,13 @@ s32 func_80171B4C(arg0, arg1)
 s32 arg0;
 u8 arg1;
 {
-    s32 p, ang, idx;
+    Unkstruct_80126948 *p;
+    s32 ang, idx;
     u8 c;
-    p = guess_g_ActiveCamera;
+    p = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     *(u8 *)(arg0 + 0xA9) = 0x41;
-    ang = ratan2(*(s32 *)(p + 0x68) - *(s32 *)(p + 0x5C),
-                 *(s32 *)(p + 0x70) - *(s32 *)(p + 0x64));
+    ang = ratan2(p->unk68 - p->unk5C,
+                 p->unk70 - p->unk64);
     idx = ((*(s16 *)(*(s32 *)(arg0 + 0x20) + 0x12) - ((ang + 0x800) & 0xFFF)) + 0x100) & 0xE00;
     switch (idx / 0x200) {
     case 0: *(u16 *)(arg0 + 0xAA) = 0x1000; break;
