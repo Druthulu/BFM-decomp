@@ -1170,3 +1170,4 @@ C0717 | Rung D limits (variant headers, resident decls, clean src) and memcpy al
 C0718 | Holder retypes: member loads before scalar stores stay macros; -O0 bodies keep raw arithmetic | typing,holder,scheduling,MEM_IN_STRUCT_P,O0,kept,cast-alias,t22 | 2026-12-20 | 3.45/T22 | P3.45 T22.c50
 C0719 | Field-by-field symbol globals keep neighbour names; line-keyed KEPT rows move with edits | typing,global,relocation,kept,line-keyed,scratch_cmp,t22 | 2026-12-21 | 3.45/T22 | P3.45 T22.c51
 C0720 | md handlers: find the real object by dispatch table index and free call, not the declared type | typing,judgment,handlers,pool,ent,small-object,player,t22 | 2026-12-21 | 3.45/T22 | P3.45 T22.j20
+C0721 | Rung T callee deadlock: callers pend on a callee no caller types; hand --type the callee first | typing,rung-t,pending,deadlock,callee,dispatch-table,t22 | 2026-12-21 | 3.45/T22 | P3.45 T22.j34
