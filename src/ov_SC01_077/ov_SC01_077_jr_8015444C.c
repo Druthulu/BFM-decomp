@@ -954,7 +954,7 @@ extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void func_801553C0(Unkstruct_80126B58 *a0);
 extern void func_80155440(Unkstruct_80126B58 *a0);
 extern s32 func_801549F8(s32 a0, s32 a1, s32 a2);
-extern void guess_SetTexAnimScript(u8 *a0, s32 a1);
+extern void guess_SetTexAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_80155394(s32 *a0);
 extern void func_801553A8(Unkstruct_80126B58 *a0);
 extern u8 D_80126738;
