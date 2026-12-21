@@ -2267,7 +2267,7 @@ void func_8002F248(s32 arg0, s32 arg1) {
         break;
     case 7:
         D_800A4EEC = D_800A4EEC * 0x41C64E6D + 0x3039;
-        func_8002DC68(*(u16 *)(D_8006A9F8 + (((u32)D_800A4EEC >> 15) & 0x1E)), 0);
+        func_8002DC68(CAST_ALIAS(u16, D_8006A9F8, (((u32)D_800A4EEC >> 15) & 0x1E)), 0);
         break;
     }
 }
@@ -2662,22 +2662,22 @@ int func_8002FB08(int entry) {
     idx12 = entry * 12;
     b = D_80064D49[entry].unk0.v1.unk0[0];
     idx24 = b * 24;
-    D_800A46C8 = *(s32 *)((u8 *)D_800A463C + idx24);
+    D_800A46C8 = CAST_ALIAS(s32, (u8 *)D_800A463C, idx24);
     if (D_800A4650[idx24] == 0) {
-        h = *(s16 *)((u8 *)D_800A4640 + idx24);
+        h = CAST_ALIAS(s16, (u8 *)D_800A4640, idx24);
         D_800C5328[h * 2] = -1;
     }
     func_80031A98();
     b2 = D_80064D4D[idx12];
     if (b2 != 0) {
         idx24b = b2 * 24;
-        v = *(s16 *)((u8 *)D_800A4642 + idx24b);
+        v = CAST_ALIAS(s16, (u8 *)D_800A4642, idx24b);
         if (v >= 0) {
             func_8002EC10();
-            a4 = *(s16 *)((u8 *)D_800A4642 + idx24b);
+            a4 = CAST_ALIAS(s16, (u8 *)D_800A4642, idx24b);
             func_800415A8(a4);
-            *(s16 *)((u8 *)D_800A4642 + idx24b) = -1;
-            *(s16 *)((u8 *)D_800A4640 + idx24b) = -1;
+            CAST_ALIAS(s16, (u8 *)D_800A4642, idx24b) = -1;
+            CAST_ALIAS(s16, (u8 *)D_800A4640, idx24b) = -1;
         }
         D_800A4650[idx24b] = 1;
     }
@@ -2819,7 +2819,7 @@ s32 func_8002FDE8(s32 idx, s32 data) {
     one = 1;
     D_800A46B0 = one;
     i4 = idx * 4;
-    D_800A469C = *(s32 *)((u8 *)D_800652F0 + i4);
+    D_800A469C = CAST_ALIAS(s32, (u8 *)D_800652F0, i4);
     r = func_80041A80(data, -1, D_800A469C);
     D_800A46D2 = r;
     D_800A46A2 = r;
@@ -2907,34 +2907,34 @@ s32 func_8002FF0C(s32 a0, s32 a1) {
     if (D_800A46CC == 0) {
         b = D_80064D49[a0].unk0.v1.unk0[0];
         i = b * 24;
-        v1 = *(s16 *)((u8 *)D_800A4644 + i);
+        v1 = CAST_ALIAS(s16, (u8 *)D_800A4644, i);
         if (v1 != 0 && v1 != D_80064D4A[a0 * 12]) {
-            t = *(s16 *)((u8 *)D_800A4648 + i);
+            t = CAST_ALIAS(s16, (u8 *)D_800A4648, i);
             D_800C532A[t * 2] = -1;
             do {  // !FAKE: do-while — sched1 LOOP-note barrier, sched.c:2058-2074: keeps the zero stores after the D_800C532A store (the Rsc24 field spelling D_800A4640[b].unk04/.unk08 needs none; identical only after linking) (P36 S104 e31 minimum-lever)
-                *(s16 *)((u8 *)D_800A4644 + i) = 0;
-                *(s16 *)((u8 *)D_800A4648 + i) = 0;
+                CAST_ALIAS(s16, (u8 *)D_800A4644, i) = 0;
+                CAST_ALIAS(s16, (u8 *)D_800A4648, i) = 0;
             } while (0);
         }
         idx24 = (b * 3) << 3;
         if (D_800A4650[idx24] == 0) {
-            t = *(s16 *)((u8 *)D_800A4640 + idx24);
+            t = CAST_ALIAS(s16, (u8 *)D_800A4640, idx24);
             D_800C5328[t * 2] = -1;
             func_80031A98();
         }
         q = D_800A46CE;
         j12 = a0 * 12;
         *q = b;
-        *(s16 *)((u8 *)D_800A4640 + idx24) = a0;
+        CAST_ALIAS(s16, (u8 *)D_800A4640, idx24) = a0;
         D_800A46D0 = a0;
         D_800A46BC = a1;
         do {  // !FAKE: do-while — sched1 LOOP-note barrier, sched.c:2058-2074: keeps the D_800A464C store ahead of the D_80064D4E load (the field spelling *(s32 *)&D_800A4640[b].unk0C needs none; identical only after linking) (P36 S104 e31 minimum-lever)
-            *(s32 *)((u8 *)D_800A464C + idx24) = a1;
+            CAST_ALIAS(s32, (u8 *)D_800A464C, idx24) = a1;
         } while (0);
         if (D_80064D4E[j12] != 0) {
             D_800A4EF6 = D_80064D4E[j12];
         }
-        r = func_80041A80(a1, -1, *(s32 *)((u8 *)D_800A463C + idx24));
+        r = func_80041A80(a1, -1, CAST_ALIAS(s32, (u8 *)D_800A463C, idx24));
         D_800A46D2 = r;
         base = (u8 *)q - 0x96;
         w = idx24 + base;
@@ -2960,7 +2960,7 @@ s32 func_8002FF0C(s32 a0, s32 a1) {
         s16 *p = &D_800A46D2;
         func_800415A8(*p);
         *p = -1;
-        *(s16 *)((u8 *)D_800A4642 + D_800A46CE[0] * 24) = -1;
+        CAST_ALIAS(s16, (u8 *)D_800A4642, D_800A46CE[0] * 24) = -1;
         return 1;
     }
     return 0;
@@ -3044,15 +3044,15 @@ int func_800301C8(int entry, s32 a1, s32 a2) {
         D_800A46BC = a1;
         b = D_800A46CE[0];
         k = b * 24;
-        h = *(s16 *)((u8 *)D_800A4644 + k);
-        *(s32 *)((u8 *)D_800A464C + k) = a1;
+        h = CAST_ALIAS(s16, (u8 *)D_800A4644, k);
+        CAST_ALIAS(s32, (u8 *)D_800A464C, k) = a1;
         if (h != 0) {
             if (h != D_80064D4A[entry * 12]) {
-                s32 n = *(s16 *)((u8 *)D_800A4648 + k);
+                s32 n = CAST_ALIAS(s16, (u8 *)D_800A4648, k);
                 D_800C532A[n * 2] = -1;
                 do {  // !FAKE: do-while — sched1 LOOP-note barrier, sched.c:2058-2074: keeps the zero stores after the D_800C532A store (the Rsc24 field spelling D_800A4640[b].unk04/.unk08 needs none; identical only after linking) (P36 S104 e23 minimum-lever)
-                    *(s16 *)((u8 *)D_800A4644 + k) = 0;
-                    *(s16 *)((u8 *)D_800A4648 + k) = 0;
+                    CAST_ALIAS(s16, (u8 *)D_800A4644, k) = 0;
+                    CAST_ALIAS(s16, (u8 *)D_800A4648, k) = 0;
                 } while (0);
             }
         }
@@ -3062,17 +3062,17 @@ int func_800301C8(int entry, s32 a1, s32 a2) {
             k2 = m3 << 3;
         }
         if (D_800A4650[k2] == 0) {
-            s32 n = *(s16 *)((u8 *)D_800A4640 + k2);
+            s32 n = CAST_ALIAS(s16, (u8 *)D_800A4640, k2);
             D_800C5328[n * 2] = -1;
             func_80031A98();
-            func_800415A8(*(s16 *)((u8 *)D_800A4642 + k2));
+            func_800415A8(CAST_ALIAS(s16, (u8 *)D_800A4642, k2));
         }
         p = &D_800A46D0;
         e = entry;
         *p = e;
-        *(s16 *)((u8 *)D_800A4640 + k2) = e;
+        CAST_ALIAS(s16, (u8 *)D_800A4640, k2) = e;
         D_800A4650[k2] = 1;
-        vab = SsVabOpenHeadSticky(a1, -1, *(s32 *)((u8 *)D_800A463C + k2));
+        vab = SsVabOpenHeadSticky(a1, -1, CAST_ALIAS(s32, (u8 *)D_800A463C, k2));
         bs = (s32)p - 0x98;
         {
             s32 adr;
@@ -3104,7 +3104,7 @@ int func_800301C8(int entry, s32 a1, s32 a2) {
             if (v >= 0) {
                 func_800415A8(v);
                 D_800A46D2 = -1;
-                *(s16 *)((u8 *)D_800A4642 + D_800A46CE[0] * 24) = -1;
+                CAST_ALIAS(s16, (u8 *)D_800A4642, D_800A46CE[0] * 24) = -1;
             }
         }
         return ret;
@@ -4110,7 +4110,7 @@ void func_80031A98(void)
     for (p = D_800A4988, i = 0; i < 8; i++, p += 1) {
         if (p->unk4E != 0) {
             if (p->unk36 != 0) {
-                w = *(s16 *)((u8 *)D_800C532A + (p->unkC.v0.unkC.h.hi << 2));
+                w = CAST_ALIAS(s16, (u8 *)D_800C532A, (p->unkC.v0.unkC.h.hi << 2));
                 goto chk;
             }
             h = p->unkC.v0.unkC.h.hi;
@@ -4118,7 +4118,7 @@ void func_80031A98(void)
                 if (D_800A46B0 != 0)
                     func_80030D80((Ent30D80 *)p, 1);
             } else {
-                w = *(s16 *)((u8 *)D_800C5328 + (h << 2));
+                w = CAST_ALIAS(s16, (u8 *)D_800C5328, (h << 2));
             chk:
                 if (w >= 0)
                     continue;

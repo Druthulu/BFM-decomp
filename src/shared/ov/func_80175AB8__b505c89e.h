@@ -63,7 +63,7 @@ void func_80175AB8(param_1)
             (s16)(*(u16 *)(arr + 0x16) + 0x65));
     idx = D_8011F83A & 0x7F;
     D_8011F83A = idx;
-    guess_SjisToGlyphCodes(*(u8 **)((u8 *)D_80182998 + idx * 4), local);
+    guess_SjisToGlyphCodes(CAST_ALIAS(u8 *, (u8 *)D_80182998, idx * 4), local);
     p = func_80178298(p, local,
                       (s16)(*(u16 *)(arr + 0x14) + 0x39),
                       (s16)(*(u16 *)(arr + 0x16) + 0x5B));

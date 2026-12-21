@@ -3,7 +3,7 @@
 extern s32 D_80078E9C;
 void func_8014B768(s32 a0, s32 a1) {
     D_80078E9C -= a1;
-    if (*(s16 *)((s32)&D_80078E9C + 2) < 0) {
+    if (CAST_ALIAS(s16, (s32)&D_80078E9C, 2) < 0) {
         D_80078E9C = 0;
     }
 }
