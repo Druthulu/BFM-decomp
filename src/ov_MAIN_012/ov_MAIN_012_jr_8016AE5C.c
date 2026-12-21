@@ -3166,19 +3166,19 @@ extern void func_8016BFA8(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3);
     void func_8016BCC0(Unkstruct_8011D030 *arg0) {
         u16 temp_a2;
         u16 temp_v0;
-        void *temp_s0;
+        Unkstruct_800B5BD8 *temp_s0;
         temp_s0 = arg0->unk20.s;
         guess_UpdateAttachedPos((s32)arg0);
         temp_a2 = arg0->unk10.i.lo.u + 0x60;
         arg0->unk10.i.lo.u = temp_a2;
-        temp_v0 = ((Unkstruct_800B5BD8 *)temp_s0)->head.unk18.w.unk1A.u + temp_a2;
-        ((Unkstruct_800B5BD8 *)temp_s0)->head.unk18.w.unk1A.u = temp_v0;
-        ((Unkstruct_800B5BD8 *)temp_s0)->head.unk18.w.unk18.u = temp_v0;
-        ((Unkstruct_800B5BD8 *)temp_s0)->head.unk10.w.unk12.u = (u16) ((((Unkstruct_800B5BD8 *)temp_s0)->head.unk10.w.unk12.u + 0x71) & 0xFFF);
-        func_8016BFA8(arg0, &D_801847F4, &D_801847F8, temp_s0 + 0x18);
-        if ((s16) ((Unkstruct_800B5BD8 *)temp_s0)->head.unk18.w.unk1A.u >= 0x1001) {
-            ((Unkstruct_800B5BD8 *)temp_s0)->head.unk18.w.unk18.u = 0x1000U;
-            ((Unkstruct_800B5BD8 *)temp_s0)->head.unk18.w.unk1A.u = 0x1000U;
+        temp_v0 = temp_s0->head.unk18.w.unk1A.u + temp_a2;
+        temp_s0->head.unk18.w.unk1A.u = temp_v0;
+        temp_s0->head.unk18.w.unk18.u = temp_v0;
+        temp_s0->head.unk10.w.unk12.u = (u16) ((temp_s0->head.unk10.w.unk12.u + 0x71) & 0xFFF);
+        func_8016BFA8(arg0, &D_801847F4, &D_801847F8, (u8 *)temp_s0 + 0x18);
+        if ((s16) temp_s0->head.unk18.w.unk1A.u >= 0x1001) {
+            temp_s0->head.unk18.w.unk18.u = 0x1000U;
+            temp_s0->head.unk18.w.unk1A.u = 0x1000U;
             guess_SetWaitTimer_2(arg0, arg0->unk30.val.s);
             arg0->unk2.u = (u16) (arg0->unk2.u + 1);
         }
@@ -3205,7 +3205,7 @@ s32 func_8016BD78(Unkstruct_8011D030 *param_1)
     extern u8 D_801847F9;
     extern u8 D_801847FA;
 
-    s32 iVar2;
+    Unkstruct_800B5BD8 *iVar2;
     u16 uVar1;
     u8 *p1;
     u8 *p2;
@@ -3222,15 +3222,15 @@ s32 func_8016BD78(Unkstruct_8011D030 *param_1)
     if (D_801847F9 != 0) D_801847F9 -= 4;
     if (D_801847FA != 0) D_801847FA -= 4;
 
-    uVar1 = ((Unkstruct_8016BD78_3 *)iVar2)->head.unk18.w.unk18.u - 0x80;
-    ((Unkstruct_8016BD78_3 *)iVar2)->head.unk18.w.unk18.u = uVar1;
+    uVar1 = iVar2->head.unk18.w.unk18.u - 0x80;
+    iVar2->head.unk18.w.unk18.u = uVar1;
     if ((s32)((unsigned int)uVar1 << 0x10) < 0) {
-        ((Unkstruct_8016BD78_3 *)iVar2)->head.unk18.w.unk18.u = 0;
+        iVar2->head.unk18.w.unk18.u = 0;
         param_1->unk2.s = param_1->unk2.s + 1;
     }
-    ((Unkstruct_8016BD78_3 *)iVar2)->head.unk10.w.unk12.u = (((Unkstruct_8016BD78_3 *)iVar2)->head.unk10.w.unk12.u + 0x22) & 0xfff;
+    iVar2->head.unk10.w.unk12.u = (iVar2->head.unk10.w.unk12.u + 0x22) & 0xfff;
 
-    ((void (*)(void *, u8 *, u8 *, s32))func_8016BFA8)(param_1, p1, p2, iVar2 + 0x18);
+    ((void (*)(void *, u8 *, u8 *, s32))func_8016BFA8)(param_1, p1, p2, (u8 *)iVar2 + 0x18);
 }
 
 
@@ -3248,17 +3248,17 @@ s32 func_8016BEA0(Unkstruct_8011D030 *param_1)
 
     extern M2C_UNK D_801847F4;
     extern M2C_UNK D_801847F8;
-    int iVar2;
+    Unkstruct_800B5BD8 *iVar2;
     unsigned short uVar1;
 
     iVar2 = (void *)param_1->unk20.s;
     guess_UpdateAttachedPos(param_1);
     uVar1 = *(unsigned short *)(((int)param_1) + 0x10) - 0x18;
     *(unsigned short *)(((int)param_1) + 0x10) = uVar1;
-    *(unsigned short *)(iVar2 + 0x1a) = *(unsigned short *)(iVar2 + 0x1a) + uVar1;
-    *(unsigned short *)(iVar2 + 0x12) = (*(unsigned short *)(iVar2 + 0x12) + 0x22) & 0xfff;
-    ((void (*)(int, void *, void *, int))func_8016BFA8)(((int)param_1), &(*(int *)&D_801847F4), &(*(int *)&D_801847F8), iVar2 + 0x18);
-    if (((Unkstruct_8016BEA0_3 *)iVar2)->head.unk18.w.unk1A.s < 0) {
+    *(unsigned short *)((u8 *)iVar2 + 0x1a) = *(unsigned short *)((u8 *)iVar2 + 0x1a) + uVar1;
+    *(unsigned short *)((u8 *)iVar2 + 0x12) = (*(unsigned short *)((u8 *)iVar2 + 0x12) + 0x22) & 0xfff;
+    ((void (*)(int, void *, void *, int))func_8016BFA8)(((int)param_1), &(*(int *)&D_801847F4), &(*(int *)&D_801847F8), (u8 *)iVar2 + 0x18);
+    if (iVar2->head.unk18.w.unk1A.s < 0) {
         ((void (*)(int))guess_FreeSmallObject)(((int)param_1));
     }
 }
@@ -3362,7 +3362,7 @@ extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 void func_8016C188(s32 param)
 {
     Unkstruct_8011D030 *s1;
-    s32 s2;
+    Unkstruct_800B5BD8 *s2;
     u8 *s0;
     u16 buf[3];
     s16 *pBCC;
@@ -3398,12 +3398,12 @@ void func_8016C188(s32 param)
         ((void (*)(s32, void *, void *))guess_ObjRotTransSV)(t34, buf, buf);
         ((void (*)(void *, s32))func_80015954)(buf, (u8 *)s1 + 4);
         s0 = D_801847B4;
-        ((void (*)(s32, void *))guess_InitObjectKind6)(s2, s0);
-        ((Unkstruct_800B5BD8 *)s2)->head.unk18.w.unk1E.s = 0xCCC;
-        ((Unkstruct_800B5BD8 *)s2)->head.unk4.s = ((Unkstruct_800B5BD8 *)s2)->head.unk4.s | 0x50000000;
+        ((void (*)(void *, void *))guess_InitObjectKind6)(s2, s0);
+        s2->head.unk18.w.unk1E.s = 0xCCC;
+        s2->head.unk4.s = s2->head.unk4.s | 0x50000000;
         ((void (*)(void *, s32))guess_BuildCircle12Points)(s0, 0x80);
-        ((Unkstruct_800B5BD8 *)s2)->head.unk18.w.unk1A.s = 0;
-        ((Unkstruct_800B5BD8 *)s2)->head.unk18.w.unk18.s = 0;
+        s2->head.unk18.w.unk1A.s = 0;
+        s2->head.unk18.w.unk18.s = 0;
         s1->unk10.i.lo.s = 0;
         pBCC = &D_801847FC;
         pBD4 = &D_80184804;
@@ -3438,7 +3438,7 @@ void func_8016C2C4(s32 param)
     extern u8 D_80184804[];
     extern u8 D_801847B4[];
     Unkstruct_8011D030 *s1;
-    s32 s0;
+    Unkstruct_800B5BD8 *s0;
     u16 buf[3];
     s16 v;
     s32 r;
@@ -3454,9 +3454,9 @@ void func_8016C2C4(s32 param)
     ((void (*)(void *, s32))func_80015954)(buf, (u8 *)s1 + 4);
     v = s1->unk10.i.lo.s + 0x10;
     s1->unk10.i.lo.s = v;
-    v = ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1A.s + v;
-    ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1A.s = v;
-    ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.s = v;
+    v = s0->head.unk18.w.unk1A.s + v;
+    s0->head.unk18.w.unk1A.s = v;
+    s0->head.unk18.w.unk18.s = v;
     r = ((s32 (*)(void *, void *, void *, void *))guess_FadeOutColorPair)(s1, D_801847FC, D_80184804, D_801847B4);
     if (r == 0) {
         ((void (*)(void *))guess_FreeSmallObject)(s1);

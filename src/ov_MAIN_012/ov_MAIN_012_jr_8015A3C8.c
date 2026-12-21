@@ -6312,7 +6312,7 @@ void func_80163EC8(s32 param_1) {
     u16 out[4];
     s16 buf[4];
     s32 psVar6;
-    s32 iVar8;
+    Unkstruct_8001C9D0 *iVar8;
     s32 iVar7;
     s32 uVar5;
     u16 uVar4;
@@ -6320,7 +6320,7 @@ void func_80163EC8(s32 param_1) {
 
     in = D_80183944;
     psVar6 = *(s32 *)(param_1 + 0x4c);
-    iVar8 = ((Unkstruct_80126B58 *)param_1)->unk20.val;
+    iVar8 = ((Unkstruct_80126B58 *)param_1)->unk20.m;
     func_80162D88((s32 *)param_1);
 
     if (((Unkstruct_80126B58 *)psVar6)->unk184.s == 0) {
@@ -6361,11 +6361,11 @@ LAB_matched:
         ((Unkstruct_80126B58 *)param_1)->unk66 = 0;
         uVar3 = func_801656D0(psVar6, func_8014CA00(((Unkstruct_80126B58 *)psVar6)->unk184.s) & 0xff);
         ((Unkstruct_80126B58 *)psVar6)->unk188 = CAST_SIGN(u16, psVar6, 0x188) + uVar3;
-        *(s16 *)(iVar8 + 0x1a) = 0x4000;
-        *(s16 *)(iVar8 + 0x18) = 0x4000;
-        *(s32 *)(iVar8 + 0x48) = CAST_WIDTH(s16, param_1, 0x58);
-        *(s32 *)(iVar8 + 0x4c) = *(s16 *)(param_1 + 0x5a);
-        *(s32 *)(iVar8 + 0x50) = CAST_WIDTH(s16, param_1, 0x5c);
+        iVar8->head.unk18.w.unk1A.s = 0x4000;
+        iVar8->head.unk18.w.unk18.s = 0x4000;
+        iVar8->unk34.f.unk48 = CAST_WIDTH(s16, param_1, 0x58);
+        iVar8->unk34.f.unk4C = *(s16 *)(param_1 + 0x5a);
+        iVar8->unk34.f.unk50 = CAST_WIDTH(s16, param_1, 0x5c);
         ((void (*)(s32, s32, s32))guess_ObjRotTransSV)(param_1, (s32)&in, (s32)out);
         ((Unkstruct_80126B58 *)param_1)->unk4.i.hi.s = out[0];
         ((Unkstruct_80126B58 *)param_1)->unk8.i.hi.s = out[1];
@@ -6381,7 +6381,7 @@ LAB_matched:
             guess_CopyVec3HighHalves(iVar7 + 4, (s32 *)buf);
             buf[3] = 0;
             uVar4 = guess_RollActorEventValue(0xe);
-            guess_PostActorEvent(iVar7, 0xe, uVar4, buf, *(s16 *)(iVar8 + 0x12));
+            guess_PostActorEvent(iVar7, 0xe, uVar4, buf, iVar8->head.unk10.w.unk12.s);
             guess_SpawnSmallObjectAtOrigin(0x33, param_1, 0, iVar7);
         }
     } else {
@@ -6393,7 +6393,7 @@ LAB_matched:
             guess_CopyVec3HighHalves(iVar7 + 4, (s32 *)buf);
             buf[3] = 0;
             uVar4 = guess_RollActorEventValue(0x21);
-            guess_PostActorEvent(iVar7, 0x21, uVar4, buf, *(s16 *)(iVar8 + 0x12));
+            guess_PostActorEvent(iVar7, 0x21, uVar4, buf, iVar8->head.unk10.w.unk12.s);
             if ((*(s32 *)(iVar7 + 0xb4) & 0x40000) != 0) {
                 func_8014AD30(param_1, (u16 *)buf, 0, *(s16 *)(iVar7 + 0x60));
             }
@@ -6412,9 +6412,9 @@ LAB_matched:
     guess_NextStep((void *)param_1);
 
 LAB_end:
-    uVar4 = func_80012F74(*(s16 *)(iVar8 + 0x1a), 0x1800, 3, 1);
-    *(s16 *)(iVar8 + 0x1a) = uVar4;
-    *(s16 *)(iVar8 + 0x18) = uVar4;
+    uVar4 = func_80012F74(iVar8->head.unk18.w.unk1A.s, 0x1800, 3, 1);
+    iVar8->head.unk18.w.unk1A.s = uVar4;
+    iVar8->head.unk18.w.unk18.s = uVar4;
     uVar4 = func_80012F74(((Unkstruct_80126B58 *)param_1)->unk4.i.hi.s, CAST_WIDTH(s16, param_1, 0x58), 8, 1);
     ((Unkstruct_80126B58 *)param_1)->unk4.i.hi.s = uVar4;
     uVar4 = func_80012F74(((Unkstruct_80126B58 *)param_1)->unk8.i.hi.s, *(s16 *)(param_1 + 0x5a), 8, 1);
