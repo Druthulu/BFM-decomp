@@ -1096,17 +1096,17 @@ extern char D_801EDA60[3]; /* T21.c19: SJIS full-width space + NUL, copied by 3-
 void func_801EF448(void) {
     s16 k; s16 i; s16 j;
     u8 *p;
-    void **arr;
+    u8 **arr;
     u32 a; u32 b;
     s32 r; s32 n;
     u16 *ico;
 
     for (k = 0; k < 4; k++) {
         p = (u8 *)D_801F8314[k];
-        arr = (void **)D_801F1814[k];
+        arr = (u8 **)D_801F1814[k];
         if (p != NULL) {
             for (i = 0; i < 7; i++) {
-                strcpy((char *)arr[i], D_801F171C[i]);
+                strcpy(arr[i], D_801F171C[i]);
                 switch (i) {
                 case 0:
                     for (j = 0; j < 5; j++) {
@@ -1115,30 +1115,30 @@ void func_801EF448(void) {
                     if (p[0x4E] != 0) {
                         j = (((Unkstruct_8017D730 *)p)->unk0 == 0) ? 0x1A : 0x1C;
                     }
-                    *(s32 *)arr = j + 4;
+                    LOW(arr[0]) = j + 4;
                     break;
                 case 1:
                     a = p[7];
                     if (a >= 100) a = 99;
                     b = p[6];
                     if (b >= 60) b = 59;
-                    func_801EF9C8((guess_IntToBcd_6((u16)a, 0x18) | 0xB00000) | guess_IntToBcd_6(b, 0xC), 5, (u8 *)arr[1] + 0x12, 0);
+                    func_801EF9C8((guess_IntToBcd_6((u16)a, 0x18) | 0xB00000) | guess_IntToBcd_6(b, 0xC), 5, arr[1] + 0x12, 0);
                     break;
                 case 2:
                     a = ((Unkstruct_8017D730 *)p)->unk34;
                     if (a >= 1000) a = 999;
-                    func_801EF9C8(guess_IntToBcd_6((u16)a, 0x14), 3, (u8 *)arr[2] + 8, 1);
+                    func_801EF9C8(guess_IntToBcd_6((u16)a, 0x14), 3, arr[2] + 8, 1);
                     n = p[0x42];
                     if (n >= 7) n = 6;
                     ico = D_801F1780[n];
-                    *(u16 *)((u8 *)arr[2] + 0x10) = *ico++;
-                    *(u16 *)((u8 *)arr[2] + 0x12) = ico[0];
-                    *(u16 *)((u8 *)arr[2] + 0x14) = ico[1];
+                    CAST_NONSTRUCT(u16, arr[2], 0x10) = *ico++;
+                    CAST_NONSTRUCT(u16, arr[2], 0x12) = ico[0];
+                    CAST_NONSTRUCT(u16, arr[2], 0x14) = ico[1];
                     a = p[0x39];
                     if (a >= 0x18) a = 0x17;
                     b = p[0x38];
                     if (b >= 0x3C) b = 0x3B;
-                    func_801EF9C8((guess_IntToBcd_6((u16)a, 0x18) | 0xB00000) | guess_IntToBcd_6(b, 0xC), 5, (u8 *)arr[2] + 0x18, 0);
+                    func_801EF9C8((guess_IntToBcd_6((u16)a, 0x18) | 0xB00000) | guess_IntToBcd_6(b, 0xC), 5, arr[2] + 0x18, 0);
                     break;
                 case 3:
                     a = ((Unkstruct_8017D730 *)p)->unk3C;
@@ -1147,7 +1147,7 @@ void func_801EF448(void) {
                     if (b >= 1000) b = 999;
                     r = guess_IntToBcd_6((u16)a, 0x14);
                     if (r == 0) r = 0xD00000;
-                    func_801EF9C8(r | (guess_IntToBcd_6(b, 4) | 0xC0000), 7, (u8 *)arr[3] + 6, 1);
+                    func_801EF9C8(r | (guess_IntToBcd_6(b, 4) | 0xC0000), 7, arr[3] + 6, 1);
                     break;
                 case 4:
                     a = ((Unkstruct_8017D730 *)p)->unk40;
@@ -1156,30 +1156,30 @@ void func_801EF448(void) {
                     if (b >= 1000) b = 999;
                     r = guess_IntToBcd_6((u16)a, 0x14);
                     if (r == 0) r = 0xD00000;
-                    func_801EF9C8(r | (guess_IntToBcd_6(b, 4) | 0xC0000), 7, (u8 *)arr[4] + 6, 1);
+                    func_801EF9C8(r | (guess_IntToBcd_6(b, 4) | 0xC0000), 7, arr[4] + 6, 1);
                     break;
                 case 5:
                     a = ((Unkstruct_8017D730 *)p)->unk14;
                     if (a > 99999) a = 99999;
-                    func_801EF9C8(guess_IntToBcd_6(a, 0xC), 5, (u8 *)arr[5] + 2, 1);
+                    func_801EF9C8(guess_IntToBcd_6(a, 0xC), 5, arr[5] + 2, 1);
                     break;
                 case 6:
                     a = ((Unkstruct_8017D730 *)p)->unkC;
                     if (a >= 0x24) a = 0x23;
                     r = guess_IntToBcd_6((u16)a, 0x18);
                     if (r == 0) r = 0xD000000;
-                    func_801EF9C8(r, 2, (u8 *)arr[6] + 0x10, 1);
+                    func_801EF9C8(r, 2, arr[6] + 0x10, 1);
                     break;
                 }
             }
         } else {
             for (i = 0; i < 7; i++) {
                 if (i == 0) {
-                    *(s32 *)arr = 4;
+                    LOW(arr[0]) = 4;
                 } else if (i == 1) {
-                    strcpy((char *)arr[i], D_801F171C[i]);
+                    strcpy(arr[i], D_801F171C[i]);
                 } else if (i == 4) {
-                    strcpy((char *)arr[i], D_801F173C);
+                    strcpy(arr[i], D_801F173C);
                 } else {
                     __builtin_memcpy(arr[i], D_801EDA60, 3);
                 }

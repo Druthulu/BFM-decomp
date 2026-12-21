@@ -3946,7 +3946,7 @@ void func_8017D730(void) {
     s16 i;
     s16 j;
     u8 *p;
-    void **arr;
+    u8 **arr;
     u32 a;
     u32 b;
     s32 r;
@@ -3955,10 +3955,10 @@ void func_8017D730(void) {
 
     for (k = 0; k < 4; k++) {
         p = (u8 *)D_80185AF0[k];
-        arr = (void **)D_80182614[k];
+        arr = (u8 **)D_80182614[k];
         if (p != NULL) {
             for (i = 0; i < 7; i++) {
-                strcpy((char *)arr[i], D_8018251C[i]);
+                strcpy(arr[i], D_8018251C[i]);
                 switch (i) {
                 case 0:
                     for (j = 0; j < 5; j++) {
@@ -3969,7 +3969,7 @@ void func_8017D730(void) {
                     if (p[0x4E] != 0) {
                         j = (((Unkstruct_8017D730 *)p)->unk0 == 0) ? 0x1A : 0x1C;
                     }
-                    *(s32 *)arr = j + 4;
+                    LOW(arr[0]) = j + 4;
                     break;
                 case 1:
                     a = p[7];
@@ -3982,22 +3982,22 @@ void func_8017D730(void) {
                     }
                     func_8017DCB0((guess_IntToBcd_3((u16)a, 0x18) | 0xB00000) |
                                       guess_IntToBcd_3(b, 0xC),
-                                  5, (u8 *)arr[1] + 0x12, 0);
+                                  5, arr[1] + 0x12, 0);
                     break;
                 case 2:
                     a = ((Unkstruct_8017D730 *)p)->unk34;
                     if (a >= 1000) {
                         a = 999;
                     }
-                    func_8017DCB0(guess_IntToBcd_3((u16)a, 0x14), 3, (u8 *)arr[2] + 8, 1);
+                    func_8017DCB0(guess_IntToBcd_3((u16)a, 0x14), 3, arr[2] + 8, 1);
                     n = p[0x42];
                     if (n >= 7) {
                         n = 6;
                     }
                     ico = D_80182580[n];
-                    *(u16 *)((u8 *)arr[2] + 0x10) = *ico++;
-                    *(u16 *)((u8 *)arr[2] + 0x12) = ico[0];
-                    *(u16 *)((u8 *)arr[2] + 0x14) = ico[1];
+                    CAST_NONSTRUCT(u16, arr[2], 0x10) = *ico++;
+                    CAST_NONSTRUCT(u16, arr[2], 0x12) = ico[0];
+                    CAST_NONSTRUCT(u16, arr[2], 0x14) = ico[1];
                     a = p[0x39];
                     if (a >= 0x18) {
                         a = 0x17;
@@ -4008,7 +4008,7 @@ void func_8017D730(void) {
                     }
                     func_8017DCB0((guess_IntToBcd_3((u16)a, 0x18) | 0xB00000) |
                                       guess_IntToBcd_3(b, 0xC),
-                                  5, (u8 *)arr[2] + 0x18, 0);
+                                  5, arr[2] + 0x18, 0);
                     break;
                 case 3:
                     a = ((Unkstruct_8017D730 *)p)->unk3C;
@@ -4023,7 +4023,7 @@ void func_8017D730(void) {
                     if (r == 0) {
                         r = 0xD00000;
                     }
-                    func_8017DCB0(r | (guess_IntToBcd_3(b, 4) | 0xC0000), 7, (u8 *)arr[3] + 6, 1);
+                    func_8017DCB0(r | (guess_IntToBcd_3(b, 4) | 0xC0000), 7, arr[3] + 6, 1);
                     break;
                 case 4:
                     a = ((Unkstruct_8017D730 *)p)->unk40;
@@ -4038,14 +4038,14 @@ void func_8017D730(void) {
                     if (r == 0) {
                         r = 0xD00000;
                     }
-                    func_8017DCB0(r | (guess_IntToBcd_3(b, 4) | 0xC0000), 7, (u8 *)arr[4] + 6, 1);
+                    func_8017DCB0(r | (guess_IntToBcd_3(b, 4) | 0xC0000), 7, arr[4] + 6, 1);
                     break;
                 case 5:
                     a = ((Unkstruct_8017D730 *)p)->unk14;
                     if (a > 99999) {
                         a = 99999;
                     }
-                    func_8017DCB0(guess_IntToBcd_3(a, 0xC), 5, (u8 *)arr[5] + 2, 1);
+                    func_8017DCB0(guess_IntToBcd_3(a, 0xC), 5, arr[5] + 2, 1);
                     break;
                 case 6:
                     a = ((Unkstruct_8017D730 *)p)->unkC;
@@ -4056,18 +4056,18 @@ void func_8017D730(void) {
                     if (r == 0) {
                         r = 0xD000000;
                     }
-                    func_8017DCB0(r, 2, (u8 *)arr[6] + 0x10, 1);
+                    func_8017DCB0(r, 2, arr[6] + 0x10, 1);
                     break;
                 }
             }
         } else {
             for (i = 0; i < 7; i++) {
                 if (i == 0) {
-                    *(s32 *)arr = 4;
+                    LOW(arr[0]) = 4;
                 } else if (i == 1) {
-                    strcpy((char *)arr[i], D_8018251C[i]);
+                    strcpy(arr[i], D_8018251C[i]);
                 } else if (i == 4) {
-                    strcpy((char *)arr[i], D_8018253C);
+                    strcpy(arr[i], D_8018253C);
                 } else {
                     __builtin_memcpy(arr[i], D_80183F30, 3);
                 }

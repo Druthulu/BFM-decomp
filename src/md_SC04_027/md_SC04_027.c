@@ -1100,7 +1100,7 @@ void func_801E95E8(void) {
     s16 i;
     s16 j;
     u8 *p;
-    void **arr;
+    u8 **arr;
     u32 a;
     u32 b;
     s32 r;
@@ -1109,10 +1109,10 @@ void func_801E95E8(void) {
 
     for (k = 0; k < 4; k++) {
         p = (u8 *)D_801F248C[k];
-        arr = (void **)D_801EB98C[k];
+        arr = (u8 **)D_801EB98C[k];
         if (p != NULL) {
             for (i = 0; i < 7; i++) {
-                strcpy((char *)arr[i], D_801EB894[i]);
+                strcpy(arr[i], D_801EB894[i]);
                 switch (i) {
                 case 0:
                     for (j = 0; j < 5; j++) {
@@ -1123,7 +1123,7 @@ void func_801E95E8(void) {
                     if (p[0x4E] != 0) {
                         j = (((Unkstruct_8017D730 *)p)->unk0 == 0) ? 0x1A : 0x1C;
                     }
-                    *(s32 *)arr = j + 4;
+                    LOW(arr[0]) = j + 4;
                     break;
                 case 1:
                     a = p[7];
@@ -1136,7 +1136,7 @@ void func_801E95E8(void) {
                     }
                     func_801E9B68((guess_IntToBcd_5((u16)a, 0x18) | 0xB00000) |
                                       guess_IntToBcd_5(b, 0xC),
-                                  5, (unsigned short *)((u8 *)arr[1] + 0x12), 0);
+                                  5, (unsigned short *)(arr[1] + 0x12), 0);
                     break;
                 case 2:
                     a = ((Unkstruct_8017D730 *)p)->unk34;
@@ -1144,15 +1144,15 @@ void func_801E95E8(void) {
                         a = 999;
                     }
                     func_801E9B68(guess_IntToBcd_5((u16)a, 0x14), 3,
-                                  (unsigned short *)((u8 *)arr[2] + 8), 1);
+                                  (unsigned short *)(arr[2] + 8), 1);
                     n = p[0x42];
                     if (n >= 7) {
                         n = 6;
                     }
                     ico = D_801EB8F8[n];
-                    *(u16 *)((u8 *)arr[2] + 0x10) = *ico++;
-                    *(u16 *)((u8 *)arr[2] + 0x12) = ico[0];
-                    *(u16 *)((u8 *)arr[2] + 0x14) = ico[1];
+                    CAST_NONSTRUCT(u16, arr[2], 0x10) = *ico++;
+                    CAST_NONSTRUCT(u16, arr[2], 0x12) = ico[0];
+                    CAST_NONSTRUCT(u16, arr[2], 0x14) = ico[1];
                     a = p[0x39];
                     if (a >= 0x18) {
                         a = 0x17;
@@ -1163,7 +1163,7 @@ void func_801E95E8(void) {
                     }
                     func_801E9B68((guess_IntToBcd_5((u16)a, 0x18) | 0xB00000) |
                                       guess_IntToBcd_5(b, 0xC),
-                                  5, (unsigned short *)((u8 *)arr[2] + 0x18), 0);
+                                  5, (unsigned short *)(arr[2] + 0x18), 0);
                     break;
                 case 3:
                     a = ((Unkstruct_8017D730 *)p)->unk3C;
@@ -1179,7 +1179,7 @@ void func_801E95E8(void) {
                         r = 0xD00000;
                     }
                     func_801E9B68(r | (guess_IntToBcd_5(b, 4) | 0xC0000), 7,
-                                  (unsigned short *)((u8 *)arr[3] + 6), 1);
+                                  (unsigned short *)(arr[3] + 6), 1);
                     break;
                 case 4:
                     a = ((Unkstruct_8017D730 *)p)->unk40;
@@ -1195,7 +1195,7 @@ void func_801E95E8(void) {
                         r = 0xD00000;
                     }
                     func_801E9B68(r | (guess_IntToBcd_5(b, 4) | 0xC0000), 7,
-                                  (unsigned short *)((u8 *)arr[4] + 6), 1);
+                                  (unsigned short *)(arr[4] + 6), 1);
                     break;
                 case 5:
                     a = ((Unkstruct_8017D730 *)p)->unk14;
@@ -1203,7 +1203,7 @@ void func_801E95E8(void) {
                         a = 99999;
                     }
                     func_801E9B68(guess_IntToBcd_5(a, 0xC), 5,
-                                  (unsigned short *)((u8 *)arr[5] + 2), 1);
+                                  (unsigned short *)(arr[5] + 2), 1);
                     break;
                 case 6:
                     a = ((Unkstruct_8017D730 *)p)->unkC;
@@ -1214,18 +1214,18 @@ void func_801E95E8(void) {
                     if (r == 0) {
                         r = 0xD000000;
                     }
-                    func_801E9B68(r, 2, (unsigned short *)((u8 *)arr[6] + 0x10), 1);
+                    func_801E9B68(r, 2, (unsigned short *)(arr[6] + 0x10), 1);
                     break;
                 }
             }
         } else {
             for (i = 0; i < 7; i++) {
                 if (i == 0) {
-                    *(s32 *)arr = 4;
+                    LOW(arr[0]) = 4;
                 } else if (i == 1) {
-                    strcpy((char *)arr[i], D_801EB894[i]);
+                    strcpy(arr[i], D_801EB894[i]);
                 } else if (i == 4) {
-                    strcpy((char *)arr[i], D_801EB8B4);
+                    strcpy(arr[i], D_801EB8B4);
                 } else {
                     __builtin_memcpy(arr[i], D_801E7C00, 3);
                 }
