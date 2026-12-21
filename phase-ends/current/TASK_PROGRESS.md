@@ -33,7 +33,7 @@ Previous digest: logs/T22.progress17.md. Coder logs: logs/T22.c39.md .. T22.c52.
   commit that batch via a coder (`bash tools/commit_task.sh T22.c53 ...` with an explicit path list, ledgers + regenerated docs);
   RED -> save the diff, restore src/include/config to HEAD, re-brief. No logs/T22.c53.md was written: the next coder writes it.
 - j28 (r07) finished after all (rows.tsv 75: engine 26 GTBL, first 25, type 19, member 5). j29 (r08): no rows.tsv: rerun it.
-- c54: dev copy exists (c54/dev/restruct.py) but no logs/T22.c54.md: a new coder re-checks/finishes it from its files.
+- c54 is ALIVE (agent a76b2ca56dea6f950, waiting on its own selftest/probe work); expect logs/T22.c54.md from it. Only if none appears: a new coder re-checks c54/dev/restruct.py.
 
 ## Hypotheses rejected
 - Rung T alone finishes B1: pass 4 typed 0; the remainder is judgment (2,135 sources never judged).
