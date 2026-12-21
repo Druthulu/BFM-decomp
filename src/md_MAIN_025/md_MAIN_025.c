@@ -24,9 +24,9 @@ void func_800CAE5C(Unkstruct_80126B58 *a0) {
 
 
 extern void func_800CAED8(Unkstruct_80126B58 *a0);
-void func_800CAEA0(void *a0) {
+void func_800CAEA0(Unkstruct_80126B58 *a0) {
     func_800CAED8(a0);
-    ((Unkstruct_80126B58 *)a0)->unk197 += 1;
+    a0->unk197 += 1;
 }
 
 

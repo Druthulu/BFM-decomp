@@ -4102,18 +4102,18 @@ extern void func_80030D80(Ent30D80 *arg0, s16 arg1);
 
 void func_80031A98(void)
 {
-    u8 *p;
+    Ent30D80 *p;
     s32 i;
     s32 w;
     u16 h;
 
-    for (p = D_800A4988, i = 0; i < 8; i++, p += 0x54) {
-        if (p[0x4E] != 0) {
-            if (p[0x36] != 0) {
-                w = *(s16 *)((u8 *)D_800C532A + (*(u16 *)(p + 0xE) << 2));
+    for (p = D_800A4988, i = 0; i < 8; i++, p += 1) {
+        if (p->unk4E != 0) {
+            if (p->unk36 != 0) {
+                w = *(s16 *)((u8 *)D_800C532A + (p->unkC.v0.unkC.h.hi << 2));
                 goto chk;
             }
-            h = *(u16 *)(p + 0xE);
+            h = p->unkC.v0.unkC.h.hi;
             if (h & 0x80) {
                 if (D_800A46B0 != 0)
                     func_80030D80((Ent30D80 *)p, 1);
@@ -5608,7 +5608,7 @@ void func_80033398(u32 arg0)
      * inner loop as goto (no strength reduction of s0v) and one shared s4v++
      * (reorg steals it into the default arm's j slot; s3v outranks s4v in greg). */
     u16 s7v;
-    u8 *s5v;
+    Ent30D80 *s5v;
     s32 s4v;
     u32 s6v;
     u8 *fpv;
@@ -5622,11 +5622,11 @@ void func_80033398(u32 arg0)
     s5v = (u8 *)D_800A46E8;
     s4v = 0;
     s6v = arg0 >> 16;
-    fpv = s5v + 0x2A0;
-    s3v = s5v + 6;
+    fpv = (u8 *)s5v + 0x2A0;
+    s3v = (u8 *)s5v + 6;
 
-    for (; s4v < 8; s3v += 0x54, s5v += 0x54) {
-        if ((((Ent30D80 *)s5v)->unk00.u & 0x3F) == 1 &&
+    for (; s4v < 8; s3v += 0x54, s5v += 1) {
+        if ((s5v->unk00.u & 0x3F) == 1 &&
             *(u16 *)(s3v - 2) == (u16)s7v &&
             (s6v == 0 || *(u16 *)s3v == s6v)) {
             s2v = (u8 *)D_800A46E8 + (u32)(u16)s4v * 0x54;

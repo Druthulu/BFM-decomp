@@ -972,12 +972,12 @@ void func_80014168(void *a0, void *a1) {
     ApplyMatrixSV(a0, &local, a1);
 }
 
-void func_800141AC(s32 a0, void *a1)
+void func_800141AC(s32 a0, Blk16_8018A8B8 *a1)
 {
     B16x local;
 
     local = *(B16x *)a1;
-    ApplyMatrixLV(a0, &local, a1);
+    ApplyMatrixLV(a0, &local, (s32)a1);
 }
 
 
