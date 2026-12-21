@@ -1,0 +1,1266 @@
+diff --git a/config/consolidation_ratchet.tsv b/config/consolidation_ratchet.tsv
+index 73d46071eb0..a08ba4ff836 100644
+--- a/config/consolidation_ratchet.tsv
++++ b/config/consolidation_ratchet.tsv
+@@ -4,9 +4,9 @@
+ metric	count	task	note
+ pending_types	0	T8	-
+ casts_C	278017	T8	T21.c19: the 12 ((Sprt24 *)((s32)sp - 4))->f wall sites (src/800.c func_80017B98, ADDRESS-FOLD, ledger row Sprt_80017B98) are not placed by the census: not in this count
+-casts_P	89168	T8	-
+-casts_I	36915	T8	T19: +6 obj-0xA sites T19.c11 4dab4ddf4b hid from the census (casts_C -6, same sites); net 0; T21.c22: +7 scalar views of Unkstruct_800B5CB8 carry sources judged scalar (rows 24 u16 *, 50 u16, 207/208 s16: ((V *)x)->unk0 -> *(T *)x; casts_C -7, same sites)
+-casts_X	10096	T8	T21.c22: +12 indexed views of Unkstruct_800B5CB8 carry sources (rows 77/131/144 u16 * stream ((u16 *)a1)[3..5], row 151 ((DVECTOR *)a1)[1..2]; casts_C -12, same sites)
++casts_P	89130	T8	-
++casts_I	36909	T8	T19: +6 obj-0xA sites T19.c11 4dab4ddf4b hid from the census (casts_C -6, same sites); net 0; T21.c22: +7 scalar views of Unkstruct_800B5CB8 carry sources judged scalar (rows 24 u16 *, 50 u16, 207/208 s16: ((V *)x)->unk0 -> *(T *)x; casts_C -7, same sites)
++casts_X	10095	T8	T21.c22: +12 indexed views of Unkstruct_800B5CB8 carry sources (rows 77/131/144 u16 * stream ((u16 *)a1)[3..5], row 151 ((DVECTOR *)a1)[1..2]; casts_C -12, same sites)
+ casts_M	3721	T8	-
+ casts_untypeable	28300	T8	-
+ decl_param_pending	25	T8	-
+diff --git a/config/ghidra/types/SLUS_007.26.jsonl b/config/ghidra/types/SLUS_007.26.jsonl
+index 03e52079ab0..13f04c7feb6 100644
+--- a/config/ghidra/types/SLUS_007.26.jsonl
++++ b/config/ghidra/types/SLUS_007.26.jsonl
+@@ -605,7 +605,8 @@
+ {"k":"type","kind":"typedef","path":"/bfm/CVecDA34","base":"/bfm/Col4_8017F8BC"}
+ {"k":"type","kind":"typedef","path":"/bfm/CVecX","base":"/bfm/Col4_8017F8BC"}
+ {"k":"type","kind":"typedef","path":"/bfm/CVec_80186E9C","base":"/bfm/Col4_8017F8BC"}
+-{"k":"type","kind":"struct","path":"/bfm/CardSlot","size":8,"packed":false,"fields":[{"off":0,"len":4,"name":"stat","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"val","type":"/bfm/u32","comment":null}]}
++{"k":"type","kind":"struct","path":"/bfm/CardSlot","size":8,"packed":false,"fields":[{"off":0,"len":4,"name":"stat","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"val","type":"/bfm/CardSlot__val","comment":null}]}
++{"k":"type","kind":"union","path":"/bfm/CardSlot__val","size":4,"packed":false,"fields":[{"len":4,"name":"w","type":"/bfm/u32","comment":null},{"len":4,"name":"h","type":"/bfm/u16[2]","comment":null},{"len":4,"name":"b","type":"/bfm/u8[4]","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/CdReq","size":192,"packed":false,"fields":[{"off":0,"len":4,"name":"state","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"unk04","type":"/bfm/s32","comment":null},{"off":8,"len":4,"name":"phase","type":"/bfm/s32","comment":null},{"off":12,"len":4,"name":"unk0C","type":"/bfm/s32","comment":null},{"off":16,"len":4,"name":"unk10","type":"/bfm/s32","comment":null},{"off":20,"len":4,"name":"texIdx","type":"/bfm/s32","comment":null},{"off":24,"len":4,"name":"unk18","type":"/bfm/s32","comment":null},{"off":28,"len":4,"name":"unk1C","type":"/bfm/s32","comment":null},{"off":32,"len":8,"name":"rect","type":"/bfm/XRECT","comment":null},{"off":40,"len":4,"name":"rectp","type":"/bfm/XRECT *","comment":null},{"off":44,"len":4,"name":"count","type":"/bfm/s32","comment":null},{"off":48,"len":4,"name":"busy","type":"/bfm/s32","comment":null},{"off":52,"len":4,"name":"list","type":"/bfm/s32","comment":null},{"off":56,"len":4,"name":"sink","type":"/bfm/s32","comment":null},{"off":60,"len":4,"name":"dest","type":"/bfm/s32","comment":null},{"off":64,"len":24,"name":"unk40","type":"/bfm/s32[6]","comment":null},{"off":88,"len":4,"name":"words","type":"/bfm/s32","comment":null},{"off":92,"len":4,"name":"drain","type":"/bfm/s32","comment":null},{"off":96,"len":8,"name":"unk60","type":"/bfm/s32[2]","comment":null},{"off":104,"len":64,"name":"mask","type":"/bfm/u8[64]","comment":null},{"off":168,"len":1,"name":"flags","type":"/bfm/u8","comment":null},{"off":169,"len":1,"name":"unkA9","type":"/bfm/u8","comment":null},{"off":170,"len":1,"name":"bit","type":"/bfm/u8","comment":null},{"off":171,"len":1,"name":"byteIdx","type":"/bfm/u8","comment":null},{"off":172,"len":12,"name":"unkAC","type":"/bfm/s32[3]","comment":null},{"off":184,"len":4,"name":"size","type":"/bfm/s32","comment":null},{"off":188,"len":4,"name":"posInt","type":"/bfm/s32","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Cell126","size":28,"packed":false,"fields":[{"off":0,"len":4,"name":"vtx","type":"/bfm/u8 *","comment":null},{"off":4,"len":4,"name":"f4","type":"/bfm/u32","comment":null},{"off":8,"len":4,"name":"xx","type":"/bfm/u32","comment":null},{"off":12,"len":4,"name":"yy","type":"/bfm/u32","comment":null},{"off":16,"len":4,"name":"zz","type":"/bfm/u32","comment":null},{"off":20,"len":4,"name":"prim","type":"/bfm/Blk12 *","comment":null},{"off":24,"len":4,"name":"end","type":"/bfm/Blk12 *","comment":null}]}
+ {"k":"type","kind":"typedef","path":"/bfm/Cell59C","base":"/bfm/Cell126"}
+@@ -1537,6 +1538,7 @@
+ {"k":"type","kind":"typedef","path":"/bfm/Rec20_8017DF18_8017DEF0","base":"/bfm/GsOT"}
+ {"k":"type","kind":"typedef","path":"/bfm/Rec20_8017DF18_8017E050","base":"/bfm/GsOT"}
+ {"k":"type","kind":"typedef","path":"/bfm/Rec20_8017DF18_8017E6BC","base":"/bfm/GsOT"}
++{"k":"type","kind":"struct","path":"/bfm/Rec48_8006A69C","size":72,"packed":false,"fields":[{"off":0,"len":4,"name":"unk0","type":"/bfm/u8 *","comment":"0x40-byte blocks of 4-byte entries {u8 vol; u8 flags; s16 val}"},{"off":4,"len":1,"name":"unk4","type":"/bfm/u8","comment":null},{"off":5,"len":3,"name":"pad5","type":"/bfm/u8[3]","comment":null},{"off":8,"len":64,"name":"unk8","type":"/bfm/s32[16]","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Rec8017DB98","size":16,"packed":false,"fields":[{"off":0,"len":2,"name":"tag","type":"/bfm/u16","comment":"0x00"},{"off":2,"len":2,"name":"unk02","type":"/bfm/u16","comment":"0x02"},{"off":4,"len":2,"name":"x","type":"/bfm/u16","comment":"0x04"},{"off":6,"len":2,"name":"y","type":"/bfm/u16","comment":"0x06"},{"off":8,"len":2,"name":"n","type":"/bfm/s16","comment":"0x08"},{"off":10,"len":2,"name":"h","type":"/bfm/u16","comment":"0x0A"},{"off":12,"len":4,"name":"base","type":"/bfm/u16 *","comment":"0x0C"}]}
+ {"k":"type","kind":"typedef","path":"/bfm/Rec801806C8","base":"/bfm/Rec801806C8_s"}
+ {"k":"type","kind":"struct","path":"/bfm/Rec801806C8_s","size":12,"packed":false,"fields":[{"off":0,"len":4,"name":"f0","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"f1","type":"/bfm/s32","comment":null},{"off":8,"len":4,"name":"f2","type":"/bfm/s32","comment":null}]}
+@@ -2187,6 +2189,7 @@
+ {"k":"type","kind":"struct","path":"/bfm/Tbl_801E6CA4","size":12,"packed":false,"fields":[{"off":0,"len":12,"name":"fn","type":"/void *[3]","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/TexInfo_800184F0","size":32,"packed":false,"fields":[{"off":0,"len":2,"name":"unk00","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"unk02","type":"/bfm/u16","comment":null},{"off":4,"len":2,"name":"x","type":"/bfm/u16","comment":null},{"off":6,"len":2,"name":"y","type":"/bfm/u16","comment":null},{"off":8,"len":2,"name":"w","type":"/bfm/u16","comment":null},{"off":10,"len":2,"name":"h","type":"/bfm/u16","comment":null},{"off":12,"len":4,"name":"data","type":"/void *","comment":null},{"off":16,"len":4,"name":"unk10","type":"/bfm/s32","comment":null},{"off":20,"len":4,"name":"unk14","type":"/bfm/s32","comment":null},{"off":24,"len":4,"name":"unk18","type":"/bfm/s32","comment":null},{"off":28,"len":4,"name":"unk1C","type":"/bfm/s32","comment":null}]}
+ {"k":"type","kind":"typedef","path":"/bfm/Thing_80168828","base":"/bfm/Src_800173DC"}
++{"k":"type","kind":"struct","path":"/bfm/Timer_800A64B0","size":12,"packed":false,"fields":[{"off":0,"len":4,"name":"count","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"unk4","type":"/bfm/s32","comment":null},{"off":8,"len":4,"name":"fn","type":"/void *","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/TmdG3","size":24,"packed":false,"fields":[{"off":0,"len":4,"name":"pad0","type":"/bfm/u8[4]","comment":null},{"off":4,"len":4,"name":"rgb0","type":"/bfm/u32","comment":null},{"off":8,"len":4,"name":"rgb1","type":"/bfm/u32","comment":null},{"off":12,"len":4,"name":"rgb2","type":"/bfm/u32","comment":null},{"off":16,"len":2,"name":"n0","type":"/bfm/u16","comment":null},{"off":18,"len":2,"name":"v0","type":"/bfm/u16","comment":null},{"off":20,"len":2,"name":"v1","type":"/bfm/u16","comment":null},{"off":22,"len":2,"name":"v2","type":"/bfm/u16","comment":null}]}
+ {"k":"type","kind":"typedef","path":"/bfm/Tmp80181CD0","base":"/bfm/S8012C658"}
+ {"k":"type","kind":"typedef","path":"/bfm/TmpVec_8017DCE4","base":"/bfm/SVECTOR"}
+@@ -2229,7 +2232,7 @@
+ {"k":"type","kind":"union","path":"/bfm/Unkstruct_8001C9D0__unk80","size":4,"packed":false,"fields":[{"len":4,"name":"sv","type":"/bfm/SVECTOR *","comment":null},{"len":4,"name":"val","type":"/bfm/s32","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Unkstruct_8001E7E0","size":24,"packed":false,"fields":[{"off":0,"len":4,"name":"pad0","type":"/bfm/u8[4]","comment":null},{"off":4,"len":2,"name":"unk4","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"unk6","type":"/bfm/s16","comment":null},{"off":8,"len":2,"name":"unk8","type":"/bfm/s16","comment":null},{"off":10,"len":2,"name":"unkA","type":"/bfm/s16","comment":null},{"off":12,"len":2,"name":"unkC","type":"/bfm/s16","comment":null},{"off":14,"len":1,"name":"unkE","type":"/bfm/u8","comment":null},{"off":15,"len":1,"name":"unkF","type":"/bfm/u8","comment":null},{"off":16,"len":2,"name":"unk10","type":"/bfm/s16","comment":null},{"off":18,"len":2,"name":"unk12","type":"/bfm/s16","comment":null},{"off":20,"len":1,"name":"unk14","type":"/bfm/u8","comment":null},{"off":21,"len":1,"name":"unk15","type":"/bfm/u8","comment":null},{"off":22,"len":1,"name":"unk16","type":"/bfm/u8","comment":null},{"off":23,"len":1,"name":"pad17","type":"/bfm/u8[1]","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Unkstruct_8001FC08","size":16,"packed":false,"fields":[{"off":0,"len":8,"name":"pad0","type":"/bfm/u8[8]","comment":null},{"off":8,"len":4,"name":"unk8","type":"/bfm/s32","comment":null},{"off":12,"len":4,"name":"unkC","type":"/bfm/s32","comment":null}]}
+-{"k":"type","kind":"struct","path":"/bfm/Unkstruct_8002F4E4","size":28,"packed":false,"fields":[{"off":0,"len":2,"name":"unk0","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"unk2","type":"/bfm/s16","comment":null},{"off":4,"len":2,"name":"unk4","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"pad6","type":"/bfm/u8[2]","comment":null},{"off":8,"len":4,"name":"unk8","type":"/void *","comment":null},{"off":12,"len":2,"name":"unkC","type":"/bfm/s16","comment":null},{"off":14,"len":2,"name":"unkE","type":"/bfm/s16","comment":null},{"off":16,"len":4,"name":"unk10","type":"/void *","comment":null},{"off":20,"len":4,"name":"unk14","type":"/bfm/Rec14 * *","comment":null},{"off":24,"len":4,"name":"unk18","type":"/void *","comment":null}]}
++{"k":"type","kind":"struct","path":"/bfm/Unkstruct_8002F4E4","size":28,"packed":false,"fields":[{"off":0,"len":2,"name":"unk0","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"unk2","type":"/bfm/s16","comment":null},{"off":4,"len":2,"name":"unk4","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"pad6","type":"/bfm/u8[2]","comment":null},{"off":8,"len":4,"name":"unk8","type":"/void *","comment":null},{"off":12,"len":2,"name":"unkC","type":"/bfm/s16","comment":null},{"off":14,"len":2,"name":"unkE","type":"/bfm/s16","comment":null},{"off":16,"len":4,"name":"unk10","type":"/void *","comment":null},{"off":20,"len":4,"name":"unk14","type":"/bfm/Rec14 * *","comment":null},{"off":24,"len":4,"name":"unk18","type":"/bfm/Rec12_800_b_2 *","comment":"T22.c53 (j18): was void *; 12-byte records indexed by p[3] (src/800_b_2.c:6444)"}]}
+ {"k":"type","kind":"struct","path":"/bfm/Unkstruct_80034DFC","size":48,"packed":false,"fields":[{"off":0,"len":2,"name":"pad0","type":"/bfm/u8[2]","comment":null},{"off":2,"len":1,"name":"unk2","type":"/bfm/u8","comment":"T20.c15: state bytes of the callback views (absorbed 80035270/800359B0)"},{"off":3,"len":1,"name":"unk3","type":"/bfm/u8","comment":null},{"off":4,"len":2,"name":"pad4","type":"/bfm/u8[2]","comment":null},{"off":6,"len":1,"name":"unk6","type":"/bfm/u8","comment":null},{"off":7,"len":1,"name":"unk7","type":"/bfm/u8","comment":null},{"off":8,"len":4,"name":"unk8","type":"/bfm/s32","comment":null},{"off":12,"len":4,"name":"unkC","type":"/bfm/s32","comment":null},{"off":16,"len":4,"name":"unk10","type":"/bfm/s32","comment":null},{"off":20,"len":4,"name":"unk14","type":"/bfm/s32","comment":null},{"off":24,"len":4,"name":"unk18","type":"/bfm/s32","comment":null},{"off":28,"len":4,"name":"unk1C","type":"/bfm/s32","comment":null},{"off":32,"len":4,"name":"unk20","type":"/bfm/s32","comment":null},{"off":36,"len":4,"name":"unk24","type":"/bfm/s32","comment":null},{"off":40,"len":4,"name":"unk28","type":"/bfm/s32","comment":null},{"off":44,"len":4,"name":"unk2C","type":"/bfm/s32","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Unkstruct_80037F3C","size":96,"packed":false,"fields":[{"off":0,"len":2,"name":"unk0","type":"/bfm/s16","comment":null},{"off":2,"len":2,"name":"unk2","type":"/bfm/s16","comment":null},{"off":4,"len":2,"name":"unk4","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"unk6","type":"/bfm/s16","comment":null},{"off":8,"len":2,"name":"unk8","type":"/bfm/s16","comment":null},{"off":10,"len":6,"name":"padA","type":"/bfm/u8[6]","comment":null},{"off":16,"len":64,"name":"attr","type":"/bfm/Unkstruct_80039308_3","comment":"was u32 unk14 at +0x14 = attr.unk4"},{"off":80,"len":4,"name":"unk50","type":"/bfm/u32","comment":null},{"off":84,"len":4,"name":"unk54","type":"/bfm/s32","comment":null},{"off":88,"len":8,"name":"pad58","type":"/bfm/u8[8]","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Unkstruct_80039308_3","size":64,"packed":false,"fields":[{"off":0,"len":4,"name":"pad0","type":"/bfm/u8[4]","comment":null},{"off":4,"len":4,"name":"unk4","type":"/bfm/s32","comment":null},{"off":8,"len":2,"name":"unk8","type":"/bfm/s16","comment":null},{"off":10,"len":2,"name":"unkA","type":"/bfm/s16","comment":null},{"off":12,"len":8,"name":"padC","type":"/bfm/u8[8]","comment":null},{"off":20,"len":2,"name":"unk14","type":"/bfm/s16","comment":null},{"off":22,"len":6,"name":"pad16","type":"/bfm/u8[6]","comment":null},{"off":28,"len":4,"name":"unk1C","type":"/bfm/s32","comment":null},{"off":32,"len":26,"name":"pad20","type":"/bfm/u8[26]","comment":null},{"off":58,"len":2,"name":"unk3A","type":"/bfm/u16","comment":null},{"off":60,"len":2,"name":"unk3C","type":"/bfm/u16","comment":null},{"off":62,"len":2,"name":"pad3E","type":"/bfm/u8[2]","comment":null}]}
+diff --git a/config/ghidra/types/aug31_USA_DEMO.EXE.jsonl b/config/ghidra/types/aug31_USA_DEMO.EXE.jsonl
+index 004eea63fbf..1a8fe88470f 100644
+--- a/config/ghidra/types/aug31_USA_DEMO.EXE.jsonl
++++ b/config/ghidra/types/aug31_USA_DEMO.EXE.jsonl
+@@ -24,7 +24,8 @@
+ {"k":"type","kind":"typedef","path":"/bfm/CVEC","base":"/bfm/Col4_8017F8BC"}
+ {"k":"type","kind":"struct","path":"/bfm/CVECTOR","size":4,"packed":false,"fields":[{"off":0,"len":1,"name":"r","type":"/bfm/u8","comment":null},{"off":1,"len":1,"name":"g","type":"/bfm/u8","comment":null},{"off":2,"len":1,"name":"b","type":"/bfm/u8","comment":null},{"off":3,"len":1,"name":"cd","type":"/bfm/u8","comment":null}]}
+ {"k":"type","kind":"typedef","path":"/bfm/CVecDA34","base":"/bfm/Col4_8017F8BC"}
+-{"k":"type","kind":"struct","path":"/bfm/CardSlot","size":8,"packed":false,"fields":[{"off":0,"len":4,"name":"stat","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"val","type":"/bfm/u32","comment":null}]}
++{"k":"type","kind":"struct","path":"/bfm/CardSlot","size":8,"packed":false,"fields":[{"off":0,"len":4,"name":"stat","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"val","type":"/bfm/CardSlot__val","comment":null}]}
++{"k":"type","kind":"union","path":"/bfm/CardSlot__val","size":4,"packed":false,"fields":[{"len":4,"name":"w","type":"/bfm/u32","comment":null},{"len":4,"name":"h","type":"/bfm/u16[2]","comment":null},{"len":4,"name":"b","type":"/bfm/u8[4]","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/CdReq","size":192,"packed":false,"fields":[{"off":0,"len":4,"name":"state","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"unk04","type":"/bfm/s32","comment":null},{"off":8,"len":4,"name":"phase","type":"/bfm/s32","comment":null},{"off":12,"len":4,"name":"unk0C","type":"/bfm/s32","comment":null},{"off":16,"len":4,"name":"unk10","type":"/bfm/s32","comment":null},{"off":20,"len":4,"name":"texIdx","type":"/bfm/s32","comment":null},{"off":24,"len":4,"name":"unk18","type":"/bfm/s32","comment":null},{"off":28,"len":4,"name":"unk1C","type":"/bfm/s32","comment":null},{"off":32,"len":8,"name":"rect","type":"/bfm/XRECT","comment":null},{"off":40,"len":4,"name":"rectp","type":"/bfm/XRECT *","comment":null},{"off":44,"len":4,"name":"count","type":"/bfm/s32","comment":null},{"off":48,"len":4,"name":"busy","type":"/bfm/s32","comment":null},{"off":52,"len":4,"name":"list","type":"/bfm/s32","comment":null},{"off":56,"len":4,"name":"sink","type":"/bfm/s32","comment":null},{"off":60,"len":4,"name":"dest","type":"/bfm/s32","comment":null},{"off":64,"len":24,"name":"unk40","type":"/bfm/s32[6]","comment":null},{"off":88,"len":4,"name":"words","type":"/bfm/s32","comment":null},{"off":92,"len":4,"name":"drain","type":"/bfm/s32","comment":null},{"off":96,"len":8,"name":"unk60","type":"/bfm/s32[2]","comment":null},{"off":104,"len":64,"name":"mask","type":"/bfm/u8[64]","comment":null},{"off":168,"len":1,"name":"flags","type":"/bfm/u8","comment":null},{"off":169,"len":1,"name":"unkA9","type":"/bfm/u8","comment":null},{"off":170,"len":1,"name":"bit","type":"/bfm/u8","comment":null},{"off":171,"len":1,"name":"byteIdx","type":"/bfm/u8","comment":null},{"off":172,"len":12,"name":"unkAC","type":"/bfm/s32[3]","comment":null},{"off":184,"len":4,"name":"size","type":"/bfm/s32","comment":null},{"off":188,"len":4,"name":"posInt","type":"/bfm/s32","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Cmd388C","size":20,"packed":false,"fields":[{"off":0,"len":2,"name":"unk00","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"unk02","type":"/bfm/u16","comment":null},{"off":4,"len":2,"name":"unk04","type":"/bfm/u16","comment":null},{"off":6,"len":2,"name":"unk06","type":"/bfm/u16","comment":null},{"off":8,"len":1,"name":"unk08","type":"/bfm/u8","comment":null},{"off":9,"len":1,"name":"unk09","type":"/bfm/u8","comment":null},{"off":10,"len":1,"name":"unk0A","type":"/bfm/u8","comment":null},{"off":11,"len":1,"name":"unk0B","type":"/bfm/u8","comment":null},{"off":12,"len":1,"name":"unk0C","type":"/bfm/u8","comment":null},{"off":13,"len":1,"name":"unk0D","type":"/bfm/u8","comment":null},{"off":14,"len":2,"name":"pad0E","type":"/bfm/u8[2]","comment":null},{"off":16,"len":4,"name":"unk10","type":"/bfm/s32","comment":null}]}
+ {"k":"type","kind":"typedef","path":"/bfm/Col4_8017F8BC","base":"/bfm/CVECTOR"}
+@@ -284,6 +285,7 @@
+ {"k":"type","kind":"struct","path":"/bfm/Ramp388C","size":8,"packed":false,"fields":[{"off":0,"len":2,"name":"cur","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"step","type":"/bfm/u16","comment":null},{"off":4,"len":2,"name":"tgt","type":"/bfm/u16","comment":null},{"off":6,"len":1,"name":"act","type":"/bfm/u8","comment":null},{"off":7,"len":1,"name":"pad07","type":"/bfm/u8","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Rec12_800_b_2","size":12,"packed":false,"fields":[{"off":0,"len":4,"name":"unk00","type":"/bfm/s32","comment":null},{"off":4,"len":2,"name":"unk04","type":"/bfm/u16","comment":null},{"off":6,"len":2,"name":"unk06","type":"/bfm/u16","comment":null},{"off":8,"len":1,"name":"unk08","type":"/bfm/u8","comment":null},{"off":9,"len":3,"name":"pad09","type":"/bfm/u8[3]","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Rec14","size":20,"packed":false,"fields":[{"off":0,"len":2,"name":"unk00","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"unk02","type":"/bfm/u16","comment":null},{"off":4,"len":2,"name":"unk04","type":"/bfm/u16","comment":"T21.c15: u32 unk04/unk08 split to the Rec32A74 view's widths (no u32 reader)"},{"off":6,"len":1,"name":"unk06","type":"/bfm/u8","comment":null},{"off":7,"len":1,"name":"unk07","type":"/bfm/u8","comment":null},{"off":8,"len":1,"name":"unk08","type":"/bfm/u8","comment":null},{"off":9,"len":1,"name":"unk09","type":"/bfm/u8","comment":null},{"off":10,"len":1,"name":"unk0A","type":"/bfm/u8","comment":null},{"off":11,"len":1,"name":"unk0B","type":"/bfm/u8","comment":null},{"off":12,"len":2,"name":"unk0C","type":"/bfm/u16","comment":null},{"off":14,"len":2,"name":"unk0E","type":"/bfm/u16","comment":null},{"off":16,"len":4,"name":"unk10","type":"/bfm/u32","comment":null}]}
++{"k":"type","kind":"struct","path":"/bfm/Rec48_8006A69C","size":72,"packed":false,"fields":[{"off":0,"len":4,"name":"unk0","type":"/bfm/u8 *","comment":"0x40-byte blocks of 4-byte entries {u8 vol; u8 flags; s16 val}"},{"off":4,"len":1,"name":"unk4","type":"/bfm/u8","comment":null},{"off":5,"len":3,"name":"pad5","type":"/bfm/u8[3]","comment":null},{"off":8,"len":64,"name":"unk8","type":"/bfm/s32[16]","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/RecDA34","size":12,"packed":false,"fields":[{"off":0,"len":4,"name":"unk0","type":"/bfm/RecDA34__unk0","comment":null},{"off":4,"len":4,"name":"unk4","type":"/bfm/RecDA34__unk4","comment":null},{"off":8,"len":4,"name":"unk8","type":"/bfm/RecDA34__unk8","comment":null}]}
+ {"k":"type","kind":"union","path":"/bfm/RecDA34__unk0","size":4,"packed":false,"fields":[{"len":4,"name":"v0","type":"/bfm/RecDA34__unk0__v0","comment":null},{"len":4,"name":"v1","type":"/bfm/RecDA34__unk0__v1","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/RecDA34__unk0__v0","size":4,"packed":false,"fields":[{"off":0,"len":4,"name":"unk0","type":"/bfm/RecDA34__unk0__v0__unk0","comment":null}]}
+@@ -507,6 +509,7 @@
+ {"k":"type","kind":"struct","path":"/bfm/StructA4E88","size":8,"packed":false,"fields":[{"off":0,"len":2,"name":"unk00","type":"/bfm/s16","comment":null},{"off":2,"len":4,"name":"pad02","type":"/bfm/u8[4]","comment":null},{"off":6,"len":2,"name":"unk06","type":"/bfm/u16","comment":null}]}
+ {"k":"type","kind":"typedef","path":"/bfm/T16","base":"/bfm/Entry_D_801949C8"}
+ {"k":"type","kind":"struct","path":"/bfm/TexInfo_800184F0","size":32,"packed":false,"fields":[{"off":0,"len":2,"name":"unk00","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"unk02","type":"/bfm/u16","comment":null},{"off":4,"len":2,"name":"x","type":"/bfm/u16","comment":null},{"off":6,"len":2,"name":"y","type":"/bfm/u16","comment":null},{"off":8,"len":2,"name":"w","type":"/bfm/u16","comment":null},{"off":10,"len":2,"name":"h","type":"/bfm/u16","comment":null},{"off":12,"len":4,"name":"data","type":"/void *","comment":null},{"off":16,"len":4,"name":"unk10","type":"/bfm/s32","comment":null},{"off":20,"len":4,"name":"unk14","type":"/bfm/s32","comment":null},{"off":24,"len":4,"name":"unk18","type":"/bfm/s32","comment":null},{"off":28,"len":4,"name":"unk1C","type":"/bfm/s32","comment":null}]}
++{"k":"type","kind":"struct","path":"/bfm/Timer_800A64B0","size":12,"packed":false,"fields":[{"off":0,"len":4,"name":"count","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"unk4","type":"/bfm/s32","comment":null},{"off":8,"len":4,"name":"fn","type":"/void *","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/TmdG3","size":24,"packed":false,"fields":[{"off":0,"len":4,"name":"pad0","type":"/bfm/u8[4]","comment":null},{"off":4,"len":4,"name":"rgb0","type":"/bfm/u32","comment":null},{"off":8,"len":4,"name":"rgb1","type":"/bfm/u32","comment":null},{"off":12,"len":4,"name":"rgb2","type":"/bfm/u32","comment":null},{"off":16,"len":2,"name":"n0","type":"/bfm/u16","comment":null},{"off":18,"len":2,"name":"v0","type":"/bfm/u16","comment":null},{"off":20,"len":2,"name":"v1","type":"/bfm/u16","comment":null},{"off":22,"len":2,"name":"v2","type":"/bfm/u16","comment":null}]}
+ {"k":"type","kind":"union","path":"/bfm/UV16D78","size":4,"packed":false,"fields":[{"len":4,"name":"w","type":"/bfm/u32","comment":null},{"len":4,"name":"h","type":"/bfm/u16[2]","comment":null}]}
+ {"k":"type","kind":"typedef","path":"/bfm/UV16F18","base":"/bfm/UV16D78"}
+@@ -522,7 +525,7 @@
+ {"k":"type","kind":"union","path":"/bfm/Unkstruct_8001C9D0__unk80","size":4,"packed":false,"fields":[{"len":4,"name":"sv","type":"/bfm/SVECTOR *","comment":null},{"len":4,"name":"val","type":"/bfm/s32","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Unkstruct_8001E7E0","size":24,"packed":false,"fields":[{"off":0,"len":4,"name":"pad0","type":"/bfm/u8[4]","comment":null},{"off":4,"len":2,"name":"unk4","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"unk6","type":"/bfm/s16","comment":null},{"off":8,"len":2,"name":"unk8","type":"/bfm/s16","comment":null},{"off":10,"len":2,"name":"unkA","type":"/bfm/s16","comment":null},{"off":12,"len":2,"name":"unkC","type":"/bfm/s16","comment":null},{"off":14,"len":1,"name":"unkE","type":"/bfm/u8","comment":null},{"off":15,"len":1,"name":"unkF","type":"/bfm/u8","comment":null},{"off":16,"len":2,"name":"unk10","type":"/bfm/s16","comment":null},{"off":18,"len":2,"name":"unk12","type":"/bfm/s16","comment":null},{"off":20,"len":1,"name":"unk14","type":"/bfm/u8","comment":null},{"off":21,"len":1,"name":"unk15","type":"/bfm/u8","comment":null},{"off":22,"len":1,"name":"unk16","type":"/bfm/u8","comment":null},{"off":23,"len":1,"name":"pad17","type":"/bfm/u8[1]","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Unkstruct_8001FC08","size":16,"packed":false,"fields":[{"off":0,"len":8,"name":"pad0","type":"/bfm/u8[8]","comment":null},{"off":8,"len":4,"name":"unk8","type":"/bfm/s32","comment":null},{"off":12,"len":4,"name":"unkC","type":"/bfm/s32","comment":null}]}
+-{"k":"type","kind":"struct","path":"/bfm/Unkstruct_8002F4E4","size":28,"packed":false,"fields":[{"off":0,"len":2,"name":"unk0","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"unk2","type":"/bfm/s16","comment":null},{"off":4,"len":2,"name":"unk4","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"pad6","type":"/bfm/u8[2]","comment":null},{"off":8,"len":4,"name":"unk8","type":"/void *","comment":null},{"off":12,"len":2,"name":"unkC","type":"/bfm/s16","comment":null},{"off":14,"len":2,"name":"unkE","type":"/bfm/s16","comment":null},{"off":16,"len":4,"name":"unk10","type":"/void *","comment":null},{"off":20,"len":4,"name":"unk14","type":"/bfm/Rec14 * *","comment":null},{"off":24,"len":4,"name":"unk18","type":"/void *","comment":null}]}
++{"k":"type","kind":"struct","path":"/bfm/Unkstruct_8002F4E4","size":28,"packed":false,"fields":[{"off":0,"len":2,"name":"unk0","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"unk2","type":"/bfm/s16","comment":null},{"off":4,"len":2,"name":"unk4","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"pad6","type":"/bfm/u8[2]","comment":null},{"off":8,"len":4,"name":"unk8","type":"/void *","comment":null},{"off":12,"len":2,"name":"unkC","type":"/bfm/s16","comment":null},{"off":14,"len":2,"name":"unkE","type":"/bfm/s16","comment":null},{"off":16,"len":4,"name":"unk10","type":"/void *","comment":null},{"off":20,"len":4,"name":"unk14","type":"/bfm/Rec14 * *","comment":null},{"off":24,"len":4,"name":"unk18","type":"/bfm/Rec12_800_b_2 *","comment":"T22.c53 (j18): was void *; 12-byte records indexed by p[3] (src/800_b_2.c:6444)"}]}
+ {"k":"type","kind":"struct","path":"/bfm/Unkstruct_80034DFC","size":48,"packed":false,"fields":[{"off":0,"len":2,"name":"pad0","type":"/bfm/u8[2]","comment":null},{"off":2,"len":1,"name":"unk2","type":"/bfm/u8","comment":"T20.c15: state bytes of the callback views (absorbed 80035270/800359B0)"},{"off":3,"len":1,"name":"unk3","type":"/bfm/u8","comment":null},{"off":4,"len":2,"name":"pad4","type":"/bfm/u8[2]","comment":null},{"off":6,"len":1,"name":"unk6","type":"/bfm/u8","comment":null},{"off":7,"len":1,"name":"unk7","type":"/bfm/u8","comment":null},{"off":8,"len":4,"name":"unk8","type":"/bfm/s32","comment":null},{"off":12,"len":4,"name":"unkC","type":"/bfm/s32","comment":null},{"off":16,"len":4,"name":"unk10","type":"/bfm/s32","comment":null},{"off":20,"len":4,"name":"unk14","type":"/bfm/s32","comment":null},{"off":24,"len":4,"name":"unk18","type":"/bfm/s32","comment":null},{"off":28,"len":4,"name":"unk1C","type":"/bfm/s32","comment":null},{"off":32,"len":4,"name":"unk20","type":"/bfm/s32","comment":null},{"off":36,"len":4,"name":"unk24","type":"/bfm/s32","comment":null},{"off":40,"len":4,"name":"unk28","type":"/bfm/s32","comment":null},{"off":44,"len":4,"name":"unk2C","type":"/bfm/s32","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Unkstruct_80037F3C","size":96,"packed":false,"fields":[{"off":0,"len":2,"name":"unk0","type":"/bfm/s16","comment":null},{"off":2,"len":2,"name":"unk2","type":"/bfm/s16","comment":null},{"off":4,"len":2,"name":"unk4","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"unk6","type":"/bfm/s16","comment":null},{"off":8,"len":2,"name":"unk8","type":"/bfm/s16","comment":null},{"off":10,"len":6,"name":"padA","type":"/bfm/u8[6]","comment":null},{"off":16,"len":64,"name":"attr","type":"/bfm/Unkstruct_80039308_3","comment":"was u32 unk14 at +0x14 = attr.unk4"},{"off":80,"len":4,"name":"unk50","type":"/bfm/u32","comment":null},{"off":84,"len":4,"name":"unk54","type":"/bfm/s32","comment":null},{"off":88,"len":8,"name":"pad58","type":"/bfm/u8[8]","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Unkstruct_80039308_3","size":64,"packed":false,"fields":[{"off":0,"len":4,"name":"pad0","type":"/bfm/u8[4]","comment":null},{"off":4,"len":4,"name":"unk4","type":"/bfm/s32","comment":null},{"off":8,"len":2,"name":"unk8","type":"/bfm/s16","comment":null},{"off":10,"len":2,"name":"unkA","type":"/bfm/s16","comment":null},{"off":12,"len":8,"name":"padC","type":"/bfm/u8[8]","comment":null},{"off":20,"len":2,"name":"unk14","type":"/bfm/s16","comment":null},{"off":22,"len":6,"name":"pad16","type":"/bfm/u8[6]","comment":null},{"off":28,"len":4,"name":"unk1C","type":"/bfm/s32","comment":null},{"off":32,"len":26,"name":"pad20","type":"/bfm/u8[26]","comment":null},{"off":58,"len":2,"name":"unk3A","type":"/bfm/u16","comment":null},{"off":60,"len":2,"name":"unk3C","type":"/bfm/u16","comment":null},{"off":62,"len":2,"name":"pad3E","type":"/bfm/u8[2]","comment":null}]}
+diff --git a/config/ghidra/types/resident.jsonl b/config/ghidra/types/resident.jsonl
+index f1505229ac5..9162d2438a8 100644
+--- a/config/ghidra/types/resident.jsonl
++++ b/config/ghidra/types/resident.jsonl
+@@ -62,6 +62,7 @@
+ {"k":"type","kind":"typedef","path":"/bfm/Pos800D20C0","base":"/bfm/Vec3s"}
+ {"k":"type","kind":"union","path":"/bfm/PrimTag","size":4,"packed":false,"fields":[{"len":4,"name":"w","type":"/bfm/u32","comment":null},{"len":4,"name":"b","type":"/bfm/PrimTag__b","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/PrimTag__b","size":4,"packed":false,"fields":[{"off":0,"len":3,"name":"addr","type":"/uint","comment":null,"bits":24,"bitoff":0},{"off":3,"len":1,"name":"len","type":"/uint","comment":null,"bits":8,"bitoff":0}]}
++{"k":"type","kind":"struct","path":"/bfm/Rec12_800_b_2","size":12,"packed":false,"fields":[{"off":0,"len":4,"name":"unk00","type":"/bfm/s32","comment":null},{"off":4,"len":2,"name":"unk04","type":"/bfm/u16","comment":null},{"off":6,"len":2,"name":"unk06","type":"/bfm/u16","comment":null},{"off":8,"len":1,"name":"unk08","type":"/bfm/u8","comment":null},{"off":9,"len":3,"name":"pad09","type":"/bfm/u8[3]","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Rec14","size":20,"packed":false,"fields":[{"off":0,"len":2,"name":"unk00","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"unk02","type":"/bfm/u16","comment":null},{"off":4,"len":2,"name":"unk04","type":"/bfm/u16","comment":"T21.c15: u32 unk04/unk08 split to the Rec32A74 view's widths (no u32 reader)"},{"off":6,"len":1,"name":"unk06","type":"/bfm/u8","comment":null},{"off":7,"len":1,"name":"unk07","type":"/bfm/u8","comment":null},{"off":8,"len":1,"name":"unk08","type":"/bfm/u8","comment":null},{"off":9,"len":1,"name":"unk09","type":"/bfm/u8","comment":null},{"off":10,"len":1,"name":"unk0A","type":"/bfm/u8","comment":null},{"off":11,"len":1,"name":"unk0B","type":"/bfm/u8","comment":null},{"off":12,"len":2,"name":"unk0C","type":"/bfm/u16","comment":null},{"off":14,"len":2,"name":"unk0E","type":"/bfm/u16","comment":null},{"off":16,"len":4,"name":"unk10","type":"/bfm/u32","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Rec_800","size":16,"packed":false,"fields":[{"off":0,"len":2,"name":"flag","type":"/bfm/s16","comment":null},{"off":2,"len":2,"name":"pad02","type":"/bfm/s16","comment":null},{"off":4,"len":4,"name":"unk4","type":"/bfm/Rec_800__unk4","comment":"T21.c18: id stored by the allocators, read as the item list (DispSlot_800184F0 fold)"},{"off":8,"len":2,"name":"x","type":"/bfm/u16","comment":null},{"off":10,"len":2,"name":"y","type":"/bfm/u16","comment":null},{"off":12,"len":1,"name":"c","type":"/bfm/u8","comment":null},{"off":13,"len":1,"name":"d","type":"/bfm/u8","comment":null},{"off":14,"len":2,"name":"pad0E","type":"/bfm/u16","comment":null}]}
+ {"k":"type","kind":"union","path":"/bfm/Rec_800__unk4","size":4,"packed":false,"fields":[{"len":4,"name":"id","type":"/bfm/s32","comment":null},{"len":4,"name":"list","type":"/bfm/DispItem_800184F0 *","comment":null}]}
+@@ -129,7 +130,7 @@
+ {"k":"type","kind":"union","path":"/bfm/Unkstruct_8001C9D0__unk74","size":4,"packed":false,"fields":[{"len":4,"name":"val","type":"/bfm/s32","comment":null},{"len":4,"name":"w","type":"/bfm/Unkstruct_8001C9D0__unk74__w","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Unkstruct_8001C9D0__unk74__w","size":4,"packed":false,"fields":[{"off":0,"len":2,"name":"pad0","type":"/bfm/u8[2]","comment":null},{"off":2,"len":2,"name":"unk76","type":"/bfm/s16","comment":null}]}
+ {"k":"type","kind":"union","path":"/bfm/Unkstruct_8001C9D0__unk80","size":4,"packed":false,"fields":[{"len":4,"name":"sv","type":"/bfm/SVECTOR *","comment":null},{"len":4,"name":"val","type":"/bfm/s32","comment":null}]}
+-{"k":"type","kind":"struct","path":"/bfm/Unkstruct_8002F4E4","size":28,"packed":false,"fields":[{"off":0,"len":2,"name":"unk0","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"unk2","type":"/bfm/s16","comment":null},{"off":4,"len":2,"name":"unk4","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"pad6","type":"/bfm/u8[2]","comment":null},{"off":8,"len":4,"name":"unk8","type":"/void *","comment":null},{"off":12,"len":2,"name":"unkC","type":"/bfm/s16","comment":null},{"off":14,"len":2,"name":"unkE","type":"/bfm/s16","comment":null},{"off":16,"len":4,"name":"unk10","type":"/void *","comment":null},{"off":20,"len":4,"name":"unk14","type":"/bfm/Rec14 * *","comment":null},{"off":24,"len":4,"name":"unk18","type":"/void *","comment":null}]}
++{"k":"type","kind":"struct","path":"/bfm/Unkstruct_8002F4E4","size":28,"packed":false,"fields":[{"off":0,"len":2,"name":"unk0","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"unk2","type":"/bfm/s16","comment":null},{"off":4,"len":2,"name":"unk4","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"pad6","type":"/bfm/u8[2]","comment":null},{"off":8,"len":4,"name":"unk8","type":"/void *","comment":null},{"off":12,"len":2,"name":"unkC","type":"/bfm/s16","comment":null},{"off":14,"len":2,"name":"unkE","type":"/bfm/s16","comment":null},{"off":16,"len":4,"name":"unk10","type":"/void *","comment":null},{"off":20,"len":4,"name":"unk14","type":"/bfm/Rec14 * *","comment":null},{"off":24,"len":4,"name":"unk18","type":"/bfm/Rec12_800_b_2 *","comment":"T22.c53 (j18): was void *; 12-byte records indexed by p[3] (src/800_b_2.c:6444)"}]}
+ {"k":"type","kind":"struct","path":"/bfm/Unkstruct_80078E78","size":152,"packed":false,"fields":[{"off":0,"len":4,"name":"unk0","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"unk4","type":"/bfm/Unkstruct_80078E78__unk4","comment":null},{"off":8,"len":4,"name":"unk8","type":"/bfm/Unkstruct_80078E78__unk8","comment":null},{"off":12,"len":4,"name":"unkC","type":"/bfm/Unkstruct_80078E78__unkC","comment":null},{"off":16,"len":4,"name":"unk10","type":"/bfm/Unkstruct_80078E78__unk10","comment":null},{"off":20,"len":4,"name":"gold","type":"/bfm/Unkstruct_80078E78__gold","comment":null},{"off":24,"len":4,"name":"unk18","type":"/bfm/Unkstruct_80078E78__unk18","comment":null},{"off":28,"len":4,"name":"unk1C","type":"/bfm/Unkstruct_80078E78__unk1C","comment":null},{"off":32,"len":4,"name":"unk20","type":"/bfm/Unkstruct_80078E78__unk20","comment":null},{"off":36,"len":4,"name":"unk24","type":"/bfm/Unkstruct_80078E78__unk24","comment":null},{"off":40,"len":4,"name":"unk28","type":"/bfm/Unkstruct_80078E78__unk28","comment":null},{"off":44,"len":4,"name":"unk2C","type":"/bfm/Unkstruct_80078E78__unk2C","comment":null},{"off":48,"len":4,"name":"unk30","type":"/bfm/Unkstruct_80078E78__unk30","comment":null},{"off":52,"len":2,"name":"dayCounter","type":"/bfm/Unkstruct_80078E78__dayCounter","comment":null},{"off":54,"len":1,"name":"unk36","type":"/bfm/u8","comment":null},{"off":55,"len":1,"name":"unk37","type":"/bfm/u8","comment":null},{"off":56,"len":2,"name":"unk38","type":"/bfm/Unkstruct_80078E78__unk38","comment":null},{"off":58,"len":2,"name":"hp_max","type":"/bfm/Unkstruct_80078E78__hp_max","comment":null},{"off":60,"len":2,"name":"hp_current","type":"/bfm/Unkstruct_80078E78__hp_current","comment":null},{"off":62,"len":2,"name":"bp_max","type":"/bfm/Unkstruct_80078E78__bp_max","comment":null},{"off":64,"len":2,"name":"bp_current","type":"/bfm/Unkstruct_80078E78__bp_current","comment":null},{"off":66,"len":1,"name":"dayOfWeek","type":"/bfm/u8","comment":null},{"off":67,"len":1,"name":"unk43","type":"/bfm/u8","comment":null},{"off":68,"len":1,"name":"unk44","type":"/bfm/u8","comment":null},{"off":69,"len":1,"name":"unk45","type":"/bfm/u8","comment":null},{"off":70,"len":1,"name":"unk46","type":"/bfm/u8","comment":null},{"off":71,"len":1,"name":"unk47","type":"/bfm/u8","comment":null},{"off":72,"len":1,"name":"unk48","type":"/bfm/u8","comment":null},{"off":73,"len":1,"name":"unk49","type":"/bfm/u8","comment":null},{"off":74,"len":1,"name":"unk4A","type":"/bfm/u8","comment":null},{"off":75,"len":1,"name":"unk4B","type":"/bfm/u8","comment":null},{"off":76,"len":1,"name":"unk4C","type":"/bfm/Unkstruct_80078E78__unk4C","comment":null},{"off":77,"len":1,"name":"unk4D","type":"/bfm/u8","comment":null},{"off":78,"len":1,"name":"unk4E","type":"/bfm/s8","comment":null},{"off":79,"len":1,"name":"pad4F","type":"/bfm/u8[1]","comment":null},{"off":80,"len":4,"name":"unk50","type":"/bfm/Unkstruct_80078E78__unk50","comment":null},{"off":84,"len":4,"name":"unk54","type":"/bfm/Unkstruct_80078E78__unk54","comment":null},{"off":88,"len":4,"name":"unk58","type":"/bfm/Unkstruct_80078E78__unk58","comment":null},{"off":92,"len":4,"name":"unk5C","type":"/bfm/Unkstruct_80078E78__unk5C","comment":null},{"off":96,"len":4,"name":"unk60","type":"/bfm/Unkstruct_80078E78__unk60","comment":null},{"off":100,"len":4,"name":"unk64","type":"/bfm/Unkstruct_80078E78__unk64","comment":null},{"off":104,"len":1,"name":"unk68","type":"/bfm/u8","comment":null},{"off":105,"len":3,"name":"pad69","type":"/bfm/u8[3]","comment":null},{"off":108,"len":4,"name":"unk6C","type":"/bfm/Unkstruct_80078E78__unk6C","comment":null},{"off":112,"len":4,"name":"unk70","type":"/bfm/Unkstruct_80078E78__unk70","comment":null},{"off":116,"len":4,"name":"unk74","type":"/bfm/Unkstruct_80078E78__unk74","comment":null},{"off":120,"len":4,"name":"unk78","type":"/bfm/Unkstruct_80078E78__unk78","comment":null},{"off":124,"len":4,"name":"unk7C","type":"/bfm/Unkstruct_80078E78__unk7C","comment":null},{"off":128,"len":4,"name":"unk80","type":"/bfm/Unkstruct_80078E78__unk80","comment":null},{"off":132,"len":4,"name":"unk84","type":"/bfm/Unkstruct_80078E78__unk84","comment":null},{"off":136,"len":4,"name":"unk88","type":"/bfm/Unkstruct_80078E78__unk88","comment":null},{"off":140,"len":4,"name":"unk8C","type":"/bfm/Unkstruct_80078E78__unk8C","comment":null},{"off":144,"len":4,"name":"posX","type":"/bfm/Unkstruct_80078E78__posX","comment":null},{"off":148,"len":4,"name":"posZ","type":"/bfm/Unkstruct_80078E78__posZ","comment":null}]}
+ {"k":"type","kind":"union","path":"/bfm/Unkstruct_80078E78__bp_current","size":2,"packed":false,"fields":[{"len":2,"name":"s","type":"/bfm/s16","comment":null},{"len":2,"name":"u","type":"/bfm/u16","comment":null}]}
+ {"k":"type","kind":"union","path":"/bfm/Unkstruct_80078E78__bp_max","size":2,"packed":false,"fields":[{"len":2,"name":"u","type":"/bfm/u16","comment":null},{"len":2,"name":"s","type":"/bfm/s16","comment":null}]}
+diff --git a/config/ghidra/types/sep8_SLUS_007.26.jsonl b/config/ghidra/types/sep8_SLUS_007.26.jsonl
+index 004eea63fbf..1a8fe88470f 100644
+--- a/config/ghidra/types/sep8_SLUS_007.26.jsonl
++++ b/config/ghidra/types/sep8_SLUS_007.26.jsonl
+@@ -24,7 +24,8 @@
+ {"k":"type","kind":"typedef","path":"/bfm/CVEC","base":"/bfm/Col4_8017F8BC"}
+ {"k":"type","kind":"struct","path":"/bfm/CVECTOR","size":4,"packed":false,"fields":[{"off":0,"len":1,"name":"r","type":"/bfm/u8","comment":null},{"off":1,"len":1,"name":"g","type":"/bfm/u8","comment":null},{"off":2,"len":1,"name":"b","type":"/bfm/u8","comment":null},{"off":3,"len":1,"name":"cd","type":"/bfm/u8","comment":null}]}
+ {"k":"type","kind":"typedef","path":"/bfm/CVecDA34","base":"/bfm/Col4_8017F8BC"}
+-{"k":"type","kind":"struct","path":"/bfm/CardSlot","size":8,"packed":false,"fields":[{"off":0,"len":4,"name":"stat","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"val","type":"/bfm/u32","comment":null}]}
++{"k":"type","kind":"struct","path":"/bfm/CardSlot","size":8,"packed":false,"fields":[{"off":0,"len":4,"name":"stat","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"val","type":"/bfm/CardSlot__val","comment":null}]}
++{"k":"type","kind":"union","path":"/bfm/CardSlot__val","size":4,"packed":false,"fields":[{"len":4,"name":"w","type":"/bfm/u32","comment":null},{"len":4,"name":"h","type":"/bfm/u16[2]","comment":null},{"len":4,"name":"b","type":"/bfm/u8[4]","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/CdReq","size":192,"packed":false,"fields":[{"off":0,"len":4,"name":"state","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"unk04","type":"/bfm/s32","comment":null},{"off":8,"len":4,"name":"phase","type":"/bfm/s32","comment":null},{"off":12,"len":4,"name":"unk0C","type":"/bfm/s32","comment":null},{"off":16,"len":4,"name":"unk10","type":"/bfm/s32","comment":null},{"off":20,"len":4,"name":"texIdx","type":"/bfm/s32","comment":null},{"off":24,"len":4,"name":"unk18","type":"/bfm/s32","comment":null},{"off":28,"len":4,"name":"unk1C","type":"/bfm/s32","comment":null},{"off":32,"len":8,"name":"rect","type":"/bfm/XRECT","comment":null},{"off":40,"len":4,"name":"rectp","type":"/bfm/XRECT *","comment":null},{"off":44,"len":4,"name":"count","type":"/bfm/s32","comment":null},{"off":48,"len":4,"name":"busy","type":"/bfm/s32","comment":null},{"off":52,"len":4,"name":"list","type":"/bfm/s32","comment":null},{"off":56,"len":4,"name":"sink","type":"/bfm/s32","comment":null},{"off":60,"len":4,"name":"dest","type":"/bfm/s32","comment":null},{"off":64,"len":24,"name":"unk40","type":"/bfm/s32[6]","comment":null},{"off":88,"len":4,"name":"words","type":"/bfm/s32","comment":null},{"off":92,"len":4,"name":"drain","type":"/bfm/s32","comment":null},{"off":96,"len":8,"name":"unk60","type":"/bfm/s32[2]","comment":null},{"off":104,"len":64,"name":"mask","type":"/bfm/u8[64]","comment":null},{"off":168,"len":1,"name":"flags","type":"/bfm/u8","comment":null},{"off":169,"len":1,"name":"unkA9","type":"/bfm/u8","comment":null},{"off":170,"len":1,"name":"bit","type":"/bfm/u8","comment":null},{"off":171,"len":1,"name":"byteIdx","type":"/bfm/u8","comment":null},{"off":172,"len":12,"name":"unkAC","type":"/bfm/s32[3]","comment":null},{"off":184,"len":4,"name":"size","type":"/bfm/s32","comment":null},{"off":188,"len":4,"name":"posInt","type":"/bfm/s32","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Cmd388C","size":20,"packed":false,"fields":[{"off":0,"len":2,"name":"unk00","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"unk02","type":"/bfm/u16","comment":null},{"off":4,"len":2,"name":"unk04","type":"/bfm/u16","comment":null},{"off":6,"len":2,"name":"unk06","type":"/bfm/u16","comment":null},{"off":8,"len":1,"name":"unk08","type":"/bfm/u8","comment":null},{"off":9,"len":1,"name":"unk09","type":"/bfm/u8","comment":null},{"off":10,"len":1,"name":"unk0A","type":"/bfm/u8","comment":null},{"off":11,"len":1,"name":"unk0B","type":"/bfm/u8","comment":null},{"off":12,"len":1,"name":"unk0C","type":"/bfm/u8","comment":null},{"off":13,"len":1,"name":"unk0D","type":"/bfm/u8","comment":null},{"off":14,"len":2,"name":"pad0E","type":"/bfm/u8[2]","comment":null},{"off":16,"len":4,"name":"unk10","type":"/bfm/s32","comment":null}]}
+ {"k":"type","kind":"typedef","path":"/bfm/Col4_8017F8BC","base":"/bfm/CVECTOR"}
+@@ -284,6 +285,7 @@
+ {"k":"type","kind":"struct","path":"/bfm/Ramp388C","size":8,"packed":false,"fields":[{"off":0,"len":2,"name":"cur","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"step","type":"/bfm/u16","comment":null},{"off":4,"len":2,"name":"tgt","type":"/bfm/u16","comment":null},{"off":6,"len":1,"name":"act","type":"/bfm/u8","comment":null},{"off":7,"len":1,"name":"pad07","type":"/bfm/u8","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Rec12_800_b_2","size":12,"packed":false,"fields":[{"off":0,"len":4,"name":"unk00","type":"/bfm/s32","comment":null},{"off":4,"len":2,"name":"unk04","type":"/bfm/u16","comment":null},{"off":6,"len":2,"name":"unk06","type":"/bfm/u16","comment":null},{"off":8,"len":1,"name":"unk08","type":"/bfm/u8","comment":null},{"off":9,"len":3,"name":"pad09","type":"/bfm/u8[3]","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Rec14","size":20,"packed":false,"fields":[{"off":0,"len":2,"name":"unk00","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"unk02","type":"/bfm/u16","comment":null},{"off":4,"len":2,"name":"unk04","type":"/bfm/u16","comment":"T21.c15: u32 unk04/unk08 split to the Rec32A74 view's widths (no u32 reader)"},{"off":6,"len":1,"name":"unk06","type":"/bfm/u8","comment":null},{"off":7,"len":1,"name":"unk07","type":"/bfm/u8","comment":null},{"off":8,"len":1,"name":"unk08","type":"/bfm/u8","comment":null},{"off":9,"len":1,"name":"unk09","type":"/bfm/u8","comment":null},{"off":10,"len":1,"name":"unk0A","type":"/bfm/u8","comment":null},{"off":11,"len":1,"name":"unk0B","type":"/bfm/u8","comment":null},{"off":12,"len":2,"name":"unk0C","type":"/bfm/u16","comment":null},{"off":14,"len":2,"name":"unk0E","type":"/bfm/u16","comment":null},{"off":16,"len":4,"name":"unk10","type":"/bfm/u32","comment":null}]}
++{"k":"type","kind":"struct","path":"/bfm/Rec48_8006A69C","size":72,"packed":false,"fields":[{"off":0,"len":4,"name":"unk0","type":"/bfm/u8 *","comment":"0x40-byte blocks of 4-byte entries {u8 vol; u8 flags; s16 val}"},{"off":4,"len":1,"name":"unk4","type":"/bfm/u8","comment":null},{"off":5,"len":3,"name":"pad5","type":"/bfm/u8[3]","comment":null},{"off":8,"len":64,"name":"unk8","type":"/bfm/s32[16]","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/RecDA34","size":12,"packed":false,"fields":[{"off":0,"len":4,"name":"unk0","type":"/bfm/RecDA34__unk0","comment":null},{"off":4,"len":4,"name":"unk4","type":"/bfm/RecDA34__unk4","comment":null},{"off":8,"len":4,"name":"unk8","type":"/bfm/RecDA34__unk8","comment":null}]}
+ {"k":"type","kind":"union","path":"/bfm/RecDA34__unk0","size":4,"packed":false,"fields":[{"len":4,"name":"v0","type":"/bfm/RecDA34__unk0__v0","comment":null},{"len":4,"name":"v1","type":"/bfm/RecDA34__unk0__v1","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/RecDA34__unk0__v0","size":4,"packed":false,"fields":[{"off":0,"len":4,"name":"unk0","type":"/bfm/RecDA34__unk0__v0__unk0","comment":null}]}
+@@ -507,6 +509,7 @@
+ {"k":"type","kind":"struct","path":"/bfm/StructA4E88","size":8,"packed":false,"fields":[{"off":0,"len":2,"name":"unk00","type":"/bfm/s16","comment":null},{"off":2,"len":4,"name":"pad02","type":"/bfm/u8[4]","comment":null},{"off":6,"len":2,"name":"unk06","type":"/bfm/u16","comment":null}]}
+ {"k":"type","kind":"typedef","path":"/bfm/T16","base":"/bfm/Entry_D_801949C8"}
+ {"k":"type","kind":"struct","path":"/bfm/TexInfo_800184F0","size":32,"packed":false,"fields":[{"off":0,"len":2,"name":"unk00","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"unk02","type":"/bfm/u16","comment":null},{"off":4,"len":2,"name":"x","type":"/bfm/u16","comment":null},{"off":6,"len":2,"name":"y","type":"/bfm/u16","comment":null},{"off":8,"len":2,"name":"w","type":"/bfm/u16","comment":null},{"off":10,"len":2,"name":"h","type":"/bfm/u16","comment":null},{"off":12,"len":4,"name":"data","type":"/void *","comment":null},{"off":16,"len":4,"name":"unk10","type":"/bfm/s32","comment":null},{"off":20,"len":4,"name":"unk14","type":"/bfm/s32","comment":null},{"off":24,"len":4,"name":"unk18","type":"/bfm/s32","comment":null},{"off":28,"len":4,"name":"unk1C","type":"/bfm/s32","comment":null}]}
++{"k":"type","kind":"struct","path":"/bfm/Timer_800A64B0","size":12,"packed":false,"fields":[{"off":0,"len":4,"name":"count","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"unk4","type":"/bfm/s32","comment":null},{"off":8,"len":4,"name":"fn","type":"/void *","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/TmdG3","size":24,"packed":false,"fields":[{"off":0,"len":4,"name":"pad0","type":"/bfm/u8[4]","comment":null},{"off":4,"len":4,"name":"rgb0","type":"/bfm/u32","comment":null},{"off":8,"len":4,"name":"rgb1","type":"/bfm/u32","comment":null},{"off":12,"len":4,"name":"rgb2","type":"/bfm/u32","comment":null},{"off":16,"len":2,"name":"n0","type":"/bfm/u16","comment":null},{"off":18,"len":2,"name":"v0","type":"/bfm/u16","comment":null},{"off":20,"len":2,"name":"v1","type":"/bfm/u16","comment":null},{"off":22,"len":2,"name":"v2","type":"/bfm/u16","comment":null}]}
+ {"k":"type","kind":"union","path":"/bfm/UV16D78","size":4,"packed":false,"fields":[{"len":4,"name":"w","type":"/bfm/u32","comment":null},{"len":4,"name":"h","type":"/bfm/u16[2]","comment":null}]}
+ {"k":"type","kind":"typedef","path":"/bfm/UV16F18","base":"/bfm/UV16D78"}
+@@ -522,7 +525,7 @@
+ {"k":"type","kind":"union","path":"/bfm/Unkstruct_8001C9D0__unk80","size":4,"packed":false,"fields":[{"len":4,"name":"sv","type":"/bfm/SVECTOR *","comment":null},{"len":4,"name":"val","type":"/bfm/s32","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Unkstruct_8001E7E0","size":24,"packed":false,"fields":[{"off":0,"len":4,"name":"pad0","type":"/bfm/u8[4]","comment":null},{"off":4,"len":2,"name":"unk4","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"unk6","type":"/bfm/s16","comment":null},{"off":8,"len":2,"name":"unk8","type":"/bfm/s16","comment":null},{"off":10,"len":2,"name":"unkA","type":"/bfm/s16","comment":null},{"off":12,"len":2,"name":"unkC","type":"/bfm/s16","comment":null},{"off":14,"len":1,"name":"unkE","type":"/bfm/u8","comment":null},{"off":15,"len":1,"name":"unkF","type":"/bfm/u8","comment":null},{"off":16,"len":2,"name":"unk10","type":"/bfm/s16","comment":null},{"off":18,"len":2,"name":"unk12","type":"/bfm/s16","comment":null},{"off":20,"len":1,"name":"unk14","type":"/bfm/u8","comment":null},{"off":21,"len":1,"name":"unk15","type":"/bfm/u8","comment":null},{"off":22,"len":1,"name":"unk16","type":"/bfm/u8","comment":null},{"off":23,"len":1,"name":"pad17","type":"/bfm/u8[1]","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Unkstruct_8001FC08","size":16,"packed":false,"fields":[{"off":0,"len":8,"name":"pad0","type":"/bfm/u8[8]","comment":null},{"off":8,"len":4,"name":"unk8","type":"/bfm/s32","comment":null},{"off":12,"len":4,"name":"unkC","type":"/bfm/s32","comment":null}]}
+-{"k":"type","kind":"struct","path":"/bfm/Unkstruct_8002F4E4","size":28,"packed":false,"fields":[{"off":0,"len":2,"name":"unk0","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"unk2","type":"/bfm/s16","comment":null},{"off":4,"len":2,"name":"unk4","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"pad6","type":"/bfm/u8[2]","comment":null},{"off":8,"len":4,"name":"unk8","type":"/void *","comment":null},{"off":12,"len":2,"name":"unkC","type":"/bfm/s16","comment":null},{"off":14,"len":2,"name":"unkE","type":"/bfm/s16","comment":null},{"off":16,"len":4,"name":"unk10","type":"/void *","comment":null},{"off":20,"len":4,"name":"unk14","type":"/bfm/Rec14 * *","comment":null},{"off":24,"len":4,"name":"unk18","type":"/void *","comment":null}]}
++{"k":"type","kind":"struct","path":"/bfm/Unkstruct_8002F4E4","size":28,"packed":false,"fields":[{"off":0,"len":2,"name":"unk0","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"unk2","type":"/bfm/s16","comment":null},{"off":4,"len":2,"name":"unk4","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"pad6","type":"/bfm/u8[2]","comment":null},{"off":8,"len":4,"name":"unk8","type":"/void *","comment":null},{"off":12,"len":2,"name":"unkC","type":"/bfm/s16","comment":null},{"off":14,"len":2,"name":"unkE","type":"/bfm/s16","comment":null},{"off":16,"len":4,"name":"unk10","type":"/void *","comment":null},{"off":20,"len":4,"name":"unk14","type":"/bfm/Rec14 * *","comment":null},{"off":24,"len":4,"name":"unk18","type":"/bfm/Rec12_800_b_2 *","comment":"T22.c53 (j18): was void *; 12-byte records indexed by p[3] (src/800_b_2.c:6444)"}]}
+ {"k":"type","kind":"struct","path":"/bfm/Unkstruct_80034DFC","size":48,"packed":false,"fields":[{"off":0,"len":2,"name":"pad0","type":"/bfm/u8[2]","comment":null},{"off":2,"len":1,"name":"unk2","type":"/bfm/u8","comment":"T20.c15: state bytes of the callback views (absorbed 80035270/800359B0)"},{"off":3,"len":1,"name":"unk3","type":"/bfm/u8","comment":null},{"off":4,"len":2,"name":"pad4","type":"/bfm/u8[2]","comment":null},{"off":6,"len":1,"name":"unk6","type":"/bfm/u8","comment":null},{"off":7,"len":1,"name":"unk7","type":"/bfm/u8","comment":null},{"off":8,"len":4,"name":"unk8","type":"/bfm/s32","comment":null},{"off":12,"len":4,"name":"unkC","type":"/bfm/s32","comment":null},{"off":16,"len":4,"name":"unk10","type":"/bfm/s32","comment":null},{"off":20,"len":4,"name":"unk14","type":"/bfm/s32","comment":null},{"off":24,"len":4,"name":"unk18","type":"/bfm/s32","comment":null},{"off":28,"len":4,"name":"unk1C","type":"/bfm/s32","comment":null},{"off":32,"len":4,"name":"unk20","type":"/bfm/s32","comment":null},{"off":36,"len":4,"name":"unk24","type":"/bfm/s32","comment":null},{"off":40,"len":4,"name":"unk28","type":"/bfm/s32","comment":null},{"off":44,"len":4,"name":"unk2C","type":"/bfm/s32","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Unkstruct_80037F3C","size":96,"packed":false,"fields":[{"off":0,"len":2,"name":"unk0","type":"/bfm/s16","comment":null},{"off":2,"len":2,"name":"unk2","type":"/bfm/s16","comment":null},{"off":4,"len":2,"name":"unk4","type":"/bfm/s16","comment":null},{"off":6,"len":2,"name":"unk6","type":"/bfm/s16","comment":null},{"off":8,"len":2,"name":"unk8","type":"/bfm/s16","comment":null},{"off":10,"len":6,"name":"padA","type":"/bfm/u8[6]","comment":null},{"off":16,"len":64,"name":"attr","type":"/bfm/Unkstruct_80039308_3","comment":"was u32 unk14 at +0x14 = attr.unk4"},{"off":80,"len":4,"name":"unk50","type":"/bfm/u32","comment":null},{"off":84,"len":4,"name":"unk54","type":"/bfm/s32","comment":null},{"off":88,"len":8,"name":"pad58","type":"/bfm/u8[8]","comment":null}]}
+ {"k":"type","kind":"struct","path":"/bfm/Unkstruct_80039308_3","size":64,"packed":false,"fields":[{"off":0,"len":4,"name":"pad0","type":"/bfm/u8[4]","comment":null},{"off":4,"len":4,"name":"unk4","type":"/bfm/s32","comment":null},{"off":8,"len":2,"name":"unk8","type":"/bfm/s16","comment":null},{"off":10,"len":2,"name":"unkA","type":"/bfm/s16","comment":null},{"off":12,"len":8,"name":"padC","type":"/bfm/u8[8]","comment":null},{"off":20,"len":2,"name":"unk14","type":"/bfm/s16","comment":null},{"off":22,"len":6,"name":"pad16","type":"/bfm/u8[6]","comment":null},{"off":28,"len":4,"name":"unk1C","type":"/bfm/s32","comment":null},{"off":32,"len":26,"name":"pad20","type":"/bfm/u8[26]","comment":null},{"off":58,"len":2,"name":"unk3A","type":"/bfm/u16","comment":null},{"off":60,"len":2,"name":"unk3C","type":"/bfm/u16","comment":null},{"off":62,"len":2,"name":"pad3E","type":"/bfm/u8[2]","comment":null}]}
+diff --git a/config/struct_dispositions.tsv b/config/struct_dispositions.tsv
+index 910fa0cc4c2..65654ec07c7 100644
+--- a/config/struct_dispositions.tsv
++++ b/config/struct_dispositions.tsv
+@@ -4173,3 +4173,5 @@ sprite8	struct	src/shared/engine_types.h:159	20	fold	S8012C658	value	shape:8xs16
+ up	struct	src/shared/engine_types.h:144	8	fold	SVECTOR	value	shape:2xs32 lhash:6c480babe175	T7 value V004b: packed (align 1): unaligned 8-byte struct copy, alignment load-bearing; split from aligned part a (src/shared/ov/func_8014C8C8.h:5 src/shared/engine_types.h:357) applied:1991c34e42
+ vec	struct	src/shared/engine_types.h:80	28	fold	S800D22E4	value	shape:7xs32 lhash:ac91ae2d8aa0	T7 value V025a: no SDK use as VECTOR; guess_AddVelocityToPos_* s32 fields (src/ov_SC03_105/ov_SC03_105_jr_80181C84.c:4948) applied:5129284641
+ word_bytes	union	src/shared/engine_types.h:139	4	fold	CVECTOR	value	shape:CVECTOR (PsyQ/value layout); src/ov_MAIN_012/ov_MAIN_012_jr_8013F350.c:2387-2401 local.pw = D_801836AC; b[0..2]>>4 scaled into D_80184200..02 (r,g,b); src/ov_SC03_097/ov_SC03_097_jr_8017D898.c:3789-3800 b1/b2 = D_801A94C4/C8, b[2] randomized, passed with an SVECTOR to func_80181A64; src/shared/engine_types.h:170-230 union {packed_word pw; u8 b[4]}	P3.45 T21 judge c3 (med): stack locals: color word copied from data globals; T21.c14 fold value onto CVECTOR applied:3a694ffd48
++Rec48_8006A69C	struct	include/struct_types.h:4972	72	survivor	-	global	src/800_c.c:179,272,308,1413 D_8006A69C[hi].unk0 the 0x48-stride driver records (unk0 block pointer, +0x4 D_8006A6A0 / +0x8 D_8006A6A4 own symbols, C0719)	P3.45 T22.c53 (j18 record judgment; j12/j15): D_8006A69C typed as its own record
++Timer_800A64B0	struct	include/struct_types.h:4973	12	survivor	-	global	src/800_b_2.c:525-537,2114-2128 D_800A64B0[8] tick timers (count, unk4, fn(slot) at count 1 -> 0; free-slot scan returns the slot)	P3.45 T22.c53 (j18 record judgment): D_800A64B0 typed as its own record
+diff --git a/docs/struct-map.md b/docs/struct-map.md
+index 93ebedd20c6..1393ac996a2 100644
+--- a/docs/struct-map.md
++++ b/docs/struct-map.md
+@@ -1,12 +1,12 @@
+ # The struct map — the types the fleet's cast sites need (Phase 37 T1)
+ 
+-> **Generated by `tools/type_census.py` at `c94cf43886`; never typed (R75).** Every raw pointer-cast dereference in `src/` was assigned to a base (a parameter, a local, a global by value or by address, an absolute address) and the bases were clustered by EVIDENCE only — the same global symbol, an argument passed to a callee's parameter, an assignment or return, a pointer field read, a shared body's fleet-wide identity — never by a similar offset signature. Each cluster is one type the tree needs. Names are placeholders (`Unkstruct_<addr>`: the lowest global instance's address, else the lowest member function's); fields are placeholders (`unk<HEX>`) until Phase 38 cites evidence.
++> **Generated by `tools/type_census.py` at `a6b0308ef1`; never typed (R75).** Every raw pointer-cast dereference in `src/` was assigned to a base (a parameter, a local, a global by value or by address, an absolute address) and the bases were clustered by EVIDENCE only — the same global symbol, an argument passed to a callee's parameter, an assignment or return, a pointer field read, a shared body's fleet-wide identity — never by a similar offset signature. Each cluster is one type the tree needs. Names are placeholders (`Unkstruct_<addr>`: the lowest global instance's address, else the lowest member function's); fields are placeholders (`unk<HEX>`) until Phase 38 cites evidence.
+ 
+-**14008 types explain 154139 of 157168 dereference sites (98.1 %); 3029 sites have a base the census could not classify; 742 types carry a width conflict.** Merges by evidence: param 39790, assign 20925, arg 7981, ret-of 6392, field 3299, return 1563, assign& 1447, arg& 283, nested 9.
++**14002 types explain 154094 of 157123 dereference sites (98.1 %); 3029 sites have a base the census could not classify; 740 types carry a width conflict.** Merges by evidence: param 39790, assign 20927, arg 7981, ret-of 6392, field 3298, return 1563, assign& 1445, arg& 283, nested 9.
+ 
+ | # | type | sites | bodies | fields | size ≥ | width conflicts (+sign mixes) | instance globals | pointer globals |
+ |---:|---|---:|---:|---:|---:|---:|---|---|
+-| 1 | `Unkstruct_800D3888` | 18528 | 5162 | 184 | 0x24a | 50 (+59 sign) | D_800D3888, D_800DE5A0, guess_g_TextBoxes, guess_g_PlayerActor… | D_8006386C, D_80074778, D_80074780, D_80074784… |
++| 1 | `Unkstruct_800D3888` | 18527 | 5161 | 184 | 0x24a | 50 (+59 sign) | D_800D3888, D_800DE5A0, guess_g_TextBoxes, guess_g_PlayerActor… | D_8006386C, D_80074778, D_80074780, D_80074784… |
+ | 2 | `Unkstruct_40df5675` | 2646 | 126 | 8 | 0x34 | 0 (+3 sign) |  |  |
+ | 3 | `Unkstruct_80130D48` | 2317 | 579 | 15 | 0x64 | 0 (+1 sign) |  | D_80072C84, guess_g_PlayerRecord |
+ | 4 | `Unkstruct_ef1f6e07` | 2091 | 123 | 6 | 0x4b | 0 (+0 sign) |  |  |
+@@ -207,4 +207,4 @@
+ | 199 | `Unkstruct_f4201d84` | 97 | 1 | 1 | 0x2 | 0 (+0 sign) |  | D_80185C7C |
+ | 200 | `Unkstruct_b25a2a69` | 97 | 1 | 1 | 0x2 | 0 (+0 sign) |  | D_801A58E4 |
+ 
+-*14008 types in all; the table shows the 200 largest by site count. The full map with every type's layout (offset, width, sign, site count per field) and conflicts is `.run/P37/census/struct_map.json`.*
++*14002 types in all; the table shows the 200 largest by site count. The full map with every type's layout (offset, width, sign, site count per field) and conflicts is `.run/P37/census/struct_map.json`.*
+diff --git a/include/struct_types.h b/include/struct_types.h
+index 059101f41c6..d98a4c882fd 100644
+--- a/include/struct_types.h
++++ b/include/struct_types.h
+@@ -1419,7 +1419,7 @@ typedef struct {
+ } Blob36; /* size = 0x24 */
+ typedef Unkstruct_801343C4 COL_8001EFE0;
+ typedef Col4_8017F8BC CVecDA34;
+-typedef struct { s32 stat; u32 val; } CardSlot;
++typedef struct { s32 stat; union { u32 w; u16 h[2]; u8 b[4]; } val; } CardSlot; /* val.h[1] / val.b[3]: its upper half / top byte read apart (src/800_b.c:637-638; T22.c53 j18) */
+ typedef struct {
+     /* 0x0000 */ union {
+         struct { union { struct { u16 id; u8 w; u8 h; } v0; struct { u32 unk0; } v1; } unk0; } v0;
+@@ -3564,7 +3564,7 @@ typedef struct {
+     /* 0x000e */ s16 unkE;
+     /* 0x0010 */ void * unk10;
+     /* 0x0014 */ Rec14 **unk14;
+-    /* 0x0018 */ void * unk18;
++    /* 0x0018 */ Rec12_800_b_2 *unk18; /* T22.c53 (j18): was void *; 12-byte records indexed by p[3] (src/800_b_2.c:6444) */
+ } Unkstruct_8002F4E4; /* size = 0x1c */
+ 
+ typedef struct Entry_8016E95C Unkstruct_8016EC0C_2; /* size = 0x8 */
+@@ -4969,4 +4969,6 @@ typedef struct { s32 a; s32 b[4]; } OtPair_800A651C; /* size = 0x14: ordering-ta
+ typedef struct { s16 prio; s16 unk2; u16 unk4; s16 unk6, unk8, unkA; u16 unkC; s16 unkE; u8 pad10[0x44]; } BgLayer_800B9AAC; /* size = 0x54: one per background layer */
+ typedef struct { s32 w[0xB7]; } GameState_80075CC0; /* size = 0x2DC: the game-state block D_80075CC0 copied whole (func_8002B00C, src/800.c; j14:15 T22.c48) */
+ 
++typedef struct { u8 *unk0; /* 0x40-byte blocks of 4-byte entries {u8 vol; u8 flags; s16 val} */ u8 unk4; u8 pad5[3]; s32 unk8[0x10]; } Rec48_8006A69C; /* size = 0x48: D_8006A69C[] driver records (T22.j18/c53; +0x4 D_8006A6A0 / +0x8 D_8006A6A4 keep their own symbols, C0719) */
++typedef struct { s32 count; s32 unk4; void (*fn)(void *); } Timer_800A64B0; /* size = 0xC: D_800A64B0[8] tick timers, fn(slot) at count 1 -> 0 (T22.j18/c53) */
+ #endif /* STRUCT_TYPES_H */
+diff --git a/src/800.c b/src/800.c
+index 4b43f240750..ac9f94037bb 100644
+--- a/src/800.c
++++ b/src/800.c
+@@ -2870,7 +2870,7 @@ extern void func_80016638(void *a0, s32 a1, s32 a2);
+ void func_80016224(s32 a0, s32 a1)
+ {
+     extern OtPair_800A651C D_800A651C[];
+-    extern struct { s32 a; s32 b[4]; } guess_g_FrontOrderingTablesOrg[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
++    extern struct { u32 *a; s32 b[4]; } guess_g_FrontOrderingTablesOrg[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
+     extern u8 guess_g_FrontOrderingTables[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTables
+ 
+     void *p;
+@@ -2916,9 +2916,9 @@ void func_80016224(s32 a0, s32 a1)
+         register u32 pv __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
+         u32 *ot;
+         pv = *(u32 *)p;
+-        *(u32 *)p = (pv & 0xFF000000) | (*(u32 *)guess_g_FrontOrderingTablesOrg[guess_g_DoubleBufferIndex].a & m24);
++        *(u32 *)p = (pv & 0xFF000000) | (*guess_g_FrontOrderingTablesOrg[guess_g_DoubleBufferIndex].a & m24);
+         __asm__ __volatile__("" : "=r"(pv));  // !FAKE: launder out-only — NEEDED DIFFERS (P36 rung B tus9) wall:sched-load-delay-fill
+-        ot = (u32 *)guess_g_FrontOrderingTablesOrg[guess_g_DoubleBufferIndex].a;
++        ot = guess_g_FrontOrderingTablesOrg[guess_g_DoubleBufferIndex].a;
+         *ot = (*ot & 0xFF000000) | ((u32)p & m24);
+         func_80016638(&guess_g_FrontOrderingTables[guess_g_DoubleBufferIndex * 20], 0, 2);
+     }
+diff --git a/src/800_b.c b/src/800_b.c
+index 852d24af8b7..c7652563785 100644
+--- a/src/800_b.c
++++ b/src/800_b.c
+@@ -142,7 +142,7 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
+             switch (D_800760C4) {
+             case 0:
+                 D_8007609C[D_800760B0 >> 4].stat = 8;
+-                D_8007609C[D_800760B0 >> 4].val = func_8002C320();
++                D_8007609C[D_800760B0 >> 4].val.w = func_8002C320();
+                 goto close;
+             case 1:
+                 func_800603BC();
+@@ -257,7 +257,7 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
+             switch (D_800760C4) {
+             case 0:
+                 D_8007609C[D_800760B0 >> 4].stat = 8;
+-                D_8007609C[D_800760B0 >> 4].val = 0;
++                D_8007609C[D_800760B0 >> 4].val.w = 0;
+                 func_800603BC();
+                 D_800760AC = 7;
+                 break;
+@@ -336,7 +336,7 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
+             if ((sum & 0xFFFF) != D_800760C0) {
+                 D_8007609C[D_800760B0 >> 4].stat = 8;
+                 ret = 2;
+-                D_8007609C[D_800760B0 >> 4].val = func_8002C320();
++                D_8007609C[D_800760B0 >> 4].val.w = func_8002C320();
+                 D_800760AC = 0;
+                 break;
+             }
+@@ -386,7 +386,7 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
+                 ret = 2;
+             }
+             D_8007609C[D_800760B0 >> 4].stat = 8;
+-            D_8007609C[D_800760B0 >> 4].val = func_8002C320();
++            D_8007609C[D_800760B0 >> 4].val.w = func_8002C320();
+             D_800760AC = 0;
+             break;
+           }
+@@ -549,17 +549,17 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
+                 }
+                 func_8005FFB4(port);
+                 D_8007609C[D_800760B0 >> 4].stat = 1;
+-                D_8007609C[D_800760B0 >> 4].val = 0;
++                D_8007609C[D_800760B0 >> 4].val.w = 0;
+                 break;
+               }
+             case 3:
+                 func_8005FFB4(D_800760B0);
+                 D_8007609C[D_800760B0 >> 4].stat = 1;
+-                D_8007609C[D_800760B0 >> 4].val = 0;
++                D_8007609C[D_800760B0 >> 4].val.w = 0;
+                 break;
+             default:
+                 D_8007609C[D_800760B0 >> 4].stat = 2;
+-                D_8007609C[D_800760B0 >> 4].val = 0;
++                D_8007609C[D_800760B0 >> 4].val.w = 0;
+                 break;
+             }
+             break;
+@@ -632,10 +632,10 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
+     }
+     out[0] = 0;
+     out[1] = D_8007609C[0].stat;
+-    out[4] = D_8007609C[0].val;
+-    out[5] = D_8007609C[0].val >> 8;
+-    out[6] = *(u16 *)((u8 *)D_8007609C + 6);
+-    out[7] = ((u8 *)D_8007609C)[7];
++    out[4] = D_8007609C[0].val.w;
++    out[5] = D_8007609C[0].val.w >> 8;
++    out[6] = D_8007609C[0].val.h[1];
++    out[7] = D_8007609C[0].val.b[3];
+     return ret;
+ }
+ 
+diff --git a/src/800_b_2.c b/src/800_b_2.c
+index 4612ca89f2a..a6aa3e9e205 100644
+--- a/src/800_b_2.c
++++ b/src/800_b_2.c
+@@ -163,7 +163,7 @@ extern s32 D_800A466C;
+ extern s32 D_800A4684;
+ extern s32 D_800A469C;
+ 
+-extern s32 D_800A64B0;
++extern Timer_800A64B0 D_800A64B0[8];
+ extern u8  D_800A4650[];
+ extern s16 D_800A4644[];
+ extern s16 D_800A4642[];
+@@ -504,7 +504,7 @@ void func_8002CFE4(void) {
+ extern u8 D_800A46BA;
+ extern void func_8002D29C(void);
+ 
+-extern s32 D_800A64B0;
++extern Timer_800A64B0 D_800A64B0[8];
+ 
+ extern u8 D_8006A980;
+ extern void func_8002DF80(void);
+@@ -522,17 +522,17 @@ extern u16 D_800A4E74;
+ extern s16 D_800A4E78;
+ 
+ void func_8002D034(void) {
+-    s32 *ptr;
++    Timer_800A64B0 *ptr;
+     s32 i;
+ 
+     if (D_800A46BA) {
+         func_8002D29C();
+     }
+ 
+-    ptr = &D_800A64B0;
+-    for (i = 0; i < 8; i++, ptr = (s32 *)((u8 *)ptr + 0xC)) {
+-        if (ptr[0] != 0 && --ptr[0] == 0) {
+-            void (*func)(void *) = (void (*)(void *))ptr[2];
++    ptr = D_800A64B0;
++    for (i = 0; i < 8; i++, ptr++) {
++        if (ptr->count != 0 && --ptr->count == 0) {
++            void (*func)(void *) = ptr->fn;
+             func(ptr);
+         }
+     }
+@@ -869,7 +869,7 @@ void func_8002D6D8(u32 a0) {
+ void func_8002D7F4(void) {
+ }
+ 
+-extern s32 D_800A4E7C;
++extern s32 *D_800A4E7C;
+ void func_8002D7FC(s32 arg0) {
+     D_800A4E7C = arg0;
+ }
+@@ -988,7 +988,7 @@ extern u16 D_80068B66[][8];
+ extern H2  D_80065438[];
+ extern s32 D_800652F0[];
+ extern s32 D_800760E0;
+-extern s32 D_800A4E7C;
++extern s32 *D_800A4E7C;
+ extern s16 D_800A4E84;
+ extern s16 D_800A4E86;
+ extern s16 D_800A4E8A;
+@@ -1032,13 +1032,13 @@ void func_8002D904(s32 arg0) {
+     if (id == 0x18E) {
+         p = D_800760E0;
+     } else if (D_80068B62[i][0] != 0) {
+-        t = *(s32 *)(D_800A4E7C + D_80068B62[i][0] * 4);
++        t = D_800A4E7C[D_80068B62[i][0]];
+         if (t == 0) {
+             return;
+         }
+-        p = D_800A4E7C + t + 4;
++        p = (u8 *)D_800A4E7C + t + 4;
+     } else {
+-        p = D_800A4E7C + 0x10;
++        p = (u8 *)(D_800A4E7C + 4);
+     }
+ 
+     pa2 = &D_800A4EA2;
+@@ -2100,7 +2100,7 @@ void func_8002F064(s32 a0, s32 a1) {
+     }
+ }
+ 
+-extern s32 D_800A64B0;
++extern Timer_800A64B0 D_800A64B0[8];
+ 
+ void func_8002F0D0(void) {
+     s32 i = 0x54;
+@@ -2111,19 +2111,19 @@ void func_8002F0D0(void) {
+ }
+ 
+ 
+-extern s32 D_800A64B0;
++extern Timer_800A64B0 D_800A64B0[8];
+ 
+ void *func_8002F0F4(void) {
+-    s32 *ptr = (s32 *)&D_800A64B0;
++    Timer_800A64B0 *ptr = D_800A64B0;
+     s32 i = 0;
+ 
+     while (i < 8) {
+-        s32 val = *ptr;
++        s32 val = ptr->count;
+         if (val == 0) {
+             return (void *)ptr;
+         }
+         i++;
+-        ptr = (s32 *)((s32)ptr + 0xC);
++        ptr++;
+     }
+ 
+     return 0;
+@@ -6441,7 +6441,7 @@ s32 func_80034314(u32 arg0, u8 *p, u32 arg2) {
+         if (D_800A4EF0 != b1) {
+             return 0;
+         }
+-        rec = *(Rec12_800_b_2 **)((u8 *)D_800A4EE8 + 0x18) + p[3];
++        rec = D_800A4EE8->unk18 + p[3];
+     }
+ 
+     idx = func_800348A8(arg0);
+diff --git a/src/800_c.c b/src/800_c.c
+index 9b2dfcc8233..33d79706feb 100644
+--- a/src/800_c.c
++++ b/src/800_c.c
+@@ -35,7 +35,7 @@
+  * will compile.
+  */
+ 
+-extern s32 D_8006A69C;
++extern Rec48_8006A69C D_8006A69C[];
+ extern u8  D_8006A6A0[][0x48];
+ extern s32 D_8006AEE8;
+ extern u8  D_8006AEEC;
+@@ -176,7 +176,7 @@ s32 func_80035270(Unkstruct_80034DFC *arg0) {
+             D_800A4698 == 0 && D_800A4688 == 0x2B) {
+             goto Lvol;
+         }
+-        rec = (u8 *)*(s32 *)((u8 *)&D_8006A69C + hi * 0x48);
++        rec = D_8006A69C[hi].unk0;
+         rec2 = (u8 *)(((s32)h << 6) + (s32)rec);
+         b = *(u8 *)(rec2 + (idx << 2) + 1);
+         if ((b & 0x20) == 0) {
+@@ -269,7 +269,7 @@ s32 func_80035270(Unkstruct_80034DFC *arg0) {
+             D_800760F8++;
+             goto Lcheck;
+         }
+-        rec = (u8 *)*(s32 *)((u8 *)&D_8006A69C + hi * 0x48);
++        rec = D_8006A69C[hi].unk0;
+         rec = rec + ((s32)h << 6);
+         D_80076210 = 0;
+         D_800760F8 = 0;
+@@ -305,7 +305,7 @@ s32 func_80035270(Unkstruct_80034DFC *arg0) {
+         if ((st & 0x20) == 0) {
+             goto Lret0;
+         }
+-        rec = (u8 *)*(s32 *)((u8 *)&D_8006A69C + hi * 0x48);
++        rec = D_8006A69C[hi].unk0;
+         rec = rec + ((s32)h << 6);
+         t = D_800A4638;
+         arg0->unk18 = t;
+@@ -1362,7 +1362,7 @@ int StreamLoadStateMachine(int arg0, void *loc, int n) {
+ #endif
+ 
+ 
+-extern s32 D_8006A69C;
++extern Rec48_8006A69C D_8006A69C[];
+ extern u8  D_8006A6A0[][0x48];
+ extern s32 D_8006A6A4;
+ extern s32 D_8006AEE8;
+@@ -1410,7 +1410,7 @@ void func_80036AF8(CdlLOC *loc, s32 flags) { extern union { s32 w; s16 h[2]; } a
+     }
+ 
+     h = h >> 1;
+-    rec = (u8 *)*(s32 *)((u8 *)&D_8006A69C + drv * 0x48);
++    rec = D_8006A69C[drv].unk0;
+     rec2 = rec + (h << 6);
+     b = *(u8 *)(rec2 + (idx << 2) + 1);
+     if ((b & 0xF0) == 0) {
+diff --git a/src/boot.c b/src/boot.c
+index c1dc5361663..6dc349bd0ad 100644
+--- a/src/boot.c
++++ b/src/boot.c
+@@ -185,12 +185,12 @@ extern s16 D_800C7C74;
+ extern s32 D_800A5E60;
+ extern u8  D_8007BA70[];
+ extern u8  D_800A4F48[];
+-extern s32 D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ extern u8  D_800A6528[];
+ extern u8  D_800A6610[];
+ extern u8  D_800AA60C[];
+-extern s32 guess_g_FrontOrderingTablesOrg; // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
+-extern s32 D_800AE7C8;
++extern OtPair_800A651C guess_g_FrontOrderingTablesOrg[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
++extern s32 D_800AE7C8[][5];
+ extern u8  D_800BA0D8[];
+ extern u8  D_800BA0E4[];
+ 
+@@ -313,16 +313,16 @@ void main(void) {
+                 (((Unkstruct_8012956C *)p)->unkA3A8)++;
+                 ((Unkstruct_8012956C *)p)->unkA3AC += ((Unkstruct_8012956C *)p)->unkA3A8;
+ 
+-                *(s32 *)((u8 *)&D_800A651C + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) =
++                D_800A651C[((Unkstruct_8012956C *)p)->unkA3D2].a =
+                     (s32)(D_800A6610 + ((Unkstruct_8012956C *)p)->unkA3D2 * 16384);
+                 *(s32 *)(D_800A6528 + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) =
+                     ((Unkstruct_8012956C *)p)->unkA3D2 * 16384 + (s32)D_800AA60C;
+-                func_80059BFC(*(s32 *)((u8 *)&D_800A651C + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)), 0x1000);
+-                *(s32 *)((u8 *)&guess_g_FrontOrderingTablesOrg + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) =
++                func_80059BFC(D_800A651C[((Unkstruct_8012956C *)p)->unkA3D2].a, 0x1000);
++                guess_g_FrontOrderingTablesOrg[((Unkstruct_8012956C *)p)->unkA3D2].a =
+                     (s32)(D_800BA0D8 + ((Unkstruct_8012956C *)p)->unkA3D2 * 16);
+-                *(s32 *)((u8 *)&D_800AE7C8 + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) =
++                D_800AE7C8[((Unkstruct_8012956C *)p)->unkA3D2][0] =
+                     ((Unkstruct_8012956C *)p)->unkA3D2 * 16 + (s32)D_800BA0E4;
+-                func_80059BFC(*(s32 *)((u8 *)&guess_g_FrontOrderingTablesOrg + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)), 4);
++                func_80059BFC(guess_g_FrontOrderingTablesOrg[((Unkstruct_8012956C *)p)->unkA3D2].a, 4);
+                 GameModeDispatch();
+ 
+                 __asm__ __volatile__(  // !FAKE: instruction lui — REFUSED instruction `lui` has no C spelling in the table (P36 rung B tus9) wall:no-c-spelling
+@@ -349,11 +349,11 @@ void main(void) {
+                     "addiu $sp, $sp, 4\n"
+                     "lw    $sp, 0($sp)\n" : : : "memory");
+             } else {
+-                *(s32 *)((u8 *)&guess_g_FrontOrderingTablesOrg + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) =
++                guess_g_FrontOrderingTablesOrg[((Unkstruct_8012956C *)p)->unkA3D2].a =
+                     (s32)(D_800BA0D8 + ((Unkstruct_8012956C *)p)->unkA3D2 * 16);
+-                *(s32 *)((u8 *)&D_800AE7C8 + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) =
++                D_800AE7C8[((Unkstruct_8012956C *)p)->unkA3D2][0] =
+                     ((Unkstruct_8012956C *)p)->unkA3D2 * 16 + (s32)D_800BA0E4;
+-                func_80059BFC(*(s32 *)((u8 *)&guess_g_FrontOrderingTablesOrg + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)), 4);
++                func_80059BFC(guess_g_FrontOrderingTablesOrg[((Unkstruct_8012956C *)p)->unkA3D2].a, 4);
+ 
+                 __asm__ __volatile__(  // !FAKE: instruction lui — REFUSED instruction `lui` has no C spelling in the table (P36 rung B tus9) wall:no-c-spelling
+                     "lui   $a2, 0x1f80\n"
+@@ -380,10 +380,10 @@ void main(void) {
+             func_80059FC0(&p[((Unkstruct_8012956C *)p)->unk188 * 20 + 0x14C]);
+             func_80059D68(&p[((Unkstruct_8012956C *)p)->unk18A * 92 + 0x38]);
+ 
+-            CatPrim(*(s32 *)((u8 *)&D_800A651C + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) + 0x3FF0,
+-                    *(s32 *)((u8 *)&D_800A651C + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) + D_80074778 * 4);
+-            func_80059CF4(*(s32 *)((u8 *)&D_800A651C + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) + 0x3FFC);
+-            func_80059CF4(*(s32 *)((u8 *)&guess_g_FrontOrderingTablesOrg + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) + 0xC);
++            CatPrim(D_800A651C[((Unkstruct_8012956C *)p)->unkA3D2].a + 0x3FF0,
++                    D_800A651C[((Unkstruct_8012956C *)p)->unkA3D2].a + D_80074778 * 4);
++            func_80059CF4(D_800A651C[((Unkstruct_8012956C *)p)->unkA3D2].a + 0x3FFC);
++            func_80059CF4(guess_g_FrontOrderingTablesOrg[((Unkstruct_8012956C *)p)->unkA3D2].a + 0xC);
+             func_8003500C();
+             func_8002D034();
+             func_8001AF34();
+diff --git a/src/ov_SC01_077/ov_SC01_077_jr_8017AE2C.c b/src/ov_SC01_077/ov_SC01_077_jr_8017AE2C.c
+index cb875b8d2e6..86cfc7c0760 100644
+--- a/src/ov_SC01_077/ov_SC01_077_jr_8017AE2C.c
++++ b/src/ov_SC01_077/ov_SC01_077_jr_8017AE2C.c
+@@ -5388,7 +5388,7 @@ extern s32 AddPrim(s32 a0, void *a1);
+ 
+ extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
+ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+-extern s32 D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ extern s32 D_80126950;
+ extern u8 D_8018A9E0[];
+ extern u8 D_8018AA0C[];
+@@ -5434,7 +5434,7 @@ void func_8017FD14(void *a0)
+     vin[2] = ((Unkstruct_801202A0 *)av)->unkC.i.hi.s;
+     ret = RotTransPers((s32)vin, (s32)o.sxy, &o.p, &o.flag);
+     if ((ret > 0) && (o.flag >= 0)) {
+-        ot = *(s32 *)((s8 *)&D_800A651C + (u16)guess_g_DoubleBufferIndex * 0x14) + ret * 4;
++        ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret * 4;
+         d = func_8017F7E8((s32)av);
+         d = d * (D_80126950 + 0x1F4) / (ret * 4);
+ 
+diff --git a/src/ov_SC01_077/ov_SC01_077_jr_80183CF4.c b/src/ov_SC01_077/ov_SC01_077_jr_80183CF4.c
+index 79d78fe77ba..980c0670623 100644
+--- a/src/ov_SC01_077/ov_SC01_077_jr_80183CF4.c
++++ b/src/ov_SC01_077/ov_SC01_077_jr_80183CF4.c
+@@ -4389,7 +4389,7 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
+ extern s32 AddPrim(s32, void *);
+ extern void func_8012E28C(s32 arg0, s32 arg1);
+ extern u32 D_801D55F4[];
+-extern s32 D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+ 
+ void func_80185BA4(void* p)
+@@ -4440,7 +4440,7 @@ void func_80185BA4(void* p)
+         RotTransPers((s32)&v[1], (s32)(prim + 4), &sp40, &sp44);
+         RotTransPers((s32)&v[2], (s32)(prim + 6), &sp40, &sp44);
+         RotTransPers((s32)&v[3], (s32)(prim + 8), &sp40, &sp44);
+-        AddPrim(*(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + r * 4, prim);
++        AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex].a + r * 4, prim);
+         func_8012E28C(r, 1);
+         i++;
+         ang = ang + 0x2AA;
+diff --git a/src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c b/src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c
+index faa65ec909f..3fd25bb4028 100644
+--- a/src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c
++++ b/src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c
+@@ -3753,7 +3753,7 @@ extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
+ extern s32 AddPrim(s32, void *);
+ extern void func_8012E28C(s32 arg0, s32 arg1);
+ extern u32 D_80186FF8[];
+-extern s32 D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+ 
+ void func_8017D468(void* p)
+@@ -3804,7 +3804,7 @@ void func_8017D468(void* p)
+         RotTransPers((s32)&v[1], (s32)(prim + 4), &sp40, &sp44);
+         RotTransPers((s32)&v[2], (s32)(prim + 6), &sp40, &sp44);
+         RotTransPers((s32)&v[3], (s32)(prim + 8), &sp40, &sp44);
+-        AddPrim(*(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + r * 4, prim);
++        AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex].a + r * 4, prim);
+         func_8012E28C(r, 1);
+         i++;
+         ang = ang + 0x2AA;
+diff --git a/src/ov_SC02_000/ov_SC02_000.c b/src/ov_SC02_000/ov_SC02_000.c
+index dd7eb1e72fe..3683f9432f4 100644
+--- a/src/ov_SC02_000/ov_SC02_000.c
++++ b/src/ov_SC02_000/ov_SC02_000.c
+@@ -678,7 +678,7 @@ extern void func_8012AAAC(void *arg0);
+ 
+ 
+ extern void func_8012AAAC(void *arg0);
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ 
+ void func_8012ACA0(void *arg0) {
+     M2C_FIELD(arg0, M2C_UNK **, 0x90) = &D_8018AF28;
+diff --git a/src/ov_SC02_000/ov_SC02_000_jr_8012ACE0.c b/src/ov_SC02_000/ov_SC02_000_jr_8012ACE0.c
+index d484c2d6d24..d5ad9656624 100644
+--- a/src/ov_SC02_000/ov_SC02_000_jr_8012ACE0.c
++++ b/src/ov_SC02_000/ov_SC02_000_jr_8012ACE0.c
+@@ -242,7 +242,7 @@ extern u16 D_801270C0;
+ extern void func_8012A988(Unkstruct_801202A0 *a0);
+ extern void func_8012A908(void);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ extern void func_8012ACA0(void *arg0);
+ 
+ 
+diff --git a/src/ov_SC02_000/ov_SC02_000_jr_80135888.c b/src/ov_SC02_000/ov_SC02_000_jr_80135888.c
+index b0b7e2b8af0..4cd1a403c77 100644
+--- a/src/ov_SC02_000/ov_SC02_000_jr_80135888.c
++++ b/src/ov_SC02_000/ov_SC02_000_jr_80135888.c
+@@ -245,7 +245,7 @@ extern u16 D_801270C0;
+ extern void func_8012A988(Unkstruct_801202A0 *a0);
+ extern void func_8012A908(void);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ extern void func_8012ACA0(void *arg0);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+ extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
+diff --git a/src/ov_SC02_000/ov_SC02_000_jr_80135A4C.c b/src/ov_SC02_000/ov_SC02_000_jr_80135A4C.c
+index 47e9481499c..4b7352d2c60 100644
+--- a/src/ov_SC02_000/ov_SC02_000_jr_80135A4C.c
++++ b/src/ov_SC02_000/ov_SC02_000_jr_80135A4C.c
+@@ -245,7 +245,7 @@ extern u16 D_801270C0;
+ extern void func_8012A988(Unkstruct_801202A0 *a0);
+ extern void func_8012A908(void);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ extern void func_8012ACA0(void *arg0);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+ extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
+diff --git a/src/ov_SC02_000/ov_SC02_000_jr_80135D20.c b/src/ov_SC02_000/ov_SC02_000_jr_80135D20.c
+index 9d4b9677115..6f829b93ee1 100644
+--- a/src/ov_SC02_000/ov_SC02_000_jr_80135D20.c
++++ b/src/ov_SC02_000/ov_SC02_000_jr_80135D20.c
+@@ -245,7 +245,7 @@ extern u16 D_801270C0;
+ extern void func_8012A988(Unkstruct_801202A0 *a0);
+ extern void func_8012A908(void);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ extern void func_8012ACA0(void *arg0);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+ extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
+diff --git a/src/ov_SC02_000/ov_SC02_000_jr_801380E0.c b/src/ov_SC02_000/ov_SC02_000_jr_801380E0.c
+index 9c7b4ea3124..74b7040b2b0 100644
+--- a/src/ov_SC02_000/ov_SC02_000_jr_801380E0.c
++++ b/src/ov_SC02_000/ov_SC02_000_jr_801380E0.c
+@@ -242,7 +242,7 @@ extern u16 D_801270C0;
+ extern void func_8012A988(Unkstruct_801202A0 *a0);
+ extern void func_8012A908(void);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ extern void func_8012ACA0(void *arg0);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+ extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
+diff --git a/src/ov_SC02_000/ov_SC02_000_jr_8013C98C.c b/src/ov_SC02_000/ov_SC02_000_jr_8013C98C.c
+index db3720a83f5..36db4573852 100644
+--- a/src/ov_SC02_000/ov_SC02_000_jr_8013C98C.c
++++ b/src/ov_SC02_000/ov_SC02_000_jr_8013C98C.c
+@@ -239,7 +239,7 @@ extern u16 D_801270C0;
+ extern void func_8012A988(Unkstruct_801202A0 *a0);
+ extern void func_8012A908(void);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ extern void func_8012ACA0(void *arg0);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+ extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
+diff --git a/src/ov_SC02_000/ov_SC02_000_jr_8013F350.c b/src/ov_SC02_000/ov_SC02_000_jr_8013F350.c
+index a71aa5f29e2..61a5f8767ae 100644
+--- a/src/ov_SC02_000/ov_SC02_000_jr_8013F350.c
++++ b/src/ov_SC02_000/ov_SC02_000_jr_8013F350.c
+@@ -244,7 +244,7 @@ extern u16 D_801270C0;
+ extern void func_8012A988(Unkstruct_801202A0 *a0);
+ extern void func_8012A908(void);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ extern void func_8012ACA0(void *arg0);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+ extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
+diff --git a/src/ov_SC02_000/ov_SC02_000_jr_8013FFD8.c b/src/ov_SC02_000/ov_SC02_000_jr_8013FFD8.c
+index bc46afc193c..611f63bb254 100644
+--- a/src/ov_SC02_000/ov_SC02_000_jr_8013FFD8.c
++++ b/src/ov_SC02_000/ov_SC02_000_jr_8013FFD8.c
+@@ -247,7 +247,7 @@ extern u16 D_801270C0;
+ extern void func_8012A988(Unkstruct_801202A0 *a0);
+ extern void func_8012A908(void);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ extern void func_8012ACA0(void *arg0);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+ extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
+diff --git a/src/ov_SC02_000/ov_SC02_000_jr_80140608.c b/src/ov_SC02_000/ov_SC02_000_jr_80140608.c
+index d3eafb6e7dc..9c8544f88cb 100644
+--- a/src/ov_SC02_000/ov_SC02_000_jr_80140608.c
++++ b/src/ov_SC02_000/ov_SC02_000_jr_80140608.c
+@@ -244,7 +244,7 @@ extern u16 D_801270C0;
+ extern void func_8012A988(Unkstruct_801202A0 *a0);
+ extern void func_8012A908(void);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ extern void func_8012ACA0(void *arg0);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+ extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
+diff --git a/src/ov_SC02_000/ov_SC02_000_jr_8018173C.c b/src/ov_SC02_000/ov_SC02_000_jr_8018173C.c
+index c2bb1eea63a..c17bf49fec9 100644
+--- a/src/ov_SC02_000/ov_SC02_000_jr_8018173C.c
++++ b/src/ov_SC02_000/ov_SC02_000_jr_8018173C.c
+@@ -5539,7 +5539,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
+ extern void func_8012B200(Unkstruct_801202A0 *a0);
+ extern u8 D_801E14AC;
+ extern u8 D_801E10B4;
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ 
+ void func_80187118(s32 param_1) {
+     s32 v0;
+@@ -5557,7 +5557,7 @@ void func_80187118(s32 param_1) {
+     }
+     ((void (*)(s32, void *))guess_InitModelObject)(v0, a1);
+     func_8001D0E8(((Unkstruct_801202A0 *)param_1)->unk20.p, 0x140, 0xF0);
+-    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, &(*(u8 *)&D_8018AF28));
++    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, D_8018AF28);
+     func_8012B200((u8 *)param_1);
+     ((Unkstruct_801202A0 *)param_1)->unk2.s = CAST_SIGN(u16, param_1, 2) + 1;
+ }
+@@ -5829,7 +5829,7 @@ extern void guess_InitModelObject(s32 a0, s32 a1);
+ extern void func_8001D0E8(s32 a0, s32 a1, s32 a2);
+ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
+ extern void func_8012B21C(Unkstruct_801202A0 *a0);
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ extern s32 D_801E1714[];
+ extern s32 D_801E1944[];
+ extern s32 D_801E1B94[];
+@@ -5858,7 +5858,7 @@ void func_80187988(s32 param_1) {
+     }
+     ((void (*)(s32, void *))guess_InitModelObject)(((Unkstruct_801202A0 *)param_1)->unk20.p, a1);
+     func_8001D0E8(((Unkstruct_801202A0 *)param_1)->unk20.p, 0x140, 0xF0);
+-    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, &(*(u8 *)&D_8018AF28));
++    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, D_8018AF28);
+     func_8012B21C((void *)param_1);
+     r = rand();
+     nudge = r << 4;
+diff --git a/src/ov_SC02_000/ov_SC02_000_jr_80187B40.c b/src/ov_SC02_000/ov_SC02_000_jr_80187B40.c
+index 3067116669e..5cd1ce8e315 100644
+--- a/src/ov_SC02_000/ov_SC02_000_jr_80187B40.c
++++ b/src/ov_SC02_000/ov_SC02_000_jr_80187B40.c
+@@ -3875,7 +3875,7 @@ extern u8  guess_g_CameraWsMatrix[]; // Names ledger: config/names.tsv guess_g_C
+ extern u16 D_8018F6E4[];
+ extern s32 D_80126950;
+ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+-extern s32 D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ 
+ extern void  SetRotMatrix(void *a0);
+ extern void  SetTransMatrix(void *a0);
+@@ -3915,7 +3915,7 @@ void func_80189340(s32 p)
+     sv[2] = D_8018F6E4[2] + *q--;
+     ret = RotTransPers(sv, &xy[2], &rgb, &flag);
+     if (ret > 0 && flag >= 0) {
+-        ot = *(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + ret * 4;
++        ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret * 4;
+         prim = (u8 *)func_80010A08(0x3FC);
+         if (prim != 0) {
+             tp = GetTPage(0, 1, 0, 0);
+diff --git a/src/ov_SC02_000/ov_SC02_000_o0c.c b/src/ov_SC02_000/ov_SC02_000_o0c.c
+index 1dd0835044e..6b4c53adb61 100644
+--- a/src/ov_SC02_000/ov_SC02_000_o0c.c
++++ b/src/ov_SC02_000/ov_SC02_000_o0c.c
+@@ -238,7 +238,7 @@ extern u16 D_801270C0;
+ extern void func_8012A988(Unkstruct_801202A0 *a0);
+ extern void func_8012A908(void);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ extern void func_8012ACA0(void *arg0);
+ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
+ extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
+diff --git a/src/ov_SC03_028/ov_SC03_028_jr_8017DF98.c b/src/ov_SC03_028/ov_SC03_028_jr_8017DF98.c
+index 2d9ad8e2da9..eca5e56a5d9 100644
+--- a/src/ov_SC03_028/ov_SC03_028_jr_8017DF98.c
++++ b/src/ov_SC03_028/ov_SC03_028_jr_8017DF98.c
+@@ -3944,7 +3944,7 @@ extern void SetTransMatrix(void *a0);
+ extern void RotTransSV(void *a0, void *a1, void *a2);
+ extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
+ 
+-extern s32  D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ extern u8   guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
+ extern u8   D_8018F958[];
+ extern u32  D_8018FF24[];
+@@ -4007,7 +4007,7 @@ void func_80180494(void *a0)
+     SetTransMatrix(&guess_g_CameraWsMatrix);
+     ret = RotTransPers((s32)pv, (s32)o.sxy, &o.pz, pflag);
+     if ((ret > 0) && (o.flag >= 0)) {
+-        ot = *(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + ret * 4;
++        ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret * 4;
+         d = (func_801802F4((s32)a0) * (D_80126950 + 0x1F4)) / (ret * 4);
+         x = o.sxy[0];
+         y = o.sxy[1];
+diff --git a/src/ov_SC03_028/ov_SC03_028_jr_80183A74.c b/src/ov_SC03_028/ov_SC03_028_jr_80183A74.c
+index 0fb84fbda83..060421b66c1 100644
+--- a/src/ov_SC03_028/ov_SC03_028_jr_80183A74.c
++++ b/src/ov_SC03_028/ov_SC03_028_jr_80183A74.c
+@@ -2788,7 +2788,7 @@ extern void func_80180120(s32 a0);
+ extern s32 D_801EC44C;
+ extern s32 func_801802B8(void);
+ extern s32 func_801802F4(s32 a0);
+-extern s32  D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ extern u8   guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
+ extern u8   D_8018F958[];
+ extern u32  D_8018FF24[];
+@@ -2994,7 +2994,7 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
+ extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
+ 
+ /* ---- new decls (canonical forms from src/shared/engine_core.h) ---- */
+-extern s32  D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ extern u8   guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
+ extern u8   D_8018F968[];
+ extern u32  D_801902C8[];
+@@ -3076,7 +3076,7 @@ void func_80183E04(void *a0)
+         d = ((D_80126950 + 0x1F4) * 24) / ret;
+         x = o.sxy[0];
+         y = o.sxy[1];
+-        ot = *(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + ret;
++        ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret;
+         e = (d * 179) >> 8;
+ 
+         xs[2] = x;
+diff --git a/src/ov_SC04_015/ov_SC04_015_jr_8017AE2C.c b/src/ov_SC04_015/ov_SC04_015_jr_8017AE2C.c
+index c7063db3db9..8097ec8a567 100644
+--- a/src/ov_SC04_015/ov_SC04_015_jr_8017AE2C.c
++++ b/src/ov_SC04_015/ov_SC04_015_jr_8017AE2C.c
+@@ -4864,7 +4864,7 @@ extern s32 AddPrim(s32, void *);
+ extern s32 func_80010A08(s32);
+ extern s32 GetClut(s32, s32);
+ extern u16 GetTPage(s32, s32, s32, s32);
+-extern s32 D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+ extern s32 D_801C8C60;
+ 
+@@ -4928,7 +4928,7 @@ void func_8017E830(s32 a0)
+         *(s16 *)(p + 0x20) = x_hi;
+         *(s16 *)(p + 0x22) = y_hi;
+ 
+-        AddPrim(*(s32 *)((u8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + 4, p);
++        AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex].a + 4, p);
+     }
+ }
+ 
+@@ -5024,7 +5024,7 @@ extern s32 AddPrim(s32, void *);
+ extern s32 func_80010A08(s32);
+ extern s32 GetClut(s32, s32);
+ extern u16 GetTPage(s32, s32, s32, s32);
+-extern s32 D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+ 
+ void func_8017EB78(void *arg0)
+@@ -5076,7 +5076,7 @@ void func_8017EB78(void *arg0)
+     *(s16 *)(p + 0x20) = ((Unkstruct_8017EB78 *)s)->unkC;
+     *(s16 *)(p + 0x22) = ((Unkstruct_8017EB78 *)s)->unkE;
+ 
+-    AddPrim(*(s32 *)((u8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + 4, p);
++    AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex].a + 4, p);
+ }
+ 
+ 
+diff --git a/src/ov_SC05_010/ov_SC05_010_jr_80180F84.c b/src/ov_SC05_010/ov_SC05_010_jr_80180F84.c
+index 8b29b33f27a..9d4746105d7 100644
+--- a/src/ov_SC05_010/ov_SC05_010_jr_80180F84.c
++++ b/src/ov_SC05_010/ov_SC05_010_jr_80180F84.c
+@@ -3044,7 +3044,7 @@ extern u8 D_801928B0[];
+ extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
+ extern s16 D_80192870;
+ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+-extern s32 D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ extern s32 D_80126950;
+ extern u32 D_80192874[];
+ extern u8 D_801928A0[];
+@@ -3100,7 +3100,7 @@ void func_80181670(void *a0)
+     ret = RotTransPers((s32)sv, (s32)o.sxy, &o.pz, &o.flag);
+     if ((ret > 0) && (o.flag >= 0)) {
+         sc = D_80192870;
+-        ot = *(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + ret * 4;
++        ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret * 4;
+         CAST_SIGN(u16, (s32)a0, 0xDE) += 0x100;
+         e = (rsin(((Unkstruct_801202A0 *)a0)->blkDC.f.unkDC.i.hi.s) * 3 / 8) - 0x800;
+         if (e < 0) {
+diff --git a/src/ov_SC06_011/ov_SC06_011_jr_8017BEBC.c b/src/ov_SC06_011/ov_SC06_011_jr_8017BEBC.c
+index 5ea8e6d731a..8f808cde51a 100644
+--- a/src/ov_SC06_011/ov_SC06_011_jr_8017BEBC.c
++++ b/src/ov_SC06_011/ov_SC06_011_jr_8017BEBC.c
+@@ -3324,7 +3324,7 @@ extern s32 func_80010A08(s32 a0);
+ extern u16 GetTPage(s32 a0, s32 a1, s32 a2, s32 a3);
+ extern s32 func_8005A600(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+ extern s32 AddPrim(s32 a0, void *a1);
+-extern s32 D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+ 
+ /* $v0 at exit: result of func_80010A08 or result of AddPrim; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x14C, ov_SC06_011 objdump */
+@@ -3334,7 +3334,7 @@ s32 func_8017DE14(s32 a0)
+     s32 ot;
+     s32 tp;
+ 
+-    ot = *(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14));
++    ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a;
+ 
+     p = (u8 *)func_80010A08(0x30);
+     if (p != 0) {
+@@ -3717,7 +3717,7 @@ extern u8 D_8019E199;
+ extern u8 D_8019E19A;
+ extern u8 D_8019E19B;
+ 
+-extern s32 D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ extern s32 D_80126950;
+ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+ 
+@@ -3779,7 +3779,7 @@ void func_8017E5D0(void *a0)
+     sc = ((D_80126950 + 0x1F4) * 3) << 4;
+     sc = sc / cnt;
+ 
+-    ot = *(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14));
++    ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a;
+     sx = L.sx0;
+     sy = L.sy0;
+ 
+diff --git a/src/ov_SC06_013/ov_SC06_013_jr_8017BEBC.c b/src/ov_SC06_013/ov_SC06_013_jr_8017BEBC.c
+index 6a883bce404..330e2d7eb16 100644
+--- a/src/ov_SC06_013/ov_SC06_013_jr_8017BEBC.c
++++ b/src/ov_SC06_013/ov_SC06_013_jr_8017BEBC.c
+@@ -3215,7 +3215,7 @@ extern s32 func_8017D9E8(void);
+ 
+ extern s32 D_80126950;
+ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+-extern s32 D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ 
+ extern void RotTransSV(void *a0, void *a1, void *a2);
+ extern void SetRotMatrix(void *a0);
+@@ -3312,7 +3312,7 @@ void func_8017D9F0(param_1)
+ 
+     {
+         register s32 t1 __asm__("$9") =  // !FAKE: pin $9 — NEEDED DIFFERS (P36 rung A t8_tus2) wall:loop-iv
+-            *(s32 *)((s8 *)&D_800A651C + (u16)guess_g_DoubleBufferIndex * 0x14);
++            D_800A651C[(u16)guess_g_DoubleBufferIndex].a;
+         s6 = t1 + zcount;
+     }
+ 
+diff --git a/src/ov_SC06_014/ov_SC06_014_jr_8017BEBC.c b/src/ov_SC06_014/ov_SC06_014_jr_8017BEBC.c
+index 9611a8a5318..23f4e21fec7 100644
+--- a/src/ov_SC06_014/ov_SC06_014_jr_8017BEBC.c
++++ b/src/ov_SC06_014/ov_SC06_014_jr_8017BEBC.c
+@@ -3906,7 +3906,7 @@ extern s32 func_8017ED4C(void);
+ 
+ extern s32 D_80126950;
+ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+-extern s32 D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ 
+ extern void RotTransSV(void *a0, void *a1, void *a2);
+ extern void SetRotMatrix(void *a0);
+@@ -4003,7 +4003,7 @@ void func_8017ED54(param_1)
+ 
+     {
+         register s32 t1 __asm__("$9") =  // !FAKE: pin $9 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:loop-iv
+-            *(s32 *)((s8 *)&D_800A651C + (u16)guess_g_DoubleBufferIndex * 0x14);
++            D_800A651C[(u16)guess_g_DoubleBufferIndex].a;
+         s6 = t1 + zcount;
+     }
+ 
+diff --git a/src/ov_SC06_015/ov_SC06_015_jr_8017BEBC.c b/src/ov_SC06_015/ov_SC06_015_jr_8017BEBC.c
+index f2cf7ecf1bd..2acb3f32ab3 100644
+--- a/src/ov_SC06_015/ov_SC06_015_jr_8017BEBC.c
++++ b/src/ov_SC06_015/ov_SC06_015_jr_8017BEBC.c
+@@ -3094,7 +3094,7 @@ extern s32 func_8017D8A4(void);
+ 
+ extern s32 D_80126950;
+ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+-extern s32 D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ 
+ extern void RotTransSV(void *a0, void *a1, void *a2);
+ extern void SetRotMatrix(void *a0);
+@@ -3192,7 +3192,7 @@ void func_8017D8AC(param_1)
+ 
+     {
+         register s32 t1 __asm__("$9") =  // !FAKE: pin $9 — NEEDED DIFFERS (P36 rung A t8_tus2) wall:loop-iv
+-            *(s32 *)((s8 *)&D_800A651C + (u16)guess_g_DoubleBufferIndex * 0x14);
++            D_800A651C[(u16)guess_g_DoubleBufferIndex].a;
+         s6 = t1 + zcount;
+     }
+ 
+diff --git a/src/ov_SC06_016/ov_SC06_016_jr_801816DC.c b/src/ov_SC06_016/ov_SC06_016_jr_801816DC.c
+index 261ca572689..430e34f6f3f 100644
+--- a/src/ov_SC06_016/ov_SC06_016_jr_801816DC.c
++++ b/src/ov_SC06_016/ov_SC06_016_jr_801816DC.c
+@@ -4118,7 +4118,7 @@ extern void SetRotMatrix(void *a0);
+ extern void SetTransMatrix(void *a0);
+ extern void RotTransSV(void *a0, void *a1, void *a2);
+ extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
+-extern s32  D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ extern u8   guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
+ extern u8   D_8019A49C[];
+ extern u32  D_8019A4A4[];
+@@ -4183,7 +4183,7 @@ void func_801830B4(void *a0)
+         d = ((D_80126950 + 0x1F4) * 48) / ret;
+         x = o.sxy[0];
+         y = o.sxy[1];
+-        ot = *(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + ret;
++        ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret;
+         e = (d * 179) >> 8;
+ 
+         xs[2] = x;
+diff --git a/src/ov_SC06_030/ov_SC06_030_jr_8017C8D0.c b/src/ov_SC06_030/ov_SC06_030_jr_8017C8D0.c
+index e1013fbd7f0..820d322255c 100644
+--- a/src/ov_SC06_030/ov_SC06_030_jr_8017C8D0.c
++++ b/src/ov_SC06_030/ov_SC06_030_jr_8017C8D0.c
+@@ -2917,7 +2917,7 @@ extern s32 func_80010A08(s32 a0);
+ extern u16 GetTPage(s32 a0, s32 a1, s32 a2, s32 a3);
+ extern s32 func_8005A600(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+ extern s32 AddPrim(s32 a0, void *a1);
+-extern s32 D_800A651C;
++extern OtPair_800A651C D_800A651C[];
+ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+ 
+ /* $v0 at exit: result of func_80010A08 or result of AddPrim; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x14C, ov_SC06_030 objdump */
+@@ -2927,7 +2927,7 @@ s32 func_8017DE08(s32 a0)
+     s32 ot;
+     s32 tp;
+ 
+-    ot = *(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14));
++    ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a;
+ 
+     p = (u8 *)func_80010A08(0x30);
+     if (p != 0) {
+diff --git a/src/ov_SC06_030/ov_SC06_030_jr_8017F65C.c b/src/ov_SC06_030/ov_SC06_030_jr_8017F65C.c
+index 93da7a91d86..0a877a508a2 100644
+--- a/src/ov_SC06_030/ov_SC06_030_jr_8017F65C.c
++++ b/src/ov_SC06_030/ov_SC06_030_jr_8017F65C.c
+@@ -3881,7 +3881,7 @@ void func_80181164(a0)
+     extern void SetTransMatrix(void *a0);
+     extern void RotTransSV(void *a0, void *a1, void *a2);
+     extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
+-    extern s32  D_800A651C;
++    extern OtPair_800A651C D_800A651C[];
+     extern s16  guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+     extern u8   guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
+     extern s32  D_80126950;
+@@ -3927,7 +3927,7 @@ void func_80181164(a0)
+         d = ((D_80126950 + 0x1F4) * 48) / ret;
+         x = o.sxy[0];
+         y = o.sxy[1];
+-        ot = *(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + ret;
++        ot = D_800A651C[(u16)guess_g_DoubleBufferIndex].a + ret;
+         e = (d * 179) >> 8;
+ 
+         xs[2] = x;
+diff --git a/src/ov_SC07_006/ov_SC07_006.c b/src/ov_SC07_006/ov_SC07_006.c
+index c0fc80e02fe..49e0233904c 100644
+--- a/src/ov_SC07_006/ov_SC07_006.c
++++ b/src/ov_SC07_006/ov_SC07_006.c
+@@ -1184,7 +1184,7 @@ void func_8012D3AC(void) {
+     extern s32 func_80010A08(s32);
+     extern void SetRotMatrix(void *);
+     extern void SetTransMatrix(void *);
+-    extern s32 D_800A651C;
++    extern OtPair_800A651C D_800A651C[];
+     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
+     extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+     void func_8012D3B4(s32 arg0, s32 arg1, s32 arg2) {
+@@ -1199,7 +1199,7 @@ void func_8012D3AC(void) {
+         SetTransMatrix(&guess_g_CameraWsMatrix);
+         temp_v0_2 = RotTransPers(arg0, temp_v0 + 8, &sp10, &sp14);
+         if ((temp_v0_2 > 0) && (sp14 >= 0) && (RotTransPers(arg1, temp_v0 + 0xC, &sp10, &sp14) > 0) && (sp14 >= 0)) {
+-            AddPrim(*(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + (temp_v0_2 * 4), temp_v0);
++            AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex].a + (temp_v0_2 * 4), temp_v0);
+         }
+     }  /* dedup: shared engine-core @0x8012d3b4 (src/shared) */
+ 
+@@ -1212,7 +1212,7 @@ void func_8012D3AC(void) {
+     extern s32 func_80010A08(s32);
+     extern void SetRotMatrix(void *);
+     extern void SetTransMatrix(void *);
+-    extern s32 D_800A651C;
++    extern OtPair_800A651C D_800A651C[];
+     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
+     extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+     void func_8012D4B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+@@ -1232,7 +1232,7 @@ void func_8012D3AC(void) {
+         temp_v0_2 = RotTransPers((s32)sp10, temp_v0 + 8, &sp20, &sp24);
+         if ((temp_v0_2 > 0) && (sp24 >= 0) &&
+             (RotTransPers((s32)sp18, temp_v0 + 0xC, &sp20, &sp24) > 0) && (sp24 >= 0)) {
+-            AddPrim(*(s32 *)((s8 *)&D_800A651C + ((u16)guess_g_DoubleBufferIndex * 0x14)) + (temp_v0_2 * 4), temp_v0);
++            AddPrim(D_800A651C[(u16)guess_g_DoubleBufferIndex].a + (temp_v0_2 * 4), temp_v0);
+         }
+     }  /* dedup: shared engine-core @0x8012d4b4 (src/shared) */
+ 
+diff --git a/src/shared/ov/func_80186764.h b/src/shared/ov/func_80186764.h
+index a06e1dcfb40..c859cd4c607 100644
+--- a/src/shared/ov/func_80186764.h
++++ b/src/shared/ov/func_80186764.h
+@@ -17,7 +17,7 @@ extern u8 D_801E828E;
+ extern u8 D_801E829E;
+ extern u8 D_801E82AC;
+ extern u8 D_801DD528;
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ extern s32 D_801270C8;
+ void func_80186764(s32 param_1)
+ {
+@@ -48,9 +48,9 @@ void func_80186764(s32 param_1)
+     s0 = ((s32 (*)(void))guess_AllocModelObject)();
+     *(s32 *)(param_1 + 0xCC) = s0;
+     ((void (*)(s32, void *))guess_InitModelObject)(s0, &D_801DD528);
+-    *(s32 *)(s0 + 0x20) = (*(s32 *)&D_8018AF28);
++    *(s32 *)(s0 + 0x20) = D_8018AF28[0];
+     func_8001D0E8(s0, 0xDC, 0x98);
+-    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, &(*(s32 *)&D_8018AF28));
++    ((void (*)(s32, void *))guess_StartActorSequence)(param_1, D_8018AF28);
+     *(s16 *)(param_1 + 2) = 1;
+     *(u16 *)(param_1 + 0xFC) = 0x10;
+     *(s32 *)(param_1 + 0xDC) = D_801270C8;
+diff --git a/src/shared/ov/func_80186C44__684a4f85.h b/src/shared/ov/func_80186C44__684a4f85.h
+index a758659f764..0985e74582e 100644
+--- a/src/shared/ov/func_80186C44__684a4f85.h
++++ b/src/shared/ov/func_80186C44__684a4f85.h
+@@ -5,7 +5,7 @@ extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
+ extern void guess_InitModelObject(s32, s32);
+ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
+ extern u8 D_801DCA30[];
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ void func_80186C44(void *a0) {
+     s32 v0 = ((s32 (*)(void *))guess_AllocModelObject)(a0);
+     *(int *)((char *)a0 + 0x20) = v0;
+diff --git a/src/shared/ov/func_80186CE8.h b/src/shared/ov/func_80186CE8.h
+index 6fdf493782f..c9bab12748f 100644
+--- a/src/shared/ov/func_80186CE8.h
++++ b/src/shared/ov/func_80186CE8.h
+@@ -7,7 +7,7 @@ extern void func_8001D0E8(s32 arg0, s32 arg1, s32 arg2);
+ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
+ extern void func_8012B200(Unkstruct_801202A0 *a0);
+ extern s16 D_801E0294[];
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ extern u8 D_8018F39C[];
+ void func_80186CE8(s32 a0) {
+     s32 v0;
+@@ -23,7 +23,7 @@ void func_80186CE8(s32 a0) {
+     v1 = (s32)D_8018F39C;
+     *(s32 *)(a0 + 0x58) = v1;
+     *(u16 *)(a0 + 0x5C) = (u16)((*(u16 *)(a0 + 0x5C)) | 0xC00);
+-    guess_StartActorSequence(a0, &(*(s32 *)&D_8018AF28));
++    guess_StartActorSequence(a0, D_8018AF28);
+     func_8012B200((u8 *)a0);
+     v0 = *(u16 *)(a0 + 0x2);
+     v0 = v0 + 1;
+diff --git a/src/shared/ov/func_80186E6C.h b/src/shared/ov/func_80186E6C.h
+index 7428d6b83c7..ad297e8a771 100644
+--- a/src/shared/ov/func_80186E6C.h
++++ b/src/shared/ov/func_80186E6C.h
+@@ -8,7 +8,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
+ extern void func_8012B200(Unkstruct_801202A0 *a0);
+ extern u8 D_801E071C;
+ extern u8 D_801E2164;
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ extern s32 D_8018F3B4;
+ void func_80186E6C(s32 param_1)
+ {
+@@ -27,7 +27,7 @@ void func_80186E6C(s32 param_1)
+     addr = (s32)&D_8018F3B4;
+     *(s32 *)(param_1 + 0x58) = addr | 0x40000000;
+     *(u16 *)(param_1 + 0x5C) |= 0xC00;
+-    guess_StartActorSequence(param_1, &(*(u8 *)&D_8018AF28));
++    guess_StartActorSequence(param_1, D_8018AF28);
+     v2 = 4;
+     if (*(s16 *)(param_1 + 0x70) != 0) {
+         v2 = 1;
+diff --git a/src/shared/ov/func_80187738.h b/src/shared/ov/func_80187738.h
+index e8ec1fa0943..872fa84336e 100644
+--- a/src/shared/ov/func_80187738.h
++++ b/src/shared/ov/func_80187738.h
+@@ -9,7 +9,7 @@ extern void func_8012B200(Unkstruct_801202A0 *a0);
+ extern u8 D_801E0CBC;
+ extern u8 D_801E087C;
+ extern u8 D_801E0B5C;
+-extern M2C_UNK D_8018AF28;
++extern s32 D_8018AF28[];
+ extern u16 D_800B99DC;
+ void func_80187738(s32 param_1) {
+     s32 v0;
