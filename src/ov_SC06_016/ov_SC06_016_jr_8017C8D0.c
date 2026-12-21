@@ -4827,7 +4827,7 @@ s32 func_80180D24(s32 arg0, s32 arg1, s32 arg2, s16 arg3)
     extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     extern s32 *D_80126B90;
     extern s16  D_80126B9A;
-    extern u8   guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     Pt_80187940_80180D24 a;
     Pt_80187940_80180D24 b;
 
@@ -4835,7 +4835,7 @@ s32 func_80180D24(s32 arg0, s32 arg1, s32 arg2, s16 arg3)
     ((void (*)(s32, s32, void *))guess_RotTransSVWithMatrix)(((Unkstruct_801202A0 *)arg0)->unk20.val + 0x54, arg2, &b);
 
     if (func_80135888((s32)guess_g_PlayerModelPtr, (s32)D_80126B90, (s32)&a, (s32)&b) != 0) {
-        guess_SetPlayerHit(1, 0x4201, arg3, 0x5a, &b, guess_g_BoxHitNormalX);
+        guess_SetPlayerHit(1, 0x4201, arg3, 0x5a, &b, &guess_g_BoxHitNormalX);
         D_80126B9A = arg3;
         return 1;
     }
@@ -5189,7 +5189,7 @@ void func_80181290(void *a0)
     extern u16  guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
     extern u16  guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
     extern s16  D_80126B9A;
-    extern u8   guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     Pt_80187940_80180D24 localA;
     Pt_80187940_80180D24 localB;
     s32 dist;
@@ -5211,7 +5211,7 @@ void func_80181290(void *a0)
     localB.unk2 -= 0x40;
 
     if (func_80135888((s32)guess_g_PlayerModelPtr, (s32)D_80126B90, (s32)&localA, (s32)&localB) != 0) {
-        guess_SetPlayerHit(1, 0x4201, dist, 0x5A, &localB, guess_g_BoxHitNormalX);
+        guess_SetPlayerHit(1, 0x4201, dist, 0x5A, &localB, &guess_g_BoxHitNormalX);
         D_80126B9A = dist;
         func_8012B0B4((unsigned int *)&outVal, dist, 0x9E);
         guess_g_PlayerPosX = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u - (u16)outVal;

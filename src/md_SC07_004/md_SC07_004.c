@@ -2934,7 +2934,7 @@ extern s16  guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_Player
 extern s16  guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
-extern u8   guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 
 void func_801A4570(Unkstruct_801202A0 *arg0)
 {
@@ -2973,7 +2973,7 @@ void func_801A4570(Unkstruct_801202A0 *arg0)
 
     if (func_80135888((s32)guess_g_PlayerModelPtr, (s32)D_80126B90, (s32)&localA, (s32)&localB) != 0) {
         s32 dist = func_8012B8A4((s16 *)arg0);
-        guess_SetPlayerHit(1, 4, dist, 0x40, (s32)&localB, (s32)guess_g_BoxHitNormalX);
+        guess_SetPlayerHit(1, 4, dist, 0x40, (s32)&localB, (s32)&guess_g_BoxHitNormalX);
     }
 }
 
@@ -3527,7 +3527,7 @@ extern Mtx32_801A90D8 D_800AE620;
 extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
-extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 
 s32 func_801A54F0(Unkstruct_801202A0 *param_1, s32 param_2)
 {
@@ -3560,7 +3560,7 @@ s32 func_801A54F0(Unkstruct_801202A0 *param_1, s32 param_2)
     RotTransSV((s32)&vec2, (s32)&vec2, &out);
 
     if (func_80135888((s32)guess_g_PlayerModelPtr, (s32)D_80126B90, (s32)&pos, (s32)&vec2) != 0) {
-        guess_SetPlayerHit(1, 1, 0, 0xA, (s32)&vec2, (s32)guess_g_BoxHitNormalX);
+        guess_SetPlayerHit(1, 1, 0, 0xA, (s32)&vec2, (s32)&guess_g_BoxHitNormalX);
         return 1;
     }
     return 0;
@@ -7363,7 +7363,7 @@ extern s16  guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_Player
 extern s16  guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
-extern u8   guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 
 s32 func_801AAF8C(SV_801AAF8C *src, SV_801AAF8C *ofs, s32 arg2)
 {
@@ -7409,7 +7409,7 @@ s32 func_801AAF8C(SV_801AAF8C *src, SV_801AAF8C *ofs, s32 arg2)
     RotTransSV((s32)&sv, (s32)&sv, &flag);
 
     if (func_80135888((s32)guess_g_PlayerModelPtr, (s32)D_80126B90, (s32)&pos, (s32)&sv) != 0) {
-        guess_SetPlayerHit(1, 1, 0, 0xA, (s32)&sv, (s32)guess_g_BoxHitNormalX);
+        guess_SetPlayerHit(1, 1, 0, 0xA, (s32)&sv, (s32)&guess_g_BoxHitNormalX);
         return 1;
     }
     return 0;

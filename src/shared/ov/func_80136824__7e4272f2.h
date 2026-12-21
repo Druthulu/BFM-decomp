@@ -1,7 +1,7 @@
 /* func_80136824 — shared body (overlay slot 0x80128158, h_exact 7e4272f2). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
-    extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
     extern s16 guess_g_BoxHitCenterY; // Names ledger: config/names.tsv guess_g_BoxHitCenterY
@@ -62,7 +62,7 @@ s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
         b4[2] = (s16) p[2];
     }
     guess_g_BoxHitNormalZ = 0;
-    (*(s16 *)guess_g_BoxHitNormalX) = 0;
+    guess_g_BoxHitNormalX.vx = 0;
     if (a1v & 1) {
         b4b = D_8017F05C;
         guess_g_BoxHitNormalY = 0xFFF;

@@ -2959,10 +2959,10 @@ void func_8018191C(s32 a0, void *a1, void *a2, s32 a3)
     extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     extern s32 *D_80126B90;
     extern s16  D_80126B9A;
-    extern u8   guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 
     if (func_80135888((s32)guess_g_PlayerModelPtr, (s32)D_80126B90, (s32)a1, (s32)a2) != 0) {
-        guess_SetPlayerHit(1, 0x4201, a3, 0x5A, a2, guess_g_BoxHitNormalX);
+        guess_SetPlayerHit(1, 0x4201, a3, 0x5A, a2, &guess_g_BoxHitNormalX);
         D_80126B9A = a3;
     }
 }

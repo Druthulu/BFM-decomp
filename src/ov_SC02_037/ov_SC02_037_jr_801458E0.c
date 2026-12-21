@@ -375,7 +375,7 @@ extern s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_8012DDA4(void);
 extern s32 func_8012DF34(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s16 D_80126B9A;
-extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern void func_8012DFBC(void);
 extern void func_8012DFCC(void);
 extern void func_8012E014(Unkstruct_801202A0 *a0);
@@ -2958,7 +2958,7 @@ s32 func_8014D820(s32 a0, u16 *a1, u16 *a2x)
 
     extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     extern u8 D_8018585C[];
-    extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
   /* BLOCK-SCOPE types — see the header note. `Ent_8014D820` at file scope collides with
      src/shared/engine_types.h:434 and kills the TU's cc1 stage (exit 33). */
@@ -3110,7 +3110,7 @@ a0v = a0;
 
   }
   r = func_80133784(0, &pos, (s32) (&desc));
-  if ((r == 0) || ((r == 0x2000) && (((*(u16 *) guess_g_BoxHitNormalX) | ((u16) guess_g_BoxHitNormalZ)) == 0)))
+  if ((r == 0) || ((r == 0x2000) && ((((u16)guess_g_BoxHitNormalX.vx) | ((u16) guess_g_BoxHitNormalZ)) == 0)))
   {
     ent->unk4.i.hi.u = desc.x - desc.f18;
     ent->unk8.i.hi.u = desc.y;

@@ -617,7 +617,7 @@ extern s32 func_80134510(s32 arg);
 extern s32 ratan2(s32 a0, s32 a1);
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 
 void func_801E5B3C(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *s1 = a0->unk64;
@@ -639,7 +639,7 @@ void func_801E5B3C(Unkstruct_801202A0 *a0) {
     CAST_ALIAS(s16, (u8 *)s0, 0xC) = sp[2];
     CAST_WIDTH(s32, (u8 *)s0, 4) = CAST_WIDTH(s32, (u8 *)s0, 4) & 0x7FFFFFFF;
     CAST_ALIAS(s16, (u8 *)s0, 0x10) = ratan2(guess_g_BoxHitNormalZ, guess_g_BoxHitNormalY) + 0x400;
-    s0->head.unk10.w.unk12.u = ratan2(*(s16 *)guess_g_BoxHitNormalX, guess_g_BoxHitNormalY);
+    s0->head.unk10.w.unk12.u = ratan2(guess_g_BoxHitNormalX.vx, guess_g_BoxHitNormalY);
     CAST_WIDTH(s16, (u8 *)s0, 0x14) = *(u16 *)(s1->unk20.val + 0x12) + 0x200;
 }
 

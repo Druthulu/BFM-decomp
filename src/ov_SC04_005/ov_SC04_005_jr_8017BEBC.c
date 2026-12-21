@@ -8524,7 +8524,7 @@ s32 func_801855A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
     extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     extern s32 *D_80126B90;
-    extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     s32 buf1[8];
     SVec_801861D0_801855A0 vecA;
     SVec_801861D0_801855A0 vecB;
@@ -8537,7 +8537,7 @@ s32 func_801855A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     CAST_WIDTH(SVec_801861D0_801855A0, arg0, 0xFC) = vecC;
     CAST_WIDTH(SVec_801861D0_801855A0, arg0, 0x104) = vecB;
     if (func_80135888((s32)guess_g_PlayerModelPtr, (s32)D_80126B90, (s32)&vecA, (s32)&vecB) != 0) {
-        guess_SetPlayerHit(1, 1, 0, arg3, (s32)&vecB, (s32)guess_g_BoxHitNormalX);
+        guess_SetPlayerHit(1, 1, 0, arg3, (s32)&vecB, (s32)&guess_g_BoxHitNormalX);
         return 1;
     }
     return 0;
@@ -8554,14 +8554,14 @@ s32 func_801856C0(s32 arg0) {
 
     extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     extern u8 D_801B5B84[];
-    extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     s32 buf1[2];
     s32 buf2[2];
 
     ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)guess_g_PlayerModelPtr + 0x34, (s32)D_801B5B84, (s32)buf1);
     ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)guess_g_PlayerModelPtr + 0x34, (s32)(D_801B5B84 + 8), (s32)buf2);
     if (func_80135888(((Unkstruct_801202A0 *)arg0)->unk20.p, ((Unkstruct_801202A0 *)arg0)->unk58.s, (s32)buf1, (s32)buf2) != 0) {
-        guess_SetPlayerHit(1, 0x18, *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk20.p + 0x12), 0x18, (s32)buf2, (s32)guess_g_BoxHitNormalX);
+        guess_SetPlayerHit(1, 0x18, *(s16 *)(((Unkstruct_801202A0 *)arg0)->unk20.p + 0x12), 0x18, (s32)buf2, (s32)&guess_g_BoxHitNormalX);
         return 1;
     }
     return 0;
@@ -9708,7 +9708,7 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void RotMatrixY(s32 a0, void *a1);
 extern s32 func_8012B8A4(s32);
 extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 
 
 void func_8018741C(void *a0)
@@ -9729,7 +9729,7 @@ void func_8018741C(void *a0)
     out[0] = out[0] + ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
     out[1] = out[1] + (((Unkstruct_801202A0 *)a0)->unk8.i.hi.u - t);
     out[2] = out[2] + ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
-    guess_SetPlayerHit(1, 0x4002, 0, 0x14, (s32)out, (s32)guess_g_BoxHitNormalX);
+    guess_SetPlayerHit(1, 0x4002, 0, 0x14, (s32)out, (s32)&guess_g_BoxHitNormalX);
 }
 
 

@@ -586,7 +586,7 @@ extern s32 func_8014E284(Unkstruct_80126B58 *a0, s16 *arg1, s16 *arg2);
 extern s32 func_8014E048(s32 a0, u16 *a1, u16 *a2); /* u16*: def lhu semantics (T5b reconcile; ptr param type codegen-neutral for the caller) */
 extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3);
 extern s32 func_80133784(s32 a0, void *a1, s32 a2);
-extern u8 guess_g_BoxHitNormalX[];   /* canonical TU type (engine_core) — read via *(u16*) cast */ // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+extern SVECTOR guess_g_BoxHitNormalX;   /* canonical TU type (engine_core) — read via *(u16*) cast */ // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s32 func_8014E048(s32 param_1, u16 * param_2, u16 * param_3);
 extern s32 func_8014E48C(s32 a0);
@@ -622,7 +622,7 @@ extern s32 func_8014F468(void);
 extern int func_8014F74C(Unkstruct_80126B58 *arg0);
 extern int func_8014F6F4(void);
 extern u8 D_800D3918[];
-extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern s32 D_801152BC;
 extern int func_8014F74C(Unkstruct_80126B58 *arg0);
 extern s32 func_8014FA70(Unkstruct_80126B58 *a0);
@@ -3485,7 +3485,7 @@ void func_8017F428(s32 self) {
         sp20 = sp18;
         sp20.vy -= 0x50;
         if (func_80135888(CAST_SIGN(s32 *, self, 0x20), ((Unkstruct_801202A0 *)self)->unk58.s, (s32)&sp18, (s32)&sp20) != 0) {
-            guess_SetPlayerHit(1, 0x4002, 0, 0xA, (s32)&sp20, (s32)guess_g_BoxHitNormalX);
+            guess_SetPlayerHit(1, 0x4002, 0, 0xA, (s32)&sp20, (s32)&guess_g_BoxHitNormalX);
         }
         CAST_ALIAS(u16, temp, 4) = 0x500;
         ((Unkstruct_801202A0 *)self)->blkDC.f.unkDC.val = -(((Unkstruct_801202A0 *)self)->blkDC.f.unkDC.val >> 2);

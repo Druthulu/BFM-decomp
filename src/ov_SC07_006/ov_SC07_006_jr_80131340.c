@@ -1840,7 +1840,7 @@ s32 func_801345F8(s32 arg)
 
 s32 func_801347A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
-    extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s32 guess_Vec3sDotAdd_2(SVECTOR *a0, SVECTOR *a1, s32 a2);
     extern s16 * D_8018A9A0;
     extern SVec * D_8018A99C;
@@ -1886,7 +1886,7 @@ s32 func_801347A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     D_8018A9A4->vx = D_8018A99C->vx;
     D_8018A9A4->vz = D_8018A99C->vz;
-    (*(Elem*)guess_g_BoxHitNormalX) = *pElem;
+    (*(Elem*)&guess_g_BoxHitNormalX) = *pElem;
     D_8018A99C->pad = pElem->vy;
     return 1;
 }
@@ -1960,7 +1960,7 @@ int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4)
 
 s32 func_80134C20(s16 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
-    extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
     extern void * D_8018A99C;
     extern void * D_8018A9A0;

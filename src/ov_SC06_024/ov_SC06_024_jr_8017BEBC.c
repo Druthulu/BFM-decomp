@@ -3949,7 +3949,7 @@ extern u8 *D_800A5E60;
 extern s32 D_801E1158;
 extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
-extern u8  guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern s32 guess_g_MainCameraAppliedViewPointX; // Names ledger: config/names.tsv guess_g_MainCameraAppliedViewPointX
 extern s32 guess_g_MainCameraAppliedViewPointY; // Names ledger: config/names.tsv guess_g_MainCameraAppliedViewPointY
 extern s32 guess_g_MainCameraAppliedViewPointZ; // Names ledger: config/names.tsv guess_g_MainCameraAppliedViewPointZ
@@ -4015,7 +4015,7 @@ void func_8017EC4C(s32 param_1)
     tmp = v[1];
     if (func_80135888((s32)guess_g_PlayerModelPtr, (s32)D_80126B90, (s32)&v[0], (s32)&v[1]) != 0) {
         guess_SetPlayerHit(1, 0x4018, *(s16 *)(((Unkstruct_801202A0 *)param_1)->unk20.p + 0x12), 0x96,
-                      (s32)&v[1], (s32)guess_g_BoxHitNormalX);
+                      (s32)&v[1], (s32)&guess_g_BoxHitNormalX);
     }
 
     d = ((Unkstruct_801202A0 *)param_1)->extD.kSC06_024_8017D804.unk102 - ((Unkstruct_801202A0 *)param_1)->extD.kSC06_024_8017D804.unk100;

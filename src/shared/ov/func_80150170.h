@@ -22,7 +22,7 @@ s32 func_80150170(Unkstruct_80126B58 *e) {
             *(s16 *)(((s32)e) + 0x78) = b[0];
             *(s16 *)(((s32)e) + 0x7a) = b[1];
             e->unk7C = b[2];
-            __builtin_memcpy((void *)(((s32)e) + 0x80), guess_g_BoxHitNormalX, 8);
+            __builtin_memcpy((void *)(((s32)e) + 0x80), &guess_g_BoxHitNormalX, 8);
         }
         e->unk7E &= 0xfffe;
         return 1;

@@ -1,7 +1,7 @@
 /* func_801365B8 — shared body (overlay slot 0x80128158, h_exact e5db37c5). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
-    extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
     extern s16 guess_g_BoxHitCenterY; // Names ledger: config/names.tsv guess_g_BoxHitCenterY
@@ -59,10 +59,10 @@ s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     guess_g_BoxHitNormalZ = 0;
     guess_g_BoxHitNormalY = 0;
     if ((a1c & 1) != 0) {
-        *(s16 *)guess_g_BoxHitNormalX = 0xFFF;
+        guess_g_BoxHitNormalX.vx = 0xFFF;
         M2C_FIELD(D_8017F810, s16 *, 0) = a2c + 2;
     } else {
-        *(s16 *)guess_g_BoxHitNormalX = -0xFFF;
+        guess_g_BoxHitNormalX.vx = -0xFFF;
         M2C_FIELD(D_8017F810, s16 *, 0) = a2c - 2;
     }
     *(s16 *)guess_g_BoxHitCenterX = (s16) ((s32) (arg0->unk4.s + arg0->unk6.s) >> 1);

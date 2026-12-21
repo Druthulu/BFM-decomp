@@ -389,7 +389,7 @@ extern s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_8012DDA4(void);
 extern s32 func_8012DF34(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s16 D_80126B9A;
-extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern void func_8012DFBC(void);
 extern void func_8012DFCC(void);
 extern void func_8012E014(Unkstruct_801202A0 *a0);
@@ -635,7 +635,7 @@ extern s32 func_80136334(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
 extern s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
 
 s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
-    extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s16 guess_g_BoxHitNormalY[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
     extern s16 guess_g_BoxHitCenterY[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterY
@@ -690,7 +690,7 @@ s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
         h0 = (arg0->unk4.s + arg0->unk6.s) >> 1;
         guess_g_BoxHitNormalY[0] = 0;
         ((SVECTOR *)guess_g_BoxHitCenterX)->vx = h0;
-        (*(s16 *)guess_g_BoxHitNormalX) = c0 - h0;
+        guess_g_BoxHitNormalX.vx = c0 - h0;
         c1 = ac[2];
         b4[2] = c1;
         h1 = (arg0->unkC.s + arg0->unkE.s) >> 1;
@@ -698,7 +698,7 @@ s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
         guess_g_BoxHitNormalZ[0] = c1 - h1;
         b4[1] = ac[1];
         guess_g_BoxHitCenterY[0] = (arg0->unk8.s + arg0->unkA.s) >> 1;
-        VectorNormalSS(guess_g_BoxHitNormalX, guess_g_BoxHitNormalX);
+        VectorNormalSS(&guess_g_BoxHitNormalX, &guess_g_BoxHitNormalX);
         guess_g_BoxHitFlags |= 1;
         return 1;
     }
@@ -795,7 +795,7 @@ s32 func_80136334(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     extern u8 D_8017E914;
     extern s16 *D_8017E918;
     extern u8 D_8017E91C;
-    extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
     extern s16 guess_g_BoxHitCenterY; // Names ledger: config/names.tsv guess_g_BoxHitCenterY
@@ -842,7 +842,7 @@ s32 func_80136334(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
         b4[1] = b0[1];
     }
     guess_g_BoxHitNormalY = 0;
-    (*(s16 *)guess_g_BoxHitNormalX) = 0;
+    guess_g_BoxHitNormalX.vx = 0;
     if (a1v & 1) {
         D_8017E918[2] = a2v + 2;
         guess_g_BoxHitNormalZ[0] = 0xFFF;
@@ -870,7 +870,7 @@ s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     extern u8 D_8017E914;
     extern s16 *D_8017E918;
     extern u8 D_8017E91C;
-    extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
     extern s16 guess_g_BoxHitCenterY; // Names ledger: config/names.tsv guess_g_BoxHitCenterY
@@ -928,10 +928,10 @@ s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     guess_g_BoxHitNormalZ = 0;
     guess_g_BoxHitNormalY = 0;
     if ((a1c & 1) != 0) {
-        *(s16 *)guess_g_BoxHitNormalX = 0xFFF;
+        guess_g_BoxHitNormalX.vx = 0xFFF;
         M2C_FIELD(D_8017E918, s16 *, 0) = a2c + 2;
     } else {
-        *(s16 *)guess_g_BoxHitNormalX = -0xFFF;
+        guess_g_BoxHitNormalX.vx = -0xFFF;
         M2C_FIELD(D_8017E918, s16 *, 0) = a2c - 2;
     }
     *(s16 *)guess_g_BoxHitCenterX = (s16) ((s32) (arg0->unk4.s + arg0->unk6.s) >> 1);
@@ -957,7 +957,7 @@ s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
     extern u8 D_8017E914;
     extern s16 *D_8017E918;
     extern u8 D_8017E91C;
-    extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
     extern s16 guess_g_BoxHitCenterY; // Names ledger: config/names.tsv guess_g_BoxHitCenterY
@@ -1019,7 +1019,7 @@ s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
         b4[2] = (s16) p[2];
     }
     guess_g_BoxHitNormalZ = 0;
-    (*(s16 *)guess_g_BoxHitNormalX) = 0;
+    guess_g_BoxHitNormalX.vx = 0;
     if (arg1 & 1) {
         b4b = D_8017E918;
         guess_g_BoxHitNormalY = 0xFFF;
@@ -1056,7 +1056,7 @@ s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2) {
 
 void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3) {
 
-    extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     extern s16 *D_8017E918;   /* holds a pointer value (*(u16**)&D_8017E918) */
     extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
@@ -1072,8 +1072,8 @@ void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3) {
     if (a0) {
         ((void (*)(void *, void *, void *))ApplyMatrixSV)((void *)a3, *(void **)&D_8017E918, *(void **)&D_8017E918);
         ((void (*)(void *, void *, void *))ApplyMatrixSV)((void *)a3, (void *)guess_g_BoxHitCenterX, (void *)guess_g_BoxHitCenterX);
-        ApplyRotMatrix((void *)guess_g_BoxHitNormalX, (void *)out);
-        *(s16 *)guess_g_BoxHitNormalX = out[0];
+        ApplyRotMatrix((void *)&guess_g_BoxHitNormalX, (void *)out);
+        guess_g_BoxHitNormalX.vx = out[0];
         guess_g_BoxHitNormalY = out[1];
         guess_g_BoxHitNormalZ = out[2];
     }

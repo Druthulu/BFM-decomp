@@ -4864,7 +4864,7 @@ extern s32 func_80134510(s32 arg);
 /* $v0 at exit: addiu $v0, $v0, 0x1 at ov_SC03_121:0x80181E2C; no byte-neutral return: `return 0;` moved `lhu v1,2(s3)` at +0x20C, ov_SC03_121 objdump */
 s32 func_80181C18(s32 param_1) {
 
-    extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern M2C_UNK D_801824B0;
     extern s32 D_801AEE38;
     extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);

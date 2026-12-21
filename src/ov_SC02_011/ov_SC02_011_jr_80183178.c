@@ -1180,7 +1180,7 @@ extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerP
 extern u8 D_801957CC;
 extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
-extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 
 extern s32 func_80185098(s32 a0, s32 a1);
 extern s32 func_8012CBCC(s32 a0);
@@ -1219,7 +1219,7 @@ void func_80184E00(s32 param_1)
     }
 
     func_8014C978();
-    guess_SetPlayerHit(1, 0xC001, 0, 0x3E8, (s32)&sv2, (s32)guess_g_BoxHitNormalX);
+    guess_SetPlayerHit(1, 0xC001, 0, 0x3E8, (s32)&sv2, (s32)&guess_g_BoxHitNormalX);
 
     ((Unkstruct_801202A0 *)param_1)->unk64->unk34.s = 4;
     ((Unkstruct_801202A0 *)param_1)->unkFC.s = 1;

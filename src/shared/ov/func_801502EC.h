@@ -4,7 +4,7 @@ extern s32 func_80135D20(s32 a0, s32 a1, void *a2);
 s32 func_801502EC(s32 e, void *a1, void *a2) {
     extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-    extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     SVECTOR save;
     SVECTOR test;
     s32 found;
@@ -23,7 +23,7 @@ s32 func_801502EC(s32 e, void *a1, void *a2) {
                             found = 1;
                             if (test.vy < *(s16 *)((s32)a1 + 2)) {
                                 __builtin_memcpy(a1, &test, 8);
-                                __builtin_memcpy(a2, guess_g_BoxHitNormalX, 8);
+                                __builtin_memcpy(a2, &guess_g_BoxHitNormalX, 8);
                             }
                         }
                     }

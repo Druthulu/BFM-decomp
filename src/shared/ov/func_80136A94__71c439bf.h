@@ -14,8 +14,8 @@ void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3) {
     if (a0) {
         ApplyMatrixSV((void *)a3, *(void **)&D_8017F810, *(void **)&D_8017F810);
         ApplyMatrixSV((void *)a3, (void *)guess_g_BoxHitCenterX, (void *)guess_g_BoxHitCenterX);
-        ApplyRotMatrix((void *)guess_g_BoxHitNormalX, (void *)out);
-        *(s16 *)guess_g_BoxHitNormalX = out[0];
+        ApplyRotMatrix((void *)&guess_g_BoxHitNormalX, (void *)out);
+        guess_g_BoxHitNormalX.vx = out[0];
         guess_g_BoxHitNormalY = out[1];
         guess_g_BoxHitNormalZ = out[2];
     }

@@ -358,7 +358,7 @@ extern s32 func_8012DDA4(void);
 extern s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_8012DF34(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s16 D_80126B9A;
-extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern void func_8012DFBC(void);
 extern void func_8012DFCC(void);
 extern void func_8012E014(Unkstruct_801202A0 *a0);
@@ -554,7 +554,7 @@ s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3) {
     extern u16 D_801A6A38;
     extern s32 D_801A6A3C;
     extern s32 D_801A6A5C;
-    extern u8 guess_g_BoxHitNormalX[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern u8 D_801152B0;
 
     s32 *p;
@@ -622,7 +622,7 @@ docall:
 
         if ((s16)acc != 0 || D_801A6A34 != 0) {
             if ((*(Box **)&D_80182550)->pad >= -0xBCB) {
-                *(Blk8_SC07_010_80135A4C *)guess_g_BoxHitNormalX = *(Blk8_SC07_010_80135A4C *)&D_801152B0;
+                *(Blk8_SC07_010_80135A4C *)&guess_g_BoxHitNormalX = *(Blk8_SC07_010_80135A4C *)&D_801152B0;
             }
             (*(Box **)&D_80182558)->vx = (u16)(*(Box **)&D_80182554)->vx;
             (*(Box **)&D_80182558)->vy = (u16)(*(Box **)&D_80182554)->vy;
