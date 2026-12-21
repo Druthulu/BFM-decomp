@@ -2775,7 +2775,7 @@ void func_8017D174(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     extern void func_80052E38(MATRIX2 *);
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u16 D_80187B44[];
 
     DVECTOR2 tmpxy[4];
@@ -2817,7 +2817,7 @@ void func_8017D174(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     part = (Part *)(arg1 + 0x14);
     nparts = ((Unkstruct_8017D174_4 *)arg1)->unk8;
     vtx = *(u8 **)(arg1 + 0x10);
-    ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
     ang = arg2;
     half = ang / 2;
     dy = arg3;

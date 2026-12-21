@@ -1240,7 +1240,7 @@ s32 func_8015AE2C(arg0)
 s32 arg0;
 {
     extern void (*D_80181584[])(void *);
-    extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
+    extern s16 guess_g_CameraRelativeYaw; extern u16 aCameraRelativeYaw_u __asm__("guess_g_CameraRelativeYaw"); // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
     extern u8 D_800D4BE0[];
     extern s32 D_800D4E94;
     extern s32 D_800D4ED4;
@@ -1356,11 +1356,11 @@ s32 arg0;
         }
     }
     if (func_800CF8B4() != 0) {
-        ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk10.w.unk12.u = ((*(u16 *)&guess_g_CameraRelativeYaw) + guess_GetCameraYaw(arg0)) & 0xFFF;
+        ((Unkstruct_8001C9D0 *)*(s32 *)(arg0 + 0x20))->head.unk10.w.unk12.u = ((aCameraRelativeYaw_u) + guess_GetCameraYaw(arg0)) & 0xFFF;
     }
     if (flag == 0) {
         if ((u8)((s32 (*)(s32))func_80148AFC)(arg0)) {
-            (*(u16 *)&guess_g_CameraRelativeYaw) = guess_GetCameraRelativeYaw(arg0);
+            (guess_g_CameraRelativeYaw) = guess_GetCameraRelativeYaw(arg0);
             ((void (*)(s32, s32))guess_SetWaitTimer_2)(arg0, 4);
             if (((Unkstruct_80126B58 *)arg0)->unk2C > -0x80000) {
                 ((Unkstruct_80126B58 *)arg0)->unk2C = -0x80000;
@@ -1382,7 +1382,7 @@ s32 arg0;
     } else {
         ((void (*)(s32))func_80172644)(arg0);
         if ((u8)((s32 (*)(s32))func_80148AFC)(arg0)) {
-            (*(u16 *)&guess_g_CameraRelativeYaw) = guess_GetCameraRelativeYaw(arg0);
+            (guess_g_CameraRelativeYaw) = guess_GetCameraRelativeYaw(arg0);
             guess_ClearMoveVector(arg0);
             guess_AddMoveVectorThenSetVelocity(arg0, 0, 0, 0xFFFF4000);
             ((Unkstruct_80126B58 *)arg0)->unk50 += ((Unkstruct_80126B58 *)arg0)->unk10.val;

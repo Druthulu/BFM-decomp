@@ -403,7 +403,7 @@ extern u8  D_800A4EFE[];
 extern u16 D_800A4E8E;
 extern u16 D_800A4E8A;
 extern s16 D_800A4E86;
-extern s8  D_800A4F17;
+extern s8  D_800A4F17; extern u8 aD800A4F17_b __asm__("D_800A4F17");
 extern u8  D_800A4F18;
 extern u8  D_8006AEF4;
 
@@ -470,7 +470,7 @@ void func_8002CDD8(void)
         }
     }
 
-    if (*(u8 *)&D_800A4F17 == 0) {
+    if (aD800A4F17_b == 0) {
         D_800A4F18 = 0;
         func_8002CFE4();
     } else {
@@ -647,10 +647,10 @@ void func_8002D29C(void) {
 }
 
 extern u8  D_800A4C6D[];
-extern s32 D_800A2B98;
-extern s32 D_800A2BA0;
-extern s32 D_800C7D20;
-extern s32 D_800C7D2C;
+extern s32 D_800A2B98; extern u16 aD800A2B98_u __asm__("D_800A2B98");
+extern s32 D_800A2BA0; extern u16 aD800A2BA0_u __asm__("D_800A2BA0");
+extern s32 D_800C7D20; extern u16 aD800C7D20_u __asm__("D_800C7D20");
+extern s32 D_800C7D2C; extern u16 aD800C7D2C_u __asm__("D_800C7D2C");
 
 void func_8002D320(void)
 {
@@ -678,11 +678,11 @@ void func_8002D320(void)
 
     if ((D_800A2B98 & 0xFF0000) != 0) {
         func_8003C23C(0, D_800A2B98 & 0xFF0000);
-        D_800A2B98 = *(u16 *)&D_800A2B98;
+        D_800A2B98 = aD800A2B98_u;
     }
     if ((D_800A2BA0 & 0xFF0000) != 0) {
         func_8003BE74(0, D_800A2BA0 & 0xFF0000);
-        D_800A2BA0 = *(u16 *)&D_800A2BA0;
+        D_800A2BA0 = aD800A2BA0_u;
     }
 
     s = D_800A4C28;
@@ -696,11 +696,11 @@ void func_8002D320(void)
 
     if ((D_800C7D20 & 0xFF0000) != 0) {
         func_8003C23C(1, D_800C7D20 & 0xFF0000);
-        D_800C7D20 = *(u16 *)&D_800C7D20;
+        D_800C7D20 = aD800C7D20_u;
     }
     if ((D_800C7D2C & 0xFF0000) != 0) {
         func_8003BE74(1, D_800C7D2C & 0xFF0000);
-        D_800C7D2C = *(u16 *)&D_800C7D2C;
+        D_800C7D2C = aD800C7D2C_u;
     }
 }
 
@@ -762,7 +762,7 @@ void func_8002D59C(s32 arg0, s32 arg1, s32 arg2) {
     u8 v0;
     s8 *p;
 
-    *(u8 *)&D_800A4F17 = 1;
+    D_800A4F17 = 1;
     id = arg0 & 0xFFFF;
     if (id < 0x80) {
         func_8002E138(id, arg1 & 0xFFFF, arg2 & 0xFFFF);
@@ -1163,7 +1163,7 @@ s32 func_8002DC68(u32 param_1, u32 param_2) {
         }
         p = &D_8006451C[id * 4];
     }
-    lk = (u8 *)&D_800A4F17;
+    lk = &aD800A4F17_b;
     old = *lk;
     *lk = 1;
     ret = 0;
@@ -1986,7 +1986,7 @@ extern void func_800346D0(s32);
 extern void func_8002F714(s32, s32);
 
 void func_8002EED8(s32 a0)
-{
+{ extern u8 aD800A4F17_ba[] __asm__("D_800A4F17");
     u8 *rec;
     s16 ret;
     u8 old;
@@ -2004,8 +2004,8 @@ void func_8002EED8(s32 a0)
         rec = &D_8006451C[ret * 4];
     }
 
-    old = *(u8 *)&D_800A4F17;
-    *(u8 *)&D_800A4F17 = 1;
+    old = aD800A4F17_ba[0];
+    aD800A4F17_ba[0] = 1;
 
     switch (*rec & 0x3F) {
     case 5:
@@ -2030,7 +2030,7 @@ void func_8002EED8(s32 a0)
         break;
     }
 
-    *(u8 *)&D_800A4F17 = old;
+    aD800A4F17_ba[0] = old;
 }
 
 
@@ -3483,12 +3483,12 @@ extern Slot_800_shared D_800A4C28[]; /* T21.c19: was a 0x48 view based at D_800A
 extern void func_8002EFF8(s32 a0, s32 a1);
 extern void func_80031988(Ent30D80 *arg0);
 
-void func_80030D80(Ent30D80 *arg0, s16 arg1) {
+void func_80030D80(Ent30D80 *arg0, s16 arg1) { extern u8 aD800A4F17_ba[] __asm__("D_800A4F17");
     u8 old;
     u8 flag;
 
-    old = *(u8 *)&D_800A4F17;
-    *(u8 *)&D_800A4F17 = 1;
+    old = aD800A4F17_ba[0];
+    aD800A4F17_ba[0] = 1;
 
     if (arg0->unk00.val != 0) {
         flag = 1;
@@ -3521,7 +3521,7 @@ void func_80030D80(Ent30D80 *arg0, s16 arg1) {
         arg0->unk4E = 0;
     }
 
-    *(u8 *)&D_800A4F17 = old;
+    aD800A4F17_ba[0] = old;
 }
 
 #include "common.h"
@@ -4336,7 +4336,7 @@ extern void func_800335B8(s32, s32);
 extern void func_8003324C(s32);
 extern void func_80032A74(Ent30D80 *, s32, Rec14 *, s32);
 
-s32 func_80032048(u32 arg0, u8 *p, u32 flags) {
+s32 func_80032048(u32 arg0, u8 *p, u32 flags) { extern u8 aD800A4F17_ba[] __asm__("D_800A4F17");
     Rec14 *rec;
     Ent30D80 *e;
     s32 idx;
@@ -4368,8 +4368,8 @@ s32 func_80032048(u32 arg0, u8 *p, u32 flags) {
         rec += b3;
     }
 
-    old = *(u8 *)&D_800A4F17;
-    *(u8 *)&D_800A4F17 = 1;
+    old = aD800A4F17_ba[0];
+    aD800A4F17_ba[0] = 1;
 
     ret = 0;
     v = rec->unk00;
@@ -4423,7 +4423,7 @@ s32 func_80032048(u32 arg0, u8 *p, u32 flags) {
     func_80032A74(e, idx, rec, (u16)flags);
 
 done:
-    *(u8 *)&D_800A4F17 = old;
+    aD800A4F17_ba[0] = old;
     return ret;
 }
 
@@ -6727,7 +6727,7 @@ void func_80034A9C(void *a0) {
     if (a1->unk1C.f.unk30 == 0x3FFF) {
         return;
     }
-    v1 = (u8 *)&D_800A4F17;
+    v1 = &aD800A4F17_b;
     old = *v1;
     *v1 = 1;
     a1->unk1C.f.unk32.s = 1;

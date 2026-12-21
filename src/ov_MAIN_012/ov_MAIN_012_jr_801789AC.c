@@ -5848,7 +5848,7 @@ void func_8017C364(void) {
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u16 D_80115114;
     extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-    u16 v0 = (*(u16 *)&guess_g_DoubleBufferIndex);
+    u16 v0 = (aD800B9A02);
     u16 v1 = D_80115114;
 
     v0 ^= 0x1;

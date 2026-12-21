@@ -3186,7 +3186,7 @@ extern Unkstruct_8012956C guess_g_RenderWork[];   /* TU line 53, verbatim */ // 
 void func_80180228(s32 a0)
 {
     extern void func_80017714(void *);
-    extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     /* §183 TYPE-shadowed-block-scope: adopt the twin's spelling for D_800A651C.
      * The typedef is declared BLOCK-SCOPE here so it shadows (never redefines)
      * the file-scope copy in src/shared/engine_types.h, which is byte-identical. */
@@ -3253,7 +3253,7 @@ void func_80180228(s32 a0)
 
     if (otz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 <
-          (u32)(((s32)aOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org)
+          (u32)(((s32)aOrderingTables[aD800B9A02].unk4.v0.org)
                 + otz * 4)) &&
         (flag1 & 0xFFFFEFFF) == 0) {
         pkt.unk0.v0.v[0].vz = (s16)otz;

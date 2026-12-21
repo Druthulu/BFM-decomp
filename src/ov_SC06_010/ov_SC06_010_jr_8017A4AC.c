@@ -3521,7 +3521,7 @@ extern void func_800547D8(s32, XMTX2 *);
 extern void func_80052E38(XMTX2 *);
 extern u8 *D_800A5E60;
 extern u8 D_800A6610[];
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 
@@ -3579,7 +3579,7 @@ void func_8017BEBC(s32 arg0)
     part = *(XPart **)(arg0 + 0xC);
     nparts = *(s32 *)(((Unkstruct_8017FA5C *)arg0)->unk8 + 8);
     vtx = *(u8 **)(((Unkstruct_8017FA5C *)arg0)->unk8 + 0x10);
-    ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
 
     for (j = 0; j < nparts; j++, part++) {
         vtp = &vt[0];
@@ -3994,7 +3994,7 @@ void func_8017CAD4(s32 *ctx, s32 *model, s32 mtxsrc)
     part = (XPart *)((u8 *)model + 0x14);
     nparts = CAST_WIDTH(s32, (u8 *)model, 8);
     vtx = CAST_WIDTH(u8 *, (u8 *)model, 0x10);
-    ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
 
     for (j = 0; j < nparts; j++, part++) {
         vtp = &vt[0];
@@ -9250,7 +9250,7 @@ extern u8 * func_8012913C(s32 arg0);
 extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern int func_8012D664(int arg0, int arg1, int arg2);
 
-extern u16 D_801270C0;
+extern u16 D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
 
 void func_80185550(s32 arg0) {
 
@@ -9274,7 +9274,7 @@ void func_80185550(s32 arg0) {
         ((Unkstruct_800B5BD8 *)*(s32 *)(arg0 + 0x20))->head.unk18.w.unk18.u = 0x1200;
         ((Unkstruct_800B5BD8 *)*(s32 *)(arg0 + 0x20))->head.unk18.w.unk1A.u = 0x1200;
         ((Unkstruct_8011DB30 *)arg0)->unk2.s = CAST_SIGN(u16, arg0, 2) + 1;
-    } else if (*(s16 *)&D_801270C0 == 1) {
+    } else if (aD801270C0_s == 1) {
         guess_AddVelocityToPos(arg0);
         guess_StepPairSequence(((Unkstruct_8011DB30 *)arg0)->unk20.val, arg0 + 0x24);
         ((Unkstruct_8011DB30 *)arg0)->unk1C.s -= 1;

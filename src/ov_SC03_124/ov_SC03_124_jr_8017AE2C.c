@@ -6254,7 +6254,7 @@ void func_80180D48(void)
 
 void func_80180E40(void *param_1) {
     extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
-    extern u8 guess_g_ClockMinute[]; // Names ledger: config/names.tsv guess_g_ClockMinute
+    extern u8 guess_g_ClockMinute[]; extern s16 aClockMinute_s __asm__("guess_g_ClockMinute"); // Names ledger: config/names.tsv guess_g_ClockMinute
     extern u8 D_8018FEB4[];
     extern u8 D_8018FEB6[];
     extern u8 D_8018FEB8[];
@@ -6284,7 +6284,7 @@ void func_80180E40(void *param_1) {
     var_s2 = 0;
     var_s0 = 0;
     var_s1 = (s16 *)&D_8018FEB4;
-    var_a0 = *(s16 *)guess_g_ClockMinute;
+    var_a0 = aClockMinute_s;
     var_v1 = 0;
     var_s4 = var_a0;
 

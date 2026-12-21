@@ -1,6 +1,6 @@
 /* func_80188134 — shared body (overlay slot 0x80128158, h_exact 7cb1faa0). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern u16 D_800B99DC;
+extern u16 D_800B99DC; extern u8 aD800B99DC_b __asm__("D_800B99DC");
 extern s32 D_8018F48C;
 extern u8 D_801A7604;
 extern u8 D_801A766C;
@@ -17,11 +17,11 @@ void func_80188134(s32 a0) {
     if (v0 == 0 ||
         *(s16 *)(*(s32 *)(s0 + 0x64) + 0xE) < *(s16 *)(s0 + 0xE) + *(s32 *)(s0 + 0xE8)) {
         if (*(s16 *)(s0 + 0x6) < 0) {
-            v0 = -(s32)*(u8 *)&D_800B99DC;
+            v0 = -(s32)aD800B99DC_b;
             v1 = *(s32 *)(s0 + 0x20);
         } else {
             v1 = *(s32 *)(s0 + 0x20);
-            v0 = *(u8 *)&D_800B99DC;
+            v0 = aD800B99DC_b;
         }
         do { *(s16 *)(v1 + 0x12) = v0; } while (0);
         guess_UpdateActorModelMatrix(s0);

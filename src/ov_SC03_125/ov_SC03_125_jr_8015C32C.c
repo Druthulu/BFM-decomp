@@ -2301,7 +2301,7 @@ extern void (*D_8018641C[])(void *);
 
 void func_8015EA3C(void *arg0) {
 
-    extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
+    extern s16 guess_g_CameraRelativeYaw; extern u16 aCameraRelativeYaw_u __asm__("guess_g_CameraRelativeYaw"); // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
     s32 invec[4];
     s32 outbuf[4];
     s32 temp;
@@ -2351,7 +2351,7 @@ Ldefault:
     }
     if (func_800CF8B4() != 0) {
         ((Unkstruct_80126B58 *)arg0)->unk20.m->head.unk10.w.unk12.u =
-            ((*(u16 *)&guess_g_CameraRelativeYaw) + ((s32 (*)(void *))guess_GetCameraYaw)(arg0)) & 0xFFF;
+            ((aCameraRelativeYaw_u) + ((s32 (*)(void *))guess_GetCameraYaw)(arg0)) & 0xFFF;
     }
     temp = func_80148E54(arg0);
     if ((s16)temp >= 0) {
@@ -3018,7 +3018,7 @@ extern void func_8015F00C(s32 *a0);
 
 void func_80160534(u8 *p) {
 
-    extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
+    extern s16 guess_g_CameraRelativeYaw; extern u16 aCameraRelativeYaw_u __asm__("guess_g_CameraRelativeYaw"); // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
     func_80149020((s32 *)p);
     func_80149034((s32 *)p);
     if ((D_80078EC0 & 0x7F) != 0 && (guess_GetPadPressed((s32 *)p) & 0x90) != 0) {
@@ -3053,7 +3053,7 @@ void func_80160534(u8 *p) {
     }
     if (func_800CF8B4() != 0) {
         ((Unkstruct_80126B58 *)p)->unk20.m->head.unk10.w.unk12.u =
-            ((*(u16 *)&guess_g_CameraRelativeYaw) + guess_GetCameraYaw((s32)p)) & 0xFFF;
+            ((aCameraRelativeYaw_u) + guess_GetCameraYaw((s32)p)) & 0xFFF;
     }
     guess_AddMoveVectorThenSetVelocity((s32)p, ((Unkstruct_80126B58 *)p)->unk234.val, ((Unkstruct_80126B58 *)p)->unk238.val,
                   ((Unkstruct_80126B58 *)p)->unk23C);
@@ -3643,7 +3643,7 @@ void func_8016216C(void)
 
 extern s32 func_800291DC(s32);
 extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
-extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMinute
+extern u8 guess_g_ClockMinute; extern s16 aClockMinute_s __asm__("guess_g_ClockMinute"); // Names ledger: config/names.tsv guess_g_ClockMinute
 extern u8 D_80078EB1;
 extern s32 D_801868BC;
 
@@ -3825,7 +3825,7 @@ s32 func_80162438(s32 _unused0) {
             guess_g_TargetTimeDigitsY = -guess_g_ScreenHeight / 2 + 0x10;
         }
         func_800242D0((s16)guess_GetTimeUntilGameVar12(), D_801C3048, 0x84);
-        if ((uVar2 & 0x7FFF) == (s32)(*(s16 *)&guess_g_ClockMinute)) {
+        if ((uVar2 & 0x7FFF) == (s32)(aClockMinute_s)) {
             func_80162760();
         }
     }

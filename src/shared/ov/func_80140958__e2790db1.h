@@ -4,7 +4,7 @@ s32 *func_80140958(ot, i, n)
 s32 *ot;
 s16 i;
 s16 n;
-{
+{ extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");
 
     extern s16 D_8011514E;
     extern u8 guess_g_MenuPanelSizes[]; extern s8 aMenuPanelSizes_s[] __asm__("guess_g_MenuPanelSizes"); /* T22.c33: the signed view */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
@@ -82,7 +82,7 @@ u32 mhi;
           j = 0;
           k = m;
           t3v = m * 4;                  /* [L3] explicit, must sit before the 3 constants */
-          pb = (u16 *) (&guess_g_DoubleBufferIndex);
+          pb = &aD800B9A02;
           m24 = 0xFFFFFF;
           mhi = 0xFF000000;
           for (; j < 2; j++)

@@ -3349,12 +3349,12 @@ extern void func_801292C8(Unkstruct_8011DB30 *a0);
 // @class: struct
 // @unstuck(P36): none — MATCH (array-of-fnptr %lo-fold + signed-halfword guard)
 
-extern u16 D_801270C0;
+extern u16 D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
 extern void (*D_80195FD8[])();
 
 void func_80187D90(int param_1)
 {
-    if (*(s16 *)&D_801270C0 != 3) {
+    if (aD801270C0_s != 3) {
         D_80195FD8[((Unkstruct_801202A0 *)param_1)->unk2.u]();
     }
 }

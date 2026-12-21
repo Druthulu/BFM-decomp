@@ -1874,7 +1874,7 @@ void func_8013E958()
     extern u8 D_80078EC0;
     extern u16 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
     extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-    extern u16 D_80115124;
+    extern u16 D_80115124; extern s16 aD80115124_s __asm__("D_80115124");
     extern s32 guess_g_MenuPanelSlideStep; // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
     extern s32 D_8017F720;
     extern void guess_CloseTextWindow0(void);
@@ -1882,7 +1882,7 @@ void func_8013E958()
     extern s32 func_800D0488(s32);
     extern void func_80141C0C(s32);
 
-    s16 *p = &(*(s16*)&D_80115124);
+    s16 *p = &(aD80115124_s);
     s16 i;
     s32 v;
     s16 m;
@@ -2058,7 +2058,7 @@ s32 func_8013EF88() {
 
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-    extern u16 D_80115124;
+    extern u16 D_80115124; extern s16 aD80115124_s __asm__("D_80115124");
     extern s32 guess_g_MenuPanelSlideStep; // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern s16 D_8017F6F8;
@@ -2078,7 +2078,7 @@ s32 func_8013EF88() {
         v = v - 1;
         guess_g_MenuTransitionTimer.field0 = v;
         if (v != 0) {
-            (*(int*)&guess_g_MenuPacketPtr) = guess_g_MenuTransitionTimer.arrB0[(*(unsigned short*)&guess_g_DoubleBufferIndex)];
+            (*(int*)&guess_g_MenuPacketPtr) = guess_g_MenuTransitionTimer.arrB0[(aD800B9A02)];
             ((void(*)(int, int))func_8013FAF8)(0, 5);
             for (i = 0; i < 5; i++) {
                 int a = *(int *)((char *)&(aMenuPanelSlideStep[0]) + (i << 2));
@@ -2099,7 +2099,7 @@ s32 func_8013EF88() {
             }
         }
     }
-    p124 = &(*(short*)&D_80115124);
+    p124 = &(aD80115124_s);
     {
         short x124 = *p124;
         if (x124 != 0) {
@@ -2108,7 +2108,7 @@ s32 func_8013EF88() {
         }
     }
     if (guess_g_MenuTransitionTimer.field0 == 0) {
-        if (D_80115114 == ((*(unsigned short*)&guess_g_DoubleBufferIndex) ^ 1)) {
+        if (D_80115114 == ((aD800B9A02) ^ 1)) {
             func_800D2624();
         } else {
             guess_g_MenuStep = guess_g_MenuStep + 1;

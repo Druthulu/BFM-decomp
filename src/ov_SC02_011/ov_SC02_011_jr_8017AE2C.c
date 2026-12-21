@@ -6156,7 +6156,7 @@ void func_8017FE64(s32 a0) {
 void func_8017FF34(s16 a0, void *a1, void *a2) {
     extern SVECTOR D_80126B30;
     extern s32 D_8012750C;
-    extern s16 D_8011F9C8;
+    extern s16 D_8011F9C8; extern s32 aD8011F9C8_w __asm__("D_8011F9C8");
     extern s16 D_80126B3A;
     extern void func_80174684(void *);
     extern void func_8017FF9C(void *);
@@ -6165,7 +6165,7 @@ void func_8017FF34(s16 a0, void *a1, void *a2) {
     D_80126B3A = a0;
     D_8012750C = (s32)a2;
     func_80174684((void *)func_8017FF9C);
-    *(s32 *)&D_8011F9C8 = 0;
+    aD8011F9C8_w = 0;
 }
 
 
@@ -6234,7 +6234,7 @@ extern void func_80171A1C(u8 *a0);
     }
 
 
-extern s16 D_80126B3A;
+extern s16 D_80126B3A; extern u16 aD80126B3A_u __asm__("D_80126B3A");
 extern s16 D_80126B3C;
 extern void func_8017EAC0(void *a0, s32 a1, s32 a2);
 extern void func_80171A1C(u8 *a0);
@@ -6242,7 +6242,7 @@ extern void func_80171A1C(u8 *a0);
 void func_8018015C(u8 *a0) {
     s32 v;
     if (*(u16 *)(a0 + 0xB8) & 0x8000) {
-        switch ((s16)(*(u16 *)&D_80126B3A - 2)) {
+        switch ((s16)(aD80126B3A_u - 2)) {
         case 0: v = 0; break;
         case 1: v = 1; break;
         case 2: v = 2; break;
@@ -6309,7 +6309,7 @@ void func_801802C0(s32 *a0) {
 }
 
 
-extern s16 D_8011F9C8;
+extern s16 D_8011F9C8; extern s32 aD8011F9C8_w __asm__("D_8011F9C8");
 extern s16 D_80126B3A;
 extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern void guess_SetGameFlag(s32, s32);
@@ -6331,7 +6331,7 @@ u8 *a0;
         return;
     }
     func_80147060(a0);
-    switch ((s16)(*(u16 *)&D_80126B3A - 2)) {
+    switch ((s16)(aD80126B3A_u - 2)) {
     case 0:
         guess_SetGameFlag(0x16, 1);
         func_80029514(0x85);
@@ -6349,7 +6349,7 @@ u8 *a0;
         guess_SetGameFlag(0x1A, 1);
         break;
     }
-    (*(s32 *)&D_8011F9C8) = 1;
+    (aD8011F9C8_w) = 1;
     func_80174650((s32)a0);
     func_80171A1C(a0);
 }
@@ -6962,7 +6962,7 @@ void func_80180FE4(s32 arg0)
     extern void func_80052E38(MTX80180FE4 *);
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     DVEC80180FE4 tmpxy[4];
     SVEC80180FE4 box[8];
@@ -6997,7 +6997,7 @@ void func_80180FE4(s32 arg0)
     part = *(Part80180FE4 **)(arg0 + 0xC);
     nparts = *(s32 *)(((Unkstruct_8017FA5C *)arg0)->unk8 + 8);
     vtx = *(u8 **)(((Unkstruct_8017FA5C *)arg0)->unk8 + 0x10);
-    ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
 
     for (j = 0; j < nparts; j++, part++) {
         wx = part->xx;

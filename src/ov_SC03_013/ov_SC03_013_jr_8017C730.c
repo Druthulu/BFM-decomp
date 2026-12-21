@@ -4060,7 +4060,7 @@ void func_8017F85C(void *a0)
 
 void func_8017F958(void *a0)
 {
-    extern s32 D_80127058;
+    extern s32 D_80127058; extern u8 aD80127058_b __asm__("D_80127058");
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
     extern void guess_SetWaitTimer(Unkstruct_801202A0 *, s32);
     s32 s1 = ((Unkstruct_801202A0 *)a0)->unk20.p;
@@ -4083,7 +4083,7 @@ void func_8017F958(void *a0)
             guess_RequestSound(0x854, 0);
             CAST_WIDTH(s32, s1, 4) &= 0x7FFFFFFF;
         }
-        if (*(u8 *)&D_80127058 == ((Unkstruct_801202A0 *)a0)->unkFC.s) {
+        if (aD80127058_b == ((Unkstruct_801202A0 *)a0)->unkFC.s) {
             guess_SetWaitTimer((s32 *)a0, 0x10);
             func_8012AD50(a0);
         }

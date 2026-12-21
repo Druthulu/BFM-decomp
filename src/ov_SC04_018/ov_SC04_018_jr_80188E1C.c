@@ -2445,7 +2445,7 @@ extern void func_8017553C(s32 *param);
 extern void func_801757A0(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80175590(void *arg0);
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_801757A0(s32);
 extern void func_80175624(void *a0);
 extern void func_801757E0(int);
@@ -3271,12 +3271,12 @@ s32 *func_80189214(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
     extern u8  D_80115138[];
     extern u8  guess_g_MenuPanelScrollTops[]; // Names ledger: config/names.tsv guess_g_MenuPanelScrollTops
     extern u8  guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
-    extern u8  guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    extern u8  guess_g_MenuPanelSizes[]; extern s8 aMenuPanelSizes_s[] __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern u16 guess_g_MenuFrameCounter; // Names ledger: config/names.tsv guess_g_MenuFrameCounter
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern u16 D_801B8DDA;
     extern u16 D_801B8DEE;
-    extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
 
     u16 *pb;
@@ -3308,7 +3308,7 @@ s32 *func_80189214(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
     *(s16 *)((u8 *)ot + 0x12) = 8;
     *(s16 *)((u8 *)ot + 0x10) = 8;
 
-    pb = (u16 *)&guess_g_DoubleBufferIndex;
+    pb = &aD800B9A02;
     c0 = ot[0];
     ot[0] = (c0 & 0xFF000000) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & 0xFFFFFF);
     LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) =
@@ -3332,7 +3332,7 @@ s32 *func_80189214(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
             k = m;
             eight = 8;
             __asm__ volatile("" :: "r"(pb), "r"(pb), "r"(pb), "r"(pb), "r"(pb));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
-            pb2 = (u16 *)&guess_g_DoubleBufferIndex;
+            pb2 = &aD800B9A02;
             m24 = 0xFFFFFF;
             mhi = 0xFF000000;
             q = (u8 *)ot + 0x14;
@@ -3345,7 +3345,7 @@ s32 *func_80189214(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
                     *(s16 *)(q - 10) = D_801B8DDA - 2;
                 } else {
                     s32 k2 = k * 2;
-                    if ((((s8 *)guess_g_MenuPanelSizes)[k2] - ((s8 *)guess_g_MenuPanelScrollTops)[k]) < 7) {
+                    if (((aMenuPanelSizes_s)[k2] - ((s8 *)guess_g_MenuPanelScrollTops)[k]) < 7) {
                         continue;
                     }
                     q[-7] = 0x38;
@@ -3975,7 +3975,7 @@ void func_80189EA0(void) {
     u8 c1, c2;
 
     pp  = (u32 **)&guess_g_MenuPacketPtr;
-    pbh = (u16 *)&guess_g_DoubleBufferIndex;
+    pbh = &aD800B9A02;
 
     p = *pp;
     ((PTag_8018C960_80189EA0 *)p)->b.len = 1;

@@ -1120,7 +1120,7 @@ extern int  D_800A4F28;            /* tick / timeout counter                    
 extern int  D_800A4F2C;            /* CdMode-derived settle budget                 */
 extern int  D_800A4F30;            /* remaining sub-stream repeat count (from n)   */
 extern int  D_800A4F34;            /* last sector position (stall detection)       */
-extern int  D_800A4F38;   /* §376: TU spelling (src/800_c.c:890); reached as a byte below */
+extern int  D_800A4F38; extern u8 aD800A4F38_b __asm__("D_800A4F38");   /* §376: TU spelling (src/800_c.c:890); reached as a byte below */
 extern u8   D_80068B60[];          /* per-resource descriptor table (0x10 stride)  */
 
 /* Second CD loader, DISTINCT from CdReadStateMachine: an 18-state machine (streamLoad_state) with
@@ -1163,7 +1163,7 @@ int StreamLoadStateMachine(int arg0, void *loc, int n) {
     switch (streamLoad_state) {
     case 0:
         D_800A4F30 = n;
-        *(u8 *)&D_800A4F38 = 0;
+        aD800A4F38_b = 0;
         D_800A6544 = 0;
         func_8002EC10();
         flags = &D_800A4E8E;
@@ -1314,7 +1314,7 @@ int StreamLoadStateMachine(int arg0, void *loc, int n) {
         if (*pb == 1) {
             streamLoad_state++;
         } else if (*pb == 2) {
-            *(u8 *)&D_800A4F38 = 1;
+            aD800A4F38_b = 1;
             streamLoad_state = 0x11;
             break;
         } else {
@@ -1345,7 +1345,7 @@ int StreamLoadStateMachine(int arg0, void *loc, int n) {
     case 16:
         sync = func_8004355C(1, result);
         if (sync != 5 && sync != 2) break;
-        pb = (u8 *)&D_800A4F38;
+        pb = &aD800A4F38_b;
         t = *pb;
         streamLoad_state = 0;
         if (t != 0) {

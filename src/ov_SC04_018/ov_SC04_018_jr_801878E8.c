@@ -3755,7 +3755,7 @@ void func_80188778(void) {
     func_8005A600((s32)ot, 0, 0, 0x15, 0);
 
     /* §36 bitfield-store OT link, exactly as in func_8018BCD4 next door. */
-    pbh = (u16 *)&guess_g_DoubleBufferIndex;
+    pbh = &aD800B9A02;
     ((W_S40_8018B238_80188778 *)ot)->w = 0x02000000;
     ((PTag_S40_8018B238_80188778 *)ot)->b.addr =
         ((PTag_S40_8018B238_80188778 *)(((u32 *)aFrontOrderingTables[*pbh].unk4.v0.org) + 2))->b.addr;

@@ -3663,7 +3663,7 @@ void func_8017EEA4(void *arg)
 /* D_801860AC — overlay-private 20-byte flash-script record (stride 0x14) */
 
 extern Fade_8017F074 D_801860AC[];
-extern short guess_g_DoubleBufferIndex;                    /* DROP WHEN BANKING (already in the TU) */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");                    /* DROP WHEN BANKING (already in the TU) */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 func_80010A08(s32);
 extern s32 AddPrim(s32, void *);
 extern void func_8012E28C(s32 arg0, s32 arg1);
@@ -5176,7 +5176,7 @@ void func_80181658(void *a0)
 
     if ((((Unkstruct_8017E2EC_3 *)stk)->unk48 & 0xFFFFEFFF) == 0) {
         idx = ((Unkstruct_8017E2EC_3 *)stk)->unk50 + 1;
-        ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+        ot = (u32)&D_800A6610[(aD800B9A02) << 14];
         {
             u16 flags2 = ((Unkstruct_800B5BD8 *)a0)->head.unk2C.u;
             if ((flags2 & 0xC000) != 0) {

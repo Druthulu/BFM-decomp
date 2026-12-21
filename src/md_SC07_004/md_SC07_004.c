@@ -1897,7 +1897,7 @@ extern void func_8014CBD8(void);
 extern void func_801A3114(s32 *a0);
 
 extern s32 guess_g_PlayerActor[4]; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern u16 D_80126CE0;
+extern u16 D_80126CE0; extern s16 aD80126CE0_s __asm__("D_80126CE0");
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s16 D_801AFB90;
 extern s32 D_801AFAB8;
@@ -1924,7 +1924,7 @@ void func_801A2F34(s32 a0) {
             *(u16 *)(a0 + 0xE6) = *(u16 *)(a0 + 0xE6) + 1;
         }
     } else if (v1 != 1) {
-        if (*(s16 *)(a0 + 0x98) == 0 && *(s16 *)&D_80126CE0 >= D_801AFB90) {
+        if (*(s16 *)(a0 + 0x98) == 0 && aD80126CE0_s >= D_801AFB90) {
             s0 = &D_801BC9EC;
             func_8001C924(*(s32 *)(a0 + 0x20), s0);
             *(s32 *)(*(s32 *)(a0 + 0x20) + 0x20) = (s32)D_80063548;
@@ -3919,7 +3919,7 @@ void func_801A5E60(s32 a0, u8 *v)
 
     pv = v;
     {
-        u32 tv = *(u16 *)&guess_g_DoubleBufferIndex;
+        u32 tv = guess_g_DoubleBufferIndex;
         u32 bv = (u32)&D_800A6610;
         pot = (u32 *)((tv << 14) + bv);
     }
@@ -7294,7 +7294,7 @@ void func_801AADA8(s32 arg0, s32 arg1, s32 arg2)
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
     extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern void func_80016638(void *a0, s32 a1, s32 a2);
 
     s32 sp10;
@@ -7316,7 +7316,7 @@ void func_801AADA8(s32 arg0, s32 arg1, s32 arg2)
     if ((temp_v0_2 > 0) && (sp14 >= 0) &&
         (RotTransPers(arg1, temp_v0 + 0xC, &sp10, &sp14) > 0) && (sp14 >= 0)) {
         /* addPrim(otp, p) == setaddr(p, getaddr(otp)), setaddr(otp, p) */
-        bidx = (u16 *)&guess_g_DoubleBufferIndex;
+        bidx = &aD800B9A02;
         depth4 = temp_v0_2 * 4;
         tag = *(u32 *)temp_v0;
         tag &= 0xFF000000;
@@ -10143,7 +10143,7 @@ void func_801AEC38(s32 a0, Unkstruct_801AE734 *a1, s32 a2)
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s32 func_80010A08(s32);
 
     Mtx_801AEC38 mtx;           /* sp+0x10 */
@@ -10163,7 +10163,7 @@ void func_801AEC38(s32 a0, Unkstruct_801AE734 *a1, s32 a2)
     s32 w2;
 
     {
-        u32 tv = *(u16 *)&guess_g_DoubleBufferIndex;
+        u32 tv = aD800B9A02;
         u32 bv = (u32)&D_800A6610;
         pot = (u32 *)((tv << 14) + bv);
     }
@@ -10340,7 +10340,7 @@ void func_801AF368(Unkstruct_800B5BD8 *a0)
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern void RotMatrixZ(s32 a0, void *a1);
 
     u8 stk[0x60];                        /* sp+0x10 .. sp+0x6F */
@@ -10373,7 +10373,7 @@ void func_801AF368(Unkstruct_800B5BD8 *a0)
 
     if ((((Unkstruct_8017E2EC_3 *)stk)->unk48 & 0xFFFFEFFF) == 0) {
         idx = ((Unkstruct_8017E2EC_3 *)stk)->unk50 + 1;
-        ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+        ot = (u32)&D_800A6610[(aD800B9A02) << 14];
         {
             u16 flags2 = a0->head.unk2C.u;
             if ((flags2 & 0xC000) != 0) {

@@ -1,6 +1,6 @@
 /* func_8017DE8C — shared body (overlay slot 0x80128158, h_text 56bde5a7). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8017DE8C(u8 *a0) {
+void func_8017DE8C(u8 *a0) { extern u16 aD80126B3A_u __asm__("D_80126B3A"); extern s32 aD8011F9C8_w __asm__("D_8011F9C8");
     u16 flags = *(u16 *)(a0 + 0xB8);
 
     if (flags & 0x4000) {
@@ -11,7 +11,7 @@ void func_8017DE8C(u8 *a0) {
         return;
     }
     func_80147060(a0);
-    switch ((s16)(*(u16 *)&D_80126B3A - 2)) {
+    switch ((s16)(aD80126B3A_u - 2)) {
     case 0:
         guess_SetGameFlag(0x16, 1);
         func_80029514(0x85);
@@ -29,7 +29,7 @@ void func_8017DE8C(u8 *a0) {
         guess_SetGameFlag(0x1A, 1);
         break;
     }
-    (*(s32 *)&D_8011F9C8) = 1;
+    (aD8011F9C8_w) = 1;
     func_80174650((s32)a0);
     func_80171A1C(a0);
 }

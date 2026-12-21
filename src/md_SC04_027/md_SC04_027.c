@@ -187,7 +187,7 @@ extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_Menu
 extern u8 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 extern u8 D_800B9A15;
 extern s16 D_80115126;
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
 extern s16 D_801F2184;
 extern s16 D_801F2188[0];
@@ -211,7 +211,7 @@ void func_801E8120(void) {
 
     (void)&frame_pad;
 
-    idx = *(u16 *)&guess_g_DoubleBufferIndex;
+    idx = aD800B9A02;
     guess_g_MenuPacketPtr = *(s32 *)(guess_g_MenuPacketBases + (idx << 2));
     if (D_801F2188[0] == 0) {
         D_801F2488 = func_8002B0B4(D_801F2470, D_801F2474, D_801F2478);
@@ -267,7 +267,7 @@ void func_801E821C(void) {
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u16 D_80115114;
     extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-    u16 v0 = (*(u16 *)&guess_g_DoubleBufferIndex);
+    u16 v0 = (aD800B9A02);
     u16 v1 = D_80115114;
 
     v0 ^= 0x1;
@@ -565,7 +565,7 @@ Lmid:
 }
 
 
-void func_801E88D0(void) {
+void func_801E88D0(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferIndex");
     extern s32 aMenuPacketPtr[] __asm__("guess_g_MenuPacketPtr"); /* one-word view without a struct cast (T18.c20, was E4) */
    /* 0x14 stride */
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
@@ -622,9 +622,9 @@ void func_801E88D0(void) {
     func_8005A600(ot, 0, 0, 0x15, 0);
 
     *(s32 *)ot = 0x02000000;
-    *(s32 *)ot = (LOWU(aFrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2]) & 0xFFFFFF) | 0x02000000;
-    LOWU(aFrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2]) =
-        (LOWU(aFrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2]) & 0xFF000000) | ((u32)ot & 0xFFFFFF);
+    *(s32 *)ot = (LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) & 0xFFFFFF) | 0x02000000;
+    LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) =
+        (LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) & 0xFF000000) | ((u32)ot & 0xFFFFFF);
 
     ot += 0x28;
     aMenuPacketPtr[0] = ot;
@@ -1311,7 +1311,7 @@ s32 *func_801E9BE0(Unkstruct_8017DD28 *out) {
     out->unkC = 0x70;
     out->unkD = 0x10;
     out->unk4 = 0x64808080;
-    pb = (u16 *)&guess_g_DoubleBufferIndex;
+    pb = &aD800B9A02;
     out->unkE = 0x4056;
 
     d = n - 0x60;                                   /* [L2] */

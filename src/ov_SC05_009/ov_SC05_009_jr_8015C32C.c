@@ -2581,7 +2581,7 @@ void func_8016216C(void)
 
 extern s32 func_800291DC(s32);
 extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
-extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMinute
+extern u8 guess_g_ClockMinute; extern s16 aClockMinute_s __asm__("guess_g_ClockMinute"); // Names ledger: config/names.tsv guess_g_ClockMinute
 extern u8 D_80078EB1;
 extern s32 D_80181600;
 
@@ -2716,7 +2716,7 @@ s32 func_80162438(s32 _unused0) {
             guess_g_TargetTimeDigitsY = -guess_g_ScreenHeight / 2 + 0x10;
         }
         func_800242D0((s16)guess_GetTimeUntilGameVar12(), D_801959E8, 0x84);
-        if ((uVar2 & 0x7FFF) == (s32)(*(s16 *)&guess_g_ClockMinute)) {
+        if ((uVar2 & 0x7FFF) == (s32)(aClockMinute_s)) {
             func_80162760();
         }
     }

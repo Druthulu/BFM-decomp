@@ -1049,7 +1049,7 @@ void func_8013E5E8(void)
 
 extern u8 D_80078EC0;
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-extern u16 D_80115124;
+extern u16 D_80115124; extern s16 aD80115124_s __asm__("D_80115124");
 extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
 extern u8 guess_g_MenuPanelScrollTops[]; // Names ledger: config/names.tsv guess_g_MenuPanelScrollTops
 extern s32 D_80187EBC;
@@ -1171,7 +1171,7 @@ void func_8013E958()
     extern s32 func_800D0488(s32);
     extern void func_80141C0C(s32);
 
-    s16 *p = &(*(s16*)&D_80115124);
+    s16 *p = &(aD80115124_s);
     s16 i;
     s32 v;
     s16 m;
@@ -1219,7 +1219,7 @@ extern unsigned char *guess_GetStoryGoalText(void);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_8013E958(void);
 
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
@@ -1356,7 +1356,7 @@ s32 func_8013EF88() {
         v = v - 1;
         guess_g_MenuTransitionTimer.field0 = v;
         if (v != 0) {
-            (*(int*)&guess_g_MenuPacketPtr) = guess_g_MenuTransitionTimer.arrB0[(*(unsigned short*)&guess_g_DoubleBufferIndex)];
+            (*(int*)&guess_g_MenuPacketPtr) = guess_g_MenuTransitionTimer.arrB0[(aD800B9A02)];
             ((void(*)(int, int))func_8013FAF8)(0, 5);
             for (i = 0; i < 5; i++) {
                 int a = *(int *)((char *)&(aMenuPanelSlideStep[0]) + (i << 2));
@@ -1377,7 +1377,7 @@ s32 func_8013EF88() {
             }
         }
     }
-    p124 = &(*(short*)&D_80115124);
+    p124 = &(aD80115124_s);
     {
         short x124 = *p124;
         if (x124 != 0) {
@@ -1386,7 +1386,7 @@ s32 func_8013EF88() {
         }
     }
     if (guess_g_MenuTransitionTimer.field0 == 0) {
-        if (D_80115114 == ((*(unsigned short*)&guess_g_DoubleBufferIndex) ^ 1)) {
+        if (D_80115114 == ((aD800B9A02) ^ 1)) {
             func_800D2624();
         } else {
             guess_g_MenuStep = guess_g_MenuStep + 1;
@@ -1470,13 +1470,13 @@ extern u16 D_80115120;
 extern u16 guess_g_MenuPadRepeatTimer; // Names ledger: config/names.tsv guess_g_MenuPadRepeatTimer
 extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern s16 guess_g_MenuExitRequest; // Names ledger: config/names.tsv guess_g_MenuExitRequest
-extern u16 guess_g_MenuSwapSlot; // Names ledger: config/names.tsv guess_g_MenuSwapSlot
+extern u16 guess_g_MenuSwapSlot; extern s16 aMenuSwapSlot_s __asm__("guess_g_MenuSwapSlot"); // Names ledger: config/names.tsv guess_g_MenuSwapSlot
 extern u8  guess_g_MenuPanelScrollTops[]; // Names ledger: config/names.tsv guess_g_MenuPanelScrollTops
-extern s16 D_8011514C;
+extern s16 D_8011514C; extern u8 aD8011514C_b __asm__("D_8011514C");
 extern s16 D_8011514E;
-extern u8  D_80115152;
-extern u8 guess_g_MenuPanelSizes[];   /* macro-canonical redecl (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-extern u8 D_8011515C;     /* macro-canonical redecl (§8e) */
+extern u8  D_80115152; extern s16 aD80115152_s __asm__("D_80115152");
+extern u8 guess_g_MenuPanelSizes[]; extern u16 aMenuPanelSizes_h __asm__("guess_g_MenuPanelSizes");   /* macro-canonical redecl (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+extern u8 D_8011515C; extern u16 aD8011515C_u __asm__("D_8011515C");     /* macro-canonical redecl (§8e) */
 extern u8  D_80187BB8[];
 extern u8  D_80187BD0[];
 extern u16 D_80187AD4[];
@@ -1540,7 +1540,7 @@ s32 func_8013F350(void) {
         }
         i = i + 1;
     } while (i < 6);
-    *(u16 *)guess_g_MenuPanelSizes = i | 0x100;
+    aMenuPanelSizes_h = i | 0x100;
 
     switch (guess_g_MenuPanel) { /* jtbl_801D8860 */
     case 0:
@@ -1574,25 +1574,25 @@ s32 func_8013F350(void) {
             r = ((s32 (*)(s32))guess_GetMenuPanelCursorIndex)(2);
             pf = &guess_g_MenuPadPressed;
             if ((*pf & 0x40) != 0) {
-                if ((*(s16 *)&guess_g_MenuSwapSlot) == 0) {
+                if ((aMenuSwapSlot_s) == 0) {
                     if ((guess_GetGameVarByte(D_80187BD0[(s16)r]) & 0xFF) != 0 && (*pf & 0x40) != 0) {
                         guess_g_MenuPanel = 5;
-                        *(s16 *)&D_80115152 = 0;
+                        aD80115152_s = 0;
                         func_80141C0C(3);
                         return 1;
                     }
                     func_80141C0C(5);
                 } else {
-                    guess_SwapGameVarSlots((s16)r, (*(s16 *)&guess_g_MenuSwapSlot) & 0xF);
+                    guess_SwapGameVarSlots((s16)r, (aMenuSwapSlot_s) & 0xF);
                     guess_g_MenuSwapSlot = 0;
                     func_80141C0C(3);
                     return 1;
                 }
             } else if ((*pf & 0x20) != 0) {
-                if ((*(s16 *)&guess_g_MenuSwapSlot) == 0) {
+                if ((aMenuSwapSlot_s) == 0) {
                     guess_g_MenuSwapSlot = r | 0x8000;
                 } else {
-                    guess_SwapGameVarSlots((s16)r, (*(s16 *)&guess_g_MenuSwapSlot) & 0xF);
+                    guess_SwapGameVarSlots((s16)r, (aMenuSwapSlot_s) & 0xF);
                     guess_g_MenuSwapSlot = 0;
                 }
                 func_80141C0C(3);
@@ -1725,7 +1725,7 @@ s32 func_8013F350(void) {
                 D_8011514C = 0;
             }
         }
-        *(u16 *)&D_8011515C = D_80187AD4[guess_g_MenuCategory];
+        aD8011515C_u = D_80187AD4[guess_g_MenuCategory];
         if ((chg << 0x10) != 0) {
             func_80141C0C(1);
         }
@@ -1856,19 +1856,19 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         func_8005A600((s32)ot, 0, 0, 0x15, 0);
         flag3 = flag;
         *ot = 0x2000000;
-        *ot = (guess_g_FrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v1.unk0[2] & 0xFFFFFF) | 0x2000000;
-        guess_g_FrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v1.unk0[2] =
-            (guess_g_FrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v1.unk0[2] & 0xFF000000) | ((u32)ot & 0xFFFFFF);
+        *ot = (guess_g_FrontOrderingTables[aD800B9A02].unk4.v1.unk0[2] & 0xFFFFFF) | 0x2000000;
+        guess_g_FrontOrderingTables[aD800B9A02].unk4.v1.unk0[2] =
+            (guess_g_FrontOrderingTables[aD800B9A02].unk4.v1.unk0[2] & 0xFF000000) | ((u32)ot & 0xFFFFFF);
         ot = func_800D29F8(flag3,
                            func_800D27DC(flag3 != 0, ot + 10, &D_8018751C[i], 8, D_8011516A[i].vx),
                            &D_8018781C[i], 2, D_8011516A[i].vx);
     }
     pp = &D_80187E94;
     if (*pp == 0xE) {
-        ot = func_80137D08(ot, &guess_g_FrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex], 2);
+        ot = func_80137D08(ot, &guess_g_FrontOrderingTables[aD800B9A02], 2);
     }
     if (*pp != 0 && D_80187E96 != 0) {
-        ot = func_8013AB54(ot, guess_g_FrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v1.unk0 + 2, (s32)(pp - 2), 0x8000);
+        ot = func_8013AB54(ot, guess_g_FrontOrderingTables[aD800B9A02].unk4.v1.unk0 + 2, (s32)(pp - 2), 0x8000);
     }
     guess_g_MenuPacketPtr = (s32)ot;
 }
@@ -2258,7 +2258,7 @@ s16 n;
 {
 
     extern s16 D_8011514E;
-    extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    extern u8 guess_g_MenuPanelSizes[]; extern s8 aMenuPanelSizes_s[] __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern Hw4 D_8011516A[];
     extern Prim4 D_8018798C[];
     extern Prim4 *D_80187A80[];
@@ -2333,7 +2333,7 @@ u32 mhi;
           j = 0;
           k = m;
           t3v = m * 4;                  /* [L3] explicit, must sit before the 3 constants */
-          pb = (u16 *) (&guess_g_DoubleBufferIndex);
+          pb = &aD800B9A02;
           m24 = 0xFFFFFF;
           mhi = 0xFF000000;
           for (; j < 2; j++)
@@ -2350,7 +2350,7 @@ u32 mhi;
             else
             {
               s32 k2 = k * 2;
-              if ((((s8 *) guess_g_MenuPanelSizes)[k2] - ((s8 *) guess_g_MenuPanelScrollTops)[k]) < 2)
+              if (((aMenuPanelSizes_s)[k2] - ((s8 *) guess_g_MenuPanelScrollTops)[k]) < 2)
               {
                 continue;
               }
@@ -2729,7 +2729,7 @@ s32 func_801418F8(void) {
     if (t >= 4) {
         guess_g_MenuPanel = t - 3;
     }
-    *(u16*)guess_g_MenuPanelSizes = 0x106;
+    aMenuPanelSizes_h = 0x106;
     if ((guess_TestGameFlag(0x1C) & 0xFF) == 0) {
         D_801D95C8 = &D_80187B34;
         D_801D95CC = &D_80187BC0;
@@ -2738,7 +2738,7 @@ s32 func_801418F8(void) {
         D_801D95CC = &D_80187BC8;
     }
     D_8011515A = 0x104;
-    *(u16*)&D_8011515C = 0x104;
+    aD8011515C_u = 0x104;
     D_8011515E = 0x129;
     D_80115162 = 0x103;
     D_80115166 = 0x105;
@@ -2767,13 +2767,13 @@ s32 func_80141A60()
     s32 frame_pad[2];
     (void)&frame_pad;
 
-    guess_g_MenuPacketPtr = ((int *)guess_g_MenuPacketBases)[(*(unsigned short *)&guess_g_DoubleBufferIndex)];
+    guess_g_MenuPacketPtr = ((int *)guess_g_MenuPacketBases)[(aD800B9A02)];
     func_8013F350();
     if ((*(unsigned short *)&guess_g_MenuPanel) >= 4) {
         func_8013FAF8((short)(*(unsigned short *)&guess_g_MenuPanel), (short)((*(unsigned short *)&guess_g_MenuPanel) + 1));
     }
     func_8013FAF8(2, 3);
-    v = ((int(*)(int, int))func_8014032C)(2, (short)((*(unsigned char *)&D_8011514C) + (*(unsigned char *)&D_8011514D) * (*(unsigned char *)&D_8011515C)));
+    v = ((int(*)(int, int))func_8014032C)(2, (short)((aD8011514C_b) + (*(unsigned char *)&D_8011514D) * (D_8011515C)));
     if (v != 0 && v != guess_g_MenuHelpText) {
         guess_g_MenuHelpText = v;
         guess_CloseTextWindow0();
@@ -2941,12 +2941,12 @@ extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 // @class: struct
 // @unstuck(P36): none — MATCH (array-of-fnptr %lo-fold + signed-halfword guard)
 
-extern u16 D_801270C0;
+extern u16 D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
 extern void (*D_80187F64[])();
 
 void func_801427EC(int param_1)
 {
-    if (*(s16 *)&D_801270C0 != 3) {
+    if (aD801270C0_s != 3) {
         D_80187F64[((Unkstruct_801202A0 *)param_1)->unk2.u]();
     }
 }
@@ -3006,7 +3006,7 @@ extern void func_80142A80(void);
 
 void func_80142A10(int param_1)
 {
-    if (*(s16 *)&D_801270C0 != 3) {
+    if (aD801270C0_s != 3) {
         D_80188218[*(u16 *)(param_1 + 2)]();
         if (*(s16 *)(param_1 + 0xFC) != 0) {
             ((void (*)(int))func_80142A80)(param_1);

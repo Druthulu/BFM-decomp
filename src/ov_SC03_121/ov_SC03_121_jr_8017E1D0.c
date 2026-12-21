@@ -4567,7 +4567,7 @@ extern u16 GetTPage(s32 tp, s32 abr, s32 x, s32 y);
 extern s32 func_8005A600(s32 p, s32 dfe, s32 dtd, s32 tpage, s32 tw);
 extern s32 AddPrim(s32 ot, void *p);
 
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 /* OT-block table @ D_800A651C, 0x14 stride; word 0 of each row is the OT base.
    Declared through an __asm__ alias in the RAWEST form (s32 [] + a *5 index) so it can
@@ -4600,7 +4600,7 @@ void func_801813E8(s32 param_1) {
     otz = RotTransPers((s32)L.v10, (s32)L.sxy, &L.p, &L.flag);
     if (otz > 0) {
         if (L.flag >= 0) {
-            ot = D_800A651C[(*(u16 *)&guess_g_DoubleBufferIndex) * 5] + otz * 4;
+            ot = D_800A651C[(aD800B9A02) * 5] + otz * 4;
             prim = func_80010A08(0x30);
             if (prim != 0) {
                 func_8005A600((s32)prim, 1, 0, (u16)GetTPage(0, 1, 0, 0), 0);

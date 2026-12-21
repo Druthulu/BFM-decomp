@@ -5204,7 +5204,7 @@ void func_8017D898(s32 arg0)
     part = *(Part **)(arg0 + 0xC);
     nparts = *(s32 *)(((Unkstruct_8017FA5C *)arg0)->unk8 + 8);
     vtx = *(u8 **)(((Unkstruct_8017FA5C *)arg0)->unk8 + 0x10);
-    ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
 
     for (j = 0; j < nparts; j++, part++) {
         wx = part->xx;

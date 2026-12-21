@@ -2449,7 +2449,7 @@ extern void func_8017553C(s32 *param);
 extern void func_801757A0(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80175590(void *arg0);
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_801757A0(s32);
 extern void func_80175624(void *a0);
 extern void func_801757E0(int);
@@ -4681,7 +4681,7 @@ void func_80189440(s32 arg0, SV_189440 *v)
 
     col = ((Unkstruct_801202A0 *)arg0)->blkDC.f.extC.kSC06_029_80189B38.unkE0;
     m = *(MTX *)&D_800AE620;
-    ot = (u32 *)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32 *)&D_800A6610[(aD800B9A02) << 14];
     RotMatrixZ(v[0x35].vx, &m);
     m.t[0] = v[0x34].vz;
     m.t[1] = -0xF2;

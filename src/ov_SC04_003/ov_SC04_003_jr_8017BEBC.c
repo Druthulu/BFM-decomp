@@ -3678,7 +3678,7 @@ void func_8017E4F4(void *a0, void *a1)
     extern void func_8001E378(void *a0);
     extern void func_8017E910(void *a0, void *a1, u32 *a2, u32 *a3);
     extern u8 D_800A6610[];
-    extern short guess_g_DoubleBufferIndex; /* Names ledger: config/names.tsv guess_g_DoubleBufferIndex */ /* TU-visible spelling (engine_core.h + ov_SC01_000.c col-0);
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); /* Names ledger: config/names.tsv guess_g_DoubleBufferIndex */ /* TU-visible spelling (engine_core.h + ov_SC01_000.c col-0);
                                 * unsigned access forced at the use — §8d sub-class (b) */
 
     Vec8_80182FD4 base;
@@ -3694,7 +3694,7 @@ void func_8017E4F4(void *a0, void *a1)
     s32 i;
     u16 w;
 
-    ot = (u32 *)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32 *)&D_800A6610[(aD800B9A02) << 14];
     s = CAST_SIGN(Poly12Obj *, (s32)a0, 0x20);
     if (s == 0) {
         return;

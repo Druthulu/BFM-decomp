@@ -2451,7 +2451,7 @@ extern void func_8017553C(s32 *param);
 extern void func_801757A0(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80175590(void *arg0);
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_801757A0(s32);
 extern void func_80175624(void *a0);
 extern void func_801757E0(int);
@@ -6088,7 +6088,7 @@ void func_80181E04(void)
     func_800547D8((s32)&D_801F3168, &mtx);
     func_80052E38(&mtx);
 
-    ot = &D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = &D_800A6610[(aD800B9A02) << 14];
     pkt = D_800A5E60;
 
     for (i = 0; i < 0x100; i++) {

@@ -4667,7 +4667,7 @@ extern Unkstruct_8012956C guess_g_RenderWork[];   /* TU line 46, verbatim */ // 
 void func_80187EE8(s32 a0)
 {
     extern void func_80017714(void *);
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     /* §183 TYPE-shadowed-block-scope: adopt the TU's own spelling for D_800A651C
      * (src/ov_SC03_014/ov_SC03_014_jr_801848E4.c:5339, `extern Ot_8018B23C D_800A651C[];`).
      * The typedef is declared BLOCK-SCOPE here so it shadows (never redefines) the
@@ -4733,7 +4733,7 @@ void func_80187EE8(s32 a0)
 
     if (otz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 <
-          (u32)(((s32)aOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org)
+          (u32)(((s32)aOrderingTables[aD800B9A02].unk4.v0.org)
                 + otz * 4)) &&
         (flag1 & 0xFFFFEFFF) == 0) {
         pkt.unk0.v0.v[0].vz = (s16)otz;
@@ -6669,7 +6669,7 @@ void func_8018AA98(s32 arg0)
     extern s32 D_800A5E60;
     extern s32 D_800A651C;
     extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s16 D_801EADE4;
     extern s16 D_801EADE6;
     extern s16 D_801EADE8;
@@ -6744,7 +6744,7 @@ void func_8018AA98(s32 arg0)
     *(s16 *)(p + 0x1A) = by;
 
     /* addPrim(otp, p) == setaddr(p, getaddr(otp)), setaddr(otp, p) */
-    bidx = (u16 *)&guess_g_DoubleBufferIndex;
+    bidx = &aD800B9A02;
     pv = *(u32 *)p;
     pv &= 0xFF000000;
     *(u32 *)p = pv |

@@ -2455,7 +2455,7 @@ extern void func_8017553C(s32 *param);
 extern void func_801757A0(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80175590(void *arg0);
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_801757A0(s32);
 extern void func_80175624(void *a0);
 extern void func_801757E0(int);
@@ -3491,7 +3491,7 @@ void func_8017C974(s32 arg0)
     extern u8 D_801E1AD8[];
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     s16 rect[4];
     DVEC2_C974 tmpxy[4];
@@ -3524,7 +3524,7 @@ void func_8017C974(s32 arg0)
     func_8017C294(D_801E1AD8, rect, ((Unkstruct_8017FA5C *)arg0)->unk60);
 
     pkt = D_800A5E60;
-    ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
 
     cx0 = (rect[0] + 0x4000) / 512;
     cx1 = (rect[0] + rect[2] + 0x4000) / 512 + 2;
@@ -6397,7 +6397,7 @@ s32 func_80181824(s32 param_1, s32 param_2)
 extern s32 func_80010A08(s32);
 
 void func_80181A60(SVec_80181A60 *v)
-{
+{ extern u16 aB9A02[] __asm__("guess_g_DoubleBufferIndex");
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
     LineF2_80181A60 *p;
     u8 *mx;
@@ -6430,12 +6430,12 @@ void func_80181A60(SVec_80181A60 *v)
         gte_stflg(&flag);
         if ((flag & ~0x1000) == 0) {
             do { mFF = 0xFF000000; } while (0);
-            ix = *(u16 *)&guess_g_DoubleBufferIndex;
+            ix = aB9A02[0];
             tag0 = *(u32 *)p;
             tag0 = tag0 & mFF;
             sh = otz * 4;
             *(u32 *)p = tag0 | (*(u32 *)(sh + ((s32)aOrderingTables[ix].unk4.v0.org)) & m24);
-            sh = sh + ((s32)aOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org);
+            sh = sh + ((s32)aOrderingTables[aB9A02[0]].unk4.v0.org);
             *(u32 *)sh = (*(u32 *)sh & mFF) | ((u32)p & m24);
         }
     }

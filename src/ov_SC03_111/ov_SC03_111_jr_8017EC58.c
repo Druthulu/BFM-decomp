@@ -2456,7 +2456,7 @@ extern void func_8017553C(s32 *param);
 extern void func_801757A0(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80175590(void *arg0);
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_801757A0(s32);
 extern void func_80175624(void *a0);
 extern void func_801757E0(int);
@@ -2724,7 +2724,7 @@ void func_8017EC58(s32 arg0)
     extern void func_80052E38(MATRIX2 *);
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];
-    extern short guess_g_DoubleBufferIndex;   /* TU-visible spelling (engine_core.h + ov_SC01_000.c col-0); unsigned access forced at use — §8d sub-class (b) */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");   /* TU-visible spelling (engine_core.h + ov_SC01_000.c col-0); unsigned access forced at use — §8d sub-class (b) */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     DVECTOR2 tmpxy[4];
     SVECTOR2 box[8];
@@ -2758,7 +2758,7 @@ void func_8017EC58(s32 arg0)
     part = *(Part **)(arg0 + 0xC);
     nparts = ((Unkstruct_8017EC58_2 *)*(s32 *)(arg0 + 8))->unk8;
     vtx = *(u8 **)(((Unkstruct_8017EC58 *)arg0)->unk8 + 0x10);
-    ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
 
     for (j = 0; j < nparts; j++, part++) {
         wx = part->xx;
@@ -3125,7 +3125,7 @@ void func_8017FB38(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
         pkt = D_800A5E60;
 
         nparts = *(s32 *)(arg1 + 8);
-        ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+        ot = (u32)&D_800A6610[(aD800B9A02) << 14];
         rot = arg2;
         zoff = arg3;
         vtx = *(u8 **)(arg1 + 0x10);
@@ -3861,12 +3861,12 @@ void func_80181344(void) {
 // @class: struct
 // @unstuck(P36): none — MATCH (array-of-fnptr %lo-fold + signed-halfword guard)
 
-extern u16 D_801270C0;
+extern u16 D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
 extern void (*D_80188B68[])();
 
 void func_801814D0(int param_1)
 {
-    if (*(s16 *)&D_801270C0 != 3) {
+    if (aD801270C0_s != 3) {
         D_80188B68[((Unkstruct_801202A0 *)param_1)->unk2.u]();
     }
 }

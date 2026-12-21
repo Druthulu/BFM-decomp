@@ -3209,7 +3209,7 @@ extern void guess_SaveGroundedPos(Unkstruct_80126B58 *self);
 void func_8015EA3C(void *arg0) {
 
     extern void (*D_8018CAA8[])(void *);
-    extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
+    extern s16 guess_g_CameraRelativeYaw; extern u16 aCameraRelativeYaw_u __asm__("guess_g_CameraRelativeYaw"); // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
     s32 invec[4];
     s32 outbuf[4];
     s32 temp;
@@ -3259,7 +3259,7 @@ Ldefault:
     }
     if (func_800CF8B4() != 0) {
         ((Unkstruct_80126B58 *)arg0)->unk20.m->head.unk10.w.unk12.u =
-            ((*(u16 *)&guess_g_CameraRelativeYaw) + ((s32 (*)(void *))guess_GetCameraYaw)(arg0)) & 0xFFF;
+            ((aCameraRelativeYaw_u) + ((s32 (*)(void *))guess_GetCameraYaw)(arg0)) & 0xFFF;
     }
     temp = func_80148E54(arg0);
     if ((s16)temp >= 0) {
@@ -3973,7 +3973,7 @@ void func_80160534(u8 *p) {
 
     extern u8  D_80078EC0;
     extern u8  D_80078EBF;
-    extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
+    extern s16 guess_g_CameraRelativeYaw; extern u16 aCameraRelativeYaw_u __asm__("guess_g_CameraRelativeYaw"); // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
     extern void (*D_8018CAA8[])(void *);
     func_80149020((s32 *)p);
     func_80149034((s32 *)p);
@@ -4009,7 +4009,7 @@ void func_80160534(u8 *p) {
     }
     if (func_800CF8B4() != 0) {
         ((Unkstruct_80126B58 *)p)->unk20.m->head.unk10.w.unk12.u =
-            ((*(u16 *)&guess_g_CameraRelativeYaw) + guess_GetCameraYaw((s32)p)) & 0xFFF;
+            ((aCameraRelativeYaw_u) + guess_GetCameraYaw((s32)p)) & 0xFFF;
     }
     guess_AddMoveVectorThenSetVelocity((s32)p, ((Unkstruct_80126B58 *)p)->unk234.val, ((Unkstruct_80126B58 *)p)->unk238.val,
                   ((Unkstruct_80126B58 *)p)->unk23C);

@@ -3884,12 +3884,12 @@ void func_8017F090(s32 param_1) {
 }
 
 
-extern s32 D_80127058;
+extern s32 D_80127058; extern u8 aD80127058_b __asm__("D_80127058");
 extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 void func_8017F100(s32 a0) {
-    if (*(u8 *)&D_80127058 == ((Unkstruct_801202A0 *)a0)->unkFC.s) {
+    if (aD80127058_b == ((Unkstruct_801202A0 *)a0)->unkFC.s) {
         guess_SetWaitTimer((s32 *)a0, 0x10);
         func_8012AD50((void *)a0);
     }

@@ -2394,7 +2394,7 @@ extern s32 func_80161208(void *a0);  /* canonical no-proto (§17a-1) */
 extern void guess_SaveGroundedPos(Unkstruct_80126B58 *self);
 
 extern void (*D_801891B8[])(void *);
-extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
+extern s16 guess_g_CameraRelativeYaw; extern u16 aCameraRelativeYaw_u __asm__("guess_g_CameraRelativeYaw"); // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
 
 void func_8015EA3C(void *arg0) {
     s32 invec[4];
@@ -2446,7 +2446,7 @@ Ldefault:
     }
     if (func_800CF8B4() != 0) {
         ((Unkstruct_8001C9D0 *)*(s32 *)((u8 *)arg0 + 0x20))->head.unk10.w.unk12.u =
-            ((*(u16 *)&guess_g_CameraRelativeYaw) + ((s32 (*)(void *))guess_GetCameraYaw)(arg0)) & 0xFFF;
+            ((aCameraRelativeYaw_u) + ((s32 (*)(void *))guess_GetCameraYaw)(arg0)) & 0xFFF;
     }
     temp = func_80148E54(arg0);
     if ((s16)temp >= 0) {
@@ -3216,7 +3216,7 @@ void func_80160534(u8 *p) {
     }
     if (func_800CF8B4() != 0) {
         ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->head.unk10.w.unk12.u =
-            ((*(u16 *)&guess_g_CameraRelativeYaw) + guess_GetCameraYaw((s32)p)) & 0xFFF;
+            ((aCameraRelativeYaw_u) + guess_GetCameraYaw((s32)p)) & 0xFFF;
     }
     guess_AddMoveVectorThenSetVelocity((s32)p, ((Unkstruct_80126B58 *)p)->unk234.val, ((Unkstruct_80126B58 *)p)->unk238.val,
                   ((Unkstruct_80126B58 *)p)->unk23C);
@@ -3831,7 +3831,7 @@ void func_8016216C(void)
 
 extern s32 func_800291DC(s32);
 extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
-extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMinute
+extern u8 guess_g_ClockMinute; extern s16 aClockMinute_s __asm__("guess_g_ClockMinute"); // Names ledger: config/names.tsv guess_g_ClockMinute
 extern u8 D_80078EB1;
 extern s32 D_80189658;
 
@@ -4007,7 +4007,7 @@ s32 func_80162438(s32 _unused0) {
             guess_g_TargetTimeDigitsY = -guess_g_ScreenHeight / 2 + 0x10;
         }
         func_800242D0((s16)guess_GetTimeUntilGameVar12(), D_801D9718, 0x84);
-        if ((uVar2 & 0x7FFF) == (s32)(*(s16 *)&guess_g_ClockMinute)) {
+        if ((uVar2 & 0x7FFF) == (s32)(aClockMinute_s)) {
             func_80162760();
         }
     }

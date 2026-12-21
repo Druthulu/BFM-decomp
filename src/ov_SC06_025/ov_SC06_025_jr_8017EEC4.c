@@ -2866,7 +2866,7 @@ extern s32 func_8012EF70(s32 a0, Vec3s *a1);
 
 extern s32 RotTransPers(s32, s32, s32 *, s32 *);
 extern void func_8017F424(s16 *);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern SV_8017EF94 D_8018890C[][4];
 extern Quad_8017EF94 D_801B1B58;
 extern s32 D_801B1B74;
@@ -2897,7 +2897,7 @@ void func_8017EF94(V_8017EEC4 *arg0, s32 arg1) {
         return;
     }
     sp30.vx = sp30.vx + 0x78;
-    if (*(u16 *)&guess_g_DoubleBufferIndex != 0) {
+    if (aD800B9A02 != 0) {
         t = sp30.vy + 0x64;
     } else {
         t = sp30.vy + 0x154;
@@ -4966,7 +4966,7 @@ void func_80181E08(s32 arg0) {
         } while (0);  // !FAKE: do-while
         __asm__("" : "=r"(otz) : "0"(otz));  // !FAKE: launder — pass: 3.40 T11 crack G23; instrument: delever_search --try partial (29 tries) wall:combine-copy-merge
         otz = func_801823D4(otz, -0x1A);
-        AddPrim(((s32)aOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, q);
+        AddPrim(((s32)aOrderingTables[aD800B9A02].unk4.v0.org) + otz * 4, q);
         func_8012E28C(otz, zpush);
         i++;
         pa++;
@@ -4987,7 +4987,7 @@ void func_80181E08(s32 arg0) {
         RotTransPers((s32)&pa[(i + 1) % 12], (s32)&t->f10, &p, &flag);
         RotTransPers(arg0 + 0xF4, (s32)&t->f18, &p, &flag);
         otz = func_801823D4(otz, -0x1A);
-        AddPrim(((s32)aOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org) + otz * 4, t);
+        AddPrim(((s32)aOrderingTables[aD800B9A02].unk4.v0.org) + otz * 4, t);
         func_8012E28C(otz, zpush);
     }
 }

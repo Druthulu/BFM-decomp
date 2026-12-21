@@ -2433,7 +2433,7 @@ extern void func_8017553C(s32 *param);
 extern void func_801757A0(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80175590(void *arg0);
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_801757A0(s32);
 extern void func_80175624(void *a0);
 extern void func_801757E0(int);
@@ -2682,7 +2682,7 @@ void func_8017BEBC(s32 arg0)
     extern void func_80052E38(MATRIX2 *);
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];
-    extern short guess_g_DoubleBufferIndex;   /* TU-visible spelling (engine_core.h + ov_SC01_000.c col-0); unsigned access forced at use — §8d sub-class (b) */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");   /* TU-visible spelling (engine_core.h + ov_SC01_000.c col-0); unsigned access forced at use — §8d sub-class (b) */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     DVECTOR2 tmpxy[4];
     SVECTOR2 box[8];
@@ -2716,7 +2716,7 @@ void func_8017BEBC(s32 arg0)
     part = *(Part **)(arg0 + 0xC);
     nparts = *(s32 *)(((Unkstruct_8017BEBC_16 *)arg0)->unk8 + 8);
     vtx = *(u8 **)(((Unkstruct_8017BEBC_16 *)arg0)->unk8 + 0x10);
-    ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
 
     for (j = 0; j < nparts; j++, part++) {
         wx = part->xx;
@@ -5845,7 +5845,7 @@ void func_80181054(void *a0, void *a1)
     extern void func_8001E378(void *a0);
     extern void func_80181470(void *a0, void *a1, u32 *a2, u32 *a3);
     extern u8 D_800A6610[];
-    extern short guess_g_DoubleBufferIndex; /* Names ledger: config/names.tsv guess_g_DoubleBufferIndex */ /* TU-visible spelling (engine_core.h + ov_SC01_000.c col-0);
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); /* Names ledger: config/names.tsv guess_g_DoubleBufferIndex */ /* TU-visible spelling (engine_core.h + ov_SC01_000.c col-0);
                                 * unsigned access forced at the use — §8d sub-class (b) */
 
     Vec8_80182FD4 base;
@@ -5861,7 +5861,7 @@ void func_80181054(void *a0, void *a1)
     s32 i;
     u16 w;
 
-    ot = (u32 *)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32 *)&D_800A6610[(aD800B9A02) << 14];
     s = CAST_SIGN(Poly12Obj *, (s32)a0, 0x20);
     if (s == 0) {
         return;
@@ -9512,7 +9512,7 @@ void func_80186DCC(void *a0)
         s32 idx;
         u8 *ot;
 
-        ot = &D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+        ot = &D_800A6610[(aD800B9A02) << 14];
         idx = otz + 1;
         if (idx >= 0x1000) idx = 0xFFF;
         otp = (u32 *)((idx << 2) + (u32)ot);

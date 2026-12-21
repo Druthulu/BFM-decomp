@@ -3335,14 +3335,14 @@ s32 *func_8018BCD4(out, src, idx, w, col)
     void *w;
     s32 col;
 {
-    extern short guess_g_DoubleBufferIndex;                /* TU-visible spelling (file scope, line 2448) */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");                /* TU-visible spelling (file scope, line 2448) */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s16 guess_GetMenuPanelCursorIndex(s16 a0);
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern u16 guess_g_MenuFrameCounter; // Names ledger: config/names.tsv guess_g_MenuFrameCounter
     extern u8  D_80115138[];
     extern u8  guess_g_MenuPanelScrollTops[]; // Names ledger: config/names.tsv guess_g_MenuPanelScrollTops
     extern u8  guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
-    extern u8  guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
+    extern u8  guess_g_MenuPanelSizes[]; extern s8 aMenuPanelSizes_s[] __asm__("guess_g_MenuPanelSizes"); // Names ledger: config/names.tsv guess_g_MenuPanelSizes
     extern u16 D_801C11BA;
     extern u16 D_801C11CE;
 
@@ -3379,7 +3379,7 @@ s32 *func_8018BCD4(out, src, idx, w, col)
     }
 
     q = (u16 *)(t * 2 + (s32)src);
-    pbh = (u16 *)&guess_g_DoubleBufferIndex;
+    pbh = &aD800B9A02;
     *(s16 *)((u8 *)out + 0x8) = q[0] - 8;
     *(s16 *)((u8 *)out + 0xA) = q[1];
     *(s16 *)((u8 *)out + 0x12) = 8;
@@ -3415,7 +3415,7 @@ s32 *func_8018BCD4(out, src, idx, w, col)
             j = 0;
             k = m;
             eight = 8;
-            pb = (u16 *)&guess_g_DoubleBufferIndex;
+            pb = &aD800B9A02;
             m24 = 0xFFFFFF;
             mhi = 0xFF000000;
             /* NOTE: the loop deliberately has NO source pointer of its own. gcc's combine_givs
@@ -3433,7 +3433,7 @@ s32 *func_8018BCD4(out, src, idx, w, col)
                     y = D_801C11BA - 2;
                 } else {
                     s32 k2 = k * 2;
-                    if ((((s8 *)guess_g_MenuPanelSizes)[k2] - ((s8 *)guess_g_MenuPanelScrollTops)[k]) < 7) {
+                    if (((aMenuPanelSizes_s)[k2] - ((s8 *)guess_g_MenuPanelScrollTops)[k]) < 7) {
                         continue;
                     }
                     *((u8 *)out + 0xD) = 0x38;
@@ -3916,7 +3916,7 @@ s16 func_8018C914(s32 a0) {
  */
 
 /* ---- TU-visible spellings (file scope of ov_SC03_001_jr_8018A3A8.c) ---- */
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern u16 D_801EF1EC;
 extern s16 D_801EF1F0;
@@ -3938,7 +3938,7 @@ void func_8018C960(void) {
     u8 c1, c2;
 
     pp  = (u32 **)&guess_g_MenuPacketPtr;
-    pbh = (u16 *)&guess_g_DoubleBufferIndex;
+    pbh = &aD800B9A02;
 
     p = *pp;
     ((PTag_8018C960 *)p)->b.len = 1;

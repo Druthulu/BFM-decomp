@@ -1,6 +1,6 @@
 /* func_801506A4 — shared body (overlay slot 0x80128158, h_exact c04f9aab). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_801506A4(s32 arg0, Unkstruct_801202A0 *arg1) {
+void func_801506A4(s32 arg0, Unkstruct_801202A0 *arg1) { extern u16 ag_PlayerHp_u __asm__("g_PlayerHp");
     extern void func_80150820(int, unsigned short);
     extern void func_8015086C(int);
     extern unsigned short D_80180724[];
@@ -18,7 +18,7 @@ void func_801506A4(s32 arg0, Unkstruct_801202A0 *arg1) {
         ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 3, D_80180724[arg1->unk70.s]);
         break;
     case 0x32:
-        if ((*(unsigned short*)&g_PlayerHp) != 0) {
+        if ((ag_PlayerHp_u) != 0) {
             ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
             ((void(*)(int, unsigned, int))func_8014BB24)(((int)arg0), D_8018072C[arg1->unk70.s], 1);
             ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 2, D_8018072C[arg1->unk70.s]);

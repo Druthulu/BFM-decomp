@@ -4778,7 +4778,7 @@ void func_801887E8(void *a0, void *a1)
     extern void func_8001E378(void *a0);
     extern void func_80188C04(void *a0, void *a1, u32 *a2, u32 *a3);
     extern u8 D_800A6610[];
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     Vec8_801887E8 base;
     Vec8_801887E8 v[3];
@@ -4800,7 +4800,7 @@ void func_801887E8(void *a0, void *a1)
 
 
 
-    ot = (u32 *)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32 *)&D_800A6610[(aD800B9A02) << 14];
     s = *(Src_801887E8 **)((s32)a0 + 0x20);
     if (s == 0) {
         return;

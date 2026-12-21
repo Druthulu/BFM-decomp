@@ -3169,7 +3169,7 @@ extern void SetTransMatrix(void *a0);
 extern void func_8017E410(s32 param_1, u32 *param_2);
 extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern u8 D_800A6610[];
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 *D_800A5E60;
 
 
@@ -3206,7 +3206,7 @@ s32 func_8017DC10(s32 *a)
     SetTransMatrix(&guess_g_CameraWsMatrix);
 
     p = (POLY_FT4 *)D_800A5E60;
-    ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
 
     bot = a[1];
     y = a[2];

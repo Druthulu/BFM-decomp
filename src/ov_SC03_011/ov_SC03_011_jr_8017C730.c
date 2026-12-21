@@ -2702,7 +2702,7 @@ void func_8017C730(s32 arg0)
     extern void func_80052E38(MATRIX2 *);
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];
-    extern short guess_g_DoubleBufferIndex;   /* TU-visible spelling (engine_core.h + ov_SC01_000.c col-0); unsigned access forced at use — §8d sub-class (b) */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");   /* TU-visible spelling (engine_core.h + ov_SC01_000.c col-0); unsigned access forced at use — §8d sub-class (b) */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     DVECTOR2 tmpxy[4];
     SVECTOR2 box[8];
@@ -2736,7 +2736,7 @@ void func_8017C730(s32 arg0)
     part = *(Part **)(arg0 + 0xC);
     nparts = *(s32 *)(((Unkstruct_8017C730_2 *)arg0)->unk8 + 8);
     vtx = *(u8 **)(((Unkstruct_8017C730_2 *)arg0)->unk8 + 0x10);
-    ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
 
     for (j = 0; j < nparts; j++, part++) {
         wx = part->xx;
@@ -4880,7 +4880,7 @@ extern s32 guess_TestGameFlag(s32 a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
-extern s32 D_80127058;
+extern s32 D_80127058; extern u8 aD80127058_b __asm__("D_80127058");
 
 void func_8017FFF0(s32 a0) {
     s32 var_s0;
@@ -4896,7 +4896,7 @@ void func_8017FFF0(s32 a0) {
             }
         }
     }
-    if ((*(u8 *)&D_80127058) != 0) {
+    if ((aD80127058_b) != 0) {
         guess_SetWaitTimer((s32 *)a0, 0x10);
         func_8012AD50((void *)a0);
     }

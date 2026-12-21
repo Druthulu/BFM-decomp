@@ -4441,7 +4441,7 @@ extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 
 void func_801813B4(s32 a0) {
 
-    extern u16 D_801270C0;
+    extern u16 D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
     extern s16 D_801152B0;
     extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern u16 D_80126B96;
@@ -4459,7 +4459,7 @@ void func_801813B4(s32 a0) {
         return;
     }
 
-    if (*(s16 *)&D_801270C0 == 2) {
+    if (aD801270C0_s == 2) {
         return;
     }
 
@@ -4644,7 +4644,7 @@ extern void func_801292C8(Unkstruct_8011DB30 *a0);
  * $a0/$v1 roles of the 0x6 and 0xE halfwords (sched1 birth order).
  */
 
-extern u16 D_801270C0;
+extern u16 D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
@@ -4659,7 +4659,7 @@ s32 func_80181828(void *arg0) {
     s32 d;
     s32 h;
 
-    if (*(s16 *)&D_801270C0 == 2) {
+    if (aD801270C0_s == 2) {
         return 0;
     }
 

@@ -3631,7 +3631,7 @@ void func_801809C4(Obj_801809C4 *obj) {
      * declare D_800A651C scalar inside their own bodies, and the overlay
      * table trio is spelled as arrays only here (see note 2 above), so keeping
      * them local avoids a file-scope clash with any sibling function. */
-    extern short guess_g_DoubleBufferIndex;                  /* TU spelling, line 2470 */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");                  /* TU spelling, line 2470 */ // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
     extern s16 D_8018A998[];                  /* [0..2] + [3..5] angle offsets */
     extern s16 D_8018A9A4[];                  /* radius for the [0..2] vertices */
@@ -3711,7 +3711,7 @@ void func_801809C4(Obj_801809C4 *obj) {
     *(s32 *)(p[1] + 0x18) = sxy[1];
     *(s32 *)(p[1] + 0x20) = sxy[4];
 
-    pb = (u16 *)&guess_g_DoubleBufferIndex;
+    pb = &aD800B9A02;
     AddPrim(((s32)aOrderingTables[*pb].unk4.v0.org) + otz * 4, p[0]);
     AddPrim(((s32)aOrderingTables[*pb].unk4.v0.org) + otz * 4, p[1]);
     func_8012E28C(otz, 1);

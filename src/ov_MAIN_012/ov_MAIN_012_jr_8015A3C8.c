@@ -2550,7 +2550,7 @@ s32 arg0;
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
+    extern s16 guess_g_CameraRelativeYaw; extern u16 aCameraRelativeYaw_u __asm__("guess_g_CameraRelativeYaw"); // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
     s32 flag;
     s32 r;
     s32 lim;
@@ -2659,11 +2659,11 @@ s32 arg0;
         }
     }
     if (func_800CF8B4() != 0) {
-        ((Unkstruct_80126B58 *)arg0)->unk20.m->head.unk10.w.unk12.u = ((*(u16 *)&guess_g_CameraRelativeYaw) + guess_GetCameraYaw(arg0)) & 0xFFF;
+        ((Unkstruct_80126B58 *)arg0)->unk20.m->head.unk10.w.unk12.u = ((aCameraRelativeYaw_u) + guess_GetCameraYaw(arg0)) & 0xFFF;
     }
     if (flag == 0) {
         if ((u8)((s32 (*)(s32))func_80148AFC)(arg0)) {
-            (*(u16 *)&guess_g_CameraRelativeYaw) = guess_GetCameraRelativeYaw(arg0);
+            (guess_g_CameraRelativeYaw) = guess_GetCameraRelativeYaw(arg0);
             ((void (*)(s32, s32))guess_SetWaitTimer_2)(arg0, 4);
             if (((Unkstruct_80126B58 *)arg0)->unk2C > -0x80000) {
                 ((Unkstruct_80126B58 *)arg0)->unk2C = -0x80000;
@@ -2685,7 +2685,7 @@ s32 arg0;
     } else {
         ((void (*)(s32))func_80172644)(arg0);
         if ((u8)((s32 (*)(s32))func_80148AFC)(arg0)) {
-            (*(u16 *)&guess_g_CameraRelativeYaw) = guess_GetCameraRelativeYaw(arg0);
+            (guess_g_CameraRelativeYaw) = guess_GetCameraRelativeYaw(arg0);
             guess_ClearMoveVector(arg0);
             guess_AddMoveVectorThenSetVelocity(arg0, 0, 0, 0xFFFF4000);
             ((Unkstruct_80126B58 *)arg0)->unk50 += ((Unkstruct_80126B58 *)arg0)->unk10.val;
@@ -4393,7 +4393,7 @@ extern void guess_SaveGroundedPos(Unkstruct_80126B58 *self);
 void func_8015EA3C(Unkstruct_80126B58 *arg0) {
 
     extern void (*D_80180A1C[])(void *);
-    extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
+    extern s16 guess_g_CameraRelativeYaw; extern u16 aCameraRelativeYaw_u __asm__("guess_g_CameraRelativeYaw"); // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
     s32 invec[4];
     s32 outbuf[4];
     s32 temp;
@@ -4443,7 +4443,7 @@ Ldefault:
     }
     if (func_800CF8B4() != 0) {
         arg0->unk20.m->head.unk10.w.unk12.u =
-            ((*(u16 *)&guess_g_CameraRelativeYaw) + ((s32 (*)(void *))guess_GetCameraYaw)(arg0)) & 0xFFF;
+            ((aCameraRelativeYaw_u) + ((s32 (*)(void *))guess_GetCameraYaw)(arg0)) & 0xFFF;
     }
     temp = func_80148E54(arg0);
     if ((s16)temp >= 0) {
@@ -5151,7 +5151,7 @@ void func_80160534(Unkstruct_80126B58 *p) {
 
     extern u8  D_80078EC0;
     extern u8  D_80078EBF;
-    extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
+    extern s16 guess_g_CameraRelativeYaw; extern u16 aCameraRelativeYaw_u __asm__("guess_g_CameraRelativeYaw"); // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
     extern void (*D_80180A1C[])(void *);
     func_80149020((s32 *)p);
     func_80149034((s32 *)p);
@@ -5187,7 +5187,7 @@ void func_80160534(Unkstruct_80126B58 *p) {
     }
     if (func_800CF8B4() != 0) {
         p->unk20.m->head.unk10.w.unk12.u =
-            ((*(u16 *)&guess_g_CameraRelativeYaw) + guess_GetCameraYaw((s32)p)) & 0xFFF;
+            ((aCameraRelativeYaw_u) + guess_GetCameraYaw((s32)p)) & 0xFFF;
     }
     guess_AddMoveVectorThenSetVelocity((s32)p, p->unk234.val, p->unk238.val,
                   p->unk23C);
@@ -5949,7 +5949,7 @@ extern s32 func_800291DC(s32);
 
 /* $v0 at exit: result of func_80162760 or andi $v0, $s3, 0x8000 at ov_MAIN_012:0x80162464 or andi $v0, $s3, 0x7FFF at ov_MAIN_012:0x80162684; no caller reads $v0 (census unused); void failed to compile: void value not ignored as it ought to be */
 s32 func_80162438(s32 _unused0) {
-    extern u8 guess_g_ClockMinute; // Names ledger: config/names.tsv guess_g_ClockMinute
+    extern u8 guess_g_ClockMinute; extern s16 aClockMinute_s __asm__("guess_g_ClockMinute"); // Names ledger: config/names.tsv guess_g_ClockMinute
     extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern s32 guess_SjisToGlyphCodes(void *, void *);
     extern void func_8001CE28(void *, void *);
@@ -6017,7 +6017,7 @@ s32 func_80162438(s32 _unused0) {
             guess_g_TargetTimeDigitsY = -guess_g_ScreenHeight / 2 + 0x10;
         }
         func_800242D0((s16)guess_GetTimeUntilGameVar12(), D_80184348, 0x84);
-        if ((uVar2 & 0x7FFF) == (s32)(*(s16 *)&guess_g_ClockMinute)) {
+        if ((uVar2 & 0x7FFF) == (s32)(aClockMinute_s)) {
             func_80162760();
         }
     }

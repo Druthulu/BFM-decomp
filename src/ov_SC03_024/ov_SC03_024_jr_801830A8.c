@@ -3188,7 +3188,7 @@ void func_80183890(void *a0) {
 extern void (*D_8018B758)(void);
 extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
 extern s32 D_800A651C;
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern s32 func_80010A08(s32);
 extern s32 func_8005A600(s32, s32, s32, s32, s32);
 extern u16 GetTPage(s32, s32, s32, s32);
@@ -3220,7 +3220,7 @@ void func_801838CC(s32 a0)
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
     if (RotTransPers((s32)v, (s32)&sxy, &otz, &flg) > 0 && flg >= 0) {
-        bidx = (*(u16 *)&guess_g_DoubleBufferIndex << 2) + *(u16 *)&guess_g_DoubleBufferIndex;
+        bidx = (aD800B9A02 << 2) + aD800B9A02;
         otp = *(s32 *)((u8 *)&D_800A651C + (bidx << 2)) + 4;
         pr = (s8 *)func_80010A08(0x20);
         if (pr != NULL) {

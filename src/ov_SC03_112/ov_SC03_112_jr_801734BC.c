@@ -2811,8 +2811,8 @@ void func_80175AB8(param_1)
     extern u8  guess_g_HudPlayerRecord; // Names ledger: config/names.tsv guess_g_HudPlayerRecord
     extern u16 guess_g_HudHpPanelX; // Names ledger: config/names.tsv guess_g_HudHpPanelX
     extern u16 guess_g_HudHpPanelY; // Names ledger: config/names.tsv guess_g_HudHpPanelY
-    extern s16 guess_g_HudGoldPanelX; // Names ledger: config/names.tsv guess_g_HudGoldPanelX
-    extern s16 guess_g_HudGoldPanelY; // Names ledger: config/names.tsv guess_g_HudGoldPanelY
+    extern s16 guess_g_HudGoldPanelX; extern u16 aHudGoldPanelX_u __asm__("guess_g_HudGoldPanelX"); // Names ledger: config/names.tsv guess_g_HudGoldPanelX
+    extern s16 guess_g_HudGoldPanelY; extern u16 aHudGoldPanelY_u __asm__("guess_g_HudGoldPanelY"); // Names ledger: config/names.tsv guess_g_HudGoldPanelY
     extern s32 D_8011F804;
     extern u16 D_8011F80A;
     extern u16 D_8011F824;
@@ -2850,7 +2850,7 @@ void func_80175AB8(param_1)
     p = func_801770E0(p, (s16)(guess_g_HudHpPanelX - 0x71), (s16)(guess_g_HudHpPanelY + 0x65));
     t = guess_IntToBcd(D_8011F804, 0);
     p = func_80177EA4(p, t,
-                      (s16)((*(u16 *)&guess_g_HudGoldPanelX) + 0x39), (s16)((*(u16 *)&guess_g_HudGoldPanelY) + 0x51));
+                      (s16)((aHudGoldPanelX_u) + 0x39), (s16)((aHudGoldPanelY_u) + 0x51));
     sv = (s16)guess_IntToBcd((D_8011F824 < 1000) ? D_8011F824 : 0x3E7, 4);
     p = func_80177B5C(p, sv, D_8011F832,
                       (s16)(((Unkstruct_8011F7A8 *)arr)->unk14 + 0x39),
@@ -3089,7 +3089,7 @@ void func_80175DA8(param_1)
 //        target(i4) != op1(sum) at EXPAND time so no swap; cse then folds sum back and deletes the copy.
 //        => `addu $a1,$s0,$v0`.  MATCH.
 extern u16 g_PlayerHpMax;
-extern s16 g_PlayerHp[0];
+extern s16 g_PlayerHp[0]; extern u16 ag_PlayerHp_u __asm__("g_PlayerHp");
 /* cur base ($s5) */
 
 extern void  func_80176FF4(s32);
@@ -3103,7 +3103,7 @@ extern u32 *func_80178298(u32*, u8*, short, short);
 extern s32   func_8005A600(s32, s32, s32, s32, s32);
 
 void func_80176218(s32 param_1)
-{
+{ extern union { s16 s; u16 u; } aPlayerHp_v __asm__("g_PlayerHp");
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
@@ -3127,11 +3127,11 @@ void func_80176218(s32 param_1)
     /* ---- block 1: raw-global pair 0x3A/0x3C ---- */
     sA = g_PlayerHpMax;
     t = (sA != D_8011F82A);
-    if (guess_g_HudShownHp == (*(u16 *)g_PlayerHp)) {
+    if (guess_g_HudShownHp == aPlayerHp_v.u) {
         ne = t;
         if (ne == 0 && D_8011F8C4 == 0) goto L340;
     } else {
-        s32 d = (s16)(guess_g_HudShownHp - (g_PlayerHp[0]));
+        s32 d = (s16)(guess_g_HudShownHp - aPlayerHp_v.s);
         u16 nv;
         if (d < 0) {
             if (d < -10) nv = guess_g_HudShownHp + 2;
@@ -3309,7 +3309,7 @@ void func_80176734(s32 param_1)
     extern u8  D_800D4414;
     extern u8  D_800D45D4;
     extern u8  guess_g_ActiveMenu; // Names ledger: config/names.tsv guess_g_ActiveMenu
-    extern s16 D_80126CE0;
+    extern s16 D_80126CE0; extern u16 aD80126CE0_u __asm__("D_80126CE0");
     extern s16 D_80126D20;
     extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern s32 guess_AllocRenderWorkRecord(s32 a0);
@@ -3473,7 +3473,7 @@ L9C0:
 
     /* ---- block I: target level + change flag.  The lhu is unconditional (target loads
        both the signed and the unsigned view of D_80126CE0 up front). ---- */
-    tgt = *(u16 *)&D_80126CE0;
+    tgt = aD80126CE0_u;
     if (D_80126CE0 != 0) {
         u8 v;                                /* u8: a SUBREG copy cse keeps; masked in place at the compare */
         v = tgt;

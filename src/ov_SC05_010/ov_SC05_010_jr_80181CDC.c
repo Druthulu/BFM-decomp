@@ -3790,7 +3790,7 @@ void func_80183D5C(s32 arg0)
     extern s32 AddPrim(s32, void *);
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern s32 D_800A651C[];
-    extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     u8 *db;
     s32 obj;
@@ -3832,7 +3832,7 @@ void func_80183D5C(s32 arg0)
     }
     ret -= 0x10;
 
-    ot = D_800A651C[*(u16 *)&guess_g_DoubleBufferIndex * 5] + (ret << 2);
+    ot = D_800A651C[aD800B9A02 * 5] + (ret << 2);
 
     q = func_80010A08(0x30);
     if (q == 0) {

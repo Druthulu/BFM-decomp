@@ -1841,7 +1841,7 @@ void func_8013E958()
     extern u8 D_80078EC0;
     extern u16 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
     extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-    extern u16 D_80115124;
+    extern u16 D_80115124; extern s16 aD80115124_s __asm__("D_80115124");
     extern s32 guess_g_MenuPanelSlideStep; // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
     extern s32 D_8018B7AC;
     extern void guess_CloseTextWindow0(void);
@@ -1849,7 +1849,7 @@ void func_8013E958()
     extern s32 func_800D0488(s32);
     extern void func_80141C0C(s32);
 
-    s16 *p = &(*(s16*)&D_80115124);
+    s16 *p = &(aD80115124_s);
     s16 i;
     s32 v;
     s16 m;
@@ -2047,7 +2047,7 @@ void func_8013EF88(void)
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern E4 guess_g_MenuPanelSlideStep[]; // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
     extern E4  guess_g_MenuPanelSlide[]; // Names ledger: config/names.tsv guess_g_MenuPanelSlide
-    extern u16 D_80115124;
+    extern u16 D_80115124; extern s16 aD80115124_s __asm__("D_80115124");
     extern u16 D_80115114;
     extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
     extern s16 D_8018B786[0];
@@ -2082,7 +2082,7 @@ void func_8013EF88(void)
     }
 
     {
-        s16 *pv = &(*(s16 *)&D_80115124);
+        s16 *pv = &(aD80115124_s);
         if (*pv != 0) {
             if (func_800D0488(*pv) == 0) return;
             *pv = 0;

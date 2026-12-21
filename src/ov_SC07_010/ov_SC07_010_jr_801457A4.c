@@ -2647,7 +2647,7 @@ extern void func_8014BB24(s32 a0, s32 a1, s32 a2);
 void func_801506A4(s32 arg0, s32 arg1)
 {
 
-    extern s16 g_PlayerHp;
+    extern s16 g_PlayerHp; extern u16 ag_PlayerHp_u __asm__("g_PlayerHp");
     extern void func_80150820(s32, s32);
     extern void func_8015086C(int);
     extern unsigned short D_80183C20[];
@@ -2665,7 +2665,7 @@ void func_801506A4(s32 arg0, s32 arg1)
         ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 3, D_80183C20[((Unkstruct_801202A0 *)arg1)->unk70.s]);
         break;
     case 0x32:
-        if ((*(unsigned short*)&(*(u16 *)&g_PlayerHp)) != 0) {
+        if ((*(unsigned short*)&(ag_PlayerHp_u)) != 0) {
             ((void(*)(int))guess_PlaySoundUnlessSkipped)(0x452);
             ((void(*)(int, unsigned, int))func_8014BB24)(((int)arg0), D_80183C28[((Unkstruct_801202A0 *)arg1)->unk70.s], 1);
             ((void(*)(int, int, unsigned))guess_SpawnSmallObjectType1DAbove)(((int)arg0), 2, D_80183C28[((Unkstruct_801202A0 *)arg1)->unk70.s]);

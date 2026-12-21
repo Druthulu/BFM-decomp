@@ -2426,7 +2426,7 @@ extern void func_8017553C(s32 *param);
 extern void func_801757A0(s32 a0);
 extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_80175590(void *arg0);
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void func_801757A0(s32);
 extern void func_80175624(void *a0);
 extern void func_801757E0(int);
@@ -4839,7 +4839,7 @@ void func_80185B4C(s32 arg0, s32 arg1, s32 arg2)
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
     extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern void func_80016638(void *a0, s32 a1, s32 a2);
 
     s32 sp10;
@@ -4861,7 +4861,7 @@ void func_80185B4C(s32 arg0, s32 arg1, s32 arg2)
     if ((temp_v0_2 > 0) && (sp14 >= 0) &&
         (RotTransPers(arg1, temp_v0 + 0xC, &sp10, &sp14) > 0) && (sp14 >= 0)) {
         /* addPrim(otp, p) == setaddr(p, getaddr(otp)), setaddr(otp, p) */
-        bidx = (u16 *)&guess_g_DoubleBufferIndex;
+        bidx = &aD800B9A02;
         depth4 = temp_v0_2 * 4;
         tag = *(u32 *)temp_v0;
         tag &= 0xFF000000;
@@ -5863,7 +5863,7 @@ void func_801875D0(void)
     Blip_8018F694 *bp;
     s32 t, c, d, z, x, n;
 
-    ot = (PrimTag *)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (PrimTag *)&D_800A6610[(aD800B9A02) << 14];
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
     bp = D_801D0B80;
@@ -6191,7 +6191,7 @@ void func_80187EDC(void *a0)
 
     if ((((Unkstruct_8017E2EC_3 *)stk)->unk48 & 0xFFFFEFFF) == 0) {
         idx = ((Unkstruct_8017E2EC_3 *)stk)->unk50 + 1;
-        ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+        ot = (u32)&D_800A6610[(aD800B9A02) << 14];
         {
             u16 flags2 = ((Unkstruct_800B5BD8 *)a0)->head.unk2C.u;
             if ((flags2 & 0xC000) != 0) {
@@ -7794,7 +7794,7 @@ extern u8 * func_8012913C(s32 arg0);
 extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern int func_8012D664(int arg0, int arg1, int arg2);
 
-extern u16 D_801270C0;
+extern u16 D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
 
 void func_8018ABE8(s32 arg0) {
 
@@ -7818,7 +7818,7 @@ void func_8018ABE8(s32 arg0) {
         ((Unkstruct_800B5BD8 *)*(s32 *)(arg0 + 0x20))->head.unk18.w.unk18.u = 0x1200;
         ((Unkstruct_800B5BD8 *)*(s32 *)(arg0 + 0x20))->head.unk18.w.unk1A.u = 0x1200;
         ((Unkstruct_8011DB30 *)arg0)->unk2.s = CAST_SIGN(u16, arg0, 2) + 1;
-    } else if (*(s16 *)&D_801270C0 == 1) {
+    } else if (aD801270C0_s == 1) {
         guess_AddVelocityToPos(arg0);
         guess_StepPairSequence(((Unkstruct_8011DB30 *)arg0)->unk20.val, arg0 + 0x24);
         ((Unkstruct_8011DB30 *)arg0)->unk1C.s -= 1;
@@ -10658,7 +10658,7 @@ void func_8018EDB0(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 p
     ((Src_80017294 *)pkt)->unk0.v0.v[0].vz = (s16)oz;
     if (oz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 < (u32)(*(s32 *)((u8 *)&D_800A651C
-            + (*(u16 *)&guess_g_DoubleBufferIndex) * 0x14) + oz * 4))) {
+            + (aD800B9A02) * 0x14) + oz * 4))) {
         func_80017254(&pkt[0]);
     }
 
@@ -10694,7 +10694,7 @@ void func_8018EDB0(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 p
     ((Src_80017294 *)pkt)->unk0.v0.v[0].vz = (s16)oz;
     if (oz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 < (u32)(*(s32 *)((u8 *)&D_800A651C
-            + (*(u16 *)&guess_g_DoubleBufferIndex) * 0x14) + oz * 4))) {
+            + (aD800B9A02) * 0x14) + oz * 4))) {
         func_80017254(&pkt[0]);
     }
 
@@ -10730,7 +10730,7 @@ void func_8018EDB0(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 p
     ((Src_80017294 *)pkt)->unk0.v0.v[0].vz = (s16)oz;
     if (oz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 < (u32)(*(s32 *)((u8 *)&D_800A651C
-            + (*(u16 *)&guess_g_DoubleBufferIndex) * 0x14) + oz * 4))) {
+            + (aD800B9A02) * 0x14) + oz * 4))) {
         func_80017254(&pkt[0]);
     }
 }
@@ -10759,7 +10759,7 @@ void func_8018F3E4(void)
     Blip_8018F694 *bp;
     s32 t, c, d, z, x, n;
 
-    ot = (PrimTag *)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (PrimTag *)&D_800A6610[(aD800B9A02) << 14];
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
     bp = D_801D0DC0;
@@ -10901,7 +10901,7 @@ void func_8018FB5C(s32 arg0, s32 arg1, s32 arg2)
         (RotTransPers(arg1, temp_v0 + 0xC, &sp10, &sp14) > 0) && (sp14 >= 0)) {
         /* addPrim(otp, p) == setaddr(p, getaddr(otp)), setaddr(otp, p) */
         mask1 = 0xFFFFFF;
-        bidx = (u16 *)&guess_g_DoubleBufferIndex;
+        bidx = &aD800B9A02;
         depth4 = temp_v0_2 * 4;
         tag0 = *(u32 *)temp_v0;
         *(u32 *)temp_v0 = (tag0 & 0xFF000000) |

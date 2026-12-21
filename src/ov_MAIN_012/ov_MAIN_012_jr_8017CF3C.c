@@ -4208,7 +4208,7 @@ s32 *func_8017DD28(Unkstruct_8017DD28 *out) {
     out->unkC = 0x70;
     out->unkD = 0x10;
     out->unk4 = 0x64808080;
-    pb = (u16 *)&guess_g_DoubleBufferIndex;
+    pb = &aD800B9A02;
     out->unkE = 0x4056;
 
     d = n - 0x60;                                   /* [L2] */

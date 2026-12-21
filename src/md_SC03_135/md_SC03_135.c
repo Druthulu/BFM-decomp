@@ -185,7 +185,7 @@ void func_801E2A98(void) {
 
 void func_801E2BE0(void)
 {
-    extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s16 D_801EA954;
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern u8 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
@@ -202,7 +202,7 @@ void func_801E2BE0(void)
     u16 *p;
 
     (void)&pad0;
-    guess_g_MenuPacketPtr = *(u32 *)(guess_g_MenuPacketBases + *(u16 *)&guess_g_DoubleBufferIndex * 4);
+    guess_g_MenuPacketPtr = *(u32 *)(guess_g_MenuPacketBases + aD800B9A02 * 4);
     if (D_801EA954 == 0) {
         D_801EAC54 = func_8002B0B4(D_801EAC3C, D_801EAC40, D_801EAC44);
         if (D_80115126 == 0) {
@@ -253,10 +253,10 @@ extern void func_800D2624(void);
 
 void func_801E2CDC(void) {
 
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u16 D_80115114;
     extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
-    u16 v0 = (*(u16 *)&guess_g_DoubleBufferIndex);
+    u16 v0 = (aD800B9A02);
     u16 v1 = D_80115114;
 
     v0 ^= 0x1;
@@ -554,7 +554,7 @@ Lmid:
 }
 
 
-void func_801E3390(void) {
+void func_801E3390(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferIndex");
     extern s32 aMenuPacketPtr[] __asm__("guess_g_MenuPacketPtr"); /* one-word view without a struct cast (T18.c20, was E4) */
     extern s32 *func_801E46A0(Unkstruct_8017DD28 *);
     extern s32 func_801E3540(s32 ot, Unkstruct_8017C120 *s, s16 c);
@@ -562,7 +562,7 @@ void func_801E3390(void) {
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern s16 D_8011512C;
     extern s32 D_80115134;
-    extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
 
     s32 ot;
@@ -611,9 +611,9 @@ void func_801E3390(void) {
     func_8005A600(ot, 0, 0, 0x15, 0);
 
     *(s32 *)ot = 0x02000000;
-    *(s32 *)ot = (LOWU(aFrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2]) & 0xFFFFFF) | 0x02000000;
-    LOWU(aFrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2]) =
-        (LOWU(aFrontOrderingTables[*(u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2]) & 0xFF000000) | ((u32)ot & 0xFFFFFF);
+    *(s32 *)ot = (LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) & 0xFFFFFF) | 0x02000000;
+    LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) =
+        (LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) & 0xFF000000) | ((u32)ot & 0xFFFFFF);
 
     ot += 0x28;
     aMenuPacketPtr[0] = ot;
@@ -1307,7 +1307,7 @@ s32 *func_801E46A0(Unkstruct_8017DD28 *out) {
                /* 0x20 stride */
 
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s32 D_80115134;
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern s16 D_8011512C;
@@ -1331,7 +1331,7 @@ s32 *func_801E46A0(Unkstruct_8017DD28 *out) {
     out->unkC = 0x70;
     out->unkD = 0x10;
     out->unk4 = 0x64808080;
-    pb = (u16 *)&guess_g_DoubleBufferIndex;
+    pb = &aD800B9A02;
     out->unkE = 0x4056;
 
     d = n - 0x60;                                   /* [L2] */

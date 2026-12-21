@@ -6445,7 +6445,7 @@ extern int func_8012D664(int arg0, int arg1, int arg2);
 extern u8  D_801AD3C4;
 extern u8  D_801AD3D0;
 extern u16 D_80126B96;
-extern u16 D_801270C0;
+extern u16 D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
 
 void func_80182EA8(s32 arg0) {
     s32 iVar1;
@@ -6465,7 +6465,7 @@ void func_80182EA8(s32 arg0) {
         ((Unkstruct_800B5BD8 *)*(s32 *)(arg0 + 0x20))->head.unk18.w.unk18.u = 0x1200;
         ((Unkstruct_800B5BD8 *)*(s32 *)(arg0 + 0x20))->head.unk18.w.unk1A.u = 0x1200;
         ((Unkstruct_8011DB30 *)arg0)->unk2.s = CAST_SIGN(u16, arg0, 2) + 1;
-    } else if (*(s16 *)&D_801270C0 == 1) {
+    } else if (aD801270C0_s == 1) {
         guess_AddVelocityToPos(arg0);
         guess_StepPairSequence(((Unkstruct_8011DB30 *)arg0)->unk20.val, arg0 + 0x24);
         ((Unkstruct_8011DB30 *)arg0)->unk1C.s -= 1;

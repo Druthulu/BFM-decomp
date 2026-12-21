@@ -4753,7 +4753,7 @@ void func_8017E2F8(int a0) {
 extern s32  func_800491EC(void);
 extern void func_800547D8(s32, Mtx35C *);
 extern void func_80052E38(Mtx35C *);
-extern s16  guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern s16  guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 
@@ -5258,7 +5258,7 @@ void func_8017EF68(s32 arg0, s32 arg1, s32 arg2)
     extern s32 func_800491EC(void);
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s32 D_801AE6E0;
 
     DVECTOR2 tmpxy[4];
@@ -5303,7 +5303,7 @@ void func_8017EF68(s32 arg0, s32 arg1, s32 arg2)
     func_80052E38(&mtx);
 
     pkt = D_800A5E60;
-    ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
     d = D_801AE6E0;
     colA = (d << 16) | (d << 8) | d;
     e = d * 2;
@@ -10417,7 +10417,7 @@ void func_80186B70(s32 arg0)
     *(s16 *)(p + 0x1A) = by;
 
     /* addPrim(otp, p) == setaddr(p, getaddr(otp)), setaddr(otp, p) */
-    bidx = (u16 *)&guess_g_DoubleBufferIndex;
+    bidx = &aD800B9A02;
     pv = *(u32 *)p;
     pv &= 0xFF000000;
     *(u32 *)p = pv | (CAST_NONSTRUCT(u32, *(s32 *)((u8 *)&D_800A651C +
@@ -11132,7 +11132,7 @@ void func_80187B34(void *a0)
 
     if ((((Unkstruct_8017E2EC_3 *)stk)->unk48 & 0xFFFFEFFF) == 0) {
         idx = ((Unkstruct_8017E2EC_3 *)stk)->unk50 + 1;
-        ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+        ot = (u32)&D_800A6610[(aD800B9A02) << 14];
         {
             u16 flags2 = ((Unkstruct_800B5BD8 *)a0)->head.unk2C.u;
             if ((flags2 & 0xC000) != 0) {

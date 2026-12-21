@@ -3473,7 +3473,7 @@ void func_8017C59C(s32 arg0)
     extern u8 D_801A93E0[];
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     s16 rect[4];
     DVEC2_C59C tmpxy[4];
@@ -3506,7 +3506,7 @@ void func_8017C59C(s32 arg0)
     func_8017BEBC(D_801A93E0, rect, ((Unkstruct_8017FA5C *)arg0)->unk60);
 
     pkt = D_800A5E60;
-    ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
 
     cx0 = (rect[0] + 0x4000) / 512;
     cx1 = (rect[0] + rect[2] + 0x4000) / 512 + 2;
@@ -6330,11 +6330,11 @@ void func_80180E68(s32 a0) {
 
 extern s32 func_8017DCC8(void);
 extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u8 D_801A9284[];
 extern u8 D_800A6620[];
 
-void func_801810F8(void *a0) {
+void func_801810F8(void *a0) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferIndex");
     u32 *node;
     u32 *ot;
     u32 tmp;
@@ -6351,14 +6351,14 @@ void func_801810F8(void *a0) {
     obase = D_800A6620;
     lomask = 0xFFFFFF;
 
-    node = (u32 *)(((*(u16 *)&guess_g_DoubleBufferIndex) * 24) + (s32)pbase);
+    node = (u32 *)(((aB9A02[0]) * 24) + (s32)pbase);
     tmp = (*node & 0xFF000000) |
-          (*(u32 *)&obase[(*(u16 *)&guess_g_DoubleBufferIndex) << 14] & lomask);
+          (*(u32 *)&obase[(aB9A02[0]) << 14] & lomask);
     *node = tmp;
 
-    ot = (u32 *)(((*(u16 *)&guess_g_DoubleBufferIndex) << 14) + (s32)obase);
+    ot = (u32 *)(((aB9A02[0]) << 14) + (s32)obase);
     *ot = (*ot & 0xFF000000) |
-          ((((*(u16 *)&guess_g_DoubleBufferIndex) * 24) + (s32)pbase) & lomask);
+          ((((aB9A02[0]) * 24) + (s32)pbase) & lomask);
 }
 
 
@@ -6579,7 +6579,7 @@ void func_8018165C(void *a0) {
     if ((s16)v > 0x7f) {
         ((Unkstruct_801202A0 *)a0)->unkFC.s = 0x80;
     }
-    func_801817D0(*(u16 *)&guess_g_DoubleBufferIndex, ((Unkstruct_801202A0 *)a0)->unkFC.s);
+    func_801817D0(aD800B9A02, ((Unkstruct_801202A0 *)a0)->unkFC.s);
     if (((Unkstruct_801202A0 *)a0)->unkFC.s == 0x80) {
         func_8012AD50(a0);
     }
@@ -6595,7 +6595,7 @@ void func_801816D4(void *a0) {
     if ((func_80014D94(0) & 0xF0) != 0) {
         func_8012AD50(a0);
     }
-    func_801817D0(*(u16 *)&guess_g_DoubleBufferIndex, ((Unkstruct_801202A0 *)a0)->unkFC.s);
+    func_801817D0(aD800B9A02, ((Unkstruct_801202A0 *)a0)->unkFC.s);
 }
 
 
@@ -6615,7 +6615,7 @@ void func_80181728(void *a0) {
     if ((s16)v < 0) {
         ((Unkstruct_801202A0 *)a0)->unkFC.s = 0;
     }
-    func_801817D0(*(u16 *)&guess_g_DoubleBufferIndex, ((Unkstruct_801202A0 *)a0)->unkFC.s);
+    func_801817D0(aD800B9A02, ((Unkstruct_801202A0 *)a0)->unkFC.s);
     if (((Unkstruct_801202A0 *)a0)->unkFC.s == 0) {
         func_800146B0(1);
         D_800B9A18 = 2;

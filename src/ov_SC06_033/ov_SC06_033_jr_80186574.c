@@ -5895,7 +5895,7 @@ void func_8018AD9C(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 p
     extern void RotTransSV(void *a0, void *a1, void *a2);
     extern void func_80017254(void *a0);
     extern SVEC_8018AD9C D_801C8374[];
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u8 D_800A651C[];
     extern u8 D_800AE610[];
     extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
@@ -5964,7 +5964,7 @@ void func_8018AD9C(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 p
     ((Src_80017294 *)pkt)->unk0.v0.v[0].vz = (s16)oz;
     if (oz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 < (u32)(*(s32 *)((u8 *)&D_800A651C
-            + (*(u16 *)&guess_g_DoubleBufferIndex) * 0x14) + oz * 4))) {
+            + (aD800B9A02) * 0x14) + oz * 4))) {
         func_80017254(&pkt[0]);
     }
 
@@ -6000,7 +6000,7 @@ void func_8018AD9C(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 p
     ((Src_80017294 *)pkt)->unk0.v0.v[0].vz = (s16)oz;
     if (oz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 < (u32)(*(s32 *)((u8 *)&D_800A651C
-            + (*(u16 *)&guess_g_DoubleBufferIndex) * 0x14) + oz * 4))) {
+            + (aD800B9A02) * 0x14) + oz * 4))) {
         func_80017254(&pkt[0]);
     }
 
@@ -6036,7 +6036,7 @@ void func_8018AD9C(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 p
     ((Src_80017294 *)pkt)->unk0.v0.v[0].vz = (s16)oz;
     if (oz > 0 && flag1 >= 0 &&
         !((u32)&D_800AE610 < (u32)(*(s32 *)((u8 *)&D_800A651C
-            + (*(u16 *)&guess_g_DoubleBufferIndex) * 0x14) + oz * 4))) {
+            + (aD800B9A02) * 0x14) + oz * 4))) {
         func_80017254(&pkt[0]);
     }
 }
@@ -6051,7 +6051,7 @@ void func_8018B3D0(void)
     extern s32 func_80010A08(s32);
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern u8 D_800A6610[];
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern Blip_8018F694 D_801D0C40[];
 
     UVEC_8018F694 sxy;
@@ -6065,7 +6065,7 @@ void func_8018B3D0(void)
     Blip_8018F694 *bp;
     s32 t, c, d, z, x, n;
 
-    ot = (PrimTag *)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (PrimTag *)&D_800A6610[(aD800B9A02) << 14];
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);
     bp = D_801D0C40;
@@ -6271,7 +6271,7 @@ void func_8018BB48(s32 arg0, s32 arg1, s32 arg2)
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
     extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern void func_80016638(void *a0, s32 a1, s32 a2);
 
     s32 sp10;
@@ -6293,7 +6293,7 @@ void func_8018BB48(s32 arg0, s32 arg1, s32 arg2)
     if ((temp_v0_2 > 0) && (sp14 >= 0) &&
         (RotTransPers(arg1, temp_v0 + 0xC, &sp10, &sp14) > 0) && (sp14 >= 0)) {
         /* addPrim(otp, p) == setaddr(p, getaddr(otp)), setaddr(otp, p) */
-        bidx = (u16 *)&guess_g_DoubleBufferIndex;
+        bidx = &aD800B9A02;
         depth4 = temp_v0_2 * 4;
         tag = *(u32 *)temp_v0;
         tag &= 0xFF000000;

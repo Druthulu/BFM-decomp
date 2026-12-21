@@ -3941,7 +3941,7 @@ extern void RotMatrixYXZ(void *, void *);
 extern void ApplyTransposeMatrixLV(void *, void *, void *);
 extern s32  ratan2(s32, s32);
 
-extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern u8  D_800A6610[];
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
@@ -3999,7 +3999,7 @@ void func_8017EC4C(s32 param_1)
     u32 w3;
 
     hit = 0;
-    ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
     dbase = ((u8 *)guess_g_RenderWork);
     func_8012EC04(param_1, D_801E1158, (s32 *)&cmat);
     guess_RotTransSVWithMatrix((s32)&cmat, (s32)&D_80193440[0], (s32)&((Unkstruct_801202A0 *)param_1)->unkD4.p->unk8);

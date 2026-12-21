@@ -2955,7 +2955,7 @@ void func_80184AA4(s32 arg0)
     extern s32 RotTransPers(s32 v, s32 sxy, s32 *p, s32 *flag);
     extern s32 AddPrim(s32 ot, void *p);
     extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_CameraWsMatrix
-    extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern struct { s32 a; s32 b[4]; } D_800A651C[];
 
     s32 obj;
@@ -3049,7 +3049,7 @@ void func_80184AA4(s32 arg0)
         otz = RotTransPers((s32)cur, (s32)(prim + 8), &pz, &flag);
         if (otz > 0 && flag >= 0) {
             if (RotTransPers((s32)nxt, (s32)(prim + 0xC), &pz, &flag) > 0 && flag >= 0) {
-                ot = D_800A651C[*(u16 *)&guess_g_DoubleBufferIndex].a + (otz << 2);
+                ot = D_800A651C[aD800B9A02].a + (otz << 2);
                 AddPrim(ot, prim);
                 prim += 0x10;
             }

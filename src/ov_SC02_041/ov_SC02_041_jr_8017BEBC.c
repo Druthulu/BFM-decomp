@@ -7990,7 +7990,7 @@ void func_80183FE0(s32 a0, s32 a1, s32 a2)
 
 extern u8 *D_800A5E60;
 extern u8 D_800A6610[];
-extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 
 
@@ -8033,7 +8033,7 @@ void func_801843D8(void *a0)
         s32 idx;
         u8 *ot;
 
-        ot = &D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+        ot = &D_800A6610[(aD800B9A02) << 14];
         idx = otz + 1;
         if (idx >= 0x1000) idx = 0xFFF;
         otp = (u32 *)((idx << 2) + (u32)ot);

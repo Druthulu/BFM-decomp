@@ -16,7 +16,7 @@ void func_80176734(s32 param_1)
     extern u8  D_800D4414;
     extern u8  D_800D45D4;
     extern u8  guess_g_ActiveMenu; // Names ledger: config/names.tsv guess_g_ActiveMenu
-    extern s16 D_80126CE0;
+    extern s16 D_80126CE0; extern u16 aD80126CE0_u __asm__("D_80126CE0");
     extern s16 D_80126D20;
     extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern s32 guess_AllocRenderWorkRecord(s32 a0);
@@ -180,7 +180,7 @@ L9C0:
 
     /* ---- block I: target level + change flag.  The lhu is unconditional (target loads
        both the signed and the unsigned view of D_80126CE0 up front). ---- */
-    tgt = *(u16 *)&D_80126CE0;
+    tgt = aD80126CE0_u;
     if (D_80126CE0 != 0) {
         u8 v;                                /* u8: a SUBREG copy cse keeps; masked in place at the compare */
         v = tgt;

@@ -1778,7 +1778,7 @@ void func_8013E5E8(void)
 
 extern u8 D_80078EC0;
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-extern u16 D_80115124;
+extern u16 D_80115124; extern s16 aD80115124_s __asm__("D_80115124");
 extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
 extern u8 guess_g_MenuPanelScrollTops[]; // Names ledger: config/names.tsv guess_g_MenuPanelScrollTops
 extern s32 D_8017F5E4;
@@ -1902,7 +1902,7 @@ void func_8013E958()
     extern void func_80141C0C(s32);
 
 
-    s16 *p = &(*(s16*)&D_80115124);
+    s16 *p = &(aD80115124_s);
     s16 i;
     s32 v;
     s16 m;
@@ -2132,7 +2132,7 @@ void func_8013EF88(void)
     }
 
     {
-        s16 *pv = &(*(s16 *)&D_80115124);
+        s16 *pv = &(aD80115124_s);
         if (*pv != 0) {
             if (func_800D0488(*pv) == 0) return;
             *pv = 0;

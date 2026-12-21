@@ -3371,7 +3371,7 @@ void func_8017C59C(s32 arg0)
     extern u8 D_801EB160[];
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
     s16 rect[4];
     DVEC2_C59C tmpxy[4];
@@ -3404,7 +3404,7 @@ void func_8017C59C(s32 arg0)
     func_8017BEBC(D_801EB160, rect, ((Unkstruct_8017FA5C *)arg0)->unk60);
 
     pkt = D_800A5E60;
-    ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32)&D_800A6610[(aD800B9A02) << 14];
 
     cx0 = (rect[0] + 0x4000) / 512;
     cx1 = (rect[0] + rect[2] + 0x4000) / 512 + 2;
@@ -5981,7 +5981,7 @@ void func_801804DC(s32 a0)
 
 #include "common.h"
 
-extern u16 D_801270C0;
+extern u16 D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
 extern s32 D_801270C8[];
 extern s32 func_80180AF4(void);
 extern s32 func_801806B8(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -6002,7 +6002,7 @@ void func_80180598(void *a0)
     s16 vec[3];
     void *ptr;
 
-    v1 = *(s16 *)&D_801270C0;
+    v1 = aD801270C0_s;
     if (v1 == 2) {
         return;
     }

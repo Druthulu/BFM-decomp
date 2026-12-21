@@ -3716,7 +3716,7 @@ extern s32 func_801806FC(void *a0);
     }
 
 
-extern unsigned short D_801270C0;
+extern unsigned short D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
 extern s32 *D_80126B90;
 extern unsigned short D_80126B94;
 extern unsigned char D_8018F210[];
@@ -3744,7 +3744,7 @@ void func_80180088(s32 param_1)
     Mtx32_80180088 wk;
     s32 out[2];
 
-    if (*(s16 *)&D_801270C0 != 2) {
+    if (aD801270C0_s != 2) {
         sp18[0] = *(unsigned short *)(param_1 + 6);
         sp18[1] = *(unsigned short *)(param_1 + 0xA);
         sp18[2] = *(unsigned short *)(param_1 + 0xE);
@@ -4124,7 +4124,7 @@ void func_80180B3C(s32 a0)
     extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern Blk32_80180908 D_801DA730;
     extern s16 D_801DA738;
 
@@ -4206,7 +4206,7 @@ void func_80180B3C(s32 a0)
     D_800A5E60 += 0x28;
     setlen(pkt, 9);
     pkt->code = 0x2C;
-    ot = (u32 *)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+    ot = (u32 *)&D_800A6610[(aD800B9A02) << 14];
     x = ((Unkstruct_80185810 *)frame)->unk4;
     y = ((Unkstruct_80185810 *)frame)->unk6;
     pkt->code |= 2;

@@ -5959,7 +5959,7 @@ void func_80184694(void *a0)
 }
 
 
-extern u16 D_801270C0;
+extern u16 D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
 extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern void guess_AddVelocityToPos(S800D22E4*);
 extern s32 func_801847FC(arg0);
@@ -5971,7 +5971,7 @@ void func_80184764(void *a0) {
     s16 decremented;
     void *ptr_0x20;
 
-    v1 = *(s16 *)&D_801270C0;
+    v1 = aD801270C0_s;
 
     if (v1 == 2) {
         return;

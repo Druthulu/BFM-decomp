@@ -4634,7 +4634,7 @@ void func_8017DF84(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     extern void func_80052E38(MATRIX2 *);
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];
-    extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
+    extern short guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern u16 D_8018F250[];
 
     DVECTOR2 tmpxy[4];                                      /* sp+0x10 */
@@ -4675,7 +4675,7 @@ void func_8017DF84(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
         pkt = D_800A5E60;
 
         nparts = *(s32 *)(arg1 + 8);
-        ot = (u32)&D_800A6610[(*(u16 *)&guess_g_DoubleBufferIndex) << 14];
+        ot = (u32)&D_800A6610[(aD800B9A02) << 14];
         rot = arg2;
         zoff = arg3;
         vtx = *(u8 **)(arg1 + 0x10);
