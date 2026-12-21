@@ -3132,7 +3132,7 @@ void func_80183D68(s32 a0) {
                 }
                 if ((CAST_SIGN(u16, a0, 0x100) & 1) == 0 &&
                     (func_8014CB2C() & 0x8000007F) == 0x80000003) {
-                    p = guess_g_ActiveCamera;
+                    p = (s32)guess_g_ActiveCamera;
                     t34 = ((Unkstruct_801202A0 *)a0)->unk34.u + 1;
                     CAST_SIGN(u16, a0, 0x100) |= 1;
                     ((Unkstruct_801202A0 *)a0)->unk34.u = t34;

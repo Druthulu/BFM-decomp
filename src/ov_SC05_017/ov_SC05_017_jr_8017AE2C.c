@@ -3391,11 +3391,11 @@ void func_8017C094(void) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s16 D_801ECDA8;
     s16 diffs[3];
-    s32 *ptr = (s32 *)guess_g_ActiveCamera;
+    Unkstruct_80126948 *ptr = (Unkstruct_80126948 *)guess_g_ActiveCamera;
 
-    diffs[0] = (s16)(((Unkstruct_80126948 *)ptr)->unk68 - ((Unkstruct_80126948 *)ptr)->unk5C);
-    diffs[1] = (s16)(((Unkstruct_80126948 *)ptr)->unk6C - ((Unkstruct_80126948 *)ptr)->unk60);
-    diffs[2] = (s16)(((Unkstruct_80126948 *)ptr)->unk70 - ((Unkstruct_80126948 *)ptr)->unk64);
+    diffs[0] = (s16)(ptr->unk68 - ptr->unk5C);
+    diffs[1] = (s16)(ptr->unk6C - ptr->unk60);
+    diffs[2] = (s16)(ptr->unk70 - ptr->unk64);
 
     func_800D23D0(diffs);
 

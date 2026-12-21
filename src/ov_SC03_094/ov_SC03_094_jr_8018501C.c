@@ -3630,7 +3630,7 @@ void func_80186094(s32 param_1)
     s32 v1;
 
     v0 = ((Unkstruct_801202A0 *)param_1)->unk1C.s;
-    v1 = guess_g_ActiveCamera;
+    v1 = (s32)guess_g_ActiveCamera;
     ((Unkstruct_801202A0 *)param_1)->unk1C.s = v0 - 1;
     *(s16 *)((s32)sp10 + 0x2) = *(s32 *)(v1 + 0x5C);
     *(s16 *)((s32)sp10 + 0x6) = *(s32 *)(v1 + 0x60);

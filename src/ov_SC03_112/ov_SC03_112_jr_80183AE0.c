@@ -3079,13 +3079,13 @@ void func_80184318(void *a0) {
     extern s32 func_8012B77C(s32 out, HiLo32 *from, HiLo32 *to);
     s16 arrA[8];
     s32 bufB[2];
-    s32 base;
+    Unkstruct_80126948 *base;
     s32 t;
 
-    base = guess_g_ActiveCamera;
-    arrA[1] = ((Unkstruct_80126948 *)base)->unk5C;
-    arrA[3] = ((Unkstruct_80126948 *)base)->unk60;
-    arrA[5] = ((Unkstruct_80126948 *)base)->unk64;
+    base = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    arrA[1] = base->unk5C;
+    arrA[3] = base->unk60;
+    arrA[5] = base->unk64;
     func_8012B77C((s32)bufB, (s32)a0 + 4, (s32)arrA);
     t = bufB[0];
     *(s16 *)(*(s32 *)(a0 + 0x20) + 0x10) = t;

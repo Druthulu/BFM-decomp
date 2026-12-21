@@ -2860,7 +2860,7 @@ extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 void func_8017FAA8(s32 param_1) {
     s32 *ptr;
     s32 i;
-    s32 *p = (s32 *)guess_g_ActiveCamera;
+    Unkstruct_80126948 *p = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     SV3_8017FAA8 sv;
     SV3_8017FAA8 *svp;
     switch (((Unkstruct_801202A0 *)param_1)->unk34.u) {
@@ -2874,9 +2874,9 @@ void func_8017FAA8(s32 param_1) {
                 CAST_MISALIGNED(s32, ptr, 6) = (rand() - 0x4000) * 0x10;
                 *(u16 *)((s32)ptr + 0x16) = -(rand() & 0x1F);
                 CAST_MISALIGNED(s32, ptr, 0x12) = -(CAST_MISALIGNED(s32, ptr, 5) >> 4);
-                sv.x = p[0x17] - CAST_SIGN(s16, (s32)ptr, 6);
-                sv.y = p[0x18] - CAST_SIGN(s16, (s32)ptr, 0xA);
-                sv.z = p[0x19] - CAST_SIGN(s16, (s32)ptr, 0xE);
+                sv.x = p->unk5C - CAST_SIGN(s16, (s32)ptr, 6);
+                sv.y = p->unk60 - CAST_SIGN(s16, (s32)ptr, 0xA);
+                sv.z = p->unk64 - CAST_SIGN(s16, (s32)ptr, 0xE);
                 svp = &sv;
                 VectorNormalSS(svp, svp);
                 CAST_SIGN(s16, (s32)ptr, 6) += sv.x >> 6;
@@ -2905,9 +2905,9 @@ void func_8017FAA8(s32 param_1) {
                 CAST_MISALIGNED(s32, ptr, 6) = (rand() - 0x4000) * 0x10;
                 *(u16 *)((s32)ptr + 0x16) = -(rand() & 0x1F);
                 CAST_MISALIGNED(s32, ptr, 0x12) = -(CAST_MISALIGNED(s32, ptr, 5) >> 4);
-                sv.x = p[0x17] - CAST_SIGN(s16, (s32)ptr, 6);
-                sv.y = p[0x18] - CAST_SIGN(s16, (s32)ptr, 0xA);
-                sv.z = p[0x19] - CAST_SIGN(s16, (s32)ptr, 0xE);
+                sv.x = p->unk5C - CAST_SIGN(s16, (s32)ptr, 6);
+                sv.y = p->unk60 - CAST_SIGN(s16, (s32)ptr, 0xA);
+                sv.z = p->unk64 - CAST_SIGN(s16, (s32)ptr, 0xE);
                 svp = &sv;
                 VectorNormalSS(svp, svp);
                 CAST_SIGN(s16, (s32)ptr, 6) += sv.x >> 6;

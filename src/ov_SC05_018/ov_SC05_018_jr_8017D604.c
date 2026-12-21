@@ -3322,25 +3322,25 @@ extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_Activ
 extern s32 func_80171990(u8 *);
 
 void func_8017EBFC(void *a0) {
-    s32 ptr;
+    Unkstruct_80126948 *ptr;
     s16 val;
     s32 cnt;
-    ptr = guess_g_ActiveCamera;
-    val = ((Unkstruct_80126948 *)ptr)->unk22.u + 4;
-    ((Unkstruct_80126948 *)ptr)->unk22.u = val;
-    ((Unkstruct_80126948 *)ptr)->unk1A.u = val;
+    ptr = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    val = ptr->unk22.u + 4;
+    ptr->unk22.u = val;
+    ptr->unk1A.u = val;
     cnt = *(s32 *)((u8 *)a0 + 0x204) - 1;
     *(s32 *)((u8 *)a0 + 0x204) = cnt;
     if (cnt == -1) {
         *(s32 *)((u8 *)a0 + 0x204) = 0x3C;
-        ((Unkstruct_80126948 *)ptr)->unk22.u = 0x600;
-        ((Unkstruct_80126948 *)ptr)->unk1A.u = 0x600;
-        ((Unkstruct_80126948 *)ptr)->unk14.v0.unk14 = 0x384;
-        ((Unkstruct_80126948 *)ptr)->unk10.val = 0x384;
-        ((Unkstruct_80126948 *)ptr)->unk2E = 0x40;
-        ((Unkstruct_80126948 *)ptr)->unk28 = 0x40;
-        ((Unkstruct_80126948 *)ptr)->unk30 = -0x100;
-        ((Unkstruct_80126948 *)ptr)->unk2A = -0x100;
+        ptr->unk22.u = 0x600;
+        ptr->unk1A.u = 0x600;
+        ptr->unk14.v0.unk14 = 0x384;
+        ptr->unk10.val = 0x384;
+        ptr->unk2E = 0x40;
+        ptr->unk28 = 0x40;
+        ptr->unk30 = -0x100;
+        ptr->unk2A = -0x100;
         ((void (*)(void *))func_80171990)(a0);
     }
 }
@@ -3353,12 +3353,12 @@ extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_Activ
 
 void func_8017EC80(s32 a0) {
     s32 v0, v02;
-    s32 v1;
+    Unkstruct_80126948 *v1;
 
-    v1 = guess_g_ActiveCamera;
-    v0 = ((Unkstruct_80126948 *)v1)->unk22.u + 4;
-    ((Unkstruct_80126948 *)v1)->unk22.u = v0;
-    ((Unkstruct_80126948 *)v1)->unk1A.u = v0;
+    v1 = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    v0 = v1->unk22.u + 4;
+    v1->unk22.u = v0;
+    v1->unk1A.u = v0;
 
     v02 = *(s32 *)((u8 *)a0 + 0x204) - 1;
     *(s32 *)((u8 *)a0 + 0x204) = v02;

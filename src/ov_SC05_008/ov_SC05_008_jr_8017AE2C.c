@@ -3442,7 +3442,7 @@ extern B16 D_800A5E88, D_801A1158, D_800A5E98, D_801A1168, D_800A5EA8, D_801A117
 
 void func_8017D098(s32 param_1) {
     s32 s1 = ((Unkstruct_80126B58 *)param_1)->unk20.val;
-    s32 wp = guess_g_ActiveCamera;
+    Unkstruct_80126948 *wp = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     u16 flags;
 
     func_8014BF8C(4);
@@ -3461,10 +3461,10 @@ void func_8017D098(s32 param_1) {
     D_801A1168 = D_800A5E98;
     D_801A1178 = D_800A5EA8;
 
-    *(s32 *)(wp + 0x10) = 0xDA;
-    *(s32 *)(wp + 0x14) = 0xDA;
-    *(u16 *)(wp + 0x1A) = 0;
-    *(u16 *)(wp + 0x22) = 0;
+    wp->unk10.val = 0xDA;
+    wp->unk14.v0.unk14 = 0xDA;
+    wp->unk1A.u = 0;
+    wp->unk22.u = 0;
     ((Unkstruct_80126B58 *)param_1)->unk200 = 0x80;
     func_80171990((u8 *)param_1);
 }
@@ -3503,7 +3503,7 @@ extern s32 func_80171990(u8 *a0);
 void func_8017D214(void *a0)
 {
     register u8 *arg __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus7) wall:cse-copy-merge
-    s32 wp = guess_g_ActiveCamera;
+    s32 wp = (s32)guess_g_ActiveCamera;
     u16 t;
 
     if (guess_g_FrameCounter & 1) {
@@ -3539,19 +3539,19 @@ void func_8017D2AC(s32 param_1) {
 
     u8 *self = (u8 *)param_1;
     u32 tAE, tAA, tAC, t130, t132;
-    s32 wp;
+    Unkstruct_80126948 *wp;
 
     tAE = *(u8 *)(self + 0xAE);
     tAA = *(u16 *)(self + 0xAA);
-    wp = guess_g_ActiveCamera;
+    wp = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     *(u16 *)(self + 0xAE) = tAE | 0x8000;
     tAC = *(u16 *)(self + 0xAC);
     *(u16 *)(self + 0xAA) = tAA & 0xAF40;
     t130 = *(u16 *)(self + 0x130);
     *(u16 *)(self + 0xAC) = tAC & 0xAF40;
-    ((Unkstruct_80126948 *)wp)->unk20.s = t130;
+    wp->unk20.s = t130;
     t132 = *(u16 *)(self + 0x132);
-    ((Unkstruct_80126948 *)wp)->unk22.u = t132;
+    wp->unk22.u = t132;
 
     if (func_8014BFD4() == 0) {
         func_8016F2A8();
@@ -3587,17 +3587,17 @@ void func_8017D3C0(void *a0) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     extern s32 func_80171990(u8 *a0);
-    s32 wp = guess_g_ActiveCamera;
+    Unkstruct_80126948 *wp = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     u16 t;
 
     if (guess_g_FrameCounter & 1) {
-        ((Unkstruct_80126948 *)wp)->unk10.val += 1;
-        ((Unkstruct_80126948 *)wp)->unk14.v0.unk14 = ((Unkstruct_80126948 *)wp)->unk10.val;
+        wp->unk10.val += 1;
+        wp->unk14.v0.unk14 = wp->unk10.val;
     }
-    t = ((Unkstruct_80126948 *)wp)->unk1A.u + 0xB;
-    ((Unkstruct_80126948 *)wp)->unk1A.u = t;
-    ((Unkstruct_80126948 *)wp)->unk22.u = t;
-    if (CAST_SIGN(s16, wp, 0x1A) >= 0xF1D) {
+    t = wp->unk1A.u + 0xB;
+    wp->unk1A.u = t;
+    wp->unk22.u = t;
+    if (CAST_SIGN(s16, (u8 *)wp, 0x1A) >= 0xF1D) {
         *(s32 *)((u8 *)a0 + 0x200) = 60;
         func_80171990((u8 *)a0);
     }
@@ -4480,7 +4480,7 @@ void func_8017EBB8(void *a0) {
     s32 s1;
     s32 s2;
     s32 idx;
-    s32 tbl;
+    Unkstruct_80126948 *tbl;
     s32 sum;
     s32 ent;
     s32 copy;
@@ -4488,9 +4488,9 @@ void func_8017EBB8(void *a0) {
 
     s1 = (s32)a0;
     idx = ((Unkstruct_801202A0 *)s1)->unk70.s;
-    tbl = guess_g_ActiveCamera;
+    tbl = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     s2 = D_80186558[idx];
-    sum = *(s32 *)(tbl + 0x34) + ((*(u16 *)(tbl + 0x38) + 8) * 6);
+    sum = tbl->unk34 + ((tbl->unk38.u + 8) * 6);
     ent = ((s32 (*)(void))guess_AllocModelObject)();
     copy = ent;
     ((Unkstruct_801202A0 *)s1)->unk20.p = ent;
@@ -4688,7 +4688,7 @@ void func_8017F288(s32 param_1) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s32 D_801A1274;
     extern void (*D_801865B8[])(void);
-    s32 wp;
+    Unkstruct_80126948 *wp;
     s32 s1;
     s32 v0;
     s16 key;
@@ -4697,9 +4697,9 @@ void func_8017F288(s32 param_1) {
     s16 lim;
     void (**tbl)(void);
 
-    wp = guess_g_ActiveCamera;
+    wp = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     s1 = D_801A1274;
-    key = *(u16 *)(*(s32 *)(wp + 0x34) + *(u16 *)(wp + 0x38) * 6 + 4);
+    key = *(u16 *)(wp->unk34 + wp->unk38.u * 6 + 4);
     if (*(s32 *)(s1 + 0xC) != 0) {
         do {
             if (*(s16 *)(s1 + 4) >= key) {
@@ -4709,12 +4709,12 @@ void func_8017F288(s32 param_1) {
         } while (*(u32 *)(s1 + 0xC) != 0);
     }
 done1:
-    i = *(u16 *)(wp + 0x38);
+    i = wp->unk38.u;
     lim = i + 0x50;
     if (i < lim) {
         tbl = D_801865B8;
         do {
-            key2 = *(u16 *)(*(s32 *)(wp + 0x34) + i * 6 + 4);
+            key2 = *(u16 *)(wp->unk34 + i * 6 + 4);
             if (*(s32 *)(s1 + 0xC) != 0) {
                 do {
                     if (*(s16 *)(s1 + 4) >= key2) {
@@ -4744,7 +4744,7 @@ void func_8017F438(s32 param_1) {
     extern s32 D_801A1274;
     extern void (*D_801865B8[])(void);
     extern u8 D_801A1107;
-    s32 wp;
+    Unkstruct_80126948 *wp;
     s32 s1;
     s32 s0;
     s16 lim;
@@ -4754,9 +4754,9 @@ void func_8017F438(s32 param_1) {
     u8 *p;
     void (**tbl)(void);
 
-    wp = guess_g_ActiveCamera;
+    wp = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     s1 = D_801A1274;
-    lim = *(u16 *)(*(s32 *)(wp + 0x34) + *(u16 *)(wp + 0x38) * 6 + 0x1E4);
+    lim = *(u16 *)(wp->unk34 + wp->unk38.u * 6 + 0x1E4);
     if (*(s32 *)(s1 + 0xC) != 0) {
         ext = lim;
         tbl = D_801865B8;
@@ -4768,7 +4768,7 @@ void func_8017F438(s32 param_1) {
             v0 = guess_SpawnActorNoArg((s32)tbl[*(u32 *)s0], param_1);
             if (v0 != 0) {
                 ((Unkstruct_801202A0 *)v0)->unkCC.val = s1;
-                ((Unkstruct_801202A0 *)v0)->blkDC.f.unkDC.val = *(u16 *)(wp + 0x38) + 0x50;
+                ((Unkstruct_801202A0 *)v0)->blkDC.f.unkDC.val = wp->unk38.u + 0x50;
             }
             s0 += 0x10;
             s1 += 0x10;
@@ -5266,7 +5266,7 @@ void func_801802EC(void *param_1) {
     extern void guess_RequestSound(s32 a0, s32 a1);
     extern u8 D_801A10B8[];
 
-    s32 wp = guess_g_ActiveCamera;
+    Unkstruct_80126948 *wp = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     s32 idx;
     s32 i;
 
@@ -5287,7 +5287,7 @@ void func_801802EC(void *param_1) {
             }
             idx++;
         }
-        if (*(s32 *)((s32)param_1 + 0xDC) - 10 == ((Unkstruct_80126948 *)wp)->unk38.u) {
+        if (*(s32 *)((s32)param_1 + 0xDC) - 10 == wp->unk38.u) {
             guess_RequestSound(0x88E, 0);
         }
     }
@@ -5425,7 +5425,7 @@ void func_80180698(void *param_1) {
     extern void guess_RequestSound(s32 a0, s32 a1);
     extern u8 D_801A10B8[];
 
-    s32 wp = guess_g_ActiveCamera;
+    Unkstruct_80126948 *wp = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     s32 idx;
     s32 i;
 
@@ -5446,7 +5446,7 @@ void func_80180698(void *param_1) {
             }
             idx++;
         }
-        if (*(s32 *)((s32)param_1 + 0xDC) - 10 == ((Unkstruct_80126948 *)wp)->unk38.u) {
+        if (*(s32 *)((s32)param_1 + 0xDC) - 10 == wp->unk38.u) {
             guess_RequestSound(0x88E, 0);
         }
     }
@@ -6400,12 +6400,12 @@ void func_80182054(void *a0) {
     extern s32 func_80182334(s32 a0v);
     extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
-    s32 wp = guess_g_ActiveCamera;
+    Unkstruct_80126948 *wp = (Unkstruct_80126948 *)guess_g_ActiveCamera;
 
     if (((s32 (*)(s32))func_80182334)((s32)a0) == 0) {
         ((void (*)(s32))func_8012C098)((s32)a0);
     } else {
-        if (*(s32 *)((s32)a0 + 0xDC) - 0xA == ((Unkstruct_80126948 *)wp)->unk38.u) {
+        if (*(s32 *)((s32)a0 + 0xDC) - 0xA == wp->unk38.u) {
             guess_RequestSound(0x88E, 0);
         }
     }
@@ -6461,12 +6461,12 @@ void func_801821D4(void *a0) {
     extern s32 func_80182334(s32 a0v);
     extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
-    s32 wp = guess_g_ActiveCamera;
+    Unkstruct_80126948 *wp = (Unkstruct_80126948 *)guess_g_ActiveCamera;
 
     if (((s32 (*)(s32))func_80182334)((s32)a0) == 0) {
         ((void (*)(s32))func_8012C098)((s32)a0);
     } else {
-        if (*(s32 *)((s32)a0 + 0xDC) - 0xA == ((Unkstruct_80126948 *)wp)->unk38.u) {
+        if (*(s32 *)((s32)a0 + 0xDC) - 0xA == wp->unk38.u) {
             guess_RequestSound(0x88E, 0);
         }
     }

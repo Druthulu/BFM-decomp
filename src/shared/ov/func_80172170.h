@@ -5,15 +5,15 @@ extern s32 rcos(s32 a0);
 extern s32 rsin(s32 a0);
 extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 void func_80172170(s32 a0, s32 a1) {
-    s32 base = guess_g_ActiveCamera;
+    Unkstruct_80126948 *base = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     s32 s0;
     s32 s1;
     s32 v1;
     s32 s3 = a1;
     s32 ang;
     *(s8 *)(a0 + 0xA9) = 0x73;
-    ang = ratan2(*(s32 *)(base + 0x68) - *(s32 *)(base + 0x5C),
-                 *(s32 *)(base + 0x70) - *(s32 *)(base + 0x64));
+    ang = ratan2(base->unk68 - base->unk5C,
+                 base->unk70 - base->unk64);
     s0 = (ang + 0x800) & 0xFFF;
     s0 = (*(s16 *)(*(s32 *)(a0 + 0x20) + 0x12) - s0) & 0xFF8;
     if (s0 == 0x400 || s0 == 0xC00) {

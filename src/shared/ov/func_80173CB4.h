@@ -16,13 +16,13 @@ extern s32 D_8012750C;
 void func_80173CB4(s32 a0) {
     extern u8 D_800D5DA8_b __asm__("D_800D5DA8");
     s32 s0 = a0;
-    s32 v1 = guess_g_ActiveCamera;
+    Unkstruct_80126948 *v1 = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     s16 tmp[4];
     s32 a;
     s32 d;
-    tmp[0] = *(s32 *)(v1 + 0x3C);
-    tmp[1] = *(s32 *)(v1 + 0x40);
-    tmp[2] = *(s32 *)(v1 + 0x44);
+    tmp[0] = v1->unk3C.w.unk3C;
+    tmp[1] = v1->unk3C.w.unk40;
+    tmp[2] = v1->unk3C.w.unk44;
     if (func_80171AB0(a0, tmp) != 0) {
         return;
     }

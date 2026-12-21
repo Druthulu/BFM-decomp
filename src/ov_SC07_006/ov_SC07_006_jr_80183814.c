@@ -6177,12 +6177,12 @@ extern s16 func_8012A758(void);
 void func_8018A2F4(void)
 {
     u16 loc[2];
-    s32 ptr;
+    Unkstruct_80126948 *ptr;
     s32 v;
 
-    ptr = guess_g_ActiveCamera;
+    ptr = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     loc[1] = v = -(func_8012A68C() * 240 / 682);
-    loc[1] = v + 0x500 + ((Unkstruct_80126948 *)ptr)->unk3C.w.unk4C;
+    loc[1] = v + 0x500 + ptr->unk3C.w.unk4C;
     if ((s16)loc[1] < 0) {
         loc[1] = 0;
     }

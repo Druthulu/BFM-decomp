@@ -4037,10 +4037,10 @@ extern void func_801542A4(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_80171990(u8 *a0);
 
 void func_8017D91C(u8 *a0) {
-    s32 ws = guess_g_ActiveCamera;
+    Unkstruct_80126948 *ws = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     if (((Unkstruct_80126B58 *)a0)->unkB8.u & 0x8000) {
-        *(s16 *)(ws + 0x22) = 0x200;
-        *(s16 *)(ws + 0x1A) = 0x200;
+        ws->unk22.s = 0x200;
+        ws->unk1A.s = 0x200;
         func_801542A4((s32 *)a0, (s32)&D_80185AC8);
         func_80171990(a0);
     }
@@ -4055,10 +4055,10 @@ extern void func_801542A4(Unkstruct_80126B58 *a0, s32 a1);
 void func_8017D974(a0)
 u8 *a0;
 {
-    s32 ws = guess_g_ActiveCamera;
+    Unkstruct_80126948 *ws = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     if (((Unkstruct_80126B58 *)a0)->unkB8.u & 0x8000) {
-        *(s16 *)(ws + 0x22) = 0x600;
-        *(s16 *)(ws + 0x1A) = 0x600;
+        ws->unk22.s = 0x600;
+        ws->unk1A.s = 0x600;
         func_801542A4((s32 *)a0, (s32)&D_80185AC8);
         func_80171990(a0);
     }
@@ -4071,12 +4071,12 @@ extern void func_801542A4(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_80171990(u8 *a0);
 
 void func_8017D9CC(u8 *a0) {
-    s32 ws = guess_g_ActiveCamera;
+    Unkstruct_80126948 *ws = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     if (((Unkstruct_80126B58 *)a0)->unkB8.u & 0x8000) {
-        *(s16 *)(ws + 0x20) = -0x38;
-        *(s16 *)(ws + 0x18) = -0x38;
-        *(s16 *)(ws + 0x22) = 0x400;
-        *(s16 *)(ws + 0x1A) = 0x400;
+        ws->unk20.s = -0x38;
+        ws->unk18.s = -0x38;
+        ws->unk22.s = 0x400;
+        ws->unk1A.s = 0x400;
         func_801542A4((s32 *)a0, (s32)&D_80185AC8);
         func_80171990(a0);
     }
@@ -4124,14 +4124,14 @@ extern s32 func_80016978(s32 a0);
 extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_8017DB14(void *arg0) {
-    s32 p;
+    Unkstruct_80126948 *p;
     s32 i;
     s32 c1;
     s32 c2;
     u16 h;
     u8 *q;
 
-    p = guess_g_ActiveCamera;
+    p = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     if ((func_80016978(4) & 0xFFFF) == 0) {
         return;
     }
@@ -4154,8 +4154,8 @@ void func_8017DB14(void *arg0) {
     func_80171A80((s32 *)arg0, 0x7F);
     func_8014708C(arg0);
     func_801472C8((Unkstruct_80126B58 *)arg0);
-    ((Unkstruct_80126948 *)p)->unk20.s = 0x38;
-    ((Unkstruct_80126948 *)p)->unk18.s = 0x38;
+    p->unk20.s = 0x38;
+    p->unk18.s = 0x38;
     func_80171990((u8 *)arg0);
 }
 
@@ -5748,14 +5748,14 @@ void func_8018042C(s32 a0) {
     extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
-    s32 p;
+    Unkstruct_80126948 *p;
     s32 v0;
 
-    p = guess_g_ActiveCamera;
-    v0 = ((Unkstruct_80126948 *)p)->unk10.val;
+    p = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    v0 = p->unk10.val;
     v0 -= 3;
-    ((Unkstruct_80126948 *)p)->unk10.val = v0;
-    ((Unkstruct_80126948 *)p)->unk14.v0.unk14 = v0;
+    p->unk10.val = v0;
+    p->unk14.v0.unk14 = v0;
     if (guess_TickWaitTimer(a0) != 0) {
         func_8012AD50((void *)a0);
     }
@@ -6269,16 +6269,16 @@ extern s16 D_801A92B2;
 
 void func_80180E68(s32 a0) {
     s32 obj;
-    s32 ws;
+    Unkstruct_80126948 *ws;
     s32 v;
     s16 t;
 
     obj = ((Unkstruct_801202A0 *)a0)->unk20.p;
 
     v = ((Unkstruct_801202A0 *)a0)->unkFC.s * 286 / 60 + 0xD6;
-    ws = guess_g_ActiveCamera;
-    *(s32 *)(ws + 0x10) = v;
-    *(s32 *)(ws + 0x14) = v;
+    ws = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    ws->unk10.val = v;
+    ws->unk14.v0.unk14 = v;
 
     v = ((Unkstruct_801202A0 *)a0)->unkFC.s * 0x800 / 60 + 0x400;
     *(s16 *)(obj + 0x12) = v;

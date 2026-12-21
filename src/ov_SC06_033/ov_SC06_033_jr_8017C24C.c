@@ -4209,11 +4209,11 @@ void func_8017F53C(s32 a0)
         s32 flag;    /* sp+0x28 */
     } L;
 
-    s32 g;
+    Unkstruct_80126948 *g;
     s32 s0;
     s32 i;
 
-    g = guess_g_ActiveCamera;
+    g = (Unkstruct_80126948 *)guess_g_ActiveCamera;
 
     if (((Unkstruct_801202A0 *)a0)->unkFC.s == 0) {
         s0 = guess_SpawnActor(0x33, 3, a0);
@@ -4295,9 +4295,9 @@ void func_8017F53C(s32 a0)
                 *(s32 *)(s0 + 0x10) = 0;
                 *(s16 *)(s0 + 0xE) = t + (r & 0x7F) - 0x40;
             }
-            L.nv[0] = *(s32 *)(g + 0x5C) - *(u16 *)(s0 + 0x6);
-            L.nv[1] = *(s32 *)(g + 0x60) - *(u16 *)(s0 + 0xA);
-            L.nv[2] = *(s32 *)(g + 0x64) - *(u16 *)(s0 + 0xE);
+            L.nv[0] = g->unk5C - *(u16 *)(s0 + 0x6);
+            L.nv[1] = g->unk60 - *(u16 *)(s0 + 0xA);
+            L.nv[2] = g->unk64 - *(u16 *)(s0 + 0xE);
             VectorNormalSS(L.nv, L.nv);
             *(s16 *)(s0 + 0x6) = *(u16 *)(s0 + 0x6) + ((s16)L.nv[0] >> 6);
             *(s16 *)(s0 + 0xA) = *(u16 *)(s0 + 0xA) + ((s16)L.nv[1] >> 6);
@@ -5165,13 +5165,13 @@ void func_80180C84(s32 a0) {
     s32 sxy;      /* sp+0x20 */
     s32 z;        /* sp+0x24 */
     s32 flag;     /* sp+0x28 */
-    s32 base;
+    Unkstruct_80126948 *base;
     s32 iv;
     s32 i;
     s32 t;
     s32 r;
 
-    base = guess_g_ActiveCamera;
+    base = (Unkstruct_80126948 *)guess_g_ActiveCamera;
 
     if (((Unkstruct_801202A0 *)a0)->unkFC.s >= 0x1F) {
         iv = guess_SpawnActor(0x33, 3, a0);
@@ -5264,9 +5264,9 @@ void func_80180C84(s32 a0) {
         *(s32 *)(iv + 0x10) = 0;
         *(s32 *)(iv + 0x0C) = *(s32 *)(iv + 0x0C) - (t << 10);
 
-        v10[0] = *(s32 *)(base + 0x5C) - *(u16 *)(iv + 0x06);
-        v10[1] = *(s32 *)(base + 0x60) - *(u16 *)(iv + 0x0A);
-        v10[2] = *(s32 *)(base + 0x64) - *(u16 *)(iv + 0x0E);
+        v10[0] = base->unk5C - *(u16 *)(iv + 0x06);
+        v10[1] = base->unk60 - *(u16 *)(iv + 0x0A);
+        v10[2] = base->unk64 - *(u16 *)(iv + 0x0E);
         VectorNormalSS(v10, v10);
 
         *(u16 *)(iv + 0x06) = *(u16 *)(iv + 0x06) + ((s16)v10[0] >> 6);
@@ -5375,11 +5375,11 @@ void func_801812DC(s32 a0) {
         s32 z;       /* sp+0x24 */
         s32 flag;    /* sp+0x28 */
     } L;
-    s32 p;
+    Unkstruct_80126948 *p;
     s32 s0;
     s32 i;
 
-    p = guess_g_ActiveCamera;
+    p = (Unkstruct_80126948 *)guess_g_ActiveCamera;
 
     if (((Unkstruct_801202A0 *)a0)->unkFC.s >= 0x1F) {
         s0 = guess_SpawnActor(0x33, 3, a0);
@@ -5465,9 +5465,9 @@ void func_801812DC(s32 a0) {
             *(s32 *)(s0 + 0xC) = *(s32 *)(s0 + 0xC) + t;
         }
 
-        L.nv[0] = *(s32 *)(p + 0x5C) - *(u16 *)(s0 + 0x6);
-        L.nv[1] = *(s32 *)(p + 0x60) - *(u16 *)(s0 + 0xA);
-        L.nv[2] = *(s32 *)(p + 0x64) - *(u16 *)(s0 + 0xE);
+        L.nv[0] = p->unk5C - *(u16 *)(s0 + 0x6);
+        L.nv[1] = p->unk60 - *(u16 *)(s0 + 0xA);
+        L.nv[2] = p->unk64 - *(u16 *)(s0 + 0xE);
         VectorNormalSS(L.nv, L.nv);
 
         *(s16 *)(s0 + 0x6) = *(u16 *)(s0 + 0x6) + ((s16)L.nv[0] >> 6);

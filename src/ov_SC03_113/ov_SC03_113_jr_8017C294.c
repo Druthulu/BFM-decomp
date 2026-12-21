@@ -5684,13 +5684,13 @@ void func_8018209C(s32 arg0)
 {
     s32 sp10[4];
     s32 sp28[2];
-    s32 p;
+    Unkstruct_80126948 *p;
     s32 t;
 
-    p = guess_g_ActiveCamera;
-    *(s16 *)((s32)sp10 + 0x2) = ((Unkstruct_80126948 *)p)->unk5C;
-    *(s16 *)((s32)sp10 + 0x6) = CAST_ALIAS(s32, p, 0x60);
-    *(s16 *)((s32)sp10 + 0xA) = CAST_ALIAS(s32, p, 0x64);
+    p = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    *(s16 *)((s32)sp10 + 0x2) = p->unk5C;
+    *(s16 *)((s32)sp10 + 0x6) = CAST_ALIAS(s32, (u8 *)p, 0x60);
+    *(s16 *)((s32)sp10 + 0xA) = CAST_ALIAS(s32, (u8 *)p, 0x64);
     func_8012B77C((s32)sp28, arg0 + 4, (s32)sp10);
     t = *(s32 *)sp28;
     *(s16 *)(*(s32 *)(arg0 + 0x20) + 0x10) = t;

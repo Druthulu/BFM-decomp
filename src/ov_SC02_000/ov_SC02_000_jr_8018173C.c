@@ -3224,13 +3224,13 @@ extern s32 func_80171B4C(s32 a0, s32 a1);
 
 void func_80182744(s32 a0)
 {
-    s32 v1;
+    Unkstruct_80126948 *v1;
     s32 v0;
 
-    v1 = guess_g_ActiveCamera;
-    v0 = *(s32 *)(v1 + 0xC) + 2;
-    *(s32 *)(v1 + 0xC) = v0;
-    *(s32 *)(v1 + 8) = v0;
+    v1 = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    v0 = v1->unkC.v0.unkC.val + 2;
+    v1->unkC.v0.unkC.val = v0;
+    v1->unk8.v0.unk8 = v0;
     if (func_80171B4C(a0, 0x1E) != 0) {
         ((Unkstruct_80126B58 *)a0)->unk214.u += 1;
     }

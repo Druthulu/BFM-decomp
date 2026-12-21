@@ -3968,11 +3968,11 @@ void func_8018F898(s32 a0)
 
     extern s32  guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     u16 nv[4];
-    s32 g;
+    Unkstruct_80126948 *g;
     s32 s0;
     s32 idx;
 
-    g = guess_g_ActiveCamera;
+    g = (Unkstruct_80126948 *)guess_g_ActiveCamera;
 
     if (((Unkstruct_801202A0 *)a0)->unk0 != 0) {
         idx = ((Unkstruct_801202A0 *)a0)->unk1C.s & 3;
@@ -4003,9 +4003,9 @@ void func_8018F898(s32 a0)
                     *(s16 *)(s0 + 0xE) = t + (r & 0x3F) - 0x20;
                 }
                 *(s16 *)(s0 + 0x34) = (rand() & 0x17FF) + 0x800;
-                nv[0] = *(s32 *)(g + 0x5C) - *(u16 *)(s0 + 0x6);
-                nv[1] = *(s32 *)(g + 0x60) - *(u16 *)(s0 + 0xA);
-                nv[2] = *(s32 *)(g + 0x64) - *(u16 *)(s0 + 0xE);
+                nv[0] = g->unk5C - *(u16 *)(s0 + 0x6);
+                nv[1] = g->unk60 - *(u16 *)(s0 + 0xA);
+                nv[2] = g->unk64 - *(u16 *)(s0 + 0xE);
                 VectorNormalSS(nv, nv);
                 *(s16 *)(s0 + 0x6) = *(u16 *)(s0 + 0x6) + ((s16)nv[0] >> 6);
                 *(s16 *)(s0 + 0xA) = *(u16 *)(s0 + 0xA) + ((s16)nv[1] >> 6);

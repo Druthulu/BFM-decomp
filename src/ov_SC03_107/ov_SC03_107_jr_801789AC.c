@@ -8427,12 +8427,12 @@ void func_8018065C(void *a0) {
     s16 in[8];
     s32 out[2];
     s32 s0 = (s32)a0;
-    s32 v1 = guess_g_ActiveCamera;
+    Unkstruct_80126948 *v1 = (Unkstruct_80126948 *)guess_g_ActiveCamera;
     s32 t;
 
-    in[1] = ((Unkstruct_80126948 *)v1)->unk5C;
-    in[3] = ((Unkstruct_80126948 *)v1)->unk60;
-    in[5] = ((Unkstruct_80126948 *)v1)->unk64;
+    in[1] = v1->unk5C;
+    in[3] = v1->unk60;
+    in[5] = v1->unk64;
     func_8012B77C((s32)out, s0 + 4, (s32)in);
     t = out[0];
     *(s16 *)(*(s32 *)(s0 + 0x20) + 0x10) = t;
