@@ -2737,7 +2737,7 @@ extern s32 guess_g_MainCameraViewPointY; // Names ledger: config/names.tsv guess
 extern s32 guess_g_MainCameraViewPointZ; // Names ledger: config/names.tsv guess_g_MainCameraViewPointZ
 extern s32 guess_g_MainCameraRefPointZ; // Names ledger: config/names.tsv guess_g_MainCameraRefPointZ
 extern void func_8017E248(void);
-extern u8 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
+extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern void func_8017E2F0(void);
 extern void func_8017E328(void);
 extern void func_8017E35C(void);

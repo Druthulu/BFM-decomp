@@ -4,7 +4,7 @@ s32 func_8015094C(Unkstruct_80126B58 *param_1) {
     struct { s32 x, mid, y; s32 _pad[9]; } arg;   /* 0x30 @ 0x10 */
     S16 local;                                     /* 0x10 @ 0x40 */
     s32 pad1[4];                                    /* 0x10 @ 0x50 */
-    Unkstruct_80126948 *cam = guess_g_MainCamera;
+    Unkstruct_80126948 *cam = ((u8 *)guess_g_MainCamera);
     s32 ret;
 
     local = D_8018DE8C;

@@ -646,7 +646,7 @@ extern short func_801508F8(s32 a0);
 extern s32 D_8018B5E0;
 extern s32 guess_g_MainCameraRefPointX; // Names ledger: config/names.tsv guess_g_MainCameraRefPointX
 extern s32 guess_g_MainCameraRefPointY; // Names ledger: config/names.tsv guess_g_MainCameraRefPointY
-extern u8 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
+extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 func_80021174(s32 a0, s32 a1);
 extern s32 func_8015094C(s32 param_1);
 extern void func_80150B9C(void);
@@ -3073,7 +3073,7 @@ extern u8 D_8018EBE8[];
 extern u8 D_8018EBF8[];
 extern u8 D_8018EBD8[];
 extern u8 D_8018EBC8[];
-extern u8 guess_g_MainCamera[];                                    /* TU:667 */ // Names ledger: config/names.tsv guess_g_MainCamera
+extern Unkstruct_80126948 guess_g_MainCamera[];                                    /* TU:667 */ // Names ledger: config/names.tsv guess_g_MainCamera
 
 extern s16 D_801D4348;
 extern s16 D_801D434A;
@@ -3177,7 +3177,7 @@ void func_80183D68(s32 a0) {
             D_801D4358 = (s32)D_8018EBC8;
             D_801D435C = (s32)&D_8018EBC8[8];
             guess_SetMainCameraHandler((s32)func_80184430, 0);
-            func_801842DC((s32)guess_g_MainCamera);
+            func_801842DC((s32)((u8 *)guess_g_MainCamera));
         }
         if (func_80183830() != 0) {
             guess_SetGameFlag(0xB8, 1);

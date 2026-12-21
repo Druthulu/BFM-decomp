@@ -1,6 +1,6 @@
 /* func_80181934 — shared body (overlay slot 0x80128158, h_exact 0bff6629). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern u8 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
+extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern s32 D_80126954;
 extern s32 D_8012695C;
@@ -30,7 +30,7 @@ void func_80181934(void)
     guess_g_MainCameraRefOffsetTargetX = 0;
     guess_g_MainCameraRefOffsetTargetZ = 0x400;
     D_801274E8 = v1;
-    func_8012A094((s32)guess_g_MainCamera);
+    func_8012A094((s32)((u8 *)guess_g_MainCamera));
     guess_SetMainCameraHandler((s32)func_80181D2C, 2);
     guess_UpdateCamera();
     aBgLayers[0].unkC = 0xFFB0;

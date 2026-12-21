@@ -65,7 +65,7 @@ extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.ts
 extern u8 guess_g_PlayerActor[]; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern Dst D_800AE6A8;
-extern u8 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
+extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern Blob36 D_80078E50;
 extern u8 guess_g_PlaceholderText[]; // Names ledger: config/names.tsv guess_g_PlaceholderText
 extern u8 D_80126DB0[];
@@ -116,7 +116,7 @@ void func_80144B9C(void) {
     Unkstruct_80078E78 *p14 = (Unkstruct_80078E78 *)guess_g_PlayerRecord;
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
     Dst *p18 = &D_800AE6A8;
-    Unkstruct_80126948 *p1C = (Unkstruct_80126948 *)guess_g_MainCamera;
+    Unkstruct_80126948 *p1C = (Unkstruct_80126948 *)((u8 *)guess_g_MainCamera);
     HDR *hdr;
     Blob36 *ent;
     s32 tbl;

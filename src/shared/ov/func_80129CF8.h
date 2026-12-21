@@ -9,7 +9,7 @@ extern u8 aD801150D6_u __asm__("D_801150D6");
 extern u8 D_80127504;
 extern s32 D_80126E60[];
 extern s32 D_80126F04[];
-extern u8 guess_g_MainCamera[];          /* canonical (sibling): u8[] — cast (s32*) at use */ // Names ledger: config/names.tsv guess_g_MainCamera
+extern Unkstruct_80126948 guess_g_MainCamera[];          /* canonical (sibling): u8[] — cast (s32*) at use */ // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 D_80126FA8[];
 extern BigCopy D_80126DB8;/* canonical (engine_core macro): struct BigCopy — (s32*)& at use */
 extern Unkstruct_8012956C guess_g_RenderWork[];          /* canonical (sibling): u8[] — cast (s32*) at use */ // Names ledger: config/names.tsv guess_g_RenderWork
@@ -35,7 +35,7 @@ void guess_UpdateCamera(void)
     } else if (aD801150D6_u == 2) {
         cam = D_80126F04;
     } else {
-        cam = (s32 *)guess_g_MainCamera;
+        cam = (s32 *)((u8 *)guess_g_MainCamera);
         if (aD801150D6_u == 3) {
             cam = D_80126FA8;
         }

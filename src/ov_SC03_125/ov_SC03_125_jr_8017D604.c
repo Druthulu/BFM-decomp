@@ -3194,7 +3194,7 @@ extern void func_8017EA2C(void *a0);
 
 void func_8017E968(void) {
 
-    extern u8  guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
+    extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
     extern s32 D_80126950;
     extern s32 D_80126954;
     extern s32 D_8012695C;
@@ -3218,10 +3218,10 @@ void func_8017E968(void) {
     guess_g_MainCameraRefOffsetTargetZ = 0;
     guess_SetMainCameraHandler((s32)func_8017EA2C, 0);
     D_801269E8 = tmp;
-    func_8012A094((s32)guess_g_MainCamera);
-    func_8017EA2C(guess_g_MainCamera);
-    func_8012A094((s32)guess_g_MainCamera);
-    func_8017EA2C(guess_g_MainCamera);
+    func_8012A094((s32)((u8 *)guess_g_MainCamera));
+    func_8017EA2C(((u8 *)guess_g_MainCamera));
+    func_8012A094((s32)((u8 *)guess_g_MainCamera));
+    func_8017EA2C(((u8 *)guess_g_MainCamera));
 }
 
 

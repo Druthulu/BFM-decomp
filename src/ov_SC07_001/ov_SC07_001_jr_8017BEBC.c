@@ -655,7 +655,7 @@ extern short func_801508F8(s32 a0);
 extern s32 D_801831A4;
 extern s32 guess_g_MainCameraRefPointX; // Names ledger: config/names.tsv guess_g_MainCameraRefPointX
 extern s32 guess_g_MainCameraRefPointY; // Names ledger: config/names.tsv guess_g_MainCameraRefPointY
-extern u8 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
+extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern s32 func_80021174(s32 a0, s32 a1);
 extern s32 func_8015094C(s32 param_1);
 extern void func_80150B9C(void);
@@ -2794,7 +2794,7 @@ void func_8017DAA4(void) {
 
 void func_8017DACC(void) {
 
-    extern u8 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
+    extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
     extern s32 D_80126954;
     extern s32 D_8012695C;
     extern s16 guess_g_MainCameraPitchTarget; // Names ledger: config/names.tsv guess_g_MainCameraPitchTarget
@@ -2818,8 +2818,8 @@ void func_8017DACC(void) {
     guess_g_MainCameraRefOffsetTargetY = -0x40;
     guess_g_MainCameraRefOffsetTargetZ = 0;
     guess_SetMainCameraHandler((s32)func_8017DC40, 0);
-    func_8012A094((s32)guess_g_MainCamera);
-    func_8017DC40(guess_g_MainCamera);
+    func_8012A094((s32)((u8 *)guess_g_MainCamera));
+    func_8017DC40(((u8 *)guess_g_MainCamera));
 }
 
 
@@ -2829,7 +2829,7 @@ extern void func_8017DC40(void *a0);
 
 void func_8017DB70(void) {
 
-    extern u8 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
+    extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
     extern s32 D_80126950;
     extern s32 D_80126954;
     extern s32 D_8012695C;
@@ -2852,12 +2852,12 @@ void func_8017DB70(void) {
     guess_g_MainCameraRefOffsetTargetZ = 0;
     D_801AABA0 = D_800B9AB8;
     guess_SetMainCameraHandler((s32)func_8017DC40, 1);
-    func_8012A094((s32)guess_g_MainCamera);
+    func_8012A094((s32)((u8 *)guess_g_MainCamera));
     D_80126960 = 0x71;
     D_80126950 = 0x190;
     guess_g_MainCameraPitchTarget = 0x155;
     D_80126954 = 0x12C;
-    func_8017DC40(guess_g_MainCamera);
+    func_8017DC40(((u8 *)guess_g_MainCamera));
 }
 
 
