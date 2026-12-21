@@ -1167,3 +1167,4 @@ C0714 | Retypes keep register on locals and respell asm-label aliases of the cal
 C0715 | Packet unions: array members on store and load; hand kept-casts on local I sites need KEPT rows | typing,union,packet,kept,cast,restruct,tools-health,t22 | 2026-12-20 | 3.45/T22 | P3.45 T22.c47
 C0716 | Word unions spanning adjacent words dodge the 4-byte SImode trap; rung D calibrate per HEAD | union,SImode,typing,rung-D,oracle,actor,t22 | 2026-12-20 | 3.45/T22 | P3.45 T22.c48
 C0717 | Rung D limits (variant headers, resident decls, clean src) and memcpy alignment via casts | rung-D,typing,signature,memcpy,alignment,kept,t22 | 2026-12-20 | 3.45/T22 | P3.45 T22.c49
+C0718 | Holder retypes: member loads before scalar stores stay macros; -O0 bodies keep raw arithmetic | typing,holder,scheduling,MEM_IN_STRUCT_P,O0,kept,cast-alias,t22 | 2026-12-20 | 3.45/T22 | P3.45 T22.c50
