@@ -724,7 +724,7 @@ extern void func_8013A0A4(struct S8013A0A4 *a0);
 extern void func_8013A164(struct S8013A0A4 *a0);
 extern void func_8013A1E8(s32 a0);
 extern void func_8013A250(struct S8013A0A4 *a0);
-extern void func_8013A2BC(s32 a0);
+extern void func_8013A2BC(struct S8013A0A4 *a0);
 extern void func_8013A378(void);
 extern struct S8013A4C4 D_8011DA80[2];
 extern void func_8013A530(Cursor_8013A9B4 *param_1);
@@ -3754,8 +3754,8 @@ s32 func_8017CBC8(s32 ot, Unkstruct_8017C120 *s, s16 c) {
             dim = flag;
             for (i = 0; i < 5; i++) {
                 if (i == 0) {
-                    sp60[0] = (((Unkstruct_8017CBC8 *)p)->vx + s->unk10) & 0xFFFF |
-                              ((((Unkstruct_8017CBC8 *)p)->vy + s->unk12) << 16);
+                    sp60[0] = (LOH(p[0]) + s->unk10) & 0xFFFF |
+                              ((HIH(p[0]) + s->unk12) << 16);
                 } else {
                     *(s32 *)(bp + 0x48 + i * 4) = p[i];
                 }

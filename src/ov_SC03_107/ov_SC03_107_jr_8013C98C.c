@@ -726,7 +726,7 @@ extern void func_8013A0A4(struct S8013A0A4 *a0);
 extern void func_8013A164(struct S8013A0A4 *a0);
 extern void func_8013A1E8(s32 a0);
 extern void func_8013A250(struct S8013A0A4 *a0);
-extern void func_8013A2BC(s32 a0);
+extern void func_8013A2BC(struct S8013A0A4 *a0);
 extern void func_8013A378(void);
 extern struct S8013A4C4 D_8011DA80[2];
 extern void func_8013A530(Cursor_8013A9B4 *param_1);

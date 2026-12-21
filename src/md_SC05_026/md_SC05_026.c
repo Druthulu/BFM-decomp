@@ -712,8 +712,8 @@ s32 func_801EE8E0(s32 ot, Unkstruct_8017C120 *s, s16 c) {
             dim = flag;
             for (i = 0; i < 5; i++) {
                 if (i == 0) {
-                    sp60[0] = (((DVECTOR *)p)->vx + s->unk10) & 0xFFFF |
-                              ((((DVECTOR *)p)->vy + s->unk12) << 16);
+                    sp60[0] = (LOH(p[0]) + s->unk10) & 0xFFFF |
+                              ((HIH(p[0]) + s->unk12) << 16);
                 } else {
                     *(s32 *)(bp + 0x48 + i * 4) = p[i];
                 }
