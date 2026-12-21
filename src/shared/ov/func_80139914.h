@@ -10,7 +10,7 @@ void guess_CloseTextWindow(Unkstruct_801202A0 *arg0)
     arg0->unk4.i.lo = 0;
     M2C_FIELD(arg0, s32 *, 0) = 0;
     if (arg0->unk18.i.lo != 0) {
-        temp_a0 = M2C_FIELD(arg0, s32 *, 0x40);
+        temp_a0 = arg0->unk38.w.w40;
         if (temp_a0 != 0) {
             func_8013A8B0(temp_a0);
         }
