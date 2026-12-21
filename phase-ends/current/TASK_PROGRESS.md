@@ -27,7 +27,7 @@ Previous digest: logs/T22.progress17.md. Coder logs: logs/T22.c39.md .. T22.c52.
   end; a judge that handed off leaves j<N>/TASK_PROGRESS.md + w/notes.tsv: brief a j<N>b to finish (as j20b/j21b/j24b).
 
 ## State after the session restart (2026-12-21, checked by the expert; no work started)
-- c53's agent is ALIVE (agent a17f45d0e5987c353, waiting on its gate; it will commit or restore itself and write logs/T22.c53.md); its gate shell: pid 3107692 `pa_guard ... gates.sh T22c53-SVIEW` (log .run/3.45/t22/c53/
+- c53 HANDOFF (tree clean at a2d13f4121): B1 SVIEW c94cf43886 (5,058 sites in 1,061 files, I -4573 X -139), B2 a6b0308ef1 (ADDR, CAMF, decls, scalar retypes; P -19 I -871). B3 in logs/T22.c53.progress.patch: 4284/4284 IDENTICAL, red only on 2 survivor cites (Rec12_800_b_2, Rec48_8006A69C) in config/struct_dispositions.tsv. Next: a coder git-applies the patch, fixes those cites, gates T22c53-B3c, commits; reruns c53/k_rerun.txt as pass185; writes logs/T22.c53.md; then the not-attempted j18 items (logs/T22.c53.progress.md). OLD NOTE (superseded): pid 3107692 `pa_guard ... gates.sh T22c53-SVIEW` (log .run/3.45/t22/c53/
   gates_S.log, at "steps 2/12 (type_census)" when checked). src/ has 1,060 modified files = c53's uncommitted SVIEW batch (scripts
   c53/sview.py, rows sview_rows.txt, held sview_held.tsv, compares cmp_S*.log). Respawn: let the gate end (never kill it); GREEN ->
   commit that batch via a coder (`bash tools/commit_task.sh T22.c53 ...` with an explicit path list, ledgers + regenerated docs);
