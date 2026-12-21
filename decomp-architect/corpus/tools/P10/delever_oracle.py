@@ -154,9 +154,10 @@ def load_recipes(refresh=False, jobs=16):
 # ----------------------------------------------------------------------------------------------------------------------
 # compile + compare
 # ----------------------------------------------------------------------------------------------------------------------
-def compile_obj(recipe, text=None, tag="x", write_path=None):
+def compile_obj(recipe, text=None, tag="x", write_path=None, cwd=None):
     """Compile the recipe's source (with `text` written IN PLACE first — to `write_path` when the edited file is a header the
-    source includes, else to the source itself; the CALLER restores it) to a scratch object. Returns (bytes | None, seconds, errors)."""
+    source includes, else to the source itself; the CALLER restores it) to a scratch object. Returns (bytes | None, seconds, errors).
+    T22.c50: `cwd` compiles in another tree with the repo's relative paths (restruct t_worktrees); default the repo."""
     src = REPO / (write_path or recipe["src"])
     obj = recipe["obj"]
     out = SCRATCH / (obj[len("build/"):].replace("/", "__")[:-2] + f".{tag}.o")
@@ -168,7 +169,7 @@ def compile_obj(recipe, text=None, tag="x", write_path=None):
     if text is not None:
         src.write_text(text, errors="surrogateescape")
     t0 = time.time()
-    r = subprocess.run(["bash", "-c", cmd], cwd=REPO, capture_output=True, text=True)
+    r = subprocess.run(["bash", "-c", cmd], cwd=cwd or REPO, capture_output=True, text=True)
     dt = time.time() - t0
     if r.returncode != 0 or not out.exists():
         # a pipeline member killed by a signal (cc1 2.7.2 aborts on some candidates — e.g. a variable whose only definition was a

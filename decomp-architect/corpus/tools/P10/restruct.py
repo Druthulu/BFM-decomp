@@ -87,6 +87,7 @@ import os
 import pathlib
 import random
 import re
+import shutil
 import subprocess
 import sys
 import threading
@@ -330,12 +331,15 @@ def headers_of(tu):
     return _tu_headers.get(tu, set())
 
 
-def judge_files(files, tag, reloc=False, pool=None, retry=True, objs=None):
+def judge_files(files, tag, reloc=False, pool=None, retry=True, objs=None, root=None):
     """files = {rel: candidate text}. Every file written IN PLACE (snapshotted first), every recipe of every file compiled (a header's
     includers' recipes), the objects compared with the snapshot baseline; a DIFFERS falls to the LINKED judgement when the job is
     flagged relocation-spelling (`reloc`) or the .text words agree modulo relocation operands. Every file restored (R102).
     T22.c12: `objs` (a set of objects) compiles only those recipes (t_second's localized attempt on a header unit's DIFF objects).
-    Returns dict(verdict, seconds, err, compiles, linked=[objs judged IDENTICAL only linked], cand0=first recipe's candidate bytes)."""
+    Returns dict(verdict, seconds, err, compiles, linked=[objs judged IDENTICAL only linked], cand0=first recipe's candidate bytes).
+    T22.c50: `objs` also narrows the files written to those the chosen objects read (was: every file of the unit, 3,603 per probe on
+    a global's localized second attempt); `root` (a t_worktrees tree) writes and compiles there, never in the repo (t_second's
+    parallel probes)."""
     if JUDGE_STUB is not None:
         v, err = JUDGE_STUB(files, tag)
         return dict(verdict=v, seconds=0.0, err=err, compiles=1, linked=[], cand0=None)
@@ -348,22 +352,28 @@ def judge_files(files, tag, reloc=False, pool=None, retry=True, objs=None):
                 seen.add(r["obj"]); recs.append(r)
     if not recs:
         return dict(verdict="NO-RECIPE", seconds=0.0, err=f"no recipe compiles {sorted(files)}", compiles=0, linked=[], cand0=None)
+    if objs is not None:
+        files = {rel: t for rel, t in files.items() if any(r["obj"] in objs for r in recs_for(rel))}
     snaps = {}
-    for rel in files:
-        p = REPO / rel
-        snaps[rel] = (p.read_text(errors="surrogateescape"), p.stat())
+    if root is None:
+        for rel in files:
+            p = REPO / rel
+            snaps[rel] = (p.read_text(errors="surrogateescape"), p.stat())
     out = dict(verdict="IDENTICAL", seconds=0.0, err="", compiles=0, linked=[], cand0=None)
     try:
         for rel, text in files.items():
-            (REPO / rel).write_text(text, errors="surrogateescape")
+            if root is not None:
+                (root / rel).unlink(missing_ok=True)                     # the tree's symlink: never write through it to the repo
+            ((root or REPO) / rel).write_text(text, errors="surrogateescape")
 
         def one(r):
             base = oracle.baseline_bytes(r["obj"])
             if base is None:
                 return r, "NO-BASELINE", 0.0, "", None
-            data, dt, err = oracle.compile_obj(r, None, tag=tag)
+            kw = {"cwd": root} if root is not None else {}                 # (the selftest stubs take no cwd)
+            data, dt, err = oracle.compile_obj(r, None, tag=tag, **kw)
             if data is None and retry and not err.startswith("CRASH:"):
-                data, dt2, err = oracle.compile_obj(r, None, tag=tag)          # a fan-out transient (T2 (h)): one retry
+                data, dt2, err = oracle.compile_obj(r, None, tag=tag, **kw)    # a fan-out transient (T2 (h)): one retry
                 dt += dt2
             if data is None:
                 return r, ("COMPILE-CRASH" if err.startswith("CRASH:") else "COMPILE-ERROR"), dt, err, None
@@ -398,6 +408,28 @@ def judge_files(files, tag, reloc=False, pool=None, retry=True, objs=None):
     finally:
         for rel, (raw, st) in snaps.items():
             dl.restore_file(REPO / rel, raw, st)
+        if root is not None:
+            for rel in files:
+                (root / rel).unlink(missing_ok=True)
+                (root / rel).symlink_to(REPO / rel)
+
+
+def t_worktrees(k):
+    """(T22.c50) k probe trees PROBE/wt<i>: every top-level repo entry symlinked except src/ and include/, which are real directories
+    of file symlinks (`cp -rs`), so a probe replaces the symlinks of its candidate files with their texts and compiles with cwd = the
+    tree (the recipes' paths are repo-relative: the same objects). A tree reads the repo's current files. Returns [paths]."""
+    out = []
+    for i in range(k):
+        wt = PROBE / f"wt{i}"
+        if wt.exists():
+            shutil.rmtree(wt)
+        wt.mkdir(parents=True)
+        for ent in REPO.iterdir():
+            if ent.name not in ("src", "include"):
+                (wt / ent.name).symlink_to(ent)
+        subprocess.run(["cp", "-rs", str(REPO / "src"), str(REPO / "include"), str(wt)], check=True)
+        out.append(wt)
+    return out
 
 
 def judge_text(tu, text, tag):
@@ -866,29 +898,46 @@ def drop_overlaps(edits):
     return kept, dropped
 
 
-def greedy_kept(judge_cands, edits, tag):
+def greedy_kept(judge_cands, edits, tag, many=None):
     """Rung S2 on an edit list: judge_cands(sub_edits, tag) -> verdict. leave-one-out (n), else cumulative revert in source order
-    until IDENTICAL, then minimise. Returns (kept_edits, compiles, verdict)."""
+    until IDENTICAL, then minimise. Returns (kept_edits, compiles, verdict).
+    T22.c50: `many` ([(sub_edits, tag)] -> [verdict], judged in parallel) runs the leave-one-out and cumulative probes in chunks of
+    T_SECOND_JOBS; the lowest index judged IDENTICAL wins, as in the serial order (the same kept set; a chunk's later probes are extra
+    compiles). Minimise stays serial (each step reads the last). Each phase prints `PROGRESS: probes n/m` (every 30 s and at its end;
+    was: silent, one compile at a time — pass162's 7,500-site unit ran 50 min with no line)."""
     n = len(edits)
     compiles = 0
-    for i in range(n):
-        v = judge_cands(edits[:i] + edits[i + 1:], tag + f"l{i}")
-        compiles += 1
-        if v == "IDENTICAL":
-            return [edits[i]], compiles, "IDENTICAL"
-    K = []
-    for i in range(n):
-        K.append(i)
-        v = judge_cands([e for j, e in enumerate(edits) if j not in K], tag + f"c{i}")
-        compiles += 1
-        if v == "IDENTICAL":
-            break
-    else:
+    W = max(1, T_SECOND_JOBS) if many else 1
+    last = [time.time()]
+
+    def show(i, m, force=False):
+        if m > 1 and (force or time.time() - last[0] >= 30):
+            print(f"PROGRESS: probes {i}/{m}", flush=True)
+            last[0] = time.time()
+
+    def scan(make, m):                                                  # the first i in range(m) whose probe is IDENTICAL, or None
+        nonlocal compiles
+        for a in range(0, m, W):
+            chunk = [make(i) for i in range(a, min(a + W, m))]
+            vs = many(chunk) if len(chunk) > 1 else [judge_cands(*chunk[0])]
+            compiles += len(chunk)
+            hit = next((a + k for k, v in enumerate(vs) if v == "IDENTICAL"), None)
+            show(a + len(chunk), m, force=hit is not None or a + len(chunk) == m)
+            if hit is not None:
+                return hit
+        return None
+    i = scan(lambda i: (edits[:i] + edits[i + 1:], tag + f"l{i}"), n)
+    if i is not None:
+        return [edits[i]], compiles, "IDENTICAL"
+    i = scan(lambda i: (edits[i + 1:], tag + f"c{i}"), n)              # K = [0..i] reverted
+    if i is None:
         return [], compiles, "NO-SET"
-    for j in list(K):
+    K = list(range(i + 1))
+    for t_, j in enumerate(list(K)):
         trial = [k for k in K if k != j]
         v = judge_cands([e for i2, e in enumerate(edits) if i2 not in trial], tag + f"m{j}")
         compiles += 1
+        show(t_ + 1, i + 1, force=t_ == i)
         if v == "IDENTICAL":
             K = trial
     return [edits[i] for i in K], compiles, "IDENTICAL"
@@ -12246,6 +12295,7 @@ def t_err_obj(err):
 
 T_MEMBER_REFUSED = {}         # T22.c12: {`S.mem: newtype *`: the DIFF object} member retypes refused this run (t_member_blame)
 T_SECOND_ROUNDS = 3           # T22.c12: t_second's localized rounds (a fleet DIFF on a new object adds it, then re-judges locally)
+T_SECOND_JOBS = 16            # T22.c50: t_second's parallel probes (t_worktrees trees, greedy_kept chunks); main() sets it from -j
 
 
 def t_fleet(files):
@@ -12332,8 +12382,43 @@ def t_second(P, err, tag, write):
         else:
             v = t_judge(files, tg, write)[0]
         return "IDENTICAL" if v in ok_ else v
+    # T22.c50: the probes judged by judge_files (a localized unit, or one within T_HDR_RECS_CAP objects) run T_SECOND_JOBS at a time,
+    # each in its own t_worktrees tree (was: one compile at a time in the repo); a scratch_cmp-judged unit stays serial
+    par = len(sites) > 1 and T_SECOND_JOBS > 1 and JUDGE_STUB is None and (
+        loc or len({r["obj"] for h in P["files"] for r in recs_for(h)}) <= T_HDR_RECS_CAP)
+    trees = t_worktrees(T_SECOND_JOBS) if par else []
+    free = __import__("queue").Queue()
+    for wt in trees:
+        free.put(wt)
+
+    def jw(job):
+        sub, tg = job
+        wt = free.get()
+        try:
+            try:
+                files = compose(sub)
+            except (SystemExit, Refuse):
+                return "TOOL-ERROR"
+            r = judge_files(files, tg, objs=loc or None, root=wt)
+            v = r["cerr"][0] if r["verdict"] == "DIFFERS" and r.get("cerr") else r["verdict"]
+            return "IDENTICAL" if v in ok_ else v
+        finally:
+            free.put(wt)
+    ex = ThreadPoolExecutor(max_workers=len(trees)) if trees else None
+    many = (lambda jobs: list(ex.map(jw, jobs))) if ex else None
+    try:
+        return _t_second_rounds(P, err, tag, write, out, loc, ok_, jc, many, sites, compose)
+    finally:
+        if ex:
+            ex.shutdown()
+        for wt in trees:
+            shutil.rmtree(wt, ignore_errors=True)
+
+
+def _t_second_rounds(P, err, tag, write, out, loc, ok_, jc, many, sites, compose):
+    """(T22.c50) t_second's body after its judges are set up (split out so the probe trees are removed on every return)."""
     for rnd in range(T_SECOND_ROUNDS if loc else 1):
-        kept, n, gv = greedy_kept(jc, sites, tag + f"g{rnd or ''}") if sites else ([], 0, "NO-SET")
+        kept, n, gv = greedy_kept(jc, sites, tag + f"g{rnd or ''}", many) if sites else ([], 0, "NO-SET")
         out["compiles"] += n
         if gv != "IDENTICAL":
             break
@@ -14872,6 +14957,17 @@ def selftest(real=False):
     JUDGE_STUB = stub_s2b
     kept2, n_c2, gv2 = greedy_kept(lambda sub, tag: judge_files({tu: compose_text(text, sub)}, tag)["verdict"], es, "t")
     ok("S2 keeps exactly one of two conflicting sites", gv2 == "IDENTICAL" and len(kept2) == 1 and kept2[0][3]["off"] == 0, f"kept={[k[3]['off'] for k in kept2]}")
+    # T22.c50: the parallel probes (`many`, chunks of T_SECOND_JOBS) keep the serial kept set and verdict on both stubs
+    jcs = lambda sub, tag: judge_files({tu: compose_text(text, sub)}, tag)["verdict"]
+    with ThreadPoolExecutor(3) as ex_:
+        mny = lambda jobs: list(ex_.map(lambda j: jcs(*j), jobs))
+        for st_, ref in ((stub_s2, kept), (stub_s2b, kept2)):
+            JUDGE_STUB = st_
+            kp, n_p, gp = greedy_kept(jcs, es, "t", mny)
+            ok(f"S2 parallel probes = serial ({st_.__name__})", gp == "IDENTICAL" and [id(k) for k in kp] == [id(k) for k in ref] and n_p >= 1,
+               f"{gp} kept={len(kp)} compiles={n_p}")
+        JUDGE_STUB = lambda files, tag: ("DIFFERS", "")
+        ok("S2 parallel probes: no set is NO-SET", greedy_kept(jcs, es, "t", mny)[2] == "NO-SET")
     # ---- work_file_S with the stub: MEMBERS on fx_a (stub IDENTICAL), the ledger row shape, no write under the stub
     JUDGE_STUB = lambda files, tag: ("IDENTICAL", "")
     logs = []
@@ -15569,8 +15665,9 @@ def main():
     ap.add_argument("--bbt", help="a pinned body_base_type.json: a base whose current type is not canonical falls back to its pinned entry (env RESTRUCT_BBT)")
     ap.add_argument("-j", "--jobs", type=int, default=16)
     a = ap.parse_args()
-    global BBT_PIN
+    global BBT_PIN, T_SECOND_JOBS
     BBT_PIN = a.bbt or BBT_PIN
+    T_SECOND_JOBS = a.jobs                                              # T22.c50: t_second's parallel probes
     if a.selftest:
         sys.exit(selftest(real=a.real))
     if a.fold_row:
