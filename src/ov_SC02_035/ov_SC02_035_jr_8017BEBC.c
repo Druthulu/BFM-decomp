@@ -5952,13 +5952,14 @@ void func_80181F50(s32 param_1)
     s32 sp20;
     s32 v0;
     s32 v1;
+    Unkstruct_80126948 *cam;                 /* T22.c50: the camera lifetime of v1, split */
 
     v0 = ((Unkstruct_801202A0 *)param_1)->unk1C.s;
-    v1 = (s32)guess_g_ActiveCamera;
+    cam = guess_g_ActiveCamera;
     ((Unkstruct_801202A0 *)param_1)->unk1C.s = v0 - 1;
-    *(s16 *)((s32)sp10 + 0x2) = *(s32 *)(v1 + 0x5C);
-    *(s16 *)((s32)sp10 + 0x6) = *(s32 *)(v1 + 0x60);
-    *(s16 *)((s32)sp10 + 0xA) = *(s32 *)(v1 + 0x64);
+    *(s16 *)((s32)sp10 + 0x2) = cam->unk5C;
+    *(s16 *)((s32)sp10 + 0x6) = CAST_ALIAS(s32, (u8 *)cam, 0x60);
+    *(s16 *)((s32)sp10 + 0xA) = CAST_ALIAS(s32, (u8 *)cam, 0x64);
     func_8012B77C((s32)&sp20, param_1 + 4, (s32)sp10);
 
     ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = (sp20 + 0x400) & 0xFFF;
