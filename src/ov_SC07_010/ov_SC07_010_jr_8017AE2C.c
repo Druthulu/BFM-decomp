@@ -667,7 +667,7 @@ extern s32 func_80012B04(s32 a0, s32 a1, s32 a2);
 extern void func_801490F8(s32 a0, s32 a1);
 extern s32 guess_GetCameraYaw(s32 a0);
 extern s32 guess_GetCameraRelativeYaw(s32 a0);
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern void func_80149204(Unkstruct_80126B58 *a0);
 extern void func_80149210(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_80149284(Unkstruct_80126B58 *a0, s32 a1);
@@ -3071,14 +3071,14 @@ void func_8017B7A8(void *arg0)
 
 void func_8017B824(void) {
 
-    extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s16 D_801A7CE4;
     extern s16 D_801A7CE6;
     extern s16 D_801A7CE8;
     extern s16 D_801A7CEC;
     extern s16 D_801A7CEE;
     extern s16 D_801A7CF0;
-    D_801A7CE4 = (s16) ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk48;
+    D_801A7CE4 = (s16) guess_g_ActiveCamera->unk3C.w.unk48;
     D_801A7CE6 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x4C);
     D_801A7CE8 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x50);
     D_801A7CEC = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x3C);
@@ -4031,13 +4031,13 @@ void func_8017D898(s32 param_1) {
 }
 
 
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern s32 D_80185AC8;
 extern void func_801542A4(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_80171990(u8 *a0);
 
 void func_8017D91C(u8 *a0) {
-    Unkstruct_80126948 *ws = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    Unkstruct_80126948 *ws = guess_g_ActiveCamera;
     if (((Unkstruct_80126B58 *)a0)->unkB8.u & 0x8000) {
         ws->unk22.s = 0x200;
         ws->unk1A.s = 0x200;
@@ -4047,7 +4047,7 @@ void func_8017D91C(u8 *a0) {
 }
 
 
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern s32 D_80185AC8;
 extern s32 func_80171990(u8 *a0);
 extern void func_801542A4(Unkstruct_80126B58 *a0, s32 a1);
@@ -4055,7 +4055,7 @@ extern void func_801542A4(Unkstruct_80126B58 *a0, s32 a1);
 void func_8017D974(a0)
 u8 *a0;
 {
-    Unkstruct_80126948 *ws = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    Unkstruct_80126948 *ws = guess_g_ActiveCamera;
     if (((Unkstruct_80126B58 *)a0)->unkB8.u & 0x8000) {
         ws->unk22.s = 0x600;
         ws->unk1A.s = 0x600;
@@ -4065,13 +4065,13 @@ u8 *a0;
 }
 
 
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern s32 D_80185AC8;
 extern void func_801542A4(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_80171990(u8 *a0);
 
 void func_8017D9CC(u8 *a0) {
-    Unkstruct_80126948 *ws = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    Unkstruct_80126948 *ws = guess_g_ActiveCamera;
     if (((Unkstruct_80126B58 *)a0)->unkB8.u & 0x8000) {
         ws->unk20.s = -0x38;
         ws->unk18.s = -0x38;
@@ -4118,7 +4118,7 @@ void func_8017DAD0(void *a0) {
 }
 
 
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern s32 func_80016978(s32 a0);
 extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
@@ -4131,7 +4131,7 @@ void func_8017DB14(void *arg0) {
     u16 h;
     u8 *q;
 
-    p = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    p = guess_g_ActiveCamera;
     if ((func_80016978(4) & 0xFFFF) == 0) {
         return;
     }
@@ -5745,13 +5745,13 @@ void func_801803E8(s32 *a0) {
 
 
 void func_8018042C(s32 a0) {
-    extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
     Unkstruct_80126948 *p;
     s32 v0;
 
-    p = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    p = guess_g_ActiveCamera;
     v0 = p->unk10.val;
     v0 -= 3;
     p->unk10.val = v0;
@@ -5765,7 +5765,7 @@ void func_8018042C(s32 a0) {
 void func_80180480(s32 a0) {
     extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv guess_g_BackgroundLayerPriority
     extern s16 D_800B9B00;
-    extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s32 func_8012E544(s32 a0);
     extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
     extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
@@ -5774,7 +5774,7 @@ void func_80180480(s32 a0) {
     register Unkstruct_80126948 *p __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-priority
     s32 v0;
 
-    p = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    p = guess_g_ActiveCamera;
     v0 = p->unk10.val;
     v0 = v0 - 3;
     p->unk10.val = v0;
@@ -6236,7 +6236,7 @@ extern void func_801325B8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern void func_801810F8(void *a0);
 extern void func_8017DCB8(s32 a0);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern u8 D_8019F5EC;
 extern u8 D_8019F8F4;
 extern u8 D_8019FBF4;
@@ -6276,7 +6276,7 @@ void func_80180E68(s32 a0) {
     obj = ((Unkstruct_801202A0 *)a0)->unk20.p;
 
     v = ((Unkstruct_801202A0 *)a0)->unkFC.s * 286 / 60 + 0xD6;
-    ws = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    ws = guess_g_ActiveCamera;
     ws->unk10.val = v;
     ws->unk14.v0.unk14 = v;
 

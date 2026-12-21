@@ -145,7 +145,7 @@ extern s32 D_80126FA8[];
 extern BigCopy D_80126DB8;/* canonical (engine_core macro): struct BigCopy — (s32*)& at use */
 extern Unkstruct_8012956C guess_g_RenderWork[];          /* canonical (sibling): u8[] — cast (s32*) at use */ // Names ledger: config/names.tsv guess_g_RenderWork
 extern MATRIX GsWSMATRIX[];
-extern s32 guess_g_ActiveCamera;           /* canonical (10 siblings): scalar s32 — store (s32)ptr */ // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera;           /* canonical (10 siblings): scalar s32 — store (s32)ptr */ // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern void guess_UpdateCamera(void);
 extern void guess_SetMainCameraHandler(s32 a, s32 b);
 extern void func_80129FF4(void);
@@ -186,7 +186,7 @@ extern s16 D_80127080;
 extern s16 D_801152C2;
 extern void func_8012A304(s32 a0, s32 a1);
 extern void func_8012A464(void);
-extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern void guess_BlendToPresetCamera(void);
 extern void func_8012A598(void *a0);
 extern void func_8012A568(void (*a0)(void));
@@ -3627,14 +3627,14 @@ void func_8017B7A8(void *arg0)
 
 void func_8017B824(void) {
 
-    extern s32 guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s16 D_8019037C;
     extern s16 D_8019037E;
     extern s16 D_80190380;
     extern s16 D_80190384;
     extern s16 D_80190386;
     extern s16 D_80190388;
-    D_8019037C = (s16) ((Unkstruct_80126948 *)guess_g_ActiveCamera)->unk3C.w.unk48;
+    D_8019037C = (s16) guess_g_ActiveCamera->unk3C.w.unk48;
     D_8019037E = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x4C);
     D_80190380 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x50);
     D_80190384 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x3C);

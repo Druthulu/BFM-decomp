@@ -7,7 +7,7 @@ u8 arg1;
     Unkstruct_80126948 *p;
     s32 ang, idx;
     u8 c;
-    p = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    p = guess_g_ActiveCamera;
     *(u8 *)(arg0 + 0xA9) = 0x41;
     ang = ratan2(p->unk68 - p->unk5C,
                  p->unk70 - p->unk64);

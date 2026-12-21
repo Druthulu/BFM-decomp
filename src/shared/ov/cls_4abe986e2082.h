@@ -2,7 +2,7 @@
  * exemplar src/ov_SC04_021/ov_SC04_021_jr_8017D5C0.c:2908 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 1, markers 0 */
 s32 SHARED_FN(Unkstruct_80126B58 *arg0)
 {
-    Unkstruct_80126948 *ptr = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    Unkstruct_80126948 *ptr = guess_g_ActiveCamera;
 
     arg0->unk204.s += 0x30000;
     ptr->unk10.val -= *(s16 *) ((u8 *)arg0 + 0x206);

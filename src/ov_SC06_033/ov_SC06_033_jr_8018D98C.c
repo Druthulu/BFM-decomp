@@ -3966,13 +3966,13 @@ extern void func_8018F518(void *param_1);
 void func_8018F898(s32 a0)
 {
 
-    extern s32  guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     u16 nv[4];
     Unkstruct_80126948 *g;
     s32 s0;
     s32 idx;
 
-    g = (Unkstruct_80126948 *)guess_g_ActiveCamera;
+    g = guess_g_ActiveCamera;
 
     if (((Unkstruct_801202A0 *)a0)->unk0 != 0) {
         idx = ((Unkstruct_801202A0 *)a0)->unk1C.s & 3;

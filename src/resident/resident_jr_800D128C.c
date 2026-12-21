@@ -1102,7 +1102,7 @@ void func_800D1F90(void) {
  *    order). Pair 1's lw merges with the block-local dx qty, so it must stay un-hoisted.
  */
 void func_800D1FC8(void *arg0, int arg1) {
-    extern int guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
+    extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s32 VectorNormalSS(void *a0, void *a1);
 
     int *g;
