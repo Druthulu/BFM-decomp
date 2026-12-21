@@ -3195,7 +3195,7 @@ void func_80189030(void) {
             D_80115138[i] = *(u16 *)(D_80115134 + i * 0x20);
             *(u16 *)(q + i * 2) = *(u16 *)(D_80115134 + i * 0x20 + 2);
         } else {
-            *(u16 *)(guess_g_MenuPanelSizes + (i << 1)) = 0;
+            CAST_ALIAS(u16, guess_g_MenuPanelSizes, (i << 1)) = 0;
             D_80115138[i] = 0;
         }
         *(u16 *)(guess_g_MenuPanelCursors + (i << 1)) = 0;

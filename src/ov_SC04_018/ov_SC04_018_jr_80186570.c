@@ -3203,7 +3203,7 @@ void func_80186570(void) {
             D_80115138[i] = *(u16 *)(D_80115134 + i * 0x20);
             q[i] = *(u16 *)(D_80115134 + i * 0x20 + 2);
         } else {
-            *(s16 *)(guess_g_MenuPanelSizes + ((s32)i << 1)) = 0;
+            CAST_ALIAS(s16, guess_g_MenuPanelSizes, ((s32)i << 1)) = 0;
             D_80115138[i] = 0;
         }
         *(s16 *)(guess_g_MenuPanelCursors + ((s32)i << 1)) = 0;

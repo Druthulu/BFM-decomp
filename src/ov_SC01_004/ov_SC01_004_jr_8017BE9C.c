@@ -4073,7 +4073,7 @@ void func_8017DF18(void) {
     if (cnt != 0) {
         do { lim = cnt; } while (0);  // !FAKE: do-while
         do {
-            if (*(s16 *)((u8 *)guess_g_MenuPanelSizes + ((s32)i << 1)) != 0) {   /* [1] */
+            if (CAST_ALIAS(s16, (u8 *)guess_g_MenuPanelSizes, ((s32)i << 1)) != 0) {   /* [1] */
                 __asm__ __volatile__("");                    /* [4] */  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B tus8) wall:dbr-delay-fill
                 ot = xf8017E1D4(ot, panel, (s32)i);
             }

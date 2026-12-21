@@ -248,7 +248,7 @@ void func_8002C8F4(void)
     D_800A469C = 0x39F00;
 
     for (j = 0x54; j >= 0; j -= 0xC) {
-        *(s32 *)((u8 *)&D_800A64B0 + j) = 0;
+        CAST_ALIAS(s32, (u8 *)&D_800A64B0, j) = 0;
     }
 
     for (i = 0; i < 5; i++) {
@@ -847,7 +847,7 @@ void func_8002D6D8(u32 a0) {
         return;
     }
     a0--;
-    if (*(u16 *)((u8 *)&D_800A4F17 + a0 * 0x54 - 0x82B) == (u16)id) {
+    if (CAST_ALIAS(u16, (u8 *)&D_800A4F17 + a0 * 0x54, -0x82B) == (u16)id) {
         func_8003324C((u16)a0);
     }
 
@@ -2105,7 +2105,7 @@ extern Timer_800A64B0 D_800A64B0[8];
 void func_8002F0D0(void) {
     s32 i = 0x54;
     do {
-        *(s32 *)((s32)&D_800A64B0 + i) = 0;
+        CAST_ALIAS(s32, (s32)&D_800A64B0, i) = 0;
         i -= 0xC;
     } while (i >= 0);
 }
@@ -4148,7 +4148,7 @@ loop:
 }
 
 
-extern s8 D_800A4F17;
+extern s8 D_800A4F17; extern u8 aD800A4F17_ba[] __asm__("D_800A4F17");
 extern u16 D_800A2BB0[];
 extern u16 D_800BA108[];
 
@@ -4159,11 +4159,11 @@ void func_80031BE0(void)
     u8 *e;
     s32 i;
 
-    if (*(u8 *)&D_800A4F17 != 0) {
+    if (aD800A4F17_ba[0] != 0) {
         return;
     }
 
-    e = (u8 *)&D_800A4F17 - 0x82F;
+    e = aD800A4F17_ba - 0x82F;
 
     for (i = 0; i < 8; i++, e += 0x54) {
         u16 v1;
@@ -4450,7 +4450,7 @@ extern Rec14 *D_80068304[];
 extern Unkstruct_8002F4E4 *D_800A4EE8;
 extern s16 D_800A4EF0;
 extern u16 D_800A46E8[];
-extern s8 D_800A4F17;
+extern s8 D_800A4F17; extern u8 aD800A4F17_ba[] __asm__("D_800A4F17");
 
 extern s32 func_800331D4(s32);
 extern s32 func_8003310C(s32);
@@ -4462,7 +4462,7 @@ extern void func_80032A74(Ent30D80 *, s32, Rec14 *, s32);
  * i.e. they live in one object.  Spelling it this way is what makes gcc CSE the
  * two symbol addresses into a single base register instead of emitting a second
  * lui/addiu pair (worth 2 instructions plus the whole callee-save ranking). */
-#define SLOT_BASE ((u8 *)&D_800A4F17 - 0x82F)
+#define SLOT_BASE (aD800A4F17_ba - 0x82F)
 
 /* SECOND-PASS LEVER (sched.md S13, the bb0 head-skip escape).  A first pass got
  * to 3-off with a pure prologue-schedule residual: sched2 emitted
@@ -4515,8 +4515,8 @@ s32 func_800322A8(u32 arg0, u8 *p, u32 arg2) {
         rec += b3;
     }
 
-    old = *(u8 *)&D_800A4F17;
-    *(u8 *)&D_800A4F17 = 1;
+    old = aD800A4F17_ba[0];
+    aD800A4F17_ba[0] = 1;
 
     ret = 0;
     v = rec->unk00;
@@ -4555,7 +4555,7 @@ s32 func_800322A8(u32 arg0, u8 *p, u32 arg2) {
     func_80032A74(e, idx, rec, (u16)flags);
 
 done:
-    *(u8 *)&D_800A4F17 = old;
+    aD800A4F17_ba[0] = old;
     return ret;
 }
 
@@ -6650,7 +6650,7 @@ s32 func_800348A8(u32 arg0) {
 }
 
 extern u8 D_8006451C[];
-extern s8 D_800A4F17;
+extern s8 D_800A4F17; extern u8 aD800A4F17_ba[] __asm__("D_800A4F17");
 
 extern s32 func_8002F4E4(u8 *);
 
@@ -6682,10 +6682,10 @@ void func_8003491C(s32 arg0)
     if ((s16)id < 0x100) {
         return;
     }
-    old = *(u8 *)&D_800A4F17;
-    *(u8 *)&D_800A4F17 = 1;
+    old = aD800A4F17_ba[0];
+    aD800A4F17_ba[0] = 1;
     if ((*p & 0x7F) != 1 && (*p & 0x7F) == 5) {
-        e = (u8 *)&D_800A4F17 - 0x82F;
+        e = aD800A4F17_ba - 0x82F;
         for (i = 0; i < 8; i++, e += 0x54) {
             if (((Ent30D80 *)e)->unk00.u == 5 && ((Ent30D80 *)e)->unk4.h.lo == lo) {
                 if (hi == 0 || hi == ((Ent30D80 *)e)->unk4.h.hi) {
@@ -6694,7 +6694,7 @@ void func_8003491C(s32 arg0)
             }
         }
     }
-    *(u8 *)&D_800A4F17 = old;
+    aD800A4F17_ba[0] = old;
 }
 
 

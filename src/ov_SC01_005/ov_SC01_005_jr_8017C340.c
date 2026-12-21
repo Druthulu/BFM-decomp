@@ -4115,7 +4115,7 @@ void func_8017E6BC(void) {
     if (cnt != 0) {
         lim = (s16)cnt;
         do {
-            if (*(s16 *)((u8 *)guess_g_MenuPanelSizes + ((s32)i << 1)) != 0) {
+            if (CAST_ALIAS(s16, (u8 *)guess_g_MenuPanelSizes, ((s32)i << 1)) != 0) {
                 ot = xf8017E1D4(ot, panel, (s32)i);
                 do { } while (0);  // !FAKE: do-while
             }

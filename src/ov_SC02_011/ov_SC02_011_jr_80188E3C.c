@@ -1550,9 +1550,9 @@ void func_8018AB20(s32 arg0)
     pv = *(u32 *)p;
     pv = pv & 0xFF000000;
     *(u32 *)p = pv |
-                (CAST_NONSTRUCT(u32, *(s32 *)((u8 *)&D_800A651C +
+                (CAST_NONSTRUCT(u32, CAST_ALIAS(s32, (u8 *)&D_800A651C,
                                    (*bidx * 20)), 0x40) & 0xFFFFFF);
-    ot = *(s32 *)((u8 *)&D_800A651C + (*bidx * 20));
+    ot = CAST_ALIAS(s32, (u8 *)&D_800A651C, (*bidx * 20));
     ((PrimTag *)(ot + 0x40))->w = (((PrimTag *)(ot + 0x40))->w & 0xFF000000) | ((u32)p & 0xFFFFFF);
     func_80016638(&guess_g_OrderingTables[*bidx * 20], 0x10, 1);
 }

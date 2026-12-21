@@ -11627,7 +11627,7 @@ void func_80021284(s32 arg0)
                     /* 8 */
 
 
-extern u8 D_800A6610[];
+extern u8 D_800A6610[]; extern u32 aD800A6610_ot[][0x1000] __asm__("D_800A6610");
 extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 /* func_8001E094 / func_8001E378 are DEFINED in src/800.c (file-scope decls at
@@ -11715,7 +11715,7 @@ void func_800215F4(Unkstruct_800B5BD8 *obj)
     s32 *pz;
     u32 t, c;
 
-    ot = (u32 *)(guess_g_DoubleBufferIndex * 0x4000 + (u32)D_800A6610);
+    ot = aD800A6610_ot[guess_g_DoubleBufferIndex];
     vp = obj->head.unk20.s;
     if (obj->unk34.s != 0) {
         func_8001E094((s32)obj);

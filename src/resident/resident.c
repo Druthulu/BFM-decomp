@@ -120,7 +120,7 @@ void func_800CEFD0(void) {
     extern u16 D_800B99F6;
     extern void (*D_800D3488[])(void);
     extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-    extern s32 D_800A651C;
+    extern s32 D_800A651C; extern OtPair_800A651C aOtPair_800A651C[] __asm__("D_800A651C");
 
     Unkstruct_8012956C *base = (Unkstruct_8012956C *)&guess_g_RenderWork;
 
@@ -141,7 +141,7 @@ loop:
     }
     func_800596F4(0);
     VSync(base->unkA3E8);
-    func_80059CF4(*(s32 *)((u8 *)&D_800A651C + base->unkA3D2 * 20) + 4);
+    func_80059CF4(aOtPair_800A651C[base->unkA3D2].a + 4);
     func_8001AF34();
     goto loop;
 }
