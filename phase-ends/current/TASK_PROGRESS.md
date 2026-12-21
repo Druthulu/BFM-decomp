@@ -33,7 +33,7 @@ Previous digest: logs/T22.progress17.md. Coder logs: logs/T22.c39.md .. T22.c52.
   commit that batch via a coder (`bash tools/commit_task.sh T22.c53 ...` with an explicit path list, ledgers + regenerated docs);
   RED -> save the diff, restore src/include/config to HEAD, re-brief. No logs/T22.c53.md was written: the next coder writes it.
 - j28 (r07) and j29 (r08) both finished after all (j28 75: engine 26 GTBL; j29 75: type 40, first 14, member 7, engine 6 GTAB = GTBL, proto 6). Judges still to run: r09..r21.
-- c54 is ALIVE (agent a76b2ca56dea6f950, waiting on its own selftest/probe work); expect logs/T22.c54.md from it. Only if none appears: a new coder re-checks c54/dev/restruct.py.
+- c54 DONE (log logs/T22.c54.md b5e720e72b): dev c54/dev/restruct.py + dev.patch (base f83eddf08f, tools unchanged since), selftest 346 (old+new 342/346). Closed RETOF ((s32)f() at unreachable receivers; guess_SpawnActor unit 944 files -1410 casts), GHEAD-ARG, GAGG, EXTV (t_leaf_vote). Not gaps: KRN, j25 row 68 (stale). Never-queued callees: c18/chunk.py:30 skips a whole # file block if any key has a T22 row -> drop done keys only, or queue func_8001C9D0:a0v and func_8001CF48:a0 in a pass file. New gap: callee defined under an asm-label C name (aF80146A6C __asm__("guess_SpawnSmallObject"), func_80146A6C.h:6-9): t_hook_ret head regex. LAND after c53 ends; judge each RETOF unit alone.
 
 ## Hypotheses rejected
 - Rung T alone finishes B1: pass 4 typed 0; the remainder is judgment (2,135 sources never judged).
