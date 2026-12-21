@@ -204,9 +204,9 @@ void func_800CB360(Unkstruct_80126B58 *arg0) {
         u32 ret;
         s32 id;
         func_80013F3C(r16);
-        func_800126C4(r16, CAST_SIGN(s16, (s32)arg0, 0x60));
-        func_800123F0(r16, CAST_SIGN(s16, (s32)arg0, 0x62));
-        func_80012558(r16, CAST_SIGN(s16, (s32)arg0, 0x64));
+        func_800126C4(r16, arg0->unk60.s);
+        func_800123F0(r16, arg0->unk62.s);
+        func_80012558(r16, arg0->unk64.s);
         func_80163194((s32)arg0, 0, 0, 0, (s32)r16);
         guess_AddVelocityToPos_2((s32 *)arg0);
         func_80163408((s32)arg0, 0x2D, 0x80, 0x200);

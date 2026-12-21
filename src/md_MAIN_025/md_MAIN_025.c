@@ -546,7 +546,7 @@ void func_800CBB50(Unkstruct_800B5BD8 *a0) {
     a0->head.unk24.b.unk27.u = 0x1A;
     a0->head.unk2C.u = 1;
     a0->head.unk8.w.unk8.u = 0;
-    CAST_ALIAS(s16, (s32)a0, 0xA) = -0x40;
+    a0->head.unk8.w.unkA.s = -0x40;
 }
 
 

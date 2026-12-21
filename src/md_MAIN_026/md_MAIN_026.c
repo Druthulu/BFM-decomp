@@ -332,7 +332,7 @@ void func_800CB688(Unkstruct_80126B58 *a0) {
     *(u16 *)((s32)a0 + 0x16) = v1;
     v1 = a0->unk50;
     CAST_WIDTH(u16, (s32)a0, 0x14) = 8;
-    CAST_WIDTH(u16, (s32)a0, 0x10) = 0;
+    a0->unk10.i.lo = 0;
     CAST_WIDTH(u8, (s32)a0, 0x58) = 0xFF;
     *(u8 *)((s32)a0 + 0x59) = 0xFF;
     *(u8 *)((s32)a0 + 0x5A) = 0xFF;
@@ -341,7 +341,7 @@ void func_800CB688(Unkstruct_80126B58 *a0) {
     *(u8 *)((s32)a0 + 0x5D) = 0;
     *(u8 *)((s32)a0 + 0x5E) = 0xFF;
     *(u8 *)((s32)a0 + 0x5F) = 0;
-    CAST_WIDTH(u16, (s32)a0, 0x18) = v1;
+    a0->unk18.i.lo = v1;
     guess_NextStep(a0);
 }
 

@@ -18,7 +18,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
 
     if (a0->blkDC.f.unkDC.val != 0) {
         a0->blkDC.f.unkDC.val = a0->blkDC.f.unkDC.val - 0x8000;
-        w = CAST_SIGN(u16, (u8 *)a0, 0xFC) + 0x200;
+        w = a0->unkFC.u + 0x200;
         a0->unkFC.s = w;
         v = rsin((s16)w);
         if (v < 0) {

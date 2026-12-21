@@ -487,7 +487,7 @@ void func_800CB82C(Unkstruct_80126B58 *a0, Base_CBA44_t *a1)
         bm = *(u16 *)((s8 *)a1 + 0x14);
         q.flags.u = 0x50000000;
         q.clut = bm;
-        c1 = CAST_SIGN(s16, (s8 *)a0, 0x60);
+        c1 = a0->unk60.s;
         g8 = 0x808080;
         q.unk30.v0.rgb[0] = g8;
         q.unk30.v0.rgb[1] = g8;
@@ -505,7 +505,7 @@ void func_800CB82C(Unkstruct_80126B58 *a0, Base_CBA44_t *a1)
         q.unk0.v1.unk0[0].vz = s5v;
         func_800CBBF8(plo, p);
         a1 = (void *)((s8 *)a1 + 0x18);
-        hb.x = rcos((CAST_SIGN(s16, (s8 *)a0, 0x62)) << 8) / 1024;
+        hb.x = rcos((a0->unk62.s) << 8) / 1024;
         a0->unk62.u = (a0->unk62.u + 1) & 0xF;
         hb.y = 0;
         if (func_800CBA44(out1, (P2_CBA44_t *)D_800CC1A0, (Base_CBA44_t *)a1, (P2_CBA44_t *)&hb.x,

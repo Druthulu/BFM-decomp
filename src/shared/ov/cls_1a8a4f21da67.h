@@ -4,7 +4,7 @@ void SHARED_FN(s32 *a0) {
     s32 a1;
 
     s0 = a0;
-    a1 = CAST_WIDTH(s32, (u8 *)s0, 0x34);
+    a1 = s0->unk34.val.s;
     func_80129350(s0, a1);
 
     a1 = (s32)((u8 *)s0 + 0x4);

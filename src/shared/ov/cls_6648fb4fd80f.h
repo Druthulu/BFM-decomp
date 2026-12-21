@@ -3,7 +3,7 @@
  * rank 2 src/ov_SC03_093/ov_SC03_093_jr_801825B8.c:4960 rejected by type_census --check */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
         a0->blkDC.f.unkDC.i.lo.u -= 1;
-        if (CAST_SIGN(s16, (char *)a0, 0xdc) == 0) {
+        if (a0->blkDC.f.unkDC.i.lo.s == 0) {
             a0->blkDC.f.unkDC.i.lo.u = 0x1e;
             a0->unk2.u = 2;
         }

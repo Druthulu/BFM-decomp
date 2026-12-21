@@ -15,14 +15,14 @@ void func_8013AA24(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1) {
     buf.m.m[0][2] = 0;                       /* 0x14 */
     buf.m.m[1][0] = 0;                       /* 0x16 */
     buf.m.m[0][0] = m00;                     /* 0x10 */
-    m11 = CAST_ALIAS(u16, (u8 *)s0, 0xA);
+    m11 = s0->unk8.u.y;
     buf.m.m[1][2] = 0;                       /* 0x1A */
     buf.m.m[2][0] = 0;                       /* 0x1C */
     buf.m.m[2][1] = 0;                       /* 0x1E */
     buf.m.m[2][2] = 0x1000;                  /* 0x20 */
     buf.m.m[1][1] = m11;                     /* 0x18 */
-    buf.m.t[0] = CAST_ALIAS(s16, (u8 *)s2, 0x24);    /* 0x24 */
-    buf.m.t[1] = CAST_ALIAS(s16, (u8 *)s2, 0x26);    /* 0x28 */
+    buf.m.t[0] = s2->unk24.s;    /* 0x24 */
+    buf.m.t[1] = s2->unk26.s;    /* 0x28 */
     buf.m.t[2] = 0;                       /* 0x2C */
     {
         MATRIX *p = &buf.m;

@@ -101,8 +101,8 @@ void func_800CB030(Unkstruct_80126B58 *param_1) {
         guess_InitModelObjectKind3((void *)p, (void *)((s32)&D_800CBFA0 + param_1->unk50 * 12));
         *(u32 *)(p + 4) |= 0x08000000;
         guess_TransformPosByObjMatrix(obj, (u8 *)param_1 + 4);
-        param_1->unk60.u = CAST_SIGN(u16, (u8 *)param_1, 0xA);
-        param_1->unk8.i.hi.s = CAST_SIGN(u16, (u8 *)param_1, 0xA) - 0x200;
+        param_1->unk60.u = param_1->unk8.i.hi.u;
+        param_1->unk8.i.hi.s = param_1->unk8.i.hi.u - 0x200;
         param_1->unk58 = 0;
         if (param_1->unk50 == 0) {
             guess_SetWaitTimer_2((s32 *)param_1, 0);
@@ -131,14 +131,14 @@ void func_800CB11C(Unkstruct_80126B58 *arg0) {
     s1 = arg0->unk20.h;
     var = arg0->unk58 + 0x30000;
     arg0->unk58 = var;
-    CAST_WIDTH(s32, (u8 *)arg0, 8) += var;
+    arg0->unk8.val += var;
 
-    cur = CAST_SIGN(s16, (u8 *)arg0, 0x60);
+    cur = arg0->unk60.s;
     max = arg0->unk8.i.hi.s;
     if (cur < max) {
         arg0->unk8.i.hi.s = cur;
-        if (CAST_SIGN(s16, (u8 *)arg0, 0x62) == 0) {
-            arg0->unk62.u = CAST_SIGN(s16, (u8 *)arg0, 0x62) + 1;
+        if (arg0->unk62.s == 0) {
+            arg0->unk62.u = arg0->unk62.s + 1;
             guess_PlaySoundUnlessSkipped(0x8EC);
         }
 
@@ -203,7 +203,7 @@ void func_800CB218(Unkstruct_80126B58 *arg0) {
         break;
     }
 
-    *(s16 *)((s32)s1 + 0x14) = func_80012DBC(*(s16 *)((s32)s1 + 0x14), CAST_SIGN(s16, (s32)arg0, 0x60), 10, 1);
+    *(s16 *)((s32)s1 + 0x14) = func_80012DBC(*(s16 *)((s32)s1 + 0x14), arg0->unk60.s, 10, 1);
 
     if (arg0->unk50 == 0) {
         if (guess_TickWaitTimer_2((s32)arg0) != 0) {
@@ -380,7 +380,7 @@ void func_800CB708(Unkstruct_80126B58 *arg0) {
 
     func_80162F08((s32)arg0, 0, 0, 0);
 
-    v0 = CAST_WIDTH(s32, (s32)arg0, 0x24);
+    v0 = arg0->unk24.val;
     v1 = arg0->unk28;
     a1 = arg0->unk2C;
 
@@ -655,9 +655,9 @@ void func_800CBD54(Unkstruct_801202A0 *param_1, s32 *param_2)
 
 void func_800CBEB0(Unkstruct_80126B58 *a0) {
     RenderHead *p;
-    CAST_WIDTH(s32, (u8 *)a0, 0x4) += a0->unk10.val;
-    CAST_WIDTH(s32, (u8 *)a0, 0x8) += a0->unk14;
-    CAST_WIDTH(s32, (u8 *)a0, 0xC) += a0->unk18.val;
+    a0->unk4.val += a0->unk10.val;
+    a0->unk8.val += a0->unk14;
+    a0->unkC.val += a0->unk18.val;
     p = a0->unk20.h;
     p->unk10.w.unk10.u += *(s32 *)((u8 *)a0 + 0x4C);
     p->unk10.w.unk12.u += a0->unk50;

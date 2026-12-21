@@ -7,20 +7,20 @@ void SHARED_FN(s32 a0)
     s0 = a0;
     v0 = ((s32 (*)(s32))func_8012CBCC)(a0);
     if (v0 != 0) {
-        s0->unkFC.s = -CAST_SIGN(u16, (u8 *)s0, 0xFC);
-        s0->unkFE.s = -CAST_SIGN(u16, (u8 *)s0, 0xFE);
+        s0->unkFC.s = -s0->unkFC.u;
+        s0->unkFE.s = -s0->unkFE.u;
         s0->extD.kcls_d47f0640740a.unk100 = -CAST_SIGN(u16, (u8 *)s0, 0x100);
         if (v0 & 0x8000) {
-            CAST_WIDTH(s32, (u8 *)s0, 0x10) = -CAST_WIDTH(s32, (u8 *)s0, 0x10);
-            CAST_WIDTH(s32, (u8 *)s0, 0x18) = -CAST_WIDTH(s32, (u8 *)s0, 0x18);
+            s0->unk10.val = -s0->unk10.val;
+            s0->unk18.val = -s0->unk18.val;
         }
         if (v0 & 0x6000) {
             s0->unk14.val = -8;
         }
     }
 
-    ((Unkstruct_8001C9D0 *)s0->unk20.val)->head.unk10.w.unk10.u += CAST_SIGN(u16, (u8 *)s0, 0xFC);
-    ((Unkstruct_8001C9D0 *)s0->unk20.val)->head.unk10.w.unk12.u += CAST_SIGN(u16, (u8 *)s0, 0xFE);
+    ((Unkstruct_8001C9D0 *)s0->unk20.val)->head.unk10.w.unk10.u += s0->unkFC.u;
+    ((Unkstruct_8001C9D0 *)s0->unk20.val)->head.unk10.w.unk12.u += s0->unkFE.u;
     *(u16 *)(s0->unk20.p + 0x14) += CAST_SIGN(u16, (u8 *)s0, 0x100);
 
     if (--s0->unk1C.s < 0x10) {

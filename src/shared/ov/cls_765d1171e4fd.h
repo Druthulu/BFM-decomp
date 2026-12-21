@@ -5,7 +5,7 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
     u16 val_fe;
     s32 result;
 
-    val_fe = CAST_SIGN(u16, (u8 *)param_1, 0xFE);
+    val_fe = param_1->unkFE.u;
     val_fe = val_fe + 1;
     param_1->unkFE.s = val_fe;
     if ((val_fe & 7) == 0) {

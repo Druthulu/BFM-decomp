@@ -4,8 +4,8 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     u16 h0;
     u16 h1;
 
-    h0 = CAST_SIGN(u16, (u8 *)a0, 0xFC);
-    h1 = CAST_SIGN(u16, (u8 *)a0, 0x70);
+    h0 = a0->unkFC.u;
+    h1 = a0->unk70.u;
     a0->blkDC.f.unkDC.val = 0;
     a0->blkDC.f.extC.kcls_e21d5c1a17d3.unkE0 = 0;
     a0->blkDC.f.extC.kcls_e21d5c1a17d3.unkE4 = 0;

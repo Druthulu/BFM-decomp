@@ -172,7 +172,7 @@ void func_800CCEEC(Unkstruct_80126B58 *arg0) {
         arg0->unk2.u = 1;
         return;
     }
-    CAST_SIGN(s32, (s32)arg0, 0x44) |= 0x1000;
+    arg0->unk44.s |= 0x1000;
 }
 
 

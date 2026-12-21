@@ -78,7 +78,7 @@ void func_800CAF80(Unkstruct_80126B58 *a0) {
             guess_StartPadVibration(&D_80062BE8);
         }
         if (func_80161208(a0) == 0) {
-            CAST_SIGN(s32, (u8 *)a0, 0x44) |= 2;
+            a0->unk44.s |= 2;
         }
     }
 }
@@ -480,7 +480,7 @@ void func_800CBAAC(Unkstruct_80126B58 *param_1)
         param_1->unk14 >>= 2;
         param_1->unk18.val >>= 2;
         guess_SetWaitTimer_2((s32 *)param_1, 8);
-        param_1->unk2.u = CAST_SIGN(s16, (u8 *)param_1, 2) + 1;
+        param_1->unk2.u = param_1->unk2.s + 1;
     }
 }
 
@@ -516,9 +516,9 @@ s32 param_1;
  * Confidence medium, xref chain: +0x4 += +0x10, +0x8 += +0x14, +0xC += +0x18; guess_SetVelocityXZFromLocal writes +0x10/+0x18
  * Names ledger: config/names.tsv guess_AddVelocityToPos_5 */
 void guess_AddVelocityToPos_5(Unkstruct_80126B58 *a0) {
-    CAST_WIDTH(s32, (u8 *)a0, 4) += a0->unk10.val;
-    CAST_WIDTH(s32, (u8 *)a0, 8) += a0->unk14;
-    CAST_WIDTH(s32, (u8 *)a0, 0xC) += a0->unk18.val;
+    a0->unk4.val += a0->unk10.val;
+    a0->unk8.val += a0->unk14;
+    a0->unkC.val += a0->unk18.val;
 }
 
 

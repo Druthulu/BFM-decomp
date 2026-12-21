@@ -4029,11 +4029,11 @@ void func_8016D848(s32 *a0) {
     }
     p = ((Unkstruct_8011D030 *)a0)->unk20.s;
     if ((s2 << 16) == 0) {
-        p->head.unk18.w.unk18.s = CAST_SIGN(u16, (u8 *)p, 0x18) ^ 0x400;
-        p->head.unk18.w.unk1A.s = CAST_SIGN(u16, (u8 *)p, 0x1A) ^ 0x200;
+        p->head.unk18.w.unk18.s = p->head.unk18.w.unk18.u ^ 0x400;
+        p->head.unk18.w.unk1A.s = p->head.unk18.w.unk1A.u ^ 0x200;
     } else {
-        p->head.unk18.w.unk18.s = CAST_SIGN(u16, (u8 *)p, 0x18) + s2;
-        p->head.unk18.w.unk1A.s = CAST_SIGN(u16, (u8 *)p, 0x1A) + s2;
+        p->head.unk18.w.unk18.s = p->head.unk18.w.unk18.u + s2;
+        p->head.unk18.w.unk1A.s = p->head.unk18.w.unk1A.u + s2;
     }
     sp20[0] = ((Unkstruct_8011D030 *)a0)->unk10.i.hi.u;
     sp20[1] = ((Unkstruct_8011D030 *)a0)->unk14.i.hi.u;

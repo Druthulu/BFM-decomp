@@ -402,9 +402,9 @@ void func_800CB7B8(s32 param_1) {
  * Confidence medium, xref chain: +0x4 += +0x10, +0x8 += +0x14, +0xC += +0x18; guess_SetVelocityXZFromLocal writes +0x10/+0x18
  * Names ledger: config/names.tsv guess_AddVelocityToPos_6 */
 void guess_AddVelocityToPos_6(Unkstruct_80126B58 *param_1) {
-    CAST_WIDTH(s32, (u8 *)param_1, 0x4) += param_1->unk10.val;
-    CAST_WIDTH(s32, (u8 *)param_1, 0x8) += param_1->unk14;
-    CAST_WIDTH(s32, (u8 *)param_1, 0xC) += param_1->unk18.val;
+    param_1->unk4.val += param_1->unk10.val;
+    param_1->unk8.val += param_1->unk14;
+    param_1->unkC.val += param_1->unk18.val;
 }
 
 

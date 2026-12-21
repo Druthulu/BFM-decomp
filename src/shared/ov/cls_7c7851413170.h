@@ -13,7 +13,7 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
     out.vy = -((rand() & 0x3F) + 0x50);
     out.vz = -0x40;
     m = &local_38;
-    angle = ((CAST_SIGN(u16, (u8 *)param_1, 0x70) & 3) << 10) + (rand() & 0x3F0);
+    angle = ((param_1->unk70.u & 3) << 10) + (rand() & 0x3F0);
     t = param_1->unk64->unk10A.u - 0x200;
     RotMatrixY((s16)(angle + t), m);
     ApplyMatrixSV(m, &out, &out);
@@ -22,8 +22,8 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
     param_1->unk8.i.hi.u = param_1->unk8.i.hi.u + (u16)out.vy;
     param_1->unkC.i.hi.u = param_1->unkC.i.hi.u + (u16)out.vz;
 
-    CAST_WIDTH(s32, (u8 *)param_1, 0x10) = (s32)out.vx << 13;
-    CAST_WIDTH(s32, (u8 *)param_1, 0x18) = (s32)out.vz << 13;
+    param_1->unk10.val = (s32)out.vx << 13;
+    param_1->unk18.val = (s32)out.vz << 13;
     param_1->unk14.val = -(((rand() & 0xF) << 15) + 0x80000);
     param_1->extD.kSC06_018_8018B65C.unk106 = rand() & 0xF0;
     param_1->extD.kSC06_018_8018B65C.unk108 = rand() & 0xF0;

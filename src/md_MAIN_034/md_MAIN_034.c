@@ -1045,7 +1045,7 @@ void func_800CC7FC(s32 a0, struct packed_word *a1, struct packed_word *a2, SVECT
     guess_CopyVec3HighHalves(a0 + 4, &v1);
     ((void (*)())guess_WorldToScreenFlag)(&v1, &v1);
     func_80013F3C((s32)&buf);
-    func_800123F0((s32)&buf, CAST_SIGN(s16, (s32)a3, 6));
+    func_800123F0((s32)&buf, a3->pad);
 
     v2.x = a3->vx;
     v2.y = a3->vy;

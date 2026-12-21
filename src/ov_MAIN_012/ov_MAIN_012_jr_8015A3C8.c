@@ -2828,7 +2828,7 @@ s32 func_8015B858(Unkstruct_80126B58 *a0)
         return 0;
     }
     a0->unk23C = a0->unkB4.val;
-    CAST_WIDTH(u8, (u8 *)a0, 0x244) = a0->unkBC;
+    a0->unk244.b.lo = a0->unkBC;
     guess_SetVertSpeed((s32 *)a0, 0xFFF20000);
     guess_SetAnimScript((s32 *)a0, (s32)D_800D4BE0);
     D_8011F730 |= 2;
@@ -5426,7 +5426,7 @@ void func_80161124(void *a0)
     if (self->unk2C < (s32)0xFFF46000) {
         self->unk2C = 0xFFF46000;
     }
-    if ((CAST_WIDTH(s32, (u8 *)self, 0x24) | self->unk2C) != 0) {
+    if ((self->unk24.val | self->unk2C) != 0) {
         guess_SetAnim((s32)self, 0xF);
     } else {
         guess_SetAnim((s32)self, 0xD);

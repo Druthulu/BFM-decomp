@@ -307,7 +307,7 @@ void func_800CB578(Unkstruct_80126B58 *arg0) {
 
     obj = arg0->unk20.m;
     func_80013F3C(&mat);
-    RotMatrixZ(CAST_SIGN(s16, (u8 *)arg0, 0x64), &mat);
+    RotMatrixZ(arg0->unk64.s, &mat);
     gte_SetRotMatrix((u8 *)obj + 0x34);
     gte_rt_alt2((s32)&mat);
     gte_rt_alt2((s32)&mat + 2);
@@ -318,10 +318,10 @@ void func_800CB578(Unkstruct_80126B58 *arg0) {
     arg0->unk64.u = (arg0->unk64.u + 0x71) & 0xFFF;
     *(Unkstruct_8013B83C *)pos = CAST_WIDTH(Unkstruct_8013B83C, (u8 *)arg0, 0x10);
 
-    sn = rsin(CAST_SIGN(s16, (u8 *)arg0, 0x62)) / 128;
-    t = rcos(CAST_SIGN(s16, (u8 *)arg0, 0x60));
+    sn = rsin(arg0->unk62.s) / 128;
+    t = rcos(arg0->unk60.s);
     pos[0] += (sn * t) / 4096;
-    t = rsin(CAST_SIGN(s16, (u8 *)arg0, 0x60));
+    t = rsin(arg0->unk60.s);
     pos[1] += (sn * t) / 4096;
 
     arg0->unk60.u = (arg0->unk60.u + 0xE3) & 0xFFF;

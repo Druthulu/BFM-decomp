@@ -101,7 +101,7 @@ void func_800CAFE4(Unkstruct_80126B58 *a0) {
     func_800CAE74((void *)&D_800CC09C, (void *)&D_800CBF3C, (void *)&D_800CBF7C);
     func_800CAE74((void *)&D_800CC0DC, (void *)&D_800CBF5C, (void *)&D_800CBFA8);
     guess_AllocRenderWorkRecord((s32)&D_800CC05C);
-    CAST_WIDTH(u16, (u8 *)a0, 0x234) = 0;
+    a0->unk234.i.lo = 0;
     a0->unk234.i.hi = 0x10;
     a0->unk238.val = 0;
     a0->unkBE = 0;
@@ -175,7 +175,7 @@ void func_800CB1CC(Unkstruct_80126B58 *arg0) {
     sp10[0] = 0;
     sp10[1] = 0;
     sp10[2] = 0;
-    sp18[0] = CAST_WIDTH(u16, (u8 *)arg0, 0x234);
+    sp18[0] = arg0->unk234.i.lo;
     sp18[2] = arg0->unk234.i.hi;
     sp18[1] = sp18[2];
     KR_AS(void, func_800CB428)(arg0, sp10, sp18);

@@ -12,7 +12,7 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
              * emits `lw $a0,0xCC($s0)` ABOVE the guard branch and leaves the
              * beqz delay slot a nop. Inlining it at the call site instead
              * gives beqz/nop/lw -> 3 mismatches (class DELAY-SLOT). A/B-tested. */
-            void *temp = CAST_SIGN(void *, (u8 *)arg0, 0xCC);
+            void *temp = arg0->unkCC.p;
             if (arg0 != 0) {
                 guess_FreeActor(temp);
             }

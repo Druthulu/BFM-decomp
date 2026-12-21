@@ -1677,12 +1677,12 @@ void func_801E5124(Unkstruct_80126948 *param_1, s16 *param_2) {
     if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
         t = (param_1->unk5 + 1) & 1;
         param_1->unk5 = t;
-        CAST_WIDTH(s32, (u8 *)param_1, 0xC)  = D_801E6694[t];
+        param_1->unkC.v0.unkC.val  = D_801E6694[t];
         param_1->unk2E = D_801E6698[param_1->unk5];
     }
 
-    CAST_WIDTH(s32, (u8 *)param_1, 0x8)  = (s16)guess_EaseToward((s32)param_1->unk8.v1.unk0,  (s32)param_1->unkC.v1.unk0,  0xA);
-    param_1->unk10.val = (s16)guess_EaseToward((s32)CAST_WIDTH(s16, (u8 *)param_1, 0x10), (s32)param_1->unk14.v1.unk0, 0xA);
+    param_1->unk8.v0.unk8  = (s16)guess_EaseToward((s32)param_1->unk8.v1.unk0,  (s32)param_1->unkC.v1.unk0,  0xA);
+    param_1->unk10.val = (s16)guess_EaseToward((s32)param_1->unk10.i.lo, (s32)param_1->unk14.v1.unk0, 0xA);
     param_1->unk18.s = func_80012ABC((s32)param_1->unk18.s, (s32)param_1->unk20.s, 0xA);
     param_1->unk1A.s = func_80012ABC((s32)param_1->unk1A.s, (s32)param_1->unk22.s, 0xA);
     param_1->unk1C.s = func_80012ABC((s32)param_1->unk1C.s, (s32)param_1->unk24.s, 0xA);

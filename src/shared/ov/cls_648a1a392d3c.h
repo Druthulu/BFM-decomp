@@ -2,9 +2,9 @@
  * exemplar src/ov_SC03_107/ov_SC03_107_jr_801789AC.c:8614 · rank 1/5 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *a0)
 {
-    CAST_SIGN(u16, (u8 *)a0, 0xFC) += 0x20;
+    a0->unkFC.u += 0x20;
     a0->unk8.i.hi = CAST_SIGN(u16, (u8 *)a0, 0x100);
-    CAST_WIDTH(s32, (u8 *)a0, 0x8) -= rsin(a0->unkFC.s) << 10;
+    a0->unk8.val -= rsin(a0->unkFC.s) << 10;
 
     if (a0->unkFC.s >= 0x400) {
         a0->unk2.s = 5;

@@ -260,7 +260,7 @@ void func_800CD054(Unkstruct_80126B58 *a0) {
     func_800CD258(a0, dp);
     func_800CD27C((s32)a0);
     if ((CAST_SIGN(u32, (s32)a0, 0x1C) & 7) == 0) {
-        guess_SpawnObject(6, (s32)a0, 0, 0, 0, CAST_SIGN(s16, (s32)a0, 0x62), 0, 1);
+        guess_SpawnObject(6, (s32)a0, 0, 0, 0, a0->unk62.s, 0, 1);
         w = a0->unk62.u + 1;
         a0->unk62.u = w;
         if ((s16)w >= 8) {
@@ -485,7 +485,7 @@ void func_800CD57C(Unkstruct_80126B58 *arg0) {
     {
         s32 adj;
         s32 v1;
-        v1 = CAST_SIGN(s16, (s32)arg0, 0x62);
+        v1 = arg0->unk62.s;
         v0 = v0 * 2;
         v1 = v1 * v0;
         adj = v1 / 0x1000;

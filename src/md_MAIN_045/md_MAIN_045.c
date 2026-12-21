@@ -311,7 +311,7 @@ void func_800CD204(Ent_80164930_80164930 *arg0) {
         v1 += 0xFF;
     }
     sp10[1] = sp10[1] + (v1 >> 8);
-    arg0->unk60.s = (CAST_SIGN(u16, (u8 *)arg0, 0x60) + 0x38) & 0xFFF;
+    arg0->unk60.s = (arg0->unk60.u + 0x38) & 0xFFF;
     func_80015954(sp10, (u8 *)arg0 + 4);
 }
 

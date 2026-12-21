@@ -9,7 +9,7 @@ extern void func_801A2EC8(Unkstruct_801202A0 *a0);
 extern s32 D_801F4360[];
 
 void func_801A01D4(Unkstruct_801202A0 *a0) {
-    D_801A6B2C[CAST_SIGN(u16, (s32)a0, 0x2)](a0);
+    D_801A6B2C[a0->unk2.u](a0);
     if (a0->unk0 != 0) {
         func_801A293C(a0);
         func_801A4268(a0);

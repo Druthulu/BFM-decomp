@@ -6,7 +6,7 @@ void SHARED_FN(Unkstruct_80126B58 *param_1)
     s32 r;
 
     r = rand();
-    CAST_WIDTH(u16, (u8 *)param_1, 0x10) = 0x200;
+    param_1->unk10.i.lo = 0x200;
     param_1->unk10.i.hi = 0x200;
     param_1->unk24.i.lo = (r & 0x1FF) + (CAST_WIDTH(u8, (u8 *)param_1, 0x30) << 9);
     param_1->unk18.val = 0;

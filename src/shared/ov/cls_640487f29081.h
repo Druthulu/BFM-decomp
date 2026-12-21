@@ -11,7 +11,7 @@ void SHARED_FN(s32 arg0)
 
     rec = arg0;
     r = rand();
-    rec->extD.kcls_640487f29081.unk104 = CAST_SIGN(u16, (u8 *)rec, 0xFC);
+    rec->extD.kcls_640487f29081.unk104 = rec->unkFC.u;
     func_8012B200((u8 *)rec);
     n = rand();
     rec->unk1C.s = n % 60 + 0x78;

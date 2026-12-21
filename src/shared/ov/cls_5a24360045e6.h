@@ -30,7 +30,7 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0, s32 a1) {
             return 0;
         }
     }
-    CAST_WIDTH(s32, (u8 *)a0, 0x4) = CAST_WIDTH(s32, (u8 *)a0, 0x38);
-    CAST_WIDTH(s32, (u8 *)a0, 0xC) = *(s32 *)((u8 *)a0 + 0x40);
+    a0->unk4.val = a0->unk38.w.w38;
+    a0->unkC.val = *(s32 *)((u8 *)a0 + 0x40);
     return 1;
 }

@@ -7,12 +7,12 @@ void SHARED_FN(s32 a0) {
     guess_ApplyAccelAndVelocity(a0);
     s0 = (u8 *)a0;
 
-    ((Unkstruct_8001C9D0 *)*(u32 *)((u8 *)s0 + 0x20))->head.unk10.w.unk10.u += CAST_SIGN(u16, (u8 *)s0, 0xFC);
-    ((Unkstruct_8001C9D0 *)*(u32 *)((u8 *)s0 + 0x20))->head.unk10.w.unk12.u += CAST_SIGN(u16, (u8 *)s0, 0xFE);
+    ((Unkstruct_8001C9D0 *)*(u32 *)((u8 *)s0 + 0x20))->head.unk10.w.unk10.u += s0->unkFC.u;
+    ((Unkstruct_8001C9D0 *)*(u32 *)((u8 *)s0 + 0x20))->head.unk10.w.unk12.u += s0->unkFE.u;
     CAST_WIDTH(u16, *(u32 *)((u8 *)s0 + 0x20), 0x14) += CAST_SIGN(u16, (u8 *)s0, 0x100);
 
     val1 = s0->unk64->unk8.i.hi.s;
-    val2 = CAST_SIGN(s16, (u8 *)s0, 0x0A);
+    val2 = s0->unk8.i.hi.s;
 
     if (val2 > val1) {
         guess_FreeActor((void *)a0);

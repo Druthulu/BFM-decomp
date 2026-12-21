@@ -9,7 +9,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     val_at_64 = a0->unk64;
     deref = val_at_64->unk20.h;
     val1 = deref->unk10.w.unk12.u;
-    val2 = CAST_SIGN(u16, (char *)a0, 0x70);
+    val2 = a0->unk70.u;
     ptr_at_20 = a0->unk20.m;
 
     ptr_at_20->head.unk10.w.unk12.u = val1 + val2;

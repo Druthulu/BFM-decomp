@@ -12,13 +12,13 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
         arg0->unk7C.w.unk80 = arg0->unkC.i.hi.u;
         func_8016AA50(arg0, arg0->unk5C.h.unk60.s);
     }
-    diff = CAST_SIGN(u16, (u8 *)arg0, 0x76) - CAST_SIGN(u16, (u8 *)arg0, 0x60);
+    diff = arg0->unk76.u - arg0->unk5C.h.unk60.u;
     arg0->unk5C.h.unk5C.u = 0;
     arg0->unk5C.h.unk60.s = 0;
     arg0->unk76.s = diff;
     ((Unkstruct_8001C9D0 *)arg0->unk20.val)->head.unk10.w.unk12.u = (arg0->unk5C.h.unk62 + 0x800) & 0xFFF;
     p = arg0->unk20.m;
-    CAST_WIDTH(u16, (u8 *)p, 0x14) = 0;
+    p->head.unk10.w.unk14.u = 0;
     p->head.unk10.w.unk10.u = 0;
     guess_UpdateActorModelMatrix(arg0);
     guess_ClearVelocityAndSetGravity(arg0);

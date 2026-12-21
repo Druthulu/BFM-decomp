@@ -20,7 +20,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
     RotMatrixY(*(s16 *)(a0->unk20.p + 0x12), mp);
 
     m.t[0] = a0->unkFE.s;
-    m.t[1] = CAST_SIGN(s16, (s32)a0, 0xA);
+    m.t[1] = a0->unk8.i.hi.s;
     m.t[2] = a0->extD.kcls_9212f2c13ba1.unk100;
 
     SetRotMatrix(mp);

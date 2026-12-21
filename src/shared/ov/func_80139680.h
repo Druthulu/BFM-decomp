@@ -12,13 +12,13 @@ void func_80139680(struct S8013A0A4 *arg0, u8 * arg1)
     }
     buf.unk0 = 0;
     buf.unkC = GetTPage(0, 1, 0x1C0, 0x100);
-    buf.unk10 = CAST_ALIAS(u16, (u8 *)arg0, 0x3C);
-    buf.unk12 = CAST_ALIAS(u16, (u8 *)arg0, 0x3E);
+    buf.unk10 = arg0->unk3C;
+    buf.unk12 = arg0->unk3E;
     buf.unk16 = 0x80;
     buf.unk15 = 0x80;
     buf.unk14 = 0x80;
     {
-        u16 idx = CAST_ALIAS(u16, (u8 *)arg0, 0x14);
+        u16 idx = arg0->unk14.u;
         s32 base = *(s16 *)((u8 *)arg0 + 0x30);
         s16 val;
         if (idx < 0x24) {
@@ -36,5 +36,5 @@ void func_80139680(struct S8013A0A4 *arg0, u8 * arg1)
     buf.unkA = 0xC;
     buf.unkE = 0xF0;
     buf.unkF = 0;
-    func_80052460((s32)&buf, arg1, (s32)CAST_ALIAS(u16, (u8 *)arg0, 0x1A));
+    func_80052460((s32)&buf, arg1, (s32)arg0->unk1A);
 }

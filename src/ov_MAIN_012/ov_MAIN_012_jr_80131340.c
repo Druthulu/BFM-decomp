@@ -903,10 +903,10 @@ void func_80131B14(u8 *a0v) {
                 dec = ((s32)p->unk5C.h.unk60.s * (s32)q->unk30) >> 12;
                 if (dec <= 0) dec = 1;
             }
-            p->unk76.s = CAST_SIGN(u16, (u8 *)p, 0x76) - dec;
+            p->unk76.s = p->unk76.u - dec;
         }
         ((void (*)(void *))func_8016AA50)(p);
-        if (CAST_SIGN(u16, (u8 *)p, 0x82) & 1) {
+        if (p->unk7C.m.unk6.u & 1) {
             ((void (*)(void *))guess_RespawnSmallObjectType1E)(p);
             ((void(*)(void *))guess_StartPadVibration)(&D_8017E840);
         }
@@ -926,7 +926,7 @@ void func_80131B14(u8 *a0v) {
         r->head.unk10.w.unk12.u = (p->unk5C.h.unk62 + 0x800) & 0xFFF;
         {
             Unkstruct_8001C9D0 *r2 = p->unk20.m;
-            CAST_WIDTH(s16, (u8 *)r2, 0x14) = 0;
+            r2->head.unk10.w.unk14.s = 0;
             r2->head.unk10.w.unk10.u = 0;
         }
     }
@@ -2436,7 +2436,7 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, s16 *p
             p = (param_2 & 0xFFFFFFF) | 0x80000000;
             t18 = param_1->head.unk18.w.unk18.s;
             t1A = param_1->head.unk18.w.unk1A.s;
-            t1C = CAST_SIGN(u16, (s32)param_1, 0x1C);
+            t1C = param_1->head.unk18.w.unk1C.u;
             mat2.w4 = 0;
             mat2.wC = 0;
             mat2.w0 = t18;

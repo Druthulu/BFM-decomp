@@ -49,7 +49,7 @@ void func_800CAF24(Unkstruct_80126B58 *a0) {
     extern s32 func_80155FF8(s32 a0, s32 a1);
     extern s32 func_80146608(s32 a0, s32 a1, s32 a2, s32 a3, s16 a4, s32 a5, s32 a6, s32 a7, s32 a8);
     u16 flag;
-    CAST_SIGN(s32, (u8 *)a0, 0x44) |= 2;
+    a0->unk44.s |= 2;
     flag = a0->unkB8.u;
     if (!(flag & 0x4000)) {
         if (flag == 0x8000) {
@@ -424,7 +424,7 @@ void func_800CB76C(void *arg0) {
         q = (v * 180) / 100;
         s0->head.unk18.w.unk1A.s = q;
         s0->head.unk18.w.unk18.s = q;
-        func_800139C8(CAST_SIGN(s16, (u8 *)s0, 0x12), D_800CB8FC, (s32)&sp10[0]);
+        func_800139C8(s0->head.unk10.w.unk12.s, D_800CB8FC, (s32)&sp10[0]);
         s2->unk4.i.hi.u = s3->unk4.i.hi.s + sp10[0];
         s2->unk8.i.hi.u = s3->unk8.i.hi.s + sp10[1];
         s2->unkC.i.hi.u = s3->unkC.i.hi.s + sp10[2];

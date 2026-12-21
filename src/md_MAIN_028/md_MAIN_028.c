@@ -130,7 +130,7 @@ void func_800CB3AC(Unkstruct_80126B58 *a0) {
             func_8014964C(s2, (u8 *)a0 + 4);
         }
         *(u8 *)(s1 + 0x27) = 0x19;
-        CAST_WIDTH(u16, (u8 *)a0, 0x18) = 0;
+        a0->unk18.i.lo = 0;
         func_800CB620(a0);
         guess_NextStep((void *)a0);
     } else {
@@ -156,8 +156,8 @@ void func_800CB484(Unkstruct_80126B58 *a0) {
         }
     }
     if (func_800CB6D4((s32)a0) != 0) {
-        s16 v = CAST_WIDTH(u16, (u8 *)a0, 0x18);
-        CAST_WIDTH(u16, (u8 *)a0, 0x18) = v + 1;
+        s16 v = a0->unk18.i.lo;
+        a0->unk18.i.lo = v + 1;
         if (v >= 4) {
             func_800CB684((s32)a0, 0x200);
             guess_NextStep(a0);
@@ -219,9 +219,9 @@ void func_800CB59C(Unkstruct_80126B58 *a0) {
 
 void func_800CB620(Unkstruct_80126B58 *arg0) {
     s32 v;
-    CAST_WIDTH(u16, (u8 *)arg0, 0x10) = CAST_SIGN(u16, (u8 *)arg0, 6);
-    arg0->unk10.i.hi = CAST_SIGN(u16, (u8 *)arg0, 0xA);
-    CAST_WIDTH(u16, (u8 *)arg0, 0x14) = CAST_SIGN(u16, (u8 *)arg0, 0xE);
+    arg0->unk10.i.lo = arg0->unk4.i.hi.u;
+    arg0->unk10.i.hi = arg0->unk8.i.hi.u;
+    CAST_WIDTH(u16, (u8 *)arg0, 0x14) = arg0->unkC.i.hi.u;
     v = rand() & 0x1F;
     v <<= 7;
     arg0->unk64.u = v;
@@ -255,23 +255,23 @@ s32 func_800CB6D4(Unkstruct_80126B58 *a0) {
 
     s1 = a0->unk20.h;
 
-    v0 = rcos(CAST_SIGN(s16, (u8 *)a0, 0x64));
-    v1 = CAST_SIGN(s16, (u8 *)a0, 0x60);
+    v0 = rcos(a0->unk64.s);
+    v1 = a0->unk60.s;
     tmp[0] = (v1 * v0) / 4096;
 
     if (a0->unk54 == 0) {
         tmp[1] = 0;
-        v0 = rsin(CAST_SIGN(s16, (u8 *)a0, 0x64));
-        v1 = CAST_SIGN(s16, (u8 *)a0, 0x62);
+        v0 = rsin(a0->unk64.s);
+        v1 = a0->unk62.s;
         tmp[2] = (v1 * v0) / 4096;
     } else {
-        v0 = rsin(CAST_SIGN(s16, (u8 *)a0, 0x64));
-        v1 = CAST_SIGN(s16, (u8 *)a0, 0x62);
+        v0 = rsin(a0->unk64.s);
+        v1 = a0->unk62.s;
         tmp[1] = (v1 * v0) / 4096;
         tmp[2] = 0;
     }
 
-    v0 = func_80012F74(a0->unk4.i.hi.s, (s16)(CAST_WIDTH(u16, (u8 *)a0, 0x10) + (u16)tmp[0]), 0xA, 1);
+    v0 = func_80012F74(a0->unk4.i.hi.s, (s16)(a0->unk10.i.lo + (u16)tmp[0]), 0xA, 1);
     a0->unk4.i.hi.s = v0;
 
     v0 = func_80012F74(a0->unk8.i.hi.s, (s16)(a0->unk10.i.hi + (u16)tmp[1]), 0xA, 1);
@@ -458,7 +458,7 @@ void func_800CBC7C(Unkstruct_8011D030 *param_1) {
     s32 iVar2;
     s32 iVar3;
 
-    if (CAST_SIGN(s16, (u8 *)param_1, 0x28) > CAST_SIGN(s16, (u8 *)param_1, 0x2A)) {
+    if (param_1->unk28.s > param_1->unk2A.s) {
         iVar2 = param_1->unk1C.s;
         if (iVar2 <= 0) {
             goto LAB_800CBCFC;
@@ -476,9 +476,9 @@ void func_800CBC7C(Unkstruct_8011D030 *param_1) {
     param_1->unk1C.s = iVar2;
 LAB_800CBCFC:
     param_1->unk28.u = param_1->unk28.u + param_1->unk1C.s;
-    param_1->unk38.f.unk4C = param_1->unk38.f.unk4C + CAST_SIGN(s16, (u8 *)param_1, 0x12);
+    param_1->unk38.f.unk4C = param_1->unk38.f.unk4C + param_1->unk10.i.hi.s;
     param_1->unk38.f.unk50 -= 3;
-    param_1->unk38.f.unk54 = param_1->unk38.f.unk54 + CAST_SIGN(s16, (u8 *)param_1, 0x1A);
+    param_1->unk38.f.unk54 = param_1->unk38.f.unk54 + param_1->unk18.i.hi.s;
     func_800CB8A0(param_1);
     iVar3 = param_1->unk30.val.s;
     param_1->unk30.val.s = iVar3 - 1;

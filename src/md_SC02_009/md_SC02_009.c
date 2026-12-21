@@ -39,7 +39,7 @@ void func_801E4D14(Unkstruct_801202A0 *a0) {
     if (D_801270C8 == 3) {
         a0->extE.kSC02_009_801E4C64.unkB0 = guess_OpenTextWindow((s32)D_8019702C);
         guess_StartActorSequence(a0, &D_801E5E0C);
-        CAST_SIGN(u16, (s32)a0, 2) += 1;
+        a0->unk2.u += 1;
     }
 }
 
@@ -111,7 +111,7 @@ void func_801E4EC0(Unkstruct_801202A0 *a0) {
         p[0xD] += 0x200;
         p[0x16] |= 0x10;
     } else {
-        u16 c = CAST_SIGN(u16, (s32)a0, 0x2) + 1;
+        u16 c = a0->unk2.u + 1;
         a0->unk1C.s = 8;
         a0->unkC.i.hi.u += 0x100;
         a0->unk2.s = c;
@@ -144,7 +144,7 @@ void func_801E4FC8(Unkstruct_801202A0 *a0) {
     if (D_801270C8 == 9) {
         a0->extE.kSC02_009_801E4C64.unkB0 = guess_OpenTextWindow((s32)D_801971DC);
         guess_StartActorSequence(a0, D_801E5F04);
-        CAST_SIGN(u16, (s32)a0, 2) += 1;
+        a0->unk2.u += 1;
     }
 }
 

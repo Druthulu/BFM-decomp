@@ -7,7 +7,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         a0->unk2.s = 6;
         v1 = a0->unk20.m;
         a0->unk34.u = 0;
-        CAST_WIDTH(u16, (u8 *)v1, 0x1C) = 0x400;
+        v1->head.unk18.w.unk1C.u = 0x400;
         v1->head.unk18.w.unk18.u = 0x400;
         v1 = a0->unk20.m;
         v1->head.unk18.w.unk1A.u = 0x3000;

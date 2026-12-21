@@ -113,7 +113,7 @@ void func_800CCDB0(Ent_80164930_80164930 *param_1) {
     s32 a1val;
     s32 v0;
 
-    if (CAST_SIGN(u16, (u8 *)s2, 0x1C8) & 0x10) {
+    if (s2->unk1C8.u & 0x10) {
         a1val = 0x1400;
     } else {
         a1val = 0x1000;
