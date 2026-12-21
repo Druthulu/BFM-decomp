@@ -32,7 +32,7 @@ Previous digest: logs/T22.progress17.md. Coder logs: logs/T22.c39.md .. T22.c52.
   c53/sview.py, rows sview_rows.txt, held sview_held.tsv, compares cmp_S*.log). Respawn: let the gate end (never kill it); GREEN ->
   commit that batch via a coder (`bash tools/commit_task.sh T22.c53 ...` with an explicit path list, ledgers + regenerated docs);
   RED -> save the diff, restore src/include/config to HEAD, re-brief. No logs/T22.c53.md was written: the next coder writes it.
-- j28 (r07) finished after all (rows.tsv 75: engine 26 GTBL, first 25, type 19, member 5). j29 (r08): no rows.tsv: rerun it.
+- j28 (r07) and j29 (r08) both finished after all (j28 75: engine 26 GTBL; j29 75: type 40, first 14, member 7, engine 6 GTAB = GTBL, proto 6). Judges still to run: r09..r21.
 - c54 is ALIVE (agent a76b2ca56dea6f950, waiting on its own selftest/probe work); expect logs/T22.c54.md from it. Only if none appears: a new coder re-checks c54/dev/restruct.py.
 
 ## Hypotheses rejected
@@ -61,7 +61,7 @@ the c54 engine gaps clear most of the 2,135; what stays is walls/KEPT with both 
 - No whole-holder global key over ~1000 files through rung T's second attempt (developer correction 2026-12-20): split or hand.
 - Never pass commit path lists through xargs (c50). Never stop a running make (c47).
 - A global key's casts.tsv rows may list header sites only; judges grep TU copies (j18).
-- Decisions in force: PFX (helper over the shared 0x0-0x24 prefix called on 2+ kinds -> `void *` + REINTERP row naming parents);
+- Decisions in force: PFX (helper called on 2+ kinds at offsets whose layout they share: the 0x0-0x24 prefix and the +0x24..+0x2C move vector of player/POOL68 (j29 V24P),  -> `void *` + REINTERP row naming parents);
   kept rows via rung S/KEPT rows (c47 kept.py) or cast_views REINTERP; X05 by C0677 stamp; HUD28 record from its reads.
 
 ## State to carry verbatim
