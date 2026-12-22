@@ -365,7 +365,7 @@ void func_800CB56C(Unkstruct_8011D030 *arg0) {
 
 
 void func_800CB6E4(Unkstruct_8011D030 *arg0) {
-    extern s32 guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);
+    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);
     extern s32 guess_FreeSmallObject(u8 *a0);
     Unkstruct_801202A0 *a0 = arg0->unk34.act;
     if (arg0->unk30.val.s == a0->unk36.s) {

@@ -5,7 +5,7 @@ extern void func_80159B3C(void *a0);
 extern s32 func_80157F64(s32 *a0);
 extern int func_80155FF8(int arg, int a1);
 extern SVECTOR *func_80156600(void* _arg0);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_80157EA4(Unkstruct_80126B58 *a0) {
     SVECTOR *v1;
     a0->unk44.s = a0->unk44.s | 2;

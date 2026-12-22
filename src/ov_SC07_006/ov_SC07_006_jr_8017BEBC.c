@@ -460,7 +460,7 @@ extern void func_801305CC(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBF4(s32);
 extern s32 guess_HandleActorEventDefault(s32 a0, s32 a1);
 extern void func_80130650(s32 a0);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80130740(void *a0, u16 *a1);
 extern void func_801312D0(s32 a0, void *a1);
 extern void func_801307B0(s32 a0);
@@ -933,14 +933,14 @@ extern s32 rand(void);
 extern void func_80143640(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern s32 func_80143970(s32 a0);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 func_80143994(s32 a0, s32 a1);
 extern s32 func_801439C0(u8 *a0);
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern void func_801439FC(Unkstruct_801202A0 *a0);
 extern void func_80143B30(void *a0);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern Unkstruct_801202A0 *func_80143BDC(u16 *a0);
 extern void func_80143C38(void *a0);
@@ -1400,7 +1400,7 @@ extern void func_8014BFB0(void);
 extern u8 func_8014BFD4(void);
 extern void func_8014BFF4(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SpawnSmallObjectType2(s32 a0, s32 a1);
-extern s32 func_8014C050(s32 a0, s32 a1);
+extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
@@ -4569,7 +4569,7 @@ extern u8 D_8018DF10;
 extern void func_8017D8A4(s32 a0, void *a1, void *a2, s32 a3, s32 a4);
 extern s32 func_80143C74(s32 a0, s32 a1);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 rand(void);
 
 void func_80182268(s32 param_1, s32 param_2) {
@@ -4638,7 +4638,7 @@ extern u8 D_8018DF10;
 extern void func_8017D8A4(s32 a0, void *a1, void *a2, s32 a3, s32 a4);
 extern s32 func_80143C74(s32 a0, s32 a1);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 rand(void);
 
 void func_801826E0(s32 param_1, s32 param_2) {
@@ -4708,7 +4708,7 @@ extern u8 D_8018DF10;
 extern void func_8017D8A4(s32 a0, void *a1, void *a2, s32 a3, s32 a4);
 extern s32 func_80143C74(s32 a0, s32 a1);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 rand(void);
 
 void func_80182B8C(s32 param_1, s32 param_2) {
@@ -4896,7 +4896,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern u8 *func_8012913C(s32 a0);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void func_8001CD50(s32 a0, s32 a1);
 extern void func_80016224(s32 a0, s32 a1);
 extern s32 rand(void);
@@ -4910,7 +4910,7 @@ extern void (*D_8018E7A0[])(void);
 void func_80183374(s32 a0)
 {
     u8 *p;
-    s32 q;
+    Unkstruct_801202A0 *q;
     s32 t;
     s32 i;
     s32 r1;
@@ -4989,9 +4989,9 @@ void func_80183374(s32 a0)
                 if (q != 0) {
                     r1 = rand();
                     rnd = rand() % 160;
-                    *(s32 *)(q + 0xC) += rcos(r1) * rnd * 0x10;
-                    *(s32 *)(q + 0x8) += -0xC80000 + rsin(r1) * rnd * 0x10;
-                    *(u16 *)(q + 0x6) -= 0x40;
+                    q->unkC.val += rcos(r1) * rnd * 0x10;
+                    q->unk8.val += -0xC80000 + rsin(r1) * rnd * 0x10;
+                    q->unk4.i.hi.u -= 0x40;
                 }
             }
         }

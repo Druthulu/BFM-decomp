@@ -25,7 +25,7 @@ void func_800CAE34(Unkstruct_80126B58 *a0) {
 
 extern s32 func_80165910(void);
 extern void func_801655E4(s32 a0);
-extern s32 guess_SpawnSmallObject(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 s32 func_800CAE8C(s32 arg0)
 {
@@ -247,7 +247,7 @@ void func_800CB400(Unkstruct_8011D030 *a0)
 
 void func_800CB458(s32 arg0) {
     extern void func_800CAF84(void);
-    extern s32 guess_SpawnSmallObject(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     Unkstruct_8011D030 *s0 = arg0;
     s32 s1;
     Unkstruct_8001C9D0 *v0; /* the model record (player unk20.m); was Blk16_956C * */

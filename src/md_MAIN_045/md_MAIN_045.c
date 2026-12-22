@@ -260,7 +260,7 @@ void func_800CD0CC(s32 param_1)
 }
 
 
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void guess_ClearObjectAndSubObject(u8 *);
 
 void func_800CD1A8(Ent_80164930_80164930 *arg0) {

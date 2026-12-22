@@ -8,7 +8,7 @@ void func_8016DC20(s16 *param_1) {
     extern u8 D_80182588[];
     u16 *psVar1;
     s32 iVar2;
-    s32 iVar3;
+    Unkstruct_8011D030 *iVar3;
     s32 iVar4;
     s16 i;
     s16 sp[6];
@@ -46,9 +46,9 @@ void func_8016DC20(s16 *param_1) {
                               *(s16 *)(iVar4 + 0xa), *(s16 *)(iVar4 + 0xe),
                               i, 0);
         if (iVar3 != 0) {
-            *(u16 *)(iVar3 + 0x12) = sp[4];
-            *(u16 *)(iVar3 + 0x16) = sp[5];
-            *(u16 *)(iVar3 + 0x1a) = 0;
+            iVar3->unk10.i.hi.u = sp[4];
+            iVar3->unk14.i.hi.u = sp[5];
+            iVar3->unk18.i.hi.u = 0;
         }
         i = i + 2;
     } while (i < 3);

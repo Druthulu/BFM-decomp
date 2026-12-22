@@ -60,7 +60,7 @@ extern s32 func_80148E54(void *a0);
 extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
 extern int func_80148AFC(void *a0);
 extern s32 guess_SpawnObject(s32 a0, s32 a1, s32 a2, s32 a3, s32 sp4, s32 sp5, s32 sp6, s32 sp7);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void func_801655E4(s32 a0);
 extern u8 guess_g_RumblePatternShort; // Names ledger: config/names.tsv guess_g_RumblePatternShort
@@ -190,7 +190,7 @@ void func_800CB2E0(void *arg0) {
     extern void func_80163328(s32 arg0);
     extern s32 func_801632F0(void *arg0);
     extern void func_80013E94(void *a0, void *a1);
-    extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     extern void guess_NextStep(void *a0);
     extern s16 D_80126B18[];
     extern s16 D_80126B1A[];
@@ -273,7 +273,7 @@ void func_800CB4F0(void *arg0) {
     extern void func_80017DC4(void *a0, void *a1);
     extern void RotMatrixZ(s32 a0, void *a1);
     extern void MulMatrix0(s32 a0, void *a1, s32 a2);
-    extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     extern s32 guess_FreeSmallObject(u8 *a0);
     extern s32 rand(void);
     extern s32 D_800CC870;

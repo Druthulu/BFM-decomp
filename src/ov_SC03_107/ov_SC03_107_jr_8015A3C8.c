@@ -338,7 +338,7 @@ extern s32 func_8012C438(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012C890(s32 a0, s32 a1, s32 a2);
 extern s32 func_8012C51C(void *a0, s32 a1);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void func_8012C724(s32 a0, s32 a1);
 extern s32 func_8012C750(s32 a0);
 extern s32 func_8012C820(struct S8012C658 *a0);
@@ -512,7 +512,7 @@ extern void func_801305CC(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBF4(s32);
 extern s32 guess_HandleActorEventDefault(s32 a0, s32 a1);
 extern void func_80130650(s32 a0);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80130740(void *a0, u16 *a1);
 extern void func_801312D0(s32 a0, void *a1);
 extern void func_801307B0(s32 a0);
@@ -1028,7 +1028,7 @@ extern s32 rand(void);
 extern void func_80143640(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern s32 func_80143970(s32 a0);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern void func_801439FC(Unkstruct_801202A0 *a0);
@@ -1172,7 +1172,7 @@ extern s32 func_80146924(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5);
 extern s32 guess_SpawnSmallObjectAtOrigin(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_801469C8(int a0, void *a1, int a2, int a3, u16 arg5, int arg6, int arg7, int arg8);
 extern s32 func_80146AFC(D_87298 *arg0);
-extern s32 aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s32 a6);
 extern s32 func_80146B9C(D_87298 *arg0);
 extern s32 func_80146AB4(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s32 a6);
 extern s32 func_80146B9C(D_87298 *arg0);
@@ -1533,7 +1533,7 @@ extern void func_8014BFB0(void);
 extern u8 func_8014BFD4(void);
 extern void func_8014BFF4(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SpawnSmallObjectType2(s32 a0, s32 a1);
-extern s32 func_8014C050(s32 a0, s32 a1);
+extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
 extern s32 func_8014C168(s32 * param_1, s32 param_2);
@@ -2521,7 +2521,7 @@ extern void guess_ApplyVelocity(s32 *a0);
 extern s32 func_80172644(u8 *a0);
 extern void guess_AddMoveVectorThenSetVelocity(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_SetAnimFromIndex(u8 *a0, s32 a1, s32 a2);
-extern s32 func_8014C050(s32 a0, s32 a1);
+extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern void func_800CCB78(s32 a0);
 extern void guess_SetAnim(s32 a0, s32 a1);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
@@ -2765,7 +2765,7 @@ s32 arg0;
                 ((void (*)(s32, s32, s32))guess_SetAnimFromIndex)(arg0, 0xF, 0x12);
             }
         }
-        t = func_8014C050(arg0, 0x3B);
+        t = (s32)func_8014C050(arg0, 0x3B);
         if (t != 0) {
             func_800CCB78(t);
         }
@@ -4278,7 +4278,7 @@ void func_8015E344(u16 *param_1)
 
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 extern void func_80013E94(void *a0, void *a1);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 void func_8015E4B0(s32 param_1)
 {
@@ -4655,7 +4655,7 @@ extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
 extern s32 guess_IsDownHeld(Unkstruct_80126B58 *a0);
 extern s32 func_8014F1F4(void);
 extern s32 func_8014FCFC(void);
-extern s32 guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
 extern void guess_SetVelocityFromMoveVector(s32 a0);
 extern void guess_ApplyVelocity(s32*);
 extern void guess_SetMoveVector(s32*, s32*);
@@ -4883,7 +4883,7 @@ extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_80159B70(Unkstruct_80126B58 *a0);
 extern void guess_SetAnim(s32 a0, s32 a1);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
-extern s32 guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern void func_801553A8(Unkstruct_80126B58 *a0);
 extern void func_801553C0(Unkstruct_80126B58 *a0);
@@ -7634,7 +7634,7 @@ void func_801670E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 }
 
 
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_801670E4(s32 a0, s32 a1, s32 a2, s32 a3);
 
@@ -8156,12 +8156,12 @@ extern void func_80168BDC(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_800D2318(s32 *p);
 extern void RotMatrixYXZ(void *a0, void *a1);
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_80168BDC(s32 param_1, s32 param_2, s32 param_3, s32 param_4)
 {
     short mtx[16];
     short vec[4];
-    int r;
+    Unkstruct_8011D030 *r;
     u16 i;     /* loop counter, survives the call -> $s1 */
     u16 tmp;    /* increment temp -> $v0 (the split-IV) */
     KR_AS(void, func_800D2318)();
@@ -8190,9 +8190,9 @@ void func_80168BDC(s32 param_1, s32 param_2, s32 param_3, s32 param_4)
                               (short)((Unkstruct_8011D030 *)param_1)->unkC.i.hi.s,
                               (short)param_3, 0);
             if (r != 0) {
-                *(short *)(r + 0x12) = ((Unkstruct_8011D030 *)param_1)->unk10.i.hi.s;
-                *(short *)(r + 0x16) = ((Unkstruct_8011D030 *)param_1)->unk14.i.hi.s;
-                *(short *)(r + 0x1a) = ((Unkstruct_8011D030 *)param_1)->unk18.i.hi.s;
+                r->unk10.i.hi.s = ((Unkstruct_8011D030 *)param_1)->unk10.i.hi.s;
+                r->unk14.i.hi.s = ((Unkstruct_8011D030 *)param_1)->unk14.i.hi.s;
+                r->unk18.i.hi.s = ((Unkstruct_8011D030 *)param_1)->unk18.i.hi.s;
             }
             tmp = i + 1;
             i = tmp;
@@ -8496,7 +8496,7 @@ void func_80169B80(void *a0) {
 extern void func_800D2318(s32 *p);
 extern void RotMatrixYXZ(void *a0, void *a1);
 extern void ApplyMatrixSV(void*, Svec_801372B0*, Svec_801372B0*);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern u8 *func_800D222C(void *a0, void *a1, s32 a2);
 extern void ApplyTransposeMatrixLV(void *a0, void *a1, void *a2);
 extern s32 ratan2(s32 a0, s32 a1);
@@ -8517,7 +8517,7 @@ void func_80169BBC(s32 arg0) {
     s16 vec[4];
     s32 pos[4];
     s16 mtx[16];
-    s32 p1;
+    Unkstruct_8011D030 *p1;
     s32 s2;
 
     KR_AS(void, func_800D2318)();
@@ -8535,9 +8535,9 @@ void func_80169BBC(s32 arg0) {
     p1 = guess_SpawnSmallObject(9, (void *)arg0, *(s16 *)(arg0 + 6), *(s16 *)(arg0 + 0xA),
                        *(s16 *)(arg0 + 0xE), 0, 0);
     if (p1 != 0) {
-        *(u16 *)(p1 + 0x12) = rot[0];
-        *(u16 *)(p1 + 0x16) = rot[1];
-        *(u16 *)(p1 + 0x1A) = rot[2];
+        p1->unk10.i.hi.u = rot[0];
+        p1->unk14.i.hi.u = rot[1];
+        p1->unk18.i.hi.u = rot[2];
     }
     guess_SpawnSmallObject(0xC, (void *)arg0, *(s16 *)(arg0 + 6), *(s16 *)(arg0 + 0xA),
                   *(s16 *)(arg0 + 0xE), 0, 0);

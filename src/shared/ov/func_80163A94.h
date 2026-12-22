@@ -5,7 +5,7 @@ void func_80163A94(s32 param_1) {
     extern s32 D_800DE5A0;
     extern void guess_InitModelObject(s32 a0, s32 a1);
     extern s32 func_8014659C(void);
-    extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     extern void guess_NextStep(void *a0);
     extern void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);

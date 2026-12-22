@@ -13,7 +13,7 @@ void func_80169BBC(s32 arg0) {
     s16 vec[4];
     s32 pos[4];
     s16 mtx[16];
-    s32 p1;
+    Unkstruct_8011D030 *p1;
     s32 s2;
 
     KR_AS(void, func_800D2318)();
@@ -31,9 +31,9 @@ void func_80169BBC(s32 arg0) {
     p1 = guess_SpawnSmallObject(9, (void *)arg0, *(s16 *)(arg0 + 6), *(s16 *)(arg0 + 0xA),
                        *(s16 *)(arg0 + 0xE), 0, 0);
     if (p1 != 0) {
-        *(u16 *)(p1 + 0x12) = rot[0];
-        *(u16 *)(p1 + 0x16) = rot[1];
-        *(u16 *)(p1 + 0x1A) = rot[2];
+        p1->unk10.i.hi.u = rot[0];
+        p1->unk14.i.hi.u = rot[1];
+        p1->unk18.i.hi.u = rot[2];
     }
     guess_SpawnSmallObject(0xC, (void *)arg0, *(s16 *)(arg0 + 6), *(s16 *)(arg0 + 0xA),
                   *(s16 *)(arg0 + 0xE), 0, 0);

@@ -62,7 +62,7 @@ extern s32 func_80148E54(void *a0);
 extern s32 func_80012ABC(s16 a0, s16 a1, s32 a2);
 extern int func_80148AFC(void *a0);
 extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void func_801655E4(void *a0);
 extern s32 func_80165624(void *a0);
@@ -178,7 +178,7 @@ void func_800CB360(Unkstruct_80126B58 *arg0) {
     u8 mat[0x40];
 
     extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-    extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     extern void guess_NextStep(void *a0);
     extern void func_80013F3C(void *a0);
     extern void func_800126C4(void *a0, s32 a1);
@@ -265,7 +265,7 @@ void func_800CB574(void *param_1) {
     extern void func_80017DC4(void *a0, void *a1);
     extern void RotMatrixZ(s32 a0, void *a1);
     extern void MulMatrix0(s32 a0, void *a1, s32 a2);
-    extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     extern s32 guess_FreeSmallObject(u8 *a0);
     extern void func_800CB780(s32 a0);
     extern s32 D_800CCA00;

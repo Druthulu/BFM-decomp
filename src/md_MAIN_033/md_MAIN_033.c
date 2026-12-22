@@ -98,7 +98,7 @@ void func_800CB058(s32 arg0)
     extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
     extern void guess_NextStep(void *a0);
-    extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     extern void guess_PlaySoundUnlessSkipped(s32 a0);
     s32 s1a;
     s32 s2a;
@@ -291,7 +291,7 @@ s32 func_800CB4EC(s32 a0) {
     extern void func_80163328(s32 arg0);
     extern s32 func_801632F0(void *arg0);
     extern void func_80013E94(void *a1, void *a2);
-    extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     extern s16 D_80126B18[];
     extern s16 D_80126B1A[];
     extern s16 D_80126B1C[];

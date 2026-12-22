@@ -95,7 +95,7 @@ extern s32 D_800CBE04;
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_NextStep(void *a0);
 extern void guess_FreeObjectAndSubObject_3(void);
@@ -136,7 +136,7 @@ extern s32 func_80163408(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_80163328(s32 arg0);
 extern s32 func_801632F0(void *arg0);
 extern void func_80013E94(void *a0, void *a1);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern u8 D_80114EB0[];
 extern u8 D_80114EC8[];
@@ -340,7 +340,7 @@ void func_800CB3BC(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
 
 extern s32 rand(void);
 extern void func_800CB3BC(s32 arg0, s16 arg1, s16 arg2, s16 arg3);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 /* $v0 at exit: result of 0x80146A6C or lw $v0, 0x20($s1) at md_MAIN_041:0x800CB774; no byte-neutral return: `return 0;` moved `beqz a3,<func_800CB658+0x168>` at +0x114, md_MAIN_041 objdump */
 s32 func_800CB658(s32 arg0) {

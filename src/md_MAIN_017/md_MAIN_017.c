@@ -67,7 +67,7 @@ void func_800CAF7C(void) {
 void func_800CAFA0(void *a0) {
     extern u8 D_80078EC1;
     extern Blk20 D_800AE620;
-    extern s32 guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);
+    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);
     extern s32 guess_FreeSmallObject(u8 *a0);
     extern void RotMatrixY(s32, void *);
     extern s32 rcos(s32);

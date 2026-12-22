@@ -346,7 +346,7 @@ void func_801E548C(Unkstruct_801202A0 *a0) {
     extern s32 guess_InitActorModel(Unkstruct_801202A0 *arg0, s32 arg1);
     extern void func_8001C1E4(void *arg0, s32 arg1);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *arg0, void *arg1);
-    extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+    extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
     Unkstruct_801202A0 *v0;
     s32 p;
 
@@ -356,7 +356,7 @@ void func_801E548C(Unkstruct_801202A0 *a0) {
         v0 = a0->unk64;
         func_8001C1E4((void *)a0->unk20.p, v0->unk20.val);
         guess_StartActorSequence(a0, (void *)&D_801E63C4);
-        a0->unkCC.val = guess_SpawnActor(0x3D4, 0x4000, a0);
+        a0->unkCC.a = guess_SpawnActor(0x3D4, 0x4000, a0);
         a0->unk2.s = CAST_SIGN(u16, (u8 *)a0, 0x2) + 1;
     }
 }

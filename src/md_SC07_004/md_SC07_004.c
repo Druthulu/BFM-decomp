@@ -103,7 +103,7 @@ extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012B200(u8 *a0);
 extern s32 func_8012B8A4(s16 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 guess_SpawnActor(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
 extern void func_80132288(AnimPlayer_80132288 *a0, AnimStep_80132288 *a1, s32 a2);
 extern void func_8013240C(AnimPlayer_80132288 *a0);
 extern void func_801A3180(s32 a0, s32 a1);
@@ -327,7 +327,7 @@ extern void func_801A4328(s32 a0);
 extern void func_8017F880(void);
 extern void func_801A34C4(s32 a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void *a1);
-extern s32 guess_SpawnActor(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
 extern void func_8012AD44(s32 *a0, s16 a1);
 extern s32 D_801EF088;
 extern u16 D_8019FF8A;
@@ -341,7 +341,7 @@ void func_801A09E4(s32 a0) {
     func_8017F880();
     func_801A34C4(a0);
     guess_StartActorSequence(a0, &D_801EF088);
-    ((Unkstruct_801202A0 *)a0)->unkCC.val = guess_SpawnActor(0x32A, 0, a0);
+    ((Unkstruct_801202A0 *)a0)->unkCC.a = guess_SpawnActor(0x32A, 0, a0);
 
     v1 = *(volatile s32 *)(a0 + 0xCC);
     D_8019FF8A &= 0xFEFF;
@@ -492,7 +492,7 @@ void func_801A0CD0(s32 *a0)
        `0x34`-increment block and loses its cross-jump with case 4.  */
 
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 guess_SpawnActor(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void *a1);
 extern void func_8012B200(u8 *a0);
@@ -623,7 +623,7 @@ void func_801A0D40(s32 a0) {
 void func_801A108C(s32 arg0)
 {
     extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
-    extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+    extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 
     s32 temp;
 
@@ -2731,7 +2731,7 @@ void func_801A40CC(s32 a0) {
 
 
 
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 
 void func_801A417C(s32 arg0) {
     s32 i;
@@ -3567,15 +3567,15 @@ s32 func_801A54F0(Unkstruct_801202A0 *param_1, s32 param_2)
 }
 
 
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 
 /* $v0 at exit: result of 0x8012C658; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x30, md_SC07_004 objdump */
 s32 func_801A5654(s32 param_1, s16 param_2, s32 param_3) {
-    s32 v0;
+    Unkstruct_801202A0 *v0;
 
     v0 = guess_SpawnActor(0x339, param_3, param_1);
     if (v0 != 0) {
-        ((Unkstruct_801202A0 *)v0)->unkFE.s = param_2;
+        v0->unkFE.s = param_2;
     }
 }
 
@@ -4430,7 +4430,7 @@ void func_801A6AD0(Unkstruct_801202A0 *arg0) {
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern s32 guess_SpawnActor(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
 extern s32 D_801B75EC;
 extern u16 D_801AFF3C;
 extern u16 D_801AFF3E;
@@ -4456,9 +4456,9 @@ void func_801A6BC0(void *a0) {
 
         if (((Unkstruct_801202A0 *)a0)->unk70.s == 0) {
             ((Unkstruct_801202A0 *)a0)->unk6C =
-                guess_SpawnActor(0x32A, 1, ((Unkstruct_801202A0 *)a0)->unk64);
+                (s32)guess_SpawnActor(0x32A, 1, ((Unkstruct_801202A0 *)a0)->unk64);
         }
-        ((Unkstruct_801202A0 *)a0)->unkCC.val =
+        ((Unkstruct_801202A0 *)a0)->unkCC.a =
             guess_SpawnActor(0xB1, ((Unkstruct_801202A0 *)a0)->unk70.s, (s32)a0);
         func_801A46F0((s32 *)a0);
     }
@@ -4929,10 +4929,10 @@ void func_801A7808(s32 a0, s32 a1) {
 }
 
 
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 
 s32 func_801A7864(void *a0, s32 a1) {
-    return guess_SpawnActor(0x3A4, a1 & 1, (s32)a0);
+    return (s32)guess_SpawnActor(0x3A4, a1 & 1, (s32)a0);
 }
 
 
@@ -5765,7 +5765,7 @@ void func_801A8990(Unkstruct_801202A0 *a0)
 }
 
 
-extern s32 guess_SpawnActor(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
 extern s16 D_801B03CC;
 extern u8 D_801B03CE[];
 
@@ -5782,10 +5782,10 @@ void func_801A8A64(s32 a0) {
     s0 = &D_801B03CC;
     s1 = 0;
     do {
-        s32 ret = guess_SpawnActor(0xC1, s2, a0);
+        Unkstruct_801202A0 *ret = guess_SpawnActor(0xC1, s2, a0);
         if (ret != 0) {
-            ((Unkstruct_8001C9D0 *)*(s32 *)(ret + 0x20))->head.unk10.w.unk12.u = *(u16 *)(D_801B03CE + s1);
-            *(s16 *)(((Unkstruct_801202A0 *)ret)->unk20.p + 0x14) = *(u16 *)s0;
+            ((Unkstruct_8001C9D0 *)ret->unk20.val)->head.unk10.w.unk12.u = *(u16 *)(D_801B03CE + s1);
+            *(s16 *)(ret->unk20.p + 0x14) = *(u16 *)s0;
         }
         s0 += 2;
         s1 += 4;
@@ -6110,7 +6110,7 @@ void func_801A90D8(Unkstruct_801202A0 *a0)
 extern int rand(void);
 extern s32 func_801439C0(u8 *a0);
 extern void func_8012AD44(s32 *a0, s16 a1);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s16 D_801F8E98;
 
@@ -6407,7 +6407,7 @@ void func_801A9954(void *arg0) {
 
 
 
-extern s32 guess_SpawnActor(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
 extern Mtx32_801A90D8 D_800AE620;
 extern s32 D_801B0738;
 extern void RotMatrixY(s32 a0, void *a1);
@@ -8382,7 +8382,7 @@ extern void func_801AA0B4(Unkstruct_801202A0 *a0);
 extern void func_801AA160(s32 arg0, s32 arg1);
 extern void func_801AA3CC(s32 arg0);
 extern void guess_ApplyAccelAndVelocity(s32 a0);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 
 void func_801AC6C0(s32 arg0) {
@@ -9195,7 +9195,7 @@ void func_801AD7EC(s32 a0) {
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 /* atlas tu-authoritative: ('s32', ('s32','s32','s32')) n=1337; same as this TU's
  * existing decl at md_SC07_004.c:353. */
-extern s32 guess_SpawnActor(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
 /* atlas fleet: ('s32', ('s32','s32','s32')) n=3554 */
 extern VECTOR *ApplyMatrixLV(s32, s32, s32);
 

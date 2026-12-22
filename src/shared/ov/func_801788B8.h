@@ -1,12 +1,12 @@
 /* func_801788B8 — shared body (overlay slot 0x80128158, h_exact 3555a568). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 s32 func_801788B8(s32 arg0, s32 arg1) {
     s32 iVar1;
     u16 buf[4];
-    iVar1 = guess_SpawnActor(0x83, (s32)*(s16 *)((u8 *)arg0 + 0x70), 0);
+    iVar1 = (s32)guess_SpawnActor(0x83, (s32)*(s16 *)((u8 *)arg0 + 0x70), 0);
     if (iVar1 == 0) {
         return 0;
     }

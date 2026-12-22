@@ -123,7 +123,7 @@ extern u8 * func_801468C8(s32 arg0, u8 arg1);
 extern s32 guess_g_SmallObjectPool; // Names ledger: config/names.tsv guess_g_SmallObjectPool
 extern s32 guess_SpawnSmallObjectAtOrigin(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_80146924(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern s32 guess_SpawnSmallObjectAtOrigin(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_801469C8(int a0, void *a1, int a2, int a3, u16 arg5, int arg6, int arg7, int arg8);
 extern s32 func_80146B9C(D_87298 *arg0);
@@ -493,7 +493,7 @@ extern void func_8014BFB0(void);
 extern u8 func_8014BFD4(void);
 extern void func_8014BFF4(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SpawnSmallObjectType2(s32 a0, s32 a1);
-extern s32 func_8014C050(s32 a0, s32 a1);
+extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
@@ -2508,7 +2508,7 @@ extern s32 D_801274E0;
 extern void func_80178608(void);
 extern void func_80178744(s32 a0, s32 a1);
 extern void func_80178840(int param_1);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
@@ -3912,7 +3912,7 @@ s32 func_8018024C(void) {
 extern s32 func_8012CBCC(s32 a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern int func_8001AAA0(s32 arg0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern int func_80178970(void);
@@ -4015,7 +4015,7 @@ void func_80180254(s32 param_1) {
         break;
 
     case 6:
-        guess_SpawnActor(0x220, ((Unkstruct_801202A0 *)param_1)->unkFE.s, param_1);
+        (s32)guess_SpawnActor(0x220, ((Unkstruct_801202A0 *)param_1)->unkFE.s, param_1);
         ((Unkstruct_801202A0 *)param_1)->unkFE.s = CAST_SIGN(u16, param_1, 0xFE) + 1;
         if ((s16)CAST_SIGN(u16, param_1, 0xFE) < 5) {
             break;
@@ -4024,7 +4024,7 @@ void func_80180254(s32 param_1) {
         break;
 
     case 7:
-        guess_SpawnActor(0x220, ((Unkstruct_801202A0 *)param_1)->unkFE.s, param_1);
+        (s32)guess_SpawnActor(0x220, ((Unkstruct_801202A0 *)param_1)->unkFE.s, param_1);
         ((Unkstruct_801202A0 *)param_1)->unkFE.s = CAST_SIGN(u16, param_1, 0xFE) + 1;
         if ((s16)CAST_SIGN(u16, param_1, 0xFE) < 0xA) {
             break;
@@ -4739,7 +4739,7 @@ extern void guess_RequestSound(s32 arg0, s32 arg1);
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 D_801151FC;
 extern s32 func_80143970(s32 a0);
 extern s32 D_8019B8F4;
@@ -4758,8 +4758,8 @@ void func_80181908(s32 param_1) {
     ((void (*)(s32, void *))guess_StartActorSequence)(param_1, &D_801A007C);
     CAST_SIGN(u16, param_1, 2) += 1;
     guess_ClearVelocityAndSetGravity(param_1);
-    D_801AECEC = guess_SpawnActor(0x1F7, 0, param_1);
-    D_801AECF0 = guess_SpawnActor(0x1F7, 1, param_1);
+    D_801AECEC = (s32)guess_SpawnActor(0x1F7, 0, param_1);
+    D_801AECF0 = (s32)guess_SpawnActor(0x1F7, 1, param_1);
     D_80127078 = 0;
     D_801151FC = 0;
 }

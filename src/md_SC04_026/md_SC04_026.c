@@ -480,7 +480,7 @@ void func_801E8654(void *param_1) {
 
 
 extern s32 guess_GetStoryProgress(void);
-extern s32 guess_SpawnActor(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
@@ -508,8 +508,8 @@ void func_801E87F8(Unkstruct_801202A0 *a0) {
     }
 
     if (a0->unk70.s == 0) {
-        D_801EF37C = guess_SpawnActor(0x1C1, 1, 0);
-        D_801EF378 = guess_SpawnActor(0x1C1, 2, 0);
+        D_801EF37C = (s32)guess_SpawnActor(0x1C1, 1, 0);
+        D_801EF378 = (s32)guess_SpawnActor(0x1C1, 2, 0);
     }
 
     v0 = guess_AllocModelObject();

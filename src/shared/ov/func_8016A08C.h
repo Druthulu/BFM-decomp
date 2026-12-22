@@ -3,7 +3,7 @@
 extern u8 D_80078EBF;
 extern void guess_GetPlayerFramePointsB(s32 a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80147364(u16 param_1, u16 param_2);
 extern s32 guess_FreeSmallObject(u8 *a0);
 void func_8016A08C(s32 param_1) {

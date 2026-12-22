@@ -5,11 +5,11 @@
 void SHARED_FN(void *a0)
 {
     extern s32 func_8012BE54(s32 a0);
-    extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+    extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
     extern s32 rand(void);
 
     Unkstruct_801202A0 *e = (s32)a0;
-    s32 o;
+    Unkstruct_801202A0 *o;
     s32 r;
     s32 st;
 
@@ -25,6 +25,6 @@ void SHARED_FN(void *a0)
     st = e->unk70.s;
     e->unk1C.s = r + 0x2D;
     if (st == 0x18 && o != 0) {
-        ((Unkstruct_8001C9D0 *)*(s32 *)(o + 0x20))->head.unk10.w.unk12.u = 0x400;
+        ((Unkstruct_8001C9D0 *)o->unk20.val)->head.unk10.w.unk12.u = 0x400;
     }
 }

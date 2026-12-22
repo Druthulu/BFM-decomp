@@ -3,7 +3,7 @@
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBCC(s32 a0);
 extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
 extern s32 rand(void);
@@ -22,7 +22,7 @@ void func_8018655C(s32 a0) {
     s32 sp20[2];
     register s32 i __asm__("$19");  // !FAKE: pin $19 — NEEDED DIFFERS (P36 rung B headers2) wall:greg-priority
     s32 r;
-    register s32 t __asm__("$18");  // !FAKE: pin $18 — NEEDED DIFFERS (P36 rung B headers2) wall:greg-priority
+    register Unkstruct_801202A0 *t __asm__("$18");  // !FAKE: pin $18 — NEEDED DIFFERS (P36 rung B headers2) wall:greg-priority
     s32 v;
     s32 w;
     v = *(s32 *)(a0 + 0x1C) - 1;
@@ -48,9 +48,9 @@ void func_8018655C(s32 a0) {
             t = guess_SpawnActor(0x265, 2, a0);
             if (t != 0) {
                 r = rand() & 7;
-                *(s32 *)(t + 0x10) =
+                t->unk10.val =
                     (-rsin(*(s16 *)(a0 + 0xFE) + i) * r) << 4;
-                *(s32 *)(t + 0x18) =
+                t->unk18.val =
                     (-rcos(*(s16 *)(a0 + 0xFE) + i) * r) << 4;
             }
         }
@@ -60,9 +60,9 @@ void func_8018655C(s32 a0) {
             t = guess_SpawnActor(0x265, 2, a0);
             if (t != 0) {
                 r = rand() & 7;
-                *(s32 *)(t + 0x10) =
+                t->unk10.val =
                     (-rsin(*(s16 *)(a0 + 0xFE) + i) * r) << 4;
-                *(s32 *)(t + 0x18) =
+                t->unk18.val =
                     (-rcos(*(s16 *)(a0 + 0xFE) + i) * r) << 4;
             }
         }

@@ -124,7 +124,7 @@ extern u8 * func_801468C8(s32 arg0, u8 arg1);
 extern s32 guess_g_SmallObjectPool; // Names ledger: config/names.tsv guess_g_SmallObjectPool
 extern s32 guess_SpawnSmallObjectAtOrigin(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_80146924(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern s32 guess_SpawnSmallObjectAtOrigin(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_801469C8(int a0, void *a1, int a2, int a3, u16 arg5, int arg6, int arg7, int arg8);
 extern s32 func_80146B9C(D_87298 *arg0);
@@ -492,7 +492,7 @@ extern void func_8014BFB0(void);
 extern u8 func_8014BFD4(void);
 extern void func_8014BFF4(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SpawnSmallObjectType2(s32 a0, s32 a1);
-extern s32 func_8014C050(s32 a0, s32 a1);
+extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
@@ -2509,7 +2509,7 @@ extern s32 D_801274E0;
 extern void func_80178608(void);
 extern void func_80178744(s32 a0, s32 a1);
 extern void func_80178840(int param_1);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_801788B8(s32 arg0, s32 arg1);
@@ -3805,7 +3805,7 @@ void func_8018471C(s32 a0) {
 #include "common.h"
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_801858D4(Unkstruct_801202A0 *a0, s16 a1, s16 a2);
 extern void func_80185948(s16 *a0);
 extern s32 func_8012BB3C(HiLo32 *arg0, HiLo32 *arg1, u32 arg2, s32 arg3);
@@ -3910,7 +3910,7 @@ void func_801848BC(s32 a0) {
 #include "common.h"
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_801858D4(Unkstruct_801202A0 *a0, s16 a1, s16 a2);
 extern void func_80185948(s16 *a0);
 extern s32 func_8012BB3C(HiLo32 *arg0, HiLo32 *arg1, u32 arg2, s32 arg3);
@@ -4303,7 +4303,7 @@ extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8013C9C4(void *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 /* §42c-6 / cookbook-index L15: this TU declares `extern s32 func_80185230(void);`
  * and calls it `func_80185230();`.  An ANSI `void func_80185230(s32)` definition
@@ -4390,7 +4390,7 @@ extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s16 func_80185B20(s32 a0);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern unsigned char D_8018C700[];
 
 void func_801854A4(s32 a0) {
@@ -4464,7 +4464,7 @@ extern s16 D_80126B98;
 extern s16 D_80126B9A;
 extern void (*D_8018C588[])(void);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 void func_80185620(s32 a0) {
     s16 flag;
@@ -4510,7 +4510,7 @@ extern s32 rand(void);
 extern void RotMatrixYXZ(void *a0, void *a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern void func_800D0C48(s32 a0);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s16 D_8018C7F0[];
 
 
@@ -4520,7 +4520,7 @@ void func_8018574C(s32 arg0) {
     s32 obj;
     s32 rnd;
     s32 idx;
-    s32 s2;
+    Unkstruct_801202A0 *s2;
     s16 t;
     SVECTOR sv;
     MATRIX mtx;
@@ -4539,10 +4539,10 @@ void func_8018574C(s32 arg0) {
         s2 = guess_SpawnActor(tp[0], tp[1], arg0);
     }
     if (s2 != 0) {
-        s32 f = *(u16 *)(s2 + 0xA);
+        s32 f = s2->unk8.i.hi.u;
         f = f - 0x10;
         f = f - (((Unkstruct_801202A0 *)arg0)->unk1C.s << 2);
-        *(u16 *)(s2 + 0xA) = f;
+        s2->unk8.i.hi.u = f;
 
         sv.vx = (rnd & 0xFF) - 0x3FC;
         sv.vy = (s16)rnd >> 3;
@@ -4554,9 +4554,9 @@ void func_8018574C(s32 arg0) {
         sv.vz = -0x1A;
         ApplyMatrixSV(&mtx, &sv, &sv);
 
-        *(u16 *)(s2 + 0x12) = sv.vx;
-        *(u16 *)(s2 + 0x16) = sv.vy;
-        *(u16 *)(s2 + 0x1A) = sv.vz;
+        s2->unk10.i.hi.u = sv.vx;
+        s2->unk14.i.hi.u = sv.vy;
+        s2->unk18.i.hi.u = sv.vz;
     }
 
     ((Unkstruct_801202A0 *)arg0)->unk1C.s = ((Unkstruct_801202A0 *)arg0)->unk1C.s - 1;
@@ -5084,7 +5084,7 @@ void func_80186200(s32 a0) {
 #include "common.h"
 
 extern s32 func_80185B48(s32 a0);
-extern s32 guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 
 void func_80186310(s32 a0) {
@@ -5169,7 +5169,7 @@ void func_80186408(s32 a0) {
 
 extern s32 func_80185B48(s32 a0);
 extern s16 func_80185B20(s32 a0);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern void func_80185E30(void *a0);
 
@@ -5190,7 +5190,7 @@ void func_801864D8(s32 a0) {
 #include "common.h"
 
 extern s32 func_80185B48(s32 a0);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 
 void func_80186584(s32 a0) {
@@ -5339,7 +5339,7 @@ void func_80186818(s32 a0)
 
 
 extern void func_8002AC00(s32 a0);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 func_8002A04C(Unkstruct_801202A0 *a0);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);

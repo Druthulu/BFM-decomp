@@ -224,7 +224,7 @@ L288:
 void func_800CB328(void *a0) {
 
     extern u8 D_80078EC1;
-    extern s32 guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);
+    extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);
     extern void RotMatrixY(s32, void *);
     extern void guess_RotTransSVWithMatrix(s32, s32, s32);
     extern void guess_ZeroMemory(s8 *, s32);

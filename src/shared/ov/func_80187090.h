@@ -4,7 +4,7 @@ extern s32  func_8012CBCC(s32 a0);                  /* host TU L3291 */
 extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);          /* host TU L3071 */
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);        /* host TU L2930/L3074 */
 extern void guess_RequestSound(s32 a0, s32 a1);          /* host TU L52    */
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2); /* host TU L2524 */
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2); /* host TU L2524 */
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);  /* host TU L323   */
 extern s32  rsin(s32 a0);                  /* host TU L2198 */
 extern s32  rcos(s32 a0);                  /* host TU L2197 */
@@ -12,7 +12,7 @@ extern u8 D_801E2170[];                             /* host TU L2938 */
 extern u8 D_801E2910[];
 extern u8 D_80190548[];
 void func_80187090(s32 a0) {
-    s32 t;
+    Unkstruct_801202A0 *t;
     u16 sp10[3];
     func_8012CBCC(a0);
     switch (*(u16 *)(a0 + 0x34)) {
@@ -37,20 +37,20 @@ void func_80187090(s32 a0) {
                           (s32)sp10);
             t = guess_SpawnActor(0x265, 4, a0);
             if (t != 0) {
-                *(u16 *)(*(s32 *)(t + 0x20) + 0x12) =
+                *(u16 *)(t->unk20.val + 0x12) =
                     *(u16 *)(*(s32 *)(a0 + 0x20) + 0x12);
-                *(s32 *)(t + 0x10) =
+                t->unk10.val =
                     -(rsin(*(s16 *)(*(s32 *)(a0 + 0x20) + 0x12)) << 8);
-                *(s32 *)(t + 0x18) =
+                t->unk18.val =
                     -(rcos(*(s16 *)(*(s32 *)(a0 + 0x20) + 0x12)) << 8);
-                *(u16 *)(t + 0x6) = sp10[0];
-                *(u16 *)(t + 0xA) = sp10[1];
-                *(u16 *)(t + 0xE) = sp10[2];
-                *(u16 *)(*(s32 *)(t + 0x20) + 0x18) =
+                t->unk4.i.hi.u = sp10[0];
+                t->unk8.i.hi.u = sp10[1];
+                t->unkC.i.hi.u = sp10[2];
+                *(u16 *)(t->unk20.val + 0x18) =
                     0x1000 - (((*(s32 *)(a0 + 0x94) - 0x28) << 12) >> 3);
-                *(u16 *)(*(s32 *)(t + 0x20) + 0x1A) =
+                *(u16 *)(t->unk20.val + 0x1A) =
                     0x1000 - (((*(s32 *)(a0 + 0x94) - 0x28) << 12) >> 3);
-                *(u16 *)(*(s32 *)(t + 0x20) + 0x1C) =
+                *(u16 *)(t->unk20.val + 0x1C) =
                     0x1000 - (((*(s32 *)(a0 + 0x94) - 0x28) << 12) >> 3);
             }
         }

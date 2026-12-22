@@ -458,7 +458,7 @@ extern void func_801305CC(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBF4(s32);
 extern s32 guess_HandleActorEventDefault(s32 a0, s32 a1);
 extern void func_80130650(s32 a0);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80130740(void *a0, u16 *a1);
 extern void func_801312D0(s32 a0, void *a1);
 extern void func_801307B0(s32 a0);
@@ -931,14 +931,14 @@ extern s32 rand(void);
 extern void func_80143640(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
 extern s32 func_80143970(s32 a0);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 func_80143994(s32 a0, s32 a1);
 extern s32 func_801439C0(u8 *a0);
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern void func_801439FC(Unkstruct_801202A0 *a0);
 extern void func_80143B30(void *a0);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern Unkstruct_801202A0 *func_80143BDC(u16 *a0);
 extern void func_80143C38(void *a0);
@@ -1398,7 +1398,7 @@ extern void func_8014BFB0(void);
 extern u8 func_8014BFD4(void);
 extern void func_8014BFF4(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SpawnSmallObjectType2(s32 a0, s32 a1);
-extern s32 func_8014C050(s32 a0, s32 a1);
+extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
@@ -3245,7 +3245,7 @@ extern void func_8017FDF8(s32 a0);
 extern void func_8017F9AC(s32 a0, void *a1);
 extern void func_8017D8A4(s32 a0, void *a1, void *a2, s32 a3, s32 a4);
 extern void func_800599B8(u16*);
-extern s32 guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
+extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_8017F5D4(s32 a0);
 extern void func_801805D4(s32 a0, void *a1);
@@ -3443,7 +3443,7 @@ void func_80183814(void *a0) {
         }
         s1 = 0;
         do {
-            s0 = guess_SpawnActor(0x3AC, 0, (s32)a0);
+            s0 = (s32)guess_SpawnActor(0x3AC, 0, (s32)a0);
             if (s0 != 0) {
                 *(u16 *)(s0 + 0xE) = *(u16 *)(s0 + 0xE) - 0x2D;
                 *(u16 *)(s0 + 0xA) = *(u16 *)(s0 + 0xA) - 0x47;
@@ -3653,7 +3653,7 @@ void func_80183814(void *a0) {
         }
         s1 = 0;
         do {
-            s0 = guess_SpawnActor(0x3AC, 0, (s32)a0);
+            s0 = (s32)guess_SpawnActor(0x3AC, 0, (s32)a0);
             if (s0 != 0) {
                 *(u16 *)(s0 + 0xE) = *(u16 *)(s0 + 0xE) + 0x2D;
                 *(u16 *)(s0 + 0xA) = *(u16 *)(s0 + 0xA) - 0x47;
@@ -4007,7 +4007,7 @@ void func_80183814(void *a0) {
             func_8017D8A4(D_801BFCD4, &D_8018E3A8, &D_8018E3A8 + 0xB4, 0x1000, 1);
             func_80182158(0x1000);
         }
-        s0 = guess_SpawnActor(0x3AC, 6, (s32)a0);
+        s0 = (s32)guess_SpawnActor(0x3AC, 6, (s32)a0);
         if (s0 != 0) {
             *(u16 *)(s0 + 0x6) = *(u16 *)(s0 + 0x6) - 0x20;
             *(u16 *)(s0 + 0xA) = *(u16 *)(s0 + 0xA) - 0x140;
@@ -4016,7 +4016,7 @@ void func_80183814(void *a0) {
             *(s16 *)(s0 + 0x16) = 0;
             *(s16 *)(s0 + 0x1A) = -((rand() & 7) + 0xA);
         }
-        s0 = guess_SpawnActor(0x3AC, 6, (s32)a0);
+        s0 = (s32)guess_SpawnActor(0x3AC, 6, (s32)a0);
         if (s0 == 0) {
             break;
         }

@@ -88,7 +88,7 @@ void func_800CAFE8(void) {
 
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern s32 guess_SpawnSmallObjectAtOrigin(s32 a0, s32 a1, s32 a2, s32 a3);
-extern s32 func_8014C050(s32 a0, s32 a1);
+extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern void guess_NextStep(s32 a0);
 
@@ -96,7 +96,7 @@ void func_800CB03C(s32 *a0) {
     s32 flag;
 
     flag = 0;
-    if (func_8014C088((s32)a0, 0x1C) || func_8014C050((s32)a0, 0x3E)) {
+    if (func_8014C088((s32)a0, 0x1C) || (s32)func_8014C050((s32)a0, 0x3E)) {
         do { flag = 1; } while (0);
     }
     if (!flag) {
@@ -227,7 +227,7 @@ void func_800CB2F4(Unkstruct_80126B58 *a0) {
 
 
 extern void guess_NextStep(s32);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 void func_800CB354(Unkstruct_80126B58 *a0) {
     void *v1;
@@ -464,7 +464,7 @@ void func_800CB68C(Unkstruct_8011D030 *param_1)
 
 
 extern void func_800CBAA4(Unkstruct_8011D030 *a0);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_800CB8A4(Unkstruct_8011D030 *a0) {
     Unkstruct_800B5BD8 *s1;
     s32 v;
@@ -484,7 +484,7 @@ void func_800CB8A4(Unkstruct_8011D030 *a0) {
 
 
 extern void func_800CBAA4(Unkstruct_8011D030 *a0);
-extern s32 guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
+extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 void func_800CB944(Unkstruct_8011D030 *a0) {
     func_800CBAA4((s32)a0);
     if (--a0->unk1C.s != 0) {
