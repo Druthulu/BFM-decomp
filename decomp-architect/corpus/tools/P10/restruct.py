@@ -12144,12 +12144,14 @@ def t_hook_field(ctx):
     return P2
 
 
-def t_alias_rets(callee, drel, old, T, files, log):
+def t_alias_rets(callee, drel, old, T, files, log, alias=None):
     """(T22.c46, GALIAS) A ret-of retype's asm-label aliases `[extern] R aF…(…) __asm__("callee");` (signature_change's decl_sites skips
     them; a file-scope alias has no `extern`, so the walk's `@asm:` index misses it): in the definition's file, its includers and the
     `@asm:` files, inside the definition's binaries, R respelled `T *` where it reads `old` or an untyped word (t_word_spelling).
     Returns (files with those added, pending): an alias spelling another return (sig_check DECL-RET) pends. Was: left `s32` (pass143
-    red DECL-RET x138: `s32 aF80156600(void* _arg0) __asm__("func_80156600")`)."""
+    red DECL-RET x138: `s32 aF80156600(void* _arg0) __asm__("func_80156600")`).
+    alias (T22.c58): the C alias the definition is written under (ASMHEAD) — its plain declarations `extern R alias(…);` in the files
+    declaring it are respelled too (was: left `s32`, type_census lying=33 over aF80146A6C, pass188)."""
     w = walk()
     bins_of = lambda r: ({a_ for t in t_includers(w).get(r, []) if t.count("/") >= 2 for a_ in (w["tu_aliases"].get(t) or (t.split("/")[1],))}
                          if r.startswith("src/shared/") else set(w["tu_aliases"].get(r, ())))
@@ -12157,7 +12159,8 @@ def t_alias_rets(callee, drel, old, T, files, log):
     ty = lambda p: re.sub(r"\s*\*\s*", "*", sl._norm_type(p))
     olds = {ty(old)} if old else set()
     n, pend, out = 0, [], dict(files)
-    for rel in sorted({drel} | set(t_includers(w).get(drel, ())) | set(t_extern_files("@asm:" + callee)) | set(files)):
+    for rel in sorted({drel} | set(t_includers(w).get(drel, ())) | set(t_extern_files("@asm:" + callee)) | set(files)
+                      | set(t_extern_files(alias) if alias else ())):
         rb = bins_of(rel) if rel != drel else db
         if not rb or not db or not rb <= db:
             continue                                                    # another binary's label: another body (G41)
@@ -12167,11 +12170,22 @@ def t_alias_rets(callee, drel, old, T, files, log):
                 text = (REPO / rel).read_text(errors="surrogateescape")
             except OSError:
                 continue
-        if "__asm__" not in text or callee not in text:
+        if ("__asm__" not in text or callee not in text) and not (alias and alias in text):
             continue
         mk = dl.same_len_mask(text)
         edits = []
-        for (s, e, ln, cn) in t_fn_decl_sites(mk, callee):
+        drx_ = re.compile(DECL_RX_T.format(name=re.escape(alias))) if alias else None
+        for (s, e, ln, cn) in t_fn_decl_sites(mk, callee) + ([(s_, e_, ln_, None) for (s_, e_, ln_, *_) in decl_sites(mk, alias)] if alias else []):
+            if cn is None:                                              # T22.c58: a plain declaration of the alias: its return only
+                dm_ = drx_.match(mk, s)
+                rt = sl._norm_type(dm_.group(2)) if dm_ else ""
+                if not dm_ or ty(rt) == ty(T + " *"):
+                    continue
+                if ty(rt) not in olds and not t_word_spelling(ty(rt)):
+                    pend.append(f"alias declaration {rel}:{ln} returns {rt}")
+                    continue
+                edits.append((dm_.start(2), dm_.end(2), re.match(r"(?:static\s+)*", dm_.group(2)).group(0) + f"{T} *"))
+                continue
             if cn == callee:
                 continue                                                # decl_sites' own: signature_change respelled it
             l0 = mk.rfind("\n", 0, s) + 1
@@ -12320,7 +12334,8 @@ def t_hook_ret(ctx):
             bf.unlink(missing_ok=True)
             with contextlib.suppress(OSError):
                 tmp.rmdir()
-        sig_files, apend = t_alias_rets(callee, drel, f["ret"], T, sig_files, sig_log.append)   # T22.c46 (GALIAS)
+        sig_files, apend = t_alias_rets(callee, drel, f["ret"], T, sig_files, sig_log.append,   # T22.c46 (GALIAS)
+                                        alias=hn if hn != callee else None)                    # T22.c58: the C alias's declarations
         if apend:
             P2["pending"] += apend[:-1]
             return block(apend[-1], P2)
@@ -14388,6 +14403,7 @@ def type_selftest(ok):
                "ov/c56a.c": "#include \"common.h\"\ns32 aF56(void) __asm__(\"ft_mk56\");\n"   # T22.c56: a body under its C alias
                             "s32 aF56(void) {\n    return 0;\n}\n\n"
                             "void ft_r56(void) {\n    void *r;\n    r = ft_mk56();\n    ((TTyp_W *)r)->x2 = 1;\n}\n",
+               "ov/c56d.c": "#include \"common.h\"\nextern s32 aF56(void);\n",          # T22.c58: the C alias declared plainly
                "ov/c58.c": "#include \"common.h\"\n\ns32 ft_mk58(s16 a0, u16 a1) {\n    return 0;\n}\n\n"   # T22.c58: ret-of
                            "void ft_r58(void) {\n    void *r;\n    r = ft_mk58(1, 2);\n    ((TTyp_W *)r)->x2 = 1;\n}\n\n"
                            "void ft_i58(void) {\n    s32 v0;\n    v0 = ft_mk58(3, 4);\n    *(s16 *)(v0 + 2) = (v0 + 0x400) & 0xFFF;\n}\n",
@@ -14610,7 +14626,8 @@ def type_selftest(ok):
         ok("T T22.c56 ASMHEAD: a ret-of whose callee is defined under a C alias `R aF(…) __asm__(\"f\")` retypes the alias head and "
            "its prototype (was: `callee f: head unreadable`)",
            not Ah["blocked"] and "TTyp_W *aF56(void) {" in Ah["files"].get(c56a, "")
-           and "TTyp_W *aF56(void) __asm__(\"ft_mk56\");" in Ah["files"].get(c56a, ""),
+           and "TTyp_W *aF56(void) __asm__(\"ft_mk56\");" in Ah["files"].get(c56a, "")
+           and "extern TTyp_W *aF56(void);" in Ah["files"].get(g19["ov/c56d.c"], ""),             # T22.c58: its plain declaration
            str(Ah["pending"]) + str(Ah["log"])[-300:] + Ah["files"].get(c56a, "")[:400])
         Rh, Rhn, Rhw =t_plan(f"{c19}:ft_gh:a0", "TTyp_K"), t_plan(f"{c19}:ft_gh:a0"), t_plan(f"{c19}:ft_gh:a0", "TTyp_W")
         ok("T T22.c19 GHEAD: --type T wins over a view of T's head struct (the view kept); with no --type or a T the views do not "
