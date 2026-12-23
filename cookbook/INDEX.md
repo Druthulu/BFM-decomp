@@ -1175,3 +1175,4 @@ C0722 | Hand typing gate traps: survivor cites name the type, one alias decl per
 C0723 | RETOF: retype a word-int return, keep unreachable uses as (s32)f(); DECL-RET, param-list and & walls | typing,rung-t,ret-of,signature,walls,memory,t22 | 2026-12-21 | 3.45/T22 | P3.45 T22.c56
 C0724 | Engine patch proofs: one output suffix per engine leg; ret-of also retypes the callee's C-alias decls | restruct,proof,engine,ret-of,asm-label,alias,t22 | 2026-12-21 | 3.45/T22 | P3.45 T22.c58
 C0725 | Typed store before a scalar global load: a struct-member read of the global replaces CAST_ALIAS (one site) | typing,struct,global,MEM_IN_STRUCT_P,scheduling,cast-alias,kept,scratch_cmp,t22 | 2026-12-22 | 3.45/T22 | P3.45 T22.c59
+C0726 | RETOF walls: split a local that holds two values; group walled keys by callee, recheck the whole unit | typing,rung-t,ret-of,wall,regalloc,local,unit,t22 | 2026-12-22 | 3.45/T22 | P3.45 T22.c59
