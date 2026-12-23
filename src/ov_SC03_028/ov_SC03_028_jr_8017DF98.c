@@ -4228,8 +4228,8 @@ void func_80180B44(s32 a0, s32 a1) {
                 *(s16 *)(*(s32 *)(s0 + 0x20) + 0x1A) = 0x7000;
                 *(s16 *)(*(s32 *)(s0 + 0x20) + 0x1C) = 0x7000;
                 *(s32 *)(s0 + 0x10) = rsin(s1) << 8;
-                *(s32 *)(s0 + 0x18) = rcos(s1) << 8;
-                *(s32 *)(s0 + 0x4) -= rsin(*(s16 *)(((Unkstruct_801202A0 *)D_801EC44C)->unk20.p + 0x12)) << 10;
+                CAST_ALIAS(s32, s0, 0x18) = rcos(s1) << 8;
+                CAST_ALIAS(s32, s0, 0x4) -= rsin(*(s16 *)(((Unkstruct_801202A0 *)D_801EC44C)->unk20.p + 0x12)) << 10;
                 *(s32 *)(s0 + 0xC) -= rcos(*(s16 *)(((Unkstruct_801202A0 *)D_801EC44C)->unk20.p + 0x12)) << 10;
             }
         }

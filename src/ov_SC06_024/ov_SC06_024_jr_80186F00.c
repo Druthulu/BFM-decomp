@@ -4648,12 +4648,13 @@ extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_80132EF4(void *a0, s32 a1);
 s32 func_801899B8(s32 a0, s32 a1, s32 a2)
 {
+    s32 obj;
     if (guess_TickWaitTimer(a0) != 0) {
-        a0 = func_80132EF4(a0, 0x22);
-        if (a0 != 0) {
-            *(unsigned short *)(a0 + 0x34) = 0x7FFF;
-            *(unsigned short *)(((Unkstruct_801202A0 *)a0)->unk20.p + 0x2C) = 0xC006;
-            ((Unkstruct_801202A0 *)a0)->unk14.val = 0xFFFE0000;
+        obj = func_80132EF4(a0, 0x22);
+        if (obj != 0) {
+            *(unsigned short *)(obj + 0x34) = 0x7FFF;
+            *(unsigned short *)(((Unkstruct_8011DB30 *)obj)->unk20.val + 0x2C) = 0xC006;
+            ((Unkstruct_8011DB30 *)obj)->unk14.val.s = 0xFFFE0000;
         }
         return 1;
     }

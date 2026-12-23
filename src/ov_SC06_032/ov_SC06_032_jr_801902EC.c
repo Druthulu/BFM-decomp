@@ -3627,6 +3627,7 @@ s32 func_80191070(s32 arg0) {
 
     s32 h;
     s32 e;
+    s32 q;
     s32 e2;
     u16 tmp;
     u16 tmp2;
@@ -3783,14 +3784,14 @@ s32 func_80191070(s32 arg0) {
         sp18.vz = -*(u16 *)(arg0 + 0xE6);
         if (((Unkstruct_801202A0 *)arg0)->extD.kSC06_032_8019303C.unk102 != 0) {
             ((void(*)(s32, s32, s32))guess_RotTransSVWithObjMatrix)(arg0, (s32)&sp18, (s32)&sp28);
-            e = ((s32(*)(s32, s32))func_80143C74)(arg0, 0);
-            if (e != 0) {
-                *(u16 *)(e + 6) = sp28.vx;
-                *(u16 *)(e + 0xA) = sp28.vy;
-                *(u16 *)(e + 0xE) = sp28.vz;
-                *(s32 *)(e + 0x10) = ((rand() & 0x7F) - 0x40) << 12;
-                *(s16 *)(e + 0x16) = -0x10;
-                *(s32 *)(e + 0x18) = ((rand() & 0x7F) - 0x40) << 12;
+            q = ((s32(*)(s32, s32))func_80143C74)(arg0, 0);
+            if (q != 0) {
+                *(u16 *)(q + 6) = sp28.vx;
+                *(u16 *)(q + 0xA) = sp28.vy;
+                *(u16 *)(q + 0xE) = sp28.vz;
+                *(s32 *)(q + 0x10) = ((rand() & 0x7F) - 0x40) << 12;
+                *(s16 *)(q + 0x16) = -0x10;
+                *(s32 *)(q + 0x18) = ((rand() & 0x7F) - 0x40) << 12;
             }
         }
         if (func_8012D5E4(arg0, (s32)&sp10, (s32)&sp18, 0x96) != 0) {
@@ -3819,14 +3820,14 @@ s32 func_80191070(s32 arg0) {
         sp18.vz = -*(u16 *)(arg0 + 0xE6);
         if (((Unkstruct_801202A0 *)arg0)->extD.kSC06_032_8019303C.unk102 != 0) {
             ((void(*)(s32, s32, s32))guess_RotTransSVWithObjMatrix)(arg0, (s32)&sp18, (s32)&sp28);
-            e = ((s32(*)(s32, s32))func_80143C74)(arg0, 0);
-            if (e != 0) {
-                *(u16 *)(e + 6) = sp28.vx;
-                *(u16 *)(e + 0xA) = sp28.vy;
-                *(u16 *)(e + 0xE) = sp28.vz;
-                *(s32 *)(e + 0x10) = ((rand() & 0x7F) - 0x40) << 12;
-                *(s16 *)(e + 0x16) = -0x10;
-                *(s32 *)(e + 0x18) = ((rand() & 0x7F) - 0x40) << 12;
+            q = ((s32(*)(s32, s32))func_80143C74)(arg0, 0);
+            if (q != 0) {
+                *(u16 *)(q + 6) = sp28.vx;
+                *(u16 *)(q + 0xA) = sp28.vy;
+                *(u16 *)(q + 0xE) = sp28.vz;
+                *(s32 *)(q + 0x10) = ((rand() & 0x7F) - 0x40) << 12;
+                *(s16 *)(q + 0x16) = -0x10;
+                *(s32 *)(q + 0x18) = ((rand() & 0x7F) - 0x40) << 12;
             }
         }
         if (func_8012D5E4(arg0, (s32)&sp10, (s32)&sp18, 0x96) != 0) {
