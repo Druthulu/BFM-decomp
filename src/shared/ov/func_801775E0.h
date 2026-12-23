@@ -35,8 +35,8 @@ L684:
     sVar1 = (s16)((u32)(base[0x47] * 9) >> 4);
     t = pp + 0x48;
     s0->uv.tile.h = sVar1;
-    s0->y = t - sVar1;
+    s0->xy.p.y = t - sVar1;
     if (base[0x47] != 0) { s0 = (Sp_80175DA8 *)param_1 + 1; v = 0xa0; } else { s0 = (Sp_80175DA8 *)param_1 + 1; v = 0x40; }
     s0->code.c.b0 = v;
-    s0->y = pp;
+    s0->xy.p.y = pp;
 }

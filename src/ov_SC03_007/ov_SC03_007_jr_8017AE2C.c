@@ -6599,10 +6599,10 @@ void func_801813D0(s32 a0) {
     s32 dur;
 
     s0 = a0;
-    ((Unkstruct_80126B58 *)s0)->unk2C = ((Unkstruct_80126B58 *)s0)->unk2C + 0x14000;
+    ((Unkstruct_80126B58 *)s0)->unk2C.val = ((Unkstruct_80126B58 *)s0)->unk2C.val + 0x14000;
     guess_SetLocalVelocity(s0, s0 + 0x24);
     func_8012CBA4(s0);
-    if (((Unkstruct_80126B58 *)s0)->unk2C < -0x20000) {
+    if (((Unkstruct_80126B58 *)s0)->unk2C.val < -0x20000) {
         goto end;
     }
 

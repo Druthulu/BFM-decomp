@@ -430,7 +430,7 @@ void func_800CB860(Unkstruct_80126B58 *param_1) {
         guess_StartPairSequence(p, (u8 *)param_1 + 0x24, D_800CBE5C);
 
         vel = D_800CBEE8;
-        rot = D_800CBEB8[param_1->unk2C];
+        rot = D_800CBEB8[param_1->unk2C.val];
 
         if (param_1->unk30 != 0) {
             rot.vx += ((rand() & 0x3f) << 4) - 0x200;
@@ -502,7 +502,7 @@ s32 param_1;
     node = (void *)((Unkstruct_8011D030 *)p)->unk20.h;
     ((void (*)(s32))func_800CBC10)(param_1);
     guess_StepPairSequence(node, (s32 *)(p + 0x24));
-    node->unk24.b.unk27.u = ((Unkstruct_8011D030 *)p)->unk28.b - 0x70;
+    node->unk24.b.unk27.u = ((Unkstruct_8011D030 *)p)->unk24.w.unk28.b - 0x70;
     ((void (*)(s32, s32))func_800CBC40)((void *)p, 0x40);
     ((Unkstruct_8011D030 *)p)->unk14.val -= 0x4000;
     guess_AddVelocityToPos_5(p);

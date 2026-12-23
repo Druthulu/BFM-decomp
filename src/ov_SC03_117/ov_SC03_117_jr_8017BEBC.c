@@ -3319,7 +3319,7 @@ void func_8017D364(int param_1) {
         *(s32 **)(iVar1 + 0x80) = &D_80188368;
         ((Unkstruct_8001C9D0 *)iVar1)->head.unk4.u = ((Unkstruct_8001C9D0 *)iVar1)->head.unk4.u | 0x50000000;
         ((Unkstruct_8001C9D0 *)iVar1)->head.unk2C.u = ((Unkstruct_8001C9D0 *)iVar1)->head.unk2C.u | 0xb0;
-        ((Ent_80164930_80164930 *)param_1)->unk58 = (s32)&D_801883C4[((Ent_80164930_80164930 *)param_1)->f50];
+        ((Ent_80164930_80164930 *)param_1)->unk58.w.unk58 = (s32)&D_801883C4[((Ent_80164930_80164930 *)param_1)->f50.val];
         ((Unkstruct_8001C9D0 *)iVar1)->head.unk18.w.unk1C.u = 0;
         ((Unkstruct_8001C9D0 *)iVar1)->head.unk18.w.unk1A.u = 0;
         ((Unkstruct_8001C9D0 *)iVar1)->head.unk18.w.unk18.u = 0;

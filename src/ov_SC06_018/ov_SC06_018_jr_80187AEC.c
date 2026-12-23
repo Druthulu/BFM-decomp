@@ -7028,14 +7028,14 @@ void func_8018DE60(void *arg) {
 
     if (CAST_SIGN(s16, p, 0x60) != 0) {
         if (e == 0x1D) {
-            ((Unkstruct_80126B58 *)p)->unk82 = 0;
-            ((Unkstruct_80126B58 *)p)->unk7C = CAST_SIGN(u16, p, 0x06);
-            ((Unkstruct_80126B58 *)p)->unk7E = CAST_SIGN(u16, p, 0x0A);
+            ((Unkstruct_80126B58 *)p)->unk82.u = 0;
+            ((Unkstruct_80126B58 *)p)->unk7C.u = CAST_SIGN(u16, p, 0x06);
+            ((Unkstruct_80126B58 *)p)->unk7E.u = CAST_SIGN(u16, p, 0x0A);
             *(u16 *)(p + 0x80) = CAST_SIGN(u16, p, 0x0E);
         }
         {
             s32 dec;
-            s32 q = ((Unkstruct_80126B58 *)p)->unk78;
+            s32 q = ((Unkstruct_80126B58 *)p)->unk78.val;
             if (q != 0 && CAST_SIGN(s16, p, 0x60) != 0) {
                 dec = ((s32)CAST_SIGN(s16, p, 0x60) * (s32)*(s16 *)(q + 0x30)) >> 12;
                 if (dec < 1) dec = 1;
@@ -7045,7 +7045,7 @@ void func_8018DE60(void *arg) {
             *(u16 *)(p + 0x76) = *(u16 *)(p + 0x76) - dec;
             ((void (*)(void *, s32))func_8016AA50)(p, dec);
         }
-        if (((Unkstruct_80126B58 *)p)->unk82 & 1) {
+        if (((Unkstruct_80126B58 *)p)->unk82.u & 1) {
             ((void (*)(void *))guess_RespawnSmallObjectType1E)(p);
             guess_StartPadVibration(&D_801D1210);
         }
@@ -7106,14 +7106,14 @@ void func_8018DFF4(void *arg) {
 
     if (CAST_SIGN(s16, p, 0x60) != 0) {
         if (e == 0x1D) {
-            ((Unkstruct_80126B58 *)p)->unk82 = 0;
-            ((Unkstruct_80126B58 *)p)->unk7C = CAST_SIGN(u16, p, 0x06);
-            ((Unkstruct_80126B58 *)p)->unk7E = CAST_SIGN(u16, p, 0x0A);
+            ((Unkstruct_80126B58 *)p)->unk82.u = 0;
+            ((Unkstruct_80126B58 *)p)->unk7C.u = CAST_SIGN(u16, p, 0x06);
+            ((Unkstruct_80126B58 *)p)->unk7E.u = CAST_SIGN(u16, p, 0x0A);
             *(u16 *)(p + 0x80) = CAST_SIGN(u16, p, 0x0E);
         }
         {
             s32 dec;
-            s32 q = ((Unkstruct_80126B58 *)p)->unk78;
+            s32 q = ((Unkstruct_80126B58 *)p)->unk78.val;
             if (q != 0 && CAST_SIGN(s16, p, 0x60) != 0) {
                 dec = ((s32)CAST_SIGN(s16, p, 0x60) * (s32)*(s16 *)(q + 0x30)) >> 12;
                 if (dec < 1) dec = 1;
@@ -7123,7 +7123,7 @@ void func_8018DFF4(void *arg) {
             *(u16 *)(p + 0x76) = *(u16 *)(p + 0x76) - dec;
             ((void (*)(void *, s32))func_8016AA50)(p, dec);
         }
-        if (((Unkstruct_80126B58 *)p)->unk82 & 1) {
+        if (((Unkstruct_80126B58 *)p)->unk82.u & 1) {
             ((void (*)(void *))guess_RespawnSmallObjectType1E)(p);
             guess_StartPadVibration(&D_801D1210);
         }
@@ -7570,7 +7570,7 @@ void func_8018E9BC(void *arg) {
         if (e == 0x1D) {
             ((Unkstruct_801202A0 *)p)->unk7C.w.unk82 = 0;
             ((Unkstruct_801202A0 *)p)->unk7C.w.unk7C = CAST_SIGN(u16, p, 0x06);
-            ((Unkstruct_80126B58 *)p)->unk7E = CAST_SIGN(u16, p, 0x0A);
+            ((Unkstruct_80126B58 *)p)->unk7E.u = CAST_SIGN(u16, p, 0x0A);
             ((Unkstruct_801202A0 *)p)->unk7C.w.unk80 = CAST_SIGN(u16, p, 0x0E);
         }
         {
@@ -7748,14 +7748,14 @@ void func_8018EDB8(void *arg) {
 
     if (CAST_SIGN(s16, p, 0x60) != 0) {
         if (e == 0x1D) {
-            ((Unkstruct_80126B58 *)p)->unk82 = 0;
-            ((Unkstruct_80126B58 *)p)->unk7C = CAST_SIGN(u16, p, 0x06);
-            ((Unkstruct_80126B58 *)p)->unk7E = CAST_SIGN(u16, p, 0x0A);
+            ((Unkstruct_80126B58 *)p)->unk82.u = 0;
+            ((Unkstruct_80126B58 *)p)->unk7C.u = CAST_SIGN(u16, p, 0x06);
+            ((Unkstruct_80126B58 *)p)->unk7E.u = CAST_SIGN(u16, p, 0x0A);
             *(u16 *)(p + 0x80) = CAST_SIGN(u16, p, 0x0E);
         }
         {
             s32 dec;
-            s32 q = ((Unkstruct_80126B58 *)p)->unk78;
+            s32 q = ((Unkstruct_80126B58 *)p)->unk78.val;
             if (q != 0 && CAST_SIGN(s16, p, 0x60) != 0) {
                 dec = ((s32)CAST_SIGN(s16, p, 0x60) * (s32)*(s16 *)(q + 0x30)) >> 12;
                 if (dec < 1) dec = 1;
@@ -7765,7 +7765,7 @@ void func_8018EDB8(void *arg) {
             *(u16 *)(p + 0x76) = *(u16 *)(p + 0x76) - dec;
             ((void (*)(void *, s32))func_8016AA50)(p, dec);
         }
-        if (((Unkstruct_80126B58 *)p)->unk82 & 1) {
+        if (((Unkstruct_80126B58 *)p)->unk82.u & 1) {
             ((void (*)(void *))guess_RespawnSmallObjectType1E)(p);
             guess_StartPadVibration(&D_801D1210);
         }

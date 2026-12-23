@@ -382,7 +382,7 @@ void func_800CB708(Unkstruct_80126B58 *arg0) {
 
     v0 = arg0->unk24.val;
     v1 = arg0->unk28;
-    a1 = arg0->unk2C;
+    a1 = arg0->unk2C.val;
 
     arg0->unk10.val = v0;
     arg0->unk14 = v1;
@@ -514,7 +514,7 @@ void func_800CB910(Unkstruct_80126B58 *param_1) {
         buf[1] -= 0x40;
         func_80015954((s32)buf, (u8 *)param_1 + 4);
 
-        if (param_1->unk2C == 0) {
+        if (param_1->unk2C.val == 0) {
             func_800CBF24();
         }
 
@@ -522,7 +522,7 @@ void func_800CB910(Unkstruct_80126B58 *param_1) {
         *(u16 *)(p2 + 0x18) = *(u16 *)(p2 + 0x1a) = *(u16 *)(p2 + 0x1c) = sc;
 
         vel = D_800CC058;
-        rot = D_800CC028[param_1->unk2C];
+        rot = D_800CC028[param_1->unk2C.val];
 
         if (param_1->unk30 != 0) {
             rot.vx += ((rand() & 0x3f) << 4) - 0x200;
@@ -593,7 +593,7 @@ void func_800CBC90(s32 arg0) {
     ((Unkstruct_80126B58 *)arg0)->unk14 += 0x4000;
     func_800CBD2C(arg0);
     func_800CBEB0(arg0);
-    if (((Unkstruct_80126B58 *)arg0)->unk2C == 0) {
+    if (((Unkstruct_80126B58 *)arg0)->unk2C.val == 0) {
         func_800CBF3C();
     }
     if (guess_TickWaitTimer_2(arg0) != 0) {

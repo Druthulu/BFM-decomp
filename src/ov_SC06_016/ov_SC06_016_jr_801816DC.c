@@ -2994,7 +2994,7 @@ void func_80181998(s32 param_1)
     s32 v;   /* the 16-bit scale value stored to +0x1A / +0x18 */
 
     state = ((Unkstruct_80126B58 *)param_1)->unk2.u;      /* +0x02 state */
-    s2 = ((Unkstruct_80126B58 *)param_1)->unk2C;      /* +0x2C owner */
+    s2 = ((Unkstruct_80126B58 *)param_1)->unk2C.val;      /* +0x2C owner */
 
     switch (state) {
     case 0: {

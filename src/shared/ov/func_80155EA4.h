@@ -17,7 +17,7 @@ void func_80155EA4(Unkstruct_80126B58 *arg0) {
         guess_SpawnSmallObjectType2((s32)arg0, 2);
     }
     func_80155FF8((int)arg0, arg0->unk1AA);
-    if ((arg0->unk2C >= 0) || (arg0->unk1C0 != 0)) {
+    if ((arg0->unk2C.val >= 0) || (arg0->unk1C0 != 0)) {
         func_801599A4(arg0);
         func_80159B3C(arg0);
     } else {

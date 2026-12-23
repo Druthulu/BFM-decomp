@@ -41,7 +41,7 @@ s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3) {
             return 0;
         }
     }
-    if ((arg1->f0 & 0x300) != 0) {
+    if ((arg1->f0.u & 0x300) != 0) {
         return 0;
     }
     D_8017F05C->vx = D_8017F054->vx;

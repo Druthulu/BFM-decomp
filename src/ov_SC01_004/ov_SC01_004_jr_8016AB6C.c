@@ -1926,8 +1926,8 @@ s32 func_8016AB6C(s32 arg0) {
 lout:
     switch (((Unkstruct_8011D030 *)arg0)->unk2C.val.s) {
     case 0:
-        ((Unkstruct_8011D030 *)arg0)->unk26.s = 1;
-        ((Unkstruct_8011D030 *)arg0)->unk24.s = 0x60;
+        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk26.s = 1;
+        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk24.s = 0x60;
         ((Unkstruct_8011D030 *)arg0)->unk8.i.hi.u -= 0x20;
         break;
     case 1:
@@ -1938,22 +1938,22 @@ lout:
         var_s0 = tmp;
         ((Unkstruct_8011D030 *)arg0)->unk10.val = (r & 0xF) - 8 << 0xF;
         ((Unkstruct_8011D030 *)arg0)->unk18.val = ((r >> 4) & 0xF) - 8 << 0xF;
-        ((Unkstruct_8011D030 *)arg0)->unk26.s = 4;
-        ((Unkstruct_8011D030 *)arg0)->unk24.s = 0x80;
+        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk26.s = 4;
+        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk24.s = 0x80;
         ((Unkstruct_8011D030 *)arg0)->unk30.val.s |= 0xA << (tmp * 4);
         break;
     case 2:
     case 4:
-        ((Unkstruct_8011D030 *)arg0)->unk26.s = 4;
-        ((Unkstruct_8011D030 *)arg0)->unk24.s = 0x80;
+        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk26.s = 4;
+        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk24.s = 0x80;
         ((Unkstruct_8011D030 *)arg0)->unk8.i.hi.u -= 0x18;
         break;
     case 3:
         tmp = var_s0 + 1;
         var_s0 = tmp;
         var_s0++;
-        ((Unkstruct_8011D030 *)arg0)->unk26.s = 4;
-        ((Unkstruct_8011D030 *)arg0)->unk24.s = 0x80;
+        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk26.s = 4;
+        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk24.s = 0x80;
         ((Unkstruct_8011D030 *)arg0)->unk8.i.hi.u -= 0x18;
         ((Unkstruct_8011D030 *)arg0)->unk30.val.s = (((Unkstruct_8011D030 *)arg0)->unk30.val.s | (0xF << (tmp * 4))) * 0x10;
         break;
@@ -1997,8 +1997,8 @@ lout:
         ((Unkstruct_8011D030 *)arg0)->unk20 = obj;
         break;
     }
-    ((Unkstruct_8011D030 *)arg0)->unk2A.s = 4 - (var_s0 * 4);
-    ((Unkstruct_8011D030 *)arg0)->unk28.s = var_s0;
+    ((Unkstruct_8011D030 *)arg0)->unk24.w.unk2A.s = 4 - (var_s0 * 4);
+    ((Unkstruct_8011D030 *)arg0)->unk24.w.unk28.s = var_s0;
     ((Unkstruct_8011D030 *)arg0)->unk1C.s = 0xB;
     ((Unkstruct_8011D030 *)arg0)->unk2.u++;
 }
@@ -2048,17 +2048,17 @@ void func_8016B234(s32 param_1) {
     if ((out.flag & 0xffffefff) == 0) {
         sxy = *(s32 *)out.xy;
         prim.v[0].vz = 0x10;
-        X = ((Unkstruct_8011D030 *)param_1)->unk2A.u + sxy;
+        X = ((Unkstruct_8011D030 *)param_1)->unk24.w.unk2A.u + sxy;
         uVar1 = (u16)out.xy[1];
         prim.v[0].vx = prim.v[2].vx = X;
         prim.v[1].vx = prim.v[3].vx = X + 8;
-        Y0 = uVar1 - ((Unkstruct_8011D030 *)param_1)->unk26.u;
+        Y0 = uVar1 - ((Unkstruct_8011D030 *)param_1)->unk24.w.unk26.u;
         prim.v[0].vy = prim.v[1].vy = Y0;
-        hh = ((Unkstruct_8011D030 *)param_1)->unk26.u;
+        hh = ((Unkstruct_8011D030 *)param_1)->unk24.w.unk26.u;
         prim.unk20.v2.v0 = prim.unk20.v2.v1 = 0x1d0;
         prim.unk20.v2.v2 = prim.unk20.v2.v3 = 0x1d8;
         prim.v[2].vy = prim.v[3].vy = uVar1 + hh;
-        prim.unk30.v1.r = prim.unk30.v1.g = prim.unk30.v1.b = ((Unkstruct_8011D030 *)param_1)->unk24.b;
+        prim.unk30.v1.r = prim.unk30.v1.g = prim.unk30.v1.b = ((Unkstruct_8011D030 *)param_1)->unk24.w.unk24.b;
         prim.clut = (&D_80182380)[((Unkstruct_8011D030 *)param_1)->unk2C.val.s];
         if (CAST_SIGN(s16, param_1, 0x26) < 5) {
             prim.attr = 0;
@@ -2067,7 +2067,7 @@ void func_8016B234(s32 param_1) {
         }
         uVar1 = ((Unkstruct_8011D030 *)param_1)->unk30.i.lo;
         iVar2 = 0;
-        if (0 < ((Unkstruct_8011D030 *)param_1)->unk28.s + 1) {
+        if (0 < ((Unkstruct_8011D030 *)param_1)->unk24.w.unk28.s + 1) {
             do {
                 base = ((uVar1 + 1) & 0xf) << 3;
                 prim.unk20.v2.u0 = prim.unk20.v2.u2 = base + 0x620;
@@ -2078,7 +2078,7 @@ void func_8016B234(s32 param_1) {
                 xtmp = prim.v[0].vx;
                 prim.v[2].vx = prim.v[0].vx = xtmp - 8;
                 prim.v[1].vx = prim.v[3].vx = xtmp;
-            } while ((s16)iVar2 < ((Unkstruct_8011D030 *)param_1)->unk28.s + 1);
+            } while ((s16)iVar2 < ((Unkstruct_8011D030 *)param_1)->unk24.w.unk28.s + 1);
         }
     }
 }
@@ -2805,7 +2805,7 @@ void func_8016C998(s32 param_1)
         ((Unkstruct_8011D030 *)param_1)->unk2.s = 6;
     }
     func_8016CBC0();
-    if (((Unkstruct_8011D030 *)param_1)->unk28.s != *(s16 *)(((Unkstruct_8011D030 *)param_1)->unk30.val.s + 0x36)) {
+    if (((Unkstruct_8011D030 *)param_1)->unk24.w.unk28.s != *(s16 *)(((Unkstruct_8011D030 *)param_1)->unk30.val.s + 0x36)) {
         return;
     }
     if ((D_80126B9C & 0x20) == 0) {
@@ -2831,7 +2831,7 @@ void func_8016C998(s32 param_1)
         }
         D_8018F5F0[i].f0 = 1;
         r->unk38.mat = *(MATRIX *)(param_1 + 0x38);
-        r->unk2A.s = i;
+        r->unk24.w.unk2A.s = i;
         r->unk4.i.hi.s = ((Unkstruct_8011D030 *)param_1)->unk4.i.hi.s;
         r->unk8.i.hi.s = ((Unkstruct_8011D030 *)param_1)->unk8.i.hi.s;
         r->unkC.i.hi.s = ((Unkstruct_8011D030 *)param_1)->unkC.i.hi.s;
@@ -3003,7 +3003,7 @@ short func_8016CF04(s32 param_1, s32 param_2) {
     extern Blk_8016CF04_8016CF04 D_8018F5F0[];
 
 
-    Blk_8016CF04_8016CF04 *p = &D_8018F5F0[((Unkstruct_8011D030 *)param_1)->unk2A.s];
+    Blk_8016CF04_8016CF04 *p = &D_8018F5F0[((Unkstruct_8011D030 *)param_1)->unk24.w.unk2A.s];
     u16 rot[4];
     u16 out[4];
     s32 mtx[8];
@@ -3110,7 +3110,7 @@ void func_8016D1D8(int param_1) {
             *(short *)(iVar5 + 0x1a) = 0x1400;
             *(u32 *)(iVar5 + 4) |= 0x50000000;
             pp = ((Unkstruct_8011D030 *)param_1)->unk30.val.s;
-            ((Unkstruct_8011D030 *)param_1)->unk28.u = *(u16 *)(pp + 0x36);
+            ((Unkstruct_8011D030 *)param_1)->unk24.w.unk28.u = *(u16 *)(pp + 0x36);
             *(u16 *)(param_1 + 0x12) = *(u16 *)(pp + 6);
             *(short *)(param_1 + 0x16) = *(u16 *)(pp + 0xa) - 0x28;
             uVar1 = *(u16 *)(pp + 0xe);

@@ -56,12 +56,12 @@ s32 func_80134C20(s32 arg0, S0_801347A0 *arg1, s32 arg2, s32 *arg3) {
         }
     }
     if (c & 1) {
-        if (!(arg1->f0 & 0x300)) {
+        if (!(arg1->f0.u & 0x300)) {
             goto block_14;
         }
         return 0;
     }
-    temp_a1 = arg1->f0;
+    temp_a1 = arg1->f0.u;
     if (!(temp_a1 & 0x200)) {
         goto block_14;
     }

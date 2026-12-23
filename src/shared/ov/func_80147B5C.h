@@ -15,7 +15,7 @@ void func_80147B5C(Unkstruct_80126B58 *arg0, VECTOR *arg1) {
         D_80127094 = arg1->vy;
     }
     if (arg0->unk44.s & 0x1000000) {
-        D_80127098 = arg0->unk2C;
+        D_80127098 = arg0->unk2C.val;
     } else {
         D_80127098 = arg1->vz;
     }

@@ -3207,7 +3207,7 @@ void func_8017D0F8(int param_1)
         i++;
     } while (i < 0x14);
 
-    if (((Unkstruct_8017D0F8 *)param_1)->unk2A.s != 0) {
+    if (((Unkstruct_8017D0F8 *)param_1)->unk24.w.unk2A.s != 0) {
         p = D_80189454;
         i = 0;
         do {

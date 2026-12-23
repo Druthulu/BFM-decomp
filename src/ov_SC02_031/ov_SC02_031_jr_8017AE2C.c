@@ -4168,7 +4168,7 @@ void func_8017D2F4(int param_1)
         i++;
     } while (i < 0x14);
 
-    if (((Unkstruct_8017D060 *)param_1)->unk2A.s != 0) {
+    if (((Unkstruct_8017D060 *)param_1)->unk24.w.unk2A.s != 0) {
         p = D_801887AC;
         i = 0;
         do {
@@ -4556,7 +4556,7 @@ void func_8017E124(int param_1) {
         *(s32 **)(iVar1 + 0x80) = &D_801888C8;
         ((Unkstruct_8001C9D0 *)iVar1)->head.unk4.u = ((Unkstruct_8001C9D0 *)iVar1)->head.unk4.u | 0x50000000;
         ((Unkstruct_8001C9D0 *)iVar1)->head.unk2C.u = ((Unkstruct_8001C9D0 *)iVar1)->head.unk2C.u | 0xb0;
-        ((Ent_80164930_80164930 *)param_1)->unk58 = (s32)&D_80188924[((Ent_80164930_80164930 *)param_1)->f50];
+        ((Ent_80164930_80164930 *)param_1)->unk58.w.unk58 = (s32)&D_80188924[((Ent_80164930_80164930 *)param_1)->f50.val];
         ((Unkstruct_8001C9D0 *)iVar1)->head.unk18.w.unk1C.u = 0;
         ((Unkstruct_8001C9D0 *)iVar1)->head.unk18.w.unk1A.u = 0;
         ((Unkstruct_8001C9D0 *)iVar1)->head.unk18.w.unk18.u = 0;

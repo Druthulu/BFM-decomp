@@ -3514,7 +3514,7 @@ void func_8017EE50(s32 a0) {
         func_8017F2A8((s32 *)a0);
         func_8017F2C4((s32 *)a0);
 
-        ((Unkstruct_80126B58 *)a0)->unk2C = 0;
+        ((Unkstruct_80126B58 *)a0)->unk2C.val = 0;
         ((Unkstruct_80126B58 *)a0)->unk30 = 0;
 
         guess_SetWaitTimer_2((s32 *)a0, 0x5A);
@@ -3549,14 +3549,14 @@ void func_8017EF0C(s32 param_1) {
     iVar3 = ((Unkstruct_80126B58 *)param_1)->unk20.val;
     func_8017F2C4((s32 *)param_1);
     if (((Unkstruct_80126B58 *)param_1)->unk30 == 0) {
-        puVar2 = D_80193F94[((Unkstruct_80126B58 *)param_1)->unk2C];
-        if (D_80193F94[((Unkstruct_80126B58 *)param_1)->unk2C] == 0) {
+        puVar2 = D_80193F94[((Unkstruct_80126B58 *)param_1)->unk2C.val];
+        if (D_80193F94[((Unkstruct_80126B58 *)param_1)->unk2C.val] == 0) {
             ((Unkstruct_80126B58 *)param_1)->unk30 = 0x20;
-            ((Unkstruct_80126B58 *)param_1)->unk2C = 0;
+            ((Unkstruct_80126B58 *)param_1)->unk2C.val = 0;
             puVar2 = D_80193F94[0];
         }
         guess_AllocRenderWorkRecord((s32)puVar2);
-        ((Unkstruct_80126B58 *)param_1)->unk2C = ((Unkstruct_80126B58 *)param_1)->unk2C + 1;
+        ((Unkstruct_80126B58 *)param_1)->unk2C.val = ((Unkstruct_80126B58 *)param_1)->unk2C.val + 1;
     } else {
         s32 iVar0 = ((Unkstruct_80126B58 *)param_1)->unk30 - 1;
         ((Unkstruct_80126B58 *)param_1)->unk30 = iVar0;
@@ -3685,7 +3685,7 @@ void func_8017F340(s32 param_1) {
         *(u16 *)(p + 0x18) = *(u16 *)(p + 0x1a) = *(u16 *)(p + 0x1c) = sc;
 
         vel = D_80193FF8;
-        rot = D_80193FC8[((Unkstruct_80126B58 *)param_1)->unk2C];
+        rot = D_80193FC8[((Unkstruct_80126B58 *)param_1)->unk2C.val];
 
         if (((Unkstruct_80126B58 *)param_1)->unk30 != 0) {
             /* LEVER: the compound `+=` is load-bearing. Spelled out as
@@ -11312,7 +11312,7 @@ void * func_80189A60(void)
     s32 v1;
     v1 = (s32)D_801EFF20;
     for (a0 = 0; a0 < 0x4; a0++, v1 += 0x40) {
-        if (((Poly12Obj *)v1)->unkB == 0) {
+        if (((Poly12Obj *)v1)->c2.cd == 0) {
             return (u8 *)v1;
         }
     }

@@ -36,18 +36,18 @@ void func_80175DA8(param_1)
         p->code.w = *(u32 *)src;
         src += 2;
         if (i < 2) {
-            p->x = *src++ + *(u16 *)(s + 0xC);
-            p->y = *src++ + *(u16 *)(s + 0xE);
+            p->xy.p.x = *src++ + *(u16 *)(s + 0xC);
+            p->xy.p.y = *src++ + *(u16 *)(s + 0xE);
         } else if (i == 2) {
-            p->x = *src++ + *(u16 *)(s + 0x10);
-            p->y = *src++ + *(u16 *)(s + 0x12);
+            p->xy.p.x = *src++ + *(u16 *)(s + 0x10);
+            p->xy.p.y = *src++ + *(u16 *)(s + 0x12);
         } else {
-            p->x = *src++ + *(u16 *)(s + 0x14);
-            p->y = *src++ + *(u16 *)(s + 0x16);
+            p->xy.p.x = *src++ + *(u16 *)(s + 0x14);
+            p->xy.p.y = *src++ + *(u16 *)(s + 0x16);
         }
         p->uv.w = *(u32 *)src;
         src += 2;
-        p->wh = *(u32 *)src;
+        p->wh.w = *(u32 *)src;
         src += 2;
         p++;
         i++;

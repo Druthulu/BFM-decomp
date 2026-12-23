@@ -2219,7 +2219,7 @@ s32 func_8015B950(s32 arg0)
         if (((u8)((s32 (*)(s32))func_80148AFC)(arg0)) == 0) {
             guess_ClearMoveVector(arg0);
         }
-        if ((CAST_WIDTH(s32, arg0, 0x24) | ((Unkstruct_80126B58 *)arg0)->unk2C) != 0) {
+        if ((CAST_WIDTH(s32, arg0, 0x24) | ((Unkstruct_80126B58 *)arg0)->unk2C.val) != 0) {
             guess_SetAnim(arg0, 0xF);
         } else {
             ((void (*)(s32, s32, s32))guess_SetAnimFromIndex)(arg0, 0xD, 6);
@@ -2240,8 +2240,8 @@ s32 func_8015B950(s32 arg0)
         ((void (*)(s32, s32))guess_SetState)(arg0, 1);
         ((void (*)(s32))func_8015A264)(arg0);
         t = -(((s32 (*)(s16 *, s16 *))func_80013294)(sp10, sp18) << 0x10);
-        if (t < ((Unkstruct_80126B58 *)arg0)->unk2C) {
-            ((Unkstruct_80126B58 *)arg0)->unk2C = t;
+        if (t < ((Unkstruct_80126B58 *)arg0)->unk2C.val) {
+            ((Unkstruct_80126B58 *)arg0)->unk2C.val = t;
         }
         return;
     }
@@ -2251,7 +2251,7 @@ s32 func_8015B950(s32 arg0)
         ((void (*)(s32))func_80159B70)(arg0);
         return;
     }
-    z = ((Unkstruct_80126B58 *)arg0)->unk2C;
+    z = ((Unkstruct_80126B58 *)arg0)->unk2C.val;
     if (guess_GetPlayerControlScript() != 0) {
         goto zero;
     }

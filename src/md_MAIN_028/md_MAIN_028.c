@@ -325,7 +325,7 @@ void func_800CB8A0(Unkstruct_8011D030 *a0) {
     s8 last;
     s16 i;
 
-    fld = a0->unk28.u;
+    fld = a0->unk24.w.unk28.u;
     vecA[2] = fld;
     vecA[1] = fld;
     vecA[0] = fld;
@@ -346,7 +346,7 @@ void func_800CB8A0(Unkstruct_8011D030 *a0) {
     ((Src_80016C28 *)info)->unk0.v0.v[2].vz = 0;
     ((Src_80016C28 *)info)->unk0.v0.v[0].vz = 0;
 
-    fld2 = a0->unk28.u;
+    fld2 = a0->unk24.w.unk28.u;
 
     ((Src_80016C28 *)info)->unk20.v0.unk24.v2.unk2 = 0;
     ((Src_80016C28 *)info)->unk20.v0.unk20.v1.unk2 = 0;
@@ -409,7 +409,7 @@ void func_800CBAD0(Unkstruct_8011D030 *a0) {
         goto L_inc;
     }
     if ((a0->unk1C.s)++ < 8) {
-        a0->unk28.u += 0x120;
+        a0->unk24.w.unk28.u += 0x120;
     } else {
         a0->unk1C.s = 0;
         a0->unk2.u = 4;
@@ -433,7 +433,7 @@ void func_800CBBA0(Unkstruct_8011D030 *a0) {
     s32 v0;
     a1 = a0->unk34.val;
     if ((a0->unk1C.s)++ < 10) {
-        a0->unk28.u += 0x120;
+        a0->unk24.w.unk28.u += 0x120;
     } else {
         n = a0->unk2.u;
         n += 1;
@@ -441,7 +441,7 @@ void func_800CBBA0(Unkstruct_8011D030 *a0) {
         m = ((Unkstruct_80126B58 *)a1)->unk18.i.hi;
         a0->unk30.val.s = 0x20;
         a0->unk1C.s = -0xC0;
-        a0->unk2A.u = 0x500;
+        a0->unk24.w.unk2A.u = 0x500;
         a0->unk2.u = n;
         a0->unk18.i.hi.u = (s16)m >> 1;
     }
@@ -458,24 +458,24 @@ void func_800CBC7C(Unkstruct_8011D030 *param_1) {
     s32 iVar2;
     s32 iVar3;
 
-    if (param_1->unk28.s > param_1->unk2A.s) {
+    if (param_1->unk24.w.unk28.s > param_1->unk24.w.unk2A.s) {
         iVar2 = param_1->unk1C.s;
         if (iVar2 <= 0) {
             goto LAB_800CBCFC;
         }
-        param_1->unk2A.u = (rand() & 0x180) + 0x500;
+        param_1->unk24.w.unk2A.u = (rand() & 0x180) + 0x500;
         iVar2 = -0xA0;
     } else {
         iVar2 = param_1->unk1C.s;
         if (iVar2 >= 0) {
             goto LAB_800CBCFC;
         }
-        param_1->unk2A.u = (rand() & 0x180) + 0x800;
+        param_1->unk24.w.unk2A.u = (rand() & 0x180) + 0x800;
         iVar2 = 0xA0;
     }
     param_1->unk1C.s = iVar2;
 LAB_800CBCFC:
-    param_1->unk28.u = param_1->unk28.u + param_1->unk1C.s;
+    param_1->unk24.w.unk28.u = param_1->unk24.w.unk28.u + param_1->unk1C.s;
     param_1->unk38.f.unk4C = param_1->unk38.f.unk4C + param_1->unk10.i.hi.s;
     param_1->unk38.f.unk50 -= 3;
     param_1->unk38.f.unk54 = param_1->unk38.f.unk54 + param_1->unk18.i.hi.s;
@@ -492,8 +492,8 @@ void func_800CBD78(Unkstruct_8011D030 *param_1) {
     extern void func_800CB8A0(Unkstruct_8011D030 *a0);
     s16 var;
 
-    var = param_1->unk28.u - 0x100;
-    param_1->unk28.u = var;
+    var = param_1->unk24.w.unk28.u - 0x100;
+    param_1->unk24.w.unk28.u = var;
     if (var > 0) {
         param_1->unk38.f.unk50 -= 3;
         func_800CB8A0(param_1);

@@ -2702,7 +2702,7 @@ s32 func_801347A0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
             return 0;
         }
     }
-    if ((((S0_801347A0 *)arg1)->f0 & 0x300) != 0) {
+    if ((((S0_801347A0 *)arg1)->f0.u & 0x300) != 0) {
         return 0;
     }
     D_8017EB98->vx = D_8017EB90->vx;
@@ -2834,12 +2834,12 @@ s32 func_80134C20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         }
     }
     if (c & 1) {
-        if (!(((S0_801347A0 *)arg1)->f0 & 0x300)) {
+        if (!(((S0_801347A0 *)arg1)->f0.u & 0x300)) {
             goto block_14;
         }
         return 0;
     }
-    temp_a1 = ((S0_801347A0 *)arg1)->f0;
+    temp_a1 = ((S0_801347A0 *)arg1)->f0.u;
     if (!(temp_a1 & 0x200)) {
         goto block_14;
     }

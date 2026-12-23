@@ -1872,7 +1872,7 @@ void func_801A2E90(s32 a0)
     s0 = a0;
     func_801A36F0((void *)s0);
     func_801A34C4(s0);
-    ((Unkstruct_801202A0 *)s0)->blkDC.f.extC.kSC07_004_801A2D78.unkE6 = -1;
+    ((Unkstruct_801202A0 *)s0)->blkDC.f.extC.kSC07_004_801A2D78.unkE6.s = -1;
     v0 = ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u & 0xFFFE;
     v1 = D_8019FF8A | 0x208;
     ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u = v0;
@@ -1985,7 +1985,7 @@ void func_801A3114(s32 *a0)
     ((Unkstruct_801202A0 *)s0)->unk5C.h.unk5C.u = v0 & 0xDFFE;
     func_801A36F0((void *)s0);
     func_8012AD44(s0, 12);
-    if (((Unkstruct_801202A0 *)s0)->blkDC.f.extC.kSC07_004_801A2D78.unkE6 < 0) {
+    if (((Unkstruct_801202A0 *)s0)->blkDC.f.extC.kSC07_004_801A2D78.unkE6.s < 0) {
         ((Unkstruct_801202A0 *)s0)->unk34.u = 2;
         func_8012A860((void *)s0, (int)&D_801EF9A8);
     }
@@ -5005,20 +5005,20 @@ void func_801A788C(Unkstruct_8011DB30 *a0) {
         func_801A7C34(a0);
         break;
     case 2:
-        a0->unk24 = (s32)&D_801F88F8;
+        a0->unk24.val = (s32)&D_801F88F8;
         func_801A7D34(a0);
         break;
     case 3:
-        a0->unk24 = (s32)&D_801F8938;
+        a0->unk24.val = (s32)&D_801F8938;
         func_801A7D34(a0);
         break;
     case 4:
-        a0->unk24 = (s32)&D_801F88F8;
+        a0->unk24.val = (s32)&D_801F88F8;
         a0->unk30.val.s = 0x404;
         func_801A7F84(a0);
         break;
     case 5:
-        a0->unk24 = (s32)&D_801F8938;
+        a0->unk24.val = (s32)&D_801F8938;
         a0->unk30.val.s = 0x40004;
         func_801A7F84(a0);
         break;
@@ -5189,7 +5189,7 @@ void func_801A7D34(Unkstruct_8011DB30 *a0) {
     Unkstruct_800B5BD8 *v1;
     s32 t;
 
-    s1 = a0->unk24;
+    s1 = a0->unk24.val;
     guess_BuildCircle12Points((void *)s1, 0x80);
     CAST_WIDTH(Blk4_801A7358, s1, 0x0) = CAST_WIDTH(Blk4_801A7358, (u8 *)a0, 0x30);
     *(Blk4_801A7358 *)(s1 + 0x4) = D_801A01E8;
@@ -5294,7 +5294,7 @@ void func_801A7F84(Unkstruct_8011DB30 *a0) {
     Unkstruct_800B5BD8 *t;
     s32 buf;
 
-    buf = a0->unk24;
+    buf = a0->unk24.val;
     guess_BuildCircle12Points((void *)buf, 0x80);
     CAST_WIDTH(Blk4_801A7358, buf, 0x0) = D_801A01E8;
     *(Blk4_801A7358 *)(buf + 0x4) = D_801A01E8;

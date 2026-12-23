@@ -20,7 +20,7 @@ void func_8017C814(Unkstruct_80126B58 *a0) {
         *(u16 *)((s32)a2 + 0x1A) = 0x1000;
         *(u16 *)((s32)a2 + 0x18) = 0x1000;
         guess_SetWaitTimer_2((s32 *)a0, 0);
-        func_8017D5F8(a0, a0->unk2C, 0);
+        func_8017D5F8(a0, a0->unk2C.val, 0);
         guess_SetWaitTimer_2((s32 *)a0, 0);
         a0->unk2.u = a0->unk2.u + 1;
     }

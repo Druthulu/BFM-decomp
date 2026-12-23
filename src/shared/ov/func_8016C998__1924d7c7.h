@@ -40,7 +40,7 @@ void func_8016C998(s32 param_1)
         }
         D_8018EE98[i].f0 = 1;
         r->unk38.mat = *(MATRIX *)(param_1 + 0x38);
-        r->unk2A.s = i;
+        r->unk24.w.unk2A.s = i;
         r->unk4.i.hi.s = *(s16 *)(param_1 + 6);
         r->unk8.i.hi.s = *(s16 *)(param_1 + 0xa);
         r->unkC.i.hi.s = *(s16 *)(param_1 + 0xe);

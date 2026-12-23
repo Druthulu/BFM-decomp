@@ -3427,8 +3427,8 @@ void func_8017C004(s32 arg0) {
                         ((Unkstruct_800B5BD8 *)p)->head.unk8.w.unkA.s = -0xC;
                         ((Unkstruct_800B5BD8 *)p)->head.unk2C.s = 1;
                         ((Unkstruct_800B5BD8 *)p)->head.unk24.b.unk27.u = 0xB6;
-                        ((Unkstruct_8011D030 *)arg0)->unk2A.s = 0;
-                        ((Unkstruct_8011D030 *)arg0)->unk28.s = 0;
+                        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk2A.s = 0;
+                        ((Unkstruct_8011D030 *)arg0)->unk24.w.unk28.s = 0;
                         D_801AD2C8 = 0;
                         D_801AD2C4[0] = 0;
                         D_801AD2C0 = 0;
@@ -3509,7 +3509,7 @@ void func_8017C234(s32 arg0) {
     CAST_ALIAS(u16, arg0, 0x28) = r;
     m = guess_g_FrameCounter;
     (*(u16 *)D_801AD2C4) = r;
-    fld1 = ((Unkstruct_8011D030 *)arg0)->unk28.u;
+    fld1 = ((Unkstruct_8011D030 *)arg0)->unk24.w.unk28.u;
     D_80184922 = 0x61 - fld1;
     fld2 = CAST_ALIAS(u16, arg0, 0x28);
     D_80184992 = 0x61 - D_8019FF38_u;

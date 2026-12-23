@@ -2416,7 +2416,7 @@ void func_8015A2D8(s32 param_1)
     if ((*(unsigned int *)(param_1 + 0x44) & 0x200) != 0) {
         guess_SetAnim(param_1, 10);
         guess_SetTexAnim(param_1, 0x1c);
-        ((Unkstruct_80126B58 *)param_1)->unk2C = 0xfffc0000;
+        ((Unkstruct_80126B58 *)param_1)->unk2C.val = 0xfffc0000;
         goto LAB_8015a38c;
     }
     bVar1 = *(unsigned char *)(param_1 + 0xa9);

@@ -3639,10 +3639,10 @@ void func_8017E778(s32 arg0) {
             v0 = *(s16 *)&guess_g_PlayerPosX;
             if (v0 < v1) {
                 v0 = 1;
-                v1 = ((Unkstruct_80126B58 *)s0)->unk78;
+                v1 = ((Unkstruct_80126B58 *)s0)->unk78.val;
                 ((Unkstruct_80126B58 *)s0)->unk2.u = v0;
                 v0 = *(u16 *)(v1 + 0x2);
-                v1 = ((Unkstruct_80126B58 *)s0)->unk78;
+                v1 = ((Unkstruct_80126B58 *)s0)->unk78.val;
                 CAST_WIDTH(s16, s0, 0x5C) = v0;
                 v0 = *(u16 *)(v1 + 0x0);
                 *(s16 *)(s0 + 0x76) = v0;

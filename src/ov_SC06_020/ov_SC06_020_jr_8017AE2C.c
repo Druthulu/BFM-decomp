@@ -3400,8 +3400,8 @@ void func_8017C120(s32 param_1) {
     s32 val2;
 
     node = ((Unkstruct_80126B58 *)param_1)->unk20.val;
-    ((Unkstruct_80126B58 *)param_1)->unk2C += 0xE3;
-    val = rsin(((Unkstruct_80126B58 *)param_1)->unk2C);
+    ((Unkstruct_80126B58 *)param_1)->unk2C.val += 0xE3;
+    val = rsin(((Unkstruct_80126B58 *)param_1)->unk2C.val);
     p = &D_80188A7C;
     if (val < 0) {
         val += 0xFF;

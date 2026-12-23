@@ -8,5 +8,5 @@ void SHARED_FN(Ent_80164930_80164930 *param_1) {
     param_1->unk4.val = tbl->unk4.val;
     param_1->unk8.val = tbl->unk8.val;
     param_1->unkC.val = tbl->unkC.val;
-    obj->unk10.w.unk12.u += ((Unkstruct_8017D598_3 *)param_1->unk58)->unk6;
+    obj->unk10.w.unk12.u += ((Unkstruct_8017D598_3 *)param_1->unk58.w.unk58)->unk6;
 }

@@ -2924,18 +2924,18 @@ void func_80175DA8(param_1)
         p->code.w = *(u32 *)src;
         src += 2;
         if (i < 2) {
-            p->x = *src++ + *(u16 *)(s + 0xC);
-            p->y = *src++ + *(u16 *)(s + 0xE);
+            p->xy.p.x = *src++ + *(u16 *)(s + 0xC);
+            p->xy.p.y = *src++ + *(u16 *)(s + 0xE);
         } else if (i == 2) {
-            p->x = *src++ + *(u16 *)(s + 0x10);
-            p->y = *src++ + ((Unkstruct_8011F7A8 *)s)->unk12;
+            p->xy.p.x = *src++ + *(u16 *)(s + 0x10);
+            p->xy.p.y = *src++ + ((Unkstruct_8011F7A8 *)s)->unk12;
         } else {
-            p->x = *src++ + ((Unkstruct_8011F7A8 *)s)->unk14;
-            p->y = *src++ + ((Unkstruct_8011F7A8 *)s)->unk16;
+            p->xy.p.x = *src++ + ((Unkstruct_8011F7A8 *)s)->unk14;
+            p->xy.p.y = *src++ + ((Unkstruct_8011F7A8 *)s)->unk16;
         }
         p->uv.w = *(u32 *)src;
         src += 2;
-        p->wh = *(u32 *)src;
+        p->wh.w = *(u32 *)src;
         src += 2;
         p++;
         i++;
@@ -3151,9 +3151,9 @@ void func_80176218(s32 param_1)
     }
     if (ne) {
         ((Unkstruct_8011F7A8 *)st)->unk48.hp_max.u  = sA;
-        ((Unkstruct_8011F7A8 *)st)->unk11C = 1;
+        ((Unkstruct_8011F7A8 *)st)->unkE0.hp_current.u = 1;
     } else {
-        ((Unkstruct_8011F7A8 *)st)->unk11C = 0;
+        ((Unkstruct_8011F7A8 *)st)->unkE0.hp_current.u = 0;
     }
 L328:
     func_80176FF4(*(s32 *)(((param_1 << 16) >> 14) + st + 0x18));
@@ -3359,11 +3359,11 @@ void func_80176734(s32 param_1)
     }
 
     /* ---- block B: 0x48 animation already running ---- */
-    if (((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk128 != 0) {
+    if (((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 != 0) {
         p = *(s32 *)(((pv << 16) >> 14) + st + 0x28);
-        *(u8 *)(p + 0xD) = D_80188ADC[((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk128];
-        if (((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk128 < 4) {
-            ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk128 = ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk128 + 1;
+        *(u8 *)(p + 0xD) = D_80188ADC[((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48];
+        if (((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 < 4) {
+            ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 = ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 + 1;
         } else {
             u8 c = ((Unkstruct_80078E78 *)cach)->unk48;
             s32 arg;
@@ -3379,36 +3379,36 @@ void func_80176734(s32 param_1)
             }
             guess_AllocRenderWorkRecord(arg);
         Lskip:
-            if (((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk128 == 5) {
-                if (((Unkstruct_80078E78 *)cach)->unk48 == 0) ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk128 = 0;
-                else ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk128 = ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk128 + 1;
-            } else if (((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk128 == 10) {
-                ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk128 = 0;
+            if (((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 == 5) {
+                if (((Unkstruct_80078E78 *)cach)->unk48 == 0) ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 = 0;
+                else ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 = ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 + 1;
+            } else if (((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 == 10) {
+                ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 = 0;
             } else {
-                ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk128 = ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk128 + 1;
+                ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 = ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 + 1;
             }
         }
     /* ---- block C: 0x48 changed -> start the animation ---- */
     } else if (((Unkstruct_80078E78 *)cach)->unk48 != ((Unkstruct_80078E78 *)cur)->unk48) {
         u8 k;                                /* gives the `andi $v1,$v1,0xFF` index mask */
         if (((Unkstruct_80078E78 *)cach)->unk48 == 0 && ((Unkstruct_80078E78 *)cur)->unk48 != 0)
-            ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk128 = 5;
+            ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 = 5;
         else
-            ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk128 = 0;
+            ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 = 0;
         ((Unkstruct_80078E78 *)cach)->unk48 = ((Unkstruct_80078E78 *)cur)->unk48;
         p = *(s32 *)(((pv << 16) >> 14) + st + 0x28);
-        k = ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk128;
-        ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk128 = k + 1;
+        k = ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48;
+        ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk48 = k + 1;
         *(u8 *)(p + 0xD) = D_80188ADC[k];
     }
 
     /* ---- block D: field 0x2E (equality-first: the ne-arm must be out of line) ---- */
     if (*(s16 *)(cach + 0x2E) == *(s16 *)(cur + 0x2E)) {
-        if (((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk10E == 0) goto L9C0;
-        ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk10E = 0;
+        if (((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk2C.v2.unk2E == 0) goto L9C0;
+        ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk2C.v2.unk2E = 0;
     } else {
         *(s16 *)(cach + 0x2E) = *(s16 *)(cur + 0x2E);
-        ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk10E = 1;
+        ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk2C.v2.unk2E = 1;
     }
     {
         s32 pp = *(s32 *)(((pv << 16) >> 14) + st + 0x28);
@@ -3466,7 +3466,7 @@ L9C0:
     /* ---- block H: amp != 0 short-circuit ---- */
     {
         if (amp != 0) {
-            ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk127 = 1;
+            ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk47 = 1;
             ((Unkstruct_80078E78 *)cach)->unk4B = ((Unkstruct_80078E78 *)cur)->unk48 | 0xF0;
             ((Unkstruct_80078E78 *)cach)->unk47 = ((s32)D_80126D20 << 7) / amp;
             goto Ltail;
@@ -3497,7 +3497,7 @@ L9C0:
     /* ---- block J/K: slew cach[0x47] toward tgt when anything changed.  The inner test re-reads
        chg after the flag load (cse cannot see through the label), jump threading sends the outer
        `chg != 0` past it. ---- */
-    if (amp != 0 || chg != 0 || ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk127 != 0) {
+    if (amp != 0 || chg != 0 || ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk47 != 0) {
         if (amp != 0 || chg != 0) {
             u32 c = ((Unkstruct_80078E78 *)cach)->unk47;
             s32 sv = (s16)tgt;
@@ -3514,9 +3514,9 @@ L9C0:
                     ((Unkstruct_80078E78 *)cach)->unk47 = tgt;
                 }
             }
-            ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk127 = 1;
+            ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk47 = 1;
         } else {
-            ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unk127 = 0;
+            ((Unkstruct_8011F7A8 *)((s32)flag - 0xE0))->unkE0.unk47 = 0;
         }
     }
 Ltail:

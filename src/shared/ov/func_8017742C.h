@@ -46,13 +46,13 @@ u32 *func_8017742C(u32 *param_1, s32 param_2, s32 param_3) {
         a3->code.c.r0 = 0x10;
     }
     a3++;
-    t0->x = t1;
+    t0->xy.p.x = t1;
     uVar2 = (u32)base[0x47];
     t0->uv.tile.w = 8;
     sVar1 = (s16)((s32)(uVar2 * 3) >> 3);
     {
         s32 d = param_3 + 0x48;
-        t0->y = d - sVar1;
+        t0->xy.p.y = d - sVar1;
     }
     t0->uv.tile.h = sVar1;
     a3->tag = (u32)(a3 - 1) & 0xffffff | 0x3000000;
@@ -67,7 +67,7 @@ u32 *func_8017742C(u32 *param_1, s32 param_2, s32 param_3) {
     }
     t0->uv.tile.w = 8;
     t0->uv.tile.h = 0x48;
-    t0->x = t1;
-    t0->y = param_3;
+    t0->xy.p.x = t1;
+    t0->xy.p.y = param_3;
     return (u32 *)(a3 + 1);
 }

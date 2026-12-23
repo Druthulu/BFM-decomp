@@ -16,15 +16,15 @@ s32 func_80150170(Unkstruct_80126B58 *e) {
         if (a[1] < b[1]) {
             *(s16 *)(((s32)e) + 0x78) = a[0];
             *(s16 *)(((s32)e) + 0x7a) = a[1];
-            e->unk7C = a[2];
+            e->unk7C.u = a[2];
             __builtin_memcpy((void *)(((s32)e) + 0x80), out, 8);
         } else {
             *(s16 *)(((s32)e) + 0x78) = b[0];
             *(s16 *)(((s32)e) + 0x7a) = b[1];
-            e->unk7C = b[2];
+            e->unk7C.u = b[2];
             __builtin_memcpy((void *)(((s32)e) + 0x80), &guess_g_BoxHitNormalX, 8);
         }
-        e->unk7E &= 0xfffe;
+        e->unk7E.u &= 0xfffe;
         return 1;
     }
     {
@@ -35,8 +35,8 @@ s32 func_80150170(Unkstruct_80126B58 *e) {
         *(s16 *)(((s32)e) + 0x7a) = c;
         *(s16 *)(((s32)e) + 0x78) = t;
         t = (u16)a[2];
-        e->unk7C = t;
-        e->unk7E |= 1;
+        e->unk7C.u = t;
+        e->unk7E.u |= 1;
     }
     return 0;
 }

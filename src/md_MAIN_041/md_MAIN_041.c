@@ -159,7 +159,7 @@ void func_800CB118(s32 a0) {
     ret = func_801638A0((u8 *) a0, (s32) sp20);
     if (ret == 0) {
     } else if ((m = ret & 0x8000) != 0) {
-        ((Unkstruct_80126B58 *)a0)->unk2C = 0;
+        ((Unkstruct_80126B58 *)a0)->unk2C.val = 0;
         CAST_WIDTH(s32, a0, 0x24) = 0;
     } else {
         guess_SetWaitTimer_2((s32 *) a0, 0x20);

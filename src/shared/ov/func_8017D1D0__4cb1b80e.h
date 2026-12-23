@@ -7,7 +7,7 @@ void func_8017D1D0(Ent_8017BFE0_8017D1D0 *param_1)
     t = param_1->unk1C.s;
     param_1->unk1C.s = t + 1;
     if (t < 0x20) {
-        param_1->unk2A.u = param_1->unk2A.u - 0x10;
+        param_1->unk24.w.unk2A.u = param_1->unk24.w.unk2A.u - 0x10;
     } else {
         if (param_1->unk30.val.s == 0) {
             guess_PlaySoundUnlessSkipped(param_1->unk2C.i.lo.u);

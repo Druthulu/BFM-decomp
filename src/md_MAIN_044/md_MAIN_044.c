@@ -617,7 +617,7 @@ void func_800CDA80(int param_1)
     Poly12Obj *base;
     s32 r;
 
-    base = &D_800CEBF4[((Unkstruct_80126B58 *)param_1)->unk2C];
+    base = &D_800CEBF4[((Unkstruct_80126B58 *)param_1)->unk2C.val];
     ptr = func_800D2294(param_1, base);
     ((Unkstruct_80126B58 *)param_1)->unk20.m = ptr;
     if (ptr != 0) {
@@ -641,7 +641,7 @@ void func_800CDB4C(Unkstruct_80126B58 *param_1)
     extern Poly12Obj D_800CEBF4[];
     unsigned char *base;
 
-    base = (unsigned char *)((unsigned char *)D_800CEBF4) + param_1->unk2C * 0x40;
+    base = (unsigned char *)((unsigned char *)D_800CEBF4) + param_1->unk2C.val * 0x40;
     base[2] = base[2] - 8;
     if (guess_TickWaitTimer_2(param_1) != 0) {
         guess_FreeSmallObject((void *)param_1);

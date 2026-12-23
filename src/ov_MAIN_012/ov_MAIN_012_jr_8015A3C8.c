@@ -2293,7 +2293,7 @@ s32 arg0;
         return;
     }
     if (((s32 (*)(s32))guess_IsDirectionHeld)(arg0) == 0) {
-        sv = ((Unkstruct_80126B58 *)arg0)->unk2C;
+        sv = ((Unkstruct_80126B58 *)arg0)->unk2C.val;
         D_80180A1C[((Unkstruct_80126B58 *)arg0)->unk0]((void *)arg0);
         guess_SpawnSmallObjectType2(arg0, 1);
         ((void (*)(s32, s32))guess_SetState)(arg0, 0);
@@ -2318,28 +2318,28 @@ s32 arg0;
             guess_AddMoveVectorThenSetVelocity(arg0, 0, 0, grav);
             if (((Unkstruct_80126B58 *)arg0)->unk23C == 0) {
                 if (((s32 (*)(s32))guess_GetPadHeld)(arg0) & 4) {
-                    if (((Unkstruct_80126B58 *)arg0)->unk2C < -0x40000) {
-                        ((Unkstruct_80126B58 *)arg0)->unk2C = -0x40000;
+                    if (((Unkstruct_80126B58 *)arg0)->unk2C.val < -0x40000) {
+                        ((Unkstruct_80126B58 *)arg0)->unk2C.val = -0x40000;
                     }
                 } else if (func_8016F1C4() == 0) {
                     if ((*(s16 *)(p + 0x26) < 0x20) || (*(s16 *)(p + 0x2E) < 0x20)) {
-                        if (((Unkstruct_80126B58 *)arg0)->unk2C < -0x40000) {
-                            ((Unkstruct_80126B58 *)arg0)->unk2C = -0x40000;
+                        if (((Unkstruct_80126B58 *)arg0)->unk2C.val < -0x40000) {
+                            ((Unkstruct_80126B58 *)arg0)->unk2C.val = -0x40000;
                         }
                     } else if ((*(s16 *)(p + 0x26) < 0x40) || (*(s16 *)(p + 0x2E) < 0x30)) {
-                        if (((Unkstruct_80126B58 *)arg0)->unk2C < -0x80000) {
-                            ((Unkstruct_80126B58 *)arg0)->unk2C = -0x80000;
+                        if (((Unkstruct_80126B58 *)arg0)->unk2C.val < -0x80000) {
+                            ((Unkstruct_80126B58 *)arg0)->unk2C.val = -0x80000;
                         }
                     }
                 }
-                if (((Unkstruct_80126B58 *)arg0)->unk2C < min) {
-                    ((Unkstruct_80126B58 *)arg0)->unk2C = min;
+                if (((Unkstruct_80126B58 *)arg0)->unk2C.val < min) {
+                    ((Unkstruct_80126B58 *)arg0)->unk2C.val = min;
                 }
-                if (((Unkstruct_80126B58 *)arg0)->unk2C >= hi) {
-                    ((Unkstruct_80126B58 *)arg0)->unk2C = hi;
+                if (((Unkstruct_80126B58 *)arg0)->unk2C.val >= hi) {
+                    ((Unkstruct_80126B58 *)arg0)->unk2C.val = hi;
                 }
                 lo1 = -0x94000;
-                t = ((Unkstruct_80126B58 *)arg0)->unk2C;
+                t = ((Unkstruct_80126B58 *)arg0)->unk2C.val;
                 if (t < lo1) {
                     guess_SetAnim(arg0, 8);
                 } else if (t < -0x70000) {
@@ -2351,29 +2351,29 @@ s32 arg0;
             break;
         case 0x53:
         case 0x73:
-            ((Unkstruct_80126B58 *)arg0)->unk2C = (min * (((s32 (*)(s32))func_80148824)(arg0) & 0xFF)) / 127;
+            ((Unkstruct_80126B58 *)arg0)->unk2C.val = (min * (((s32 (*)(s32))func_80148824)(arg0) & 0xFF)) / 127;
             if (func_8016F1C4() == 0) {
                 if ((*(s16 *)(p + 0x26) < 0x40) || (*(s16 *)(p + 0x2E) < 0x30)) {
-                    if (((Unkstruct_80126B58 *)arg0)->unk2C < -0x80000) {
-                        ((Unkstruct_80126B58 *)arg0)->unk2C = -0x80000;
+                    if (((Unkstruct_80126B58 *)arg0)->unk2C.val < -0x80000) {
+                        ((Unkstruct_80126B58 *)arg0)->unk2C.val = -0x80000;
                     }
                 }
                 if ((*(s16 *)(p + 0x26) < 0x20) || (*(s16 *)(p + 0x2E) < 0x20)) {
-                    if (((Unkstruct_80126B58 *)arg0)->unk2C < -0x40000) {
-                        ((Unkstruct_80126B58 *)arg0)->unk2C = -0x40000;
+                    if (((Unkstruct_80126B58 *)arg0)->unk2C.val < -0x40000) {
+                        ((Unkstruct_80126B58 *)arg0)->unk2C.val = -0x40000;
                     }
                 }
             }
-            if (((Unkstruct_80126B58 *)arg0)->unk2C < min) {
-                ((Unkstruct_80126B58 *)arg0)->unk2C = min;
+            if (((Unkstruct_80126B58 *)arg0)->unk2C.val < min) {
+                ((Unkstruct_80126B58 *)arg0)->unk2C.val = min;
             }
-            if (((Unkstruct_80126B58 *)arg0)->unk2C >= hi) {
-                ((Unkstruct_80126B58 *)arg0)->unk2C = hi;
+            if (((Unkstruct_80126B58 *)arg0)->unk2C.val >= hi) {
+                ((Unkstruct_80126B58 *)arg0)->unk2C.val = hi;
             }
             guess_SetVelocityFromMoveVector(arg0);
             if (((Unkstruct_80126B58 *)arg0)->unk23C == 0) {
                 lo2 = -0x94000;
-                t = ((Unkstruct_80126B58 *)arg0)->unk2C;
+                t = ((Unkstruct_80126B58 *)arg0)->unk2C.val;
                 if (t < lo2) {
                     guess_SetAnim(arg0, 8);
                 } else if (t < -0x70000) {
@@ -2387,7 +2387,7 @@ s32 arg0;
     }
 
     ((void (*)(s32))guess_ApplyVelocity)(arg0);
-    if ((min >= ((Unkstruct_80126B58 *)arg0)->unk2C) && !(guess_g_FrameCounter & 7)) {
+    if ((min >= ((Unkstruct_80126B58 *)arg0)->unk2C.val) && !(guess_g_FrameCounter & 7)) {
         guess_SpawnSmallObjectType2(arg0, 2);
     }
     if (((s32 (*)(s32))func_8014D738)(arg0) != 0) {
@@ -2665,8 +2665,8 @@ s32 arg0;
         if ((u8)((s32 (*)(s32))func_80148AFC)(arg0)) {
             (guess_g_CameraRelativeYaw) = guess_GetCameraRelativeYaw(arg0);
             ((void (*)(s32, s32))guess_SetWaitTimer_2)(arg0, 4);
-            if (((Unkstruct_80126B58 *)arg0)->unk2C > -0x80000) {
-                ((Unkstruct_80126B58 *)arg0)->unk2C = -0x80000;
+            if (((Unkstruct_80126B58 *)arg0)->unk2C.val > -0x80000) {
+                ((Unkstruct_80126B58 *)arg0)->unk2C.val = -0x80000;
                 func_80147A30(arg0, -0x10000, 0xBA000);
             } else {
                 func_80147A30(arg0, -0x1000, 0xBA000);
@@ -2996,7 +2996,7 @@ s32 func_8015B950(s32 arg0)
         if (((u8)((s32 (*)(s32))func_80148AFC)(arg0)) == 0) {
             guess_ClearMoveVector(arg0);
         }
-        if ((CAST_WIDTH(s32, arg0, 0x24) | ((Unkstruct_80126B58 *)arg0)->unk2C) != 0) {
+        if ((CAST_WIDTH(s32, arg0, 0x24) | ((Unkstruct_80126B58 *)arg0)->unk2C.val) != 0) {
             guess_SetAnim(arg0, 0xF);
         } else {
             ((void (*)(s32, s32, s32))guess_SetAnimFromIndex)(arg0, 0xD, 6);
@@ -3017,8 +3017,8 @@ s32 func_8015B950(s32 arg0)
         ((void (*)(s32, s32))guess_SetState)(arg0, 1);
         ((void (*)(s32))func_8015A264)(arg0);
         t = -(((s32 (*)(s16 *, s16 *))func_80013294)(sp10, sp18) << 0x10);
-        if (t < ((Unkstruct_80126B58 *)arg0)->unk2C) {
-            ((Unkstruct_80126B58 *)arg0)->unk2C = t;
+        if (t < ((Unkstruct_80126B58 *)arg0)->unk2C.val) {
+            ((Unkstruct_80126B58 *)arg0)->unk2C.val = t;
         }
         return;
     }
@@ -3028,7 +3028,7 @@ s32 func_8015B950(s32 arg0)
         ((void (*)(s32))func_80159B70)(arg0);
         return;
     }
-    z = ((Unkstruct_80126B58 *)arg0)->unk2C;
+    z = ((Unkstruct_80126B58 *)arg0)->unk2C.val;
     if (guess_GetPlayerControlScript() != 0) {
         goto zero;
     }
@@ -5423,10 +5423,10 @@ void func_80161124(void *a0)
     ((void (*)(void))guess_SaveGroundedPos)();
     guess_ClearStoodOnActor(a0);
     guess_ClearTiltVectors((s32 *)a0);
-    if (self->unk2C < (s32)0xFFF46000) {
-        self->unk2C = 0xFFF46000;
+    if (self->unk2C.val < (s32)0xFFF46000) {
+        self->unk2C.val = 0xFFF46000;
     }
-    if ((self->unk24.val | self->unk2C) != 0) {
+    if ((self->unk24.val | self->unk2C.val) != 0) {
         guess_SetAnim((s32)self, 0xF);
     } else {
         guess_SetAnim((s32)self, 0xD);
@@ -6122,7 +6122,7 @@ void func_80162870(s32 param_1) {
     extern s32 D_800B5CBC;
     extern u8 D_800B5CDF;
     extern s32 D_800B5CEC;
-    ((Unkstruct_80162870_2 *)param_1)->unk8 = (s32)&D_800B5CB8;
+    ((Unkstruct_80162870_2 *)param_1)->unk8.val = (s32)&D_800B5CB8;
     func_8001CB6C(&D_800B5CB8, (s32)&D_80180F18, 0x250, 0x1A0);
     D_800B5CEC = param_1 + 0xC;
     D_800B5CDF = 0x14;
@@ -6523,7 +6523,7 @@ void func_80164930(Ent_80164930_80164930 *param_1) {
     extern s16 D_80180F7E;
     extern u16 D_80180F80;
     Unkstruct_8001C9D0 *iVar3 = param_1->unk20.p;
-    if (param_1->f50 == 0) {
+    if (param_1->f50.val == 0) {
         short sVar1 = iVar3->head.unk18.w.unk1C.u + 0x100;
         short nv;
         CAST_ALIAS(short, (u8 *)iVar3, 0x1c) = sVar1;
@@ -6537,7 +6537,7 @@ void func_80164930(Ent_80164930_80164930 *param_1) {
             int i, lim;
             Ent_80164930 *p;
             for (i = 0, lim = 0x19, p = ((Ent_80164930 *)&D_8011F9D0); i < 0x14; i++) {
-                if (p->f0 == lim && p->f50 != 0) {
+                if (p->f0 == lim && p->f50.val != 0) {
                     ((void(*)(Ent_80164930 *))guess_ClearObjectAndSubObject)(p);
                 }
                 p++;
@@ -6691,8 +6691,8 @@ void func_80164EE0(Ent_80164930_80164930 *param_1)
     for (i = 7; i >= 0; i--) {
         D_801843A4[i].a = 0;
     }
-    param_1->unk2E = 0x4000;
-    param_1->unk2C = 0x4000;
+    param_1->unk24.h.unk2E = 0x4000;
+    param_1->unk24.h.unk2C = 0x4000;
     param_1->unk60.s = 0;
     param_1->unk62.s = 0;
     ((void (*)(void *))func_80165124)(param_1);
@@ -7890,10 +7890,10 @@ void func_801681FC(s32 param_1) {
     s32 iVar3;
     s32 a3;
 
-    ((Unkstruct_801681FC_2 *)param_1)->unk28.s = guess_TestGameFlag(0x81) & 0xFF;
+    ((Unkstruct_801681FC_2 *)param_1)->unk24.w.unk28.s = guess_TestGameFlag(0x81) & 0xFF;
     ((Unkstruct_801681FC_2 *)param_1)->unk30.val.s = D_80181314[((Unkstruct_801681FC_2 *)param_1)->unk2C.val.s];
     iVar3 = (((Unkstruct_801681FC_2 *)param_1)->unk2C.val.s << 0x11) >> 0x10;
-    ((Unkstruct_801681FC_2 *)param_1)->unk2A.s = D_801812E4[iVar3];
+    ((Unkstruct_801681FC_2 *)param_1)->unk24.w.unk2A.s = D_801812E4[iVar3];
     ((Unkstruct_801681FC_2 *)param_1)->unk1C.s = D_801812E5[iVar3];
     a3 = ((Unkstruct_801681FC_2 *)param_1)->unk2C.val.s & 1;
     ((Unkstruct_801681FC_2 *)param_1)->unk2C.val.s = a3;
@@ -7910,8 +7910,8 @@ void func_8016829C(s32 a0) {
     if ((((Unkstruct_80165FA4 *)*(s32 *)(a0 + 0x34))->unk44.s & 0x2) == 0) {
         ((void (*)(void))guess_FreeSmallObject)();
     } else {
-        s16 v0 = ((Unkstruct_8011D030 *)a0)->unk2A.u - 1;
-        ((Unkstruct_8011D030 *)a0)->unk2A.u = v0;
+        s16 v0 = ((Unkstruct_8011D030 *)a0)->unk24.w.unk2A.u - 1;
+        ((Unkstruct_8011D030 *)a0)->unk24.w.unk2A.u = v0;
         if (v0 == 0) {
             func_80166994(a0, 0, ((Unkstruct_8011D030 *)a0)->unk2C.i.lo.s, 0);
             ((Unkstruct_8011D030 *)a0)->unk2.u = ((Unkstruct_8011D030 *)a0)->unk2.u + 1;
@@ -7939,7 +7939,7 @@ void func_80168430(s32 param_1) {
 
     ((Unkstruct_80168430_2 *)param_1)->unk30.val.s = D_80181320[((Unkstruct_80168430_2 *)param_1)->unk2C.val.s];
     iVar1 = (((Unkstruct_80168430_2 *)param_1)->unk2C.val.s << 0x11) >> 0x10;
-    ((Unkstruct_80168430_2 *)param_1)->unk2A.s = D_801812F8[iVar1];
+    ((Unkstruct_80168430_2 *)param_1)->unk24.w.unk2A.s = D_801812F8[iVar1];
     ((Unkstruct_80168430_2 *)param_1)->unk1C.s = D_801812F9[iVar1];
     func_80166F58(param_1, 5, 0x3B, 2);
     ((Unkstruct_80168430_2 *)param_1)->unk2.s = ((Unkstruct_80168430_2 *)param_1)->unk2.s + 1;
@@ -7953,8 +7953,8 @@ void func_801684B4(s32 a0) {
     if ((((Unkstruct_80165FA4 *)*(s32 *)(a0 + 0x34))->unk44.s & 0x2) == 0) {
         ((void (*)(void))guess_FreeSmallObject)();
     } else {
-        s16 v0 = ((Unkstruct_8011D030 *)a0)->unk2A.u - 1;
-        ((Unkstruct_8011D030 *)a0)->unk2A.u = v0;
+        s16 v0 = ((Unkstruct_8011D030 *)a0)->unk24.w.unk2A.u - 1;
+        ((Unkstruct_8011D030 *)a0)->unk24.w.unk2A.u = v0;
         if (v0 == 0) {
             func_80166994(a0, 0, 2, 0);
             ((Unkstruct_8011D030 *)a0)->unk2.u = ((Unkstruct_8011D030 *)a0)->unk2.u + 1;

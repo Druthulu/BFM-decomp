@@ -4420,7 +4420,7 @@ void func_8017DF10(int param_1)
         i++;
     } while (i < 0x14);
 
-    if (((Unkstruct_8017DF10 *)param_1)->unk2A.s != 0) {
+    if (((Unkstruct_8017DF10 *)param_1)->unk24.w.unk2A.s != 0) {
         p = D_801881E8;
         i = 0;
         do {
@@ -4952,7 +4952,7 @@ void func_8017F16C(s32 a0) {
         func_8017F5C4((s32 *)a0);
         func_8017F5E0((s32 *)a0);
 
-        ((Unkstruct_80126B58 *)a0)->unk2C = 0;
+        ((Unkstruct_80126B58 *)a0)->unk2C.val = 0;
         ((Unkstruct_80126B58 *)a0)->unk30 = 0;
 
         guess_SetWaitTimer_2((s32 *)a0, 0x5A);
@@ -4987,14 +4987,14 @@ void func_8017F228(s32 param_1) {
     iVar3 = ((Unkstruct_80126B58 *)param_1)->unk20.val;
     func_8017F5E0((s32 *)param_1);
     if (((Unkstruct_80126B58 *)param_1)->unk30 == 0) {
-        puVar2 = D_801883C0[((Unkstruct_80126B58 *)param_1)->unk2C];
-        if (D_801883C0[((Unkstruct_80126B58 *)param_1)->unk2C] == 0) {
+        puVar2 = D_801883C0[((Unkstruct_80126B58 *)param_1)->unk2C.val];
+        if (D_801883C0[((Unkstruct_80126B58 *)param_1)->unk2C.val] == 0) {
             ((Unkstruct_80126B58 *)param_1)->unk30 = 0x20;
-            ((Unkstruct_80126B58 *)param_1)->unk2C = 0;
+            ((Unkstruct_80126B58 *)param_1)->unk2C.val = 0;
             puVar2 = D_801883C0[0];
         }
         guess_AllocRenderWorkRecord((s32)puVar2);
-        ((Unkstruct_80126B58 *)param_1)->unk2C = ((Unkstruct_80126B58 *)param_1)->unk2C + 1;
+        ((Unkstruct_80126B58 *)param_1)->unk2C.val = ((Unkstruct_80126B58 *)param_1)->unk2C.val + 1;
     } else {
         s32 iVar0 = ((Unkstruct_80126B58 *)param_1)->unk30 - 1;
         ((Unkstruct_80126B58 *)param_1)->unk30 = iVar0;
@@ -5120,7 +5120,7 @@ void func_8017F65C(s32 param_1) {
         *(u16 *)(p + 0x18) = *(u16 *)(p + 0x1a) = *(u16 *)(p + 0x1c) = sc;
 
         vel = D_80188424;
-        rot = D_801883F4[((Unkstruct_80126B58 *)param_1)->unk2C];
+        rot = D_801883F4[((Unkstruct_80126B58 *)param_1)->unk2C.val];
 
         if (((Unkstruct_80126B58 *)param_1)->unk30 != 0) {
             /* LEVER: the compound `+=` is load-bearing. Spelled out as

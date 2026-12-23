@@ -3958,7 +3958,7 @@ void func_8017E22C(int param_1)
         i++;
     } while (i < 0x14);
 
-    if (((Unkstruct_8017E22C *)param_1)->unk2A.s != 0) {
+    if (((Unkstruct_8017E22C *)param_1)->unk24.w.unk2A.s != 0) {
         p = D_8018BFBC;
         i = 0;
         do {
@@ -4209,7 +4209,7 @@ void func_8017ECAC(s32 a0) {
         func_8017F104((s32 *)a0);
         func_8017F120((s32 *)a0);
 
-        ((Unkstruct_80126B58 *)a0)->unk2C = 0;
+        ((Unkstruct_80126B58 *)a0)->unk2C.val = 0;
         ((Unkstruct_80126B58 *)a0)->unk30 = 0;
 
         guess_SetWaitTimer_2((s32 *)a0, 0x5A);
@@ -4244,14 +4244,14 @@ void func_8017ED68(s32 param_1) {
     iVar3 = ((Unkstruct_80126B58 *)param_1)->unk20.val;
     func_8017F120((s32 *)param_1);
     if (((Unkstruct_80126B58 *)param_1)->unk30 == 0) {
-        puVar2 = D_8018C084[((Unkstruct_80126B58 *)param_1)->unk2C];
-        if (D_8018C084[((Unkstruct_80126B58 *)param_1)->unk2C] == 0) {
+        puVar2 = D_8018C084[((Unkstruct_80126B58 *)param_1)->unk2C.val];
+        if (D_8018C084[((Unkstruct_80126B58 *)param_1)->unk2C.val] == 0) {
             ((Unkstruct_80126B58 *)param_1)->unk30 = 0x20;
-            ((Unkstruct_80126B58 *)param_1)->unk2C = 0;
+            ((Unkstruct_80126B58 *)param_1)->unk2C.val = 0;
             puVar2 = D_8018C084[0];
         }
         guess_AllocRenderWorkRecord((s32)puVar2);
-        ((Unkstruct_80126B58 *)param_1)->unk2C = ((Unkstruct_80126B58 *)param_1)->unk2C + 1;
+        ((Unkstruct_80126B58 *)param_1)->unk2C.val = ((Unkstruct_80126B58 *)param_1)->unk2C.val + 1;
     } else {
         s32 iVar0 = ((Unkstruct_80126B58 *)param_1)->unk30 - 1;
         ((Unkstruct_80126B58 *)param_1)->unk30 = iVar0;
@@ -4379,7 +4379,7 @@ void func_8017F19C(s32 param_1) {
         *(u16 *)(p + 0x18) = *(u16 *)(p + 0x1a) = *(u16 *)(p + 0x1c) = sc;
 
         vel = D_8018C0E8;
-        rot = D_8018C0B8[((Unkstruct_80126B58 *)param_1)->unk2C];
+        rot = D_8018C0B8[((Unkstruct_80126B58 *)param_1)->unk2C.val];
 
         if (((Unkstruct_80126B58 *)param_1)->unk30 != 0) {
             /* LEVER: the compound `+=` is load-bearing. Spelled out as
@@ -5698,7 +5698,7 @@ void func_80180E88(s32 param_1) {
     s32 j;
 
     basep = D_80198D50[((Unkstruct_80126B58 *)param_1)->unk30];
-    CAST_WIDTH(s16, param_1, 0x10) = ((Unkstruct_80126B58 *)param_1)->unk2C;
+    CAST_WIDTH(s16, param_1, 0x10) = ((Unkstruct_80126B58 *)param_1)->unk2C.val;
     guess_CopyVec3HighHalves(param_1 + 4, buf);
     for (j = 0; j < 4; j++) {
         *(s16 *)&A = 0;

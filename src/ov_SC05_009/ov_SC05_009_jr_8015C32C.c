@@ -3233,8 +3233,8 @@ void func_80164EE0(int param_1)
     for (i = 7; i >= 0; i--) {
         D_80195A44[i].a = 0;
     }
-    ((Ent_80164930_80164930 *)param_1)->unk2E = 0x4000;
-    ((Ent_80164930_80164930 *)param_1)->unk2C = 0x4000;
+    ((Ent_80164930_80164930 *)param_1)->unk24.h.unk2E = 0x4000;
+    ((Ent_80164930_80164930 *)param_1)->unk24.h.unk2C = 0x4000;
     ((Ent_80164930_80164930 *)param_1)->unk60.s = 0;
     ((Ent_80164930_80164930 *)param_1)->unk62.s = 0;
     ((void (*)(int))func_80165124)(param_1);

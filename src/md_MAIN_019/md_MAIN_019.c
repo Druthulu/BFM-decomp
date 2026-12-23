@@ -265,7 +265,7 @@ void func_800CB4C8(void *arg0) {
     s32 i;
 
     s2 = s1->unk4C.val;
-    off = s1->f50 * 160;
+    off = s1->f50.val * 160;
     dst = (SVECTOR *)(((u8 *)D_800CC5B0) + off);
     guess_CopyVec3HighHalves((u8 *)s1 + 4, (s32 *)((u8 *)s1 + 0x10));
     for (i = 0; i < 20; i++) {
@@ -273,7 +273,7 @@ void func_800CB4C8(void *arg0) {
         dst += 1;
     }
     guess_TransformPosByObjMatrix(s2, (u8 *)s1 + 4);
-    t = s1->f50;
+    t = s1->f50.val;
     s1->unk60.u = 0;
     s1->unk64.u = t << 10;
 }

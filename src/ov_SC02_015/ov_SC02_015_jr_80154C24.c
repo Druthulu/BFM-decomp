@@ -1289,8 +1289,8 @@ void func_8015795C(int param_1)
 
     *(unsigned int *)(param_1 + 0x44) = *(unsigned int *)(param_1 + 0x44) | 2;
     ((int (*)(int, int))func_80147A10)(param_1, 0x400);
-    if (((Unkstruct_80126B58 *)param_1)->unk2C >= 0) {
-        ((Unkstruct_80126B58 *)param_1)->unk2C = 0;
+    if (((Unkstruct_80126B58 *)param_1)->unk2C.val >= 0) {
+        ((Unkstruct_80126B58 *)param_1)->unk2C.val = 0;
     }
     guess_SetVelocityFromMoveVector(param_1);
     ((void (*)(int))guess_ApplyVelocity)(param_1);

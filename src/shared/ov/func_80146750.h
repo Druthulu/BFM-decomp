@@ -31,7 +31,7 @@ unsigned short *func_80146750(unsigned short *a0)
             aD8011F9D0[a6].unk4.i.hi.u = *(unsigned short *)((char *)a0 + 0x2);
             aD8011F9D0[a6].unk8.i.hi.u = *(unsigned short *)((char *)a0 + 0x4);
             aD8011F9D0[a6].unkC.i.hi.u = *(unsigned short *)((char *)a0 + 0x6);
-            aD8011F9D0[a6].f50 = *(int *)((char *)a0 + 0xC);
+            aD8011F9D0[a6].f50.val = *(int *)((char *)a0 + 0xC);
             aD8011F9D0[a6].unk54 = *(int *)((char *)a0 + 0x10);
             return a7;
         }

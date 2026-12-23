@@ -3444,7 +3444,7 @@ void func_8017C218(int param_1)
         i++;
     } while (i < 0x14);
 
-    if (((Unkstruct_8011D030 *)param_1)->unk2A.s != 0) {
+    if (((Unkstruct_8011D030 *)param_1)->unk24.w.unk2A.s != 0) {
         p = D_80185E2C;
         i = 0;
         do {

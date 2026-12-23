@@ -245,9 +245,9 @@ void func_800CD0CC(s32 param_1)
 
     v1 = *(u16 **)(param_1 + 0x20);
     s1 = ((Ent_80164930_80164930 *)param_1)->unk4C.p;
-    *(u16 *)(v1 + 0x14) = D_800CD690[(((Ent_80164930_80164930 *)param_1)->unk1C & 7) * 2];
-    CAST_MISALIGNED(u16, v1, 0x15) = D_800CD692[(((Ent_80164930_80164930 *)param_1)->unk1C & 7) * 2];
-    (((Ent_80164930_80164930 *)param_1)->unk1C)++;
+    *(u16 *)(v1 + 0x14) = D_800CD690[(((Ent_80164930_80164930 *)param_1)->unk10.w.unk1C & 7) * 2];
+    CAST_MISALIGNED(u16, v1, 0x15) = D_800CD692[(((Ent_80164930_80164930 *)param_1)->unk10.w.unk1C & 7) * 2];
+    (((Ent_80164930_80164930 *)param_1)->unk10.w.unk1C)++;
     tmp = s1->unk1C8.s * 16 + 0x1000;
     CAST_MISALIGNED(u16, v1, 0xD) = tmp;
     *(u16 *)(v1 + 0xC) = tmp;

@@ -3191,7 +3191,7 @@ void func_8017EFA8(s32 param_1)
     if (((s32 (*)(s32, s32))guess_StepPairSequence)(iVar2, param_1 + 0x24) != 0) {
         ((void (*)(s32))guess_FreeSmallObject)(param_1);
     } else {
-        ((Unkstruct_800B5BD8 *)iVar2)->head.unk24.b.unk27.s = ((Unkstruct_8011D030 *)param_1)->unk28.b - 0x70;
+        ((Unkstruct_800B5BD8 *)iVar2)->head.unk24.b.unk27.s = ((Unkstruct_8011D030 *)param_1)->unk24.w.unk28.b - 0x70;
         ((Unkstruct_8011D030 *)param_1)->unk10.val = ((Unkstruct_8011D030 *)param_1)->unk10.val - 0x60000;
         ((Unkstruct_8011D030 *)param_1)->unk14.val = ((Unkstruct_8011D030 *)param_1)->unk14.val + ((Unkstruct_8011D030 *)param_1)->unk10.val;
         ((Unkstruct_8011D030 *)param_1)->unk8.val = ((Unkstruct_8011D030 *)param_1)->unk8.val + ((Unkstruct_8011D030 *)param_1)->unk14.val;

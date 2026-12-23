@@ -4966,7 +4966,7 @@ void func_8017E1B8(Ent_8017BFE0_8017E1B8 *param_1)
     t = param_1->unk1C.s;
     param_1->unk1C.s = t + 1;
     if (t < 0x20) {
-        param_1->unk2A.u = param_1->unk2A.u - 0x10;
+        param_1->unk24.w.unk2A.u = param_1->unk24.w.unk2A.u - 0x10;
     } else {
         if (param_1->unk30.val.s == 0) {
             guess_PlaySoundUnlessSkipped(param_1->unk2C.i.lo.u);
@@ -5145,7 +5145,7 @@ void func_8017E3F0(int param_1)
         i++;
     } while (i < 0x14);
 
-    if (((Unkstruct_8011D030 *)param_1)->unk2A.s != 0) {
+    if (((Unkstruct_8011D030 *)param_1)->unk24.w.unk2A.s != 0) {
         p = D_80188768;
         i = 0;
         do {
@@ -5229,7 +5229,7 @@ void func_8017E7E8(void *a0)
     sub = *(s32 **)((s32)a0 + 0x34);
     ((Unkstruct_8011D030 *)a0)->unk1C.s = t + 1;
     if (t < 0x20) {
-        ((Unkstruct_8011D030 *)a0)->unk2A.u = ((Unkstruct_8011D030 *)a0)->unk2A.u - 0x10;
+        ((Unkstruct_8011D030 *)a0)->unk24.w.unk2A.u = ((Unkstruct_8011D030 *)a0)->unk24.w.unk2A.u - 0x10;
     } else {
         guess_PlaySoundUnlessSkipped(((Unkstruct_8011D030 *)a0)->unk2C.i.lo.u);
         guess_ClearHideRequest221(sub);

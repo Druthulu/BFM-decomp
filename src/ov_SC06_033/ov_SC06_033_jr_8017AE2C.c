@@ -3404,8 +3404,8 @@ int param_1;
     u16 local[4];
 
     addr = ((Unkstruct_80126B58 *)param_1)->unk20.val;
-    tmp = ((Unkstruct_80126B58 *)param_1)->unk2C + 0xE3;
-    ((Unkstruct_80126B58 *)param_1)->unk2C = tmp;
+    tmp = ((Unkstruct_80126B58 *)param_1)->unk2C.val + 0xE3;
+    ((Unkstruct_80126B58 *)param_1)->unk2C.val = tmp;
     iVar1 = rsin(tmp);
     p = &D_80195254;
     if (iVar1 < 0) {

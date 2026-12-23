@@ -3,5 +3,5 @@
 void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3) {
     a0->unk24.val = a1;
     a0->unk28 = a2;
-    a0->unk2C = a3;
+    a0->unk2C.val = a3;
 }

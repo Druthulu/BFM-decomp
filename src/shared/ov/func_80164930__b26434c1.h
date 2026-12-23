@@ -16,7 +16,7 @@ void func_80164930(s32 param_1) {
             int i, lim;
             Ent_80164930_80164930 *p;
             for (i = 0, lim = 0x19, p = ((Ent_80164930_80164930 *)&D_8011F9D0); i < 0x14; i++) {
-                if (p->f0 == lim && p->f50 != 0) {
+                if (p->f0 == lim && p->f50.val != 0) {
                     ((void(*)(Ent_80164930_80164930 *))guess_ClearObjectAndSubObject)(p);
                 }
                 p++;

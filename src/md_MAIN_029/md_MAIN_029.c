@@ -125,21 +125,21 @@ void func_800CB0D0(Unkstruct_8011D030 *arg0) {
         case 0:
             r = rand();
             arg0->unk18.i.hi.s = r & 0xFFF;
-            arg0->unk2A.u = (r & 1) + 2;
+            arg0->unk24.w.unk2A.u = (r & 1) + 2;
             arg0->unk30.val.u = arg0->unk30.val.u + 1;
             break;
         case 1:
             if ((arg0->unk1C.s++ & 1) == 0) {
                 if (func_80146AB4(0x38, arg0, 0, 0, 0, arg0->unk10.i.hi.s,
-                                  arg0->unk18.i.hi.s | ((s16)arg0->unk28.u << 16)) == 0) {
-                    arg0->unk2A.u = 0;
+                                  arg0->unk18.i.hi.s | ((s16)arg0->unk24.w.unk28.u << 16)) == 0) {
+                    arg0->unk24.w.unk2A.u = 0;
                 }
-                arg0->unk28.u++;
-                if ((s16)arg0->unk28.u >= 3) {
-                    arg0->unk28.u = 0;
+                arg0->unk24.w.unk28.u++;
+                if ((s16)arg0->unk24.w.unk28.u >= 3) {
+                    arg0->unk24.w.unk28.u = 0;
                 }
-                arg0->unk2A.u--;
-                if ((s16)arg0->unk2A.u <= 0) {
+                arg0->unk24.w.unk2A.u--;
+                if ((s16)arg0->unk24.w.unk2A.u <= 0) {
                     arg0->unk1C.s = 0xE;
                     arg0->unk30.val.u = arg0->unk30.val.u + 1;
                 }

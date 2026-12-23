@@ -3958,7 +3958,7 @@ void func_8017E22C(int param_1)
         i++;
     } while (i < 0x14);
 
-    if (((Unkstruct_8017E22C *)param_1)->unk2A.s != 0) {
+    if (((Unkstruct_8017E22C *)param_1)->unk24.w.unk2A.s != 0) {
         p = D_8018B6C0;
         i = 0;
         do {
@@ -5279,7 +5279,7 @@ void func_801802A0(s32 param_1) {
     s32 j;
 
     basep = D_801999E4[((Unkstruct_80126B58 *)param_1)->unk30];
-    CAST_WIDTH(s16, param_1, 0x10) = ((Unkstruct_80126B58 *)param_1)->unk2C;
+    CAST_WIDTH(s16, param_1, 0x10) = ((Unkstruct_80126B58 *)param_1)->unk2C.val;
     guess_CopyVec3HighHalves(param_1 + 4, buf);
     for (j = 0; j < 4; j++) {
         *(s16 *)&A = 0;

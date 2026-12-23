@@ -3,7 +3,7 @@ void SHARED_FN(s32 a0) {
     guess_AddMoveVectorThenSetVelocity(a0, 0, 0, 0x20000);
     guess_ApplyVelocity((s32 *)a0);
     guess_SpawnSmallObjectType2(a0, 2);
-    if (((Unkstruct_80126B58 *)a0)->unk2C > 0) {
+    if (((Unkstruct_80126B58 *)a0)->unk2C.val > 0) {
         ((void (*)(s32))func_8001AAA0)(0x6B);
         guess_SetAnim(a0, 1);
         func_80171A1C((u8 *)a0);

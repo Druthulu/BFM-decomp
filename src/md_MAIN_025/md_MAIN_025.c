@@ -267,7 +267,7 @@ void func_800CB300(s32 arg0) {
     *(Blk16_956C *)(s0 + 0x34) = *(Blk16_956C *)&mat[0];
     *(Blk16_956C *)(s0 + 0x44) = *(Blk16_956C *)&mat[4];
     ((Unkstruct_8001C9D0 *)s0)->head.unk2C.u = ((Unkstruct_8001C9D0 *)s0)->head.unk2C.u | 1;
-    func_80163194(s1, -(((((Ent_80164930_80164930 *)s1)->f50 - 0x28) << 14) / 40), 0, 0, (s32)&mat);
+    func_80163194(s1, -(((((Ent_80164930_80164930 *)s1)->f50.val - 0x28) << 14) / 40), 0, 0, (s32)&mat);
     guess_AddVelocityToPos_2((s32 *)s1);
     func_80163950(s1);
     hv = ((Unkstruct_8001C9D0 *)s0)->head.unk18.w.unk1A.u + 0x200;
@@ -449,7 +449,7 @@ void func_800CB8A4(void *a0) {
         s1->unk8.i.hi.s = -0x40;
         s0 = ((s32 (*)(void))func_80146578)();
         if (s0) {
-            s1->unk10 = s0;
+            s1->unk10.w.unk10 = s0;
             func_8001CB00(s0, D_800CBF20, 0x1A0, 0x170);
             func_800CBB50(s0);
             ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk18.u = 0;
@@ -582,7 +582,7 @@ void func_800CBBF8(void) {
 
     for (p = (u8 *)&(*(s32 *)D_8011F9D0); p < (u8 *)&(*(s32 *)D_8011F9D0) + 0x820; p += 0x68) {
         if (((Ent_80164930_80164930 *)p)->f0 == 0x27) {
-            if (((Ent_80164930_80164930 *)p)->unk10 != 0) {
+            if (((Ent_80164930_80164930 *)p)->unk10.w.unk10 != 0) {
                 guess_ZeroMemory(CAST_SIGN(s8 *, p, 0x10), 0x38);
             }
             ((void (*)(u8 *))guess_ClearObjectAndSubObject)(p);

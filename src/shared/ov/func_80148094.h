@@ -25,7 +25,7 @@ void func_80148094(Unkstruct_80126B58 *param_1, short *param_2, int *param_3) {
         sVar1 = (s16)func_80012A60((s16)t1, (s16)(ratan2(out[2], out[0]) + 0x400));
         out[0] = param_1->unk24.val;
         if (out[0] < 0) out[0] = -out[0];
-        out[2] = param_1->unk2C;
+        out[2] = param_1->unk2C.val;
         if (out[2] < 0) out[2] = -out[2];
         {
             int q = csqrt((int)*param_2 * (int)*param_2 + (int)param_2[2] * (int)param_2[2]);
@@ -38,7 +38,7 @@ void func_80148094(Unkstruct_80126B58 *param_1, short *param_2, int *param_3) {
                 if (r < 0) r += 0x3ff;
                 out[0] = r >> 10;
                 out[1] = 0;
-                r = param_1->unk2C * -fac;
+                r = param_1->unk2C.val * -fac;
                 if (r < 0) r += 0x3ff;
                 out[2] = r >> 10;
             } else if (out[0] > out[2]) {
@@ -46,11 +46,11 @@ void func_80148094(Unkstruct_80126B58 *param_1, short *param_2, int *param_3) {
                 if (r < 0) r += 0x3ff;
                 out[0] = r >> 10;
                 out[1] = 0;
-                out[2] = param_1->unk2C;
+                out[2] = param_1->unk2C.val;
             } else {
                 out[0] = param_1->unk24.val;
                 out[1] = 0;
-                r = param_1->unk2C * -fac;
+                r = param_1->unk2C.val * -fac;
                 if (r < 0) r += 0x3ff;
                 out[2] = r >> 10;
             }
@@ -60,27 +60,27 @@ void func_80148094(Unkstruct_80126B58 *param_1, short *param_2, int *param_3) {
                 if (r < 0) r += 0x3ff;
                 out[0] = param_1->unk24.val + (r >> 10);
                 out[1] = 0;
-                r = param_1->unk2C * -fac;
+                r = param_1->unk2C.val * -fac;
                 if (r < 0) r += 0x3ff;
-                out[2] = param_1->unk2C + (r >> 10);
+                out[2] = param_1->unk2C.val + (r >> 10);
             } else if (out[0] > out[2]) {
                 r = param_1->unk24.val * -fac;
                 if (r < 0) r += 0x3ff;
                 out[0] = param_1->unk24.val + (r >> 10);
                 out[1] = 0;
-                out[2] = param_1->unk2C;
+                out[2] = param_1->unk2C.val;
             } else {
                 out[0] = param_1->unk24.val;
                 out[1] = 0;
-                tmp0 = param_1->unk2C;
+                tmp0 = param_1->unk2C.val;
                 r = tmp0 * -fac;
                 if (r < 0) r += 0x3ff;
-                out[2] = param_1->unk2C + (r >> 10);
+                out[2] = param_1->unk2C.val + (r >> 10);
             }
         } else {
             out[0] = param_1->unk24.val; /* L3: out[0] store before out[1]=0 (delay-fill) */
             out[1] = 0;
-            out[2] = param_1->unk2C;
+            out[2] = param_1->unk2C.val;
         }
         param_3[0] = out[0];
         param_3[1] = out[1];
@@ -89,5 +89,5 @@ void func_80148094(Unkstruct_80126B58 *param_1, short *param_2, int *param_3) {
     }
     param_3[0] = param_1->unk24.val;
     param_3[1] = param_1->unk28;
-    param_3[2] = param_1->unk2C;
+    param_3[2] = param_1->unk2C.val;
 }

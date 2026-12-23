@@ -35,8 +35,8 @@ s32 func_8016AB6C(Unkstruct_8011D030 *arg0) {
 lout:
     switch (arg0->unk2C.val.s) {
     case 0:
-        arg0->unk26.s = 1;
-        arg0->unk24.s = 0x60;
+        arg0->unk24.w.unk26.s = 1;
+        arg0->unk24.w.unk24.s = 0x60;
         arg0->unk8.i.hi.u -= 0x20;
         break;
     case 1:
@@ -47,22 +47,22 @@ lout:
         var_s0 = tmp;
         arg0->unk10.val = (r & 0xF) - 8 << 0xF;
         arg0->unk18.val = ((r >> 4) & 0xF) - 8 << 0xF;
-        arg0->unk26.s = 4;
-        arg0->unk24.s = 0x80;
+        arg0->unk24.w.unk26.s = 4;
+        arg0->unk24.w.unk24.s = 0x80;
         arg0->unk30.val.s |= 0xA << (tmp * 4);
         break;
     case 2:
     case 4:
-        arg0->unk26.s = 4;
-        arg0->unk24.s = 0x80;
+        arg0->unk24.w.unk26.s = 4;
+        arg0->unk24.w.unk24.s = 0x80;
         arg0->unk8.i.hi.u -= 0x18;
         break;
     case 3:
         tmp = var_s0 + 1;
         var_s0 = tmp;
         var_s0++;
-        arg0->unk26.s = 4;
-        arg0->unk24.s = 0x80;
+        arg0->unk24.w.unk26.s = 4;
+        arg0->unk24.w.unk24.s = 0x80;
         arg0->unk8.i.hi.u -= 0x18;
         arg0->unk30.val.s = (arg0->unk30.val.s | (0xF << (tmp * 4))) * 0x10;
         break;
@@ -106,8 +106,8 @@ lout:
         arg0->unk20 = obj;
         break;
     }
-    arg0->unk2A.s = 4 - (var_s0 * 4);
-    arg0->unk28.s = var_s0;
+    arg0->unk24.w.unk2A.s = 4 - (var_s0 * 4);
+    arg0->unk24.w.unk28.s = var_s0;
     arg0->unk1C.s = 0xB;
     arg0->unk2.u++;
 }

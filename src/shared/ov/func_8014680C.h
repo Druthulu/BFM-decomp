@@ -24,7 +24,7 @@ unsigned short *func_8014680C(short *param_1)
             aD8011F9D0[iVar2].unk4.i.hi.s = param_1[1];
             aD8011F9D0[iVar2].unk8.i.hi.s = param_1[2];
             aD8011F9D0[iVar2].unkC.i.hi.s = param_1[3];
-            aD8011F9D0[iVar2].f50 = *(int *)(param_1 + 6);
+            aD8011F9D0[iVar2].f50.val = *(int *)(param_1 + 6);
             aD8011F9D0[iVar2].unk54 = *(int *)(param_1 + 8);
             return psVar4;
         }

@@ -5727,7 +5727,7 @@ void func_80181854(s32 param_1) {
     s32 j;
 
     basep = D_80193844[((Unkstruct_80126B58 *)param_1)->unk30];
-    CAST_WIDTH(s16, param_1, 0x10) = ((Unkstruct_80126B58 *)param_1)->unk2C;
+    CAST_WIDTH(s16, param_1, 0x10) = ((Unkstruct_80126B58 *)param_1)->unk2C.val;
     guess_CopyVec3HighHalves(param_1 + 4, buf);
     for (j = 0; j < 4; j++) {
         *(s16 *)&A = 0;

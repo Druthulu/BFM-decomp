@@ -3404,8 +3404,8 @@ s32 param_1;
     s16 vec[3];
 
     node = ((Unkstruct_80126B58 *)param_1)->unk20.val;
-    ((Unkstruct_80126B58 *)param_1)->unk2C = ((Unkstruct_80126B58 *)param_1)->unk2C + 0xE3;
-    v0 = rsin(((Unkstruct_80126B58 *)param_1)->unk2C);
+    ((Unkstruct_80126B58 *)param_1)->unk2C.val = ((Unkstruct_80126B58 *)param_1)->unk2C.val + 0xE3;
+    v0 = rsin(((Unkstruct_80126B58 *)param_1)->unk2C.val);
     pa = &D_80196D44;
     if (v0 < 0) {
         v0 += 0xFF;

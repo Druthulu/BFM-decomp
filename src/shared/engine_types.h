@@ -279,7 +279,7 @@ typedef struct {
     u16 f34;
     u16 f36;
     u16 f38;
-    u16 f3A;
+    union { u16 u; s16 s; } f3A; /* s: func_8012956C (T22.c60) */
     u8 pad3C[2];
     s16 f3E;
     u16 f40;
@@ -889,10 +889,9 @@ typedef VECTOR S_AF634_801759D8;
 typedef struct Sp_80175DA8 {
         u32 tag;    /* 0x00 */
         union { u32 w; struct { u8 r0, g0, b0, code; } c; } code;   /* 0x04 (c: TILE rgb/code bytes, func_8017742C; T22.c45) */
-        u16 x;      /* 0x08 */
-        u16 y;      /* 0x0A */
-        union { u32 w; struct { u16 w, h; } tile; } uv;     /* 0x0C (tile: TILE w/h, func_8017742C; T22.c45) */
-        u32 wh;     /* 0x10 */
+        union { struct { u16 x, y; } p; u32 w; } xy;     /* 0x08 (w: SPRT_8 xy word, func_80177784; T22.c60) */
+        union { u32 w; struct { u16 w, h; } tile; struct { u8 u0, v0; u16 clut; } t; } uv;     /* 0x0C (tile: TILE w/h, func_8017742C; T22.c45; t: SPRT u0/v0/clut, func_80176218; T22.c60) */
+        union { u32 w; struct { s16 w, h; } s; } wh;     /* 0x10 (s: func_80178298; T22.c60) */
     } Sp_80175DA8;
 typedef E_3B7AC_8013B7AC Spr_8013B598_8013B598;
 typedef Poly12Obj Src_80180F98;

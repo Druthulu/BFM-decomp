@@ -3887,7 +3887,7 @@ void func_8017DC50(s32 arg0, s32 arg1) {
 
     t0 = (u8 *)arg1;
     t1 = *(u16 **)(D_801864E4 + (arg0 << 2));
-    rec = (u16 *)(((Unkstruct_80126948 *)t0)->unk34 + ((Unkstruct_80126948 *)t0)->unk38.u * 6);
+    rec = (u16 *)(((Unkstruct_80126948 *)t0)->unk34.val + ((Unkstruct_80126948 *)t0)->unk38.u * 6);
     a = t1[0];
     t2 = *(u16 **)(D_80186504 + (arg0 << 2));
     delta[0] = a - rec[0];
@@ -3923,7 +3923,7 @@ void func_8017DC50(s32 arg0, s32 arg1) {
     }
 
     D_801A1274 = (s32)t2;
-    ((Unkstruct_80126948 *)t0)->unk34 = (s32)t1;
+    ((Unkstruct_80126948 *)t0)->unk34.val = (s32)t1;
     ((Unkstruct_80126948 *)t0)->unk38.u = 0;
 }
 
@@ -4490,7 +4490,7 @@ void func_8017EBB8(void *a0) {
     idx = ((Unkstruct_801202A0 *)s1)->unk70.s;
     tbl = guess_g_ActiveCamera;
     s2 = D_80186558[idx];
-    sum = tbl->unk34 + ((tbl->unk38.u + 8) * 6);
+    sum = tbl->unk34.val + ((tbl->unk38.u + 8) * 6);
     ent = ((s32 (*)(void))guess_AllocModelObject)();
     copy = ent;
     ((Unkstruct_801202A0 *)s1)->unk20.p = ent;
@@ -4699,7 +4699,7 @@ void func_8017F288(s32 param_1) {
 
     wp = guess_g_ActiveCamera;
     s1 = D_801A1274;
-    key = *(u16 *)(wp->unk34 + wp->unk38.u * 6 + 4);
+    key = *(u16 *)(wp->unk34.val + wp->unk38.u * 6 + 4);
     if (*(s32 *)(s1 + 0xC) != 0) {
         do {
             if (*(s16 *)(s1 + 4) >= key) {
@@ -4714,7 +4714,7 @@ done1:
     if (i < lim) {
         tbl = D_801865B8;
         do {
-            key2 = *(u16 *)(wp->unk34 + i * 6 + 4);
+            key2 = *(u16 *)(wp->unk34.val + i * 6 + 4);
             if (*(s32 *)(s1 + 0xC) != 0) {
                 do {
                     if (*(s16 *)(s1 + 4) >= key2) {
@@ -4756,7 +4756,7 @@ void func_8017F438(s32 param_1) {
 
     wp = guess_g_ActiveCamera;
     s1 = D_801A1274;
-    lim = *(u16 *)(wp->unk34 + wp->unk38.u * 6 + 0x1E4);
+    lim = *(u16 *)(wp->unk34.val + wp->unk38.u * 6 + 0x1E4);
     if (*(s32 *)(s1 + 0xC) != 0) {
         ext = lim;
         tbl = D_801865B8;

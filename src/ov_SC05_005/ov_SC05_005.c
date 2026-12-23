@@ -462,13 +462,13 @@ void func_8012956C(void) {
             break;
         case 0x7FFE:
             func_801299C8(D_801B1FA0, (s16)(i * 2), base);
-            func_80015B6C(-0xA0, *(s16 *)&base->f3A, 0x140, base->f3E,
+            func_80015B6C(-0xA0, *(s16 *)&base->f3A.u, 0x140, base->f3E,
                           ((u8 *)&D_801B08FC)[idx], D_801B08FD[idx], D_801B08FE[idx],
                           D_801B0900[idx], D_801B0901[idx], D_801B0902[idx]);
             break;
         default:
             base->f1C = base->f40 + base->f38;
-            base->f1E = base->f42 + base->f3A;
+            base->f1E = base->f42 + base->f3A.u;
             func_801299C8(D_801B1FA0, (s16)(i + 3), base);
             *(Blk16_956C *)sp0 = *(Blk16_956C *)base;
             {

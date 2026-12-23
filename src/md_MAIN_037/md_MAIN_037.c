@@ -187,7 +187,7 @@ void func_800CB150(Unkstruct_80126B58 *a0) {
     if (t != 0x8000) {
         goto alloc;
     }
-    a0->unk2C = 0;
+    a0->unk2C.val = 0;
     a0->unk24.val = 0;
     goto tail;
 alloc:
