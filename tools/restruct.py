@@ -9876,14 +9876,15 @@ def t_decl_reach(fn, i, T, old, tu, files, log):
     per binary): such a file is respelled when each of its other binaries has no body of fn and links fn to the definition's single
     address (t_sym_addr); one needing that respell while another binary's body of fn shares the file -> SystemExit `GDX: …`. T22.c30
     (GD(a)): a file reaching the definition's binary and another it cannot respell for (its own body, or not linked to the definition:
-    another function's shared header) -> SystemExit `GDX: …` when its prototype needs the respell (was: left)."""
+    another function's shared header) -> SystemExit `GDX: …` when its prototype needs the respell (was: left). T22.c62: a body of fn is
+    also a SHARED_FN header instantiated as fn (ov_SC03_096's func_8017E784 is cls_a9cb371dedc3.h: its declaration was retyped by name)."""
     w = walk()
     bins_of = lambda r: ({a_ for t in t_includers(w).get(r, []) if t.count("/") >= 2 for a_ in (w["tu_aliases"].get(t) or (t.split("/")[1],))}
                          if r.startswith("src/shared/") else set(w["tu_aliases"].get(r, ())))
     db = bins_of(tu)
     olds = {re.sub(r"\s*\*\s*", "*", _sig_key("void", old)[1][0])} if old else set()
     left, n = [], 0
-    own = None                                                          # T22.c28 (GDX): the binaries with another body of fn
+    own, kept = None, []                                                # T22.c28 (GDX): the binaries with another body of fn
     for rel in sorted(set(t_extern_files(fn)) | set(t_extern_files("@asm:" + fn)) | {tu}):
         rb = bins_of(rel) if rel != tu else db                         # the definition's TU: its own aliases too
         if not rb or not db:
@@ -9891,8 +9892,10 @@ def t_decl_reach(fn, i, T, old, tu, files, log):
         gdx = None                                                      # T22.c30 (GD(a)): a file declaring fn for the definition's
         if not rb <= db:                                                # binary and for another it cannot respell for
             if own is None:
-                _, by_name, defs = t_name_index()
-                own = {b for r in sorted(set(defs.get(fn, ())) | set(by_name.get(fn, ()))) if r != tu for b in bins_of(r)}
+                by_name, _, defs = t_name_index()                       # T22.c62: was `_, by_name, defs` (the {header: names} table):
+                own = {b for r in sorted(defs.get(fn, ())) if r != tu for b in bins_of(r)}   # a SHARED_FN body of fn was never seen
+                own |= {b for r in sorted(by_name.get(fn, ())) if r != tu for t in t_shared_instances(r, w).get(fn, ())
+                        for b in (w["tu_aliases"].get(t) or (t.split("/")[1],))}   # only the includers instantiating it as fn
                 da = {t_link_addr(b, fn) for b in db} - {None}
             ex = rb - db
             linked = {b for b in ex if b not in own and len(da) == 1 and t_link_addr(b, fn) in da}
@@ -9901,6 +9904,8 @@ def t_decl_reach(fn, i, T, old, tu, files, log):
                                  f"{sorted(ex & own)[0]} (its own body)")
             if linked != ex:
                 if not rb & db:
+                    if ex & own:
+                        kept.append(rel)                                # T22.c62: logged below
                     continue
                 b_ = sorted(ex - linked)[0]                             # T22.c30 (GD(a)): e.g. a shared header's prototype of fn
                 gdx = (f"GDX: {rel} declares {fn} for {sorted(rb & db)[0]} (the definition's binary) and {b_} "   # included by
@@ -9921,6 +9926,8 @@ def t_decl_reach(fn, i, T, old, tu, files, log):
             n += k
     if n or left:
         log(f"declaration reach {fn}#{i}: {n} prototype(s) respelled{f', left {left[:3]}' if left else ''}")
+    if kept:
+        log(f"declaration reach {fn}#{i}: {len(kept)} file(s) of binaries with another body of {fn} left as is: {kept[:3]}")
     return files
 
 
@@ -14815,6 +14822,11 @@ def type_selftest(ok):
                "ov/c30d.c": "#include \"common.h\"\n\nvoid ft_dz(void *a0) {\n    ((TTyp_W *)a0)->x2 = 1;\n}\n",   # T22.c30 (GD(a))
                "md/c30y.c": "#include \"common.h\"\nextern void ft_dz(s32 a0);\n\nvoid ft_hz(void) {\n    ft_dz(0);\n}\n",
                "md/c30k.c": "#include \"common.h\"\n\nvoid ft_dz(s32 a0) {\n}\n",
+               "ov/c62d.c": "#include \"common.h\"\n\nvoid ft_ds(void *a0) {\n    ((TTyp_W *)a0)->x2 = 1;\n}\n",   # T22.c62 (GDX-S)
+               "md/c62i.c": "#include \"common.h\"\n#define SHARED_FN ft_ds\n#include \"shared/ov/ft_c62.h\"\n#undef SHARED_FN\n",
+               "md/c62o.c": "#include \"common.h\"\n#define SHARED_FN ft_dt\n#include \"shared/ov/ft_c62.h\"\n#undef SHARED_FN\n",
+               "md/c62x.c": "#include \"common.h\"\nextern void ft_ds(s32 a0);\n\nvoid ft_mk(void) {\n    ft_ds(0);\n}\n",
+               "md/c62y.c": "#include \"common.h\"\nextern void ft_ds(s32 a0);\n\nvoid ft_ml(void) {\n    ft_ds(0);\n}\n",
                "ov/c23m.c": "#include \"common.h\"\n#define OTE23 ((TTyp_W *)(D_tbl23 + 0x10))\n\nvoid ft_m(void) {\n    OTE23->x2 = 1;\n}\n\n"
                             "void ft_ag(void) {\n    struct { s16 xy[2]; s32 f; } out;\n    *(s32 *)out.xy = 1;\n}\n\n"
                             "void ft_sh(s32 a0) {\n    s32 p = a0 | 0x80000000;\n    *(s16 *)(p + 4) = 1;\n    if (a0 != 0) {\n        s16 *p;\n"
@@ -14830,15 +14842,19 @@ def type_selftest(ok):
         bins23 = {g23["shared/ov/c23s.c"]: ("ovA",), g23["ov/c23a.c"]: ("ovA",), g23["ov3/c23b.c"]: ("ovB",), g23["ov/c23d.c"]: ("ovA", "ovB"),
                   g23["ov/c28d.c"]: ("ovG",), g23["md/c28m.c"]: ("mdA",), g23["md/c28o.c"]: ("mdC",), g23["md/c28y.c"]: ("mdA", "mdB"),
                   g23["md/c28b.c"]: ("mdB",),                            # T22.c28 (GDX)
-                  g23["ov/c30d.c"]: ("ovH",), g23["md/c30y.c"]: ("ovH", "ovJ"), g23["md/c30k.c"]: ("ovJ",)}   # T22.c30 (GD(a))
+                  g23["ov/c30d.c"]: ("ovH",), g23["md/c30y.c"]: ("ovH", "ovJ"), g23["md/c30k.c"]: ("ovJ",),   # T22.c30 (GD(a))
+                  g23["ov/c62d.c"]: ("ovK",), g23["md/c62i.c"]: ("mdL",), g23["md/c62x.c"]: ("mdL",), g23["md/c62o.c"]: ("mdM",),
+                  g23["md/c62y.c"]: ("mdM",)}                           # T22.c62 (GDX-S)
         _walk = dict(results=res_23, tu_aliases={r_: bins23.get(r_, ("ftbin",)) for r_ in res_23 if r_.endswith(".c")})
-        _t_inc = (_walk["tu_aliases"], {g19["ov/c19t.h"]: {g19["ov/c19ti.c"]}})
+        _t_inc = (_walk["tu_aliases"], {g19["ov/c19t.h"]: {g19["ov/c19ti.c"]},
+                                           "src/shared/ov/ft_c62.h": {g23["md/c62i.c"], g23["md/c62o.c"]}})   # T22.c62
         ov23 = {"D_80190000": 0x80190000, "D_80190010": 0x80190010}
         T_SYMS_OVERRIDE = dict(T_SYMS_OVERRIDE, ovA=ov23, ovB=ov23, ftbin=dict(T_SYMS_OVERRIDE["ftbin"], **{f"D_801900{k:X}0": 0x80190000 + k * 0x10
                                                                                                          for k in range(2, 16)},
                                                                                                          D_80190110=0x80190110, D_80190120=0x80190120, D_80190130=0x80190130),   # T22.c40   # T22.c30: was range(2, 13)
                                ovG=dict(ft_dx=0x80190100, ft_dy=0x80190110), mdA=dict(ft_dx=0x80190100, ft_dy=0x80190110),
                                ovH=dict(ft_dz=0x80190200), ovJ=dict(ft_dz=0x80190300),   # T22.c30 (GD(a))
+                               ovK=dict(ft_ds=0x80190400), mdL=dict(ft_ds=0x80190400), mdM=dict(ft_ds=0x80190400),   # T22.c62 (GDX-S)
                                mdB=dict(ft_dy=0x801A0000), mdC=dict(ft_dx=0x80190180))   # T22.c28 (GDX): mdA links ovG's bodies
         kw, kf = _t_walls, _t_fnptrs
         try:
@@ -14966,6 +14982,13 @@ def type_selftest(ok):
                Dz["blocked"] and Dz["pending"] == [f"signature: GDX: {g23['md/c30y.c']} declares ft_dz for ovH (the definition's binary) "
                                                    "and ovJ (its own body)"],
                str(Dz["pending"]) + str(Dz["log"][-3:]) + str(sorted(Dz["files"])))
+            Ds = t_plan(f"{g23['ov/c62d.c']}:ft_ds:a0")                 # T22.c62 (GDX-S)
+            ok("T T22.c62 GDX-S: a binary instantiating a SHARED_FN header as fn has its own body of fn: its declaration stays and is logged, "
+               "at the same link address too; one instantiating that header under another name is respelled (was: both respelled)",
+               not Ds["blocked"] and g23["md/c62x.c"] not in Ds["files"]
+               and "extern void ft_ds(TTyp_W *a0);\n" in Ds["files"].get(g23["md/c62y.c"], "")
+               and any("another body of ft_ds left as is" in x and g23["md/c62x.c"] in x for x in Ds["log"]),
+               str(Ds["pending"]) + str(Ds["log"][-3:]) + str(sorted(Ds["files"])))
             Un, Et = t_plan("&D_80190050@ftbin", "TTyp_W"), t_plan("&D_80190060@ftbin", "TTyp_W")
             ok("T T22.c23 unsized / E == T: `E X[]` beside `E X[n]` takes its size (one T); an array of T already keeps its declaration "
                "and its plain uses",
