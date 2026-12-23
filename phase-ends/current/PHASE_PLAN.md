@@ -234,3 +234,4 @@ Approved: 2026-12-02   Planner: claude-opus-5-5/medium   Plan-hash: 37c4e053df91
 - 2026-11-24 planner: added T31 — PA3 3.33 .run catch-up: earlier phases and 3.45's finished tasks
 - 2026-12-02 partner: T23 queued -> blocked — Developer 2026-12-02: pause after T22 and T31 for a REPLAN (measure, per-binary headers, engine dedupe before the stage typing waves)
 - 2026-12-22 planner: effort levels removed — experts and coders run at medium at most; T31 T22 T37 T23 T24 T25 T26 T27 T28 T29 T30, 12 other lines
+- 2026-12-22 claude: The Context line 'The waves stay high (REPLAN 2026-11-13 decision 5)' no longer holds: every open task's expert and coders run at medium at most (R422)

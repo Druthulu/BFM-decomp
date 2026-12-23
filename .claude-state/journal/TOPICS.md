@@ -1,5 +1,5 @@
 # Journal records -- rebuilt by tools/records.py index; one line per outcome
-# filed through: 2026-12-22T01:46:58.679Z
+# filed through: 2026-12-23T01:52:35.800Z
 # id | date | kind | status | topic | first sentence | entry
 R1 | 2026-11-05 | finding | in force | T11 coder routing: DeepSeek cracks, in-house banks | T11 banks run on one in-house coder, with every DeepSeek cracking lane idle until the bank commits. | .claude-state/journal/2026-11-05.md#183347-014r-claude-record
 R2 | 2026-11-05 | finding | in force | DeepSeek learning mode in T11 | DeepSeek's re-entry into learning mode is earned friction, not a PA3 bug. | .claude-state/journal/2026-11-05.md#195407-017r-claude-record
@@ -420,5 +420,7 @@ R416 | 2026-12-19 | finding | in force | Phase 3.45 T22 typing wave B1 (2026-12-
 R417 | 2026-12-19 | decision | in force | Phase 3.45 T22 typing wave B1 (2026-12-03) | T22 resumed on the developer's "resume work" (2026-12-19) via release hold question plus talk, with… | .claude-state/journal/2026-12-19.md#130105-008r-claude-record
 R418 | 2026-12-20 | finding | in force | Phase 3.45 T22 typing wave B1 (2026-12-03) | pass162 (shell bjfzblyk0, guard log .run/3.45/t22/c50/loop_p162.log) is a single key: the global gu… | .claude-state/journal/2026-12-20.md#221512-031r-claude-record
 R419 | 2026-12-20 | decision | in force | Phase 3.45 T22 typing wave B1 (2026-12-03) | T22 was steered as follows. | .claude-state/journal/2026-12-20.md#221512-031r-claude-record
-R420 | 2026-12-21 | decision | in force | Phase 3.45 T22 typing wave B1 (2026-12-03) | T22 pause 9. | .claude-state/journal/2026-12-21/190250-064r-claude-record.md
-R421 | 2026-12-21 | finding | in force | Phase 3.45 T22 typing wave B1 (2026-12-03) | Before the pause, T22's c56 landed engine 01a8039032 (selftest 348/348). | .claude-state/journal/2026-12-21/190250-064r-claude-record.md
+R420 | 2026-12-21 | decision | in force | Phase 3.45 T22 typing wave B1 (2026-12-03) | T22 pause 9. | .claude-state/journal/2026-12-21.md#190250-064r-claude-record
+R421 | 2026-12-21 | finding | in force | Phase 3.45 T22 typing wave B1 (2026-12-03) | Before the pause, T22's c56 landed engine 01a8039032 (selftest 348/348). | .claude-state/journal/2026-12-21.md#190250-064r-claude-record
+R422 | 2026-12-22 | decision | in force | Phase 3.45 effort levels removed for PA3 3.37.0 | The open 3.45 tasks carry no effort level. | .claude-state/journal/2026-12-22/190812-006r-claude-record.md
+R423 | 2026-12-22 | finding | in force | Phase 3.45 effort levels removed for PA3 3.37.0 | The planner removed the `effort:` field from 11 open tasks (T31, T22, T37, T23-T30) and the level w… | .claude-state/journal/2026-12-22/190812-006r-claude-record.md
