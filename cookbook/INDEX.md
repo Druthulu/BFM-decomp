@@ -1177,3 +1177,4 @@ C0724 | Engine patch proofs: one output suffix per engine leg; ret-of also retyp
 C0725 | Typed store before a scalar global load: a struct-member read of the global replaces CAST_ALIAS (one site) | typing,struct,global,MEM_IN_STRUCT_P,scheduling,cast-alias,kept,scratch_cmp,t22 | 2026-12-22 | 3.45/T22 | P3.45 T22.c59
 C0726 | RETOF walls: split a local that holds two values; group walled keys by callee, recheck the whole unit | typing,rung-t,ret-of,wall,regalloc,local,unit,t22 | 2026-12-22 | 3.45/T22 | P3.45 T22.c59
 C0727 | Re-nesting shared header members at fleet scale: gate traps after the rename probe (C0642, C0683) | struct,union,member,header,respell,census,cite,t22 | 2026-12-22 | 3.45/T22 | P3.45 T22.c60
+C0728 | Threaded engine probes must not share per-process state (temp file by pid, text overlay) | restruct,parallel,probe,engine,race,overlay,t22 | 2026-12-23 | 3.45/T22 | P3.45 T22.c61
