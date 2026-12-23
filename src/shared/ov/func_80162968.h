@@ -6,36 +6,36 @@ extern void func_80013F3C(s32 a0);
 extern void func_800126C4(s32 a0, s32 a1);
 extern void func_800123F0(s32 a0, s32 a1);
 extern void func_80012558(s32 a0, s32 a1);
-void func_80162968(s32 param_1)
+void func_80162968(Unkstruct_80162870 *param_1)
 {
-    int p;
-    int iVar4;
+    Unkstruct_80162870 *p;
+    Unkstruct_80126B58 *iVar4;
     int iVar3;
-    int iVar5;
+    Unkstruct_800B5BD8 *iVar5;
     short sVar2;
     int iVar6;
     p = param_1;
-    iVar4 = *(int *)(p + 4);
-    iVar5 = *(int *)(p + 8);
-    iVar3 = p + 0xc;
-    *(short *)(iVar5 + 0x10) =
-        (short)ratan2((int)*(short *)(iVar4 + 0x84), (int)*(short *)(iVar4 + 0x82));
-    sVar2 = (short)func_80047D3C((int)*(short *)(iVar4 + 0x84) * (int)*(short *)(iVar4 + 0x84) +
-                                 (int)*(short *)(iVar4 + 0x82) * (int)*(short *)(iVar4 + 0x82));
-    *(short *)(iVar5 + 0x14) =
-        (short)ratan2((int)*(short *)(iVar4 + 0x80), -(int)sVar2);
+    iVar4 = p->unk4;
+    iVar5 = p->unk8.s;
+    iVar3 = (u8 *)p + 0xc;
+    iVar5->head.unk10.w.unk10.s =
+        (short)ratan2((int)iVar4->unk84, (int)iVar4->unk82.s);
+    sVar2 = (short)func_80047D3C((int)iVar4->unk84 * (int)iVar4->unk84 +
+                                 (int)iVar4->unk82.s * (int)iVar4->unk82.s);
+    iVar5->head.unk10.w.unk14.s =
+        (short)ratan2((int)iVar4->unk80, -(int)sVar2);
     func_80013F3C(iVar3);
-    func_800126C4(iVar3, (int)*(short *)(iVar5 + 0x10));
-    func_800123F0(iVar3, (int)*(short *)(iVar5 + 0x14));
-    func_80012558(iVar3, (int)*(short *)(*(int *)(iVar4 + 0x20) + 0x12));
+    func_800126C4(iVar3, (int)iVar5->head.unk10.w.unk10.s);
+    func_800123F0(iVar3, (int)iVar5->head.unk10.w.unk14.s);
+    func_80012558(iVar3, (int)*(short *)(iVar4->unk20.val + 0x12));
     func_800126C4(iVar3, 0x400);
-    iVar6 = ((0x300 - (int)(short)(*(int *)(p + 0x24) - (unsigned int)*(unsigned short *)(iVar4 + 0xa))) * 0x2000) / 0x300;
+    iVar6 = ((0x300 - (int)(short)(*(int *)((u8 *)p + 0x24) - (unsigned int)*(unsigned short *)((u8 *)iVar4 + 0xa))) * 0x2000) / 0x300;
     sVar2 = (short)iVar6;
-    if ((*(unsigned int *)(iVar4 + 0x44) & 0x400) != 0) {
+    if ((*(unsigned int *)((u8 *)iVar4 + 0x44) & 0x400) != 0) {
         sVar2 = (short)iVar6 / 3;
     }
-    *(short *)(iVar5 + 0x1c) = sVar2;
-    *(short *)(iVar5 + 0x1a) = sVar2;
-    *(short *)(iVar5 + 0x18) = sVar2;
+    iVar5->head.unk18.w.unk1C.s = sVar2;
+    iVar5->head.unk18.w.unk1A.s = sVar2;
+    iVar5->head.unk18.w.unk18.s = sVar2;
     return;
 }

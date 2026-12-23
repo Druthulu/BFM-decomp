@@ -12,7 +12,7 @@ void func_8016C188(s32 param)
 
     extern void func_80015954(SVECTOR *a0, s32 a1);
     extern s32 guess_FadeOutColorPair(s32, s32, s32, s32);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
     extern void guess_BuildCircle12Points(void *, unsigned short);
     extern u8 D_8018ED7C[];

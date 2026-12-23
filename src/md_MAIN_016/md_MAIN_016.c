@@ -52,7 +52,7 @@ void func_800CAF20(void) {
 }
 
 
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CAF28(void *arg0) {
 

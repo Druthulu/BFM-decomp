@@ -314,7 +314,7 @@ void func_800CB4AC(void) {
 
 extern u8 D_80078EC1;
 extern void (*D_800CBD0C[])();
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB4F4(int param_1)
 {
@@ -331,7 +331,7 @@ void func_800CB4F4(int param_1)
 extern void *func_800D2294(s32 a0, void *a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB550(Unkstruct_80126B58 *a0) {
     extern u8 D_800CBCCC;
@@ -353,7 +353,7 @@ void func_800CB550(Unkstruct_80126B58 *a0) {
 
 
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB5E4(void *a0) {
     s32 v0;
@@ -370,7 +370,7 @@ void func_800CB5E4(void *a0) {
 
 
 
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB630(void *arg0) {
 
@@ -497,7 +497,7 @@ void func_800CB944(Unkstruct_8011D030 *a0) {
 
 
 extern void func_800CBAA4(Unkstruct_8011D030 *a0);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_800CB9C0(Unkstruct_8011D030 *a0) {
     s32 *s1 = CAST_SIGN(s32 *, (s32)a0, 0x20);
     func_800CBAA4((s32)a0);
@@ -512,7 +512,7 @@ void func_800CB9C0(Unkstruct_8011D030 *a0) {
 
 extern void guess_AddVelocityToPos_4(s32 a0);
 extern void func_800CBB38(Unkstruct_801202A0 *a0, void *a1);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_800CBA30(void *a0) {
     s32 v0;
     v0 = *(s32*)((s32)a0 + 0x1C) - 1;

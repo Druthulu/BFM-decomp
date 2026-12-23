@@ -565,7 +565,7 @@ void func_800CD948(Unkstruct_80126B58 *a0) {
 
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
-extern s32 guess_FreeSmallObject(void *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern s32 D_800CE240;
 
 void func_800CD984(s32 a0) {
@@ -586,7 +586,7 @@ void func_800CD984(s32 a0) {
 
 
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-extern s32 guess_FreeSmallObject(void *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_800CDA0C(int param_1)
 {
     if (((int (*)(void))guess_TickWaitTimer_2)() != 0) {
@@ -607,7 +607,7 @@ void func_800CDA44(Unkstruct_80126B58 *a0) {
 extern void *func_800D2294(s32 a0, void *a1);
 extern void guess_BuildCircle12Points(void *a0, u16 a1);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
-extern s32 guess_FreeSmallObject(void *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern s32 rand(void);
 
 void func_800CDA80(int param_1)
@@ -635,7 +635,7 @@ void func_800CDA80(int param_1)
 
 
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-extern s32 guess_FreeSmallObject(void *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_800CDB4C(Unkstruct_80126B58 *param_1)
 {
     extern Poly12Obj D_800CEBF4[];
@@ -659,7 +659,7 @@ extern void func_800CDDA8(void);
 extern s32 rand(void);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
-extern s32 guess_FreeSmallObject(void *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CDBA8(Unkstruct_8011D030 *param_1) {
     u16 sp20[4];
@@ -734,7 +734,7 @@ extern s32 rand(void);
 extern void RotMatrixYXZ(void *a0, void *a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern s32 guess_FreeSmallObject(void *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_800D23D0(void *a0);
@@ -796,7 +796,7 @@ extern void guess_AddVelocityToPos_4(s32 a0);
 extern s32 func_80135168(u16 a0, u16 *a1, u16 *a2);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern s32 guess_FreeSmallObject(void *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CE004(s32 param_1)
 {

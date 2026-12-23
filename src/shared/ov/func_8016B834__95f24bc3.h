@@ -1,12 +1,12 @@
 /* func_8016B834 — shared body (overlay slot 0x80128158, h_exact 95f24bc3). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-int func_8016B834(int param_1, int param_2) {
+int func_8016B834(Unkstruct_8011D030 *param_1, int param_2) {
     int *puVar3;
     int *puVar2;
     int iVar1;
 
     puVar2 = (int *)(D_8018EC88 + param_2 * 0x40);
-    puVar3 = D_80182498[*(int *)(param_1 + 0x2c)];
+    puVar3 = D_80182498[param_1->unk2C.val.s];
     iVar1 = ((int (*)(void))guess_AllocSpriteObject)();
     if (iVar1 != 0) {
         guess_InitObjectKind6(iVar1, puVar2);

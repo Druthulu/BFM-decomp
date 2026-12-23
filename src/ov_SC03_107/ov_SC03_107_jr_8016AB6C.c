@@ -8,7 +8,7 @@ s32 func_8016AB6C(s32 arg0) {
     extern void func_8001CE28(void *a0, void *a1);
     extern s32 rand(void);
     extern void *guess_AllocSpriteObject(void);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
     extern u8 D_801855D4[];
     extern u8 D_8019ACC0[];

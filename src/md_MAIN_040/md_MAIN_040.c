@@ -271,7 +271,7 @@ void func_800CB3DC(s32 a0) {
 
 
 
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB488(void *arg0) {
 
@@ -296,7 +296,7 @@ extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern int rand(void);
 
 extern u8 D_800CB8EC[];
@@ -377,7 +377,7 @@ extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_AddVelocityToPos_6(Unkstruct_80126B58 *param_1);
 extern void func_800CB8A8(void*, s16);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *param_1);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern void func_800CB874(s32 param_1);
 
 void func_800CB7B8(s32 param_1) {

@@ -215,7 +215,7 @@ void guess_FreeObjectAndSubObject_3(void) {
 
 void func_800CB358(void *param_1) {
     extern void (*D_800CB834[])(void);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
     if (*(u16 *)(*(s32 *)((s32)param_1 + 0x34)) == 0x26) {
         D_800CB834[*(u16 *)((s32)param_1 + 2)]();

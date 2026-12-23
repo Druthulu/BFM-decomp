@@ -3917,7 +3917,7 @@ void func_80162834(void *a0) {
 // @unstuck(P36): none — MATCH (stub: alloc + global init + two calls; $s0 holds param_1 across calls)
 
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
-extern void func_80162968(s32 a0);
+extern void func_80162968(Unkstruct_80162870 *param_1);
 extern s32 func_80162ACC(u8 *a0);
 
 extern u8 D_800B5CB8;
@@ -4000,7 +4000,7 @@ extern void guess_ZeroMemory(void *a0, s32 a1);
 
 
 s32 func_80163408(s32 param_1, s32 param_2, s32 param_3, s32 param_4) {
-    extern int func_8016345C(int, unsigned short, int, unsigned short, void *);
+    extern s32 func_8016345C(Ent_80164930_80164930 *a0, u16 a1, s32 a2, u16 a3, s32 a4);
     extern unsigned char D_801E0598[8];
 
     unsigned char sp18[8];
@@ -5697,7 +5697,7 @@ extern void func_80168BDC(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_80168BDC(s32 a0, s32 a1, s32 a2, s32 a3);
 /* Conform to the TU's canonical decl (jr_8015C32C.c:5546 `extern void guess_FreeSmallObject(void);`)
  * and cast at the use site — same escape the TU already uses at :6388. Codegen-neutral. */
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 #include "../shared/ov/func_80168B70.h"
 
@@ -5782,7 +5782,7 @@ extern void ApplyTransposeMatrixLV(void *a0, void *a1, void *a2);
 extern s32 ratan2(s32 a0, s32 a1);
 extern void func_80048D9C(void *a0, void *a1);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_80169BBC(s32 arg0) {
 
@@ -5867,7 +5867,7 @@ void func_80169F00(void *a0) {
 extern void func_800D1FC8(s32 a0, s32 a1);
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 extern char D_801903A8[];
 extern char D_80190368[];

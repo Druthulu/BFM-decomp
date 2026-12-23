@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_80169584(Unkstruct_8011D030 *param_1);
 extern void guess_AddVelocityToPos_4(s32 a0);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_8016951C(int param_1)
 {
     int iVar1;

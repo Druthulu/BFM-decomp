@@ -1,6 +1,6 @@
 /* func_801687CC — shared body (overlay slot 0x80128158, h_exact 28712a68). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_801687CC(s32 param_1)
 {
     if (*(int *)(param_1 + 0x1c) < 3) {

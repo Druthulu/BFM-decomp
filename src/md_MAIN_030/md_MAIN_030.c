@@ -81,7 +81,7 @@ void func_800CAFA8(void *a0) {
     extern void *guess_AllocSpriteObject(void);
     extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
     extern void guess_StartPairSequence(void *, PairSeqCur_80128D60 *, void *);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
 
     s32 pad[6];
@@ -145,7 +145,7 @@ void func_800CB158(void *a0) {
     extern u8 D_800CB51D;
     extern u8 D_800CB51E;
     extern void guess_BuildCircle12Points(void *, u16);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
     if (D_80078EC1 == 0x13) {
         if (((Unkstruct_8011D030 *)a0)->unk1C.s < 0x10) {
@@ -174,7 +174,7 @@ void func_800CB1EC(void *a0) {
     extern void RotMatrixY(s32 a0, void *a1);
     extern s32 rcos(s32 a0);
     extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
     s16 out[3];
     Blk32_CB1EC buf;

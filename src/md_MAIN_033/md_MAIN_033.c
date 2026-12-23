@@ -314,7 +314,7 @@ s32 func_800CB4EC(s32 a0) {
 
 
 
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB580(void *arg0) {
 
@@ -332,7 +332,7 @@ void func_800CB580(void *arg0) {
 extern void *guess_AllocSpriteObject(void);
 extern void func_8001CD50(s32 a0, s32 a1);
 extern void guess_BuildCircle12Points(void *a0, u16 a1);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB5DC(Unkstruct_8011D030 *arg0) {
 
@@ -389,7 +389,7 @@ void func_800CB6D4(void *a0)
 }
 
 
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB720(void *arg0) {
     u8 *p = *(u8 **)((u8 *)arg0 + 0x20);

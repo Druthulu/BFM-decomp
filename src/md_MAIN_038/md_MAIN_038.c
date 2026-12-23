@@ -242,7 +242,7 @@ void guess_FreeObjectAndSubObject_11(void) {
 
 
 
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB518(Unkstruct_8011D030 *arg0) {
 
@@ -266,7 +266,7 @@ void func_800CB574(Unkstruct_8011D030 *param_1) {
     extern void RotMatrixZ(s32 a0, void *a1);
     extern void MulMatrix0(s32 a0, void *a1, s32 a2);
     extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern void func_800CB780(Unkstruct_8011D030 *param_1);
     extern s32 D_800CCA00;
     extern s32 D_800636C8;
@@ -321,7 +321,7 @@ void func_800CB574(Unkstruct_8011D030 *param_1) {
 
 
 extern void func_800CB780(Unkstruct_8011D030 *param_1);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB728(s32 *arg0) {
     arg0[7] = arg0[7] + 1;
@@ -378,7 +378,7 @@ void func_800CB780(Unkstruct_8011D030 *param_1) {
 
 
 
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB8B4(Unkstruct_8011D030 *arg0) {
 
@@ -418,7 +418,7 @@ void func_800CB910(s32 param_1)
 
 
 extern void func_800CBA0C(Unkstruct_8011D030 *param_1);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB9B4(s32 *arg0) {
     arg0[7] = arg0[7] + 1;

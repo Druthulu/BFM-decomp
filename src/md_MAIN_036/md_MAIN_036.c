@@ -442,7 +442,7 @@ void func_800CB794(s32 arg0) {
 
 extern u8 D_80078EC1;
 extern void (*D_800CC01C[])(void);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB8B4(void *arg0) {
     if (D_80078EC1 == 0x17) {
@@ -464,7 +464,7 @@ extern void func_8001CF00(s32 a0);
 extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void *guess_AllocSpriteObject(void);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
@@ -583,7 +583,7 @@ extern void func_800CBD2C(s32 param_1);
 extern void func_800CBEB0(Unkstruct_80126B58 *a0);
 extern void func_800CBF3C(void);
 extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CBC90(s32 arg0) {
     u16 *rec = CAST_SIGN(u16 *, arg0, 0x20);

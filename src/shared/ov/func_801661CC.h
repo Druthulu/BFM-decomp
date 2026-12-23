@@ -3,7 +3,7 @@
 void func_801661CC(s32 param_1)
 {
     extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern void guess_AddVelocityToPos_4(s32 a0);
     if (((s32 (*)(s32, s32))guess_StepPairSequence)(*(s32 *)(param_1 + 0x20), param_1 + 0x24) != 0) {
         ((void (*)(s32))guess_FreeSmallObject)(param_1);

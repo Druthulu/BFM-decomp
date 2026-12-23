@@ -232,7 +232,7 @@ void func_800CD314(void *arg0) {
     extern u8 D_800CD7A4;
     extern void guess_PlaySoundUnlessSkipped(s32 a0);
     extern void guess_BuildCircle12Points(void *a0, u16 a1);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 
     register Unkstruct_8011D030 *s0 __asm__("$16");  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
@@ -294,7 +294,7 @@ void func_800CD494(Unkstruct_80126B58 *a0) {
 void func_800CD4D0(Unkstruct_8011D030 *arg0) {
     extern s32 guess_g_SmallObjectPool; // Names ledger: config/names.tsv guess_g_SmallObjectPool
     extern u8 D_800CD6E0[];
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern void guess_ZeroMemory(void *a0, s32 a1);
 
     unsigned short *p;
@@ -341,7 +341,7 @@ void func_800CD5F8(Unkstruct_8011D030 *arg0) {
     extern void *guess_AllocSpriteObject(void);
     extern void func_8001CD50(s32 a0, s32 a1);
     extern void func_800CD314(void *a0);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern u8 D_800CD7A4;
     extern u8 D_800CD7A5;
     extern u8 D_800CD7A6;

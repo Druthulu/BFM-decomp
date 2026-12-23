@@ -64,7 +64,7 @@ void func_800CAF94(s32 arg0) {
 
     extern u8   D_80078EC1;
     extern u16  guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern void func_80017DC4(void *a0, void *a1);
     extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
     extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
@@ -126,7 +126,7 @@ void func_800CB0C8(s32 arg0) {
     extern u8   D_80078EC1;
     extern u16  guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     extern Blk20 D_800AE620;
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     extern void func_80017DC4(void *a0, void *a1);
     extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
@@ -211,7 +211,7 @@ void func_800CB33C(Unkstruct_80126B58 *a0) {
 void func_800CB378(s32 arg0) {
 
     extern u8 D_80078EC1;
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern void *guess_AllocSpriteObject(void);
     extern void func_8001CD50(s32 a0, s32 a1);
     extern void guess_BuildCircle12Points(void *a0, u16 a1);
@@ -263,7 +263,7 @@ void func_800CB378(s32 arg0) {
 void func_800CB478(s32 param_1)
 {
     extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern u8 D_80078EC1;
     s32 a1;
     s32 counter;

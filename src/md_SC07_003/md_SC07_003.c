@@ -1975,11 +1975,11 @@ void func_801A28AC(Unkstruct_801202A0 *arg0)
 
 s32 func_801A2918(Unkstruct_801202A0 *arg0) {
     s32 r;
-    s32 p;
+    Unkstruct_801202A0 *p;
     r = 1;
-    p = arg0->unkD8.val;
+    p = arg0->unkD8.a;
     if (p != 0) {
-        r = *(s32 *)(p + 0xE0) != 0;
+        r = *(s32 *)((u8 *)p + 0xE0) != 0;
     }
     return r;
 }

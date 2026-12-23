@@ -250,7 +250,7 @@ void guess_FreeObjectAndSubObject_8(void) {
 
 
 
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB494(Unkstruct_8011D030 *arg0) {
 
@@ -265,7 +265,7 @@ void func_800CB494(Unkstruct_8011D030 *arg0) {
 }
 
 
-void func_800CB4F0(void *arg0) {
+void func_800CB4F0(Unkstruct_8011D030 *arg0) {
     extern s32 func_801465E4(void);
     extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
     extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
@@ -274,18 +274,18 @@ void func_800CB4F0(void *arg0) {
     extern void RotMatrixZ(s32 a0, void *a1);
     extern void MulMatrix0(s32 a0, void *a1, s32 a2);
     extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern s32 rand(void);
     extern s32 D_800CC870;
     extern s32 D_800636C8;
 
     short sv[3];
     int mtx[8];
-    s32 s3;
+    Unkstruct_80126B58 *s3;
     s32 s2;
     s32 t;
 
-    s3 = *(s32 *)((char *)arg0 + 0x34);
+    s3 = arg0->unk34.pl;
     s2 = func_801465E4();
     *(s32 *)((char *)arg0 + 0x20) = s2;
     if (s2 == 0) goto Lcall;
@@ -296,16 +296,16 @@ void func_800CB4F0(void *arg0) {
 
     sv[0] = 0;
     sv[1] = -6;
-    sv[2] = *(u16 *)((char *)arg0 + 0xE) - 0x24;
+    sv[2] = arg0->unkC.i.hi.u - 0x24;
     KR_AS(void, guess_ObjRotTransSV)(s3, sv, sv);
 
-    t = ((Unkstruct_80126B58 *)s3)->unk20.val;
+    t = s3->unk20.val;
     *(Blk16 *)((char *)arg0 + 0x38) = *(Blk16 *)(t + 0x34);
     *(Blk16 *)((char *)arg0 + 0x48) = *(Blk16 *)(t + 0x44);
 
-    *(s32 *)((char *)arg0 + 0x4C) = sv[0];
-    *(s32 *)((char *)arg0 + 0x50) = sv[1];
-    *(s32 *)((char *)arg0 + 0x54) = sv[2];
+    arg0->unk38.f.unk4C = sv[0];
+    arg0->unk38.f.unk50 = sv[1];
+    arg0->unk38.f.unk54 = sv[2];
     guess_TransformPosByObjMatrix(s3, (s32)arg0 + 4);
 
     sv[2] = 0x1800;
@@ -314,17 +314,17 @@ void func_800CB4F0(void *arg0) {
     func_80017DC4(sv, mtx);
 
     RotMatrixZ(rand() & 0xFFF, mtx);
-    MulMatrix0(((Unkstruct_80126B58 *)s3)->unk20.val + 0x34, mtx, s2 + 0x34);
+    MulMatrix0(s3->unk20.val + 0x34, mtx, s2 + 0x34);
 
     guess_SpawnSmallObject(0x13, arg0,
-                  *(short *)((char *)arg0 + 6),
-                  *(short *)((char *)arg0 + 0xA),
-                  *(short *)((char *)arg0 + 0xE),
+                  arg0->unk4.i.hi.s,
+                  arg0->unk8.i.hi.s,
+                  arg0->unkC.i.hi.s,
                   0, 0);
 
-    *(s32 *)((char *)arg0 + 0x30) = 0x80;
+    arg0->unk30.val.s = 0x80;
     func_800CB6FC(arg0);
-    *(u16 *)((char *)arg0 + 2) = *(u16 *)((char *)arg0 + 2) + 1;
+    arg0->unk2.u = arg0->unk2.u + 1;
     goto Lend;
 
 Lcall:
@@ -335,7 +335,7 @@ Lend:;
 
 void func_800CB6A4(void *arg0) {
     extern s32 func_800CB6FC(Unkstruct_8011D030 *param_1);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
     (*(s32 *)((char *)arg0 + 0x1C))++;
     if ((*(s32 *)((char *)arg0 + 0x1C)) < 2) {
@@ -393,7 +393,7 @@ s32 func_800CB6FC(Unkstruct_8011D030 *param_1) {
 
 
 
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB830(Unkstruct_8011D030 *arg0) {
 
@@ -428,7 +428,7 @@ void func_800CB88C(s32 param_1) {
 }
 
 
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern s32 func_800CB988(Unkstruct_8011D030 *param_1);
 
 void func_800CB930(void *arg0) {

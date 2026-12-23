@@ -3,7 +3,7 @@
 extern u8 D_80078EBF;
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern void func_80147364(u16 param_1, u16 param_2);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_8016A1CC(int param_1)
 {
     int iVar1;

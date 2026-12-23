@@ -284,7 +284,7 @@ void func_800CB378(s32 a0) {
 
 
 
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB424(void *arg0) {
 
@@ -300,7 +300,7 @@ void func_800CB424(void *arg0) {
 
 
 extern void *guess_AllocSpriteObject(void);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
 
 extern u8 D_800CB648;
@@ -330,7 +330,7 @@ void func_800CB480(s32 arg0)
 }
 
 
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB55C(s32 *arg0) {
     arg0[1] += arg0[4];

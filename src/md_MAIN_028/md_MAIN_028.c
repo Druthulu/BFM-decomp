@@ -385,7 +385,7 @@ void func_800CB8A0(Unkstruct_8011D030 *a0) {
 
 extern u8 D_80078EC1;
 extern void (*D_800CBEE0[])();
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CBA74(int param_1)
 {

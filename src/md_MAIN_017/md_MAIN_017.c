@@ -68,7 +68,7 @@ void func_800CAFA0(void *a0) {
     extern u8 D_80078EC1;
     extern Blk20 D_800AE620;
     extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void *, s32, s32, s32, s32, s32);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern void RotMatrixY(s32, void *);
     extern s32 rcos(s32);
     extern void guess_RotTransSVWithMatrix(s32, s32, s32);
@@ -155,7 +155,7 @@ void func_800CB1CC(Unkstruct_8011D030 *arg0) {
 void func_800CB2CC(void *a0) {
     extern u8 D_80078EC1;
     extern void func_801493D0(s32, s32, s32);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
     s32 *s2 = *(s32 **)((s32)a0 + 0x34);
     if (D_80078EC1 == 0x11) {

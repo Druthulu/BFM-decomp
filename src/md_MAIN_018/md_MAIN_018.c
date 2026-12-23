@@ -83,14 +83,14 @@ extern s16 D_800CB5F6;
 extern u8 D_800D387C[];
 extern void guess_BuildCircle12Points(void *, u16);
 extern void *guess_AllocSpriteObject(void);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
 extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
 
 void func_800CAFE0(Unkstruct_8011D030 *param_1) {
     s32 pad[2];
     s32 node;
-    s32 node2;
+    Unkstruct_800B5BD8 *node2;
     u32 hw;
     u32 sh;
     s32 sext;
@@ -132,13 +132,13 @@ void func_800CAFE0(Unkstruct_8011D030 *param_1) {
         ((void (*)(void *))guess_FreeSmallObject)(param_1);
         return;
     }
-    param_1->unk34.val = node2;
+    param_1->unk34.s = node2;
     guess_InitObjectKind6(node2, D_800CB860);
-    ((Unkstruct_800B5BD8 *)node2)->head.unk2C.u = 0xC001;
-    ((Unkstruct_800B5BD8 *)node2)->head.unk4.u |= 0xD0000000;
-    ((Unkstruct_800B5BD8 *)node2)->head.unk8.w.unk8.u = param_1->unk4.i.hi.u;
-    ((Unkstruct_800B5BD8 *)node2)->head.unk8.w.unkA.u = param_1->unk8.i.hi.u;
-    ((Unkstruct_800B5BD8 *)node2)->head.unk8.w.unkC.u = param_1->unkC.i.hi.u;
+    node2->head.unk2C.u = 0xC001;
+    node2->head.unk4.u |= 0xD0000000;
+    node2->head.unk8.w.unk8.u = param_1->unk4.i.hi.u;
+    node2->head.unk8.w.unkA.u = param_1->unk8.i.hi.u;
+    node2->head.unk8.w.unkC.u = param_1->unkC.i.hi.u;
 }
 
 
@@ -146,7 +146,7 @@ void func_800CB168(void *arg0) {
     extern u8 D_80078EC1;
     extern s32 rand(void);
     extern s32 func_80146AB4(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s32 a6);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern void guess_RequestSound(s32 a0, s32 a1);
     extern u16 D_80126BC8;
     extern u16 D_80126BCA;
@@ -228,7 +228,7 @@ void func_800CB328(void *a0) {
     extern void RotMatrixY(s32, void *);
     extern void guess_RotTransSVWithMatrix(s32, s32, s32);
     extern void guess_ZeroMemory(s8 *, s32);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern s16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
     extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
     extern s16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ

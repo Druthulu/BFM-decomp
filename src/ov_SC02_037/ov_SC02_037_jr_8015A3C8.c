@@ -1177,7 +1177,7 @@ extern s32 func_80146B9C(D_87298 *arg0);
 extern s32 func_80146AB4(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s32 a6);
 extern s32 func_80146B9C(D_87298 *arg0);
 extern u16 D_8011DA28;
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern void guess_SetStep(Unkstruct_80126B58 *a0, s16 a1);
 extern void guess_NextStep(void *a0);
 extern void func_80146CB4(Unkstruct_80126B58 *a0);
@@ -6119,7 +6119,7 @@ void func_80162834(void *a0) {
 // @unstuck(P36): none — MATCH (stub: alloc + global init + two calls; $s0 holds param_1 across calls)
 
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
-extern void func_80162968(s32 a0);
+extern void func_80162968(Unkstruct_80162870 *param_1);
 extern s32 func_80162ACC(u8 *a0);
 
 
@@ -6229,7 +6229,7 @@ extern void guess_ZeroMemory(void *a0, s32 a1);
 
 
 s32 func_80163408(s32 param_1, s32 param_2, s32 param_3, s32 param_4) {
-    extern int func_8016345C(int, unsigned short, int, unsigned short, void *);
+    extern s32 func_8016345C(Ent_80164930_80164930 *a0, u16 a1, s32 a2, u16 a3, s32 a4);
     extern char aD8018393C_80163408[8] __asm__("D_801C7E20");
 
     unsigned char sp18[8];
@@ -7118,7 +7118,7 @@ void func_80165FA4(s32 arg0, s32 arg1, s32 arg2)
 
 
 s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-s32 guess_FreeSmallObject(u8 *a0);
+s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void guess_AddVelocityToPos_4(s32 a0);
 
 #include "../shared/ov/func_801661CC.h"
@@ -7416,7 +7416,7 @@ s32 func_80166994(param_1, param_2, param_3, param_4)
 
 
 extern void guess_ZeroMemory(void *a0, s32 a1);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_80166F58(s32 param_1, s32 param_2, s32 param_3, s32 param_4)
 {
@@ -7455,7 +7455,7 @@ void func_80166F58(s32 param_1, s32 param_2, s32 param_3, s32 param_4)
 
 
 
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 #include "../shared/ov/func_8016706C.h"
 
@@ -7622,7 +7622,7 @@ void func_801670E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
 
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern void func_801670E4(s32 a0, s32 a1, s32 a2, s32 a3);
 
 
@@ -7927,7 +7927,7 @@ void func_801681FC(s32 param_1) {
 
 
 void func_8016829C(s32 a0) {
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern s32 func_80166994(s32 a0, s32 a1, s32 a2, s32 a3);
     s32 *s0 = (s32 *)a0;
     if ((((Unkstruct_80126B58 *)*(s32 *)(a0 + 0x34))->unk44.s & 0x2) == 0) {
@@ -7970,7 +7970,7 @@ void func_80168430(s32 param_1) {
 
 
 void func_801684B4(s32 a0) {
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern s32 func_80166994(s32 a0, s32 a1, s32 a2, s32 a3);
     s32 *s0 = (s32 *)a0;
     if ((((Unkstruct_80126B58 *)*(s32 *)(a0 + 0x34))->unk44.s & 0x2) == 0) {
@@ -8119,7 +8119,7 @@ void func_80168828(s32 param_1)
 #include "../shared/ov/func_80168A14.h"
 
 
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 #define SHARED_FN func_80168A88
 #include "../shared/ov/cls_e5d62a31b595.h"
 #undef SHARED_FN
@@ -8137,7 +8137,7 @@ extern void func_80168BDC(s32 a0, s32 a1, s32 a2, s32 a3);
 
 
 void func_80168BDC(s32 param_1, s32 param_2, s32 param_3, s32 param_4);
-s32 guess_FreeSmallObject(u8 *a0);
+s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 #include "../shared/ov/func_80168B70.h"
 
@@ -8497,7 +8497,7 @@ extern void ApplyTransposeMatrixLV(void *a0, void *a1, void *a2);
 extern s32 ratan2(s32 a0, s32 a1);
 extern void func_80048D9C(void *a0, void *a1);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_80169BBC(s32 arg0) {
 
@@ -8582,7 +8582,7 @@ void func_80169BBC(s32 arg0) {
 extern void func_800D1FC8(s32 a0, s32 a1);
 extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 
 void func_80169F3C(int param_1)
@@ -8611,7 +8611,7 @@ void func_80169F3C(int param_1)
 
 
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-extern s32 guess_FreeSmallObject(u8 *a0);
+extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 #define SHARED_FN guess_StepPairSequenceAndFree
 #include "../shared/multi/cls_5d5ada925fc2.h"
 #undef SHARED_FN

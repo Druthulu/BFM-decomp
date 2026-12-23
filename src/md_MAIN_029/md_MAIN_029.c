@@ -114,7 +114,7 @@ extern s16 D_80126BC8;
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 
 s32 func_80146AB4(s32, void *, s32, s32, s32, s32, s32);
-s32 guess_FreeSmallObject(u8 *a0);
+s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void guess_RequestSound(s32, s32);
 
 void func_800CB0D0(Unkstruct_8011D030 *arg0) {
@@ -180,7 +180,7 @@ void func_800CB2AC(void *a0)
     extern s16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
     extern void RotMatrixY(s32, void *);
     extern void guess_RotTransSVWithMatrix(s32, s32, s32);
-    extern s32 guess_FreeSmallObject(u8 *a0);
+    extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
     u8 *s1;
     u8 *p;

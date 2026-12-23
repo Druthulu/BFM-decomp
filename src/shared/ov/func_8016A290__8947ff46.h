@@ -1,6 +1,6 @@
 /* func_8016A290 — shared body (overlay slot 0x80128158, h_exact 8947ff46). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8016A290(s32 param_1, void *param_2, void *param_3) {
+void func_8016A290(Unkstruct_8011D030 *param_1, void *param_2, void *param_3) {
     extern u8 D_80182360;
     extern u8 D_80182374[];
 
@@ -14,25 +14,25 @@ void func_8016A290(s32 param_1, void *param_2, void *param_3) {
     u16 i;
     u16 t;
     s32 flags;
-    s32 iVar3;
+    Unkstruct_80126B58 *iVar3;
 
-    iVar3 = *(s32 *)(param_1 + 0x34);
+    iVar3 = param_1->unk34.pl;
 
     center.vx = (*((s16 *)param_2) + *((s16 *)param_3)) >> 1;
     center.vy = (((s16 *)param_2)[1] + ((s16 *)param_3)[1]) >> 1;
     center.vz = (((s16 *)param_2)[2] + ((s16 *)param_3)[2]) >> 1;
-    ((void(*)(s32, void *, void *))guess_ObjRotTransSV)(iVar3, &center, &center);
+    ((void(*)(void *, void *, void *))guess_ObjRotTransSV)(iVar3, &center, &center);
 
-    *(u16 *)(param_1 + 0x6) = *(u16 *)&center.vx;
-    *(u16 *)(param_1 + 0xA) = *(u16 *)&center.vy;
-    *(u16 *)(param_1 + 0xE) = *(u16 *)&center.vz;
+    CAST_ALIAS(u16, (u8 *)param_1, 0x6) = *(u16 *)&center.vx;
+    CAST_ALIAS(u16, (u8 *)param_1, 0xA) = *(u16 *)&center.vy;
+    param_1->unkC.i.hi.u = *(u16 *)&center.vz;
     func_800D20C0(&center, &diff, 8);
     func_80017E68(&center, &mtx);
 
     diff.vx = *(u16 *)((s16 *)param_3) - *(u16 *)((s16 *)param_2);
     diff.vy = *(u16 *)(((s16 *)param_3) + 1) - *(u16 *)(((s16 *)param_2) + 1);
     diff.vz = *(u16 *)(((s16 *)param_3) + 2) - *(u16 *)(((s16 *)param_2) + 2);
-    ((void(*)(s32, void *, void *))ApplyMatrixSV)(*(s32 *)(iVar3 + 0x20) + 0x34, &diff, &diff);
+    ((void(*)(s32, void *, void *))ApplyMatrixSV)(iVar3->unk20.val + 0x34, &diff, &diff);
     func_800D23D0(&diff);
     RotMatrixYXZ(&diff, &mtx);
 
@@ -51,11 +51,11 @@ void func_8016A290(s32 param_1, void *param_2, void *param_3) {
     req.unk0.v0.v[1].vx = 0;
     flags = guess_g_FrameCounter;
     if (flags & 1) {
-        req.unk20.v1.unk0[1].r = *(s32 *)(param_1 + 0x30) + 0x20;
+        req.unk20.v1.unk0[1].r = param_1->unk30.val.s + 0x20;
     } else if (flags & 2) {
-        req.unk20.v1.unk0[1].r = *(s32 *)(param_1 + 0x30) + 0x40;
+        req.unk20.v1.unk0[1].r = param_1->unk30.val.s + 0x40;
     } else {
-        req.unk20.v1.unk0[1].r = *(s32 *)(param_1 + 0x30);
+        req.unk20.v1.unk0[1].r = param_1->unk30.val.s;
     }
 
     p = ((u8 *)&D_80182360);
