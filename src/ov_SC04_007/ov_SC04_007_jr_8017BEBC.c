@@ -4534,7 +4534,7 @@ extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 
 extern void func_8001CF00(s32 a0);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
    /* == the TU's own `SV3` (engine_types.h:612); renamed only because
 extern void func_8001CF00(s32 a0);          /* canonical def: src/800.c:6059 void func_8001CF00(s32 a0) */
 extern s32 guess_AllocModelObject(void);            /* already declared this way + cast-called elsewhere in this TU */
@@ -6346,7 +6346,7 @@ void func_80182074(s32 a0) {
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
    /* == the TU's own `SV3` (engine_types.h:612); renamed only because
 
 extern s32 func_80132EF4(void *a0, s32 a1);
@@ -6363,7 +6363,7 @@ extern s32 func_80182358(s32 a0, u16 a1);
 s32 func_801821DC(s32 a0) {
     s32 s2;
 
-    s2 = func_80132EF4(a0, 0x4F);
+    s2 = (s32)func_80132EF4(a0, 0x4F);
     if (s2 == 0) {
         return 0;
     }

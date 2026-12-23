@@ -5419,7 +5419,7 @@ void func_80180404(int a, s16 *b, M8_801312D0 *c, M8_801312D0 *d,
  * src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c, so typed by access width / by
  * the canonical global signature found elsewhere in the codebase) ---- */
 
-extern s32 guess_AllocSpriteObjectHigh(void);           /* real global sig is void(void); cast-called for its $v0 side effect,
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);           /* real global sig is void(void); cast-called for its $v0 side effect,
                                                 same idiom already used in this TU for guess_AllocModelObject (line ~3897) */
 extern void func_8001CF00(s32 a0);          /* canonical def: src/800.c:6059 void func_8001CF00(s32 a0) */
 extern s32 guess_AllocModelObject(void);            /* already declared this way + cast-called elsewhere in this TU */
@@ -8788,7 +8788,7 @@ void func_80185A08(s32 a0) {
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
    /* == the TU's own `SV3` (engine_types.h:612); renamed only because
 
 extern s32 func_80132EF4(void *a0, s32 a1);
@@ -8805,7 +8805,7 @@ extern s32 func_80185CEC(s32 a0, u16 a1);
 s32 func_80185B70(s32 a0) {
     s32 s2;
 
-    s2 = func_80132EF4(a0, 0x4F);
+    s2 = (s32)func_80132EF4(a0, 0x4F);
     if (s2 == 0) {
         return 0;
     }
@@ -9834,7 +9834,7 @@ extern s32 D_801BEE74;
 extern s32 D_801BEE7C;
 
 extern void SetTransMatrix(void *a0);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void RotMatrixY(s32 a0, void *a1);
 extern void SetRotMatrix(void *a0);
 extern void RotTransSV(void *a0, void *a1, void *a2);
@@ -9845,7 +9845,7 @@ void func_80187714(s32 a0)
     MATRIX u;
     u16 sv[4];
     u16 tv[4];
-    s32 s0;
+    Unkstruct_8011DB30 *s0;
     s16 ang;
 
     u.t[0] = CAST_SIGN(s16, a0, 6);
@@ -9861,11 +9861,11 @@ void func_80187714(s32 a0)
             RotMatrixY(ang, &u);
             SetRotMatrix(&u);
             RotTransSV(&D_801BEE74, sv, tv);
-            ((Unkstruct_8011DB30 *)s0)->unk4.i.hi.s = sv[0];
-            ((Unkstruct_8011DB30 *)s0)->unk8.i.hi.s = sv[1];
-            ((Unkstruct_8011DB30 *)s0)->unkC.i.hi.s = sv[2];
+            s0->unk4.i.hi.s = sv[0];
+            s0->unk8.i.hi.s = sv[1];
+            s0->unkC.i.hi.s = sv[2];
             ApplyRotMatrixLV(&D_801BEE7C, (void *)(a0 + 0x10));
-            ((Unkstruct_8011DB30 *)s0)->unk34.val.s = 0x4000;
+            s0->unk34.val.s = 0x4000;
         }
         ang += 0x200;
     } while (ang < 0x1000);

@@ -2724,7 +2724,7 @@ extern u16 D_80126B96;
 extern s16 D_80126B98;
 extern void func_8017F1C0(s32 a0);
 extern s32 func_8017F30C(s32 a0);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 extern s32 func_8017F0D4(s32 param_1);
 extern void (*D_80191058[])(void);
@@ -2951,7 +2951,7 @@ void func_80180F30(s32 target, u16 *cur, s32 step)
 
 
 extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
@@ -3076,15 +3076,15 @@ extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202
 #undef SHARED_FN
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 s32 func_80181468(a0, a1)
 s32 a0;
 s32 a1;
 {
-    extern s32 func_80132EF4(void *a0, s32 a1);
+    extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
     extern s32 rand(void);
-    s32 s0;
+    Unkstruct_8011DB30 *s0;
     s32 rr;
     s32 x1;
     s32 x2;
@@ -3095,17 +3095,17 @@ s32 a1;
             s0 = func_80132EF4(a0, 0x22);
             if (s0 != 0) {
                 rr = rand();
-                x1 = ((Unkstruct_8011DB30 *)s0)->unk4.i.hi.u;
+                x1 = s0->unk4.i.hi.u;
                 x1 = x1 - 0x10;
-                ((Unkstruct_8011DB30 *)s0)->unk4.i.hi.u = x1 + (rr & 0x1F);
+                s0->unk4.i.hi.u = x1 + (rr & 0x1F);
                 rr = rand();
-                ((Unkstruct_8011DB30 *)s0)->unk14.val.s = -0x40000;
-                x2 = ((Unkstruct_8011DB30 *)s0)->unkC.i.hi.u;
+                s0->unk14.val.s = -0x40000;
+                x2 = s0->unkC.i.hi.u;
                 x2 = x2 - 0x10;
-                ((Unkstruct_8011DB30 *)s0)->unkC.i.hi.u = x2 + (rr & 0x1F);
-                ((Unkstruct_8011DB30 *)s0)->unk34.i.lo.u = a1;
-                ((Unkstruct_800B5BD8 *)*(s32 *)(s0 + 0x20))->head.unk2C.u = 0xC010;
-                *(u32 *)(((Unkstruct_8011DB30 *)s0)->unk20.val + 0x4) |= 0x40000000;
+                s0->unkC.i.hi.u = x2 + (rr & 0x1F);
+                s0->unk34.i.lo.u = a1;
+                ((Unkstruct_800B5BD8 *)s0->unk20.val)->head.unk2C.u = 0xC010;
+                *(u32 *)(s0->unk20.val + 0x4) |= 0x40000000;
             }
             return 1;
         }
@@ -3295,7 +3295,7 @@ void func_801817D8(s32 a0) {
 extern s32 func_8012CBCC(s32 a0);
 extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
@@ -3305,7 +3305,7 @@ extern u8 D_800D3918[];
 void func_801818E4(s32 param_1) {
     s32 s0 = param_1;
     s32 r;
-    s32 v;
+    Unkstruct_8011DB30 *v;
 
     r = ((s32 (*)(s32))func_8012CBCC)(s0);
     if (func_8012D5E4(s0, (s32)&D_801AD444, (s32)&D_800D3918, 0x40) == 0) {
@@ -3314,7 +3314,7 @@ void func_801818E4(s32 param_1) {
                           CAST_SIGN(s16, s0, 0xE), 0, 0);
             v = func_80132EF4(s0, 0x22);
             if (v != 0) {
-                ((Unkstruct_8011DB30 *)v)->unk34.i.lo.u = 0x2000;
+                v->unk34.i.lo.u = 0x2000;
             }
         } else {
             if (guess_TickWaitTimer(s0) == 0) {

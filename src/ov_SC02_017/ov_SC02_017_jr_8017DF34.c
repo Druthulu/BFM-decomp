@@ -7679,7 +7679,7 @@ void func_8018590C(s32 a0)
 #include "common.h"
 
 extern s32 rand(void);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_8012B0B4(u32 *param_1, s32 param_2, s32 param_3);
 extern void guess_RequestSound(s32 a0, s32 a1);
 

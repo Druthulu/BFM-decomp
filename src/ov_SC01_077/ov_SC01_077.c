@@ -3467,7 +3467,7 @@ void func_801442F8(int param_1)
 // @unstuck(P36): none — MATCH expected; call-crossing param_1->$s1, iVar3->$s0 natural regalloc
 #include "common.h"
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern u8 D_80188434;
@@ -3595,7 +3595,7 @@ void func_8014477C(void *param_1) {
 // @unstuck(P36): none — MATCH (66 ins). Pins: $s0=guess_AllocSpriteObjectHigh result, $s1=param, $v0=byte const b (forces sb-first + $v0 reuse for 0x6000/0x400/0x4000); separate var e for the 0xE load keeps it in $v1 stored last.
 #include "common.h"
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 

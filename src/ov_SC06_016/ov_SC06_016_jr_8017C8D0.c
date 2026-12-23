@@ -4222,7 +4222,7 @@ void func_8017FE54(void *a0) {
 
 extern void guess_BuildCircle12Points(void *, unsigned short);
 extern void guess_InitObjectKind6(int, void *);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_801800E0(void *a0);
 extern void func_801806FC(void *a0);
 
@@ -4262,7 +4262,7 @@ void func_8017FE90(void *a0)
     sz = 0x1000;
     pp = D_8019FA00;
 loop:
-    obj = guess_AllocSpriteObjectHigh();
+    obj = (s32)guess_AllocSpriteObjectHigh();
     *pp = (void *)obj;
     if (obj != 0) {
         guess_InitObjectKind6(obj, D_8019FA10);
@@ -4280,7 +4280,7 @@ loop:
     guess_BuildCircle12Points(D_8019FA50, 0xE0);
     *(Blk4_8017FE90 *)D_8019FA50 = D_8019E29C;
     *(Blk4_8017FE90 *)D_8019FA54 = *(Blk4_8017FE90 *)D_8019E28C;
-    obj = guess_AllocSpriteObjectHigh();
+    obj = (s32)guess_AllocSpriteObjectHigh();
     D_8019FAD0 = (void *)obj;
     if (obj != 0) {
         guess_InitObjectKind6(obj, D_8019FA50);
@@ -4294,7 +4294,7 @@ loop:
     guess_BuildCircle12Points(p, 0xC0);
     *(Blk4_8017FE90 *)&D_8019FA50[0x40] = D_8019E29C;
     *(Blk4_8017FE90 *)D_8019FA94 = *(Blk4_8017FE90 *)D_8019E28C;
-    obj = guess_AllocSpriteObjectHigh();
+    obj = (s32)guess_AllocSpriteObjectHigh();
     D_8019FAD4 = (void *)obj;
     if (obj != 0) {
         guess_InitObjectKind6(obj, p);
@@ -4588,7 +4588,7 @@ void func_8018048C(void *a0) {
 
 
 extern void guess_BuildCircle12Points(void *, unsigned short);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CD50(s32 a0, s32 a1);
 extern u8 D_8019FAD8[];
 extern u8 D_8019E28C[];

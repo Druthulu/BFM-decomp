@@ -2689,7 +2689,7 @@ extern s32 D_80193338;
 extern void func_8017DAE0(s32 param_1);
 extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32, s32, s32);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
 extern s32 func_8012BE54(s32);
 extern void func_8017EC4C(s32);
@@ -3703,7 +3703,7 @@ void func_80183408(s32 target, u16 *cur, s32 step)
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
@@ -3717,7 +3717,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 #define SHARED_FN func_80183598
 #include "../shared/ov/cls_9b9f6fec2556.h"
@@ -3836,9 +3836,9 @@ extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202
 
 
 s32 func_80183940(s32 a0, s32 a1) {
-    extern s32 func_80132EF4(void *a0, s32 a1);
+    extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
     extern s32 rand(void);
-    s32 s0;
+    Unkstruct_8011DB30 *s0;
     s32 rr;
     s32 x1;
     s32 x2;
@@ -3849,17 +3849,17 @@ s32 func_80183940(s32 a0, s32 a1) {
             s0 = func_80132EF4(a0, 0x22);
             if (s0 != 0) {
                 rr = rand();
-                x1 = ((Unkstruct_8011DB30 *)s0)->unk4.i.hi.u;
+                x1 = s0->unk4.i.hi.u;
                 x1 = x1 - 0x10;
-                ((Unkstruct_8011DB30 *)s0)->unk4.i.hi.u = x1 + (rr & 0x1F);
+                s0->unk4.i.hi.u = x1 + (rr & 0x1F);
                 rr = rand();
-                ((Unkstruct_8011DB30 *)s0)->unk14.val.s = -0x40000;
-                x2 = ((Unkstruct_8011DB30 *)s0)->unkC.i.hi.u;
+                s0->unk14.val.s = -0x40000;
+                x2 = s0->unkC.i.hi.u;
                 x2 = x2 - 0x10;
-                ((Unkstruct_8011DB30 *)s0)->unkC.i.hi.u = x2 + (rr & 0x1F);
-                ((Unkstruct_8011DB30 *)s0)->unk34.i.lo.u = a1;
-                ((Unkstruct_800B5BD8 *)*(s32 *)(s0 + 0x20))->head.unk2C.u = 0xC010;
-                *(u32 *)(((Unkstruct_8011DB30 *)s0)->unk20.val + 0x4) |= 0x40000000;
+                s0->unkC.i.hi.u = x2 + (rr & 0x1F);
+                s0->unk34.i.lo.u = a1;
+                ((Unkstruct_800B5BD8 *)s0->unk20.val)->head.unk2C.u = 0xC010;
+                *(u32 *)(s0->unk20.val + 0x4) |= 0x40000000;
             }
             return 1;
         }

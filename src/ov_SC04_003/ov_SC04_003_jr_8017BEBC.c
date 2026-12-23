@@ -3249,7 +3249,7 @@ extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 
 extern void func_8001CF00(s32 a0);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
    /* == the TU's own `SV3` (engine_types.h:612); renamed only because
 extern void func_8001CF00(s32 a0);          /* canonical def: src/800.c:6059 void func_8001CF00(s32 a0) */
 extern s32 guess_AllocModelObject(void);            /* already declared this way + cast-called elsewhere in this TU */
@@ -4769,7 +4769,7 @@ extern s32 D_80197764;
 extern s32 D_8019BA60[4];
 extern s32 D_8019BA70[3];
 extern s32 D_8019BA7C;
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern u8 D_8019321C[0x20];
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
@@ -4781,7 +4781,7 @@ extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 void func_8018025C(s32 param_1) {
     s32 iVar1;
     s32 i;
-    s32 q;
+    Unkstruct_8011DB30 *q;
     s32 fill;
     u16 v1;
 
@@ -4818,8 +4818,8 @@ void func_8018025C(s32 param_1) {
     ((Unkstruct_801202A0 *)param_1)->unk2.s = v1;
     q = func_80132EF4(param_1, 0x23);
     if (q != 0) {
-        *(u16 *)(q + 0x34) = 0x2001;
-        *(u16 *)(q + 0xA) = *(u16 *)(q + 0xA) - 0x38;
+        q->unk34.i.lo.u = 0x2001;
+        q->unk8.i.hi.u = q->unk8.i.hi.u - 0x38;
     }
 }
 
@@ -5127,7 +5127,7 @@ tail:
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
@@ -5143,10 +5143,10 @@ void func_80180A78(s32 param_1) {
     } else {
         (((Unkstruct_801202A0 *)s0)->unk1C.s)++;
         if ((((Unkstruct_801202A0 *)s0)->unk1C.s & 3) == 0) {
-            s32 p = func_80132EF4(s0, 0x22);
+            Unkstruct_8011DB30 *p = func_80132EF4(s0, 0x22);
             if (p != 0) {
-                *(u16 *)(p + 0x34) = 0x1000;
-                *(u16 *)(p + 0xA) = *(u16 *)(p + 0xA) - 0x28;
+                p->unk34.i.lo.u = 0x1000;
+                p->unk8.i.hi.u = p->unk8.i.hi.u - 0x28;
             }
         }
     }
@@ -5413,7 +5413,7 @@ extern void RotMatrixY(s32 a0, void *a1);
 extern void ApplyRotMatrixLV(void *a0, void *a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern u8 D_80190E7C;
 extern s32 *D_80190E84;
@@ -5423,7 +5423,7 @@ void func_80181184(s32 p)
     Blk20 m;
     u16 lv[3];
     Vec3s sv;
-    s32 s0;
+    Unkstruct_8011DB30 *s0;
     s16 i;
 
     m.t[0] = CAST_SIGN(s16, p, 6);
@@ -5440,11 +5440,11 @@ void func_80181184(s32 p)
         RotMatrixY(i, &m);
         SetRotMatrix(&m);
         RotTransSV(&D_80190E7C, lv, &sv);
-        ((Unkstruct_8011DB30 *)s0)->unk4.i.hi.s = lv[0];
-        ((Unkstruct_8011DB30 *)s0)->unk8.i.hi.s = lv[1];
-        ((Unkstruct_8011DB30 *)s0)->unkC.i.hi.s = lv[2];
+        s0->unk4.i.hi.s = lv[0];
+        s0->unk8.i.hi.s = lv[1];
+        s0->unkC.i.hi.s = lv[2];
         ApplyRotMatrixLV(&D_80190E84, (void *)(p + 0x10));
-        ((Unkstruct_8011DB30 *)s0)->unk34.val.s = 0x4000;
+        s0->unk34.val.s = 0x4000;
     }
 }
 
@@ -5677,7 +5677,7 @@ void func_801816CC(void *a0) {
 extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBF4(s32 a0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
@@ -5689,7 +5689,7 @@ extern s32 D_80126D50;
 
 void func_80181708(s32 param_1) {
     s32 s0 = param_1;
-    s32 v;
+    Unkstruct_8011DB30 *v;
 
     guess_SetLocalVelocity(s0, (s32)&D_8019825C);
     if (((s32 (*)(s32))func_8012CBF4)(s0) != 0) {
@@ -5697,7 +5697,7 @@ void func_80181708(s32 param_1) {
                       CAST_SIGN(s16, s0, 0xE), 0, 0);
         v = func_80132EF4(s0, 0x22);
         if (v != 0) {
-            ((Unkstruct_8011DB30 *)v)->unk34.i.lo.u = 0x2000;
+            v->unk34.i.lo.u = 0x2000;
         }
     } else {
         if (func_8012D5E4(s0, (s32)&D_80198268, (s32)&D_800D3918, 0x19) == 0 &&

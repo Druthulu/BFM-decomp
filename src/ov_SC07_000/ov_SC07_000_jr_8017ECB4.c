@@ -2944,14 +2944,14 @@ void func_8017F098(s32 a0) {
 
 
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void D_801BCE04;
 
 void func_8017F0D0(s32 s0)
 {
-    s32 v1;
+    Unkstruct_8011DB30 *v1;
 
     guess_StartActorSequence(s0, (void *)&D_801BCE04);
     CAST_WIDTH(s32, s0, 0x10) = 0x00080000;
@@ -2960,7 +2960,7 @@ void func_8017F0D0(s32 s0)
     ((Unkstruct_801202A0 *)s0)->unk1C.s = 0xC;
     v1 = func_80132EF4(s0, 0x76);
     if (v1 != 0) {
-        *(u16 *)(v1 + 0xA) = *(u16 *)(v1 + 0xA) - 0x50;
+        v1->unk8.i.hi.u = v1->unk8.i.hi.u - 0x50;
     }
     func_8012AD44((s32 *)s0, 6);
     guess_RequestSound(0xC1B, 0);
@@ -2971,7 +2971,7 @@ extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8017F888(s32 *a0, s32 *a1);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s16 D_801D0B7C;
@@ -3051,7 +3051,7 @@ void func_8017F15C(s32 s0)
         ((Unkstruct_801202A0 *)s0)->unk14.val = -0x160000;
         CAST_WIDTH(s32, s0, 0x18) = 0x00180000;
         ((Unkstruct_801202A0 *)s0)->unk1C.s = 0xC;
-        v1 = func_80132EF4(s0, 0x76);
+        v1 = (s32)func_80132EF4(s0, 0x76);
         if (v1 != 0) {
             *(u16 *)(v1 + 0xA) = *(u16 *)(v1 + 0xA) - 0x50;
         }
@@ -3070,18 +3070,18 @@ void func_8017F3C0(void *a0) {
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 void func_8017F3FC(s32 arg0)
 {
-    s32 obj;
+    Unkstruct_8011DB30 *obj;
 
     obj = func_80132EF4(arg0, 0x22);
     if (obj != 0) {
-        CAST_WIDTH(s32, obj, 0x34) = 0x2000;
-        CAST_WIDTH(s32, obj, 0x10) = -(*(s32 *)(arg0 + 0x10) >> 2);
-        ((Unkstruct_8011DB30 *)obj)->unk14.val.s = -0x4000;
-        CAST_WIDTH(s32, obj, 0x18) = -(*(s32 *)(arg0 + 0x18) >> 2);
+        CAST_WIDTH(s32, (u8 *)obj, 0x34) = 0x2000;
+        CAST_WIDTH(s32, (u8 *)obj, 0x10) = -(*(s32 *)(arg0 + 0x10) >> 2);
+        obj->unk14.val.s = -0x4000;
+        CAST_WIDTH(s32, (u8 *)obj, 0x18) = -(*(s32 *)(arg0 + 0x18) >> 2);
     }
 }
 
@@ -3141,7 +3141,7 @@ void func_8017F554(s32 a0)
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -3149,7 +3149,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 void func_8017F59C(void *a0) {
     s32 s0 = (s32)a0;
     extern u8 D_801CCFA8[];
-    s32 obj;
+    Unkstruct_8011DB30 *obj;
     s32 y;
 
     CAST_WIDTH(s32, s0, 0x10) = (((Unkstruct_801202A0 *)s0)->unk64->unk4.val - CAST_WIDTH(s32, s0, 4)) >> 4;
@@ -3159,9 +3159,9 @@ void func_8017F59C(void *a0) {
     ((Unkstruct_801202A0 *)s0)->unk1C.s = 0x10;
     obj = func_80132EF4(s0, 0x77);
     if (obj != 0) {
-        CAST_WIDTH(s32, obj, 4) += CAST_WIDTH(s32, s0, 0x10) * 4;
-        CAST_WIDTH(s32, obj, 8) += -0x300000 + (((Unkstruct_801202A0 *)s0)->unk14.val * 4);
-        CAST_WIDTH(s32, obj, 0xC) += CAST_WIDTH(s32, s0, 0x18) * 4;
+        CAST_WIDTH(s32, (u8 *)obj, 4) += CAST_WIDTH(s32, s0, 0x10) * 4;
+        CAST_WIDTH(s32, (u8 *)obj, 8) += -0x300000 + (((Unkstruct_801202A0 *)s0)->unk14.val * 4);
+        CAST_WIDTH(s32, (u8 *)obj, 0xC) += CAST_WIDTH(s32, s0, 0x18) * 4;
     }
     do { guess_StartActorSequence(s0, D_801CCFA8); } while (0);
     func_8012AD44((s32 *)s0, 3);
@@ -3175,7 +3175,7 @@ extern u8 D_80186584[];
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -3183,7 +3183,7 @@ extern u8 D_801CCFA8[];
 
 void func_8017F69C(s32 s0) {
     s32 v0;
-    s32 obj;
+    Unkstruct_8011DB30 *obj;
     s32 y;
 
     switch (((Unkstruct_801202A0 *)s0)->unk34.u) {
@@ -3214,9 +3214,9 @@ void func_8017F69C(s32 s0) {
         ((Unkstruct_801202A0 *)s0)->unk1C.s = 0x10;
         obj = func_80132EF4(s0, 0x77);
         if (obj != 0) {
-            CAST_WIDTH(s32, obj, 4) += CAST_WIDTH(s32, s0, 0x10) * 4;
-            CAST_WIDTH(s32, obj, 8) += -0x300000 + (((Unkstruct_801202A0 *)s0)->unk14.val * 4);
-            CAST_WIDTH(s32, obj, 0xC) += CAST_WIDTH(s32, s0, 0x18) * 4;
+            CAST_WIDTH(s32, (u8 *)obj, 4) += CAST_WIDTH(s32, s0, 0x10) * 4;
+            CAST_WIDTH(s32, (u8 *)obj, 8) += -0x300000 + (((Unkstruct_801202A0 *)s0)->unk14.val * 4);
+            CAST_WIDTH(s32, (u8 *)obj, 0xC) += CAST_WIDTH(s32, s0, 0x18) * 4;
         }
         guess_StartActorSequence(s0, D_801CCFA8);
         func_8012AD44((s32 *)s0, 3);

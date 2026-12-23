@@ -2782,7 +2782,7 @@ extern void func_801844AC(s32 param_1);
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);   /* TU spelling (line 329) — cast at use */
 extern void func_800D1724(s32 a0);
 extern s32  func_801789AC(s32 arg0);
@@ -2796,7 +2796,7 @@ void func_8018473C(void *a0) {
     s16 out2[2];  /* 0x18 */
     u8 *wk = (u8 *)&guess_g_PlayerActor;
     s32 v;
-    s32 t;
+    Unkstruct_8011DB30 *t;
 
     switch (((Unkstruct_801202A0 *)a0)->unk34.u) {
     case 0:
@@ -2814,9 +2814,9 @@ void func_8018473C(void *a0) {
         }
         t = func_80132EF4((s32)a0, 0x7D);
         if (t != 0) {
-            *(u16 *)(t + 0xA) -= ((Unkstruct_801202A0 *)a0)->unk1C.s << 6;
-            *(u16 *)(t + 0x34) = D_801941E8[((Unkstruct_801202A0 *)a0)->unk1C.s];
-            *(s16 *)(t + 0x36) = 0xA - ((Unkstruct_801202A0 *)a0)->unk1C.s;
+            t->unk8.i.hi.u -= ((Unkstruct_801202A0 *)a0)->unk1C.s << 6;
+            t->unk34.i.lo.u = D_801941E8[((Unkstruct_801202A0 *)a0)->unk1C.s];
+            t->unk34.i.hi.s = 0xA - ((Unkstruct_801202A0 *)a0)->unk1C.s;
         }
         break;
     case 2:
@@ -2899,13 +2899,13 @@ void func_80184988(s32 param_1) {
 
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 
 s32 func_801849DC(s32 a0, s32 a1, s16 a2, s16 a3, s32 a4) {
     s32 obj;
 
-    obj = guess_AllocSpriteObjectHigh();
+    obj = (s32)guess_AllocSpriteObjectHigh();
     if (obj == 0) {
         return 0;
     }

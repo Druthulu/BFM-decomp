@@ -4200,7 +4200,7 @@ extern void (*D_801871A8[])(void);
 
 extern u8 D_80186FA4[];
 extern u8 D_8018715C[];
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern void func_8017F6CC(void *a0);
@@ -4209,7 +4209,7 @@ extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 void func_8017F904(void *a0) {
-    s32 iVar;
+    Unkstruct_800B5BD8 *iVar;
     u16 tbl;
 
     ((Unkstruct_801202A0 *)a0)->unkFE.s = CAST_SIGN(u16, (s32)a0, 0x70) & 0x8000;
@@ -4218,13 +4218,13 @@ void func_8017F904(void *a0) {
     if (iVar == 0) {
         guess_FreeActorDuringSpawn(a0);
     } else {
-        ((Unkstruct_801202A0 *)a0)->unk20.p = iVar;
+        ((Unkstruct_801202A0 *)a0)->unk20.s = iVar;
         func_8001CB6C((u8 *)iVar, (s32)&D_80186FA4, 0x300, 0x100);
-        ((Unkstruct_800B5BD8 *)iVar)->head.unk24.b.unk27.u = 100;
+        iVar->head.unk24.b.unk27.u = 100;
         tbl = *(u16 *)(D_8018715C + (((Unkstruct_801202A0 *)a0)->unk70.s) * 2);
-        *(s16 *)(iVar + 0x32) = -0x20;
-        ((Unkstruct_800B5BD8 *)iVar)->head.unk2C.u = 0x8004;
-        CAST_WIDTH(u16, iVar, 0x30) = tbl;
+        iVar->unk32.s = -0x20;
+        iVar->head.unk2C.u = 0x8004;
+        CAST_WIDTH(u16, (u8 *)iVar, 0x30) = tbl;
         func_8017F6CC(a0);
         if (((Unkstruct_801202A0 *)a0)->unkFE.s != 0 && (u8)guess_TestGameFlag(0xBA) == 0) {
             func_8012AD44((s32 *)a0, 2);

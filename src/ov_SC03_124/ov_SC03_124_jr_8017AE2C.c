@@ -6390,7 +6390,7 @@ void func_801810E4(void *a0)
     extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
     extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
     extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-    extern s32 func_80132EF4(void *a0, s32 a1);
+    extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
     extern u8 D_80190020;
     extern s32 D_80190024[];
     extern s16 D_8018FF68;
@@ -6399,7 +6399,7 @@ void func_801810E4(void *a0)
     extern s32 D_801E1A24;
 
     s32 i;
-    s32 t;
+    Unkstruct_8011DB30 *t;
     s32 t2;
     s32 a3v;
 
@@ -6447,8 +6447,8 @@ void func_801810E4(void *a0)
         if ((((Unkstruct_801202A0 *)a0)->unk1C.s & 1) == 0) {
             t = func_80132EF4((s32)a0, 0x22);
             if (t != 0) {
-                ((Unkstruct_8011DB30 *)t)->unk34.i.lo.u = 0x5001;
-                ((Unkstruct_8011DB30 *)t)->unk14.val.s = 0xFFFA0000;
+                t->unk34.i.lo.u = 0x5001;
+                t->unk14.val.s = 0xFFFA0000;
             }
         }
         if (guess_TickWaitTimer((s32)a0) != 0) {

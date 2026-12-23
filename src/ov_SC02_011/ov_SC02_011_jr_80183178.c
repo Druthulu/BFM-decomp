@@ -1922,7 +1922,7 @@ void func_80185C40(void *a0) {
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern void func_801865B0(s32 arg0);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
@@ -2065,11 +2065,11 @@ void func_80185E20(s32 a0) {
 
 
 extern u16 D_800B99D8;
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 void func_80185FA0(s32 param_1)
 {
-    s32 q;
+    Unkstruct_8011DB30 *q;
     s32 iVar5;
     s32 iVar4;
     s16 sVar1;
@@ -2079,18 +2079,18 @@ void func_80185FA0(s32 param_1)
         q = func_80132EF4(param_1, 0x22);
         if (q != 0) {
             iVar4 = iVar5 + (D_800B99D8 & 4) * 3 - 0x2A;
-            ((Unkstruct_8011DB30 *)q)->unk4.i.hi.u = ((Unkstruct_8011DB30 *)q)->unk4.i.hi.u + iVar4;
-            ((Unkstruct_8011DB30 *)q)->unk8.i.hi.u = ((Unkstruct_8011DB30 *)q)->unk8.i.hi.u - 0x20;
-            ((Unkstruct_8011DB30 *)q)->unkC.i.hi.u = ((Unkstruct_8011DB30 *)q)->unkC.i.hi.u - 0x28;
+            q->unk4.i.hi.u = q->unk4.i.hi.u + iVar4;
+            q->unk8.i.hi.u = q->unk8.i.hi.u - 0x20;
+            q->unkC.i.hi.u = q->unkC.i.hi.u - 0x28;
             iVar4 = iVar4 << 16;
             if ((iVar4 >> 16) >= 0) {
                 sVar1 = (s16)((iVar4 >> 16) << 7);
             } else {
                 sVar1 = (s16)(-((iVar4 >> 16) << 7));
             }
-            ((Unkstruct_8011DB30 *)q)->unk34.i.lo.u = sVar1 + 0x1000;
-            ((Unkstruct_8011DB30 *)q)->unk14.val.s = 0xFFFE0000;
-            CAST_WIDTH(s32, q, 0x18) = 0xFFFD0000;
+            q->unk34.i.lo.u = sVar1 + 0x1000;
+            q->unk14.val.s = 0xFFFE0000;
+            CAST_WIDTH(s32, (u8 *)q, 0x18) = 0xFFFD0000;
         }
         iVar5 += 0x18;
     } while (iVar5 < 0x49);
@@ -2298,7 +2298,7 @@ extern u8 D_80195CF0[];
 extern s32 D_801EB520;
 extern void (*D_80195B5C[])(void);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 func_80178B18(s32 param_1, s32 param_2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 func_8001AAA0(s32 arg);
@@ -2323,7 +2323,7 @@ void func_80186430(s32 a0) {
             ((Unkstruct_801202A0 *)self)->unk4.i.hi.u = ((Unkstruct_801202A0 *)self)->unk4.i.hi.u + 1;
             func_8012AD44((s32 *)self, 2);
 
-            t1 = func_80132EF4(self, 0x32);
+            t1 = (s32)func_80132EF4(self, 0x32);
             ((Unkstruct_801202A0 *)self)->unkD0.val = t1;
             if (t1 != 0) {
                 u16 vE;
@@ -2498,7 +2498,7 @@ extern u16 D_80126B96;
 extern s16 D_80126B98;
 extern u8 D_80195D30[];
 extern s32 guess_GetGameVarByte(s32 arg);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 void func_80186AA0(s32 a0);
@@ -2540,7 +2540,7 @@ void func_80186868(s32 a0)
         v0 = (s16)dz;
         if (v0 >= 0x201) { func_80186AA0(self); return; }
         if (flags & 1) {
-            t = func_80132EF4(self, 0x22);
+            t = (s32)func_80132EF4(self, 0x22);
             if (t != 0) {
                 func_80129374(t, self);
                 ((Unkstruct_800B5BD8 *)*(s32 *)(t + 0x20))->head.unk18.w.unk18.u = 0x5000;

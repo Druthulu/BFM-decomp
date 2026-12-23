@@ -7740,23 +7740,23 @@ void func_801831E4(s32 *param_1)
 
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 void func_8018325C(s32 a0, void *a1, void *a2)
 {
-    s32 rec;
+    Unkstruct_8011DB30 *rec;
     u16 out[4];
 
     rec = func_80132EF4(a0, 0x22);
     if (rec != 0) {
-        ((Unkstruct_8011DB30 *)rec)->unk34.i.lo.u = 0x3002;
+        rec->unk34.i.lo.u = 0x3002;
         gte_SetRotMatrix(a1);
         gte_ldv0(a2);
         gte_rtv0();
         gte_stsv(out);
-        ((Unkstruct_8011DB30 *)rec)->unk4.i.hi.u = ((Unkstruct_8011DB30 *)rec)->unk4.i.hi.u + out[0];
-        ((Unkstruct_8011DB30 *)rec)->unk8.i.hi.u = ((Unkstruct_8011DB30 *)rec)->unk8.i.hi.u + out[1];
-        ((Unkstruct_8011DB30 *)rec)->unkC.i.hi.u = ((Unkstruct_8011DB30 *)rec)->unkC.i.hi.u + out[2];
+        rec->unk4.i.hi.u = rec->unk4.i.hi.u + out[0];
+        rec->unk8.i.hi.u = rec->unk8.i.hi.u + out[1];
+        rec->unkC.i.hi.u = rec->unkC.i.hi.u + out[2];
     }
 }
 
@@ -8216,7 +8216,7 @@ extern void (*D_8018C964[])(void);
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern void func_80184870(s32 arg0);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
@@ -8363,34 +8363,34 @@ void func_801842CC(s32 arg0)
 {
     s32 i;
     for (i = 0; i < 0x49; i += 0x18) {
-        s32 e = func_80132EF4(arg0, 0x22);
+        Unkstruct_8011DB30 *e = func_80132EF4(arg0, 0x22);
         if (e != 0) {
             s32 t;
             s32 v;
             s32 d;
             s32 z;
             t = *(u16 *)(arg0 + 0x84) & 4;
-            z = ((Unkstruct_8011DB30 *)e)->unkC.i.hi.u;
+            z = e->unkC.i.hi.u;
             d = i + t * 3 - 0x2A;
             do {  // !FAKE: do-while — its LOOP notes are sched1 barriers (sched.c:2053-2080): the +6 load stays after d, the +E store before the sign extension (P36 S104 e28)
-                v = ((Unkstruct_8011DB30 *)e)->unk4.i.hi.u;
+                v = e->unk4.i.hi.u;
                 z += 0x28;
-                ((Unkstruct_8011DB30 *)e)->unkC.i.hi.u = z;
+                e->unkC.i.hi.u = z;
             } while (0);
             v -= d;
-            ((Unkstruct_8011DB30 *)e)->unk4.i.hi.u = v;
-            v = ((Unkstruct_8011DB30 *)e)->unk8.i.hi.u;
+            e->unk4.i.hi.u = v;
+            v = e->unk8.i.hi.u;
             v -= 0x20;
-            ((Unkstruct_8011DB30 *)e)->unk8.i.hi.u = v;
+            e->unk8.i.hi.u = v;
             v = (s16)d;
             if (v >= 0) {
                 v = v << 7;
             } else {
                 v = -(v << 7);
             }
-            ((Unkstruct_8011DB30 *)e)->unk34.i.lo.u = v + 0x1000;
-            ((Unkstruct_8011DB30 *)e)->unk14.val.s = 0xFFFE0000;
-            CAST_WIDTH(s32, e, 0x18) = 0x30000;
+            e->unk34.i.lo.u = v + 0x1000;
+            e->unk14.val.s = 0xFFFE0000;
+            CAST_WIDTH(s32, (u8 *)e, 0x18) = 0x30000;
         }
     }
 }
@@ -8585,7 +8585,7 @@ void func_801846F8(s32 a0) {
             ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + 1;
             func_8012AD44((s32 *)a0, 2);
 
-            obj = func_80132EF4(a0, 0x59);
+            obj = (s32)func_80132EF4(a0, 0x59);
             ((Unkstruct_801202A0 *)a0)->unkD0.val = obj;
             if (obj != 0) {
                 *(u16 *)(obj + 6) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;
@@ -9472,7 +9472,7 @@ void func_80185BA8(void *a0) {
 }
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CEC0(s32 a0, void *a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 

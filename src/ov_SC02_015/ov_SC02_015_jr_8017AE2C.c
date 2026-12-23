@@ -3604,7 +3604,7 @@ extern void (*D_80181D80[])(void);
 #undef SHARED_FN
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CEC0(s32 a0, s32 a1);
 extern void func_8017D878(s32 a0);
 extern void (*D_80181D7C[])(void);
@@ -3614,7 +3614,7 @@ void func_8017D7E0(s32 param_1) {
     void (*tbl)(void);
 
     tbl = D_80181D7C[((Unkstruct_801202A0 *)param_1)->unk70.s];
-    obj = guess_AllocSpriteObjectHigh();
+    obj = (s32)guess_AllocSpriteObjectHigh();
     if (obj != 0) {
         ((Unkstruct_801202A0 *)param_1)->unk20.p = obj;
         func_8001CEC0(obj, (s32)tbl);

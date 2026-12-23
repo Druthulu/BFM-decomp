@@ -3244,12 +3244,12 @@ extern void func_80132784(s32 a0, s32 a1, u32 a2);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern s32 rand(void);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 void func_8017DDC4(void *a0)
 {
-    s32 v0;
+    Unkstruct_8011DB30 *v0;
     s32 s1;
     s32 t;
 
@@ -3302,10 +3302,10 @@ void func_8017DDC4(void *a0)
 
     v0 = func_80132EF4((s32)a0, 0x22);
     if (v0 != 0) {
-        ((Unkstruct_8011DB30 *)v0)->unk34.i.lo.u = 0x4001;
-        CAST_WIDTH(s32, v0, 0x10) = CAST_WIDTH(s32, (s32)a0, 0x10) >> 2;
-        ((Unkstruct_8011DB30 *)v0)->unk14.val.s = ((Unkstruct_801202A0 *)a0)->unk14.val >> 2;
-        CAST_WIDTH(s32, v0, 0x18) = CAST_WIDTH(s32, (s32)a0, 0x18) >> 2;
+        v0->unk34.i.lo.u = 0x4001;
+        CAST_WIDTH(s32, (u8 *)v0, 0x10) = CAST_WIDTH(s32, (s32)a0, 0x10) >> 2;
+        v0->unk14.val.s = ((Unkstruct_801202A0 *)a0)->unk14.val >> 2;
+        CAST_WIDTH(s32, (u8 *)v0, 0x18) = CAST_WIDTH(s32, (s32)a0, 0x18) >> 2;
     }
     ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x20;
     func_8012AD50(a0);

@@ -7018,7 +7018,7 @@ extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 extern u8 D_801A42F4[0x20];
 extern s32 D_801A4304;
@@ -7030,7 +7030,7 @@ extern s32 D_801C159C;
 void func_80182D2C(s32 param_1) {
     s32 iVar1;
     s32 i;
-    s32 q;
+    Unkstruct_8011DB30 *q;
     s32 fill;
     u16 v1;
 
@@ -7067,8 +7067,8 @@ void func_80182D2C(s32 param_1) {
     ((Unkstruct_801202A0 *)param_1)->unk2.s = v1;
     q = func_80132EF4(param_1, 0x23);
     if (q != 0) {
-        *(u16 *)(q + 0x34) = 0x2001;
-        *(u16 *)(q + 0xA) = *(u16 *)(q + 0xA) - 0x38;
+        q->unk34.i.lo.u = 0x2001;
+        q->unk8.i.hi.u = q->unk8.i.hi.u - 0x38;
     }
 }
 
@@ -7400,7 +7400,7 @@ tail:
 
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 void func_80183548(s32 param_1) {
     s32 s0;
@@ -7414,10 +7414,10 @@ void func_80183548(s32 param_1) {
     } else {
         (((Unkstruct_801202A0 *)s0)->unk1C.s)++;
         if ((((Unkstruct_801202A0 *)s0)->unk1C.s & 3) == 0) {
-            s32 p = func_80132EF4(s0, 0x22);
+            Unkstruct_8011DB30 *p = func_80132EF4(s0, 0x22);
             if (p != 0) {
-                *(u16 *)(p + 0x34) = 0x1000;
-                *(u16 *)(p + 0xA) = *(u16 *)(p + 0xA) - 0x28;
+                p->unk34.i.lo.u = 0x1000;
+                p->unk8.i.hi.u = p->unk8.i.hi.u - 0x28;
             }
         }
     }
@@ -7684,7 +7684,7 @@ extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern void ApplyRotMatrixLV(void *a0, void *a1);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 extern Mtx8 D_800AE620;
 extern s16 D_801A1F54[];
@@ -7695,7 +7695,7 @@ void func_80183C54(s32 param_1)
     MtxW m;
     u16 out[3];
     u16 sv[3];
-    s32 ent;
+    Unkstruct_8011DB30 *ent;
     s16 i;
 
     m.t[0] = CAST_SIGN(s16, param_1, 6);
@@ -7710,11 +7710,11 @@ void func_80183C54(s32 param_1)
             RotMatrixY(i, &m);
             SetRotMatrix(&m);
             RotTransSV(D_801A1F54, out, sv);
-            ((Unkstruct_8011DB30 *)ent)->unk4.i.hi.u = out[0];
-            ((Unkstruct_8011DB30 *)ent)->unk8.i.hi.u = out[1];
-            ((Unkstruct_8011DB30 *)ent)->unkC.i.hi.u = out[2];
+            ent->unk4.i.hi.u = out[0];
+            ent->unk8.i.hi.u = out[1];
+            ent->unkC.i.hi.u = out[2];
             ApplyRotMatrixLV(D_801A1F5C, param_1 + 0x10);
-            ((Unkstruct_8011DB30 *)ent)->unk34.val.s = 0x4000;
+            ent->unk34.val.s = 0x4000;
         }
         i += 0x200;
     } while (i < 0x1000);
@@ -7939,7 +7939,7 @@ void func_8018419C(void *a0) {
 extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBF4(s32 a0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
@@ -7954,7 +7954,7 @@ void func_801841D8(s32 param_1) {
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
     extern u8 D_800D3918[];
     s32 s0 = param_1;
-    s32 v;
+    Unkstruct_8011DB30 *v;
 
     guess_SetLocalVelocity(s0, (s32)&D_801A91FC);
     if (((s32 (*)(s32))func_8012CBF4)(s0) != 0) {
@@ -7962,7 +7962,7 @@ void func_801841D8(s32 param_1) {
                       *(s16 *)(s0 + 0xE), 0, 0);
         v = func_80132EF4(s0, 0x22);
         if (v != 0) {
-            ((Unkstruct_8011DB30 *)v)->unk34.i.lo.u = 0x2000;
+            v->unk34.i.lo.u = 0x2000;
         }
     } else {
         if (func_8012D5E4(s0, (s32)&D_801A9208, (s32)&D_800D3918, 0x19) == 0 &&
@@ -8373,7 +8373,7 @@ void func_80184AA8(void *a0) {
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_80143994(s32 a0, s32 a1);
@@ -9671,7 +9671,7 @@ void func_80186638(s32 a0) {
 
 #include "common.h"
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 rand(void);
 /* func_8018691C is the NEXT stub in this same TU (INCLUDE_ASM at the line below
  * func_801867A0's).  Its own .s takes TWO args ($a0 = entity-owner, $a1 = id):
@@ -9685,7 +9685,7 @@ extern s32 func_8018691C(s32 a0, u16 a1);
 s32 func_801867A0(s32 a0) {
     s32 s2;
 
-    s2 = func_80132EF4(a0, 0x4F);
+    s2 = (s32)func_80132EF4(a0, 0x4F);
     if (s2 == 0) {
         return 0;
     }
@@ -10477,7 +10477,7 @@ void func_80187CD0(void *a0) {
 
 
 extern s32 func_8018822C(s32 arg0);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
@@ -10523,14 +10523,14 @@ void func_80187D0C(s32 a0) {
 
 extern s32 rand(void);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80188284(Unkstruct_801202A0 *arg0);
 extern void func_80188300(void *arg0);
 
 void func_80187E08(s32 arg0) {
     s32 p;
-    s32 q;
+    Unkstruct_8011DB30 *q;
     s32 r;
     s32 t0;
     s32 u0;
@@ -10559,19 +10559,19 @@ void func_80187E08(s32 arg0) {
             q = func_80132EF4(arg0, 0x22);
             if (q != 0) {
                 t0 = rand();
-                u0 = *(u16 *)(q + 0x6) - 0x10;
-                *(u16 *)(q + 0x6) = u0 + (t0 & 0x1F);
+                u0 = q->unk4.i.hi.u - 0x10;
+                q->unk4.i.hi.u = u0 + (t0 & 0x1F);
                 t1 = rand();
-                u1 = *(u16 *)(q + 0xE) - 0x10;
-                *(u16 *)(q + 0xE) = u1 + (t1 & 0x1F);
-                *(u16 *)(q + 0xA) -= 0x20;
+                u1 = q->unkC.i.hi.u - 0x10;
+                q->unkC.i.hi.u = u1 + (t1 & 0x1F);
+                q->unk8.i.hi.u -= 0x20;
                 t2 = rand();
-                *(s32 *)(q + 0x14) = -0x40000 - ((t2 % 3) << 16);
+                q->unk14.val.s = -0x40000 - ((t2 % 3) << 16);
                 t3 = rand();
                 t4 = rand();
-                *(s16 *)(q + 0x34) = ((t3 % 0x1800 + 0x1000) & ~0xF) | (t4 & 1);
-                *(u16 *)(*(s32 *)(q + 0x20) + 0x2C) = 0xC010;
-                *(s32 *)(*(s32 *)(q + 0x20) + 0x4) |= 0x40000000;
+                q->unk34.i.lo.s = ((t3 % 0x1800 + 0x1000) & ~0xF) | (t4 & 1);
+                *(u16 *)(q->unk20.val + 0x2C) = 0xC010;
+                *(s32 *)(q->unk20.val + 0x4) |= 0x40000000;
             }
         }
         r = ((Unkstruct_801202A0 *)arg0)->unkCC.val;
@@ -10600,7 +10600,7 @@ void func_80187E08(s32 arg0) {
 
 extern s32 rand(void);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_80188284(Unkstruct_801202A0 *arg0);
 extern void func_80188300(void *arg0);
 
@@ -10608,7 +10608,7 @@ void func_80188098(s32 arg0) {
 
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     s32 p;
-    s32 q;
+    Unkstruct_8011DB30 *q;
     s32 t0;
     s32 u0;
     s32 t1;
@@ -10629,16 +10629,16 @@ void func_80188098(s32 arg0) {
                 q = func_80132EF4(arg0, 0x22);
                 if (q != 0) {
                     t0 = rand();
-                    u0 = *(u16 *)(q + 0x6) - 0x10;
-                    *(u16 *)(q + 0x6) = u0 + (t0 & 0x1F);
+                    u0 = q->unk4.i.hi.u - 0x10;
+                    q->unk4.i.hi.u = u0 + (t0 & 0x1F);
                     t1 = rand();
-                    u1 = *(u16 *)(q + 0xE) - 0x10;
-                    *(u16 *)(q + 0xE) = u1 + (t1 & 0x1F);
-                    *(u16 *)(q + 0xA) -= 0x20;
+                    u1 = q->unkC.i.hi.u - 0x10;
+                    q->unkC.i.hi.u = u1 + (t1 & 0x1F);
+                    q->unk8.i.hi.u -= 0x20;
                     t2 = rand();
-                    *(s32 *)(q + 0x14) = -0x40000 - ((t2 % 4) << 16);
-                    *(s16 *)(q + 0x34) = rand() % 0x1800 + 0x2000;
-                    *(u16 *)(*(s32 *)(q + 0x20) + 0x2C) = 0xC010;
+                    q->unk14.val.s = -0x40000 - ((t2 % 4) << 16);
+                    q->unk34.i.lo.s = rand() % 0x1800 + 0x2000;
+                    *(u16 *)(q->unk20.val + 0x2C) = 0xC010;
                 }
             }
             return;

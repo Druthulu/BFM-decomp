@@ -3277,7 +3277,7 @@ void func_8017DC0C(s32 param_1) {
 
 void func_8017DCA4(s32 arg0) {
     s32 sp10;
-    s32 temp_v1;
+    Unkstruct_8011DB30 *temp_v1;
     s32 var_s1;
     Unkstruct_801202A0 *var_s0;
 
@@ -3294,7 +3294,7 @@ void func_8017DCA4(s32 arg0) {
         if (((Unkstruct_801202A0 *)arg0)->unk76.s <= 0) {
             temp_v1 = func_80132EF4(arg0, 99);
             if (temp_v1 != 0) {
-                ((Unkstruct_8011DB30 *)temp_v1)->unk8.i.hi.u += -0xB0;
+                temp_v1->unk8.i.hi.u += -0xB0;
             }
             for (var_s1 = 0; var_s1 < 8; var_s1++) {
                 guess_SpawnActor(0x2F1, 0, arg0);
@@ -3817,9 +3817,9 @@ void func_8017EA6C(s32 p) {
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
     extern void func_8012E9C0(s32 a0);
     extern void guess_RequestSound(s32 a0, s32 a1);
-    extern s32 func_80132EF4(void *a0, s32 a1);
+    extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
     extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-    s32 obj;
+    Unkstruct_8011DB30 *obj;
     s32 i;
     s32 x;
 
@@ -3851,10 +3851,10 @@ void func_8017EA6C(s32 p) {
         if (obj == 0) {
             return;
         }
-        ((Unkstruct_8011DB30 *)obj)->unk34.i.lo.u = 0x7FF2;
-        CAST_SIGN(s16, obj, 0xA) -= 0x80;
-        ((Unkstruct_800B5BD8 *)*(s32 *)(obj + 0x20))->head.unk2C.u = 0xC004;
-        ((Unkstruct_8011DB30 *)obj)->unk14.val.s = 0xFFFC0000;
+        obj->unk34.i.lo.u = 0x7FF2;
+        CAST_SIGN(s16, (u8 *)obj, 0xA) -= 0x80;
+        ((Unkstruct_800B5BD8 *)obj->unk20.val)->head.unk2C.u = 0xC004;
+        obj->unk14.val.s = 0xFFFC0000;
         for (i = 0; i < 8; i++) {
             guess_SpawnActor(0x2F1, 1, p);
         }
@@ -3898,14 +3898,14 @@ void func_8017EA6C(s32 p) {
 extern s32 rand(void);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void func_8012E8C4(Unkstruct_801202A0 *a0);
 extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 void func_8017EBE8(s32 p) {
-    s32 obj;
+    Unkstruct_8011DB30 *obj;
     s32 i;
     s16 n;
     s32 x;
@@ -3926,50 +3926,50 @@ void func_8017EBE8(s32 p) {
                 if (obj != 0) {
                     x = rand();
                     y = rand();
-                    ((Unkstruct_8011DB30 *)obj)->unk34.i.lo.u = ((x % 0x4000 + 0x2000) & ~0xF) | (y & 1);
-                    ((Unkstruct_8011DB30 *)obj)->unk8.i.hi.u -= 0x70;
+                    obj->unk34.i.lo.u = ((x % 0x4000 + 0x2000) & ~0xF) | (y & 1);
+                    obj->unk8.i.hi.u -= 0x70;
                     d = rand() % 80;
-                    v = CAST_SIGN(s16, obj, 6);
+                    v = CAST_SIGN(s16, (u8 *)obj, 6);
                     if ((rand() & 1) != 0) {
                         w1 = v + d;
                     } else {
                         w1 = v - d;
                     }
-                    ((Unkstruct_8011DB30 *)obj)->unk4.i.hi.u = w1;
+                    obj->unk4.i.hi.u = w1;
                     d = rand() % 144;
-                    v = CAST_SIGN(s16, obj, 0xE);
+                    v = CAST_SIGN(s16, (u8 *)obj, 0xE);
                     if ((rand() & 1) != 0) {
                         w2 = v + d;
                     } else {
                         w2 = v - d;
                     }
-                    ((Unkstruct_8011DB30 *)obj)->unkC.i.hi.u = w2;
+                    obj->unkC.i.hi.u = w2;
                 }
             }
             n = rand() % 2;
             for (i = 0; i < n; i++) {
                 obj = func_80132EF4(p, 0x22);
                 if (obj != 0) {
-                    ((Unkstruct_8011DB30 *)obj)->unk34.i.lo.u = rand() % 0x4000 + 0x2000;
+                    obj->unk34.i.lo.u = rand() % 0x4000 + 0x2000;
                     d = rand() % 80;
-                    v = CAST_SIGN(s16, obj, 6);
+                    v = CAST_SIGN(s16, (u8 *)obj, 6);
                     if ((rand() & 1) != 0) {
                         w3 = v + d;
                     } else {
                         w3 = v - d;
                     }
-                    ((Unkstruct_8011DB30 *)obj)->unk4.i.hi.u = w3;
+                    obj->unk4.i.hi.u = w3;
                     d = rand() % 144;
-                    v = CAST_SIGN(s16, obj, 0xE);
+                    v = CAST_SIGN(s16, (u8 *)obj, 0xE);
                     if ((rand() & 1) != 0) {
                         w4 = v + d;
                     } else {
                         w4 = v - d;
                     }
-                    ((Unkstruct_8011DB30 *)obj)->unkC.i.hi.u = w4;
-                    ((Unkstruct_8011DB30 *)obj)->unk8.i.hi.u -= 0x80;
-                    ((Unkstruct_8011DB30 *)obj)->unk14.val.s = (rand() % 3) * -0x10000;
-                    *(u32 *)(((Unkstruct_8011DB30 *)obj)->unk20.val + 4) |= 0x40000000;
+                    obj->unkC.i.hi.u = w4;
+                    obj->unk8.i.hi.u -= 0x80;
+                    obj->unk14.val.s = (rand() % 3) * -0x10000;
+                    *(u32 *)(obj->unk20.val + 4) |= 0x40000000;
                 }
             }
             guess_RequestSound(0x9D6, 0);
@@ -4040,7 +4040,7 @@ extern u16 D_80126B96;
 extern s16 D_80126B98;
 extern void func_8017F1C0(s32 a0);
 extern s32 func_8017F30C(s32 a0);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 
 /* $v0 at exit: result of func_8017F30C or slti $v0, $v0, 0x401 at ov_SC06_022:0x8017F130 or addiu $v0, $v0, 0x6B96 at ov_SC06_022:0x8017F190; no byte-neutral return: `return 0;` moved `beqz v0,<func_8017F0D4+0xd8>` at +0x60, ov_SC06_022 objdump */
@@ -4062,7 +4062,7 @@ s32 func_8017F0D4(param_1)
     }
     if (diff < 0x401) {
         if ((((Unkstruct_801202A0 *)param_1)->unk1C.s & 1) != 0) {
-            ptr = func_80132EF4(param_1, 0x22);
+            ptr = (s32)func_80132EF4(param_1, 0x22);
             if (ptr != 0) {
                 func_80129374(ptr, param_1);
                 prim = ((Unkstruct_8011DB30 *)ptr)->unk20.val;

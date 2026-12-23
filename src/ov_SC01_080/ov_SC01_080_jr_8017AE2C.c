@@ -7653,7 +7653,7 @@ void func_80183054(s32 arg0)
   extern u16 D_8018A45C[];
   extern u32 D_801C7594;
   extern u32 D_801C7598;
-  extern s32 guess_AllocSpriteObjectHigh(void);
+  extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
   extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
   extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
   extern void guess_SetWaitTimer(Unkstruct_801202A0 *, s32);
@@ -7661,7 +7661,7 @@ void func_80183054(s32 arg0)
   s32 iVar1;
   u32 *p2;
 
-  iVar1 = guess_AllocSpriteObjectHigh();
+  iVar1 = (s32)guess_AllocSpriteObjectHigh();
   p2 = &D_801C7594;
   ((Unkstruct_801202A0 *)arg0)->unk20.p = iVar1;
   if (iVar1 != 0) {

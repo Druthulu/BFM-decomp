@@ -2726,7 +2726,7 @@ extern void func_801802B4(int param_1);
 extern void (*D_8019AF44[])(void);
 extern void func_801805B0(void *a0);
 extern void func_80180978(void);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CF00(s32 a0);
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);

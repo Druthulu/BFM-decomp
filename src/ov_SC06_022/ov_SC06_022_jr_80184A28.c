@@ -2739,7 +2739,7 @@ extern void func_801833B4(s32 p);
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void func_80187414(s32 a0, void *a1, void *a2, s32 a3);
 extern s32 func_801873B0(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern VECTOR *ApplyMatrixLV(s32, s32, s32);
 extern s32 func_80187EF4(s32 arg0, u16 arg1);
@@ -4224,7 +4224,7 @@ extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32  func_8012CBF4(s32 a0);
 extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
@@ -4239,7 +4239,7 @@ void func_80186C30(s32 param_1)
     SVECTOR b;
     SVECTOR c;
     SVECTOR flag;
-    s32 iVar;
+    Unkstruct_8011DB30 *iVar;
 
     sv.vx = ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u;
     sv.vy = ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk12.u;
@@ -4266,7 +4266,7 @@ void func_80186C30(s32 param_1)
             guess_SpawnSmallObject(6, (void *)param_1, sVar1, sVar2, sVar3, 0, 0);
             iVar = func_80132EF4(param_1, 0x22);
             if (iVar != 0) {
-                *(u16 *)(iVar + 0x34) = 0x2000;
+                iVar->unk34.i.lo.u = 0x2000;
             }
         } else {
             iVar = guess_TickWaitTimer(param_1);
@@ -4451,7 +4451,7 @@ s32 func_80186EA4(Unkstruct_801202A0 *self, s32 arg1, s32 arg2, s32 arg3, u16 ki
 
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_8012B0B4(unsigned int *p, int a1, int a2);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern VECTOR *ApplyMatrixLV(s32, s32, s32);
@@ -4467,7 +4467,7 @@ void func_80187094(s32 a0, s32 a1) {
     unsigned int *p48;
     s32 i;
     s32 baseY;
-    s32 e;
+    Unkstruct_8011DB30 *e;
     u32 uVar;
     s32 scratch;
     s32 tmp;
@@ -4478,14 +4478,14 @@ void func_80187094(s32 a0, s32 a1) {
     do {
         e = func_80132EF4(a0, 0x23);
         if (e != 0) {
-            ((Unkstruct_8011DB30 *)e)->unk34.i.lo.u = rand() % 0x4000 + 0x1000;
-            ((Unkstruct_800B5BD8 *)*(s32 *)(e + 0x20))->head.unk2C.u = 0xc008;
+            e->unk34.i.lo.u = rand() % 0x4000 + 0x1000;
+            ((Unkstruct_800B5BD8 *)e->unk20.val)->head.unk2C.u = 0xc008;
 
             func_8012B0B4(p48, rand() % 0x1000, rand() % 0x58);
 
             tmp = *(s32 *)buf48;
-            ((Unkstruct_8011DB30 *)e)->unk4.i.hi.u = CAST_SIGN(s16, e, 6) + (s16)tmp;
-            ((Unkstruct_8011DB30 *)e)->unkC.i.hi.u = CAST_SIGN(s16, e, 0xe) + (s16)(tmp >> 16);
+            e->unk4.i.hi.u = CAST_SIGN(s16, (u8 *)e, 6) + (s16)tmp;
+            e->unkC.i.hi.u = CAST_SIGN(s16, (u8 *)e, 0xe) + (s16)(tmp >> 16);
 
             tmp = rand();
             scratch = tmp % 0x80;
@@ -4502,7 +4502,7 @@ void func_80187094(s32 a0, s32 a1) {
             g40[2] = (rand() % 4 + 3) << 16;
 
             ((void (*)(void *, void *))RotMatrixZYX)(g30, buf10);
-            ((void (*)(void *, void *, s32))ApplyMatrixLV)(buf10, g40, e + 0x10);
+            ((void (*)(void *, void *, s32))ApplyMatrixLV)(buf10, g40, (u8 *)e + 0x10);
         }
         i++;
         baseY += 0x200;
@@ -4510,9 +4510,9 @@ void func_80187094(s32 a0, s32 a1) {
 
     e = func_80132EF4(a0, 0x23);
     if (e != 0) {
-        ((Unkstruct_8011DB30 *)e)->unk34.i.lo.u = 0x7ff1;
-        ((Unkstruct_800B5BD8 *)*(s32 *)(e + 0x20))->head.unk2C.u = 0xc004;
-        ((Unkstruct_8011DB30 *)e)->unk14.val.s = 0xfffb0000;
+        e->unk34.i.lo.u = 0x7ff1;
+        ((Unkstruct_800B5BD8 *)e->unk20.val)->head.unk2C.u = 0xc004;
+        e->unk14.val.s = 0xfffb0000;
     }
 
     i = 0;
@@ -4620,14 +4620,14 @@ s32 func_80187460(s32 a0, s16 a1)
 
 s32 func_801874E0(s32 param_1, s32 param_2, s32 param_3)
 {
-    s32 result;
+    Unkstruct_8011DB30 *result;
 
     if (guess_TickWaitTimer(param_1) != 0) {
         result = func_80132EF4(param_1, 0x22);
         if (result != 0) {
-            ((Unkstruct_8011DB30 *)result)->unk34.i.lo.u = 0x7FFF;
-            ((Unkstruct_800B5BD8 *)*(s32 *)(result + 0x20))->head.unk2C.u = 0xC006;
-            ((Unkstruct_8011DB30 *)result)->unk14.val.s = 0xFFFE0000;
+            result->unk34.i.lo.u = 0x7FFF;
+            ((Unkstruct_800B5BD8 *)result->unk20.val)->head.unk2C.u = 0xC006;
+            result->unk14.val.s = 0xFFFE0000;
         }
         return 1;
     }

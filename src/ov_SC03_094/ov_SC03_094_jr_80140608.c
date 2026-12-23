@@ -314,7 +314,7 @@ extern int func_8012BFA8(short *a0);
 extern s32 D_801274D4;
 extern s32 D_801274E0;
 extern s32 func_8012C044(s32 a0);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void *func_8001CFDC(s32 a, s32 b);
 extern s32 guess_AllocModelObject(void);
 extern u8 D_800B3DF0[];
@@ -560,7 +560,7 @@ extern s32 VectorNormalSS(void *a0, void *a1);
 extern void func_80132DC4(Unkstruct_801202A0 *a0, Vec3s *a1, s32 a2);
 extern s32 func_80132E6C(s16 *a0);
 extern void func_80132EC4(M8_801312D0 *a0, s16 a1);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_801330E0(void * param_1, s16 * param_2, s32 param_3);
 extern void func_80133060(HiLo32 *a0, s32 *a1, s32 a2);
 extern void func_8013339C(short *param_1, short *param_2);
@@ -2184,7 +2184,7 @@ void func_801442F8(int param_1)
 
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern u8 D_801891EC;
@@ -2309,7 +2309,7 @@ void func_8014477C(void *param_1) {
 
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 

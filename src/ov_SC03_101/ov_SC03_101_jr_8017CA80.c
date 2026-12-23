@@ -4199,7 +4199,7 @@ void func_80180348(s32 a0) {
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 arg);
 extern void func_801807F4(void *arg0);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_InitObjectKind6(int, void *);
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
 extern void func_80181E3C(void);
@@ -4258,7 +4258,7 @@ void func_80180400(s32 s1)
             ((Unkstruct_801202A0 *)s1)->unk34.u += 1;
         } else {
             ((Unkstruct_801202A0 *)s1)->extE.kSC02_028_801822F0.unkAE = -4;
-            s2 = guess_AllocSpriteObjectHigh();
+            s2 = (s32)guess_AllocSpriteObjectHigh();
             ((Unkstruct_801202A0 *)s1)->unkCC.val = s2;
             if (s2 != 0) {
                 s32 s0 = (s32)&D_8019DCF8;
@@ -4738,7 +4738,7 @@ void func_80180ED8(void *arg0) {
 }
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern void func_8001CF00(s32 a0);
@@ -4763,7 +4763,7 @@ void func_80180EE0(void *a0)
     s16 s0raw;
 
     s2 = (s32)a0;
-    s1 = guess_AllocSpriteObjectHigh();
+    s1 = (s32)guess_AllocSpriteObjectHigh();
     if (s1 == 0) {
         guess_FreeActorDuringSpawn((void *)s2);
         return;
@@ -6261,7 +6261,7 @@ void func_80182E40(int param_1, int param_2)
 
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CD50(s32 a0, s32 a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
 extern void func_80183284(s32 a0);
@@ -6279,7 +6279,7 @@ void func_80182EF8(void *a0)
     ((Unkstruct_801202A0 *)a0)->extD.kSC02_027_80189E74.unk104 = 0;
     ((Unkstruct_801202A0 *)a0)->extD.kSC02_027_80189E74.unk106 = 0;
     puVar3 = (u32 *)((u8 *)&D_8019DF70 + (CAST_WIDTH(s16, (s32)a0, 0xDC) * 0x40));
-    iVar2 = guess_AllocSpriteObjectHigh();
+    iVar2 = (s32)guess_AllocSpriteObjectHigh();
     ((Unkstruct_801202A0 *)a0)->unk20.p = iVar2;
     if (iVar2 != 0) {
         func_8001CD50(iVar2, (s32)puVar3);

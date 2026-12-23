@@ -284,7 +284,7 @@ extern s32 func_8012C044(s32 a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 func_8012C0EC(s32 a0);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void *func_8001CFDC(s32 a, s32 b);
 extern s32 guess_AllocModelObject(void);
 extern u8 D_800B3DF0[];

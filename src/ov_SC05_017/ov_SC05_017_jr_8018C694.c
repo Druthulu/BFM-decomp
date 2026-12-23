@@ -3048,7 +3048,7 @@ extern s32 func_8018AC68(void);
 extern s32 D_801E6748;
 extern void func_8018ACB4(void);
 extern s32 func_8018ACE8(void);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
 extern void func_8018AE9C(u8 *arg0);
 extern void func_8012B414(Unkstruct_801202A0 *a0);

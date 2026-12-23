@@ -4688,7 +4688,7 @@ extern void (*D_8018B09C[])(void);
 
 #include "common.h"
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CD50(s32 a0, s32 a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
@@ -4701,7 +4701,7 @@ void func_80181230(void *a0)
     s32 obj;
     s32 *p;
 
-    obj = guess_AllocSpriteObjectHigh();
+    obj = (s32)guess_AllocSpriteObjectHigh();
     ((Unkstruct_801202A0 *)a0)->unk20.p = obj;
     p = &D_801C1280;
     if (obj != 0) {
@@ -5223,7 +5223,7 @@ void func_80181D74(void *a0) {
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern void func_801826B4(void *a0);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
@@ -5352,40 +5352,40 @@ void func_80181F7C(s32 a0) {
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 void func_80182108(s32 arg0)
 {
     s32 i;
     for (i = 0; i < 0x49; i += 0x18) {
-        s32 e = func_80132EF4(arg0, 0x22);
+        Unkstruct_8011DB30 *e = func_80132EF4(arg0, 0x22);
         if (e != 0) {
             s32 t;
             s32 v;
             s32 d;
             s32 z;
             t = *(u16 *)(arg0 + 0x84) & 4;
-            z = ((Unkstruct_8011DB30 *)e)->unkC.i.hi.u;
+            z = e->unkC.i.hi.u;
             d = i + t * 3 - 0x2A;
             do {  // !FAKE: do-while — its LOOP notes are sched1 barriers (sched.c:2053-2080): the +6 load stays after d, the +E store before the sign extension (P36 S104 e28)
-                v = ((Unkstruct_8011DB30 *)e)->unk4.i.hi.u;
+                v = e->unk4.i.hi.u;
                 z += 0x28;
-                ((Unkstruct_8011DB30 *)e)->unkC.i.hi.u = z;
+                e->unkC.i.hi.u = z;
             } while (0);
             v -= d;
-            ((Unkstruct_8011DB30 *)e)->unk4.i.hi.u = v;
-            v = ((Unkstruct_8011DB30 *)e)->unk8.i.hi.u;
+            e->unk4.i.hi.u = v;
+            v = e->unk8.i.hi.u;
             v -= 0x20;
-            ((Unkstruct_8011DB30 *)e)->unk8.i.hi.u = v;
+            e->unk8.i.hi.u = v;
             v = (s16)d;
             if (v >= 0) {
                 v = v << 7;
             } else {
                 v = -(v << 7);
             }
-            ((Unkstruct_8011DB30 *)e)->unk34.i.lo.u = v + 0x1000;
-            ((Unkstruct_8011DB30 *)e)->unk14.val.s = 0xFFFE0000;
-            CAST_WIDTH(s32, e, 0x18) = 0x30000;
+            e->unk34.i.lo.u = v + 0x1000;
+            e->unk14.val.s = 0xFFFE0000;
+            CAST_WIDTH(s32, (u8 *)e, 0x18) = 0x30000;
         }
     }
 }
@@ -5586,7 +5586,7 @@ extern s32 D_801C1358;          /* TU already declares this exact symbol */
 extern s32 D_8018B318;
 
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 func_80178B18(s32 param_1, s32 param_2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 /* §183 SIGNATURE-cast-at-call. The TU already carries `extern int func_8001AAA0(s32 arg0);`
@@ -5616,7 +5616,7 @@ void func_80182534(s32 a0) {
             ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + 1;
             func_8012AD44((s32 *)a0, 2);
 
-            obj = func_80132EF4(a0, 0x58);
+            obj = (s32)func_80132EF4(a0, 0x58);
             ((Unkstruct_801202A0 *)a0)->unkD0.val = obj;
             if (obj != 0) {
                 *(u16 *)(obj + 6) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;

@@ -4072,7 +4072,7 @@ void func_8017DBE4(void *a0) {
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 void func_8017DCB4(s32 a0) {
     extern u16 D_800B99DC;
     extern u16 D_800B99D8;
@@ -4084,7 +4084,7 @@ void func_8017DCB4(s32 a0) {
     s32 s6;
     s32 s7;
     s32 rnd;
-    s32 result;
+    Unkstruct_8011DB30 *result;
     s32 ptr;
     s32 adj;
     s32 t28;
@@ -4136,14 +4136,14 @@ void func_8017DCB4(s32 a0) {
                 }
                 val2c = (s16)((adj >> 2) + 3);
             store_vals:
-                do { ((Unkstruct_8011DB30 *)result)->unk2C.i.lo.u = val2c; } while (0);
-                ptr = ((Unkstruct_8011DB30 *)result)->unk20.val;
+                do { result->unk2C.i.lo.u = val2c; } while (0);
+                ptr = result->unk20.val;
                 magv = magw;
                 CAST_WIDTH(u16, ptr, 0x1C) = magv;
                 ((Unkstruct_800B5BD8 *)ptr)->head.unk18.w.unk1A.u = magv;
                 ((Unkstruct_800B5BD8 *)ptr)->head.unk18.w.unk18.u = magv;
-                ((Unkstruct_8011DB30 *)result)->unk4.i.hi.u = (s16)s4;
-                ((Unkstruct_8011DB30 *)result)->unkC.i.hi.u = (s16)s2;
+                result->unk4.i.hi.u = (s16)s4;
+                result->unkC.i.hi.u = (s16)s2;
             }
             s1 = s1 + s6;
             s6 = s6 + 1;

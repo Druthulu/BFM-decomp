@@ -3310,7 +3310,7 @@ void func_80191020(s32 a0) {
 
 
 extern void guess_ZeroMemory(void *a0, s32 a1);
-extern s32  guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_InitObjectKind6(int, void *);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -3319,7 +3319,7 @@ extern s32  func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32  func_80133784(s32 a0, void *a1, s32 a2);
 extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 func_80143C74(s32 a0, s32 a1);
 extern s32  rand(void);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
@@ -3334,7 +3334,7 @@ extern u16 D_80126B96;
 void func_80191320(s32 arg0) {
     s32 h;
     s32 e;
-    s32 e2;
+    Unkstruct_8011DB30 *e2;
     u16 tmp;
     u16 tmp2;
     u16 t34d;
@@ -3398,7 +3398,7 @@ void func_80191320(s32 arg0) {
         hn0 = *(u16 *)(src + 6) - 0x100;
         *(s16 *)(src + 6) = hn0;
         if (hn0 == 0) {
-            e = guess_AllocSpriteObjectHigh();
+            e = (s32)guess_AllocSpriteObjectHigh();
             if (e != 0) {
                 ((Unkstruct_801202A0 *)arg0)->unkCC.val = e;
                 guess_InitObjectKind6(e, &D_801D59F0);
@@ -3459,13 +3459,13 @@ void func_80191320(s32 arg0) {
             CAST_WIDTH(u16, arg0, 0xE0) = sp28.vz;
             e2 = func_80132EF4(arg0, 0x23);
             if (e2 != 0) {
-                *(u16 *)(e2 + 6) = CAST_WIDTH(u16, arg0, 0xDC);
-                *(u16 *)(e2 + 0xA) = *(u16 *)(arg0 + 0xDE);
+                e2->unk4.i.hi.u = CAST_WIDTH(u16, arg0, 0xDC);
+                e2->unk8.i.hi.u = *(u16 *)(arg0 + 0xDE);
                 tmp2 = CAST_WIDTH(u16, arg0, 0xE0);
-                *(u16 *)(e2 + 0x34) = 0x3001;
-                *(u16 *)(e2 + 0xE) = tmp2;
-                *(u16 *)(*(s32 *)(e2 + 0x20) + 0x2C) = 0xC008;
-                *(s32 *)(*(s32 *)(e2 + 0x20) + 4) = *(s32 *)(*(s32 *)(e2 + 0x20) + 4) | 0x50000000;
+                e2->unk34.i.lo.u = 0x3001;
+                e2->unkC.i.hi.u = tmp2;
+                *(u16 *)(e2->unk20.val + 0x2C) = 0xC008;
+                *(s32 *)(e2->unk20.val + 4) = *(s32 *)(e2->unk20.val + 4) | 0x50000000;
             }
             ((Unkstruct_801202A0 *)arg0)->unk1C.s = 0x1E;
             ((Unkstruct_801202A0 *)arg0)->extD.kSC06_018_801932EC.unk102 = 1;

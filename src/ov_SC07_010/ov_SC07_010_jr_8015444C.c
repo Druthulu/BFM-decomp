@@ -399,7 +399,7 @@ extern s32 rcos(s32 a0);
 extern s32 AddPrim(s32, void *);
 extern void func_80144090(Unkstruct_801202A0 *param_1);
 extern void func_801442F8(int param_1);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern void func_80144364(int param_1);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);

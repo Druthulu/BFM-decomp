@@ -3728,7 +3728,7 @@ void func_8017CCD8(void *a0) {
 
 void func_8017CD14(void *a0) {
 
-    extern s32 guess_AllocSpriteObjectHigh(void);
+    extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
     extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
     extern void func_8001CE28(void *a0, void *a1);
 

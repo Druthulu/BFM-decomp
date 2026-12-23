@@ -2881,7 +2881,7 @@ void func_8017F464(void *a0) {
 }
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_InitObjectKind6(s32 a0, void *a1);
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
@@ -2897,7 +2897,7 @@ void func_8017F4A0(void *a0) {
     register s32 a0r __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
     register s32 a1r __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
 
-    v0 = guess_AllocSpriteObjectHigh();
+    v0 = (s32)guess_AllocSpriteObjectHigh();
     __asm__ volatile("addu %0,%1,$0" : "=r"(s0) : "r"(v0));  // !FAKE: instruction addu — NEEDED DIFFERS (P36 rung B t8_tus2) wall:no-c-spelling
     s2 = (s32)&D_801AC130;
     ((Unkstruct_801202A0 *)s1)->unk20.p = s0;

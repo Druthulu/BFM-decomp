@@ -3677,13 +3677,13 @@ void func_8018201C(s32 a0) {
 
 
 extern u16 D_800B99D8;
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 void func_8018219C(s32 arg0)
 {
     s32 owner;
     s32 i;
-    s32 obj;
+    Unkstruct_8011DB30 *obj;
     s32 d1;
     s32 d2;
     s32 d3;
@@ -3695,21 +3695,21 @@ void func_8018219C(s32 arg0)
     do {
         obj = func_80132EF4(owner, 0x22);
         if (obj != 0) {
-            a = ((Unkstruct_8011DB30 *)obj)->unk4.i.hi.u - 0x28;
-            CAST_ALIAS(u16, obj, 6) = a;
-            b = ((Unkstruct_8011DB30 *)obj)->unk8.i.hi.u - 0x20;
-            CAST_ALIAS(u16, obj, 0xA) = b;
+            a = obj->unk4.i.hi.u - 0x28;
+            CAST_ALIAS(u16, (u8 *)obj, 6) = a;
+            b = obj->unk8.i.hi.u - 0x20;
+            CAST_ALIAS(u16, (u8 *)obj, 0xA) = b;
             d1 = (i + (D_800B99D8 & 4) * 3) - 0x2A;
-            ((Unkstruct_8011DB30 *)obj)->unkC.i.hi.u = ((Unkstruct_8011DB30 *)obj)->unkC.i.hi.u + d1;
+            obj->unkC.i.hi.u = obj->unkC.i.hi.u + d1;
             d2 = (s16)d1;
             if (d2 >= 0) {
                 d3 = d2 << 7;
             } else {
                 d3 = -(d2 << 7);
             }
-            ((Unkstruct_8011DB30 *)obj)->unk34.i.lo.u = d3 + 0x1000;
-            ((Unkstruct_8011DB30 *)obj)->unk14.val.s = 0xFFFE0000;
-            CAST_WIDTH(s32, obj, 0x10) = 0xFFFD0000;
+            obj->unk34.i.lo.u = d3 + 0x1000;
+            obj->unk14.val.s = 0xFFFE0000;
+            CAST_WIDTH(s32, (u8 *)obj, 0x10) = 0xFFFD0000;
         }
         i += 0x18;
     } while (i < 0x49);
@@ -3914,7 +3914,7 @@ void func_801825B0(void *a0) {
 
 extern s32 func_80178B18(s32 param_1, s32 param_2);        /* TU:2538 */
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);                /* TU:3822 */
-extern s32 func_80132EF4(void *a0, s32 a1);                  /* consistent tree-wide signature */
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);                  /* consistent tree-wide signature */
 extern void guess_RequestSound(s32 a0, s32 a1);                 /* TU:59 */
 extern int func_8001AAA0(s32 arg0);                            /* TU:2592 -- called via cast, see TU:4288 */
 
@@ -3941,7 +3941,7 @@ void func_801825EC(s32 a0) {
             ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u + 1;
             func_8012AD44((s32 *)a0, 2);
 
-            obj = func_80132EF4(a0, 0x42);
+            obj = (s32)func_80132EF4(a0, 0x42);
             ((Unkstruct_801202A0 *)a0)->unkD0.val = obj;
             if (obj != 0) {
                 *(u16 *)(obj + 6) = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u;

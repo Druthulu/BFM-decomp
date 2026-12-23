@@ -2749,7 +2749,7 @@ extern s32 func_8012C51C(void *a0, s32 a1);
 extern s32 func_8017F018(s32 a0);
 extern void func_8017EE34(s32 a0);
 extern void func_8017EF94(s32 a0);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_8017F140(s32 a0);
 extern void (*D_8018E258[])(void);
 extern void func_8017F1F8(void *a0);
@@ -2902,7 +2902,7 @@ extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_8013373C(s16 a0);
 extern void func_8014704C(Unkstruct_80126B58 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_8013C9C4(void *a0);
 extern s16 func_80174774(void);
 extern void func_8002AC00(s32 a0);
@@ -3143,7 +3143,7 @@ void func_80187434(void *a0)
 {
     s32 buf[8]; /* sp+0x10 */
     s16 out[4]; /* sp+0x30 */
-    s32 s0;
+    Unkstruct_8011DB30 *s0;
 
     s0 = func_80132EF4((s32)a0, 0x7A);
     if (s0 != 0) {
@@ -3152,10 +3152,10 @@ void func_80187434(void *a0)
         out[2] = 0x40;
         func_8012EC04((s32)a0, 6, buf);
         guess_RotTransSVWithMatrix((s32)buf, (s32)out, (s32)out);
-        *(s16 *)((s32)s0 + 0x06) = out[0];
-        *(s16 *)((s32)s0 + 0x0A) = out[1];
-        *(s16 *)((s32)s0 + 0x0E) = out[2];
-        ((Unkstruct_800B5BD8 *)*(s32 *)((s32)s0 + 0x20))->head.unk2C.u = 0xC020;
+        s0->unk4.i.hi.s = out[0];
+        s0->unk8.i.hi.s = out[1];
+        s0->unkC.i.hi.s = out[2];
+        ((Unkstruct_800B5BD8 *)s0->unk20.val)->head.unk2C.u = 0xC020;
     }
 }
 
@@ -3433,7 +3433,7 @@ extern u8 guess_g_CameraWsMatrix; // Names ledger: config/names.tsv guess_g_Came
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s32 rcos(s32 a0);
 extern s32 rsin(s32 a0);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_80016ED4(void *a0);
 extern s32 rand(void);
 
@@ -3509,7 +3509,7 @@ void func_80187A30(void *arg0, s32 yy, s32 zz)
             }
             if ((s16)yy - 8 == -428) {
                 if ((rand() & 0xF) == 0) {
-                    p = func_80132EF4((s32)arg0, 0x4D);
+                    p = (s32)func_80132EF4((s32)arg0, 0x4D);
                     if (p != 0) {
                         *(s16 *)(p + 0x6) = (vt[0].vx + vt[1].vx) >> 1;
                         *(u16 *)(p + 0xA) = vt[0].vy;
@@ -3532,7 +3532,7 @@ void func_80187A30(void *arg0, s32 yy, s32 zz)
 out:
     if (CAST_SIGN(s16, (s32)arg0, 0x102) >= -188 && (guess_g_FrameCounter & 7) == 0) {
         for (k = 0; k < 4; k++) {
-            w = func_80132EF4((s32)arg0, 0x4D);
+            w = (s32)func_80132EF4((s32)arg0, 0x4D);
             if (w != 0) {
                 *(s32 *)(w + 0x14) = -0x80000 - ((rand() % 5) << 16);
                 ((Unkstruct_800B5BD8 *)*(s32 *)(w + 0x20))->head.unk18.w.unk18.u = ((Unkstruct_800B5BD8 *)*(s32 *)(w + 0x20))->head.unk18.w.unk1A.u = ((rand() % 4) + 2) << 12;
@@ -3896,7 +3896,7 @@ extern s32 D_801BCA48;
 
 void func_801886C8(s32 a0) {
     extern s32 func_8012C438(Unkstruct_801202A0 *a0, s32 a1);
-    extern s32 guess_AllocSpriteObjectHigh(void);
+    extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
     extern void func_8012B260(Unkstruct_801202A0 *a0);
 
     s32 v0;
@@ -3911,7 +3911,7 @@ void func_801886C8(s32 a0) {
         ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk2C.u |= 0x80;
         ((Unkstruct_80126B58 *)a0)->unk20.m->head.unk4.s |= 0x8000;
 
-        v0 = guess_AllocSpriteObjectHigh();
+        v0 = (s32)guess_AllocSpriteObjectHigh();
         D_801BCA48 = v0;
         if (v0 != 0) {
             u8 *ptr = (u8 *)&D_8018F208;

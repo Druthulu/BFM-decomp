@@ -4678,7 +4678,7 @@ void func_80180A44(void *a0) {
 extern Rec_80180AE8 D_80185FA0[];
 extern s32 D_80185F9C;
 extern void func_8017F258(u8 *q);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8017F4C0(void *a0, u16 a1, s32 a2);
 extern void guess_InitObjectKind6(s32 a0, void *a1);
 

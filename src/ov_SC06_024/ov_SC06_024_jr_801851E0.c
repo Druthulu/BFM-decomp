@@ -3141,7 +3141,7 @@ extern s32  func_801897F0(void *a0, s32 a1, s32 a2);
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32  guess_DistSqToPlayer(s32 a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32  rand(void);
 extern u8   D_801BC200[];
 extern u8   D_801BC218[];
@@ -3163,7 +3163,7 @@ void func_80185A64(s32 p) {
     u16 out[4];
     s32 buf18[2];
     s32 i;
-    s32 e;
+    Unkstruct_8011DB30 *e;
 
     if (((Unkstruct_801202A0 *)p)->unk34.u == 0) {
         if (guess_TickWaitTimer(p) == 0) return;
@@ -3178,11 +3178,11 @@ void func_80185A64(s32 p) {
         func_80189888(p, out, 0x282, 0, 0, 0);
         e = func_80132EF4(p, 0x22);
         if (e != 0) {
-            *(u16 *)(e + 0x34) = 0x7002;
-            *(u16 *)(e + 6) = out[0];
-            *(u16 *)(e + 0xa) = out[1];
-            *(u16 *)(e + 0xe) = out[2];
-            *(u16 *)(*(s32 *)(e + 0x20) + 0x2c) = 0xc006;
+            e->unk34.i.lo.u = 0x7002;
+            e->unk4.i.hi.u = out[0];
+            e->unk8.i.hi.u = out[1];
+            e->unkC.i.hi.u = out[2];
+            *(u16 *)(e->unk20.val + 0x2c) = 0xc006;
         }
         g28[0] = 0x40;
         g28[1] = ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->head.unk10.w.unk12.u;
@@ -3195,13 +3195,13 @@ void func_80185A64(s32 p) {
                 g38[1] = 0;
                 g38[0] = 0;
                 g38[2] = (rand() % 5 + 4) << 16;
-                ApplyMatrixLV((s32)buf58, (s32)g38, e + 0x10);
-                *(u16 *)(e + 0x34) = ((rand() % 2 + 2) << 12) | 1;
-                *(u16 *)(*(s32 *)(e + 0x20) + 0x2c) = 0xc006;
+                ApplyMatrixLV((s32)buf58, (s32)g38, (u8 *)e + 0x10);
+                e->unk34.i.lo.u = ((rand() % 2 + 2) << 12) | 1;
+                *(u16 *)(e->unk20.val + 0x2c) = 0xc006;
                 func_801898EC(p, D_801BC228 + i * 8, out, 0xb);
-                *(u16 *)(e + 6) = out[0];
-                *(u16 *)(e + 0xa) = out[1];
-                *(u16 *)(e + 0xe) = out[2];
+                e->unk4.i.hi.u = out[0];
+                e->unk8.i.hi.u = out[1];
+                e->unkC.i.hi.u = out[2];
             }
             i++;
         } while (i < 5);

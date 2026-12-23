@@ -2876,7 +2876,7 @@ extern CVECTOR D_801CE398;
 extern CVECTOR D_801CCEF8;
 extern u8 D_801CCEFC[];
 extern CVECTOR D_801CE39C;
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CD50(s32 a0, s32 a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
 extern s32 guess_TestGameFlag(s32 arg);
@@ -3220,7 +3220,7 @@ void func_8017F2D8(s32 *a0, u16 a1, u16 a2) {
 
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_BuildCircle12Points(void *, unsigned short);
 extern void guess_InitObjectKind6(int, void *);
 extern void func_8017F410(s32);
@@ -3234,7 +3234,7 @@ void func_8017F344(s32 s2) {
     s32 s1;
     u8 *s0;
 
-    s1 = guess_AllocSpriteObjectHigh();
+    s1 = (s32)guess_AllocSpriteObjectHigh();
     ((Unkstruct_801202A0 *)s2)->unkD0.val = s1;
     if (s1 != 0) {
         s0 = D_801CE418;
@@ -3336,7 +3336,7 @@ extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerP
 extern u16 D_80126B96;
 extern s16 D_80126B98;
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 extern s32 func_8017F78C(s32 a0);
 
@@ -3359,7 +3359,7 @@ s16 func_8017F5A4(s32 a0) {
         return diff;
     }
     if (flags & 1) {
-        s0 = func_80132EF4(a0, 0x22);
+        s0 = (s32)func_80132EF4(a0, 0x22);
         if (s0 != 0) {
             func_80129374(s0, a0);
             v1 = ((Unkstruct_8011DB30 *)s0)->unk20.val;
@@ -4178,13 +4178,13 @@ void func_80180A70(s32 param_1) {
 }
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 
 s32 func_80180AB4(s32 a0, s32 a1, s16 a2, s16 a3, s32 a4) {
     s32 obj;
 
-    obj = guess_AllocSpriteObjectHigh();
+    obj = (s32)guess_AllocSpriteObjectHigh();
     if (obj == 0) {
         return 0;
     }

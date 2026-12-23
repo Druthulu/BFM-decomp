@@ -4537,32 +4537,32 @@ found:
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 rand(void);
 extern void (*D_8018A9A4[])(void *);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
 void func_801809B8(s32 arg0, s32 arg1, s32 arg2)
 {
-    s32 res;
+    Unkstruct_8011DB30 *res;
     s32 tbl;
 
     res = func_80132EF4(arg0, 0x22);
     if (res == 0) {
         return;
     }
-    if (((Unkstruct_8011DB30 *)res)->unk20.val != 0) {
-        ((Unkstruct_800B5BD8 *)*(s32 *)(res + 0x20))->head.unk2C.u = 0xC010;
+    if (res->unk20.val != 0) {
+        ((Unkstruct_800B5BD8 *)res->unk20.val)->head.unk2C.u = 0xC010;
     }
-    CAST_WIDTH(s32, res, 0x10) = (rand() & 0x7FFF) * 8 - 0x20000;
-    ((Unkstruct_8011DB30 *)res)->unk14.val.s = (rand() & 0x7FFF) * 4 - 0x60000;
-    CAST_WIDTH(s32, res, 0x18) = (rand() & 0x7FFF) * 8 - 0x20000;
-    ((Unkstruct_8011DB30 *)res)->unk34.i.lo.u = 0x3001;
-    *(s32 *)(((Unkstruct_8011DB30 *)res)->unk20.val + 4) |= 0x50000000;
+    CAST_WIDTH(s32, (u8 *)res, 0x10) = (rand() & 0x7FFF) * 8 - 0x20000;
+    res->unk14.val.s = (rand() & 0x7FFF) * 4 - 0x60000;
+    CAST_WIDTH(s32, (u8 *)res, 0x18) = (rand() & 0x7FFF) * 8 - 0x20000;
+    res->unk34.i.lo.u = 0x3001;
+    *(s32 *)(res->unk20.val + 4) |= 0x50000000;
     tbl = (s32)D_8018A9A4 + arg1 * 8;
-    ((Unkstruct_8011DB30 *)res)->unk4.i.hi.u = *(u16 *)(tbl + 0);
-    ((Unkstruct_8011DB30 *)res)->unk8.i.hi.u = *(u16 *)(tbl + 2);
-    ((Unkstruct_8011DB30 *)res)->unkC.i.hi.u = *(u16 *)(tbl + 4);
+    res->unk4.i.hi.u = *(u16 *)(tbl + 0);
+    res->unk8.i.hi.u = *(u16 *)(tbl + 2);
+    res->unkC.i.hi.u = *(u16 *)(tbl + 4);
     if (arg2 == 0) {
         guess_RequestSound((arg1 == 3) ? 0xBE1 : 0xC2C, 0);
     }

@@ -4241,7 +4241,7 @@ s32 aF801904E0(param_1)
 
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern void func_8001CF00(s32 a0);
@@ -4266,7 +4266,7 @@ void func_80183D58(void *a0)
     s16 s0raw;
 
     s2 = (s32)a0;
-    s1 = guess_AllocSpriteObjectHigh();
+    s1 = (s32)guess_AllocSpriteObjectHigh();
     if (s1 == 0) {
         guess_FreeActorDuringSpawn((void *)s2);
         return;

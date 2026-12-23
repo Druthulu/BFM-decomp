@@ -2812,7 +2812,7 @@ extern void func_80183DA8(s32 p);
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void func_80187E08(s32 a0, void *a1, void *a2, s32 a3);
 extern s32 func_80187DA4(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern VECTOR *ApplyMatrixLV(s32, s32, s32);
 extern s32 func_801888E8(s32 arg0, u16 arg1);
@@ -3734,7 +3734,7 @@ void func_8018CD5C(s32 a0) {
 
 /* $v0 at exit: result of guess_FreeActor or lwr $v0, 0x0($a1) at ov_SC06_033:0x8018D75C; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x714, ov_SC06_033 objdump */
 s32 func_8018D05C(s32 arg0) {
-    extern s32 guess_AllocSpriteObjectHigh(void);
+    extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
     extern void func_8018AD9C(Unkstruct_801202A0 *param_1, u32 param_2, u16 *param_3, u32 param_4);
     extern u8 D_801D0C40[];
     extern u8 D_801D0E40;
@@ -3744,9 +3744,9 @@ s32 func_8018D05C(s32 arg0) {
 
 
     s32 h;
-    s32 e;
+    Unkstruct_800B5BD8 *e;
     s32 q;
-    s32 e2;
+    Unkstruct_8011DB30 *e2;
     u16 tmp;
     u16 tmp2;
     u16 t34d;
@@ -3812,15 +3812,15 @@ s32 func_8018D05C(s32 arg0) {
         if (hn0 == 0) {
             e = guess_AllocSpriteObjectHigh();
             if (e != 0) {
-                ((Unkstruct_801202A0 *)arg0)->unkCC.val = e;
-                ((void(*)(int, void *))guess_InitObjectKind6)(e, &D_801D0E40);
-                *(u16 *)(e + 8) = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u;
-                *(u16 *)(e + 0xA) = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u;
+                ((Unkstruct_801202A0 *)arg0)->unkCC.s = e;
+                ((void(*)(void *, void *))guess_InitObjectKind6)(e, &D_801D0E40);
+                e->head.unk8.w.unk8.u = ((Unkstruct_801202A0 *)arg0)->unk4.i.hi.u;
+                e->head.unk8.w.unkA.u = ((Unkstruct_801202A0 *)arg0)->unk8.i.hi.u;
                 tmp = ((Unkstruct_801202A0 *)arg0)->unkC.i.hi.u;
-                *(s32 *)(e + 4) = *(s32 *)(e + 4) | 0x50000000;
-                *(u16 *)(e + 0x18) = *(u16 *)(e + 0x1A) = 0x80;
-                *(u16 *)(e + 0x2C) = 0xC006;
-                *(u16 *)(e + 0xC) = tmp;
+                e->head.unk4.s = e->head.unk4.s | 0x50000000;
+                e->head.unk18.w.unk18.u = e->head.unk18.w.unk1A.u = 0x80;
+                e->head.unk2C.u = 0xC006;
+                e->head.unk8.w.unkC.u = tmp;
             }
             t34a = ((Unkstruct_801202A0 *)arg0)->unk34.u;
             ((Unkstruct_801202A0 *)arg0)->unk1C.s = 8;
@@ -3831,9 +3831,9 @@ s32 func_8018D05C(s32 arg0) {
     case 1:
         ((s32 *)((Unkstruct_801202A0 *)arg0)->unk64)[7] = ((s32 *)((Unkstruct_801202A0 *)arg0)->unk64)[7] + 1;
         e = ((Unkstruct_801202A0 *)arg0)->unkCC.val;
-        if (*(s16 *)(e + 0x18) < 0x500) {
-            *(s16 *)(e + 0x18) = *(s16 *)(e + 0x18) + 0xC0;
-            *(u16 *)(e + 0x1A) = *(u16 *)(e + 0x1A) + 0xC0;
+        if (e->head.unk18.w.unk18.s < 0x500) {
+            e->head.unk18.w.unk18.s = e->head.unk18.w.unk18.s + 0xC0;
+            e->head.unk18.w.unk1A.u = e->head.unk18.w.unk1A.u + 0xC0;
         }
         if (guess_TickWaitTimer(arg0) != 0) {
             ((Unkstruct_801202A0 *)arg0)->extD.kSC06_033_8018D05C.unk102 = 0;
@@ -3871,13 +3871,13 @@ s32 func_8018D05C(s32 arg0) {
             CAST_WIDTH(u16, arg0, 0xE0) = sp28.vz;
             e2 = func_80132EF4(arg0, 0x23);
             if (e2 != 0) {
-                *(u16 *)(e2 + 6) = CAST_WIDTH(u16, arg0, 0xDC);
-                *(u16 *)(e2 + 0xA) = *(u16 *)(arg0 + 0xDE);
+                e2->unk4.i.hi.u = CAST_WIDTH(u16, arg0, 0xDC);
+                e2->unk8.i.hi.u = *(u16 *)(arg0 + 0xDE);
                 tmp2 = CAST_WIDTH(u16, arg0, 0xE0);
-                *(u16 *)(e2 + 0x34) = 0x3001;
-                *(u16 *)(e2 + 0xE) = tmp2;
-                *(u16 *)(*(s32 *)(e2 + 0x20) + 0x2C) = 0xC008;
-                *(s32 *)(*(s32 *)(e2 + 0x20) + 4) = *(s32 *)(*(s32 *)(e2 + 0x20) + 4) | 0x50000000;
+                e2->unk34.i.lo.u = 0x3001;
+                e2->unkC.i.hi.u = tmp2;
+                *(u16 *)(e2->unk20.val + 0x2C) = 0xC008;
+                *(s32 *)(e2->unk20.val + 4) = *(s32 *)(e2->unk20.val + 4) | 0x50000000;
             }
             ((Unkstruct_801202A0 *)arg0)->unk1C.s = 0x1E;
             ((Unkstruct_801202A0 *)arg0)->extD.kSC06_033_8018D05C.unk102 = 1;

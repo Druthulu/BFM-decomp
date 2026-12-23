@@ -3947,7 +3947,7 @@ extern s32 func_8012CC64(s32 a0, s32 a1);
 extern s32 func_8012CC40(s32 arg0, s32 arg1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_8012E32C(void);
 extern s32  RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -3999,13 +3999,13 @@ void func_8017EC34(s32 param_1)
         }
 
         if (s1 != 0) {
-            s32 p = func_80132EF4(param_1, 0x22);
+            Unkstruct_8011DB30 *p = func_80132EF4(param_1, 0x22);
             if (p != 0) {
                 /* lever 2: long chain first; sched1 restores the 0x34/0xA
                  * store order on its own. */
-                *(s16 *)(p + 0xA) = *(u16 *)(p + 0xA) +
+                p->unk8.i.hi.s = p->unk8.i.hi.u +
                     *(u16 *)&D_8019B5E6[((Unkstruct_801202A0 *)param_1)->extD.kSC02_039_8017EE9C.unk102][0];
-                *(s16 *)(p + 0x34) = s1 + 1;
+                p->unk34.i.lo.s = s1 + 1;
             }
         }
 

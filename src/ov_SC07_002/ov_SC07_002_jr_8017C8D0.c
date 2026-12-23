@@ -5693,12 +5693,12 @@ void func_8018247C(s32 a0)
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 rand(void);
 
 void func_80182538(s32 param_1)
 {
-    s32 p;
+    Unkstruct_8011DB30 *p;
     s32 r;
     s32 t;
     s32 f;
@@ -5706,13 +5706,13 @@ void func_80182538(s32 param_1)
     p = func_80132EF4(param_1, 0x72);
     if (p != 0) {
         r = 0x30;
-        t = ((Unkstruct_8011DB30 *)p)->unk4.i.hi.u - r + rand() % 96;
-        f = ((Unkstruct_8011DB30 *)p)->unk8.i.hi.u;
-        ((Unkstruct_8011DB30 *)p)->unk4.i.hi.u = t;
-        ((Unkstruct_8011DB30 *)p)->unk8.i.hi.u = *(u16 *)(param_1 + 0x52) + (f + 0x80);
+        t = p->unk4.i.hi.u - r + rand() % 96;
+        f = p->unk8.i.hi.u;
+        p->unk4.i.hi.u = t;
+        p->unk8.i.hi.u = *(u16 *)(param_1 + 0x52) + (f + 0x80);
         r = 0x30;
-        t = ((Unkstruct_8011DB30 *)p)->unkC.i.hi.u - r + rand() % 96;
-        ((Unkstruct_8011DB30 *)p)->unkC.i.hi.u = t;
+        t = p->unkC.i.hi.u - r + rand() % 96;
+        p->unkC.i.hi.u = t;
     }
 }
 
@@ -6369,7 +6369,7 @@ void func_801831FC(s32 param_1)
 extern void func_801831FC(s32 param_1);
 extern void func_8013C9C4(void *a0);
 extern void func_8013240C(AnimPlayer_80132288 *a0);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_8012B864(Unkstruct_801202A0 *a0);
@@ -6408,7 +6408,7 @@ void func_80183458(s32 a0) {
     s16 z;
     s16 dx;
     s16 dz;
-    s32 p;
+    Unkstruct_8011DB30 *p;
     Unkstruct_801202A0 *q;
     s32 d;
     s32 e;
@@ -6465,16 +6465,16 @@ void func_80183458(s32 a0) {
                     VectorNormalSS(v, n);
                     p = func_80132EF4(a0, 0x22);
                     if (p != 0) {
-                        v1 = *(s32 *)(p + 0x20);
-                        *(s16 *)(p + 0xA) = -0x220;
-                        *(s16 *)(p + 6) = x;
-                        *(s16 *)(p + 0xE) = z;
+                        v1 = p->unk20.val;
+                        p->unk8.i.hi.s = -0x220;
+                        p->unk4.i.hi.s = x;
+                        p->unkC.i.hi.s = z;
                         *(s16 *)(v1 + 0x1C) = 0x5000;
                         *(s16 *)(v1 + 0x1A) = 0x5000;
                         *(s16 *)(v1 + 0x18) = 0x5000;
-                        *(s32 *)(p + 0x10) = (s16)n[0] << 7;
-                        *(s32 *)(p + 0x18) = (s16)n[2] << 7;
-                        *(s32 *)(p + 0x14) = -0x70000;
+                        p->unk10.val.s = (s16)n[0] << 7;
+                        p->unk18.val.s = (s16)n[2] << 7;
+                        p->unk14.val.s = -0x70000;
                     }
                     q = guess_SpawnActor(0x376, 1, a0);
                     if (q != 0) {

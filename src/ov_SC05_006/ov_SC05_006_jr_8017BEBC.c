@@ -4297,7 +4297,7 @@ void func_8017EFA4(void *a0)
     extern s32 guess_AllocModelObject(void);
     extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_InitModelObject(s32 a0, s32 a1);
-    extern s32 func_80132EF4(void *a0, s32 a1);
+    extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
     extern void func_8017F16C(Unkstruct_801202A0 *a0);
     extern s32 rand(void);
@@ -4307,7 +4307,7 @@ void func_8017EFA4(void *a0)
 
     s32 *tbl;
     s32 v0;
-    s32 v1;
+    Unkstruct_8011DB30 *v1;
     s32 a1;
     s16 s1;
 
@@ -4331,9 +4331,9 @@ void func_8017EFA4(void *a0)
     {
         s32 spread = (rand() & 0x3F0) + 0xA00;
         v1 = ((Unkstruct_801202A0 *)a0)->unk20.p;
-        *(u16 *)(v1 + 0x1C) = spread;
-        *(u16 *)(v1 + 0x1A) = spread;
-        *(u16 *)(v1 + 0x18) = spread;
+        *(u16 *)((u8 *)v1 + 0x1C) = spread;
+        v1->unk18.i.hi.u = spread;
+        v1->unk18.i.lo = spread;
     }
 
     {
@@ -4361,8 +4361,8 @@ void func_8017EFA4(void *a0)
     if (s1 != 1) {
         v1 = func_80132EF4((s32)a0, 0x22);
         if (v1 != 0) {
-            *(u16 *)(v1 + 0x34) = 0x3001;
-            *(s32 *)(v1 + 0x14) = 0xFFFC0000;
+            v1->unk34.i.lo.u = 0x3001;
+            v1->unk14.val.s = 0xFFFC0000;
         }
     }
 

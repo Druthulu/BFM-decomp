@@ -2735,7 +2735,7 @@ extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);        /* §183 SIGNATURE-adopted-TU */
 extern void func_8001D0E8(s32 arg0, s32 arg1, s32 arg2); /* §183 SIGNATURE-adopted-TU */
 extern void func_8001C97C(void *a0);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void StoreImage(void *a0, void *a1);
 extern void func_80016450(s32 a0, s32 a1);
 extern void func_8017EBC4(Unkstruct_801202A0 *a0);
@@ -3873,7 +3873,7 @@ void func_8018A6A4(s32 p) {
 
 #include "common.h"
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_BuildCircle12Points(void *, unsigned short);
 extern void func_8001CD50(s32 a0, s32 a1);
@@ -3891,7 +3891,7 @@ void func_8018A7C4(s32 a0)
     u8 *puVar2;
 
     if ((CAST_SIGN(u16, a0, 0x70) & 1) != 0) {
-        obj = guess_AllocSpriteObjectHigh();
+        obj = (s32)guess_AllocSpriteObjectHigh();
         if (obj == 0) {
             guess_FreeActorDuringSpawn((void *)a0);
             return;

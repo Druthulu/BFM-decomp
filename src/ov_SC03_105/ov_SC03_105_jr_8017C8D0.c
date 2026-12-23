@@ -3711,18 +3711,18 @@ void func_8017F0C8(s32 a0, s32 a1) {
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 rand(void);
 
 void func_8017F140(s32 a0) {
-    s32 s1;
+    Unkstruct_8011DB30 *s1;
     s32 v0;
 
     s1 = func_80132EF4(a0, 0x22);
     if (s1 != 0) {
-        ((Unkstruct_8011DB30 *)s1)->unk34.i.lo.u = ((rand() % 3 << 12) + 0x2000) | 2;
-        ((Unkstruct_8011DB30 *)s1)->unk14.val.s = 0xFFFE0000 - ((rand() % 3) << 16);
+        s1->unk34.i.lo.u = ((rand() % 3 << 12) + 0x2000) | 2;
+        s1->unk14.val.s = 0xFFFE0000 - ((rand() % 3) << 16);
     }
     guess_FreeActor((void *)a0);
 }
@@ -3999,7 +3999,7 @@ void func_8017F874(s32 a0) {
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 rand(void);
 
@@ -4020,7 +4020,7 @@ extern s32 rand(void);
  */
 void func_8017F8D8(s32 a0) {
     s32 i;
-    s32 s2;
+    Unkstruct_8011DB30 *s2;
 
     guess_ApplyAccelAndVelocity(a0);
     if ((((Unkstruct_801202A0 *)a0)->unk1C.s & 7) == 0) {
@@ -4037,35 +4037,35 @@ void func_8017F8D8(s32 a0) {
 
                 /* field 0x6: += rand()%96 with a random sign */
                 t = rand() % 96;
-                oldA = *(s16 *)(s2 + 0x6);
+                oldA = s2->unk4.i.hi.s;
                 if (rand() & 1) {
                     v = oldA + t;
                 } else {
                     v = oldA - t;
                 }
-                *(s16 *)(s2 + 0x6) = v;
+                s2->unk4.i.hi.s = v;
 
                 /* field 0xE: same idiom */
                 t = rand() % 96;
-                oldB = *(s16 *)(s2 + 0xE);
+                oldB = s2->unkC.i.hi.s;
                 if (rand() & 1) {
                     v = oldB + t;
                 } else {
                     v = oldB - t;
                 }
-                *(s16 *)(s2 + 0xE) = v;
+                s2->unkC.i.hi.s = v;
 
-                *(u16 *)(s2 + 0xA) = *(u16 *)(s2 + 0xA) - 0x40;
-                *(s32 *)(s2 + 0x14) = -0x60000;         /* -6.0 in 16.16 */
+                s2->unk8.i.hi.u = s2->unk8.i.hi.u - 0x40;
+                s2->unk14.val.s = -0x60000;         /* -6.0 in 16.16 */
 
                 /* sub-object at 0x20: fields 0x18/0x1A get (rand()%4 + 4) << 12 */
                 r5 = rand();
-                p20 = *(s32 *)(s2 + 0x20);
+                p20 = s2->unk20.val;
                 tmp = ((r5 % 4) + 4) << 12;
                 *(s16 *)(p20 + 0x1A) = tmp;
                 *(s16 *)(p20 + 0x18) = tmp;
 
-                *(s32 *)(s2 + 0x1C) = rand() % 5;
+                s2->unk1C.s = rand() % 5;
             }
         }
     }
@@ -4080,7 +4080,7 @@ s32 func_8017FA90(s32 a0, s16 a1, s32 a2) {
     s32 v1;
     s32 v0;
 
-    v1 = func_80132EF4(a0, 0x4D);
+    v1 = (s32)func_80132EF4(a0, 0x4D);
     if (v1 != 0) {
         ((Unkstruct_8011DB30 *)v1)->unk14.val.s = a2;
         v0 = ((Unkstruct_8011DB30 *)v1)->unk20.val;

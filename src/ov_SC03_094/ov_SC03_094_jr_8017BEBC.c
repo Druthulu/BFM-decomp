@@ -6800,7 +6800,7 @@ void func_80183AC8(void *a0, s32 a1) {
 }
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern u8 D_801AE7EC[];
 
@@ -6808,7 +6808,7 @@ s32 func_80183AFC(s32 a0)
 {
     s32 ret;
 
-    ret = guess_AllocSpriteObjectHigh();
+    ret = (s32)guess_AllocSpriteObjectHigh();
     if (ret == 0) {
         return 0;
     }
@@ -6953,13 +6953,13 @@ int param_1;
 
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
 extern s32 rand(void);
 
 void func_80183E70(s32 a0, s32 a1) {
-    s32 p;
+    Unkstruct_8011DB30 *p;
     s32 i;
     s32 t;
 
@@ -6969,12 +6969,12 @@ void func_80183E70(s32 a0, s32 a1) {
         do {
             p = func_80132EF4(a0, 0x40);
             if (p != 0) {
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x18) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1A) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1C) = 0x7000;
-                *(s32 *)(p + 0x10) = rsin(i) << 8;
-                *(s32 *)(p + 0x18) = rcos(i) << 8;
-                *(u16 *)(p + 0xA) += 0x60;
+                *(s16 *)(p->unk20.val + 0x18) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1A) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1C) = 0x7000;
+                p->unk10.val.s = rsin(i) << 8;
+                p->unk18.val.s = rcos(i) << 8;
+                p->unk8.i.hi.u += 0x60;
             }
             i += 0x200;
         } while (i < 0x1000);
@@ -6985,12 +6985,12 @@ void func_80183E70(s32 a0, s32 a1) {
         do {
             p = func_80132EF4(a0, 0x40);
             if (p != 0) {
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x18) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1A) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1C) = 0x7000;
-                *(s32 *)(p + 0x10) = rsin(i) << 8;
-                *(s32 *)(p + 0x14) = rcos(i) << 8;
-                *(u16 *)(p + 0xE) += 0x60;
+                *(s16 *)(p->unk20.val + 0x18) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1A) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1C) = 0x7000;
+                p->unk10.val.s = rsin(i) << 8;
+                p->unk14.val.s = rcos(i) << 8;
+                p->unkC.i.hi.u += 0x60;
             }
             i += 0x200;
         } while (i < 0x1000);
@@ -7001,12 +7001,12 @@ void func_80183E70(s32 a0, s32 a1) {
         do {
             p = func_80132EF4(a0, 0x40);
             if (p != 0) {
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x18) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1A) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1C) = 0x7000;
-                *(s32 *)(p + 0x10) = rsin(i) << 8;
-                *(s32 *)(p + 0x14) = rcos(i) << 8;
-                *(u16 *)(p + 0xE) -= 0x60;
+                *(s16 *)(p->unk20.val + 0x18) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1A) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1C) = 0x7000;
+                p->unk10.val.s = rsin(i) << 8;
+                p->unk14.val.s = rcos(i) << 8;
+                p->unkC.i.hi.u -= 0x60;
             }
             i += 0x200;
         } while (i < 0x1000);
@@ -7017,12 +7017,12 @@ void func_80183E70(s32 a0, s32 a1) {
         do {
             p = func_80132EF4(a0, 0x40);
             if (p != 0) {
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x18) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1A) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1C) = 0x7000;
-                *(s32 *)(p + 0x14) = rsin(i) << 8;
-                *(s32 *)(p + 0x18) = rcos(i) << 8;
-                *(u16 *)(p + 0x6) += 0x60;
+                *(s16 *)(p->unk20.val + 0x18) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1A) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1C) = 0x7000;
+                p->unk14.val.s = rsin(i) << 8;
+                p->unk18.val.s = rcos(i) << 8;
+                p->unk4.i.hi.u += 0x60;
             }
             i += 0x200;
         } while (i < 0x1000);
@@ -7033,12 +7033,12 @@ void func_80183E70(s32 a0, s32 a1) {
         do {
             p = func_80132EF4(a0, 0x40);
             if (p != 0) {
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x18) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1A) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1C) = 0x7000;
-                *(s32 *)(p + 0x14) = rsin(i) << 8;
-                *(s32 *)(p + 0x18) = rcos(i) << 8;
-                *(u16 *)(p + 0x6) -= 0x60;
+                *(s16 *)(p->unk20.val + 0x18) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1A) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1C) = 0x7000;
+                p->unk14.val.s = rsin(i) << 8;
+                p->unk18.val.s = rcos(i) << 8;
+                p->unk4.i.hi.u -= 0x60;
             }
             i += 0x200;
         } while (i < 0x1000);
@@ -7049,86 +7049,86 @@ void func_80183E70(s32 a0, s32 a1) {
         if (t == 1) {
             p = func_80132EF4(a0, 0x40);
             if (p != 0) {
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x18) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1A) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1C) = 0x7000;
-                *(s16 *)(p + 0x12) = 0x10;
-                *(u16 *)(p + 0xA) += 0x60;
-                *(u16 *)(p + 0xE) += 0x30;
-                *(u16 *)(p + 0x6) += rand() & 0x3F;
+                *(s16 *)(p->unk20.val + 0x18) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1A) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1C) = 0x7000;
+                p->unk10.i.hi.s = 0x10;
+                p->unk8.i.hi.u += 0x60;
+                p->unkC.i.hi.u += 0x30;
+                p->unk4.i.hi.u += rand() & 0x3F;
             }
             p = func_80132EF4(a0, 0x40);
             if (p != 0) {
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x18) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1A) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1C) = 0x7000;
-                *(s16 *)(p + 0x12) = -0x10;
-                *(u16 *)(p + 0xA) += 0x60;
-                *(u16 *)(p + 0xE) += 0x30;
-                *(u16 *)(p + 0x6) -= rand() & 0x3F;
+                *(s16 *)(p->unk20.val + 0x18) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1A) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1C) = 0x7000;
+                p->unk10.i.hi.s = -0x10;
+                p->unk8.i.hi.u += 0x60;
+                p->unkC.i.hi.u += 0x30;
+                p->unk4.i.hi.u -= rand() & 0x3F;
             }
         } else if (t == 2) {
             p = func_80132EF4(a0, 0x40);
             if (p != 0) {
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x18) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1A) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1C) = 0x7000;
-                *(s16 *)(p + 0x12) = 0x10;
-                *(u16 *)(p + 0xA) += 0x60;
-                *(u16 *)(p + 0xE) -= 0x30;
-                *(u16 *)(p + 0x6) += rand() & 0x3F;
+                *(s16 *)(p->unk20.val + 0x18) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1A) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1C) = 0x7000;
+                p->unk10.i.hi.s = 0x10;
+                p->unk8.i.hi.u += 0x60;
+                p->unkC.i.hi.u -= 0x30;
+                p->unk4.i.hi.u += rand() & 0x3F;
             }
             p = func_80132EF4(a0, 0x40);
             if (p != 0) {
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x18) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1A) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1C) = 0x7000;
-                *(s16 *)(p + 0x12) = -0x10;
-                *(u16 *)(p + 0xA) += 0x60;
-                *(u16 *)(p + 0xE) -= 0x30;
-                *(u16 *)(p + 0x6) -= rand() & 0x3F;
+                *(s16 *)(p->unk20.val + 0x18) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1A) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1C) = 0x7000;
+                p->unk10.i.hi.s = -0x10;
+                p->unk8.i.hi.u += 0x60;
+                p->unkC.i.hi.u -= 0x30;
+                p->unk4.i.hi.u -= rand() & 0x3F;
             }
         } else if (t == 3) {
             p = func_80132EF4(a0, 0x40);
             if (p != 0) {
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x18) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1A) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1C) = 0x7000;
-                *(s16 *)(p + 0x1A) = 0x10;
-                *(u16 *)(p + 0xA) += 0x60;
-                *(u16 *)(p + 0x6) += 0x30;
-                *(u16 *)(p + 0xE) += rand() & 0x3F;
+                *(s16 *)(p->unk20.val + 0x18) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1A) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1C) = 0x7000;
+                p->unk18.i.hi.s = 0x10;
+                p->unk8.i.hi.u += 0x60;
+                p->unk4.i.hi.u += 0x30;
+                p->unkC.i.hi.u += rand() & 0x3F;
             }
             p = func_80132EF4(a0, 0x40);
             if (p != 0) {
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x18) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1A) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1C) = 0x7000;
-                *(s16 *)(p + 0x1A) = -0x10;
-                *(u16 *)(p + 0xA) += 0x60;
-                *(u16 *)(p + 0x6) += 0x30;
-                *(u16 *)(p + 0xE) -= rand() & 0x3F;
+                *(s16 *)(p->unk20.val + 0x18) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1A) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1C) = 0x7000;
+                p->unk18.i.hi.s = -0x10;
+                p->unk8.i.hi.u += 0x60;
+                p->unk4.i.hi.u += 0x30;
+                p->unkC.i.hi.u -= rand() & 0x3F;
             }
         } else if (t == 4) {
             p = func_80132EF4(a0, 0x40);
             if (p != 0) {
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x18) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1A) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1C) = 0x7000;
-                *(s16 *)(p + 0x1A) = 0x10;
-                *(u16 *)(p + 0xA) += 0x60;
-                *(u16 *)(p + 0x6) -= 0x30;
-                *(u16 *)(p + 0xE) += rand() & 0x3F;
+                *(s16 *)(p->unk20.val + 0x18) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1A) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1C) = 0x7000;
+                p->unk18.i.hi.s = 0x10;
+                p->unk8.i.hi.u += 0x60;
+                p->unk4.i.hi.u -= 0x30;
+                p->unkC.i.hi.u += rand() & 0x3F;
             }
             p = func_80132EF4(a0, 0x40);
             if (p != 0) {
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x18) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1A) = 0x7000;
-                *(s16 *)(*(s32 *)(p + 0x20) + 0x1C) = 0x7000;
-                *(s16 *)(p + 0x1A) = -0x10;
-                *(u16 *)(p + 0xA) += 0x60;
-                *(u16 *)(p + 0x6) -= 0x30;
-                *(u16 *)(p + 0xE) -= rand() & 0x3F;
+                *(s16 *)(p->unk20.val + 0x18) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1A) = 0x7000;
+                *(s16 *)(p->unk20.val + 0x1C) = 0x7000;
+                p->unk18.i.hi.s = -0x10;
+                p->unk8.i.hi.u += 0x60;
+                p->unk4.i.hi.u -= 0x30;
+                p->unkC.i.hi.u -= rand() & 0x3F;
             }
         }
         break;

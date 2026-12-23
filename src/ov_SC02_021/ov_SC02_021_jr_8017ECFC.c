@@ -2958,7 +2958,7 @@ extern void (*D_8018393C[])(void);
 #undef SHARED_FN
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CEC0(s32 a0, s32 a1);
 extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_8017F2FC(s32 a0);
@@ -2973,7 +2973,7 @@ void func_8017F264(s32 a0)
 
     idx = ((Unkstruct_801202A0 *)a0)->unk70.s;
     s2 = D_80183938[idx];
-    s0 = guess_AllocSpriteObjectHigh();
+    s0 = (s32)guess_AllocSpriteObjectHigh();
     if (s0 != 0) {
         ((Unkstruct_801202A0 *)a0)->unk20.p = s0;
         func_8001CEC0(s0, s2);

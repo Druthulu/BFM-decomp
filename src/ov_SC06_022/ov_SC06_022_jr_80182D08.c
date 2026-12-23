@@ -3092,7 +3092,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void func_80187414(s32 a0, void *a1, void *a2, s32 a3);
 extern s32 func_801873B0(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern VECTOR *ApplyMatrixLV(s32, s32, s32);
 extern s32 func_80187EF4(s32 arg0, u16 arg1);
@@ -3115,7 +3115,7 @@ void func_8018358C(s32 p) {
     u16 out[4];     /* func_80187414 output sp+0x50 (0x08) */
     s32 buf18[2];   /* auStack_18  sp+0x58 (0x08) */
     s32 i;
-    s32 e;
+    Unkstruct_8011DB30 *e;
 
     if (((Unkstruct_801202A0 *)p)->unk34.u == 0) {
         if (KR_AS(s32, guess_TickWaitTimer)() == 0) return;
@@ -3130,11 +3130,11 @@ void func_8018358C(s32 p) {
         func_801873B0(p, out, 0x282, 0, 0, 0);
         e = func_80132EF4(p, 0x22);
         if (e != 0) {
-            *(u16 *)(e + 0x34) = 0x7002;
-            *(u16 *)(e + 6) = out[0];
-            *(u16 *)(e + 0xa) = out[1];
-            *(u16 *)(e + 0xe) = out[2];
-            *(u16 *)(*(s32 *)(e + 0x20) + 0x2c) = 0xc006;
+            e->unk34.i.lo.u = 0x7002;
+            e->unk4.i.hi.u = out[0];
+            e->unk8.i.hi.u = out[1];
+            e->unkC.i.hi.u = out[2];
+            *(u16 *)(e->unk20.val + 0x2c) = 0xc006;
         }
         g28[0] = 0x40;
         g28[1] = ((Unkstruct_8001C9D0 *)*(s32 *)(p + 0x20))->head.unk10.w.unk12.u;
@@ -3147,13 +3147,13 @@ void func_8018358C(s32 p) {
                 g38[1] = 0;
                 g38[0] = 0;
                 g38[2] = (rand() % 5 + 4) << 16;
-                ((void (*)(void *, void *, s32))ApplyMatrixLV)(buf58, g38, e + 0x10);
-                *(u16 *)(e + 0x34) = ((rand() % 2 + 2) << 12) | 1;
-                *(u16 *)(*(s32 *)(e + 0x20) + 0x2c) = 0xc006;
+                ((void (*)(void *, void *, s32))ApplyMatrixLV)(buf58, g38, (u8 *)e + 0x10);
+                e->unk34.i.lo.u = ((rand() % 2 + 2) << 12) | 1;
+                *(u16 *)(e->unk20.val + 0x2c) = 0xc006;
                 func_80187414(p, D_801BD0E4 + i * 8, out, 0xb);
-                *(u16 *)(e + 6) = out[0];
-                *(u16 *)(e + 0xa) = out[1];
-                *(u16 *)(e + 0xe) = out[2];
+                e->unk4.i.hi.u = out[0];
+                e->unk8.i.hi.u = out[1];
+                e->unkC.i.hi.u = out[2];
             }
             i++;
         } while (i < 5);

@@ -3384,7 +3384,7 @@ extern s16 D_80126B98;
 extern u16 D_80183C68[];
 extern s32 ratan2(s32 dx, s32 dy);
 extern s32 guess_GetGameVarByte(s32 arg);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 extern s32 func_8017E69C(s32 a0);
 
@@ -3434,7 +3434,7 @@ s32 a0;
 L474:
 
     if (((Unkstruct_801202A0 *)a0)->unk1C.s & 1) {
-        obj = func_80132EF4(a0, 0x22);
+        obj = (s32)func_80132EF4(a0, 0x22);
         if (obj != 0) {
             func_80129374(obj, a0);
             if (((Unkstruct_801202A0 *)a0)->unkFE.s == 0) {
@@ -3685,7 +3685,7 @@ extern void (*D_80183CE8[])(void);
 
 extern void func_8017EDD8(void);
 extern void (*D_80183CD0)(void);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern s32 guess_SjisToGlyphCodes(u8 *, u8 *);
 extern void func_8001CE28(void *, void *);
 extern void func_8001CE68(void *, void *);
@@ -3701,7 +3701,7 @@ void func_8017EB58(s32 arg0) {
     s16 q;
 
     func_8017EDD8();
-    h = guess_AllocSpriteObjectHigh();
+    h = (s32)guess_AllocSpriteObjectHigh();
     if (h != 0) {
         *(s32 *)(arg0 + 0xE0) = h;
         guess_SjisToGlyphCodes((u8 *)&D_80183CD0, (u8 *)&D_801A0020);
@@ -3711,7 +3711,7 @@ void func_8017EB58(s32 arg0) {
         ((Unkstruct_800B5BD8 *)h)->head.unk8.w.unkA.u = -guess_g_ScreenHeight / 2 + 0x18;
         CAST_ALIAS(s16, h, 0x2C) = 1;
         ((Unkstruct_800B5BD8 *)h)->head.unk24.b.unk27.u = 1;
-        h = guess_AllocSpriteObjectHigh();
+        h = (s32)guess_AllocSpriteObjectHigh();
         if (h != 0) {
             q = (s16)((s16)*(u16 *)(arg0 + 0xFC) / 30);
             *(s32 *)(arg0 + 0xDC) = h;
@@ -3801,7 +3801,7 @@ void func_8017EE98(s32 arg0) {
 }
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CEC0(s32 a0, void *a1);
 extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
@@ -3811,7 +3811,7 @@ void func_8017EEFC(s32 param_1) {
     s32 s1 = param_1;
     s32 s0;
 
-    s0 = guess_AllocSpriteObjectHigh();
+    s0 = (s32)guess_AllocSpriteObjectHigh();
     if (s0 != 0) {
         ((Unkstruct_801202A0 *)s1)->unk20.val = s0;
         func_8001CEC0(s0, D_80183D08);
@@ -3869,16 +3869,16 @@ void func_8017F054(void *a0) {
 extern void (*D_80183D4C[])(void *);
 
 void func_8017F090(s32 param_1) {
-    s32 v0;
+    Unkstruct_800B5BD8 *v0;
     u16 v1;
 
     v0 = guess_AllocSpriteObjectHigh();
     if (v0 != 0) {
-        ((Unkstruct_801202A0 *)param_1)->unk20.val = v0;
+        ((Unkstruct_801202A0 *)param_1)->unk20.s = v0;
         func_8001CB6C((u8 *)v0, (s32)D_80183D4C, 0x2F0, 0x198);
         v1 = ((Unkstruct_801202A0 *)param_1)->unk68->unkC.u;
-        ((Unkstruct_800B5BD8 *)v0)->head.unk24.b.unk27.u = 0x3C;
-        ((Unkstruct_800B5BD8 *)v0)->head.unk10.w.unk12.u = v1;
+        v0->head.unk24.b.unk27.u = 0x3C;
+        v0->head.unk10.w.unk12.u = v1;
         func_8012AD50((void *)param_1);
     }
 }

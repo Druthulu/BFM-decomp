@@ -3659,7 +3659,7 @@ extern s32 rand(void);
 extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_8012E32C(void);
 extern s32 RotTransPers(s32 a0, s32 a1, s32 *a2, s32 *a3);
 extern s32 func_8012CC40(s32 arg0, s32 arg1);
@@ -3709,11 +3709,11 @@ void func_8017E71C(void *a0) {
             }
         }
         if (s1 != 0) {
-            s32 e = func_80132EF4(s0, 0x22);
+            Unkstruct_8011DB30 *e = func_80132EF4(s0, 0x22);
             if (e != 0) {
-                ((Unkstruct_8011DB30 *)e)->unk8.i.hi.u = ((Unkstruct_8011DB30 *)e)->unk8.i.hi.u
+                e->unk8.i.hi.u = e->unk8.i.hi.u
                                   + *(u16 *)&D_8018481A[*(s16 *)(s0 + 0x102)][0];
-                ((Unkstruct_8011DB30 *)e)->unk34.i.lo.u = s1 + 1;
+                e->unk34.i.lo.u = s1 + 1;
             }
         }
 
@@ -4103,7 +4103,7 @@ L_end:
 
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_InitObjectKind6(int, void *);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern s32 func_80143994(s32 a0, s32 a1);
 extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
 
@@ -4124,7 +4124,7 @@ void func_8017F140(s32 a0) {
         v1 = ((Unkstruct_801202A0 *)a0)->unk20.p;
         CAST_WIDTH(void *, v1, 0x80) = &D_8019E674;
         ((Unkstruct_801202A0 *)a0)->blkDC.f.extC.kSC03_108_8017F0B0.unkE8 = 0x40;
-        s0 = guess_AllocSpriteObjectHigh();
+        s0 = (s32)guess_AllocSpriteObjectHigh();
         if (s0 != 0) {
             ((Unkstruct_801202A0 *)a0)->unkD0.val = s0;
             guess_InitObjectKind6((int)s0, (void *)&D_8019E6BC);

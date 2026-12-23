@@ -4480,14 +4480,14 @@ void func_801814B0(void *a0) {
 
 void func_801814EC(void *a0)
 {
-    extern s32 guess_AllocSpriteObjectHigh(void);
+    extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
     extern void func_8001CF00(s32 a0);
     extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
     extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
     s32 iVar1;
 
-    iVar1 = guess_AllocSpriteObjectHigh();
+    iVar1 = (s32)guess_AllocSpriteObjectHigh();
     ((Unkstruct_801202A0 *)a0)->unk20.p = iVar1;
     if (iVar1 != 0) {
         func_8001CF00(iVar1);
@@ -4830,11 +4830,11 @@ void func_80181B88(s32 a0) {
 
 
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 s32 func_80181C4C(s32 a0) {
     s32 pad[2];
-    s32 e;
+    Unkstruct_8011DB30 *e;
 
     if (*(u16 *)(a0 + 2) == 2) {
         return 0;
@@ -4869,11 +4869,11 @@ s32 func_80181C4C(s32 a0) {
     guess_RequestSound(0xA26, 0);
     e = func_80132EF4(a0, 0x22);
     if (e != 0) {
-        ((Unkstruct_8011DB30 *)e)->unk34.i.lo.u = *(u16 *)(*(s32 *)(a0 + 0x20) + 0x18) | 2;
-        ((Unkstruct_8011DB30 *)e)->unk14.val.s = -0x80000 - ((rand() % 3) << 16);
-        ((Unkstruct_8011DB30 *)e)->unk4.i.hi.u = *(u16 *)(a0 + 0x7C);
-        ((Unkstruct_8011DB30 *)e)->unk8.i.hi.u = *(u16 *)(a0 + 0x7E);
-        ((Unkstruct_8011DB30 *)e)->unkC.i.hi.u = *(u16 *)(a0 + 0x80);
+        e->unk34.i.lo.u = *(u16 *)(*(s32 *)(a0 + 0x20) + 0x18) | 2;
+        e->unk14.val.s = -0x80000 - ((rand() % 3) << 16);
+        e->unk4.i.hi.u = *(u16 *)(a0 + 0x7C);
+        e->unk8.i.hi.u = *(u16 *)(a0 + 0x7E);
+        e->unkC.i.hi.u = *(u16 *)(a0 + 0x80);
     }
     return 1;
 }

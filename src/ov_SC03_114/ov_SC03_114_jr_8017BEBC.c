@@ -3336,7 +3336,7 @@ extern void (*D_80183264[])(void);
 #undef SHARED_FN
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void guess_BuildCircle12Points(void *, unsigned short);
@@ -3348,7 +3348,7 @@ void func_8017DEE4(s32 a0) {
     s32 var_v0;
     s32 var_s2;
 
-    var_v0 = guess_AllocSpriteObjectHigh();
+    var_v0 = (s32)guess_AllocSpriteObjectHigh();
     var_s2 = (s32)&D_801A96B8;
     ((Unkstruct_801202A0 *)a0)->unk20.p = var_v0;
     if (var_v0 != 0) {

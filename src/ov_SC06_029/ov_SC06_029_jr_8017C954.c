@@ -3932,7 +3932,7 @@ extern void guess_InitModelObject(s32 a0, s32 a1);        /* §183 SIGNATURE-ado
 extern void func_8001D0E8(s32 arg0, s32 arg1, s32 arg2); /* §183 SIGNATURE-adopted-TU */
 extern void func_8001C97C(void *a0);
 extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_InitObjectKind6(int, void *);
 extern void StoreImage(void *a0, void *a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
@@ -6343,7 +6343,7 @@ extern void (*D_80190940[])(void);
 
 #include "common.h"
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_InitObjectKind6(int a0, void *a1);
 extern void func_801834D8(void *a0, s32 a1);
 extern void *D_801DFDD4[][8];
@@ -7018,7 +7018,7 @@ void func_80183D48(void *a0) {
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern s32 rcos(s32 a0);
 extern s32 rsin(s32 a0);
 extern void guess_BuildCircle12Points(void *, unsigned short);
@@ -7156,7 +7156,7 @@ void func_80183D84(u8 *a0) {
 extern s32 rand(void);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_InitObjectKind6(int, void *);
 extern s32 func_8018452C(void);
 extern void func_80184464(void *a0);
@@ -7215,7 +7215,7 @@ void func_80184084(s32 param_1)
         if (t < -0x180) {
             ((Unkstruct_801202A0 *)param_1)->unkFE.s = func_8018452C();
             if (((Unkstruct_801202A0 *)param_1)->unkFE.s != -1) {
-                obj = guess_AllocSpriteObjectHigh();
+                obj = (s32)guess_AllocSpriteObjectHigh();
                 if (obj != 0) {
                     guess_InitObjectKind6((int)obj, &D_801DFD4C);
                     *(s16 *)(obj + 0x18) = 0x1000;
@@ -8713,7 +8713,7 @@ void func_8018641C(s32 param_1) {
 
 #include "common.h"
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 
 s32 func_80186470(s32 a0, s32 a1, s16 a2, s16 a3, s32 a4)
@@ -8721,7 +8721,7 @@ s32 func_80186470(s32 a0, s32 a1, s16 a2, s16 a3, s32 a4)
     s32 obj;
     u16 t;
 
-    obj = guess_AllocSpriteObjectHigh();
+    obj = (s32)guess_AllocSpriteObjectHigh();
     if (obj == 0) {
         return 0;
     }

@@ -3141,7 +3141,7 @@ void func_801828B0(void *a0) {
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_InitObjectKind6(int, void *);
 extern u8 D_80199E88;
 extern u8 D_80199EC8;
@@ -3164,7 +3164,7 @@ void func_801828EC(s32 param_1)
 
     guess_InitModelObject(v0, (s32)&D_8019A384);
 
-    s0 = guess_AllocSpriteObjectHigh();
+    s0 = (s32)guess_AllocSpriteObjectHigh();
     if (s0 != 0) {
         ((Unkstruct_801202A0 *)param_1)->unkCC.val = s0;
         a0 = s0;
@@ -3783,7 +3783,7 @@ void func_801837C8(s32 param_1) {
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 arg);
 extern void func_80183C30(void *arg0);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_InitObjectKind6(int, void *);
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
 extern void func_80185278(void);
@@ -3842,7 +3842,7 @@ void func_8018383C(s32 s1)
             ((Unkstruct_801202A0 *)s1)->unk34.u += 1;
         } else {
             ((Unkstruct_801202A0 *)s1)->extE.kSC02_028_801822F0.unkAE = -4;
-            s2 = guess_AllocSpriteObjectHigh();
+            s2 = (s32)guess_AllocSpriteObjectHigh();
             ((Unkstruct_801202A0 *)s1)->unkCC.val = s2;
             if (s2 != 0) {
                 s32 s0 = (s32)&D_801C00B0;
@@ -4292,7 +4292,7 @@ void func_80184314(void) {
 }
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern void func_8001CF00(s32 a0);
@@ -4317,7 +4317,7 @@ void func_8018431C(void *a0)
     s16 s0raw;
 
     s2 = (s32)a0;
-    s1 = guess_AllocSpriteObjectHigh();
+    s1 = (s32)guess_AllocSpriteObjectHigh();
     if (s1 == 0) {
         guess_FreeActorDuringSpawn((void *)s2);
         return;

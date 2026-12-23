@@ -2760,7 +2760,7 @@ extern s32 func_8012C51C(void *a0, s32 a1);
 extern s32 func_8017F018(s32 a0);
 extern void func_8017EE34(s32 a0);
 extern void func_8017EF94(s32 a0);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void (*D_8018E258[])(void);
 extern void func_8017F1F8(void *a0);
 extern s32 guess_AllocModelObject(void);              /* TU:3679 house style -- return via a cast */
@@ -3117,12 +3117,12 @@ void func_80182334(void) {
 extern void func_8012E9C0(s32 a0);
 extern s16 D_8018EDFC;
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 rand(void);
 
 s32 func_8018233C(s32 arg0) {
     s16 flags;
-    s32 spawn;
+    Unkstruct_8011DB30 *spawn;
     s32 target;
     s16 *p;
 
@@ -3148,11 +3148,11 @@ s32 func_8018233C(s32 arg0) {
 
     spawn = func_80132EF4(arg0, 0x22);
     if (spawn != 0) {
-        *(u16 *)(spawn + 0x34) = ((rand() % 3 << 12) + 0x4000) | 2;
-        *(s32 *)(spawn + 0x14) = 0xFFF80000 - ((rand() % 3) << 16);
-        *(u16 *)(spawn + 0x6) = CAST_SIGN(u16, arg0, 0x7C);
-        *(u16 *)(spawn + 0xA) = CAST_SIGN(u16, arg0, 0x7E);
-        *(u16 *)(spawn + 0xE) = CAST_SIGN(u16, arg0, 0x80);
+        spawn->unk34.i.lo.u = ((rand() % 3 << 12) + 0x4000) | 2;
+        spawn->unk14.val.s = 0xFFF80000 - ((rand() % 3) << 16);
+        spawn->unk4.i.hi.u = CAST_SIGN(u16, arg0, 0x7C);
+        spawn->unk8.i.hi.u = CAST_SIGN(u16, arg0, 0x7E);
+        spawn->unkC.i.hi.u = CAST_SIGN(u16, arg0, 0x80);
     }
 
     if (*p <= 0) {

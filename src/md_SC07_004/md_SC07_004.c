@@ -4092,7 +4092,7 @@ void func_801A63EC(Unkstruct_80126B58 *a0) {
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 void func_801A6428(Unkstruct_801202A0 *a0) {
     s32 *v1;
@@ -5524,12 +5524,12 @@ void func_801A8494(Unkstruct_8011DB30 *a0)
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 s32 func_801A8528(s32 a0) {
     s32 var;
 
-    var = func_80132EF4(a0, 0x30);
+    var = (s32)func_80132EF4(a0, 0x30);
     if (var != 0) {
         ((Unkstruct_8011DB30 *)var)->unk2C.i.hi.u = 0;
         CAST_WIDTH(s32, var, 0x34) = a0;
@@ -5538,12 +5538,12 @@ s32 func_801A8528(s32 a0) {
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 s32 func_801A8564(s32 a0) {
     s32 var;
 
-    var = func_80132EF4(a0, 0x30);
+    var = (s32)func_80132EF4(a0, 0x30);
     if (var != 0) {
         ((Unkstruct_8011DB30 *)var)->unk2C.i.hi.u = 1;
         CAST_WIDTH(s32, var, 0x34) = a0;
@@ -5554,11 +5554,11 @@ s32 func_801A8564(s32 a0) {
 
 s32 func_801A85A8_body(s32 a0, s32 a1, s32 a2, s32 a3) __asm__("func_801A85A8");
 s32 func_801A85A8_body(s32 a0, s32 a1, s32 a2, s32 a3) {
-    extern s32 func_80132EF4(void *a0, s32 a1);
+    extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
     s32 ret;
 
-    ret = func_80132EF4(a0, 0x30);
+    ret = (s32)func_80132EF4(a0, 0x30);
     if (ret != 0) {
         ((Unkstruct_8011DB30 *)ret)->unk2C.i.hi.u = (a2 & 1) + 2;
         ((Unkstruct_8011DB30 *)ret)->unk30.val.s = a1;
@@ -5569,12 +5569,12 @@ s32 func_801A85A8_body(s32 a0, s32 a1, s32 a2, s32 a3) {
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 s32 func_801A861C(s32 a0, s16 a1) {
     s32 var;
 
-    var = func_80132EF4(a0, 0x30);
+    var = (s32)func_80132EF4(a0, 0x30);
     if (var != 0) {
         ((Unkstruct_8011DB30 *)var)->unk2C.i.hi.u = (a1 & 1) + 4;
         CAST_WIDTH(s32, var, 0x34) = a0;
@@ -5583,12 +5583,12 @@ s32 func_801A861C(s32 a0, s16 a1) {
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 s32 func_801A8670(s32 arg0) {
     s32 var_v1;
 
-    var_v1 = func_80132EF4(arg0, 0x30);
+    var_v1 = (s32)func_80132EF4(arg0, 0x30);
     if (var_v1 != 0) {
         ((Unkstruct_8011DB30 *)var_v1)->unk2C.i.hi.u = 6;
         CAST_WIDTH(s32, var_v1, 0x34) = arg0;
@@ -5597,12 +5597,12 @@ s32 func_801A8670(s32 arg0) {
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 s32 func_801A86B4(s32 a0) {
     s32 var;
 
-    var = func_80132EF4(a0, 0x30);
+    var = (s32)func_80132EF4(a0, 0x30);
     if (var != 0) {
         ((Unkstruct_8011DB30 *)var)->unk2C.i.hi.u = 7;
         CAST_WIDTH(s32, var, 0x34) = a0;
@@ -5884,7 +5884,7 @@ void func_801A8C58(s32 s2)
 extern s32 guess_g_MainCameraAppliedViewPointX; // Names ledger: config/names.tsv guess_g_MainCameraAppliedViewPointX
 extern s32 guess_g_MainCameraAppliedViewPointY; // Names ledger: config/names.tsv guess_g_MainCameraAppliedViewPointY
 extern s32 guess_g_MainCameraAppliedViewPointZ; // Names ledger: config/names.tsv guess_g_MainCameraAppliedViewPointZ
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 guess_YawToPoint(HiLo32 *a0, void *a1);
 extern void RotMatrixYXZ(void *a0, void *a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
@@ -5895,13 +5895,13 @@ void func_801A8CE0(s32 a0, s16 a1, s32 a2, s32 a3)
     Svec_A8CE0 sp10;
     s32 flag[3];
     MATRIX mtx;
-    s32 var_s1;
+    Unkstruct_8011DB30 *var_s1;
     s32 ret;
 
     var_s1 = func_80132EF4((s32)a0, 0x70);
     if (var_s1 != 0) {
-        CAST_ALIAS(u16, var_s1, 0xA) += *(u16 *)((s32)a0 + 0x52);
-        CAST_ALIAS(s32, var_s1, 0x1C) = (s16)a3;
+        CAST_ALIAS(u16, (u8 *)var_s1, 0xA) += *(u16 *)((s32)a0 + 0x52);
+        CAST_ALIAS(s32, (u8 *)var_s1, 0x1C) = (s16)a3;
         sp10.vx = guess_g_MainCameraAppliedViewPointX;
         sp10.vy = guess_g_MainCameraAppliedViewPointY;
         sp10.vz = guess_g_MainCameraAppliedViewPointZ;
@@ -5912,8 +5912,8 @@ void func_801A8CE0(s32 a0, s16 a1, s32 a2, s32 a3)
         RotMatrixYXZ(&sp10, &mtx);
         flag[0] = a2;
         flag[1] = flag[2] = 0;
-        ApplyMatrixLV((s32)&mtx, (s32)flag, var_s1 + 0x10);
-        ((Unkstruct_8011DB30 *)var_s1)->unk2C.i.lo.u = 0;
+        ApplyMatrixLV((s32)&mtx, (s32)flag, (u8 *)var_s1 + 0x10);
+        var_s1->unk2C.i.lo.u = 0;
     }
 }
 
@@ -5939,7 +5939,7 @@ void func_801A8DCC(s32 a0, s32 a1)
 extern s32 guess_g_MainCameraAppliedViewPointX; // Names ledger: config/names.tsv guess_g_MainCameraAppliedViewPointX
 extern s32 guess_g_MainCameraAppliedViewPointY; // Names ledger: config/names.tsv guess_g_MainCameraAppliedViewPointY
 extern s32 guess_g_MainCameraAppliedViewPointZ; // Names ledger: config/names.tsv guess_g_MainCameraAppliedViewPointZ
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 guess_YawToPoint(HiLo32 *a0, void *a1);
 extern void func_8004978C(s16 *a0, void *a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
@@ -5961,7 +5961,7 @@ void func_801A8E34(a0, a1, a2, a3, a4) s32 a0; SVECTOR *a1; s16 a2; s32 a3; s32 
     ElemK h;
     Blk16_956C st;
     MATRIX buf;
-    s32 s1;
+    Unkstruct_8011DB30 *s1;
     s32 t;
 
     s1 = func_80132EF4(a0, 0x70);
@@ -5982,28 +5982,28 @@ void func_801A8E34(a0, a1, a2, a3, a4) s32 a0; SVECTOR *a1; s16 a2; s32 a3; s32 
     st.a = -a3;
     st.c = 0;
     st.b = 0;
-    ApplyMatrixLV((s32) &buf, (s32) &st, s1 + 0x10);
+    ApplyMatrixLV((s32) &buf, (s32) &st, (u8 *)s1 + 0x10);
 
     t = (s16) a4;
-    ((Unkstruct_8011DB30 *)s1)->unk1C.s = t;
-    CAST_WIDTH(s32, s1, 0x4) -= CAST_WIDTH(s32, s1, 0x10) * t;
-    CAST_WIDTH(s32, s1, 0x8) -= ((Unkstruct_8011DB30 *)s1)->unk14.val.s * t;
-    CAST_WIDTH(s32, s1, 0xC) -= CAST_WIDTH(s32, s1, 0x18) * t;
+    s1->unk1C.s = t;
+    CAST_WIDTH(s32, (u8 *)s1, 0x4) -= CAST_WIDTH(s32, (u8 *)s1, 0x10) * t;
+    CAST_WIDTH(s32, (u8 *)s1, 0x8) -= s1->unk14.val.s * t;
+    CAST_WIDTH(s32, (u8 *)s1, 0xC) -= CAST_WIDTH(s32, (u8 *)s1, 0x18) * t;
     if (t >= 2) {
-        ((Unkstruct_8011DB30 *)s1)->unk1C.s = t - 1;
+        s1->unk1C.s = t - 1;
     }
 
-    ((Unkstruct_8011DB30 *)s1)->unk2C.i.lo.u = 1;
-    CAST_WIDTH(s32, s1, 0x34) = a0;
+    s1->unk2C.i.lo.u = 1;
+    CAST_WIDTH(s32, (u8 *)s1, 0x34) = a0;
 
-    ((Unkstruct_8011DB30 *)s1)->unk2C.i.hi.u = ((Unkstruct_8011DB30 *)s1)->unk4.i.hi.u - *(u16 *) (a0 + 0x6);
-    CAST_WIDTH(u16, s1, 0x30) = ((Unkstruct_8011DB30 *)s1)->unk8.i.hi.u - *(u16 *) (a0 + 0xA);
-    *(u16 *) (s1 + 0x32) = ((Unkstruct_8011DB30 *)s1)->unkC.i.hi.u - *(u16 *) (a0 + 0xE);
+    s1->unk2C.i.hi.u = s1->unk4.i.hi.u - *(u16 *) (a0 + 0x6);
+    CAST_WIDTH(u16, (u8 *)s1, 0x30) = s1->unk8.i.hi.u - *(u16 *) (a0 + 0xA);
+    s1->unk30.i.hi.u = s1->unkC.i.hi.u - *(u16 *) (a0 + 0xE);
 
     if (a1 != 0) {
-        ((Unkstruct_8011DB30 *)s1)->unk2C.i.hi.u += *(u16 *) ((u8 *)a1 + 0x0);
-        CAST_WIDTH(u16, s1, 0x30) += *(u16 *) ((u8 *)a1 + 0x2);
-        *(u16 *) (s1 + 0x32) += *(u16 *) ((u8 *)a1 + 0x4);
+        s1->unk2C.i.hi.u += *(u16 *) ((u8 *)a1 + 0x0);
+        CAST_WIDTH(u16, (u8 *)s1, 0x30) += *(u16 *) ((u8 *)a1 + 0x2);
+        s1->unk30.i.hi.u += *(u16 *) ((u8 *)a1 + 0x4);
     }
 }
 
@@ -6174,7 +6174,7 @@ void func_801A93B8(Unkstruct_80126B58 *a0) {
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 rand(void);
 
 /* §200 DEF-side alias: the TU prototypes this symbol `void func_801A93F4(void *)`
@@ -6186,7 +6186,7 @@ s32 func_801A93F4(Unkstruct_801202A0 *a0)
 {
     s32 s0;
 
-    s0 = func_80132EF4(a0, 0x2D);
+    s0 = (s32)func_80132EF4(a0, 0x2D);
     if (s0 != 0) {
         ((Unkstruct_8011DB30 *)s0)->unk14.val.s = a0->unk14.val >> 1;
         ((Unkstruct_8011DB30 *)s0)->unk2C.i.lo.u = rand() & 1;
@@ -6199,7 +6199,7 @@ s32 func_801A9454(s32 self, s32 amount) {
     s32 obj;
     u16 v;
 
-    obj = func_80132EF4(self, 0x2D);
+    obj = (s32)func_80132EF4(self, 0x2D);
     if (obj != 0) {
         v = ((Unkstruct_8011DB30 *)obj)->unk8.i.hi.u;
         ((Unkstruct_8011DB30 *)obj)->unk2C.i.lo.u = 2;
@@ -6684,7 +6684,7 @@ void func_801AA0B4(Unkstruct_801202A0 *a0)
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void ApplyRotMatrix(void *a0, void *a1);
 extern void ApplyRotMatrixLV(void *a0, void *a1);
 
@@ -6695,18 +6695,18 @@ void func_801AA160(s32 arg0, s32 arg1)
 {
     s32 vec[12]; /* sp+0x10 */
     s32 s1;
-    s32 s0;
+    Unkstruct_8011DB30 *s0;
 
     s1 = arg1;
     s0 = func_80132EF4(arg0, 0x22);
     if (s0 != 0) {
         ApplyRotMatrix((void *)(D_801B0790 + (s1 << 3)), vec);
-        ((Unkstruct_8011DB30 *)s0)->unk4.i.hi.u += vec[0];
-        ((Unkstruct_8011DB30 *)s0)->unk8.i.hi.u += vec[1];
-        ((Unkstruct_8011DB30 *)s0)->unkC.i.hi.u += vec[2];
-        ((Unkstruct_800B5BD8 *)*(s32 *)(s0 + 0x20))->head.unk2C.u = 0xC020;
-        ApplyRotMatrixLV((void *)(D_801B07A0 + (s1 << 4)), (void *)(s0 + 0x10));
-        ((Unkstruct_8011DB30 *)s0)->unk34.i.lo.u = 0x3400;
+        s0->unk4.i.hi.u += vec[0];
+        s0->unk8.i.hi.u += vec[1];
+        s0->unkC.i.hi.u += vec[2];
+        ((Unkstruct_800B5BD8 *)s0->unk20.val)->head.unk2C.u = 0xC020;
+        ApplyRotMatrixLV((void *)(D_801B07A0 + (s1 << 4)), (void *)((u8 *)s0 + 0x10));
+        s0->unk34.i.lo.u = 0x3400;
     }
 }
 
@@ -6790,7 +6790,7 @@ void func_801AA2F8(void) {
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 rand(void);
 extern void ApplyRotMatrix(void *a0, void *a1);
 extern void ApplyRotMatrixLV(void *a0, void *a1);
@@ -6799,7 +6799,7 @@ void func_801AA3CC(s32 arg0)
 {
     s16 rot[3]; /* sp+0x10 */
     s32 vec[3]; /* sp+0x18 */
-    s32 s1;
+    Unkstruct_8011DB30 *s1;
 
     s1 = func_80132EF4(arg0, 0x2C);
     if (s1 != 0) {
@@ -6807,13 +6807,13 @@ void func_801AA3CC(s32 arg0)
         rot[1] = -(rand() & 0x3F);
         rot[2] = rand() & 0x3F;
         ApplyRotMatrix(&rot, &vec);
-        ((Unkstruct_8011DB30 *)s1)->unk4.i.hi.u += vec[0];
-        ((Unkstruct_8011DB30 *)s1)->unk8.i.hi.u += vec[1];
-        ((Unkstruct_8011DB30 *)s1)->unkC.i.hi.u += vec[2];
+        s1->unk4.i.hi.u += vec[0];
+        s1->unk8.i.hi.u += vec[1];
+        s1->unkC.i.hi.u += vec[2];
         vec[2] = 0x40000;
         vec[0] = rot[0] << 14;
         vec[1] = rot[1] << 13;
-        ApplyRotMatrixLV(&vec, (void *)(s1 + 0x10));
+        ApplyRotMatrixLV(&vec, (void *)((u8 *)s1 + 0x10));
     }
 }
 
@@ -6995,7 +6995,7 @@ void func_801AA7E4(u8 *s2)
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 rand(void);
 
 void func_801AA91C(s32 param_1, s32 param_2, s32 param_3)
@@ -7003,21 +7003,21 @@ void func_801AA91C(s32 param_1, s32 param_2, s32 param_3)
     s32 s1 = param_1;
     s32 s2 = param_2;
     s32 s3 = param_3;
-    s32 s0;
+    Unkstruct_8011DB30 *s0;
 
     s0 = func_80132EF4(param_1, 0x71);
 
     if (s0 != 0) {
-        ((Unkstruct_8011DB30 *)s0)->unk8.i.hi.u += *(u16 *)(s1 + 0x52);
-        ((Unkstruct_800B5BD8 *)*(s32 *)(s0 + 0x20))->head.unk10.w.unk10.u = s2;
-        ((Unkstruct_800B5BD8 *)*(s32 *)(s0 + 0x20))->head.unk10.w.unk12.u = s3;
-        *(u16 *)(((Unkstruct_8011DB30 *)s0)->unk20.val + 0x14) = 0;
-        CAST_WIDTH(u16, s0, 0x30) = 5;
-        *(u16 *)(s0 + 0x32) = 0;
+        s0->unk8.i.hi.u += *(u16 *)(s1 + 0x52);
+        ((Unkstruct_800B5BD8 *)s0->unk20.val)->head.unk10.w.unk10.u = s2;
+        ((Unkstruct_800B5BD8 *)s0->unk20.val)->head.unk10.w.unk12.u = s3;
+        *(u16 *)(s0->unk20.val + 0x14) = 0;
+        CAST_WIDTH(u16, (u8 *)s0, 0x30) = 5;
+        s0->unk30.i.hi.u = 0;
         if (rand() & 1) {
-            CAST_WIDTH(s32, s0, 0x34) = 0x180FF80;
+            CAST_WIDTH(s32, (u8 *)s0, 0x34) = 0x180FF80;
         } else {
-            CAST_WIDTH(s32, s0, 0x34) = 0x1FF8080;
+            CAST_WIDTH(s32, (u8 *)s0, 0x34) = 0x1FF8080;
         }
     }
 }
@@ -9039,14 +9039,14 @@ void func_801AD55C(Unkstruct_8011DB30 *a0) {
 
 #include "common.h"
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 rand(void);
 extern u16 D_801B0828[];
 
 void func_801AD5B4(s32 param_1, s32 param_2) {
     s32 s2;
     s32 s0;
-    s32 s1;
+    Unkstruct_8011DB30 *s1;
     s32 r;
     s32 b;
 
@@ -9058,21 +9058,21 @@ void func_801AD5B4(s32 param_1, s32 param_2) {
         r = rand();
         s0 = s0 & 3;
         b = D_801B0828[s0] - 0x40;
-        ((Unkstruct_8011DB30 *)s1)->unk2C.i.lo.u = b + (r & 0x7C);
+        s1->unk2C.i.lo.u = b + (r & 0x7C);
         r = rand();
-        ((Unkstruct_8011DB30 *)s1)->unk2C.i.hi.u = s0 + ((r & 3) << 12);
-        CAST_WIDTH(s32, s1, 0x34) = s2;
+        s1->unk2C.i.hi.u = s0 + ((r & 3) << 12);
+        CAST_WIDTH(s32, (u8 *)s1, 0x34) = s2;
     }
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 rand(void);
 extern u16 D_801B0828[];
 
 void func_801AD640(s32 param_1, s32 param_2) {
     s32 s2;
-    s32 s0;
+    Unkstruct_8011DB30 *s0;
     s32 s1;
     s32 r;
     s32 b;
@@ -9086,9 +9086,9 @@ void func_801AD640(s32 param_1, s32 param_2) {
         r = rand();
         i = s1 & 3;
         b = D_801B0828[i];
-        ((Unkstruct_8011DB30 *)s0)->unk2C.i.hi.u = i + 0x100;
-        CAST_WIDTH(s32, s0, 0x34) = s2;
-        ((Unkstruct_8011DB30 *)s0)->unk2C.i.lo.u = b - 0x40 + (r & 0x7C);
+        s0->unk2C.i.hi.u = i + 0x100;
+        CAST_WIDTH(s32, (u8 *)s0, 0x34) = s2;
+        s0->unk2C.i.lo.u = b - 0x40 + (r & 0x7C);
     }
 }
 

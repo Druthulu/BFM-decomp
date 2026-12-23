@@ -2792,7 +2792,7 @@ extern void (*D_80184EC0[])(void);
 extern void func_8017F2E0(void *a0);
 extern void func_8017F31C(Unkstruct_801202A0 *a0);
 extern void (*D_80184EA8)(void);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern s32 guess_SjisToGlyphCodes(u8 *, u8 *);
 extern void func_8001CE28(void *, void *);
 extern void func_8001CE68(void *, void *);

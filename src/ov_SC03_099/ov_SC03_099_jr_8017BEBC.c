@@ -6457,7 +6457,7 @@ void func_80182998(int param_1, int param_2)
 
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CD50(s32 a0, s32 a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
 extern void func_80182DDC(s32 a0);
@@ -6475,7 +6475,7 @@ void func_80182A50(void *a0)
     ((Unkstruct_801202A0 *)a0)->extD.kcls_9df4729513ee.unk104 = 0;
     ((Unkstruct_801202A0 *)a0)->extD.kcls_9df4729513ee.unk106 = 0;
     puVar3 = (u32 *)((u8 *)&D_801BF1A8 + (CAST_WIDTH(s16, (s32)a0, 0xDC) * 0x40));
-    iVar2 = guess_AllocSpriteObjectHigh();
+    iVar2 = (s32)guess_AllocSpriteObjectHigh();
     ((Unkstruct_801202A0 *)a0)->unk20.p = iVar2;
     if (iVar2 != 0) {
         func_8001CD50(iVar2, (s32)puVar3);

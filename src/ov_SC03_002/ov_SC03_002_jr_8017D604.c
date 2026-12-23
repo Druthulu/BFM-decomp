@@ -3052,7 +3052,7 @@ extern u16 D_80126B96;
 extern s16 D_80126B98;
 extern s32 D_801892A0;
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 extern s32 func_8017E708(s32 a0, Unkstruct_8017F14C *a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -3079,7 +3079,7 @@ void func_8017E4E4(s32 arg0)
         v0 = ((Unkstruct_801202A0 *)arg0)->unk1C.s;
         ((Unkstruct_801202A0 *)arg0)->unk1C.s = v0 + 1;
         if (v0 & 1) {
-            s32 s0 = func_80132EF4(arg0, 0x22);
+            s32 s0 = (s32)func_80132EF4(arg0, 0x22);
             if (s0 != 0) {
                 func_80129374(s0, arg0);
                 ((Unkstruct_8011DB30 *)s0)->unk34.i.lo.u = 0x4000;

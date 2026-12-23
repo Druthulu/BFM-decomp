@@ -4538,7 +4538,7 @@ void func_801814C4(void *a0) {
 
 #include "common.h"
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 rand(void);
 
 void func_80181514(void *a0)

@@ -2707,7 +2707,7 @@ extern void func_8017F490(s32 p);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8017F630(short *a0);
 extern void func_801834F0(s32 a0, void *a1, void *a2, s32 a3);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern MATRIX *RotMatrixZYX(s32, s32);
 extern VECTOR *ApplyMatrixLV(s32, s32, s32);
 extern void func_8017F668(s32 p);

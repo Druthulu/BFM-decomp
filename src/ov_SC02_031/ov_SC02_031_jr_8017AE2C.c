@@ -6239,7 +6239,7 @@ void func_801814E4(s32 param_1, s16 *param_2) {
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_80129374(Unkstruct_801202A0 *a0, Unkstruct_801202A0 *a1);
 extern s32 func_801818A4(void *a0, Unkstruct_80135EB0 *a1);
 extern s32 D_80188DD8;
@@ -6270,7 +6270,7 @@ void func_801816C0(s32 a0) {
                     guess_RequestSound(0x5A8, ((0x7F - ((diff1 * diff1 + diff2 * diff2) * 0x50) / 0xA4000) | 0x1000) & 0xFFFF);
                 }
                 if ((CAST_SIGN(u32, a0, 0x1C) & 1) != 0) {
-                    ent = func_80132EF4(a0, 0x22);
+                    ent = (s32)func_80132EF4(a0, 0x22);
                     if (ent != 0) {
                         func_80129374(ent, a0);
                         *(s16 *)(*(s32 *)(ent + 0x20) + 0x18) = 0x3000;
@@ -6843,7 +6843,7 @@ ret0:
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 
 void func_80182674(s32 a0, s16 *vec, s32 count, s32 flag) {
@@ -6854,7 +6854,7 @@ void func_80182674(s32 a0, s16 *vec, s32 count, s32 flag) {
     for (i = 0; i < count; i++) {
         s32 tA, oldA, valA, tB, oldB, valB;
         s32 r1, r2;
-        s32 ent;
+        Unkstruct_8011DB30 *ent;
 
         tA = rand() % 320;
         oldA = vec[0];
@@ -6878,12 +6878,12 @@ void func_80182674(s32 a0, s16 *vec, s32 count, s32 flag) {
 
         ent = func_80132EF4(a0, 0x22);
         if (ent != 0) {
-            ((Unkstruct_8011DB30 *)ent)->unk4.i.hi.u = sp10.unk0;
-            ((Unkstruct_8011DB30 *)ent)->unk8.i.hi.u = sp10.unk2;
-            ((Unkstruct_8011DB30 *)ent)->unkC.i.hi.u = sp10.unk4;
+            ent->unk4.i.hi.u = sp10.unk0;
+            ent->unk8.i.hi.u = sp10.unk2;
+            ent->unkC.i.hi.u = sp10.unk4;
             r1 = rand();
             r2 = rand();
-            ((Unkstruct_8011DB30 *)ent)->unk34.i.lo.u = ((((r1 % 0x2000) + 0x3000) & ~0xF) | (r2 % 3));
+            ent->unk34.i.lo.u = ((((r1 % 0x2000) + 0x3000) & ~0xF) | (r2 % 3));
         }
     }
 }
@@ -7212,13 +7212,13 @@ void func_80183098(s32 param_1) {
 
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 
 s32 func_801830EC(s32 a0, s32 a1, s16 a2, s16 a3, s32 a4) {
     s32 obj;
 
-    obj = guess_AllocSpriteObjectHigh();
+    obj = (s32)guess_AllocSpriteObjectHigh();
     if (obj == 0) {
         return 0;
     }
@@ -7508,7 +7508,7 @@ void func_80183458(s32 a0) {
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);   /* TU spelling (line 334) — cast at use */
 extern void func_800D1724(s32 a0);
 extern s32 func_801789AC(s32 a0);
@@ -7537,7 +7537,7 @@ extern s32 D_80189370[];
 void func_80183810(s32 a0) {
     u16 in3[3];   /* 0x10 */
     s16 out2[2];  /* 0x18 */
-    s32 ent;
+    Unkstruct_8011DB30 *ent;
     s32 v;
 
     switch (((Unkstruct_801202A0 *)a0)->unk34.u) {
@@ -7559,9 +7559,9 @@ void func_80183810(s32 a0) {
         if (ent == 0) {
             break;
         }
-        *(u16 *)(ent + 0xA) -= ((Unkstruct_801202A0 *)a0)->unk1C.s << 6;
-        *(u16 *)(ent + 0x34) = D_80189370[((Unkstruct_801202A0 *)a0)->unk1C.s];
-        *(u16 *)(ent + 0x36) = 0xA - ((Unkstruct_801202A0 *)a0)->unk1C.s;
+        ent->unk8.i.hi.u -= ((Unkstruct_801202A0 *)a0)->unk1C.s << 6;
+        ent->unk34.i.lo.u = D_80189370[((Unkstruct_801202A0 *)a0)->unk1C.s];
+        ent->unk34.i.hi.u = 0xA - ((Unkstruct_801202A0 *)a0)->unk1C.s;
         break;
     case 2:
         if (guess_TickWaitTimer(a0) != 0) {
@@ -7634,13 +7634,13 @@ void func_80183A74(s32 param_1) {
 
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 
 s32 func_80183AC8(s32 a0, s32 a1, s16 a2, s16 a3, s32 a4) {
     s32 obj;
 
-    obj = guess_AllocSpriteObjectHigh();
+    obj = (s32)guess_AllocSpriteObjectHigh();
     if (obj == 0) {
         return 0;
     }

@@ -5,6 +5,6 @@ extern s32 func_8001D074(s32 a, s32 b);
 /* guess_AllocSpriteObjectHigh: returns a free 0x38-byte record of guess_g_RenderWork from slots 0x3E-0x7C, or 0
  * Confidence low, xref chain: func_8001D074(0x3E, 0x7D): first slot whose u16 +0 is 0; guess_AllocSpriteObject takes slots 0x16-0x3D
  * Names ledger: config/names.tsv guess_AllocSpriteObjectHigh */
-s32 guess_AllocSpriteObjectHigh(void) {
+Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void) {
     func_8001D074(0x3E, 0x7D);
 }

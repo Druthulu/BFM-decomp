@@ -10040,7 +10040,7 @@ void func_80187A04(void *a0)
  *   inside the function body and touches nothing at file scope.
  */
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_InitObjectKind6(s32 a0, void *a1);
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
 extern void func_80187D68(void *a0);
@@ -10083,7 +10083,7 @@ void func_80187B40(void *a0)
     do { sz = 0x1000; } while (0);  // !FAKE: do-while — a LOOP-note scheduling barrier (sched.c:2058-2074; P36 R7)
     pp = D_801EFD70;
 loop:
-    obj = guess_AllocSpriteObjectHigh();
+    obj = (s32)guess_AllocSpriteObjectHigh();
     *pp = (void *)obj;
     if (obj != 0) {
         guess_InitObjectKind6(obj, D_801EFD80);
@@ -10101,7 +10101,7 @@ loop:
     guess_BuildCircle12Points(D_801EFDC0, 0x120);
     *(Blk4_80187B40 *)D_801EFDC0 = D_801ED998;
     *(Blk4_80187B40 *)D_801EFDC4 = D_801ED994;
-    obj = guess_AllocSpriteObjectHigh();
+    obj = (s32)guess_AllocSpriteObjectHigh();
     *(void **)((s32)s4 + 0xD0) = (void *)obj;
     if (obj != 0) {
         guess_InitObjectKind6(obj, D_801EFDC0);
@@ -10115,7 +10115,7 @@ loop:
     guess_BuildCircle12Points(p, 0x100);
     *(Blk4_80187B40 *)&D_801EFDC0[0x40] = D_801ED998;
     *(Blk4_80187B40 *)D_801EFE04 = D_801ED994;
-    obj = guess_AllocSpriteObjectHigh();
+    obj = (s32)guess_AllocSpriteObjectHigh();
     *(void **)((s32)s4 + 0xD4) = (void *)obj;
     if (obj != 0) {
         guess_InitObjectKind6(obj, p);
@@ -10445,7 +10445,7 @@ extern void (*D_801947F4[])(void);
 
 #include "common.h"
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
 /* TU decl at L5304 says `void func_80188560(s32,s32)`; the asm copies $s0 -> $v0
@@ -10458,7 +10458,7 @@ s32 impl_80188560(s32 a0, s32 a1)
 {
     s32 rec;
 
-    rec = func_80132EF4(a0, 0x5C);
+    rec = (s32)func_80132EF4(a0, 0x5C);
     if (rec != 0) {
         CAST_WIDTH(s32, (s32)rec, 0x34) = a0;
         ((Unkstruct_8011DB30 *)rec)->unk30.val.s = a1;
@@ -10667,7 +10667,7 @@ s32 func_80188A30(s32 a0) {
 }
 
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern int func_8018AD3C(s16 *param_1, s32 *param_2, s32 param_3);
 
 void func_80188AC4(s32 *param_1) {
@@ -11201,7 +11201,7 @@ void func_801896BC(void *a0) {
 
 #include "common.h"
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 void func_801896F8(s32 a0)
 {
@@ -11222,7 +11222,7 @@ void func_801896F8(s32 a0)
 
 #include "common.h"
 
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 func_8018985C(void *a0, void *a1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern unsigned char D_80194950;
@@ -11621,20 +11621,20 @@ void func_8018A0E0(s32 arg0)
     extern Mtx_8018A0E0 D_800AE620;
     extern u8 D_80194A68[];
     extern void RotMatrixZ(s32 a0, void *a1);
-    extern s32 func_80132EF4(void *a0, s32 a1);
+    extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
     extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 
     Mtx_8018A0E0 m;     /* sp+0x10 */
     s32 i;              /* s0 */
-    s32 p;
+    Unkstruct_8011DB30 *p;
 
     m = D_800AE620;
     RotMatrixZ(-0x200, &m);
     for (i = 0; i < 6; i++) {
         p = func_80132EF4(arg0, 0x22);
         if (p != 0) {
-            CAST_WIDTH(s32, p, 0x34) = 0x6002;
-            ApplyMatrixLV((s32)&m, (s32)D_80194A68, p + 0x10);
+            CAST_WIDTH(s32, (u8 *)p, 0x34) = 0x6002;
+            ApplyMatrixLV((s32)&m, (s32)D_80194A68, (u8 *)p + 0x10);
         }
         RotMatrixZ(0x100, &m);
     }
@@ -12567,7 +12567,7 @@ void func_8018B2F8(s32 *arg0, s32 arg1)
 
 
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_InitObjectKind6(s32 a0, void *a1);
 /* §183: the TU spells these symbols differently at file scope, so reach them through
    __asm__ label ALIASES -- the TU's own established idiom (func_80188094, L6390):
@@ -12585,7 +12585,7 @@ s32 func_8018B4E0(s32 a0) {
     aEFD80_8018B4E0[0] = aED994_8018B4E0[0];
     aEFD84_8018B4E0[0] = aED994_8018B4E0[0];
 
-    s0 = guess_AllocSpriteObjectHigh();
+    s0 = (s32)guess_AllocSpriteObjectHigh();
     if (s0) {
         guess_InitObjectKind6(s0, (void *)aEFD80_8018B4E0);
 
@@ -12609,7 +12609,7 @@ s32 func_8018B4E0(s32 a0) {
  * (src/ov_SC04_011/ov_SC04_011_jr_8017D494.c), sibling block for
  * func_8018B948 immediately following this function's INCLUDE_ASM slot
  * (L5978-5981), which shares the exact same three callees. */
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_InitObjectKind6(s32 a0, void *a1);
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
 
@@ -12641,7 +12641,7 @@ void func_8018B5E4(s32 a0) {
     while (tag >= 0) {
         s1 = *(s32 *)(a0 + tag * 4);
         if (s1 != 0) {
-            obj = guess_AllocSpriteObjectHigh();
+            obj = (s32)guess_AllocSpriteObjectHigh();
             if (obj != 0) {
                 guess_InitObjectKind6(obj, (void *)aEFD80_8018B5E4);
                 ((Unkstruct_800B5BD8 *)obj)->head.unk2C.u = 0xC040;
@@ -12761,7 +12761,7 @@ void func_8018B8C0(void *a0) {
 #include "common.h"
 
 /* Externs needed by func_8018B948 */
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_InitObjectKind6(s32 a0, void *a1);
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
 extern u8 D_801EFEA0[];
@@ -12779,7 +12779,7 @@ s32 func_8018B948(void) {
     s32 obj;
     u8 *ptr;
 
-    obj = guess_AllocSpriteObjectHigh();
+    obj = (s32)guess_AllocSpriteObjectHigh();
     if (obj) {
         ptr = D_801EFEA0;
         guess_InitObjectKind6(obj, ptr);
@@ -12949,14 +12949,14 @@ extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void RotTransSV(void *a0, void *a1, void *a2);
 extern void ApplyRotMatrixLV(void *in, void *out);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 
 extern u16 D_80194BF4[];
 extern u16 D_80194BFC[];
 
 void func_8018BD18(s32 a0)
 {
-    s32 v0;
+    Unkstruct_8011DB30 *v0;
     s32 v1;
     u16 v[4];
     u16 out[4];
@@ -12972,16 +12972,16 @@ void func_8018BD18(s32 a0)
 
     RotTransSV(&D_80194BF4, v, out);
 
-    ((Unkstruct_8011DB30 *)v0)->unk4.i.hi.u = v[0];
-    ((Unkstruct_8011DB30 *)v0)->unk8.i.hi.u = v[1];
-    ((Unkstruct_8011DB30 *)v0)->unkC.i.hi.u = v[2];
-    v1 = ((Unkstruct_8011DB30 *)v0)->unk20.val;
+    v0->unk4.i.hi.u = v[0];
+    v0->unk8.i.hi.u = v[1];
+    v0->unkC.i.hi.u = v[2];
+    v1 = v0->unk20.val;
     ((Unkstruct_800B5BD8 *)v1)->head.unk2C.u = 0xC008;
-    ((Unkstruct_8011DB30 *)v0)->unk34.i.lo.u = 0x6001;
+    v0->unk34.i.lo.u = 0x6001;
 
-    ApplyRotMatrixLV(&D_80194BFC, (void *)(v0 + 0x10));
+    ApplyRotMatrixLV(&D_80194BFC, (void *)((u8 *)v0 + 0x10));
 
-    ((Unkstruct_8011DB30 *)v0)->unk14.val.s += -0x40000;
+    v0->unk14.val.s += -0x40000;
 }
 
 
@@ -14369,7 +14369,7 @@ void func_8018DBE8(void) {
 
 #include "common.h"
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitObjectKind6(s32 a0, void *a1);
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
@@ -14386,7 +14386,7 @@ void func_8018DBF0(s32 a0) {
     register s32 a0r __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
     register s32 a1r __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-copy-merge
 
-    v0 = guess_AllocSpriteObjectHigh();
+    v0 = (s32)guess_AllocSpriteObjectHigh();
     s2 = (s32)&D_801F12C8;
     __asm__ volatile("addu %0,%1,$0" : "=r"(s0) : "r"(v0));  // !FAKE: instruction addu — NEEDED DIFFERS (P36 rung B t8_tus2) wall:no-c-spelling
     *(s32 *)(s1 + 0x20) = v0;

@@ -2760,7 +2760,7 @@ extern s32 func_8012C51C(void *a0, s32 a1);
 extern s32 func_8017F018(s32 a0);
 extern void func_8017EE34(s32 a0);
 extern void func_8017EF94(s32 a0);
-extern s32 func_80132EF4(void *a0, s32 a1);
+extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void (*D_8018E258[])(void);
 extern void func_8017F1F8(void *a0);
 extern s32 guess_AllocModelObject(void);              /* TU:3679 house style -- return via a cast */

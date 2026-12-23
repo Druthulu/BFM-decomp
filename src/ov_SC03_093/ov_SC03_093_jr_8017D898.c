@@ -4804,14 +4804,14 @@ void func_8018208C(void *arg0, s32 arg1)
 }
 
 
-extern s32 guess_AllocSpriteObjectHigh(void);
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern u8 D_801A4548;
 
 s32 func_801820C0(s32 a0)
 {
     s32 s0;
-    s0 = guess_AllocSpriteObjectHigh();
+    s0 = (s32)guess_AllocSpriteObjectHigh();
     if (s0 == 0) {
         return 0;
     }

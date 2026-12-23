@@ -4141,7 +4141,7 @@ void func_801858C4(void *a0) {
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern s32 guess_AllocSpriteObjectHigh(void); /* real global sig is void(void); cast-called for its $v0 side effect */
+extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void); /* real global sig is void(void); cast-called for its $v0 side effect */
 extern void guess_InitObjectKind6(int, void *);
 extern u8 D_801A64E8[];
 extern u8 D_801A5FEC[];
