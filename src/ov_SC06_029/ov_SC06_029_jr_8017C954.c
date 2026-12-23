@@ -496,7 +496,7 @@ extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
-extern s32 func_8014C168(s32 * param_1, s32 param_2);
+extern Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2);
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern u8 D_8018E1A8[];
 extern void func_8014C1A0(s32 arg0, s32 arg1);
@@ -2040,7 +2040,7 @@ extern void (*D_8018FA40[])(void);
 extern void func_801702FC(void *a0);
 extern void func_80170374(u8 *a0);
 extern void func_80170338(u8 *a0);
-extern s32 func_8014C168(s32 *a0, s32 a1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *a0, s32 a1);
 extern void func_80170374(u8 * a0);
 extern void (*D_8018FA48[])(void);
 extern void func_801703E0(void *a0);
@@ -8640,7 +8640,7 @@ void func_80186214(s32 param_1)
 extern s32 guess_TestGameFlag(s32);
 extern s32 func_8018656C(s32 *);
 extern void func_8018641C(s32);
-extern s32 guess_SpawnActorNoArg(s32, s32);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32, s32);
 
 void func_801862C0(s32 param_1) {
     if ((guess_TestGameFlag(0x8E) & 0xFF) != 0) {
@@ -8824,7 +8824,7 @@ void func_80186674(void *a0) {
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(s32 a0, s32 a1);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s32 func_80178B18(s32 param_1, s32 param_2);
 
@@ -8849,14 +8849,14 @@ void func_801866B0(s32 param_1) {
         guess_FreeActorDuringSpawn((void *)param_1);
     } else {
         guess_InitModelObject(v0, 0);
-        D_801DFF6C = guess_SpawnActorNoArg(0x354, param_1);
-        D_801DFF70 = guess_SpawnActorNoArg(0x355, param_1);
-        D_801DFF74 = guess_SpawnActorNoArg(0x356, param_1);
-        D_801DFF78 = guess_SpawnActorNoArg(0x35F, param_1);
-        D_801DFF7C = guess_SpawnActorNoArg(0x330, param_1);
+        D_801DFF6C = (s32)guess_SpawnActorNoArg(0x354, param_1);
+        D_801DFF70 = (s32)guess_SpawnActorNoArg(0x355, param_1);
+        D_801DFF74 = (s32)guess_SpawnActorNoArg(0x356, param_1);
+        D_801DFF78 = (s32)guess_SpawnActorNoArg(0x35F, param_1);
+        D_801DFF7C = (s32)guess_SpawnActorNoArg(0x330, param_1);
         D_801DFF80 = (s32)guess_SpawnActor(0x38B, 0, param_1);
         D_801DFF84 = (s32)guess_SpawnActor(0x38B, 1, param_1);
-        D_801DFF88 = guess_SpawnActorNoArg(0x39A, param_1);
+        D_801DFF88 = (s32)guess_SpawnActorNoArg(0x39A, param_1);
         func_80178B18(param_1, (s32)&D_80191474);
 
         v1 = CAST_SIGN(u16, param_1, 0x2);

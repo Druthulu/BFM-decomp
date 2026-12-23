@@ -5,7 +5,7 @@ extern s32 func_8012C890(s32 a0, s32 a1, s32 a2);
 /* guess_SpawnActorNoArg: spawns an actor of type a0 (argument 0) in the first free 0x10C-byte slot after parent a1, at a1's position or the origin
  * Confidence medium, xref chain: guess_SpawnActor's body with the argument halfword 0: record {pos, a0, 0, .., 0x7FFF}; first free slot of guess_g_ObjectTable; func_8012C890
  * Names ledger: config/names.tsv guess_SpawnActorNoArg */
-s32 guess_SpawnActorNoArg(s32 a0, s32 a1) {
+Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1) {
     Unkstruct_801202A0 *p;
     Unkstruct_801202A0 *end;
     s32 v0;

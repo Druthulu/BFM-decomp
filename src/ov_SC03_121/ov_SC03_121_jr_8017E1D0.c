@@ -497,7 +497,7 @@ extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
-extern s32 func_8014C168(s32 * param_1, s32 param_2);
+extern Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2);
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern u8 D_80183DC4[];
 extern void func_8014C1A0(s32 arg0, s32 arg1);
@@ -2039,7 +2039,7 @@ extern void (*D_8018565C[])(void);
 extern void func_801702FC(Unkstruct_80126B58 *a0);
 extern void func_80170374(u8 *a0);
 extern void func_80170338(u8 *a0);
-extern s32 func_8014C168(s32 *a0, s32 a1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *a0, s32 a1);
 extern void func_80170374(u8 * a0);
 extern void (*D_80185664[])(void);
 extern void func_801703E0(Unkstruct_80126B58 *a0);
@@ -3158,7 +3158,7 @@ extern s32 func_8012CBCC(s32 a0);
 extern s32 func_80143C74(s32 a0, s32 a1);
 extern s32 rand(void);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern s32 D_80185CC0[];
 extern void guess_InitModelObject(s32 a0, s32 a1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
@@ -3201,7 +3201,7 @@ void func_8017EFFC(s32 param_1) {
     if (((Unkstruct_801202A0 *)param_1)->unk1C.s >= 0x78) {
         guess_RequestSound(0x7C0, 0);
         for (i = 0; i < 0xF; i++) {
-            v0 = guess_SpawnActorNoArg(0x207, param_1);
+            v0 = (s32)guess_SpawnActorNoArg(0x207, param_1);
             if (v0 != 0) {
                 guess_InitModelObject(((Unkstruct_801202A0 *)param_1)->unk20.p, D_80185CC0[i % 3]);
             }
@@ -3666,7 +3666,7 @@ void func_8017FB28(s32 param_1) {
 }
 
 
-extern s32 guess_SpawnActorNoArg(s32, s32);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32, s32);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 D_8018D8AC;
@@ -3911,7 +3911,7 @@ s32 func_8018024C(void) {
 
 extern s32 func_8012CBCC(s32 a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern int func_8001AAA0(s32 arg0);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
@@ -3954,7 +3954,7 @@ void func_80180254(s32 param_1) {
         p = D_801AECD8;
         off = 0;
         while (i < 5) {
-            r = guess_SpawnActorNoArg(0x1C5, param_1);
+            r = (s32)guess_SpawnActorNoArg(0x1C5, param_1);
             *p = r;
             t = *(u16 *)((s32)&D_8019B928 + off);
             ((Unkstruct_801202A0 *)r)->unk88.u = t;
@@ -4834,7 +4834,7 @@ void func_80181B34(s32 a0) {
 
 
 
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 
 s32 func_80181BE8(s32 a0, s32 a1) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
@@ -4842,7 +4842,7 @@ s32 func_80181BE8(s32 a0, s32 a1) {
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
     extern s32 D_801AEE38;
     D_801AEE38 = a1;
-    return guess_SpawnActorNoArg(0x85, a0);
+    return (s32)guess_SpawnActorNoArg(0x85, a0);
 }
 
 

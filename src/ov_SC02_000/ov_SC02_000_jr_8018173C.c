@@ -496,7 +496,7 @@ extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
-extern s32 func_8014C168(s32 * param_1, s32 param_2);
+extern Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2);
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern u8 D_8018C83C[];
 extern void func_8014C1A0(s32 arg0, s32 arg1);
@@ -2046,7 +2046,7 @@ extern void (*D_8018E0D4[])(void);
 extern void func_801702FC(void *a0);
 extern void func_80170374(u8 *a0);
 extern void func_80170338(u8 *a0);
-extern s32 func_8014C168(s32 *a0, s32 a1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *a0, s32 a1);
 extern void func_80170374(u8 * a0);
 extern void (*D_8018E0DC[])(void);
 extern void func_801703E0(void *a0);
@@ -4402,7 +4402,7 @@ extern void func_8018623C(u16 arg0, u16 arg1);
 extern void func_8018762C(s32 a0, s32 a1);
 extern void func_80187354(s32 a0);
 extern s32  func_80185D58(s32 a0);
-extern s32  guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_801824CC(void);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
@@ -5018,33 +5018,33 @@ void func_80185E00(void)
 }
 
 
-extern s32 func_8012E504(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *func_8012E504(s32 a0, s32 a1);
 
 s32 func_80185E88(void) {
-    s32 v1;
+    Unkstruct_801202A0 *v1;
 
     v1 = func_8012E504(0, 0x29);
     if (v1 == 0) {
         return 0;
     }
-    ((Unkstruct_801202A0 *)v1)->unk2.s = 4;
+    v1->unk2.s = 4;
     return 1;
 }
 
 
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 func_8012E504(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *func_8012E504(s32 a0, s32 a1);
 
 void func_80185EC8(void) {
-    s32 ptr;
+    Unkstruct_801202A0 *ptr;
 
     ptr = func_8012E504(0, 0x29);
     if (ptr != 0) {
         guess_RequestSound(4, 0x4DF);
-        CAST_ALIAS(s16, ptr, 0xA) = -0x1B26;
-        ((Unkstruct_801202A0 *)ptr)->unkC.i.hi.u = 0x1C59;
-        ((Unkstruct_801202A0 *)ptr)->unk4.i.hi.u = 0;
-        ((Unkstruct_801202A0 *)ptr)->unk2.s = 0xE;
+        CAST_ALIAS(s16, (u8 *)ptr, 0xA) = -0x1B26;
+        ptr->unkC.i.hi.u = 0x1C59;
+        ptr->unk4.i.hi.u = 0;
+        ptr->unk2.s = 0xE;
     }
 }
 
@@ -5052,12 +5052,12 @@ void func_80185EC8(void) {
 #include "../shared/ov/func_80185F24.h"
 
 
-extern s32 func_8012E504(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *func_8012E504(s32 a0, s32 a1);
 
     void func_80185F58(void) {
-        s32 v1 = func_8012E504(0, 0x29);
+        Unkstruct_801202A0 *v1 = func_8012E504(0, 0x29);
         if (v1 != 0) {
-            ((Unkstruct_801202A0 *)v1)->unk2.s = 0x13;
+            v1->unk2.s = 0x13;
         }
     }
 

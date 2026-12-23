@@ -503,7 +503,7 @@ extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
-extern s32 func_8014C168(s32 * param_1, s32 param_2);
+extern Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2);
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern u8 D_8018080C[];
 extern void func_8014C1A0(s32 arg0, s32 arg1);
@@ -2046,7 +2046,7 @@ extern void (*D_801820A4[])(void);
 extern void func_801702FC(void *a0);
 extern void func_80170374(u8 *a0);
 extern void func_80170338(u8 *a0);
-extern s32 func_8014C168(s32 *a0, s32 a1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *a0, s32 a1);
 extern void func_80170374(u8 * a0);
 extern void (*D_801820AC[])(void);
 extern void func_801703E0(void *a0);
@@ -3091,7 +3091,7 @@ void func_8017D700(void *a0)
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8001D0E8(s32 arg0, s32 arg1, s32 arg2);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 
 void func_8017D784(void *a0) {
 
@@ -3102,7 +3102,7 @@ void func_8017D784(void *a0) {
         guess_StartActorSequence((s32 *)a0, (s32)D_8017EEF8);
         ((Unkstruct_801202A0 *)a0)->unk2.s = CAST_SIGN(u16, (s32)a0, 0x2) + 1;
         func_8001D0E8(((Unkstruct_801202A0 *)a0)->unk20.p, 0x400, 0x400);
-        ((Unkstruct_801202A0 *)a0)->unk6C = guess_SpawnActorNoArg(0x29C, (s32)a0);
+        ((Unkstruct_801202A0 *)a0)->unk6C = (s32)guess_SpawnActorNoArg(0x29C, (s32)a0);
         ((Unkstruct_801202A0 *)a0)->unk75 = 8;
     }
 }

@@ -1,6 +1,6 @@
 /* func_8018825C — shared body (overlay slot 0x80128158, h_exact bd445f88). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
@@ -14,7 +14,7 @@ extern u8 D_801A68A4[];
 void func_8018825C(s32 param_1) {
     s32 deadLocals[4];
     s32 v0;
-    s32 entity;
+    Unkstruct_801202A0 *entity;
     s32 other;
     s32 r;
     v0 = *(s32 *)(param_1 + 0xE0) - 1;
@@ -26,10 +26,10 @@ void func_8018825C(s32 param_1) {
         entity = guess_SpawnActorNoArg(0x3F, param_1);
         if (entity != 0) {
             *(s16 *)(param_1 + 0xFC) = 0;
-            *(u16 *)(entity + 0xE) -= 0x300;
-            *(s32 *)(entity + 0xDC) += 0x1E;
-            *(s16 *)(entity + 0xFC) = 0;
-            *(s32 *)(entity + 0x64) = *(s32 *)(param_1 + 0x64);
+            entity->unkC.i.hi.u -= 0x300;
+            entity->blkDC.f.unkDC.val += 0x1E;
+            entity->unkFC.s = 0;
+            *(s32 *)((u8 *)entity + 0x64) = *(s32 *)(param_1 + 0x64);
             guess_SnapActorToGround((u8 *)entity);
         }
     }

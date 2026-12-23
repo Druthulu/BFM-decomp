@@ -5,7 +5,7 @@ void func_8016C998(s32 param_1)
 
     extern s16 D_80126CE0;
     u16 *psVar7;
-    s32 r;
+    Unkstruct_8011D030 *r;
     short i;
     extern Blk_8016CF04_8016CF04 D_8018EE98[];
 
@@ -39,11 +39,11 @@ void func_8016C998(s32 param_1)
             return;
         }
         D_8018EE98[i].f0 = 1;
-        *(MATRIX *)(r + 0x38) = *(MATRIX *)(param_1 + 0x38);
-        *(s16 *)(r + 0x2a) = i;
-        *(s16 *)(r + 6) = *(s16 *)(param_1 + 6);
-        *(s16 *)(r + 0xa) = *(s16 *)(param_1 + 0xa);
-        *(s16 *)(r + 0xe) = *(s16 *)(param_1 + 0xe);
+        r->unk38.mat = *(MATRIX *)(param_1 + 0x38);
+        r->unk2A.s = i;
+        r->unk4.i.hi.s = *(s16 *)(param_1 + 6);
+        r->unk8.i.hi.s = *(s16 *)(param_1 + 0xa);
+        r->unkC.i.hi.s = *(s16 *)(param_1 + 0xe);
         *(s32 *)(param_1 + 0x1c) = 0x10;
     } else {
         *(s32 *)(param_1 + 0x1c) = *(s32 *)(param_1 + 0x1c) - 1;

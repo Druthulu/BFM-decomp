@@ -512,7 +512,7 @@ extern void guess_SpawnSmallObjectType2(s32 a0, s32 a1);
 extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
-extern s32 func_8014C168(s32 * param_1, s32 param_2);
+extern Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2);
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern u8 D_80180704[];
 extern void func_8014C1A0(s32 arg0, s32 arg1);

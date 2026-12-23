@@ -494,7 +494,7 @@ extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
-extern s32 func_8014C168(s32 * param_1, s32 param_2);
+extern Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2);
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern u8 D_8018D618[];
 extern void func_8014C1A0(s32 arg0, s32 arg1);
@@ -2037,7 +2037,7 @@ extern void (*D_8018EEB0[])(void);
 extern void func_801702FC(void *a0);
 extern void func_80170374(u8 *a0);
 extern void func_80170338(u8 *a0);
-extern s32 func_8014C168(s32 *a0, s32 a1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *a0, s32 a1);
 extern void func_80170374(u8 * a0);
 extern void (*D_8018EEB8[])(void);
 extern void func_801703E0(void *a0);
@@ -2817,7 +2817,7 @@ extern void func_801808CC(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 D_801EC44C;
 extern s32 func_80180A08(s32 param_1, u16 param_2);
 extern void func_80180AC4(s32 arg0, s32 arg1);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_80181374(void *a0);
 extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern u8 D_801ADC24[];
@@ -2980,7 +2980,7 @@ extern void func_801861A0(void *a0);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern void func_801861DC(s32 *a0);
 extern void func_8018620C(u8 *a0);
-extern s32 func_8012E504(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *func_8012E504(s32 a0, s32 a1);
 extern s32 D_801EC450;
 extern void func_80186234(void *arg0);
 extern void (*D_80190BFC[])(void);
@@ -3617,14 +3617,14 @@ void func_801892E0(s32 arg0) {
 
 
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern s32 D_80190780[];
 
 void func_80189380(s32 arg0)
 {
     u16 var;
     s16 cmp;
-    s32 a0;
+    Unkstruct_801202A0 *a0;
 
     var = CAST_SIGN(u16, arg0, 0xFC);
     if ((s16)var < 13) {
@@ -3634,10 +3634,10 @@ void func_80189380(s32 arg0)
             if (((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x64))->unkFC.s == 0) {
                 a0 = guess_SpawnActorNoArg(((Unkstruct_801202A0 *)arg0)->unkFE.s, arg0);
                 if (a0 != 0) {
-                    *(s32 *)(a0 + 0x64) = ((Unkstruct_801202A0 *)arg0)->unk64;
-                    *(s32 *)(a0 + 4) = ((Unkstruct_801202A0 *)arg0)->unk64->unk4.val;
-                    *(s32 *)(a0 + 8) = ((Unkstruct_801202A0 *)arg0)->unk64->unk8.val - 0x40000;
-                    *(s32 *)(a0 + 0xC) = ((Unkstruct_801202A0 *)arg0)->unk64->unkC.val;
+                    *(s32 *)((u8 *)a0 + 0x64) = ((Unkstruct_801202A0 *)arg0)->unk64;
+                    a0->unk4.val = ((Unkstruct_801202A0 *)arg0)->unk64->unk4.val;
+                    a0->unk8.val = ((Unkstruct_801202A0 *)arg0)->unk64->unk8.val - 0x40000;
+                    a0->unkC.val = ((Unkstruct_801202A0 *)arg0)->unk64->unkC.val;
                     ((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x64))->unkFC.s = 8;
                 }
             }
@@ -3789,14 +3789,14 @@ void func_80189768(s32 arg0) {
 
 
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void (*D_80190854[])(void *);
 
 void func_80189808(s32 arg0)
 {
     u16 var;
     s16 cmp;
-    s32 a0;
+    Unkstruct_801202A0 *a0;
 
     var = CAST_SIGN(u16, arg0, 0xFC);
     if ((s16)var < 13) {
@@ -3806,10 +3806,10 @@ void func_80189808(s32 arg0)
             if (((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x64))->unkFC.s == 0) {
                 a0 = guess_SpawnActorNoArg(((Unkstruct_801202A0 *)arg0)->unkFE.s, arg0);
                 if (a0 != 0) {
-                    *(s32 *)(a0 + 0x64) = ((Unkstruct_801202A0 *)arg0)->unk64;
-                    *(s32 *)(a0 + 4) = ((Unkstruct_801202A0 *)arg0)->unk64->unk4.val;
-                    *(s32 *)(a0 + 8) = ((Unkstruct_801202A0 *)arg0)->unk64->unk8.val - 0x40000;
-                    *(s32 *)(a0 + 0xC) = ((Unkstruct_801202A0 *)arg0)->unk64->unkC.val;
+                    *(s32 *)((u8 *)a0 + 0x64) = ((Unkstruct_801202A0 *)arg0)->unk64;
+                    a0->unk4.val = ((Unkstruct_801202A0 *)arg0)->unk64->unk4.val;
+                    a0->unk8.val = ((Unkstruct_801202A0 *)arg0)->unk64->unk8.val - 0x40000;
+                    a0->unkC.val = ((Unkstruct_801202A0 *)arg0)->unk64->unkC.val;
                     ((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x64))->unkFC.s = 8;
                 }
             }
@@ -3956,14 +3956,14 @@ void func_80189BF0(s32 arg0) {
 
 
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void (*D_80190918[])(void *);
 
 void func_80189C90(s32 arg0)
 {
     u16 var;
     s16 cmp;
-    s32 a0;
+    Unkstruct_801202A0 *a0;
 
     var = CAST_SIGN(u16, arg0, 0xFC);
     if ((s16)var < 13) {
@@ -3973,10 +3973,10 @@ void func_80189C90(s32 arg0)
             if (((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x64))->unkFC.s == 0) {
                 a0 = guess_SpawnActorNoArg(((Unkstruct_801202A0 *)arg0)->unkFE.s, arg0);
                 if (a0 != 0) {
-                    *(s32 *)(a0 + 0x64) = ((Unkstruct_801202A0 *)arg0)->unk64;
-                    *(s32 *)(a0 + 4) = ((Unkstruct_801202A0 *)arg0)->unk64->unk4.val;
-                    *(s32 *)(a0 + 8) = ((Unkstruct_801202A0 *)arg0)->unk64->unk8.val - 0x40000;
-                    *(s32 *)(a0 + 0xC) = ((Unkstruct_801202A0 *)arg0)->unk64->unkC.val;
+                    *(s32 *)((u8 *)a0 + 0x64) = ((Unkstruct_801202A0 *)arg0)->unk64;
+                    a0->unk4.val = ((Unkstruct_801202A0 *)arg0)->unk64->unk4.val;
+                    a0->unk8.val = ((Unkstruct_801202A0 *)arg0)->unk64->unk8.val - 0x40000;
+                    a0->unkC.val = ((Unkstruct_801202A0 *)arg0)->unk64->unkC.val;
                     ((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x64))->unkFC.s = 8;
                 }
             }
@@ -4122,13 +4122,13 @@ void func_8018A078(Unkstruct_801202A0 *arg0)
 
 
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void (*D_801909DC[])(void *);
 
 void func_8018A118(s32 arg0) {
     u16 var;
     s16 cmp;
-    s32 a0;
+    Unkstruct_801202A0 *a0;
 
     var = CAST_SIGN(u16, arg0, 0xFC);
     if ((s16)var < 13) {
@@ -4138,10 +4138,10 @@ void func_8018A118(s32 arg0) {
             if (((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x64))->unkFC.s == 0) {
                 a0 = guess_SpawnActorNoArg(((Unkstruct_801202A0 *)arg0)->unkFE.s, arg0);
                 if (a0 != 0) {
-                    *(s32 *)(a0 + 0x64) = ((Unkstruct_801202A0 *)arg0)->unk64;
-                    *(s32 *)(a0 + 4) = ((Unkstruct_801202A0 *)arg0)->unk64->unk4.val;
-                    *(s32 *)(a0 + 8) = ((Unkstruct_801202A0 *)arg0)->unk64->unk8.val - 0x40000;
-                    *(s32 *)(a0 + 0xC) = ((Unkstruct_801202A0 *)arg0)->unk64->unkC.val;
+                    *(s32 *)((u8 *)a0 + 0x64) = ((Unkstruct_801202A0 *)arg0)->unk64;
+                    a0->unk4.val = ((Unkstruct_801202A0 *)arg0)->unk64->unk4.val;
+                    a0->unk8.val = ((Unkstruct_801202A0 *)arg0)->unk64->unk8.val - 0x40000;
+                    a0->unkC.val = ((Unkstruct_801202A0 *)arg0)->unk64->unkC.val;
                     ((Unkstruct_801202A0 *)*(s32 *)(arg0 + 0x64))->unkFC.s = 8;
                 }
             }

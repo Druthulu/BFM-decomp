@@ -3,7 +3,7 @@
 #include "common.h"
 
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern s32 func_80143970(s32 a0);
 extern void GsMapModelingData(u32 *p);
 extern void func_8017D7B0();
@@ -622,7 +622,7 @@ void func_801A0D40(s32 a0) {
 
 void func_801A108C(s32 arg0)
 {
-    extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+    extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
     extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 
     s32 temp;
@@ -1471,7 +1471,7 @@ extern s32 func_801A3594(Unkstruct_801202A0 *a0);          /* :916  */
 extern void func_801A3744(Unkstruct_801202A0 *a0);           /* :457  */
 extern s32 func_801A3798(s32 a0, s32 a1);    /* :3036 */
 extern s32 func_801A395C(Unkstruct_801202A0 *a0, s32 a1);   /* :380 — real sig returns s32, cast at the call (:3006 house idiom) */
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);    /* :6    */
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);    /* :6    */
 extern void func_80184C70(void);             /* :375  */
 extern void func_80184DB0(s32 a0, void *a1, s32 a2); /* :376 */
 extern void guess_RequestSound(s32 a0, s32 a1);   /* :379  */
@@ -1696,7 +1696,7 @@ void func_801A2400(s32 arg0) {
         }
         func_801AEB94();
         if (guess_TickWaitTimer(s1) != 0) {
-            *(s32 *)(s1 + 0xCC) = guess_SpawnActorNoArg(0x39F, s1);
+            *(s32 *)(s1 + 0xCC) = (s32)guess_SpawnActorNoArg(0x39F, s1);
             func_801AD2CC();
             *(u16 *)(s1 + 0x34) = 7;
         }
@@ -9106,7 +9106,7 @@ void func_801AD6C4(Unkstruct_80126B58 *a0) {
 
 /* 12-byte arg-block built at sp+0x10 for the ApplyMatrixLV call */
 
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_8012B414(Unkstruct_801202A0 *a0);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 
@@ -9205,23 +9205,23 @@ extern VECTOR *ApplyMatrixLV(s32, s32, s32);
 /* 12-byte arg-block built at sp+0x10 for the ApplyMatrixLV call */
 
 void func_801AD914(s32 arg0, Unkstruct_801343C4 *arg1, s32 arg2) {
-    void *sp0;
+    Unkstruct_801202A0 *sp0;
     VECTOR sp10;
     Unkstruct_8001C9D0 *inner;
 
     sp0 = (void *)guess_SpawnActor(0x3A1, 1, arg0);
     if (sp0 != NULL) {
-        ((Unkstruct_801202A0 *)sp0)->unk20.h->unk10.m = *(Unkstruct_801343C4 *)arg1;
+        sp0->unk20.h->unk10.m = *(Unkstruct_801343C4 *)arg1;
         guess_UpdateActorModelMatrix((s32)sp0);
         sp10.vz = 0;
         sp10.vx = 0;
         sp10.vy = arg2;
-        ((s32 (*)(s32, s32, s32))ApplyMatrixLV)(((Unkstruct_801202A0 *)sp0)->unk20.p + 0x34, (s32)&sp10, (s32)sp0 + 0x10);
-        inner = ((Unkstruct_801202A0 *)sp0)->unk20.m;
+        ((s32 (*)(s32, s32, s32))ApplyMatrixLV)(sp0->unk20.p + 0x34, (s32)&sp10, (s32)sp0 + 0x10);
+        inner = sp0->unk20.m;
         CAST_WIDTH(u16, (u8 *)inner, 0x1C) = 0x500;
         inner->head.unk18.w.unk1A.u = 0x500;
         inner->head.unk18.w.unk18.u = 0x500;
-        ((Unkstruct_801202A0 *)sp0)->unk1C.s = 0x20;
+        sp0->unk1C.s = 0x20;
     }
 }
 
@@ -9635,7 +9635,7 @@ void func_801AE138(void *param_1)
 
 #include "common.h"
 
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_801AD7EC(s32 a0);
@@ -9648,7 +9648,7 @@ void func_801AE220(s32 a0) {
 
     switch (((Unkstruct_801202A0 *)a0)->unk34.u) {
     case 0:
-        guess_SpawnActorNoArg(0x3A0, a0);
+        (s32)guess_SpawnActorNoArg(0x3A0, a0);
         ((Unkstruct_801202A0 *)a0)->unk1C.s = 6;
         ((Unkstruct_801202A0 *)a0)->unk34.u = ((Unkstruct_801202A0 *)a0)->unk34.u + 1;
         guess_RequestSound(0xB4E, 0);

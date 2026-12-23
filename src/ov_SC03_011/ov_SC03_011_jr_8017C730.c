@@ -504,7 +504,7 @@ extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
-extern s32 func_8014C168(s32 * param_1, s32 param_2);
+extern Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2);
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern u8 D_80182EA8[];
 extern void func_8014C1A0(s32 arg0, s32 arg1);
@@ -2049,7 +2049,7 @@ extern void (*D_80184740[])(void);
 extern void func_801702FC(void *a0);
 extern void func_80170374(u8 *a0);
 extern void func_80170338(u8 *a0);
-extern s32 func_8014C168(s32 *a0, s32 a1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *a0, s32 a1);
 extern void func_80170374(u8 * a0);
 extern void (*D_80184748[])(void);
 extern void func_801703E0(void *a0);
@@ -4639,7 +4639,7 @@ extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C810(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 
 void func_8017F9CC(s32 a0) {
     s32 v0;
@@ -5383,7 +5383,7 @@ extern s32 guess_GetStoryProgress(void);
 extern s32 guess_AllocModelObject(void);
 extern void guess_InitModelObject(s32, s32);
 extern void func_8001D0E8(s32, s32, s32);
-extern s32 guess_SpawnActorNoArg(s32, s32);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32, s32);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -5437,7 +5437,7 @@ void func_80180A10(void *a0) {
         D_800BA30E = t;
     }
 
-    v0 = guess_SpawnActorNoArg(0x374, 0);
+    v0 = (s32)guess_SpawnActorNoArg(0x374, 0);
     D_801A2284 = v0;
     if (v0 != 0) {
         goto success;

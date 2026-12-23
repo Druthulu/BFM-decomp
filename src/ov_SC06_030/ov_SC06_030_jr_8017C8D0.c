@@ -504,7 +504,7 @@ extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
-extern s32 func_8014C168(s32 * param_1, s32 param_2);
+extern Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2);
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern u8 D_80183A98[];
 extern void func_8014C1A0(s32 arg0, s32 arg1);
@@ -2047,7 +2047,7 @@ extern void (*D_80185330[])(void);
 extern void func_801702FC(void *a0);
 extern void func_80170374(u8 *a0);
 extern void func_80170338(u8 *a0);
-extern s32 func_8014C168(s32 *a0, s32 a1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *a0, s32 a1);
 extern void func_80170374(u8 * a0);
 extern void (*D_80185338[])(void);
 extern void func_801703E0(void *a0);
@@ -3124,7 +3124,7 @@ extern s32  rand(void);
 extern s32  rsin(s32 a0);
 extern s32  rcos(s32 a0);
 extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
-extern s32  guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void func_800599B8(s32 a0, s32 a1);
@@ -3158,7 +3158,7 @@ void func_8017E120(s32 a0) {
     extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
     s32 p;
     s32 ang;
-    s32 obj;
+    Unkstruct_801202A0 *obj;
     s32 t;
     s32 t2;
     struct {
@@ -3332,14 +3332,14 @@ void func_8017E120(s32 a0) {
             obj = guess_SpawnActorNoArg(0x30B, a0);
             if (obj != 0) {
                 guess_RotTransSVWithObjMatrix(a0, (s32)&D_80185D70, (s32)L.pos);
-                *(s16 *)(obj + 6) = *(s16 *)(obj + 0x88) = L.pos[0];
-                *(s16 *)(obj + 0xA) = *(s16 *)(obj + 0x8A) = L.pos[1];
-                *(s16 *)(obj + 0xE) = *(s16 *)(obj + 0x8C) = L.pos[2];
-                *(s32 *)(obj + 0x10) =
-                    (D_80185B18[D_80185B6C[CAST_WIDTH(s32, a0, 0xEC)]] - *(s16 *)(obj + 6)) << 11;
-                *(s32 *)(obj + 0x14) = (-0x182 - *(s16 *)(obj + 0xA)) << 11;
-                *(s32 *)(obj + 0x18) =
-                    (D_80185B1A[D_80185B6C[CAST_WIDTH(s32, a0, 0xEC)]] - *(s16 *)(obj + 0xE)) << 11;
+                obj->unk4.i.hi.s = obj->unk88.s = L.pos[0];
+                obj->unk8.i.hi.s = obj->unk8A.s = L.pos[1];
+                obj->unkC.i.hi.s = obj->unk8C.s = L.pos[2];
+                obj->unk10.val =
+                    (D_80185B18[D_80185B6C[CAST_WIDTH(s32, a0, 0xEC)]] - obj->unk4.i.hi.s) << 11;
+                obj->unk14.val = (-0x182 - obj->unk8.i.hi.s) << 11;
+                obj->unk18.val =
+                    (D_80185B1A[D_80185B6C[CAST_WIDTH(s32, a0, 0xEC)]] - obj->unkC.i.hi.s) << 11;
                 guess_RequestSound(0x943, 0);
             }
             CAST_WIDTH(s32, a0, 0xEC) = CAST_WIDTH(s32, a0, 0xEC) + 1;
@@ -3507,7 +3507,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32  rsin(s32 a0);
 extern s32  rcos(s32 a0);
 extern s32 func_8012B864(Unkstruct_801202A0 *a0);
-extern s32  guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 
@@ -3517,7 +3517,7 @@ extern u8 D_80185D78;
 
 void func_8017EEF0(s32 a0) {
     s16 pos[3];
-    s32 obj;
+    Unkstruct_801202A0 *obj;
     s32 t;
     s32 ang;
     s32 s2;
@@ -3544,14 +3544,14 @@ void func_8017EEF0(s32 a0) {
             for (s2 = -0x100; s2 < 0x200; s2 += 0x100) {
                 obj = guess_SpawnActorNoArg(0x30C, a0);
                 if (obj != 0) {
-                    *(s16 *)(obj + 6) = pos[0];
-                    *(s16 *)(obj + 0xA) = pos[1];
-                    *(s16 *)(obj + 0xE) = pos[2];
+                    obj->unk4.i.hi.s = pos[0];
+                    obj->unk8.i.hi.s = pos[1];
+                    obj->unkC.i.hi.s = pos[2];
                     t = func_8012B864(obj);
                     ang = (t + s2) & 0xFFF;
-                    *(s32 *)(obj + 0x10) = -rsin(ang) * 0x180;
-                    *(s32 *)(obj + 0x18) = -rcos(ang) * 0x180;
-                    *(s16 *)(*(s32 *)(obj + 0x20) + 0x12) = ang;
+                    obj->unk10.val = -rsin(ang) * 0x180;
+                    obj->unk18.val = -rcos(ang) * 0x180;
+                    *(s16 *)(obj->unk20.val + 0x12) = ang;
                 }
             }
             guess_RequestSound(0x945, 0);
@@ -3566,7 +3566,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32  rsin(s32 a0);
 extern s32  rcos(s32 a0);
 extern s32 func_8012B864(Unkstruct_801202A0 *a0);
-extern s32  guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 
@@ -3579,7 +3579,7 @@ void func_8017F0A0(s32 a0) {
     s32 pad1;
     s32 pad2;
     s32 pad3;
-    s32 obj;
+    Unkstruct_801202A0 *obj;
     s32 t;
     s16 pos[3];
 
@@ -3611,12 +3611,12 @@ void func_8017F0A0(s32 a0) {
                 guess_RotTransSVWithObjMatrix(a0, (s32)&D_80185D78, (s32)pos);
                 obj = guess_SpawnActorNoArg(0x30D, a0);
                 if (obj != 0) {
-                    *(s16 *)(obj + 6) = *(s16 *)(obj + 0x88) = pos[0];
-                    *(s16 *)(obj + 0xA) = *(s16 *)(obj + 0x8A) = pos[1];
-                    *(s16 *)(obj + 0xE) = *(s16 *)(obj + 0x8C) = pos[2];
+                    obj->unk4.i.hi.s = obj->unk88.s = pos[0];
+                    obj->unk8.i.hi.s = obj->unk8A.s = pos[1];
+                    obj->unkC.i.hi.s = obj->unk8C.s = pos[2];
                     t = func_8012B864(obj);
-                    *(s32 *)(obj + 0x10) = -rsin(t) * 0x180;
-                    *(s32 *)(obj + 0x18) = -rcos(t) * 0x180;
+                    obj->unk10.val = -rsin(t) * 0x180;
+                    obj->unk18.val = -rcos(t) * 0x180;
                 }
             }
         }

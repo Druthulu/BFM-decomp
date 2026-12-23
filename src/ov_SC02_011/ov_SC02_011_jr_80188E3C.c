@@ -5135,11 +5135,11 @@ s32 aF8018A224(param_1)
 
 
 extern s32 D_801EB908;
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 
 s32 func_8018F488(s32 a0, s32 a1) {
     D_801EB908 = a1;
-    return guess_SpawnActorNoArg(0x85, a0);
+    return (s32)guess_SpawnActorNoArg(0x85, a0);
 }
 
 
@@ -5360,7 +5360,7 @@ extern void guess_RequestSound(s32, s32);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 func_8012B77C(s32 out, HiLo32 *from, HiLo32 *to);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 
 
 void func_8018F9D8(s32 param_1) {

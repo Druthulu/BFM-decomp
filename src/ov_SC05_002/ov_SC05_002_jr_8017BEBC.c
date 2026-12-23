@@ -503,7 +503,7 @@ extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
-extern s32 func_8014C168(s32 * param_1, s32 param_2);
+extern Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2);
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern u8 D_80181E68[];
 extern void func_8014C1A0(s32 arg0, s32 arg1);
@@ -2047,7 +2047,7 @@ extern void (*D_80183700[])(void);
 extern void func_801702FC(void *a0);
 extern void func_80170374(u8 *a0);
 extern void func_80170338(u8 *a0);
-extern s32 func_8014C168(s32 *a0, s32 a1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *a0, s32 a1);
 extern void func_80170374(u8 * a0);
 extern void (*D_80183708[])(void);
 extern void func_801703E0(void *a0);
@@ -3812,7 +3812,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 
 void func_8017F200(void *arg0) {
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-    extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+    extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
     extern void func_8017F348(s32 a0);
     extern s16 D_8019C7D4[];
     extern u16 D_8019C7CC[];
@@ -4013,7 +4013,7 @@ void func_8017F348(s32 arg0) {
 
 
 extern s32 guess_TestGameFlag(s32 arg);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern s16 D_8019C7C4[];
 extern s16 D_8019C800[];
 extern s16 D_8019C7D4[];
@@ -4027,7 +4027,7 @@ void func_8017F538(void *a0) {
         step = D_8019C800[((Unkstruct_80126B58 *)a0)->unk70];
         if (step < D_8019C7C4[((Unkstruct_80126B58 *)a0)->unk70]) {
             do {
-                ent = guess_SpawnActorNoArg(0x1A4, (s32)a0);
+                ent = (s32)guess_SpawnActorNoArg(0x1A4, (s32)a0);
                 if (ent != 0) {
                     if (D_8019C7D4[((Unkstruct_80126B58 *)a0)->unk70] < 0) {
                         ((Unkstruct_80126B58 *)ent)->unk8.i.hi.s = CAST_SIGN(u16, ent, 0xA) - step;
@@ -4042,7 +4042,7 @@ void func_8017F538(void *a0) {
         step = 0;
         if (D_8019C7C4[((Unkstruct_80126B58 *)a0)->unk70] > 0) {
             do {
-                ent = guess_SpawnActorNoArg(0x1A4, (s32)a0);
+                ent = (s32)guess_SpawnActorNoArg(0x1A4, (s32)a0);
                 if (ent != 0) {
                     if (D_8019C7D4[((Unkstruct_80126B58 *)a0)->unk70] < 0) {
                         ((Unkstruct_80126B58 *)ent)->unk8.i.hi.s = CAST_SIGN(u16, ent, 0xA) - step;

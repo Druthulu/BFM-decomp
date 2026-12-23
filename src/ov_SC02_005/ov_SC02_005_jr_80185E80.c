@@ -4658,7 +4658,7 @@ void func_8018C598(void *a0, s32 a1, s32 a2, s32 *a3, u16 a4, u16 a5)
     s32 v0;
     s32 v1;
 
-    v0 = guess_SpawnActorNoArg(0x7A, (s32)a0);
+    v0 = (s32)guess_SpawnActorNoArg(0x7A, (s32)a0);
     if (v0 == 0) goto L_end;
     CAST_WIDTH(Blk8, v0, 0x50) = *(Blk8 *)(a1 + 0);
     v1 = ((Unkstruct_801202A0 *)v0)->unk20.p;
@@ -5619,7 +5619,7 @@ void func_8018D918(void *a0) {
 
 #include "common.h"
 
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 
 void func_8018D964(void *a0)
 {

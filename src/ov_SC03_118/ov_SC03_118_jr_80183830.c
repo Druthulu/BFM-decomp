@@ -496,7 +496,7 @@ extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
-extern s32 func_8014C168(s32 * param_1, s32 param_2);
+extern Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2);
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern u8 D_8018B5A8[];
 extern void func_8014C1A0(s32 arg0, s32 arg1);
@@ -2039,7 +2039,7 @@ extern void (*D_8018CE40[])(void);
 extern void func_801702FC(void *a0);
 extern void func_80170374(u8 *a0);
 extern void func_80170338(u8 *a0);
-extern s32 func_8014C168(s32 *a0, s32 a1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *a0, s32 a1);
 extern void func_80170374(u8 * a0);
 extern void (*D_8018CE48[])(void);
 extern void func_801703E0(void *a0);
@@ -2815,7 +2815,7 @@ extern void func_80133060(HiLo32 *a0, s32 *a1, s32 a2);
 extern void func_801829E4(s32 *a0);
 extern s16 D_801C5E24[];
 extern s32 D_8018DDF8[];
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_80182A34(void * a0);
 extern void func_80182ADC(void);
 extern void func_80182AE4(void *a0);
@@ -3061,7 +3061,7 @@ extern void func_801842DC(s32 a0);                         /* TU:4023 INCLUDE_AS
 extern s32 func_80183830(void);                            /* TU:3930 INCLUDE_ASM (no decl) */
 extern void guess_SetGameFlag(s32, s32);                       /* TU:50 */
 extern s32 func_8016F0AC(void);                                /* TU:1945 */
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);                 /* not in TU */
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);                 /* not in TU */
 extern void func_8002959C(void);                           /* not in TU */
 extern void func_8018416C(s32 param_1);                    /* TU:3992 def (later) */
 extern void func_801841C0(s32 param_1);                    /* TU:4008 def (later) */

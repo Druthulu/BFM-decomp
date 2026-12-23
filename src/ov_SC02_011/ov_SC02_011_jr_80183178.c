@@ -799,7 +799,7 @@ void func_8018452C(s32 a0)
 
 void func_80184590(s32 param_1) {
     extern u8 D_80126B5C; extern s32 aD80126B5C_w __asm__("D_80126B5C");
-    extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+    extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 
     CAST_WIDTH(s32, param_1, 4) = aD80126B5C_w;
     guess_SpawnActorNoArg(0xBA, param_1);
@@ -2635,7 +2635,7 @@ void func_80186C30(s32 a0) {
     extern s32 guess_TestGameFlag(s32);
     extern s32 guess_AllocModelObject(void);
     extern void guess_InitModelObject(s32, s32);
-    extern s32 guess_SpawnActorNoArg(s32, s32);
+    extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32, s32);
     extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void func_80185A8C(void);
     extern s32 D_801E4D54;
@@ -2649,7 +2649,7 @@ void func_80186C30(s32 a0) {
         goto L88;
     }
     guess_InitModelObject(v0, (s32)&D_801E4D54);
-    do { v0 = guess_SpawnActorNoArg(0x110, self); } while (0);
+    do { v0 = (s32)guess_SpawnActorNoArg(0x110, self); } while (0);
     if (v0 != 0) {
         goto L98;
     }

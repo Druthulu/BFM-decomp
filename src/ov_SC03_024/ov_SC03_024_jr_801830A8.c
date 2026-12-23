@@ -491,7 +491,7 @@ extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
-extern s32 func_8014C168(s32 * param_1, s32 param_2);
+extern Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2);
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern u8 D_80188B4C[];
 extern void func_8014C1A0(s32 arg0, s32 arg1);
@@ -2033,7 +2033,7 @@ extern void (*D_8018A3E4[])(void);
 extern void func_801702FC(void *a0);
 extern void func_80170374(u8 *a0);
 extern void func_80170338(u8 *a0);
-extern s32 func_8014C168(s32 *a0, s32 a1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *a0, s32 a1);
 extern void func_80170374(u8 * a0);
 extern void (*D_8018A3EC[])(void);
 extern void func_801703E0(void *a0);
@@ -2892,7 +2892,7 @@ extern void func_801828C0(int param_1);
 extern void func_80129350(Unkstruct_8011DB30 *a0, S800D22E4 *a1);
 extern void func_80133060(HiLo32 *a0, s32 *a1, s32 a2);
 extern void func_8018290C(s32 *a0);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern s32 D_801B98C0;
 extern u8 D_8018B0FC;
 extern void func_8018295C(void *a0);
@@ -3272,7 +3272,7 @@ void func_80183ACC(s32 a0)
         t = CAST_SIGN(u16, (s32)s0, 0xFC) + 1;
         ((Unkstruct_801202A0 *)s0)->unkFC.s = t;
         if (t == 0x28) {
-            ((Unkstruct_801202A0 *)s0)->unk64->unkCC.val = guess_SpawnActorNoArg(0x308, s0);
+            ((Unkstruct_801202A0 *)s0)->unk64->unkCC.val = (s32)guess_SpawnActorNoArg(0x308, s0);
             guess_RequestSound(0x9CA, 0);
             ((Unkstruct_801202A0 *)s0)->unk34.u = ((Unkstruct_801202A0 *)s0)->unk34.u + 1;
         }

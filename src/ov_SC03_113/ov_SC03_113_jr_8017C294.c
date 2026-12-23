@@ -498,7 +498,7 @@ extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
-extern s32 func_8014C168(s32 * param_1, s32 param_2);
+extern Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2);
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern u8 D_80184A18[];
 extern void func_8014C1A0(s32 arg0, s32 arg1);
@@ -2041,7 +2041,7 @@ extern void (*D_801862B0[])(void);
 extern void func_801702FC(void *a0);
 extern void func_80170374(u8 *a0);
 extern void func_80170338(u8 *a0);
-extern s32 func_8014C168(s32 *a0, s32 a1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *a0, s32 a1);
 extern void func_80170374(u8 * a0);
 extern void (*D_801862B8[])(void);
 extern void func_801703E0(void *a0);
@@ -3952,7 +3952,7 @@ extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 void func_8017F394(void *a0) {
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-    extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+    extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
     extern void func_8017F4DC(s32 a0);
     extern u16 D_80187164[];
     extern u8 D_8018715C[];
@@ -4148,7 +4148,7 @@ void func_8017F4DC(s32 arg0) {
 
 
 extern s32 guess_TestGameFlag(s32 arg);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern s16 D_80187154[];
 extern u16 D_80187164[];
 extern u16 D_8018716C[];
@@ -4157,7 +4157,7 @@ extern s16 D_80187190[];
 void func_8017F6CC(void *a0)
 {
     s16 i;
-    s32 p;
+    Unkstruct_801202A0 *p;
 
     if (((Unkstruct_801202A0 *)a0)->unkFE.s != 0 && (u8)guess_TestGameFlag(0xBA) == 0) {
         i = D_80187190[((Unkstruct_801202A0 *)a0)->unk70.s];
@@ -4165,9 +4165,9 @@ void func_8017F6CC(void *a0)
             p = guess_SpawnActorNoArg(0x1A4, (s32)a0);
             if (p != 0) {
                 if (*(s16 *)(D_80187164 + ((Unkstruct_801202A0 *)a0)->unk70.s) < 0) {
-                    ((Unkstruct_801202A0 *)p)->unk8.i.hi.u = ((Unkstruct_801202A0 *)p)->unk8.i.hi.u - i;
+                    p->unk8.i.hi.u = p->unk8.i.hi.u - i;
                 } else {
-                    ((Unkstruct_801202A0 *)p)->unk8.i.hi.u = ((Unkstruct_801202A0 *)p)->unk8.i.hi.u + i;
+                    p->unk8.i.hi.u = p->unk8.i.hi.u + i;
                 }
             }
             i += 0x100;
@@ -4178,9 +4178,9 @@ void func_8017F6CC(void *a0)
             p = guess_SpawnActorNoArg(0x1A4, (s32)a0);
             if (p != 0) {
                 if (*(s16 *)(D_80187164 + ((Unkstruct_801202A0 *)a0)->unk70.s) < 0) {
-                    ((Unkstruct_801202A0 *)p)->unk8.i.hi.u = ((Unkstruct_801202A0 *)p)->unk8.i.hi.u - i;
+                    p->unk8.i.hi.u = p->unk8.i.hi.u - i;
                 } else {
-                    ((Unkstruct_801202A0 *)p)->unk8.i.hi.u = ((Unkstruct_801202A0 *)p)->unk8.i.hi.u + i;
+                    p->unk8.i.hi.u = p->unk8.i.hi.u + i;
                 }
             }
             i += 0x180;

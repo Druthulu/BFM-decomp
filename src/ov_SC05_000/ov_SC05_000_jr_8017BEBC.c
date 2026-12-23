@@ -504,7 +504,7 @@ extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
-extern s32 func_8014C168(s32 * param_1, s32 param_2);
+extern Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2);
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern u8 D_8017FECC[];
 extern void func_8014C1A0(s32 arg0, s32 arg1);
@@ -2046,7 +2046,7 @@ extern void (*D_80181764[])(void);
 extern void func_801702FC(Unkstruct_80126B58 *a0);
 extern void func_80170374(u8 *a0);
 extern void func_80170338(u8 *a0);
-extern s32 func_8014C168(s32 *a0, s32 a1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *a0, s32 a1);
 extern void func_80170374(u8 * a0);
 extern void (*D_8018176C[])(void);
 extern void func_801703E0(void *a0);
@@ -3467,7 +3467,7 @@ void func_8017D8DC(void *a0) {
 
 
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern u8 D_80181EC0[];
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 rand(void);
@@ -3481,7 +3481,7 @@ extern s32 func_80178B18(s32 param_1, s32 param_2);
 
 void func_8017D918(s32 a0) {
     s32 i;
-    s32 s0;
+    Unkstruct_801202A0 *s0;
 
     switch (CAST_SIGN(u16, a0, 2)) {
     case 0:
@@ -3493,13 +3493,13 @@ void func_8017D918(s32 a0) {
                 if (s0 == 0) {
                     continue;
                 }
-                ((Unkstruct_801202A0 *)s0)->unk88.u = rand() % 384 + 0x200;
-                ((Unkstruct_801202A0 *)s0)->unk8A.u = rand() % 160 - 0x1B0;
-                CAST_ALIAS(s16, s0, 0xE) = -0x60;
-                ((Unkstruct_801202A0 *)s0)->unkFC.s = rand();
-                ((Unkstruct_801202A0 *)s0)->unkFE.s = (rand() & 0x3F) + 0x20;
-                ((Unkstruct_801202A0 *)s0)->unk4.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk88.u + (rsin(((Unkstruct_801202A0 *)s0)->unkFC.s) >> 8);
-                ((Unkstruct_801202A0 *)s0)->unk8.i.hi.u = ((Unkstruct_801202A0 *)s0)->unk8A.u + (rcos(((Unkstruct_801202A0 *)s0)->unkFC.s) >> 8);
+                s0->unk88.u = rand() % 384 + 0x200;
+                s0->unk8A.u = rand() % 160 - 0x1B0;
+                CAST_ALIAS(s16, (u8 *)s0, 0xE) = -0x60;
+                s0->unkFC.s = rand();
+                s0->unkFE.s = (rand() & 0x3F) + 0x20;
+                s0->unk4.i.hi.u = s0->unk88.u + (rsin(s0->unkFC.s) >> 8);
+                s0->unk8.i.hi.u = s0->unk8A.u + (rcos(s0->unkFC.s) >> 8);
             }
             ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
         }

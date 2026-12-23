@@ -499,7 +499,7 @@ extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
-extern s32 func_8014C168(s32 * param_1, s32 param_2);
+extern Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2);
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern u8 D_8018E1A8[];
 extern void func_8014C1A0(s32 arg0, s32 arg1);
@@ -2042,7 +2042,7 @@ extern void (*D_8018FA40[])(void);
 extern void func_801702FC(void *a0);
 extern void func_80170374(u8 *a0);
 extern void func_80170338(u8 *a0);
-extern s32 func_8014C168(s32 *a0, s32 a1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *a0, s32 a1);
 extern void func_80170374(u8 * a0);
 extern void (*D_8018FA48[])(void);
 extern void func_801703E0(void *a0);
@@ -2953,7 +2953,7 @@ extern s32 func_80186470(s32 a0, s32 a1, s16 a2, s16 a3, s32 a4);
 extern void func_80186214(s32 param_1);
 extern s32 func_8018656C(s32 *);
 extern void func_8018641C(s32);
-extern s32 guess_SpawnActorNoArg(s32, s32);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32, s32);
 extern void func_801862C0(s32 param_1);
 extern u32 D_801DFF68;
 extern void func_801863C8(s32);
@@ -2966,7 +2966,7 @@ extern s32 func_800132BC(SVECTOR_8018656C *a0, SVECTOR_8018656C *a1);
 extern s32 func_8018656C(s32 *a0);
 extern void (*D_80192174[])(void);
 extern void func_80186674(void *a0);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern s32 D_801DFF6C;
 extern s32 D_801DFF70;
 extern s32 D_801DFF74;
@@ -3691,7 +3691,7 @@ extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern s32  guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 
 void func_80187660(s32 arg0)
 {

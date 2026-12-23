@@ -495,7 +495,7 @@ extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
-extern s32 func_8014C168(s32 * param_1, s32 param_2);
+extern Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2);
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern u8 D_80192520[];
 extern void func_8014C1A0(s32 arg0, s32 arg1);
@@ -2041,7 +2041,7 @@ extern void (*D_80193DB8[])(void);
 extern void func_801702FC(void *a0);
 extern void func_80170374(u8 *a0);
 extern void func_80170338(u8 *a0);
-extern s32 func_8014C168(s32 *a0, s32 a1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *a0, s32 a1);
 extern void func_80170374(u8 * a0);
 extern void (*D_80193DC0[])(void);
 extern void func_801703E0(void *a0);
@@ -3377,7 +3377,7 @@ extern void func_8018D8A8(void *a0);
 extern void guess_NextStep_13(void *a0);
 extern void func_8018F414(void);
 extern void func_8018D918(void *a0);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_8018D964(void *a0);
 extern void func_8018D9A4(void *a0);
 extern void func_8018DA40(void *a0);
@@ -4734,7 +4734,7 @@ s32 func_801904B8(s32 arg) {
 #include "common.h"
 
 extern void func_80149020(Unkstruct_80126B58 *a0);
-extern s32 func_8014C168(s32 *a0, s32 a1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *a0, s32 a1);
 extern void func_80146DE8(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern void func_80147F50(s32 arg0);
 extern void guess_ApplyVelocity(s32 *a0);
@@ -4753,7 +4753,7 @@ void func_80190538(s32 arg0) {
     s32 s0 = arg0;
     Vec_80190538 v;
     Vec_80190538 d;
-    s32 t;
+    Unkstruct_801202A0 *t;
     s32 r;
     s32 one;
 
@@ -4770,11 +4770,11 @@ void func_80190538(s32 arg0) {
     if (D_801270C8 < 0x1B) {
         s32 dx, dz, q;
 
-        dx = CAST_SIGN(s16, t, 6) - ((Unkstruct_80126B58 *)s0)->unk4.i.hi.s;
+        dx = CAST_SIGN(s16, (u8 *)t, 6) - ((Unkstruct_80126B58 *)s0)->unk4.i.hi.s;
         d.a = dx;
         v.a = dx;
         q = ((Unkstruct_80126B58 *)s0)->unkC.i.hi.s + 0x180;
-        dz = CAST_SIGN(s16, t, 0xE) - q;
+        dz = CAST_SIGN(s16, (u8 *)t, 0xE) - q;
         d.c = dz;
         v.c = dz;
         if (dx < 0) d.a = -dx;
@@ -4793,11 +4793,11 @@ void func_80190538(s32 arg0) {
     } else {
         s32 dx, dz, q;
 
-        dz = CAST_SIGN(s16, t, 0xE) - ((Unkstruct_80126B58 *)s0)->unkC.i.hi.s;
+        dz = CAST_SIGN(s16, (u8 *)t, 0xE) - ((Unkstruct_80126B58 *)s0)->unkC.i.hi.s;
         d.c = dz;
         v.c = dz;
         q = ((Unkstruct_80126B58 *)s0)->unk4.i.hi.s - 0x180;
-        dx = CAST_SIGN(s16, t, 6) - q;
+        dx = CAST_SIGN(s16, (u8 *)t, 6) - q;
         d.a = dx;
         v.a = dx;
         if (dx < 0) d.a = -dx;

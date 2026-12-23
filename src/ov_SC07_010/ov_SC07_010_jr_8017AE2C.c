@@ -279,7 +279,7 @@ extern unsigned char D_80113C20[];
 extern unsigned char D_80113C3C[];
 extern unsigned char D_80113C7C[];
 extern unsigned char * guess_GetStoryGoalText(void);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_80142414(s32 a0, s16 a1);
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
@@ -324,7 +324,7 @@ extern void func_8014305C(int param_1);
 extern void func_80143188(s32 *a0);
 extern void *memcpy(void *, const void *, u32);
 extern void func_8001CA88(int, void *);
-extern s32 func_8012E504(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *func_8012E504(s32 a0, s32 a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
 extern void func_801431E8(s32 param_1);
 extern s32 func_8012C044(s32 a0);
@@ -843,7 +843,7 @@ extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
 extern s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2);
 extern s32 func_8014C118(void * a0, s32 a1, s32 a2);
-extern s32 func_8014C168(s32 * param_1, s32 param_2);
+extern Unkstruct_801202A0 *func_8014C168(s32 * param_1, s32 param_2);
 extern s32 func_80133784(s32 a0, void *a1, s32 a2);
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern s32 func_80013328(s32 a0, s32 a1);
@@ -2166,7 +2166,7 @@ extern s16 func_80171AB0(Unkstruct_80126B58 *param_1, void * _arg1);
 extern void func_801702FC(void *a0);
 extern void func_80170374(u8 *a0);
 extern void func_80170338(u8 *a0);
-extern s32 func_8014C168(s32 *a0, s32 a1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *a0, s32 a1);
 extern void func_80170374(u8 * a0);
 extern void func_801703E0(void *a0);
 extern void func_8017044C(u8 *a0);
@@ -4571,7 +4571,7 @@ void func_8017E5B8(s32 a0, s32 a1) {
     extern DVECTOR D_80185D5A[];
     extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32, void*, s32, s32, s32, s32, s32);
     extern void func_80015954(SVECTOR *a0, s32 a1);
-    extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+    extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
     Unkstruct_801202A0 *p;
     s32 i;
 
@@ -4595,7 +4595,7 @@ void func_8017E5B8(s32 a0, s32 a1) {
 
 
 extern void func_80015954(SVECTOR *a0, s32 a1);
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern s32 rand(void);
 
 
@@ -4762,7 +4762,7 @@ void func_8017EAF4(s32 arg0) {
 
 
 extern u8 D_801A7D00[];
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 
 s32 func_8017EBB8(s32 a0, s32 a1)
@@ -4773,11 +4773,11 @@ s32 func_8017EBB8(s32 a0, s32 a1)
 
     for (; i < 10; i++, p++) {
         if (*p == 0) {
-            s32 ent = guess_SpawnActorNoArg(0x3A9, 0);
+            Unkstruct_801202A0 *ent = guess_SpawnActorNoArg(0x3A9, 0);
             if (ent != 0) {
-                func_80015954(a1, ent + 4);
-                ((Unkstruct_801202A0 *)ent)->unkFC.s = a0;
-                ((Unkstruct_801202A0 *)ent)->unk70.s = i;
+                func_80015954(a1, (u8 *)ent + 4);
+                ent->unkFC.s = a0;
+                ent->unk70.s = i;
                 *p = one;
             }
             return 1;
@@ -5265,14 +5265,14 @@ void func_8017F5A4(void *a0, s32 a1) {
 }
 
 
-extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 
 void func_8017F5FC(s16 param_1)
 {
-    s32 v0;
+    Unkstruct_801202A0 *v0;
     v0 = guess_SpawnActorNoArg(0x3AA, 0);
     if (v0 != 0) {
-        ((Unkstruct_801202A0 *)v0)->unkFC.s = param_1;
+        v0->unkFC.s = param_1;
     }
 }
 
@@ -5283,14 +5283,14 @@ void func_8017F638(s32 arg0) {
     s32 found;
     s32 *ptr;
     s32 i;
-    s32 obj;
+    Unkstruct_801202A0 *obj;
     extern void (*D_80185E48[])(void *);
     extern void (*D_80185E54[])(void *);
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     extern u8 D_801A7D00[];
     extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     extern void func_80015954(SVECTOR *a0, s32 a1);
-    extern s32 guess_SpawnActorNoArg(s32 a0, s32 a1);
+    extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 
     switch (*(s16 *)(arg0 + 0xFC)) {
     case 0:
@@ -5305,9 +5305,9 @@ void func_8017F638(s32 arg0) {
                     if (obj == 0) {
                         return;
                     }
-                    func_80015954(ptr, obj + 4);
-                    ((Unkstruct_801202A0 *)obj)->unkFC.s = state;
-                    ((Unkstruct_801202A0 *)obj)->unk70.s = i;
+                    func_80015954(ptr, (u8 *)obj + 4);
+                    obj->unkFC.s = state;
+                    obj->unk70.s = i;
                     D_801A7D00[i] = found;
                     return;
                 }

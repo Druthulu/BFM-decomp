@@ -90,33 +90,33 @@ void func_800CB078(void) {
 
 #include "common.h"
 
-extern s32 func_8014C168(s32 *arg0, s32 arg1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *arg0, s32 arg1);
 extern Ent_80164930_80164930 *func_8014C088(s32 arg0, s32 arg1);
 
 void func_800CB098(s32 a0) {
-    s32 s0;
+    Unkstruct_801202A0 *s0;
     s32 v1;
 
     s0 = func_8014C168((s32 *)a0, 0x15C);
     if (s0 != 0) {
         v1 = func_8014C088(a0, 1);
         if (v1 != 0 && *(u16 *)((s32)v1 + 2) != 0) {
-            ((Unkstruct_801202A0 *)s0)->unkCC.val = v1;
+            s0->unkCC.val = v1;
         } else {
-            ((Unkstruct_801202A0 *)s0)->unkCC.val = a0;
+            s0->unkCC.val = a0;
         }
     }
 }
 
 
-extern s32 func_8014C168(s32 *arg0, s32 arg1);
+extern Unkstruct_801202A0 *func_8014C168(s32 *arg0, s32 arg1);
 
 void func_800CB108(s32 *arg0) {
-    s32 s0;
+    Unkstruct_801202A0 *s0;
 
     s0 = func_8014C168(arg0, 0x15C);
     if (s0 != 0) {
-        ((Unkstruct_801202A0 *)s0)->unkCC.val = 0;
+        s0->unkCC.val = 0;
     }
 }
 
