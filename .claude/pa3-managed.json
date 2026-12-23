@@ -1,38 +1,38 @@
 {
   "files": {
     ".claude/agents/auditor.md": {
-      "base": "3.32.8",
-      "sha": "c70d1066ad807729bdd7a6311ef83680c21e72f0535798f30765694fd49153b8",
+      "base": "3.37.9",
+      "sha": "bcb0a26c5d1a039831ac6b602e592b1371c95fb7e70eed8bbcd1bc5ee99096a9",
       "user": null
     },
     ".claude/agents/memory-curator.md": {
-      "base": "3.32.12",
-      "sha": "1c8093b4b19180b757b32bd1a698aa370679b17c2c9bceca50781da4534126df",
+      "base": "3.37.13",
+      "sha": "4561621c6e6fc74112517a9ce7d9b63b043e80e8166af2867903740faccb444f",
       "user": null
     },
     ".claude/agents/pa-claude.md": {
-      "base": "3.36.30",
-      "sha": "daf5e8b1443e434a924ddaea94843106a989895668a6bf0350f1ab9344c178e8",
+      "base": "3.37.31",
+      "sha": "d687ae51a33b634ac0a4a2f12b6816e85dd41185fa93f13d4d7c17d34904df6b",
       "user": null
     },
     ".claude/agents/pa-coder.md": {
-      "base": "3.36.14",
-      "sha": "c763a8cce8ed66e4bef208f07ed635ddfef1ca2359677e53fd22fda1de430110",
+      "base": "3.37.15",
+      "sha": "9147672cf2f8abe7db6f6138b52d4adb0c4b800682721208362e69a166b7bf9d",
       "user": null
     },
     ".claude/agents/pa-expert.md": {
-      "base": "3.36.17",
-      "sha": "2aff57cd9de1a98b122bbc41cdc3cbd2521f3bfbb7f69be7ab2b1328501ec77f",
+      "base": "3.37.18",
+      "sha": "dc817a1e11cf1ae7c68b8dc0cac15be74404f71593afb98f5ed1cbda4a7094b4",
       "user": null
     },
     ".claude/agents/pa-planner.md": {
-      "base": "3.32.8",
-      "sha": "52119841ea7a7ca5c556573f8f379c47539b31ccad29261d096a5e9976b1c48b",
+      "base": "3.37.9",
+      "sha": "798a3819ce83c965b32a71df7f56c22dea41aff5ae92c042acbc4022b13c8e52",
       "user": null
     },
     ".claude/agents/pa-thinker.md": {
-      "base": "3.25.0",
-      "sha": "740c1e0644814d70a1b6f915dc9ecc49c088a8f411a917b75d59e3f044190067",
+      "base": "3.37.1",
+      "sha": "127d37fa83a4f7cf578af0fb60a8c80e44c7ba0a4bcc49593140af7545eb8579",
       "user": null
     },
     ".claude/agents/retriever-code.md": {
@@ -67,17 +67,17 @@
     },
     ".claude/skills/pa-planning/SKILL.md": {
       "base": null,
-      "sha": "82cea63a7d631508ddf000f5f74c9edade41988f0eb4c9c3742f063848078463",
+      "sha": "93c622543b668fa84a996db0a78745e2b783585bfcefad72ffb739a3b8da40d2",
       "user": null
     },
     ".claude/skills/project-architect/SKILL.md": {
       "base": null,
-      "sha": "f789a569b4279a020c1913e202efa001be2083342e23300f06c5c26bbf3f345e",
+      "sha": "cca48b6852825f47d6f92dea668dad40c48d07d0e37d54478b553ffeeccae85a",
       "user": null
     },
     "docs/project-architect.md": {
       "base": null,
-      "sha": "eb14b255e9990c820d6b3faba3cdd8ab9751e964780e1c099ec180332123e9e0",
+      "sha": "0cc73cacb3b7a7fb48d017e8cacfb4e0f96c1e97e1eb38771d4012a3101798e9",
       "user": null
     },
     "templates/CLAUDE.template.md": {
@@ -137,7 +137,7 @@
     },
     "templates/PHASE_PLAN.template.md": {
       "base": null,
-      "sha": "62a1d58e8bd63cfe0a164be45a4d8805cea0b940838629284a8f29a753e74613",
+      "sha": "eb1aaa3fea052d3eec4ff47d62ded9c709cfd35f481eec7b4b125785b87a0006",
       "user": null
     },
     "templates/PROJECT_CONTEXT.skeleton.md": {
@@ -187,7 +187,7 @@
     },
     "templates/task.template.md": {
       "base": null,
-      "sha": "4cea0dbd5601fb5afe8739dab107089a459be2473695b2e29f1f81669a95f37f",
+      "sha": "fd926b6486d38ccfdfa10b8401d3a48bd117cf3560dabff39ffa8275d6f8504b",
       "user": null
     },
     "tools/_bench_grade.py": {
@@ -277,7 +277,7 @@
     },
     "tools/pa_ext.py": {
       "base": null,
-      "sha": "a34fd5af8bde21d95c270cbcd938a0f50866f11036730ce5ce49ca9783dff9cf",
+      "sha": "84b9e7d29772003390c90726223259b7e72904879b8480cf0fa975f86b2a1af7",
       "user": null
     },
     "tools/pa_guard.py": {
@@ -297,7 +297,7 @@
     },
     "tools/plan_edit.py": {
       "base": null,
-      "sha": "2a3de8fde80e3603b4d32fd39142cde14daa83b728c7b1a4e96c7d3084905d54",
+      "sha": "2a05cc8e74fb2852d259493695690140c3f773b8a4a102807f008c234f04eb96",
       "user": null
     },
     "tools/records.py": {
@@ -347,9 +347,9 @@
     }
   },
   "format": 1,
-  "git": "126a45b9",
-  "installed": "2026-12-19T19:43:15Z",
+  "git": "a242c924",
+  "installed": "2026-12-23T01:47:53Z",
   "package": null,
-  "phase": "3.36.16",
-  "upstream_version": "3.36.16"
+  "phase": "3.37.0",
+  "upstream_version": "3.37.0"
 }

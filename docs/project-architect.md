@@ -116,25 +116,23 @@ junction so a fresh machine restores it with `pa_install --project`.
 | Role | Agent | Model | Effort | Spawns | Tools |
 |---|---|---|---|---|---|
 | Claude (the partner) | pa-claude | the session's (`/model`) | the session's (`/effort`) | coders, retrievers, thinkers | — |
-| Thinker | pa-thinker | Opus 5.5 | max | retrievers | Read |
+| Thinker | pa-thinker | Opus 5.6 | max | retrievers | Read |
 | Deep thinker | pa-thinker, `[effort deep]` | Fable 5.2 | xhigh | retrievers | Read |
-| Expert (default) | pa-expert | Opus 5.5 | medium | coders, retrievers | — |
-| Expert (hard, `effort: high`) | pa-expert | Fable 5.2 (Ultra) | medium | coders, retrievers | — |
-| Coder | pa-coder | Opus 5.5 | medium | retriever-code | — |
+| Expert | pa-expert | Opus 5.6 | medium | coders, retrievers | — |
+| Coder | pa-coder | Opus 5.6 | medium | retriever-code | — |
 | Retriever (code) | retriever-code | Haiku 5.5 | medium | — | Read, Grep, Glob, Write |
 | Retriever (digest) | retriever-digest | Haiku 5.5 | medium | — | Read, Grep, Glob, Write |
 | Retriever (web) | retriever-web | Haiku 5.5 | medium | — | WebSearch, WebFetch, Write |
-| Auditor | auditor | Fable 5.2 | medium | pa-coder, retriever-code | — |
-| Memory curator | memory-curator | Opus 5.5 | medium | — | — |
+| Auditor | auditor | Opus 5.6 | medium | pa-coder, retriever-code | — |
+| Memory curator | memory-curator | Opus 5.6 | medium | — | — |
 
 Models and efforts are pinned per agent file; Claude follows the developer's `/model` and
-`/effort`. The cost structure follows from the pinning: Opus 5.5 is the default builder and
-expert (coders and the medium-effort expert), Fable 5.2 the thinker for hard tasks (the
-hard-tier expert, the deep thinker), and Haiku 5.5 the reader (all three retrievers, on every plan). A
-plan marks `effort: high` only
-when a task's done-when rests on a judgment no test can arbitrate (a design decision, a harness
-probe, a proof read from evidence), never for size or importance; at most one task in five per
-phase plan, each high mark's judgment named in the plan's Rationale.
+`/effort`. The cost structure follows from the pinning: Opus 5.6 is the default builder and
+expert, Fable 5.2 the deep thinker, and Haiku 5.5 the reader (all three retrievers, on every plan).
+Experts and coders run at medium at most (3.37.0): a plan, a brief, a setting and a spawn cannot raise
+them, and a retriever never goes above medium either. A spawn that asks for another level starts its agent
+at medium and the developer sees a line saying so. A
+hard task is split, given a sharper check, or reviewed; the wiki's Effort page has the numbers.
 
 The maximum spawn depth is three: the main session (0), expert (1), coder (2), retriever-code
 (3). The
@@ -202,7 +200,7 @@ which walks the phase's transcripts once (zero tokens, repeatable) and writes it
 PhaseEnd's Audit section: reads by file and role, writes by file, results by kind, whole-plan and
 tool-source reads, spilled results read whole, noise, carry per request against the previous phase,
 and candidates promised beside measured. Rows past the thresholds become `- flag:` lines; the seed
-then carries `Audit flag:` and the auditor (Fable, medium effort) runs before the next plan is
+then carries `Audit flag:` and the auditor (Opus, medium effort) runs before the next plan is
 drafted. The auditor judges tables, never transcripts: one verdict per flagged row (tool, split,
 guard, script-fix, leave), project-level fixes applied through coders, harness-level ones written as
 `Tool candidate:` lines in `phase-ends/current/AUDIT.md` with what the tool does, what the model did
@@ -237,7 +235,7 @@ TASK: T3 — <title>
 PLAN: phase-ends/current/PHASE_PLAN.md
 HOW: HOW_WE_WORK.md
 LOGS TO READ: phase-ends/current/tasks/T1.md, tasks/T2.md
-CODER: opus55 | none              EFFORT: high | medium
+CODER: in-house | none
 PROGRESS: <path>                   (respawn only)
 NOTE: <developer text or Claude's correction>   (only when present)
 DONE WHEN: <from the task entry>
@@ -556,7 +554,7 @@ proportionality rule applies: no features, abstractions, options or tests beyond
 A one-time fetch is a fetch, not a downloader.
 
 The generation-start ceremony: when a generation closes and the next one opens, a
-memory-curator agent (Opus 5.5 at medium effort) runs before Claude drafts. It reads
+memory-curator agent (Opus 5.6 at medium effort) runs before Claude drafts. It reads
 every memory file, the cookbook and rules indexes, and `HOW_WE_WORK.md`. It demotes
 generation-specific state into archive files: memories into `memory/gen<N>.md`, cookbook
 entries into `cookbook/gen<N>/`, rules into `rules/gen<N>/`, and superseded standing decisions

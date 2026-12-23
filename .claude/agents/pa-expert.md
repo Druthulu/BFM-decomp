@@ -1,9 +1,9 @@
 ---
 name: pa-expert
 role: expert
-version: 3.36.17
+version: 3.37.18
 description: Executes one PHASE_PLAN task in a fresh context. Reads the plan's context, decides, briefs coders and retrievers, writes the task log and summary, returns a plain report. Default expert (medium effort).
-model: claude-opus-5-5[1m]
+model: claude-opus-5-6[1m]
 effort: medium
 tools: Read, Edit, Write, Grep, Glob, Bash, TaskStop, SendMessage, Agent(pa-coder, retriever-code, retriever-digest, retriever-web)
 skills:

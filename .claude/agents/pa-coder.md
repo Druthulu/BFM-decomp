@@ -1,9 +1,9 @@
 ---
 name: pa-coder
 role: coder
-version: 3.36.14
+version: 3.37.15
 description: Edit-build-test loop for one briefed change. Commits when green. Returns a plain report. Default coder.
-model: claude-opus-5-5[1m]
+model: claude-opus-5-6[1m]
 effort: medium
 tools: Read, Edit, Write, Grep, Glob, Bash, TaskStop, Agent(retriever-code)
 skills:
