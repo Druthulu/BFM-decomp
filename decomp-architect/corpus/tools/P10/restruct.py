@@ -12501,6 +12501,8 @@ def t_err_obj(err):
 T_MEMBER_REFUSED = {}         # T22.c12: {`S.mem: newtype *`: the DIFF object} member retypes refused this run (t_member_blame)
 T_SECOND_ROUNDS = 3           # T22.c12: t_second's localized rounds (a fleet DIFF on a new object adds it, then re-judges locally)
 T_SECOND_JOBS = 16            # T22.c50: t_second's parallel probes (t_worktrees trees, greedy_kept chunks); main() sets it from -j
+T_COMPOSE_LOCK = threading.Lock()   # T22.c61: one compose at a time across those probes: it writes RUN/type_tmp_<pid>/<fn>.c and swaps the
+                              # process-wide t_overlay (pass192 died on the shared file); only the compiles run in parallel
 
 
 def t_fleet(files):
@@ -12601,7 +12603,8 @@ def t_second(P, err, tag, write):
         wt = free.get()
         try:
             try:
-                files = compose(sub)
+                with T_COMPOSE_LOCK:
+                    files = compose(sub)
             except (SystemExit, Refuse):
                 return "TOOL-ERROR"
             r = judge_files(files, tg, objs=loc or None, root=wt)
@@ -14165,6 +14168,26 @@ def type_selftest(ok):
         ok("T T22.c12: t_second on a fleet unit: greedy probes on the DIFF objects only; the final fleet-judged; a new DIFF object joins, re-run",
            sec["files"] == {"x.h": "e2"} and sec["kept"] == [e1] and [c for c in calls if c[0] == "fleet"] == [("fleet", "e2")] * 2
            and ("loc", ["build/a.o"]) in calls and ("loc", ["build/a.o", "build/b.o"]) in calls and sec["compiles"] == 4, str(calls) + str(sec))
+        # T22.c61: the parallel probes compose one at a time (the temp body file and t_overlay are per process), judged in parallel
+        kp3 = (recs_for, judge_files, t_worktrees, JUDGE_STUB)
+        try:
+            live = [0, 0, 0]
+            def cmp_(sub, macro=True):
+                live[0] += 1
+                live[1], live[2] = max(live[1], live[0]), live[2] + 1
+                time.sleep(0.005)
+                live[0] -= 1
+                return {"x.h": "|".join(e[2] for e in sub)}
+            JUDGE_STUB = None
+            globals()["recs_for"] = lambda rel: [dict(obj="build/a.o")]
+            globals()["t_worktrees"] = lambda k: [f"wt{i}" for i in range(k)]
+            globals()["judge_files"] = lambda files, tg, objs=None, **k: dict(verdict="DIFFERS" if "e3" in files["x.h"] else "IDENTICAL", err="")
+            es3 = [(2 * i, 2 * i + 1, f"e{i}", dict(form="P")) for i in range(6)]
+            sec3 = t_second(dict(_sites=es3, _compose=cmp_, files={"x.h": ""}, tu="x.h", fn=None), "[build/a.o]", "stlock", False)
+        finally:
+            globals()["recs_for"], globals()["judge_files"], globals()["t_worktrees"], JUDGE_STUB = kp3
+        ok("T T22.c61: t_second's parallel probes never compose at the same time, the kept set as serial",
+           live[1] == 1 and live[2] > 6 and sec3["kept"] == [es3[3]], f"{live} {str(sec3)[:200]}")
         # T22.c14: batch-and-bisect of whole-tree units (a stub judge: DIFFERS when the stacked texts hold `bad`)
         mk = lambda n, f, t: dict(keys=[f"k{n}"], tag=f"u{n}", text={f: t}, files={f}, objs=set(range(T_HDR_RECS_CAP + 1)))
         UA, UB, UC, UD = mk("a", "a.h", "ok"), mk("b", "b.h", "ok"), mk("c", "c.h", "bad"), mk("d", "d.h", "ok")
