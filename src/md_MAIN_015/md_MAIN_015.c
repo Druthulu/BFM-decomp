@@ -267,7 +267,7 @@ void func_800CB494(Unkstruct_8011D030 *arg0) {
 
 void func_800CB4F0(void *arg0) {
     extern s32 func_801465E4(void);
-    extern void func_8001C810(s32 a0, s32 a1);
+    extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
     extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
     extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
     extern void func_80017DC4(void *a0, void *a1);
@@ -334,7 +334,7 @@ Lend:;
 
 
 void func_800CB6A4(void *arg0) {
-    extern s32 func_800CB6FC(s32 a0);
+    extern s32 func_800CB6FC(Unkstruct_8011D030 *param_1);
     extern s32 guess_FreeSmallObject(u8 *a0);
 
     (*(s32 *)((char *)arg0 + 0x1C))++;
@@ -351,7 +351,7 @@ extern signed char D_800CBB44[];
 extern void guess_AddPolyG4(void *a0, void *a1);
 
 /* $v0 at exit: slti $v0, $v0, 0x4 at md_MAIN_015:0x800CB808; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x114, md_MAIN_015 objdump */
-s32 func_800CB6FC(s32 param_1) {
+s32 func_800CB6FC(Unkstruct_8011D030 *param_1) {
     unsigned char buf[0x34];
     signed char *p;
     short i;
@@ -365,7 +365,7 @@ s32 func_800CB6FC(s32 param_1) {
     ((Src_80016C28 *)buf)->unk0.v0.v[3].vy = 0;
     ((Src_80016C28 *)buf)->unk0.v0.v[2].vy = 0;
     ((Src_80016C28 *)buf)->unk0.v0.v[0].vy = 0;
-    t = *(u8 *)(param_1 + 0x30);
+    t = param_1->unk30.b;
     buf[0x22] = 0;
     buf[0x21] = 0;
     buf[0x20] = 0;
@@ -429,7 +429,7 @@ void func_800CB88C(s32 param_1) {
 
 
 extern s32 guess_FreeSmallObject(u8 *a0);
-extern s32 func_800CB988(s32 param_1);
+extern s32 func_800CB988(Unkstruct_8011D030 *param_1);
 
 void func_800CB930(void *arg0) {
     s32 v;
@@ -450,7 +450,7 @@ extern signed char D_800CBB44[];
 extern void guess_AddPolyG4(void *a0, void *a1);
 
 /* $v0 at exit: slti $v0, $v0, 0x4 at md_MAIN_015:0x800CBA98; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x118, md_MAIN_015 objdump */
-s32 func_800CB988(s32 param_1) {
+s32 func_800CB988(Unkstruct_8011D030 *param_1) {
     unsigned char buf[0x34];
     signed char *p;
     short i;
@@ -464,7 +464,7 @@ s32 func_800CB988(s32 param_1) {
     ((Src_80016C28 *)buf)->unk0.v0.v[3].vz = 0;
     ((Src_80016C28 *)buf)->unk0.v0.v[2].vz = 0;
     ((Src_80016C28 *)buf)->unk0.v0.v[0].vz = 0;
-    t = *(u8 *)(param_1 + 0x30);
+    t = param_1->unk30.b;
     buf[0x22] = 0;
     buf[0x21] = 0;
     buf[0x20] = 0;

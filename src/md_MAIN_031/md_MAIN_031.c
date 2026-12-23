@@ -502,7 +502,7 @@ void func_800CBBB8(void *arg0) {
 
 void func_800CBC14(Unkstruct_80126B58 *arg0) {
     extern s32 func_80146578(void);
-    extern void func_8001CB00(s32, void *, s32, s32);
+    extern void func_8001CB00(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
     extern void func_80146DE8(s32 *, s32, s32, s32);
     extern void guess_NextStep(void *);
     extern void guess_FreeObjectAndSubObject_16(void);

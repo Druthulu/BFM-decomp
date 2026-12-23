@@ -76,7 +76,7 @@ void func_800CAF94(s32 arg0) {
     s16 rot[4];
     s16 mtx[16];
     Unkstruct_800B5BD8 *node;
-    s32 ent;
+    Unkstruct_80126B58 *ent;
     s32 v;
     s16 t;
     void *q;
@@ -86,7 +86,7 @@ void func_800CAF94(s32 arg0) {
         t = node->head.unk18.w.unk1A.u + 0xC0;
         node->head.unk18.w.unk1A.u = t;
         node->head.unk18.w.unk18.s = t;
-        ent = ((Unkstruct_8011D030 *)arg0)->unk34.val;
+        ent = ((Unkstruct_8011D030 *)arg0)->unk34.pl;
         sv[2] = 0x1000;
         sv[1] = 0x1000;
         sv[0] = 0x1000;
@@ -94,7 +94,7 @@ void func_800CAF94(s32 arg0) {
         sv[2] = 0;
         sv[0] = 0;
         sv[1] = -0x2C;
-        guess_RotTransSVWithMatrix(((Unkstruct_80126B58 *)ent)->unk20.val + 0x34, (s32)sv, (s32)sv);
+        guess_RotTransSVWithMatrix(ent->unk20.val + 0x34, (s32)sv, (s32)sv);
         q = rot;
         func_800D20C0((Pos800D20C0 *)sv, (SVECTOR_800 *)q, 5);
         q = sv;
@@ -143,7 +143,7 @@ void func_800CB0C8(s32 arg0) {
     s16   rot[4];
     s16   mtx[16];
     Unkstruct_800B5BD8 *node;
-    s32 ent;
+    Unkstruct_80126B58 *ent;
     Unkstruct_8011D030 *e;
     s16 i;
     s16 t;
@@ -154,7 +154,7 @@ void func_800CB0C8(s32 arg0) {
         t = node->head.unk18.w.unk1E.u + 0x100;
         node->head.unk18.w.unk1E.u = t;
         if (t < 0x1000) {
-            ent = ((Unkstruct_8011D030 *)arg0)->unk34.val;
+            ent = ((Unkstruct_8011D030 *)arg0)->unk34.pl;
             sv[2] = 0x1000;
             sv[1] = 0x1000;
             sv[0] = 0x1000;
@@ -162,7 +162,7 @@ void func_800CB0C8(s32 arg0) {
             sv[2] = 0;
             sv[0] = 0;
             sv[1] = -0x2C;
-            guess_RotTransSVWithMatrix(((Unkstruct_80126B58 *)ent)->unk20.val + 0x34, (s32)sv, (s32)sv);
+            guess_RotTransSVWithMatrix(ent->unk20.val + 0x34, (s32)sv, (s32)sv);
             q = rot;
             func_800D20C0((Pos800D20C0 *)sv, (SVECTOR_800 *)q, 5);
             q = sv;

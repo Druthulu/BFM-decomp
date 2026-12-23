@@ -3402,7 +3402,7 @@ void func_80039308(u8 **arg0, s16 arg1) {
     u8 *a1p;
     u8 *a0p;
     u8 *p;
-    u8 *q;
+    Unkstruct_80039308_3 *q;
     u8 *r;
     u8 *tb;
     s32 b2;
@@ -3523,7 +3523,7 @@ void func_80039308(u8 **arg0, s16 arg1) {
                         }
                         if (t7 >= 0) {
                             p = &D_800C6DD0[t7 * 0x60];
-                            q = p + 0x10;
+                            q = (Unkstruct_80039308_3 *)(p + 0x10);
                             p[0xD] = *t9;
                             if (p[0x5C] != 0 && ((Unkstruct_80037F3C *)p)->unk8 == b4 && p[0xC] == i &&
                                 *(s16 *)(((Unkstruct_80037F3C *)p)->unk50 + 0x1EC) == ((Unkstruct_80039C70 *)arg0)->unk1EC) {
@@ -3536,10 +3536,10 @@ void func_80039308(u8 **arg0, s16 arg1) {
                                 } else {
                                     x = ((Unkstruct_80039308_5 *)tbl)->unkC << 3;
                                 }
-                                ((Unkstruct_80039308_3 *)q)->unk1C = x;
-                                ((Unkstruct_80039308_3 *)q)->unk3A = ((Unkstruct_80039308_4 *)t9)->unk10;
-                                ((Unkstruct_80039308_3 *)q)->unk3C = ((Unkstruct_80039308_4 *)t9)->unk12;
-                                ((Unkstruct_80039308_3 *)q)->unk4 = 0x6009F;
+                                q->unk1C = x;
+                                q->unk3A = ((Unkstruct_80039308_4 *)t9)->unk10;
+                                q->unk3C = ((Unkstruct_80039308_4 *)t9)->unk12;
+                                q->unk4 = 0x6009F;
                             }
                             gx = s0[1];
                             gx -= 0x100;
@@ -3568,8 +3568,8 @@ void func_80039308(u8 **arg0, s16 arg1) {
                             } else {
                                 s17 = s18 = v * 0x2D41 >> 14;
                             }
-                            ((Unkstruct_80039308_3 *)q)->unk8 = (u32)((s16)s17 * ((Unkstruct_80039C70 *)arg0)->unk10) >> 14;
-                            ((Unkstruct_80039308_3 *)q)->unkA = (u32)((s16)s18 * ((Unkstruct_80039C70 *)arg0)->unk10) >> 14;
+                            q->unk8 = (u32)((s16)s17 * ((Unkstruct_80039C70 *)arg0)->unk10) >> 14;
+                            q->unkA = (u32)((s16)s18 * ((Unkstruct_80039C70 *)arg0)->unk10) >> 14;
                             pan = *(s16 *)(s0 + 2);
                             vol = b2 * 0x100;
                             if (pan >= 0x41) {
@@ -3585,11 +3585,11 @@ void func_80039308(u8 **arg0, s16 arg1) {
                             p[0x59] = t9[0xD];
                             vv = (u16)vol;
                             if (vv >= 0x5301) {
-                                ((Unkstruct_80039308_3 *)q)->unk14 = 0x3FFF;
+                                q->unk14 = 0x3FFF;
                             } else {
                                 prod = D_8006AB30[vv >> 8];
                                 prod *= D_8006ABD8[(vv & 0xFE) / 2];
-                                ((Unkstruct_80039308_3 *)q)->unk14 = prod >> 15;
+                                q->unk14 = prod >> 15;
                             }
                             p[0x5D] = 1;
                             D_800A2B98 &= ~((PrimTag *)q)->w;
@@ -3912,7 +3912,7 @@ void func_8003A0E4(void *arg0, s16 arg1) {
     u8 *t2;
     u8 *t1;
     u8 *a2;
-    u8 *a1;
+    Unkstruct_80039308_3 *a1;
     s32 i;
     s32 pan;
     u32 vol;
@@ -3936,7 +3936,7 @@ void func_8003A0E4(void *arg0, s16 arg1) {
             }
             tmp = ((Unkstruct_80037F3C *)a2)->unk54 - 0x3C00;
             vol -= tmp;
-            a1 = a2 + 0x10;
+            a1 = (Unkstruct_80039308_3 *)(a2 + 0x10);
             if (vol >= 0x5301) {
                 ((Unkstruct_80037F3C *)a2)->attr.unk14 = 0x3FFF;
             } else {
@@ -3944,7 +3944,7 @@ void func_8003A0E4(void *arg0, s16 arg1) {
                 prod *= D_8006ABD8[(vol & 0xFE) / 2];
                 ((Unkstruct_80037F3C *)a2)->attr.unk14 = prod >> 15;
             }
-            *(u32 *)(a1 + 4) |= 0x10;
+            *(u32 *)((u8 *)a1 + 4) |= 0x10;
             a2[0x5D] = 1;
         }
     }

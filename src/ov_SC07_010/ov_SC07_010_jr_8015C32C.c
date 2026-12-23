@@ -372,7 +372,7 @@ extern void func_801442F8(int param_1);
 extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
 extern void func_80144364(int param_1);
-extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
+extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern void func_80144558(Unkstruct_801202A0 *param_1);
 extern void func_801446A4(int param_1);
@@ -384,7 +384,7 @@ extern s32 func_80144A04(Unkstruct_801202A0 *a0);
 extern void func_80144A2C(void *a0);
 extern void func_80144A68(Unkstruct_801202A0 *a0);
 extern void func_80144A90(void);
-extern void guess_InitModelObject(s32 a0, s32 a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_80144A98(Unkstruct_801202A0 *a0);
 extern int func_80144B14(Unkstruct_801202A0 *param_s0);
 extern void func_80144AEC(Unkstruct_801202A0 *a0);
@@ -2469,7 +2469,7 @@ extern void func_8015E40C(s32 a0);
 extern s32 func_80161B18(Unkstruct_80126B58 *a0);
 extern s32 func_80161B84(void *a0);
 extern s32 func_80161208(void *a0);
-extern void func_8015E5B0(u8*);
+extern void func_8015E5B0(Unkstruct_80126B58 *self);
 extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_80159BE4(s32 arg0);
 
@@ -4463,7 +4463,7 @@ s32 func_80163408(s32 param_1, s32 param_2, s32 param_3, s32 param_4) {
 
 
 extern void *memcpy(void *dst, const void *src, unsigned int n);
-extern void func_80163534(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 * a5);
+extern void func_80163534(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 * a5);
 
 void func_801634D8(s32 param_1, u16 param_2, u16 param_3, s32 param_4, u16 param_5)
 {
@@ -4700,7 +4700,7 @@ void func_80164744(s32 param_1)
 // @unstuck(P36): none — MATCH (relocation-masked); key was `if (iVar1 != 0) { big } else { func_80164930 }` (non-zero case first → beqz, not bnez)
 
 extern s32 func_8014659C(void);
-extern void func_8001C810(s32 a0, s32 a1);
+extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
 extern void func_80164A74(s32 *a0);
 extern void guess_NextStep(void *a0);
 extern void func_80164930(s32 a);
@@ -4914,7 +4914,7 @@ void func_80164EA4(void *a0) {
 
   /* stride 0x10 */
 
-extern void func_80165124(void *a0);
+extern void func_80165124(Ent_80164930_80164930 *a0);
 extern void guess_NextStep(void *a0);
 
 void func_80164EE0(int param_1)

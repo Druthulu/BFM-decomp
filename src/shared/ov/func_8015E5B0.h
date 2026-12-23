@@ -3,29 +3,29 @@
 extern s32 func_80133784(s32 a0, void *a1, s32 a2);
 extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern s32 guess_PostActorEvent(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4);
-void func_8015E5B0(u8 *self)
+void func_8015E5B0(Unkstruct_80126B58 *self)
 {
-    u8 *obj;
+    Unkstruct_801202A0 *obj;
     s16 src[4];
     s16 dst[4];
-    obj = *(u8 **)(self + 0x18C);
+    obj = ((u8 *)self->unk18C);
     if (obj == 0) {
         return;
     }
-    src[0] = *(u16 *)(self + 0x6);
-    src[1] = *(u16 *)(self + 0xA) - 0x14;
-    src[2] = *(u16 *)(self + 0xE);
-    dst[0] = *(u16 *)(obj + 0x6);
-    dst[1] = *(u16 *)(obj + 0xA);
-    dst[2] = *(u16 *)(obj + 0xE);
+    src[0] = self->unk4.i.hi.u;
+    src[1] = self->unk8.i.hi.u - 0x14;
+    src[2] = self->unkC.i.hi.u;
+    dst[0] = obj->unk4.i.hi.u;
+    dst[1] = obj->unk8.i.hi.u;
+    dst[2] = obj->unkC.i.hi.u;
     if (func_80133784(0, src, (s32)dst) != 0) {
-        *(u16 *)(obj + 0x6) = dst[0];
-        *(u16 *)(obj + 0xA) = dst[1];
-        *(u16 *)(obj + 0xE) = dst[2];
+        obj->unk4.i.hi.u = dst[0];
+        obj->unk8.i.hi.u = dst[1];
+        obj->unkC.i.hi.u = dst[2];
     }
-    guess_CopyVec3HighHalves((s32)(obj + 4), (s32 *)src);
+    guess_CopyVec3HighHalves((s32)((u8 *)obj + 4), (s32 *)src);
     src[3] = 0;
     guess_PostActorEvent((s32)obj, 0x1C, 0, src,
-                  *(s16 *)(*(u8 **)(self + 0x20) + 0x12));
-    *(s32 *)(self + 0x18C) = 0;
+                  *(s16 *)(*(u8 **)((u8 *)self + 0x20) + 0x12));
+    *(s32 *)((u8 *)self + 0x18C) = 0;
 }

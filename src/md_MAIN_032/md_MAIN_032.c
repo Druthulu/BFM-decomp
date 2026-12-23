@@ -99,30 +99,30 @@ void func_800CB054(void *arg0) {
 
 
 extern s32 func_8014659C(void);
-extern void func_8001C810(s32 a0, s32 a1);
+extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 extern void guess_NextStep(void *a0);
 extern void guess_FreeObjectAndSubObject_2(void);
 
 void func_800CB0B0(Unkstruct_80126B58 *arg0) {
     extern u16 D_800CC3C4;
-    s32 s0;
+    Unkstruct_8001C9D0 *s0;
     s32 s2;
     s32 flag;
-    s32 src;
+    Unkstruct_8001C9D0 *src;
 
     s2 = *(s32 *)((s32)arg0 + 0x4C);
     s0 = ((s32 (*)(void))func_8014659C)();
-    arg0->unk20.val = s0;
+    arg0->unk20.m = s0;
     if (s0 != 0) {
         func_8001C810(s0, (s32)&D_800CC3C4);
-        flag = *(s32 *)(s0 + 4);
+        flag = s0->head.unk4.s;
         flag |= 0x50000000;
-        *(s32 *)(s0 + 4) = flag;
+        s0->head.unk4.s = flag;
         guess_TransformPosByObjMatrix(s2, (s32)arg0 + 4);
-        src = ((Unkstruct_80126B58 *)s2)->unk20.val;
-        *(Blk16_956C *)(s0 + 0x34) = *(Blk16_956C *)(src + 0x34);
-        *(Blk16_956C *)(s0 + 0x44) = *(Blk16_956C *)(src + 0x44);
+        src = ((Unkstruct_80126B58 *)s2)->unk20.m;
+        *(Blk16_956C *)((u8 *)s0 + 0x34) = *(Blk16_956C *)((u8 *)src + 0x34);
+        *(Blk16_956C *)((u8 *)s0 + 0x44) = *(Blk16_956C *)((u8 *)src + 0x44);
         guess_NextStep(arg0);
     } else {
         ((void (*)(void *))guess_FreeObjectAndSubObject_2)(arg0);
@@ -139,7 +139,7 @@ void func_800CB188(Ent_80164930_80164930 *arg0) {
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     Unkstruct_80126B58 *s0;
     Unkstruct_8001C9D0 *s1;
-    s32 v0;
+    Unkstruct_8001C9D0 *v0;
     s32 v1;
 
     s0 = arg0->unk4C.p;
@@ -148,9 +148,9 @@ void func_800CB188(Ent_80164930_80164930 *arg0) {
     arg0->unk8.val = 0;
     arg0->unk4.val = 0;
     guess_TransformPosByObjMatrix(s0, (s32)arg0 + 4);
-    v0 = s0->unk20.val;
-    *(Blk16_956C *)((u8 *)s1 + 0x34) = *(Blk16_956C *)(v0 + 0x34);
-    *(Blk16_956C *)((u8 *)s1 + 0x44) = *(Blk16_956C *)(v0 + 0x44);
+    v0 = s0->unk20.m;
+    *(Blk16_956C *)((u8 *)s1 + 0x34) = *(Blk16_956C *)((u8 *)v0 + 0x34);
+    *(Blk16_956C *)((u8 *)s1 + 0x44) = *(Blk16_956C *)((u8 *)v0 + 0x44);
     v1 = s1->head.unk4.s & 0x7FFFFFFF;
     CAST_ALIAS(s32, (u8 *)s1, 4) = v1;
     if (guess_g_FrameCounter & 1) {

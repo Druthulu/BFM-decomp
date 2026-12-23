@@ -26,7 +26,10 @@ void func_80176734(s32 param_1)
     extern s32 func_80161A60(Unkstruct_80126B58 *a0);
     extern void func_801775E0(s32 param_1, s32 param_2);
 
-    s32 st, cach, flag, cur;
+    s32 st;
+    s32 cach;
+    Unkstruct_80078E78 *flag;
+    s32 cur;
     s16 chg;        /* s16: every `(s32)chg` is a sign extension that combine reduces to a copy ($v1) */
     s16 amp;        /* s16, and reused as block I's change flag (the target keeps both in $s0) */
     u16 tgt;
@@ -39,7 +42,7 @@ void func_80176734(s32 param_1)
     ix  = ((param_1 << 16) >> 14) + st;
     pv  = param_1;
     cach = st + 0x48;
-    flag = st + 0xE0;
+    flag = (Unkstruct_80078E78 *)(st + 0xE0);
     cur  = (s32)&(*(u8 *)guess_g_PlayerRecord);
 
     /* ---- block A: pulse byte ---- */
@@ -62,11 +65,11 @@ void func_80176734(s32 param_1)
     }
 
     /* ---- block B: 0x48 animation already running ---- */
-    if (*(u8 *)(flag + 0x48) != 0) {
+    if (flag->unk48 != 0) {
         p = *(s32 *)(((pv << 16) >> 14) + st + 0x28);
-        *(u8 *)(p + 0xD) = D_80182280[*(u8 *)(flag + 0x48)];
-        if (*(u8 *)(flag + 0x48) < 4) {
-            *(u8 *)(flag + 0x48) = *(u8 *)(flag + 0x48) + 1;
+        *(u8 *)(p + 0xD) = D_80182280[flag->unk48];
+        if (flag->unk48 < 4) {
+            flag->unk48 = flag->unk48 + 1;
         } else {
             u8 c = *(u8 *)(cach + 0x48);
             s32 arg;
@@ -82,36 +85,36 @@ void func_80176734(s32 param_1)
             }
             guess_AllocRenderWorkRecord(arg);
         Lskip:
-            if (*(u8 *)(flag + 0x48) == 5) {
-                if (*(u8 *)(cach + 0x48) == 0) *(u8 *)(flag + 0x48) = 0;
-                else *(u8 *)(flag + 0x48) = *(u8 *)(flag + 0x48) + 1;
-            } else if (*(u8 *)(flag + 0x48) == 10) {
-                *(u8 *)(flag + 0x48) = 0;
+            if (flag->unk48 == 5) {
+                if (*(u8 *)(cach + 0x48) == 0) flag->unk48 = 0;
+                else flag->unk48 = flag->unk48 + 1;
+            } else if (flag->unk48 == 10) {
+                flag->unk48 = 0;
             } else {
-                *(u8 *)(flag + 0x48) = *(u8 *)(flag + 0x48) + 1;
+                flag->unk48 = flag->unk48 + 1;
             }
         }
     /* ---- block C: 0x48 changed -> start the animation ---- */
     } else if (*(u8 *)(cach + 0x48) != *(u8 *)(cur + 0x48)) {
         u8 k;                                /* gives the `andi $v1,$v1,0xFF` index mask */
         if (*(u8 *)(cach + 0x48) == 0 && *(u8 *)(cur + 0x48) != 0)
-            *(u8 *)(flag + 0x48) = 5;
+            flag->unk48 = 5;
         else
-            *(u8 *)(flag + 0x48) = 0;
+            flag->unk48 = 0;
         *(u8 *)(cach + 0x48) = *(u8 *)(cur + 0x48);
         p = *(s32 *)(((pv << 16) >> 14) + st + 0x28);
-        k = *(u8 *)(flag + 0x48);
-        *(u8 *)(flag + 0x48) = k + 1;
+        k = flag->unk48;
+        flag->unk48 = k + 1;
         *(u8 *)(p + 0xD) = D_80182280[k];
     }
 
     /* ---- block D: field 0x2E (equality-first: the ne-arm must be out of line) ---- */
     if (*(s16 *)(cach + 0x2E) == *(s16 *)(cur + 0x2E)) {
-        if (*(s16 *)(flag + 0x2E) == 0) goto L9C0;
-        *(s16 *)(flag + 0x2E) = 0;
+        if (flag->unk2C.v2.unk2E == 0) goto L9C0;
+        flag->unk2C.v2.unk2E = 0;
     } else {
         *(s16 *)(cach + 0x2E) = *(s16 *)(cur + 0x2E);
-        *(s16 *)(flag + 0x2E) = 1;
+        flag->unk2C.v2.unk2E = 1;
     }
     {
         s32 pp = *(s32 *)(((pv << 16) >> 14) + st + 0x28);
@@ -169,7 +172,7 @@ L9C0:
     /* ---- block H: amp != 0 short-circuit ---- */
     {
         if (amp != 0) {
-            *(u8 *)(flag + 0x47) = 1;
+            flag->unk47 = 1;
             *(u8 *)(cach + 0x4B) = *(u8 *)(cur + 0x48) | 0xF0;
             *(u8 *)(cach + 0x47) = ((s32)D_80126D20 << 7) / amp;
             goto Ltail;
@@ -200,7 +203,7 @@ L9C0:
     /* ---- block J/K: slew cach[0x47] toward tgt when anything changed.  The inner test re-reads
        chg after the flag load (cse cannot see through the label), jump threading sends the outer
        `chg != 0` past it. ---- */
-    if (amp != 0 || chg != 0 || *(u8 *)(flag + 0x47) != 0) {
+    if (amp != 0 || chg != 0 || flag->unk47 != 0) {
         if (amp != 0 || chg != 0) {
             u32 c = *(u8 *)(cach + 0x47);
             s32 sv = (s16)tgt;
@@ -217,9 +220,9 @@ L9C0:
                     *(u8 *)(cach + 0x47) = tgt;
                 }
             }
-            *(u8 *)(flag + 0x47) = 1;
+            flag->unk47 = 1;
         } else {
-            *(u8 *)(flag + 0x47) = 0;
+            flag->unk47 = 0;
         }
     }
 Ltail:

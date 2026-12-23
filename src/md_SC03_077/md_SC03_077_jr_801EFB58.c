@@ -16,11 +16,11 @@ extern void func_801EF608(void);
 extern void func_801EF628(Dst *a0);
 extern void func_801EF664(Dst *a0);
 extern void func_801EF6A0(Unkstruct_80126B58 *a0);
-extern void func_80171A1C(void*);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 extern void func_80175414(s32 _arg0);
 extern void func_801EF6DC(void);
 extern s32 func_80171D78(u32, void *);
-extern void func_80171A1C(void *);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 extern void func_801EF704(u32 arg0);
 extern s32 func_80014C54(s32, s32, s32);
 extern void func_800D1724(void *);
@@ -256,7 +256,7 @@ void func_801EFF50(void) {
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *);
-extern void guess_InitModelObject(s32, s32);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *, s32);
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *, s32);
 extern void func_80178B18(s32, s32);

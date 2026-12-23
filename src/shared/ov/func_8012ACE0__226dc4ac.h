@@ -132,7 +132,7 @@ extern u8 *func_8012913C(s32 a0);
 extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
 extern s32 func_8001D074(s32 a, s32 b);
 extern u8 *func_801291C0(void);
-extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
+extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
 extern u8 * func_8012913C(s32 arg0);
 extern void guess_ZeroMemory(void *a0, s32 a1);
 extern u8 * func_801291C0(void);

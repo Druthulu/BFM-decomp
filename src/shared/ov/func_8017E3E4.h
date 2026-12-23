@@ -6,7 +6,7 @@ void func_8017E3E4(Unkstruct_801202A0 *a0) {
     extern s16 D_80115214;
     void *v1;
     Unkstruct_801202A0 *s2;
-    void *s1;
+    Unkstruct_800B5BD8 *s1;
     u16 arg;
     s16 v0_s16;
     u16 tmp;
@@ -16,7 +16,7 @@ void func_8017E3E4(Unkstruct_801202A0 *a0) {
 
     v1 = a0->blkDC.f.unkDC.p;
     s2 = a0->unkCC.a;
-    s1 = a0->unkD0.p;
+    s1 = a0->unkD0.s;
 
     if (*(u8 *)(v1 + 1) != 0) {
         if (*(s16 *)((u8 *)a0 + 0x108) == 0) {
@@ -26,9 +26,9 @@ void func_8017E3E4(Unkstruct_801202A0 *a0) {
         }
     }
 
-    tmp = *(u16 *)((s32)s1 + 0x1A) + 0x20;
-    *(u16 *)((s32)s1 + 0x1A) = tmp;
-    *(u16 *)((s32)s1 + 0x18) = tmp;
+    tmp = s1->head.unk18.w.unk1A.u + 0x20;
+    s1->head.unk18.w.unk1A.u = tmp;
+    s1->head.unk18.w.unk18.u = tmp;
 
     v0 = a0->unk1C.s - 1;
     a0->unk1C.s = v0;

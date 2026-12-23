@@ -427,8 +427,8 @@ void func_800CB848(int param_1)
 
 void func_800CB8A4(void *a0) {
     extern s32 func_80146578(void);
-    extern void func_8001CEC0(s32 a0, void *a1);
-    extern void func_8001CB00(s32 a0, void *a1, s32 a2, s32 a3);
+    extern void func_8001CEC0(Unkstruct_800B5BD8 *a0, s32 a1);
+    extern void func_8001CB00(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
     extern void func_800CBB50(Unkstruct_800B5BD8 *a0);
     extern u8 D_800CBECC[];
     extern u8 D_800CBF20[];
@@ -505,7 +505,7 @@ void func_800CBA2C(s32 *a0) {
 
 void func_800CBA60(void *a0) {
     extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-    extern void func_8001CB00(s32 a0, void *a1, s32 a2, s32 a3);
+    extern void func_8001CB00(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
     extern void func_800CBB50(Unkstruct_800B5BD8 *a0);
     extern void guess_SetWaitTimer_2(void *a0, s16 a1);
     extern void guess_NextStep(void *a0);

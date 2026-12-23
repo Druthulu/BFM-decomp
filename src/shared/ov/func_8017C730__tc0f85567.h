@@ -1,6 +1,6 @@
 /* func_8017C730 — shared body (overlay slot 0x80128158, h_text c0f85567). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8017C730(s32 arg0)
+void func_8017C730(Unkstruct_8017FA5C *arg0)
 {
 
     extern s32 func_800491EC(void);
@@ -41,7 +41,7 @@ void func_8017C730(s32 arg0)
     s32 cd;
 
     lim = func_800491EC();
-    func_800547D8(arg0 + 0x10, &mtx);
+    func_800547D8((u8 *)arg0 + 0x10, &mtx);
     func_80052E38(&mtx);
 
     org.vx = 0;
@@ -54,9 +54,9 @@ void func_8017C730(s32 arg0)
     hv.vy = hv.vy - 0x180;
 
     pkt.b = D_800A5E60;
-    part = *(Part **)(arg0 + 0xC);
-    nparts = *(s32 *)(*(s32 *)(arg0 + 8) + 8);
-    vtx = *(u8 **)(*(s32 *)(arg0 + 8) + 0x10);
+    part = ((Part *)arg0->unkC);
+    nparts = *(s32 *)(arg0->unk8 + 8);
+    vtx = *(u8 **)(arg0->unk8 + 0x10);
     ot = (u32)&D_800A6610[aD800B9A02 << 14];
 
     for (j = 0; j < nparts; j++, part++) {

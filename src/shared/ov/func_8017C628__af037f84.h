@@ -3,7 +3,7 @@
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_80147060(u8 *a0);
 extern void func_8017BEE8(void);
-extern void func_80171A04(s32*);
+extern void func_80171A04(Unkstruct_80126B58 *a0);
 void func_8017C628(u8 *a0) {
     guess_RequestSound(0x1B, 0);
     func_80147060(a0);

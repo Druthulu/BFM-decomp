@@ -16,7 +16,7 @@ void func_80176218(s32 param_1)
     extern u8 *D_80182998[];
     s32 st   = (s32)&guess_g_HudState;   /* $s3 */
     s32 cach = st + 0x48;          /* $s1 */
-    s32 flag = st + 0xE0;          /* $s2 */
+    Unkstruct_80078E78 *flag = (Unkstruct_80078E78 *)(st + 0xE0);          /* $s2 */
     s32 cur  = (s32)&(*(u8 *)guess_g_PlayerRecord);   /* $s5 */
     u8 buf[24];
     s32 ne;
@@ -40,7 +40,7 @@ void func_80176218(s32 param_1)
             else         nv = guess_g_HudShownHp - 1;
         }
         guess_g_HudShownHp = nv;
-        *(u16 *)(flag + 0x3C) = 1;
+        flag->hp_current.u = 1;
         *(u16 *)(cach + 0x3A) = *(u16 *)(cur + 0x3A);
         goto L328;
     }
@@ -59,7 +59,7 @@ L340:
     t = (sA != *(u16 *)(cach + 0x3E));
     if (*(u16 *)(cach + 0x40) == *(u16 *)(cur + 0x40)) {
         ne = t;
-        if (ne == 0 && *(u16 *)(flag + 0x40) == 0) goto L444;
+        if (ne == 0 && flag->bp_current.u == 0) goto L444;
     } else {
         s32 d = (s16)(*(u16 *)(cach + 0x40) - *(u16 *)(cur + 0x40));
         u16 nc;
@@ -71,15 +71,15 @@ L340:
             else         nc = *(u16 *)(cach + 0x40) - 1;
         }
         *(u16 *)(cach + 0x40) = nc;
-        *(u16 *)(flag + 0x40) = 1;
+        flag->bp_current.u = 1;
         *(u16 *)(cach + 0x3E) = *(u16 *)(cur + 0x3E);
         goto L3E8;
     }
     if (ne) {
         *(u16 *)(cach + 0x3E) = sA;
-        *(u16 *)(flag + 0x40) = 1;
+        flag->bp_current.u = 1;
     } else {
-        *(u16 *)(flag + 0x40) = 0;
+        flag->bp_current.u = 0;
     }
 L3E8:
     {
@@ -98,8 +98,8 @@ L444:
 
     /* ---- block 3: field 0x14 (s32) ---- */
     if (*(s32 *)(cach + 0x14) == *(s32 *)(cur + 0x14)) {
-        if (*(s32 *)(flag + 0x14) == 0) goto L4D0;
-        *(s32 *)(flag + 0x14) = 0;
+        if (flag->gold.s == 0) goto L4D0;
+        flag->gold.s = 0;
         goto L4A8;
     } else {
         s32 d = *(s32 *)(cur + 0x14) - *(s32 *)(cach + 0x14);
@@ -112,7 +112,7 @@ L444:
             else        nd = *(s32 *)(cach + 0x14) - 1;
         }
         *(s32 *)(cach + 0x14) = nd;
-        *(s32 *)(flag + 0x14) = 1;
+        flag->gold.s = 1;
     }
 L4A8:
     {
@@ -124,11 +124,11 @@ L4D0:
     /* ---- block 4: field 0x34 (u16) + 0x42 (u8) ---- */
     if (*(u16 *)(cur + 0x34) != *(u16 *)(cach + 0x34)) {
         *(u16 *)(cach + 0x34) = *(u16 *)(cur + 0x34);
-        *(u16 *)(flag + 0x34) = 1;
+        flag->dayCounter.u = 1;
         *(u8 *)(cach + 0x42) = *(u8 *)(cur + 0x42);
     } else {
-        if (*(u16 *)(flag + 0x34) == 0) goto L558;
-        *(u16 *)(flag + 0x34) = 0;
+        if (flag->dayCounter.u == 0) goto L558;
+        flag->dayCounter.u = 0;
     }
     {
         u16 e = 999;
@@ -143,10 +143,10 @@ L558:
     /* ---- block 5: field 0x1A (s16) ---- */
     if (*(s16 *)(cach + 0x1A) != *(s16 *)(cur + 0x1A)) {
         *(s16 *)(cach + 0x1A) = *(s16 *)(cur + 0x1A);
-        *(s16 *)(flag + 0x1A) = 1;
+        flag->unk18.v0.unk1A = 1;
     } else {
-        if (*(s16 *)(flag + 0x1A) == 0) goto L63C;
-        *(s16 *)(flag + 0x1A) = 0;
+        if (flag->unk18.v0.unk1A == 0) goto L63C;
+        flag->unk18.v0.unk1A = 0;
     }
     {
         u16 f = *(u16 *)(cach + 0x1A);
@@ -171,10 +171,10 @@ L63C:
     /* ---- block 6: field 0x4A (u8) ---- */
     if (*(u8 *)(cur + 0x4A) != *(u8 *)(cach + 0x4A)) {
         *(u8 *)(cach + 0x4A) = *(u8 *)(cur + 0x4A) & 0x7F;
-        *(u8 *)(flag + 0x4A) = 1;
+        flag->unk4A = 1;
     } else {
-        if (*(u8 *)(flag + 0x4A) == 0) return;
-        *(u8 *)(flag + 0x4A) = 0;
+        if (flag->unk4A == 0) return;
+        flag->unk4A = 0;
     }
     {
         s32 s0b = ((param_1 << 16) >> 14) + st;

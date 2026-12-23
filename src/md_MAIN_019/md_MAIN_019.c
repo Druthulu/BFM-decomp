@@ -471,7 +471,7 @@ void func_800CBD68(Unkstruct_80126B58 *a0) {
     extern s32 D_800CC830;
     extern s32 D_800CC834;
     extern s32 func_80146578(void);
-    extern void guess_InitObjectKind6(s32 a0, s32 a1);
+    extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
     extern void guess_BuildCircle12Points(void *a0, u16 a1);
     extern void func_800CBF80(void *a0);
     extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);

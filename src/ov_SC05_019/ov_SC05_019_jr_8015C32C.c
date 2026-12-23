@@ -1638,7 +1638,7 @@ extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1
 
 #include "../shared/ov/func_8015E22C.h"
 
-extern void func_8015E4B0(s32 a0);
+extern void func_8015E4B0(Unkstruct_80126B58 *param_1);
 #include "../shared/ov/func_8015E288.h"
 
 
@@ -1650,7 +1650,7 @@ extern void func_8015E40C(s32 a0);
 extern s32 func_80161B18(Unkstruct_80126B58 *a0);
 extern s32 func_80161B84(void *a0);
 extern s32 func_80161208(void *a0);
-extern void func_8015E5B0(u8*);
+extern void func_8015E5B0(Unkstruct_80126B58 *self);
 extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_80159BE4(s32 arg0);
 
@@ -2701,7 +2701,7 @@ extern void guess_ZeroMemory(void *a0, s32 a1);
 extern char D_8018E118[8];
 
 extern void *memcpy(void *dst, const void *src, unsigned int n);
-extern void func_80163534(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 * a5);
+extern void func_80163534(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 * a5);
 
 #include "../shared/ov/func_801634D8__644087e9.h"
 
@@ -2768,7 +2768,7 @@ extern void func_80162D28(s32 *a0);
 
 
 extern s32 func_8014659C(void);
-extern void func_8001C810(s32 a0, s32 a1);
+extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
 extern void func_80164A74(s32 *a0);
 extern void guess_NextStep(void *a0);
 extern void func_80164930(s32 a);
@@ -2859,7 +2859,7 @@ extern void (*D_80181E98[])(void);
   /* stride 0x10 */
 extern Blk16_956C D_8018E96C[];
 
-extern void func_80165124(void *a0);
+extern void func_80165124(Ent_80164930_80164930 *a0);
 extern void guess_NextStep(void *a0);
 
 #include "../shared/ov/func_80164EE0__b6346974.h"

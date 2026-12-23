@@ -84,10 +84,10 @@ extern u8 D_800D387C[];
 extern void guess_BuildCircle12Points(void *, u16);
 extern void *guess_AllocSpriteObject(void);
 extern s32 guess_FreeSmallObject(u8 *a0);
-extern void func_8001CC3C(s32, void *, s32, s32);
-extern void guess_InitObjectKind6(s32, void *);
+extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
+extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
 
-void func_800CAFE0(s32 param_1) {
+void func_800CAFE0(Unkstruct_8011D030 *param_1) {
     s32 pad[2];
     s32 node;
     s32 node2;
@@ -96,7 +96,7 @@ void func_800CAFE0(s32 param_1) {
     s32 sext;
     s32 save;
 
-    if (*(u32 *)(param_1 + 0x2C) & 0x8000) {
+    if (param_1->unk2C.val.u & 0x8000) {
         D_800CB861 = 0xA0;
         D_800CB860[0] = 0xA0;
         D_800CB862 = 0x70;
@@ -104,15 +104,15 @@ void func_800CAFE0(s32 param_1) {
         D_800CB865 = 0;
         D_800CB864 = 0;
         guess_BuildCircle12Points(D_800CB860, 0x1E);
-        *(u16 *)(param_1 + 0x12) = 0x1C0;
-        *(u16 *)(param_1 + 2) = 1;
+        param_1->unk10.i.hi.u = 0x1C0;
+        param_1->unk2.u = 1;
         return;
     }
-    hw = *(u32 *)(param_1 + 0x30);
+    hw = param_1->unk30.val.u;
     sh = hw >> 15;
     node = ((s32 (*)(void))guess_AllocSpriteObject)();
     if (node == 0) {
-        ((void (*)(s32))guess_FreeSmallObject)(param_1);
+        ((void (*)(void *))guess_FreeSmallObject)(param_1);
         return;
     }
     sext = (s32)(sh << 16);
@@ -123,22 +123,22 @@ void func_800CAFE0(s32 param_1) {
     ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk18.u = 0x2000;
     ((Unkstruct_800B5BD8 *)node)->head.unk24.b.unk27.u = (sext >> 17) + 0x19;
     ((Unkstruct_800B5BD8 *)node)->head.unk4.u |= 0xC0000000;
-    save = *(u16 *)(param_1 + 0x30);
-    *(s32 *)(param_1 + 0x20) = node;
-    *(u16 *)(param_1 + 2) = 2;
-    *(u32 *)(param_1 + 0x30) = save;
+    save = param_1->unk30.i.lo;
+    *(s32 *)((u8 *)param_1 + 0x20) = node;
+    param_1->unk2.u = 2;
+    param_1->unk30.val.u = save;
     node2 = ((s32 (*)(void))guess_AllocSpriteObject)();
     if (node2 == 0) {
-        ((void (*)(s32))guess_FreeSmallObject)(param_1);
+        ((void (*)(void *))guess_FreeSmallObject)(param_1);
         return;
     }
-    *(s32 *)(param_1 + 0x34) = node2;
+    param_1->unk34.val = node2;
     guess_InitObjectKind6(node2, D_800CB860);
     ((Unkstruct_800B5BD8 *)node2)->head.unk2C.u = 0xC001;
     ((Unkstruct_800B5BD8 *)node2)->head.unk4.u |= 0xD0000000;
-    ((Unkstruct_800B5BD8 *)node2)->head.unk8.w.unk8.u = *(u16 *)(param_1 + 6);
-    ((Unkstruct_800B5BD8 *)node2)->head.unk8.w.unkA.u = *(u16 *)(param_1 + 0xA);
-    ((Unkstruct_800B5BD8 *)node2)->head.unk8.w.unkC.u = *(u16 *)(param_1 + 0xE);
+    ((Unkstruct_800B5BD8 *)node2)->head.unk8.w.unk8.u = param_1->unk4.i.hi.u;
+    ((Unkstruct_800B5BD8 *)node2)->head.unk8.w.unkA.u = param_1->unk8.i.hi.u;
+    ((Unkstruct_800B5BD8 *)node2)->head.unk8.w.unkC.u = param_1->unkC.i.hi.u;
 }
 
 
@@ -239,7 +239,7 @@ void func_800CB328(void *a0) {
 
     Unkstruct_8011D030 *obj = a0;
     register Unkstruct_800B5BD8 *pf20 __asm__("$20");  // !FAKE: pin $20 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
-    void *pf34;
+    Unkstruct_800B5BD8 *pf34;
     Svec3 rot;
     Mtx32b m;
     u32 mask;
@@ -247,7 +247,7 @@ void func_800CB328(void *a0) {
     u16 t18;
 
     pf20 = (Unkstruct_800B5BD8 *)obj->unk20.s;
-    pf34 = obj->unk34.val;
+    pf34 = obj->unk34.s;
 
     if (D_80078EC1 == 3) {
         cnt = obj->unk2C.val.s - 4;
@@ -286,12 +286,12 @@ void func_800CB328(void *a0) {
             CAST_ALIAS(u16, (s32)obj, 0xA) = *(u16 *)&rot.y;
             obj->unkC.i.hi.u = *(u16 *)&rot.z;
 
-            ((Unkstruct_800B5BD8 *)pf34)->head.unk4.u &= mask;
-            ((Unkstruct_800B5BD8 *)pf34)->head.unk18.w.unk18.u = pf20->head.unk18.w.unk18.u;
-            ((Unkstruct_800B5BD8 *)pf34)->head.unk18.w.unk1A.u = pf20->head.unk18.w.unk1A.u;
-            ((Unkstruct_800B5BD8 *)pf34)->head.unk8.w.unk8.u = obj->unk4.i.hi.u;
-            ((Unkstruct_800B5BD8 *)pf34)->head.unk8.w.unkA.u = obj->unk8.i.hi.u;
-            ((Unkstruct_800B5BD8 *)pf34)->head.unk8.w.unkC.u = obj->unkC.i.hi.u;
+            pf34->head.unk4.u &= mask;
+            pf34->head.unk18.w.unk18.u = pf20->head.unk18.w.unk18.u;
+            pf34->head.unk18.w.unk1A.u = pf20->head.unk18.w.unk1A.u;
+            pf34->head.unk8.w.unk8.u = obj->unk4.i.hi.u;
+            pf34->head.unk8.w.unkA.u = obj->unk8.i.hi.u;
+            pf34->head.unk8.w.unkC.u = obj->unkC.i.hi.u;
             return;
         }
     }

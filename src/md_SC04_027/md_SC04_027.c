@@ -1503,7 +1503,7 @@ void func_801EA344(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_80171A1C(void*);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 extern void func_80175414(s32 _arg0);
 #define SHARED_FN func_801EA380
 #include "../shared/multi/cls_b9caea59f74f.h"
@@ -1512,7 +1512,7 @@ extern void func_80175414(s32 _arg0);
 
 const Blk8_md_SC03_076 D_801E7D80 = {0, -130, 176, 0};
 extern s32 func_80171D78(u32, void *);
-extern void func_80171A1C(void*);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 
 void func_801EA3A8(u32 arg0) {
     Blk8_md_SC03_076 buffer;
@@ -1528,7 +1528,7 @@ void func_801EA3A8(u32 arg0) {
 
 extern s32 func_80014C54(s32, s32, s32);
 extern void func_800D1724(void *);
-extern void func_80171A1C(void *);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 
 void func_801EA410(void *arg0) {
 
@@ -1554,7 +1554,7 @@ void func_801EA470(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_80171A1C(void*);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 #define SHARED_FN func_801EA4AC
 #include "../shared/multi/cls_88741b5adb4e.h"
 #undef SHARED_FN
@@ -1563,7 +1563,7 @@ extern void func_80171A1C(void*);
 
 const Blk8_md_SC03_076 D_801E7D88 = {-43, -130, -267, 0};
 extern s32 func_80171D78(u32, void *);
-extern void func_80171A1C(void*);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 
 void func_801EA4CC(u32 arg0) {
     Blk8_md_SC03_076 buffer;

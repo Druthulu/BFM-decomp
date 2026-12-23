@@ -4,25 +4,25 @@ extern s32 guess_FreeSmallObject(u8 *a0);
 extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern s32 D_80126B9C;
 void func_8016D778(s32 a0) {
-    s32 s0 = a0;
+    Unkstruct_8011D030 *s0 = a0;
     s32 p;
     s16 sp[6];
-    if (*(s16 *)(s0 + 0x28) == *(s16 *)(*(s32 *)(s0 + 0x30) + 0x36)) {
+    if (s0->unk24.w.unk28.s == *(s16 *)(s0->unk30.val.s + 0x36)) {
         if ((D_80126B9C & 0x20) != 0) {
             goto main;
         }
     }
-    ((void (*)(s32))guess_FreeSmallObject)(s0);
+    ((void (*)(void *))guess_FreeSmallObject)(s0);
     return;
 main:
-    p = *(s32 *)(s0 + 0x20);
+    p = *(s32 *)((u8 *)s0 + 0x20);
     *(u16 *)(p + 0x18) = *(u16 *)(p + 0x18) ^ 0x400;
     *(u16 *)(p + 0x1A) = *(u16 *)(p + 0x1A) ^ 0x200;
-    sp[0] = *(u16 *)(s0 + 0x12);
-    sp[1] = *(u16 *)(s0 + 0x16);
-    sp[2] = *(u16 *)(s0 + 0x1A);
+    sp[0] = s0->unk10.i.hi.u;
+    sp[1] = s0->unk14.i.hi.u;
+    sp[2] = s0->unk18.i.hi.u;
     func_800D20C0(&sp[0], &sp[4], 6);
-    *(u16 *)(s0 + 6) = sp[0];
-    *(u16 *)(s0 + 0xA) = sp[1];
-    *(u16 *)(s0 + 0xE) = sp[2];
+    s0->unk4.i.hi.u = sp[0];
+    s0->unk8.i.hi.u = sp[1];
+    s0->unkC.i.hi.u = sp[2];
 }

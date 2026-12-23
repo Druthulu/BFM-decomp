@@ -7,7 +7,7 @@ s16 idx;
 {
 
     extern u8 D_80182A5C[];
-    u8 *r;
+    Sp_80175DA8 *r;
     u16 c;
     u16 flag;
     u32 n;
@@ -36,9 +36,9 @@ s16 idx;
         }
         v <<= 4;
         i++;
-        *(s16 *)(r + 0xA) = flag | (*(s16 *)(r + 0xA) & ~0x100);
-        *(u8 *)(r + 0xC) = m * 8 + 8;
-        r += 0x14;
+        r->xy.p.y = flag | (*(s16 *)((u8 *)r + 0xA) & ~0x100);
+        r->uv.t.u0 = m * 8 + 8;
+        r += 1;
     } while (i < 3);
     *(u16 *)(p + 0xE) = c;
     p += 0x14;

@@ -1,6 +1,6 @@
 /* func_80176D94 — shared body (overlay slot 0x80128158, h_exact 9a53081e). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void *func_80177784(void *a0, s32 a1, s32 a2, s32 a3);
+extern void * func_80177784(Sp_80175DA8 *a0, s32 a1, s32 a2, s32 a3);
 extern u32 guess_IntToBcd(s32 a0, s32 a1);
 extern void * func_801777BC(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern u16 guess_g_HudShownHp; // Names ledger: config/names.tsv guess_g_HudShownHp

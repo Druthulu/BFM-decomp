@@ -134,7 +134,7 @@ extern u8 *func_8012913C(s32 a0);
 extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
 extern s32 func_8001D074(s32 a, s32 b);
 extern u8 *func_801291C0(void);
-extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
+extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
 extern u8 * func_8012913C(s32 arg0);
 extern void guess_ZeroMemory(void *a0, s32 a1);
 extern u8 * func_801291C0(void);
@@ -1423,7 +1423,7 @@ extern void (*D_8017F04C[])(void);
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObject(int, int);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 /* §37 asm-label aliases: D_8017EFEC is declared in this TU as `void (*[])(void)`
  * (func_80131EEC's dispatch table) — a conflicting type. The 20-byte-stride view
@@ -1441,7 +1441,7 @@ extern void guess_InitModelObject(int, int);
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObject(int, int);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern int D_8017EFF4;
 
 #include "../shared/ov/func_801320D8__6ed8414a.h"
@@ -1458,7 +1458,7 @@ extern int D_8017EFF4;
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObject(int, int);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern int D_8017F014;
 
 #include "../shared/ov/func_801321B0__6af661f5.h"
@@ -1470,7 +1470,7 @@ extern int D_8017F014;
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObject(int, int);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern int D_8017F024;
 
 #include "../shared/ov/func_8013221C__232d9d69.h"

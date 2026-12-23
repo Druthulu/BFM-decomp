@@ -71,7 +71,7 @@ INCLUDE_RODATA("asm/md_SC03_073/nonmatchings/md_SC03_073", D_801EF468);
 
 const Blk8 D_801EF46C = {0, -130, 176, 0};
 extern s32 func_80171D78(u32, void *);
-extern void func_80171A1C(void*);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 
 #define SHARED_FN func_801EF6D0
 #include "../shared/slot_801EF468/cls_a094f430e63a.h"
@@ -81,7 +81,7 @@ extern void func_80171A1C(void*);
 
 extern s32 func_80014C54(s32, s32, s32);
 extern void func_800D1724(void *);
-extern void func_80171A1C(void *);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 
 void func_801EF738(void *arg0) {
 
@@ -114,7 +114,7 @@ void func_801EF798(void *a0) {
 
 const Blk8 D_801EF474 = {32, -130, -267, 0};
 extern s32 func_80171D78(u32, void *);
-extern void func_80171A1C(void*);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 
 void func_801EF7F4(u32 arg0) {
     Blk8 buffer;
@@ -312,7 +312,7 @@ void func_801EFC94(Unkstruct_801202A0 *a0) {
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
-extern void guess_InitModelObject(s32 a0, s32 a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_80178B18(s32 a0, s32 a1);

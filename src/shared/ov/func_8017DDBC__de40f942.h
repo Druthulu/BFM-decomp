@@ -3,7 +3,7 @@
 extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
 extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern void func_8017D9C8(s32 a0);
-extern void func_80171A1C(u8*);
+extern void func_80171A1C(Unkstruct_80126B58 *a0);
 extern s16 D_80126B3C;
 void func_8017DDBC(s32 param_1)
 {

@@ -709,7 +709,7 @@ extern s32 rsin(s32 a0);
 void func_800CC024(s32 a0p) {
     extern BlockData D_800CC290[];
     s32 s2;
-    s32 s3;
+    Unkstruct_800B5BD8 *s3;
     s32 m;
     s32 ang;
     s32 r;
@@ -723,7 +723,7 @@ void func_800CC024(s32 a0p) {
     }
 
     s2 = obj->unk4C.val;
-    s3 = obj->unk20.val;
+    s3 = obj->unk20.s;
     if (s2 == 0) {
         return;
     }
@@ -746,6 +746,6 @@ void func_800CC024(s32 a0p) {
 
     obj->unk4.i.hi.u += d[0];
     obj->unk8.i.hi.u += d[1];
-    ((Unkstruct_800B5BD8 *)s3)->head.unk18.val = ((Unkstruct_8001C9D0 *)*(s32 *)(s2 + 0x20))->head.unk18.val;
+    s3->head.unk18.val = ((Unkstruct_8001C9D0 *)*(s32 *)(s2 + 0x20))->head.unk18.val;
 }
 

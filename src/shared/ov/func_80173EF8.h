@@ -17,7 +17,7 @@ extern void func_801741A8(s32 a0);
 extern s32  func_800D0EC4(void);
 extern void func_800D0F0C(s32, s32);
 extern void func_80145EE8(s32);
-extern void func_80171A1C(u8 *a0);
+extern void func_80171A1C(Unkstruct_80126B58 *a0);
 void func_80173EF8(void *param_1)
 {
     if ((*(u16 *)((s32)param_1 + 0xB8) & 0x8000) == 0) {

@@ -96,7 +96,7 @@ void func_800CAFC4(s32 a0) {
 void func_800CB038(Unkstruct_80126B58 *a0) {
     extern s32 D_800CBD74;
     extern s32 func_8014659C(void);
-    extern void guess_InitModelObject(s32 a0, s32 a1);
+    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
     extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
@@ -291,7 +291,7 @@ void func_800CB488(void *arg0) {
      /* 0x10, align 4 -> plain lw/sw copy */
 
 extern void *guess_AllocSpriteObject(void);
-extern void func_8001CC3C(s32 a0, void *a1, s32 a2, s32 a3);
+extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);

@@ -804,7 +804,7 @@ void func_800CC298(Ent_80164930_80164930 *a0) {
  * "Quad" block-copy idiom noted on the seed_ref twin ov_SC02_011:func_8017FB14). */
 
 extern s32 func_80146578(void);
-extern void guess_InitObjectKind6(void *a0, void *a1);
+extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
 extern void guess_BuildCircle12Points(void *a0, u16 a1);
 extern void guess_NextStep(void *a0);
 extern void guess_FreeObjectAndSubObject_19(void);   /* TU later defines this void(void) at line 78; call with an

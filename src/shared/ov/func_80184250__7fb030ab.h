@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 func_8001D074(s32 a0, s32 a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
-extern void guess_InitObjectKind6(int, void *);
+extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
 extern u8 D_8018EFF4;
 extern u8 D_8018EFF5;
 extern u8 D_8018EFF6;

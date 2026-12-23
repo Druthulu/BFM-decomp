@@ -120,7 +120,7 @@ extern void guess_FreeObjectAndSubObject_10(void);
 
 
 void func_800CB0B4(Unkstruct_80126B58 *param_1) {
-    extern void guess_InitModelObject(s32 a0, s32 a1);
+    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     extern s32 D_800CC444;
 
     s32 iVar2 = *(s32 *)((u8 *)param_1 + 0x4c);
@@ -143,12 +143,12 @@ void func_800CB0B4(Unkstruct_80126B58 *param_1) {
         CAST_WIDTH(u16, (u8 *)param_1, 0x5C) = ((Unkstruct_80126B58 *)iVar2)->unk104;
         guess_TransformPosByObjMatrix(iVar2, (u8 *)param_1 + 4);
         {
-            s32 dstp;
-            s32 srcp;
-            dstp = param_1->unk20.val;
-            srcp = ((Unkstruct_80126B58 *)iVar2)->unk20.val;
-            *(Blk16_956C *)(dstp + 0x34) = *(Blk16_956C *)(srcp + 0x34);
-            *(Blk16_956C *)(dstp + 0x44) = *(Blk16_956C *)(srcp + 0x44);
+            Unkstruct_8001C9D0 *dstp;
+            Unkstruct_8001C9D0 *srcp;
+            dstp = param_1->unk20.m;
+            srcp = ((Unkstruct_80126B58 *)iVar2)->unk20.m;
+            *(Blk16_956C *)((u8 *)dstp + 0x34) = *(Blk16_956C *)((u8 *)srcp + 0x34);
+            *(Blk16_956C *)((u8 *)dstp + 0x44) = *(Blk16_956C *)((u8 *)srcp + 0x44);
         }
         func_80146DE8(param_1, 0, 0, 0xFFF00000);
         func_800CB4CC((void *)param_1);
@@ -398,7 +398,7 @@ void func_800CB804(Unkstruct_8011D030 *arg0) {
 
 
 extern void *guess_AllocSpriteObject(void);
-extern void func_8001CC3C(s32, s32, s32, s32);
+extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern s32 guess_FreeSmallObject(u8 *a0);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
@@ -556,7 +556,7 @@ void func_800CBC60(Unkstruct_8011D030 *arg0) {
 
 
 extern void *guess_AllocSpriteObject(void);
-extern void func_8001CC3C(s32 a0, s32 a1, s32 a2, s32 a3);
+extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
 extern s32 guess_FreeSmallObject(u8 *a0);

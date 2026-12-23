@@ -103,8 +103,8 @@ void func_800CB350(int param_1)
 
 
 extern s32 func_80146578(void);
-extern void func_8001CC3C(s32 a0, void *a1, s32 a2, s32 a3);
-extern void func_8001CB00(s32 a0, void *a1, s32 a2, s32 a3);
+extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
+extern void func_8001CB00(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 extern void func_8014964C(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_800CB620(Unkstruct_80126B58 *arg0);
@@ -401,10 +401,10 @@ void func_800CBA74(int param_1)
 void func_800CBAD0(Unkstruct_8011D030 *a0) {
     extern void func_800CB8A0(Unkstruct_8011D030 *a0);
 
-    s32 s;
+    Unkstruct_80126B58 *s;
     s32 v;
 
-    s = a0->unk34.val;
+    s = a0->unk34.pl;
     if (a0->unk2C.val.s & 0x8000) {
         goto L_inc;
     }
@@ -414,7 +414,7 @@ void func_800CBAD0(Unkstruct_8011D030 *a0) {
         a0->unk1C.s = 0;
         a0->unk2.u = 4;
     }
-    v = ((Unkstruct_80126B58 *)s)->unk20.val;
+    v = s->unk20.val;
     *(Blk16_956C *)((u8 *)a0 + 0x38) = *(Blk16_956C *)(v + 0x34);
     *(Blk16_956C *)((u8 *)a0 + 0x48) = *(Blk16_956C *)(v + 0x44);
     func_800CB8A0(a0);
@@ -427,25 +427,25 @@ L_inc:
 
 void func_800CBBA0(Unkstruct_8011D030 *a0) {
     extern void func_800CB8A0(Unkstruct_8011D030 *a0);
-    s32 a1;
+    Unkstruct_80126B58 *a1;
     s32 n;
     s32 m;
     s32 v0;
-    a1 = a0->unk34.val;
+    a1 = a0->unk34.pl;
     if ((a0->unk1C.s)++ < 10) {
         a0->unk24.w.unk28.u += 0x120;
     } else {
         n = a0->unk2.u;
         n += 1;
-        a0->unk10.i.hi.u = (s16)((Unkstruct_80126B58 *)a1)->unk10.i.hi >> 1;
-        m = ((Unkstruct_80126B58 *)a1)->unk18.i.hi;
+        a0->unk10.i.hi.u = (s16)a1->unk10.i.hi >> 1;
+        m = a1->unk18.i.hi;
         a0->unk30.val.s = 0x20;
         a0->unk1C.s = -0xC0;
         a0->unk24.w.unk2A.u = 0x500;
         a0->unk2.u = n;
         a0->unk18.i.hi.u = (s16)m >> 1;
     }
-    v0 = ((Unkstruct_80126B58 *)a1)->unk20.val;
+    v0 = a1->unk20.val;
     *(Blk16_956C *)((s32)a0 + 0x38) = *(Blk16_956C *)(v0 + 0x34);
     *(Blk16_956C *)((s32)a0 + 0x48) = *(Blk16_956C *)(v0 + 0x44);
     func_800CB8A0((s32)a0);
@@ -508,12 +508,12 @@ extern void func_800CB8A0(Unkstruct_8011D030 *a0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 void func_800CBDD0(Unkstruct_8011D030 *a0) {
-    s32 s1;
+    Unkstruct_80126B58 *s1;
     s32 v0;
     s32 var1C;
 
-    s1 = a0->unk34.val;
-    v0 = ((Unkstruct_80126B58 *)s1)->unk20.val;
+    s1 = a0->unk34.pl;
+    v0 = s1->unk20.val;
     *(Blk16_956C *)((u8 *)a0 + 0x38) = *(Blk16_956C *)(v0 + 0x34);
     *(Blk16_956C *)((u8 *)a0 + 0x48) = *(Blk16_956C *)(v0 + 0x44);
     func_800CB8A0(a0);

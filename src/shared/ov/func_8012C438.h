@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void *func_8001CFDC(s32 a, s32 b);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void func_8001C810(s32 a0, s32 a1);
+extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
 extern u8 D_80078EAE;
 s32 func_8012C438(Unkstruct_801202A0 *a0, s32 a1) {
     s32 v;

@@ -51,7 +51,7 @@ void func_800CCBE4(s32 param_1) {
 
 extern u8 D_800CEBEC;
 extern s32 func_8014659C(void);
-extern void func_8001C810(s32, void *);
+extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
 extern void func_800CCF58(arg0, arg1);
 extern void func_800CCE88(Ent_80164930_80164930 *param_1);
 extern void guess_NextStep(void *);
@@ -266,7 +266,7 @@ void func_800CD198(Unkstruct_80126B58 *a0) {
 
 
 extern s32 func_80146578(void);
-extern void func_8001CC3C(s32, void *, s32, s32);
+extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *, HiLo32 *);
 extern void func_800CD5EC(Unkstruct_80126B58 *a0);
 extern void func_800CD834(Unkstruct_80126B58 *a0);
@@ -669,14 +669,14 @@ void func_800CDBA8(Unkstruct_8011D030 *param_1) {
     s16 s4;
     s32 s0;
     Unkstruct_8011D030 *a0;
-    s32 v1;
+    Unkstruct_80126B58 *v1;
 
-    v1 = param_1->unk34.val;
+    v1 = param_1->unk34.pl;
     if (param_1->unk2C.val.s == 0) {
         s4 = 0;
-        sp20[0] = ((Unkstruct_80126B58 *)v1)->unk4.i.hi.u;
-        sp20[1] = ((Unkstruct_80126B58 *)v1)->unk8.i.hi.u - 0x28;
-        sp20[2] = ((Unkstruct_80126B58 *)v1)->unkC.i.hi.u;
+        sp20[0] = v1->unk4.i.hi.u;
+        sp20[1] = v1->unk8.i.hi.u - 0x28;
+        sp20[2] = v1->unkC.i.hi.u;
         do {
             s0 = rand();
             sp28[0] = ((s0 & 0x7F) << 3) - 0x40;

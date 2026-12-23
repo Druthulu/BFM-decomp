@@ -197,7 +197,7 @@ void func_800CCF50(Unkstruct_80126B58 *a0) {
     extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
     extern void func_800CD1F4(Unkstruct_80126B58 *a0, void *a1);
-    extern s32 func_800CD258(void *a0, void *a1);
+    extern s32 func_800CD258(void *a0, Poly12Obj *a1);
     extern void func_800CD27C(Unkstruct_80126B58 *a0);
     extern void guess_NextStep(void *);
     extern void guess_FreeObjectAndSubObject_23(void);
@@ -236,7 +236,7 @@ void func_800CCF50(Unkstruct_80126B58 *a0) {
 }
 
 
-s32 func_800CD258(void *a0, void *a1);
+s32 func_800CD258(void *a0, Poly12Obj *a1);
 void func_800CD27C(Unkstruct_80126B58 *a0);
 void func_800CD31C(s32 arg0);
 
@@ -249,7 +249,7 @@ void func_800CD054(Unkstruct_80126B58 *a0) {
     extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
     extern void guess_NextStep(void *a0);
     extern u8 D_800CD704[];
-    u8 *dp;
+    Poly12Obj *dp;
     RenderHead *s1;
     s32 w;
     s32 v0;
@@ -284,7 +284,7 @@ void func_800CD054(Unkstruct_80126B58 *a0) {
     if (s1->unk18.w.unk1C.s == 0x1000) {
         s1->unk18.w.unk1C.u = 0;
         a0->unk60.u = 0;
-        *(struct packed_word *)(dp + 4) = *(struct packed_word *)(dp + 0xC);
+        *(struct packed_word *)((u8 *)dp + 4) = *(struct packed_word *)((u8 *)dp + 0xC);
     }
     v0 = guess_TickWaitTimer_2((s32)a0);
     if (v0 != 0) {
@@ -324,15 +324,15 @@ void func_800CD1F4(Unkstruct_80126B58 *a0, void *a1) {
 }
 
 
-s32 func_800CD258(void *a0, void *a1) {
+s32 func_800CD258(void *a0, Poly12Obj *a1) {
     s32 v;
-    *(u8 *)((s32)a1 + 8) = 0;
-    *(u8 *)((s32)a1 + 9) = 0;
-    *(u8 *)((s32)a1 + 10) = 0;
+    a1->c2.r = 0;
+    a1->c2.g = 0;
+    a1->c2.b = 0;
     v = (CAST_SIGN(u32, (s32)a0, 0x1C)) << 3;
-    *(u8 *)((s32)a1 + 14) = 0;
-    *(u8 *)((s32)a1 + 12) = v;
-    *(u8 *)((s32)a1 + 13) = v;
+    a1->c3.b = 0;
+    a1->c3.r = v;
+    a1->c3.g = v;
     return v;
 }
 

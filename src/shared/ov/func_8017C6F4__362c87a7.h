@@ -1,6 +1,6 @@
 /* func_8017C6F4 — shared body (overlay slot 0x80128158, h_exact 362c87a7). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8017C6F4(s32 arg0)
+void func_8017C6F4(Unkstruct_8017FA5C *arg0)
 {
     extern s32 func_800491EC(void);
     extern void func_800547D8(s32, MTX_C6F4 *);
@@ -37,9 +37,9 @@ void func_8017C6F4(s32 arg0)
     s32 my, mny, mx, mn;
 
     func_800491EC();
-    func_800547D8(arg0 + 0x10, &mtx);
+    func_800547D8((u8 *)arg0 + 0x10, &mtx);
     func_80052E38(&mtx);
-    func_8017C014(D_8018F9C0, rect, *(s32 *)(arg0 + 0x60));
+    func_8017C014(D_8018F9C0, rect, arg0->unk60);
 
     pkt.b = D_800A5E60;
     ot = (u32)&D_800A6610[aD800B9A02 << 14];
@@ -53,7 +53,7 @@ void func_8017C6F4(s32 arg0)
     cy0 = (cy0 < 0) ? 0 : ((cy0 > 0x3F) ? 0x3F : cy0);
     cy1 = (cy1 < 0) ? 0 : ((cy1 > 0x3F) ? 0x3F : cy1);
 
-    rowptr = (Cell126 **)(*(s32 *)(arg0 + 0xC)) + (cy0 * 64 + cx0);
+    rowptr = (Cell126 **)(((s32)arg0->unkC)) + (cy0 * 64 + cx0);
 
     for (y = cy0; y < cy1; y++, rowptr += 0x40) {
         for (col = cx0, p = rowptr; col < cx1; col++, p++) {

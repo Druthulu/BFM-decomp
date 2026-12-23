@@ -78,7 +78,7 @@ void func_801EDBB4(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_80171A1C(void*);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 extern void func_80175414(s32 _arg0);
 #define SHARED_FN func_801EDBF0
 #include "../shared/multi/cls_b9caea59f74f.h"
@@ -94,7 +94,7 @@ INCLUDE_RODATA("asm/md_SC05_023/nonmatchings/md_SC05_023", D_801ED988);
 const Blk8_md_SC03_076 D_801ED98C = {0, -130, 176, 0};
 
 extern int func_80171D78(u32, void *);
-extern void func_80171A1C(void*);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 
 #define SHARED_FN func_801EDC18
 #include "../shared/slot_801ED988/cls_630164eaff26.h"
@@ -103,7 +103,7 @@ extern void func_80171A1C(void*);
 
 extern s32 func_80014C54(s32, s32, s32);
 extern void func_800D1724(void *);
-extern void func_80171A1C(void *);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 extern u8 D_801EE444[];
 
 void func_801EDC80(void *arg0) {
@@ -128,7 +128,7 @@ void func_801EDCE0(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_80171A1C(void*);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 #define SHARED_FN func_801EDD1C
 #include "../shared/multi/cls_88741b5adb4e.h"
 #undef SHARED_FN
@@ -136,7 +136,7 @@ extern void func_80171A1C(void*);
 
 const Blk8_md_SC03_076 D_801ED994 = {32, -130, -267, 0};
 extern s32 func_80171D78(u32, void *);
-extern void func_80171A1C(void*);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 
 #define SHARED_FN func_801EDD3C
 #include "../shared/slot_801ED988/cls_8ece44014e55.h"
@@ -353,7 +353,7 @@ void func_801EE21C(Unkstruct_801202A0 *a0) {
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
-extern void guess_InitModelObject(s32 a0, s32 a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_80178B18(s32 a0, s32 a1);

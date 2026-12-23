@@ -5,14 +5,14 @@ extern s32 guess_FreeSmallObject(u8 *a0);
 /* guess_FreeSmallObjectAndParts: zeroes the 0x38-byte records at a0 +0x10, +0x14, +0x18 (when set) and frees a0 with guess_FreeSmallObject
  * Confidence medium, xref chain: guess_ZeroMemory(+0x10/+0x14/+0x18, 0x38) when non-zero, then guess_FreeSmallObject(a0)
  * Names ledger: config/names.tsv guess_FreeSmallObjectAndParts */
-void guess_FreeSmallObjectAndParts(void *a0) {
-    if (*(s32*)((s32)a0 + 0x10) != 0) {
+void guess_FreeSmallObjectAndParts(Unkstruct_8011D030 *a0) {
+    if (a0->unk10.val != 0) {
         guess_ZeroMemory(*(void**)((s32)a0 + 0x10), 0x38);
     }
-    if (*(s32*)((s32)a0 + 0x14) != 0) {
+    if (a0->unk14.val != 0) {
         guess_ZeroMemory(*(void**)((s32)a0 + 0x14), 0x38);
     }
-    if (*(s32*)((s32)a0 + 0x18) != 0) {
+    if (a0->unk18.val != 0) {
         guess_ZeroMemory(*(void**)((s32)a0 + 0x18), 0x38);
     }
     ((void (*)(void *))guess_FreeSmallObject)(a0);

@@ -148,11 +148,11 @@ void func_800CB164(void *a0) {
     extern s32 guess_FreeSmallObject(u8 *a0);
     extern void func_800CAF90(Unkstruct_8011D030 *a0);
 
-    s32 src;
+    Unkstruct_80126B58 *src;
     s32 obj;
     s32 cnt;
 
-    src = ((Unkstruct_8011D030 *)a0)->unk34.val;
+    src = ((Unkstruct_8011D030 *)a0)->unk34.pl;
     if (*(u8 *)&D_80078EC1 == 5) {
         if ((((Unkstruct_8011D030 *)a0)->unk2C.val.u & 0x8000) == 0) {
             cnt = ((Unkstruct_8011D030 *)a0)->unk1C.s;
@@ -163,7 +163,7 @@ void func_800CB164(void *a0) {
                 ((Unkstruct_8011D030 *)a0)->unk1C.s = 0;
                 ((Unkstruct_8011D030 *)a0)->unk2.u = 4;
             }
-            obj = ((Unkstruct_80126B58 *)src)->unk20.val;
+            obj = src->unk20.val;
             *(Blk16_956C *)((s32)a0 + 0x38) = *(Blk16_956C *)(obj + 0x34);
             *(Blk16_956C *)((s32)a0 + 0x48) = *(Blk16_956C *)(obj + 0x44);
             func_800CAF90(a0);
@@ -180,26 +180,26 @@ void func_800CB254(void *a0) {
     extern u8 D_80078EC1;
     extern s32 guess_FreeSmallObject(u8 *a0);
     extern void func_800CAF90(Unkstruct_8011D030 *a0);
-    s32 a1;
+    Unkstruct_80126B58 *a1;
     s32 n;
     s32 m;
     s32 v0;
-    a1 = ((Unkstruct_8011D030 *)a0)->unk34.val;
+    a1 = ((Unkstruct_8011D030 *)a0)->unk34.pl;
     if (D_80078EC1 == 5) {
         if ((((Unkstruct_8011D030 *)a0)->unk1C.s)++ < 10) {
             ((Unkstruct_8011D030 *)a0)->unk24.w.unk28.u += 0x120;
         } else {
             n = ((Unkstruct_8011D030 *)a0)->unk2.u;
             n += 1;
-            ((Unkstruct_8011D030 *)a0)->unk10.i.hi.u = (s16)((Unkstruct_80126B58 *)a1)->unk10.i.hi >> 1;
-            m = ((Unkstruct_80126B58 *)a1)->unk18.i.hi;
+            ((Unkstruct_8011D030 *)a0)->unk10.i.hi.u = (s16)a1->unk10.i.hi >> 1;
+            m = a1->unk18.i.hi;
             ((Unkstruct_8011D030 *)a0)->unk30.val.s = 0x20;
             ((Unkstruct_8011D030 *)a0)->unk1C.s = -0xC0;
             ((Unkstruct_8011D030 *)a0)->unk24.w.unk2A.u = 0x500;
             ((Unkstruct_8011D030 *)a0)->unk2.u = n;
             ((Unkstruct_8011D030 *)a0)->unk18.i.hi.u = (s16)m >> 1;
         }
-        v0 = ((Unkstruct_80126B58 *)a1)->unk20.val;
+        v0 = a1->unk20.val;
         *(Blk16_956C *)((s32)a0 + 0x38) = *(Blk16_956C *)(v0 + 0x34);
         *(Blk16_956C *)((s32)a0 + 0x48) = *(Blk16_956C *)(v0 + 0x44);
         func_800CAF90(a0);
@@ -276,11 +276,11 @@ extern s32 guess_FreeSmallObject(u8 *a0);
 extern u8 D_80078EC1;
 
 void func_800CB4D8(void *a0) {
-    s32 s1;
+    Unkstruct_80126B58 *s1;
     s32 src;
 
-    s1 = ((Unkstruct_8011D030 *)a0)->unk34.val;
-    src = ((Unkstruct_80126B58 *)s1)->unk20.val;
+    s1 = ((Unkstruct_8011D030 *)a0)->unk34.pl;
+    src = s1->unk20.val;
     *(Blk16_956C *)((s32)a0 + 0x38) = *(Blk16_956C *)(src + 0x34);
     *(Blk16_956C *)((s32)a0 + 0x48) = *(Blk16_956C *)(src + 0x44);
     func_800CAF90(a0);

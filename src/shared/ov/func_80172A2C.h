@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_80147060(u8 *a0);
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
-extern void func_80171A1C(u8 *a0);
+extern void func_80171A1C(Unkstruct_80126B58 *a0);
 extern void func_80172A8C(void *a0);
 extern SVECTOR D_80126B30;
 void func_80172A2C(int param_1)

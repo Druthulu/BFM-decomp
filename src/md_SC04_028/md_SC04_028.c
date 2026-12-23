@@ -84,7 +84,7 @@ void func_801E7D50(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_80171A1C(void*);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 extern void func_80175414(s32 _arg0);
 #define SHARED_FN func_801E7D8C
 #include "../shared/multi/cls_b9caea59f74f.h"
@@ -95,7 +95,7 @@ INCLUDE_RODATA("asm/md_SC04_028/nonmatchings/md_SC04_028", D_801E7B28);
 
 const Blk8_md_SC03_076 D_801E7B2C = {0, -130, 176, 0};
 extern s32 func_80171D78(u32, void *);
-extern void func_80171A1C(void*);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 
 #define SHARED_FN func_801E7DB4
 #include "../shared/slot_801E7B28/cls_db39c5710d91.h"
@@ -105,7 +105,7 @@ extern void func_80171A1C(void*);
 
 extern s32 func_80014C54(s32, s32, s32);
 extern void func_800D1724(void *);
-extern void func_80171A1C(void *);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 
 void func_801E7E1C(void *arg0) {
 
@@ -131,7 +131,7 @@ void func_801E7E7C(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_80171A1C(void*);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 #define SHARED_FN func_801E7EB8
 #include "../shared/multi/cls_88741b5adb4e.h"
 #undef SHARED_FN
@@ -140,7 +140,7 @@ extern void func_80171A1C(void*);
 
 const Blk8_md_SC03_076 D_801E7B34 = {-43, -130, -267, 0};
 extern s32 func_80171D78(u32, void *);
-extern void func_80171A1C(void*);
+extern void func_80171A1C(Unkstruct_80126B58 *);
 
 #define SHARED_FN func_801E7ED8
 #include "../shared/slot_801E7B28/cls_8843d2e74e11.h"

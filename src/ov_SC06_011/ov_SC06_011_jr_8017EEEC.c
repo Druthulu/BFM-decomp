@@ -2,7 +2,7 @@
 
 
 
-extern void guess_InitModelObject(s32 a0, s32 a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_8017F364(void);
 
 void func_8017EEEC(void *a0) {

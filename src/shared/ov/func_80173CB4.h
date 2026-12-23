@@ -7,7 +7,7 @@ extern void func_801553A8(Unkstruct_80126B58 *a0);
 extern void func_8016BADC(void *a0, s32 a1, s32 a2);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern s32 guess_OpenTextWindow(s32 a0);
-extern void func_80171A1C(u8 *a0);
+extern void func_80171A1C(Unkstruct_80126B58 *a0);
 extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern SVECTOR D_80126B38;
 extern u8 D_800D5DA8;

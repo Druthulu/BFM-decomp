@@ -19,7 +19,7 @@ void func_80175DA8(param_1)
     extern u8  D_800D45D4;
 
     u8 *base = &guess_g_HudPlayerRecord;
-    u8 *s = base - 0x48;
+    Unkstruct_8011F7A8 *s = (Unkstruct_8011F7A8 *)(base - 0x48);
     u16 *src = D_80182184;
     Sp_80175DA8 *p;
     s16 i;
@@ -29,21 +29,21 @@ void func_80175DA8(param_1)
     u16 v;
 
     p = (Sp_80175DA8 *)(guess_g_PacketBufferBase[(s16)param_1].vx + guess_g_PacketBufferUsed[(s16)param_1].vx * 4);
-    *(Sp_80175DA8 **)(s + (s16)param_1 * 4 + 0x28) = p;
+    *(Sp_80175DA8 **)((u8 *)s + (s16)param_1 * 4 + 0x28) = p;
     i = 0;
     do {
         p->tag = ((u32)(p - 1) & 0xFFFFFF) | 0x4000000;
         p->code.w = *(u32 *)src;
         src += 2;
         if (i < 2) {
-            p->xy.p.x = *src++ + *(u16 *)(s + 0xC);
-            p->xy.p.y = *src++ + *(u16 *)(s + 0xE);
+            p->xy.p.x = *src++ + s->unkC;
+            p->xy.p.y = *src++ + s->unkE;
         } else if (i == 2) {
-            p->xy.p.x = *src++ + *(u16 *)(s + 0x10);
-            p->xy.p.y = *src++ + *(u16 *)(s + 0x12);
+            p->xy.p.x = *src++ + s->unk10;
+            p->xy.p.y = *src++ + s->unk12;
         } else {
-            p->xy.p.x = *src++ + *(u16 *)(s + 0x14);
-            p->xy.p.y = *src++ + *(u16 *)(s + 0x16);
+            p->xy.p.x = *src++ + s->unk14;
+            p->xy.p.y = *src++ + s->unk16;
         }
         p->uv.w = *(u32 *)src;
         src += 2;
@@ -53,21 +53,21 @@ void func_80175DA8(param_1)
         i++;
     } while (i < 5);
 
-    *(u8 *)(s + 7) = guess_g_ActiveMenu;
+    s->unk7 = guess_g_ActiveMenu;
     p = (Sp_80175DA8 *)func_8017742C((u32 *)p,
-                                     (s16)(*(u16 *)(s + 0x10) - 0x98),
-                                     (s16)(*(u16 *)(s + 0x12) + 9));
+                                     (s16)(s->unk10 - 0x98),
+                                     (s16)(s->unk12 + 9));
     func_8005A600((s32)p, 0, 0, 0x16, 0);
     p->tag = ((u32)(p - 1) & 0xFFFFFF) | 0x2000000;
-    *(Sp_80175DA8 **)(s + (s16)param_1 * 4 + 0x30) = p;
+    *(Sp_80175DA8 **)((u8 *)s + (s16)param_1 * 4 + 0x30) = p;
     p++;
     {
         s32 acc = guess_g_PacketBufferUsed[(s16)param_1].vx;
         guess_g_PacketBufferUsed[(s16)param_1].vx =
-            acc + (((s32)p - *(s32 *)(s + (s16)param_1 * 4 + 0x28)) >> 2);
+            acc + (((s32)p - *(s32 *)((u8 *)s + (s16)param_1 * 4 + 0x28)) >> 2);
     }
 
-    p = *(Sp_80175DA8 **)(s + (s16)param_1 * 4 + 0x28);
+    p = *(Sp_80175DA8 **)((u8 *)s + (s16)param_1 * 4 + 0x28);
     if (base[0x48] != 0) {
         *((u8 *)p + 0xD) = 0;
     } else {
@@ -75,7 +75,7 @@ void func_80175DA8(param_1)
     }
 
     {
-        u8 *q1 = *(u8 **)(s + (s16)param_1 * 4 + 0x28);
+        u8 *q1 = *(u8 **)((u8 *)s + (s16)param_1 * 4 + 0x28);
         *(u16 *)(q1 + 0x22) = 0x6CD6;
         if (base[0x48] & 0x80) {
             *(u16 *)(q1 + 0x20) = D_801821E0;
@@ -94,7 +94,7 @@ void func_80175DA8(param_1)
     guess_AllocRenderWorkRecord(arg);
 
     {
-        u8 *q2 = *(u8 **)(s + (s16)param_1 * 4 + 0x28);
+        u8 *q2 = *(u8 **)((u8 *)s + (s16)param_1 * 4 + 0x28);
         t = (s32)(*(u16 *)(base + 0x2E) << 16);
         if (t != 0) {
             q2[0x49] = D_80182274[t >> 20];
@@ -104,7 +104,7 @@ void func_80175DA8(param_1)
     }
 
     {
-        u8 *q3 = *(u8 **)(s + (s16)param_1 * 4 + 0x28);
+        u8 *q3 = *(u8 **)((u8 *)s + (s16)param_1 * 4 + 0x28);
         v = *(u16 *)(base + 0x40);
         if (v < 100) {
             q3[0x5D] = D_80182260[v / 5];
