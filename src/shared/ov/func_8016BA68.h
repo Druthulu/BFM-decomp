@@ -1,7 +1,7 @@
 /* func_8016BA68 — shared body (overlay slot 0x80128158, h_exact 1e79f418). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
+extern Unkstruct_8011D030 *func_8014C050(void *a0, s32 a1);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 /* $v0 at exit: result of guess_SpawnSmallObject; no caller reads $v0 (census unused); void failed to compile: void value not ignored as it ought to be */
 s32 func_8016BA68(s32 arg0, s32 arg1) {

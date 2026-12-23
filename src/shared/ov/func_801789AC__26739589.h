@@ -1,6 +1,6 @@
 /* func_801789AC — shared body (overlay slot 0x80128158, h_exact 26739589). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 func_801789AC(s32 arg0)
+s32 func_801789AC(Unkstruct_801202A0 *arg0)
 {
     s32 ret;
 
@@ -35,7 +35,7 @@ s32 func_801789AC(s32 arg0)
         func_80178CBC(arg0, D_8018F500);
         break;
     case 4:
-        ret = ((s32 (*)(s32))D_8018F944)(arg0);
+        ret = ((s32 (*)(Unkstruct_801202A0 *))D_8018F944)(arg0);
         if (ret == 0) {
             break;
         }

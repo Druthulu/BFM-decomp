@@ -575,7 +575,7 @@ void func_801EE730(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
 
     extern s32 *func_801EFA40(Unkstruct_8017DD28 *out);
-    extern s32 func_801EE8E0(s32 ot, Unkstruct_8017C120 *s, s16 c);
+    extern s32 func_801EE8E0(u32 *ot, Unkstruct_8017C120 *s, s16 c);
     extern s32 func_8005A600(s32, s32, s32, s32, s32);
 
     s32 ot;
@@ -668,12 +668,12 @@ void func_801EE730(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
 
 
 extern s32 guess_SjisToGlyphCodes(u8 *, u8 *);
-extern u32 *func_800D2650(s32, u8 *, s16, s16, s32, s32);
-extern u8 *func_800D27DC(s32, s32, void *, s16, s32);
-extern u32 *func_800D29F8(s32, s32, void *, s16, s32);
+extern u32 *func_800D2650(u32 *, u8 *, s16, s16, s32, s32);
+extern u8 *func_800D27DC(s32, u8 *, void *, s16, s32);
+extern u32 *func_800D29F8(s32, u32 *, void *, s16, s32);
 extern s32 func_801EEBD0(s32, s16, s16, s16, s32 *);
 
-s32 func_801EE8E0(s32 ot, Unkstruct_8017C120 *s, s16 c) {
+s32 func_801EE8E0(u32 *ot, Unkstruct_8017C120 *s, s16 c) {
 
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern u8  D_801F1974[];
@@ -1589,7 +1589,7 @@ void func_801F04B4(s32 param_1) {
 
 /* MATRIX 0x20: short m[3][3] @0x00 (18B) + 2B pad, long t[3] @0x14  (PsyQ layout) */
 
-extern u16  guess_GetPadPressed(s32 *a0);
+extern u16  guess_GetPadPressed(Unkstruct_80126B58 *a0);
 extern s32  guess_EaseToward(s32 a0, s32 a1, s32 a2);
 extern s32  func_80012ABC(s32 a0, s32 a1, s32 a2);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);

@@ -6,7 +6,7 @@ extern s32 D_80078E94;
 extern u8 D_80062BF4[];
 extern s32 func_8016F1C4(void);
 extern void func_8014BC80(s32 a0, s32 a1);
-extern void func_8014AD30(s32 a0, u16 *a1, s32 a2, s32 a3);
+extern void func_8014AD30(void *a0, u16 *a1, s32 a2, s32 a3);
 extern void guess_StartPadVibration(void *a0);
 void func_8014B350(s32 a0) {
     s32 s0 = a0;

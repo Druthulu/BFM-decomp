@@ -1,7 +1,7 @@
 /* func_8015E22C — shared body (overlay slot 0x80128158, h_exact abafb4f2). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern s32 guess_SpawnSmallObjectAtOrigin(s32 a0, s32 a1, s32 a2, s32 a3);
+extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
 extern void guess_NextStep(void *a0);
 extern u8 D_800D4FF4[];
 void func_8015E22C(s32 a0) {

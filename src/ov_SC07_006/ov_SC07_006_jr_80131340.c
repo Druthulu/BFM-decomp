@@ -300,7 +300,7 @@ extern u8 D_80078EAE;
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
 extern s32 func_8012C438(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 func_8012C890(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
 extern s32 func_8012C51C(void *a0, s32 a1);
 extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_8012C724(s32 a0, s32 a1);

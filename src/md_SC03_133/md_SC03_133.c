@@ -167,7 +167,7 @@ void func_801E2AB8(Unkstruct_80126948 *a0) {
 
 /* MATRIX 0x20: short m[3][3] @0x00 (18B) + 2B pad, long t[3] @0x14  (PsyQ layout) */
 
-extern u16  guess_GetPadPressed(s32 *a0);
+extern u16  guess_GetPadPressed(Unkstruct_80126B58 *a0);
 extern s32  guess_EaseToward(s32 a0, s32 a1, s32 a2);
 extern s32  func_80012ABC(s32 a0, s32 a1, s32 a2);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
@@ -306,8 +306,8 @@ void func_801E2E04(Unkstruct_801202A0 *a0) {
 
 #include "common.h"
 
-extern s32 func_801789AC(s32 arg0);
-extern void func_80178CBC(s32 a0, s32 a1);
+extern s32 func_801789AC(Unkstruct_801202A0 *arg0);
+extern void func_80178CBC(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80174438(s32 a0);
 extern void func_80185B88(s32 a0);
 extern u8 *D_80126B10;
@@ -357,7 +357,7 @@ extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
 extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 func_80178B18(s32 a0, s32 a1);
+extern s32 func_80178B18(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_801E2FF4(Unkstruct_801202A0 *a0) {
     extern s32 D_801E904C;

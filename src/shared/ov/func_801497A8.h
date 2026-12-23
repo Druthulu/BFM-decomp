@@ -3,8 +3,8 @@
 extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern u8 D_80078EC1;
 extern s32 func_8014CB7C(void);
-extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
-extern u8 func_80165658(s32 a0, s32 a1);
+extern Ent_80164930_80164930 *func_8014C088(void *a0, s32 a1);
+extern u8 func_80165658(void *a0, s32 a1);
 s32 func_801497A8(Unkstruct_80126B58 *a0) {
     u8 *s1 = guess_g_PlayerRecord;
     /* Zero-byte RC-7 "second set": reg_n_sets(s1)==2 fails update_equiv_regs'

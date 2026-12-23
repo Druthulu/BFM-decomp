@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-extern void guess_AddVelocityToPos_4(s32 a0);
+extern void guess_AddVelocityToPos_4(void *a0);
 void func_801665B4(s32 *a0)
 {
     if (guess_StepPairSequence((void *)a0[8], (void *)(a0 + 9))) {

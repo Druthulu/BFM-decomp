@@ -336,7 +336,7 @@ extern u8 D_80078EAE;
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
 extern s32 func_8012C438(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 func_8012C890(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
 extern s32 func_8012C51C(void *a0, s32 a1);
 extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_8012C724(s32 a0, s32 a1);
@@ -659,7 +659,7 @@ extern int D_800A5E60;
 extern int func_80137D08(int arg0, int arg1, short arg2);
 extern void func_80137FD8(struct S8013A0A4 *a0, CVECTOR *a1, P_TAG *a2, s32 a3);
 extern void func_80138948(struct S8013A0A4 *a0);
-extern s16 func_80138DB8(s32 a0, u8 a1, s32 a2);
+extern s16 func_80138DB8(void *a0, u8 a1, s32 a2);
 extern void func_80138B88(struct S8013A0A4 *a0);
 extern void func_8013895C(s32 a0);
 extern s16 D_80127540[4];
@@ -735,7 +735,7 @@ extern void func_8013A860(void);
 extern s32 func_8013A8BC(void);
 extern void func_8013A9B4(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1);
 extern s32 func_8013A8FC(struct S8013A0A4 *arg0);
-extern void func_8013AD38(void *a0, s32 a1, void *a2, void *a3);
+extern void func_8013AD38(void *a0, s32 a1, void *a2, s8 *a3);
 extern void func_8013B204(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1);
 extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 extern void func_8013B274(s32 a0, s32 a1, void *a2);
@@ -743,14 +743,14 @@ extern s32 D_800A5E60;
 extern s32 func_8013AB54(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s16 D_800D45F4[];   /* src0 (flat: [2*i]=x, [2*i+1]=y) */
 extern u8  D_8018B2CC[];   /* sign table, alt (when a1 < 0xC00) */
-extern void func_8013AD38(void *flag, s32 a1, void *out2, void *out3);
+extern void func_8013AD38(void *flag, s32 a1, void *out2, s8 *out3);
 extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 extern s16 D_8018B344, D_8018B346, D_8018B348, D_8018B34A, D_8018B34C, D_8018B34E;
 extern u16 D_800D45F6;
 extern void func_8016EC0C(s32 a0, s32 a1);                /* match-first, arity 2 */
 extern s32 func_8012B4B8(s32 a0);                        /* match-first, arity 1 */
 extern void func_801670E4(s32 a0, s32 a1, s32 a2, s32 a3); /* derive-decl, arity 4 */
-extern void func_80169A4C(s32 a0, s32 a1);                /* match-first, arity 2 */
+extern void func_80169A4C(void *a0, void *a1);                /* match-first, arity 2 */
 extern void func_8016A8FC(s32 a0);                        /* match-first, arity 1 */
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);                /* match-first, arity 2 */
 extern s32 func_8015E1B8(s32 a0);                        /* match-first, arity 1 */

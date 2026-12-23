@@ -3,7 +3,7 @@
 extern s32 ratan2(s32 a0, s32 a1);
 extern s32 func_80012ABC(s32 a0, s32 a1, s32 a2);
 extern void func_801630C4(s32, s32, s32, s32);
-extern void guess_AddVelocityToPos_2(s32 *a0);
+extern void guess_AddVelocityToPos_2(void *a0);
 extern void func_80162D88(s32 *a0);
 void func_80164418(s32 s0) {
     s16 v[6];

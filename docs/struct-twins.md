@@ -23,9 +23,9 @@ cause: 2 names (14 B, all members placeholders) bound to 2 distinct objects, non
 
 ### 213dfec591b2
 names: Unkstruct_8017D174, Unkstruct_8017FA5C_2
-cause: 2 names (20 B, all members placeholders) bound to 11 distinct objects, none bound to two names: ov_MAIN_012/0x8013B83C:a0, ov_SC01_000/0x8013B83C:a0, ov_SC01_074/0x8017BE9C:arg0, ov_SC01_077/0x8013B83C:a0, ov_SC02_031/0x8017F5B4:arg1, ov_SC03_014/0x8017FA5C:arg1, ov_SC03_092/0x8017CE58:arg0, ov_SC03_102/0x8017CD9C:arg0 …; full list: tools/struct_twins.py --show 213dfec591b2
+cause: 2 names (20 B, all members placeholders) bound to 10 distinct objects, none bound to two names: 0x8013B83C(arg0), 0x8013BD74(arg1), ov_SC01_074/0x8017BE9C:arg0, ov_SC02_031/0x8017F5B4:arg1, ov_SC03_014/0x8017FA5C:arg1, ov_SC03_092/0x8017CE58:arg0, ov_SC03_102/0x8017CD9C:arg0, ov_SC03_112/0x8017D174:arg1 …; full list: tools/struct_twins.py --show 213dfec591b2
 - `Unkstruct_8017D174`: 1 obj — ov_SC03_112/0x8017D174:arg1
-- `Unkstruct_8017FA5C_2`: 10 obj — ov_MAIN_012/0x8013B83C:a0, ov_SC01_000/0x8013B83C:a0, ov_SC01_074/0x8017BE9C:arg0, ov_SC01_077/0x8013B83C:a0, ov_SC02_031/0x8017F5B4:arg1, ov_SC03_014/0x8017FA5C:arg1, ov_SC03_092/0x8017CE58:arg0, ov_SC03_102/0x8017CD9C:arg0 (+2)
+- `Unkstruct_8017FA5C_2`: 9 obj — 0x8013B83C(arg0), 0x8013BD74(arg1), ov_SC01_074/0x8017BE9C:arg0, ov_SC02_031/0x8017F5B4:arg1, ov_SC03_014/0x8017FA5C:arg1, ov_SC03_092/0x8017CE58:arg0, ov_SC03_102/0x8017CD9C:arg0, ov_SC04_015/0x8017C730:arg0 (+1)
 
 ### 6f7590386ac7
 names: Unkstruct_8001FC08, Unkstruct_8018893C

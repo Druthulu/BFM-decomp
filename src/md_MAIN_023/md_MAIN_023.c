@@ -23,7 +23,7 @@ extern void func_800CAEC0(u8 *a0);
 #include "../shared/slot_800CAE08/func_800CAE78__a79b87ee.h"
 
 
-extern void func_801655E4(s32 a0);
+extern void func_801655E4(void *a0);
 
 void func_800CAEC0(u8 *a0) {
     u8 *s0;
@@ -35,7 +35,7 @@ void func_800CAEC0(u8 *a0) {
 
 
 extern void func_8014BB24(s32 a0, s32 a1, s32 a2);
-extern void func_801599A4(void *a0);
+extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
 void func_800CAEF8(void *a0) {
     func_8014BB24((s32)a0, 10, 1);

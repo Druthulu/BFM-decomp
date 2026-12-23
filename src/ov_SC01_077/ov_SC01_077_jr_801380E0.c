@@ -12,7 +12,7 @@
 extern void func_8016EC0C(s32 a0, s32 a1);                /* match-first, arity 2 */
 extern s32 func_8012B4B8(int param_1);                        /* match-first, arity 1 */
 extern void func_801670E4(s32 a0, s32 a1, s32 a2, s32 a3); /* derive-decl, arity 4 */
-extern void func_80169A4C(s32 a0, s32 a1);                /* match-first, arity 2 */
+extern void func_80169A4C(void *a0, void *a1);                /* match-first, arity 2 */
 extern void func_8016A8FC(s32 a0);                        /* match-first, arity 1 */
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);                /* match-first, arity 2 */
 extern s32 func_8015E1B8(s32 a0);                        /* match-first, arity 1 */
@@ -377,7 +377,7 @@ extern u8 D_80078EAE;
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
 extern s32 func_8012C438(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 func_8012C890(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
 extern s32 func_8012C51C(void *a0, s32 a1);
 extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
@@ -818,7 +818,7 @@ extern void func_80139BE0(int param_1);
 extern void func_80139C7C(struct S8013A0A4 *a0);
 extern s32 func_8013A8FC(struct S8013A0A4 *arg0);
 
-s32 func_80138C60(s32 arg0)
+s32 func_80138C60(struct S8013A0A4 *arg0)
 {
     extern CVECTOR D_801870EC[];
     u16 t;
@@ -826,32 +826,32 @@ s32 func_80138C60(s32 arg0)
     s32 f;
     s32 idx;
 
-    if (((struct S8013A0A4 *)arg0)->field_8 & 0x2000) {
+    if (arg0->field_8 & 0x2000) {
         return 1;
     }
 
-    t = ((struct S8013A0A4 *)arg0)->unk22 & 7;
-    ((struct S8013A0A4 *)arg0)->unk18.s = t;
+    t = arg0->unk22 & 7;
+    arg0->unk18.s = t;
     if (t < 2) {
-        ((struct S8013A0A4 *)arg0)->unk20 = 0;
+        arg0->unk20 = 0;
     }
 
-    f = ((struct S8013A0A4 *)arg0)->field_8;
+    f = arg0->field_8;
     if (f & 0x40) {
-        ((struct S8013A0A4 *)arg0)->unk22 = (((struct S8013A0A4 *)arg0)->unk22 & 0x67) | (f & ~0x67);
+        arg0->unk22 = (arg0->unk22 & 0x67) | (f & ~0x67);
     }
 
-    b = ((struct S8013A0A4 *)arg0)->unk22;
+    b = arg0->unk22;
     if (b & 0x80) {
         idx = (b & 0x18) >> 3;
     } else {
         idx = (b & 0x78) >> 3;
         if (b & 0x60) {
-            ((struct S8013A0A4 *)arg0)->unk1C = 0;
+            arg0->unk1C = 0;
         }
     }
 
-    CAST_WIDTH(CVECTOR, arg0, 0x24) = D_801870EC[idx];
+    CAST_WIDTH(CVECTOR, (u8 *)arg0, 0x24) = D_801870EC[idx];
 
     func_80139BE0(arg0);
     func_80139C7C((u8 *)arg0);
@@ -1253,7 +1253,7 @@ struct S8013A4C4;
 
 #include "../shared/ov/func_8013AA24.h"
 
-extern void func_8013AD38(void *a0, s32 a1, void *a2, void *a3);
+extern void func_8013AD38(void *a0, s32 a1, void *a2, s8 *a3);
 extern void func_8013B274(s32 a0, s32 a1, void *a2);
 #include "../shared/ov/func_8013AB54.h"
 
@@ -1273,7 +1273,7 @@ extern u8  D_801871EC[];   /* sign table, alt (when a1 < 0xC00) */
 
 
 
-void func_8013AD38(void *flag, s32 a1, void *out2, void *out3)
+void func_8013AD38(void *flag, s32 a1, void *out2, s8 *out3)
 {
     extern s16 D_800D466C[];
     extern u8 D_80187228[];
@@ -1296,12 +1296,12 @@ void func_8013AD38(void *flag, s32 a1, void *out2, void *out3)
         gte_stlvnl(res);
         ((Pair *)out2)[i].vx = res[0];
         ((Pair *)out2)[i].vy = res[1];
-        if (((Unkstruct_8013AD38_6 *)flag)->vx < 0) ((s8 *)out3)[2 * i]     = -tbl[2 * i];     else ((s8 *)out3)[2 * i]     = tbl[2 * i];
-        if (((Unkstruct_8013AD38_6 *)flag)->vy < 0) ((s8 *)out3)[2 * i + 1] = -tbl[2 * i + 1]; else ((s8 *)out3)[2 * i + 1] = tbl[2 * i + 1];
+        if (((Unkstruct_8013AD38_6 *)flag)->vx < 0) out3[2 * i]     = -tbl[2 * i];     else out3[2 * i]     = tbl[2 * i];
+        if (((Unkstruct_8013AD38_6 *)flag)->vy < 0) out3[2 * i + 1] = -tbl[2 * i + 1]; else out3[2 * i + 1] = tbl[2 * i + 1];
     }
     ((Pair *)out2)[i] = ((Pair *)out2)[0];
-    if (((Unkstruct_8013AD38_6 *)flag)->vx < 0) ((s8 *)out3)[2 * i]     = -tbl[0]; else ((s8 *)out3)[2 * i]     = tbl[0];
-    if (((Unkstruct_8013AD38_6 *)flag)->vy < 0) ((s8 *)out3)[2 * i + 1] = -tbl[1]; else ((s8 *)out3)[2 * i + 1] = tbl[1];
+    if (((Unkstruct_8013AD38_6 *)flag)->vx < 0) out3[2 * i]     = -tbl[0]; else out3[2 * i]     = tbl[0];
+    if (((Unkstruct_8013AD38_6 *)flag)->vy < 0) out3[2 * i + 1] = -tbl[1]; else out3[2 * i + 1] = tbl[1];
 }
 
 

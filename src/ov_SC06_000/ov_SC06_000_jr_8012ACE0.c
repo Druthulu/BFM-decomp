@@ -406,7 +406,7 @@ extern u16   D_801274E4[];
 extern s32   D_8011DB08;
 extern void  guess_ZeroMemory(void *a0, s32 a1);
 
-s32 func_8012C890(s32 a0, s32 a1, s32 a2) {
+s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2) {
     u8 *src = (u8 *)a0;
     u8 *dst = (u8 *)a1;
     u16 *d;

@@ -3,7 +3,7 @@
 extern int func_80155FF8(int arg, int a1);
 void func_801576A8(Unkstruct_80126B58 *arg0) {
     extern int func_80155FF8(int arg, int a1);
-    extern void func_801599A4(void *a0);
+    extern void func_801599A4(Unkstruct_80126B58 *a0);
     extern void func_80159B3C(void *a0);
     extern s32 func_80161208(void *a0);
     s32 spill[4];  /* forces the 0x28 frame the target reserves */

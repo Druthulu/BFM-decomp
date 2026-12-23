@@ -5,7 +5,7 @@ s32 func_8014DD8C(Unkstruct_80126B58 *arg0, Vec3s *arg1, Vec3s *arg2) {
     extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     extern s32 ratan2(s32 a0, s32 a1);
     extern s32 func_80012A60(s32 a0, s32 a1);
-    extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3);
+    extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, Vec3s *a3);
     s16 temp_s0;
     s32 temp_s0_2;
     s16 temp_s1;

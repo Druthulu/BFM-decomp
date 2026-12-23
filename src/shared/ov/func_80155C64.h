@@ -3,9 +3,9 @@
 extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
 extern s32 func_8014ED28();
-extern void guess_ClearMoveVector(s32 a0);
+extern void guess_ClearMoveVector(void *a0);
 extern s32 func_8014CC28(s32 a0);
-extern void func_801599A4(void *a0);
+extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
 extern s32 func_8014FA04(s32 a0);
 extern void guess_SpawnSmallObjectType2(s32 a0, s32 a1);

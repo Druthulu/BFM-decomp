@@ -24,7 +24,7 @@ extern void func_800CAEC0(Unkstruct_80126B58 *a0);
 
 
 extern u8 D_800CC01C[];
-extern void guess_SetAnimScript(void *a0, void *a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, void *a1);
 extern void func_801655E4(void *a0);
 
 void func_800CAEC0(Unkstruct_80126B58 *a0) {
@@ -38,7 +38,7 @@ extern s32 func_80161208(void *a0);
 extern s32 func_800CB170(s32 a0);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_ClearObjectAndSubObject(u8 *);
-extern s32 guess_SpawnObject(s32 a0, s32 a1, s32 a2, s32 a3, s32 sp5, s32 sp6, s32 sp7, s32 sp8);
+extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3, s32 sp5, s32 sp6, s32 sp7, s32 sp8);
 extern u8 D_800CC0D8[];
 extern s32 D_8011F9D0;
 
@@ -182,7 +182,7 @@ void func_800CB2C8(Ent_80164930_80164930 *arg0) {
 
 
 void func_800CB324(Unkstruct_80126B58 *a0) {
-    extern s32 func_8014659C(void);
+    extern Unkstruct_8001C9D0 *func_8014659C(void);
     extern void func_8001C2C4(s32 a0);
     extern void func_800CB4C8(void *a0);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
@@ -214,7 +214,7 @@ void func_800CB324(Unkstruct_80126B58 *a0) {
 
 
 extern void func_800CB578(Unkstruct_80126B58 *arg0);
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+extern s32 guess_TickWaitTimer_2(void *a0);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
@@ -527,7 +527,7 @@ void func_800CBE38(Unkstruct_80126B58 *arg0)
 }
 
 
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+extern s32 guess_TickWaitTimer_2(void *a0);
 extern void guess_FreeObjectAndSubObject_17(void);
 extern void func_800CBF80(void *a0);
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter

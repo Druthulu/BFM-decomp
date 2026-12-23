@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern s32 func_80153800(s32 a0);
-extern void guess_ClearMoveVector(s32 a0);
+extern void guess_ClearMoveVector(void *a0);
 extern void func_8015327C(s32 a0);
 extern void func_80159B3C(void *a0);
 extern void func_80165718(s32 a0);

@@ -28,10 +28,10 @@ extern void func_800CAEE0(u8 *a0);
 #include "../shared/slot_800CAE08/func_800CAE98.h"
 
 
-extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
-extern void func_801599A4(void *a0);
+extern Ent_80164930_80164930 *func_8014C088(void *a0, s32 a1);
+extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
-extern void func_801655E4(s32 a0);
+extern void func_801655E4(void *a0);
 extern void func_80165958(void);
 
 void func_800CAEE0(u8* a0)
@@ -49,8 +49,8 @@ void func_800CAEE0(u8* a0)
 }
 
 
-extern s32 guess_SpawnObject(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
-extern void func_801599A4(void *a0);
+extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
 
 void func_800CAF4C(void *a0) {
@@ -81,7 +81,7 @@ void func_800CAFD4(Ent_80164930_80164930 *arg0) {
 
 
 void func_800CB030(Unkstruct_80126B58 *param_1) {
-    extern s32 func_8014659C(void);
+    extern Unkstruct_8001C9D0 *func_8014659C(void);
     extern void guess_InitModelObjectKind3(void *a0, void *a1);
     extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
@@ -176,8 +176,8 @@ extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_Frame
 extern s32 guess_g_PlayerActor[]; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 rsin(s32);
 extern s32 func_80012DBC(s32, s32, s32, s32);
-extern u16 guess_GetPadPressed(s32 *);
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *);
+extern u16 guess_GetPadPressed(Unkstruct_80126B58 *);
+extern s32 guess_TickWaitTimer_2(void *);
 extern void guess_SetWaitTimer_2(void *, s32);
 extern void guess_PlaySoundUnlessSkipped(s32);
 extern void guess_NextStep(void *);
@@ -293,7 +293,7 @@ void func_800CB3B4(Unkstruct_80126B58 *arg0) {
 }
 
 
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+extern s32 guess_TickWaitTimer_2(void *a0);
 extern void guess_NextStep(void *a0);
 void func_800CB570(int param_1)
 {
@@ -329,9 +329,9 @@ void func_800CB5D8(Ent_80164930_80164930 *arg0) {
 }
 
 
-extern s32 func_8014659C(void);
+extern Unkstruct_8001C9D0 *func_8014659C(void);
 extern void guess_InitModelObjectKind3(void *a0, void *a1);
-extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
+extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_NextStep(void *a0);
 extern void guess_FreeObjectAndSubObject_14(void);
@@ -369,8 +369,8 @@ void func_800CB634(Unkstruct_80126B58 *a0) {
 #include "common.h"
 
 extern void func_80162F08(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void guess_AddVelocityToPos_2(s32 *a0);
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+extern void guess_AddVelocityToPos_2(void *a0);
+extern s32 guess_TickWaitTimer_2(void *a0);
 extern void guess_NextStep(void *a0);
 
 void func_800CB708(Unkstruct_80126B58 *arg0) {
@@ -563,8 +563,8 @@ void func_800CB910(Unkstruct_80126B58 *param_1) {
 
 void func_800CBC14(s32 arg0) {
     extern void func_800CBD2C(s32 param_1);
-    extern void func_800CBEB0(Unkstruct_80126B58 *a0);
-    extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+    extern void func_800CBEB0(Unkstruct_8011D030 *a0);
+    extern s32 guess_TickWaitTimer_2(void *a0);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 
     func_800CBD2C(arg0);
@@ -580,9 +580,9 @@ void func_800CBC14(s32 arg0) {
 
 
 extern void func_800CBD2C(s32 param_1);
-extern void func_800CBEB0(Unkstruct_80126B58 *a0);
+extern void func_800CBEB0(Unkstruct_8011D030 *a0);
 extern void func_800CBF3C(void);
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+extern s32 guess_TickWaitTimer_2(void *a0);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CBC90(s32 arg0) {
@@ -602,7 +602,7 @@ void func_800CBC90(s32 arg0) {
 }
 
 
-extern void func_800CBD54(Unkstruct_801202A0 *param_1, s32 *param_2);
+extern void func_800CBD54(Unkstruct_8011D030 *param_1, s32 *param_2);
 
 void func_800CBD2C(s32 param_1) {
     extern s32 D_800CBFE0;
@@ -617,13 +617,13 @@ extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_80017E68(void *a0, void *a1);
 extern void func_80016EF8(void *a0, void *a1);
 
-void func_800CBD54(Unkstruct_801202A0 *param_1, s32 *param_2)
+void func_800CBD54(Unkstruct_8011D030 *param_1, s32 *param_2)
 {
     s32 p;
     MTX_800CBD54 mtx;
     s16 buf[4];
 
-    p = param_1->unk20.val;
+    p = (s32)param_1->unk20.p;
     *(s32 *)((s32)param_2 + 0x34) = 0x50000000;
 
     func_80017DC4((void *)(p + 0x18), &mtx);
@@ -632,36 +632,36 @@ void func_800CBD54(Unkstruct_801202A0 *param_1, s32 *param_2)
     func_80017E68((void *)buf, &mtx);
     func_80016EF8((void *)param_2, &mtx);
 
-    mtx.t[0] += param_1->unk38.h.unk38;
-    mtx.t[1] += param_1->unk38.h.unk3A.s;
-    mtx.t[2] += param_1->unk38.h.unk3C;
+    mtx.t[0] += param_1->unk38.mat.m[0][0];
+    mtx.t[1] += param_1->unk38.mat.m[0][1];
+    mtx.t[2] += param_1->unk38.mat.m[0][2];
     func_80016EF8((void *)param_2, &mtx);
     func_80017E68((void *)buf, &mtx);
 
-    mtx.t[0] += param_1->unk38.h.unk3E.s;
-    mtx.t[1] += param_1->unk38.h.unk40;
-    mtx.t[2] += param_1->unk38.h.unk42.s;
+    mtx.t[0] += param_1->unk38.mat.m[1][0];
+    mtx.t[1] += param_1->unk38.mat.m[1][1];
+    mtx.t[2] += param_1->unk38.mat.m[1][2];
     func_80016EF8((void *)param_2, &mtx);
     func_80017E68((void *)buf, &mtx);
 
-    mtx.t[0] += param_1->unk44.h.unk44;
-    mtx.t[1] += param_1->unk44.h.unk46;
-    mtx.t[2] += param_1->unk44.h.unk48;
+    mtx.t[0] += param_1->unk38.mat.m[2][0];
+    mtx.t[1] += param_1->unk38.mat.m[2][1];
+    mtx.t[2] += param_1->unk38.mat.m[2][2];
     func_80016EF8((void *)param_2, &mtx);
 }
 
 
 
 
-void func_800CBEB0(Unkstruct_80126B58 *a0) {
+void func_800CBEB0(Unkstruct_8011D030 *a0) {
     RenderHead *p;
     a0->unk4.val += a0->unk10.val;
-    a0->unk8.val += a0->unk14;
+    a0->unk8.val += a0->unk14.val;
     a0->unkC.val += a0->unk18.val;
     p = a0->unk20.h;
-    p->unk10.w.unk10.u += *(s32 *)((u8 *)a0 + 0x4C);
-    p->unk10.w.unk12.u += a0->unk50;
-    p->unk10.w.unk14.u += a0->unk54;
+    p->unk10.w.unk10.u += a0->unk38.f.unk4C;
+    p->unk10.w.unk12.u += a0->unk38.f.unk50;
+    p->unk10.w.unk14.u += a0->unk38.f.unk54;
 }
 
 

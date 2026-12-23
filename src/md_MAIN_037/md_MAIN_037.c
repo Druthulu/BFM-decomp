@@ -56,17 +56,17 @@ void func_800CAF04(Unkstruct_80126B58 *a0) {
 #include "common.h"
 
 extern M2C_UNK D_800D57F4;
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
-extern void func_801655E4(s32 a0);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
+extern void func_801655E4(void *a0);
 
 #define SHARED_FN func_800CAF4C
 #include "../shared/slot_800CAE08/cls_957305eb2210.h"
 #undef SHARED_FN
 
 
-extern void func_801599A4(void *a0);
+extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
-extern s32 guess_SpawnObject(s32 a0, s32 a1, s32 a2, s32 a3,
+extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3,
                           s32 sp4, s32 sp5, s32 sp6, s32 sp7);
 extern s32 func_80161208(void *a0);  /* canonical no-proto (§17a-1) */
 
@@ -116,10 +116,10 @@ void func_800CB028(s32 a0) {
 }
 
 
-extern s32 func_8014659C(void);
+extern Unkstruct_8001C9D0 *func_8014659C(void);
 extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
-extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
+extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_NextStep(void *a0);
@@ -151,7 +151,7 @@ void func_800CB09C(Unkstruct_80126B58 *a0) {
 
 extern void func_80162FF4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_AddVelocityToPos_2(void *a0);
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+extern s32 guess_TickWaitTimer_2(void *a0);
 extern s32 func_80163950(s32 a0);
 extern s32 func_8016380C(void *a0, s32 a1);
 extern void guess_ZeroMemory(s8 *a0, s32 a1);
@@ -161,7 +161,7 @@ extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_NextStep(void *a0);
-extern s32 func_80163408(s32 a0, s32 a1, s32 a2, s32 a3);
+extern s32 func_80163408(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3);
 extern void func_80163328(void *a0);
 extern void guess_FreeObjectAndSubObject_4(void);
 extern u8 D_800CB628[];

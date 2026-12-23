@@ -5,7 +5,7 @@ extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.t
 /* guess_GetCameraYaw: returns the active camera's yaw from its reference point to its view point
  * Confidence medium, code inference: (s16)ratan2 of the active camera's view-point minus reference-point x/z words, the words guess_UpdateCamera passes to GsSetRefView2L
  * Names ledger: config/names.tsv guess_GetCameraYaw */
-s32 guess_GetCameraYaw(s32 a0) {
+s32 guess_GetCameraYaw(void *a0) {
     Unkstruct_80126948 *p;
     s32 v0;
     p = guess_g_ActiveCamera;

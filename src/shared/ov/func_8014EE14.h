@@ -6,7 +6,7 @@ extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHit
 extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3);
+extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, Vec3s *a3);
 s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
 {
     s32 param_1;   /* $s0 */

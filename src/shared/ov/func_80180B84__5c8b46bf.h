@@ -1,6 +1,6 @@
 /* func_80180B84 — shared body (overlay slot 0x80128158, h_exact 5c8b46bf). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_8014659C(void);
+extern Unkstruct_8001C9D0 *func_8014659C(void);
 extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
 extern void guess_NextStep(void *a0);
 extern void guess_ClearObjectAndSubObject(u8 *);
@@ -8,18 +8,18 @@ extern u16 D_800DF2E0;
 extern s32 D_8018F510;
 extern s32 D_8018F56C[];
 void func_80180B84(int param_1) {
-    s32 iVar1;
-    iVar1 = ((s32 (*)(void))func_8014659C)();
-    *(s32 *)(param_1 + 0x20) = iVar1;
+    Unkstruct_8001C9D0 *iVar1;
+    iVar1 = func_8014659C();
+    *(s32 *)(param_1 + 0x20) = (s32)iVar1;
     if (iVar1 != 0) {
-        ((void (*)(s32, void *))func_8001C810)(iVar1, &D_800DF2E0);
-        *(s32 **)(iVar1 + 0x80) = &D_8018F510;
-        *(u32 *)(iVar1 + 4) = *(u32 *)(iVar1 + 4) | 0x50000000;
-        *(u16 *)(iVar1 + 0x2c) = *(u16 *)(iVar1 + 0x2c) | 0xb0;
+        ((void (*)(Unkstruct_8001C9D0 *, void *))func_8001C810)(iVar1, &D_800DF2E0);
+        iVar1->unk80.val = (s32)&D_8018F510;
+        iVar1->head.unk4.u = iVar1->head.unk4.u | 0x50000000;
+        iVar1->head.unk2C.u = iVar1->head.unk2C.u | 0xb0;
         *(s32 *)(param_1 + 0x58) = (s32)&D_8018F56C[*(s32 *)(param_1 + 0x50) * 2];
-        *(u16 *)(iVar1 + 0x1c) = 0;
-        *(u16 *)(iVar1 + 0x1a) = 0;
-        *(u16 *)(iVar1 + 0x18) = 0;
+        iVar1->head.unk18.w.unk1C.u = 0;
+        iVar1->head.unk18.w.unk1A.u = 0;
+        iVar1->head.unk18.w.unk18.u = 0;
         ((void (*)(s32))guess_NextStep)(param_1);
     } else {
         ((void (*)(s32))guess_ClearObjectAndSubObject)(param_1);

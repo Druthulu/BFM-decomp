@@ -1012,7 +1012,7 @@ extern s32 func_80134510(s32 arg);
 
 extern void  guess_ZeroMemory(void *a0, s32 a1);
 
-s32 func_8012C890(s32 a0, s32 a1, s32 a2) {
+s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2) {
 
     extern s32   D_8018DC1C;
     extern s16 D_801270C4[];

@@ -30,10 +30,10 @@ extern void func_800CAEC0(s32 a0);
 #include "common.h"
 
 extern s32 rand(void);
-extern s32 guess_SpawnObject(s32, s32, s32, s32, s32, s32, s32, s32);
+extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
 extern void guess_PlaySoundUnlessSkipped(s32);
-extern s32 guess_SpawnSmallObjectAtOrigin(s32, s32, s32, s32);
-extern void func_801655E4(s32);
+extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32, void *, s32, s32);
+extern void func_801655E4(void *);
 extern s32 func_80165910(void);
 
 void func_800CAEC0(s32 a0) {
@@ -53,7 +53,7 @@ void func_800CAEC0(s32 a0) {
 void func_800CB0D8(s32 a0) {
     extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
     extern s32 D_80078EC8;
-    extern s32 guess_SpawnObject(s32, s32, s32, s32, s32, s32, s32, s32);
+    extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
     extern s32 func_80165A20(s32);
     s32 v;
     Unkstruct_80078E78 *p;
@@ -184,7 +184,7 @@ void func_800CB564(int param_1)
 
 
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+extern s32 guess_TickWaitTimer_2(void *a0);
 extern void func_800CB684(Unkstruct_80126B58 *a0, s32 a1);
 
 void func_800CB59C(Unkstruct_80126B58 *a0) {

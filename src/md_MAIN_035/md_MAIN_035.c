@@ -38,7 +38,7 @@ void func_800CAEC4(void) {
 void func_800CAED8(void) {
 }
 
-extern void guess_SetState(s32 *a0, s16 a1);
+extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_800CAFBC(s32 a0);
 void func_800CAEE0(s32 *a0) {
     guess_SetState(a0, 35);
@@ -46,7 +46,7 @@ void func_800CAEE0(s32 *a0) {
 }
 
 
-extern void guess_SetState(s32 *a0, s16 a1);
+extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_800CAF48(Unkstruct_80126B58 *a0);
 void func_800CAF14(s32 *a0) {
     guess_SetState(a0, 35);
@@ -73,7 +73,7 @@ void func_800CAF84(int param_1)
 }
 
 
-    extern void func_801655E4(s32 a0);
+    extern void func_801655E4(void *a0);
     extern void guess_NextStep(void *a0);
     void func_800CAFBC(s32 a0) {
         KR_AS(void, func_801655E4)();
@@ -113,7 +113,7 @@ void func_800CAFEC(s32 *a0) {
 
 extern void func_800CB1F8(Unkstruct_80126B58 *a0);
 extern void func_800CB13C(Unkstruct_80126B58 *param_1);
-extern void func_801599A4(void *a0);
+extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
 extern s32 func_80161208(void *a0);
 

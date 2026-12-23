@@ -28,7 +28,7 @@ extern void func_800CAEE0(Unkstruct_80126B58 *a0);
 #include "../shared/slot_800CAE08/func_800CAE98.h"
 
 
-extern void guess_SetAnimScript(void *a0, void *a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, void *a1);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void func_801655E4(void *a0);
@@ -56,7 +56,7 @@ void func_800CAEE0(Unkstruct_80126B58 *a0) {
 
 extern s32 func_80161208(void *a0);
 extern void func_800CB05C(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_801599A4(void *a0);
+extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
 extern s32 func_80155FD4(s32 a0, s32 a1);
 
@@ -121,12 +121,12 @@ void func_800CB05C(Unkstruct_80126B58 *a0, s32 a1) {
 
 
 void func_800CB0E8(void *a0) {
-    extern s32 guess_SpawnSmallObjectAtOrigin(s32 a0, s32 a1, s32 a2, s32 a3);
-    s32 v1;
+    extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
+    Unkstruct_8011D030 *v1;
 
     v1 = guess_SpawnSmallObjectAtOrigin(0x15, (s32)a0, 0, 0);
     if (v1 != 0) {
-        *(s32 *)(v1 + 0x30) = CAST_SIGN(s16, (u8 *)a0, 0x36);
+        v1->unk30.val.s = CAST_SIGN(s16, (u8 *)a0, 0x36);
     }
 }
 
@@ -140,7 +140,7 @@ void func_800CB138(s32 arg0) {
     extern u8 D_800CB8FC[];
     extern u8 D_800CB88C[];
     extern s32 rand(void);
-    extern u8 *func_800D222C(s32 a0, s32 a1, s32 a2);
+    extern Unkstruct_800B5BD8 *func_800D222C(void *a0, s32 a1, s32 a2);
     extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
     extern void func_800D23D0(void *a0);
     extern void RotMatrixYXZ(void *arg0, s32 arg1);
@@ -159,7 +159,7 @@ void func_800CB138(s32 arg0) {
     Blk20_8016DF5C blk;
 
     s32 ent;
-    u8 *p;
+    Unkstruct_800B5BD8 *p;
     s32 m;
     s32 ang;
     register s32 ang2 __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:sched1-order
@@ -214,10 +214,10 @@ void func_800CB138(s32 arg0) {
               RotMatrixZ(ang2, q); __asm__ __volatile__("" : "=r"(q)); }  // !FAKE: launder out-only — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-const-addr
             MulMatrix0(m, &blk, arg0 + 0x38);
             *(s32 *)(arg0 + 0x20) = (s32)p;
-            CAST_WIDTH(s32, p, 0x34) = arg0 + 0x38;
-            ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk1A.u = 0x2000;
-            ((Unkstruct_800B5BD8 *)p)->head.unk18.w.unk18.u = 0x2000;
-            guess_StartPairSequence(p, arg0 + 0x24, D_800CB88C);
+            p->unk34.mat = (MATRIX *)(arg0 + 0x38);
+            p->head.unk18.w.unk1A.u = 0x2000;
+            p->head.unk18.w.unk18.u = 0x2000;
+            guess_StartPairSequence(&p->head, arg0 + 0x24, D_800CB88C);
             *(s16 *)(arg0 + 2) = *(u16 *)(arg0 + 2) + 1;
         } else {
             guess_FreeSmallObject(arg0);
@@ -247,7 +247,7 @@ void func_800CB3CC(void *arg0) {
     extern void RotMatrixYXZ(void *arg0, s32 arg1);
     extern void ApplyMatrixSV();
     extern void func_800D1FC8(void *arg0, int arg1);
-    extern Unkstruct_800B5BD8 * func_800D21C4(s32 arg0, s32 arg1, s32 arg2);
+    extern Unkstruct_800B5BD8 * func_800D21C4(void *arg0, s32 arg1, s32 arg2);
     extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
     extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern u8 D_800CB8FC[];

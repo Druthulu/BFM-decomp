@@ -1505,7 +1505,7 @@ extern void func_8012F038(MATRIX *param_1, short *param_2, short *param_3);
 #include "../shared/ov/func_80149D9C.h"
 
 
-extern s32 func_80149F2C(s32 a0, s32 a1);
+extern s32 func_80149F2C(s32 a0, Unkstruct_801202A0 *a1);
 #include "../shared/ov/func_80149DD8.h"
 
 
@@ -1513,7 +1513,7 @@ extern s32 func_80149F2C(s32 a0, s32 a1);
 
 
 extern s32 func_80144A04(Unkstruct_801202A0 *a0);
-extern void func_801599A4(void *a0);
+extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
 extern void func_8016EDEC(s32 _arg0, s32 _arg1, s32 _arg2);
 #include "../shared/ov/func_80149F2C.h"
@@ -2186,7 +2186,7 @@ extern void func_8012AAAC(void *arg0);
 
 extern s16 currentLocationId;
 extern s32 ratan2(s32 a0, s32 a1);
-extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3);
+extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, Vec3s *a3);
 extern s32 func_80012A60(s32 a0, s32 a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);

@@ -101,7 +101,7 @@ extern void guess_SetFlatLightOrDefault(s32 a0, void *a1);
 extern void func_80129398(void);
 extern void func_8012944C(void);
 extern void func_801336E8(s32 a0, s32 a1, s32 a2);
-extern void func_8013B83C(s32 a0, s32 a1, s32 a2);
+extern void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2);
 extern void func_8013B568(s32 a0);
 extern void func_800D02C0(s32 a0);
 extern void func_80011E84(s32 a0);

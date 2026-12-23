@@ -24,7 +24,7 @@ void func_800CAE34(Unkstruct_80126B58 *a0) {
 
 
 extern s32 func_80165910(void);
-extern void func_801655E4(s32 a0);
+extern void func_801655E4(void *a0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 s32 func_800CAE8C(s32 arg0)
@@ -193,7 +193,7 @@ void func_800CB228(s32 arg0) {
 
 
 void func_800CB304(s32 arg0) {
-    extern void func_800CAF84();
+    extern void func_800CAF84(void *arg0);
     extern s32 rand(void);
     s32 s0 = arg0;
     s32 v0;
@@ -231,14 +231,14 @@ void func_800CB304(s32 arg0) {
 
 void func_800CB400(Unkstruct_8011D030 *a0)
 {
-    extern void func_800CAF84(void);
+    extern void func_800CAF84(void *arg0);
     s16 var;
 
     var = a0->unk24.w.unk28.u - 0x100;
     a0->unk24.w.unk28.u = var;
     if (var > 0) {
         a0->unk38.f.unk50 -= 2;
-        func_800CAF84();
+        func_800CAF84(a0);
     } else {
         KR_AS(s32, guess_FreeSmallObject)();
     }
@@ -246,7 +246,7 @@ void func_800CB400(Unkstruct_8011D030 *a0)
 
 
 void func_800CB458(s32 arg0) {
-    extern void func_800CAF84(void);
+    extern void func_800CAF84(void *arg0);
     extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     Unkstruct_8011D030 *s0 = arg0;
     s32 s1;
@@ -259,7 +259,7 @@ void func_800CB458(s32 arg0) {
     *(Blk16_956C *)((u8 *)s0 + 0x38) = *(Blk16_956C *)((u8 *)v0 + 0x34);
     *(Blk16_956C *)((u8 *)s0 + 0x48) = *(Blk16_956C *)((u8 *)v0 + 0x44);
 
-    ((void (*)(s32))func_800CAF84)(arg0);
+    func_800CAF84(arg0);
 
     if ((s0->unk1C.s -= 1) == -1) {
         id = 0x4B;

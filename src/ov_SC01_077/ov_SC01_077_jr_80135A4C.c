@@ -12,7 +12,7 @@
 extern void func_8016EC0C(s32 a0, s32 a1);                /* match-first, arity 2 */
 extern s32 func_8012B4B8(int param_1);                        /* match-first, arity 1 */
 extern void func_801670E4(s32 a0, s32 a1, s32 a2, s32 a3); /* derive-decl, arity 4 */
-extern void func_80169A4C(s32 a0, s32 a1);                /* match-first, arity 2 */
+extern void func_80169A4C(void *a0, void *a1);                /* match-first, arity 2 */
 extern void func_8016A8FC(s32 a0);                        /* match-first, arity 1 */
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);                /* match-first, arity 2 */
 extern s32 func_8015E1B8(s32 a0);                        /* match-first, arity 1 */
@@ -377,7 +377,7 @@ extern u8 D_80078EAE;
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
 extern s32 func_8012C438(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 func_8012C890(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
 extern s32 func_8012C51C(void *a0, s32 a1);
 extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
@@ -666,7 +666,7 @@ extern int func_80135168(u16 arg0, u16 *p1, u16 *p2);
 extern s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4);
 
 
-s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3) {
+s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, Vec3s *a3) {
     extern s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4);
     extern s32 func_80135EB0(void *arg0, s32 arg1_);
     extern void func_80136A94(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -734,7 +734,7 @@ docall:
         CAST_NONSTRUCT(s16, (*(u8 **)&D_801870B0), 6) = 0x7FFF;
         D_801D9500 = 0;
         D_801D94FC = 0;
-        eq = ((V3 *)a2)->x == ((V3 *)a3)->x && ((V3 *)a2)->y == ((V3 *)a3)->y && ((V3 *)a2)->z == ((V3 *)a3)->z;
+        eq = ((V3 *)a2)->x == a3->x && ((V3 *)a2)->y == a3->y && ((V3 *)a2)->z == a3->z;
 
         while (1) {
             ret = func_80133AB0(0, (s16)(u16)(*(Box **)&D_801870AC)->vx, (s16)(u16)(*(Box **)&D_801870AC)->vz, (s32)p);

@@ -22,7 +22,7 @@ extern void func_800CAEB0(void *a0);
 #include "../shared/slot_800CAE08/func_800CAE78__3873a7ac.h"
 
 
-extern void func_801655E4(s32 a0);
+extern void func_801655E4(void *a0);
 void func_800CAEB0(void *a0) {
     func_801655E4(a0);
     ((Unkstruct_80126B58 *)a0)->unk197 += 1;
@@ -30,9 +30,9 @@ void func_800CAEB0(void *a0) {
 
 
 extern void func_8014B2F8(void);
-extern s32 guess_SpawnSmallObjectAtOrigin(s32, s32, s32, s32);
+extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32, void *, s32, s32);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
-extern void func_801599A4(void *a0);
+extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
 
 void func_800CAEE8(void *a0) {
@@ -47,7 +47,7 @@ void func_800CAEE8(void *a0) {
 void func_800CAF3C(void) {
 }
 
-extern void guess_SetState(s32 *a0, s16 a1);
+extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_800CB008(s32 *a0);
 void func_800CAF44(s32 *a0) {
     guess_SetState(a0, 34);
@@ -55,7 +55,7 @@ void func_800CAF44(s32 *a0) {
 }
 
 
-extern void guess_SetState(s32 *a0, s16 a1);
+extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_800CAFAC(Unkstruct_80126B58 *a0);
 void func_800CAF78(s32 *a0) {
     guess_SetState(a0, 34);
@@ -87,9 +87,9 @@ void func_800CAFE8(void) {
 
 
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
-extern s32 guess_SpawnSmallObjectAtOrigin(s32 a0, s32 a1, s32 a2, s32 a3);
-extern Unkstruct_8011D030 *func_8014C050(s32 a0, s32 a1);
-extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
+extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
+extern Unkstruct_8011D030 *func_8014C050(void *a0, s32 a1);
+extern Ent_80164930_80164930 *func_8014C088(void *a0, s32 a1);
 extern void guess_NextStep(s32 a0);
 
 void func_800CB03C(s32 *a0) {
@@ -145,7 +145,7 @@ void func_800CB184(Unkstruct_80126B58 *a0) {
 }
 
 
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+extern s32 guess_TickWaitTimer_2(void *a0);
 extern s32 func_80146578(void);
 extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
@@ -328,7 +328,7 @@ void func_800CB4F4(int param_1)
 
 #include "common.h"
 
-extern void *func_800D2294(s32 a0, void *a1);
+extern void *func_800D2294(void *a0, void *a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
@@ -352,7 +352,7 @@ void func_800CB550(Unkstruct_80126B58 *a0) {
 }
 
 
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+extern s32 guess_TickWaitTimer_2(void *a0);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB5E4(void *a0) {
@@ -510,7 +510,7 @@ void func_800CB9C0(Unkstruct_8011D030 *a0) {
 }
 
 
-extern void guess_AddVelocityToPos_4(s32 a0);
+extern void guess_AddVelocityToPos_4(void *a0);
 extern void func_800CBB38(Unkstruct_801202A0 *a0, void *a1);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_800CBA30(void *a0) {

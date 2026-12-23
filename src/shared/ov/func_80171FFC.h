@@ -3,7 +3,7 @@
 extern s32 func_8017248C(s32, s32);
 extern s32 ratan2(s32, s32);
 extern void func_80172170(s32, s32);
-extern void guess_ClearMoveVector(s32);
+extern void guess_ClearMoveVector(void *);
 s32 func_80171FFC(short *a0, short *a1, s32 a2)
 {
     s32 r;

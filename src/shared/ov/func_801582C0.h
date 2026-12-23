@@ -5,7 +5,7 @@ extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void func_801585A4(Unkstruct_80126B58 *a0);
 extern void func_8016706C(s32 a0);
-extern s32 guess_SpawnSmallObjectAtOrigin(s32 a0, s32 a1, s32 a2, s32 a3);
+extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_NextStep(void *a0);
 void func_801582C0(void *a0) {

@@ -19,7 +19,7 @@ void func_8015126C(u16 *p)
     extern void func_800CCF58(void *);
     extern s32 func_80161A30(Unkstruct_80126B58 *a0);
     extern s32 func_80161A60(Unkstruct_80126B58 *a0);
-    extern void func_801599A4(void *);
+    extern void func_801599A4(Unkstruct_80126B58 *);
     extern void func_801607B8(s32 *a0);
     extern void guess_ClearHideRequest221(Unkstruct_80126B58 *a0);
     extern s32 func_80029D3C(s32 n);

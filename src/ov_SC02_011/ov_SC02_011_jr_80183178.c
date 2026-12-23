@@ -22,7 +22,7 @@ extern void func_8013C9C4(void *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_80184964(s32 a0);
 extern s32 func_80184A28(s32 *a0);
-extern s32 func_801789AC(s32 arg0);
+extern s32 func_801789AC(Unkstruct_801202A0 *arg0);
 extern void func_80178D18(void);
 extern void func_80184918(s32 arg0, s32 arg1);
 
@@ -632,7 +632,7 @@ extern void func_8012E8C4(Unkstruct_801202A0 *a0);
 extern void func_8013C9C4(void *a0);
 extern s32 func_80172658(Unkstruct_80126B58 *a0);
 extern s32 func_801439C0(s32 a0);
-extern s32 func_801789AC(s32 a0);
+extern s32 func_801789AC(Unkstruct_801202A0 *a0);
 extern void func_80178D18(void);
 extern void func_8001AAD0(s32 a0, s32 a1);
 extern void func_8001931C(void);
@@ -1863,7 +1863,7 @@ void func_80185AAC(s32 arg0)
 
 extern void func_800D0C48(s32 a0);
 extern void (*D_80195910[])(void);
-extern s32 func_80178B18(s32 param_1, s32 param_2);
+extern s32 func_80178B18(Unkstruct_801202A0 *param_1, s32 param_2);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 void func_80185BA4(s32 a0) {
@@ -2299,7 +2299,7 @@ extern s32 D_801EB520;
 extern void (*D_80195B5C[])(void);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
-extern s32 func_80178B18(s32 param_1, s32 param_2);
+extern s32 func_80178B18(Unkstruct_801202A0 *param_1, s32 param_2);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 func_8001AAA0(s32 arg);
 

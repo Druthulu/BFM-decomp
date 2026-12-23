@@ -5,7 +5,7 @@ extern void func_8016C83C(s32 a0);
 extern s32 VectorNormalSS(void *a0, void *a1);
 extern short func_8016CF04(s32 param_1, s32 param_2);
 extern void func_8016C74C(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
-extern void guess_AddVelocityToPos_4(s32 a0);
+extern void guess_AddVelocityToPos_4(void *a0);
 void func_8016D4DC(s32 a0) {
     s16 d[20];
     s32 a1 = *(s32 *)(a0 + 0x34);

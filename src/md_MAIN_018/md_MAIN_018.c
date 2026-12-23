@@ -43,7 +43,7 @@ void func_800CAEF8(Unkstruct_80126B58 *a0) {
 
 
 extern s32 func_80165910(void);
-extern void func_801655E4(s32 a0);
+extern void func_801655E4(void *a0);
 extern void func_800CAFB4(void *arg);
 
 void func_800CAF30(Unkstruct_80126B58 *a0) {
@@ -67,7 +67,7 @@ void func_800CAFAC(void) {
 }
 
 void func_800CAFB4(void *arg) {
-    extern s32 guess_SpawnSmallObjectAtOrigin(s32 a0, s32 a1, s32 a2, s32 a3);
+    extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
     guess_SpawnSmallObjectAtOrigin(0x23, (s32)arg, 0x8000, 0);
 }
 

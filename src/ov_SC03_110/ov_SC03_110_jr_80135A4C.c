@@ -334,7 +334,7 @@ extern u8 D_80078EAE;
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
 extern s32 func_8012C438(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 func_8012C890(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
 extern s32 func_8012C51C(void *a0, s32 a1);
 extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_8012C724(s32 a0, s32 a1);
@@ -615,7 +615,7 @@ extern int func_80135168(u16 arg0, u16 *p1, u16 *p2);
 extern s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4);
 
 
-s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3) {
+s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, Vec3s *a3) {
     extern s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4);
     extern s32 func_80135EB0(void *arg0, s32 arg1_);
     extern void func_80136A94(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -683,7 +683,7 @@ docall:
         CAST_NONSTRUCT(s16, (*(u8 **)&D_80182300), 6) = 0x7FFF;
         D_801A0E28 = 0;
         D_801A0E24 = 0;
-        eq = ((V3 *)a2)->x == ((V3 *)a3)->x && ((V3 *)a2)->y == ((V3 *)a3)->y && ((V3 *)a2)->z == ((V3 *)a3)->z;
+        eq = ((V3 *)a2)->x == a3->x && ((V3 *)a2)->y == a3->y && ((V3 *)a2)->z == a3->z;
 
         while (1) {
             ret = func_80133AB0(0, (s16)(u16)(*(Box **)&D_801822FC)->vx, (s16)(u16)(*(Box **)&D_801822FC)->vz, (s32)p);

@@ -23,7 +23,7 @@ extern void func_800CAEB0(void *a0);
 
 
 extern s32 func_80165910(void);
-extern void func_801655E4(s32 a0);
+extern void func_801655E4(void *a0);
 
 void func_800CAEB0(void *a0) {
     if (KR_AS(s32, func_80165910)(a0) == 0) {

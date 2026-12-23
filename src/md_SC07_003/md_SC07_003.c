@@ -199,7 +199,7 @@ void func_801A026C(s32 arg0)
 
 
 extern s32 guess_GetPlayerControlScript(void);
-extern s32 func_80178B18(s32 a0, s32 a1);
+extern s32 func_80178B18(Unkstruct_801202A0 *a0, s32 a1);
 
 extern s16 D_801A698C;
 
@@ -508,7 +508,7 @@ extern s32  func_8012BDBC(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void *a1);
 extern void func_801A27A4(void *a0, void *a1);
 extern s32  func_801A19C8(s32 a0);
-extern s32  func_80153BD8(s32 a0);
+extern s32  func_80153BD8(void *a0);
 extern void func_801A1924(s32 a0);
 extern void func_80153C44(s32 a0, s32 a1, s16 a2);
 extern void func_801A24E8(Unkstruct_801202A0 *a0);
@@ -1107,7 +1107,7 @@ void func_801A16BC(s32 arg0) {
 #include "common.h"
 
 extern s32 func_801A19C8(s32 a0);
-extern s32 func_80153BD8(s32 a0);
+extern s32 func_80153BD8(void *a0);
 extern void func_801A1924(s32 a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void *a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
@@ -1503,7 +1503,7 @@ void func_801A1E30(Unkstruct_801202A0 *a0) {
 extern void guess_ZeroMemory(s8 *a0, s32 a1);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_800D0C48(s32 a0);
-extern s32 func_80178B18(s32 a0, s32 a1);
+extern s32 func_80178B18(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8017C068(void);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void *a1);
@@ -1690,7 +1690,7 @@ void func_801A227C(void *arg0) {
 #include "common.h"
 
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void guess_ApplyAccelAndVelocity(s32 a0);
+extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 
 s32 func_801A2318(Unkstruct_801202A0 *arg0) {
     Unkstruct_801202A0 *temp;
@@ -1709,7 +1709,7 @@ s32 func_801A2318(Unkstruct_801202A0 *arg0) {
 
 
 
-extern void guess_ApplyAccelAndVelocity(s32 a0);
+extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 /* $v0 at exit: result of 0x8012AD80; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x18, md_SC07_003 objdump */
     s32 func_801A2384(s32 arg0) {
         ((void (*)(s32))guess_ApplyAccelAndVelocity)(*(s32 *)(arg0 + 0xd8));
@@ -2587,7 +2587,7 @@ void func_801A3638(void *a0) {
 extern void guess_FreeActor(void *a0);
 extern void func_801A38E4(void *a0, Unkstruct_80135EB0 *a1, s32 a2, s32 a3, s32 a4);
 extern s32 func_801A419C(s32 a0);
-extern s32 func_80153BD8(s32 a0);
+extern s32 func_80153BD8(void *a0);
 
  /* 8-byte, align-2 quad of s16 */
 
@@ -3544,7 +3544,7 @@ void func_801A505C(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 
 void func_801A5098(s32 a0) {
     s32 *v0;
@@ -3559,7 +3559,7 @@ void func_801A5098(s32 a0) {
 
 
 
-extern void func_8012AD44(s32 *a0, s16 a1);
+extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
     void func_801A50D4(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unkFC.sb = 0x8;
         ((void (*)(s32, s32))func_8012AD44)((int)arg0, 0x2);

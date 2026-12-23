@@ -325,7 +325,7 @@ extern u8 D_80078EAE;
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
 extern s32 func_8012C438(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 func_8012C890(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
 extern s32 func_8012C51C(void *a0, s32 a1);
 extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_8012C724(s32 a0, s32 a1);
@@ -649,7 +649,7 @@ extern void func_80137FD8(struct S8013A0A4 *a0, CVECTOR *a1, P_TAG *a2, s32 a3);
 extern s32 func_801380E0(s32 arg0);
 extern void func_801387B8(struct S8013A0A4 *arg0);
 extern void func_80138948(struct S8013A0A4 *a0);
-extern s16 func_80138DB8(s32 a0, u8 a1, s32 a2);
+extern s16 func_80138DB8(void *a0, u8 a1, s32 a2);
 extern void func_80138B88(struct S8013A0A4 *a0);
 extern void func_8013895C(s32 a0);
 extern s16 D_80127540[4];
@@ -660,7 +660,7 @@ extern void func_80138AB4(struct S8013A0A4 *a0, s32 arg1);
 extern void (*D_8017D904[])(void);
 extern void func_80138C30(struct S8013A0A4 *a0);
 extern void func_80139BE0(s32);
-extern s32 func_80138C60(s32 arg0, s32 arg1);
+extern s32 func_80138C60(struct S8013A0A4 *arg0, s32 arg1);
 extern void func_8013A9F8(Cursor_8013A9B4 *a0, s32 a1);
 extern void func_80138D58(struct S8013A0A4 *a0, u16 a1);
 extern s32 func_80014E80(s32 a0, s32 a1);
@@ -729,7 +729,7 @@ extern void func_8013A860(void);
 extern s32 func_8013A8BC(void);
 extern void func_8013A9B4(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1);
 extern s32 func_8013A8FC(struct S8013A0A4 *arg0);
-extern void func_8013AD38(void *a0, s32 a1, void *a2, void *a3);
+extern void func_8013AD38(void *a0, s32 a1, void *a2, s8 *a3);
 extern void func_8013B204(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1);
 extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 extern void func_8013B274(s32 a0, s32 a1, void *a2);
@@ -737,7 +737,7 @@ extern s32 D_800A5E60;
 extern s32 func_8013AB54(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s16 D_800D45F4[];   /* src0 (flat: [2*i]=x, [2*i+1]=y) */
 extern u8  D_8017D9D0[];   /* sign table, alt (when a1 < 0xC00) */
-extern void func_8013AD38(void *flag, s32 a1, void *out2, void *out3);
+extern void func_8013AD38(void *flag, s32 a1, void *out2, s8 *out3);
 extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 extern s16 D_8017DA48, D_8017DA4A, D_8017DA4C, D_8017DA4E, D_8017DA50, D_8017DA52;
 extern u16 D_800D45F6;
@@ -818,7 +818,7 @@ void func_8013B7F4(s32 a0, s32 a1) {
 extern s32 D_801966D8;
 extern s32 D_8019673C;
 
-void func_8013B83C(s32 a0, s32 a1, s32 a2) {
+void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
                        /* sizeof 0x1C */
     extern E_3B7AC_8013B7AC D_80196620[];
     extern s32 D_801966BC;
@@ -848,7 +848,7 @@ void func_8013B83C(s32 a0, s32 a1, s32 a2) {
         D_80196620[i].unkC = 0x100;
         D_80196620[i].unk18 = 0;
     }
-    switch (((Unkstruct_8017FA5C_2 *)a0)->unk0) {
+    switch (a0->unk0) {
     case 0x42:
         if (D_800B9A0E == 0) {
             func_8013BD74(&D_801966D8, a0);

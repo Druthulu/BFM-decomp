@@ -4,7 +4,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 /* guess_SpawnSmallObjectAtOrigin: starts a small object of kind a0 with parameter a1 and words a2, a3 at position (0, 0, 0)
  * Confidence medium, xref chain: guess_SpawnSmallObject(a0 & 0xFFFF, a1, 0, 0, 0, a2, a3): packs the record for func_80146AFC, the 0x58-byte guess_g_SmallObjectPool allocator
  * Names ledger: config/names.tsv guess_SpawnSmallObjectAtOrigin */
-s32 guess_SpawnSmallObjectAtOrigin(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 arg0, void *arg1, s32 arg2, s32 arg3)
 {
-    return (s32)guess_SpawnSmallObject(arg0 & 0xFFFF, (void *)arg1, 0, 0, 0, arg2, arg3);
+    return guess_SpawnSmallObject(arg0 & 0xFFFF, arg1, 0, 0, 0, arg2, arg3);
 }

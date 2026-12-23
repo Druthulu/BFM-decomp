@@ -28,7 +28,7 @@ extern void func_800CAED0(Unkstruct_80126B58 *a0);
 #include "../shared/slot_800CAE08/func_800CAE88__34360208.h"
 
 
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_801655E4(void *a0);
 extern M2C_UNK D_800D57F4;
 
@@ -39,9 +39,9 @@ extern M2C_UNK D_800D57F4;
 
 #include "common.h"
 
-extern void func_801599A4(void *a0);
+extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
-extern s32 guess_SpawnObject(s32 a0, s32 a1, s32 a2, s32 a3,
+extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3,
                           s32 a4, s32 a5, s32 a6, s32 a7);
 extern s32 func_80161208(void *a0);  /* canonical no-proto */
 
@@ -95,10 +95,10 @@ void func_800CAFC4(s32 a0) {
 
 void func_800CB038(Unkstruct_80126B58 *a0) {
     extern s32 D_800CBD74;
-    extern s32 func_8014659C(void);
+    extern Unkstruct_8001C9D0 *func_8014659C(void);
     extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
-    extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
+    extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
     extern void guess_PlaySoundUnlessSkipped(s32 a0);
     extern void guess_NextStep(void *a0);
@@ -125,15 +125,15 @@ void func_800CB038(Unkstruct_80126B58 *a0) {
 
 void func_800CB114(Unkstruct_80126B58 *a0) {
     extern void func_80162FF4(s32 a0, s32 a1, s32 a2, s32 a3);
-    extern void guess_AddVelocityToPos_2(s32 a0);
-    extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+    extern void guess_AddVelocityToPos_2(void *a0);
+    extern s32 guess_TickWaitTimer_2(void *a0);
     extern void guess_FreeObjectAndSubObject_6(void);
     extern s32 func_80163950(s32 a0);
     extern s32 func_801638A0(s32 a0, s32 *a1);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
     extern void guess_PlaySoundUnlessSkipped(s32 a0);
     extern void guess_NextStep(void *a0);
-    extern s32 func_80163408(s32 a0, s32 a1, s32 a2, s32 a3);
+    extern s32 func_80163408(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3);
     extern void func_80163328(s32 a0);
     extern s32 func_801632F0(s32 a0);
     extern void func_80162D28(s32 a0);
@@ -207,7 +207,7 @@ L2E4:
 
 void func_800CB304(void *a0) {
     extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-    extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+    extern s32 guess_TickWaitTimer_2(void *a0);
     extern void guess_NextStep(void *a0);
     extern void func_800CB3DC(void *a0);
     s32 pad[2];
@@ -350,9 +350,9 @@ void func_800CB4E4(Unkstruct_80126B58 *param_1) {
 
 
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-extern void guess_AddVelocityToPos_6(Unkstruct_80126B58 *param_1);
+extern void guess_AddVelocityToPos_6(Unkstruct_8011D030 *param_1);
 extern void func_800CB8A8(void*, s16);
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *param_1);
+extern s32 guess_TickWaitTimer_2(void *param_1);
 extern void guess_SetWaitTimer_2(void *param_1, s32 param_2);
 
 void func_800CB710(Unkstruct_80126B58 *param_1) {
@@ -374,9 +374,9 @@ void func_800CB710(Unkstruct_80126B58 *param_1) {
 
 
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
-extern void guess_AddVelocityToPos_6(Unkstruct_80126B58 *param_1);
+extern void guess_AddVelocityToPos_6(Unkstruct_8011D030 *param_1);
 extern void func_800CB8A8(void*, s16);
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *param_1);
+extern s32 guess_TickWaitTimer_2(void *param_1);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern void func_800CB874(s32 param_1);
 
@@ -401,9 +401,9 @@ void func_800CB7B8(s32 param_1) {
 /* guess_AddVelocityToPos_6: adds the velocity words +0x10, +0x14, +0x18 of a0 to its position words +0x4, +0x8, +0xC
  * Confidence medium, xref chain: +0x4 += +0x10, +0x8 += +0x14, +0xC += +0x18; guess_SetVelocityXZFromLocal writes +0x10/+0x18
  * Names ledger: config/names.tsv guess_AddVelocityToPos_6 */
-void guess_AddVelocityToPos_6(Unkstruct_80126B58 *param_1) {
+void guess_AddVelocityToPos_6(Unkstruct_8011D030 *param_1) {
     param_1->unk4.val += param_1->unk10.val;
-    param_1->unk8.val += param_1->unk14;
+    param_1->unk8.val += param_1->unk14.val;
     param_1->unkC.val += param_1->unk18.val;
 }
 

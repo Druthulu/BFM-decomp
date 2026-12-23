@@ -24,12 +24,12 @@ extern void func_800CAEC0(u8 *a0);
 
 
 extern M2C_UNK D_800CB26C;
-extern void guess_SetAnimScript(s32 *a0, s32 a1);
-extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
+extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
+extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_SetVertSpeed(s32 *a0, s32 a1);
-extern void func_801655E4(s32 a0);
+extern void func_801655E4(void *a0);
 extern void func_80156648(s32 *a0);
-extern s32 guess_SpawnObject(s32 a0, s32 a1, s32 a2, s32 a3, s32 sp5, s32 sp6, s32 sp7, s32 sp8);
+extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3, s32 sp5, s32 sp6, s32 sp7, s32 sp8);
 
 void func_800CAEC0(u8 *a0) {
     guess_SetAnimScript((s32 *)a0, (s32)&D_800CB26C);
@@ -98,7 +98,7 @@ void func_800CB054(void *arg0) {
 #include "common.h"
 
 
-extern s32 func_8014659C(void);
+extern Unkstruct_8001C9D0 *func_8014659C(void);
 extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 extern void guess_NextStep(void *a0);

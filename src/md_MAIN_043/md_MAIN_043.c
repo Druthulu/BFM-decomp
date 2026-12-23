@@ -5,7 +5,7 @@ void func_800CCB20(void *a0) {
     extern void guess_SaveGroundedPos(u8 *a0);
     extern void guess_ClearStoodOnActor(void *a0);
     extern void guess_ClearTiltVectors(s32 *a0);
-    extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
+    extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
     extern void guess_SetVertSpeed(s32 *a0, s32 a1);
     extern s32 func_800CCEA0(Unkstruct_80126B58 *a0);
 
@@ -33,14 +33,14 @@ void func_800CCBCC(s32 a0)
 {
     extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
-    extern void guess_AddMoveVectorThenSetVelocity(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
+    extern void guess_AddMoveVectorThenSetVelocity(void *arg0, s32 arg1, s32 arg2, s32 arg3);
     extern void guess_ApplyVelocity(s32 *a0);
     extern void func_8014ED28();
-    extern void guess_ClearMoveVector(s32 a0);
+    extern void guess_ClearMoveVector(void *a0);
     extern s32 func_8016151C(void *a0);
     extern s32 func_801725A4(u8 *a0);
     extern void guess_SetVertSpeed(s32 *a0, s32 a1);
-    extern void guess_SetAnimScript(s32 *a0, s32 a1);
+    extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_NextStep(void *a0);
     extern s32 func_800CCEAC(Unkstruct_80126B58 *a0);
     extern u8 D_800D53C0[];
@@ -66,10 +66,10 @@ void func_800CCBCC(s32 a0)
 
 void func_800CCC88(Unkstruct_80126B58 *a0) {
     extern void func_8014ED28(s32);
-    extern void guess_ClearMoveVector(s32);
+    extern void guess_ClearMoveVector(void *);
     extern s32 func_8016151C(void *);
     extern s32 func_801725A4(u8 *);
-    extern void guess_SetAnimScript(s32 *, s32);
+    extern void guess_SetAnimScript(Unkstruct_80126B58 *, s32);
     extern void guess_NextStep(void *);
     extern s16 D_800D5404[];
 
@@ -89,10 +89,10 @@ void func_800CCC88(Unkstruct_80126B58 *a0) {
 void func_800CCD04(void *a0) {
     extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
-    extern void guess_AddMoveVectorThenSetVelocity(s32 a0, s32 a1, s32 a2, s32 a3);
+    extern void guess_AddMoveVectorThenSetVelocity(void *a0, s32 a1, s32 a2, s32 a3);
     extern void guess_ApplyVelocity(s32 *a0);
     extern void func_8014ED28(s32);
-    extern void guess_ClearMoveVector(s32 a0);
+    extern void guess_ClearMoveVector(void *a0);
     extern s32 func_80161450(void *a0);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
     extern void guess_NextStep(void *a0);
@@ -119,8 +119,8 @@ void func_800CCD04(void *a0) {
 }
 
 
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *arg0);
-extern void func_801599A4(void *arg0);
+extern s32 guess_TickWaitTimer_2(void *arg0);
+extern void func_801599A4(Unkstruct_80126B58 *arg0);
 extern void func_80159B3C(void *arg0);
 extern s32 func_80161208(void *a0);
 
@@ -138,7 +138,7 @@ void func_800CCDC4(s32 a0)
 
 extern void func_8014B5C4(s32 *a0, s32 a1, s32 a2);
 extern void func_8013C9C4(void *a0);
-extern s32 guess_SpawnObject(s32 a0, s32 a1, s32 a2, s32 a3,
+extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3,
                           s32 sp5, s32 sp6, s32 sp7, s32 sp8);
 extern void guess_SpawnSmallObjectType2(s32 *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
@@ -164,7 +164,7 @@ s32 func_800CCEA0(Unkstruct_80126B58 *a0) {
 
 s32 func_800CCEAC(Unkstruct_80126B58 *a0)
 {
-    extern void func_801599A4(void *a0);
+    extern void func_801599A4(Unkstruct_80126B58 *a0);
     extern void func_80159B3C(void *a0);
     extern s16 currentLocationId;
 
@@ -242,11 +242,11 @@ void func_800CD31C(s32 arg0);
 
 
 void func_800CD054(Unkstruct_80126B58 *a0) {
-    extern s32 guess_SpawnObject(s32 a0, s32 a1, s32 a2, s32 a3,
+    extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3,
                               s32 a4, s32 a5, s32 a6, s32 a7);
     extern void guess_PlaySoundUnlessSkipped(s32 a0);
     extern s32 func_80012FC8(s32 a0, s32 a1, s32 a2, s32 a3);
-    extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+    extern s32 guess_TickWaitTimer_2(void *a0);
     extern void guess_NextStep(void *a0);
     extern u8 D_800CD704[];
     Poly12Obj *dp;
@@ -460,7 +460,7 @@ void func_800CD404(void *a0) {
 extern void func_800CD6D4(void);
 extern s32 func_80012FC8(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 rsin(s32 a0);
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+extern s32 guess_TickWaitTimer_2(void *a0);
 extern void guess_NextStep(void *a0);
 extern u8 D_800CD764[];
 

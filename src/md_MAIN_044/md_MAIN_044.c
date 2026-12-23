@@ -16,8 +16,8 @@ void func_800CCB28(s32 param_1) {
 
 
 extern void func_8014B5C4(s32 *a0, s32 a1, s32 a2);
-extern s32 guess_SpawnObject(s32 a0, s32 a1, s32 a2, s32 a3, s32 sp5, s32 sp6, s32 sp7, s32 sp8);
-extern void func_801599A4(void *a0);
+extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3, s32 sp5, s32 sp6, s32 sp7, s32 sp8);
+extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
 
 void func_800CCB78(Unkstruct_80126B58 *a0) {
@@ -32,7 +32,7 @@ void func_800CCB78(Unkstruct_80126B58 *a0) {
 extern void (*D_800CE1F4[])(s32);
 extern void guess_FreeObjectAndSubObject_21(void);
 extern s32 func_801619D0(s32 a0);
-extern s32 guess_SpawnSmallObjectAtOrigin(s32 a0, s32 a1, s32 a2, s32 a3);
+extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 
 void func_800CCBE4(s32 param_1) {
@@ -50,7 +50,7 @@ void func_800CCBE4(s32 param_1) {
 
 
 extern u8 D_800CEBEC;
-extern s32 func_8014659C(void);
+extern Unkstruct_8001C9D0 *func_8014659C(void);
 extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
 extern void func_800CCF58(arg0, arg1);
 extern void func_800CCE88(Ent_80164930_80164930 *param_1);
@@ -176,7 +176,7 @@ void func_800CCF58(arg0, arg1) Unkstruct_8001C9D0 *arg0; s16 arg1; {
 
 void func_800CCF68(s32 param_1)
 {
-    extern Ent_80164930_80164930 *func_8014C088(s32 a0, s32 a1);
+    extern Ent_80164930_80164930 *func_8014C088(void *a0, s32 a1);
     extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     s32 ptr;
 
@@ -214,7 +214,7 @@ extern void guess_NextStep(void *a0);
 
 
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-extern u16 guess_GetPadHeld(s32*);
+extern u16 guess_GetPadHeld(Unkstruct_80126B58 *);
 extern s32 func_80146608(s32, s32, s32, s32, s16, s32, s32, s32, s32);
 extern void guess_NextStep(void*);
 extern void guess_PlaySoundUnlessSkipped(s32);
@@ -310,25 +310,25 @@ void func_800CD1D4(s32 *s1) {
 
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s16 currentLocationId;
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+extern s32 guess_TickWaitTimer_2(void *a0);
 extern void func_800CD57C(Unkstruct_80126B58 *arg0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_800CD848(Unkstruct_80126B58 *param_1);
 extern void func_800CD780(s32 param_1);
 extern void func_800CD7A8(Ent_80164930_80164930 *a0, s32 a1);
 extern void func_80163194(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4);
-extern void guess_AddVelocityToPos_2(s32 *a0);
+extern void guess_AddVelocityToPos_2(void *a0);
 extern void func_800CD758(s32 param_1);
 extern void func_800CD63C(Unkstruct_80126B58 *a0, MATRIX *a1);
 extern s32 func_800CD894(void *a0);
-extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
+extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
-extern void guess_SetStep(s32 *a0, s16 a1);
+extern void guess_SetStep(void *a0, s16 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
-extern s32 func_80163408(s32 a0, s32 a1, s32 a2, s32 a3);
+extern s32 func_80163408(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3);
 extern void func_80163328(s32 arg0);
 extern s32 func_801632F0(void *arg0);
-extern s32 func_801632E0(s32 arg0);
+extern Unkstruct_801202A0 *func_801632E0(Ent_80164930_80164930 *arg0);
 extern void guess_NextStep(void *a0);
 
 void func_800CD2EC(s32 *s1) {
@@ -403,11 +403,11 @@ void func_800CD494(Unkstruct_80126B58 *arg0) {
 }
 
 
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+extern s32 guess_TickWaitTimer_2(void *a0);
 extern void guess_ClearObjectAndSubObject(u8 *);
 extern void func_800CD7A8(Ent_80164930_80164930 *a0, s32 a1);
 extern void func_80163194(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4);
-extern void guess_AddVelocityToPos_2(s32 *a0);
+extern void guess_AddVelocityToPos_2(void *a0);
 
 void func_800CD508(s32 param_1) {
     s32 obj = param_1;
@@ -563,7 +563,7 @@ void func_800CD948(Unkstruct_80126B58 *a0) {
 }
 
 
-extern Unkstruct_800B5BD8 *func_800D21C4(s32 a0, void *a1, s32 a2);
+extern Unkstruct_800B5BD8 *func_800D21C4(void *a0, void *a1, s32 a2);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern s32 D_800CE240;
@@ -585,7 +585,7 @@ void func_800CD984(s32 a0) {
 }
 
 
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+extern s32 guess_TickWaitTimer_2(void *a0);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_800CDA0C(int param_1)
 {
@@ -604,7 +604,7 @@ void func_800CDA44(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void *func_800D2294(s32 a0, void *a1);
+extern void *func_800D2294(void *a0, void *a1);
 extern void guess_BuildCircle12Points(void *a0, u16 a1);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
@@ -634,7 +634,7 @@ void func_800CDA80(int param_1)
 }
 
 
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
+extern s32 guess_TickWaitTimer_2(void *a0);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_800CDB4C(Unkstruct_80126B58 *param_1)
 {
@@ -790,9 +790,9 @@ void func_800CDE04(s32 param_1) {
 }
 
 
-extern void func_80169A4C(s32 a0, s32 a1);
+extern void func_80169A4C(void *a0, void *a1);
 extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
-extern void guess_AddVelocityToPos_4(s32 a0);
+extern void guess_AddVelocityToPos_4(void *a0);
 extern s32 func_80135168(u16 a0, u16 *a1, u16 *a2);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);

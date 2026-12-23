@@ -4817,7 +4817,7 @@ void func_8018EDE0(void) {
  *  anywhere in the TU. */
 extern s32 guess_TestGameFlag(s32 arg);
 extern void guess_SetGameFlag(s32 a0, s32 a1);
-extern void func_80178CBC(s32 arg0, s32 arg1);
+extern void func_80178CBC(Unkstruct_801202A0 *arg0, s32 arg1);
 
 void func_8018EDE8(void *a0) {
 
@@ -4877,7 +4877,7 @@ void func_8018EDE8(void *a0) {
 /* Declarations copied VERBATIM from src/ov_SC03_014/ov_SC03_014_jr_801848E4.c
  * (lines 43, 45, 58, 65, 2528, 2538, 2712, 3177, 3282).
  * Type mismatches resolved by casting AT THE USE (func_80178D18). */
-extern s32 func_801789AC(s32 arg0);
+extern s32 func_801789AC(Unkstruct_801202A0 *arg0);
 extern void func_80178D18(void);
 extern s32 guess_TestGameFlag(s32 arg);
 extern void func_80029514(s32);
@@ -5741,7 +5741,7 @@ void func_801901C0(s32 param_1) {
 void func_801902C0(void) {
 }
 
-extern void func_80178CBC(s32 a0, s32 a1);
+extern void func_80178CBC(Unkstruct_801202A0 *a0, s32 a1);
     extern short D_801E8604;
     void func_801902C8(void * arg0) {
         ((Unkstruct_801202A0 *)arg0)->unk2.s = 4;
@@ -5750,7 +5750,7 @@ extern void func_80178CBC(s32 a0, s32 a1);
 
 
 
-extern s32 func_801789AC(s32);
+extern s32 func_801789AC(Unkstruct_801202A0 *);
 extern void func_80178D18(void);
 
 #define SHARED_FN func_801902F4

@@ -12,7 +12,7 @@
 extern void func_8016EC0C(s32 a0, s32 a1);                /* match-first, arity 2 */
 extern s32 func_8012B4B8(int param_1);                        /* match-first, arity 1 */
 extern void func_801670E4(s32 a0, s32 a1, s32 a2, s32 a3); /* derive-decl, arity 4 */
-extern void func_80169A4C(s32 a0, s32 a1);                /* match-first, arity 2 */
+extern void func_80169A4C(void *a0, void *a1);                /* match-first, arity 2 */
 extern void func_8016A8FC(s32 a0);                        /* match-first, arity 1 */
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);                /* match-first, arity 2 */
 extern s32 func_8015E1B8(s32 a0);                        /* match-first, arity 1 */
@@ -353,7 +353,7 @@ void func_80146360(void)
 
 #include "../shared/ov/func_80146608.h"
 
-extern s32 guess_SpawnObject(s32 a0, s32 a1, s32 a2, s32 a3, s32 sp5, s32 sp6, s32 sp7, s32 sp8);
+extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3, s32 sp5, s32 sp6, s32 sp7, s32 sp8);
 
 #include "../shared/ov/func_801466B4.h"
 
@@ -1063,7 +1063,7 @@ s32 func_80148E54(s32 arg0) {
 
 #include "../shared/ov/func_80149D9C.h"
 
-extern s32 func_80149F2C(s32 a0, s32 a1);
+extern s32 func_80149F2C(s32 a0, Unkstruct_801202A0 *a1);
 #include "../shared/ov/func_80149DD8.h"
 
 #include "../shared/ov/func_80149E94.h"
@@ -1798,7 +1798,7 @@ extern u8 D_8018876C[];
 extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s32 ratan2(s32 a0, s32 a1);
-extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3);
+extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, Vec3s *a3);
 extern s32 func_80012A60(s32 a0, s32 a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -3111,7 +3111,7 @@ extern void func_80149020(Unkstruct_80126B58 *a0);
 #include "common.h"
 
 s32 func_8014ED28(s32 a0);
-void guess_ClearMoveVector(s32 a0);
+void guess_ClearMoveVector(void *a0);
 s32 func_8014CC28(s32 a0);
 s32 func_8014FA04(s32 a0);
 

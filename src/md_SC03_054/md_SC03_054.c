@@ -2,7 +2,7 @@
 
 extern s32 guess_GetStoryProgress(void);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_80178CBC(s32 a0, s32 a1);
+extern void func_80178CBC(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80029514(s32 a0);
 extern void guess_SetGameFlag(s32 a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 a0);
@@ -62,7 +62,7 @@ void func_801EF558(Unkstruct_801202A0 *param_1) {
 
 INCLUDE_RODATA("asm/md_SC03_054/nonmatchings/md_SC03_054", D_801EF468);
 
-extern s32 func_801789AC(s32 a0);
+extern s32 func_801789AC(Unkstruct_801202A0 *a0);
 extern s32 func_80178970(s32 a0);
 extern void func_80178D18(s32 a0);
 extern void func_80186890(s32 a0);
@@ -72,7 +72,7 @@ extern void func_800D0CA0(s32 a0);
 extern s32 func_800D0CE0(void);
 extern s32 func_8001AAA0(s32 a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_80178CBC(s32 a0, s32 a1);
+extern void func_80178CBC(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80029514(s32 a0);
 extern void guess_SetGameFlag(s32 a0, s32 a1);
 extern s32 func_800D0F4C(s32 a0);

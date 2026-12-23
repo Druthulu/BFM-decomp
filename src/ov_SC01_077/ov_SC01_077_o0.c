@@ -19,7 +19,7 @@ extern s32 D_80187270;
 extern s32 D_801DAB24;
 extern s32 D_801DAAC0;
 
-void func_8013B83C(s32 a0, s32 a1, s32 a2);
+void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2);
 void func_8013BD74(void *a0, s32 a1);
 
 void func_8013B568(s32 arg0) {
@@ -89,7 +89,7 @@ extern s32 D_801DAB24;
 
 void func_8013BD74(void *a0, s32 a1);
 
-void func_8013B83C(s32 a0, s32 a1, s32 a2) {
+void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
                        /* sizeof 0x1C */
     extern E_3B7AC_8013B7AC D_801DAA08_e[] __asm__("D_801DAA08");
     extern s32 D_801DAAA4;
@@ -119,7 +119,7 @@ void func_8013B83C(s32 a0, s32 a1, s32 a2) {
         D_801DAA08_e[i].unkC = 0x100;
         D_801DAA08_e[i].unk18 = 0;
     }
-    switch (((Unkstruct_8017FA5C_2 *)a0)->unk0) {
+    switch (a0->unk0) {
     case 0x42:
         if (D_800B9A0E == 0) {
             func_8013BD74(&D_801DAAC0, a0);

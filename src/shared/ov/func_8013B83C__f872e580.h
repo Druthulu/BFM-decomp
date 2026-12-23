@@ -1,6 +1,6 @@
 /* func_8013B83C — shared body (overlay slot 0x80128158, h_exact f872e580). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8013B83C(s32 a0, s32 a1, s32 a2) {
+void func_8013B83C(Unkstruct_8017FA5C_2 *a0, s32 a1, s32 a2) {
                        /* sizeof 0x1C */
     extern E_3B7AC_8013B7AC D_801DAA08_e[] __asm__("D_8018FA00");
     extern s32 D_8018FA9C;
@@ -30,7 +30,7 @@ void func_8013B83C(s32 a0, s32 a1, s32 a2) {
         D_801DAA08_e[i].unkC = 0x100;
         D_801DAA08_e[i].unk18 = 0;
     }
-    switch (*(u8 *)a0) {
+    switch (a0->unk0) {
     case 0x42:
         if (D_800B9A0E == 0) {
             func_8013BD74(&D_8018FAB8, a0);

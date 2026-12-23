@@ -3284,7 +3284,5 @@ func_8017E30C	src/ov_SC01_008/ov_SC01_008_jr_8017BE9C.c	DECL-PARAM	PENDING-TYPE:
 func_8017E978	src/ov_SC01_005/ov_SC01_005_jr_8017C340.c	DECL-PARAM	PENDING-TYPE: 1 decl lines; arg1 s32 vs Panel_8017E978 * (typing waves T15/T22-T29)	T8	ov_SC01_005:0x8017E988 addu $s2, $a1, $zero
 func_801806A0	src/ov_SC05_010/ov_SC05_010_jr_8017C8D0.c	DECL-PARAM	PENDING-TYPE: 2 decl lines; arg0 s32 vs Work * (typing waves T15/T22-T29)	T8	ov_SC05_010:0x801806A8 addu $s1, $a0, $zero
 guess_AddVelocityToPos	src/shared/ov/func_8012931C.h	DECL-PARAM	PENDING-TYPE: 1 decl lines; arg0 s32 vs S800D22E4 * (typing waves T15/T22-T29)	T8	md_MAIN_039:0x800CBBDC lw $v0, 0x4($a0)
-guess_AddVelocityToPos_4	src/resident/resident_jr_800D128C.c	DECL-PARAM	PENDING-TYPE: 1450 decl lines; arg0 s32 vs S800D22E4 * (typing waves T15/T22-T29)	T8	md_MAIN_039:0x800CBBDC lw $v0, 0x4($a0)
-guess_ApplyAccelAndVelocity	src/shared/ov/func_8012AD80.h	DECL-PARAM	PENDING-TYPE: 8 decl lines; arg0 S800D22E4 * vs s32 (typing waves T15/T22-T29)	T8	ov_MAIN_012:0x8012AD80 lw $v0, 0x10($a0)
 guess_BuildCircle12Points	src/800.c	DECL-PARAM	PENDING-TYPE: 1 decl lines; arg0 s32 vs Poly12Obj * (typing waves T15/T22-T29)	T8	main:0x800233D4 addu $s4, $a0, $zero
 guess_DrawGaugeBar	src/shared/ov/func_801412A8.h	DECL-PARAM	PENDING-TYPE: 60 decl lines; arg0 int vs Blk16_8018A8B8 * (typing waves T15/T22-T29)	T8	ov_MAIN_012:0x801412A8 addu $t6, $a0, $zero

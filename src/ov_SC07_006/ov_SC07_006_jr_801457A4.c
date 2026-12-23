@@ -285,7 +285,7 @@ extern u8 D_80078EAE;
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
 extern s32 func_8012C438(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 func_8012C890(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
 extern s32 func_8012C51C(void *a0, s32 a1);
 extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern void func_8012C724(s32 a0, s32 a1);
@@ -570,7 +570,7 @@ extern void func_80137FD8(struct S8013A0A4 *a0, CVECTOR *a1, P_TAG *a2, s32 a3);
 extern void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work);
 extern void func_801387B8(struct S8013A0A4 *arg0);
 extern void func_80138948(struct S8013A0A4 *a0);
-extern s16 func_80138DB8(s32 a0, u8 a1, s32 a2);
+extern s16 func_80138DB8(void *a0, u8 a1, s32 a2);
 extern void func_80138B88(struct S8013A0A4 *a0);
 extern void func_8013895C(s32 a0);
 extern s16 D_80127540[4];
@@ -644,7 +644,7 @@ extern void func_8013A860(void);
 extern s32 func_8013A8BC(void);
 extern void func_8013A9B4(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1);
 extern s32 func_8013A8FC(struct S8013A0A4 *arg0);
-extern void func_8013AD38(void *a0, s32 a1, void *a2, void *a3);
+extern void func_8013AD38(void *a0, s32 a1, void *a2, s8 *a3);
 extern void func_8013B204(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1);
 extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 extern void func_8013B274(s32 a0, s32 a1, void *a2);
@@ -2205,7 +2205,7 @@ extern s16 currentLocationId;
 #include "../shared/ov/func_80149D9C.h"
 
 
-extern s32 func_80149F2C(s32 a0, s32 a1);
+extern s32 func_80149F2C(s32 a0, Unkstruct_801202A0 *a1);
 #include "../shared/ov/func_80149DD8.h"
 
 
@@ -2213,7 +2213,7 @@ extern s32 func_80149F2C(s32 a0, s32 a1);
 
 
 extern s32 func_80144A04(Unkstruct_801202A0 *a0);
-extern void func_801599A4(void *a0);
+extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
 extern void func_8016EDEC(s32 _arg0, s32 _arg1, s32 _arg2);
 #include "../shared/ov/func_80149F2C.h"
@@ -2815,7 +2815,7 @@ extern s32 func_8014CD0C(u8 *a0);
 // K&R decls, so the header rewrite has no collateral conflict (checked).
 
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
-extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3);
+extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, Vec3s *a3);
 extern s32 func_8014C918(Unkstruct_80126B58 *a0, s32 a1);
 
 s32 func_8014CF04(s32 param_1, void *param_2, void *param_3) {
@@ -3040,7 +3040,7 @@ extern s16 currentLocationId;
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern s32 ratan2(s32 a0, s32 a1);
-extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3);
+extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, Vec3s *a3);
 extern s32 func_80012A60(s32 a0, s32 a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);

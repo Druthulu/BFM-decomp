@@ -4,7 +4,7 @@
 
 
 
-extern void func_80178CBC(s32, s32);
+extern void func_80178CBC(Unkstruct_801202A0 *, s32);
     extern short D_801F0B24;
     void func_801EF46C(short *a0) {
         *(short *)((char *)a0 + 0x2) = 0xF;   /* constant from the real-TU diff (li v0,0xF) */
@@ -13,8 +13,8 @@ extern void func_80178CBC(s32, s32);
     }
 
 
-extern s32 func_801789AC(s32 a0);
-extern void func_80178CBC(s32 a0, s32 a1);
+extern s32 func_801789AC(Unkstruct_801202A0 *a0);
+extern void func_80178CBC(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_80178970(s32 *a0);
 extern void guess_SetGameFlag(s32 a0, s32 a1);
 extern void func_80029514(s32 a0);
@@ -103,7 +103,7 @@ extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *, s32);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *);
 extern void func_80187344(Unkstruct_801202A0 *);
 extern s32 guess_TestGameFlag(s32);
-extern void func_80178CBC(s32, s32);
+extern void func_80178CBC(Unkstruct_801202A0 *, s32);
 extern short D_801F0900;
 extern short D_801F0E10;
 extern short D_801F0DD0;
@@ -156,7 +156,7 @@ extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *, s32);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *);
 extern void func_80187344(Unkstruct_801202A0 *);
 extern s32 guess_TestGameFlag(s32);
-extern void func_80178CBC(s32, s32);
+extern void func_80178CBC(Unkstruct_801202A0 *, s32);
 extern short D_801F0900;
 extern short D_801F0A6C;
 extern short D_801F0A9C;
@@ -185,8 +185,8 @@ void func_801EF734(void *a0) {
 
 extern s32 func_80178970(s32 *a0);
 extern void func_80178D18(u8 *a0);
-extern void func_80178CBC(s32, s32);
-extern s32 func_801789AC(s32 a0);
+extern void func_80178CBC(Unkstruct_801202A0 *, s32);
+extern s32 func_801789AC(Unkstruct_801202A0 *a0);
 extern void func_80185874(short *a0);
 extern void guess_SetGameFlag(s32, s32);
 

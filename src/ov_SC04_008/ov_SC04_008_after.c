@@ -622,7 +622,7 @@ extern s32 ratan2(s32, s32);
 
 #include "../shared/ov/func_80149D9C.h"
 
-extern s32 func_80149F2C(s32 a0, s32 a1);
+extern s32 func_80149F2C(s32 a0, Unkstruct_801202A0 *a1);
 #include "../shared/ov/func_80149DD8.h"
 
 #include "../shared/ov/func_80149E94.h"
@@ -1147,7 +1147,7 @@ extern void func_8012AAAC(void *arg0);
 
 extern s16 currentLocationId;
 extern s32 ratan2(s32 a0, s32 a1);
-extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, s32 a3);
+extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, Vec3s *a3);
 extern s32 func_80012A60(s32 a0, s32 a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);

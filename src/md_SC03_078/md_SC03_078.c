@@ -169,7 +169,7 @@ void func_801EF928(void *a0) {
 
 /* MATRIX 0x20: short m[3][3] @0x00 (18B) + 2B pad, long t[3] @0x14  (PsyQ layout) */
 
-extern u16  guess_GetPadPressed(s32 *a0);
+extern u16  guess_GetPadPressed(Unkstruct_80126B58 *a0);
 extern s32  guess_EaseToward(s32 a0, s32 a1, s32 a2);
 extern s32  func_80012ABC(s32 a0, s32 a1, s32 a2);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
@@ -277,8 +277,8 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 
 
 extern u8 *D_80126B10;
-extern s32 func_801789AC(s32 a0);
-extern void func_80178CBC(s32 a0, s32 a1);
+extern s32 func_801789AC(Unkstruct_801202A0 *a0);
+extern void func_80178CBC(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80174438(s32 a0);
 
 void func_801EFCAC(Unkstruct_801202A0 *param_1) {
@@ -312,7 +312,7 @@ void func_801EFD40(void *a0) {
     extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
     extern u8 D_801EFE94[];
     extern void (*D_801EFF1C[])(void);
-    extern s32 func_80178B18(s32 a0, s32 a1);
+    extern s32 func_80178B18(Unkstruct_801202A0 *a0, s32 a1);
 
     s32 s0 = (s32)a0;
 

@@ -35,11 +35,11 @@ extern void func_801E8200(void);
 extern void func_800D2624(void);
 extern void func_801E821C(void);
 extern s32 guess_SjisToGlyphCodes(u8 *, u8 *);
-extern u32 *func_800D2650(s32, u8 *, s16, s16, s32, s32);
-extern u8 *func_800D27DC(s32, s32, void *, s16, s32);
-extern u32 *func_800D29F8(s32, s32, void *, s16, s32);
+extern u32 *func_800D2650(u32 *, u8 *, s16, s16, s32, s32);
+extern u8 *func_800D27DC(s32, u8 *, void *, s16, s32);
+extern u32 *func_800D29F8(s32, u32 *, void *, s16, s32);
 extern s32 func_801E8D70(s32, s16, s16, s16, s32 *);
-extern s32 func_801E8A80(s32 ot, Unkstruct_8017C120 *s, s16 c);
+extern s32 func_801E8A80(u32 *ot, Unkstruct_8017C120 *s, s16 c);
 extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 extern s32 func_801E8D70(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s32 *arg4);
 extern u32 guess_IntToBcd_5(s32 a0, s32 a1);
@@ -88,7 +88,7 @@ extern void func_8012A094(s32 a0);
 extern void func_801EA600(Unkstruct_80126948 *a0);
 extern void func_801EA53C(void);
 extern void func_801EA63C(s32 arg0);
-extern u16  guess_GetPadPressed(s32 *a0);
+extern u16  guess_GetPadPressed(Unkstruct_80126B58 *a0);
 extern s32  guess_EaseToward(s32 a0, s32 a1, s32 a2);
 extern s32  func_80012ABC(s32 a0, s32 a1, s32 a2);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
@@ -101,8 +101,8 @@ extern s32 func_801EA88C(void);
 
 #include "common.h"
 
-extern s32 func_801789AC(s32 a0);
-extern void func_80178CBC(s32 a0, s32 a1);
+extern s32 func_801789AC(Unkstruct_801202A0 *a0);
+extern void func_80178CBC(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80174438(s32 a0);
 extern u8 *D_80126B10;
 extern s16 func_80186450(void);
@@ -308,7 +308,7 @@ extern void guess_FreeActorDuringSpawn(void *a0);
 extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 func_80178B18(s32 a0, s32 a1);
+extern s32 func_80178B18(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_801EAD2C(Unkstruct_801202A0 *a0) {
     extern s32 D_801F1D5C;

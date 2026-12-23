@@ -1215,7 +1215,7 @@ void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2) {
 extern void *func_801465C0(void) __asm__("func_801465C0");  /* the slot overlay's guess_AllocSpriteObject; resident keeps the placeholder (T9 B1: symbols.resident.txt is stacked by every overlay) */
 extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
 
-Unkstruct_800B5BD8 *func_800D21C4(s32 arg0, s32 arg1, s32 arg2) {
+Unkstruct_800B5BD8 *func_800D21C4(void *arg0, s32 arg1, s32 arg2) {
     Unkstruct_800B5BD8 *s0 = (Unkstruct_800B5BD8 *)KR_AS(void *, func_801465C0)(arg0);
     if (s0 != 0) {
         func_8001CC3C(s0, arg1, 0, 0);
@@ -1241,11 +1241,11 @@ Unkstruct_800B5BD8 *func_800D21C4(s32 arg0, s32 arg1, s32 arg2) {
 extern void *func_801465C0(void) __asm__("func_801465C0");  /* the slot overlay's guess_AllocSpriteObject; resident keeps the placeholder (T9 B1: symbols.resident.txt is stacked by every overlay) */
 extern void func_8001CB6C(u8 *, s32, s32, s32);
 
-u8 *func_800D222C(s32 arg0, s32 arg1, s32 arg2) {
-    u8 *p = KR_AS(void *, func_801465C0)(arg0);
+Unkstruct_800B5BD8 *func_800D222C(void *arg0, s32 arg1, s32 arg2) {
+    Unkstruct_800B5BD8 *p = KR_AS(void *, func_801465C0)(arg0);
     if (p != 0) {
         func_8001CB6C(p, arg1, 0, 0);
-        p[0x27] = arg2;
+        p->head.unk24.b.unk27.u = arg2;
         return p;
     }
     return 0;
@@ -1257,7 +1257,7 @@ u8 *func_800D222C(s32 arg0, s32 arg1, s32 arg2) {
 extern void *func_801465C0(void) __asm__("func_801465C0");  /* the slot overlay's guess_AllocSpriteObject; resident keeps the placeholder (T9 B1: symbols.resident.txt is stacked by every overlay) */
 extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
 
-void *func_800D2294(s32 arg0, void *arg1) {
+void *func_800D2294(void *arg0, void *arg1) {
     void *p = KR_AS(void *, func_801465C0)(arg0);
     if (p) {
         guess_InitObjectKind6(p, arg1);
@@ -1270,7 +1270,8 @@ void *func_800D2294(s32 arg0, void *arg1) {
 /* guess_AddVelocityToPos_4: adds the velocity words +0x10, +0x14, +0x18 of a0 to its position words +0x4, +0x8, +0xC
  * Confidence medium, xref chain: +0x4 += +0x10, +0x8 += +0x14, +0xC += +0x18; guess_SetVelocityXZFromLocal writes +0x10/+0x18
  * Names ledger: config/names.tsv guess_AddVelocityToPos_4 */
-void guess_AddVelocityToPos_4(S800D22E4 *p) {
+void guess_AddVelocityToPos_4(void *a0) {
+    S800D22E4 *p = a0;
     p->f4 += p->f10;
     p->f8 += p->f14;
     p->fC += p->f18;

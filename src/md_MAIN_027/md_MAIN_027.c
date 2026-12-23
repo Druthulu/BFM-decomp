@@ -23,10 +23,10 @@ extern void func_800CAEC0(s32 a0);
 #include "../shared/slot_800CAE08/func_800CAE88__3eeb9c91.h"
 
 
-extern void func_801599A4(void *a0);
+extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_800CAF5C(s32 *a0);
 extern s32 func_80165910(void);
-extern void func_801655E4(s32 a0);
+extern void func_801655E4(void *a0);
 
 void func_800CAEC0(s32 a0) {
     func_801599A4((void *)a0);
@@ -44,7 +44,7 @@ void func_800CAF18(void) {
 void func_800CAF20(void) {
 }
 
-extern void guess_SetState(s32 *a0, s16 a1);
+extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_800CAFEC(s32 *a0);
 void func_800CAF28(s32 *a0) {
     guess_SetState(a0, 32);
@@ -52,7 +52,7 @@ void func_800CAF28(s32 *a0) {
 }
 
 
-extern void guess_SetState(s32 *a0, s16 a1);
+extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_800CAF90(Unkstruct_80126B58 *a0);
 void func_800CAF5C(s32 *a0) {
     guess_SetState(a0, 32);
@@ -130,7 +130,7 @@ extern s32 func_80161208(void *a0);
 extern s32 func_80165A20(s32 a0);
 extern void guess_SetAnim(s32 a0, s32 a1);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
-extern s32 guess_SpawnObject(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
+extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_NextStep(void *a0);
 
@@ -151,9 +151,9 @@ void func_800CB108(s32 a0) {
 
 extern s32 func_80161208(void *a0);
 extern s32 func_80165A20(s32 a0);
-extern u16 guess_GetPadPressed(s32 *a0);
+extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
 extern void func_8012A62C(s32 a0);
-extern void func_801599A4(void *a0);
+extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
 extern s32 D_80078EC8;
 
@@ -197,11 +197,11 @@ void func_800CB270(Ent_80164930_80164930 *param_1)
 }
 
 
-extern s32 func_8014659C(void);
+extern Unkstruct_8001C9D0 *func_8014659C(void);
 extern void func_8001C2C4(s32 a0);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
-extern void func_801466B4(u16 a0, s32 a1, s32 a2, s32 a3, s32 a4);
+extern void func_801466B4(u16 a0, void *a1, s32 a2, s32 a3, s32 a4);
 extern void guess_NextStep(void *a0);
 extern void func_800CB7FC(s32 a0);
 
@@ -242,8 +242,8 @@ void func_800CB2CC(s32 arg0) {
 
 
 extern void func_800CB82C(Unkstruct_80126B58 *a0, Base_CBA44_t *a1);
-extern s32 guess_TickWaitTimer_2(Unkstruct_80126B58 *a0);
-extern void guess_ClearMoveVector(s32 a0);
+extern s32 guess_TickWaitTimer_2(void *a0);
+extern void guess_ClearMoveVector(void *a0);
 extern void guess_NextStep(void *a0);
 
 void func_800CB3E0(s32 a0) {
@@ -281,12 +281,12 @@ void func_800CB3E0(s32 a0) {
 extern s32 D_80078EC8;
 extern void func_800CB82C(Unkstruct_80126B58 *a0, Base_CBA44_t *a1);
 extern s32 guess_IsDirectionHeld(Unkstruct_80126B58 *a0);
-extern void guess_ClearMoveVector(s32 a0);
+extern void guess_ClearMoveVector(void *a0);
 extern s32 func_80148D44(s32 a0);
 extern void func_80162FF4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_800134FC(s32 a0, void *a1, void *a2);
 extern void func_8001599C(void *a0, VECTOR *a1);
-extern void guess_AddVelocityToPos_2(s32 a0);
+extern void guess_AddVelocityToPos_2(void *a0);
 extern void func_800CBCB4(void *a0);
 extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s16 currentLocationId;

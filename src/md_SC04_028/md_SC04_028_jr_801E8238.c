@@ -48,8 +48,8 @@ extern u8 func_801E8208(u32 a0);
 
 void func_801E8238(Unkstruct_801202A0 *arg0) {
 
-    extern s32 func_801789AC(s32 a0);
-    extern void func_80178CBC(s32 a0, s32 a1);
+    extern s32 func_801789AC(Unkstruct_801202A0 *a0);
+    extern void func_80178CBC(Unkstruct_801202A0 *a0, s32 a1);
     extern void func_80174438(s32 a0);
     extern s32 func_80186460(s32 a0);
     extern s16 func_80186450(void);
@@ -266,7 +266,7 @@ extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *, s32);
 extern void guess_FreeActorDuringSpawn(void *);
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *, s32);
-extern void func_80178B18(s32, s32);
+extern void func_80178B18(Unkstruct_801202A0 *, s32);
 
 void func_801E868C(Unkstruct_801202A0 *a0) {
     extern s32 D_801EFADC;

@@ -27,9 +27,9 @@ extern void func_800CAEB0(void *a0);
 #include "../shared/slot_800CAE08/func_800CAE78__3873a7ac.h"
 
 
-extern void func_801599A4(void *a0);
+extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern s32 func_80165910(void);
-extern void func_801655E4(s32 a0);
+extern void func_801655E4(void *a0);
 extern void func_8016629C(void *a0);
 void func_800CAEB0(void *a0) {
     func_801599A4(a0);
@@ -52,7 +52,7 @@ extern void guess_SetTexAnim(s32 a0, s32 a1);
 #undef SHARED_FN
 
 
-extern void guess_SetState(s32 *a0, s16 a1);
+extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_800CAFFC(void *a0);
 void func_800CAF38(s32 *a0) {
     guess_SetState(a0, 31);
@@ -60,7 +60,7 @@ void func_800CAF38(s32 *a0) {
 }
 
 
-extern void guess_SetState(s32 *a0, s16 a1);
+extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_800CAFA0(Unkstruct_80126B58 *a0);
 void func_800CAF6C(s32 *a0) {
     guess_SetState(a0, 31);
@@ -94,13 +94,13 @@ void func_800CAFDC(void) {
 
 
 void func_800CB034(void *a0) {
-    extern u16 guess_GetPadPressed(s32 *a0);
+    extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
     extern s32 func_80165A20(s32 a0);
-    extern void func_801599A4(void *a0);
+    extern void func_801599A4(Unkstruct_80126B58 *a0);
     extern void func_80159B3C(void *a0);
-    extern void guess_SetAnimScript(s32 *a0, s32 a1);
+    extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
     extern s32 func_80148AFC(void *a0);
-    extern void func_80146DE8(s32 *a0, s32 a1, s32 a2, s32 a3);
+    extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
     extern void guess_SetVelocityFromMoveVector(s32 a0);
     extern void guess_ApplyVelocity(s32 *a0);
     extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
@@ -160,7 +160,7 @@ void func_800CB148(s32 a0) {
 s32 func_800CB17C(Unkstruct_80126B58 *a0) {
     extern void func_8012A304(s32 a0, s32 a1);
     extern void guess_SetVertSpeed(s32 a0, s32 a1);
-    extern void guess_SetAnimScript(s32 *a0, s32 a1);
+    extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_PlaySoundUnlessSkipped(s32 a0);
     extern void guess_SpawnSmallObjectType2(s32 a0, s32 a1);
     extern void guess_SaveGroundedPos(Unkstruct_80126B58 *a0);

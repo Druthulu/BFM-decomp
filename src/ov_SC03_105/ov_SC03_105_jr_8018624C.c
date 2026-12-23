@@ -25,7 +25,7 @@ extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
 extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void func_8013C9C4(void *a0);
 extern s32 func_80147054(void *a0);
-extern s32 func_801789AC(s32 a0);
+extern s32 func_801789AC(Unkstruct_801202A0 *a0);
 extern void func_80178D18(void);
 extern void func_8017BF08(void *a0, void *a1, s32 a2, s32 a3);
 extern void func_8017E08C(void);
@@ -347,7 +347,7 @@ void func_801867D0(s32 a0)
 
 
 
-extern s32 func_80178B18(s32, s32);
+extern s32 func_80178B18(Unkstruct_801202A0 *, s32);
 
 void func_80186AE8(void *arg0) {
 

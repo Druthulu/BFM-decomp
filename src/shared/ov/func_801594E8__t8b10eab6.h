@@ -1,6 +1,6 @@
 /* func_801594E8 — shared body (overlay slot 0x80128158, h_text 8b10eab6). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_801594E8(s32 param_1, s32 param_2)
+void func_801594E8(Unkstruct_80126B58 *param_1, s32 param_2)
 {
     extern void func_80029274(void);
     extern void func_80029044(void);
@@ -39,7 +39,7 @@ void func_801594E8(s32 param_1, s32 param_2)
         func_800291A0(0x2C, t.d);
         func_800291A0(0x2D, t.e);
         p->unk4.v2.unk0 = saved;
-        ((void (*)(s32))func_8014BEC0)(param_1);
+        ((void (*)(Unkstruct_80126B58 *))func_8014BEC0)(param_1);
         func_8002AB64();
         func_80029514(2);
         ((void(*)(u8 *))func_800D185C)(D_800D3A44);

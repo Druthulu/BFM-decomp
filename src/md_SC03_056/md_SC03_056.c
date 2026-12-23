@@ -3,7 +3,7 @@
 
 
 
-extern void func_80178CBC(s32*, s32);
+extern void func_80178CBC(Unkstruct_801202A0 *, s32);
     extern short D_801CC890;
     void func_801CBB54(Unkstruct_801202A0 *arg0) {
         arg0->unk2.s = 10;
@@ -32,7 +32,7 @@ void func_801CBB80(u8 * a0)
 
 
 
-extern void func_80178CBC(s32 *a0, s32 a1);
+extern void func_80178CBC(Unkstruct_801202A0 *a0, s32 a1);
     extern short D_801CC950;
     void func_801CBBDC(void *a0) {
         *(short *)((char *)a0 + 0x2) = 0xE;
