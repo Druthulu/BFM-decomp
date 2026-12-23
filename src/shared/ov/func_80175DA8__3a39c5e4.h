@@ -29,7 +29,7 @@ void func_80175DA8(param_1)
     u16 v;
 
     p = (Sp_80175DA8 *)(guess_g_PacketBufferBase[(s16)param_1].vx + guess_g_PacketBufferUsed[(s16)param_1].vx * 4);
-    *(Sp_80175DA8 **)((u8 *)s + (s16)param_1 * 4 + 0x28) = p;
+    s->unk28[(s16)param_1] = p;
     i = 0;
     do {
         p->tag = ((u32)(p - 1) & 0xFFFFFF) | 0x4000000;
@@ -59,26 +59,26 @@ void func_80175DA8(param_1)
                                      (s16)(s->unk12 + 9));
     func_8005A600((s32)p, 0, 0, 0x16, 0);
     p->tag = ((u32)(p - 1) & 0xFFFFFF) | 0x2000000;
-    *(Sp_80175DA8 **)((u8 *)s + (s16)param_1 * 4 + 0x30) = p;
+    s->unk30[(s16)param_1] = p;
     p++;
     {
         s32 acc = guess_g_PacketBufferUsed[(s16)param_1].vx;
         guess_g_PacketBufferUsed[(s16)param_1].vx =
-            acc + (((s32)p - *(s32 *)((u8 *)s + (s16)param_1 * 4 + 0x28)) >> 2);
+            acc + (((s32)p - (s32)s->unk28[(s16)param_1]) >> 2);
     }
 
-    p = *(Sp_80175DA8 **)((u8 *)s + (s16)param_1 * 4 + 0x28);
+    p = s->unk28[(s16)param_1];
     if (base[0x48] != 0) {
-        *((u8 *)p + 0xD) = 0;
+        p->uv.t.v0 = 0;
     } else {
-        *((u8 *)p + 0xD) = 0xA0;
+        p->uv.t.v0 = 0xA0;
     }
 
     {
-        u8 *q1 = *(u8 **)((u8 *)s + (s16)param_1 * 4 + 0x28);
-        *(u16 *)(q1 + 0x22) = 0x6CD6;
+        Sp_80175DA8 *q1 = s->unk28[(s16)param_1];
+        q1[1].uv.t.clut = 0x6CD6;
         if (base[0x48] & 0x80) {
-            *(u16 *)(q1 + 0x20) = D_801821E0;
+            q1[1].uv.tile.w = D_801821E0;
             arg = (s32)&D_800D45D4;
         } else {
             u16 *tt = D_801821D4;
@@ -87,29 +87,29 @@ void func_80175DA8(param_1)
                 k--;
                 tt += k;
             }
-            *(u16 *)(q1 + 0x20) = *tt;
+            q1[1].uv.tile.w = *tt;
             arg = D_8018228C[base[0x48]];
         }
     }
     guess_AllocRenderWorkRecord(arg);
 
     {
-        u8 *q2 = *(u8 **)((u8 *)s + (s16)param_1 * 4 + 0x28);
+        Sp_80175DA8 *q2 = s->unk28[(s16)param_1];
         t = (s32)(*(u16 *)(base + 0x2E) << 16);
         if (t != 0) {
-            q2[0x49] = D_80182274[t >> 20];
+            q2[3].uv.t.v0 = D_80182274[t >> 20];
         } else {
-            q2[0x49] = 0xA0;
+            q2[3].uv.t.v0 = 0xA0;
         }
     }
 
     {
-        u8 *q3 = *(u8 **)((u8 *)s + (s16)param_1 * 4 + 0x28);
+        Sp_80175DA8 *q3 = s->unk28[(s16)param_1];
         v = *(u16 *)(base + 0x40);
         if (v < 100) {
-            q3[0x5D] = D_80182260[v / 5];
+            q3[4].uv.t.v0 = D_80182260[v / 5];
         } else {
-            q3[0x5D] = 0;
+            q3[4].uv.t.v0 = 0;
         }
     }
 

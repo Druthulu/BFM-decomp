@@ -14,10 +14,10 @@ void func_80176218(s32 param_1)
     extern Unkstruct_8011F7A8 guess_g_HudState;   /* st base  ($s3) */ // Names ledger: config/names.tsv guess_g_HudState
     extern u8  D_80182A14[];
     extern u8 *D_80182998[];
-    s32 st   = (s32)&guess_g_HudState;   /* $s3 */
-    s32 cach = st + 0x48;          /* $s1 */
-    Unkstruct_80078E78 *flag = (Unkstruct_80078E78 *)(st + 0xE0);          /* $s2 */
-    s32 cur  = (s32)&(*(u8 *)guess_g_PlayerRecord);   /* $s5 */
+    Unkstruct_8011F7A8 *st = &guess_g_HudState;   /* $s3 */
+    Unkstruct_80078E78 *cach = &st->unk48;     /* $s1 */
+    Unkstruct_80078E78 *flag = &st->unkE0;          /* $s2 */
+    Unkstruct_80078E78 *cur = (Unkstruct_80078E78 *)guess_g_PlayerRecord; /* $s5 */
     u8 buf[24];
     s32 ne;
     s32 t;
@@ -41,91 +41,90 @@ void func_80176218(s32 param_1)
         }
         guess_g_HudShownHp = nv;
         flag->hp_current.u = 1;
-        *(u16 *)(cach + 0x3A) = *(u16 *)(cur + 0x3A);
+        cach->hp_max.u = CAST_ALIAS(u16, (u8 *)cur, 0x3A);
         goto L328;
     }
     if (ne) {
-        *(u16 *)(st + 0x82)  = sA;
-        *(u16 *)(st + 0x11C) = 1;
+        st->unk48.hp_max.u  = sA;
+        st->unkE0.hp_current.u = 1;
     } else {
-        *(u16 *)(st + 0x11C) = 0;
+        st->unkE0.hp_current.u = 0;
     }
 L328:
-    func_80176FF4(*(s32 *)(((param_1 << 16) >> 14) + st + 0x18));
+    func_80176FF4((s32)st->unk18[(s16)param_1]);
 L340:
 
     /* ---- block 2: pair 0x3E/0x40 ---- */
-    sA = *(u16 *)(cur + 0x3E);
-    t = (sA != *(u16 *)(cach + 0x3E));
-    if (*(u16 *)(cach + 0x40) == *(u16 *)(cur + 0x40)) {
+    sA = cur->bp_max.u;
+    t = (sA != cach->bp_max.u);
+    if (cach->bp_current.u == cur->bp_current.u) {
         ne = t;
         if (ne == 0 && flag->bp_current.u == 0) goto L444;
     } else {
-        s32 d = (s16)(*(u16 *)(cach + 0x40) - *(u16 *)(cur + 0x40));
+        s32 d = (s16)(cach->bp_current.u - cur->bp_current.u);
         u16 nc;
         if (d < 0) {
-            if (d < -10) nc = *(u16 *)(cach + 0x40) + 2;
-            else         nc = *(u16 *)(cach + 0x40) + 1;
+            if (d < -10) nc = cach->bp_current.u + 2;
+            else         nc = cach->bp_current.u + 1;
         } else {
-            if (d > 10)  nc = *(u16 *)(cach + 0x40) - 2;
-            else         nc = *(u16 *)(cach + 0x40) - 1;
+            if (d > 10)  nc = cach->bp_current.u - 2;
+            else         nc = cach->bp_current.u - 1;
         }
-        *(u16 *)(cach + 0x40) = nc;
+        cach->bp_current.u = nc;
         flag->bp_current.u = 1;
-        *(u16 *)(cach + 0x3E) = *(u16 *)(cur + 0x3E);
+        cach->bp_max.u = cur->bp_max.u;
         goto L3E8;
     }
     if (ne) {
-        *(u16 *)(cach + 0x3E) = sA;
+        cach->bp_max.u = sA;
         flag->bp_current.u = 1;
     } else {
         flag->bp_current.u = 0;
     }
 L3E8:
     {
-        s32 s0b = ((param_1 << 16) >> 14) + st;
         u16 cc;
-        s32 pp;
-        func_80177340(*(s32 *)(s0b + 0x18) + 0x104);
-        cc = *(u16 *)(cach + 0x40);
-        pp = *(s32 *)(s0b + 0x28);
+        Sp_80175DA8 *pp;
+        func_80177340((s32)&st->unk18[(s16)param_1][13]);
+        cc = cach->bp_current.u;
+        pp = st->unk28[(s16)param_1];
         if (cc < 100)
-            *(u8 *)(pp + 0x5D) = D_80182A14[cc / 5];
+            pp[4].uv.t.v0 = D_80182A14[cc / 5];
         else
-            *(u8 *)(pp + 0x5D) = 0;
+            pp[4].uv.t.v0 = 0;
     }
 L444:
 
     /* ---- block 3: field 0x14 (s32) ---- */
-    if (*(s32 *)(cach + 0x14) == *(s32 *)(cur + 0x14)) {
+    if (cach->gold.s == cur->gold.s) {
         if (flag->gold.s == 0) goto L4D0;
         flag->gold.s = 0;
         goto L4A8;
     } else {
-        s32 d = *(s32 *)(cur + 0x14) - *(s32 *)(cach + 0x14);
+        s32 d = cur->gold.s - cach->gold.s;
         s32 nd;
         if (d > 0) {
-            if (d < 10) nd = *(s32 *)(cach + 0x14) + 1;
-            else        nd = *(s32 *)(cach + 0x14) + 10;
+            if (d < 10) nd = cach->gold.s + 1;
+            else        nd = cach->gold.s + 10;
         } else {
-            if (d < -9) nd = *(s32 *)(cach + 0x14) - 10;
-            else        nd = *(s32 *)(cach + 0x14) - 1;
+            if (d < -9) nd = cach->gold.s - 10;
+            else        nd = cach->gold.s - 1;
         }
-        *(s32 *)(cach + 0x14) = nd;
+        cach->gold.s = nd;
         flag->gold.s = 1;
     }
 L4A8:
     {
-        u32 r = guess_IntToBcd(*(s32 *)(cach + 0x14), 0);
-        func_80177F84(*(s32 *)(((param_1 << 16) >> 14) + st + 0x18) + 0x208, r);
+        u32 r = guess_IntToBcd(cach->gold.s, 0);
+        func_80177F84((s32)&st->unk18[(s16)param_1][26], r);
     }
 L4D0:
 
     /* ---- block 4: field 0x34 (u16) + 0x42 (u8) ---- */
-    if (*(u16 *)(cur + 0x34) != *(u16 *)(cach + 0x34)) {
-        *(u16 *)(cach + 0x34) = *(u16 *)(cur + 0x34);
+    if (cur->dayCounter.u != cach->dayCounter.u) {
+        cach->dayCounter.u = cur->dayCounter.u;
         flag->dayCounter.u = 1;
-        *(u8 *)(cach + 0x42) = *(u8 *)(cur + 0x42);
+        cach->dayOfWeek = cur->dayOfWeek;
     } else {
         if (flag->dayCounter.u == 0) goto L558;
         flag->dayCounter.u = 0;
@@ -133,28 +132,28 @@ L4D0:
     {
         u16 e = 999;
         s16 r;
-        if (*(u16 *)(cach + 0x34) < 1000) e = *(u16 *)(cach + 0x34);
+        if (cach->dayCounter.u < 1000) e = cach->dayCounter.u;
         r = (s16)guess_IntToBcd((s16)e, 4);
-        func_80177DA8(*(s32 *)(((param_1 << 16) >> 14) + st + 0x18) + 0x294,
-                      (s32)r, *(u8 *)(cach + 0x42));
+        func_80177DA8(&st->unk18[(s16)param_1][33],
+                      (s32)r, cach->dayOfWeek);
     }
 L558:
 
     /* ---- block 5: field 0x1A (s16) ---- */
-    if (*(s16 *)(cach + 0x1A) != *(s16 *)(cur + 0x1A)) {
-        *(s16 *)(cach + 0x1A) = *(s16 *)(cur + 0x1A);
+    if (cach->unk18.v0.unk1A != cur->unk18.v0.unk1A) {
+        cach->unk18.v0.unk1A = cur->unk18.v0.unk1A;
         flag->unk18.v0.unk1A = 1;
     } else {
         if (flag->unk18.v0.unk1A == 0) goto L63C;
         flag->unk18.v0.unk1A = 0;
     }
     {
-        u16 f = *(u16 *)(cach + 0x1A);
-        s32 e = *(s32 *)(((param_1 << 16) >> 14) + st + 0x18);
+        u16 f = cach->unk18.v3.unk2;
+        Sp_80175DA8 *e = st->unk18[(s16)param_1];
         s32 i6, i4, sum;
         /* L1: the store is written into BOTH arms so cross_jump merges the tail (see header). */
-        if (f & 1) *(s16 *)(e + 0x32A) = 0x200;
-        else       *(s16 *)(e + 0x32A) = *(u16 *)(st + 0x16) + 0x65;
+        if (f & 1) e[40].xy.p.y = 0x200;
+        else       e[40].xy.p.y = st->unk16 + 0x65;
         {
             s32 t = (((s16)f / 15) & 3) * 15;
             i6 = guess_IntToBcd(((s16)f / 15) * 0x10000 >> 0x12, 8);
@@ -163,29 +162,28 @@ L558:
         /* L2: copy temp defeats expand_binop's commutative swap; cse folds it back (see header). */
         sum = i4;
         i4 = i6 + sum;
-        ((void (*)(s32, s32))func_80177AD4)(*(s32 *)(((param_1 << 16) >> 14) + st + 0x18) + 800,
+        ((void (*)(s32, s32))func_80177AD4)((s32)&st->unk18[(s16)param_1][40],
                       i4 * 0x10000 >> 0x10);
     }
 L63C:
 
     /* ---- block 6: field 0x4A (u8) ---- */
-    if (*(u8 *)(cur + 0x4A) != *(u8 *)(cach + 0x4A)) {
-        *(u8 *)(cach + 0x4A) = *(u8 *)(cur + 0x4A) & 0x7F;
+    if (cur->unk4A != cach->unk4A) {
+        cach->unk4A = cur->unk4A & 0x7F;
         flag->unk4A = 1;
     } else {
         if (flag->unk4A == 0) return;
         flag->unk4A = 0;
     }
     {
-        s32 s0b = ((param_1 << 16) >> 14) + st;
-        u8 *arg = D_80182998[*(u8 *)(cach + 0x4A)];
-        u32 *p = (u32 *)(*(s32 *)(s0b + 0x18) + 900);
+        u8 *arg = D_80182998[cach->unk4A];
+        u32 *p = &st->unk18[(s16)param_1][45].tag;
         guess_SjisToGlyphCodes(arg, buf);
         p = ((u32 * (*)(u32 *, u8 *, s32, s32))func_80178298)(p, buf,
-                          (s16)(*(u16 *)(st + 0x14) + 0x39),
-                          (s16)(*(u16 *)(st + 0x16) + 0x5B));
+                          (s16)(st->unk14 + 0x39),
+                          (s16)(st->unk16 + 0x5B));
         func_8005A600((s32)p, 0, 0, 0x15, 0);
         *p = ((u32)((u8 *)p - 0x14) & 0xffffff) | 0x2000000;
-        *(u32 **)(s0b + 0x20) = p;
+        st->unk20[(s16)param_1] = p;
     }
 }
