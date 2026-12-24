@@ -7,7 +7,7 @@ extern void guess_ApplyVelocity(s32 *a0);
 extern s32 func_80161418(void *a0);
 extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
-extern int func_80155FF8(int arg, int a1);
+extern int func_80155FF8(Unkstruct_80126B58 *arg, int a1);
 void func_801581AC(s32 a0) {
     s32 reserved[4];
     (void)reserved;

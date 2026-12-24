@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern s16 func_80171AB0(Unkstruct_80126B58 *param_1, void * _arg1);
-extern void func_80171928(void *a0);
+extern void func_80171928(Unkstruct_80126B58 *a0);
 void func_8017044C(u8 * a0)
 {
     s16 buf[3];

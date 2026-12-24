@@ -101,12 +101,12 @@ void func_800CB034(Unkstruct_80126B58 *a0) {
     extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
     extern s32 func_80148AFC(void *a0);
     extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
-    extern void guess_SetVelocityFromMoveVector(s32 a0);
+    extern void guess_SetVelocityFromMoveVector(Unkstruct_80126B58 *a0);
     extern void guess_ApplyVelocity(s32 *a0);
     extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
     extern s32 func_8016151C(void *a0);
-    extern s32 func_801615C4(void *a0, s32 a1);
+    extern s32 func_801615C4(Unkstruct_80126B58 *a0, s32 a1);
     extern s32 D_80078EC8;
     extern s32 D_800CB234[];
 
@@ -159,7 +159,7 @@ void func_800CB148(s32 a0) {
 /* $v0 at exit: result of guess_StartPadVibration; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x64, md_MAIN_020 objdump */
 s32 func_800CB17C(Unkstruct_80126B58 *a0) {
     extern void func_8012A304(s32 a0, s32 a1);
-    extern void guess_SetVertSpeed(s32 a0, s32 a1);
+    extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_PlaySoundUnlessSkipped(s32 a0);
     extern void guess_SpawnSmallObjectType2(s32 a0, s32 a1);

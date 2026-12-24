@@ -32,7 +32,7 @@ extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, void *a1);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void func_801655E4(void *a0);
-extern void func_80156648(s32 *a0);
+extern void func_80156648(Unkstruct_80126B58 *a0);
 extern void func_800CB054(Unkstruct_80126B58 *a0);
 extern void guess_StartPadVibration(void *a0);
 

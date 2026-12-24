@@ -2,18 +2,18 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-void func_8016DB34(s32 param_1)
+void func_8016DB34(Unkstruct_8011D030 *param_1)
 {
-    s32 iVar2;
-    iVar2 = *(s32 *)(param_1 + 0x20);
-    if (((s32 (*)(s32, s32))guess_StepPairSequence)(iVar2, param_1 + 0x24) != 0) {
-        ((void (*)(s32))guess_FreeSmallObject)(param_1);
+    Unkstruct_800B5BD8 *iVar2;
+    iVar2 = param_1->unk20.s;
+    if (((s32 (*)(void *, s32))guess_StepPairSequence)(iVar2, (u8 *)param_1 + 0x24) != 0) {
+        ((void (*)(void *))guess_FreeSmallObject)(param_1);
     } else {
-        *(s8 *)(iVar2 + 0x27) = *(u8 *)(param_1 + 0x28) - 0x70;
-        *(s32 *)(param_1 + 0x10) = *(s32 *)(param_1 + 0x10) - 0x60000;
-        *(s32 *)(param_1 + 0x14) = *(s32 *)(param_1 + 0x14) + *(s32 *)(param_1 + 0x10);
-        *(s32 *)(param_1 + 0x8) = *(s32 *)(param_1 + 0x8) + *(s32 *)(param_1 + 0x14);
-        *(s16 *)(iVar2 + 0x18) = *(s16 *)(iVar2 + 0x18) - 0x500;
-        *(s16 *)(iVar2 + 0x1a) = *(s16 *)(iVar2 + 0x1a) - 0x300;
+        iVar2->head.unk24.b.unk27.s = param_1->unk24.w.unk28.b - 0x70;
+        param_1->unk10.val = param_1->unk10.val - 0x60000;
+        param_1->unk14.val = param_1->unk14.val + param_1->unk10.val;
+        param_1->unk8.val = param_1->unk8.val + param_1->unk14.val;
+        iVar2->head.unk18.w.unk18.s = iVar2->head.unk18.w.unk18.s - 0x500;
+        iVar2->head.unk18.w.unk1A.s = iVar2->head.unk18.w.unk1A.s - 0x300;
     }
 }

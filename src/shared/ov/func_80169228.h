@@ -3,7 +3,7 @@
 extern void func_80017DC4(void *a0, void *a1);
 extern void func_80048EAC(void *a0, void *a1);
 extern void guess_AddPolyG4(void *a0, void *a1);
-void func_80169228(s32 arg0)
+void func_80169228(Unkstruct_8011D030 *arg0)
 {
     u8 buf[0x60];               /* $sp+0x10 .. $sp+0x6F */
     u8 *p;   /* $sp+0x48 (matrix, a1 to the calls) -> $s0 */
@@ -24,8 +24,8 @@ void func_80169228(s32 arg0)
     *(s16 *)(buf + 0x0c) = 0;    /* 0x1C */
     *(s16 *)(buf + 0x04) = 0;    /* 0x14 */
     /* colors */
-    if ((*(u32 *)(arg0 + 0x2c) & 2) == 0) {
-        col = -0x40 - (*(s32 *)(arg0 + 0x1c) << 4);
+    if ((CAST_ALIAS(u32, (u8 *)arg0, 0x2c) & 2) == 0) {
+        col = -0x40 - (arg0->unk1C.s << 4);
         *(u8 *)(buf + 0x21) = *(u8 *)(buf + 0x22) =
         *(u8 *)(buf + 0x25) = *(u8 *)(buf + 0x26) =
         *(u8 *)(buf + 0x29) = *(u8 *)(buf + 0x2a) =
@@ -33,7 +33,7 @@ void func_80169228(s32 arg0)
         *(u8 *)(buf + 0x20) = *(u8 *)(buf + 0x24) =
         *(u8 *)(buf + 0x28) = *(u8 *)(buf + 0x2c) = col;
     } else {
-        col = -0x40 - (*(s32 *)(arg0 + 0x1c) << 4);
+        col = -0x40 - (arg0->unk1C.s << 4);
         *(u8 *)(buf + 0x20) = *(u8 *)(buf + 0x24) =
         *(u8 *)(buf + 0x2a) = *(u8 *)(buf + 0x2e) = 0x20;
         *(u8 *)(buf + 0x21) = *(u8 *)(buf + 0x25) =
@@ -42,17 +42,17 @@ void func_80169228(s32 arg0)
     }
     *(s32 *)(buf + 0x30) = 0x50000000;   /* 0x40 tag */
     base = 0x800;
-    if (*(u32 *)(arg0 + 0x2c) & 1) base = 0x4cc;
-    v = base + (*(s32 *)(arg0 + 0x1c) << 7);
+    if (CAST_ALIAS(u32, (u8 *)arg0, 0x2c) & 1) base = 0x4cc;
+    v = base + (arg0->unk1C.s << 7);
     *(u16 *)(buf + 0x5c) = v;   /* 0x6C */
     *(u16 *)(buf + 0x5a) = v;   /* 0x6A */
     *(u16 *)(buf + 0x58) = v;   /* 0x68 */
     p = buf + 0x38;
     func_80017DC4(buf + 0x58, p);
-    func_80048EAC((void *)(arg0 + 0x38), p);
-    *(s32 *)(buf + 0x4c) = (s32)*(s16 *)(arg0 + 6);    /* 0x5C */
-    *(s32 *)(buf + 0x50) = (s32)*(s16 *)(arg0 + 0xa);  /* 0x60 */
-    *(s32 *)(buf + 0x54) = (s32)*(s16 *)(arg0 + 0xe);  /* 0x64 */
+    func_80048EAC((void *)((u8 *)arg0 + 0x38), p);
+    *(s32 *)(buf + 0x4c) = (s32)arg0->unk4.i.hi.s;    /* 0x5C */
+    *(s32 *)(buf + 0x50) = (s32)CAST_ALIAS(s16, (u8 *)arg0, 0xa);  /* 0x60 */
+    *(s32 *)(buf + 0x54) = (s32)CAST_ALIAS(s16, (u8 *)arg0, 0xe);  /* 0x64 */
     guess_AddPolyG4(buf + 0x00, p);
     /* second-draw SVECTOR verts */
     *(s16 *)(buf + 0x00) = -7;   /* 0x10 */

@@ -11,7 +11,7 @@ void func_8015126C(u16 *p)
     extern s32 func_801470A0(void *a0);
     extern s32 func_8014A454(Unkstruct_80126B58 *a0);
     extern void func_80160368(s32 *a0);
-    extern s32 func_801619D0(void *a0);
+    extern s32 func_801619D0(Unkstruct_80126B58 *a0);
     extern s32 func_80151880(Unkstruct_80126B58 *a0);
     extern void func_800CCF68(Unkstruct_80126B58 *);
     extern s32 func_80161A00(Unkstruct_80126B58 *a0);
@@ -31,7 +31,7 @@ void func_8015126C(u16 *p)
     extern void func_8014B4D4(Unkstruct_80126B58 *a0);
     extern void func_8014B944(s32 a0, s32 a1, s32 a2);
     extern void func_80146D80(Unkstruct_80126B58 *a0);
-    extern void guess_SetVertSpeed(s32 *a0, s32 a1);
+    extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_PlaySoundUnlessSkipped(s32 arg0);
     extern void func_8014BD24(s32 a0, s32 a1);
     extern void guess_SpawnSmallObjectType1DAbove(Unkstruct_80126B58 *a0, s32 a1, s32 a2);

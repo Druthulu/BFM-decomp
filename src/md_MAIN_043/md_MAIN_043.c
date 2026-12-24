@@ -6,7 +6,7 @@ void func_800CCB20(void *a0) {
     extern void guess_ClearStoodOnActor(void *a0);
     extern void guess_ClearTiltVectors(s32 *a0);
     extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
-    extern void guess_SetVertSpeed(s32 *a0, s32 a1);
+    extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
     extern s32 func_800CCEA0(Unkstruct_80126B58 *a0);
 
     guess_SetAnim((s32)a0, 0xF);
@@ -39,7 +39,7 @@ void func_800CCBCC(Unkstruct_80126B58 *a0)
     extern void guess_ClearMoveVector(void *a0);
     extern s32 func_8016151C(void *a0);
     extern s32 func_801725A4(u8 *a0);
-    extern void guess_SetVertSpeed(s32 *a0, s32 a1);
+    extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_NextStep(void *a0);
     extern s32 func_800CCEAC(Unkstruct_80126B58 *a0);

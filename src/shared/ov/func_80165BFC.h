@@ -4,9 +4,9 @@ extern s32 func_80161208(void *a0);
 extern void func_80165C58(s32 arg0);
 extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
-void func_80165BFC(void *a0) {
+void func_80165BFC(Unkstruct_80126B58 *a0) {
     if (KR_AS(s32, func_80161208)() == 0) {
-        if (*(u16 *)((u8 *)a0 + 0xB8) & 0x8000) {
+        if (a0->unkB8.u & 0x8000) {
             func_80165C58((s32)a0);
             func_801599A4(a0);
             func_80159B3C(a0);

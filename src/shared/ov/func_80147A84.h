@@ -4,6 +4,6 @@ extern void guess_AddMoveVectorThenSetVelocity(void *arg0, s32 arg1, s32 arg2, s
 /* guess_SetVelocityFromMoveVector: sets the velocity to the move vector rotated by the model's angles (guess_AddMoveVectorThenSetVelocity with no delta)
  * Confidence medium, xref chain: guess_AddMoveVectorThenSetVelocity(a0, 0, 0, 0)
  * Names ledger: config/names.tsv guess_SetVelocityFromMoveVector */
-void guess_SetVelocityFromMoveVector(s32 arg0) {
+void guess_SetVelocityFromMoveVector(Unkstruct_80126B58 *arg0) {
     guess_AddMoveVectorThenSetVelocity(arg0, 0, 0, 0);
 }

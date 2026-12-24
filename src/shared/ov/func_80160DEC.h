@@ -2,10 +2,10 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_801553C0(Unkstruct_80126B58 *a0);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
-void func_80160DEC(u8 *a0) {
-    *(s32 *)(a0 + 0x1AC) = 0;
-    *(s16 *)(*(s32 *)(a0 + 0x20) + 0x10) = 0;
+void func_80160DEC(Unkstruct_80126B58 *a0) {
+    a0->unk1AC.s = 0;
+    *(s16 *)(a0->unk20.val + 0x10) = 0;
     func_801553C0((s32)a0);
-    *(s32 *)(a0 + 0x44) = *(s32 *)(a0 + 0x44) & -0x181;
+    a0->unk44.s = a0->unk44.s & -0x181;
     guess_SetTexAnim((s32)a0, 0x11);
 }

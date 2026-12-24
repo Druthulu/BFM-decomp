@@ -3,7 +3,7 @@
 extern u8 D_800D4BE0[];
 extern s32 D_8011F730;
 extern s32 func_8014A51C(int param_1);
-extern void guess_SetVertSpeed(s32 *a0, s32 a1);
+extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 s32 func_8015B858(Unkstruct_80126B58 *a0) {
     if (a0->unk1C6 != 0) return 0;

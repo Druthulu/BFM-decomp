@@ -4,10 +4,10 @@ extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
 extern void guess_NextStep(void *a0);
 extern u8 D_800D4FF4[];
-void func_8015E22C(s32 a0) {
+void func_8015E22C(Unkstruct_80126B58 *a0) {
     guess_SetAnimScript((s32 *)a0, (s32)D_800D4FF4);
-    *(s32 *)(a0 + 0x234) = 0;
+    a0->unk234.val = 0;
     guess_SpawnSmallObjectAtOrigin(5, a0, 0xA, 0);
-    *(s32 *)(a0 + 0x44) |= 2;
+    a0->unk44.s |= 2;
     guess_NextStep((void *)a0);
 }

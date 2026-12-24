@@ -1,13 +1,13 @@
 /* func_80164930 — shared body (overlay slot 0x80128158, h_exact 98817909). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_80164930(s32 param_1) {
-    int iVar3 = *(int *)(((int)param_1) + 0x20);
-    if (*(int *)(((int)param_1) + 0x50) == 0) {
-        short sVar1 = *(u16 *)(iVar3 + 0x1c) + 0x100;
+void func_80164930(Ent_80164930_80164930 *param_1) {
+    RenderHead *iVar3 = param_1->unk20.h;
+    if (param_1->f50.val == 0) {
+        short sVar1 = iVar3->unk18.w.unk1C.u + 0x100;
         short nv;
-        *(short *)(iVar3 + 0x1c) = sVar1;
-        *(short *)(iVar3 + 0x18) = sVar1;
-        *(short *)(iVar3 + 0x12) = *(u16 *)(iVar3 + 0x12) + 0x71;
+        CAST_ALIAS(short, (u8 *)iVar3, 0x1c) = sVar1;
+        CAST_ALIAS(short, (u8 *)iVar3, 0x18) = sVar1;
+        CAST_ALIAS(short, (u8 *)iVar3, 0x12) = iVar3->unk10.w.unk12.u + 0x71;
         nv = D_80181E78 - 8;
         D_80181E78 = nv;
         D_80181E76 = nv;
@@ -26,15 +26,15 @@ void func_80164930(s32 param_1) {
             ((void(*)(int))func_80164ACC)(((int)param_1));
         }
     } else {
-        short sVar1 = *(u16 *)(iVar3 + 0x1c) + 0x40;
+        short sVar1 = iVar3->unk18.w.unk1C.u + 0x40;
         u16 uVar2;
-        *(short *)(iVar3 + 0x1c) = sVar1;
-        *(short *)(iVar3 + 0x18) = sVar1;
-        uVar2 = *(u16 *)(iVar3 + 0x1a) - 0x200;
-        *(u16 *)(iVar3 + 0x1a) = uVar2;
+        iVar3->unk18.w.unk1C.s = sVar1;
+        iVar3->unk18.w.unk18.s = sVar1;
+        uVar2 = iVar3->unk18.w.unk1A.u - 0x200;
+        iVar3->unk18.w.unk1A.u = uVar2;
         if ((int)((unsigned)uVar2 << 0x10) < 0) {
-            *(short *)(iVar3 + 0x1a) = 0;
+            iVar3->unk18.w.unk1A.s = 0;
         }
-        *(short *)(iVar3 + 0x12) = *(u16 *)(iVar3 + 0x12) - 0x71;
+        iVar3->unk10.w.unk12.s = iVar3->unk10.w.unk12.u - 0x71;
     }
 }

@@ -414,7 +414,7 @@ tail:
 }
 
 
-extern void func_801662F4(void *a0);
+extern void func_801662F4(Ent_80164930_80164930 *a0);
 extern void guess_ClearObjectAndSubObject(u8 *);
 void func_800CB7FC(s32 a0) {
     KR_AS(void, func_801662F4)();

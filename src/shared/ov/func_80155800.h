@@ -1,10 +1,10 @@
 /* func_80155800 — shared body (overlay slot 0x80128158, h_exact ac3af9dd). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_8001382C(s32 a0, void *a1, void *a2);
-extern void guess_SetMoveVector(s32 *a0, s32 *a1);
+extern void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);
 extern s32 guess_TickWaitTimer_2(void *a0);
 extern void guess_ApplyVelocity(s32 *a0);
-extern void guess_SetVelocityFromMoveVector(s32 arg0);
+extern void guess_SetVelocityFromMoveVector(Unkstruct_80126B58 *arg0);
 extern u16 guess_GetPadHeld(Unkstruct_80126B58 *a0);
 extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
 extern s32 guess_IsDirectionHeld(Unkstruct_80126B58 *a0);
@@ -21,7 +21,7 @@ s32 func_80155800(Unkstruct_80126B58 *arg0) {
     extern s32 D_8011F730;
     extern int func_80155A44(int);
     extern s32 func_80155F80(s32 a0);
-    extern int func_80155FF8(int, int);
+    extern int func_80155FF8(Unkstruct_80126B58 *arg, int a1);
     extern void func_8015A230(s32*);
     extern s32 func_80161208(void *);
     struct { s16 a, b, c, d, e, f, g, h, i, j, k, l; } sp10;

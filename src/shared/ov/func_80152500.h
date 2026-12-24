@@ -3,7 +3,7 @@
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void func_801525F4(int);
 extern void func_80159B3C(void *a0);
-extern void guess_SetVelocityFromMoveVector(s32 arg0);
+extern void guess_SetVelocityFromMoveVector(Unkstruct_80126B58 *arg0);
 extern void guess_ApplyVelocity(s32 *a0);
 extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);

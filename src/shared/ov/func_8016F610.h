@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_8016F288(void);
 extern void func_80148634(Unkstruct_80126B58 *a0);
-extern void func_80171928(void *a0);
+extern void func_80171928(Unkstruct_80126B58 *a0);
 void func_8016F610(void *a0) {
     func_8016F288();
     func_80148634(a0);

@@ -1,7 +1,7 @@
 /* func_80151DB0 — shared body (overlay slot 0x80128158, h_exact 955c85ce). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void guess_StartPadVibration(void *a0);
-extern int func_80151204(int arg, int a1);
+extern int func_80151204(Unkstruct_80126B58 *a0, int a1);
 extern s32 func_80012A60(s32 a0, s32 a1);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);

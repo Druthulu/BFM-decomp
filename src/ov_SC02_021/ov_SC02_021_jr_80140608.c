@@ -356,7 +356,7 @@ extern s32 func_80133784(s32 a0, void *a1, s32 a2);
 extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
 extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
 extern void func_8012CFA8(s32 arg0);
-extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 extern void func_8012D3B4(s32 arg0, s32 arg1, s32 arg2);
 extern void func_8012D098(u16 *param_1, Unkstruct_80135EB0 *param_2);
 extern void func_8012D098(u16 *param_1, Unkstruct_80135EB0 *param_2);
@@ -373,7 +373,7 @@ extern void func_8012D4B4(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern void func_8012D5DC(void);
 extern s16 D_80126B98;
 extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
-extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
+extern s32 func_8012D5E4(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s32 a3);
 extern int func_8012D664(int arg0, int arg1, int arg2);
 extern s32 func_8012D624(Unkstruct_801202A0 *a0, s32 arg1, s32 arg2);
 extern int func_8012D664(int arg0, int arg1, int arg2);
@@ -488,7 +488,7 @@ extern void func_80130360(Unkstruct_801202A0 *a0);
 extern void func_8012E364(s32 arg0_);
 extern void func_801303A0(Unkstruct_801202A0 *a0);
 extern void func_801303EC(Unkstruct_801202A0 *a0);
-extern void func_80143CD4(s32 a0);
+extern void func_80143CD4(Unkstruct_801202A0 *a0);
 extern void func_800CB0E8(s32 a0);
 extern void func_80130438(s32 a0);
 extern void func_801319E0(Unkstruct_801202A0 *arg0);
@@ -504,7 +504,7 @@ extern void func_801307B0(s32 a0);
 extern void func_80130858(s32 a0);
 extern void func_80130898(Unkstruct_801202A0 *a0);
 extern void func_801308DC(Unkstruct_801202A0 *a0);
-extern void func_80166244(void* arg0);
+extern void func_80166244(Unkstruct_801202A0 *arg0);
 extern void func_80130974(int param_1);
 extern void func_80130AC4(Unkstruct_801202A0 *a0);
 extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
@@ -576,7 +576,7 @@ extern void guess_RelocateHeaderOffsets(s32);
 extern void func_8013373C(s16 arg0);
 extern s32 func_80133784(s32 arg0, void *arg1, s32 arg2);
 extern s32 func_80133CD4(int arg0, s16 * cmd, s16 * base, s32 * arr);
-extern s32 guess_PlaneDistBelowLimit(s16 *a0, s16 *a1, s32 a2, s16 *a3);
+extern s32 guess_PlaneDistBelowLimit(s16 *a0, Vec3s *a1, s32 a2, s16 *a3);
 extern s32 func_801343C4(s32 angle, s32 p1, s32 p2);
 extern s32 func_80134510(s32 param);
 extern s32 func_801345F8(s32 arg);
@@ -747,7 +747,7 @@ extern void func_8016EC0C(s32 a0, s32 a1);                /* match-first, arity 
 extern s32 func_8012B4B8(s32 a0);                        /* match-first, arity 1 */
 extern void func_801670E4(s32 a0, s32 a1, s32 a2, s32 a3); /* derive-decl, arity 4 */
 extern void func_80169A4C(void *a0, void *a1);                /* match-first, arity 2 */
-extern void func_8016A8FC(s32 a0);                        /* match-first, arity 1 */
+extern void func_8016A8FC(Unkstruct_8011D030 *a0);                        /* match-first, arity 1 */
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);                /* match-first, arity 2 */
 extern s32 func_8015E1B8(s32 a0);                        /* match-first, arity 1 */
 extern s32 func_8015EE08(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */

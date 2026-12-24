@@ -1,7 +1,7 @@
 /* func_80156ECC — shared body (overlay slot 0x80128158, h_exact 4f7da89f). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80156ECC(int param_1, int param_2, int param_3, int param_4, int param_5) {
-    extern void func_80156FA8(s16 *param_1, s16 *param_2, s16 *param_3);
+    extern void func_80156FA8(SVECTOR *param_1, s16 *param_2, s16 *param_3);
     extern void func_80147478(Unkstruct_80126B58 *a0);
     extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
     unsigned short uVar1;

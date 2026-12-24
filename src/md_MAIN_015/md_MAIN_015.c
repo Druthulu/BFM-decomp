@@ -198,17 +198,17 @@ void func_800CB2E0(void *arg0) {
     extern s32 D_80114EB0;
     extern s32 D_80114EC8;
 
-    void *a0v;
+    Ent_80164930_80164930 *a0v;
     RenderHead *fp;
     u8 buf[0x40];
     s32 sp60;
     s32 cmd;
 
     a0v = arg0;
-    fp = ((Ent_80164930_80164930 *)a0v)->unk20.h;
+    fp = a0v->unk20.h;
 
     if (guess_TickWaitTimer_2((s32)a0v)) {
-        do { guess_SpawnSmallObject(3, a0v, ((Ent_80164930_80164930 *)a0v)->unk4.i.hi.s, ((Ent_80164930_80164930 *)a0v)->unk8.i.hi.s, ((Ent_80164930_80164930 *)a0v)->unkC.i.hi.s, 0, 0x80001C00); } while (0);
+        do { guess_SpawnSmallObject(3, a0v, a0v->unk4.i.hi.s, a0v->unk8.i.hi.s, a0v->unkC.i.hi.s, 0, 0x80001C00); } while (0);
     } else {
         u8 *bp;
         bp = buf + 0x20;

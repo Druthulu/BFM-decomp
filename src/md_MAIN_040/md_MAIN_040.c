@@ -128,7 +128,7 @@ void func_800CB114(Unkstruct_80126B58 *a0) {
     extern void guess_AddVelocityToPos_2(void *a0);
     extern s32 guess_TickWaitTimer_2(void *a0);
     extern void guess_FreeObjectAndSubObject_6(void);
-    extern s32 func_80163950(s32 a0);
+    extern s32 func_80163950(Ent_80164930_80164930 *a0);
     extern s32 func_801638A0(s32 a0, s32 *a1);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
     extern void guess_PlaySoundUnlessSkipped(s32 a0);
@@ -136,7 +136,7 @@ void func_800CB114(Unkstruct_80126B58 *a0) {
     extern s32 func_80163408(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3);
     extern void func_80163328(Ent_80164930_80164930 *a0);
     extern s32 func_801632F0(Ent_80164930_80164930 *a0);
-    extern void func_80162D28(s32 a0);
+    extern void func_80162D28(Ent_80164930_80164930 *a0);
 
     s32 vec[2];
     s32 save[2];

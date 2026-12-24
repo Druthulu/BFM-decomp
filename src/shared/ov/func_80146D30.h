@@ -3,7 +3,7 @@
 extern s32 D_80127090;
 extern s32 D_80127094;
 extern s32 D_80127098;
-void func_80146D30(void *a0) {
+void func_80146D30(Ent_80164930_80164930 *a0) {
     s32 *p = &D_80127090;
     CAST_ALIAS(s32, (u8 *)a0, 0x10) = *p;
     CAST_ALIAS(s32, (u8 *)a0, 0x14) = D_80127094;

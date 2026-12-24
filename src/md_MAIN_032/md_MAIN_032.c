@@ -26,9 +26,9 @@ extern void func_800CAEC0(Unkstruct_80126B58 *a0);
 extern M2C_UNK D_800CB26C;
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
-extern void guess_SetVertSpeed(s32 *a0, s32 a1);
+extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_801655E4(void *a0);
-extern void func_80156648(s32 *a0);
+extern void func_80156648(Unkstruct_80126B58 *a0);
 extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3, s32 sp5, s32 sp6, s32 sp7, s32 sp8);
 
 void func_800CAEC0(Unkstruct_80126B58 *a0) {
@@ -44,7 +44,7 @@ void func_800CAEC0(Unkstruct_80126B58 *a0) {
 
 
 void func_800CAF60(Unkstruct_80126B58 *a0) {
-    extern void guess_SetVelocityFromMoveVector(s32 a0);
+    extern void guess_SetVelocityFromMoveVector(Unkstruct_80126B58 *a0);
     extern void guess_ApplyVelocity(s32 *a0);
     extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);

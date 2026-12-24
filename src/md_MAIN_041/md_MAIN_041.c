@@ -61,7 +61,7 @@ void func_800CAF08(Unkstruct_80126B58 *a0) {
 
 extern u8 D_80078EC1;
 extern void (*D_800CB7EC[])(void);
-extern void func_80162D28(s32 *a0);
+extern void func_80162D28(Ent_80164930_80164930 *a0);
 extern void guess_FreeObjectAndSubObject_3(void);
 
 void func_800CAF9C(Ent_80164930_80164930 *a0) {

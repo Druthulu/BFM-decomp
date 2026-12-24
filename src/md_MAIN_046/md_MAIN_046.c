@@ -49,7 +49,7 @@ void func_800CCC8C(s32 *a0) {
 
 extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_800CCCF4(Unkstruct_80126B58 *a0);
-void func_800CCCC0(s32 *a0) {
+void func_800CCCC0(Unkstruct_80126B58 *a0) {
     guess_SetState(a0, 33);
     func_800CCCF4(a0);
 }
@@ -130,7 +130,7 @@ void func_800CCDC8(s32 *param_1)
 }
 
 
-extern void guess_SetVertSpeed(s32 *a0, s32 a1);
+extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 
 void func_800CCEB8(Unkstruct_80126B58 *arg0) {
     guess_SetVertSpeed((s32 *)arg0, 0xFFEA0000);
@@ -238,7 +238,7 @@ extern s32 func_800CD494(void *a0);
 extern s32 func_800CD5CC(void *a0);
 extern s32 func_801612B8(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(void *a0);
-extern void guess_SetVertSpeed(s32 *a0, s32 a1);
+extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 extern s16 D_801152B0;
 extern s16 D_801152B4;
 

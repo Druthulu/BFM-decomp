@@ -152,7 +152,7 @@ void func_800CB09C(Unkstruct_80126B58 *a0) {
 extern void func_80162FF4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_AddVelocityToPos_2(void *a0);
 extern s32 guess_TickWaitTimer_2(void *a0);
-extern s32 func_80163950(s32 a0);
+extern s32 func_80163950(Ent_80164930_80164930 *a0);
 extern s32 func_8016380C(void *a0, s32 a1);
 extern void guess_ZeroMemory(s8 *a0, s32 a1);
 extern s32 func_80146578(void);

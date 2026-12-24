@@ -1,6 +1,6 @@
 /* func_8016DC20 — shared body (overlay slot 0x80128158, h_exact 6e065158). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8016DC20(s16 *param_1) {
+void func_8016DC20(Unkstruct_8011D030 *param_1) {
 
     extern s16 D_8018F4B8;
     extern s16 D_8018F4BC;
@@ -15,7 +15,7 @@ void func_8016DC20(s16 *param_1) {
 
     i = 0;
     psVar1 = (u16 *)&guess_g_SmallObjectPool;
-    iVar4 = *(s32 *)((u8 *)param_1 + 0x34);
+    iVar4 = param_1->unk34.val;
     do {
         if ((psVar1 != (u16 *)param_1) && (*psVar1 == 0x34)) goto end;
         i = i + 1;
@@ -31,12 +31,12 @@ void func_8016DC20(s16 *param_1) {
         i = i + 1;
         psVar1 = psVar1 + 0x2c;
     } while (i < 0x1e);
-    guess_SpawnSmallObject(0x11, param_1, *(s16 *)((u8 *)param_1 + 6),
-                  (s16)(*(u16 *)((u8 *)param_1 + 0xa) - 8),
-                  *(s16 *)((u8 *)param_1 + 0xe), 0, 0);
-    sp[0] = *(u16 *)((u8 *)param_1 + 6);
-    sp[1] = *(u16 *)((u8 *)param_1 + 0xa);
-    sp[2] = *(u16 *)((u8 *)param_1 + 0xe);
+    guess_SpawnSmallObject(0x11, param_1, param_1->unk4.i.hi.s,
+                  (s16)(param_1->unk8.i.hi.u - 8),
+                  param_1->unkC.i.hi.s, 0, 0);
+    sp[0] = param_1->unk4.i.hi.u;
+    sp[1] = param_1->unk8.i.hi.u;
+    sp[2] = param_1->unkC.i.hi.u;
     func_800D20C0(&sp[0], &sp[4], 0);
     sp[5] = 0;
     func_800D23D0(&sp[4]);
@@ -66,9 +66,9 @@ ddb0:
         *(u32 *)(iVar2 + 4) = *(u32 *)(iVar2 + 4) | 0x50000000;
         guess_StartPairSequence(iVar2, (s32)param_1 + 0x24, (s32)D_80182588);
         guess_StepPairSequence((void *)iVar2, (void *)((s32)param_1 + 0x24));
-        *(u16 *)((u8 *)param_1 + 2) = *(u16 *)((u8 *)param_1 + 2) + 1;
+        param_1->unk2.u = param_1->unk2.u + 1;
         return;
     }
 end:
-    ((void (*)(s16 *))guess_FreeSmallObject)(param_1);
+    ((void (*)(void *))guess_FreeSmallObject)(param_1);
 }

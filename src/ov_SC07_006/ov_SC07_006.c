@@ -97,7 +97,7 @@ extern void func_80011A3C(void);
 extern void func_80128564(void);
 extern void func_801287B8(void);
 extern void func_8014607C(void);
-extern s32 func_8014ED28(s32 _arg0);
+extern s32 func_8014ED28(Unkstruct_80126B58 *_arg0);
 
 // @class: other
 // @unstuck(P36): none — MATCH (handwritten full inline-asm scratchpad-stack-switch wrapper w/ branch)
@@ -1205,7 +1205,7 @@ void func_8012D3AC(void) {
 
 
 /* de-macroized: per-overlay-local decl for guess_WorldToScreen (byte-true sig); do NOT re-macroize */
-    extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
+    extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
     extern s32 AddPrim(s32, void *);
     extern s32 RotTransPers(s32, s32*, s32*, s32*);
     extern void SetLineF2(void *);

@@ -6,7 +6,7 @@ extern void func_80160818(s32 *a0);
 extern void guess_SetAnim(s32 a0, s32 a1);
 extern void func_80149034(Unkstruct_80126B58 *a0);
 extern void func_801553A8(Unkstruct_80126B58 *a0);
-extern s32 guess_GetCameraRelativeYaw(s32 a0);
+extern s32 guess_GetCameraRelativeYaw(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
 void func_8015E9B8(s32 *a0) {
     if (D_80078EC0 & 0x80) {

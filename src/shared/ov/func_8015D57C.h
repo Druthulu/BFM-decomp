@@ -5,18 +5,18 @@ extern void func_801553A8(Unkstruct_80126B58 *a0);
 extern void func_80155440(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
 extern void func_801746DC(void);
-void func_8015D57C(s32 arg0)
+void func_8015D57C(Unkstruct_80126B58 *arg0)
 {
-    s16 *p;
+    Unkstruct_801202A0 *p;
     guess_SetAnim((s32)arg0, 0x19);
     func_801553A8(arg0);
     func_80155440(arg0);
     guess_NextStep(arg0);
-    *(s32 *)((s8 *)arg0 + 0x234) = 0;
-    p = *(s16 **)((s8 *)arg0 + 0x178);
+    arg0->unk234.val = 0;
+    p = ((s16 *)arg0->unk178);
     if (p != 0) {
-        if (*(u16 *)p == 0x1F8) {
-            *(s16 *)((s8 *)p + 0xFC) = 1;
+        if (p->unk0 == 0x1F8) {
+            p->unkFC.s = 1;
             func_801746DC();
         }
     }

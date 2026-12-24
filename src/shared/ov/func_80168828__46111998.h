@@ -1,6 +1,6 @@
 /* func_80168828 — shared body (overlay slot 0x80128158, h_exact 46111998). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_80168828(s32 param_1)
+void func_80168828(Unkstruct_8011D030 *param_1)
 {
     extern void func_80017DC4(void *a0, void *a1);
     extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
@@ -35,17 +35,17 @@ void func_80168828(s32 param_1)
     thing.unk1C.v1.unk1 = 0xc0;
     thing.attr = 0x50000000;
 
-    svec[0] = *(u16 *)(param_1 + 6);
-    svec[1] = *(u16 *)(param_1 + 0xA);
-    svec[2] = *(u16 *)(param_1 + 0xE);
+    svec[0] = param_1->unk4.i.hi.u;
+    svec[1] = param_1->unk8.i.hi.u;
+    svec[2] = param_1->unkC.i.hi.u;
     func_80017E68(svec, matA);
 
-    svec[0] = svec[1] = svec[2] = (*(s32 *)(param_1 + 0x1C) << 11) + 0x1000;
+    svec[0] = svec[1] = svec[2] = (param_1->unk1C.s << 11) + 0x1000;
     ((void (*)(void *, void *))func_80017DC4)(svec, matA);
 
-    svec[0] = *(u16 *)(param_1 + 0x12);
-    svec[1] = *(u16 *)(param_1 + 0x16);
-    svec[2] = *(u16 *)(param_1 + 0x1A);
+    svec[0] = param_1->unk10.i.hi.u;
+    svec[1] = param_1->unk14.i.hi.u;
+    svec[2] = param_1->unk18.i.hi.u;
     RotMatrixYXZ(svec, matB);
 
     func_80048EAC(matA, matB);

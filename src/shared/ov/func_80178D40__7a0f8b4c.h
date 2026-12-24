@@ -4,7 +4,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, s32 arg1)
 {
     extern void guess_CloseTextWindowIfOpen(s32);
     extern s32 guess_OpenTextWindowWithFlags(s32 a0, s32 a1, s32 a2);
-    extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
+    extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
     extern s32 *guess_WorldToScreen(void *, void *);
     extern void func_80179D30(void *);
     extern void func_80179D78(void *);

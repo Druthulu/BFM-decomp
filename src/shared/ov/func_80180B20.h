@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_80180DB8(Ent_80164930_80164930 *param_1);
 extern void (*D_8018F58C[])(int);
-extern void func_80162D28(s32*);
+extern void func_80162D28(Ent_80164930_80164930 *a0);
 void func_80180B20(int param_1)
 {
     KR_AS(void, func_80180DB8)();

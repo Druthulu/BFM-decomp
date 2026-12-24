@@ -2,8 +2,8 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void guess_SetAnim(s32 a0, s32 a1);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
-void func_80165BB4(u8 *a0) {
+void func_80165BB4(Unkstruct_80126B58 *a0) {
     guess_SetAnim((s32)a0, 0x22);
     guess_SetTexAnim((s32)a0, 0x1A);
-    *(u8 *)(a0 + 0x197) = *(u8 *)(a0 + 0x197) + 1;
+    a0->unk197 = a0->unk197 + 1;
 }

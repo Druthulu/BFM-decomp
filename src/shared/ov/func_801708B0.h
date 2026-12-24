@@ -3,7 +3,7 @@
 extern void guess_GetPlayerFramePointsA(s32 a0, s32 a1);
 extern void guess_ObjRotTransSV(Unkstruct_80126B58 *arg0);
 extern Unkstruct_801202A0 *func_8014C168(s32*, s32);
-extern void func_80171928(void *a0);
+extern void func_80171928(Unkstruct_80126B58 *a0);
 void func_801708B0(void* a0)
 {
     extern void *D_8011F738;

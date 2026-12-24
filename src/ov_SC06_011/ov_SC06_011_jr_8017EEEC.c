@@ -162,7 +162,7 @@ void func_8017F2A0(void *a0) {
 
 
 
-extern s32 func_80171990(u8 *a0);
+extern s32 func_80171990(Unkstruct_80126B58 *a0);
 extern void func_8017F5F0(s32);
 
 void func_8017F2DC(a0)
@@ -187,7 +187,7 @@ s32 a0;
 
 extern s32 func_8017F6CC(s32 a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void func_80171928(void *a0);
+extern void func_80171928(Unkstruct_80126B58 *a0);
 
 void func_8017F324(void *param)
 {
@@ -223,7 +223,7 @@ void func_8017F38C(void *a0) {
 
 
 extern s32 func_80012A60(s32 a0, s32 a1);
-extern s32 func_80171990(u8 *a0);
+extern s32 func_80171990(Unkstruct_80126B58 *a0);
 extern s32 D_801ABBD8;
 
 void func_8017F3C8(void *a0)
@@ -270,7 +270,7 @@ void func_8017F3C8(void *a0)
 
 extern s32 func_8017F6CC(s32 a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 func_80171990(u8*);
+extern s32 func_80171990(Unkstruct_80126B58 *a0);
 
 void func_8017F4D0(void *param)
 {
@@ -286,7 +286,7 @@ void func_8017F4D0(void *param)
 extern s32 func_80013328(s32 a0, s32 a1);
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern void func_800D1724(s32 a0);
-extern void func_80171928(void *a0);
+extern void func_80171928(Unkstruct_80126B58 *a0);
 
 void func_8017F510(arg0)
 void *arg0;
@@ -620,7 +620,7 @@ int param_1;
 void func_8017FCC0(void *a0) {
     extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
     extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
-    extern s32 func_8012D5E4(s32 a0, s32 a1, s32 a2, s32 a3);
+    extern s32 func_8012D5E4(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s32 a3);
     extern s32 func_8012BD3C(s32 a0, s32 a1, s32 a2);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern u8 D_801A0848[];

@@ -2136,7 +2136,7 @@ extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void func_801553C0(Unkstruct_80126B58 *a0);
 extern void guess_ClearHideRequest222(Unkstruct_80126B58 *a0);
 extern void func_801472B4(Unkstruct_80126B58 *a0);
-extern void guess_SetVertSpeed(s32 *a0, s32 a1);
+extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80153C18(void);  /* fleet canon: K&R empty prototype (engine_core.h:75, :1682 defines it (void));
                                  * a prototyped (s32) decl is `conflicting types` in this TU. Arg still
                                  * passes in $a0 under default promotions -> codegen unchanged. */
@@ -2211,14 +2211,14 @@ extern void func_801520DC(s32 a0);
 extern void guess_StartPadVibration(void *a0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void guess_NextStep(void *a0);
-extern void guess_SetMoveVector(s32 *a0, s32 *a1);
+extern void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);
 extern s32 func_801472C8(Unkstruct_80126B58 *a0);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
-extern void guess_SetVertSpeed(s32 *a0, s32 a1);
+extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
-extern int func_80151204(int arg, int a1);
+extern int func_80151204(Unkstruct_80126B58 *a0, int a1);
 extern u8 guess_g_RumblePatternFade[]; // Names ledger: config/names.tsv guess_g_RumblePatternFade
 extern M2C_UNK D_80180E30;
 
@@ -2266,14 +2266,14 @@ extern void func_801523F4(s32 a0);
 
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_StartPadVibration(void *a0);
-extern int func_80151204(int arg, int a1);
+extern int func_80151204(Unkstruct_80126B58 *a0, int a1);
 extern s32 func_80012A60(s32 a0, s32 a1);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void func_8001382C(s32 a0, void *a1, void *a2);
-extern void guess_SetMoveVector(s32 *a0, s32 *a1);
-extern void guess_SetVertSpeed(s32 *a0, s32 a1);
+extern void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);
+extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern void guess_NextStep(void *a0);
 
@@ -2343,13 +2343,13 @@ extern void func_801528B0(s32 a0);
 
 extern void guess_StartPadVibration(void *a0);
 extern void guess_NextStep(void *a0);
-extern void guess_SetMoveVector(s32 *a0, s32 *a1);
+extern void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
-extern void guess_SetVertSpeed(s32 *a0, s32 a1);
+extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
-extern int func_80151204(int arg, int a1);
+extern int func_80151204(Unkstruct_80126B58 *a0, int a1);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern u8 guess_g_RumblePatternFade[]; // Names ledger: config/names.tsv guess_g_RumblePatternFade
 extern M2C_UNK D_800D5880;
@@ -2409,13 +2409,13 @@ extern void func_80152DA8(s32 a0);
 
 extern void guess_StartPadVibration(void *a0);
 extern void guess_NextStep(void *a0);
-extern void guess_SetMoveVector(s32 *a0, s32 *a1);
+extern void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
-extern void guess_SetVertSpeed(s32 *a0, s32 a1);
+extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
-extern int func_80151204(int arg, int a1);
+extern int func_80151204(Unkstruct_80126B58 *a0, int a1);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 D_80062C14;
 extern M2C_UNK D_800D5880;

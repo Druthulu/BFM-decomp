@@ -2,15 +2,15 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 func_80164E40(void);
 extern void guess_NextStep(void *a0);
-void func_80164CD4(u8 *a0) {
-    u8 *s0 = *(u8 **)(a0 + 0x20);
+void func_80164CD4(Ent_80164930_80164930 *a0) {
+    RenderHead *s0 = a0->unk20.h;
     u16 v1;
     func_80164E40();
-    v1 = *(u16 *)(a0 + 0x60) + *(u16 *)(a0 + 0x62);
-    *(u16 *)(a0 + 0x60) = v1;
-    *(u16 *)(s0 + 0x1A) = *(u16 *)(s0 + 0x1A) + v1;
-    *(u16 *)(s0 + 0x18) = *(u16 *)(s0 + 0x1A);
-    if (*(s16 *)(a0 + 0x60) < 0) {
+    v1 = a0->unk60.u + a0->unk62.u;
+    a0->unk60.u = v1;
+    s0->unk18.w.unk1A.u = s0->unk18.w.unk1A.u + v1;
+    s0->unk18.w.unk18.u = s0->unk18.w.unk1A.u;
+    if (a0->unk60.s < 0) {
         guess_NextStep(a0);
     }
 }

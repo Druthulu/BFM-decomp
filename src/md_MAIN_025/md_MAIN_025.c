@@ -227,7 +227,7 @@ void func_800CB300(s32 arg0) {
     extern void func_80012558(s32 a0, s32 a1);
     extern void func_80163194(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg4);
     extern void guess_AddVelocityToPos_2(void *a0);
-    extern s32 func_80163950(s32 a0);
+    extern s32 func_80163950(Ent_80164930_80164930 *a0);
     extern s32 func_8016345C(Ent_80164930_80164930 *a0, u16 a1, s32 a2, u16 a3, s32 a4);
     extern void func_80163328(Ent_80164930_80164930 *a0);
     extern s32 func_801633A8(s32 a0);
@@ -338,7 +338,7 @@ L6A8:
 }
 
 
-extern void func_8016634C(void *a0);
+extern void func_8016634C(Ent_80164930_80164930 *a0);
 extern void func_80147364(u16 a0, s32 a1);
 extern void guess_ClearObjectAndSubObject(u8 * a0);
 

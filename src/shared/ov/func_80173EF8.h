@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s16 D_80126938;
 extern s16 D_80126B3A;
-extern void func_80147060(u8 *a0);
+extern void func_80147060(Unkstruct_80126B58 *a0);
 extern s32 func_800D128C(s32, s32);
 extern void guess_SetGameFlag(s32, s32);
 extern void func_80029514(s32);

@@ -1,7 +1,7 @@
 /* func_80163C2C — shared body (overlay slot 0x80128158, h_exact ac5193f0). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80163C2C(s32 param_1) {
-    extern void func_80164530(s32 arg0);
+    extern void func_80164530(Ent_80164930_80164930 *arg0);
     extern void func_80013F3C(s32 a0);
     extern void func_800126C4(s32 a0, s32 a1);
     extern void func_800123F0(s32 a0, s32 a1);

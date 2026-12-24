@@ -6,7 +6,7 @@ extern void guess_ClearTiltVectors(Unkstruct_80126B58 *a0);
 extern void guess_SetAnim(s32 a0, s32 a1);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
-extern s32 guess_GetCameraRelativeYaw(s32 a0);
+extern s32 guess_GetCameraRelativeYaw(Unkstruct_80126B58 *a0);
 extern void func_801553A8(Unkstruct_80126B58 *a0);
 extern s32 func_801725A4(Unkstruct_80126B58 *a0);
 extern s32 func_80161A60(Unkstruct_80126B58 *a0);

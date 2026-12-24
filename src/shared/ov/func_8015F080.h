@@ -4,7 +4,7 @@ extern void guess_SetAnim(s32 a0, s32 a1);
 extern void guess_SetTexAnim(s32 a0, s32 a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
 extern void func_80149048(Unkstruct_80126B58 *a0);
-extern void func_80156648(s32 *a0);
+extern void func_80156648(Unkstruct_80126B58 *a0);
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
 void func_8015F080(s32 a0) {

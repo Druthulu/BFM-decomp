@@ -4,8 +4,8 @@ extern void *D_8011F738;
 extern B16 D_800A5E88;
 extern B16 D_800A5E98;
 extern B16 D_800A5EA8;
-extern void func_801719A4(int a0, int a1);
-extern s32 func_80171990(u8 *a0);
+extern void func_801719A4(Unkstruct_80126B58 *a0, int a1);
+extern s32 func_80171990(Unkstruct_80126B58 *a0);
 extern void func_8017162C(void *a0);
 void func_80171520(s32 a0) {
     u8 *v1;

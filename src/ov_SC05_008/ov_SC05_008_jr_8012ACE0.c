@@ -2353,7 +2353,7 @@ s32 func_80133CD4(arg0, cmd, base, arr)
     extern u16 D_801152AE;
     extern u8  D_801152B0;
     extern s32 guess_Vec3sDotAdd(Vec3s *a0, Vec3s *a1, s32 a2);
-    extern s32 guess_PlaneDistBelowLimit(s16 *a0, s16 *a1, s32 a2, s16 *a3);
+    extern s32 guess_PlaneDistBelowLimit(s16 *a0, Vec3s *a1, s32 a2, s16 *a3);
 
     s16 *s3 = &((ElemK *)base)[cmd[1]].vx;
     s32 s6 = arr[cmd[2]];

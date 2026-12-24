@@ -4,29 +4,29 @@ extern u8 D_80078EBF;
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern void func_80147364(u16 param_1, u16 param_2);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-void func_8016A1CC(int param_1)
+void func_8016A1CC(Unkstruct_8011D030 *param_1)
 {
     int iVar1;
     if (D_80078EBF != 0) {
-        iVar1 = *(int *)(param_1 + 0x30) = D_80078EBF - 0x18;
+        iVar1 = param_1->unk30.val.s = D_80078EBF - 0x18;
         if (iVar1 >= 0) {
-            iVar1 = *(int *)(param_1 + 0x1c) + 1;
-            *(int *)(param_1 + 0x1c) = iVar1;
+            iVar1 = param_1->unk1C.s + 1;
+            param_1->unk1C.s = iVar1;
             if (iVar1 == 4) {
                 guess_PlaySoundUnlessSkipped(0x44c);
             }
             if (D_80078EBF >= 0x80) {
-                if (*(short *)(param_1 + 0x2a) == 0) {
-                    *(short *)(param_1 + 0x2a) = 1;
-                    *(int *)(param_1 + 0x1c) = 0x100;
+                if (param_1->unk24.w.unk2A.s == 0) {
+                    param_1->unk24.w.unk2A.s = 1;
+                    param_1->unk1C.s = 0x100;
                 }
-                if ((*(unsigned int *)(param_1 + 0x1c) & 0x1f) == 0) {
+                if ((*(unsigned int *)((u8 *)param_1 + 0x1c) & 0x1f) == 0) {
                     guess_PlaySoundUnlessSkipped(0x44d);
                 }
             }
         }
     } else {
         ((void (*)(int, int))func_80147364)(4, 0x44c);
-        ((void (*)(int))guess_FreeSmallObject)(param_1);
+        ((void (*)(void *))guess_FreeSmallObject)(param_1);
     }
 }

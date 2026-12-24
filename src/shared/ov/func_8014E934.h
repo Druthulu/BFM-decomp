@@ -9,7 +9,7 @@
 #define SHARED_STR(x) SHARED_STR_(x)
 #endif
 /* $v0 at exit: lw $v0 of SHARED_SLOT (the trampolined callee's stored result); asm body, no C return */
-s32 SHARED_FN(s32 _arg0)
+s32 SHARED_FN(Unkstruct_80126B58 *_arg0)
 {
     __asm__ __volatile__(
         ".set noreorder\n"

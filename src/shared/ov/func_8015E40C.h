@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void guess_GetPlayerFramePointsB(s32 a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
-void func_8015E40C(s32 a0) {
+void func_8015E40C(Unkstruct_80126B58 *a0) {
     Unkstruct_80126B58 *s1 = a0;
     Unkstruct_801202A0 *s0;
     s16 sp10[4];

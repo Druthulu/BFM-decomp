@@ -1,6 +1,6 @@
 /* func_801642AC — shared body (overlay slot 0x80128158, h_exact 94963a44). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_80164418(s32 s0);
+extern void func_80164418(Ent_80164930_80164930 *s0);
 extern s32 func_80013328(s32 a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(void *a0);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);

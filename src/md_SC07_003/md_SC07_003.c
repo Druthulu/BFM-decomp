@@ -318,11 +318,11 @@ extern s32 D_801F1FD8;
 extern u16 D_801F43C0;
 extern s32 D_801F436C[];
 
-void func_801A072C(s32 arg0) {
-    ((Unkstruct_801202A0 *)arg0)->unk2.s = 8;
-    ((Unkstruct_801202A0 *)arg0)->unk1C.s = 0x80;
-    ((Unkstruct_801202A0 *)arg0)->blkDC.f.extC.kSC07_003_801A01D4.unkE4 = 0x50;
-    *(s32 *)(((Unkstruct_801202A0 *)arg0)->unk20.p + 0x24) = (s32)D_801F436C;
+void func_801A072C(Unkstruct_801202A0 *arg0) {
+    arg0->unk2.s = 8;
+    arg0->unk1C.s = 0x80;
+    arg0->blkDC.f.extC.kSC07_003_801A01D4.unkE4 = 0x50;
+    *(s32 *)(arg0->unk20.p + 0x24) = (s32)D_801F436C;
     guess_StartActorSequence(arg0, &D_801F1FD8);
     D_801F43C0 = 0x11;
     guess_SpawnActorNoArg(0x3D0, arg0);
@@ -403,7 +403,7 @@ void func_801A072C(s32 arg0) {
 extern s32  rand(void);
 extern s32  func_8012BA10(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
-extern void func_801A2658(s32 a0, s32 a1);
+extern void func_801A2658(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void func_8013C9C4(void *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 func_8012CBA4(Unkstruct_801202A0 *a0); /* canonical void; return read via fn-ptr cast */
@@ -499,7 +499,7 @@ extern s32  func_8012BA10(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBA4(Unkstruct_801202A0 *a0); /* canonical void; return read via fn-ptr cast */
 extern void func_8012ADE4(u8 *a0);
-extern void func_801A2658(s32 a0, s32 a1);
+extern void func_801A2658(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void func_8013C9C4(void *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32  guess_TickWaitTimer(Unkstruct_801202A0 *a0);
@@ -673,7 +673,7 @@ extern u16 D_801F4314;
 extern s32 rand(void);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
+extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 extern s32 func_8012C51C(void *a0, Unkstruct_801202A0 *a1);
 extern s32 func_8012BD14(Unkstruct_801202A0 *a0);
 extern void func_8012EC04(Unkstruct_801202A0 *a0, s32 a1, s32 *a2);
@@ -879,7 +879,7 @@ void func_801A10B0(Unkstruct_801202A0 *a0) {
 
 extern s32 func_8012CBCC(s32 a0);   /* TU canon: void; return read via fn-ptr cast */
 extern void func_8013C9C4(void *a0);
-extern void func_801A2658(s32 a0, s32 a1);
+extern void func_801A2658(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32  guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8012A8E8(void);     /* fleet canon: void(void); called with arg0 via cast */
@@ -1737,7 +1737,7 @@ s32 func_801A23CC(s32 arg0) {
 
 extern s32 func_8012CBCC(s32 a0);
 extern void func_8013C9C4(void *a0);
-extern void func_801A2658(s32 a0, s32 a1);
+extern void func_801A2658(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 
 extern u16 D_80186F44[];
@@ -1838,7 +1838,7 @@ extern s32 rcos(s32 a0);
 extern s32 rsin(s32 a0);
 extern s32 func_8012C51C(void *a0, Unkstruct_801202A0 *a1);
 
-void func_801A2658(s32 arg0, s32 arg1) {
+void func_801A2658(Unkstruct_801202A0 *arg0, s32 arg1) {
     s32 buf[8];
     s16 vec[3];
     struct {
@@ -1850,7 +1850,7 @@ void func_801A2658(s32 arg0, s32 arg1) {
     s32 delta;
 
     delta = *(s16 *)(arg1 + 0x6);
-    if (((Unkstruct_801202A0 *)arg0)->unk90 == (s32)&D_801F1FD8) {
+    if (arg0->unk90 == (s32)&D_801F1FD8) {
         delta -= 1;
     }
     func_8012EC04(arg0, delta, buf);

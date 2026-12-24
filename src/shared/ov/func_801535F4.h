@@ -3,7 +3,7 @@
 extern s32 func_8014ED28();
 extern void guess_ClearMoveVector(void *a0);
 extern s32 func_8014CC28(s32 a0);
-extern s32 func_8014FA04(s32 a0);
+extern s32 func_8014FA04(Unkstruct_80126B58 *a0);
 s32 func_801535F4(Unkstruct_80126B58 *arg0) {
     s32 var_s1;
     u32 flags;
