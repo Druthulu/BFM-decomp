@@ -192,7 +192,7 @@ void func_800CB324(Ent_80164930_80164930 *a0) {
 
     Unkstruct_8001C9D0 *iVar1;
     Unkstruct_80126B58 *iVar2;
-    s32 iVar4;
+    Unkstruct_8001C9D0 *iVar4;
 
     iVar2 = (Unkstruct_80126B58 *)a0->unk4C.val;
     iVar1 = ((s32 (*)(void))func_8014659C)();
@@ -200,9 +200,9 @@ void func_800CB324(Ent_80164930_80164930 *a0) {
     if (iVar1 != 0) {
         func_8001C2C4(iVar1);
         iVar1->head.unk4.u |= 0x80000000;
-        iVar4 = iVar2->unk20.val;
-        *(Blk16 *)((u8 *)iVar1 + 0x34) = *(Blk16 *)(iVar4 + 0x34);
-        *(Blk16 *)((u8 *)iVar1 + 0x44) = *(Blk16 *)(iVar4 + 0x44);
+        iVar4 = (Unkstruct_8001C9D0 *)iVar2->unk20.val;
+        *(Blk16 *)((u8 *)iVar1 + 0x34) = *(Blk16 *)((u8 *)iVar4 + 0x34);
+        *(Blk16 *)((u8 *)iVar1 + 0x44) = *(Blk16 *)((u8 *)iVar4 + 0x44);
         func_800CB4C8((void *)a0);
         guess_SetWaitTimer_2((s32 *)a0, 0x40);
         guess_NextStep((void *)a0);
@@ -252,7 +252,7 @@ void guess_FreeObjectAndSubObject_9(void) {
 
 
 
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 extern SVECTOR D_800CC5B0[];
 
@@ -411,7 +411,7 @@ void func_800CB9F8(u16 *a0, u16 *a1, s32 *a2, s32 *a3, s32 stg) {
 }
 
 
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 extern s32 func_8014C308(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1, s32 a2, s32 a3);

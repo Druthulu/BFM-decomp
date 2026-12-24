@@ -312,7 +312,7 @@ extern void func_801427DC(void);
 extern void func_801427E4(void);
 extern void func_801427EC(int param_1);
 extern s32 func_80142DB8(Unkstruct_801202A0 *a0);
-extern s32 func_8012C0EC(s32 a0);
+extern s32 func_8012C0EC(Unkstruct_801202A0 *a0);
 extern void func_80142BB4(s32 *a0, s32 a1, s32 a2);
 extern void func_80142C9C(Unkstruct_801202A0 *arg0);
 extern s32 func_8012BF10(Unkstruct_801202A0 *a0, s32 a1);
@@ -325,7 +325,7 @@ extern void func_80142978(int param_1);
 extern void func_801429C4(int param_1);
 extern void func_80142A80(void);
 extern void func_80142A10(int param_1);
-extern void func_80142C84(s32 a0);
+extern void func_80142C84(Unkstruct_801202A0 *a0);
 extern s32 func_80143994(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80142B2C(Unkstruct_801202A0 *arg0);
 extern s32 func_801439C0(Unkstruct_801202A0 *a0);
@@ -355,8 +355,8 @@ extern void func_80143458(s32 param_1);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void func_801292C8(Unkstruct_8011DB30 *a0);
-extern void func_801433F0(S800D22E4 *a0);
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
+extern void func_801433F0(Unkstruct_8011DB30 *a0);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
 extern void func_80143458(s32 param_1);
 extern void func_8014358C(s32 param_1);
 extern void func_8014350C(s32 *a0);
@@ -2744,7 +2744,7 @@ s32 func_8015094C(s32 param_1) {
 
 
 extern s32 func_8014FA70(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 
 #define SHARED_FN func_80150A70
 #define SHARED_SLOT D_801A6B54

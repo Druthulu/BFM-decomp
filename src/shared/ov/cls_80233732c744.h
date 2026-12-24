@@ -4,12 +4,12 @@ void SHARED_FN(void *a0) {
     extern s32 guess_TickWaitTimer_2(void *a0);
     extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *a0);
 
-    s32 s1 = (s32)a0;
+    Ent_80164930_80164930 *s1 = (s32)a0;
     Unkstruct_80126B58 *s2;
     u16 *s0;
 
-    s2 = (Unkstruct_80126B58 *)(*(u16 **)(s1 + 0x4C));
-    s0 = CAST_SIGN(u16 *, s1, 0x20);
+    s2 = (Unkstruct_80126B58 *)(*(u16 **)((u8 *)s1 + 0x4C));
+    s0 = CAST_SIGN(u16 *, (u8 *)s1, 0x20);
 
     if (guess_TickWaitTimer_2((s32)a0)) {
         {

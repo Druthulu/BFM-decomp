@@ -5,7 +5,7 @@ extern void func_80143CD4(Unkstruct_801202A0 *a0);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_800CB0E8(s32 a0);
 extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 void func_80130438(Unkstruct_801202A0 *a0) {

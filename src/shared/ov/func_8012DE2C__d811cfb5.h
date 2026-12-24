@@ -6,7 +6,7 @@ s32 func_8012DE2C(s32 a0) {
 
     u8 *base;
     u8 *end;
-    u8 *p;
+    Unkstruct_801202A0 *p;
 
     base = guess_g_ObjectTable;
     end = base + 0x6480;
@@ -14,10 +14,10 @@ s32 func_8012DE2C(s32 a0) {
     D_8018E698 = ((u8 *)a0);
 
     while (D_8018E69C != end) {
-        p = D_8018E69C;
-        if (*(u16 *)p != 0 && p != ((u8 *)a0)) {
-            D_8018E69C = p + 0x10C;
-            return p;
+        p = (Unkstruct_801202A0 *)D_8018E69C;
+        if (p->unk0 != 0 && (s32)p != ((u8 *)a0)) {
+            D_8018E69C = (u8 *)p + 0x10C;
+            return (s32)p;
         }
         D_8018E69C += 0x10C;
     }

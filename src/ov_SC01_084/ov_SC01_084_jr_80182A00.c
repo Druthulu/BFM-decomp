@@ -416,7 +416,7 @@ void func_80183068(void *a0)
 }
 
 
-extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
+extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, Unkstruct_80186C30 *a1);
 extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_8001D0E8(Unkstruct_8001C9D0 *, s32, s32);
 extern s32 rcos(s32 a0);
@@ -2429,7 +2429,7 @@ extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
  */
 
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
 extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -2589,7 +2589,7 @@ void func_80185B78(void *a0) {
  * triangle fan through func_8001739C using an identity rot-matrix.
  */
 
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 /* NOTE: the shared DEFINE_func_8012EF34() spells this `void func_8012EF34(s32,s32)`.
  * This call site consumes the $v0 that leaks out of its tail call, so the draft must
  * declare an s32 return.  The destination TU declares func_8012EF34 nowhere, so there
@@ -2729,7 +2729,7 @@ extern s32 func_80134510(SVECTOR *arg);
 s32 func_80185E98(s32 param_1) {
 
     extern M2C_UNK D_80186B78[0];
-    extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
+    extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, Unkstruct_80186C30 *a1);
     extern void RotMatrixZ(s32, void *);
     extern void MulMatrix0(s32, void *, s32);
     extern s32 D_8018AC84;

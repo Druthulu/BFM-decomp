@@ -4,18 +4,18 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern s32 guess_g_SmallObjectPool; // Names ledger: config/names.tsv guess_g_SmallObjectPool
 s32 func_801469C8(int a0, void *a1, int a2, int a3, u16 arg5, int arg6, int arg7, int arg8) {
     int count;
-    int p;
+    Unkstruct_8011D030 *p;
     int end;
     count = 0;
-    p = (int)&guess_g_SmallObjectPool;
-    end = p + 0xA50;
+    p = (Unkstruct_8011D030 *)((int)&guess_g_SmallObjectPool);
+    end = (u8 *)p + 0xA50;
     if ((u32)p < (u32)end) {
         int key = a0 & 0xFFFF;
         do {
-            if (*(u16 *)(p + 0x0) == key) {
+            if (p->unk0 == key) {
                 count++;
             }
-            p += 0x58;
+            p += 1;
         } while ((u32)p < (u32)end);
     }
     if ((u32)count < (u32)arg8) {

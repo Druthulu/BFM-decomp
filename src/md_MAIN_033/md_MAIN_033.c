@@ -141,9 +141,9 @@ fail:
 }
 
 
-void func_800CB190(Unkstruct_80126B58 *arg0) {
+void func_800CB190(Ent_80164930_80164930 *arg0) {
     extern void guess_PlaySoundUnlessSkipped(s32);
-    extern void guess_NextStep(s32 *);
+    extern void guess_NextStep(void *);
     extern s32 guess_TickWaitTimer_2(void *);
     extern void func_8001382C(s32, void *, void *);
     extern s32 func_80012ABC(s32, s32, s32);
@@ -151,16 +151,16 @@ void func_800CB190(Unkstruct_80126B58 *arg0) {
     extern u8 D_800CB8CC;
 
     RenderHead *p;
-    void *ptr;
+    Unkstruct_80126B58 *ptr;
     s32 color;
     u16 w;
     s32 out[3];
     s32 i;
     s32 acc;
 
-    ptr = *(void **)((u8 *)arg0 + 0x4C);
+    ptr = arg0->unk4C.p;
     p = arg0->unk20.h;
-    color = (arg0->unk1C & 1) ? 0x80 : 0x40;
+    color = (arg0->unk10.w.unk1C & 1) ? 0x80 : 0x40;
 
     w = (p->unk18.w.unk1A.u += 0x100);
 
@@ -177,14 +177,14 @@ void func_800CB190(Unkstruct_80126B58 *arg0) {
 
     {
         s32 r = func_80012ABC(p->unk10.w.unk12.s,
-                              *(s16 *)(CAST_SIGN(void *, (u8 *)ptr, 0x20) + 0x12), 0x10);
+                              ptr->unk20.h->unk10.w.unk12.s, 0x10);
         p->unk10.w.unk12.s = r;
-        func_8001382C((s16)r, (u8 *)arg0 + 0x24, out);
+        func_8001382C((s16)r, &arg0->unk24, out);
     }
 
-    arg0->unk10.val = out[0];
-    arg0->unk14 = out[1];
-    arg0->unk18.val = out[2];
+    arg0->unk10.w.unk10 = out[0];
+    arg0->unk10.w.unk14 = out[1];
+    arg0->unk10.w.unk18 = out[2];
 
     guess_AddVelocityToPos_2((s32 *)arg0);
     if (guess_TickWaitTimer_2((s32)arg0) == 0) {
@@ -202,14 +202,14 @@ void func_800CB190(Unkstruct_80126B58 *arg0) {
 }
 
 
-void func_800CB2C8(Unkstruct_80126B58 *arg0) {
-    extern void guess_NextStep(s32 *);
+void func_800CB2C8(Ent_80164930_80164930 *arg0) {
+    extern void guess_NextStep(void *);
     extern s32 func_80012ABC(s32, s32, s32);
     extern void func_8001382C(s32, void *, void *);
     extern void guess_AddVelocityToPos_2(void *);
 
     RenderHead *s1;
-    void *p;
+    Unkstruct_80126B58 *p;
     s32 raw;
     s32 t;
 
@@ -217,7 +217,7 @@ void func_800CB2C8(Unkstruct_80126B58 *arg0) {
     s32 buf[3];
 
     s1 = arg0->unk20.h;
-    p = CAST_SIGN(void *, (u8 *)arg0, 0x4C);
+    p = arg0->unk4C.p;
     raw = s1->unk24.b.unk24.u;
     t = raw - 0x10;
     do { raw = t; } while (0);  // !FAKE: do-while
@@ -228,12 +228,12 @@ void func_800CB2C8(Unkstruct_80126B58 *arg0) {
     t = raw;
     s1->unk24.b.unk24.u = s1->unk24.b.unk25.u = s1->unk24.b.unk26 = t;
     r = func_80012ABC(s1->unk10.w.unk12.s,
-                      *(s16 *)(CAST_SIGN(void *, (u8 *)p, 0x20) + 0x12), 0x10);
+                      p->unk20.h->unk10.w.unk12.s, 0x10);
     s1->unk10.w.unk12.s = r;
-    func_8001382C((s16)r, (u8 *)arg0 + 0x24, buf);
-    arg0->unk10.val = buf[0];
-    arg0->unk14 = buf[1];
-    arg0->unk18.val = buf[2];
+    func_8001382C((s16)r, &arg0->unk24, buf);
+    arg0->unk10.w.unk10 = buf[0];
+    arg0->unk10.w.unk14 = buf[1];
+    arg0->unk10.w.unk18 = buf[2];
     guess_AddVelocityToPos_2((s32 *)arg0);
 }
 
@@ -260,7 +260,7 @@ void func_800CB3A4(Ent_80164930_80164930 *arg0) {
 
 s32 func_800CB3D8(Ent_80164930_80164930 *arg0, s32 arg1) {
     extern void guess_RotTransSVWithMatrix(s32, s32, s32);
-    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+    extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
     extern void func_80015954(SVECTOR *a0, s32 a1);
     extern s32 func_800CB4EC(s32 a0);
 

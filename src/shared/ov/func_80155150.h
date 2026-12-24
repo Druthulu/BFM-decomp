@@ -3,42 +3,42 @@
 extern s32 func_8001D150(s32, s32);
 extern void func_8001D130(int, int);
 extern u8 func_8014BEF8(void);
-void func_80155150(int param_1) {
+void func_80155150(Unkstruct_80126B58 *param_1) {
     int iVar1;
     unsigned int uVar2;
-    func_8001D150(*(int *)(*(int *)(param_1 + 0x20) + 0x24), 0x19);
-    func_8001D150(*(int *)(*(int *)(param_1 + 0x20) + 0x24), 0x18);
-    func_8001D150(*(int *)(*(int *)(param_1 + 0x20) + 0x24), 0x16);
-    func_8001D150(*(int *)(*(int *)(param_1 + 0x20) + 0x24), 0x15);
-    uVar2 = *(unsigned int *)(param_1 + 0x44);
+    func_8001D150(*(int *)(param_1->unk20.val + 0x24), 0x19);
+    func_8001D150(*(int *)(param_1->unk20.val + 0x24), 0x18);
+    func_8001D150(*(int *)(param_1->unk20.val + 0x24), 0x16);
+    func_8001D150(*(int *)(param_1->unk20.val + 0x24), 0x15);
+    uVar2 = *(unsigned int *)((u8 *)param_1 + 0x44);
     if ((uVar2 & 0x400) != 0) {
         return;
     }
     if ((uVar2 & 0x20000) == 0) {
         if ((uVar2 & 0x20000000) != 0) {
-            func_8001D130(*(int *)(*(int *)(param_1 + 0x20) + 0x24), 0x19);
+            func_8001D130(*(int *)(param_1->unk20.val + 0x24), 0x19);
         } else {
-            iVar1 = ((int (*)(int))func_8014BEF8)(param_1);
+            iVar1 = ((int (*)(void *))func_8014BEF8)(param_1);
             if (iVar1 != 0) {
-                func_8001D150(*(int *)(*(int *)(param_1 + 0x20) + 0x24), 0x19);
-                func_8001D130(*(int *)(*(int *)(param_1 + 0x20) + 0x24), 0x18);
+                func_8001D150(*(int *)(param_1->unk20.val + 0x24), 0x19);
+                func_8001D130(*(int *)(param_1->unk20.val + 0x24), 0x18);
                 goto LAB_80155260;
             }
-            func_8001D150(*(int *)(*(int *)(param_1 + 0x20) + 0x24), 0x19);
+            func_8001D150(*(int *)(param_1->unk20.val + 0x24), 0x19);
         }
-        func_8001D150(*(int *)(*(int *)(param_1 + 0x20) + 0x24), 0x18);
+        func_8001D150(*(int *)(param_1->unk20.val + 0x24), 0x18);
     }
 LAB_80155260:
-    if ((*(unsigned int *)(param_1 + 0x44) & 0x10000000) != 0) {
-        func_8001D130(*(int *)(*(int *)(param_1 + 0x20) + 0x24), 0x16);
+    if ((*(unsigned int *)((u8 *)param_1 + 0x44) & 0x10000000) != 0) {
+        func_8001D130(*(int *)(param_1->unk20.val + 0x24), 0x16);
         goto LAB_801552CC;
     }
-    func_8001D150(*(int *)(*(int *)(param_1 + 0x20) + 0x24), 0x16);
-    func_8001D130(*(int *)(*(int *)(param_1 + 0x20) + 0x24), 0x15);
-    if ((*(unsigned int *)(param_1 + 0x44) & 4) == 0) {
+    func_8001D150(*(int *)(param_1->unk20.val + 0x24), 0x16);
+    func_8001D130(*(int *)(param_1->unk20.val + 0x24), 0x15);
+    if ((*(unsigned int *)((u8 *)param_1 + 0x44) & 4) == 0) {
         return;
     }
 LAB_801552CC:
-    func_8001D150(*(int *)(*(int *)(param_1 + 0x20) + 0x24), 0x15);
+    func_8001D150(*(int *)(param_1->unk20.val + 0x24), 0x15);
     return;
 }

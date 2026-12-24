@@ -1337,7 +1337,7 @@ void func_8018515C(void *param_1)
 {
     extern u8 D_80195834[];
     extern u16 D_801958A8[];
-    extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
+    extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, Unkstruct_80186C30 *a1);
     extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern s32 guess_AllocModelObject(void);
     extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
@@ -1925,7 +1925,7 @@ extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void func_8001CB6C(Unkstruct_800B5BD8 *a0, s32 a1, s32 a2, s32 a3);
 extern void func_801865B0(s32 arg0);
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -3249,7 +3249,7 @@ void func_801878C8(s32 a0) {
 
 
 extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
 extern s32 rand(void);
 
 extern u8 D_80195DD0[];
@@ -3375,7 +3375,7 @@ extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
  * $2-pinned `ok2` temp: without it gcc reuses the x-temp's $v1 as the
  * destination of the second `slt` in each pair (target wants $v0 both times).
  * That single change closed the last 2-instruction REGALLOC-PERM/$v1>$v0. */
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern void func_80187FA0(u8 *a0, u8 *a1);
 extern void func_80188034(s32 a0);
 
@@ -3476,7 +3476,7 @@ void func_80187FA0(u8 *a0, u8 *a1) {
 extern u8 D_80195FC8[];
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern s32 func_80013294(void *a0, void *a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 

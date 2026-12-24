@@ -428,7 +428,7 @@ void func_800CB7FC(s32 a0) {
 
 
 
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern s32 func_8012EF34(s32, Vec3s *);
 extern void func_80017DC4(void *, void *);
 extern s32 func_800CBA44(SV_CBA44_t *out, P2_CBA44_t *in, Base_CBA44_t *b, P2_CBA44_t *off, s32 *res, s32 *d);
@@ -708,7 +708,7 @@ extern s32 rsin(s32 a0);
 
 void func_800CC024(Ent_80164930_80164930 *a0p) {
     extern BlockData D_800CC290[];
-    s32 s2;
+    Ent_80164930_80164930 *s2;
     Unkstruct_800B5BD8 *s3;
     s32 m;
     s32 ang;
@@ -722,7 +722,7 @@ void func_800CC024(Ent_80164930_80164930 *a0p) {
         obj = a0p;
     }
 
-    s2 = obj->unk4C.val;
+    s2 = (Ent_80164930_80164930 *)obj->unk4C.val;
     s3 = obj->unk20.s;
     if (s2 == 0) {
         return;
@@ -746,6 +746,6 @@ void func_800CC024(Ent_80164930_80164930 *a0p) {
 
     obj->unk4.i.hi.u += d[0];
     obj->unk8.i.hi.u += d[1];
-    s3->head.unk18.val = ((Unkstruct_8001C9D0 *)*(s32 *)(s2 + 0x20))->head.unk18.val;
+    s3->head.unk18.val = ((Unkstruct_8001C9D0 *)s2->unk20.val)->head.unk18.val;
 }
 

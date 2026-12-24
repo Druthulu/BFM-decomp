@@ -302,7 +302,7 @@ extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPane
 extern s16 guess_g_MenuTransitionTimer[0]; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
 extern u8 D_801F247B[];
 extern u8 D_801F2481;
-extern void func_8002AF70(void *, s32);
+extern void func_8002AF70(GameState_80075CC0 *, s32);
 extern void guess_RequestSound(s32, s32);
 extern void func_801E9DD0(void);
 extern void func_801E9DF8(s32);

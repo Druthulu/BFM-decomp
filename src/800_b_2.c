@@ -84,7 +84,7 @@ extern s32 func_80060D9C(s32 port, char *name, void *a2, void *a3, s32 a4, s32 a
 extern u16 func_8002B064(u8 *a0);
 extern u16 func_8002B08C(s32 a0);
 extern u32 func_8002C320(void);
-extern s32 func_8002C3B0(s32 count, u8 *arr);
+extern s32 func_8002C3B0(s32 count, DIRENTRY *arr);
 
 
 
@@ -362,7 +362,7 @@ void func_8002CCD8(void)
     s32 i;
     s32 depth;
     s32 mode;
-    s32 *p;
+    SpuCommonAttr *p;
 
     func_80042610(0);
     VSync(0);
@@ -372,14 +372,14 @@ void func_8002CCD8(void)
     func_8003C23C(0, 0xFFFFFF);
     func_8003D434(&buf[0], &buf[1]);
     i = 15;
-    p = &D_800A4EA4;
+    p = (SpuCommonAttr *)(&D_800A4EA4);
     mode = 3;
     depth = 0x3BF1;
     while (i != 0) {
         VSync(0);
         buf[1] = buf[0] * i >> 4;
         SpuSetReverbModeDepth(buf[1], buf[1]);
-        *p = mode;
+        p->mask = mode;
         *(s16 *)((s16 *)p + 3) = *(s16 *)((s16 *)p + 2) = depth;
         func_8003C598(p);
         depth -= 0x3FF;
@@ -4650,7 +4650,7 @@ extern void func_80032A74(Ent30D80 *, s32, Rec14 *, s32);
 s32 func_800324A4(u32 arg0, u8 *p, u32 flags, s32 arg3) {
     Rec14 *rec;
     Ent30D80 *e;
-    u8 *q;
+    Ent30D80 *q;
     s32 i;
     s32 idx;
     s32 ret;
@@ -4709,9 +4709,9 @@ s32 func_800324A4(u32 arg0, u8 *p, u32 flags, s32 arg3) {
 
     q = SLOTBASE;
     minp = 0x80;
-    for (i = 0; i < 8; i++, q += 0x54) {
-        if ((*(u16 *)q & 0x3F) == 1 && *(u16 *)(q + 4) == (u16)x) {
-            pr = q[0xB] & 0x7F;
+    for (i = 0; i < 8; i++, q += 1) {
+        if ((q->unk00.u & 0x3F) == 1 && q->unk4.h.lo == (u16)x) {
+            pr = q->unkA.v1.unk1 & 0x7F;
             if (pr < minp) {
                 idx = i + 1;
                 minp = pr;
@@ -5696,7 +5696,7 @@ extern u16 D_800A46E8[];
 void func_800335B8(s32 a0, s32 flags) {
     Ent30D80 *e = (Ent30D80 *)((u8 *)D_800A46E8 + a0 * 0x54);
     u8 *p;
-    u8 *rec;
+    Ent30D80 *rec;
     s32 n;
     s32 i;
     u16 val = flags;
@@ -5713,10 +5713,10 @@ void func_800335B8(s32 a0, s32 flags) {
                 return;
             }
             if (((u8 *)e + i)[0xE] != 0) {
-                rec = p + i * 0x54;
+                rec = (Ent30D80 *)(p + i * 0x54);
                 n--;
-                *(u16 *)(rec + 0x48) = flags & 0x7F;
-                rec[0x4F] = 1;
+                rec->unk48.s = flags & 0x7F;
+                rec->unk4F = 1;
             }
         }
     } else if (flags & 0x2000) {
@@ -5727,9 +5727,9 @@ void func_800335B8(s32 a0, s32 flags) {
                 return;
             }
             if (((u8 *)e + i)[0xE] != 0) {
-                rec = p + i * 0x54;
-                if (rec[0x35] != 0) {
-                    rec[0x53] = val & 0x7F;
+                rec = (Ent30D80 *)(p + i * 0x54);
+                if (rec->unk34.b.b1 != 0) {
+                    rec->unk52.b.b1 = val & 0x7F;
                 }
                 n--;
             }

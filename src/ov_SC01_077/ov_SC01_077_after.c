@@ -15,7 +15,7 @@ extern void func_801670E4(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3); /* de
 extern void func_80169A4C(void *a0, void *a1);                /* match-first, arity 2 */
 extern void func_8016A8FC(Unkstruct_8011D030 *a0);                        /* match-first, arity 1 */
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);                /* match-first, arity 2 */
-extern s32 func_8015E1B8(s32 a0);                        /* match-first, arity 1 */
+extern s32 func_8015E1B8(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
 extern s32 func_8015EE08(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
 extern s32 func_8015F7D4(s32 a0);                        /* match-first, arity 1 */
 extern s32 func_80160B34(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
@@ -1537,7 +1537,7 @@ s16 func_8014C5D0(s32 a0, s32 a1) {
 
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_GetPlayerControlScript(void);
-extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
+extern void guess_CloseTextWindow(struct S8013A0A4 *arg0);
 extern void guess_SetGameFlag(s32, s32);
 
 #include "../shared/ov/func_8014C99C.h"
@@ -2604,7 +2604,7 @@ s32 func_8015094C(s32 param_1) {
 #include "common.h"
 
 extern s32 func_8014FA70(Unkstruct_80126B58 *a0);
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern s32 D_801D961C;
 
 #define SHARED_FN func_80150A70

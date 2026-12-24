@@ -4,10 +4,10 @@ void SHARED_FN(Unkstruct_80126B58 *param) {
     s32 a0;
     s32 v0;
     s32 v1;
-    s32 *s1;
+    RenderHead *s1;
 
     a0 = param->unk1C & 0x3F;
-    s1 = (s32 *)(param->unk20.m);
+    s1 = (RenderHead *)((s32 *)(param->unk20.m));
     v0 = rsin(a0 << 6);
 
     v1 = param->unk10.val;
@@ -18,8 +18,8 @@ void SHARED_FN(Unkstruct_80126B58 *param) {
     v1 = v1 + v0;
     v0 = v1;
 
-    *(s16 *)((u8 *)s1 + 0x1A) = v0;
-    *(s16 *)((u8 *)s1 + 0x18) = v0;
+    s1->unk18.w.unk1A.s = v0;
+    s1->unk18.w.unk18.s = v0;
 
     v0 = param->unk10.val;
     param->unk10.val = v0 + 0x20;

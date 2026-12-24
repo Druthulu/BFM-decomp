@@ -461,7 +461,7 @@ void func_800CB8B4(Unkstruct_8011D030 *arg0) {
   /* 16 bytes, align 4 */
 
 extern void func_8001CF00(Unkstruct_800B5BD8 *a0);
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void *guess_AllocSpriteObject(void);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
@@ -490,7 +490,7 @@ extern u16     D_800CC068[]; /* stride 2 scale table                       */
  *      live-range pressure on "p" -- not hand-authored, expected to fall out of
  *      the compile once (1) and (2) are in place.
  */
-void func_800CB910(Unkstruct_80126B58 *param_1) {
+void func_800CB910(Unkstruct_8011D030 *param_1) {
     s16 buf[4];
     SV_800CB910 rot;
     MTX_800CB910 m;
@@ -502,29 +502,29 @@ void func_800CB910(Unkstruct_80126B58 *param_1) {
     s32 i;
     u16 sc;
 
-    obj = param_1->unk34;
+    obj = param_1->unk34.val;
     p = ((s32 (*)(void))guess_AllocSpriteObject)();
     p2 = p;
-    param_1->unk20.val = (s32)p;
+    param_1->unk20.s = p;
 
     if (p != 0) {
         func_8001CF00(p);
         p->head.unk4.s |= 0x80000000;
         guess_CopyVec3HighHalves(obj + 4, (s32 *)buf);
         buf[1] -= 0x40;
-        func_80015954((s32)buf, (u8 *)param_1 + 4);
+        func_80015954((s32)buf, (u8 *)&param_1->unk4);
 
-        if (param_1->unk2C.val == 0) {
+        if (param_1->unk2C.val.s == 0) {
             func_800CBF24();
         }
 
-        sc = D_800CC068[param_1->unk30];
+        sc = D_800CC068[param_1->unk30.val.s];
         p2->head.unk18.w.unk18.u = p2->head.unk18.w.unk1A.u = p2->head.unk18.w.unk1C.u = sc;
 
         vel = D_800CC058;
-        rot = D_800CC028[param_1->unk2C.val];
+        rot = D_800CC028[param_1->unk2C.val.s];
 
-        if (param_1->unk30 != 0) {
+        if (param_1->unk30.val.s != 0) {
             rot.vx += ((rand() & 0x3f) << 4) - 0x200;
             rot.vy += ((rand() & 0x3f) << 4) - 0x200;
             rot.vz += ((rand() & 0x3f) << 4) - 0x200;
@@ -537,14 +537,14 @@ void func_800CB910(Unkstruct_80126B58 *param_1) {
         ApplyMatrixLV((s32)&m, (s32)&vel, (s32)&vel);
 
         param_1->unk10.val = vel.a;
-        param_1->unk14 = vel.b;
+        param_1->unk14.val = vel.b;
         param_1->unk18.val = vel.c;
 
         q = (s16 *)((u8 *)param_1 + 0x38);
         i = 0;
-        *(s32 *)((u8 *)param_1 + 0x4c) = ((rand() & 0x1f) - 0x10) * 11;
-        param_1->unk50 = ((rand() & 0x1f) - 0x10) * 11;
-        param_1->unk54 = ((rand() & 0x1f) - 0x10) * 11;
+        param_1->unk38.f.unk4C = ((rand() & 0x1f) - 0x10) * 11;
+        param_1->unk38.f.unk50 = ((rand() & 0x1f) - 0x10) * 11;
+        param_1->unk38.f.unk54 = ((rand() & 0x1f) - 0x10) * 11;
 
         do {
             i++;
@@ -556,7 +556,7 @@ void func_800CB910(Unkstruct_80126B58 *param_1) {
         guess_SetWaitTimer_2((s32 *)param_1, 2);
         param_1->unk2.u = param_1->unk2.u + 1;
     } else {
-        ((void (*)(void *))guess_FreeSmallObject)(param_1);
+        guess_FreeSmallObject(param_1);
     }
 }
 
@@ -613,7 +613,7 @@ void func_800CBD2C(Unkstruct_8011D030 *param_1) {
 
 extern void func_80017DC4(void *a0, void *a1);
 extern void func_80017DF8(s16 *a0, void *a1);
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern void func_80017E68(void *a0, void *a1);
 extern void func_80016EF8(void *a0, void *a1);
 

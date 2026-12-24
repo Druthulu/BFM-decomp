@@ -305,7 +305,7 @@ s32 func_801EFBB4(void) {
     extern s32 D_801F9AC4;
     extern u8 D_801F9DAB[];
     extern u8 D_801F9DB1;
-    extern void func_8002AF70(void *, u32);
+    extern void func_8002AF70(GameState_80075CC0 *, u32);
     extern void guess_RequestSound(s32, s32);
     extern void func_801F1710(void);
     extern void func_801F1738(s32);

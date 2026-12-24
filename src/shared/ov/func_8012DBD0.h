@@ -2,9 +2,9 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 func_8012DE2C(s32 a0);
 extern s32 func_8012DDA4(void);
-extern s32 func_80013350(VECTOR *a0, void *a1);
+extern s32 func_80013350(VECTOR *a0, HiLo32 *a1);
 s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
-    s32 param_1;  /* $s2 */
+    Unkstruct_801202A0 *param_1;  /* $s2 */
     s32 param_2;  /* $s4 */
     register s32 param_3 __asm__("$21");  /* $s5 */  // !FAKE: pin $21 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
     register s32 param_4 __asm__("$19");  /* $s3 */  // !FAKE: pin $19 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
@@ -21,10 +21,10 @@ s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (iVar1 == 0) {
         return 0;
     }
-    if (*(u32 *)(param_1 + 0x58) == 0) {
+    if (param_1->unk58.u == 0) {
         iVar5 = 0x80;
     } else {
-        uVar3 = *(u32 *)(param_1 + 0x58) & 0xfffffff;
+        uVar3 = param_1->unk58.u & 0xfffffff;
         t = (s32)*(s16 *)(uVar3 + 4);
         iVar4 = (s32)*(s16 *)(uVar3 + 6);
         iVar5 = t;
@@ -79,7 +79,7 @@ LAB_8012dcf8:
             if ((uVar6 & 0x4000) == 0) {
                 if (*(u16 *)(iVar1 + 0x5e) != param_4) {
                     if ((*(u16 *)(iVar1 + 0xae) & 1) == 0) {
-                        if (((s32(*)(s32, s32))func_80013350)(param_1 + 4, iVar1 + 4) < iVar5) {
+                        if (((s32(*)(s32, s32))func_80013350)((u8 *)param_1 + 4, iVar1 + 4) < iVar5) {
                             *(u16 *)(iVar1 + 0x60) = param_2;
                             *(u16 *)(iVar1 + 0x62) = param_3;
                             *(u16 *)(iVar1 + 0x5e) = param_4;

@@ -293,7 +293,7 @@ s32 func_801E2D34(void) {
     extern u8 D_801EA960[];
     extern u8 D_801EAC47[];
     extern u8 D_801EAC4D;
-    extern void func_8002AF70(void *, s32);
+    extern void func_8002AF70(GameState_80075CC0 *, s32);
     extern void guess_RequestSound(s32, s32);
     extern void func_801E4890(void);
     extern void func_801E48B8(s32);

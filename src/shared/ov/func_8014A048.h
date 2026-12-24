@@ -9,7 +9,7 @@ s32 func_8014A048(Unkstruct_80126B58 *param_1) {
     SVECTOR pos;
     SVECTOR out;
     SVECTOR in;
-    s32 s0;
+    Unkstruct_801202A0 *s0;
     s32 s2;
     u32 s3;
     if ((param_1->unk44.u & 0x400) != 0) {
@@ -33,13 +33,13 @@ s32 func_8014A048(Unkstruct_80126B58 *param_1) {
     s3 = 0;
     s2 = 0;
     while (1) {
-        s0 = (s32)guess_g_ObjectTable + s2;
-        if ((*(u16 *)s0 != 0) &&
-            (*(s32 *)(s0 + 0x58) != 0) &&
-            (*(s16 *)(s0 + 0xAA) == 0) &&
-            (param_1->unk184.s != s0) &&
-            ((*(u16 *)(s0 + 0x5C) & 0x200) != 0) &&
-            (((s32 (*)(s32, s32, s32, s32))func_80135260)(*(s32 *)(s0 + 0x20), *(s32 *)(s0 + 0x58), (s32)&pos, (s32)&out) != 0)) {
+        s0 = (Unkstruct_801202A0 *)((s32)guess_g_ObjectTable + s2);
+        if ((s0->unk0 != 0) &&
+            (s0->unk58.s != 0) &&
+            (s0->unkAA == 0) &&
+            (param_1->unk184.s != (s32)s0) &&
+            ((s0->unk5C.h.unk5C.u & 0x200) != 0) &&
+            (((s32 (*)(s32, s32, s32, s32))func_80135260)(s0->unk20.val, s0->unk58.s, (s32)&pos, (s32)&out) != 0)) {
             break;
         }
         s3++;
@@ -48,7 +48,7 @@ s32 func_8014A048(Unkstruct_80126B58 *param_1) {
             return 0;
         }
     }
-    *(s32 *)((u8 *)param_1 + 0x178) = s0;
+    *(s32 *)((u8 *)param_1 + 0x178) = (s32)s0;
     func_8014A1B0(param_1, s0);
     return 1;
 ret0:

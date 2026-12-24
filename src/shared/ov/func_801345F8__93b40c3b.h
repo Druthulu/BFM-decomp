@@ -7,32 +7,32 @@ s32 func_801345F8(s32 arg)
     extern u16 D_8018E6F8;
 
     u16 *cc = D_8017F808;
-    u16 *param_1 = ((u16 *)arg);
+    Map_80133AB0 *param_1 = ((u16 *)arg);
     u32 c1, c2, cnt, v14;
     u16 uVar6, uVar2, rem;
     u16 *ptmp, *puVar4, *puVar7, uVar1, harg;
     int hi, iVar9, iVar8, uVar3, uVar10, tbl;
 
-    c1 = ((int)(cc[0] + 0x8000) >> 7 & 0x1ff) - (u32)param_1[0];
+    c1 = ((int)(cc[0] + 0x8000) >> 7 & 0x1ff) - (u32)param_1->ox;
     uVar6 = c1;
-    if ((c1 & 0xffff) < (u32)param_1[2]) {
-        c2 = ((int)(cc[2] + 0x8000) >> 7 & 0x1ff) - (u32)param_1[1];
+    if ((c1 & 0xffff) < (u32)param_1->w) {
+        c2 = ((int)(cc[2] + 0x8000) >> 7 & 0x1ff) - (u32)param_1->oy;
         uVar2 = c2;
-        if ((c2 & 0xffff) < (u32)param_1[3])
+        if ((c2 & 0xffff) < (u32)param_1->h)
             goto do_mult;
         return 0;
       found:
         D_8018E6F8 = *puVar7;
         return 1;
       do_mult:
-        tbl = *(int *)(param_1 + 4);
-        uVar10 = *(int *)(param_1 + 6);
-        uVar3 = *(int *)(param_1 + 8);
-        iVar9 = *(int *)(param_1 + 0xc);
-        iVar8 = *(int *)(param_1 + 0xe);
-        ptmp = (u16 *)((((u32)(u16)uVar2 * (u32)param_1[2] + (u32)(u16)uVar6) * 2 & 0xffff) * 2 + tbl);
+        tbl = ((int)param_1->cells);
+        uVar10 = ((int)param_1->p0C);
+        uVar3 = ((int)param_1->p10);
+        iVar9 = ((int)param_1->p18);
+        iVar8 = ((int)param_1->p1C);
+        ptmp = (u16 *)((((u32)(u16)uVar2 * (u32)param_1->w + (u32)(u16)uVar6) * 2 & 0xffff) * 2 + tbl);
         cnt = (u32)ptmp[1];
-        v14 = *(int *)(param_1 + 10);
+        v14 = ((int)param_1->p14);
         puVar4 = (u16 *)(v14 + (u32)*ptmp + cnt * 2) - 1;
         for (;;) {
             rem = cnt--;

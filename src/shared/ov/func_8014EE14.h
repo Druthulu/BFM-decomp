@@ -11,7 +11,7 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
 {
     s32 param_1;   /* $s0 */
     s32 param_2;   /* $s7 */
-    s16 *param_3;  /* $s2 */
+    Vec3s *param_3;  /* $s2 */
     s32 sVar6;     /* $s4 */
     s32 sVar7;     /* $s5 */
     s32 uVar8;     /* $s6 */
@@ -40,17 +40,17 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
                 (s32)psVar4 != ((u16 *)arg0->unk174) &&
                 (piVar5[1] & 0x1800) != 0) {
                 guess_g_BoxHitFlags = 0;
-                iVar2 = ((s32 (*)(s32, s32, s32, s16 *))func_80135A4C)(piVar5[-0xe], psVar4->unk58.s, arg1, param_3);
+                iVar2 = ((s32 (*)(s32, s32, s32, void *))func_80135A4C)(piVar5[-0xe], psVar4->unk58.s, arg1, param_3);
                 if (iVar2 != 0) {
                     if ((guess_g_BoxHitFlags & 1) != 0) {
-                        if (-1 < (s32)*(s16 *)guess_g_BoxHitCenterX - (s32)*param_3)
-                            arg0->unk4.i.hi.s = *param_3 - sVar7;
+                        if (-1 < (s32)*(s16 *)guess_g_BoxHitCenterX - (s32)param_3->x)
+                            arg0->unk4.i.hi.s = param_3->x - sVar7;
                         else
-                            arg0->unk4.i.hi.s = *param_3 + sVar7;
-                        if (-1 < (s32)guess_g_BoxHitCenterZ - (s32)param_3[2])
-                            arg0->unkC.i.hi.s = param_3[2] - sVar6;
+                            arg0->unk4.i.hi.s = param_3->x + sVar7;
+                        if (-1 < (s32)guess_g_BoxHitCenterZ - (s32)param_3->z)
+                            arg0->unkC.i.hi.s = param_3->z - sVar6;
                         else
-                            arg0->unkC.i.hi.s = param_3[2] + sVar6;
+                            arg0->unkC.i.hi.s = param_3->z + sVar6;
                         uVar8 = 1;
                     } else {
                         arg0->unk4.i.hi.s = ((u16 *)param_3)[0];
@@ -71,17 +71,17 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
                 (s32)psVar4 != ((u16 *)arg0->unk174) &&
                 (piVar5[1] & 0x1800) != 0) {
                 guess_g_BoxHitFlags = 0;
-                iVar2 = ((s32 (*)(s32, s32, s32, s16 *))func_80135A4C)(piVar5[-0xe], psVar4->unk58.s, arg1, param_3);
+                iVar2 = ((s32 (*)(s32, s32, s32, void *))func_80135A4C)(piVar5[-0xe], psVar4->unk58.s, arg1, param_3);
                 if (iVar2 != 0) {
                     if ((guess_g_BoxHitFlags & 1) != 0) {
-                        if (-1 < (s32)*(s16 *)guess_g_BoxHitCenterX - (s32)*param_3)
-                            arg0->unk4.i.hi.s = *param_3 - sVar7;
+                        if (-1 < (s32)*(s16 *)guess_g_BoxHitCenterX - (s32)param_3->x)
+                            arg0->unk4.i.hi.s = param_3->x - sVar7;
                         else
-                            arg0->unk4.i.hi.s = *param_3 + sVar7;
-                        if (-1 < (s32)guess_g_BoxHitCenterZ - (s32)param_3[2])
-                            arg0->unkC.i.hi.s = param_3[2] - sVar6;
+                            arg0->unk4.i.hi.s = param_3->x + sVar7;
+                        if (-1 < (s32)guess_g_BoxHitCenterZ - (s32)param_3->z)
+                            arg0->unkC.i.hi.s = param_3->z - sVar6;
                         else
-                            arg0->unkC.i.hi.s = param_3[2] + sVar6;
+                            arg0->unkC.i.hi.s = param_3->z + sVar6;
                     } else {
                         arg0->unk4.i.hi.s = ((u16 *)param_3)[0];
                         arg0->unk8.i.hi.s = ((u16 *)param_3)[1] + 0x10;
@@ -91,14 +91,14 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
                             s32 av = guess_g_BoxHitNormalY;
                             if (av < 0) av = -av;
                             if (0x800 < (s16)av) {
-                                if (-1 < (s32)*(s16 *)guess_g_BoxHitCenterX - (s32)*param_3)
-                                    arg0->unk4.i.hi.s = *param_3 - sVar7;
+                                if (-1 < (s32)*(s16 *)guess_g_BoxHitCenterX - (s32)param_3->x)
+                                    arg0->unk4.i.hi.s = param_3->x - sVar7;
                                 else
-                                    arg0->unk4.i.hi.s = *param_3 + sVar7;
-                                if (-1 < (s32)guess_g_BoxHitCenterZ - (s32)param_3[2])
-                                    arg0->unkC.i.hi.s = param_3[2] - sVar6;
+                                    arg0->unk4.i.hi.s = param_3->x + sVar7;
+                                if (-1 < (s32)guess_g_BoxHitCenterZ - (s32)param_3->z)
+                                    arg0->unkC.i.hi.s = param_3->z - sVar6;
                                 else
-                                    arg0->unkC.i.hi.s = param_3[2] + sVar6;
+                                    arg0->unkC.i.hi.s = param_3->z + sVar6;
                             }
                         }
                     }

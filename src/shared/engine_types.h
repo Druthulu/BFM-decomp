@@ -271,11 +271,8 @@ typedef MATRIX MATRIX_c2;
 
 /* Phase-29 crack-wave lift (func_8012956C family) */
 typedef struct {
-    Blk16_956C map; /* GsMAP 16-byte copy unit (func_8012956C `*(Blk16_956C *)sp0 = base->map`) */
-    u8 pad10[0xC];
-    s16 f1C;
-    s16 f1E;
-    u8 pad20[0x14];
+    GsMAP map;
+    GsBG bg; /* f1C, f1E were bg.scrollx, bg.scrolly */
     u16 f34;
     u16 f36;
     u16 f38;
@@ -284,8 +281,10 @@ typedef struct {
     s16 f3E;
     u16 f40;
     u16 f42;
-    u8 pad44[0x10];
-} Ent_956C;
+    u8 pad44[0x8];
+    s32 unk4C;
+    u8 *unk50;
+} Ent_956C; /* size = 0x54 */
 
 
 /* Phase-29 crack-wave lift (func_801670E4 family) */
@@ -317,9 +316,9 @@ typedef DVECTOR DVec_8016B6BC;
  * it takes `short *` and touches +0x00/02/04/06 as halfwords and +0x08/0C/10 as words. */
 typedef struct {
     u16 x;
-    u16 pad_2;
+    u16 unk2;
     u16 z;
-    u16 pad_6;
+    u16 unk6;
     s32 vx;
     s32 vy;
     s32 vz;
@@ -1095,14 +1094,14 @@ typedef SVECTOR UShortBlk_F4C4;
 typedef Blk16_956C Vec_8017DB0C;
 typedef Blk16_956C Vec_8017E024;
 typedef Blk16_956C Vec_8017EBE4;
-struct ZnRec {
+typedef struct ZnRec {
     u8 kind;
     u8 mode;
     s16 opA[2];
     s16 opB[2];
     s16 ax;
     s16 az;
-};
+} ZnRec; /* size = 0xE */ typedef ZnRec Unkstruct_8017E4B4_2; /* T22.c75: one record, two overlays */
 typedef Unkstruct_801343C4 imgrect;
 typedef E4 vecr;
 typedef M8_801312D0 Ang_8017E95C;

@@ -4,7 +4,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void func_80131B14(u8 *a0v);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 void func_80130AF0(Unkstruct_801202A0 *param_1) {
     *(unsigned char *)((u8 *)param_1 + 0xc1) = 0x13;
     if ((*(unsigned int *)((u8 *)param_1 + 0xc4) & 2) != 0) {

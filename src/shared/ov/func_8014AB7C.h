@@ -3,10 +3,10 @@
 extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *a0);
 extern s32 D_8011F9D0;
 void func_8014AB7C(s32 arg0) {
-    u8 *p;
-    for (p = (u8 *)&D_8011F9D0; p < (u8 *)&D_8011F9D0 + 0x820; p += 0x68) {
-        if (*(u16 *)p == arg0) {
-            ((void (*)(u8 *))guess_ClearObjectAndSubObject)(p);
+    Ent_80164930_80164930 *p;
+    for (p = (Ent_80164930_80164930 *)((u8 *)&D_8011F9D0); (s32)p < (u8 *)&D_8011F9D0 + 0x820; p += 1) {
+        if (p->f0 == arg0) {
+            ((void (*)(void *))guess_ClearObjectAndSubObject)(p);
         }
     }
 }

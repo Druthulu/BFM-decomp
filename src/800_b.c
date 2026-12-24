@@ -79,7 +79,7 @@ extern s32 func_80060D9C(s32 port, char *name, void *a2, void *a3, s32 a4, s32 a
 extern u16 func_8002B064(u8 *a0);
 extern u16 func_8002B08C(s32 a0);
 extern u32 func_8002C320(void);
-extern s32 func_8002C3B0(s32 count, u8 *arr);
+extern s32 func_8002C3B0(s32 count, DIRENTRY *arr);
 
 s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
     s32 kind;
@@ -677,7 +677,7 @@ u32 func_8002C320(void) {
     u32 shift = 0;
     u8 *base = D_80075AC0;
     u8 *ptr_data = base + 0x10;
-    u8 *ptr_check = base + 0x2;
+    Unkstruct_80075AC0 *ptr_check = (Unkstruct_80075AC0 *)(base + 0x2);
     u8 *ptr_byte = base;
     u32 sum;
     u32 masked;
@@ -703,18 +703,18 @@ u32 func_8002C320(void) {
 
         shift += 8;
         ptr_data += 0x80;
-        ptr_check += 0x80;
+        ptr_check += 1;
         ptr_byte += 0x80;
     }
 
     return result;
 }
 
-s32 func_8002C3B0(s32 count, u8 *arr) {
+s32 func_8002C3B0(s32 count, DIRENTRY *arr) {
     s32 i;
     s32 total = 0;
-    for (i = 0; i < count; i++, arr += 0x28) {
-        s32 v = *(s32 *)(arr + 0x18);
+    for (i = 0; i < count; i++, arr += 1) {
+        s32 v = arr->size;
         s32 t;
         if (v >= 0) {
             t = v;

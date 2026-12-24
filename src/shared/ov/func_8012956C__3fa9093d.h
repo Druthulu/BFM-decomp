@@ -12,14 +12,14 @@ void func_8012956C(void) {
     extern u8 D_8018FA98;
     extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    s32 *sp10;
+    GsBG *sp10;
     u8 *afbase;
-    Blk16_956C *sp0;
+    GsMAP *sp0;
     Ent_956C *base;
     s32 i;
 
-    sp10 = (s32 *)0x1F800010;
-    sp0 = (Blk16_956C *)0x1F800000;
+    sp10 = (GsBG *)0x1F800010;
+    sp0 = (GsMAP *)0x1F800000;
     afbase = (u8 *)&guess_g_RenderWork;
     if (D_80114EE0 == 0) {
         return;
@@ -52,25 +52,25 @@ void func_8012956C(void) {
                           D_8018E680[idx], D_8018E681[idx], D_8018E682[idx]);
             break;
         default:
-            base->f1C = base->f40 + base->f38;
-            base->f1E = base->f42 + base->f3A.u;
+            base->bg.scrollx = base->f40 + base->f38;
+            base->bg.scrolly = base->f42 + base->f3A.u;
             func_801299C8(D_8018FA98, (s16)(i + 3), base);
             *sp0 = base->map;
             {
-                s32 *dst = sp10;
-                s32 *src = (s32 *)((u8 *)base + 0x10);
-                s32 *end = (s32 *)((u8 *)base + 0x30);
-                do {
-                    *(Blk16_956C *)dst = *(Blk16_956C *)src;
-                    src += 4;
-                    dst += 4;
-                } while (src != end);
-                *dst = *src;
-                sp10[5] = (s32)sp0;
+                *sp10 = base->bg;
+                sp10->map = sp0;
+
+
+
+
+
+
+
+
                 if (base->f36 == 0) {
-                    GsSortFastBg(sp10, &guess_g_OrderingTables[(*(u16 *)(afbase + 0xA3D2)) * 0x14], base->f34, dst);
+                    GsSortFastBg(sp10, &guess_g_OrderingTables[(*(u16 *)(afbase + 0xA3D2)) * 0x14], base->f34);
                 } else {
-                    GsSortBg(sp10, &guess_g_OrderingTables[(*(u16 *)(afbase + 0xA3D2)) * 0x14], base->f34, dst);
+                    GsSortBg(sp10, &guess_g_OrderingTables[(*(u16 *)(afbase + 0xA3D2)) * 0x14], base->f34);
                 }
             }
             break;

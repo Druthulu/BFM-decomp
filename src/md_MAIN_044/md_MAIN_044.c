@@ -483,7 +483,7 @@ void func_800CD63C(Unkstruct_80126B58 *a0, MATRIX *a1)
 }
 
 
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 
 void func_800CD758(s32 param_1) {
     guess_CopyVec3HighHalves(param_1 + 4, param_1 + 0x58);
@@ -522,7 +522,7 @@ void func_800CD848(Unkstruct_80126B58 *param_1) {
 }
 
 
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern s32 func_80135260(s32 a0, s32 a1, s32 a2, s32 a3);
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 
@@ -568,19 +568,19 @@ extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern s32 D_800CE240;
 
-void func_800CD984(s32 a0) {
+void func_800CD984(Unkstruct_8011D030 *a0) {
     Unkstruct_800B5BD8 *a2;
 
-    a2 = (Unkstruct_800B5BD8 *)(func_800D21C4(a0, (s32)&D_800CE240, 0x21));
+    a2 = (Unkstruct_800B5BD8 *)(func_800D21C4((s32)a0, (s32)&D_800CE240, 0x21));
     if (a2 != 0) {
         a2->head.unk4.s |= 0x40000000;
-        ((Unkstruct_80126B58 *)a0)->unk20.val = (s32)a2;
+        a0->unk20.s = a2;
         a2->head.unk28.w.unk28.s = 0x230;
         a2->head.unk28.w.unk2A.s = 0x1C0;
         guess_SetWaitTimer_2((s32 *)a0, 2);
-        ((Unkstruct_80126B58 *)a0)->unk2.u += 1;
+        a0->unk2.u += 1;
     } else {
-        guess_FreeSmallObject((void *)a0);
+        guess_FreeSmallObject(a0);
     }
 }
 
@@ -610,16 +610,16 @@ extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern s32 rand(void);
 
-void func_800CDA80(int param_1)
+void func_800CDA80(Unkstruct_8011D030 *param_1)
 {
     extern Poly12Obj D_800CEBF4[];
     Unkstruct_800B5BD8 *ptr;
     Poly12Obj *base;
     s32 r;
 
-    base = &D_800CEBF4[((Unkstruct_80126B58 *)param_1)->unk2C.val];
-    ptr = (Unkstruct_800B5BD8 *)func_800D2294(param_1, base);
-    ((Unkstruct_80126B58 *)param_1)->unk20.m = (s32)ptr;
+    base = &D_800CEBF4[param_1->unk2C.val.s];
+    ptr = (Unkstruct_800B5BD8 *)func_800D2294((s32)param_1, base);
+    param_1->unk20.s = ptr;
     if (ptr != 0) {
         r = rand();
         guess_BuildCircle12Points(base, (r & 0x1F) | 0x20);
@@ -627,7 +627,7 @@ void func_800CDA80(int param_1)
         LOW(base->c0) = ((r & 0x3F) + 0x40) << 16;
         LOW(base->c1) = 0;
         guess_SetWaitTimer_2((s32 *)param_1, 4);
-        ((Unkstruct_80126B58 *)param_1)->unk2.u += 1;
+        param_1->unk2.u += 1;
     } else {
         guess_FreeSmallObject(param_1);
     }
@@ -658,7 +658,7 @@ extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_800CDDA8(void);
 extern s32 rand(void);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CDBA8(Unkstruct_8011D030 *param_1) {
@@ -735,7 +735,7 @@ extern void RotMatrixYXZ(void *a0, void *a1);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_800D23D0(void *a0);
 extern void func_800CE004(Unkstruct_8011D030 *param_1);
@@ -791,7 +791,7 @@ void func_800CDE04(Unkstruct_8011D030 *param_1) {
 
 
 extern void func_80169A4C(void *a0, void *a1);
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern void guess_AddVelocityToPos_4(void *a0);
 extern s32 func_80135168(u16 a0, u16 *a1, u16 *a2);
 extern void func_80015954(SVECTOR *a0, s32 a1);

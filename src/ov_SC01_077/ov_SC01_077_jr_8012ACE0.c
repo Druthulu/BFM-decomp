@@ -15,7 +15,7 @@ extern void func_801670E4(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3); /* de
 extern void func_80169A4C(void *a0, void *a1);                /* match-first, arity 2 */
 extern void func_8016A8FC(Unkstruct_8011D030 *a0);                        /* match-first, arity 1 */
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);                /* match-first, arity 2 */
-extern s32 func_8015E1B8(s32 a0);                        /* match-first, arity 1 */
+extern s32 func_8015E1B8(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
 extern s32 func_8015EE08(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
 extern s32 func_8015F7D4(s32 a0);                        /* match-first, arity 1 */
 extern s32 func_80160B34(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
@@ -156,7 +156,7 @@ extern s32 func_80018450(RenderHead *a0, s32 a1);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
 extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
 extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 M2C_UNK func_8001534C(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_800153CC(M2C_UNK, u16, M2C_UNK, M2C_UNK, s32, s32); /* extern */
@@ -273,7 +273,7 @@ extern s32 ratan2(s32 a0, s32 a1);
 extern void func_8012A7D4(SVECTOR *arg0, SVECTOR *arg1);
 extern void func_8012AAAC(void *arg0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern int func_8012ACE0(void *a0);
+extern int func_8012ACE0(Unkstruct_801202A0 *a0);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
 extern void guess_StartActorSequence_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012A8E8(void);
@@ -281,7 +281,7 @@ extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_Objec
 extern u16 D_801270C0;
 extern void func_8012A988(Unkstruct_801202A0 *a0);
 extern void func_8012A908(void);
-extern s32 func_8012ACE0(void *a0);
+extern s32 func_8012ACE0(Unkstruct_801202A0 *a0);
 extern M2C_UNK D_80186E48;
 extern void func_8012ACA0(void *arg0);
 
@@ -1128,7 +1128,7 @@ extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
  * that reason). No file-scope typedefs are used, so rule D is satisfied.
  */
 
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 /* RECONCILE (§17a-1/§20/§8d): this TU already declares RotTransSV and
@@ -1197,7 +1197,7 @@ void func_8012F274(s32 a0, s32 a1) {
 
 
 extern void func_80131B14(u8 *a0v);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 
 #include "../shared/ov/func_8012F75C.h"
 
@@ -1206,7 +1206,7 @@ extern s32 guess_CallActorEventHandler(int);
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
 extern void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 extern unsigned char D_80186E8C[];
 
 void func_8012F828(int param_1)
@@ -1222,7 +1222,7 @@ void func_8012F828(int param_1)
 #include "../shared/ov/func_8012F87C.h"
 
 extern void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 extern u8 D_80186E98[];
 
 void func_8012F8C8(u8* arg0) {
@@ -1266,7 +1266,7 @@ void func_8012F8C8(u8* arg0) {
 //   re-derive the CALLEE ARITY from the asm — a spurious extra register arg that is live across the call is what
 //   blocks reorg from sharing a downstream constant into a branch delay slot.)
 
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80131B14(u8 *a0v);
 extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
@@ -1312,7 +1312,7 @@ extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012CBF4(s32 a0);
 void func_801319E0(Unkstruct_801202A0 *arg0);
 void func_80131C78(Unkstruct_801202A0 *a0);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 
 #include "../shared/ov/func_8012FDA8.h"
 
@@ -1724,7 +1724,7 @@ extern s32 func_8012CBA4(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBF4(s32 a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80131C78(Unkstruct_801202A0 *a0);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 
 extern s32 D_801D94A8;
 extern s32 D_801D94AC;
@@ -2460,7 +2460,7 @@ extern s16 D_80126CB0;
 extern s32 D_801D94F0;
 extern s32 D_801D94F4[];
 extern int D_801D94F8;
-extern void guess_RelocateHeaderOffsets(s32 a0);
+extern void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 
 void func_801336E8(void *a0, int a1, int a2) {
     if (a0 != 0) {
@@ -2474,7 +2474,7 @@ void func_801336E8(void *a0, int a1, int a2) {
 
 extern s32 D_801D94F4[];
 extern s32 D_801D94F0;
-extern void guess_RelocateHeaderOffsets(s32);
+extern void guess_RelocateHeaderOffsets(Map_80133AB0 *);
 
 void func_8013373C(s16 arg0) {
     s32 temp = D_801D94F4[arg0];

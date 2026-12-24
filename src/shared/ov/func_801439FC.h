@@ -11,7 +11,7 @@ void func_801439FC(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *s1 = a0->unk64;
     Unkstruct_801202A0 *s0 = a0->unkCC.a;
     s16 sp[3];
-    s32 v0;
+    RenderHead *v0;
     if (s1->unk36.s != a0->unkFC.s) {
         if (a0 == 0) {
             return;
@@ -33,6 +33,6 @@ void func_801439FC(Unkstruct_801202A0 *a0) {
     CAST_ALIAS(s32, (u8 *)s0, 4) = s0->unk4.val & 0x7FFFFFFF;
     s0->unk10.i.lo = ratan2(guess_g_BoxHitNormalZ, guess_g_BoxHitNormalY) + 0x400;
     s0->unk10.i.hi.s = ratan2(guess_g_BoxHitNormalX.vx, guess_g_BoxHitNormalY);
-    v0 = s1->unk20.val;
-    s0->unk14.i.lo = -(*(u16 *)(v0 + 0x12));
+    v0 = (RenderHead *)s1->unk20.val;
+    s0->unk14.i.lo = -(v0->unk10.w.unk12.u);
 }

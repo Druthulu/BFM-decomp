@@ -3,7 +3,7 @@
 extern void func_80131B14(u8 *a0v);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 void func_8012F5F4(Unkstruct_801202A0 *arg0) {
     arg0->unkC1.u = 1;
     if ((arg0->unkC4 & 2) != 0) {

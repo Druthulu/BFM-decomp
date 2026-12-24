@@ -1,6 +1,6 @@
 /* func_801555F4 — shared body (overlay slot 0x80128158, h_exact 84a82e59). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_801555F4(void *param_1)
+void func_801555F4(Unkstruct_80126B58 *param_1)
 {
     extern void func_80156648(Unkstruct_80126B58 *a0);
     extern int D_800D4C94;
@@ -18,7 +18,7 @@ void func_801555F4(void *param_1)
 
     ((void(*)(int, int))guess_SetTexAnim)(((int)param_1), 0x15);
     if ((*(unsigned int *)(((int)param_1) + 0x44) & 0x200) == 0) {
-        if (*(int *)(((int)param_1) + 0x2c) == -0xb0000) {
+        if (param_1->unk2C.val == -0xb0000) {
             uVar1 = ((int(*)(int))guess_TestGameFlag)(0x82);
             if ((uVar1 & 0xff) != 0) {
                 uVar1 = 7;

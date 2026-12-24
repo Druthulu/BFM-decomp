@@ -3,10 +3,10 @@
 /* guess_CallActorEventHandler: looks the id in a1 up in the object's id table (+0xBC) and calls the handler found with the object; returns 1 if one ran
  * Confidence medium, xref chain: K&R: calls guess_LookupIdValue(*(a0 + 0xBC)) with its own a1 left in place, then fp(a0); guess_HandleActorEventDefault passes 0x11
  * Names ledger: config/names.tsv guess_CallActorEventHandler */
-s32 guess_CallActorEventHandler(a0)
-    int a0;
+s32 guess_CallActorEventHandler(Unkstruct_801202A0 *a0)
+
 {
-    s32 (*fp)(int) = (s32 (*)(int))KR_AS(s32, guess_LookupIdValue)(*(s32 *)((u8 *)a0 + 0xBC));
+    s32 (*fp)(void *) = (s32 (*)(void *))KR_AS(s32, guess_LookupIdValue)(a0->unkBC);
     if (fp != 0) {
         fp(a0);
         return 1;

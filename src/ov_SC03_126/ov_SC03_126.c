@@ -280,8 +280,8 @@ extern s32 D_8018E67C;
 
 extern void func_801299C8(int arg0, int arg1, u8 * arg2);
 extern void func_80015B6C(s32, s16, s32, s16, s32, s32, s32, s32, s32, s32);
-extern void GsSortBg(s32 *, void *, u16, s32 *);
-extern void GsSortFastBg(s32 *, void *, u16, s32 *);
+extern void GsSortBg(GsBG *, void *, u16);
+extern void GsSortFastBg(GsBG *, void *, u16);
 
 #include "../shared/ov/func_8012956C__3fa9093d.h"
 

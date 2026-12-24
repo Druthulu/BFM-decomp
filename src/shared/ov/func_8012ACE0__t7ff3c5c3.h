@@ -1,9 +1,9 @@
 /* func_8012ACE0 — shared body (overlay slot 0x80128158, h_text 7ff3c5c3). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 func_8012ACE0(void *o) {
+s32 func_8012ACE0(Unkstruct_801202A0 *o) {
     int i;
     for (i = 0; ; i++) {
-        switch (((Unkstruct_801202A0 *)o)->unk90[i].unk4) {
+        switch (o->unk90[i].unk4) {
             case -2:
             case -1:
             case 0:

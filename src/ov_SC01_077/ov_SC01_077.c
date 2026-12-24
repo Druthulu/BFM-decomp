@@ -15,7 +15,7 @@ extern void func_801670E4(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3); /* de
 extern void func_80169A4C(void *a0, void *a1);                /* match-first, arity 2 */
 extern void func_8016A8FC(Unkstruct_8011D030 *a0);                        /* match-first, arity 1 */
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);                /* match-first, arity 2 */
-extern s32 func_8015E1B8(s32 a0);                        /* match-first, arity 1 */
+extern s32 func_8015E1B8(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
 extern s32 func_8015EE08(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
 extern s32 func_8015F7D4(s32 a0);                        /* match-first, arity 1 */
 extern s32 func_80160B34(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
@@ -3044,7 +3044,7 @@ void func_80142A80(void)
     D_801D95D2 = mul * (local.b >> 4);
 }
 
-void func_80142C84(s32 a0);
+void func_80142C84(Unkstruct_801202A0 *a0);
 s32 func_80143994(Unkstruct_801202A0 *a0, s32 a1);
 #include "../shared/ov/func_80142B2C.h"
 
@@ -3254,7 +3254,7 @@ extern void func_80143458(s32 param_1);
 extern u8 D_800D387C[];
 extern u32 D_80188318[];
 
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
 
 void func_80143458(s32 param_1)
 {
@@ -3292,7 +3292,7 @@ extern void func_8014358C(s32 param_1);
 // @unstuck(P36): none — MATCH (pending gate)
 
 
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
 
 void func_8014358C(s32 param_1)
 {

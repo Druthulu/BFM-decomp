@@ -15,7 +15,7 @@ extern void func_801670E4(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3); /* de
 extern void func_80169A4C(void *a0, void *a1);                /* match-first, arity 2 */
 extern void func_8016A8FC(Unkstruct_8011D030 *a0);                        /* match-first, arity 1 */
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);                /* match-first, arity 2 */
-extern s32 func_8015E1B8(s32 a0);                        /* match-first, arity 1 */
+extern s32 func_8015E1B8(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
 extern s32 func_8015EE08(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
 extern s32 func_8015F7D4(s32 a0);                        /* match-first, arity 1 */
 extern s32 func_80160B34(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
@@ -485,8 +485,8 @@ extern s32 D_801D9484;
 
 extern void func_801299C8(int arg0, int arg1, u8 * arg2);
 extern void func_80015B6C(s32, s16, s32, s16, s32, s32, s32, s32, s32, s32);
-extern void GsSortBg(s32 *, void *, u16, s32 *);
-extern void GsSortFastBg(s32 *, void *, u16, s32 *);
+extern void GsSortBg(GsBG *, void *, u16);
+extern void GsSortFastBg(GsBG *, void *, u16);
 
 void func_8012956C(void) {
 
@@ -500,14 +500,14 @@ void func_8012956C(void) {
     extern u8 D_801DAAA0;
     extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    s32 *sp10;
+    GsBG *sp10;
     u8 *afbase;
-    s32 *sp0;
+    GsMAP *sp0;
     Ent_956C *base;
     s32 i;
 
-    sp10 = (s32 *)0x1F800010;
-    sp0 = (s32 *)0x1F800000;
+    sp10 = (GsBG *)0x1F800010;
+    sp0 = (GsMAP *)0x1F800000;
     afbase = (u8 *)&guess_g_RenderWork;
     if (D_80114EE0 == 0) {
         return;
@@ -540,25 +540,25 @@ void func_8012956C(void) {
                           D_801D9488[idx], D_801D9489[idx], D_801D948A[idx]);
             break;
         default:
-            base->f1C = base->f40 + base->f38;
-            base->f1E = base->f42 + base->f3A.u;
+            base->bg.scrollx = base->f40 + base->f38;
+            base->bg.scrolly = base->f42 + base->f3A.u;
             func_801299C8(D_801DAAA0, (s16)(i + 3), base);
-            *(Blk16_956C *)sp0 = *(Blk16_956C *)base;
+            *sp0 = base->map;
             {
-                s32 *dst = sp10;
-                s32 *src = (s32 *)((u8 *)base + 0x10);
-                s32 *end = (s32 *)((u8 *)base + 0x30);
-                do {
-                    *(Blk16_956C *)dst = *(Blk16_956C *)src;
-                    src += 4;
-                    dst += 4;
-                } while (src != end);
-                *dst = *src;
-                sp10[5] = (s32)sp0;
+                *sp10 = base->bg;
+                sp10->map = sp0;
+
+
+
+
+
+
+
+
                 if (base->f36 == 0) {
-                    GsSortFastBg(sp10, &guess_g_OrderingTables[(((Unkstruct_8012956C *)afbase)->unkA3D2) * 0x14], base->f34, dst);
+                    GsSortFastBg(sp10, &guess_g_OrderingTables[(((Unkstruct_8012956C *)afbase)->unkA3D2) * 0x14], base->f34);
                 } else {
-                    GsSortBg(sp10, &guess_g_OrderingTables[(((Unkstruct_8012956C *)afbase)->unkA3D2) * 0x14], base->f34, dst);
+                    GsSortBg(sp10, &guess_g_OrderingTables[(((Unkstruct_8012956C *)afbase)->unkA3D2) * 0x14], base->f34);
                 }
             }
             break;

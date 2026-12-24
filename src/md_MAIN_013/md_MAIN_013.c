@@ -148,7 +148,7 @@ void func_800CB138(Unkstruct_8011D030 *arg0) {
     extern void ApplyMatrixSV();
     extern void MulMatrix0(s32 a0, void *a1, s32 a2);
     extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-    extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
+    extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
     extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
     s16   sp10[4];
@@ -248,7 +248,7 @@ void func_800CB3CC(Unkstruct_8011D030 *arg0) {
     extern void ApplyMatrixSV();
     extern void func_800D1FC8(void *arg0, int arg1);
     extern Unkstruct_800B5BD8 * func_800D21C4(void *arg0, s32 arg1, s32 arg2);
-    extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
+    extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
     extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern u8 D_800CB8FC[];
     extern u8 D_800CB8BC[];

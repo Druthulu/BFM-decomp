@@ -22,7 +22,7 @@ s32 func_80133CD4(arg0, cmd, base, arr)
     extern s32 guess_Vec3sDotAdd(Vec3s *a0, Vec3s *a1, s32 a2);
     extern s32 guess_PlaneDistBelowLimit(s16 *a0, Vec3s *a1, s32 a2, s16 *a3);
 
-    s16 *s3 = &base[cmd[1]].vx;
+    SVECTOR *s3 = (SVECTOR *)(&base[cmd[1]].vx);
     s32 s6 = arr[cmd[2]];
     s32 s0var, s1var;
     s32 s2a;
@@ -73,9 +73,9 @@ s32 func_80133CD4(arg0, cmd, base, arr)
 
         {
             VECTOR *pw = (VECTOR *)D_8017F81C;
-            pw->vx = s3[0];
-            pw->vy = s3[1];
-            pw->vz = s3[2];
+            pw->vx = s3->vx;
+            pw->vy = s3->vy;
+            pw->vz = s3->vz;
         }
         s1var = -ret;
 
@@ -118,10 +118,10 @@ s32 func_80133CD4(arg0, cmd, base, arr)
             pb[1] = s0var >> 16;
             pb[2] = s2a >> 16;
             ret = guess_Vec3sDotAdd(s3, pb, s6);
-        } while (ret < ((s3[1] < -0xE00) ? 0x1800 : 0x2F00));
+        } while (ret < ((s3->vy < -0xE00) ? 0x1800 : 0x2F00));
     }
 
-    y = s3[1];
+    y = s3->vy;
     if (y >= -0xBCB) {
         D_8017F808[3] = y;
         {

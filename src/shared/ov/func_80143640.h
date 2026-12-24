@@ -3,30 +3,30 @@
 extern u8 *func_8012913C(s32 a0);
 extern s32 rand(void);
 void func_80143640(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3) {
-    u8 *s0;
+    Unkstruct_8011DB30 *s0;
     s32 r;
     s32 d0, d1, d2;
     s32 t;
     s32 pad[6];
     (void)pad;
     if ((*a0 & (s16)((1 << a3) - 1)) == 0) {
-        s0 = func_8012913C(0x22);
+        s0 = (Unkstruct_8011DB30 *)func_8012913C(0x22);
         if (s0 != 0) {
             r = rand();
             d0 = a2->vx;
-            *(s16 *)(s0 + 6) = (a1->unk0 + (r % (d0 << 1))) - d0;
+            s0->unk4.i.hi.s = (a1->unk0 + (r % (d0 << 1))) - d0;
             r = rand();
             d1 = a2->vy;
-            *(s16 *)(s0 + 0xA) = (a1->unk2 + (r % (d1 << 1))) - d1;
+            s0->unk8.i.hi.s = (a1->unk2 + (r % (d1 << 1))) - d1;
             r = rand();
             d2 = a2->vz;
             t = a1->unk4;
-            *(s32 *)(s0 + 0x18) = 0;
-            *(s32 *)(s0 + 0x14) = 0;
-            *(s32 *)(s0 + 0x10) = 0;
-            *(s16 *)(s0 + 0xE) = (t + (r % (d2 << 1))) - d2;
-            *(s16 *)(s0 + 0x34) = a1->unk6.u;
-            *(u16 *)(*(s32 *)(s0 + 0x20) + 0x2C) = 0xC008;
+            s0->unk18.val.s = 0;
+            s0->unk14.val.s = 0;
+            s0->unk10.val.s = 0;
+            s0->unkC.i.hi.s = (t + (r % (d2 << 1))) - d2;
+            s0->unk34.i.lo.s = a1->unk6.u;
+            *(u16 *)(s0->unk20.val + 0x2C) = 0xC008;
         }
     }
     *a0 += 1;

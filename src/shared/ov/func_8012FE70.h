@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80131170(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 void func_8012FE70(Unkstruct_801202A0 *a0) {
     s32 v1 = a0->unkC4;
     a0->unkC1.u = 9;

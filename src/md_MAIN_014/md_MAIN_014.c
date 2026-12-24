@@ -277,12 +277,12 @@ extern u8 D_80078EC1;
 
 void func_800CB4D8(Unkstruct_8011D030 *a0) {
     Unkstruct_80126B58 *s1;
-    s32 src;
+    Unkstruct_8001C9D0 *src;
 
     s1 = a0->unk34.pl;
-    src = s1->unk20.val;
-    a0->unk38.q[0] = *(Blk16_956C *)(src + 0x34);
-    a0->unk38.q[1] = *(Blk16_956C *)(src + 0x44);
+    src = (Unkstruct_8001C9D0 *)s1->unk20.val;
+    a0->unk38.q[0] = *(Blk16_956C *)((u8 *)src + 0x34);
+    a0->unk38.q[1] = *(Blk16_956C *)((u8 *)src + 0x44);
     func_800CAF90(a0);
 
     if (D_80078EC1 == 5) {

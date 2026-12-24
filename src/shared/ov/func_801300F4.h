@@ -3,7 +3,7 @@
 extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_DistSqToPlayer(Unkstruct_801202A0 *a0);
 extern s32 guess_PlayActorSound(Unkstruct_801202A0 *a0);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 void func_801300F4(Unkstruct_801202A0 *a0) {
     s32 done = 0;

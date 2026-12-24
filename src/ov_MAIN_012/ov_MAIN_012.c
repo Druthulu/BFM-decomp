@@ -462,8 +462,8 @@ void func_80128FAC(u16 *arg0) {
 
 extern void func_801299C8(int arg0, int arg1, u8 * arg2);
 extern void func_80015B6C(s32, s16, s32, s16, s32, s32, s32, s32, s32, s32);
-extern void GsSortBg(s32 *, void *, u16, s32 *);
-extern void GsSortFastBg(s32 *, void *, u16, s32 *);
+extern void GsSortBg(GsBG *, void *, u16);
+extern void GsSortFastBg(GsBG *, void *, u16);
 
 void func_8012956C(void) {
 
@@ -479,14 +479,14 @@ void func_8012956C(void) {
     extern u8 D_80185BF0;
     extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    s32 *sp10;
+    GsBG *sp10;
     Unkstruct_8012956C *afbase;
-    s32 *sp0;
+    GsMAP *sp0;
     Ent_956C *base;
     s32 i;
 
-    sp10 = (s32 *)0x1F800010;
-    sp0 = (s32 *)0x1F800000;
+    sp10 = (GsBG *)0x1F800010;
+    sp0 = (GsMAP *)0x1F800000;
     afbase = (Unkstruct_8012956C *)((u8 *)&guess_g_RenderWork);
     if (D_80114EE0 == 0) {
         return;
@@ -519,25 +519,25 @@ void func_8012956C(void) {
                           D_801840B8[idx], D_801840B9[idx], D_801840BA[idx]);
             break;
         default:
-            base->f1C = base->f40 + base->f38;
-            base->f1E = base->f42 + base->f3A.u;
+            base->bg.scrollx = base->f40 + base->f38;
+            base->bg.scrolly = base->f42 + base->f3A.u;
             func_801299C8(D_80185BF0, (s16)(i + 3), base);
-            *(Blk16_956C *)sp0 = base->map;
+            *sp0 = base->map;
             {
-                s32 *dst = sp10;
-                s32 *src = (s32 *)((u8 *)base + 0x10);
-                s32 *end = (s32 *)((u8 *)base + 0x30);
-                do {
-                    *(Blk16_956C *)dst = *(Blk16_956C *)src;
-                    src += 4;
-                    dst += 4;
-                } while (src != end);
-                *dst = *src;
-                sp10[5] = (s32)sp0;
+                *sp10 = base->bg;
+                sp10->map = sp0;
+
+
+
+
+
+
+
+
                 if (base->f36 == 0) {
-                    GsSortFastBg(sp10, &guess_g_OrderingTables[(afbase->unkA3D2) * 0x14], base->f34, dst);
+                    GsSortFastBg(sp10, &guess_g_OrderingTables[(afbase->unkA3D2) * 0x14], base->f34);
                 } else {
-                    GsSortBg(sp10, &guess_g_OrderingTables[(afbase->unkA3D2) * 0x14], base->f34, dst);
+                    GsSortBg(sp10, &guess_g_OrderingTables[(afbase->unkA3D2) * 0x14], base->f34);
                 }
             }
             break;
@@ -1601,7 +1601,7 @@ extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
 extern void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 
 void func_8012F828(int param_1)
 {
@@ -1622,7 +1622,7 @@ void func_8012F828(int param_1)
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
 extern void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 
 void func_8012F8C8(int param_1)
 {
@@ -1668,7 +1668,7 @@ void func_8012F8C8(int param_1)
 //   re-derive the CALLEE ARITY from the asm — a spurious extra register arg that is live across the call is what
 //   blocks reorg from sharing a downstream constant into a branch delay slot.)
 
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80131B14(u8 *a0v);
 extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
@@ -1769,7 +1769,7 @@ extern void func_80131170(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 #include "../shared/ov/func_80130740.h"
 
 
-extern void func_801312D0(Unkstruct_801202A0 *param_1, void *param_2);
+extern void func_801312D0(Unkstruct_801202A0 *param_1, SVECTOR *param_2);
 #include "../shared/ov/func_801307B0.h"
 
 
@@ -2021,7 +2021,7 @@ tail:
    /* size 8, alignment 1 -> unaligned copy */
 
 
-void func_801312D0(Unkstruct_801202A0 *param_1, void *param_2)
+void func_801312D0(Unkstruct_801202A0 *param_1, SVECTOR *param_2)
 {
     extern s32 guess_LookupIdValue(s32 *a0, s32 a1);
     extern M8 D_8017E838;
@@ -2030,10 +2030,10 @@ void func_801312D0(Unkstruct_801202A0 *param_1, void *param_2)
 
     iVar5 = ((int (*)(int, int))guess_LookupIdValue)(param_1->unkBC, 0x2E);
     if (iVar5 != 0) {
-        ((Unkstruct_801312D0_4 *)param_2)->vz = 0;
-        ((Unkstruct_801312D0_4 *)param_2)->vx = 0;
-        ((Unkstruct_801312D0_4 *)param_2)->vy = (short)iVar5;
+        param_2->vz = 0;
+        param_2->vx = 0;
+        param_2->vy = (short)iVar5;
     } else {
-        *(M8 *)((short *)param_2) = D_8017E838;
+        *(M8 *)param_2 = D_8017E838;
     }
 }

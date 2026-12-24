@@ -1812,7 +1812,7 @@ void func_801883C4(void)
 }
 
 
-extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
+extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, Unkstruct_80186C30 *a1);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_80132784(s32 a0, s32 a1, u32 a2);
 extern void func_80183D54(s32 a0);
@@ -2182,7 +2182,7 @@ void func_80188BB4(void *a0) {
 
 #include "common.h"
 
-extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
+extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, Unkstruct_80186C30 *a1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 extern s32 func_80143970(s32 a0);
@@ -3957,7 +3957,7 @@ extern u8 D_80196614[];
 extern u8 D_80196620[];
 extern u8 D_80196660[];
 
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
 
 void func_8018B6E8(s32 param_1) {
     s32 temp;
@@ -3998,7 +3998,7 @@ void func_8018B7A4(s32 param_1)
 #include "common.h"
 
 extern u8 D_800D387C[];
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
 
 void func_8018B7F8(s32 param_1)
 {
@@ -4170,7 +4170,7 @@ extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 #include "common.h"
 
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
 extern s32 D_80196768;
 extern s32 D_80196774;
 
@@ -4245,7 +4245,7 @@ extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
 extern u8 D_8019681C[];
 extern u8 D_80196828[];
 
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
 
 void func_8018BD14(s32 param_1)
 {
@@ -5705,7 +5705,7 @@ void func_8018DB1C(s32 arg0) {
 
 #include "common.h"
 
-extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
+extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, Unkstruct_80186C30 *a1);
 extern s32 guess_AllocModelObject(void);
 extern void func_8001C97C(s32 *a0);
 extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);

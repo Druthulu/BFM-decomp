@@ -2,5 +2,5 @@
  * exemplar src/ov_SC01_077/ov_SC01_077_jr_8012ACE0.c:2139 · rank 2/2 by (raw casts + !FAKE markers, lowest address): casts 1, markers 0
  * rank 1 src/ov_SC03_098/ov_SC03_098_after.c:2731 rejected by type_census --check */
 void SHARED_FN(void *a0) {
-    D_80187094[*(u16 *)((s32)a0 + 2)]();
+    D_80187094[*(u16 *)((u8 *)a0 + 2)]();
 }

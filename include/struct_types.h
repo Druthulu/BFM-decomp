@@ -6,6 +6,7 @@
 
 /* T18.c13: SVECTOR moved ahead of the model record (unk80 SVECTOR *; byte-neutral) */
 typedef struct { short vx, vy, vz, pad; } SVECTOR;
+typedef struct { s16 vx, vy; } DVECTOR; /* T22.c75: moved ahead of RenderHead (byte-neutral) */
 /* HiLo32: a fixed-point position word: .val the word, .i.hi its integer half (T22.j9; actor/player/small object unk4/unk8/unkC) */
 typedef union { s32 val; struct { u16 lo; union { u16 u; s16 s; } hi; } i; } HiLo32;
 
@@ -40,7 +41,7 @@ typedef struct {
     /* 0x0000 */ union { u16 u; s16 s; } unk0;
     /* 0x0002 */ union { u16 u; s16 s; } unk2;
     /* 0x0004 */ union { s32 s; u32 u; } unk4;
-    /* 0x0008 */ union { struct { union { s16 s; u16 u; } unk8; union { s16 s; u16 u; } unkA; union { s16 s; u16 u; } unkC; union { u16 u; s16 s; } unkE; } w; SVECTOR sv; } unk8; /* sv: 8-byte position copy unit (T21.c10, judge c5 Obj_8018048C: ov_SC06_016 func_8018048C copies an SVECTOR into sprite +0x8) */
+    /* 0x0008 */ union { struct { union { s16 s; u16 u; } unk8; union { s16 s; u16 u; } unkA; union { s16 s; u16 u; } unkC; union { u16 u; s16 s; } unkE; } w; SVECTOR sv; DVECTOR xy; } unk8; /* xy: screen pair (func_80021D38); sv: 8-byte position copy unit (T21.c10, judge c5 Obj_8018048C: ov_SC06_016 func_8018048C copies an SVECTOR into sprite +0x8) */
     /* T18.c19: grown 0x14 -> 0x30 over the span model and sprite share (judge c12 + expert x: +0x14..+0x1D agree; +0x1E is
        sprite unk1E, unread by the model; +0x24 is model s32 / sprite 4 x u8, held as a union). Was size 0x14. */
     /* 0x0010 */ union { struct { union { s16 s; u16 u; } unk10; union { s16 s; u16 u; } unk12; union { s16 s; u16 u; } unk14; u8 pad16[0x2]; } w; Unkstruct_801343C4 m; } unk10; /* m: 8-byte copy unit (T18.c20; copied head to head, e.g. src/ov_SC06_024/ov_SC06_024_jr_80186F00.c:3789) */
@@ -941,7 +942,6 @@ typedef E_3B7AC_8013B7AC Ent_8013B6A0;
 typedef E_3B7AC_8013B7AC Spr_8013B598;
 typedef Vec3s Src_8013B598;
 typedef Vec3s Src_8013B6A0;
-typedef struct { s16 vx, vy; } DVECTOR;
 typedef DVECTOR DVEC2_C974_8017BA3C;
 typedef MATRIX MTX_C974;
 typedef Unkstruct_801343C4 Pt_8017D87C;
@@ -1435,9 +1435,6 @@ typedef SVECTOR W8_md_MAIN_025_800CB300;
 typedef Blk16_8018A8B8 B16x;
 typedef struct { u8 b[128]; } Blk128u;
 typedef struct { u8 b[32]; } Blk32u; /* T18.c19: memory-card icon CLUT (32 B, align 1) copied into the save header +0x60, src/800_b.c:214 */
-typedef struct {
-    u32 w[0x2DC / 4];
-} Blk2DC;
 struct Entry_8016E95C {
     /* 0x0000 */ u8 f0;
     /* 0x0001 */ u8 f1;
@@ -1459,7 +1456,7 @@ typedef Col4_8017F8BC CVecDA34;
 typedef struct { s32 stat; union { u32 w; u16 h[2]; u8 b[4]; } val; } CardSlot; /* val.h[1] / val.b[3]: its upper half / top byte read apart (src/800_b.c:637-638; T22.c53 j18) */
 typedef struct RecDA34 {
     /* 0x0000 */ union {
-        struct { union { struct { u16 id; u8 w; u8 h; } v0; struct { u32 unk0; } v1; } unk0; } v0;
+        struct { union { struct { u16 id; u8 w; u8 h; } v0; struct { u32 unk0; } v1; struct { u8 b0; } v2; } unk0; } v0;
         struct { s32 unk0; } v1;
     } unk0;
     /* 0x0004 */ union {
@@ -2419,13 +2416,17 @@ typedef struct {
     /* Unkstruct_f896d121: P37 struct map 2108 sites in 124 bodies; evidence {'L': 1}; type_folds.tsv evidence single-fn; P3.40 T2 */
     /* 0x0000 */ s16 unk0;
     /* 0x0002 */ s16 unk2;
-    /* 0x0004 */ u8 pad4[0x4];
+    /* 0x0004 */ s16 unk4; /* +0x0..+0x7 the SVECTOR in, +0x8 and +0x18 the two GTE results (T22.c75 j50) */
+    /* 0x0006 */ u8 pad6[0x2];
     /* 0x0008 */ s32 unk8;
     /* 0x000c */ s32 unkC;
-    /* 0x0010 */ u8 pad10[0x8];
+    /* 0x0010 */ s32 unk10;
+    /* 0x0014 */ u8 pad14[0x4];
     /* 0x0018 */ s32 unk18;
     /* 0x001c */ s32 unk1C;
-} Unkstruct_8013B274; /* size = 0x20 */
+    /* 0x0020 */ s32 unk20;
+    /* 0x0024 */ u8 pad24[0x4];
+} Unkstruct_8013B274; /* size = 0x28 */ /* T22.c75: was 0x20; s32 L[10] in func_8013B274 */
 
 typedef struct {
     /* static waypoint table (T17.c27, c25 notpool): count, then {x, z} points; read by func_80183480 (src/ov_SC03_002/ov_SC03_002_jr_80181D78.c:3932-3955), data ov_SC03_002 801BDC00 = {0xD, (-0x480,0x800), ...}; variable length, sized to the cited table (count 0xD) */
@@ -2557,7 +2558,9 @@ typedef struct {
     /* 0x0198 */ s32 unk198;
     /* 0x019c */ u16 unk19C;
     /* 0x019e */ u16 unk19E;
-    /* 0x01a0 */ u8 pad1A0[0x9c08];
+    /* 0x01a0 */ u8 pad1A0[0x108];
+    /* 0x02a8 */ Unkstruct_8001C9D0 unk2A8[0xC0]; /* model pool */
+    /* 0x65a8 */ u8 pad65A8[0x3800];
     /* 0x9da8 */ Obj_80015760 rec9DA8[64]; /* T20.c16: tagged 0x10 entries walked by func_80015498 (1 -> func_80015608, 2 -> func_80015760) */
     /* 0xa1a8 */ Rec_800 rec[0x20]; /* display slots (Base view absorbed, T21.c13) */
     /* 0xa3a8 */ u16 unkA3A8;
@@ -3168,7 +3171,8 @@ typedef struct {
     /* 0x004e */ u8 pad4E[0xa];
     /* 0x0058 */ u16 unk58;
     /* 0x005a */ u16 unk5A;
-    /* 0x005c */ u8 pad5C[0x40];
+    /* 0x005c */ u8 pad5C[0x3c];
+    /* 0x0098 */ s32 unk98;
     /* 0x009c */ s32 unk9C;
     /* 0x00a0 */ s32 unkA0;
     /* 0x00a4 */ u8 padA4[0xc];
@@ -3225,23 +3229,14 @@ typedef struct Unkstruct_801AE734 {
     /* Unkstruct_ae0e4ff1: P3.40 T3 band rank 1002; 17 TNC sites in 3 bodies; struct map 17 sites; restruct.py --decide-band */
     /* 0x0000 */ u16 unk0;
     /* 0x0002 */ u16 unk2;
-    /* 0x0004 */ u8 pad4[0x8];
+    /* 0x0004 */ SVECTOR unk4;
     /* 0x000c */ u16 unkC;
     /* 0x000e */ u16 unkE;
     /* 0x0010 */ u16 unk10;
     /* 0x0012 */ s16 unk12;
-    /* 0x0014 */ u8 unk14;
-    /* 0x0015 */ u8 unk15;
-    /* 0x0016 */ u8 unk16;
-    /* 0x0017 */ u8 pad17[0x1];
-    /* 0x0018 */ u8 unk18;
-    /* 0x0019 */ u8 unk19;
-    /* 0x001a */ u8 unk1A;
-    /* 0x001b */ u8 pad1B[0x1];
-    /* 0x001c */ u8 unk1C;
-    /* 0x001d */ u8 unk1D;
-    /* 0x001e */ u8 unk1E;
-    /* 0x001f */ u8 pad1F[0x1];
+    /* 0x0014 */ union { CVECTOR c; struct { u8 r, g, b, pad; } b; } unk14;
+    /* 0x0018 */ union { CVECTOR c; struct { u8 r, g, b, pad; } b; } unk18;
+    /* 0x001c */ union { CVECTOR c; struct { u8 r, g, b, pad; } b; } unk1C;
     /* 0x0020 */ s32 unk20;
 } Unkstruct_801AE734; /* size = 0x24 */
 
@@ -3588,7 +3583,8 @@ typedef struct {
     /* 0x0004 */ u8 pad4[0x2];
     /* 0x0006 */ u16 unk6;
     /* 0x0008 */ u8 unk8;
-    /* 0x0009 */ u8 pad9[0x11];
+    /* 0x0009 */ u8 unk9[0x10];
+    /* 0x0019 */ u8 pad19[0x1];
 } Unkstruct_80039C70_2; /* size = 0x1a */
 
 typedef struct {
@@ -3600,15 +3596,16 @@ typedef struct {
         struct { u8 *unk0; } v2;
     } unk0;
     /* 0x0004 */ s32 unk4;
-    /* 0x0008 */ u8 pad8[0x4];
+    /* 0x0008 */ s32 unk8;
     /* 0x000c */ s32 unkC;
     /* 0x0010 */ s16 unk10;
-    /* 0x0012 */ u8 pad12[0x8];
+    /* 0x0012 */ Ramp388C unk12;
     /* 0x001a */ Unkstruct_80039C70_2 chan[16];
     /* 0x01ba */ u8 unk1BA;
-    /* 0x01bb */ u8 pad1BB[0x15];
+    /* 0x01bb */ u8 pad1BB[0x11];
+    /* 0x01cc */ s32 unk1CC;
     /* 0x01d0 */ s32 unk1D0;
-    /* 0x01d4 */ u8 pad1D4[0x4];
+    /* 0x01d4 */ s32 unk1D4;
     /* 0x01d8 */ void *unk1D8;
     /* 0x01dc */ void *unk1DC;
     /* 0x01e0 */ void *unk1E0;
@@ -3623,7 +3620,7 @@ typedef struct {
     /* 0x01f5 */ u8 unk1F5;
     /* 0x01f6 */ u8 unk1F6;
     /* 0x01f7 */ u8 unk1F7;
-    /* 0x01f8 */ u8 pad1F8[0x1];
+    /* 0x01f8 */ u8 unk1F8;
     /* 0x01f9 */ u8 unk1F9;
     /* 0x01fa */ u8 unk1FA;
     /* 0x01fb */ u8 unk1FB;
@@ -3752,7 +3749,7 @@ typedef struct {
 
 typedef struct {
     /* Unkstruct_c9f49cb3: P3.40 T3 band rank 2269; 8 TNC sites in 1 bodies; struct map 8 sites; restruct.py --decide-band */
-    /* 0x0000 */ u8 pad0[0x4];
+    /* 0x0000 */ u32 unk0; /* SpuVoiceAttr.voice */
     /* 0x0004 */ s32 unk4;
     /* 0x0008 */ s16 unk8;
     /* 0x000a */ s16 unkA;
@@ -4159,7 +4156,7 @@ typedef struct {
     /* 0x000d */ u8 unkD;
     /* 0x000e */ u8 padE[0x2];
     /* 0x0010 */ Unkstruct_80039308_3 attr; /* was u32 unk14 at +0x14 = attr.unk4 */
-    /* 0x0050 */ u32 unk50;
+    /* 0x0050 */ Unkstruct_80039C70 *unk50; /* the sequencer record */
     /* 0x0054 */ s32 unk54;
     /* 0x0058 */ u8 unk58;
     /* 0x0059 */ u8 unk59;
@@ -4382,12 +4379,6 @@ typedef SVECTOR Unkstruct_8018A860_2; /* size = 0x8 */
 
 typedef SVECTOR Unkstruct_80185C00_2; /* size = 0x8 */
 
-typedef struct {
-    /* Unkstruct_c0408fb7: P3.40 T3 band rank 4510; 4 TNC sites in 1 bodies; struct map 4 sites; restruct.py --decide-band */
-    /* 0x0000 */ u8 pad0[0xa];
-    /* 0x000a */ s16 unkA;
-    /* 0x000c */ s16 unkC;
-} Unkstruct_8017E4B4_2; /* size = 0xe */ /* T18.c17: was 0x10; row stride 0xE in D_801895D0 (judge c5) */
 
 typedef Unkstruct_8017FA5C Unkstruct_8017BE9C_4; /* size = 0x68 */
 
@@ -4640,11 +4631,12 @@ typedef Unkstruct_8011DB30 Unkstruct_80184FB0_2; /* size = 0x30 */
 typedef struct {
     /* Unkstruct_b1f82564: P3.40 T3 band rank 5537; 3 TNC sites in 1 bodies; struct map 3 sites; restruct.py --decide-band */
     /* 0x0000 */ s32 unk0;
-    /* 0x0004 */ u8 pad4[0x4];
+    /* 0x0004 */ u32 unk4; /* n_vert */
     /* 0x0008 */ s32 unk8;
-    /* 0x000c */ u8 padC[0x4];
+    /* 0x000c */ u32 unkC; /* n_normal */
     /* 0x0010 */ s32 unk10;
-    /* 0x0014 */ u8 pad14[0x8]; /* T20.c15: TMD object entry (n_primitive +0x14, scale +0x18) */
+    /* 0x0014 */ u32 unk14; /* n_primitive */
+    /* 0x0018 */ s32 unk18; /* scale */
 } Unkstruct_800CB00C_2; /* size = 0x1c */
 
 typedef RenderHead Unkstruct_80186434_3; /* size = 0x20 */
@@ -4832,10 +4824,12 @@ typedef Unkstruct_801202A0 Unkstruct_80185474; /* size = 0x38 */
 
 typedef struct {
     /* Unkstruct_4fa57ada: P3.40 T3 band rank 6525; 2 TNC sites in 1 bodies; struct map 2 sites; restruct.py --decide-band */
-    /* 0x0000 */ u8 pad0[0x8];
-    /* 0x0008 */ s32 unk8;
-    /* 0x000c */ s32 unkC;
-} Unkstruct_8001FC08; /* size = 0x10 */
+    /* 0x0000 */ u32 attribute;
+    /* 0x0004 */ void *coord2;
+    /* 0x0008 */ Unkstruct_800CB00C_2 *tmd; /* the TMD object entry */
+    /* 0x000c */ u32 *packet;
+    /* 0x0010 */ u32 id;
+} GsDOBJ5; /* size = 0x14: libgs; was Unkstruct_8001FC08 (T22.c75 j50) */
 
 
 
@@ -4953,7 +4947,7 @@ typedef struct Unkstruct_80186C30 {
     /* 0x0012 */ u8 pad12[0x2];
     /* 0x0014 */ u16 unk14[0xC]; /* indexed by func_8014CA70 a1; length inferred (to +0x2C) */
     /* 0x002c */ s16 unk2C;
-    /* 0x002e */ u8 pad2E[0x2];
+    /* 0x002e */ s16 unk2E;
     /* 0x0030 */ s16 unk30;
     /* 0x0032 */ u8 pad32[0x2];
 } Unkstruct_80186C30; /* size = 0x34 */
@@ -4972,7 +4966,7 @@ typedef struct Cursor_8013A9B4 {
 typedef struct { union { s32 w; struct { u8 b0, b1, b2; s8 tx; } b; } u; s8 ty; s8 tz; s16 rx; } RotKeyPk_8012EA90; /* size = 0x8 */
 typedef struct { s16 tx, ty, tz; s16 rx, ry, rz; } RotKey_8012EA90; /* size = 0xc */
 typedef struct { s32 *node; s16 len; s16 rate; } AnimStep_80132288; /* size = 0x8 */
-typedef struct { AnimStep_80132288 *steps; s16 step; s16 tick; s32 model; u32 flags; } AnimPlayer_80132288; /* size = 0x10; object D_801F7730 */
+typedef struct { AnimStep_80132288 *steps; union { struct { s16 step, tick; } h; s32 both; } pos; s32 model; u32 flags; } AnimPlayer_80132288; /* size = 0x10; object D_801F7730 */
 typedef struct { u8 pad0[0x4]; s32 mode; u8 pad8[0x4]; union { s32 p; u32 ofs; } vtx; s32 nvtx; union { s32 p; u32 ofs; } vtx2; s32 nvtx2; } ModelBlk_80132288; /* size = 0x1c */
 typedef struct { s32 *dst; union { s32 val; Unkstruct_8013C414_3 *q; } unk4; s32 saved; } RelocEnt_8013C414; /* size = 0xc */
 typedef struct { u8 pad0[0x4]; s32 done; u32 count; s32 ofs; RelocEnt_8013C414 ent[1]; /* [count] */ } RelocBlob_8013C414;
@@ -4983,8 +4977,64 @@ typedef struct { u16 unk0; u8 pad2[0x2]; s32 unk4; u8 unk8, unk9, unkA; u8 padB;
 typedef struct { u8 pad0[0x8]; u16 unk8, unkA, unkC; u8 padE[0x2]; u16 unk10, unk12, unk14; u8 pad16[0x2]; SVECTOR unk18; } Rec_801AD1B8; /* size = 0x20 */
 typedef struct { s32 a; s32 b[4]; } OtPair_800A651C; /* size = 0x14: ordering-table pair x2 by guess_g_DoubleBufferIndex */
 typedef struct { s16 prio; s16 unk2; u16 unk4; s16 unk6, unk8, unkA; u16 unkC; s16 unkE; u8 pad10[0x44]; } BgLayer_800B9AAC; /* size = 0x54: one per background layer */
-typedef struct { s32 w[0xB7]; } GameState_80075CC0; /* size = 0x2DC: the game-state block D_80075CC0 copied whole (func_8002B00C, src/800.c; j14:15 T22.c48) */
+typedef struct {
+    /* 0x0000 */ Blk36_800296F8 unk0;
+    /* 0x0024 */ Unkstruct_80078E78 unk24;
+    /* 0x00bc */ u16 unkBC[0x40];
+    /* 0x013c */ u8 unk13C[0x40];
+    /* 0x017c */ u8 unk17C[0x100];
+    /* 0x027c */ struct packed_word unk27C[0x18];
+} GameState_80075CC0; /* size = 0x2dc */ /* the game-state block D_80075CC0, one save slot (T22.c48, T22.c75 j50) */
 
-typedef struct { u8 *unk0; /* 0x40-byte blocks of 4-byte entries {u8 vol; u8 flags; s16 val} */ u8 unk4; u8 pad5[3]; s32 unk8[0x10]; } Rec48_8006A69C; /* size = 0x48: D_8006A69C[] driver records (T22.j18/c53; +0x4 D_8006A6A0 / +0x8 D_8006A6A4 keep their own symbols, C0719) */
+typedef struct { u8 vol, flags; s16 val; } Unkstruct_80036AF8; /* size = 0x4: 16 per 0x40 block of Rec48_8006A69C.unk0 */
+typedef struct { Unkstruct_80036AF8 *unk0; /* blocks of 16 entries, 0x40 bytes */ u8 unk4; u8 pad5[3]; s32 unk8[0x10]; } Rec48_8006A69C; /* size = 0x48: D_8006A69C[] driver records (T22.j18/c53; +0x4 D_8006A6A0 / +0x8 D_8006A6A4 keep their own symbols, C0719) */
 typedef struct { s32 count; s32 unk4; void (*fn)(void *); } Timer_800A64B0; /* size = 0xC: D_800A64B0[8] tick timers, fn(slot) at count 1 -> 0 (T22.j18/c53) */
+/* T22.c75 (j50): records judged from the open list; PsyQ ones under their SDK names (libgpu.h, libgs.h, libspu.h, libapi.h, libcd.h) */
+typedef struct { u32 tag; u8 r0, g0, b0, code; s16 x0, y0; s16 w, h; } TILE; /* size = 0x10: libgpu */
+typedef struct { u32 tag; u32 code[2]; } DR_MODE; /* size = 0xC: libgpu */
+typedef struct { u32 head; CVECTOR c0, c1, c2, c3; u16 n0, v0; u16 n1, v1; u16 n2, v2; u16 n3, v3; } TMD_P_G4G; /* size = 0x24: libgs */
+typedef struct { u8 cellw, cellh; u16 ncellw, ncellh; void *base; u16 *index; } GsMAP; /* size = 0x10: libgs */
+typedef struct {
+    /* 0x0000 */ u32 attribute;
+    /* 0x0004 */ s16 x, y;
+    /* 0x0008 */ s16 w, h;
+    /* 0x000c */ s16 scrollx, scrolly;
+    /* 0x0010 */ u8 r, g, b;
+    /* 0x0014 */ GsMAP *map;
+    /* 0x0018 */ s16 mx, my;
+    /* 0x001c */ s16 scalex, scaley;
+    /* 0x0020 */ s32 rotate;
+} GsBG; /* size = 0x24: libgs */
+typedef struct { s16 dqa; s32 dqb; u8 rfc, gfc, bfc; } GsFOGPARAM; /* size = 0xC: libgs */
+typedef struct { s16 left, right; } SpuVolume; /* size = 0x4: libspu */
+typedef struct { SpuVolume volume; s32 reverb; s32 mix; } SpuExtAttr; /* size = 0xC: libspu */
+typedef struct { u32 mask; SpuVolume mvol, mvolmode, mvolx; SpuExtAttr cd, ext; } SpuCommonAttr; /* size = 0x28: libspu */
+typedef struct DIRENTRY { char name[20]; s32 attr; s32 size; struct DIRENTRY *next; s32 head; char system[4]; } DIRENTRY; /* size = 0x28: libapi */
+typedef struct { u32 attribute; void *coord2; Unkstruct_800CB00C_2 *tmd; u32 id; } GsDOBJ2; /* size = 0x10: libgs; new */
+typedef struct { u32 tag; u32 tpage; u8 r0, g0, b0, code; s16 x0, y0; s16 w, h; } Unkstruct_8001BBBC; /* size = 0x14: DR_TPAGE word + TILE body, one packet of len 4 */
+typedef struct { DVECTOR in[13]; s32 z[6]; DVECTOR out[17]; } Unkstruct_80023138; /* size = 0x90 = s32 xy[36] of func_800215F4 */
+typedef struct { s16 id, size; } Unkstruct_80076228; /* size unproven: the 4 bytes before the payload */
+typedef struct { u8 pad0[0x8]; s32 first; s32 count; SVECTOR diff[1]; } Unkstruct_801325B8; /* size = 0x10 + 8 * count */
+typedef struct { s32 vx, vy, vz; s16 shift; } Unkstruct_80182994; /* size unproven (at least 0xE) */
+typedef struct {
+    /* 0x0000 */ u8 unk0; /* pad type: 'A', 'S', 's' */
+    /* 0x0001 */ u8 pad1[0x3];
+    /* 0x0004 */ u32 unk4;
+    /* 0x0008 */ u8 unk8[0x22]; /* PadInitDirect buffer */
+    /* 0x002a */ union { u16 btn; u8 b[8]; } unk2A; /* this tick */
+    /* 0x0032 */ union { u16 btn; u8 b[8]; } unk32; /* held */
+    /* 0x003a */ union { u16 btn; u8 b[8]; } unk3A; /* pressed */
+    /* 0x0042 */ union { u16 btn; u8 b[8]; } unk42; /* previous */
+    /* 0x004a */ u8 unk4A[2]; /* actuators */
+} Unkstruct_80078D98; /* size = 0x4c */
+typedef struct {
+    /* 0x0000 */ u8 unk0;
+    /* 0x0001 */ u8 pad1[0x1];
+    /* 0x0002 */ u16 unk2; /* sum of unk10 */
+    /* 0x0004 */ u16 unk4;
+    /* 0x0006 */ u8 pad6[0xA];
+    /* 0x0010 */ u8 unk10[0x70];
+} Unkstruct_80075AC0; /* size = 0x80 */
+typedef GameState_80075CC0 Blk2DC; /* T22.c75: the save payload copy is the game-state block */
+typedef GsDOBJ5 Unkstruct_8001FC08; /* T22.c75: grown to the PsyQ record */
 #endif /* STRUCT_TYPES_H */

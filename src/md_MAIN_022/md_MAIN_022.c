@@ -79,7 +79,7 @@ void func_800CAFE8(void) {
 
 
     extern void guess_SetAnim(Unkstruct_80126B58 *a0, s16 a1);
-    extern void guess_NextStep(s32);
+    extern void guess_NextStep(void *);
     void func_800CB008(s32 *a0) {
         guess_SetAnim(a0, 0);
         guess_NextStep(a0);
@@ -90,7 +90,7 @@ extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
 extern Unkstruct_8011D030 *func_8014C050(void *a0, s32 a1);
 extern Ent_80164930_80164930 *func_8014C088(void *a0, s32 a1);
-extern void guess_NextStep(s32 a0);
+extern void guess_NextStep(void *a0);
 
 void func_800CB03C(s32 *a0) {
     s32 flag;
@@ -149,7 +149,7 @@ extern s32 guess_TickWaitTimer_2(void *a0);
 extern s32 func_80146578(void);
 extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
-extern void guess_NextStep(s32);
+extern void guess_NextStep(void *);
 extern void guess_FreeObjectAndSubObject_7(void);
 
 extern u8 D_800CBD68;
@@ -207,7 +207,7 @@ void func_800CB1BC(Unkstruct_80126B58 *a0)
 }
 
 
-extern void guess_NextStep(s32);
+extern void guess_NextStep(void *);
 
 void func_800CB2F4(Ent_80164930_80164930 *a0) {
     RenderHead *a1;
@@ -226,7 +226,7 @@ void func_800CB2F4(Ent_80164930_80164930 *a0) {
 }
 
 
-extern void guess_NextStep(s32);
+extern void guess_NextStep(void *);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 void func_800CB354(Ent_80164930_80164930 *a0) {
@@ -355,12 +355,12 @@ void func_800CB550(Unkstruct_80126B58 *a0) {
 extern s32 guess_TickWaitTimer_2(void *a0);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
-void func_800CB5E4(void *a0) {
+void func_800CB5E4(Unkstruct_8011D030 *a0) {
     s32 v0;
     RenderHead *v1;
 
-    v0 = ((Unkstruct_80126B58 *)a0)->unk1C << 9;
-    v1 = ((Unkstruct_80126B58 *)a0)->unk20.h;
+    v0 = a0->unk1C.s << 9;
+    v1 = a0->unk20.h;
     v1->unk18.w.unk1A.u = v0;
     v1->unk18.w.unk18.u = v0;
     if (guess_TickWaitTimer_2((s32)a0) != 0) {

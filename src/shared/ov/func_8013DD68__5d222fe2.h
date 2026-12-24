@@ -10,7 +10,7 @@ void func_8013DD68() {
     u16 uVar1;
     u16 *puVar16;
     u16 *q;
-    u16 *puVar10;
+    PktTpSprt_8013DD68 *puVar10;
     u16 uVar2;
     int uVar5;
     int iVar14;
@@ -35,7 +35,7 @@ void func_8013DD68() {
     iVar14 = 0;
     if (uVar1 != 0) {
         int c5 = 5;
-        puVar10 = (u16 *)((int)p + 0x18);
+        puVar10 = (PktTpSprt_8013DD68 *)((u16 *)((int)p + 0x18));
         q = puVar16 + 8;
         do {
             *(u8 *)((int)puVar10 + -0x15) = c5;
@@ -56,7 +56,7 @@ void func_8013DD68() {
             *(u16 *)((int)puVar10 + -4) = q[-2];
             *(u16 *)((int)puVar10 + -2) = q[-1];
             ((P_TAG_8013DD68 *)p)->addr = *(u32 *)OTE;
-            puVar10 = puVar10 + 0xc;
+            puVar10 = (PktTpSprt_8013DD68 *)((u16 *)puVar10 + 0xc);
             OTE->addr = (u32)p;
             p = p + 6;
             q = q + 8;

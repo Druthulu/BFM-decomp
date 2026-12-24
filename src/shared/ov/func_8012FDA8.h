@@ -3,7 +3,7 @@
 void func_8012FDA8(Unkstruct_801202A0 *param_1)
 {
     extern s32 func_8012CBF4(s32 a0);
-    extern s32 guess_CallActorEventHandler(int);
+    extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
     extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
     int iVar1;
     unsigned int uVar2;

@@ -4,15 +4,15 @@ extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_Objec
 s32 func_8014C0C8(s32 a0_unused, s32 a1, s32 a2) {
     s32 i = 0;
     s32 key = (s16)a2;
-    u8 *p = guess_g_ObjectTable;
+    Unkstruct_801202A0 *p = guess_g_ObjectTable;
     do {
-        if (*(u16 *)(p + 0x0) == a1) {
-            if (*(s16 *)(p + 0xFC) == key) {
+        if (p->unk0 == a1) {
+            if (p->unkFC.s == key) {
                 return (s32)p;
             }
         }
         i += 1;
-        p += 0x10C;
+        p += 1;
     } while ((u32)i < 0x60);
     return 0;
 }

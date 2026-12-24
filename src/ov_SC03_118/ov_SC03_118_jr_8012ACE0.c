@@ -697,7 +697,7 @@ extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
 extern void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 extern unsigned char D_80189CD8[];
 
 void func_8012F828(int param_1)
@@ -714,7 +714,7 @@ void func_8012F828(int param_1)
 
 
 extern void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 extern u8 D_80189CE4[];
 
 void func_8012F8C8(u8* arg0) {
@@ -1175,7 +1175,7 @@ extern s32 func_8012CBA4(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBF4(s32 a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80131C78(Unkstruct_801202A0 *a0);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 
 extern s32 D_801D2F10;
 extern s32 D_801D2F14;
@@ -1875,7 +1875,7 @@ void func_8013221C(int param_1)
 extern s32 D_801D2F58;
 extern s32 D_801D2F5C[];
 extern int D_801D2F60;
-extern void guess_RelocateHeaderOffsets(s32 a0);
+extern void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 
 void func_801336E8(void *a0, int a1, int a2) {
     if (a0 != 0) {
@@ -1891,7 +1891,7 @@ void func_801336E8(void *a0, int a1, int a2) {
 
 extern s32 D_801D2F5C[];
 extern s32 D_801D2F58;
-extern void guess_RelocateHeaderOffsets(s32);
+extern void guess_RelocateHeaderOffsets(Map_80133AB0 *);
 
 void func_8013373C(s16 arg0) {
     s32 temp = D_801D2F5C[arg0];

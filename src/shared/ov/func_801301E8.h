@@ -3,7 +3,7 @@
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80130D48(Unkstruct_801202A0 *a0);
 extern void func_801319E0(Unkstruct_801202A0 *arg0);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 void func_801301E8(Unkstruct_801202A0 *a0) {
     if (a0->unkB4.s & 0x2000) {
         if (a0->unkC3 != 0) {

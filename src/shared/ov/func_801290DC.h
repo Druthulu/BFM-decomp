@@ -2,11 +2,11 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern u8 *func_8012913C(s32 a0);
 u8 *func_801290DC(s32 a0, SVECTOR *a1) {
-    u8 *v1 = func_8012913C(a0 & 0xFFFF);
+    Unkstruct_8011DB30 *v1 = (Unkstruct_8011DB30 *)func_8012913C(a0 & 0xFFFF);
     if (v1 != 0) {
-        *(u16 *)(v1 + 0x6) = (u16)a1->vx;
-        *(u16 *)(v1 + 0xA) = (u16)a1->vy;
-        *(u16 *)(v1 + 0xE) = (u16)a1->vz;
+        v1->unk4.i.hi.u = (u16)a1->vx;
+        v1->unk8.i.hi.u = (u16)a1->vy;
+        v1->unkC.i.hi.u = (u16)a1->vz;
     }
-    return v1;
+    return (void *)v1;
 }

@@ -7,7 +7,7 @@ extern unsigned short D_8011F9DA;
 extern unsigned short D_8011F9DE;
 extern int D_8011FA20;
 extern int D_8011FA24;
-unsigned short *func_80146750(unsigned short *a0)
+unsigned short *func_80146750(D_87298 *a0)
 {
     int a6;
     register unsigned short *a7 __asm__("7");  // !FAKE: pin 7 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
@@ -26,13 +26,13 @@ unsigned short *func_80146750(unsigned short *a0)
             a6 = a6 + 1;
             a5 = a5 + 0x68;
         } else {
-            aD8011F9D0[a6].unk4C.val = *(int *)((char *)a0 + 0x8);
-            *v1 = *a0;
+            aD8011F9D0[a6].unk4C.val = a0->vx;
+            *v1 = a0->x;
             aD8011F9D0[a6].unk4.i.hi.u = *(unsigned short *)((char *)a0 + 0x2);
             aD8011F9D0[a6].unk8.i.hi.u = *(unsigned short *)((char *)a0 + 0x4);
             aD8011F9D0[a6].unkC.i.hi.u = *(unsigned short *)((char *)a0 + 0x6);
-            aD8011F9D0[a6].f50.val = *(int *)((char *)a0 + 0xC);
-            aD8011F9D0[a6].unk54 = *(int *)((char *)a0 + 0x10);
+            aD8011F9D0[a6].f50.val = a0->vy;
+            aD8011F9D0[a6].unk54 = a0->vz;
             return a7;
         }
     } while (a6 < 0x14);

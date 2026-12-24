@@ -5,38 +5,38 @@ extern void func_801325B8(int a0, int a1, int a2, int a3, int a4);
 void func_80132288(AnimPlayer_80132288 *param_1, AnimStep_80132288 *param_2, int param_3) {
     int src; int dst;
     param_1->steps = param_2;
-    param_1->step = 0;
-    param_1->tick = 0;
+    param_1->pos.h.step = 0;
+    param_1->pos.h.tick = 0;
     param_1->model = param_3;
     {
-        register char *node __asm__("$6") = (char *)*(int *)((int)param_2->node);  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
-        if (*(int *)(node + 4) == 1) src = *(int *)(node + 0xC);
-        else src = (int)(node + ((*(unsigned int *)(node + 0xC) >> 2 << 2) + 0xC));
+        register ModelBlk_80132288 *node __asm__("$6") = (ModelBlk_80132288 *)*param_2->node;  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
+        if (node->mode == 1) src = node->vtx.p;
+        else src = (int)((u8 *)node + ((node->vtx.ofs >> 2 << 2) + 0xC));
     }
     {
-        char *p3 = (char *)param_3;
-        if (*(int *)(p3 + 4) == 1) dst = *(int *)(p3 + 0xC);
-        else dst = (int)(p3 + ((*(unsigned int *)(p3 + 0xC) >> 2 << 2) + 0xC));
-        func_8005C324(dst, src, *(int *)(p3 + 0x10) << 3);
+        ModelBlk_80132288 *p3 = (ModelBlk_80132288 *)param_3;
+        if (p3->mode == 1) dst = p3->vtx.p;
+        else dst = (int)((u8 *)p3 + ((p3->vtx.ofs >> 2 << 2) + 0xC));
+        func_8005C324(dst, src, p3->nvtx << 3);
     }
     {
-        register int *pn __asm__("$3") = (int *)((int)param_2->node);  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
+        register int *pn __asm__("$3") = param_2->node;  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
         if (pn[2] != 0) {
             {
-                register char *node __asm__("$6") = (char *)pn[0];  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
-                if (*(int *)(node + 4) == 1) src = *(int *)(node + 0x14);
-                else src = (int)(node + ((*(unsigned int *)(node + 0x14) >> 2 << 2) + 0xC));
+                register ModelBlk_80132288 *node __asm__("$6") = (ModelBlk_80132288 *)pn[0];  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B headers1) wall:greg-copy-pref
+                if (node->mode == 1) src = node->vtx2.p;
+                else src = (int)((u8 *)node + ((node->vtx2.ofs >> 2 << 2) + 0xC));
             }
             {
-                char *p3 = (char *)param_3;
-                if (*(int *)(p3 + 4) == 1) dst = *(int *)(p3 + 0x14);
-                else dst = (int)(p3 + ((*(unsigned int *)(p3 + 0x14) >> 2 << 2) + 0xC));
-                func_8005C324(dst, src, *(int *)(p3 + 0x18) << 3);
+                ModelBlk_80132288 *p3 = (ModelBlk_80132288 *)param_3;
+                if (p3->mode == 1) dst = p3->vtx2.p;
+                else dst = (int)((u8 *)p3 + ((p3->vtx2.ofs >> 2 << 2) + 0xC));
+                func_8005C324(dst, src, p3->nvtx2 << 3);
             }
         }
     }
     if (param_2->rate < 0) {
-        int *node = (int *)((int)param_2->node);
+        int *node = param_2->node;
         func_801325B8(param_3, node[0], node[1], node[2], 0x1000);
     }
 }

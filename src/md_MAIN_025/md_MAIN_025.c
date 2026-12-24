@@ -529,15 +529,15 @@ void func_800CBA60(void *a0) {
 
 void func_800CBAF4(Ent_80164930_80164930 *a0)
 {
-    s32 s0;
+    Unkstruct_800B5BD8 *s0;
     extern s32 guess_TickWaitTimer_2(void *a0);
     extern void func_800CBBF8(void);
 
-    s0 = a0->unk10.w.unk10;
+    s0 = (Unkstruct_800B5BD8 *)a0->unk10.w.unk10;
     if (guess_TickWaitTimer_2((s32)a0) != 0) {
         func_800CBBF8();
     } else if (s0 != 0) {
-        *(u16 *)((s32)s0 + 0x1A) = *(u16 *)((s32)s0 + 0x1A) - 0x400;
+        s0->head.unk18.w.unk1A.u = s0->head.unk18.w.unk1A.u - 0x400;
     }
 }
 

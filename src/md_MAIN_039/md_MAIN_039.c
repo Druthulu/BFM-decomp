@@ -270,7 +270,7 @@ void func_800CB4CC(Unkstruct_80126B58 *a0)
 s32 func_800CB4D4(s32 a0) {
     extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
-    extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+    extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
     extern s32 func_8012E778(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8014C308(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1, s32 a2, s32 a3);
     extern s32 func_80013328(s32 *a0, s32 *a1);
@@ -399,7 +399,7 @@ void func_800CB804(Unkstruct_8011D030 *arg0) {
 
 extern void *guess_AllocSpriteObject(void);
 extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
@@ -558,7 +558,7 @@ void func_800CBC60(Unkstruct_8011D030 *arg0) {
 extern void *guess_AllocSpriteObject(void);
 extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CBCBC(Unkstruct_8011D030 *a0)

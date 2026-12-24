@@ -3,13 +3,13 @@
 extern void func_80169228(Unkstruct_8011D030 *arg0);
 extern void guess_AddVelocityToPos_4(void *a0);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-void func_801691B8(S800D22E4 *a0) {
-    if (*(s32 *)((s32)a0 + 0x1C) < 10) {
+void func_801691B8(Unkstruct_8011D030 *a0) {
+    if (a0->unk1C.s < 10) {
         func_80169228((s32)a0);
         guess_AddVelocityToPos_4((s32)a0);
-        a0->f14 += 0x10000;
-        *(s32 *)((s32)a0 + 0x1C) += 1;
+        a0->unk14.val += 0x10000;
+        a0->unk1C.s += 1;
     } else {
-        ((void (*)(s32))guess_FreeSmallObject)((s32)a0);
+        guess_FreeSmallObject(a0);
     }
 }

@@ -138,7 +138,7 @@ void func_800CB134(Ent_80164930_80164930 *arg0) {
 
 
 void func_800CB190(Ent_80164930_80164930 *arg0) {
-    extern void func_800CB5F4(Unkstruct_80126B58 *a0);
+    extern void func_800CB5F4(Ent_80164930_80164930 *a0);
     extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
     extern void guess_SetWaitTimer_2(void *, s32);
     extern void guess_NextStep(void *);
@@ -228,7 +228,7 @@ void func_800CB278(Unkstruct_80126B58 *param_1)
 
 #include "common.h"
 
-extern void func_800CB5F4(Unkstruct_80126B58 *a0);
+extern void func_800CB5F4(Ent_80164930_80164930 *a0);
 
 void func_800CB3C0(Ent_80164930_80164930 *arg0) {
     RenderHead *s0;
@@ -255,7 +255,7 @@ void func_800CB3C0(Ent_80164930_80164930 *arg0) {
 
 
 void func_800CB470(Ent_80164930_80164930 *arg0) {
-    extern void func_800CB5F4(Unkstruct_80126B58 *a0);
+    extern void func_800CB5F4(Ent_80164930_80164930 *a0);
     extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
     extern void guess_NextStep(void *a0);
     extern u8 D_800CBBD8;
@@ -300,11 +300,11 @@ void guess_FreeObjectAndSubObject_12(void) {
 }
 
 
-void func_800CB5F4(Unkstruct_80126B58 *a0) {
+void func_800CB5F4(Ent_80164930_80164930 *a0) {
     extern void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3);
     extern void (*D_800CBB38[])(void);
     extern u8 D_800CBB40;
-    func_80146EC0(*(s32 *)((u8 *)a0 + 0x4C), (u8 *)a0 + 4, (s32)&D_800CBB40, (s32)&D_800CBB38);
+    func_80146EC0(a0->unk4C.val, &a0->unk4, (s32)&D_800CBB40, (s32)&D_800CBB38);
 }
 
 
@@ -348,7 +348,7 @@ void func_800CB688(Ent_80164930_80164930 *a0) {
 
 extern void guess_NextStep(void *a0);
 extern void func_800CB8C4(Unkstruct_801202A0 *a0, void *a1);
-extern void func_800CB900(void *arg0, void *trns, void *vsrc, void *dsrc, void *oncep, void *twicep, s16 *angp);
+extern void func_800CB900(void *arg0, SVECTOR *trns, void *vsrc, void *dsrc, void *oncep, void *twicep, s16 *angp);
 
 void func_800CB6E8(Unkstruct_801202A0 *arg0) {
     s16 w;
@@ -372,7 +372,7 @@ void func_800CB77C(Ent_80164930_80164930 *arg0) {
     extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
     extern void guess_NextStep(void *a0);
     extern void func_800CB8C4(Unkstruct_801202A0 *a0, void *a1);
-    extern void func_800CB900(void *arg0, void *trns, void *vsrc, void *dsrc, void *oncep, void *twicep, s16 *angp);
+    extern void func_800CB900(void *arg0, SVECTOR *trns, void *vsrc, void *dsrc, void *oncep, void *twicep, s16 *angp);
     s16 w;
     s32 pad[2];
 
@@ -404,7 +404,7 @@ void guess_FreeObjectAndSubObject_15(void) {
 }
 
 
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 
 void func_800CB8C4(Unkstruct_801202A0 *a0, void *a1) {
@@ -413,7 +413,7 @@ void func_800CB8C4(Unkstruct_801202A0 *a0, void *a1) {
 }
 
 
-void func_800CB900(void *arg0, void *trns, void *vsrc, void *dsrc, void *oncep, void *twicep, s16 *angp) {
+void func_800CB900(void *arg0, SVECTOR *trns, void *vsrc, void *dsrc, void *oncep, void *twicep, s16 *angp) {
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     struct {
         s16 o1[4];
@@ -434,7 +434,7 @@ void func_800CB900(void *arg0, void *trns, void *vsrc, void *dsrc, void *oncep, 
     func_80013F3C(L.mat);
     RotMatrixZ(*angp, L.mat);
 
-    L.mat[5] = *(s16 *)trns;
+    L.mat[5] = trns->vx;
     L.mat[6] = *((s16 *)trns + 1);
     L.mat[7] = 0;
     SetRotMatrix(L.mat);

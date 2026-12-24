@@ -294,7 +294,7 @@ extern s32 func_80015018(s32);
 extern s16 guess_GetMenuPanelCursorIndex(s16);
 extern void func_801EFC30(void);
 extern void func_801EFC58(s32);
-extern void func_8002AF70(void *, s32);
+extern void func_8002AF70(GameState_80075CC0 *, s32);
 extern void guess_RequestSound(s32, s32);
 extern void func_8002AF18(void);
 

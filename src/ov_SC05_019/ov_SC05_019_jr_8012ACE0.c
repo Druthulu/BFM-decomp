@@ -124,7 +124,7 @@ extern s32 func_80018450(RenderHead *a0, s32 a1);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
 extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
 extern M2C_UNK D_8018D4FC;
 extern void func_80128FAC(u16 *arg0);
 extern s16 D_8011DB2C;
@@ -717,7 +717,7 @@ extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 // @class: plumbing
 // @stuck: none — MATCH (pending gate)
 extern void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 extern unsigned char D_8017F5E8[];
 
 #include "../shared/ov/func_8012F828__e4c10af4.h"
@@ -727,7 +727,7 @@ extern unsigned char D_8017F5E8[];
 
 
 extern void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 extern u8 D_8017F5F4[];
 
 #include "../shared/ov/func_8012F8C8__cf6e9598.h"
@@ -957,7 +957,7 @@ extern s32 func_8012CBA4(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBF4(s32 a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80131C78(Unkstruct_801202A0 *a0);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 
 extern s32 D_8018E6A0;
 extern s32 D_8018E6A4;
@@ -1293,7 +1293,7 @@ extern int D_8017F7D8;
 extern s32 D_8018E6E8;
 extern s32 D_8018E6EC[];
 extern int D_8018E6F0;
-extern void guess_RelocateHeaderOffsets(s32 a0);
+extern void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 
 #include "../shared/ov/func_801336E8__d1d2a178.h"
 
@@ -1302,7 +1302,7 @@ extern void guess_RelocateHeaderOffsets(s32 a0);
 
 extern s32 D_8018E6EC[];
 extern s32 D_8018E6E8;
-extern void guess_RelocateHeaderOffsets(s32);
+extern void guess_RelocateHeaderOffsets(Map_80133AB0 *);
 
 #include "../shared/ov/func_8013373C__b30912db.h"
 
@@ -1442,7 +1442,7 @@ extern int func_80134A74(int, s16, s16, int);
  *    is still live in $a1 from the 0xFF80 compare).
  *  - func_80135D20's §5a cross-jump barrier is NOT needed here (ablated: MATCH either way).
  */
-extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, s16 *param_4);
+extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3s *param_4);
 extern s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1);
 extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
 extern int func_80134A74(int, s16, s16, int);

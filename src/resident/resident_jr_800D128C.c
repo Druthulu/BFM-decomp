@@ -526,14 +526,14 @@ extern s32 D_80114EA8;
 extern u8 D_80159698;
 
 s32 func_800D17B8(s32 arg0) {
-    s32 v = arg0 & 0x80FFFFFF;
+    Blob36 *v = (Blob36 *)(arg0 & 0x80FFFFFF);
     if (v != 0) {
         func_800D185C(v);
         if (arg0 & 0x1000000) {
             D_800AE6B4 = &D_80159698;
             D_800AE6BC = 0;
         } else {
-            void *t = *(void **)(v + 4);
+            void *t = *(void **)((u8 *)v + 4);
             D_800AE6BC = 0;
             D_80114EA8 = 0;
             D_800AE6B4 = t;
@@ -2110,7 +2110,7 @@ void func_800D3274(Unkstruct_80126B58 *arg0) {
 }
 
 extern s32 func_801399F0(struct S8013A0A4 *);
-extern void func_80139914(Unkstruct_801202A0 *);
+extern void func_80139914(struct S8013A0A4 *);
 
 void func_800D32D4(Unkstruct_80126B58 *arg0) {
     if (func_801399F0(arg0->unk198) != 0) {
@@ -2131,8 +2131,8 @@ void func_800D3348(u8 *arg0) {
     D_800D3AA4[*(u8 *)(arg0 + 0x214)]();
 }
 
-void func_800D3384(u8 *arg0) {
-    *(u8 *)(arg0 + 0x214) += 1;
+void func_800D3384(Unkstruct_80126B58 *arg0) {
+    arg0->unk214.u += 1;
 }
 
 extern void func_8016F0E4(Unkstruct_80126B58 *);

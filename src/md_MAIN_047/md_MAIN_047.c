@@ -350,18 +350,18 @@ void func_800CD5F8(Unkstruct_8011D030 *arg0) {
     extern u8 D_800CD7AA;
 
     Unkstruct_800B5BD8 *s1;
-    s32 s0;
+    Poly12Obj *s0;
 
     s1 = ((s32 (*)(void))guess_AllocSpriteObject)();
     if (s1 != 0) {
-        s0 = (s32)&D_800CD7A4;
+        s0 = (Poly12Obj *)((s32)&D_800CD7A4);
         func_8001CD50(s1, s0);
         arg0->unk20.s = s1;
         s1->unk34.s = (s32)arg0 + 0x38;
         s1->head.unk18.w.unk1E.s = -0x7400;
         CAST_ALIAS(s32, (u8 *)s1, 4) |= 0x50000000;
         D_800CD7A5 = 0;
-        *(u8 *)s0 = 0;
+        s0->c0.r = 0;
         D_800CD7A9 = 0x40;
         D_800CD7A8 = 0x40;
         D_800CD7A6 = 0;

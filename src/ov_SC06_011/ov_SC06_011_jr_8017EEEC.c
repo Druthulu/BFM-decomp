@@ -105,7 +105,7 @@ void func_8017F114(void *a0) {
 }
 
 
-extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
+extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, Unkstruct_80186C30 *a1);
 extern u8 D_8018077C[];
 extern u8 D_8019E270[];
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
@@ -319,7 +319,7 @@ void *arg0;
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern s32 D_801ABBD8;
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern s32 func_80013328(s32 a0, s32 a1);
 extern void func_8012F2E8(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 
@@ -908,7 +908,7 @@ void func_80180298(s32 a0) {
 
 extern s32 D_801A07CC;
 extern u8 D_801A0800[];
-extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
+extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, Unkstruct_80186C30 *a1);
 extern s32 func_80143970(s32 a0);
 extern s32 guess_SnapActorToGround(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);

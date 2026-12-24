@@ -3,23 +3,23 @@
 extern u16 D_8011DA28;
 s32 func_80146B9C(D_87298 *arg0)
 {
-    u8 *p;
+    Unkstruct_8011D030 *p;
     u8 *end;
-    p = (u8 *)&D_8011DA28;
-    end = p - 0x9F8;
+    p = (Unkstruct_8011D030 *)((u8 *)&D_8011DA28);
+    end = (u8 *)p - 0x9F8;
     if ((u32)p >= (u32)end) {
         do {
-            if (*(u16 *)p == 0) {
-                *(s32 *)(p + 52) = arg0->vx;
-                *(s16 *)p = arg0->x;
-                *(s16 *)(p + 6) = arg0->pad_2;
-                *(s16 *)(p + 10) = arg0->z;
-                *(s16 *)(p + 14) = arg0->pad_6;
-                *(s32 *)(p + 44) = arg0->vy;
-                *(s32 *)(p + 48) = arg0->vz;
+            if (p->unk0 == 0) {
+                p->unk34.val = arg0->vx;
+                p->unk0 = arg0->x;
+                p->unk4.i.hi.s = arg0->unk2;
+                p->unk8.i.hi.s = arg0->z;
+                p->unkC.i.hi.s = arg0->unk6;
+                p->unk2C.val.s = arg0->vy;
+                p->unk30.val.s = arg0->vz;
                 return (s32)p;
             }
-            p -= 0x58;
+            p -= 1;
         } while ((u32)p >= (u32)end);
     }
     return 0;

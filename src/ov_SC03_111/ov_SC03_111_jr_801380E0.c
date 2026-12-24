@@ -127,7 +127,7 @@ extern s32 func_80018450(RenderHead *a0, s32 a1);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
 extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
 extern M2C_UNK D_801B70C0;
 extern void func_80128FAC(u16 *arg0);
 extern s16 D_8011DB2C;
@@ -290,7 +290,7 @@ extern void Square0(s32 *a0, s32 *a1);
 extern s32 func_8012BC60(VECTOR *a0, VECTOR *a1);
 extern s16 D_80126CBA;
 extern s32 guess_DistSqToPlayer(Unkstruct_801202A0 *a0);
-extern s32 func_80013350(VECTOR *a0, void *a1);
+extern s32 func_80013350(VECTOR *a0, HiLo32 *a1);
 extern u8 D_80126B5C;
 extern s32 func_8012BD14(Unkstruct_801202A0 *a0);
 extern s32 func_8012BDBC(s32 a0, s32 a1);
@@ -326,9 +326,9 @@ extern s32 func_8012C31C(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern u8 D_80078EAE;
-extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
+extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, Unkstruct_80186C30 *a1);
 extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
-extern s32 func_8012C438(Unkstruct_801202A0 *a0, s32 a1);
+extern s32 func_8012C438(Unkstruct_801202A0 *a0, Unkstruct_80186C30 *a1);
 extern s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2);
 extern s32 func_8012C51C(void *a0, Unkstruct_801202A0 *a1);
 extern Unkstruct_801202A0 * guess_SpawnActorNoArg(s32 a0, Unkstruct_801202A0 *a1);
@@ -418,7 +418,7 @@ extern s32 guess_RespawnSmallObjectType1E(Unkstruct_801202A0 *a0);
 extern void guess_StartPadVibration(void *);
 extern int D_80184C74;
 extern void func_8012E9C0(int param_1);
-extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
+extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, MATRIX *param_3);
 extern s32 func_8002A4FC(s32 a0);
 extern s32 func_8012EECC(s32 a0);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
@@ -442,7 +442,7 @@ extern void guess_SetPlayerHit(s32 param_1, s32 param_2, s32 param_3, s32 param_
 extern void func_80131B14(u8 *a0v);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 guess_CallActorEventHandler(int a0);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *a0);
 extern void func_8012F5F4(Unkstruct_801202A0 *arg0);
 extern void func_80131C78(Unkstruct_801202A0 *a0);
 extern void func_8012F68C(Unkstruct_801202A0 *arg0);
@@ -450,7 +450,7 @@ extern void func_8012F75C(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8012F7B4(Unkstruct_801202A0 *a0);
 extern void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c);
-extern s32 guess_CallActorEventHandler(int a0);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *a0);
 extern unsigned char D_80184C90[];
 extern void func_8012F828(int param_1);
 extern void func_80131340(Unkstruct_801202A0 *a0);
@@ -460,7 +460,7 @@ extern u8 D_80184C9C[];
 extern void func_8012F8C8(u8* arg0);
 extern void func_8012F91C(Unkstruct_801202A0 *a0);
 extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 guess_CallActorEventHandler(int a0);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *a0);
 extern void func_8012F968(Unkstruct_801202A0 *param_1);
 extern void func_801319E0(Unkstruct_801202A0 *arg0);
 extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
@@ -492,7 +492,7 @@ extern void func_80130438(Unkstruct_801202A0 *a0);
 extern void func_801319E0(Unkstruct_801202A0 *arg0);
 extern int guess_HandleActorEventDefault(int, int);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
-extern s32 guess_CallActorEventHandler(int a0);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *a0);
 extern void func_80130514(Unkstruct_801202A0 *param_1);
 extern void func_801305CC(Unkstruct_801202A0 *a0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
@@ -568,9 +568,9 @@ extern s32 func_8013361C(Unkstruct_80135EB0 *a0, Unkstruct_80135EB0 *a1, SVECTOR
 extern s32 D_801B8320;
 extern s32 D_801B8324[];
 extern int D_801B8328;
-extern void guess_RelocateHeaderOffsets(s32 a0);
+extern void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern void func_801336E8(void *a0, int a1, int a2);
-extern void guess_RelocateHeaderOffsets(s32);
+extern void guess_RelocateHeaderOffsets(Map_80133AB0 *);
 extern void func_8013373C(s16 arg0);
 extern s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2);
 extern s32 func_80133CD4(int arg0, s16 * cmd, s16 * base, s32 * arr);
@@ -987,8 +987,8 @@ void func_80139BE0(int param_1)
 
 #include "../shared/ov/func_8013AA24.h"
 
-extern void func_8013AD38(void *a0, s32 a1, void *a2, s8 *a3);
-extern void func_8013B274(P_TAG *a0, s32 a1, void *a2);
+extern void func_8013AD38(DVECTOR *a0, s32 a1, DVECTOR *a2, s8 *a3);
+extern void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2);
 #include "../shared/ov/func_8013AB54.h"
 
 // @class: schedule
@@ -1007,7 +1007,7 @@ extern u8  D_80184FF0[];   /* sign table, alt (when a1 < 0xC00) */
 
 
 
-void func_8013AD38(void *flag, s32 a1, void *out2, s8 *out3)
+void func_8013AD38(DVECTOR *flag, s32 a1, DVECTOR *out2, s8 *out3)
 {
     extern s16 D_800D466C[];
     extern u8 D_8018502C[];
@@ -1030,12 +1030,12 @@ void func_8013AD38(void *flag, s32 a1, void *out2, s8 *out3)
         gte_stlvnl(res);
         ((DVECTOR *)out2)[i].vx = res[0];
         ((DVECTOR *)out2)[i].vy = res[1];
-        if (((DVECTOR *)flag)->vx < 0) out3[2 * i]     = -tbl[2 * i];     else out3[2 * i]     = tbl[2 * i];
-        if (((DVECTOR *)flag)->vy < 0) out3[2 * i + 1] = -tbl[2 * i + 1]; else out3[2 * i + 1] = tbl[2 * i + 1];
+        if (flag->vx < 0) out3[2 * i]     = -tbl[2 * i];     else out3[2 * i]     = tbl[2 * i];
+        if (flag->vy < 0) out3[2 * i + 1] = -tbl[2 * i + 1]; else out3[2 * i + 1] = tbl[2 * i + 1];
     }
     ((DVECTOR *)out2)[i] = ((DVECTOR *)out2)[0];
-    if (((DVECTOR *)flag)->vx < 0) out3[2 * i]     = -tbl[0]; else out3[2 * i]     = tbl[0];
-    if (((DVECTOR *)flag)->vy < 0) out3[2 * i + 1] = -tbl[1]; else out3[2 * i + 1] = tbl[1];
+    if (flag->vx < 0) out3[2 * i]     = -tbl[0]; else out3[2 * i]     = tbl[0];
+    if (flag->vy < 0) out3[2 * i + 1] = -tbl[1]; else out3[2 * i + 1] = tbl[1];
 }
 
 
@@ -1050,7 +1050,7 @@ extern s32 func_80010A08(s32);
 extern s16 D_80185068, D_8018506A, D_8018506C, D_8018506E, D_80185070, D_80185072;
 extern u16 D_800D45F6;
 
-void func_8013B274(P_TAG *a0, s32 a1, void *a2)
+void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2)
 {
     u8 *p;
     s32 L[10];
@@ -1079,7 +1079,7 @@ void func_8013B274(P_TAG *a0, s32 a1, void *a2)
     if (sa == 0) {
         ((Unkstruct_8013B274 *)L)->unk0 = 0;
     } else {
-        quot = ((s32)sa << 12) / ((s16*)a2)[0];
+        quot = ((s32)sa << 12) / a2->vx;
         ang = (s16)quot;
         if (!(D_8018506A < ang)) goto outer_else;
         if (!(ang < D_80185070)) goto inner_else;
@@ -1101,7 +1101,7 @@ void func_8013B274(P_TAG *a0, s32 a1, void *a2)
     gte_ldv0(L); gte_rtv0tr();
     gte_stlvnl((u8 *)L + 8);
 
-    if (((s16*)a2)[1] > 0)
+    if (a2->vy > 0)
         ((Unkstruct_8013B274 *)L)->unkC -= 1;
     else
         ((Unkstruct_8013B274 *)L)->unkC += 2;

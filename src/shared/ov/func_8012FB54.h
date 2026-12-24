@@ -3,7 +3,7 @@
 extern void func_801319E0(Unkstruct_801202A0 *arg0);
 extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 void func_8012FB54(s32 a0) {
     Unkstruct_801202A0 *s0 = a0;
     s32 v1;

@@ -16,7 +16,7 @@ extern s32 D_800CC9EC;
 extern s32 D_800CC9F4;
 extern s32 D_800CCB18;
 extern s32 D_800A2B78;
-extern void func_800CB00C(s32 arg0, GsOT *arg1, s32 arg2);
+extern void func_800CB00C(GsDOBJ5 *arg0, GsOT *arg1, s32 arg2);
 
 /* func_800CAE88 -- two independent "blink" oscillators, then a tail call.
  *
@@ -82,7 +82,7 @@ INCLUDE_RODATA("asm/md_MAIN_034/nonmatchings/md_MAIN_034", D_800CAE08);
 
 typedef void (*Fn7_800CB00C)(void *, void *, void *, void *, s32, s32, s32);
 
-void func_800CB00C(s32 arg0, GsOT *arg1, s32 arg2)
+void func_800CB00C(GsDOBJ5 *arg0, GsOT *arg1, s32 arg2)
 {
     /* §203/§20 callee-decl recovery, draft-text tier: these seven callees are
      * DEFINED later in this same TU with pointer return types whose typedefs are
@@ -108,8 +108,8 @@ void func_800CB00C(s32 arg0, GsOT *arg1, s32 arg2)
     u32 code;
     s32 s0;
 
-    v0 = (Unkstruct_800CB00C_2 *)(*(s32 *)(arg0 + 8));
-    a3 = (Unkstruct_800CB00C_3 *)(*(s32 *)(arg0 + 0xC));
+    v0 = (Unkstruct_800CB00C_2 *)(((s32)arg0->tmd));
+    a3 = (Unkstruct_800CB00C_3 *)(((s32)arg0->packet));
     s3 = v0->unk0;
     s2 = v0->unk8;
     s1 = v0->unk10;
@@ -1017,7 +1017,7 @@ void func_800CC6C4(Ent_80164930_80164930 *a0, void *a1, void *a2, SVECTOR *a3) {
 #include "common.h"
 
 
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 extern void func_80013F3C(s32 a0);
 extern void func_800123F0(s32 a0, s32 a1);

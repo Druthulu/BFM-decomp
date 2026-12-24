@@ -742,7 +742,7 @@ void func_800CFAD0(void)
     extern u8  D_800AA60C[];
     extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
-    u32 *ot;
+    PrimTag *ot;
 
     ((PrimTag *)&D_80114E7C)->b.len = 5;
     D_80114E80 = 0xE1000085;
@@ -756,7 +756,7 @@ void func_800CFAD0(void)
     D_80114E8C = 0;
     D_80114E8D = 0;
 
-    ot = (u32 *)&D_800AA60C[guess_g_DoubleBufferIndex << 14];
+    ot = (PrimTag *)((u32 *)&D_800AA60C[guess_g_DoubleBufferIndex << 14]);
 
     ((P_TAG_800CFAD0 *)&D_80114E7C)->b.addr = *(u32 *)ot;
     *(u32 *)ot = (*(u32 *)ot & 0xFF000000u) | ((u32)&D_80114E7C & 0x00FFFFFFu);

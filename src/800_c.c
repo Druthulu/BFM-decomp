@@ -1388,7 +1388,7 @@ void func_80036AF8(CdlLOC *loc, s32 flags) { extern union { s32 w; s16 h[2]; } a
     s32 i;
     s32 ret;
     u8 *rec;
-    u8 *rec2;
+    Unkstruct_80036AF8 *rec2;
     u8 *tbl;
     s32 hoff;
 
@@ -1411,8 +1411,8 @@ void func_80036AF8(CdlLOC *loc, s32 flags) { extern union { s32 w; s16 h[2]; } a
 
     h = h >> 1;
     rec = D_8006A69C[drv].unk0;
-    rec2 = rec + (h << 6);
-    b = *(u8 *)(rec2 + (idx << 2) + 1);
+    rec2 = (Unkstruct_80036AF8 *)(rec + (h << 6));
+    b = *(u8 *)((u8 *)rec2 + (idx << 2) + 1);
     if ((b & 0xF0) == 0) {
         return;
     }
@@ -2064,7 +2064,7 @@ void func_800377D8(u8 arg0) {
     u8  *pSt;
     s32 pos;
     s32 idx;
-    s32 ptr;
+    Unkstruct_80076228 *ptr;
     s32 nxt;
     u16 *pCnt;
 
@@ -2142,8 +2142,8 @@ void func_800377D8(u8 arg0) {
         }
         if (((s32 (*)(s32))func_8003C498)(gD_80076238) == 0) goto err;
         ptr = gD_80076228;
-        if (sD_80076240 == *(s16 *)(ptr - 4)) {
-            SpuWrite(ptr, *(s16 *)(ptr - 2));
+        if (sD_80076240 == *(s16 *)((u8 *)ptr - 4)) {
+            SpuWrite(ptr, *(s16 *)((u8 *)ptr - 2));
             gD_80076242 = 1;
             D_8006AEF4 = D_8006AEF4 | 1;
             D_80076250[gD_80076294 * 16] = 1;
@@ -3526,7 +3526,7 @@ void func_80039308(Unkstruct_80039C70 *arg0, s16 arg1) {
                             q = &p->attr;
                             p->unkD = t9->prior;
                             if (p->unk5C != 0 && p->unk8 == b4 && p->unkC == i &&
-                                *(s16 *)(p->unk50 + 0x1EC) == arg0->unk1EC) {
+                                p->unk50->unk1EC == arg0->unk1EC) {
                                 p->attr.unk4 = 0x13;
                             } else {
                                 tmp = t9->vag - 1;
@@ -3619,7 +3619,7 @@ void func_80039308(Unkstruct_80039C70 *arg0, s16 arg1) {
                             p->unk0 = s17;
                             p->unk2 = s18;
                             p->unk6 = arg1;
-                            p->unk50 = (u32)arg0;
+                            p->unk50 = arg0;
                             p->unk5B = 1;
                             if (arg0->unk1F4 != 0) {
                                 p->unk5A = 2;
@@ -3687,13 +3687,13 @@ void func_80039B20(s32 *arg0, s16 arg1) {
 loop:
     {
         if (*(u8 *)(t1 + i + 0x23) != 0 && (*(s16 *)(D_800C6DD4 + off) == c)) {
-            u8 *p = D_800C6DD0 + (s16)i * 0x60;
-            if (p[0x5A] != 0) {
-                s16 f6 = *(s16 *)(p + 6);
+            Unkstruct_80037F3C *p = (Unkstruct_80037F3C *)(D_800C6DD0 + (s16)i * 0x60);
+            if (p->unk5A != 0) {
+                s16 f6 = p->unk6;
                 s32 off2 = f6 * 26;
-                s32 base = *(s32 *)(p + 0x50);
+                s32 base = ((s32)p->unk50);
                 *(u8 *)(base + off2 + (s16)i + 0x23) = 0;
-                p[0x5A] = 0;
+                p->unk5A = 0;
             }
             {
                 s32 base1 = (s32)D_80073140;

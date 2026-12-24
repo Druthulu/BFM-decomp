@@ -5,14 +5,14 @@ extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
 s32 func_8014A2E4(s32 a0) {
     s32 a0v;
     u32 i;
-    u8 *p;
+    Unkstruct_801202A0 *p;
     a0v = a0;
     i = 0;
     do {
-        p = (u8 *)(guess_g_ObjectTable) + i * 0x10c;
-        if (*(u16 *)(p + 0x0) != 0
-            && (*(u16 *)(p + 0x5C) & 0x8000)
-            && *(s16 *)(p + 0xAA) != 0
+        p = (Unkstruct_801202A0 *)((u8 *)(guess_g_ObjectTable) + i * 0x10c);
+        if (p->unk0 != 0
+            && (p->unk5C.h.unk5C.u & 0x8000)
+            && p->unkAA != 0
             && func_8014C278(a0v, (s32)p, 0x30) != 0) {
             return (s32)p;
         }

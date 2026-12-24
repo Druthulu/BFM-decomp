@@ -402,7 +402,7 @@ void func_800CBAD0(Unkstruct_8011D030 *a0) {
     extern void func_800CB8A0(Unkstruct_8011D030 *a0);
 
     Unkstruct_80126B58 *s;
-    s32 v;
+    Unkstruct_8001C9D0 *v;
 
     s = a0->unk34.pl;
     if (a0->unk2C.val.s & 0x8000) {
@@ -414,9 +414,9 @@ void func_800CBAD0(Unkstruct_8011D030 *a0) {
         a0->unk1C.s = 0;
         a0->unk2.u = 4;
     }
-    v = s->unk20.val;
-    a0->unk38.q[0] = *(Blk16_956C *)(v + 0x34);
-    a0->unk38.q[1] = *(Blk16_956C *)(v + 0x44);
+    v = (Unkstruct_8001C9D0 *)s->unk20.val;
+    a0->unk38.q[0] = *(Blk16_956C *)((u8 *)v + 0x34);
+    a0->unk38.q[1] = *(Blk16_956C *)((u8 *)v + 0x44);
     func_800CB8A0(a0);
     return;
 

@@ -3,7 +3,7 @@
 extern void func_8014964C(Unkstruct_80126B58 *param_1, s32 param_2);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 func_8012EF70(s32 a0, Vec3s *a1);
-void func_801495C4(s32 a0, HiLo32 *a1) {
+void func_801495C4(Unkstruct_80126B58 *a0, HiLo32 *a1) {
     s16 in[4];
     s16 result[4];
     s16 buf[4];
@@ -15,7 +15,7 @@ void func_801495C4(s32 a0, HiLo32 *a1) {
     in[1] = a1[1].i.hi.u;
     in[2] = a1[2].i.hi.u;
     pin = in;                  
-    mtx = *(s32 *)(a0 + 0x20);
+    mtx = a0->unk20.val;
     m1 = buf;
     ((void (*)(s32, void *, void *))guess_RotTransSVWithMatrix)(mtx + 0x34, pin, m1);
     m1 = 0;

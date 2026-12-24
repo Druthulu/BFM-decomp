@@ -412,8 +412,8 @@ extern s32 D_801BFA3C;
 
 extern void func_801299C8(int arg0, int arg1, u8 * arg2);
 extern void func_80015B6C(s32, s16, s32, s16, s32, s32, s32, s32, s32, s32);
-extern void GsSortBg(s32 *, void *, u16, s32 *);
-extern void GsSortFastBg(s32 *, void *, u16, s32 *);
+extern void GsSortBg(GsBG *, void *, u16);
+extern void GsSortFastBg(GsBG *, void *, u16);
 
 void func_8012956C(void) {
 
@@ -427,14 +427,14 @@ void func_8012956C(void) {
     extern u8 D_801C16A0;
     extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
-    s32 *sp10;
+    GsBG *sp10;
     u8 *afbase;
-    s32 *sp0;
+    GsMAP *sp0;
     Ent_956C *base;
     s32 i;
 
-    sp10 = (s32 *)0x1F800010;
-    sp0 = (s32 *)0x1F800000;
+    sp10 = (GsBG *)0x1F800010;
+    sp0 = (GsMAP *)0x1F800000;
     afbase = (u8 *)&guess_g_RenderWork;
     if (D_80114EE0 == 0) {
         return;
@@ -467,25 +467,25 @@ void func_8012956C(void) {
                           D_801BFA40[idx], D_801BFA41[idx], D_801BFA42[idx]);
             break;
         default:
-            base->f1C = base->f40 + base->f38;
-            base->f1E = base->f42 + base->f3A.u;
+            base->bg.scrollx = base->f40 + base->f38;
+            base->bg.scrolly = base->f42 + base->f3A.u;
             func_801299C8(D_801C16A0, (s16)(i + 3), base);
-            *(Blk16_956C *)sp0 = *(Blk16_956C *)base;
+            *sp0 = base->map;
             {
-                s32 *dst = sp10;
-                s32 *src = (s32 *)((u8 *)base + 0x10);
-                s32 *end = (s32 *)((u8 *)base + 0x30);
-                do {
-                    *(Blk16_956C *)dst = *(Blk16_956C *)src;
-                    src += 4;
-                    dst += 4;
-                } while (src != end);
-                *dst = *src;
-                sp10[5] = (s32)sp0;
+                *sp10 = base->bg;
+                sp10->map = sp0;
+
+
+
+
+
+
+
+
                 if (base->f36 == 0) {
-                    GsSortFastBg(sp10, &guess_g_OrderingTables[(((Unkstruct_8012956C *)afbase)->unkA3D2) * 0x14], base->f34, dst);
+                    GsSortFastBg(sp10, &guess_g_OrderingTables[(((Unkstruct_8012956C *)afbase)->unkA3D2) * 0x14], base->f34);
                 } else {
-                    GsSortBg(sp10, &guess_g_OrderingTables[(((Unkstruct_8012956C *)afbase)->unkA3D2) * 0x14], base->f34, dst);
+                    GsSortBg(sp10, &guess_g_OrderingTables[(((Unkstruct_8012956C *)afbase)->unkA3D2) * 0x14], base->f34);
                 }
             }
             break;

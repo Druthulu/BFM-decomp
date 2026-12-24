@@ -1,6 +1,6 @@
 /* func_8013AD38 — shared body (overlay slot 0x80128158, h_exact 06daa24e). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8013AD38(void *flag, s32 a1, void *out2, s8 *out3)
+void func_8013AD38(DVECTOR *flag, s32 a1, DVECTOR *out2, s8 *out3)
 {
     extern s16 D_800D466C[];
     extern u8 D_8017F1D0[];
@@ -23,10 +23,10 @@ void func_8013AD38(void *flag, s32 a1, void *out2, s8 *out3)
         gte_stlvnl(res);
         ((DVECTOR *)out2)[i].vx = res[0];
         ((DVECTOR *)out2)[i].vy = res[1];
-        if (((s16 *)flag)[0] < 0) out3[2 * i]     = -tbl[2 * i];     else out3[2 * i]     = tbl[2 * i];
-        if (((s16 *)flag)[1] < 0) out3[2 * i + 1] = -tbl[2 * i + 1]; else out3[2 * i + 1] = tbl[2 * i + 1];
+        if (flag->vx < 0) out3[2 * i]     = -tbl[2 * i];     else out3[2 * i]     = tbl[2 * i];
+        if (flag->vy < 0) out3[2 * i + 1] = -tbl[2 * i + 1]; else out3[2 * i + 1] = tbl[2 * i + 1];
     }
     ((DVECTOR *)out2)[i] = ((DVECTOR *)out2)[0];
-    if (((s16 *)flag)[0] < 0) out3[2 * i]     = -tbl[0]; else out3[2 * i]     = tbl[0];
-    if (((s16 *)flag)[1] < 0) out3[2 * i + 1] = -tbl[1]; else out3[2 * i + 1] = tbl[1];
+    if (flag->vx < 0) out3[2 * i]     = -tbl[0]; else out3[2 * i]     = tbl[0];
+    if (flag->vy < 0) out3[2 * i + 1] = -tbl[1]; else out3[2 * i + 1] = tbl[1];
 }

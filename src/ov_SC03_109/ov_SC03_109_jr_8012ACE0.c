@@ -124,7 +124,7 @@ extern s32 func_80018450(RenderHead *a0, s32 a1);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
 extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
-extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, s32 a2);
+extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
 extern M2C_UNK D_80197EA4;
 extern void func_80128FAC(u16 *arg0);
 extern s16 D_8011DB2C;
@@ -948,7 +948,7 @@ extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
 extern void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 extern unsigned char D_8017E6BC[];
 
 void func_8012F828(int param_1)
@@ -965,7 +965,7 @@ void func_8012F828(int param_1)
 
 
 extern void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 extern u8 D_8017E6C8[];
 
 void func_8012F8C8(u8* arg0) {
@@ -1426,7 +1426,7 @@ extern s32 func_8012CBA4(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBF4(s32 a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80131C78(Unkstruct_801202A0 *a0);
-extern s32 guess_CallActorEventHandler(int);
+extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 
 extern s32 D_80199028;
 extern s32 D_8019902C;
@@ -2126,7 +2126,7 @@ void func_8013221C(int param_1)
 extern s32 D_80199070;
 extern s32 D_80199074[];
 extern int D_80199078;
-extern void guess_RelocateHeaderOffsets(s32 a0);
+extern void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 
 void func_801336E8(void *a0, int a1, int a2) {
     if (a0 != 0) {
@@ -2142,7 +2142,7 @@ void func_801336E8(void *a0, int a1, int a2) {
 
 extern s32 D_80199074[];
 extern s32 D_80199070;
-extern void guess_RelocateHeaderOffsets(s32);
+extern void guess_RelocateHeaderOffsets(Map_80133AB0 *);
 
 void func_8013373C(s16 arg0) {
     s32 temp = D_80199074[arg0];

@@ -7,54 +7,54 @@ void func_80162B1C(void) {
     s32 s3 = D_80126D40[0];
     s32 s2 = 0;
     s32 s1 = 0;
-    s32 s0;
+    Ent_80164930_80164930 *s0;
     s32 a0;
     MATRIX *p;
     s32 fp;
-    void (*f)(s32);
+    void (*f)(void *);
     do {
-        s0 = s1 + (s32)&D_8011F9D0;
-        *(s16 *)(s0 + 0x44) = *(u16 *)(s0 + 0x6);
-        *(s16 *)(s0 + 0x46) = *(u16 *)(s0 + 0xA);
-        *(s16 *)(s0 + 0x48) = *(u16 *)(s0 + 0xE);
-        if (*(u16 *)(s0 + 0x0) != 0) {
-            fp = *(s32 *)((*(u16 *)(s0 + 0x0) << 2) + s3 - 4);
+        s0 = (Ent_80164930_80164930 *)(s1 + (s32)&D_8011F9D0);
+        s0->unk44.h.unk44 = s0->unk4.i.hi.u;
+        s0->unk44.h.unk46 = s0->unk8.i.hi.u;
+        s0->unk44.h.unk48 = s0->unkC.i.hi.u;
+        if (s0->f0 != 0) {
+            fp = *(s32 *)((s0->f0 << 2) + s3 - 4);
             if (fp != 0) {
-                f = (void (*)(s32))fp;
+                f = (void (*)(void *))fp;
                 f(s0);
             } else {
-                ((void (*)(s32))func_80162CC4)(s0);
+                ((void (*)(void *))func_80162CC4)(s0);
             }
-            a0 = *(s32 *)(s0 + 0x20);
+            a0 = s0->unk20.val;
             if (a0 != 0) {
                 if (*(u16 *)a0 == 1) {
-                    s32 b0 = *(u16 *)(s0 + 0x6);
+                    s32 b0 = s0->unk4.i.hi.u;
                     *(s16 *)(a0 + 0x8) = b0;
                     *(s32 *)(a0 + 0x48) = (s16)b0;
-                    b0 = *(u16 *)(s0 + 0xA);
+                    b0 = s0->unk8.i.hi.u;
                     *(s16 *)(a0 + 0xA) = b0;
                     *(s32 *)(a0 + 0x4C) = (s16)b0;
                     {
                         s32 m = *(u16 *)(a0 + 0x2C) | 1;
-                        s32 c0 = *(u16 *)(s0 + 0xE);
+                        s32 c0 = s0->unkC.i.hi.u;
                         *(s16 *)(a0 + 0xC) = c0;
                         *(s16 *)(a0 + 0x2C) = m;
                         *(s32 *)(a0 + 0x50) = (s16)c0;
                     }
                 } else if ((p = (MATRIX *)(*(s32 *)(a0 + 0x34))) != 0) {
-                    s32 b0 = *(u16 *)(s0 + 0x6);
+                    s32 b0 = s0->unk4.i.hi.u;
                     *(s16 *)(a0 + 0x8) = b0;
                     *(s32 *)((u8 *)p + 0x14) = (s16)b0;
-                    b0 = *(u16 *)(s0 + 0xA);
+                    b0 = s0->unk8.i.hi.u;
                     *(s16 *)(a0 + 0xA) = b0;
                     *(s32 *)(*(s32 *)(a0 + 0x34) + 0x18) = (s16)b0;
-                    b0 = *(u16 *)(s0 + 0xE);
+                    b0 = s0->unkC.i.hi.u;
                     *(s16 *)(a0 + 0xC) = b0;
                     *(s32 *)(*(s32 *)(a0 + 0x34) + 0x1C) = (s16)b0;
                 } else {
-                    *(s16 *)(a0 + 0x8) = *(u16 *)(s0 + 0x6);
-                    *(s16 *)(a0 + 0xA) = *(u16 *)(s0 + 0xA);
-                    *(s16 *)(a0 + 0xC) = *(u16 *)(s0 + 0xE);
+                    *(s16 *)(a0 + 0x8) = s0->unk4.i.hi.u;
+                    *(s16 *)(a0 + 0xA) = s0->unk8.i.hi.u;
+                    *(s16 *)(a0 + 0xC) = s0->unkC.i.hi.u;
                 }
             }
         }

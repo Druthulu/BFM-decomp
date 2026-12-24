@@ -94,7 +94,7 @@ extern void *func_801457A4(s32 a0);
 extern void func_80019018(void);
 extern void func_80018E78(void);
 extern void func_8002AB64(void);
-extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
+extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern void func_8012A1BC(void);
 extern void func_8002850C(s32 a0, s32 a1, s32 a2);
 extern void guess_SetFlatLightOrDefault(s32 a0, void *a1);

@@ -84,7 +84,7 @@ extern s32 func_80060D9C(s32 port, char *name, void *a2, void *a3, s32 a4, s32 a
 extern u16 func_8002B064(u8 *a0);
 extern u16 func_8002B08C(s32 a0);
 extern u32 func_8002C320(void);
-extern s32 func_8002C3B0(s32 count, u8 *arr);
+extern s32 func_8002C3B0(s32 count, DIRENTRY *arr);
 
 extern void PushMatrix(void);
 extern void PopMatrix(void);
