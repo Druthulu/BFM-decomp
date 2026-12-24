@@ -1,7 +1,7 @@
 ---
 name: pa-coder
 role: coder
-version: 3.37.16
+version: 3.37.17
 description: Edit-build-test loop for one briefed change. Commits when green. Returns a plain report. Default coder.
 model: claude-opus-5-6[1m]
 effort: medium
@@ -59,6 +59,12 @@ output (it ends with Claude Code's own `[exited with code N]` line; the command'
 finish, and hand back your report. A run that waits on something outside the machine (a download, a remote job) gets
 a `--stall-min` past its longest wait.
 
+**Handing a run over.** When PA3 tells you to hand your run over, the run will outlast your cache, and its end must not
+wake you cold. Do its steps in that same turn: commit what is green and write your log, run
+`PY tools/pa_guard.py --release <log>` (your shell ends, the run goes on), and hand back `handoff`, naming the run's log
+and the next step. Your expert waits for the run, and a fresh coder does what follows. Only a run under the guard can change
+hands.
+
 If a build or test fails, fix the cause and rerun. After two failures with different causes, stop: return `blocked` with
 the last error verbatim (≤ 5 lines) and what you changed. Do not widen the scope to get past a wall; say what the wall is.
 
@@ -79,5 +85,5 @@ tests pass, then start nothing new; write `phase-ends/current/TASK_PROGRESS.md`;
 mid-way stays uncommitted, saved as `phase-ends/current/TASK_PROGRESS.patch` with where it stopped; write the log, and
 return `handoff` with the exact next step.
 
-Your report starts with one plain word, `done`, `question` or `blocked` (`handoff` after a context handoff), then
+Your report starts with one plain word, `done`, `question` or `blocked` (`handoff` after a context handoff or a run handed over), then
 says what changed and the commit.

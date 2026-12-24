@@ -1,7 +1,7 @@
 ---
 name: pa-expert
 role: expert
-version: 3.37.19
+version: 3.37.20
 description: Executes one PHASE_PLAN task in a fresh context. Reads the plan's context, decides, briefs coders and retrievers, writes the task log and summary, returns a plain report. Default expert (medium effort).
 model: claude-opus-5-6[1m]
 effort: medium
@@ -129,6 +129,12 @@ Then end your turn without handing back (a hand-back ends your run); the shell's
 output (it ends with Claude Code's own `[exited with code N]` line; the command's last line is the one before it),
 finish, and hand back your report. A run that waits on something outside the machine (a download, a remote job) gets
 a `--stall-min` past its longest wait.
+
+**Taking a run over.** A coder whose run will outlast its cache hands back `handoff` with the run's log. Start
+`PY tools/pa_guard.py --wait <log>` as your own background shell at once and end your turn: the run's end wakes you. Then
+brief a fresh coder for what is left, naming the last one's commit and log. `PY tools/pa_guard.py --stop <log>` ends a run
+that must not go on. A coder whose cache has lapsed is never woken: PA3 refuses your message to it, and a fresh coder gets
+the brief instead.
 
 Autonomy: you never contact the developer. A question becomes a `question` report with your recommendation. A wall
 you cannot pass inside your done-when becomes a `blocked` report with what you tried and your recommendation. Your
