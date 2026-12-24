@@ -1184,3 +1184,5 @@ C0731 | Private-tree engine comparison: empty submodules make two failing legs c
 C0732 | Batch-and-bisect stacks: put failing units in the proof sample, test the real landing step | restruct,rung-T,stack,bisect,proof,selftest,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c67-c69
 C0733 | Comparing engine runs of unequal reach: count dropped rows, check edits are contained, name each callee | restruct,rung-T,compare,proof,control,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c70
 C0734 | Per-overlay names (GDX): type all copies by script, one fleet judge; memcpy alignment; unused DECL-EMPTY rows | typing,rung-T,gdx,per-overlay,script,memcpy,alignment,lying,kept,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c68
+C0735 | Mass typing: plan every body at once, respell declarations afterwards; inferred types need a hard fact | typing,rung-T,script,infer,deadlock,declarations,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c71
+C0736 | Never run a census beside an engine write (low-memory stop) | memory,restruct,census,harness,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c71
