@@ -1188,3 +1188,4 @@ C0735 | Mass typing: plan every body at once, respell declarations afterwards; i
 C0736 | Never run a census beside an engine write (low-memory stop) | memory,restruct,census,harness,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c71
 C0737 | Auditing inferred struct types: six ways they go wrong and the test for each | typing,infer,audit,struct,void-pointer,dispatch,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.j43
 C0738 | Correcting types after a scripted landing: replay with a corrected key list; per-site second attempt | typing,script,correction,kept,ratchet,infer,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c72
+C0739 | When type inference runs dry: sort by cause; a refused key is no wall until tried alone | typing,infer,wall,kept,blame,cites,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c73
