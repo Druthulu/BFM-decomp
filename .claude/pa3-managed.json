@@ -11,8 +11,8 @@
       "user": null
     },
     ".claude/agents/pa-claude.md": {
-      "base": "3.37.32",
-      "sha": "534d8fed95a01674f7e3e03054136146e36ac7be29e5c6bd3e5d1e35f9d519e3",
+      "base": "3.37.33",
+      "sha": "9af7e1703b18a9b6840ef717342e3acd8bc6efedb054ef7a5151a60e5c2e3d5d",
       "user": null
     },
     ".claude/agents/pa-coder.md": {
@@ -55,6 +55,11 @@
       "sha": "8d365bb2312fc5ba88d36fbb538df587ee26caf4029d2072a5e3639ba1b787eb",
       "user": null
     },
+    ".claude/commands/ladder.md": {
+      "base": null,
+      "sha": "d2b5598bbe97a391ab2f780f6ae26893525fa0b27041bd0b1e0ad160f6cc6262",
+      "user": null
+    },
     ".claude/commands/pa-bugreport.md": {
       "base": null,
       "sha": "77eb82c1a0b5d348ccbed1061921714fbe014667235837de1f94df3659455371",
@@ -67,7 +72,7 @@
     },
     ".claude/skills/pa-planning/SKILL.md": {
       "base": null,
-      "sha": "93c622543b668fa84a996db0a78745e2b783585bfcefad72ffb739a3b8da40d2",
+      "sha": "780d04aff67ab229ce132dafbd0049e77adc129f2d1ec7cc3d3cdd5bf818ff1f",
       "user": null
     },
     ".claude/skills/project-architect/SKILL.md": {
@@ -352,9 +357,9 @@
     }
   },
   "format": 1,
-  "git": "d6d3ac37",
-  "installed": "2026-12-24T07:11:59Z",
+  "git": "78c1a389",
+  "installed": "2026-12-24T20:50:10Z",
   "package": null,
-  "phase": "3.37.4",
-  "upstream_version": "3.37.4"
+  "phase": "3.37.5",
+  "upstream_version": "3.37.5"
 }
