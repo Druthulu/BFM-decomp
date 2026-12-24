@@ -10,7 +10,7 @@ extern u8 D_80078EC1;
 void func_80152714(Unkstruct_80126B58 *a0) {
     s32 sp[8];
     guess_StartPadVibration((void *)D_80062BF4);
-    func_80151204(a0, a0->unkF2);
+    func_80151204(a0, a0->unkF2.s);
     if (D_80078EC1 != 2) {
         a0->unk1AC.s = 0x3C0000;
         a0->unk44.s = a0->unk44.s | 0x100;

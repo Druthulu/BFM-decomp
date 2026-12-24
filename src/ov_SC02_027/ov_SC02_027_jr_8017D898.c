@@ -3915,9 +3915,9 @@ void func_801805EC(s32 a0)
     obj = ((Unkstruct_8011DB30 *)a0)->unk20.val;
     cam = guess_g_PlayerModelPtr;
     CAST_WIDTH(u16, obj, 0x14) = CAST_WIDTH(u16, obj, 0x14) +
-        (((Unkstruct_8011DB30 *)a0)->unk2A - *(u16 *)((u8 *)cam + 0x12));
+        (((Unkstruct_8011DB30 *)a0)->unk2A.u - *(u16 *)((u8 *)cam + 0x12));
     cam = 0;
-    ((Unkstruct_8011DB30 *)a0)->unk2A = *(u16 *)((u8 *)guess_g_PlayerModelPtr + 0x12);
+    ((Unkstruct_8011DB30 *)a0)->unk2A.u = *(u16 *)((u8 *)guess_g_PlayerModelPtr + 0x12);
     if (CAST_WIDTH(s32, a0, 0x2C) == 0) {
         if (--((Unkstruct_8011DB30 *)a0)->unk1C.s != 0) {
             return;

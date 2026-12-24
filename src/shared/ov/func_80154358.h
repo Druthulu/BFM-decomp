@@ -16,8 +16,8 @@ s32 func_80154358(Unkstruct_80126B58 *arg0)
     s32 ret;
     RenderHead *v1;
     temp_s5 = arg0->unkBC;
-    temp_s6 = *(u8 *)((u8 *)arg0 + 0xBD);
-    temp_s7 = *(u8 *)((u8 *)arg0 + 0xDC);
+    temp_s6 = arg0->unkBD.u;
+    temp_s7 = arg0->unkDC.u;
     sp10 = 0;
     sp14 = 0;
     sp18 = 1;
@@ -31,8 +31,8 @@ s32 func_80154358(Unkstruct_80126B58 *arg0)
     arg0->unkB8.u = temp_s3;
     arg0->unkBA = temp_s1;
     arg0->unkBC = temp_s5;
-    arg0->unkBD = temp_s6;
-    arg0->unkDC = temp_s7;
+    arg0->unkBD.s = temp_s6;
+    arg0->unkDC.s = temp_s7;
     ret = v1->unk20.s;
     v1->unk20.s = temp_s4;
     return ret;

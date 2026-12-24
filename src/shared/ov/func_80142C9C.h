@@ -4,16 +4,16 @@ extern s32 func_8012CBF4(s32 a0);
 void func_80142C9C(Unkstruct_801202A0 *arg0)
 {
     u32 uVar1;
-    if (*(s16 *)((u8 *)arg0 + 0x102) < 2) {
+    if (arg0->extD.kMAIN_012_80142C9C.unk102 < 2) {
         uVar1 = ((s32 (*)(void))func_8012CBF4)();
         if (0x180000 < arg0->unk14.val) {
             arg0->unk14.val = 0x180000;
         }
         if (((uVar1 & 0x6000) != 0) || (0x100 < arg0->unk8.i.hi.s)) {
-            if (*(s16 *)((u8 *)arg0 + 0x102) == 0) {
+            if (arg0->extD.kMAIN_012_80142C9C.unk102 == 0) {
                 arg0->unk14.val = 0xFFF80000;
             }
-            *(s16 *)((u8 *)arg0 + 0x102) = *(s16 *)((u8 *)arg0 + 0x102) + 1;
+            arg0->extD.kMAIN_012_80142C9C.unk102 = arg0->extD.kMAIN_012_80142C9C.unk102 + 1;
         }
     }
 }

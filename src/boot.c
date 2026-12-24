@@ -275,7 +275,7 @@ extern void func_80042610(void (*)(void));
  */
 void main(void) {
     register u8 *q = &D_800BA118;
-    register Unkstruct_8012956C *p = (Unkstruct_8012956C *)guess_g_RenderWork;
+    register Unkstruct_8012956C *p = guess_g_RenderWork;
     s32 pad[6];
 
     func_80043060(0);

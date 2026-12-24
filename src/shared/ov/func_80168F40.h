@@ -18,7 +18,7 @@ void func_80168F40(Unkstruct_8011D030 *arg0) {
     a.unk10.v0.unk10.v1.unk1 = 0;
     a.unk14.v0.unk14.v1.unk2 = 0x80;
     a.unk14.v0.unk14.v1.unk1 = 0x80;
-    b = *(Bv *)&D_800AE620;
+    b = D_800AE620;
     a.attr.s = 0x50000000;
     func_80016A5C(&a, &b);
 }

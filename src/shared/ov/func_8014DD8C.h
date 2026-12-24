@@ -15,8 +15,8 @@ s32 func_8014DD8C(Unkstruct_80126B58 *arg0, Vec3s *arg1, Vec3s *arg2) {
     s8 *var_s2;
     s8 *var_s3;
     __asm__ __volatile__("" :: "r"(((void *)arg0)));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B headers1) wall:greg-priority
-    temp_v0 = M2C_FIELD(arg2, u16 *, 0) - M2C_FIELD(arg1, u16 *, 0);
-    temp_v1 = M2C_FIELD(arg2, u16 *, 4) - M2C_FIELD(arg1, u16 *, 4);
+    temp_v0 = (u16)arg2->x - (u16)arg1->x;
+    temp_v1 = (u16)arg2->z - (u16)arg1->z;
     if (((temp_v0 | temp_v1) << 0x10) != 0) {
         var_s3 = (s8 *) guess_g_ObjectTable;
         if (var_s3 < var_s3 + 0x6480) {
@@ -31,9 +31,9 @@ loop_3:
                     temp_s0_2 = (s16) ratan2(temp_v1, temp_v0);
                     if ((s16) func_80012A60(temp_s0_2, (s16) ratan2(temp_s0, temp_s1)) < 0x400) {
                         M2C_FIELD(((void *)arg0), s8 **, 0x170) = var_s3;
-                        arg0->unk4.i.hi.u = (u16) M2C_FIELD(arg2, u16 *, 0);
-                        arg0->unk8.i.hi.s = (s16) (M2C_FIELD(arg2, u16 *, 2) + 0x10);
-                        arg0->unkC.i.hi.u = (u16) M2C_FIELD(arg2, u16 *, 4);
+                        arg0->unk4.i.hi.u = (u16) (u16)arg2->x;
+                        arg0->unk8.i.hi.s = (s16) ((u16)arg2->y + 0x10);
+                        arg0->unkC.i.hi.u = (u16) (u16)arg2->z;
                         return 1;
                     }
                 }

@@ -12,8 +12,8 @@ void func_801392FC(struct S8013A0A4 *arg0, s32 arg1, u8 *arg2)
     s32 a1c;
     buf.unk0 = 0;
     buf.unkC = GetTPage(0, 1,
-        *(s16 *)((u8 *)arg0 + 0x38) & 0xFFC0,
-        *(s16 *)((u8 *)arg0 + 0x3A) & 0xFF00);
+        arg0->unk38.s & 0xFFC0,
+        arg0->unk3A.s & 0xFF00);
     buf.unk10 = arg0->unk3C;
     buf.unk12 = arg0->unk3E;
     buf.unk16 = 0x80;
@@ -21,13 +21,13 @@ void func_801392FC(struct S8013A0A4 *arg0, s32 arg1, u8 *arg2)
     buf.unk14 = 0x80;
     i = 0;
     cnt = *(volatile u16 *)((u8 *)arg0 + 0x2E);
-    if (arg0->field_2E > 0) {
+    if (arg0->field_2E.s > 0) {
         s32 c12 = 0xC;
         s32 c12ma = 0xC - arg1;
         acc = 0;
         do {
             rem = (arg0->field_16 + i) % ((s16)cnt + 1);
-            buf.unk4 = arg0->unk30;
+            buf.unk4 = arg0->unk30.u;
             if (i != 0) {
                 buf.unk6 = (arg0->unk32 + acc - arg1) + i * 2;
             } else {
@@ -40,10 +40,10 @@ void func_801392FC(struct S8013A0A4 *arg0, s32 arg1, u8 *arg2)
             }
             buf.unkE = 0;
             if (i != 0) {
-                s32 t = rem * 12 + *(u8 *)((u8 *)arg0 + 0x3A);
+                s32 t = rem * 12 + arg0->unk3A.b;
                 buf.unkF = t;
             } else {
-                s32 t = rem * 12 + *(u8 *)((u8 *)arg0 + 0x3A) + arg1;
+                s32 t = rem * 12 + arg0->unk3A.b + arg1;
                 buf.unkF = t;
             }
             buf.unk8 = arg0->unk34.u;
@@ -51,17 +51,17 @@ void func_801392FC(struct S8013A0A4 *arg0, s32 arg1, u8 *arg2)
             acc += 0xC;
             i++;
             cnt = *(volatile u16 *)((u8 *)arg0 + 0x2E);
-        } while (i < arg0->field_2E);
+        } while (i < arg0->field_2E.s);
     }
     if (arg1 != 0) {
         s16 w;
-        rem = (arg0->field_16 + i) % (arg0->field_2E + 1);
-        buf.unk4 = arg0->unk30;
+        rem = (arg0->field_16 + i) % (arg0->field_2E.s + 1);
+        buf.unk4 = arg0->unk30.u;
         buf.unk6 = (arg0->unk32 + i * 12) - arg1 + i * 2;
         buf.unkA = arg1 - 2;
         buf.unkE = 0;
         {
-            s32 t = rem * 12 + *(u8 *)((u8 *)arg0 + 0x3A);
+            s32 t = rem * 12 + arg0->unk3A.b;
             buf.unkF = t;
         }
         w = arg0->unk34.s;
@@ -70,10 +70,10 @@ void func_801392FC(struct S8013A0A4 *arg0, s32 arg1, u8 *arg2)
             func_80052460((s32)&buf, (s32)arg2, arg0->unk1A);
             {
                 s32 t2;
-                buf.unk4 = arg0->unk30 + (u16)buf.unk8;
+                buf.unk4 = arg0->unk30.u + (u16)buf.unk8;
                 buf.unk8 = 0x20;
                 buf.unkE = rem << 5;
-                t2 = (arg0->field_2E + 1) * 12 + *(u8 *)((u8 *)arg0 + 0x3A);
+                t2 = (arg0->field_2E.s + 1) * 12 + arg0->unk3A.b;
                 buf.unkF = t2;
             }
             a1c = (s32)arg2;

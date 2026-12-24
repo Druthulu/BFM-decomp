@@ -31,7 +31,7 @@ void func_8014B190(Unkstruct_80126B58 *s0) {
         (D_80078EC1 == 0x1)) {
         s0->unk44.s |= 0x200;
     }
-    if (*(s16 *)((s32)s1 + 0x22) & 0x8000) {
+    if (s1->unk20.i.hi & 0x8000) {
         s0->unk68 = 0x555;
         s0->unk6A = 0x555;
         s0->unk6C = 0x555;

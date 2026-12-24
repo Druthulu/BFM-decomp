@@ -5,11 +5,11 @@ extern void func_801392C8(struct S8013A0A4 *a0);
 s32 func_80139220(struct S8013A0A4 *a0) {
     s32 v1;
     a0->unk14.s = 0;
-    a0->unk12.s = (a0->unk12.u + 1) % (a0->field_2E + 1);
+    a0->unk12.s = (a0->unk12.u + 1) % (a0->field_2E.s + 1);
     func_80139DC8();
     v1 = a0->unk12.u - a0->field_16;
     if (v1 != -1) {
-        if (v1 < a0->field_2E) {
+        if (v1 < a0->field_2E.s) {
             return 0;
         }
     }

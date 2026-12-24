@@ -12,8 +12,8 @@ void func_801495C4(s32 a0, HiLo32 *a1) {
     s16 *m2;
     s32 mtx;
     in[0] = a1->i.hi.u;
-    in[1] = *(u16 *)((u8 *)a1 + 0x6);
-    in[2] = *(u16 *)((u8 *)a1 + 0xA);
+    in[1] = a1[1].i.hi.u;
+    in[2] = a1[2].i.hi.u;
     pin = in;                  
     mtx = *(s32 *)(a0 + 0x20);
     m1 = buf;
@@ -22,6 +22,6 @@ void func_801495C4(s32 a0, HiLo32 *a1) {
     m2 = buf;                  
     ((void (*)(void *, void *))func_8012EF70)(m2, result);
     a1->i.hi.s = result[0];
-    *(s16 *)((u8 *)a1 + 0x6) = result[1];
-    *(s16 *)((u8 *)a1 + 0xA) = result[2];
+    a1[1].i.hi.s = result[1];
+    a1[2].i.hi.s = result[2];
 }

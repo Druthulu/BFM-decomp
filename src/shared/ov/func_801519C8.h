@@ -16,19 +16,19 @@ void func_801519C8(Unkstruct_80126B58 *arg0) {
     s16 r;
     u8 v1;
     u8 de;
-    s32 v0w;
+    RenderHead *v0w;
     guess_StartPadVibration(&D_80062BF4);
     v1 = arg0->unkDD;
     if (v1 != 1 && v1 == 0x11) {
-        s16 v0 = arg0->unkF2;
+        s16 v0 = arg0->unkF2.s;
         if (v0 != 0) {
             guess_SpawnSmallObjectType1DAbove((void *)arg0, 5, (s32)v0 & 0x7FFF);
         }
     } else {
-        func_80151204(arg0, arg0->unkF2);
+        func_80151204(arg0, arg0->unkF2.s);
     }
-    v0w = arg0->unk20.val;
-    r = (s16)func_80012A60(*(s16 *)(v0w + 0x12), arg0->unkF4);
+    v0w = arg0->unk20.h;
+    r = (s16)func_80012A60(v0w->unk10.w.unk12.s, arg0->unkF4.s);
     if (r >= 0x401) {
         guess_SetAnimScript((s32 *)arg0, (s32)&D_800D5880);
     } else {

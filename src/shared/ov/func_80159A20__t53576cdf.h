@@ -22,8 +22,8 @@ void func_80159A20(Unkstruct_80126B58 *param_1)
     default:
         return;
     case 0x19:
-        if (*(unsigned char *)((u8 *)param_1 + 0xdd) != 1) {
-            if (*(unsigned char *)((u8 *)param_1 + 0xdd) == 4) {
+        if (param_1->unkDD != 1) {
+            if (param_1->unkDD == 4) {
                 goto mask;
             }
             return;

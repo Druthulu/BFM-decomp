@@ -36,7 +36,7 @@ void func_80143EBC(Unkstruct_801202A0 *a0) {
         s0->unk10.i.lo = 0x400;
         s0->unk10.i.hi.s = 0;
     } else {
-        CAST_ALIAS(s16, (u8 *)s0, 0x10) = ratan2(guess_g_BoxHitNormalZ, guess_g_BoxHitNormalY) + 0x400;
+        s0->unk10.i.lo = ratan2(guess_g_BoxHitNormalZ, guess_g_BoxHitNormalY) + 0x400;
         s0->unk10.i.hi.s = ratan2(guess_g_BoxHitNormalX.vx, guess_g_BoxHitNormalY);
     }
     v0 = s1->unk20.val;

@@ -4086,27 +4086,27 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         break;
     case 0x27:
         g->vx = 2;
-        *(s16 *)((u8 *)g + 0x8) = arg1->a.uh[0];
+        g[1].vx = arg1->a.uh[0];
         (*(s16*)D_80185C7C) = 3;
         g->vy = arg1->a.uh[1];
         break;
     case 0x4F:
-        *(s16 *)((u8 *)g + 0xa) = 1;
+        g[1].vy = 1;
         g->vx = 3;
-        *(s16 *)((u8 *)g + 0xc) = arg1->a.uh[0];
+        g[1].vz = arg1->a.uh[0];
         (*(s16*)D_80185C7C) = 3;
-        *(s16 *)((u8 *)g + 0xe) = arg0->unk8.i.hi.u;
-        *(s16 *)((u8 *)g + 0x10) = arg1->a.uh[1];
+        g[1].pad = arg0->unk8.i.hi.u;
+        g[2].vx = arg1->a.uh[1];
         g->vy = 0x10;
         g->pad = 4;
         /* fallthrough */
     case 0x28:
-        *(s16 *)((u8 *)g + 0xa) = 0;
+        g[1].vy = 0;
         g->vx = 3;
-        *(s16 *)((u8 *)g + 0xc) = arg1->a.uh[0];
+        g[1].vz = arg1->a.uh[0];
         (*(s16*)D_80185C7C) = 3;
-        *(s16 *)((u8 *)g + 0xe) = arg0->unk8.i.hi.u;
-        *(s16 *)((u8 *)g + 0x10) = arg1->a.uh[1];
+        g[1].pad = arg0->unk8.i.hi.u;
+        g[2].vx = arg1->a.uh[1];
         g->vy = 0x10;
         g->pad = 4;
         break;
@@ -4115,7 +4115,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         v20.vy = arg0->unk8.i.hi.u;
         v20.vz = arg1->a.uh[1];
         ((void (*)(void *, void *, void *))guess_RotTransSVWithObjMatrix)(arg0, &v20, &v28);
-        *(s16 *)((u8 *)g + 0xa) = 0;
+        g[1].vy = 0;
         g->vx = 3;
         *(SV3_80178D40 *)((u8 *)g + 0xc) = v28;
         g->vy = 0x10;
@@ -4127,7 +4127,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         v30.vy = arg0->unk8.i.hi.u;
         v30.vz = arg1->a.uh[1];
         ((void (*)(void *, void *, void *))guess_RotTransSVWithObjMatrix)(arg0, &v30, &v38);
-        *(s16 *)((u8 *)g + 0xa) = 1;
+        g[1].vy = 1;
         g->vx = 3;
         *(SV3_80178D40 *)((u8 *)g + 0xc) = v38;
         g->vy = 0x10;
@@ -4980,12 +4980,12 @@ void func_8017B0E4(Unkstruct_80126948 *param_1, int param_2)
     extern s16 D_801853BE;
     extern s16 D_801853C0;
 
-    CAST_ALIAS(s32, ((s32)param_1), 0x48) = (s16)guess_EaseToward((s32)*(s16 *)(((s32)param_1) + 0x48), (s32)D_801853C4, (s32)((s16)param_2));
-    CAST_ALIAS(s32, ((s32)param_1), 0x4C) = (s16)guess_EaseToward((s32)*(s16 *)(((s32)param_1) + 0x4C), (s32)D_801853C6, (s32)((s16)param_2));
+    CAST_ALIAS(s32, ((s32)param_1), 0x48) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[2][0], (s32)D_801853C4, (s32)((s16)param_2));
+    CAST_ALIAS(s32, ((s32)param_1), 0x4C) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[2][2], (s32)D_801853C6, (s32)((s16)param_2));
     CAST_ALIAS(s32, ((s32)param_1), 0x50) = (s16)guess_EaseToward((s32)*(s16 *)(((s32)param_1) + 0x50), (s32)D_801853C8, (s32)((s16)param_2));
-    CAST_ALIAS(s32, ((s32)param_1), 0x3C) = (s16)guess_EaseToward((s32)*(s16 *)(((s32)param_1) + 0x3C), (s32)D_801853BC, (s32)((s16)param_2));
-    CAST_ALIAS(s32, ((s32)param_1), 0x40) = (s16)guess_EaseToward((s32)*(s16 *)(((s32)param_1) + 0x40), (s32)D_801853BE, (s32)((s16)param_2));
-    param_1->unk3C.w.unk44 = (s16)guess_EaseToward((s32)*(s16 *)(((s32)param_1) + 0x44), (s32)D_801853C0, (s32)((s16)param_2));
+    CAST_ALIAS(s32, ((s32)param_1), 0x3C) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[0][0], (s32)D_801853BC, (s32)((s16)param_2));
+    CAST_ALIAS(s32, ((s32)param_1), 0x40) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[0][2], (s32)D_801853BE, (s32)((s16)param_2));
+    param_1->unk3C.w.unk44 = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[1][1], (s32)D_801853C0, (s32)((s16)param_2));
 }
 
 
@@ -5049,8 +5049,8 @@ void func_8017B238(s32 param_1, s32 param_2)
     {
         SVECTOR *p794 = (SVECTOR *)(&D_801853C4);
         SVECTOR *p78C = (SVECTOR *)(&D_801853BC);
-        *(SVECTOR *)p794 = *(SVECTOR *)&buf[0];
-        *(SVECTOR *)p78C = *(SVECTOR *)&buf[8];
+        *p794 = *(SVECTOR *)&buf[0];
+        *p78C = *(SVECTOR *)&buf[8];
         guess_SetMainCameraHandler((s32)func_8017BE60, 0);
         D_8012694C = 0;
         D_80185C08 = 1;

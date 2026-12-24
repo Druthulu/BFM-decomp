@@ -18,8 +18,8 @@ void func_80130650(Unkstruct_801202A0 *a0) {
             return;
         }
         if (a0->unkC4 & 0x4) {
-            s32 v1 = a0->unk20.val;
-            *(s16 *)(v1 + 0x10) = *(u16 *)(v1 + 0x10) - 0x100;
+            RenderHead *v1 = a0->unk20.h;
+            v1->unk10.w.unk10.s = v1->unk10.w.unk10.u - 0x100;
         }
         s1 = ((s32 (*)(void *))func_8012CBF4)(a0);
         if (guess_HandleActorEventDefault(a0, s1) == 1) {

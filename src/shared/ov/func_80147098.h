@@ -4,5 +4,5 @@
  * Confidence medium, xref chain: +0x220 = 0; func_801470C0 sets model +0x4 bit 31 (not drawn) while +0x220|+0x221|+0x222 != 0, else clears it; func_801470A0 sets the byte
  * Names ledger: config/names.tsv guess_ClearHideRequest220 */
 void guess_ClearHideRequest220(Unkstruct_80126B58 *a0) {
-    *(s8*)((s32)a0 + 0x220) = 0;
+    a0->unk220.s = 0;
 }

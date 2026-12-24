@@ -96,16 +96,16 @@ s16 func_80185E80(s32 arg0) {
         }
         break;
     }
-    i = ((Unkstruct_80126B58 *)arg0)->unk102 + 1;
-    ((Unkstruct_80126B58 *)arg0)->unk102 = i;
+    i = ((Unkstruct_80126B58 *)arg0)->unk102.u + 1;
+    ((Unkstruct_80126B58 *)arg0)->unk102.u = i;
     nxt = ((s16 *)p)[i * 2];
     if (nxt == -1) {
         val = D_801E4BBC;
-        ((Unkstruct_80126B58 *)arg0)->unk102 = 0;
+        ((Unkstruct_80126B58 *)arg0)->unk102.u = 0;
         val = *(u16 *)D_801959E0[val];
-        ((Unkstruct_80126B58 *)arg0)->unk100 = val;
+        ((Unkstruct_80126B58 *)arg0)->unk100.u = val;
     } else {
-        ((Unkstruct_80126B58 *)arg0)->unk100 = nxt;
+        ((Unkstruct_80126B58 *)arg0)->unk100.u = nxt;
     }
     if (flag != 0) {
         if ((((Unkstruct_801202A0 *)arg0)->blkDC.f.extC.kSC02_005_80185E80.unkE8 & 0xA) == 2) {

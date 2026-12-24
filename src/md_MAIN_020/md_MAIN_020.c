@@ -133,9 +133,9 @@ void func_800CB034(Unkstruct_80126B58 *a0) {
     if (((s32 (*)(void *))func_8016151C)((void *)s0) == 0) {
         return;
     }
-    s0->unk8.i.hi.s = CAST_SIGN(u16, (s32)s0, 0xA) + 8;
+    s0->unk8.i.hi.s = s0->unk8.i.hi.u + 8;
     func_801615C4((void *)s0, 0);
-    func_800CB17C((Unkstruct_80126B58 *)s0);
+    func_800CB17C(s0);
 }
 
 

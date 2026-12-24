@@ -3392,7 +3392,7 @@ void func_8017E5FC(void *a0) {
     s16 t;
 
     r = rand();
-    ((Unkstruct_80126B58 *)a0)->unk104 = CAST_SIGN(u16, (s32)a0, 0xFC);
+    ((Unkstruct_80126B58 *)a0)->unk104.u = CAST_SIGN(u16, (s32)a0, 0xFC);
     t = r;
     func_8012B200(a0);
     if (CAST_SIGN(u16, (s32)a0, 0x70) & 1) {
@@ -3466,7 +3466,7 @@ void func_8017E894(s32 a0) {
     func_8012B0B4((unsigned int *)auStack_18, rand() % 0x1000,
                   rand() % CAST_WIDTH(s32, a0, 0xDC));
     tmp = *(s32 *)auStack_18;
-    ((Unkstruct_80126B58 *)a0)->unk102 = ((Unkstruct_80126B58 *)a0)->unk88.u + tmp;
+    ((Unkstruct_80126B58 *)a0)->unk102.u = ((Unkstruct_80126B58 *)a0)->unk88.u + tmp;
     *(s16 *)(a0 + 0x106) = ((Unkstruct_80126B58 *)a0)->unk8C.u + (tmp >> 16);
     if (CAST_SIGN(u16, a0, 0x70) & 0x20) {
         off = rand() % 256;
@@ -3476,9 +3476,9 @@ void func_8017E894(s32 a0) {
         } else {
             val = base - off;
         }
-        ((Unkstruct_80126B58 *)a0)->unk104 = val;
+        ((Unkstruct_80126B58 *)a0)->unk104.u = val;
     } else {
-        ((Unkstruct_80126B58 *)a0)->unk104 = CAST_SIGN(u16, a0, 0xFC) - rand() % 256;
+        ((Unkstruct_80126B58 *)a0)->unk104.u = CAST_SIGN(u16, a0, 0xFC) - rand() % 256;
     }
     ((Unkstruct_80126B58 *)a0)->unk2.u = 4;
 }
@@ -3502,7 +3502,7 @@ void func_8017EA28(s32 a0) {
     s32 t;
     s32 r;
 
-    *(s16 *)((s32)sp10 + 0x2) = ((Unkstruct_80126B58 *)a0)->unk102;
+    *(s16 *)((s32)sp10 + 0x2) = ((Unkstruct_80126B58 *)a0)->unk102.u;
     *(s16 *)((s32)sp10 + 0xA) = *(u16 *)(a0 + 0x106);
     q = CAST_ALIAS(u16, a0, 0x104);
     *(s16 *)((s32)sp10 + 0x6) = q;
@@ -3531,7 +3531,7 @@ void func_8017EA28(s32 a0) {
         func_8012B0B4((unsigned int *)sp28, rand() % 0x1000,
                       rand() % CAST_WIDTH(s32, a0, 0xDC));
         t = *(s32 *)sp28;
-        ((Unkstruct_80126B58 *)a0)->unk102 = ((Unkstruct_80126B58 *)a0)->unk88.u + t;
+        ((Unkstruct_80126B58 *)a0)->unk102.u = ((Unkstruct_80126B58 *)a0)->unk88.u + t;
         *(s16 *)(a0 + 0x106) = ((Unkstruct_80126B58 *)a0)->unk8C.u + (t >> 16);
         if (CAST_SIGN(u16, a0, 0x70) & 0x20) {
             off = rand() % 256;
@@ -3541,9 +3541,9 @@ void func_8017EA28(s32 a0) {
             } else {
                 val = base - off;
             }
-            ((Unkstruct_80126B58 *)a0)->unk104 = val;
+            ((Unkstruct_80126B58 *)a0)->unk104.u = val;
         } else {
-            ((Unkstruct_80126B58 *)a0)->unk104 = CAST_SIGN(u16, a0, 0xFC) - rand() % 256;
+            ((Unkstruct_80126B58 *)a0)->unk104.u = CAST_SIGN(u16, a0, 0xFC) - rand() % 256;
         }
     }
 }
@@ -3777,7 +3777,7 @@ void func_8017F0D0(s32 *a0, s32 a1, s32 a2) {
     *(s16 *)((s32)sp10 + 0x2) = p[0] + *(u16 *)a2;
     t = p[1] + *(u16 *)(a2 + 2);
     *(s16 *)((s32)sp10 + 0x6) = t;
-    ((Unkstruct_80126B58 *)a1)->unk100 = t;
+    ((Unkstruct_80126B58 *)a1)->unk100.u = t;
     *(s16 *)((s32)sp10 + 0xA) = p[2] + *(u16 *)(a2 + 4);
     func_8012B77C((s32)&sp20, a1 + 4, (s32)sp10);
     rv = sp20;

@@ -104,7 +104,7 @@ void func_800CB028(Ent_80164930_80164930 *a0) {
     Unkstruct_80126B58 *s2;
     Unkstruct_8001C9D0 *s0;
 
-    s2 = (Unkstruct_80126B58 *)a0->unk4C.val;
+    s2 = a0->unk4C.p;
     s0 = ((s32 (*)(void))func_8014659C)();
     a0->unk20.p = s0;
     if (s0 != 0) {
@@ -160,7 +160,7 @@ void func_800CB118(Ent_80164930_80164930 *a0) {
     if (ret == 0) {
     } else if ((m = ret & 0x8000) != 0) {
         a0->unk24.w.unk2C = 0;
-        CAST_WIDTH(s32, (u8 *)a0, 0x24) = 0;
+        a0->unk24.w.unk24 = 0;
     } else {
         guess_SetWaitTimer_2((s32 *) a0, 0x20);
         guess_NextStep((void *) a0);

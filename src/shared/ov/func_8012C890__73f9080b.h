@@ -8,7 +8,7 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
     s16 count;
     u16 v2, v4;
     s32 v10;
-    void *obj;
+    RenderHead *obj;
 
     dst->unk0  = src->unk6.u;
     v2 = src->unk0.u;
@@ -57,9 +57,9 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
 
     if (*d & 1) {
         s32 a1v;
-        obj = dst->unk20.p;
+        obj = dst->unk20.h;
         if (obj != 0) {
-            s32 t = *(u16 *)obj;
+            s32 t = obj->unk0.u;
             if (t != 1) {
                 if (t != 2) {
                     goto done;

@@ -3,20 +3,20 @@
 void func_8016BCC0(Unkstruct_8011D030 *arg0) {
     u16 temp_a2;
     u16 temp_v0;
-    void *temp_s0;
+    RenderHead *temp_s0;
 
-    temp_s0 = arg0->unk20.p;
+    temp_s0 = arg0->unk20.h;
     guess_UpdateAttachedPos((s32)arg0);
     temp_a2 = arg0->unk10.i.lo.u + 0x60;
     arg0->unk10.i.lo.u = temp_a2;
-    temp_v0 = M2C_FIELD(temp_s0, u16 *, 0x1A) + temp_a2;
-    M2C_FIELD(temp_s0, u16 *, 0x1A) = temp_v0;
-    M2C_FIELD(temp_s0, u16 *, 0x18) = temp_v0;
-    M2C_FIELD(temp_s0, u16 *, 0x12) = (u16) ((M2C_FIELD(temp_s0, u16 *, 0x12) + 0x71) & 0xFFF);
-    func_8016BFA8(arg0, &D_8018EDBC, &D_8018EDC0, temp_s0 + 0x18);
-    if ((s16) M2C_FIELD(temp_s0, u16 *, 0x1A) >= 0x1001) {
-        M2C_FIELD(temp_s0, u16 *, 0x18) = 0x1000U;
-        M2C_FIELD(temp_s0, u16 *, 0x1A) = 0x1000U;
+    temp_v0 = temp_s0->unk18.w.unk1A.u + temp_a2;
+    temp_s0->unk18.w.unk1A.u = temp_v0;
+    temp_s0->unk18.w.unk18.u = temp_v0;
+    temp_s0->unk10.w.unk12.u = (u16) ((temp_s0->unk10.w.unk12.u + 0x71) & 0xFFF);
+    func_8016BFA8(arg0, &D_8018EDBC, &D_8018EDC0, ((void *)temp_s0) + 0x18);
+    if ((s16) temp_s0->unk18.w.unk1A.u >= 0x1001) {
+        temp_s0->unk18.w.unk18.u = 0x1000U;
+        temp_s0->unk18.w.unk1A.u = 0x1000U;
         guess_SetWaitTimer_2(arg0, arg0->unk30.val.s);
         arg0->unk2.u = (u16) (arg0->unk2.u + 1);
     }

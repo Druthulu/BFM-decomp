@@ -3,6 +3,6 @@
 extern void func_80174684(void *);
 extern SVECTOR D_80126B30;
 void func_80172894(SVECTOR *a0) {
-    *(S8_80172894 *)&D_80126B30 = *(S8_80172894 *)a0;
+    D_80126B30 = *a0;
     func_80174684((void *)func_801728E4);
 }

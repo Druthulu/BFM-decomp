@@ -51,9 +51,9 @@ void func_8015D738(Unkstruct_80126B58 *arg0) {
     ((void (*)(void *))guess_SetVelocityFromMoveVector)(arg0);
     ((void (*)(void *))guess_ApplyVelocity)(arg0);
     s1 = arg0->unk178;
-    s1->unk4.i.hi.s = (s16)((s8)D_801813A4[arg0->unk234.val] + *(u16 *)((s32)s1->unk78 + 0xc));
-    s1->unk8.i.hi.s = (s16)((s8)D_801813A4[arg0->unk234.val + 1] + *(u16 *)((s32)s1->unk78 + 0xe));
-    s1->unkC.i.hi.s = (s16)((s8)D_801813A4[arg0->unk234.val + 2] + *(u16 *)((s32)s1->unk78 + 0x10));
+    s1->unk4.i.hi.s = (s16)((s8)D_801813A4[arg0->unk234.val] + s1->unk78->unkC.u);
+    s1->unk8.i.hi.s = (s16)((s8)D_801813A4[arg0->unk234.val + 1] + s1->unk78->unkE.u);
+    s1->unkC.i.hi.s = (s16)((s8)D_801813A4[arg0->unk234.val + 2] + s1->unk78->unk10.u);
     ((void (*)(void *, void *))guess_TransformPosByObjMatrix)(arg0, (void *)((u8 *)s1 + 4));
     s1->unk20.h->unk10.w.unk12.s = (arg0->unk20.h->unk10.w.unk12.u + 0x800) & 0xFFF;
     if (((s32 (*)(void *))func_8014D738)(arg0) != 0) {

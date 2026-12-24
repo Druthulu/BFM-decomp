@@ -269,7 +269,7 @@ void func_800CB470(Ent_80164930_80164930 *arg0) {
     RenderHead *s1;
     s16 w;
 
-    s1 = (RenderHead *)(CAST_SIGN(void *, (u8 *)arg0, 0x20));
+    s1 = (RenderHead *)((void *)arg0->unk20.p);
     func_800CB5F4(arg0);
     base = (s32)&D_800CBBD8;
     *(u8 *)base = func_80012F74(*(u8 *)base, 0, 10, 1);
@@ -328,11 +328,11 @@ extern void guess_NextStep(void *arg0);
 
 void func_800CB688(Ent_80164930_80164930 *a0) {
     s32 v1 = -0x100;
-    *(s16 *)((u8 *)a0 + 0x12) = v1;
-    *(u16 *)((s32)a0 + 0x16) = v1;
+    a0->unk10.h.unk12.s = v1;
+    a0->unk10.h.unk16.u = v1;
     v1 = a0->f50.val;
-    CAST_WIDTH(u16, (s32)a0, 0x14) = 8;
-    *(s16 *)((u8 *)a0 + 0x10) = 0;
+    a0->unk10.h.unk14.u = 8;
+    a0->unk10.h.unk10.s = 0;
     a0->unk58.c.unk58.r = 0xFF;
     a0->unk58.c.unk58.g = 0xFF;
     a0->unk58.c.unk58.b = 0xFF;
@@ -341,7 +341,7 @@ void func_800CB688(Ent_80164930_80164930 *a0) {
     a0->unk58.c.unk5C.g = 0;
     a0->unk58.c.unk5C.b = 0xFF;
     a0->unk58.c.unk5C.cd = 0;
-    *(s16 *)((u8 *)a0 + 0x18) = v1;
+    a0->unk10.h.unk18.s = v1;
     guess_NextStep(a0);
 }
 
@@ -357,11 +357,11 @@ void func_800CB6E8(Unkstruct_801202A0 *arg0) {
     w = arg0->unk10.i.hi.u + 0x18;
     arg0->unk10.i.hi.u = w;
     if ((s16)w >= -7) {
-        CAST_ALIAS(s16, (u8 *)arg0, 0x12) = -8;
+        arg0->unk10.i.hi.s = -8;
         guess_NextStep(arg0);
     }
-    w = CAST_WIDTH(u16, (u8 *)arg0, 0x18) + 0xB;
-    CAST_WIDTH(u16, (u8 *)arg0, 0x18) = w;
+    w = arg0->unk18.i.lo + 0xB;
+    arg0->unk18.i.lo = w;
     func_800CB8C4(arg0, pad);
     func_800CB900(arg0, pad, (u8 *)arg0 + 0x10, (u8 *)arg0 + 0x14,
                   (u8 *)arg0 + 0x58, (u8 *)arg0 + 0x5C, (u8 *)arg0 + 0x18);

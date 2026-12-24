@@ -3,6 +3,6 @@
 extern void func_80174684(void *);
 void func_80172C50(SVECTOR *a0) {
     extern SVECTOR D_80126B30;
-    *(ElemK *)&D_80126B30 = *(ElemK *)a0;
+    D_80126B30 = *a0;
     func_80174684((void *)func_80172CA0);
 }

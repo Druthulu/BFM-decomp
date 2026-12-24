@@ -8264,7 +8264,7 @@ void func_80185E48(s32 a0)
 {
     s32 s0 = a0;
     s32 v0;
-    func_8014BC44(s0, ((Unkstruct_80126B58 *)s0)->unkF2);
+    func_8014BC44(s0, ((Unkstruct_80126B58 *)s0)->unkF2.s);
     v0 = ((Unkstruct_80126B58 *)s0)->unk20.val;
     *(s16 *)(v0 + 0x10) = 0;
     ((Unkstruct_80126B58 *)s0)->unkA8.u = 0x20;

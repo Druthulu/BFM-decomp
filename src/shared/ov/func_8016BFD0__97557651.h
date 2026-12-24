@@ -11,20 +11,20 @@ void func_8016BFD0(Unkstruct_8011D030 *a0, CVECTOR *a1, CVECTOR *a2, Unkstruct_8
     s32 rest[8]; /* T21.c18: frame tail of the 0x40 matrix buffer (never touched) */
     Vec3_8016BFD0 v1;
     Vec3_8016BFD0 v2;
-    s32 iVar5 = (s32)a0->unk20.p;
+    RenderHead *iVar5 = a0->unk20.h;
 
     a4->flags.u = 0x50000000;
-    *(struct packed_word *)((s32)a4 + 0x20) = *(struct packed_word *)a1;
-    *(struct packed_word *)((s32)a4 + 0x24) = *(struct packed_word *)a1;
-    *(struct packed_word *)((s32)a4 + 0x28) = *(struct packed_word *)a2;
-    *(struct packed_word *)((s32)a4 + 0x2c) = *(struct packed_word *)a2;
+    a4->unk20.v3.w[0] = *(struct packed_word *)a1;
+    a4->unk20.v3.w[1] = *(struct packed_word *)a1;
+    a4->unk20.v3.w[2] = *(struct packed_word *)a2;
+    a4->unk20.v3.w[3] = *(struct packed_word *)a2;
 
     v1.x = a0->unk4.i.hi.u;
     v1.y = a0->unk8.i.hi.u;
     v1.z = a0->unkC.i.hi.u;
     ((void(*)())guess_WorldToScreenFlag)(&v1, &v1);
     ((void(*)())func_80013F3C)(&buf);
-    ((void(*)())func_800123F0)(&buf, (s32)*(s16 *)(iVar5 + 0x12));
+    ((void(*)())func_800123F0)(&buf, (s32)iVar5->unk10.w.unk12.s);
 
     v2.x = a3->unk0;
     v2.y = a3->unk2;

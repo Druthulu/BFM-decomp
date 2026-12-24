@@ -164,8 +164,8 @@ void func_800CB164(Unkstruct_8011D030 *a0) {
                 a0->unk2.u = 4;
             }
             obj = src->unk20.val;
-            *(Blk16_956C *)((s32)a0 + 0x38) = *(Blk16_956C *)(obj + 0x34);
-            *(Blk16_956C *)((s32)a0 + 0x48) = *(Blk16_956C *)(obj + 0x44);
+            a0->unk38.q[0] = *(Blk16_956C *)(obj + 0x34);
+            a0->unk38.q[1] = *(Blk16_956C *)(obj + 0x44);
             func_800CAF90(a0);
         } else {
             a0->unk2.u += 1;
@@ -200,8 +200,8 @@ void func_800CB254(Unkstruct_8011D030 *a0) {
             a0->unk18.i.hi.u = (s16)m >> 1;
         }
         v0 = a1->unk20.val;
-        *(Blk16_956C *)((s32)a0 + 0x38) = *(Blk16_956C *)(v0 + 0x34);
-        *(Blk16_956C *)((s32)a0 + 0x48) = *(Blk16_956C *)(v0 + 0x44);
+        a0->unk38.q[0] = *(Blk16_956C *)(v0 + 0x34);
+        a0->unk38.q[1] = *(Blk16_956C *)(v0 + 0x44);
         func_800CAF90(a0);
     } else {
         guess_FreeSmallObject(a0);
@@ -219,7 +219,7 @@ void func_800CB358(Unkstruct_8011D030 *param_1) {
     s32 cnt;
 
     if (*(u8 *)&D_80078EC1 != 5) goto LAB_800CB454;
-    if (CAST_SIGN(s16, (s32)param_1, 0x28) > CAST_SIGN(s16, (s32)param_1, 0x2a)) {
+    if (param_1->unk24.w.unk28.s > param_1->unk24.w.unk2A.s) {
         iVar2 = param_1->unk1C.s;
         if (iVar2 < 1) goto LAB_800CB3ec;
         param_1->unk24.w.unk2A.u = (rand() & 0x180) + 0x400;
@@ -233,9 +233,9 @@ void func_800CB358(Unkstruct_8011D030 *param_1) {
     param_1->unk1C.s = iVar2;
 LAB_800CB3ec:
     param_1->unk24.w.unk28.u = param_1->unk24.w.unk28.u + param_1->unk1C.s;
-    param_1->unk38.f.unk4C = param_1->unk38.f.unk4C + CAST_SIGN(s16, (s32)param_1, 0x12);
+    param_1->unk38.f.unk4C = param_1->unk38.f.unk4C + param_1->unk10.i.hi.s;
     param_1->unk38.f.unk50 = param_1->unk38.f.unk50 - 3;
-    param_1->unk38.f.unk54 = param_1->unk38.f.unk54 + CAST_SIGN(s16, (s32)param_1, 0x1a);
+    param_1->unk38.f.unk54 = param_1->unk38.f.unk54 + param_1->unk18.i.hi.s;
     func_800CAF90(param_1);
 
     cnt = param_1->unk30.val.s;
@@ -281,8 +281,8 @@ void func_800CB4D8(Unkstruct_8011D030 *a0) {
 
     s1 = a0->unk34.pl;
     src = s1->unk20.val;
-    *(Blk16_956C *)((s32)a0 + 0x38) = *(Blk16_956C *)(src + 0x34);
-    *(Blk16_956C *)((s32)a0 + 0x48) = *(Blk16_956C *)(src + 0x44);
+    a0->unk38.q[0] = *(Blk16_956C *)(src + 0x34);
+    a0->unk38.q[1] = *(Blk16_956C *)(src + 0x44);
     func_800CAF90(a0);
 
     if (D_80078EC1 == 5) {

@@ -6,6 +6,6 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
     if (func_80187690(10, 0, 10, 30) == 0 && func_80187690(15, 0, 15, 30) == 0) {
         return;
     }
-    *(u8 *)((s32)a0 + 0x105) = a0->unk2.u;
+    a0->extD.kcls_c7445a3f6219.unk105 = a0->unk2.u;
     func_80185950(a0);
 }

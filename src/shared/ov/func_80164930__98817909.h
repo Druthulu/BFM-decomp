@@ -21,7 +21,7 @@ void func_80164930(Ent_80164930_80164930 *param_1) {
                 }
                 p++;
             }
-            ((void(*)(Ent_80164930_80164930 *))guess_ClearObjectAndSubObject)((Ent_80164930_80164930 *)((int)param_1));
+            ((void(*)(Ent_80164930_80164930 *))guess_ClearObjectAndSubObject)(param_1);
         } else {
             ((void(*)(int))func_80164ACC)(((int)param_1));
         }

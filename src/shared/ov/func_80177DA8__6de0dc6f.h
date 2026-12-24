@@ -36,7 +36,7 @@ s16 idx;
         }
         v <<= 4;
         i++;
-        r->xy.p.y = flag | (*(s16 *)((u8 *)r + 0xA) & ~0x100);
+        r->xy.p.y = flag | ((s16)r->xy.p.y & ~0x100);
         r->uv.t.u0 = m * 8 + 8;
         r += 1;
     } while (i < 3);

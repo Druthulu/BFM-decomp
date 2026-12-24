@@ -10,7 +10,7 @@ s32 func_8018C3F0(Unkstruct_801202A0 *a0)
     Unkstruct_801202A0 *field;
     Unkstruct_801202A0 *p;
     s32 v0;
-    field = (Unkstruct_801202A0 *)(((s32)a0->unk64));
+    field = a0->unk64;
     if (field->unk2.u != 2) {
         return 0;
     }

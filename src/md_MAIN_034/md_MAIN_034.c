@@ -825,7 +825,7 @@ void func_800CC310(Ent_80164930_80164930 *a0)
     void *s0;
 
     s1 = ((void *(*)(void))func_80146578)();
-    CAST_SIGN(void *, (u8 *)a0, 0x20) = (s32)s1;
+    a0->unk20.s = s1;
 
     if (s1 != NULL) {
         s0 = &D_800CCAD0;
@@ -845,10 +845,10 @@ void func_800CC310(Ent_80164930_80164930 *a0)
         a0->unk60.u = 0;
         a0->unk62.u = 0;
 
-        (*(Quad4_800CCAD0 *)&D_800CCB14).r = 0x20;
-        (*(Quad4_800CCAD0 *)&D_800CCB14).g = 0;
-        (*(Quad4_800CCAD0 *)&D_800CCB14).b = 0x20;
-        D_800CCAD4 = (*(Quad4_800CCAD0 *)&D_800CCB14);
+        (D_800CCB14).r = 0x20;
+        (D_800CCB14).g = 0;
+        (D_800CCB14).b = 0x20;
+        D_800CCAD4 = (D_800CCB14);
 
         D_800CCB10 = 0xFF;
         D_800CCB11 = 0xFF;
@@ -907,14 +907,14 @@ void func_800CC4E8(Ent_80164930_80164930 *a0) {
     s1 = (Unkstruct_800B5BD8 *)((void *)a0->unk20.p);
     guess_TickWaitTimer_2((s32)a0);
     if (a0->unk10.w.unk1C < 8) {
-        t1 = CAST_WIDTH(u16, (u8 *)a0, 0x58);
+        t1 = (u16)a0->unk58.sv.vx;
         t1 -= 0x100;
         a0->unk58.sv.vx = t1;
         if ((t1 << 16) < 0) {
             a0->unk58.sv.vx = 0;
         }
 
-        t2 = *(u16 *)((u8 *)a0 + 0x5a);
+        t2 = (u16)a0->unk58.sv.vy;
         t2 -= 0x100;
         a0->unk58.sv.vy = t2;
         if ((t2 << 16) < 0) {
@@ -993,7 +993,7 @@ void func_800CC6C4(Ent_80164930_80164930 *a0, void *a1, void *a2, SVECTOR *a3) {
     extern s32 D_800CCA9C;
     Unkstruct_800B5BD8 *v4;
 
-    v4 = (Unkstruct_800B5BD8 *)(CAST_SIGN(void *, (s32)a0, 0x20));
+    v4 = (Unkstruct_800B5BD8 *)((void *)a0->unk20.p);
     a3->pad = v4->head.unk10.w.unk12.u;
     func_800CC7FC((s32)a0, a1, a2, a3, &D_800CCA9C);
 
@@ -1037,10 +1037,10 @@ void func_800CC7FC(s32 a0, CVECTOR *a1, CVECTOR *a2, SVECTOR *a3, Src_80016C28 *
     Vec3s v2;
 
     a4->flags.u = 0x50000000;
-    *(W *)((s32)a4 + 0x20) = *(W *)a1;
-    *(W *)((s32)a4 + 0x24) = *(W *)a1;
-    *(W *)((s32)a4 + 0x28) = *(W *)a2;
-    *(W *)((s32)a4 + 0x2c) = *(W *)a2;
+    a4->unk20.v3.w[0] = *(W *)a1;
+    a4->unk20.v3.w[1] = *(W *)a1;
+    a4->unk20.v3.w[2] = *(W *)a2;
+    a4->unk20.v3.w[3] = *(W *)a2;
 
     guess_CopyVec3HighHalves(a0 + 4, &v1);
     ((void (*)())guess_WorldToScreenFlag)(&v1, &v1);

@@ -12,6 +12,6 @@ void func_80146EC0(s32 a0, s32 a1, s32 a2, s32 a3) {
     guess_TransformPosByObjMatrix(s2, s0);
     func_80146F58(s1, (s32)&buf[0]);
     s0->i.hi.u = s0->i.hi.u + buf[0];
-    *(u16 *)((u8 *)s0 + 6) = *(u16 *)((u8 *)s0 + 6) + buf[1];
-    *(u16 *)((u8 *)s0 + 0xA) = *(u16 *)((u8 *)s0 + 0xA) + buf[2];
+    s0[1].i.hi.u = s0[1].i.hi.u + buf[1];
+    s0[2].i.hi.u = s0[2].i.hi.u + buf[2];
 }

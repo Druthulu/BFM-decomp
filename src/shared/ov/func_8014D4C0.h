@@ -3,18 +3,18 @@
 extern s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 extern s32 func_8014C918(Unkstruct_80126B58 *a0, s32 a1);
 s32 func_8014D4C0(Unkstruct_80126B58 *a0, Unkstruct_80126B58 *a1, Vec3s *a2) {
-    s32 psVar3;
+    Unkstruct_801202A0 *psVar3;
     a1->unk2.u = a1->unk2.u - 3;
-    a2->y = ((u16 *)a2)[1] + 8;
-    psVar3 = ((s32)a0->unk174);
-    if (*(u16 *)psVar3 != 0) {
-        if ((*(u16 *)(psVar3 + 0x5c) & 0x400) &&
-            *(s32 *)(psVar3 + 0x58) != 0 &&
-            *(s16 *)(psVar3 + 0xa) >= a0->unk8.i.hi.s) {
+    a2->y = (u16)a2->y + 8;
+    psVar3 = a0->unk174;
+    if (psVar3->unk0 != 0) {
+        if ((psVar3->unk5C.h.unk5C.u & 0x400) &&
+            psVar3->unk58.s != 0 &&
+            psVar3->unk8.i.hi.s >= a0->unk8.i.hi.s) {
             goto do_body;
         }
-        if (*(u16 *)psVar3 != 0) {
-            *(s8 *)(psVar3 + 0x74) = 0;
+        if (psVar3->unk0 != 0) {
+            psVar3->unk74 = 0;
         }
     }
     a0->unk174 = 0;
@@ -23,15 +23,15 @@ do_body:
     a1->unk0 = a0->unk98.u;
     a1->unk2.u = a0->unk9A - 3;
     a1->unk4.i.lo = a0->unk9C;
-    if (func_80135A4C(*(s32 *)(psVar3 + 0x20), *(s32 *)(psVar3 + 0x58),
+    if (func_80135A4C(psVar3->unk20.val, psVar3->unk58.s,
                       (s32 *)a1, (s32)a2) != 0) {
-        a0->unk4.i.hi.u = ((u16 *)a2)[0];
-        a0->unk8.i.hi.u = ((u16 *)a2)[1];
-        a0->unkC.i.hi.u = ((u16 *)a2)[2];
-        a0->unk16E = func_8014C918(a0, *(u8 *)(psVar3 + 0x75)) & 0xff;
+        a0->unk4.i.hi.u = (u16)a2->x;
+        a0->unk8.i.hi.u = (u16)a2->y;
+        a0->unkC.i.hi.u = (u16)a2->z;
+        a0->unk16E = func_8014C918(a0, psVar3->unk75) & 0xff;
         return 1;
     }
-    *(s8 *)(psVar3 + 0x74) = 0;
+    psVar3->unk74 = 0;
     a0->unk174 = 0;
     return 0;
 }

@@ -12,18 +12,18 @@ void SHARED_FN(u16 *a0, SVECTOR *a1, SVECTOR *a2, s32 a3) {
         if (s0 != 0) {
             r = rand();
             d0 = a2->vx;
-            s0->unk4.i.hi.u = (*(u16 *)((u8 *)a1 + 0) + (r % (d0 << 1))) - d0;
+            s0->unk4.i.hi.u = ((u16)a1->vx + (r % (d0 << 1))) - d0;
             r = rand();
             d1 = a2->vy;
-            s0->unk8.i.hi.u = (*(u16 *)((u8 *)a1 + 2) + (r % (d1 << 1))) - d1;
+            s0->unk8.i.hi.u = ((u16)a1->vy + (r % (d1 << 1))) - d1;
             r = rand();
             d2 = a2->vz;
-            t = *(u16 *)((u8 *)a1 + 4);
+            t = (u16)a1->vz;
             s0->unkC.i.hi.u = (t + (r % (d2 << 1))) - d2;
             s0->unk10.val.s = *(s32 *)(a3 + 0);
             s0->unk14.val.s = *(s32 *)(a3 + 4);
             s0->unk18.val.s = *(s32 *)(a3 + 8);
-            s0->unk34.i.lo.u = *(u16 *)((u8 *)a1 + 6);
+            s0->unk34.i.lo.u = (u16)a1->pad;
             s0->unk20.spr->head.unk2C.u = 0xC010;
         }
     }

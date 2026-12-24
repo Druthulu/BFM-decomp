@@ -10,9 +10,9 @@ void func_8016A8FC(Unkstruct_8011D030 *a0)
     p.unk0.v0.unk0.v3.unk0 = (short)a0->unk38.f.unk4C;
     p.unk0.v0.unk0.v3.unk2 = (short)a0->unk38.f.unk50;
     p.unk0.v0.unk0.v3.unk4 = (short)a0->unk38.f.unk54;
-    p.unk0.v0.unk0.v3.unk8 = *(unsigned short *)((u8 *)ptr + 6);
-    p.unk0.v0.unk0.v3.unkA = *(unsigned short *)((u8 *)ptr + 0xA);
-    p.unk0.v0.unk0.v3.unkC = *(unsigned short *)((u8 *)ptr + 0xE);
+    p.unk0.v0.unk0.v3.unk8 = ptr->unk4.i.hi.u;
+    p.unk0.v0.unk0.v3.unkA = ptr->unk8.i.hi.u;
+    p.unk0.v0.unk0.v3.unkC = ptr->unkC.i.hi.u;
     p.unk0.v0.unk0.v3.unk0 = (short)(((int)a0->unk4.i.hi.s + a0->unk38.f.unk4C) >> 1);
     p.unk0.v0.unk0.v3.unk2 = (short)(((int)a0->unk8.i.hi.s + a0->unk38.f.unk50) >> 1);
     p.unk0.v0.unk0.v3.unk4 = (short)(((int)a0->unkC.i.hi.s + a0->unk38.f.unk54) >> 1);

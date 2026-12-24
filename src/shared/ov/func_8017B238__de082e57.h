@@ -28,8 +28,8 @@ void func_8017B238(s32 param_1, s32 param_2)
     {
         SVECTOR *p794 = (SVECTOR *)(&D_8018F98C);
         SVECTOR *p78C = (SVECTOR *)(&D_8018F984);
-        *(SVECTOR *)p794 = *(SVECTOR *)&buf[0];
-        *(SVECTOR *)p78C = *(SVECTOR *)&buf[8];
+        *p794 = *(SVECTOR *)&buf[0];
+        *p78C = *(SVECTOR *)&buf[8];
         guess_SetMainCameraHandler((s32)func_8017BE60, 0);
         D_8012694C = 0;
         D_8018FAB0 = 1;

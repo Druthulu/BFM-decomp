@@ -29,15 +29,15 @@ s32 func_8012B4B8(int param_1)
         RotMatrixY((int)obj->head.unk10.w.unk12.s, &m.m);
         obj->unk34.coord = m.m;
         o2 = self->unk20.m;
-        sVar1 = *(unsigned short *)((u8 *)self + 6) + *(unsigned short *)((u8 *)self + 0x50);
+        sVar1 = self->unk4.i.hi.u + self->unk50.w.unk50.u;
         o2->head.unk8.w.unk8.s = sVar1;
         o2->unk34.f.unk48 = (int)sVar1;
-        sVar1 = *(unsigned short *)((u8 *)self + 0xa) + *(unsigned short *)((u8 *)self + 0x52);
+        sVar1 = self->unk8.i.hi.u + self->unk50.w.unk52.u;
         o2->head.unk8.w.unkA.s = sVar1;
         o2->unk34.f.unk4C = (int)sVar1;
-        sVar1 = *(unsigned short *)((u8 *)self + 0xe) + *(unsigned short *)((u8 *)self + 0x54);
+        sVar1 = self->unkC.i.hi.u + self->unk50.w.unk54.u;
         o2->head.unk8.w.unkC.s = sVar1;
-        *(unsigned short *)((u8 *)o2 + 0x2c) = *(unsigned short *)((u8 *)o2 + 0x2c) | 1;
+        o2->head.unk2C.u = o2->head.unk2C.u | 1;
         o2->unk34.f.unk50 = (int)sVar1;
     }
 }

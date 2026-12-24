@@ -113,7 +113,7 @@ void func_800CB058(Ent_80164930_80164930 *arg0)
     arg02 = (s32)arg0;
 
     s1a = (s32)arg02;
-    s2a = (Unkstruct_80126B58 *)s1a->unk4C.val;
+    s2a = s1a->unk4C.p;
     s0a = ((s32 (*)(void))func_80146578)();
     s1a->unk20.s = s0a;
     if (s0a == 0) goto fail;
@@ -121,14 +121,14 @@ void func_800CB058(Ent_80164930_80164930 *arg0)
     maska = 0x50001000;
     p = (s32)s2a;
     q = (s32)((u8 *)s1a + 4);
-    v0w = CAST_WIDTH(u32, (u8 *)s0a, 4);
+    v0w = s0a->head.unk4.u;
     s0a->head.unk24.b.unk27.u = 0x19;
-    CAST_WIDTH(u32, (u8 *)s0a, 4) = (v0w | maska) & ~0x40;
-    fptr = (Unkstruct_8001C9D0 *)p->unk20.val;
+    s0a->head.unk4.u = (v0w | maska) & ~0x40;
+    fptr = p->unk20.m;
     cnt = D_800CB984++;
     s0a->head.unk10.w.unk12.u = fptr->head.unk10.w.unk12.s;
     s0a->head.unk10.w.unk10.u = 0x400;
-    CAST_WIDTH(s32, (u8 *)s0a, 0x34) = (s32)D_800CB988 + ((cnt & 7) * 32);
+    s0a->unk34.s = (s32)D_800CB988 + ((cnt & 7) * 32);
     guess_TransformPosByObjMatrix(p, q);
     func_80146DE8(s1a, 0, 0, -0x100000);
     guess_SetWaitTimer_2(s1a, 0x3C);
@@ -250,7 +250,7 @@ void guess_FreeObjectAndSubObject_5(void) {
 extern MATRIX *RotMatrixZYX(s32 arg0, s32 arg1);
 
 void func_800CB3A4(Ent_80164930_80164930 *arg0) {
-    Unkstruct_800B5BD8 *temp_v0 = (Unkstruct_800B5BD8 *)arg0->unk20.val;
+    Unkstruct_800B5BD8 *temp_v0 = arg0->unk20.s;
 
     if (temp_v0 != 0) {
         RotMatrixZYX((u8 *)temp_v0 + 0x10, temp_v0->unk34.s);
@@ -270,16 +270,16 @@ s32 func_800CB3D8(Ent_80164930_80164930 *arg0, s32 arg1) {
     Unkstruct_800B5BD8 *ptr;
     s32 ret;
 
-    ptr = (Unkstruct_800B5BD8 *)(CAST_SIGN(u8 *, (u8 *)arg0, 0x20));
+    ptr = (Unkstruct_800B5BD8 *)((u8 *)arg0->unk20.p);
     guess_CopyVec3HighHalves((u8 *)arg0 + 4, out1);
     st = *ptr->unk34.mat;
     st.t[0] = 0;
     st.t[1] = 0;
     st.t[2] = 0;
     guess_RotTransSVWithMatrix((s32)&st, arg1, (s32)out2);
-    CAST_SIGN(u16, (u8 *)arg0, 6) += out2[0];
-    CAST_SIGN(u16, (u8 *)arg0, 0xA) += out2[1];
-    CAST_SIGN(u16, (u8 *)arg0, 0xE) += out2[2];
+    arg0->unk4.i.hi.u += out2[0];
+    arg0->unk8.i.hi.u += out2[1];
+    arg0->unkC.i.hi.u += out2[2];
     ret = func_800CB4EC(arg0);
     func_80015954((s32)out1, (u8 *)arg0 + 4);
     return ret;
@@ -415,7 +415,7 @@ void func_800CB76C(void *arg0) {
     s32 q;
 
     s3 = s2->unk34.e;
-    s0 = (Unkstruct_800B5BD8 *)s2->unk20.s;
+    s0 = s2->unk20.s;
     s1 = s3->unk20.h;
     if (s0 != 0) {
         s0->head.unk10.w.unk12.u = s1->unk10.w.unk12.u;

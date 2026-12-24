@@ -8,7 +8,7 @@ s32 SHARED_FN(Unkstruct_801202A0 *arg0) {
     s16 pointA[3];
     s16 pointB[3];
     s16 diff[3];
-    s32 addr;
+    Box_8012D714 *addr;
 
     pointA[0] = guess_g_PlayerPosX;
     pointA[1] = guess_g_PlayerPosY;
@@ -19,24 +19,24 @@ s32 SHARED_FN(Unkstruct_801202A0 *arg0) {
     pointB[2] = arg0->unkC.i.hi.u;
     pointA[1] = guess_g_PlayerPosY - 0x2A;
 
-    addr = (arg0->unk58.s & 0xFFFFFFF) | 0x80000000;
+    addr = (Box_8012D714 *)((arg0->unk58.s & 0xFFFFFFF) | 0x80000000);
 
-    if (*(s16 *)(addr + 0x4) + pointB[0] > pointA[0]) {
+    if (addr->x0 + pointB[0] > pointA[0]) {
         return 0;
     }
-    if (*(s16 *)(addr + 0x6) + pointB[0] < pointA[0]) {
+    if (addr->x1 + pointB[0] < pointA[0]) {
         return 0;
     }
-    if (*(s16 *)(addr + 0xC) + pointB[2] > pointA[2]) {
+    if (addr->z0 + pointB[2] > pointA[2]) {
         return 0;
     }
-    if (*(s16 *)(addr + 0xE) + pointB[2] < pointA[2]) {
+    if (addr->z1 + pointB[2] < pointA[2]) {
         return 0;
     }
-    if (*(s16 *)(addr + 0x8) + pointB[1] > pointA[1]) {
+    if (addr->y0 + pointB[1] > pointA[1]) {
         return 0;
     }
-    if (*(s16 *)(addr + 0xA) + pointB[1] < pointA[1]) {
+    if (addr->y1 + pointB[1] < pointA[1]) {
         goto ret0;
     }
 

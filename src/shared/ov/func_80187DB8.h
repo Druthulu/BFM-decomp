@@ -19,9 +19,9 @@ void func_80187DB8(Unkstruct_801202A0 *param_1) {
         sp10[1] = param_1->unk8.i.hi.u;
         sp10[2] = param_1->unkC.i.hi.u;
         ((void (*)(u16 *))func_80143BDC)(sp10);
-        t0 = *(s32 *)((u8 *)param_1 + 0xE0);
-        t1 = *(s32 *)((u8 *)param_1 + 0xE4);
-        t2 = *(s32 *)((u8 *)param_1 + 0xE8);
+        t0 = param_1->blkDC.f.extC.kSC02_000_80187DB8.unkE0;
+        t1 = param_1->blkDC.f.extC.kSC02_000_80187DB8.unkE4;
+        t2 = param_1->blkDC.f.extC.kSC02_000_80187DB8.unkE8;
         t3 = param_1->blkDC.f.unkDC.val;
         param_1->unk4C = 0;
         param_1->unk44.w.unk44 = 0;

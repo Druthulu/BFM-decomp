@@ -153,15 +153,15 @@ void func_800CB270(Ent_80164930_80164930 *a0) {
     Unkstruct_8001C9D0 *iVar2;
     u16 uVar1;
 
-    iVar1 = (Unkstruct_80126B58 *)a0->unk4C.val;
+    iVar1 = a0->unk4C.p;
     iVar2 = ((s32 (*)(void))func_8014659C)();
     a0->unk20.p = iVar2;
     if (iVar2 != 0) {
         guess_InitModelObjectKind3(iVar2, (s32)&D_800CBBBC);
         iVar2->head.unk4.s |= 0x58000000;
         guess_TransformPosByObjMatrix(iVar1, (u8 *)a0 + 4);
-        a0->unk60.u = iVar1->unk100;
-        a0->unk62.u = iVar1->unk104;
+        a0->unk60.u = iVar1->unk100.u;
+        a0->unk62.u = iVar1->unk104.u;
         uVar1 = iVar1->unk20.m->head.unk10.w.unk12.u;
         a0->unk64.u = (uVar1 + a0->f50.val * 0xAA - 0xAA) & 0xFFF;
         func_80146DE8((s32 *)a0, 0, 0, 0xFFC00000);
@@ -194,7 +194,7 @@ void func_800CB360(Ent_80164930_80164930 *arg0) {
     extern u8 D_80114EB0[];
     extern u8 D_80114EC8[];
 
-    Unkstruct_8001C9D0 *v1 = (Unkstruct_8001C9D0 *)(CAST_SIGN(u32, (s32)arg0, 0x20));
+    Unkstruct_8001C9D0 *v1 = arg0->unk20.p;
     v1->head.unk10.w.unk14.u += 0x200;
     if (guess_TickWaitTimer_2((s32)arg0)) {
         guess_SpawnSmallObject(3, arg0, arg0->unk4.i.hi.s, arg0->unk8.i.hi.s,
@@ -291,8 +291,8 @@ void func_800CB574(Unkstruct_8011D030 *param_1) {
         ((void (*)(void *, void *, void *))guess_ObjRotTransSV)(src, arr, arr);
 
         iVar3 = src->unk20.p;
-        *(Blk16 *)((s32)param_1 + 0x38) = *(Blk16 *)((u8 *)iVar3 + 0x34);
-        *(Blk16 *)((s32)param_1 + 0x48) = *(Blk16 *)((u8 *)iVar3 + 0x44);
+        param_1->unk38.q[0] = iVar3->unk34.q[0];
+        param_1->unk38.q[1] = iVar3->unk34.q[1];
         param_1->unk38.f.unk4C = arr[0];
         param_1->unk38.f.unk50 = arr[1];
         param_1->unk38.f.unk54 = arr[2];

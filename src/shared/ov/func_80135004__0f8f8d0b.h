@@ -19,9 +19,9 @@ s32 func_80135004(s32 arg0, Unkstruct_801343C4 *p1, SVECTOR *p2)
 
     pb0 = D_8017F80C;
 
-    ax = ((u16 *)p2)[0]; pac = D_8017F808; pb0[0] = ax; bx = p1->unk0; pb8 = ((s16 *)D_8017F814); pac[0] = bx; pb8[0] = ax - bx;
-    ay = ((u16 *)p2)[1]; pb0[1] = ay; by = p1->unk2; pac[1] = by; pb8[1] = ay - by;
-    az = ((u16 *)p2)[2]; pb0[2] = az; bz = p1->unk4; pac[2] = bz; pb8[2] = az - bz;
+    ax = (u16)p2->vx; pac = D_8017F808; pb0[0] = ax; bx = p1->unk0; pb8 = ((s16 *)D_8017F814); pac[0] = bx; pb8[0] = ax - bx;
+    ay = (u16)p2->vy; pb0[1] = ay; by = p1->unk2; pac[1] = by; pb8[1] = ay - by;
+    az = (u16)p2->vz; pb0[2] = az; bz = p1->unk4; pac[2] = bz; pb8[2] = az - bz;
 
     id = ((int)arg0) & 0xFFFF;
     a1v = pac[0]; a2v = pac[2];

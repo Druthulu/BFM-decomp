@@ -9,6 +9,6 @@ s32 guess_GetTextWindowResult(struct S8013A0A4 *a0) {
     v1 = a0->field_4;
     if (v1 == 0) return -1;
     if (v1 == 0xE) return -1;
-    if (v1 == 0xD) return *(s8*)((u8 *)a0 + 0x1F);
+    if (v1 == 0xD) return a0->unk1F.s;
     return 0;
 }

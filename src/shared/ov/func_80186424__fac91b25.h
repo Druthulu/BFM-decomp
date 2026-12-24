@@ -30,8 +30,8 @@ void func_80186424(Unkstruct_801202A0 *param_1)
     code = prim->unk4.s & 0xCFFFFFFF;
     hi = 0x40000000;
     prim->unk4.s = code | (mode | hi);
-    val = *(u16 *)((u8 *)param_1 + 0x108) + 0x80;
-    *(u16 *)((u8 *)param_1 + 0x108) = val;
+    val = param_1->extD.kSC02_000_80186424.unk108 + 0x80;
+    param_1->extD.kSC02_000_80186424.unk108 = val;
     vec.vx = val;
     val = param_1->unk10A.u + 0x100;
     param_1->unk10A.u = val;

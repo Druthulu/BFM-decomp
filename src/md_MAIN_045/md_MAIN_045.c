@@ -74,7 +74,7 @@ void func_800CCD2C(Ent_80164930_80164930 *s1) {
     Unkstruct_80126B58 *s2;
     Unkstruct_8001C9D0 *s0;
 
-    s2 = (Unkstruct_80126B58 *)s1->unk4C.val;
+    s2 = s1->unk4C.p;
     s0 = ((s32 (*)())func_8014659C)();
     s1->unk20.p = s0;
     if (s0 != 0) {
@@ -218,7 +218,7 @@ void func_800CD010(Ent_80164930_80164930 *param_1)
         iVar1->head.unk24.b.unk24.u = 0xFF;
         iVar1->head.unk24.b.unk25.u = 0x40;
         iVar1->head.unk24.b.unk26 = 0x40;
-        CAST_WIDTH(u32, (u8 *)iVar1, 4) = CAST_WIDTH(u32, (u8 *)iVar1, 4) | 0x50000000;
+        iVar1->head.unk4.u = iVar1->head.unk4.u | 0x50000000;
         iVar1->head.unk10.w.unk10.u = p1->f50.val << 10;
         p1->unk60.s = p1->f50.val << 10;
         ((void (*)(void *))func_800CD204)(p1);
@@ -239,18 +239,18 @@ extern u16 D_800CD692[];
 
 void func_800CD0CC(Ent_80164930_80164930 *param_1)
 {
-    u16 *v1;
+    RenderHead *v1;
     Unkstruct_80126B58 *s1;
     s16 tmp;
 
-    v1 = (u16 *)param_1->unk20.p;
+    v1 = param_1->unk20.h;
     s1 = param_1->unk4C.p;
-    *(u16 *)(v1 + 0x14) = D_800CD690[(param_1->unk10.w.unk1C & 7) * 2];
-    CAST_MISALIGNED(u16, v1, 0x15) = D_800CD692[(param_1->unk10.w.unk1C & 7) * 2];
+    *(u16 *)(((u16 *)v1) + 0x14) = D_800CD690[(param_1->unk10.w.unk1C & 7) * 2];
+    CAST_MISALIGNED(u16, ((u16 *)v1), 0x15) = D_800CD692[(param_1->unk10.w.unk1C & 7) * 2];
     (param_1->unk10.w.unk1C)++;
     tmp = s1->unk1C8.s * 16 + 0x1000;
-    CAST_MISALIGNED(u16, v1, 0xD) = tmp;
-    *(u16 *)(v1 + 0xC) = tmp;
+    CAST_MISALIGNED(u16, ((u16 *)v1), 0xD) = tmp;
+    *(u16 *)(((u16 *)v1) + 0xC) = tmp;
     KR_AS(void, func_800CD204)();
     func_80163408(param_1, 0x24, 0x80, 4);
     func_80163328(param_1);
@@ -346,7 +346,7 @@ void func_800CD390(Ent_80164930_80164930 *param_1) {
     Unkstruct_800B5BD8 *s0;
     Unkstruct_80126B58 *s2;
     u16 temp;
-    s2 = (Unkstruct_80126B58 *)param_1->unk4C.val;
+    s2 = param_1->unk4C.p;
     s0 = ((s32 (*)(void))func_80146578)();
     param_1->unk20.s = s0;
     if (s0 != 0) {
@@ -361,9 +361,9 @@ void func_800CD390(Ent_80164930_80164930 *param_1) {
         s0->head.unk10.w.unk12.s = D_800CE050;
         s0->head.unk10.w.unk10.u = temp;
         s0->head.unk10.w.unk14.u = s2->unk20.m->head.unk10.w.unk14.u;
-        param_1->unk60.u = s2->unk100;
-        param_1->unk62.u = s2->unk102;
-        param_1->unk64.u = s2->unk104;
+        param_1->unk60.u = s2->unk100.u;
+        param_1->unk62.u = s2->unk102.u;
+        param_1->unk64.u = s2->unk104.u;
         s0->head.unk18.w.unk1A.u = 0x1000;
         s0->head.unk18.w.unk18.u = 0x1000;
         func_80146DE8((s32 *)param_1, 0, 0, 0xFFE80000);
@@ -389,7 +389,7 @@ extern u16 D_800CD692[];
 
 void func_800CD4BC(Ent_80164930_80164930 *arg0) {
     s32 sp18[8];
-    Unkstruct_80126B58 *temp_s2 = (Unkstruct_80126B58 *)arg0->unk4C.val;
+    Unkstruct_80126B58 *temp_s2 = arg0->unk4C.p;
     RenderHead *temp_s1 = arg0->unk20.h;
 
     if (guess_TickWaitTimer_2(arg0) != 0) {

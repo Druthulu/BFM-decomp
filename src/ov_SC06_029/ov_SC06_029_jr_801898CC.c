@@ -4966,7 +4966,7 @@ void func_8018BE68(s32 param_1)
     func_80149020((s32 *)param_1);
     guess_PlaySoundUnlessSkipped(0x451);
     func_801511E0(param_1);
-    ret = func_80012A60(((Unkstruct_80126B58 *)param_1)->unk20.m->head.unk10.w.unk12.s, ((Unkstruct_80126B58 *)param_1)->unkF4);
+    ret = func_80012A60(((Unkstruct_80126B58 *)param_1)->unk20.m->head.unk10.w.unk12.s, ((Unkstruct_80126B58 *)param_1)->unkF4.s);
     if (ret > 0x400) {
         guess_SetAnimScript((s32 *)param_1, (s32)&D_800D5880);
     } else {

@@ -4,9 +4,9 @@ extern s32 func_801724EC(Unkstruct_80126B58 *a0);
 s32 func_8017248C(Unkstruct_80126B58 *arg0, SVECTOR *arg1)
 {
     if (((s32 (*)(void*, void*))func_801724EC)(arg0, arg1) != 0) {
-        arg0->unk4.i.hi.u = *(u16*)((u8*)arg1 + 0);
-        arg0->unk8.i.hi.u = *(u16*)((u8*)arg1 + 2);
-        arg0->unkC.i.hi.u = *(u16*)((u8*)arg1 + 4);
+        arg0->unk4.i.hi.u = (u16)arg1->vx;
+        arg0->unk8.i.hi.u = (u16)arg1->vy;
+        arg0->unkC.i.hi.u = (u16)arg1->vz;
         return 1;
     }
     return 0;

@@ -2728,8 +2728,8 @@ void func_801808C4(Unkstruct_801202A0 *param_1)
             param_1->unk2.u = 1;
             param_1->unk34.u = 0;
             param_1->unk1C.s = (rand() & 0x1f) + 0x46;
-            *(u16 *)((u8 *)param_1 + 0xe0) = 0;
-            *(u16 *)((u8 *)param_1 + 0xe2) = param_1->unk20.h->unk10.w.unk12.u;
+            param_1->blkDC.f.extC.kSC02_000_801808C4.unkE0 = 0;
+            param_1->blkDC.f.extC.kSC02_000_801808C4.unkE2 = param_1->unk20.h->unk10.w.unk12.u;
             switch ((s32)((u32)param_1->unk70.u << 0x10) >> 0x18) {
             case 0:
             case 1:
@@ -2737,7 +2737,7 @@ void func_801808C4(Unkstruct_801202A0 *param_1)
             case 3:
             case 7:
                 if ((param_1->unkFE.u & 2) != 0) {
-                    *(u16 *)((u8 *)param_1 + 0xe2) = 0;
+                    param_1->blkDC.f.extC.kSC02_000_801808C4.unkE2 = 0;
                 }
                 goto seq;
             case 5:
@@ -2747,7 +2747,7 @@ void func_801808C4(Unkstruct_801202A0 *param_1)
             case 6:
             default:
             seq:
-                *(u16 *)((u8 *)param_1 + 0xe4) = 0x1e;
+                param_1->blkDC.f.extC.kSC02_000_801808C4.unkE4 = 0x1e;
                 param_1->unk5C.h.unk5E.u = 0;
                 param_1->unk5C.h.unk5C.u = 0xaa10;
                 guess_UpdateActorModelMatrix(param_1);

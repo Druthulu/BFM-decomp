@@ -31,7 +31,7 @@ Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, Unkstruct_801202A0 *a1) {
     if (a1 == 0) {
         p = aGObjectTable;
     } else {
-        p = (Unkstruct_801202A0 *)a1 + 1;
+        p = a1 + 1;
     }
     if (p != end) {
         for (;;) {

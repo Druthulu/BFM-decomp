@@ -3077,11 +3077,11 @@ void func_8017CE3C(s32 a0) {
     ((Unkstruct_80126B58 *)s0)->unk234.val = 0;
     guess_SetTexAnim(s0, 0x1C);
 
-    v0 = ((Unkstruct_80126B58 *)s0)->unkF2 << 4;
+    v0 = ((Unkstruct_80126B58 *)s0)->unkF2.s << 4;
     a3 = *(s32 *)((s32)&D_8018B4E0 + v0);
     func_80146DE8((s32 *)s0, 0, 0, a3);
 
-    v0 = ((Unkstruct_80126B58 *)s0)->unkF2 << 4;
+    v0 = ((Unkstruct_80126B58 *)s0)->unkF2.s << 4;
     guess_SetVertSpeed((s32 *)s0, (s32)*(void **)((s32)&D_8018B4E4 + v0));
 
     func_80149020((s32 *)s0);
@@ -3129,7 +3129,7 @@ void func_8017CEF4(s32 a0) {
     guess_SetVelocityFromMoveVector(a0);
 
     guess_ApplyVelocity((s32 *)a0);
-    guess_AddVertSpeed(a0, D_8018B4E8[((Unkstruct_80126B58 *)a0)->unkF2].next);
+    guess_AddVertSpeed(a0, D_8018B4E8[((Unkstruct_80126B58 *)a0)->unkF2.s].next);
     guess_ApplyVertSpeed(a0);
 
     *(s16 *)(s0 + 0x12) = s1;

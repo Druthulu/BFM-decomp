@@ -4,9 +4,9 @@ extern u8 *func_8012913C(s32 a0);
 u8 *func_801290DC(s32 a0, SVECTOR *a1) {
     u8 *v1 = func_8012913C(a0 & 0xFFFF);
     if (v1 != 0) {
-        *(u16 *)(v1 + 0x6) = *(u16 *)((u8 *)a1 + 0x0);
-        *(u16 *)(v1 + 0xA) = *(u16 *)((u8 *)a1 + 0x2);
-        *(u16 *)(v1 + 0xE) = *(u16 *)((u8 *)a1 + 0x4);
+        *(u16 *)(v1 + 0x6) = (u16)a1->vx;
+        *(u16 *)(v1 + 0xA) = (u16)a1->vy;
+        *(u16 *)(v1 + 0xE) = (u16)a1->vz;
     }
     return v1;
 }

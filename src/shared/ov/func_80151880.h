@@ -3,7 +3,7 @@
 s32 func_80151880(Unkstruct_80126B58 *a0) {
     u16 h;
     s32 v1;
-    h = *(u16*)((u8 *)a0 + 0x3E);
+    h = a0->unk3E.u;
     v1 = h & 0xFF;
     if (v1 == 0x1B) return 1;
     if (v1 == 0x1C) return 1;

@@ -2891,9 +2891,9 @@ success:
         uVar2 = 0x2d0;
     }
     param_1->unk1C.s = uVar2;
-    uVar2 = *(unsigned short *)((u8 *)param_1 + 2);
+    uVar2 = param_1->unk2.u;
     uVar2 = uVar2 + 1;
-    *(unsigned short *)((u8 *)param_1 + 2) = uVar2;
+    param_1->unk2.u = uVar2;
 }
 
 
@@ -2918,7 +2918,7 @@ void func_8016B5C0(Unkstruct_8011D030 *param_1) {
     s16 *psVar5;
     s32 i;
 
-    iVar4 = (Unkstruct_800B5BD8 *)param_1->unk18.val;
+    iVar4 = param_1->unk18.s;
     if (((s32 (*)(void))func_8016B9F8)() != 0) {
         goto L984;
     }
@@ -3139,7 +3139,7 @@ s32 func_8016BBE0(Unkstruct_8011D030 *param_1) {
         guess_UpdateAttachedPos(((int)param_1));
         func_8001CF00(iVar1);
         iVar1->head.unk10.w.unk10.s = 0;
-        temp = CAST_WIDTH(int, ((int)param_1), 0x2c);
+        temp = param_1->unk2C.val.s;
         iVar1->head.unk10.w.unk14.s = 0;
         iVar1->head.unk18.w.unk1A.s = 0;
         iVar1->head.unk18.w.unk18.s = 0;
@@ -3253,10 +3253,10 @@ s32 func_8016BEA0(Unkstruct_8011D030 *param_1)
 
     iVar2 = (void *)param_1->unk20.s;
     guess_UpdateAttachedPos(param_1);
-    uVar1 = *(unsigned short *)(((int)param_1) + 0x10) - 0x18;
-    *(unsigned short *)(((int)param_1) + 0x10) = uVar1;
-    *(unsigned short *)((u8 *)iVar2 + 0x1a) = *(unsigned short *)((u8 *)iVar2 + 0x1a) + uVar1;
-    *(unsigned short *)((u8 *)iVar2 + 0x12) = (*(unsigned short *)((u8 *)iVar2 + 0x12) + 0x22) & 0xfff;
+    uVar1 = param_1->unk10.i.lo.u - 0x18;
+    param_1->unk10.i.lo.u = uVar1;
+    iVar2->head.unk18.w.unk1A.u = iVar2->head.unk18.w.unk1A.u + uVar1;
+    iVar2->head.unk10.w.unk12.u = (iVar2->head.unk10.w.unk12.u + 0x22) & 0xfff;
     ((void (*)(int, void *, void *, int))func_8016BFA8)(((int)param_1), &(*(int *)&D_801847F4), &(*(int *)&D_801847F8), (u8 *)iVar2 + 0x18);
     if (iVar2->head.unk18.w.unk1A.s < 0) {
         ((void (*)(int))guess_FreeSmallObject)(((int)param_1));
@@ -3314,10 +3314,10 @@ void func_8016BFD0(Unkstruct_8011D030 *a0, CVECTOR *a1, CVECTOR *a2, Unkstruct_8
     Unkstruct_800B5BD8 *iVar5 = a0->unk20.s;
 
     a4->flags.u = 0x50000000;
-    *(W *)((s32)a4 + 0x20) = *(W *)a1;
-    *(W *)((s32)a4 + 0x24) = *(W *)a1;
-    *(W *)((s32)a4 + 0x28) = *(W *)a2;
-    *(W *)((s32)a4 + 0x2c) = *(W *)a2;
+    a4->unk20.v3.w[0] = *(W *)a1;
+    a4->unk20.v3.w[1] = *(W *)a1;
+    a4->unk20.v3.w[2] = *(W *)a2;
+    a4->unk20.v3.w[3] = *(W *)a2;
 
     v1.x = a0->unk4.i.hi.u;
     v1.y = a0->unk8.i.hi.u;
@@ -3989,11 +3989,11 @@ void func_8016D688(Unkstruct_8011D030 *param_1)
         *(unsigned short *)(iVar2 + 0x1A) = 0x1400;
         *(unsigned int *)(iVar2 + 4) = *(unsigned int *)(iVar2 + 4) | 0x50000000;
         iVar3 = param_1->unk30.val.s;
-        *(unsigned short *)((u8 *)param_1 + 0x28) = *(unsigned short *)(iVar3 + 0x36);
-        *(unsigned short *)((u8 *)param_1 + 0x12) = *(unsigned short *)(iVar3 + 6);
+        param_1->unk24.w.unk28.u = *(unsigned short *)(iVar3 + 0x36);
+        param_1->unk10.i.hi.u = *(unsigned short *)(iVar3 + 6);
         param_1->unk14.i.hi.s = *(unsigned short *)(iVar3 + 0xA) - 0x28;
-        *(unsigned short *)((u8 *)param_1 + 0x1A) = *(unsigned short *)(iVar3 + 0xE);
-        *(unsigned short *)((u8 *)param_1 + 2) = *(unsigned short *)((u8 *)param_1 + 2) + 1;
+        param_1->unk18.i.hi.u = *(unsigned short *)(iVar3 + 0xE);
+        param_1->unk2.u = param_1->unk2.u + 1;
     }
 }
 
@@ -4458,7 +4458,7 @@ void func_8016E95C() {
     extern Handler D_8018174C[];
 
     Entry_tag *p;
-    for (p = ((Entry_tag *)&D_80115218); p < &((Entry_tag *)&D_80115218)[4]; p++) {
+    for (p = (&D_80115218); p < &(&D_80115218)[4]; p++) {
         if (p->f0 != 0) {
             D_8018174C[p->f1](p);
         }

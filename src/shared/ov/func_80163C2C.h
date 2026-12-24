@@ -59,8 +59,8 @@ void func_80163C2C(Ent_80164930_80164930 *param_1) {
         iVar4->unk184.s = (s32)obj;
         iVar4->unk44.u = iVar4->unk44.u | 0x20;
         tmp = obj->unk36.u;
-        iVar4->unk18A = 0;
-        iVar4->unk188 = 0;
+        iVar4->unk18A.s = 0;
+        iVar4->unk188.s = 0;
         iVar4->unk194 = tmp;
         ((void (*)(void *, s32, s32, s32))func_80146DE8)(param_1, 0, 0, 0xc0000);
         if (D_8011DB10 == 0) {

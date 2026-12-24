@@ -9,15 +9,15 @@ void func_80147514(Unkstruct_80126B58 *arg0) {
         buf.vy = -0xFFF;
     }
     if (arg0->unk12E != 0) {
-        buf.vx = (u16)buf.vx + *(u16 *)((u8 *)arg0 + 0x128);
-        buf.vy = (u16)buf.vy + *(u16 *)((u8 *)arg0 + 0x12A);
-        buf.vz = (u16)buf.vz + *(u16 *)((u8 *)arg0 + 0x12C);
+        buf.vx = (u16)buf.vx + arg0->unk128.u;
+        buf.vy = (u16)buf.vy + arg0->unk12A.u;
+        buf.vz = (u16)buf.vz + arg0->unk12C.u;
     }
-    arg0->unk118 = guess_EaseToward(arg0->unk118, buf.vx, 8);
-    arg0->unk11A = guess_EaseToward(arg0->unk11A, buf.vy, 8);
-    arg0->unk11C = guess_EaseToward(arg0->unk11C, buf.vz, 8);
-    buf.vx = *(u16 *)((u8 *)arg0 + 0x118);
-    buf.vy = *(u16 *)((u8 *)arg0 + 0x11A);
-    buf.vz = *(u16 *)((u8 *)arg0 + 0x11C);
+    arg0->unk118.s = guess_EaseToward(arg0->unk118.s, buf.vx, 8);
+    arg0->unk11A.s = guess_EaseToward(arg0->unk11A.s, buf.vy, 8);
+    arg0->unk11C.s = guess_EaseToward(arg0->unk11C.s, buf.vz, 8);
+    buf.vx = arg0->unk118.u;
+    buf.vy = arg0->unk11A.u;
+    buf.vz = arg0->unk11C.u;
     func_800129CC((s32)&buf, (u8 *)arg0 + 0x100);
 }

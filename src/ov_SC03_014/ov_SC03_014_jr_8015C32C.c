@@ -1559,7 +1559,7 @@ s32 func_8015CD20(s32 arg0) {
     ((void(*)())func_80149FB0)();
     if (((s32(*)(Unkstruct_80126B58 *))guess_IsConfirmPressed)(((Unkstruct_80126B58 *)arg0)) != 0) {
         D_8018DC08[((Unkstruct_80126B58 *)arg0)->unk0](((Unkstruct_80126B58 *)arg0));
-        ((Unkstruct_80126B58 *)arg0)->unk1BC = 0xA;
+        ((Unkstruct_80126B58 *)arg0)->unk1BC.s = 0xA;
         ((s32(*)(Unkstruct_80126B58 *))guess_EnterJumpStateAndLaunch)(((Unkstruct_80126B58 *)arg0));
         if (((s32(*)(Unkstruct_80126B58 *))func_80148AFC)(((Unkstruct_80126B58 *)arg0)) & 0xFF) {
             ((void(*)(Unkstruct_80126B58 *, u8 *))guess_SetMoveVector)(((Unkstruct_80126B58 *)arg0), &D_8018DBBC);

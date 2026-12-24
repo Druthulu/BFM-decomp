@@ -226,7 +226,7 @@ void func_800CCFDC(Unkstruct_80126B58 *arg0) {
         guess_SetWaitTimer_2((s32 *)arg0, 8);
         guess_NextStep(arg0);
     } else {
-        CAST_SIGN(s32, (s32)arg0, 0x44) |= 0x1000;
+        arg0->unk44.s |= 0x1000;
     }
 }
 
@@ -272,7 +272,7 @@ void func_800CD0DC(Unkstruct_80126B58 *arg0) {
             arg0->unk2.u = 1;
         }
     } else {
-        CAST_SIGN(s32, (s32)arg0, 0x44) |= 0x1000;
+        arg0->unk44.s |= 0x1000;
     }
 }
 
@@ -415,10 +415,10 @@ s32 func_800CD494(void *a0) {
 
     s0 = (s32)a0;
     s1 = s0->unk20.h;
-    CAST_SIGN(s32, (u8 *)s0, 0x44) |= 2;
+    s0->unk44.s |= 2;
     v0 = guess_GetPadPressed((s32 *)a0);
     if (v0 & 0x90) {
-        CAST_WIDTH(u16, (u8 *)s0, 0x240) = 0;
+        s0->unk240.i.lo = 0;
         guess_PlaySoundUnlessSkipped(0x8E4);
     }
     v0 = guess_GetPadHeld((s32 *)s0);
@@ -430,12 +430,12 @@ s32 func_800CD494(void *a0) {
         if ((s16)v0 >= 0x201) {
             s0->unk246.u = 0x200;
         }
-        v0 = CAST_WIDTH(u16, (u8 *)s0, 0x240);
+        v0 = s0->unk240.i.lo;
         v1 = s0->unk246.u;
         v0 = v0 + v1;
-        CAST_WIDTH(u16, (u8 *)s0, 0x240) = v0;
+        s0->unk240.i.lo = v0;
         if ((s16)v0 >= 0x1000) {
-            CAST_WIDTH(u16, (u8 *)s0, 0x240) = 0;
+            s0->unk240.i.lo = 0;
             guess_PlaySoundUnlessSkipped(0x8E4);
         }
     } else {
@@ -452,7 +452,7 @@ s32 func_800CD494(void *a0) {
     v0 = v0 & 0xFFF;
     s0->unk244.u = v0;
     s1->unk10.w.unk12.u = v0;
-    if (CAST_SIGN(s16, (u8 *)s0, 0x246) == 0) {
+    if (s0->unk246.s == 0) {
         func_801599A4((void *)s0);
         func_80159B3C((void *)s0);
         rv = 1;
@@ -553,7 +553,7 @@ extern void guess_FreeObjectAndSubObject_26(void);
 void func_800CD7D8(Ent_80164930_80164930 *a0) {
     Unkstruct_8001C9D0 *s0;
     Unkstruct_80126B58 *s2;
-    s2 = (Unkstruct_80126B58 *)a0->unk4C.val;
+    s2 = a0->unk4C.p;
     s0 = (Unkstruct_8001C9D0 *)func_8014659C();
     a0->unk20.p = s0;
     if (s0 != 0) {
@@ -580,7 +580,7 @@ void func_800CD884(Unkstruct_80126B58 *arg0) {
     u16 t2;
 
     s0 = arg0->unk20.h;
-    if (CAST_SIGN(s16, (s32)arg0, 0x60) != 0) {
+    if (arg0->unk60.s != 0) {
         w = s0->unk18.w.unk18.u + 0x100;
         s0->unk18.w.unk18.u = w;
         if ((s16)w > 0x1000) {
@@ -624,7 +624,7 @@ void func_800CD96C(Ent_80164930_80164930 *param_1) {
     Unkstruct_8001C9D0 *hdr;
     RenderHead *model;
 
-    work = (Unkstruct_80126B58 *)param_1->unk4C.val;
+    work = param_1->unk4C.p;
     hdr = work->unk20.m;
     model = param_1->unk20.h;
     param_1->unk4.i.hi.s = hdr->unk34.f.unk48;
@@ -750,7 +750,7 @@ extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(void *a0);
 
 void func_800CDCA8(Ent_80164930_80164930 *arg0) {
-    RenderHead *ptr = (RenderHead *)(CAST_SIGN(s16 *, (s32)arg0, 0x20));
+    RenderHead *ptr = (RenderHead *)((s16 *)arg0->unk20.p);
     s32 val;
 
     if (guess_TickWaitTimer_2((s32)arg0) != 0) {
@@ -799,7 +799,7 @@ void func_800CDD9C(Ent_80164930_80164930 *param_1) {
     u16 d;
     u16 x;
 
-    iVar1 = (Unkstruct_80126B58 *)param_1->unk4C.val;
+    iVar1 = param_1->unk4C.p;
     iVar2 = (Unkstruct_800B5BD8 *)func_80146578();
     param_1->unk20.s = iVar2;
     if (iVar2 != 0) {
@@ -812,9 +812,9 @@ void func_800CDD9C(Ent_80164930_80164930 *param_1) {
         iVar2->head.unk10.w.unk12.u = d;
         iVar2->head.unk10.w.unk10.u = x;
         iVar2->head.unk10.w.unk14.u = iVar1->unk20.m->head.unk10.w.unk14.u;
-        param_1->unk60.u = iVar1->unk100;
-        param_1->unk62.u = iVar1->unk102;
-        param_1->unk64.u = iVar1->unk104;
+        param_1->unk60.u = iVar1->unk100.u;
+        param_1->unk62.u = iVar1->unk102.u;
+        param_1->unk64.u = iVar1->unk104.u;
         iVar2->head.unk18.w.unk1A.u = 0x1000;
         iVar2->head.unk18.w.unk18.u = 0x1000;
         func_80146DE8((s32 *)param_1, 0, 0, 0xFFE00000);
@@ -841,7 +841,7 @@ void func_800CDEB4(Ent_80164930_80164930 *arg0) {
     u16 var;
     s32 sp18[8];
 
-    s1 = (RenderHead *)(CAST_SIGN(s32 *, (u8 *)arg0, 0x20));
+    s1 = (RenderHead *)((s32 *)arg0->unk20.p);
     if (guess_TickWaitTimer_2((s32)arg0) != 0) {
         guess_NextStep(arg0);
     } else {

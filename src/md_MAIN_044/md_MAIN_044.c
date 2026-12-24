@@ -86,9 +86,9 @@ void func_800CCD2C(s32 param_1) {
     param_12 = param_1;
 
     p1 = param_12;
-    s0 = (Unkstruct_8001C9D0 *)p1->unk20.val;
+    s0 = p1->unk20.p;
     if (func_800CCF30((void *)param_12) == 0) {
-        v0 = CAST_SIGN(u16, (u8 *)s0, 0x18) + 0x100;
+        v0 = s0->head.unk18.w.unk18.u + 0x100;
         s0->head.unk18.w.unk18.s = v0;
         if (v0 >= 0x1001) {
             v0 = 0x1000;
@@ -109,7 +109,7 @@ extern void func_800CCE88(Ent_80164930_80164930 *param_1);
 
 void func_800CCDB0(Ent_80164930_80164930 *param_1) {
     Unkstruct_80126B58 *s2 = param_1->unk4C.p;
-    Unkstruct_8001C9D0 *s1 = (Unkstruct_8001C9D0 *)param_1->unk20.val;
+    Unkstruct_8001C9D0 *s1 = param_1->unk20.p;
     s32 a1val;
     s32 v0;
 
@@ -230,7 +230,7 @@ void func_800CD050(Ent_80164930_80164930 *arg0) {
         return;
     }
     arg0->unk60.u -= 1;
-    if (CAST_SIGN(s16, (u8 *)arg0, 0x60) < 0) {
+    if (arg0->unk60.s < 0) {
         arg0->unk60.u = 0;
     }
     if (guess_g_FrameCounter & 3) {
@@ -240,7 +240,7 @@ void func_800CD050(Ent_80164930_80164930 *arg0) {
     for (i = 0; i < 3; i++) {
         acc |= func_80146608(9, ptr, 0, -30, 0, (arg0->f50.val)++, 0, 12, 1);
     }
-    if ((CAST_SIGN(s16, (u8 *)arg0, 0x60) == 0) && (acc != 0)) {
+    if ((arg0->unk60.s == 0) && (acc != 0)) {
         guess_PlaySoundUnlessSkipped(0x747);
         arg0->unk60.u = 0xF;
     }
@@ -289,14 +289,14 @@ void func_800CD1D4(Ent_80164930_80164930 *s1) {
     if (s0 != NULL) {
         func_8001CC3C(s0, D_800CE1E8, 0x238, 0x180);
         s0->head.unk24.b.unk27.u = 0x21;
-        CAST_MISALIGNED(s32, (u8 *)s0, 4) |= 0x40000000;
+        s0->head.unk4.s |= 0x40000000;
         guess_TransformPosByObjMatrix((s32)s2, (s32)((u8 *)s1 + 0x4));
         func_800CD5EC(s1);
-        v0 = (RenderHead *)s2->unk20.val;
-        { RenderHead *d = &s0->head, *s = (RenderHead *)v0; d->unk10.m = s->unk10.m; }
-        s1->unk60.u = s2->unk100;
-        s1->unk62.u = s2->unk102;
-        s1->unk64.u = s2->unk104;
+        v0 = s2->unk20.h;
+        { RenderHead *d = &s0->head, *s = v0; d->unk10.m = s->unk10.m; }
+        s1->unk60.u = s2->unk100.u;
+        s1->unk62.u = s2->unk102.u;
+        s1->unk64.u = s2->unk104.u;
         func_800CD834(s1);
         guess_SetMoveVector(s1, D_800CE230);
         ((void (*)(void *, s32))guess_SetWaitTimer_2)(s1, 0x20);
@@ -337,7 +337,7 @@ void func_800CD2EC(Ent_80164930_80164930 *s1) {
     Unkstruct_800B5BD8 *s2;
     s32 v0;
 
-    s2 = (Unkstruct_800B5BD8 *)s1->unk20.val;
+    s2 = s1->unk20.s;
     if (guess_TickWaitTimer_2((s32)s1) == 0) {
         if ((*(u16 *)&guess_g_FrameCounter & 3) == 0) {
             func_800CD57C(s1);
@@ -445,7 +445,7 @@ void func_800CD57C(Unkstruct_80126B58 *arg0) {
 
 void func_800CD5EC(Unkstruct_80126B58 *a0) {
     func_800CD758((s32)a0);
-    a0->unk66 = (a0->unk50 * 1365) & 0xFFF;
+    a0->unk66.u = (a0->unk50 * 1365) & 0xFFF;
 }
 
 
@@ -467,19 +467,19 @@ void func_800CD63C(Unkstruct_80126B58 *a0, MATRIX *a1)
     s32 r;
 
     t = 0x20 - a0->unk1C;
-    r = rsin(CAST_SIGN(s16, (u8 *)a0, 0x66));
+    r = rsin(a0->unk66.s);
     sp10[0] = ((((t << 17) >> 16) * r) / 4096);
-    r = rcos(CAST_SIGN(s16, (u8 *)a0, 0x66));
+    r = rcos(a0->unk66.s);
     sp10[1] = ((((t << 17) >> 16) * r) / 4096);
     sp10[2] = 0;
 
-    sp20 = *(MATRIX *)a1;
+    sp20 = *a1;
 
     func_80015A2C((u8 *)a0 + 0x58, (s32)&sp20 + 0x14);
     guess_RotTransSVWithMatrix((s32)&sp20, (s32)sp10, (s32)sp18);
     func_80015954((s32)sp18, (u8 *)a0 + 4);
 
-    a0->unk66 = (a0->unk66 + 0xE3) & 0xFFF;
+    a0->unk66.u = (a0->unk66.u + 0xE3) & 0xFFF;
 }
 
 

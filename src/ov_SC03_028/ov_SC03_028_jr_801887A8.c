@@ -4966,7 +4966,7 @@ void func_8018B540(s32 a0)
 {
     s32 s0 = a0;
 
-    func_8014BC44(s0, ((Unkstruct_80126B58 *)s0)->unkF2);
+    func_8014BC44(s0, ((Unkstruct_80126B58 *)s0)->unkF2.s);
     ((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.w.unk10.u = 0;
     ((Unkstruct_80126B58 *)s0)->unkA8.u = 0x20;
     ((void (*)(s32))func_80151664)(s0);
@@ -5108,7 +5108,7 @@ extern void func_80151664(s32 a0v);
 void func_8018B87C(s32 a0)
 {
     s32 s0 = a0;
-    func_8014BC44(s0, ((Unkstruct_80126B58 *)s0)->unkF2);
+    func_8014BC44(s0, ((Unkstruct_80126B58 *)s0)->unkF2.s);
     ((Unkstruct_80126B58 *)s0)->unk20.m->head.unk10.w.unk10.u = 0;
     ((Unkstruct_80126B58 *)s0)->unkA8.u = 0x20;
     ((void (*)(s32))func_80151664)(s0);

@@ -6610,7 +6610,7 @@ void func_801813D0(s32 a0) {
     guess_StartActorSequence(s0, D_801B0ED4);
 
     dur = 0xB4;
-    ((Unkstruct_80126B58 *)s0)->unk100 = (rand() & 3) + 1;
+    ((Unkstruct_80126B58 *)s0)->unk100.u = (rand() & 3) + 1;
     CAST_WIDTH(s32, s0, 0xE0) = dur;
     ((Unkstruct_80126B58 *)s0)->unk84 = 1;
 
@@ -6862,7 +6862,7 @@ void func_80181A44(s32 a0) {
     }
 
     ((Unkstruct_80126B58 *)s0)->unk84 = 0xA;
-    ((Unkstruct_80126B58 *)s0)->unk102 = 1;
+    ((Unkstruct_80126B58 *)s0)->unk102.u = 1;
     func_800291A0(0xCC, 1);
 
     CAST_WIDTH(u16, s0, 0x5C) = 0;

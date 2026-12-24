@@ -5,6 +5,6 @@ extern SVECTOR D_80126B38;
 extern s16 D_80126B3E;
 void func_80173460(s32 a0, SVECTOR *a1) {
     func_801734BC(a0, a1);
-    D_80126B38 = *(SVECTOR *)a1;
+    D_80126B38 = *a1;
     D_80126B3E = 1;
 }

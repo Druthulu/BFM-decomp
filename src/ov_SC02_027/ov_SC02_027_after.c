@@ -2225,7 +2225,7 @@ extern M2C_UNK D_8018CF74;
 void func_801520DC(s32 arg0)
 {
     guess_StartPadVibration(&guess_g_RumblePatternFade);
-    func_80151204(arg0, ((Unkstruct_80126B58 *)arg0)->unkF2);
+    func_80151204(arg0, ((Unkstruct_80126B58 *)arg0)->unkF2.s);
     func_80149020(arg0);
     func_801472C8(arg0);
     ((Unkstruct_80126B58 *)arg0)->unkDE.s = 0x10;
@@ -2291,9 +2291,9 @@ void func_801523F4(s32 arg0)
 
     ((void (*)(s32, s32))guess_SetWaitTimer_2)(arg0, 0);
     guess_StartPadVibration(&guess_g_RumblePatternFade);
-    ((void (*)(s32, s32))func_80151204)(arg0, ((Unkstruct_80126B58 *)arg0)->unkF2);
+    ((void (*)(s32, s32))func_80151204)(arg0, ((Unkstruct_80126B58 *)arg0)->unkF2.s);
     if ((s16)func_80012A60((s32)((Unkstruct_80126B58 *)arg0)->unk20.m->head.unk10.w.unk12.s,
-                           (s32)((Unkstruct_80126B58 *)arg0)->unkF4) >= 0x401) {
+                           (s32)((Unkstruct_80126B58 *)arg0)->unkF4.s) >= 0x401) {
         ((void (*)(s32, s32))guess_SetAnimScript)(arg0, (s32)&D_800D5880);
     } else {
         ((void (*)(s32, s32))guess_SetAnimScript)(arg0, (s32)&D_800D58AC);
@@ -2358,7 +2358,7 @@ extern M2C_UNK D_8018CFBC;
 void func_801528B0(s32 arg0)
 {
     guess_StartPadVibration(&guess_g_RumblePatternFade);
-    func_80151204(arg0, ((Unkstruct_80126B58 *)arg0)->unkF2);
+    func_80151204(arg0, ((Unkstruct_80126B58 *)arg0)->unkF2.s);
     func_80149020(arg0);
     guess_SetAnimScript(arg0, &D_800D5880);
     guess_PlaySoundUnlessSkipped(0x451);
@@ -2424,7 +2424,7 @@ extern M2C_UNK D_8018CFEC;
 void func_80152DA8(s32 arg0)
 {
     guess_StartPadVibration(&D_80062C14);
-    func_80151204(arg0, ((Unkstruct_80126B58 *)arg0)->unkF2);
+    func_80151204(arg0, ((Unkstruct_80126B58 *)arg0)->unkF2.s);
     func_80149020(arg0);
     guess_SetAnimScript(arg0, &D_800D5880);
     guess_PlaySoundUnlessSkipped(0x451);

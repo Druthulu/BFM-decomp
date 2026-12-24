@@ -17,8 +17,8 @@ void func_8018825C(Unkstruct_801202A0 *param_1) {
     Unkstruct_801202A0 *entity;
     Unkstruct_801202A0 *other;
     s32 r;
-    v0 = *(s32 *)((u8 *)param_1 + 0xE0) - 1;
-    *(s32 *)((u8 *)param_1 + 0xE0) = v0;
+    v0 = param_1->blkDC.f.extC.kSC02_000_8018825C.unkE0 - 1;
+    param_1->blkDC.f.extC.kSC02_000_8018825C.unkE0 = v0;
     if (v0 == 0) {
         param_1->unk4C = 0x4000;
     }
@@ -33,11 +33,11 @@ void func_8018825C(Unkstruct_801202A0 *param_1) {
             guess_SnapActorToGround((u8 *)entity);
         }
     }
-    v0 = *(s32 *)((u8 *)param_1 + 0xE4) - 1;
-    *(s32 *)((u8 *)param_1 + 0xE4) = v0;
+    v0 = param_1->blkDC.f.extC.kSC02_000_8018825C.unkE4 - 1;
+    param_1->blkDC.f.extC.kSC02_000_8018825C.unkE4 = v0;
     if (v0 == 0) {
         guess_SpawnActorType1C(param_1, 0);
-        *(s32 *)((u8 *)param_1 + 0xE4) = 4;
+        param_1->blkDC.f.extC.kSC02_000_8018825C.unkE4 = 4;
     }
     other = param_1->unk64;
     if (other->unkC.i.hi.s - 0x80 < param_1->unkC.i.hi.s) {

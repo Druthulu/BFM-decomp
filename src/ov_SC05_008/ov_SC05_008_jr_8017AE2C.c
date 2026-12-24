@@ -3448,7 +3448,7 @@ void func_8017D098(s32 param_1) {
     func_8014BF8C(4);
     func_800291A0(0xE0, 0);
     ((Unkstruct_80126B58 *)param_1)->unk136.u = 3;
-    ((Unkstruct_80126B58 *)param_1)->unk130 = 0;
+    ((Unkstruct_80126B58 *)param_1)->unk130.u = 0;
     ((Unkstruct_80126B58 *)param_1)->unk132.s = 0x800;
     func_8014706C((void *)param_1);
     guess_SetAnimScript((s32 *)param_1, (s32)&D_80186404);
@@ -3653,7 +3653,7 @@ void func_8017D4E8(void *param_1) {
     func_8014BF8C(4);
     func_800291A0(0xE0, 1);
     ((Unkstruct_80126B58 *)param_1)->unk136.u = 3;
-    ((Unkstruct_80126B58 *)param_1)->unk130 = 0;
+    ((Unkstruct_80126B58 *)param_1)->unk130.u = 0;
     ((Unkstruct_80126B58 *)param_1)->unk132.s = 0x800;
     func_8014706C(param_1);
     guess_SetAnimScript((s32 *)param_1, (s32)&D_80186404);
@@ -3705,7 +3705,7 @@ void func_8017D668(void *param_1) {
     func_8014BF8C(4);
     func_800291A0(0xE0, 2);
     ((Unkstruct_80126B58 *)param_1)->unk136.u = 3;
-    ((Unkstruct_80126B58 *)param_1)->unk130 = 0;
+    ((Unkstruct_80126B58 *)param_1)->unk130.u = 0;
     ((Unkstruct_80126B58 *)param_1)->unk132.s = 0x800;
     func_8014706C(param_1);
     guess_SetAnimScript((s32 *)param_1, (s32)&D_80186404);

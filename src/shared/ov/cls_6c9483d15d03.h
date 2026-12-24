@@ -7,15 +7,15 @@ void SHARED_FN(Unkstruct_80126B58 *param_1) {
 
     iVar1 = param_1->unk234.val;
     param_1->unk234.val = iVar1 + 1;
-    iVar2->unk4.i.hi.s = (s16)D_8018DE88[iVar1] + iVar2->unk78->unkC;
+    iVar2->unk4.i.hi.s = (s16)D_8018DE88[iVar1] + iVar2->unk78->unkC.s;
 
     iVar1 = param_1->unk234.val;
     param_1->unk234.val = iVar1 + 1;
-    iVar2->unk8.i.hi.s = (s16)D_8018DE88[iVar1] + iVar2->unk78->unkE;
+    iVar2->unk8.i.hi.s = (s16)D_8018DE88[iVar1] + iVar2->unk78->unkE.s;
 
     iVar1 = param_1->unk234.val;
     param_1->unk234.val = iVar1 + 1;
-    iVar2->unkC.i.hi.s = (s16)D_8018DE88[iVar1] + iVar2->unk78->unk10;
+    iVar2->unkC.i.hi.s = (s16)D_8018DE88[iVar1] + iVar2->unk78->unk10.s;
 
     guess_TransformPosByObjMatrix(param_1, (u8 *)iVar2 + 4);
 }

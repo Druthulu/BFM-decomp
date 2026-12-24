@@ -163,7 +163,7 @@ void func_800128EC(Blk16_956C *a0, void *a1)
     s32 mn;
     s32 t;
 
-    vec = *(Blk16_956C *)a0;
+    vec = *a0;
     mn = func_80049440(vec.a);
     t = func_80049440(vec.b);
     if (t < mn) {
@@ -968,7 +968,7 @@ extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 void func_80014168(void *a0, SVECTOR *a1) {
     Blk8 local;
 
-    local = *(Blk8 *)a1;
+    local = *a1;
     ApplyMatrixSV(a0, &local, a1);
 }
 
@@ -976,7 +976,7 @@ void func_800141AC(s32 a0, Blk16_8018A8B8 *a1)
 {
     B16x local;
 
-    local = *(B16x *)a1;
+    local = *a1;
     ApplyMatrixLV(a0, &local, (s32)a1);
 }
 
@@ -4316,7 +4316,7 @@ void func_80017E8C(MATRIX *arg0)
 {
     MATRIX m;
 
-    m = *(MATRIX *)arg0;
+    m = *arg0;
     CompMatrix(&guess_g_CameraWsMatrix, &m, &m);
     SetRotMatrix(&m);
     SetTransMatrix(&m);
@@ -8188,7 +8188,7 @@ void func_8001C2C4(Unkstruct_8001C9D0 *a0) {
 
     GsGetLw((s32)s1, (s32)stack_buf);
 
-    CAST_WIDTH(s32, (u8 *)a0, 0x24) = 0;
+    a0->head.unk24.w = 0;
 }
 
 void func_8001C320(Unkstruct_8001C9D0 *a0, s32 a1)
@@ -8433,7 +8433,7 @@ void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1) {
     GsInitCoordinate2(0, (void *)base);
     GsGetLw(base, (s32)local_buf);
 
-    CAST_WIDTH(s32, (u8 *)a0, 0x24) = (s32)a1;
+    a0->head.unk24.w = (s32)a1;
     if (a1 != 0) {
         a0->head.unk20.s = (s32)&D_80063548;
         if (*a1 != 0) {
@@ -8588,7 +8588,7 @@ void func_8001CB00(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3) {
     a0->head.unk28.w.unk28.s = (s16)a2;
     a0->head.unk28.w.unk2A.u = (s16)a3;
     a0->head.unk20.s = (s32)a1;
-    CAST_WIDTH(s32, (u8 *)a0, 0x4) = 0x8000000;
+    a0->head.unk4.s = 0x8000000;
     a0->head.unk2C.u = 0;
 }
 
@@ -8600,7 +8600,7 @@ void func_8001CB6C(Unkstruct_800B5BD8 *a0, s32 a1, s32 a2, s32 a3) {
     a0->head.unk28.w.unk28.s = (s16)a2;
     a0->head.unk28.w.unk2A.u = (s16)a3;
     a0->head.unk20.s = (s32)a1;
-    CAST_WIDTH(s32, (u8 *)a0, 0x4) = 0xC000040;
+    a0->head.unk4.s = 0xC000040;
     a0->head.unk2C.u = 0;
 }
 
@@ -8707,7 +8707,7 @@ void func_8001CE68(Unkstruct_800B5BD8 *a0, s32 a1) {
     func_8001CF48(a0);
     a0->head.unk2.s = 0x8;
     a0->head.unk24.b.unk27.u = 0xBA;
-    CAST_WIDTH(s32, (u8 *)a0, 0x4) |= 0x400000;
+    a0->head.unk4.s |= 0x400000;
     a0->head.unk20.s = a1;
 }
 
@@ -8735,28 +8735,28 @@ void func_8001CF30(s32 *a0) {
 
 void func_8001CF48(Unkstruct_800B5BD8 *a0) {
     a0->head.unk0.u = 2;
-    CAST_WIDTH(s16, (u8 *)a0, 0x1C) = 0x1000;
+    a0->head.unk18.w.unk1C.s = 0x1000;
     a0->head.unk18.w.unk1A.u = 0x1000;
     a0->head.unk18.w.unk18.u = 0x1000;
     a0->unk32.s = 0;
-    CAST_WIDTH(s16, (u8 *)a0, 0x30) = 0;
+    a0->unk30.s = 0;
     a0->head.unk2E.u = 0;
     a0->head.unk2C.u = 0;
     a0->head.unk24.b.unk27.u = 0;
     a0->head.unk18.w.unk1E.s = 0;
-    CAST_WIDTH(s16, (u8 *)a0, 0x14) = 0;
+    a0->head.unk10.w.unk14.s = 0;
     a0->head.unk10.w.unk12.u = 0;
     a0->head.unk10.w.unk10.u = 0;
     a0->head.unk8.w.unkE.u = 0;
     a0->head.unk8.w.unkC.u = 0;
     a0->head.unk8.w.unkA.u = 0;
     a0->head.unk8.w.unk8.u = 0;
-    CAST_WIDTH(s32, (u8 *)a0, 0x04) = 0;
+    a0->head.unk4.s = 0;
     a0->head.unk20.s = 0;
     a0->head.unk24.b.unk26 = 0x80;
     a0->head.unk24.b.unk25.u = 0x80;
     a0->head.unk24.b.unk24.u = 0x80;
-    CAST_WIDTH(s32, (u8 *)a0, 0x34) = 0;
+    a0->unk34.s = 0;
     a0->head.unk2C.u = 0;
 }
 

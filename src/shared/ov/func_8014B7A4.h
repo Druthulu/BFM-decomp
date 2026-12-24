@@ -53,7 +53,7 @@ check_end:
             v0 = s1->unk30.s + 0x1555;
         }
         s1->unk30.s = v0;
-        if (*(s16 *)((u8 *)s1 + 0x32) >= 0x3C) {
+        if (s1->unk30.i.hi >= 0x3C) {
             s1->unk30.s = 0;
             if (s2->unkA3D8 != 0x3051) {
                 *(s32 *)(s0 + 0x44) = *(s32 *)(s0 + 0x44) | 0x100;

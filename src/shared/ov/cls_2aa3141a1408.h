@@ -17,7 +17,7 @@ void SHARED_FN(s32 arg0) {
         end = t;
         do {
             if (p->unk0 == arg0) {
-                q = CAST_SIGN(void *, (u8 *)p, 0x20);
+                q = p->unk20.p;
                 CAST_WIDTH(s32, q, 4) = CAST_WIDTH(s32, q, 4) & mask;
             }
             p += 1;

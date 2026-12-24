@@ -11,7 +11,7 @@ s32 func_8012BB3C(HiLo32 *arg0, HiLo32 *arg1, u32 arg2, s32 arg3) {
     u32 cur;
     a = arg2;
     div = arg3;
-    ang = ratan2(*(s16 *)((u8 *)arg0 + 0xA) - *(s16 *)((u8 *)arg1 + 0xA),
+    ang = ratan2(arg0[2].i.hi.s - arg1[2].i.hi.s,
                  arg1->i.hi.s - arg0->i.hi.s);
     ang = ang - 0x400;
     __asm__ __volatile__("" : : "r"(ang));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B headers1) wall:lreg-priority

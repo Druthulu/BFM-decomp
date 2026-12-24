@@ -113,11 +113,11 @@ void func_800CB06C(Unkstruct_80126B58 *arg0) {
         return;
     }
     arg0->unk238.val += 0x1c000;
-    p = (Unkstruct_8001C9D0 *)arg0->unk20.val;
+    p = arg0->unk20.m;
     p->head.unk10.w.unk10.u =
         (p->head.unk10.w.unk10.u - arg0->unk238.i.hi) & 0xfff;
-    q = (Unkstruct_8001C9D0 *)arg0->unk20.val;
-    if (CAST_SIGN(s16, (u8 *)q, 0x10) < 0xc00) {
+    q = arg0->unk20.m;
+    if (q->head.unk10.w.unk10.s < 0xc00) {
         a = arg0;
         q->head.unk10.w.unk10.u = 0xc00;
         a->unkB8.u = 1;
@@ -168,7 +168,7 @@ void func_800CB1A0(Unkstruct_80126B58 *a0) {
         func_801599A4(a0);
         func_80159B3C(a0);
     } else {
-        a0->unk15A = 1;
+        a0->unk15A.u = 1;
     }
 }
 
@@ -214,7 +214,7 @@ void func_800CB2CC(Ent_80164930_80164930 *arg0) {
     RenderHead *v;
     u16 h;
 
-    s2 = (Unkstruct_80126B58 *)arg0->unk4C.val;
+    s2 = arg0->unk4C.p;
     s0 = (Unkstruct_8001C9D0 *)func_8014659C();
     arg0->unk20.p = s0;
     if (s0 != 0) {
@@ -250,10 +250,10 @@ void func_800CB3E0(Ent_80164930_80164930 *a0) {
     RenderHead *s0;
     u16 w;
 
-    s0 = (RenderHead *)(CAST_SIGN(u8 *, (u8 *)a0, 0x20));
+    s0 = (RenderHead *)((u8 *)a0->unk20.p);
     func_800CB82C(a0, a0->unk58.w.unk58);
 
-    CAST_SIGN(u16, (u8 *)a0, 0xA) -= 1;
+    a0->unk8.i.hi.u -= 1;
 
     w = s0->unk18.w.unk18.u;
     w += 0x100;
@@ -469,7 +469,7 @@ void func_800CB82C(Unkstruct_80126B58 *a0, Base_CBA44_t *a1)
     guess_CopyVec3HighHalves((s32)((s8 *)a0 + 4), (s32 *)src);
     chk = func_8012EF34((s32)src, (s32)D_800CC290);
     if ((chk & ~0x1000) == 0) {
-        *(Blk8_md_MAIN_027 *)dstc = *(Blk8_md_MAIN_027 *)D_800CC290;
+        *(Blk8_md_MAIN_027 *)dstc = *D_800CC290;
         s5v = *(u16 *)((s8 *)a1 + 0x16) + 3;
         func_80017DC4((void *)((s8 *)p + 0x18), &mz);
         p = (s32 *)dstc;

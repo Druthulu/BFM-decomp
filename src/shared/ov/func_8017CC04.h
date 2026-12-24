@@ -19,10 +19,10 @@ void func_8017CC04(Unkstruct_801202A0 *a0) {
     s1 = a0->unkD0.s;
 
     if (v1->unk1 != 0) {
-        if (*(s16 *)((u8 *)a0 + 0x108) == 0) {
+        if (a0->extD.kSC02_031_8017CC04.unk108 == 0) {
             arg = v1->unk2;
             v0_s16 = func_80128CFC(arg);
-            *(s16 *)((u8 *)a0 + 0x108) = v0_s16;
+            a0->extD.kSC02_031_8017CC04.unk108 = v0_s16;
         }
     }
 

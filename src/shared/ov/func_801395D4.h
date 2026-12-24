@@ -6,9 +6,9 @@ void func_801395D4(struct S8013A0A4 *a0)
     RECT sp10;
     u16 mul;
     u16 base;
-    sp10.x = *(u16 *)((u8 *)a0 + 0x38);
+    sp10.x = a0->unk38.u;
     mul = a0->unk12.u;
-    base = a0->unk3A;
+    base = a0->unk3A.u;
     sp10.w = 0x38;
     sp10.h = 0xC;
     sp10.y = base + mul * 12;

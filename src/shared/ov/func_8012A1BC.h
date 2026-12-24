@@ -34,9 +34,9 @@ void func_8012A1BC(void) {
     r2 = D_80120200; r3 = D_80120204; r4 = D_80120208; r5 = D_8012020C;
     r6 = aD80120228_u; r7 = aD8012022A_u; r8 = D_80120294; r9 = aD80120298_u; r10 = aD8012029A_u;
     do { D_80126950 = r2; D_80126954 = r3; D_80126958 = r4; D_8012695C = r5; } while (0);  // !FAKE: do-while
-    do { D_80126960 = (*(Blk8 *)&D_80120210); } while (0);  // !FAKE: do-while
+    do { D_80126960 = (D_80120210); } while (0);  // !FAKE: do-while
     s2 = aD80120220_u; s3 = aD80120222_u; s4 = aD80120224_u; s5 = aD80120226_u;
-    do { guess_g_MainCameraPitchTarget = (*(Blk8 *)&D_80120218); } while (0);  // !FAKE: do-while
+    do { guess_g_MainCameraPitchTarget = (D_80120218); } while (0);  // !FAKE: do-while
     guess_g_MainCameraRefOffsetTargetY = r6; guess_g_MainCameraRefOffsetTargetZ = r7; D_801269E4 = r8; D_801269E8 = r9; D_801269EA = r10;
     D_80126970 = s2; D_80126972 = s3; D_80126974 = s4; guess_g_MainCameraRefOffsetTargetX = s5;
 }

@@ -5244,7 +5244,7 @@ void func_80188234(s32 arg0)
     guess_StartPadVibration(&guess_g_RumblePatternFade);
     func_801511E0(arg0);
     if ((s16)func_80012A60((s32)((Unkstruct_80126B58 *)arg0)->unk20.m->head.unk10.w.unk12.s,
-                           (s32)((Unkstruct_80126B58 *)arg0)->unkF4) >= 0x401) {
+                           (s32)((Unkstruct_80126B58 *)arg0)->unkF4.s) >= 0x401) {
         ((void (*)(s32, s32))guess_SetAnimScript)(arg0, (s32)&D_800D5880);
     } else {
         ((void (*)(s32, s32))guess_SetAnimScript)(arg0, (s32)&D_800D58AC);
@@ -5358,7 +5358,7 @@ void func_8018852C(s32 a0)
     func_80149020((s32 *)s1);
     guess_PlaySoundUnlessSkipped(0x451);
     func_801511E0(s1);
-    if ((s16)func_80012A60(((Unkstruct_80126B58 *)s1)->unk20.m->head.unk10.w.unk12.s, ((Unkstruct_80126B58 *)s1)->unkF4) >= 0x401) {
+    if ((s16)func_80012A60(((Unkstruct_80126B58 *)s1)->unk20.m->head.unk10.w.unk12.s, ((Unkstruct_80126B58 *)s1)->unkF4.s) >= 0x401) {
         guess_SetAnimScript((s32 *)s1, (s32)&D_800D5880);
     } else {
         guess_SetAnimScript((s32 *)s1, (s32)&D_800D58AC);

@@ -1092,10 +1092,10 @@ void func_80132018(Unkstruct_801202A0 *param_1)
     } else {
         guess_InitModelObject(v0, 0);
         param_1->unk5C.h.unk5C.s = 0x80;
-        *(unsigned short *)((u8 *)param_1 + 2) += 1;
-        param_1->unk58.s = (int)&tbl_D_80187048[*(unsigned short *)((u8 *)param_1 + 0x70) & 0xfff];
-        param_1->blkDC.f.unkDC.val = tbl_D_80187044[*(unsigned short *)((u8 *)param_1 + 0x70) & 0xfff][0];
-        param_1->unkFC.s = (*(unsigned short *)((u8 *)param_1 + 0x70) >> 12) << 9;
+        param_1->unk2.u += 1;
+        param_1->unk58.s = (int)&tbl_D_80187048[param_1->unk70.u & 0xfff];
+        param_1->blkDC.f.unkDC.val = tbl_D_80187044[param_1->unk70.u & 0xfff][0];
+        param_1->unkFC.s = (param_1->unk70.u >> 12) << 9;
     }
 }
 
@@ -1125,7 +1125,7 @@ void func_801320D8(Unkstruct_801202A0 *param_1)
         guess_InitModelObject(v0, 0);
         param_1->unk58.s = (int)&D_8017E8B0;
         param_1->unk5C.h.unk5C.s = 0x80;
-        *(unsigned short *)((u8 *)param_1 + 2) += 1;
+        param_1->unk2.u += 1;
     }
 }
 
@@ -1152,7 +1152,7 @@ void func_80132144(Unkstruct_801202A0 *param_1)
         guess_InitModelObject(v0, 0);
         param_1->unk58.s = (int)&D_8017E8C0;
         param_1->unk5C.h.unk5C.s = 0x80;
-        *(unsigned short *)((u8 *)param_1 + 2) += 1;
+        param_1->unk2.u += 1;
     }
 }
 
@@ -1179,7 +1179,7 @@ void func_801321B0(Unkstruct_801202A0 *param_1)
         guess_InitModelObject(v0, 0);
         param_1->unk58.s = (int)&D_8017E8D0;
         param_1->unk5C.h.unk5C.s = 0x80;
-        *(unsigned short *)((u8 *)param_1 + 2) += 1;
+        param_1->unk2.u += 1;
     }
 }
 
@@ -1206,7 +1206,7 @@ void func_8013221C(Unkstruct_801202A0 *param_1)
         guess_InitModelObject(v0, 0);
         param_1->unk58.s = (int)&D_8017E8E0;
         param_1->unk5C.h.unk5C.s = 0x80;
-        *(unsigned short *)((u8 *)param_1 + 2) += 1;
+        param_1->unk2.u += 1;
     }
 }
 
@@ -1660,7 +1660,7 @@ s32 func_80133CD4(arg0, cmd, base, arr)
             s0var = h << 16;
         }
         pb0->vz += q3v;
-        s2a = (s16)*(u16 *)((u8 *)pb0 + 0x4) << 16;
+        s2a = (s16)(u16)pb0->vz << 16;
 
         t = pc0[0] << 4;
         pc0[0] = t;
@@ -2414,9 +2414,9 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, Unkstr
             mode &= 0x40000000;
         }
         in0.b = param_3[1] - param_1->unk34.f.unk4C;
-        in1.a = *(s16 *)((u8 *)param_4 + 0x0) - param_1->unk34.f.unk48;
-        in1.b = *(s16 *)((u8 *)param_4 + 0x2) - param_1->unk34.f.unk4C;
-        in1.c = *(s16 *)((u8 *)param_4 + 0x4) - param_1->unk34.f.unk50;
+        in1.a = (s16)param_4->unk0 - param_1->unk34.f.unk48;
+        in1.b = (s16)param_4->unk2 - param_1->unk34.f.unk4C;
+        in1.c = (s16)param_4->unk4 - param_1->unk34.f.unk50;
         switch (mode) {
         case 0x60000000:
             m = &D_80184134;

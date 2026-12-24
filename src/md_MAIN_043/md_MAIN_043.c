@@ -220,8 +220,8 @@ void func_800CCF50(Ent_80164930_80164930 *a0) {
         s0->head.unk4.s |= 0x50000000;
         s0->head.unk18.w.unk1C.u = 0;
         guess_TransformPosByObjMatrix(s2, (u8 *)a0 + 4);
-        s0->head.unk10.w.unk10.u = s2->unk100;
-        s0->head.unk10.w.unk14.u = s2->unk104;
+        s0->head.unk10.w.unk10.u = s2->unk100.u;
+        s0->head.unk10.w.unk14.u = s2->unk104.u;
         s0->head.unk10.w.unk12.u = s2->unk20.m->head.unk10.w.unk12.u;
         guess_SetWaitTimer_2((s32 *)a0, 0x10);
         a0->unk60.u = 0;
@@ -355,7 +355,7 @@ void func_800CD27C(Ent_80164930_80164930 *a0) {
     func_800123F0((s32)&buf, obj->head.unk10.w.unk14.s);
     func_80012558((s32)&buf, obj->head.unk10.w.unk12.s);
     func_800126C4((s32)&buf, 0x400);
-    *(Mtx_800CD27C *)(obj->unk34.s) = buf;
+    *obj->unk34.mat = buf;
 }
 
 
@@ -439,7 +439,7 @@ void func_800CD404(Ent_80164930_80164930 *a0) {
             s0->unk34.s = (s32)dstp;
             srcp = ((Unkstruct_80126B58 *)a0->unk4C.val)->unk20.val;
             srcp = *(s32 *)(srcp + 0x34);
-            *(MATRIX *)dstp = *(MATRIX *)srcp;
+            *dstp = *(MATRIX *)srcp;
         }
         a0->unk4.i.hi.s = s2->unk4.i.hi.u;
         v = s2->unk8.i.hi.u;

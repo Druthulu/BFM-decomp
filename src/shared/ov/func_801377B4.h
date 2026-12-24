@@ -20,6 +20,6 @@ void func_801377B4(s32 a0, s32 a1, s32 a2) {
             D_80127528 = v1;
             v1->unk1A = 2;
         }
-        *p = (struct S8013A0A4 *)s2;
+        *p = s2;
     }
 }

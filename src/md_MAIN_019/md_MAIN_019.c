@@ -269,7 +269,7 @@ void func_800CB4C8(void *arg0) {
     dst = (SVECTOR *)(((u8 *)D_800CC5B0) + off);
     guess_CopyVec3HighHalves((u8 *)s1 + 4, (s32 *)((u8 *)s1 + 0x10));
     for (i = 0; i < 20; i++) {
-        *(Blk8 *)dst = *(Blk8 *)((u8 *)s1 + 0x10);
+        *dst = *(Blk8 *)((u8 *)s1 + 0x10);
         dst += 1;
     }
     guess_TransformPosByObjMatrix(s2, (u8 *)s1 + 4);

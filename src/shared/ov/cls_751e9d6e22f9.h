@@ -10,11 +10,11 @@ void SHARED_FN(Unkstruct_80126B58 *param_1) {
     param_1->unk20E.s = func_80012F74(param_1->unk20E.s, 0, 10, 1);
     param_1->unk12E = 1;
     t = rsin((*p & 0x3F) << 6);
-    param_1->unk128 = param_1->unk20E.s + t / 4;
+    param_1->unk128.s = param_1->unk20E.s + t / 4;
     u = rcos((*p & 0x3F) << 6);
-    param_1->unk12C = u / 8;
+    param_1->unk12C.s = u / 8;
     if (param_1->unk13A != 0) {
-        param_1->unk13A += *(s8 *)((u8 *)param_1 + 0x20D);
+        param_1->unk13A += (s8)param_1->unk20C.b.hi;
         param_1->unk20C.s -= 0xE0;
         if (param_1->unk13A < 0) {
             param_1->unk13A = 0;

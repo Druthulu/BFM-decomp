@@ -4,9 +4,9 @@ extern void ApplyTransposeMatrixLV(void *a0, void *a1, void *a2);
 void func_8012F038(MATRIX *param_1, short *param_2, short *param_3) {
     int in[3];
     int out[3];
-    in[0] = (int)param_2[0] - *(int *)((u8 *)param_1 + 0x14);
-    in[1] = (int)param_2[1] - *(int *)((u8 *)param_1 + 0x18);
-    in[2] = (int)param_2[2] - *(int *)((u8 *)param_1 + 0x1c);
+    in[0] = (int)param_2[0] - param_1->t[0];
+    in[1] = (int)param_2[1] - param_1->t[1];
+    in[2] = (int)param_2[2] - param_1->t[2];
     ApplyTransposeMatrixLV((void *)param_1, in, out);
     param_3[0] = out[0];
     param_3[1] = out[1];

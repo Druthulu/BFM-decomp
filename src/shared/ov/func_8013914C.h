@@ -9,9 +9,9 @@ s32 func_8013914C(struct S8013A0A4 *a0, DVECTOR *a1) {
         }
     }
     t = a0->unk14.u;
-    a1->vx = *(u16 *)((u8 *)a0 + 0x38) + (((u32)(t * 3)) >> 1);
+    a1->vx = a0->unk38.u + (((u32)(t * 3)) >> 1);
     t = a0->unk12.u;
-    a1->vy = a0->unk3A + ((t * 3) << 2);
+    a1->vy = a0->unk3A.u + ((t * 3) << 2);
     a0->unk14.s = a0->unk14.u + 1;
     return 0;
 }

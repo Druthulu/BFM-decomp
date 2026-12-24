@@ -4343,7 +4343,7 @@ void func_8018A77C(s32 param_1) {
     v1 &= 0xff;
     ((Unkstruct_80126B58 *)param_1)->unkFC = v1;
     uVar1 = rand();
-    ((Unkstruct_80126B58 *)param_1)->unk100 = uVar1 % 7;
+    ((Unkstruct_80126B58 *)param_1)->unk100.u = uVar1 % 7;
 }
 
 

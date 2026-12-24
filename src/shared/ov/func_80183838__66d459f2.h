@@ -3,7 +3,7 @@
 extern void func_80184CB8(Unkstruct_801202A0 *, s32);
 extern short D_80192030;
 void func_80183838(Unkstruct_801202A0 *a0) {
-    *(s32 *)((s32)a0->unkCC.val + 0xB0) = 2;
+    a0->unkCC.a->extE.kSC04_018_80183838.unkB0 = 2;
     if (func_80184BAC(0xC, 0x14) != 0) {
         return;
     }

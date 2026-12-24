@@ -23,7 +23,7 @@ void func_80165E90(void) {
         }
     }
     if ((s1->unk44.s & 0x20020400) == 0x20000000) {
-        v1 = (Unkstruct_8001C9D0 *)s1->unk20.val;
+        v1 = s1->unk20.m;
         if (v1->head.unk4.s >= 0) {
             if (v1->head.unk20.s != 0) {
                 guess_GetPlayerFramePointsB((s32)buf1, (s32)buf2);

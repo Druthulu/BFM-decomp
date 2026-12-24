@@ -205,7 +205,7 @@ void func_800CB288(Unkstruct_80126B58 *arg0)
         func_800CB6A0(arg0, sp10, sp18, 1);
         func_800CB6A0(arg0, sp10, sp18, 0);
         func_800CB964(arg0, sp10, sp18);
-        if (*(s16 *) ((u8 *)arg0 + 0x236) != 0x10) {
+        if ((s16)arg0->unk234.i.hi != 0x10) {
             temp = arg0->unk238.i.hi + 0x100;
             cur = *(volatile u16 *) ((u8 *)arg0 + 0x236) - temp;
             arg0->unk234.i.hi = cur;
@@ -576,7 +576,7 @@ void func_800CBCD4(Ent_80164930_80164930 *s0) {
         a3 = (SVECTOR *)((u8 *)v0 + 0x78);
         a2 = (SVECTOR *)((u8 *)v0 + 0x70);
         do {
-            *(Blk8_80133CD4 *)a3 = *(Blk8_80133CD4 *)a2;
+            *a3 = *a2;
             a3 -= 1;
             i--;
             a2 -= 1;

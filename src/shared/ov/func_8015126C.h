@@ -47,8 +47,8 @@ void func_8015126C(Unkstruct_80126B58 *p)
     if (p->unkA8.u != 0) {
         if (((p->unk3C & 1) == 0) || ((*(u16 *)((u8 *)p + 0x3e) & 0x8000) == 0)) {
             p->unk3C &= 0xfffe;
-            p->unk3E = 0;
-            p->unk40 = 0;
+            p->unk3E.s = 0;
+            p->unk40.s = 0;
             p->unk42.u = 0;
         }
         {
@@ -65,28 +65,28 @@ void func_8015126C(Unkstruct_80126B58 *p)
     }
     if (((*(u32 *)((u8 *)p + 0x3c) & 0x80008000) == 0) || ((q[2] & 0x80ffffff) != 0)) {
         p->unk3C = uVar3 & 0xfffe;
-        p->unk3E = 0;
-        p->unk40 = 0;
+        p->unk3E.s = 0;
+        p->unk40.s = 0;
         p->unk42.u = 0;
         goto L638;
     }
     {
-        u16 uVar1 = *(u16 *)((u8 *)p + 0x3e);
+        u16 uVar1 = p->unk3E.u;
         p->unk3C = uVar3 & 0xfffe;
-        p->unk3E = uVar1 & 0x7fff;
+        p->unk3E.s = uVar1 & 0x7fff;
         if (((uVar1 & 0x4000) == 0) && ((p->unk44.u & 1) != 0) &&
             (((s32 (*)(void *))func_8014A454)(p) != 0)) {
             ((void (*)(void *))func_80160368)(p);
-            p->unk3E = 0;
-            p->unk40 = 0;
+            p->unk3E.s = 0;
+            p->unk40.s = 0;
             p->unk42.u = 0;
             p->unk3C &= 0xfffe;
             return;
         }
     }
     if ((func_801619D0(p) != 0) && (((s32 (*)(void *))func_80151880)(p) != 0)) {
-        p->unk40 = 0;
-        p->unkF2 = 0;
+        p->unk40.s = 0;
+        p->unkF2.s = 0;
         func_800CCF68(p);
     }
     if ((((s32 (*)(void *))func_80161A00)(p) != 0) && (((s32 (*)(void *))func_801518D8)(p) != 0)) {
@@ -102,45 +102,45 @@ void func_8015126C(Unkstruct_80126B58 *p)
         ((p->unk1F8.u != 0) && ((p->unk1F8.u & 0x2000000) == 0))) {
         goto L620;
     }
-    *(u16 *)((u8 *)p + 0xf0) = *(u16 *)((u8 *)p + 0x3e);
-    p->unkF2 = *(u16 *)((u8 *)p + 0x40);
-    p->unkF4 = p->unk42.u;
+    p->unkF0 = p->unk3E.u;
+    p->unkF2.s = p->unk40.u;
+    p->unkF4.s = p->unk42.u;
     func_801599A4(p);
     ((void (*)(void *))func_801607B8)(p);
     ((void (*)(void *))guess_ClearHideRequest221)(p);
     {
-        u16 t = *(u16 *)((u8 *)p + 0x3e);
+        u16 t = p->unk3E.u;
         s16 cmp79;
         p->unkA8.u = 0;
         p->unkDD = (s8)t;
-        if (((t & 0xff) != 0x11) && ((cmp79 = p->unkF2) != 1000)) {
+        if (((t & 0xff) != 0x11) && ((cmp79 = p->unkF2.s) != 1000)) {
             angle = func_80029D3C(cmp79);
-            p->unkF2 = angle;
+            p->unkF2.s = angle;
             if (r[0x49] == 5) {
                 sh16 = angle << 16;
             } else {
                 if (func_8014CB7C() == 0) {
                     goto LAB_8015152c;
                 }
-                sh16 = *(u16 *)((u8 *)p + 0xf2) << 16;
+                sh16 = p->unkF2.u << 16;
             }
-            p->unkF2 = (u16)(((sh16 >> 16) + (s32)((u32)sh16 >> 31)) >> 1);
+            p->unkF2.s = (u16)(((sh16 >> 16) + (s32)((u32)sh16 >> 31)) >> 1);
         }
     }
 LAB_8015152c:
     func_80153C9C();
     func_8015173C(p);
     ((void (*)(void *))func_801725CC)(p);
-    if ((*(u16 *)((u8 *)p + 0x3e) & 0x2000) != 0) {
+    if ((p->unk3E.u & 0x2000) != 0) {
         ((void (*)(void *))func_8014B310)(p);
     }
-    if ((*(u16 *)((u8 *)p + 0x3e) & 0x1000) != 0) {
+    if ((p->unk3E.u & 0x1000) != 0) {
         func_8014B4D4(p);
     }
-    if ((*(u16 *)((u8 *)p + 0x3e) & 0x800) != 0) {
+    if ((p->unk3E.u & 0x800) != 0) {
         ((void (*)(void *, s32, s32))func_8014B944)(p, 0x50000, 1);
     }
-    if ((*(u16 *)((u8 *)p + 0x3e) & 0x400) != 0) {
+    if ((p->unk3E.u & 0x400) != 0) {
         ((void (*)(void *))func_80146D80)(p);
         ((void (*)(void *, s32))guess_SetVertSpeed)(p, 0);
     }
@@ -155,8 +155,8 @@ LAB_8015152c:
     v = D_80126AE4;
     goto L640;
 L620:
-    p->unk3E = 0;
-    p->unk40 = 0;
+    p->unk3E.s = 0;
+    p->unk40.s = 0;
     p->unk42.u = 0;
     p->unk3C &= 0xfffe;
 L638:

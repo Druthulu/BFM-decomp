@@ -9,7 +9,7 @@ void SHARED_FN(s32 a0)
     if (v0 != 0) {
         s0->unkFC.s = -s0->unkFC.u;
         s0->unkFE.s = -s0->unkFE.u;
-        s0->extD.kcls_d47f0640740a.unk100 = -CAST_SIGN(u16, (u8 *)s0, 0x100);
+        s0->extD.kcls_d47f0640740a.unk100 = -(u16)s0->extD.kcls_d47f0640740a.unk100;
         if (v0 & 0x8000) {
             s0->unk10.val = -s0->unk10.val;
             s0->unk18.val = -s0->unk18.val;
@@ -21,7 +21,7 @@ void SHARED_FN(s32 a0)
 
     s0->unk20.m->head.unk10.w.unk10.u += s0->unkFC.u;
     s0->unk20.m->head.unk10.w.unk12.u += s0->unkFE.u;
-    s0->unk20.m->head.unk10.w.unk14.u += CAST_SIGN(u16, (u8 *)s0, 0x100);
+    s0->unk20.m->head.unk10.w.unk14.u += (u16)s0->extD.kcls_d47f0640740a.unk100;
 
     if (--s0->unk1C.s < 0x10) {
         s0->unk20.m->head.unk4.u ^= 0x80000000;

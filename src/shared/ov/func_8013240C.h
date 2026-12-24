@@ -21,15 +21,15 @@ void func_8013240C(AnimPlayer_80132288 *a0) {
     func_801325B8(a0->model, node[0], node[1], node[2], v);
     h6 = *(s16 *)(ent + 0x6);
     if (h6 < 0) {
-        a0->tick = *(u16 *)((u8 *)a0 + 0x6) - h6;
+        a0->tick = (u16)a0->tick - h6;
     } else {
-        a0->tick = *(u16 *)((u8 *)a0 + 0x6) + h6;
+        a0->tick = (u16)a0->tick + h6;
     }
     if (a0->tick < *(s16 *)(ent + 0x4)) {
         return;
     }
     a0->tick = 0;
-    a0->step = *(u16 *)((u8 *)a0 + 0x4) + 1;
+    a0->step = (u16)a0->step + 1;
     {
         s32 *p = (s32 *)((a0->step << 3) + ((s32)a0->steps));
         s32 w = p[0];

@@ -56,7 +56,7 @@ void func_80181E58(void *a0)
         self->unkBC = (s32)&D_8018DE70;
         self->unk58.s = (s32)&D_8018DE50 | 0x40000000;
         self->unk5C.h.unk5C.u = 0x8000;
-        *(s16 *)((s32)self + 0xAE) = -3;
+        self->extE.kSC03_118_80181E58.unkAE = -3;
         {
             s32 v0 = self->unkC4;
             u16 v1 = self->unk8.i.hi.u;

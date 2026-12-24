@@ -19,6 +19,6 @@ s32 SHARED_FN(Rot1CDC *out, SVECTOR *from, SVECTOR *to) {
     dz = (dz * r1 + dx * r2) >> 12;
     t.a = ratan2(dy, -dz);
 
-    *(Ang2_8012B77C_80187180 *)out = t;
+    *out = t;
     return (s32)out;
 }

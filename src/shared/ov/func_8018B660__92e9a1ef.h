@@ -3,7 +3,7 @@
 void func_8018B660(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *v1;
     v1 = a0->unkCC.a;
-    *(s32 *)((s32)v1 + 0xB0) = 2;
+    v1->extE.kSC04_018_8018B660.unkB0 = 2;
     if (func_8018B5AC() == 0) {
         a0->unk2.s = 1;
     }

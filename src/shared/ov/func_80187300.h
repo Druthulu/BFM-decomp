@@ -46,7 +46,7 @@ void func_80187300(Unkstruct_801202A0 *a0) {
             guess_StartActorSequence(a0, D_801E2170);
             a0->unk2.u = 0xA;
             a0->unkFC.u = 4;
-            *(s16 *)((u8 *)a0 + 0xAE) = -1;
+            a0->extE.kSC03_014_80187300.unkAE = -1;
         }
         break;
     }

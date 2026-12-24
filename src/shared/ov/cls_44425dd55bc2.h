@@ -3,7 +3,7 @@
 void SHARED_FN(Unkstruct_801202A0 *a0)
 {
     a0->unkFC.u += 0x20;
-    a0->unk8.i.hi.u = *(u16 *)((s32)a0 + 0x100);
+    a0->unk8.i.hi.u = a0->extD.kcls_44425dd55bc2.unk100;
     a0->unk8.val -= rsin(a0->unkFC.s) << 10;
     if (a0->unkFC.s >= 0x800) {
         a0->unk2.u = 3;

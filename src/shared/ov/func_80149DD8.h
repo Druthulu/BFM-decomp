@@ -12,7 +12,7 @@ s32 func_80149DD8(Unkstruct_80126B58 *a0) {
     if ((a0->unkAC.u & 0x80) == 0) {
         return 0;
     }
-    *(s32 *)((u8 *)a0 + 0x190) = 0;
+    a0->unk190 = 0;
     for (p = guess_g_ObjectTable; p < guess_g_ObjectTable + 0x6480; p += 0x10C) {
         if (func_80149F2C(a0, (s32)p) != 0) {
             return 1;

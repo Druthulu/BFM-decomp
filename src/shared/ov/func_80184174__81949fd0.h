@@ -4,6 +4,6 @@ extern s32 D_801B5C90;
 void func_80184174(Unkstruct_801202A0 *arg0) {
     arg0->blkDC.f.unkDC.i.lo.u = 0x5a;
     arg0->blkDC.f.unkDC.i.hi.u = 0x3c;
-    *(u16 *)((s32)arg0 + 0xe0) = 1;
+    arg0->blkDC.f.extC.kSC02_000_80184174.unkE0 = 1;
     arg0->unk2.u = arg0->unk2.u + 1;
 }

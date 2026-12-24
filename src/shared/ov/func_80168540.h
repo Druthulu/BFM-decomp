@@ -10,7 +10,7 @@ void func_80168540(Unkstruct_8011D030 *a0) {
         a0->unk2.s = a0->unk2.s + 1;
         func_80166994(a0, 2, 2, 0);
     } else {
-        func_80166994(a0, 1, 2, (s32)*(s16 *)((u8 *)a0 + 0x30));
+        func_80166994(a0, 1, 2, (s32)(s16)a0->unk30.i.lo);
     }
     if ((short)func_80166690(2, 1) == 0) {
         ((void (*)(void *))guess_FreeSmallObject)(a0);

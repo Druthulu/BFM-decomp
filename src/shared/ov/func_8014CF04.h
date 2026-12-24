@@ -24,9 +24,9 @@ s32 func_8014CF04(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2) {
                                 if (func_80135A4C(*(s32 *)(q - 0x55), t, (s32 *)a1, (s32)a2) != 0) {
                                     *(u8 **)((u8 *)a0 + 0x174) = (u8 *)p;
                                     q[-1] = 1;
-                                    a0->unk4.i.hi.u = *(u16 *)a2;
-                                    a0->unk8.i.hi.u = *(u16 *)((u8 *)a2 + 2);
-                                    a0->unkC.i.hi.u = *(u16 *)((u8 *)a2 + 4);
+                                    a0->unk4.i.hi.u = (u16)a2->x;
+                                    a0->unk8.i.hi.u = (u16)a2->y;
+                                    a0->unkC.i.hi.u = (u16)a2->z;
                                     a0->unk16E = func_8014C918(a0, q[0]) & 0xFF;
                                     return 1;
                                 }

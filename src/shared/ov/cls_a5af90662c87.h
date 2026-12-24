@@ -9,7 +9,7 @@ void SHARED_FN(s32 a0) {
 
     s0->unk20.m->head.unk10.w.unk10.u += s0->unkFC.u;
     s0->unk20.m->head.unk10.w.unk12.u += s0->unkFE.u;
-    s0->unk20.h->unk10.w.unk14.u += CAST_SIGN(u16, (u8 *)s0, 0x100);
+    s0->unk20.h->unk10.w.unk14.u += s0->extD.kcls_a5af90662c87.unk100;
 
     val1 = s0->unk64->unk8.i.hi.s;
     val2 = s0->unk8.i.hi.s;

@@ -9,11 +9,11 @@ void func_8015D5E8(Unkstruct_80126B58 *param_1)
         return;
     if (((int (*)(void *))func_80161B84)(param_1) != 0)
         return;
-    if ((*(unsigned short *)((u8 *)param_1 + 0xb8) & 0x4000) != 0)
+    if ((param_1->unkB8.u & 0x4000) != 0)
         guess_SetTexAnim(param_1, 0x17);
     if (((int (*)(void *))func_80161208)(param_1) != 0)
         return;
-    if (*(unsigned short *)((u8 *)param_1 + 0xb8) == 0x8000) {
+    if (param_1->unkB8.u == 0x8000) {
         param_1->unk234.val = param_1->unk234.val + -3;
         guess_SetAnim(param_1, 0x1a);
         ((void (*)(void *))guess_NextStep)(param_1);
@@ -24,17 +24,17 @@ void func_8015D5E8(Unkstruct_80126B58 *param_1)
             param_1->unk234.val = iVar2 + 1;
             iVar1->unk4.i.hi.s =
                 (short)((signed char)D_801813A4[iVar2] +
-                        *(unsigned short *)(((int)iVar1->unk78) + 0xc));
+                        iVar1->unk78->unkC.u);
             iVar2 = param_1->unk234.val;
             param_1->unk234.val = iVar2 + 1;
             iVar1->unk8.i.hi.s =
                 (short)((signed char)D_801813A4[iVar2] +
-                        *(unsigned short *)(((int)iVar1->unk78) + 0xe));
+                        iVar1->unk78->unkE.u);
             iVar2 = param_1->unk234.val;
             param_1->unk234.val = iVar2 + 1;
             iVar1->unkC.i.hi.s =
                 (short)((signed char)D_801813A4[iVar2] +
-                        *(unsigned short *)(((int)iVar1->unk78) + 0x10));
+                        iVar1->unk78->unk10.u);
             guess_TransformPosByObjMatrix(param_1, (u8 *)iVar1 + 4);
         }
     }

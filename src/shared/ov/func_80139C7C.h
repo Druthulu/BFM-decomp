@@ -11,6 +11,6 @@ void func_80139C7C(struct S8013A0A4 *a0) {
     } else {
         a1 = (s32)(a0->unk34.u << 16) >> 17;
     }
-    a0->unk30 = a0->unk24.u - a1;
-    a0->unk32 = a0->unk26.u - ((s32)(*(u16 *)((u8 *)a0 + 0x36) << 16) >> 17);
+    a0->unk30.u = a0->unk24.u - a1;
+    a0->unk32 = a0->unk26.u - ((s32)(a0->unk36.u << 16) >> 17);
 }

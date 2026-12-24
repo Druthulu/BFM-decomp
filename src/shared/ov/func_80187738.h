@@ -39,7 +39,7 @@ void func_80187738(Unkstruct_801202A0 *param_1) {
     CAST_ALIAS(s32, (u8 *)param_1, 0x14) = 0xFFF40000;
     rng = D_800B99DC;
     t2  = param_1->unk2.u;
-    t72 = *(s16 *)((u8 *)param_1 + 0x72);
+    t72 = (s16)param_1->unk72;
     param_1->unk44.w.unk44 = 0;
     param_1->unk44.w.unk48 = 0x80000;
     param_1->unk4C = 0;

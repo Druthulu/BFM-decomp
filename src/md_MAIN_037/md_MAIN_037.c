@@ -131,7 +131,7 @@ void func_800CB09C(Ent_80164930_80164930 *a0) {
     Unkstruct_8001C9D0 *iVar2;
     u16 uVar1;
 
-    iVar1 = (Unkstruct_80126B58 *)a0->unk4C.val;
+    iVar1 = a0->unk4C.p;
     iVar2 = ((s32 (*)(void))func_8014659C)();
     a0->unk20.p = iVar2;
     if (iVar2 != 0) {
@@ -191,7 +191,7 @@ void func_800CB150(Ent_80164930_80164930 *a0) {
     a0->unk24.w.unk24 = 0;
     goto tail;
 alloc:
-    guess_ZeroMemory(CAST_SIGN(s8 *, (s32)a0, 0x20), 0x84);
+    guess_ZeroMemory((s8 *)a0->unk20.p, 0x84);
     a0->unk20.val = 0;
     spr = ((Unkstruct_800B5BD8 *(*)(void))func_80146578)();
     a0->unk20.s = spr;

@@ -28,9 +28,9 @@ void func_80165CA0(void) {
                 v = *(short *)(a1 + 0xa); p[5] = v;  *(int *)(p + 0x26) = v;
                 w = *(short *)(a1 + 0xe); p[6] = w; t = p[0x16] | 1; p[0x16] = t; *(int *)(p + 0x28) = w;
             } else if ((q2 = (MATRIX *)(*(int *)(p + 0x1a))) != 0) {
-                v = *(short *)(a1 + 6); p[4] = v;  *(int *)((u8 *)q2 + 0x14) = v;
-                v = *(short *)(a1 + 0xa); p[5] = v; q2 = (MATRIX *)(*(int *)(p + 0x1a));  *(int *)((u8 *)q2 + 0x18) = v;
-                v = *(short *)(a1 + 0xe); p[6] = v; q2 = (MATRIX *)(*(int *)(p + 0x1a)); *(int *)((u8 *)q2 + 0x1c) = v;
+                v = *(short *)(a1 + 6); p[4] = v;  q2->t[0] = v;
+                v = *(short *)(a1 + 0xa); p[5] = v; q2 = (MATRIX *)(*(int *)(p + 0x1a));  q2->t[1] = v;
+                v = *(short *)(a1 + 0xe); p[6] = v; q2 = (MATRIX *)(*(int *)(p + 0x1a)); q2->t[2] = v;
             } else {
                 p[4] = *(short *)(a1 + 6); p[5] = *(short *)(a1 + 0xa); p[6] = *(short *)(a1 + 0xe);
             }

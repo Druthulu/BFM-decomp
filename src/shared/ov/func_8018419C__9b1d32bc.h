@@ -8,15 +8,15 @@ void func_8018419C(Unkstruct_801202A0 *a0) {
     u16 val;
     u16 temp;
     if (a0->blkDC.f.unkDC.i.hi.s != 0) {
-        val = *(u16 *)((u8 *)a0 + 0xE0);
+        val = a0->blkDC.f.extC.kSC02_000_8018419C.unkE0;
         val--;
-        *(u16 *)((u8 *)a0 + 0xE0) = val;
+        a0->blkDC.f.extC.kSC02_000_8018419C.unkE0 = val;
         val16 = (s16)val;
         if (val16 == 0) {
             func_8013C9C4((s32)D_8018B358);
             temp = D_800B99DC;
             temp = (temp & 7) + 3;
-            *(u16 *)((u8 *)a0 + 0xE0) = temp;
+            a0->blkDC.f.extC.kSC02_000_8018419C.unkE0 = temp;
         }
         val = a0->blkDC.f.unkDC.i.hi.u;
         val--;

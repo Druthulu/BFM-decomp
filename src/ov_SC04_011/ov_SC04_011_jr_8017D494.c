@@ -7388,7 +7388,7 @@ void func_801840F8(void *a0) {
     }
 
     guess_InitModelObject(obj, D_80194754[n]);
-    ((Unkstruct_80126B58 *)ent)->unk102 = D_8019470C[n];
+    ((Unkstruct_80126B58 *)ent)->unk102.u = D_8019470C[n];
 
     if (D_80194724[n] != 0 && CAST_WIDTH(s32, (s32)ent, 0x64) != 0) {
         s32 row;
@@ -10953,7 +10953,7 @@ void func_80188E88(void *a0)
     }
 
     *(u16 *)(ent + 0x106) = rand() & 0xF0;
-    ((Unkstruct_80126B58 *)ent)->unk108 = rand() & 0xF0;
+    ((Unkstruct_80126B58 *)ent)->unk108.u = rand() & 0xF0;
     ((Unkstruct_80126B58 *)ent)->unk1C = ((Unkstruct_80126B58 *)ent)->unk70;
 done:
     func_8012AD50((void *)ent);

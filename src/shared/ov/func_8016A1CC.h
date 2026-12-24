@@ -20,7 +20,7 @@ void func_8016A1CC(Unkstruct_8011D030 *param_1)
                     param_1->unk24.w.unk2A.s = 1;
                     param_1->unk1C.s = 0x100;
                 }
-                if ((*(unsigned int *)((u8 *)param_1 + 0x1c) & 0x1f) == 0) {
+                if ((param_1->unk1C.u & 0x1f) == 0) {
                     guess_PlaySoundUnlessSkipped(0x44d);
                 }
             }

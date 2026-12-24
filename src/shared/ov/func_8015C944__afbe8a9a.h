@@ -8,7 +8,7 @@ void func_8015C944(Unkstruct_80126B58 *param_1) {
     ((void (*)(void *))guess_ApplyVelocity)(param_1);
     ((void (*)(void *))func_8014D738)(param_1);
     if (param_1->unk170 == 0) {
-        (*D_80181914[*(unsigned short *)param_1])(param_1);
+        (*D_80181914[param_1->unk0])(param_1);
         ((void (*)(void *, int))guess_SetState)(param_1, 0);
         ((void (*)(void *))func_80159B70)(param_1);
     } else {
@@ -16,8 +16,8 @@ void func_8015C944(Unkstruct_80126B58 *param_1) {
             if (guess_TickWaitTimer_2(param_1) != 0) {
                 ((void (*)(void *))guess_NextStep)(param_1);
             }
-            if ((*(unsigned short *)((u8 *)param_1 + 0xb8) & 0x2000) != 0) {
-                func_80161C24(param_1, *(unsigned short *)((u8 *)param_1 + 0x16e));
+            if ((param_1->unkB8.u & 0x2000) != 0) {
+                func_80161C24(param_1, param_1->unk16E);
             }
         }
     }

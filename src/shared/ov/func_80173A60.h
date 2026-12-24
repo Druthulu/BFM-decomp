@@ -21,7 +21,7 @@ void func_80173A60(s32 a0, s32 a1, s32 a2, s32 a3, s32 arg5) {
     }
     v0 = s1[8];
     __builtin_memcpy(&D_80126B30, arg5, 8);
-    (*(s16 *)&D_80126B38) = a0;
+    (D_80126B38.vx) = a0;
     D_80126B3A = a1;
     D_80126B3C = *(u16 *)(v0 + 0x12);
     func_80174684((void *)func_80173B4C);

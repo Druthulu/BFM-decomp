@@ -15,7 +15,7 @@ void func_80163328(Ent_80164930_80164930 *arg0) {
     do {
         if (*flags & 1) {
             Unkstruct_801202A0 *dst = (Unkstruct_801202A0 *)((u8 *)*table);
-            dst->unk7C.sv = *(Vec4s *)src;
+            dst->unk7C.sv = *src;
             *(s16 *)((u8 *)*table + 0x82) = 0;
         }
         table += 1;

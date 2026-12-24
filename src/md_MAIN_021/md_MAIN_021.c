@@ -255,7 +255,7 @@ void func_800CB378(Unkstruct_8011D030 *arg0) {
         ten = 0x10;
         arg0->unk20.s = s0;
         arg0->unk1C.s = ten;
-        arg0->unk2.s = (CAST_SIGN(u16, (u8 *)arg0, 2) + 1);
+        arg0->unk2.s = (arg0->unk2.u + 1);
     }
 }
 

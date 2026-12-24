@@ -4,7 +4,7 @@ void func_80154134(Unkstruct_80126B58 *a0) {
     a0->unkB4.val = 0;
     a0->unkBA = 0;
     a0->unkB8.s = 0;
-    a0->unkBD = 0;
+    a0->unkBD.s = 0;
     a0->unkBC = 0;
-    a0->unkDC = 0;
+    a0->unkDC.s = 0;
 }

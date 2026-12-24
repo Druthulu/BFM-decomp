@@ -853,10 +853,10 @@ void func_801397B0(s32 arg0)
 
     if (((struct S8013A0A4 *)e)->unk22 & 8) {
         ((Unkstruct_801397B0 *)buf)->unk4 =
-            ((struct S8013A0A4 *)e)->unk30 + ((struct S8013A0A4 *)e)->unk34.u + 0x28;
+            ((struct S8013A0A4 *)e)->unk30.u + ((struct S8013A0A4 *)e)->unk34.u + 0x28;
         sc = -((struct S8013A0A4 *)e)->unk28.u;
     } else {
-        ((Unkstruct_801397B0 *)buf)->unk4 = ((struct S8013A0A4 *)e)->unk30 - 0x28;
+        ((Unkstruct_801397B0 *)buf)->unk4 = ((struct S8013A0A4 *)e)->unk30.u - 0x28;
         sc = ((struct S8013A0A4 *)e)->unk28.u;
     }
     ((Unkstruct_801397B0 *)buf)->unk1C = sc;
@@ -924,13 +924,13 @@ void func_80139BE0(int param_1)
         } else {
             v = D_80188F6C[0];
         }
-        ((struct S8013A0A4 *)param_1)->field_2E = 3;
+        ((struct S8013A0A4 *)param_1)->field_2E.s = 3;
         ((struct S8013A0A4 *)param_1)->unk2C = v;
     }
     ((struct S8013A0A4 *)param_1)->unk34.s = ((struct S8013A0A4 *)param_1)->unk2C * 6;
     {
-        int x = ((struct S8013A0A4 *)param_1)->field_2E;
-        ((struct S8013A0A4 *)param_1)->unk36 = x * 12 + (x - 1) * 2;
+        int x = ((struct S8013A0A4 *)param_1)->field_2E.s;
+        ((struct S8013A0A4 *)param_1)->unk36.s = x * 12 + (x - 1) * 2;
     }
 }
 

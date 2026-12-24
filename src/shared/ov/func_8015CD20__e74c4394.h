@@ -12,41 +12,41 @@ s32 func_8015CD20(Unkstruct_80126B58 *arg0) {
     Unkstruct_8001C9D0 *sp;
 
     ((void(*)())func_80149FB0)();
-    if (((s32(*)(Unkstruct_80126B58 *))guess_IsConfirmPressed)(((Unkstruct_80126B58 *)arg0)) != 0) {
-        D_80181160[arg0->unk0](((Unkstruct_80126B58 *)arg0));
-        arg0->unk1BC = 0xA;
-        ((s32(*)(Unkstruct_80126B58 *))guess_EnterJumpStateAndLaunch)(((Unkstruct_80126B58 *)arg0));
-        if (((s32(*)(Unkstruct_80126B58 *))func_80148AFC)(((Unkstruct_80126B58 *)arg0)) & 0xFF) {
-            ((void(*)(Unkstruct_80126B58 *, u8 *))guess_SetMoveVector)(((Unkstruct_80126B58 *)arg0), &D_80181114);
+    if (((s32(*)(Unkstruct_80126B58 *))guess_IsConfirmPressed)(arg0) != 0) {
+        D_80181160[arg0->unk0](arg0);
+        arg0->unk1BC.s = 0xA;
+        ((s32(*)(Unkstruct_80126B58 *))guess_EnterJumpStateAndLaunch)(arg0);
+        if (((s32(*)(Unkstruct_80126B58 *))func_80148AFC)(arg0) & 0xFF) {
+            ((void(*)(Unkstruct_80126B58 *, u8 *))guess_SetMoveVector)(arg0, &D_80181114);
         } else {
-            ((void(*)(Unkstruct_80126B58 *))guess_ClearMoveVector)(((Unkstruct_80126B58 *)arg0));
+            ((void(*)(Unkstruct_80126B58 *))guess_ClearMoveVector)(arg0);
         }
         return;
     }
     temp_v0 = arg0->unk234.val;
     if (temp_v0 == 0) {
-        if (((s32(*)(Unkstruct_80126B58 *))guess_IsDownHeld)(((Unkstruct_80126B58 *)arg0)) != 0) {
-            ((void(*)(Unkstruct_80126B58 *, u8 *))guess_SetMoveVector)(((Unkstruct_80126B58 *)arg0), &D_80181304);
-            ((void(*)(Unkstruct_80126B58 *))guess_SetVelocityFromMoveVector)(((Unkstruct_80126B58 *)arg0));
-            ((void(*)(Unkstruct_80126B58 *))guess_ApplyVelocity)(((Unkstruct_80126B58 *)arg0));
-            ((void(*)(Unkstruct_80126B58 *, s32))guess_SetAnim)(((Unkstruct_80126B58 *)arg0), 0x15);
+        if (((s32(*)(Unkstruct_80126B58 *))guess_IsDownHeld)(arg0) != 0) {
+            ((void(*)(Unkstruct_80126B58 *, u8 *))guess_SetMoveVector)(arg0, &D_80181304);
+            ((void(*)(Unkstruct_80126B58 *))guess_SetVelocityFromMoveVector)(arg0);
+            ((void(*)(Unkstruct_80126B58 *))guess_ApplyVelocity)(arg0);
+            ((void(*)(Unkstruct_80126B58 *, s32))guess_SetAnim)(arg0, 0x15);
             sp = arg0->unk20.m;
             var_v0 = sp->head.unk10.w.unk12.u - 0xAA;
             goto block_13;
         }
-        if (((s32(*)(Unkstruct_80126B58 *))func_8014891C)(((Unkstruct_80126B58 *)arg0)) != 0) {
-            ((void(*)(Unkstruct_80126B58 *, u8 *))guess_SetMoveVector)(((Unkstruct_80126B58 *)arg0), &D_80181314);
-            ((void(*)(Unkstruct_80126B58 *))guess_SetVelocityFromMoveVector)(((Unkstruct_80126B58 *)arg0));
-            ((void(*)(Unkstruct_80126B58 *))guess_ApplyVelocity)(((Unkstruct_80126B58 *)arg0));
-            ((void(*)(Unkstruct_80126B58 *, s32))guess_SetAnim)(((Unkstruct_80126B58 *)arg0), 0x14);
+        if (((s32(*)(Unkstruct_80126B58 *))func_8014891C)(arg0) != 0) {
+            ((void(*)(Unkstruct_80126B58 *, u8 *))guess_SetMoveVector)(arg0, &D_80181314);
+            ((void(*)(Unkstruct_80126B58 *))guess_SetVelocityFromMoveVector)(arg0);
+            ((void(*)(Unkstruct_80126B58 *))guess_ApplyVelocity)(arg0);
+            ((void(*)(Unkstruct_80126B58 *, s32))guess_SetAnim)(arg0, 0x14);
             arg0->unkB8.s = 1;
         }
-        if (((s32(*)(Unkstruct_80126B58 *))func_801489E8)(((Unkstruct_80126B58 *)arg0)) != 0) {
+        if (((s32(*)(Unkstruct_80126B58 *))func_801489E8)(arg0) != 0) {
             sp = arg0->unk20.m;
             var_v0 = sp->head.unk10.w.unk12.u + 0x71;
             goto block_13;
         }
-        if (((s32(*)(Unkstruct_80126B58 *))func_80148A48)(((Unkstruct_80126B58 *)arg0)) != 0) {
+        if (((s32(*)(Unkstruct_80126B58 *))func_80148A48)(arg0) != 0) {
             sp = arg0->unk20.m;
             var_v0 = sp->head.unk10.w.unk12.u - 0x71;
 block_13:
@@ -55,12 +55,12 @@ block_13:
     } else {
         arg0->unk234.val = temp_v0 - 1;
     }
-    ((void(*)(Unkstruct_80126B58 *))func_8014FA04)(((Unkstruct_80126B58 *)arg0));
-    if (((s32(*)(Unkstruct_80126B58 *))func_8014E434)(((Unkstruct_80126B58 *)arg0)) == 0) {
-        D_80181160[arg0->unk0](((Unkstruct_80126B58 *)arg0));
-        ((void(*)(Unkstruct_80126B58 *, s32))guess_SetState)(((Unkstruct_80126B58 *)arg0), 0);
-        ((void(*)(Unkstruct_80126B58 *))func_80159B70)(((Unkstruct_80126B58 *)arg0));
+    ((void(*)(Unkstruct_80126B58 *))func_8014FA04)(arg0);
+    if (((s32(*)(Unkstruct_80126B58 *))func_8014E434)(arg0) == 0) {
+        D_80181160[arg0->unk0](arg0);
+        ((void(*)(Unkstruct_80126B58 *, s32))guess_SetState)(arg0, 0);
+        ((void(*)(Unkstruct_80126B58 *))func_80159B70)(arg0);
     } else {
-        ((void(*)(Unkstruct_80126B58 *))func_801725E0)(((Unkstruct_80126B58 *)arg0));
+        ((void(*)(Unkstruct_80126B58 *))func_801725E0)(arg0);
     }
 }

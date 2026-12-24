@@ -11,7 +11,7 @@ void func_801678F0(Unkstruct_8011D030 *a0) {
     Ent_80164930_80164930 *p;
     Unkstruct_8011D030 *r;
     s16 buf[4];
-    p = (Ent_80164930_80164930 *)a0->unk34.val;
+    p = a0->unk34.e;
     if ((p->unk44.w.w44 & 0x10) != 0) {
         if (a0->unk10.i.hi.s > a0->unk10.i.lo.s) {
             if (a0->unk1C.s > 0) {

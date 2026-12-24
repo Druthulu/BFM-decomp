@@ -121,8 +121,8 @@ void func_800CB0B0(Ent_80164930_80164930 *arg0) {
         s0->head.unk4.s = flag;
         guess_TransformPosByObjMatrix(s2, (s32)arg0 + 4);
         src = s2->unk20.m;
-        *(Blk16_956C *)((u8 *)s0 + 0x34) = *(Blk16_956C *)((u8 *)src + 0x34);
-        *(Blk16_956C *)((u8 *)s0 + 0x44) = *(Blk16_956C *)((u8 *)src + 0x44);
+        s0->unk34.q[0] = src->unk34.q[0];
+        s0->unk34.q[1] = src->unk34.q[1];
         guess_NextStep(arg0);
     } else {
         ((void (*)(void *))guess_FreeObjectAndSubObject_2)(arg0);
@@ -149,8 +149,8 @@ void func_800CB188(Ent_80164930_80164930 *arg0) {
     arg0->unk4.val = 0;
     guess_TransformPosByObjMatrix(s0, (s32)arg0 + 4);
     v0 = s0->unk20.m;
-    *(Blk16_956C *)((u8 *)s1 + 0x34) = *(Blk16_956C *)((u8 *)v0 + 0x34);
-    *(Blk16_956C *)((u8 *)s1 + 0x44) = *(Blk16_956C *)((u8 *)v0 + 0x44);
+    s1->unk34.q[0] = v0->unk34.q[0];
+    s1->unk34.q[1] = v0->unk34.q[1];
     v1 = s1->head.unk4.s & 0x7FFFFFFF;
     CAST_ALIAS(s32, (u8 *)s1, 4) = v1;
     if (guess_g_FrameCounter & 1) {

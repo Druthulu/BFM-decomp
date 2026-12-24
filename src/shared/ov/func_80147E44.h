@@ -15,7 +15,7 @@ void func_80147E44(s32 a0, s32 a1, s32 a2, s32 a3) {
     Unkstruct_80126B58 *r_a0;  /* $s1 = param_1 */
     s32 r_a2;  /* $s0 = param_3 */
     s32 r_a3;  /* $s3 = param_4 */
-    s32 v;   /* $s2 = *(a0+0x20) */
+    RenderHead *v;   /* $s2 = *(a0+0x20) */
     s32 out[3];
     s32 m[8];
     s32 *p0 = &D_80127090;
@@ -24,14 +24,14 @@ void func_80147E44(s32 a0, s32 a1, s32 a2, s32 a3) {
     r_a0 = a0;
     r_a2 = a2;
     r_a3 = a3;
-    v = r_a0->unk20.val;
+    v = r_a0->unk20.h;
     func_80147928(r_a0, a1);
     func_8014799C(r_a0, r_a2);
     func_80147A10(r_a0, r_a3);
     func_80013F3C((s32)m);
-    RotMatrixY(*(s16 *)(v + 0x12), (void *)m);
-    RotMatrixX(*(s16 *)(v + 0x10), (void *)m);
-    RotMatrixZ(*(s16 *)(v + 0x14), (void *)m);
+    RotMatrixY(v->unk10.w.unk12.s, (void *)m);
+    RotMatrixX(v->unk10.w.unk10.s, (void *)m);
+    RotMatrixZ(v->unk10.w.unk14.s, (void *)m);
     ApplyMatrixLV((s32)m, (u8 *)r_a0 + 0x24, (s32)out);
     D_80127090 = out[0];
     D_80127094 = out[1];

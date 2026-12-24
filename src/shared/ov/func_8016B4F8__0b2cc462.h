@@ -34,7 +34,7 @@ success:
         uVar2 = 0x2d0;
     }
     param_1->unk1C.s = uVar2;
-    uVar2 = *(unsigned short *)((u8 *)param_1 + 2);
+    uVar2 = param_1->unk2.u;
     uVar2 = uVar2 + 1;
-    *(unsigned short *)((u8 *)param_1 + 2) = uVar2;
+    param_1->unk2.u = uVar2;
 }

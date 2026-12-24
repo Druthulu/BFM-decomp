@@ -9,15 +9,15 @@ void func_8017BB34(s32 param_1, SVECTOR *param_2)
     SV4_8017BB34 buf1;          /* sp+0x48 : RotTransSV arg1 (-> (*(SV4_8017BB34*)&D_8018F93C)) */
     SV4_8017BB34 buf2;          /* sp+0x50 : RotTransSV arg2 */
 
-    svec = *(SV4_8017BB34 *)param_2;
+    svec = *param_2;
     (*(SV4_8017BB34*)&D_8018F934) = svec;
 
-    v0.vx = -*(s16 *)((u8 *)param_2 + 0xc);
-    v0.vy = *(u16 *)((u8 *)param_2 + 8);
+    v0.vx = -param_2[1].vz;
+    v0.vy = (u16)param_2[1].vx;
     v0.vz = 0;
     v1.vx = 0;
     v1.vy = 0;
-    v1.vz = -*(s16 *)((u8 *)param_2 + 0xa);
+    v1.vz = -param_2[1].vy;
     ((void (*)(void *, void *))RotMatrixZYX)(&v0, &mtx);
 
     mtx.t[0] = (s32)svec.vx;

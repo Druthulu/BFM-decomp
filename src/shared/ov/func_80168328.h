@@ -17,7 +17,7 @@ void func_80168328(Unkstruct_8011D030 *arg0) {
         func_80166994(arg0, a1, a2, a3);
     } else {
         a2 = arg0->unk2C.i.lo.s;
-        a3 = *(s16 *)((u8 *)arg0 + 0x30);
+        a3 = (s16)arg0->unk30.i.lo;
         a1 = 1;
         func_80166994(arg0, a1, a2, a3);
     }

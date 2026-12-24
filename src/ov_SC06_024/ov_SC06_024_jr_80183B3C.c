@@ -3082,7 +3082,7 @@ void func_80183E74(void *arg0) {
     *(u16 *)(a0 + 0x10) = *(u16 *)(a0 + 0x10) + (*(u16 *)(s0 + 0x106));
 
     a1 = ((Unkstruct_80126B58 *)s0)->unk20.val;
-    val = ((Unkstruct_80126B58 *)s0)->unk108;
+    val = ((Unkstruct_80126B58 *)s0)->unk108.u;
     *(u16 *)(a1 + 0x14) = *(u16 *)(a1 + 0x14) + val;
     guess_ApplyAccelAndVelocity(s0);
 

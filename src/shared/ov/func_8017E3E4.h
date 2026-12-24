@@ -4,7 +4,7 @@ void func_8017E3E4(Unkstruct_801202A0 *a0) {
 
     extern u16 D_801152BA;
     extern s16 D_80115214;
-    void *v1;
+    Unkstruct_8017D0D0_2 *v1;
     Unkstruct_801202A0 *s2;
     Unkstruct_800B5BD8 *s1;
     u16 arg;
@@ -14,15 +14,15 @@ void func_8017E3E4(Unkstruct_801202A0 *a0) {
     s32 rand_val;
     s32 pads[4];  /* Force stack frame to 0x30 bytes */
 
-    v1 = a0->blkDC.f.unkDC.p;
+    v1 = a0->blkDC.f.unkDC.k;
     s2 = a0->unkCC.a;
     s1 = a0->unkD0.s;
 
-    if (*(u8 *)(v1 + 1) != 0) {
-        if (*(s16 *)((u8 *)a0 + 0x108) == 0) {
-            arg = *(u16 *)(v1 + 2);
+    if (v1->unk1 != 0) {
+        if (a0->extD.kSC05_001_8017E3E4.unk108 == 0) {
+            arg = v1->unk2;
             v0_s16 = func_80128CFC(arg);
-            *(s16 *)((u8 *)a0 + 0x108) = v0_s16;
+            a0->extD.kSC05_001_8017E3E4.unk108 = v0_s16;
         }
     }
 

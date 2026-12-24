@@ -2,5 +2,5 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_801470B4(Unkstruct_80126B58 *arg0)
 {
-    M2C_FIELD(arg0, s8 *, 0x222) = 1;
+    arg0->unk222.s = 1;
 }

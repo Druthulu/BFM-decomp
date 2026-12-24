@@ -193,8 +193,8 @@ void func_800CB23C(Ent_80164930_80164930 *a0) {
     if (v0 != 0) {
         guess_InitModelObjectKind3((void *)v0, D_800CBE98);
         guess_TransformPosByObjMatrix(s1, (s32)a0 + 4);
-        a0->unk20.p->head.unk10.w.unk10.u = s1->unk100;
-        a0->unk20.p->head.unk10.w.unk14.u = s1->unk104;
+        a0->unk20.p->head.unk10.w.unk10.u = s1->unk100.u;
+        a0->unk20.p->head.unk10.w.unk14.u = s1->unk104.u;
         a0->unk20.p->head.unk10.w.unk12.u = s1->unk20.m->head.unk10.w.unk12.u;
         func_80146DE8((s32 *)a0, 0, 0x80000, 0xFFF00000);
         guess_SetWaitTimer_2((s32 *)a0, 0x60);
@@ -471,8 +471,8 @@ void func_800CB968(Ent_80164930_80164930 *a0) {
     void *s2;
     s32 v0;
 
-    s2 = CAST_SIGN(void *, (s32)a0, 0x20);
-    s0 = (Unkstruct_800B5BD8 *)(CAST_SIGN(void *, (s32)a0, 0x10));
+    s2 = (void *)a0->unk20.p;
+    s0 = (Unkstruct_800B5BD8 *)((void *)a0->unk10.w.unk10);
     v0 = guess_TickWaitTimer_2((s32)a0);
     if (v0 != 0) {
         if (s0 != 0) {
@@ -583,7 +583,7 @@ void func_800CBBF8(void) {
     for (p = (Ent_80164930_80164930 *)((u8 *)&(*(s32 *)D_8011F9D0)); (s32)p < (u8 *)&(*(s32 *)D_8011F9D0) + 0x820; p += 1) {
         if (p->f0 == 0x27) {
             if (p->unk10.w.unk10 != 0) {
-                guess_ZeroMemory(CAST_SIGN(s8 *, (u8 *)p, 0x10), 0x38);
+                guess_ZeroMemory((s8 *)p->unk10.w.unk10, 0x38);
             }
             ((void (*)(void *))guess_ClearObjectAndSubObject)(p);
         }

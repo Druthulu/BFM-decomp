@@ -4,7 +4,7 @@ extern u8 D_800D48DC;
 s32 func_8015AB7C(Unkstruct_80126B58 *a0) {
     u8 v1;
     if (a0->unkB4.val == (s32)&D_800D48DC) {
-        v1 = *(u8*)((u8 *)a0 + 0xDC);
+        v1 = a0->unkDC.u;
         if (v1 < 6) {
             return 0x10;
         }

@@ -23,7 +23,7 @@ void func_80154F9C(Unkstruct_80126B58 *a0) {
             func_801550FC((s32)D_800D8D10);
             return;
         }
-        if (!(*(s16 *)((u8 *)base + 0x26) < 0x10) && !(base->unk2C.v2.unk2E < 0x10)) {
+        if (!(base->unk24.i.hi < 0x10) && !(base->unk2C.v2.unk2E < 0x10)) {
             return;
         }
         if (a0->unk44.s & 0xC0) {

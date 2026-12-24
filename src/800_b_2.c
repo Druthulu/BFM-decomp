@@ -4116,13 +4116,13 @@ void func_80031A98(void)
             h = p->unkC.v0.unkC.h.hi;
             if (h & 0x80) {
                 if (D_800A46B0 != 0)
-                    func_80030D80((Ent30D80 *)p, 1);
+                    func_80030D80(p, 1);
             } else {
                 w = CAST_ALIAS(s16, (u8 *)D_800C5328, (h << 2));
             chk:
                 if (w >= 0)
                     continue;
-                func_80030D80((Ent30D80 *)p, 1);
+                func_80030D80(p, 1);
             }
         }
     }
@@ -4924,7 +4924,7 @@ s32 func_80032774(u32 arg0, u8 *p, u32 flags)
     e->unk00.u = (b0 & 0xC0) | 1;
     e->unk08 = rec->unk0C;
     e->unkA.v1.unk0 = 5;
-    func_80032A74((Ent30D80 *)e, best, rec, (u16)flags);
+    func_80032A74(e, best, rec, (u16)flags);
 
 done:
     *PFLAG = old;
@@ -5177,8 +5177,8 @@ extern void func_800316F8(s32);
 extern void func_80033324(s32, s32);
 
 void func_80032A74(Ent30D80 *arg0, s32 arg1, Rec14 *arg2, s32 flags) {
-#define REQ ((Ent30D80 *)arg0)
-#define REC ((Rec14 *)arg2)
+#define REQ (arg0)
+#define REC (arg2)
     VagAtr sp10;
 
     Ent30D80 *ch;
@@ -5642,7 +5642,7 @@ void func_80033398(u32 arg0)
                         p[0xE] = 0;
                         s0v->unk38.v0.unk40.v2.unk0 = 0;
                         if (s0v->unk4E != 0) {
-                            func_80030D80((Ent30D80 *)s0v, 0);
+                            func_80030D80(s0v, 0);
                         }
                     }
                 }

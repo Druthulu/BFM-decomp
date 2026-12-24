@@ -7,7 +7,7 @@ extern s32 D_801E874C;
 void func_80184B14(Unkstruct_801202A0 *a0) {
     RenderHead *ptr;
     s32 v1;
-    ptr = (RenderHead *)a0->unk20.val;
+    ptr = a0->unk20.h;
     ptr->unk10.w.unk12.u = ptr->unk10.w.unk12.u + 0x20;
     a0->unk8.val = a0->unk8.val + 0xFFFA0000;
     if (a0->unk8.i.hi.s < -0x4F0) {

@@ -9,7 +9,7 @@ void func_80138AB4(struct S8013A0A4 *a0, s32 arg1) {
     struct S8013A0A4 *s0 = a0;
     s32 s1;
     s32 a0v;
-    s1 = func_80139D04((s32)sp10, (u16)D_80127540[*(u16 *)((u8 *)s0 + 0x48)]) & 0xFFFF;
+    s1 = func_80139D04((s32)sp10, (u16)D_80127540[s0->unk48.u]) & 0xFFFF;
     do {
         s32 v1 = s0->unk44;
         a0v = 0;
@@ -22,9 +22,9 @@ void func_80138AB4(struct S8013A0A4 *a0, s32 arg1) {
                 a0v = 0;
             }
         } else {
-            s32 t = *(u16 *)((u8 *)s0 + 0x48);
+            s32 t = s0->unk48.u;
             if ((u32)t < 3) {
-                s0->unk48 = t + 1;
+                s0->unk48.s = t + 1;
             }
             s0->field_4 = 2;
         }

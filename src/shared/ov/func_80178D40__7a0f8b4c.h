@@ -332,27 +332,27 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         break;
     case 0x27:
         g->vx = 2;
-        *(s16 *)((u8 *)g + 0x8) = arg1->a.uh[0];
+        g[1].vx = arg1->a.uh[0];
         (*(s16*)&D_8018FB24) = 3;
         g->vy = arg1->a.uh[1];
         break;
     case 0x4F:
-        *(s16 *)((u8 *)g + 0xa) = 1;
+        g[1].vy = 1;
         g->vx = 3;
-        *(s16 *)((u8 *)g + 0xc) = arg1->a.uh[0];
+        g[1].vz = arg1->a.uh[0];
         (*(s16*)&D_8018FB24) = 3;
-        *(s16 *)((u8 *)g + 0xe) = arg0->unk8.i.hi.u;
-        *(s16 *)((u8 *)g + 0x10) = arg1->a.uh[1];
+        g[1].pad = arg0->unk8.i.hi.u;
+        g[2].vx = arg1->a.uh[1];
         g->vy = 0x10;
         g->pad = 4;
         /* fallthrough */
     case 0x28:
-        *(s16 *)((u8 *)g + 0xa) = 0;
+        g[1].vy = 0;
         g->vx = 3;
-        *(s16 *)((u8 *)g + 0xc) = arg1->a.uh[0];
+        g[1].vz = arg1->a.uh[0];
         (*(s16*)&D_8018FB24) = 3;
-        *(s16 *)((u8 *)g + 0xe) = arg0->unk8.i.hi.u;
-        *(s16 *)((u8 *)g + 0x10) = arg1->a.uh[1];
+        g[1].pad = arg0->unk8.i.hi.u;
+        g[2].vx = arg1->a.uh[1];
         g->vy = 0x10;
         g->pad = 4;
         break;
@@ -361,7 +361,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         v20.vy = arg0->unk8.i.hi.u;
         v20.vz = arg1->a.uh[1];
         guess_RotTransSVWithObjMatrix(arg0, &v20, &v28);
-        *(s16 *)((u8 *)g + 0xa) = 0;
+        g[1].vy = 0;
         g->vx = 3;
         *(SV3_80178D40 *)((u8 *)g + 0xc) = v28;
         g->vy = 0x10;
@@ -373,7 +373,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         v30.vy = arg0->unk8.i.hi.u;
         v30.vz = arg1->a.uh[1];
         guess_RotTransSVWithObjMatrix(arg0, &v30, &v38);
-        *(s16 *)((u8 *)g + 0xa) = 1;
+        g[1].vy = 1;
         g->vx = 3;
         *(SV3_80178D40 *)((u8 *)g + 0xc) = v38;
         g->vy = 0x10;

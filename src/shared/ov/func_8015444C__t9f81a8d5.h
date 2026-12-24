@@ -35,14 +35,14 @@ void func_8015444C(void* a0v, s32* arg1x, s32* arg2x, s32* arg3x)
                     *arg2 |= 0x8000;
                     arg0->unkBA = 0;
                     arg0->unkBC = 0;
-                    arg0->unkBD = 0;
+                    arg0->unkBD.s = 0;
                     break;
                 case 1:
                     arg0->unkB8.u = 1;
                     *arg2 |= 0x8000;
                     arg0->unkBC = 0;
-                    arg0->unkBD = 0;
-                    arg0->unkDC = 0;
+                    arg0->unkBD.s = 0;
+                    arg0->unkDC.s = 0;
                     func_8015444C(arg0, arg1, arg2, arg3);
                     break;
                 case 2:
@@ -61,7 +61,7 @@ void func_8015444C(void* a0v, s32* arg1x, s32* arg2x, s32* arg3x)
                     nb4 = arg0->unkB4.p[arg0->unkBC + 1];
                     nbc = arg0->unkB4.p[arg0->unkBC + 2];
                     arg0->unkB8.u = 1;
-                    arg0->unkDC = 0;
+                    arg0->unkDC.s = 0;
                     arg0->unkBC = nbc;
                     arg0->unkB4.p = (s32 *)nb4;
                     func_8015444C(arg0, arg1, arg2, arg3);
@@ -69,35 +69,35 @@ void func_8015444C(void* a0v, s32* arg1x, s32* arg2x, s32* arg3x)
                 case 6:
                     arg0->unkBC = arg0->unkB4.p[arg0->unkBC + 1];
                     arg0->unkB8.u = 1;
-                    arg0->unkDC = ((s32 (*)(s32))func_801549F8)((s32)arg0);
+                    arg0->unkDC.s = ((s32 (*)(s32))func_801549F8)((s32)arg0);
                     func_8015444C(arg0, arg1, arg2, arg3);
                     break;
                 case 7:
                     arg0->unkB8.u = 1;
                     *arg2 |= 0x4000;
                     arg0->unkBC = arg0->unkBC + 1;
-                    arg0->unkBD = arg0->unkBD + 1;
+                    arg0->unkBD.s = arg0->unkBD.s + 1;
                     func_8015444C(arg0, arg1, arg2, arg3);
                     break;
                 case 8:
                     arg0->unkB8.u = 1;
                     *arg2 |= 0x2000;
                     arg0->unkBC = arg0->unkBC + 1;
-                    arg0->unkBD = arg0->unkBD + 1;
+                    arg0->unkBD.s = arg0->unkBD.s + 1;
                     func_8015444C(arg0, arg1, arg2, arg3);
                     break;
                 case 9:
                     arg0->unkB8.u = 1;
                     *arg2 |= 0x1000;
                     arg0->unkBC = arg0->unkBC + 1;
-                    arg0->unkBD = arg0->unkBD + 1;
+                    arg0->unkBD.s = arg0->unkBD.s + 1;
                     func_8015444C(arg0, arg1, arg2, arg3);
                     break;
                 case 10:
                     arg0->unkB8.u = 1;
                     *arg2 |= 0x800;
                     arg0->unkBC = arg0->unkBC + 1;
-                    arg0->unkBD = arg0->unkBD + 1;
+                    arg0->unkBD.s = arg0->unkBD.s + 1;
                     func_8015444C(arg0, arg1, arg2, arg3);
                     break;
                 case 13:
@@ -127,7 +127,7 @@ void func_8015444C(void* a0v, s32* arg1x, s32* arg2x, s32* arg3x)
                     }
                     arg0->unkB8.u = 1;
                     arg0->unkBC = arg0->unkBC + 1;
-                    arg0->unkBD = arg0->unkBD + 1;
+                    arg0->unkBD.s = arg0->unkBD.s + 1;
                     func_8015444C(arg0, arg1, arg2, arg3);
                     break;
                 case 17:
@@ -136,7 +136,7 @@ void func_8015444C(void* a0v, s32* arg1x, s32* arg2x, s32* arg3x)
                     }
                     arg0->unkB8.u = 1;
                     arg0->unkBC = arg0->unkBC + 1;
-                    arg0->unkBD = arg0->unkBD + 1;
+                    arg0->unkBD.s = arg0->unkBD.s + 1;
                     func_8015444C(arg0, arg1, arg2, arg3);
                     break;
                 case 18:
@@ -145,7 +145,7 @@ void func_8015444C(void* a0v, s32* arg1x, s32* arg2x, s32* arg3x)
                     }
                     arg0->unkB8.u = 1;
                     arg0->unkBC = arg0->unkBC + 1;
-                    arg0->unkBD = arg0->unkBD + 1;
+                    arg0->unkBD.s = arg0->unkBD.s + 1;
                     func_8015444C(arg0, arg1, arg2, arg3);
                     break;
                 case 19:
@@ -154,7 +154,7 @@ void func_8015444C(void* a0v, s32* arg1x, s32* arg2x, s32* arg3x)
                     }
                     arg0->unkB8.u = 1;
                     arg0->unkBC = arg0->unkBC + 1;
-                    arg0->unkBD = arg0->unkBD + 1;
+                    arg0->unkBD.s = arg0->unkBD.s + 1;
                     func_8015444C(arg0, arg1, arg2, arg3);
                     break;
                 case 20:
@@ -163,7 +163,7 @@ void func_8015444C(void* a0v, s32* arg1x, s32* arg2x, s32* arg3x)
                     }
                     arg0->unkB8.u =  1;
                     arg0->unkBC = arg0->unkBC + 1;
-                    arg0->unkBD = arg0->unkBD + 1;
+                    arg0->unkBD.s = arg0->unkBD.s + 1;
                     func_8015444C(arg0, arg1, arg2, arg3);
                     break;
                 case 21:
@@ -199,8 +199,8 @@ void func_8015444C(void* a0v, s32* arg1x, s32* arg2x, s32* arg3x)
                     }
                     arg0->unkB8.u = (u16)arg0->unkBA;
                     arg0->unkBC++;
-                    arg0->unkBD++;
-                    arg0->unkDC++;
+                    arg0->unkBD.s++;
+                    arg0->unkDC.s++;
                     break;
                 case 24:
                     if (*arg3 == 0) {
@@ -208,8 +208,8 @@ void func_8015444C(void* a0v, s32* arg1x, s32* arg2x, s32* arg3x)
                     }
                     arg0->unkB8.u = (u16)arg0->unkBA;
                     arg0->unkBC++;
-                    arg0->unkBD++;
-                    arg0->unkDC++;
+                    arg0->unkBD.s++;
+                    arg0->unkDC.s++;
                     break;
                 case 25:
                     if (*arg3 == 0) {
@@ -217,7 +217,7 @@ void func_8015444C(void* a0v, s32* arg1x, s32* arg2x, s32* arg3x)
                     }
                     arg0->unkB8.u = 1;
                     arg0->unkBC = arg0->unkBC + 1;
-                    arg0->unkBD = arg0->unkBD + 1;
+                    arg0->unkBD.s = arg0->unkBD.s + 1;
                     func_8015444C(arg0, arg1, arg2, arg3);
                     break;
                 case 26:
@@ -226,15 +226,15 @@ void func_8015444C(void* a0v, s32* arg1x, s32* arg2x, s32* arg3x)
                     }
                     arg0->unkB8.u = 1;
                     arg0->unkBC = arg0->unkBC + 1;
-                    arg0->unkBD = arg0->unkBD + 1;
+                    arg0->unkBD.s = arg0->unkBD.s + 1;
                     func_8015444C(arg0, arg1, arg2, arg3);
                     break;
                 default:
                     p->head.unk20.s = (s32)(op + 0x10);
                     arg0->unkB8.u = (u16)arg0->unkBA;
                     arg0->unkBC++;
-                    arg0->unkBD++;
-                    arg0->unkDC++;
+                    arg0->unkBD.s++;
+                    arg0->unkDC.s++;
                     break;
                 }
             }

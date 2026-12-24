@@ -24,7 +24,7 @@ s32 func_80138ED0(struct S8013A0A4 *param_1, u32 param_2, u8 *param_3)
     if (result != 0) {
         return 1;
     }
-    uVar4 = local[0] - *(u16 *)((u8 *)param_1 + 0x38);
+    uVar4 = local[0] - param_1->unk38.u;
     pbVar7 = pb + (param_2 & 0xffff) * 0xc;
     base = D_80127C0C + uVar4;
     iVar2 = 0;

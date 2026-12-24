@@ -1394,7 +1394,7 @@ void func_801E48B8(s32 arg0) {
     s16 i;
 
     if ((s16)arg0 == 0) {
-        *(Blk152_8017DF40_801E48B8 *)guess_g_PlayerRecord = *(Blk152_8017DF40_801E48B8 *)D_801EA984;
+        *(Blk152_8017DF40_801E48B8 *)guess_g_PlayerRecord = *D_801EA984;
         for (i = 0; i < 64; i++) {
             D_800A6588[i] = D_801EAA1C[i];
         }
@@ -1408,7 +1408,7 @@ void func_801E48B8(s32 arg0) {
             ((Blk4_8017DF40_801E48B8 *)D_800BA2B8)[i] = ((Blk4_8017DF40_801E48B8 *)D_801EABDC)[i];
         }
     } else {
-        *(Blk152_8017DF40_801E48B8 *)D_801EA984 = *(Blk152_8017DF40_801E48B8 *)guess_g_PlayerRecord;
+        *D_801EA984 = *(Blk152_8017DF40_801E48B8 *)guess_g_PlayerRecord;
         for (i = 0; i < 64; i++) {
             D_801EAA1C[i] = D_800A6588[i];
         }

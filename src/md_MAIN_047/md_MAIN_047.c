@@ -248,7 +248,7 @@ void func_800CD314(void *arg0) {
 
     if (cnt < 0x20) {
         if ((cnt & 7) == 0) {
-            s0->unk38.mat = *(Blk32 *)D_8011F75C;
+            s0->unk38.mat = *D_8011F75C;
             CAST_ALIAS(s32, (u8 *)p, 4) = (p->unk4.s & 0x7FFFFFFF) | (((Unkstruct_800B5BD8 *)D_8011F758)->head.unk4.s & (s32)0x80000000);
             CAST_ALIAS(u16, (u8 *)p, 0x18) = ((Unkstruct_800B5BD8 *)D_8011F758)->head.unk18.w.unk18.u;
             p->unk18.w.unk1A.u = ((Unkstruct_800B5BD8 *)D_8011F758)->head.unk18.w.unk1A.u;

@@ -42,7 +42,7 @@ void func_8014B5D8(s32 s1) {
         } else {
             s0->unk28.s = s0->unk28.s + 0x1555;
         }
-        if (*(s16 *)((s32)s0 + 0x2A) < 0x3C) {
+        if (s0->unk28.i.hi < 0x3C) {
             return;
         }
         s0->unk28.s = 0;

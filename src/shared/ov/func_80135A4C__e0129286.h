@@ -80,7 +80,7 @@ docall:
 
         if ((s16)acc != 0 || D_8018E6F4 != 0) {
             if (D_8017F808->pad >= -0xBCB) {
-                *(Blk8_80135A4C_e0129286 *)&guess_g_BoxHitNormalX = *(Blk8_80135A4C_e0129286 *)&D_801152B0;
+                guess_g_BoxHitNormalX = *(Blk8_80135A4C_e0129286 *)&D_801152B0;
             }
             (*(Box **)&D_8017F810)->vx = (u16)D_8017F80C->vx;
             (*(Box **)&D_8017F810)->vy = (u16)D_8017F80C->vy;

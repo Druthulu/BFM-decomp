@@ -35,7 +35,7 @@ void func_801397B0(s32 arg0)
         buf.s.unk16 = 0x80;
         buf.s.unk15 = 0x80;
         buf.s.unk14 = 0x80;
-        buf.s.unk6 = CAST_ALIAS(u16, (u8 *)e, 0x32);
+        buf.s.unk6 = e->unk32;
         buf.s.unk8 = 0x20;
         buf.s.unkA = 0x28;
     } while (0);
@@ -47,14 +47,14 @@ void func_801397B0(s32 arg0)
 
     if (e->unk22 & 8) {
         buf.s.unk4 =
-            e->unk30 + e->unk34.u + 0x28;
-        sc = -CAST_ALIAS(u16, (u8 *)e, 0x28);
+            e->unk30.u + e->unk34.u + 0x28;
+        sc = -e->unk28.u;
     } else {
-        buf.s.unk4 = e->unk30 - 0x28;
-        sc = CAST_ALIAS(u16, (u8 *)e, 0x28);
+        buf.s.unk4 = e->unk30.u - 0x28;
+        sc = e->unk28.u;
     }
     buf.s.unk1C = sc;
-    buf.s.unk1E = CAST_ALIAS(u16, (u8 *)e, 0x2A);
+    buf.s.unk1E = e->unk2A.u;
     buf.s.unk1A = 0;
     buf.s.unk18 = 0;
     buf.s.unk20 = 0;

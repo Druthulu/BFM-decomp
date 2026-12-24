@@ -3342,8 +3342,8 @@ void func_80187928(void *a0) {
     switch (CAST_WIDTH(u16, (s32)a0, 0x34)) {
     case 0:
         if (guess_TickWaitTimer((s32)a0) == 0) {
-            ((Unkstruct_80126B58 *)a0)->unk102 = ((Unkstruct_80126B58 *)a0)->unk102 + 8;
-            ((Unkstruct_80126B58 *)a0)->unk104 = ((Unkstruct_80126B58 *)a0)->unk104 + 8;
+            ((Unkstruct_80126B58 *)a0)->unk102.u = ((Unkstruct_80126B58 *)a0)->unk102.u + 8;
+            ((Unkstruct_80126B58 *)a0)->unk104.u = ((Unkstruct_80126B58 *)a0)->unk104.u + 8;
         }
         break;
     case 1: {
@@ -3354,7 +3354,7 @@ void func_80187928(void *a0) {
     case 2:
         if (guess_TickWaitTimer((s32)a0) == 0) {
             ((Unkstruct_801202A0 *)a0)->unkFE.s = CAST_SIGN(u16, (s32)a0, 0xFE) + 8;
-            ((Unkstruct_80126B58 *)a0)->unk100 = ((Unkstruct_80126B58 *)a0)->unk100 + 8;
+            ((Unkstruct_80126B58 *)a0)->unk100.u = ((Unkstruct_80126B58 *)a0)->unk100.u + 8;
         } else {
             if (((Unkstruct_80126B58 *)((Unkstruct_801202A0 *)a0)->unk64)->unk2.u == 9) {
                 guess_RequestSound(4, 0x775);
@@ -4197,7 +4197,7 @@ void func_80188D88(s32 param_1)
 
     ((Unkstruct_80126B58 *)param_1)->unkFC = 0x100;
     *(s16 *)(param_1 + 0xFE) = 0x100;
-    ((Unkstruct_80126B58 *)param_1)->unk100 = 0x100;
+    ((Unkstruct_80126B58 *)param_1)->unk100.u = 0x100;
     CAST_ALIAS(s16, param_1, 0x102) = -2;
 
     func_80188510(param_1);

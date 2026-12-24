@@ -19,7 +19,7 @@ void func_80139680(struct S8013A0A4 *arg0, u8 * arg1)
     buf.unk14 = 0x80;
     {
         u16 idx = arg0->unk14.u;
-        s32 base = *(s16 *)((u8 *)arg0 + 0x30);
+        s32 base = arg0->unk30.s;
         s16 val;
         if (idx < 0x24) {
             val = idx * 6 + base;

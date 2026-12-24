@@ -161,7 +161,7 @@ void func_800CB168(void *arg0) {
     u16 v2a;
 
     if (D_80078EC1 == 3) {
-        state = CAST_ALIAS(s32, (u8 *)obj, 0x30);
+        state = obj->unk30.val.s;
         if (state == 1) {
             goto L1DC;
         }
@@ -177,16 +177,16 @@ L1B0:
         r = rand();
         obj->unk18.i.hi.u = r & 0xFFF;
         obj->unk24.w.unk2A.u = (r & 1) + 2;
-        CAST_ALIAS(s32, (u8 *)obj, 0x30) = CAST_ALIAS(s32, (u8 *)obj, 0x30) + 1;
+        obj->unk30.val.s = obj->unk30.val.s + 1;
         goto L288;
 
 L1DC:
-        if ((CAST_MISALIGNED(s32, (u8 *)obj, 0x1C))++ & 3) {
+        if ((obj->unk1C.s)++ & 3) {
             goto L288;
         }
         ret = func_80146AB4(0x23, (s32)arg0, 0, 0, 0,
                             obj->unk10.i.hi.s,
-                            CAST_SIGN(s16, (s32)obj, 0x1A) |
+                            obj->unk18.i.hi.s |
                                 (((obj->unk24.w.unk28.u)++ & 7) << 16));
         if (ret == 0) {
             obj->unk24.w.unk2A.u = 0;
@@ -196,13 +196,13 @@ L1DC:
         if ((s16)v2a > 0) {
             goto L288;
         }
-        CAST_MISALIGNED(s32, (u8 *)obj, 0x1C) = 0x10;
-        CAST_ALIAS(s32, (u8 *)obj, 0x30) = CAST_ALIAS(s32, (u8 *)obj, 0x30) + 1;
+        obj->unk1C.s = 0x10;
+        obj->unk30.val.s = obj->unk30.val.s + 1;
         goto L288;
 
 L270:
-        if (--CAST_MISALIGNED(s32, (u8 *)obj, 0x1C) == 0) {
-            CAST_ALIAS(s32, (u8 *)obj, 0x30) = 0;
+        if (--obj->unk1C.s == 0) {
+            obj->unk30.val.s = 0;
         }
 
 L288:
@@ -246,7 +246,7 @@ void func_800CB328(void *a0) {
     s32 cnt;
     u16 t18;
 
-    pf20 = (Unkstruct_800B5BD8 *)obj->unk20.s;
+    pf20 = obj->unk20.s;
     pf34 = obj->unk34.s;
 
     if (D_80078EC1 == 3) {
@@ -254,9 +254,9 @@ void func_800CB328(void *a0) {
         obj->unk2C.val.s = cnt;
         if ((u32)cnt < 0x1C) {
             guess_SpawnSmallObject(3, obj,
-                          CAST_SIGN(s16, (s32)obj, 0x6),
-                          CAST_SIGN(s16, (s32)obj, 0xA),
-                          CAST_SIGN(s16, (s32)obj, 0xE),
+                          obj->unk4.i.hi.s,
+                          obj->unk8.i.hi.s,
+                          obj->unkC.i.hi.s,
                           (s32)0xCCCFFFC,
                           (s32)0xE0009C00);
             D_80126BC8 = D_80126BCC = D_80126BCC + 0x400;
@@ -275,7 +275,7 @@ void func_800CB328(void *a0) {
             m = D_800AE620;
             RotMatrixY(obj->unk30.val.s, &m);
             rot.x = 0;
-            rot.y = -(CAST_SIGN(u32, (s32)obj, 0x2C) >> 1);
+            rot.y = -(obj->unk2C.val.u >> 1);
             rot.z = obj->unk2C.val.s;
             m.t[0] = guess_g_PlayerPosX;
             m.t[1] = guess_g_PlayerPosY - 0x1C;

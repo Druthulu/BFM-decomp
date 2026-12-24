@@ -9,14 +9,14 @@ extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80153C18(void);
 void func_8015327C(s32 a0) {
     Unkstruct_80126B58 *s0 = a0;
-    func_8014BC44(s0, s0->unkF2);
+    func_8014BC44(s0, s0->unkF2.s);
     s0->unkA8.s = 0x20;
     guess_SetTexAnim(s0, 0x11);
     func_801553C0(s0);
     guess_ClearHideRequest222((s32 *)s0);
     func_801472B4((void *)s0);
-    s0->unk3E = 0;
-    s0->unk40 = 0;
+    s0->unk3E.s = 0;
+    s0->unk40.s = 0;
     s0->unk42.s = 0;
     s0->unkDD = 0;
     s0->unk3C = s0->unk3C & 0xFFFE;

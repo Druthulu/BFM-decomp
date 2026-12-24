@@ -129,11 +129,11 @@ void func_8017CDF0(Unkstruct_8017FA5C *a0, ModelBlob_8013C0F8 *a1, s32 a2)
                         va = (SVECTOR *)(vtx + (w & 0xFFFF));
                         vb = (SVECTOR *)(vtx + (w >> 16));
                         w = prim->c;
-                        tri[0] = *(SVECTOR2_8017CDF0 *)va;
-                        tri[1] = *(SVECTOR2_8017CDF0 *)vb;
+                        tri[0] = *va;
+                        tri[1] = *vb;
                         vc = (SVECTOR *)(vtx + (w & 0xFFFF));
                         w = w >> 16;
-                        tri[2] = *(SVECTOR2_8017CDF0 *)vc;
+                        tri[2] = *vc;
                         gte_ldv3c(&tri[0]);
                         gte_rtpt();
                         gte_stflg(&g.flag);
@@ -196,7 +196,7 @@ void func_8017CDF0(Unkstruct_8017FA5C *a0, ModelBlob_8013C0F8 *a1, s32 a2)
                                 case 2:
                                 case 3:
                                     gte_stsxy3c(&tmpxy.v[0]);
-                                    tri[3] = *(SVECTOR2_8017CDF0 *)vd;
+                                    tri[3] = *vd;
                                     gte_ldv0(&tri[3]);
                                     gte_rtps();
                                     if (tmpxy.v[0].vx > tmpxy.v[1].vx) {

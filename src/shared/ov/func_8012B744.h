@@ -6,7 +6,7 @@ extern s32 ratan2(s32 x, s32 y);
  * Names ledger: config/names.tsv guess_YawToPoint */
 s32 guess_YawToPoint(HiLo32 *a0, SVECTOR *a1) {
     s32 ang;
-    ang = ratan2(*(s16 *)((s32)a0 + 0xA) - a1->vz,
+    ang = ratan2(a0[2].i.hi.s - a1->vz,
                  a1->vx - a0->i.hi.s);
     return (ang - 0x400) & 0xFFF;
 }

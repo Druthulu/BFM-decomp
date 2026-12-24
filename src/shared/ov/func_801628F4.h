@@ -9,8 +9,8 @@ void func_801628F4(Unkstruct_80162870 *a0) {
     } else {
         a1[0x4 / 4] &= 0x7FFFFFFF;
     }
-    *(s32 *)((u8 *)a0 + 0x20) = a2->unk78.i.lo;
-    *(s32 *)((u8 *)a0 + 0x24) = a2->unk78.i.hi;
-    *(s32 *)((u8 *)a0 + 0x28) = a2->unk7C.s;
+    a0->unkC.t[0] = a2->unk78.i.lo;
+    a0->unkC.t[1] = a2->unk78.i.hi;
+    a0->unkC.t[2] = a2->unk7C.s;
     func_80162968((s32)a0);
 }

@@ -3,7 +3,7 @@
 void func_801520DC(Unkstruct_80126B58 *arg0)
 {
     guess_StartPadVibration(&guess_g_RumblePatternFade);
-    func_80151204(arg0, arg0->unkF2);
+    func_80151204(arg0, arg0->unkF2.s);
     func_80149020(arg0);
     func_801472C8(arg0);
     arg0->unkDE.s = 0x10;

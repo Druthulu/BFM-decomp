@@ -213,7 +213,7 @@ void func_800CB2F4(Ent_80164930_80164930 *a0) {
     RenderHead *a1;
     s16 v0;
 
-    a1 = (RenderHead *)(CAST_SIGN(void *, (s32)a0, 0x20));
+    a1 = (RenderHead *)((void *)a0->unk20.p);
     a0->unk60.u += 0x60;
     v0 = a1->unk18.w.unk1A.u + 0x200;
     a1->unk18.w.unk1A.u = v0;
@@ -233,7 +233,7 @@ void func_800CB354(Ent_80164930_80164930 *a0) {
     RenderHead *v1;
     s16 v0;
 
-    v1 = (RenderHead *)(CAST_SIGN(void *, (s32)a0, 0x20));
+    v1 = (RenderHead *)((void *)a0->unk20.p);
     v0 = a0->unk62.u - 0x40;
     a0->unk62.u = v0;
     if (v0 < 0) {
@@ -468,7 +468,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 void func_800CB8A4(Unkstruct_8011D030 *a0) {
     Unkstruct_800B5BD8 *s1;
     s32 v;
-    s1 = (Unkstruct_800B5BD8 *)a0->unk20.s;
+    s1 = a0->unk20.s;
     func_800CBAA4(a0);
     v = a0->unk1C.s - 1;
     a0->unk1C.s = v;
@@ -499,7 +499,7 @@ void func_800CB944(Unkstruct_8011D030 *a0) {
 extern void func_800CBAA4(Unkstruct_8011D030 *a0);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_800CB9C0(Unkstruct_8011D030 *a0) {
-    Unkstruct_800B5BD8 *s1 = (Unkstruct_800B5BD8 *)(CAST_SIGN(s32 *, (s32)a0, 0x20));
+    Unkstruct_800B5BD8 *s1 = (Unkstruct_800B5BD8 *)((s32 *)a0->unk20.p);
     func_800CBAA4((s32)a0);
     if (--a0->unk1C.s != 0) {
         s1->head.unk18.w.unk18.u -= 0x100;

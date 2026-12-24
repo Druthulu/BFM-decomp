@@ -3784,7 +3784,7 @@ void func_801520DC(Unkstruct_80126B58 *arg0)
     extern u8 guess_g_RumblePatternFade[]; // Names ledger: config/names.tsv guess_g_RumblePatternFade
     extern M2C_UNK D_801800B4;
     guess_StartPadVibration(&guess_g_RumblePatternFade);
-    func_80151204(arg0, arg0->unkF2);
+    func_80151204(arg0, arg0->unkF2.s);
     func_80149020(arg0);
     func_801472C8(arg0);
     arg0->unkDE.s = 0x10;
@@ -3853,9 +3853,9 @@ void func_801523F4(Unkstruct_80126B58 *arg0)
 
     ((void (*)(void *, s32))guess_SetWaitTimer_2)(arg0, 0);
     guess_StartPadVibration(&guess_g_RumblePatternFade);
-    ((void (*)(void *, s32))func_80151204)(arg0, arg0->unkF2);
+    ((void (*)(void *, s32))func_80151204)(arg0, arg0->unkF2.s);
     if ((s16)func_80012A60((s32)arg0->unk20.m->head.unk10.w.unk12.s,
-                           (s32)arg0->unkF4) >= 0x401) {
+                           (s32)arg0->unkF4.s) >= 0x401) {
         ((void (*)(void *, s32))guess_SetAnimScript)(arg0, (s32)&D_800D5880);
     } else {
         ((void (*)(void *, s32))guess_SetAnimScript)(arg0, (s32)&D_800D58AC);
@@ -3863,7 +3863,7 @@ void func_801523F4(Unkstruct_80126B58 *arg0)
     guess_SetTexAnim(arg0, 0x16);
     ((void (*)(void *))func_80149020)(arg0);
     s0a = (s32)buf;
-    ((void (*)(s32, void *, s32))func_8001382C)((CAST_SIGN(u16, (u8 *)arg0, 0xF4) - arg0->unk20.m->head.unk10.w.unk12.u) & 0xFFF,
+    ((void (*)(s32, void *, s32))func_8001382C)((arg0->unkF4.u - arg0->unk20.m->head.unk10.w.unk12.u) & 0xFFF,
                   s2a, s0a);
     ((void (*)(void *, s32))guess_SetMoveVector)(arg0, s0a);
     ((void (*)(void *, s32))guess_SetVertSpeed)(arg0, *(s32 *)((u8 *)s2a + 0xC));
@@ -3929,7 +3929,7 @@ void func_801528B0(Unkstruct_80126B58 *arg0)
     extern M2C_UNK D_800D5880;
     extern M2C_UNK D_801800FC;
     guess_StartPadVibration(&guess_g_RumblePatternFade);
-    func_80151204(arg0, arg0->unkF2);
+    func_80151204(arg0, arg0->unkF2.s);
     func_80149020(arg0);
     guess_SetAnimScript(arg0, &D_800D5880);
     guess_PlaySoundUnlessSkipped(0x451);
@@ -4007,7 +4007,7 @@ void func_80152DA8(Unkstruct_80126B58 *arg0)
     extern M2C_UNK D_800D5880;
     extern M2C_UNK D_8018012C;
     guess_StartPadVibration(&D_80062C14);
-    func_80151204(arg0, arg0->unkF2);
+    func_80151204(arg0, arg0->unkF2.s);
     func_80149020(arg0);
     guess_SetAnimScript(arg0, &D_800D5880);
     guess_PlaySoundUnlessSkipped(0x451);
@@ -4185,9 +4185,9 @@ void func_80153D7C(Unkstruct_80126B58 *param_1)
     guess_PlaySoundUnlessSkipped(0x451);
     guess_SetAnimScript((s32 *)param_1, (s32)&D_80180180);
     func_80149020((s32 *)param_1);
-    CAST_ALIAS(u16, (u8 *)param_1, 0x244) = CAST_SIGN(u16, (u8 *)param_1, 6);
-    param_1->unk246.u = CAST_SIGN(u16, (u8 *)param_1, 10);
-    CAST_ALIAS(u16, (u8 *)param_1, 0x248) = CAST_SIGN(u16, (u8 *)param_1, 0xe);
+    CAST_ALIAS(u16, (u8 *)param_1, 0x244) = param_1->unk4.i.hi.u;
+    param_1->unk246.u = param_1->unk8.i.hi.u;
+    CAST_ALIAS(u16, (u8 *)param_1, 0x248) = param_1->unkC.i.hi.u;
     if (currentLocationId == 0x3075) param_1->unkDE.s = 0x14;
     else param_1->unkDE.s = 10;
     param_1->unkDF = 0;

@@ -6,10 +6,10 @@ void func_80149450(Unkstruct_80126B58 *a0, s16 *a1) {
     s16 sp10[3];
     s16 sp18[3];
     sp18[0] = s0->i.hi.u;
-    sp18[1] = *(u16 *)((char *)s0 + 0x6);
-    sp18[2] = *(u16 *)((char *)s0 + 0xA);
+    sp18[1] = s0[1].i.hi.u;
+    sp18[2] = s0[2].i.hi.u;
     ((void (*)(s32, s32, s32))func_8012F038)(a0->unk20.val + 0x34, (s32)sp18, (s32)sp10);
     s0->i.hi.s = (u16)sp10[0];
-    *(s16 *)((char *)s0 + 0x6) = (u16)sp10[1];
-    *(s16 *)((char *)s0 + 0xA) = (u16)sp10[2];
+    s0[1].i.hi.s = (u16)sp10[1];
+    s0[2].i.hi.s = (u16)sp10[2];
 }

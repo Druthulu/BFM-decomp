@@ -737,8 +737,8 @@ void func_80138BE0(struct S8013A0A4 *p)
 {
 
     extern void (*D_8017E984[])(void);
-    if (*(unsigned short *)((u8 *)p + 0xe) != 0) {
-        *(unsigned short *)((u8 *)p + 0xe) -= 1;
+    if (p->unkE != 0) {
+        p->unkE -= 1;
     }
     D_8017E984[p->field_4]();
 }
@@ -887,10 +887,10 @@ void func_801397B0(s32 arg0)
 
     if (e->unk22 & 8) {
         buf.s.unk4 =
-            e->unk30 + e->unk34.u + 0x28;
+            e->unk30.u + e->unk34.u + 0x28;
         sc = -e->unk28.u;
     } else {
-        buf.s.unk4 = e->unk30 - 0x28;
+        buf.s.unk4 = e->unk30.u - 0x28;
         sc = e->unk28.u;
     }
     buf.s.unk1C = sc;
@@ -952,13 +952,13 @@ extern unsigned char D_8017E94C[];
         } else {
             v = D_8017E94C[0];
         }
-        param_1->field_2E = 3;
+        param_1->field_2E.s = 3;
         param_1->unk2C = v;
     }
     param_1->unk34.s = param_1->unk2C * 6;
     {
-        int x = param_1->field_2E;
-        param_1->unk36 = x * 12 + (x - 1) * 2;
+        int x = param_1->field_2E.s;
+        param_1->unk36.s = x * 12 + (x - 1) * 2;
     }
 }
 

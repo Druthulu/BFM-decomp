@@ -6,7 +6,7 @@ extern void func_80154418(void *a0);
         a0->unkBA = 1;
         a0->unkB8.s = 1;
         a0->unkBC = 0;
-        a0->unkBD = 0;
-        a0->unkDC = 0;
+        a0->unkBD.s = 0;
+        a0->unkDC.s = 0;
         ((void (*)(void))func_80154418)();
     }

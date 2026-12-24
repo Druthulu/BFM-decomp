@@ -150,8 +150,8 @@ void func_800CB158(Unkstruct_8011D030 *arg0) {
         }
 
         v0 = a0->unk20.m;
-        *(Blk16_956C *)((u8 *)arg0 + 0x38) = *(Blk16_956C *)((u8 *)v0 + 0x34);
-        *(Blk16_956C *)((u8 *)arg0 + 0x48) = *(Blk16_956C *)((u8 *)v0 + 0x44);
+        arg0->unk38.q[0] = v0->unk34.q[0];
+        arg0->unk38.q[1] = v0->unk34.q[1];
 
         func_800CAF84(arg0);
     } else {
@@ -187,8 +187,8 @@ void func_800CB228(s32 arg0) {
         ent->unk18.i.hi.s = (t1 << 16) >> 17;
     }
     p = oth->unk20.m;
-    *(Blk16_956C *)((u8 *)ent + 0x38) = *(Blk16_956C *)((u8 *)p + 0x34);
-    *(Blk16_956C *)((u8 *)ent + 0x48) = *(Blk16_956C *)((u8 *)p + 0x44);
+    ent->unk38.q[0] = p->unk34.q[0];
+    ent->unk38.q[1] = p->unk34.q[1];
     func_800CAF84(ent);
 }
 
@@ -215,7 +215,7 @@ void func_800CB304(s32 arg0) {
         }
     }
 
-    s0->unk24.w.unk28.s = CAST_SIGN(u16, (u8 *)s0, 0x28) + s0->unk1C.s;
+    s0->unk24.w.unk28.s = s0->unk24.w.unk28.u + s0->unk1C.s;
     s0->unk38.f.unk4C += s0->unk10.i.hi.s;
     s0->unk38.f.unk50 -= 2;
     s0->unk38.f.unk54 += s0->unk18.i.hi.s;
@@ -257,8 +257,8 @@ void func_800CB458(s32 arg0) {
     s1 = s0->unk34.pl;
     v0 = s1->unk20.m;
 
-    *(Blk16_956C *)((u8 *)s0 + 0x38) = *(Blk16_956C *)((u8 *)v0 + 0x34);
-    *(Blk16_956C *)((u8 *)s0 + 0x48) = *(Blk16_956C *)((u8 *)v0 + 0x44);
+    s0->unk38.q[0] = v0->unk34.q[0];
+    s0->unk38.q[1] = v0->unk34.q[1];
 
     func_800CAF84(arg0);
 

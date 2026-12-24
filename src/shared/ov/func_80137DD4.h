@@ -17,7 +17,7 @@ void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work) {
     if ((s16)t < 0) {
         register s32 e __asm__("$2");  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
         e = t + 1;
-        d = (u32)*(u16 *)((u8 *)ent + 0x2e) + e;
+        d = (u32)ent->field_2E.u + e;
     }
     b = *(volatile u8 *)((u8 *)ent + 0x1f);
     c = (s8)b;

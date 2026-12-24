@@ -55,7 +55,7 @@ L_ce4:
     self->unkBC = (s32)&D_80191918;
     self->unk58.s = (s32)&D_801918F8 | 0x40000000;
     self->unk5C.h.unk5C.u = 0x8000;
-    *(s16 *)((s32)self + 0xAE) = -3;
+    self->extE.kSC03_014_80188670.unkAE = -3;
     {
         s32 v0 = self->unkC4;
         u16 v1 = self->unk8.i.hi.u;

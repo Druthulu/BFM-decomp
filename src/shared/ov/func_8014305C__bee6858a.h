@@ -14,7 +14,7 @@ void func_8014305C(int param_1)
         ((void (*)(void *))guess_FreeActorDuringSpawn)(s0_param);
     } else {
         ((void (*)(void *, void *))guess_InitModelObjectKind3)(s1_copy, D_801808BC);
-        sVar1 = (*(unsigned short *)((u8 *)s0_param + 0x70) & 0xf) * 0x600 + 0xc00;
+        sVar1 = (s0_param->unk70.u & 0xf) * 0x600 + 0xc00;
         s1_copy->head.unk18.w.unk1A.s = sVar1;
         s1_copy->head.unk18.w.unk18.s = sVar1;
         s0_param->unkFC.s = 0;

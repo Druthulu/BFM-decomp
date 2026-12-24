@@ -13,7 +13,7 @@ s32 func_8014F4C0(Unkstruct_80126B58 *arg0)
     MoveT sp18;
     u16 x6, xA, xE;
     s32 ret;
-    if (*(s16 *)((u8 *)arg0 + 0x146) != 0) {
+    if (arg0->unk140.v.pad != 0) {
         return KR_AS(int, func_8014F74C)();
     }
     sp10.vx = arg0->unk88.u;
@@ -22,10 +22,10 @@ s32 func_8014F4C0(Unkstruct_80126B58 *arg0)
     sp18.unk0 = x6 = arg0->unk4.i.hi.u;
     sp18.unk2 = xA = arg0->unk8.i.hi.u + 8;
     sp18.unk4 = xE = arg0->unkC.i.hi.u;
-    if (*(s16 *)((u8 *)arg0 + 0x146) != 0) {
-        sp18.unk0 = x6 + *(u16 *)((u8 *)arg0 + 0x140);
-        sp18.unk2 = xA + *(u16 *)((u8 *)arg0 + 0x142);
-        sp18.unk4 = xE + *(u16 *)((u8 *)arg0 + 0x144);
+    if (arg0->unk140.v.pad != 0) {
+        sp18.unk0 = x6 + (u16)arg0->unk140.v.vx;
+        sp18.unk2 = xA + (u16)arg0->unk140.v.vy;
+        sp18.unk4 = xE + (u16)arg0->unk140.v.vz;
     }
     ret = func_80133784(0, &sp10, (s32)&sp18);
     if (ret != 0) {

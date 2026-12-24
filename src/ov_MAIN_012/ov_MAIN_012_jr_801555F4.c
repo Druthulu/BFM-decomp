@@ -2279,7 +2279,7 @@ void func_8015795C(Unkstruct_80126B58 *param_1)
     int iVar1;
     unsigned int uVar2;
 
-    *(unsigned int *)((u8 *)param_1 + 0x44) = *(unsigned int *)((u8 *)param_1 + 0x44) | 2;
+    param_1->unk44.u = param_1->unk44.u | 2;
     ((int (*)(void *, int))func_80147A10)(param_1, 0x400);
     if (param_1->unk2C.val >= 0) {
         param_1->unk2C.val = 0;
@@ -2299,8 +2299,8 @@ void func_8015795C(Unkstruct_80126B58 *param_1)
         ((void (*)(void *))guess_NextStep)(param_1);
     }
     if (uVar2 == 0) {
-        ((void (*)(void *, int))func_80155FF8)(param_1, *(unsigned char *)((u8 *)param_1 + 0x1aa));
-        if (*(unsigned char *)((u8 *)param_1 + 0x1c0) != 0) {
+        ((void (*)(void *, int))func_80155FF8)(param_1, param_1->unk1AA);
+        if (param_1->unk1C0 != 0) {
             guess_SetTexAnim(param_1, 0x17);
             ((void (*)(void *, void *))guess_SetAnimScript)(param_1, &D_800D5178);
             ((void (*)(void *, void *))guess_SetMoveVector)(param_1, &D_8018067C);
@@ -2811,7 +2811,7 @@ void func_80158FA4(Unkstruct_80126B58 *param_1)
     Unkstruct_8001C9D0 *v0;
     s16 sVar1;
 
-    v0 = (Unkstruct_8001C9D0 *)param_1->unk20.val;
+    v0 = param_1->unk20.m;
     v0->head.unk10.w.unk12.u = (v0->head.unk10.w.unk12.u + 0x16) & 0xfff;
     if (((s32 (*)(void))guess_GetPadPressed)() & 0xf0) {
         D_80184298 = 1;

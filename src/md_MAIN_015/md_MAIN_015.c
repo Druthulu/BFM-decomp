@@ -166,8 +166,8 @@ void func_800CB21C(Ent_80164930_80164930 *a0) {
         func_8001C2C4(iVar2);
         iVar2->head.unk4.u |= 0x80000000;
         guess_TransformPosByObjMatrix(iVar1, (u8 *)a0 + 4);
-        iVar2->head.unk10.w.unk10.u = iVar1->unk100;
-        iVar2->head.unk10.w.unk14.u = iVar1->unk104;
+        iVar2->head.unk10.w.unk10.u = iVar1->unk100.u;
+        iVar2->head.unk10.w.unk14.u = iVar1->unk104.u;
         iVar2->head.unk10.w.unk12.u = iVar1->unk20.m->head.unk10.w.unk12.u;
         func_80146DE8((s32 *)a0, 0, 0, (s32)0xFFC00000);
         guess_SetWaitTimer_2((s32 *)a0, 0x10);

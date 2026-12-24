@@ -3,7 +3,7 @@
 void func_80152DA8(Unkstruct_80126B58 *arg0)
 {
     guess_StartPadVibration(&D_80062C14);
-    func_80151204(arg0, arg0->unkF2);
+    func_80151204(arg0, arg0->unkF2.s);
     func_80149020(arg0);
     guess_SetAnimScript(arg0, &D_800D5880);
     guess_PlaySoundUnlessSkipped(0x451);

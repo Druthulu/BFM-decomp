@@ -13176,7 +13176,7 @@ void func_8018A96C(s32 a0)
         return;
     }
     if (func_8012C044(s0) != 0) {
-        ((Unkstruct_80126B58 *)s0)->unk100 = 1;
+        ((Unkstruct_80126B58 *)s0)->unk100.u = 1;
         func_8018A624(s0);
     }
 }

@@ -9,9 +9,9 @@ void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2)
     buf[0] = a0->unk4.i.hi.u;
     buf[1] = a0->unk8.i.hi.u;
     buf[2] = a0->unkC.i.hi.u;
-    out[0] = s0->unk4.i.hi.u + *(u16 *)((u8 *)a2 + 0);
-    out[1] = s0->unk8.i.hi.u + *(u16 *)((u8 *)a2 + 2);
-    out[2] = s0->unkC.i.hi.u + *(u16 *)((u8 *)a2 + 4);
+    out[0] = s0->unk4.i.hi.u + (u16)a2->x;
+    out[1] = s0->unk8.i.hi.u + (u16)a2->y;
+    out[2] = s0->unkC.i.hi.u + (u16)a2->z;
     if (func_80133784(1, buf, (s32)out) != 0) {
         s0->unk4.i.hi.s = out[0];
         s0->unk8.i.hi.s = out[1];

@@ -13,8 +13,8 @@ void func_8014964C(Unkstruct_80126B58 *param_1, s32 param_2) {
     s32 mtx;
     p2 = param_2;
     in.vx = p2->i.hi.s;
-    in.vy = *(s16 *)((u8 *)p2 + 6);
-    in.vz = *(s16 *)((u8 *)p2 + 0xA);
+    in.vy = p2[1].i.hi.s;
+    in.vz = p2[2].i.hi.s;
     pin = &in;
     mtx = param_1->unk20.val;
     m1 = mid;
@@ -23,6 +23,6 @@ void func_8014964C(Unkstruct_80126B58 *param_1, s32 param_2) {
     m2 = mid;
     ((void (*)(s32 *, SVECTOR *))guess_WorldToScreenFlag)(m2, &out);
     p2->i.hi.s = out.vx;
-    *(s16 *)((u8 *)p2 + 6) = out.vy;
-    *(s16 *)((u8 *)p2 + 0xA) = out.vz;
+    p2[1].i.hi.s = out.vy;
+    p2[2].i.hi.s = out.vz;
 }

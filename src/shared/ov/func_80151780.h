@@ -31,7 +31,7 @@ void func_80151780(Unkstruct_80126B58 *a0) {
     } else {
         (*(void (**)(s32))((s32)tbl + 8))(a0);
     }
-    if ((*(u16 *)((u8 *)a0 + 0xF0) & 0x200) != 0) {
+    if ((a0->unkF0 & 0x200) != 0) {
         ((void (*)(void *))func_80153B58)(a0);
     }
     return;

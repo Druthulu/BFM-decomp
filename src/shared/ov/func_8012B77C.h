@@ -8,15 +8,15 @@ s32 func_8012B77C(Rot1CDC *out, HiLo32 *from, HiLo32 *to) {
     s32 dx, dy, dz;
     s32 ang;
     s32 r1, r2;
-    dz = *(s16 *)((u8 *)to + 0xA) - *(s16 *)((u8 *)from + 0xA);
+    dz = *(s16 *)((u8 *)to + 0xA) - from[2].i.hi.s;
     dx = to->i.hi.s - from->i.hi.s;
-    dy = *(s16 *)((u8 *)to + 0x6) - *(s16 *)((u8 *)from + 0x6);
+    dy = *(s16 *)((u8 *)to + 0x6) - from[1].i.hi.s;
     ang = (ratan2(-dz, dx) - 0x400) & 0xFFF;
     t.b = ang;
     r1 = rcos(ang);
     r2 = rsin(ang);
     dz = (dz * r1 + dx * r2) >> 12;
     t.a = ratan2(dy, -dz);
-    *(Rot1CDC *)out = t;
+    *out = t;
     return (s32)out;
 }

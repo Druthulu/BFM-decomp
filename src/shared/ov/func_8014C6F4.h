@@ -13,7 +13,7 @@ void func_8014C6F4(Unkstruct_80126B58 *a) {
     if ((a->unk44.u & 2) != 0) {
         a->unk1C3 = 1;
     }
-    if (((a->unk44.u ^ *(u32 *)((u8 *)a + 0x48)) & a->unk44.u & 0x200) != 0) {
+    if (((a->unk44.u ^ a->unk48) & a->unk44.u & 0x200) != 0) {
         a->unk1C3 = 0;
     }
     a->unk164 = a->unk20.h->unk10.m;
@@ -48,10 +48,10 @@ call:
 done:
     a->unk162 = 0;
 tail:
-    if (*(s16 *)((u8 *)a + 0x15A) == 0) {
+    if (a->unk15A.s == 0) {
         a->unk154 = a->unk4.i.hi.u;
         a->unk156 = a->unk8.i.hi.u;
         a->unk158 = a->unkC.i.hi.u;
     }
-    a->unk15A = 0;
+    a->unk15A.u = 0;
 }

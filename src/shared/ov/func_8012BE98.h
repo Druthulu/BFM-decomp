@@ -11,8 +11,8 @@ s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *arg0, SVECTOR *arg1)
     a[0] = arg0->unk4.i.hi.u;
     a[1] = 0;
     a[2] = arg0->unkC.i.hi.u;
-    b[0] = *(u16 *)((u8 *)arg1 + 0x0);
+    b[0] = (u16)arg1->vx;
     b[1] = 0;
-    b[2] = *(u16 *)((u8 *)arg1 + 0x4);
+    b[2] = (u16)arg1->vz;
     return func_800132BC((s32)a, (s32)b);
 }

@@ -12,7 +12,7 @@ void func_80173BC0(u8* a0)
 {
     s32 v = D_80126B3A;
     if (v != 0 && v < 0x6F && func_800D0EC4() == 0) {
-        if ((*(s16 *)&D_80126B38) & 0x8000) {
+        if ((D_80126B38.vx) & 0x8000) {
             ((void (*)(void))func_8013E588)();
         } else {
             func_80174650((s32)a0);

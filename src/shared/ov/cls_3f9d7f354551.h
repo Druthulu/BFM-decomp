@@ -7,24 +7,24 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2) {
     sp10.vx = a0->unk4.i.hi.u;
     sp10.vy = a0->unk8.i.hi.u;
     sp10.vz = a0->unkC.i.hi.u;
-    sp10.vx += *(u16*)((u8 *)a1 + 0);
-    sp10.vy += *(u16*)((u8 *)a1 + 2);
-    sp10.vz += *(u16*)((u8 *)a1 + 4);
+    sp10.vx += (u16)a1->vx;
+    sp10.vy += (u16)a1->vy;
+    sp10.vz += (u16)a1->vz;
 
     guess_AddVelocityToPos(a0);
 
     sp18.vx = a0->unk4.i.hi.u;
     sp18.vy = a0->unk8.i.hi.u;
     sp18.vz = a0->unkC.i.hi.u;
-    sp18.vx += *(u16*)((u8 *)a1 + 0);
-    sp18.vy += *(u16*)((u8 *)a1 + 2);
-    sp18.vz += *(u16*)((u8 *)a1 + 4);
+    sp18.vx += (u16)a1->vx;
+    sp18.vy += (u16)a1->vy;
+    sp18.vz += (u16)a1->vz;
 
     v0 = func_8012CEB0((s32)&sp10, (s32)&sp18, a2);
 
-    sp18.vx -= *(u16*)((u8 *)a1 + 0);
-    sp18.vy -= *(u16*)((u8 *)a1 + 2);
-    sp18.vz -= *(u16*)((u8 *)a1 + 4);
+    sp18.vx -= (u16)a1->vx;
+    sp18.vy -= (u16)a1->vy;
+    sp18.vz -= (u16)a1->vz;
     a0->unk4.i.hi = sp18.vx;
     a0->unk8.i.hi = sp18.vy;
     a0->unkC.i.hi = sp18.vz;

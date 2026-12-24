@@ -12,18 +12,18 @@ void func_8016432C(Ent_80164930_80164930 *a0) {
     KR_AS(void, func_80164418)();
     if (guess_TickWaitTimer_2(s1) != 0) {
         u32 v44;
-        s0->unk18A = 0;
+        s0->unk18A.s = 0;
         if (s0->unk184.s != 0 &&
             ((v44 = s0->unk44.u) & 0x400) == 0 &&
             (s0->unk1F8.u & 0x80FFFFFF) == 0) {
             s0->unk44.u = v44 | 0x10;
-            if (s0->unk188 < 0x80) {
+            if (s0->unk188.s < 0x80) {
                 s0->unk184.u = s0->unk184.u | 0x80000000;
             }
         } else {
             s0->unk184.s = 0;
         }
-        s0->unk188 = 0;
+        s0->unk188.s = 0;
         __asm__ __volatile__("" : : "r"(s0));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B headers1) wall:sched1-argcopy-hoist
         s0->unk44.u = s0->unk44.u & 0xFFFFFFFB;
         func_801553C0(s0);

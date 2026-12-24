@@ -3,10 +3,10 @@
 void func_8014A638(Unkstruct_80126B58 *arg0) {
     s16 v;
     if (arg0->unk44.s & 0x10) {
-        v = *(u16 *)((s32)arg0 + 0x188) - 4;
-        arg0->unk188 = v;
+        v = arg0->unk188.u - 4;
+        arg0->unk188.s = v;
         if (v < 0) {
-            arg0->unk188 = 0;
+            arg0->unk188.s = 0;
         }
     }
 }

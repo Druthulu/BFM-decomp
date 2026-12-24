@@ -191,7 +191,7 @@ void func_800CB218(Ent_80164930_80164930 *arg0) {
 
     cnt = D_800CC12C;
     mode = D_800CC130;
-    s1 = (Unkstruct_8001C9D0 *)(CAST_SIGN(void *, (s32)arg0, 0x20));
+    s1 = (Unkstruct_8001C9D0 *)((void *)arg0->unk20.p);
     D_800CC12C = cnt - 1;
 
     switch (mode) {
@@ -586,7 +586,7 @@ extern s32 guess_TickWaitTimer_2(void *a0);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CBC90(Unkstruct_8011D030 *arg0) {
-    u16 *rec = CAST_SIGN(u16 *, (u8 *)arg0, 0x20);
+    u16 *rec = (u16 *)arg0->unk20.p;
     rec[8] += 0x2D;
     rec[9] += 0x2D;
     rec[0xA] += 0x2D;

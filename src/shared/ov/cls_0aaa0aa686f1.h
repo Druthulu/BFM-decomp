@@ -6,7 +6,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
     func_8012B0B4((unsigned int *)&result, a0->blkDC.f.unkDC.val, 0x100);
 
     a0->unk8.val = result;
-    a0->unk8.i.hi.s += *(s16 *)((s32)a0 + 0xE2);
+    a0->unk8.i.hi.s += a0->blkDC.f.extC.kcls_0aaa0aa686f1.unkE2;
     a0->blkDC.f.unkDC.val += 0x18;
 
     if (a0->blkDC.f.unkDC.val < 0x800) {

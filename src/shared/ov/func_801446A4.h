@@ -20,10 +20,10 @@ void func_801446A4(int param_1)
         *(int *)(s1 + 0xcc) = (s32)iVar1;
         ((void (*)(void *, int, int, int))func_8001CC3C)(iVar1, 0, 0, 0);
         iVar1->head.unk20.s = (int)&D_800D387C;
-        *(unsigned char *)((u8 *)iVar1 + 0x27) = 0x9c;
+        iVar1->head.unk24.b.unk27.u = 0x9c;
         iVar1->head.unk18.w.unk1A.s = 0x3000;
         iVar1->head.unk18.w.unk18.s = 0x3000;
-        *(unsigned int *)((u8 *)iVar1 + 4) = *(unsigned int *)((u8 *)iVar1 + 4) | 0x50000000;
+        iVar1->head.unk4.u = iVar1->head.unk4.u | 0x50000000;
         guess_StartPairSequence(&iVar1->head, s1 + 0xd0, (int)&D_800D3888);
         iVar1->head.unk8.w.unk8.s = *(unsigned short *)(s1 + 6);
         iVar1->head.unk8.w.unkA.s = *(unsigned short *)(s1 + 0xa);

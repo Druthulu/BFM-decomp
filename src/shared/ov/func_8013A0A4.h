@@ -9,7 +9,7 @@ void func_8013A0A4(struct S8013A0A4 *a0) {
         a0->field_1E = 4;
     }
     if (a0->field_1E >= 0xC) {
-        a0->field_16 = (a0->field_16 + 1) % (a0->field_2E + 1);
+        a0->field_16 = (a0->field_16 + 1) % (a0->field_2E.s + 1);
         a0->field_1E = 0;
         if (a0->field_8 & 0x100) {
             a0->field_4 = 6;

@@ -40,19 +40,19 @@ s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3)
             if ((guess_g_BoxHitFlags & 1) != 0) {
                 if ((p->unk5C.h.unk5C.u & 0x10) == 0) {
                     if ((*(s16 *)&guess_g_BoxHitCenterX) - a1->x >= 0)
-                        a0->unk4.i.hi.s = *(u16 *)((u8 *)a2 + 0x0) - d5;
+                        a0->unk4.i.hi.s = (u16)a2->x - d5;
                     else
-                        a0->unk4.i.hi.s = *(u16 *)((u8 *)a2 + 0x0) + d5;
+                        a0->unk4.i.hi.s = (u16)a2->x + d5;
                     if (guess_g_BoxHitCenterZ - a1->z >= 0)
-                        a0->unkC.i.hi.s = *(u16 *)((u8 *)a2 + 0x4) - d4;
+                        a0->unkC.i.hi.s = (u16)a2->z - d4;
                     else
-                        a0->unkC.i.hi.s = *(u16 *)((u8 *)a2 + 0x4) + d4;
+                        a0->unkC.i.hi.s = (u16)a2->z + d4;
                 }
                 acc |= 2;
             } else {
-                a0->unk4.i.hi.s = *(u16 *)((u8 *)a2 + 0x0);
-                a0->unk8.i.hi.s = *(u16 *)((u8 *)a2 + 0x2) + 0x10;
-                a0->unkC.i.hi.s = *(u16 *)((u8 *)a2 + 0x4);
+                a0->unk4.i.hi.s = (u16)a2->x;
+                a0->unk8.i.hi.s = (u16)a2->y + 0x10;
+                a0->unkC.i.hi.s = (u16)a2->z;
                 acc |= 1;
                 if (p->unk58.s < 0) {
                     s32 t = guess_g_BoxHitNormalY;

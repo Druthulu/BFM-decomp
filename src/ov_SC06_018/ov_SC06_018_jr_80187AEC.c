@@ -6184,7 +6184,7 @@ void func_8018C9B0(s32 arg0)
     sp10[2] = CAST_SIGN(u16, s0, 0xE);
     sp10[3] = 0x3000;
     func_801437D8(s0 + 0x100, (s32)sp10, (s32)D_801CD43C, 0);
-    if ((((Unkstruct_80126B58 *)s0)->unk100 & 3) == 0) {
+    if ((((Unkstruct_80126B58 *)s0)->unk100.u & 3) == 0) {
         guess_RequestSound(0xA9F, 0);
     }
     if (guess_TickWaitTimer(s0) != 0) {

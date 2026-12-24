@@ -3,7 +3,7 @@ void SHARED_FN(s32 a0)
 {
     Unkstruct_80126B58 *s0 = a0;
     ((void (*)(s32))guess_StartPadVibration)((s32)guess_g_RumblePatternFade);
-    func_8014BC44(s0, s0->unkF2);
+    func_8014BC44(s0, s0->unkF2.s);
     s0->unkA8.u = 0x20;
     ((void (*)(void *))func_80151664)(s0);
 }

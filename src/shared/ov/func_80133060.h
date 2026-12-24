@@ -4,8 +4,8 @@ extern void func_801330E0(void * param_1, s16 * param_2, s32 param_3);
 void func_80133060(HiLo32 *a0, s32 *a1, s32 a2) {
     s16 tmp[3];
     tmp[0] = a0->i.hi.u;
-    tmp[1] = *(u16 *)((u8 *)a0 + 6);
-    tmp[2] = *(u16 *)((u8 *)a0 + 0xA);
+    tmp[1] = a0[1].i.hi.u;
+    tmp[2] = a0[2].i.hi.u;
     func_801330E0(tmp, tmp, (s16)a2);
     a1[0] = tmp[0] << 16;
     a1[1] = tmp[1] << 16;

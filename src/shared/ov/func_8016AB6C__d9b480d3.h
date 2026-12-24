@@ -70,7 +70,7 @@ lout:
     case 7:
         obj = ((Unkstruct_800B5BD8 *(*)(s32))guess_AllocSpriteObject)(temp_v0);
         if (obj == 0) {
-            ((void(*)(Unkstruct_8011D030 *))guess_FreeSmallObject)(((Unkstruct_8011D030 *)arg0));
+            ((void(*)(Unkstruct_8011D030 *))guess_FreeSmallObject)(arg0);
             return;
         }
         sp10.vx = arg0->unk4.i.hi.u;

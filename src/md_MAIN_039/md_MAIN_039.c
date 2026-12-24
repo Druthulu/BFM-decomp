@@ -138,17 +138,17 @@ void func_800CB0B4(Ent_80164930_80164930 *param_1) {
                 (iVar2->unk20.m->head.unk10.w.unk12.u + prod) & 0xFFF;
         }
         obj->head.unk10.w.unk14.u = iVar2->unk20.m->head.unk10.w.unk14.u;
-        param_1->unk58.sv.vx = iVar2->unk100;
-        param_1->unk58.sv.vy = iVar2->unk102;
-        param_1->unk58.sv.vz = iVar2->unk104;
+        param_1->unk58.sv.vx = iVar2->unk100.u;
+        param_1->unk58.sv.vy = iVar2->unk102.u;
+        param_1->unk58.sv.vz = iVar2->unk104.u;
         guess_TransformPosByObjMatrix(iVar2, (u8 *)param_1 + 4);
         {
             Unkstruct_8001C9D0 *dstp;
             Unkstruct_8001C9D0 *srcp;
             dstp = param_1->unk20.p;
             srcp = iVar2->unk20.m;
-            *(Blk16_956C *)((u8 *)dstp + 0x34) = *(Blk16_956C *)((u8 *)srcp + 0x34);
-            *(Blk16_956C *)((u8 *)dstp + 0x44) = *(Blk16_956C *)((u8 *)srcp + 0x44);
+            dstp->unk34.q[0] = srcp->unk34.q[0];
+            dstp->unk34.q[1] = srcp->unk34.q[1];
         }
         func_80146DE8(param_1, 0, 0, 0xFFF00000);
         func_800CB4CC((void *)param_1);
@@ -202,8 +202,8 @@ void func_800CB228(Ent_80164930_80164930 *param_1) {
     func_800123F0(&m, obj->head.unk10.w.unk14.s);
     func_80163194(param_1, 0, 0, -0x3000, &m);
     guess_AddVelocityToPos_2(param_1);
-    *(Blk16_956C *)((s8 *)obj + 0x34) = *(Blk16_956C *)&m;
-    *(Blk16_956C *)((s8 *)obj + 0x44) = *(Blk16_956C *)&m.m[2][2];
+    obj->unk34.q[0] = *(Blk16_956C *)&m;
+    obj->unk34.q[1] = *(Blk16_956C *)&m.m[2][2];
     if (guess_TickWaitTimer_2(param_1) != 0) {
         guess_SetWaitTimer_2((s32 *)param_1, 8);
         guess_NextStep((void *)param_1);
@@ -325,7 +325,7 @@ void func_800CB61C(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1)
     Blk8 buf;
     s32 r1, r2, x, y;
 
-    buf = *(Blk8 *)&D_800CAE0C;
+    buf = D_800CAE0C;
     if (a1->unk0 == 0x2CE) {
         buf.vy = -0x1AB;
     }
@@ -532,7 +532,7 @@ void func_800CBC10(void *arg0) {
 
 
 void func_800CBC40(Unkstruct_8011D030 *arg0, s32 arg1) {
-    Unkstruct_800B5BD8 *v1 = (Unkstruct_800B5BD8 *)arg0->unk20.p;
+    Unkstruct_800B5BD8 *v1 = arg0->unk20.s;
     u16 v0 = v1->head.unk18.w.unk1A.u - arg1;
     v1->head.unk18.w.unk1A.u = v0;
     v1->head.unk18.w.unk18.u = v0;
