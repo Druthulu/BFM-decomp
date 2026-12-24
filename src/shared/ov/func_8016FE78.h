@@ -3,8 +3,8 @@
 extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_80171990(Unkstruct_80126B58 *a0);
 extern u16 D_8011F73E;
-s32 func_8016FE78(s32 *a0) {
-    *(u16 *)((s32)a0 + 0xAA) |= 0x40;
+s32 func_8016FE78(Unkstruct_80126B58 *a0) {
+    CAST_ALIAS(u16, (s32)a0, 0xAA) |= 0x40;
     if (D_8011F73E != 0) {
         guess_SetVertSpeed(a0, D_8011F73E << 16);
     }

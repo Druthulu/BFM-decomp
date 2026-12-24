@@ -26,7 +26,7 @@ void func_8015126C(u16 *p)
     extern s32 func_8014CB7C(void);
     extern void func_80153C9C(void);
     extern void func_8015173C(Unkstruct_80126B58 *a0);
-    extern s32 func_801725CC(u8 *a0);
+    extern s32 func_801725CC(Unkstruct_80126B58 *a0);
     extern void func_8014B310(void);
     extern void func_8014B4D4(Unkstruct_80126B58 *a0);
     extern void func_8014B944(s32 a0, s32 a1, s32 a2);

@@ -3,6 +3,6 @@
 /* guess_NextStep_2: advances a state machine's step counter (s16 at +0x2) by one
  * Confidence medium, xref chain: +0x2 += 1; guess_SetState writes the state at +0x0 and resets this counter to 0; state set-up handlers end with it
  * Names ledger: config/names.tsv guess_NextStep_2 */
-void guess_NextStep_2(void *a0) {
-        *(s16 *)((s32)a0 + 0x2) += 1;
+void guess_NextStep_2(Unkstruct_8011D030 *a0) {
+        a0->unk2.s += 1;
     }

@@ -1032,7 +1032,7 @@ extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
 
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern s32 func_80172688(s32 *a0);
+extern s32 func_80172688(Unkstruct_80126B58 *a0);
 extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 void func_8018A1A4(void *a0);
@@ -1047,7 +1047,7 @@ void func_8018A640(s32 *a0) {
 
 
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern s32 func_80172688(s32 *a0);
+extern s32 func_80172688(Unkstruct_80126B58 *a0);
 extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_8018A264(void);

@@ -18,9 +18,9 @@ extern s32  func_800D0EC4(void);
 extern void func_800D0F0C(s32, s32);
 extern void func_80145EE8(s32);
 extern void func_80171A1C(Unkstruct_80126B58 *a0);
-void func_80173EF8(void *param_1)
+void func_80173EF8(Unkstruct_80126B58 *param_1)
 {
-    if ((*(u16 *)((s32)param_1 + 0xB8) & 0x8000) == 0) {
+    if ((param_1->unkB8.u & 0x8000) == 0) {
         return;
     }
     D_80126938 = 1;

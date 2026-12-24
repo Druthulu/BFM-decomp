@@ -2,19 +2,19 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_8017D030(Unkstruct_8011D030 *);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-void func_8017D588(void *a0)
+void func_8017D588(Unkstruct_8011D030 *a0)
 {
-    void *obj;
+    Unkstruct_80126B58 *obj;
     s16 v;
-    v = *(u16 *)((s32)a0 + 0x12) - 0x100;
-    obj = *(void **)((s32)a0 + 0x34);
-    *(s16 *)((s32)a0 + 0x12) = v;
+    v = a0->unk10.i.hi.u - 0x100;
+    obj = a0->unk34.pl;
+    a0->unk10.i.hi.s = v;
     if (v > 0) {
         ((void (*)(void *))func_8017D030)(a0);
     } else {
-        *(s16 *)((s32)obj + 0x64) = 0x1000;
-        *(s16 *)((s32)obj + 0x62) = 0x1000;
-        *(s16 *)((s32)obj + 0x60) = 0x1000;
+        obj->unk64.s = 0x1000;
+        obj->unk62.s = 0x1000;
+        obj->unk60.s = 0x1000;
         KR_AS(s32, guess_FreeSmallObject)();
     }
 }

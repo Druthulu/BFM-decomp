@@ -1,8 +1,8 @@
 /* func_8017209C — shared body (overlay slot 0x80128158, h_exact 90614cf0). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 func_80012DBC(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_80172170(s32 a0, s32 a1);
-s32 func_8017209C(Unkstruct_80126B58 *arg0, void *arg1, s32 arg2, s32 arg3) {
+extern void func_80172170(Unkstruct_80126B58 *a0, s32 a1);
+s32 func_8017209C(Unkstruct_80126B58 *arg0, SVECTOR *arg1, s32 arg2, s32 arg3) {
     s32 ret;
     s32 ang;    /* $v1 */
     s32 a3p;   /* $s3 = arg3 */
@@ -14,8 +14,8 @@ s32 func_8017209C(Unkstruct_80126B58 *arg0, void *arg1, s32 arg2, s32 arg3) {
         guess_ClearMoveVector((s32)arg0);
         return ret;
     }
-    ang = (ratan2((s32)*(s16 *)((u8 *)arg1 + 0) - (s32)arg0->unk4.i.hi.s,
-                         (s32)*(s16 *)((u8 *)arg1 + 4) - (s32)arg0->unkC.i.hi.s)
+    ang = (ratan2((s32)arg1->vx - (s32)arg0->unk4.i.hi.s,
+                         (s32)arg1->vz - (s32)arg0->unkC.i.hi.s)
            + 0x800) & 0xFFF;
     if (a3p != 0) {
         ang = (s16)func_80012DBC((s32)*(s16 *)(arg0->unk20.val + 0x12),

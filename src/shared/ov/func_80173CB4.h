@@ -15,7 +15,7 @@ extern u8 D_800D5DB8;
 extern s32 D_8012750C;
 void func_80173CB4(s32 a0) {
     extern u8 D_800D5DA8_b __asm__("D_800D5DA8");
-    s32 s0 = a0;
+    Unkstruct_80126B58 *s0 = a0;
     Unkstruct_80126948 *v1 = guess_g_ActiveCamera;
     s16 tmp[4];
     s32 a;
@@ -30,7 +30,7 @@ void func_80173CB4(s32 a0) {
     switch ((u8)(*(u8 *)&D_80126B38)) {
     case 0:
         guess_SetAnimScript((s32 *)s0, (s32)&D_800D5DA8);
-        *(s32 *)(s0 + 0x200) = 0x20;
+        s0->unk200 = 0x20;
         a = 0x843;
         goto ld0;
     case 1:
@@ -48,16 +48,16 @@ void func_80173CB4(s32 a0) {
     }
 lb8:
     func_8016BADC((void *)s0, -0x40, 0x40);
-    *(s32 *)(s0 + 0x200) = 0x80;
+    s0->unk200 = 0x80;
     a = 0x6A6;
 ld0:
     guess_PlaySoundUnlessSkipped(a);
 ld8:
     d = D_8012750C;
     if (d != 0) {
-        *(s32 *)(s0 + 0x198) = guess_OpenTextWindow(d);
+        s0->unk198 = guess_OpenTextWindow(d);
     } else {
-        *(s32 *)(s0 + 0x198) = 0;
+        s0->unk198 = 0;
     }
     func_80171A1C((u8 *)s0);
 }

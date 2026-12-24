@@ -6,9 +6,9 @@ extern s32 func_800D1D94(void);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_8001BFD0(void);
 extern void func_800D0C48(s32 a0);
-s32 func_8017E5C8(s32 a0) {
+s32 func_8017E5C8(Dst *a0) {
     s16 s0;
-    if (--(*(s32 *)(a0 + 0x28)) == -1) {
+    if (--(a0->unk28) == -1) {
         func_800D1E28();
         s0 = D_800B9A0A;
         if (s0 != 0x1000 || (s16)func_800D1D94() != s0) {
@@ -17,7 +17,7 @@ s32 func_8017E5C8(s32 a0) {
             guess_RequestSound(0x1D, 0);
             func_800D0C48(1);
         }
-        *(u8 *)(a0 + 0x15) += 1;
+        a0->unk15 += 1;
     }
     return 0;
 }

@@ -4,8 +4,8 @@ extern void *D_8011F738;
 extern void func_801719A4(Unkstruct_80126B58 *a0, int a1);
 extern s32 guess_OpenTextWindow(s32 a0);
 extern void func_80171928(Unkstruct_80126B58 *a0);
-void func_801700B8(u8 *a0) {
+void func_801700B8(Unkstruct_80126B58 *a0) {
     func_801719A4((int)a0, 1);
-    *(s32 *)(a0 + 0x198) = guess_OpenTextWindow((s32)D_8011F738);
+    a0->unk198 = guess_OpenTextWindow((s32)D_8011F738);
     func_80171928((void *)a0);
 }

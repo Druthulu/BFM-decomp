@@ -157,7 +157,7 @@ void func_800CB21C(s32 a0) {
     extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
     extern void guess_NextStep(void *a0);
-    extern void guess_ClearObjectAndSubObject(u8 *);
+    extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 
     iVar1 = *(s32 *)(a0 + 0x4C);
     iVar2 = ((s32 (*)(void))func_8014659C)();
@@ -240,7 +240,7 @@ void func_800CB2E0(void *arg0) {
 }
 
 
-extern void guess_ClearObjectAndSubObject(u8 *);
+extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 /* guess_FreeObjectAndSubObject_8: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_8 */

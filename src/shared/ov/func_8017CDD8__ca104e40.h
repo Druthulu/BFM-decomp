@@ -2,9 +2,9 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_8017CFCC(void);
 extern void func_800167B8(s32 a0);
-s32 func_8017CDD8(s32 a0) {
+s32 func_8017CDD8(Dst *a0) {
     func_8017CFCC();
     func_800167B8(0);
-    *(u8 *)(a0 + 0x15) += 1;
+    a0->unk15 += 1;
     return 0;
 }

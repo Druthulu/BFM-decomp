@@ -37,7 +37,7 @@ void func_800CAEC0(Unkstruct_80126B58 *a0) {
 extern s32 func_80161208(void *a0);
 extern s32 func_800CB170(s32 a0);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
-extern void guess_ClearObjectAndSubObject(u8 *);
+extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3, s32 sp5, s32 sp6, s32 sp7, s32 sp8);
 extern u8 D_800CC0D8[];
 extern s32 D_8011F9D0;
@@ -242,7 +242,7 @@ void func_800CB3FC(Unkstruct_80126B58 *arg0)
 }
 
 
-extern void guess_ClearObjectAndSubObject(u8 *);
+extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 /* guess_FreeObjectAndSubObject_9: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_9 */
@@ -452,7 +452,7 @@ void func_800CBC0C(Unkstruct_80126B58 *a0) {
 
 
 
-extern void guess_ClearObjectAndSubObject(u8 *);
+extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 
 void func_800CBD0C(Ent_80164930_80164930 *arg0) {
 
@@ -477,7 +477,7 @@ void func_800CBD68(Unkstruct_80126B58 *a0) {
     extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
     extern void func_800D1FC8(void *a0, s32 a1);
     extern void guess_NextStep(void *a0);
-    extern void func_80162CCC_w19(void *a0) __asm__("guess_ClearObjectAndSubObject");
+    extern void func_80162CCC_w19(Ent_80164930_80164930 *a0) __asm__("guess_ClearObjectAndSubObject");
 
     s32 iVar1;
     s32 iVar2;
@@ -556,7 +556,7 @@ void func_800CBEC0(Unkstruct_80126B58 *arg0)
 }
 
 
-extern void guess_ClearObjectAndSubObject(u8 *);
+extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 /* guess_FreeObjectAndSubObject_17: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_17 */

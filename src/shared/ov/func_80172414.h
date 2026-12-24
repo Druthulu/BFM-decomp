@@ -3,11 +3,11 @@
 extern void func_80161C24(Unkstruct_80126B58 *, s32);
 extern void guess_SpawnSmallObjectType2(void *a0, s32 a1);
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-void func_80172414(s32 a0) {
-    if (*(u16 *)(a0 + 0xB8) & 0x2000) {
-        func_80161C24(a0, *(u16 *)(a0 + 0x16E));
+void func_80172414(Unkstruct_80126B58 *a0) {
+    if (a0->unkB8.u & 0x2000) {
+        func_80161C24(a0, a0->unk16E);
     }
-    if (*(s32 *)(a0 + 0x2C) < (s32)0xFFF90000) {
+    if (a0->unk2C.val < (s32)0xFFF90000) {
         if ((guess_g_FrameCounter & 7) == 0) {
             guess_SpawnSmallObjectType2(a0, 2);
         }

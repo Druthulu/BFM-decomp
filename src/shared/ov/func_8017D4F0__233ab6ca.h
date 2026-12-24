@@ -4,21 +4,21 @@ extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern void guess_ClearHideRequest221(Unkstruct_80126B58 *a0);
 extern void func_801472B4(Unkstruct_80126B58 *a0);
 extern void func_8017D0F8(Unkstruct_8011D030 *);
-void func_8017D4F0(void *a0)
+void func_8017D4F0(Unkstruct_8011D030 *a0)
 {
     s32 t;
     s32 *sub;
-    t = *(s32 *)((s32)a0 + 0x1C);
+    t = a0->unk1C.s;
     sub = *(s32 **)((s32)a0 + 0x34);
-    *(s32 *)((s32)a0 + 0x1C) = t + 1;
+    a0->unk1C.s = t + 1;
     if (t < 0x20) {
-        *(u16 *)((s32)a0 + 0x2A) = *(u16 *)((s32)a0 + 0x2A) - 0x10;
+        a0->unk24.w.unk2A.u = a0->unk24.w.unk2A.u - 0x10;
     } else {
-        guess_PlaySoundUnlessSkipped(*(u16 *)((s32)a0 + 0x2C));
+        guess_PlaySoundUnlessSkipped(a0->unk2C.i.lo.u);
         guess_ClearHideRequest221(sub);
         func_801472B4(sub);
-        *(s32 *)((s32)a0 + 0x1C) = 0;
-        *(u16 *)((s32)a0 + 0x2) = *(u16 *)((s32)a0 + 0x2) + 1;
+        a0->unk1C.s = 0;
+        a0->unk2.u = a0->unk2.u + 1;
     }
     ((void (*)(void *))func_8017D0F8)(a0);
 }

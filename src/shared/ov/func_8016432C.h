@@ -5,8 +5,8 @@ extern s32 guess_TickWaitTimer_2(void *a0);
 extern void func_801553C0(Unkstruct_80126B58 *a0);
 extern void func_80147364(u16 param_1, u16 param_2);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
-extern void guess_ClearObjectAndSubObject(u8 *);
-void func_8016432C(s32 a0) {
+extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *a0);
+void func_8016432C(Ent_80164930_80164930 *a0) {
     Ent_80164930_80164930 *s1 = a0;
     s32 s0 = s1->unk4C.val;
     KR_AS(void, func_80164418)();

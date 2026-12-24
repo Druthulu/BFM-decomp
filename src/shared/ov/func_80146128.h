@@ -31,7 +31,7 @@ extern void func_8014B190(Unkstruct_80126B58 *s0);
 extern void func_80148648(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_80149228(Unkstruct_80126B58 *a0);
 extern void func_8014A59C(Unkstruct_80126B58 *a0);
-extern void func_8016F14C(void *a0);
+extern void func_8016F14C(Unkstruct_80126B58 *a0);
 extern void func_80154418(void *a0);
 extern void func_80154BE4(Unkstruct_80126B58 *a0);
 extern void func_80165694(Unkstruct_80126B58 *arg0);
@@ -39,7 +39,7 @@ extern void func_801654A8(s32 a0);
 extern void func_8014A680(Unkstruct_80126B58 *a0);
 extern void func_8014A6A8(Unkstruct_80126B58 *a0);
 extern void func_8014A71C(Unkstruct_80126B58 *a0);
-extern void func_80172588(s32 *a0);
+extern void func_80172588(Unkstruct_80126B58 *a0);
 extern void func_801473DC(Unkstruct_80126B58 *a0);
 extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 s32 func_80146128(void)

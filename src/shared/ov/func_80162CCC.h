@@ -3,8 +3,7 @@
 /* guess_ClearObjectAndSubObject: zeroes a0's +0x20 sub-object (0x84 bytes when its u16 +0 is 1, else 0x38) and then 0x68 bytes of a0
  * Confidence medium, xref chain: guess_ZeroMemory(+0x20, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); guess_FreeObjectAndSubObject wraps it
  * Names ledger: config/names.tsv guess_ClearObjectAndSubObject */
-void guess_ClearObjectAndSubObject(a0)
-    u8 *a0;
+void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *a0)
 {
     Ent_80164930_80164930 *s0 = a0;
     u16 *p = *(u16 **)((u8 *)s0 + 0x20);

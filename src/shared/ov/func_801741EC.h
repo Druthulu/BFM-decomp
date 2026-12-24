@@ -5,17 +5,17 @@ extern void func_80171A1C(Unkstruct_80126B58 *a0);
 extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern s16 D_80126B3C;
 extern s16 D_8011F9C8;
-void func_801741EC(u8 *a0) {
-    s32 v0;
+void func_801741EC(Unkstruct_80126B58 *a0) {
+    Unkstruct_8001C9D0 *v0;
     s32 s1;
-    s32 t;
-    v0 = *(s32 *)(a0 + 0x20);
-    s1 = func_80012B04(*(s16 *)(v0 + 0x12), D_80126B3C, 4);
+    Unkstruct_8001C9D0 *t;
+    v0 = a0->unk20.m;
+    s1 = func_80012B04(v0->head.unk10.w.unk12.s, D_80126B3C, 4);
     if ((s16)s1 == 0) {
         D_8011F9C8 = 1;
         func_80171A1C(a0);
         func_80174650((s32)a0);
     }
-    t = *(s32 *)(a0 + 0x20);
-    *(u16 *)(t + 0x12) = (*(u16 *)(t + 0x12) + s1) & 0xFFF;
+    t = a0->unk20.m;
+    t->head.unk10.w.unk12.u = (t->head.unk10.w.unk12.u + s1) & 0xFFF;
 }

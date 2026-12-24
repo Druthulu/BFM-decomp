@@ -3,11 +3,11 @@
 extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 extern u8 D_800B9A17;
 extern u16 D_801270C0;
-void func_8016007C(s32 a0) {
-    *(s32 *)(a0 + 0x184) = 0;
-    *(s16 *)(a0 + 0x18A) = 0;
-    *(s16 *)(a0 + 0x188) = 0;
-    *(s32 *)(a0 + 0x44) = *(s32 *)(a0 + 0x44) & ~0x10;
+void func_8016007C(Unkstruct_80126B58 *a0) {
+    a0->unk184.s = 0;
+    a0->unk18A = 0;
+    a0->unk188 = 0;
+    CAST_ALIAS(s32, (u8 *)a0, 0x44) = a0->unk44.s & ~0x10;
     D_800B9A17 = 1;
     guess_SetTexAnim(a0, 0x11);
     D_801270C0 = 1;

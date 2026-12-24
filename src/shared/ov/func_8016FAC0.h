@@ -3,11 +3,11 @@
 extern void func_801719A4(Unkstruct_80126B58 *a0, int a1);
 extern s32 func_80171990(Unkstruct_80126B58 *a0);
 extern void func_8016FB10(void *a0);
-void func_8016FAC0(u8 *a0) {
-    u8 *v1;
-    *(s16 *)(a0 + 0x136) = 2;
-    v1 = *(u8 **)(a0 + 0x20);
-    *(s16 *)(a0 + 0x132) = *(u16 *)(v1 + 0x12);
+void func_8016FAC0(Unkstruct_80126B58 *a0) {
+    RenderHead *v1;
+    a0->unk136.s = 2;
+    v1 = a0->unk20.h;
+    a0->unk132.s = v1->unk10.w.unk12.u;
     func_801719A4((int)a0, 2);
     func_80171990(a0);
     func_8016FB10(a0);

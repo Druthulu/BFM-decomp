@@ -412,7 +412,7 @@ extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
 extern void func_8012E8C4(Unkstruct_801202A0 *a0);
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
-extern s32 guess_RespawnSmallObjectType1E(s32);
+extern s32 guess_RespawnSmallObjectType1E(Unkstruct_801202A0 *a0);
 extern void guess_StartPadVibration(void *);
 extern void func_8012E9C0(Unkstruct_801202A0 *param_1);
 extern void func_8012EA90(Unkstruct_801202A0 *param_1, s32 param_2, s32 *param_3);
@@ -1395,7 +1395,7 @@ extern void func_8014B190(Unkstruct_80126B58 *s0);
 extern void func_80148648(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_80149228(Unkstruct_80126B58 *a0);
 extern void func_8014A59C(Unkstruct_80126B58 *a0);
-extern void func_8016F14C(void *a0);
+extern void func_8016F14C(Unkstruct_80126B58 *a0);
 extern void func_80154418(void *a0);
 extern void func_80154BE4(Unkstruct_80126B58 *a0);
 extern void func_80165694(Unkstruct_80126B58 *arg0);
@@ -1403,7 +1403,7 @@ extern void func_801654A8(s32 a0);
 extern void func_8014A680(Unkstruct_80126B58 *a0);
 extern void func_8014A6A8(Unkstruct_80126B58 *a0);
 extern void func_8014A71C(Unkstruct_80126B58 *a0);
-extern void func_80172588(s32 *a0);
+extern void func_80172588(Unkstruct_80126B58 *a0);
 extern void func_801473DC(Unkstruct_80126B58 *a0);
 extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 #include "../shared/ov/func_80146128.h"
@@ -3761,7 +3761,7 @@ void func_80152058(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_801520DC(s32 a0);
+extern void func_801520DC(Unkstruct_80126B58 *arg0);
 #include "../shared/ov/func_80152094.h"
 
 
@@ -3778,21 +3778,21 @@ extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
 extern int func_80151204(Unkstruct_80126B58 *a0, int a1);
 
-void func_801520DC(s32 arg0)
+void func_801520DC(Unkstruct_80126B58 *arg0)
 {
 
     extern u8 guess_g_RumblePatternFade[]; // Names ledger: config/names.tsv guess_g_RumblePatternFade
     extern M2C_UNK D_801800B4;
     guess_StartPadVibration(&guess_g_RumblePatternFade);
-    func_80151204(arg0, ((Unkstruct_80126B58 *)arg0)->unkF2);
+    func_80151204(arg0, arg0->unkF2);
     func_80149020(arg0);
     func_801472C8(arg0);
-    ((Unkstruct_80126B58 *)arg0)->unkDE.s = 0x10;
+    arg0->unkDE.s = 0x10;
     guess_SetMoveVector(arg0, &D_801800B4);
     guess_SetVertSpeed(arg0, 0x40000);
     guess_ClearStoodOnActor(arg0);
     guess_ClearTiltVectors(arg0);
-    guess_SpawnSmallObject(0x10, arg0, ((Unkstruct_80126B58 *)arg0)->unk4.i.hi.s, ((Unkstruct_80126B58 *)arg0)->unk8.i.hi.s, (s32) ((Unkstruct_80126B58 *)arg0)->unkC.i.hi.s, 0, 0);
+    guess_SpawnSmallObject(0x10, arg0, arg0->unk4.i.hi.s, arg0->unk8.i.hi.s, (s32) arg0->unkC.i.hi.s, 0, 0);
     guess_PlaySoundUnlessSkipped(0x441);
     guess_NextStep(arg0);
 }
@@ -3906,7 +3906,7 @@ void func_8015282C(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_801528B0(s32 a0);
+extern void func_801528B0(Unkstruct_80126B58 *arg0);
 #include "../shared/ov/func_80152868.h"
 
 
@@ -3922,18 +3922,18 @@ extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
 extern int func_80151204(Unkstruct_80126B58 *a0, int a1);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 
-void func_801528B0(s32 arg0)
+void func_801528B0(Unkstruct_80126B58 *arg0)
 {
 
     extern u8 guess_g_RumblePatternFade[]; // Names ledger: config/names.tsv guess_g_RumblePatternFade
     extern M2C_UNK D_800D5880;
     extern M2C_UNK D_801800FC;
     guess_StartPadVibration(&guess_g_RumblePatternFade);
-    func_80151204(arg0, ((Unkstruct_80126B58 *)arg0)->unkF2);
+    func_80151204(arg0, arg0->unkF2);
     func_80149020(arg0);
     guess_SetAnimScript(arg0, &D_800D5880);
     guess_PlaySoundUnlessSkipped(0x451);
-    ((Unkstruct_80126B58 *)arg0)->unkDE.s = 0x10;
+    arg0->unkDE.s = 0x10;
     guess_SetMoveVector(arg0, &D_801800FC);
     guess_SetVertSpeed(arg0, 0xFFF00000);
     guess_ClearStoodOnActor(arg0);
@@ -3984,7 +3984,7 @@ void func_80152D24(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_80152DA8(s32 a0);
+extern void func_80152DA8(Unkstruct_80126B58 *arg0);
 #include "../shared/ov/func_80152D60.h"
 
 
@@ -4000,19 +4000,19 @@ extern void guess_ClearStoodOnActor(Unkstruct_80126B58 *a0);
 extern int func_80151204(Unkstruct_80126B58 *a0, int a1);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 
-void func_80152DA8(s32 arg0)
+void func_80152DA8(Unkstruct_80126B58 *arg0)
 {
 
     extern s32 D_80062C14;
     extern M2C_UNK D_800D5880;
     extern M2C_UNK D_8018012C;
     guess_StartPadVibration(&D_80062C14);
-    func_80151204(arg0, ((Unkstruct_80126B58 *)arg0)->unkF2);
+    func_80151204(arg0, arg0->unkF2);
     func_80149020(arg0);
     guess_SetAnimScript(arg0, &D_800D5880);
     guess_PlaySoundUnlessSkipped(0x451);
-    ((Unkstruct_80126B58 *)arg0)->unkDE.s = 0x10;
-    ((Unkstruct_80126B58 *)arg0)->unkDF = 8;
+    arg0->unkDE.s = 0x10;
+    arg0->unkDF = 8;
     guess_SetMoveVector(arg0, &D_8018012C);
     guess_SetVertSpeed(arg0, 0xFFE40000);
     guess_ClearStoodOnActor(arg0);

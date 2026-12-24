@@ -5,7 +5,7 @@ void func_8017C6F4(Unkstruct_8017FA5C *arg0)
     extern s32 func_800491EC(void);
     extern void func_800547D8(s32, MTX_C6F4 *);
     extern void func_80052E38(MTX_C6F4 *);
-    extern void func_8017C014(void *, void *, s32);
+    extern void func_8017C014(void *a0, RECT *a1, s32 a2);
     extern u8 D_8018F9C0[];
     extern u8 *D_800A5E60;
     extern u8 D_800A6610[];

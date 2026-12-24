@@ -119,7 +119,7 @@ void func_800CCDD8(Ent_80164930_80164930 *a0) {
 }
 
 
-extern void guess_ClearObjectAndSubObject(u8 *);
+extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 /* guess_FreeObjectAndSubObject_20: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_20 */
@@ -261,7 +261,7 @@ void func_800CD0CC(Ent_80164930_80164930 *param_1)
 
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void guess_ClearObjectAndSubObject(u8 *);
+extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 
 void func_800CD1A8(Ent_80164930_80164930 *arg0) {
 
@@ -409,7 +409,7 @@ void func_800CD4BC(s32 arg0) {
 }
 
 
-extern void guess_ClearObjectAndSubObject(u8 *);
+extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 /* guess_FreeObjectAndSubObject_24: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_24 */

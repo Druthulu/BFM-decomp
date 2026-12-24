@@ -7,17 +7,17 @@ extern void func_80149048(Unkstruct_80126B58 *a0);
 extern void func_80156648(Unkstruct_80126B58 *a0);
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
-void func_8015F080(s32 a0) {
+void func_8015F080(Unkstruct_80126B58 *a0) {
     guess_SetAnim(a0, 0x17);
     guess_SetTexAnim(a0, 0x15);
     guess_SpawnSmallObjectAtOrigin(0x5, a0, 0x7, 0);
-    *(s32 *)(a0 + 0x238) = -1;
-    *(s32 *)(a0 + 0x234) = 0;
-    *(s32 *)(a0 + 0x44) = *(s32 *)(a0 + 0x44) & -2;
+    a0->unk238.val = -1;
+    a0->unk234.val = 0;
+    a0->unk44.s = a0->unk44.s & -2;
     func_80149048((s32 *)a0);
     func_80156648((s32 *)a0);
-    *(s8 *)(a0 + 0x1AA) = 8;
+    a0->unk1AA = 8;
     func_80149020((s32 *)a0);
-    *(s16 *)(a0 + 0xF6) = 0x19EB;
+    a0->unkF6 = 0x19EB;
     guess_NextStep((void *)a0);
 }

@@ -7,16 +7,16 @@ extern u8 D_800A5E96;
 void func_801716AC(s32 a0, void * a1, s32 * a2)
 {
     s32 d;
-    s32 p;
+    GsF_LIGHT *p;
     a0 = a0 * 0x10;
-    p = a0 + (s32)a1;
-    d = (s16)func_80012FC8(*(u8 *)(p + 0xC), (&D_800A5E94)[a0], 10, 1);
+    p = (GsF_LIGHT *)(a0 + (s32)a1);
+    d = (s16)func_80012FC8(p->r, (&D_800A5E94)[a0], 10, 1);
     *a2 += d;
-    *(char *)(p + 0xC) = *(u8 *)(p + 0xC) + d;
-    d = (s16)func_80012FC8(*(u8 *)(p + 0xD), (&D_800A5E95)[a0], 10, 1);
+    p->r = p->r + d;
+    d = (s16)func_80012FC8(p->g, (&D_800A5E95)[a0], 10, 1);
     *a2 += d;
-    *(char *)(p + 0xD) = *(u8 *)(p + 0xD) + d;
-    d = (s16)func_80012FC8(*(u8 *)(p + 0xE), (&D_800A5E96)[a0], 10, 1);
+    p->g = p->g + d;
+    d = (s16)func_80012FC8(p->b, (&D_800A5E96)[a0], 10, 1);
     *a2 += d;
-    *(char *)(p + 0xE) = *(u8 *)(p + 0xE) + d;
+    p->b = p->b + d;
 }

@@ -4,17 +4,17 @@ extern s32 ratan2(s32 a0, s32 a1);
 extern s32 rcos(s32 a0);
 extern s32 rsin(s32 a0);
 extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
-void func_80171EC8(s32 a0) {
+void func_80171EC8(Unkstruct_80126B58 *a0) {
     Unkstruct_80126948 *base = guess_g_ActiveCamera;
     s32 s0;
     s32 s1;
     s32 v1;
     s32 ang;
-    *(s8 *)(a0 + 0xA9) = 0x73;
+    a0->unkA9 = 0x73;
     ang = ratan2(base->unk68 - base->unk5C,
                  base->unk70 - base->unk64);
     s0 = (ang + 0x800) & 0xFFF;
-    s0 = (*(s16 *)(*(s32 *)(a0 + 0x20) + 0x12) - s0) & 0xFF8;
+    s0 = (*(s16 *)(a0->unk20.val + 0x12) - s0) & 0xFF8;
     if (s0 == 0x400 || s0 == 0xC00) {
         s1 = 0x80;
     } else {
@@ -45,5 +45,5 @@ void func_80171EC8(s32 a0) {
     if (!(v1 < 0x100)) {
         v1 = 0xFF;
     }
-    *(s16 *)(a0 + 0xAE) = (v1 & 0xFF) | (s1 << 8);
+    a0->unkAE = (v1 & 0xFF) | (s1 << 8);
 }

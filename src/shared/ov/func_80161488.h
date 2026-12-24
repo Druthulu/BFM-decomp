@@ -3,9 +3,9 @@
 extern s32 func_801615C4(Unkstruct_80126B58 *arg0, s32 arg1);
 extern s32 func_80161774(Unkstruct_80126B58 *a0, u32 a1);
 extern s32 func_8016197C(s32 a0, s32 a1);
-s32 func_80161488(void *a0) {
+s32 func_80161488(Unkstruct_80126B58 *a0) {
     s32 v0 = func_801615C4(a0, 0);
-    if (*(u8 *)((u8 *)a0 + 0x1C6) == 0) {
+    if (a0->unk1C6 == 0) {
         func_80161774(a0, v0);
     } else {
         return func_8016197C((s32)a0, v0) & -0x8;

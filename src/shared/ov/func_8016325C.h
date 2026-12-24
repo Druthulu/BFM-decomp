@@ -7,12 +7,12 @@ extern void func_80146D30(Ent_80164930_80164930 *a0);
 extern s32 aD_80127090 __asm__("D_80127090");
 extern s32 aD_80127094 __asm__("D_80127094");
 extern s32 aD_80127098 __asm__("D_80127098");
-void func_8016325C(s32 a0, s32 a1, s32 a2, s32 a3) {
+void func_8016325C(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3) {
     func_80162F60(a0, a1);
     func_80162F80(a0, a2);
     func_80162FA0(a0, a3);
-    aD_80127090 = *(s32 *)(a0 + 0x24);
-    aD_80127094 = *(s32 *)(a0 + 0x28);
-    aD_80127098 = *(s32 *)(a0 + 0x2C);
+    aD_80127090 = a0->unk24.w.unk24;
+    aD_80127094 = CAST_ALIAS(s32, (u8 *)a0, 0x28);
+    aD_80127098 = CAST_ALIAS(s32, (u8 *)a0, 0x2C);
     func_80146D30(a0);
 }

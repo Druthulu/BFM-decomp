@@ -49,7 +49,7 @@ void func_800CAF60(Unkstruct_80126B58 *a0) {
     extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
     extern s32  func_80161418(void *a0);
-    extern s32  func_80155FD4(s32 a0, s32 a1);
+    extern s32  func_80155FD4(Unkstruct_80126B58 *a0, s32 a1);
 
     a0->unk44.u |= 2;
     guess_SetVelocityFromMoveVector((s32)a0);
@@ -64,7 +64,7 @@ void func_800CAF60(Unkstruct_80126B58 *a0) {
 
 void func_800CAFD0(void *a0) {
     extern u8 D_8011F9D0[];
-    extern void guess_ClearObjectAndSubObject(u8 *);
+    extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
     s32 i;
     u8 *ptr;
 
@@ -159,7 +159,7 @@ void func_800CB188(Ent_80164930_80164930 *arg0) {
 }
 
 
-extern void guess_ClearObjectAndSubObject(u8 *);
+extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 /* guess_FreeObjectAndSubObject_2: zeroes object a0 (0x68 bytes) and its +0x20 sub-object (0x84 bytes when that one's first halfword is 1, else 0x38)
  * Confidence medium, code inference: guess_ClearObjectAndSubObject(a0): p = +0x20; p -> guess_ZeroMemory(p, *p == 1 ? 0x84 : 0x38); guess_ZeroMemory(a0, 0x68); spawn steps call it when allocation fails
  * Names ledger: config/names.tsv guess_FreeObjectAndSubObject_2 */

@@ -5,11 +5,11 @@ extern void func_801553A8(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
 extern s16 D_801152B0;
 extern s16 D_801152B4;
-void func_8015C0C4(s32 a0) {
+void func_8015C0C4(Unkstruct_80126B58 *a0) {
     s32 t = D_801152B0 << 6;
-    *(s32 *)(a0 + 0x238) = 0x80000;
-    *(s32 *)(a0 + 0x234) = t;
-    *(s32 *)(a0 + 0x23C) = D_801152B4 << 6;
+    CAST_ALIAS(s32, (u8 *)a0, 0x238) = 0x80000;
+    CAST_ALIAS(s32, (u8 *)a0, 0x234) = t;
+    a0->unk23C = D_801152B4 << 6;
     guess_SetAnim(a0, 0x11);
     func_801553A8((s32 *)a0);
     guess_NextStep((void *)a0);

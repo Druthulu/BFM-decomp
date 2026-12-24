@@ -3,7 +3,7 @@
 extern s32 func_80012B04(s32 a0, s32 a1, s32 a2);
 extern void func_80171928(Unkstruct_80126B58 *a0);
 extern void *D_8011F738;
-void func_801701C8(u8 * a0)
+void func_801701C8(Unkstruct_80126B58 *a0)
 {
     s16 *p;
     s32 r;

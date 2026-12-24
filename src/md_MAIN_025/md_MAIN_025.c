@@ -340,7 +340,7 @@ L6A8:
 
 extern void func_8016634C(Ent_80164930_80164930 *a0);
 extern void func_80147364(u16 a0, s32 a1);
-extern void guess_ClearObjectAndSubObject(u8 * a0);
+extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *a0);
 
 void func_800CB6CC(void *a0) {
     func_8016634C(a0);
@@ -352,7 +352,7 @@ void func_800CB6CC(void *a0) {
 #include "common.h"
 
 extern s32 guess_TickWaitTimer_2(void *a0);
-extern void guess_ClearObjectAndSubObject(u8 * a0);
+extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *a0);
 
 void func_800CB708(void *a0) {
     if (guess_TickWaitTimer_2((s32)a0) != 0) {
@@ -577,7 +577,7 @@ void func_800CBBA0(s32 param_1) {
 void func_800CBBF8(void) {
     extern s32 D_8011F9D0[];
     extern void guess_ZeroMemory(s8 *a0, s32 a1);
-    extern void guess_ClearObjectAndSubObject(u8 * a0);
+    extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *a0);
     u8 *p;
 
     for (p = (u8 *)&(*(s32 *)D_8011F9D0); p < (u8 *)&(*(s32 *)D_8011F9D0) + 0x820; p += 0x68) {

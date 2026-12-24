@@ -3,17 +3,17 @@
 void func_8017EB4C(a0)
 s32 *a0;
 {
-    s32 *s0 = a0;
+    Unkstruct_80126B58 *s0 = a0;
     s32 result;
     u16 temp;
 
-    if ((*(u16 *)((char *)s0 + 0xB8) & 0x8000) != 0) {
-        if (guess_GetTextWindowResult(s0[0x198 / 4]) != 0) {
-            guess_CloseTextWindow(s0[0x198 / 4]);
+    if ((s0->unkB8.u & 0x8000) != 0) {
+        if (guess_GetTextWindowResult(s0->unk198) != 0) {
+            guess_CloseTextWindow(s0->unk198);
             result = guess_OpenTextWindow((s32)D_801830B4);
-            temp = *(u16 *)((char *)s0 + 0xBA);
-            s0[0x198 / 4] = result;
-            *(u16 *)((char *)s0 + 0xB8) = temp;
+            temp = s0->unkBA;
+            s0->unk198 = result;
+            s0->unkB8.u = temp;
             func_80171990((u8 *)s0);
         }
     }

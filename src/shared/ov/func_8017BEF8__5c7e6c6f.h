@@ -3,27 +3,27 @@
 void func_8017BEF8(param_1)
 s32 param_1;
 {
-    s32 s0;
-    s32 s1;
+    Unkstruct_800B5BD8 *s0;
+    Unkstruct_8011D030 *s1;
     extern u8 D_80182C64[];
     s32 v0;
 
     v0 = ((s32 (*)(void))guess_AllocSpriteObject)();
     s0 = v0;
     s1 = param_1;
-    *(s32 *)(s1 + 0x20) = v0;
+    *(s32 *)((u8 *)s1 + 0x20) = v0;
 
     if (v0 == 0) {
-        ((void (*)(s32))guess_FreeSmallObject)(s1);
+        ((void (*)(void *))guess_FreeSmallObject)(s1);
         return;
     }
 
     func_8001CC3C(s0, D_80182C64, 0x290, 0x100);
-    *(u8 *)(s0 + 0x27) = 0x64;
-    *(s16 *)(s0 + 0x1A) = 0x2000;
-    *(s16 *)(s0 + 0x18) = 0x2000;
-    *(s16 *)(s0 + 0x14) = -0xE3;
-    *(s32 *)(s0 + 4) |= 0x8000000;
+    s0->head.unk24.b.unk27.u = 0x64;
+    s0->head.unk18.w.unk1A.s = 0x2000;
+    s0->head.unk18.w.unk18.s = 0x2000;
+    s0->head.unk10.w.unk14.s = -0xE3;
+    s0->head.unk4.s |= 0x8000000;
     guess_SetWaitTimer_2((s32 *)s1, 4);
-    *(u16 *)(s1 + 2) += 1;
+    s1->unk2.u += 1;
 }

@@ -1,6 +1,6 @@
 /* func_8017BEBC — shared body (overlay slot 0x80128158, h_exact b0ea1ff1). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8017BEBC(void *a0, void *a1, s32 a2)
+void func_8017BEBC(void *a0, RECT *a1, s32 a2)
 {
     SVEC_BEBC corner[4];
     SVEC_BEBC view[4];
@@ -71,8 +71,8 @@ void func_8017BEBC(void *a0, void *a1, s32 a2)
     mxz = u;
     if (mxz < eye.vz) mxz = eye.vz;
 
-    ((s16 *)a1)[0] = mnx;
-    ((s16 *)a1)[1] = mnz;
-    ((s16 *)a1)[2] = mxx - mnx;
-    ((s16 *)a1)[3] = mxz - mnz;
+    a1->x = mnx;
+    a1->y = mnz;
+    a1->w = mxx - mnx;
+    a1->h = mxz - mnz;
 }

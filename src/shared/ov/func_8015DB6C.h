@@ -6,10 +6,10 @@ extern void guess_PlaySound(u16 arg0);
 extern void func_801553A8(Unkstruct_80126B58 *a0);
 extern void func_8014BD60(void *a0, s32 a1);
 extern void guess_NextStep(void *a0);
-void func_8015DB6C(s32 a0) {
+void func_8015DB6C(Unkstruct_80126B58 *a0) {
     guess_SetAnim(a0, 0x1C);
     guess_SetTexAnim(a0, 0x19);
-    *(s32 *)(a0 + 0x234) = 0;
+    a0->unk234.val = 0;
     func_8015DCB8(a0);
     guess_PlaySound(0x5F5);
     func_801553A8((s32 *)a0);

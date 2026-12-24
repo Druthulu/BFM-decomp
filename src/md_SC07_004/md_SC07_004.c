@@ -7975,16 +7975,16 @@ extern void func_801A930C(Unkstruct_801202A0 *arg0);
 extern u8 D_801B0408[];
 extern u8 D_801B0414[];
 
-void func_801ABDA4(void *a0) {
+void func_801ABDA4(Unkstruct_801202A0 *a0) {
     s32 s0;
     s32 q;
     s32 v1;
     u16 v2;
 
     s0 = func_8001D074(0x7E, 0x100);
-    ((Unkstruct_801202A0 *)a0)->unkCC.val = s0;
+    a0->unkCC.val = s0;
     q = guess_AllocModelObject();
-    ((Unkstruct_801202A0 *)a0)->unk20.p = q;
+    a0->unk20.p = q;
     if (q == 0 || s0 == 0) {
         guess_FreeActorDuringSpawn(a0);
         return;
@@ -7999,11 +7999,11 @@ void func_801ABDA4(void *a0) {
     *(s16 *)(s0 + 0x2C) = v2;
     *(s32 *)(s0 + 0x4) |= 0x50000000;
 
-    guess_StartPairSequence(((Unkstruct_801202A0 *)a0)->unkCC.val, (s32)a0 + 0xF0, (s32)D_801B0414);
+    guess_StartPairSequence(a0->unkCC.val, (s32)a0 + 0xF0, (s32)D_801B0414);
 
-    if (((Unkstruct_801202A0 *)a0)->unk70.s == 0) {
+    if (a0->unk70.s == 0) {
         v1 = func_80143994(a0, 1);
-        ((Unkstruct_801202A0 *)a0)->unkD0.val = v1;
+        a0->unkD0.val = v1;
         if (v1 != 0) {
             s0 = *(s32 *)(v1 + 0xCC);
             if (s0 != 0) {
@@ -8013,12 +8013,12 @@ void func_801ABDA4(void *a0) {
         func_801A90D8((s32)a0);
     } else {
         s32 t1;
-        t1 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + 0x20;
-        ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u = t1;
+        t1 = a0->unk4.i.hi.u + 0x20;
+        a0->unk4.i.hi.u = t1;
         *(u16 *)(s0 + 0x8) = t1;
-        t1 = ((Unkstruct_801202A0 *)a0)->unk8.i.hi.u;
+        t1 = a0->unk8.i.hi.u;
         *(u16 *)(s0 + 0xA) = t1;
-        t1 = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u;
+        t1 = a0->unkC.i.hi.u;
         *(u16 *)(s0 + 0xC) = t1;
         func_801A930C(a0);
     }

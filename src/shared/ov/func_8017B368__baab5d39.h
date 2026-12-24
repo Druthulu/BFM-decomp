@@ -3,7 +3,7 @@
 /* $v0 at exit: addiu $v0, $zero, 0x1 at ov_SC03_126:0x8017B464; no byte-neutral return: `return 1;` moved `li v0,1` at +0x108, ov_SC03_126 objdump */
 s32 func_8017B368(s32 param)
 {
-    extern void func_8017BA3C(s32 param_1, s32 param_2);
+    extern void func_8017BA3C(s32 param_1, Unkstruct_8017BB34 *param_2);
     extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
     extern SV4_8017B368 D_8018F934;
     extern SV4_8017B368 D_8018F93C;

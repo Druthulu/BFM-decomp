@@ -8,7 +8,7 @@ void func_8017C064(Unkstruct_8011D030 *a0)
 {
     Unkstruct_80126B58 *obj;
     s32 t;
-    s32 r;
+    RenderHead *r;
     s16 i;
     u16 v;
     u16 w;
@@ -24,14 +24,14 @@ void func_8017C064(Unkstruct_8011D030 *a0)
             obj->unk60.s = v;
             obj->unk62.s = w;
         } else {
-            r = obj->unk20.val;
-            *(u16 *)(r + 0x2C) |= 0x10;
-            r = obj->unk20.val;
-            d = *(u16 *)(r + 0x1C) - 0x80;
-            *(s16 *)(r + 0x1C) = d;
-            *(s16 *)(r + 0x18) = d;
-            r = obj->unk20.val;
-            *(u16 *)(r + 0x1A) += 0x100;
+            r = obj->unk20.h;
+            r->unk2C.u |= 0x10;
+            r = obj->unk20.h;
+            d = r->unk18.w.unk1C.u - 0x80;
+            r->unk18.w.unk1C.s = d;
+            r->unk18.w.unk18.s = d;
+            r = obj->unk20.h;
+            r->unk18.w.unk1A.u += 0x100;
         }
         i = 0;
         do {

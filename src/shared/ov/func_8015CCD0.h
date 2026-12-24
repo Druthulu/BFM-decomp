@@ -5,12 +5,12 @@ extern s32 func_801725E0(Unkstruct_80126B58 *a0);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern void guess_NextStep(void *a0);
 /* $v0 at exit: result of guess_NextStep; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x3C, ov_MAIN_012 objdump */
-s32 func_8015CCD0(s32 param_1)
+s32 func_8015CCD0(Unkstruct_80126B58 *param_1)
 {
     guess_SetAnim(param_1, 0x14);
-    *(s16 *)(param_1 + 0xB8) = 0;
+    param_1->unkB8.s = 0;
     func_801725E0((u8 *)param_1);
-    *(s32 *)(param_1 + 0x234) = 0xF;
+    param_1->unk234.val = 0xF;
     guess_PlaySoundUnlessSkipped(0x6A7);
     guess_NextStep((void *)param_1);
 }

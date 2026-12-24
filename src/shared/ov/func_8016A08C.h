@@ -6,7 +6,7 @@ extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_80147364(u16 param_1, u16 param_2);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-void func_8016A08C(s32 param_1) {
+void func_8016A08C(Unkstruct_8011D030 *param_1) {
     s32 s0;
     void *s1;
     u8 buf20[8];
@@ -16,11 +16,11 @@ void func_8016A08C(s32 param_1) {
     if (D_80078EBF != 0) {
         s1 = buf18;
         ((void (*)(void *, void *))guess_GetPlayerFramePointsB)(buf20, s1);
-        *(s32 *)(param_1 + 0x30) = (s32)(u32)D_80078EBF - 0x18;
+        param_1->unk30.val.s = (s32)(u32)D_80078EBF - 0x18;
         if ((s32)((u32)D_80078EBF - 0x18) >= 0) {
             func_8016A290(param_1, buf20, s1);
-            iVar4 = *(s32 *)(param_1 + 0x1C) + 1;
-            *(s32 *)(param_1 + 0x1C) = iVar4;
+            iVar4 = param_1->unk1C.s + 1;
+            param_1->unk1C.s = iVar4;
             if (iVar4 == 4) {
                 guess_PlaySoundUnlessSkipped(0x44C);
             }
@@ -29,20 +29,20 @@ void func_8016A08C(s32 param_1) {
                 do {
                     sVar2 = sVar2 + 1;
                 } while (sVar2 < 2);
-                ((void (*)(s32, s32, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(0x17, param_1, (s32)*(s16 *)(param_1 + 6), (s32)*(s16 *)(param_1 + 0xA),
-                              (s32)*(s16 *)(param_1 + 0xE), 0, 0);
+                ((void (*)(s32, void *, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(0x17, param_1, (s32)param_1->unk4.i.hi.s, (s32)param_1->unk8.i.hi.s,
+                              (s32)param_1->unkC.i.hi.s, 0, 0);
             } else {
-                if (*(s16 *)(param_1 + 0x2A) == 0) {
-                    *(s16 *)(param_1 + 0x2A) = 1;
-                    *(s32 *)(param_1 + 0x1C) = 0x100;
+                if (param_1->unk24.w.unk2A.s == 0) {
+                    param_1->unk24.w.unk2A.s = 1;
+                    param_1->unk1C.s = 0x100;
                 }
-                if ((*(u32 *)(param_1 + 0x1C) & 0x1F) == 0) {
+                if ((param_1->unk1C.u & 0x1F) == 0) {
                     guess_PlaySoundUnlessSkipped(0x44D);
                 }
             }
         }
     } else {
         ((void (*)(s32, s32))func_80147364)(4, 0x44C);
-        ((void (*)(s32))guess_FreeSmallObject)(param_1);
+        ((void (*)(void *))guess_FreeSmallObject)(param_1);
     }
 }

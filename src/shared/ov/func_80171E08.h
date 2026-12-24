@@ -4,7 +4,7 @@ extern s32 func_8017248C(s32 a0, s32 a1);
 extern void guess_ClearMoveVector(void *a0);
 extern s32 ratan2(s32 a0, s32 a1);
 extern s32 func_80012DBC(s32 a0, s32 a1, s32 a2, s32 a3);
-extern void func_80171EC8(s32 a0);
+extern void func_80171EC8(Unkstruct_80126B58 *a0);
 s32 func_80171E08(s32 arg0, s32 arg1, s32 arg2) {
     s32 r;
     s32 a1v;

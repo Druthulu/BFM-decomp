@@ -13,7 +13,7 @@ extern s32 guess_GetCameraRelativeYaw(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
 extern u8 guess_g_RumblePatternShort; // Names ledger: config/names.tsv guess_g_RumblePatternShort
 extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
-void func_80160410(s32 * a0)
+void func_80160410(Unkstruct_80126B58 *a0)
 {
     s16 angle;
     s32 m1[3];
@@ -22,15 +22,15 @@ void func_80160410(s32 * a0)
     guess_StartPadVibration((void *)&guess_g_RumblePatternShort);
     func_80149020(a0);
     {
-        s32 t = (s32)(*(u16 *)(*(s32 *)((s32)a0 + 0x20) + 0x12));
-        angle = (s32)(*(u16 *)((s32)a0 + 0x42)) - t;
+        s32 t = (s32)(*(u16 *)(a0->unk20.val + 0x12));
+        angle = (s32)(a0->unk42.u) - t;
     }
     func_80013E94((void *)((s32)a0 + 0xE8), buf);
     {
-        s32 a2v = (s32)*(s16 *)((s32)a0 + 0xE0);
+        s32 a2v = (s32)a0->unkE0;
         u32 v6 = buf[0] | 0x80000000;
-        s32 a3v = (s32)*(s16 *)((s32)a0 + 0xE2);
-        s32 a5v = (s32)*(s16 *)((s32)a0 + 0xE4);
+        s32 a3v = (s32)a0->unkE2;
+        s32 a5v = (s32)a0->unkE4;
         buf[0] = v6;
         guess_SpawnSmallObject(6, a0, a2v, a3v, a5v, v6, 0);
     }

@@ -1,6 +1,6 @@
 /* func_801778A8 — shared body (overlay slot 0x80128158, h_exact 3ca961de). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_801778A8(int param_1, unsigned int param_2, short param_3, short param_4) {
+void func_801778A8(Sp_80175DA8 *param_1, unsigned int param_2, short param_3, short param_4) {
     unsigned int uVar1;
     register unsigned int nib __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B headers1) wall:loop-iv
     int iVar2;
@@ -17,7 +17,7 @@ void func_801778A8(int param_1, unsigned int param_2, short param_3, short param
         im1 = iVar2 - 1;
         p4 = (int)param_4;
         mask = ~0x100;
-        p = (char *)(param_1 + 0xc);
+        p = (char *)((u8 *)param_1 + 0xc);
         do {
             uVar1 = (param_2 << 16) >> 28;
             nib = uVar1;
