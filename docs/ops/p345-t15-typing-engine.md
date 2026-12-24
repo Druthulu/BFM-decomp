@@ -115,8 +115,10 @@ kept, wall, pending).
      it stand, it gets its verdict (DIFFERS -> phase 3), keys after it are replanned.
   3. Serial: a key that DIFFERS alone runs `type_sources` exactly as per key (replan, judge, `t_second`, write, row).
 - Lock rule (`t_pick`, pure): units in flight together only with disjoint object sets (`recs_for` of every file) AND disjoint file
-  sets; at most N; a unit over `T_HDR_RECS_CAP` objects (scratch_cmp) only alone. `--write`: a unit whose files or objects a unit of
-  its round wrote is stale -> replanned next round. The parent alone writes files and appends rows; compile tags are per unit.
+  sets; at most N; a unit over `T_HDR_RECS_CAP` objects (scratch_cmp) only alone or in a stack ("Span stacks" below). `--write`: after a
+  landing a unit is stale -> replanned next round only when its plan read a name the landed units wrote or its spans overlap theirs
+  (was: any shared file or object); else its spans move onto the new texts. The parent alone writes files and appends rows; compile
+  tags are per unit.
 - Verdicts as per key: on a 20-file slice the per-key and group `-j 16` dry runs gave the same typed set and pending reasons (T22.c1).
   A dry run's later key in a group sees the earlier keys' IDENTICAL text (per key it sees HEAD): order effects show only there.
 - `t_includers` (once per walk, keyed on tu_aliases) also serves `signature_change` (was `dl.includers()` per call, 2 s each).
@@ -222,8 +224,8 @@ kept, wall, pending).
 - Measured (c8's 534-key replan, -j 16, 1,799 s): 65 wide plans (name units 964-2,028 files, decl-wide param units 1,392-2,184),
   private 0.8-1.46 GB each, one 3.7 GB (cls_58c6901041b6 a0, 1,099 files, 244 s). The wall was the PARENT: it held every wide unit's
   texts until the judge phase (PSS 28.2 GB). Fix: a dry run's unit over T_HDR_RECS_CAP objects (UNJUDGED, texts never read) comes
-  back as names with empty texts; at --write its texts come zlib-compressed (`_t_texts` opens them at the judge and the write) and its
-  plans' files as names. Measured at --write before that (pass 3 batch 1, 100 files): parent PSS 22.5 GB, stopped by the harness.
+  back as names with empty texts; at --write it comes as edit spans, its texts composed at the judge (T22.c67; was zlib-compressed
+  texts), and its plans' files as names. `T_PLAN_MARGIN_MB` (MemAvailable kept free) is 6000 (was 3000): below ~7 GB available planning is serial. Measured at --write before that (pass 3 batch 1, 100 files): parent PSS 22.5 GB, stopped by the harness.
 - A first-round plan's width is unknown before it runs (a param key's declaring files over-predict: 141 of 534 vs 65 real), so the
   wide lane serializes replans; the PSS reservation bounds round 1.
 
@@ -265,13 +267,34 @@ kept, wall, pending).
   header is its own census tu; E8's `(u8 *)iVar2` base respell left its 3 raw sites per TPOM header uncovered, 90 in bank401); the
   type_census step may be red before the residue rows (its sites.jsonl feeds them) and is rerun after them (`type_census_res`, rc 0).
 - Batch-and-bisect of whole-tree units (T22.c14, `t_stack`, `t_stack_judge`): at --write, with nothing in flight, the ready units over
-  T_HDR_RECS_CAP objects whose file sets are pairwise disjoint (each planned on the round's base) are stacked into one tree state and
+  T_HDR_RECS_CAP objects that do not clash by edit spans and names (T22.c67, next section; was: pairwise disjoint file sets), each
+  planned on the round's base, are stacked into one tree state and
   judged by one scratch_cmp; IDENTICAL accepts them all (written), else the stack splits in halves and recurses; a lone unit's verdict
   is its own (DIFFERS -> the serial t_second as before). The member-refused and stale filters run first. Group line: `stacks N calls
   N bisects N s` (was: each alone, ~150 s per 4,284-object unit).
 - scratch_cmp (T22.c14, C0695): the affected set of a pointer-member retype (closure over the header's declarations; objects whose
   preprocessed text outside it names none are skipped; any other header edit keeps the full set; `--full` off), the pipe split
   `cpp > .i` / `< .i rest`, a REV-object cache keyed by every input (`--no-cache` off). Proof: equal verdicts to --full on 5 samples.
+
+## Span stacks (T22.c67, c69; landed T22.c70)
+- Why: shared-header parameter units each respell a prototype in the same 1,200-2,200 caller files, so file-disjoint stacks held one unit
+  and one landing made the rest stale.
+- A --write unit is `spans` {file: [(a, b, old, new)]} (`t_diff`: token runs against the round's base) + the names it writes and read
+  (`t_unit_names`; reads recorded in `T_READS` by `t_note_reads`). Texts are composed at judge time (`t_compose`), one per file.
+- Clash (`t_clash`): a name one writes and the other read; spans that overlap or touch; lines one moves and the other cites; no span of
+  its own. The same span with the same replacement counts once. `t_stack` takes units in ready order; one that clashes with ANY earlier
+  unit (stacked, waiting, or failed this round) waits, so the result is the one-by-one run's.
+- Landing: the other half and every open unit move onto the new texts (`t_rebase`); halves are composed from spans, never cut from the
+  merged text. A landed unit leaves the open list (T22.c69: it was checked again with its old offsets and ended the run).
+- `group: <key> waits a round and is replanned: clashes inside its stack (…)` (`t_compose_fit`, `land`) is the safety net: such a line is
+  a bug to look at. The compose check sees only units whose texts do not compose.
+- Prints `PROGRESS: rounds n/m`, `PROGRESS: units n/m`, one `group: round …` line per round. rc 1 with the closing `group:` lines and no
+  `type_groups:` error or traceback = a finished run in which a key ended COMPILE-ERROR.
+- Measured on pass194's 566 keys at -j 5: 5,014 s, 4 rounds, 419 plan jobs, 229 units landed, 22 s/unit, 41 replans, 3 stacks (116, 58, 5
+  units) in 41 judges. Before, group mode: 299 min, 17 rounds, 1,682 plan jobs, stopped before it had judged 193 of the keys. The 8 serial
+  DIFFERS units took 1,518 s, 3 of them whole-tree (each t_second trial is a scratch_cmp).
+- Proof: the 373 keys pass194 judged came out the same, bar 3 PENDING -> IDENTICAL (their callee landed first); all its edits in 3,645
+  files are in the run's texts; the 9 refused units are refused alone too.
 
 ## Pilot (T15.c3, md_SC02_009, 51 keys = sources.tsv's 50 + `guess_g_BoxHitNormalX@md_SC02_009`)
 - typed 17 (IDENTICAL; the field unit func_801E5338:a1 through scratch_cmp, 4284 objects), pending 34, wall 0, no real
@@ -290,4 +313,5 @@ KEPT row; (d2) every candidate DIFFERS -> WALL-PENDING naming object, function+o
 T22.c11 (fixture `t11_types.h`): E7 leaves and owned variants (2), E8 member chain (4: uses kept / pending, field key on a raw
 holder, word cast dropped), a tag-form union view, type_batch.decl_respell. T22.c12: alias use respelled, refused member pends,
 t_member_blame, t_err_obj, t_second fleet-localized (5). T22.c14: a planted bad unit in a stack of 4 isolated (5 judges,
-2 bisects); t_stack's disjoint-file rule.
+2 bisects). T22.c67: the span and name clash rules, identical spans, halves moved after a landing, the replan rule (replaces T22.c14's
+disjoint-file case). T22.c69: a compose clash waits, a landed unit is not checked again, both nets end to end.

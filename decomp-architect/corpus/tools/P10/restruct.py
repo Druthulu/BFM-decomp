@@ -9273,6 +9273,18 @@ def _t_in_string(masked, q):
     return len(re.findall(r'(?<!\\)"', re.sub(r"'(?:\\.|[^'\\])'", "", ln))) % 2 == 1
 
 
+T_READS = set()              # T22.c67: the names (callees, holders, sources, members) the running plan job read a type of
+
+
+def t_note_reads(masked, base, s0, s1):
+    """(T22.c67) Every name in a statement of masked[s0:s1] that uses `base` goes to T_READS: the callee whose slot, the holder or the source
+    whose type decides the cast there (a superset: the whole statement)."""
+    for m in _t_use_rx(base).finditer(masked, s0, s1):
+        a = max(masked.rfind(c, s0, m.start()) for c in ";{}") + 1
+        b = min([x for x in (masked.find(c, m.end(), s1) for c in ";{}") if x >= 0] or [s1])
+        T_READS.update(re.findall(r"[A-Za-z_]\w*", masked[max(a, s0):b]))
+
+
 def t_noncast(masked, d, base, tname, s0, s1, covered, skip, old=None, rel=None):
     """The base's non-cast uses in masked[s0:s1] (positions inside `covered` spans — respelled sites — and the `skip` positions are not
     uses): (edits [(pos, end, repl)], keeps n, pending ['non-cast <what> <line>']). T22.c4 (gap 5): `old` = the base's declared type
@@ -9284,6 +9296,7 @@ def t_noncast(masked, d, base, tname, s0, s1, covered, skip, old=None, rel=None)
     edits, keeps, pend = [], 0, []
     line = lambda q: masked.count("\n", 0, q) + 1
     done = set()                                                        # T22.c19 (GF3): a slot span respelled once
+    t_note_reads(masked, base, s0, s1)
     for m in _t_use_rx(base).finditer(masked, s0, s1):
         p, e = m.start(), m.end()
         if p in skip or any(a <= p < b for (a, b) in covered) or _t_in_string(masked, p):   # T22.c49: an asm label's "name"
@@ -9552,6 +9565,7 @@ def t_array_uses(masked, base, arr, s0, s1, covered):
     call argument all keep their meaning). -> (edits, pending): `sizeof base` / `&base` pend (their meaning changes)."""
     edits, pend = [], []
     line = lambda q: masked.count("\n", 0, q) + 1
+    t_note_reads(masked, base, s0, s1)
     for m in _t_use_rx(base).finditer(masked, s0, s1):
         p, e = m.start(), m.end()
         if arr[0] <= p < arr[1] or any(a <= p < b for (a, b) in covered):
@@ -11243,6 +11257,7 @@ def t_hook_global(ctx):
             covered = [(a, b) for (a, b, *_) in sed] + [(s["pos"], s["end"]) for s in wk] + [(a, b) for (a, b, _) in kms]   # T22.c23: a wall site as it is
             if arrays:                                                  # T22.c16 (G6): every other use keeps the array's value
                 ne, npend = [], []
+                t_note_reads(masked, name, brace, d_end)
                 for m in word.finditer(masked, brace, d_end):
                     q = m.start()
                     if any(a <= q < b for (a, b) in covered + dspans) or _t_in_string(masked, q):   # T22.c49: `__asm__("D_x")` kept
@@ -12767,6 +12782,7 @@ def type_sources(keys, write=False, label="T", override=None, base=None, written
     rc = 0
     written = set() if written is None else written                   # T15.c3: files this run wrote (a later key's guard allows them)
     for key in keys:
+        T_READS.clear()
         with t_overlay(base):
             P = t_plan(key, _T_KEY_TYPE.get(key, override), allkeys or keys)   # T22.c9: a batch line's own --type
             P = t_gadd(P, lambda: t_plan(key, _T_KEY_TYPE.get(key, override), allkeys or keys))   # T22.c28 (GADD)
@@ -12785,6 +12801,7 @@ def type_sources(keys, write=False, label="T", override=None, base=None, written
                     rc = 2
                     continue
             tag = "t" + hashlib.sha1(key.encode()).hexdigest()[:6]
+            P["_pre"], P["_reads"] = {r: (REPO / r).read_text(errors="surrogateescape") for r in P["files"]} if write else {}, set(T_READS)
             verdict, objs, err = t_judge(P["files"], tag, write)
             if verdict == "DIFFERS" and P.get("_compose"):           # T15.c2: the second attempt
                 sec = t_second(P, err, tag, write)
@@ -12843,8 +12860,9 @@ def _t_in_overlay(base, f, sub, macro):
 # candidate on disk anywhere); (2) judge phase — one judge per segment on its keys' union, units in flight only when t_pick allows
 # (object and file sets disjoint, a unit over T_HDR_RECS_CAP alone); the parent alone writes and ledgers; IDENTICAL -> every key's row;
 # else 2+ editing keys -> bisected (t_split, the halves replanned next round), 1 -> that key alone: DIFFERS goes (3) the serial phase,
-# type_sources exactly as per key (t_second), any other verdict is its row; keys after it replanned. A --write unit whose files or
-# objects a unit of its round wrote is stale: replanned next round. Doc: docs/ops/p345-t15-typing-engine.md "Grouped and parallel judging".
+# type_sources exactly as per key (t_second), any other verdict is its row; keys after it replanned. T22.c67: a --write unit is its
+# edit spans; when something lands, an open unit that clashes with it (t_clash: names read, spans) is replanned, any other plan is moved
+# onto the new texts (was: replanned whenever a file or object of it was written). Doc: docs/ops/p345-t15-typing-engine.md "Grouped and parallel judging".
 T_DONE = ("IDENTICAL", "IDENTICAL-LINKED", "WALL-PENDING")   # --emit-keys: a key whose latest rung-T row is one of these is not emitted
 
 
@@ -12894,36 +12912,284 @@ def t_pick(ready, busy, j, cap=T_HDR_RECS_CAP):
     return out
 
 
-def t_stack(ready, cap=T_HDR_RECS_CAP):
-    """(pure, T22.c14) The whole-tree units (objs over `cap`) of `ready` that stack into one tree state: file sets pairwise disjoint (each
-    unit planned on the round's base, so disjoint texts compose), in ready order. A unit sharing a file with the stack waits (t_pick)."""
-    out, fs = [], set()
-    for u in ready:
-        if len(u["objs"]) > cap and not (u["files"] & fs):
-            out.append(u)
-            fs |= u["files"]
+# T22.c67: a --write unit is its edit spans, not its texts. {rel: [(a, b, old, new)]}: offsets in the file text it was planned on, sorted,
+# disjoint. Texts are composed when a stack, a half of it or a lone unit is judged (_t_plan_child: 1,400-2,200 files a unit, 28 GB as texts).
+_T_TOK = re.compile(r"\w+|\s+|.", re.S)
+T_NOT_NAMES = {"extern", "static", "const", "volatile", "register", "struct", "union", "typedef", "void", "int", "char", "short", "long", "unsigned",
+               "signed", "float", "s8", "u8", "s16", "u16", "s32", "u32", "f32", "SHARED_FN"}
+
+
+def t_diff(old, new):
+    """(pure) old -> new as [(a, b, old[a:b], new text)]: changed line blocks, inside them changed token runs (several declarations share a line);
+    runs with only blanks between them are one span."""
+    import difflib
+    if old == new:
+        return []
+
+    def ops(A, B, junk=False):
+        i, n = 0, min(len(A), len(B))
+        while i < n and A[i] == B[i]:
+            i += 1
+        j = 0
+        while j < n - i and A[-1 - j] == B[-1 - j]:
+            j += 1
+        A_, B_ = A[i:len(A) - j], B[i:len(B) - j]
+        if not A_ or not B_:
+            return [(i, i + len(A_), i, i + len(B_))]
+        return [(i + a, i + b, i + c, i + d) for t, a, b, c, d in difflib.SequenceMatcher(None, A_, B_, autojunk=junk).get_opcodes() if t != "equal"]
+    ol, nl = old.splitlines(True), new.splitlines(True)
+    if len(ol) == len(nl):
+        blocks, k = [], 0
+        while k < len(ol):
+            if ol[k] == nl[k]:
+                k += 1
+                continue
+            e = k + 1
+            while e < len(ol) and ol[e] != nl[e]:
+                e += 1
+            blocks.append((k, e, k, e))
+            k = e
+    else:
+        blocks = ops(ol, nl, len(ol) > 4000)
+    pos = [0]
+    for l in ol:
+        pos.append(pos[-1] + len(l))
+    out = []
+    for a, b, c, d in blocks:
+        A, B, p = _T_TOK.findall("".join(ol[a:b])), _T_TOK.findall("".join(nl[c:d])), pos[a]
+        if len(A) * len(B) > 4_000_000:
+            out.append((p, pos[b], "".join(A), "".join(B)))
+            continue
+        q = [p]
+        for t in A:
+            q.append(q[-1] + len(t))
+        for i, j, m, n in ops(A, B):
+            o_, n_ = "".join(A[i:j]), "".join(B[m:n])
+            if out and not old[out[-1][1]:q[i]].strip():
+                la, lb, lo, ln = out.pop()
+                gap = old[lb:q[i]]
+                out.append((la, q[j], lo + gap + o_, ln + gap + n_))
+            else:
+                out.append((q[i], q[j], o_, n_))
     return out
 
 
-def t_stack_judge(us, judge, write, S):
+def t_splice(text, spans, rel=""):
+    """(pure) The text with a unit's spans applied; a span whose old text is not there stops the run (a unit never lands on another base)."""
+    out, last = [], 0
+    for a, b, o, n in spans:
+        if a < last or text[a:b] != o:
+            raise SystemExit(f"type_groups: span {a}-{b} of {rel} does not fit its base text")
+        out += [text[last:a], n]
+        last = b
+    return "".join(out + [text[last:]])
+
+
+def t_merge(us):
+    """(pure) The spans of non-overlapping units planned on one base, together: {rel: spans}, an identical span once."""
+    m = collections.defaultdict(set)
+    for u in us:
+        for rel, sp in u["spans"].items():
+            m[rel].update(sp)
+    return {rel: sorted(s) for rel, s in m.items()}
+
+
+def t_compose(us):
+    """The stacked units' {rel: text} on the tree's current texts, one text per file."""
+    return {rel: t_splice((REPO / rel).read_text(errors="surrogateescape"), sp, rel) for rel, sp in t_merge(us).items()}
+
+
+def t_compose_fit(us):
+    """(T22.c69) t_compose that never ends the run: (the units that compose, their texts, the units that do not). A unit whose spans clash with an
+    earlier one's or are not in the tree's texts is left out: it waits a round and is replanned. A safety net: t_stack and settle keep such
+    units out of a stack, so a unit here is a bug to look at (it is printed), not a verdict."""
+    try:
+        return us, t_compose(us), []
+    except SystemExit:
+        pass
+    fit, out, acc = [], [], t_acc()
+    for u in us:
+        c = t_clash(acc, u)
+        if not c:
+            try:
+                t_compose([u])
+            except SystemExit as e:
+                c = str(e)
+        if c:
+            t_waits(u, c)
+            out.append(u)
+        else:
+            fit.append(u)
+            t_acc_add(acc, u)
+    return fit, t_compose(fit), out
+
+
+def t_waits(u, why):
+    u["wait"] = True
+    print(f"group: {u['keys'][0]} waits a round and is replanned: clashes inside its stack ({why})", flush=True)
+
+
+def t_rebase(u, landed):
+    """Move u's spans onto the text the `landed` spans (t_merge) left: a span that landed identically is dropped (one by one, the later unit's
+    plan has no such edit: its row does not name the file), the others shift."""
+    import bisect
+    n0 = len(u["spans"])
+    for rel in [r for r in u["spans"] if r in landed]:
+        L = landed[rel]
+        have, ends, cum = set(L), [x[1] for x in L], [0]
+        for a, b, o, n in L:
+            cum.append(cum[-1] + len(n) - len(o))
+        sp = [x for x in u["spans"][rel] if x not in have]
+        sp = [(a + k, b + k, o, n) for a, b, o, n in sp for k in (cum[bisect.bisect_right(ends, a)],)]
+        if sp:
+            u["spans"][rel] = sp
+            continue
+        del u["spans"][rel]
+        u["files"].discard(rel)
+        for P in u["plans"]:
+            P["files"].pop(rel, None)
+    if JUDGE_STUB is None and len(u["spans"]) < n0:
+        u["objs"] = {r["obj"] for h in u["spans"] for r in recs_for(h)}
+
+
+def t_acc():
+    """An accumulator of units for t_clash: spans per file, names written, names read."""
+    return dict(spans=collections.defaultdict(list), wide=collections.Counter(), w=set(), r=set())
+
+
+def t_acc_add(acc, u):
+    import bisect
+    for rel, sp in u["spans"].items():
+        for x in sp:
+            i = bisect.bisect_left(acc["spans"][rel], x)
+            if acc["spans"][rel][i:i + 1] != [x]:
+                acc["spans"][rel].insert(i, x)
+            acc["wide"][rel] = max(acc["wide"][rel], x[1] - x[0])
+    acc["w"] |= u["w"]
+    acc["r"] |= u["r"]
+
+
+def t_clash(acc, u, landed=False):
+    """(pure) Why u cannot share a tree state with the units in acc, or None: a name one writes and the other read; spans that overlap or
+    touch (two insertions at one point too), unless equal in place and replacement; no span of its own. `landed`: may u keep its plan
+    once acc is on disk: the same, but what acc read no longer matters (its casts are chosen, as in a one-by-one run)."""
+    import bisect
+    for x in (u["r"] & acc["w"], () if landed else u["w"] & acc["r"]):
+        if x:
+            return f"reads {min(map(str, x))}"
+    own = False
+    for rel, sp in u["spans"].items():
+        L = acc["spans"].get(rel)
+        if not L:
+            own = True
+            continue
+        for x in sp:
+            i, same = bisect.bisect_left(L, (x[0] - acc["wide"][rel],)), False
+            while i < len(L) and L[i][0] <= x[1]:
+                if L[i] == x:
+                    same = True
+                elif L[i][1] >= x[0]:
+                    return f"overlaps {rel}@{x[0]}"
+                i += 1
+            own = own or not same
+    return None if own else "every edit is another unit's"
+
+
+def t_unit_names(plans, spans, reads, texts=None):
+    """What a unit writes and what its plan read, as two sets t_clash intersects crosswise. Written: the function / global declared by each
+    declaration it edits (a SHARED_FN header: its instances), the member and struct of a member edit, its keys' bodies, ("L", file)
+    where its edits move lines. Read: T_READS, the names of the statements it respells, its type's struct when a site stays, ("L", file)
+    where its rows cite lines. `texts`: the base texts, when the tree no longer holds them. A name two units both write is a clash too (written names are also read as ("D", name))."""
+    w, r = set(), set(reads)
+    names = lambda t: {x for x in re.findall(r"[A-Za-z_]\w*", t) if x not in T_NOT_NAMES}
+    for P in plans:
+        for tu, fn, _ in [(P["tu"], P["fn"], P["base"])] + [t_parse_key(x["key"]) for x in P.get("unit_keys") or []]:
+            if P["files"] and fn:
+                w.add(("B", tu, fn))
+                r.add(("B", tu, fn))
+        if P["pending"] or P["kept"]:
+            r |= {("S", P["type"]), ("L", P["tu"])} | {("L", f) for f in spans if any(f in x for x in P["pending"])}
+    res, by_hdr = walk()["results"], None
+    for rel, sp in spans.items():
+        raw = texts[rel] if texts else (REPO / rel).read_text(errors="surrogateescape")
+        if any(o.count("\n") != n.count("\n") for _, _, o, n in sp):
+            w.add(("L", rel))
+        ls, view = None, raw
+        fdefs = (res.get(rel) or {}).get("fndefs", [])
+        for a, b, o, n in sp:
+            for view in (raw, None):
+                view = view or dl.same_len_mask(raw)                    # a comment or string beside the statement: read it masked
+                s0 = max(view.rfind(c, 0, a) for c in ";{}") + 1
+                s1 = min([x for x in (view.find(c, b) for c in ";{}") if x >= 0] or [len(view)])
+                if view is not raw or not re.search(r'/\*|\*/|//|"', view[view.rfind("\n", 0, s0) + 1:s1]):   # from its line's start: a `;` in a comment
+                    break
+            st = re.sub(r"(?m)^\s*#.*$", "", view[s0:s1])
+            ln = raw.count("\n", 0, a) + 1
+            d = next((x for x in fdefs if x["line"] <= ln <= (x.get("fn_end") or x["line"])), None)
+            if d and not re.match(r"\s*extern\b", st):
+                ls = ls or dl.line_starts(raw)
+                if view.find("{", ls[d["line"] - 1]) < a:               # in the body: a respelled site, a local's declaration
+                    r |= names(st) | names(n)
+                    continue
+                if d["fn"] == "SHARED_FN":
+                    by_hdr = by_hdr if by_hdr is not None else t_name_index()[1]
+                hs = set(by_hdr.get(rel, ())) if d["fn"] == "SHARED_FN" else {d["fn"]}
+            elif "(" in st and not re.search(r"\(\s*\*", st):
+                m = re.search(r"([A-Za-z_]\w*)\s*\(", st)
+                hs = {m.group(1)} - T_NOT_NAMES if m else names(st)
+            elif re.match(r"\s*extern\b", st) or view.rfind("\n}", 0, a) >= view.rfind("{\n", 0, a):
+                hs = {x for x in names(st) if x not in canon_types()}
+            else:                                                       # a member of a struct body: `struct S {… } S;`
+                tag = re.findall(r"(?m)^(?:typedef\s+)?(?:struct|union)\s+(\w+)", view[:a])[-1:]
+                end = re.compile(r"\n\}([^;]*);").search(view, a)
+                w |= {("S", x) for x in tag + sorted(names(end.group(1)) if end else ())}
+                w |= {x for x in names(st) if x not in canon_types() and not x.startswith("pad")}
+                continue
+            w |= hs | {("D", x) for x in hs}
+            r |= {("D", x) for x in hs}
+    return w, r
+
+
+def t_stack(ready, cap=T_HDR_RECS_CAP, blocked=()):
+    """(pure, T22.c14; T22.c67: by edit spans and names, was: by disjoint file sets) The whole-tree units (objs over `cap`) of `ready` that stack
+    into one tree state, in ready order: each clashes (t_clash) with no earlier one, stacked, waiting or in `blocked` (this round's units that
+    did not land and come back), so the result is the one-by-one run's. A clashing unit waits (the later of the two, whichever read)."""
+    out, acc = [], t_acc()
+    for u in blocked:
+        t_acc_add(acc, u)
+    for u in ready:
+        if len(u["objs"]) > cap:
+            if not t_clash(acc, u):
+                out.append(u)
+            t_acc_add(acc, u)
+    return out
+
+
+def t_stack_judge(us, judge, write, S, land):
     """(T22.c14) Batch-and-bisect: the units `us` stacked into one tree state, judged once (`judge` = _t_judge_job: one scratch_cmp,
     written on IDENTICAL, restored otherwise); IDENTICAL accepts every unit; otherwise the stack splits in halves, each judged the same
-    way (a half written IDENTICAL stays on disk under the next); a lone unit's verdict is its own. [(unit, (v, objs, err, seconds))]."""
-    texts = {}
-    for u in us:
-        texts.update(_t_texts(u["text"]))
+    way (a half written IDENTICAL stays on disk under the next); a lone unit's verdict is its own. [(unit, (v, objs, err, seconds))].
+    T22.c67: `land(us)` right after an IDENTICAL: it moves every open unit, the other half too, onto the text just written, so each half
+    is composed from its own spans on the tree as it stands. T22.c69: a unit that does not fit (t_compose_fit, `land`) gets no result."""
+    us, texts, _ = t_compose_fit([u for u in us if not u.get("wait")])
+    if not us:
+        return []
+    objs_ = {id(u): len(u["objs"]) for u in us}
     tag = "s" + hashlib.sha1("|".join(u["tag"] for u in us).encode()).hexdigest()[:6]
     v, objs, err, dt = judge((texts, tag, write))
     S["stack calls"] += 1
     S["stack s"] += dt
-    print(f"group: stack of {len(us)} unit(s) {us[0]['keys'][0]}{' …' if len(us) > 1 else ''}: {objs} objects, {v}, {dt:.0f} s")
+    print(f"group: stack of {len(us)} unit(s) {us[0]['keys'][0]}{' …' if len(us) > 1 else ''}: {objs} objects, {v}, {dt:.0f} s", flush=True)
+    good = v in ("IDENTICAL", "IDENTICAL-LINKED")
+    if good:
+        land(us)
     if len(us) == 1:
         return [(us[0], (v, objs, err, dt))]
-    if v in ("IDENTICAL", "IDENTICAL-LINKED"):
-        return [(u, (v, len(u["objs"]), f"{err} (stack of {len(us)})", dt / len(us))) for u in us]
+    if good:
+        return [(u, (v, objs_[id(u)], f"{err} (stack of {len(us)})", dt / len(us))) for u in us]
     S["stack bisect"] += 1
     h = len(us) // 2
-    return t_stack_judge(us[:h], judge, write, S) + t_stack_judge(us[h:], judge, write, S)
+    return t_stack_judge(us[:h], judge, write, S, land) + t_stack_judge(us[h:], judge, write, S, land)
 
 
 def t_split(keys, edits):
@@ -12942,7 +13208,7 @@ def t_split(keys, edits):
 T_WIDE_FILES = 300            # T22.c9: measured on c8's replan: name units 964-2,028 files, decl-wide param units 1,392-2,184
 T_PLAN_PSS_CAP_MB = 20000     # T22.c9: planning PSS cap (parent + plan jobs) on the 31 GB box
 T_PLAN_EST_MB = dict(wide=1500, narrow=1500)   # T22.c9: a lane's job estimate before one of its jobs ends (measured: 0.8-1.46 GB private)
-T_PLAN_MARGIN_MB = 3000       # T22.c15: MemAvailable kept free after the running jobs' reserved growth and the new job's estimate
+T_PLAN_MARGIN_MB = 6000       # was 3000 (T22.c67: a batch was stopped for low memory). T22.c15: MemAvailable kept free after the running jobs' reserved growth and the new job's estimate
 T_PLAN_MEM = RUN / "plan_mem.json"   # T22.c15: {in_key: private MB} of the last plan job of each key (an estimate cache; rebuilt when absent)
 _T_WIDTH = {}                 # T22.c9: in_key -> the widest file set a plan of it touched this run (name unit: inf)
 _T_KEY_TYPE = {}              # T22.c9: a --type-batch line's own `\t--type T` per key (else the global --type)
@@ -13009,19 +13275,19 @@ def _t_mem(pid="self"):
 
 
 def _t_plan_child(a, conn, dry=False):
-    """A plan job in its own fork: the result (plans, files, s, private MB at the end) or ("error", traceback) down the pipe. A dry run's
+    """A plan job in its own fork: the result (plans, unit, s, names, private MB at the end) or ("error", traceback) down the pipe. A dry run's
     unit over T_HDR_RECS_CAP objects is UNJUDGED and its texts are never read (t_judge; a bisect replans): sent as names with empty texts
-    (T22.c9: the parent held 65 such units' texts, 28 GB PSS, on c8's 534-key replan); at --write its texts go zlib-compressed (_t_texts
-    opens them at the judge and the write) and its plans' files as names only (the parent reads only their names)."""
+    (T22.c9: the parent held 65 such units' texts, 28 GB PSS, on c8's 534-key replan). T22.c67: at --write every unit goes as its edit spans
+    and names (_t_unit; was: zlib-compressed texts)."""
     import traceback
-    import zlib
     try:
         r = _t_plan_job(a)
-        if JUDGE_STUB is None and len({x["obj"] for h in r[1] for x in recs_for(h)}) > T_HDR_RECS_CAP:
+        if not dry:
+            r = _t_unit(r)
+        elif JUDGE_STUB is None and len({x["obj"] for h in r[1] for x in recs_for(h)}) > T_HDR_RECS_CAP:
             for P in r[0]:
                 P["files"] = dict.fromkeys(P["files"], "")
-            z = (lambda s: "") if dry else (lambda s: zlib.compress(s.encode("utf-8", "surrogateescape"), 1))
-            r = (r[0], {k: z(s) for k, s in r[1].items()}) + r[2:]
+            r = (r[0], dict.fromkeys(r[1], "")) + r[2:]
         conn.send(r + (_t_mem()[1],))
     except BaseException:                                             # noqa: BLE001 — the parent raises it with the job's keys
         conn.send(("error", traceback.format_exc()))
@@ -13029,10 +13295,14 @@ def _t_plan_child(a, conn, dry=False):
         conn.close()
 
 
-def _t_texts(d):
-    """(T22.c9) A unit's {rel: text}, its zlib-compressed texts (bytes, _t_plan_child) opened."""
-    import zlib
-    return {k: zlib.decompress(v).decode("utf-8", "surrogateescape") if isinstance(v, bytes) else v for k, v in d.items()}
+def _t_unit(r):
+    """(T22.c67) A --write plan job's (plans, {rel: text}, s, reads) -> (plans with file names only, {rel: spans}, s, (written, read) names)."""
+    plans, files, dt, reads = r
+    spans = {rel: t_diff((REPO / rel).read_text(errors="surrogateescape"), t) for rel, t in files.items()}
+    spans = {rel: sp for rel, sp in spans.items() if sp}
+    for P in plans:
+        P["files"] = {rel: "" for rel in P["files"] if rel in spans}
+    return plans, spans, dt, t_unit_names(plans, spans, reads)
 
 
 def t_plan_phase(jobs_, jobs, ctx, S, dry=False):
@@ -13086,7 +13356,7 @@ def t_plan_phase(jobs_, jobs, ctx, S, dry=False):
                 for _, p2, _, _ in run.values():
                     p2.kill()
                 raise SystemExit(f"type_groups: plan job {jobs_[i][0][0]}: {res[1]}")
-            plans, files, dt, priv = res
+            plans, files, dt, names, priv = res
             nf = max([len(P["files"]) for P in plans] + [len(files)])
             nu = any(e[0] == "name unit" for P in plans for e in P.get("edits", ()) if isinstance(e, tuple))
             for k in jobs_[i][0]:
@@ -13099,7 +13369,7 @@ def t_plan_phase(jobs_, jobs, ctx, S, dry=False):
             if kind == "wide":
                 print(f"group: plan {jobs_[i][0][0]} ({lane} lane): {nf} files{', name unit' if nu else ''}, private {priv} MB, {dt:.0f} s; "
                       f"parent PSS {_t_mem()[0]} MB, in flight {len(run)}", flush=True)
-            out[i] = (plans, files, dt)
+            out[i] = (plans, files, dt, names)
     if JUDGE_STUB is None and mem:                                      # T22.c15: the next plan phase's (and run's) own estimates
         tmp = T_PLAN_MEM.with_suffix(".tmp")
         tmp.write_text(json.dumps(mem, sort_keys=True))
@@ -13112,6 +13382,7 @@ def _t_plan_job(a):
     own --type (_T_KEY_TYPE, from its batch line) in place of the run's."""
     keys, base, override, allkeys = a
     t0 = time.time()
+    T_READS.clear()
     acc, plans = dict(base), []
     for key in keys:
         with t_overlay(acc):
@@ -13122,7 +13393,7 @@ def _t_plan_job(a):
         acc.update(P["files"])
         plans.append(dict({k: v for k, v in P.items() if not k.startswith("_")}, in_key=key))   # P["key"] may be a redirect
     union = sorted(set().union(*(P["files"] for P in plans)))
-    return plans, {r: acc[r] for r in union}, time.time() - t0
+    return plans, {r: acc[r] for r in union}, time.time() - t0, set(T_READS)
 
 
 def _t_judge_job(a):
@@ -13146,6 +13417,26 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
     gbase = [{} for _ in groups]                                      # dry run: the texts a group's IDENTICAL units left (unwritten)
     rc, written, S = 0, set(), collections.Counter()
     t_run = time.time()
+    carry, shown, why_ = {}, {}, collections.Counter()               # T22.c67: units held over a round {group: unit}; replan reasons
+
+    def progress(word, n, m):
+        if write and shown.get(word) != (n, m):
+            shown[word] = (n, m)
+            print(f"PROGRESS: {word} {n}/{m}", flush=True)
+
+    def settle(open_, acc, spans):
+        """(T22.c67) The replan rule. Something landed (acc, its spans): an open unit that clashes with it is replanned (returned); every other
+        plan stands, moved onto the new texts: it read no name that landed and its edits touch none, the test that lets units share a stack."""
+        out = []
+        for u in open_:
+            c = t_clash(acc, u, landed=True)
+            if c:
+                S["stale"] += 1
+                why_[c.split()[0]] += 1
+                out.append(u)
+            else:
+                t_rebase(u, spans)
+        return out
 
     def final(P, verdict, objs=0, err=""):
         t_show_plan(P["in_key"], P)
@@ -13170,6 +13461,7 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
     rnd = 0
     while any(seqs):
         rnd += 1
+        progress("rounds", rnd - 1, rnd)
         serial = [(g, sq[0][1][0]) for g, sq in enumerate(seqs) if sq and sq[0][0] == "serial"]
         # (3) the serial phase first (a key that DIFFERS alone, queued last round): nothing else in flight, no candidate on disk
         for g, key in serial:
@@ -13182,40 +13474,79 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
                 S["v " + P["verdict"]] += 1
                 if not write and P["verdict"] in ("IDENTICAL", "IDENTICAL-LINKED"):
                     gbase[g].update(P["files"])
+                elif P["verdict"] in ("IDENTICAL", "IDENTICAL-LINKED") and P.get("_pre"):
+                    S["landed"] += 1
+                    S["units"] += 1
+                    if carry:
+                        sp = {r: t_diff(t, (REPO / r).read_text(errors="surrogateescape")) for r, t in P["_pre"].items()}
+                        ser = dict(spans={r: x for r, x in sp.items() if x})
+                        ser["w"], ser["r"] = t_unit_names([P], ser["spans"], P["_reads"], P["_pre"])
+                        after = t_acc()
+                        t_acc_add(after, ser)
+                        for u in settle(list(carry.values()), after, ser["spans"]):
+                            del carry[u["g"]]
             seqs[g].popleft()
             S["serial"] += 1
             S["serial s"] += time.time() - t0
-        heads = [(g, sq[0][1]) for g, sq in enumerate(seqs) if sq and sq[0][0] == "plan"]
-        if not heads:
+        heads = [(g, sq[0][1]) for g, sq in enumerate(seqs) if sq and sq[0][0] == "plan" and g not in carry]
+        if not heads and not carry:
             continue
         # (1) the plan phase
         t0 = time.time()
         warm()
         S["warm"] += time.time() - t0
         jobs_ = [(keys, gbase[g], override, allkeys) for g, keys in heads]
-        if jobs > 1 and len(jobs_) > 1:
+        if not jobs_:                                                 # T22.c67: every open head holds a plan
+            planned = []
+        elif jobs > 1 and len(jobs_) > 1:
             planned = t_plan_phase(jobs_, jobs, ctx, S, not write)             # T22.c9: a fork per job, PSS cap (was a pool); T22.c15: wide concurrent by MemAvailable
         else:
-            planned = [_t_plan_job(x) for x in jobs_]
+            planned = [_t_unit(_t_plan_job(x)) if write else _t_plan_job(x) for x in jobs_]
         gc.unfreeze()
         S["plan wall"] += time.time() - t0
         S["plan busy"] += sum(x[2] for x in planned)
         S["plans"] += sum(len(k) for _, k in heads)
+        S["plan jobs"] += len(heads)
+        landed0, held0, stale0 = S["landed"], len(carry), S["stale"]
         units = []
-        for (g, keys), (plans, files, _) in zip(heads, planned):
+        for (g, keys), (plans, files, _, names) in zip(heads, planned):
             if not files:
                 for P in plans:
                     no_judge(P)
                 seqs[g].popleft()
                 continue
             objs = {r["obj"] for h in files for r in recs_for(h)} if JUDGE_STUB is None else set()
-            units.append(dict(g=g, keys=keys, plans=plans, text=files, files=set(files), objs=objs,
+            units.append(dict(g=g, keys=keys, plans=plans, files=set(files), objs=objs, **(dict(spans=files, w=names[0], r=names[1]) if write else dict(text=files)),
                               tag="t" + hashlib.sha1("|".join(keys).encode()).hexdigest()[:6]))
+        units = sorted(units + list(carry.values()), key=lambda u: u["g"])   # T22.c67: a held unit's plan, already on this round's texts
+        carry.clear()
         # (2) the judge phase
         t0 = time.time()
-        wr_files, wr_objs, busy, ready = set(), set(), {}, list(units)
+        wr_files, busy, ready, back, st_ = set(), {}, list(units), [], []
+        open_ = lambda: sum(1 for sq in seqs if sq)
 
-        def done(u, res):
+        def land(us):
+            """Units just written: every open plan settled on the new texts; a clash leaves the round (its head stays, replanned). T22.c69: a
+            landed unit leaves the stack's open units (was: a later half's landing checked it again, its spans in the old texts' offsets)."""
+            nonlocal st_
+            acc, sp = t_acc(), t_merge(us)
+            for u in us:
+                t_acc_add(acc, u)
+                wr_files.update(u["files"])
+            written.update(wr_files)
+            mine = {id(u) for u in us}
+            for u in back:
+                t_rebase(u, sp)
+            st_ = [u for u in st_ if id(u) not in mine and not u.get("wait")]
+            for u in settle([u for u in ready if id(u) not in mine] + st_, acc, sp):
+                if any(u is x for x in ready):
+                    ready.remove(u)
+                else:                                                 # T22.c69: the safety net (was: SystemExit)
+                    t_waits(u, t_clash(acc, u, landed=True))
+                    st_ = [x for x in st_ if x is not u]
+            S["landed"] += len(us)
+
+        def done(u, res, texts=None):
             nonlocal rc
             v, objs, err, dt = res
             S["judged"] += 1
@@ -13223,19 +13554,21 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
             g, plans, keys = u["g"], u["plans"], u["keys"]
             ed = [i for i, P in enumerate(plans) if P["files"]]
             if v in ("IDENTICAL", "IDENTICAL-LINKED"):
-                if write:
-                    for rel, t in _t_texts(u["text"]).items():
-                        (REPO / rel).write_text(t, errors="surrogateescape")
-                    written.update(u["files"])
-                    wr_files.update(u["files"])
-                    wr_objs.update(u["objs"])
-                else:
+                if not write:
                     gbase[g].update(u["text"])
+                elif texts is not None:                               # a stack's texts are written by its judge and landed there
+                    for rel, t in texts.items():
+                        (REPO / rel).write_text(t, errors="surrogateescape")
+                    land([u])
                 for P in plans:
                     final(P, v, objs, err) if P["files"] else no_judge(P)
                 seqs[g].popleft()
+                S["units"] += 1
+                progress("units", S["units"], S["units"] + open_())
                 return
             seqs[g].popleft()
+            if write and (len(ed) > 1 or v == "DIFFERS"):             # comes back: a unit clashing with it is held for it (t_stack)
+                back.append(u)
             if len(ed) > 1:                                           # bisect: the halves replanned (A next round, B after A)
                 a_, b_ = t_split(keys, [bool(P["files"]) for P in plans])
                 seqs[g].extendleft([("plan", b_), ("plan", a_)])
@@ -13262,14 +13595,11 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
                         ready.remove(u)
                         S["refused"] += 1
                         done(u, ("DIFFERS", 0, f"member retype refused {T_MEMBER_REFUSED[rf]}", 0.0))
-                    elif write and (u["files"] & wr_files or u["objs"] & wr_objs):
-                        ready.remove(u)                               # stale: its tree changed under it; the head stays, replanned
-                        S["stale"] += 1
                     elif not write and len(u["objs"]) > T_HDR_RECS_CAP:
                         ready.remove(u)                               # dry run: UNJUDGED, nothing compiled (t_judge)
                         done(u, _t_judge_job((u["text"], u["tag"], write)))
-                st_ = t_stack(ready) if write and not busy else []
-                if len(st_) >= 2:                                     # T22.c14: batch-and-bisect (was: each alone, ~150 s each)
+                st_ = t_stack(ready, blocked=back) if write and not busy else []
+                if st_:                                               # T22.c14: batch-and-bisect (was: each alone, ~150 s each)
                     for u in st_:
                         ready.remove(u)
                     if JUDGE_STUB is None:
@@ -13285,10 +13615,16 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
                             st_.remove(u)
                     S["stack"] += 1
                     S["solo"] += len(st_)
-                    for u, res_ in (t_stack_judge(st_, _t_judge_job, write, S) if st_ else []):
+                    for u, res_ in (t_stack_judge(st_, _t_judge_job, write, S, land) if st_ else []):
                         done(u, res_)
+                    st_ = []
                     continue
-                picks = t_pick(ready, list(busy.values()), max(jobs, 1))
+                held = [u for u in ready if write and len(u["objs"]) > T_HDR_RECS_CAP]
+                if len(held) == len(ready) and not busy:              # T22.c67: each waits for a unit that comes back next round
+                    carry.update((u["g"], u) for u in held)
+                    S["held"] += len(held)
+                    break
+                picks = t_pick([u for u in ready if u not in held], [b[0] for b in busy.values()], max(jobs, 1))
                 for u in picks:
                     ready.remove(u)
                     if write and JUDGE_STUB is None:
@@ -13301,26 +13637,30 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
                             rc = 2
                             seqs[u["g"]].popleft()
                             continue
-                    if ex is None or len(u["objs"]) > T_HDR_RECS_CAP:
-                        S["solo"] += len(u["objs"]) > T_HDR_RECS_CAP
-                        res_ = _t_judge_job((_t_texts(u["text"]), u["tag"], write))   # alone (t_pick): scratch_cmp vs HEAD
-                        if len(u["objs"]) > T_HDR_RECS_CAP:
-                            S["solo s"] += res_[3]                            # T22.c2: the scratch_cmp units' seconds
-                            print(f"group: solo unit {u['keys'][0]}: {len(u['objs'])} objects, {res_[0]}, {res_[3]:.0f} s")
-                        done(u, res_)
+                    texts = t_compose_fit([u])[1] if write else u["text"]
+                    if u.get("wait"):
+                        continue
+                    # an over-cap unit never gets here (t_stack; dry: UNJUDGED above)
+                    if ex is None:
+                        done(u, _t_judge_job((texts, u["tag"], write)), texts)
                     else:
-                        busy[ex.submit(_t_judge_job, (_t_texts(u["text"]), u["tag"], write))] = u
+                        busy[ex.submit(_t_judge_job, (texts, u["tag"], write))] = u, texts
                 if busy:
                     fin, _ = wait(list(busy), return_when=FIRST_COMPLETED)
                     for f in fin:
-                        done(busy.pop(f), f.result())
+                        u, texts = busy.pop(f)
+                        done(u, f.result(), texts)
                 elif ready and not picks:
                     raise SystemExit("type_groups: no unit can start (t_pick)")
         finally:
             if ex is not None:
                 ex.shutdown()
         S["judge wall"] += time.time() - t0
-        if write and wr_files:
+        if write:
+            print(f"group: round {rnd}: {len(heads)} plan job(s), {held0} held plan(s) used; landed {S['landed'] - landed0}, held {len(carry)}, "
+                  f"to replan {S['stale'] - stale0} (reads or overlaps what landed), heads left {open_()}", flush=True)
+            progress("rounds", rnd, rnd + (1 if open_() else 0))
+        if wr_files:
             t0 = time.time()
             t_refresh(wr_files, jobs)                                 # T22.c2: only the round's files re-walked (was: a full re-walk)
             S["warm"] += time.time() - t0
@@ -13328,7 +13668,10 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
     typed = S["v IDENTICAL"] + S["v IDENTICAL-LINKED"]
     occ = lambda b, w: f"{b / (w * max(jobs, 1)):.0%}" if w else "-"
     print(f"group: {S['keys']} keys in {len(groups)} group(s), {rnd} round(s); typed {typed}; units judged {S['judged']} "
-          f"(bisects {S['bisect']}, stale {S['stale']}, member-refused {S['refused']}, solo {S['solo']} {S['solo s']:.0f} s, stacks {S['stack']} calls {S['stack calls']} bisects {S['stack bisect']} {S['stack s']:.0f} s, serial {S['serial']} {S['serial s']:.0f} s); plans {S['plans']}")
+          f"(bisects {S['bisect']}, stale {S['stale']}, member-refused {S['refused']}, held {S['held']}, whole-tree {S['solo']}, stacks {S['stack']} calls {S['stack calls']} bisects {S['stack bisect']} {S['stack s']:.0f} s, serial {S['serial']} {S['serial s']:.0f} s); plans {S['plans']} in {S['plan jobs']} job(s)")
+    if write:
+        print(f"group: landed {S['landed']} unit(s), {wall / max(S['landed'], 1):.0f} s/unit; replanned after a landing: "
+              + (", ".join(f"{n} {k}" for k, n in sorted(why_.items())) or "none"))
     print(f"group: wall {wall:.0f} s = {wall / max(S['keys'], 1):.2f} s/key, {wall / typed if typed else 0:.1f} s/typed key; "
           f"plan wall {S['plan wall']:.0f} s (warm {S['warm']:.0f} s) busy {S['plan busy']:.0f} s occupancy {occ(S['plan busy'], S['plan wall'] - S['warm'])}; "
           f"judge wall {S['judge wall']:.0f} s busy {S['judge busy']:.0f} s occupancy {occ(S['judge busy'], S['judge wall'])}; -j {jobs}")
@@ -13716,10 +14059,6 @@ def type_selftest(ok):
         hw = [(0, ["a", "b"]), (1, ["c"]), (2, ["d"])]
         ok("T plan lanes: a head with a key observed wider than the cap (or a name unit, inf) is wide, the rest narrow, both in order",
            t_lanes(hw, {"b": 301, "c": 300, "d": float("inf")}) == ([hw[0], hw[2]], [hw[1]]) and t_lanes(hw, {}) == ([], hw))
-        import zlib
-        zs = "x \udc82\udca0 y\n"                                    # a surrogateescape'd Shift-JIS byte pair survives
-        ok("T unit texts: a compressed text (an over-cap unit at --write) opens to the same text; a plain one passes",
-           _t_texts({"a.c": zlib.compress(zs.encode("utf-8", "surrogateescape"), 1), "b.c": "t"}) == {"a.c": zs, "b.c": "t"})
         E = dict(wide=5000, narrow=1000)
         C = lambda w=0, n=0: collections.Counter(wide=w, narrow=n)
         ok("T plan admission: wide lane first, at most j, a job only under the PSS cap unless nothing is in flight",
@@ -13727,11 +14066,12 @@ def type_selftest(ok):
            and t_plan_next(2, 0, C(w=1), 4, 16000, E, 20000) is None and t_plan_next(0, 3, C(n=4), 4, 0, E, 20000) is None
            and t_plan_next(1, 3, C(n=2), 4, 16000, E, 20000) == "narrow" and t_plan_next(1, 3, C(n=2), 4, 19500, E, 20000) is None
            and t_plan_next(1, 0, C(), 4, 25000, E, 20000) == "wide")
-        # T22.c15: wide jobs concurrent, admitted by MemAvailable - reserved growth - the job's estimate >= margin (3000)
+        # T22.c15: wide jobs concurrent, admitted by MemAvailable - reserved growth - the job's estimate >= margin (6000; T22.c67, was 3000)
         ok("T plan admission: a second and third wide job start while memory allows; MemAvailable and reserved growth refuse one",
            t_plan_next(3, 0, C(w=1), 16, 3000, E, 20000, avail=20000, reserve=4000) == "wide"
            and t_plan_next(3, 0, C(w=2), 16, 8000, E, 20000, avail=20000, reserve=8000) == "wide"
            and t_plan_next(3, 0, C(w=2), 16, 8000, E, 20000, avail=20000, reserve=12500) is None
+           and t_plan_next(3, 0, C(w=2), 16, 8000, E, 20000, avail=20000, reserve=10000) is None
            and t_plan_next(3, 0, C(w=2), 16, 8000, E, 20000, avail=7900, reserve=0) is None
            and t_plan_next(3, 0, C(), 16, 0, E, 20000, avail=100, reserve=0) == "wide"
            and t_plan_next(3, 0, C(w=1), 16, 3000, E, 20000, avail=None) == "wide")
@@ -13773,12 +14113,15 @@ def type_selftest(ok):
         _T_WIDTH.clear()
         _T_KEY_TYPE.update({gk[0]: "TTyp_A", gk[2]: "TTyp_A"})
         Sx = collections.Counter()
-        px = t_plan_phase([([gk[0]], {}, None, gk), ([gk[2]], {}, None, gk)], 2, multiprocessing.get_context("fork"), Sx)
+        px = t_plan_phase([([gk[0]], {}, None, gk), ([gk[2]], {}, None, gk)], 2, multiprocessing.get_context("fork"), Sx, True)
         _T_KEY_TYPE.clear()
         ix = [_t_plan_job(x) for x in [([gk[0]], {}, "TTyp_A", gk), ([gk[2]], {}, "TTyp_A", gk)]]
         ok("T plan phase: a fork per job = the inline plans; a key's own --type in force; widths and the narrow lane counted",
            [p[1] for p in px] == [p[1] for p in ix] and bool(px[0][1]) and Sx["lane narrow"] == 2 and Sx["lane wide"] == 0
            and _T_WIDTH.get(gk[0], 0) >= 1 and Sx["pss peak"] > 0, str([sorted(p[1]) for p in px]) + str(dict(Sx)))
+        pw = t_plan_phase([([gk[0]], {}, "TTyp_A", gk), ([gk[2]], {}, "TTyp_A", gk)], 2, multiprocessing.get_context("fork"), Sx)
+        ok("T T22.c67: at --write a plan job sends edit spans that compose to the plan's texts, and the names it writes",
+           [t_compose([dict(spans=p[1])]) for p in pw] == [p[1] for p in ix] and "ft_p" in pw[0][3][0], str([p[3] for p in pw]))
         _T_WIDTH.clear()
         # T22.c2: a SHARED_FN param retype carries its instances' declarations (the includer's binary) inside the unit
         SF = {"shared/sf.h": "void SHARED_FN(void* a0, s32 a1)\n{\n    ((TTyp_A *)a0)->unk4 = a1;\n}\n",
@@ -14195,21 +14538,153 @@ def type_selftest(ok):
             globals()["recs_for"], globals()["judge_files"], globals()["t_worktrees"], JUDGE_STUB = kp3
         ok("T T22.c61: t_second's parallel probes never compose at the same time, the kept set as serial",
            live[1] == 1 and live[2] > 6 and sec3["kept"] == [es3[3]], f"{live} {str(sec3)[:200]}")
-        # T22.c14: batch-and-bisect of whole-tree units (a stub judge: DIFFERS when the stacked texts hold `bad`)
-        mk = lambda n, f, t: dict(keys=[f"k{n}"], tag=f"u{n}", text={f: t}, files={f}, objs=set(range(T_HDR_RECS_CAP + 1)))
-        UA, UB, UC, UD = mk("a", "a.h", "ok"), mk("b", "b.h", "ok"), mk("c", "c.h", "bad"), mk("d", "d.h", "ok")
-        UE, US = mk("e", "a.h", "ok"), dict(mk("s", "s.h", "ok"), objs={1})
+        # T22.c14 / T22.c67: batch-and-bisect of whole-tree units by edit spans (a stub judge: DIFFERS when a composed text holds `bad`,
+        # else written, as scratch_cmp's candidate stays on disk). Every caller file holds every prototype, two on one line.
+        PROT = "extern void f1(s32 a0, s32 a1); extern s32 f2(s32, s32, s32);\nextern void f3(s32 a0);\nvoid u_%d(void) { f1(0, 1); }\n"
+        cfs = {f"c67_{i}.c": PROT % i for i in range(3)}
+        crel = {k: (dirp / k).relative_to(REPO).as_posix() for k in cfs}
+        def reset_():
+            for k, t in cfs.items():
+                (dirp / k).write_text(t)
+        def mk(n, edits, w=(), r=(), files=None, objs=None):
+            sp = {}
+            for k in files or cfs:
+                t = cfs[k]
+                for o, x in edits:
+                    assert t.count(o) == 1, o
+                    t = t.replace(o, x)
+                sp[crel[k]] = t_diff(cfs[k], t)
+            return dict(g=0, keys=[f"k{n}"], tag=f"u{n}", spans=sp, files=set(sp), w=set(w), r=set(r), objs=set(range(T_HDR_RECS_CAP + 1)) if objs is None else objs,
+                        plans=[dict(files=dict.fromkeys(sp, ""))])
+        P1, P1b, P2, P3 = ("f1(s32 a0", "f1(TT_longer *a0"), ("s32 a1)", "TB *a1)"), ("(s32, s32, s32)", "(s32, bad *, s32)"), ("f3(s32 a0", "f3(TD *a0")
         sj, SS = [], collections.Counter()
         def stub_judge(a):
-            sj.append(sorted(a[0]))
-            return ("DIFFERS" if any("bad" in t for t in a[0].values()) else "IDENTICAL", 9, "", 1.0)
-        out_ = t_stack_judge([UA, UB, UC, UD], stub_judge, True, SS)
-        ok("T T22.c14: batch-and-bisect: a planted bad unit in a stack of 4 is isolated, the 3 good accepted; 5 judges, 2 bisects",
-           [(u["tag"], r[0]) for u, r in out_] == [("ua", "IDENTICAL"), ("ub", "IDENTICAL"), ("uc", "DIFFERS"), ("ud", "IDENTICAL")]
-           and sj == [["a.h", "b.h", "c.h", "d.h"], ["a.h", "b.h"], ["c.h", "d.h"], ["c.h"], ["d.h"]]
-           and SS["stack calls"] == 5 and SS["stack bisect"] == 2, str(sj) + str(out_))
-        ok("T T22.c14: t_stack stacks whole-tree units with disjoint files only (a shared file waits; a local unit is not stacked)",
-           [u["tag"] for u in t_stack([UA, UE, US, UB])] == ["ua", "ub"], str([u["tag"] for u in t_stack([UA, UE, US, UB])]))
+            sj.append(len(a[0]))
+            if any("bad" in t for t in a[0].values()):
+                return "DIFFERS", 9, "", 1.0
+            for rel, t in a[0].items():
+                (REPO / rel).write_text(t)
+            return "IDENTICAL", 9, "", 1.0
+        def run_(us, live=()):
+            sj.clear(); SS.clear(); reset_()
+            def land(xs):
+                m = t_merge(xs)
+                for u in list(us) + list(live):
+                    if all(u is not x for x in xs):
+                        t_rebase(u, m)
+            return t_stack_judge(us, stub_judge, True, SS, land)
+        kp4, JUDGE_STUB = JUDGE_STUB, (lambda files, tag: ("IDENTICAL", ""))     # t_rebase: no recipes here
+        UA, UB, UC, UD = mk("a", [P1]), mk("b", [P1b]), mk("c", [P2]), mk("d", [P3])
+        us_ = t_stack([UA, UB, UC, UD])
+        out_ = run_(us_)
+        t0_ = (dirp / "c67_1.c").read_text()
+        ok("T T22.c67: a planted bad unit in a stack whose units share every file is isolated: it alone DIFFERS, the 3 good land in one text "
+           "per file; 5 judges, 2 bisects",
+           [u["tag"] for u in us_] == ["ua", "ub", "uc", "ud"]
+           and [(u["tag"], r[0]) for u, r in out_] == [("ua", "IDENTICAL"), ("ub", "IDENTICAL"), ("uc", "DIFFERS"), ("ud", "IDENTICAL")]
+           and SS["stack calls"] == 5 and SS["stack bisect"] == 2
+           and t0_ == cfs["c67_1.c"].replace(*P1).replace(*P1b).replace(*P3), str(sj) + str(out_) + t0_)
+        one, fresh = cfs["c67_1.c"], lambda: [mk("a", [P1]), mk("b", [P1b]), mk("d", [P3])]
+        out_ = run_(t_stack(fresh()))
+        both = (dirp / "c67_1.c").read_text()
+        reset_()
+        for i in range(3):                                              # one by one: each lands, the rest move onto its text
+            a_ = fresh()
+            if i == 0:
+                seq = a_
+            t_ = t_compose([seq[i]])
+            [(REPO / r).write_text(x) for r, x in t_.items()]
+            [t_rebase(u, t_merge([seq[i]])) for u in seq[i + 1:]]
+        ok("T T22.c67: one judge for a clean stack of 3; its text is the one-by-one text", len(sj) == 1 and both == (dirp / "c67_1.c").read_text() != one, both)
+        X = mk("x", [("s32 a0, s32 a1", "TX *a0")])
+        ok("T T22.c67: overlapping spans never stack (the later waits); touching ones and two insertions at one point neither",
+           t_stack([UA, X]) == [UA] and t_stack([X, UA]) == [X]
+           and t_stack([mk("i", [("f3(s32", "f3(const s32")]), mk("j", [("f3(s32", "f3(volatile s32")])])[1:] == []
+           and t_stack([mk("i", [("f3(s32", "f3(const s32")]), mk("j", [("f3(s32", "f3(u32")])])[1:] == [], "")
+        S1, S2 = mk("s", [P1, P3]), mk("t", [P1b, P3])
+        st2 = t_stack([S1, S2])
+        out_ = run_(st2)
+        ok("T T22.c67: the same span with the same replacement counts once; a unit with no other edit waits",
+           [u["tag"] for u in st2] == ["us", "ut"] and (dirp / "c67_0.c").read_text() == cfs["c67_0.c"].replace(*P1).replace(*P1b).replace(*P3)
+           and [u["tag"] for u in t_stack([mk("s", [P1, P3]), mk("d", [P3])])] == ["us"], (dirp / "c67_0.c").read_text())
+        R, W = mk("r", [P1], w={"f1"}, r={"f3"}), mk("w", [P3], w={"f3"})
+        W2 = mk("v", [P1b], w={"f9"})
+        a1 = t_acc(); t_acc_add(a1, W)
+        a2 = t_acc(); t_acc_add(a2, R)
+        ok("T T22.c67: a unit whose plan read a name another writes never shares its stack, whichever is first, nor passes a waiting one; once "
+           "landed only the reader is replanned",
+           t_stack([W, R]) == [W] and t_stack([R, W]) == [R] and t_stack([W, R, mk("z", [P1b], w={"f8"}, r={"f1"})]) == [W]
+           and t_stack([W, R, W2]) == [W, W2] and t_stack([R], blocked=[W]) == []
+           and bool(t_clash(a1, R, landed=True)) and t_clash(a2, W, landed=True) is None, "")
+        ok("T T22.c14: a local unit is not stacked", [u["tag"] for u in t_stack([UA, mk("l", [P3], objs={1})])] == ["ua"])
+        u4 = mk("m", [("extern void f3(s32 a0);", "extern void\nf3(s32 a0);")])
+        w4, _ = t_unit_names([dict(tu="", fn=None, base=None, files={}, pending=[], kept=0, type=None)], u4["spans"], set())
+        _, r4 = t_unit_names([dict(tu=crel["c67_0.c"], fn="u_0", base="x", files={}, pending=["index P 3"], kept=1, type="TT")], {}, set())
+        cfs["c67_0.c"] = "// a0; if (x) kept\n" + cfs["c67_0.c"].replace("extern void f3", "// y; s1 lui\nextern void f3")
+        (dirp / "c67_0.c").write_text(cfs["c67_0.c"])
+        w5, _ = t_unit_names([], mk("n", [P1, P3], files=["c67_0.c"])["spans"], set())
+        ok("T T22.c67: names: a `;` in a comment above a prototype does not cut its statement", {x for x in w5 if isinstance(x, str)} == {"f1", "f3"}, str(w5))
+        ok("T T22.c67: names: a prototype's edit writes its function; moved lines clash with a row that cites them",
+           "f3" in w4 and ("L", crel["c67_0.c"]) in w4 & r4, f"{w4} {r4}")
+        T_READS.clear()
+        t_note_reads("{ int q; p = g2(x, a0); if (z) y(a0->unk4); }", "a0", 0, 45)
+        ok("T T22.c67: the names a cast's choice read: callee and members beside the base", {"g2", "x", "p", "y", "unk4"} <= T_READS and "q" not in T_READS, str(T_READS))
+        out_ = run_([UA := mk("a", [P1]), mk("x", [("s32 a0, s32 a1", "TT *a0")]), mk("d", [P3])])
+        ok("T T22.c69: units that clash when a stack is composed never end the run: the later one gets no verdict, the rest land",
+           [(u["tag"], r[0]) for u, r in out_] == [("ua", "IDENTICAL"), ("ud", "IDENTICAL")]
+           and (dirp / "c67_1.c").read_text() == cfs["c67_1.c"].replace(*P1).replace(*P3), str(out_))
+        import functools, io
+        # T22.c69: type_groups itself (its `land`, its open units): planted plans, a stub judge (COMPILE-ERROR on `bad`), every unit whole-tree
+        g69, G_ = dirp / "c69.c", globals()
+        rel69, kpg = g69.relative_to(REPO).as_posix(), {k: G_[k] for k in ("_t_plan_job", "_t_judge_job", "T_HDR_RECS_CAP", "t_stack", "t_flow_types")}
+        PR69 = "".join(f"extern void g{i}(s32 a{i});\n" for i in range(1, 7))
+        E69 = dict(A=[("s32 a1", "U" * 25 + " *a1"), ("s32 a3", "TT *a3")], B=[("s32 a2", "TB *a2")], P=[("s32 a5", "TP *a5")], X=[("s32 a4", "bad *a4")],
+                   O=[(r"g1\(.*\)", "g1(OO *a1)")], R=[("s32 a6", "TR *a6")])
+        def plan69(a):
+            k = a[0][0]
+            t = g69.read_text()
+            for o, n in E69[k]:
+                t = re.sub(o, n, t)
+            P = dict(in_key=k, key=k, tu=rel69, fn=None, base=None, kind="param", type="TT", decl="s32", edits=[], inserted=[], log=[], pending=[], blocked=False,
+                     kept=0, casts_removed=0, forms={}, files={rel69: t})
+            return [P], {rel69: t}, 0.0, {"g1"} if k == "R" else set()
+        def judge69(a):
+            if any("bad" in t for t in a[0].values()):
+                return "COMPILE-ERROR", 9, "", 1.0
+            for r_, t in a[0].items():
+                (REPO / r_).write_text(t)
+            return "IDENTICAL", 9, "", 1.0
+        def run69(order, first=None):
+            g69.write_text(PR69)
+            LEDGER.unlink(missing_ok=True)
+            n_, buf = [0], io.StringIO()
+            def st69(ready, cap=0, blocked=()):
+                n_[0] += 1
+                return list(ready) if first and n_[0] == 1 else kpg["t_stack"](ready, -1, blocked)
+            G_.update(_t_plan_job=plan69, _t_judge_job=judge69, T_HDR_RECS_CAP=-1, t_stack=st69, t_flow_types=lambda *a: None)
+            try:
+                with contextlib.redirect_stdout(buf):
+                    type_groups([[k] for k in order], write=True, label="tst", jobs=1)
+            except SystemExit as e:
+                return f"ended: {e}", {}, "", buf.getvalue()
+            finally:
+                G_.update(kpg)
+            return "", {r_["source"]: (r_["verdict"], r_["files"]) for r_ in load_ledger()}, g69.read_text(), buf.getvalue()
+        want = lambda ks: functools.reduce(lambda t, e: re.sub(*e, t), [e for k in ks for e in E69[k]], PR69)
+        e_, v_, t_, o_ = run69("APXB")
+        ok("T T22.c69: a unit landed by a stack's first half is not checked again when a later half lands (its spans are in the old texts' "
+           "offsets): nobody waits, X alone fails, one round, every row names its file",
+           not e_ and {k: x[0] for k, x in v_.items()} == dict(A="IDENTICAL", P="IDENTICAL", X="COMPILE-ERROR", B="IDENTICAL")
+           and all(x[1] == [rel69] for x in v_.values()) and t_ == want("APB") and "waits" not in o_ and "round 2" not in o_, f"{e_} {v_} {t_} {o_[-900:]}")
+        e_, v_, t_, o_ = run69("AOXRP", first=True)
+        ok("T T22.c69: a clash t_stack let through (O's span overlaps A's, R read what A writes) never ends the run: the later unit waits, "
+           "one log line each, and lands from a new plan",
+           not e_ and {k: x[0] for k, x in v_.items()} == dict(A="IDENTICAL", O="IDENTICAL", X="COMPILE-ERROR", R="IDENTICAL", P="IDENTICAL")
+           and t_ == want("AORP") and o_.count("waits a round") == 2, f"{e_} {v_} {t_} {o_[-900:]}")
+        g69.unlink()
+        for k in cfs:
+            (dirp / k).unlink()
+        JUDGE_STUB = kp4
         ok("T T22.c11 (4): a tag-form union view (`struct TTyp_LATE *l`, defined after) is a view of its canonical struct",
            t_union_views("TTyp_U", "unkC") == {"l": "TTyp_LATE"}, str(t_union_views("TTyp_U", "unkC")))
         import type_batch as tb
