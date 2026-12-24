@@ -1183,3 +1183,4 @@ C0730 | Landing a stopped rung-T --write: changed files must equal the label's l
 C0731 | Private-tree engine comparison: empty submodules make two failing legs compare equal | restruct,proof,private-tree,submodule,control,t22 | 2026-12-23 | 3.45/T22 | P3.45 T22.c67
 C0732 | Batch-and-bisect stacks: put failing units in the proof sample, test the real landing step | restruct,rung-T,stack,bisect,proof,selftest,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c67-c69
 C0733 | Comparing engine runs of unequal reach: count dropped rows, check edits are contained, name each callee | restruct,rung-T,compare,proof,control,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c70
+C0734 | Per-overlay names (GDX): type all copies by script, one fleet judge; memcpy alignment; unused DECL-EMPTY rows | typing,rung-T,gdx,per-overlay,script,memcpy,alignment,lying,kept,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c68
