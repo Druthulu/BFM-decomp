@@ -5,7 +5,7 @@ Approved: <date>   Planner: <model/effort>   Plan-hash: <sha>
 <!-- The three header lines above are written by tools/plan_edit.py approve and frozen there.
      plan_edit.py is the only writer of this file at all: statuses, Changes lines,
      add-task, reopen. Everything above `## Tasks` is immutable after approval; a structural
-     change goes through REPLAN.md → Claude drafts the plan again; its approval writes a new
+     change goes through REPLAN.md → `pa-planner` drafts the plan again; its approval writes a new
      approved plan and archives this one as PHASE_PLAN.v<k>.md. -->
 
 ## Context

@@ -1,8 +1,8 @@
 {
   "files": {
     ".claude/agents/auditor.md": {
-      "base": "3.37.9",
-      "sha": "bcb0a26c5d1a039831ac6b602e592b1371c95fb7e70eed8bbcd1bc5ee99096a9",
+      "base": "3.37.10",
+      "sha": "d1d8638eb639b448571e5ab8984e44759cdd2c54bc1366395cd7279879c2fb9f",
       "user": null
     },
     ".claude/agents/memory-curator.md": {
@@ -11,23 +11,23 @@
       "user": null
     },
     ".claude/agents/pa-claude.md": {
-      "base": "3.37.31",
-      "sha": "d687ae51a33b634ac0a4a2f12b6816e85dd41185fa93f13d4d7c17d34904df6b",
+      "base": "3.37.32",
+      "sha": "534d8fed95a01674f7e3e03054136146e36ac7be29e5c6bd3e5d1e35f9d519e3",
       "user": null
     },
     ".claude/agents/pa-coder.md": {
-      "base": "3.37.15",
-      "sha": "9147672cf2f8abe7db6f6138b52d4adb0c4b800682721208362e69a166b7bf9d",
+      "base": "3.37.16",
+      "sha": "1a7c44de6f6fb99b0d27715e92f9c748ad5e500d2646713f6ad61c0f7787b64b",
       "user": null
     },
     ".claude/agents/pa-expert.md": {
-      "base": "3.37.18",
-      "sha": "dc817a1e11cf1ae7c68b8dc0cac15be74404f71593afb98f5ed1cbda4a7094b4",
+      "base": "3.37.19",
+      "sha": "3c4b0e94157b74d93c4638bbece92718cc78d3c52350f37d71db0d0d77093427",
       "user": null
     },
     ".claude/agents/pa-planner.md": {
-      "base": "3.37.9",
-      "sha": "798a3819ce83c965b32a71df7f56c22dea41aff5ae92c042acbc4022b13c8e52",
+      "base": "3.37.10",
+      "sha": "05a3dea08a5cc6c73967f1d10f588ba47119a58ab210712e5b2e2cdb1d2fe475",
       "user": null
     },
     ".claude/agents/pa-thinker.md": {
@@ -72,12 +72,12 @@
     },
     ".claude/skills/project-architect/SKILL.md": {
       "base": null,
-      "sha": "cca48b6852825f47d6f92dea668dad40c48d07d0e37d54478b553ffeeccae85a",
+      "sha": "10f96266d4f9282bd543521f3cad14e16535f7c2ba6d9232aa0d86cf81adc275",
       "user": null
     },
     "docs/project-architect.md": {
       "base": null,
-      "sha": "0cc73cacb3b7a7fb48d017e8cacfb4e0f96c1e97e1eb38771d4012a3101798e9",
+      "sha": "036c3427df06c2467430c2cb14698bccc786bafa76f7dbf524a5a567737221eb",
       "user": null
     },
     "templates/CLAUDE.template.md": {
@@ -137,7 +137,7 @@
     },
     "templates/PHASE_PLAN.template.md": {
       "base": null,
-      "sha": "eb1aaa3fea052d3eec4ff47d62ded9c709cfd35f481eec7b4b125785b87a0006",
+      "sha": "17389809784d3199445170cd5fa48b7c496bf16652e1775997de3f0aa57085b9",
       "user": null
     },
     "templates/PROJECT_CONTEXT.skeleton.md": {
@@ -152,12 +152,17 @@
     },
     "templates/REPLAN.template.md": {
       "base": null,
-      "sha": "3cf7555e2303aa745ae6c1e3078e39b64eb1fbbff5ba77c37a84cbcfe2b2ff3b",
+      "sha": "bf71952a4832c51be3d8c7448ec002334524250518f907654e63e0ae86ba7c58",
       "user": null
     },
     "templates/REVIEW.template.md": {
       "base": null,
       "sha": "243c63931a37c9c433367cd5c3fc5fa543d69323ef505dcd2677d8dd0b2a4f93",
+      "user": null
+    },
+    "templates/RUN_CLEANUP.md": {
+      "base": null,
+      "sha": "44a70cb65841fde81f90d6ce63df1f44530fa05a1c3a9d2251484d5fee3a6bd6",
       "user": null
     },
     "templates/TASK_PROGRESS.template.md": {
@@ -192,7 +197,7 @@
     },
     "tools/_bench_grade.py": {
       "base": null,
-      "sha": "74f0716adaeec53285efbc297e07e5e4529e938105b1a241bf57e6794cf4e534",
+      "sha": "282378c3fe739b1a141f9fbca1157110af5458d53810102f8b62a5593b1960f3",
       "user": null
     },
     "tools/_credit.py": {
@@ -347,9 +352,9 @@
     }
   },
   "format": 1,
-  "git": "f5aa59d7",
-  "installed": "2026-12-23T02:49:34Z",
+  "git": "8a4f7ae1",
+  "installed": "2026-12-24T02:46:48Z",
   "package": null,
-  "phase": "3.37.1",
-  "upstream_version": "3.37.1"
+  "phase": "3.37.2",
+  "upstream_version": "3.37.2"
 }
