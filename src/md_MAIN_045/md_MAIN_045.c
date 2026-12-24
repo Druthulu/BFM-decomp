@@ -70,13 +70,13 @@ extern void guess_FreeObjectAndSubObject_20(void);
 extern s32 D_800CE048;
 extern s16 D_800CE050;
 
-void func_800CCD2C(Unkstruct_80126B58 *s1) {
+void func_800CCD2C(Ent_80164930_80164930 *s1) {
     Unkstruct_80126B58 *s2;
     Unkstruct_8001C9D0 *s0;
 
-    s2 = (Unkstruct_80126B58 *)(*(s32 *)((u8 *)s1 + 0x4C));
+    s2 = (Unkstruct_80126B58 *)s1->unk4C.val;
     s0 = ((s32 (*)())func_8014659C)();
-    s1->unk20.m = s0;
+    s1->unk20.p = s0;
     if (s0 != 0) {
         func_8001C810(s0, &D_800CE048);
         s0->head.unk4.u |= 0x50020000;
@@ -342,13 +342,13 @@ extern void guess_FreeObjectAndSubObject_24(void);
 extern u8 D_800CD66C;
 extern s16 D_800CE050;
 
-void func_800CD390(Unkstruct_80126B58 *param_1) {
+void func_800CD390(Ent_80164930_80164930 *param_1) {
     Unkstruct_800B5BD8 *s0;
     Unkstruct_80126B58 *s2;
     u16 temp;
-    s2 = (Unkstruct_80126B58 *)(*(s32 *)((u8 *)param_1 + 0x4C));
+    s2 = (Unkstruct_80126B58 *)param_1->unk4C.val;
     s0 = ((s32 (*)(void))func_80146578)();
-    param_1->unk20.val = (s32)s0;
+    param_1->unk20.s = s0;
     if (s0 != 0) {
         ((s32 (*)(void *, void *, s32, s32))func_8001CC3C)(s0, ((u8 *)&D_800CD66C), 0x220, 0x168);
         s0->head.unk24.b.unk27.u = 0x24;
@@ -387,9 +387,9 @@ extern s32 func_801632F0(Ent_80164930_80164930 *arg0);
 extern u16 D_800CD690[];
 extern u16 D_800CD692[];
 
-void func_800CD4BC(Unkstruct_80126B58 *arg0) {
+void func_800CD4BC(Ent_80164930_80164930 *arg0) {
     s32 sp18[8];
-    Unkstruct_80126B58 *temp_s2 = (Unkstruct_80126B58 *)(*(s32 *)((u8 *)arg0 + 0x4C));
+    Unkstruct_80126B58 *temp_s2 = (Unkstruct_80126B58 *)arg0->unk4C.val;
     RenderHead *temp_s1 = arg0->unk20.h;
 
     if (guess_TickWaitTimer_2(arg0) != 0) {

@@ -1,6 +1,6 @@
 /* func_8016BFD0 — shared body (overlay slot 0x80128158, h_exact 97557651). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8016BFD0(Unkstruct_8011D030 *a0, struct packed_word *a1, struct packed_word *a2, Unkstruct_801343C4 *a3, Src_80016C28 *a4) {
+void func_8016BFD0(Unkstruct_8011D030 *a0, CVECTOR *a1, CVECTOR *a2, Unkstruct_801343C4 *a3, Src_80016C28 *a4) {
     extern void func_80017714(void *arg0);
     extern s32 D_80181D0C;
     extern s32 D_80181D14;

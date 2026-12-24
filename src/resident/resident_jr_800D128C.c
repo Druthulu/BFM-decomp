@@ -1561,7 +1561,7 @@ u32 *func_800D2650(u32 *param_1, u8 *param_2, short param_3, short param_4, int 
 #define addPrim_800D27DC(ot, p) (setaddr_800D27DC(p, getaddr_800D27DC(ot)), \
                                  setaddr_800D27DC(ot, p))
 
-u8 *func_800D27DC(u32 flags, u8 *out, u16 *src, s16 count, u16 add)
+u8 *func_800D27DC(u32 flags, POLY_FT4 *out, u16 *src, s16 count, u16 add)
 {
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -1580,24 +1580,24 @@ u8 *func_800D27DC(u32 flags, u8 *out, u16 *src, s16 count, u16 add)
     }
     for (i = 0; i < count; i++) {
         f2 = flags & 2;
-        *(u32 *)(out + 0x00) = 0x09000000;      /* setlen(out, 9) */
-        *(u32 *)(out + 0x04) = c;               /* r0,g0,b0,code = 0x2C */
+        out->tag = 0x09000000;      /* setlen(out, 9) */
+        *(u32 *)((u8 *)out + 0x04) = c;               /* r0,g0,b0,code = 0x2C */
         x = *src++ + o;
-        *(s16 *)(out + 0x18) = x;               /* x2 */
-        *(s16 *)(out + 0x08) = x;               /* x0 */
+        out->x2 = x;               /* x2 */
+        out->x0 = x;               /* x0 */
         y = *src++;
-        *(s16 *)(out + 0x12) = y;               /* y1 */
-        *(s16 *)(out + 0x0A) = y;               /* y0 */
+        out->y1 = y;               /* y1 */
+        out->y0 = y;               /* y0 */
         w = *src++;
         h = *src++;
         u = *src++;
-        *(u8 *)(out + 0x0C) = *(u8 *)(out + 0x1C) = u;      /* u0 = u2 */
+        out->u0 = out->u2 = u;      /* u0 = u2 */
         v = *src++;
-        *(u8 *)(out + 0x0D) = *(u8 *)(out + 0x15) = v;      /* v0 = v1 */
+        out->v0 = out->v1 = v;      /* v0 = v1 */
         if (f2 == 0) {
             th = 8;
-            *(u16 *)(out + 0x0E) = 0x4056;      /* clut  */
-            *(u16 *)(out + 0x16) = 0x15;        /* tpage */
+            out->clut = 0x4056;      /* clut  */
+            out->tpage = 0x15;        /* tpage */
             tw = 8;
             k = i & 7;
             if (k >= 4) {
@@ -1608,19 +1608,19 @@ u8 *func_800D27DC(u32 flags, u8 *out, u16 *src, s16 count, u16 add)
                 }
             }
         } else {
-            *(u16 *)(out + 0x0E) = *src++;      /* clut  */
-            *(u16 *)(out + 0x16) = *src++;      /* tpage */
+            out->clut = *src++;      /* clut  */
+            out->tpage = *src++;      /* tpage */
             tw = *src++;
             th = *src++;
         }
-        *(s16 *)(out + 0x10) = *(s16 *)(out + 0x20) = x + w;    /* x1 = x3 */
-        *(s16 *)(out + 0x1A) = *(s16 *)(out + 0x22) = y + h;    /* y2 = y3 */
-        *(u8 *)(out + 0x14) = *(u8 *)(out + 0x24) = u + tw;     /* u1 = u3 */
-        *(u8 *)(out + 0x1D) = *(u8 *)(out + 0x25) = v + th;     /* v2 = v3 */
+        out->x1 = out->x3 = x + w;    /* x1 = x3 */
+        out->y2 = out->y3 = y + h;    /* y2 = y3 */
+        out->u1 = out->u3 = u + tw;     /* u1 = u3 */
+        out->v2 = out->v3 = v + th;     /* v2 = v3 */
         addPrim_800D27DC(&OT_800D27DC[2], out);
-        out += 0x28;
+        out += 1;
     }
-    return out;
+    return (void *)out;
 }
 
 

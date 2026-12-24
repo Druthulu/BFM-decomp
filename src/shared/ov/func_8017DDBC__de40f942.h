@@ -5,13 +5,13 @@ extern void guess_CloseTextWindow(Unkstruct_801202A0 *arg0);
 extern void func_8017D9C8(s32 a0);
 extern void func_80171A1C(Unkstruct_80126B58 *a0);
 extern s16 D_80126B3C;
-void func_8017DDBC(s32 param_1)
+void func_8017DDBC(Unkstruct_80126B58 *param_1)
 {
-    if (guess_GetTextWindowResult(*(s32 *)(param_1 + 0x198)) != 0) {
-        guess_CloseTextWindow(*(s32 *)(param_1 + 0x198));
-        *(s32 *)(param_1 + 0x198) = 0;
-        *(s32 *)(param_1 + 0x200) = 0x60;
+    if (guess_GetTextWindowResult(param_1->unk198) != 0) {
+        guess_CloseTextWindow(param_1->unk198);
+        CAST_ALIAS(s32, (u8 *)param_1, 0x198) = 0;
+        CAST_ALIAS(s32, (u8 *)param_1, 0x200) = 0x60;
         func_8017D9C8((s32)D_80126B3C);
-        ((void (*)(s32))func_80171A1C)(param_1);
+        ((void (*)(void *))func_80171A1C)(param_1);
     }
 }

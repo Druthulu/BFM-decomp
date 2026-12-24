@@ -582,16 +582,16 @@ void func_801F0210(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
     extern s32 func_801F03C0(s32 ot, Unkstruct_8017C120 *s, s16 c);
     extern s32 func_8005A600(s32, s32, s32, s32, s32);
 
-    Unkstruct_8017DD28 *ot;
+    void *ot;
     Panel_801F1520 *s2;
     s16 n;
     s16 i;
 
-    ot = (Unkstruct_8017DD28 *)guess_g_MenuPacketPtr;
+    ot = guess_g_MenuPacketPtr;
     s2 = D_80115134;
 
     if (D_8011512C == 1 || D_8011512C == 2) {
-        ot = (Unkstruct_8017DD28 *)((s32)func_801F1520((Unkstruct_8017DD28 *)ot));
+        ot = (s32)func_801F1520((Unkstruct_8017DD28 *)ot);
     }
 
     switch (D_8011512C) {
@@ -616,24 +616,24 @@ void func_801F0210(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
     case 12:
         n = 1;
     CALL:
-        ot = (Unkstruct_8017DD28 *)(func_801F03C0(ot, (u8 *)(s2 + 5), 0));
+        ot = func_801F03C0(ot, (u8 *)(s2 + 5), 0);
         break;
     }
 
     for (i = 0; i < n; i++) {
-        ot = (Unkstruct_8017DD28 *)(func_801F03C0(ot, (u8 *)s2, i));
+        ot = func_801F03C0(ot, (u8 *)s2, i);
         s2 += 1;
     }
 
     func_8005A600(ot, 0, 0, 0x15, 0);
 
-    ot->tag.w = 0x02000000;
-    ot->tag.w = (LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) & 0xFFFFFF) | 0x02000000;
+    *(s32 *)ot = 0x02000000;
+    *(s32 *)ot = (LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) & 0xFFFFFF) | 0x02000000;
     LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) =
         (LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) & 0xFF000000) | ((u32)ot & 0xFFFFFF);
 
-    ot += 2;
-    aMenuPacketPtr[0] = (s32)ot;
+    ot += 0x28;
+    aMenuPacketPtr[0] = ot;
 }
 
 
@@ -673,7 +673,7 @@ void func_801F0210(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
 
 extern s32 guess_SjisToGlyphCodes(u8 *, u8 *);
 extern u32 *func_800D2650(s32, u8 *, s16, s16, s32, s32);
-extern u8 *func_800D27DC(s32, s32, void *, s16, s32);
+extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s16, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s16, s32);
 extern s32 func_801F06B0(s32, s16, s16, s16, s32 *);
 

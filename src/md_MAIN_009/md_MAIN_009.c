@@ -381,28 +381,28 @@ extern u32 D_800ABA24[];
 extern u16 D_800BAE22;
 
 void func_800CD92C(s32 x, s32 y, s32 c) {
-    u8 *p;
+    Sprt24 *p;
     u32 m24;
 
-    p = D_800A71D0;
+    p = (Sprt24 *)D_800A71D0;
     x -= 0xA0;
     y -= 0x78;
 
-    *(u8 *)(p + 0x3) = 5;
-    *(u32 *)(p + 0x4) = 0xE1000089;
-    *(u8 *)(p + 0xB) = 0x64;
-    *(u16 *)(p + 0x12) = 0x7840;
-    *(u8 *)(p + 0x8) = *(u8 *)(p + 0x9) = *(u8 *)(p + 0xA) = c;
-    *(s16 *)(p + 0xC) = x;
-    *(s16 *)(p + 0xE) = y;
-    *(u8 *)(p + 0x10) = 0;
-    *(u8 *)(p + 0x11) = 0;
-    *(s16 *)(p + 0x14) = 0x100;
-    *(s16 *)(p + 0x16) = 0x100;
+    p->unk0.b.len = 5;
+    CAST_ALIAS(u32, (u8 *)p, 0x4) = 0xE1000089;
+    p->code = 0x64;
+    CAST_ALIAS(u16, (u8 *)p, 0x12) = 0x7840;
+    p->r0 = p->g0 = p->b0 = c;
+    CAST_ALIAS(s16, (u8 *)p, 0xC) = x;
+    CAST_ALIAS(s16, (u8 *)p, 0xE) = y;
+    p->u0 = 0;
+    p->v0 = 0;
+    CAST_ALIAS(s16, (u8 *)p, 0x14) = 0x100;
+    CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     m24 = 0x00FFFFFF;
     {
         u32 v = (D_800ABA24[D_800BAE22 * 0x1000] & m24) & m24;
-        u32 t = *(u32 *)p;
+        u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         *(u32 *)p = t;
@@ -411,22 +411,22 @@ void func_800CD92C(s32 x, s32 y, s32 c) {
         s32 oi = D_800BAE22 * 0x1000;
         D_800ABA24[oi] = (D_800ABA24[oi] & 0xFF000000) | ((u32)p & m24);
     }
-    p += 0x18;
+    p += 1;
 
-    *(u8 *)(p + 0x3) = 5;
-    *(u32 *)(p + 0x4) = 0xE100008B;
-    *(u8 *)(p + 0xB) = 0x64;
-    *(u16 *)(p + 0x12) = 0x7840;
-    *(u8 *)(p + 0x8) = *(u8 *)(p + 0x9) = *(u8 *)(p + 0xA) = c;
-    *(s16 *)(p + 0xC) = x + 0x100;
-    *(s16 *)(p + 0xE) = y;
-    *(u8 *)(p + 0x10) = 0;
-    *(u8 *)(p + 0x11) = 0;
-    *(s16 *)(p + 0x14) = 0x100;
-    *(s16 *)(p + 0x16) = 0x100;
+    p->unk0.b.len = 5;
+    p->tpage = 0xE100008B;
+    p->code = 0x64;
+    p->clut = 0x7840;
+    p->r0 = p->g0 = p->b0 = c;
+    p->x0 = x + 0x100;
+    p->y0 = y;
+    p->u0 = 0;
+    p->v0 = 0;
+    p->w = 0x100;
+    p->h = 0x100;
     {
         u32 v = (D_800ABA24[D_800BAE22 * 0x1000] & m24) & m24;
-        u32 t = *(u32 *)p;
+        u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         *(u32 *)p = t;
@@ -435,22 +435,22 @@ void func_800CD92C(s32 x, s32 y, s32 c) {
         s32 oi = D_800BAE22 * 0x1000;
         D_800ABA24[oi] = (D_800ABA24[oi] & 0xFF000000) | ((u32)p & m24);
     }
-    p += 0x18;
+    p += 1;
 
-    *(u8 *)(p + 0x3) = 5;
-    *(u32 *)(p + 0x4) = 0xE100008D;
-    *(u8 *)(p + 0xB) = 0x64;
-    *(u16 *)(p + 0x12) = 0x7840;
-    *(u8 *)(p + 0x8) = *(u8 *)(p + 0x9) = *(u8 *)(p + 0xA) = c;
-    *(s16 *)(p + 0xC) = x + 0x200;
-    *(s16 *)(p + 0xE) = y;
-    *(u8 *)(p + 0x10) = 0;
-    *(u8 *)(p + 0x11) = 0;
-    *(s16 *)(p + 0x14) = 0x100;
-    *(s16 *)(p + 0x16) = 0x100;
+    p->unk0.b.len = 5;
+    CAST_ALIAS(u32, (u8 *)p, 0x4) = 0xE100008D;
+    p->code = 0x64;
+    CAST_ALIAS(u16, (u8 *)p, 0x12) = 0x7840;
+    p->r0 = p->g0 = p->b0 = c;
+    CAST_ALIAS(s16, (u8 *)p, 0xC) = x + 0x200;
+    CAST_ALIAS(s16, (u8 *)p, 0xE) = y;
+    p->u0 = 0;
+    p->v0 = 0;
+    CAST_ALIAS(s16, (u8 *)p, 0x14) = 0x100;
+    CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     {
         u32 v = (D_800ABA24[D_800BAE22 * 0x1000] & m24) & m24;
-        u32 t = *(u32 *)p;
+        u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         *(u32 *)p = t;
@@ -459,22 +459,22 @@ void func_800CD92C(s32 x, s32 y, s32 c) {
         s32 oi = D_800BAE22 * 0x1000;
         D_800ABA24[oi] = (D_800ABA24[oi] & 0xFF000000) | ((u32)p & m24);
     }
-    p += 0x18;
+    p += 1;
 
-    *(u8 *)(p + 0x3) = 5;
-    *(u32 *)(p + 0x4) = 0xE100008F;
-    *(u8 *)(p + 0xB) = 0x64;
-    *(u16 *)(p + 0x12) = 0x7840;
-    *(u8 *)(p + 0x8) = *(u8 *)(p + 0x9) = *(u8 *)(p + 0xA) = c;
-    *(s16 *)(p + 0xC) = x + 0x300;
-    *(s16 *)(p + 0xE) = y;
-    *(u8 *)(p + 0x10) = 0;
-    *(u8 *)(p + 0x11) = 0;
-    *(s16 *)(p + 0x14) = 0x40;
-    *(s16 *)(p + 0x16) = 0x100;
+    p->unk0.b.len = 5;
+    p->tpage = 0xE100008F;
+    p->code = 0x64;
+    p->clut = 0x7840;
+    p->r0 = p->g0 = p->b0 = c;
+    CAST_ALIAS(s16, (u8 *)p, 0xC) = x + 0x300;
+    CAST_ALIAS(s16, (u8 *)p, 0xE) = y;
+    p->u0 = 0;
+    p->v0 = 0;
+    CAST_ALIAS(s16, (u8 *)p, 0x14) = 0x40;
+    CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     {
         u32 v = (D_800ABA24[D_800BAE22 * 0x1000] & m24) & m24;
-        u32 t = *(u32 *)p;
+        u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         *(u32 *)p = t;
@@ -483,22 +483,22 @@ void func_800CD92C(s32 x, s32 y, s32 c) {
         s32 oi = D_800BAE22 * 0x1000;
         D_800ABA24[oi] = (D_800ABA24[oi] & 0xFF000000) | ((u32)p & m24);
     }
-    p += 0x18;
+    p += 1;
 
-    *(u8 *)(p + 0x3) = 5;
-    *(u32 *)(p + 0x4) = 0xE1000086;
-    *(u8 *)(p + 0xB) = 0x64;
-    *(u16 *)(p + 0x12) = 0x7880;
-    *(u8 *)(p + 0x8) = *(u8 *)(p + 0x9) = *(u8 *)(p + 0xA) = c;
-    *(s16 *)(p + 0xC) = -0xA0;
-    *(s16 *)(p + 0xE) = -0x78;
-    *(u8 *)(p + 0x10) = 0;
-    *(u8 *)(p + 0x11) = 0;
-    *(s16 *)(p + 0x14) = 0xA0;
-    *(s16 *)(p + 0x16) = 0x100;
+    p->unk0.b.len = 5;
+    CAST_ALIAS(u32, (u8 *)p, 0x4) = 0xE1000086;
+    p->code = 0x64;
+    CAST_ALIAS(u16, (u8 *)p, 0x12) = 0x7880;
+    p->r0 = p->g0 = p->b0 = c;
+    CAST_ALIAS(s16, (u8 *)p, 0xC) = -0xA0;
+    CAST_ALIAS(s16, (u8 *)p, 0xE) = -0x78;
+    p->u0 = 0;
+    p->v0 = 0;
+    CAST_ALIAS(s16, (u8 *)p, 0x14) = 0xA0;
+    CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     {
         u32 v = (D_800ABA24[D_800BAE22 * 0x1000] & m24) & m24;
-        u32 t = *(u32 *)p;
+        u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         *(u32 *)p = t;
@@ -507,22 +507,22 @@ void func_800CD92C(s32 x, s32 y, s32 c) {
         s32 oi = D_800BAE22 * 0x1000;
         D_800ABA24[oi] = (D_800ABA24[oi] & 0xFF000000) | ((u32)p & m24);
     }
-    p += 0x18;
+    p += 1;
 
-    *(u8 *)(p + 0x3) = 5;
-    *(u32 *)(p + 0x4) = 0xE1000087;
-    *(u8 *)(p + 0xB) = 0x64;
-    *(u16 *)(p + 0x12) = 0x7880;
-    *(u8 *)(p + 0x8) = *(u8 *)(p + 0x9) = *(u8 *)(p + 0xA) = c;
-    *(s16 *)(p + 0xC) = 0;
-    *(s16 *)(p + 0xE) = -0x78;
-    *(u8 *)(p + 0x10) = 0x20;
-    *(u8 *)(p + 0x11) = 0;
-    *(s16 *)(p + 0x14) = 0xA0;
-    *(s16 *)(p + 0x16) = 0x100;
+    p->unk0.b.len = 5;
+    CAST_ALIAS(u32, (u8 *)p, 0x4) = 0xE1000087;
+    p->code = 0x64;
+    CAST_ALIAS(u16, (u8 *)p, 0x12) = 0x7880;
+    p->r0 = p->g0 = p->b0 = c;
+    CAST_ALIAS(s16, (u8 *)p, 0xC) = 0;
+    CAST_ALIAS(s16, (u8 *)p, 0xE) = -0x78;
+    p->u0 = 0x20;
+    p->v0 = 0;
+    CAST_ALIAS(s16, (u8 *)p, 0x14) = 0xA0;
+    CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     {
         u32 v = (D_800ABA24[D_800BAE22 * 0x1000] & m24) & m24;
-        u32 t = *(u32 *)p;
+        u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         *(u32 *)p = t;
@@ -531,8 +531,8 @@ void func_800CD92C(s32 x, s32 y, s32 c) {
         s32 oi = D_800BAE22 * 0x1000;
         D_800ABA24[oi] = (D_800ABA24[oi] & 0xFF000000) | ((u32)p & m24);
     }
-    p += 0x18;
+    p += 1;
 
-    D_800A71D0 = p;
+    D_800A71D0 = (s32)p;
 }
 

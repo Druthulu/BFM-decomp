@@ -183,15 +183,15 @@ extern void guess_PlaySoundUnlessSkipped(s32);
 extern void guess_NextStep(void *);
 extern int rand(void);
 
-void func_800CB218(Unkstruct_80126B58 *arg0) {
+void func_800CB218(Ent_80164930_80164930 *arg0) {
     s32 cnt;
     s32 mode;
-    void *s1;
+    Unkstruct_8001C9D0 *s1;
     s16 *evt;
 
     cnt = D_800CC12C;
     mode = D_800CC130;
-    s1 = CAST_SIGN(void *, (s32)arg0, 0x20);
+    s1 = (Unkstruct_8001C9D0 *)(CAST_SIGN(void *, (s32)arg0, 0x20));
     D_800CC12C = cnt - 1;
 
     switch (mode) {
@@ -203,9 +203,9 @@ void func_800CB218(Unkstruct_80126B58 *arg0) {
         break;
     }
 
-    *(s16 *)((s32)s1 + 0x14) = func_80012DBC(*(s16 *)((s32)s1 + 0x14), arg0->unk60.s, 10, 1);
+    s1->head.unk10.w.unk14.s = func_80012DBC(s1->head.unk10.w.unk14.s, arg0->unk60.s, 10, 1);
 
-    if (arg0->unk50 == 0) {
+    if (arg0->f50.val == 0) {
         if (guess_TickWaitTimer_2((s32)arg0) != 0) {
             guess_SetWaitTimer_2((s32 *)arg0, (rand() & 0x3F) + 0x20);
             D_800CC130 = rand() & 1;
@@ -214,8 +214,8 @@ void func_800CB218(Unkstruct_80126B58 *arg0) {
 
     if (D_800CC12C < 0x80 || (guess_GetPadPressed(guess_g_PlayerActor) & 0x20)) {
         evt = &D_800CC134;
-        *(s32 *)((s32)s1 + 0x80) = (s32)evt;
-        *(u16 *)((s32)s1 + 0x2C) |= 0x80;
+        s1->unk80.val = (s32)evt;
+        CAST_ALIAS(u16, (s32)s1, 0x2C) |= 0x80;
         D_800CC138 = 0x80;
         D_800CC136 = 0x80;
         *evt = 0x80;
@@ -226,7 +226,7 @@ void func_800CB218(Unkstruct_80126B58 *arg0) {
 }
 
 
-void func_800CB3B4(Unkstruct_80126B58 *arg0) {
+void func_800CB3B4(Ent_80164930_80164930 *arg0) {
     extern s32 rsin(s32);
     extern void guess_SetWaitTimer_2(void *, s32);
     extern void guess_PlaySoundUnlessSkipped(s32);
@@ -240,20 +240,20 @@ void func_800CB3B4(Unkstruct_80126B58 *arg0) {
     extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     extern void func_800CB794(s32 arg0);
 
-    void *s3;
+    Unkstruct_8001C9D0 *s3;
     s32 v0;
     s32 i;
     s32 one;
 
-    s3 = CAST_SIGN(void *, (s32)arg0, 0x20);
+    s3 = (Unkstruct_8001C9D0 *)(CAST_SIGN(void *, (s32)arg0, 0x20));
 
-    v0 = arg0->unk1C;
-    arg0->unk1C = v0 + 1;
-    *(s16 *)((s32)s3 + 0x18) = rsin((v0 & 7) << 9) / 32 + 0x1000;
+    v0 = arg0->unk10.w.unk1C;
+    arg0->unk10.w.unk1C = v0 + 1;
+    s3->head.unk18.w.unk18.s = rsin((v0 & 7) << 9) / 32 + 0x1000;
 
-    v0 = arg0->unk1C;
-    arg0->unk1C = v0 + 1;
-    *(s16 *)((s32)s3 + 0x1A) = rsin((v0 & 7) << 9) / 64 + 0x1000;
+    v0 = arg0->unk10.w.unk1C;
+    arg0->unk10.w.unk1C = v0 + 1;
+    CAST_ALIAS(s16, (s32)s3, 0x1A) = rsin((v0 & 7) << 9) / 64 + 0x1000;
 
     {
         s16 *evt;
@@ -283,7 +283,7 @@ void func_800CB3B4(Unkstruct_80126B58 *arg0) {
         i++;
     } while (i < 6);
 
-    *(u32 *)((s32)s3 + 4) |= 0x80000000;
+    s3->head.unk4.u |= 0x80000000;
     func_800CB794((s32)arg0);
     guess_SetWaitTimer_2((s32 *)arg0, 0x1E);
     func_80147364(4, 0x8ED);
@@ -561,7 +561,7 @@ void func_800CB910(Unkstruct_80126B58 *param_1) {
 }
 
 
-void func_800CBC14(Unkstruct_80126B58 *arg0) {
+void func_800CBC14(Unkstruct_8011D030 *arg0) {
     extern void func_800CBD2C(Unkstruct_8011D030 *param_1);
     extern void func_800CBEB0(Unkstruct_8011D030 *a0);
     extern s32 guess_TickWaitTimer_2(void *a0);
@@ -571,7 +571,7 @@ void func_800CBC14(Unkstruct_80126B58 *arg0) {
     func_800CBEB0(arg0);
     if (guess_TickWaitTimer_2(arg0) != 0) {
         arg0->unk10.val >>= 2;
-        arg0->unk14 >>= 2;
+        arg0->unk14.val >>= 2;
         arg0->unk18.val >>= 2;
         guess_SetWaitTimer_2((s32 *)arg0, 0x40);
         arg0->unk2.u += 1;
@@ -585,15 +585,15 @@ extern void func_800CBF3C(void);
 extern s32 guess_TickWaitTimer_2(void *a0);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
-void func_800CBC90(Unkstruct_80126B58 *arg0) {
+void func_800CBC90(Unkstruct_8011D030 *arg0) {
     u16 *rec = CAST_SIGN(u16 *, (u8 *)arg0, 0x20);
     rec[8] += 0x2D;
     rec[9] += 0x2D;
     rec[0xA] += 0x2D;
-    arg0->unk14 += 0x4000;
+    arg0->unk14.val += 0x4000;
     func_800CBD2C(arg0);
     func_800CBEB0(arg0);
-    if (arg0->unk2C.val == 0) {
+    if (arg0->unk2C.val.s == 0) {
         func_800CBF3C();
     }
     if (guess_TickWaitTimer_2(arg0) != 0) {

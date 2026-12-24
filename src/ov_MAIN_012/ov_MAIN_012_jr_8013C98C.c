@@ -329,7 +329,7 @@ extern u8 D_80120194[];
 extern s32 func_8012C2D0(void);
 extern s32 func_8012C31C(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern u8 D_80078EAE;
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
@@ -543,7 +543,7 @@ extern void func_80131F28(Unkstruct_80126B58 *a0);
 extern void func_80131F64(Unkstruct_80126B58 *a0);
 extern void func_80131FA0(Unkstruct_80126B58 *a0);
 extern void func_80131FDC(Unkstruct_80126B58 *a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_80132018(Unkstruct_801202A0 *param_1);
 extern void func_801320D0(void);
 extern void func_801320D8(Unkstruct_801202A0 *param_1);
@@ -657,7 +657,7 @@ extern void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work);
 extern void func_80139680(struct S8013A0A4 *arg0, u8 * arg1);
 extern u16 D_800B99D8;
 extern int func_80137D08(int arg0, int arg1, short arg2);
-extern void func_80137FD8(struct S8013A0A4 *a0, CVECTOR *a1, P_TAG *a2, s32 a3);
+extern void func_80137FD8(struct S8013A0A4 *a0, CVECTOR *a1, POLY_G4 *a2, s32 a3);
 extern void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work);
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 func_801380E0(s32 arg0);
@@ -1594,7 +1594,7 @@ void func_8013DD68() {
     extern u8 D_800BA0E4[];
     extern u8 D_8017ED24[];
 
-    P_TAG *p;
+    u32 *p;
     u16 uVar1;
     u16 *puVar16;
     u16 *q;
@@ -1606,20 +1606,20 @@ void func_8013DD68() {
     s32 tail[1]; /* T21.c18: frame tail of the 0x68 env buffer (never touched); split 1+2 keeps 4-byte placement */
     s32 tail2[2];
     u8 *pbase;
-    DrawEnv_8013DD68 *base;
+    u8 *base;
 
     pbase = ((u8 *)guess_g_RenderWork);
     puVar16 = (*(u16 * *)&D_801841AC);
-    p = (P_TAG *)((*(u32 * *)&D_800A5E60));
+    p = (*(u32 * *)&D_800A5E60);
     uVar1 = *puVar16;
     puVar16 = puVar16 + 1;
-    base = (DrawEnv_8013DD68 *)(pbase + (u32)D_800AF7B8 * 0x5C);
-    buf = *(DrawEnv_8013DD68 *)((u8 *)base + 0x38);
+    base = pbase + (u32)D_800AF7B8 * 0x5C;
+    buf = *(DrawEnv_8013DD68 *)(base + 0x38);
     *((u8 *)&buf + 0x18) = 0;
     SetDrawEnv(p, &buf);
-    p->addr = *(u32 *)OTE;
+    ((P_TAG_8013DD68 *)p)->addr = *(u32 *)OTE;
     OTE->addr = (u32)p;
-    p = (P_TAG *)((u32 *)p + 0x10);
+    p = p + 0x10;
     iVar14 = 0;
     if (uVar1 != 0) {
         int c5 = 5;
@@ -1643,18 +1643,18 @@ void func_8013DD68() {
             puVar16 = puVar16 + 8;
             *(u16 *)((int)puVar10 + -4) = q[-2];
             *(u16 *)((int)puVar10 + -2) = q[-1];
-            p->addr = *(u32 *)OTE;
+            ((P_TAG_8013DD68 *)p)->addr = *(u32 *)OTE;
             puVar10 = puVar10 + 0xc;
             OTE->addr = (u32)p;
-            p = (P_TAG *)((u32 *)p + 6);
+            p = p + 6;
             q = q + 8;
         } while (iVar14 < (int)(u32)uVar1);
     }
     SetDrawEnv(p, D_8017ED24);
-    p->addr = *(u32 *)OTE;
+    ((P_TAG_8013DD68 *)p)->addr = *(u32 *)OTE;
     OTE->addr = (u32)p;
-    p = (P_TAG *)((u32 *)p + 0x10);
-    (*(u32 * *)&D_800A5E60) = (s32)p;
+    p = p + 0x10;
+    (*(u32 * *)&D_800A5E60) = p;
     return;
 }
 

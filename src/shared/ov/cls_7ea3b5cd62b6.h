@@ -2,7 +2,7 @@
 void SHARED_FN(Unkstruct_801202A0 *a0)
 {
     struct S8012C658 *v0;
-    Unkstruct_8001C9D0 *v1;
+    Unkstruct_8001C9D0 *v1; Unkstruct_8001C9D0 *v2;
 
     if (guess_TickWaitTimer(a0)) {
         if (func_8012BD14(a0) > 0x18FFF) {
@@ -14,9 +14,9 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
             v1->head.unk18.w.unk1C.u = 1;
             v1->head.unk18.w.unk1A.u = 1;
             v1->head.unk18.w.unk18.u = 1;
-            v0 = a0->unk20.p;
-            *(u16 *)((u8 *)v0 + 0x14) = 0;
-            *(u16 *)((u8 *)v0 + 0x10) = 0;
+            v2 = a0->unk20.m;
+            v2->head.unk10.w.unk14.u = 0;
+            v2->head.unk10.w.unk10.u = 0;
             v0 = a0->unk68;
             v1 = a0->unk20.m;
             v1->head.unk10.w.unk12.u = v0->unkC.u;

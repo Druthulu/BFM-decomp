@@ -7883,7 +7883,7 @@ extern u8 *D_800A5E60;
 void func_8001BC6C(s32 a0, s32 a1)
 {
     short *p1 = (short *)a0;
-    PrimTag *p;
+    Sprt24 *p;
     u32 *ot;
     u32 color;
     short f0;
@@ -7915,7 +7915,7 @@ void func_8001BC6C(s32 a0, s32 a1)
     f1 = p1[1];
     f2 = p1[2];
     f3 = p1[3];
-    p = (PrimTag *)D_800A5E60;
+    p = (Sprt24 *)D_800A5E60;
     x1 = f0 - 0xA0;
     y1 = f1 - 0x78;
     t0 = f0;
@@ -7930,14 +7930,14 @@ void func_8001BC6C(s32 a0, s32 a1)
         code = 0x102;
     }
 
-    *(u8 *)((u8 *)p + 3) = 5;
-    *(u32 *)((u8 *)p + 4) = code | 0xE1000000;
-    *(u8 *)((u8 *)p + 0xB) = 100;
+    p->unk0.b.len = 5;
+    p->tpage = code | 0xE1000000;
+    p->code = 100;
     *(u32 *)((u8 *)p + 8) = color;
     *(u32 *)((u8 *)p + 0xC) = ((u32)y1 << 16) | (u32)x1;
     *(u32 *)((u8 *)p + 0x10) = (u32)(((s32)((u32)f1 << 16) >> 8) | (s32)t0);
     *(u32 *)((u8 *)p + 0x14) = ((u32)f3 << 16) | (u32)f2;
-    p->b.addr = ((PTag_8001BC6C *)(ot + 1))->b.addr;
+    ((PTag_8001BC6C *)p)->b.addr = ((PTag_8001BC6C *)(ot + 1))->b.addr;
     D_800A5E60 = (u8 *)p + 0x18;
     ((PTag_8001BC6C *)(ot + 1))->b.addr = (u32)p;
 }
@@ -8142,7 +8142,7 @@ void func_8001C1E4(Unkstruct_8001C9D0 *a0, s32 a1) {
 /* guess_InitModelObject: initialises a model object: state pair, a GsCOORDINATE2 at +0x30 parented to WORLD, and the TMD list a1 mapped with GsMapModelingData
  * Confidence medium, xref chain: calls GsInitCoordinate2(0, a0+0x30) and GsGetLw (libgs, per the SLUS map), maps TMD list a1 (+0x24) with GsMapModelingData, sets +0x0 = 1, +0x2 = 0
  * Names ledger: config/names.tsv guess_InitModelObject */
-void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1)
+void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1)
 {
     extern void func_8001C9D0(Unkstruct_8001C9D0 *a0v);
     extern void GsInitCoordinate2(s32 a0, void *a1);
@@ -8157,14 +8157,14 @@ void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1)
     a0->head.unk2.s = 0;
     GsInitCoordinate2(0, (void *)((u8 *)a0 + 0x30));
     GsGetLw((u8 *)a0 + 0x30, (s32)&sp10[0]);
-    CAST_WIDTH(s32, (u8 *)a0, 0x24) = (s32)a1;
+    CAST_WIDTH(s32, (u8 *)a0, 0x24) = a1;
     if (a1 != 0) {
         a0->head.unk20.s = (s32)D_80063548;
-        if (a1->unk0 != 0) {
+        if (*(s32 *)a1 != 0) {
             do {
-                GsMapModelingData((u32 *)((a1->unk0 & 0x80FFFFFF) + 4));
-                (s32)a1 += 4;
-            } while (a1->unk0 != 0);
+                GsMapModelingData((u32 *)((*(s32 *)a1 & 0x80FFFFFF) + 4));
+                a1 += 4;
+            } while (*(s32 *)a1 != 0);
         }
     }
 }
@@ -10614,7 +10614,7 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
     MTX_8001FC08 *rm;
     MTX_8001FC08 *om;
     s32 *list;
-    Unkstruct_8001FC08 *sp5;
+    u8 *sp5;
     u8 *otp;
     u32 attrv;
     u32 objs;
@@ -10683,7 +10683,7 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
     }
 
     if (mode == 1 || mode == 6) {
-        sp5 = (Unkstruct_8001FC08 *)(&D_800A5BD0[obj->head.unk2E.u * 20]);
+        sp5 = &D_800A5BD0[obj->head.unk2E.u * 20];
         L.attr = attrv;
         L.u10 = 0;
     } else {
@@ -10754,15 +10754,15 @@ void func_8001FC08(Unkstruct_8001C9D0 *obj)
                 m = w & 0x80FFFFFF;
                 if (tag == 0x01000000) {
                     if (mode == 1 || mode == 6) {
-                        (s32)sp5 += 0x14;
+                        sp5 += 0x14;
                     }
                 } else {
                     if (mode == 0 || mode == 5) {
                         func_80056F18(m + 0xC, (s32)&L, 0);
                     } else if (mode == 1 || mode == 6) {
-                        L.u08 = sp5->unk8;
-                        L.u0C = sp5->unkC;
-                        (s32)sp5 += 0x14;
+                        L.u08 = ((Unkstruct_8001FC08 *)sp5)->unk8;
+                        L.u0C = ((Unkstruct_8001FC08 *)sp5)->unkC;
+                        sp5 += 0x14;
                     } else {
                         L.u08 = m;
                     }
@@ -13005,7 +13005,7 @@ void func_80023570(Unkstruct_800B5BD8 *arg0)
     u16 idx;
     PTag_80023570 *slot2;
     u8 *cur;
-    PrimTag *nxt;
+    u8 *nxt;
 
     {
         u8 *rec0;
@@ -13054,8 +13054,8 @@ void func_80023570(Unkstruct_800B5BD8 *arg0)
             rec0 += 0xC;
             *(u16 *)(q - 2) = t16;
             t16 = CAST_MISALIGNED(u16, rec3, 7);
-            nxt = (PrimTag *)(cur + 0x10);
-            D_800A5E60 = (s32)nxt;
+            nxt = cur + 0x10;
+            D_800A5E60 = nxt;
             *(u16 *)(q) = t16;
             q += 0x10;
 
@@ -13085,7 +13085,7 @@ void func_80023570(Unkstruct_800B5BD8 *arg0)
         func_8005A600((s32)nxt, 0, 0, (u16)tp, 0);
 
         slot2 = (PTag_80023570 *)(((u32)idx << 2) + (u32)ot);
-        nxt->b.addr = slot2->b.addr;
+        ((PTag_80023570 *)nxt)->b.addr = slot2->b.addr;
         slot2->b.addr = (u32)nxt;
     }
 }
@@ -13419,7 +13419,7 @@ void func_80023BF0(Unkstruct_800B5BD8 *arg0)
     s32 x;
     s32 y;
     PTag_80023BF0 *otab;
-    PrimTag *pkt;
+    u8 *pkt;
     u32 code;
     s32 tpage;
     s32 tp;
@@ -13466,7 +13466,7 @@ void func_80023BF0(Unkstruct_800B5BD8 *arg0)
     } else {
         tpage = tp | 0x10;
     }
-    pkt = (PrimTag *)D_800A5E60;
+    pkt = D_800A5E60;
         __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-hardreg-reserve
         __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-hardreg-reserve
         __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-hardreg-reserve
@@ -13497,8 +13497,8 @@ void func_80023BF0(Unkstruct_800B5BD8 *arg0)
                 switch (c) {
                 case 0x1850:
                 case 0x1858:
-                    *(u16 *)((u8 *)pkt + 8) = x + 4;
-                    *(u16 *)((u8 *)pkt + 0xA) = y - 7;
+                    *(u16 *)(pkt + 8) = x + 4;
+                    *(u16 *)(pkt + 0xA) = y - 7;
                     break;
                 case 0x3870:
                     x += 7;
@@ -13513,18 +13513,18 @@ void func_80023BF0(Unkstruct_800B5BD8 *arg0)
                     prims++;
                     continue;
                 default:
-                    *(u16 *)((u8 *)pkt + 8) = x;
+                    *(u16 *)(pkt + 8) = x;
                     x += 7;
-                    *(u16 *)((u8 *)pkt + 0xA) = y;
+                    *(u16 *)(pkt + 0xA) = y;
                     break;
                 }
                 *(u32 *)pkt = 0x3000000;
-                *(u32 *)((u8 *)pkt + 4) = code;
-                *(u16 *)((u8 *)pkt + 0xC) = *prims++;
-                *(u16 *)((u8 *)pkt + 0xE) = tpage;
-                pkt->b.addr = otab[idx].b.addr;
+                *(u32 *)(pkt + 4) = code;
+                *(u16 *)(pkt + 0xC) = *prims++;
+                *(u16 *)(pkt + 0xE) = tpage;
+                ((PTag_80023BF0 *)pkt)->b.addr = otab[idx].b.addr;
                 otab[idx].b.addr = (u32)pkt;
-                pkt += 4;
+                pkt += 0x10;
             } while ((c = *prims) != 0xFFFF);
         }
     } else {
@@ -13544,26 +13544,26 @@ void func_80023BF0(Unkstruct_800B5BD8 *arg0)
                     x += 0x10;
                     prims++;
                 } else {
-                    *(u16 *)((u8 *)pkt + 8) = x;
+                    *(u16 *)(pkt + 8) = x;
                     x += 0x10;
-                    *(u16 *)((u8 *)pkt + 0xA) = y;
+                    *(u16 *)(pkt + 0xA) = y;
                     *(u32 *)pkt = 0x4000000;
-                    *(u32 *)((u8 *)pkt + 4) = code;
-                    *(u16 *)((u8 *)pkt + 0xC) = *prims++;
-                    *(u16 *)((u8 *)pkt + 0xE) = tpage;
-                    *(u32 *)((u8 *)pkt + 0x10) = 0x180010;
-                    pkt->b.addr = otab[idx].b.addr;
+                    *(u32 *)(pkt + 4) = code;
+                    *(u16 *)(pkt + 0xC) = *prims++;
+                    *(u16 *)(pkt + 0xE) = tpage;
+                    *(u32 *)(pkt + 0x10) = 0x180010;
+                    ((PTag_80023BF0 *)pkt)->b.addr = otab[idx].b.addr;
                     otab[idx].b.addr = (u32)pkt;
-                    pkt += 5;
+                    pkt += 0x14;
                 }
             } while ((c = *prims) != 0xFFFF);
         }
     }
 
-    pkt->b.len = 1;
-    *(u32 *)((u8 *)pkt + 4) = ((flags >> 23) & 0x60) | 0xE1000015;
-    pkt->b.addr = otab[idx].b.addr;
-    D_800A5E60 = (u8 *)pkt + 0x40;
+    ((PTag_80023BF0 *)pkt)->b.len = 1;
+    *(u32 *)(pkt + 4) = ((flags >> 23) & 0x60) | 0xE1000015;
+    ((PTag_80023BF0 *)pkt)->b.addr = otab[idx].b.addr;
+    D_800A5E60 = pkt + 0x40;
     otab[idx].b.addr = (u32)pkt;
 }
 
@@ -13828,7 +13828,7 @@ extern long *func_800249F0(char *f, s32 verts, s32 norms, long *prim, s32 count,
 extern u8 * func_80024DE8(TmdG3 *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 *ot);
 extern u8 * func_8002528C(Face2 *pr, Vec8_800 *vtx, Vec8_800 *nrm, void *arg3, s32 n, s32 shift, u32 *ot);
 extern void * func_80025504(GFace *prim, GVec8 *vtx, GVec8 *nrm, POLY_G4 *poly, s32 n, s32 shift, u32 *ot);
-extern u8 *func_80025A30(FaceGT4 *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 *ot);
+extern u8 *func_80025A30(u8 *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 *ot);
 extern void *func_80025CBC(void *prims, void *scr, void *cols, void *packets, s32 count, s32 otshift, u32 *ot);
 extern u32 * func_80025EB8(Prim20 *prim, SVEC8_80025EB8 *verts, SVEC8_80025EB8 *norms, POLY_FT4 *pkt0, s32 n, s32 shift, u32 *ot);
 /* GT3 / GT4 emitters with an 8th `idx` arg (C since P40 T8.c4); verbatim definition prototypes
@@ -14573,7 +14573,7 @@ PG3 *func_80025818(FaceT3 *prim, SVEC8_80025818 *vtx, SVEC8_80025818 *nrm, PG3 *
 
 extern s32 D_800A2B78;
 
-u8 *func_80025A30(FaceGT4 *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 *ot)
+u8 *func_80025A30(u8 *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 *ot)
 {
     long flag;
     long z;
@@ -14582,10 +14582,10 @@ u8 *func_80025A30(FaceGT4 *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u3
     pkt2 = pkt;
 
     if (n != 0) {
-    for (; n != 0; n--, prim += 1) {
-        gte_ldv3(vtx + (prim->v0 << 3),
-                 vtx + (prim->v1 << 3),
-                 vtx + (prim->v2 << 3));
+    for (; n != 0; n--, prim += 0x24) {
+        gte_ldv3(vtx + (((FaceGT4 *)prim)->v0 << 3),
+                 vtx + (((FaceGT4 *)prim)->v1 << 3),
+                 vtx + (((FaceGT4 *)prim)->v2 << 3));
         gte_rtpt();
         gte_stflg(&flag);
         if (flag & 0xFFFFEFFF) {
@@ -14597,7 +14597,7 @@ u8 *func_80025A30(FaceGT4 *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u3
             continue;
         }
         gte_stsxy3_ft3(pkt2);
-        gte_ldv0(vtx + (prim->v3 << 3));
+        gte_ldv0(vtx + (((FaceGT4 *)prim)->v3 << 3));
         gte_rtps();
         gte_stflg(&flag);
         if (flag & 0xFFFFEFFF) {
@@ -14607,17 +14607,17 @@ u8 *func_80025A30(FaceGT4 *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u3
         gte_avsz4();
         gte_stotz(&z);
 
-        gte_ldv0(nrm + (prim->n0 << 3));
-        gte_ldrgb((u8 *)prim + 0x4);
+        gte_ldv0(nrm + (((FaceGT4 *)prim)->n0 << 3));
+        gte_ldrgb(prim + 0x4);
         gte_nccs();
         gte_strgb(pkt2 + 0x4);
-        gte_ldrgb((u8 *)prim + 0x8);
+        gte_ldrgb(prim + 0x8);
         gte_nccs();
         gte_strgb(pkt2 + 0xC);
-        gte_ldrgb((u8 *)prim + 0xC);
+        gte_ldrgb(prim + 0xC);
         gte_nccs();
         gte_strgb(pkt2 + 0x14);
-        gte_ldrgb((u8 *)prim + 0x10);
+        gte_ldrgb(prim + 0x10);
         gte_nccs();
         gte_strgb(pkt2 + 0x1C);
 
@@ -15143,7 +15143,7 @@ extern u8 * func_800273F4(TmdG3 *f, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift,
 extern void * func_800275BC(Prim20 *prim, SVEC_800275BC *vp, void *nrm, u8 *pk, s32 n, s32 shift, u32 *ot);
 extern void * func_800277DC(void *a0, SVECTOR800277DC *a1, void *a2, u8 *a3, s32 count, s32 shift, s32 *ot);
 extern long *aF80027058(Src_249F0_t *f, s32 verts, s32 norms, long *prim, s32 count, s32 shift, s32 ot) __asm__("func_80027058");
-extern long *aF80027200(Face2 *f, s32 verts, s32 norms, long *prim, s32 count, s32 shift, s32 ot) __asm__("func_80027200");
+extern long *aF80027200(char *f, s32 verts, s32 norms, long *prim, s32 count, s32 shift, s32 ot) __asm__("func_80027200");
 extern POLY_FT4 *aF800279AC(SrcQ *src, Vtx8 *vb, s32 unused, POLY_FT4 *prim, s32 n, s32 shift, u32 *ot) __asm__("func_800279AC");
 
 /* The per-case `p += count * K` (rather than one shared `adv` temp assigned in every
@@ -15301,7 +15301,7 @@ long *func_80027058(Src_249F0_t *f, s32 verts, s32 norms, long *prim, s32 count,
 extern s32 D_800A2B78;
 
 
-long *func_80027200(Face2 *f, s32 verts, s32 norms, long *prim, s32 count,
+long *func_80027200(char *f, s32 verts, s32 norms, long *prim, s32 count,
                     s32 shift, s32 ot)
 {
     long flag;
@@ -15310,10 +15310,10 @@ long *func_80027200(Face2 *f, s32 verts, s32 norms, long *prim, s32 count,
     POLY_F4 *p = (POLY_F4 *)prim;
     DM_27200_t *d;
 
-    for (; count != 0; count--, f += 1) {
-        gte_ldv3(verts + (f->v0 << 3),
-                 verts + (f->n1 << 3),
-                 verts + (f->v1 << 3));
+    for (; count != 0; count--, f += 20) {
+        gte_ldv3(verts + (((Face2 *)f)->v0 << 3),
+                 verts + (((Face2 *)f)->n1 << 3),
+                 verts + (((Face2 *)f)->v1 << 3));
         gte_rtpt();
         gte_stflg(&flag);
         if (flag & ~0x1000)
@@ -15323,7 +15323,7 @@ long *func_80027200(Face2 *f, s32 verts, s32 norms, long *prim, s32 count,
         if (otz <= 0)
             continue;
         gte_stsxy3_f3(p);
-        gte_ldv0(verts + (f->n2 << 3));
+        gte_ldv0(verts + (((Face2 *)f)->n2 << 3));
         gte_rtps();
         gte_stflg(&flag);
         if (flag & ~0x1000)
@@ -15331,7 +15331,7 @@ long *func_80027200(Face2 *f, s32 verts, s32 norms, long *prim, s32 count,
         gte_stsxy(&p->x3);
         gte_avsz4();
         gte_stotz(&otz);
-        *(u32 *)((char *)p + 4) = f->rgb;
+        *(u32 *)((char *)p + 4) = ((Face2 *)f)->rgb;
         tag = (u32 *)(ot + ((otz >> shift) << 2));
         p->tag = (*tag & 0xFFFFFF) | 0x05000000;
         *tag = (u32)p & 0xFFFFFF;

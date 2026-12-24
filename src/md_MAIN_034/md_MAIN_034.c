@@ -819,7 +819,7 @@ extern u8 D_800CCB10;
 extern u8 D_800CCB11;
 extern u8 D_800CCB12;
 
-void func_800CC310(Unkstruct_80126B58 *a0)
+void func_800CC310(Ent_80164930_80164930 *a0)
 {
     Unkstruct_800B5BD8 *s1;
     void *s0;
@@ -840,7 +840,7 @@ void func_800CC310(Unkstruct_80126B58 *a0)
         s1->head.unk10.w.unk12.s = 0;
         s1->head.unk10.w.unk14.s = 0;
 
-        *(s16 *)((u8 *)a0 + 0x5A) = 0;
+        a0->unk58.sv.vy = 0;
         CAST_WIDTH(s16, (u8 *)a0, 0x58) = 0;
         a0->unk60.u = 0;
         a0->unk62.u = 0;
@@ -898,7 +898,7 @@ extern u8 D_800CCB10;
 
 extern CVECTOR D_800CCB14;
 
-void func_800CC4E8(Unkstruct_80126B58 *a0) {
+void func_800CC4E8(Ent_80164930_80164930 *a0) {
     Unkstruct_800B5BD8 *s1;
     s32 t1;
     s32 t2;
@@ -906,7 +906,7 @@ void func_800CC4E8(Unkstruct_80126B58 *a0) {
 
     s1 = (Unkstruct_800B5BD8 *)(CAST_SIGN(void *, (u8 *)a0, 0x20));
     guess_TickWaitTimer_2((s32)a0);
-    if (a0->unk1C < 8) {
+    if (a0->unk10.w.unk1C < 8) {
         t1 = CAST_WIDTH(u16, (u8 *)a0, 0x58);
         t1 -= 0x100;
         CAST_WIDTH(s16, (u8 *)a0, 0x58) = t1;
@@ -916,9 +916,9 @@ void func_800CC4E8(Unkstruct_80126B58 *a0) {
 
         t2 = *(u16 *)((u8 *)a0 + 0x5a);
         t2 -= 0x100;
-        *(s16 *)((u8 *)a0 + 0x5a) = t2;
+        a0->unk58.sv.vy = t2;
         if ((t2 << 16) < 0) {
-            *(s16 *)((u8 *)a0 + 0x5a) = 0;
+            a0->unk58.sv.vy = 0;
         }
 
         t3 = s1->head.unk18.w.unk1A.u;
@@ -987,7 +987,7 @@ void guess_FreeObjectAndSubObject_19(void) {
 
 #include "common.h"
 
-extern void func_800CC7FC(s32 a0, struct packed_word *a1, struct packed_word *a2, SVECTOR *a3, Src_80016C28 *a4);
+extern void func_800CC7FC(s32 a0, CVECTOR *a1, CVECTOR *a2, SVECTOR *a3, Src_80016C28 *a4);
 
 void func_800CC6C4(Ent_80164930_80164930 *a0, void *a1, void *a2, SVECTOR *a3) {
     extern s32 D_800CCA9C;
@@ -1025,7 +1025,7 @@ extern void func_80020F34(s32 a0, s32 a1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void func_80017714(void *arg0);
 
-void func_800CC7FC(s32 a0, struct packed_word *a1, struct packed_word *a2, SVECTOR *a3, Src_80016C28 *a4) {
+void func_800CC7FC(s32 a0, CVECTOR *a1, CVECTOR *a2, SVECTOR *a3, Src_80016C28 *a4) {
     extern s32 D_800CCA3C;
     extern s32 D_800CCA44;
     extern s32 D_800CCA4C;

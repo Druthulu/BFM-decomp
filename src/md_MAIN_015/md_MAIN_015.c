@@ -147,7 +147,7 @@ void func_800CB1C0(Ent_80164930_80164930 *arg0) {
 
 extern Unkstruct_8001C9D0 *func_8014659C(void);
 
-void func_800CB21C(s32 a0) {
+void func_800CB21C(Ent_80164930_80164930 *a0) {
     typedef void (*Fn)(s32);
     Unkstruct_80126B58 *iVar1;
     Unkstruct_8001C9D0 *iVar2;
@@ -159,13 +159,13 @@ void func_800CB21C(s32 a0) {
     extern void guess_NextStep(void *a0);
     extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 
-    iVar1 = (Unkstruct_80126B58 *)(*(s32 *)(a0 + 0x4C));
+    iVar1 = (Unkstruct_80126B58 *)a0->unk4C.val;
     iVar2 = ((s32 (*)(void))func_8014659C)();
-    ((Unkstruct_80126B58 *)a0)->unk20.m = iVar2;
+    a0->unk20.p = iVar2;
     if (iVar2 != 0) {
         func_8001C2C4(iVar2);
         iVar2->head.unk4.u |= 0x80000000;
-        guess_TransformPosByObjMatrix(iVar1, a0 + 4);
+        guess_TransformPosByObjMatrix(iVar1, (u8 *)a0 + 4);
         iVar2->head.unk10.w.unk10.u = iVar1->unk100;
         iVar2->head.unk10.w.unk14.u = iVar1->unk104;
         iVar2->head.unk10.w.unk12.u = iVar1->unk20.m->head.unk10.w.unk12.u;

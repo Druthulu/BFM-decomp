@@ -3003,7 +3003,6 @@ func_80131E00	src/ov_SC06_022/ov_SC06_022_jr_8012ACE0.c	DECL-PARAM	PENDING-TYPE:
 func_80131E00	src/ov_SC06_024/ov_SC06_024_jr_8012ACE0.c	DECL-PARAM	PENDING-TYPE: 1 decl lines; arg0 s32 vs struct S80131E00 * (typing waves T15/T22-T29)	T8	ov_SC06_024:0x80131E08 sw $a1, 0xB0($a0)
 func_80131E00	src/ov_SC06_032/ov_SC06_032_jr_8012ACE0.c	DECL-PARAM	PENDING-TYPE: 3 decl lines; arg0 int vs struct S80131E00 *, arg0 s32 vs struct S80131E00 * (typing waves T15/T22-T29)	T8	ov_SC06_032:0x80131E08 sw $a1, 0xB0($a0)
 func_80131E00	src/ov_SC06_033/ov_SC06_033_jr_8012ACE0.c	DECL-PARAM	PENDING-TYPE: 6 decl lines; arg0 int vs struct S80131E00 *, arg0 s32 vs struct S80131E00 * (typing waves T15/T22-T29)	T8	ov_SC06_033:0x80131E08 sw $a1, 0xB0($a0)
-func_8016380C	src/shared/ov/func_8016380C.h	DECL-PARAM	PENDING-TYPE: 1 decl lines; arg0 s32 vs struct S8016380C * (typing waves T15/T22-T29)	T8	ov_MAIN_012:0x80163824 lwl $v0, 0x47($a0)
 func_8017E1AC	src/ov_SC01_009/ov_SC01_009_jr_8017BE9C.c	DECL-PARAM	PENDING-TYPE: 1 decl lines; arg1 s32 vs Panel_8017E978_8017E1AC * (typing waves T15/T22-T29)	T8	ov_SC01_009:0x8017E1BC addu $s2, $a1, $zero
 func_8017E1D4	src/ov_SC01_004/ov_SC01_004_jr_8017BE9C.c	DECL-PARAM	PENDING-TYPE: 1 decl lines; arg1 s32 vs Panel_8017E978_8017E1D4 * (typing waves T15/T22-T29)	T8	ov_SC01_004:0x8017E1E4 addu $s2, $a1, $zero
 func_8017E30C	src/ov_SC01_008/ov_SC01_008_jr_8017BE9C.c	DECL-PARAM	PENDING-TYPE: 1 decl lines; arg1 s32 vs Panel_8017E978_8017E30C * (typing waves T15/T22-T29)	T8	ov_SC01_008:0x8017E31C addu $s2, $a1, $zero

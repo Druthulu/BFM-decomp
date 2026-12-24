@@ -34,7 +34,7 @@ extern void func_800D2624(void);
 extern void func_801EE07C(void);
 extern s32 guess_SjisToGlyphCodes(u8 *, u8 *);
 extern u32 *func_800D2650(u32 *, u8 *, s16, s16, s32, s32);
-extern u8 *func_800D27DC(s32, u8 *, void *, s16, s32);
+extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s16, s32);
 extern u32 *func_800D29F8(s32, u32 *, void *, s16, s32);
 extern s32 func_801EEBD0(s32, s16, s16, s16, s32 *);
 extern s32 func_801EE8E0(u32 *ot, Unkstruct_8017C120 *s, s16 c);
@@ -306,7 +306,7 @@ void func_801F0A98(Unkstruct_801202A0 *a0) {
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_80178B18(Unkstruct_801202A0 *a0, s32 a1);

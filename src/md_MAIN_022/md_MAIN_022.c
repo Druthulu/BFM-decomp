@@ -164,30 +164,30 @@ extern u8 D_800CBD6F;
 void func_800CB1BC(Unkstruct_80126B58 *a0)
 {
     Poly12Obj *s0;
-    void *s2;
+    Unkstruct_800B5BD8 *s2;
     s32 v0;
     s32 vtemp;
 
     if (guess_TickWaitTimer_2((s32)a0) != 0) {
         s2 = ((void *(*)(void))func_80146578)();
-        CAST_SIGN(void *, (u8 *)a0, 0x20) = s2;
+        CAST_SIGN(void *, (u8 *)a0, 0x20) = (s32)s2;
 
         if (s2 != NULL) {
             s0 = &D_800CBD68;
             guess_InitObjectKind6(s2, s0);
             guess_BuildCircle12Points(s0, 0x20);
 
-            vtemp = *(s32 *)((u8 *)s2 + 4);
-            *(s16 *)((u8 *)s2 + 0x1A) = 0;
-            *(s16 *)((u8 *)s2 + 0x18) = 0;
-            *(s32 *)((u8 *)s2 + 4) = vtemp | 0x50000000;
+            vtemp = s2->head.unk4.s;
+            s2->head.unk18.w.unk1A.s = 0;
+            s2->head.unk18.w.unk18.s = 0;
+            s2->head.unk4.s = vtemp | 0x50000000;
 
             a0->unk62.u = 0x1000;
             a0->unk60.u = 0;
-            *(s16 *)((u8 *)s2 + 0x14) = -0x155;
+            s2->head.unk10.w.unk14.s = -0x155;
 
             v0 = a0->unk54;
-            *(s16 *)((u8 *)s2 + 0x12) =
+            CAST_ALIAS(s16, (u8 *)s2, 0x12) =
                 v0 * 1365 + a0->unk50 * 11;
 
             s0->c0.r = 0xF0;
@@ -209,7 +209,7 @@ void func_800CB1BC(Unkstruct_80126B58 *a0)
 
 extern void guess_NextStep(s32);
 
-void func_800CB2F4(Unkstruct_80126B58 *a0) {
+void func_800CB2F4(Ent_80164930_80164930 *a0) {
     RenderHead *a1;
     s16 v0;
 
@@ -229,7 +229,7 @@ void func_800CB2F4(Unkstruct_80126B58 *a0) {
 extern void guess_NextStep(s32);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
-void func_800CB354(Unkstruct_80126B58 *a0) {
+void func_800CB354(Ent_80164930_80164930 *a0) {
     RenderHead *v1;
     s16 v0;
 
@@ -405,9 +405,9 @@ void func_800CB68C(Unkstruct_8011D030 *param_1)
     extern u8 D_800CBDB5;
     extern u8 D_800CBDB6;
 
-    MATRIX *iVar8;
+    s32 iVar8;
 
-    iVar8 = (MATRIX *)param_1->unk34.val;
+    iVar8 = param_1->unk34.val;
     if ((param_1->unk2C.val.u & 0x8000) == 0) {
         Unkstruct_800B5BD8 *iNew;
         Poly12Obj *base;
@@ -511,7 +511,7 @@ void func_800CB9C0(Unkstruct_8011D030 *a0) {
 
 
 extern void guess_AddVelocityToPos_4(void *a0);
-extern void func_800CBB38(Unkstruct_801202A0 *a0, void *a1);
+extern void func_800CBB38(Unkstruct_8011D030 *a0, void *a1);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_800CBA30(Unkstruct_8011D030 *a0) {
     s32 v0;

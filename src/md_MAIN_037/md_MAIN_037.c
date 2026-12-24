@@ -126,14 +126,14 @@ extern void guess_NextStep(void *a0);
 extern void guess_FreeObjectAndSubObject_4(void);
 extern u32 D_800CB61C[];
 
-void func_800CB09C(Unkstruct_80126B58 *a0) {
+void func_800CB09C(Ent_80164930_80164930 *a0) {
     Unkstruct_80126B58 *iVar1;
     Unkstruct_8001C9D0 *iVar2;
     u16 uVar1;
 
-    iVar1 = (Unkstruct_80126B58 *)(*(s32 *)((u8 *)a0 + 0x4C));
+    iVar1 = (Unkstruct_80126B58 *)a0->unk4C.val;
     iVar2 = ((s32 (*)(void))func_8014659C)();
-    a0->unk20.m = iVar2;
+    a0->unk20.p = iVar2;
     if (iVar2 != 0) {
         guess_InitModelObjectKind3(iVar2, (s32)&D_800CB61C);
         uVar1 = iVar1->unk20.m->head.unk10.w.unk12.u;
@@ -153,7 +153,7 @@ extern void func_80162FF4(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_AddVelocityToPos_2(void *a0);
 extern s32 guess_TickWaitTimer_2(void *a0);
 extern s32 func_80163950(Ent_80164930_80164930 *a0);
-extern s32 func_8016380C(void *a0, s32 a1);
+extern s32 func_8016380C(Ent_80164930_80164930 *a0, s32 a1);
 extern void guess_ZeroMemory(s8 *a0, s32 a1);
 extern s32 func_80146578(void);
 extern void func_8001CB6C(Unkstruct_800B5BD8 *a0, s32 a1, s32 a2, s32 a3);
@@ -217,7 +217,7 @@ tail:
 
 extern void func_800CB378(s32 a0);
 
-void func_800CB2A8(Unkstruct_80126B58 *a0) {
+void func_800CB2A8(Ent_80164930_80164930 *a0) {
     RenderHead *v1;
     u16 v0;
 

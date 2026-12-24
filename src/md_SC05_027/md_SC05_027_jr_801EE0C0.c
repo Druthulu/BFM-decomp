@@ -267,7 +267,7 @@ extern s32 D_801F5994;
 extern s32 D_801F5998;
 extern s32 guess_GetStoryProgress(void);
 extern s32 guess_AllocModelObject(void);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *, s32);
 extern void guess_FreeActorDuringSpawn(void *);
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *, s32);

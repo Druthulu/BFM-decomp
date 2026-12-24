@@ -6,7 +6,7 @@ extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern s32 func_80013294(void *a0, void *a1);
 extern void func_80029ED4(s32 a0);
 void func_8014BDE8(s32 a0) {
-    SVECTOR *s0 = a0;
+    Unkstruct_80126B58 *s0 = a0;
     Blk8_80133CD4 sp10;
     s16 sp18[4];
     if (guess_GetPlayerControlScript() != 0) {

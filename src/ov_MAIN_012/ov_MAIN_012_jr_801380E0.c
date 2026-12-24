@@ -330,7 +330,7 @@ extern u8 D_80120194[];
 extern s32 func_8012C2D0(void);
 extern s32 func_8012C31C(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern u8 D_80078EAE;
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
@@ -544,7 +544,7 @@ extern void func_80131F28(Unkstruct_80126B58 *a0);
 extern void func_80131F64(Unkstruct_80126B58 *a0);
 extern void func_80131FA0(Unkstruct_80126B58 *a0);
 extern void func_80131FDC(Unkstruct_80126B58 *a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_80132018(Unkstruct_801202A0 *param_1);
 extern void func_801320D0(void);
 extern void func_801320D8(Unkstruct_801202A0 *param_1);
@@ -658,7 +658,7 @@ extern void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work);
 extern void func_80139680(struct S8013A0A4 *arg0, u8 * arg1);
 extern u16 D_800B99D8;
 extern int func_80137D08(int arg0, int arg1, short arg2);
-extern void func_80137FD8(struct S8013A0A4 *a0, CVECTOR *a1, P_TAG *a2, s32 a3);
+extern void func_80137FD8(struct S8013A0A4 *a0, CVECTOR *a1, POLY_G4 *a2, s32 a3);
 extern void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work);
 
 
@@ -1101,28 +1101,28 @@ void func_8013B274(P_TAG *a0, s32 a1, void *a2)
 
     extern s16 D_8017EAC8, D_8017EACA, D_8017EACC, D_8017EACE, D_8017EAD0, D_8017EAD2;
     extern u16 D_800D45F6;
-    u8 *p;
+    POLY_FT4 *p;
     s32 L[10];
     s16 sa;
     s32 quot;
     s16 ang;
 
-    p = (u8 *)func_80010A08(0x28);
-    p[3] = 9;
-    p[7] = 0x2C;
-    p[4] = 0x80;
-    p[5] = 0x80;
-    p[6] = 0x80;
-    *(s16 *)(p + 0x16) = 0x37;
-    *(s16 *)(p + 0xE) = 0x6FD6;
-    p[0xC] = 0xE0;
-    p[0xD] = 0;
-    p[0x14] = 0xEF;
-    p[0x15] = 0;
-    p[0x1C] = 0xE0;
-    p[0x1D] = 0xF;
-    p[0x24] = 0xEF;
-    p[0x25] = 0xF;
+    p = (POLY_FT4 *)((u8 *)func_80010A08(0x28));
+    *(u8 *)((u8 *)p + 0x3) = 9;
+    p->code = 0x2C;
+    p->r0 = 0x80;
+    p->g0 = 0x80;
+    p->b0 = 0x80;
+    p->tpage = 0x37;
+    p->clut = 0x6FD6;
+    p->u0 = 0xE0;
+    p->v0 = 0;
+    p->u1 = 0xEF;
+    p->v1 = 0;
+    p->u2 = 0xE0;
+    p->v2 = 0xF;
+    p->u3 = 0xEF;
+    p->v3 = 0xF;
 
     sa = (s16)a1;
     if (sa == 0) {
@@ -1160,14 +1160,14 @@ void func_8013B274(P_TAG *a0, s32 a1, void *a2)
     gte_ldv0(L); gte_rtv0();
     gte_stlvnl((u8 *)L + 0x18);
 
-    *(s16 *)(p + 8) = ((Unkstruct_8013B274_3 *)L)->unk8;
-    *(s16 *)(p + 0xA) = ((Unkstruct_8013B274_3 *)L)->unkC;
-    *(s16 *)(p + 0x10) = *(s32 *)((u8 *)L + 8) + ((Unkstruct_8013B274_3 *)L)->unk18;
-    *(s16 *)(p + 0x12) = *(s32 *)((u8 *)L + 0xC);
-    *(s16 *)(p + 0x18) = *(volatile s32 *)((u8 *)L + 8);
-    *(s16 *)(p + 0x1A) = *(volatile s32 *)((u8 *)L + 0xC) + ((Unkstruct_8013B274_3 *)L)->unk1C;
-    *(s16 *)(p + 0x20) = *(volatile s32 *)((u8 *)L + 8) + *(s32 *)((u8 *)L + 0x18);
-    *(s16 *)(p + 0x22) = *(volatile s32 *)((u8 *)L + 0xC) + *(s32 *)((u8 *)L + 0x1C);
+    p->x0 = ((Unkstruct_8013B274_3 *)L)->unk8;
+    p->y0 = ((Unkstruct_8013B274_3 *)L)->unkC;
+    CAST_ALIAS(s16, (u8 *)p, 0x10) = *(s32 *)((u8 *)L + 8) + ((Unkstruct_8013B274_3 *)L)->unk18;
+    CAST_ALIAS(s16, (u8 *)p, 0x12) = *(s32 *)((u8 *)L + 0xC);
+    p->x2 = *(volatile s32 *)((u8 *)L + 8);
+    CAST_ALIAS(s16, (u8 *)p, 0x1A) = *(volatile s32 *)((u8 *)L + 0xC) + ((Unkstruct_8013B274_3 *)L)->unk1C;
+    CAST_ALIAS(s16, (u8 *)p, 0x20) = *(volatile s32 *)((u8 *)L + 8) + *(s32 *)((u8 *)L + 0x18);
+    p->y3 = *(volatile s32 *)((u8 *)L + 0xC) + *(s32 *)((u8 *)L + 0x1C);
 
     ((P_TAG *)p)->addr = a0->addr;
     a0->addr = (u32)p;

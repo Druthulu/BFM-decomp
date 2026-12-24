@@ -190,7 +190,7 @@ void func_800CCF14(Unkstruct_80126B58 *a0) {
 }
 
 
-void func_800CCF50(Unkstruct_80126B58 *a0) {
+void func_800CCF50(Ent_80164930_80164930 *a0) {
 
     extern s32 func_80146578(void);
     extern void func_8001CD50(Unkstruct_800B5BD8 *a0, s32 a1);
@@ -198,7 +198,7 @@ void func_800CCF50(Unkstruct_80126B58 *a0) {
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
     extern void func_800CD1F4(Unkstruct_80126B58 *a0, void *a1);
     extern s32 func_800CD258(void *a0, Poly12Obj *a1);
-    extern void func_800CD27C(Unkstruct_80126B58 *a0);
+    extern void func_800CD27C(Ent_80164930_80164930 *a0);
     extern void guess_NextStep(void *);
     extern void guess_FreeObjectAndSubObject_23(void);
     extern u8 D_800CD704[];
@@ -209,7 +209,7 @@ void func_800CCF50(Unkstruct_80126B58 *a0) {
     Unkstruct_80126B58 *s2;
     s32 s3;
 
-    s2 = (Unkstruct_80126B58 *)(*(s32 *)((u8 *)a0 + 0x4C));
+    s2 = (Unkstruct_80126B58 *)a0->unk4C.val;
     s0 = (s32)((void *(*)(void))func_80146578)();
     s3 = (s32)&D_800CD704;
     a0->unk20.val = (s32)s0;
@@ -237,7 +237,7 @@ void func_800CCF50(Unkstruct_80126B58 *a0) {
 
 
 s32 func_800CD258(void *a0, Poly12Obj *a1);
-void func_800CD27C(Unkstruct_80126B58 *a0);
+void func_800CD27C(Ent_80164930_80164930 *a0);
 void func_800CD31C(s32 arg0);
 
 
@@ -344,7 +344,7 @@ extern void func_800126C4(s32 a0, s32 a1);
 extern void func_800123F0(s32 a0, s32 a1);
 extern void func_80012558(s32 a0, s32 a1);
 
-void func_800CD27C(Unkstruct_80126B58 *a0) {
+void func_800CD27C(Ent_80164930_80164930 *a0) {
     MATRIX buf;
     s32 rest[2]; /* T21.c16: frame tail of the 0x28 rotation buffer (never touched) */
     Unkstruct_800B5BD8 *obj;
@@ -394,7 +394,7 @@ void func_800CD3C8(Unkstruct_80126B58 *a0) {
 }
 
 
-void func_800CD404(void *a0) {
+void func_800CD404(Ent_80164930_80164930 *a0) {
     extern s32 func_80146578(void);
     extern void func_8001CD50(Unkstruct_800B5BD8 *a0, s32 a1);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
@@ -409,22 +409,22 @@ void func_800CD404(void *a0) {
 
     Unkstruct_800B5BD8 *s0;
     s32 s1;
-    s32 s2;
+    Ent_80164930_80164930 *s2;
     s32 s3;
 
     s32 v;
 
-    s2 = *(s32 *)(a0 + 0x4C);
+    s2 = a0->unk4C.val;
     {
         s32 base;
         s32 val;
         base = (s32)&D_800CD764;
-        val = ((Unkstruct_80126B58 *)a0)->unk50 << 6;
+        val = a0->f50.val << 6;
         s3 = val + base;
     }
     func_8013C9C4(&D_800D3428);
     s0 = (s32)((void *(*)(void))func_80146578)();
-    ((Unkstruct_80126B58 *)a0)->unk20.val = (s32)s0;
+    a0->unk20.val = (s32)s0;
 
     if (s0 != 0) {
         func_8001CD50(s0, s3);
@@ -434,19 +434,19 @@ void func_800CD404(void *a0) {
         s0->head.unk18.w.unk1A.u = 0;
         {
             MATRIX *dstp;
-            MATRIX *srcp;
-            dstp = (MATRIX *)((((Unkstruct_80126B58 *)a0)->unk50 << 5) + (s32)&D_800CD964);
+            s32 srcp;
+            dstp = (MATRIX *)((a0->f50.val << 5) + (s32)&D_800CD964);
             s0->unk34.s = (s32)dstp;
-            srcp = (MATRIX *)(((Unkstruct_80126B58 *)*(s32 *)(a0 + 0x4C))->unk20.val);
-            srcp = (MATRIX *)(*(s32 *)((u8 *)srcp + 0x34));
+            srcp = ((Unkstruct_80126B58 *)a0->unk4C.val)->unk20.val;
+            srcp = *(s32 *)(srcp + 0x34);
             *(MATRIX *)dstp = *(MATRIX *)srcp;
         }
-        ((Unkstruct_80126B58 *)a0)->unk4.i.hi.s = CAST_SIGN(u16, s2, 6);
-        v = CAST_SIGN(u16, s2, 0xA);
-        ((Unkstruct_80126B58 *)a0)->unk8.i.hi.s = v;
-        ((Unkstruct_80126B58 *)a0)->unk60.u = v;
-        ((Unkstruct_80126B58 *)a0)->unkC.i.hi.s = CAST_SIGN(u16, s2, 0xE);
-        ((Unkstruct_80126B58 *)a0)->unk62.u = ((Unkstruct_80126B58 *)s2)->unk1C;
+        a0->unk4.i.hi.s = CAST_SIGN(u16, (u8 *)s2, 6);
+        v = CAST_SIGN(u16, (u8 *)s2, 0xA);
+        a0->unk8.i.hi.s = v;
+        a0->unk60.u = v;
+        a0->unkC.i.hi.s = CAST_SIGN(u16, (u8 *)s2, 0xE);
+        a0->unk62.u = s2->unk10.w.unk1C;
         guess_SetWaitTimer_2((s32 *)a0, 0x20);
         func_800CD670(a0, (void *)s3);
         ((void (*)(void *, void *))func_800CD6D4)((void *)a0, (void *)s3);

@@ -3,7 +3,7 @@
 extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 extern void func_80015954(SVECTOR *a0, s32 a1);
-s32 func_8016380C(struct Unkstruct_801202A0 *a0, s32 a1) {
+s32 func_8016380C(Ent_80164930_80164930 *a0, s32 a1) {
     Unkstruct_8013B83C local;
     s32 ret;
     local = a0->unk44.m;

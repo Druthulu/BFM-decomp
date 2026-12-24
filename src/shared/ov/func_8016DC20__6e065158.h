@@ -9,13 +9,13 @@ void func_8016DC20(Unkstruct_8011D030 *param_1) {
     u16 *psVar1;
     s32 iVar2;
     Unkstruct_8011D030 *iVar3;
-    s32 iVar4;
+    Unkstruct_80126B58 *iVar4;
     s16 i;
     s16 sp[6];
 
     i = 0;
     psVar1 = (u16 *)&guess_g_SmallObjectPool;
-    iVar4 = param_1->unk34.val;
+    iVar4 = (Unkstruct_80126B58 *)param_1->unk34.val;
     do {
         if ((psVar1 != (u16 *)param_1) && (*psVar1 == 0x34)) goto end;
         i = i + 1;
@@ -42,8 +42,8 @@ void func_8016DC20(Unkstruct_8011D030 *param_1) {
     func_800D23D0(&sp[4]);
     i = 0;
     do {
-        iVar3 = guess_SpawnSmallObject(0x12, param_1, *(s16 *)(iVar4 + 6),
-                              *(s16 *)(iVar4 + 0xa), *(s16 *)(iVar4 + 0xe),
+        iVar3 = guess_SpawnSmallObject(0x12, param_1, iVar4->unk4.i.hi.s,
+                              iVar4->unk8.i.hi.s, iVar4->unkC.i.hi.s,
                               i, 0);
         if (iVar3 != 0) {
             iVar3->unk10.i.hi.u = sp[4];
@@ -54,10 +54,10 @@ void func_8016DC20(Unkstruct_8011D030 *param_1) {
     } while (i < 3);
     goto end;
 ddb0:
-    if (((D_8018F4B8 != *(s16 *)(iVar4 + 6)) || (D_8018F4BC != *(s16 *)(iVar4 + 0xe))) &&
+    if (((D_8018F4B8 != iVar4->unk4.i.hi.s) || (D_8018F4BC != iVar4->unkC.i.hi.s)) &&
         (iVar2 = func_800D21C4((s32)param_1, D_8018257C, 0x18), iVar2 != 0)) {
-        D_8018F4B8 = *(u16 *)(iVar4 + 6);
-        D_8018F4BC = *(u16 *)(iVar4 + 0xe);
+        D_8018F4B8 = iVar4->unk4.i.hi.u;
+        D_8018F4BC = CAST_ALIAS(u16, (u8 *)iVar4, 0xe);
         func_800D1FC8((s32)param_1, 7);
         *(s32 *)((u8 *)param_1 + 0x20) = iVar2;
         *(u16 *)(iVar2 + 0x1a) = 0x3000;

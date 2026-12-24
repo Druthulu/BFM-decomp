@@ -543,19 +543,19 @@ void func_800CD708(Ent_80164930_80164930 *param_1)
 
 
 extern Unkstruct_8001C9D0 *func_8014659C(void);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1);
-extern void func_800CD96C(Unkstruct_80126B58 *param_1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
+extern void func_800CD96C(Ent_80164930_80164930 *param_1);
 extern void guess_NextStep(void *a0);
 extern s32 D_800CE8CC;
 extern s16 D_800CE8D4;
 extern void guess_FreeObjectAndSubObject_26(void);
 
-void func_800CD7D8(Unkstruct_80126B58 *a0) {
+void func_800CD7D8(Ent_80164930_80164930 *a0) {
     Unkstruct_8001C9D0 *s0;
     Unkstruct_80126B58 *s2;
-    s2 = (Unkstruct_80126B58 *)(*(s32 *)((u8 *)a0 + 0x4C));
+    s2 = (Unkstruct_80126B58 *)a0->unk4C.val;
     s0 = (Unkstruct_8001C9D0 *)func_8014659C();
-    a0->unk20.m = s0;
+    a0->unk20.p = s0;
     if (s0 != 0) {
         guess_InitModelObject(s0, (s32)&D_800CE8CC);
         s0->head.unk4.s |= 0x50000000;
@@ -572,7 +572,7 @@ void func_800CD7D8(Unkstruct_80126B58 *a0) {
 
 
 extern s32 rand(void);
-extern void func_800CD96C(Unkstruct_80126B58 *param_1);
+extern void func_800CD96C(Ent_80164930_80164930 *param_1);
 
 void func_800CD884(Unkstruct_80126B58 *arg0) {
     RenderHead *s0;
@@ -614,7 +614,7 @@ void guess_FreeObjectAndSubObject_26(void) {
 }
 
 
-void func_800CD96C(Unkstruct_80126B58 *param_1) {
+void func_800CD96C(Ent_80164930_80164930 *param_1) {
     extern void func_80013F3C(void *a0);
     extern void RotMatrixY(s32 a0, void *a1);
     extern void func_80048D9C(void *a0, void *a1);
@@ -624,7 +624,7 @@ void func_800CD96C(Unkstruct_80126B58 *param_1) {
     Unkstruct_8001C9D0 *hdr;
     RenderHead *model;
 
-    work = (Unkstruct_80126B58 *)(*(s32 *)((u8 *)param_1 + 0x4C));
+    work = (Unkstruct_80126B58 *)param_1->unk4C.val;
     hdr = work->unk20.m;
     model = param_1->unk20.h;
     param_1->unk4.i.hi.s = hdr->unk34.f.unk48;
@@ -791,7 +791,7 @@ extern void guess_NextStep(void *a0);
 extern void func_8014ACC0(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_FreeObjectAndSubObject_28(void);
 
-void func_800CDD9C(Unkstruct_80126B58 *param_1) {
+void func_800CDD9C(Ent_80164930_80164930 *param_1) {
     extern u8 D_800CE068[];
     extern s16 D_800CE8D4;
     Unkstruct_80126B58 *iVar1;
@@ -799,9 +799,9 @@ void func_800CDD9C(Unkstruct_80126B58 *param_1) {
     u16 d;
     u16 x;
 
-    iVar1 = (Unkstruct_80126B58 *)(*(s32 *)((u8 *)param_1 + 0x4C));
+    iVar1 = (Unkstruct_80126B58 *)param_1->unk4C.val;
     iVar2 = (Unkstruct_800B5BD8 *)func_80146578();
-    param_1->unk20.val = (s32)iVar2;
+    param_1->unk20.s = iVar2;
     if (iVar2 != 0) {
         func_8001CC3C(iVar2, D_800CE068, 0x200, 0x100);
         iVar2->head.unk24.b.unk27.u = 8;

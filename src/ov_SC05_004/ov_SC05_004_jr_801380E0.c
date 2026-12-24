@@ -327,7 +327,7 @@ extern u8 D_80120194[];
 extern s32 func_8012C2D0(void);
 extern s32 func_8012C31C(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern u8 D_80078EAE;
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
@@ -542,7 +542,7 @@ extern void func_80131FA0(void *a0);
 extern void (*D_80181BF4[])(void);
 extern void func_80131FDC(void *a0);
 extern void func_801320D0(void);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern int D_80181B9C;
 extern void func_801320D8(int param_1);
 extern s32 func_80132144(s32 param_1);
@@ -652,7 +652,7 @@ extern short D_80126A0A;
 extern s16 D_801269F4;
 extern int D_800A5E60;
 extern int func_80137D08(int arg0, int arg1, short arg2);
-extern void func_80137FD8(struct S8013A0A4 *a0, CVECTOR *a1, P_TAG *a2, s32 a3);
+extern void func_80137FD8(struct S8013A0A4 *a0, CVECTOR *a1, POLY_G4 *a2, s32 a3);
 
 /* func_801380E0 (ov_SC01_077_a, 438 ins, jtbl_801D81F0) — Phase 26 crack
  * Script-command interpreter: for(;;) fetch cmd byte, dispatch (>=0x20 -> extern

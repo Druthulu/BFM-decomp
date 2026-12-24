@@ -208,15 +208,15 @@ extern void func_800CB7FC(s32 a0);
 extern u8 D_800CC150[];
 extern u8 D_800CC298[];
 
-void func_800CB2CC(s32 arg0) {
+void func_800CB2CC(Ent_80164930_80164930 *arg0) {
     Unkstruct_80126B58 *s2;
     Unkstruct_8001C9D0 *s0;
     RenderHead *v;
     u16 h;
 
-    s2 = (Unkstruct_80126B58 *)(*(s32 *)(arg0 + 0x4C));
+    s2 = (Unkstruct_80126B58 *)arg0->unk4C.val;
     s0 = (Unkstruct_8001C9D0 *)func_8014659C();
-    ((Unkstruct_80126B58 *)arg0)->unk20.m = s0;
+    arg0->unk20.p = s0;
     if (s0 != 0) {
         func_8001C2C4(s0);
         v = s2->unk20.h;
@@ -226,11 +226,11 @@ void func_800CB2CC(s32 arg0) {
         s0->head.unk18.w.unk1C.u = 0x1000;
         s0->head.unk10.w.unk12.u = h;
         guess_SetWaitTimer_2((s32 *)arg0, 0x20);
-        guess_TransformPosByObjMatrix(s2, arg0 + 4);
-        ((Unkstruct_80126B58 *)arg0)->unk58 = (u32)&D_800CC150[0];
-        ((Unkstruct_80126B58 *)arg0)->unk60.u = 0;
-        ((Unkstruct_80126B58 *)arg0)->unk62.u = 0;
-        ((Unkstruct_80126B58 *)arg0)->unk64.u = 0;
+        guess_TransformPosByObjMatrix(s2, (u8 *)arg0 + 4);
+        arg0->unk58.w.unk58 = (u32)&D_800CC150[0];
+        arg0->unk60.u = 0;
+        arg0->unk62.u = 0;
+        arg0->unk64.u = 0;
         func_801466B4(0x28, arg0, 0, 0, 1);
         func_801466B4(0x28, arg0, 1, 0, 1);
         memcpy(&D_800CC298[0], (void *)((u8 *)s2 + 0x154), 8);
@@ -246,14 +246,14 @@ extern s32 guess_TickWaitTimer_2(void *a0);
 extern void guess_ClearMoveVector(void *a0);
 extern void guess_NextStep(void *a0);
 
-void func_800CB3E0(s32 a0) {
+void func_800CB3E0(Ent_80164930_80164930 *a0) {
     RenderHead *s0;
     u16 w;
 
-    s0 = (RenderHead *)CAST_SIGN(u8 *, a0, 0x20);
-    func_800CB82C(a0, ((Unkstruct_80126B58 *)a0)->unk58);
+    s0 = (RenderHead *)(CAST_SIGN(u8 *, (u8 *)a0, 0x20));
+    func_800CB82C(a0, a0->unk58.w.unk58);
 
-    CAST_SIGN(u16, a0, 0xA) -= 1;
+    CAST_SIGN(u16, (u8 *)a0, 0xA) -= 1;
 
     w = s0->unk18.w.unk18.u;
     w += 0x100;
@@ -448,7 +448,7 @@ void func_800CB82C(Unkstruct_80126B58 *a0, Base_CBA44_t *a1)
 {
     Src_80017930 q; /* T21.c21: was u8 lo[0x30] + struct Mid mid (its +0x30 tail) */
     u8 src[8];
-    BlockData dstc;
+    u8 dstc[8];
     SV_CBA44_t out1[4];
     MATRIX mz; /* T21.c18: was MZ (packed u8 mat[0x14] + u32 zz[3]: the rotation and translation of one MATRIX) */
     RECT hb;
@@ -469,17 +469,17 @@ void func_800CB82C(Unkstruct_80126B58 *a0, Base_CBA44_t *a1)
     guess_CopyVec3HighHalves((s32)((s8 *)a0 + 4), (s32 *)src);
     chk = func_8012EF34((s32)src, (s32)D_800CC290);
     if ((chk & ~0x1000) == 0) {
-        *(Blk8_md_MAIN_027 *)((u8 *)&dstc) = *(Blk8_md_MAIN_027 *)D_800CC290;
+        *(Blk8_md_MAIN_027 *)dstc = *(Blk8_md_MAIN_027 *)D_800CC290;
         s5v = *(u16 *)((s8 *)a1 + 0x16) + 3;
         func_80017DC4((void *)((s8 *)p + 0x18), &mz);
-        p = (s32 *)((u8 *)&dstc);
+        p = (s32 *)dstc;
         mz.t[2] = 0;
         mz.t[1] = 0;
         mz.t[0] = 0;
         gte_SetRotMatrix(&mz);
         gte_SetTransMatrix(&mz);
         p6 = (s32 *)D_800CC1C0;
-        w = *(u16 *)(((u8 *)&dstc) + 4);
+        w = *(u16 *)(dstc + 4);
         out1[3].vz = w;
         out1[2].vz = w;
         out1[1].vz = w;
@@ -660,7 +660,7 @@ extern void func_8001CD04(Unkstruct_800B5BD8 *, s32);
 extern void guess_BuildCircle12Points(s32, s32);
 extern void func_800CC024(Ent_80164930_80164930 *a0p);
 
-void func_800CBF28(s32 p1)
+void func_800CBF28(Ent_80164930_80164930 *p1)
 {
     Unkstruct_800B5BD8 *v0;
     Unkstruct_800B5BD8 *r;
@@ -669,15 +669,15 @@ void func_800CBF28(s32 p1)
     base = (s32)&D_800CC250;
     v0 = ((s32 (*)(void))func_80146578)();
     r = (s32)v0;
-    ((Unkstruct_80126B58 *)p1)->unk20.val = (s32)v0;
+    p1->unk20.s = v0;
     if (v0 != 0) {
         func_8001CD04(v0, base);
-        if (((Unkstruct_80126B58 *)p1)->unk50 == 0) {
+        if (p1->f50.val == 0) {
             guess_BuildCircle12Points(base, 0x20);
             D_800CC254 = 0;
             *(u32 *)base = 0x202000;
         }
-        ((Unkstruct_80126B58 *)p1)->unk60.u = 0;
+        p1->unk60.u = 0;
         r->head.unk4.u |= 0x50000000;
         func_800CC024(p1);
         guess_NextStep((void *)p1);

@@ -2,10 +2,10 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80144458(Unkstruct_801202A0 *arg0) {
     s32 temp_s0;
-    RenderHead *temp_s2;
+    Unkstruct_800B5BD8 *temp_s2;
     void *temp_v0;
 
-    temp_s2 = (RenderHead *)arg0->unkCC.p;
+    temp_s2 = (Unkstruct_800B5BD8 *)arg0->unkCC.p;
     if (arg0->unk70.s == 0) {
         temp_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x64), void **, 0x20);
         if (temp_v0 != NULL) {
@@ -15,10 +15,10 @@ void func_80144458(Unkstruct_801202A0 *arg0) {
             guess_ApplyAccelAndVelocity(arg0);
         }
     }
-    temp_s2->unk8.w.unk8.u = (u16) arg0->unk4.i.hi.u;
-    temp_s2->unk8.w.unkA.u = (u16) arg0->unk8.i.hi.u;
-    temp_s2->unk8.w.unkC.u = (u16) arg0->unkC.i.hi.u;
-    if (guess_StepPairSequence(temp_s2, (u8 *)arg0 + 0xD0) != 0) {
+    temp_s2->head.unk8.w.unk8.u = (u16) arg0->unk4.i.hi.u;
+    temp_s2->head.unk8.w.unkA.u = (u16) arg0->unk8.i.hi.u;
+    temp_s2->head.unk8.w.unkC.u = (u16) arg0->unkC.i.hi.u;
+    if (guess_StepPairSequence(&temp_s2->head, (u8 *)arg0 + 0xD0) != 0) {
         guess_ZeroMemory(temp_s2, 0x38);
         guess_FreeActor(arg0);
     }

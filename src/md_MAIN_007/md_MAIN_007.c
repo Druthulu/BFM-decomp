@@ -272,28 +272,28 @@ extern u32 wD_800AA60C[] __asm__("D_800AA60C");
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_800CF408(s32 x, s32 y) {
-    u8 *p;
+    Sprt24 *p;
     u32 m24;
 
-    p = D_800A5E60;
+    p = (Sprt24 *)D_800A5E60;
     x -= 0xA0;
     y -= 0x78;
 
-    *(u8 *)(p + 0x3) = 5;
-    *(u32 *)(p + 0x4) = 0xE1000086;
-    *(u8 *)(p + 0xB) = 0x64;
-    *(u16 *)(p + 0x12) = 0x7980;
-    *(u8 *)(p + 0x8) = *(u8 *)(p + 0x9) = *(u8 *)(p + 0xA) = 0x80;
-    *(s16 *)(p + 0xC) = x;
-    *(s16 *)(p + 0xE) = y;
-    *(u8 *)(p + 0x10) = 0x20;
-    *(u8 *)(p + 0x11) = 0;
-    *(s16 *)(p + 0x14) = 0xA0;
-    *(s16 *)(p + 0x16) = 0x100;
+    p->unk0.b.len = 5;
+    CAST_ALIAS(u32, (u8 *)p, 0x4) = 0xE1000086;
+    p->code = 0x64;
+    CAST_ALIAS(u16, (u8 *)p, 0x12) = 0x7980;
+    p->r0 = p->g0 = p->b0 = 0x80;
+    CAST_ALIAS(s16, (u8 *)p, 0xC) = x;
+    CAST_ALIAS(s16, (u8 *)p, 0xE) = y;
+    p->u0 = 0x20;
+    p->v0 = 0;
+    CAST_ALIAS(s16, (u8 *)p, 0x14) = 0xA0;
+    CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     m24 = 0x00FFFFFF;
     {
         u32 v = (wD_800AA60C[(u16)guess_g_DoubleBufferIndex * 0x1000] & m24) & m24;
-        u32 t = *(u32 *)p;
+        u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         *(u32 *)p = t;
@@ -302,22 +302,22 @@ void func_800CF408(s32 x, s32 y) {
         s32 oi = (u16)guess_g_DoubleBufferIndex * 0x1000;
         wD_800AA60C[oi] = (wD_800AA60C[oi] & 0xFF000000) | ((u32)p & m24);
     }
-    p += 0x18;
+    p += 1;
 
-    *(u8 *)(p + 0x3) = 5;
-    *(u32 *)(p + 0x4) = 0xE1000087;
-    *(u8 *)(p + 0xB) = 0x64;
-    *(u16 *)(p + 0x12) = 0x7980;
-    *(u8 *)(p + 0x8) = *(u8 *)(p + 0x9) = *(u8 *)(p + 0xA) = 0x80;
-    *(s16 *)(p + 0xC) = x + 0xA0;
-    *(s16 *)(p + 0xE) = y;
-    *(u8 *)(p + 0x10) = 0x40;
-    *(u8 *)(p + 0x11) = 0;
-    *(s16 *)(p + 0x14) = 0xA0;
-    *(s16 *)(p + 0x16) = 0x100;
+    p->unk0.b.len = 5;
+    p->tpage = 0xE1000087;
+    p->code = 0x64;
+    p->clut = 0x7980;
+    p->r0 = p->g0 = p->b0 = 0x80;
+    p->x0 = x + 0xA0;
+    p->y0 = y;
+    p->u0 = 0x40;
+    p->v0 = 0;
+    p->w = 0xA0;
+    p->h = 0x100;
     {
         u32 v = (wD_800AA60C[(u16)guess_g_DoubleBufferIndex * 0x1000] & m24) & m24;
-        u32 t = *(u32 *)p;
+        u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         *(u32 *)p = t;
@@ -326,22 +326,22 @@ void func_800CF408(s32 x, s32 y) {
         s32 oi = (u16)guess_g_DoubleBufferIndex * 0x1000;
         wD_800AA60C[oi] = (wD_800AA60C[oi] & 0xFF000000) | ((u32)p & m24);
     }
-    p += 0x18;
+    p += 1;
 
-    *(u8 *)(p + 0x3) = 5;
-    *(u32 *)(p + 0x4) = 0xE1000096;
-    *(u8 *)(p + 0xB) = 0x64;
-    *(u16 *)(p + 0x12) = 0x7980;
-    *(u8 *)(p + 0x8) = *(u8 *)(p + 0x9) = *(u8 *)(p + 0xA) = 0x80;
-    *(s16 *)(p + 0xC) = x;
-    *(s16 *)(p + 0xE) = y + 0x100;
-    *(u8 *)(p + 0x10) = 0x20;
-    *(u8 *)(p + 0x11) = 0;
-    *(s16 *)(p + 0x14) = 0xA0;
-    *(s16 *)(p + 0x16) = 0x100;
+    p->unk0.b.len = 5;
+    CAST_ALIAS(u32, (u8 *)p, 0x4) = 0xE1000096;
+    p->code = 0x64;
+    CAST_ALIAS(u16, (u8 *)p, 0x12) = 0x7980;
+    p->r0 = p->g0 = p->b0 = 0x80;
+    CAST_ALIAS(s16, (u8 *)p, 0xC) = x;
+    CAST_ALIAS(s16, (u8 *)p, 0xE) = y + 0x100;
+    p->u0 = 0x20;
+    p->v0 = 0;
+    CAST_ALIAS(s16, (u8 *)p, 0x14) = 0xA0;
+    CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     {
         u32 v = (wD_800AA60C[(u16)guess_g_DoubleBufferIndex * 0x1000] & m24) & m24;
-        u32 t = *(u32 *)p;
+        u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         *(u32 *)p = t;
@@ -350,22 +350,22 @@ void func_800CF408(s32 x, s32 y) {
         s32 oi = (u16)guess_g_DoubleBufferIndex * 0x1000;
         wD_800AA60C[oi] = (wD_800AA60C[oi] & 0xFF000000) | ((u32)p & m24);
     }
-    p += 0x18;
+    p += 1;
 
-    *(u8 *)(p + 0x3) = 5;
-    *(u32 *)(p + 0x4) = 0xE1000097;
-    *(u8 *)(p + 0xB) = 0x64;
-    *(u16 *)(p + 0x12) = 0x7980;
-    *(u8 *)(p + 0x8) = *(u8 *)(p + 0x9) = *(u8 *)(p + 0xA) = 0x80;
-    *(s16 *)(p + 0xC) = x + 0xA0;
-    *(s16 *)(p + 0xE) = y + 0x100;
-    *(u8 *)(p + 0x10) = 0x40;
-    *(u8 *)(p + 0x11) = 0;
-    *(s16 *)(p + 0x14) = 0xA0;
-    *(s16 *)(p + 0x16) = 0x100;
+    p->unk0.b.len = 5;
+    p->tpage = 0xE1000097;
+    p->code = 0x64;
+    p->clut = 0x7980;
+    p->r0 = p->g0 = p->b0 = 0x80;
+    CAST_ALIAS(s16, (u8 *)p, 0xC) = x + 0xA0;
+    CAST_ALIAS(s16, (u8 *)p, 0xE) = y + 0x100;
+    p->u0 = 0x40;
+    p->v0 = 0;
+    CAST_ALIAS(s16, (u8 *)p, 0x14) = 0xA0;
+    CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     {
         u32 v = (wD_800AA60C[(u16)guess_g_DoubleBufferIndex * 0x1000] & m24) & m24;
-        u32 t = *(u32 *)p;
+        u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         *(u32 *)p = t;
@@ -374,9 +374,9 @@ void func_800CF408(s32 x, s32 y) {
         s32 oi = (u16)guess_g_DoubleBufferIndex * 0x1000;
         wD_800AA60C[oi] = (wD_800AA60C[oi] & 0xFF000000) | ((u32)p & m24);
     }
-    p += 0x18;
+    p += 1;
 
-    D_800A5E60 = p;
+    D_800A5E60 = (s32)p;
 }
 
 
@@ -424,142 +424,142 @@ extern u8 D_800AA60C[];
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 
 void func_800CF6D0(s32 arg0, u32 arg1) {
-    u8 *p;
+    Sprt24 *p;
     u8 *ob;
     u32 m24;
 
-    p = D_800A5E60;
+    p = (Sprt24 *)D_800A5E60;
     arg0 -= 0xA0;
     arg1 -= 0x78;
     ob = D_800AA60C;
 
-    *(u8 *)(p + 0x3) = 5;
-    *(u32 *)(p + 0x4) = 0xE1000089;
-    *(u8 *)(p + 0xB) = 0x64;
-    *(u16 *)(p + 0x12) = 0x7940;
-    *(u8 *)(p + 0x8) = *(u8 *)(p + 0x9) = *(u8 *)(p + 0xA) = 0x80;
-    *(s16 *)(p + 0xC) = arg0;
-    *(s16 *)(p + 0xE) = arg1;
-    *(u8 *)(p + 0x10) = 0;
-    *(u8 *)(p + 0x11) = 0;
-    *(s16 *)(p + 0x14) = 0x100;
-    *(s16 *)(p + 0x16) = 0x100;
+    p->unk0.b.len = 5;
+    CAST_ALIAS(u32, (u8 *)p, 0x4) = 0xE1000089;
+    p->code = 0x64;
+    CAST_ALIAS(u16, (u8 *)p, 0x12) = 0x7940;
+    p->r0 = p->g0 = p->b0 = 0x80;
+    CAST_ALIAS(s16, (u8 *)p, 0xC) = arg0;
+    CAST_ALIAS(s16, (u8 *)p, 0xE) = arg1;
+    p->u0 = 0;
+    p->v0 = 0;
+    CAST_ALIAS(s16, (u8 *)p, 0x14) = 0x100;
+    CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     m24 = 0xFFFFFF;
     {
         u32 v = (*(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)) & m24) & m24;
-        u32 t = *(u32 *)p;
+        u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         *(u32 *)p = t;
     }
     ((P_TAG_md_MAIN_007_800CF6D0 *)(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)))->b.addr = (u32)p;
-    p += 0x18;
+    p += 1;
 
-    *(u8 *)(p + 0x3) = 5;
-    *(u32 *)(p + 0x4) = 0xE100008B;
-    *(u8 *)(p + 0xB) = 0x64;
-    *(u16 *)(p + 0x12) = 0x7940;
-    *(u8 *)(p + 0x8) = *(u8 *)(p + 0x9) = *(u8 *)(p + 0xA) = 0x80;
-    *(s16 *)(p + 0xC) = arg0 + 0x100;
-    *(s16 *)(p + 0xE) = arg1;
-    *(u8 *)(p + 0x10) = 0;
-    *(u8 *)(p + 0x11) = 0;
-    *(s16 *)(p + 0x14) = 0x100;
-    *(s16 *)(p + 0x16) = 0x100;
+    p->unk0.b.len = 5;
+    p->tpage = 0xE100008B;
+    p->code = 0x64;
+    p->clut = 0x7940;
+    p->r0 = p->g0 = p->b0 = 0x80;
+    p->x0 = arg0 + 0x100;
+    p->y0 = arg1;
+    p->u0 = 0;
+    p->v0 = 0;
+    p->w = 0x100;
+    p->h = 0x100;
     {
         u32 v = (*(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)) & m24) & m24;
-        u32 t = *(u32 *)p;
+        u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         *(u32 *)p = t;
     }
     ((P_TAG_md_MAIN_007_800CF6D0 *)(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)))->b.addr = (u32)p;
-    p += 0x18;
+    p += 1;
 
-    *(u8 *)(p + 0x3) = 5;
-    *(u32 *)(p + 0x4) = 0xE100008D;
-    *(u8 *)(p + 0xB) = 0x64;
-    *(u16 *)(p + 0x12) = 0x7940;
-    *(u8 *)(p + 0x8) = *(u8 *)(p + 0x9) = *(u8 *)(p + 0xA) = 0x80;
-    *(s16 *)(p + 0xC) = arg0 + 0x200;
-    *(s16 *)(p + 0xE) = arg1;
-    *(u8 *)(p + 0x10) = 0;
-    *(u8 *)(p + 0x11) = 0;
-    *(s16 *)(p + 0x14) = 0x100;
-    *(s16 *)(p + 0x16) = 0x100;
+    p->unk0.b.len = 5;
+    CAST_ALIAS(u32, (u8 *)p, 0x4) = 0xE100008D;
+    p->code = 0x64;
+    CAST_ALIAS(u16, (u8 *)p, 0x12) = 0x7940;
+    p->r0 = p->g0 = p->b0 = 0x80;
+    CAST_ALIAS(s16, (u8 *)p, 0xC) = arg0 + 0x200;
+    CAST_ALIAS(s16, (u8 *)p, 0xE) = arg1;
+    p->u0 = 0;
+    p->v0 = 0;
+    CAST_ALIAS(s16, (u8 *)p, 0x14) = 0x100;
+    CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     {
         u32 v = (*(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)) & m24) & m24;
-        u32 t = *(u32 *)p;
+        u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         *(u32 *)p = t;
     }
     ((P_TAG_md_MAIN_007_800CF6D0 *)(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)))->b.addr = (u32)p;
-    p += 0x18;
+    p += 1;
 
-    *(u8 *)(p + 0x3) = 5;
-    *(u32 *)(p + 0x4) = 0xE100008F;
-    *(u8 *)(p + 0xB) = 0x64;
-    *(u16 *)(p + 0x12) = 0x7940;
-    *(u8 *)(p + 0x8) = *(u8 *)(p + 0x9) = *(u8 *)(p + 0xA) = 0x80;
-    *(s16 *)(p + 0xC) = arg0 + 0x300;
-    *(s16 *)(p + 0xE) = arg1;
-    *(u8 *)(p + 0x10) = 0;
-    *(u8 *)(p + 0x11) = 0;
-    *(s16 *)(p + 0x14) = 0x40;
-    *(s16 *)(p + 0x16) = 0x100;
+    p->unk0.b.len = 5;
+    p->tpage = 0xE100008F;
+    p->code = 0x64;
+    p->clut = 0x7940;
+    p->r0 = p->g0 = p->b0 = 0x80;
+    CAST_ALIAS(s16, (u8 *)p, 0xC) = arg0 + 0x300;
+    CAST_ALIAS(s16, (u8 *)p, 0xE) = arg1;
+    p->u0 = 0;
+    p->v0 = 0;
+    CAST_ALIAS(s16, (u8 *)p, 0x14) = 0x40;
+    CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     {
         u32 v = (*(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)) & m24) & m24;
-        u32 t = *(u32 *)p;
+        u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         *(u32 *)p = t;
     }
     ((P_TAG_md_MAIN_007_800CF6D0 *)(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)))->b.addr = (u32)p;
-    p += 0x18;
+    p += 1;
 
-    *(u8 *)(p + 0x3) = 5;
-    *(u32 *)(p + 0x4) = 0xE1000086;
-    *(u8 *)(p + 0xB) = 0x64;
-    *(u16 *)(p + 0x12) = 0x7880;
-    *(u8 *)(p + 0x8) = *(u8 *)(p + 0x9) = *(u8 *)(p + 0xA) = 0x80;
-    *(s16 *)(p + 0xC) = -0xA0;
-    *(s16 *)(p + 0xE) = -0x78;
-    *(u8 *)(p + 0x10) = 0x20;
-    *(u8 *)(p + 0x11) = 0;
-    *(s16 *)(p + 0x14) = 0xA0;
-    *(s16 *)(p + 0x16) = 0x100;
+    p->unk0.b.len = 5;
+    CAST_ALIAS(u32, (u8 *)p, 0x4) = 0xE1000086;
+    p->code = 0x64;
+    CAST_ALIAS(u16, (u8 *)p, 0x12) = 0x7880;
+    p->r0 = p->g0 = p->b0 = 0x80;
+    CAST_ALIAS(s16, (u8 *)p, 0xC) = -0xA0;
+    CAST_ALIAS(s16, (u8 *)p, 0xE) = -0x78;
+    p->u0 = 0x20;
+    p->v0 = 0;
+    CAST_ALIAS(s16, (u8 *)p, 0x14) = 0xA0;
+    CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     {
         u32 v = (*(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)) & m24) & m24;
-        u32 t = *(u32 *)p;
+        u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         *(u32 *)p = t;
     }
     ((P_TAG_md_MAIN_007_800CF6D0 *)(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)))->b.addr = (u32)p;
-    p += 0x18;
+    p += 1;
 
-    *(u8 *)(p + 0x3) = 5;
-    *(u32 *)(p + 0x4) = 0xE1000087;
-    *(u8 *)(p + 0xB) = 0x64;
-    *(u16 *)(p + 0x12) = 0x7880;
-    *(u8 *)(p + 0x8) = *(u8 *)(p + 0x9) = *(u8 *)(p + 0xA) = 0x80;
-    *(s16 *)(p + 0xC) = 0;
-    *(s16 *)(p + 0xE) = -0x78;
-    *(u8 *)(p + 0x10) = 0x40;
-    *(u8 *)(p + 0x11) = 0;
-    *(s16 *)(p + 0x14) = 0xA0;
-    *(s16 *)(p + 0x16) = 0x100;
+    p->unk0.b.len = 5;
+    CAST_ALIAS(u32, (u8 *)p, 0x4) = 0xE1000087;
+    p->code = 0x64;
+    CAST_ALIAS(u16, (u8 *)p, 0x12) = 0x7880;
+    p->r0 = p->g0 = p->b0 = 0x80;
+    CAST_ALIAS(s16, (u8 *)p, 0xC) = 0;
+    CAST_ALIAS(s16, (u8 *)p, 0xE) = -0x78;
+    p->u0 = 0x40;
+    p->v0 = 0;
+    CAST_ALIAS(s16, (u8 *)p, 0x14) = 0xA0;
+    CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     {
         u32 v = (*(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)) & m24) & m24;
-        u32 t = *(u32 *)p;
+        u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
         *(u32 *)p = t;
     }
     ((P_TAG_md_MAIN_007_800CF6D0 *)(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)))->b.addr = (u32)p;
-    p += 0x18;
+    p += 1;
 
-    D_800A5E60 = p;
+    D_800A5E60 = (s32)p;
 }
 

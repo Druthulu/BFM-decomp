@@ -181,7 +181,7 @@ void func_800CB2C8(Ent_80164930_80164930 *arg0) {
 }
 
 
-void func_800CB324(Unkstruct_80126B58 *a0) {
+void func_800CB324(Ent_80164930_80164930 *a0) {
     extern Unkstruct_8001C9D0 *func_8014659C(void);
     extern void func_8001C2C4(Unkstruct_8001C9D0 *a0);
     extern void func_800CB4C8(void *a0);
@@ -194,7 +194,7 @@ void func_800CB324(Unkstruct_80126B58 *a0) {
     Unkstruct_80126B58 *iVar2;
     s32 iVar4;
 
-    iVar2 = (Unkstruct_80126B58 *)(*(s32 *)((u8 *)a0 + 0x4C));
+    iVar2 = (Unkstruct_80126B58 *)a0->unk4C.val;
     iVar1 = ((s32 (*)(void))func_8014659C)();
     a0->unk20.val = (s32)iVar1;
     if (iVar1 != 0) {
@@ -467,7 +467,7 @@ void func_800CBD0C(Ent_80164930_80164930 *arg0) {
 }
 
 
-void func_800CBD68(Unkstruct_80126B58 *a0) {
+void func_800CBD68(Ent_80164930_80164930 *a0) {
     extern s32 D_800CC830;
     extern s32 D_800CC834;
     extern s32 func_80146578(void);
@@ -483,7 +483,7 @@ void func_800CBD68(Unkstruct_80126B58 *a0) {
     Unkstruct_800B5BD8 *iVar2;
     void *ptr;
 
-    iVar1 = *(s32 *)((u8 *)a0 + 0x4C);
+    iVar1 = a0->unk4C.val;
     iVar2 = ((s32 (*)(void))func_80146578)();
     ptr = &D_800CC830;
     a0->unk20.val = (s32)iVar2;

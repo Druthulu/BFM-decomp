@@ -6,7 +6,7 @@ void func_8013DD68() {
     extern u8 D_800BA0E4[];
     extern u8 D_8017FC1C[];
 
-    P_TAG *p;
+    u32 *p;
     u16 uVar1;
     u16 *puVar16;
     u16 *q;
@@ -22,16 +22,16 @@ void func_8013DD68() {
 
     pbase = ((u8 *)guess_g_RenderWork);
     puVar16 = (*(u16 * *)&D_8018E774);
-    p = (P_TAG *)((*(u32 * *)&D_800A5E60));
+    p = (*(u32 * *)&D_800A5E60);
     uVar1 = *puVar16;
     puVar16 = puVar16 + 1;
 
     buf = ((DrawEnv_8013DD68 *)(pbase + 0x38))[D_800AF7B8];
     *((u8 *)&buf + 0x18) = 0;
     SetDrawEnv(p, &buf);
-    p->addr = *(u32 *)OTE;
+    ((P_TAG_8013DD68 *)p)->addr = *(u32 *)OTE;
     OTE->addr = (u32)p;
-    p = (P_TAG *)((u32 *)p + 0x10);
+    p = p + 0x10;
     iVar14 = 0;
     if (uVar1 != 0) {
         int c5 = 5;
@@ -55,17 +55,17 @@ void func_8013DD68() {
             puVar16 = puVar16 + 8;
             *(u16 *)((int)puVar10 + -4) = q[-2];
             *(u16 *)((int)puVar10 + -2) = q[-1];
-            p->addr = *(u32 *)OTE;
+            ((P_TAG_8013DD68 *)p)->addr = *(u32 *)OTE;
             puVar10 = puVar10 + 0xc;
             OTE->addr = (u32)p;
-            p = (P_TAG *)((u32 *)p + 6);
+            p = p + 6;
             q = q + 8;
         } while (iVar14 < (int)(u32)uVar1);
     }
     SetDrawEnv(p, D_8017FC1C);
-    p->addr = *(u32 *)OTE;
+    ((P_TAG_8013DD68 *)p)->addr = *(u32 *)OTE;
     OTE->addr = (u32)p;
-    p = (P_TAG *)((u32 *)p + 0x10);
-    (*(u32 * *)&D_800A5E60) = (s32)p;
+    p = p + 0x10;
+    (*(u32 * *)&D_800A5E60) = p;
     return;
 }

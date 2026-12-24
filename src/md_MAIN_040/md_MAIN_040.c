@@ -93,10 +93,10 @@ void func_800CAFC4(Ent_80164930_80164930 *a0) {
 }
 
 
-void func_800CB038(Unkstruct_80126B58 *a0) {
+void func_800CB038(Ent_80164930_80164930 *a0) {
     extern s32 D_800CBD74;
     extern Unkstruct_8001C9D0 *func_8014659C(void);
-    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1);
+    extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
     extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
@@ -205,7 +205,7 @@ L2E4:
 }
 
 
-void func_800CB304(Unkstruct_80126B58 *a0) {
+void func_800CB304(Ent_80164930_80164930 *a0) {
     extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     extern s32 guess_TickWaitTimer_2(void *a0);
     extern void guess_NextStep(void *a0);

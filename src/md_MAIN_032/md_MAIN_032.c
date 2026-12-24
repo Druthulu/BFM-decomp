@@ -104,16 +104,16 @@ extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 extern void guess_NextStep(void *a0);
 extern void guess_FreeObjectAndSubObject_2(void);
 
-void func_800CB0B0(Unkstruct_80126B58 *arg0) {
+void func_800CB0B0(Ent_80164930_80164930 *arg0) {
     extern u16 D_800CC3C4;
     Unkstruct_8001C9D0 *s0;
     Unkstruct_80126B58 *s2;
     s32 flag;
     Unkstruct_8001C9D0 *src;
 
-    s2 = (Unkstruct_80126B58 *)(*(s32 *)((s32)arg0 + 0x4C));
+    s2 = (Unkstruct_80126B58 *)arg0->unk4C.val;
     s0 = ((s32 (*)(void))func_8014659C)();
-    arg0->unk20.m = s0;
+    arg0->unk20.p = s0;
     if (s0 != 0) {
         func_8001C810(s0, (s32)&D_800CC3C4);
         flag = s0->head.unk4.s;

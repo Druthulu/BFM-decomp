@@ -8,34 +8,34 @@ extern s32 func_80012ABC(s32, s32, s32);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 /* $v0 at exit: lh $v0, 0x3C($sp) at ov_MAIN_012:0x80174B44; no byte-neutral return: `return 0;` moved `lh v1,60(sp)` at +0x17C, ov_MAIN_012 objdump */
-s32 func_801749C8(s32 param_1)
+s32 func_801749C8(Unkstruct_80126948 *param_1)
 {
     MATRIX m;
     SVECTOR in;
     SVECTOR out;
     s32 iVar5;
     u32 iVar4;
-    *(s32 *)(param_1 + 8) = (s16)((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)*(s16 *)(param_1 + 8), (s32)*(s16 *)(param_1 + 0xc), 4);
-    *(s32 *)(param_1 + 0x10) = (s16)((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)*(s16 *)(param_1 + 0x10), (s32)*(s16 *)(param_1 + 0x14), 4);
-    *(s16 *)(param_1 + 0x18) = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)*(s16 *)(param_1 + 0x18), (s32)*(s16 *)(param_1 + 0x20), 4);
-    *(s16 *)(param_1 + 0x1a) = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)*(s16 *)(param_1 + 0x1a), (s32)*(s16 *)(param_1 + 0x22), 4);
-    *(s16 *)(param_1 + 0x1c) = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)*(s16 *)(param_1 + 0x1c), (s32)*(s16 *)(param_1 + 0x24), 4);
-    *(s16 *)(param_1 + 0x28) = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)*(s16 *)(param_1 + 0x28), (s32)*(s16 *)(param_1 + 0x2e), 0x10);
-    *(s16 *)(param_1 + 0x2a) = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)*(s16 *)(param_1 + 0x2a), (s32)*(s16 *)(param_1 + 0x30), 0x10);
-    *(s16 *)(param_1 + 0x2c) = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)*(s16 *)(param_1 + 0x2c), (s32)*(s16 *)(param_1 + 0x32), 0x10);
+    param_1->unk8.v0.unk8 = (s16)((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk8.v1.unk0, (s32)param_1->unkC.v0.unkC.i.lo, 4);
+    param_1->unk10.val = (s16)((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk10.i.lo, (s32)param_1->unk14.v1.unk0, 4);
+    param_1->unk18.s = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk18.s, (s32)param_1->unk20.s, 4);
+    param_1->unk1A.s = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk1A.s, (s32)param_1->unk22.s, 4);
+    param_1->unk1C.s = ((s16 (*)(s32, s32, s32))func_80012ABC)((s32)param_1->unk1C.s, (s32)param_1->unk24.s, 4);
+    param_1->unk28 = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk28, (s32)param_1->unk2E, 0x10);
+    param_1->unk2A = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk2A, (s32)param_1->unk30, 0x10);
+    param_1->unk2C = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk2C, (s32)param_1->unk32, 0x10);
     iVar4 = (u16)guess_g_PlayerPosZ;
-    *(s32 *)(param_1 + 0x48) = *(s16 *)(param_1 + 0x28) + (iVar5 = (s16)guess_g_PlayerPosX);
-    *(s32 *)(param_1 + 0x4c) = *(s16 *)(param_1 + 0x2a) + (s16)guess_g_PlayerPosY;
-    *(s32 *)(param_1 + 0x50) = *(s16 *)(param_1 + 0x2c) + (s16)iVar4;
-    RotMatrixZYX(param_1 + 0x18, (s32)&m);
-    m.t[0] = *(s16 *)(param_1 + 0x28) + iVar5;
-    m.t[1] = *(s16 *)(param_1 + 0x2a) + (s16)guess_g_PlayerPosY;
-    m.t[2] = *(s16 *)(param_1 + 0x2c) + (s16)iVar4;
+    CAST_ALIAS(s32, (u8 *)param_1, 0x48) = param_1->unk28 + (iVar5 = (s16)guess_g_PlayerPosX);
+    param_1->unk3C.w.unk4C = param_1->unk2A + (s16)guess_g_PlayerPosY;
+    param_1->unk3C.w.unk50 = param_1->unk2C + (s16)iVar4;
+    RotMatrixZYX((u8 *)param_1 + 0x18, (s32)&m);
+    m.t[0] = param_1->unk28 + iVar5;
+    m.t[1] = param_1->unk2A + (s16)guess_g_PlayerPosY;
+    m.t[2] = param_1->unk2C + (s16)iVar4;
     in.vx = 0;
     in.vy = 0;
-    in.vz = (s16)*(s32 *)(param_1 + 0x10);
+    in.vz = (s16)param_1->unk10.val;
     ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m, (s32)&in, (s32)&out);
-    *(s32 *)(param_1 + 0x3c) = out.vx;
-    *(s32 *)(param_1 + 0x40) = out.vy;
-    *(s32 *)(param_1 + 0x44) = out.vz;
+    param_1->unk3C.w.unk3C = out.vx;
+    param_1->unk3C.w.unk40 = out.vy;
+    param_1->unk3C.w.unk44 = out.vz;
 }

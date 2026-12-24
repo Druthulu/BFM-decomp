@@ -2,10 +2,10 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 func_8012E57C(s32 a0, s32 a1);
 extern u8 D_80078EBA;
-void func_8018B7FC(void *a0) {
+void func_8018B7FC(Unkstruct_801202A0 *a0) {
     s32 v0;
     v0 = func_8012E57C(0x61, 0x8);
-    *(s32 *)((char *)a0 + 0xCC) = v0;
+    CAST_ALIAS(s32, (char *)a0, 0xCC) = v0;
     if (D_80078EBA == 3) {
         v0 = 0;
     } else {
@@ -17,5 +17,5 @@ void func_8018B7FC(void *a0) {
     } else {
         v0 = 2;
     }
-    *(s16 *)((char *)a0 + 0x2) = v0;
+    a0->unk2.s = v0;
 }

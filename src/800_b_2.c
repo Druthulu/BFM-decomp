@@ -5303,7 +5303,7 @@ void func_80032A74(Ent30D80 *arg0, s32 arg1, Rec14 *arg2, s32 flags) {
             t32 = REC->unk10;
             ch->unk4F = 0;
             ch->unk4E = 0x85;
-            *(s32 *)((u8 *)ch + 0x14) = t32;
+            CAST_ALIAS(s32, (u8 *)ch, 0x14) = t32;
             vol = REC->unk06;
             if (D_800A4F1E != 0) {
                 vol *= 0x70;
