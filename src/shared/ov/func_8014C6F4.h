@@ -9,7 +9,7 @@ void func_8014C6F4(Unkstruct_80126B58 *a) {
     u8 *e;
     u8 *lim;
     s32 want;
-    u8 *src;
+    HiLo32 *src;
     if ((a->unk44.u & 2) != 0) {
         a->unk1C3 = 1;
     }
@@ -24,11 +24,11 @@ void func_8014C6F4(Unkstruct_80126B58 *a) {
     }
     if (p[0x49] == 0x17) {
         want = 0x22;
-        src = (u8 *)&D_8011F9D0;
-        lim = src + 0xC30;
-        for (; src < lim; src += 0x68) {
-            if (*(u16 *)src == want) {
-                e = src;
+        src = (HiLo32 *)((u8 *)&D_8011F9D0);
+        lim = (u8 *)src + 0xC30;
+        for (; (s32)src < lim; src += 0x1a) {
+            if (src->i.lo == want) {
+                e = (u8 *)src;
                 goto found;
             }
         }
@@ -42,7 +42,7 @@ void func_8014C6F4(Unkstruct_80126B58 *a) {
     if (a->unk0 == 0x19) {
         goto done;
     }
-    src = (u8 *)a + 4;
+    src = (HiLo32 *)((u8 *)a + 4);
 call:
     guess_CopyVec3HighHalves((s32)src, (s32 *)((u8 *)a + 0x15C));
 done:

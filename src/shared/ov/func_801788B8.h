@@ -4,9 +4,9 @@ extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 s32 func_801788B8(s32 arg0, s32 arg1) {
-    s32 iVar1;
+    Unkstruct_801202A0 *iVar1;
     u16 buf[4];
-    iVar1 = (s32)guess_SpawnActor(0x83, (s32)*(s16 *)((u8 *)arg0 + 0x70), 0);
+    iVar1 = (Unkstruct_801202A0 *)((s32)guess_SpawnActor(0x83, (s32)*(s16 *)((u8 *)arg0 + 0x70), 0));
     if (iVar1 == 0) {
         return 0;
     }
@@ -21,6 +21,6 @@ s32 func_801788B8(s32 arg0, s32 arg1) {
     }
     guess_SetObjectPosAndYaw(iVar1, (s32)buf);
     guess_UpdateActorModelMatrix(iVar1);
-    *(s32 *)((u8 *)iVar1 + 0xDC) = arg1;
-    return iVar1;
+    iVar1->blkDC.f.unkDC.val = arg1;
+    return (s32)iVar1;
 }

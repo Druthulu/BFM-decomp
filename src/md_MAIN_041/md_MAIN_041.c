@@ -90,7 +90,7 @@ void func_800CAF9C(Ent_80164930_80164930 *a0) {
 #include "common.h"
 
 extern Unkstruct_8001C9D0 *func_8014659C(void);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1);
 extern s32 D_800CBE04;
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
@@ -101,19 +101,19 @@ extern void guess_NextStep(void *a0);
 extern void guess_FreeObjectAndSubObject_3(void);
 
 void func_800CB028(Unkstruct_80126B58 *a0) {
-    s32 s2;
-    s32 s0;
+    Unkstruct_80126B58 *s2;
+    Unkstruct_8001C9D0 *s0;
 
-    s2 = *(s32 *)((u8 *)a0 + 0x4C);
+    s2 = (Unkstruct_80126B58 *)(*(s32 *)((u8 *)a0 + 0x4C));
     s0 = ((s32 (*)(void))func_8014659C)();
-    a0->unk20.val = s0;
+    a0->unk20.m = s0;
     if (s0 != 0) {
         guess_InitModelObject(s0, (s32)&D_800CBE04);
-        *(u16 *)(s0 + 0x2C) = *(u16 *)(s0 + 0x2C) | 0x10;
-        *(u16 *)(s0 + 0x1C) = 0x2000;
-        *(u16 *)(s0 + 0x1A) = 0x2000;
-        *(u16 *)(s0 + 0x18) = 0x2000;
-        *(u16 *)(s0 + 0x12) = ((Unkstruct_80126B58 *)s2)->unk20.m->head.unk10.w.unk12.u;
+        s0->head.unk2C.u = s0->head.unk2C.u | 0x10;
+        s0->head.unk18.w.unk1C.u = 0x2000;
+        s0->head.unk18.w.unk1A.u = 0x2000;
+        s0->head.unk18.w.unk18.u = 0x2000;
+        s0->head.unk10.w.unk12.u = s2->unk20.m->head.unk10.w.unk12.u;
         guess_TransformPosByObjMatrix(s2, (u8 *)a0 + 4);
         func_80146DE8((s32 *)a0, 0, 0, 0xFFE80000);
         guess_SetWaitTimer_2((s32 *)a0, 0x3C);
@@ -144,7 +144,7 @@ extern s16 D_80126B18;
 extern s16 D_80126B1A;
 extern s16 D_80126B1C;
 
-void func_800CB118(s32 a0) {
+void func_800CB118(Unkstruct_80126B58 *a0) {
     s32 sp20[2];
     s32 sp28;
     register s32 ret __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-copy-pref
@@ -159,8 +159,8 @@ void func_800CB118(s32 a0) {
     ret = func_801638A0((u8 *) a0, (s32) sp20);
     if (ret == 0) {
     } else if ((m = ret & 0x8000) != 0) {
-        ((Unkstruct_80126B58 *)a0)->unk2C.val = 0;
-        CAST_WIDTH(s32, a0, 0x24) = 0;
+        a0->unk2C.val = 0;
+        CAST_WIDTH(s32, (u8 *)a0, 0x24) = 0;
     } else {
         guess_SetWaitTimer_2((s32 *) a0, 0x20);
         guess_NextStep((void *) a0);
@@ -213,12 +213,12 @@ void guess_FreeObjectAndSubObject_3(void) {
 
 #include "common.h"
 
-void func_800CB358(void *param_1) {
+void func_800CB358(Unkstruct_8011D030 *param_1) {
     extern void (*D_800CB834[])(void);
     extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
-    if (*(u16 *)(*(s32 *)((s32)param_1 + 0x34)) == 0x26) {
-        D_800CB834[*(u16 *)((s32)param_1 + 2)]();
+    if (*(u16 *)(param_1->unk34.val) == 0x26) {
+        D_800CB834[param_1->unk2.u]();
     } else {
         guess_FreeSmallObject(param_1);
     }

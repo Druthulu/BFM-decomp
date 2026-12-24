@@ -1,18 +1,18 @@
 /* func_8017869C — shared body (overlay slot 0x80128158, h_exact d2e5c8ae). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_80178744(s32 a0, s32 a1);
-void func_8017869C(s32 a0) {
+extern void func_80178744(Unkstruct_801202A0 *a0, s32 a1);
+void func_8017869C(Unkstruct_801202A0 *a0) {
     s32 v1;
     s32 a1;
-    if (*(s16 *)(a0 + 0xAA) == 0) {
+    if (a0->unkAA == 0) {
         return;
     }
-    *(s16 *)(a0 + 0xAA) = *(s16 *)(a0 + 0xAA) - 1;
-    v1 = *(s16 *)(a0 + 0xAA);
+    a0->unkAA = a0->unkAA - 1;
+    v1 = a0->unkAA;
     if (v1 == 0) {
         a1 = 0x1000;
-        if (*(u16 *)(a0 + 0x5E) == 0x1E) {
-            *(s16 *)(a0 + 0x5E) = 0;
+        if (a0->unk5C.h.unk5E.u == 0x1E) {
+            a0->unk5C.h.unk5E.s = 0;
         }
     } else if (v1 >= 0xF1) {
         a1 = 0x1000 - (0x100 - v1) * 0x90;

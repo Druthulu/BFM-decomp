@@ -3,14 +3,14 @@
 extern void guess_AddVelocityToPos_4(void *a0);
 extern void func_8016E460(Unkstruct_801202A0 *a0, void *a1);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-void func_8016E358(void *a0) {
+void func_8016E358(Unkstruct_8011D030 *a0) {
     s32 v0;
-    v0 = *(s32*)((s32)a0 + 0x1C) - 1;
-    *(s32*)((s32)a0 + 0x1C) = v0;
+    v0 = a0->unk1C.s - 1;
+    a0->unk1C.s = v0;
     if (v0 != 0) {
         guess_AddVelocityToPos_4((s32)a0);
-        *(s16*)((s32)a0 + 0x16) = *(u16*)((s32)a0 + 0x16) - 3;
-        *(s32*)((s32)a0 + 0x30) = *(s32*)((s32)a0 + 0x30) - 0xE;
+        a0->unk14.i.hi.s = a0->unk14.i.hi.u - 3;
+        a0->unk30.val.s = a0->unk30.val.s - 0xE;
         func_8016E460(a0, (void*)((s32)a0 + 0x38));
     } else {
         ((void (*)(void *))guess_FreeSmallObject)(a0);

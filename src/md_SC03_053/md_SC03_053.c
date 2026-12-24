@@ -6,9 +6,9 @@
 
 extern void func_80178CBC(Unkstruct_801202A0 *, s32);
     extern short D_801F0B24;
-    void func_801EF46C(short *a0) {
-        *(short *)((char *)a0 + 0x2) = 0xF;   /* constant from the real-TU diff (li v0,0xF) */
-        *(short *)((char *)a0 + 0x34) = 0;
+    void func_801EF46C(Unkstruct_801202A0 *a0) {
+        a0->unk2.s = 0xF;   /* constant from the real-TU diff (li v0,0xF) */
+        a0->unk34.s = 0;
         ((void (*)(s32 *, s32))func_80178CBC)((s32 *)a0, (s32)&D_801F0B24);
     }
 
@@ -268,9 +268,9 @@ void func_801EF95C(s32 *a0) {
 extern s32 func_8012E544(s32 a0);
 
 void func_801EF9AC(void) {
-    s32 v0 = func_8012E544(0x157);
+    Unkstruct_801202A0 *v0 = (Unkstruct_801202A0 *)func_8012E544(0x157);
     if (v0 != 0) {
-        ((Unkstruct_801202A0 *)v0)->unkFC.s = 1;
+        v0->unkFC.s = 1;
     }
 }
 
@@ -280,9 +280,9 @@ void func_801EF9AC(void) {
 extern s32 func_8012E544(s32 a0);
 
 void func_801EF9DC(void) {
-    s32 v0 = func_8012E544(0x157);
+    Unkstruct_801202A0 *v0 = (Unkstruct_801202A0 *)func_8012E544(0x157);
     if (v0 != 0) {
-        ((Unkstruct_801202A0 *)v0)->unkFC.s = 2;
+        v0->unkFC.s = 2;
     }
 }
 
@@ -292,9 +292,9 @@ void func_801EF9DC(void) {
 extern s32 func_8012E544(s32 a0);
 
 void func_801EFA0C(void) {
-    s32 v0 = func_8012E544(0x157);
+    Unkstruct_801202A0 *v0 = (Unkstruct_801202A0 *)func_8012E544(0x157);
     if (v0 != 0) {
-        ((Unkstruct_801202A0 *)v0)->unkFC.s = 3;
+        v0->unkFC.s = 3;
     }
 }
 

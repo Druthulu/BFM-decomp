@@ -69,7 +69,7 @@ INCLUDE_RODATA("asm/md_SC03_074/nonmatchings/md_SC03_074", D_801EF468);
 
 
 const Blk8 D_801EF46C = {0, -130, 176, 0};
-extern s32 func_80171D78(u32, void *);
+extern s32 func_80171D78(Unkstruct_80126B58 *, SVECTOR *);
 extern void func_80171A1C(Unkstruct_80126B58 *);
 
 #define SHARED_FN func_801EF6D0
@@ -98,10 +98,10 @@ void func_801EF738(void *arg0) {
 
 
 
-void func_801EF798(void *a0) {
+void func_801EF798(Unkstruct_80126B58 *a0) {
 
     extern void (*D_801EFFD4[])(void);
-    D_801EFFD4[((Unkstruct_80172CA0_2 *)a0)->unk214.u]();
+    D_801EFFD4[a0->unk214.u]();
 }
 
 
@@ -112,7 +112,7 @@ void func_801EF798(void *a0) {
 
 
 const Blk8 D_801EF474 = {-43, -130, -267, 0};
-extern s32 func_80171D78(u32, void *);
+extern s32 func_80171D78(Unkstruct_80126B58 *, SVECTOR *);
 extern void func_80171A1C(Unkstruct_80126B58 *);
 
 void func_801EF7F4(u32 arg0) {
@@ -134,10 +134,10 @@ void func_801EF7F4(u32 arg0) {
 
 
 
-void func_801EF928(void *a0) {
+void func_801EF928(Unkstruct_80126948 *a0) {
 
     extern void (*D_801EFFE0[])(void);
-    D_801EFFE0[((Unkstruct_80126948 *)a0)->unk4]();
+    D_801EFFE0[a0->unk4]();
 }
 
 
@@ -152,7 +152,7 @@ extern s32  func_80012ABC(s32 a0, s32 a1, s32 a2);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
-void func_801EF98C(s32 param_1, s16 *param_2) {
+void func_801EF98C(Unkstruct_80126948 *param_1, s16 *param_2) {
 
     extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern s16 D_801EFFE4[];
@@ -164,37 +164,37 @@ void func_801EF98C(s32 param_1, s16 *param_2) {
     u8 t;
 
     if (guess_GetPadPressed(&guess_g_PlayerActor) & 3) {
-        t = (*(u8 *)(param_1 + 5) + 1) & 1;
-        *(u8 *)(param_1 + 5) = t;
-        *(s32 *)(param_1 + 0xC)  = D_801EFFE4[t];
-        *(s16 *)(param_1 + 0x2E) = D_801EFFE8[*(u8 *)(param_1 + 5)];
+        t = (param_1->unk5 + 1) & 1;
+        param_1->unk5 = t;
+        param_1->unkC.v0.unkC.val  = D_801EFFE4[t];
+        param_1->unk2E = D_801EFFE8[param_1->unk5];
     }
 
-    *(s32 *)(param_1 + 0x8)  = (s16)guess_EaseToward((s32)*(s16 *)(param_1 + 0x8),  (s32)*(s16 *)(param_1 + 0xC),  0xA);
-    *(s32 *)(param_1 + 0x10) = (s16)guess_EaseToward((s32)*(s16 *)(param_1 + 0x10), (s32)*(s16 *)(param_1 + 0x14), 0xA);
-    *(s16 *)(param_1 + 0x18) = func_80012ABC((s32)*(s16 *)(param_1 + 0x18), (s32)*(s16 *)(param_1 + 0x20), 0xA);
-    *(s16 *)(param_1 + 0x1A) = func_80012ABC((s32)*(s16 *)(param_1 + 0x1A), (s32)*(s16 *)(param_1 + 0x22), 0xA);
-    *(s16 *)(param_1 + 0x1C) = func_80012ABC((s32)*(s16 *)(param_1 + 0x1C), (s32)*(s16 *)(param_1 + 0x24), 0xA);
-    *(s16 *)(param_1 + 0x28) = guess_EaseToward((s32)*(s16 *)(param_1 + 0x28), (s32)*(s16 *)(param_1 + 0x2E), 0xA);
-    *(s16 *)(param_1 + 0x2A) = guess_EaseToward((s32)*(s16 *)(param_1 + 0x2A), (s32)*(s16 *)(param_1 + 0x30), 0xA);
-    *(s16 *)(param_1 + 0x2C) = guess_EaseToward((s32)*(s16 *)(param_1 + 0x2C), (s32)*(s16 *)(param_1 + 0x32), 0xA);
+    param_1->unk8.v0.unk8  = (s16)guess_EaseToward((s32)param_1->unk8.v1.unk0,  (s32)param_1->unkC.v0.unkC.i.lo,  0xA);
+    param_1->unk10.val = (s16)guess_EaseToward((s32)param_1->unk10.i.lo, (s32)param_1->unk14.v1.unk0, 0xA);
+    param_1->unk18.s = func_80012ABC((s32)param_1->unk18.s, (s32)param_1->unk20.s, 0xA);
+    param_1->unk1A.s = func_80012ABC((s32)param_1->unk1A.s, (s32)param_1->unk22.s, 0xA);
+    param_1->unk1C.s = func_80012ABC((s32)param_1->unk1C.s, (s32)param_1->unk24.s, 0xA);
+    param_1->unk28 = guess_EaseToward((s32)param_1->unk28, (s32)param_1->unk2E, 0xA);
+    param_1->unk2A = guess_EaseToward((s32)param_1->unk2A, (s32)param_1->unk30, 0xA);
+    param_1->unk2C = guess_EaseToward((s32)param_1->unk2C, (s32)param_1->unk32, 0xA);
 
-    *(s32 *)(param_1 + 0x48) = (s32)*(s16 *)(param_1 + 0x28) + (s32)param_2[0];
-    *(s32 *)(param_1 + 0x4C) = (s32)*(s16 *)(param_1 + 0x2A) + (s32)param_2[1];
-    *(s32 *)(param_1 + 0x50) = (s32)*(s16 *)(param_1 + 0x2C) + (s32)param_2[2];
-    RotMatrixZYX(param_1 + 0x18, (s32)&m1);
+    param_1->unk3C.w.unk48 = (s32)param_1->unk28 + (s32)param_2[0];
+    param_1->unk3C.w.unk4C = (s32)param_1->unk2A + (s32)param_2[1];
+    param_1->unk3C.w.unk50 = (s32)param_1->unk2C + (s32)param_2[2];
+    RotMatrixZYX((u8 *)param_1 + 0x18, (s32)&m1);
 
-    m1.t[0] = *(s16 *)(param_1 + 0x28) + param_2[0];
-    m1.t[1] = *(s16 *)(param_1 + 0x2A) + param_2[1];
-    m1.t[2] = *(s16 *)(param_1 + 0x2C) + param_2[2];
+    m1.t[0] = param_1->unk28 + param_2[0];
+    m1.t[1] = param_1->unk2A + param_2[1];
+    m1.t[2] = param_1->unk2C + param_2[2];
     svec_in.vx = 0;
     svec_in.vy = 0;
-    svec_in.vz = *(s32 *)(param_1 + 0x10);
+    svec_in.vz = param_1->unk10.val;
     ((void (*)(s32, s32, s32))guess_RotTransSVWithMatrix)((s32)&m1, (s32)&svec_in, (s32)&svec_out);
 
-    *(s32 *)(param_1 + 0x3C) = (s32)svec_out.vx;
-    *(s32 *)(param_1 + 0x40) = (s32)svec_out.vy;
-    *(s32 *)(param_1 + 0x44) = (s32)svec_out.vz;
+    param_1->unk3C.w.unk3C = (s32)svec_out.vx;
+    param_1->unk3C.w.unk40 = (s32)svec_out.vy;
+    param_1->unk3C.w.unk44 = (s32)svec_out.vz;
 }
 
 
@@ -333,7 +333,7 @@ void func_801EFD28(Unkstruct_801202A0 *a0) {
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_80178B18(Unkstruct_801202A0 *a0, s32 a1);
 

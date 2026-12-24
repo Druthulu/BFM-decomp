@@ -1,6 +1,6 @@
 /* func_801549F8 — shared body (overlay slot 0x80128158, h_text 3621f950). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 func_801549F8(s32 param_1, s32 _arg1, s32 _arg2)
+s32 func_801549F8(Unkstruct_80126B58 *param_1, s32 _arg1, s32 _arg2)
 {
     s32 i, j;
     u8 n;
@@ -9,9 +9,9 @@ s32 func_801549F8(s32 param_1, s32 _arg1, s32 _arg2)
 
     count = 0;
     i = 0;
-    if (*(u8 *)(param_1 + 0xBC) != 0) {
-        base = *(s32 **)(param_1 + 0xB4);
-        n = *(u8 *)(param_1 + 0xBC);
+    if (param_1->unkBC != 0) {
+        base = param_1->unkB4.p;
+        n = param_1->unkBC;
         do {
             j = i;
             switch (base[j]) {

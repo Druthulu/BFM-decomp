@@ -36,10 +36,10 @@ extern void func_80149020(Unkstruct_80126B58 *a0);
 void func_800CCBA0(param_1)
 s32 param_1;
 {
-    s32 s0 = param_1;
+    Unkstruct_80126B58 *s0 = param_1;
     s32 idx;
     func_80149020(s0);
-    idx = *(u16 *)(s0 + 2) - 2;
+    idx = s0->unk2.u - 2;
     D_800CCD94[idx](s0);
 }
 
@@ -47,7 +47,7 @@ s32 param_1;
 #include "common.h"
 
 extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
-extern void func_800CCD60(s32);
+extern void func_800CCD60(Unkstruct_80126B58 *);
 extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
 extern s32 func_80161208(void *a0);
@@ -101,8 +101,8 @@ void func_800CCBF0(Unkstruct_80126B58 *a0) {
 }
 
 
-void func_800CCD60(s32 arg0) {
-    *(s16 *)(arg0 + 0xF6) = (*(s32 *)(arg0 + 0x23C) << 10) / 7 + 0x1000;
+void func_800CCD60(Unkstruct_80126B58 *arg0) {
+    arg0->unkF6 = (arg0->unk23C << 10) / 7 + 0x1000;
 }
 
 

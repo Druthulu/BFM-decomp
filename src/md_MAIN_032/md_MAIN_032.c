@@ -62,32 +62,32 @@ void func_800CAF60(Unkstruct_80126B58 *a0) {
 }
 
 
-void func_800CAFD0(void *a0) {
+void func_800CAFD0(Unkstruct_80126B58 *a0) {
     extern u8 D_8011F9D0[];
     extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
     s32 i;
-    u8 *ptr;
+    Ent_80164930_80164930 *ptr;
 
     for (i = 0; i < 0x14; i++) {
-        ptr = D_8011F9D0 + (i * 0x68);
-        if (*(u16 *)ptr == 0x18) {
+        ptr = (Ent_80164930_80164930 *)(D_8011F9D0 + (i * 0x68));
+        if (ptr->f0 == 0x18) {
             guess_ClearObjectAndSubObject(ptr);
         }
     }
 
-    *(u32 *)((s32)a0 + 0x44) &= ~2;
+    a0->unk44.u &= ~2;
 }
 
 
 
 extern void guess_FreeObjectAndSubObject_2(void);
 
-void func_800CB054(void *arg0) {
+void func_800CB054(Ent_80164930_80164930 *arg0) {
 
     extern u8 D_80078EC1;
     extern void (*D_800CB2A8[])(void);
     if (D_80078EC1 == 0x9) {
-        u16 v0 = *(u16 *)((u8 *)arg0 + 2);
+        u16 v0 = arg0->unk2.u;
         D_800CB2A8[v0]();
     } else {
         guess_FreeObjectAndSubObject_2();
@@ -107,11 +107,11 @@ extern void guess_FreeObjectAndSubObject_2(void);
 void func_800CB0B0(Unkstruct_80126B58 *arg0) {
     extern u16 D_800CC3C4;
     Unkstruct_8001C9D0 *s0;
-    s32 s2;
+    Unkstruct_80126B58 *s2;
     s32 flag;
     Unkstruct_8001C9D0 *src;
 
-    s2 = *(s32 *)((s32)arg0 + 0x4C);
+    s2 = (Unkstruct_80126B58 *)(*(s32 *)((s32)arg0 + 0x4C));
     s0 = ((s32 (*)(void))func_8014659C)();
     arg0->unk20.m = s0;
     if (s0 != 0) {
@@ -120,7 +120,7 @@ void func_800CB0B0(Unkstruct_80126B58 *arg0) {
         flag |= 0x50000000;
         s0->head.unk4.s = flag;
         guess_TransformPosByObjMatrix(s2, (s32)arg0 + 4);
-        src = ((Unkstruct_80126B58 *)s2)->unk20.m;
+        src = s2->unk20.m;
         *(Blk16_956C *)((u8 *)s0 + 0x34) = *(Blk16_956C *)((u8 *)src + 0x34);
         *(Blk16_956C *)((u8 *)s0 + 0x44) = *(Blk16_956C *)((u8 *)src + 0x44);
         guess_NextStep(arg0);

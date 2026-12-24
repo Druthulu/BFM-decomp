@@ -5,7 +5,7 @@ extern s32 func_80153800(s32 a0);
 extern void guess_ClearMoveVector(void *a0);
 extern void func_80153550(s32 a0);
 extern void func_80159B3C(void *a0);
-extern void func_80165718(s32 a0);
+extern void func_80165718(Unkstruct_80126B58 *a0);
 void func_801534D8(Unkstruct_80126B58 *a0) {
     /* reserved stack local sets frame 0x28 (16-byte local region) */
     s32 pad[4];

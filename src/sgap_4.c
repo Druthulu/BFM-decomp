@@ -28,7 +28,7 @@ void func_8003DC90(s32 arg0, s32 arg1)
 {
     u16 w;
     u16 h;
-    s32 p;
+    Unkstruct_8003DC90 *p;
     s32 n;
     u16 i;
     u16 j;
@@ -43,36 +43,36 @@ void func_8003DC90(s32 arg0, s32 arg1)
     base = D_800C73D8;
     q = &base[t >> 16];
     k = (s16)arg1 * 0xB0;
-    p = *q + k;
-    n = ((Unkstruct_8003DC90 *)p)->unkA0 - 1;
-    ((Unkstruct_8003DC90 *)p)->unkA0 = n;
+    p = (Unkstruct_8003DC90 *)(*q + k);
+    n = p->unkA0 - 1;
+    p->unkA0 = n;
     if (n < 0) {
         *(s32 *)(k + *q + 0x98) &= ~0x10;
         goto tail;
     }
-    if (((Unkstruct_8003DC90 *)p)->unk4C > 0) {
-        if (n % ((Unkstruct_8003DC90 *)p)->unk4C != 0) {
+    if (p->unk4C > 0) {
+        if (n % p->unk4C != 0) {
             goto tail;
         }
-        ((Unkstruct_8003DC90 *)p)->unk4A -= 1;
-        if (((Unkstruct_8003DC90 *)p)->unk4A < 0) {
+        p->unk4A -= 1;
+        if (p->unk4A < 0) {
             goto reset;
         }
         func_80041354(arg0 | (arg1 << 8), &w, &h);
-        if (w + 1 <= w + ((Unkstruct_8003DC90 *)p)->unk4A) {
+        if (w + 1 <= w + p->unk4A) {
             func_80040DE8(arg0 | (arg1 << 8), w + 1, h + 1, 1);
         }
-    } else if (((Unkstruct_8003DC90 *)p)->unk4C < 0) {
-        ((Unkstruct_8003DC90 *)p)->unk4A += ((Unkstruct_8003DC90 *)p)->unk4C;
-        if (((Unkstruct_8003DC90 *)p)->unk4A < 0) {
+    } else if (p->unk4C < 0) {
+        p->unk4A += p->unk4C;
+        if (p->unk4A < 0) {
             goto reset;
         }
         func_80041354(arg0 | (arg1 << 8), &w, &h);
-        if (w - ((Unkstruct_8003DC90 *)p)->unk4C >= 0x7F && h - ((Unkstruct_8003DC90 *)p)->unk4C >= 0x7F) {
+        if (w - p->unk4C >= 0x7F && h - p->unk4C >= 0x7F) {
             func_80040DE8(arg0 | (arg1 << 8), 0x7F, 0x7F, 1);
         }
-        if ((((Unkstruct_8003DC90 *)p)->unk9C - ((Unkstruct_8003DC90 *)p)->unkA0) * -((Unkstruct_8003DC90 *)p)->unk4C < ((Unkstruct_8003DC90 *)p)->unk48) {
-            func_80040DE8(i | (j << 8), w - ((Unkstruct_8003DC90 *)p)->unk4C, h - ((Unkstruct_8003DC90 *)p)->unk4C, 1);
+        if ((p->unk9C - p->unkA0) * -p->unk4C < p->unk48) {
+            func_80040DE8(i | (j << 8), w - p->unk4C, h - p->unk4C, 1);
         }
     } else {
         goto tail;
@@ -82,11 +82,11 @@ reset:
     func_80040DE8(arg0 | (arg1 << 8), 0x7F, 0x7F, 1);
     *(s32 *)(k + *q + 0x98) &= ~0x10;
 check:
-    if (((Unkstruct_8003DC90 *)p)->unkA0 == 0 || ((Unkstruct_8003DC90 *)p)->unk4A == 0) {
+    if (p->unkA0 == 0 || p->unk4A == 0) {
         *(s32 *)(D_800C73D8[(s16)i] + (s16)j * 0xB0 + 0x98) &= ~0x10;
     }
 tail:
-    func_80041354(i | (j << 8), (u16 *)(p + 0x5C), (u16 *)(p + 0x5E));
+    func_80041354(i | (j << 8), (u16 *)((u8 *)p + 0x5C), (u16 *)((u8 *)p + 0x5E));
 }
 
 
@@ -99,28 +99,28 @@ void func_8003DF8C(s32 arg0, s32 arg1)
 {
     u16 w;
     u16 h;
-    s32 p;
+    Unkstruct_8003DC90 *p;
     s32 n;
     u16 i;
     u16 j;
 
     i = arg0;
     j = arg1;
-    p = D_800C73D8[(s16)arg0] + (s16)arg1 * 0xB0;
-    n = ((Unkstruct_8003DC90 *)p)->unkA0 - 1;
-    ((Unkstruct_8003DC90 *)p)->unkA0 = n;
+    p = (Unkstruct_8003DC90 *)(D_800C73D8[(s16)arg0] + (s16)arg1 * 0xB0);
+    n = p->unkA0 - 1;
+    p->unkA0 = n;
     if (n < 0) {
         *(s32 *)((s16)arg1 * 0xB0 + D_800C73D8[(s16)arg0] + 0x98) &= ~0x20;
         goto tail;
     }
-    if (((Unkstruct_8003DC90 *)p)->unk4C > 0) {
-        if (n % ((Unkstruct_8003DC90 *)p)->unk4C != 0) {
+    if (p->unk4C > 0) {
+        if (n % p->unk4C != 0) {
             goto tail;
         }
-        ((Unkstruct_8003DC90 *)p)->unk4A -= 1;
-        if (((Unkstruct_8003DC90 *)p)->unk4A > 0) {
+        p->unk4A -= 1;
+        if (p->unk4A > 0) {
             func_80041354(arg0 | (arg1 << 8), &w, &h);
-            if (w - ((Unkstruct_8003DC90 *)p)->unk4A > 0 && h - ((Unkstruct_8003DC90 *)p)->unk4A > 0 && w != 1) {
+            if (w - p->unk4A > 0 && h - p->unk4A > 0 && w != 1) {
                 func_80040DE8(arg0 | (arg1 << 8), w - 1, h - 1, 1);
             } else {
                 func_80040DE8(i | (j << 8), 1, 1, 1);
@@ -129,12 +129,12 @@ void func_8003DF8C(s32 arg0, s32 arg1)
             *(s32 *)((s16)arg1 * 0xB0 + D_800C73D8[(s16)arg0] + 0x98) &= ~0x20;
         }
     } else {
-        ((Unkstruct_8003DC90 *)p)->unk4A += ((Unkstruct_8003DC90 *)p)->unk4C;
-        if (((Unkstruct_8003DC90 *)p)->unk4A > 0) {
+        p->unk4A += p->unk4C;
+        if (p->unk4A > 0) {
             func_80041354(arg0 | (arg1 << 8), &w, &h);
-            if (((Unkstruct_8003DC90 *)p)->unk48 >= (((Unkstruct_8003DC90 *)p)->unk9C - ((Unkstruct_8003DC90 *)p)->unkA0) * -((Unkstruct_8003DC90 *)p)->unk4C
-                && -((Unkstruct_8003DC90 *)p)->unk4C < w) {
-                func_80040DE8(arg0 | (arg1 << 8), w + ((Unkstruct_8003DC90 *)p)->unk4C, h + ((Unkstruct_8003DC90 *)p)->unk4C, 1);
+            if (p->unk48 >= (p->unk9C - p->unkA0) * -p->unk4C
+                && -p->unk4C < w) {
+                func_80040DE8(arg0 | (arg1 << 8), w + p->unk4C, h + p->unk4C, 1);
             } else {
                 func_80040DE8(i | (j << 8), 1, 1, 1);
             }
@@ -142,9 +142,9 @@ void func_8003DF8C(s32 arg0, s32 arg1)
             *(s32 *)((s16)arg1 * 0xB0 + D_800C73D8[(s16)arg0] + 0x98) &= ~0x20;
         }
     }
-    if (((Unkstruct_8003DC90 *)p)->unkA0 == 0 || ((Unkstruct_8003DC90 *)p)->unk4A == 0) {
+    if (p->unkA0 == 0 || p->unk4A == 0) {
         *(s32 *)(D_800C73D8[(s16)i] + (s16)j * 0xB0 + 0x98) &= ~0x20;
     }
 tail:
-    func_80041354(i | (j << 8), (u16 *)(p + 0x5C), (u16 *)(p + 0x5E));
+    func_80041354(i | (j << 8), (u16 *)((u8 *)p + 0x5C), (u16 *)((u8 *)p + 0x5E));
 }

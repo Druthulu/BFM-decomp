@@ -19,12 +19,12 @@ void func_800CCB20(void *a0) {
 }
 
 
-void func_800CCB8C(void *a0) {
+void func_800CCB8C(Unkstruct_80126B58 *a0) {
 
     extern void (*D_800CD6DC[])(void);
     s32 e;
 
-    e = *(u16 *)((s32)a0 + 0x2) - 2;
+    e = a0->unk2.u - 2;
     D_800CD6DC[e]();
 }
 
@@ -204,25 +204,25 @@ void func_800CCF50(Unkstruct_80126B58 *a0) {
     extern u8 D_800CD704[];
     extern u8 D_800CD744[];
 
-    s32 s0;
+    Unkstruct_800B5BD8 *s0;
     s32 s1;
-    s32 s2;
+    Unkstruct_80126B58 *s2;
     s32 s3;
 
-    s2 = *(s32 *)((u8 *)a0 + 0x4C);
+    s2 = (Unkstruct_80126B58 *)(*(s32 *)((u8 *)a0 + 0x4C));
     s0 = (s32)((void *(*)(void))func_80146578)();
     s3 = (s32)&D_800CD704;
-    a0->unk20.val = s0;
+    a0->unk20.val = (s32)s0;
 
     if (s0 != 0) {
         func_8001CD50(s0, s3);
-        *(s32 *)(s0 + 0x34) = (s32)&D_800CD744;
-        *(s32 *)(s0 + 4) |= 0x50000000;
-        *(u16 *)(s0 + 0x1C) = 0;
+        s0->unk34.s = (s32)&D_800CD744;
+        s0->head.unk4.s |= 0x50000000;
+        s0->head.unk18.w.unk1C.u = 0;
         guess_TransformPosByObjMatrix(s2, (u8 *)a0 + 4);
-        *(u16 *)(s0 + 0x10) = ((Unkstruct_80126B58 *)s2)->unk100;
-        *(u16 *)(s0 + 0x14) = ((Unkstruct_80126B58 *)s2)->unk104;
-        *(u16 *)(s0 + 0x12) = ((Unkstruct_80126B58 *)s2)->unk20.m->head.unk10.w.unk12.u;
+        s0->head.unk10.w.unk10.u = s2->unk100;
+        s0->head.unk10.w.unk14.u = s2->unk104;
+        s0->head.unk10.w.unk12.u = s2->unk20.m->head.unk10.w.unk12.u;
         guess_SetWaitTimer_2((s32 *)a0, 0x10);
         a0->unk60.u = 0;
         a0->unk62.u = 0;
@@ -315,12 +315,12 @@ void func_800CD1F4(Unkstruct_80126B58 *a0, void *a1) {
     } else {
         guess_BuildCircle12Points(s0, 0x30);
     }
-    *(u8 *)((s32)s0 + 0) = 0;
-    *(u8 *)((s32)s0 + 1) = 0;
-    *(u8 *)((s32)s0 + 2) = 0;
-    *(u8 *)((s32)s0 + 4) = 0;
-    *(u8 *)((s32)s0 + 5) = 0;
-    *(u8 *)((s32)s0 + 6) = 0;
+    s0->c0.r = 0;
+    s0->c0.g = 0;
+    s0->c0.b = 0;
+    s0->c1.r = 0;
+    s0->c1.g = 0;
+    s0->c1.b = 0;
 }
 
 
@@ -347,15 +347,15 @@ extern void func_80012558(s32 a0, s32 a1);
 void func_800CD27C(Unkstruct_80126B58 *a0) {
     MATRIX buf;
     s32 rest[2]; /* T21.c16: frame tail of the 0x28 rotation buffer (never touched) */
-    s32 obj;
+    Unkstruct_800B5BD8 *obj;
 
-    obj = a0->unk20.val;
+    obj = (Unkstruct_800B5BD8 *)a0->unk20.val;
     func_80013F3C((s32)&buf);
-    func_800126C4((s32)&buf, *(s16 *)(obj + 0x10));
-    func_800123F0((s32)&buf, *(s16 *)(obj + 0x14));
-    func_80012558((s32)&buf, *(s16 *)(obj + 0x12));
+    func_800126C4((s32)&buf, obj->head.unk10.w.unk10.s);
+    func_800123F0((s32)&buf, obj->head.unk10.w.unk14.s);
+    func_80012558((s32)&buf, obj->head.unk10.w.unk12.s);
     func_800126C4((s32)&buf, 0x400);
-    *(Mtx_800CD27C *)(*(s32 *)(obj + 0x34)) = buf;
+    *(Mtx_800CD27C *)(obj->unk34.s) = buf;
 }
 
 
@@ -366,7 +366,7 @@ extern s32 func_8014C3A4(void *a0, s32 a1, s32 a2, s32 a3);
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 
 void func_800CD31C(s32 arg0) {
-    u8 sp10[8];
+    SVECTOR sp10;
     u8 *p = guess_g_ObjectTable;
 
     if (p < guess_g_ObjectTable + 0x6480) {
@@ -374,9 +374,9 @@ void func_800CD31C(s32 arg0) {
         do {
             if (func_8014C308(arg0, (s32)p, 0x22, 0)) {
                 if (func_8014C278(arg0, (s32)p, 0x80)) {
-                    guess_CopyVec3HighHalves((s32)(p + 4), (s32 *)sp10);
-                    *(u16 *)(sp10 + 6) = 0;
-                    func_8014C3A4((void *)arg0, (s32)p, 0x22, (s32 *)sp10);
+                    guess_CopyVec3HighHalves((s32)(p + 4), (s32 *)((u8 *)&sp10));
+                    sp10.pad = 0;
+                    func_8014C3A4((void *)arg0, (s32)p, 0x22, (s32 *)((u8 *)&sp10));
                 }
             }
             p += 0x10C;
@@ -407,7 +407,7 @@ void func_800CD404(void *a0) {
     extern u8 D_800CD964[];
 
 
-    s32 s0;
+    Unkstruct_800B5BD8 *s0;
     s32 s1;
     s32 s2;
     s32 s3;
@@ -424,21 +424,21 @@ void func_800CD404(void *a0) {
     }
     func_8013C9C4(&D_800D3428);
     s0 = (s32)((void *(*)(void))func_80146578)();
-    ((Unkstruct_80126B58 *)a0)->unk20.val = s0;
+    ((Unkstruct_80126B58 *)a0)->unk20.val = (s32)s0;
 
     if (s0 != 0) {
         func_8001CD50(s0, s3);
-        *(u16 *)(s0 + 0x1E) = 0xCCC;
-        *(s32 *)(s0 + 4) |= 0x50000000;
-        *(u16 *)(s0 + 0x18) = 0;
-        *(u16 *)(s0 + 0x1A) = 0;
+        s0->head.unk18.w.unk1E.u = 0xCCC;
+        s0->head.unk4.s |= 0x50000000;
+        s0->head.unk18.w.unk18.u = 0;
+        s0->head.unk18.w.unk1A.u = 0;
         {
-            s32 dstp;
-            s32 srcp;
-            dstp = (((Unkstruct_80126B58 *)a0)->unk50 << 5) + (s32)&D_800CD964;
-            *(s32 *)(s0 + 0x34) = dstp;
-            srcp = ((Unkstruct_80126B58 *)*(s32 *)(a0 + 0x4C))->unk20.val;
-            srcp = *(s32 *)(srcp + 0x34);
+            MATRIX *dstp;
+            MATRIX *srcp;
+            dstp = (MATRIX *)((((Unkstruct_80126B58 *)a0)->unk50 << 5) + (s32)&D_800CD964);
+            s0->unk34.s = (s32)dstp;
+            srcp = (MATRIX *)(((Unkstruct_80126B58 *)*(s32 *)(a0 + 0x4C))->unk20.val);
+            srcp = (MATRIX *)(*(s32 *)((u8 *)srcp + 0x34));
             *(MATRIX *)dstp = *(MATRIX *)srcp;
         }
         ((Unkstruct_80126B58 *)a0)->unk4.i.hi.s = CAST_SIGN(u16, s2, 6);
@@ -514,13 +514,13 @@ void func_800CD670(s32 arg0, Poly12Obj *arg1)
     s32 t;
 
     guess_BuildCircle12Points(arg1, 0x40);
-    *(u8 *)((u8 *)arg1 + 0) = 0;
-    *(u8 *)((u8 *)arg1 + 1) = 0;
-    *(u8 *)((u8 *)arg1 + 2) = 0;
+    arg1->c0.r = 0;
+    arg1->c0.g = 0;
+    arg1->c0.b = 0;
     t = CAST_SIGN(s16, arg0, 0x62) * 12;
-    *(u8 *)((u8 *)arg1 + 6) = 0;
-    *(u8 *)((u8 *)arg1 + 5) = t;
-    *(u8 *)((u8 *)arg1 + 4) = t;
+    arg1->c1.b = 0;
+    arg1->c1.g = t;
+    arg1->c1.r = t;
 }
 
 

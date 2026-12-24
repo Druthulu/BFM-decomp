@@ -3,10 +3,10 @@
 void SHARED_FN(void) {
 
     extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    s32 t;
+    Unkstruct_8011D030 *t;
 
-    t = func_8014C050((s32)&guess_g_PlayerActor, 0x28);
+    t = (Unkstruct_8011D030 *)(func_8014C050((s32)&guess_g_PlayerActor, 0x28));
     if (t != 0) {
-        ((Unkstruct_8011D030 *)t)->unk2.u += 1;
+        t->unk2.u += 1;
     }
 }

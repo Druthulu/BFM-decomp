@@ -9,16 +9,16 @@ extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_PlaySound(u16 arg0);
 extern u8 D_800D4F8C[];
 s32 func_8015B7B4(s32 a0) {
-    s32 s0 = a0;
+    Unkstruct_80126B58 *s0 = a0;
     if (guess_IsTrianglePressed((s32 *)s0) != 0) {
         func_80156648((s32 *)s0);
-        *(s8 *)(s0 + 0x1AA) = 0xC;
-        *(s32 *)(s0 + 0x44) = *(s32 *)(s0 + 0x44) | 0x2;
-        *(s32 *)(s0 + 0x23C) = *(s32 *)(s0 + 0xB4);
-        *(s8 *)(s0 + 0x244) = *(u8 *)(s0 + 0xBC);
+        s0->unk1AA = 0xC;
+        s0->unk44.s = s0->unk44.s | 0x2;
+        s0->unk23C = s0->unkB4.val;
+        s0->unk244.b.lo = s0->unkBC;
         guess_SetAnimScript((s32 *)s0, (s32)D_800D4F8C);
         guess_SetTexAnim(s0, 0x22);
-        *(s8 *)(s0 + 0xDA) = 0;
+        s0->unkDA = 0;
         guess_SpawnSmallObjectAtOrigin(5, s0, 5, 0);
         guess_PlaySoundUnlessSkipped(0x455);
         guess_PlaySound(0x5F3);

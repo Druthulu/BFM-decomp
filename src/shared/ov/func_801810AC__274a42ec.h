@@ -2,11 +2,11 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern u8 D_801BC5E0[];
-void func_801810AC(void *a0)
+void func_801810AC(Unkstruct_801202A0 *a0)
 {
-    if (*(s16 *)((s32)a0 + 0x98) != 0) {
+    if (a0->unk98.s != 0) {
         return;
     }
     guess_StartActorSequence((s32)a0, D_801BC5E0);
-    *(u16 *)((s32)a0 + 0x2) = *(u16 *)((s32)a0 + 0x2) + 1;
+    a0->unk2.u = a0->unk2.u + 1;
 }

@@ -221,7 +221,7 @@ extern s16 D_800EC9A2;
 
 void func_800D12D0(void) {
 
-    register u8 *base = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *base = ((u8 *)guess_g_RenderWork);
 
     D_800EC8B7 = 5;
     D_800EC8B8 = 0xE100008A;
@@ -309,8 +309,8 @@ void func_800D12D0(void) {
     D_800EC956 = 0x7A00;
 
     D_800EC944.b.addr =
-        ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
-    ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
+        ((PrimTag *)(base->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
+    ((PrimTag *)(base->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
         (u32)&D_800EC944;
 
     D_800EC98F = 5;
@@ -327,38 +327,38 @@ void func_800D12D0(void) {
     D_800EC99E = 0x7A00;
 
     D_800EC98C.b.addr =
-        ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
-    ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
+        ((PrimTag *)(base->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
+    ((PrimTag *)(base->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
         (u32)&D_800EC98C;
 
     D_800EC92C.b.addr =
-        ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
-    ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
+        ((PrimTag *)(base->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
+    ((PrimTag *)(base->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
         (u32)&D_800EC92C;
 
     D_800EC914.b.addr =
-        ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
-    ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
+        ((PrimTag *)(base->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
+    ((PrimTag *)(base->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
         (u32)&D_800EC914;
 
     D_800EC8FC.b.addr =
-        ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
-    ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
+        ((PrimTag *)(base->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
+    ((PrimTag *)(base->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
         (u32)&D_800EC8FC;
 
     D_800EC8E4.b.addr =
-        ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
-    ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
+        ((PrimTag *)(base->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
+    ((PrimTag *)(base->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
         (u32)&D_800EC8E4;
 
     D_800EC8CC.b.addr =
-        ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
-    ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
+        ((PrimTag *)(base->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
+    ((PrimTag *)(base->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
         (u32)&D_800EC8CC;
 
     D_800EC8B4.b.addr =
-        ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
-    ((PrimTag *)(((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
+        ((PrimTag *)(base->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr;
+    ((PrimTag *)(base->unkA3D2 * 0x4000 + (u32)D_800AA60C))->b.addr =
         (u32)&D_800EC8B4;
 }
 

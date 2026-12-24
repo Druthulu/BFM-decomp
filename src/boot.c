@@ -404,8 +404,8 @@ extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.ts
 extern s32 D_800AE810[];
 
 void func_8001099C(void) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
-    D_800AE810[((Unkstruct_8012956C *)p)->unkA3D2] = VSync(1);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
+    D_800AE810[p->unkA3D2] = VSync(1);
 }
 
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
@@ -451,8 +451,8 @@ s32 func_80010B10(void) {
 extern void (*gameModeHandlerTable[])(void);
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 void GameModeDispatch(void) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
-    gameModeHandlerTable[((Unkstruct_8012956C *)p)->unkA3AE]();
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
+    gameModeHandlerTable[p->unkA3AE]();
 }
 
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
@@ -510,10 +510,10 @@ extern void func_80015310(void);
 extern void func_80011818(s32);
 
 void func_80010CEC(void) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
 
     func_800CEDFC();
-    if (((Unkstruct_8012956C *)p)->unkA3B6 != 0) {
+    if (p->unkA3B6 != 0) {
         func_8001C044();
         func_80015310();
         func_80011818(3);
@@ -555,10 +555,10 @@ extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.ts
 extern void guess_RequestSound(s32, s32);
 
 void func_80010E7C(void) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
 
     guess_RequestSound(2, 0);
-    ((Unkstruct_8012956C *)p)->unkA3D4 = 1;
+    p->unkA3D4 = 1;
 }
 
 extern s32 guess_g_CdReadList; // Names ledger: config/names.tsv guess_g_CdReadList
@@ -599,21 +599,21 @@ extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_Play
 extern s32 D_800629C8;
 
 void func_80010F80(void) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
     u8 *sp10 = guess_g_PlayerRecord;
     func_800CEEC8();
-    if (((Unkstruct_8012956C *)p)->unkA3B6 != 0) {
+    if (p->unkA3B6 != 0) {
         func_80011B7C(0);
         func_8001C044();
         func_80015310();
-        if (CAST_SIGN(s16, p, 0xA3B8) == 4) {
-            ((Unkstruct_8012956C *)p)->unkA434 = 1;
+        if (CAST_SIGN(s16, (u8 *)p, 0xA3B8) == 4) {
+            p->unkA434 = 1;
             func_80011818(0xF);
-        } else if (CAST_SIGN(s16, p, 0xA3B8) < 2) {
-            ((Unkstruct_8012956C *)p)->unkA3D8 = 0x3005;
-            ((Unkstruct_8012956C *)p)->unkA3DA = 0x3000;
+        } else if (CAST_SIGN(s16, (u8 *)p, 0xA3B8) < 2) {
+            p->unkA3D8 = 0x3005;
+            p->unkA3DA = 0x3000;
             func_80029514(D_800629C8);
-            if (CAST_SIGN(s16, p, 0xA3B8) == 1) {
+            if (CAST_SIGN(s16, (u8 *)p, 0xA3B8) == 1) {
                 func_80011818(0xA);
                 func_80011B7C(0xB);
             } else {
@@ -671,10 +671,10 @@ extern void func_800CEE74(void);
 extern void func_80011818(s32);
 
 void func_800111BC(void) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
 
     func_800CEE74();
-    if (((Unkstruct_8012956C *)p)->unkA3B6 != 0) {
+    if (p->unkA3B6 != 0) {
         func_80011818(0xA);
     }
 }
@@ -764,18 +764,18 @@ extern void func_800D1724(s32);
  * No note, no variable: stupid.c's born+2 rule 2-colours the chain $v1/$a0 exactly as the target. Verified: match_one
  * MATCH 192/192 and rtu_match MATCH in src/boot.c (--o0). Semantics: (i*2+1)*2-2 == i*4. */
 void func_80011380(void) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
     Dst *q = (Dst *)&D_800AE6A8;
 
-    switch (((Unkstruct_8012956C *)p)->unkA3B4) {
+    switch (p->unkA3B4) {
     case 0:
         D_800B99E8 = 0;
         func_800295D4();
         if (D_80074784 >= 5) {
             D_80074784 = 0;
         }
-        ((Unkstruct_8012956C *)p)->unkA3D8 = D_800629D4[D_80074784];
-        ((Unkstruct_8012956C *)p)->unkA3DA = (u16)D_800629D4[D_80074784] & 0xF000;
+        p->unkA3D8 = D_800629D4[D_80074784];
+        p->unkA3DA = (u16)D_800629D4[D_80074784] & 0xF000;
         q->b16 = D_800629D6[(D_80074784 * 2 + 1) * 2 - 2];
         D_8007478C = D_800629E8[D_80074784];
         if (D_80074784 == 0) {
@@ -784,20 +784,20 @@ void func_80011380(void) {
         func_80011DCC();
         func_80011E24();
         func_8005C4CC(1);
-        *(p + 0xA434) = 1;
-        *(p + 0xA3E0) = 0;
+        *((u8 *)p + 0xA434) = 1;
+        *((u8 *)p + 0xA3E0) = 0;
         ++D_80074784;
         guess_RequestSound(0x28, 0);
         func_80011B7C(0);
         func_800118AC();
         break;
     case 1:
-        if (*(p + 0xA3E0) != 0) {
+        if (*((u8 *)p + 0xA3E0) != 0) {
             func_80011EB4();
         }
         func_800CEDFC();
         if ((s16)(++D_800B99E8) > D_8007478C ||
-            ((s16)func_80014CAC(0, 0x840) != 0 && *(p + 0xA3E0) != 0)) {
+            ((s16)func_80014CAC(0, 0x840) != 0 && *((u8 *)p + 0xA3E0) != 0)) {
             func_80011DA0();
             func_800D1724((s32)D_800D3A68);
             func_800118AC();
@@ -839,16 +839,16 @@ void func_800116E0(void) {
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80011778(void) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
 
-    (((Unkstruct_8012956C *)p)->unkA3AE)++;
-    ((Unkstruct_8012956C *)p)->unkA3B4 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3BA = 0;
-    ((Unkstruct_8012956C *)p)->unkA3B8 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3BE = 0;
-    ((Unkstruct_8012956C *)p)->unkA3B0 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3B6 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3BC = 0;
+    (p->unkA3AE)++;
+    p->unkA3B4 = 0;
+    p->unkA3BA = 0;
+    p->unkA3B8 = 0;
+    p->unkA3BE = 0;
+    p->unkA3B0 = 0;
+    p->unkA3B6 = 0;
+    p->unkA3BC = 0;
 }
 
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
@@ -856,89 +856,89 @@ extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.ts
 void func_80011818(param_1)
 u16 param_1;
 {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
 
-    ((Unkstruct_8012956C *)p)->unkA3AE = param_1;
-    ((Unkstruct_8012956C *)p)->unkA3B4 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3BA = 0;
-    ((Unkstruct_8012956C *)p)->unkA3B8 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3BE = 0;
-    ((Unkstruct_8012956C *)p)->unkA3B0 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3B6 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3BC = 0;
+    p->unkA3AE = param_1;
+    p->unkA3B4 = 0;
+    p->unkA3BA = 0;
+    p->unkA3B8 = 0;
+    p->unkA3BE = 0;
+    p->unkA3B0 = 0;
+    p->unkA3B6 = 0;
+    p->unkA3BC = 0;
 }
 
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_800118AC(void) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
 
-    (((Unkstruct_8012956C *)p)->unkA3B4)++;
-    ((Unkstruct_8012956C *)p)->unkA3BA = 0;
-    ((Unkstruct_8012956C *)p)->unkA3BE = 0;
-    ((Unkstruct_8012956C *)p)->unkA3B6 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3BC = 0;
+    (p->unkA3B4)++;
+    p->unkA3BA = 0;
+    p->unkA3BE = 0;
+    p->unkA3B6 = 0;
+    p->unkA3BC = 0;
 }
 
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80011928(u16 arg0) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
 
-    ((Unkstruct_8012956C *)p)->unkA3B4 = arg0;
-    ((Unkstruct_8012956C *)p)->unkA3BA = 0;
-    ((Unkstruct_8012956C *)p)->unkA3BE = 0;
-    ((Unkstruct_8012956C *)p)->unkA3B6 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3BC = 0;
+    p->unkA3B4 = arg0;
+    p->unkA3BA = 0;
+    p->unkA3BE = 0;
+    p->unkA3B6 = 0;
+    p->unkA3BC = 0;
 }
 
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80011998(void) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
-    (((Unkstruct_8012956C *)p)->unkA3BA)++;
-    ((Unkstruct_8012956C *)p)->unkA3BC = 0;
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
+    (p->unkA3BA)++;
+    p->unkA3BC = 0;
 }
 
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_800119F0(u16 arg0) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
-    ((Unkstruct_8012956C *)p)->unkA3BA = arg0;
-    ((Unkstruct_8012956C *)p)->unkA3BC = 0;
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
+    p->unkA3BA = arg0;
+    p->unkA3BC = 0;
 }
 
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80011A3C(void) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
     register u16 x;
 
-    x = ((Unkstruct_8012956C *)p)->unkA3C0;
+    x = p->unkA3C0;
     x = x + 1;
-    ((Unkstruct_8012956C *)p)->unkA3C0 = x;
-    ((Unkstruct_8012956C *)p)->unkA3C6 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3CC = 0;
-    ((Unkstruct_8012956C *)p)->unkA3CA = 0;
-    ((Unkstruct_8012956C *)p)->unkA3D0 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3C2 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3C8 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3CE = 0;
+    p->unkA3C0 = x;
+    p->unkA3C6 = 0;
+    p->unkA3CC = 0;
+    p->unkA3CA = 0;
+    p->unkA3D0 = 0;
+    p->unkA3C2 = 0;
+    p->unkA3C8 = 0;
+    p->unkA3CE = 0;
 }
 
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80011ADC(void) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
 
-    --((Unkstruct_8012956C *)p)->unkA3C0;
-    ((Unkstruct_8012956C *)p)->unkA3C6 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3CC = 0;
-    ((Unkstruct_8012956C *)p)->unkA3CA = 0;
-    ((Unkstruct_8012956C *)p)->unkA3D0 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3C2 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3C8 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3CE = 0;
+    --p->unkA3C0;
+    p->unkA3C6 = 0;
+    p->unkA3CC = 0;
+    p->unkA3CA = 0;
+    p->unkA3D0 = 0;
+    p->unkA3C2 = 0;
+    p->unkA3C8 = 0;
+    p->unkA3CE = 0;
 }
 
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
@@ -946,60 +946,60 @@ extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.ts
 void func_80011B7C(arg0)
     u16 arg0;
 {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
-    ((Unkstruct_8012956C *)p)->unkA3C0 = arg0;
-    ((Unkstruct_8012956C *)p)->unkA3C6 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3CC = 0;
-    ((Unkstruct_8012956C *)p)->unkA3CA = 0;
-    ((Unkstruct_8012956C *)p)->unkA3D0 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3C2 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3C8 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3CE = 0;
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
+    p->unkA3C0 = arg0;
+    p->unkA3C6 = 0;
+    p->unkA3CC = 0;
+    p->unkA3CA = 0;
+    p->unkA3D0 = 0;
+    p->unkA3C2 = 0;
+    p->unkA3C8 = 0;
+    p->unkA3CE = 0;
 }
 
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80011C10(void) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
     register u16 gameMode;
 
-    gameMode = ((Unkstruct_8012956C *)p)->unkA3C6;
+    gameMode = p->unkA3C6;
     gameMode += 1;
-    ((Unkstruct_8012956C *)p)->unkA3C6 = gameMode;
-    ((Unkstruct_8012956C *)p)->unkA3CC = 0;
-    ((Unkstruct_8012956C *)p)->unkA3D0 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3C8 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3CE = 0;
+    p->unkA3C6 = gameMode;
+    p->unkA3CC = 0;
+    p->unkA3D0 = 0;
+    p->unkA3C8 = 0;
+    p->unkA3CE = 0;
 }
 
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80011C8C(u16 arg0) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
 
-    ((Unkstruct_8012956C *)p)->unkA3C6 = arg0;
-    ((Unkstruct_8012956C *)p)->unkA3CC = 0;
-    ((Unkstruct_8012956C *)p)->unkA3D0 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3C8 = 0;
-    ((Unkstruct_8012956C *)p)->unkA3CE = 0;
+    p->unkA3C6 = arg0;
+    p->unkA3CC = 0;
+    p->unkA3D0 = 0;
+    p->unkA3C8 = 0;
+    p->unkA3CE = 0;
 }
 
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80011CFC(void) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
 
-    (((Unkstruct_8012956C *)p)->unkA3CC)++;
-    ((Unkstruct_8012956C *)p)->unkA3CE = 0;
+    (p->unkA3CC)++;
+    p->unkA3CE = 0;
 }
 
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_80011D54(u16 arg0) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
 
-    ((Unkstruct_8012956C *)p)->unkA3CC = arg0;
-    ((Unkstruct_8012956C *)p)->unkA3CE = 0;
+    p->unkA3CC = arg0;
+    p->unkA3CE = 0;
 }
 
 extern s32 D_80074780;
@@ -1117,12 +1117,12 @@ extern u8 D_800A6610[];
 
 void func_8001212C(void) {
 
-    register u8 *base = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *base = ((u8 *)guess_g_RenderWork);
     Sprt24 *p;
     u32 *ot;
 
     p = (Sprt24 *)D_800A5E60;
-    ot = (u32 *)(D_800A6610 + ((Unkstruct_8012956C *)base)->unkA3D2 * 0x4000);
+    ot = (u32 *)(D_800A6610 + base->unkA3D2 * 0x4000);
 
     p->unk0.b.len = 5;
     ((u32 *)p)[1] = 0xE1000018;

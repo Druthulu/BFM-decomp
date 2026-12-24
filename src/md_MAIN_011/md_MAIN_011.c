@@ -7,9 +7,9 @@ extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.ts
 extern void (*D_800D4C54[][1])(void); /* T21.c19: was FnEntry {fn}[]; code-pointer table. The [1] row keeps -O0 folding the symbol into the load (`lw $17,D_800D4C54($2)`); a flat `void (*[])(void)` emits la+addu+lw 0 */
 
 void func_800CEE74(void) {
-    register u8 *base = (u8 *)((u8 *)guess_g_RenderWork);
-    if (((Unkstruct_8012956C *)base)->unkA3B4 < 5u) {
-        D_800D4C54[((Unkstruct_8012956C *)base)->unkA3B4][0]();
+    register Unkstruct_8012956C *base = (u8 *)((u8 *)guess_g_RenderWork);
+    if (base->unkA3B4 < 5u) {
+        D_800D4C54[base->unkA3B4][0]();
     }
 }
 
@@ -428,9 +428,9 @@ void func_800CFDB4(void) {
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 
 void func_800D03F8(void) {
-    register u8 *v0 = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *v0 = ((u8 *)guess_g_RenderWork);
 
-    ((Unkstruct_8012956C *)v0)->unkA3B6 = 1;
+    v0->unkA3B6 = 1;
 }
 
 

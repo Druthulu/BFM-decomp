@@ -43,7 +43,7 @@ extern int func_8013E2C4(short *a0);
 extern void *D_801274CC;
 extern s32 func_8013E410(void);
 extern s32 func_8013E448(s32 a0);
-extern void func_8012C724(s32 a0, s32 a1);
+extern void func_8012C724(struct S8012C658 *a0, s32 a1);
 extern void func_8013E370(void);
 extern s32 (*D_801274D0)(s32);
 extern s32 D_801274D8;
@@ -895,7 +895,7 @@ void func_801424E4(short *param_1) {
 
 extern s32 guess_AllocModelObject(void);
 extern s32 func_8012C1DC(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
+extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 
@@ -1103,7 +1103,7 @@ void func_80142C7C(void) {
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
+extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_80142B2C(Unkstruct_801202A0 *arg0);
 
 
@@ -1132,7 +1132,7 @@ void func_80142DC4(int param_1)
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
+extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_80142B2C(Unkstruct_801202A0 *arg0);
 
 
@@ -1163,7 +1163,7 @@ void func_80142E38(int param_1)
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
+extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80142B2C(Unkstruct_801202A0 *arg0);
 
@@ -1207,7 +1207,7 @@ void func_80142EC0(s32 param_1) {
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
+extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80142B2C(Unkstruct_801202A0 *arg0);
 
@@ -1250,7 +1250,7 @@ extern void *memcpy(void *, const void *, u32);
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CA88(int, void *);
-extern Unkstruct_801202A0 *func_8012E504(s32 a0, s32 a1);
+extern Unkstruct_801202A0 *func_8012E504(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
 extern void func_80142B2C(Unkstruct_801202A0 *arg0);
 
@@ -1556,7 +1556,7 @@ void func_801442F8(int param_1)
 
 extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
+extern void func_8001CB6C(Unkstruct_800B5BD8 *a0, s32 a1, s32 a2, s32 a3);
 
 void func_80144364(int param_1) {
 
@@ -1641,7 +1641,7 @@ void func_80144458(void *arg0) {
 // @unstuck(P36): none — MATCH (65 ins, match_one). Levers: uVar2/$2 + addr/$3 pins; split (uVar2&0xFFFFFFF) into addr then (addr|0x80000000)+8 deref; %hi/%lo of 0x80000008 via plain 0x80000000+8 (match_one masks the target's D_80000008 reloc, real bytes identical); v1/3 magic-divide; gv+fv reassoc (field-0x30 in own temp) loads field first
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObjectKind3(s32 a0, s32 a1);
+extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 
 void func_8014477C(void *param_1) {
@@ -1685,7 +1685,7 @@ void func_8014477C(void *param_1) {
 
 extern Unkstruct_800B5BD8 *guess_AllocSpriteObjectHigh(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void func_8001CB6C(u8 *a0, s32 a1, s32 a2, s32 a3);
+extern void func_8001CB6C(Unkstruct_800B5BD8 *a0, s32 a1, s32 a2, s32 a3);
 
 
 void func_80144880(s32 param_1)

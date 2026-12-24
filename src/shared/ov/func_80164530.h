@@ -8,7 +8,7 @@ extern s32 ratan2(s32 a0, s32 a1);
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 void func_80164530(Ent_80164930_80164930 *arg0) {
-    u8 *p;
+    Unkstruct_801202A0 *p;
     s32 s0;
     Unkstruct_801202A0 *unaff_s5;
     s32 unaff_s6;
@@ -20,8 +20,8 @@ void func_80164530(Ent_80164930_80164930 *arg0) {
     base = ((u8 *)guess_g_RenderWork);
     p = guess_g_ObjectTable;
     iVar9 = arg0->unk20.h;
-    for (; p < guess_g_ObjectTable + 0x6480; p += 0x10C) {
-        if ((*(u16 *)(p + 0x5C) & 0x2000) != 0) {
+    for (; (s32)p < guess_g_ObjectTable + 0x6480; p += 1) {
+        if ((p->unk5C.h.unk5C.u & 0x2000) != 0) {
             s32 r2;
             s0 = func_8014C59C((void *)arg0, (void *)p);
             r2 = func_80012A60((s32)(s16)s0, (s32)iVar9->unk10.w.unk12.s);

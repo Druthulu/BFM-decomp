@@ -56,7 +56,7 @@ void func_800CAF30(Unkstruct_80126B58 *a0) {
 
 
 extern s32 D_80078EC8;
-extern s32 func_80165A20(s32 a0);
+extern s32 func_80165A20(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_800CAF80
 #include "../shared/slot_800CAE08/cls_a794c5bff4fe.h"
@@ -89,7 +89,7 @@ extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
 
 void func_800CAFE0(Unkstruct_8011D030 *param_1) {
     s32 pad[2];
-    s32 node;
+    Unkstruct_800B5BD8 *node;
     Unkstruct_800B5BD8 *node2;
     u32 hw;
     u32 sh;
@@ -119,12 +119,12 @@ void func_800CAFE0(Unkstruct_8011D030 *param_1) {
     func_8001CC3C(node, D_800D387C,
                   *(s16 *)((s32)&D_800CB5F4 + (sext >> 15)),
                   *(s16 *)((s32)&D_800CB5F6 + (sext >> 15)));
-    ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk1A.u = 0x2000;
-    ((Unkstruct_800B5BD8 *)node)->head.unk18.w.unk18.u = 0x2000;
-    ((Unkstruct_800B5BD8 *)node)->head.unk24.b.unk27.u = (sext >> 17) + 0x19;
-    ((Unkstruct_800B5BD8 *)node)->head.unk4.u |= 0xC0000000;
+    node->head.unk18.w.unk1A.u = 0x2000;
+    node->head.unk18.w.unk18.u = 0x2000;
+    node->head.unk24.b.unk27.u = (sext >> 17) + 0x19;
+    node->head.unk4.u |= 0xC0000000;
     save = param_1->unk30.i.lo;
-    *(s32 *)((u8 *)param_1 + 0x20) = node;
+    *(s32 *)((u8 *)param_1 + 0x20) = (s32)node;
     param_1->unk2.u = 2;
     param_1->unk30.val.u = save;
     node2 = ((s32 (*)(void))guess_AllocSpriteObject)();

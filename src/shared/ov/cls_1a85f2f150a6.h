@@ -2,22 +2,22 @@
 void SHARED_FN(s32 a0, s32 a1, s32 a2) {
     s32 s1;
     s32 s0;
-    s32 v1;
+    Unkstruct_801202A0 *v1;
     s32 shift_temp;
 
     s1 = a0;
     s0 = a2;
     shift_temp = ((a1 << 16) >> 16);
-    v1 = func_8012E57C(0x61, shift_temp);
+    v1 = (Unkstruct_801202A0 *)func_8012E57C(0x61, shift_temp);
     if (v1 == 0) {
         return;
     }
-    if (((Unkstruct_801202A0 *)v1)->unkCC.val != s0) {
+    if (v1->unkCC.val != s0) {
         return;
     }
-    if (((Unkstruct_801202A0 *)v1)->unkD0.val != s1) {
+    if (v1->unkD0.val != s1) {
         return;
     }
-    ((Unkstruct_801202A0 *)v1)->unkCC.val = 0;
-    ((Unkstruct_801202A0 *)v1)->unkD0.val = 0;
+    v1->unkCC.val = 0;
+    v1->unkD0.val = 0;
 }

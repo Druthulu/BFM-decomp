@@ -3,7 +3,7 @@
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern void func_80184C90(s32);
+extern void func_80184C90(Unkstruct_801202A0 *);
 extern void func_80181998(void);
 void func_80181648(Unkstruct_801202A0 *a0) {
     extern s32 D_80191B3C;

@@ -5,7 +5,7 @@
  * Names ledger: config/names.tsv guess_IsConfirmPressed */
 s32 guess_IsConfirmPressed(Unkstruct_80126B58 *a0) {
     s32 v0 = 0;
-    if (*(s32 *)((s32)a0 + 0x178)) {
+    if (a0->unk178) {
         return v0;
     }
     v0 = a0->unkAC.u & 0x40;

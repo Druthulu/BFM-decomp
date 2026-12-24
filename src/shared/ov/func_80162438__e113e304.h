@@ -4,8 +4,8 @@ extern s16 aClockMinute_s __asm__("guess_g_ClockMinute");
 /* $v0 at exit: result of func_80162760 or andi $v0, $s3, 0x8000 at ov_SC03_126:0x80162464 or andi $v0, $s3, 0x7FFF at ov_SC03_126:0x80162684; no caller reads $v0 (census unused); void failed to compile: void value not ignored as it ought to be */
 s32 func_80162438(s32 _unused0) {
     extern s32 guess_SjisToGlyphCodes(void *, void *);
-    extern void func_8001CE28(void *, void *);
-    extern void func_8001CE68(void *, void *);
+    extern void func_8001CE28(Unkstruct_800B5BD8 *, void *);
+    extern void func_8001CE68(Unkstruct_800B5BD8 *, void *);
     extern void func_800242D0(s32, void *, s32);
     extern s32 guess_GetTimeUntilGameVar12(void);
     extern void func_80162760(void);

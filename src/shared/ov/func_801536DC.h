@@ -15,12 +15,12 @@ s32 func_801536DC(s32 param_1) {
     if (D_8011DB28 != 0) {
         D_8011DB28((u8 *)s0 + 0xA0);
     }
-    *(s16 *)((u8 *)s0 + 6) = guess_EaseToward((s32)*(s16 *)((u8 *)s0 + 6), (s32)s0->unkA0.s, 8);
-    *(s16 *)((u8 *)s0 + 0xA) = guess_EaseToward((s32)*(s16 *)((u8 *)s0 + 0xA), (s32)s0->unkA2.s, 8);
+    s0->unk4.i.hi.s = guess_EaseToward((s32)s0->unk4.i.hi.s, (s32)s0->unkA0.s, 8);
+    s0->unk8.i.hi.s = guess_EaseToward((s32)s0->unk8.i.hi.s, (s32)s0->unkA2.s, 8);
     {
-    s32 t = guess_EaseToward((s32)*(s16 *)((u8 *)s0 + 0xE), (s32)s0->unkA4.s, 8);
+    s32 t = guess_EaseToward((s32)s0->unkC.i.hi.s, (s32)s0->unkA4.s, 8);
     s32 chk = (s32)D_8011DB28;
-    *(s16 *)((u8 *)s0 + 0xE) = t;
+    s0->unkC.i.hi.s = t;
     if (chk != 0) {
         s2 = (u8 *)s0 + 4;
         guess_CopyVec3HighHalves(s2, sp10);
@@ -34,9 +34,9 @@ s32 func_801536DC(s32 param_1) {
     }
     }
     r = 1;
-    if (*(s16 *)((u8 *)s0 + 6) == s0->unkA0.s &&
-        *(s16 *)((u8 *)s0 + 0xA) == s0->unkA2.s) {
-        r = *(s16 *)((u8 *)s0 + 0xE) != s0->unkA4.s;
+    if (s0->unk4.i.hi.s == s0->unkA0.s &&
+        s0->unk8.i.hi.s == s0->unkA2.s) {
+        r = s0->unkC.i.hi.s != s0->unkA4.s;
     }
     return r;
 }

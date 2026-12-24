@@ -21,7 +21,7 @@ void func_80137DD4(struct S8013A0A4 *ent, CVECTOR *arg, GsOT *work) {
     }
     b = *(volatile u8 *)((u8 *)ent + 0x1f);
     c = (s8)b;
-    sub = d - (u32)*(u8 *)((u8 *)ent + 0x21);
+    sub = d - (u32)ent->unk21;
     c1 = c + 1;
     y = (u32)ent->unk32 + (s16)(sub + c1) * 0xe;
     q = (P_TAG_80137DD4 *)func_80010A08(0x48);

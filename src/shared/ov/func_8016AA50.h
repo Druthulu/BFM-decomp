@@ -14,8 +14,8 @@ void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2) {
     if (param_2 >= 0) {
         ((s32 (*)(s32, void *, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(
             0x1d, (void *)param_1,
-            *(s16 *)((u8 *)param_1 + 0x7c), *(s16 *)((u8 *)param_1 + 0x7e),
-            *(s16 *)((u8 *)param_1 + 0x80), 0, param_2);
+            param_1->unk7C.w.unk7C, param_1->unk7C.w.unk7E,
+            param_1->unk7C.w.unk80, 0, param_2);
         return;
     }
     iVar4 = 0;

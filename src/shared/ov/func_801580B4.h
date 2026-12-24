@@ -12,15 +12,15 @@ extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_NextStep(void *a0);
 extern int func_80155FF8(Unkstruct_80126B58 *arg, int a1);
-void func_801580B4(s32 a0) {
+void func_801580B4(Unkstruct_80126B58 *a0) {
     s32 reserved[4];
     (void)reserved;
-    *(s32 *)(a0 + 0x44) |= 2;
-    if ((*(u16 *)(a0 + 0xB8) & 0x4000) != 0) {
+    a0->unk44.s |= 2;
+    if ((a0->unkB8.u & 0x4000) != 0) {
         guess_SetVertSpeed((s32 *)a0, 0xFFF40000);
-        *(s32 *)(a0 + 0x234) += 1;
+        a0->unk234.val += 1;
     }
-    if (*(s32 *)(a0 + 0x234) != 0) {
+    if (a0->unk234.val != 0) {
         guess_AddVertSpeed(a0, 0x10000);
         guess_ApplyVertSpeed(a0);
     }
@@ -29,13 +29,13 @@ void func_801580B4(s32 a0) {
     if (((s32 (*)(void *))func_80161418)((void *)a0) != 0) {
         return;
     }
-    if (*(u16 *)(a0 + 0xB8) == 0x8000) {
+    if (a0->unkB8.u == 0x8000) {
         func_80156648((s32 *)a0);
-        *(s8 *)(a0 + 0x1AA) = 0xF;
+        a0->unk1AA = 0xF;
         guess_SetAnimScript((s32 *)a0, (s32)D_800D524C);
         guess_PlaySoundUnlessSkipped(0x455);
         guess_NextStep((void *)a0);
     } else {
-        func_80155FF8(a0, *(u8 *)(a0 + 0x1AA));
+        func_80155FF8(a0, a0->unk1AA);
     }
 }

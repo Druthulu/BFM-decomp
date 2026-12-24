@@ -9,7 +9,7 @@ extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80171A1C(Unkstruct_80126B58 *a0);
 extern s32 D_80127508;
 extern u8 D_800D5DC0[];
-void func_80173E1C(s32 a0)
+void func_80173E1C(Unkstruct_80126B58 *a0)
 {
     Unkstruct_80126B58 *s0;
     s32 *s1;

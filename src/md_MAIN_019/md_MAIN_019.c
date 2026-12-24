@@ -35,7 +35,7 @@ void func_800CAEC0(Unkstruct_80126B58 *a0) {
 
 
 extern s32 func_80161208(void *a0);
-extern s32 func_800CB170(s32 a0);
+extern s32 func_800CB170(Unkstruct_80126B58 *a0);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3, s32 sp5, s32 sp6, s32 sp7, s32 sp8);
@@ -82,7 +82,7 @@ void func_800CB0C8(Unkstruct_80126B58 *a0) {
     extern s32 func_80161208(void *a0);
     extern void func_80165A78(Unkstruct_80126B58 *a0);
     extern void func_80159B3C(void *a0);
-    extern s32 func_800CB170(s32 a0);
+    extern s32 func_800CB170(Unkstruct_80126B58 *a0);
     s32 v0;
     s32 p;
 
@@ -183,26 +183,26 @@ void func_800CB2C8(Ent_80164930_80164930 *arg0) {
 
 void func_800CB324(Unkstruct_80126B58 *a0) {
     extern Unkstruct_8001C9D0 *func_8014659C(void);
-    extern void func_8001C2C4(s32 a0);
+    extern void func_8001C2C4(Unkstruct_8001C9D0 *a0);
     extern void func_800CB4C8(void *a0);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
     extern void guess_NextStep(void *a0);
     extern void guess_FreeObjectAndSubObject_9(void);
 
 
-    s32 iVar1;
-    s32 iVar2;
+    Unkstruct_8001C9D0 *iVar1;
+    Unkstruct_80126B58 *iVar2;
     s32 iVar4;
 
-    iVar2 = *(s32 *)((u8 *)a0 + 0x4C);
+    iVar2 = (Unkstruct_80126B58 *)(*(s32 *)((u8 *)a0 + 0x4C));
     iVar1 = ((s32 (*)(void))func_8014659C)();
-    a0->unk20.val = iVar1;
+    a0->unk20.val = (s32)iVar1;
     if (iVar1 != 0) {
         func_8001C2C4(iVar1);
-        *(u32 *)(iVar1 + 4) |= 0x80000000;
-        iVar4 = ((Unkstruct_80126B58 *)iVar2)->unk20.val;
-        *(Blk16 *)(iVar1 + 0x34) = *(Blk16 *)(iVar4 + 0x34);
-        *(Blk16 *)(iVar1 + 0x44) = *(Blk16 *)(iVar4 + 0x44);
+        iVar1->head.unk4.u |= 0x80000000;
+        iVar4 = iVar2->unk20.val;
+        *(Blk16 *)((u8 *)iVar1 + 0x34) = *(Blk16 *)(iVar4 + 0x34);
+        *(Blk16 *)((u8 *)iVar1 + 0x44) = *(Blk16 *)(iVar4 + 0x44);
         func_800CB4C8((void *)a0);
         guess_SetWaitTimer_2((s32 *)a0, 0x40);
         guess_NextStep((void *)a0);
@@ -373,7 +373,7 @@ void func_800CB9F8(u16 *a0, u16 *a1, s32 *a2, s32 *a3, s32 stg) {
     struct { s16 v[4]; } p[4];
     s32 w[4];
     s32 hdr[2];
-    s16 mat[16];
+    MATRIX mat;
     void *pa;
     s32 t;
 
@@ -395,19 +395,19 @@ void func_800CB9F8(u16 *a0, u16 *a1, s32 *a2, s32 *a3, s32 stg) {
     w[2] = CAST_MISALIGNED(s32, a3, 1);
     w[3] = CAST_MISALIGNED(s32, a3, 1);
     hdr[0] = 0x50000000;
-    func_80017DC4((void *)t, (void *)mat);
+    func_80017DC4((void *)t, (void *)((s16 *)&mat));
     pa = p;
     gte_SetRotMatrix(a2);
-    gte_ldclmv((s32)mat); gte_rtir();
-    gte_stclmv((s32)mat);
-    gte_ldclmv((s32)mat + 2); gte_rtir();
-    gte_stclmv((s32)mat + 2);
-    gte_ldclmv((s32)mat + 4); gte_rtir();
-    gte_stclmv((s32)mat + 4);
-    ((MATRIX *)mat)->t[0] = a2[5];
-    ((MATRIX *)mat)->t[1] = a2[6];
-    ((MATRIX *)mat)->t[2] = a2[7];
-    guess_AddPolyG4(pa, (void *)mat);
+    gte_ldclmv((s32)((s16 *)&mat)); gte_rtir();
+    gte_stclmv((s32)((s16 *)&mat));
+    gte_ldclmv((s32)((s16 *)&mat) + 2); gte_rtir();
+    gte_stclmv((s32)((s16 *)&mat) + 2);
+    gte_ldclmv((s32)((s16 *)&mat) + 4); gte_rtir();
+    gte_stclmv((s32)((s16 *)&mat) + 4);
+    mat.t[0] = a2[5];
+    mat.t[1] = a2[6];
+    mat.t[2] = a2[7];
+    guess_AddPolyG4(pa, (void *)((s16 *)&mat));
 }
 
 
@@ -480,21 +480,21 @@ void func_800CBD68(Unkstruct_80126B58 *a0) {
     extern void func_80162CCC_w19(Ent_80164930_80164930 *a0) __asm__("guess_ClearObjectAndSubObject");
 
     s32 iVar1;
-    s32 iVar2;
+    Unkstruct_800B5BD8 *iVar2;
     void *ptr;
 
     iVar1 = *(s32 *)((u8 *)a0 + 0x4C);
     iVar2 = ((s32 (*)(void))func_80146578)();
     ptr = &D_800CC830;
-    a0->unk20.val = iVar2;
+    a0->unk20.val = (s32)iVar2;
     if (iVar2 != 0) {
         guess_InitObjectKind6(iVar2, (s32)ptr);
         guess_BuildCircle12Points(ptr, 0x60);
-        *(u16 *)(iVar2 + 0x1A) = 0x3000;
-        *(u16 *)(iVar2 + 0x18) = 0x3000;
+        iVar2->head.unk18.w.unk1A.u = 0x3000;
+        iVar2->head.unk18.w.unk18.u = 0x3000;
         D_800CC834 = 0;
         func_800CBF80((void *)a0);
-        *(s32 *)(iVar2 + 4) = *(s32 *)(iVar2 + 4) | 0x50000000;
+        iVar2->head.unk4.s = iVar2->head.unk4.s | 0x50000000;
         guess_TransformPosByObjMatrix(iVar1, (u8 *)a0 + 4);
         func_800D1FC8((void *)a0, 6);
         guess_NextStep((void *)a0);

@@ -2,11 +2,11 @@
  * exemplar src/ov_SC04_021/ov_SC04_021_jr_8017D5C0.c:2937 · rank 2/3 by (raw casts + !FAKE markers, lowest address): casts 1, markers 0
  * rank 1 src/ov_SC03_126/ov_SC03_126_jr_8017D5C0.c:2946 rejected by type_census --check
  * rank 3 src/ov_SC03_003/ov_SC03_003_jr_8017D5C0.c:3367 rejected by type_census --check */
-void SHARED_FN(param_1)
-int param_1;
+void SHARED_FN(Unkstruct_80126B58 *param_1)
+
 {
-    ((RenderHead *)*(int *)(param_1 + 0x20))->unk10.w.unk10.s = 0;
-    ((void (*)(int, void *))guess_SetAnimScript)(param_1, &D_800D4BE0);
+    ((RenderHead *)param_1->unk20.val)->unk10.w.unk10.s = 0;
+    ((void (*)(void *, void *))guess_SetAnimScript)(param_1, &D_800D4BE0);
     guess_SetVertSpeed((s32 *)param_1, 0xFFEE0000);
     func_80171990((u8 *)param_1);
 }

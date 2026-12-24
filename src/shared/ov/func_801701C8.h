@@ -5,12 +5,12 @@ extern void func_80171928(Unkstruct_80126B58 *a0);
 extern void *D_8011F738;
 void func_801701C8(Unkstruct_80126B58 *a0)
 {
-    s16 *p;
+    RenderHead *p;
     s32 r;
     r = func_80012B04(((s16 **)a0)[8][9], *(s16 *)&D_8011F738, 4);
     if ((s16)r == 0) {
         func_80171928(a0);
     }
-    p = ((s16 **)a0)[8];
-    ((u16 *)p)[9] = (((u16 *)p)[9] + r) & 0xFFF;
+    p = (RenderHead *)(((s16 **)a0)[8]);
+    p->unk10.w.unk12.u = (p->unk10.w.unk12.u + r) & 0xFFF;
 }

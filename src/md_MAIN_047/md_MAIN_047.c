@@ -9,11 +9,11 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 
 extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
 
-void func_800CCB28(void *a0) {
-    void *s0 = a0;
+void func_800CCB28(Unkstruct_80126B58 *a0) {
+    Unkstruct_80126B58 *s0 = a0;
 
     guess_SpawnSmallObjectAtOrigin(0x3B, (s32)s0, 0, 0);
-    *(s16 *)((s32)s0 + 0x1C8) = 0xBA;
+    s0->unk1C8.s = 0xBA;
     func_801599A4(s0);
     func_80159B3C(s0);
 }
@@ -21,10 +21,10 @@ void func_800CCB28(void *a0) {
 
 
 
-s32 func_800CCB78(a0)
-void *a0;
+s32 func_800CCB78(Unkstruct_80126B58 *a0)
+
 {
-    *(s32 *)((s32)a0 + 0x2c) = 1;
+    a0->unk2C.val = 1;
     return 1;
 }
 
@@ -349,7 +349,7 @@ void func_800CD5F8(Unkstruct_8011D030 *arg0) {
     extern u8 D_800CD7A9;
     extern u8 D_800CD7AA;
 
-    s32 s1;
+    Unkstruct_800B5BD8 *s1;
     s32 s0;
 
     s1 = ((s32 (*)(void))guess_AllocSpriteObject)();
@@ -357,9 +357,9 @@ void func_800CD5F8(Unkstruct_8011D030 *arg0) {
         s0 = (s32)&D_800CD7A4;
         func_8001CD50(s1, s0);
         arg0->unk20.s = s1;
-        ((Unkstruct_800B5BD8 *)s1)->unk34.s = (s32)arg0 + 0x38;
-        ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk1E.s = -0x7400;
-        CAST_ALIAS(s32, s1, 4) |= 0x50000000;
+        s1->unk34.s = (s32)arg0 + 0x38;
+        s1->head.unk18.w.unk1E.s = -0x7400;
+        CAST_ALIAS(s32, (u8 *)s1, 4) |= 0x50000000;
         D_800CD7A5 = 0;
         *(u8 *)s0 = 0;
         D_800CD7A9 = 0x40;

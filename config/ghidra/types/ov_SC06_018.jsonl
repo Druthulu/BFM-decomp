@@ -19,7 +19,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/Blk20","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk20_8018AF88","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk20_8018AF88_80186160","base":"/bfm/MATRIX"}
-{"k":"type","kind":"typedef","path":"/bfm/Blk32","base":"/bfm/MATRIX"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk4_80191320","base":"/bfm/CVECTOR"}
 {"k":"type","kind":"struct","path":"/bfm/Blk60","size":96,"packed":false,"fields":[{"off":0,"len":96,"name":"d","type":"/bfm/u8[96]","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8","base":"/bfm/SVECTOR"}

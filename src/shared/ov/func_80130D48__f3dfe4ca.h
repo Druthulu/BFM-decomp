@@ -1,6 +1,6 @@
 /* func_80130D48 — shared body (overlay slot 0x80128158, h_exact f3dfe4ca). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_80130D48(s32 arg0)
+void func_80130D48(Unkstruct_801202A0 *arg0)
 {
     s16 *tbl;
     Unkstruct_80078E78 *p = guess_g_PlayerRecord;
@@ -8,15 +8,15 @@ void func_80130D48(s32 arg0)
     s32 i;
     s32 j;
     s32 r;
-    s32 ret;
+    Unkstruct_801202A0 *ret;
 
-    val = guess_LookupIdValue(*(s32 *)((s8 *)arg0 + 0xBC), 0x15);
+    val = guess_LookupIdValue(arg0->unkBC, 0x15);
     if (val == 0) {
         return;
     }
 
-    if (*(u8 *)((s8 *)arg0 + 0x5E) == 0xB) {
-        ret = guess_SpawnActor(0x33, 0, arg0);
+    if (arg0->unk5C.h.unk5E.b == 0xB) {
+        ret = (Unkstruct_801202A0 *)guess_SpawnActor(0x33, 0, arg0);
     } else {
         switch (val & 0xFFFF0000) {
         case 0x10000: {
@@ -94,20 +94,20 @@ void func_80130D48(s32 arg0)
                     break;
                 }
             }
-            ret = guess_SpawnActor(val, j, arg0);
+            ret = (Unkstruct_801202A0 *)guess_SpawnActor(val, j, arg0);
             break;
         }
         case 0x20000:
-            ret = guess_SpawnActor(0x33, 0, arg0);
+            ret = (Unkstruct_801202A0 *)guess_SpawnActor(0x33, 0, arg0);
             break;
         case 0x30000:
-            ret = guess_SpawnActor(0x31, 0, arg0);
+            ret = (Unkstruct_801202A0 *)guess_SpawnActor(0x31, 0, arg0);
             break;
         case 0x40000:
-            ret = guess_SpawnActor(0x32, 0, arg0);
+            ret = (Unkstruct_801202A0 *)guess_SpawnActor(0x32, 0, arg0);
             break;
         case 0x50000:
-            ret = guess_SpawnActor(0x33, 0, arg0);
+            ret = (Unkstruct_801202A0 *)guess_SpawnActor(0x33, 0, arg0);
             break;
         case 0x60000: {
             s32 rr = rand() & 0xFF;
@@ -120,11 +120,11 @@ void func_80130D48(s32 arg0)
             if (p->bp_current.u < 4U) {
                 id = 0x33;
             }
-            ret = guess_SpawnActor(id, tbl[2], arg0);
+            ret = (Unkstruct_801202A0 *)guess_SpawnActor(id, tbl[2], arg0);
             break;
         }
         case 0x70000:
-            ret = guess_SpawnActor(0x27B, 0, arg0);
+            ret = (Unkstruct_801202A0 *)guess_SpawnActor(0x27B, 0, arg0);
             break;
         default:
             return;
@@ -132,6 +132,6 @@ void func_80130D48(s32 arg0)
     }
 
     if (ret != 0) {
-        *(u16 *)(ret + 0xA) -= 0x20;
+        ret->unk8.i.hi.u -= 0x20;
     }
 }

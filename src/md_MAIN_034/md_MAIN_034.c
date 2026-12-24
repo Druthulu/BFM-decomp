@@ -99,7 +99,7 @@ void func_800CB00C(s32 arg0, GsOT *arg1, s32 arg2)
     extern PolyGT3 * func_800CBC2C(FaceT3 *f, SVEC2 *verts, SVEC2 *norms, PolyGT3 *prims, s32 count, s32 shift, s32 ot);
     extern PktGT4_800CBE28 * func_800CBE28(FaceGT4_800CBE28 *face, SVEC8_800CBE28 *vtx, SVEC8_800CBE28 *nrm, PktGT4_800CBE28 *arg3, s32 count, s32 shift, s32 ot);
 
-    s32 v0;
+    Unkstruct_800CB00C_2 *v0;
     Unkstruct_800CB00C_3 *a3;
     s32 s3;
     s32 s2;
@@ -108,11 +108,11 @@ void func_800CB00C(s32 arg0, GsOT *arg1, s32 arg2)
     u32 code;
     s32 s0;
 
-    v0 = *(s32 *)(arg0 + 8);
+    v0 = (Unkstruct_800CB00C_2 *)(*(s32 *)(arg0 + 8));
     a3 = (Unkstruct_800CB00C_3 *)(*(s32 *)(arg0 + 0xC));
-    s3 = ((Unkstruct_800CB00C_2 *)v0)->unk0;
-    s2 = ((Unkstruct_800CB00C_2 *)v0)->unk8;
-    s1 = ((Unkstruct_800CB00C_2 *)v0)->unk10;
+    s3 = v0->unk0;
+    s2 = v0->unk8;
+    s1 = v0->unk10;
 
     do {
         s6 = a3->unk0;
@@ -743,9 +743,9 @@ void func_800CC16C(Unkstruct_80126B58 *a0) {
 
 
 extern void func_800CC1E8(Unkstruct_80126B58 *arg0);
-void func_800CC1B0(void *a0) {
+void func_800CC1B0(Unkstruct_80126B58 *a0) {
     func_800CC1E8(a0);
-    ((Unkstruct_80126B58 *)a0)->unk197 += 1;
+    a0->unk197 += 1;
 }
 
 
@@ -821,24 +821,24 @@ extern u8 D_800CCB12;
 
 void func_800CC310(Unkstruct_80126B58 *a0)
 {
-    void *s1;
+    Unkstruct_800B5BD8 *s1;
     void *s0;
 
     s1 = ((void *(*)(void))func_80146578)();
-    CAST_SIGN(void *, (u8 *)a0, 0x20) = s1;
+    CAST_SIGN(void *, (u8 *)a0, 0x20) = (s32)s1;
 
     if (s1 != NULL) {
         s0 = &D_800CCAD0;
         guess_InitObjectKind6(s1, s0);
         guess_BuildCircle12Points(s0, 0xC0);
 
-        *(s16 *)((u8 *)s1 + 0x2C) = 1;
-        *(s32 *)((u8 *)s1 + 4) |= 0x50000000;
-        *(s16 *)((u8 *)s1 + 0x1A) = 0;
-        *(s16 *)((u8 *)s1 + 0x18) = 0;
-        *(s16 *)((u8 *)s1 + 0x10) = 0;
-        *(s16 *)((u8 *)s1 + 0x12) = 0;
-        *(s16 *)((u8 *)s1 + 0x14) = 0;
+        s1->head.unk2C.s = 1;
+        s1->head.unk4.s |= 0x50000000;
+        s1->head.unk18.w.unk1A.s = 0;
+        s1->head.unk18.w.unk18.s = 0;
+        s1->head.unk10.w.unk10.s = 0;
+        s1->head.unk10.w.unk12.s = 0;
+        s1->head.unk10.w.unk14.s = 0;
 
         *(s16 *)((u8 *)a0 + 0x5A) = 0;
         CAST_WIDTH(s16, (u8 *)a0, 0x58) = 0;
@@ -863,7 +863,7 @@ void func_800CC310(Unkstruct_80126B58 *a0)
 
 
 
-extern void func_800CC6C4(void *a0, void *a1, void *a2, SVECTOR *a3);
+extern void func_800CC6C4(Ent_80164930_80164930 *a0, void *a1, void *a2, SVECTOR *a3);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_NextStep(void *a0);
 extern u8 D_800CCB10;
@@ -892,19 +892,19 @@ void func_800CC424(Unkstruct_80126B58 *a0) {
 
 extern s32 guess_TickWaitTimer_2(void *a0);
 extern void guess_NextStep(void *a0);
-extern void func_800CC6C4(void *a0, void *a1, void *a2, SVECTOR *a3);
+extern void func_800CC6C4(Ent_80164930_80164930 *a0, void *a1, void *a2, SVECTOR *a3);
 
 extern u8 D_800CCB10;
 
 extern CVECTOR D_800CCB14;
 
 void func_800CC4E8(Unkstruct_80126B58 *a0) {
-    void *s1;
+    Unkstruct_800B5BD8 *s1;
     s32 t1;
     s32 t2;
     s32 t3;
 
-    s1 = CAST_SIGN(void *, (u8 *)a0, 0x20);
+    s1 = (Unkstruct_800B5BD8 *)(CAST_SIGN(void *, (u8 *)a0, 0x20));
     guess_TickWaitTimer_2((s32)a0);
     if (a0->unk1C < 8) {
         t1 = CAST_WIDTH(u16, (u8 *)a0, 0x58);
@@ -921,23 +921,23 @@ void func_800CC4E8(Unkstruct_80126B58 *a0) {
             *(s16 *)((u8 *)a0 + 0x5a) = 0;
         }
 
-        t3 = ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk1A.u;
+        t3 = s1->head.unk18.w.unk1A.u;
         t3 -= 0x100;
-        ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk1A.u = t3;
-        ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk18.u = t3;
+        s1->head.unk18.w.unk1A.u = t3;
+        s1->head.unk18.w.unk18.u = t3;
         if (CAST_SIGN(s16, (u8 *)s1, 0x1a) < 0) {
             a0->unk60.u = 0;
-            ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk1A.u = 0;
-            ((Unkstruct_800B5BD8 *)s1)->head.unk18.w.unk18.u = 0;
+            s1->head.unk18.w.unk1A.u = 0;
+            s1->head.unk18.w.unk18.u = 0;
             guess_NextStep(a0);
         }
     }
 
     {
-        s32 x = (((Unkstruct_800B5BD8 *)s1)->head.unk10.w.unk10.u + 0x2d) & 0xfff;
-        s32 y = (((Unkstruct_800B5BD8 *)s1)->head.unk10.w.unk12.u + 0x16) & 0xfff;
-        ((Unkstruct_800B5BD8 *)s1)->head.unk10.w.unk10.u = x;
-        ((Unkstruct_800B5BD8 *)s1)->head.unk10.w.unk12.u = y;
+        s32 x = (s1->head.unk10.w.unk10.u + 0x2d) & 0xfff;
+        s32 y = (s1->head.unk10.w.unk12.u + 0x16) & 0xfff;
+        s1->head.unk10.w.unk10.u = x;
+        s1->head.unk10.w.unk12.u = y;
         func_800CC6C4(a0, &D_800CCB10, &D_800CCB14, (u8 *)a0 + 0x58);
     }
 }
@@ -963,13 +963,13 @@ void func_800CC5E4(Unkstruct_80126B58 *a0) {
 }
 
 
-void func_800CC658(void *a0) {
-    void *v1;
+void func_800CC658(Ent_80164930_80164930 *a0) {
+    RenderHead *v1;
     s16 v;
 
-    v1 = *(void **)((u8 *)a0 + 0x20);
-    v = *(u16 *)((u8 *)v1 + 0x1E) + 0x80;
-    *(u16 *)((u8 *)v1 + 0x1E) = v;
+    v1 = (RenderHead *)(*(void **)((u8 *)a0 + 0x20));
+    v = v1->unk18.w.unk1E.u + 0x80;
+    v1->unk18.w.unk1E.u = v;
     if (v >= 0x1000) {
         KR_AS(void, guess_FreeObjectAndSubObject_19)(a0);
     }
@@ -989,12 +989,12 @@ void guess_FreeObjectAndSubObject_19(void) {
 
 extern void func_800CC7FC(s32 a0, struct packed_word *a1, struct packed_word *a2, SVECTOR *a3, Src_80016C28 *a4);
 
-void func_800CC6C4(void *a0, void *a1, void *a2, SVECTOR *a3) {
+void func_800CC6C4(Ent_80164930_80164930 *a0, void *a1, void *a2, SVECTOR *a3) {
     extern s32 D_800CCA9C;
-    void *v4;
+    Unkstruct_800B5BD8 *v4;
 
-    v4 = CAST_SIGN(void *, (s32)a0, 0x20);
-    a3->pad = ((Unkstruct_800B5BD8 *)v4)->head.unk10.w.unk12.u;
+    v4 = (Unkstruct_800B5BD8 *)(CAST_SIGN(void *, (s32)a0, 0x20));
+    a3->pad = v4->head.unk10.w.unk12.u;
     func_800CC7FC((s32)a0, a1, a2, a3, &D_800CCA9C);
 
     a3->pad = (a3->pad + 0x555) & 0xFFF;
@@ -1003,7 +1003,7 @@ void func_800CC6C4(void *a0, void *a1, void *a2, SVECTOR *a3) {
     a3->pad = (a3->pad + 0x555) & 0xFFF;
     func_800CC7FC((s32)a0, a1, a2, a3, &D_800CCA9C);
 
-    a3->pad = ((Unkstruct_800B5BD8 *)v4)->head.unk10.w.unk10.u;
+    a3->pad = v4->head.unk10.w.unk10.u;
     func_800CC7FC((s32)a0, a1, a2, a3, &D_800CCA9C);
 
     a3->pad = (a3->pad - 0x555) & 0xFFF;

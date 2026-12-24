@@ -3,7 +3,7 @@
 extern void guess_SetMainCameraHandler(s32 a, s32 b);
 extern s32 D_8012697C;
 extern u16 D_80126980;
-extern s32 func_80174F28(void *a0);
+extern s32 func_80174F28(Unkstruct_80126948 *a0);
 void func_80174EF0(s32 a0, s16 a1) {
     D_8012697C = a0;
     D_80126980 = a1;

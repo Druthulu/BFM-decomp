@@ -5,17 +5,17 @@ extern s32 rcos(s32 a0);
 extern s32 func_8012D5E4(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s32 a3);
 extern s32 D_801C6FB4;
 extern s32 D_801C6FBC;
-void func_80187E78(s32 a0)
+void func_80187E78(Unkstruct_801202A0 *a0)
 {
     s32 val;
-    *(s32*)(a0 + 0x8) += 0x100000;
-    val = rsin(*(s16*)(*(s32*)(a0 + 0x20) + 0x12));
-    *(s32*)(a0 + 0x4) -= val << 8;
-    val = rcos(*(s16*)(*(s32*)(a0 + 0x20) + 0x12));
-    *(s32*)(a0 + 0xC) -= val << 8;
-    if (--*(s16*)(a0 + 0xFE) == 0) {
-        *(s16*)(a0 + 0x2) = 6;
+    a0->unk8.val += 0x100000;
+    val = rsin(*(s16*)(a0->unk20.val + 0x12));
+    a0->unk4.val -= val << 8;
+    val = rcos(*(s16*)(a0->unk20.val + 0x12));
+    a0->unkC.val -= val << 8;
+    if (--a0->unkFE.s == 0) {
+        a0->unk2.s = 6;
         func_8012D5E4(a0, (s32)&D_801C6FB4, (s32)&D_801C6FBC, 0xF);
-        *(s16*)(a0 + 0xFE) = 8;
+        a0->unkFE.s = 8;
     }
 }

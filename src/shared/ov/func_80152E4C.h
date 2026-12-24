@@ -11,26 +11,26 @@ extern void func_801470B4(Unkstruct_80126B58 *arg0);
 extern void func_8015369C(Unkstruct_80126B58 *a0);
 extern void guess_NextStep(void *a0);
 void func_80152E4C(s32 a0) {
-    s32 s0 = a0;
+    Unkstruct_80126B58 *s0 = a0;
     s32 v0;
     func_80149020((s32 *)s0);
     func_80153B58((s32 *)s0);
     guess_SetVelocityFromMoveVector(s0);
     guess_ApplyVelocity((s32 *)s0);
-    v0 = *(u8 *)(s0 + 0xDF);
+    v0 = s0->unkDF;
     if (v0 == 0) {
         guess_AddVertSpeed(s0, 0x18000);
     } else {
-        *(u8 *)(s0 + 0xDF) = v0 - 1;
+        s0->unkDF = v0 - 1;
     }
     guess_ApplyVertSpeed(s0);
     {
-        u8 dv = *(u8 *)(s0 + 0xDE);
-        *(u8 *)(s0 + 0xDE) = dv + 0xFF;
+        u8 dv = s0->unkDE.u;
+        s0->unkDE.u = dv + 0xFF;
         if (dv != 0) return;
     }
     {
-        *(u8 *)(s0 + 0xDE) = 0x10;
+        s0->unkDE.u = 0x10;
         func_801472C8(s0);
         func_801470B4(s0);
         func_8015369C(s0);

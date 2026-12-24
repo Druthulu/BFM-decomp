@@ -1,29 +1,29 @@
 /* func_8013B274 — shared body (overlay slot 0x80128158, h_exact 9e44db0b). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8013B274(s32 a0, s32 a1, void *a2)
+void func_8013B274(P_TAG *a0, s32 a1, void *a2)
 {
-    u8 *p;
+    P_TAG *p;
     s32 L[10];
     s16 sa;
     s32 quot;
     s16 ang;
 
-    p = (u8 *)func_80010A08(0x28);
-    p[3] = 9;
-    p[7] = 0x2C;
-    p[4] = 0x80;
-    p[5] = 0x80;
-    p[6] = 0x80;
-    *(s16 *)(p + 0x16) = 0x37;
-    *(s16 *)(p + 0xE) = 0x6FD6;
-    p[0xC] = 0xE0;
-    p[0xD] = 0;
-    p[0x14] = 0xEF;
-    p[0x15] = 0;
-    p[0x1C] = 0xE0;
-    p[0x1D] = 0xF;
-    p[0x24] = 0xEF;
-    p[0x25] = 0xF;
+    p = (P_TAG *)((u8 *)func_80010A08(0x28));
+    *(u8 *)((u8 *)p + 0x3) = 9;
+    *(u8 *)((u8 *)p + 0x7) = 0x2C;
+    *(u8 *)((u8 *)p + 0x4) = 0x80;
+    *(u8 *)((u8 *)p + 0x5) = 0x80;
+    *(u8 *)((u8 *)p + 0x6) = 0x80;
+    *(s16 *)((u8 *)p + 0x16) = 0x37;
+    *(s16 *)((u8 *)p + 0xE) = 0x6FD6;
+    *(u8 *)((u8 *)p + 0xc) = 0xE0;
+    *(u8 *)((u8 *)p + 0xd) = 0;
+    *(u8 *)((u8 *)p + 0x14) = 0xEF;
+    *(u8 *)((u8 *)p + 0x15) = 0;
+    *(u8 *)((u8 *)p + 0x1c) = 0xE0;
+    *(u8 *)((u8 *)p + 0x1d) = 0xF;
+    *(u8 *)((u8 *)p + 0x24) = 0xEF;
+    *(u8 *)((u8 *)p + 0x25) = 0xF;
 
     sa = (s16)a1;
     if (sa == 0) {
@@ -61,15 +61,15 @@ void func_8013B274(s32 a0, s32 a1, void *a2)
     gte_ldv0(L); gte_rtv0();
     gte_stlvnl((u8 *)L + 0x18);
 
-    *(s16 *)(p + 8) = *(s32 *)((u8 *)L + 8);
-    *(s16 *)(p + 0xA) = *(s32 *)((u8 *)L + 0xC);
-    *(s16 *)(p + 0x10) = *(volatile s32 *)((u8 *)L + 8) + *(s32 *)((u8 *)L + 0x18);
-    *(s16 *)(p + 0x12) = *(volatile s32 *)((u8 *)L + 0xC);
-    *(s16 *)(p + 0x18) = *(volatile s32 *)((u8 *)L + 8);
-    *(s16 *)(p + 0x1A) = *(volatile s32 *)((u8 *)L + 0xC) + *(s32 *)((u8 *)L + 0x1C);
-    *(s16 *)(p + 0x20) = *(volatile s32 *)((u8 *)L + 8) + *(volatile s32 *)((u8 *)L + 0x18);
-    *(s16 *)(p + 0x22) = *(volatile s32 *)((u8 *)L + 0xC) + *(volatile s32 *)((u8 *)L + 0x1C);
+    *(s16 *)((u8 *)p + 8) = *(s32 *)((u8 *)L + 8);
+    *(s16 *)((u8 *)p + 0xA) = *(s32 *)((u8 *)L + 0xC);
+    *(s16 *)((u8 *)p + 0x10) = *(volatile s32 *)((u8 *)L + 8) + *(s32 *)((u8 *)L + 0x18);
+    *(s16 *)((u8 *)p + 0x12) = *(volatile s32 *)((u8 *)L + 0xC);
+    *(s16 *)((u8 *)p + 0x18) = *(volatile s32 *)((u8 *)L + 8);
+    *(s16 *)((u8 *)p + 0x1A) = *(volatile s32 *)((u8 *)L + 0xC) + *(s32 *)((u8 *)L + 0x1C);
+    *(s16 *)((u8 *)p + 0x20) = *(volatile s32 *)((u8 *)L + 8) + *(volatile s32 *)((u8 *)L + 0x18);
+    *(s16 *)((u8 *)p + 0x22) = *(volatile s32 *)((u8 *)L + 0xC) + *(volatile s32 *)((u8 *)L + 0x1C);
 
-    ((P_TAG *)p)->addr = ((P_TAG *)a0)->addr;
-    ((P_TAG *)a0)->addr = (u32)p;
+    p->addr = a0->addr;
+    a0->addr = (u32)p;
 }

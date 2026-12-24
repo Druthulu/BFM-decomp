@@ -23,7 +23,7 @@ s32 func_8014C308(Unkstruct_80126B58 *arg0, Unkstruct_801202A0 *arg1, s32 arg2, 
             if (arg2 == v1) return v0;
             v1 = 0xA;
             if (arg2 == v1) return v0;
-            return *(s32 *)((u8 *)arg0 + 0x178) != (s32)arg1;
+            return ((s32)arg0->unk178) != (s32)arg1;
         }
     }
     return 0;

@@ -90,7 +90,7 @@ extern void func_80175414(s32 _arg0);
 INCLUDE_RODATA("asm/md_SC05_027/nonmatchings/md_SC05_027", D_801ED988);
 
 const Blk8_md_SC03_076 D_801ED98C = {0, -130, 176, 0};
-extern s32 func_80171D78(u32, void *);
+extern s32 func_80171D78(Unkstruct_80126B58 *, SVECTOR *);
 extern void func_80171A1C(Unkstruct_80126B58 *);
 
 #define SHARED_FN func_801EDC2C
@@ -135,7 +135,7 @@ extern void func_80171A1C(Unkstruct_80126B58 *);
 
 
 const Blk8_md_SC03_076 D_801ED994 = {-43, -130, -267, 0};
-extern s32 func_80171D78(u32, void *);
+extern s32 func_80171D78(Unkstruct_80126B58 *, SVECTOR *);
 extern void func_80171A1C(Unkstruct_80126B58 *);
 
 #define SHARED_FN func_801EDD50

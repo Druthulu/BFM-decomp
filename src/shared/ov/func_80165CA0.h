@@ -22,15 +22,15 @@ void func_80165CA0(void) {
         a1 = off + base;
         p = *(short **)(a1 + 0x20);
         if (p != 0) {
-            s32 q2;
+            MATRIX *q2;
             if ((u16)*p == 1) {
                 v = *(short *)(a1 + 6); p[4] = v;  *(int *)(p + 0x24) = v;
                 v = *(short *)(a1 + 0xa); p[5] = v;  *(int *)(p + 0x26) = v;
                 w = *(short *)(a1 + 0xe); p[6] = w; t = p[0x16] | 1; p[0x16] = t; *(int *)(p + 0x28) = w;
-            } else if ((q2 = *(int *)(p + 0x1a)) != 0) {
-                v = *(short *)(a1 + 6); p[4] = v;  *(int *)(q2 + 0x14) = v;
-                v = *(short *)(a1 + 0xa); p[5] = v; q2 = *(int *)(p + 0x1a);  *(int *)(q2 + 0x18) = v;
-                v = *(short *)(a1 + 0xe); p[6] = v; q2 = *(int *)(p + 0x1a); *(int *)(q2 + 0x1c) = v;
+            } else if ((q2 = (MATRIX *)(*(int *)(p + 0x1a))) != 0) {
+                v = *(short *)(a1 + 6); p[4] = v;  *(int *)((u8 *)q2 + 0x14) = v;
+                v = *(short *)(a1 + 0xa); p[5] = v; q2 = (MATRIX *)(*(int *)(p + 0x1a));  *(int *)((u8 *)q2 + 0x18) = v;
+                v = *(short *)(a1 + 0xe); p[6] = v; q2 = (MATRIX *)(*(int *)(p + 0x1a)); *(int *)((u8 *)q2 + 0x1c) = v;
             } else {
                 p[4] = *(short *)(a1 + 6); p[5] = *(short *)(a1 + 0xa); p[6] = *(short *)(a1 + 0xe);
             }

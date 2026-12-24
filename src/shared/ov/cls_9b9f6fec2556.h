@@ -3,7 +3,7 @@ void SHARED_FN(Unkstruct_801202A0 *self)
 {
     u16 sv[4];
     u16 scratch[4];
-    s32 obj;
+    Unkstruct_8011DB30 *obj;
 
     SetRotMatrix((void *)(self->unk20.val + 0x54));
     SetTransMatrix((void *)(self->unk20.val + 0x54));
@@ -13,14 +13,14 @@ void SHARED_FN(Unkstruct_801202A0 *self)
     *(s16 *)&sv[2] = -0x40;
     RotTransSV(&sv[0], &sv[0], &scratch[0]);
 
-    obj = func_80132EF4(self, 0x23);
+    obj = (Unkstruct_8011DB30 *)func_80132EF4(self, 0x23);
     if (obj != 0) {
         u16 c;
-        ((Unkstruct_8011DB30 *)obj)->unk4.i.hi.u = sv[0];
-        ((Unkstruct_8011DB30 *)obj)->unk8.i.hi.u = sv[1];
+        obj->unk4.i.hi.u = sv[0];
+        obj->unk8.i.hi.u = sv[1];
         c = sv[2];
-        ((Unkstruct_8011DB30 *)obj)->unk34.i.lo.u = 0x4001;
-        ((Unkstruct_8011DB30 *)obj)->unkC.i.hi.u = c;
-        ((Unkstruct_800B5BD8 *)*(s32 *)(obj + 0x20))->head.unk2C.u = 0xC008;
+        obj->unk34.i.lo.u = 0x4001;
+        obj->unkC.i.hi.u = c;
+        ((Unkstruct_800B5BD8 *)obj->unk20.val)->head.unk2C.u = 0xC008;
     }
 }

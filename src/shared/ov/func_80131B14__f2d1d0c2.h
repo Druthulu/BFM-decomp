@@ -1,7 +1,7 @@
 /* func_80131B14 — shared body (overlay slot 0x80128158, h_exact f2d1d0c2). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80131B14(u8 *a0v) {
-    extern void func_8002A520(void *);
+    extern void func_8002A520(Unkstruct_801202A0 *);
     extern void func_8002A790(void *);
     extern u8 D_8017F738;
     Unkstruct_801202A0 *p = a0v;
@@ -26,7 +26,7 @@ void func_80131B14(u8 *a0v) {
             p->unk76.u = p->unk76.u - dec;
         }
         ((void (*)(void *))func_8016AA50)(p);
-        if (*(u16 *)((u8 *)p + 0x82) & 1) {
+        if (p->unk7C.m.unk6.u & 1) {
             ((void (*)(void *))guess_RespawnSmallObjectType1E)(p);
             ((void(*)(void *))guess_StartPadVibration)(&D_8017F738);
         }

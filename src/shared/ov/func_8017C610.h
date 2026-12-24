@@ -3,7 +3,7 @@
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern void guess_ClearHideRequest221(Unkstruct_80126B58 *a0);
 extern void func_801472B4(Unkstruct_80126B58 *a0);
-extern void func_8017C218(int);
+extern void func_8017C218(Unkstruct_8011D030 *);
 void func_8017C610(Unkstruct_8011D030 *a0)
 {
     s32 t;

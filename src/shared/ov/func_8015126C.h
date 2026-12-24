@@ -1,6 +1,6 @@
 /* func_8015126C — shared body (overlay slot 0x80128158, h_exact 59d8e878). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8015126C(u16 *p)
+void func_8015126C(Unkstruct_80126B58 *p)
 {
     extern s32 D_80127078;
     extern s32 D_80126AE4;
@@ -44,103 +44,103 @@ void func_8015126C(u16 *p)
     D_80126AE4 = D_80127078;
     D_80127078 = 0;
     D_801151FC = 0;
-    if (*(u8 *)(p + 0x54) != 0) {
-        if (((p[0x1e] & 1) == 0) || ((p[0x1f] & 0x8000) == 0)) {
-            p[0x1e] &= 0xfffe;
-            p[0x1f] = 0;
-            p[0x20] = 0;
-            p[0x21] = 0;
+    if (p->unkA8.u != 0) {
+        if (((p->unk3C & 1) == 0) || ((*(u16 *)((u8 *)p + 0x3e) & 0x8000) == 0)) {
+            p->unk3C &= 0xfffe;
+            p->unk3E = 0;
+            p->unk40 = 0;
+            p->unk42.u = 0;
         }
         {
-            u8 bVar2 = *(u8 *)(p + 0x54) - 1;
-            *(u8 *)(p + 0x54) = bVar2;
+            u8 bVar2 = p->unkA8.u - 1;
+            p->unkA8.u = bVar2;
             if ((bVar2 & 1) != 0) {
                 ((void (*)(void *))func_801470A0)(p);
             }
         }
     }
-    uVar3 = p[0x1e];
+    uVar3 = p->unk3C;
     if ((uVar3 & 1) == 0) {
         goto L638;
     }
-    if (((*(u32 *)(p + 0x1e) & 0x80008000) == 0) || ((q[2] & 0x80ffffff) != 0)) {
-        p[0x1e] = uVar3 & 0xfffe;
-        p[0x1f] = 0;
-        p[0x20] = 0;
-        p[0x21] = 0;
+    if (((*(u32 *)((u8 *)p + 0x3c) & 0x80008000) == 0) || ((q[2] & 0x80ffffff) != 0)) {
+        p->unk3C = uVar3 & 0xfffe;
+        p->unk3E = 0;
+        p->unk40 = 0;
+        p->unk42.u = 0;
         goto L638;
     }
     {
-        u16 uVar1 = p[0x1f];
-        p[0x1e] = uVar3 & 0xfffe;
-        p[0x1f] = uVar1 & 0x7fff;
-        if (((uVar1 & 0x4000) == 0) && ((*(u32 *)(p + 0x22) & 1) != 0) &&
+        u16 uVar1 = *(u16 *)((u8 *)p + 0x3e);
+        p->unk3C = uVar3 & 0xfffe;
+        p->unk3E = uVar1 & 0x7fff;
+        if (((uVar1 & 0x4000) == 0) && ((p->unk44.u & 1) != 0) &&
             (((s32 (*)(void *))func_8014A454)(p) != 0)) {
             ((void (*)(void *))func_80160368)(p);
-            p[0x1f] = 0;
-            p[0x20] = 0;
-            p[0x21] = 0;
-            p[0x1e] &= 0xfffe;
+            p->unk3E = 0;
+            p->unk40 = 0;
+            p->unk42.u = 0;
+            p->unk3C &= 0xfffe;
             return;
         }
     }
     if ((func_801619D0(p) != 0) && (((s32 (*)(void *))func_80151880)(p) != 0)) {
-        p[0x20] = 0;
-        p[0x79] = 0;
+        p->unk40 = 0;
+        p->unkF2 = 0;
         func_800CCF68(p);
     }
     if ((((s32 (*)(void *))func_80161A00)(p) != 0) && (((s32 (*)(void *))func_801518D8)(p) != 0)) {
         func_800CCF58(p);
     }
     if (((s32 (*)(void *))func_80161A30)(p) != 0) {
-        p[0xe4] = 0;
+        p->unk1C8.u = 0;
     }
     if (((s32 (*)(void *))func_80161A60)(p) != 0) {
-        p[0xe4] = 0;
+        p->unk1C8.u = 0;
     }
-    if (((u32)(p[0] - 0x19) < 2) ||
-        ((*(u32 *)(p + 0xfc) != 0) && ((*(u32 *)(p + 0xfc) & 0x2000000) == 0))) {
+    if (((u32)(p->unk0 - 0x19) < 2) ||
+        ((p->unk1F8.u != 0) && ((p->unk1F8.u & 0x2000000) == 0))) {
         goto L620;
     }
-    p[0x78] = p[0x1f];
-    p[0x79] = p[0x20];
-    p[0x7a] = p[0x21];
+    *(u16 *)((u8 *)p + 0xf0) = *(u16 *)((u8 *)p + 0x3e);
+    p->unkF2 = *(u16 *)((u8 *)p + 0x40);
+    p->unkF4 = p->unk42.u;
     func_801599A4(p);
     ((void (*)(void *))func_801607B8)(p);
     ((void (*)(void *))guess_ClearHideRequest221)(p);
     {
-        u16 t = p[0x1f];
+        u16 t = *(u16 *)((u8 *)p + 0x3e);
         s16 cmp79;
-        *(u8 *)(p + 0x54) = 0;
-        ((s8 *)p)[0xdd] = (s8)t;
-        if (((t & 0xff) != 0x11) && ((cmp79 = *(s16 *)(p + 0x79)) != 1000)) {
+        p->unkA8.u = 0;
+        p->unkDD = (s8)t;
+        if (((t & 0xff) != 0x11) && ((cmp79 = p->unkF2) != 1000)) {
             angle = func_80029D3C(cmp79);
-            p[0x79] = angle;
+            p->unkF2 = angle;
             if (r[0x49] == 5) {
                 sh16 = angle << 16;
             } else {
                 if (func_8014CB7C() == 0) {
                     goto LAB_8015152c;
                 }
-                sh16 = p[0x79] << 16;
+                sh16 = *(u16 *)((u8 *)p + 0xf2) << 16;
             }
-            p[0x79] = (u16)(((sh16 >> 16) + (s32)((u32)sh16 >> 31)) >> 1);
+            p->unkF2 = (u16)(((sh16 >> 16) + (s32)((u32)sh16 >> 31)) >> 1);
         }
     }
 LAB_8015152c:
     func_80153C9C();
     func_8015173C(p);
     ((void (*)(void *))func_801725CC)(p);
-    if ((p[0x1f] & 0x2000) != 0) {
+    if ((*(u16 *)((u8 *)p + 0x3e) & 0x2000) != 0) {
         ((void (*)(void *))func_8014B310)(p);
     }
-    if ((p[0x1f] & 0x1000) != 0) {
+    if ((*(u16 *)((u8 *)p + 0x3e) & 0x1000) != 0) {
         func_8014B4D4(p);
     }
-    if ((p[0x1f] & 0x800) != 0) {
+    if ((*(u16 *)((u8 *)p + 0x3e) & 0x800) != 0) {
         ((void (*)(void *, s32, s32))func_8014B944)(p, 0x50000, 1);
     }
-    if ((p[0x1f] & 0x400) != 0) {
+    if ((*(u16 *)((u8 *)p + 0x3e) & 0x400) != 0) {
         ((void (*)(void *))func_80146D80)(p);
         ((void (*)(void *, s32))guess_SetVertSpeed)(p, 0);
     }
@@ -155,10 +155,10 @@ LAB_8015152c:
     v = D_80126AE4;
     goto L640;
 L620:
-    p[0x1f] = 0;
-    p[0x20] = 0;
-    p[0x21] = 0;
-    p[0x1e] &= 0xfffe;
+    p->unk3E = 0;
+    p->unk40 = 0;
+    p->unk42.u = 0;
+    p->unk3C &= 0xfffe;
 L638:
     v = D_80127518;
 L640:

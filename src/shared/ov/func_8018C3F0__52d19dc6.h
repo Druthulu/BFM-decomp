@@ -5,13 +5,13 @@ extern void func_80178BF8();      /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L25
 extern void func_80172710(void); /* TU-canonical (ov_SC04_018_jr_8017AE2C.c L2231) */
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
-s32 func_8018C3F0(void *a0)
+s32 func_8018C3F0(Unkstruct_801202A0 *a0)
 {
-    s32 field;
-    s32 *p;
+    Unkstruct_801202A0 *field;
+    Unkstruct_801202A0 *p;
     s32 v0;
-    field = *(s32 *)((s32)a0 + 0x64);
-    if (*(u16 *)(field + 0x2) != 2) {
+    field = (Unkstruct_801202A0 *)(((s32)a0->unk64));
+    if (field->unk2.u != 2) {
         return 0;
     }
     if (func_8012BD14(field) >= 0x6401) {
@@ -23,9 +23,9 @@ s32 func_8018C3F0(void *a0)
     if (*(s16 *)&guess_g_PlayerPosZ < -0x380) {
         return 0;
     }
-    p = *(s32 **)((s32)a0 + 0x64);
-    v0 = *(u16 *)((s32)p + 0x2) + 1;
-    *(u16 *)((s32)p + 0x2) = v0;
+    p = (Unkstruct_801202A0 *)(((s32 *)a0->unk64));
+    v0 = p->unk2.u + 1;
+    p->unk2.u = v0;
     func_80178BF8();
     return (s32)func_80172710;
 }

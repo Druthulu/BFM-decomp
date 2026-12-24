@@ -47,9 +47,9 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, s16 *p
         switch (mode) {
         case 0x60000000:
             m = &D_8018E6FC;
-            *m = 0x1000000 / *(s16 *)((s32)param_1 + 0x18);
-            q1 = 0x1000000 / *(s16 *)((s32)param_1 + 0x1A);
-            q2 = 0x1000000 / *(s16 *)((s32)param_1 + 0x1C);
+            *m = 0x1000000 / param_1->head.unk18.w.unk18.s;
+            q1 = 0x1000000 / param_1->head.unk18.w.unk1A.s;
+            q2 = 0x1000000 / param_1->head.unk18.w.unk1C.s;
             D_8018E700 = 0;
             D_8018E708 = 0;
             D_8018E704 = q1;
@@ -61,9 +61,9 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, s16 *p
             /* fallthrough */
         case 0x20000000:
             p = (param_2 & 0xFFFFFFF) | 0x80000000;
-            t18 = *(s16 *)((s32)param_1 + 0x18);
-            t1A = *(s16 *)((s32)param_1 + 0x1A);
-            t1C = *(u16 *)((s32)param_1 + 0x1C);
+            t18 = param_1->head.unk18.w.unk18.s;
+            t1A = param_1->head.unk18.w.unk1A.s;
+            t1C = param_1->head.unk18.w.unk1C.u;
             mat2.w4 = 0;
             mat2.wC = 0;
             mat2.w0 = t18;

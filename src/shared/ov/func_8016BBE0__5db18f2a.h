@@ -4,7 +4,7 @@
 s32 func_8016BBE0(Unkstruct_8011D030 *param_1) {
     extern void func_8016BF34(Unkstruct_8011D030 *a0);
     extern void guess_UpdateAttachedPos(Unkstruct_8011D030 *param);
-    extern void func_8001CF00(s32);
+    extern void func_8001CF00(Unkstruct_800B5BD8 *);
     extern M2C_UNK D_8018EDBC;
     extern u8 D_8018EDBD;
     extern u8 D_8018EDBE;
@@ -12,21 +12,21 @@ s32 func_8016BBE0(Unkstruct_8011D030 *param_1) {
     extern u8 D_8018EDC1;
     extern u8 D_8018EDC2;
 
-    int iVar1;
+    Unkstruct_800B5BD8 *iVar1;
     int temp;
 
     iVar1 = ((s32 (*)(void))guess_AllocSpriteObject)();
-    *(int *)(((int)param_1) + 0x20) = iVar1;
+    *(int *)(((int)param_1) + 0x20) = (s32)iVar1;
     if (iVar1 != 0) {
         ((void (*)(s32))func_8016BF34)(((int)param_1));
         guess_UpdateAttachedPos(((int)param_1));
         func_8001CF00(iVar1);
-        *(s16 *)(iVar1 + 0x10) = 0;
+        iVar1->head.unk10.w.unk10.s = 0;
         temp = param_1->unk2C.val.s;
-        *(s16 *)(iVar1 + 0x14) = 0;
-        *(s16 *)(iVar1 + 0x1a) = 0;
-        *(s16 *)(iVar1 + 0x18) = 0;
-        *(s16 *)(iVar1 + 0x12) = temp * 0x555;
+        iVar1->head.unk10.w.unk14.s = 0;
+        iVar1->head.unk18.w.unk1A.s = 0;
+        iVar1->head.unk18.w.unk18.s = 0;
+        iVar1->head.unk10.w.unk12.s = temp * 0x555;
         CAST_ALIAS(s16, ((int)param_1), 0x10) = 0;
         CAST_ALIAS(s16, ((int)param_1), 0x14) = 0;
         (*(u8 *)&D_8018EDBC) = 0x20;

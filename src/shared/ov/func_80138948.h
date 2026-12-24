@@ -3,5 +3,5 @@
 void func_80138948(struct S8013A0A4 *a0) {
     a0->field_4  = 7;
     *(s8  *)((s32)a0 + 0x1F) = 0;
-    *(s8  *)((s32)a0 + 0xD)  = 0;
+    a0->unkD  = 0;
 }

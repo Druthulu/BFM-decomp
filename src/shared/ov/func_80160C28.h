@@ -2,21 +2,21 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 func_80161208(void *a0);
 extern void guess_NextStep(void *a0);
-void func_80160C28(void *arg0)
+void func_80160C28(Unkstruct_80126B58 *arg0)
 {
-    s32 p;
-    s32 q;
-    register void *a __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
+    RenderHead *p;
+    RenderHead *q;
+    register Unkstruct_80126B58 *a __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
     if (KR_AS(s32, func_80161208)() == 0) {
-        *(s32 *)((u8 *)arg0 + 0x238) += 0x1c000;
-        p = *(s32 *)((u8 *)arg0 + 0x20);
-        *(u16 *)((u8 *)p + 0x10) =
-            (*(u16 *)((u8 *)p + 0x10) - *(u16 *)((u8 *)arg0 + 0x23a)) & 0xfff;
-        q = *(s32 *)((u8 *)arg0 + 0x20);
-        a = arg0;
-        if (*(s16 *)((u8 *)q + 0x10) < 0xc00) {
-            *(u16 *)((u8 *)q + 0x10) = 0xc00;
-            *(u16 *)((u8 *)a + 0xb8) = 1;
+        arg0->unk238.val += 0x1c000;
+        p = (RenderHead *)arg0->unk20.val;
+        p->unk10.w.unk10.u =
+            (p->unk10.w.unk10.u - arg0->unk238.i.hi) & 0xfff;
+        q = (RenderHead *)arg0->unk20.val;
+        a = (s32)arg0;
+        if (q->unk10.w.unk10.s < 0xc00) {
+            q->unk10.w.unk10.u = 0xc00;
+            a->unkB8.u = 1;
             guess_NextStep(a);
         }
     }

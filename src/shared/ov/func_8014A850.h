@@ -16,17 +16,17 @@ s32 func_8014A850(Unkstruct_80126B58 *param_1) {
     po = out;   /* anchors &out ($s2) materialization between cnt=0 and i=0 (scheduler LUID) */
     i = 0;
     do {
-        s32 e = (s32)&guess_g_ObjectTable + i;
-        if (*(u16 *)(e + 0) != 0 && *(s32 *)(e + 0x58) != 0 &&
-            (*(u16 *)(e + 0x5C) & 0x8000) != 0 && *(u8 *)(e + 0xC1) == 7) {
-            x = param_1->unk4.i.hi.u - *(u16 *)(e + 6);
+        Unkstruct_801202A0 *e = (Unkstruct_801202A0 *)((s32)&guess_g_ObjectTable + i);
+        if (e->unk0 != 0 && e->unk58.s != 0 &&
+            (e->unk5C.h.unk5C.u & 0x8000) != 0 && e->unkC1.u == 7) {
+            x = param_1->unk4.i.hi.u - e->unk4.i.hi.u;
             buf[0] = x;
-            buf[1] = param_1->unk8.i.hi.u - (*(u16 *)(e + 0xA) + 0x40);
-            buf[2] = param_1->unkC.i.hi.u - *(u16 *)(e + 0xE);
+            buf[1] = param_1->unk8.i.hi.u - (e->unk8.i.hi.u + 0x40);
+            buf[2] = param_1->unkC.i.hi.u - e->unkC.i.hi.u;
             if ((((s16)x < 0) ? -(s16)x : (s16)x) < 0x40) {
                 if (((buf[2] < 0) ? -buf[2] : buf[2]) < 0x40) {
                     if (((buf[1] < 0) ? -buf[1] : buf[1]) < 0x40) {
-                        param_1->unk18C = e;
+                        param_1->unk18C = (s32)e;
                         guess_CopyVec3HighHalves((u8 *)param_1 + 4, (s32 *)po);
                         out[3] = 0;
                         uVar2 = func_80029AF4();

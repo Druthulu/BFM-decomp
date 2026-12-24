@@ -1,6 +1,6 @@
 /* func_8017CDF0 — shared body (overlay slot 0x80128158, h_exact 922320b0). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */ extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");
-void func_8017CDF0(s32 a0, ModelBlob_8013C0F8 *a1, s32 a2)
+void func_8017CDF0(Unkstruct_8017FA5C *a0, ModelBlob_8013C0F8 *a1, s32 a2)
 {
 
     extern s32 func_800491EC(void);
@@ -26,7 +26,7 @@ void func_8017CDF0(s32 a0, ModelBlob_8013C0F8 *a1, s32 a2)
     union { u8 *b; PolyFT3_8017CDF0 *ft3; PolyFT4_8017CDF0 *ft4; u32 *w; u32 a; } pkt;
     u32 ot;
     u8 *vtx;
-    u8 *va, *vb, *vc, *vd;
+    SVECTOR *va; SVECTOR *vb; SVECTOR *vc; SVECTOR *vd;
     u32 w;
     s16 code;
     u32 wx, wy, wz, wzh;
@@ -35,11 +35,11 @@ void func_8017CDF0(s32 a0, ModelBlob_8013C0F8 *a1, s32 a2)
     s32 mnc, mxc;
     s16 my, mny, mx, mn;
 
-    if (*(s32 *)a0 != 0) {
+    if (a0->unk0 != 0) {
         return;
     }
 
-    lim = func_800491EC() + *(s32 *)(a0 + 0x64);
+    lim = func_800491EC() + a0->unk64;
     func_800547D8(a2, &mtx);
     func_80052E38(&mtx);
 
@@ -126,12 +126,12 @@ void func_8017CDF0(s32 a0, ModelBlob_8013C0F8 *a1, s32 a2)
                     nprim = part->nprim;
                     for (i = 0; i < nprim; i++, prim++) {
                         w = prim->b;
-                        va = vtx + (w & 0xFFFF);
-                        vb = vtx + (w >> 16);
+                        va = (SVECTOR *)(vtx + (w & 0xFFFF));
+                        vb = (SVECTOR *)(vtx + (w >> 16));
                         w = prim->c;
                         tri[0] = *(SVECTOR2_8017CDF0 *)va;
                         tri[1] = *(SVECTOR2_8017CDF0 *)vb;
-                        vc = vtx + (w & 0xFFFF);
+                        vc = (SVECTOR *)(vtx + (w & 0xFFFF));
                         w = w >> 16;
                         tri[2] = *(SVECTOR2_8017CDF0 *)vc;
                         gte_ldv3c(&tri[0]);
@@ -140,7 +140,7 @@ void func_8017CDF0(s32 a0, ModelBlob_8013C0F8 *a1, s32 a2)
                         if (!(g.flag & 0x7F85E000)) {
                             gte_nclip();
                             code = w & 7;
-                            vd = vtx + (w & 0xFFF8);
+                            vd = (SVECTOR *)(vtx + (w & 0xFFF8));
                             gte_stopz(&g.opz);
                             if (g.opz > 0) {
                                 switch (code) {

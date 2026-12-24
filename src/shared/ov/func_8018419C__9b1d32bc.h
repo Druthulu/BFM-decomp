@@ -3,30 +3,30 @@
 extern u16 D_800B99DC;
 extern u8 D_8018B358[];
 extern void func_8013C9C4(s32);
-void func_8018419C(s32 a0) {
+void func_8018419C(Unkstruct_801202A0 *a0) {
     s16 val16;
     u16 val;
     u16 temp;
-    if (*(s16 *)(a0 + 0xDE) != 0) {
-        val = *(u16 *)(a0 + 0xE0);
+    if (a0->blkDC.f.unkDC.i.hi.s != 0) {
+        val = *(u16 *)((u8 *)a0 + 0xE0);
         val--;
-        *(u16 *)(a0 + 0xE0) = val;
+        *(u16 *)((u8 *)a0 + 0xE0) = val;
         val16 = (s16)val;
         if (val16 == 0) {
             func_8013C9C4((s32)D_8018B358);
             temp = D_800B99DC;
             temp = (temp & 7) + 3;
-            *(u16 *)(a0 + 0xE0) = temp;
+            *(u16 *)((u8 *)a0 + 0xE0) = temp;
         }
-        val = *(u16 *)(a0 + 0xDE);
+        val = a0->blkDC.f.unkDC.i.hi.u;
         val--;
-        *(u16 *)(a0 + 0xDE) = val;
+        a0->blkDC.f.unkDC.i.hi.u = val;
     }
-    val = *(u16 *)(a0 + 0xDC);
+    val = a0->blkDC.f.unkDC.i.lo.u;
     val--;
-    *(u16 *)(a0 + 0xDC) = val;
+    a0->blkDC.f.unkDC.i.lo.u = val;
     val16 = (s16)val;
     if (val16 == 0) {
-        *(u16 *)(a0 + 0x2) = *(u16 *)(a0 + 0x2) + 1;
+        a0->unk2.u = a0->unk2.u + 1;
     }
 }

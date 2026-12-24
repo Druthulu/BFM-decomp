@@ -15,7 +15,6 @@
 {"k":"type","kind":"struct","path":"/bfm/Blk16_8018A8B8__unk0__v1","size":16,"packed":false,"fields":[{"off":0,"len":4,"name":"unk0","type":"/bfm/u32","comment":null},{"off":4,"len":4,"name":"unk4","type":"/bfm/u32","comment":null},{"off":8,"len":4,"name":"unk8","type":"/bfm/u32","comment":null},{"off":12,"len":4,"name":"unkC","type":"/bfm/u32","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/Blk16_956C","size":16,"packed":false,"fields":[{"off":0,"len":4,"name":"a","type":"/bfm/s32","comment":null},{"off":4,"len":4,"name":"b","type":"/bfm/s32","comment":null},{"off":8,"len":4,"name":"c","type":"/bfm/s32","comment":null},{"off":12,"len":4,"name":"d","type":"/bfm/s32","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/Blk20","base":"/bfm/MATRIX"}
-{"k":"type","kind":"typedef","path":"/bfm/Blk32","base":"/bfm/MATRIX"}
 {"k":"type","kind":"struct","path":"/bfm/Blk60","size":96,"packed":false,"fields":[{"off":0,"len":96,"name":"d","type":"/bfm/u8[96]","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8","base":"/bfm/SVECTOR"}
 {"k":"type","kind":"typedef","path":"/bfm/Blk8_80133CD4","base":"/bfm/SVECTOR"}
@@ -1648,7 +1647,6 @@
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8014F2E0","base":"/bfm/E4"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8015C128_4","base":"/bfm/Unkstruct_80126B58"}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8015CC74","base":"/bfm/Unkstruct_80126B58"}
-{"k":"type","kind":"typedef","path":"/bfm/Unkstruct_8015E1B8_2","base":"/bfm/Unkstruct_80126B58"}
 {"k":"type","kind":"struct","path":"/bfm/Unkstruct_80162870","size":88,"packed":false,"fields":[{"off":0,"len":1,"name":"unk0","type":"/bfm/u8","comment":"slot kind (func_80162AC0.h:4; T22.c60)"},{"off":1,"len":1,"name":"unk1","type":"/bfm/u8","comment":null},{"off":2,"len":2,"name":"pad2","type":"/bfm/u8[2]","comment":null},{"off":4,"len":4,"name":"unk4","type":"/bfm/Unkstruct_80126B58 *","comment":"func_801468C8.h:21 (T22.c60)"},{"off":8,"len":4,"name":"unk8","type":"/bfm/Unkstruct_80162870__unk8","comment":"s: sprite record #4 (func_80162870__67d5e8d7.h:4; T22.c60)"},{"off":12,"len":32,"name":"unkC","type":"/bfm/MATRIX","comment":"T18.c16: judge c7, func_80162968.h:20"},{"off":44,"len":44,"name":"pad2C","type":"/bfm/u8[44]","comment":null}]}
 {"k":"type","kind":"union","path":"/bfm/Unkstruct_80162870__unk8","size":4,"packed":false,"fields":[{"len":4,"name":"val","type":"/bfm/s32","comment":null},{"len":4,"name":"s","type":"/bfm/Unkstruct_800B5BD8 *","comment":null}]}
 {"k":"type","kind":"typedef","path":"/bfm/Unkstruct_80165240_3","base":"/bfm/S16F18"}

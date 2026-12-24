@@ -5,7 +5,7 @@
  * Names ledger: config/names.tsv guess_GetTextWindowResult */
 s32 guess_GetTextWindowResult(struct S8013A0A4 *a0) {
     s32 v1;
-    if (*(s32*)((u8 *)a0 + 0x0) == 0) return -1;
+    if (a0->unk0 == 0) return -1;
     v1 = a0->field_4;
     if (v1 == 0) return -1;
     if (v1 == 0xE) return -1;

@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
 extern void func_8012A094(s32 a0);
-extern void func_801EF928(void *a0);
+extern void func_801EF928(Unkstruct_80126948 *a0);
 void func_801EF864(void) {
     extern s32 D_80126950;
     extern s32 D_80126954;

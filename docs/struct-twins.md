@@ -29,8 +29,8 @@ cause: 2 names (20 B, all members placeholders) bound to 10 distinct objects, no
 
 ### 6f7590386ac7
 names: Unkstruct_8001FC08, Unkstruct_8018893C
-cause: 2 names (16 B, all members placeholders) bound to 3 distinct objects, none bound to two names: main/0x8001FC08:sp5, ov_SC01_004/0x8017E804:a3p, ov_SC03_124/0x8018893C:w; full list: tools/struct_twins.py --show 6f7590386ac7
-- `Unkstruct_8001FC08`: 1 obj — main/0x8001FC08:sp5
+cause: 2 names (16 B, all members placeholders) bound to 4 distinct objects, none bound to two names: 0x800A5BD0, main/0x8001FC08:sp5, ov_SC01_004/0x8017E804:a3p, ov_SC03_124/0x8018893C:w; full list: tools/struct_twins.py --show 6f7590386ac7
+- `Unkstruct_8001FC08`: 2 obj — 0x800A5BD0, main/0x8001FC08:sp5
 - `Unkstruct_8018893C`: 2 obj — ov_SC01_004/0x8017E804:a3p, ov_SC03_124/0x8018893C:w
 
 ## Dead kept

@@ -11,26 +11,26 @@ extern s32 func_80172630(Unkstruct_80126B58 *a0);
 extern s32 D_80062C14;
 extern M2C_UNK D_800D5880;
 extern s32 D_800D58AC;
-void func_80151DB0(s32 param_1)
+void func_80151DB0(Unkstruct_80126B58 *param_1)
 {
     short sVar1;
     int iVar3;
     guess_StartPadVibration(&D_80062C14);
-    ((void (*)(int, int))func_80151204)(param_1, (int)*(short *)(param_1 + 0xf2));
-    sVar1 = ((short (*)(int, int))func_80012A60)((int)*(short *)(*(int *)(param_1 + 0x20) + 0x12),
-                          (int)*(short *)(param_1 + 0xf4));
+    ((void (*)(void *, int))func_80151204)(param_1, (int)param_1->unkF2);
+    sVar1 = ((short (*)(int, int))func_80012A60)((int)*(short *)(param_1->unk20.val + 0x12),
+                          (int)param_1->unkF4);
     if (sVar1 >= 0x401) {
-        ((void (*)(int, void *))guess_SetAnimScript)(param_1, &D_800D5880);
-        iVar3 = *(int *)(param_1 + 0x20);
+        ((void (*)(void *, void *))guess_SetAnimScript)(param_1, &D_800D5880);
+        iVar3 = param_1->unk20.val;
         *(unsigned short *)(iVar3 + 0x10) = (0xc00);
     } else {
-        ((void (*)(int, void *))guess_SetAnimScript)(param_1, &D_800D58AC);
-        iVar3 = *(int *)(param_1 + 0x20);
+        ((void (*)(void *, void *))guess_SetAnimScript)(param_1, &D_800D58AC);
+        iVar3 = param_1->unk20.val;
         *(unsigned short *)(iVar3 + 0x10) = (0x400);
     }
-    *(unsigned short *)(param_1 + 100) = 0xcc;
-    ((void (*)(int))func_80149020)(param_1);
+    *(unsigned short *)((u8 *)param_1 + 100) = 0xcc;
+    ((void (*)(void *))func_80149020)(param_1);
     guess_PlaySoundUnlessSkipped(0x436);
-    ((void (*)(int))guess_NextStep)(param_1);
-    ((void (*)(int))func_80172630)(param_1);
+    ((void (*)(void *))guess_NextStep)(param_1);
+    ((void (*)(void *))func_80172630)(param_1);
 }

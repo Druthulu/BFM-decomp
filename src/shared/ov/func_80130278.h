@@ -2,19 +2,19 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 guess_CallActorEventHandler(int);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
-void func_80130278(s32 arg0) {
+void func_80130278(Unkstruct_801202A0 *arg0) {
     s32 flag;
     flag = 0;
-    *(u8 *)(arg0 + 0xC1) = 0xB;
-    if (*(s32 *)(arg0 + 0xC4) & 1) {
+    arg0->unkC1.u = 0xB;
+    if (arg0->unkC4 & 1) {
         func_80131E00((Unkstruct_801202A0 *)arg0, 0xE);
         return;
     }
-    if (*(s32 *)(arg0 + 0xB4) & 0x800) {
+    if (arg0->unkB4.s & 0x800) {
         func_80131170(arg0, 0, 0);
         flag = 1;
     }
-    if (((s32 (*)(int, int))guess_CallActorEventHandler)(arg0, 0x2C) != 0) {
+    if (((s32 (*)(void *, int))guess_CallActorEventHandler)(arg0, 0x2C) != 0) {
         flag = 1;
     }
     if (flag == 0) {

@@ -3,9 +3,9 @@
 extern void func_801653F4(s32 a0);
 extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_80165580(s32 a0);
-void func_80165374(s32 a0) {
+void func_80165374(Unkstruct_80126B58 *a0) {
     func_801653F4(a0);
     guess_SetState((s32 *)a0, 0x17);
-    *(u8 *)(a0 + 0x197) = 1;
+    a0->unk197 = 1;
     func_80165580(a0);
 }

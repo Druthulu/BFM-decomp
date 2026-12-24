@@ -94,8 +94,8 @@ extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.ts
 extern void (*D_800D363C[])(void);
 
 void func_800D0100(void) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
-    D_800D363C[((Unkstruct_8012956C *)p)->unkA3B4]();
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
+    D_800D363C[p->unkA3B4]();
 }
 
 
@@ -197,26 +197,26 @@ extern void func_80059888(void *a0, s32 a1, s32 a2, s32 a3);
 extern void func_800D0D6C(void);
 
 void func_800D0440(void) {
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
     u16 rect[4];
 
     if ((u16) func_800167F0(4) != 0) {
         switch (D_800EC894[0]) {
         case 0:
-            ((Unkstruct_8012956C *)p)->unkA3B6 = 1;
-            ((Unkstruct_8012956C *)p)->unkA3B8 = 2;
+            p->unkA3B6 = 1;
+            p->unkA3B8 = 2;
             break;
         case 1:
-            ((Unkstruct_8012956C *)p)->unkA3B6 = 1;
-            ((Unkstruct_8012956C *)p)->unkA3B8 = 0;
+            p->unkA3B6 = 1;
+            p->unkA3B8 = 0;
             break;
         case 2:
-            ((Unkstruct_8012956C *)p)->unkA3B6 = 1;
-            ((Unkstruct_8012956C *)p)->unkA3B8 = 1;
+            p->unkA3B6 = 1;
+            p->unkA3B8 = 1;
             break;
         case 4:
-            ((Unkstruct_8012956C *)p)->unkA3B6 = 1;
-            ((Unkstruct_8012956C *)p)->unkA3B8 = 4;
+            p->unkA3B6 = 1;
+            p->unkA3B8 = 4;
             break;
         }
         rect[0] = 0;
@@ -268,21 +268,21 @@ void func_800D05B4(void) {
     int sp1c;
     int sp18;
     int sp14;
-    register u8 *s0 = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *s0 = ((u8 *)guess_g_RenderWork);
     (void)sp20;
     (void)sp1c;
     (void)sp18;
     (void)sp14;
     func_8001C044();
     func_80015310();
-    *(s0 + 0xA3E1) = 0;
+    *((u8 *)s0 + 0xA3E1) = 0;
     D_800EC890 = 0;
     D_800EC8A0 = 1;
     guess_AllocRenderWorkRecord((s32)&D_800D4E6C);
     guess_AllocRenderWorkRecord((s32)&D_800D52BC);
     (D_800EC894[0]) = 0;
     (D_800EC88C[0]) = -1;
-    ((Unkstruct_8012956C *)s0)->unkA3B8 = 0;
+    s0->unkA3B8 = 0;
     func_800118AC();
 }
 
@@ -528,13 +528,13 @@ void func_800D0A7C(void) {
     extern void func_800146B0(s32 a0);
     extern void func_800118AC(void);
     extern void func_800D12D0(void);
-    register u8 *var_s0 = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *var_s0 = ((u8 *)guess_g_RenderWork);
 
     D_800EC890 = D_800EC890 - 4;
     if (D_800EC890 < 0) {
         D_800EC890 = 0;
         func_800146B0(1);
-        ((Unkstruct_8012956C *)var_s0)->unkA3E8 = 2;
+        var_s0->unkA3E8 = 2;
         func_800118AC();
     } else {
         func_800D12D0();
@@ -584,24 +584,24 @@ extern s16 D_800EC894[0];
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
 
 void func_800D0B1C(void) {
-    register u8 *s0 = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *s0 = ((u8 *)guess_g_RenderWork);
     guess_AllocRenderWorkRecord((s32)&D_800D4E6C);
     switch (D_800EC894[0]) {
     case 0:
-        ((Unkstruct_8012956C *)s0)->unkA3B6 = 1;
-        ((Unkstruct_8012956C *)s0)->unkA3B8 = 2;
+        s0->unkA3B6 = 1;
+        s0->unkA3B8 = 2;
         break;
     case 1:
-        ((Unkstruct_8012956C *)s0)->unkA3B6 = 1;
-        ((Unkstruct_8012956C *)s0)->unkA3B8 = 0;
+        s0->unkA3B6 = 1;
+        s0->unkA3B8 = 0;
         break;
     case 2:
-        ((Unkstruct_8012956C *)s0)->unkA3B6 = 1;
-        ((Unkstruct_8012956C *)s0)->unkA3B8 = 1;
+        s0->unkA3B6 = 1;
+        s0->unkA3B8 = 1;
         break;
     case 4:
-        ((Unkstruct_8012956C *)s0)->unkA3B6 = 1;
-        ((Unkstruct_8012956C *)s0)->unkA3B8 = 4;
+        s0->unkA3B6 = 1;
+        s0->unkA3B8 = 4;
         break;
     }
 }

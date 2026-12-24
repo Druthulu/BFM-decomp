@@ -4,7 +4,7 @@ void SHARED_FN(Unkstruct_801202A0 *param_1) {
     u16 t;
     s32 t2;
     s16 d;
-    s32 obj;
+    Unkstruct_8011DB30 *obj;
 
     if (guess_TickWaitTimer(param_1) == 0) {
         return;
@@ -25,10 +25,10 @@ void SHARED_FN(Unkstruct_801202A0 *param_1) {
         }
         delta[2] += d;
     }
-    obj = (s32)func_801290DC(0x27, (u8 *)delta);
+    obj = (Unkstruct_8011DB30 *)((s32)func_801290DC(0x27, (u8 *)delta));
     if (obj == 0) {
         return;
     }
     guess_SetWaitTimer((s32 *)param_1, (rand() & 0x7F) + 0x60);
-    ((Unkstruct_8011DB30 *)obj)->unk2C.i.hi.u = param_1->unkFC.u;
+    obj->unk2C.i.hi.u = param_1->unkFC.u;
 }

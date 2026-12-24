@@ -19,17 +19,17 @@ void func_800CAE34(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_800CAEC0(u8 *a0);
+extern void func_800CAEC0(Unkstruct_80126B58 *a0);
 #include "../shared/slot_800CAE08/func_800CAE78__a79b87ee.h"
 
 
 extern void func_801655E4(void *a0);
 
-void func_800CAEC0(u8 *a0) {
+void func_800CAEC0(Unkstruct_80126B58 *a0) {
     u8 *s0;
 
     func_801655E4((s32)a0);
-    s0 = a0;
+    s0 = (u8 *)a0;
     s0[0x197]++;
 }
 

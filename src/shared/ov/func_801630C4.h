@@ -12,7 +12,7 @@ extern void func_80146D30(Ent_80164930_80164930 *a0);
 extern s32 aD_80127090 __asm__("D_80127090");
 extern s32 aD_80127094 __asm__("D_80127094");
 extern s32 aD_80127098 __asm__("D_80127098");
-void func_801630C4(s32 a0, s32 a1, s32 a2, s32 a3) {
+void func_801630C4(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3) {
     s32 sp[16];
     Ent_80164930_80164930 *s2 = a0;
     s32 s0 = a2;

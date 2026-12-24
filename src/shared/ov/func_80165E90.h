@@ -8,24 +8,24 @@ extern s32 D_80126B9C;
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 void func_80165E90(void) {
-    s32 s1 = (s32)&guess_g_PlayerActor;
+    Unkstruct_80126B58 *s1 = (Unkstruct_80126B58 *)((s32)&guess_g_PlayerActor);
     s32 buf1[2];
     s32 buf2[2];
-    s32 v1;
+    Unkstruct_8001C9D0 *v1;
     if ((D_80126B9C & 0x10000400) == 0x10000000) {
-        v1 = (s32)guess_g_PlayerModelPtr;
-        if (*(s32 *)(v1 + 0x4) >= 0) {
-            if (*(s32 *)(v1 + 0x20) != 0) {
+        v1 = (Unkstruct_8001C9D0 *)((s32)guess_g_PlayerModelPtr);
+        if (v1->head.unk4.s >= 0) {
+            if (v1->head.unk20.s != 0) {
                 guess_GetPlayerFramePointsA((s32)buf1, (s32)buf2);
                 func_80165FA4(s1, (s32)buf1, (s32)buf2);
                 func_80167DBC(s1, (s32)buf1, (s32)buf2);
             }
         }
     }
-    if ((*(s32 *)(s1 + 0x44) & 0x20020400) == 0x20000000) {
-        v1 = *(s32 *)(s1 + 0x20);
-        if (*(s32 *)(v1 + 0x4) >= 0) {
-            if (*(s32 *)(v1 + 0x20) != 0) {
+    if ((s1->unk44.s & 0x20020400) == 0x20000000) {
+        v1 = (Unkstruct_8001C9D0 *)s1->unk20.val;
+        if (v1->head.unk4.s >= 0) {
+            if (v1->head.unk20.s != 0) {
                 guess_GetPlayerFramePointsB((s32)buf1, (s32)buf2);
                 func_80165FA4(s1, (s32)buf1, (s32)buf2);
                 func_80167AE0(s1, (s32)buf1, (s32)buf2);

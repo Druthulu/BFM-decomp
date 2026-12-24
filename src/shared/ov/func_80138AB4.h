@@ -11,7 +11,7 @@ void func_80138AB4(struct S8013A0A4 *a0, s32 arg1) {
     s32 a0v;
     s1 = func_80139D04((s32)sp10, (u16)D_80127540[*(u16 *)((u8 *)s0 + 0x48)]) & 0xFFFF;
     do {
-        s32 v1 = *(u16 *)((u8 *)s0 + 0x44);
+        s32 v1 = s0->unk44;
         a0v = 0;
         if ((s32)v1 < s1) {
             s32 a1v = (sp10[v1] + 0x30) & 0xFF;

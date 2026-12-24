@@ -6,10 +6,10 @@ extern s32 func_8012CBF4(s32);
 extern s32 guess_HandleActorEventDefault(s32 a0, s32 a1);
 extern void func_80131C78(Unkstruct_801202A0 *a0);
 extern s32 guess_CallActorEventHandler(int);
-void func_80130650(s32 a0) {
+void func_80130650(Unkstruct_801202A0 *a0) {
     s32 s1;
-    if (*(s32 *)(a0 + 0xB4) & 0x1000) {
-        if (*(s16 *)(a0 + 0xA) >= 0x10) {
+    if (a0->unkB4.s & 0x1000) {
+        if (a0->unk8.i.hi.s >= 0x10) {
             func_801319E0(a0);
             return;
         }
@@ -17,11 +17,11 @@ void func_80130650(s32 a0) {
             func_801319E0(a0);
             return;
         }
-        if (*(s32 *)(a0 + 0xC4) & 0x4) {
-            s32 v1 = *(s32 *)(a0 + 0x20);
+        if (a0->unkC4 & 0x4) {
+            s32 v1 = a0->unk20.val;
             *(s16 *)(v1 + 0x10) = *(u16 *)(v1 + 0x10) - 0x100;
         }
-        s1 = ((s32 (*)(s32))func_8012CBF4)(a0);
+        s1 = ((s32 (*)(void *))func_8012CBF4)(a0);
         if (guess_HandleActorEventDefault(a0, s1) == 1) {
             return;
         }

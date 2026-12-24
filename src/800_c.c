@@ -522,7 +522,7 @@ extern int  func_800435CC(s32, void *, void *);
 extern s32  func_8004355C(s32 mode, u8 *result);
 extern s32  func_80043704(u8 com, u8 *param);
 
-s32 func_80035C4C(s32 arg0) {
+s32 func_80035C4C(Unkstruct_80034DFC *arg0) {
     u8 result[8];
     u8 cmd[8];
     s32 trk;
@@ -530,22 +530,22 @@ s32 func_80035C4C(s32 arg0) {
     s32 sync;
     u32 vol;
 
-    if (*(u8 *)(arg0 + 7) != 0) {
-        trk = *(s32 *)(arg0 + 0xC);
+    if (arg0->unk7 != 0) {
+        trk = arg0->unkC;
         D_8007620C = 0;
-        *(u8 *)(arg0 + 7) = 0;
-        *(u8 *)(arg0 + 3) = 0;
+        arg0->unk7 = 0;
+        arg0->unk3 = 0;
         if (D_800A5BC8 < trk) {
             return 1;
         }
         if (trk != 0) {
             if ((func_80043420() & 0x80) == 0) {
-                *(u8 *)(arg0 + 3) = 1;
+                arg0->unk3 = 1;
             }
             D_80076108 = 0;
             cmd[0] = 5;
             func_800435CC(0xE, cmd, 0);
-            D_800A63E8 = *(s32 *)(arg0 + 0xC);
+            D_800A63E8 = arg0->unkC;
         } else {
             if (D_800C6D28 == 0) {
                 return 1;
@@ -553,16 +553,16 @@ s32 func_80035C4C(s32 arg0) {
             D_800A63E8 = D_800C6D28;
             func_80043704(3, 0);
             D_800C6D28 = 0;
-            *(u8 *)(arg0 + 3) = 2;
+            arg0->unk3 = 2;
         }
     }
 
-    switch (*(u8 *)(arg0 + 3)) {
+    switch (arg0->unk3) {
     case 0:
         if (++D_80076108 < 3) {
             return 0;
         }
-        *(u8 *)(arg0 + 3) += 1;
+        arg0->unk3 += 1;
         /* fall through */
     case 1:
         vol = ((u32)D_800A4EF8 * 97) >> 7;
@@ -570,9 +570,9 @@ s32 func_80035C4C(s32 arg0) {
         D_8006AEEC = vol;
         func_8003EDE8(0, vol & 0xFF, vol & 0xFF);
         func_8003D650(0, 1, 0);
-        func_80043704(3, (u8 *)&D_800C7D30[*(s32 *)(arg0 + 0xC)]);
+        func_80043704(3, (u8 *)&D_800C7D30[arg0->unkC]);
         KR_AS(void, func_800361CC)(func_80036130);
-        *(u8 *)(arg0 + 3) += 1;
+        arg0->unk3 += 1;
         /* fall through */
     case 2:
         if (func_80043410() & 0x40) {
@@ -584,7 +584,7 @@ s32 func_80035C4C(s32 arg0) {
         }
         sync = func_8004355C(1, result);
         if (sync == 2) {
-            *(u8 *)(arg0 + 3) += 1;
+            arg0->unk3 += 1;
             break;
         }
         if (sync != 5) {
@@ -607,7 +607,7 @@ s32 func_80035C4C(s32 arg0) {
         D_800A63E4 = 0xC;
         D_8007610C = 0;
         D_8007620C |= 0x80;
-        *(u8 *)(arg0 + 3) += 1;
+        arg0->unk3 += 1;
         break;
     case 4:
         if (D_800A63E4 == 0xD) {
@@ -636,7 +636,7 @@ s32 func_80035C4C(s32 arg0) {
             }
             func_80043704(9, 0);
         }
-        *(u8 *)(arg0 + 3) += 1;
+        arg0->unk3 += 1;
         return 0;
     case 5:
         sync = func_8004355C(1, result);
@@ -1485,7 +1485,7 @@ extern s16 D_800A4EF8;
 extern s32 func_80034CF0(Unkstruct_80034DFC *p);
 extern void func_80034DFC(s16);
 extern s32 func_8003EDE8(s32, s32, s32);
-extern s32 func_80035C4C(s32 arg0);    /* §376: def returns s32 and takes (s32) */
+extern s32 func_80035C4C(Unkstruct_80034DFC *arg0);    /* §376: def returns s32 and takes (s32) */
 extern void func_80036F98(void);
 extern void func_8003602C(Unkstruct_80034DFC *arg0);   /* §376: the definition takes s32 (the use is address-taken and already cast) */
 extern void func_80036FB0(s32, s32);
@@ -2394,16 +2394,16 @@ void func_80037FC4(void)
 extern u8 D_800B9CD8[];
 
 void func_8003819C(s32 a0, s32 a1, s32 a2, s32 a3) {
-    u8 *base;
+    Unkstruct_80039C70 *base;
     s16 idx;
 
     idx = (s16)a1;
     if (idx <= 0) {
-        base = &D_800B9CD8[((a0 << 7) - a0) << 2];
-        *(s16 *)(base + (idx << 3) + 0x16) = a2;
-        *(s16 *)(base + (idx << 3) + 0x14) = a3;
-        *(u8 *)(base + (idx << 3) + 0x18) = 1;
-        ((Unkstruct_80039C70 *)base)->unk1F4 = 1;
+        base = (Unkstruct_80039C70 *)(&D_800B9CD8[((a0 << 7) - a0) << 2]);
+        *(s16 *)((u8 *)base + (idx << 3) + 0x16) = a2;
+        *(s16 *)((u8 *)base + (idx << 3) + 0x14) = a3;
+        *(u8 *)((u8 *)base + (idx << 3) + 0x18) = 1;
+        base->unk1F4 = 1;
     }
 }
 
@@ -3204,7 +3204,7 @@ s32 func_80038FFC(s32 *param_1) {
     extern void func_80039F50(s32 *, s32);
     extern void func_8003A098(s32 *, s32);
     extern void func_8003A0D0(s32 *, s32);
-    extern void func_8003A0E4(s32 *, s32);
+    extern void func_8003A0E4(Unkstruct_80039C70 *, s32);
     extern void func_8003A234(s32 *);
 
     u8 *np;
@@ -3440,7 +3440,7 @@ void func_80039308(u8 **arg0, s16 arg1) {
     u32 vv;
     u32 prod;
     s32 k2;
-    u8 *tbl;
+    Unkstruct_80039308_5 *tbl;
     s32 tmp2;
     s32 coff;
     s32 xoff;
@@ -3530,11 +3530,11 @@ void func_80039308(u8 **arg0, s16 arg1) {
                                 ((Unkstruct_80037F3C *)p)->attr.unk4 = 0x13;
                             } else {
                                 tmp = ((Unkstruct_80039308_4 *)t9)->unk16 - 1;
-                                tbl = *(u8 **)((u8 *)arg0 + 0x1DC) + (tmp >> 1) * 0x10;
+                                tbl = (Unkstruct_80039308_5 *)(*(u8 **)((u8 *)arg0 + 0x1DC) + (tmp >> 1) * 0x10);
                                 if (tmp & 1) {
-                                    x = ((Unkstruct_80039308_5 *)tbl)->unkE << 3;
+                                    x = tbl->unkE << 3;
                                 } else {
-                                    x = ((Unkstruct_80039308_5 *)tbl)->unkC << 3;
+                                    x = tbl->unkC << 3;
                                 }
                                 q->unk1C = x;
                                 q->unk3A = ((Unkstruct_80039308_4 *)t9)->unk10;
@@ -3725,12 +3725,12 @@ extern u16 D_800A4F20;
 extern u16 D_800A4F22;
 
 void func_80039C70(Unkstruct_80039C70 *arg0, s16 arg1, s16 arg2) {
-    u8 *rec = (u8 *)arg0 + (arg1 * 0x1A + 0x1A);
+    Unkstruct_80039C70_2 *rec = (Unkstruct_80039C70_2 *)((u8 *)arg0 + (arg1 * 0x1A + 0x1A));
 
-    if ((((Unkstruct_80039C70_2 *)rec)->unk6 & 0x300) != 0x300) {
+    if ((rec->unk6 & 0x300) != 0x300) {
         arg0->unk1F9 = 1;
     } else {
-        switch (((Unkstruct_80039C70_2 *)rec)->unk8) {
+        switch (rec->unk8) {
         case 0x10: {
             s32 old = D_80079A68;
             s32 val = D_8006B008[(s16)arg2];
@@ -3774,7 +3774,7 @@ void func_80039C70(Unkstruct_80039C70 *arg0, s16 arg1, s16 arg2) {
         case 0x19:
             break;
         }
-        rec[7] &= 0xFC;
+        *(u8 *)((u8 *)rec + 0x7) &= 0xFC;
     }
 }
 
@@ -3907,9 +3907,9 @@ extern u16 D_8006AB30[];
 extern u16 D_8006ABD8[];
 extern u8 D_800C6DD0[];
 
-void func_8003A0E4(void *arg0, s16 arg1) {
+void func_8003A0E4(Unkstruct_80039C70 *arg0, s16 arg1) {
     u8 *src;
-    u8 *t2;
+    Unkstruct_80039C70_2 *t2;
     u8 *t1;
     u8 *a2;
     Unkstruct_80039308_3 *a1;
@@ -3919,16 +3919,16 @@ void func_8003A0E4(void *arg0, s16 arg1) {
     u32 tmp;
     u32 prod;
 
-    t2 = (u8 *)arg0 + (arg1 * 26 + 26);
-    t1 = t2 + 9;
-    src = *(u8 **)arg0;
-    *(u32 *)arg0 = (u32)src + 1;
-    ((Unkstruct_80039C70_2 *)t2)->unk2 = src[0] & 0x7F;
+    t2 = (Unkstruct_80039C70_2 *)((u8 *)arg0 + (arg1 * 26 + 26));
+    t1 = (u8 *)t2 + 9;
+    src = arg0->unk0.v2.unk0;
+    arg0->unk0.v1.unk0 = (u32)src + 1;
+    t2->unk2 = src[0] & 0x7F;
     for (i = 0; i < 16; i++) {
         if (*t1++ != 0) {
             a2 = D_800C6DD0 + i * 0x60;
             vol = ((Unkstruct_80037F3C *)a2)->unk4 << 8;
-            pan = ((Unkstruct_80039C70_2 *)t2)->unk2;
+            pan = t2->unk2;
             if (pan >= 65) {
                 vol += (u32)((pan - 64) * a2[0x59] * 4);
             } else if (pan < 64) {

@@ -1,6 +1,6 @@
 /* func_8014F74C — shared body (overlay slot 0x80128158, h_exact f969fea3). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_80133784(s32 a0, void *a1, s32 a2);
+extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 extern s32 guess_TestGameFlag(s32 arg);
 extern u8 D_800D3918[];
 extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX

@@ -9,7 +9,7 @@ extern u8 D_800D387C[];
 void func_801446A4(int param_1)
 {
     int s1;
-    int iVar1;
+    RenderHead *iVar1;
     int param_12;
     param_12 = param_1;
     s1 = param_12;
@@ -17,17 +17,17 @@ void func_801446A4(int param_1)
     if (iVar1 == 0) {
         ((void (*)(int))guess_FreeActorDuringSpawn)(s1);
     } else {
-        *(int *)(s1 + 0xcc) = iVar1;
-        ((void (*)(int, int, int, int))func_8001CC3C)(iVar1, 0, 0, 0);
-        *(int *)(iVar1 + 0x20) = (int)&D_800D387C;
-        *(unsigned char *)(iVar1 + 0x27) = 0x9c;
-        *(short *)(iVar1 + 0x1a) = 0x3000;
-        *(short *)(iVar1 + 0x18) = 0x3000;
-        *(unsigned int *)(iVar1 + 4) = *(unsigned int *)(iVar1 + 4) | 0x50000000;
+        *(int *)(s1 + 0xcc) = (s32)iVar1;
+        ((void (*)(void *, int, int, int))func_8001CC3C)(iVar1, 0, 0, 0);
+        iVar1->unk20.s = (int)&D_800D387C;
+        *(unsigned char *)((u8 *)iVar1 + 0x27) = 0x9c;
+        iVar1->unk18.w.unk1A.s = 0x3000;
+        iVar1->unk18.w.unk18.s = 0x3000;
+        *(unsigned int *)((u8 *)iVar1 + 4) = *(unsigned int *)((u8 *)iVar1 + 4) | 0x50000000;
         guess_StartPairSequence(iVar1, s1 + 0xd0, (int)&D_800D3888);
-        *(short *)(iVar1 + 8) = *(unsigned short *)(s1 + 6);
-        *(short *)(iVar1 + 0xa) = *(unsigned short *)(s1 + 0xa);
-        *(short *)(iVar1 + 0xc) = *(unsigned short *)(s1 + 0xe);
+        iVar1->unk8.w.unk8.s = *(unsigned short *)(s1 + 6);
+        iVar1->unk8.w.unkA.s = *(unsigned short *)(s1 + 0xa);
+        iVar1->unk8.w.unkC.s = *(unsigned short *)(s1 + 0xe);
         *(short *)(s1 + 2) = *(short *)(s1 + 2) + 1;
     }
 }

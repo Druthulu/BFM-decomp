@@ -7,25 +7,25 @@ extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SetTexAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern u8 D_8018EC34[];
 extern u8 D_8018ED10[];
-void func_801829F8(s32 a0) {
+void func_801829F8(Unkstruct_80126B58 *a0) {
     func_80182BD0(a0);
-    if (*(u16 *)(a0 + 0xB8) & 0x800) {
+    if (a0->unkB8.u & 0x800) {
         guess_PlaySoundUnlessSkipped(0x4C8);
     }
-    if (*(u16 *)(a0 + 0xB8) & 0x1000) {
+    if (a0->unkB8.u & 0x1000) {
         guess_PlaySoundUnlessSkipped(0x4C9);
     }
-    if (*(u16 *)(a0 + 0xB8) & 0x2000) {
-        *(u16 *)(a0 + 0x20E) = 1;
-        *(u8 *)(a0 + 0x20C) = 2;
+    if (a0->unkB8.u & 0x2000) {
+        a0->unk20E.u = 1;
+        a0->unk20C.b.lo = 2;
     }
-    if (*(u16 *)(a0 + 0xB8) & 0x4000) {
-        *(u16 *)(a0 + 0xD4) = *(u16 *)(a0 + 0xD4) + 1;
+    if (a0->unkB8.u & 0x4000) {
+        a0->unkD4.u = a0->unkD4.u + 1;
     }
-    if (*(u16 *)(a0 + 0xB8) == 0x8000) {
+    if (a0->unkB8.u == 0x8000) {
         func_80182CB4(a0);
         guess_SetAnimScript((s32 *)a0, (s32)D_8018EC34);
         guess_SetTexAnimScript((u8 *)a0, (s32)D_8018ED10);
-        *(u8 *)(a0 + 0x214) = *(u8 *)(a0 + 0x214) + 1;
+        a0->unk214.u = a0->unk214.u + 1;
     }
 }

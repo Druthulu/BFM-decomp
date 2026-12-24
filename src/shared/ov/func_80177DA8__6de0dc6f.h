@@ -1,7 +1,7 @@
 /* func_80177DA8 — shared body (overlay slot 0x80128158, h_exact 6de0dc6f). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80177DA8(p, v, idx)
-u8 *p;
+Sp_80175DA8 *p;
 u32 v;
 s16 idx;
 {
@@ -23,10 +23,10 @@ s16 idx;
     i = 0;
     t = D_80182A5C[idx];
     c = (t << 6) | 0x4016;
-    *(u16 *)(p + 0xE) = c;
-    p += 0x14;
-    *(u16 *)(p + 0xE) = c;
-    p += 0x14;
+    p->uv.tile.h = c;
+    p += 1;
+    p->uv.tile.h = c;
+    p += 1;
     r = p;
     do {
         n = (v << 16) >> 28;
@@ -40,16 +40,16 @@ s16 idx;
         r->uv.t.u0 = m * 8 + 8;
         r += 1;
     } while (i < 3);
-    *(u16 *)(p + 0xE) = c;
-    p += 0x14;
-    *(u16 *)(p + 0xE) = c;
-    p += 0x14;
-    *(u16 *)(p + 0xE) = c;
-    p += 0x14;
+    p->uv.tile.h = c;
+    p += 1;
+    p->uv.tile.h = c;
+    p += 1;
+    p->uv.tile.h = c;
+    p += 1;
     x = ((t << 6) | 0x4016) << 16;
     uv = idx << 4;
     w1 = uv | 0x1000;
-    *(u32 *)(p + 0xC) = x | w1;
+    p->uv.w = x | w1;
     w2 = uv | 0x1008;
-    *(u32 *)(p + 0x20) = x | w2;
+    *(u32 *)((u8 *)p + 0x20) = x | w2;
 }

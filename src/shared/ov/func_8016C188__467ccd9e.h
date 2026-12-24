@@ -3,7 +3,7 @@
 void func_8016C188(s32 param)
 {
     Unkstruct_8011D030 *s1;
-    s32 s2;
+    Unkstruct_800B5BD8 *s2;
     u8 *s0;
     u16 buf[3];
     s16 *pBCC;
@@ -27,7 +27,7 @@ void func_8016C188(s32 param)
 
     s1 = param2;
     s2 = ((s32 (*)(void))guess_AllocSpriteObject)();
-    *(s32 *)((u8 *)s1 + 0x20) = s2;
+    *(s32 *)((u8 *)s1 + 0x20) = (s32)s2;
     if (s2 != 0) {
         s1->unk10.i.hi.u = s1->unk4.i.hi.u;
         s1->unk14.i.hi.u = s1->unk8.i.hi.u;
@@ -39,12 +39,12 @@ void func_8016C188(s32 param)
         ((void (*)(s32, void *, void *))guess_ObjRotTransSV)(t34, buf, buf);
         ((void (*)(void *, s32))func_80015954)(buf, (u8 *)s1 + 4);
         s0 = D_8018ED7C;
-        ((void (*)(s32, void *))guess_InitObjectKind6)(s2, s0);
-        *(s16 *)(s2 + 0x1E) = 0xCCC;
-        *(s32 *)(s2 + 4) = *(s32 *)(s2 + 4) | 0x50000000;
+        ((void (*)(void *, void *))guess_InitObjectKind6)(s2, s0);
+        s2->head.unk18.w.unk1E.s = 0xCCC;
+        s2->head.unk4.s = s2->head.unk4.s | 0x50000000;
         ((void (*)(void *, s32))guess_BuildCircle12Points)(s0, 0x80);
-        *(s16 *)(s2 + 0x1A) = 0;
-        *(s16 *)(s2 + 0x18) = 0;
+        s2->head.unk18.w.unk1A.s = 0;
+        s2->head.unk18.w.unk18.s = 0;
         s1->unk10.i.lo.s = 0;
         pBCC = &D_8018EDC4;
         pBD4 = &D_8018EDCC;

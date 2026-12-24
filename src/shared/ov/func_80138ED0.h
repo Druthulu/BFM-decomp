@@ -19,7 +19,7 @@ s32 func_80138ED0(struct S8013A0A4 *param_1, u32 param_2, u8 *param_3)
     u32 tmp;
     s32 shift;
     pb = param_3;
-    uVar1 = *(u8 *)((u8 *)param_1 + 0x23) & 0xf;
+    uVar1 = param_1->unk23 & 0xf;
     result = ((s32 (*)(void *, u16 *))func_8013914C)(param_1, local);
     if (result != 0) {
         return 1;

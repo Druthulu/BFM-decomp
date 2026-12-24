@@ -4,12 +4,12 @@ extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_Player
 extern u8 D_80078EC1;
 extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
-extern s32 func_80165A20(s32 a0);
+extern s32 func_80165A20(Unkstruct_80126B58 *a0);
 extern void func_8014AB7C(s32 arg0);
 extern void func_8014AC10(s32 arg0);
 void func_8014AA28(void) {
-    s32 base = (s32)&guess_g_PlayerActor;
-    u16 v1 = *(u16 *)base;
+    Unkstruct_80126B58 *base = (Unkstruct_80126B58 *)((s32)&guess_g_PlayerActor);
+    u16 v1 = base->unk0;
     s32 s0 = D_80078EC1;
     if ((u32)(v1 - 0x19) >= 2 && (u32)(v1 - 0x1D) >= 2) {
         func_801599A4((void *)base);
@@ -18,13 +18,13 @@ void func_8014AA28(void) {
             func_80165A20(base);
         }
     }
-    *(s16 *)(base + 0x1C8) = 0;
-    *(s16 *)(base + 0x1CA) = 0;
-    *(s16 *)(base + 0x1CC) = 0;
-    *(s16 *)(base + 0x1CE) = 0;
-    *(s16 *)(base + 0x1D0) = 0;
-    *(s32 *)(base + 0x1D4) = 0;
-    *(s32 *)(base + 0x1D8) = 0;
+    base->unk1C8.s = 0;
+    base->unk1CA = 0;
+    base->unk1CC = 0;
+    base->unk1CE = 0;
+    base->unk1D0 = 0;
+    base->unk1D4 = 0;
+    base->unk1D8 = 0;
     func_8014AB7C(5);
     func_8014AB7C(6);
     func_8014AB7C(7);
@@ -41,5 +41,5 @@ void func_8014AA28(void) {
     func_8014AB7C(0x14);
     func_8014AC10(0x3B);
     func_8014AC10(0x3C);
-    *(u8 *)(base + 0x223) = 0x10;
+    base->unk223 = 0x10;
 }

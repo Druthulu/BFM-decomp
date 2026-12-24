@@ -11,30 +11,30 @@ extern void func_80181934(void);
 extern void func_8018621C(void);
 extern s32 D_801B9230;
 extern void func_8018483C(s32 a0);
-void func_80184A08(s32 p) {
+void func_80184A08(Unkstruct_801202A0 *p) {
     s16 t;
     D_801E8754 -= 1;
     if (D_801E8754 == -1) {
         func_80036D58(2);
     }
-    t = *(u16 *)(p + 0xDE) - 1;
-    *(s16 *)(p + 0xDE) = t;
+    t = p->blkDC.f.unkDC.i.hi.u - 1;
+    p->blkDC.f.unkDC.i.hi.s = t;
     if (t == 0) {
         func_8018623C(0x4E1, 0);
     }
-    t = *(u16 *)(p + 0xDC) - 1;
-    *(s16 *)(p + 0xDC) = t;
+    t = p->blkDC.f.unkDC.i.lo.u - 1;
+    p->blkDC.f.unkDC.i.lo.s = t;
     if (t == 0) {
         func_80185E00();
         guess_StartActorSequence(p, D_8018EDDC);
         D_801E8820 = 0x3E8;
         func_80181934();
-        *(s16 *)(*(s32 *)(p + 0x20) + 0x14) = -0x400;
+        *(s16 *)(p->unk20.val + 0x14) = -0x400;
         ((void (*)(void *))func_8018621C)(&D_801B9230);
-        *(s16 *)(p + 0xA) = -0x3F4;
-        *(s16 *)(p + 0x6) = 0;
-        *(s16 *)(p + 0xE) = 0x3C98;
-        *(s16 *)(p + 0x2) = *(u16 *)(p + 0x2) + 1;
+        p->unk8.i.hi.s = -0x3F4;
+        p->unk4.i.hi.s = 0;
+        p->unkC.i.hi.s = 0x3C98;
+        p->unk2.s = p->unk2.u + 1;
     } else {
         func_8018483C(p);
     }

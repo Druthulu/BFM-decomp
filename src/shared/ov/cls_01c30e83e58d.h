@@ -24,12 +24,12 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
         if (v < 0) {
             v = -v;
         }
-        *(s16 *)((u8 *)a0 + 0x52) = -(s16)(v * a0->blkDC.f.unkDC.val >> 0x1C);
+        a0->unk50.w.unk52.s = -(s16)(v * a0->blkDC.f.unkDC.val >> 0x1C);
     }
 
     if (a0->unk98.s == 0) {
         a0->unk2.s = 6;
         func_8012B200((u8 *)a0);
-        *(s16 *)((u8 *)a0 + 0x52) = 0;
+        a0->unk50.w.unk52.s = 0;
     }
 }

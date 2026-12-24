@@ -2,12 +2,12 @@
  * exemplar src/ov_SC02_027/ov_SC02_027_jr_8017D898.c:7962 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 0, markers 0
  * rank 2 src/ov_SC02_026/ov_SC02_026_jr_8017C180.c:4128 rejected by type_census --check */
 s32 SHARED_FN(s32 param_1) {
-    s32 p;
+    RenderHead *p;
     u16 val;
 
     if (func_8012D624(param_1, (CAST_SIGN(s16, CAST_NONSTRUCT(s32, param_1, 0x20), 0x18) * 3) >> 9, 0x21) == 1) {
-        p = CAST_NONSTRUCT(s32, param_1, 0x20);
-        val = ((RenderHead *)p)->unk10.w.unk12.u;
+        p = (RenderHead *)CAST_NONSTRUCT(s32, param_1, 0x20);
+        val = p->unk10.w.unk12.u;
         D_80126B96 = 0x4002;
         D_80126B9A = val;
         return 1;

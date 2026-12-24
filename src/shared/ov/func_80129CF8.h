@@ -23,7 +23,7 @@ void guess_UpdateCamera(void)
     MATRIX view; /* unused: reserves the extra 0x20 frame bytes the target has */
     s32 *cam;
     s32 *p1;
-    s32 *p2;
+    MATRIX *p2;
     s32 a;
     s32 b;
     s32 iVar2;
@@ -84,6 +84,6 @@ void guess_UpdateCamera(void)
     cam[0x1e] = cam[0x16];
     cam[0x1d] = iVar2;
     GsSetRefView2L(&cam[0x17]);
-    *(MATRIX *)(p2 + 6) = *(MATRIX *)((s32 *)GsWSMATRIX);
+    *(MATRIX *)((u8 *)p2 + 0x18) = *(MATRIX *)((s32 *)GsWSMATRIX);
     guess_g_ActiveCamera = (s32)cam;
 }

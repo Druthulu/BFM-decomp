@@ -13,7 +13,7 @@ extern SVECTOR D_80126B38;
 extern u8 D_800D5DA8;
 extern u8 D_800D5DB8;
 extern s32 D_8012750C;
-void func_80173CB4(s32 a0) {
+void func_80173CB4(Unkstruct_80126B58 *a0) {
     extern u8 D_800D5DA8_b __asm__("D_800D5DA8");
     Unkstruct_80126B58 *s0 = a0;
     Unkstruct_80126948 *v1 = guess_g_ActiveCamera;

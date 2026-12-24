@@ -1,6 +1,6 @@
 /* func_80166054 — shared body (overlay slot 0x80128158, h_exact a4984404). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_80166054(s32 param_1) {
+void func_80166054(Unkstruct_8011D030 *param_1) {
     extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *arg0, HiLo32 *arg1);
     extern s32 rsin(s32 a0);
     extern s32 rcos(s32 a0);
@@ -11,7 +11,7 @@ void func_80166054(s32 param_1) {
     extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern u8 D_800D387C[];
     extern u8 D_800D3888[];
-    s32 obj;
+    Unkstruct_80126B58 *obj;
     s16 s0;
     s16 s1;
     s32 r0;
@@ -19,18 +19,18 @@ void func_80166054(s32 param_1) {
     s32 v1;
     s32 iVar2;
     s32 iVar3;
-    s32 v0;
+    Unkstruct_800B5BD8 *v0;
     s32 r2;
     s32 a0;
-    obj = *(s32 *)(param_1 + 0x34);
-    guess_TransformPosByObjMatrix(obj, param_1 + 4);
-    v1 = *(s32 *)(param_1 + 0x2c);
+    obj = (Unkstruct_80126B58 *)param_1->unk34.val;
+    guess_TransformPosByObjMatrix(obj, (u8 *)param_1 + 4);
+    v1 = param_1->unk2C.val.s;
     if (v1 != 0) {
         s1 = 8;
         if (v1 != 3) {
-            s0 = *(u16 *)(*(s32 *)(obj + 0x20) + 0x12);
+            s0 = *(u16 *)(obj->unk20.val + 0x12);
         } else {
-            u32 fld = *(u32 *)(param_1 + 0x30);
+            u32 fld = param_1->unk30.val.u;
             s0 = fld & 0xfff;
             s1 = (fld >> 12) & 0xf;
         }
@@ -40,30 +40,30 @@ void func_80166054(s32 param_1) {
         iVar3 = rcos(s0);
         a0 = iVar3 << s1;
         r2 = -a0;
-        if (*(s32 *)(param_1 + 0x2c) == 2) {
+        if (param_1->unk2C.val.s == 2) {
             r1 = r0;
             r2 = a0;
         }
-        *(s32 *)(param_1 + 0x10) = r1;
-        *(s32 *)(param_1 + 0x18) = r2;
+        param_1->unk10.val = r1;
+        param_1->unk18.val = r2;
     }
-    *(s32 *)(param_1 + 0x14) = 0xffff0000;
+    param_1->unk14.val = 0xffff0000;
     func_800D1FC8(param_1, 6);
-    v0 = func_800D21C4(param_1, D_800D387C, 0x9c);
+    v0 = (Unkstruct_800B5BD8 *)func_800D21C4(param_1, D_800D387C, 0x9c);
     if (v0 != 0) {
         s32 uVar1;
-        *(s32 *)(param_1 + 0x20) = v0;
-        *(u32 *)(v0 + 4) = *(u32 *)(v0 + 4) | 0x50000040;
-        if (*(s32 *)(param_1 + 0x2c) != 3) {
-            *(u16 *)(v0 + 0x18) = 0x2000;
+        *(s32 *)((u8 *)param_1 + 0x20) = (s32)v0;
+        v0->head.unk4.u = v0->head.unk4.u | 0x50000040;
+        if (param_1->unk2C.val.s != 3) {
+            v0->head.unk18.w.unk18.u = 0x2000;
         } else {
-            *(u16 *)(v0 + 0x18) = *(u16 *)(param_1 + 0x32);
+            v0->head.unk18.w.unk18.u = param_1->unk30.i.hi;
         }
-        *(u16 *)(v0 + 0x1a) = *(u16 *)(v0 + 0x18);
-        guess_StartPairSequence(v0, param_1 + 0x24, (s32)D_800D3888);
+        v0->head.unk18.w.unk1A.u = v0->head.unk18.w.unk18.u;
+        guess_StartPairSequence(&v0->head, (u8 *)param_1 + 0x24, (s32)D_800D3888);
         func_801661CC(param_1);
-        *(s16 *)(param_1 + 2) = *(s16 *)(param_1 + 2) + 1;
+        param_1->unk2.s = param_1->unk2.s + 1;
     } else {
-        ((void (*)(s32))guess_FreeSmallObject)(param_1);
+        ((void (*)(void *))guess_FreeSmallObject)(param_1);
     }
 }

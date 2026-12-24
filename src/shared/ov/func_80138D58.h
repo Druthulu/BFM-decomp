@@ -12,5 +12,5 @@ void func_80138D58(struct S8013A0A4 *a0, u16 a1) {
         return;
     }
     a0->unk18.s = a1;
-    func_8013A9F8(*(s32 *)((u8 *)a0 + 0x40), a1);
+    func_8013A9F8(((s32)a0->unk40), a1);
 }

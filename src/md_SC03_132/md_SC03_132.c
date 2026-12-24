@@ -91,7 +91,7 @@ extern void func_80175414(s32 _arg0);
 
 
 extern const Blk8_md_SC03_076 D_801E25EC;
-extern int func_80171D78(u32, void *);
+extern int func_80171D78(Unkstruct_80126B58 *, SVECTOR *);
 extern void func_80171A1C(Unkstruct_80126B58 *);
 
 #define SHARED_FN func_801E2858
@@ -135,7 +135,7 @@ extern void func_80171A1C(Unkstruct_80126B58 *);
 
 
 extern const Blk8_md_SC03_076 D_801E25EC;
-extern s32 func_80171D78(u32, void *);
+extern s32 func_80171D78(Unkstruct_80126B58 *, SVECTOR *);
 extern void func_80171A1C(Unkstruct_80126B58 *);
 
 #define SHARED_FN func_801E297C
@@ -379,7 +379,7 @@ void func_801E2E24(Unkstruct_801202A0 *a0) {
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_80178B18(Unkstruct_801202A0 *a0, s32 a1);

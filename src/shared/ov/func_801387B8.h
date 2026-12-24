@@ -39,7 +39,7 @@ void func_801387B8(struct S8013A0A4 *arg0) {
                     goto loop_end;
                 case 1:
                     cont = 1;
-                    *(u8 *)((u8 *)arg0 + 0x23) = sub;
+                    arg0->unk23 = sub;
                     *p += 2;
                     goto loop_end;
                 case 7:

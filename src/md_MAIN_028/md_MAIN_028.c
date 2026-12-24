@@ -23,7 +23,7 @@ void func_800CAE44(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_800CAEC0(s32 a0);
+extern void func_800CAEC0(Unkstruct_80126B58 *a0);
 #include "../shared/slot_800CAE08/func_800CAE88__3eeb9c91.h"
 
 
@@ -36,7 +36,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32, void *, s32, s32)
 extern void func_801655E4(void *);
 extern s32 func_80165910(void);
 
-void func_800CAEC0(s32 a0) {
+void func_800CAEC0(Unkstruct_80126B58 *a0) {
     if (func_80165910() == 0) {
         func_801655E4(a0);
     }
@@ -46,7 +46,7 @@ void func_800CAEC0(s32 a0) {
     guess_SpawnObject(0xE, a0, 0, 0, 0, -((((rand() % 16) + 0x10) << 12) / 360), 0, 1);
     guess_SpawnObject(0xE, a0, 0, 0, 0, ((((rand() % 16) + 0x10) << 12) / 360), 1, 1);
     guess_SpawnObject(0xE, a0, 0, 0, 0, -((((rand() % 16) + 0x10) << 12) / 360), 1, 1);
-    *(u8 *)(a0 + 0x197) += 1;
+    a0->unk197 += 1;
 }
 
 
@@ -54,7 +54,7 @@ void func_800CB0D8(s32 a0) {
     extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
     extern s32 D_80078EC8;
     extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
-    extern s32 func_80165A20(s32);
+    extern s32 func_80165A20(Unkstruct_80126B58 *);
     s32 v;
     Unkstruct_80078E78 *p;
     s32 q;
@@ -90,14 +90,14 @@ extern u8 D_80078EC1;
 extern void (*D_800CBEB8[])();
 extern s32 guess_FreeObjectAndSubObject_13(void);
 
-void func_800CB350(int param_1)
+void func_800CB350(Ent_80164930_80164930 *param_1)
 {
     s32 pad[2];
 
     if (D_80078EC1 != 21) {
         guess_FreeObjectAndSubObject_13();
     } else {
-        D_800CBEB8[*(u16 *)(param_1 + 2)]();
+        D_800CBEB8[param_1->unk2.u]();
     }
 }
 
@@ -115,21 +115,21 @@ extern void (*D_800CBEAC[])(void);
 
 void func_800CB3AC(Unkstruct_80126B58 *a0) {
     s32 s2;
-    s32 s1;
+    Unkstruct_800B5BD8 *s1;
 
     s2 = *(s32 *)((u8 *)a0 + 0x4C);
     s1 = ((s32 (*)(void))func_80146578)();
-    a0->unk20.val = s1;
+    a0->unk20.val = (s32)s1;
     if (s1 != 0) {
         if (a0->unk54 == 0) {
             func_8001CC3C(s1, D_800CBEA0, 0x1A8, 0x100);
             guess_TransformPosByObjMatrix(s2, (u8 *)a0 + 4);
         } else {
             func_8001CB00(s1, D_800CBEAC, 0x1A0, 0x100);
-            *(u16 *)(s1 + 0x2C) = 1;
+            s1->head.unk2C.u = 1;
             func_8014964C(s2, (u8 *)a0 + 4);
         }
-        *(u8 *)(s1 + 0x27) = 0x19;
+        s1->head.unk24.b.unk27.u = 0x19;
         a0->unk18.i.lo = 0;
         func_800CB620(a0);
         guess_NextStep((void *)a0);
@@ -387,12 +387,12 @@ extern u8 D_80078EC1;
 extern void (*D_800CBEE0[])();
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
-void func_800CBA74(int param_1)
+void func_800CBA74(Unkstruct_8011D030 *param_1)
 {
     if (D_80078EC1 != 21) {
         KR_AS(s32, guess_FreeSmallObject)();
     } else {
-        D_800CBEE0[*(u16 *)(param_1 + 2)]();
+        D_800CBEE0[param_1->unk2.u]();
     }
 }
 

@@ -5,7 +5,7 @@ s32 func_8016AB6C(s32 arg0) {
 
     extern u32 guess_IntToBcd(s32 a0, s32 a1);
     extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
-    extern void func_8001CE28(void *a0, void *a1);
+    extern void func_8001CE28(Unkstruct_800B5BD8 *a0, void *a1);
     extern s32 rand(void);
     extern void *guess_AllocSpriteObject(void);
     extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);

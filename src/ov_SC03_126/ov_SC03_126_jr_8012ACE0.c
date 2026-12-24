@@ -120,7 +120,7 @@ extern M2C_UNK (*D_8017F258)();
 extern s32 (*D_8017F25C)();
 extern s32 D_8018E678;
 extern void func_80010AE0(s32 a0);
-extern s32 func_80018450(s32 a0, s32 a1);
+extern s32 func_80018450(RenderHead *a0, s32 a1);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
 extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
@@ -272,7 +272,7 @@ extern void func_8012ACA0(Unkstruct_801202A0 *arg0);
 
 #include "../shared/ov/func_8012AF0C.h"
 
-extern s32 func_80134510(s32 arg);
+extern s32 func_80134510(SVECTOR *arg);
 #include "../shared/ov/func_8012B030.h"
 
 #include "../shared/ov/func_8012B0B4.h"
@@ -427,7 +427,7 @@ extern void  guess_ZeroMemory(void *a0, s32 a1);
 #include "../shared/ov/func_8012CC88.h"
 
 
-extern s32 func_80133784(s32 a0, void *a1, s32 a2);
+extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 #include "../shared/ov/func_8012CE2C.h"
 
 #include "../shared/ov/func_8012CEB0.h"
@@ -716,7 +716,7 @@ extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 
 // @class: plumbing
 // @stuck: none — MATCH (pending gate)
-extern void func_80131170(s32 p, s32 b, s32 c);
+extern void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c);
 extern s32 guess_CallActorEventHandler(int);
 extern unsigned char D_8017F5E8[];
 
@@ -726,7 +726,7 @@ extern unsigned char D_8017F5E8[];
 #include "../shared/ov/func_8012F87C.h"
 
 
-extern void func_80131170(s32 p, s32 b, s32 c);
+extern void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c);
 extern s32 guess_CallActorEventHandler(int);
 extern u8 D_8017F5F4[];
 
@@ -768,12 +768,12 @@ extern u8 D_8017F5F4[];
 
 #include "../shared/ov/func_8012FE70.h"
 
-extern void func_80131340(s32 a0);
+extern void func_80131340(Unkstruct_801202A0 *a0);
 #include "../shared/ov/func_8012FF00.h"
 
 #include "../shared/ov/func_8012FF4C.h"
 
-extern void func_80130D48(s32 a0);
+extern void func_80130D48(Unkstruct_801202A0 *a0);
 #include "../shared/ov/func_8012FF98.h"
 
 #include "../shared/ov/func_8013001C.h"
@@ -784,7 +784,7 @@ extern void func_80130D48(s32 a0);
 
 #include "../shared/ov/func_801301E8.h"
 
-extern void func_80131170(s32 a0, s32 a1, s32 a2);
+extern void func_80131170(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 #include "../shared/ov/func_80130278.h"
 
 #include "../shared/ov/func_80130314.h"
@@ -1113,7 +1113,7 @@ extern void (*D_8017F800[])(void);
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1);
 
 /* §37 asm-label aliases: D_8017F7A0 is declared in this TU as `void (*[])(void)`
  * (func_80131EEC's dispatch table) — a conflicting type. The 20-byte-stride view
@@ -1131,7 +1131,7 @@ extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1);
 extern int D_8017F7A8;
 
 #include "../shared/ov/func_801320D8__99a35ab4.h"
@@ -1148,7 +1148,7 @@ extern int D_8017F7A8;
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1);
 extern int D_8017F7C8;
 
 #include "../shared/ov/func_801321B0__c34d9d19.h"
@@ -1160,7 +1160,7 @@ extern int D_8017F7C8;
 
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
+extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, Unkstruct_80180CD4 *a1);
 extern int D_8017F7D8;
 
 #include "../shared/ov/func_8013221C__6e5d0a2d.h"

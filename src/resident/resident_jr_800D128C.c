@@ -518,7 +518,7 @@ void func_800D1754(void) {
 //   if (arg0 & 0x1000000) { D_800AE6B4 = &D_80159698; D_800AE6BC = 0; }
 //   else { v0 = *(s32*)(s0+4); D_800AE6BC=0; D_80114EA8=0; D_800AE6B4 = v0; }
 //   func_80011A3C(); return 1;
-extern void func_800D185C(void *arg0);
+extern void func_800D185C(Blob36 *arg0);
 extern void func_80011A3C(void);
 extern void *D_800AE6B4;
 extern u8 D_800AE6BC;
@@ -559,12 +559,12 @@ s32 func_800D17B8(s32 arg0) {
 extern u16 D_80078E50;
 extern s32 D_800AE6A8;
 
-void func_800D185C(void *arg0) {
+void func_800D185C(Blob36 *arg0) {
     Dst *d = (Dst *)&D_800AE6A8;
     u8 b3;
     *(Blob36 *)&D_80078E50 = *(Blob36 *)arg0;
-    d->b16 = ((Blob36 *)arg0)->unk0.v1.unk2;
-    b3 = ((Blob36 *)arg0)->unk0.v1.unk3;
+    d->b16 = arg0->unk0.v1.unk2;
+    b3 = arg0->unk0.v1.unk3;
     d->w8 = (s32)arg0 | (d->w8 & 0x1000000);
     d->b19 = b3;
 }
@@ -1105,19 +1105,19 @@ void func_800D1FC8(void *arg0, int arg1) {
     extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s32 VectorNormalSS(void *a0, void *a1);
 
-    int *g;
+    Unkstruct_80126948 *g;
     short v[4];
     int dx, dy, dz;
     int sh, t1, t2;
 
     g = (int *)guess_g_ActiveCamera;
 
-    dx = ((Unkstruct_80126948 *)g)->unk5C - *(unsigned short *)((char *)arg0 + 6);
+    dx = g->unk5C - *(unsigned short *)((char *)arg0 + 6);
     v[0] = dx;
-    t1 = ((Unkstruct_80126948 *)g)->unk60;
+    t1 = g->unk60;
     dy = t1 - *(unsigned short *)((char *)arg0 + 10);
     v[1] = dy;
-    t2 = ((Unkstruct_80126948 *)g)->unk64;
+    t2 = g->unk64;
     dz = t2 - *(unsigned short *)((char *)arg0 + 14);
     v[2] = dz;
     sh = arg1;
@@ -1239,7 +1239,7 @@ Unkstruct_800B5BD8 *func_800D21C4(void *arg0, s32 arg1, s32 arg2) {
 // bnez delay slot) — i.e. p is its first argument.
 
 extern void *func_801465C0(void) __asm__("func_801465C0");  /* the slot overlay's guess_AllocSpriteObject; resident keeps the placeholder (T9 B1: symbols.resident.txt is stacked by every overlay) */
-extern void func_8001CB6C(u8 *, s32, s32, s32);
+extern void func_8001CB6C(Unkstruct_800B5BD8 *, s32, s32, s32);
 
 Unkstruct_800B5BD8 *func_800D222C(void *arg0, s32 arg1, s32 arg2) {
     Unkstruct_800B5BD8 *p = KR_AS(void *, func_801465C0)(arg0);
@@ -1287,17 +1287,17 @@ void guess_AddVelocityToPos_4(void *a0) {
 extern s32 func_80047D3C(s32 arg0);
 extern s32 ratan2(s32 y, s32 x);
 
-void func_800D2318(s32 *p) {
-    s32 raw = p[0xB];                 /* *(s32*)((u8*)p + 0x2C) */
+void func_800D2318(Unkstruct_8011D030 *p) {
+    s32 raw = p->unk2C.val.s;                 /* *(s32*)((u8*)p + 0x2C) */
     u32 masked = (u32)raw & 0x3FFFFFFF;   /* u32 -> srl on the >> below (matches asm) */
     s32 s1f = (s32)(((masked >> 14) & 0xFFC0) << 16) >> 19;
     s32 s2f = (s32)(raw << 22) >> 19;
     s32 s0f = (s32)(((masked >> 4) & 0xFFC0) << 16) >> 19;
     s32 r1 = func_80047D3C(s1f * s1f + s2f * s2f);
 
-    ((Unkstruct_8011D030 *)p)->unk10.i.hi.s = -ratan2(s0f, (s16)r1);
-    ((Unkstruct_8011D030 *)p)->unk14.i.hi.s = ratan2(s1f, s2f);
-    ((Unkstruct_8011D030 *)p)->unk18.i.hi.s = 0;
+    p->unk10.i.hi.s = -ratan2(s0f, (s16)r1);
+    p->unk14.i.hi.s = ratan2(s1f, s2f);
+    p->unk18.i.hi.s = 0;
 }
 
 extern s32 func_80047D3C(s32 arg0);
@@ -1836,7 +1836,7 @@ short flag;
  * so it materialises as lui/addiu %hi/%lo — declare the param as a generic pointer
  * so passing the function name decays to &func_800D3238 with no cast.
  */
-extern void func_800D3238(void *arg0);
+extern void func_800D3238(Unkstruct_80126B58 *arg0);
 extern void func_8016EDEC(s32 _arg0, s32 _arg1, s32 _arg2);
 extern void func_800167B8(s32 arg0);
 
@@ -2093,33 +2093,33 @@ void func_800D31FC(u8 *arg0) {
 // Function-pointer table dispatch; a0 (arg) preserved into the jalr.
 extern void (*D_800D3A98[])();
 
-void func_800D3238(void *arg0) {
-    D_800D3A98[((Unkstruct_80126B58 *)arg0)->unk214.u](arg0);
+void func_800D3238(Unkstruct_80126B58 *arg0) {
+    D_800D3A98[arg0->unk214.u](arg0);
 }
 
 extern s32 func_8013767C(s32);
 
-void func_800D3274(u8 *arg0) {
-    s32 w = ((Unkstruct_80126B58 *)arg0)->unk198;
+void func_800D3274(Unkstruct_80126B58 *arg0) {
+    s32 w = arg0->unk198;
     if (w != 0) {
-        ((Unkstruct_80126B58 *)arg0)->unk198 = func_8013767C(w);
-        ((Unkstruct_80126B58 *)arg0)->unk214.u = ((Unkstruct_80126B58 *)arg0)->unk214.u + 1;
+        arg0->unk198 = func_8013767C(w);
+        arg0->unk214.u = arg0->unk214.u + 1;
     } else {
-        ((Unkstruct_80126B58 *)arg0)->unk214.u = ((Unkstruct_80126B58 *)arg0)->unk214.u + 2;
+        arg0->unk214.u = arg0->unk214.u + 2;
     }
 }
 
 extern s32 func_801399F0(struct S8013A0A4 *);
 extern void func_80139914(Unkstruct_801202A0 *);
 
-void func_800D32D4(void *arg0) {
-    if (func_801399F0(((Unkstruct_80126B58 *)arg0)->unk198) != 0) {
-        func_80139914(((Unkstruct_80126B58 *)arg0)->unk198);
-        ((Unkstruct_80126B58 *)arg0)->unk214.u += 1;
+void func_800D32D4(Unkstruct_80126B58 *arg0) {
+    if (func_801399F0(arg0->unk198) != 0) {
+        func_80139914(arg0->unk198);
+        arg0->unk214.u += 1;
     }
 }
 
-extern void func_8016F0E4(u8 *);
+extern void func_8016F0E4(Unkstruct_80126B58 *);
 
 #define SHARED_FN func_800D3328
 #include "../shared/multi/cls_5211f6f7586b.h"
@@ -2135,7 +2135,7 @@ void func_800D3384(u8 *arg0) {
     *(u8 *)(arg0 + 0x214) += 1;
 }
 
-extern void func_8016F0E4(u8 *);
+extern void func_8016F0E4(Unkstruct_80126B58 *);
 
 #define SHARED_FN func_800D3398
 #include "../shared/multi/cls_5211f6f7586b.h"

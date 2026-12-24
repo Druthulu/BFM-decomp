@@ -2,10 +2,10 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_8015DAC4(Unkstruct_80126B58 *a0);
 extern void func_8015554C(Unkstruct_80126B58 *a0);
-void func_80149B14(s32 *a0) {
+void func_80149B14(Unkstruct_80126B58 *a0) {
     s32 pad[6];
     (void)pad;
-    if (*(s32 *)((s32)a0 + 0x178) != 0) {
+    if (a0->unk178 != 0) {
         func_8015DAC4(a0);
     } else {
         func_8015554C(a0);

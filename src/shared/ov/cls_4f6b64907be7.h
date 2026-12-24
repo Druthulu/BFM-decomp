@@ -5,7 +5,7 @@
         RenderHead *q;
         arg0->unk208.val += 0x1c000;
         p = arg0->unk20.h;
-        p->unk10.w.unk10.u = (p->unk10.w.unk10.u - *(u16 *)((u8 *)arg0 + 0x20A)) & 0xfff;
+        p->unk10.w.unk10.u = (p->unk10.w.unk10.u - arg0->unk208.i.hi) & 0xfff;
         q = arg0->unk20.h;
         if (q->unk10.w.unk10.s < 0xc00) {
             q->unk10.w.unk10.u = 0xc00;

@@ -8,21 +8,21 @@ s32 func_8016C49C(Unkstruct_8011D030 *param_1_arg) {
     extern u8 D_8018EDD8[];
     extern u8 D_8018EE98;
 
-    u16 *param_1 = ((u16 *)param_1_arg);
-    int iVar5;
+    Unkstruct_8011D030 *param_1 = ((u16 *)param_1_arg);
+    Unkstruct_801202A0 *iVar5;
     int iVar6;
     u16 sv[4];
     s32 mat[8];
     short sVar1;
 
-    iVar5 = *(int *)(param_1 + 0x18);
-    iVar6 = *(int *)(param_1 + 0x1a);
-    param_1[0x14] = *(u16 *)(iVar5 + 0x36);
-    if ((*(u32 *)(param_1 + 0x16) & 0x8000) == 0) {
+    iVar5 = (Unkstruct_801202A0 *)param_1->unk30.val.s;
+    iVar6 = param_1->unk34.val;
+    param_1->unk24.w.unk28.u = iVar5->unk36.u;
+    if ((param_1->unk2C.val.u & 0x8000) == 0) {
         short iVar4 = 0;
         u16 *psVar3 = (u16 *)&guess_g_SmallObjectPool;
         do {
-            if (psVar3 != param_1 && *psVar3 == 0x30) {
+            if (psVar3 != (s32)param_1 && *psVar3 == 0x30) {
                 ((void(*)(void *))guess_FreeSmallObject)(psVar3);
             }
             iVar4 = iVar4 + 1;
@@ -35,48 +35,48 @@ s32 func_8016C49C(Unkstruct_8011D030 *param_1_arg) {
         D_8018EDD8[5] = 0;
         D_8018EDD8[4] = 0;
         ((void(*)(void *, s32))guess_BuildCircle12Points)(D_8018EDD8, 10);
-        sv[0] = *(u16 *)(iVar5 + 6) - *(u16 *)(iVar6 + 6);
+        sv[0] = iVar5->unk4.i.hi.u - *(u16 *)(iVar6 + 6);
         {
             int t = *(u16 *)(iVar6 + 0xa) + 0x28;
-            sv[1] = *(u16 *)(iVar5 + 0xa) - t;
+            sv[1] = iVar5->unk8.i.hi.u - t;
         }
-        sv[2] = *(u16 *)(iVar5 + 0xe) - *(u16 *)(iVar6 + 0xe);
+        sv[2] = iVar5->unkC.i.hi.u - *(u16 *)(iVar6 + 0xe);
         VectorNormalSS(sv, sv);
-        param_1[3] = *(u16 *)(iVar5 + 6) + ((s16)sv[0] >> 9);
-        param_1[5] = *(u16 *)(iVar5 + 0xa) + (((s16)sv[1] >> 9) - 0x28);
-        param_1[7] = *(u16 *)(iVar5 + 0xe) + ((s16)sv[2] >> 9);
+        param_1->unk4.i.hi.u = iVar5->unk4.i.hi.u + ((s16)sv[0] >> 9);
+        param_1->unk8.i.hi.u = iVar5->unk8.i.hi.u + (((s16)sv[1] >> 9) - 0x28);
+        param_1->unkC.i.hi.u = iVar5->unkC.i.hi.u + ((s16)sv[2] >> 9);
         ((void(*)(void *))func_800D23D0)(sv);
         sv[0] = 0;
-        ((void(*)(void *, void *))RotMatrixYXZ)(sv, param_1 + 0x1c);
+        ((void(*)(void *, void *))RotMatrixYXZ)(sv, (u16 *)param_1 + 0x1c);
         ((void(*)(void *, s32))guess_ZeroMemory)(&D_8018EE98, 0x620);
-        ((s32(*)(s32, void *, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(0x32, param_1, 0, 0, 0, 0, *(int *)(param_1 + 0x18));
+        ((s32(*)(s32, void *, s32, s32, s32, s32, s32))guess_SpawnSmallObject)(0x32, param_1, 0, 0, 0, 0, param_1->unk30.val.s);
         sVar1 = 5;
     } else {
-        int iVar5b = ((s32(*)())guess_AllocSpriteObject)();
+        Unkstruct_800B5BD8 *iVar5b = ((s32(*)())guess_AllocSpriteObject)();
         u32 uVar2;
         if (iVar5b == 0) {
             return;
         }
         guess_InitObjectKind6(iVar5b, D_8018EDD8);
-        *(u32 *)(iVar5b + 4) |= 0x50000000;
+        iVar5b->head.unk4.u |= 0x50000000;
         uVar2 = ((int(*)())rand)();
         sv[0] = (uVar2 & 0x7f) * 8 - 0x80;
         sv[1] = ((uVar2 & 0x7f00) >> 4) - 0x400;
         sv[2] = 0;
         ((void(*)(void *, void *))RotMatrixYXZ)(sv, mat);
-        ((void(*)(void *, void *))func_80048EAC)(param_1 + 0x1c, mat);
+        ((void(*)(void *, void *))func_80048EAC)((u16 *)param_1 + 0x1c, mat);
         sv[1] = 0;
         sv[0] = 0;
         sv[2] = 0xb;
         ((void(*)(void *, void *, void *))ApplyMatrixSV)(mat, sv, sv);
-        param_1[9] = sv[0];
-        param_1[0xb] = sv[1];
-        param_1[0xd] = sv[2];
-        *(int *)(param_1 + 0x10) = iVar5b;
-        *(int *)(param_1 + 0xe) = 8;
+        param_1->unk10.i.hi.u = sv[0];
+        param_1->unk14.i.hi.u = sv[1];
+        param_1->unk18.i.hi.u = sv[2];
+        *(int *)((u8 *)param_1 + 0x20) = (s32)iVar5b;
+        param_1->unk1C.s = 8;
         func_8016CF04((s32)param_1, 0);
-        *(int *)(param_1 + 0x16) = 0;
-        sVar1 = param_1[1] + 1;
+        param_1->unk2C.val.s = 0;
+        sVar1 = param_1->unk2.u + 1;
     }
-    do { param_1[1] = sVar1; } while (0);
+    do { param_1->unk2.u = sVar1; } while (0);
 }

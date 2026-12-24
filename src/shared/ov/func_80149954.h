@@ -9,13 +9,13 @@ extern u16 *func_80146750(u16 *param_1);
 extern u8 D_80126B5C;
 extern void *D_8012707C;
 extern s16 currentLocationId;
-s32 func_80149954(s32 s0) {
+s32 func_80149954(Unkstruct_80126B58 *s0) {
     s32 sp10[2];
     s16 buf[10];
-    if (*(s32 *)(s0 + 0x44) & 0x404) {
+    if (s0->unk44.s & 0x404) {
         return 0;
     }
-    if ((*(u16 *)(s0 + 0xAA) & 0x90) == 0) {
+    if ((s0->unkAA.u & 0x90) == 0) {
         if (currentLocationId == 0x308D) {
             guess_CopyVec3HighHalves((s32)&D_80126B5C, sp10);
             func_8012E5CC((s32)sp10, 0x4, 0x8E0);
@@ -24,7 +24,7 @@ s32 func_80149954(s32 s0) {
         guess_RequestSound(0x4, 0x8E0);
         return 0;
     }
-    if (*(u16 *)(s0 + 0xAC) & 0x90) {
+    if (s0->unkAC.u & 0x90) {
         if ((s32)D_8012707C == 0x8E0) {
             D_8012707C = 0;
         } else {
@@ -33,7 +33,7 @@ s32 func_80149954(s32 s0) {
     }
     func_800CCF28(s0);
     *(s16 *)((s32)buf + 0x0) = 0x12;
-    *(s32 *)((s32)buf + 0x8) = s0;
+    *(s32 *)((s32)buf + 0x8) = (s32)s0;
     *(s16 *)((s32)buf + 0x2) = 0;
     *(s16 *)((s32)buf + 0x4) = -0x1E;
     *(s16 *)((s32)buf + 0x6) = 0;

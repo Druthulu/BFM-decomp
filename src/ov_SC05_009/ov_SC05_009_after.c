@@ -13,7 +13,7 @@
 // @unstuck(P36): none — MATCH (else-if >= ladder + §5a cross-jump barrier in the first D_80180FFC block defeats the tail-merge of the two identical D_80180FFC loads; barrier emits zero bytes, load-bearing)
 
 extern s32 guess_GetStoryProgress(void);
-extern void func_800D185C(u8 *a0);
+extern void func_800D185C(Blob36 *a0);
 extern void func_80145B24(void);
 
 extern u8 D_80180FFC;
@@ -34,7 +34,7 @@ extern u8 D_80180F00;
 // @unstuck(P36): none — MATCH (62 ins). Sibling func_80145934 (byte-matched, same shape) is the template. Tail is default-then-conditional-override (matches asm .L80145AEC), and a §5a cross-jump barrier prevents the two identical D_8018108C loads (>=0x6A4 and >=0x384) from being tail-merged.
 
 extern s32 guess_GetStoryProgress(void);
-extern void func_800D185C(u8 *a0);
+extern void func_800D185C(Blob36 *a0);
 extern void func_80145B24(void);
 
 extern u8 D_8018108C;
@@ -998,7 +998,7 @@ extern s32 func_8014CD0C(Unkstruct_80126B58 *a0);
 
 
 
-extern s32 func_8014D0A4(s32 a0);
+extern s32 func_8014D0A4(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_8014D04C
 #define SHARED_SLOT D_801958E8
@@ -1018,7 +1018,7 @@ extern s32 func_8014D0A4(s32 a0);
 
 
 
-extern s32 func_8014D438(s32 a0);
+extern s32 func_8014D438(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_8014D3E0
 #define SHARED_SLOT D_801958E8
@@ -1036,7 +1036,7 @@ extern s32 func_8014D438(s32 a0);
 
 
 
-extern s32 func_8014D790(s32 a0);
+extern s32 func_8014D790(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_8014D738
 #define SHARED_SLOT D_801958E8
@@ -1147,12 +1147,12 @@ extern void func_8012AAAC(void *arg0);
 
 extern s16 currentLocationId;
 extern s32 ratan2(s32 a0, s32 a1);
-extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, Vec3s *a3);
+extern s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 extern s32 func_80012A60(s32 a0, s32 a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_8014DCE0(Unkstruct_801202A0 *arg0, s32 arg1, s32 arg2);
-extern s32 func_80133784(s32 a0, void *a1, s32 a2);
+extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 #include "../shared/ov/func_8014D820__9ab0f3b9.h"
 
 
@@ -1163,7 +1163,7 @@ extern s32 func_80133784(s32 a0, void *a1, s32 a2);
 
 
 
-extern s32 func_8014DF94(s32 arg0);
+extern s32 func_8014DF94(Unkstruct_80126B58 *arg0);
 
 #define SHARED_FN func_8014DF3C
 #define SHARED_SLOT D_801958E8
@@ -1179,7 +1179,7 @@ extern s32 func_8014DF94(s32 arg0);
 #include "../shared/ov/func_8014E284.h"
 
 
-extern s32 func_8014E48C(s32 a0);
+extern s32 func_8014E48C(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_8014E434
 #define SHARED_SLOT D_801958E8
@@ -1675,7 +1675,7 @@ extern void (*D_80180808[])(void);
 #include "../shared/ov/func_80152058__d9dd9150.h"
 
 
-extern void func_801520DC(s32 a0);
+extern void func_801520DC(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80152094.h"
 
 
@@ -1711,7 +1711,7 @@ extern void (*D_8018081C[])(void);
 #include "../shared/ov/func_80152370__b02ac90a.h"
 
 
-extern void func_801523F4(s32 a0);
+extern void func_801523F4(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_801523AC.h"
 
 
@@ -1762,7 +1762,7 @@ extern void (*D_80180850[])(void);
 #include "../shared/ov/func_8015282C__decf55bb.h"
 
 
-extern void func_801528B0(s32 a0);
+extern void func_801528B0(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80152868.h"
 
 
@@ -1813,7 +1813,7 @@ extern void (*D_80180880[])(void);
 #include "../shared/ov/func_80152D24__4159a8c0.h"
 
 
-extern void func_80152DA8(s32 a0);
+extern void func_80152DA8(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_80152D60.h"
 
 

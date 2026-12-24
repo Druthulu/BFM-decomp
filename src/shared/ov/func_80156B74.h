@@ -8,7 +8,7 @@ void func_80156B74(s32 param_1, u32 param_2, u8 *param_3) {
     extern void guess_GetPlayerFramePointsB(s32 a0, s32 a1);
     extern void func_8014856C(s32 a0, s32 a1);
     extern void func_800139C8(s32 a0, void *a1, void *a2);
-    extern void func_80156ECC(s32 a0, void *a1, void *a2, void *a3, void *a4);
+    extern void func_80156ECC(s32 a0, void *a1, SVECTOR *a2, void *a3, void *a4);
     u16 local_28[3];
     Unkstruct_8013B83C auStack_20;
     s32 v1 = *(s32 *)(param_1 + 0x20);

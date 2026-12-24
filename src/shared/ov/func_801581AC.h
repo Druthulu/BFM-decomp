@@ -8,10 +8,10 @@ extern s32 func_80161418(void *a0);
 extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
 extern int func_80155FF8(Unkstruct_80126B58 *arg, int a1);
-void func_801581AC(s32 a0) {
+void func_801581AC(Unkstruct_80126B58 *a0) {
     s32 reserved[4];
     (void)reserved;
-    *(s32 *)(a0 + 0x44) |= 2;
+    a0->unk44.s |= 2;
     guess_AddVertSpeed(a0, 0x10000);
     guess_ApplyVertSpeed(a0);
     guess_AddMoveVectorThenSetVelocity(a0, 0, 0, 0);
@@ -19,10 +19,10 @@ void func_801581AC(s32 a0) {
     if (((s32 (*)(void *))func_80161418)((void *)a0) != 0) {
         return;
     }
-    if (*(u16 *)(a0 + 0xB8) == 0x8000) {
+    if (a0->unkB8.u == 0x8000) {
         func_801599A4((void *)a0);
         func_80159B3C((void *)a0);
     } else {
-        func_80155FF8(a0, *(u8 *)(a0 + 0x1AA));
+        func_80155FF8(a0, a0->unk1AA);
     }
 }

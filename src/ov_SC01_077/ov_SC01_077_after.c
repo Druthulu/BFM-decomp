@@ -11,14 +11,14 @@
  * shared engine_core.h). Whole-binary harvest_verify byte-gate remains the sole arbiter (G3/P9). */
 extern void func_8016EC0C(s32 a0, s32 a1);                /* match-first, arity 2 */
 extern s32 func_8012B4B8(int param_1);                        /* match-first, arity 1 */
-extern void func_801670E4(s32 a0, s32 a1, s32 a2, s32 a3); /* derive-decl, arity 4 */
+extern void func_801670E4(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3); /* derive-decl, arity 4 */
 extern void func_80169A4C(void *a0, void *a1);                /* match-first, arity 2 */
 extern void func_8016A8FC(Unkstruct_8011D030 *a0);                        /* match-first, arity 1 */
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);                /* match-first, arity 2 */
 extern s32 func_8015E1B8(s32 a0);                        /* match-first, arity 1 */
-extern s32 func_8015EE08(s32 a0);                        /* match-first, arity 1 */
+extern s32 func_8015EE08(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
 extern s32 func_8015F7D4(s32 a0);                        /* match-first, arity 1 */
-extern s32 func_80160B34(s32 a0);                        /* match-first, arity 1 */
+extern s32 func_80160B34(Unkstruct_80126B58 *a0);                        /* match-first, arity 1 */
 extern void func_80165140(s32 a0);                        /* match-first, arity 1 */
 extern void func_80161CD0(s32 a0, s32 a1);                /* match-first, arity 2 */
 extern s32 func_80175268(s32 a0);                        /* match-first, arity 1 */
@@ -42,7 +42,7 @@ extern void func_801758FC(void);                          /* derive-decl, arity 
 // @unstuck(P36): none — MATCH (else-if >= ladder + §5a cross-jump barrier in the first D_80189054 block defeats the tail-merge of the two identical D_80189054 loads; barrier emits zero bytes, load-bearing)
 
 extern s32 guess_GetStoryProgress(void);
-extern void func_800D185C(u8 *a0);
+extern void func_800D185C(Blob36 *a0);
 extern void func_80145B24(void);
 
 extern u8 D_80189054;
@@ -94,7 +94,7 @@ void func_80145934(void) {
 // @unstuck(P36): none — MATCH (62 ins). Sibling func_80145934 (byte-matched, same shape) is the template. Tail is default-then-conditional-override (matches asm .L80145AEC), and a §5a cross-jump barrier prevents the two identical D_801890E4 loads (>=0x6A4 and >=0x384) from being tail-merged.
 
 extern s32 guess_GetStoryProgress(void);
-extern void func_800D185C(u8 *a0);
+extern void func_800D185C(Blob36 *a0);
 extern void func_80145B24(void);
 
 extern u8 D_801890E4;
@@ -153,7 +153,7 @@ void func_80145A2C(void) {
 /* $v0 at exit: result of func_800290BC or sltiu $v0, $v0, 0xA at ov_SC01_077:0x80145EC0; no caller reads $v0 (census unused); void blocked: src/shared/ov/func_80128420.h also declares it for ov_MAIN_012 (+6 binaries) */
 s32 func_80145CEC() {
     extern void guess_ZeroMemory(void *ptr, s32 len);
-    extern void func_8001C320(s32 a0, s32 a1);
+    extern void func_8001C320(Unkstruct_8001C9D0 *a0, s32 a1);
     extern void func_801552F4(Unkstruct_80126B58 *a0);
     extern void guess_ClearHideRequest221(Unkstruct_80126B58 *a0);
     extern void guess_ClearHideRequest220(Unkstruct_80126B58 *a0);
@@ -1627,7 +1627,7 @@ extern s32 func_8014CD0C(Unkstruct_80126B58 *a0);
 // @unstuck(P36): none — MATCH (22 ins; handwritten scratchpad-stack-switch via *(0x1F8003FC); modeled on byte-proven sibling func_8014CCB4; omit explicit jal-delay nop — maspsx auto-inserts it)
 #include "common.h"
 
-extern s32 func_8014D0A4(s32 a0);
+extern s32 func_8014D0A4(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_8014D04C
 #define SHARED_SLOT D_801D9618
@@ -1665,7 +1665,7 @@ extern s32 func_8014D0A4(s32 a0);
 // @unstuck(P36): none — MATCH (22 ins; handwritten scratchpad-stack-switch trampoline via *(0x1F8003FC); mechanical remap of byte-proven sibling func_8014D04C in this same overlay — same D_801D9618 stash, callee swapped to func_8014D438; omit explicit jal-delay nop, maspsx auto-inserts it)
 #include "common.h"
 
-extern s32 func_8014D438(s32 a0);
+extern s32 func_8014D438(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_8014D3E0
 #define SHARED_SLOT D_801D9618
@@ -1686,7 +1686,7 @@ extern s32 func_8014D438(s32 a0);
 // @unstuck(P36): none — MATCH (handwritten scratchpad-stack-switch sequencer manipulating $sp; modeled on byte-proven func_8014CCB4. KEY: maspsx auto-fills the jal delay slot with a nop, so DO NOT write an explicit nop after `jal func_8014D790` — put `lui $at,%hi(D_801D9618)` directly after the jal and maspsx's auto-nop becomes the delay slot, yielding jal/nop/lui exactly as target)
 #include "common.h"
 
-extern s32 func_8014D790(s32 a0);
+extern s32 func_8014D790(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_8014D738
 #define SHARED_SLOT D_801D9618
@@ -1798,12 +1798,12 @@ extern u8 D_8018876C[];
 extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
 extern s32 ratan2(s32 a0, s32 a1);
-extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, Vec3s *a3);
+extern s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 extern s32 func_80012A60(s32 a0, s32 a1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_8014DCE0(Unkstruct_801202A0 *arg0, s32 arg1, s32 arg2);
-extern s32 func_80133784(s32 a0, void *a1, s32 a2);
+extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 s32 func_8014D820(s32 a0, u16 *a1, u16 *a2x)
 {
   /* BLOCK-SCOPE types — see the header note. `Ent` at file scope collides with
@@ -1994,7 +1994,7 @@ a0v = a0;
 // @unstuck(P36): none — MATCH (fully-handwritten scratchpad-stack-switch sequencer; byte-proven sibling DEFINE precedent func_8014CCB4, same idiom, only the jal target differs)
 #include "common.h"
 
-extern s32 func_8014DF94(s32 arg0);
+extern s32 func_8014DF94(Unkstruct_80126B58 *arg0);
 
 #define SHARED_FN func_8014DF3C
 #define SHARED_SLOT D_801D9618
@@ -2058,7 +2058,7 @@ extern s32 func_8014DF94(s32 arg0);
 // @unstuck(P36): none — MATCH (hand-written scratchpad-stack-switch trampoline; inline-asm precedent func_8014CCB4, byte-proven)
 #include "common.h"
 
-extern s32 func_8014E48C(s32 a0);
+extern s32 func_8014E48C(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_8014E434
 #define SHARED_SLOT D_801D9618
@@ -3112,7 +3112,7 @@ extern void func_80149020(Unkstruct_80126B58 *a0);
 
 s32 func_8014ED28(Unkstruct_80126B58 *a0);
 void guess_ClearMoveVector(void *a0);
-s32 func_8014CC28(s32 a0);
+s32 func_8014CC28(Unkstruct_80126B58 *a0);
 s32 func_8014FA04(Unkstruct_80126B58 *a0);
 
 #include "../shared/ov/func_801535F4.h"

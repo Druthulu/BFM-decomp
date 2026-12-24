@@ -4,22 +4,22 @@
  * rank 3 src/md_SC07_004/md_SC07_004.c:10552 rejected by type_census --check */
 int SHARED_FN(short *pos, Blk16_956C *a1, int a2)
 {
-    u8 *v1;
+    Unkstruct_8011DB30 *v1;
 
-    v1 = func_801290DC(0x55, (u8 *)pos);
+    v1 = (Unkstruct_8011DB30 *)(func_801290DC(0x55, (u8 *)pos));
 
     if (v1 != 0) {
-        ((Unkstruct_8011DB30 *)v1)->unk1C.s = pos[3];
+        v1->unk1C.s = pos[3];
 
         if (a1 != 0) {
-            CAST_WIDTH(s32, v1, 0x10) = a1->a;
-            ((Unkstruct_8011DB30 *)v1)->unk14.val.s = a1->b;
-            CAST_WIDTH(s32, v1, 0x18) = a1->c;
-            CAST_WIDTH(s32, v1, 0x34) = a1->d;
+            CAST_WIDTH(s32, (u8 *)v1, 0x10) = a1->a;
+            v1->unk14.val.s = a1->b;
+            CAST_WIDTH(s32, (u8 *)v1, 0x18) = a1->c;
+            CAST_WIDTH(s32, (u8 *)v1, 0x34) = a1->d;
         }
 
         if (a2 != 0) {
-            u8 *ptr = CAST_SIGN(u8 *, v1, 0x20);
+            u8 *ptr = CAST_SIGN(u8 *, (u8 *)v1, 0x20);
             CAST_WIDTH(s32, ptr, 0x24) = a2;
         }
     }

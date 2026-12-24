@@ -10,7 +10,7 @@ void func_8017EDB8(void) {
     extern s16 guess_g_MainCameraRefOffsetTargetY; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetY
     extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
     extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-    extern void func_8017EF10(void *);
+    extern void func_8017EF10(Unkstruct_80126948 *);
     extern void guess_SetMainCameraHandler(s32, s32);
     extern void func_8012A094(s32);
 

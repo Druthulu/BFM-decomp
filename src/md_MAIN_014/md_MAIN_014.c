@@ -18,7 +18,7 @@ void func_800CAE34(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_800CAEB0(void *a0);
+extern void func_800CAEB0(Unkstruct_80126B58 *a0);
 #include "../shared/slot_800CAE08/func_800CAE78__3873a7ac.h"
 
 
@@ -27,20 +27,20 @@ extern void func_801655E4(void *a0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 
-void func_800CAEB0(void *a0) {
+void func_800CAEB0(Unkstruct_80126B58 *a0) {
     if (KR_AS(s32, func_80165910)(a0) == 0) {
         func_801655E4((s32)a0);
     }
     guess_SpawnSmallObject(0xA, a0, 0, 0, 0, 0, 0);
     guess_PlaySoundUnlessSkipped(0x475);
-    *(u8 *)((s32)a0 + 0x197) += 1;
+    a0->unk197 += 1;
 }
 
 
 #include "common.h"
 
 extern s32 D_80078EC8;
-extern s32 func_80165A20(s32 a0);
+extern s32 func_80165A20(Unkstruct_80126B58 *a0);
 
 #define SHARED_FN func_800CAF20
 #include "../shared/slot_800CAE08/cls_a794c5bff4fe.h"
@@ -143,7 +143,7 @@ void func_800CAF90(Unkstruct_8011D030 *a0) {
 
 
 
-void func_800CB164(void *a0) {
+void func_800CB164(Unkstruct_8011D030 *a0) {
     extern u8 D_80078EC1;
     extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern void func_800CAF90(Unkstruct_8011D030 *a0);
@@ -152,23 +152,23 @@ void func_800CB164(void *a0) {
     s32 obj;
     s32 cnt;
 
-    src = ((Unkstruct_8011D030 *)a0)->unk34.pl;
+    src = a0->unk34.pl;
     if (*(u8 *)&D_80078EC1 == 5) {
-        if ((((Unkstruct_8011D030 *)a0)->unk2C.val.u & 0x8000) == 0) {
-            cnt = ((Unkstruct_8011D030 *)a0)->unk1C.s;
-            ((Unkstruct_8011D030 *)a0)->unk1C.s = cnt + 1;
+        if ((a0->unk2C.val.u & 0x8000) == 0) {
+            cnt = a0->unk1C.s;
+            a0->unk1C.s = cnt + 1;
             if (cnt < 8) {
-                ((Unkstruct_8011D030 *)a0)->unk24.w.unk28.u += 0x120;
+                a0->unk24.w.unk28.u += 0x120;
             } else {
-                ((Unkstruct_8011D030 *)a0)->unk1C.s = 0;
-                ((Unkstruct_8011D030 *)a0)->unk2.u = 4;
+                a0->unk1C.s = 0;
+                a0->unk2.u = 4;
             }
             obj = src->unk20.val;
             *(Blk16_956C *)((s32)a0 + 0x38) = *(Blk16_956C *)(obj + 0x34);
             *(Blk16_956C *)((s32)a0 + 0x48) = *(Blk16_956C *)(obj + 0x44);
             func_800CAF90(a0);
         } else {
-            ((Unkstruct_8011D030 *)a0)->unk2.u += 1;
+            a0->unk2.u += 1;
         }
     } else {
         guess_FreeSmallObject(a0);
@@ -176,7 +176,7 @@ void func_800CB164(void *a0) {
 }
 
 
-void func_800CB254(void *a0) {
+void func_800CB254(Unkstruct_8011D030 *a0) {
     extern u8 D_80078EC1;
     extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern void func_800CAF90(Unkstruct_8011D030 *a0);
@@ -184,20 +184,20 @@ void func_800CB254(void *a0) {
     s32 n;
     s32 m;
     s32 v0;
-    a1 = ((Unkstruct_8011D030 *)a0)->unk34.pl;
+    a1 = a0->unk34.pl;
     if (D_80078EC1 == 5) {
-        if ((((Unkstruct_8011D030 *)a0)->unk1C.s)++ < 10) {
-            ((Unkstruct_8011D030 *)a0)->unk24.w.unk28.u += 0x120;
+        if ((a0->unk1C.s)++ < 10) {
+            a0->unk24.w.unk28.u += 0x120;
         } else {
-            n = ((Unkstruct_8011D030 *)a0)->unk2.u;
+            n = a0->unk2.u;
             n += 1;
-            ((Unkstruct_8011D030 *)a0)->unk10.i.hi.u = (s16)a1->unk10.i.hi >> 1;
+            a0->unk10.i.hi.u = (s16)a1->unk10.i.hi >> 1;
             m = a1->unk18.i.hi;
-            ((Unkstruct_8011D030 *)a0)->unk30.val.s = 0x20;
-            ((Unkstruct_8011D030 *)a0)->unk1C.s = -0xC0;
-            ((Unkstruct_8011D030 *)a0)->unk24.w.unk2A.u = 0x500;
-            ((Unkstruct_8011D030 *)a0)->unk2.u = n;
-            ((Unkstruct_8011D030 *)a0)->unk18.i.hi.u = (s16)m >> 1;
+            a0->unk30.val.s = 0x20;
+            a0->unk1C.s = -0xC0;
+            a0->unk24.w.unk2A.u = 0x500;
+            a0->unk2.u = n;
+            a0->unk18.i.hi.u = (s16)m >> 1;
         }
         v0 = a1->unk20.val;
         *(Blk16_956C *)((s32)a0 + 0x38) = *(Blk16_956C *)(v0 + 0x34);
@@ -211,7 +211,7 @@ void func_800CB254(void *a0) {
 
 #include "common.h"
 
-void func_800CB358(void *param_1) {
+void func_800CB358(Unkstruct_8011D030 *param_1) {
     extern u8 D_80078EC1;
     extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern void func_800CAF90(Unkstruct_8011D030 *a0);
@@ -220,45 +220,45 @@ void func_800CB358(void *param_1) {
 
     if (*(u8 *)&D_80078EC1 != 5) goto LAB_800CB454;
     if (CAST_SIGN(s16, (s32)param_1, 0x28) > CAST_SIGN(s16, (s32)param_1, 0x2a)) {
-        iVar2 = ((Unkstruct_8011D030 *)param_1)->unk1C.s;
+        iVar2 = param_1->unk1C.s;
         if (iVar2 < 1) goto LAB_800CB3ec;
-        ((Unkstruct_8011D030 *)param_1)->unk24.w.unk2A.u = (rand() & 0x180) + 0x400;
+        param_1->unk24.w.unk2A.u = (rand() & 0x180) + 0x400;
         iVar2 = -0xA0;
     } else {
-        iVar2 = ((Unkstruct_8011D030 *)param_1)->unk1C.s;
+        iVar2 = param_1->unk1C.s;
         if (-1 < iVar2) goto LAB_800CB3ec;
-        ((Unkstruct_8011D030 *)param_1)->unk24.w.unk2A.u = (rand() & 0x180) + 0x700;
+        param_1->unk24.w.unk2A.u = (rand() & 0x180) + 0x700;
         iVar2 = 0xA0;
     }
-    ((Unkstruct_8011D030 *)param_1)->unk1C.s = iVar2;
+    param_1->unk1C.s = iVar2;
 LAB_800CB3ec:
-    ((Unkstruct_8011D030 *)param_1)->unk24.w.unk28.u = ((Unkstruct_8011D030 *)param_1)->unk24.w.unk28.u + ((Unkstruct_8011D030 *)param_1)->unk1C.s;
-    ((Unkstruct_8011D030 *)param_1)->unk38.f.unk4C = ((Unkstruct_8011D030 *)param_1)->unk38.f.unk4C + CAST_SIGN(s16, (s32)param_1, 0x12);
-    ((Unkstruct_8011D030 *)param_1)->unk38.f.unk50 = ((Unkstruct_8011D030 *)param_1)->unk38.f.unk50 - 3;
-    ((Unkstruct_8011D030 *)param_1)->unk38.f.unk54 = ((Unkstruct_8011D030 *)param_1)->unk38.f.unk54 + CAST_SIGN(s16, (s32)param_1, 0x1a);
+    param_1->unk24.w.unk28.u = param_1->unk24.w.unk28.u + param_1->unk1C.s;
+    param_1->unk38.f.unk4C = param_1->unk38.f.unk4C + CAST_SIGN(s16, (s32)param_1, 0x12);
+    param_1->unk38.f.unk50 = param_1->unk38.f.unk50 - 3;
+    param_1->unk38.f.unk54 = param_1->unk38.f.unk54 + CAST_SIGN(s16, (s32)param_1, 0x1a);
     func_800CAF90(param_1);
 
-    cnt = ((Unkstruct_8011D030 *)param_1)->unk30.val.s;
-    ((Unkstruct_8011D030 *)param_1)->unk30.val.s = cnt - 1;
+    cnt = param_1->unk30.val.s;
+    param_1->unk30.val.s = cnt - 1;
     if (cnt != 0) return;
-    ((Unkstruct_8011D030 *)param_1)->unk2.u = ((Unkstruct_8011D030 *)param_1)->unk2.u + 1;
+    param_1->unk2.u = param_1->unk2.u + 1;
     return;
 LAB_800CB454:
     guess_FreeSmallObject(param_1);
 }
 
 
-void func_800CB470(void *a0) {
+void func_800CB470(Unkstruct_8011D030 *a0) {
     extern u8 D_80078EC1;
     extern void func_800CAF90(Unkstruct_8011D030 *a0);
     extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     u16 uVar1;
 
     if (D_80078EC1 == 5) {
-        uVar1 = ((Unkstruct_8011D030 *)a0)->unk24.w.unk28.u - 0x100;
-        ((Unkstruct_8011D030 *)a0)->unk24.w.unk28.u = uVar1;
+        uVar1 = a0->unk24.w.unk28.u - 0x100;
+        a0->unk24.w.unk28.u = uVar1;
         if ((s16)uVar1 > 0) {
-            ((Unkstruct_8011D030 *)a0)->unk38.f.unk50 -= 3;
+            a0->unk38.f.unk50 -= 3;
             func_800CAF90(a0);
         } else {
             guess_FreeSmallObject(a0);
@@ -275,20 +275,20 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern u8 D_80078EC1;
 
-void func_800CB4D8(void *a0) {
+void func_800CB4D8(Unkstruct_8011D030 *a0) {
     Unkstruct_80126B58 *s1;
     s32 src;
 
-    s1 = ((Unkstruct_8011D030 *)a0)->unk34.pl;
+    s1 = a0->unk34.pl;
     src = s1->unk20.val;
     *(Blk16_956C *)((s32)a0 + 0x38) = *(Blk16_956C *)(src + 0x34);
     *(Blk16_956C *)((s32)a0 + 0x48) = *(Blk16_956C *)(src + 0x44);
     func_800CAF90(a0);
 
     if (D_80078EC1 == 5) {
-        if (--((Unkstruct_8011D030 *)a0)->unk1C.s == -1) {
+        if (--a0->unk1C.s == -1) {
             guess_SpawnSmallObject(0xA, (void *)s1, 0, 0, 0, 0x8000, 0);
-            ((Unkstruct_8011D030 *)a0)->unk1C.s = 0x18;
+            a0->unk1C.s = 0x18;
         }
     } else {
         guess_FreeSmallObject(a0);

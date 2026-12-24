@@ -2,22 +2,22 @@
  * exemplar src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c:12603 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 2, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
     s32 i;
-    s32 q;
+    Unkstruct_8011DB30 *q;
     s32 r3;
     u32 buf[2];
     s32 v;
 
     if (a0->unkAA <= 0) {
         for (i = 0; i < 10; i++) {
-            q = func_80132EF4(a0, 0x22);
+            q = (Unkstruct_8011DB30 *)func_80132EF4(a0, 0x22);
             if (q != 0) {
                 func_8012B0B4(buf, rand() % 4096, rand() % 64);
                 v = buf[0];
-                ((Unkstruct_8011DB30 *)q)->unk4.i.hi.u += v;
-                ((Unkstruct_8011DB30 *)q)->unk8.i.hi.u -= 0x60;
-                ((Unkstruct_8011DB30 *)q)->unkC.i.hi.u += v >> 16;
+                q->unk4.i.hi.u += v;
+                q->unk8.i.hi.u -= 0x60;
+                q->unkC.i.hi.u += v >> 16;
                 r3 = rand();
-                ((Unkstruct_8011DB30 *)q)->unk34.i.lo.u = (r3 % 3) * 0x1000 + 0x3000;
+                q->unk34.i.lo.u = (r3 % 3) * 0x1000 + 0x3000;
             }
         }
         guess_RequestSound(0x521, 0);

@@ -3,7 +3,7 @@
 void SHARED_FN(arg0)
 s32 arg0;
 {
-    register s32 s0 __asm__("$16");  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B tus7) wall:sched1-hoist-sink
+    register Unkstruct_801202A0 *s0 __asm__("$16");  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B tus7) wall:sched1-hoist-sink
     s32 v0;
     s32 v1;
     register s32 a0 __asm__("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus7) wall:sched1-hoist-sink
@@ -13,25 +13,25 @@ s32 arg0;
     v1 = func_8012CBCC(s0);
     v0 = v1 & 0x6000;
     if (v0 != 0) {
-        *(s16 *)(s0 + 0x16) = -4;
+        s0->unk14.i.hi.s = -4;
     }
     v0 = v1 & 0x8000;
     if (v0 != 0) {
-        v0 = *(s32 *)(s0 + 0x4);
-        v1 = *(s32 *)(s0 + 0x10);
-        a0 = *(s32 *)(s0 + 0x14);
-        a1 = *(s32 *)(s0 + 0x18);
+        v0 = s0->unk4.val;
+        v1 = s0->unk10.val;
+        a0 = s0->unk14.val;
+        a1 = s0->unk18.val;
         v0 = v0 + v1;
-        *(s32 *)(s0 + 0x4) = v0;
-        v0 = *(s32 *)(s0 + 0x8);
-        v1 = *(s32 *)(s0 + 0xC);
+        s0->unk4.val = v0;
+        v0 = s0->unk8.val;
+        v1 = s0->unkC.val;
         v0 = v0 + a0;
         v1 = v1 + a1;
-        *(s32 *)(s0 + 0x8) = v0;
-        *(s32 *)(s0 + 0xC) = v1;
+        s0->unk8.val = v0;
+        s0->unkC.val = v1;
     }
-    v0 = *(s32 *)(s0 + 0x1C) - 1;
-    *(s32 *)(s0 + 0x1C) = v0;
+    v0 = s0->unk1C.s - 1;
+    s0->unk1C.s = v0;
     if (v0 == 0) {
         guess_FreeActor((void *)s0);
     }

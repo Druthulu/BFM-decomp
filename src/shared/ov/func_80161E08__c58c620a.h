@@ -2,9 +2,9 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80161E08(s32 param_1) {
     extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
-    extern void func_8001CE28(void *a0, void *a1);
+    extern void func_8001CE28(Unkstruct_800B5BD8 *a0, void *a1);
     extern void func_800242D0(s32 a0, void *a1, s32 a2);
-    extern void func_8001CE68(void *a0, void *a1);
+    extern void func_8001CE68(Unkstruct_800B5BD8 *a0, void *a1);
     extern int guess_GetTimeUntilGameVar08(void);
     extern void func_801622C4(void);
     extern u16 guess_g_ScreenWidth; // Names ledger: config/names.tsv guess_g_ScreenWidth

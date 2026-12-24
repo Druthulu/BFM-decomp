@@ -149,26 +149,26 @@ extern Unkstruct_8001C9D0 *func_8014659C(void);
 
 void func_800CB21C(s32 a0) {
     typedef void (*Fn)(s32);
-    s32 iVar1;
-    s32 iVar2;
+    Unkstruct_80126B58 *iVar1;
+    Unkstruct_8001C9D0 *iVar2;
 
-    extern void func_8001C2C4(s32 a0);
+    extern void func_8001C2C4(Unkstruct_8001C9D0 *a0);
     extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
     extern void func_80146DE8(void *a0, s32 a1, s32 a2, s32 a3);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
     extern void guess_NextStep(void *a0);
     extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 
-    iVar1 = *(s32 *)(a0 + 0x4C);
+    iVar1 = (Unkstruct_80126B58 *)(*(s32 *)(a0 + 0x4C));
     iVar2 = ((s32 (*)(void))func_8014659C)();
-    ((Unkstruct_80126B58 *)a0)->unk20.val = iVar2;
+    ((Unkstruct_80126B58 *)a0)->unk20.m = iVar2;
     if (iVar2 != 0) {
         func_8001C2C4(iVar2);
-        *(u32 *)(iVar2 + 4) |= 0x80000000;
+        iVar2->head.unk4.u |= 0x80000000;
         guess_TransformPosByObjMatrix(iVar1, a0 + 4);
-        *(u16 *)(iVar2 + 0x10) = ((Unkstruct_80126B58 *)iVar1)->unk100;
-        *(u16 *)(iVar2 + 0x14) = ((Unkstruct_80126B58 *)iVar1)->unk104;
-        *(u16 *)(iVar2 + 0x12) = ((Unkstruct_80126B58 *)iVar1)->unk20.m->head.unk10.w.unk12.u;
+        iVar2->head.unk10.w.unk10.u = iVar1->unk100;
+        iVar2->head.unk10.w.unk14.u = iVar1->unk104;
+        iVar2->head.unk10.w.unk12.u = iVar1->unk20.m->head.unk10.w.unk12.u;
         func_80146DE8((s32 *)a0, 0, 0, (s32)0xFFC00000);
         guess_SetWaitTimer_2((s32 *)a0, 0x10);
         guess_NextStep((void *)a0);
@@ -333,13 +333,13 @@ Lend:;
 }
 
 
-void func_800CB6A4(void *arg0) {
+void func_800CB6A4(Unkstruct_8011D030 *arg0) {
     extern s32 func_800CB6FC(Unkstruct_8011D030 *param_1);
     extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
-    (*(s32 *)((char *)arg0 + 0x1C))++;
-    if ((*(s32 *)((char *)arg0 + 0x1C)) < 2) {
-        *(u32 *)((char *)arg0 + 0x30) >>= 1;
+    (arg0->unk1C.s)++;
+    if ((arg0->unk1C.s) < 2) {
+        arg0->unk30.val.u >>= 1;
         func_800CB6FC((s32)arg0);
     } else {
         KR_AS(s32, guess_FreeSmallObject)();
@@ -352,41 +352,41 @@ extern void guess_AddPolyG4(void *a0, void *a1);
 
 /* $v0 at exit: slti $v0, $v0, 0x4 at md_MAIN_015:0x800CB808; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x114, md_MAIN_015 objdump */
 s32 func_800CB6FC(Unkstruct_8011D030 *param_1) {
-    unsigned char buf[0x34];
+    Src_80016C28 buf;
     signed char *p;
     short i;
     u8 t;
 
     p = D_800CBB44;
     i = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[1].vz = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[1].vy = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[1].vx = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[3].vy = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[2].vy = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[0].vy = 0;
+    buf.unk0.v0.v[1].vz = 0;
+    buf.unk0.v0.v[1].vy = 0;
+    buf.unk0.v0.v[1].vx = 0;
+    buf.unk0.v0.v[3].vy = 0;
+    buf.unk0.v0.v[2].vy = 0;
+    buf.unk0.v0.v[0].vy = 0;
     t = param_1->unk30.b;
-    buf[0x22] = 0;
-    buf[0x21] = 0;
-    buf[0x20] = 0;
-    buf[0x2a] = 0;
-    buf[0x29] = 0;
-    buf[0x28] = 0;
-    buf[0x2e] = 0;
-    buf[0x2d] = 0;
-    buf[0x2c] = 0;
-    ((Src_80016C28 *)buf)->flags.s = 0x50000000;
-    buf[0x25] = t;
-    buf[0x26] = t;
-    buf[0x24] = t;
+    ((unsigned char *)&buf)[0x22] = 0;
+    ((unsigned char *)&buf)[0x21] = 0;
+    ((unsigned char *)&buf)[0x20] = 0;
+    ((unsigned char *)&buf)[0x2a] = 0;
+    ((unsigned char *)&buf)[0x29] = 0;
+    ((unsigned char *)&buf)[0x28] = 0;
+    ((unsigned char *)&buf)[0x2e] = 0;
+    ((unsigned char *)&buf)[0x2d] = 0;
+    ((unsigned char *)&buf)[0x2c] = 0;
+    buf.flags.s = 0x50000000;
+    ((unsigned char *)&buf)[0x25] = t;
+    ((unsigned char *)&buf)[0x26] = t;
+    ((unsigned char *)&buf)[0x24] = t;
     do {
-        ((Src_80016C28 *)buf)->unk0.v0.v[0].vx = *p++;
-        ((Src_80016C28 *)buf)->unk0.v0.v[0].vz = *p++;
-        ((Src_80016C28 *)buf)->unk0.v0.v[2].vx = *p++;
-        ((Src_80016C28 *)buf)->unk0.v0.v[2].vz = *p++;
-        ((Src_80016C28 *)buf)->unk0.v0.v[3].vx = *p++;
-        ((Src_80016C28 *)buf)->unk0.v0.v[3].vz = *p--;
-        guess_AddPolyG4(buf, (void *)((s32)param_1 + 0x38));
+        buf.unk0.v0.v[0].vx = *p++;
+        buf.unk0.v0.v[0].vz = *p++;
+        buf.unk0.v0.v[2].vx = *p++;
+        buf.unk0.v0.v[2].vz = *p++;
+        buf.unk0.v0.v[3].vx = *p++;
+        buf.unk0.v0.v[3].vz = *p--;
+        guess_AddPolyG4(((unsigned char *)&buf), (void *)((s32)param_1 + 0x38));
         i++;
     } while (i < 4);
 }
@@ -413,32 +413,32 @@ extern void func_800D23D0(s16 *a0);
 extern void func_80017E68(void *a0, void *a1);
 extern void RotMatrixYXZ(void *a0, void *a1);
 
-void func_800CB88C(s32 param_1) {
+void func_800CB88C(Unkstruct_8011D030 *param_1) {
     s16 sp[8];
-    sp[0] = *(u16 *)(param_1 + 0x6);
-    sp[1] = *(u16 *)(param_1 + 0xA);
-    sp[2] = *(u16 *)(param_1 + 0xE);
+    sp[0] = param_1->unk4.i.hi.u;
+    sp[1] = param_1->unk8.i.hi.u;
+    sp[2] = param_1->unkC.i.hi.u;
     func_800D20C0(&sp[0], &sp[4], 7);
     func_800D23D0(&sp[4]);
-    func_80017E68(&sp[0], (void *)(param_1 + 0x38));
-    RotMatrixYXZ(&sp[4], (void *)(param_1 + 0x38));
-    *(s32 *)(param_1 + 0x30) = 0xC0;
+    func_80017E68(&sp[0], (void *)((u8 *)param_1 + 0x38));
+    RotMatrixYXZ(&sp[4], (void *)((u8 *)param_1 + 0x38));
+    param_1->unk30.val.s = 0xC0;
     func_800CB988(param_1);
-    *(u16 *)(param_1 + 0x2) += 1;
+    param_1->unk2.u += 1;
 }
 
 
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern s32 func_800CB988(Unkstruct_8011D030 *param_1);
 
-void func_800CB930(void *arg0) {
+void func_800CB930(Unkstruct_8011D030 *arg0) {
     s32 v;
 
-    v = *(s32 *)((s32)arg0 + 0x1C);
+    v = arg0->unk1C.s;
     v++;
-    *(s32 *)((s32)arg0 + 0x1C) = v;
+    arg0->unk1C.s = v;
     if (v < 2) {
-        *(u32 *)((s32)arg0 + 0x30) >>= 1;
+        arg0->unk30.val.u >>= 1;
         func_800CB988((s32)arg0);
     } else {
         KR_AS(s32, guess_FreeSmallObject)();
@@ -451,41 +451,41 @@ extern void guess_AddPolyG4(void *a0, void *a1);
 
 /* $v0 at exit: slti $v0, $v0, 0x4 at md_MAIN_015:0x800CBA98; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x118, md_MAIN_015 objdump */
 s32 func_800CB988(Unkstruct_8011D030 *param_1) {
-    unsigned char buf[0x34];
+    Src_80016C28 buf;
     signed char *p;
     short i;
     u8 t;
 
     p = D_800CBB44;
     i = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[1].vz = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[1].vy = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[1].vx = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[3].vz = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[2].vz = 0;
-    ((Src_80016C28 *)buf)->unk0.v0.v[0].vz = 0;
+    buf.unk0.v0.v[1].vz = 0;
+    buf.unk0.v0.v[1].vy = 0;
+    buf.unk0.v0.v[1].vx = 0;
+    buf.unk0.v0.v[3].vz = 0;
+    buf.unk0.v0.v[2].vz = 0;
+    buf.unk0.v0.v[0].vz = 0;
     t = param_1->unk30.b;
-    buf[0x22] = 0;
-    buf[0x21] = 0;
-    buf[0x20] = 0;
-    buf[0x2a] = 0;
-    buf[0x29] = 0;
-    buf[0x28] = 0;
-    buf[0x2e] = 0;
-    buf[0x2d] = 0;
-    buf[0x2c] = 0;
-    ((Src_80016C28 *)buf)->flags.s = 0x50000000;
-    buf[0x25] = t;
-    buf[0x24] = t;
-    buf[0x26] = t >> 1;
+    ((unsigned char *)&buf)[0x22] = 0;
+    ((unsigned char *)&buf)[0x21] = 0;
+    ((unsigned char *)&buf)[0x20] = 0;
+    ((unsigned char *)&buf)[0x2a] = 0;
+    ((unsigned char *)&buf)[0x29] = 0;
+    ((unsigned char *)&buf)[0x28] = 0;
+    ((unsigned char *)&buf)[0x2e] = 0;
+    ((unsigned char *)&buf)[0x2d] = 0;
+    ((unsigned char *)&buf)[0x2c] = 0;
+    buf.flags.s = 0x50000000;
+    ((unsigned char *)&buf)[0x25] = t;
+    ((unsigned char *)&buf)[0x24] = t;
+    ((unsigned char *)&buf)[0x26] = t >> 1;
     do {
-        ((Src_80016C28 *)buf)->unk0.v0.v[0].vx = *p++;
-        ((Src_80016C28 *)buf)->unk0.v0.v[0].vy = *p++;
-        ((Src_80016C28 *)buf)->unk0.v0.v[2].vx = *p++;
-        ((Src_80016C28 *)buf)->unk0.v0.v[2].vy = *p++;
-        ((Src_80016C28 *)buf)->unk0.v0.v[3].vx = *p++;
-        ((Src_80016C28 *)buf)->unk0.v0.v[3].vy = *p--;
-        guess_AddPolyG4(buf, (void *)((s32)param_1 + 0x38));
+        buf.unk0.v0.v[0].vx = *p++;
+        buf.unk0.v0.v[0].vy = *p++;
+        buf.unk0.v0.v[2].vx = *p++;
+        buf.unk0.v0.v[2].vy = *p++;
+        buf.unk0.v0.v[3].vx = *p++;
+        buf.unk0.v0.v[3].vy = *p--;
+        guess_AddPolyG4(((unsigned char *)&buf), (void *)((s32)param_1 + 0x38));
         i++;
     } while (i < 4);
 }

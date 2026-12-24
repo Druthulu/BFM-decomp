@@ -6,7 +6,7 @@ extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHit
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
-extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, Vec3s *a3);
+extern s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3)
 {
     u8 buf[24];
@@ -32,8 +32,8 @@ s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3)
     for (p = (Unkstruct_801202A0 *)guess_g_ObjectTable; p < (Unkstruct_801202A0 *)(guess_g_ObjectTable + 0x6480); p++) {
         if (p->unk0 == 0) continue;
         if (p->unk58.s == 0) continue;
-        if ((u8 *)p == *(u8 **)((u8 *)a0 + 0x178)) continue;
-        if ((u8 *)p == *(u8 **)((u8 *)a0 + 0x174)) continue;
+        if ((u8 *)p == ((u8 *)a0->unk178)) continue;
+        if ((u8 *)p == ((u8 *)a0->unk174)) continue;
         if ((p->unk5C.w.w5C & 0x1800) == 0) continue;
         guess_g_BoxHitFlags = 0;
         if (func_80135A4C(p->unk20.val, p->unk58.s, (s32 *)a1, (s32)a2) != 0) {

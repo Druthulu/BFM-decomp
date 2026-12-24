@@ -184,7 +184,7 @@ extern s32  func_80059CF4(s32);
 extern void func_8001AF34(void);
 
 void func_800CF104(void) {
-    u8 *p = ((u8 *)guess_g_RenderWork);
+    Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
     D_80114E98 = 0;
     D_80114E9C = 0;
     func_8001B85C();
@@ -200,8 +200,8 @@ loop:
         return;
     }
     func_800596F4(0);
-    VSync(((Unkstruct_8012956C *)p)->unkA3E8);
-    func_80059CF4(D_800A651C[((Unkstruct_8012956C *)p)->unkA3D2 * 5] + 4);
+    VSync(p->unkA3E8);
+    func_80059CF4(D_800A651C[p->unkA3D2 * 5] + 4);
     func_8001AF34();
     goto loop;
 }
@@ -241,7 +241,7 @@ extern void func_800596F4(s32 arg0);
 extern s32 func_80059CF4(s32 arg0);
 
 void func_800CF238(void) {
-    u8 *p = ((u8 *)guess_g_RenderWork);
+    Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
     D_80114E98 = 0;
     func_8001B85C();
 L25C:
@@ -253,8 +253,8 @@ L25C:
     }
 L2AC:
     func_80128158();
-    if (((Unkstruct_8012956C *)p)->unkA3C2 == 0) {
-        VSync(((Unkstruct_8012956C *)p)->unkA3E8);
+    if (p->unkA3C2 == 0) {
+        VSync(p->unkA3E8);
         func_8001AF34();
         goto L2AC;
     }
@@ -262,8 +262,8 @@ L2AC:
     goto L35C;
 L300:
     func_800596F4(0);
-    VSync(((Unkstruct_8012956C *)p)->unkA3E8);
-    func_80059CF4(*(s32 *)((char *)D_800A651C + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) + 4);
+    VSync(p->unkA3E8);
+    func_80059CF4(*(s32 *)((char *)D_800A651C + ((p->unkA3D2 * 5) << 2)) + 4);
     func_8001AF34();
     goto L25C;
 L35C:
@@ -320,7 +320,7 @@ extern void func_80011B7C(s32 arg0);
 extern s32 VSync(s32 arg0);
 
 void func_800CF3B8(void) {
-    u8 *p = ((u8 *)guess_g_RenderWork);
+    Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
     D_80114E98 = 0;
     D_80114E9C = 0;
     func_8001B85C();
@@ -328,7 +328,7 @@ L3E4:
     if (D_80114E98 != 0) goto L458;
     (*(void (**)(void))((char *)D_800D3488 + (D_800B99F6 << 2)))();
     if (D_80114E98 != 0) goto L458;
-    VSync(((Unkstruct_8012956C *)p)->unkA3E8);
+    VSync(p->unkA3E8);
     func_8001AF34();
     goto L3E4;
 L458:
@@ -952,7 +952,7 @@ s32 func_800CFE60(void) {
     extern void func_800D00E4(s32 arg0);
     extern s32 CdReadRequest(void *, void *, s32, s32);
 
-    u8 *base;
+    Unkstruct_8012956C *base;
     register s32 mode __asm__("$19");  // !FAKE: pin $19 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-priority
     s32 file;
     s32 val;
@@ -977,22 +977,22 @@ s32 func_800CFE60(void) {
 
     cnt = guess_GetStoryProgress();
 
-    if (((Unkstruct_8012956C *)base)->unkA3D8 == 0x300B && ((Unkstruct_8012956C *)base)->unkA3DE != 0) {
+    if (base->unkA3D8 == 0x300B && base->unkA3DE != 0) {
         val = 8;
         file = 0x8A;
     }
-    if (((Unkstruct_8012956C *)base)->unkA3D8 == 0x3001 && cnt < 5) {
+    if (base->unkA3D8 == 0x3001 && cnt < 5) {
         file = 0x37;
     }
-    if (((Unkstruct_8012956C *)base)->unkA3D8 == 0x304E && (guess_TestGameFlag(0x17) & 0xFF) != 0) {
+    if (base->unkA3D8 == 0x304E && (guess_TestGameFlag(0x17) & 0xFF) != 0) {
         file = 0x129;
         val = 0x2F;
     }
-    if (((Unkstruct_8012956C *)base)->unkA3D8 == 0x1077 && cnt >= 0x2A8) {
+    if (base->unkA3D8 == 0x1077 && cnt >= 0x2A8) {
         file = 0x151;
         val = 0x34;
     }
-    if (((Unkstruct_8012956C *)base)->unkA3D8 == 0x3021 && (guess_TestGameFlag(0xB9) & 0xFF) != 0) {
+    if (base->unkA3D8 == 0x3021 && (guess_TestGameFlag(0xB9) & 0xFF) != 0) {
         file = 0xC1;
         val = 0x41;
     }
@@ -1014,7 +1014,7 @@ s32 func_800CFE60(void) {
     }
 
     if (mode == 0 && (res & 1)) {
-        func_800D00E4((((u32)D_800D34AC[((Unkstruct_8012956C *)base)->unkA3D8 & 0xFFFF0FFF]) >> 12) & 0xF);
+        func_800D00E4((((u32)D_800D34AC[base->unkA3D8 & 0xFFFF0FFF]) >> 12) & 0xF);
     }
     return res;
 }

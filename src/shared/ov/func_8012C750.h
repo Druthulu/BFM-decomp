@@ -2,13 +2,13 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern Unkstruct_801202A0 aD80120194[] __asm__("D_80120194"); /* the slot before guess_g_ObjectTable (0x801202A0 - 0x10C) */
 extern Unkstruct_801202A0 aGObjectTable[] __asm__("guess_g_ObjectTable"); // Names ledger: config/names.tsv guess_g_ObjectTable
-extern s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
-s32 func_8012C750(s32 a0)
+extern s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2);
+s32 func_8012C750(struct S8012C658 *a0)
 {
     Unkstruct_801202A0 *p;
     Unkstruct_801202A0 *it;
     s32 v0;
-    if (*(u16 *)(a0 + 0xA) & 0x800) {
+    if (a0->unkA.u & 0x800) {
         Unkstruct_801202A0 *base = aD80120194;
         p = base + 0x60;
         if (p != base) {
@@ -42,7 +42,7 @@ found:
     if (p == 0) {
         v0 = 0;
     } else {
-        *(u16 *)(a0 + 0xA) = *(u16 *)(a0 + 0xA) | 0x8000;
+        a0->unkA.u = a0->unkA.u | 0x8000;
         v0 = func_8012C890(a0, (s32)p, 0);
     }
     return v0;

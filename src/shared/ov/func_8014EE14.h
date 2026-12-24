@@ -6,7 +6,7 @@ extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHit
 extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, Vec3s *a3);
+extern s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
 {
     s32 param_1;   /* $s0 */
@@ -15,7 +15,7 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
     s32 sVar6;     /* $s4 */
     s32 sVar7;     /* $s5 */
     s32 uVar8;     /* $s6 */
-    u16 *psVar4;
+    Unkstruct_801202A0 *psVar4;
     s32 *piVar5;
     s32 iVar2;
     param_3 = arg2;
@@ -33,14 +33,14 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
     }
     if ((arg0->unk44.u & 0x100000) != 0) {
         psVar4 = (u16 *)guess_g_ObjectTable;
-        while (psVar4 < (u16 *)(guess_g_ObjectTable + 0x6480)) {
+        while ((s32)psVar4 < (u16 *)(guess_g_ObjectTable + 0x6480)) {
             piVar5 = (s32 *)((u8 *)psVar4 + 0x58);
-            if (*psVar4 != 0 && *piVar5 != 0 &&
-                psVar4 != *(u16 **)((u8 *)arg0 + 0x178) &&
-                psVar4 != *(u16 **)((u8 *)arg0 + 0x174) &&
+            if (psVar4->unk0 != 0 && *piVar5 != 0 &&
+                (s32)psVar4 != ((u16 *)arg0->unk178) &&
+                (s32)psVar4 != ((u16 *)arg0->unk174) &&
                 (piVar5[1] & 0x1800) != 0) {
                 guess_g_BoxHitFlags = 0;
-                iVar2 = ((s32 (*)(s32, s32, s32, s16 *))func_80135A4C)(piVar5[-0xe], ((Unkstruct_801202A0 *)psVar4)->unk58.s, arg1, param_3);
+                iVar2 = ((s32 (*)(s32, s32, s32, s16 *))func_80135A4C)(piVar5[-0xe], psVar4->unk58.s, arg1, param_3);
                 if (iVar2 != 0) {
                     if ((guess_g_BoxHitFlags & 1) != 0) {
                         if (-1 < (s32)*(s16 *)guess_g_BoxHitCenterX - (s32)*param_3)
@@ -60,18 +60,18 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
                     }
                 }
             }
-            psVar4 += 0x86;
+            psVar4 += 1;
         }
     } else {
         psVar4 = (u16 *)guess_g_ObjectTable;
-        while (psVar4 < (u16 *)(guess_g_ObjectTable + 0x6480)) {
+        while ((s32)psVar4 < (u16 *)(guess_g_ObjectTable + 0x6480)) {
             piVar5 = (s32 *)((u8 *)psVar4 + 0x58);
-            if (*psVar4 != 0 && *piVar5 != 0 &&
-                psVar4 != *(u16 **)((u8 *)arg0 + 0x178) &&
-                psVar4 != *(u16 **)((u8 *)arg0 + 0x174) &&
+            if (psVar4->unk0 != 0 && *piVar5 != 0 &&
+                (s32)psVar4 != ((u16 *)arg0->unk178) &&
+                (s32)psVar4 != ((u16 *)arg0->unk174) &&
                 (piVar5[1] & 0x1800) != 0) {
                 guess_g_BoxHitFlags = 0;
-                iVar2 = ((s32 (*)(s32, s32, s32, s16 *))func_80135A4C)(piVar5[-0xe], ((Unkstruct_801202A0 *)psVar4)->unk58.s, arg1, param_3);
+                iVar2 = ((s32 (*)(s32, s32, s32, s16 *))func_80135A4C)(piVar5[-0xe], psVar4->unk58.s, arg1, param_3);
                 if (iVar2 != 0) {
                     if ((guess_g_BoxHitFlags & 1) != 0) {
                         if (-1 < (s32)*(s16 *)guess_g_BoxHitCenterX - (s32)*param_3)
@@ -104,7 +104,7 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
                     }
                 }
             }
-            psVar4 += 0x86;
+            psVar4 += 1;
         }
     }
     return uVar8;

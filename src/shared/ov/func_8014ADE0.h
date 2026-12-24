@@ -9,7 +9,7 @@ extern void func_8014BC80(s32 a0, s32 a1);
 extern void func_8014BD60(void *a0, s32 a1);
 extern void func_8014B084(void);
 extern s32 guess_TestGameFlag(s32 a0);
-void func_8014ADE0(s32 a0)
+void func_8014ADE0(Unkstruct_80126B58 *a0)
 {
     /* BLOCK-scope extern: the s32 view of the accumulator. The only file-scope decl of
      * this symbol in the TU is `extern s16 D_80078E90;` from DEFINE_func_8014B034(),
@@ -26,7 +26,7 @@ void func_8014ADE0(s32 a0)
     if (func_8016F1C4() != 0) {
         return;
     }
-    if ((*(u16 *)a0 == 0x1A) || (*(u16 *)a0 == 0x1E) || (*(s32 *)(a0 + 0x44) & 0x10)) {
+    if ((a0->unk0 == 0x1A) || (a0->unk0 == 0x1E) || (a0->unk44.s & 0x10)) {
         return;
     }
     temp_s2 = D_80078E90;

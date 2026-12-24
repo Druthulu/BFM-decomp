@@ -1,19 +1,19 @@
 /* func_8014E048 — shared body (overlay slot 0x80128158, h_exact eab8167e). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, Vec3s *a3);
-extern s32 func_80133784(s32 a0, void *a1, s32 a2);
+extern s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
+extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 extern s32 func_80012A60(s32 a0, s32 a1);
 extern s32 ratan2(s32 a0, s32 a1);
 extern SVECTOR guess_g_BoxHitNormalX;   /* canonical TU type (engine_core) — read via *(u16*) cast */ // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
-s32 func_8014E048(s32 param_1, u16 * param_2, u16 * param_3)
+s32 func_8014E048(Unkstruct_80126B58 *param_1, u16 * param_2, u16 * param_3)
 {
     s32 dx;
     s32 dz;
     s32 w0;
     s32 w1;
     s32 t2;
-    s32 p1;
+    Unkstruct_80126B58 *p1;
     register s32 h __asm__("$4");   /* a0 — the b[0]-store copy temp (RC-4b) */  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
     register u16 *p3 __asm__("$7");   /* a3 — force the addu a3,a2 copy to materialize (RC-3) */  // !FAKE: pin $7 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
     u16 *psVar11;
@@ -26,7 +26,7 @@ s32 func_8014E048(s32 param_1, u16 * param_2, u16 * param_3)
     w0 = p3[0];
     w1 = param_2[0];
     dx = w0 - w1;
-    p1 = param_1;
+    p1 = (s32)param_1;
     __asm__ __volatile__("" : : "r"(p1), "r"(param_2));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B headers1) wall:no-c-spelling
     w0 = p3[2];
     w1 = param_2[2];
@@ -39,14 +39,14 @@ s32 func_8014E048(s32 param_1, u16 * param_2, u16 * param_3)
         b[2] = t2;
         b[0] = -(short)dx;
         b[2] = -t2;
-        psVar11 = *(u16 **)(p1 + 0x170);
+        psVar11 = ((u16 *)p1->unk170);
         if (*psVar11 != 0) {
             if ((psVar11[0x2e] & 0x1000U) != 0) {
                 sVar8 = (s16)dz;
                 if (*(s32 *)(psVar11 + 0x2c) != 0) {
                     if (((s32 (*)(s32, s32, u16 *))func_80135A4C)(*(s32 *)(psVar11 + 0x10), *(s32 *)(psVar11 + 0x2c), param_2) != 0) {
-                        s32 ndz = psVar11[3] - *(u16 *)(p1 + 6);
-                        s32 ndx = psVar11[7] - *(u16 *)(p1 + 0xe);
+                        s32 ndz = psVar11[3] - p1->unk4.i.hi.u;
+                        s32 ndx = psVar11[7] - p1->unkC.i.hi.u;
                         sVar7 = (s16)ratan2((s32)sVar8, (s32)(s16)dx);
                         sVar8 = (s16)ratan2((s32)(s16)ndx, (s32)(s16)ndz);
                         if ((s16)func_80012A60(sVar7, sVar8) < 0x400) {
@@ -62,9 +62,9 @@ s32 func_8014E048(s32 param_1, u16 * param_2, u16 * param_3)
                                 psVar11[5] = b[1];
                                 psVar11[7] = b[2];
                             } else {
-                                *(u16 *)(p1 + 6) = *param_2;
-                                *(u16 *)(p1 + 10) = param_2[1] + 0x10;
-                                *(u16 *)(p1 + 0xe) = param_2[2];
+                                p1->unk4.i.hi.u = *param_2;
+                                p1->unk8.i.hi.u = param_2[1] + 0x10;
+                                p1->unkC.i.hi.u = param_2[2];
                             }
                             return 1;
                         }
@@ -73,6 +73,6 @@ s32 func_8014E048(s32 param_1, u16 * param_2, u16 * param_3)
             }
         }
     }
-    *(s32 *)(p1 + 0x170) = 0;
+    *(s32 *)((u8 *)p1 + 0x170) = 0;
     return 0;
 }

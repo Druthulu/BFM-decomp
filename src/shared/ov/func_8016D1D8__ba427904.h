@@ -5,7 +5,7 @@ void func_8016D1D8(Unkstruct_8011D030 *param_1) {
     extern u8 D_8018EE18[];
     extern u8 D_8018EE58[];
     int iVar5;
-    int iVar2;
+    Unkstruct_800B5BD8 *iVar2;
     u16 uVar1;
     unsigned int uVar3;
     short sVar4;
@@ -22,17 +22,17 @@ void func_8016D1D8(Unkstruct_8011D030 *param_1) {
         D_8018EE18[4] = 0;
         iVar5 = ((int (*)(void))guess_AllocSpriteObject)();
         if (iVar5 != 0) {
-            int pp;
+            Unkstruct_801202A0 *pp;
             *(int *)((u8 *)param_1 + 0x20) = iVar5;
             ((void (*)(void *, int))guess_BuildCircle12Points)(D_8018EE18, 0x28);
             ((void (*)(void *, void *))guess_InitObjectKind6)((void *)iVar5, D_8018EE18);
             *(short *)(iVar5 + 0x1a) = 0x1400;
             *(u32 *)(iVar5 + 4) |= 0x50000000;
-            pp = param_1->unk30.val.s;
-            param_1->unk24.w.unk28.u = *(u16 *)(pp + 0x36);
-            param_1->unk10.i.hi.u = *(u16 *)(pp + 6);
-            param_1->unk14.i.hi.s = *(u16 *)(pp + 0xa) - 0x28;
-            uVar1 = *(u16 *)(pp + 0xe);
+            pp = (Unkstruct_801202A0 *)param_1->unk30.val.s;
+            param_1->unk24.w.unk28.u = pp->unk36.u;
+            param_1->unk10.i.hi.u = pp->unk4.i.hi.u;
+            param_1->unk14.i.hi.s = pp->unk8.i.hi.u - 0x28;
+            uVar1 = pp->unkC.i.hi.u;
             param_1->unk2.u = param_1->unk2.u + 1;
             param_1->unk18.i.hi.u = uVar1;
         }
@@ -47,10 +47,10 @@ void func_8016D1D8(Unkstruct_8011D030 *param_1) {
         D_8018EE58[4] = 0;
         iVar2 = ((int (*)(void))guess_AllocSpriteObject)();
         if (iVar2 != 0) {
-            *(int *)((u8 *)param_1 + 0x20) = iVar2;
+            *(int *)((u8 *)param_1 + 0x20) = (s32)iVar2;
             ((void (*)(void *, int))guess_BuildCircle12Points)(D_8018EE58, 0x18);
             ((void (*)(void *, void *))guess_InitObjectKind6)((void *)iVar2, D_8018EE58);
-            *(u32 *)(iVar2 + 4) |= 0x50000000;
+            iVar2->head.unk4.u |= 0x50000000;
             param_1->unk4.i.hi.u = *(u16 *)(iVar5 + 6);
             param_1->unk8.i.hi.u = *(u16 *)(iVar5 + 0xa);
             param_1->unkC.i.hi.u = *(u16 *)(iVar5 + 0xe);
@@ -67,8 +67,8 @@ void func_8016D1D8(Unkstruct_8011D030 *param_1) {
             param_1->unk14.val = (int)sv.vy << 0xc;
             sVar4 = (uVar3 & 0x3F0) + 0x200;
             param_1->unk18.val = (int)sv.vz << 0xc;
-            *(short *)(iVar2 + 0x1a) = sVar4;
-            *(short *)(iVar2 + 0x18) = sVar4;
+            iVar2->head.unk18.w.unk1A.s = sVar4;
+            iVar2->head.unk18.w.unk18.s = sVar4;
             param_1->unk1C.s = 0x10;
             param_1->unk2.s = 2;
         }

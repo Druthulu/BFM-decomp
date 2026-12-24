@@ -1,7 +1,7 @@
 #include "common.h"
 
 void func_800CAE0C(void) {
-    extern void func_800CAE74(Unkstruct_800CAE74 *arg0, s32 arg1, s32 *arg2);
+    extern void func_800CAE74(Unkstruct_800CAE74 *arg0, Unkstruct_800CAE74 *arg1, s32 *arg2);
     extern s32 guess_AllocRenderWorkRecord(s32 a0);
     extern u8 D_800CC09C[];
     extern u8 D_800CBF3C[];
@@ -19,7 +19,7 @@ void func_800CAE0C(void) {
 
 extern s32 guess_TestGameFlag(s32 arg0);
 
-void func_800CAE74(Unkstruct_800CAE74 *arg0, s32 arg1, s32 *arg2) {
+void func_800CAE74(Unkstruct_800CAE74 *arg0, Unkstruct_800CAE74 *arg1, s32 *arg2) {
     s32 base;
     u8 *p; /* T20.c15: byte table (was Unkstruct_800CAE74_3 view of an s32) */
     u8 *z;
@@ -28,12 +28,12 @@ void func_800CAE74(Unkstruct_800CAE74 *arg0, s32 arg1, s32 *arg2) {
 
     extern s32 guess_AllocRenderWorkRecord(s32 a0);
 
-    base = ((Unkstruct_800CAE74 *)arg1)->unkC;
-    ((Unkstruct_800CAE74 *)arg1)->unk2 = arg0->unk2;
-    ((Unkstruct_800CAE74 *)arg1)->unk4 = arg0->unk4;
-    ((Unkstruct_800CAE74 *)arg1)->unk6 = arg0->unk6;
-    ((Unkstruct_800CAE74 *)arg1)->unk8 = arg0->unk8;
-    ((Unkstruct_800CAE74 *)arg1)->unkA = arg0->unkA;
+    base = arg1->unkC;
+    arg1->unk2 = arg0->unk2;
+    arg1->unk4 = arg0->unk4;
+    arg1->unk6 = arg0->unk6;
+    arg1->unk8 = arg0->unk8;
+    arg1->unkA = arg0->unkA;
     p = base;
     s = arg0->unkC;
     do {
@@ -83,7 +83,7 @@ extern u16 D_801270C0;
 extern void guess_SetAnim(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_801655E4(void *a0);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
-extern void func_800CAE74(Unkstruct_800CAE74 *arg0, s32 arg1, s32 *arg2);
+extern void func_800CAE74(Unkstruct_800CAE74 *arg0, Unkstruct_800CAE74 *arg1, s32 *arg2);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern u8 D_800CC09C[];
@@ -185,7 +185,7 @@ void func_800CB1CC(Unkstruct_80126B58 *arg0) {
 }
 
 
-void func_800CB288(s32 arg0)
+void func_800CB288(Unkstruct_80126B58 *arg0)
 {
     s16 sp10[3];
     s16 sp18[3];
@@ -198,31 +198,31 @@ void func_800CB288(s32 arg0)
         sp10[0] = 0;
         sp10[1] = 0;
         sp10[2] = 0;
-        sp18[0] = CAST_WIDTH(u16, arg0, 0x234);
-        sp18[2] = *(u16 *) (arg0 + 0x236);
+        sp18[0] = CAST_WIDTH(u16, (u8 *)arg0, 0x234);
+        sp18[2] = arg0->unk234.i.hi;
         sp18[1] = sp18[2];
         KR_AS(void, func_800CB428)(arg0, sp10, sp18);
         func_800CB6A0(arg0, sp10, sp18, 1);
         func_800CB6A0(arg0, sp10, sp18, 0);
         func_800CB964(arg0, sp10, sp18);
-        if (*(s16 *) (arg0 + 0x236) != 0x10) {
-            temp = *(u16 *) (arg0 + 0x23A) + 0x100;
-            cur = *(volatile u16 *) (arg0 + 0x236) - temp;
-            *(u16 *) (arg0 + 0x236) = cur;
-            *(u16 *) (arg0 + 0x23A) = temp;
+        if (*(s16 *) ((u8 *)arg0 + 0x236) != 0x10) {
+            temp = arg0->unk238.i.hi + 0x100;
+            cur = *(volatile u16 *) ((u8 *)arg0 + 0x236) - temp;
+            arg0->unk234.i.hi = cur;
+            arg0->unk238.i.hi = temp;
             if ((s16) cur < 0x10) {
-                *(u16 *) (arg0 + 0x236) = 0x10;
+                arg0->unk234.i.hi = 0x10;
             }
             return;
         }
-        temp2 = CAST_WIDTH(u16, arg0, 0x238) + 0x200;
-        cur2 = CAST_WIDTH(u16, arg0, 0x234) - temp2;
-        CAST_WIDTH(u16, arg0, 0x238) = temp2;
-        CAST_WIDTH(u16, arg0, 0x234) = cur2;
+        temp2 = CAST_WIDTH(u16, (u8 *)arg0, 0x238) + 0x200;
+        cur2 = CAST_WIDTH(u16, (u8 *)arg0, 0x234) - temp2;
+        CAST_WIDTH(u16, (u8 *)arg0, 0x238) = temp2;
+        CAST_WIDTH(u16, (u8 *)arg0, 0x234) = cur2;
         if ((s16) cur2 >= 0) {
             return;
         }
-        CAST_WIDTH(u16, arg0, 0x234) = 0;
+        CAST_WIDTH(u16, (u8 *)arg0, 0x234) = 0;
     }
     func_80165A78(arg0);
     func_80159B3C((void *) arg0);
@@ -487,12 +487,12 @@ void func_800CB964(void *a0, DVECTOR *a1, void *a2) {
 
 extern void guess_FreeObjectAndSubObject_16(void);
 
-void func_800CBBB8(void *arg0) {
+void func_800CBBB8(Ent_80164930_80164930 *arg0) {
 
     extern u8 D_80078EC1;
     extern void (*D_800CC030[])(void);
     if (D_80078EC1 == 0x1a) {
-        u16 v0 = *(u16 *)((u8 *)arg0 + 2);
+        u16 v0 = arg0->unk2.u;
         D_800CC030[v0]();
     } else {
         guess_FreeObjectAndSubObject_16();
@@ -507,19 +507,19 @@ void func_800CBC14(Unkstruct_80126B58 *arg0) {
     extern void guess_NextStep(void *);
     extern void guess_FreeObjectAndSubObject_16(void);
     extern u8 D_800CC00C;
-    s32 v0;
+    Unkstruct_800B5BD8 *v0;
 
     v0 = ((s32 (*)(void))func_80146578)();
-    arg0->unk20.val = v0;
+    arg0->unk20.val = (s32)v0;
     if (v0 != 0) {
         func_8001CB00(v0,
             (void *)((s32)&D_800CC00C + (arg0->unk50) * 12),
             0x200, 0x100);
-        *(s16 *)(v0 + 0x2C) = 1;
-        *(u8 *)(v0 + 0x27) = 8;
-        *(u8 *)(v0 + 0x25) = 0x20;
-        *(u8 *)(v0 + 0x24) = 0x20;
-        *(s32 *)(v0 + 0x4) |= 0x40000000;
+        v0->head.unk2C.s = 1;
+        v0->head.unk24.b.unk27.u = 8;
+        v0->head.unk24.b.unk25.u = 0x20;
+        v0->head.unk24.b.unk24.u = 0x20;
+        v0->head.unk4.s |= 0x40000000;
         func_80146DE8((s32 *)arg0, 0, 0xFFFC0000, 0);
         guess_NextStep(arg0);
     } else {

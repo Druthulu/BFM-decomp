@@ -11,56 +11,56 @@ extern s32  rcos(s32 a0);                  /* host TU L2197 */
 extern u8 D_801E2170[];                             /* host TU L2938 */
 extern u8 D_801E2910[];
 extern u8 D_80190548[];
-void func_80187090(s32 a0) {
+void func_80187090(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *t;
     u16 sp10[3];
     func_8012CBCC(a0);
-    switch (*(u16 *)(a0 + 0x34)) {
+    switch (a0->unk34.u) {
     case 0:
-        *(u16 *)(*(s32 *)(a0 + 0x20) + 0x12) += func_8012BA10(a0, 4);
-        if (*(u16 *)(a0 + 0x72) & 0x4000) {
-            *(u16 *)(a0 + 0x34) = 1;
+        *(u16 *)(a0->unk20.val + 0x12) += func_8012BA10(a0, 4);
+        if (a0->unk72 & 0x4000) {
+            a0->unk34.u = 1;
             guess_StartActorSequence(a0, D_801E2910);
             guess_RequestSound(0xA82, 0);
         }
         break;
     case 1:
-        if (*(s32 *)(a0 + 0x94) == 0x28 || *(s32 *)(a0 + 0x94) == 0x2A ||
-            *(s32 *)(a0 + 0x94) == 0x2C || *(s32 *)(a0 + 0x94) == 0x2E) {
-            if (*(s32 *)(a0 + 0x94) == 0x2E) {
-                *(u16 *)(a0 + 0x34) = 2;
+        if (a0->unk94.s == 0x28 || a0->unk94.s == 0x2A ||
+            a0->unk94.s == 0x2C || a0->unk94.s == 0x2E) {
+            if (a0->unk94.s == 0x2E) {
+                a0->unk34.u = 2;
             }
-            if (*(s32 *)(a0 + 0x94) == 0x28) {
+            if (a0->unk94.s == 0x28) {
                 guess_RequestSound(0xA37, 0);
             }
-            guess_RotTransSVWithMatrix(*(s32 *)(a0 + 0x20) + 0x34, (s32)D_80190548,
+            guess_RotTransSVWithMatrix(a0->unk20.val + 0x34, (s32)D_80190548,
                           (s32)sp10);
             t = guess_SpawnActor(0x265, 4, a0);
             if (t != 0) {
                 *(u16 *)(t->unk20.val + 0x12) =
-                    *(u16 *)(*(s32 *)(a0 + 0x20) + 0x12);
+                    *(u16 *)(a0->unk20.val + 0x12);
                 t->unk10.val =
-                    -(rsin(*(s16 *)(*(s32 *)(a0 + 0x20) + 0x12)) << 8);
+                    -(rsin(*(s16 *)(a0->unk20.val + 0x12)) << 8);
                 t->unk18.val =
-                    -(rcos(*(s16 *)(*(s32 *)(a0 + 0x20) + 0x12)) << 8);
+                    -(rcos(*(s16 *)(a0->unk20.val + 0x12)) << 8);
                 t->unk4.i.hi.u = sp10[0];
                 t->unk8.i.hi.u = sp10[1];
                 t->unkC.i.hi.u = sp10[2];
                 *(u16 *)(t->unk20.val + 0x18) =
-                    0x1000 - (((*(s32 *)(a0 + 0x94) - 0x28) << 12) >> 3);
+                    0x1000 - (((a0->unk94.s - 0x28) << 12) >> 3);
                 *(u16 *)(t->unk20.val + 0x1A) =
-                    0x1000 - (((*(s32 *)(a0 + 0x94) - 0x28) << 12) >> 3);
+                    0x1000 - (((a0->unk94.s - 0x28) << 12) >> 3);
                 *(u16 *)(t->unk20.val + 0x1C) =
-                    0x1000 - (((*(s32 *)(a0 + 0x94) - 0x28) << 12) >> 3);
+                    0x1000 - (((a0->unk94.s - 0x28) << 12) >> 3);
             }
         }
         break;
     case 2:
-        if (*(u16 *)(a0 + 0x72) & 0x4000) {
-            *(u16 *)(a0 + 0xFC) = 0x1E;
-            *(u16 *)(a0 + 0x2) = 9;
+        if (a0->unk72 & 0x4000) {
+            a0->unkFC.u = 0x1E;
+            a0->unk2.u = 9;
             guess_StartActorSequence(a0, D_801E2170);
-            *(u16 *)(a0 + 0xAE) = 0x2900;
+            a0->extE.kSC06_018_80183A00.unkAE.u = 0x2900;
         }
         break;
     }

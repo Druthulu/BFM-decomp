@@ -7,21 +7,21 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
     s32 result3[2];
     s32 temp;
 
-    func_8012B0B4((unsigned int *)result, *(int *)((s32)a0 + 0xDC), 0x100);
+    func_8012B0B4((unsigned int *)result, a0->blkDC.f.unkDC.val, 0x100);
 
-    *(s32 *)((s32)a0 + 0x8) = result[0];
-    *(s16 *)((s32)a0 + 0xA) += *(s16 *)((s32)a0 + 0xE2);
-    *(s32 *)((s32)a0 + 0xDC) += 0x18;
+    a0->unk8.val = result[0];
+    a0->unk8.i.hi.s += *(s16 *)((s32)a0 + 0xE2);
+    a0->blkDC.f.unkDC.val += 0x18;
 
-    if (*(s32 *)((s32)a0 + 0xDC) < 0xC00) {
+    if (a0->blkDC.f.unkDC.val < 0xC00) {
         return;
     }
 
-    func_8012B0B4((unsigned int *)result2, *(int *)((s32)a0 + 0xDC), 0x100);
-    *(s32 *)((s32)a0 + 0x14) = result2[0];
-    func_8012B0B4((unsigned int *)result3, *(int *)((s32)a0 + 0xDC) - 0x18, 0x100);
+    func_8012B0B4((unsigned int *)result2, a0->blkDC.f.unkDC.val, 0x100);
+    a0->unk14.val = result2[0];
+    func_8012B0B4((unsigned int *)result3, a0->blkDC.f.unkDC.val - 0x18, 0x100);
 
     temp = result3[0];
-    *(s32 *)((s32)a0 + 0x14) -= temp;
-    *(s16 *)((s32)a0 + 0x2) = 9;
+    a0->unk14.val -= temp;
+    a0->unk2.s = 9;
 }

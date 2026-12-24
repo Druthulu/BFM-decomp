@@ -816,7 +816,7 @@ void func_8012ACA0(void *arg0) {
 #include "../shared/ov/func_8012AF0C.h"
 
 
-extern s32 func_80134510(s32 arg);
+extern s32 func_80134510(SVECTOR *arg);
 #include "../shared/ov/func_8012B030.h"
 
 
@@ -995,7 +995,7 @@ extern s32 func_80134510(s32 arg);
 
 extern void  guess_ZeroMemory(void *a0, s32 a1);
 
-s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2) {
+s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
 
     extern s32   D_801857D0;
     extern s16 D_801270C4[];
@@ -1124,7 +1124,7 @@ s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2) {
 #include "../shared/ov/func_8012CC88.h"
 
 
-extern s32 func_80133784(s32 a0, void *a1, s32 a2);
+extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 #include "../shared/ov/func_8012CE2C.h"
 
 
@@ -1594,7 +1594,7 @@ extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
-extern void func_80131170(s32 p, s32 b, s32 c);
+extern void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c);
 extern s32 guess_CallActorEventHandler(int);
 
 void func_8012F828(int param_1)
@@ -1615,7 +1615,7 @@ void func_8012F828(int param_1)
 
 // @class: plumbing
 // @unstuck(P36): none — MATCH (pending gate)
-extern void func_80131170(s32 p, s32 b, s32 c);
+extern void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c);
 extern s32 guess_CallActorEventHandler(int);
 
 void func_8012F8C8(int param_1)
@@ -1709,14 +1709,14 @@ void func_8012FCC4(int param_1) {
 #include "../shared/ov/func_8012FE70.h"
 
 
-extern void func_80131340(s32 a0);
+extern void func_80131340(Unkstruct_801202A0 *a0);
 #include "../shared/ov/func_8012FF00.h"
 
 
 #include "../shared/ov/func_8012FF4C.h"
 
 
-extern void func_80130D48(s32 a0);
+extern void func_80130D48(Unkstruct_801202A0 *a0);
 #include "../shared/ov/func_8012FF98.h"
 
 
@@ -1732,7 +1732,7 @@ extern void func_80130D48(s32 a0);
 #include "../shared/ov/func_801301E8.h"
 
 
-extern void func_80131170(s32 a0, s32 a1, s32 a2);
+extern void func_80131170(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 #include "../shared/ov/func_80130278.h"
 
 
@@ -1792,10 +1792,10 @@ extern void func_801312D0(s32 a0, void *a1);
 
 
 
-void func_80130D0C(s32 a0) {
+void func_80130D0C(Unkstruct_801202A0 *a0) {
 
     extern void (*D_80182350[])(void);
-    D_80182350[((Unkstruct_80130D0C_2 *)a0)->unkC1.u]();
+    D_80182350[a0->unkC1.u]();
 }
 
 
@@ -1814,7 +1814,7 @@ extern s16 D_80182430[];
 extern s16 D_80182438[];
 extern s16 D_80182458[];
 
-void func_80130D48(s32 arg0)
+void func_80130D48(Unkstruct_801202A0 *arg0)
 {
     s16 *tbl;
     u8 *p = guess_g_PlayerRecord;
@@ -1824,12 +1824,12 @@ void func_80130D48(s32 arg0)
     s32 r;
     s32 ret;
 
-    val = guess_LookupIdValue(((Unkstruct_801202A0 *)arg0)->unkBC, 0x15);
+    val = guess_LookupIdValue(arg0->unkBC, 0x15);
     if (val == 0) {
         return;
     }
 
-    if (((Unkstruct_801202A0 *)arg0)->unk5C.h.unk5E.b == 0xB) {
+    if (arg0->unk5C.h.unk5E.b == 0xB) {
         ret = guess_SpawnActor(0x33, 0, arg0);
     } else {
         switch (val & 0xFFFF0000) {
@@ -1967,38 +1967,38 @@ extern void func_80131B14(u8 *a0v);
 //   canonical (s32) [DEFINE macros], ((s32(*)())guess_PlayActorSound)() no-proto (compatible w/ later 1-arg DEFINE, 2-arg call).
 
 
-void func_80131170(s32 p, s32 b, s32 c) {
+void func_80131170(Unkstruct_801202A0 *p, s32 b, s32 c) {
     extern u8 D_80182324[];
 
     KR_AS(void, func_80131B14)();
-    ((Unkstruct_801202A0 *)p)->unkC2.u = 0;
-    ((Unkstruct_801202A0 *)p)->unkC3 = 0;
-    ((Unkstruct_801202A0 *)p)->unk98.s = 0;
+    p->unkC2.u = 0;
+    p->unkC3 = 0;
+    p->unk98.s = 0;
     if (((u8 *)b) == 0) {
         ((u8 *)b) = D_80182324;
     }
     guess_SetLocalVelocity((s32)((u8 *)p), (s32)((u8 *)b));
-    ((Unkstruct_801202A0 *)p)->unk1C.s = 0;
+    p->unk1C.s = 0;
     if (c != 0) {
         if (((s32(*)(s32, s32))guess_StartActorSequenceById)((s32)((u8 *)p), c) != 0) goto tail;
         if (((s32(*)(s32, s32))guess_StartActorSequenceById)((s32)((u8 *)p), 0x24) != 0) goto tail;
-        ((Unkstruct_801202A0 *)p)->unkC4 &= ~4;
+        p->unkC4 &= ~4;
         if (((s32(*)(s32, s32))guess_StartActorSequenceById)((s32)((u8 *)p), 0x20) != 0) {
-            ((Unkstruct_801202A0 *)p)->unkC4 |= 4;
+            p->unkC4 |= 4;
         } else {
-            ((Unkstruct_801202A0 *)p)->unk98.s = 0;
+            p->unk98.s = 0;
         }
     } else {
         if (((s32(*)(s32, s32))guess_StartActorSequenceById)((s32)((u8 *)p), 0x24) != 0) goto tail;
-        ((Unkstruct_801202A0 *)p)->unkC4 &= ~4;
+        p->unkC4 &= ~4;
         if (((s32(*)(s32, s32))guess_StartActorSequenceById)((s32)((u8 *)p), 0x20) != 0) {
-            ((Unkstruct_801202A0 *)p)->unkC4 |= 4;
+            p->unkC4 |= 4;
         } else {
-            ((Unkstruct_801202A0 *)p)->unk98.s = 0;
+            p->unk98.s = 0;
         }
     }
 tail:
-    if (((Unkstruct_801202A0 *)p)->unk76.s > 0) {
+    if (p->unk76.s > 0) {
         return;
     }
     if (((s32(*)(s32))guess_DistSqToPlayer)((s32)((u8 *)p)) <= 0x8FFF) {

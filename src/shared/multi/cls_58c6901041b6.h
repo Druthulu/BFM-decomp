@@ -48,9 +48,9 @@ void SHARED_FN(Unkstruct_801202A0 *a0, void *a1) {
 
     func_80048EAC(a1, p);
 
-    buf.m.t[0] = *(s16 *)((s32)a0 + 0x6);
-    buf.m.t[1] = *(s16 *)((s32)a0 + 0xA);
-    buf.m.t[2] = *(s16 *)((s32)a0 + 0xE);
+    buf.m.t[0] = a0->unk4.i.hi.s;
+    buf.m.t[1] = a0->unk8.i.hi.s;
+    buf.m.t[2] = a0->unkC.i.hi.s;
 
     guess_AddPolyG4(&buf.prim, p);
 

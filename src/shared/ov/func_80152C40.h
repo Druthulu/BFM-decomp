@@ -3,7 +3,7 @@
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void func_80152C80(s32 *a0);
 extern void func_80159B3C(void *a0);
-extern void func_80165718(s32 a0);
+extern void func_80165718(Unkstruct_80126B58 *a0);
 void func_80152C40(s32 *a0) {
     func_80149020(a0);
     func_80152C80(a0);

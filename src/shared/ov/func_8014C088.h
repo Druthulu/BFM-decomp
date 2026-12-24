@@ -2,18 +2,18 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 D_8011F9D0;
 Ent_80164930_80164930 *func_8014C088(void *a0, s32 a1) {
-    u8 *p;
+    Ent_80164930_80164930 *p;
     u8 *end;
-    p = (u8 *)&D_8011F9D0;
-    end = p + 0xC30;
-    if (p >= end) {
+    p = (Ent_80164930_80164930 *)((u8 *)&D_8011F9D0);
+    end = (u8 *)p + 0xC30;
+    if ((s32)p >= end) {
         return 0;
     }
     do {
-        if (*(u16 *)p == a1) {
+        if (p->f0 == a1) {
             return (s32)p;
         }
-        p += 0x68;
-    } while (p < end);
+        p += 1;
+    } while ((s32)p < end);
     return 0;
 }

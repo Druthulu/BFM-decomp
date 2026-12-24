@@ -22,11 +22,11 @@ void func_800CAE44(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_800CAEC0(void *arg0);
+extern void func_800CAEC0(Unkstruct_80126B58 *arg0);
 #include "../shared/slot_800CAE08/func_800CAE88__3eeb9c91.h"
 
 
-void func_800CAEC0(void *arg0) {
+void func_800CAEC0(Unkstruct_80126B58 *arg0) {
     extern s32 func_80165910(void);
     extern void func_801655E4(void *arg0);
     extern void guess_PlaySoundUnlessSkipped(s32 arg0);
@@ -35,16 +35,16 @@ void func_800CAEC0(void *arg0) {
         func_801655E4((s32)arg0);
         guess_PlaySoundUnlessSkipped(0x7B8);
     }
-    *(u8 *)((s32)arg0 + 0x197) += 1;
+    arg0->unk197 += 1;
 }
 
 
 extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
 
-void func_800CAF10(void *arg0) {
+void func_800CAF10(Unkstruct_80126B58 *arg0) {
     guess_SpawnObject(0xB, (s32)arg0, 0, 0, 0, 0, 0, 0);
-    *(u8 *)((s32)arg0 + 0xBE) = 0;
-    *(u8 *)((s32)arg0 + 0x197) += 1;
+    arg0->unkBE = 0;
+    arg0->unk197 += 1;
 }
 
 
@@ -54,12 +54,12 @@ void func_800CAF68(Unkstruct_80126B58 *arg0) {
     extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3, s32 sp5, s32 sp6, s32 sp7, s32 sp8);
     extern void guess_PlaySoundUnlessSkipped(s32 arg0);
     extern void func_800CB098(Unkstruct_80126B58 *a0);
-    u8 *p = guess_g_PlayerRecord;
+    Unkstruct_80078E78 *p = guess_g_PlayerRecord;
 
     if (func_8014C088(arg0, 0xB) == 0 || arg0->unkBE != 0) {
         func_800CB098(arg0);
     }
-    if (*(s32 *)(p + 0x50) == 0) {
+    if (p->unk50.s == 0) {
         guess_SpawnObject(0xB, arg0, 0, 0, 0, 1, 0, 0);
         guess_PlaySoundUnlessSkipped(0x7DE);
         arg0->unkBE = 0;
@@ -69,14 +69,14 @@ void func_800CAF68(Unkstruct_80126B58 *arg0) {
 
 
 extern Ent_80164930_80164930 *func_8014C088(void *a0, s32 a1);
-extern s32 func_80165A20(s32 a0);
+extern s32 func_80165A20(Unkstruct_80126B58 *a0);
 extern void func_800CB108(s32 *arg0);
 
-void func_800CB010(void *arg0) {
+void func_800CB010(Unkstruct_80126B58 *arg0) {
     if (func_8014C088((s32)arg0, 0xB) == 0) {
-        *(u8 *)((s32)arg0 + 0x197) += 1;
+        arg0->unk197 += 1;
         func_80165A20((s32)arg0);
-    } else if (*(u8 *)((s32)arg0 + 0xBE) != 0) {
+    } else if (arg0->unkBE != 0) {
         func_800CB108(arg0);
     }
 }
@@ -95,13 +95,13 @@ extern Ent_80164930_80164930 *func_8014C088(void *arg0, s32 arg1);
 
 void func_800CB098(Unkstruct_80126B58 *a0) {
     Unkstruct_801202A0 *s0;
-    s32 v1;
+    Ent_80164930_80164930 *v1;
 
     s0 = func_8014C168(a0, 0x15C);
     if (s0 != 0) {
-        v1 = func_8014C088(a0, 1);
-        if (v1 != 0 && *(u16 *)((s32)v1 + 2) != 0) {
-            s0->unkCC.val = v1;
+        v1 = (Ent_80164930_80164930 *)func_8014C088(a0, 1);
+        if (v1 != 0 && v1->unk2.u != 0) {
+            s0->unkCC.val = (s32)v1;
         } else {
             s0->unkCC.p = a0;
         }
@@ -137,7 +137,7 @@ void func_800CB134(Ent_80164930_80164930 *arg0) {
 }
 
 
-void func_800CB190(void *arg0) {
+void func_800CB190(Unkstruct_80126B58 *arg0) {
     extern void func_800CB5F4(Unkstruct_80126B58 *a0);
     extern s32 guess_SpawnObject(s32, void *, s32, s32, s32, s32, s32, s32);
     extern void guess_SetWaitTimer_2(void *, s32);
@@ -148,7 +148,7 @@ void func_800CB190(void *arg0) {
     s32 tmp;
 
     func_800CB5F4(arg0);
-    if (((Unkstruct_80126B58 *)arg0)->unk50 == 0) {
+    if (arg0->unk50 == 0) {
         color = (rand() & 0xF) << 8;
         guess_SpawnObject(0xC, arg0, 0, 0, 0, color, 0, 0);
         tmp = color + 0x555;
@@ -203,7 +203,7 @@ void func_800CB278(Unkstruct_80126B58 *param_1)
         D_800CBBDB = 0;
         D_800CBBDF = 0;
         if (CAST_ALIAS(s32, (u8 *)param_1, 0x50) == 0) {
-            *(u8 *)base = 0xFF;
+            base->c0.r = 0xFF;
             do { D_800CBBD9 = 0xFF; } while (0);
             D_800CBBDA = 0xFF;
             D_800CBBDC = 0;
@@ -211,7 +211,7 @@ void func_800CB278(Unkstruct_80126B58 *param_1)
             D_800CBBDE = 0xFF;
             *(u32 *)(iVar1 + 4) = *(u32 *)(iVar1 + 4) | 0x50000000;
         } else {
-            *(u8 *)base = 0;
+            base->c0.r = 0;
             D_800CBBDA = 0xC0;
             D_800CBBD9 = 0;
             D_800CBBDC = 0;
@@ -233,7 +233,7 @@ extern void func_800CB5F4(Unkstruct_80126B58 *a0);
 void func_800CB3C0(Unkstruct_80126B58 *arg0) {
     RenderHead *s0;
     s16 w;
-    void *v1;
+    Unkstruct_80126B58 *v1;
 
     s0 = arg0->unk20.h;
     func_800CB5F4(arg0);
@@ -247,14 +247,14 @@ void func_800CB3C0(Unkstruct_80126B58 *arg0) {
     if ((s16)w >= 0x1001) {
         s0->unk18.w.unk1A.u = 0x1000;
         s0->unk18.w.unk18.u = 0x1000;
-        v1 = *(void **)((u8 *)arg0 + 0x4c);
-        ((Unkstruct_80126B58 *)v1)->unkBE = 1;
+        v1 = (Unkstruct_80126B58 *)(*(void **)((u8 *)arg0 + 0x4c));
+        v1->unkBE = 1;
         guess_NextStep(arg0);
     }
 }
 
 
-void func_800CB470(void *arg0) {
+void func_800CB470(Ent_80164930_80164930 *arg0) {
     extern void func_800CB5F4(Unkstruct_80126B58 *a0);
     extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
     extern void guess_NextStep(void *a0);
@@ -266,10 +266,10 @@ void func_800CB470(void *arg0) {
     extern u8 D_800CBBDE;
 
     s32 base;
-    void *s1;
+    RenderHead *s1;
     s16 w;
 
-    s1 = CAST_SIGN(void *, (u8 *)arg0, 0x20);
+    s1 = (RenderHead *)(CAST_SIGN(void *, (u8 *)arg0, 0x20));
     func_800CB5F4(arg0);
     base = (s32)&D_800CBBD8;
     *(u8 *)base = func_80012F74(*(u8 *)base, 0, 10, 1);
@@ -279,10 +279,10 @@ void func_800CB470(void *arg0) {
     D_800CBBDD = func_80012F74(D_800CBBDD, 0, 10, 1);
     D_800CBBDE = func_80012F74(D_800CBBDE, 0, 10, 1);
     if (CAST_ALIAS(s32, (u8 *)arg0, 0x50) != 0) {
-        w = *(u16 *)((u8 *)s1 + 0x1e) + 0x20;
-        *(u16 *)((u8 *)s1 + 0x1e) = w;
+        w = s1->unk18.w.unk1E.u + 0x20;
+        s1->unk18.w.unk1E.u = w;
         if ((s16)w >= 0x1001) {
-            *(u16 *)((u8 *)s1 + 0x1e) = 0x1000;
+            s1->unk18.w.unk1E.u = 0x1000;
         }
     }
     if (*(s32 *)base == 0 && *(s32 *)&D_800CBBDC == 0) {

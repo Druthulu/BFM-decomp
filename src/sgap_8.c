@@ -141,17 +141,17 @@ extern s16 D_800B9B36;
 
 s32 func_80041354(s32 param_1, u16 *param_2, u16 *param_3)
 {
-    s32 base;
+    Unkstruct_8003DC90 *base;
     s16 *attr;
     s32 vab;
 
-    base = D_800C73D8[param_1 & 0xFF];
+    base = (Unkstruct_8003DC90 *)(D_800C73D8[param_1 & 0xFF]);
     attr = &D_800B9B36;
     *attr = param_1;
     vab = (param_1 & 0xFF00) >> 8;
-    base += vab * 0xB0;
-    *param_2 = ((Unkstruct_8003DC90 *)base)->unk58;
-    *param_3 = ((Unkstruct_8003DC90 *)base)->unk5A;
+    (s32)base += vab * 0xB0;
+    *param_2 = base->unk58;
+    *param_3 = base->unk5A;
     return *attr;
 }
 

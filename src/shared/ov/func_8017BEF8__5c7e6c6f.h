@@ -1,17 +1,17 @@
 /* func_8017BEF8 — shared body (overlay slot 0x80128158, h_exact 5c7e6c6f). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8017BEF8(param_1)
-s32 param_1;
+void func_8017BEF8(Unkstruct_8011D030 *param_1)
+
 {
     Unkstruct_800B5BD8 *s0;
     Unkstruct_8011D030 *s1;
     extern u8 D_80182C64[];
-    s32 v0;
+    Unkstruct_800B5BD8 *v0;
 
     v0 = ((s32 (*)(void))guess_AllocSpriteObject)();
     s0 = v0;
     s1 = param_1;
-    *(s32 *)((u8 *)s1 + 0x20) = v0;
+    *(s32 *)((u8 *)s1 + 0x20) = (s32)v0;
 
     if (v0 == 0) {
         ((void (*)(void *))guess_FreeSmallObject)(s1);

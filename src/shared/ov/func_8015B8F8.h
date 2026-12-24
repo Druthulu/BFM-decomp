@@ -4,10 +4,10 @@ extern void func_801542DC(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SetAnim(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 D_800D4A9C;
 extern s32 D_800D4B48;
-void func_8015B8F8(s32 *a0) {
-    s32 v = *(s32 *)((s32)a0 + 0x23C);
+void func_8015B8F8(Unkstruct_80126B58 *a0) {
+    s32 v = a0->unk23C;
     if (v == (s32)&D_800D4A9C || v == (s32)&D_800D4B48) {
-        ((void (*)(s32 *, s32, s32))func_801542DC)(a0, v, *(u8 *)((s32)a0 + 0x244));
+        ((void (*)(void *, s32, s32))func_801542DC)(a0, v, a0->unk244.b.lo);
     } else {
         guess_SetAnim((s32)a0, 0xF);
     }

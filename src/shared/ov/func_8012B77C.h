@@ -3,7 +3,7 @@
 extern s32 ratan2(s32 a0, s32 a1);
 extern s32 rcos(s32 a0); /* rsin-like: angle (0..0xFFF) -> 1.12 fixed */
 extern s32 rsin(s32 a0); /* rcos-like: angle (0..0xFFF) -> 1.12 fixed */
-s32 func_8012B77C(s32 out, HiLo32 *from, HiLo32 *to) {
+s32 func_8012B77C(Rot1CDC *out, HiLo32 *from, HiLo32 *to) {
     Rot1CDC t;
     s32 dx, dy, dz;
     s32 ang;
@@ -18,5 +18,5 @@ s32 func_8012B77C(s32 out, HiLo32 *from, HiLo32 *to) {
     dz = (dz * r1 + dx * r2) >> 12;
     t.a = ratan2(dy, -dz);
     *(Rot1CDC *)out = t;
-    return out;
+    return (s32)out;
 }

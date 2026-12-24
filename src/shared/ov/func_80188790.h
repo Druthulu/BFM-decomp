@@ -5,7 +5,7 @@ extern u8 *func_8012913C(s32 a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-void func_80188790(s32 a0) {
+void func_80188790(Unkstruct_801202A0 *a0) {
     s32 kind;
     register u16 *tp __asm__("$19");  // !FAKE: pin $19 — NEEDED DIFFERS (P36 rung B headers2) wall:cse-const-addr
     s32 s4;
@@ -18,7 +18,7 @@ void func_80188790(s32 a0) {
     r0 = rand();
     tp = (u16 *)&guess_g_PlayerActor;
     __asm__ __volatile__("" : "=r"(tp) : "0"(tp));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B headers2) wall:cse-const-addr
-    s4 = *(s32 *)(a0 + 0x1C);
+    s4 = a0->unk1C.s;
     kind = (r0 & 1) ? 0xF : 0xE;
     v1 = func_8012913C(kind);
     if (v1 != 0) {

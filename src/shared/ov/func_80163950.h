@@ -3,7 +3,7 @@
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
-extern s32 func_80135A4C(s32 a0, s32 a1, s32 *a2, Vec3s *a3);
+extern s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 s32 func_80163950(Ent_80164930_80164930 *a0) {
     s32 sp10[2];

@@ -34,8 +34,8 @@ void func_801CBB80(u8 * a0)
 
 extern void func_80178CBC(Unkstruct_801202A0 *a0, s32 a1);
     extern short D_801CC950;
-    void func_801CBBDC(void *a0) {
-        *(short *)((char *)a0 + 0x2) = 0xE;
+    void func_801CBBDC(Unkstruct_801202A0 *a0) {
+        a0->unk2.s = 0xE;
         func_80178CBC(a0, &D_801CC950);
     }
 

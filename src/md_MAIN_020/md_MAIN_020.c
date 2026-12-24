@@ -23,7 +23,7 @@ void func_800CAE34(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_800CAEB0(void *a0);
+extern void func_800CAEB0(Unkstruct_80126B58 *a0);
 #include "../shared/slot_800CAE08/func_800CAE78__3873a7ac.h"
 
 
@@ -31,14 +31,14 @@ extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern s32 func_80165910(void);
 extern void func_801655E4(void *a0);
 extern void func_8016629C(void *a0);
-void func_800CAEB0(void *a0) {
+void func_800CAEB0(Unkstruct_80126B58 *a0) {
     func_801599A4(a0);
     func_800CAF6C(a0);
     if (KR_AS(s32, func_80165910)(a0) == 0) {
         func_801655E4((s32)a0);
     }
     func_8016629C(a0);
-    ((Unkstruct_80126B58 *)a0)->unk197 += 1;
+    a0->unk197 += 1;
 }
 
 
@@ -62,7 +62,7 @@ void func_800CAF38(s32 *a0) {
 
 extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_800CAFA0(Unkstruct_80126B58 *a0);
-void func_800CAF6C(s32 *a0) {
+void func_800CAF6C(Unkstruct_80126B58 *a0) {
     guess_SetState(a0, 31);
     func_800CAFA0(a0);
 }
@@ -95,7 +95,7 @@ void func_800CAFDC(void) {
 
 void func_800CB034(Unkstruct_80126B58 *a0) {
     extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
-    extern s32 func_80165A20(s32 a0);
+    extern s32 func_80165A20(Unkstruct_80126B58 *a0);
     extern void func_801599A4(Unkstruct_80126B58 *a0);
     extern void func_80159B3C(void *a0);
     extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
@@ -110,7 +110,7 @@ void func_800CB034(Unkstruct_80126B58 *a0) {
     extern s32 D_80078EC8;
     extern s32 D_800CB234[];
 
-    s32 s0 = (s32)a0;
+    Unkstruct_80126B58 *s0 = (s32)a0;
 
     if ((guess_GetPadPressed((s32 *)a0) & 0x20) || D_80078EC8 == 0) {
         func_80165A20(s0);
@@ -118,7 +118,7 @@ void func_800CB034(Unkstruct_80126B58 *a0) {
         func_80159B3C((void *)s0);
         return;
     }
-    if (((Unkstruct_80126B58 *)s0)->unkB8.u & 0x8000) {
+    if (s0->unkB8.u & 0x8000) {
         guess_SetAnimScript((s32 *)s0, (s32)&D_800CB234);
     }
     if (func_80148AFC((void *)s0) & 0xFF) {
@@ -133,7 +133,7 @@ void func_800CB034(Unkstruct_80126B58 *a0) {
     if (((s32 (*)(void *))func_8016151C)((void *)s0) == 0) {
         return;
     }
-    ((Unkstruct_80126B58 *)s0)->unk8.i.hi.s = CAST_SIGN(u16, (s32)s0, 0xA) + 8;
+    s0->unk8.i.hi.s = CAST_SIGN(u16, (s32)s0, 0xA) + 8;
     func_801615C4((void *)s0, 0);
     func_800CB17C((Unkstruct_80126B58 *)s0);
 }
@@ -167,9 +167,9 @@ s32 func_800CB17C(Unkstruct_80126B58 *a0) {
     extern void guess_StartPadVibration(void *a0);
     extern s32 D_800CB1F4[];
     extern u8 guess_g_RumblePatternShort[]; // Names ledger: config/names.tsv guess_g_RumblePatternShort
-    s32 s0 = (s32)a0;
+    Unkstruct_80126B58 *s0 = (s32)a0;
 
-    func_8012A304(*(s16 *)(s0 + 0xA), 0x80);
+    func_8012A304(s0->unk8.i.hi.s, 0x80);
     guess_SetVertSpeed(s0, 0xFFE80000);
     guess_SetAnimScript((s32 *)s0, (s32)D_800CB1F4);
     guess_PlaySoundUnlessSkipped(0x47A);

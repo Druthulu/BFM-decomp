@@ -3,24 +3,24 @@
  * rank 1 src/ov_SC03_096/ov_SC03_096_jr_8017BEBC.c:3977 rejected by ov_SC03_097 */
 void SHARED_FN(s32 arg0) {
     extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
-    u8 *p;
+    Unkstruct_801202A0 *p;
     u8 *end;
     u8 *t;
     s32 mask;
     void *q;
 
     p = guess_g_ObjectTable;
-    t = p + 0x6480;
-    if (p < t) {
+    t = (u8 *)p + 0x6480;
+    if ((s32)p < t) {
         arg0 &= 0xFFFF;
         mask = 0x7FFFFFFF;
         end = t;
         do {
-            if (((Unkstruct_801202A0 *)p)->unk0 == arg0) {
-                q = CAST_SIGN(void *, p, 0x20);
+            if (p->unk0 == arg0) {
+                q = CAST_SIGN(void *, (u8 *)p, 0x20);
                 CAST_WIDTH(s32, q, 4) = CAST_WIDTH(s32, q, 4) & mask;
             }
-            p += 0x10C;
-        } while (p < end);
+            p += 1;
+        } while ((s32)p < end);
     }
 }

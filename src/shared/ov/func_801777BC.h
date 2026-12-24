@@ -1,6 +1,6 @@
 /* func_801777BC — shared body (overlay slot 0x80128158, h_exact 20362368). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void *func_801777BC(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6)
+void *func_801777BC(Sp_80175DA8 *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6)
 {
     u32 cl;
     u32 flag;
@@ -29,14 +29,14 @@ void *func_801777BC(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6)
             t = ((u32)((u32 *)a0 - 5)) & mask;
             mask = 0x3000000;
             t = t | mask;
-            ((u32 *)a0)[0] = t;
+            a0->tag = t;
             t = ((a3 << 16) | (a2 & 0xffff)) | flag;
-            ((u32 *)a0)[2] = t;
-            ((u32 *)a0)[1] = col;
+            a0->xy.w = t;
+            a0->code.w = col;
             t = n << 3;
             t = t + 8;
             t = t | 0x4000;
-            ((u32 *)a0)[3] = cl | t;
+            a0->uv.w = cl | t;
             a0 = (void *)((u32 *)a0 + 5);
             a2 += 8;
             a1 <<= 4;
@@ -44,5 +44,5 @@ void *func_801777BC(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6)
             i++;
         } while ((s16)i < cnt);
     }
-    return a0;
+    return (void *)a0;
 }

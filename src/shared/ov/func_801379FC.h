@@ -5,8 +5,8 @@ extern s32 guess_g_GlyphUploadsLeft[]; // Names ledger: config/names.tsv guess_g
 extern s32 guess_g_TextBoxes; // Names ledger: config/names.tsv guess_g_TextBoxes
 extern s16 D_801269F4;
 extern s32 D_801269F8;
-extern void func_80138BE0(s32 a0);
-extern void func_80137BD8(s32 a0);
+extern void func_80138BE0(struct S8013A0A4 *a0);
+extern void func_80137BD8(struct S8013A0A4 *a0);
 extern void func_8013A380(void);
 void func_801379FC(void) {
     s32 i;

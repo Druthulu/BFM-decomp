@@ -4,7 +4,7 @@ extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
 extern s32 func_8014ED28();
 extern void guess_ClearMoveVector(void *a0);
-extern s32 func_8014CC28(s32 a0);
+extern s32 func_8014CC28(Unkstruct_80126B58 *a0);
 extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
 extern s32 func_8014FA04(Unkstruct_80126B58 *a0);
@@ -14,21 +14,21 @@ extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_NextStep(void *a0);
 extern int func_80155FF8(Unkstruct_80126B58 *arg, int a1);
 extern s32 D_800D4DF4;
-void func_80155C64(s32 a0) {
+void func_80155C64(Unkstruct_80126B58 *a0) {
     s32 flags;
-    *(s32 *)(a0 + 0x44) |= 2;
+    a0->unk44.s |= 2;
     guess_AddVertSpeed(a0, 0x30000);
     guess_ApplyVertSpeed(a0);
-    if (((s32 (*)(s32))func_8014ED28)(a0) != 0) {
+    if (((s32 (*)(void *))func_8014ED28)(a0) != 0) {
         guess_ClearMoveVector(a0);
     }
-    if ((*(s32 *)(a0 + 0x34) > 0) && (((s32 (*)(s32))func_8014CC28)(a0) != 0)) {
+    if ((a0->unk34 > 0) && (((s32 (*)(void *))func_8014CC28)(a0) != 0)) {
         func_801599A4((void *)a0);
         func_80159B3C((void *)a0);
         guess_SpawnSmallObjectType2(a0, 1);
         return;
     }
-    flags = ((s32 (*)(s32))func_8014FA04)(a0);
+    flags = ((s32 (*)(void *))func_8014FA04)(a0);
     if (flags & 0x4000) {
         func_801599A4((void *)a0);
         guess_SpawnSmallObjectType2(a0, 1);
@@ -41,5 +41,5 @@ void func_80155C64(s32 a0) {
         guess_SpawnSmallObjectType2(a0, 1);
         return;
     }
-    ((void (*)(s32, s32))func_80155FF8)(a0, *(u8 *)(a0 + 0x1AA));
+    ((void (*)(void *, s32))func_80155FF8)(a0, a0->unk1AA);
 }

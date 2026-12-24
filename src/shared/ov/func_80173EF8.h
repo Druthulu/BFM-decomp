@@ -6,7 +6,7 @@ extern void func_80147060(Unkstruct_80126B58 *a0);
 extern s32 func_800D128C(s32, s32);
 extern void guess_SetGameFlag(s32, s32);
 extern void func_80029514(s32);
-extern void func_80174158(s32 a0);
+extern void func_80174158(Unkstruct_80126B58 *a0);
 extern s32 func_8002A088(s32);
 extern s32 func_8002A2D4(s32);
 extern s32 func_8002A544(s32);

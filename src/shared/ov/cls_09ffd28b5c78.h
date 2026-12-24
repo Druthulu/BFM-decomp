@@ -4,8 +4,8 @@ void SHARED_FN(Unkstruct_801202A0 *self)
 {
     u16 sv[4];
     u16 scratch[4];
-    s32 obj;
-    s32 target;
+    Unkstruct_8011DB30 *obj;
+    Unkstruct_801202A0 *target;
     s32 i;
 
     SetRotMatrix((void *)(self->unk20.p + 0x54));
@@ -16,22 +16,22 @@ void SHARED_FN(Unkstruct_801202A0 *self)
     *(s16 *)&sv[2] = -0x60;
     RotTransSV(&sv[0], &sv[0], &scratch[0]);
 
-    obj = func_80132EF4(self, 0x22);
+    obj = (Unkstruct_8011DB30 *)func_80132EF4(self, 0x22);
     if (obj != 0) {
         u16 c;
-        ((Unkstruct_8011DB30 *)obj)->unk4.i.hi.u = sv[0];
-        ((Unkstruct_8011DB30 *)obj)->unk8.i.hi.u = sv[1];
+        obj->unk4.i.hi.u = sv[0];
+        obj->unk8.i.hi.u = sv[1];
         c = sv[2];
-        ((Unkstruct_8011DB30 *)obj)->unk34.i.lo.u = 0x4000;
-        ((Unkstruct_8011DB30 *)obj)->unkC.i.hi.u = c;
-        ((Unkstruct_800B5BD8 *)*(s32 *)(obj + 0x20))->head.unk2C.u = 0xC008;
+        obj->unk34.i.lo.u = 0x4000;
+        obj->unkC.i.hi.u = c;
+        ((Unkstruct_800B5BD8 *)obj->unk20.val)->head.unk2C.u = 0xC008;
     }
     for (i = 0; i < 7; i++) {
-        target = guess_SpawnActor(0x2FE, i, self);
+        target = (Unkstruct_801202A0 *)guess_SpawnActor(0x2FE, i, self);
         if (target != 0) {
-            ((Unkstruct_801202A0 *)target)->unk4.i.hi = sv[0];
-            ((Unkstruct_801202A0 *)target)->unk8.i.hi = sv[1];
-            ((Unkstruct_801202A0 *)target)->unkC.i.hi = sv[2];
+            target->unk4.i.hi = sv[0];
+            target->unk8.i.hi = sv[1];
+            target->unkC.i.hi = sv[2];
         }
     }
     guess_RequestSound(0xAE6, 0);

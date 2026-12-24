@@ -5,10 +5,10 @@ extern void guess_AddVelocityToPos_4(void *a0);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_8016B114(S800D22E4 *arg0)
 {
-    s32 s1;
+    Unkstruct_800B5BD8 *s1;
     u32 state;
     s32 cv;
-    s1 = *(s32 *)((u8 *)arg0 + 0x20);
+    s1 = (Unkstruct_800B5BD8 *)(*(s32 *)((u8 *)arg0 + 0x20));
     if ((u32)*(s32 *)((u8 *)arg0 + 0x2C) < 6U) {
         KR_AS(void, func_8016B234)();
     }
@@ -16,10 +16,10 @@ void func_8016B114(S800D22E4 *arg0)
     switch (state) {
     case 6:
     case 7:
-        cv = *(u8 *)((u8 *)s1 + 0x26) - 0x10;
-        *(u8 *)((u8 *)s1 + 0x26) = cv;
-        *(u8 *)((u8 *)s1 + 0x25) = cv;
-        *(u8 *)((u8 *)s1 + 0x24) = cv;
+        cv = s1->head.unk24.b.unk26 - 0x10;
+        s1->head.unk24.b.unk26 = cv;
+        s1->head.unk24.b.unk25.u = cv;
+        s1->head.unk24.b.unk24.u = cv;
         *(u16 *)((u8 *)arg0 + 0xA) = *(u16 *)((u8 *)arg0 + 0xA) - 2;
         break;
     case 1:

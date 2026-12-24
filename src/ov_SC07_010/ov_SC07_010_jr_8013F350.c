@@ -43,7 +43,7 @@ extern int func_8013E2C4(short *a0);
 extern void *D_801274CC;
 extern s32 func_8013E410(void);
 extern s32 func_8013E448(s32 a0);
-extern void func_8012C724(s32 a0, s32 a1);
+extern void func_8012C724(struct S8012C658 *a0, s32 a1);
 extern void func_8013E370(void);
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern s32 (*D_801274D0)(s32);

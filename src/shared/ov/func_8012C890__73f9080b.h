@@ -1,39 +1,39 @@
 /* func_8012C890 — shared body (overlay slot 0x80128158, h_exact 73f9080b). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern u16 aD801270C4_u __asm__("D_801270C4");
-s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2) {
+s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
     struct S8012C658 *src = (u8 *)a0;
-    u8 *dst = (u8 *)a1;
+    Unkstruct_801202A0 *dst = (u8 *)a1;
     u16 *d;
     s16 count;
     u16 v2, v4;
     s32 v10;
     void *obj;
 
-    *(u16 *)(dst + 0x0)  = src->unk6.u;
+    dst->unk0  = src->unk6.u;
     v2 = src->unk0.u;
-    *(u16 *)(dst + 0x6)  = v2;
-    *(u16 *)(dst + 0x88) = v2;
+    dst->unk4.i.hi.u  = v2;
+    dst->unk88.u = v2;
     v2 = src->unk2.u;
-    *(u16 *)(dst + 0xA)  = v2;
-    *(u16 *)(dst + 0x8A) = v2;
+    dst->unk8.i.hi.u  = v2;
+    dst->unk8A.u = v2;
     v4 = src->unk4.u;
-    *(u16 *)(dst + 0xC)  = 0;
-    *(u16 *)(dst + 0x8)  = 0;
-    *(u16 *)(dst + 0x4)  = 0;
-    *(u16 *)(dst + 0xE)  = v4;
-    *(u16 *)(dst + 0x8C) = v4;
-    *(u16 *)(dst + 0x70) = src->unk8.u;
-    *(u16 *)(dst + 0x72) = src->unkA.u & 0xF7FF;
-    *(u16 *)(dst + 0xFC) = src->unkE.u;
+    dst->unkC.i.lo  = 0;
+    dst->unk8.i.lo  = 0;
+    dst->unk4.i.lo  = 0;
+    dst->unkC.i.hi.u  = v4;
+    dst->unk8C.u = v4;
+    dst->unk70.u = src->unk8.u;
+    dst->unk72 = src->unkA.u & 0xF7FF;
+    dst->unkFC.u = src->unkE.u;
     v10 = src->unk10;
-    *(s32 *)(dst + 0x78) = (s32)&D_801822D4;
-    *(s32 *)(dst + 0xDC) = v10;
+    *(s32 *)((u8 *)dst + 0x78) = (s32)&D_801822D4;
+    dst->blkDC.f.unkDC.val = v10;
 
     {
         u16 *pc;
         pc = &aD801270C4_u;
-        *(u16 *)(dst + 0x36) = *pc;
+        dst->unk36.u = *pc;
         count = *(volatile u16 *)pc + 1;
         *pc = count;
         if (count == 0) {
@@ -42,22 +42,22 @@ s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2) {
     }
 
     if (a2 != 0) {
-        ((Unkstruct_801202A0 *)dst)->unk64 = a2;
-        *(s32 *)(dst + 0x68) = 0;
+        dst->unk64 = a2;
+        *(s32 *)((u8 *)dst + 0x68) = 0;
     } else {
-        *(s32 *)(dst + 0x64) = 0;
-        *(s32 *)(dst + 0x68) = (s32)src;
+        *(s32 *)((u8 *)dst + 0x64) = 0;
+        *(s32 *)((u8 *)dst + 0x68) = (s32)src;
     }
 
     src->unkA.u |= 0x8000;
-    *(u16 *)(dst + 0x2) = 0;
+    dst->unk2.u = 0;
     d = D_801274E4;
     *d &= 0xFFFE;
-    (*(void (**)(void *))(D_8011DB08 + *(u16 *)(dst + 0x0) * 4))(dst);
+    (*(void (**)(void *))(D_8011DB08 + dst->unk0 * 4))(dst);
 
     if (*d & 1) {
         s32 a1v;
-        obj = *(void **)(dst + 0x20);
+        obj = dst->unk20.p;
         if (obj != 0) {
             s32 t = *(u16 *)obj;
             if (t != 1) {
@@ -76,8 +76,8 @@ s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2) {
         return 0;
     }
 
-    if (*(s32 *)(dst + 0x64) == 0) {
-        void *o = *(void **)(dst + 0x20);
+    if (dst->unk64 == 0) {
+        void *o = dst->unk20.p;
         if (o == 0) {
             return (s32)dst;
         }
@@ -88,10 +88,10 @@ s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2) {
             }
         }
     }
-    if (*(s32 *)(dst + 0x20) != 0) {
-        *(u16 *)(*(s32 *)(dst + 0x20) + 0x8) = *(u16 *)(dst + 0x6) + *(u16 *)(dst + 0x50);
-        *(u16 *)(*(s32 *)(dst + 0x20) + 0xA) = *(u16 *)(dst + 0xA) + *(u16 *)(dst + 0x52);
-        *(u16 *)(*(s32 *)(dst + 0x20) + 0xC) = *(u16 *)(dst + 0xE) + *(u16 *)(dst + 0x54);
+    if (dst->unk20.val != 0) {
+        *(u16 *)(dst->unk20.val + 0x8) = dst->unk4.i.hi.u + dst->unk50.w.unk50.u;
+        *(u16 *)(dst->unk20.val + 0xA) = dst->unk8.i.hi.u + dst->unk50.w.unk52.u;
+        *(u16 *)(dst->unk20.val + 0xC) = dst->unkC.i.hi.u + dst->unk50.w.unk54.u;
     }
     return (s32)dst;
 }

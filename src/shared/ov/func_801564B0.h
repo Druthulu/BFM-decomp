@@ -23,7 +23,7 @@ s32 func_801564B0(Unkstruct_80126B58 *a0) {
         return 0;
     }
     v1 = rand() % 160 & 0xFFFF;
-    if ((u32)v1 < 0x51 || v1 >= *(s16 *)((u8 *)s0 + 0x2E)) {
+    if ((u32)v1 < 0x51 || v1 >= s0->unk2C.v2.unk2E) {
         return 0;
     }
     return 0x8000;
