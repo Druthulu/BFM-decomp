@@ -1,7 +1,7 @@
 /* func_801468C8 — shared body (overlay slot 0x80128158, h_exact ef82362d). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 D_8011F750;
-extern s32 D_8011F754;
+extern s32 D_8011F754[][0xB];
 u8 *func_801468C8(s32 arg0, u8 arg1) {
     u8 *var_a2;   /* $a2 — returned base ptr  */
     register u8 *var_v1 __asm__("$3");   /* $v1 — scan/store ptr     */  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B headers1) wall:sched1-order

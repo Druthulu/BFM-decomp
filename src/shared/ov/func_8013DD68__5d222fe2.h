@@ -41,8 +41,8 @@ void func_8013DD68() {
             *(u8 *)((int)puVar10 + -0x15) = c5;
             uVar2 = q[-6];
             *(u8 *)((int)puVar10 + -0xd) = 100;
-            *(u8 *)((int)puVar10 + -0x10) = (u8)(*(int*)&D_8018E7A4);
-            *(u8 *)((int)puVar10 + -0xf) = (u8)(*(int*)&D_8018E7A8);
+            *(u8 *)((int)puVar10 + -0x10) = (u8)D_8018E7A4;
+            *(u8 *)((int)puVar10 + -0xf) = (u8)D_8018E7A8;
             uVar5 = D_8018E7AC;
             *(u32 *)((int)puVar10 + -0x14) = uVar2 & 0x9ff | 0xe1000400;
             *(u8 *)((int)puVar10 + -0xe) = (u8)uVar5;

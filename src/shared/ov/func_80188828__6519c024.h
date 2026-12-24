@@ -17,14 +17,14 @@ void func_80188828(s32 a0) {
         func_801890F8((void *)self->unkD0.val);
     }
     if (self->unk84.u & 1) {
-        *(u16 *)(*(s32 *)((u8 *)self + 0x64) + 6) = *(u16 *)(*(s32 *)((u8 *)self + 0x64) + 6) - 3;
-        *(u16 *)(*(s32 *)(*(s32 *)((u8 *)self + 0x64) + 0x20) + 8) =
-            *(u16 *)(*(s32 *)(*(s32 *)((u8 *)self + 0x64) + 0x20) + 8) - 3;
+        self->unk64->unk4.i.hi.u = self->unk64->unk4.i.hi.u - 3;
+        self->unk64->unk20.h->unk8.w.unk8.u =
+            self->unk64->unk20.h->unk8.w.unk8.u - 3;
         self->unk4.i.hi.u = self->unk4.i.hi.u - 3;
     } else {
-        *(u16 *)(*(s32 *)((u8 *)self + 0x64) + 6) = *(u16 *)(*(s32 *)((u8 *)self + 0x64) + 6) + 3;
-        *(u16 *)(*(s32 *)(*(s32 *)((u8 *)self + 0x64) + 0x20) + 8) =
-            *(u16 *)(*(s32 *)(*(s32 *)((u8 *)self + 0x64) + 0x20) + 8) + 3;
+        self->unk64->unk4.i.hi.u = self->unk64->unk4.i.hi.u + 3;
+        self->unk64->unk20.h->unk8.w.unk8.u =
+            self->unk64->unk20.h->unk8.w.unk8.u + 3;
         self->unk4.i.hi.u = self->unk4.i.hi.u + 3;
     }
     {

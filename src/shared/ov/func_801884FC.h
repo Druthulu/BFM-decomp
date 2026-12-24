@@ -44,7 +44,7 @@ s32 func_801884FC(Unkstruct_801202A0 *a0) {
     if (func_80188680(a0, -0x4B, -0x1553)) {
         return 2;
     }
-    if (func_80188680(a0, (*(s16 *)&guess_g_PlayerPosX), (*(s16 *)&guess_g_PlayerPosZ))) {
+    if (func_80188680(a0, (s16)guess_g_PlayerPosX, (s16)guess_g_PlayerPosZ)) {
         return 2;
     }
     if (v1 >= -0xB54 && v1 <= -0xB45) {

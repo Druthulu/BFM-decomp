@@ -161,7 +161,7 @@ extern BigCopy D_80126DB8;/* canonical (engine_core macro): struct BigCopy — (
 extern MATRIX GsWSMATRIX[];
 extern void guess_SetMainCameraHandler(s32 a, s32 b);
 extern void func_80129FF4(void);
-extern s32 func_8012A048(void *a0, s32 a1, u8 a2);
+extern s32 func_8012A048(Unkstruct_80126948 *a0, s32 a1, u8 a2);
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
@@ -217,7 +217,7 @@ extern s32 func_8012A6D0(void* a0, void* a1);
 extern s16 func_8012A79C(s16 *a0, s16 *a1);
 extern s16 func_8012A758(void);
 extern void func_8012A7D4(SVECTOR *arg0, SVECTOR *arg1);
-extern void func_8012AAAC(void *arg0);
+extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern int func_8012ACE0(Unkstruct_801202A0 *a0);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
@@ -631,9 +631,9 @@ extern s16 D_8012752E;
 extern void func_801379D8(void);
 extern void func_801379EC(void);
 extern s32 guess_g_GlyphUploadsLeft[]; // Names ledger: config/names.tsv guess_g_GlyphUploadsLeft
-extern s32 guess_g_TextBoxes; // Names ledger: config/names.tsv guess_g_TextBoxes
-extern s16 D_801269F4;
-extern s32 D_801269F8;
+extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
+extern s16 D_801269F4[][0x26];
+extern s32 D_801269F8[][0x13];
 extern void func_80138BE0(struct S8013A0A4 *a0);
 extern void func_80137BD8(struct S8013A0A4 *a0);
 extern void func_8013A380(void);
@@ -725,7 +725,7 @@ extern void func_8013B204(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1);
 extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 extern void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2);
 extern s32 D_800A5E60;
-extern s32 func_8013AB54(s32 a0, s32 a1, s32 a2, s32 a3);
+extern s32 func_8013AB54(s32 a0, s32 a1, RECT *a2, s32 a3);
 extern void func_8013AD38(DVECTOR *flag, s32 a1, DVECTOR *out2, s8 *out3);
 extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 extern void func_8013CABC(void);
@@ -793,7 +793,7 @@ extern s32 func_80141C50(void);
 extern void func_8013F244(void);
 extern void func_8013FAF8(s16 a0, s16 a1);
 extern void func_8013E958(void);
-extern u8 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
+extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 extern u16 guess_g_MenuPadPressed; // Names ledger: config/names.tsv guess_g_MenuPadPressed
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 extern s16 D_8011514C;
@@ -843,7 +843,7 @@ extern int   func_80141100(int);
 extern s16   guess_GetMenuPanelCursorIndex(s16);
 extern s32   func_8013FFD8(s16, s32, s32 *);
 extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
-extern u32 *func_800D2650(s32 *, void *, s32, s32, s32, s32);
+extern u32 *func_800D2650(Unkstruct_8017DD28 *, void *, s32, s32, s32, s32);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
 extern void func_8013FAF8(s16 arg0, s16 arg1);
@@ -1185,7 +1185,7 @@ extern int D_8011FA24;
 extern unsigned short * func_80146750(D_87298 *a0);
 extern unsigned short * func_8014680C(D_87298 *param_1);
 extern s32 D_8011F750;
-extern s32 D_8011F754;
+extern s32 D_8011F754[][0xB];
 extern u8 * func_801468C8(s32 arg0, u8 arg1);
 extern s32 guess_g_SmallObjectPool; // Names ledger: config/names.tsv guess_g_SmallObjectPool
 extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
@@ -1711,9 +1711,9 @@ extern s32 func_80150170(Unkstruct_80126B58 *e);
 extern s32 func_8014FE60(Unkstruct_80126B58 *e);
 extern s32 func_8014FE60(Unkstruct_80126B58 *e);
 extern s32 func_80135D20(s32 a0, s32 a1, void *a2);
-extern s32 func_8014FFDC(s32 e, void *a1, void *a2);
+extern s32 func_8014FFDC(s32 e, SVECTOR *a1, void *a2);
 extern s32 func_80150150(s32 a, s32 b);
-extern s32 func_801502EC(s32 e, void *a1, void *a2);
+extern s32 func_801502EC(s32 e, SVECTOR *a1, void *a2);
 extern s32 func_80150460(s32 e, s32 a1);
 extern s32 func_80150170(Unkstruct_80126B58 *e);
 extern s32 func_80150460(s32 a, s32 b);

@@ -8,22 +8,22 @@ extern void func_8012B200(Unkstruct_801202A0 *a0);
 extern u8 D_800D387C[];
 extern u8 D_800D3888[];
 void func_80144558(Unkstruct_801202A0 *param_1) {
-    s32 s0;
+    Unkstruct_800B5BD8 *s0;
     s0 = ((s32 (*)(void))guess_AllocSpriteObjectHigh)();
     if (s0 == 0) {
         guess_FreeActorDuringSpawn(param_1);
     } else {
-        param_1->unkCC.val = s0;
+        param_1->unkCC.s = s0;
         func_8001CC3C(s0, 0, 0, 0);
-        *(s32 *)(s0 + 0x20) = (s32)D_800D387C;
-        *(u8 *)(s0 + 0x27) = 0x9C;
-        *(u16 *)(s0 + 0x1A) = 0x3000;
-        *(u16 *)(s0 + 0x18) = 0x3000;
-        *(u32 *)(s0 + 4) = *(u32 *)(s0 + 4) | 0x50000000;
-        guess_StartPairSequence(s0, (s32)((u8 *)param_1 + 0xD0), (s32)D_800D3888);
-        *(u16 *)(s0 + 8) = param_1->unk4.i.hi.u;
-        *(u16 *)(s0 + 0xA) = param_1->unk8.i.hi.u;
-        *(u16 *)(s0 + 0xC) = param_1->unkC.i.hi.u;
+        s0->head.unk20.s = (s32)D_800D387C;
+        s0->head.unk24.b.unk27.u = 0x9C;
+        s0->head.unk18.w.unk1A.u = 0x3000;
+        s0->head.unk18.w.unk18.u = 0x3000;
+        s0->head.unk4.u = s0->head.unk4.u | 0x50000000;
+        guess_StartPairSequence(&s0->head, (s32)((u8 *)param_1 + 0xD0), (s32)D_800D3888);
+        s0->head.unk8.w.unk8.u = param_1->unk4.i.hi.u;
+        s0->head.unk8.w.unkA.u = param_1->unk8.i.hi.u;
+        s0->head.unk8.w.unkC.u = param_1->unkC.i.hi.u;
         param_1->unk2.u = 1;
         func_8012B200(param_1);
     }

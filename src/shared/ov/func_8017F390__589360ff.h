@@ -22,7 +22,7 @@ void func_8017F390(Unkstruct_801202A0 *a0)
     state = a0->unk34.u;
     switch (state) {
     case 0:
-        v0 = (s32) *(s16 *)&guess_g_PlayerPosZ - (s32) a0->unkC.i.hi.s;
+        v0 = (s32) (s16)guess_g_PlayerPosZ - (s32) a0->unkC.i.hi.s;
         if (v0 < 0) {
             v0 = -v0;
         }

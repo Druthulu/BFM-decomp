@@ -223,8 +223,8 @@ void func_801E855C(void) {
 
 void func_801E85E8(void) {
     extern Cmd_80178D40 *D_801E7AAC;
-    extern char D_801E79DC[10];
-    D_801E7AAC->a.w = *(s32 *)&D_801E79DC;
+    extern s32 D_801E79DC;
+    D_801E7AAC->a.w = D_801E79DC;
 }
 
 
@@ -285,7 +285,7 @@ void func_801E868C(Unkstruct_801202A0 *a0) {
     } else {
         guess_InitModelObject(v0, (s32)&D_801EFADC);
         ptr = a0->unk68;
-        *(s32 *)&D_801EFB10 = 0;
+        D_801EFB10 = 0;
         ptr->unkC.s = 0x7FFF;
         a0->unk2.s = 1;
         guess_StartActorSequence((s32)a0, (s32)&D_801BA448);
@@ -293,7 +293,7 @@ void func_801E868C(Unkstruct_801202A0 *a0) {
         a0->unk34.u = 0;
         func_80178B18((s32)a0, (s32)&D_801E8818);
         v0 = guess_GetStoryProgress();
-        *(s32 *)&D_801EFB0C = v0;
+        D_801EFB0C = v0;
     }
 }
 

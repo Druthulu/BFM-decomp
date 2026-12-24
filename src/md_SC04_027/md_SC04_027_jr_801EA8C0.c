@@ -15,7 +15,7 @@ extern void func_801E7F38(void);
 extern void func_801E7FD8(void);
 extern void func_801E8104(void);
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-extern u8 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
+extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 extern u8 D_800B9A15;
 extern s16 D_80115126;
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -35,7 +35,7 @@ extern void func_801E8200(void);
 extern void func_800D2624(void);
 extern void func_801E821C(void);
 extern s32 guess_SjisToGlyphCodes(u8 *, u8 *);
-extern u32 *func_800D2650(u32 *, u8 *, s16, s16, s32, s32);
+extern u32 *func_800D2650(Unkstruct_8017DD28 *, u8 *, s16, s16, s32, s32);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s16, s32);
 extern u32 *func_800D29F8(s32, u32 *, void *, s16, s32);
 extern s32 func_801E8D70(s32, s16, s16, s16, s32 *);

@@ -283,7 +283,7 @@ void func_800CB4F0(Unkstruct_8011D030 *arg0) {
     int mtx[8];
     Unkstruct_80126B58 *s3;
     Unkstruct_8001C9D0 *s2;
-    s32 t;
+    Unkstruct_8001C9D0 *t;
 
     s3 = arg0->unk34.pl;
     s2 = func_801465E4();
@@ -299,9 +299,9 @@ void func_800CB4F0(Unkstruct_8011D030 *arg0) {
     sv[2] = arg0->unkC.i.hi.u - 0x24;
     KR_AS(void, guess_ObjRotTransSV)(s3, sv, sv);
 
-    t = s3->unk20.val;
-    *(Blk16 *)((char *)arg0 + 0x38) = *(Blk16 *)(t + 0x34);
-    *(Blk16 *)((char *)arg0 + 0x48) = *(Blk16 *)(t + 0x44);
+    t = s3->unk20.m;
+    *(Blk16 *)((char *)arg0 + 0x38) = *(Blk16 *)((u8 *)t + 0x34);
+    *(Blk16 *)((char *)arg0 + 0x48) = *(Blk16 *)((u8 *)t + 0x44);
 
     arg0->unk38.f.unk4C = sv[0];
     arg0->unk38.f.unk50 = sv[1];

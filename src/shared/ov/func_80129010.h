@@ -19,9 +19,9 @@ void func_80129010(void) {
             fp = (void (*)(void *))(*(s32 *)((idx << 2) + (D_80126AEC[0])));
             fp(s1);
             if (s1->unk20.val != 0) {
-                *(s16 *)(s1->unk20.val + 0x8) = s1->unk4.i.hi.u;
-                *(s16 *)(s1->unk20.val + 0xA) = s1->unk8.i.hi.u;
-                *(s16 *)(s1->unk20.val + 0xC) = s1->unkC.i.hi.u;
+                s1->unk20.h->unk8.w.unk8.s = s1->unk4.i.hi.u;
+                s1->unk20.h->unk8.w.unkA.s = s1->unk8.i.hi.u;
+                s1->unk20.h->unk8.w.unkC.s = s1->unkC.i.hi.u;
             }
         }
         i++;

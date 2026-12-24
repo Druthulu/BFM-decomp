@@ -13,7 +13,7 @@ s32 func_8013EE10() {
     u16 *c;
     s32 sp10[2];
 
-    guess_g_MenuPacketPtr = *(s32 *)&guess_g_MenuPacketBases[(u16)guess_g_DoubleBufferIndex * 4];
+    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[(u16)guess_g_DoubleBufferIndex];
     func_8013FAF8(0, 5);
     for (i = 0; i < 5; i++) {
         s32 t = guess_g_MenuPanelSlide[i].f0 * 3 >> 2;

@@ -123,7 +123,7 @@ extern s32 D_8011F9D0;
 extern s32 func_80146608(s32 a0, s32 a1, s32 a2, s32 a3, s16 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13);
 extern void func_801466B4(u16 a0, void *a1, s32 a2, s32 a3, s32 arg5);
 extern s32 D_8011F750;
-extern s32 D_8011F754;
+extern s32 D_8011F754[][0xB];
 extern u8 * func_801468C8(s32 arg0, u8 arg1);
 extern s32 guess_g_SmallObjectPool; // Names ledger: config/names.tsv guess_g_SmallObjectPool
 extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
@@ -964,7 +964,7 @@ extern unsigned short D_8018154C[];
 extern void func_80156A1C(s32 param_1, s32 param_2);
 extern s32 D_801150E0[];
 extern void func_80156A88(s32 a0, Rec14_80156044 *a1);
-extern void func_80156B74(s32 param_1, u32 param_2, u8 *param_3);
+extern void func_80156B74(Unkstruct_80126B58 *param_1, u32 param_2, u8 *param_3);
 extern void func_80156ECC(int param_1, int param_2, SVECTOR *param_3, SVECTOR *param_4, SVECTOR *param_5);
 extern void func_80156FA8(SVECTOR *param_1, s16 *param_2, s16 *param_3);
 extern s32 func_80157158(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, u16 a10, s32 a11, s32 a12);
@@ -1838,7 +1838,7 @@ extern s32 func_8016C49C(Unkstruct_8011D030 *param_1_arg);
 extern s32 VectorNormalSS(void *a0, void *a1);
 extern void func_8016C74C(Unkstruct_8011D030 *a0, SVECTOR *a1, s32 a2, s32 a3, s32 a4);
 extern short func_8016CF04(Unkstruct_8011D030 *a0, s32 a1);
-extern void func_8016C83C(s32 a0);
+extern void func_8016C83C(Unkstruct_8011D030 *a0);
 extern void (*D_801824E8[])(void);
 extern void func_8016CB84(Unkstruct_80126B58 *a0);
 extern short func_8016CF04(Unkstruct_8011D030 *param_1, s32 param_2);
@@ -1847,7 +1847,7 @@ extern void func_8016D19C(Unkstruct_8011D030 *a0);
 extern void (*D_8018250C[])(void);
 extern void func_8016D428(Unkstruct_80126B58 *a0);
 extern void func_8016D464(Unkstruct_8011D030 *a0);
-extern void func_8016D4DC(s32 a0);
+extern void func_8016D4DC(Unkstruct_8011D030 *a0);
 extern void func_8016D5EC(s32 *a0);
 extern short func_8016CBC0(void);
 extern void func_8016D64C(int param_1);
@@ -2545,8 +2545,8 @@ extern void func_80178D18(void);
  * identical to jtbl_801D8E24's.
  *
  * Byte-derived structure (the levers that cracked it):
- *  1. NO status variable. Every case stores `(*(s16*)&D_8018FB24) = K` DIRECTLY. The shared
- *     `sh $v0, (*(s16*)&D_8018FB24)` at .L80179AEC is a jump2 CROSS-JUMP merge of those stores:
+ *  1. NO status variable. Every case stores `D_8018FB24 = K` DIRECTLY. The shared
+ *     `sh $v0, D_8018FB24` at .L80179AEC is a jump2 CROSS-JUMP merge of those stores:
  *     find_cross_jump's FIRST call (minimum=1, vs the code before the target label)
  *     matches that 1 insn, and because it succeeds the jump_chain loop (minimum=2) is
  *     SKIPPED -- which is what BLOCKS the deeper, wrong 3-insn merges of the identical
@@ -2557,7 +2557,7 @@ extern void func_80178D18(void);
  *     there with NO explicit `default:` label.
  *  3. arg0/arg1/pv are STRUCT pointers. gcc-2.7.2 sched alias (sched.c true_dependence)
  *     only lets a MEM_IN_STRUCT varying-address load hoist above a non-MEM_IN_STRUCT
- *     fixed-address store (the (*(s16*)&D_8018FB24) store). Raw `*(T *)(int + off)` casts get
+ *     fixed-address store (the D_8018FB24 store). Raw `*(T *)(int + off)` casts get
  *     MEM_IN_STRUCT_P = 0 and block that hoist -> stray nops.
  *  4. g = &D_8018FA80 stays a plain `s16 *` (NOT a struct ptr) so its varying,
  *     non-in-struct stores keep their order w.r.t. the loads.
@@ -2591,7 +2591,7 @@ extern void func_80178D18(void);
  *     block, but CANNOT propagate it into the loop body -> the copy is emitted.
  *     (Assigning `fp5c` BEFORE the test gives one pseudo and no copy -- what we had.)
  *
- * 11. CROSS-JUMP-MERGED `(*(s16*)&D_8018FB24) = 3` (residual #2). `if (i != 10) { (*(s16*)&D_8018FB24) = 3;
+ * 11. CROSS-JUMP-MERGED `D_8018FB24 = 3` (residual #2). `if (i != 10) { D_8018FB24 = 3;
  *     break; }` lets jump2 tail-merge the `lui/sh` into the shared .L80179AEC tail and
  *     reorg steal the `li 3` into the `bne` delay slot. Storing it unconditionally
  *     BEFORE the `if` blocks the merge and costs 3 inline insns.

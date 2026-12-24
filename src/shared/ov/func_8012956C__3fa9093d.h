@@ -13,14 +13,14 @@ void func_8012956C(void) {
     extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
     extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
     GsBG *sp10;
-    u8 *afbase;
+    Unkstruct_8012956C *afbase;
     GsMAP *sp0;
     Ent_956C *base;
     s32 i;
 
     sp10 = (GsBG *)0x1F800010;
     sp0 = (GsMAP *)0x1F800000;
-    afbase = (u8 *)&guess_g_RenderWork;
+    afbase = (Unkstruct_8012956C *)((u8 *)&guess_g_RenderWork);
     if (D_80114EE0 == 0) {
         return;
     }
@@ -68,9 +68,9 @@ void func_8012956C(void) {
 
 
                 if (base->f36 == 0) {
-                    GsSortFastBg(sp10, &guess_g_OrderingTables[(*(u16 *)(afbase + 0xA3D2)) * 0x14], base->f34);
+                    GsSortFastBg(sp10, &guess_g_OrderingTables[(afbase->unkA3D2) * 0x14], base->f34);
                 } else {
-                    GsSortBg(sp10, &guess_g_OrderingTables[(*(u16 *)(afbase + 0xA3D2)) * 0x14], base->f34);
+                    GsSortBg(sp10, &guess_g_OrderingTables[(afbase->unkA3D2) * 0x14], base->f34);
                 }
             }
             break;

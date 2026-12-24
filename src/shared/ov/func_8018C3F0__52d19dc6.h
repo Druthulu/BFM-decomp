@@ -17,10 +17,10 @@ s32 func_8018C3F0(Unkstruct_801202A0 *a0)
     if (func_8012BD14(field) >= 0x6401) {
         return 0;
     }
-    if (*(s16 *)&guess_g_PlayerPosX >= 0x281) {
+    if ((s16)guess_g_PlayerPosX >= 0x281) {
         return 0;
     }
-    if (*(s16 *)&guess_g_PlayerPosZ < -0x380) {
+    if ((s16)guess_g_PlayerPosZ < -0x380) {
         return 0;
     }
     p = (Unkstruct_801202A0 *)(((s32 *)a0->unk64));

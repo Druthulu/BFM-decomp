@@ -18,7 +18,7 @@ s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3)
     u16 k, off;
     u16 cnt;
     u16 *cp, *lst;
-    u8 *s0;
+    S0_801347A0 *s0;
     u16 raw;
     u32 hib;
     u16 harg;
@@ -58,19 +58,19 @@ s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3)
         hib = raw & 0x8000;
         harg = hib;
         if (hib == 0) {
-            s0 = p18 + raw * 18;
+            s0 = (S0_801347A0 *)(p18 + raw * 18);
         } else {
-            s0 = p1C + (raw & 0x7fff) * 22;
+            s0 = (S0_801347A0 *)(p1C + (raw & 0x7fff) * 22);
         }
         ret = (s16)func_80133CD4((s16)(harg | flag), s0, p10, p0C);
         if (ret != 0) {
             if (ret > 0)
-                D_8018E6F8 = *(u16 *)s0;
+                D_8018E6F8 = s0->f0.u;
             return 1;
         }
         lst++;
         if (D_8018E6F4 != 0) {
-            D_8018E6F8 = *(u16 *)s0;
+            D_8018E6F8 = s0->f0.u;
             return 0;
         }
     }

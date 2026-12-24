@@ -3,7 +3,7 @@
 extern void guess_AddVelocityToPos_4(void *a0);
 extern short func_8016CF04(Unkstruct_8011D030 *param_1, s32 param_2);
 void func_8016D464(Unkstruct_8011D030 *a0) {
-    u8 *s1 = *(u8 **)((u8 *)a0 + 0x34);
+    u8 *s1 = (u8 *)a0->unk34.e;
     s32 v0;
     guess_AddVelocityToPos_4((s32)a0);
     func_8016CF04((s32)a0, 1);

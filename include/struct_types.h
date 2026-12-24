@@ -2219,22 +2219,17 @@ struct Vec {
         struct { u8 unk0[12]; } v1;
     } unk0;
 }; /* size = 0xc */
-typedef struct {
-    /* 0x0000 */ union {
-        struct { s16 unk00; s16 unk02; } v0;
-        struct { s32 unk0; } v1;
-    } unk0;
-    /* 0x0004 */ s16 unk04;
-    /* 0x0006 */ s16 unk06;
-    /* 0x0008 */ s16 unk08;
-    /* 0x000a */ s16 unk0A;
-    /* 0x000c */ s16 unk0C;
-    /* 0x000e */ s16 unk0E;
-    /* 0x0010 */ u8 unk10;
-    /* 0x0011 */ u8 unk11;
-    /* 0x0012 */ u8 unk12;
-    /* 0x0013 */ u8 unk13;
-    /* 0x0014 */ s32 unk14;
+typedef struct { /* VAB slot, D_800A463C[5]; base 0x800A463C (T22.c76 j50: was read from 0x800A4640) */
+    /* 0x0000 */ s32 unk0; /* SPU address */
+    /* 0x0004 */ s16 unk4; /* id */
+    /* 0x0006 */ s16 unk6; /* vab */
+    /* 0x0008 */ s16 unk8;
+    /* 0x000a */ s16 unkA;
+    /* 0x000c */ s16 unkC;
+    /* 0x000e */ u8 padE[0x2];
+    /* 0x0010 */ s32 unk10; /* body */
+    /* 0x0014 */ u8 unk14; /* flag */
+    /* 0x0015 */ u8 pad15[0x3];
 } Rsc24; /* size = 0x18 */
 typedef RenderHead F20T;
 typedef H16 H2;

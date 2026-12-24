@@ -4,7 +4,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
 
     extern u16 D_80078EAC;
     extern u8 D_80078EB1;
-    extern short D_800BA2BA;
+    extern s16 D_800BA2BA[][2];
     u16 idx1 = D_80078EAC;
     u8 idx2 = D_80078EB1;
     Unkstruct_80180CCC_2 *ptr = a0->unkD0.r;

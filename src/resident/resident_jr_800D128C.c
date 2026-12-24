@@ -533,7 +533,7 @@ s32 func_800D17B8(s32 arg0) {
             D_800AE6B4 = &D_80159698;
             D_800AE6BC = 0;
         } else {
-            void *t = *(void **)((u8 *)v + 4);
+            void *t = (void *)v->unk0.v0.w[1];
             D_800AE6BC = 0;
             D_80114EA8 = 0;
             D_800AE6B4 = t;
@@ -1413,7 +1413,7 @@ void func_800D2624(void) {
 #define addPrim_800D2650(ot, p) (setaddr_800D2650(p, getaddr_800D2650(ot)), \
                                  setaddr_800D2650(ot, p))
 
-u32 *func_800D2650(u32 *param_1, u8 *param_2, short param_3, short param_4, int a5, u32 a6)
+u32 *func_800D2650(Unkstruct_8017DD28 *param_1, u8 *param_2, short param_3, short param_4, int a5, u32 a6)
 {
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -1435,8 +1435,8 @@ u32 *func_800D2650(u32 *param_1, u8 *param_2, short param_3, short param_4, int 
             switch (sVar2) {
             case 0x1850:
             case 0x1858:
-                *(short *)((u8 *)param_1 + 8) = param_3 + 4;
-                *(short *)((u8 *)param_1 + 0xA) = param_4 - 7;
+                param_1->unk8 = param_3 + 4;
+                param_1->unkA = param_4 - 7;
                 break;
             case 0x3870:
                 param_3 = param_3 + 7;
@@ -1451,27 +1451,27 @@ u32 *func_800D2650(u32 *param_1, u8 *param_2, short param_3, short param_4, int 
                 param_2 = param_2 + 2;
                 continue;
             default:
-                *(short *)((u8 *)param_1 + 8) = param_3;
-                *(short *)((u8 *)param_1 + 0xA) = param_4;
+                param_1->unk8 = param_3;
+                param_1->unkA = param_4;
                 param_3 = param_3 + 7;
                 break;
             }
-            *param_1 = 0x04000000;
-            *(u32 *)((u8 *)param_1 + 4) = code;
-            ((u8 *)param_1)[0xC] = *param_2;
+            param_1->tag.w = 0x04000000;
+            param_1->unk4 = code;
+            param_1->unkC = *param_2;
             param_2 = param_2 + 1;
             sVar2 = 8;
             bVar1 = *param_2;
             param_2 = param_2 + 1;
-            *(short *)((u8 *)param_1 + 0xE) = clut;
-            ((u8 *)param_1)[0xD] = bVar1;
-            *(short *)((u8 *)param_1 + 0x10) = sVar2;
-            *(short *)((u8 *)param_1 + 0x12) = sVar2;
+            param_1->unkE = clut;
+            param_1->unkD = bVar1;
+            param_1->unk10 = sVar2;
+            param_1->unk12 = sVar2;
             addPrim_800D2650(&OT_800D2650[2], param_1);
-            param_1 = param_1 + 5;
+            param_1 = (u32 *)param_1 + 5;
         } while (*param_2 < 0x80);
     }
-    return param_1;
+    return (void *)param_1;
 }
 
 
@@ -1880,7 +1880,7 @@ extern s32 func_800167F0(s32 arg0);
 //   - store order: field_0x19 = 0xA  THEN  field_0x15 = v+1  (asm sb 0x19 before sb 0x15);
 //     gcc hoists the lbu 0x15.
 
-extern void func_800D3348(u8 *arg0);
+extern void func_800D3348(Unkstruct_80126B58 *arg0);
 extern void func_8016EDEC(s32 _arg0, s32 _arg1, s32 _arg2);
 
 
@@ -2127,8 +2127,8 @@ extern void func_8016F0E4(Unkstruct_80126B58 *);
 
 extern void (*D_800D3AA4[])(void);
 
-void func_800D3348(u8 *arg0) {
-    D_800D3AA4[*(u8 *)(arg0 + 0x214)]();
+void func_800D3348(Unkstruct_80126B58 *arg0) {
+    D_800D3AA4[arg0->unk214.u]();
 }
 
 void func_800D3384(Unkstruct_80126B58 *arg0) {

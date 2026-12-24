@@ -5,9 +5,9 @@ void func_8017B940(void *arg0)
     s32 buf[3];
 
     D_8012694C = 2;
-    buf[0] = (*(s16 *)&guess_g_PlayerPosX) - (aD8018F994_s);
-    buf[1] = (*(s16 *)&guess_g_PlayerPosY) - (aD8018F996_s);
-    buf[2] = (*(s16 *)&guess_g_PlayerPosZ) - (aD8018F998_s);
+    buf[0] = (s16)guess_g_PlayerPosX - (aD8018F994_s);
+    buf[1] = (s16)guess_g_PlayerPosY - (aD8018F996_s);
+    buf[2] = (s16)guess_g_PlayerPosZ - (aD8018F998_s);
     (aD8018F99C_s) = buf[0];
     (aD8018F99E_s) = buf[1];
     (aD8018F9A0_s) = buf[2];

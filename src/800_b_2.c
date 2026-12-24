@@ -2278,18 +2278,18 @@ void func_8002F248(s32 arg0, s32 arg1) {
  * TU-placement note (src/800.c): this function's INCLUDE_ASM sits at ~line 9410,
  * BEFORE the file declares `typedef struct Owner4EE8 {...}` (~9756, whose first
  * 0x14 bytes are an opaque pad00 that THIS function is the one to break out into
- * fields) and BEFORE `typedef ... Rsc24` / `extern Rsc24 D_800A4640[];` (~10860/10885).
+ * fields) and BEFORE `typedef ... Rsc24` / `extern Rsc24 D_800A463C[];` (~10860/10885).
  * So local equivalents are declared here.
  *
  * The two object externs are declared at BLOCK scope on purpose. A second
- * FILE-scope declaration of D_800A4640 / D_800A4EE8 with a different (local)
+ * FILE-scope declaration of D_800A463C / D_800A4EE8 with a different (local)
  * struct type is a hard error under the pinned cc1 ("conflicting types for
- * `D_800A4640'", rc=33) once the real ones appear later in the TU; the same
+ * `D_800A463C'", rc=33) once the real ones appear later in the TU; the same
  * pair at block scope is only a warning ("type mismatch with previous external
  * decl") and compiles clean. Codegen is identical either way -- verified.
  */
 
-/* D_800A4640 element -- same layout as the TU's own `Rsc24` (src/800.c ~13288,
+/* D_800A463C element -- same layout as the TU's own `Rsc24` (src/800.c ~13288,
  * declared later in the file than this function's INCLUDE_ASM slot, so it
  * can't be named directly here). Spelled with the TU's own typedef NAME
  * ("Rsc24", block-scoped -- shadows harmlessly, since the file-scope typedef
@@ -2313,7 +2313,7 @@ void func_8002F248(s32 arg0, s32 arg1) {
 extern s16 D_800A4EF0;
 
 s32 func_8002F4E4(u8 *a0) {
-    extern Rsc24 D_800A4640[];
+    extern Rsc24 D_800A463C[];
     extern Unkstruct_8002F4E4 *D_800A4EE8;
     Unkstruct_8002F4E4 *a2;
     s32 idx;
@@ -2334,7 +2334,7 @@ s32 func_8002F4E4(u8 *a0) {
     }
 
     idx = a0[2];
-    lvl = D_800A4640[idx].unk0.v0.unk00;
+    lvl = D_800A463C[idx].unk4;
 
     if (lvl < a2->unk4) {
         return 0;
@@ -2638,7 +2638,7 @@ extern void func_800415A8(s32);
 extern struct Vec D_80064D49[];
 extern u8    D_80064D4D[];
 extern Rsc24 D_800A463C[];
-extern Rsc24 D_800A4640[];
+extern s16   D_800A4640[]; /* Rsc24.unk4 */
 extern s16   D_800A4642[];
 extern u8    D_800A4650[];
 extern s32   D_800A46C8;
@@ -2864,7 +2864,7 @@ extern struct Vec D_80064D49[];
 extern u8    D_80064D4A[];
 extern u8    D_80064D4E[];
 extern Rsc24 D_800A463C[];
-extern Rsc24 D_800A4640[];
+extern s16   D_800A4640[]; /* Rsc24.unk4 */
 extern s16   D_800A4642[];
 extern s16   D_800A4644[];
 extern s16   D_800A4648[];
@@ -2911,7 +2911,7 @@ s32 func_8002FF0C(s32 a0, s32 a1) {
         if (v1 != 0 && v1 != D_80064D4A[a0 * 12]) {
             t = CAST_ALIAS(s16, (u8 *)D_800A4648, i);
             D_800C532A[t * 2] = -1;
-            do {  // !FAKE: do-while — sched1 LOOP-note barrier, sched.c:2058-2074: keeps the zero stores after the D_800C532A store (the Rsc24 field spelling D_800A4640[b].unk04/.unk08 needs none; identical only after linking) (P36 S104 e31 minimum-lever)
+            do {  // !FAKE: do-while — sched1 LOOP-note barrier, sched.c:2058-2074: keeps the zero stores after the D_800C532A store (the Rsc24 field spelling D_800A463C[b].unk8/.unkC needs none; identical only after linking) (P36 S104 e31 minimum-lever)
                 CAST_ALIAS(s16, (u8 *)D_800A4644, i) = 0;
                 CAST_ALIAS(s16, (u8 *)D_800A4648, i) = 0;
             } while (0);
@@ -2928,7 +2928,7 @@ s32 func_8002FF0C(s32 a0, s32 a1) {
         CAST_ALIAS(s16, (u8 *)D_800A4640, idx24) = a0;
         D_800A46D0 = a0;
         D_800A46BC = a1;
-        do {  // !FAKE: do-while — sched1 LOOP-note barrier, sched.c:2058-2074: keeps the D_800A464C store ahead of the D_80064D4E load (the field spelling *(s32 *)&D_800A4640[b].unk0C needs none; identical only after linking) (P36 S104 e31 minimum-lever)
+        do {  // !FAKE: do-while — sched1 LOOP-note barrier, sched.c:2058-2074: keeps the D_800A464C store ahead of the D_80064D4E load (the field spelling D_800A463C[b].unk10 needs none; identical only after linking) (P36 S104 e31 minimum-lever)
             CAST_ALIAS(s32, (u8 *)D_800A464C, idx24) = a1;
         } while (0);
         if (D_80064D4E[j12] != 0) {
@@ -2993,7 +2993,7 @@ s32 func_800301A4(void)
 extern struct Vec D_80064D49[];
 extern u8    D_80064D4A[];
 extern Rsc24 D_800A463C[];
-extern Rsc24 D_800A4640[];
+extern s16   D_800A4640[]; /* Rsc24.unk4 */
 extern s16   D_800A4642[];
 extern s16   D_800A4644[];
 extern s16   D_800A4648[];
@@ -3050,7 +3050,7 @@ int func_800301C8(int entry, s32 a1, s32 a2) {
             if (h != D_80064D4A[entry * 12]) {
                 s32 n = CAST_ALIAS(s16, (u8 *)D_800A4648, k);
                 D_800C532A[n * 2] = -1;
-                do {  // !FAKE: do-while — sched1 LOOP-note barrier, sched.c:2058-2074: keeps the zero stores after the D_800C532A store (the Rsc24 field spelling D_800A4640[b].unk04/.unk08 needs none; identical only after linking) (P36 S104 e23 minimum-lever)
+                do {  // !FAKE: do-while — sched1 LOOP-note barrier, sched.c:2058-2074: keeps the zero stores after the D_800C532A store (the Rsc24 field spelling D_800A463C[b].unk8/.unkC needs none; identical only after linking) (P36 S104 e23 minimum-lever)
                     CAST_ALIAS(s16, (u8 *)D_800A4644, k) = 0;
                     CAST_ALIAS(s16, (u8 *)D_800A4648, k) = 0;
                 } while (0);
@@ -3075,10 +3075,10 @@ int func_800301C8(int entry, s32 a1, s32 a2) {
         vab = SsVabOpenHeadSticky(a1, -1, CAST_ALIAS(s32, (u8 *)D_800A463C, k2));
         bs = (s32)p - 0x98;
         {
-            s32 adr;
+            s32 adr; /* row - 4 */
             adr = k2 + bs;
             D_800A46D2 = vab;
-            *(s16 *)(adr + 0xA) = vab;
+            ((Rsc24 *)(adr + 4))->unk6 = vab;
         }
         if ((s16)vab == -1) {
             D_800A4650[k2] = 1;
@@ -3230,7 +3230,7 @@ extern u8    D_8006AEF4;
 extern s16   D_800A46CC;
 extern s16   D_800A46CE[];
 extern s16   D_800A46D2[];
-extern Rsc24 D_800A4640[];
+extern Rsc24 D_800A463C[];
 extern A12   D_80064D44[];
 extern s32   D_80065504[];
 extern B12 *D_8006A970[];
@@ -3269,7 +3269,7 @@ s32 func_80030730(void) {
     n0 = e->pad04[0];
     D_800760F4 = n0;
     if (n0 == 0) {
-        *(u8 *)((u8 *)D_800A4640 + k + 0x10) = 0;
+        *(u8 *)((u8 *)D_800A463C + k + 0x14) = 0;
         D_800A46CC = 0;
         return 1;
     }
@@ -3281,9 +3281,9 @@ s32 func_80030730(void) {
     n = 10;
     if (D_800760F4 < 11) {
         if (e->unk06 != 0) {
-            *(s16 *)((u8 *)D_800A4640 + k + 0x06) = e->unk07;
-            D_800A4640[D_800A46CE[0]].unk04 = e->unk06;
-            D_800A4640[D_800A46CE[0]].unk08 = e->unk08;
+            *(s16 *)((u8 *)D_800A463C + k + 0x0A) = e->unk07;
+            D_800A463C[D_800A46CE[0]].unk8 = e->unk06;
+            D_800A463C[D_800A46CE[0]].unkC = e->unk08;
             D_800C532A[e->unk08 * 2] = D_800A46CE[0];
         }
         n = D_800760F4;
@@ -3308,7 +3308,7 @@ s32 func_80030730(void) {
     }
 
     if (D_800760F4 == 0) {
-        D_800A4640[D_800A46CE[0]].unk10 = 0;
+        D_800A463C[D_800A46CE[0]].unk14 = 0;
         D_800A46CC = 0;
         return 1;
     }
@@ -5668,25 +5668,25 @@ extern void func_80030D80(Ent30D80 *arg0, s16 arg1);
 
 void func_8003350C(s32 arg0, s32 arg1) {
     u8 *base;
-    u8 *e;
+    Ent30D80 *e;
     s32 off;
     Ent30D80 *p;
     s32 i;
 
     off = arg0 * 0x54;
     base = (u8 *)D_800A46E8;
-    e = base + off;
+    e = (Ent30D80 *)(base + off);
     p = (Ent30D80 *)(base + 0x2A0);
     for (i = 0; i < 8; i++) {
-        if ((e + i)[0xE] != 0) {
-            (e + i)[0xE] = 0;
+        if (((u8 *)e + i)[0xE] != 0) {
+            ((u8 *)e + i)[0xE] = 0;
             p[i].unk38.v0.unk40.v0.unk40 = 0;
             if (p[i].unk4E != 0) {
                 func_80030D80(&p[i], arg1);
             }
         }
     }
-    *(u16 *)e = 0;
+    e->unk00.u = 0;
 }
 
 

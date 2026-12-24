@@ -663,9 +663,9 @@ void func_801A0DA4(Unkstruct_801202A0 *a0) {
 
 extern u16 D_801F43C0;
 extern u8 D_801A68D4[];
-extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
-extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
+extern s16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
+extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
+extern s16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern u16 D_801F4310[];
 extern u16 D_801F4312;
 extern u16 D_801F4314;
@@ -1178,9 +1178,9 @@ void func_801A1724(Unkstruct_801202A0 *arg0) {
 
 
 extern u8  D_801A68FC[];
-extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
-extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
+extern s16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
+extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
+extern s16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern s32 guess_g_PlayerModelPtr[]; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
 extern void func_8012EC04(Unkstruct_801202A0 *a0, s32 a1, MATRIX *a2);
@@ -1865,7 +1865,7 @@ void func_801A2658(Unkstruct_801202A0 *arg0, SVECTOR *arg1) {
             ent->unk10.val.s = rcos(i) * 320;
             ent->unk18.val.s = rsin(i) * 320;
             ent->unk34.i.lo.s = 0x4000;
-            ((Unkstruct_800B5BD8 *)ent->unk20.val)->head.unk2C.u = 0xC002;
+            ent->unk20.spr->head.unk2C.u = 0xC002;
         }
     }
 
@@ -2236,16 +2236,16 @@ void func_801A3034(void) {
 }
 
 
-extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
-extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
+extern s16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
+extern s16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern s32 ratan2(s32 a0, s32 a1);
 
 s32 func_801A3054(Unkstruct_801202A0 *s0, SVECTOR *a1, s32 s1) {
     s32 v0;
     s32 v1;
 
-    v0 = ratan2(a1->vz - *(s16 *)&guess_g_PlayerPosZ,
-                *(s16 *)&guess_g_PlayerPosX - a1->vx);
+    v0 = ratan2(a1->vz - guess_g_PlayerPosZ,
+                guess_g_PlayerPosX - a1->vx);
     v0 = ((v0 - 0x400) & 0xFFF) - s0->unk20.h->unk10.w.unk12.s;
     v1 = v0 & 0xFFF;
     if (v1 < 0x800) {
@@ -2609,9 +2609,9 @@ void func_801A3788(Unkstruct_801202A0 *arg0) {
 
     *(SVECTOR *)(arg0->unk20.p + 0x10) = *(SVECTOR *)(s1->unk20.val + 0x10);
 
-    CAST_WIDTH(s32, (u8 *)arg0, 0x4) = s1->unk4.val;
-    CAST_WIDTH(s32, (u8 *)arg0, 0x8) = s1->unk8.val;
-    CAST_WIDTH(s32, (u8 *)arg0, 0xC) = s1->unkC.val;
+    arg0->unk4.val = s1->unk4.val;
+    arg0->unk8.val = s1->unk8.val;
+    arg0->unkC.val = s1->unkC.val;
 
     v1 = arg0->unk34.u;
 
@@ -3228,10 +3228,10 @@ void func_801A48A8(void *arg0) {
     s1->head.unk4.s = s1->head.unk4.s | 0x50000000;
     s1->head.unk2C.u = s1->head.unk2C.u | 0x90;
 
-    s0->unk10A.s = *(u16 *)(*(s32 *)((u8 *)s0 + 0x64) + 0x36);
+    s0->unk10A.s = s0->unk64->unk36.u;
 
     if ((s0->unk70.u & 0xF) == 0) {
-        Unkstruct_8001C9D0 *p = (Unkstruct_8001C9D0 *)(*(s32 *)(*(s32 *)((u8 *)s0 + 0x64) + 0x20));
+        Unkstruct_8001C9D0 *p = s0->unk64->unk20.m;
         u16 t = p->head.unk10.w.unk12.u;
         s16 sum;
         s32 d;
@@ -3259,7 +3259,7 @@ void func_801A48A8(void *arg0) {
     }
 
     {
-        Unkstruct_8001C9D0 *p = (Unkstruct_8001C9D0 *)(*(s32 *)(*(s32 *)((u8 *)s0 + 0x64) + 0x20));
+        Unkstruct_8001C9D0 *p = s0->unk64->unk20.m;
         Unkstruct_8001C9D0 *slot = s0->unk20.m;
         s32 d;
         slot->unk80.val = p->unk80.val;
@@ -3901,7 +3901,7 @@ extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 void func_801A58D8(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *p;
     RenderHead *v0;
-    s32 v1;
+    RotKey_8012EA90 *v1;
     MATRIX_md_SC07_003 m1;
     SVECTOR_800 svec_out;
 
@@ -3910,14 +3910,14 @@ void func_801A58D8(Unkstruct_801202A0 *a0) {
     if (a0->unk0 != 0) {
         p = a0->unk64;
         v0 = p->unk20.h;
-        v1 = v0->unk20.s;
+        v1 = (RotKey_8012EA90 *)v0->unk20.s;
 
-        D_801A7422 = *(u16 *)(v1 + 0xD2);
-        D_801A7424 = *(u16 *)(v1 + 0xD4);
-        D_801A7426 = *(u16 *)(v1 + 0xD6);
-        D_801A742E = *(u16 *)(v1 + 0xDE);
-        D_801A7430 = *(u16 *)(v1 + 0xE0);
-        D_801A7432 = *(u16 *)(v1 + 0xE2);
+        D_801A7422 = *(u16 *)((u8 *)v1 + 0xD2);
+        D_801A7424 = *(u16 *)((u8 *)v1 + 0xD4);
+        D_801A7426 = *(u16 *)((u8 *)v1 + 0xD6);
+        D_801A742E = *(u16 *)((u8 *)v1 + 0xDE);
+        D_801A7430 = *(u16 *)((u8 *)v1 + 0xE0);
+        D_801A7432 = *(u16 *)((u8 *)v1 + 0xE2);
 
         func_8012EC04(p, 0x11, (s32 *)&m1);
         guess_RotTransSVWithMatrix((s32)&m1, (s32)D_800D3918, (s32)&svec_out);
@@ -3993,7 +3993,7 @@ void func_801A5AE0(Unkstruct_8011DB30 *a0) {
     a0->unk2C.i.lo.u = 0x10;
     guess_BuildCircle12Points(s1, 0x10);
 
-    *(Blk4_md_SC07_003 *)s1 = D_801A01CC;
+    *s1 = D_801A01CC;
     *D_801F4448 = D_801A01D0;
 
     a0->unk20.spr->head.unk18.w.unk1E.s = 0xC00;
@@ -4198,11 +4198,11 @@ extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 
 extern u8 D_801F3208[];
 extern u8 D_801A7404[];
-extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
+extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern u16 D_80126BE2;
-extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
+extern s16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 D_80126BE0[];
-extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
+extern s16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern u16 D_80126BE4;
 
 void func_801A6038(void *a0) {
@@ -4223,12 +4223,12 @@ void func_801A6038(void *a0) {
     s0->unk5C.h.unk5C.u = 0xC00;
     CAST_ALIAS(u16, (u8 *)s0, 0x6) = 0;
 
-    *(s16 *)&guess_g_PlayerPosY = -0x120;
+    guess_g_PlayerPosY = -0x120;
     *(s16 *)&D_80126BE2 = -0x120;
-    *(s16 *)&guess_g_PlayerPosX = 0;
+    guess_g_PlayerPosX = 0;
     D_80126BE0[0] = 0;
     CAST_ALIAS(s16, (u8 *)s0, 0xE) = -0x462;
-    *(s16 *)&guess_g_PlayerPosZ = -0x462;
+    guess_g_PlayerPosZ = -0x462;
     *(s16 *)&D_80126BE4 = -0x462;
     s0->unk8.i.hi.s = -0x100;
     s0->unk14.val = 0xFFFA0000;

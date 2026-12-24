@@ -265,14 +265,14 @@ void func_800CB470(Ent_80164930_80164930 *arg0) {
     extern u8 D_800CBBDD;
     extern u8 D_800CBBDE;
 
-    s32 base;
+    Poly12Obj *base;
     RenderHead *s1;
     s16 w;
 
     s1 = (RenderHead *)((void *)arg0->unk20.p);
     func_800CB5F4(arg0);
-    base = (s32)&D_800CBBD8;
-    *(u8 *)base = func_80012F74(*(u8 *)base, 0, 10, 1);
+    base = (Poly12Obj *)((s32)&D_800CBBD8);
+    base->c0.r = func_80012F74(base->c0.r, 0, 10, 1);
     D_800CBBD9 = func_80012F74(D_800CBBD9, 0, 10, 1);
     D_800CBBDA = func_80012F74(D_800CBBDA, 0, 10, 1);
     D_800CBBDC = func_80012F74(D_800CBBDC, 0, 10, 1);

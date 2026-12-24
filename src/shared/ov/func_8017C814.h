@@ -3,7 +3,7 @@
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void func_8017D5F8(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
 void func_8017C814(Unkstruct_80126B58 *a0) {
-    RenderHead *a2 = (RenderHead *)(*(s32 **)((s32)a0 + 0x20));
+    RenderHead *a2 = (RenderHead *)((s32 *)a0->unk20.m);
     s16 sum;
     s32 pad[2];
     if (a0->unk1C & 1) {

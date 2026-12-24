@@ -19,7 +19,7 @@ s32 func_8012AE00(Unkstruct_801202A0 *a0) {
     sp18.vy = a0->unk8.i.hi.u;
     sp18.vz = a0->unkC.i.hi.u;
     base = (s32)&guess_g_PlayerActor;
-    sp20 = *(Blk8_80133CD4 *)&sp18;
+    sp20 = sp18;
     if (func_80135888((s32)guess_g_PlayerModelPtr, (s32)D_80126B90, (s32)sp10, (s32)&sp20) == 0) {
         return 0;
     }

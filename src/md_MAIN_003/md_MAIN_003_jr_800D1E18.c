@@ -443,10 +443,10 @@ found:
         D_800D9488 = cur2;
     }
     {
-        u16 t = arg1->unk0.v1.unk4 != 0 ? (D_800D9484 * 3) / 2 : *(u16*)&D_800D9484;
+        u16 t = arg1->unk0.v1.unk4 != 0 ? (D_800D9484 * 3) / 2 : (u16)D_800D9484;
         u16 g;
         ret = sp10[0];
-        g = *(u16*)&D_800D9488;
+        g = (u16)D_800D9488;
         CAST_ALIAS(u16, (u8 *)arg0, 0x24) = t;
         arg0->f1C = t;
         arg0->f26 = g;

@@ -10,13 +10,13 @@ s32 SHARED_FN(void)
     s16 v1;
     s32 result;
 
-    v1 = *(s16 *)&guess_g_PlayerPosX;
+    v1 = (s16)guess_g_PlayerPosX;
     if (v1 < 0x400) {
         result = 0;
     } else if (v1 >= 0x501) {
         result = 0;
     } else {
-        v1 = *(s16 *)&guess_g_PlayerPosZ;
+        v1 = (s16)guess_g_PlayerPosZ;
         if (v1 < 0x580) {
             result = 0;
         } else if (v1 >= 0x601) {

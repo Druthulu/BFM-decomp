@@ -13,7 +13,7 @@ void func_8012E9C0(Unkstruct_801202A0 *param_1)
         }
         if ((int)param_1->unk78 != 0) {
             iVar1 = param_1->unk5C.h.unk60.s *
-                        *(short *)(*(int *)((u8 *)param_1 + 0x78) + 0x30) >> 0xc;
+                        param_1->unk78->unk30 >> 0xc;
             if (iVar1 < 1) {
                 iVar1 = 1;
             }

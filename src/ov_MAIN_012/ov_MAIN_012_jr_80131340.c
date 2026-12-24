@@ -169,7 +169,7 @@ extern MATRIX GsWSMATRIX[];
 extern Unkstruct_80126948 *guess_g_ActiveCamera;           /* canonical (10 siblings): scalar s32 — store (s32)ptr */ // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern void guess_SetMainCameraHandler(s32 a, s32 b);
 extern void func_80129FF4(void);
-extern s32 func_8012A048(void *a0, s32 a1, u8 a2);
+extern s32 func_8012A048(Unkstruct_80126948 *a0, s32 a1, u8 a2);
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
@@ -226,7 +226,7 @@ extern s32 func_8012A6D0(void* a0, void* a1);
 extern s16 func_8012A79C(s16 *a0, s16 *a1);
 extern s16 func_8012A758(void);
 extern void func_8012A7D4(SVECTOR *arg0, SVECTOR *arg1);
-extern void func_8012AAAC(void *arg0);
+extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern int func_8012ACE0(Unkstruct_801202A0 *a0);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
@@ -1694,7 +1694,7 @@ s32 func_80133CD4(arg0, cmd, base, arr)
     if (y >= -0xBCB) {
         D_8017E910[3] = y;
         {
-            *(Blk8_80133CD4 *)&D_801152B0 = *(Blk8_80133CD4 *)s3;
+            *(Blk8_80133CD4 *)&D_801152B0 = *s3;
         }
         if (*(u8 *)cmd != 0)
             goto ret1;

@@ -16,7 +16,7 @@ void func_800CEE2C(void) {
     u16 idx;
 
     p = &D_800CFABF;
-    v1 = *(u8 *)&D_800B99E4;
+    v1 = (u8)D_800B99E4;
     v1 += 0x30;
     *p = v1;
     func_8001534C(1, p - 0xB, 0x60, 0x64, 0, 0);

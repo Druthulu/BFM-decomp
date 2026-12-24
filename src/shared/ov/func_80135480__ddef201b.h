@@ -110,14 +110,14 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3
     {
         s16 *p = ((s16 *)D_8017F808);
         p[0] = in0.a;
-        p[1] = ((u16 *)param_3)[1] - param_1->unk34.f.unk4C;
+        p[1] = (u16)param_3->y - param_1->unk34.f.unk4C;
         p[2] = in0.c;
     }
     {
         s16 *p = ((s16 *)D_8017F80C);
-        p[0] = ((u16 *)param_4)[0] - param_1->unk34.f.unk48;
-        p[1] = ((u16 *)param_4)[1] - param_1->unk34.f.unk4C;
-        p[2] = ((u16 *)param_4)[2] - param_1->unk34.f.unk50;
+        p[0] = (u16)param_4->x - param_1->unk34.f.unk48;
+        p[1] = (u16)param_4->y - param_1->unk34.f.unk4C;
+        p[2] = (u16)param_4->z - param_1->unk34.f.unk50;
     }
     return 1;
 }

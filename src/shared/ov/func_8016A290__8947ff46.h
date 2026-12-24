@@ -18,7 +18,7 @@ void func_8016A290(Unkstruct_8011D030 *param_1, SVECTOR *param_2, SVECTOR *param
 
     iVar3 = param_1->unk34.pl;
 
-    center.vx = (*((s16 *)param_2) + *((s16 *)param_3)) >> 1;
+    center.vx = (param_2->vx + param_3->vx) >> 1;
     center.vy = (param_2->vy + param_3->vy) >> 1;
     center.vz = (param_2->vz + param_3->vz) >> 1;
     ((void(*)(void *, void *, void *))guess_ObjRotTransSV)(iVar3, &center, &center);

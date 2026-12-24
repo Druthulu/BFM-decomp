@@ -4,8 +4,8 @@ void func_8017BFA4(Unkstruct_8011D030 *param_1)
 {
     int addr;
 
-    addr = *(int *)((u8 *)param_1 + 0x20);
-    if (*(unsigned int *)((u8 *)param_1 + 0x1c) & 1) {
+    addr = (int)param_1->unk20.p;
+    if (param_1->unk1C.u & 1) {
         *(unsigned int *)(addr + 4) = *(unsigned int *)(addr + 4) | 0x80000000;
     } else {
         *(unsigned int *)(addr + 4) = *(unsigned int *)(addr + 4) & 0x7fffffff;

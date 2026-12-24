@@ -13,7 +13,7 @@ extern s32 guess_GetStoryProgress(void);
 extern void func_80145B24(void);
 extern u8 D_80180680;
 extern u8 D_801805F0;
-extern u8 D_801805CC;
+extern u16 D_801805CC[];
 extern u8 D_801805A8;
 extern u8 D_8018065C;
 extern u8 D_80180638;
@@ -117,7 +117,7 @@ extern s32 D_8011F9D0;
 extern s32 func_80146608(s32 a0, s32 a1, s32 a2, s32 a3, s16 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13);
 extern void func_801466B4(u16 a0, void *a1, s32 a2, s32 a3, s32 arg5);
 extern s32 D_8011F750;
-extern s32 D_8011F754;
+extern s32 D_8011F754[][0xB];
 extern u8 * func_801468C8(s32 arg0, u8 arg1);
 extern s32 guess_g_SmallObjectPool; // Names ledger: config/names.tsv guess_g_SmallObjectPool
 extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);

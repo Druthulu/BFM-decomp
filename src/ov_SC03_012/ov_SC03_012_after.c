@@ -18,7 +18,7 @@ extern void func_80145B24(void);
 
 extern u8 D_80180680;
 extern u8 D_801805F0;
-extern u8 D_801805CC;
+extern u16 D_801805CC[];
 extern u8 D_801805A8;
 extern u8 D_8018065C;
 extern u8 D_80180638;
@@ -73,7 +73,7 @@ extern void func_80145B24(void);
 
 extern u8 D_80180710;
 extern u8 D_801805F0;
-extern u8 D_801805CC;
+extern u16 D_801805CC[];
 extern u8 D_801805A8;
 extern u8 D_801806EC;
 extern u8 D_801806C8;
@@ -1343,7 +1343,7 @@ extern s32 func_8014D790(Unkstruct_80126B58 *a0);
 
 #include "../shared/ov/func_8014D790.h"
 
-extern void func_8012AAAC(void *arg0);
+extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 
 // @class: schedule
 // @unstuck(P36): none — MATCH (304/304), symcheck SYMS-OK 12/12, and the whole-TU cc1 stage now compiles CLEAN

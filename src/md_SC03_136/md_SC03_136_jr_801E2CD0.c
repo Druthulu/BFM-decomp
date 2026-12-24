@@ -291,7 +291,7 @@ void func_801E3124(Unkstruct_801202A0 *a0) {
     } else {
         guess_InitModelObject(v0, (s32)&D_801EA574);
         ptr = a0->unk68;
-        *(s32 *)&D_801EA5A8 = 0;
+        D_801EA5A8 = 0;
         ptr->unkC.s = 0x7FFF;
         a0->unk2.s = 1;
         guess_StartActorSequence((s32)a0, (s32)&D_801BF4F0);
@@ -299,7 +299,7 @@ void func_801E3124(Unkstruct_801202A0 *a0) {
         a0->unk34.u = 0;
         func_80178B18((s32)a0, (s32)&D_801E32B0);
         v0 = guess_GetStoryProgress();
-        *(s32 *)&D_801EA5A4 = v0;
+        D_801EA5A4 = v0;
     }
 }
 

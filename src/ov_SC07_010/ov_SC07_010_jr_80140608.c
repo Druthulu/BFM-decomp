@@ -82,7 +82,7 @@ extern void func_8013FAF8(s16 a0, s16 a1);
 extern void func_80137B80(void);
 extern void func_8013E958(void);
 extern void guess_RequestSound(s32 a0, s32 a1);
-extern u8 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
+extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
 extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern u16 guess_g_MenuPadPressed; // Names ledger: config/names.tsv guess_g_MenuPadPressed
@@ -138,12 +138,12 @@ extern int   func_80141100(int);
 extern s16   guess_GetMenuPanelCursorIndex(s16);
 extern s32   func_8013FFD8(s16, s32, s32 *);
 extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
-extern u32 *func_800D2650(s32 *, void *, s32, s32, s32, s32);
+extern u32 *func_800D2650(Unkstruct_8017DD28 *, void *, s32, s32, s32, s32);
 extern s32 func_8005A600(s32, s32, s32, s32, s32);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
 extern int func_80137D08(int arg0, int arg1, short arg2);
-extern s32 func_8013AB54(s32 a0, s32 a1, s32 a2, s32 a3);
+extern s32 func_8013AB54(s32 a0, s32 a1, RECT *a2, s32 a3);
 extern void func_8013FAF8(s16 arg0, s16 arg1);
 
 #include "common.h"
@@ -770,7 +770,7 @@ void func_80141A60(void)
 {
 
     extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    extern u8 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
+    extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern u8  D_8011514D;
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
@@ -781,7 +781,7 @@ void func_80141A60(void)
     s32 pad[2];
     (void)&pad;   /* §36#3 frame-pad induction: force frame 0x20 (vs 0x18) */
 
-    guess_g_MenuPacketPtr = ((s32 *)guess_g_MenuPacketBases)[(aD800B9A02)];
+    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[(aD800B9A02)];
     func_8013F350();
     if ((*(u16 *)&guess_g_MenuPanel) >= 4) {
         func_8013FAF8((*(u16 *)&guess_g_MenuPanel), (*(u16 *)&guess_g_MenuPanel) + 1);

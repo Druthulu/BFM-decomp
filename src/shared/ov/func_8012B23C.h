@@ -4,9 +4,9 @@
  * Confidence medium, code inference: +0x10/+0x14/+0x18/+0x44/+0x4C = 0, +0x48 = 0x18000; func_80142C84 pairs vy -0xC0000 with +0x48 = 0x20000 (a hop)
  * Names ledger: config/names.tsv guess_ClearVelocityAndSetGravity */
 void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0) {
-    *(s32 *)((u8 *)a0 + 0x18) = 0;
+    a0->unk18.val = 0;
     a0->unk14.val = 0;
-    *(s32 *)((u8 *)a0 + 0x10) = 0;
+    a0->unk10.val = 0;
     a0->unk4C = 0;
     a0->unk44.w.unk44 = 0;
     a0->unk44.w.unk48 = 0x18000;

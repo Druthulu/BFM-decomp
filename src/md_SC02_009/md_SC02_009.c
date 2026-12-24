@@ -676,9 +676,9 @@ void func_801E5CA8(Unkstruct_801202A0 *param_1) {
         iVar3->head.unk4.s = 0x60000000;
         iVar3->head.unk24.b.unk27.u = 0x14;
         iVar3->head.unk10.w.unk10.u = 0x400;
-        iVar3->head.unk8.w.unk8.u = *(u32 *)(((Unkstruct_801202A0 *)*(int *)((u8 *)param_1 + 0x64))->unk20.val + 0x68);
-        iVar3->head.unk8.w.unkA.u = *(u32 *)(((Unkstruct_801202A0 *)*(int *)((u8 *)param_1 + 0x64))->unk20.val + 0x6C);
-        iVar3->head.unk8.w.unkC.u = *(u32 *)(((Unkstruct_801202A0 *)*(int *)((u8 *)param_1 + 0x64))->unk20.val + 0x70);
+        iVar3->head.unk8.w.unk8.u = (u32)param_1->unk64->unk20.m->unk54.f.unk68;
+        iVar3->head.unk8.w.unkA.u = (u32)param_1->unk64->unk20.m->unk54.f.unk6C;
+        iVar3->head.unk8.w.unkC.u = (u32)param_1->unk64->unk20.m->unk54.f.unk70;
         sVar1 = param_1->unk70.s;
         if (sVar1 != 0) {
             iVar3->head.unk18.w.unk1A.s = sVar1;

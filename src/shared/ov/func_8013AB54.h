@@ -2,15 +2,15 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 extern s32 D_800A5E60;
-s32 func_8013AB54(s32 a0, s32 a1, s32 a2, s32 a3) {
+s32 func_8013AB54(s32 a0, s32 a1, RECT *a2, s32 a3) {
     u8 buf[0xE4];          /* spans 0x10 .. 0xF4 */
     s32 neg;
     s32 a, b;
     s32 t4, t6;
-    t4 = *(s16 *)(a2 + 4) * 12;
+    t4 = a2->w * 12;
     *(s16 *)(buf + 0xE0) = t4 + 0x10;   /* sp+0xF0 */
     neg = a3 & 0x8000;
-    t6 = *(s16 *)(a2 + 6) * 12 + (*(s16 *)(a2 + 6) - 1) * 2;
+    t6 = CAST_ALIAS(s16, (u8 *)a2, 6) * 12 + (a2->h - 1) * 2;
     *(s16 *)(buf + 0xE2) = t6 + 8;
     if (neg == 0) {
         *(s16 *)(buf + 0xE0) = t4 + 0x38;
@@ -32,8 +32,8 @@ s32 func_8013AB54(s32 a0, s32 a1, s32 a2, s32 a3) {
     *(s16 *)(buf + 0xCE) = 0;          /* 0xDE */
     *(s16 *)(buf + 0xD0) = 0x1000;     /* 0xE0 */
     *(s16 *)(buf + 0xC0) = *(u16 *)(buf + 0xE0);   /* 0xD0 */
-    *(s32 *)(buf + 0xD4) = *(s16 *)(a2 + 0);       /* 0xE4 */
-    *(s32 *)(buf + 0xD8) = *(s16 *)(a2 + 2);       /* 0xE8 */
+    *(s32 *)(buf + 0xD4) = CAST_ALIAS(s16, (u8 *)a2, 0);       /* 0xE4 */
+    *(s32 *)(buf + 0xD8) = CAST_ALIAS(s16, (u8 *)a2, 2);       /* 0xE8 */
     *(s32 *)(buf + 0xDC) = 0;                       /* 0xEC */
     {
         s32 *p = (s32 *)(buf + 0xC0);

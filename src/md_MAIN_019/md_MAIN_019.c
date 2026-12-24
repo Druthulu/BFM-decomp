@@ -200,7 +200,7 @@ void func_800CB324(Ent_80164930_80164930 *a0) {
     if (iVar1 != 0) {
         func_8001C2C4(iVar1);
         iVar1->head.unk4.u |= 0x80000000;
-        iVar4 = (Unkstruct_8001C9D0 *)iVar2->unk20.val;
+        iVar4 = iVar2->unk20.m;
         *(Blk16 *)((u8 *)iVar1 + 0x34) = *(Blk16 *)((u8 *)iVar4 + 0x34);
         *(Blk16 *)((u8 *)iVar1 + 0x44) = *(Blk16 *)((u8 *)iVar4 + 0x44);
         func_800CB4C8((void *)a0);

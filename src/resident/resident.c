@@ -646,7 +646,7 @@ void func_800CF94C(void) {
 
 // func_800CF990: recovered despite the D_800B9A00 type clash. The already-matched
 // func_800CEE84 reads D_800B9A00 with `lh` (s16), but THIS function needs `lhu` (u16).
-// Keeping the global s16 (for CEE84) and reading it here via `*(u16*)&D_800B9A00`
+// Keeping the global s16 (for CEE84) and reading it here via `(u16)D_800B9A00`
 // forces the lhu at this site only — byte-correct for both. (The store stays `sh`.)
 // KEY FIX vs both prior drafts (which differed ONLY in the func_800167F0 handling and
 // BOTH failed): the case-0 third argument. The asm is
@@ -711,7 +711,7 @@ void func_800CF990(void) {
     case 2: {
         s32 v;
         func_800CFAD0();
-        v = *(u16 *)&D_800B9A00 + 1;
+        v = (u16)D_800B9A00 + 1;
         D_800B9A00 = v;
         if ((s16)v >= 0x5B) {
             if (D_800AF7B8 != 0) {

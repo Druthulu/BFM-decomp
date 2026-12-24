@@ -14,8 +14,8 @@ void func_80145B24(void)
 {
     s32 iVar1;
     s32 uVar2;
-    u8 *p;
-    p = &guess_g_RenderWork;
+    Unkstruct_8012956C *p;
+    p = (Unkstruct_8012956C *)(&guess_g_RenderWork);
     iVar1 = guess_GetStoryProgress();
     uVar2 = func_800291DC(8);
     if ((uVar2 & 0x8000) != 0) {
@@ -32,5 +32,5 @@ void func_80145B24(void)
         func_80165A50((s32)&guess_g_PlayerActor);
         func_80029514(0x4B0);
     }
-    *(s16 *)(p + 0xA3DA) = 0x3000;
+    p->unkA3DA = 0x3000;
 }

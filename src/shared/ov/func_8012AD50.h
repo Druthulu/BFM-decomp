@@ -3,6 +3,6 @@
 /* $v0 at exit: addiu $v0, $v0, 0x1 at ov_MAIN_012:0x8012AD58; no byte-neutral return: `return 0;` moved `sh v0,2(a0)` at +0xC, ov_MAIN_012 objdump */
 s32 func_8012AD50(Unkstruct_801202A0 *arg0)
 {
-    M2C_FIELD(arg0, s16 *, 0x34) = 0;
-    M2C_FIELD(arg0, u16 *, 2) = (u16) (M2C_FIELD(arg0, u16 *, 2) + 1);
+    arg0->unk34.s = 0;
+    arg0->unk2.u = (u16) (arg0->unk2.u + 1);
 }

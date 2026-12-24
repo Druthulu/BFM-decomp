@@ -188,7 +188,7 @@ void func_801E2BE0(void)
     extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern s16 D_801EA954;
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-    extern u8 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
+    extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
     extern u32 D_801EAC3C;
     extern u32 D_801EAC40;
     extern u16 D_801EAC44[];
@@ -202,7 +202,7 @@ void func_801E2BE0(void)
     u16 *p;
 
     (void)&pad0;
-    guess_g_MenuPacketPtr = *(u32 *)(guess_g_MenuPacketBases + aD800B9A02 * 4);
+    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[aD800B9A02];
     if (D_801EA954 == 0) {
         D_801EAC54 = func_8002B0B4(D_801EAC3C, D_801EAC40, D_801EAC44);
         if (D_80115126 == 0) {
@@ -655,7 +655,7 @@ void func_801E3390(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
 
 
 extern s32 guess_SjisToGlyphCodes(u8 *, u8 *);
-extern u32 *func_800D2650(s32, u8 *, s16, s16, s32, s32);
+extern u32 *func_800D2650(Unkstruct_8017DD28 *, u8 *, s16, s16, s32, s32);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s16, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s16, s32);
 extern s32 func_801E3830(s32, s16, s16, s16, s32 *);

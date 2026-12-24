@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void guess_ZeroMemory(void *a0, s32 a1);
 void func_801292C8(Unkstruct_8011DB30 *a0) {
-    u16 *p = *(u16 **)((u8 *)a0 + 0x20);
+    u16 *p = (u16 *)a0->unk20.p;
     if (p != 0) {
         guess_ZeroMemory(p, (p[0] == 1) ? 0x84 : 0x38);
     }

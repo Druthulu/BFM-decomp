@@ -186,7 +186,7 @@ extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerP
 extern s16 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 extern s16 D_80126942;
 extern s16 D_80126944;
-extern s32 func_8012A048(void *a0, s32 a1, u8 a2);
+extern s32 func_8012A048(Unkstruct_80126948 *a0, s32 a1, u8 a2);
 extern void *memcpy(void *, const void *, unsigned int);
 extern void func_8012A094(s32 a0);
 extern void func_8012A100(s8 a0);
@@ -231,7 +231,7 @@ extern s16 func_8012A79C(s16 *a0, s16 *a1);
 extern s16 func_8012A758(void);
 extern s32 ratan2(s32 a0, s32 a1);
 extern void func_8012A7D4(SVECTOR *arg0, SVECTOR *arg1);
-extern void func_8012AAAC(void *arg0);
+extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
@@ -637,7 +637,7 @@ extern s16 D_8012752E;
 extern void func_801379D8(void);
 extern void func_801379EC(void);
 extern int D_80183E58;
-extern int guess_g_TextBoxes; // Names ledger: config/names.tsv guess_g_TextBoxes
+extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
 extern void func_80138BE0(struct S8013A0A4 *p);
 extern void func_80137B80(void);
 extern void func_801392FC(struct S8013A0A4 *arg0, s32 arg1, u8 *arg2);
@@ -648,7 +648,7 @@ extern u16 D_800B99D8;
 extern void func_80137BD8(struct S8013A0A4 *a0);
 extern unsigned char D_80126A0E;
 extern short D_80126A0A;
-extern s16 D_801269F4;
+extern s16 D_801269F4[][0x26];
 extern int D_800A5E60;
 extern int func_80137D08(int arg0, int arg1, short arg2);
 extern void func_80137FD8(struct S8013A0A4 *a0, CVECTOR *a1, POLY_G4 *a2, s32 a3);

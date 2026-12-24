@@ -5,7 +5,7 @@ extern void guess_ZeroMemory(void *a0, s32 a1);
  * Confidence medium, xref chain: guess_ZeroMemory(sub, 0x38 or 0x84 by the sub's type halfword), then guess_ZeroMemory(a0, 0x10C); guess_SpawnActor reuses slots whose +0 is 0
  * Names ledger: config/names.tsv guess_FreeActor */
 void guess_FreeActor(Unkstruct_801202A0 *a0) {
-    u16 *p = ((u16 **)a0)[8];   /* 0x20/4 */
+    u16 *p = (u16 *)a0->unk20.p;   /* 0x20/4 */
     if (p) {
         s32 a1;
         switch (*p) {

@@ -187,7 +187,7 @@ extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerP
 extern s16 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 extern s16 D_80126942;
 extern s16 D_80126944;
-extern s32 func_8012A048(void *a0, s32 a1, u8 a2);
+extern s32 func_8012A048(Unkstruct_80126948 *a0, s32 a1, u8 a2);
 extern void *memcpy(void *, const void *, unsigned int);
 extern void func_8012A094(s32 a0);
 extern void func_8012A100(s8 a0);
@@ -232,7 +232,7 @@ extern s16 func_8012A79C(s16 *a0, s16 *a1);
 extern s16 func_8012A758(void);
 extern s32 ratan2(s32 a0, s32 a1);
 extern void func_8012A7D4(SVECTOR *arg0, SVECTOR *arg1);
-extern void func_8012AAAC(void *arg0);
+extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
@@ -562,7 +562,7 @@ extern s32 func_80132144(Unkstruct_801202A0 *param_1);
 extern int D_8017F7C8;
 extern void func_801321B0(Unkstruct_801202A0 *param_1);
 extern int D_8017F7D8;
-extern void func_8013221C(int param_1);
+extern void func_8013221C(Unkstruct_801202A0 *param_1);
 extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-24: 0x8005C324 is named memcpy for overlays (whale needs it); keep the non-builtin C name here (else built-in codegen), emit via asm-label */
 extern void func_801325B8(int a0, int a1, int a2, int a3, int a4);
 extern void func_80132288(AnimPlayer_80132288 *param_1, AnimStep_80132288 *param_2, int param_3);

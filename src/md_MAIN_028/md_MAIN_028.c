@@ -414,9 +414,9 @@ void func_800CBAD0(Unkstruct_8011D030 *a0) {
         a0->unk1C.s = 0;
         a0->unk2.u = 4;
     }
-    v = (Unkstruct_8001C9D0 *)s->unk20.val;
-    a0->unk38.q[0] = *(Blk16_956C *)((u8 *)v + 0x34);
-    a0->unk38.q[1] = *(Blk16_956C *)((u8 *)v + 0x44);
+    v = s->unk20.m;
+    a0->unk38.q[0] = v->unk34.q[0];
+    a0->unk38.q[1] = v->unk34.q[1];
     func_800CB8A0(a0);
     return;
 
@@ -430,7 +430,7 @@ void func_800CBBA0(Unkstruct_8011D030 *a0) {
     Unkstruct_80126B58 *a1;
     s32 n;
     s32 m;
-    s32 v0;
+    Unkstruct_8001C9D0 *v0;
     a1 = a0->unk34.pl;
     if ((a0->unk1C.s)++ < 10) {
         a0->unk24.w.unk28.u += 0x120;
@@ -445,9 +445,9 @@ void func_800CBBA0(Unkstruct_8011D030 *a0) {
         a0->unk2.u = n;
         a0->unk18.i.hi.u = (s16)m >> 1;
     }
-    v0 = a1->unk20.val;
-    a0->unk38.q[0] = *(Blk16_956C *)(v0 + 0x34);
-    a0->unk38.q[1] = *(Blk16_956C *)(v0 + 0x44);
+    v0 = a1->unk20.m;
+    a0->unk38.q[0] = v0->unk34.q[0];
+    a0->unk38.q[1] = v0->unk34.q[1];
     func_800CB8A0((s32)a0);
 }
 
@@ -509,13 +509,13 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 
 void func_800CBDD0(Unkstruct_8011D030 *a0) {
     Unkstruct_80126B58 *s1;
-    s32 v0;
+    Unkstruct_8001C9D0 *v0;
     s32 var1C;
 
     s1 = a0->unk34.pl;
-    v0 = s1->unk20.val;
-    a0->unk38.q[0] = *(Blk16_956C *)(v0 + 0x34);
-    a0->unk38.q[1] = *(Blk16_956C *)(v0 + 0x44);
+    v0 = s1->unk20.m;
+    a0->unk38.q[0] = v0->unk34.q[0];
+    a0->unk38.q[1] = v0->unk34.q[1];
     func_800CB8A0(a0);
     var1C = a0->unk1C.s - 1;
     a0->unk1C.s = var1C;

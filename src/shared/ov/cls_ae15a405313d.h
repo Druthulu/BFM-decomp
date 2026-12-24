@@ -11,9 +11,9 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0, s32 a1)
     s32 out[3];
     s16 d;
 
-    in[0] = a0->unk4.i.hi.s - *(s16 *)&guess_g_PlayerPosX;
+    in[0] = a0->unk4.i.hi.s - (s16)guess_g_PlayerPosX;
     in[1] = 0;
-    in[2] = a0->unkC.i.hi.s - *(s16 *)&guess_g_PlayerPosZ;
+    in[2] = a0->unkC.i.hi.s - (s16)guess_g_PlayerPosZ;
     Square0(in, out);
     d = guess_g_PlayerPosY - a0->unk8.i.hi.u;
     if (d < 0) {

@@ -4,7 +4,7 @@ extern void func_80017DC4(void *a0, void *a1);
 extern void func_80048EAC(void *a0, void *a1);
 extern void guess_AddPolyG4(void *a0, void *a1);
 void func_80169A4C(void *a0, void *a1) {
-    void *arg0 = a0;
+    Unkstruct_8011D030 *arg0 = a0;
     void *arg1 = a1;
     u8 buf[0x5C];               /* spans $sp+0x10 .. $sp+0x6B */
     u8 *p = buf + 0x38;          /* $sp+0x48, passed to first 3 calls */
@@ -29,7 +29,7 @@ void func_80169A4C(void *a0, void *a1) {
     *(s16 *)(buf + 0x14) = 0;    /* 0x24 */
     *(s16 *)(buf + 0x0c) = 0;    /* 0x1C */
     *(s16 *)(buf + 0x04) = 0;    /* 0x14 */
-    v1 = *(u8 *)((u8 *)arg0 + 0x30);
+    v1 = arg0->unk30.b;
     *(s32 *)(buf + 0x30) = 0x50000000;  /* 0x40 */
     v0 = (s8)(v1 >> 2);
     *(u8 *)(buf + 0x2e) = v1;     /* 0x3E */
@@ -44,14 +44,14 @@ void func_80169A4C(void *a0, void *a1) {
     *(s8 *)(buf + 0x28) = v0;     /* 0x38 */
     *(s8 *)(buf + 0x24) = v0;     /* 0x34 */
     *(s8 *)(buf + 0x20) = v0;     /* 0x30 */
-    t2c = *(u16 *)((u8 *)arg0 + 0x2c);
+    t2c = CAST_ALIAS(u16, (u8 *)arg0, 0x2c);
     *(u16 *)(q + 0x02) = t2c;  /* 0x6A */
     *(u16 *)(q + 0x00) = t2c;  /* 0x68 */
     func_80017DC4(q, p);
     func_80048EAC(arg1, p);
-    *(s32 *)(buf + 0x4c) = (s32)*(s16 *)((u8 *)arg0 + 6);   /* 0x5C */
-    *(s32 *)(buf + 0x50) = (s32)*(s16 *)((u8 *)arg0 + 0xa); /* 0x60 */
-    *(s32 *)(buf + 0x54) = (s32)*(s16 *)((u8 *)arg0 + 0xe); /* 0x64 */
+    *(s32 *)(buf + 0x4c) = (s32)arg0->unk4.i.hi.s;   /* 0x5C */
+    *(s32 *)(buf + 0x50) = (s32)CAST_ALIAS(s16, (u8 *)arg0, 0xa); /* 0x60 */
+    *(s32 *)(buf + 0x54) = (s32)CAST_ALIAS(s16, (u8 *)arg0, 0xe); /* 0x64 */
     guess_AddPolyG4(buf + 0x00, p);
     *(s16 *)(buf + 0x00) = -7;   /* 0x10 */
     *(s16 *)(buf + 0x10) = 0;    /* 0x20 */

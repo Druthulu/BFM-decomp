@@ -37,7 +37,7 @@ void func_800CEF00(void) {
     extern u8 D_800D4B64[];
     extern S70 D_800D4B70[];
     extern u16 D_800D4C80;
-    extern u16 D_800D4C84;
+    extern s16 D_800D4C84;
     extern u16 D_800D4CA4;
     extern u16 D_800D4CA0;
     extern u16 D_800D4C9C;
@@ -337,7 +337,7 @@ const char D_800CEE30[] = "(DISELECT)";
 void func_800CFDB4(void) {
     extern s32 D_800D4C88;
     extern s32 D_800D4C8C;
-    extern u16 D_800D4C84;
+    extern s16 D_800D4C84;
     extern u16 D_800D4C9C;
     extern u8 D_800D4B64[];
     extern S70 D_800D4B70[];
@@ -381,7 +381,7 @@ void func_800CFDB4(void) {
     if (D_800D4C9C & 0x5000) {
         D_800D4C84 = (D_800D4C84 + 1) & 1;
     }
-    if (*(s16 *)&D_800D4C84 == 0) {
+    if (D_800D4C84 == 0) {
         if (D_800D4C9C & 0x2000) {
             D_800D4C88++;
             if (D_800D4C88 >= 0xCU) {
@@ -402,7 +402,7 @@ void func_800CFDB4(void) {
             func_8001534C(0x11, (void *)D_800CEE30, 0xA4, 0x5E, 0x44, 0);
         }
     }
-    if (*(s16 *)&D_800D4C84 == 1) {
+    if (D_800D4C84 == 1) {
         if (D_800D4C9C & 0x2000) {
             D_800D4C8C++;
             if (D_800D4C8C >= D_800D4B74[D_800D4C88 * 5].f0) {
@@ -421,7 +421,7 @@ void func_800CFDB4(void) {
             func_8001534C(0x11, (void *)D_800CEE30, 0xA4, 0x5E, 0x44, 0);
         }
     }
-    func_8001534C(1, D_800D31F8, 0x68, (s16)(*(s16 *)&D_800D4C84 * 12 + 0x46), 0, 0);
+    func_8001534C(1, D_800D31F8, 0x68, (s16)(D_800D4C84 * 12 + 0x46), 0, 0);
 }
 
 

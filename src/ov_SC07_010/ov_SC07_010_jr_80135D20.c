@@ -152,7 +152,7 @@ extern Unkstruct_80126948 *guess_g_ActiveCamera;           /* canonical (10 sibl
 extern void guess_UpdateCamera(void);
 extern void guess_SetMainCameraHandler(s32 a, s32 b);
 extern void func_80129FF4(void);
-extern s32 func_8012A048(void *a0, s32 a1, u8 a2);
+extern s32 func_8012A048(Unkstruct_80126948 *a0, s32 a1, u8 a2);
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
@@ -205,7 +205,7 @@ extern s32 func_8012A6D0(void* a0, void* a1);
 extern s16 func_8012A79C(s16 *a0, s16 *a1);
 extern s16 func_8012A758(void);
 extern void func_8012A7D4(SVECTOR *arg0, SVECTOR *arg1);
-extern void func_8012AAAC(void *arg0);
+extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern int func_8012ACE0(Unkstruct_801202A0 *a0);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
@@ -1305,7 +1305,7 @@ s32 aF801376E8(int a0, int a1) __asm__("guess_OpenTextWindowCenteredAt");
 s32 aF801376E8(int a0, int a1)
 {
 
-    extern s32 guess_g_TextBoxes; // Names ledger: config/names.tsv guess_g_TextBoxes
+    extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
     extern u8 D_801269FD;
     extern u16 D_80126A14[];
     extern s16 D_80126A1C;
@@ -1314,7 +1314,7 @@ s32 aF801376E8(int a0, int a1)
     extern s16 D_80126A24;
     extern u16 D_80126A26;
     u16 *p = (u16 *)a1;
-    s32 obj = (s32)&guess_g_TextBoxes;
+    s32 obj = (s32)guess_g_TextBoxes;
 
     func_801377B4(a0, 0x6200, obj);
     D_80126A1C = 0x1C;
@@ -1343,7 +1343,7 @@ extern void func_8013A860(void);
 void func_801378F0(void) {
 
     extern u8 D_80127520[];
-    extern u8 guess_g_TextBoxes[]; /* §37 alias: TU canon is `extern int guess_g_TextBoxes` */ // Names ledger: config/names.tsv guess_g_TextBoxes
+    extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
     extern u8 D_80126A28[];
     extern u8 D_80182574[];
     s32 i;
@@ -1398,8 +1398,8 @@ void func_80137B80(void) {
 
     extern s32 guess_g_GlyphUploadsLeft[]; // Names ledger: config/names.tsv guess_g_GlyphUploadsLeft
     extern int D_801825C0;
-    extern int guess_g_TextBoxes; // Names ledger: config/names.tsv guess_g_TextBoxes
-    int *p = &guess_g_TextBoxes;
+    extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
+    int *p = &guess_g_TextBoxes[0].unk0;
     (*(int *)&guess_g_GlyphUploadsLeft) = 0x24;
     if (*p != 0) {
         ((void (*)(int *))func_80138BE0)(p);
@@ -1425,23 +1425,23 @@ int func_80137D08(int arg0, int arg1, short arg2)
 
     extern unsigned char D_80126A0E;
     extern short D_80126A0A;
-    extern s16 D_801269F4;
+    extern s16 D_801269F4[][0x26];
     extern int D_800A5E60;
     extern int D_801825C0;
-    extern int guess_g_TextBoxes; // Names ledger: config/names.tsv guess_g_TextBoxes
+    extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
     unsigned char buf[3];
 
     D_800A5E60 = arg0;
     D_80126A0A = arg2;
-    ((void (*)(void *, int, int))func_801392FC)(&guess_g_TextBoxes, D_80126A0E, arg1);
-    if ((*(short *)&D_801269F4) == 7) {
+    ((void (*)(void *, int, int))func_801392FC)(guess_g_TextBoxes, D_80126A0E, arg1);
+    if (D_801269F4[0][0] == 7) {
         buf[0] = 0x39;
         buf[1] = 0xFF;
         buf[2] = 0x71;
-        ((void (*)(void *, void *, int))func_80137DD4)(&guess_g_TextBoxes, buf, arg1);
-    } else if ((*(short *)&D_801269F4) == 3) {
+        ((void (*)(void *, void *, int))func_80137DD4)(guess_g_TextBoxes, buf, arg1);
+    } else if (D_801269F4[0][0] == 3) {
         if (D_801825C0 & 4) {
-            ((void (*)(void *, int))func_80139680)(&guess_g_TextBoxes, arg1);
+            ((void (*)(void *, int))func_80139680)(guess_g_TextBoxes, arg1);
         }
     }
     return D_800A5E60;

@@ -164,7 +164,7 @@ extern MATRIX GsWSMATRIX[];
 /* canonical (10 siblings): scalar s32 — store (s32)ptr */
 extern void guess_SetMainCameraHandler(s32 a, s32 b);
 extern void func_80129FF4(void);
-extern s32 func_8012A048(void *a0, s32 a1, u8 a2);
+extern s32 func_8012A048(Unkstruct_80126948 *a0, s32 a1, u8 a2);
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
@@ -220,7 +220,7 @@ extern s32 func_8012A6D0(void* a0, void* a1);
 extern s16 func_8012A79C(s16 *a0, s16 *a1);
 extern s16 func_8012A758(void);
 extern void func_8012A7D4(SVECTOR *arg0, SVECTOR *arg1);
-extern void func_8012AAAC(void *arg0);
+extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern int func_8012ACE0(Unkstruct_801202A0 *a0);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
@@ -634,9 +634,9 @@ extern s16 D_8012752E;
 extern void func_801379D8(void);
 extern void func_801379EC(void);
 extern s32 guess_g_GlyphUploadsLeft[]; // Names ledger: config/names.tsv guess_g_GlyphUploadsLeft
-extern s32 guess_g_TextBoxes; // Names ledger: config/names.tsv guess_g_TextBoxes
-extern s16 D_801269F4;
-extern s32 D_801269F8;
+extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
+extern s16 D_801269F4[][0x26];
+extern s32 D_801269F8[][0x13];
 extern void func_80138BE0(struct S8013A0A4 *a0);
 extern void func_80137BD8(struct S8013A0A4 *a0);
 extern void func_8013A380(void);
@@ -728,7 +728,7 @@ extern void func_8013B204(struct S8013A0A4 *a0, Cursor_8013A9B4 *a1);
 extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 extern void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2);
 extern s32 D_800A5E60;
-extern s32 func_8013AB54(s32 a0, s32 a1, s32 a2, s32 a3);
+extern s32 func_8013AB54(s32 a0, s32 a1, RECT *a2, s32 a3);
 extern void func_8013AD38(DVECTOR *flag, s32 a1, DVECTOR *out2, s8 *out3);
 extern void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4);
 extern void func_8013CABC(void);
@@ -796,7 +796,7 @@ extern s32 func_80141C50(void);
 extern void func_8013F244(void);
 extern void func_8013FAF8(s16 a0, s16 a1);
 extern void func_8013E958(void);
-extern u8 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
+extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
 extern u16 guess_g_MenuPadPressed; // Names ledger: config/names.tsv guess_g_MenuPadPressed
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
 extern s16 D_8011514C;
@@ -1149,12 +1149,12 @@ extern int   func_80141100(int);
 extern s16   guess_GetMenuPanelCursorIndex(s16);
 extern s32   func_8013FFD8(s16, s32, s32 *);
 extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
-extern u32 *func_800D2650(s32 *, void *, s32, s32, s32, s32);
+extern u32 *func_800D2650(Unkstruct_8017DD28 *, void *, s32, s32, s32, s32);
 extern s32 func_8005A600(s32, s32, s32, s32, s32);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
 extern int func_80137D08(int arg0, int arg1, short arg2);
-extern s32 func_8013AB54(s32 a0, s32 a1, s32 a2, s32 a3);
+extern s32 func_8013AB54(s32 a0, s32 a1, RECT *a2, s32 a3);
 
 
 void func_8013FAF8(s16 arg0, s16 arg1) {
@@ -2094,14 +2094,14 @@ s32 func_80141A60()
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
     extern s16 D_8011514C; extern u8 aD8011514C_b __asm__("D_8011514C");
     extern u8 D_8011515C;
-    extern u8 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
+    extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern unsigned char D_8017F6FC;
     int v;
     s32 frame_pad[2];
     (void)&frame_pad;
 
-    guess_g_MenuPacketPtr = ((int *)guess_g_MenuPacketBases)[(aD800B9A02)];
+    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[(aD800B9A02)];
     func_8013F350();
     if ((*(unsigned short *)&guess_g_MenuPanel) >= 4) {
         func_8013FAF8((short)(*(unsigned short *)&guess_g_MenuPanel), (short)((*(unsigned short *)&guess_g_MenuPanel) + 1));
@@ -2548,16 +2548,16 @@ void func_8014305C(Unkstruct_801202A0 *param_1)
     extern unsigned char D_8017F9C4[];
     extern unsigned char D_8017FA24[];
     short sVar1;
-    int iVar2;
+    Unkstruct_8001C9D0 *iVar2;
 
     param_1->unk20.p = iVar2 = ((int (*)(void))guess_AllocModelObject)();
     if (iVar2 == 0) {
         ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
     } else {
-        ((void (*)(int, void *))guess_InitModelObjectKind3)(iVar2, D_8017F9C4);
+        ((void (*)(void *, void *))guess_InitModelObjectKind3)(iVar2, D_8017F9C4);
         sVar1 = (param_1->unk70.u & 0xf) * 0x600 + 0xc00;
-        *(short *)(iVar2 + 0x1a) = sVar1;
-        *(short *)(iVar2 + 0x18) = sVar1;
+        iVar2->head.unk18.w.unk1A.s = sVar1;
+        iVar2->head.unk18.w.unk18.s = sVar1;
         param_1->unkFC.s = 0;
         guess_StartActorSequence(param_1, D_8017FA24);
         ((void (*)(void *))func_80142B2C)(param_1);
@@ -2958,16 +2958,16 @@ void func_80144364(Unkstruct_801202A0 *param_1) {
     if (iVar3 == 0) {
         ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
     } else {
-        uVar2 = *(u16 *)(*(int *)((u8 *)param_1 + 0x64) + 0x36);
+        uVar2 = param_1->unk64->unk36.u;
         param_1->unkCC.s = iVar3;
         param_1->unkFC.u = uVar2;
         func_8001CB6C((u8 *)iVar3, (s32)&D_8017FC98, 0x250, 0x1A0);
         iVar3->head.unk4.s = 0x60000000;
         iVar3->head.unk24.b.unk27.u = 0x14;
         iVar3->head.unk10.w.unk10.u = 0x400;
-        iVar3->head.unk8.w.unk8.u = *(u16 *)(*(int *)((u8 *)param_1 + 0x64) + 6);
-        iVar3->head.unk8.w.unkA.u = *(u16 *)(*(int *)((u8 *)param_1 + 0x64) + 0xA);
-        iVar3->head.unk8.w.unkC.u = *(u16 *)(*(int *)((u8 *)param_1 + 0x64) + 0xE);
+        iVar3->head.unk8.w.unk8.u = param_1->unk64->unk4.i.hi.u;
+        iVar3->head.unk8.w.unkA.u = param_1->unk64->unk8.i.hi.u;
+        iVar3->head.unk8.w.unkC.u = param_1->unk64->unkC.i.hi.u;
         sVar1 = param_1->unk70.s;
         if (sVar1 != 0) {
             iVar3->head.unk18.w.unk1A.u = sVar1;
@@ -3091,7 +3091,7 @@ void func_80144880(Unkstruct_801202A0 *param_1)
     if (obj == 0) {
         ((void (*)(void *))guess_FreeActorDuringSpawn)(self);
     } else {
-        self->unkFC.u = *(u16 *)(*(s32 *)((u8 *)self + 0x64) + 0x36);
+        self->unkFC.u = self->unk64->unk36.u;
         self->unkCC.val = (s32)obj;
         if (self->unk70.s == 1) {
             func_8001CB6C((u8 *)obj, (s32)&D_8017FC98, 0x250, 0x1A0);
@@ -3103,9 +3103,9 @@ void func_80144880(Unkstruct_801202A0 *param_1)
         obj->head.unk24.b.unk27.u = (u8)b;
         obj->head.unk4.s = 0x60000000;
         obj->head.unk10.w.unk10.u = 0x400;
-        obj->head.unk8.w.unk8.u = *(u16 *)(*(s32 *)((u8 *)self + 0x64) + 6);
-        obj->head.unk8.w.unkA.u = *(u16 *)(*(s32 *)((u8 *)self + 0x64) + 0xA);
-        e = *(u16 *)(*(s32 *)((u8 *)self + 0x64) + 0xE);
+        obj->head.unk8.w.unk8.u = self->unk64->unk4.i.hi.u;
+        obj->head.unk8.w.unkA.u = self->unk64->unk8.i.hi.u;
+        e = self->unk64->unkC.i.hi.u;
         obj->head.unk18.w.unk1A.u = 0x4000;
         obj->head.unk18.w.unk18.u = 0x4000;
         obj->head.unk8.w.unkC.u = (u16)e;

@@ -8,9 +8,9 @@ s32 func_8012B77C(Rot1CDC *out, HiLo32 *from, HiLo32 *to) {
     s32 dx, dy, dz;
     s32 ang;
     s32 r1, r2;
-    dz = *(s16 *)((u8 *)to + 0xA) - from[2].i.hi.s;
+    dz = to[2].i.hi.s - from[2].i.hi.s;
     dx = to->i.hi.s - from->i.hi.s;
-    dy = *(s16 *)((u8 *)to + 0x6) - from[1].i.hi.s;
+    dy = to[1].i.hi.s - from[1].i.hi.s;
     ang = (ratan2(-dz, dx) - 0x400) & 0xFFF;
     t.b = ang;
     r1 = rcos(ang);

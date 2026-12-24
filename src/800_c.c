@@ -1389,7 +1389,7 @@ void func_80036AF8(CdlLOC *loc, s32 flags) { extern union { s32 w; s16 h[2]; } a
     s32 ret;
     u8 *rec;
     Unkstruct_80036AF8 *rec2;
-    u8 *tbl;
+    Rec48_8006A69C *tbl;
     s32 hoff;
 
     mode = flags;
@@ -1435,8 +1435,8 @@ void func_80036AF8(CdlLOC *loc, s32 flags) { extern union { s32 w; s16 h[2]; } a
     if (h != 0) {
         ret = CdPosToInt(loc);
         hoff = drv * 0x48;
-        tbl = (u8 *)&D_8006A6A4;
-        req.unkC = ret + *(s32 *)(tbl + hoff + h * 4);
+        tbl = (Rec48_8006A69C *)((u8 *)&D_8006A6A4);
+        req.unkC = ret + *(s32 *)((u8 *)tbl + hoff + h * 4);
     } else {
         req.unkC = CdPosToInt(loc);
     }
@@ -1671,12 +1671,12 @@ void func_80037028(s32 base, s32 val) {
         D_80076240[slot].unk08 = base;
         b = D_80064D49[base].unk0.v1.unk0[0];
         D_80076244[slot].unkC.v0.unk0E = b;
-        D_80076240[slot].unkC.v1.unk0 = D_800A463C[b].unk0.v1.unk0;
+        D_80076240[slot].unkC.v1.unk0 = D_800A463C[b].unk0;
 
         if (slot == 0) {
             s32 r;
             D_8007622C[0] = val;
-            r = D_800A463C[b].unk0.v1.unk0;
+            r = D_800A463C[b].unk0;
             D_80076228 = val;
             D_80076240[0].unk0.v1.unk0 = 0;
             D_80076243 = 2;
@@ -1784,7 +1784,7 @@ void func_80037144(s32 idx) {
     after:
         if (i == 0) {
             D_8007622C[0] = (s32)D_800BA320;
-            ent = D_800A463C[k].unk0.v1.unk0;
+            ent = D_800A463C[k].unk0;
             D_80076228 = (s32)D_800BA320;
             D_80076240[0].unk0.v1.unk0 = 0;
             D_80076243 = 1;
@@ -1898,7 +1898,7 @@ extern u8   D_8006AEF4;
 extern u8   D_80076298;
 extern Slot16 D_80076244[];   /* T21.c19: was a 16-byte view based at D_80076248 (+4): .unk09 = .unkC.v0.unk0D, .unk0A = .unkC.v0.unk0E */
 extern struct Vec D_80064D4A[];
-extern Rsc24 D_800A4640[];
+extern Rsc24 D_800A463C[];
 extern s16  D_800C5328[];
 extern s16  D_800C532A[];
 
@@ -1938,20 +1938,20 @@ s32 func_8003750C(void) {
             if (val & 0x6000) {
                 continue;
             }
-            h = D_800A4640[k].unk04;
+            h = D_800A463C[k].unk8;
             if (h != 0 && h != D_80064D4A[val].unk0.v1.unk0[0]) {
-                D_800C532A[D_800A4640[k].unk08 * 2] = -1;
-                D_800A4640[k].unk04 = 0;
-                D_800A4640[k].unk08 = 0;
+                D_800C532A[D_800A463C[k].unkC * 2] = -1;
+                D_800A463C[k].unk8 = 0;
+                D_800A463C[k].unkC = 0;
             }
-            if (D_800A4640[k].unk10 != 0) {
+            if (D_800A463C[k].unk14 != 0) {
                 continue;
             }
-            D_800A4640[k].unk10 = 1;
-            D_800C5328[D_800A4640[k].unk0.v0.unk00 * 2] = -1;
-            if (D_800A4640[i].unk0.v0.unk02 >= 0) {
-                func_800415A8(D_800A4640[i].unk0.v0.unk02);
-                D_800A4640[i].unk0.v0.unk02 = -1;
+            D_800A463C[k].unk14 = 1;
+            D_800C5328[D_800A463C[k].unk4 * 2] = -1;
+            if (D_800A463C[i].unk6 >= 0) {
+                func_800415A8(D_800A463C[i].unk6);
+                D_800A463C[i].unk6 = -1;
             }
             func_80031A98();
         }
@@ -2815,7 +2815,7 @@ void func_80038958(void) {
     u8 *a3;
     u8 *a2;
     s32 a1;
-    u8 *rec;
+    Unkstruct_80037F3C *rec;
     s32 t0;
     s32 c;
     s32 b;
@@ -2827,25 +2827,25 @@ void func_80038958(void) {
     a2 = D_800762B4;
     a1 = 0;
     t0 = 3;
-    rec = D_800C6E2A - 0x5A; /* the 0x60-byte channel record base (D_800C6DD0): every field at its own offset, no offset-0 access — P36 S105 f2 */
+    rec = (Unkstruct_80037F3C *)(D_800C6E2A - 0x5A); /* the 0x60-byte channel record base (D_800C6DD0): every field at its own offset, no offset-0 access — P36 S105 f2 */
 
     while (a1 < 0x10) {
         c = *a3;
         if (c == 0 || c == t0) {
             if (*a2 == 0) {
-                b = rec[0x5A];
-                rec[0x5B] = 0;
+                b = rec->unk5A;
+                rec->unk5B = 0;
                 if (b != 0) {
-                    h = *(s16 *)(rec + 6);
-                    p = *(u8 **)(rec + 0x50);
+                    h = rec->unk6;
+                    p = ((u8 *)rec->unk50);
                     off = h * 26;
                     *(u8 *)(p + off + a1 + 0x23) = 0;
-                    rec[0x5A] = 0;
+                    rec->unk5A = 0;
                 }
             }
         }
         a1++;
-        rec += 0x60;
+        rec += 1;
         a3++;
         a2++;
     }
@@ -3395,7 +3395,7 @@ extern s32 D_800C7D2C;
 
 void func_80039308(Unkstruct_80039C70 *arg0, s16 arg1) {
     u8 *src;
-    u8 *s0;
+    Unkstruct_80039C70_2 *s0;
     VagAtr *t9;
     u8 *a3;
     u8 *t1;
@@ -3460,9 +3460,9 @@ void func_80039308(Unkstruct_80039C70 *arg0, s16 arg1) {
 
     if (b3 != 0) {
         if ((((u8 *)arg0 + arg1)[0x1BA] & 1) == 0) {
-            s0 = (u8 *)arg0 + (arg1 * 26 + 26);
+            s0 = (Unkstruct_80039C70_2 *)((u8 *)arg0 + (arg1 * 26 + 26));
             i = 0;
-            b4 = *s0;
+            b4 = s0->unk0;
             n = b4;
             v = n * 0x10;
             t9 = (VagAtr *)((u8 *)arg0->unk1E0 + n * 0x200);
@@ -3541,7 +3541,7 @@ void func_80039308(Unkstruct_80039C70 *arg0, s16 arg1) {
                                 q->unk3C = t9->adsr2;
                                 q->unk4 = 0x6009F;
                             }
-                            gx = s0[1];
+                            gx = *(u8 *)((u8 *)s0 + 0x1);
                             gx -= 0x100;
                             v = b3 * (u8)gx;
                             v >>= 7;
@@ -3551,7 +3551,7 @@ void func_80039308(Unkstruct_80039C70 *arg0, s16 arg1) {
                             v = v * arg0->unk1F2;
                             v >>= 7;
                             if (D_800A4F19 != 0) {
-                                bb = s0[4];
+                                bb = *(u8 *)((u8 *)s0 + 0x4);
                                 pan1 = bb + t9->pan; pan1 -= 0x40;
                                 cc = pan1;
                                 if (pan1 < 0) {
@@ -3570,7 +3570,7 @@ void func_80039308(Unkstruct_80039C70 *arg0, s16 arg1) {
                             }
                             q->unk8 = (u32)((s16)s17 * arg0->unk10) >> 14;
                             q->unkA = (u32)((s16)s18 * arg0->unk10) >> 14;
-                            pan = *(s16 *)(s0 + 2);
+                            pan = s0->unk2;
                             vol = b2 * 0x100;
                             if (pan >= 0x41) {
                                 vol = (b2 * 0x100) + (u32)((pan - 0x40) * t9->pbmax * 4);
@@ -3611,7 +3611,7 @@ void func_80039308(Unkstruct_80039C70 *arg0, s16 arg1) {
                                 r[0x5A] = 0;
                             }
                             r = 0;
-                            *(s0 + idx1 + 9) = 1;
+                            *((u8 *)s0 + idx1 + 9) = 1;
                             p->unk4 = b2;
                             p->unk8 = b4;
                             p->unkC = i;

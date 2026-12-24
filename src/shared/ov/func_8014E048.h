@@ -57,7 +57,7 @@ s32 func_8014E048(Unkstruct_80126B58 *param_1, u16 * param_2, u16 * param_3)
                             b[1] = a[1] + b[1];
                             b[2] = a[2] + b[2];
                             uVar10 = ((s32 (*)(s32, void *, void *))func_80133784)(0, a, b);
-                            if ((uVar10 == 0) || (((uVar10 & 0x2000) != 0) && (((u16)guess_g_BoxHitNormalX.vx | *(u16 *)&guess_g_BoxHitNormalZ) == 0))) {
+                            if ((uVar10 == 0) || (((uVar10 & 0x2000) != 0) && (((u16)guess_g_BoxHitNormalX.vx | (u16)guess_g_BoxHitNormalZ) == 0))) {
                                 psVar11[3] = b[0];
                                 psVar11[5] = b[1];
                                 psVar11[7] = b[2];

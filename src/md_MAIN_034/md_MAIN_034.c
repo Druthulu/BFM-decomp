@@ -108,7 +108,7 @@ void func_800CB00C(GsDOBJ5 *arg0, GsOT *arg1, s32 arg2)
     u32 code;
     s32 s0;
 
-    v0 = (Unkstruct_800CB00C_2 *)(((s32)arg0->tmd));
+    v0 = arg0->tmd;
     a3 = (Unkstruct_800CB00C_3 *)(((s32)arg0->packet));
     s3 = v0->unk0;
     s2 = v0->unk8;
@@ -1069,10 +1069,10 @@ void func_800CC7FC(s32 a0, CVECTOR *a1, CVECTOR *a2, SVECTOR *a3, Src_80016C28 *
 
 
 void func_800CC968(Ent_80164930_80164930 *a0) {
-    s32 *t = (s32 *)a0->unk4C.p;
-    a0->unk4.i.hi.u = CAST_NONSTRUCT(u32, (u8 *)*(s32 **)((u8 *)t + 0x20), 0x48);
-    a0->unk8.i.hi.u = CAST_NONSTRUCT(u32, (u8 *)*(s32 **)((u8 *)t + 0x20), 0x4C);
-    a0->unkC.i.hi.u = CAST_NONSTRUCT(u32, (u8 *)*(s32 **)((u8 *)t + 0x20), 0x50);
+    Unkstruct_80126B58 *t = (Unkstruct_80126B58 *)((s32 *)a0->unk4C.p);
+    a0->unk4.i.hi.u = CAST_NONSTRUCT(u32, (u8 *)(s32 *)t->unk20.m, 0x48);
+    a0->unk8.i.hi.u = CAST_NONSTRUCT(u32, (u8 *)(s32 *)t->unk20.m, 0x4C);
+    a0->unkC.i.hi.u = CAST_NONSTRUCT(u32, (u8 *)(s32 *)t->unk20.m, 0x50);
 }
 
 

@@ -3,8 +3,8 @@
 void func_8015D1B8(Unkstruct_80126B58 *a0)
 {
 
-    extern s32 D_80181AF4;
-    extern s32 D_80181AF8;
+    extern s32 D_80181AF4[][2];
+    extern s32 D_80181AF8[][2];
     extern s32 D_80181B3C;
     extern s32 D_800D4C14;
     s32 sum;
@@ -46,11 +46,11 @@ void func_8015D1B8(Unkstruct_80126B58 *a0)
                 t += 0x1FF;
             }
             p = &D_80181B3C; /* L4 + scheduling: the `la` must precede the srl/sll pair */
-            off = (t >> 9) * 8;
+            off = t >> 9;
         }
-        *p = *(s32 *)((u8 *)&D_80181AF4 + off);
+        *p = D_80181AF4[off][0];
         ((void (*)(void *, s32))guess_SetMoveVector)(a0, (s32)(p - 2)); /* 0x801893D8 == &D_80181B3C[-2] (no label there) */
-        guess_SetVertSpeed(a0, *(s32 *)((u8 *)&D_80181AF8 + off));
+        guess_SetVertSpeed(a0, D_80181AF8[off][0]);
         guess_PlaySoundUnlessSkipped(0x5EA);
     } else {
         ((void (*)(void *))func_8014FA04)(a0);

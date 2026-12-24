@@ -115,7 +115,7 @@ extern s32 D_8011F9D0;
 extern s32 func_80146608(s32 a0, s32 a1, s32 a2, s32 a3, s16 arg9, s32 arg10, s32 arg11, s32 arg12, s32 arg13);
 extern void func_801466B4(u16 a0, void *a1, s32 a2, s32 a3, s32 arg5);
 extern s32 D_8011F750;
-extern s32 D_8011F754;
+extern s32 D_8011F754[][0xB];
 extern u8 * func_801468C8(s32 arg0, u8 arg1);
 extern s32 guess_g_SmallObjectPool; // Names ledger: config/names.tsv guess_g_SmallObjectPool
 extern Unkstruct_8011D030 *guess_SpawnSmallObjectAtOrigin(s32 a0, void *a1, s32 a2, s32 a3);
@@ -951,7 +951,7 @@ extern unsigned short D_8018CE84[];
 extern void func_80156A1C(s32 param_1, s32 param_2);
 extern s32 D_801150E0[];
 extern void func_80156A88(s32 a0, Rec14_80156044 *a1);
-extern void func_80156B74(s32 param_1, u32 param_2, u8 *param_3);
+extern void func_80156B74(Unkstruct_80126B58 *param_1, u32 param_2, u8 *param_3);
 extern void func_80156ECC(int param_1, int param_2, SVECTOR *param_3, SVECTOR *param_4, SVECTOR *param_5);
 extern void func_80156FA8(SVECTOR *param_1, s16 *param_2, s16 *param_3);
 extern s32 func_80157158(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, u16 a10, s32 a11, s32 a12);
@@ -1819,7 +1819,7 @@ extern s32 func_8016C49C(s32 param_1_arg);
 extern s32 VectorNormalSS(void *a0, void *a1);
 extern void func_8016C74C(Unkstruct_8011D030 *a0, SVECTOR *a1, s32 a2, s32 a3, s32 a4);
 extern short func_8016CF04(Unkstruct_8011D030 *a0, s32 a1);
-extern void func_8016C83C(s32 a0);
+extern void func_8016C83C(Unkstruct_8011D030 *a0);
 extern void (*D_8018DE20[])(void);
 extern void func_8016CB84(void *a0);
 extern short func_8016CF04(Unkstruct_8011D030 *param_1, s32 param_2);
@@ -1828,7 +1828,7 @@ extern void func_8016D19C(void *a0);
 extern void (*D_8018DE44[])(void);
 extern void func_8016D428(void *a0);
 extern void func_8016D464(Unkstruct_8011D030 *a0);
-extern void func_8016D4DC(s32 a0);
+extern void func_8016D4DC(Unkstruct_8011D030 *a0);
 extern void func_8016D5EC(s32 *a0);
 extern short func_8016CBC0(void);
 extern void func_8016D64C(int param_1);
@@ -2893,7 +2893,7 @@ extern s32 func_80184088(s32 a0);
 extern s32 func_80184088(s32 arg);
 extern void func_801841EC(Unkstruct_801202A0 *a0);
 extern void func_801841B8(void *a0);
-extern short D_800BA2BA;
+extern s16 D_800BA2BA[][2];
 extern void (*D_801BBE68[])(void);
 extern void func_80184254(void *a0);
 extern void func_80184290(void);
@@ -3010,7 +3010,7 @@ void func_80187010(void) {
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
+    extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
     extern s16 D_801E2360;
     extern u8 D_800B9A15;
     extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
@@ -3035,7 +3035,7 @@ void func_80187010(void) {
     s32 pad[2];
     (void)&pad;
 
-    guess_g_MenuPacketPtr = *(s32 *)&guess_g_MenuPacketBases[(u16)guess_g_DoubleBufferIndex * 4];
+    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[(u16)guess_g_DoubleBufferIndex];
 
     if (D_80115126 == 4) {
         if (guess_GetTextWindowResult(D_801E235C) != 0) {
@@ -3258,7 +3258,7 @@ void func_80187814(void)
 {
 
     extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern u8 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
+    extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
     extern s16 D_801E2360;
     extern s16 D_801BCB5C[];
     extern u8 D_800B9A15;
@@ -3286,7 +3286,7 @@ void func_80187814(void)
     s32 pad[2];
     (void)&pad;
 
-    guess_g_MenuPacketPtr = *(s32 *)&guess_g_MenuPacketBases[(u16)guess_g_DoubleBufferIndex * 4];
+    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[(u16)guess_g_DoubleBufferIndex];
     base = (s32)&guess_g_PlayerActor;
 
     if (D_801E2360 != 0) {
@@ -3632,7 +3632,7 @@ void func_80187EA0(void) {
     extern Panel_S40_8018B238_80187EA0  D_801BC8D0;
     extern int   func_80137D08(int arg0, int arg1, short arg2);
     extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
-    extern s32 func_8013AB54(s32 a0, s32 a1, s32 a2, s32 a3);
+    extern s32 func_8013AB54(s32 a0, s32 a1, RECT *a2, s32 a3);
     extern s32 *func_801880E0(s32*, Panel_8017E978_801880E0*, s16);
     extern s32   func_8005A600(s32, s32, s32, s32, s32);
     Panel_S40_8018B238_80187EA0 *w;
@@ -3731,7 +3731,7 @@ void func_80187EA0(void) {
 
 
 extern s32 guess_SjisToGlyphCodes(void *a0, void *a1);
-extern u32 *func_800D2650(s32 *, void *, s32, s32, s32, s32);
+extern u32 *func_800D2650(Unkstruct_8017DD28 *, void *, s32, s32, s32, s32);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s32, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s32, s32);
 extern s32  *func_8018893C(s32 *, void *, s32, void *, s32);

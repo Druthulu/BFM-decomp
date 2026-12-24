@@ -1,6 +1,6 @@
 /* func_80132018 — shared body (overlay slot 0x80128158, h_exact d875a8f9). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_80132018(int param_1)
+void func_80132018(Unkstruct_801202A0 *param_1)
 {
 
     extern int tbl_D_80187044[][5] __asm__("D_8017F7A0");
@@ -8,15 +8,15 @@ void func_80132018(int param_1)
     int v0;
 
     v0 = ((int (*)(void))guess_AllocModelObject)();
-    *(int *)(param_1 + 0x20) = v0;
+    param_1->unk20.val = v0;
     if (v0 == 0) {
-        ((void (*)(int))guess_FreeActorDuringSpawn)(param_1);
+        ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
     } else {
         guess_InitModelObject(v0, 0);
-        *(short *)(param_1 + 0x5c) = 0x80;
-        *(unsigned short *)(param_1 + 2) += 1;
-        *(int *)(param_1 + 0x58) = (int)&tbl_D_80187048[*(unsigned short *)(param_1 + 0x70) & 0xfff];
-        *(int *)(param_1 + 0xdc) = tbl_D_80187044[*(unsigned short *)(param_1 + 0x70) & 0xfff][0];
-        *(short *)(param_1 + 0xfc) = (*(unsigned short *)(param_1 + 0x70) >> 12) << 9;
+        param_1->unk5C.h.unk5C.s = 0x80;
+        param_1->unk2.u += 1;
+        param_1->unk58.s = (int)&tbl_D_80187048[param_1->unk70.u & 0xfff];
+        param_1->blkDC.f.unkDC.val = tbl_D_80187044[param_1->unk70.u & 0xfff][0];
+        param_1->unkFC.s = (param_1->unk70.u >> 12) << 9;
     }
 }

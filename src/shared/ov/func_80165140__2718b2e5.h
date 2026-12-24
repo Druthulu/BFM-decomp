@@ -9,8 +9,8 @@ void func_80165140(Ent_80164930_80164930 *param_1) {
         p = &D_8018E960[i];
         if (p->used == 0) {
             p->used = 8;
-            p->a = *(Unkstruct_8013B83C *)(((u8 *)param_1) + 0x2c);
-            p->b = *(CVECTOR *)(((u8 *)param_1) + 0x50);
+            p->a = param_1->unk24.m.unk2C;
+            p->b = param_1->f50.c;
             return;
         }
     }

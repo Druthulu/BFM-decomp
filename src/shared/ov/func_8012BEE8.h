@@ -5,9 +5,9 @@
  * Names ledger: config/names.tsv guess_TickWaitTimer */
 s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0) {
     s32 v0;
-    v0 = *(s32*)((u8 *)a0 + 0x1C);
+    v0 = a0->unk1C.s;
     if (!v0) goto ret1;
-    *(s32*)((u8 *)a0 + 0x1C) = v0 - 1;
+    a0->unk1C.s = v0 - 1;
     return (u32)(v0 - 1) < 1;
 ret1:
     return 1;

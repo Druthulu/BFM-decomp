@@ -3,10 +3,10 @@ void SHARED_FN(void) {
     extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
     s32 tmp;
 
-    if (*(s16 *)&guess_g_PlayerPosX < 0x281) {
-        if (*(s16 *)&guess_g_PlayerPosY < -0x658) {
+    if ((s16)guess_g_PlayerPosX < 0x281) {
+        if ((s16)guess_g_PlayerPosY < -0x658) {
             tmp = -0x658;
-            *(u16 *)&guess_g_PlayerPosY = (u16)tmp;
+            (s16)guess_g_PlayerPosY = (u16)tmp;
         }
     }
 }

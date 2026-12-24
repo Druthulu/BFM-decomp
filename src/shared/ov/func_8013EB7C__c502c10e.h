@@ -7,7 +7,7 @@ void func_8013EB7C(void) {
     s32 iVar4;
 
     if ((s16)func_80141C50() == 0) {
-        guess_g_MenuPacketPtr = *(s32 *)&guess_g_MenuPacketBases[(u16)guess_g_DoubleBufferIndex * 4];
+        guess_g_MenuPacketPtr = guess_g_MenuPacketBases[(u16)guess_g_DoubleBufferIndex];
         sVar1 = ((short (*)(void))func_8013F350)();
         if (guess_g_MenuPanel >= 4) {
             func_8013FAF8((s16)guess_g_MenuPanel, (s16)(guess_g_MenuPanel + 1));
@@ -33,7 +33,7 @@ void func_8013EB7C(void) {
             if (guess_g_MenuPanel != 4) {
                 guess_OpenTextWindowCenteredAt((s32)((s32 (*)(void))guess_GetStoryGoalText)(), (s32)&D_8017FE40);
             }
-            (*(unsigned short *)&guess_g_MenuStep) -= 1;
+            guess_g_MenuStep -= 1;
         } else {
             if ((guess_g_MenuPadPressed & 0x800) != 0 || guess_g_MenuExitRequest != 0) {
                 func_8013E958();

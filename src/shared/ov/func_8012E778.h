@@ -9,9 +9,9 @@ s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2)
     int iVar3;
     int iVar4;
     struct { VECTOR in; s32 pad; DVECTOR sxy; s32 pad2; } sp;
-    sp.in.vx = (int)*(short *)((u8 *)param_1 + 6);
-    sp.in.vy = (int)*(short *)((u8 *)param_1 + 10);
-    sp.in.vz = (int)*(short *)((u8 *)param_1 + 0xe);
+    sp.in.vx = (int)param_1->unk4.i.hi.s;
+    sp.in.vy = (int)param_1->unk8.i.hi.s;
+    sp.in.vz = (int)param_1->unkC.i.hi.s;
     r0 = (MATRIX *)&guess_g_CameraWsMatrix;
     gte_SetRotMatrix(r0);
     gte_SetTransMatrix(r0);

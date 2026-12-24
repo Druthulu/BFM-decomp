@@ -4,10 +4,10 @@
  * Confidence high, xref chain: +0x10.. += +0x44..; +0x4.. += +0x10..; the position/velocity words of guess_ApplyVelocity
  * Names ledger: config/names.tsv guess_ApplyAccelAndVelocity */
 void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0) {
-    *(s32*)((u8 *)a0 + 0x10) += *(s32*)((u8 *)a0 + 0x44);
-    *(s32*)((u8 *)a0 + 0x14) += *(s32*)((u8 *)a0 + 0x48);
-    *(s32*)((u8 *)a0 + 0x18) += a0->unk4C;
-    *(s32*)((u8 *)a0 + 0x4) += *(s32*)((u8 *)a0 + 0x10);
-    *(s32*)((u8 *)a0 + 0x8) += *(s32*)((u8 *)a0 + 0x14);
-    *(s32*)((u8 *)a0 + 0xC) += *(s32*)((u8 *)a0 + 0x18);
+    a0->unk10.val += a0->unk44.w.unk44;
+    a0->unk14.val += a0->unk44.w.unk48;
+    a0->unk18.val += a0->unk4C;
+    a0->unk4.val += a0->unk10.val;
+    a0->unk8.val += a0->unk14.val;
+    a0->unkC.val += a0->unk18.val;
 }

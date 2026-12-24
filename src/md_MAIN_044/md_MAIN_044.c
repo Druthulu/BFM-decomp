@@ -339,7 +339,7 @@ void func_800CD2EC(Ent_80164930_80164930 *s1) {
 
     s2 = s1->unk20.s;
     if (guess_TickWaitTimer_2((s32)s1) == 0) {
-        if ((*(u16 *)&guess_g_FrameCounter & 3) == 0) {
+        if ((guess_g_FrameCounter & 3) == 0) {
             func_800CD57C(s1);
         }
         guess_SpawnSmallObject(0x26, s1, s1->unk4.i.hi.s, s1->unk8.i.hi.s,

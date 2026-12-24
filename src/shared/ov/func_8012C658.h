@@ -12,9 +12,9 @@ Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg
     u16 *end;
     u16 *param;
     if ((arg2 != 0) && (arg2->unk0 != 0)) {
-        sp.unk0.u = *(u16 *)((u8 *)arg2 + 0x6);
-        sp.unk2.u = *(u16 *)((u8 *)arg2 + 0xA);
-        sp.unk4.u = *(u16 *)((u8 *)arg2 + 0xE);
+        sp.unk0.u = arg2->unk4.i.hi.u;
+        sp.unk2.u = arg2->unk8.i.hi.u;
+        sp.unk4.u = arg2->unkC.i.hi.u;
     } else {
         sp.unk4.u = 0;
         sp.unk2.u = 0;

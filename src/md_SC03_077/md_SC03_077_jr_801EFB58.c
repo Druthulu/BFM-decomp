@@ -279,7 +279,7 @@ void func_801EFFAC(Unkstruct_801202A0 *a0) {
     } else {
         guess_InitModelObject(v0, (s32)&D_801F742C);
         ptr = a0->unk68;
-        *(s32 *)&D_801F7460 = 0;
+        D_801F7460 = 0;
         ptr->unkC.s = 0x7FFF;
         a0->unk2.s = 1;
         guess_StartActorSequence((s32)a0, (s32)&D_801C4188);
@@ -287,7 +287,7 @@ void func_801EFFAC(Unkstruct_801202A0 *a0) {
         a0->unk34.u = 0;
         func_80178B18((s32)a0, (s32)&D_801F0168);
         v0 = guess_GetStoryProgress();
-        *(s32 *)&D_801F745C = v0;
+        D_801F745C = v0;
     }
 }
 

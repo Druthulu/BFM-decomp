@@ -186,7 +186,7 @@ extern s32 D_800A5E60;
 extern u8  D_8007BA70[];
 extern u8  D_800A4F48[];
 extern OtPair_800A651C D_800A651C[];
-extern u8  D_800A6528[];
+extern s32 D_800A6528[][5];
 extern u8  D_800A6610[];
 extern u8  D_800AA60C[];
 extern OtPair_800A651C guess_g_FrontOrderingTablesOrg[]; // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
@@ -315,7 +315,7 @@ void main(void) {
 
                 D_800A651C[p->unkA3D2].a =
                     (s32)(D_800A6610 + p->unkA3D2 * 16384);
-                *(s32 *)(D_800A6528 + ((p->unkA3D2 * 5) << 2)) =
+                D_800A6528[p->unkA3D2][0] =
                     p->unkA3D2 * 16384 + (s32)D_800AA60C;
                 func_80059BFC(D_800A651C[p->unkA3D2].a, 0x1000);
                 guess_g_FrontOrderingTablesOrg[p->unkA3D2].a =

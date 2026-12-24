@@ -64,7 +64,7 @@ void func_801EDD20(s32 a0, s32 a1) {
     extern u16 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
     extern s16 D_80115126;
     extern u16 D_801F8014;
-    extern u16 D_801F8010;
+    extern s16 D_801F8010;
     extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
     extern void *D_8011DB24;
     extern void func_801EDD98(void);
@@ -116,7 +116,7 @@ void func_801EDDF4(void) {
 
 extern s32 D_801F82F8;
 extern u8 D_801F8308[];
-extern void (*D_801F8010)();
+extern s16 D_801F8010;
 extern s16 D_801F800C;
 extern s16 D_801F8018;
 extern s16 guess_g_MenuTransitionTimer[]; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
@@ -139,7 +139,7 @@ void func_801EDE38(void) {
     for (i = 0; i < 8; i++) {
         D_801F8308[i] = -1;
     }
-    cond = *(s16 *)&D_801F8010;
+    cond = D_801F8010;
     D_801F800C = 0;
     D_801F8018 = 0;
     guess_g_MenuTransitionTimer[0] = 0;
@@ -190,8 +190,8 @@ void func_801EDE38(void) {
 void func_801EDF80(void)
 {
     extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    extern void (*D_801F8010)(void);
-    extern u8 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
+    extern s16 D_801F8010;
+    extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern s16 D_80115126;
     extern s32 D_801F82F8;
@@ -216,8 +216,8 @@ void func_801EDF80(void)
     (void)&frame_pad;
 
     idx = aD800B9A02;
-    guess_g_MenuPacketPtr = *(s32 *)(guess_g_MenuPacketBases + (idx << 2));
-    if (*(s16 *)&D_801F8010 == 0) {
+    guess_g_MenuPacketPtr = guess_g_MenuPacketBases[idx];
+    if (D_801F8010 == 0) {
         D_801F8310 = func_8002B0B4(D_801F82F8, D_801F82FC, D_801F8300);
         if (D_80115126 == 0) {
             func_801EEC54();
@@ -365,7 +365,7 @@ s32 func_801EE0D4(void) {
         case 4:
         case 7:
         Lcheck47:
-            if ((*(u16 *)guess_g_MenuTransitionTimer) < 0x47) {
+            if ((u16)guess_g_MenuTransitionTimer[0] < 0x47) {
                 goto Lreset;
             }
             return 0;
@@ -374,7 +374,7 @@ s32 func_801EE0D4(void) {
             if (*p == 0x1D || *p == 0x21) {
                 goto Lmsg473ret1;
             }
-            (*(s16 *)&D_801F8010) = 0;
+            D_801F8010 = 0;
             D_801F8018 = 1;
             D_8011512C = 0;
             *p = D_801F17A0;
@@ -442,7 +442,7 @@ s32 func_801EE0D4(void) {
                     ((void (*)(s32, s32))guess_RequestSound)(0x45D, 0);
                     return 0;
                 }
-                (*(s16 *)&D_801F8010) = 0;
+                D_801F8010 = 0;
                 D_8011512C = 0;
                 *p2 = D_801F17A0;
                 ((s32 (*)(void))func_8002AF18)();
@@ -486,7 +486,7 @@ Ltail:
             goto Lmid;
         }
     Lreset:
-        (*(u16 *)guess_g_MenuTransitionTimer) = 0;
+        (u16)guess_g_MenuTransitionTimer[0] = 0;
         if (D_80115126 == 0) {
             if (D_8011512C == 4) {
                 return -1;
@@ -503,7 +503,7 @@ Ltail:
                 D_8011512C = t;
                 t = 0xFF;
             Lstore:
-                (*(s16 *)&D_801F8010) = sv;
+                D_801F8010 = sv;
                 D_801F8309 = t;
                 return r;
             }
@@ -668,7 +668,7 @@ void func_801EE730(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
 
 
 extern s32 guess_SjisToGlyphCodes(u8 *, u8 *);
-extern u32 *func_800D2650(u32 *, u8 *, s16, s16, s32, s32);
+extern u32 *func_800D2650(Unkstruct_8017DD28 *, u8 *, s16, s16, s32, s32);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s16, s32);
 extern u32 *func_800D29F8(s32, u32 *, void *, s16, s32);
 extern s32 func_801EEBD0(s32, s16, s16, s16, s32 *);

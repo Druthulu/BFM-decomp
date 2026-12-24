@@ -748,7 +748,7 @@ extern void func_8012A598(void *a0);
 #include "../shared/ov/func_8012A860.h"
 
 
-extern void func_8012AAAC(void *arg0);
+extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 #include "../shared/ov/func_8012A8B0.h"
 
 
@@ -762,12 +762,12 @@ extern void func_8012AAAC(void *arg0);
 
 
 
-extern void func_8012AAAC(void *arg0);
+extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 
 #include "../shared/ov/func_8012AAAC__t6631232b.h"
 
 
-extern void func_8012AAAC(void *arg0);
+extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 
 void func_8012ACA0(void *arg0) {
 

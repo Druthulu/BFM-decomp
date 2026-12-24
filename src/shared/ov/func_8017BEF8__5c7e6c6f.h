@@ -11,7 +11,7 @@ void func_8017BEF8(Unkstruct_8011D030 *param_1)
     v0 = ((s32 (*)(void))guess_AllocSpriteObject)();
     s0 = v0;
     s1 = param_1;
-    *(s32 *)((u8 *)s1 + 0x20) = (s32)v0;
+    s1->unk20.s = v0;
 
     if (v0 == 0) {
         ((void (*)(void *))guess_FreeSmallObject)(s1);

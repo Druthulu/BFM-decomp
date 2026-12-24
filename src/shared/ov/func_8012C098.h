@@ -5,7 +5,7 @@ extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 s32 func_8012C098(Unkstruct_801202A0 *param_1)
 {
     int iVar1;
-    iVar1 = *(int *)((char *)param_1 + 0x68);
+    iVar1 = (int)param_1->unk68;
     if ((iVar1 != 0) && ((*(short *)((char *)param_1 + 0x72) & 0x8000) != 0)) {
         *(unsigned short *)(iVar1 + 10) = *(unsigned short *)(iVar1 + 10) & 0x7fff;
     }

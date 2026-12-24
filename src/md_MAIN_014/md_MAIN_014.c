@@ -149,11 +149,11 @@ void func_800CB164(Unkstruct_8011D030 *a0) {
     extern void func_800CAF90(Unkstruct_8011D030 *a0);
 
     Unkstruct_80126B58 *src;
-    s32 obj;
+    Unkstruct_8001C9D0 *obj;
     s32 cnt;
 
     src = a0->unk34.pl;
-    if (*(u8 *)&D_80078EC1 == 5) {
+    if (D_80078EC1 == 5) {
         if ((a0->unk2C.val.u & 0x8000) == 0) {
             cnt = a0->unk1C.s;
             a0->unk1C.s = cnt + 1;
@@ -163,9 +163,9 @@ void func_800CB164(Unkstruct_8011D030 *a0) {
                 a0->unk1C.s = 0;
                 a0->unk2.u = 4;
             }
-            obj = src->unk20.val;
-            a0->unk38.q[0] = *(Blk16_956C *)(obj + 0x34);
-            a0->unk38.q[1] = *(Blk16_956C *)(obj + 0x44);
+            obj = src->unk20.m;
+            a0->unk38.q[0] = obj->unk34.q[0];
+            a0->unk38.q[1] = obj->unk34.q[1];
             func_800CAF90(a0);
         } else {
             a0->unk2.u += 1;
@@ -183,7 +183,7 @@ void func_800CB254(Unkstruct_8011D030 *a0) {
     Unkstruct_80126B58 *a1;
     s32 n;
     s32 m;
-    s32 v0;
+    Unkstruct_8001C9D0 *v0;
     a1 = a0->unk34.pl;
     if (D_80078EC1 == 5) {
         if ((a0->unk1C.s)++ < 10) {
@@ -199,9 +199,9 @@ void func_800CB254(Unkstruct_8011D030 *a0) {
             a0->unk2.u = n;
             a0->unk18.i.hi.u = (s16)m >> 1;
         }
-        v0 = a1->unk20.val;
-        a0->unk38.q[0] = *(Blk16_956C *)(v0 + 0x34);
-        a0->unk38.q[1] = *(Blk16_956C *)(v0 + 0x44);
+        v0 = a1->unk20.m;
+        a0->unk38.q[0] = v0->unk34.q[0];
+        a0->unk38.q[1] = v0->unk34.q[1];
         func_800CAF90(a0);
     } else {
         guess_FreeSmallObject(a0);
@@ -218,7 +218,7 @@ void func_800CB358(Unkstruct_8011D030 *param_1) {
     s32 iVar2;
     s32 cnt;
 
-    if (*(u8 *)&D_80078EC1 != 5) goto LAB_800CB454;
+    if (D_80078EC1 != 5) goto LAB_800CB454;
     if (param_1->unk24.w.unk28.s > param_1->unk24.w.unk2A.s) {
         iVar2 = param_1->unk1C.s;
         if (iVar2 < 1) goto LAB_800CB3ec;
@@ -280,9 +280,9 @@ void func_800CB4D8(Unkstruct_8011D030 *a0) {
     Unkstruct_8001C9D0 *src;
 
     s1 = a0->unk34.pl;
-    src = (Unkstruct_8001C9D0 *)s1->unk20.val;
-    a0->unk38.q[0] = *(Blk16_956C *)((u8 *)src + 0x34);
-    a0->unk38.q[1] = *(Blk16_956C *)((u8 *)src + 0x44);
+    src = s1->unk20.m;
+    a0->unk38.q[0] = src->unk34.q[0];
+    a0->unk38.q[1] = src->unk34.q[1];
     func_800CAF90(a0);
 
     if (D_80078EC1 == 5) {

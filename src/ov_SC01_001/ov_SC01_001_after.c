@@ -1341,7 +1341,7 @@ extern s32 func_8014D790(Unkstruct_80126B58 *a0);
 
 #include "../shared/ov/func_8014D790.h"
 
-extern void func_8012AAAC(void *arg0);
+extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 
 // @class: schedule
 // @unstuck(P36): none — MATCH (304/304), symcheck SYMS-OK 12/12, and the whole-TU cc1 stage now compiles CLEAN

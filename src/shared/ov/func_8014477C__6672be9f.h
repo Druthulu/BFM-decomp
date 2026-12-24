@@ -16,8 +16,8 @@ void func_8014477C(Unkstruct_801202A0 *param_1) {
     }
     ((void (*)(s32, void *))guess_InitModelObjectKind3)(v0, &D_80180404);
     if (param_1->unk64->unk0 != 0) {
-        param_1->unkFC.s = *(u16 *)(*(s32 *)((s32)param_1 + 0x64) + 0x36);
-        uVar2 = *(s32 *)(*(s32 *)((s32)param_1 + 0x64) + 0x58);
+        param_1->unkFC.s = param_1->unk64->unk36.u;
+        uVar2 = param_1->unk64->unk58.s;
         if (uVar2 != 0) {
             addr = uVar2 & 0xFFFFFFF;
             gv = *(u16 *)((addr | 0x80000000) + 8);

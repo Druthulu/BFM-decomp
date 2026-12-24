@@ -660,7 +660,7 @@ u8 *arg2;
 #include "../shared/ov/func_80129FF4.h"
 
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
-s32 func_8012A048(void *a0, s32 a1, u8 a2);
+s32 func_8012A048(Unkstruct_80126948 *a0, s32 a1, u8 a2);
 
 #include "../shared/ov/func_8012A018.h"
 
@@ -764,7 +764,7 @@ s32 func_8012A048(void *a0, s32 a1, u8 a2);
 
 #include "../shared/ov/func_8012A860.h"
 
-extern void func_8012AAAC(void *arg0);
+extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 #include "../shared/ov/func_8012A8B0.h"
 
 #include "../shared/ov/func_8012A8E8.h"
@@ -865,12 +865,12 @@ extern void func_8012AAAC(void *arg0);
  */
 #include "common.h"
 
-extern void func_8012AAAC(void *arg0);
+extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 
 #include "../shared/ov/func_8012AAAC__t6631232b.h"
 
 
-extern void func_8012AAAC(void *arg0);
+extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 extern M2C_UNK D_80186E48;
 
 void func_8012ACA0(void *arg0) {

@@ -5,12 +5,12 @@ extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern void func_801670E4(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3);
 extern s32 rand(void);
 void func_80167714(Unkstruct_8011D030 *param_1) {
-    s32 *psVar7;
+    Ent_80164930_80164930 *psVar7;
     s32 iVar2;
-    s32 src;
+    Unkstruct_8001C9D0 *src;
     u32 uVar4;
-    psVar7 = (s32 *)param_1->unk34.e;
-    if (*(u16 *)psVar7 != 1) {
+    psVar7 = (Ent_80164930_80164930 *)((s32 *)param_1->unk34.e);
+    if (psVar7->f0 != 1) {
         goto LAB_80167894;
     }
     if (param_1->unk10.i.hi.s > param_1->unk10.i.lo.s) {
@@ -37,9 +37,9 @@ LAB_801677b0:
     if ((uVar4 & 0xf) == 0) {
         guess_PlaySoundUnlessSkipped(0x44e);
     }
-    src = *(s32 *)((s32)psVar7 + 0x20);
-    *(Blk16 *)((u8 *)param_1 + 0x38) = *(Blk16 *)(src + 0x34);
-    *(Blk16 *)((u8 *)param_1 + 0x48) = *(Blk16 *)(src + 0x44);
+    src = psVar7->unk20.p;
+    *(Blk16 *)((u8 *)param_1 + 0x38) = *(Blk16 *)((u8 *)src + 0x34);
+    *(Blk16 *)((u8 *)param_1 + 0x48) = *(Blk16 *)((u8 *)src + 0x44);
     func_801670E4(param_1, 0, 0, 0);
     if ((*(u32 *)(*(s32 *)(param_1->unk34.val + 0x4c) + 0x44) & 0x20) == 0) {
         param_1->unk2.s = param_1->unk2.s - 1;

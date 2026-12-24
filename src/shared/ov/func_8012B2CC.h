@@ -9,17 +9,17 @@ void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0)
     s32 a1;
     Unkstruct_8001C9D0 *p;
     s16 v;
-    a1 = *(s32 *)((u8 *)a0 + 0x20);
+    a1 = a0->unk20.val;
     if (a1 != 0) {
         RotMatrixZYX(a1 + 0x10, a1 + 0x34);
         p = a0->unk20.m;
-        v = *(u16 *)((u8 *)a0 + 0x6) + *(u16 *)((u8 *)a0 + 0x50);
+        v = a0->unk4.i.hi.u + a0->unk50.w.unk50.u;
         p->head.unk8.w.unk8.s = v;
         p->unk34.f.unk48 = v;
-        v = *(u16 *)((u8 *)a0 + 0xA) + *(u16 *)((u8 *)a0 + 0x52);
+        v = a0->unk8.i.hi.u + a0->unk50.w.unk52.u;
         p->head.unk8.w.unkA.s = v;
         p->unk34.f.unk4C = v;
-        v = *(u16 *)((u8 *)a0 + 0xE) + *(u16 *)((u8 *)a0 + 0x54);
+        v = a0->unkC.i.hi.u + a0->unk50.w.unk54.u;
         p->head.unk8.w.unkC.s = v;
         p->head.unk2C.u = p->head.unk2C.u | 1;
         p->unk34.f.unk50 = v;

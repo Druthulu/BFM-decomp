@@ -4,6 +4,6 @@
  * Confidence medium, xref chain: +0x20 model +0x4 |= 0x80000000; guess_ShowObjectModel clears it; func_8001FB8C skips negative
  * Names ledger: config/names.tsv guess_HideObjectModel */
 void guess_HideObjectModel(Unkstruct_801202A0 *a0) {
-    s32 *p = *(s32 **)((u8 *)a0 + 0x20);
+    s32 *p = (s32 *)a0->unk20.p;
     p[1] = p[1] | 0x80000000;
 }
