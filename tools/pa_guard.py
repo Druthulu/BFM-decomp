@@ -22,7 +22,8 @@ session or group included (3.34.2; Linux/WSL: /proc, utime+stime and the reaped 
 size; new log text read for `PROGRESS:` lines (`n/m`, commas allowed; `<count> <word> left`), one pace point per
 sample, the last 20 kept.
 ETA: from progress when two points span 60 s or more, else estimate - elapsed while the estimate lasts (then none);
-`eta_basis` says which.
+`eta_basis` says which. 3.37.4: the pace runs up to now, so the time left grows while a count stands still; none while the outermost of nested counts is still 0 (the inner one says nothing yet about
+the whole run); `least_s` then says how long the count at work needs by its own pace: the run can't end before that.
 Stall: cores under --cpu-pct/100 and nothing new in the log, both for --stall-min minutes (3.36.11: a `PROGRESS:` line
 repeating its count's last text is nothing new, so a reporter printing the same count on a timer hides no stall):
 `PA_GUARD STALL ...` appended
@@ -32,7 +33,7 @@ the estimate, exit 125); a long run is never cut off for its time. Else the comm
 Status file `<log>.guard.json` (atomic, each sample and the end): v, cmd, log, pid, started, estimate, updated, state
 (running|done|stalled|stopped), rc, cores, log_bytes, progress {text, n, m, left, unit, label, at} | null,
 run (3.37.3: this start's id) and guard_pid, levels [{label, text, n, m, at}] (3.34.4: nested counts, outermost first), progress_new (3.36.11: when a count
-last changed, else null; the statusline's "no progress" mark), eta_s, eta_basis, last_line, ended, reason. Prints at the end `pa_guard: rc <n> · <elapsed> · <state>` and the log's last --tail lines.
+last changed, else null; the statusline's "no progress" mark), eta_s, eta_basis, least_s (3.37.4), last_line, ended, reason. Prints at the end `pa_guard: rc <n> · <elapsed> · <state>` and the log's last --tail lines.
 Contract: docs/pa3-build/3.3/3.34-shell-status-and-titles.md C1. Stdlib only.
 """
 
@@ -108,38 +109,99 @@ def take_level(levels, p):
         levels.append(dict(p))
 
 
+def _counted(levels):
+    return [lv for lv in levels if lv.get("n") is not None and lv.get("m")]
+
+
 def overall_fraction(levels):
-    """3.34.4: the run's done fraction from two or more nested `n/m` levels (an outer step plus the inner share of it),
-    else None."""
-    counted = [lv for lv in levels if lv.get("n") is not None and lv.get("m")]
-    if len(counted) < 2:
-        return None
+    """3.34.4: the done fraction of nested `n/m` levels (an outer step plus the inner share of it); None without a count."""
+    counted = _counted(levels)
     f = 0.0
     for lv in reversed(counted):
         f = (lv["n"] + min(1.0, max(0.0, f))) / float(lv["m"])
-    return min(1.0, max(0.0, f))
+    return min(1.0, max(0.0, f)) if counted else None
 
 
-def compute_eta(points, estimate, elapsed, fractions=()):
+def _pace_left(points, goal, now=None):
+    """Seconds left to `goal` by the pace of (at, value) points, one per change; None when they span under PACE_SPAN_S
+    or don't rise. 3.37.4 (bfm: `keys 181/566` stood still for 9 minutes, the time left with it): a count that takes
+    longer than its steps did so far is slower by that much, so the time left grows while nothing moves; one that is
+    full and stands says nothing about what the run still does."""
+    if len(points) < 2:
+        return None
+    span = float(points[-1][0] - points[0][0])
+    late = max(0.0, (now or points[-1][0]) - points[-1][0] - span / (len(points) - 1))
+    done, left = points[-1][1] - points[0][1], goal - points[-1][1]
+    if span + late < PACE_SPAN_S or done <= 0 or (left <= 0 and late >= PACE_SPAN_S):
+        return None
+    return max(0, int(round(left * (span + late) / done)))
+
+
+def compute_eta(points, estimate, elapsed, fractions=(), now=None):
     """(eta_s, basis): from the pace when two points span PACE_SPAN_S or more, else from the estimate. 3.34.4: with
-    nested counts, from the pace of the overall fraction (`fractions`: {at, f} points), which the inner count moves."""
-    if len(fractions) >= 2 and fractions[-1]["at"] - fractions[0]["at"] >= PACE_SPAN_S:
-        rate = (fractions[-1]["f"] - fractions[0]["f"]) / float(fractions[-1]["at"] - fractions[0]["at"])
-        if rate > 0:
-            return max(0, int(round((1.0 - fractions[-1]["f"]) / rate))), "progress"
+    nested counts, from the pace of the overall fraction (`fractions`: (at, fraction) points), which the inner count moves."""
     nm = [p for p in points if p.get("n") is not None and p.get("m") is not None]
-    if len(nm) >= 2 and nm[-1]["at"] - nm[0]["at"] >= PACE_SPAN_S:
-        rate = (nm[-1]["n"] - nm[0]["n"]) / float(nm[-1]["at"] - nm[0]["at"])
-        if rate > 0:
-            return max(0, int(round((nm[-1]["m"] - nm[-1]["n"]) / rate))), "progress"
     lf = [p for p in points if p.get("left") is not None]
-    if len(lf) >= 2 and lf[-1]["at"] - lf[0]["at"] >= PACE_SPAN_S:
-        rate = (lf[0]["left"] - lf[-1]["left"]) / float(lf[-1]["at"] - lf[0]["at"])
-        if rate > 0:
-            return max(0, int(round(lf[-1]["left"] / rate))), "progress"
+    for pts, goal in ((fractions, 1.0), ([(p["at"], p["n"]) for p in nm], nm[-1]["m"] if nm else 0),
+                      ([(p["at"], -p["left"]) for p in lf], 0)):
+        left = _pace_left(pts, goal, now)
+        if left is not None:
+            return left, "progress"
     if elapsed >= estimate:       # 3.34.2: past its estimate a run goes on; no countdown it no longer has
         return None, None
     return int(round(estimate - elapsed)), "estimate"
+
+
+class Pace(object):
+    """The time left by a run's counts, one `add` per sample.
+    3.37.4 (bfm: `keys 0/566`, `rounds 0/1`, `wide-plans 53/374` printed one after another, not nested: 2,792 h left, and its
+    coder was told to hand over on that): whether an inner count is a share of the outermost one shows only when the outermost
+    moves. While it is 0 there is no time left, only `least_s`; when it first moves, the points taken before it are dropped
+    (kept, they still said 493 h at `keys 181/566`)."""
+
+    def __init__(self, estimate):
+        self.estimate = estimate
+        self.points = []          # the last KEEP_POINTS counts, one per change
+        self.fractions = []       # 3.34.4: (at, f) points of the overall fraction, one per change
+        self.stage = []           # 3.37.4: the same for the count at work while the outermost is 0
+        self.stage_of = None      # its label
+        self.nested = False       # two counted levels were seen
+        self.outer = 0            # the outermost of them at the last sample
+
+    def add(self, latest, levels, now, elapsed):
+        """`latest`: this sample's newest count or None. Returns (eta_s, eta_basis, least_s)."""
+        if latest and not (self.points and all(latest.get(k) == self.points[-1].get(k) for k in ("label", "n", "m", "left"))):
+            self.points.append(latest)
+            del self.points[:-KEEP_POINTS]
+        counted = _counted(levels)
+        self.nested = self.nested or len(counted) >= 2
+        if self.nested and counted:
+            outer, self.outer = self.outer, counted[0]["n"]
+            if self.outer == 0:
+                return None, None, self._least(counted, now)
+            if outer == 0 or self.outer < outer:            # it moved for the first time, or started over
+                self.fractions, self.stage = [], []
+            # one level is left when the outermost moves, until an inner one prints again: its own share goes on
+            f = overall_fraction(counted)
+            if not self.fractions or f > self.fractions[-1][1]:             # never backwards (an inner count printed first)
+                self.fractions.append((now, f))
+                del self.fractions[:-KEEP_POINTS]
+            return compute_eta((), self.estimate, elapsed, self.fractions, now) + (None,)
+        return compute_eta(self.points, self.estimate, elapsed, now=now) + (None,)
+
+    def _least(self, counted, now):
+        """Seconds left of the levels from the first one that has moved, by their own pace; None while that isn't known."""
+        while counted and counted[0]["n"] == 0:
+            counted = counted[1:]
+        if not counted:
+            return None
+        f = overall_fraction(counted)
+        if counted[0]["label"] != self.stage_of or (self.stage and f < self.stage[-1][1]):
+            self.stage, self.stage_of = [], counted[0]["label"]
+        if not self.stage or f > self.stage[-1][1]:
+            self.stage.append((now, f))
+            del self.stage[:-KEEP_POINTS]
+        return _pace_left(self.stage, 1.0, now)
 
 
 def fmt_elapsed(s):
@@ -796,7 +858,7 @@ def guard(a, log):
     status = {"v": 1, "run": a.run_id, "guard_pid": os.getpid(), "cmd": cmd_text[:300], "log": log, "pid": None,
               "started": started, "estimate": a.estimate,
               "updated": started, "state": "running", "rc": None, "cores": None, "log_bytes": _size(log),
-              "progress": None, "levels": [], "progress_new": None, "eta_s": None, "eta_basis": None,
+              "progress": None, "levels": [], "progress_new": None, "eta_s": None, "eta_basis": None, "least_s": None,
               "last_line": None, "ended": None, "reason": None}
 
     job = None
@@ -826,9 +888,8 @@ def guard(a, log):
     else:
         status["pid"] = proc.pid
         rc, state, reason = None, "running", None
-    points = []
+    pace = Pace(a.estimate)
     levels = []                   # 3.34.4: nested PROGRESS counts, outermost first
-    fractions = []                # 3.34.4: {at, f} points of the overall fraction
     seen = {}                     # 3.36.11: each count's last text, by label
     cpu_prev, t_prev = run_cpu(proc.pid, job) if proc else None, started
     last_active = started
@@ -854,17 +915,10 @@ def guard(a, log):
                 fresh = True
         if latest:
             status["progress"] = latest
-            points.append(latest)
-            del points[:-KEEP_POINTS]
-        # 3.34.4: the levels (outermost first) for the row, and the overall fraction's pace for the time left
+        # 3.34.4: the levels (outermost first) for the row; their pace gives the time left
         status["levels"] = [{k: lv.get(k) for k in ("label", "text", "n", "m", "at")} for lv in levels
                             if lv.get("text")]
-        f = overall_fraction(levels)
-        if f is not None:
-            f = max(f, fractions[-1]["f"]) if fractions else f      # never backwards (an inner count printed first)
-            fractions.append({"at": now, "f": f})
-            del fractions[:-KEEP_POINTS]
-        status["eta_s"], status["eta_basis"] = compute_eta(points, a.estimate, now - started, fractions)
+        status["eta_s"], status["eta_basis"], status["least_s"] = pace.add(latest, levels, now, now - started)
         status["log_bytes"] = _size(log)
         status["last_line"] = last_line(log)
         status["updated"] = now
