@@ -4,7 +4,7 @@ role: coder
 version: 3.37.17
 description: Edit-build-test loop for one briefed change. Commits when green. Returns a plain report. Default coder.
 model: claude-opus-5-6[1m]
-effort: medium
+effort: high
 tools: Read, Edit, Write, Grep, Glob, Bash, TaskStop, Agent(retriever-code)
 skills:
   - project-architect
