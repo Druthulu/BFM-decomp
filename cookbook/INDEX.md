@@ -1181,3 +1181,4 @@ C0728 | Threaded engine probes must not share per-process state (temp file by pi
 C0729 | Fleet prototype retypes by script: non-extern declarations, private judge with controls, cheap gates first | declarations,prototype,return-type,ratchet,gate,judge,t22 | 2026-12-23 | 3.45/T22 | P3.45 T22.c65
 C0730 | Landing a stopped rung-T --write: changed files must equal the label's ledger files | restruct,rung-T,ledger,stop,resume,gate,t22 | 2026-12-23 | 3.45/T22 | P3.45 T22.c66
 C0731 | Private-tree engine comparison: empty submodules make two failing legs compare equal | restruct,proof,private-tree,submodule,control,t22 | 2026-12-23 | 3.45/T22 | P3.45 T22.c67
+C0732 | Batch-and-bisect stacks: put failing units in the proof sample, test the real landing step | restruct,rung-T,stack,bisect,proof,selftest,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c67-c69
