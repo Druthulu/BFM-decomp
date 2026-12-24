@@ -52,12 +52,12 @@ Ldefault:
         return;
     }
     if (func_800CF8B4() != 0) {
-        *(u16 *)(arg0->unk20.val + 0x12) =
+        arg0->unk20.h->unk10.w.unk12.u =
             (aCameraRelativeYaw_u + ((s32 (*)(void *))guess_GetCameraYaw)(arg0)) & 0xFFF;
     }
     temp = func_80148E54(arg0);
     if ((s16)temp >= 0) {
-        s32 d = temp - *(u16 *)(arg0->unk20.val + 0x12);
+        s32 d = temp - arg0->unk20.h->unk10.w.unk12.u;
         invec[0] = 0;
         invec[1] = 0;
         invec[2] = 0xFFFC0000;

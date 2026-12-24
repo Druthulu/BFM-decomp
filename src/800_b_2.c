@@ -3915,11 +3915,11 @@ void func_800316F8(s32 arg0)
 
     base = arg0;
     delta = 0;
-    ptr = *(u16 **)((u8 *)base + 0x14);
+    ptr = (u16 *)base->unkC.v0.unk14.val;
     speed = 0;
     base->unk37 = 0;
     base->unk18.val = 0;
-    base->unk1C.f.unk20 = CAST_SIGN(u32, (u8 *)base, 0x24);
+    base->unk1C.f.unk20 = (u32)base->unk1C.f.unk24.val;
     if (ptr == NULL) {
         return;
     }
@@ -4033,7 +4033,7 @@ void func_80031988(Ent30D80 *arg0) {
     s32 n;
     s32 base;
 
-    rec = *(u16 **)((u8 *)arg0 + 0x14);
+    rec = (u16 *)arg0->unkC.v0.unk14.val;
     if (rec != NULL) {
         n = *rec;
         switch (n) {

@@ -47,7 +47,7 @@ void func_8016DF5C(Unkstruct_8011D030 *param_1)
         {
             s32 t10;
             t10 = 0x10;
-            *(s32 *)((u8 *)((void *)param_1) + 0x20) = (s32)iNew;
+            param_1->unk20.s = iNew;
             param_1->unk1C.s = t10;
         }
         param_1->unk2.s = (param_1->unk2.u + 1);
@@ -66,7 +66,7 @@ void func_8016DF5C(Unkstruct_8011D030 *param_1)
         param_1->unk4.i.hi.s = guess_g_PlayerPosX + asStack_60[0];
         param_1->unk8.i.hi.s = guess_g_PlayerPosY - ((u16)uVar2 & 0x3f);
         param_1->unkC.i.hi.s = guess_g_PlayerPosZ + asStack_60[2];
-        *(MATRIX *)((u8 *)((void *)param_1) + 0x38) = iVar8->unk38.mat;
+        param_1->unk38.mat = iVar8->unk38.mat;
         param_1->unk2C.val.s = 0x1000;
         param_1->unk30.val.s = 0xff;
         param_1->unk1C.s = 0x10;

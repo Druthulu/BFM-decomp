@@ -37,7 +37,7 @@ void func_80160534(Unkstruct_80126B58 *p) {
         return;
     }
     if (func_800CF8B4() != 0) {
-        *(u16 *)(p->unk20.val + 0x12) =
+        p->unk20.h->unk10.w.unk12.u =
             (aCameraRelativeYaw_u + guess_GetCameraYaw((s32)p)) & 0xFFF;
     }
     guess_AddMoveVectorThenSetVelocity((s32)p, p->unk234.val, p->unk238.val,

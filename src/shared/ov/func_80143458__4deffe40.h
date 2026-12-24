@@ -5,14 +5,14 @@ void func_80143458(Unkstruct_8011DB30 *param_1)
     RenderHead *p;
     u16 v;
 
-    *(u32 *)(param_1->unk20.val + 0x20) = (u32)&D_800D387C;
+    param_1->unk20.h->unk20.u = (u32)&D_800D387C;
 
     p = param_1->unk20.h;
     if (p->unk4.s == 0) {
         p->unk4.s = 0x50000000;
     }
 
-    *(u8 *)(param_1->unk20.val + 0x27) = 0x9c;
+    param_1->unk20.h->unk24.b.unk27.u = 0x9c;
 
     v = param_1->unk34.i.lo.u & 0x7fff;
     if (v != 0) {
@@ -21,7 +21,7 @@ void func_80143458(Unkstruct_8011DB30 *param_1)
         p->unk18.w.unk18.u = v;
     }
 
-    guess_StartPairSequence(*(u32 *)((u8 *)param_1 + 0x20), (u8 *)param_1 + 0x24,
+    guess_StartPairSequence((u32)param_1->unk20.val, (u8 *)param_1 + 0x24,
                   D_80180A74[param_1->unk34.i.lo.u & 3]);
 
     param_1->unk2.u = param_1->unk2.u + 1;

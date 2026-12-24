@@ -3944,7 +3944,7 @@ void func_8003A0E4(Unkstruct_80039C70 *arg0, s16 arg1) {
                 prod *= D_8006ABD8[(vol & 0xFE) / 2];
                 a2->attr.unk14 = prod >> 15;
             }
-            *(u32 *)((u8 *)a1 + 4) |= 0x10;
+            a1->unk4 |= 0x10;
             a2->unk5D = 1;
         }
     }

@@ -3,5 +3,5 @@
 extern s32 func_8014C568(s16 *a0, s16 *a1);
 void func_80171B10(Unkstruct_80126B58 *a0) {
     s32 ret = ((s32 (*)())func_8014C568)(a0);
-    *(s16 *)(a0->unk20.val + 0x12) = ret;
+    a0->unk20.h->unk10.w.unk12.s = ret;
 }

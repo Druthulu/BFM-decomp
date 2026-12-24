@@ -20,7 +20,7 @@ void func_80137FD8(struct S8013A0A4 *a0, CVECTOR *a1, POLY_G4 *a2, s32 a3) {
     h30 = a0->unk30;
     a2->x2 = h30;
     a2->x0 = h30;
-    if (*(u32 *)((u8 *)a0 + 0x8) & 0x2000) {
+    if ((u32)a0->field_8 & 0x2000) {
         v = (a0->unk30 + a0->unk34.u) - 0xC;
         a2->x3 = v;
         a2->x1 = v;

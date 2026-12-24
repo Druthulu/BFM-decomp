@@ -122,11 +122,11 @@ s32 func_8015A3C8(Unkstruct_80126B58 *arg0)
                         arg0->unk2C.val = -0x40000;
                     }
                 } else if (func_8016F1C4() == 0) {
-                    if ((*(s16 *)((u8 *)p + 0x26) < 0x20) || (*(s16 *)((u8 *)p + 0x2E) < 0x20)) {
+                    if ((*(s16 *)((u8 *)p + 0x26) < 0x20) || (p->unk2C.v2.unk2E < 0x20)) {
                         if (arg0->unk2C.val < -0x40000) {
                             arg0->unk2C.val = -0x40000;
                         }
-                    } else if ((*(s16 *)((u8 *)p + 0x26) < 0x40) || (*(s16 *)((u8 *)p + 0x2E) < 0x30)) {
+                    } else if ((*(s16 *)((u8 *)p + 0x26) < 0x40) || (p->unk2C.v2.unk2E < 0x30)) {
                         if (arg0->unk2C.val < -0x80000) {
                             arg0->unk2C.val = -0x80000;
                         }
@@ -153,12 +153,12 @@ s32 func_8015A3C8(Unkstruct_80126B58 *arg0)
         case 0x73:
             arg0->unk2C.val = (min * (((s32 (*)(void *))func_80148824)(arg0) & 0xFF)) / 127;
             if (func_8016F1C4() == 0) {
-                if ((*(s16 *)((u8 *)p + 0x26) < 0x40) || (*(s16 *)((u8 *)p + 0x2E) < 0x30)) {
+                if ((*(s16 *)((u8 *)p + 0x26) < 0x40) || (p->unk2C.v2.unk2E < 0x30)) {
                     if (arg0->unk2C.val < -0x80000) {
                         arg0->unk2C.val = -0x80000;
                     }
                 }
-                if ((*(s16 *)((u8 *)p + 0x26) < 0x20) || (*(s16 *)((u8 *)p + 0x2E) < 0x20)) {
+                if ((*(s16 *)((u8 *)p + 0x26) < 0x20) || (p->unk2C.v2.unk2E < 0x20)) {
                     if (arg0->unk2C.val < -0x40000) {
                         arg0->unk2C.val = -0x40000;
                     }

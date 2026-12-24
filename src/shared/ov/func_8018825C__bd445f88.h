@@ -39,7 +39,7 @@ void func_8018825C(Unkstruct_801202A0 *param_1) {
         guess_SpawnActorType1C(param_1, 0);
         *(s32 *)((u8 *)param_1 + 0xE4) = 4;
     }
-    other = (Unkstruct_801202A0 *)(((s32)param_1->unk64));
+    other = param_1->unk64;
     if (other->unkC.i.hi.s - 0x80 < param_1->unkC.i.hi.s) {
         param_1->unk2.s = 5;
         guess_ClearVelocityAndSetGravity(param_1);

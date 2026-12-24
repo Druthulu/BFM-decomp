@@ -121,7 +121,7 @@ s32 func_8015AE2C(Unkstruct_80126B58 *arg0)
         }
     }
     if (func_800CF8B4() != 0) {
-        *(u16 *)(arg0->unk20.val + 0x12) = ((guess_g_CameraRelativeYaw[0]) + guess_GetCameraYaw(arg0)) & 0xFFF;
+        arg0->unk20.h->unk10.w.unk12.u = ((guess_g_CameraRelativeYaw[0]) + guess_GetCameraYaw(arg0)) & 0xFFF;
     }
     if (flag == 0) {
         if ((u8)((s32 (*)(void *))func_80148AFC)(arg0)) {

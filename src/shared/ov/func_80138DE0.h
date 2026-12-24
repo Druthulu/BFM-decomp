@@ -9,7 +9,7 @@ s32 func_80138DE0(struct S8013A0A4 *arg0, u8 arg1, s32 arg2) {
         return 0;
     }
     p = (u16 *)((u8 *)arg0 + 0x44);
-    if ((*(u32 *)((u8 *)arg0 + 8) & 0x400) == 0) {
+    if (((u32)arg0->field_8 & 0x400) == 0) {
         p = (u16 *)((u8 *)arg0 + 0x10);
         if (arg0->field_4 == 8) {
             p = (u16 *)((u8 *)arg0 + 0x44);

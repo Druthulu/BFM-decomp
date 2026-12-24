@@ -20,7 +20,7 @@ void func_80187300(Unkstruct_801202A0 *a0) {
     state = a0->unk34.u;
     switch (state) {
     case 0:
-        *(u16 *)(a0->unk20.val + 0x12) += func_8012BA10(a0, 4);
+        a0->unk20.h->unk10.w.unk12.u += func_8012BA10(a0, 4);
         if (a0->unk72 & 0x4000) {
             a0->unk34.u = 1;
             guess_StartActorSequence(a0, D_801E2B50);

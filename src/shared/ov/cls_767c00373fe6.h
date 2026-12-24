@@ -20,11 +20,11 @@ void SHARED_FN(u16 *a0, SVECTOR *a1, SVECTOR *a2, s32 a3) {
             d2 = a2->vz;
             t = *(u16 *)((u8 *)a1 + 4);
             s0->unkC.i.hi.u = (t + (r % (d2 << 1))) - d2;
-            CAST_WIDTH(s32, (u8 *)s0, 0x10) = *(s32 *)(a3 + 0);
+            s0->unk10.val.s = *(s32 *)(a3 + 0);
             s0->unk14.val.s = *(s32 *)(a3 + 4);
-            CAST_WIDTH(s32, (u8 *)s0, 0x18) = *(s32 *)(a3 + 8);
+            s0->unk18.val.s = *(s32 *)(a3 + 8);
             s0->unk34.i.lo.u = *(u16 *)((u8 *)a1 + 6);
-            ((Unkstruct_800B5BD8 *)s0->unk20.val)->head.unk2C.u = 0xC010;
+            s0->unk20.spr->head.unk2C.u = 0xC010;
         }
     }
     *a0 += 1;

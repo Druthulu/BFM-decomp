@@ -5,7 +5,7 @@ extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
 extern void guess_ZeroMemory(void *a0, s32 a1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 void func_8014462C(Unkstruct_801202A0 *a0) {
-    Unkstruct_800B5BD8 *s1 = (Unkstruct_800B5BD8 *)(*(u8 **)((u8 *)a0 + 0xCC));
+    Unkstruct_800B5BD8 *s1 = (Unkstruct_800B5BD8 *)((u8 *)a0->unkCC.p);
     guess_ApplyAccelAndVelocity((s32)a0);
     s1->head.unk8.w.unk8.u = a0->unk4.i.hi.u;
     s1->head.unk8.w.unkA.u = a0->unk8.i.hi.u;

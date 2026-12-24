@@ -46,5 +46,5 @@ void func_8012E364(s32 arg0_)
     d = abs(v);
     e2->unk18.w.unk1C.s = d;
     e2->unk18.w.unk18.s = d;
-    *(s16 *)(arg0->unk20.val + 0x1A) = 0x1000;
+    arg0->unk20.h->unk18.w.unk1A.s = 0x1000;
 }

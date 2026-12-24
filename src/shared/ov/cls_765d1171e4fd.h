@@ -13,7 +13,7 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
         if (result != 0) {
             result->unk14.val.s = 0xFFF80000;
             result->unk34.i.lo.u = 0x4001;
-            ((Unkstruct_800B5BD8 *)result->unk20.val)->head.unk2C.u = 0xC010;
+            result->unk20.spr->head.unk2C.u = 0xC010;
         }
     }
 }

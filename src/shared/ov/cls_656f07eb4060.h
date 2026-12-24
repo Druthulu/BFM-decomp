@@ -25,6 +25,6 @@ void SHARED_FN(void *a0)
     st = e->unk70.s;
     e->unk1C.s = r + 0x2D;
     if (st == 0x18 && o != 0) {
-        ((Unkstruct_8001C9D0 *)o->unk20.val)->head.unk10.w.unk12.u = 0x400;
+        o->unk20.m->head.unk10.w.unk12.u = 0x400;
     }
 }

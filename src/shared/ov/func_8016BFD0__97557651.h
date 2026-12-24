@@ -11,7 +11,7 @@ void func_8016BFD0(Unkstruct_8011D030 *a0, CVECTOR *a1, CVECTOR *a2, Unkstruct_8
     s32 rest[8]; /* T21.c18: frame tail of the 0x40 matrix buffer (never touched) */
     Vec3_8016BFD0 v1;
     Vec3_8016BFD0 v2;
-    s32 iVar5 = *(s32 *)((u8 *)a0 + 0x20);
+    s32 iVar5 = (s32)a0->unk20.p;
 
     a4->flags.u = 0x50000000;
     *(struct packed_word *)((s32)a4 + 0x20) = *(struct packed_word *)a1;

@@ -349,7 +349,7 @@ void func_800CD27C(Ent_80164930_80164930 *a0) {
     s32 rest[2]; /* T21.c16: frame tail of the 0x28 rotation buffer (never touched) */
     Unkstruct_800B5BD8 *obj;
 
-    obj = (Unkstruct_800B5BD8 *)a0->unk20.val;
+    obj = a0->unk20.s;
     func_80013F3C((s32)&buf);
     func_800126C4((s32)&buf, obj->head.unk10.w.unk10.s);
     func_800123F0((s32)&buf, obj->head.unk10.w.unk14.s);
@@ -441,11 +441,11 @@ void func_800CD404(Ent_80164930_80164930 *a0) {
             srcp = *(s32 *)(srcp + 0x34);
             *(MATRIX *)dstp = *(MATRIX *)srcp;
         }
-        a0->unk4.i.hi.s = CAST_SIGN(u16, (u8 *)s2, 6);
-        v = CAST_SIGN(u16, (u8 *)s2, 0xA);
+        a0->unk4.i.hi.s = s2->unk4.i.hi.u;
+        v = s2->unk8.i.hi.u;
         a0->unk8.i.hi.s = v;
         a0->unk60.u = v;
-        a0->unkC.i.hi.s = CAST_SIGN(u16, (u8 *)s2, 0xE);
+        a0->unkC.i.hi.s = s2->unkC.i.hi.u;
         a0->unk62.u = s2->unk10.w.unk1C;
         guess_SetWaitTimer_2((s32 *)a0, 0x20);
         func_800CD670(a0, (void *)s3);

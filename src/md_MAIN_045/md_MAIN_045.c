@@ -46,12 +46,12 @@ extern void guess_FreeObjectAndSubObject_20(void);
 void func_800CCC54(Ent_80164930_80164930 *param_1)
 {
     Unkstruct_80126B58 *iVar1;
-    iVar1 = (Unkstruct_80126B58 *)param_1->unk4C.val;
+    iVar1 = param_1->unk4C.p;
     D_800CD684[param_1->unk2.u]();
-    ((RenderHead *)param_1->unk20.val)->unk4.s &= 0x7FFFFFFF;
-    ((RenderHead *)param_1->unk20.val)->unk4.s |= *(s32 *)(iVar1->unk20.val + 4) & 0x80000000;
+    param_1->unk20.h->unk4.s &= 0x7FFFFFFF;
+    param_1->unk20.h->unk4.s |= iVar1->unk20.h->unk4.s & 0x80000000;
     param_1->unk60.u = 0;
-    D_800CE050 = func_80012ABC(D_800CE050, *(s16 *)(iVar1->unk20.val + 0x12), 10);
+    D_800CE050 = func_80012ABC(D_800CE050, iVar1->unk20.h->unk10.w.unk12.s, 10);
     func_8014ACC0(iVar1, 1);
     if (func_80161A00(iVar1) == 0) {
         func_80147364(0x4, 0x8E0);
@@ -243,7 +243,7 @@ void func_800CD0CC(Ent_80164930_80164930 *param_1)
     Unkstruct_80126B58 *s1;
     s16 tmp;
 
-    v1 = *(u16 **)((u8 *)param_1 + 0x20);
+    v1 = (u16 *)param_1->unk20.p;
     s1 = param_1->unk4C.p;
     *(u16 *)(v1 + 0x14) = D_800CD690[(param_1->unk10.w.unk1C & 7) * 2];
     CAST_MISALIGNED(u16, v1, 0x15) = D_800CD692[(param_1->unk10.w.unk1C & 7) * 2];

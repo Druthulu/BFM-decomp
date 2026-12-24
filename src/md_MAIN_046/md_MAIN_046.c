@@ -526,8 +526,8 @@ void func_800CD708(Ent_80164930_80164930 *param_1)
     s0 = param_1->unk4C.p;
     D_800CE080[param_1->unk2.u]();
 
-    *(s32 *)(param_1->unk20.val + 4) &= 0x7FFFFFFF;
-    *(s32 *)(param_1->unk20.val + 4) |= (*(s32 *)(s0->unk20.val + 4)) & 0x80000000;
+    param_1->unk20.h->unk4.s &= 0x7FFFFFFF;
+    param_1->unk20.h->unk4.s |= (s0->unk20.h->unk4.s) & 0x80000000;
 
     param_1->unk60.s = 0;
 
@@ -733,7 +733,7 @@ void func_800CDBF4(Ent_80164930_80164930 *s0) {
     s32 *inner;
     s32 t;
 
-    outer = *(s32 **)((u8 *)s0 + 0x4C);
+    outer = (s32 *)s0->unk4C.p;
     s0->unk62.u = (s0->unk62.u + s0->unk66.u) & 0xFFF;
     RotMatrixZYX((u8 *)s0 + 0x60, sp18);
     ApplyMatrixSV(sp18, D_800CE0B8, sp10);

@@ -6,8 +6,8 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
 
     hval = arg0->unk10A.s;
     if (hval & 0x8000) {
-        ((Unkstruct_8001C9D0 *)arg0->unk20.val)->head.unk10.w.unk12.u =
-            func_80012ABC(*(s16 *)(arg0->unk20.p + 0x12), hval & 0xFFF, 4);
+        arg0->unk20.m->head.unk10.w.unk12.u =
+            func_80012ABC(arg0->unk20.m->head.unk10.w.unk12.s, hval & 0xFFF, 4);
     }
     temp = arg0->unkF8.val.s;
     if (temp != 0 && arg0->unk90 != temp) {

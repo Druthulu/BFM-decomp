@@ -237,7 +237,7 @@ void func_800CB2A8(Ent_80164930_80164930 *a0) {
 extern void guess_FreeObjectAndSubObject_4(void);
 
 void func_800CB30C(Ent_80164930_80164930 *a0) {
-    Unkstruct_800B5BD8 *p = (Unkstruct_800B5BD8 *)(*(u8 **)((u8 *)a0 + 0x20));
+    Unkstruct_800B5BD8 *p = (Unkstruct_800B5BD8 *)((u8 *)a0->unk20.p);
     s16 v = p->head.unk18.w.unk1A.u - 0x300;
     p->head.unk18.w.unk1A.u = v;
     p->head.unk18.w.unk18.u = v;
@@ -316,7 +316,7 @@ void func_800CB480(Unkstruct_8011D030 *arg0)
     if (iVar1 == 0) {
         ((void (*)(void *))guess_FreeSmallObject)(arg0);
     } else {
-        *(s32 *)((u8 *)arg0 + 0x20) = (s32)iVar1;
+        arg0->unk20.s = iVar1;
         func_8001CC3C(iVar1, (s32)&D_800CB648, 0x1B8, 0x100);
         iVar1->head.unk24.b.unk27.u = 0x1A;
         iVar1->head.unk18.w.unk1A.u = 0x2000;

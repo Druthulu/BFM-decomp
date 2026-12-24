@@ -7,7 +7,7 @@ void func_801898BC(Unkstruct_801202A0 *a0) {
     RenderHead *p;
     s32 t;
     u8 v;
-    p = (RenderHead *)(*(s16 **)((s32)a0 + 0x20));
+    p = (RenderHead *)((s16 *)a0->unk20.p);
     if (p->unk18.w.unk18.s > 0x800) {
         p->unk18.w.unk18.s = p->unk18.w.unk18.s - 0x200;
     }

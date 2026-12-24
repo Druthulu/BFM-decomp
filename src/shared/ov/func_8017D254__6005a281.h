@@ -11,7 +11,7 @@ void func_8017D254(Unkstruct_8011D030 *a0)
     u16 d;
 
     t = a0->unk1C.s;
-    obj = (Unkstruct_80126B58 *)(*(void **)((s32)a0 + 0x34));
+    obj = (Unkstruct_80126B58 *)((void *)a0->unk34.e);
     a0->unk1C.s = t + 1;
     if (t < 0x20) {
         if (a0->unk30.val.s == 0) {
@@ -21,13 +21,13 @@ void func_8017D254(Unkstruct_8011D030 *a0)
             obj->unk60.s = v;
             obj->unk62.s = w;
         } else {
-            r = (RenderHead *)obj->unk20.val;
+            r = obj->unk20.h;
             r->unk2C.u |= 0x10;
-            r = (RenderHead *)obj->unk20.val;
+            r = obj->unk20.h;
             d = r->unk18.w.unk1C.u - 0x80;
             r->unk18.w.unk1C.s = d;
             r->unk18.w.unk18.s = d;
-            r = (RenderHead *)obj->unk20.val;
+            r = obj->unk20.h;
             r->unk18.w.unk1A.u += 0x100;
         }
         i = 0;
@@ -38,9 +38,9 @@ void func_8017D254(Unkstruct_8011D030 *a0)
     } else {
         if (a0->unk30.val.s == 0) {
             func_8014708C(obj);
-            func_801472C8((Unkstruct_80126B58 *)obj);
+            func_801472C8(obj);
         } else {
-            *(s32 *)(obj->unk20.val + 0x4) |= 0x80000000;
+            obj->unk20.h->unk4.s |= 0x80000000;
         }
         a0->unk1C.s = 0;
         a0->unk2.s = a0->unk2.u + 1;

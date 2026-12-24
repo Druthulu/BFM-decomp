@@ -2729,7 +2729,7 @@ void func_801808C4(Unkstruct_801202A0 *param_1)
             param_1->unk34.u = 0;
             param_1->unk1C.s = (rand() & 0x1f) + 0x46;
             *(u16 *)((u8 *)param_1 + 0xe0) = 0;
-            *(u16 *)((u8 *)param_1 + 0xe2) = *(u16 *)(param_1->unk20.val + 0x12);
+            *(u16 *)((u8 *)param_1 + 0xe2) = param_1->unk20.h->unk10.w.unk12.u;
             switch ((s32)((u32)param_1->unk70.u << 0x10) >> 0x18) {
             case 0:
             case 1:

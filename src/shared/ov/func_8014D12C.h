@@ -15,7 +15,7 @@ s32 func_8014D12C(Unkstruct_80126B58 *arg0, void *a1, void *a2)
         if (*(u16 *)e != 0) {
             *(u8 *)(e + 0x74) = 0;
         }
-        *(s32 *)((u8 *)arg0 + 0x174) = 0;
+        arg0->unk174 = 0;
         return 0;
     }
     arg1[0] = arg0->unk98.u;
@@ -32,6 +32,6 @@ s32 func_8014D12C(Unkstruct_80126B58 *arg0, void *a1, void *a2)
         return 1;
     }
     *(u8 *)(e + 0x74) = 0;
-    *(s32 *)((u8 *)arg0 + 0x174) = 0;
+    arg0->unk174 = 0;
     return 0;
 }

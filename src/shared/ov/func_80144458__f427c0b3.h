@@ -5,9 +5,9 @@ void func_80144458(Unkstruct_801202A0 *arg0) {
     Unkstruct_800B5BD8 *temp_s2;
     void *temp_v0;
 
-    temp_s2 = (Unkstruct_800B5BD8 *)arg0->unkCC.p;
+    temp_s2 = arg0->unkCC.s;
     if (arg0->unk70.s == 0) {
-        temp_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x64), void **, 0x20);
+        temp_v0 = arg0->unk64->unk20.p;
         if (temp_v0 != NULL) {
             temp_s0 = (M2C_FIELD(temp_v0, s16 *, 0x12) - 0x400) & 0xFFF;
             arg0->unk10.val = (s32) (rcos(temp_s0) * D_801803F0 * 0x10);

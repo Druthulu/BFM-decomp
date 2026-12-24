@@ -27,7 +27,7 @@ void func_8016C188(s32 param)
 
     s1 = param2;
     s2 = ((s32 (*)(void))guess_AllocSpriteObject)();
-    *(s32 *)((u8 *)s1 + 0x20) = (s32)s2;
+    s1->unk20.s = s2;
     if (s2 != 0) {
         s1->unk10.i.hi.u = s1->unk4.i.hi.u;
         s1->unk14.i.hi.u = s1->unk8.i.hi.u;

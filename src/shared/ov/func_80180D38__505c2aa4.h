@@ -9,7 +9,7 @@ s32 func_80180D38(Unkstruct_801202A0 *a0)
 {
     Unkstruct_801202A0 *p;
     u16 st;
-    if (func_8012BD14(*(s32 *)((s32)a0 + 0x64)) > 0x4000) {
+    if (func_8012BD14((s32)a0->unk64) > 0x4000) {
         __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B headers2) wall:jump2-crossjump
         return 0;
     }

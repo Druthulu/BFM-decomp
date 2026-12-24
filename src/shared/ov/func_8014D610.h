@@ -14,7 +14,7 @@ s32 func_8014D610(Unkstruct_80126B58 *param_1, s32 param_2, u16 *param_3) {
             iVar2 = ((s32 (*)(s32, s32, s32, u16 *))func_80135A4C)(
                 psVar4->unk20.val, psVar4->unk58.s, param_2, param_3);
             if (iVar2 != 0) {
-                *(s32 *)((u8 *)param_1 + 0x174) = (s32)psVar4;
+                param_1->unk174 = psVar4;
                 psVar4->unk74 = 1;
                 param_1->unk4.i.hi.u = param_3[0];
                 param_1->unk8.i.hi.u = param_3[1];

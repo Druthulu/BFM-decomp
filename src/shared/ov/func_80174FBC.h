@@ -4,7 +4,7 @@ extern s32 func_80175014(Unkstruct_80126948 *a0, Unkstruct_80180FE8 *a1, s32 a2)
 void func_80174FBC(Unkstruct_80126948 *a0) {
     u16 *p = (u16 *)((u8 *)a0 + 0x38);
     if ((*p & 0x7FFF) != 0) {
-        func_80175014(a0, *(u8 **)((u8 *)a0 + 0x34), *p & 0x7FFF);
+        func_80175014(a0, (u8 *)a0->unk34.path, *p & 0x7FFF);
         *p = *p - 1;
     } else {
         *p = *p | 0x8000;

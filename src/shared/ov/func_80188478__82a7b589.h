@@ -17,9 +17,9 @@ void func_80188478(Unkstruct_801202A0 *a0) {
                     a0->unkFC.u = a0->unkFC.u + 1;
                 }
                 a0->unk10.val =
-                    -(rsin(*(s16 *)(a0->unk20.val + 0x12)) << 7);
+                    -(rsin(a0->unk20.h->unk10.w.unk12.s) << 7);
                 a0->unk18.val =
-                    -(rcos(*(s16 *)(a0->unk20.val + 0x12)) << 7);
+                    -(rcos(a0->unk20.h->unk10.w.unk12.s) << 7);
             } else {
                 a0->unkFC.s = 0;
                 a0->unk10.val = 0;
@@ -31,5 +31,5 @@ void func_80188478(Unkstruct_801202A0 *a0) {
             }
         }
     }
-    *(u16 *)(a0->unk20.val + 0x12) += func_8012BA10(a0, 4);
+    a0->unk20.h->unk10.w.unk12.u += func_8012BA10(a0, 4);
 }

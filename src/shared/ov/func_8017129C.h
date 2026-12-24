@@ -14,8 +14,8 @@ void func_8017129C(Unkstruct_80126B58 *param_1) {
     p[0] = (*(S16 *)&D_800A5E88);
     p[1] = (*(S16 *)&D_800A5E98);
     p[2] = (*(S16 *)&D_800A5EA8);
-    *(unsigned short *)(param_1->unk20.val + 0x2C) |= 0x20;
-    *(int *)(param_1->unk20.val + 0x80) = (int)p;
+    param_1->unk20.m->head.unk2C.u |= 0x20;
+    param_1->unk20.m->unk80.val = (int)p;
     ((void (*)(void *))func_80171990)(param_1);
     ((void (*)(void *))func_80171384)(param_1);
 }

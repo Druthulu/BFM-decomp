@@ -15,8 +15,8 @@ void func_8015E40C(Unkstruct_80126B58 *a0) {
         return;
     }
     guess_GetPlayerFramePointsB((s32)sp10, (s32)sp18);
-    s0->unk4.i.hi.s = sp18[0] + *(u16 *)(*(s32 *)((u8 *)s0 + 0x78) + 0xC);
-    s0->unk8.i.hi.s = sp18[1] + *(u16 *)(*(s32 *)((u8 *)s0 + 0x78) + 0xE);
-    s0->unkC.i.hi.s = sp18[2] + *(u16 *)(*(s32 *)((u8 *)s0 + 0x78) + 0x10);
+    s0->unk4.i.hi.s = sp18[0] + *(u16 *)((s32)s0->unk78 + 0xC);
+    s0->unk8.i.hi.s = sp18[1] + *(u16 *)((s32)s0->unk78 + 0xE);
+    s0->unkC.i.hi.s = sp18[2] + *(u16 *)((s32)s0->unk78 + 0x10);
     guess_TransformPosByObjMatrix(s1, (u8 *)s0 + 0x4);
 }

@@ -35,7 +35,7 @@ void func_80131B14(u8 *a0v) {
     p->unk5C.h.unk5C.u = p->unk5C.h.unk5C.u & 0xFFFE;
 
     if (e != 0x1D) {
-        if (*(u8 *)((u8 *)p + 0xC8)) func_8002A520(p);
+        if (p->extF.kMAIN_func_8002A520.unkC8) func_8002A520(p);
         if (*(u8 *)((u8 *)p + 0xC9)) func_8002A790(p);
     }
 

@@ -254,7 +254,7 @@ void func_800CB458(s32 arg0) {
     Unkstruct_8001C9D0 *v0; /* the model record (player unk20.m); was Blk16_956C * */
     s32 id;
 
-    s1 = (Unkstruct_80126B58 *)s0->unk34.val;
+    s1 = s0->unk34.pl;
     v0 = s1->unk20.m;
 
     *(Blk16_956C *)((u8 *)s0 + 0x38) = *(Blk16_956C *)((u8 *)v0 + 0x34);

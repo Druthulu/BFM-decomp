@@ -15,7 +15,7 @@ void func_8016DC20(Unkstruct_8011D030 *param_1) {
 
     i = 0;
     psVar1 = (u16 *)&guess_g_SmallObjectPool;
-    iVar4 = (Unkstruct_80126B58 *)param_1->unk34.val;
+    iVar4 = param_1->unk34.pl;
     do {
         if ((psVar1 != (u16 *)param_1) && (*psVar1 == 0x34)) goto end;
         i = i + 1;

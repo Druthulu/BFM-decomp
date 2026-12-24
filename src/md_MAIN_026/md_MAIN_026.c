@@ -247,7 +247,7 @@ void func_800CB3C0(Ent_80164930_80164930 *arg0) {
     if ((s16)w >= 0x1001) {
         s0->unk18.w.unk1A.u = 0x1000;
         s0->unk18.w.unk18.u = 0x1000;
-        v1 = (Unkstruct_80126B58 *)(*(void **)((u8 *)arg0 + 0x4c));
+        v1 = (Unkstruct_80126B58 *)((void *)arg0->unk4C.p);
         v1->unkBE = 1;
         guess_NextStep(arg0);
     }
@@ -333,11 +333,11 @@ void func_800CB688(Ent_80164930_80164930 *a0) {
     v1 = a0->f50.val;
     CAST_WIDTH(u16, (s32)a0, 0x14) = 8;
     *(s16 *)((u8 *)a0 + 0x10) = 0;
-    CAST_WIDTH(u8, (s32)a0, 0x58) = 0xFF;
+    a0->unk58.c.unk58.r = 0xFF;
     a0->unk58.c.unk58.g = 0xFF;
     a0->unk58.c.unk58.b = 0xFF;
     a0->unk58.c.unk58.cd = 0;
-    CAST_WIDTH(u8, (s32)a0, 0x5C) = 0;
+    a0->unk58.c.unk5C.r = 0;
     a0->unk58.c.unk5C.g = 0;
     a0->unk58.c.unk5C.b = 0xFF;
     a0->unk58.c.unk5C.cd = 0;

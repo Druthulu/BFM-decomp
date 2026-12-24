@@ -123,7 +123,7 @@ void func_800CB0B4(Ent_80164930_80164930 *param_1) {
     extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     extern s32 D_800CC444;
 
-    Unkstruct_80126B58 *iVar2 = (Unkstruct_80126B58 *)param_1->unk4C.val;
+    Unkstruct_80126B58 *iVar2 = param_1->unk4C.p;
     Unkstruct_8001C9D0 *obj;
 
     obj = ((s32 (*)(void))func_8014659C)();
@@ -138,9 +138,9 @@ void func_800CB0B4(Ent_80164930_80164930 *param_1) {
                 (iVar2->unk20.m->head.unk10.w.unk12.u + prod) & 0xFFF;
         }
         obj->head.unk10.w.unk14.u = iVar2->unk20.m->head.unk10.w.unk14.u;
-        CAST_WIDTH(u16, (u8 *)param_1, 0x58) = iVar2->unk100;
+        param_1->unk58.sv.vx = iVar2->unk100;
         param_1->unk58.sv.vy = iVar2->unk102;
-        CAST_WIDTH(u16, (u8 *)param_1, 0x5C) = iVar2->unk104;
+        param_1->unk58.sv.vz = iVar2->unk104;
         guess_TransformPosByObjMatrix(iVar2, (u8 *)param_1 + 4);
         {
             Unkstruct_8001C9D0 *dstp;
@@ -187,7 +187,7 @@ void func_800CB228(Ent_80164930_80164930 *param_1) {
     MATRIX m;
     s32 tail[2]; /* T21.c16: frame tail of the 0x28 matrix buffer (never touched) */
 
-    obj = (Unkstruct_8001C9D0 *)(CAST_SIGN(s32 *, (u8 *)param_1, 0x20));
+    obj = (Unkstruct_8001C9D0 *)((s32 *)param_1->unk20.p);
     if (KR_AS(s32, func_800CB6F4)(param_1) == 0) {
         guess_SetStep((s32 *)param_1, 3);
         return;
@@ -195,8 +195,8 @@ void func_800CB228(Ent_80164930_80164930 *param_1) {
     func_800CB5CC((void *)param_1);
     func_80013F3C(&m);
     func_80012558(&m, param_1->unk58.sv.vy);
-    func_800126C4(&m, CAST_WIDTH(s16, (u8 *)param_1, 0x58));
-    func_800123F0(&m, CAST_WIDTH(s16, (u8 *)param_1, 0x5C));
+    func_800126C4(&m, param_1->unk58.sv.vx);
+    func_800123F0(&m, param_1->unk58.sv.vz);
     func_80012558(&m, obj->head.unk10.w.unk12.s);
     func_800126C4(&m, obj->head.unk10.w.unk10.s);
     func_800123F0(&m, obj->head.unk10.w.unk14.s);
@@ -569,7 +569,7 @@ void func_800CBCBC(Unkstruct_8011D030 *a0)
     Unkstruct_800B5BD8 *s0;
     s32 pad[14];
 
-    s1 = *(void **)((u8 *)a0 + 0x34);
+    s1 = (void *)a0->unk34.e;
     s0 = ((void *(*)(void))guess_AllocSpriteObject)();
     a0->unk20.s = s0;
 
@@ -582,7 +582,7 @@ void func_800CBCBC(Unkstruct_8011D030 *a0)
         s0->head.unk24.b.unk24.u = 0xFF;
         s0->head.unk24.b.unk25.u = 0;
         s0->head.unk24.b.unk26 = 0;
-        CAST_WIDTH(s32, (u8 *)s0, 4) |= 0x50000000;
+        s0->head.unk4.s |= 0x50000000;
 
         guess_TransformPosByObjMatrix((s32)s1, (s32)((u8 *)a0 + 4));
         guess_StartPairSequence((s32)s0, (s32)((u8 *)a0 + 0x24), (s32)&D_800D3888);
@@ -603,7 +603,7 @@ void func_800CBD90(Unkstruct_8011D030 *arg0) {
     u8 b;
     u16 h;
 
-    q = (Unkstruct_800B5BD8 *)(*(s32 *)((s32)arg0 + 0x20));
+    q = arg0->unk20.s;
 
     a = q->head.unk24.b.unk24.u - 0x20;
     q->head.unk24.b.unk24.u = a;

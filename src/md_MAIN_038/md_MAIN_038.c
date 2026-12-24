@@ -279,7 +279,7 @@ void func_800CB574(Unkstruct_8011D030 *param_1) {
 
     src = param_1->unk34.val;
     iVar2 = ((s32 (*)(void))func_801465E4)();
-    *(s32 *)((s32)param_1 + 0x20) = (s32)iVar2;
+    param_1->unk20.m = iVar2;
     if (iVar2 != 0) {
         func_8001C810(iVar2, (s32)&D_800CCA00);
         iVar2->head.unk4.u |= 0x50000040;

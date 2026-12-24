@@ -2,7 +2,7 @@
  * exemplar src/ov_SC03_001/ov_SC03_001_jr_80184F64.c:3707 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 2, markers 0 */
 void SHARED_FN(Unkstruct_801202A0 *a0)
 {
-    ((Unkstruct_801202A0 *)a0->unkCC.val)->extE.kSC03_001_80187DAC.unkB0 = 2;
+    a0->unkCC.a->extE.kSC03_001_80187DAC.unkB0 = 2;
     if (func_80187690(10, 0, 10, 30) == 0 && func_80187690(15, 0, 15, 30) == 0) {
         return;
     }

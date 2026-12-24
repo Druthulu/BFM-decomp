@@ -5,7 +5,7 @@ void func_80165A78(Unkstruct_80126B58 *arg0)
 {
     void *temp_a0;
     func_80165AC8();
-    temp_a0 = M2C_FIELD(arg0, void **, 0x20);
+    temp_a0 = (void *)arg0->unk20.m;
     arg0->unk197 = 0;
     arg0->unk44.s = (s32) (arg0->unk44.s & ~8);
     M2C_FIELD(temp_a0, u16 *, 0x2C) = (u16) (M2C_FIELD(temp_a0, u16 *, 0x2C) & 0xFFDF);

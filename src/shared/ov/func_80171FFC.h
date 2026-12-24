@@ -12,7 +12,7 @@ s32 func_80171FFC(Unkstruct_80126B58 *a0, short *a1, s32 a2)
         guess_ClearMoveVector((s32)a0);
         return r;
     }
-    *(s16 *)(a0->unk20.val + 0x12) =
+    a0->unk20.h->unk10.w.unk12.s =
         (ratan2(a1[0] - a0->unk4.i.hi.s, a1[2] - a0->unkC.i.hi.s) + 0x800) & 0xFFF;
     func_80172170((s32)a0, a2 & 0xFF);
     return 0;

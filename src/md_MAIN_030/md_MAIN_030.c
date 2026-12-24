@@ -116,7 +116,7 @@ void func_800CAFA8(Unkstruct_8011D030 *a0) {
             ent->head.unk24.b.unk26 = 0;
             ent->head.unk24.b.unk25.u = 0;
             ent->head.unk24.b.unk24.u = 0;
-            CAST_WIDTH(s32, (u8 *)ent, 4) |= 0xD0000000;
+            ent->head.unk4.s |= 0xD0000000;
             guess_StartPairSequence(ent, (s32)a0 + 0x24, D_800CB470);
             *(s32 *)((s32)a0 + 0x20) = (s32)ent;
             a0->unk34.val = 0;
@@ -133,7 +133,7 @@ void func_800CAFA8(Unkstruct_8011D030 *a0) {
         a0->unk34.val = (s32)ent;
         guess_InitObjectKind6(ent, &D_800CB51C);
         ent->head.unk2C.u = 0x8001;
-        CAST_WIDTH(s32, (u8 *)ent, 4) |= 0xE0000000;
+        ent->head.unk4.s |= 0xE0000000;
     }
 }
 

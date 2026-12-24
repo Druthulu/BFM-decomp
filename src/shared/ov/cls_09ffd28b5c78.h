@@ -24,7 +24,7 @@ void SHARED_FN(Unkstruct_801202A0 *self)
         c = sv[2];
         obj->unk34.i.lo.u = 0x4000;
         obj->unkC.i.hi.u = c;
-        ((Unkstruct_800B5BD8 *)obj->unk20.val)->head.unk2C.u = 0xC008;
+        obj->unk20.spr->head.unk2C.u = 0xC008;
     }
     for (i = 0; i < 7; i++) {
         target = (Unkstruct_801202A0 *)guess_SpawnActor(0x2FE, i, self);

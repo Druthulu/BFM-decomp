@@ -11,7 +11,7 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2) {
     sp10.vy += *(u16*)((u8 *)a1 + 2);
     sp10.vz += *(u16*)((u8 *)a1 + 4);
 
-    guess_AddVelocityToPos((Unkstruct_801202A0 *)a0);
+    guess_AddVelocityToPos(a0);
 
     sp18.vx = a0->unk4.i.hi.u;
     sp18.vy = a0->unk8.i.hi.u;

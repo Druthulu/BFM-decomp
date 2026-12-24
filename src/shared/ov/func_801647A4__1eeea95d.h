@@ -9,7 +9,7 @@ void func_801647A4(Ent_80164930_80164930 *param_1) {
         ((void (*)(s32, void *))func_8001C810)(iVar1, &D_800DF2E0);
         *(s32 **)((u8 *)iVar1 + 0x80) = &D_80181E44;
         iVar1->head.unk4.u = iVar1->head.unk4.u | 0x50000000;
-        CAST_ALIAS(u16, (u8 *)iVar1, 0x2C) = CAST_ALIAS(u16, (u8 *)iVar1, 0x2C) | 0xb0;
+        CAST_ALIAS(u16, (u8 *)iVar1, 0x2C) = iVar1->head.unk2C.u | 0xb0;
         D_80181E78 = 0x80;
         D_80181E76 = 0x80;
         D_80181E74 = 0x80;

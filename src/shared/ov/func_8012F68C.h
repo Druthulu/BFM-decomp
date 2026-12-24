@@ -9,9 +9,9 @@ void func_8012F68C(Unkstruct_801202A0 *arg0) {
     s32 flag;
     u32 cond;
     flag = 0;
-    if (!(*(u32 *)((u8 *)arg0 + 0xC4) & 2) && (arg0->unkB4.u & 1)) {
+    if (!((u32)arg0->unkC4 & 2) && (arg0->unkB4.u & 1)) {
         if ((u8)((s32 (*)(void *))func_8012CBCC)(arg0) == 2) {
-            func_80131E00((Unkstruct_801202A0 *)arg0, 0x12);
+            func_80131E00(arg0, 0x12);
             return;
         }
         if (arg0->unkC2.u != 0) {

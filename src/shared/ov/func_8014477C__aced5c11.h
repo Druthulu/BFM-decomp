@@ -15,7 +15,7 @@ void func_8014477C(Unkstruct_801202A0 *param_1) {
         return;
     }
     ((void (*)(s32, void *))guess_InitModelObjectKind3)(v0, &D_80180BB8);
-    if (*(u16 *)(*(s32 *)((s32)param_1 + 0x64)) != 0) {
+    if (param_1->unk64->unk0 != 0) {
         param_1->unkFC.s = *(u16 *)(*(s32 *)((s32)param_1 + 0x64) + 0x36);
         uVar2 = *(s32 *)(*(s32 *)((s32)param_1 + 0x64) + 0x58);
         if (uVar2 != 0) {
@@ -30,6 +30,6 @@ void func_8014477C(Unkstruct_801202A0 *param_1) {
     ((void (*)(void *, void *))guess_StartActorSequence)(param_1, &D_80180BC4);
     v1 = (s32)param_1->unk70.s << 0xC;
     param_1->unk2.s = 1;
-    *(s16 *)(param_1->unk20.val + 0x12) = v1 / 3;
+    param_1->unk20.h->unk10.w.unk12.s = v1 / 3;
     param_1->unk1C.s = 0x78;
 }

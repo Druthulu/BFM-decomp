@@ -430,7 +430,7 @@ void func_800CB874(s32 arg0)
 
 
 void func_800CB8A8(Unkstruct_8011D030 *arg0, s16 arg1) {
-    u16 *ptr = *(u16 **)((s32)arg0 + 0x20);
+    u16 *ptr = (u16 *)arg0->unk20.p;
     ptr[13] = ptr[13] - arg1;
     ptr[12] = ptr[13];
 }

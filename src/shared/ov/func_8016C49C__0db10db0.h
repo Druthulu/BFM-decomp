@@ -72,7 +72,7 @@ s32 func_8016C49C(Unkstruct_8011D030 *param_1_arg) {
         param_1->unk10.i.hi.u = sv[0];
         param_1->unk14.i.hi.u = sv[1];
         param_1->unk18.i.hi.u = sv[2];
-        *(int *)((u8 *)param_1 + 0x20) = (s32)iVar5b;
+        param_1->unk20.s = iVar5b;
         param_1->unk1C.s = 8;
         func_8016CF04((s32)param_1, 0);
         param_1->unk2C.val.s = 0;

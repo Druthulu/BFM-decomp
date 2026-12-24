@@ -9,7 +9,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0, SVECTOR *a1) {
                     -func_80047D3C((a1->vz) * (a1->vz) +
                                    (a1->vy) * (a1->vy)));
     func_80013F3C((s32)m);
-    RotMatrixY(*(s16 *)(a0->unk20.p + 0x12), m);
+    RotMatrixY(a0->unk20.h->unk10.w.unk12.s, m);
     RotMatrixZ(ang[2], m);
     RotMatrixX(ang[0], m);
     func_8012B260((u8 *)a0);

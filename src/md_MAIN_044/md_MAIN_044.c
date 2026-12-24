@@ -37,10 +37,10 @@ extern void guess_PlaySoundUnlessSkipped(s32 a0);
 
 void func_800CCBE4(Ent_80164930_80164930 *param_1) {
     Unkstruct_80126B58 *iVar1;
-    iVar1 = (Unkstruct_80126B58 *)param_1->unk4C.val;
+    iVar1 = param_1->unk4C.p;
     D_800CE1F4[param_1->unk2.u](param_1);
-    ((RenderHead *)param_1->unk20.val)->unk4.s &= 0x7FFFFFFF;
-    ((RenderHead *)param_1->unk20.val)->unk4.s |= *(s32 *)(iVar1->unk20.val + 4) & 0x80000000;
+    param_1->unk20.h->unk4.s &= 0x7FFFFFFF;
+    param_1->unk20.h->unk4.s |= iVar1->unk20.h->unk4.s & 0x80000000;
     if (func_801619D0(iVar1) == 0) {
         ((void (*)(void *))guess_FreeObjectAndSubObject_21)(param_1);
         guess_SpawnSmallObjectAtOrigin(0x3A, iVar1, 0, 0);

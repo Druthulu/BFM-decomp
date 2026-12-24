@@ -6,7 +6,7 @@ void func_8017D800(Unkstruct_8011D030 *a0)
     s32 *sub;
 
     t = a0->unk1C.s;
-    sub = *(s32 **)((s32)a0 + 0x34);
+    sub = (s32 *)a0->unk34.e;
     a0->unk1C.s = t + 1;
     if (t < 0x20) {
         a0->unk24.w.unk2A.u = a0->unk24.w.unk2A.u - 0x10;

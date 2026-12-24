@@ -21,10 +21,10 @@ void func_8016D688(Unkstruct_8011D030 *param_1)
         *(unsigned short *)(iVar2 + 0x1a) = 0x1400;
         *(unsigned int *)(iVar2 + 4) = *(unsigned int *)(iVar2 + 4) | 0x50000000;
         iVar3 = param_1->unk30.val.s;
-        *(unsigned short *)((u8 *)param_1 + 0x28) = *(unsigned short *)(iVar3 + 0x36);
-        *(unsigned short *)((u8 *)param_1 + 0x12) = *(unsigned short *)(iVar3 + 6);
+        param_1->unk24.w.unk28.u = *(unsigned short *)(iVar3 + 0x36);
+        param_1->unk10.i.hi.u = *(unsigned short *)(iVar3 + 6);
         param_1->unk14.i.hi.s = *(unsigned short *)(iVar3 + 0xa) - 0x28;
-        *(unsigned short *)((u8 *)param_1 + 0x1a) = *(unsigned short *)(iVar3 + 0xe);
+        param_1->unk18.i.hi.u = *(unsigned short *)(iVar3 + 0xe);
         param_1->unk2.s = param_1->unk2.s + 1;
     }
     return;

@@ -627,20 +627,20 @@ void func_801E5B3C(Unkstruct_801202A0 *a0) {
         func_801439C0((void *)a0);
         return;
     }
-    sp[0] = *(u32 *)(s1->unk20.val + 0x68);
-    sp[1] = *(u32 *)(s1->unk20.val + 0x6C) - 0x10;
-    sp[2] = *(u32 *)(s1->unk20.val + 0x70);
+    sp[0] = (u32)s1->unk20.m->unk54.f.unk68;
+    sp[1] = (u32)s1->unk20.m->unk54.f.unk6C - 0x10;
+    sp[2] = (u32)s1->unk20.m->unk54.f.unk70;
     if (func_80134510((s32)&sp[0]) == 0) {
-        CAST_WIDTH(s32, (u8 *)s0, 4) = CAST_WIDTH(s32, (u8 *)s0, 4) | 0x80000000;
+        s0->head.unk4.s = s0->head.unk4.s | 0x80000000;
         return;
     }
     s0->head.unk8.w.unk8.u = sp[0];
     s0->head.unk8.w.unkA.u = sp[1];
     CAST_ALIAS(s16, (u8 *)s0, 0xC) = sp[2];
-    CAST_WIDTH(s32, (u8 *)s0, 4) = CAST_WIDTH(s32, (u8 *)s0, 4) & 0x7FFFFFFF;
-    CAST_ALIAS(s16, (u8 *)s0, 0x10) = ratan2(guess_g_BoxHitNormalZ, guess_g_BoxHitNormalY) + 0x400;
+    CAST_WIDTH(s32, (u8 *)s0, 4) = s0->head.unk4.s & 0x7FFFFFFF;
+    s0->head.unk10.w.unk10.s = ratan2(guess_g_BoxHitNormalZ, guess_g_BoxHitNormalY) + 0x400;
     s0->head.unk10.w.unk12.u = ratan2(guess_g_BoxHitNormalX.vx, guess_g_BoxHitNormalY);
-    CAST_WIDTH(s16, (u8 *)s0, 0x14) = *(u16 *)(s1->unk20.val + 0x12) + 0x200;
+    s0->head.unk10.w.unk14.s = s1->unk20.m->head.unk10.w.unk12.u + 0x200;
 }
 
 
@@ -669,7 +669,7 @@ void func_801E5CA8(Unkstruct_801202A0 *param_1) {
     if (iVar3 == 0) {
         ((void (*)(void *))guess_FreeActorDuringSpawn)(param_1);
     } else {
-        uVar2 = ((Unkstruct_801202A0 *)*(int *)((u8 *)param_1 + 0x64))->unk36.u;
+        uVar2 = param_1->unk64->unk36.u;
         param_1->unkCC.s = iVar3;
         param_1->unkFC.u = uVar2;
         func_8001CB6C((u8 *)iVar3, (s32)&D_801921F8, 0x250, 0x1A0);

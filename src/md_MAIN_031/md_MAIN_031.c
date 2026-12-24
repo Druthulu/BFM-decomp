@@ -198,7 +198,7 @@ void func_800CB288(Unkstruct_80126B58 *arg0)
         sp10[0] = 0;
         sp10[1] = 0;
         sp10[2] = 0;
-        sp18[0] = CAST_WIDTH(u16, (u8 *)arg0, 0x234);
+        sp18[0] = arg0->unk234.i.lo;
         sp18[2] = arg0->unk234.i.hi;
         sp18[1] = sp18[2];
         KR_AS(void, func_800CB428)(arg0, sp10, sp18);
@@ -215,14 +215,14 @@ void func_800CB288(Unkstruct_80126B58 *arg0)
             }
             return;
         }
-        temp2 = CAST_WIDTH(u16, (u8 *)arg0, 0x238) + 0x200;
-        cur2 = CAST_WIDTH(u16, (u8 *)arg0, 0x234) - temp2;
-        CAST_WIDTH(u16, (u8 *)arg0, 0x238) = temp2;
-        CAST_WIDTH(u16, (u8 *)arg0, 0x234) = cur2;
+        temp2 = arg0->unk238.i.lo + 0x200;
+        cur2 = arg0->unk234.i.lo - temp2;
+        arg0->unk238.i.lo = temp2;
+        arg0->unk234.i.lo = cur2;
         if ((s16) cur2 >= 0) {
             return;
         }
-        CAST_WIDTH(u16, (u8 *)arg0, 0x234) = 0;
+        arg0->unk234.i.lo = 0;
     }
     func_80165A78(arg0);
     func_80159B3C((void *) arg0);
@@ -548,9 +548,9 @@ void func_800CBCD4(Ent_80164930_80164930 *s0) {
     u16 w;
 
     v0 = s0->unk54;
-    s1 = (Unkstruct_800B5BD8 *)(CAST_SIGN(u32 *, (u8 *)s0, 0x20));
+    s1 = (Unkstruct_800B5BD8 *)((u32 *)s0->unk20.p);
     if (v0 == 0) {
-        v0 = func_80012ABC(s1->head.unk10.w.unk14.s, CAST_SIGN(s16, (u8 *)s0, 0x60), 0xA);
+        v0 = func_80012ABC(s1->head.unk10.w.unk14.s, s0->unk60.s, 0xA);
         s1->head.unk10.w.unk14.s = v0;
         func_80162F08(s0, 0, 0xC00, 0);
         func_80013B64(s1->head.unk10.w.unk14.s, (u8 *)s0 + 0x24, sp10);
@@ -581,9 +581,9 @@ void func_800CBCD4(Ent_80164930_80164930 *s0) {
             i--;
             a2 -= 1;
         } while (i > 0);
-        D_800CC13C->vx = CAST_SIGN(u16, (u8 *)s0, 0x6);
-        D_800CC13C->vy = CAST_SIGN(u16, (u8 *)s0, 0xA);
-        *(u16 *)D_800CC140 = CAST_SIGN(u16, (u8 *)s0, 0xE);
+        D_800CC13C->vx = s0->unk4.i.hi.u;
+        D_800CC13C->vy = s0->unk8.i.hi.u;
+        *(u16 *)D_800CC140 = s0->unkC.i.hi.u;
         *(u16 *)(D_800CC140 + 2) = CAST_ALIAS(u16, (u8 *)s1, 0x14);
     } else {
         v0 = s0->unk54;

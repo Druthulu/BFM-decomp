@@ -11,9 +11,9 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
         v1 = a0->unk20.m;
         v1->head.unk2C.u |= 0x10;
 
-        ((Unkstruct_8001C9D0 *)a0->unk20.val)->head.unk4.s |= 0x8000000;
+        a0->unk20.m->head.unk4.s |= 0x8000000;
 
-        ((Unkstruct_8001C9D0 *)a0->unk20.val)->head.unk10.w.unk12.s = 0;
+        a0->unk20.m->head.unk10.w.unk12.s = 0;
         guess_RequestSound(0xCB4, 0);
     }
 }

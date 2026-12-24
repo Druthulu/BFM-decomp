@@ -11,6 +11,6 @@ void func_8015934C(Unkstruct_80126B58 *arg0) {
         guess_NextStep(arg0);
         guess_g_EventSubStep += 1;
     }
-    temp_v1 = M2C_FIELD(arg0, void **, 0x20);
+    temp_v1 = (void *)arg0->unk20.m;
     M2C_FIELD(temp_v1, u16 *, 0x12) = (u16) ((M2C_FIELD(temp_v1, u16 *, 0x12) + 0x16) & 0xFFF);
 }

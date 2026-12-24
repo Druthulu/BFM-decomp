@@ -21,9 +21,9 @@ void SHARED_FN(s32 a0)
         }
     }
 
-    ((Unkstruct_8001C9D0 *)s0->unk20.val)->head.unk10.w.unk10.u += s0->unkFC.u;
-    ((Unkstruct_8001C9D0 *)s0->unk20.val)->head.unk10.w.unk12.u += s0->unkFE.u;
-    *(u16 *)(s0->unk20.p + 0x14) += CAST_SIGN(u16, (u8 *)s0, 0x100);
+    s0->unk20.m->head.unk10.w.unk10.u += s0->unkFC.u;
+    s0->unk20.m->head.unk10.w.unk12.u += s0->unkFE.u;
+    s0->unk20.m->head.unk10.w.unk14.u += CAST_SIGN(u16, (u8 *)s0, 0x100);
 
     v1 = s0->unk1C.s - 1;
     s0->unk1C.s = v1;

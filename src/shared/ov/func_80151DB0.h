@@ -17,7 +17,7 @@ void func_80151DB0(Unkstruct_80126B58 *param_1)
     int iVar3;
     guess_StartPadVibration(&D_80062C14);
     ((void (*)(void *, int))func_80151204)(param_1, (int)param_1->unkF2);
-    sVar1 = ((short (*)(int, int))func_80012A60)((int)*(short *)(param_1->unk20.val + 0x12),
+    sVar1 = ((short (*)(int, int))func_80012A60)((int)param_1->unk20.h->unk10.w.unk12.s,
                           (int)param_1->unkF4);
     if (sVar1 >= 0x401) {
         ((void (*)(void *, void *))guess_SetAnimScript)(param_1, &D_800D5880);
@@ -28,7 +28,7 @@ void func_80151DB0(Unkstruct_80126B58 *param_1)
         iVar3 = param_1->unk20.val;
         *(unsigned short *)(iVar3 + 0x10) = (0x400);
     }
-    *(unsigned short *)((u8 *)param_1 + 100) = 0xcc;
+    param_1->unk64.u = 0xcc;
     ((void (*)(void *))func_80149020)(param_1);
     guess_PlaySoundUnlessSkipped(0x436);
     ((void (*)(void *))guess_NextStep)(param_1);

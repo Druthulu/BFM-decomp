@@ -1583,7 +1583,7 @@ s32 func_80133CD4(arg0, cmd, base, arr)
     extern s32 guess_Vec3sDotAdd(Vec3s *a0, Vec3s *a1, s32 a2);
     extern s32 guess_PlaneDistBelowLimit(s16 *a0, Vec3s *a1, s32 a2, s16 *a3);
 
-    s16 *s3 = &((ElemK *)base)[cmd[1]].vx;
+    s16 *s3 = &base[cmd[1]].vx;
     s32 s6 = arr[cmd[2]];
     s32 s0var, s1var;
     s32 s2a;
@@ -1605,15 +1605,15 @@ s32 func_80133CD4(arg0, cmd, base, arr)
         pb4[0] = pac[0] + neg * pb8[0] / s0var;
         pb4[1] = pac[1] + neg * pb8[1] / s0var;
         pb4[2] = pac[2] + neg * pb8[2] / s0var;
-        if (guess_PlaneDistBelowLimit(&((ElemK *)base)[cmd[3]].vx, pb4, arr[cmd[4]], s3))
+        if (guess_PlaneDistBelowLimit(&base[cmd[3]].vx, pb4, arr[cmd[4]], s3))
             return 0;
     }
-    if (guess_PlaneDistBelowLimit(&((ElemK *)base)[cmd[5]].vx, D_8017E918, arr[cmd[6]], s3))
+    if (guess_PlaneDistBelowLimit(&base[cmd[5]].vx, D_8017E918, arr[cmd[6]], s3))
         return 0;
-    if (guess_PlaneDistBelowLimit(&((ElemK *)base)[cmd[7]].vx, D_8017E918, arr[cmd[8]], s3))
+    if (guess_PlaneDistBelowLimit(&base[cmd[7]].vx, D_8017E918, arr[cmd[8]], s3))
         return 0;
     if (arg0 < 0) {
-        if (guess_PlaneDistBelowLimit(&((ElemK *)base)[cmd[9]].vx, D_8017E918, arr[cmd[10]], s3))
+        if (guess_PlaneDistBelowLimit(&base[cmd[9]].vx, D_8017E918, arr[cmd[10]], s3))
             return 0;
     }
     if (arg0 & 0x10) {
@@ -1648,8 +1648,8 @@ s32 func_80133CD4(arg0, cmd, base, arr)
         pc4 = D_8017E928;
         s0var = pc4[0] + pc4[1] + pc4[2];
         pb0 = (SVECTOR *)D_8017E914;
-        *(u16 *)((u8 *)pb0 + 0x0) += s1var * pc0[0] / s0var;
-        *(u16 *)((u8 *)pb0 + 0x2) += s1var * pc0[1] / s0var;
+        pb0->vx += s1var * pc0[0] / s0var;
+        pb0->vy += s1var * pc0[1] / s0var;
         q3v = s1var * pc0[2] / s0var;
 
         {
@@ -1659,7 +1659,7 @@ s32 func_80133CD4(arg0, cmd, base, arr)
             __asm__("lh %0, 2(%2)" : "=r"(h) : "0"(h), "r"(pb0) : "memory");  // !FAKE: instruction lh — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-value-forward
             s0var = h << 16;
         }
-        *(u16 *)((u8 *)pb0 + 0x4) += q3v;
+        pb0->vz += q3v;
         s2a = (s16)*(u16 *)((u8 *)pb0 + 0x4) << 16;
 
         t = pc0[0] << 4;
@@ -1909,7 +1909,7 @@ s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 arg3) {
     s32 q;
     s32 dvsr;
 
-    pElem = &((Elem *)arg2)[arg1->f2];
+    pElem = &arg2[arg1->f2];
     val = ((s32 *)arg3)[arg1->f4];
     if (guess_Vec3sDotAdd_2((s32)pElem, (s32)D_8017E914, val) >= 0) {
         return 0;
@@ -1924,17 +1924,17 @@ s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 arg3) {
     D_8017E918->vx = D_8017E910->vx;
     D_8017E918->vy = D_8017E910->vy + q;
     D_8017E918->vz = D_8017E910->vz;
-    if (guess_Vec3sDotAdd_2((s32)&((Elem *)arg2)[arg1->f6], (s32)D_8017E918, ((s32 *)arg3)[arg1->f8]) < -0x2F00) {
+    if (guess_Vec3sDotAdd_2((s32)&arg2[arg1->f6], (s32)D_8017E918, ((s32 *)arg3)[arg1->f8]) < -0x2F00) {
         return 0;
     }
-    if (guess_Vec3sDotAdd_2((s32)&((Elem *)arg2)[arg1->fa], (s32)D_8017E918, ((s32 *)arg3)[arg1->fc]) < -0x2F00) {
+    if (guess_Vec3sDotAdd_2((s32)&arg2[arg1->fa], (s32)D_8017E918, ((s32 *)arg3)[arg1->fc]) < -0x2F00) {
         return 0;
     }
-    if (guess_Vec3sDotAdd_2((s32)&((Elem *)arg2)[arg1->fe], (s32)D_8017E918, ((s32 *)arg3)[arg1->f10]) < -0x2F00) {
+    if (guess_Vec3sDotAdd_2((s32)&arg2[arg1->fe], (s32)D_8017E918, ((s32 *)arg3)[arg1->f10]) < -0x2F00) {
         return 0;
     }
     if ((s16)arg0) {
-        if (guess_Vec3sDotAdd_2((s32)&((Elem *)arg2)[arg1->f12], (s32)D_8017E918, ((s32 *)arg3)[arg1->f14]) < -0x2F00) {
+        if (guess_Vec3sDotAdd_2((s32)&arg2[arg1->f12], (s32)D_8017E918, ((s32 *)arg3)[arg1->f14]) < -0x2F00) {
             return 0;
         }
     }

@@ -14,7 +14,7 @@ void func_80171EC8(Unkstruct_80126B58 *a0) {
     ang = ratan2(base->unk68 - base->unk5C,
                  base->unk70 - base->unk64);
     s0 = (ang + 0x800) & 0xFFF;
-    s0 = (*(s16 *)(a0->unk20.val + 0x12) - s0) & 0xFF8;
+    s0 = (a0->unk20.h->unk10.w.unk12.s - s0) & 0xFF8;
     if (s0 == 0x400 || s0 == 0xC00) {
         s1 = 0x80;
     } else {

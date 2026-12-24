@@ -46,12 +46,12 @@ void func_8015C32C(Unkstruct_80126B58 *arg0) {
         vin[0] = 0;
         vin[1] = 0;
         vin[2] = -0x4000;
-        func_8001382C((s32)*(s16 *)(arg0->unk20.val + 0x12), vin, vout);
+        func_8001382C((s32)arg0->unk20.h->unk10.w.unk12.s, vin, vout);
         arg0->unk234.val += vout[0];
         arg0->unk238.val += vout[1];
         arg0->unk23C += vout[2];
     }
-    func_8001382C((s16)-*(u16 *)(arg0->unk20.val + 0x12), (void *)((u8 *)arg0 + 0x234), vout);
+    func_8001382C((s16)-arg0->unk20.h->unk10.w.unk12.u, (void *)((u8 *)arg0 + 0x234), vout);
     guess_SetMoveVector((s32 *)arg0, vout);
     guess_SetVelocityFromMoveVector(arg0);
     ((void (*)(void *))guess_ApplyVelocity)(arg0);

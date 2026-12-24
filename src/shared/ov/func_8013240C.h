@@ -8,9 +8,9 @@ void func_8013240C(AnimPlayer_80132288 *a0) {
     s16 h6;
     ent = ((s32)a0->steps) + (a0->step << 3);
     node = (s32 *)*(s32 *)(ent + 0);
-    a0->flags = *(s32 *)((u8 *)a0 + 0xC) & 0xFFFF3FFF;
+    a0->flags = (s32)a0->flags & 0xFFFF3FFF;
     if ((s32)node == -1) {
-        a0->flags = *(s32 *)((u8 *)a0 + 0xC) | 0x4000;
+        a0->flags = (s32)a0->flags | 0x4000;
         return;
     }
     if (*(s16 *)(ent + 0x6) < 0) {
@@ -39,9 +39,9 @@ void func_8013240C(AnimPlayer_80132288 *a0) {
                 return;
             }
             a0->step = 0;
-            c = *(s32 *)((u8 *)a0 + 0xC) | 0x8000;
+            c = (s32)a0->flags | 0x8000;
         } else {
-            c = *(s32 *)((u8 *)a0 + 0xC) | 0x4000;
+            c = (s32)a0->flags | 0x4000;
         }
         a0->flags = c;
     }

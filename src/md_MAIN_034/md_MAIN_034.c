@@ -904,14 +904,14 @@ void func_800CC4E8(Ent_80164930_80164930 *a0) {
     s32 t2;
     s32 t3;
 
-    s1 = (Unkstruct_800B5BD8 *)(CAST_SIGN(void *, (u8 *)a0, 0x20));
+    s1 = (Unkstruct_800B5BD8 *)((void *)a0->unk20.p);
     guess_TickWaitTimer_2((s32)a0);
     if (a0->unk10.w.unk1C < 8) {
         t1 = CAST_WIDTH(u16, (u8 *)a0, 0x58);
         t1 -= 0x100;
-        CAST_WIDTH(s16, (u8 *)a0, 0x58) = t1;
+        a0->unk58.sv.vx = t1;
         if ((t1 << 16) < 0) {
-            CAST_WIDTH(s16, (u8 *)a0, 0x58) = 0;
+            a0->unk58.sv.vx = 0;
         }
 
         t2 = *(u16 *)((u8 *)a0 + 0x5a);
@@ -925,7 +925,7 @@ void func_800CC4E8(Ent_80164930_80164930 *a0) {
         t3 -= 0x100;
         s1->head.unk18.w.unk1A.u = t3;
         s1->head.unk18.w.unk18.u = t3;
-        if (CAST_SIGN(s16, (u8 *)s1, 0x1a) < 0) {
+        if (s1->head.unk18.w.unk1A.s < 0) {
             a0->unk60.u = 0;
             s1->head.unk18.w.unk1A.u = 0;
             s1->head.unk18.w.unk18.u = 0;
@@ -967,7 +967,7 @@ void func_800CC658(Ent_80164930_80164930 *a0) {
     RenderHead *v1;
     s16 v;
 
-    v1 = (RenderHead *)(*(void **)((u8 *)a0 + 0x20));
+    v1 = (RenderHead *)((void *)a0->unk20.p);
     v = v1->unk18.w.unk1E.u + 0x80;
     v1->unk18.w.unk1E.u = v;
     if (v >= 0x1000) {
@@ -1069,7 +1069,7 @@ void func_800CC7FC(s32 a0, CVECTOR *a1, CVECTOR *a2, SVECTOR *a3, Src_80016C28 *
 
 
 void func_800CC968(Ent_80164930_80164930 *a0) {
-    s32 *t = *(s32 **)((u8 *)a0 + 0x4C);
+    s32 *t = (s32 *)a0->unk4C.p;
     a0->unk4.i.hi.u = CAST_NONSTRUCT(u32, (u8 *)*(s32 **)((u8 *)t + 0x20), 0x48);
     a0->unk8.i.hi.u = CAST_NONSTRUCT(u32, (u8 *)*(s32 **)((u8 *)t + 0x20), 0x4C);
     a0->unkC.i.hi.u = CAST_NONSTRUCT(u32, (u8 *)*(s32 **)((u8 *)t + 0x20), 0x50);

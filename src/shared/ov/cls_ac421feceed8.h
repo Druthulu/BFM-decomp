@@ -13,7 +13,7 @@ void SHARED_FN(Unkstruct_80126B58 *p) {
     t1 = o->unk18.w.unk1C.u + 0x800;
     o->unk18.w.unk1C.s = t1;
     o->unk18.w.unk18.s = t1;
-    lim1 = *CAST_SIGN(s16 *, (u8 *)p, 0x58);
+    lim1 = *(s16 *)p->unk58;
     lv1 = lim1;
     if (lim1 < t1) {
         do { o->unk18.w.unk1C.s = lv1; } while (0);

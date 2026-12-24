@@ -13,7 +13,7 @@ int func_8016B834(Unkstruct_8011D030 *param_1, int param_2) {
         guess_BuildCircle12Points(puVar2, D_801824A0[param_2]);
         puVar2[0] = *(int *)((int)puVar3 + param_2 * 8);
         puVar2[1] = *(int *)((int)puVar3 + param_2 * 8 + 4);
-        *(unsigned int *)((u8 *)iVar1 + 4) = *(unsigned int *)((u8 *)iVar1 + 4) | 0x50040000;
+        iVar1->head.unk4.u = iVar1->head.unk4.u | 0x50040000;
         iVar1->head.unk18.w.unk1E.s = D_801824A8[param_2];
     }
     return (s32)iVar1;

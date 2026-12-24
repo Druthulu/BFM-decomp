@@ -6,8 +6,8 @@ s16 func_80171AB0(Unkstruct_80126B58 *param_1, void * _arg1)
 {
     short sVar1;
     sVar1 = ((short (*)(void))func_8014C568)();
-    sVar1 = ((short (*)(int, int, int))func_80012B04)((int)*(short *)(param_1->unk20.val + 0x12), (int)sVar1, 4);
-    *(unsigned short *)(param_1->unk20.val + 0x12) =
-        *(short *)(param_1->unk20.val + 0x12) + sVar1 & 0xfff;
+    sVar1 = ((short (*)(int, int, int))func_80012B04)((int)param_1->unk20.h->unk10.w.unk12.s, (int)sVar1, 4);
+    param_1->unk20.h->unk10.w.unk12.u =
+        param_1->unk20.h->unk10.w.unk12.s + sVar1 & 0xfff;
     return (int)sVar1;
 }

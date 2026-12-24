@@ -32,9 +32,9 @@ void func_80186764(Unkstruct_801202A0 *param_1)
     ((void (*)(s32, void *))func_8001C810)(v0, &D_801DCED0);
     param_1->unk58.s = (s32)&D_8018F304;
     param_1->unk5C.h.unk5C.u = 0x800;
-    *(s32 *)(param_1->unk20.val + 4) |= 0x40000000;
+    param_1->unk20.m->head.unk4.s |= 0x40000000;
     func_8001D0E8(param_1->unk20.val, 0xDC, 0x98);
-    *(u16 *)(param_1->unk20.val + 0x2C) |= 0x20;
+    param_1->unk20.m->head.unk2C.u |= 0x20;
     *(s32 *)(param_1->unk20.val + 0x80) = (s32)&(*(u8 *)&D_801E8270);
     D_801E827D = 0xFF;
     D_801E829E = 0xFF;

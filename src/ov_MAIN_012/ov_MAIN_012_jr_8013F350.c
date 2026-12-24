@@ -2647,23 +2647,23 @@ void func_80143458(Unkstruct_8011DB30 *param_1)
     Unkstruct_800B5BD8 *p;
     u16 v;
 
-    ((Unkstruct_800B5BD8 *)param_1->unk20.val)->head.unk20.s = (u32)&D_800D387C;
+    param_1->unk20.spr->head.unk20.s = (u32)&D_800D387C;
 
-    p = (Unkstruct_800B5BD8 *)param_1->unk20.val;
+    p = param_1->unk20.spr;
     if (p->head.unk4.s == 0) {
         p->head.unk4.s = 0x50000000;
     }
 
-    ((Unkstruct_800B5BD8 *)param_1->unk20.val)->head.unk24.b.unk27.u = 0x9c;
+    param_1->unk20.spr->head.unk24.b.unk27.u = 0x9c;
 
     v = param_1->unk34.i.lo.u & 0x7fff;
     if (v != 0) {
-        p = (Unkstruct_800B5BD8 *)param_1->unk20.val;
+        p = param_1->unk20.spr;
         p->head.unk18.w.unk1A.u = v;
         p->head.unk18.w.unk18.u = v;
     }
 
-    guess_StartPairSequence(CAST_SIGN(u32, (u8 *)param_1, 0x20), (u8 *)param_1 + 0x24,
+    guess_StartPairSequence((u32)param_1->unk20.val, (u8 *)param_1 + 0x24,
                   D_8017FB7C[param_1->unk34.i.lo.u & 3]);
 
     param_1->unk2.u = param_1->unk2.u + 1;
@@ -2689,14 +2689,14 @@ void func_8014358C(Unkstruct_8011DB30 *param_1)
     Unkstruct_800B5BD8 *p;
     u16 v;
 
-    ((Unkstruct_800B5BD8 *)param_1->unk20.val)->head.unk20.s = (u32)&D_8017FB8C;
+    param_1->unk20.spr->head.unk20.s = (u32)&D_8017FB8C;
 
     p = param_1->unk20.spr;
     if (p->head.unk4.s == 0) {
         p->head.unk4.s = 0x50000000;
     }
 
-    ((Unkstruct_800B5BD8 *)param_1->unk20.val)->head.unk24.b.unk27.u = 0x90;
+    param_1->unk20.spr->head.unk24.b.unk27.u = 0x90;
 
     v = param_1->unk34.i.lo.u & 0x7fff;
     if (v != 0) {
@@ -2705,7 +2705,7 @@ void func_8014358C(Unkstruct_8011DB30 *param_1)
         p->head.unk18.w.unk18.u = v;
     }
 
-    guess_StartPairSequence(CAST_SIGN(u32, (u8 *)param_1, 0x20), (u8 *)param_1 + 0x24,
+    guess_StartPairSequence((u32)param_1->unk20.val, (u8 *)param_1 + 0x24,
                   D_8017FC88[param_1->unk34.i.lo.u & 3]);
 
     param_1->unk2.u = param_1->unk2.u + 1;
@@ -2962,7 +2962,7 @@ void func_80144364(Unkstruct_801202A0 *param_1) {
         param_1->unkCC.s = iVar3;
         param_1->unkFC.u = uVar2;
         func_8001CB6C((u8 *)iVar3, (s32)&D_8017FC98, 0x250, 0x1A0);
-        CAST_WIDTH(s32, (u8 *)iVar3, 4) = 0x60000000;
+        iVar3->head.unk4.s = 0x60000000;
         iVar3->head.unk24.b.unk27.u = 0x14;
         iVar3->head.unk10.w.unk10.u = 0x400;
         iVar3->head.unk8.w.unk8.u = *(u16 *)(*(int *)((u8 *)param_1 + 0x64) + 6);
@@ -2998,7 +2998,7 @@ void func_80144458(Unkstruct_801202A0 *arg0) {
 
     temp_s2 = arg0->unkCC.s;
     if (arg0->unk70.s == 0) {
-        temp_v0 = M2C_FIELD(M2C_FIELD(arg0, void **, 0x64), void **, 0x20);
+        temp_v0 = arg0->unk64->unk20.p;
         if (temp_v0 != NULL) {
             temp_s0 = (M2C_FIELD(temp_v0, s16 *, 0x12) - 0x400) & 0xFFF;
             arg0->unk10.val = (s32) (rcos(temp_s0) * D_8017FCAC * 0x10);
@@ -3051,7 +3051,7 @@ void func_8014477C(Unkstruct_801202A0 *param_1) {
         return;
     }
     ((void (*)(s32, void *))guess_InitModelObjectKind3)(v0, &D_8017FCC0);
-    if (*(u16 *)(param_1->unk64) != 0) {
+    if (param_1->unk64->unk0 != 0) {
         param_1->unkFC.s = param_1->unk64->unk36.u;
         uVar2 = param_1->unk64->unk58.s;
         if (uVar2 != 0) {
@@ -3066,7 +3066,7 @@ void func_8014477C(Unkstruct_801202A0 *param_1) {
     ((void (*)(void *, void *))guess_StartActorSequence)(param_1, &D_8017FCCC);
     v1 = (s32)param_1->unk70.s << 0xC;
     param_1->unk2.s = 1;
-    ((Unkstruct_8001C9D0 *)param_1->unk20.val)->head.unk10.w.unk12.u = v1 / 3;
+    param_1->unk20.m->head.unk10.w.unk12.u = v1 / 3;
     param_1->unk1C.s = 0x78;
 }
 
@@ -3101,7 +3101,7 @@ void func_80144880(Unkstruct_801202A0 *param_1)
             b = 0x6A;
         }
         obj->head.unk24.b.unk27.u = (u8)b;
-        CAST_WIDTH(s32, (u8 *)obj, 4) = 0x60000000;
+        obj->head.unk4.s = 0x60000000;
         obj->head.unk10.w.unk10.u = 0x400;
         obj->head.unk8.w.unk8.u = *(u16 *)(*(s32 *)((u8 *)self + 0x64) + 6);
         obj->head.unk8.w.unkA.u = *(u16 *)(*(s32 *)((u8 *)self + 0x64) + 0xA);

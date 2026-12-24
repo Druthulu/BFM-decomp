@@ -76,8 +76,8 @@ void func_800CAFA0(Unkstruct_8011D030 *a0) {
 
     struct { s16 x, y, z; } sv;
     Blk20 m;
-    Unkstruct_801202A0 *s2 = (Unkstruct_801202A0 *)(*(s32 **)((s32)a0 + 0x34));
-    RenderHead *s3 = (RenderHead *)(*(s32 **)((s32)a0 + 0x20));
+    Unkstruct_801202A0 *s2 = (Unkstruct_801202A0 *)((s32 *)a0->unk34.e);
+    RenderHead *s3 = (RenderHead *)((s32 *)a0->unk20.p);
 
     if (D_80078EC1 != 0x11) {
         guess_SpawnSmallObject(3, a0, a0->unk4.i.hi.s, a0->unk8.i.hi.s, a0->unkC.i.hi.s, 0xAAAFFFA, 0xE000B400);
@@ -143,10 +143,10 @@ void func_800CB1CC(Unkstruct_8011D030 *arg0) {
         obj->head.unk18.w.unk1A.u = 0x1C00;
         obj->head.unk18.w.unk18.u = 0x1C00;
         obj->head.unk24.b.unk27.u = 0x19;
-        CAST_WIDTH(s32, (u8 *)obj, 4) |= 0xC0000000;
+        obj->head.unk4.s |= 0xC0000000;
         guess_StartPairSequence(&obj->head, (s32)arg0 + 0x24, (s32)D_800CB330);
         result = 2;
-        *(s32 *)((s32)arg0 + 0x20) = (s32)obj;
+        arg0->unk20.s = obj;
     }
     arg0->unk2.s = result;
 }
@@ -157,7 +157,7 @@ void func_800CB2CC(Unkstruct_8011D030 *a0) {
     extern void func_801493D0(s32, s32, s32);
     extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
-    s32 *s2 = *(s32 **)((s32)a0 + 0x34);
+    s32 *s2 = (s32 *)a0->unk34.e;
     if (D_80078EC1 == 0x11) {
         func_801493D0((s32)s2, (s32)a0 + 0x10, (s32)a0 + 4);
     } else {

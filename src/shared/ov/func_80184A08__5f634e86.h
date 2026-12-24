@@ -29,7 +29,7 @@ void func_80184A08(Unkstruct_801202A0 *p) {
         guess_StartActorSequence(p, D_8018EDDC);
         D_801E8820 = 0x3E8;
         func_80181934();
-        *(s16 *)(p->unk20.val + 0x14) = -0x400;
+        p->unk20.h->unk10.w.unk14.s = -0x400;
         ((void (*)(void *))func_8018621C)(&D_801B9230);
         p->unk8.i.hi.s = -0x3F4;
         p->unk4.i.hi.s = 0;

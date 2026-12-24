@@ -47,7 +47,7 @@ void func_8016D1D8(Unkstruct_8011D030 *param_1) {
         D_8018EE58[4] = 0;
         iVar2 = ((int (*)(void))guess_AllocSpriteObject)();
         if (iVar2 != 0) {
-            *(int *)((u8 *)param_1 + 0x20) = (s32)iVar2;
+            param_1->unk20.s = iVar2;
             ((void (*)(void *, int))guess_BuildCircle12Points)(D_8018EE58, 0x18);
             ((void (*)(void *, void *))guess_InitObjectKind6)((void *)iVar2, D_8018EE58);
             iVar2->head.unk4.u |= 0x50000000;

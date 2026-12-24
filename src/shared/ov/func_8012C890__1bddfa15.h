@@ -43,10 +43,10 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
 
     if (a2 != 0) {
         dst->unk64 = a2;
-        *(s32 *)((u8 *)dst + 0x68) = 0;
+        dst->unk68 = 0;
     } else {
-        *(s32 *)((u8 *)dst + 0x64) = 0;
-        *(s32 *)((u8 *)dst + 0x68) = (s32)src;
+        dst->unk64 = 0;
+        dst->unk68 = src;
     }
 
     src->unkA.u |= 0x8000;
@@ -89,9 +89,9 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
         }
     }
     if (dst->unk20.val != 0) {
-        *(u16 *)(dst->unk20.val + 0x8) = dst->unk4.i.hi.u + dst->unk50.w.unk50.u;
-        *(u16 *)(dst->unk20.val + 0xA) = dst->unk8.i.hi.u + dst->unk50.w.unk52.u;
-        *(u16 *)(dst->unk20.val + 0xC) = dst->unkC.i.hi.u + dst->unk50.w.unk54.u;
+        dst->unk20.h->unk8.w.unk8.u = dst->unk4.i.hi.u + dst->unk50.w.unk50.u;
+        dst->unk20.h->unk8.w.unkA.u = dst->unk8.i.hi.u + dst->unk50.w.unk52.u;
+        dst->unk20.h->unk8.w.unkC.u = dst->unkC.i.hi.u + dst->unk50.w.unk54.u;
     }
     return (s32)dst;
 }

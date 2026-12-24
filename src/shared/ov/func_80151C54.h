@@ -28,7 +28,7 @@ void func_80151C54(s32 a0)
     s0->unk42.s = 0;
     s0->unkDD = 0;
     s0->unk3C = s0->unk3C & 0xFFFE;
-    *(s16 *)(s0->unk20.val + 0x10) = 0;
+    s0->unk20.h->unk10.w.unk10.s = 0;
     s0->unk60.s = 0x1000;
     s0->unk62.s = 0x1000;
     s0->unk64.s = 0x1000;

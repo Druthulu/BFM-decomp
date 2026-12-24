@@ -347,7 +347,7 @@ void func_800CB5DC(Unkstruct_8011D030 *arg0) {
     Poly12Obj *s0;
     u16 v1;
 
-    s3 = (Ent_80164930_80164930 *)arg0->unk34.val;
+    s3 = arg0->unk34.e;
     s1 = ((void *(*)(void))guess_AllocSpriteObject)();
     arg0->unk20.s = s1;
 
@@ -392,7 +392,7 @@ void func_800CB6D4(Unkstruct_8011D030 *a0)
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 void func_800CB720(Unkstruct_8011D030 *arg0) {
-    Unkstruct_800B5BD8 *p = (Unkstruct_800B5BD8 *)(*(u8 **)((u8 *)arg0 + 0x20));
+    Unkstruct_800B5BD8 *p = (Unkstruct_800B5BD8 *)((u8 *)arg0->unk20.p);
     s16 x = p->head.unk18.w.unk1A.u - 0x300;
     p->head.unk18.w.unk1A.u = x;
     p->head.unk18.w.unk18.u = x;

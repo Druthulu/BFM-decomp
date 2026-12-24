@@ -3056,7 +3056,7 @@ int func_8016B834(Unkstruct_8011D030 *param_1, int param_2) {
         guess_BuildCircle12Points(puVar2, D_801815A8[param_2]);
         puVar2[0] = *(int *)((int)puVar3 + param_2 * 8);
         puVar2[1] = *(int *)((int)puVar3 + param_2 * 8 + 4);
-        *(unsigned int *)((u8 *)iVar1 + 4) = *(unsigned int *)((u8 *)iVar1 + 4) | 0x50040000;
+        iVar1->head.unk4.u = iVar1->head.unk4.u | 0x50040000;
         iVar1->head.unk18.w.unk1E.s = D_801815B0[param_2];
     }
     return (s32)iVar1;
@@ -3311,7 +3311,7 @@ void func_8016BFD0(Unkstruct_8011D030 *a0, CVECTOR *a1, CVECTOR *a2, Unkstruct_8
     s32 rest[8]; /* T21.c18: frame tail of the 0x40 matrix buffer (never touched) */
     Vec3_8016BFD0 v1;
     Vec3_8016BFD0 v2;
-    Unkstruct_800B5BD8 *iVar5 = (Unkstruct_800B5BD8 *)(*(s32 *)((u8 *)a0 + 0x20));
+    Unkstruct_800B5BD8 *iVar5 = a0->unk20.s;
 
     a4->flags.u = 0x50000000;
     *(W *)((s32)a4 + 0x20) = *(W *)a1;
@@ -3878,7 +3878,7 @@ void func_8016D1D8(Unkstruct_8011D030 *param_1)
     short sv[4];
     int mtx[8];
 
-    iVar5 = (Unkstruct_800B5BD8 *)param_1->unk34.val;
+    iVar5 = param_1->unk34.s;
     if (param_1->unk2C.val.s == 0) {
         int pp;
         D_80184851[0] = 0xE0;
@@ -3889,17 +3889,17 @@ void func_8016D1D8(Unkstruct_8011D030 *param_1)
         D_80184854 = 0;
         iVar5 = (Unkstruct_800B5BD8 *)(((int (*)(void))guess_AllocSpriteObject)());
         if (iVar5 != 0) {
-            *(int *)((u8 *)param_1 + 0x20) = (s32)iVar5;
+            param_1->unk20.s = iVar5;
             guess_BuildCircle12Points(&D_80184851[-1], 0x28);
             guess_InitObjectKind6(iVar5, &D_80184851[-1]);
             iVar5->head.unk18.w.unk1A.u = 0x1400;
-            *(unsigned int *)((u8 *)iVar5 + 4) = *(unsigned int *)((u8 *)iVar5 + 4) | 0x50000000;
+            iVar5->head.unk4.u = iVar5->head.unk4.u | 0x50000000;
             pp = param_1->unk30.val.s;
-            *(unsigned short *)((u8 *)param_1 + 0x28) = *(unsigned short *)(pp + 0x36);
-            *(unsigned short *)((u8 *)param_1 + 0x12) = *(unsigned short *)(pp + 6);
+            param_1->unk24.w.unk28.u = *(unsigned short *)(pp + 0x36);
+            param_1->unk10.i.hi.u = *(unsigned short *)(pp + 6);
             param_1->unk14.i.hi.s = *(unsigned short *)(pp + 0xa) - 0x28;
-            *(unsigned short *)((u8 *)param_1 + 0x1a) = *(unsigned short *)(pp + 0xe);
-            *(unsigned short *)((u8 *)param_1 + 2) = *(unsigned short *)((u8 *)param_1 + 2) + 1;
+            param_1->unk18.i.hi.u = *(unsigned short *)(pp + 0xe);
+            param_1->unk2.u = param_1->unk2.u + 1;
         }
         param_1->unk1C.s = 8;
         guess_PlaySoundUnlessSkipped(0x647);
@@ -3912,13 +3912,13 @@ void func_8016D1D8(Unkstruct_8011D030 *param_1)
         D_80184894 = 0;
         iVar2 = ((int (*)(void))guess_AllocSpriteObject)();
         if (iVar2 != 0) {
-            *(int *)((u8 *)param_1 + 0x20) = (s32)iVar2;
+            param_1->unk20.s = iVar2;
             guess_BuildCircle12Points(&D_80184891[-1], 0x18);
             guess_InitObjectKind6(iVar2, &D_80184891[-1]);
-            *(unsigned int *)((u8 *)iVar2 + 4) = *(unsigned int *)((u8 *)iVar2 + 4) | 0x50000000;
-            *(unsigned short *)((u8 *)param_1 + 6) = *(unsigned short *)((u8 *)iVar5 + 6);
-            *(unsigned short *)((u8 *)param_1 + 0xa) = *(unsigned short *)((u8 *)iVar5 + 0xa);
-            *(unsigned short *)((u8 *)param_1 + 0xe) = *(unsigned short *)((u8 *)iVar5 + 0xe);
+            iVar2->head.unk4.u = iVar2->head.unk4.u | 0x50000000;
+            param_1->unk4.i.hi.u = *(unsigned short *)((u8 *)iVar5 + 6);
+            param_1->unk8.i.hi.u = iVar5->head.unk8.w.unkA.u;
+            param_1->unkC.i.hi.u = iVar5->head.unk8.w.unkE.u;
             uVar3 = rand();
             sv[0] = ((uVar3 & 0x7F) * 8) - 0x80;
             sv[1] = (uVar3 & 0x7F00) >> 3;
@@ -4097,12 +4097,12 @@ void func_8016DA7C(Unkstruct_8011D030 *param_1)
     if (iVar1 == 0) {
         ((void (*)(void *))guess_FreeSmallObject)(param_1);
     } else {
-        *(s32 *)((u8 *)param_1 + 0x20) = (s32)iVar1;
+        param_1->unk20.s = iVar1;
         ((void (*)(void *, s32, s32, s32))func_8001CC3C)(iVar1, (s32)&D_80181620, 0x250, 0x100);
         iVar1->head.unk24.b.unk27.u = 0x90;
         iVar1->head.unk18.w.unk18.u = 0x3000;
         iVar1->head.unk18.w.unk1A.u = 0x4000;
-        CAST_WIDTH(u32, (u8 *)iVar1, 4) = CAST_WIDTH(u32, (u8 *)iVar1, 4) | 0x50000000;
+        iVar1->head.unk4.u = iVar1->head.unk4.u | 0x50000000;
         guess_StartPairSequence(&iVar1->head, (u8 *)param_1 + 0x24, (s32)&D_8018162C);
         param_1->unk10.val = 0;
         param_1->unk14.val = 0xfff40000;
@@ -4149,7 +4149,7 @@ s32 func_8016DC20(Unkstruct_8011D030 *param_1) {
 
     i = 0;
     p = (u16 *)&guess_g_SmallObjectPool;
-    obj = (Unkstruct_80126B58 *)param_1->unk34.val;
+    obj = param_1->unk34.pl;
     do {
         if ((p != (u16 *)param_1) && (*p == 0x34)) goto done;
         i = i + 1;
@@ -4196,11 +4196,11 @@ ddb0:
         D_80184EF0 = obj->unk4.i.hi.u;
         D_80184EF4 = CAST_ALIAS(u16, (u8 *)obj, 0xE);
         func_800D1FC8(param_1, 7);
-        *(s32 *)((u8 *)param_1 + 0x20) = (s32)node;
+        param_1->unk20.s = node;
         node->head.unk18.w.unk1A.u = 0x3000;
         node->head.unk18.w.unk18.u = 0x3000;
         node->head.unk24.b.unk26 = 0xFF;
-        CAST_WIDTH(u32, (u8 *)node, 4) = CAST_WIDTH(u32, (u8 *)node, 4) | 0x50000000;
+        node->head.unk4.u = node->head.unk4.u | 0x50000000;
         guess_StartPairSequence(&node->head, (u8 *)param_1 + 0x24, (s32)&D_80181690);
         ((s32 (*)(void *, void *))guess_StepPairSequence)(node, (u8 *)param_1 + 0x24);
         param_1->unk2.u = param_1->unk2.u + 1;
@@ -4260,7 +4260,7 @@ void func_8016DF5C(Unkstruct_8011D030 *param_1)
 
     Unkstruct_8011D030 *iVar8;
 
-    iVar8 = (Unkstruct_8011D030 *)param_1->unk34.val;
+    iVar8 = param_1->unk34.a;
     if ((param_1->unk2C.val.u & 0x8000) == 0) {
         unsigned short uVar7 = 0;
         u16 *psVar6 = (u16 *)&guess_g_SmallObjectPool;
@@ -4313,7 +4313,7 @@ void func_8016DF5C(Unkstruct_8011D030 *param_1)
         param_1->unk4.i.hi.s = guess_g_PlayerPosX + asStack_60[0];
         param_1->unk8.i.hi.s = guess_g_PlayerPosY - ((u16)uVar2 & 0x3f);
         param_1->unkC.i.hi.s = guess_g_PlayerPosZ + asStack_60[2];
-        *(MATRIX *)((u8 *)((void *)param_1) + 0x38) = iVar8->unk38.mat;
+        param_1->unk38.mat = iVar8->unk38.mat;
         param_1->unk2C.val.u = 0x1000;
         param_1->unk30.val.s = 0xff;
         param_1->unk1C.s = 0x10;

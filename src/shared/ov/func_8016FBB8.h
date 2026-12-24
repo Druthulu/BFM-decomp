@@ -7,9 +7,9 @@ extern void func_8016FC24(s32 a0);
 void func_8016FBB8(Unkstruct_80126B58 *a0) {
     RenderHead *p;
     a0->unk136.s = 2;
-    p = (RenderHead *)(*(u8 **)((u8 *)a0 + 0x20));
+    p = (RenderHead *)((u8 *)a0->unk20.m);
     a0->unk132.s = p->unk10.w.unk12.u;
-    p = (RenderHead *)(*(u8 **)((u8 *)a0 + 0x20));
+    p = (RenderHead *)((u8 *)a0->unk20.m);
     p->unk10.w.unk12.s = (p->unk10.w.unk12.u + 0x800) & 0xFFF;
     func_801719A4(a0, 1);
     func_80171B44((s32 *)a0);

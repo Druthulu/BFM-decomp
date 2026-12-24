@@ -41,9 +41,9 @@ void func_8017CE7C(Unkstruct_8011D030 *a0)
     } else {
         if (a0->unk30.val.s == 0) {
             func_8014708C(obj);
-            func_801472C8((Unkstruct_80126B58 *)obj);
+            func_801472C8(obj);
         } else {
-            *(s32 *)(obj->unk20.val + 0x4) |= 0x80000000;
+            obj->unk20.h->unk4.s |= 0x80000000;
         }
         a0->unk1C.s = 0;
         a0->unk2.s = a0->unk2.u + 1;

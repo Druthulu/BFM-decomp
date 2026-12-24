@@ -9,9 +9,9 @@ void func_80187E78(Unkstruct_801202A0 *a0)
 {
     s32 val;
     a0->unk8.val += 0x100000;
-    val = rsin(*(s16*)(a0->unk20.val + 0x12));
+    val = rsin(a0->unk20.h->unk10.w.unk12.s);
     a0->unk4.val -= val << 8;
-    val = rcos(*(s16*)(a0->unk20.val + 0x12));
+    val = rcos(a0->unk20.h->unk10.w.unk12.s);
     a0->unkC.val -= val << 8;
     if (--a0->unkFE.s == 0) {
         a0->unk2.s = 6;

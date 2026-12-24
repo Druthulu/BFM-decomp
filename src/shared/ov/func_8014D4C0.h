@@ -17,7 +17,7 @@ s32 func_8014D4C0(Unkstruct_80126B58 *a0, Unkstruct_80126B58 *a1, Vec3s *a2) {
             *(s8 *)(psVar3 + 0x74) = 0;
         }
     }
-    *(s32 *)((u8 *)a0 + 0x174) = 0;
+    a0->unk174 = 0;
     return 0;
 do_body:
     a1->unk0 = a0->unk98.u;
@@ -32,6 +32,6 @@ do_body:
         return 1;
     }
     *(s8 *)(psVar3 + 0x74) = 0;
-    *(s32 *)((u8 *)a0 + 0x174) = 0;
+    a0->unk174 = 0;
     return 0;
 }

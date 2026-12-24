@@ -18,12 +18,12 @@ void func_8015D1B8(Unkstruct_80126B58 *a0)
     s32 dummy[2]; /* L1: dead, but its stack slot is what makes the frame 0x38 */
 
     ((void (*)(void))func_80149FB0)();
-    obj = (RenderHead *)a0->unk20.val;
+    obj = a0->unk20.h;
     sum = obj->unk10.w.unk10.u + a0->unk234.i.hi;
     obj->unk10.w.unk10.u = sum & 0xFFF;
     keep = sum; /* L2: AFTER the store — this is what keeps the $s0 copy alive */
 
-    cur = *(s16 *)(a0->unk20.val + 0x10);
+    cur = a0->unk20.h->unk10.w.unk10.s;
     prev = a0->unk244.s;
     if (cur - prev >= 0) {
         d = cur - prev;
@@ -33,7 +33,7 @@ void func_8015D1B8(Unkstruct_80126B58 *a0)
     if (d > 0x800) {
         guess_PlaySoundUnlessSkipped(0x5E9);
     }
-    a0->unk244.u = *(u16 *)(a0->unk20.val + 0x10);
+    a0->unk244.u = a0->unk20.h->unk10.w.unk10.u;
 
     if (guess_GetPadPressed(a0) & 0x40) {
         ((void (**)(s32*))D_80181160)[a0->unk0](a0);

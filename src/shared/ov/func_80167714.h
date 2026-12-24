@@ -9,7 +9,7 @@ void func_80167714(Unkstruct_8011D030 *param_1) {
     s32 iVar2;
     s32 src;
     u32 uVar4;
-    psVar7 = *(s32 **)((u8 *)param_1 + 0x34);
+    psVar7 = (s32 *)param_1->unk34.e;
     if (*(u16 *)psVar7 != 1) {
         goto LAB_80167894;
     }

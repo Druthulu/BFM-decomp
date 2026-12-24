@@ -11,7 +11,7 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0) {
     Unkstruct_801202A0 *p;
 
     p = a0->unk64;
-    if (((Unkstruct_801202A0 *)p->unkCC.val)->unk2.u != 0x2) {
+    if (p->unkCC.a->unk2.u != 0x2) {
         return 0;
     }
 

@@ -308,19 +308,19 @@ void func_800CB4A4(Ent_80164930_80164930 *a0) {
 
     s1 = (s32)a0;
     s3 = s1->unk4C.val;
-    ap = (RenderHead *)(*(u8 **)((u8 *)s1 + 0x20));
+    ap = (RenderHead *)((u8 *)s1->unk20.p);
     if (D_80078EC8 < 0x28) {
         ap->unk18.w.unk18.u = ap->unk18.w.unk18.u - 0x40;
         ap->unk18.w.unk1A.u = ap->unk18.w.unk1A.u - 0x40;
     }
     func_800CB82C(s1, s1->unk58.w.unk58);
     if (guess_IsDirectionHeld(s3) != 0) {
-        bak[1] = CAST_WIDTH(Blk16_956C, (u8 *)s1, 0x10);
+        bak[1] = s1->unk10.q;
         guess_ClearMoveVector(s1);
         s1->unk10.w.unk18 = 0;
         s1->unk10.w.unk14 = 0;
         v0 = func_80148D44((s1->unk10.w.unk10 = 0, s1));
-        ((RenderHead *)s1->unk20.val)->unk10.w.unk12.u = v0;
+        s1->unk20.h->unk10.w.unk12.u = v0;
         func_80162FF4(s1, 0, 0, 0xFFFE4000);
         s2 = (s32 *)((u8 *)s1 + 0x10);
         if (currentLocationId == 0x3038) {
@@ -465,7 +465,7 @@ void func_800CB82C(Unkstruct_80126B58 *a0, Base_CBA44_t *a1)
     s32 cn;
 
     plo = (s32 *)&q;
-    p = CAST_SIGN(s32 *, (s8 *)a0, 0x20);
+    p = (s32 *)a0->unk20.m;
     guess_CopyVec3HighHalves((s32)((s8 *)a0 + 4), (s32 *)src);
     chk = func_8012EF34((s32)src, (s32)D_800CC290);
     if ((chk & ~0x1000) == 0) {
@@ -498,7 +498,7 @@ void func_800CB82C(Unkstruct_80126B58 *a0, Base_CBA44_t *a1)
         a0->unk60.u = cn;
         cn = (s32)D_800CC1B0;
         c1 += cn;
-        if (func_800CBA44(out1, (P2_CBA44_t *)D_800CC190, (Base_CBA44_t *)a1, (P2_CBA44_t *)p6,
+        if (func_800CBA44(out1, (P2_CBA44_t *)D_800CC190, a1, (P2_CBA44_t *)p6,
                           plo, (s32 *)c1) != 0) {
             return;
         }
@@ -508,7 +508,7 @@ void func_800CB82C(Unkstruct_80126B58 *a0, Base_CBA44_t *a1)
         hb.x = rcos((a0->unk62.s) << 8) / 1024;
         a0->unk62.u = (a0->unk62.u + 1) & 0xF;
         hb.y = 0;
-        if (func_800CBA44(out1, (P2_CBA44_t *)D_800CC1A0, (Base_CBA44_t *)a1, (P2_CBA44_t *)&hb.x,
+        if (func_800CBA44(out1, (P2_CBA44_t *)D_800CC1A0, a1, (P2_CBA44_t *)&hb.x,
                           plo, p6) != 0) {
             return;
         }

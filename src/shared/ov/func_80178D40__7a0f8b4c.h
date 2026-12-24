@@ -95,7 +95,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         (*(s16*)&D_8018FB24) = 1;
         break;
     case 0x45:
-        ((void (*)(s32))arg1->a.w)(((Unkstruct_801202A0 *)arg0));
+        ((void (*)(s32))arg1->a.w)(arg0);
         if (D_8018F9C8 != 0) {
             guess_CloseTextWindowIfOpen(D_8018F918);
             D_8018F918 = guess_OpenTextWindowWithFlags(arg0->blkDC.w[1], D_8018F91C, D_8018F920 ? 0x48 : 0x40);
@@ -135,7 +135,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         v10.vx = arg1->a.uh[0];
         v10.vy = 0;
         v10.vz = arg1->a.uh[1];
-        guess_RotTransSVWithObjMatrix(((Unkstruct_801202A0 *)arg0), &v10, &v18);
+        guess_RotTransSVWithObjMatrix(arg0, &v10, &v18);
         func_80179D30(&v18);
         (*(s16*)&D_8018FB24) = 3;
         break;
@@ -147,7 +147,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         v10.vx = ((Unkstruct_801343C4 *)arg1->a.p)->unk0;
         v10.vy = 0;
         v10.vz = ((Unkstruct_801343C4 *)arg1->a.p)->unk4;
-        guess_RotTransSVWithObjMatrix(((Unkstruct_801202A0 *)arg0), &v10, &v18);
+        guess_RotTransSVWithObjMatrix(arg0, &v10, &v18);
         v18.pad = ((Unkstruct_801343C4 *)arg1->a.p)->unk6.u;
         func_80179D78(&v18);
         (*(s16*)&D_8018FB24) = 3;
@@ -294,11 +294,11 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         (*(s16*)&D_8018FB24) = 5;
         break;
     case 0x23:
-        guess_StartActorSequence(((Unkstruct_801202A0 *)arg0), arg1->a.w);
+        guess_StartActorSequence(arg0, arg1->a.w);
         (*(s16*)&D_8018FB24) = 3;
         break;
     case 0x31:
-        guess_StartActorSequence(((Unkstruct_801202A0 *)arg0), arg0->blkDC.w[arg1->a.w]);
+        guess_StartActorSequence(arg0, arg0->blkDC.w[arg1->a.w]);
         (*(s16*)&D_8018FB24) = 3;
         break;
     case 0x24:
@@ -321,13 +321,13 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         break;
     case 0x26:
         g->vx = 1;
-        g->vz = func_8012B8A4(((Unkstruct_801202A0 *)arg0));
+        g->vz = func_8012B8A4(arg0);
         g->vy = 0x1E;
         (*(s16*)&D_8018FB24) = 3;
         g->pad = arg1->a.w;
         break;
     case 0x3D:
-        ((void(*)(void *, s32))guess_SetObjectPosAndYaw)(((Unkstruct_801202A0 *)arg0), arg1->a.w);
+        ((void(*)(void *, s32))guess_SetObjectPosAndYaw)(arg0, arg1->a.w);
         (*(s16*)&D_8018FB24) = 3;
         break;
     case 0x27:
@@ -360,7 +360,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         v20.vx = arg1->a.uh[0];
         v20.vy = arg0->unk8.i.hi.u;
         v20.vz = arg1->a.uh[1];
-        guess_RotTransSVWithObjMatrix(((Unkstruct_801202A0 *)arg0), &v20, &v28);
+        guess_RotTransSVWithObjMatrix(arg0, &v20, &v28);
         *(s16 *)((u8 *)g + 0xa) = 0;
         g->vx = 3;
         *(SV3_80178D40 *)((u8 *)g + 0xc) = v28;
@@ -372,7 +372,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         v30.vx = arg1->a.uh[0];
         v30.vy = arg0->unk8.i.hi.u;
         v30.vz = arg1->a.uh[1];
-        guess_RotTransSVWithObjMatrix(((Unkstruct_801202A0 *)arg0), &v30, &v38);
+        guess_RotTransSVWithObjMatrix(arg0, &v30, &v38);
         *(s16 *)((u8 *)g + 0xa) = 1;
         g->vx = 3;
         *(SV3_80178D40 *)((u8 *)g + 0xc) = v38;
@@ -386,40 +386,40 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         g->vy = arg1->a.w;
         break;
     case 0x1E:
-        func_8017B238(((Unkstruct_801202A0 *)arg0), arg1->a.w);
+        func_8017B238(arg0, arg1->a.w);
         (*(s16*)&D_8018FB24) = 3;
         break;
     case 0x21:
-        func_8017BA3C(((Unkstruct_801202A0 *)arg0), arg1->a.w);
-        func_8017B238(((Unkstruct_801202A0 *)arg0), (s32)&D_8018F934);
+        func_8017BA3C(arg0, arg1->a.w);
+        func_8017B238(arg0, (s32)&D_8018F934);
         (*(s16*)&D_8018FB24) = 3;
         break;
     case 0x54:
-        func_8017BB34(((Unkstruct_801202A0 *)arg0), arg1->a.w);
-        func_8017B238(((Unkstruct_801202A0 *)arg0), (s32)&D_8018F934);
+        func_8017BB34(arg0, arg1->a.w);
+        func_8017B238(arg0, (s32)&D_8018F934);
         (*(s16*)&D_8018FB24) = 3;
         break;
     case 0x1F:
-        func_8017B614(((Unkstruct_801202A0 *)arg0), arg1->a.w);
+        func_8017B614(arg0, arg1->a.w);
         (*(s16*)&D_8018FB24) = 3;
         break;
     case 0x22:
-        func_8017BA3C(((Unkstruct_801202A0 *)arg0), arg1->a.w);
-        func_8017B614(((Unkstruct_801202A0 *)arg0), (s32)&D_8018F934);
+        func_8017BA3C(arg0, arg1->a.w);
+        func_8017B614(arg0, (s32)&D_8018F934);
         (*(s16*)&D_8018FB24) = 3;
         break;
     case 0x55:
-        func_8017BB34(((Unkstruct_801202A0 *)arg0), arg1->a.w);
-        func_8017B614(((Unkstruct_801202A0 *)arg0), (s32)&D_8018F934);
+        func_8017BB34(arg0, arg1->a.w);
+        func_8017B614(arg0, (s32)&D_8018F934);
         (*(s16*)&D_8018FB24) = 3;
         break;
     case 0x20:
-        func_8017B7A8(((Unkstruct_801202A0 *)arg0));
+        func_8017B7A8(arg0);
         (*(s16*)&D_8018FB24) = 3;
         break;
     case 0x4E:
         D_8018F958 = arg1->a.w;
-        func_8017B940(((Unkstruct_801202A0 *)arg0));
+        func_8017B940(arg0);
         (*(s16*)&D_8018FB24) = 3;
         break;
     case 0x57:
@@ -468,17 +468,17 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         break;
     case 0x33: {
         void (*f)(Unkstruct_801202A0 *) = (void (*)(Unkstruct_801202A0 *))arg1->a.w;
-        D_8018FAAC = (s32)&((Cmd_80178D40 *)arg1)[1];
-        f(((Unkstruct_801202A0 *)arg0));
+        D_8018FAAC = (s32)&arg1[1];
+        f(arg0);
         (*(s16*)&D_8018FB24) = 3;
         break;
     }
     case 0x30:
         if (arg1->a.w == 0) {
-            guess_HideObjectModel(((Unkstruct_801202A0 *)arg0));
+            guess_HideObjectModel(arg0);
             (*(s16*)&D_8018FB24) = 3;
         } else {
-            guess_ShowObjectModel(((Unkstruct_801202A0 *)arg0));
+            guess_ShowObjectModel(arg0);
             (*(s16*)&D_8018FB24) = 3;
         }
         break;
@@ -495,14 +495,14 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         D_8018F500 = arg1->a.w;
         return;
     case 0x35:
-        D_8018F930 = (s32)&((Cmd_80178D40 *)arg1)[1];
+        D_8018F930 = (s32)&arg1[1];
         (*(s16*)&D_8018FB24) = 3;
         D_8018F500 = arg1->a.w;
         return;
     case 0x36:
         (*(s16*)&D_8018FB24) = 3;
         D_8018F500 += 8;
-        if (((s32 (*)(s32))arg1->a.w)(((Unkstruct_801202A0 *)arg0)) == 0) {
+        if (((s32 (*)(s32))arg1->a.w)(arg0) == 0) {
             break;
         }
         D_8018F500 = *(s32 *)(D_8018F500 + 4);
@@ -580,7 +580,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
     L5B_found:
         fp5b = arg1->a.w;
         *q5b = fp5b;
-        ((void (*)(Unkstruct_801202A0 *))fp5b)(((Unkstruct_801202A0 *)arg0));
+        ((void (*)(Unkstruct_801202A0 *))fp5b)(arg0);
         (*(s16*)&D_8018FB24) = 3;
         break;
     case 0x5B:

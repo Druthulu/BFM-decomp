@@ -11,7 +11,7 @@ void SHARED_FN(Unkstruct_801202A0 *param_1)
         val_e4 = param_1->blkDC.f.extC.kcls_6283fd0b43b5.unkE4;
         result->unk34.i.lo.u = 0x3001;
         result->unkC.i.hi.u = val_e4;
-        ((Unkstruct_800B5BD8 *)result->unk20.val)->head.unk2C.u = 0xC008;
-        *(u32 *)(result->unk20.val + 0x4) |= 0x50000000;
+        result->unk20.spr->head.unk2C.u = 0xC008;
+        result->unk20.spr->head.unk4.u |= 0x50000000;
     }
 }

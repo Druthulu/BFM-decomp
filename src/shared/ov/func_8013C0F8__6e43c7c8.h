@@ -23,13 +23,13 @@ void func_8013C0F8(ModelBlob_8013C0F8 *param_1) {
                 case 0x2c:
                 case 0x34:
                 case 0x3c:
-                    *(unsigned int *)local_10 = (*(unsigned int *)local_10 & 0xffffff) + iVar2;
+                    local_10->unk0.v0.a = (local_10->unk0.v0.a & 0xffffff) + iVar2;
                     break;
                 case 0x26:
                 case 0x2e:
                 case 0x36:
                 case 0x3e:
-                    *(unsigned int *)local_10 = (*(unsigned int *)local_10 & 0xffffff) + iVar2;
+                    local_10->unk0.v0.a = (local_10->unk0.v0.a & 0xffffff) + iVar2;
                     break;
                 }
             }

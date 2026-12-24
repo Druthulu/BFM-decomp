@@ -4,7 +4,7 @@ extern void *func_8005C324(int dst, int src, int n) __asm__("memcpy"); /* Phase-
 extern void func_801325B8(int a0, int a1, int a2, int a3, int a4);
 void func_80132288(AnimPlayer_80132288 *param_1, AnimStep_80132288 *param_2, int param_3) {
     int src; int dst;
-    *(int *)((u8 *)param_1 + 0x0) = (int)param_2;
+    param_1->steps = param_2;
     param_1->step = 0;
     param_1->tick = 0;
     param_1->model = param_3;

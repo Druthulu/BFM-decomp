@@ -9,7 +9,7 @@ void func_80130C08(Unkstruct_801202A0 *arg0) {
     s32 flag;
     u32 cond;
     flag = 0;
-    if (!(*(u32 *)((u8 *)arg0 + 0xC4) & 2)) {
+    if (!((u32)arg0->unkC4 & 2)) {
         if (arg0->unkB4.u & 0x20000) {
             if (arg0->unkB4.u & 1) {
                 if ((u8)((s32 (*)(void *))func_8012CBCC)(arg0) == 2) {
@@ -30,7 +30,7 @@ void func_80130C08(Unkstruct_801202A0 *arg0) {
             }
             KR_AS(s32, guess_CallActorEventHandler)(arg0, 5);
         }
-        if (!(*(u32 *)((u8 *)arg0 + 0xC4) & 2)) {
+        if (!((u32)arg0->unkC4 & 2)) {
             goto mode_38;
         }
     }

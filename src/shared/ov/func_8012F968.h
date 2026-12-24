@@ -23,7 +23,7 @@ void func_8012F968(Unkstruct_801202A0 *param_1) {
         param_1->unk50.w.unk50.s = 0;
         iVar2->unk10.w.unk14.s = 0;
         iVar2->unk10.w.unk10.s = 0;
-        *(s16 *)(param_1->unk20.val + 0x12) = ((s16 (*)(s32, s32))guess_YawToPoint)((u8 *)param_1 + 4, (s32)&sp);
+        param_1->unk20.h->unk10.w.unk12.s = ((s16 (*)(s32, s32))guess_YawToPoint)((u8 *)param_1 + 4, (s32)&sp);
         param_1->unk1C.s = 0x2d;
         if (param_1->unk58.u != 0) {
             uVar4 = param_1->unk58.u & 0xfffffff | 0x80000000;
@@ -41,9 +41,9 @@ void func_8012F968(Unkstruct_801202A0 *param_1) {
             ((iVar3->unk64 - (s32)param_1->unkC.i.hi.s) * 0x10000) / 0x1e;
         param_1->unk98.s = 0;
         if (guess_StartActorSequenceById(param_1, 0x24) == 0) {
-            param_1->unkC4 = *(u32 *)((u8 *)param_1 + 0xc4) & 0xfffffffb;
+            param_1->unkC4 = (u32)param_1->unkC4 & 0xfffffffb;
             if (guess_StartActorSequenceById(param_1, 0x20) != 0) {
-                param_1->unkC4 = *(u32 *)((u8 *)param_1 + 0xc4) | 4;
+                param_1->unkC4 = (u32)param_1->unkC4 | 4;
             } else {
                 param_1->unk98.s = 0;
             }

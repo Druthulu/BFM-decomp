@@ -73,6 +73,6 @@ s32 func_8014E048(Unkstruct_80126B58 *param_1, u16 * param_2, u16 * param_3)
             }
         }
     }
-    *(s32 *)((u8 *)p1 + 0x170) = 0;
+    p1->unk170 = 0;
     return 0;
 }

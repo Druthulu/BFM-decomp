@@ -10,8 +10,8 @@ void func_8015D104(Unkstruct_80126B58 *arg0) {
     } else {
         ((void (*)(void *))func_801725F4)(arg0);
         arg0->unk234.val = 0xFF1D0000;
-        *(u16 *)(arg0->unk20.val + 0x10) = 0x600;
-        arg0->unk244.u = *(u16 *)(arg0->unk20.val + 0x10);
+        arg0->unk20.h->unk10.w.unk10.u = 0x600;
+        arg0->unk244.u = arg0->unk20.h->unk10.w.unk10.u;
         guess_NextStep(arg0);
     }
 }

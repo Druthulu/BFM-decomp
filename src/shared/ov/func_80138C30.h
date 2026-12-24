@@ -4,6 +4,6 @@ void func_80138C30(struct S8013A0A4 *a0) {
     if (a0->field_4 == 4) {
         a0->field_4 = 2;
     } else {
-        *(u32 *)((s32)a0 + 8) |= 0x800;
+        a0->field_8 |= 0x800;
     }
 }

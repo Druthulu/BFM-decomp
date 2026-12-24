@@ -28,7 +28,7 @@ int func_8014F74C(Unkstruct_80126B58 *arg0)
     if (ret != 0) {
         arg0->unk4.i.hi.s   = sp18.unk0;
         arg0->unk8.i.hi.s = sp18.unk2;
-        CAST_ALIAS(s16, (u8 *)arg0, 0xE) = sp18.unk4;
+        arg0->unkC.i.hi.s = sp18.unk4;
         if (sp18.unk6.b != 0) {
             arg0->unk16C = sp18.unk6.b;
         }

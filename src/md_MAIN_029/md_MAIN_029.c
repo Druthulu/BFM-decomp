@@ -93,7 +93,7 @@ void func_800CAF90(Unkstruct_8011D030 *a0) {
     angle = t << 16;
     func_8001CC3C(prim, D_800D387C, *(s16 *)(D_800CB4A8 + (angle >> 15)), *(s16 *)(D_800CB4AA + (angle >> 15)));
     prim->head.unk24.b.unk27.u = (angle >> 17) + 0x19;
-    CAST_WIDTH(s32, (u8 *)prim, 4) |= 0x50000000;
+    prim->head.unk4.s |= 0x50000000;
     a0->unk30.val.u = a0->unk30.i.lo;
     *(s32 *)((u8 *)a0 + 0x20) = (s32)prim;
     a0->unk2.s = 2;
@@ -189,7 +189,7 @@ void func_800CB2AC(Unkstruct_8011D030 *a0)
     u32 t;
 
     s1 = (u8 *)a0;
-    p = (Unkstruct_800B5BD8 *)(*(u8 **)((u8 *)s1 + 0x20));
+    p = (Unkstruct_800B5BD8 *)((u8 *)s1->unk20.p);
     if (D_80078EC1 == 0x14) {
         s1->unk2C.val.u += 4;
         if (s1->unk2C.val.u < 0x1C1) {

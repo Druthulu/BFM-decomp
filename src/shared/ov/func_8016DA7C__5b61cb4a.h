@@ -8,7 +8,7 @@ void func_8016DA7C(Unkstruct_8011D030 *param_1)
     if (iVar1 == 0) {
         ((void (*)(void *))guess_FreeSmallObject)(param_1);
     } else {
-        *(s32 *)((u8 *)param_1 + 0x20) = (s32)iVar1;
+        param_1->unk20.s = iVar1;
         ((void (*)(void *, s32, s32, s32))func_8001CC3C)(iVar1, (s32)&D_80181D64, 0x250, 0x100);
         iVar1->head.unk24.b.unk27.u = 0x90;
         iVar1->head.unk18.w.unk18.u = 0x3000;

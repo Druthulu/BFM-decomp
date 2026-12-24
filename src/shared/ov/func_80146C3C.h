@@ -7,7 +7,7 @@ extern void guess_ZeroMemory(void *a0, s32 a1);
  * Names ledger: config/names.tsv guess_FreeSmallObject */
 s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0) {
     Unkstruct_8011D030 *s0 = a0;
-    u16 *p = *(u16 **)((u8 *)s0 + 0x20);
+    u16 *p = (u16 *)s0->unk20.p;
     if (p != 0) {
         s32 a1;
         if (*p == 1) {

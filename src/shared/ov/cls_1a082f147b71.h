@@ -2,9 +2,9 @@
  * exemplar src/ov_SC03_093/ov_SC03_093_jr_801825B8.c:4516 · rank 2/2 by (raw casts + !FAKE markers, lowest address): casts 5, markers 0
  * rank 1 src/ov_SC02_037/ov_SC02_037_jr_8017AE2C.c:8106 rejected by type_census --check */
 void SHARED_FN(Unkstruct_801202A0 *a0) {
-    ((RenderHead *)a0->unk20.val)->unk18.w.unk18.s = ((RenderHead *)a0->unk20.val)->unk18.w.unk18.s + 0x200;
-    ((RenderHead *)a0->unk20.val)->unk18.w.unk1A.s = ((RenderHead *)a0->unk20.val)->unk18.w.unk1A.s + -0x200;
-    if (((RenderHead *)a0->unk20.val)->unk18.w.unk1A.s < 0x401) {
+    a0->unk20.h->unk18.w.unk18.s = a0->unk20.h->unk18.w.unk18.s + 0x200;
+    a0->unk20.h->unk18.w.unk1A.s = a0->unk20.h->unk18.w.unk1A.s + -0x200;
+    if (a0->unk20.h->unk18.w.unk1A.s < 0x401) {
         ((void (*)(void *))guess_FreeActor)(a0);
     }
 }

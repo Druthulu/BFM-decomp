@@ -14,7 +14,7 @@ void func_8017CD18(Unkstruct_801202A0 *a0) {
     s32 rand_val;
     s32 pads[4];  /* Force stack frame to 0x30 bytes */
 
-    v1 = (Unkstruct_8017D0D0_2 *)a0->blkDC.f.unkDC.p;
+    v1 = a0->blkDC.f.unkDC.k;
     s2 = a0->unkCC.a;
     s1 = a0->unkD0.s;
 

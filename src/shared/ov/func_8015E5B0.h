@@ -27,5 +27,5 @@ void func_8015E5B0(Unkstruct_80126B58 *self)
     src[3] = 0;
     guess_PostActorEvent((s32)obj, 0x1C, 0, src,
                   *(s16 *)(*(u8 **)((u8 *)self + 0x20) + 0x12));
-    *(s32 *)((u8 *)self + 0x18C) = 0;
+    self->unk18C = 0;
 }

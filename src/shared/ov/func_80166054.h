@@ -22,13 +22,13 @@ void func_80166054(Unkstruct_8011D030 *param_1) {
     Unkstruct_800B5BD8 *v0;
     s32 r2;
     s32 a0;
-    obj = (Unkstruct_80126B58 *)param_1->unk34.val;
+    obj = param_1->unk34.pl;
     guess_TransformPosByObjMatrix(obj, (u8 *)param_1 + 4);
     v1 = param_1->unk2C.val.s;
     if (v1 != 0) {
         s1 = 8;
         if (v1 != 3) {
-            s0 = *(u16 *)(obj->unk20.val + 0x12);
+            s0 = obj->unk20.h->unk10.w.unk12.u;
         } else {
             u32 fld = param_1->unk30.val.u;
             s0 = fld & 0xfff;
@@ -52,7 +52,7 @@ void func_80166054(Unkstruct_8011D030 *param_1) {
     v0 = (Unkstruct_800B5BD8 *)func_800D21C4(param_1, D_800D387C, 0x9c);
     if (v0 != 0) {
         s32 uVar1;
-        *(s32 *)((u8 *)param_1 + 0x20) = (s32)v0;
+        param_1->unk20.s = v0;
         v0->head.unk4.u = v0->head.unk4.u | 0x50000040;
         if (param_1->unk2C.val.s != 3) {
             v0->head.unk18.w.unk18.u = 0x2000;

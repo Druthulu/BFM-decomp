@@ -3038,7 +3038,7 @@ void func_80016450(s32 a0, s32 a1)
         s32 i4 = idx * 4;
         u32 mFF = 0xFF000000;
         u32 pv;
-        pv = *(u32 *)p;
+        pv = p->tag;
         pv &= mFF;
         pv |= *(u32 *)(i4 + ((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org)) & m24;
         *(u32 *)p = pv;
@@ -3048,7 +3048,7 @@ void func_80016450(s32 a0, s32 a1)
     } else {
         u32 m24 = 0x00FFFFFF;
         u32 pv;
-        pv = *(u32 *)p;
+        pv = p->tag;
         pv &= 0xFF000000;
         pv |= *(u32 *)aFrontOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org & m24;
         *(u32 *)p = pv;
@@ -8470,7 +8470,7 @@ void func_8001C924(Unkstruct_8001C9D0 *a0, s32 *a1) {
     s32 v0;
 
     s0 = a1;
-    *(s32 **)((u8 *)a0 + 0x24) = s0;
+    a0->head.unk24.w = s0;
 
     v0 = *s0;
     while (v0 != 0) {
@@ -9016,7 +9016,7 @@ void func_8001D3FC(Unkstruct_800B5BD8 *arg0)
     pri = arg0->head.unk2C.u & 0x3FFF;
     if (pri < 0x1000) {
         attr = arg0->head.unk4.u;
-        rec = (RecDA34 *)(*(u8 **)((u8 *)arg0 + 0x20));
+        rec = (RecDA34 *)((u8 *)arg0->head.unk20.rec);
         sc = (u32)(u16)guess_g_DoubleBufferIndex;
         mode = (attr >> 24) & 3;
         shift = 2 - mode;
@@ -9259,7 +9259,7 @@ void func_8001DA34(Unkstruct_800B5BD8 *param_1)
     register u32 m24 __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P37 S+A t5_main_S1) wall:loop-const-hoist
     register u32 mFF __asm__("$6");  // !FAKE: pin $6 — NEEDED DIFFERS (P37 S+A t5_main_S1) wall:loop-const-hoist
 
-    rec = *(RecDA34 **)((u8 *)param_1 + 0x20);
+    rec = param_1->head.unk20.rec;
     attr = param_1->head.unk4.u;
     nrm.vx = nrm.vy = 0;
     nrm.vz = -0x1000;
@@ -9268,7 +9268,7 @@ void func_8001DA34(Unkstruct_800B5BD8 *param_1)
     ot = (u32 *)(D_800A6610 + ((u32)guess_g_DoubleBufferIndex << 14));
 
     if (!(attr & 0x1040)) {
-        src = CAST_SIGN(MtxDA34 *, (u8 *)param_1, 0x34);
+        src = param_1->unk34.mat;
         if (src != 0) {
             mtx[1] = *src;
             pa = &mtx[1].m[0][0];
@@ -9429,9 +9429,9 @@ void func_8001E094(Unkstruct_800B5BD8 *arg0)
     gte_ldclmv((s32)sc + 4); gte_rtir();
     gte_stclmv((s32)((s16 *)&res) + 4);
 
-    res.t[0] = ((MATRIX *)arg0->unk34.s)->t[0];
-    res.t[1] = ((MATRIX *)arg0->unk34.s)->t[1];
-    res.t[2] = ((MATRIX *)arg0->unk34.s)->t[2];
+    res.t[0] = arg0->unk34.mat->t[0];
+    res.t[1] = arg0->unk34.mat->t[1];
+    res.t[2] = arg0->unk34.mat->t[2];
 
     /* gte_SetRotMatrix(&guess_g_CameraWsMatrix) */
     gte_SetRotMatrix(g);
@@ -9589,7 +9589,7 @@ void func_8001E7E0(Unkstruct_800B5BD8 *arg0)
 
     pri = arg0->head.unk2C.u & 0x3FFF;
     if (pri < 0x1000) {
-        p = (RecDA34 *)(*(u8 **)((u8 *)arg0 + 0x20));
+        p = (RecDA34 *)((u8 *)arg0->head.unk20.rec);
         ox = arg0->head.unk8.w.unk8.u;
         oy = arg0->head.unk8.w.unkA.u;
         attr = arg0->head.unk4.u;
@@ -12519,8 +12519,8 @@ void func_800226C0(Unkstruct_800B5BD8 *arg0, u8 *col, DVec_80021D38 *pts, u8 *ot
             dst = work;
             src = (s16 *)((u8 *)pts);
             do {
-                *dst = *(s16 *)((u8 *)pts) + (((src[2] - *(s16 *)((u8 *)pts)) * mul) >> 12);
-                dst[1] = CAST_SIGN(s16, ((u8 *)pts), 2) + (((src[3] - CAST_SIGN(s16, ((u8 *)pts), 2)) * mul) >> 12);
+                *dst = pts->vx + (((src[2] - pts->vx) * mul) >> 12);
+                dst[1] = pts->vy + (((src[3] - pts->vy) * mul) >> 12);
                 i++;
                 src += 2;
                 dst += 2;
@@ -12593,8 +12593,8 @@ void func_800226C0(Unkstruct_800B5BD8 *arg0, u8 *col, DVec_80021D38 *pts, u8 *ot
             } while (i < 12);
         }
 
-        *(u16 *)(p - 0x14) = LOHU(((DVECTOR *)pts + 1)->vx);
-        *(u16 *)(p - 0x12) = LOHU(((DVECTOR *)pts + 1)->vy);
+        *(u16 *)(p - 0x14) = LOHU((pts + 1)->vx);
+        *(u16 *)(p - 0x12) = LOHU((pts + 1)->vy);
         *(u16 *)(p - 0x04) = ((DVECTOR *)work)->vx;
         *(u16 *)(p - 0x02) = ((DVECTOR *)work)->vy;
 
@@ -12635,8 +12635,8 @@ void func_800226C0(Unkstruct_800B5BD8 *arg0, u8 *col, DVec_80021D38 *pts, u8 *ot
                 e = (u8 *)work + kk;
                 *(u16 *)(d - 0x12) = ((DVECTOR *)e)->vx;
                 *(u16 *)(d - 0x10) = ((DVECTOR *)e)->vy;
-                *(u16 *)(d - 0x0A) = LOHU(((DVECTOR *)pts)->vx);
-                *(u16 *)(d - 0x08) = LOHU(((DVECTOR *)pts)->vy);
+                *(u16 *)(d - 0x0A) = LOHU(pts->vx);
+                *(u16 *)(d - 0x08) = LOHU(pts->vy);
                 e = (u8 *)work + mm;
                 *(u16 *)(d - 0x02) = ((DVECTOR *)e)->vx;
                 *(u16 *)(d) = ((DVECTOR *)e)->vy;
@@ -12700,8 +12700,8 @@ void func_800226C0(Unkstruct_800B5BD8 *arg0, u8 *col, DVec_80021D38 *pts, u8 *ot
             *(u16 *)(d - 0x18) = LOHU(((DVECTOR *)ss)->vy);
             *(u16 *)(d - 0x12) = LOHU(((DVECTOR *)ss + 1)->vx);
             *(u16 *)(d - 0x10) = LOHU(((DVECTOR *)ss + 1)->vy);
-            *(u16 *)(d - 0x0A) = LOHU(((DVECTOR *)pts)->vx);
-            *(u16 *)(d - 0x08) = LOHU(((DVECTOR *)pts)->vy);
+            *(u16 *)(d - 0x0A) = LOHU(pts->vx);
+            *(u16 *)(d - 0x08) = LOHU(pts->vy);
             *(u16 *)(d - 0x02) = LOHU(((DVECTOR *)ss + 2)->vx);
             *(u16 *)(d) = LOHU(((DVECTOR *)ss + 2)->vy);
             if (useIdx) {
@@ -12729,8 +12729,8 @@ void func_800226C0(Unkstruct_800B5BD8 *arg0, u8 *col, DVec_80021D38 *pts, u8 *ot
             p += 0x24;
         } while (i < 13);
 
-        *(u16 *)(p - 0x04) = LOHU(((DVECTOR *)pts + 1)->vx);
-        *(u16 *)(p - 0x02) = LOHU(((DVECTOR *)pts + 1)->vy);
+        *(u16 *)(p - 0x04) = LOHU((pts + 1)->vx);
+        *(u16 *)(p - 0x02) = LOHU((pts + 1)->vy);
     }
 
     if (flags & 0x40000000) {
@@ -13024,7 +13024,7 @@ void func_80023570(Unkstruct_800B5BD8 *arg0)
         u32 x, y;
         u16 t16;
 
-        rec0 = *(u8 **)((u8 *)arg0 + 0x20);
+        rec0 = (u8 *)arg0->head.unk20.rec;
         sc = (u32)(u16)guess_g_DoubleBufferIndex;
         p = D_800A5E60;
         flags = arg0->head.unk4.u;
@@ -13159,7 +13159,7 @@ void func_8002374C(Unkstruct_800B5BD8 *arg0)
     if (arg0->head.unk4.s < 0) {
         return;
     }
-    src = *(u32 **)((u8 *)arg0 + 0x20);
+    src = (u32 *)arg0->head.unk20.rec;
     {
         s32 x0 = arg0->head.unk8.w.unk8.u;
         s32 x1 = arg0->head.unk2E.u;
@@ -13427,7 +13427,7 @@ void func_80023BF0(Unkstruct_800B5BD8 *arg0)
     register u32 base __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-hardreg-reserve
 
     mat = ((u8 *)guess_g_RenderWork);
-    prims = *(u16 **)((u8 *)arg0 + 0x20);
+    prims = (u16 *)arg0->head.unk20.rec;
     b9 = guess_g_DoubleBufferIndex;
     flags = arg0->head.unk4.u;
     otab = (PTag_80023BF0 *)(b9 * 0x4000 + D_800A6610);

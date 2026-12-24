@@ -33,7 +33,7 @@ void func_80164530(Ent_80164930_80164930 *arg0) {
         }
     }
     if (sVar4 != 0x1000) {
-        *(s16 *)(arg0->unk20.val + 0x12) =
+        arg0->unk20.h->unk10.w.unk12.s =
             (s16)func_80012DBC((s32)iVar9->unk10.w.unk12.s, (s32)(s16)unaff_s6, 10, 1);
         if (base->unkA3D8 == 0x30A0) {
             u32 uVar7 = unaff_s5->unk58.u & 0xFFFFFFF;
@@ -49,7 +49,7 @@ void func_80164530(Ent_80164930_80164930 *arg0) {
                              ((s32)*(s16 *)(uVar7 + 0x8) + (s32)*(s16 *)(uVar7 + 0xA)) / 2) -
                             (s32)arg0->unk8.i.hi.s,
                             (s32)(s16)dist) & 0xFFF;
-                *(u16 *)(arg0->unk20.val + 0x10) = (u16)s0;
+                arg0->unk20.h->unk10.w.unk10.u = (u16)s0;
             }
         }
     }

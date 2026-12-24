@@ -3863,7 +3863,7 @@ void func_801523F4(Unkstruct_80126B58 *arg0)
     guess_SetTexAnim(arg0, 0x16);
     ((void (*)(void *))func_80149020)(arg0);
     s0a = (s32)buf;
-    ((void (*)(s32, void *, s32))func_8001382C)((CAST_SIGN(u16, (u8 *)arg0, 0xF4) - ((Unkstruct_8001C9D0 *)arg0->unk20.val)->head.unk10.w.unk12.u) & 0xFFF,
+    ((void (*)(s32, void *, s32))func_8001382C)((CAST_SIGN(u16, (u8 *)arg0, 0xF4) - arg0->unk20.m->head.unk10.w.unk12.u) & 0xFFF,
                   s2a, s0a);
     ((void (*)(void *, s32))guess_SetMoveVector)(arg0, s0a);
     ((void (*)(void *, s32))guess_SetVertSpeed)(arg0, *(s32 *)((u8 *)s2a + 0xC));

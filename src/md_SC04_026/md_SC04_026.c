@@ -424,8 +424,8 @@ void func_801E8654(Unkstruct_801202A0 *param_1) {
         s32 v0 = func_8012BA10((s32)param_1, 0x10);
         s32 cur;
         s32 target;
-        ((Unkstruct_8001C9D0 *)param_1->unk20.val)->head.unk10.w.unk12.u =
-            (((Unkstruct_8001C9D0 *)param_1->unk20.val)->head.unk10.w.unk12.u + v0) & 0xFFF;
+        param_1->unk20.m->head.unk10.w.unk12.u =
+            (param_1->unk20.m->head.unk10.w.unk12.u + v0) & 0xFFF;
         cur = param_1->unk90;
         target = D_801E8D28[param_1->unk70.s];
         if (cur != target) {
@@ -437,8 +437,8 @@ void func_801E8654(Unkstruct_801202A0 *param_1) {
         s32 v0 = func_8012BA10((s32)param_1, 0x10);
         s32 cur;
         s32 target;
-        ((Unkstruct_8001C9D0 *)param_1->unk20.val)->head.unk10.w.unk12.u =
-            (((Unkstruct_8001C9D0 *)param_1->unk20.val)->head.unk10.w.unk12.u + v0) & 0xFFF;
+        param_1->unk20.m->head.unk10.w.unk12.u =
+            (param_1->unk20.m->head.unk10.w.unk12.u + v0) & 0xFFF;
         cur = param_1->unk90;
         target = D_801E8D1C[param_1->unk70.s];
         if (cur != target) {
@@ -447,11 +447,11 @@ void func_801E8654(Unkstruct_801202A0 *param_1) {
         break;
     }
     case 2: {
-        s32 v0 = guess_GetAngleStepToward(*(s16 *)(param_1->unk20.p + 0x12), 0x600, 8);
+        s32 v0 = guess_GetAngleStepToward(param_1->unk20.m->head.unk10.w.unk12.s, 0x600, 8);
         s32 cur;
         s32 target;
-        ((Unkstruct_8001C9D0 *)param_1->unk20.val)->head.unk10.w.unk12.u =
-            (((Unkstruct_8001C9D0 *)param_1->unk20.val)->head.unk10.w.unk12.u + v0) & 0xFFF;
+        param_1->unk20.m->head.unk10.w.unk12.u =
+            (param_1->unk20.m->head.unk10.w.unk12.u + v0) & 0xFFF;
         cur = param_1->unk90;
         target = D_801E8D1C[param_1->unk70.s];
         if (cur != target) {

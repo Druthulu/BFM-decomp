@@ -38,9 +38,9 @@ void func_8018655C(Unkstruct_801202A0 *a0) {
     w = sp20[0];
     a0->unkFC.s += guess_GetAngleStepToward(a0->unkFC.s, (s16)sp20[0], 0xA);
     a0->unkFE.s += guess_GetAngleStepToward(a0->unkFE.s, w >> 16, 0xA);
-    *(s16 *)(a0->unk20.val + 0x10) = a0->unkFC.u;
-    *(s16 *)(a0->unk20.val + 0x12) = a0->unkFE.u;
-    *(s16 *)(a0->unk20.val + 0x14) = 0;
+    a0->unk20.h->unk10.w.unk10.s = a0->unkFC.u;
+    a0->unk20.h->unk10.w.unk12.s = a0->unkFE.u;
+    a0->unk20.h->unk10.w.unk14.s = 0;
     func_8012B370(a0);
     guess_SetLocalVelocity(a0, (s32)D_801905C4);
     if (func_8012CBCC(a0) != 0) {
@@ -71,8 +71,8 @@ void func_8018655C(Unkstruct_801202A0 *a0) {
         if ((a0->unk1C.s & 3) == 0) {
             guess_SpawnActor(0x265, 2, a0);
         }
-        *(s16 *)(a0->unk20.val + 0x10) = 0;
-        *(s16 *)(a0->unk20.val + 0x12) = 0;
-        *(s16 *)(a0->unk20.val + 0x14) = a0->unkFE.u + 0x200;
+        a0->unk20.h->unk10.w.unk10.s = 0;
+        a0->unk20.h->unk10.w.unk12.s = 0;
+        a0->unk20.h->unk10.w.unk14.s = a0->unkFE.u + 0x200;
     }
 }

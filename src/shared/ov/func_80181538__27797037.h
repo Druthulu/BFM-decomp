@@ -2732,7 +2732,7 @@ void func_80181538(Unkstruct_801202A0 *param_1) {
     s32 mask;
 
     mask = 0x80000000;
-    p = *(s32 **)((u8 *)param_1 + 0x20);
+    p = (s32 *)param_1->unk20.p;
     p[1] ^= mask;
     if (((s32 (*)(void *))guess_TickWaitTimer)(param_1) == 0) {
         return;

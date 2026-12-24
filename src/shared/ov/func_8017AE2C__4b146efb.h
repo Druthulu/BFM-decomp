@@ -11,13 +11,13 @@ void func_8017AE2C(Unkstruct_801202A0 *param_1) {
     case 1:
         g[1] = (u16)g[1] - 1;
         if (g[1] <= 0) {
-            *(u16 *)(pv->unk20.val + 0x12) = (u16)g[2];
+            pv->unk20.h->unk10.w.unk12.u = (u16)g[2];
             goto reset_both;
         }
         {
-            s32 r = guess_GetAngleStepToward(*(s16 *)(pv->unk20.val + 0x12), g[2], 6);
-            *(u16 *)(pv->unk20.val + 0x12) =
-                *(u16 *)(pv->unk20.val + 0x12) + r;
+            s32 r = guess_GetAngleStepToward(pv->unk20.h->unk10.w.unk12.s, g[2], 6);
+            pv->unk20.h->unk10.w.unk12.u =
+                pv->unk20.h->unk10.w.unk12.u + r;
         }
         return;
     case 2:
@@ -30,11 +30,11 @@ void func_8017AE2C(Unkstruct_801202A0 *param_1) {
         if (g[1] != 0) {
             if (g[5] != 0) {
                 void *p = (void *)((u8 *)pv + 4);
-                if ((s16)func_80012A60(*(s16 *)(pv->unk20.val + 0x12),
+                if ((s16)func_80012A60(pv->unk20.h->unk10.w.unk12.s,
                                        (s16)guess_YawToPoint(p, &g[6])) < 0x100) {
                     g[1] = 0;
                 }
-                *(s16 *)(pv->unk20.val + 0x12) =
+                pv->unk20.h->unk10.w.unk12.s =
                     guess_YawToPoint(p, &D_8018FA8C);
                 guess_SetForwardVelocity(pv, 0xFFFA0000);
                 guess_ApplyAccelAndVelocity(pv);
@@ -49,9 +49,9 @@ void func_8017AE2C(Unkstruct_801202A0 *param_1) {
             }
             {
                 s32 t = guess_YawToPoint((void *)((u8 *)pv + 4), &g[6]);
-                s32 r = guess_GetAngleStepToward(*(s16 *)(pv->unk20.val + 0x12), t, g[3]);
-                *(u16 *)(pv->unk20.val + 0x12) =
-                    *(u16 *)(pv->unk20.val + 0x12) + r;
+                s32 r = guess_GetAngleStepToward(pv->unk20.h->unk10.w.unk12.s, t, g[3]);
+                pv->unk20.h->unk10.w.unk12.u =
+                    pv->unk20.h->unk10.w.unk12.u + r;
             }
             g[1] = (u16)g[1] - 1;
             if (g[1] > 0) {
@@ -60,7 +60,7 @@ void func_8017AE2C(Unkstruct_801202A0 *param_1) {
             g[1] = 0;
             return;
         }
-        *(s16 *)(pv->unk20.val + 0x12) =
+        pv->unk20.h->unk10.w.unk12.s =
             guess_YawToPoint((void *)((u8 *)pv + 4), &D_8018FA8C);
         guess_SetForwardVelocity(pv, 0xFFFA0000);
         guess_ApplyAccelAndVelocity(pv);

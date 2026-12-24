@@ -12,7 +12,7 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
     cst = 0x1800;
     arg0->unkAA = 0;
     arg0->unk5C.h.unk5C.u = 0;
-    *(s16 *)((arg0->unk20.p) + 0x18) = cst;
+    arg0->unk20.h->unk18.w.unk18.s = cst;
     base = arg0->unk20.h;
     base->unk18.w.unk1C.s = cst;
     b2 = arg0->unk20.h;

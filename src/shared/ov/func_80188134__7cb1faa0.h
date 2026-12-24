@@ -18,9 +18,9 @@ void func_80188134(Unkstruct_801202A0 *a0) {
         *(s16 *)(*(s32 *)((u8 *)s0 + 0x64) + 0xE) < s0->unkC.i.hi.s + *(s32 *)((u8 *)s0 + 0xE8)) {
         if (s0->unk4.i.hi.s < 0) {
             v0 = -(s32)aD800B99DC_b;
-            v1 = (RenderHead *)s0->unk20.val;
+            v1 = s0->unk20.h;
         } else {
-            v1 = (RenderHead *)s0->unk20.val;
+            v1 = s0->unk20.h;
             v0 = aD800B99DC_b;
         }
         do { v1->unk10.w.unk12.s = v0; } while (0);

@@ -111,7 +111,7 @@ void func_800CB0B0(Ent_80164930_80164930 *arg0) {
     s32 flag;
     Unkstruct_8001C9D0 *src;
 
-    s2 = (Unkstruct_80126B58 *)arg0->unk4C.val;
+    s2 = arg0->unk4C.p;
     s0 = ((s32 (*)(void))func_8014659C)();
     arg0->unk20.p = s0;
     if (s0 != 0) {

@@ -7,12 +7,12 @@ extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 void func_80187DB8(Unkstruct_801202A0 *param_1) {
     u16 sp10[3];
-    *(u16 *)(param_1->unk20.val + 0x12) =
-        *(u16 *)(param_1->unk20.val + 0x12) + 0x100;
-    *(u16 *)(param_1->unk20.val + 0x10) =
-        *(u16 *)(param_1->unk20.val + 0x10) + 0x40;
-    *(u16 *)(param_1->unk20.val + 0x14) =
-        *(u16 *)(param_1->unk20.val + 0x14) + 0x58;
+    param_1->unk20.h->unk10.w.unk12.u =
+        param_1->unk20.h->unk10.w.unk12.u + 0x100;
+    param_1->unk20.h->unk10.w.unk10.u =
+        param_1->unk20.h->unk10.w.unk10.u + 0x40;
+    param_1->unk20.h->unk10.w.unk14.u =
+        param_1->unk20.h->unk10.w.unk14.u + 0x58;
     if (((s32 (*)(void *, s32))func_80187F30)(param_1, 1) != 0) {
         s32 t0, t1, t2, t3;
         sp10[0] = param_1->unk4.i.hi.u;

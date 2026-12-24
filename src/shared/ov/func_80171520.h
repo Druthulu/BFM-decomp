@@ -26,7 +26,7 @@ void func_80171520(Unkstruct_80126B58 *a0) {
     v1[0x2C] = 0;
     p = a0->unk20.val;
     *(u16 *)(p + 0x2C) = *(u16 *)(p + 0x2C) | 0x20;
-    *(s32 *)(a0->unk20.val + 0x80) = (s32)v1;
+    a0->unk20.m->unk80.val = (s32)v1;
     func_80171990((u8 *)a0);
     func_8017162C((void *)a0);
 }

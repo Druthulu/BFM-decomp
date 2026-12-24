@@ -27,11 +27,11 @@ void func_80162968(Unkstruct_80162870 *param_1)
     func_80013F3C(iVar3);
     func_800126C4(iVar3, (int)iVar5->head.unk10.w.unk10.s);
     func_800123F0(iVar3, (int)iVar5->head.unk10.w.unk14.s);
-    func_80012558(iVar3, (int)*(short *)(iVar4->unk20.val + 0x12));
+    func_80012558(iVar3, (int)iVar4->unk20.h->unk10.w.unk12.s);
     func_800126C4(iVar3, 0x400);
-    iVar6 = ((0x300 - (int)(short)(*(int *)((u8 *)p + 0x24) - (unsigned int)*(unsigned short *)((u8 *)iVar4 + 0xa))) * 0x2000) / 0x300;
+    iVar6 = ((0x300 - (int)(short)(*(int *)((u8 *)p + 0x24) - (unsigned int)iVar4->unk8.i.hi.u)) * 0x2000) / 0x300;
     sVar2 = (short)iVar6;
-    if ((*(unsigned int *)((u8 *)iVar4 + 0x44) & 0x400) != 0) {
+    if ((iVar4->unk44.u & 0x400) != 0) {
         sVar2 = (short)iVar6 / 3;
     }
     iVar5->head.unk18.w.unk1C.s = sVar2;

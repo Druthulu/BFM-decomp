@@ -41,7 +41,7 @@ void func_8015D738(Unkstruct_80126B58 *arg0) {
         func_800CAF14(arg0);
         return;
     }
-    if (((s32 (*)(void *))guess_IsDirectionHeld)(arg0) != 0 && *(u16 *)(*(s32 *)((char *)arg0 + 0x178)) != 0x82) {
+    if (((s32 (*)(void *))guess_IsDirectionHeld)(arg0) != 0 && arg0->unk178->unk0 != 0x82) {
         ((void (*)(void *, s32))guess_SetAnim)(arg0, 0x1B);
         ((void (*)(void *, void *))guess_SetMoveVector)(arg0, &D_801818D8);
     } else {
@@ -51,11 +51,11 @@ void func_8015D738(Unkstruct_80126B58 *arg0) {
     ((void (*)(void *))guess_SetVelocityFromMoveVector)(arg0);
     ((void (*)(void *))guess_ApplyVelocity)(arg0);
     s1 = arg0->unk178;
-    s1->unk4.i.hi.s = (s16)((s8)D_80181B58[arg0->unk234.val] + *(u16 *)(*(s32 *)((u8 *)s1 + 0x78) + 0xc));
-    s1->unk8.i.hi.s = (s16)((s8)D_80181B58[arg0->unk234.val + 1] + *(u16 *)(*(s32 *)((u8 *)s1 + 0x78) + 0xe));
-    s1->unkC.i.hi.s = (s16)((s8)D_80181B58[arg0->unk234.val + 2] + *(u16 *)(*(s32 *)((u8 *)s1 + 0x78) + 0x10));
+    s1->unk4.i.hi.s = (s16)((s8)D_80181B58[arg0->unk234.val] + *(u16 *)((s32)s1->unk78 + 0xc));
+    s1->unk8.i.hi.s = (s16)((s8)D_80181B58[arg0->unk234.val + 1] + *(u16 *)((s32)s1->unk78 + 0xe));
+    s1->unkC.i.hi.s = (s16)((s8)D_80181B58[arg0->unk234.val + 2] + *(u16 *)((s32)s1->unk78 + 0x10));
     ((void (*)(void *, void *))guess_TransformPosByObjMatrix)(arg0, (void *)((u8 *)s1 + 4));
-    *(s16 *)(s1->unk20.val + 0x12) = (*(u16 *)(arg0->unk20.val + 0x12) + 0x800) & 0xFFF;
+    s1->unk20.h->unk10.w.unk12.s = (arg0->unk20.h->unk10.w.unk12.u + 0x800) & 0xFFF;
     if (((s32 (*)(void *))func_8014D738)(arg0) != 0) {
         D_80181914[arg0->unk0](arg0);
         ((void (*)(void *, s32))guess_SetState)(arg0, 9);

@@ -8,6 +8,6 @@ s32 guess_GetCameraRelativeYaw(Unkstruct_80126B58 *a0) {
     s32 v0;
     s32 v1;
     v0 = guess_GetCameraYaw(a0);
-    v1 = *(u16*)(a0->unk20.val + 0x12);
+    v1 = a0->unk20.h->unk10.w.unk12.u;
     return (v1 - v0) & 0xFFF;
 }

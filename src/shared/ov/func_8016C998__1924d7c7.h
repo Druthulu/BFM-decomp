@@ -9,7 +9,7 @@ void func_8016C998(Unkstruct_8011D030 *param_1)
     short i;
     extern Blk_8016CF04_8016CF04 D_8018EE98[];
 
-    psVar7 = *(u16 **)((u8 *)param_1 + 0x34);
+    psVar7 = (u16 *)param_1->unk34.e;
     if (*psVar7 != 1) {
         param_1->unk2.s = 6;
     }

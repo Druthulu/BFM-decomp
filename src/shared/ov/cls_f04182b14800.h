@@ -4,9 +4,9 @@ void SHARED_FN(Unkstruct_801202A0 *arg0) {
     if (arg0->unk1C.s != 0) {
         arg0->unk1C.s -= 1;
     }
-    ((Unkstruct_8001C9D0 *)arg0->unk20.val)->head.unk18.w.unk18.u -= 0x100;
-    ((Unkstruct_8001C9D0 *)arg0->unk20.val)->head.unk18.w.unk1A.u -= 0x100;
-    if (*(s16 *)(arg0->unk20.p + 0x1A) < 0x81) {
+    arg0->unk20.m->head.unk18.w.unk18.u -= 0x100;
+    arg0->unk20.m->head.unk18.w.unk1A.u -= 0x100;
+    if (arg0->unk20.m->head.unk18.w.unk1A.s < 0x81) {
         if (arg0->unk70.s == 1) {
             /* LOAD-BEARING: hoisting the argument load into its own local
              * emits `lw $a0,0xCC($s0)` ABOVE the guard branch and leaves the

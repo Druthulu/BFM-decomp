@@ -124,7 +124,7 @@ void func_800CAFE0(Unkstruct_8011D030 *param_1) {
     node->head.unk24.b.unk27.u = (sext >> 17) + 0x19;
     node->head.unk4.u |= 0xC0000000;
     save = param_1->unk30.i.lo;
-    *(s32 *)((u8 *)param_1 + 0x20) = (s32)node;
+    param_1->unk20.s = node;
     param_1->unk2.u = 2;
     param_1->unk30.val.u = save;
     node2 = ((s32 (*)(void))guess_AllocSpriteObject)();

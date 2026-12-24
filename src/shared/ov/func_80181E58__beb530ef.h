@@ -33,7 +33,7 @@ void func_80181E58(void *a0)
     self->unk72 |= 0x1000;
     if (self->unk70.s == 0) {
         guess_InitModelObject(self->unk20.val, (s32)&D_801C6410);
-        *(u16 *)(self->unk20.val + 0x12) = 0x400;
+        self->unk20.h->unk10.w.unk12.u = 0x400;
         obj = (void *)guess_AllocSpriteObjectHigh();
         self->unkCC.val = (s32)obj;
         if (obj == 0) {
@@ -47,7 +47,7 @@ void func_80181E58(void *a0)
             void *p2 = &D_8018DE20;
             obj->head.unk18.w.unk18.u = 0x2200;
             obj->head.unk18.w.unk1A.u = 0x1600;
-            obj->head.unk10.w.unk12.u = *(u16 *)(self->unk20.val + 0x12);
+            obj->head.unk10.w.unk12.u = self->unk20.h->unk10.w.unk12.u;
             obj->head.unk4.u |= 0x51000000;
             obj->head.unk24.b.unk27.u = 0xED;
             guess_StartPairSequence((s32)obj, (s32)p1, (s32)p2);
@@ -69,9 +69,9 @@ void func_80181E58(void *a0)
         return;
     }
     guess_InitModelObjectKind3(self->unk20.val, 0);
-    *(u16 *)(self->unk20.val + 0x18) = 0x2C00;
-    *(u16 *)(self->unk20.val + 0x1A) = 0x3800;
-    *(u32 *)(self->unk20.val + 4) |= 0x71000000;
+    self->unk20.h->unk18.w.unk18.u = 0x2C00;
+    self->unk20.h->unk18.w.unk1A.u = 0x3800;
+    self->unk20.h->unk4.u |= 0x71000000;
     self->unk10.val = 0xFFFD0000;
     self->unk14.val = 0xFFFE0000;
     self->unkFC.u = 0;

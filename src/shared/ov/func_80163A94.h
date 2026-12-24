@@ -31,9 +31,9 @@ void func_80163A94(Ent_80164930_80164930 *param_1) {
         iVar2 = iVar7->unk20.m;
         *(Blk16 *)((u8 *)iVar3 + 0x34) = *(Blk16 *)((u8 *)iVar2 + 0x34);
         *(Blk16 *)((u8 *)iVar3 + 0x44) = *(Blk16 *)((u8 *)iVar2 + 0x44);
-        iVar1->head.unk10.w.unk10.s = *(s16 *)(iVar7->unk20.val + 0x10);
-        iVar1->head.unk10.w.unk12.s = *(s16 *)(iVar7->unk20.val + 0x12);
-        iVar1->head.unk10.w.unk14.s = *(s16 *)(iVar7->unk20.val + 0x14);
+        iVar1->head.unk10.w.unk10.s = iVar7->unk20.h->unk10.w.unk10.s;
+        iVar1->head.unk10.w.unk12.s = iVar7->unk20.h->unk10.w.unk12.s;
+        iVar1->head.unk10.w.unk14.s = iVar7->unk20.h->unk10.w.unk14.s;
         param_1->unk60.s = *(s16 *)((u8 *)iVar7 + 0x100);
         param_1->unk62.s = *(s16 *)((u8 *)iVar7 + 0x102);
         param_1->unk64.s = *(s16 *)((u8 *)iVar7 + 0x104);

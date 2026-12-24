@@ -4,13 +4,13 @@ void SHARED_FN(Unkstruct_8011DB30 *param_1)
 
     extern u8 D_800D387C[];
     extern u8 D_800D3888[];
-    ((Unkstruct_800B5BD8 *)param_1->unk20.val)->head.unk20.u = (u32)&D_800D387C;
+    param_1->unk20.spr->head.unk20.u = (u32)&D_800D387C;
 
-    ((Unkstruct_800B5BD8 *)param_1->unk20.val)->head.unk4.u |= 0x50000000;
+    param_1->unk20.spr->head.unk4.u |= 0x50000000;
 
-    ((Unkstruct_800B5BD8 *)param_1->unk20.val)->head.unk24.b.unk27.u = 0x9c;
+    param_1->unk20.spr->head.unk24.b.unk27.u = 0x9c;
 
-    guess_StartPairSequence(CAST_SIGN(u32, (u8 *)param_1, 0x20), (u8 *)param_1 + 0x24, (s32)&D_800D3888);
+    guess_StartPairSequence((u32)param_1->unk20.val, (u8 *)param_1 + 0x24, (s32)&D_800D3888);
 
     param_1->unk2.u = param_1->unk2.u + 1;
 }
