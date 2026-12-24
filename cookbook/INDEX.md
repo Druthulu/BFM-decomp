@@ -1179,3 +1179,4 @@ C0726 | RETOF walls: split a local that holds two values; group walled keys by c
 C0727 | Re-nesting shared header members at fleet scale: gate traps after the rename probe (C0642, C0683) | struct,union,member,header,respell,census,cite,t22 | 2026-12-22 | 3.45/T22 | P3.45 T22.c60
 C0728 | Threaded engine probes must not share per-process state (temp file by pid, text overlay) | restruct,parallel,probe,engine,race,overlay,t22 | 2026-12-23 | 3.45/T22 | P3.45 T22.c61
 C0729 | Fleet prototype retypes by script: non-extern declarations, private judge with controls, cheap gates first | declarations,prototype,return-type,ratchet,gate,judge,t22 | 2026-12-23 | 3.45/T22 | P3.45 T22.c65
+C0730 | Landing a stopped rung-T --write: changed files must equal the label's ledger files | restruct,rung-T,ledger,stop,resume,gate,t22 | 2026-12-23 | 3.45/T22 | P3.45 T22.c66
