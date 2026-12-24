@@ -11,8 +11,8 @@
       "user": null
     },
     ".claude/agents/pa-claude.md": {
-      "base": "3.37.33",
-      "sha": "9af7e1703b18a9b6840ef717342e3acd8bc6efedb054ef7a5151a60e5c2e3d5d",
+      "base": "3.38.34",
+      "sha": "745e1404cc2ae20d5110017a4cd03911807dff9257b210b3976b1108453242dd",
       "user": null
     },
     ".claude/agents/pa-coder.md": {
@@ -347,7 +347,7 @@
     },
     "tools/status.py": {
       "base": null,
-      "sha": "a77e8e84fdeb9af37cb6b22add145f359bbcc66341f2db2c3ed306659636e49c",
+      "sha": "03b6052ff517ea0a20b16f46c2dbe8d684822a4e5444e69754728e8f20537d45",
       "user": null
     },
     "tools/task_log.py": {
@@ -357,9 +357,9 @@
     }
   },
   "format": 1,
-  "git": "78c1a389",
-  "installed": "2026-12-24T20:50:10Z",
+  "git": "29a91c87",
+  "installed": "2026-12-24T23:35:43Z",
   "package": null,
-  "phase": "3.37.5",
-  "upstream_version": "3.37.5"
+  "phase": "3.38.0",
+  "upstream_version": "3.38.0"
 }
