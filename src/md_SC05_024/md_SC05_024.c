@@ -367,25 +367,25 @@ extern s16 D_801B9B0C;
 extern s32 D_801F443C[];
 extern s32 D_801EE574[];
 
-void func_801EE3E4(s32 param_1)
+void func_801EE3E4(Unkstruct_801202A0 *param_1)
 {
     s32 v0;
     struct S8012C658 *v1;
 
     v0 = ((s32 (*)(void))guess_AllocModelObject)();
-    ((Unkstruct_801202A0 *)param_1)->unk20.p = v0;
+    param_1->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn((void *)param_1);
     } else {
         guess_InitModelObject(v0, (s32)D_801F443C);
-        CAST_ALIAS(s16, param_1, 0x6) = D_801EE544;
-        v1 = ((Unkstruct_801202A0 *)param_1)->unk68;
-        CAST_ALIAS(s16, param_1, 0xA) = D_801EE546;
-        ((Unkstruct_801202A0 *)param_1)->unkC.i.hi.u = D_801EE548;
+        CAST_ALIAS(s16, (u8 *)param_1, 0x6) = D_801EE544;
+        v1 = param_1->unk68;
+        CAST_ALIAS(s16, (u8 *)param_1, 0xA) = D_801EE546;
+        param_1->unkC.i.hi.u = D_801EE548;
         v1->unkC.s = 0x7FFF;
-        ((Unkstruct_801202A0 *)param_1)->unk2.s = 1;
+        param_1->unk2.s = 1;
         guess_StartActorSequence(param_1, &D_801B9B0C);
-        ((Unkstruct_801202A0 *)param_1)->unk34.u = 0;
+        param_1->unk34.u = 0;
         func_80178B18(param_1, (s32)D_801EE574);
     }
 }

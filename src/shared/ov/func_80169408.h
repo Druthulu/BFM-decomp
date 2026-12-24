@@ -8,14 +8,14 @@ extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_800D23D0(void *a0);
 extern void func_80169584(Unkstruct_8011D030 *param_1);
 void func_80169408(s32 a0) {
-    s32 s2 = a0;
+    Unkstruct_8011D030 *s2 = a0;
     s32 s1;
     s16 v10[4];   /* sp+0x10 SVECTOR */
     s16 out[4];   /* sp+0x18 SVECTOR */
     s16 m[32];    /* sp+0x20 MATRIX_L48 (+ trailing reserve to 0x60 — matches target frame) */
-    if (*(s32 *)(s2 + 0x2C) == 0) {
+    if (s2->unk2C.val.s == 0) {
         s32 r = rand();
-        s1 = s2 + 0x38;
+        s1 = (u8 *)s2 + 0x38;
         v10[0] = (r & 0x7F) << 5;
         v10[1] = ((u32)(r & 0x7F00)) >> 3;
         v10[2] = 0;
@@ -25,16 +25,16 @@ void func_80169408(s32 a0) {
         v10[1] = 0;
         v10[2] = 2;
         ((void (*)(void *, void *, void *))ApplyMatrixSV)(m, v10, v10);
-        *(u16 *)(s2 + 0x12) = v10[0];
-        *(u16 *)(s2 + 0x16) = v10[1];
-        *(u16 *)(s2 + 0x1A) = v10[2];
-        v10[0] = *(u16 *)(s2 + 0x6);
-        v10[1] = *(u16 *)(s2 + 0xA);
-        v10[2] = *(u16 *)(s2 + 0xE);
+        s2->unk10.i.hi.u = v10[0];
+        s2->unk14.i.hi.u = v10[1];
+        s2->unk18.i.hi.u = v10[2];
+        v10[0] = s2->unk4.i.hi.u;
+        v10[1] = s2->unk8.i.hi.u;
+        v10[2] = s2->unkC.i.hi.u;
         func_800D20C0(v10, out, 1);
         func_800D23D0(out);
         RotMatrixYXZ(out, (void *)s1);
     }
     do { func_80169584(s2); } while (0);
-    *(u16 *)(s2 + 0x2) = *(u16 *)(s2 + 0x2) + 1;
+    s2->unk2.u = s2->unk2.u + 1;
 }

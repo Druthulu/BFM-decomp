@@ -338,7 +338,7 @@ extern unsigned short *func_80146750(void *a0);
 extern s32 func_801498E0(s32 *a0);
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 extern void func_80147364(u16 param_1, u16 param_2);
-extern void func_800CCF28(s32 a0);
+extern void func_800CCF28(Unkstruct_80126B58 *a0);
 extern u8 D_80126B5C;
 extern s32 func_80149954(s32 s0);
 extern s32 guess_IsSquareOrTrianglePressed(s32 *a0);
@@ -1198,7 +1198,7 @@ extern void func_8015BFB0(s32 *a0, s32 a1);
 extern void (*D_80181A94[])(void);
 extern void func_8015C0C4(s32);
 extern void func_8015C08C(s32 a0);
-extern s32 func_8015C128(s32 param_1);
+extern s32 func_8015C128(Unkstruct_80126B58 *param_1);
 
 
 
@@ -2116,7 +2116,7 @@ extern s32 func_8014D738(void);
 extern void func_8015C714(Unkstruct_80126B58 *a0);
 extern s32  func_80161208(void *a0);
 extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
-extern void func_8015F00C(s32 *a0);
+extern void func_8015F00C(Unkstruct_80126B58 *a0);
 
 #include "../shared/ov/func_80160534__c72b33ac.h"
 

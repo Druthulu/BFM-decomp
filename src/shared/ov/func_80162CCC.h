@@ -6,8 +6,8 @@
 void guess_ClearObjectAndSubObject(a0)
     u8 *a0;
 {
-    u8 *s0 = a0;
-    u16 *p = *(u16 **)(s0 + 0x20);
+    Ent_80164930_80164930 *s0 = a0;
+    u16 *p = *(u16 **)((u8 *)s0 + 0x20);
     if (p != 0) {
         s32 a1;
         if (*p == 1) {

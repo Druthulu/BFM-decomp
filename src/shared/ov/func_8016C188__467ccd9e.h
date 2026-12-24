@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8016C188(s32 param)
 {
-    s32 s1;
+    Unkstruct_8011D030 *s1;
     s32 s2;
     u8 *s0;
     u16 buf[3];
@@ -27,17 +27,17 @@ void func_8016C188(s32 param)
 
     s1 = param2;
     s2 = ((s32 (*)(void))guess_AllocSpriteObject)();
-    *(s32 *)(s1 + 0x20) = s2;
+    *(s32 *)((u8 *)s1 + 0x20) = s2;
     if (s2 != 0) {
-        *(u16 *)(s1 + 0x12) = *(u16 *)(s1 + 0x6);
-        *(u16 *)(s1 + 0x16) = *(u16 *)(s1 + 0xA);
-        *(u16 *)(s1 + 0x1A) = *(u16 *)(s1 + 0xE);
-        t34 = *(s32 *)(s1 + 0x34);
-        buf[0] = *(u16 *)(s1 + 0x12);
-        buf[1] = *(u16 *)(s1 + 0x16);
-        buf[2] = *(u16 *)(s1 + 0x1A);
+        s1->unk10.i.hi.u = s1->unk4.i.hi.u;
+        s1->unk14.i.hi.u = s1->unk8.i.hi.u;
+        s1->unk18.i.hi.u = s1->unkC.i.hi.u;
+        t34 = s1->unk34.val;
+        buf[0] = s1->unk10.i.hi.u;
+        buf[1] = s1->unk14.i.hi.u;
+        buf[2] = s1->unk18.i.hi.u;
         ((void (*)(s32, void *, void *))guess_ObjRotTransSV)(t34, buf, buf);
-        ((void (*)(void *, s32))func_80015954)(buf, s1 + 4);
+        ((void (*)(void *, s32))func_80015954)(buf, (u8 *)s1 + 4);
         s0 = D_8018ED7C;
         ((void (*)(s32, void *))guess_InitObjectKind6)(s2, s0);
         *(s16 *)(s2 + 0x1E) = 0xCCC;
@@ -45,7 +45,7 @@ void func_8016C188(s32 param)
         ((void (*)(void *, s32))guess_BuildCircle12Points)(s0, 0x80);
         *(s16 *)(s2 + 0x1A) = 0;
         *(s16 *)(s2 + 0x18) = 0;
-        *(s16 *)(s1 + 0x10) = 0;
+        s1->unk10.i.lo.s = 0;
         pBCC = &D_8018EDC4;
         pBD4 = &D_8018EDCC;
         *pBCC = 0x20;
@@ -54,9 +54,9 @@ void func_8016C188(s32 param)
         *pBD4 = 0xC0;
         D_8018EDCE = 0xC0;
         D_8018EDD0 = 0;
-        ((s32 (*)(s32, void *, void *, void *))guess_FadeOutColorPair)(s1, pBCC, pBD4, s0);
-        *(u16 *)(s1 + 2) = *(u16 *)(s1 + 2) + 1;
+        ((s32 (*)(void *, void *, void *, void *))guess_FadeOutColorPair)(s1, pBCC, pBD4, s0);
+        s1->unk2.u = s1->unk2.u + 1;
     } else {
-        ((void (*)(s32))guess_FreeSmallObject)(s1);
+        ((void (*)(void *))guess_FreeSmallObject)(s1);
     }
 }

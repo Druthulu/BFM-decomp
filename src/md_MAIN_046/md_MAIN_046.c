@@ -403,56 +403,56 @@ void func_800CD288(Unkstruct_80126B58 *arg0) {
 }
 
 
-extern void func_800CDA14(s32 a0);
+extern void func_800CDA14(Unkstruct_80126B58 *a0);
 
 /* $v0 at exit: addu $v0, $zero, $zero at md_MAIN_046:0x800CD59C or addiu $v0, $zero, 0x1 at md_MAIN_046:0x800CD5B0; asm body, no C return */
 s32 func_800CD494(void *a0) {
     s32 rv;
-    s32 s0;
+    Unkstruct_80126B58 *s0;
     RenderHead *s1;
     u16 v0;
     u16 v1;
 
     s0 = (s32)a0;
-    s1 = ((Unkstruct_80126B58 *)s0)->unk20.h;
-    CAST_SIGN(s32, s0, 0x44) |= 2;
+    s1 = s0->unk20.h;
+    CAST_SIGN(s32, (u8 *)s0, 0x44) |= 2;
     v0 = guess_GetPadPressed((s32 *)a0);
     if (v0 & 0x90) {
-        CAST_WIDTH(u16, s0, 0x240) = 0;
+        CAST_WIDTH(u16, (u8 *)s0, 0x240) = 0;
         guess_PlaySoundUnlessSkipped(0x8E4);
     }
     v0 = guess_GetPadHeld((s32 *)s0);
     if (v0 & 0x90) {
         func_800CDA14(s0);
-        v0 = ((Unkstruct_80126B58 *)s0)->unk246.u;
+        v0 = s0->unk246.u;
         v0 = v0 + 8;
-        ((Unkstruct_80126B58 *)s0)->unk246.u = v0;
+        s0->unk246.u = v0;
         if ((s16)v0 >= 0x201) {
-            ((Unkstruct_80126B58 *)s0)->unk246.u = 0x200;
+            s0->unk246.u = 0x200;
         }
-        v0 = CAST_WIDTH(u16, s0, 0x240);
-        v1 = ((Unkstruct_80126B58 *)s0)->unk246.u;
+        v0 = CAST_WIDTH(u16, (u8 *)s0, 0x240);
+        v1 = s0->unk246.u;
         v0 = v0 + v1;
-        CAST_WIDTH(u16, s0, 0x240) = v0;
+        CAST_WIDTH(u16, (u8 *)s0, 0x240) = v0;
         if ((s16)v0 >= 0x1000) {
-            CAST_WIDTH(u16, s0, 0x240) = 0;
+            CAST_WIDTH(u16, (u8 *)s0, 0x240) = 0;
             guess_PlaySoundUnlessSkipped(0x8E4);
         }
     } else {
-        v0 = ((Unkstruct_80126B58 *)s0)->unk246.u;
+        v0 = s0->unk246.u;
         v0 = v0 - 0x20;
-        ((Unkstruct_80126B58 *)s0)->unk246.u = v0;
+        s0->unk246.u = v0;
         if ((s16)v0 <= 0) {
-            ((Unkstruct_80126B58 *)s0)->unk246.u = 0;
+            s0->unk246.u = 0;
         }
     }
-    v0 = ((Unkstruct_80126B58 *)s0)->unk244.u;
-    v1 = ((Unkstruct_80126B58 *)s0)->unk246.u;
+    v0 = s0->unk244.u;
+    v1 = s0->unk246.u;
     v0 = v0 + v1;
     v0 = v0 & 0xFFF;
-    ((Unkstruct_80126B58 *)s0)->unk244.u = v0;
+    s0->unk244.u = v0;
     s1->unk10.w.unk12.u = v0;
-    if (CAST_SIGN(s16, s0, 0x246) == 0) {
+    if (CAST_SIGN(s16, (u8 *)s0, 0x246) == 0) {
         func_801599A4((void *)s0);
         func_80159B3C((void *)s0);
         rv = 1;
@@ -640,7 +640,7 @@ void func_800CD96C(Unkstruct_80126B58 *param_1) {
 
 extern Ent_80164930_80164930 *func_8014C088(void *a0, s32 a1);
 
-void func_800CDA14(s32 a0) {
+void func_800CDA14(Unkstruct_80126B58 *a0) {
     Ent_80164930_80164930 *v1;
 
     v1 = func_8014C088(a0, 0x13);
@@ -833,8 +833,8 @@ extern void func_800CDF84(Ent_80164930_80164930 *, s32);
 extern void func_80163194(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern void guess_AddVelocityToPos_2(void *a0);
 extern s32 func_80163408(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3);
-extern void func_80163328(void *a0);
-extern s32 func_801632F0(void *a0);
+extern void func_80163328(Ent_80164930_80164930 *a0);
+extern s32 func_801632F0(Ent_80164930_80164930 *a0);
 
 void func_800CDEB4(void *arg0) {
     s32 *s1;

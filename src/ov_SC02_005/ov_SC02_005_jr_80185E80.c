@@ -3279,7 +3279,7 @@ void func_8018A7D8(u16 *a0, u16 *a1, s16 *a2, s32 a3) {
 
 #include "common.h"
 
-extern s32 func_8012C51C(void *a0, s32 a1);
+extern s32 func_8012C51C(void *a0, Unkstruct_801202A0 *a1);
 extern s16 D_80195AC6[];
 extern u16 D_80195AD6;
 extern s32 D_801E4A58[];
@@ -5410,7 +5410,7 @@ void func_8018D574(void *a0)
 #include "common.h"
 
 extern s32 func_8012C750(s32 a0);
-extern s32 func_8012C51C(void *a0, s32 a1);
+extern s32 func_8012C51C(void *a0, Unkstruct_801202A0 *a1);
 
 
 void func_8018D608(s32 a0)
@@ -5619,7 +5619,7 @@ void func_8018D918(void *a0) {
 
 #include "common.h"
 
-extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 * guess_SpawnActorNoArg(s32 a0, Unkstruct_801202A0 *a1);
 
 void func_8018D964(void *a0)
 {

@@ -177,8 +177,8 @@ extern void func_800123F0(void *a0, s32 a1);
 extern void func_80163194(s32 a0, s32 a1, s32 a2, s32 a3, void *a4);
 extern void guess_AddVelocityToPos_2(void *a0);
 extern s32  func_80163408(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3);
-extern void func_80163328(s32 a0);
-extern s32  func_801632F0(s32 a0);
+extern void func_80163328(Ent_80164930_80164930 *a0);
+extern s32  func_801632F0(Ent_80164930_80164930 *a0);
 
 
 
@@ -495,19 +495,19 @@ extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_800CBB54(param_1)
 s32 param_1;
 {
-    s32 p;
+    Unkstruct_8011D030 *p;
     RenderHead *node;
 
     p = param_1;
-    node = (void *)((Unkstruct_8011D030 *)p)->unk20.h;
+    node = (void *)p->unk20.h;
     ((void (*)(s32))func_800CBC10)(param_1);
-    guess_StepPairSequence(node, (s32 *)(p + 0x24));
-    node->unk24.b.unk27.u = ((Unkstruct_8011D030 *)p)->unk24.w.unk28.b - 0x70;
+    guess_StepPairSequence(node, (s32 *)((u8 *)p + 0x24));
+    node->unk24.b.unk27.u = p->unk24.w.unk28.b - 0x70;
     ((void (*)(s32, s32))func_800CBC40)((void *)p, 0x40);
-    ((Unkstruct_8011D030 *)p)->unk14.val -= 0x4000;
+    p->unk14.val -= 0x4000;
     guess_AddVelocityToPos_5(p);
     if (guess_TickWaitTimer_2(p) != 0) {
-        ((void (*)(s32))guess_FreeSmallObject)(p);
+        ((void (*)(void *))guess_FreeSmallObject)(p);
     }
 }
 

@@ -1417,7 +1417,7 @@ extern s32 func_8012CC64(s32 a0, s32 a1);
 extern int guess_HandleActorEventDefault(int, int);
 extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
-extern s32 func_8012CBA4(s32 a0);
+extern s32 func_8012CBA4(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBF4(s32 a0);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80131C78(Unkstruct_801202A0 *a0);

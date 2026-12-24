@@ -3,7 +3,7 @@
 extern Unkstruct_801202A0 *D_80115100[];
 extern u16 D_80126B18[];
 extern s32 D_80115200;
-void func_80163328(s32 arg0) {
+void func_80163328(Ent_80164930_80164930 *arg0) {
     u32 i;
     Unkstruct_801202A0 **table;
     SVECTOR *src;

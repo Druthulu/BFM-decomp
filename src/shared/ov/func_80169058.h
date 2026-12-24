@@ -7,22 +7,22 @@ extern void func_80048EAC(void *a0, void *a1);
 extern s32 rand(void);
 extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 void func_80169058(s32 a0) {
-    s32 s1 = a0;
+    Unkstruct_8011D030 *s1 = a0;
     s16 v10[4];   /* sp+0x10 SVECTOR */
     s16 v18[4];   /* sp+0x18 SVECTOR */
     s16 v20[16];  /* sp+0x20 MATRIX_L48 */
     s16 v40[16];  /* sp+0x40 MATRIX_L48 */
-    v10[0] = *(u16 *)(s1 + 0x6);
-    v10[1] = *(u16 *)(s1 + 0xA);
-    v10[2] = *(u16 *)(s1 + 0xE);
+    v10[0] = s1->unk4.i.hi.u;
+    v10[1] = s1->unk8.i.hi.u;
+    v10[2] = s1->unkC.i.hi.u;
     func_800D20C0(v10, v18, 1);
     func_800D23D0(v18);
-    RotMatrixYXZ(v18, (void *)(s1 + 0x38));
-    v10[0] = *(u16 *)(s1 + 0x12);
-    v10[1] = *(u16 *)(s1 + 0x16);
-    v10[2] = *(u16 *)(s1 + 0x1A);
+    RotMatrixYXZ(v18, (void *)((u8 *)s1 + 0x38));
+    v10[0] = s1->unk10.i.hi.u;
+    v10[1] = s1->unk14.i.hi.u;
+    v10[2] = s1->unk18.i.hi.u;
     RotMatrixYXZ(v10, v40);
-    if ((*(s32 *)(s1 + 0x2C) & 0x2) == 0) {
+    if ((s1->unk2C.val.s & 0x2) == 0) {
         s32 r = rand();
         v10[0] = (r & 0x7F) << 3;
         v10[1] = (((u32)(r & 0x7F00)) >> 5) + 0xC00;
@@ -38,13 +38,13 @@ void func_80169058(s32 a0) {
     v10[1] = 0;
     v10[2] = 0xA;
     ((void (*)(void *, void *, void *))ApplyMatrixSV)(v20, v10, v10);
-    *(u16 *)(s1 + 0x12) = v10[0];
-    *(u16 *)(s1 + 0x16) = v10[1];
+    s1->unk10.i.hi.u = v10[0];
+    s1->unk14.i.hi.u = v10[1];
     {
-        s32 c = *(u16 *)(s1 + 0x2);
+        s32 c = s1->unk2.u;
         s32 z = (u16)v10[2];
-        *(s32 *)(s1 + 0x1C) = 0;
-        *(u16 *)(s1 + 0x2) = c + 1;
-        *(u16 *)(s1 + 0x1A) = z;
+        s1->unk1C.s = 0;
+        s1->unk2.u = c + 1;
+        s1->unk18.i.hi.u = z;
     }
 }

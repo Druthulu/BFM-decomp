@@ -340,7 +340,7 @@ extern unsigned short *func_80146750(void *a0);
 extern s32 func_801498E0(s32 *a0);
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 extern void func_80147364(u16 a0, s32 a1);
-extern void func_800CCF28(s32 a0);
+extern void func_800CCF28(Unkstruct_80126B58 *a0);
 extern u8 D_80126B5C;
 extern s32 func_80149954(s32 s0);
 extern s32 guess_IsSquareOrTrianglePressed(s32 *a0);
@@ -1401,7 +1401,7 @@ extern s32 func_8015B950(s32 arg0);
 
 #include "../shared/ov/func_8015BF48.h"
 
-extern void func_8015BFF4(void *a0);
+extern void func_8015BFF4(Unkstruct_80126B58 *a0);
 #include "../shared/ov/func_8015BF7C.h"
 
 #include "../shared/ov/func_8015BFB0.h"

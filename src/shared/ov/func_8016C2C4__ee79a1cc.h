@@ -2,28 +2,28 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8016C2C4(s32 param)
 {
-    s32 s1;
-    s32 s0;
+    Unkstruct_8011D030 *s1;
+    Unkstruct_800B5BD8 *s0;
     u16 buf[3];
     s16 v;
     s32 r;
     s32 arg;
 
     s1 = param;
-    s0 = *(s32 *)(s1 + 0x20);
-    arg = *(s32 *)(s1 + 0x34);
-    buf[0] = *(u16 *)(s1 + 0x12);
-    buf[1] = *(u16 *)(s1 + 0x16);
-    buf[2] = *(u16 *)(s1 + 0x1a);
+    s0 = s1->unk20.s;
+    arg = s1->unk34.val;
+    buf[0] = s1->unk10.i.hi.u;
+    buf[1] = s1->unk14.i.hi.u;
+    buf[2] = s1->unk18.i.hi.u;
     ((void (*)(s32, void *, void *))guess_ObjRotTransSV)(arg, buf, buf);
-    ((void (*)(void *, s32))func_80015954)(buf, s1 + 4);
-    v = *(s16 *)(s1 + 0x10) + 0x10;
-    *(s16 *)(s1 + 0x10) = v;
-    v = *(s16 *)(s0 + 0x1a) + v;
-    *(s16 *)(s0 + 0x1a) = v;
-    *(s16 *)(s0 + 0x18) = v;
-    r = ((s32 (*)(s32, void *, void *, void *))guess_FadeOutColorPair)(s1, D_8018EDC4, D_8018EDCC, D_8018ED7C);
+    ((void (*)(void *, s32))func_80015954)(buf, (u8 *)s1 + 4);
+    v = s1->unk10.i.lo.s + 0x10;
+    s1->unk10.i.lo.s = v;
+    v = s0->head.unk18.w.unk1A.s + v;
+    s0->head.unk18.w.unk1A.s = v;
+    s0->head.unk18.w.unk18.s = v;
+    r = ((s32 (*)(void *, void *, void *, void *))guess_FadeOutColorPair)(s1, D_8018EDC4, D_8018EDCC, D_8018ED7C);
     if (r == 0) {
-        ((void (*)(s32))guess_FreeSmallObject)(s1);
+        ((void (*)(void *))guess_FreeSmallObject)(s1);
     }
 }

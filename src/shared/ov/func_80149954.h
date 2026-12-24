@@ -4,7 +4,7 @@ extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void func_80147364(u16 param_1, u16 param_2);
-extern void func_800CCF28(s32 a0);
+extern void func_800CCF28(Unkstruct_80126B58 *a0);
 extern u16 *func_80146750(u16 *param_1);
 extern u8 D_80126B5C;
 extern void *D_8012707C;

@@ -162,7 +162,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_NextStep(void *a0);
 extern s32 func_80163408(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3);
-extern void func_80163328(void *a0);
+extern void func_80163328(Ent_80164930_80164930 *a0);
 extern void guess_FreeObjectAndSubObject_4(void);
 extern u8 D_800CB628[];
 

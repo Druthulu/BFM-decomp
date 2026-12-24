@@ -29,7 +29,7 @@ void func_800CCB8C(void *a0) {
 }
 
 
-void func_800CCBCC(s32 a0)
+void func_800CCBCC(Unkstruct_80126B58 *a0)
 {
     extern void guess_AddVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_ApplyVertSpeed(Unkstruct_80126B58 *a0);
@@ -49,12 +49,12 @@ void func_800CCBCC(s32 a0)
     guess_ApplyVertSpeed(a0);
     guess_AddMoveVectorThenSetVelocity(a0, 0, 0, 0);
     guess_ApplyVelocity((s32 *)a0);
-    if (((s32 (*)(s32))func_8014ED28)(a0) != 0) {
+    if (((s32 (*)(void *))func_8014ED28)(a0) != 0) {
         guess_ClearMoveVector(a0);
     }
     func_8016151C((void *)a0);
     func_801725A4((u8 *)a0);
-    if (((Unkstruct_80126B58 *)a0)->unk34 > 0) {
+    if (a0->unk34 > 0) {
         guess_SetVertSpeed((s32 *)a0, 0x40000);
         guess_SetAnimScript((s32 *)a0, (s32)D_800D53C0);
         guess_NextStep((void *)a0);

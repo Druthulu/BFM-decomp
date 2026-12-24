@@ -534,7 +534,7 @@ void func_800CBCD4(u8 *s0) {
     extern void func_80162F08(s32, s32, s32, s32);
     extern void func_80013B64(s32, s32, s32);
     extern void guess_AddVelocityToPos_2(void *);
-    extern s32 func_800CBED8(s32 *);
+    extern s32 func_800CBED8(Ent_80164930_80164930 *arg0);
     extern void func_80146DE8(void *, s32, s32, s32);
     extern s32 rand(void);
     extern SVECTOR D_800CC13C[];
@@ -615,7 +615,7 @@ void guess_FreeObjectAndSubObject_16(void) {
 }
 
 
-s32 func_800CBED8(s32 *arg0) {
+s32 func_800CBED8(Ent_80164930_80164930 *arg0) {
     s16 *p;
     s32 ret;
     p = (s16 *) arg0;

@@ -9,20 +9,20 @@ extern void func_80149020(Unkstruct_80126B58 *a0);
 
 void func_800CCB20(s32 a0)
 {
-    s32 s0;
+    Unkstruct_80126B58 *s0;
     RenderHead *v0;
     u16 v1;
 
     s0 = a0;
     guess_SetAnimScript((s32 *)s0, (s32)&D_800D5360);
-    v0 = ((Unkstruct_80126B58 *)s0)->unk20.h;
-    ((Unkstruct_80126B58 *)s0)->unk234.val = 0;
-    ((Unkstruct_80126B58 *)s0)->unk238.val = 0;
+    v0 = s0->unk20.h;
+    s0->unk234.val = 0;
+    s0->unk238.val = 0;
     v1 = v0->unk10.w.unk12.u;
-    ((Unkstruct_80126B58 *)s0)->unk246.s = 0;
-    ((Unkstruct_80126B58 *)s0)->unk248.s = 0x100;
-    ((Unkstruct_80126B58 *)s0)->unk23C = 0;
-    ((Unkstruct_80126B58 *)s0)->unk244.s = v1;
+    s0->unk246.s = 0;
+    s0->unk248.s = 0x100;
+    s0->unk23C = 0;
+    s0->unk244.s = v1;
     guess_SpawnSmallObjectAtOrigin(5, s0, 8, 0);
     func_80156648((s32 *)s0);
     guess_PlaySoundUnlessSkipped(0x450);

@@ -497,7 +497,7 @@ void func_800CB910(Unkstruct_80126B58 *param_1) {
     V32_800CB910 vel;
     s32 obj;
     s32 p;
-    s32 p2;
+    Unkstruct_800B5BD8 *p2;
     s16 *q;
     s32 i;
     u16 sc;
@@ -519,7 +519,7 @@ void func_800CB910(Unkstruct_80126B58 *param_1) {
         }
 
         sc = D_800CC068[param_1->unk30];
-        *(u16 *)(p2 + 0x18) = *(u16 *)(p2 + 0x1a) = *(u16 *)(p2 + 0x1c) = sc;
+        p2->head.unk18.w.unk18.u = p2->head.unk18.w.unk1A.u = p2->head.unk18.w.unk1C.u = sc;
 
         vel = D_800CC058;
         rot = D_800CC028[param_1->unk2C.val];
@@ -562,7 +562,7 @@ void func_800CB910(Unkstruct_80126B58 *param_1) {
 
 
 void func_800CBC14(s32 arg0) {
-    extern void func_800CBD2C(s32 param_1);
+    extern void func_800CBD2C(Unkstruct_8011D030 *param_1);
     extern void func_800CBEB0(Unkstruct_8011D030 *a0);
     extern s32 guess_TickWaitTimer_2(void *a0);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
@@ -579,7 +579,7 @@ void func_800CBC14(s32 arg0) {
 }
 
 
-extern void func_800CBD2C(s32 param_1);
+extern void func_800CBD2C(Unkstruct_8011D030 *param_1);
 extern void func_800CBEB0(Unkstruct_8011D030 *a0);
 extern void func_800CBF3C(void);
 extern s32 guess_TickWaitTimer_2(void *a0);
@@ -604,7 +604,7 @@ void func_800CBC90(s32 arg0) {
 
 extern void func_800CBD54(Unkstruct_8011D030 *param_1, s32 *param_2);
 
-void func_800CBD2C(s32 param_1) {
+void func_800CBD2C(Unkstruct_8011D030 *param_1) {
     extern s32 D_800CBFE0;
     func_800CBD54(param_1, &D_800CBFE0);
 }

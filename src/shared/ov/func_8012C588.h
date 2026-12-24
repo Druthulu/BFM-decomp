@@ -5,16 +5,16 @@ extern s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
 /* guess_SpawnActorNoArg: spawns an actor of type a0 (argument 0) in the first free 0x10C-byte slot after parent a1, at a1's position or the origin
  * Confidence medium, xref chain: guess_SpawnActor's body with the argument halfword 0: record {pos, a0, 0, .., 0x7FFF}; first free slot of guess_g_ObjectTable; func_8012C890
  * Names ledger: config/names.tsv guess_SpawnActorNoArg */
-Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1) {
+Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, Unkstruct_801202A0 *a1) {
     Unkstruct_801202A0 *p;
     Unkstruct_801202A0 *end;
     s32 v0;
     s32 q;
     s16 sp[10];
-    if (a1 != 0 && *(u16*)a1 != 0) {
-        sp[0] = *(u16*)(a1 + 0x6);
-        sp[1] = *(u16*)(a1 + 0xA);
-        sp[2] = *(u16*)(a1 + 0xE);
+    if (a1 != 0 && a1->unk0 != 0) {
+        sp[0] = a1->unk4.i.hi.u;
+        sp[1] = a1->unk8.i.hi.u;
+        sp[2] = a1->unkC.i.hi.u;
     } else {
         sp[2] = 0;
         sp[1] = 0;

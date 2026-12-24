@@ -16,7 +16,7 @@ void func_801670E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     MATRIX m1;
     MATRIX m2;
     u8 *p;   /* $s2 */
-    s32 ent;   /* $s3 */
+    Unkstruct_8011D030 *ent;   /* $s3 */
     s16 i;
     s32 d;
     s32 node;
@@ -25,7 +25,7 @@ void func_801670E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 cv2;
 
     ent = arg0;
-    node = *(s32 *)(ent + 0x34);
+    node = ent->unk34.val;
     req.unk0.v0.v[1].vz = 0;
     req.unk0.v0.v[1].vy = 0;
     req.unk0.v0.v[1].vx = 0;
@@ -33,7 +33,7 @@ void func_801670E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     req.unk0.v0.v[2].vz = 0;
     req.unk0.v0.v[0].vz = 0;
     req.unk20.v1.unk0[1].b = 0x70;
-    cv = *(u8 *)(ent + 0x12);
+    cv = ent->unk10.i.hi.b;
     pos.vx = arg1;
     pos.vy = arg2;
     req.unk20.v1.unk0[0].b = 0;
@@ -52,14 +52,14 @@ void func_801670E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     ((void (*)(s32, void *, void *))guess_ObjRotTransSV)(node, &pos, &pos);
 
     c = pos.vx;
-    *(s16 *)(ent + 0x06) = c;
-    *(s32 *)(ent + 0x4C) = (s16)c;
+    ent->unk4.i.hi.s = c;
+    ent->unk38.f.unk4C = (s16)c;
     c = pos.vy;
-    *(s16 *)(ent + 0x0A) = c;
-    *(s32 *)(ent + 0x50) = (s16)c;
+    ent->unk8.i.hi.s = c;
+    ent->unk38.f.unk50 = (s16)c;
     c = pos.vz;
-    *(s16 *)(ent + 0x0E) = c;
-    *(s32 *)(ent + 0x54) = (s16)c;
+    ent->unkC.i.hi.s = c;
+    ent->unk38.f.unk54 = (s16)c;
     func_800D20C0(&pos, &rot, 7);
     func_80017E68(&pos, &m1);
     func_800D23D0(&rot);
@@ -96,22 +96,22 @@ void func_801670E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         req.unk0.v0.v[2].vz = (s8)*p++;
         req.unk0.v0.v[3].vx = (s8)*p++;
         req.unk0.v0.v[3].vz = (s8)*p--;
-        guess_AddPolyG4(&req, (void *)(ent + 0x38));
+        guess_AddPolyG4(&req, (void *)((u8 *)ent + 0x38));
     } while ((i = i + 1) < 4);
 
-    if (*(s32 *)(ent + 0x30) > 0) {
+    if (ent->unk30.val.s > 0) {
         d = rot.vx >> 6;
         pos.vx += d;
         pos.vy += d;
         pos.vz += d;
         func_80017E68(&pos, &m1);
-        pos.vx = pos.vy = pos.vz = ((u32)*(s32 *)(ent + 0x30) >> 1) + D_80126CE0 * 0x20;
+        pos.vx = pos.vy = pos.vz = ((u32)ent->unk30.val.s >> 1) + D_80126CE0 * 0x20;
         func_80017DC4(&pos, &m2);
         func_80048EAC(&m2, &m1);
         req.unk0.v0.v[3].vz = 0;
         req.unk0.v0.v[2].vz = 0;
         req.unk0.v0.v[0].vz = 0;
-        cv2 = *(u8 *)(ent + 0x12);
+        cv2 = ent->unk10.i.hi.b;
         req.unk20.v1.unk0[1].b = 0x20;
         req.unk20.v1.unk0[1].r = 0x20;
         req.unk20.v1.unk0[3].b = 0;

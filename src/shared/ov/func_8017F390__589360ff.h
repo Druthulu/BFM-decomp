@@ -11,63 +11,63 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32  guess_GetAngleStepToward(s32 a0, s32 a1, s32 a2);
 extern void guess_SetLocalVelocity(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 func_8012CBA4(s32 a0);
+extern s32 func_8012CBA4(Unkstruct_801202A0 *a0);
 extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-void func_8017F390(s32 a0)
+void func_8017F390(Unkstruct_801202A0 *a0)
 {
     u16 state;
     u16 t;
     s32 v0;
-    state = *(u16 *)(a0 + 0x34);
+    state = a0->unk34.u;
     switch (state) {
     case 0:
-        v0 = (s32) *(s16 *)&guess_g_PlayerPosZ - (s32) *(s16 *)(a0 + 0xE);
+        v0 = (s32) *(s16 *)&guess_g_PlayerPosZ - (s32) a0->unkC.i.hi.s;
         if (v0 < 0) {
             v0 = -v0;
         }
         if (v0 < 0x171) {
             t = state + 1;
-            *(u16 *)(a0 + 0x34) = t;
+            a0->unk34.u = t;
             guess_StartActorSequence(a0, &D_801A7054);
-            *(s32 *)(a0 + 0x1C) = 0x1E;
+            a0->unk1C.s = 0x1E;
         }
         return;
     case 1:
-        if (*(s32 *)(a0 + 0x1C) == 0x14) {
+        if (a0->unk1C.s == 0x14) {
             D_801270C8 = 1;
         }
         if (guess_TickWaitTimer(a0) == 0) {
             return;
         }
-        t = *(u16 *)(a0 + 0x34) + 1;
-        *(u16 *)(a0 + 0x34) = t;
+        t = a0->unk34.u + 1;
+        a0->unk34.u = t;
         guess_StartActorSequence(a0, &D_801A6534);
-        *(s32 *)(a0 + 0x1C) = 0;
+        a0->unk1C.s = 0;
         return;
     case 2:
-        *(s32 *)(a0 + 0x1C) = *(s32 *)(a0 + 0x1C) + 1;
+        a0->unk1C.s = a0->unk1C.s + 1;
         {
-            s32 p20 = *(s32 *)(a0 + 0x20);
-            v0 = guess_GetAngleStepToward(*(s16 *)(p20 + 0x12), 0x800, 4);
+            RenderHead *p20 = a0->unk20.h;
+            v0 = guess_GetAngleStepToward(p20->unk10.w.unk12.s, 0x800, 4);
         }
         {
-            s32 p20b = *(s32 *)(a0 + 0x20);
-            *(u16 *)(p20b + 0x12) = *(u16 *)(p20b + 0x12) + v0;
+            RenderHead *p20b = a0->unk20.h;
+            p20b->unk10.w.unk12.u = p20b->unk10.w.unk12.u + v0;
         }
-        if (*(s32 *)(a0 + 0x1C) >= 8) {
+        if (a0->unk1C.s >= 8) {
             guess_SetLocalVelocity(a0, (s32) D_8018E6B0);
-            v0 = ((s32 (*)(s32)) func_8012CBA4)(a0);
+            v0 = ((s32 (*)(void *)) func_8012CBA4)(a0);
             D_801E8008 = v0;
             if (v0 == 0 || (v0 & 0x4000) != 0) {
-                *(s32 *)(a0 + 4) = *(s32 *)(a0 + 0x38);
-                *(s32 *)(a0 + 8) = *(s32 *)(a0 + 0x3C);
-                *(s32 *)(a0 + 0xC) = *(s32 *)(a0 + 0x40);
+                a0->unk4.val = a0->unk38.w.w38;
+                a0->unk8.val = a0->unk38.w.w3C;
+                a0->unkC.val = a0->unk38.w.w40;
             }
         }
-        *(s32 *)(a0 + 0x1C) = *(s32 *)(a0 + 0x1C) + 1;
-        if (*(s32 *)(a0 + 0x1C) >= 0x100) {
-            switch ((s32)((u32)*(u16 *)(a0 + 0x70) << 0x10) >> 0x18) {
+        a0->unk1C.s = a0->unk1C.s + 1;
+        if (a0->unk1C.s >= 0x100) {
+            switch ((s32)((u32)a0->unk70.u << 0x10) >> 0x18) {
             case 0:
             case 1:
             case 2:

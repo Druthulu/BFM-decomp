@@ -331,7 +331,7 @@ extern s32 func_80178B18(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TestGameFlag(s32 arg);
 extern s32 guess_GetStoryProgress(void);
 
-void func_801E2EC4(s32 a0) {
+void func_801E2EC4(Unkstruct_801202A0 *a0) {
     extern s32 D_801E33A4;
     extern s32 D_801E33DC;
     extern s32 D_801E33F4;
@@ -341,26 +341,26 @@ void func_801E2EC4(s32 a0) {
     s32 flag;
 
     v0 = ((s32 (*)(void))guess_AllocModelObject)();
-    ((Unkstruct_801202A0 *)a0)->unk20.p = v0;
+    a0->unk20.p = v0;
     if (v0 == 0) {
         guess_FreeActorDuringSpawn((void *)a0);
         return;
     }
     guess_InitModelObject(v0, 0);
-    ptr = ((Unkstruct_801202A0 *)a0)->unk68;
+    ptr = a0->unk68;
     ptr->unkC.s = 0x7FFF;
     flag = 1;
-    ((Unkstruct_801202A0 *)a0)->unk2.s = flag;
+    a0->unk2.s = flag;
     guess_SetObjectPosAndYaw(a0, (s32)&D_801E33A4);
     if (guess_GetStoryProgress() < 0x140) {
-        ((Unkstruct_801202A0 *)a0)->unk34.u = 0;
+        a0->unk34.u = 0;
         func_80178B18(a0, (s32)&D_801E33DC);
     } else {
         if ((guess_TestGameFlag(0xFF) & 0xFF) != 0) {
-            ((Unkstruct_801202A0 *)a0)->unk34.u = flag;
+            a0->unk34.u = flag;
             func_80178B18(a0, (s32)&D_801E342C);
         } else {
-            ((Unkstruct_801202A0 *)a0)->unk34.u = flag;
+            a0->unk34.u = flag;
             func_80178B18(a0, (s32)&D_801E33F4);
         }
     }

@@ -286,17 +286,17 @@ extern s32 func_8012B77C(s32 out, HiLo32 *from, HiLo32 *to);
 extern s16 D_80126CB8;
 extern s16 D_80126CB4;
 extern s32 func_8012B864(Unkstruct_801202A0 *a0);
-extern s32 func_8012B8A4(s16 *a0);
+extern s32 func_8012B8A4(Unkstruct_801202A0 *a0);
 extern s32 guess_TurnStepToTarget(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_8012BA10(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_8012BB3C(HiLo32 *arg0, HiLo32 *arg1, u32 arg2, s32 arg3);
 extern void Square0(s32 *a0, s32 *a1);
 extern s32 func_8012BC60(VECTOR *a0, VECTOR *a1);
 extern s16 D_80126CBA;
-extern s32 guess_DistSqToPlayer(s32 a0);
+extern s32 guess_DistSqToPlayer(Unkstruct_801202A0 *a0);
 extern s32 func_80013350(s32 a0, void *a1);
 extern u8 D_80126B5C;
-extern s32 func_8012BD14(s32 a0);
+extern s32 func_8012BD14(Unkstruct_801202A0 *a0);
 extern s32 func_8012BDBC(s32 a0, s32 a1);
 extern s32 func_8012BD3C(s32 a0, s32 a1, s32 a2);
 extern s32 guess_DistSqXZToPoint(Unkstruct_801202A0 *arg0, SVECTOR *arg1);
@@ -336,8 +336,8 @@ extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
 extern s32 func_8012C438(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012C890(s32 a0, s32 a1, Unkstruct_801202A0 *a2);
-extern s32 func_8012C51C(void *a0, s32 a1);
-extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern s32 func_8012C51C(void *a0, Unkstruct_801202A0 *a1);
+extern Unkstruct_801202A0 * guess_SpawnActorNoArg(s32 a0, Unkstruct_801202A0 *a1);
 extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern void func_8012C724(s32 a0, s32 a1);
 extern s32 func_8012C750(s32 a0);
@@ -346,7 +346,7 @@ extern u16 D_801274E4[];
 extern s32 func_8012CB64(SVECTOR *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4);
 extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 extern u8 D_800D3918[];
-extern s32 func_8012CBA4(s32 a0);
+extern s32 func_8012CBA4(Unkstruct_801202A0 *a0);
 extern s32 func_8012CBCC(s32 a0);
 extern s32 func_8012CBF4(s32 a0);
 extern s32 func_8012CC1C(s32 arg0, s32 arg1);
@@ -491,7 +491,7 @@ extern void func_8012FF98(Unkstruct_801202A0 *a0);
 extern s32 guess_PlayActorSound(Unkstruct_801202A0 *a0);
 extern void func_8013001C(void *a0);
 extern void func_80130088(void *a0);
-extern s32 guess_DistSqToPlayer(s32);
+extern s32 guess_DistSqToPlayer(Unkstruct_801202A0 *a0);
 extern void func_801300F4(s32 a0);
 extern void func_801301E8(Unkstruct_801202A0 *a0);
 extern void func_80130278(s32 arg0);
@@ -1407,7 +1407,7 @@ extern void func_801498C0(void);
 extern s32 guess_IsSquarePressed(Unkstruct_80126B58 *a0);
 extern s32 guess_IsTrianglePressed(Unkstruct_80126B58 *arg0);
 extern s32 func_801498E0(s32 *a0);
-extern void func_800CCF28(s32 a0);
+extern void func_800CCF28(Unkstruct_80126B58 *a0);
 extern s32 func_80149954(s32 s0);
 extern s32 guess_IsSquareOrTrianglePressed(s32 *a0);
 extern void func_8015DAC4(s32 *a0);
@@ -2803,7 +2803,7 @@ extern void guess_SetStep(void *a0, s16 a1);
 extern s32 guess_OpenTextWindow(s32 a0);
 extern void guess_NextStep(void *a0);
 
-void func_80158FA4(s32 param_1)
+void func_80158FA4(Unkstruct_80126B58 *param_1)
 {
 
     extern s32 D_80184298;
@@ -2811,21 +2811,21 @@ void func_80158FA4(s32 param_1)
     s32 v0;
     s16 sVar1;
 
-    v0 = ((Unkstruct_80158FA4_3 *)param_1)->unk20.val;
+    v0 = param_1->unk20.val;
     ((Unkstruct_80158FA4_4 *)v0)->head.unk10.w.unk12.u = (((Unkstruct_80158FA4_4 *)v0)->head.unk10.w.unk12.u + 0x16) & 0xfff;
     if (((s32 (*)(void))guess_GetPadPressed)() & 0xf0) {
         D_80184298 = 1;
     }
-    if (guess_GetTextWindowResult(((Unkstruct_80158FA4_3 *)param_1)->unk198) != 0) {
-        guess_CloseTextWindow(((Unkstruct_80158FA4_3 *)param_1)->unk198);
-        ((Unkstruct_80158FA4_3 *)param_1)->unk198 = 0;
-        sVar1 = ((s32 (*)(s32))func_80159464)(param_1);
+    if (guess_GetTextWindowResult(param_1->unk198) != 0) {
+        guess_CloseTextWindow(param_1->unk198);
+        param_1->unk198 = 0;
+        sVar1 = ((s32 (*)(void *))func_80159464)(param_1);
         if (sVar1 != 0) {
             func_801594E8(param_1, sVar1);
-            ((void (*)(s32, s32))guess_SetStep)(param_1, 0xc);
+            ((void (*)(void *, s32))guess_SetStep)(param_1, 0xc);
         } else {
-            ((Unkstruct_80158FA4_3 *)param_1)->unk198 = ((s32 (*)(u8 *))guess_OpenTextWindow)(&(*(u8 *)&guess_g_StartPromptText));
-            ((void (*)(s32))guess_NextStep)(param_1);
+            param_1->unk198 = ((s32 (*)(u8 *))guess_OpenTextWindow)(&(*(u8 *)&guess_g_StartPromptText));
+            ((void (*)(void *))guess_NextStep)(param_1);
         }
     }
 }

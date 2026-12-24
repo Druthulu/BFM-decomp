@@ -13,7 +13,7 @@ void func_8015126C(u16 *p)
     extern void func_80160368(s32 *a0);
     extern s32 func_801619D0(void *a0);
     extern s32 func_80151880(Unkstruct_80126B58 *a0);
-    extern void func_800CCF68(void *);
+    extern void func_800CCF68(Unkstruct_80126B58 *);
     extern s32 func_80161A00(Unkstruct_80126B58 *a0);
     extern s32 func_801518D8(Unkstruct_80126B58 *a0);
     extern void func_800CCF58(void *);

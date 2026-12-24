@@ -345,7 +345,7 @@ extern unsigned short *func_80146750(void *a0);
 extern s32 func_801498E0(s32 *a0);
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 extern void func_80147364(u16 a0, s32 a1);
-extern void func_800CCF28(s32 a0);
+extern void func_800CCF28(Unkstruct_80126B58 *a0);
 extern s32 func_80149954(s32 s0);
 extern s32 guess_IsSquareOrTrianglePressed(s32 *a0);
 extern void func_8015DAC4(s32 *a0);
@@ -1486,9 +1486,9 @@ extern void func_80162D88(s32 *a0);
 extern void func_80162DE8(s32 *a0);
 extern void func_80162E48(s32 *a0);
 extern void func_80162EA8(s32 *a0);
-extern void func_80162F60(s32 arg0, s32 arg1);
-extern void func_80162F80(s32 arg0, s32 arg1);
-extern void func_80162FA0(s32 arg0, s32 arg1);
+extern void func_80162F60(Ent_80164930_80164930 *arg0, s32 arg1);
+extern void func_80162F80(Ent_80164930_80164930 *arg0, s32 arg1);
+extern void func_80162FA0(Ent_80164930_80164930 *arg0, s32 arg1);
 extern void func_80162F08(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_AddVelocityToPos_2(void *a0);
 extern void func_80162FF4(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -1499,9 +1499,9 @@ extern void func_80163234(s32 a0);
 extern Unkstruct_801202A0 *D_80115100[];
 extern Unkstruct_801202A0 *func_801632E0(Ent_80164930_80164930 *arg0);
 extern s32 D_80115200;
-extern s32 func_801632F0(void *arg0);
+extern s32 func_801632F0(Ent_80164930_80164930 *arg0);
 extern u16 D_80126B18[];
-extern void func_80163328(s32 arg0);
+extern void func_80163328(Ent_80164930_80164930 *arg0);
 extern s32 func_801633A8(s32 arg0);
 extern s32 func_80163408(Ent_80164930_80164930 *param_1, s32 param_2, s32 param_3, s32 param_4);
 extern void func_80163534(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 * a5);
@@ -2294,7 +2294,7 @@ extern void func_801733A4(void);
 extern void func_801733CC(s32 a0);
 extern void func_801734BC(s32 a0, SVECTOR *a1);
 extern s16 D_80126B3E;
-extern void func_80173460(s32 a0, s32 a1);
+extern void func_80173460(s32 a0, SVECTOR *a1);
 extern void func_801734BC(s32 arg0, SVECTOR *_unused1);
 extern void (*D_8018594C[])(void);
 extern void func_80173544(void *a0);
@@ -2584,8 +2584,8 @@ extern void func_801729B0(s32);
 extern void func_80172B14(s16);
 extern void func_80172C50(SVECTOR *a0);
 extern void func_80172D68(s32);
-extern void func_801733FC(s16, u16 *);
-extern void func_80173460(s32, s32);
+extern void func_801733FC(s32 a0, SVECTOR *a1);
+extern void func_80173460(s32 a0, SVECTOR *a1);
 extern void func_801734BC(s32, SVECTOR *);
 extern void func_801736B0(s32, s32);
 extern void func_801737B8(s16);
@@ -3700,7 +3700,7 @@ extern s32 rand(void);
 extern void func_801746A4(void);
 extern s32 func_80178B18(Unkstruct_801202A0 *param_1, s32 param_2);
 extern void func_8017C180(s32 a0, s32 a1);
-extern s32 func_8012BD14(s32 a0);
+extern s32 func_8012BD14(Unkstruct_801202A0 *a0);
 
 void func_8017C63C(s32 a0) {
 
@@ -4041,7 +4041,7 @@ extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 // @class: plumbing
 // @unstuck(P36): none — signed s32 counter at 0x1C, delay-slot store is the unconditional bump
 
-extern void func_8017D2F4(int);
+extern void func_8017D2F4(Unkstruct_8011D030 *param_1);
 
 #include "../shared/ov/func_8017D060__bc3c5cd3.h"
 
@@ -4056,7 +4056,7 @@ extern void func_8017D2F4(int);
  */
 
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
-extern void func_8017D2F4(int);
+extern void func_8017D2F4(Unkstruct_8011D030 *param_1);
 
 #include "../shared/ov/func_8017D0BC__fe5e6da3.h"
 
@@ -4077,12 +4077,12 @@ extern void func_8017D2F4(int);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void func_8014708C(Unkstruct_80126B58 *arg0);
 extern s32 func_801472C8(Unkstruct_80126B58 *a0);
-extern void func_8017D2F4(int);
+extern void func_8017D2F4(Unkstruct_8011D030 *param_1);
 
 #include "../shared/ov/func_8017D140__2ea2c832.h"
 
 
-extern void func_8017D2F4(int);
+extern void func_8017D2F4(Unkstruct_8011D030 *param_1);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 #include "../shared/ov/func_8017D2A8__83337f12.h"
 
@@ -4105,7 +4105,7 @@ extern void guess_AddPolyG4(void *a0, void *a1);
 extern void func_80017DC4(void *a0, void *a1);
 extern void func_80017E68(void *a0, void *a1);
 
-void func_8017D2F4(int param_1)
+void func_8017D2F4(Unkstruct_8011D030 *param_1)
 {
 
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
@@ -4121,15 +4121,15 @@ void func_8017D2F4(int param_1)
     s16   i;
     s32   c;
 
-    obj = *(s32 *)(param_1 + 0x34);
-    rot.vx = rot.vy = rot.vz = *(u16 *)(param_1 + 0x12);
+    obj = param_1->unk34.val;
+    rot.vx = rot.vy = rot.vz = param_1->unk10.i.hi.u;
     func_80017DC4(&rot, &mtx);
 
     prim.unk0.v1.unk0.v1.unk0[1].vx = prim.unk0.v1.unk0.v1.unk0[1].vy = prim.unk0.v1.unk0.v1.unk0[1].vz = 0;
     prim.unk0.v1.unk0.v1.unk0[0].vy = prim.unk0.v1.unk0.v1.unk0[2].vy = prim.unk0.v1.unk0.v1.unk0[3].vy = 0;
     prim.unk20.v2.unk0.v1.unk0[1].r = prim.unk20.v2.unk0.v1.unk0[1].g = prim.unk20.v2.unk0.v1.unk0[1].b = 0;
 
-    c = ((s32)(s16)*(u16 *)(param_1 + 0x12) >> 5) + 0x20;
+    c = ((s32)(s16)param_1->unk10.i.hi.u >> 5) + 0x20;
     prim.unk20.v2.unk0.v1.unk0[0].r = prim.unk20.v2.unk0.v1.unk0[0].g = prim.unk20.v2.unk0.v1.unk0[0].b =
     prim.unk20.v2.unk0.v1.unk0[2].r = prim.unk20.v2.unk0.v1.unk0[2].g = prim.unk20.v2.unk0.v1.unk0[2].b =
     prim.unk20.v2.unk0.v1.unk0[3].r = prim.unk20.v2.unk0.v1.unk0[3].g = prim.unk20.v2.unk0.v1.unk0[3].b = c;
@@ -4172,7 +4172,7 @@ void func_8017D2F4(int param_1)
         i++;
     } while (i < 0x14);
 
-    if (*(s16 *)(param_1 + 0x2A) != 0) {
+    if (param_1->unk24.w.unk2A.s != 0) {
         p = D_80185EA4;
         i = 0;
         do {
@@ -4180,7 +4180,7 @@ void func_8017D2F4(int param_1)
             prim.unk0.v1.unk0.v1.unk0[0].vz = prim.unk0.v1.unk0.v1.unk0[2].vz = (s8)*p++;
             prim.unk0.v1.unk0.v1.unk0[1].vx = prim.unk0.v1.unk0.v1.unk0[3].vx = (s8)*p++;
             prim.unk0.v1.unk0.v1.unk0[1].vz = prim.unk0.v1.unk0.v1.unk0[3].vz = (s8)*p--;
-            prim.unk0.v1.unk0.v1.unk0[0].vy = prim.unk0.v1.unk0.v1.unk0[1].vy = *(u16 *)(param_1 + 0x2A);
+            prim.unk0.v1.unk0.v1.unk0[0].vy = prim.unk0.v1.unk0.v1.unk0[1].vy = param_1->unk24.w.unk2A.u;
             guess_AddPolyG4(&prim, &mtx);
             i++;
         } while (i < 0x14);
@@ -4214,7 +4214,7 @@ extern void guess_PlaySoundUnlessSkipped(s32 arg0);
  * `lw $s1, 0x34($s2)` / `lhu $v0, 0x12($s2)` — same record, same widths.
  */
 
-extern void func_8017D2F4(int);
+extern void func_8017D2F4(Unkstruct_8011D030 *param_1);
 
 #include "../shared/ov/func_8017D67C__5a94ace3.h"
 
@@ -4228,19 +4228,19 @@ extern void func_8017D2F4(int);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern void guess_ClearHideRequest221(Unkstruct_80126B58 *a0);
 extern void func_801472B4(Unkstruct_80126B58 *a0);
-extern void func_8017D2F4(int);
+extern void func_8017D2F4(Unkstruct_8011D030 *param_1);
 
 #include "../shared/ov/func_8017D6EC__ff01cc1d.h"
 
 
 
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
-extern void func_8017D2F4(int);
+extern void func_8017D2F4(Unkstruct_8011D030 *param_1);
 
 #include "../shared/ov/func_8017D778.h"
 
 
-extern void func_8017D2F4(int);
+extern void func_8017D2F4(Unkstruct_8011D030 *param_1);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 #include "../shared/ov/func_8017D84C__08f9a135.h"
 

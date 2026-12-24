@@ -7,8 +7,8 @@ extern void func_80147364(u16 param_1, u16 param_2);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern void guess_ClearObjectAndSubObject(u8 *);
 void func_8016432C(s32 a0) {
-    s32 s1 = a0;
-    s32 s0 = *(s32 *)(s1 + 0x4C);
+    Ent_80164930_80164930 *s1 = a0;
+    s32 s0 = s1->unk4C.val;
     KR_AS(void, func_80164418)();
     if (guess_TickWaitTimer_2(s1) != 0) {
         u32 v44;
@@ -29,6 +29,6 @@ void func_8016432C(s32 a0) {
         func_801553C0(s0);
         func_80147364(4, 0x449);
         guess_PlaySoundUnlessSkipped(0x44B);
-        ((void (*)(s32))guess_ClearObjectAndSubObject)(s1);
+        ((void (*)(void *))guess_ClearObjectAndSubObject)(s1);
     }
 }

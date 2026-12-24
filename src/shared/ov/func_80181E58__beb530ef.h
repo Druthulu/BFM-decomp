@@ -21,7 +21,7 @@ extern u8 D_8018DF4C;
 void func_80181E58(void *a0)
 {
     Unkstruct_801202A0 *self;
-    void *obj;
+    Unkstruct_800B5BD8 *obj;
     s32 pad[8];
     void *a02;
     a02 = a0;
@@ -45,11 +45,11 @@ void func_80181E58(void *a0)
         {
             void *p1 = &D_801D42F8;
             void *p2 = &D_8018DE20;
-            *(u16 *)((s32)obj + 0x18) = 0x2200;
-            *(u16 *)((s32)obj + 0x1A) = 0x1600;
-            *(u16 *)((s32)obj + 0x12) = *(u16 *)(self->unk20.val + 0x12);
-            *(u32 *)((s32)obj + 4) |= 0x51000000;
-            *(u8 *)((s32)obj + 0x27) = 0xED;
+            obj->head.unk18.w.unk18.u = 0x2200;
+            obj->head.unk18.w.unk1A.u = 0x1600;
+            obj->head.unk10.w.unk12.u = *(u16 *)(self->unk20.val + 0x12);
+            obj->head.unk4.u |= 0x51000000;
+            obj->head.unk24.b.unk27.u = 0xED;
             guess_StartPairSequence((s32)obj, (s32)p1, (s32)p2);
         }
         self->unkC0.u = 1;

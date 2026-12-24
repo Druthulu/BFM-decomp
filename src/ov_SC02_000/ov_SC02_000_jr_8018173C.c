@@ -341,7 +341,7 @@ extern unsigned short *func_80146750(void *a0);
 extern s32 func_801498E0(s32 *a0);
 extern void func_8012E5CC(s32 param_1, u16 param_2, u16 param_3);
 extern void func_80147364(u16 a0, s32 a1);
-extern void func_800CCF28(s32 a0);
+extern void func_800CCF28(Unkstruct_80126B58 *a0);
 extern s32 func_80149954(s32 s0);
 extern s32 guess_IsSquareOrTrianglePressed(s32 *a0);
 extern void func_8015DAC4(s32 *a0);
@@ -1487,9 +1487,9 @@ extern void func_80162D88(s32 *a0);
 extern void func_80162DE8(s32 *a0);
 extern void func_80162E48(s32 *a0);
 extern void func_80162EA8(s32 *a0);
-extern void func_80162F60(s32 arg0, s32 arg1);
-extern void func_80162F80(s32 arg0, s32 arg1);
-extern void func_80162FA0(s32 arg0, s32 arg1);
+extern void func_80162F60(Ent_80164930_80164930 *arg0, s32 arg1);
+extern void func_80162F80(Ent_80164930_80164930 *arg0, s32 arg1);
+extern void func_80162FA0(Ent_80164930_80164930 *arg0, s32 arg1);
 extern void func_80162F08(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_AddVelocityToPos_2(void *a0);
 extern void func_80162FF4(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -1500,9 +1500,9 @@ extern void func_80163234(s32 a0);
 extern Unkstruct_801202A0 *D_80115100[];
 extern Unkstruct_801202A0 *func_801632E0(Ent_80164930_80164930 *arg0);
 extern s32 D_80115200;
-extern s32 func_801632F0(void *arg0);
+extern s32 func_801632F0(Ent_80164930_80164930 *arg0);
 extern u16 D_80126B18[];
-extern void func_80163328(s32 arg0);
+extern void func_80163328(Ent_80164930_80164930 *arg0);
 extern s32 func_801633A8(s32 arg0);
 extern s32 func_80163408(Ent_80164930_80164930 *param_1, s32 param_2, s32 param_3, s32 param_4);
 extern void func_80163534(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3, s32 a4, u16 * a5);
@@ -2301,7 +2301,7 @@ extern void func_801733CC(s32 a0);
 extern void func_801734BC(s32 a0, SVECTOR *a1);
 extern SVECTOR D_80126B38;
 extern s16 D_80126B3E;
-extern void func_80173460(s32 a0, s32 a1);
+extern void func_80173460(s32 a0, SVECTOR *a1);
 extern void func_801734BC(s32 arg0, SVECTOR *_unused1);
 extern void (*D_8018E1E0[])(void);
 extern void func_80173544(void *a0);
@@ -2691,7 +2691,7 @@ extern void func_8017FE68(int param_1);
 extern s32 func_8012DBD0(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_8012CC64(s32 a0, void *a1);
 extern s32 func_8012CBF4(s32);
-extern s32 func_8012CBA4(s32 a0);
+extern s32 func_8012CBA4(Unkstruct_801202A0 *a0);
 extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
 extern void func_80180A18(s32 a0);
 extern void func_80180878(short*);
@@ -4283,7 +4283,7 @@ extern u8  D_8018B358[];
 
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-extern s32  func_8012C51C(void *a0, s32 a1);
+extern s32 func_8012C51C(void *a0, Unkstruct_801202A0 *a1);
 extern void func_8018623C(u16 arg0, u16 arg1);
 extern void func_8013C9C4(s32);
 
@@ -4402,7 +4402,7 @@ extern void func_8018623C(u16 arg0, u16 arg1);
 extern void func_8018762C(s32 a0, s32 a1);
 extern void func_80187354(s32 a0);
 extern s32  func_80185D58(s32 a0);
-extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 * guess_SpawnActorNoArg(s32 a0, Unkstruct_801202A0 *a1);
 extern void func_801824CC(void);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
@@ -5064,7 +5064,7 @@ extern Unkstruct_801202A0 *func_8012E504(s32 a0, s32 a1);
 
 #include "common.h"
 
-extern s32 func_8012C51C(void *a0, s32 a1);
+extern s32 func_8012C51C(void *a0, Unkstruct_801202A0 *a1);
 
 
 extern Entry8018F07C D_8018F07C[26];
@@ -5130,7 +5130,7 @@ void func_8018618C(s32 param_1)
 
 
 
-extern s32 func_8012C51C(void *a0, s32 a1);
+extern s32 func_8012C51C(void *a0, Unkstruct_801202A0 *a1);
 
 void func_801861D8(s32 a0) {
     struct S8012C658 spr;
@@ -5163,7 +5163,7 @@ extern u8 D_800D3918[];
 extern u8 D_800D391C[];
 extern s32 ratan2(s32 a0, s32 a1);
 extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
-extern s32 func_8012C51C(void *a0, s32 a1);
+extern s32 func_8012C51C(void *a0, Unkstruct_801202A0 *a1);
 
 
 void func_8018626C(void) {
@@ -5217,7 +5217,7 @@ void func_80186530(s32 self)
 {
     extern void func_80186424(Unkstruct_801202A0 *param_1);
     extern void guess_RequestSound(s32 a0, s32 a1);
-    extern s32 func_8012BD14(s32 a0);
+    extern s32 func_8012BD14(Unkstruct_801202A0 *a0);
     extern void func_8016EDEC(s32 a0, s32 a1, s32 a2);
     extern void func_8005C2C8(s32 a0, s32 a1);
     extern void guess_FreeActor(Unkstruct_801202A0 *a0);
@@ -5416,7 +5416,7 @@ extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_Box
 
 struct Vec;
 extern s32 func_8012BC60(VECTOR *a0, VECTOR *a1);
-extern s32 func_8012BD14(s32 a0);
+extern s32 func_8012BD14(Unkstruct_801202A0 *a0);
 
 /* the 0x10C-byte entity-table record type (only the two u16 fields this function
    actually touches are named; matches the guess_g_ObjectTable..guess_g_BoxHitCenterX table walked by
@@ -5615,7 +5615,7 @@ void func_801872D8(int param_1) {
 
 extern u16 D_800B99DC;
 extern u16 D_800B99D8;
-extern s32 func_8012C51C(void *a0, s32 a1);
+extern s32 func_8012C51C(void *a0, Unkstruct_801202A0 *a1);
 
 #ifndef BFM_ENGINE_TYPES_H
 struct S8012C658 {
@@ -5668,7 +5668,7 @@ void func_80187480(s32 arg0)
 #include "common.h"
 
 extern u16 D_800B99D8;
-extern s32 func_8012C51C(void *a0, s32 a1);
+extern s32 func_8012C51C(void *a0, Unkstruct_801202A0 *a1);
 
 /* struct sprite8 is the SHARED type (src/shared/engine_types.h:417), reached in the real TU
  * via engine_core.h. common.h alone does not pull it in, so the standalone match_one compile
@@ -5730,7 +5730,7 @@ struct S8012C658 {
 };
 #endif
 extern u16 D_800B99D8;
-extern s32 func_8012C51C(void *a0, s32 a1);
+extern s32 func_8012C51C(void *a0, Unkstruct_801202A0 *a1);
 
 void func_8018762C(s32 a0, s32 a1)
 {

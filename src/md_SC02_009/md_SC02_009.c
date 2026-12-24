@@ -553,7 +553,7 @@ void func_801E5968(Unkstruct_80126B58 *a0) {
 }
 
 
-void func_801E59A4(void *a0)
+void func_801E59A4(Unkstruct_801202A0 *a0)
 {
     extern s32 D_80196BBC;
     extern u8 D_801D8B8C[];

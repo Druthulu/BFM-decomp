@@ -133,8 +133,8 @@ extern s32 func_801638A0(u8 *a0, s32 a1);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_NextStep(void *a0);
 extern s32 func_80163408(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3);
-extern void func_80163328(s32 arg0);
-extern s32 func_801632F0(void *arg0);
+extern void func_80163328(Ent_80164930_80164930 *arg0);
+extern s32 func_801632F0(Ent_80164930_80164930 *arg0);
 extern void func_80013E94(void *a0, void *a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
@@ -235,7 +235,7 @@ extern void guess_AddPolyG4(void *a0, void *a1);
    /* 8 bytes */
    /* 0x98 bytes -> sp+0x10 .. sp+0xA8 */
 
-void func_800CB3BC(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
+void func_800CB3BC(Unkstruct_8011D030 *arg0, s16 arg1, s16 arg2, s16 arg3) {
 
     extern u8  D_800CB820[];
     extern u16 D_800CB7FC[];
@@ -339,32 +339,32 @@ void func_800CB3BC(s32 arg0, s16 arg1, s16 arg2, s16 arg3) {
 
 
 extern s32 rand(void);
-extern void func_800CB3BC(s32 arg0, s16 arg1, s16 arg2, s16 arg3);
+extern void func_800CB3BC(Unkstruct_8011D030 *arg0, s16 arg1, s16 arg2, s16 arg3);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 /* $v0 at exit: result of 0x80146A6C or lw $v0, 0x20($s1) at md_MAIN_041:0x800CB774; no byte-neutral return: `return 0;` moved `beqz a3,<func_800CB658+0x168>` at +0x114, md_MAIN_041 objdump */
-s32 func_800CB658(s32 arg0) {
+s32 func_800CB658(Unkstruct_8011D030 *arg0) {
     Ent_80164930_80164930 *node;
     Unkstruct_8011D030 *ent;
     s32 v;
 
-    node = ((Unkstruct_8011D030 *)arg0)->unk34.e;
-    if (((Unkstruct_8011D030 *)arg0)->unk10.i.hi.s > ((Unkstruct_8011D030 *)arg0)->unk10.i.lo.s) {
-        if (((Unkstruct_8011D030 *)arg0)->unk1C.s > 0) {
-            ((Unkstruct_8011D030 *)arg0)->unk10.i.lo.s = (s16)(rand() & 0x30);
+    node = arg0->unk34.e;
+    if (arg0->unk10.i.hi.s > arg0->unk10.i.lo.s) {
+        if (arg0->unk1C.s > 0) {
+            arg0->unk10.i.lo.s = (s16)(rand() & 0x30);
             v = -0x30;
             goto shared;
         }
-    } else if (((Unkstruct_8011D030 *)arg0)->unk1C.s < 0) {
-        ((Unkstruct_8011D030 *)arg0)->unk10.i.lo.s = (s16)((rand() & 0x30) + 0x40);
+    } else if (arg0->unk1C.s < 0) {
+        arg0->unk10.i.lo.s = (s16)((rand() & 0x30) + 0x40);
         v = 0x30;
     shared:
-        ((Unkstruct_8011D030 *)arg0)->unk1C.s = v;
+        arg0->unk1C.s = v;
     }
-    ((Unkstruct_8011D030 *)arg0)->unk10.i.hi.s = (s16)(((Unkstruct_8011D030 *)arg0)->unk10.i.hi.s + ((Unkstruct_8011D030 *)arg0)->unk1C.s);
-    ((Unkstruct_8011D030 *)arg0)->unk38.mat = node->unk20.p->unk34.coord;
+    arg0->unk10.i.hi.s = (s16)(arg0->unk10.i.hi.s + arg0->unk1C.s);
+    arg0->unk38.mat = node->unk20.p->unk34.coord;
     func_800CB3BC(arg0, 0, 0, -0x50);
-    ent = ((Unkstruct_8011D030 *(*)(s32, void *, s16, s16, s32, s32, s32))guess_SpawnSmallObject)(0xE, (void *)arg0, ((Unkstruct_8011D030 *)arg0)->unk4.i.hi.s, ((Unkstruct_8011D030 *)arg0)->unk8.i.hi.s, ((Unkstruct_8011D030 *)arg0)->unkC.i.hi.s, 0, 0);
+    ent = ((Unkstruct_8011D030 *(*)(s32, void *, s16, s16, s32, s32, s32))guess_SpawnSmallObject)(0xE, (void *)arg0, arg0->unk4.i.hi.s, arg0->unk8.i.hi.s, arg0->unkC.i.hi.s, 0, 0);
     if (ent != 0) {
         ent->unk38.mat = node->unk20.p->unk34.coord;
     }

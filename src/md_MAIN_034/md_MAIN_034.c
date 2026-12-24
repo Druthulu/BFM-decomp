@@ -742,7 +742,7 @@ void func_800CC16C(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_800CC1E8(s32 arg0);
+extern void func_800CC1E8(Unkstruct_80126B58 *arg0);
 void func_800CC1B0(void *a0) {
     func_800CC1E8(a0);
     ((Unkstruct_80126B58 *)a0)->unk197 += 1;
@@ -754,12 +754,12 @@ extern s32 guess_SpawnObject(s32 arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4,
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern s32 D_80078EC8;
 
-void func_800CC1E8(s32 arg0) {
+void func_800CC1E8(Unkstruct_80126B58 *arg0) {
     func_801655E4(arg0);
     D_80078EC8 = 0x1C2;
-    guess_SpawnObject(0x1A, arg0, CAST_ALIAS(s16, arg0, 6), ((Unkstruct_80126B58 *)arg0)->unk8.i.hi.s, ((Unkstruct_80126B58 *)arg0)->unkC.i.hi.s, 0, 0, 1);
+    guess_SpawnObject(0x1A, arg0, CAST_ALIAS(s16, (u8 *)arg0, 6), arg0->unk8.i.hi.s, arg0->unkC.i.hi.s, 0, 0, 1);
     guess_PlaySoundUnlessSkipped(0xA63);
-    ((Unkstruct_80126B58 *)arg0)->unk197 += 1;
+    arg0->unk197 += 1;
 }
 
 

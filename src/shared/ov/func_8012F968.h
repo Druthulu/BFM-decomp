@@ -3,7 +3,7 @@
 extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
 extern s32 guess_YawToPoint(HiLo32 *a0, SVECTOR *a1);
 extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
-extern Unkstruct_801202A0 *guess_SpawnActorNoArg(s32 a0, s32 a1);
+extern Unkstruct_801202A0 * guess_SpawnActorNoArg(s32 a0, Unkstruct_801202A0 *a1);
 extern s32 guess_CallActorEventHandler(int);
 void func_8012F968(Unkstruct_801202A0 *param_1) {
     Unkstruct_80126948 *iVar3;

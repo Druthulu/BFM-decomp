@@ -174,7 +174,7 @@ void func_800CCF58(arg0, arg1) Unkstruct_8001C9D0 *arg0; s16 arg1; {
 }
 
 
-void func_800CCF68(s32 param_1)
+void func_800CCF68(Unkstruct_80126B58 *param_1)
 {
     extern Ent_80164930_80164930 *func_8014C088(void *a0, s32 a1);
     extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
@@ -184,7 +184,7 @@ void func_800CCF68(s32 param_1)
     if (ptr != 0) {
         *(u16 *)(ptr + 0x60) = 1;
     }
-    ((Unkstruct_80126B58 *)param_1)->unk1C8.u = 0;
+    param_1->unk1C8.u = 0;
     guess_SpawnSmallObject(0x39, (void *)param_1, 0, 0, 0, 0, 0);
 }
 
@@ -326,8 +326,8 @@ extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_SetStep(void *a0, s16 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern s32 func_80163408(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3);
-extern void func_80163328(s32 arg0);
-extern s32 func_801632F0(void *arg0);
+extern void func_80163328(Ent_80164930_80164930 *arg0);
+extern s32 func_801632F0(Ent_80164930_80164930 *arg0);
 extern Unkstruct_801202A0 *func_801632E0(Ent_80164930_80164930 *arg0);
 extern void guess_NextStep(void *a0);
 
@@ -713,7 +713,7 @@ void func_800CDBA8(Unkstruct_8011D030 *param_1) {
 }
 
 
-extern void func_800CE004(s32 param_1);
+extern void func_800CE004(Unkstruct_8011D030 *param_1);
 void func_800CDDA8(void) {
     KR_AS(void, func_800CE004)();
 }
@@ -738,7 +738,7 @@ extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern void func_800D20C0(Pos800D20C0 *arg0, SVECTOR_800 *arg1, s16 arg2);
 extern void func_800D23D0(void *a0);
-extern void func_800CE004(s32 param_1);
+extern void func_800CE004(Unkstruct_8011D030 *param_1);
 
 void func_800CDE04(s32 param_1) {
     u16 sp20[4];
@@ -798,18 +798,18 @@ extern void func_80015954(SVECTOR *a0, s32 a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
-void func_800CE004(s32 param_1)
+void func_800CE004(Unkstruct_8011D030 *param_1)
 {
     u16 sp20[4];
     u16 sp28[4];
     s32 *p;
     s32 *q;
 
-    ((Unkstruct_8011D030 *)param_1)->unk30.val.s = ((Unkstruct_8011D030 *)param_1)->unk1C.s * 8;
-    func_80169A4C(param_1, param_1 + 0x38);
-    if (--((Unkstruct_8011D030 *)param_1)->unk1C.s == 0)
+    param_1->unk30.val.s = param_1->unk1C.s * 8;
+    func_80169A4C(param_1, (u8 *)param_1 + 0x38);
+    if (--param_1->unk1C.s == 0)
         goto L_c3c;
-    p = (s32 *)(param_1 + 4);
+    p = (s32 *)((u8 *)param_1 + 4);
     guess_CopyVec3HighHalves((s32)p, (s32 *)sp20);
     guess_AddVelocityToPos_4(param_1);
     q = (s32 *)sp28;
@@ -819,18 +819,18 @@ void func_800CE004(s32 param_1)
     func_80015954((s32)q, (s32)p);
     if (*(u8 *)((s32)q + 6) != 2)
         goto L_cnt;
-    if (((Unkstruct_8011D030 *)param_1)->unk2C.val.u < 0x1E01)
+    if (param_1->unk2C.val.u < 0x1E01)
         goto L_c3c;
-    guess_SpawnSmallObject(0x11, (void *)param_1, ((Unkstruct_8011D030 *)param_1)->unk4.i.hi.s,
-                  (s16)(((Unkstruct_8011D030 *)param_1)->unk8.i.hi.u - 8),
-                  ((Unkstruct_8011D030 *)param_1)->unkC.i.hi.s, 0, 0);
+    guess_SpawnSmallObject(0x11, (void *)param_1, param_1->unk4.i.hi.s,
+                  (s16)(param_1->unk8.i.hi.u - 8),
+                  param_1->unkC.i.hi.s, 0, 0);
     goto L_c3c;
 
 L_cnt:
-    ((Unkstruct_8011D030 *)param_1)->unk2.u += 1;
+    param_1->unk2.u += 1;
     return;
 L_ret0:
-    ((Unkstruct_8011D030 *)param_1)->unk14.val += 0x10000;
+    param_1->unk14.val += 0x10000;
     return;
 L_c3c:
     guess_FreeSmallObject((void *)param_1);

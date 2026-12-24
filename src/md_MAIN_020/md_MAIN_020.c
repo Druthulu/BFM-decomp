@@ -93,7 +93,7 @@ void func_800CAFDC(void) {
     }
 
 
-void func_800CB034(void *a0) {
+void func_800CB034(Unkstruct_80126B58 *a0) {
     extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
     extern s32 func_80165A20(s32 a0);
     extern void func_801599A4(Unkstruct_80126B58 *a0);

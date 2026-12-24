@@ -53,7 +53,7 @@ void func_800CAF3C(Unkstruct_80126B58 *a0) {
 extern u16 guess_GetPadPressed(Unkstruct_80126B58 *param_1);
 extern void func_800CB028(s32 param_1);
 
-void func_800CAF7C(s32 *param_1)
+void func_800CAF7C(Unkstruct_80126B58 *param_1)
 {
     u32 v0;
     u8 v1;
@@ -61,20 +61,20 @@ void func_800CAF7C(s32 *param_1)
     if (guess_GetPadPressed(param_1) & 0x20) {
         func_800CB028((s32)param_1);
     } else {
-        v1 = ((Unkstruct_80126B58 *)param_1)->unkBF;
+        v1 = param_1->unkBF;
         switch (v1) {
         case 0:
-            v0 = ((Unkstruct_80126B58 *)param_1)->unkBE + 4;
-            ((Unkstruct_80126B58 *)param_1)->unkBE = v0;
+            v0 = param_1->unkBE + 4;
+            param_1->unkBE = v0;
             if ((v0 & 0xFF) >= 0x50) {
-                ((Unkstruct_80126B58 *)param_1)->unkBF = ((Unkstruct_80126B58 *)param_1)->unkBF + 1;
+                param_1->unkBF = param_1->unkBF + 1;
             }
             break;
         case 1:
-            if (((Unkstruct_80126B58 *)param_1)->unkBE == 0) {
+            if (param_1->unkBE == 0) {
                 func_800CB028((s32)param_1);
             } else {
-                ((Unkstruct_80126B58 *)param_1)->unkBE -= 4;
+                param_1->unkBE -= 4;
             }
             break;
         }
@@ -126,8 +126,8 @@ void func_800CB0E4(Unkstruct_80126B58 *a0) {
 
 extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
-void func_800CB138(u8 *a0) {
-    if (((Unkstruct_80126B58 *)a0)->unkB8.u & 0x8000) {
+void func_800CB138(Unkstruct_80126B58 *a0) {
+    if (a0->unkB8.u & 0x8000) {
         func_801599A4(a0);
         func_80159B3C(a0);
     }
@@ -144,7 +144,7 @@ void func_800CB180(void) {
 
 extern u8 D_80078EC1;
 extern void (*D_800CBEBC[])(void);
-extern s32 func_800CB7B0(s32 a0);
+extern s32 func_800CB7B0(Ent_80164930_80164930 *arg0);
 extern void func_80147364(u16 a0, s32 a1);
 extern void func_800CB6CC(void*);
 
@@ -229,13 +229,13 @@ void func_800CB300(s32 arg0) {
     extern void guess_AddVelocityToPos_2(void *a0);
     extern s32 func_80163950(s32 a0);
     extern s32 func_8016345C(Ent_80164930_80164930 *a0, u16 a1, s32 a2, u16 a3, s32 a4);
-    extern void func_80163328(s32 a0);
+    extern void func_80163328(Ent_80164930_80164930 *a0);
     extern s32 func_801633A8(s32 a0);
     extern void guess_StartPadVibration(void *a0);
     extern void func_80013E94(void *a0, void *a1);
     extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
     extern Unkstruct_801202A0 *func_801632E0(Ent_80164930_80164930 *a0);
-    extern s32 func_800CB7B0(s32 a0);
+    extern s32 func_800CB7B0(Ent_80164930_80164930 *arg0);
     extern void func_800CB760(Unkstruct_801202A0 *a0, s16 a1);
     extern s32 func_8016380C(s32 a0, s32 a1);
     extern void guess_SetWaitTimer_2(void *a0, s16 a1);
@@ -376,12 +376,12 @@ void func_800CB760(Unkstruct_801202A0 *a0, s16 a1) {
 }
 
 
-s32 func_800CB7B0(s32 arg0) {
+s32 func_800CB7B0(Ent_80164930_80164930 *arg0) {
     s32 x;
     s32 t;
     s32 u;
 
-    guess_CopyVec3HighHalves(arg0 + 4, &x);
+    guess_CopyVec3HighHalves((u8 *)arg0 + 4, &x);
     if ((guess_WorldToScreenFlag(&x, &x) & 0xFFFFEFFF) == 0) {
         t = *(s16 *) &x;
         if (t < 0) {

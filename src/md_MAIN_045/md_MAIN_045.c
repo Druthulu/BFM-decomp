@@ -156,7 +156,7 @@ void func_800CCE80(Ent_80164930_80164930 *arg0) {
 
 extern Ent_80164930_80164930 *func_8014C088(void *a0, s32 a1);
 
-void func_800CCF28(s32 a0) {
+void func_800CCF28(Unkstruct_80126B58 *a0) {
     Ent_80164930_80164930 *v1 = func_8014C088(a0, 0x10);
     if (v1 != 0) {
         v1->unk60.s = 1;
@@ -231,23 +231,23 @@ void func_800CD010(s32 param_1)
 
 extern void func_800CD204(Ent_80164930_80164930 *arg0);
 extern s32 func_80163408(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3);
-extern void func_80163328(s32 arg0);
-extern s32 func_801632F0(void *arg0);
+extern void func_80163328(Ent_80164930_80164930 *arg0);
+extern s32 func_801632F0(Ent_80164930_80164930 *arg0);
 extern void func_8014ACC0(Unkstruct_80126B58 *, s32);
 extern u16 D_800CD690[];
 extern u16 D_800CD692[];
 
-void func_800CD0CC(s32 param_1)
+void func_800CD0CC(Ent_80164930_80164930 *param_1)
 {
     u16 *v1;
     Unkstruct_80126B58 *s1;
     s16 tmp;
 
-    v1 = *(u16 **)(param_1 + 0x20);
-    s1 = ((Ent_80164930_80164930 *)param_1)->unk4C.p;
-    *(u16 *)(v1 + 0x14) = D_800CD690[(((Ent_80164930_80164930 *)param_1)->unk10.w.unk1C & 7) * 2];
-    CAST_MISALIGNED(u16, v1, 0x15) = D_800CD692[(((Ent_80164930_80164930 *)param_1)->unk10.w.unk1C & 7) * 2];
-    (((Ent_80164930_80164930 *)param_1)->unk10.w.unk1C)++;
+    v1 = *(u16 **)((u8 *)param_1 + 0x20);
+    s1 = param_1->unk4C.p;
+    *(u16 *)(v1 + 0x14) = D_800CD690[(param_1->unk10.w.unk1C & 7) * 2];
+    CAST_MISALIGNED(u16, v1, 0x15) = D_800CD692[(param_1->unk10.w.unk1C & 7) * 2];
+    (param_1->unk10.w.unk1C)++;
     tmp = s1->unk1C8.s * 16 + 0x1000;
     CAST_MISALIGNED(u16, v1, 0xD) = tmp;
     *(u16 *)(v1 + 0xC) = tmp;
@@ -382,8 +382,8 @@ extern void func_800CD5DC(Ent_80164930_80164930 *a0, s32 a1);
 extern void func_80163194(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 extern void guess_AddVelocityToPos_2(void *a0);
 extern s32 func_80163408(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3);
-extern void func_80163328(s32 arg0);
-extern s32 func_801632F0(void *arg0);
+extern void func_80163328(Ent_80164930_80164930 *arg0);
+extern s32 func_801632F0(Ent_80164930_80164930 *arg0);
 extern u16 D_800CD690[];
 extern u16 D_800CD692[];
 

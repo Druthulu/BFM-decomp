@@ -19,7 +19,7 @@ void func_800CAE34(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void func_800CAEC0(u8 *a0);
+extern void func_800CAEC0(Unkstruct_80126B58 *a0);
 #include "../shared/slot_800CAE08/func_800CAE78__a79b87ee.h"
 
 
@@ -31,15 +31,15 @@ extern void func_801655E4(void *a0);
 extern void func_80156648(s32 *a0);
 extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3, s32 sp5, s32 sp6, s32 sp7, s32 sp8);
 
-void func_800CAEC0(u8 *a0) {
+void func_800CAEC0(Unkstruct_80126B58 *a0) {
     guess_SetAnimScript((s32 *)a0, (s32)&D_800CB26C);
     func_80146DE8((s32 *)a0, 0, 0, 0xFFEE0000);
     guess_SetVertSpeed((s32 *)a0, 0xFFF40000);
     func_801655E4((s32)a0);
     func_80156648((s32 *)a0);
-    a0[0x1AA] = 1;
+    a0->unk1AA = 1;
     guess_SpawnObject(0x18, (s32)a0, 0, 0, 0, 0, 0, 1);
-    a0[0x197] = a0[0x197] + 1;
+    a0->unk197 = a0->unk197 + 1;
 }
 
 

@@ -43,15 +43,15 @@ extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
 extern u8 D_800CBB84[];
 extern u8 D_800CBB64[];
 
-void func_800CAF1C(s32 *a0) {
+void func_800CAF1C(Unkstruct_80126B58 *a0) {
     if (KR_AS(s32, func_80161208)() == 0) {
-        if (((Unkstruct_80126B58 *)a0)->unkB8.u == 0x8000) {
+        if (a0->unkB8.u == 0x8000) {
             if (guess_GetPadHeld(a0) & 0x20) {
                 guess_SetAnimScript(a0, (s32)D_800CBB84);
-                ((Unkstruct_80126B58 *)a0)->unk197 += 1;
+                a0->unk197 += 1;
             } else {
                 guess_SetAnimScript(a0, (s32)D_800CBB64);
-                ((Unkstruct_80126B58 *)a0)->unk197 += 2;
+                a0->unk197 += 2;
             }
         }
     }
@@ -187,8 +187,8 @@ void func_800CB360(Unkstruct_80126B58 *arg0) {
     extern void func_80163194(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
     extern void guess_AddVelocityToPos_2(void *a0);
     extern s32 func_80163408(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3);
-    extern void func_80163328(void *a0);
-    extern s32 func_801632F0(void *a0);
+    extern void func_80163328(Ent_80164930_80164930 *a0);
+    extern s32 func_801632F0(Ent_80164930_80164930 *a0);
     extern void func_80013E94(void *a0, void *a1);
     extern s16 D_80126B18[];
     extern u8 D_80114EB0[];

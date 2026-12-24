@@ -14,22 +14,22 @@ extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern s16 guess_g_CameraRelativeYaw; // Names ledger: config/names.tsv guess_g_CameraRelativeYaw
 void func_80161124(void *a0)
 {
-    u8 *self = (u8 *)a0;
-    *(s16 *)(self + 0x24A) = 0;
+    Unkstruct_80126B58 *self = (u8 *)a0;
+    self->unk24A.s = 0;
     KR_AS(void, guess_SaveGroundedPos)();
     guess_ClearStoodOnActor(a0);
     guess_ClearTiltVectors((s32 *)a0);
-    if (*(s32 *)(self + 0x2C) < (s32)0xFFF46000) {
-        *(s32 *)(self + 0x2C) = 0xFFF46000;
+    if (self->unk2C.val < (s32)0xFFF46000) {
+        self->unk2C.val = 0xFFF46000;
     }
-    if ((*(s32 *)(self + 0x24) | *(s32 *)(self + 0x2C)) != 0) {
+    if ((self->unk24.val | self->unk2C.val) != 0) {
         guess_SetAnim((s32)self, 0xF);
     } else {
         guess_SetAnim((s32)self, 0xD);
     }
     guess_SetTexAnim((s32)self, 0x22);
-    *(s32 *)(self + 0x5C) = 0;
-    *(s32 *)(self + 0x240) = 0;
+    self->unk5C = 0;
+    self->unk240.val = 0;
     guess_SetWaitTimer_2((s32 *)self, 4);
     guess_g_CameraRelativeYaw = guess_GetCameraRelativeYaw((s32)self);
     func_801553A8((s32 *)self);
