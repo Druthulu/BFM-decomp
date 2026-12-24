@@ -448,7 +448,7 @@ extern void func_801303A0(Unkstruct_801202A0 *a0);
 extern void func_801303EC(Unkstruct_801202A0 *a0);
 extern void func_80143CD4(Unkstruct_801202A0 *a0);
 extern void func_800CB0E8(s32 a0);
-extern void func_80130438(s32 a0);
+extern void func_80130438(Unkstruct_801202A0 *a0);
 extern void func_801319E0(Unkstruct_801202A0 *arg0);
 extern int guess_HandleActorEventDefault(int, int);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);

@@ -275,7 +275,7 @@ extern void func_80042610(void (*)(void));
  */
 void main(void) {
     register u8 *q = &D_800BA118;
-    register u8 *p = ((u8 *)guess_g_RenderWork);
+    register Unkstruct_8012956C *p = (Unkstruct_8012956C *)guess_g_RenderWork;
     s32 pad[6];
 
     func_80043060(0);
@@ -294,35 +294,35 @@ void main(void) {
         func_800191A8();
         func_80010A98();
 
-        while (((Unkstruct_8012956C *)p)->unkA3D4 == 0) {
+        while (p->unkA3D4 == 0) {
             D_800C7C70++;
             D_800C7C70 = D_800C7C70 ? D_800C7C70 : 1;
             D_800C7C74 = !D_800C7C74;
-            ((Unkstruct_8012956C *)p)->unkA3D2 = D_800C7C74;
+            p->unkA3D2 = D_800C7C74;
 
-            D_800A5E60 = (s32)(D_8007BA70 + ((Unkstruct_8012956C *)p)->unkA3D2 * 80000);
-            ((VECTOR *)(p + ((((Unkstruct_8012956C *)p)->unkA3D2 * 3) << 2)))->vz =
-                (s32)(D_800A4F48 + ((Unkstruct_8012956C *)p)->unkA3D2 * 1600);
-            ((VECTOR *)(p + ((((Unkstruct_8012956C *)p)->unkA3D2 * 3) << 2)))->vx = 0x640;
-            ((VECTOR *)(p + ((((Unkstruct_8012956C *)p)->unkA3D2 * 3) << 2)))->vy = 0;
+            D_800A5E60 = (s32)(D_8007BA70 + p->unkA3D2 * 80000);
+            ((VECTOR *)((u8 *)p + ((p->unkA3D2 * 3) << 2)))->vz =
+                (s32)(D_800A4F48 + p->unkA3D2 * 1600);
+            ((VECTOR *)((u8 *)p + ((p->unkA3D2 * 3) << 2)))->vx = 0x640;
+            ((VECTOR *)((u8 *)p + ((p->unkA3D2 * 3) << 2)))->vy = 0;
 
             func_800189A8();
             func_80015208();
 
-            if (((Unkstruct_8012956C *)p)->unkA3E3 == 0) {
-                (((Unkstruct_8012956C *)p)->unkA3A8)++;
-                ((Unkstruct_8012956C *)p)->unkA3AC += ((Unkstruct_8012956C *)p)->unkA3A8;
+            if (p->unkA3E3 == 0) {
+                (p->unkA3A8)++;
+                p->unkA3AC += p->unkA3A8;
 
-                D_800A651C[((Unkstruct_8012956C *)p)->unkA3D2].a =
-                    (s32)(D_800A6610 + ((Unkstruct_8012956C *)p)->unkA3D2 * 16384);
-                *(s32 *)(D_800A6528 + ((((Unkstruct_8012956C *)p)->unkA3D2 * 5) << 2)) =
-                    ((Unkstruct_8012956C *)p)->unkA3D2 * 16384 + (s32)D_800AA60C;
-                func_80059BFC(D_800A651C[((Unkstruct_8012956C *)p)->unkA3D2].a, 0x1000);
-                guess_g_FrontOrderingTablesOrg[((Unkstruct_8012956C *)p)->unkA3D2].a =
-                    (s32)(D_800BA0D8 + ((Unkstruct_8012956C *)p)->unkA3D2 * 16);
-                D_800AE7C8[((Unkstruct_8012956C *)p)->unkA3D2][0] =
-                    ((Unkstruct_8012956C *)p)->unkA3D2 * 16 + (s32)D_800BA0E4;
-                func_80059BFC(guess_g_FrontOrderingTablesOrg[((Unkstruct_8012956C *)p)->unkA3D2].a, 4);
+                D_800A651C[p->unkA3D2].a =
+                    (s32)(D_800A6610 + p->unkA3D2 * 16384);
+                *(s32 *)(D_800A6528 + ((p->unkA3D2 * 5) << 2)) =
+                    p->unkA3D2 * 16384 + (s32)D_800AA60C;
+                func_80059BFC(D_800A651C[p->unkA3D2].a, 0x1000);
+                guess_g_FrontOrderingTablesOrg[p->unkA3D2].a =
+                    (s32)(D_800BA0D8 + p->unkA3D2 * 16);
+                D_800AE7C8[p->unkA3D2][0] =
+                    p->unkA3D2 * 16 + (s32)D_800BA0E4;
+                func_80059BFC(guess_g_FrontOrderingTablesOrg[p->unkA3D2].a, 4);
                 GameModeDispatch();
 
                 __asm__ __volatile__(  // !FAKE: instruction lui — REFUSED instruction `lui` has no C spelling in the table (P36 rung B tus9) wall:no-c-spelling
@@ -349,11 +349,11 @@ void main(void) {
                     "addiu $sp, $sp, 4\n"
                     "lw    $sp, 0($sp)\n" : : : "memory");
             } else {
-                guess_g_FrontOrderingTablesOrg[((Unkstruct_8012956C *)p)->unkA3D2].a =
-                    (s32)(D_800BA0D8 + ((Unkstruct_8012956C *)p)->unkA3D2 * 16);
-                D_800AE7C8[((Unkstruct_8012956C *)p)->unkA3D2][0] =
-                    ((Unkstruct_8012956C *)p)->unkA3D2 * 16 + (s32)D_800BA0E4;
-                func_80059BFC(guess_g_FrontOrderingTablesOrg[((Unkstruct_8012956C *)p)->unkA3D2].a, 4);
+                guess_g_FrontOrderingTablesOrg[p->unkA3D2].a =
+                    (s32)(D_800BA0D8 + p->unkA3D2 * 16);
+                D_800AE7C8[p->unkA3D2][0] =
+                    p->unkA3D2 * 16 + (s32)D_800BA0E4;
+                func_80059BFC(guess_g_FrontOrderingTablesOrg[p->unkA3D2].a, 4);
 
                 __asm__ __volatile__(  // !FAKE: instruction lui — REFUSED instruction `lui` has no C spelling in the table (P36 rung B tus9) wall:no-c-spelling
                     "lui   $a2, 0x1f80\n"
@@ -370,20 +370,20 @@ void main(void) {
 
             func_800184F0();
             func_800596F4(0);
-            VSync(((Unkstruct_8012956C *)p)->unkA3E8);
+            VSync(p->unkA3E8);
 
-            ((Unkstruct_8012956C *)p)->unk188 = ((Unkstruct_8012956C *)p)->unk18A;
-            (((Unkstruct_8012956C *)p)->unk18A)++;
-            if (((Unkstruct_8012956C *)p)->unk18A > 1) {
-                ((Unkstruct_8012956C *)p)->unk18A = 0;
+            p->unk188 = p->unk18A;
+            (p->unk18A)++;
+            if (p->unk18A > 1) {
+                p->unk18A = 0;
             }
-            func_80059FC0(&p[((Unkstruct_8012956C *)p)->unk188 * 20 + 0x14C]);
-            func_80059D68(&p[((Unkstruct_8012956C *)p)->unk18A * 92 + 0x38]);
+            func_80059FC0((u8 *)p + (p->unk188 * 20 + 0x14C));
+            func_80059D68((u8 *)&p->env[p->unk18A]);
 
-            CatPrim(D_800A651C[((Unkstruct_8012956C *)p)->unkA3D2].a + 0x3FF0,
-                    D_800A651C[((Unkstruct_8012956C *)p)->unkA3D2].a + D_80074778 * 4);
-            func_80059CF4(D_800A651C[((Unkstruct_8012956C *)p)->unkA3D2].a + 0x3FFC);
-            func_80059CF4(guess_g_FrontOrderingTablesOrg[((Unkstruct_8012956C *)p)->unkA3D2].a + 0xC);
+            CatPrim(D_800A651C[p->unkA3D2].a + 0x3FF0,
+                    D_800A651C[p->unkA3D2].a + D_80074778 * 4);
+            func_80059CF4(D_800A651C[p->unkA3D2].a + 0x3FFC);
+            func_80059CF4(guess_g_FrontOrderingTablesOrg[p->unkA3D2].a + 0xC);
             func_8003500C();
             func_8002D034();
             func_8001AF34();

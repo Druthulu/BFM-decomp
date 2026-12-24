@@ -4,17 +4,17 @@ void func_80164BDC(Ent_80164930_80164930 *param_1)
 {
     s32 p1;
     Unkstruct_800B5BD8 *iVar1;  /* $s0 */
-    s32 base;  /* $s2 */
+    Poly12Obj *base;  /* $s2 */
 
     iVar1 = ((s32 (*)(void))func_80146578)();
-    base = (s32)&D_8018E920;
+    base = (Poly12Obj *)&D_8018E920;
     param_1->unk20.s = iVar1;
     if (iVar1 != 0) {
         func_8001CD50(iVar1, base);
         ((void (*)(s32, s32))guess_BuildCircle12Points)(base, 0x60);
         CAST_ALIAS(u32, (u8 *)iVar1, 4) = iVar1->head.unk4.u | 0x50000000;
         D_8018E921 = 0xf0;
-        *(u8 *)base = 0xf0;
+        base->c0.r = 0xf0;
         D_8018E922 = 0xc0;
         D_8018E926 = 0;
         D_8018E925 = 0;

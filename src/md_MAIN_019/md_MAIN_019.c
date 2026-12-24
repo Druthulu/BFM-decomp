@@ -422,7 +422,7 @@ extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_Box
 
 void func_800CBC0C(Unkstruct_80126B58 *a0) {
     u8 *r04;
-    u8 *p;
+    Unkstruct_801202A0 *p;
     s16 buf10[4];
     s16 buf18[4];
 
@@ -431,19 +431,19 @@ void func_800CBC0C(Unkstruct_80126B58 *a0) {
     func_80015954((s32)a0 + 0x10, (s32)r04);
     a0->unk8.i.hi.s = 0;
     guess_TransformPosByObjMatrix((s32)a0, (s32)r04);
-    p = guess_g_ObjectTable;
-    if (p < p + 0x6480) {
+    p = (Unkstruct_801202A0 *)guess_g_ObjectTable;
+    if (p < p + 0x60) {
         do {
             if (func_8014C308((s32)a0, (s32)p, 0x1E, 0x2000) != 0) {
-                if (*(s16 *)(p + 0xAA) == 0) {
+                if (p->unkAA == 0) {
                     if (func_8014C278((s32)a0, (s32)p, 0x40) != 0) {
-                        guess_CopyVec3HighHalves((s32)(p + 4), (s32 *)buf10);
+                        guess_CopyVec3HighHalves((s32)((u8 *)p + 4), (s32 *)buf10);
                         buf10[3] = 0;
                         func_8014C3A4((void *)a0, (s32)p, 0x1E, (s32)buf10);
                     }
                 }
             }
-            p += 0x10C;
+            p++;
         } while (p < guess_g_BoxHitCenterX);
     }
     func_80015954((s32)buf18, (s32)((u8 *)a0 + 4));

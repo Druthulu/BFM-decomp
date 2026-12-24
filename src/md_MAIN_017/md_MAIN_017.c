@@ -76,7 +76,7 @@ void func_800CAFA0(Unkstruct_8011D030 *a0) {
 
     struct { s16 x, y, z; } sv;
     Blk20 m;
-    s32 *s2 = *(s32 **)((s32)a0 + 0x34);
+    Unkstruct_801202A0 *s2 = (Unkstruct_801202A0 *)(*(s32 **)((s32)a0 + 0x34));
     RenderHead *s3 = (RenderHead *)(*(s32 **)((s32)a0 + 0x20));
 
     if (D_80078EC1 != 0x11) {
@@ -85,9 +85,9 @@ void func_800CAFA0(Unkstruct_8011D030 *a0) {
     } else {
         m = D_800AE620;
         RotMatrixY((a0->unk1C.s << 5) + a0->unk2C.val.s, &m);
-        m.t[0] = ((Unkstruct_801202A0 *)s2)->unk4.i.hi.s;
-        m.t[1] = ((Unkstruct_801202A0 *)s2)->unk8.i.hi.s;
-        m.t[2] = ((Unkstruct_801202A0 *)s2)->unkC.i.hi.s;
+        m.t[0] = s2->unk4.i.hi.s;
+        m.t[1] = s2->unk8.i.hi.s;
+        m.t[2] = s2->unkC.i.hi.s;
         sv.x = 0;
         sv.y = (rcos(((a0->unk1C.s & 0xF) << 8) + a0->unk2C.val.s) >> 9) - 0x14;
         sv.z = -0x40;

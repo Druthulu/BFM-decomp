@@ -671,7 +671,7 @@ extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 void func_8001382C(s16 angle, void *a1, void *a2)
 {
     s16 matrix[16];
-    s16 rot[16];
+    MATRIX rot;
     s32 cos_val;
     s16 sin_val;
     s32 v1;
@@ -682,16 +682,16 @@ void func_8001382C(s16 angle, void *a1, void *a2)
     cos_val = rcos(angle);
 
     v1 = 0x1000;
-    ((MATRIX *)rot)->m[0][2] = sin_val;
-    ((MATRIX *)rot)->m[0][0] = cos_val;
-    rotp = &rot[0];
-    ((MATRIX *)rot)->m[0][1] = 0;
-    ((MATRIX *)rot)->m[1][0] = 0;
-    ((MATRIX *)rot)->m[1][1] = v1;
-    ((MATRIX *)rot)->m[1][2] = 0;
-    ((MATRIX *)rot)->m[2][0] = -sin_val;
-    ((MATRIX *)rot)->m[2][1] = 0;
-    ((MATRIX *)rot)->m[2][2] = cos_val;
+    rot.m[0][2] = sin_val;
+    rot.m[0][0] = cos_val;
+    rotp = &rot;
+    rot.m[0][1] = 0;
+    rot.m[1][0] = 0;
+    rot.m[1][1] = v1;
+    rot.m[1][2] = 0;
+    rot.m[2][0] = -sin_val;
+    rot.m[2][1] = 0;
+    rot.m[2][2] = cos_val;
 
     gte_SetRotMatrix(matrix);
 
@@ -701,13 +701,13 @@ void func_8001382C(s16 angle, void *a1, void *a2)
 
     gte_stclmv(&matrix[0]);
 
-    gte_ldclmv(&rot[1]);
+    gte_ldclmv(&rot.m[0][1]);
 
     gte_rtir();
 
     gte_stclmv(&matrix[1]);
 
-    gte_ldclmv(&rot[2]);
+    gte_ldclmv(&rot.m[0][2]);
 
     gte_rtir();
 
@@ -9572,7 +9572,7 @@ extern s32 func_80052460(s32 a0, s32 a1, s32 a2);
 
 void func_8001E7E0(Unkstruct_800B5BD8 *arg0)
 {
-    s32 buf[9];
+    Unkstruct_801397B0 buf;
     u16 ox, oy;
     u8 *otp;
     RecDA34 *p;
@@ -9609,31 +9609,31 @@ void func_8001E7E0(Unkstruct_800B5BD8 *arg0)
                 tpage = (mode << 7) | (1 << 5) | ((sy & 0x100) >> 4) |
                         ((sx & 0x3C0) >> 6) | ((sy & 0x200) << 2);
             }
-            buf[0] = attr;
-            ((Unkstruct_8001E7E0 *)buf)->unk4 =
+            buf.unk0 = attr;
+            buf.unk4 =
                 p->unk8.v0.px + (ox + arg0->head.unk2E.u);
-            ((Unkstruct_8001E7E0 *)buf)->unk6 =
+            buf.unk6 =
                 p->unk8.v0.py + (oy + arg0->unk30.u);
-            ((Unkstruct_8001E7E0 *)buf)->unk8 = p->unk0.v0.unk0.v0.w;
-            ((Unkstruct_8001E7E0 *)buf)->unkA = p->unk0.v0.unk0.v0.h;
-            ((Unkstruct_8001E7E0 *)buf)->unkC = tpage;
-            ((Unkstruct_8001E7E0 *)buf)->unkE = (vx - ((tpage & 0xF) << 6)) << shift;
+            buf.unk8 = p->unk0.v0.unk0.v0.w;
+            buf.unkA = p->unk0.v0.unk0.v0.h;
+            buf.unkC = tpage;
+            buf.unkE = (vx - ((tpage & 0xF) << 6)) << shift;
             vv = vy;
             if (tpage & 0x10) {
                 tv = vv - 0x100;
-                ((Unkstruct_8001E7E0 *)buf)->unkF = tv;
+                buf.unkF = tv;
             } else {
                 tv = vv;
-                ((Unkstruct_8001E7E0 *)buf)->unkF = tv;
+                buf.unkF = tv;
             }
-            ((Unkstruct_8001E7E0 *)buf)->unk10 =
+            buf.unk10 =
                 (arg0->head.unk24.b.unk27.u < 0xE0) ? 0x160 : 0x100;
             p += 1;
-            ((Unkstruct_8001E7E0 *)buf)->unk12 = arg0->head.unk24.b.unk27.u + 0x100;
-            ((Unkstruct_8001E7E0 *)buf)->unk16 = 0x80;
-            ((Unkstruct_8001E7E0 *)buf)->unk15 = 0x80;
-            ((Unkstruct_8001E7E0 *)buf)->unk14 = 0x80;
-            func_80052460((s32)buf, (s32)otp, (u16)pri);
+            buf.unk12 = arg0->head.unk24.b.unk27.u + 0x100;
+            buf.unk16 = 0x80;
+            buf.unk15 = 0x80;
+            buf.unk14 = 0x80;
+            func_80052460((s32)&buf, (s32)otp, (u16)pri);
         } while ((id & 0xFF) != 0xFF);
     }
 }

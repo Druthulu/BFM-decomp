@@ -7,20 +7,20 @@ extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
 extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
 extern s32 func_8014C3A4(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 void func_80164ACC(s32 a0) {
-    u8 *p;
+    Unkstruct_801202A0 *p;
     s16 buf[4];
-    p = guess_g_ObjectTable;
-    if (p < p + 0x6480) {
+    p = (Unkstruct_801202A0 *)guess_g_ObjectTable;
+    if (p < p + 0x60) {
         do {
             if (func_8014C308(a0, (s32)p, 0xB, 2) != 0) {
                 if (func_8014C278(a0, (s32)p, 0x50) != 0) {
-                    guess_CopyVec3HighHalves((s32)(p + 4), (s32 *)buf);
+                    guess_CopyVec3HighHalves((s32)((u8 *)p + 4), (s32 *)buf);
                     buf[3] = 0;
                     func_8014C3A4((void *)a0, (s32)p, 0xB, (s32)buf);
-                    *(s16 *)(p + 0x60) = (s16)(*(s16 *)(p + 0x60)) / 2;
+                    p->unk5C.h.unk60.s = (s16)(p->unk5C.h.unk60.s) / 2;
                 }
             }
-            p += 0x10C;
+            p++;
         } while (p < guess_g_BoxHitCenterX);
     }
 }

@@ -233,8 +233,8 @@ void func_800CF290(void) {
     extern u8 D_800AA60C[];
 
     s32 n = guess_g_DoubleBufferIndex;
-    u8 *p0;
-    register u8 *p1 __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-hoist-sink
+    Sprt24 *p0;
+    register Sprt24 *p1 __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-hoist-sink
     u32 c5;
     u32 c64;
     register u32 c7840 __asm__("$14");  // !FAKE: pin $14 — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-hoist-sink
@@ -253,52 +253,52 @@ void func_800CF290(void) {
         u32 e1a = 0xE100008A;
 
         w = n * 24;
-        p0 = D_800D3AEC + w;
+        p0 = (Sprt24 *)(D_800D3AEC + w);
         q0 = (u32 *)(D_800D3AEC + w + 4);
         c5 = 5;
-        p0[3] = c5;
+        p0->unk0.b.len = c5;
         *q0 = e1a;
     }
     c64 = 0x64;
-    p0[0xB] = c64;
-    CAST_ALIAS(s16, p0, 0xC) = -0x100;
+    p0->code = c64;
+    CAST_ALIAS(s16, (u8 *)p0, 0xC) = -0x100;
     c = D_800D3C10_b;
     n <<= 14;
     c7840 = 0x7840;
     cm28 = -28;
-    ((Unkstruct_800CF290 *)p0)->unk12 = c7840;
-    ((Unkstruct_800CF290 *)p0)->unkE = cm28;
+    p0->clut = c7840;
+    p0->y0 = cm28;
     c38 = 0x38;
     c256 = 0x100;
-    p0[0x10] = 0;
-    p0[0x11] = c38;
-    ((Unkstruct_800CF290 *)p0)->unk14 = c256;
+    p0->u0 = 0;
+    p0->v0 = c38;
+    p0->w = c256;
     c60 = 0x60;
-    ((Unkstruct_800CF290 *)p0)->unk16 = c60;
-    p0[0xA] = c;
-    p0[9] = c;
-    p0[8] = c;
+    p0->h = c60;
+    p0->b0 = c;
+    p0->g0 = c;
+    p0->r0 = c;
 
-    p1 = D_800D3B1C + w;
+    p1 = (Sprt24 *)(D_800D3B1C + w);
     q1 = (u32 *)(D_800D3B1C + w + 4);
     {
         register u32 e1b __asm__("$8") = 0xE100008C;  // !FAKE: pin $8 — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-hoist-sink
-        p1[3] = c5;
+        p1->unk0.b.len = c5;
         *q1 = e1b;
     }
-    t = ((Unkstruct_800CF290 *)p1)->unk0;
-    p1[0xB] = c64;
+    t = p1->unk0.tag;
+    p1->code = c64;
     c = D_800D3C10_b;
-    ((Unkstruct_800CF290 *)p1)->unk12 = c7840;
-    ((Unkstruct_800CF290 *)p1)->unkC = 0;
-    ((Unkstruct_800CF290 *)p1)->unkE = cm28;
-    p1[0x10] = 0;
-    p1[0x11] = c38;
-    ((Unkstruct_800CF290 *)p1)->unk14 = c256;
-    ((Unkstruct_800CF290 *)p1)->unk16 = c60;
-    p1[0xA] = c;
-    p1[9] = c;
-    p1[8] = c;
+    p1->clut = c7840;
+    p1->x0 = 0;
+    p1->y0 = cm28;
+    p1->u0 = 0;
+    p1->v0 = c38;
+    p1->w = c256;
+    p1->h = c60;
+    p1->b0 = c;
+    p1->g0 = c;
+    p1->r0 = c;
 
     ot = (u32 *)(D_800AA60C + n);
     {
@@ -307,9 +307,9 @@ void func_800CF290(void) {
 
         m24 = 0xFFFFFF;
         mFF = 0xFF000000;
-        ((Unkstruct_800CF290 *)p1)->unk0 = (t & mFF) | (*ot & m24);
+        p1->unk0.tag = (t & mFF) | (*ot & m24);
         *ot = (*ot & mFF) | ((u32)p1 & m24);
-        ((Unkstruct_800CF290 *)p0)->unk0 = (((Unkstruct_800CF290 *)p0)->unk0 & mFF) | (*ot & m24);
+        p0->unk0.tag = (p0->unk0.tag & mFF) | (*ot & m24);
         *ot = (*ot & mFF) | ((u32)p0 & m24);
     }
 }

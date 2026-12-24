@@ -153,7 +153,7 @@ void func_800CB168(void *arg0) {
     extern u16 D_80126BCC;
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 
-    u32 *obj = (u32 *)arg0;
+    Unkstruct_8011D030 *obj = (Unkstruct_8011D030 *)arg0;
     s16 *pb;
     s32 state;
     s32 r;
@@ -161,7 +161,7 @@ void func_800CB168(void *arg0) {
     u16 v2a;
 
     if (D_80078EC1 == 3) {
-        state = CAST_ALIAS(s32, obj, 12);
+        state = CAST_ALIAS(s32, (u8 *)obj, 0x30);
         if (state == 1) {
             goto L1DC;
         }
@@ -175,34 +175,34 @@ void func_800CB168(void *arg0) {
 
 L1B0:
         r = rand();
-        ((Unkstruct_8011D030 *)obj)->unk18.i.hi.u = r & 0xFFF;
-        ((Unkstruct_8011D030 *)obj)->unk24.w.unk2A.u = (r & 1) + 2;
-        CAST_ALIAS(s32, obj, 12) = CAST_ALIAS(s32, obj, 12) + 1;
+        obj->unk18.i.hi.u = r & 0xFFF;
+        obj->unk24.w.unk2A.u = (r & 1) + 2;
+        CAST_ALIAS(s32, (u8 *)obj, 0x30) = CAST_ALIAS(s32, (u8 *)obj, 0x30) + 1;
         goto L288;
 
 L1DC:
-        if ((CAST_MISALIGNED(s32, obj, 7))++ & 3) {
+        if ((CAST_MISALIGNED(s32, (u8 *)obj, 0x1C))++ & 3) {
             goto L288;
         }
         ret = func_80146AB4(0x23, (s32)arg0, 0, 0, 0,
-                            ((Unkstruct_8011D030 *)obj)->unk10.i.hi.s,
+                            obj->unk10.i.hi.s,
                             CAST_SIGN(s16, (s32)obj, 0x1A) |
-                                (((((Unkstruct_8011D030 *)obj)->unk24.w.unk28.u)++ & 7) << 16));
+                                (((obj->unk24.w.unk28.u)++ & 7) << 16));
         if (ret == 0) {
-            ((Unkstruct_8011D030 *)obj)->unk24.w.unk2A.u = 0;
+            obj->unk24.w.unk2A.u = 0;
         }
-        v2a = ((Unkstruct_8011D030 *)obj)->unk24.w.unk2A.u - 1;
-        ((Unkstruct_8011D030 *)obj)->unk24.w.unk2A.u = v2a;
+        v2a = obj->unk24.w.unk2A.u - 1;
+        obj->unk24.w.unk2A.u = v2a;
         if ((s16)v2a > 0) {
             goto L288;
         }
-        CAST_MISALIGNED(s32, obj, 7) = 0x10;
-        CAST_ALIAS(s32, obj, 12) = CAST_ALIAS(s32, obj, 12) + 1;
+        CAST_MISALIGNED(s32, (u8 *)obj, 0x1C) = 0x10;
+        CAST_ALIAS(s32, (u8 *)obj, 0x30) = CAST_ALIAS(s32, (u8 *)obj, 0x30) + 1;
         goto L288;
 
 L270:
-        if (--CAST_MISALIGNED(s32, obj, 7) == 0) {
-            CAST_ALIAS(s32, obj, 12) = 0;
+        if (--CAST_MISALIGNED(s32, (u8 *)obj, 0x1C) == 0) {
+            CAST_ALIAS(s32, (u8 *)obj, 0x30) = 0;
         }
 
 L288:

@@ -279,21 +279,21 @@ extern u8 D_800CE230[];
 
 
 void func_800CD1D4(Ent_80164930_80164930 *s1) {
-    s32 *s0;
+    Unkstruct_800B5BD8 *s0;
     Unkstruct_80126B58 *s2;
     RenderHead *v0;
 
     s2 = (Unkstruct_80126B58 *)((s32 *)s1->unk4C.val);
-    s0 = (s32 *)((s32 (*)(void))func_80146578)();
+    s0 = (Unkstruct_800B5BD8 *)((s32 (*)(void))func_80146578)();
     s1->unk20.val = (s32)s0;
     if (s0 != NULL) {
-        func_8001CC3C((s32)s0, D_800CE1E8, 0x238, 0x180);
-        *(u8 *)((s32)s0 + 0x27) = 0x21;
-        CAST_MISALIGNED(s32, s0, 1) |= 0x40000000;
+        func_8001CC3C(s0, D_800CE1E8, 0x238, 0x180);
+        s0->head.unk24.b.unk27.u = 0x21;
+        CAST_MISALIGNED(s32, (u8 *)s0, 4) |= 0x40000000;
         guess_TransformPosByObjMatrix((s32)s2, (s32)((u8 *)s1 + 0x4));
         func_800CD5EC(s1);
         v0 = (RenderHead *)s2->unk20.val;
-        { RenderHead *d = (RenderHead *)s0, *s = (RenderHead *)v0; d->unk10.m = s->unk10.m; }
+        { RenderHead *d = &s0->head, *s = (RenderHead *)v0; d->unk10.m = s->unk10.m; }
         s1->unk60.u = s2->unk100;
         s1->unk62.u = s2->unk102;
         s1->unk64.u = s2->unk104;

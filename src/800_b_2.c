@@ -6876,7 +6876,7 @@ s32 func_80034CF0(Unkstruct_80034DFC *p) {
     s32 idx = D_8006AEFC;
     u8 saved = D_8006AEF5;
     s32 limit = D_8006AEF8;
-    u8 *self;
+    Unkstruct_80034DFC *self;
     s32 f28;
     s32 oldIdx;
     s32 ret;
@@ -6892,31 +6892,31 @@ s32 func_80034CF0(Unkstruct_80034DFC *p) {
         return 0;
     }
 
-    self = D_80076118 + D_8006AEFC * 0x30;
+    self = (Unkstruct_80034DFC *)(D_80076118 + D_8006AEFC * 0x30);
 
-    ((Unkstruct_80034DFC *)self)->unk8 = p->unk8;
-    ((Unkstruct_80034DFC *)self)->unkC = p->unkC;
-    ((Unkstruct_80034DFC *)self)->unk10 = p->unk10;
-    ((Unkstruct_80034DFC *)self)->unk14 = p->unk14;
-    ((Unkstruct_80034DFC *)self)->unk18 = p->unk18;
-    ((Unkstruct_80034DFC *)self)->unk1C = p->unk1C;
-    ((Unkstruct_80034DFC *)self)->unk20 = p->unk20;
-    ((Unkstruct_80034DFC *)self)->unk24 = p->unk24;
+    self->unk8 = p->unk8;
+    self->unkC = p->unkC;
+    self->unk10 = p->unk10;
+    self->unk14 = p->unk14;
+    self->unk18 = p->unk18;
+    self->unk1C = p->unk1C;
+    self->unk20 = p->unk20;
+    self->unk24 = p->unk24;
     f28 = p->unk28;
 
-    self[0] = 1;
-    self[1] = 0;
-    self[2] = 0;
-    self[3] = 0;
-    self[7] = 1;
+    self->unk0 = 1;
+    self->unk1 = 0;
+    self->unk2 = 0;
+    self->unk3 = 0;
+    self->unk7 = 1;
 
     oldIdx = D_8006AEFC;
     D_8006AEFC = idx;
     D_8006AEF5 = saved;
 
     ret = oldIdx + 1;
-    ((Unkstruct_80034DFC *)self)->unk28 = f28;
-    ((Unkstruct_80034DFC *)self)->unk2C = oldIdx;
+    self->unk28 = f28;
+    self->unk2C = oldIdx;
     return ret;
 }
 
@@ -6926,8 +6926,8 @@ extern s32 D_8006AEFC;
 extern u8 D_80076118[];
 
 void func_80034DFC(short arg0) {
-    u8 *cur;
-    u8 *src;
+    Unkstruct_80034DFC *cur;
+    Unkstruct_80034DFC *src;
     u8 saved;
     s32 i;
     s32 next;
@@ -6937,37 +6937,37 @@ void func_80034DFC(short arg0) {
         return;
     }
     i = (short)(arg0 - 1);
-    cur = D_80076118 + i * 0x30;
+    cur = (Unkstruct_80034DFC *)(D_80076118 + i * 0x30);
     saved = D_8006AEF5;
     D_8006AEF5 = 1;
-    if (cur[0] != 0) {
-        cur[0] = 0;
-        cur[1] = 1;
-        if (i != D_8006AEF8 && cur[7] != 0) {
+    if (cur->unk0 != 0) {
+        cur->unk0 = 0;
+        cur->unk1 = 1;
+        if (i != D_8006AEF8 && cur->unk7 != 0) {
             next = i + 1;
             goto check;
             for (;;) {
-                src = D_80076118 + next * 0x30;
-                cur[0] = src[0];
-                cur[1] = src[1];
-                cur[2] = src[2];
-                cur[3] = src[3];
-                cur[4] = src[4];
-                cur[5] = src[5];
-                cur[6] = src[6];
-                cur[7] = src[7];
-                ((Unkstruct_80034DFC *)cur)->unk8 = ((Unkstruct_80034DFC *)src)->unk8;
-                ((Unkstruct_80034DFC *)cur)->unkC = ((Unkstruct_80034DFC *)src)->unkC;
-                ((Unkstruct_80034DFC *)cur)->unk10 = ((Unkstruct_80034DFC *)src)->unk10;
-                ((Unkstruct_80034DFC *)cur)->unk14 = ((Unkstruct_80034DFC *)src)->unk14;
-                ((Unkstruct_80034DFC *)cur)->unk18 = ((Unkstruct_80034DFC *)src)->unk18;
-                ((Unkstruct_80034DFC *)cur)->unk1C = ((Unkstruct_80034DFC *)src)->unk1C;
-                ((Unkstruct_80034DFC *)cur)->unk20 = ((Unkstruct_80034DFC *)src)->unk20;
-                ((Unkstruct_80034DFC *)cur)->unk24 = ((Unkstruct_80034DFC *)src)->unk24;
+                src = (Unkstruct_80034DFC *)(D_80076118 + next * 0x30);
+                cur->unk0 = src->unk0;
+                cur->unk1 = src->unk1;
+                cur->unk2 = src->unk2;
+                cur->unk3 = src->unk3;
+                cur->unk4 = src->unk4;
+                cur->unk5 = src->unk5;
+                cur->unk6 = src->unk6;
+                cur->unk7 = src->unk7;
+                cur->unk8 = src->unk8;
+                cur->unkC = src->unkC;
+                cur->unk10 = src->unk10;
+                cur->unk14 = src->unk14;
+                cur->unk18 = src->unk18;
+                cur->unk1C = src->unk1C;
+                cur->unk20 = src->unk20;
+                cur->unk24 = src->unk24;
                 nn = next + 1;
-                ((Unkstruct_80034DFC *)cur)->unk28 = ((Unkstruct_80034DFC *)src)->unk28;
-                ((Unkstruct_80034DFC *)cur)->unk2C = ((Unkstruct_80034DFC *)src)->unk2C;
-                ((void (*)(s32, s32)) ((Unkstruct_80034DFC *)src)->unk28)(nn, i + 1);
+                cur->unk28 = src->unk28;
+                cur->unk2C = src->unk2C;
+                ((void (*)(s32, s32)) src->unk28)(nn, i + 1);
                 i = next;
                 cur = src;
                 next = nn;

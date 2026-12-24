@@ -1543,7 +1543,7 @@ extern s32 D_80181E44;
 extern s16 D_80181E78;
 extern s16 D_80181E76;
 extern s16 D_80181E74;
-extern void func_801647A4(int param_1);
+extern void func_801647A4(Ent_80164930_80164930 *param_1);
 extern void func_80164ACC(s32 a0);
 extern void func_80164864(Ent_80164930_80164930 *a0);
 extern void func_80164930(Ent_80164930_80164930 *param_1);

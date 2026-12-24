@@ -5148,15 +5148,15 @@ extern Poly12Obj D_801F88B8[4];
 
 s32 func_801A7CDC(Unkstruct_8011DB30 *a0)
 {
-    void *v1;
+    Unkstruct_8001C9D0 *v1;
     s32 r;
 
     a0->unk30.val.s = LOW(D_801F88B8[0].c0);
-    v1 = a0->unk20.p;
-    ((Unkstruct_8001C9D0 *)v1)->head.unk18.w.unk1A.u = 0x2000;
-    ((Unkstruct_8001C9D0 *)v1)->head.unk18.w.unk18.u = 0x2000;
-    v1 = a0->unk20.p;
-    ((Unkstruct_8001C9D0 *)v1)->head.unk2C.u = 0xC040;
+    v1 = (Unkstruct_8001C9D0 *)a0->unk20.p;
+    v1->head.unk18.w.unk1A.u = 0x2000;
+    v1->head.unk18.w.unk18.u = 0x2000;
+    v1 = (Unkstruct_8001C9D0 *)a0->unk20.p;
+    v1->head.unk2C.u = 0xC040;
     a0->unk1C.s = 1;
     r = 5;
     a0->unk2.s = (s16)r;
@@ -9331,7 +9331,7 @@ void func_801ADC40(u8 *a0)
     VEC32_801ADC40 vec; /* sp+0x18 */
     MTX_801ADC40 mtx;  /* sp+0x28 */
     s32 flag;          /* sp+0x48 */
-    s32 v1;
+    Unkstruct_8001C9D0 *v1;
 
     sv.vx = (rand() & 0x7FF) - 0x400;
     sv.vy = rand() & 0xFFF;
@@ -9351,8 +9351,8 @@ void func_801ADC40(u8 *a0)
 
     a0 = func_801290DC(0x2E, (u8 *)&sv);
     if (a0 != 0) {
-        v1 = *(s32 *)(a0 + 0x20);
-        ((Unkstruct_8001C9D0 *)v1)->head.unk2C.u = 0xC020;
+        v1 = (Unkstruct_8001C9D0 *)(*(s32 *)(a0 + 0x20));
+        v1->head.unk2C.u = 0xC020;
         vec.vx = 0;
         vec.vy = 0;
         vec.vz = 0x300000;

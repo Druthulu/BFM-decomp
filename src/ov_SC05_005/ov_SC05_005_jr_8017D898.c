@@ -3566,7 +3566,7 @@ void func_8017FD44(s32 a0) {
 }
 
 
-extern s32 func_80180C0C(s32 a0, SVECTOR *a1, s32 a2);
+extern s32 func_80180C0C(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 extern void func_80180F3C(void *a0);
 extern s32 func_801809F0(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);

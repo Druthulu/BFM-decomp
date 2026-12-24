@@ -502,7 +502,7 @@ extern void func_801303A0(Unkstruct_801202A0 *a0);
 extern void func_801303EC(Unkstruct_801202A0 *a0);
 extern void func_80143CD4(Unkstruct_801202A0 *a0);
 extern void func_800CB0E8(s32 a0);
-extern void func_80130438(s32 a0);
+extern void func_80130438(Unkstruct_801202A0 *a0);
 extern void func_801319E0(Unkstruct_801202A0 *arg0);
 extern int guess_HandleActorEventDefault(int, int);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
@@ -6791,24 +6791,24 @@ void func_80165240(void *param_1, void *param_2, CVECTOR *param_3)
 
     extern u8  D_80180FB4[];
     extern u32 D_80180FD4, D_80180FD8, D_80180FDC, D_80180FE0;
-    u8 prim[0x40];   /* $sp+0x10 .. 0x50 */
+    S16F18 prim;   /* $sp+0x10 .. 0x50 */
     u8 mat[0x20];    /* $sp+0x50 .. 0x70 */
-    u8 *p = prim;
+    u8 *p = (u8 *)&prim;
 
     func_80017DC4(param_2, mat);
     ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &D_80180FB4[0x00], p);
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &D_80180FB4[0x08], prim + 0x08);
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &D_80180FB4[0x10], prim + 0x10);
-    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &D_80180FB4[0x18], prim + 0x18);
+    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &D_80180FB4[0x08], &prim.v[1]);
+    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &D_80180FB4[0x10], &prim.v[2]);
+    ((void (*)(void *, void *, void *))ApplyMatrixSV)(mat, &D_80180FB4[0x18], &prim.v[3]);
 
-    ((Unkstruct_80165240_2 *)prim)->v[0].vz = 3;
-    prim[0x38] = 0x2c;
-    ((Unkstruct_80165240_2 *)prim)->unk20.v1.unk0 = D_80180FDC;
-    ((Unkstruct_80165240_2 *)prim)->unk20.v1.unk4 = D_80180FD4;
-    ((Unkstruct_80165240_2 *)prim)->unk20.v1.unk8 = D_80180FE0;
-    ((Unkstruct_80165240_2 *)prim)->unk20.v1.unkC = D_80180FD8;
-    *(CVECTOR *)(prim + 0x30) = *(CVECTOR *)param_3;
-    ((Unkstruct_80165240_2 *)prim)->attr = 0x50000000;
+    prim.v[0].vz = 3;
+    prim.clut = 0x2c;
+    prim.unk20.v1.unk0 = D_80180FDC;
+    prim.unk20.v1.unk4 = D_80180FD4;
+    prim.unk20.v1.unk8 = D_80180FE0;
+    prim.unk20.v1.unkC = D_80180FD8;
+    prim.unk30.c = *(CVECTOR *)param_3;
+    prim.attr = 0x50000000;
 
     func_80016ED4(p);
 }

@@ -664,9 +664,9 @@ void func_800CBF28(Ent_80164930_80164930 *p1)
 {
     Unkstruct_800B5BD8 *v0;
     Unkstruct_800B5BD8 *r;
-    s32 base;  /* $s1 */
+    Poly12Obj *base;  /* $s1 */
 
-    base = (s32)&D_800CC250;
+    base = (Poly12Obj *)((s32)&D_800CC250);
     v0 = ((s32 (*)(void))func_80146578)();
     r = (s32)v0;
     p1->unk20.s = v0;

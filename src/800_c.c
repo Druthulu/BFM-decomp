@@ -2310,16 +2310,16 @@ void func_80037F3C(void)
     extern void func_8003B250(s32, void *);
 
     u8 *p;
-    u8 *base;
+    Unkstruct_80037F3C *base;
     s32 i;
 
-    base = D_800C6DD0;
-    for (i = 0; i < 0x10; i++, base += 0x60) {
-        if (base[0x5A] != 0 && base[0x5D] != 0) {
-            func_8003B250(i, base + 0x10);
-            ((Unkstruct_80037F3C *)base)->attr.unk4 = 0;
-            base[0x5D] = 0;
-            base[0x5E] = 0;
+    base = (Unkstruct_80037F3C *)D_800C6DD0;
+    for (i = 0; i < 0x10; i++, base++) {
+        if (base->unk5A != 0 && base->unk5D != 0) {
+            func_8003B250(i, &base->attr);
+            base->attr.unk4 = 0;
+            base->unk5D = 0;
+            base->unk5E = 0;
         }
     }
 }
@@ -2345,7 +2345,7 @@ void func_80037FC4(void)
 
     u8 *p;
     s32 i;
-    u8 *base;
+    Unkstruct_80037F3C *base;
 
     if (D_800A4F1D == 0) {
         func_80038A58();
@@ -2370,13 +2370,13 @@ void func_80037FC4(void)
         D_800A2BA0 &= 0xFF0000;
     }
 
-    base = D_800C6DD0;
-    for (i = 0; i < 0x10; i++, base += 0x60) {
-        if (base[0x5A] != 0 && base[0x5D] != 0) {
-            func_8003B250(i, base + 0x10);
-            ((Unkstruct_80037F3C *)base)->attr.unk4 = 0;
-            base[0x5D] = 0;
-            base[0x5E] = 0;
+    base = (Unkstruct_80037F3C *)D_800C6DD0;
+    for (i = 0; i < 0x10; i++, base++) {
+        if (base->unk5A != 0 && base->unk5D != 0) {
+            func_8003B250(i, &base->attr);
+            base->attr.unk4 = 0;
+            base->unk5D = 0;
+            base->unk5E = 0;
         }
     }
 
@@ -2431,22 +2431,22 @@ extern void func_80038838(void *arg0);
 
 s32 func_80038210(s32 a0, s16 a1, s32 a2)
 {
-    u8 *entry;
+    Unkstruct_80039C70 *entry;
     s32 i;
     s32 k;
     u8 *q;
     s32 v1;
 
-    entry = D_800B9CD8;
-    for (i = 0; i < 2; i++, entry += 0x1FC) {
-        if (entry[0x1FB] == 0) {
-            D_800A6428 = entry + 0x1BA;
-            ((Unkstruct_80039C70 *)entry)->unk0.v1.unk0 = a0;
-            ((Unkstruct_80039C70 *)entry)->unk1EC = a1;
-            ((Unkstruct_80039C70 *)entry)->unk1E8 = a2;
-            *(u8 **)(entry + 0x1D8) = D_800C1320;
-            *(u8 **)(entry + 0x1DC) = D_800C1320 + 0x20;
-            *(u8 **)(entry + 0x1E0) = D_800C1320 + 0x820;
+    entry = (Unkstruct_80039C70 *)D_800B9CD8;
+    for (i = 0; i < 2; i++, entry++) {
+        if (entry->unk1FB == 0) {
+            D_800A6428 = &entry->unk1BA;
+            entry->unk0.v1.unk0 = a0;
+            entry->unk1EC = a1;
+            entry->unk1E8 = a2;
+            entry->unk1D8 = D_800C1320;
+            entry->unk1DC = D_800C1320 + 0x20;
+            entry->unk1E0 = D_800C1320 + 0x820;
             if (func_80038698(entry) != 0) {
                 return -1;
             }
@@ -2454,11 +2454,11 @@ s32 func_80038210(s32 a0, s16 a1, s32 a2)
                 return -1;
             }
             func_80038838(entry);
-            v1 = ((Unkstruct_80039C70 *)entry)->unk0.v1.unk0;
-            entry[0x1FB] = 1;
-            ((Unkstruct_80039C70 *)entry)->unk4 = v1;
-            entry[0x1FA] = 0;
-            for (k = 0xF, q = entry + 0xF; k >= 0; k--, q--) {
+            v1 = entry->unk0.v1.unk0;
+            entry->unk1FB = 1;
+            entry->unk4 = v1;
+            entry->unk1FA = 0;
+            for (k = 0xF, q = (u8 *)entry + 0xF; k >= 0; k--, q--) {
                 q[0x1BA] = 0;
             }
             return i;
@@ -3199,7 +3199,7 @@ s32 func_80038FC4(u8 **a0) {
 
 s32 func_80038FFC(s32 *param_1) {
     extern void func_80039B20(s32 *, s32);
-    extern void func_80039308(s32 *, s32);
+    extern void func_80039308(Unkstruct_80039C70 *, s32);
     extern void func_80039C5C(s32 *, s32);
     extern void func_80039F50(s32 *, s32);
     extern void func_8003A098(s32 *, s32);
@@ -3393,15 +3393,15 @@ extern u8 D_800C6DDD[];
 extern s32 D_800C7D20;
 extern s32 D_800C7D2C;
 
-void func_80039308(u8 **arg0, s16 arg1) {
+void func_80039308(Unkstruct_80039C70 *arg0, s16 arg1) {
     u8 *src;
     u8 *s0;
-    u8 *t9;
+    VagAtr *t9;
     u8 *a3;
     u8 *t1;
     u8 *a1p;
     u8 *a0p;
-    u8 *p;
+    Unkstruct_80037F3C *p;
     Unkstruct_80039308_3 *q;
     u8 *r;
     u8 *tb;
@@ -3452,10 +3452,10 @@ void func_80039308(u8 **arg0, s16 arg1) {
     s32 c7;
     u32 gx;
 
-    src = *arg0;
-    *arg0 = src + 1;
+    src = arg0->unk0.v2.unk0;
+    arg0->unk0.v2.unk0 = src + 1;
     b2 = src[0];
-    *arg0 = src + 2;
+    arg0->unk0.v2.unk0 = src + 2;
     b3 = src[1];
 
     if (b3 != 0) {
@@ -3465,12 +3465,12 @@ void func_80039308(u8 **arg0, s16 arg1) {
             b4 = *s0;
             n = b4;
             v = n * 0x10;
-            t9 = *(u8 **)((u8 *)arg0 + 0x1E0) + n * 0x200;
-            cnt = *(*(u8 **)((u8 *)arg0 + 0x1DC) + v);
+            t9 = (VagAtr *)((u8 *)arg0->unk1E0 + n * 0x200);
+            cnt = *((u8 *)arg0->unk1DC + v);
             if (cnt != 0) {
                 u26 = b2;
                 do {
-                    if (u26 >= t9[6] && u26 <= t9[7]) {
+                    if (u26 >= t9->min && u26 <= t9->max) {
                         t2 = 0x100;
                         t3 = 0;
                         t5 = 0;
@@ -3501,7 +3501,7 @@ void func_80039308(u8 **arg0, s16 arg1) {
                             a3 += 0x60;
                         } while (t0 < 0x10);
                         if (t5 == 0) {
-                            if (*t9 >= t2) {
+                            if (t9->prior >= t2) {
                                 t7 = t3 - 1;
                             } else {
                                 a1p = D_800762B0;
@@ -3522,37 +3522,37 @@ void func_80039308(u8 **arg0, s16 arg1) {
                             }
                         }
                         if (t7 >= 0) {
-                            p = &D_800C6DD0[t7 * 0x60];
-                            q = (Unkstruct_80039308_3 *)(p + 0x10);
-                            p[0xD] = *t9;
-                            if (p[0x5C] != 0 && ((Unkstruct_80037F3C *)p)->unk8 == b4 && p[0xC] == i &&
-                                *(s16 *)(((Unkstruct_80037F3C *)p)->unk50 + 0x1EC) == ((Unkstruct_80039C70 *)arg0)->unk1EC) {
-                                ((Unkstruct_80037F3C *)p)->attr.unk4 = 0x13;
+                            p = (Unkstruct_80037F3C *)&D_800C6DD0[t7 * 0x60];
+                            q = &p->attr;
+                            p->unkD = t9->prior;
+                            if (p->unk5C != 0 && p->unk8 == b4 && p->unkC == i &&
+                                *(s16 *)(p->unk50 + 0x1EC) == arg0->unk1EC) {
+                                p->attr.unk4 = 0x13;
                             } else {
-                                tmp = ((Unkstruct_80039308_4 *)t9)->unk16 - 1;
-                                tbl = (Unkstruct_80039308_5 *)(*(u8 **)((u8 *)arg0 + 0x1DC) + (tmp >> 1) * 0x10);
+                                tmp = t9->vag - 1;
+                                tbl = (Unkstruct_80039308_5 *)((u8 *)arg0->unk1DC + (tmp >> 1) * 0x10);
                                 if (tmp & 1) {
                                     x = tbl->unkE << 3;
                                 } else {
                                     x = tbl->unkC << 3;
                                 }
                                 q->unk1C = x;
-                                q->unk3A = ((Unkstruct_80039308_4 *)t9)->unk10;
-                                q->unk3C = ((Unkstruct_80039308_4 *)t9)->unk12;
+                                q->unk3A = t9->adsr1;
+                                q->unk3C = t9->adsr2;
                                 q->unk4 = 0x6009F;
                             }
                             gx = s0[1];
                             gx -= 0x100;
                             v = b3 * (u8)gx;
                             v >>= 7;
-                            v = v * t9[2];
+                            v = v * t9->vol;
                             v >>= 7;
                             v = D_8006ACD8[v];
-                            v = v * ((Unkstruct_80039C70 *)arg0)->unk1F2;
+                            v = v * arg0->unk1F2;
                             v >>= 7;
                             if (D_800A4F19 != 0) {
                                 bb = s0[4];
-                                pan1 = bb + t9[3]; pan1 -= 0x40;
+                                pan1 = bb + t9->pan; pan1 -= 0x40;
                                 cc = pan1;
                                 if (pan1 < 0) {
                                     cc = 0;
@@ -3568,21 +3568,21 @@ void func_80039308(u8 **arg0, s16 arg1) {
                             } else {
                                 s17 = s18 = v * 0x2D41 >> 14;
                             }
-                            q->unk8 = (u32)((s16)s17 * ((Unkstruct_80039C70 *)arg0)->unk10) >> 14;
-                            q->unkA = (u32)((s16)s18 * ((Unkstruct_80039C70 *)arg0)->unk10) >> 14;
+                            q->unk8 = (u32)((s16)s17 * arg0->unk10) >> 14;
+                            q->unkA = (u32)((s16)s18 * arg0->unk10) >> 14;
                             pan = *(s16 *)(s0 + 2);
                             vol = b2 * 0x100;
                             if (pan >= 0x41) {
-                                vol = (b2 * 0x100) + (u32)((pan - 0x40) * t9[0xD] * 4);
+                                vol = (b2 * 0x100) + (u32)((pan - 0x40) * t9->pbmax * 4);
                             } else if (pan < 0x40) {
-                                vol = (b2 * 0x100) - (u32)((0x40 - pan) * t9[0xC] * 4);
+                                vol = (b2 * 0x100) - (u32)((0x40 - pan) * t9->pbmin * 4);
                             }
-                            tmp2 = t9[4] * 0x100 - t9[5];
-                            ((Unkstruct_80037F3C *)p)->unk54 = tmp2;
+                            tmp2 = t9->center * 0x100 - t9->shift;
+                            p->unk54 = tmp2;
                             tmp2 -= 0x3C00;
                             vol -= (u32)tmp2;
-                            p[0x58] = t9[0xC];
-                            p[0x59] = t9[0xD];
+                            p->unk58 = t9->pbmin;
+                            p->unk59 = t9->pbmax;
                             vv = (u16)vol;
                             if (vv >= 0x5301) {
                                 q->unk14 = 0x3FFF;
@@ -3591,11 +3591,11 @@ void func_80039308(u8 **arg0, s16 arg1) {
                                 prod *= D_8006ABD8[(vv & 0xFE) / 2];
                                 q->unk14 = prod >> 15;
                             }
-                            p[0x5D] = 1;
+                            p->unk5D = 1;
                             D_800A2B98 &= ~((PrimTag *)q)->w;
                             D_800C7D20 |= ((PrimTag *)q)->w;
                             D_800762B4[t7] = 1;
-                            if (t9[1] & 4) {
+                            if (t9->mode & 4) {
                                 D_800A2BA0 &= ~((PrimTag *)q)->w;
                                 D_800C7D2C |= ((PrimTag *)q)->w;
                             } else {
@@ -3604,7 +3604,7 @@ void func_80039308(u8 **arg0, s16 arg1) {
                             }
                             idx1 = t7;
                             r = &D_800C6DD0[idx1 * 0x60];
-                            p = r;
+                            p = (Unkstruct_80037F3C *)r;
                             if (r[0x5A] != 0) {
                                 coff = *(s16 *)&r[6] * 26;
                                 *(u8 *)(*(u32 *)&r[0x50] + coff + idx1 + 0x23) = 0;
@@ -3612,24 +3612,24 @@ void func_80039308(u8 **arg0, s16 arg1) {
                             }
                             r = 0;
                             *(s0 + idx1 + 9) = 1;
-                            ((Unkstruct_80037F3C *)p)->unk4 = b2;
-                            ((Unkstruct_80037F3C *)p)->unk8 = b4;
-                            p[0xC] = i;
-                            p[0x5C] = 1;
-                            ((Unkstruct_80037F3C *)p)->unk0 = s17;
-                            ((Unkstruct_80037F3C *)p)->unk2 = s18;
-                            ((Unkstruct_80037F3C *)p)->unk6 = arg1;
-                            ((Unkstruct_80037F3C *)p)->unk50 = (u32)arg0;
-                            p[0x5B] = 1;
-                            if (*((u8 *)arg0 + 0x1F4) != 0) {
-                                p[0x5A] = 2;
+                            p->unk4 = b2;
+                            p->unk8 = b4;
+                            p->unkC = i;
+                            p->unk5C = 1;
+                            p->unk0 = s17;
+                            p->unk2 = s18;
+                            p->unk6 = arg1;
+                            p->unk50 = (u32)arg0;
+                            p->unk5B = 1;
+                            if (arg0->unk1F4 != 0) {
+                                p->unk5A = 2;
                             } else {
-                                p[0x5A] = 1;
+                                p->unk5A = 1;
                             }
                         }
                     }
                     i++;
-                    t9 += 0x20;
+                    t9++;
                 } while (i < cnt);
             }
         }
@@ -3911,7 +3911,7 @@ void func_8003A0E4(Unkstruct_80039C70 *arg0, s16 arg1) {
     u8 *src;
     Unkstruct_80039C70_2 *t2;
     u8 *t1;
-    u8 *a2;
+    Unkstruct_80037F3C *a2;
     Unkstruct_80039308_3 *a1;
     s32 i;
     s32 pan;
@@ -3926,26 +3926,26 @@ void func_8003A0E4(Unkstruct_80039C70 *arg0, s16 arg1) {
     t2->unk2 = src[0] & 0x7F;
     for (i = 0; i < 16; i++) {
         if (*t1++ != 0) {
-            a2 = D_800C6DD0 + i * 0x60;
-            vol = ((Unkstruct_80037F3C *)a2)->unk4 << 8;
+            a2 = (Unkstruct_80037F3C *)(D_800C6DD0 + i * 0x60);
+            vol = a2->unk4 << 8;
             pan = t2->unk2;
             if (pan >= 65) {
-                vol += (u32)((pan - 64) * a2[0x59] * 4);
+                vol += (u32)((pan - 64) * a2->unk59 * 4);
             } else if (pan < 64) {
-                vol -= (u32)((64 - pan) * a2[0x58] * 4);
+                vol -= (u32)((64 - pan) * a2->unk58 * 4);
             }
-            tmp = ((Unkstruct_80037F3C *)a2)->unk54 - 0x3C00;
+            tmp = a2->unk54 - 0x3C00;
             vol -= tmp;
-            a1 = (Unkstruct_80039308_3 *)(a2 + 0x10);
+            a1 = &a2->attr;
             if (vol >= 0x5301) {
-                ((Unkstruct_80037F3C *)a2)->attr.unk14 = 0x3FFF;
+                a2->attr.unk14 = 0x3FFF;
             } else {
                 prod = D_8006AB30[vol >> 8];
                 prod *= D_8006ABD8[(vol & 0xFE) / 2];
-                ((Unkstruct_80037F3C *)a2)->attr.unk14 = prod >> 15;
+                a2->attr.unk14 = prod >> 15;
             }
             *(u32 *)((u8 *)a1 + 4) |= 0x10;
-            a2[0x5D] = 1;
+            a2->unk5D = 1;
         }
     }
 }

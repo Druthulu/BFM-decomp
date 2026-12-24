@@ -315,7 +315,7 @@ void func_800CB8A0(Unkstruct_8011D030 *a0) {
 
     s16 vecA[4];
     s16 rot[4];
-    u8 info[0x38];
+    Src_80016C28 info;
     u8 s2vec[0x20];
     s16 mtx[16];
     u16 fld;
@@ -339,31 +339,31 @@ void func_800CB8A0(Unkstruct_8011D030 *a0) {
     func_800D20C0(vecA, rot, 5);
     func_800D23D0(rot);
 
-    ((Src_80016C28 *)info)->unk0.v0.v[1].vz = 0;
-    ((Src_80016C28 *)info)->unk0.v0.v[1].vy = 0;
-    ((Src_80016C28 *)info)->unk0.v0.v[1].vx = 0;
-    ((Src_80016C28 *)info)->unk0.v0.v[3].vz = 0;
-    ((Src_80016C28 *)info)->unk0.v0.v[2].vz = 0;
-    ((Src_80016C28 *)info)->unk0.v0.v[0].vz = 0;
+    info.unk0.v0.v[1].vz = 0;
+    info.unk0.v0.v[1].vy = 0;
+    info.unk0.v0.v[1].vx = 0;
+    info.unk0.v0.v[3].vz = 0;
+    info.unk0.v0.v[2].vz = 0;
+    info.unk0.v0.v[0].vz = 0;
 
     fld2 = a0->unk24.w.unk28.u;
 
-    ((Src_80016C28 *)info)->unk20.v0.unk24.v2.unk2 = 0;
-    ((Src_80016C28 *)info)->unk20.v0.unk20.v1.unk2 = 0;
-    ((Src_80016C28 *)info)->unk20.v0.unk20.v1.unk1 = 0;
-    ((Src_80016C28 *)info)->unk20.v0.unk20.v1.unk0 = 0;
-    ((Src_80016C28 *)info)->unk20.v0.unk28.v1.unk2 = 0;
-    ((Src_80016C28 *)info)->unk20.v0.unk28.v1.unk1 = 0;
-    ((Src_80016C28 *)info)->unk20.v0.unk28.v1.unk0 = 0;
-    ((Src_80016C28 *)info)->unk20.v0.unk2C.v1.unk2 = 0;
-    ((Src_80016C28 *)info)->unk20.v0.unk2C.v1.unk1 = 0;
-    ((Src_80016C28 *)info)->unk20.v0.unk2C.v1.unk0 = 0;
-    ((Src_80016C28 *)info)->flags.u = 0x50000000;
+    info.unk20.v0.unk24.v2.unk2 = 0;
+    info.unk20.v0.unk20.v1.unk2 = 0;
+    info.unk20.v0.unk20.v1.unk1 = 0;
+    info.unk20.v0.unk20.v1.unk0 = 0;
+    info.unk20.v0.unk28.v1.unk2 = 0;
+    info.unk20.v0.unk28.v1.unk1 = 0;
+    info.unk20.v0.unk28.v1.unk0 = 0;
+    info.unk20.v0.unk2C.v1.unk2 = 0;
+    info.unk20.v0.unk2C.v1.unk1 = 0;
+    info.unk20.v0.unk2C.v1.unk0 = 0;
+    info.flags.u = 0x50000000;
 
     ang = (s16)fld2 >> 6;
     ang = ang + 0x60;
-    ((Src_80016C28 *)info)->unk20.v0.unk24.v2.unk1 = (s8)ang;
-    ((Src_80016C28 *)info)->unk20.v0.unk24.v2.unk0 = (s8)ang;
+    info.unk20.v0.unk24.v2.unk1 = (s8)ang;
+    info.unk20.v0.unk24.v2.unk0 = (s8)ang;
     func_80017E68(vecA, s2vec);
 
     RotMatrixYXZ(rot, mtx);
@@ -371,14 +371,14 @@ void func_800CB8A0(Unkstruct_8011D030 *a0) {
 
     tbl = D_800CBECC;
     for (i = 0; i < 4; i++) {
-        ((Src_80016C28 *)info)->unk0.v0.v[0].vx = (s8)*tbl; tbl++;
-        ((Src_80016C28 *)info)->unk0.v0.v[0].vy = (s8)*tbl; tbl++;
-        ((Src_80016C28 *)info)->unk0.v0.v[2].vx = (s8)*tbl; tbl++;
-        ((Src_80016C28 *)info)->unk0.v0.v[2].vy = (s8)*tbl; tbl++;
-        ((Src_80016C28 *)info)->unk0.v0.v[3].vx = (s8)*tbl; tbl++;
+        info.unk0.v0.v[0].vx = (s8)*tbl; tbl++;
+        info.unk0.v0.v[0].vy = (s8)*tbl; tbl++;
+        info.unk0.v0.v[2].vx = (s8)*tbl; tbl++;
+        info.unk0.v0.v[2].vy = (s8)*tbl; tbl++;
+        info.unk0.v0.v[3].vx = (s8)*tbl; tbl++;
         last = (s8)*tbl; tbl--;
-        ((Src_80016C28 *)info)->unk0.v0.v[3].vy = last;
-        guess_AddPolyG4(info, s2vec);
+        info.unk0.v0.v[3].vy = last;
+        guess_AddPolyG4(&info, s2vec);
     }
 }
 

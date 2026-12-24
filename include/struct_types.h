@@ -3158,10 +3158,12 @@ typedef struct {
 
 typedef struct {
     /* Unkstruct_a3f03b5a: P3.40 T3 band rank 848; 21 TNC sites in 1 bodies; struct map 21 sites; restruct.py --decide-band */
-    /* 0x0000 */ u8 pad0[0x2];
+    /* 0x0000 */ u8 unk0;
+    /* 0x0001 */ u8 unk1;
     /* 0x0002 */ u8 unk2;          /* T20.c15: state bytes of the callback views (absorbed 80035270/800359B0) */
     /* 0x0003 */ u8 unk3;
-    /* 0x0004 */ u8 pad4[0x2];
+    /* 0x0004 */ u8 unk4;
+    /* 0x0005 */ u8 unk5;
     /* 0x0006 */ u8 unk6;
     /* 0x0007 */ u8 unk7;
     /* 0x0008 */ s32 unk8;
@@ -3393,23 +3395,7 @@ typedef Unkstruct_8011D030 Unkstruct_8017D060; /* size = 0x38 */
 
 typedef Unkstruct_801202A0 Unkstruct_8018164C; /* size = 0x10c */
 
-typedef struct {
-    /* Unkstruct_95572fbb: P3.40 T3 band rank 1357; 13 TNC sites in 1 bodies; struct map 13 sites; restruct.py --decide-band */
-    /* 0x0000 */ u8 pad0[0x4];
-    /* 0x0004 */ s16 unk4;
-    /* 0x0006 */ s16 unk6;
-    /* 0x0008 */ s16 unk8;
-    /* 0x000a */ s16 unkA;
-    /* 0x000c */ s16 unkC;
-    /* 0x000e */ u8 unkE;
-    /* 0x000f */ u8 unkF;
-    /* 0x0010 */ s16 unk10;
-    /* 0x0012 */ s16 unk12;
-    /* 0x0014 */ u8 unk14;
-    /* 0x0015 */ u8 unk15;
-    /* 0x0016 */ u8 unk16;
-    /* 0x0017 */ u8 pad17[0x1];
-} Unkstruct_8001E7E0; /* size = 0x18 */
+typedef Unkstruct_801397B0 Unkstruct_8001E7E0; /* was a 0x18 view of it; its one user is typed (T22.c73) */
 
 
 
@@ -3604,7 +3590,8 @@ typedef struct {
     /* 0x01ba */ u8 unk1BA;
     /* 0x01bb */ u8 pad1BB[0x15];
     /* 0x01d0 */ s32 unk1D0;
-    /* 0x01d4 */ u8 pad1D4[0x8];
+    /* 0x01d4 */ u8 pad1D4[0x4];
+    /* 0x01d8 */ void *unk1D8;
     /* 0x01dc */ void *unk1DC;
     /* 0x01e0 */ void *unk1E0;
     /* 0x01e4 */ s16 unk1E4;
@@ -3620,7 +3607,8 @@ typedef struct {
     /* 0x01f7 */ u8 unk1F7;
     /* 0x01f8 */ u8 pad1F8[0x1];
     /* 0x01f9 */ u8 unk1F9;
-    /* 0x01fa */ u8 pad1FA[0x2];
+    /* 0x01fa */ u8 unk1FA;
+    /* 0x01fb */ u8 unk1FB;
 } Unkstruct_80039C70; /* size = 0x1fc */
 
 typedef struct {
@@ -4148,11 +4136,21 @@ typedef struct {
     /* 0x0004 */ s16 unk4;
     /* 0x0006 */ s16 unk6;
     /* 0x0008 */ s16 unk8;
-    /* 0x000a */ u8 padA[0x6];
+    /* 0x000a */ u8 padA[0x2];
+    /* 0x000c */ u8 unkC;
+    /* 0x000d */ u8 unkD;
+    /* 0x000e */ u8 padE[0x2];
     /* 0x0010 */ Unkstruct_80039308_3 attr; /* was u32 unk14 at +0x14 = attr.unk4 */
     /* 0x0050 */ u32 unk50;
     /* 0x0054 */ s32 unk54;
-    /* 0x0058 */ u8 pad58[0x8];
+    /* 0x0058 */ u8 unk58;
+    /* 0x0059 */ u8 unk59;
+    /* 0x005a */ u8 unk5A;
+    /* 0x005b */ u8 unk5B;
+    /* 0x005c */ u8 unk5C;
+    /* 0x005d */ u8 unk5D;
+    /* 0x005e */ u8 unk5E;
+    /* 0x005f */ u8 pad5F[0x1];
 } Unkstruct_80037F3C; /* size = 0x60 */
 
 
@@ -4470,14 +4468,7 @@ typedef Rec_8018B23C Unkstruct_80184918_3; /* size = 0x4 */
 
 typedef Unkstruct_801202A0 Unkstruct_8018A224; /* size = 0x5c */
 
-typedef struct {
-    /* Unkstruct_0714f1d0: P3.40 T3 band rank 4848; 3 TNC sites in 1 bodies; struct map 3 sites; restruct.py --decide-band */
-    /* 0x0000 */ u8 pad0[0x10];
-    /* 0x0010 */ u16 unk10;
-    /* 0x0012 */ u16 unk12;
-    /* 0x0014 */ u8 pad14[0x2];
-    /* 0x0016 */ s16 unk16;
-} Unkstruct_80039308_4; /* size = 0x18 */
+typedef VagAtr Unkstruct_80039308_4; /* was a 0x18 view of it; its one user is typed (T22.c73) */
 
 typedef Unkstruct_80126B58 Unkstruct_8017C6F4_2; /* size = 0x210 */
 

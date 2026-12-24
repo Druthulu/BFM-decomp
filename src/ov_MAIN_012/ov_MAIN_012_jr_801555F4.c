@@ -502,7 +502,7 @@ extern void func_801303A0(Unkstruct_801202A0 *a0);
 extern void func_801303EC(Unkstruct_801202A0 *a0);
 extern void func_80143CD4(Unkstruct_801202A0 *a0);
 extern void func_800CB0E8(s32 a0);
-extern void func_80130438(s32 a0);
+extern void func_80130438(Unkstruct_801202A0 *a0);
 extern void func_801319E0(Unkstruct_801202A0 *arg0);
 extern int guess_HandleActorEventDefault(int, int);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
@@ -2031,21 +2031,21 @@ void func_80156044(Unkstruct_80126B58 *param_1, int param_2)
     extern u8 D_801803BC;
     extern u8 D_80180240;
 
-    u8 *puVar4;
+    Rec14_80156044 *puVar4;
     s32 uVar1;
 
     if (((u32)param_2) & 0x10000) {
-        puVar4 = (u8 *)(((((u32)param_2) & 0xffff) * 0x14) + ((s32)&D_801803A8));
+        puVar4 = (Rec14_80156044 *)((u8 *)(((((u32)param_2) & 0xffff) * 0x14) + ((s32)&D_801803A8)));
     } else if (((u32)param_2) & 0x20000) {
-        puVar4 = (u8 *)(((((u32)param_2) & 0xffff) * 0x14) + ((s32)&D_801803BC));
+        puVar4 = (Rec14_80156044 *)((u8 *)(((((u32)param_2) & 0xffff) * 0x14) + ((s32)&D_801803BC)));
     } else {
-        puVar4 = (u8 *)(((((u32)param_2) & 0xffff) * 0x14) + ((s32)&D_80180240));
+        puVar4 = (Rec14_80156044 *)((u8 *)(((((u32)param_2) & 0xffff) * 0x14) + ((s32)&D_80180240)));
     }
-    uVar1 = func_8015616C(((s32)param_1), *(u16 *)puVar4) & 0xffff;
+    uVar1 = func_8015616C(((s32)param_1), puVar4->unk0) & 0xffff;
     if (param_1->unk1A8 != 0) {
-        ((void (*)(s32, s32, s32, s32, s32, s32))func_80156670)(((s32)param_1), *(s32 *)puVar4, uVar1, *(s32 *)(puVar4 + 4),
-                      *(u8 *)(puVar4 + 0xA), *(u16 *)(puVar4 + 0x12));
-        if (*(u8 *)(puVar4 + 0x10) != 0) {
+        ((void (*)(s32, s32, s32, s32, s32, s32))func_80156670)(((s32)param_1), *(s32 *)puVar4, uVar1, puVar4->unk4,
+                      puVar4->unkA, puVar4->unk12);
+        if (puVar4->unk10 != 0) {
             func_801567BC(((s32)param_1));
         }
         ((void (*)(s32, s32, s32))func_80156848)(((s32)param_1), (s32)puVar4, uVar1);

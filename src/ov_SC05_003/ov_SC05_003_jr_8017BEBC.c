@@ -4324,7 +4324,7 @@ void func_8017FC3C(s32 param_1) {
 
 #include "common.h"
 
-extern s32 func_80180B04(s32 a0, SVECTOR *a1, s32 a2);
+extern s32 func_80180B04(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern void func_80180E34(s32 arg0);
 extern s32 func_801808E8(s32 a0, void *a1, s32 a2, s32 a3);
