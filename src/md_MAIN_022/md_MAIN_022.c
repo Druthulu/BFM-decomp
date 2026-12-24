@@ -78,7 +78,7 @@ void func_800CAFE8(void) {
 }
 
 
-    extern void guess_SetAnim(s32 *a0, s16 a1);
+    extern void guess_SetAnim(Unkstruct_80126B58 *a0, s16 a1);
     extern void guess_NextStep(s32);
     void func_800CB008(s32 *a0) {
         guess_SetAnim(a0, 0);
@@ -386,7 +386,7 @@ void func_800CB630(void *arg0) {
 
 
 
-extern void func_8001CD50(s32 a0, s32 a1);
+extern void func_8001CD50(Unkstruct_800B5BD8 *a0, s32 a1);
 extern void guess_BuildCircle12Points(void *, unsigned short);
 extern void *guess_AllocSpriteObject(void);
 

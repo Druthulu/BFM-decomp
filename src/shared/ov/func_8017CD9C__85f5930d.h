@@ -1,6 +1,6 @@
 /* func_8017CD9C — shared body (overlay slot 0x80128158, h_exact 85f5930d). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_8017D030(int);
+extern void func_8017D030(Unkstruct_8011D030 *);
 void func_8017CD9C(int param_1)
 {
     int iVar1;

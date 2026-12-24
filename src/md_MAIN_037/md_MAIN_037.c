@@ -166,11 +166,11 @@ extern void func_80163328(Ent_80164930_80164930 *a0);
 extern void guess_FreeObjectAndSubObject_4(void);
 extern u8 D_800CB628[];
 
-void func_800CB150(Unkstruct_80126B58 *a0) {
+void func_800CB150(Ent_80164930_80164930 *a0) {
     s32 sp20;
     s32 flags;
     s32 sh;
-    s32 t;
+    s32 t; Unkstruct_800B5BD8 *spr;
 
     func_80162FF4((s32)a0, 0, 0x40000, 0);
     guess_AddVelocityToPos_2(a0);
@@ -178,7 +178,7 @@ void func_800CB150(Unkstruct_80126B58 *a0) {
         guess_NextStep(a0);
         return;
     }
-    flags = func_80163950((s32)a0) != 0;
+    flags = func_80163950(a0) != 0;
     sh = flags << 13;
     t = sh | func_8016380C(a0, (s32)&sp20);
     if (t == 0) {
@@ -187,18 +187,18 @@ void func_800CB150(Unkstruct_80126B58 *a0) {
     if (t != 0x8000) {
         goto alloc;
     }
-    a0->unk2C.val = 0;
-    a0->unk24.val = 0;
+    a0->unk24.w.unk2C = 0;
+    a0->unk24.w.unk24 = 0;
     goto tail;
 alloc:
     guess_ZeroMemory(CAST_SIGN(s8 *, (s32)a0, 0x20), 0x84);
     a0->unk20.val = 0;
-    t = ((s32 (*)(void))func_80146578)();
-    a0->unk20.val = t;
-    if (t != 0) {
-        func_8001CB6C((u8 *)t, (s32)D_800CB628, 0x1A0, 0x100);
-        *(u8 *)((s32)t + 0x27) = 0x1B;
-        *(u16 *)((s32)t + 0x10) = 0x400;
+    spr = ((Unkstruct_800B5BD8 *(*)(void))func_80146578)();
+    a0->unk20.s = spr;
+    if (spr != 0) {
+        func_8001CB6C((u8 *)spr, (s32)D_800CB628, 0x1A0, 0x100);
+        spr->head.unk24.b.unk27.u = 0x1B;
+        spr->head.unk10.w.unk10.u = 0x400;
         guess_SetWaitTimer_2((s32 *)a0, 0x20);
         for (t = 0; t < 4; t++) {
             guess_SpawnSmallObject(0x45, a0, a0->unk4.i.hi.s, a0->unk8.i.hi.s,
@@ -210,7 +210,7 @@ alloc:
     }
     ((void (*)(void *))guess_FreeObjectAndSubObject_4)(a0);
 tail:
-    func_80163408((s32)a0, 0x27, 0, 0x80);
+    func_80163408(a0, 0x27, 0, 0x80);
     ((void (*)(void *))func_80163328)(a0);
 }
 

@@ -3,8 +3,8 @@
 void func_8015F948(s32 *param_1) {
     extern void guess_SetStep(void *a0, s16 a1);
     extern void guess_SetState(Unkstruct_80126B58 *a0, s16 a1);
-    extern void guess_SetAnim(s32 a0, s32 a1);
-    extern void guess_SetTexAnim(s32 a0, s32 a1);
+    extern void guess_SetAnim(Unkstruct_80126B58 *a0, s32 a1);
+    extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
     extern s32 func_80161104(void);
     guess_SetState(param_1, 0x15);
     if (((s32 (*)(s32 *))func_80161104)(param_1) != 0) {

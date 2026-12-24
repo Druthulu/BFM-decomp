@@ -45,7 +45,7 @@ void func_800CAEB0(void *a0) {
 void func_800CAF10(void) {
 }
 
-extern void guess_SetTexAnim(s32 a0, s32 a1);
+extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 
 #define SHARED_FN func_800CAF18
 #include "../shared/multi/cls_a2d5f76b80ac.h"
@@ -140,7 +140,7 @@ void func_800CB034(Unkstruct_80126B58 *a0) {
 
 
 extern void func_8012A2F4(void);
-extern void guess_SetTexAnim(s32 a0, s32 a1);
+extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 void func_800CB148(s32 a0) {
     KR_AS(void, func_8012A2F4)(a0);
     guess_SetTexAnim(a0, 0x11);
@@ -162,7 +162,7 @@ s32 func_800CB17C(Unkstruct_80126B58 *a0) {
     extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_PlaySoundUnlessSkipped(s32 a0);
-    extern void guess_SpawnSmallObjectType2(s32 a0, s32 a1);
+    extern void guess_SpawnSmallObjectType2(void *a0, s32 a1);
     extern void guess_SaveGroundedPos(Unkstruct_80126B58 *a0);
     extern void guess_StartPadVibration(void *a0);
     extern s32 D_800CB1F4[];

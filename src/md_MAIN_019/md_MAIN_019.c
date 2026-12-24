@@ -108,7 +108,7 @@ void func_800CB0C8(Unkstruct_80126B58 *a0) {
 }
 
 
-extern void guess_SetTexAnim(s32 a0, s32 a1);
+extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 #define SHARED_FN func_800CB170
 #include "../shared/multi/cls_31791b27f492.h"
 #undef SHARED_FN

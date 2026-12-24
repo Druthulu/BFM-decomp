@@ -213,7 +213,7 @@ void func_800CB378(s32 arg0) {
     extern u8 D_80078EC1;
     extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern void *guess_AllocSpriteObject(void);
-    extern void func_8001CD50(s32 a0, s32 a1);
+    extern void func_8001CD50(Unkstruct_800B5BD8 *a0, s32 a1);
     extern void guess_BuildCircle12Points(void *a0, u16 a1);
     extern u8 D_800CB558;
     extern u8 D_800CB559;

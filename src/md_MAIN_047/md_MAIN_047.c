@@ -339,7 +339,7 @@ void func_800CD58C(Unkstruct_8011D030 *arg0) {
 
 void func_800CD5F8(Unkstruct_8011D030 *arg0) {
     extern void *guess_AllocSpriteObject(void);
-    extern void func_8001CD50(s32 a0, s32 a1);
+    extern void func_8001CD50(Unkstruct_800B5BD8 *a0, s32 a1);
     extern void func_800CD314(void *a0);
     extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern u8 D_800CD7A4;

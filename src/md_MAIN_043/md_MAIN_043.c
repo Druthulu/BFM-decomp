@@ -1,7 +1,7 @@
 #include "common.h"
 
 void func_800CCB20(void *a0) {
-    extern void guess_SetAnim(s32 a0, s32 a1);
+    extern void guess_SetAnim(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_SaveGroundedPos(u8 *a0);
     extern void guess_ClearStoodOnActor(void *a0);
     extern void guess_ClearTiltVectors(s32 *a0);
@@ -140,7 +140,7 @@ extern void func_8014B5C4(s32 *a0, s32 a1, s32 a2);
 extern void func_8013C9C4(void *a0);
 extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3,
                           s32 sp5, s32 sp6, s32 sp7, s32 sp8);
-extern void guess_SpawnSmallObjectType2(s32 *a0, s32 a1);
+extern void guess_SpawnSmallObjectType2(void *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern s32 D_800D3414;
 
@@ -193,7 +193,7 @@ void func_800CCF14(Unkstruct_80126B58 *a0) {
 void func_800CCF50(Unkstruct_80126B58 *a0) {
 
     extern s32 func_80146578(void);
-    extern void func_8001CD50(s32 a0, s32 a1);
+    extern void func_8001CD50(Unkstruct_800B5BD8 *a0, s32 a1);
     extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
     extern void func_800CD1F4(Unkstruct_80126B58 *a0, void *a1);
@@ -396,7 +396,7 @@ void func_800CD3C8(Unkstruct_80126B58 *a0) {
 
 void func_800CD404(void *a0) {
     extern s32 func_80146578(void);
-    extern void func_8001CD50(s32 a0, s32 a1);
+    extern void func_8001CD50(Unkstruct_800B5BD8 *a0, s32 a1);
     extern void guess_SetWaitTimer_2(void *a0, s32 a1);
     extern void guess_NextStep(void *);
     extern void func_800CD670(s32 arg0, Poly12Obj *arg1);

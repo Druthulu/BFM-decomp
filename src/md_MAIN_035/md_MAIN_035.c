@@ -84,8 +84,8 @@ void func_800CAF84(int param_1)
 void func_800CAFEC(s32 *a0) {
     extern Unkstruct_80126948 *guess_g_ActiveCamera; // Names ledger: config/names.tsv guess_g_ActiveCamera
     extern s16 func_80171AB0(Unkstruct_80126B58 *a0, void *a1);
-    extern void guess_SetAnim(s32 a0, s32 a1);
-    extern void guess_SetTexAnim(s32 *a0, s16 a1);
+    extern void guess_SetAnim(Unkstruct_80126B58 *a0, s32 a1);
+    extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s16 a1);
     extern void func_800CB13C(Unkstruct_80126B58 *param_1);
     extern void guess_PlaySoundUnlessSkipped(s32 a0);
     extern void func_801553A8(s32 *a0);
@@ -133,7 +133,7 @@ void func_800CB080(Unkstruct_80126B58 *arg0) {
 }
 
 
-extern void guess_SetTexAnim(s32 *a0, s16 a1);
+extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s16 a1);
 extern void func_800CB1F8(Unkstruct_80126B58 *a0);
 void func_800CB108(s32 *a0) {
     guess_SetTexAnim(a0, 17);
@@ -173,7 +173,7 @@ void func_800CB13C(Unkstruct_80126B58 *param_1) {
 
 void func_800CB1F8(Unkstruct_80126B58 *a0) {
 
-    extern void func_8014C1A0(s32 arg0, s32 arg1);
+    extern void func_8014C1A0(Unkstruct_80126B58 *arg0, s32 arg1);
     extern void guess_CopyVec3HighHalves(s32 *a0, SVECTOR *a1);
     extern u16 guess_RollActorEventValue(u16 a0);
     extern s32 guess_PostActorEvent(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4);
@@ -184,7 +184,7 @@ void func_800CB1F8(Unkstruct_80126B58 *a0) {
 
     iVar1 = (s32)a0->unk178;
     if (iVar1 != 0) {
-        func_8014C1A0((s32)a0, iVar1);
+        func_8014C1A0(a0, iVar1);
         guess_CopyVec3HighHalves(iVar1 + 4, (s32 *)buf);
         buf[3] = 0;
         uVar2 = guess_RollActorEventValue(0x29);

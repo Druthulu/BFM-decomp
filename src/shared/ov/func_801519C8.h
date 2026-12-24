@@ -8,7 +8,7 @@ extern void guess_SpawnSmallObjectType1DAbove(Unkstruct_80126B58 *a0, s32 a1, s3
 extern int func_80151204(Unkstruct_80126B58 *a0, int a1);
 extern s32 func_80012A60(s32 a0, s32 a1);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_SetTexAnim(s32 a0, s32 a1);
+extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void guess_PlaySoundUnlessSkipped(s32 arg0);
 extern void guess_NextStep(void *a0);

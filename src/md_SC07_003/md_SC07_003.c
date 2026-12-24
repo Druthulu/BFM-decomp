@@ -3971,7 +3971,7 @@ extern void guess_AddVelocityToPos(void *);
 #undef SHARED_FN
 
 
-extern void func_8001CD50(s32 a0, s32 a1);
+extern void func_8001CD50(Unkstruct_800B5BD8 *a0, s32 a1);
 extern void guess_BuildCircle12Points(void *a0, u16 a1);
 
 extern u8 D_801F4444[];

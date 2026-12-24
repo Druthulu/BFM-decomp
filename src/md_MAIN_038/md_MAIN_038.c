@@ -26,7 +26,7 @@ extern void func_800CAED0(u8 *a0);
 
 
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_SetTexAnim(s32 a0, s32 a1);
+extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 extern u8 D_800CBB44[];
 
 void func_800CAED0(u8 *a0)
@@ -117,7 +117,7 @@ extern void func_80159B3C(void *a0);
 #undef SHARED_FN
 
 
-extern void guess_SetTexAnim(s32 a0, s32 a1);
+extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 #define SHARED_FN func_800CB1E4
 #include "../shared/multi/cls_31791b27f492.h"
 #undef SHARED_FN

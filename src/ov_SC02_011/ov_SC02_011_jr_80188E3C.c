@@ -2502,7 +2502,7 @@ void func_8018C07C(void *a0) {
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001CA88(int, void *);
-extern s32 func_80143994(s32 a0, s32 a1);
+extern s32 func_80143994(Unkstruct_801202A0 *a0, s32 a1);
 extern int D_801D6FE4;
 
 void func_8018C0B8(int param_1)
@@ -2840,7 +2840,7 @@ void func_8018C734(void *a0)
 
 extern s32 guess_InitActorModel(Unkstruct_801202A0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 func_80143994(s32, s32);
+extern s32 func_80143994(Unkstruct_801202A0 *, s32);
 extern s32 D_801DF598;
 extern s32 D_801E2900;
 extern s32 D_801DF6AC;
@@ -2882,7 +2882,7 @@ extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32 func_8012BD14(Unkstruct_801202A0 *a0);
 extern s32 rcos(s32 a0);
 extern s32 rsin(s32 a0);
-extern s32 func_80143994(s32 a0, s32 a1);
+extern s32 func_80143994(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_8018C874(s32 a0)
 {
@@ -3708,7 +3708,7 @@ void func_8018D720(void *param_1)
 #include "common.h"
 
 extern u8 * func_801290DC(s32 a0, SVECTOR *a1);
-extern void func_8001CD50(s32 a0, s32 a1);
+extern void func_8001CD50(Unkstruct_800B5BD8 *a0, s32 a1);
 extern u32 D_801DF5CC[];
 
 u8 *func_8018D820(s16 a0, u8 *a1, s32 a2) {

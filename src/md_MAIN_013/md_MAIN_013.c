@@ -29,7 +29,7 @@ extern void func_800CAEE0(Unkstruct_80126B58 *a0);
 
 
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, void *a1);
-extern void guess_SetTexAnim(s32 a0, s32 a1);
+extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void func_801655E4(void *a0);
 extern void func_80156648(Unkstruct_80126B58 *a0);
@@ -81,7 +81,7 @@ void func_800CAF68(s32 a0) {
 
 
 void func_800CB018(s32 a0) {
-    extern void guess_SetTexAnim(s32 a0, s32 a1);
+    extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
     ((Unkstruct_80126B58 *)a0)->unk1BA = 0x1000;
     ((Unkstruct_80126B58 *)a0)->unk1B8 = 0x1000;
     ((Unkstruct_80126B58 *)a0)->unk44.u = ((Unkstruct_80126B58 *)a0)->unk44.u & ~2;

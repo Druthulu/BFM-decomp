@@ -8656,15 +8656,15 @@ void func_8001CD04(s32 a0, s32 a1)
 
 extern void func_8001CF48(Unkstruct_800B5BD8 *a0);
 
-void func_8001CD50(s32 a0, s32 a1) {
-    s32 s0 = a0;
+void func_8001CD50(Unkstruct_800B5BD8 *a0, s32 a1) {
+    Unkstruct_800B5BD8 *s0 = a0;
     s32 s1 = a1;
     func_8001CF48(s0);
-    ((Unkstruct_800B5BD8 *)s0)->head.unk2.s = 5;
-    ((Unkstruct_800B5BD8 *)s0)->head.unk20.s = s1;
-    ((Unkstruct_800B5BD8 *)s0)->head.unk8.w.unkE.s = 0;
-    ((Unkstruct_800B5BD8 *)s0)->head.unk18.w.unk1E.s = 0;
-    ((Unkstruct_800B5BD8 *)s0)->head.unk2C.s = 0;
+    s0->head.unk2.s = 5;
+    s0->head.unk20.s = s1;
+    s0->head.unk8.w.unkE.s = 0;
+    s0->head.unk18.w.unk1E.s = 0;
+    s0->head.unk2C.s = 0;
 }
 
 

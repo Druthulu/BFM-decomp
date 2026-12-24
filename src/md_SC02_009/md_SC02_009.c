@@ -12,7 +12,7 @@ void func_801E4C64(Unkstruct_80126B58 *a0) {
 void func_801E4CA0(s32 a0) {
     extern s32 guess_InitActorModel(Unkstruct_801202A0 *arg0, s32 arg1);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *arg0, void *arg1);
-    extern s32 func_80143994(s32 arg0, s32 arg1);
+    extern s32 func_80143994(Unkstruct_801202A0 *arg0, s32 arg1);
     extern s32 D_80196BBC;
     extern void D_801E5DB4;
     extern void D_801E9F0C;

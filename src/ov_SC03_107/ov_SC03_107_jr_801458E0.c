@@ -1018,7 +1018,7 @@ extern void func_801429C4(Unkstruct_801202A0 *param_1);
 extern void func_80142A80(void);
 extern void func_80142A10(int param_1);
 extern void func_80142C84(s32 a0);
-extern s32 func_80143994(s32 a0, s32 a1);
+extern s32 func_80143994(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80142B2C(Unkstruct_801202A0 *arg0);
 extern s32 func_801439C0(u8 *a0);
 extern void func_80142BB4(s32* param_1, s32 param_2, s32 param_3);
@@ -2203,7 +2203,7 @@ extern s32 guess_WorldToScreenFlag(void *param_1, void *param_2);
 #include "../shared/ov/func_80149D9C.h"
 
 
-extern s32 func_80149F2C(s32 a0, Unkstruct_801202A0 *a1);
+extern s32 func_80149F2C(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1);
 #include "../shared/ov/func_80149DD8.h"
 
 
@@ -2214,7 +2214,7 @@ extern s32 func_80144A04(Unkstruct_801202A0 *a0);
 extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
 extern void func_8016EDEC(s32, s32, s32);
-s32 func_80149F2C(s32 a0, Unkstruct_801202A0 *a1)
+s32 func_80149F2C(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1)
 {
     void *s1 = a0;
     s32 *s0;
@@ -2557,7 +2557,7 @@ void func_8014BDE0(void) {
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern s32 D_801840E8;
 
-void func_8014C1A0(s32 arg0, s32 arg1) {
+void func_8014C1A0(Unkstruct_80126B58 *arg0, s32 arg1) {
     func_8014C1C8(arg0, arg1, &D_801840E8);
 }
 
@@ -3679,7 +3679,7 @@ void func_80151130(void) {
  * The decl below is reproduced verbatim so this file compiles the real conflict. */
 extern void func_80151664(s32 a0v);
 
-extern void guess_SetTexAnim(s32 a0, s32 a1);
+extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_801553C0(Unkstruct_80126B58 *a0);
 extern void guess_ClearHideRequest222(Unkstruct_80126B58 *a0);
 extern void func_801472B4(Unkstruct_80126B58 *a0);
@@ -3840,7 +3840,7 @@ extern void guess_StartPadVibration(void *a0);
 extern int func_80151204(Unkstruct_80126B58 *a0, int a1);
 extern s32 func_80012A60(s32 a0, s32 a1);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_SetTexAnim(s32 a0, s32 a1);
+extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void func_8001382C(s32 a0, void *a1, void *a2);
 extern void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);

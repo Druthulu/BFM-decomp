@@ -622,7 +622,7 @@ extern s32 ratan2(s32, s32);
 
 #include "../shared/ov/func_80149D9C.h"
 
-extern s32 func_80149F2C(s32 a0, Unkstruct_801202A0 *a1);
+extern s32 func_80149F2C(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1);
 #include "../shared/ov/func_80149DD8.h"
 
 #include "../shared/ov/func_80149E94.h"
@@ -1576,7 +1576,7 @@ extern s32 D_8018E814;
  * The decl below is reproduced verbatim so this file compiles the real conflict. */
 extern void func_80151664(s32 a0v);
 
-extern void guess_SetTexAnim(s32 a0, s32 a1);
+extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_801553C0(Unkstruct_80126B58 *a0);
 extern void guess_ClearHideRequest222(Unkstruct_80126B58 *a0);
 extern void func_801472B4(Unkstruct_80126B58 *a0);
@@ -1701,7 +1701,7 @@ extern void guess_StartPadVibration(void *a0);
 extern int func_80151204(Unkstruct_80126B58 *a0, int a1);
 extern s32 func_80012A60(s32 a0, s32 a1);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_SetTexAnim(s32 a0, s32 a1);
+extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void func_8001382C(s32 a0, void *a1, void *a2);
 extern void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);

@@ -1,6 +1,6 @@
 /* func_8016E7C8 — shared body (overlay slot 0x80128158, h_exact e806c2e1). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-void func_8016E7C8(int param_1, short *param_2, unsigned int *param_3)
+void func_8016E7C8(Unkstruct_8011D030 *param_1, short *param_2, unsigned int *param_3)
 {
     extern void SetRotMatrix(void *a0);
     extern void SetTransMatrix(void *a0);
@@ -19,9 +19,9 @@ void func_8016E7C8(int param_1, short *param_2, unsigned int *param_3)
     S16F18 *pp;   /* $s2 — force &prim into a saved reg */
 
     ((void (*)(void *, void *))func_80017DC4)(param_2, &m);
-    m.t[0] = *(short *)(param_1 + 6);
-    m.t[1] = *(short *)(param_1 + 10);
-    m.t[2] = *(short *)(param_1 + 14);
+    m.t[0] = param_1->unk4.i.hi.s;
+    m.t[1] = param_1->unk8.i.hi.s;
+    m.t[2] = param_1->unkC.i.hi.s;
     SetRotMatrix(&m);
     SetTransMatrix(&m);
     pp = &prim;

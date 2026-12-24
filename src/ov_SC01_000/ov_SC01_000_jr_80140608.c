@@ -1748,7 +1748,7 @@ void func_80142A80(void)
 
 
 void func_80142C84(s32 a0);
-s32 func_80143994(s32 a0, s32 a1);
+s32 func_80143994(Unkstruct_801202A0 *a0, s32 a1);
 #include "../shared/ov/func_80142B2C.h"
 
 

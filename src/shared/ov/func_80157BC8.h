@@ -8,7 +8,7 @@ extern s32 func_8014ED28();
 extern void guess_ClearMoveVector(void *a0);
 extern s32 func_8016158C(void *a0);
 extern void func_80161D20();
-extern void guess_SpawnSmallObjectType2(s32 a0, s32 a1);
+extern void guess_SpawnSmallObjectType2(void *a0, s32 a1);
 extern void func_8016706C(s32 a0);
 extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);

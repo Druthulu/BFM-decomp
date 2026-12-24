@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern s32 guess_GetPlayerControlScript(void);
-extern s32 func_80149F2C(s32 a0, Unkstruct_801202A0 *a1);
+extern s32 func_80149F2C(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1);
 s32 func_80149E94(s32 arg0) {
     u8 *p;
     if ((guess_GetPlayerControlScript() == 0) && (*(u8 *)(arg0 + 0x1C5) != 0)) {

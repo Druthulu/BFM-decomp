@@ -182,7 +182,7 @@ typedef struct {
     /* 0x00c8 */ union { s32 w; /* whole-word flags: | 0x1000000, & 0xC0FFFFFF (func_80154ED8, func_80154F9C; X04 T22.c48) */
                          struct { u8 unkC8; u8 unkC9; u8 padCA[0x2]; } b; /* byte tests (ov_SC06_018_jr_80187AEC.c:7055) */
     } unkC8;
-    /* 0x00cc */ union { u32 u; s32 s; } unkCC;
+    /* 0x00cc */ union { u32 u; s32 s; s32 *p; } unkCC; /* p: texanim table (guess_SetTexAnim, func_80154A74.h) */
     /* 0x00d0 */ union { s32 val; s32 *p; } unkD0; /* p: texanim table indexed by unkD8 (func_80154C24) */
     /* 0x00d4 */ union { u16 u; u8 b; } unkD4; /* b: func_80154C24 byte read (j17:56) */
     /* 0x00d6 */ union { s16 s; u16 u; } unkD6;

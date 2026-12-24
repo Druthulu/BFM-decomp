@@ -1,6 +1,6 @@
 /* func_8016B114 — shared body (overlay slot 0x80128158, h_exact 2f685822). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern void func_8016B234(s32 param_1);
+extern void func_8016B234(Unkstruct_8011D030 *param_1);
 extern void guess_AddVelocityToPos_4(void *a0);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 void func_8016B114(S800D22E4 *arg0)

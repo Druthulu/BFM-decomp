@@ -80,7 +80,7 @@ void func_800CAF9C(Unkstruct_80126B58 *a0) {
 
 
 extern u16 D_801270C0;
-extern void guess_SetAnim(s32 a0, s32 a1);
+extern void guess_SetAnim(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_801655E4(void *a0);
 extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern void func_800CAE74(Unkstruct_800CAE74 *arg0, s32 arg1, s32 *arg2);

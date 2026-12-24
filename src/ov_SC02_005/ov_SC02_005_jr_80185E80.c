@@ -2093,7 +2093,7 @@ extern void (*D_801964BC[])(void);
 #undef SHARED_FN
 
 
-extern s32 func_80143994(s32 a0, s32 a1);
+extern s32 func_80143994(Unkstruct_801202A0 *a0, s32 a1);
 
 void *func_80188A10(void *a0) {
     void *r;
@@ -4965,7 +4965,7 @@ extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 
 
 /* ---- externs ------------------------------------------------------------ */
-extern void func_8001CD50(s32 a0, s32 a1);
+extern void func_8001CD50(Unkstruct_800B5BD8 *a0, s32 a1);
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
 
 extern u8 D_801E4958[];
@@ -5043,7 +5043,7 @@ void func_8018CD80(s32 param_1)
 #include "common.h"
 
 /* ---- externs ------------------------------------------------------------ */
-extern void func_8001CD50(s32 a0, s32 a1);
+extern void func_8001CD50(Unkstruct_800B5BD8 *a0, s32 a1);
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
 
 extern u8 D_801E4918;
@@ -5711,7 +5711,7 @@ extern void func_8001C97C(s32 *a0);
 extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_8001C1E4(void* a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
-extern s32 func_80143994(s32 a0, s32 a1);
+extern s32 func_80143994(Unkstruct_801202A0 *a0, s32 a1);
 
 extern s32 D_80196BBC;
 extern u8 D_801D852C[];

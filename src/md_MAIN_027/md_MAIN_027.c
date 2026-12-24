@@ -81,8 +81,8 @@ void func_800CAFEC(s32 *a0) {
     extern s32 func_80165A20(s32);
     extern void func_801553A8(s32 *a0);
     extern void func_80155440(s32 *a0);
-    extern void guess_SetAnim(s32 a0, s32 a1);
-    extern void guess_SetTexAnim(s32 a0, s32 a1);
+    extern void guess_SetAnim(Unkstruct_80126B58 *a0, s32 a1);
+    extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
     extern void guess_NextStep(void *a0);
 
     if (func_80161208(a0) != 0) {
@@ -128,8 +128,8 @@ void func_800CB06C(void *arg0) {
 
 extern s32 func_80161208(void *a0);
 extern s32 func_80165A20(s32 a0);
-extern void guess_SetAnim(s32 a0, s32 a1);
-extern void guess_SetTexAnim(s32 a0, s32 a1);
+extern void guess_SetAnim(Unkstruct_80126B58 *a0, s32 a1);
+extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7);
 extern void guess_PlaySoundUnlessSkipped(s32 a0);
 extern void guess_NextStep(void *a0);
@@ -174,7 +174,7 @@ void func_800CB1A0(s32 a0) {
 
 
 extern void func_801553C0(Unkstruct_80126B58 *a0);
-extern void guess_SetTexAnim(s32 a0, s32 a1);
+extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 
 void func_800CB234(Unkstruct_80126B58 *a0) {
     a0->unk20.m->head.unk10.w.unk10.u = 0;

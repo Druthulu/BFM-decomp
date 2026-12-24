@@ -4,7 +4,7 @@ void func_8015ADB0(s32 arg0) {
     extern s32 D_8011F730;
     extern void func_80161124(void *a0);
     extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-    extern void guess_SpawnSmallObjectType2(s32 a0, s32 a1);
+    extern void guess_SpawnSmallObjectType2(void *a0, s32 a1);
     extern void guess_NextStep(void *a0);
     if (*(u8 *)(arg0 + 0xA8) >= 0x19) {
         *(u8 *)(arg0 + 0xA8) = 0x18;

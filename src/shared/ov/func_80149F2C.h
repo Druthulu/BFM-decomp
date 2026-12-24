@@ -4,7 +4,7 @@ extern s32 func_80144A04(Unkstruct_801202A0 *a0);
 extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
 extern void func_8016EDEC(s32 _arg0, s32 _arg1, s32 _arg2);
-s32 func_80149F2C(s32 a0, Unkstruct_801202A0 *a1)
+s32 func_80149F2C(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1)
 {
     void *s1 = a0;
     s32 *s0;

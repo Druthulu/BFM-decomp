@@ -3,7 +3,7 @@
 extern u16 guess_GetPadHeld(Unkstruct_80126B58 *a0);
 extern s32 func_80159434(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_SetTexAnim(s32 a0, s32 a1);
+extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_NextStep(void *a0);
 extern M2C_UNK D_800D5904;

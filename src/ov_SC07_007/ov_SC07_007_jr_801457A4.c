@@ -934,7 +934,7 @@ extern void func_801429C4(int param_1);
 extern void func_80142A80(void);
 extern void func_80142A10(int param_1);
 extern void func_80142C84(s32 a0);
-extern s32 func_80143994(s32 a0, s32 a1);
+extern s32 func_80143994(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80142B2C(Unkstruct_801202A0 *arg0);
 extern s32 func_801439C0(u8 *a0);
 extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
@@ -2146,7 +2146,7 @@ extern s16 currentLocationId;
 #include "../shared/ov/func_80149D9C.h"
 
 
-extern s32 func_80149F2C(s32 a0, Unkstruct_801202A0 *a1);
+extern s32 func_80149F2C(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1);
 #include "../shared/ov/func_80149DD8.h"
 
 
@@ -2488,7 +2488,7 @@ void func_8014BDE0(void) {
 extern void func_8014C1C8(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2);
 extern s32 D_80184B70;
 
-void func_8014C1A0(s32 arg0, s32 arg1) {
+void func_8014C1A0(Unkstruct_80126B58 *arg0, s32 arg1) {
     func_8014C1C8(arg0, arg1, &D_80184B70);
 }
 
@@ -3572,7 +3572,7 @@ void func_80151130(void) {
  * The decl below is reproduced verbatim so this file compiles the real conflict. */
 extern void func_80151664(s32 a0v);
 
-extern void guess_SetTexAnim(s32 a0, s32 a1);
+extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_801553C0(Unkstruct_80126B58 *a0);
 extern void guess_ClearHideRequest222(Unkstruct_80126B58 *a0);
 extern void func_801472B4(Unkstruct_80126B58 *a0);
@@ -3731,7 +3731,7 @@ extern void guess_StartPadVibration(void *a0);
 extern int func_80151204(Unkstruct_80126B58 *a0, int a1);
 extern s32 func_80012A60(s32 a0, s32 a1);
 extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
-extern void guess_SetTexAnim(s32 a0, s32 a1);
+extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80149020(Unkstruct_80126B58 *a0);
 extern void func_8001382C(s32 a0, void *a1, void *a2);
 extern void guess_SetMoveVector(Unkstruct_80126B58 *a0, s32 *a1);

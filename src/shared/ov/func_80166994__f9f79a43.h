@@ -1,7 +1,7 @@
 /* func_80166994 — shared body (overlay slot 0x80128158, h_exact f9f79a43). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_80166994(param_1, param_2, param_3, param_4)
-    s32 param_1;
+    Unkstruct_8011D030 *param_1;
     s16 param_2;
     s16 param_3;
     s16 param_4;
@@ -11,7 +11,7 @@ s32 func_80166994(param_1, param_2, param_3, param_4)
     extern s32 VectorNormalSS(void *a0, void *a1);
 
     Trail *p = &((Trail *)D_8018E9E0)[param_3];
-    s32 uVar6 = *(s32 *)(param_1 + 0x34);
+    s32 uVar6 = param_1->unk34.val;
     s16 v10[4];
     s16 v18[4];
     s16 v20[4];
