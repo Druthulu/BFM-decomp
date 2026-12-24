@@ -1192,3 +1192,4 @@ C0739 | When type inference runs dry: sort by cause; a refused key is no wall un
 C0740 | A judgment wave that holds: settle weak rows, blind-test sure ones, find clashes by script, merge records last | typing,judge,audit,record,merge,blind-test,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.j44-j51
 C0741 | Per-site second attempts: judge the key's function, not the object; weigh a union arm by its respells | typing,solve,judge,union,arm,kept,census,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c74
 C0742 | Landing judged records: private sig_evidence first, twins and used names, linked-only objects named one by one | typing,record,landing,sig_evidence,linked,relocation,twin,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c75
+C0743 | Applying judged respells fast: several spellings per row in place, one-function compiles, element rows | typing,respell,global,element,alias,private-tree,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c76
