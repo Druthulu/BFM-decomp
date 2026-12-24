@@ -1186,3 +1186,4 @@ C0733 | Comparing engine runs of unequal reach: count dropped rows, check edits 
 C0734 | Per-overlay names (GDX): type all copies by script, one fleet judge; memcpy alignment; unused DECL-EMPTY rows | typing,rung-T,gdx,per-overlay,script,memcpy,alignment,lying,kept,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c68
 C0735 | Mass typing: plan every body at once, respell declarations afterwards; inferred types need a hard fact | typing,rung-T,script,infer,deadlock,declarations,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c71
 C0736 | Never run a census beside an engine write (low-memory stop) | memory,restruct,census,harness,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c71
+C0737 | Auditing inferred struct types: six ways they go wrong and the test for each | typing,infer,audit,struct,void-pointer,dispatch,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.j43
