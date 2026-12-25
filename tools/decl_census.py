@@ -1,0 +1,1377 @@
+#!/usr/bin/env python3
+"""decl_census.py -- every `extern` declaration of src/ and include/, joined to the object it names (3.45 T32). Read-only.
+
+What it does: joins declarations to objects (TU -> binary by the .d files, name -> address by the linked ELF), classifies, projects.
+What exists: type_census reads each file alone, with no include graph and no ELF; sig_evidence joins functions only.
+The delta: that join, for data and functions, over a complete declaration parser.
+
+  decl_census.py [-j 16] [--out-dir cache/census/decls]   # the census: symbols.jsonl, files.json, summary.txt, summary.json, unparsed.txt
+  decl_census.py --binary B                               # print one binary's records of the last census, file names spelled out
+  decl_census.py --selftest
+
+IDENTITY. The key of a record is (binary, address, data|func); the address is the declared symbol's (its asm label when it has one) in
+that binary's `nm`. `identity`: `main` / `resident` (inside that image's ELF sections, bss included) and `unowned` (in no image at all)
+are FLEET objects: one object for all binaries. `binary` is an object of that binary only (`image`: own, or other = inside other
+overlays' ranges but outside its own image). `noaddr`: the name is not in the ELF; kept, keyed by name, counted apart.
+
+CLASS. shared: a FLEET object with one resolved type over the fleet. binary: one resolved type within the binary (`fleet_disagree`:
+a FLEET object whose binaries disagree with each other). disagree: more than one resolved type within the binary.
+`T x[]` and `T x[4]` are compatible in C and are one type (counted as `open dims`); `f()` and `f(void)` are two.
+
+CAUSES of a disagreement; the primary one is the first of this order that applies:
+  ledgered-lie     the callee is in config/lying_exceptions.tsv, ret_view_casts.tsv or kr_view_casts.tsv (def in this binary, or FLEET)
+  asm-alias        without the declarations made through an asm label one type is left
+  file-local-type  two types differ in a struct/typedef defined outside the canonical headers (C0361); shown as `Name@bodyhash`
+  block-scope      without the block-scope declarations one type is left (C0463, C0688)
+  array-or-scalar  an array against a non-array (C0271)
+  width-sign       two scalars, or two pointers to scalars, of another width, sign or rank; a pointer against a 1/2-byte scalar
+  wave-type        void* / word against pointer, struct against anything else, M2C_UNK: what the typing waves settle
+  void-return      void against a value return
+  arity            two prototypes with different parameter counts
+  array-length     two arrays of different lengths
+  qualifier        const / volatile only
+  kr-empty         `()` against a prototype
+  other            none of these
+
+A use = an identifier outside declarations (not a member name, string or asm text); a header's uses belong to every TU whose .d
+lists it. A cast = `(T)sym`, `(T *)&sym`, a function cast, RET_AS/KR_AS, or a type_census site whose base is the symbol.
+Record lists of TUs/headers are indexes into files.json (`tus[binary]`, `headers`). No output carries a time stamp.
+"""
+import argparse, bisect, collections, concurrent.futures, functools, hashlib, json, multiprocessing, os, pathlib, pickle, posixpath, \
+    re, shutil, subprocess, sys, zlib
+
+REPO = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO / "tools"))
+import cache_data
+import share_census as sc
+import type_census as tc
+# sig_evidence is NOT imported: without rabbitizer (the system python) its import re-executes it as a program (os.execv)
+
+OUT_DIR_DEFAULT = "cache/census/decls"
+BUILD_HOW = "make"
+CENSUS_HOW = "/usr/bin/python3 tools/decl_census.py"
+CANON = ("src/shared/engine_types.h", "src/shared/engine_prelude.h")          # plus every include/ header
+CAUSES = ["ledgered-lie", "asm-alias", "file-local-type", "block-scope", "array-or-scalar", "width-sign", "wave-type", "void-return",
+          "arity", "array-length", "qualifier", "kr-empty", "other"]
+FLEET = ("main", "resident", "unowned")
+
+# ----------------------------------------------------------------------------------------------------------------------
+# the declaration parser. A type is a tuple tree:
+#   ("b", name, quals)  scalar or typedef name     ("s", "struct Tag", hash, quals)  aggregate (hash "" = canonical or undefined)
+#   ("S", kw, tag, body, quals)  an unresolved aggregate specifier
+#   ("p", t, quals) pointer    ("a", dim|None, t) array    ("f", params|None, ret) function; params None = `()`, ("e",) = `...`
+# ----------------------------------------------------------------------------------------------------------------------
+TOK = re.compile(r'"(?:\\.|[^"\\])*"|[A-Za-z_]\w*|0[xX][0-9A-Fa-f]+\w*|\d+\w*|\.\.\.|<<|>>|->|\S')
+STORAGE = {"extern", "static", "register", "auto", "typedef", "inline", "__inline__", "__inline", "__extension__"}
+QUALS = {"const": "const", "__const__": "const", "__const": "const", "volatile": "volatile", "__volatile__": "volatile",
+         "__volatile": "volatile"}
+SCALAR_WORDS = {"void", "char", "short", "int", "long", "float", "double", "signed", "unsigned", "__signed__", "__signed"}
+AGG = {"struct", "union", "enum"}
+ASM = {"__asm__", "asm", "__asm"}
+IDENT = re.compile(r"[A-Za-z_]\w*\Z")
+RESERVED = STORAGE | set(QUALS) | SCALAR_WORDS | AGG | ASM | {"__attribute__", "return", "if", "else", "while", "for", "do", "switch",
+                                                              "case", "goto", "break", "continue", "sizeof", "default"}
+
+
+class Unparsed(Exception):
+    pass
+
+
+class _P:
+    def __init__(self, toks):
+        self.t, self.i = toks, 0
+
+    def peek(self, k=0):
+        return self.t[self.i + k] if self.i + k < len(self.t) else None
+
+    def next(self):
+        if self.i >= len(self.t):
+            raise Unparsed("unexpected end")
+        self.i += 1
+        return self.t[self.i - 1]
+
+    def expect(self, x):
+        if self.next() != x:
+            raise Unparsed(f"expected {x}")
+
+    def group(self, o, c):
+        """The tokens inside a balanced group; the cursor stands on `o` and ends after `c`."""
+        self.expect(o)
+        a, d = self.i, 1
+        while d:
+            x = self.next()
+            d += (x == o) - (x == c)
+        return self.t[a:self.i - 1]
+
+    def quals(self):
+        q = set()
+        while self.peek() in QUALS:
+            q.add(QUALS[self.next()])
+        return q
+
+    def specifiers(self):
+        q, words, base = set(), [], None
+        while True:
+            x = self.peek()
+            if x in QUALS:
+                q.add(QUALS[self.next()])
+            elif x in STORAGE:
+                self.next()
+            elif x == "__attribute__":
+                self.next()
+                self.group("(", ")")
+            elif x in SCALAR_WORDS and base is None:
+                words.append(self.next())
+            elif x in AGG and base is None and not words:
+                kw, tag, body = self.next(), None, None
+                if self.peek() == "__attribute__":
+                    self.next()
+                    self.group("(", ")")
+                if self.peek() and IDENT.match(self.peek()):
+                    tag = self.next()
+                if self.peek() == "{":
+                    body = " ".join(self.group("{", "}"))
+                if tag is None and body is None:
+                    raise Unparsed("aggregate without tag or body")
+                base = ("S", kw, tag, body)
+            elif x and IDENT.match(x) and x not in RESERVED and base is None and not words \
+                    and not (self.implicit and self.peek(1) == "(" and self.peek(2) not in ("*", "(")):
+                base = ("b", self.next())
+            else:
+                break
+        qs = " ".join(sorted(q))
+        if words:
+            return ("b", " ".join(words), qs)
+        if base is None:
+            return ("b", "int", qs)
+        return base + (qs,)
+
+    implicit = False                         # set for a file-scope head: `extern f(void);` declares an int function
+
+    def declarator(self, t):
+        """(name|None, type) of one declarator over base type t."""
+        while self.peek() == "*":
+            self.next()
+            t = ("p", t, " ".join(sorted(self.quals())))
+        x, name, inner = self.peek(), None, None
+        if x == "(" and (self.peek(1) in ("*", "(", "__attribute__") or (self.implicit and self.peek(1) and IDENT.match(self.peek(1))
+                                                                         and self.peek(2) in (")", "[", "("))):
+            inner = self.group("(", ")")
+        elif x and IDENT.match(x) and x not in RESERVED:
+            name = self.next()
+        t = self.suffixes(t)
+        if inner is not None:
+            sub = _P(inner)
+            sub.implicit = self.implicit
+            name, t = sub.declarator(t)
+            if sub.peek() is not None:
+                raise Unparsed("trailing tokens in a nested declarator")
+        return name, t
+
+    def suffixes(self, t):
+        sfx = []
+        while self.peek() in ("[", "("):
+            if self.peek() == "[":
+                sfx.append(("a", dim(self.group("[", "]"))))
+            else:
+                sfx.append(("f", params(self.group("(", ")"))))
+        for k, v in reversed(sfx):
+            t = (k, v, t)
+        return t
+
+
+def dim(toks):
+    if not toks:
+        return None
+    s = "".join(toks)
+    s2 = re.sub(r"\b(0[xX][0-9A-Fa-f]+|\d+)[uUlL]*\b", lambda m: str(int(m.group(1), 0)) if m.group(1) != "00" else "0", s)
+    if re.fullmatch(r"[\d+*()/<>-]+", s2):
+        try:
+            return int(eval(s2.replace("/", "//"), {"__builtins__": {}}))      # digits and operators only (the fullmatch above)
+        except Exception:
+            pass
+    return s
+
+
+def split_commas(toks):
+    out, d, cur = [], 0, []
+    for x in toks:
+        d += (x in ("(", "[", "{")) - (x in (")", "]", "}"))
+        if x == "," and d == 0:
+            out.append(cur)
+            cur = []
+        else:
+            cur.append(x)
+    return out + [cur]
+
+
+def adjust(t):
+    """A parameter's type as C adjusts it: array -> pointer, function -> pointer, no top-level qualifier."""
+    if t[0] == "a":
+        return ("p", t[2], "")
+    if t[0] == "f":
+        return ("p", t, "")
+    return t[:-1] + ("",)
+
+
+def params(toks):
+    if not toks:
+        return None
+    if toks == ["void"]:
+        return ()
+    out = []
+    for p in split_commas(toks):
+        if p == ["..."]:
+            out.append(("e",))
+            continue
+        if not p:
+            raise Unparsed("empty parameter")
+        q = _P(p)
+        b = q.specifiers()
+        _, t = q.declarator(b)
+        if q.peek() is not None:
+            raise Unparsed(f"parameter: {' '.join(p)[:60]}")
+        out.append(adjust(t))
+    return tuple(out)
+
+
+def asm_label(p):
+    g = p.group("(", ")")
+    if not g or any(not x.startswith('"') for x in g):
+        raise Unparsed("asm label is not a string")
+    return "".join(x[1:-1] for x in g)
+
+
+@functools.lru_cache(maxsize=1 << 17)
+def parse_decl(text):
+    """[(name, type, label|None)] of one declaration statement (its `;` optional). Raises Unparsed, never guesses."""
+    toks = TOK.findall(text)
+    if toks and toks[-1] == ";":
+        toks.pop()
+    p = _P(toks)
+    p.implicit = True
+    base = p.specifiers()
+    out = []
+    while True:
+        name, t = p.declarator(base)
+        if name is None:
+            raise Unparsed("no declared name")
+        label = None
+        while p.peek() in ASM or p.peek() == "__attribute__":
+            if p.next() == "__attribute__":
+                p.group("(", ")")
+            else:
+                label = asm_label(p)
+        out.append((name, t, label))
+        if p.peek() is None:
+            return out
+        p.expect(",")
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# rendering and resolving types
+# ----------------------------------------------------------------------------------------------------------------------
+@functools.lru_cache(maxsize=1 << 17)
+def render(t, inner=""):
+    k = t[0]
+    if k == "e":
+        return "..."
+    if k in ("b", "s", "S"):
+        if k == "S":
+            nm = " ".join(x for x in (t[1], t[2], "{" + t[3] + "}" if t[3] is not None else None) if x)
+        else:
+            nm = t[1] + ("@" + t[2] if k == "s" and t[2] else "")
+        return " ".join(x for x in (t[-1], nm, inner) if x)
+    if k == "p":
+        s = "*" + (t[2] + " " if t[2] else "") + inner
+        return render(t[1], f"({s.strip()})" if t[1][0] in ("a", "f") else s.strip())
+    if k == "a":
+        return render(t[2], f"{inner}[{'' if t[1] is None else t[1]}]")
+    ps = "" if t[1] is None else ", ".join(render(x) for x in t[1]) or "void"
+    return render(t[2], f"{inner}({ps})")
+
+
+def scalar(words):
+    w = [{"__signed__": "signed", "__signed": "signed"}.get(x, x) for x in words.split()]
+    if not set(w) <= SCALAR_WORDS:
+        return None
+    u = "unsigned" in w
+    if "void" in w or "float" in w or "double" in w:
+        return "void" if "void" in w else "f32" if "float" in w else "f64"
+    if "char" in w:
+        return "u8" if u else "s8" if "signed" in w else "char"
+    if "short" in w:
+        return "u16" if u else "s16"
+    n = w.count("long")
+    return ("u64" if u else "s64") if n > 1 else ("ulong" if u else "long") if n else ("u32" if u else "s32")
+
+
+SIZE = {"u8": 1, "s8": 1, "char": 1, "u16": 2, "s16": 2, "u32": 4, "s32": 4, "long": 4, "ulong": 4, "enum": 4, "f32": 4, "u64": 8, "s64": 8,
+        "f64": 8}
+
+
+def add_quals(t, q):
+    if not q or t[0] == "e":
+        return t
+    if t[0] == "a":
+        return ("a", t[1], add_quals(t[2], q))
+    if t[0] == "f":
+        return t
+    return t[:-1] + (" ".join(sorted(set(t[-1].split()) | set(q.split()))),)
+
+
+def resolve(t, env, depth=0):
+    """t with every typedef followed. env(name) -> a type already named (("s", …) or an unresolved tree) or None; aggregates are asked
+    as `struct Tag`. A name env does not know stays ("b", "?name")."""
+    k = t[0]
+    if k == "e" or k == "s":
+        return t
+    if k == "p":
+        return ("p", resolve(t[1], env, depth), t[2])
+    if k == "a":
+        return ("a", t[1], resolve(t[2], env, depth))
+    if k == "f":
+        return ("f", None if t[1] is None else tuple(adjust(x) if x[0] != "e" else x for x in (resolve(p, env, depth) for p in t[1])),
+                resolve(t[2], env, depth))
+    if k == "S":
+        if t[1] == "enum":
+            return ("b", "enum", t[4])
+        if t[3] is not None:
+            return ("s", f"{t[1]} {t[2] or ''}".strip(), body_hash(t[3]), t[4])
+        got = env(f"{t[1]} {t[2]}")
+        return add_quals(got, t[4]) if got else ("s", f"{t[1]} {t[2]}", "", t[4])
+    s = scalar(t[1])
+    if s or t[1] in SIZE:                    # a scalar, or one already resolved
+        return ("b", s or t[1], t[2])
+    if t[1].startswith("?"):
+        name = t[1][1:]
+    else:
+        name = t[1]
+    got = env(name) if depth < 12 else None
+    if got is None:
+        return ("b", "?" + name, t[2])
+    return add_quals(resolve(got, env, depth + 1), t[2])
+
+
+def body_hash(body):
+    return hashlib.sha1(re.sub(r"\s+", " ", body).strip().encode("utf-8", "surrogateescape")).hexdigest()[:8]
+
+
+def typedef_entries(stmt, canon):
+    """[(name, tree)] a typedef statement defines: its names, and its tag when it has a body."""
+    out = []
+    for name, t, _ in parse_decl(stmt):
+        path, b = [], t
+        while b[0] in ("p", "a", "f"):
+            path.append(b)
+            b = b[1] if b[0] == "p" else b[2]
+        if b[0] == "S" and b[3] is not None and b[1] != "enum":
+            nm = f"{b[1]} {b[2]}" if b[2] else (name if t[0] == "S" else out[0][1][1] if out and out[0][1][0] == "s" else f"{b[1]} of {name}")
+            s = ("s", nm, "" if canon else body_hash(b[3]), "")
+            if b[2] and not any(e[0] == nm for e in out):
+                out.append((nm, s))
+            nt = add_quals(s, b[4])
+            for x in reversed(path):
+                nt = ("p", nt, x[2]) if x[0] == "p" else (x[0], x[1], nt)
+            t = nt
+        out.append((name, t))
+    return out
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# comparing types
+# ----------------------------------------------------------------------------------------------------------------------
+@functools.lru_cache(maxsize=1 << 16)
+def diff(a, b):
+    """The causes in which two resolved types differ (frozenset; empty = the same or compatible)."""
+    if a == b:
+        return frozenset()
+    ka, kb = a[0], b[0]
+    if ka == "a" or kb == "a":
+        if ka == kb:
+            r = diff(a[2], b[2])
+            return r | {"array-length"} if None not in (a[1], b[1]) and a[1] != b[1] else r
+        return frozenset({"array-or-scalar"}) | (diff(a[2], b) if ka == "a" else diff(a, b[2]))
+    if ka == "f" and kb == "f":
+        r = set()
+        if a[2] != b[2]:
+            va, vb = a[2][:2] == ("b", "void"), b[2][:2] == ("b", "void")
+            r |= {"void-return"} if va != vb else diff(a[2], b[2])
+        if a[1] is None or b[1] is None:
+            if a[1] != b[1]:
+                r.add("kr-empty")
+            return frozenset(r)
+        if len(a[1]) != len(b[1]):
+            r.add("arity")
+        for x, y in zip(a[1], b[1]):
+            r |= {"arity"} if (x == ("e",)) != (y == ("e",)) else diff(x, y)
+        return frozenset(r)
+    if ka == "p" and kb == "p":
+        r = set(diff(a[1], b[1]))
+        if (a[1][:2] == ("b", "void")) != (b[1][:2] == ("b", "void")) or a[1][0] != b[1][0]:
+            r = (r - {"width-sign", "other", "void-return"}) | {"wave-type"}
+        return frozenset(r | ({"qualifier"} if a[2] != b[2] else set()))
+    if ka != "e" and kb != "e" and a[-1] != b[-1] and ka == kb and a[:-1] == b[:-1]:
+        return frozenset({"qualifier"})
+    if "s" in (ka, kb):
+        local = any(x[0] == "s" and x[2] for x in (a, b))
+        return frozenset({"wave-type"} | ({"file-local-type"} if local else set()))
+    if "p" in (ka, kb):
+        o = b if ka == "p" else a
+        return frozenset({"width-sign"} if o[0] == "b" and SIZE.get(o[1], 4) < 4 else {"wave-type"} if o[0] == "b" else {"other"})
+    if ka == "b" and kb == "b":
+        if a[1][0] == "?" or b[1][0] == "?" or "void" in (a[1], b[1]):
+            return frozenset({"wave-type"})
+        return frozenset({"width-sign"})
+    return frozenset({"other"})
+
+
+def distinct(types):
+    """The incompatible types among `types`: an open `T[]` joins a sized `T[n]`."""
+    sized = {t[2] for t in types if t[0] == "a" and t[1] is not None}
+    return sorted({t for t in types if not (t[0] == "a" and t[1] is None and t[2] in sized)}, key=render)
+
+
+def agrees(decls, d):
+    """yes | kr-only | no: the declared types against the definition's."""
+    c = set()
+    for t in decls:
+        c |= diff(t, d)
+    return "yes" if not c else "kr-only" if c == {"kr-empty"} else "no"
+
+
+def causes_of(rows, ledgered):
+    """All causes of a disagreement, in precedence order. rows: [(type, is_alias, is_block, has_unk)] with > 1 distinct type."""
+    ts = distinct({r[0] for r in rows})
+    c = set()
+    for i, a in enumerate(ts):
+        for b in ts[i + 1:]:
+            c |= diff(a, b)
+    unk = {r[0] for r in rows if r[3]}
+    if unk and unk & set(ts):
+        c.add("wave-type")
+    if ledgered:
+        c.add("ledgered-lie")
+    for k, cause in ((1, "asm-alias"), (2, "block-scope")):
+        left = {r[0] for r in rows if not r[k]}
+        if len(left) < len({r[0] for r in rows}) and len(distinct(left)) <= 1:
+            c.add(cause)
+    c = c or {"other"}
+    return [x for x in CAUSES if x in c]
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# scanning one file
+# ----------------------------------------------------------------------------------------------------------------------
+SCAN = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|\b(?:extern|typedef|struct|union|enum)\b|[{}]')
+SIMPLE_STMT = re.compile(r'[^;{}"]*(?:"[^"\n]*"[^;{}"]*)*;')
+STR = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'')
+USE = re.compile(r"(?<!->)(?<!\.)\b[A-Za-z_]\w*")
+EXT_LINE = re.compile(r"^[ \t]*extern\b", re.M)
+SHARED_EV = re.compile(r'^[ \t]*#[ \t]*(?:(define)[ \t]+SHARED_FN[ \t]+(\w+)|(undef)[ \t]+SHARED_FN\b|(include)[ \t]+"([^"]+)")', re.M)
+DEFINE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+(\w+)(\([^)]*\))?(.*)$", re.M)
+MULTI_DEFINE = re.compile(r"^[ \t]*#[ \t]*define[ \t]+\w+(?:.*\\\n)+.*$", re.M)
+CAST = re.compile(r"\(\s*((?:(?:const|volatile|unsigned|signed|struct|union)\s+)*[A-Za-z_]\w*)\s*(\**)\s*\)\s*(\(*\s*)(&?)\s*([A-Za-z_]\w*)(?!\w)"
+                  r"(?=\s*(\[|\(|\.|->|))")
+FN_CAST = re.compile(r"\(\s*\*+\s*\)\s*\([^()]*\)\s*\)\s*\(*\s*&?\s*([A-Za-z_]\w*)")
+AS_CAST = re.compile(r"\b(?:RET_AS|KR_AS)\s*\([^,()]*,\s*([A-Za-z_]\w*)")
+
+
+def _brace_end(t, i):
+    """Index after the `}` closing the `{` at i, or -1."""
+    d = 0
+    for m in sc._BRACE.finditer(t, i):
+        x = m.group(0)
+        d += (x == "{") - (x == "}")
+        if d == 0:
+            return m.end()
+    return -1
+
+
+def _stmt_end(t, i):
+    """(index after the `;` ending the declaration at i, None), or (-1, reason)."""
+    m = SIMPLE_STMT.match(t, i)
+    if m:
+        return m.end(), None
+    j = i
+    while True:
+        m = re.compile(r'[;{}]|"(?:\\.|[^"\\\n])*"').search(t, j)
+        if not m:
+            return -1, "no closing ;"
+        if m.group(0) == ";":
+            return m.end(), None
+        if m.group(0) == "}":
+            return -1, "no closing ; before }"
+        if m.group(0) == "{":
+            if t[i:m.start()].rstrip().endswith(")"):
+                return -1, "extern definition"
+            j = _brace_end(t, m.start())
+            if j < 0:
+                return -1, "unbalanced body"
+        else:
+            j = m.end()
+
+
+def canon_env(files=None):
+    """name -> type tree of the canonical headers (every include/ header, engine_types.h, engine_prelude.h)."""
+    env = {}
+    if files is None:
+        files = {rel: (REPO / rel).read_text(errors="surrogateescape")
+                 for rel in sorted(p.relative_to(REPO).as_posix() for p in (REPO / "include").rglob("*.h")) + list(CANON)}
+    for rel, raw in files.items():
+        for name, tree, _, _ in scan_text(rel, raw, {}, canon=True)["typedefs"]:
+            env.setdefault(name, tree)
+    return env
+
+
+def scan_text(rel, raw, canon_types, canon=False):
+    """Everything the join needs of one file; no include is followed."""
+    m0 = tc._blank_dead_guards(sc.mask_text(raw), raw, rel)
+    line_starts = [0] + [m.end() for m in re.finditer("\n", m0)]
+    line_of = lambda i: bisect.bisect_right(line_starts, i)
+    t = re.sub(r"^[ \t]*#.*$", lambda m: " " * len(m.group(0)), m0, flags=re.M)         # directives out, offsets kept
+    acct, listed = collections.Counter(), []
+    stmts, typedefs, regions, cut = [], [], [], []
+    depth, region, pos = 0, 0, 0
+    while True:
+        m = SCAN.search(t, pos)
+        if not m:
+            break
+        x, i = m.group(0), m.start()
+        pos = m.end()
+        if x == "{":
+            if depth == 0:
+                region += 1
+                regions.append([i, len(t)])
+            depth += 1
+        elif x == "}":
+            depth = max(0, depth - 1)
+            if depth == 0 and regions and regions[-1][1] == len(t):
+                regions[-1][1] = pos
+        elif x in ("extern", "typedef"):
+            end, why = _stmt_end(t, i)
+            where = region if depth else 0
+            if end > 0:
+                s = re.sub(r"\s+", " ", t[i:end])
+                try:
+                    if x == "extern":
+                        stmts.append((i, end, where, parse_decl(s)))
+                    else:
+                        typedefs += [(n, tr, line_of(i), where) for n, tr in typedef_entries(s, canon)]
+                    cut.append((i, end))
+                    pos = end
+                    continue
+                except Unparsed as e:
+                    why = str(e)
+            if x == "extern":
+                listed.append((line_of(i), "unparsed", why, t[i:t.find("\n", i)].strip()[:160]))
+                pos = max(pos, t.find("\n", i))
+        elif x in AGG:
+            h = re.compile(r"\s*(?:__attribute__\s*\(\([^)]*\)\)\s*)?([A-Za-z_]\w*)?\s*\{").match(t, pos)
+            if h:
+                end = _brace_end(t, h.end() - 1)
+                if end > 0:
+                    if h.group(1) and x != "enum":
+                        nm = f"{x} {h.group(1)}"
+                        body = " ".join(TOK.findall(t[h.end():end - 1]))
+                        typedefs.append((nm, ("s", nm, "" if canon else body_hash(body), ""), line_of(i), region if depth else 0))
+                    cut.append((i, end))
+                    pos = end
+    # ---- accounting: every raw line that starts with `extern`
+    parsed_lines = {line_of(i) for i, *_ in stmts}
+    listed_lines = {x[0] for x in listed}
+    raw_lines = raw.split("\n")
+    no_comment = sc._TOK.sub(lambda m: sc._blank_keep_newlines(m.group(0)) if m.group(0)[:2] in ("/*", "//") else m.group(0), raw)
+    nc_lines = no_comment.split("\n")
+    ext_lines = [k + 1 for k, l in enumerate(raw_lines) if "extern" in l and EXT_LINE.match(l)]
+    acct["raw_lines"] = len(raw_lines) - (raw.endswith("\n") or not raw)
+    acct["blank_lines"] = sum(1 for l in raw_lines[:acct["raw_lines"]] if not l.strip())
+    acct["extern_lines"] = len(ext_lines)
+    for ln in ext_lines:
+        if raw_lines[ln - 1][0] in " \t":
+            acct["extern_lines_indented"] += 1
+        if ";" not in raw_lines[ln - 1]:
+            acct["extern_lines_open"] += 1
+        if ln in parsed_lines:
+            acct["lines_parsed"] += 1
+        elif ln in listed_lines:
+            acct["lines_unparsed"] += 1
+        else:
+            kind = "comment" if not EXT_LINE.match(nc_lines[ln - 1]) else "preprocessor"
+            acct["lines_" + kind] += 1
+            listed.append((ln, kind, "in a comment" if kind == "comment" else "in a dead #if half or a multi-line macro",
+                           raw_lines[ln - 1].strip()[:160]))
+    acct["statements"] = len(stmts)
+    acct["statements_midline"] = sum(1 for i, *_ in stmts if t[line_starts[line_of(i) - 1]:i].strip())
+    # ---- code text: declarations cut out
+    buf, last = [], 0
+    for a, b in sorted(cut):
+        if a < last:
+            continue
+        buf.append(t[last:a])
+        buf.append(re.sub(r"[^\n]", " ", t[a:b]))
+        last = b
+    code = "".join(buf) + t[last:]
+    code = STR.sub(lambda m: m.group(0)[0] + " " * (len(m.group(0)) - 2) + m.group(0)[-1], code)
+    # ---- the types visible here
+    local = collections.defaultdict(list)
+    for n, tr, ln, where in typedefs:
+        local[n].append((ln, where, tr))
+    known = set(canon_types) | set(local) | SCALAR_WORDS
+    memo = {}
+
+    def res(tree, ln, where):
+        key = (tree, where, ln if local else 0)
+        if key not in memo:
+            def env(n):
+                c = [x for x in local.get(n, ()) if x[1] in (0, where) and x[0] <= ln]
+                return c[-1][2] if c else canon_types.get(n)
+            memo[key] = resolve(tree, env)
+        return memo[key]
+    # ---- file-scope leftovers: plain prototypes (alias map only) and data definitions
+    fs, last = [], 0
+    for a, b in regions:
+        fs.append(code[last:a])
+        fs.append("{" + re.sub(r"[^\n]", " ", code[a + 1:b - 1]) + "}" if b - a > 1 else "{")
+        last = b
+    fs = "".join(fs) + code[last:]
+    defs, faliases, uses, casts = [], {}, set(), set()
+    at = 0
+    for m in re.finditer(r"[;{}]", fs):                 # split on the terminators: a leading `[^;{}]*` is quadratic on blanked text
+        a, s, at = at, fs[at:m.start()], m.end()
+        if m.group(0) == "}" or not s.strip():
+            continue
+        head, eq, init = s.partition("=")
+        if m.group(0) == "{" and not eq:
+            continue
+        try:
+            got = parse_decl(re.sub(r"\s+", " ", t[a:a + len(head)]).strip())
+        except Unparsed:
+            uses.update(USE.findall(s))
+            continue
+        ln = line_of(a + len(s) - len(s.lstrip()))
+        for name, tree, label in got:
+            r = res(tree, ln, 0)
+            if r[0] == "f":
+                acct["plain_prototypes"] += 1
+                if label:
+                    faliases[name] = label
+            else:
+                defs.append((label or name, "data", r, ln))
+        uses.update(USE.findall(init))
+    # ---- extern declarations
+    decls, balias = {}, collections.defaultdict(dict)
+    shapes = collections.Counter()
+    walk = tc.walk_file(raw, rel)
+    tc_lines = {e["line"] for e in walk["extern_fns"]} | {e["line"] for e in walk["extern_data"]}
+    acct["tc_fns"], acct["tc_data"] = len(walk["extern_fns"]), len(walk["extern_data"])
+    for i, end, where, got in stmts:
+        ln = line_of(i)
+        for name, tree, label in got:
+            r = res(tree, ln, where)
+            kind = "func" if r[0] == "f" else "data"
+            if where:
+                balias[where][name] = label or name
+            elif label:
+                faliases[name] = label
+            acct[f"decl_{kind}"] += 1
+            acct["decl_block" if where else "decl_file"] += 1
+            k = (label or name, name if label else None, kind, render(tree), r, bool(where))
+            e = decls.setdefault(k, [0, ln])
+            e[0] += 1
+        if ln not in tc_lines:
+            src = t[i:end]
+            shapes["function-pointer object" if any(x[1][0] != "f" for x in got) and "(" in STR.sub("", src).split("__asm__")[0] else
+                   "several declarators" if len(got) > 1 else "parentheses in the parameter list" if got[0][1][0] == "f"
+                   and src.split("__asm__")[0].count("(") > 1 else "inline struct body" if "{" in src else
+                   "asm label with an offset" if any(re.search(r"[+-]", x[2] or "") for x in got) else "other"] += 1
+    mine = {line_of(i) for i, *_ in stmts}
+    extra = sum(1 for e in walk["extern_fns"] + walk["extern_data"] if e["line"] not in mine)
+    if extra:
+        shapes["type_census only (a single-line #define, unparsed here)"] = extra
+    # ---- uses and casts, per brace region (a block-scope alias binds inside its own function)
+    site_at = collections.defaultdict(set)
+    starts = [r[0] for r in regions]
+    for s in walk["sites"]:
+        if s.get("bclass") in ("global", "gaddr", "func", "addr-of") and s.get("base") and IDENT.match(s["base"]) and "pos" in s:
+            site_at[bisect.bisect_right(starts, s["pos"])].add(s["base"])
+        if s.get("callee") and s["form"] == "K" and IDENT.match(s["callee"]):
+            site_at[bisect.bisect_right(starts, s["pos"])].add(s["callee"])
+
+    def cast_names(tx):
+        out = set(FN_CAST.findall(tx)) | set(AS_CAST.findall(tx))
+        for ty, st, par, amp, nm, nxt in CAST.findall(tx):
+            w = ty.split()
+            if not (st or len(w) > 1 or w[-1] in known):
+                continue
+            if nxt and not amp:                 # `(T)f(…)`, `(T)x.m`, `(T)x[i]` cast the value read, not the symbol
+                continue
+            out.add(nm)
+        return out
+    for k, (a, b) in enumerate(regions, 1):
+        tx = code[a:b]
+        am = balias.get(k, {})
+        nm = lambda n: am.get(n) or faliases.get(n, n)
+        uses.update(nm(n) for n in set(USE.findall(tx)))
+        casts.update(nm(n) for n in cast_names(tx) | site_at.get(k, set()))
+    for m in DEFINE.finditer(m0):
+        if m.group(1) != "SHARED_FN":
+            uses.update(USE.findall(STR.sub('""', m.group(3))))
+            casts.update(cast_names(m.group(3)))
+    for m in MULTI_DEFINE.finditer(no_comment):
+        tx = STR.sub('""', m.group(0).split(None, 2)[-1])
+        uses.update(USE.findall(tx))
+    uses -= RESERVED
+    casts &= uses
+    # ---- function definitions (type_census's) and SHARED_FN binds
+    for d in walk["fndefs"]:
+        try:
+            tree = parse_decl(f"{d['ret']} F({'' if d['kr'] else d['params']})")[0][1]
+        except Unparsed as e:
+            acct["definition heads unparsed"] += 1
+            listed.append((d["line"], "definition", str(e), f"{d['ret']} {d['fn']}({d['params']})"[:160]))
+            continue
+        defs.append((faliases.get(d["fn"], d["fn"]), "func", res(tree, d["line"], 0), d["line"]))
+    binds, cur = [], None
+    for m in SHARED_EV.finditer(m0):
+        if m.group(1):
+            cur = m.group(2)
+        elif m.group(3):
+            cur = None
+        elif cur:
+            binds.append((faliases.get(cur, cur), posixpath.normpath(posixpath.join(posixpath.dirname(rel), m.group(5)))))
+    return dict(rel=rel, acct=dict(acct), listed=sorted(listed), shapes=dict(shapes), typedefs=typedefs, defs=defs, aliases=faliases,
+                decls=[k + (v[0], v[1]) for k, v in decls.items()], uses=sorted(uses), casts=sorted(casts), binds=binds)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# inputs: files, include graph, symbols, ranges, ledgers
+# ----------------------------------------------------------------------------------------------------------------------
+def source_files():
+    return sorted(p.relative_to(REPO).as_posix() for d in ("src", "include") for p in (REPO / d).rglob("*.[ch]"))
+
+
+def load_tus(aliases):
+    """{alias: [(c_file, [src/ and include/ deps, the .c first])]} from build/src/*.d (main) and build/src/<alias>/*.d (C0586, C0590)."""
+    tus = {}
+    for a in aliases:
+        d = REPO / "build" / "src" / ("" if a == "main" else a)
+        cache_data.need(d / "*.d", BUILD_HOW)
+        lst = []
+        for p in sorted(d.glob("*.d")):
+            head = []
+            for ln in p.read_text().splitlines():
+                head.append(ln.rstrip().rstrip("\\"))
+                if not ln.rstrip().endswith("\\"):
+                    break
+            deps = list(dict.fromkeys(n for n in map(posixpath.normpath, " ".join(head).split()[1:]) if n.startswith(("src/", "include/"))))
+            if deps:
+                lst.append((deps[0], deps))
+        tus[a] = lst
+    return tus
+
+
+def elf_path(a):
+    return REPO / ("build/us/SLUS_007.26.elf" if a == "main" else f"build/{a}/{a}.elf")
+
+
+def load_syms(a):
+    """name -> address of a's linked ELF (a global wins over a local of the same name)."""
+    p = cache_data.need(elf_path(a), BUILD_HOW)
+    out, rank = {}, {}
+    for ln in subprocess.run(["mipsel-linux-gnu-nm", "--defined-only", str(p)], capture_output=True, text=True, check=True).stdout.splitlines():
+        f = ln.split()
+        if len(f) != 3:
+            continue
+        r = 0 if f[1].isupper() else 1
+        if f[2] not in out or r < rank[f[2]]:
+            out[f[2]], rank[f[2]] = int(f[0], 16), r
+    return out
+
+
+def load_ranges(aliases):
+    """alias -> [(lo, hi)] of the ELF's allocated sections at a RAM address, touching ones merged."""
+    out = {}
+    for a in aliases:
+        p = cache_data.need(elf_path(a), BUILD_HOW)
+        r = []
+        for ln in subprocess.run(["mipsel-linux-gnu-readelf", "-SW", str(p)], capture_output=True, text=True, check=True).stdout.splitlines():
+            f = ln.split("]", 1)[-1].split()
+            if len(f) > 6 and f[1] in ("PROGBITS", "NOBITS") and "A" in f[6] and int(f[2], 16) and int(f[4], 16):
+                r.append((int(f[2], 16), int(f[2], 16) + int(f[4], 16)))
+        m = []
+        for lo, hi in sorted(r):
+            if m and lo <= m[-1][1]:
+                m[-1] = (m[-1][0], max(m[-1][1], hi))
+            else:
+                m.append((lo, hi))
+        out[a] = m
+    return out
+
+
+def in_ranges(rs, a):
+    return any(lo <= a < hi for lo, hi in rs)
+
+
+def identity(addr, alias, ranges, fleet_ranges):
+    """(identity, image). fleet_ranges = (main's one span, resident's ranges, every other image's ranges)."""
+    if addr is None:
+        return "noaddr", None
+    if in_ranges(fleet_ranges[0], addr):
+        return "main", None
+    if in_ranges(fleet_ranges[1], addr):
+        # an md_* module loaded over the resident slot owns its own image there
+        if alias not in ("main", "resident") and in_ranges(ranges[alias], addr):
+            return "binary", "own"
+        return "resident", None
+    if in_ranges(ranges[alias], addr):
+        return "binary", "own"
+    if in_ranges(fleet_ranges[2], addr):
+        return "binary", "other"
+    return "unowned", None
+
+
+def fleet_spans(ranges):
+    """main's image is one span (its bss objects of C files have no section of their own), the others are their sections."""
+    m = ranges["main"]
+    return [(m[0][0], m[-1][1])], ranges["resident"], sorted({r for a in ranges if a not in ("main", "resident") for r in ranges[a]})
+
+
+def load_ledgers():
+    out = collections.defaultdict(set)
+    for f in ("lying_exceptions.tsv", "ret_view_casts.tsv", "kr_view_casts.tsv"):
+        rows = [l.split("\t") for l in (REPO / "config" / f).read_text().splitlines() if l and not l.startswith("#")]
+        assert rows[0][:2] == ["callee", "def_file"], f"{f}: columns changed"
+        for r in rows[1:]:
+            out[r[0]].add(r[1])
+    return dict(out)
+
+
+def region_of_file(rel):
+    if rel.startswith("include/"):
+        return "include"
+    p = rel.split("/")
+    if len(p) == 2:
+        return "main"
+    return "shared" if p[1] == "shared" else region_of_binary(p[1])
+
+
+def region_of_binary(a):
+    if a.startswith("md_"):
+        return "md_*"
+    return "_".join(a.split("_")[:2]) if a.startswith("ov_") else a
+
+
+REGIONS = ["main", "resident", "md_*", "ov_MAIN"] + [f"ov_SC0{i}" for i in range(1, 8)]
+
+# ----------------------------------------------------------------------------------------------------------------------
+# stage 1: scan (cached on content)
+# ----------------------------------------------------------------------------------------------------------------------
+G = {}                                        # what forked workers read: set before each pool starts
+
+
+def cache_file(rel):
+    return G["cache"] / (hashlib.sha1(rel.encode()).hexdigest() + ".pkl")
+
+
+def load_scan(rel):
+    return pickle.loads(zlib.decompress(cache_file(rel).read_bytes()))[1]
+
+
+def _scan_worker(rel):
+    raw = (REPO / rel).read_bytes()
+    key = hashlib.sha1(raw + G["stamp"]).hexdigest()
+    p = cache_file(rel)
+    try:
+        k, r = pickle.loads(zlib.decompress(p.read_bytes()))
+        hit = k == key
+    except (OSError, zlib.error, EOFError, pickle.UnpicklingError):
+        hit = False
+    if not hit:
+        r = scan_text(rel, raw.decode("utf-8", "surrogateescape"), G["canon"], canon=rel in CANON or rel.startswith("include/"))
+        tmp = p.with_suffix(".tmp")
+        tmp.write_bytes(zlib.compress(pickle.dumps((key, r), protocol=4), 1))
+        os.replace(tmp, p)
+    return rel, hit, r["acct"], r["listed"], r["shapes"]
+
+
+def stamp():
+    h = hashlib.sha1()
+    for f in ("tools/decl_census.py", "tools/type_census.py", "tools/share_census.py", "tools/lever_census.py", "config/names.tsv"):
+        h.update((REPO / f).read_bytes())
+    for f in sorted(p for p in (REPO / "include").rglob("*.h")) + [REPO / c for c in CANON]:
+        h.update(f.read_bytes())
+    return h.digest()
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# stage 2: join one binary
+# ----------------------------------------------------------------------------------------------------------------------
+def join_binary(alias, tus, load, syms, ident, ledgers, fleet_defs=None):
+    """(records, fleet_types, defs) of one binary. load(rel) -> scan; ident(addr) -> (identity, image); a record's `_t` holds its type
+    trees until finish() removes it. fleet_defs: {(addr, kind): (type, file, line)} of main and resident."""
+    tu_ix = {c: i for i, (c, _) in enumerate(tus)}
+    files = sorted({f for _, deps in tus for f in deps})
+    scans = {f: load(f) for f in files}
+    objs, defs = {}, {}
+    includers = collections.defaultdict(list)
+    for c, deps in tus:
+        for f in deps:
+            includers[f].append(c)
+    hdr_types = {}
+    for f in files:
+        if f not in CANON and not f.startswith("include/"):
+            for n, tr, _, where in scans[f]["typedefs"]:
+                if not where:
+                    hdr_types.setdefault(f, {})[n] = tr
+    deps_of = dict(tus)
+
+    def late(tree, f):
+        """A type name the file itself does not define: its TU or another header of it does (a
+        header may rely on the including .c). What stays unknown in a parameter list of
+        bare names is an identifier list, `extern s32 f(a0);`, which declares `()`."""
+        if "?" not in render(tree):
+            return tree
+
+        def env(n):
+            for c in includers[f][:1]:
+                for h in deps_of[c]:
+                    if n in hdr_types.get(h, ()):
+                        return hdr_types[h][n]
+            return None
+        tree = resolve(tree, env)
+        if tree[0] == "f" and tree[1] and all(p[0] == "b" and p[1][0] == "?" for p in tree[1]):
+            return ("f", None, tree[2])
+        return tree
+
+    def key_of(name, kind):
+        a = syms.get(name)
+        if a is None:
+            m = re.fullmatch(r"(\w+)([+-])(\d+|0x[0-9A-Fa-f]+)", name)          # an asm label may carry an offset
+            if m and m.group(1) in syms:
+                a = syms[m.group(1)] + int(m.group(2) + m.group(3), 0)
+        return (a, kind) if a is not None else (name, kind)
+
+    by_name = collections.defaultdict(set)
+    for f in files:
+        for name, cname, kind, spelled, tree, block, n, ln in scans[f]["decls"]:
+            k = key_of(name, kind)
+            o = objs.setdefault(k, dict(names=set(), rows={}, use=set(), cast=set()))
+            o["names"].add(name)
+            by_name[name].add(k)
+            r = o["rows"].setdefault(late(tree, f), dict(sp=set(), file=0, block=0, alias=0, tus=set(), hdr=set(), by=set()))
+            r["sp"].add(spelled)
+            r["block" if block else "file"] += n
+            r["alias"] += n if cname else 0
+            r["by"].add((bool(cname), block, "M2C_UNK" in spelled))
+            (r["tus"] if f in tu_ix else r["hdr"]).add(f)
+    for c, deps in tus:
+        amap = {}
+        for f in deps:
+            if f != c:
+                amap.update(scans[f]["aliases"])
+        amap.update(scans[c]["aliases"])
+        for what, field in (("uses", "use"), ("casts", "cast")):
+            seen = set()
+            for f in deps:
+                seen.update(scans[f][what])
+            for n in seen:
+                for k in by_name.get(n, ()) or by_name.get(amap.get(n), ()):
+                    objs[k][field].add(tu_ix[c])
+        for name, kind, tree, ln in scans[c]["defs"]:
+            defs.setdefault(key_of(name, kind), (late(tree, c), c, ln))
+        for f in deps[1:]:
+            for name, kind, tree, ln in scans[f]["defs"]:
+                if name != "SHARED_FN":
+                    defs.setdefault(key_of(name, kind), (late(tree, f), f, ln))
+        for name, h in scans[c]["binds"]:
+            for dn, kind, tree, ln in scans.get(h, {"defs": ()})["defs"]:
+                if dn == "SHARED_FN":
+                    defs.setdefault(key_of(name, kind), (late(tree, h), h, ln))
+    recs, fleet_types = [], {}
+    srcs = set(tu_ix)
+    for k in sorted(objs, key=lambda k: (isinstance(k[0], str), k)):
+        o, addr = objs[k], None if isinstance(k[0], str) else k[0]
+        idt, image = ident(addr)
+        names = sorted(o["names"])
+        rows = [(t, *b) for t, r in o["rows"].items() for b in r["by"]]
+        ts = distinct(set(o["rows"]))
+        rec = dict(binary=alias, addr=None if addr is None else f"0x{addr:08X}", kind=k[1], names=names, identity=idt)
+        if image:
+            rec["image"] = image
+        led = any(n in ledgers and (idt in FLEET or ledgers[n] & srcs) for n in names)
+        cs = causes_of(rows, led) if len(ts) > 1 else []
+        rec["class"] = "disagree" if cs else "binary"                      # finish() turns a fleet-wide agreement into `shared`
+        if cs:
+            rec["cause"], rec["causes"] = cs[0], cs
+        if len(o["rows"]) > len(ts):
+            rec["open_dims"] = True
+        if led:
+            rec["ledgered"] = True
+        rec["file_scope"] = sum(r["file"] for r in o["rows"].values())
+        rec["block_scope"] = sum(r["block"] for r in o["rows"].values())
+        rec["alias_decls"] = sum(r["alias"] for r in o["rows"].values())
+        rec["types"] = [dict(type=render(t), spellings=sorted(r["sp"]), file=r["file"], block=r["block"], alias=r["alias"],
+                             tus=sorted(tu_ix[c] for c in r["tus"]), headers=sorted(r["hdr"]))
+                        for t, r in sorted(o["rows"].items(), key=lambda x: render(x[0]))]
+        rec["use_tus"], rec["cast_tus"] = sorted(o["use"]), sorted(o["cast"])
+        d = defs.get(k) or (fleet_defs.get(k) if fleet_defs and idt in FLEET else None)
+        rec["def"] = dict(type=render(d[0]), file=d[1], line=d[2]) if d else None
+        rec["def_agrees"] = agrees(set(o["rows"]), d[0]) if d else None
+        recs.append(rec)
+        if idt in FLEET:
+            fleet_types[k] = set(o["rows"])
+    return recs, fleet_types, defs
+
+
+def _join_worker(alias):
+    r = G["ranges"]
+    recs, ft, defs = join_binary(alias, G["tus"][alias], load_scan, load_syms(alias), lambda a: identity(a, alias, r, G["spans"]),
+                                 G["ledgers"], G.get("fleet_defs"))
+    with open(G["parts"] / f"{alias}.jsonl", "w") as f:
+        for x in recs:
+            f.write(json.dumps(x, sort_keys=True) + "\n")
+    return alias, ft, (defs if alias in ("main", "resident") else None)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# stage 3: the fleet's view, the totals
+# ----------------------------------------------------------------------------------------------------------------------
+def finish(rec, fleet_one):
+    """The final class of one record; fleet_one(addr, kind) -> the fleet declares one type."""
+    if rec["identity"] in FLEET and rec["class"] != "disagree":
+        if fleet_one(int(rec["addr"], 16), rec["kind"]):
+            rec["class"] = "shared"
+        else:
+            rec["fleet_disagree"] = True
+    return rec
+
+
+def run(jobs, out_dir):
+    out = REPO / out_dir
+    aliases, dirs = sc.fleet_and_dirs()
+    tus, ranges = load_tus(aliases), load_ranges(aliases)
+    files = source_files()
+    G.update(cache=out / "cache", parts=out / "parts", stamp=stamp(), canon=canon_env(), tus=tus, ranges=ranges, spans=fleet_spans(ranges),
+             ledgers=load_ledgers())
+    G["cache"].mkdir(parents=True, exist_ok=True)
+    shutil.rmtree(G["parts"], ignore_errors=True)
+    G["parts"].mkdir()
+    ctx = multiprocessing.get_context("fork")
+    acct, shapes, listed, nfiles, hits = collections.defaultdict(collections.Counter), collections.Counter(), [], collections.Counter(), 0
+    dir_acct = collections.Counter()
+    with concurrent.futures.ProcessPoolExecutor(jobs, mp_context=ctx) as ex:
+        for i, (rel, hit, ac, li, sh) in enumerate(ex.map(_scan_worker, files, chunksize=8), 1):
+            reg = region_of_file(rel)
+            nfiles[reg] += 1
+            hits += hit
+            acct[reg].update(ac)
+            dir_acct[posixpath.dirname(rel)] += ac["extern_lines"]
+            shapes.update(sh)
+            listed += [(rel, *x) for x in li]
+            if i % 500 == 0 or i == len(files):
+                print(f"PROGRESS: files {i}/{len(files)}", flush=True)
+    seen = {f for a in aliases for _, deps in tus[a] for f in deps}
+    unseen = [f for f in files if f not in seen]
+    # main and resident first: their definitions are what every other binary's FLEET declarations are compared with
+    fleet = collections.defaultdict(set)
+    fleet_defs, done = {}, 0
+    for group in (["main", "resident"], [a for a in aliases if a not in ("main", "resident")]):
+        G["fleet_defs"] = fleet_defs
+        with concurrent.futures.ProcessPoolExecutor(min(jobs, len(group)), mp_context=ctx) as ex:
+            for a, ft, defs in ex.map(_join_worker, group):
+                for k, v in ft.items():
+                    fleet[k] |= v
+                if defs:
+                    for k, v in defs.items():
+                        if not isinstance(k[0], str) and identity(k[0], a, ranges, G["spans"])[0] == a:
+                            fleet_defs.setdefault(k, v)
+                done += 1
+                if done % 20 == 0 or done == len(aliases):
+                    print(f"PROGRESS: binaries {done}/{len(aliases)}", flush=True)
+    one = {k: len(distinct(v)) <= 1 for k, v in fleet.items()}
+    tot = collections.defaultdict(collections.Counter)
+    prim, allc, x = collections.Counter(), collections.Counter(), collections.Counter()
+    fleet_cls = {}
+    headers = sorted(f for f in seen if f.endswith(".h"))
+    hix = {h: i for i, h in enumerate(headers)}
+    with open(out / "symbols.jsonl", "w") as f:
+        for a in aliases:
+            reg = region_of_binary(a)
+            with open(G["parts"] / f"{a}.jsonl") as part:
+                for ln in part:
+                    r = finish(json.loads(ln), lambda ad, kd: one[(ad, kd)])
+                    na = r["identity"] == "noaddr"
+                    c = tot[reg]
+                    c["records"] += 1
+                    c[r["kind"]] += 1
+                    c["identity " + r["identity"] + (" other-image" if r.get("image") == "other" else "")] += 1
+                    c[("noaddr " if na else "") + r["class"]] += 1
+                    if r.get("fleet_disagree"):
+                        c["binary, fleet disagrees"] += 1
+                    if r["class"] == "disagree" and not na:
+                        prim[r["cause"]] += 1
+                        allc.update(r["causes"])
+                    if r["class"] == "disagree" and na:
+                        x["disagree among noaddr"] += 1
+                    x["open dims"] += bool(r.get("open_dims"))
+                    x["ledgered"] += bool(r.get("ledgered"))
+                    x["definition " + (r["def_agrees"] or "none in C")] += 1
+                    dt = {t for ty in r["types"] for t in ty["tus"]}
+                    x["(symbol, TU) pairs declared in the .c"] += len(dt)
+                    x["(symbol, TU) pairs declared in the .c and not used by the TU"] += len(dt - set(r["use_tus"]))
+                    x["records cast by some TU"] += bool(r["cast_tus"])
+                    x["types unresolved"] += any("?" in ty["type"] for ty in r["types"])
+                    if r["identity"] in FLEET:
+                        k = (r["addr"], r["kind"])
+                        rank = {"shared": 0, "binary": 1, "disagree": 2}[r["class"]]
+                        fleet_cls[k] = max(fleet_cls.get(k, (0, "")), (rank, r["identity"]))
+                    for ty in r["types"]:
+                        ty["headers"] = [hix[h] for h in ty["headers"]]
+                    f.write(json.dumps(r, sort_keys=True) + "\n")
+    shutil.rmtree(G["parts"])
+    (out / "files.json").write_text(json.dumps(dict(headers=headers, tus={a: [c for c, _ in tus[a]] for a in aliases}), sort_keys=True))
+    (out / "unparsed.txt").write_text("".join(f"{r}:{ln}\t{kind}\t{why}\t{tx}\n" for r, ln, kind, why, tx in sorted(listed)))
+    fo = collections.Counter((v[1], ("one type", "one per binary, differs across", "disagrees inside a binary")[v[0]])
+                             for v in fleet_cls.values())
+    al = collections.Counter()
+    for c in acct.values():
+        al.update(c)
+    lines_ok = al["extern_lines"] == al["lines_parsed"] + al["lines_unparsed"] + al["lines_comment"] + al["lines_preprocessor"]
+    s = dict(files=dict(nfiles), source={k: dict(v) for k, v in acct.items()}, source_total=dict(al), listed=dict(collections.Counter(x_[2] for x_ in listed)),
+             accounting_closes=lines_ok, binaries={k: dict(v) for k, v in tot.items()},
+             binary_counts=dict(collections.Counter(map(region_of_binary, aliases))),
+             source_dirs=dict(collections.Counter(region_of_file(d + "/x.c") for d in {posixpath.dirname(c) for a in aliases for c, _ in tus[a]})),
+             primary_causes=dict(prim), all_causes=dict(allc), extras=dict(x), type_census_misses=dict(shapes),
+             fleet_objects={f"{a}: {b}": n for (a, b), n in fo.items()}, files_in_no_d=unseen,
+             extern_lines_by_dir=dict(dir_acct),
+             ranges={"main (one span)": [f"0x{v:08X}" for v in G["spans"][0][0]], "resident": [f"0x{v:08X}" for r in G["spans"][1] for v in r],
+                     "other images": len(aliases) - 2, "other images, union": [[f"0x{a:08X}", f"0x{b:08X}"] for a, b in union(G["spans"][2])]})
+    (out / "summary.json").write_text(json.dumps(s, sort_keys=True, indent=1) + "\n")
+    (out / "summary.txt").write_text(summary_text(s))
+    print(summary_text(s), end="")
+    print(f"scan cache: {hits} of {len(files)} files", file=sys.stderr)
+    return 0 if lines_ok else 1
+
+
+def union(rs):
+    out = []
+    for a, b in sorted(rs):
+        if out and a <= out[-1][1]:
+            out[-1][1] = max(out[-1][1], b)
+        else:
+            out.append([a, b])
+    return out
+
+
+def summary_text(s):
+    L = []
+    al = s["source_total"]
+    cols = ["raw_lines", "blank_lines", "extern_lines", "extern_lines_indented", "extern_lines_open", "lines_parsed", "lines_unparsed",
+            "lines_comment", "lines_preprocessor", "statements", "decl_func", "decl_data", "decl_file", "decl_block"]
+    L.append("SOURCE, by region of the file (each file once): files " + " ".join(cols))
+    for r in REGIONS + ["shared", "include"]:
+        c = s["source"].get(r, {})
+        L.append(f"  {r:9} {s['files'].get(r, 0):6} " + " ".join(str(c.get(k, 0)) for k in cols))
+    L.append(f"  {'total':9} {sum(s['files'].values()):6} " + " ".join(str(al.get(k, 0)) for k in cols))
+    L.append(f"accounting: extern_lines {al['extern_lines']} = parsed {al.get('lines_parsed', 0)} + unparsed {al.get('lines_unparsed', 0)} + comment "
+             f"{al.get('lines_comment', 0)} + preprocessor {al.get('lines_preprocessor', 0)}: {'closes' if s['accounting_closes'] else 'DOES NOT CLOSE'}")
+    L.append(f"listed in unparsed.txt: {', '.join(f'{k} {v}' for k, v in sorted(s['listed'].items())) or 'none'}")
+    L.append(f"extern statements not at a line start: {al.get('statements_midline', 0)}; prototypes without extern: {al.get('plain_prototypes', 0)}")
+    L.append(f"declared names {al.get('decl_func', 0) + al.get('decl_data', 0)} vs type_census rows {al.get('tc_fns', 0)} fn + {al.get('tc_data', 0)} data = "
+             f"{al.get('tc_fns', 0) + al.get('tc_data', 0)}")
+    L.append("  statements it has no row for, by shape: " + ", ".join(f"{k} {v}" for k, v in sorted(s["type_census_misses"].items())))
+    L.append(f"files in no .d: {len(s['files_in_no_d'])}")
+    L.append("RANGES (ELF sections): " + ", ".join(f"{k} {'-'.join(v)}" for k, v in s["ranges"].items() if k.startswith(("main", "resident")))
+             + f"; {s['ranges']['other images']} other images, union " + ", ".join("-".join(x) for x in s["ranges"]["other images, union"]))
+    cols = ["records", "func", "data", "shared", "binary", "binary, fleet disagrees", "disagree", "identity main", "identity resident",
+            "identity unowned", "identity binary", "identity binary other-image", "identity noaddr", "noaddr binary", "noaddr disagree"]
+    L.append("SYMBOLS, by region of the binary (one record per symbol per binary): binaries | source dirs | " + " | ".join(cols))
+    t = collections.Counter()
+    for r in REGIONS:
+        c = s["binaries"].get(r, {})
+        t.update(c)
+        L.append(f"  {r:9} {s['binary_counts'].get(r, 0):4} | {s['source_dirs'].get(r, 0):4} | " + " | ".join(str(c.get(k, 0)) for k in cols))
+    L.append(f"  {'total':9} {sum(s['binary_counts'].values()):4} | {sum(s['source_dirs'].values()):4} | " + " | ".join(str(t[k]) for k in cols))
+    n = sum(s["primary_causes"].values())
+    L.append(f"DISAGREE causes ({n} records with an address): primary | applies")
+    for c in CAUSES:
+        L.append(f"  {c:16} {s['primary_causes'].get(c, 0):8} | {s['all_causes'].get(c, 0):8}")
+    L.append("FLEET objects (each once): " + ", ".join(f"{k} {v}" for k, v in sorted(s["fleet_objects"].items())))
+    L.append("ALSO: " + "; ".join(f"{k} {v}" for k, v in sorted(s["extras"].items())))
+    return "\n".join(L) + "\n"
+
+
+def print_binary(b, out_dir):
+    """One binary's records, indexes spelled out."""
+    out = REPO / out_dir
+    cache_data.need(out / "symbols.jsonl", CENSUS_HOW)
+    fi = json.loads(cache_data.need(out / "files.json", CENSUS_HOW).read_text())
+    if b not in fi["tus"]:
+        sys.exit(f"decl_census: no binary named {b}")
+    with open(out / "symbols.jsonl") as f:
+        for ln in f:
+            if f'"binary": "{b}",' not in ln[:4000] and f'"binary": "{b}",' not in ln:
+                continue
+            r = json.loads(ln)
+            for ty in r["types"]:
+                ty["tus"] = [fi["tus"][b][i] for i in ty["tus"]]
+                ty["headers"] = [fi["headers"][i] for i in ty["headers"]]
+            for k in ("use_tus", "cast_tus"):
+                r[k] = [fi["tus"][b][i] for i in r[k]]
+            print(json.dumps(r, sort_keys=True))
+    return 0
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# selftest
+# ----------------------------------------------------------------------------------------------------------------------
+def selftest():
+    bad, n = [], [0]
+
+    def eq(what, got, want):
+        n[0] += 1
+        if got != want:
+            bad.append(f"{what}: got {got!r}, want {want!r}")
+    P = lambda s: [(a, render(t), l) for a, t, l in parse_decl(s)]
+    eq("scalar", P("extern s32 D_1;"), [("D_1", "s32", None)])
+    eq("fn-ptr array", P("extern void (*D_8017EEA0[])(void);"), [("D_8017EEA0", "void (*[])(void)", None)])
+    eq("nested parens", P("extern s32 f(s32 a, void (*cb)(s32, u8 *), s32 (*t)[4]);"), [("f", "s32 (s32, void (*)(s32, u8 *), s32 (*)[4])", None)])
+    eq("fn returning fn-ptr", P("extern void (*f(s32 a))(void);"), [("f", "void (*(s32))(void)", None)])
+    eq("empty and void", [P("extern s32 f();"), P("extern s32 f(void);")], [[("f", "s32 ()", None)], [("f", "s32 (void)", None)]])
+    eq("several, label", P('extern u8 *a, b[2][0x10] __asm__("D_2");'), [("a", "u8 *", None), ("b", "u8 [2][16]", "D_2")])
+    eq("inline union", P('extern union { s32 w; s16 h[2]; } u[] __asm__("D_3");')[0][::2], ("u", "D_3"))
+    eq("typedef-name before a nested declarator", P("extern M2C_UNK (*D_4)();"), [("D_4", "M2C_UNK (*)()", None)])
+    eq("implicit int", P("extern f(void);"), [("f", "int (void)", None)])
+    eq("array parameter", P("extern void f(s16 v[3], ...);"), [("f", "void (s16 *, ...)", None)])
+    for s in ("extern s32 D_1 D_2;", "extern s32 f(s32 a;", "extern s32 ;"):
+        try:
+            parse_decl(s)
+            eq(s, "parsed", "Unparsed")
+        except Unparsed:
+            n[0] += 1
+    # one fake fleet: main, two overlays A and B, a twin-shared header
+    canon = {"include/common.h": "typedef unsigned char u8;\ntypedef signed char s8;\ntypedef short s16;\ntypedef unsigned short u16;\ntypedef int s32;\n"
+             "typedef s32 M2C_UNK;\ntypedef struct Vec { s32 x; } Vec;\ntypedef struct { s32 y; } Rot;\n"}
+    src = {
+        "src/m.c": "extern s32 shared_var;\ns32 fleet_fn(s32 a) { return shared_var; }\n",
+        "src/A/a.c": """#include "common.h"
+extern s32 shared_var;
+extern u8 same_name;
+extern s32 fleet_fn(s32 a);
+extern s32 lied(void);
+extern s32 arr[];
+extern s32 arr2[4];
+extern s32 wide;
+extern void *wave;
+extern s32 kr(s32 a);
+extern s32 one;
+extern s32 q;
+extern s32 r(void);
+extern s32 ar(s32 a);
+extern s32 len[2];
+extern s32 ghost;
+extern void (*tab[])(void);
+extern s32 D_1 D_2;
+/* extern s32 commented;
+extern s32 commented2;
+*/
+typedef struct { s32 k; } Loc;
+extern Loc local_t;
+extern s32 aliased;
+#define SHARED_FN func_bound
+#include "../shared/body.h"
+#undef SHARED_FN
+void user(void) {
+    extern s16 one;
+    extern u8 view[] __asm__("aliased");
+    view[0] = *(u8 *)&wide;
+    fleet_fn((s32)arr);
+    tab[0]();
+    q = p->wave;
+}
+""",
+        "src/A/b.c": """extern u8 same_name;
+extern u8 fleet_u;
+extern void lied(void);
+extern s32 arr;
+extern s32 arr2[];
+extern u16 wide;
+extern s32 wave;
+extern s32 kr();
+extern volatile s32 q;
+extern void r(void);
+extern s32 ar(s32 a, s32 b);
+extern s32 len[3];
+typedef struct { s16 k; } Loc;
+extern Loc local_t;
+extern s32 func_bound(s32 a);
+extern s32 idlist(a0);
+extern s32 idlist();
+""",
+        "src/B/b.c": "extern u16 same_name;\nextern u8 shared_var;\nextern Vec *v;\nextern struct Vec *v;\n",
+        "src/shared/body.h": "void SHARED_FN(s32 a) {\n    extern s32 in_header;\n    in_header = a;\n}\n"}
+    env = canon_env(canon)
+    scans = {f: scan_text(f, t, env) for f, t in src.items()}
+    sa = scans["src/A/a.c"]
+    eq("planted unparsed line", [x[:2] for x in sa["listed"]], [(18, "unparsed"), (20, "comment")])
+    ac = sa["acct"]
+    eq("accounting", (ac["extern_lines"], ac["lines_parsed"], ac["lines_unparsed"], ac["lines_comment"]), (22, 20, 1, 1))
+    names_a = ["same_name", "lied", "arr", "arr2", "wide", "wave", "kr", "one", "q", "r", "ar", "len", "tab", "local_t", "aliased", "in_header",
+               "func_bound", "idlist"]
+    ranges = {"main": [(0x80010000, 0x80020000)], "resident": [(0x80030000, 0x80031000)], "A": [(0x80040000, 0x80050000)], "B": [(0x80040000, 0x80050000)]}
+    spans = fleet_spans(ranges)
+    fl = {"shared_var": 0x80010000, "fleet_fn": 0x80010100, "fleet_u": 0x80060000}
+    syms = {"main": fl, "A": {**fl, **{k: 0x80040000 + 0x10 * i for i, k in enumerate(names_a)}}, "B": {**fl, "same_name": 0x80040000, "v": 0x80041000}}
+    tus = {"main": [("src/m.c", ["src/m.c"])], "A": [("src/A/a.c", ["src/A/a.c", "src/shared/body.h"]), ("src/A/b.c", ["src/A/b.c"])],
+           "B": [("src/B/b.c", ["src/B/b.c"])]}
+    fleet, recs, fdefs = collections.defaultdict(set), [], {}
+    for a in ("main", "A", "B"):
+        rs, ft, defs = join_binary(a, tus[a], scans.get, syms[a], lambda x: identity(x, a, ranges, spans), {"lied": {"src/A/b.c"}}, fdefs)
+        if a == "main":
+            fdefs = {k: v for k, v in defs.items() if not isinstance(k[0], str)}
+        recs += rs
+        for k, v in ft.items():
+            fleet[k] |= v
+    R = {(r["binary"], n_): finish(r, lambda ad, kd: len(distinct(fleet[(ad, kd)])) <= 1) for r in recs for n_ in r["names"]}
+    A = lambda x: R[("A", x)]
+    want = {"lied": "ledgered-lie", "aliased": "asm-alias", "local_t": "file-local-type", "one": "block-scope", "arr": "array-or-scalar",
+            "wide": "width-sign", "wave": "wave-type", "kr": "kr-empty", "q": "qualifier", "r": "void-return", "ar": "arity", "len": "array-length"}
+    for k, v in want.items():
+        eq(f"cause of {k}", A(k).get("cause"), v)
+    eq("same name, two overlays: two objects", [(R[(b, "same_name")]["identity"], R[(b, "same_name")]["class"], R[(b, "same_name")]["types"][0]["type"])
+                                                for b in "AB"], [("binary", "binary", "u8"), ("binary", "binary", "u16")])
+    eq("shared", (A("fleet_fn")["class"], A("fleet_fn")["def_agrees"], A("fleet_fn")["identity"]), ("shared", "yes", "main"))
+    eq("fleet disagrees across binaries", (A("shared_var")["class"], A("shared_var").get("fleet_disagree")), ("binary", True))
+    eq("unowned", A("fleet_u")["identity"], "unowned")
+    eq("noaddr", (A("ghost")["identity"], A("ghost")["addr"]), ("noaddr", None))
+    eq("open dims agree", (A("arr2")["class"], A("arr2").get("open_dims")), ("binary", True))
+    eq("an identifier list declares ()", [t["type"] for t in A("idlist")["types"]], ["s32 ()"])
+    eq("tag and typedef are one type", (R[("B", "v")]["class"], len(R[("B", "v")]["types"])), ("binary", 1))
+    eq("uses", {k: A(k)["use_tus"] for k in ("arr", "aliased", "tab", "in_header", "wave", "ar")},
+       {"arr": [0], "aliased": [0], "tab": [0], "in_header": [0], "wave": [], "ar": []})
+    eq("casts", {k: A(k)["cast_tus"] for k in ("arr", "wide", "tab")}, {"arr": [0], "wide": [0], "tab": []})
+    eq("SHARED_FN definition", (A("func_bound")["def"]["file"], A("func_bound")["def_agrees"]), ("src/shared/body.h", "no"))
+    eq("other", causes_of([(("p", ("b", "s32", ""), ""), False, False, False), (("f", None, ("b", "s32", "")), False, False, False)], False), ["other"])
+    for b in bad:
+        print("FAIL " + b)
+    print(f"decl_census selftest: {n[0] - len(bad)}/{n[0]} ok")
+    return 1 if bad else 0
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("-j", type=int, default=16, help="worker processes")
+    ap.add_argument("--out-dir", default=OUT_DIR_DEFAULT)
+    ap.add_argument("--binary", metavar="B", help="print one binary's records of the last census")
+    ap.add_argument("--selftest", action="store_true")
+    a = ap.parse_args()
+    if a.selftest:
+        return selftest()
+    if a.binary:
+        return print_binary(a.binary, a.out_dir)
+    return run(a.j, a.out_dir)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
