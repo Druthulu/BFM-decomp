@@ -284,7 +284,7 @@ void func_800CD054(Unkstruct_80126B58 *a0) {
     if (s1->unk18.w.unk1C.s == 0x1000) {
         s1->unk18.w.unk1C.u = 0;
         a0->unk60.u = 0;
-        *(struct packed_word *)((u8 *)dp + 4) = *(struct packed_word *)((u8 *)dp + 0xC);
+        dp->c1 = dp->c3;
     }
     v0 = guess_TickWaitTimer_2((s32)a0);
     if (v0 != 0) {

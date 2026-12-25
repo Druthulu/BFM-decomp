@@ -440,14 +440,14 @@ void func_800CB68C(Unkstruct_8011D030 *param_1)
         short asStack_60[20];
         Blk20_800CB68C localMatrix;
         s32 uVar2;
-        extern s32 D_800AE620;
+        extern MATRIX D_800AE620;
         extern s32 rand(void);
         extern void ApplyMatrixSV(void *a0, void *a1, void *a2);
 
         asStack_60[0] = 0;
         asStack_60[1] = 0;
         asStack_60[2] = 0x20;
-        localMatrix = (*(Blk20_800CB68C*)&D_800AE620);
+        localMatrix = D_800AE620;
         uVar2 = ((s32(*)())rand)();
         RotMatrixY((uVar2 & 0x7f00) >> 3, &localMatrix);
         ApplyMatrixSV(&localMatrix, asStack_60, asStack_60);

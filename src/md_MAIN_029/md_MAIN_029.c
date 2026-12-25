@@ -64,8 +64,8 @@ void func_800CAF64(s32 a0) {
 
 
 void func_800CAF90(Unkstruct_8011D030 *a0) {
-    extern u8 D_800CB4A8[];
-    extern u8 D_800CB4AA[];
+    extern s16 D_800CB4A8[];
+    extern s16 D_800CB4AA[];
     extern u8 D_800D387C[];
     extern u16 D_80126BC8;
     extern u16 D_80126BCA;
@@ -91,11 +91,11 @@ void func_800CAF90(Unkstruct_8011D030 *a0) {
         return;
     }
     angle = t << 16;
-    func_8001CC3C(prim, D_800D387C, *(s16 *)(D_800CB4A8 + (angle >> 15)), *(s16 *)(D_800CB4AA + (angle >> 15)));
+    func_8001CC3C(prim, D_800D387C, D_800CB4A8[(s16)t], D_800CB4AA[(s16)t]);
     prim->head.unk24.b.unk27.u = (angle >> 17) + 0x19;
     prim->head.unk4.s |= 0x50000000;
     a0->unk30.val.u = a0->unk30.i.lo;
-    *(s32 *)((u8 *)a0 + 0x20) = (s32)prim;
+    a0->unk20.s = prim;
     a0->unk2.s = 2;
     func_800CB2AC(a0);
     guess_SpawnSmallObject(3, (void *)a0, a0->unk4.i.hi.s, a0->unk8.i.hi.s, a0->unkC.i.hi.s, 0xCCCFFFC, 0xE0009C00);

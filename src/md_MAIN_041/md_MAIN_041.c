@@ -217,7 +217,7 @@ void func_800CB358(Unkstruct_8011D030 *param_1) {
     extern void (*D_800CB834[])(void);
     extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
-    if (*(u16 *)(param_1->unk34.val) == 0x26) {
+    if (param_1->unk34.e->f0 == 0x26) {
         D_800CB834[param_1->unk2.u]();
     } else {
         guess_FreeSmallObject(param_1);

@@ -677,7 +677,7 @@ u32 func_8002C320(void) {
     u32 shift = 0;
     u8 *base = D_80075AC0;
     u8 *ptr_data = base + 0x10;
-    Unkstruct_80075AC0 *ptr_check = (Unkstruct_80075AC0 *)(base + 0x2);
+    u16 *ptr_check = &((Unkstruct_80075AC0 *)base)->unk2;
     u8 *ptr_byte = base;
     u32 sum;
     u32 masked;
@@ -686,7 +686,7 @@ u32 func_8002C320(void) {
 
     for (; count < 4; count++) {
         if (*ptr_byte != 0) {
-            val = *(u16 *)ptr_check;
+            val = *ptr_check;
             sum = 0;
 
             for (j = 0; j < 0x70; j++) {
@@ -703,7 +703,7 @@ u32 func_8002C320(void) {
 
         shift += 8;
         ptr_data += 0x80;
-        ptr_check += 1;
+        ptr_check += 0x40;
         ptr_byte += 0x80;
     }
 

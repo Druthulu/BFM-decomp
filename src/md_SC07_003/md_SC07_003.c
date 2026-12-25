@@ -724,7 +724,7 @@ void func_801A0E28(Unkstruct_801202A0 *a0) {
     if (st == 0x23) {
         if (((s32 (*)(void *))func_8012BD14)(s1) > 0x23FFF) {
             sp30.unk0 = sp30.unk2 = 0;
-            *(s16 *)&sp30.unk4 = -0x180;
+            LOH(sp30.unk4) = -0x180;
             guess_RotTransSVWithObjMatrix(s1, (s32)&sp30, (s32)&sp30);
             if (func_801A3054(s1, (s32)&sp30, 0x200) != 0) {
                 D_801F4310[0] = guess_g_PlayerPosX;
@@ -735,13 +735,13 @@ void func_801A0E28(Unkstruct_801202A0 *a0) {
                    cross_jump merges the scheduled common suffix, leaving each arm's
                    own `$a1` setup ($s0 copy vs a fresh addiu) above the merge point. */
                 sp30.unk0 = sp30.unk2 = 0;
-                *(s16 *)&sp30.unk4 = -0x200;
+                LOH(sp30.unk4) = -0x200;
                 guess_RotTransSVWithObjMatrix(s1, (s32)&sp30, (s32)&sp30);
                 aD_801F4310 = sp30;
             }
         } else {
             sp30.unk0 = sp30.unk2 = 0;
-            *(s16 *)&sp30.unk4 = -0x200;
+            LOH(sp30.unk4) = -0x200;
             guess_RotTransSVWithObjMatrix(s1, (s32)&sp30, (s32)&sp30);
             aD_801F4310 = sp30;
         }
@@ -1398,7 +1398,7 @@ void func_801A1B28(Unkstruct_801202A0 *arg0) {
                 obj->unkC.i.hi.u = sv.unk0.v1.unk4;
                 obj->unk34.i.lo.s = 0x6000;
                 obj->unk20.h->unk2C.u = 0xC010;
-                mtx = *(MTX_801A1B28 *)(arg0->unk20.p + 0x34);
+                mtx = *(MTX_801A1B28 *)&arg0->unk20.m->unk34.coord;
                 vec.b = 0;
                 vec.a = 0;
                 vec.c = -0xC0000;
@@ -1591,7 +1591,7 @@ extern void func_801A227C(void *arg0);
 extern void func_801A24E8(Unkstruct_801202A0 *a0);
 
 extern u8  D_801A6BB8[];
-extern u16 D_801A6BBE[];
+extern u16 D_801A6BBE[][4];
 
    /* 0x14 bytes */
 
@@ -1639,7 +1639,7 @@ void func_801A2014(Unkstruct_801202A0 *p)
              * written in THIS order -- it is the only ordering of the nine field stores
              * that reproduces the target's sched1+sched2 interleave (see notes). */
             prim.unkE.s = p->unk20.m->head.unk10.w.unk12.u +
-                       *(u16 *)((u8 *)D_801A6BBE + off);
+                       D_801A6BBE[i][0];
             prim.unk10 = 0;
             prim.unkC.s = 0x7FFF;
             func_8012C51C(&prim, p);
@@ -2024,7 +2024,7 @@ void func_801A293C(Unkstruct_801202A0 *arg0)
     s32 s3;
     s32 s6;
     s32 s7;
-    s32 s0;
+    s32 s0; DR_MODE *dm;
     s32 fp;
     s32 i;
     PrimTag *p;
@@ -2087,7 +2087,7 @@ void func_801A293C(Unkstruct_801202A0 *arg0)
     for (i = 0; i < 9; i++) {
         p = D_800A5E60;
         D_800A5E60 = (u8 *)p + 0x14;
-        *(s8 *)((u8 *)p + 3) = 4;
+        setlen(p, 4);
         *(s32 *)((u8 *)p + 4) = 0x808080;
         *(s32 *)((u8 *)p + 0xC) = 0x404040;
         *(s8 *)((u8 *)p + 7) = 0x52;
@@ -2114,17 +2114,17 @@ void func_801A293C(Unkstruct_801202A0 *arg0)
                 if (otz1 >= 0x1000) {
                     otz1 = 0x1000;
                 }
-                s0 = D_800A5E60;
-                D_800A5E60 = s0 + 0xC;
-                func_8005A600(s0, 0, 0, 0x12A, 0);
+                dm = (DR_MODE *)D_800A5E60;
+                D_800A5E60 = dm + 1;
+                func_8005A600(dm, 0, 0, 0x12A, 0);
                 e = (PrimTag *)((PTag293C *)(otz1 * 4 + base));
                 /* addPrim(e, p) */
                 p->b.addr = e->b.addr;
                 e->b.addr = (u32)p;
                 /* addPrim(e, s0) */
-                ((PTag293C *)s0)->b.addr = e->b.addr;
-                s0 = (s32)s0 & 0xFFFFFF;
-                *(s32 *)e = (*(s32 *)e & 0xFF000000) | s0;
+                ((P_TAG *)dm)->addr = e->b.addr;
+                s0 = (s32)dm & 0xFFFFFF;
+                LOW(*e) = (LOW(*e) & 0xFF000000) | s0;
             }
         }
     }
@@ -2497,8 +2497,8 @@ void func_801A3490(Unkstruct_801202A0 *p)
     } else {
         func_801A38E4((void *)linked, (void *)pCC, (s32)D_801F43C0, 3, 1);
 
-        *(V8_md_SC07_003 *)(p->unk20.p + 0x10) =
-            *(V8_md_SC07_003 *)(linked->unk20.val + 0x10);
+        p->unk20.h->unk10.m =
+            linked->unk20.h->unk10.m;
 
         p->unk4.val = linked->unk4.val;
         p->unk8.val = linked->unk8.val;
@@ -2570,10 +2570,10 @@ void func_801A3638(void *a0) {
     func_801A38E4(s1, s2, D_801F43C0, 5, 1);
 
     {
-        void *dst = s0->unk20.p;
+        RenderHead *dst = s0->unk20.h;
         RenderHead *src = s1->unk20.h;
 
-        CAST_WIDTH(Blk8_80133CD4, (u8 *)dst, 0x10) = *(Blk8_80133CD4 *)((u8 *)src + 0x10);
+        dst->unk10.m = src->unk10.m;
     }
 
     s0->unk4.val = s1->unk4.val;
@@ -2607,7 +2607,7 @@ void func_801A3788(Unkstruct_801202A0 *arg0) {
 
     func_801A38E4((void *)s1, (void *)((u8 *)arg0 + 0xCC), 0x10, 6, 0);
 
-    *(SVECTOR *)(arg0->unk20.p + 0x10) = *(SVECTOR *)(s1->unk20.val + 0x10);
+    arg0->unk20.h->unk10.m = s1->unk20.h->unk10.m;
 
     arg0->unk4.val = s1->unk4.val;
     arg0->unk8.val = s1->unk8.val;
@@ -2640,7 +2640,7 @@ void func_801A3788(Unkstruct_801202A0 *arg0) {
 extern void guess_FreeActor(void *a0);
 
 void func_801A38A8(s32 arg0) {
-    if (*(u32 *)(CAST_SIGN(u32, arg0, 0x64) + 0xE0) & 0x10) {
+    if (((Unkstruct_801202A0 *)arg0)->unk64->blkDC.f.extC.kSC07_003_801A01D4.unkE0.u & 0x10) {
         guess_FreeActor((void *)arg0);
     }
 }
@@ -3912,12 +3912,12 @@ void func_801A58D8(Unkstruct_801202A0 *a0) {
         v0 = p->unk20.h;
         v1 = (RotKey_8012EA90 *)v0->unk20.s;
 
-        D_801A7422 = *(u16 *)((u8 *)v1 + 0xD2);
-        D_801A7424 = *(u16 *)((u8 *)v1 + 0xD4);
-        D_801A7426 = *(u16 *)((u8 *)v1 + 0xD6);
-        D_801A742E = *(u16 *)((u8 *)v1 + 0xDE);
-        D_801A7430 = *(u16 *)((u8 *)v1 + 0xE0);
-        D_801A7432 = *(u16 *)((u8 *)v1 + 0xE2);
+        D_801A7422 = v1[17].rx;
+        D_801A7424 = LOHU(v1[17].ry);
+        D_801A7426 = LOHU(v1[17].rz);
+        D_801A742E = LOHU(v1[18].rx);
+        D_801A7430 = LOHU(v1[18].ry);
+        D_801A7432 = LOHU(v1[18].rz);
 
         func_8012EC04(p, 0x11, (s32 *)&m1);
         guess_RotTransSVWithMatrix((s32)&m1, (s32)D_800D3918, (s32)&svec_out);
@@ -4129,7 +4129,7 @@ void func_801A5E44(Unkstruct_801202A0 *param_1)
         param_1->unkFC.b = v0;
         if (v0 >= 0xF1) {
             param_1->unk20.h->unk4.u |= 0x80000000;
-            *(u32 *)(param_1->unkCC.val + 4) |= 0x80000000;
+            param_1->unkCC.s->head.unk4.u |= 0x80000000;
             param_1->unk1C.s = 8;
             param_1->unk34.u += 1;
         }
@@ -4199,11 +4199,11 @@ extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern u8 D_801F3208[];
 extern u8 D_801A7404[];
 extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
-extern u16 D_80126BE2;
+extern s16 D_80126BE2;
 extern s16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 D_80126BE0[];
 extern s16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
-extern u16 D_80126BE4;
+extern s16 D_80126BE4;
 
 void func_801A6038(void *a0) {
     Unkstruct_801202A0 *s0 = (s32)a0;
@@ -4224,12 +4224,12 @@ void func_801A6038(void *a0) {
     CAST_ALIAS(u16, (u8 *)s0, 0x6) = 0;
 
     guess_g_PlayerPosY = -0x120;
-    *(s16 *)&D_80126BE2 = -0x120;
+    D_80126BE2 = -0x120;
     guess_g_PlayerPosX = 0;
     D_80126BE0[0] = 0;
     CAST_ALIAS(s16, (u8 *)s0, 0xE) = -0x462;
     guess_g_PlayerPosZ = -0x462;
-    *(s16 *)&D_80126BE4 = -0x462;
+    D_80126BE4 = -0x462;
     s0->unk8.i.hi.s = -0x100;
     s0->unk14.val = 0xFFFA0000;
     s0->unk75 = 2;
@@ -4308,7 +4308,7 @@ void func_801A623C(Unkstruct_801202A0 *a0) {
 
     {
         Poly12Obj *s0 = &D_801F44C4;
-        *(s32 *)s0 = 0x808080;
+        LOW(s0->c0) = 0x808080;
         D_801F44C8 = 0;
         D_801F44CC = 0;
         D_801F44D0 = 0;

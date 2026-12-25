@@ -18,7 +18,7 @@ extern s32 guess_SjisToGlyphCodes(u8 *, u8 *);
 extern u32 *func_800D2650(Unkstruct_8017DD28 *, u8 *, s16, s16, s32, s32);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s16, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s16, s32);
-extern s32 func_801F06B0(s32, s16, s16, s16, s32 *);
+extern s32 func_801F06B0(s32 *, s16, s16, s16, s32 *);
 extern s32 func_801F03C0(s32 ot, Unkstruct_8017C120 *s, s16 c);
 extern u32 guess_IntToBcd_7(s32 a0, s32 a1);
 extern void func_801F14A8(unsigned int val, int n, unsigned short * dst, int flag);
@@ -373,8 +373,8 @@ s32 *func_801F2690(void) {
 
 extern s32 *func_801F2690(void);
 extern s32 D_801F9F54;
-extern s32 D_801F9DDC[];
-extern s32 D_801F9DD8[];
+extern s32 D_801F9DDC[][4];
+extern s32 D_801F9DD8[][4];
 
 s32 func_801F27CC(s32 a0) {
     s32 s0 = a0;
@@ -384,13 +384,13 @@ s32 func_801F27CC(s32 a0) {
     v0 = D_801F9F54;
     if (v0 > 0) {
         v1 = 0;
-        a0 = v0 << 4;
+        a0 = v0;
         do {
-            if (*(s32 *)((s32)&D_801F9DDC + v1) == s0) {
-                v0 = *(s32 *)((s32)&D_801F9DD8 + v1);
+            if (D_801F9DDC[v1][0] == s0) {
+                v0 = D_801F9DD8[v1][0];
                 goto end;
             }
-            v1 += 0x10;
+            v1++;
         } while (v1 < a0);
     }
     v0 = 0;
@@ -407,14 +407,14 @@ end:
 void func_801F2868(s32 arg0, s32 arg1, s32 arg2) {
 
     extern s32 D_801F9F54;
-    extern s32 D_801F9DDC[];
-    extern s32 D_801F9DD8[];
+    extern s32 D_801F9DDC[][4];
+    extern s32 D_801F9DD8[][4];
     extern s32 D_801F9DE0[];
     s32 i;
 
     i = D_801F9F54;
-    D_801F9DDC[i * 4] = arg0;
-    D_801F9DD8[i * 4] = arg1;
+    D_801F9DDC[i][0] = arg0;
+    D_801F9DD8[i][0] = arg1;
     D_801F9DE0[i * 4] = arg2;
     D_801F9F54 = i + 1;
 }

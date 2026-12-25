@@ -88,7 +88,7 @@ void func_800CAFA8(Unkstruct_8011D030 *a0) {
     Unkstruct_800B5BD8 *ent;
     s16 i;
 
-    ent = (Unkstruct_800B5BD8 *)(*(s32 *)((s32)a0 + 0x20));
+    ent = a0->unk20.s;
     if (a0->unk2C.val.s & 0x8000) {
         D_800CB51E = 0;
         D_800CB51D = 0;
@@ -118,7 +118,7 @@ void func_800CAFA8(Unkstruct_8011D030 *a0) {
             ent->head.unk24.b.unk24.u = 0;
             ent->head.unk4.s |= 0xD0000000;
             guess_StartPairSequence(ent, (s32)a0 + 0x24, D_800CB470);
-            *(s32 *)((s32)a0 + 0x20) = (s32)ent;
+            a0->unk20.s = ent;
             a0->unk34.val = 0;
             a0->unk2.s = 2;
         }
@@ -141,7 +141,7 @@ void func_800CAFA8(Unkstruct_8011D030 *a0) {
 void func_800CB158(Unkstruct_8011D030 *a0) {
 
     extern u8 D_80078EC1;
-    extern void (*D_800CB51C[])(void);
+    extern u8 D_800CB51C[];
     extern u8 D_800CB51D;
     extern u8 D_800CB51E;
     extern void guess_BuildCircle12Points(void *, u16);
@@ -152,7 +152,7 @@ void func_800CB158(Unkstruct_8011D030 *a0) {
             u8 v = D_800CB51E + 8;
             D_800CB51E = v;
             D_800CB51D = v;
-            *(u8 *)D_800CB51C = v;
+            D_800CB51C[0] = v;
             guess_BuildCircle12Points((void *)D_800CB51C, 0x24);
         }
         a0->unk1C.s = a0->unk1C.s + 1;
@@ -184,8 +184,8 @@ void func_800CB1EC(Unkstruct_8011D030 *a0) {
     s32 v1;
     s32 mask;
 
-    s3 = (Unkstruct_800B5BD8 *)(*(s32 **)((s32)a0 + 0x20));
-    s4 = (Unkstruct_800B5BD8 *)(*(s32 **)((s32)a0 + 0x34));
+    s3 = a0->unk20.s;
+    s4 = a0->unk34.s;
 
     if (D_80078EC1 == 0x13) {
         v1 = a0->unk1C.s;

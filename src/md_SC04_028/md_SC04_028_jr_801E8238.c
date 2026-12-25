@@ -201,12 +201,12 @@ void func_801E853C(void) {
 
 void func_801E855C(void) {
     extern Cmd_80178D40 *D_801E7AAC;
-    extern s32 D_801E79D8;
+    extern s16 D_801E79D8;
     extern s32 D_801E89F0;
     extern s32 D_801E8A28;
     extern s32 D_801E8A5C;
 
-    switch (*(s16 *)&D_801E79D8) {
+    switch ((D_801E79D8)) {
     case 0:
         D_801E7AAC->a.w = (s32)&D_801E89F0;
         break;

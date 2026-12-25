@@ -1009,10 +1009,10 @@ s32 func_800D1054(s32 arg0) {
 
 // ANALYSIS: andi a0,0xff (u8 idx); index = idx*0xC; return lh at D_8010EDEC + idx*0xC.
 // Array of 0xC-byte records, s16 field at offset 0.
-extern s16 D_8010EDEC;
+extern s16 D_8010EDEC[][6];
 
 s32 func_800D1078(u8 arg0) {
-    return *(s16 *)((u8 *)&D_8010EDEC + arg0 * 0xC);
+    return D_8010EDEC[arg0][0];
 }
 
 // ANALYSIS: t = guess_GetGameVarByte(); return (s16)func_800D10C8(t & 0xff);
@@ -1026,7 +1026,7 @@ s32 func_800D109C(void) {
 }
 
 // ANALYSIS: direct twin of the ALREADY-MATCHED func_800D1078 (resident.c:539):
-//     extern s16 D_8010EDEC;  return *(s16*)((u8*)&D_8010EDEC + arg0*0xC);
+//     extern s16 D_8010EDEC[][6];  return *(s16*)((u8*)&D_8010EDEC + arg0*0xC);
 // The only differences here:
 //   (1) base is D_8010EDEE (the +2 field of the same 0xC-byte record table; D_8010EDEC
 //       and D_8010EDEE are adjacent .short at the table head — verified in tail.data.s),
@@ -1039,10 +1039,10 @@ s32 func_800D109C(void) {
 // value is returned directly as s32. PRIOR DRAFT used a struct-array + s16 return; this
 // uses the proven byte-pointer idiom + the declared s32 return instead.
 
-extern s16 D_8010EDEE;
+extern s16 D_8010EDEE[][6];
 
 s32 func_800D10C8(s32 arg0) {
-    return *(s16 *)((u8 *)&D_8010EDEE + (arg0 & 0xFF) * 0xC);
+    return D_8010EDEE[(arg0 & 0xFF)][0];
 }
 
 // func_800D10EC — loop over 0xC entries; per-entry slot test then schedule.

@@ -817,7 +817,7 @@ void func_800CE004(Unkstruct_8011D030 *param_1)
     if ((s16)func_80135168(1, sp20, sp28) == 0)
         goto L_ret0;
     func_80015954((s32)q, (s32)p);
-    if (*(u8 *)((s32)q + 6) != 2)
+    if ((u8)q->pad != 2)
         goto L_cnt;
     if (param_1->unk2C.val.u < 0x1E01)
         goto L_c3c;

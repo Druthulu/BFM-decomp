@@ -125,9 +125,9 @@ void func_801E7FD8(void) {
     extern void *D_801EB9B0;
     extern s16 D_80115126;
     extern s32 guess_g_MenuHelpText[]; // Names ledger: config/names.tsv guess_g_MenuHelpText
-    extern s32 D_80115134;
+    extern Unkstruct_8017C120 *D_80115134;
     extern u8 D_80115138[];
-    extern s32 D_801EBA5C[];
+    extern Unkstruct_8017C120 *D_801EBA5C[];
     s16 i;
     s32 *p32;
     u16 *out;
@@ -152,8 +152,8 @@ void func_801E7FD8(void) {
     D_80115134 = D_801EBA5C[D_80115126];
     out = (u16 *)(p32 + 10);
     for (; i < 6; i++) {
-        D_80115138[i] = *(u16 *)(D_80115134 + i * 32);
-        out[i] = *(u16 *)(D_80115134 + i * 32 + 2);
+        D_80115138[i] = D_80115134[i].unk0;
+        out[i] = D_80115134[i].unk2;
     }
 }
 
@@ -570,19 +570,19 @@ void func_801E88D0(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
    /* 0x14 stride */
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern s16 D_8011512C;
-    extern s32 D_80115134;
+    extern Unkstruct_8017C120 *D_80115134;
     extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
     extern s32 *func_801E9BE0(Unkstruct_8017DD28 *);
     extern s32 func_801E8A80(u32 *ot, Unkstruct_8017C120 *s, s16 c);
     extern s32 func_8005A600(s32, s32, s32, s32, s32);
     void *ot;
-    u8 *s2;
+    Unkstruct_8017C120 *s2;
     s16 n;
     s16 i;
 
     ot = guess_g_MenuPacketPtr;
-    s2 = (u8 *)D_80115134;
+    s2 = D_80115134;
 
     if (D_8011512C == 1 || D_8011512C == 2) {
         ot = (s32)func_801E9BE0((Unkstruct_8017DD28 *)ot);
@@ -610,13 +610,13 @@ void func_801E88D0(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
     case 12:
         n = 1;
     CALL:
-        ot = func_801E8A80(ot, s2 + 0xA0, 0);
+        ot = func_801E8A80(ot, s2 + 5, 0);
         break;
     }
 
     for (i = 0; i < n; i++) {
         ot = func_801E8A80(ot, s2, i);
-        s2 += 0x20;
+        s2 += 1;
     }
 
     func_8005A600(ot, 0, 0, 0x15, 0);
@@ -669,7 +669,7 @@ extern s32 guess_SjisToGlyphCodes(u8 *, u8 *);
 extern u32 *func_800D2650(Unkstruct_8017DD28 *, u8 *, s16, s16, s32, s32);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s16, s32);
 extern u32 *func_800D29F8(s32, u32 *, void *, s16, s32);
-extern s32 func_801E8D70(s32, s16, s16, s16, s32 *);
+extern s32 func_801E8D70(s32 *, s16, s16, s16, s32 *);
 
 s32 func_801E8A80(u32 *ot, Unkstruct_8017C120 *s, s16 c) {
 
@@ -728,7 +728,7 @@ s32 func_801E8A80(u32 *ot, Unkstruct_8017C120 *s, s16 c) {
     q = ((s16 *)s->unk18);
     dim2 = flag;
     for (;;) {
-        r = func_801E8D70(s->unk1C.v0.unk1C, s->unk0, c, i++, sp78);
+        r = func_801E8D70(s->unk1C.v1.unk0, s->unk0, c, i++, sp78);
         if (r == 0) {
             break;
         }
@@ -756,7 +756,7 @@ s32 func_801E8A80(u32 *ot, Unkstruct_8017C120 *s, s16 c) {
 
 extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 
-s32 func_801E8D70(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s32 *arg4) {
+s32 func_801E8D70(s32 * arg0, s16 arg1, s16 arg2, s16 arg3, s32 *arg4) {
     s32 ret;
     s16 var;
     u8 thr;
@@ -778,7 +778,7 @@ s32 func_801E8D70(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s32 *arg4) {
         var = arg3;
     }
     if (var < thr) {
-        ret = *(s32 *)(arg0 + var * 4);
+        ret = arg0[var];
     }
 end:
     return ret;
@@ -1286,7 +1286,7 @@ s32 *func_801E9BE0(Unkstruct_8017DD28 *out) {
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
     extern u16 D_801EBB10[];
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
-    extern s32 D_80115134;      /* fixed by this TU's file-scope decl */
+    extern Unkstruct_8017C120 *D_80115134;
     extern s16 D_8011512C;
     extern u16 guess_g_MenuFrameCounter; // Names ledger: config/names.tsv guess_g_MenuFrameCounter
     extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
@@ -1298,9 +1298,9 @@ s32 *func_801E9BE0(Unkstruct_8017DD28 *out) {
     s32 n;
     s32 d;
 
-    /* D_80115134 is an s32 table base here -- keep s32 arithmetic,
-       fold +0x18 into the load displacement. */
-    q = *(DVECTOR **)((*(s16 *)&guess_g_MenuPanel << 5) + D_80115134 + 0x18);
+    /* D_80115134 is the current menu panel table (0x20 bytes per panel);
+       +0x18 folds into the load displacement. */
+    q = D_80115134[(s16)guess_g_MenuPanel].unk18;
     if (D_8011512C == 1) {
         n = D_801EBB10[guess_g_MenuFrameCounter & 7];
     } else {
@@ -1536,7 +1536,7 @@ void func_801EA410(void *arg0) {
     s32 result;
     result = func_80014C54(0, 0, 0x80);
     if ((result << 16) != 0) {
-        func_800D1724(&(*(int *)D_801EBBAC));
+        func_800D1724((s32)D_801EBBAC);
         func_80171A1C(arg0);
     }
 }

@@ -137,7 +137,7 @@ extern s32 VSync(s32 a0);
 extern DISPENV *SetDefDispEnv(void *a0, s32 a1, s32 a2, s32 a3, s32 a4);
 
 void func_800D1E9C(void *arg0) {
-    s32 sp18[30];
+    struct { DISPENV disp; s32 pad14[25]; } sp18;
     s16 sp90[4];
     s16 sp98[8];
     s32 *p;
@@ -193,8 +193,8 @@ void func_800D1E9C(void *arg0) {
     for (;;) {
         func_800D2C0C(D_800EC9A4[D_800EC9AC], p[1] ? 3 : 2);
         ((void (*)()) func_800D2C88)((&D_800EC9A4[3])[D_800EC9B8],
-                                     ((*(s16 *) ((u8 *) D_800EC9A4 + 0x30) << 4) *
-                                      ((*(s16 *) ((u8 *) D_800EC9A4 + 0x32) - 1) / 16 + 1)) >> 1);
+                                     ((LOH(D_800EC9A4[12]) << 4) *
+                                      ((HIH(D_800EC9A4[12]) - 1) / 16 + 1)) >> 1);
         if (func_800D2704(D_800EC9A4, p) != 0) {
             func_800D2D44(0);
             func_800468FC();
@@ -204,17 +204,17 @@ void func_800D1E9C(void *arg0) {
         KR_AS(void, func_800D298C)(D_800EC9A4, 0);
         VSync(0);
         i = (D_800EC9CC == 0);
-        SetDefDispEnv(sp18,
+        SetDefDispEnv(&sp18.disp,
                       D_800EC9BC[i * 4] -
                           (p[1] ? (p[4] * 3) / 2 : p[4]),
                       D_800EC9BE[i * 4] - p[5],
                       p[1] ? (p[6] * 3) / 2 : p[6],
                       p[7]);
         if (p[1] != 0) {
-            *((u8 *) sp18 + 0x11) = p[1];
-            ((DISPENV *)sp18)->disp.w = (((DISPENV *)sp18)->disp.w * 2) / 3;
+            sp18.disp.isrgb24 = p[1];
+            sp18.disp.disp.w = (sp18.disp.disp.w * 2) / 3;
         }
-        func_80059FC0((u8 *) sp18);
+        func_80059FC0((u8 *) &sp18);
         func_80059658(1);
         if (D_800EC9F4 == 1) {
             goto done;
@@ -322,7 +322,7 @@ extern s16 D_800EC9D4;
 extern s16 D_800EC9D6;
 extern s32 D_800EC9D8;
 extern s32 D_800EC9F0;
-extern u16 aD_800EC9BC[] __asm__("D_800EC9BC");
+extern u16 aD_800EC9BC[][4] __asm__("D_800EC9BC");
 extern void func_800D2C88(void);
 extern void func_800599B8(u16 *, u16 *);
 
@@ -363,7 +363,7 @@ void func_800D24D0(void) {
         D_800EC9D8 = 1;
         n = (idx == 0);
         D_800EC9CC = n;
-        *p = *(u16 *)((u8 *)aD_800EC9BC + n * 8);
+        *p = *aD_800EC9BC[n];
         D_800EC9F0 = 1;
         D_800EC9D2 = D_800EC9BE[n * 4];
     }
@@ -405,47 +405,47 @@ extern s32 D_800D9488;
 
 
 s32 func_800D27A0(S_D2394 *arg0, Blk20_8016DF5C* arg1) {
-    s32 sp10[2];
+    struct { u32 *addr; StHEADER *hdr; } st;
     u16 sp18[4];
     s32 ret;
     s32 i;
 
     for (i = 0x8000; i != 0; i--) {
-        if (StGetNext(&sp10[0], &sp10[1]) == 0) {
+        if (StGetNext(&st.addr, &st.hdr) == 0) {
             goto found;
         }
     }
     return 0;
 found:
-    if (*(u32*)(sp10[1] + 8) >= arg1->unk0.v1.unkC) {
+    if (st.hdr->frameCount >= arg1->unk0.v1.unkC) {
         D_800EC9F4 = 1;
     }
-    if (*(u32*)(sp10[1] + 8) >= arg1->unk0.v1.unkC - 15) {
+    if (st.hdr->frameCount >= arg1->unk0.v1.unkC - 15) {
         D_800EC9F8 = 1;
     } else {
         D_800EC9F8 = 0;
     }
-    if (D_800D9484 != *(u16*)(sp10[1] + 0x10) || D_800D9488 != *(u16*)(sp10[1] + 0x12)) {
+    if (D_800D9484 != st.hdr->width || D_800D9488 != st.hdr->height) {
         u16 cur1;
         u16 cur2;
         sp18[0] = 0;
         sp18[1] = 0;
-        sp18[2] = arg1->unk0.v1.unk4 != 0 ? (arg1->unk0.v1.unk18 * 3) / 2 : *(u16*)&arg1->unk0.v1.unk18;
+        sp18[2] = arg1->unk0.v1.unk4 != 0 ? (arg1->unk0.v1.unk18 * 3) / 2 : arg1->unk0.v1.unk18;
         sp18[3] = arg1->unk0.v1.unk1C * 2;
         if (arg1->unk0.v1.unk4 != 0) {
             func_80059888(sp18, 0, 0, 0);
         } else {
             func_80059888(sp18, 0x40, 0x40, 0x40);
         }
-        cur1 = *(u16*)(sp10[1] + 0x10);
-        cur2 = *(u16*)(sp10[1] + 0x12);
+        cur1 = st.hdr->width;
+        cur2 = st.hdr->height;
         D_800D9484 = cur1;
         D_800D9488 = cur2;
     }
     {
         u16 t = arg1->unk0.v1.unk4 != 0 ? (D_800D9484 * 3) / 2 : (u16)D_800D9484;
         u16 g;
-        ret = sp10[0];
+        ret = (s32)st.addr;
         g = (u16)D_800D9488;
         CAST_ALIAS(u16, (u8 *)arg0, 0x24) = t;
         arg0->f1C = t;
@@ -579,7 +579,7 @@ extern s32 D_800DB5B0;
 
 extern void func_800D2E64(s32 a0, s32 a1);
 
-void *func_800D2B64(void *arg0) {
+void *func_800D2B64(s32 *arg0) {
     void *base;
     s32 *dst;
     s32 i;
@@ -589,16 +589,16 @@ void *func_800D2B64(void *arg0) {
     dst = D_800DB530;
     i = 15;
     do {
-        *dst++ = *(s32 *) arg0;
-        arg0 = (char *) arg0 + 4;
+        *dst++ = *arg0;
+        arg0++;
     } while (--i != -1);
 
     dst = D_800DB570;
-    arg0 = (char *) base + 0x40;
+    arg0 = (s32 *) base + 0x10;
     i = 15;
     do {
-        *dst++ = *(s32 *) arg0;
-        arg0 = (char *) arg0 + 4;
+        *dst++ = *arg0;
+        arg0++;
     } while (--i != -1);
 
     func_800D2E64((s32) &D_800DB52C, 0x20);
@@ -608,7 +608,7 @@ void *func_800D2B64(void *arg0) {
 
 
 u16 func_800D2C00(s32 *a0) {
-    return *(u16*)((s32)a0 + 0x0);
+    return *a0;
 }
 
 
@@ -730,15 +730,15 @@ extern u32 func_800D2F88(void);
 
 void func_800D2E64(s32 a0, s32 a1) {
     u32 s0;
-    s32 s1;
-    s1 = a0;
+    s32 *s1;
+    s1 = (s32 *)a0;
     s0 = (u32)a1;
     KR_AS(u32, func_800D2F88)(a0, a1);
     s0 = (s0 >> 5) << 16;
     *D_800DB674 |= 0x88;
-    *D_800DB63C = s1 + 4;
+    *D_800DB63C = (s32)(s1 + 1);
     *D_800DB640 = s0 | 0x20;
-    *D_800DB66C = *(s32 *)s1;
+    *D_800DB66C = *s1;
     *D_800DB644 = 0x1000201;
 }
 
@@ -770,7 +770,7 @@ extern s32 func_800D30D0(char *arg0);
 u32 func_800D2F88(void)
 {
     volatile int count = 0x100000;
-    while (*(*(u32 **)&D_800DB670) & 0x20000000) {
+    while (*aD800DB670 & 0x20000000) {
         if (--count == -1) {
             func_800D30D0("MDEC_in_sync");
             return -1;

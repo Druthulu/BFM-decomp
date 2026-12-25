@@ -206,7 +206,7 @@ void func_801E2FD4(void) {
 #include "common.h"
 
 extern s16 D_801E2498;
-extern s32 D_801E256C;
+extern Cmd_80178D40 *D_801E256C;
 extern s32 D_801E3488;
 extern void *D_801E34C0[];
 extern void *D_801E34F4[];
@@ -214,48 +214,48 @@ extern void *D_801E34F4[];
 void func_801E2FF4(void) {
     switch (D_801E2498) {
     case 0:
-        *(s32 *)(*(s32 *)&D_801E256C + 4) = (s32)((void *)&D_801E3488);
+        D_801E256C->a.w = (s32)((void *)&D_801E3488);
         break;
     case 1:
-        *(s32 *)(*(s32 *)&D_801E256C + 4) = (s32)D_801E34C0;
+        D_801E256C->a.w = (s32)D_801E34C0;
         break;
     case 2:
-        *(s32 *)(*(s32 *)&D_801E256C + 4) = (s32)D_801E34F4;
+        D_801E256C->a.w = (s32)D_801E34F4;
         break;
     }
 }
 
 
 void func_801E3080(void) {
-    extern s32 D_801E256C;
+    extern Cmd_80178D40 *D_801E256C;
     extern s32 D_801E249C;
-    ((Cmd_80178D40 *)D_801E256C)->a.w = D_801E249C;
+    D_801E256C->a.w = D_801E249C;
 }
 
 
 void func_801E3098(void) {
-    extern s32 D_801E256C;
+    extern Cmd_80178D40 *D_801E256C;
     extern s32 D_801E24A4;
     extern s32 D_801E24A0;
     extern s32 D_801E34F0;
 
-    *(s32 *)(*(s32 *)&D_801E256C + 4) = D_801E24A4;
+    LOW(D_801E256C->a) = D_801E24A4;
     D_801E34F0 = D_801E24A0;
 }
 
 
 extern void func_8018A788(void);
 extern s16 D_801E2498;
-extern s32 D_801E256C;
+extern Cmd_80178D40 *D_801E256C;
 extern s32 D_801E3488;
 extern s32 D_801E34A8;
 
 void func_801E30C8(void) {
     func_8018A788();
     if (D_801E2498 == 0) {
-        ((Cmd_80178D40 *)D_801E256C)->a.w = (s32)&D_801E3488;
+        D_801E256C->a.w = (s32)&D_801E3488;
     } else {
-        ((Cmd_80178D40 *)D_801E256C)->a.w = (s32)&D_801E34A8;
+        D_801E256C->a.w = (s32)&D_801E34A8;
     }
 }
 

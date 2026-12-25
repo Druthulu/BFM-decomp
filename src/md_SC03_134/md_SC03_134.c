@@ -107,7 +107,7 @@ void func_801E28C8(void *arg0) {
     s32 result;
     result = func_80014C54(0, 0, 0x80);
     if ((result << 16) != 0) {
-        func_800D1724(&(*(int *)D_801E35C4));
+        func_800D1724((s32)D_801E35C4);
         func_80171A1C(arg0);
     }
 }
@@ -235,16 +235,16 @@ void func_801E2D1C(Unkstruct_80126B58 *a0) {
 
 void func_801E2D58(void) {
     extern u8 D_80078EBA;
-    extern s32 D_801E256C;
+    extern Cmd_80178D40 *D_801E256C;
     extern s32 D_801E9E34;
     extern s32 D_801E39F4[];
     extern s32 D_801E39B4[];
 
     D_801E9E34 = 0;
     if (D_80078EBA == 4) {
-        ((Cmd_80178D40 *)D_801E256C)->a.w = (s32)D_801E39F4;
+        D_801E256C->a.w = (s32)D_801E39F4;
     } else {
-        ((Cmd_80178D40 *)D_801E256C)->a.w = (s32)D_801E39B4;
+        D_801E256C->a.w = (s32)D_801E39B4;
     }
 }
 

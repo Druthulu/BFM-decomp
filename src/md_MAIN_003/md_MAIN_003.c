@@ -534,7 +534,7 @@ s32 func_800CFC1C(u16 *param_1)
 {
     extern s32 D_800EC69C;
 
-    u8 buf[0x10];
+    SVECTOR buf[2];
     register u16 *cursor __asm__("$18");  // !FAKE: pin $18 — NEEDED DIFFERS (P37 S+A t5_md_S1) wall:lreg-copy-pref
     s32 uVar13;
     register u16 *psVar14 __asm__("$17");  // !FAKE: pin $17 — NEEDED DIFFERS (P37 S+A t5_md_S1) wall:lreg-copy-pref
@@ -574,13 +574,13 @@ s32 func_800CFC1C(u16 *param_1)
                 uVar13 = 0;
                 puVar10 = CAST_MISALIGNED(u16 *, psVar14, 1);
                 {
-                    register s32 boff __asm__("$2") = (s32)((s16 *)psVar14)[-1] * 2;  // !FAKE: pin $2 — NEEDED DIFFERS (P37 S+A t5_md_S1) wall:lreg-copy-pref
+                    register s32 boff __asm__("$2") = (s32)(s16)psVar14[-1] * 2;  // !FAKE: pin $2 — NEEDED DIFFERS (P37 S+A t5_md_S1) wall:lreg-copy-pref
                     register u16 *pi __asm__("$5");  // !FAKE: pin $5 — NEEDED DIFFERS (P37 S+A t5_md_S1) wall:lreg-copy-pref
                     pi = (u16 *)((s32)puVar10 + boff);
                     __asm__ __volatile__("" : "=r"(pi) : "0"(pi));  // !FAKE: launder — NEEDED DIFFERS (P37 S+A t5_md_S1) wall:cse-copy-merge
                     puVar9 = pi;
                 }
-                if (0 < (s32)((s16 *)psVar14)[-1]) {
+                if (0 < (s32)(s16)psVar14[-1]) {
                     do {
                         u32 pix;
                         register u32 out __asm__("$9");  // !FAKE: pin $9 — NEEDED DIFFERS (P37 S+A t5_md_S1) wall:lreg-copy-pref
@@ -623,15 +623,15 @@ s32 func_800CFC1C(u16 *param_1)
                         puVar9 = puVar9 + 1;
                         iVar11 = iVar11 + 1;
                         puVar10 = puVar10 + 1;
-                    } while (iVar11 < (s32)((s16 *)psVar14)[-1]);
+                    } while (iVar11 < (s32)(s16)psVar14[-1]);
                 }
                 if (uVar13 != 0) {
                     u8 *argp;
                     argp = buf;
-                    ((SVECTOR *)buf)->vx = psVar14[-3];
-                    ((SVECTOR *)buf)->vy = psVar14[-2];
-                    ((SVECTOR *)buf)->vz = psVar14[-1];
-                    ((SVECTOR *)buf)->pad = psVar14[0];
+                    buf->vx = psVar14[-3];
+                    buf->vy = psVar14[-2];
+                    buf->vz = psVar14[-1];
+                    buf->pad = psVar14[0];
                     func_800599B8(argp);
                 }
                 uVar16 = uVar16 | uVar13;
@@ -713,7 +713,7 @@ s32 func_800CFEB4(u16 *arg0)
                 s32 y;
 
                 flag = 0;
-                n = *(s16 *)(s0 - 1);
+                n = (s16)s0[-1];
                 base = *(s32 *)(s0 + 1);
                 arg2 = base + n * 2;
                 p = (u16 *)arg2;
@@ -732,7 +732,7 @@ s32 func_800CFEB4(u16 *arg0)
                         *p = y;
 
                         p++;
-                    } while (++i < *(s16 *)(s0 - 1));
+                    } while (++i < (s16)s0[-1]);
                 }
                 if (flag != 0) {
                     buf[0] = s0[-3];

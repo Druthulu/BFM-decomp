@@ -78,8 +78,8 @@ extern u8 D_800CB862;
 extern u8 D_800CB864;
 extern u8 D_800CB865;
 extern u8 D_800CB866;
-extern s16 D_800CB5F4;
-extern s16 D_800CB5F6;
+extern s16 D_800CB5F4[];
+extern s16 D_800CB5F6[];
 extern u8 D_800D387C[];
 extern void guess_BuildCircle12Points(void *, u16);
 extern void *guess_AllocSpriteObject(void);
@@ -117,8 +117,8 @@ void func_800CAFE0(Unkstruct_8011D030 *param_1) {
     }
     sext = (s32)(sh << 16);
     func_8001CC3C(node, D_800D387C,
-                  *(s16 *)((s32)&D_800CB5F4 + (sext >> 15)),
-                  *(s16 *)((s32)&D_800CB5F6 + (sext >> 15)));
+                  D_800CB5F4[(s16)sh],
+                  D_800CB5F6[(s16)sh]);
     node->head.unk18.w.unk1A.u = 0x2000;
     node->head.unk18.w.unk18.u = 0x2000;
     node->head.unk24.b.unk27.u = (sext >> 17) + 0x19;
@@ -282,9 +282,9 @@ void func_800CB328(void *a0) {
             m.t[2] = guess_g_PlayerPosZ;
             guess_RotTransSVWithMatrix((s32)&m, (s32)&rot, (s32)&rot);
 
-            CAST_ALIAS(u16, (s32)obj, 0x6) = *(u16 *)&rot.x;
-            CAST_ALIAS(u16, (s32)obj, 0xA) = *(u16 *)&rot.y;
-            obj->unkC.i.hi.u = *(u16 *)&rot.z;
+            CAST_ALIAS(u16, (s32)obj, 0x6) = rot.x;
+            CAST_ALIAS(u16, (s32)obj, 0xA) = rot.y;
+            obj->unkC.i.hi.u = rot.z;
 
             pf34->head.unk4.u &= mask;
             pf34->head.unk18.w.unk18.u = pf20->head.unk18.w.unk18.u;

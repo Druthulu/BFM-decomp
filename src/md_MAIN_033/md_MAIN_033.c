@@ -381,7 +381,7 @@ void func_800CB6D4(Unkstruct_8011D030 *a0)
 {
     extern void func_800CB76C(void *arg0);
 
-    if (*(u16 *)a0->unk34.val == 0) {
+    if (a0->unk34.e->f0 == 0) {
         a0->unk2.u = a0->unk2.u + 1;
     } else {
         func_800CB76C(a0);

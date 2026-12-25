@@ -31,7 +31,7 @@ void func_800CAE90(Unkstruct_80126B58 *a0) {
 
 
 void func_800CAED8(Unkstruct_80126B58 *a0) {
-    extern s32 D_8011F9D0;
+    extern Ent_80164930_80164930 D_8011F9D0[];
     extern M2C_UNK D_800D57F4;
     extern void guess_SetAnimScript(Unkstruct_80126B58 *a0, s32 a1);
     extern void func_801655E4(void *a0);
@@ -41,7 +41,7 @@ void func_800CAED8(Unkstruct_80126B58 *a0) {
     s32 i;
 
     for (i = 0; i < 0x14; i++) {
-        if (*(u16 *)((s32)&D_8011F9D0 + i * 0x68) == 0x25) {
+        if ((D_8011F9D0 + i)->f0 == 0x25) {
             count++;
         }
     }
@@ -184,7 +184,7 @@ extern s32  func_801632F0(Ent_80164930_80164930 *a0);
 
 void func_800CB228(Ent_80164930_80164930 *param_1) {
     Unkstruct_8001C9D0 *obj;
-    MATRIX m;
+    union { MATRIX m; Blk16_956C q[2]; } m;
     s32 tail[2]; /* T21.c16: frame tail of the 0x28 matrix buffer (never touched) */
 
     obj = (Unkstruct_8001C9D0 *)((s32 *)param_1->unk20.p);
@@ -193,17 +193,17 @@ void func_800CB228(Ent_80164930_80164930 *param_1) {
         return;
     }
     func_800CB5CC((void *)param_1);
-    func_80013F3C(&m);
-    func_80012558(&m, param_1->unk58.sv.vy);
-    func_800126C4(&m, param_1->unk58.sv.vx);
-    func_800123F0(&m, param_1->unk58.sv.vz);
-    func_80012558(&m, obj->head.unk10.w.unk12.s);
-    func_800126C4(&m, obj->head.unk10.w.unk10.s);
-    func_800123F0(&m, obj->head.unk10.w.unk14.s);
-    func_80163194(param_1, 0, 0, -0x3000, &m);
+    func_80013F3C(&m.m);
+    func_80012558(&m.m, param_1->unk58.sv.vy);
+    func_800126C4(&m.m, param_1->unk58.sv.vx);
+    func_800123F0(&m.m, param_1->unk58.sv.vz);
+    func_80012558(&m.m, obj->head.unk10.w.unk12.s);
+    func_800126C4(&m.m, obj->head.unk10.w.unk10.s);
+    func_800123F0(&m.m, obj->head.unk10.w.unk14.s);
+    func_80163194(param_1, 0, 0, -0x3000, &m.m);
     guess_AddVelocityToPos_2(param_1);
-    obj->unk34.q[0] = *(Blk16_956C *)&m;
-    obj->unk34.q[1] = *(Blk16_956C *)&m.m[2][2];
+    obj->unk34.q[0] = m.q[0];
+    obj->unk34.q[1] = m.q[1];
     if (guess_TickWaitTimer_2(param_1) != 0) {
         guess_SetWaitTimer_2((s32 *)param_1, 8);
         guess_NextStep((void *)param_1);
@@ -359,15 +359,15 @@ s32 func_800CB6F4(Unkstruct_80126B58 *param_1, int param_2)
     gte_SetTransMatrix(r0);
     gte_ldlv0(sp);
     gte_rtps();
-    gte_stsxy((int *)sp + 4);
-    iVarX = *(short *)((int)sp + 0x10);
+    gte_stsxy(&sp[4]);
+    iVarX = ((DVECTOR *)&sp[4])->vx;
     if (iVarX >= 0) {
         if (iVarX < 0xAB) goto cy;
         goto ret0;
     }
     if (-iVarX >= 0xAB) goto ret0;
 cy:
-    iVarY = *(short *)((int)sp + 0x12);
+    iVarY = ((DVECTOR *)&sp[4])->vy;
     if (iVarY >= 0) {
         if (iVarY < 0x81) goto c1;
         goto ret0;
@@ -523,11 +523,11 @@ void guess_AddVelocityToPos_5(Unkstruct_8011D030 *a0) {
 
 
 void func_800CBC10(void *arg0) {
-    u8 *a0 = (u8 *)arg0;
-    a0 = *(u8 **)(a0 + 0x20);
-    a0[0x24] -= 4;
-    a0[0x25] -= 4;
-    a0[0x26] -= 4;
+    RenderHead *a0;
+    a0 = ((Unkstruct_8011D030 *)arg0)->unk20.h;
+    a0->unk24.b.unk24.u -= 4;
+    a0->unk24.b.unk25.u -= 4;
+    a0->unk24.b.unk26 -= 4;
 }
 
 

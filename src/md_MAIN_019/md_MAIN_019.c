@@ -87,9 +87,9 @@ void func_800CB0C8(Unkstruct_80126B58 *a0) {
     s32 p;
 
     p = a0->unk20.val;
-    *(u16 *)(p + 0x2C) |= 0x20;
-    p = a0->unk20.val;
-    *(s32 *)(p + 0x80) = (s32)&D_800CC580;
+    ((Unkstruct_8001C9D0 *)p)->head.unk2C.u |= 0x20;
+    a0->unk20.m->unk80.val =
+  (s32)&D_800CC580;
     func_800CB1A0();
     a0->unk44.u |= 2;
     v0 = func_80161208((s32)a0);
@@ -201,8 +201,8 @@ void func_800CB324(Ent_80164930_80164930 *a0) {
         func_8001C2C4(iVar1);
         iVar1->head.unk4.u |= 0x80000000;
         iVar4 = iVar2->unk20.m;
-        *(Blk16 *)((u8 *)iVar1 + 0x34) = *(Blk16 *)((u8 *)iVar4 + 0x34);
-        *(Blk16 *)((u8 *)iVar1 + 0x44) = *(Blk16 *)((u8 *)iVar4 + 0x44);
+        iVar1->unk34.q[0] = iVar4->unk34.q[0];
+        iVar1->unk34.q[1] = iVar4->unk34.q[1];
         func_800CB4C8((void *)a0);
         guess_SetWaitTimer_2((s32 *)a0, 0x40);
         guess_NextStep((void *)a0);
@@ -269,7 +269,7 @@ void func_800CB4C8(void *arg0) {
     dst = (SVECTOR *)(((u8 *)D_800CC5B0) + off);
     guess_CopyVec3HighHalves((u8 *)s1 + 4, (s32 *)((u8 *)s1 + 0x10));
     for (i = 0; i < 20; i++) {
-        *dst = *(Blk8 *)((u8 *)s1 + 0x10);
+        *dst = *(Blk8 *)&s1->unk10;
         dst += 1;
     }
     guess_TransformPosByObjMatrix(s2, (u8 *)s1 + 4);
@@ -328,8 +328,8 @@ void func_800CB578(Unkstruct_80126B58 *arg0) {
     arg0->unk62.u = (arg0->unk62.u + 0x38) & 0xFFF;
 
     p = ((u8 *)D_800CC5B0) + arg0->unk50 * 160;
-    clr[0] = *(CVECTOR *)(((u8 *)D_800CC114) + arg0->unk50 * 4);
-    clr[1] = *(CVECTOR *)(((u8 *)D_800CC114) + arg0->unk50 * 4);
+    clr[0] = D_800CC114[arg0->unk50];
+    clr[1] = D_800CC114[arg0->unk50];
     sv[0] = sv[1] = sv[2] = 0x1000;
     func_800CB9F8(pos, (u16 *)p, (s32 *)&mat, (s32 *)clr, (s32)sv);
 
@@ -377,7 +377,7 @@ void func_800CB9F8(u16 *a0, u16 *a1, s32 *a2, s32 *a3, s32 stg) {
     void *pa;
     s32 t;
 
-    t = *(s32 *)&stg;
+    t = LOW(stg);
     p[0].v[0] = a0[0] - 8;
     p[0].v[1] = a0[1];
     p[0].v[2] = a0[2];
@@ -390,8 +390,8 @@ void func_800CB9F8(u16 *a0, u16 *a1, s32 *a2, s32 *a3, s32 stg) {
     p[3].v[0] = a1[0] + 8;
     p[3].v[1] = a1[1];
     p[3].v[2] = a1[2];
-    w[0] = *(s32 *)a3;
-    w[1] = *(s32 *)a3;
+    w[0] = a3[0];
+    w[1] = a3[0];
     w[2] = CAST_MISALIGNED(s32, a3, 1);
     w[3] = CAST_MISALIGNED(s32, a3, 1);
     hdr[0] = 0x50000000;

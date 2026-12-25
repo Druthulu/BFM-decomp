@@ -20,7 +20,7 @@ extern s32 guess_SjisToGlyphCodes(u8 *, u8 *);
 extern u32 *func_800D2650(Unkstruct_8017DD28 *, u8 *, s16, s16, s32, s32);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s16, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s16, s32);
-extern s32 func_801E3830(s32, s16, s16, s16, s32 *);
+extern s32 func_801E3830(s32 *, s16, s16, s16, s32 *);
 extern s32 func_801E3540(s32 ot, Unkstruct_8017C120 *s, s16 c);
 extern u32 guess_IntToBcd_4(s32 a0, s32 a1);
 extern void func_801E4890(void);
@@ -124,7 +124,7 @@ void func_801E5358(Unkstruct_801202A0 *a0) {
         break;
     case 3:
         if (func_801789AC(a0) != 0) {
-            func_80174438((*(s32 *)&D_80126B10));
+            func_80174438((s32)D_80126B10);
             a0->unk34.u = 1;
         }
         break;
@@ -178,7 +178,7 @@ s32 func_801E5514(void) {
     extern s32 guess_TestGameFlag(s32);
     extern u8 D_801E67E8[];
     extern u8 D_801E6828[];
-    extern s32 D_801E256C;
+    extern Cmd_80178D40 *D_801E256C;
     s32 x;
     s32 t;
     Cmd_80178D40 *p;
@@ -208,7 +208,7 @@ extern s32 guess_GetStoryProgress(void);
 extern s32 guess_TestGameFlag(s32);
 
 void func_801E559C(void) {
-    extern s32 D_801E256C;
+    extern Cmd_80178D40 *D_801E256C;
     extern u8 D_801E68BC[];
     extern u8 D_801E68F0[];
 
@@ -224,9 +224,9 @@ void func_801E559C(void) {
         flag = 0;
     }
     if (flag) {
-        *(s32 *)(*(s32 *)&D_801E256C + 4) = (s32)D_801E68BC;
+        D_801E256C->a.w = (s32)D_801E68BC;
     } else {
-        *(s32 *)(*(s32 *)&D_801E256C + 4) = (s32)D_801E68F0;
+        D_801E256C->a.w = (s32)D_801E68F0;
     }
 }
 
@@ -259,7 +259,7 @@ extern s32 guess_SjisToGlyphCodes(u8 *, u8 *);
 extern u32 *func_800D2650(Unkstruct_8017DD28 *, u8 *, s16, s16, s32, s32);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s16, s32);
 extern u32 *func_800D29F8(s32, s32, void *, s16, s32);
-extern s32 func_801E3830(s32, s16, s16, s16, s32 *);
+extern s32 func_801E3830(s32 *, s16, s16, s16, s32 *);
 extern s32 func_801E3540(s32 ot, Unkstruct_8017C120 *s, s16 c);
 extern u32 guess_IntToBcd_4(s32 a0, s32 a1);
 extern void func_801E4890(void);
@@ -479,8 +479,8 @@ void *func_801E585C(void) {
 
 s32 func_801E5998(s32 a0) {
     extern s32 D_801EADF0;
-    extern s32 D_801EAC78;
-    extern s32 D_801EAC74;
+    extern s32 D_801EAC78[][4];
+    extern s32 D_801EAC74[][4];
     s32 s0;
     s32 v0;
     s32 v1;
@@ -490,12 +490,12 @@ s32 func_801E5998(s32 a0) {
     v0 = D_801EADF0;
     if (v0 > 0) {
         v1 = 0;
-        limit = v0 * 16;
+        limit = v0;
         do {
-            if (*(s32 *)((s32)&D_801EAC78 + v1) == s0) {
-                return *(s32 *)((s32)&D_801EAC74 + v1);
+            if (D_801EAC78[v1][0] == s0) {
+                return D_801EAC74[v1][0];
             }
-            v1 += 16;
+            v1++;
         } while (v1 < limit);
     }
     return 0;

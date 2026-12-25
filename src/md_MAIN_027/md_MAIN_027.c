@@ -675,7 +675,7 @@ void func_800CBF28(Ent_80164930_80164930 *p1)
         if (p1->f50.val == 0) {
             guess_BuildCircle12Points(base, 0x20);
             D_800CC254 = 0;
-            *(u32 *)base = 0x202000;
+            LOWU(base->c0) = 0x202000;
         }
         p1->unk60.u = 0;
         r->head.unk4.u |= 0x50000000;
@@ -746,6 +746,6 @@ void func_800CC024(Ent_80164930_80164930 *a0p) {
 
     obj->unk4.i.hi.u += d[0];
     obj->unk8.i.hi.u += d[1];
-    s3->head.unk18.val = ((Unkstruct_8001C9D0 *)s2->unk20.val)->head.unk18.val;
+    s3->head.unk18.val = s2->unk20.p->head.unk18.val;
 }
 

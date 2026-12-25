@@ -253,7 +253,7 @@ void func_800CD674(s32 x, s32 y, s32 c) {
     CAST_ALIAS(s16, (u8 *)p, 0x14) = 0xA0;
     CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     ot = (u32 *)((u8 *)D_800ABA24 + (D_800BAE22 << 14));
-    *(u32 *)p = (p->unk0.tag & mff) | (*ot & m24);
+    LOWU(*p) = (p->unk0.tag & mff) | (*ot & m24);
     ot = (u32 *)((u8 *)D_800ABA24 + (D_800BAE22 << 14));
     pm = (u32)p & m24;
     otv = *ot;
@@ -273,7 +273,7 @@ void func_800CD674(s32 x, s32 y, s32 c) {
     p->w = 0xA0;
     p->h = 0x100;
     ot = (u32 *)((u8 *)D_800ABA24 + (D_800BAE22 << 14));
-    *(u32 *)p = (p->unk0.tag & mff) | (*ot & m24);
+    LOWU(*p) = (p->unk0.tag & mff) | (*ot & m24);
     pm3 = D_800BAE22;
     pm3 <<= 14;
     pm3 += (u32)D_800ABA24;
@@ -295,7 +295,7 @@ void func_800CD674(s32 x, s32 y, s32 c) {
     CAST_ALIAS(s16, (u8 *)p, 0x14) = 0xA0;
     CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     ot = (u32 *)((u8 *)D_800ABA24 + (D_800BAE22 << 14));
-    *(u32 *)p = (p->unk0.tag & mff) | (*ot & m24);
+    LOWU(*p) = (p->unk0.tag & mff) | (*ot & m24);
     ot = (u32 *)((u8 *)D_800ABA24 + (D_800BAE22 << 14));
     pm3 = (u32)p & m24;
     otv = *ot;
@@ -314,7 +314,7 @@ void func_800CD674(s32 x, s32 y, s32 c) {
     CAST_ALIAS(s16, (u8 *)p, 0x14) = 0xA0;
     CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     ot = (u32 *)((u8 *)D_800ABA24 + (D_800BAE22 << 14));
-    *(u32 *)p = (p->unk0.tag & mff) | (*ot & m24);
+    LOWU(*p) = (p->unk0.tag & mff) | (*ot & m24);
     ot = (u32 *)((u8 *)D_800ABA24 + (D_800BAE22 << 14));
     pm2 = (u32)p & m24;
     otv = *ot;
@@ -405,7 +405,7 @@ void func_800CD92C(s32 x, s32 y, s32 c) {
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
-        *(u32 *)p = t;
+        LOWU(*p) = t;
     }
     {
         s32 oi = D_800BAE22 * 0x1000;
@@ -429,7 +429,7 @@ void func_800CD92C(s32 x, s32 y, s32 c) {
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
-        *(u32 *)p = t;
+        LOWU(*p) = t;
     }
     {
         s32 oi = D_800BAE22 * 0x1000;
@@ -453,7 +453,7 @@ void func_800CD92C(s32 x, s32 y, s32 c) {
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
-        *(u32 *)p = t;
+        LOWU(*p) = t;
     }
     {
         s32 oi = D_800BAE22 * 0x1000;
@@ -477,7 +477,7 @@ void func_800CD92C(s32 x, s32 y, s32 c) {
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
-        *(u32 *)p = t;
+        LOWU(*p) = t;
     }
     {
         s32 oi = D_800BAE22 * 0x1000;
@@ -501,7 +501,7 @@ void func_800CD92C(s32 x, s32 y, s32 c) {
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
-        *(u32 *)p = t;
+        LOWU(*p) = t;
     }
     {
         s32 oi = D_800BAE22 * 0x1000;
@@ -525,7 +525,7 @@ void func_800CD92C(s32 x, s32 y, s32 c) {
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
-        *(u32 *)p = t;
+        LOWU(*p) = t;
     }
     {
         s32 oi = D_800BAE22 * 0x1000;

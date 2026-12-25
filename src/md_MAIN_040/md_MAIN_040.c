@@ -104,7 +104,7 @@ void func_800CB038(Ent_80164930_80164930 *a0) {
     extern void guess_NextStep(void *a0);
     extern void guess_FreeObjectAndSubObject_6(void);
 
-    Unkstruct_80126B58 *s2 = (Unkstruct_80126B58 *)(*(void **)((s32)a0 + 0x4C));
+    Unkstruct_80126B58 *s2 = a0->unk4C.p;
     Unkstruct_8001C9D0 *s1 = ((s32 (*)(void))func_8014659C)();
     a0->unk20.val = (s32)s1;
     if (s1 != 0) {
@@ -139,19 +139,19 @@ void func_800CB114(Unkstruct_80126B58 *a0) {
     extern void func_80162D28(Ent_80164930_80164930 *a0);
 
     s32 vec[2];
-    s32 save[2];
+    SVECTOR save;
     void *obj;
     s32 f;
     s32 w;
 
     obj = CAST_SIGN(void *, (s32)a0, 0x20);
-    memcpy(save, (void *)(obj + 0x10), 8);
+    memcpy(&save, (void *)(obj + 0x10), 8);
     memcpy((void *)(obj + 0x10), (void *)((s32)a0 + 0x58), 8);
     func_80162FF4((s32)a0, 0, 0x20000, 0);
     guess_AddVelocityToPos_2((s32)a0);
-    *(u16 *)save = *(u16 *)save + 0x71;
-    *(u16 *)((s32)save + 4) = *(u16 *)((s32)save + 4) + 0x71;
-    memcpy((void *)(obj + 0x10), save, 8);
+    save.vx += 0x71;
+    save.vz += 0x71;
+    memcpy((void *)(obj + 0x10), &save, 8);
     if (guess_TickWaitTimer_2((s32)a0) != 0) {
         ((void (*)(void *))guess_FreeObjectAndSubObject_6)(a0);
         return;

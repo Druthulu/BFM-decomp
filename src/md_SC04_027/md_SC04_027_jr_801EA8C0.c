@@ -38,10 +38,10 @@ extern s32 guess_SjisToGlyphCodes(u8 *, u8 *);
 extern u32 *func_800D2650(Unkstruct_8017DD28 *, u8 *, s16, s16, s32, s32);
 extern u8 *func_800D27DC(s32, POLY_FT4 *, void *, s16, s32);
 extern u32 *func_800D29F8(s32, u32 *, void *, s16, s32);
-extern s32 func_801E8D70(s32, s16, s16, s16, s32 *);
+extern s32 func_801E8D70(s32 *, s16, s16, s16, s32 *);
 extern s32 func_801E8A80(u32 *ot, Unkstruct_8017C120 *s, s16 c);
 extern u8 guess_g_MenuPanelSizes[]; // Names ledger: config/names.tsv guess_g_MenuPanelSizes
-extern s32 func_801E8D70(s32 arg0, s16 arg1, s16 arg2, s16 arg3, s32 *arg4);
+extern s32 func_801E8D70(s32 * arg0, s16 arg1, s16 arg2, s16 arg3, s32 *arg4);
 extern u32 guess_IntToBcd_5(s32 a0, s32 a1);
 extern void func_801E9B68(unsigned int val, short n, unsigned short *dst, short flag);
 extern void guess_ZeroMemory(s8 *a0, s32 a1);
@@ -392,8 +392,8 @@ M:
 }
 
 
-extern s32 D_801F24AC[];
-extern s32 D_801F24A8[];
+extern s32 D_801F24AC[][4];
+extern s32 D_801F24A8[][4];
 extern s32 D_801F2624;
 extern s32 func_801EADC4(void);
 
@@ -406,12 +406,12 @@ s32 func_801EAF00(void *a0) {
     n = D_801F2624;
     if (n > 0) {
         i = 0;
-        end = n * 16;
+        end = n;
         do {
-            if (*(s32 *)((char *)D_801F24AC + i) == (s32)a0) {
-                return *(s32 *)((char *)D_801F24A8 + i);
+            if (D_801F24AC[i][0] == (s32)a0) {
+                return D_801F24A8[i][0];
             }
-            i += 16;
+            i++;
         } while (i < end);
     }
     return 0;
@@ -425,14 +425,14 @@ s32 func_801EAF00(void *a0) {
 
 void func_801EAF9C(s32 arg0, s32 arg1, s32 arg2) {
     extern s32 D_801F2624;
-    extern s32 D_801F24AC[];
-    extern s32 D_801F24A8[];
+    extern s32 D_801F24AC[][4];
+    extern s32 D_801F24A8[][4];
     extern s32 D_801F24B0[];
     s32 i;
 
     i = D_801F2624;
-    D_801F24AC[i * 4] = arg0;
-    D_801F24A8[i * 4] = arg1;
+    D_801F24AC[i][0] = arg0;
+    D_801F24A8[i][0] = arg1;
     D_801F24B0[i * 4] = arg2;
     D_801F2624 = i + 1;
 }

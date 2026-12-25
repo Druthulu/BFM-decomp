@@ -93,7 +93,7 @@ void func_800CB030(Unkstruct_80126B58 *param_1) {
     s32 obj;
     Unkstruct_8001C9D0 *p;
 
-    obj = *(s32 *)((u8 *)param_1 + 0x4C);
+    obj = LOW(param_1->unk4C);
     p = ((s32 (*)(void))func_8014659C)();
     param_1->unk20.m = p;
 
@@ -685,7 +685,7 @@ void func_800CBF3C(void) {
         D_800CC013 = 0;
     }
     c = D_800CC013;
-    (*(u8 *)&D_800CC010) = c;
+    LOBU(D_800CC010) = c;
     D_800CC011 = c;
     D_800CC012 = c;
 }

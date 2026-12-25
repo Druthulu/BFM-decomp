@@ -300,8 +300,8 @@ void func_800CB4F0(Unkstruct_8011D030 *arg0) {
     KR_AS(void, guess_ObjRotTransSV)(s3, sv, sv);
 
     t = s3->unk20.m;
-    *(Blk16 *)((char *)arg0 + 0x38) = *(Blk16 *)((u8 *)t + 0x34);
-    *(Blk16 *)((char *)arg0 + 0x48) = *(Blk16 *)((u8 *)t + 0x44);
+    arg0->unk38.q[0] = t->unk34.q[0];
+    arg0->unk38.q[1] = t->unk34.q[1];
 
     arg0->unk38.f.unk4C = sv[0];
     arg0->unk38.f.unk50 = sv[1];

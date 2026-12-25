@@ -59,7 +59,7 @@ typedef struct {
     /* 0x0030 */ s32 unk30;
     /* 0x0034 */ union { struct { u8 pad0[0x14]; s32 unk48; s32 unk4C; s32 unk50; } f; MATRIX coord; Blk16_956C q[2]; } unk34; /* q: the coord matrix copied as two 16-byte halves (md_MAIN_032 func_800CB0B0; T22.c60); coord: GsCOORDINATE2 coord, f: its t[] words (T21.c10, judges c1 OBJ_8001FC08/MTX2_8001FC08/Src_80167540, c2 Obj221A8: func_8001FC08, func_800221A8) */
     /* 0x0054 */ union { struct { u8 pad0[0x14]; s32 unk68; s32 unk6C; s32 unk70; } f; MATRIX workm; } unk54; /* workm: GsCOORDINATE2 workm, f: its t[] words (T21.c10) */
-    /* 0x0074 */ union { s32 val; struct { u8 pad0[0x2]; s16 unk76; } w; } unk74; /* val: word store (T20.c11, judge 8001CA88) */
+    /* 0x0074 */ union { s32 val; struct { s16 unk74; s16 unk76; } w; } unk74; /* val: word store (T20.c11, judge 8001CA88) */
     /* 0x0078 */ s32 unk78;
     /* 0x007c */ u8 pad7C[0x4];
     /* 0x0080 */ union { SVECTOR *sv; s32 val; } unk80; /* val: the word read as an address (func_8001FC08 `+ 0x30`; C0626 stores; T21.c10) */
@@ -977,7 +977,6 @@ typedef CVECTOR Blk4_8017DF40_801EFC58;
 typedef CVECTOR Blk4_8017DF40_801F1738;
 typedef struct packed_word Blk4_801A7358; /* T18.c19: was W_8016BFD0 (char b[4], folded onto packed_word) */
 typedef struct packed_word Blk4_801AB8C0; /* T18.c19: was W_8016BFD0 (char b[4], folded onto packed_word) */
-typedef struct { char b[4]; } Blk4_801AD31C; /* T18.c19: was an alias of W_8016BFD0; kept a byte struct: its objects D_801A0224/D_801A0228 (md_SC07_004) are byte-initialised constants */
 typedef struct packed_word Blk4_md_SC07_004_801A8228; /* T18.c19: was W_8016BFD0 (char b[4], folded onto packed_word) */
 typedef struct {
     u32 field0;
@@ -1236,7 +1235,7 @@ typedef PolyGT4 PktGT4_800CBE28;
 typedef struct {
     /* Unkstruct_08efdfe5: P3.40 T3 band rank 269; 92 TNC sites in 19 bodies; struct map 92 sites; restruct.py --decide-band */
     /* 0x0000 */ s16 unk0;
-    /* 0x0002 */ u8 pad2[0x2];
+    /* 0x0002 */ s16 unk2;
     /* 0x0004 */ union {
         struct { s32 unk4; } v0;
         struct { void *unk0; } v1;
@@ -1374,6 +1373,7 @@ typedef struct S_D2394 {
     s32 f34;
     s32 f38;
 } S_D2394;
+typedef struct { u16 id, type, secCount, nSectors; u32 frameCount, frameSize; u16 width, height; u32 dummy1, dummy2; u8 loc[4]; } StHEADER; /* size = 0x20: libcd stream sector header, StGetNext's second result */
 typedef struct {
     /* 0x0000 */ union { u32 tag; /* OT link word: 24-bit addr + len (T22.c42, j14:90) */
                  struct { u8 addr[0x3]; u8 len; } b; } unk0;
@@ -2657,7 +2657,7 @@ typedef struct {
 
 typedef struct {
     /* Unkstruct_267e7190: P3.40 T3 band rank 207; 126 TNC sites in 7 bodies; struct map 126 sites; restruct.py --decide-band */
-    /* 0x0000 */ u8 pad0[0x8];
+    /* 0x0000 */ DVECTOR unk0; u8 pad4[0x4];
     /* 0x0008 */ u16 unk8;
     /* 0x000a */ u16 unkA;
     /* 0x000c */ u16 unkC;
@@ -2678,7 +2678,7 @@ typedef struct {
     /* 0x0048 */ u32 unk48;
     /* 0x004c */ u32 unk4C;
     /* 0x0050 */ s32 unk50;
-    /* 0x0054 */ u8 pad54[0x4]; /* sxy store (gte_stsxy stk+0x54) */
+    /* 0x0054 */ DVECTOR unk54;
 } Unkstruct_8017E2EC_3; /* size = 0x58 */
 
 typedef struct {
@@ -3573,9 +3573,9 @@ typedef Unkstruct_801202A0 Unkstruct_801841C8; /* size = 0x100 */
 typedef struct {
     /* Unkstruct_586a5c08: P3.40 T3 band rank 6572; 2 TNC sites in 1 bodies; struct map 2 sites; restruct.py --decide-band */
     /* 0x0000 */ u8 unk0;
-    /* 0x0001 */ u8 pad1[0x1];
+    /* 0x0001 */ u8 unk1; /* volume (func_80039308) */
     /* 0x0002 */ s16 unk2;
-    /* 0x0004 */ u8 pad4[0x2];
+    /* 0x0004 */ u8 unk4; /* pan (func_80039308) */ u8 pad5[0x1];
     /* 0x0006 */ u16 unk6;
     /* 0x0008 */ u8 unk8;
     /* 0x0009 */ u8 unk9[0x10];
@@ -4104,18 +4104,6 @@ typedef SubRec_801EB5C8_8017D7EC Unkstruct_8017E368; /* size = 0x1c */
 typedef Unkstruct_8011DB30 Unkstruct_801885D0_2; /* size = 0x30 */
 
 
-typedef struct {
-    /* Unkstruct_cb379f4d: P3.40 T3 band rank 3481; 5 TNC sites in 1 bodies; struct map 5 sites; restruct.py --decide-band */
-    /* 0x0000 */ s32 unk0;
-    /* 0x0004 */ u8 pad4[0x4];
-    /* 0x0008 */ s32 unk8;
-    /* 0x000c */ u8 padC[0x4];
-    /* 0x0010 */ s32 unk10;
-    /* 0x0014 */ u8 pad14[0x4];
-    /* 0x0018 */ s32 unk18;
-    /* 0x001c */ u8 pad1C[0x4];
-    /* 0x0020 */ s32 unk20;
-} Unkstruct_800193B8; /* size = 0x24 */
 
 
 typedef Unkstruct_8011D030 Unkstruct_8017C218_3; /* size = 0x38 */
@@ -5032,4 +5020,14 @@ typedef struct {
 } Unkstruct_80075AC0; /* size = 0x80 */
 typedef GameState_80075CC0 Blk2DC; /* T22.c75: the save payload copy is the game-state block */
 typedef GsDOBJ5 Unkstruct_8001FC08; /* T22.c75: grown to the PsyQ record */
+/* T22.c78 (j50): records judged from the open list */
+typedef struct {
+    /* 0x0000 */ SVECTOR v[3];
+    /* 0x0018 */ u32 uv[3];
+    /* 0x0024 */ u32 rgb[3];
+    /* 0x0030 */ u32 flags;
+    /* 0x0034 */ u8 clut;
+    /* 0x0035 */ u8 pad35[0x3];
+} Src_8001751C; /* size unproven (0x38 by the four-vertex Src_80017930) */
+typedef struct { u8 kind; u8 pad1[2]; u8 arg; } Unkstruct_8006451C; /* size = 0x4: sound message (func_8002DC68 dispatches on kind) */
 #endif /* STRUCT_TYPES_H */

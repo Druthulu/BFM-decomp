@@ -213,7 +213,7 @@ void func_800CB138(Unkstruct_8011D030 *arg0) {
             { void *q; __asm__ __volatile__("" : : : "memory"); q = &blk;  // !FAKE: barrier memory — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-const-addr
               RotMatrixZ(ang2, q); __asm__ __volatile__("" : "=r"(q)); }  // !FAKE: launder out-only — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-const-addr
             MulMatrix0(m, &blk, (u8 *)arg0 + 0x38);
-            *(s32 *)((u8 *)arg0 + 0x20) = (s32)p;
+            arg0->unk20.s = p;
             p->unk34.mat = (MATRIX *)((u8 *)arg0 + 0x38);
             p->head.unk18.w.unk1A.u = 0x2000;
             p->head.unk18.w.unk18.u = 0x2000;
@@ -271,7 +271,7 @@ void func_800CB3CC(Unkstruct_8011D030 *arg0) {
     func_800D1FC8(arg0, 6);
     p = (Unkstruct_800B5BD8 *)func_800D21C4(arg0, D_800CB8FC, 0x19);
     if (p != 0) {
-        *(s32 *)((s32)arg0 + 0x20) = (s32)p;
+        arg0->unk20.s = p;
         p->head.unk18.w.unk1A.u = 0x3000;
         p->head.unk18.w.unk18.u = 0x3000;
         CAST_WIDTH(s32, (u8 *)p, 4) |= 0x50000000;
@@ -372,7 +372,7 @@ void func_800CB6E4(Unkstruct_8011D030 *arg0) {
         s16 var;
         if (a0->unk58.s < 0) {
             u8 *p = (u8 *)(a0->unk58.s & (s32)0x8FFFFFFF);
-            var = ((*(s16 *)(p + 8) + *(s16 *)(p + 0xA)) >> 1) - 0x10;
+            var = ((((DVECTOR *)p)[2].vx + ((DVECTOR *)p)[2].vy) >> 1) - 0x10;
         } else {
             var = -0x30;
         }

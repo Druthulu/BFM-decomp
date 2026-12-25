@@ -163,7 +163,7 @@ extern s32 func_800D1078(u8);
 extern s32 func_800D1028(void);
 extern s32 D_8010EDE8[];
 extern s32 func_800D1054(s32 arg0);
-extern s16 D_8010EDEC;
+extern s16 D_8010EDEC[][6];
 extern s32 func_800D1078(u8 arg0);
 extern s32 func_800D10C8(s32);
 extern s32 func_800D109C(void);
@@ -432,7 +432,7 @@ s32 func_800D1658(s32 arg0) {
     extern s32 guess_GetGameVarByte(s32 arg0);
     extern void func_800291A0(int, int);
     extern void guess_RequestSound(int, int);
-    extern s16 D_8010EDEC;
+    extern s16 D_8010EDEC[][6];
     int v;
     short ret;
     int id;
@@ -443,7 +443,7 @@ s32 func_800D1658(s32 arg0) {
     if (id == 0) {
         return 0;
     }
-    v = *(s16 *)((u8 *)&D_8010EDEC + id * 0xC);
+    v = D_8010EDEC[id][0];
     ret = v;
     if (v > 0 || ((u16)ret == 0x8000 && id != 0x27)) {
         func_800291A0(slot, 0);
@@ -861,7 +861,7 @@ extern s32  func_800D1DB0(void);
 extern void func_80011B7C(s32);
 
 void func_800D1BF8(void) {
-    u8 *p = (u8 *)&D_800AE6A8;
+    Dst *p = (Dst *)&D_800AE6A8;
     void (*fp)(void);
     s32 a0val;
 
@@ -897,10 +897,10 @@ void func_800D1BF8(void) {
         func_80011B7C(a0val);
     }
 
-    if (*(s32 *)(p + 8) & 0x1000000) {
-        p[0x17] = 1;
+    if (p->w8 & 0x1000000) {
+        p->pad17[0] = 1;
     } else {
-        p[0x17] = 0;
+        p->pad17[0] = 0;
     }
 }
 
@@ -1317,7 +1317,7 @@ void func_800D2460(void) {
 }
 
 extern void guess_ZeroMemory(void *, s32);
-extern u8 guess_g_OpenMenuId[]; // Names ledger: config/names.tsv guess_g_OpenMenuId
+extern u16 guess_g_OpenMenuId[]; // Names ledger: config/names.tsv guess_g_OpenMenuId
 extern s32 D_8012751C;
 extern s32 D_8011DB20;
 
@@ -1347,7 +1347,7 @@ void func_800D24A0(s16 arg0) {
     extern u16 guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
     extern u16 guess_g_MenuExitRequest; // Names ledger: config/names.tsv guess_g_MenuExitRequest
     extern u16 D_80115124;
-    extern u8 guess_g_OpenMenuId[]; // Names ledger: config/names.tsv guess_g_OpenMenuId
+    extern u16 guess_g_OpenMenuId[]; // Names ledger: config/names.tsv guess_g_OpenMenuId
     extern u16 D_80115114;
     extern u8 *guess_g_MenuPacketBases; // Names ledger: config/names.tsv guess_g_MenuPacketBases
     extern u8 *D_801151CC;
@@ -1372,7 +1372,7 @@ void func_800D24A0(s16 arg0) {
     *v = 0;
     guess_g_MenuExitRequest = 0;
     D_80115124 = 0;
-    (*(u16 *)guess_g_OpenMenuId) = arg0;
+    *guess_g_OpenMenuId = arg0;
     guess_g_ActiveMenu = arg0 + 1;
     D_80115114 = guess_g_DoubleBufferIndex;
     guess_g_MenuPacketBases = &D_8007BA70[guess_g_DoubleBufferIndex * 80000];
@@ -1381,7 +1381,7 @@ void func_800D24A0(s16 arg0) {
     i = 0;
     p = (char *)v - 2;
     do {
-        *(s32 *)(p + (s16)i * 4 + 0x78) = 0;
+        ((s32 *)(p + 0x78))[(s16)i] = 0;
         guess_g_MenuPanelSlide[(s16)i].f0 = 0;
         i++;
     } while ((s16)i < 8);
@@ -1431,7 +1431,7 @@ u32 *func_800D2650(Unkstruct_8017DD28 *param_1, u8 *param_2, short param_3, shor
         cw = a5 + 0x100;
         clut = (cw << 6) | 0x16;
         do {
-            sVar2 = *(short *)param_2;
+            sVar2 = LOH(*param_2);
             switch (sVar2) {
             case 0x1850:
             case 0x1858:
@@ -1581,7 +1581,7 @@ u8 *func_800D27DC(u32 flags, POLY_FT4 *out, u16 *src, s16 count, u16 add)
     for (i = 0; i < count; i++) {
         f2 = flags & 2;
         out->tag = 0x09000000;      /* setlen(out, 9) */
-        *(u32 *)((u8 *)out + 0x04) = c;               /* r0,g0,b0,code = 0x2C */
+        LOWU(out->r0) = c;               /* r0,g0,b0,code = 0x2C */
         x = *src++ + o;
         out->x2 = x;               /* x2 */
         out->x0 = x;               /* x0 */
@@ -1704,7 +1704,7 @@ u32 *func_800D29F8(s16 hs, u32 *out, u16 *src, s16 n, u16 ofs)
     o = ofs;
     q = out;
     dm = (DRM *)q;
-    ((PrimTag *)q)->b.len = 1;                       /* setlen(q, 1) */
+    dm->unk0.v1.unk3 = 1;                       /* setlen(q, 1) */
     dm->code0 = 0xE1000000;                     /* GP0 draw-mode: dither off */
     addPrim_800D29F8(&OT_800D29F8[2], q);
     q += 2;
@@ -1720,11 +1720,11 @@ u32 *func_800D29F8(s16 hs, u32 *out, u16 *src, s16 n, u16 ofs)
         }
         g = (POLY_G4 *)q;
         *q = 0x08000000;                    /* tag: len 8, addr 0 */
-        c = ((code | 0x38) << 24) | *(u32 *)src;
+        c = ((code | 0x38) << 24) | LOWU(*src);
         src += 2;
         LOWU(g->r0) = c;
         LOWU(g->r1) = c - 0x280000;
-        c2 = *(u32 *)src;
+        c2 = LOWU(*src);
         src += 2;
         LOWU(g->r3) = c2;
         LOWU(g->r2) = c2 + 0x280000;
@@ -1743,7 +1743,7 @@ u32 *func_800D29F8(s16 hs, u32 *out, u16 *src, s16 n, u16 ofs)
     }
 
     dm = (DRM *)q;
-    ((PrimTag *)q)->b.len = 1;
+    dm->unk0.v1.unk3 = 1;
     dm->code0 = 0xE1000200;                     /* GP0 draw-mode: dither on */
     addPrim_800D29F8(&OT_800D29F8[2], q);
     return q + 2;
@@ -2022,8 +2022,8 @@ extern s32 func_800D1EBC(void);
 
 extern void (*D_800D3A8C[])(void);
 
-void func_800D30C8(void *arg0) {
-    D_800D3A8C[*(u8 *)((u8 *)arg0 + 0x15)]();
+void func_800D30C8(Dst *arg0) {
+    D_800D3A8C[arg0->unk15]();
 }
 
 /* func_800D3104: a0 is a struct pointer.

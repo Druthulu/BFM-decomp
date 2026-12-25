@@ -24,7 +24,7 @@ void func_800CAE74(Unkstruct_800CAE74 *arg0, Unkstruct_800CAE74 *arg1, s32 *arg2
     u8 *p; /* T20.c15: byte table (was Unkstruct_800CAE74_3 view of an s32) */
     u8 *z;
     s32 *iter;
-    s32 s;
+    s32 s; u8 *src;
 
     extern s32 guess_AllocRenderWorkRecord(s32 a0);
 
@@ -35,11 +35,11 @@ void func_800CAE74(Unkstruct_800CAE74 *arg0, Unkstruct_800CAE74 *arg1, s32 *arg2
     arg1->unk8 = arg0->unk8;
     arg1->unkA = arg0->unkA;
     p = base;
-    s = arg0->unkC;
+    src = (u8 *)arg0->unkC;
     do {
-        *p = *(u8 *)s;
+        *p = *src;
         p += 1;
-        s += 1;
+        src += 1;
     } while ((s32)p < base + 0x1F);
     s = *arg2;
     if (s != 0) {
@@ -320,25 +320,25 @@ done2:
 }
 
 
-void func_800CB5C8(s32 arg0, s32 arg1) {
+void func_800CB5C8(s16 *arg0, u8 *arg1) {
     s32 count = 0;
     s16 t;
-    if (*(u8 *)arg1 == 0) {
-        (*(u16 *)arg0)++;
-        (*(u16 *)((s8 *)arg0 + 2))++;
-        count = *(s16 *)arg0 == 31;
-        t = ++(*(u16 *)((s8 *)arg0 + 4));
-        if (*(s16 *)((s8 *)arg0 + 2) == 31) count++;
+    if (*arg1 == 0) {
+        arg0[0]++;
+        arg0[1]++;
+        count = arg0[0] == 31;
+        t = ++arg0[2];
+        if (arg0[1] == 31) count++;
         if (t == 31) count++;
     } else {
-        (*(u16 *)arg0)--;
-        (*(u16 *)((s8 *)arg0 + 2))--;
-        t = --(*(u16 *)((s8 *)arg0 + 4));
-        if (*(s16 *)arg0 == 0) count = 1;
-        if (*(s16 *)((s8 *)arg0 + 2) == 0) count++;
+        arg0[0]--;
+        arg0[1]--;
+        t = --arg0[2];
+        if (arg0[0] == 0) count = 1;
+        if (arg0[1] == 0) count++;
         if (t == 0) count++;
     }
-    if (count != 0) *(u8 *)arg1 ^= 1;
+    if (count != 0) *arg1 ^= 1;
 }
 
 
@@ -360,7 +360,7 @@ void func_800CB6A0(void *a0, DVECTOR *a1, void *a2, s32 a3) {
     u16 vin[3];
     u16 vec[4][4];
     u16 tc[8];
-    u8 tail[10];
+    struct { u8 r, g, b, cd; u32 w; u8 clut; } tail;
     u16 *o0;
     u16 *tp;
     s32 idx;
@@ -410,11 +410,11 @@ void func_800CB6A0(void *a0, DVECTOR *a1, void *a2, s32 a3) {
     tc[7] = tp[3];
 
     w = *(u16 *)((u8 *)D_800CBFF8 + idx * 2);
-    tail[2] = 0x80;
-    tail[1] = 0x80;
-    tail[0] = 0x80;
-    *(u32 *)(tail + 4) = 0x40000000;
-    tail[8] = w;
+    tail.b = 0x80;
+    tail.g = 0x80;
+    tail.r = 0x80;
+    tail.w = 0x40000000;
+    tail.clut = w;
     func_80016ED4(o0);
 }
 
@@ -432,7 +432,7 @@ void func_800CB964(void *a0, DVECTOR *a1, void *a2) {
     s16 mat[4][4];
     u16 vin[4];
     u16 vec[4][4];
-    u8 tail[20];
+    struct { CVECTOR c[4]; u32 w; } tail;
     u16 *o0;
 
     func_80017DC4(a2, mat);
@@ -467,19 +467,19 @@ void func_800CB964(void *a0, DVECTOR *a1, void *a2) {
     gte_rtv0();
     gte_stsv(vec[3]);
 
-    tail[0xE] = 0x80;
-    tail[0xD] = 0x80;
-    tail[0xC] = 0x80;
-    tail[2] = 0;
-    tail[1] = 0;
-    tail[0] = 0;
-    tail[6] = 0;
-    tail[5] = 0;
-    tail[4] = 0;
-    tail[0xA] = 0;
-    tail[9] = 0;
-    tail[8] = 0;
-    *(u32 *)(tail + 0x10) = 0x40000000;
+    tail.c[3].b = 0x80;
+    tail.c[3].g = 0x80;
+    tail.c[3].r = 0x80;
+    tail.c[0].b = 0;
+    tail.c[0].g = 0;
+    tail.c[0].r = 0;
+    tail.c[1].b = 0;
+    tail.c[1].g = 0;
+    tail.c[1].r = 0;
+    tail.c[2].b = 0;
+    tail.c[2].g = 0;
+    tail.c[2].r = 0;
+    tail.w = 0x40000000;
     func_80017714(o0);
 }
 
@@ -538,10 +538,10 @@ void func_800CBCD4(Ent_80164930_80164930 *s0) {
     extern void func_80146DE8(void *, s32, s32, s32);
     extern s32 rand(void);
     extern SVECTOR D_800CC13C[];
-    extern u8 D_800CC140[];
+    extern u16 D_800CC140[];
     s32 v0, v1, flag;
     Unkstruct_800B5BD8 *s1;
-    s32 i;
+    s32 i; SVECTOR *row;
     s32 sp10[3];
     SVECTOR *a2;
     SVECTOR *a3;
@@ -572,9 +572,9 @@ void func_800CBCD4(Ent_80164930_80164930 *s0) {
             s0->unk60.u = v1;
         }
         i = 0xF;
-        v0 = (s32)((u8 *)D_800CC13C);
-        a3 = (SVECTOR *)((u8 *)v0 + 0x78);
-        a2 = (SVECTOR *)((u8 *)v0 + 0x70);
+        row = D_800CC13C;
+        a3 = row + 15;
+        a2 = row + 14;
         do {
             *a3 = *a2;
             a3 -= 1;
@@ -583,8 +583,8 @@ void func_800CBCD4(Ent_80164930_80164930 *s0) {
         } while (i > 0);
         D_800CC13C->vx = s0->unk4.i.hi.u;
         D_800CC13C->vy = s0->unk8.i.hi.u;
-        *(u16 *)D_800CC140 = s0->unkC.i.hi.u;
-        *(u16 *)(D_800CC140 + 2) = CAST_ALIAS(u16, (u8 *)s1, 0x14);
+        D_800CC140[0] = s0->unkC.i.hi.u;
+        D_800CC140[1] = CAST_ALIAS(u16, (u8 *)s1, 0x14);
     } else {
         v0 = s0->unk54;
         v0 = (v0 - 1) << 4;
@@ -596,11 +596,11 @@ void func_800CBCD4(Ent_80164930_80164930 *s0) {
         s0->unk8.i.hi.s = v1;
         v0 = s0->unk54;
         v0 = (v0 - 1) << 4;
-        v1 = *(u16 *)(D_800CC140 + v0);
+        v1 = *(u16 *)((u8 *)D_800CC140 + v0);
         s0->unkC.i.hi.s = v1;
         v0 = s0->unk54;
         v0 = (v0 - 1) << 4;
-        w = *(u16 *)(D_800CC140 + 2 + v0);
+        w = *(u16 *)((u8 *)D_800CC140 + 2 + v0);
         s1->head.unk10.w.unk14.u = w;
     }
 }

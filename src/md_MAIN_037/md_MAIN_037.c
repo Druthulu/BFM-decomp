@@ -304,9 +304,9 @@ extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
 
 extern u8 D_800CB648;
-extern s32 D_800CB65C[1];
-extern s32 D_800CB660[1];
-extern s32 D_800CB664[1];
+extern s32 D_800CB65C[][4];
+extern s32 D_800CB660[][4];
+extern s32 D_800CB664[][4];
 
 void func_800CB480(Unkstruct_8011D030 *arg0)
 {
@@ -321,9 +321,9 @@ void func_800CB480(Unkstruct_8011D030 *arg0)
         iVar1->head.unk24.b.unk27.u = 0x1A;
         iVar1->head.unk18.w.unk1A.u = 0x2000;
         iVar1->head.unk18.w.unk18.u = 0x2000;
-        arg0->unk10.val = *(s32 *)((s32)&D_800CB65C + (arg0->unk2C.val.s) * 0x10);
-        arg0->unk14.val = *(s32 *)((s32)&D_800CB660 + (arg0->unk2C.val.s) * 0x10);
-        arg0->unk18.val = *(s32 *)((s32)&D_800CB664 + (arg0->unk2C.val.s) * 0x10);
+        arg0->unk10.val = D_800CB65C[arg0->unk2C.val.s][0];
+        arg0->unk14.val = D_800CB660[arg0->unk2C.val.s][0];
+        arg0->unk18.val = D_800CB664[arg0->unk2C.val.s][0];
         arg0->unk1C.s = 0x10;
         (arg0->unk2.u)++;
     }

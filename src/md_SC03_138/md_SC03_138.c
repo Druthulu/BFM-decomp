@@ -116,7 +116,7 @@ void func_801E28C8(void *arg0) {
     s32 result;
     result = func_80014C54(0, 0, 0x80);
     if ((result << 16) != 0) {
-        func_800D1724(&(*(int *)D_801E334C));
+        func_800D1724((s32)D_801E334C);
         func_80171A1C(arg0);
     }
 }
@@ -240,7 +240,7 @@ void func_801E2D14(Unkstruct_80126B58 *a0) {
 void func_801E2D50(void) {
     extern s32 D_801E2460;
     extern s32 D_801EC2C4;
-    extern s32 D_801E256C;
+    extern Cmd_80178D40 *D_801E256C;
     extern s32 D_801E3904[];
     extern s32 D_801E3920[];
 
@@ -249,9 +249,9 @@ void func_801E2D50(void) {
     var = D_801E2460;
     D_801EC2C4 = var;
     if (var == 1) {
-        ((Cmd_80178D40 *)D_801E256C)->a.w = (s32)D_801E3904;
+        D_801E256C->a.w = (s32)D_801E3904;
     } else {
-        ((Cmd_80178D40 *)D_801E256C)->a.w = (s32)D_801E3920;
+        D_801E256C->a.w = (s32)D_801E3920;
     }
 }
 
@@ -259,7 +259,7 @@ void func_801E2D50(void) {
 void func_801E2D9C(void) {
     extern s32 D_801E2460;
     extern s32 D_801EC2C4;
-    extern s32 D_801E256C;
+    extern Cmd_80178D40 *D_801E256C;
     extern s32 D_801E3904[];
     extern s32 D_801E394C[];
 
@@ -268,9 +268,9 @@ void func_801E2D9C(void) {
     var = D_801E2460;
     D_801EC2C4 = var;
     if (var == 1) {
-        ((Cmd_80178D40 *)D_801E256C)->a.w = (s32)D_801E3904;
+        D_801E256C->a.w = (s32)D_801E3904;
     } else {
-        ((Cmd_80178D40 *)D_801E256C)->a.w = (s32)D_801E394C;
+        D_801E256C->a.w = (s32)D_801E394C;
     }
 }
 

@@ -98,9 +98,9 @@ void func_800CAF94(Unkstruct_8011D030 *arg0) {
         q = rot;
         func_800D20C0((Pos800D20C0 *)sv, (SVECTOR_800 *)q, 5);
         q = sv;
-        CAST_ALIAS(s16, (u8 *)arg0, 6)   = ((u16 *)q)[0];
-        CAST_ALIAS(s16, (u8 *)arg0, 0xA) = ((u16 *)q)[1];
-        arg0->unkC.i.hi.s = ((u16 *)q)[2];
+        CAST_ALIAS(s16, (u8 *)arg0, 6)   = ((SVECTOR *)q)->vx;
+        CAST_ALIAS(s16, (u8 *)arg0, 0xA) = ((SVECTOR *)q)->vy;
+        arg0->unkC.i.hi.s = ((SVECTOR *)q)->vz;
         q = rot;
         func_800D23D0(q);
         q = mtx;
@@ -166,9 +166,9 @@ void func_800CB0C8(Unkstruct_8011D030 *arg0) {
             q = rot;
             func_800D20C0((Pos800D20C0 *)sv, (SVECTOR_800 *)q, 5);
             q = sv;
-            CAST_ALIAS(s16, (u8 *)arg0, 6)   = ((u16 *)q)[0];
-            CAST_ALIAS(s16, (u8 *)arg0, 0xA) = ((u16 *)q)[1];
-            arg0->unkC.i.hi.s = ((u16 *)q)[2];
+            CAST_ALIAS(s16, (u8 *)arg0, 6)   = ((SVECTOR *)q)->vx;
+            CAST_ALIAS(s16, (u8 *)arg0, 0xA) = ((SVECTOR *)q)->vy;
+            arg0->unkC.i.hi.s = ((SVECTOR *)q)->vz;
             q = rot;
             func_800D23D0(q);
             q = mtx;

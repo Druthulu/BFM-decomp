@@ -20,7 +20,7 @@
  *      folds `(t >> 16) * 4` back into the single `sra $v0,$v0,14`.
  */
 
-extern s32 D_800C73D8[];
+extern Unkstruct_8003DC90 *D_800C73D8[];
 extern s32 func_80040DE8(s16, u16, u16, s16);
 extern s32 func_80041354(s16, u16 *, u16 *);
 
@@ -32,10 +32,10 @@ void func_8003DC90(s32 arg0, s32 arg1)
     s32 n;
     u16 i;
     u16 j;
-    s32 *q;
+    Unkstruct_8003DC90 **q;
     s32 k;
     s32 t;
-    s32 *base;
+    Unkstruct_8003DC90 **base;
 
     i = arg0 + 0;
     j = arg1 + 0;
@@ -43,11 +43,11 @@ void func_8003DC90(s32 arg0, s32 arg1)
     base = D_800C73D8;
     q = &base[t >> 16];
     k = (s16)arg1 * 0xB0;
-    p = (Unkstruct_8003DC90 *)(*q + k);
+    p = &(*q)[(s16)arg1];
     n = p->unkA0 - 1;
     p->unkA0 = n;
     if (n < 0) {
-        *(s32 *)(k + *q + 0x98) &= ~0x10;
+        ((Unkstruct_8003DC90 *)(k + (s32)*q))->unk98 &= ~0x10;
         goto tail;
     }
     if (p->unk4C > 0) {
@@ -80,10 +80,10 @@ void func_8003DC90(s32 arg0, s32 arg1)
     goto check;
 reset:
     func_80040DE8(arg0 | (arg1 << 8), 0x7F, 0x7F, 1);
-    *(s32 *)(k + *q + 0x98) &= ~0x10;
+    ((Unkstruct_8003DC90 *)(k + (s32)*q))->unk98 &= ~0x10;
 check:
     if (p->unkA0 == 0 || p->unk4A == 0) {
-        *(s32 *)(D_800C73D8[(s16)i] + (s16)j * 0xB0 + 0x98) &= ~0x10;
+        D_800C73D8[(s16)i][(s16)j].unk98 &= ~0x10;
     }
 tail:
     func_80041354(i | (j << 8), (u16 *)((u8 *)p + 0x5C), (u16 *)((u8 *)p + 0x5E));
@@ -91,7 +91,7 @@ tail:
 
 
 
-extern s32 D_800C73D8[];
+extern Unkstruct_8003DC90 *D_800C73D8[];
 extern s32 func_80040DE8(s16, u16, u16, s16);
 extern s32 func_80041354(s16, u16 *, u16 *);
 
@@ -106,11 +106,11 @@ void func_8003DF8C(s32 arg0, s32 arg1)
 
     i = arg0;
     j = arg1;
-    p = (Unkstruct_8003DC90 *)(D_800C73D8[(s16)arg0] + (s16)arg1 * 0xB0);
+    p = &D_800C73D8[(s16)arg0][(s16)arg1];
     n = p->unkA0 - 1;
     p->unkA0 = n;
     if (n < 0) {
-        *(s32 *)((s16)arg1 * 0xB0 + D_800C73D8[(s16)arg0] + 0x98) &= ~0x20;
+        D_800C73D8[(s16)arg0][(s16)arg1].unk98 &= ~0x20;
         goto tail;
     }
     if (p->unk4C > 0) {
@@ -126,7 +126,7 @@ void func_8003DF8C(s32 arg0, s32 arg1)
                 func_80040DE8(i | (j << 8), 1, 1, 1);
             }
         } else {
-            *(s32 *)((s16)arg1 * 0xB0 + D_800C73D8[(s16)arg0] + 0x98) &= ~0x20;
+            D_800C73D8[(s16)arg0][(s16)arg1].unk98 &= ~0x20;
         }
     } else {
         p->unk4A += p->unk4C;
@@ -139,11 +139,11 @@ void func_8003DF8C(s32 arg0, s32 arg1)
                 func_80040DE8(i | (j << 8), 1, 1, 1);
             }
         } else {
-            *(s32 *)((s16)arg1 * 0xB0 + D_800C73D8[(s16)arg0] + 0x98) &= ~0x20;
+            D_800C73D8[(s16)arg0][(s16)arg1].unk98 &= ~0x20;
         }
     }
     if (p->unkA0 == 0 || p->unk4A == 0) {
-        *(s32 *)(D_800C73D8[(s16)i] + (s16)j * 0xB0 + 0x98) &= ~0x20;
+        D_800C73D8[(s16)i][(s16)j].unk98 &= ~0x20;
     }
 tail:
     func_80041354(i | (j << 8), (u16 *)((u8 *)p + 0x5C), (u16 *)((u8 *)p + 0x5E));

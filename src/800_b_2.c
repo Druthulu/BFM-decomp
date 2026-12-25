@@ -203,7 +203,7 @@ void func_8002C8F4(void)
 {
     s32 sp10[2];
     s32 *p;
-    u8 *q;
+    Ent30D80 *q;
     s32 i;
     s32 j;
     s32 k;
@@ -259,18 +259,18 @@ void func_8002C8F4(void)
     }
 
     for (n = 0x24C; n >= 0; n -= 0x54) {
-        *(u16 *)((u8 *)D_800A46E8 + n) = 0;
+        ((Ent30D80 *)((s32)D_800A46E8 + n))->unk00.u = 0;
     }
 
     m = 0x10;
-    for (i = 0, q = D_800A4988 + 0x4F; i < 8; i++, m++, q += 0x54) {
+    for (i = 0, q = (Ent30D80 *)D_800A4988; i < 8; i++, m++, q += 1) {
         k = i * 0x48;
-        q[2] = i;
-        *(s16 *)(q - 0x45) = m;
-        q[-1] = 0;
-        *(s32 *)(q - 0x4B) = 0;
-        *(s32 *)(q - 0xF) = 0;
-        q[1] = 0;
+        q->unk50.b.b1 = i;
+        q->unkA.v0.unk0A.u = m;
+        q->unk4E = 0;
+        q->unk4.val = 0;
+        q->unk38.v0.unk40.v0.unk40 = 0;
+        q->unk50.b.b0 = 0;
         *(s32 *)((u8 *)D_800A4C68 + k) = m;
         D_800A4C6C[k] = 0;
         D_800A4C6D[k] = 0;
@@ -380,7 +380,7 @@ void func_8002CCD8(void)
         buf[1] = buf[0] * i >> 4;
         SpuSetReverbModeDepth(buf[1], buf[1]);
         p->mask = mode;
-        *(s16 *)((s16 *)p + 3) = *(s16 *)((s16 *)p + 2) = depth;
+        p->mvol.right = p->mvol.left = depth;
         func_8003C598(p);
         depth -= 0x3FF;
         i--;
@@ -1133,7 +1133,7 @@ extern u8  D_8006A984;
 extern u8  D_8006A988[];
 
 extern s32  func_8002F4E4(u8 *);
-extern void func_8002F248(s32, s32);
+extern void func_8002F248(Unkstruct_8006451C *, s32);
 extern void func_8002F714(s32, s32);
 extern s32  func_80032048(u32, u8 *, u32);
 extern s32  func_800322A8(u32, u8 *, u32);
@@ -1187,7 +1187,7 @@ s32 func_8002DC68(u32 param_1, u32 param_2) {
         ret = func_80034314(param_1, p, param_2 & 0xFFFF);
         break;
     case 2:
-        func_8002F248((s32)p, param_2 & 0xFFFF);
+        func_8002F248((Unkstruct_8006451C *)p, param_2 & 0xFFFF);
         break;
     case 11:
         if ((D_8006A980 & 4) != 0) {
@@ -2129,9 +2129,9 @@ void *func_8002F0F4(void) {
     return 0;
 }
 
-void func_8002F12C(s32 a0) {
+void func_8002F12C(s32 *a0) {
     extern s32 func_8002DC68(u32 param_1, u32 param_2);    /* §376: def returns s32 and takes (u32, u32) */
-    func_8002DC68(*(s32 *)(a0 + 4), 0);
+    func_8002DC68(a0[1], 0);
 }
 
 extern u8 D_800A4694[];
@@ -2176,7 +2176,7 @@ void func_8002F1CC(s32 arg0) {
 }
 
 
-void func_8002F248(s32 arg0, s32 arg1) {
+void func_8002F248(Unkstruct_8006451C *arg0, s32 arg1) {
     extern s32 D_800A4EEC;
     extern u8 D_8006A9F8[];
     extern u8 D_800A4694[];
@@ -2187,7 +2187,7 @@ void func_8002F248(s32 arg0, s32 arg1) {
     Ent30D80 *rec;
     Ent30D80 *slots;
 
-    switch (*(u8 *)(arg0 + 3)) {
+    switch (arg0->arg) {
     case 0:
         D_800A4EEC = D_800A4EEC * 0x41C64E6D + 0x3039;
         switch (((u32)D_800A4EEC >> 16) & 0x7) {
@@ -3202,7 +3202,7 @@ s32 func_80030634(void) {
         t = D_800A46CE[0] * 3;
         k = t << 3;
         r = func_80042154((u8 *)(D_800A46C0 + D_800A46C4), 0x8000,
-                           *(s16 *)((u8 *)D_800A4642 + k));
+                           D_800A4642[D_800A46CE[0] * 12]);
         switch (r) {
         case -2:
             D_800A46C4 = D_800A46C4 + 0x8000;
@@ -3369,7 +3369,7 @@ s32 func_80030A14(void) {
 
     if (D_800760F4 < 11) {
         if (e->unk06 != 0) {
-            *(s16 *)((u8 *)D_800A4646 + t) = e->unk07;
+            D_800A4646[D_800A46CE[0] * 12] = e->unk07;
             D_800A4644[D_800A46CE[0] * 12] = e->unk06;
             D_800A4648[D_800A46CE[0] * 12] = e->unk08;
             D_800C532A[e->unk08 * 2] = D_800A46CE[0];
@@ -3447,16 +3447,16 @@ s32 func_80030CA4(u16 arg0)
     first = 0;
 
     for (; i < 8; i++, p += 0x54, base += 1) {
-        if (p[0x46] == 0) {
+        if (base->unk4E == 0) {
             return i + 1;
         }
         if (first == 0) {
-            best = *(u16 *)p;
+            best = base->unk08;
             first = (u8)one;
             besti = i;
             bestp = (u8 *)base;
-        } else if (*(u16 *)p < best) {
-            best = *(u16 *)p;
+        } else if (base->unk08 < best) {
+            best = base->unk08;
             besti = i;
             bestp = (u8 *)base;
         }
@@ -3757,7 +3757,7 @@ void func_80030F80(void)
                     }
                     if (flag || n != p->unk52.b.b0) {
                         m = D_8006AA30[p->unk34.b.b0];
-                        m = (m * *(s16 *)w) >> 7;
+                        m = (m * LOH(*w)) >> 7;
                         m = (m * p->unk48.s) >> 7;
                         if (flag) {
                             m = (m * ((s16)p->unk4A.u >> 7)) >> 8;
@@ -4140,7 +4140,7 @@ void func_80031B7C(void) {
 loop:
     if (p[4] && !p[2] && p[3]) {
         p[2] = one;
-        *(u16 *)p = full;
+        ((Ent30D80 *)(p - 0x4A))->unk4A.u = full;
     }
     p += 0x54;
     i++;
@@ -4640,7 +4640,7 @@ extern s8 D_800A4F17;
  * array walked by the search loop must come off the SAME symbol_ref or cse
  * emits a second lui/addiu pair (181 insns).  The target's relocation is on
  * D_800A4F17, so that is the base here. */
-#define LOCKBYTE (*(u8 *)&D_800A4F17)
+#define LOCKBYTE LOBU(D_800A4F17)
 #define SLOTBASE ((u8 *)&D_800A4F17 - 0x82F)
 
 extern s32 func_8003310C(s32);
@@ -5627,8 +5627,8 @@ void func_80033398(u32 arg0)
 
     for (; s4v < 8; s3v += 0x54, s5v += 1) {
         if ((s5v->unk00.u & 0x3F) == 1 &&
-            *(u16 *)(s3v - 2) == (u16)s7v &&
-            (s6v == 0 || *(u16 *)s3v == s6v)) {
+            s5v->unk4.h.lo == (u16)s7v &&
+            (s6v == 0 || s5v->unk4.h.hi == s6v)) {
             s2v = (Ent30D80 *)((u8 *)D_800A46E8 + (u32)(u16)s4v * 0x54);
             t0 = s2v->unk00.u & 0x3F;
             switch (t0) {
@@ -5678,8 +5678,8 @@ void func_8003350C(s32 arg0, s32 arg1) {
     e = (Ent30D80 *)(base + off);
     p = (Ent30D80 *)(base + 0x2A0);
     for (i = 0; i < 8; i++) {
-        if (((u8 *)e + i)[0xE] != 0) {
-            ((u8 *)e + i)[0xE] = 0;
+        if (e->unkC.v1.flg[i] != 0) {
+            e->unkC.v1.flg[i] = 0;
             p[i].unk38.v0.unk40.v0.unk40 = 0;
             if (p[i].unk4E != 0) {
                 func_80030D80(&p[i], arg1);
@@ -6084,7 +6084,7 @@ void func_8003388C(Ent30D80 *arg, s32 arg1)
                 e->unk4D = c2;
                 rec.unk09 = c3;
                 e->unk4C = c3;
-                h2 = *(u16 *)p;
+                h2 = *p;
                 p++;
                 rec.unk04 = h2;
                 e->unk4A.u = h2;
@@ -6372,8 +6372,8 @@ advance:
 extern u16 D_800A46E8[];
 
 void func_800342E8(u8 *a0, s32 a1) {
-    u32 t = a1 * 84 + (u32)D_800A46E8;
-    *(u8 *)(t + (u32)a0 + 0x3A) = 0;
+    u8 *t = (u8 *)(a1 * 84 + (u32)D_800A46E8);
+    (t + (u32)a0)[0x3A] = 0;
 }
 
 

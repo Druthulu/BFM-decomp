@@ -285,7 +285,7 @@ void func_800CB470(Ent_80164930_80164930 *arg0) {
             s1->unk18.w.unk1E.u = 0x1000;
         }
     }
-    if (*(s32 *)base == 0 && *(s32 *)&D_800CBBDC == 0) {
+    if (LOW(base->c0) == 0 && LOW(D_800CBBDC) == 0) {
         guess_NextStep(arg0);
     }
 }
@@ -348,7 +348,7 @@ void func_800CB688(Ent_80164930_80164930 *a0) {
 
 extern void guess_NextStep(void *a0);
 extern void func_800CB8C4(Unkstruct_801202A0 *a0, void *a1);
-extern void func_800CB900(void *arg0, SVECTOR *trns, void *vsrc, void *dsrc, void *oncep, void *twicep, s16 *angp);
+extern void func_800CB900(void *arg0, SVECTOR *trns, u16 *vsrc, u16 *dsrc, u32 *oncep, u32 *twicep, s16 *angp);
 
 void func_800CB6E8(Unkstruct_801202A0 *arg0) {
     s16 w;
@@ -363,7 +363,7 @@ void func_800CB6E8(Unkstruct_801202A0 *arg0) {
     w = arg0->unk18.i.lo + 0xB;
     arg0->unk18.i.lo = w;
     func_800CB8C4(arg0, pad);
-    func_800CB900(arg0, pad, (u8 *)arg0 + 0x10, (u8 *)arg0 + 0x14,
+    func_800CB900(arg0, pad, (u16 *)((u8 *)arg0 + 0x10), (u16 *)((u8 *)arg0 + 0x14),
                   (u8 *)arg0 + 0x58, (u8 *)arg0 + 0x5C, (u8 *)arg0 + 0x18);
 }
 
@@ -372,7 +372,7 @@ void func_800CB77C(Ent_80164930_80164930 *arg0) {
     extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
     extern void guess_NextStep(void *a0);
     extern void func_800CB8C4(Unkstruct_801202A0 *a0, void *a1);
-    extern void func_800CB900(void *arg0, SVECTOR *trns, void *vsrc, void *dsrc, void *oncep, void *twicep, s16 *angp);
+    extern void func_800CB900(void *arg0, SVECTOR *trns, u16 *vsrc, u16 *dsrc, u32 *oncep, u32 *twicep, s16 *angp);
     s16 w;
     s32 pad[2];
 
@@ -390,7 +390,7 @@ void func_800CB77C(Ent_80164930_80164930 *arg0) {
     w = CAST_WIDTH(u16, (u8 *)arg0, 0x18) + 0x2D;
     CAST_WIDTH(u16, (u8 *)arg0, 0x18) = w;
     func_800CB8C4(arg0, pad);
-    func_800CB900(arg0, pad, (u8 *)arg0 + 0x10, (u8 *)arg0 + 0x14,
+    func_800CB900(arg0, pad, (u16 *)((u8 *)arg0 + 0x10), (u16 *)((u8 *)arg0 + 0x14),
                   (u8 *)arg0 + 0x58, (u8 *)arg0 + 0x5C, (u8 *)arg0 + 0x18);
 }
 
@@ -413,7 +413,7 @@ void func_800CB8C4(Unkstruct_801202A0 *a0, void *a1) {
 }
 
 
-void func_800CB900(void *arg0, SVECTOR *trns, void *vsrc, void *dsrc, void *oncep, void *twicep, s16 *angp) {
+void func_800CB900(void *arg0, SVECTOR *trns, u16 *vsrc, u16 *dsrc, u32 *oncep, u32 *twicep, s16 *angp) {
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     struct {
         s16 o1[4];
@@ -442,18 +442,18 @@ void func_800CB900(void *arg0, SVECTOR *trns, void *vsrc, void *dsrc, void *once
 
 
     L.w40 = 0x50000000;
-    L.w34 = *(u32 *)oncep;
-    L.w38 = *(u32 *)twicep;
+    L.w34 = *oncep;
+    L.w38 = *twicep;
 
-    w3c = *(u32 *)twicep;
-    L.v48[0] = *(u16 *)vsrc;
-    L.v48[1] = *((u16 *)vsrc + 1);
+    w3c = *twicep;
+    L.v48[0] = *vsrc;
+    L.v48[1] = vsrc[1];
     L.v48[2] = 0;
-    L.v50[0] = *(u16 *)vsrc - *(u16 *)dsrc;
-    L.v50[1] = *((u16 *)dsrc + 1);
+    L.v50[0] = *vsrc - *dsrc;
+    L.v50[1] = dsrc[1];
     L.v50[2] = 0;
-    L.v58[0] = *(u16 *)vsrc + *(u16 *)dsrc;
-    L.v58[1] = *((u16 *)dsrc + 1);
+    L.v58[0] = *vsrc + *dsrc;
+    L.v58[1] = dsrc[1];
     L.w3C = w3c;
     w3c = (u32)L.o1;
     L.v58[2] = 0;

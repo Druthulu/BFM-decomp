@@ -111,7 +111,7 @@ void func_801E28DC(void *arg0) {
     s32 result;
     result = func_80014C54(0, 0, 0x80);
     if ((result << 16) != 0) {
-        func_800D1724(&(*(int *)D_801E3230));
+        func_800D1724((s32)D_801E3230);
         func_80171A1C(arg0);
     }
 }

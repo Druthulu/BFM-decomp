@@ -730,18 +730,18 @@ void func_800CDBF4(Ent_80164930_80164930 *s0) {
     u16 sp10[3];
     u16 sp18[16];
     s32 *outer;
-    s32 *inner;
+    Unkstruct_8001C9D0 *m;
     s32 t;
 
     outer = (s32 *)s0->unk4C.p;
     s0->unk62.u = (s0->unk62.u + s0->unk66.u) & 0xFFF;
     RotMatrixZYX((u8 *)s0 + 0x60, sp18);
     ApplyMatrixSV(sp18, D_800CE0B8, sp10);
-    inner = *(s32 **)((s32)outer + 0x20);
-    sp10[0] = sp10[0] + inner[18];
+    m = ((Unkstruct_80126B58 *)outer)->unk20.m;
+    sp10[0] = sp10[0] + m->unk34.f.unk48;
     t = sp10[1] - 0x20;
-    sp10[1] = t + inner[19];
-    sp10[2] = sp10[2] + inner[20];
+    sp10[1] = t + m->unk34.f.unk4C;
+    sp10[2] = sp10[2] + m->unk34.f.unk50;
     func_80015954(sp10, (u8 *)s0 + 4);
 }
 

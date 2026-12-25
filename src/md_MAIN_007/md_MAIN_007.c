@@ -296,7 +296,7 @@ void func_800CF408(s32 x, s32 y) {
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
-        *(u32 *)p = t;
+        LOWU(*p) = t;
     }
     {
         s32 oi = (u16)guess_g_DoubleBufferIndex * 0x1000;
@@ -320,7 +320,7 @@ void func_800CF408(s32 x, s32 y) {
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
-        *(u32 *)p = t;
+        LOWU(*p) = t;
     }
     {
         s32 oi = (u16)guess_g_DoubleBufferIndex * 0x1000;
@@ -344,7 +344,7 @@ void func_800CF408(s32 x, s32 y) {
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
-        *(u32 *)p = t;
+        LOWU(*p) = t;
     }
     {
         s32 oi = (u16)guess_g_DoubleBufferIndex * 0x1000;
@@ -368,7 +368,7 @@ void func_800CF408(s32 x, s32 y) {
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
-        *(u32 *)p = t;
+        LOWU(*p) = t;
     }
     {
         s32 oi = (u16)guess_g_DoubleBufferIndex * 0x1000;
@@ -425,13 +425,13 @@ extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 
 void func_800CF6D0(s32 arg0, u32 arg1) {
     Sprt24 *p;
-    u8 *ob;
+    u32 (*ob)[0x1000];
     u32 m24;
 
     p = (Sprt24 *)D_800A5E60;
     arg0 -= 0xA0;
     arg1 -= 0x78;
-    ob = D_800AA60C;
+    ob = (u32 (*)[0x1000])D_800AA60C;
 
     p->unk0.b.len = 5;
     CAST_ALIAS(u32, (u8 *)p, 0x4) = 0xE1000089;
@@ -446,13 +446,13 @@ void func_800CF6D0(s32 arg0, u32 arg1) {
     CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     m24 = 0xFFFFFF;
     {
-        u32 v = (*(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)) & m24) & m24;
+        u32 v = (ob[(u16)guess_g_DoubleBufferIndex][0] & m24) & m24;
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
-        *(u32 *)p = t;
+        LOWU(*p) = t;
     }
-    ((P_TAG_md_MAIN_007_800CF6D0 *)(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)))->b.addr = (u32)p;
+    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[(u16)guess_g_DoubleBufferIndex])->b.addr = (u32)p;
     p += 1;
 
     p->unk0.b.len = 5;
@@ -467,13 +467,13 @@ void func_800CF6D0(s32 arg0, u32 arg1) {
     p->w = 0x100;
     p->h = 0x100;
     {
-        u32 v = (*(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)) & m24) & m24;
+        u32 v = (ob[(u16)guess_g_DoubleBufferIndex][0] & m24) & m24;
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
-        *(u32 *)p = t;
+        LOWU(*p) = t;
     }
-    ((P_TAG_md_MAIN_007_800CF6D0 *)(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)))->b.addr = (u32)p;
+    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[(u16)guess_g_DoubleBufferIndex])->b.addr = (u32)p;
     p += 1;
 
     p->unk0.b.len = 5;
@@ -488,13 +488,13 @@ void func_800CF6D0(s32 arg0, u32 arg1) {
     CAST_ALIAS(s16, (u8 *)p, 0x14) = 0x100;
     CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     {
-        u32 v = (*(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)) & m24) & m24;
+        u32 v = (ob[(u16)guess_g_DoubleBufferIndex][0] & m24) & m24;
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
-        *(u32 *)p = t;
+        LOWU(*p) = t;
     }
-    ((P_TAG_md_MAIN_007_800CF6D0 *)(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)))->b.addr = (u32)p;
+    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[(u16)guess_g_DoubleBufferIndex])->b.addr = (u32)p;
     p += 1;
 
     p->unk0.b.len = 5;
@@ -509,13 +509,13 @@ void func_800CF6D0(s32 arg0, u32 arg1) {
     CAST_ALIAS(s16, (u8 *)p, 0x14) = 0x40;
     CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     {
-        u32 v = (*(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)) & m24) & m24;
+        u32 v = (ob[(u16)guess_g_DoubleBufferIndex][0] & m24) & m24;
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
-        *(u32 *)p = t;
+        LOWU(*p) = t;
     }
-    ((P_TAG_md_MAIN_007_800CF6D0 *)(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)))->b.addr = (u32)p;
+    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[(u16)guess_g_DoubleBufferIndex])->b.addr = (u32)p;
     p += 1;
 
     p->unk0.b.len = 5;
@@ -530,13 +530,13 @@ void func_800CF6D0(s32 arg0, u32 arg1) {
     CAST_ALIAS(s16, (u8 *)p, 0x14) = 0xA0;
     CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     {
-        u32 v = (*(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)) & m24) & m24;
+        u32 v = (ob[(u16)guess_g_DoubleBufferIndex][0] & m24) & m24;
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
-        *(u32 *)p = t;
+        LOWU(*p) = t;
     }
-    ((P_TAG_md_MAIN_007_800CF6D0 *)(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)))->b.addr = (u32)p;
+    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[(u16)guess_g_DoubleBufferIndex])->b.addr = (u32)p;
     p += 1;
 
     p->unk0.b.len = 5;
@@ -551,13 +551,13 @@ void func_800CF6D0(s32 arg0, u32 arg1) {
     CAST_ALIAS(s16, (u8 *)p, 0x14) = 0xA0;
     CAST_ALIAS(s16, (u8 *)p, 0x16) = 0x100;
     {
-        u32 v = (*(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)) & m24) & m24;
+        u32 v = (ob[(u16)guess_g_DoubleBufferIndex][0] & m24) & m24;
         u32 t = p->unk0.tag;
         t &= 0xFF000000;
         t |= v;
-        *(u32 *)p = t;
+        LOWU(*p) = t;
     }
-    ((P_TAG_md_MAIN_007_800CF6D0 *)(u32 *)((s32)ob + (((u16)guess_g_DoubleBufferIndex) << 14)))->b.addr = (u32)p;
+    ((P_TAG_md_MAIN_007_800CF6D0 *)ob[(u16)guess_g_DoubleBufferIndex])->b.addr = (u32)p;
     p += 1;
 
     D_800A5E60 = (s32)p;

@@ -105,11 +105,11 @@ void func_800CB068(Unkstruct_80126B58 *a0) {
 }
 
 
-extern s32 D_8011F9D0[];
+extern Ent_80164930_80164930 D_8011F9D0[];
 
 void func_800CB0E4(Unkstruct_80126B58 *a0) {
     u16 *p = (u16 *)D_8011F9D0;
-    u16 *end = (u16 *)(D_8011F9D0 + 0x208);
+    u16 *end = (u16 *)&D_8011F9D0[20];
 
     if (p < end) {
         do {
@@ -243,38 +243,38 @@ void func_800CB300(s32 arg0) {
     extern void guess_PlaySoundUnlessSkipped(s32 arg0);
     extern void guess_NextStep(void *a0);
 
-    s32 mat[8];
+    Blk16_956C mat[2];
     W8_md_MAIN_025_800CB300 work[3];
     Ent_80164930_80164930 *s1;
     s32 s2;
-    s32 s0;
+    Unkstruct_8001C9D0 *s0; Unkstruct_801202A0 *hit;
     s32 hv;
     s32 bit;
     s32 flags;
     s32 st;
 
     s1 = arg0;
-    s0 = s1->unk20.val;
+    s0 = s1->unk20.p;
     work[0] = D_800CAE0C;
     s2 = (s32)&work;
     if (guess_TickWaitTimer_2(s1) != 0) {
         goto L6A8;
     }
     func_80013F3C(&mat);
-    func_800126C4((s32)&mat, ((Unkstruct_8001C9D0 *)s0)->head.unk10.w.unk10.s);
-    func_800123F0((s32)&mat, ((Unkstruct_8001C9D0 *)s0)->head.unk10.w.unk14.s);
-    func_80012558((s32)&mat, ((Unkstruct_8001C9D0 *)s0)->head.unk10.w.unk12.s);
-    *(Blk16_956C *)(s0 + 0x34) = *(Blk16_956C *)&mat[0];
-    *(Blk16_956C *)(s0 + 0x44) = *(Blk16_956C *)&mat[4];
-    ((Unkstruct_8001C9D0 *)s0)->head.unk2C.u = ((Unkstruct_8001C9D0 *)s0)->head.unk2C.u | 1;
+    func_800126C4((s32)&mat, s0->head.unk10.w.unk10.s);
+    func_800123F0((s32)&mat, s0->head.unk10.w.unk14.s);
+    func_80012558((s32)&mat, s0->head.unk10.w.unk12.s);
+    s0->unk34.q[0] = mat[0];
+    s0->unk34.q[1] = mat[1];
+    s0->head.unk2C.u = s0->head.unk2C.u | 1;
     func_80163194(s1, -(((s1->f50.val - 0x28) << 14) / 40), 0, 0, (s32)&mat);
     guess_AddVelocityToPos_2((s32 *)s1);
     func_80163950(s1);
-    hv = ((Unkstruct_8001C9D0 *)s0)->head.unk18.w.unk1A.u + 0x200;
-    ((Unkstruct_8001C9D0 *)s0)->head.unk18.w.unk18.u = ((Unkstruct_8001C9D0 *)s0)->head.unk18.w.unk1A.u = hv;
+    hv = s0->head.unk18.w.unk1A.u + 0x200;
+    s0->head.unk18.w.unk18.u = s0->head.unk18.w.unk1A.u = hv;
     if ((s16)hv > 0x2000) {
-        ((Unkstruct_8001C9D0 *)s0)->head.unk18.w.unk1A.u = 0x2000;
-        ((Unkstruct_8001C9D0 *)s0)->head.unk18.w.unk18.u = 0x2000;
+        s0->head.unk18.w.unk1A.u = 0x2000;
+        s0->head.unk18.w.unk18.u = 0x2000;
     }
     bit = guess_g_FrameCounter & 1;
     D_800CBEA0 = bit - 0x10;
@@ -285,13 +285,13 @@ void func_800CB300(s32 arg0) {
     case 1:
         guess_StartPadVibration(D_800CBEB0);
         func_80013E94(D_80114EB0, &work[2]);
-        *(s32 *)&work[2] |= 0x80000000;
+        LOW(work[2]) |= 0x80000000;
         guess_SpawnSmallObject(0x1F, (void *)s1, D_80126B18, D_80126B1A, D_80126B1C,
-                      *(s32 *)&work[2], 0);
-        s0 = (s32)func_801632E0(s1);
-        if (s0 != 0) {
+                      LOW(work[2]), 0);
+        hit = func_801632E0(s1);
+        if (hit != 0) {
             if (func_800CB7B0(s1) == 0) {
-                if (((Unkstruct_801202A0 *)s0)->unk0 == 0x151) {
+                if (hit->unk0 == 0x151) {
                     func_800CB760((void *)s1, 0x7B3);
                 } else {
                     func_800CB760((void *)s1, 0x648);
@@ -301,9 +301,9 @@ void func_800CB300(s32 arg0) {
         break;
     case 4:
         func_80013E94(D_80114EC8, &work[2]);
-        *(s32 *)&work[2] |= 0x80000000;
+        LOW(work[2]) |= 0x80000000;
         guess_SpawnSmallObject(7, (void *)s1, D_80126B18, D_80126B1A, D_80126B1C,
-                      *(s32 *)&work[2], 0);
+                      LOW(work[2]), 0);
         goto L6A8;
     case 2:
         break;
@@ -377,18 +377,18 @@ void func_800CB760(Unkstruct_801202A0 *a0, s16 a1) {
 
 
 s32 func_800CB7B0(Ent_80164930_80164930 *arg0) {
-    s32 x;
+    SVECTOR x;
     s32 t;
     s32 u;
 
     guess_CopyVec3HighHalves((u8 *)arg0 + 4, &x);
     if ((guess_WorldToScreenFlag(&x, &x) & 0xFFFFEFFF) == 0) {
-        t = *(s16 *) &x;
+        t = x.vx;
         if (t < 0) {
             t = -t;
         }
         if (t < 201) {
-            u = *((s16 *) &x + 1);
+            u = x.vy;
             if (u >= 0) {
                 if (u >= 161) {
                     goto epilogue;
@@ -575,12 +575,12 @@ void func_800CBBA0(Unkstruct_80126B58 *param_1) {
 
 
 void func_800CBBF8(void) {
-    extern s32 D_8011F9D0[];
+    extern Ent_80164930_80164930 D_8011F9D0[];
     extern void guess_ZeroMemory(s8 *a0, s32 a1);
     extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *a0);
     Ent_80164930_80164930 *p;
 
-    for (p = (Ent_80164930_80164930 *)((u8 *)&(*(s32 *)D_8011F9D0)); (s32)p < (u8 *)&(*(s32 *)D_8011F9D0) + 0x820; p += 1) {
+    for (p = D_8011F9D0; p < D_8011F9D0 + 20; p += 1) {
         if (p->f0 == 0x27) {
             if (p->unk10.w.unk10 != 0) {
                 guess_ZeroMemory((s8 *)p->unk10.w.unk10, 0x38);

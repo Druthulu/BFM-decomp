@@ -263,7 +263,7 @@ L2AC:
 L300:
     func_800596F4(0);
     VSync(p->unkA3E8);
-    func_80059CF4(*(s32 *)((char *)D_800A651C + ((p->unkA3D2 * 5) << 2)) + 4);
+    func_80059CF4(D_800A651C[p->unkA3D2 * 5] + 4);
     func_8001AF34();
     goto L25C;
 L35C:
@@ -758,8 +758,8 @@ void func_800CFAD0(void)
 
     ot = (PrimTag *)((u32 *)&D_800AA60C[guess_g_DoubleBufferIndex << 14]);
 
-    ((P_TAG_800CFAD0 *)&D_80114E7C)->b.addr = *(u32 *)ot;
-    *(u32 *)ot = (*(u32 *)ot & 0xFF000000u) | ((u32)&D_80114E7C & 0x00FFFFFFu);
+    ((P_TAG_800CFAD0 *)&D_80114E7C)->b.addr = LOWU(*ot);
+    ot->w = (ot->w & 0xFF000000u) | ((u32)&D_80114E7C & 0x00FFFFFFu);
 }
 
 

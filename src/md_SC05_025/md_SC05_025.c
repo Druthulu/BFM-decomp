@@ -105,7 +105,7 @@ void func_801EDC80(void *arg0) {
     s32 result;
     result = func_80014C54(0, 0, 0x80);
     if ((result << 16) != 0) {
-        func_800D1724(&(*(int *)D_801EE9B4));
+        func_800D1724((s32)D_801EE9B4);
         func_80171A1C(arg0);
     }
 }
@@ -585,8 +585,8 @@ void func_801EE85C(Unkstruct_801202A0 *arg0) {
     do { p1 = D_801F5200[0]; } while (0);
     arg0->unkFC.u = 0;
     p2 = D_801F5204[0];
-    *(u16 *)(p1 + 0xFC) = 2;
-    *(u16 *)(p2 + 0xFC) = 0;
+    ((Unkstruct_801202A0 *)p1)->unkFC.u = 2;
+    ((Unkstruct_801202A0 *)p2)->unkFC.u = 0;
 }
 
 
