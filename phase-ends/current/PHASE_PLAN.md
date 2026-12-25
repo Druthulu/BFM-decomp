@@ -238,3 +238,4 @@ Approved: 2026-12-02   Planner: claude-opus-5-5/medium   Plan-hash: 37c4e053df91
 - 2026-12-25 router: T22 next -> done
 - 2026-12-25 router: T31 next -> done
 - 2026-12-25 router: T32 review (developer 2026-12-25): headers are a fleet header, one per source dir, and an overlay-common header only for functions passing docs/evidence/3.45/t32/overlay_common.py (920 at T32). T33 builds all three kinds; T34 rolls them out.
+- 2026-12-25 router: T32 review (developer 2026-12-25): T33-T34 delete unused externs, never move them (C0749); a header declares only what some file of its binary uses, and each header line is compared with the symbol's definition.
