@@ -11,8 +11,8 @@
       "user": null
     },
     ".claude/agents/pa-claude.md": {
-      "base": "3.38.34",
-      "sha": "745e1404cc2ae20d5110017a4cd03911807dff9257b210b3976b1108453242dd",
+      "base": "3.38.35",
+      "sha": "fd3e7e65ed05aeed06a06ba8c162c75477e60e2dc2df519698efa51108b5216d",
       "user": null
     },
     ".claude/agents/pa-coder.md": {
@@ -357,9 +357,9 @@
     }
   },
   "format": 1,
-  "git": "29a91c87",
-  "installed": "2026-12-24T23:35:43Z",
+  "git": "a69db63c",
+  "installed": "2026-12-25T08:36:25Z",
   "package": null,
-  "phase": "3.38.0",
-  "upstream_version": "3.38.0"
+  "phase": "3.38.1",
+  "upstream_version": "3.38.1"
 }
