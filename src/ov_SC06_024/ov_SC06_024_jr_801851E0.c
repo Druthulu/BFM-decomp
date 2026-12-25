@@ -3502,7 +3502,7 @@ extern void func_801875A4(s32 s0);
  *   fleet-canon extern in THIS TU (line 335: `extern void guess_WorldToScreenFlag(s32 a0);`, file scope,
  *   already in effect before this function) conflicts on both arity and return axis. Per §161c,
  *   do NOT add a second extern; cast the existing symbol at the call site instead.
- * - Ghidra seed at .run/ghidra_c/func_80186344.c confirms the callee set and control flow
+ * - Ghidra seed at scratch:ghidra_c/func_80186344.c confirms the callee set and control flow
  *   (verified address-matched: FUN_80185dd8, calls FUN_8012be54/bee8/b8a4/b608/b178/8765c/877e4/
  *   efb8/c098) -- used only to cross-check, not copied verbatim (Ghidra's decompile is
  *   -O0-shaped and not reg-alloc-accurate).

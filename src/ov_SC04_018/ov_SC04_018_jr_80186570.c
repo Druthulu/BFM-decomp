@@ -3051,8 +3051,8 @@ extern void func_801864AC(void);
 
 /* func_80186570 — TIER 2 codegen shaping.  MATCH (557/557), verified:
  *   .venv/bin/python tools/match_one.py func_80186570 \
- *     --c .run/s46/casc/func_80186570.t2.c \
- *     --asm-subdir .run/s46/snap_casc2/asm/ov_SC04_018/nonmatchings/ov_SC04_018_jr_8017AE2C
+ *     --c scratch:s46/casc/func_80186570.t2.c \
+ *     --asm-subdir scratch:s46/snap_casc2/asm/ov_SC04_018/nonmatchings/ov_SC04_018_jr_8017AE2C
  * Path taken: t1 438 mismatched -> 246 -> 8 -> 4 -> 2 -> 0.
  *
  * Structural twin (BYTE-MATCHED, same author): func_8017DC48 in

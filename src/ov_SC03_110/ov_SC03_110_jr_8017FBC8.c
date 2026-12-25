@@ -2682,7 +2682,7 @@ extern void func_8017F674(s32 param_1);
 
 /* func_8017FBC8 — ov_SC03_108 `_jr_8017BEBC`, 231 ins, frame 0x18.  MATCH (match_one, masked).
  *
- *   python3 tools/match_one.py func_8017FBC8 --c .run/wave3/func_8017FBC8/func_8017FBC8.c \
+ *   python3 tools/match_one.py func_8017FBC8 --c scratch:wave3/func_8017FBC8/func_8017FBC8.c \
  *       --asm-subdir asm/ov_SC03_108/nonmatchings/ov_SC03_108_jr_8017BEBC
  *
  * Enemy state machine.  5-entry jtbl_801A04F8 (asm/ov_SC03_108/data/tail18.data.s:16)

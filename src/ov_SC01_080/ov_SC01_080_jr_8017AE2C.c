@@ -3339,7 +3339,7 @@ extern void func_8017C530(s32 a0, s32 a1);
  * — a source-level copy/paste quirk of this variant, reproduced verbatim.
  *
  * MATCH (947 ins, pin-free) — s43 Fable crack. Two load-bearing source shapes
- * (byte-proven; see .run/s43/fable/8017C6F4/NOTES.md):
+ * (byte-proven; see scratch:s43/fable/8017C6F4/NOTES.md):
  *   1. X-pass and Y-pass bbox min/max intermediates are DISTINCT variables
  *      (xmn1..xmx2 vs ymn1..ymx2) — the target allocates them differently.
  *   2. The cell-level clamps REUSE the prim-loop vars (mn/mx for X, mny/my
@@ -7538,7 +7538,7 @@ void func_80182B90(void *a0, s32 a1, s16 a2) {
 //   (line 6915). Copying that declaration EXACTLY (SYS law "copy the TU's declaration") means
 //   the S8Blob typedef cannot be repeated here (C89: duplicate typedef = hard error), so
 //   match_one alone reports cc1-fail. A byte-identical standalone twin (4-arg, s16* params,
-//   local typedefs) is match_one MATCH 144/144: .run/O41/opus/scratch_func_80182CB8/v3.c
+//   local typedefs) is match_one MATCH 144/144: scratch:O41/opus/scratch_func_80182CB8/v3.c
 //
 // func_80182CB8 — the segmented "bolt" drawer.
 //   Builds a local matrix at sp+0x10 (func_80017D98 + t[] = a1's xyz), walks 16 segments from

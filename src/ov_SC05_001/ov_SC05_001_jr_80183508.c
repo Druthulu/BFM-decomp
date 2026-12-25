@@ -2775,7 +2775,7 @@ extern void func_80182FB4(s32 param_1);
 
 /* func_80183508 — ov_SC03_108 `_jr_8017BEBC`, 231 ins, frame 0x18.  MATCH (match_one, masked).
  *
- *   python3 tools/match_one.py func_80183508 --c .run/wave3/func_80183508/func_80183508.c \
+ *   python3 tools/match_one.py func_80183508 --c scratch:wave3/func_80183508/func_80183508.c \
  *       --asm-subdir asm/ov_SC03_108/nonmatchings/ov_SC03_108_jr_8017BEBC
  *
  * Enemy state machine.  5-entry jtbl_801A04F8 (asm/ov_SC03_108/data/tail18.data.s:16)
@@ -3144,7 +3144,7 @@ void func_80183BB0(s32 param_1)
 /* func_80183C9C — ov_SC05_001 `_jr_80183508`, 196 ins, frame 0x18.  MATCH (match_one, masked).
  *
  *   .venv/bin/python tools/match_one.py func_80183C9C \
- *       --c .run/pool_1/opus/func_80183C9C.c \
+ *       --c scratch:pool_1/opus/func_80183C9C.c \
  *       --asm-subdir asm/ov_SC05_001/nonmatchings/ov_SC05_001_jr_80183508
  *
  * Enemy state machine — the SAME shape as func_80183508 in this very TU (:2839):

@@ -5112,7 +5112,7 @@ s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
 /* Tier-1 structural transcription of func_8017D898 (ov_SC02_037).
  *
- * NOTE: the Ghidra scaffold at .run/ghidra_c/func_8017D898.c does NOT match
+ * NOTE: the Ghidra scaffold at scratch:ghidra_c/func_8017D898.c does NOT match
  * this asm at all (wrong function / stale seed — completely different
  * control flow, a short-array collision routine vs. this GTE particle/quad
  * renderer). It was discarded rather than adapted.

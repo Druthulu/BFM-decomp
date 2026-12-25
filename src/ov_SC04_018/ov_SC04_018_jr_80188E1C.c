@@ -3471,7 +3471,7 @@ s32 *func_80189214(s32 *ot, void *a1p, s32 idx, void *a3p, s32 tag) {
  *    `(and (and x 0xff) 0xf0)` -> `(and x 0xf0)` and the second `andi` reads
  *    the raw call result; the zero_extend from a QImode return does not fold,
  *    so the target's `andi $s0,$v0,0xFF; andi $v1,$s0,0xF0` survives.
- *    (Byte-proven in .run/s46/casc/micro2.c variant a2.)
+ *    (Byte-proven in scratch:s46/casc/micro2.c variant a2.)
  * L3 FRAME KNOB.  Target frame is 0x38 (vars=16); ours computes vars=8, so an
  *    8-byte unreferenced local array is carried.  It emits NO code but fixes
  *    all 11 prologue/epilogue offsets.  This is the one honest GUESS in the
@@ -5817,7 +5817,7 @@ void func_8018CADC(void *a0) {
  * (verified: match_one MATCH 31/31 with and without the alias).
  *
  * ORACLE: .venv/bin/python tools/match_one.py func_8018CB18 \
- *           --c .run/s7/ov_SC04_018/func_8018CB18.c \
+ *           --c scratch:s7/ov_SC04_018/func_8018CB18.c \
  *           --asm-subdir asm/ov_SC04_018/nonmatchings/ov_SC04_018_jr_8017AE2C  -> MATCH (31 ins)
  */
 

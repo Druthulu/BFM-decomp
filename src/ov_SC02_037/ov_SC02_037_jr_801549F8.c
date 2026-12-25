@@ -1970,7 +1970,7 @@ extern s32 func_80154358(Unkstruct_80126B58 *arg0);
  * OPT LEVEL: plain -O2.  The unfilled load-delay nops are this psx gcc's
  * default, not an -O1 tell.
  *
- * VERIFIED: python3 tools/match_one.py func_801549F8 --c .run/uc/func_801549F8.c
+ * VERIFIED: python3 tools/match_one.py func_801549F8 --c scratch:uc/func_801549F8.c
  *           --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077_jr_8015444C
  *           -> MATCH (31 ins)
  */

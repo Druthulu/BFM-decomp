@@ -6247,7 +6247,7 @@ extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 // placement is sched1's source-order tie-break (rank_for_schedule, sched.c:2385, INSN_LUID last) — the ~40 permutations
 // never moved the loop init to just before its `do`; `&f.cx` passed at each call (no pointer local, so cse cannot make
 // it a callee-saved pseudo, cse.c:6776-6803 / invalidate_for_call :1725); block 2 as plain single-use temps (a reused
-// temp dies twice and is refused by local-alloc.c:472). Full reading: .run/P36/agents/ov_SC04_011__func_801670E4/mechanism.md
+// temp dies twice and is refused by local-alloc.c:472). Full reading: scratch:P36/agents/ov_SC04_011__func_801670E4/mechanism.md
 
 
 

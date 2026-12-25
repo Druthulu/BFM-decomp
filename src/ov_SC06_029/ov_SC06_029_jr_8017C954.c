@@ -2674,7 +2674,7 @@ extern void func_8017C8D0(void);
  *   python3 tools/match_one.py func_8017C954 --c <this file> \
  *     --asm-subdir asm/ov_SC06_029/nonmatchings/ov_SC06_029_jr_8017AE2C
  *   -> MATCH (1194 ins)
- *   Independent re-check (private pipeline .run/giants/c954_cc.sh + c954_full.py):
+ *   Independent re-check (private pipeline scratch:giants/c954_cc.sh + c954_full.py):
  *     mine=1194 target=1194  0 mismatched
  *   b3_align: register-MASKED 1194/1194 = 100.0%, register-KEPT 1194/1194 = 100.0%
  *   The compiler-generated .rodata jump table is byte-correct too:

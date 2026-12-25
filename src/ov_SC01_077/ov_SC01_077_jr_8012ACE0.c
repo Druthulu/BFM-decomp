@@ -836,7 +836,7 @@ s32 func_8012DE2C(s32 a0) {
 /* func_8012E364 (ov_SC01_077_jr_8012ACE0) — MATCH, 67/67 ins, 0 mismatched (reloc-masked).
  *
  * Verified:
- *   python3 tools/match_one.py func_8012E364 --c .run/near6/wave23/func_8012E364.c \
+ *   python3 tools/match_one.py func_8012E364 --c scratch:near6/wave23/func_8012E364.c \
  *       --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077_jr_8012ACE0
  *   -> MATCH (67 ins)  func_8012E364
  *
@@ -2344,7 +2344,7 @@ extern s16 D_80126CB0;
 /* func_80132F40 — ov_SC01_077 (jr_8012ACE0 region), 72 ins, -O2.  *** MATCH ***
  *
  * Verified:
- *   python3 tools/match_one.py func_80132F40 --c .run/near6/wave23/func_80132F40.c \
+ *   python3 tools/match_one.py func_80132F40 --c scratch:near6/wave23/func_80132F40.c \
  *       --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077_jr_8012ACE0
  *   -> MATCH (72 ins)
  *

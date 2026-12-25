@@ -679,7 +679,7 @@ void func_801A115C(Unkstruct_801202A0 *a0) {
  * idiom, which is the byte-identical source of the lhu/sll16/sra16 + magic
  * 0x67B23A55 / mfhi / sra 5 sequence at 801A137C-801A13B0.
  *
- * The ONE fix over the prior draft (.run/wave_ds1/shard54): in case 4 the
+ * The ONE fix over the prior draft (scratch:wave_ds1/shard54): in case 4 the
  * `*(s16 *)(arg0 + 0xA) = -0x240;` store is BEFORE guess_StartActorSequence, not after
  * (§176-A - statement order around the call).  With it before, sched1 puts the
  * `sh $v0, 0xA($s0)` in the jal delay slot and the `addu $a0,$s0,$zero` in the

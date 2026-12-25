@@ -6625,7 +6625,7 @@ extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
  *   func_80185D10 (TU L7724-L7733).  Early-return + tail-return reproduces it.
  *
  * ORACLE: .venv/bin/python tools/match_one.py func_80180C48 \
- *           --c .run/s7/ov_SC04_018/func_80180C48.c \
+ *           --c scratch:s7/ov_SC04_018/func_80180C48.c \
  *           --asm-subdir asm/ov_SC04_018/nonmatchings/ov_SC04_018_jr_8017AE2C
  */
 

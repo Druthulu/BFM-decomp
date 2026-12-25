@@ -3751,7 +3751,7 @@ void func_80188D90(s32 a0)
 /* func_80188E10 @ ov_SC06_018 (subseg ov_SC06_018_jr_8017C24C) — 124 ins. MATCH.
  *
  * GATE: .venv/bin/python tools/match_one.py func_80188E10 \
- *         --c .run/wave-s40/ov_SC06_018/func_80188E10.c \
+ *         --c scratch:wave-s40/ov_SC06_018/func_80188E10.c \
  *         --asm-subdir asm/ov_SC06_018/nonmatchings/ov_SC06_018_jr_8017C24C
  *
  * ------------------------------------------------------------------ what it is
@@ -6583,7 +6583,7 @@ void func_8018D514(s32 arg0) {
 /* func_8018D654 @ ov_SC06_018 (subseg ov_SC06_018_jr_80187AEC) — 135 ins. MATCH.
  *
  * GATE: python3 tools/match_one.py func_8018D654 \
- *         --c .run/wave6/func_8018D654/func_8018D654.c \
+ *         --c scratch:wave6/func_8018D654/func_8018D654.c \
  *         --asm-subdir asm/ov_SC06_018/nonmatchings/ov_SC06_018_jr_80187AEC
  *
  * ------------------------------------------------------------------ what it is

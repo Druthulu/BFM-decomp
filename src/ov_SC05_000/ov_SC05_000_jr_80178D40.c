@@ -2535,7 +2535,7 @@ extern void func_80178D18(void);
 /* func_80178D40 - 890 ins, 94-case jr switch (jtbl_801D8E24).
  * STATUS: **MATCH** -- 890/890 ins, byte-exact (masked). PIN-FREE (this body is
  * templated across 134 overlays; a pinned body would crash the sibling TUs).
- *   python3 tools/match_one.py func_80178D40 --c .run/phase26-cracks/func_80178D40.c \
+ *   python3 tools/match_one.py func_80178D40 --c scratch:phase26-cracks/func_80178D40.c \
  *       --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077_jr_801734BC
  *   => MATCH (890 ins)
  * Jump table VERIFIED: 94 entries (= the sltiu 0x5E bound, no trailing zero pad),

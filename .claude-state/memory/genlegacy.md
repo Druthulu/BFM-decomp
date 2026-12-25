@@ -202,7 +202,7 @@ functions, +62 MORE member instances** (R22 213/213 both ways).
    overlay owning only its own `.c` files and `build/<bin>/`. That cuts BUILDS, not just overlap.
 
 **Two traps this exposed, both worth checking in any tool about to run parallel:**
-- **A fixed temp path** (`.run/dpcc/t.c`) is a correctness bug the day something runs concurrently —
+- **A fixed temp path** (`scratch:dpcc/t.c`) is a correctness bug the day something runs concurrently —
   the same fake-isolation class as `match_one`'s shared `--work` dir. Make it per-call.
 - **A pool submitted all at once shares no learning.** Every worker got an empty suspect list and paid
   a full bisection. Seed with one item in-process first, then fan out with the result.
@@ -250,7 +250,7 @@ still not byte-identical. All 11 re-gated individually: **11 of 11 REJECTED**.
   as a refusal in the WRAPPER, not a paragraph in the callee.
 
 **CORRECTED S72 (2026-09-02) — that "11 PROVEN gate-rejects" line was WRONG; NONE of them is a body
-reject.** The S71 re-gate ran through an ad-hoc script (`.run/S71_main_bisect.py`), not `gate_main.py`,
+reject.** The S71 re-gate ran through an ad-hoc script (`scratch:S71_main_bisect.py`), not `gate_main.py`,
 so the decl pre-check never ran — and **all 11 are switch functions**. main had carried exactly ONE
 `.rodata` carve since Phase 7, so a drafted switch DOUBLE-EMITS its jump table, the image grows
 (+28/+52/+76/+84 measured) and ~332 symbols shift. Extending the carve to the contiguous span
@@ -287,7 +287,7 @@ decision 2026-09-02: leave the ~12,000-copy hygiene backlog (all already matched
 completion %) and gate `--no-propagate` by default. See [[dedup-backlog-leave-it]].
 
 **A main gate now says WHERE, not just that.** `gate_main` preserves the red image + map under
-`.run/gate_main_fail/` BEFORE the R40 baseline control rebuilds over them (that ordering bug is why
+`scratch:gate_main_fail/` BEFORE the R40 baseline control rebuilds over them (that ordering bug is why
 nobody could ever localize a main failure), then prints **BODY REJECT / PLUMBING REJECT / MIXED** via
 `tools/main_diff_locate.py`. **Read that line before recording any main verdict.**
 
@@ -298,7 +298,7 @@ Related: [[standalone-match-is-not-bankable]] · [[verify-blast-radius-not-just-
 
 ---
 name: mcp-renames-dont-persist-use-applysymbols
-description: "S78 — 47 MCP batch_rename/rename_symbol writes did NOT survive the sentinel stop (\"Save succeeded\", names gone); mirror symbols into Ghidra with tools/ghidra_apply_symbols.sh (headless ApplySymbols.java) and R9-verify; main's LINKED build is only exercised in-tree with .run/obj40 present"
+description: "S78 — 47 MCP batch_rename/rename_symbol writes did NOT survive the sentinel stop (\"Save succeeded\", names gone); mirror symbols into Ghidra with tools/ghidra_apply_symbols.sh (headless ApplySymbols.java) and R9-verify; main's LINKED build is only exercised in-tree with scratch:obj40 present"
 metadata: 
   node_type: memory
   type: project
@@ -312,7 +312,7 @@ metadata:
 instance, normal stop sequence; Phase 3 had verified the same flow). The fix that worked first time:
 `tools/ghidra_apply_symbols.sh [PROG] [symbols…]` → `tools/ghidra_scripts/ApplySymbols.java`, a headless
 postScript that mirrors `config/symbols.us.txt` into the program with a real save (73 renamed,
-R9-verified ×4). Also: gate worktrees carry no `.run/obj40`, so main's LINKED (SDK-object) build path is
+R9-verified ×4). Also: gate worktrees carry no `scratch:obj40`, so main's LINKED (SDK-object) build path is
 only ever checked by an in-tree `make build BINARY=main` — it had been red at HEAD for a day unnoticed.
 
 **Why:** the curated text file is the source of truth (R15); an MCP write that never persisted looks
@@ -323,7 +323,7 @@ path is blind to the path the contract cares about (R34).
 splat parses them as attributes), run `lint_symbol_refs.py` and read its WHOLE output (verbatim
 `__asm__` bodies spell `\tfunc_X`), then `ghidra_mcp_stop.sh` → `ghidra_apply_symbols.sh` →
 `ghidra_mcp_verify.sh <addr> <name>`. After any change to `psyq_identify`/`psyq_integrate`/the splat
-yaml: in-tree `make build BINARY=main` WITH `.run/obj40`, then the fresh-extract fallback WITHOUT it.
+yaml: in-tree `make build BINARY=main` WITH `scratch:obj40`, then the fresh-extract fallback WITHOUT it.
 See [[exonerate-the-instrument]], [[check-against-a-known-true-case]].
 
 ## wsl-disk-capped-75gb
@@ -342,7 +342,7 @@ This is a HARD ceiling — ext4 cannot grow past it.
 **Why it was done:** the vhdx had bloated to 111.6 GiB while holding only 38 GB of
 live data, leaving C: with 11 GB free. Root cause: WSL creates a 1 TB ext4 filesystem
 inside a dynamically-growing vhdx, and ext4's Orlov allocator deliberately places each
-new *directory* in a block group with above-average free space. The `.run/wave_*`
+new *directory* in a block group with above-average free space. The `scratch:wave_*`
 pattern (hundreds of new top-level dirs) scattered data across 8192 block groups —
 live data was smeared over 820 GiB of address space in 1363 groups. A dynamic vhdx
 can only release whole 32 MB blocks, and nearly every touched block still held some
@@ -356,7 +356,7 @@ headroom, a big fleet run can now fail with ENOSPC instead of the disk silently
 growing. That failure will look like a mysterious mid-wave build error.
 
 **How to apply:**
-- Watch `df -h /` before launching large waves; prune old `.run/wave_*` when tight.
+- Watch `df -h /` before launching large waves; prune old `scratch:wave_*` when tight.
 - The vhdx will still drift 53 -> 75 GiB over time (spreading is confined, not fixed).
   That is expected, not a new problem.
 - Reclaim recipe (works now that data is packed): `sudo fstrim -av` -> `wsl --shutdown`
@@ -420,10 +420,10 @@ restart loops:
 
 | lane | script | rule |
 |---|---|---|
-| drafter | `.run/drafter.sh` | draw → shard → draft → queue a ready marker. **NEVER stop it to ship a code change** |
-| gater | `.run/gater.sh` | reloc pre-filter → gate → commit → harvest → ledger. Kill/restart freely |
-| maintenance | `.run/maintenance.sh` | free A-prop sibling lane whenever the gater is idle; zero tokens |
-| stallguard | `.run/stallguard.sh` | 60s: revive dead lane shells, kill agents silent >20min, kill gates >90min |
+| drafter | `scratch:drafter.sh` | draw → shard → draft → queue a ready marker. **NEVER stop it to ship a code change** |
+| gater | `scratch:gater.sh` | reloc pre-filter → gate → commit → harvest → ledger. Kill/restart freely |
+| maintenance | `scratch:maintenance.sh` | free A-prop sibling lane whenever the gater is idle; zero tokens |
+| stallguard | `scratch:stallguard.sh` | 60s: revive dead lane shells, kill agents silent >20min, kill gates >90min |
 
 **Why the split:** measured 53% drafting idle over 5 hours, and **139 of 162 idle minutes were the
 supervisor being killed to pick up a code change**. Gate contention was 18 minutes. So a worktree
@@ -431,11 +431,11 @@ gate lane would have chased the small half — the fix was decoupling drafting's
 process you need to restart. `build_wave_atlas` and `api_agent` are spawned fresh per wave and always
 pick up edits; only the long-lived supervisor is ever stale.
 
-They share one narrow lock (`.run/auto/draw.lock`) serializing DRAW against GATE, because
+They share one narrow lock (`scratch:auto/draw.lock`) serializing DRAW against GATE, because
 `build_wave_atlas` reads `corpus.stubs()` and misreads substituted drafts mid-gate. **Drafting holds
 no lock at all.**
 
-Stop cleanly: `touch .run/ox_campaign.stop`. See [[commit-banked-work-immediately]] for why the gater
+Stop cleanly: `touch scratch:ox_campaign.stop`. See [[commit-banked-work-immediately]] for why the gater
 commits a dirty tree instead of reverting it, and `phase-ends/CURRENT_PHASE.md`'s crash-recovery
 checkpoint for restart order.
 
@@ -740,7 +740,7 @@ BEFORE it is reported or acted on.**
 |---|---|
 | "atlas covers 8% of open stubs" | joined on NAME; sig/feat write lowercase hex, splat symbols uppercase — the 108 "hits" were exactly the addresses with no A-F digits |
 | "0 re-gate candidates" | wave name derived as `S69o1_` instead of `S69o1`; the real answer was 24 |
-| "~110 functions carve-refused" | `.run/sig.<b>.jsonl` is gitignored, so no worktree had it — every carve read UNOWNED; 13 banked in 400s once fixed |
+| "~110 functions carve-refused" | `scratch:sig.<b>.jsonl` is gitignored, so no worktree had it — every carve read UNOWNED; 13 banked in 400s once fixed |
 | three separate "red binaries" | build-only check after a carve-bearing gate; `make extract && make build` was BYTE-IDENTICAL every time (§384) |
 | "gate still running" (5 hours) | `pgrep -af` pattern matched the wait loop's own argv; it waited for itself |
 
@@ -1043,7 +1043,7 @@ metadata:
   originSessionId: a3615442-562b-4670-85c1-a92637a209d9
 ---
 
-Phase-29 crack-wave (2026-07-18). An **agent-cracked fresh exemplar** (e.g. `func_8013CB84`) is tagged `draft-ov077` in `.run/family_hseq.json` (the map predates the bank). Consequences + the working recipe:
+Phase-29 crack-wave (2026-07-18). An **agent-cracked fresh exemplar** (e.g. `func_8013CB84`) is tagged `draft-ov077` in `scratch:family_hseq.json` (the map predates the bank). Consequences + the working recipe:
 
 - `family_sweep --hseq --only <addr>` returns **0 families** — the default `kinds=("matched","matched-ov077")` excludes `draft-ov077`.
 - The `--reconcile-raw` path (which *does* accept `draft-ov077`) mishandles **per-overlay data externs**: the body gets symbol-remapped but the extern block doesn't, so every sibling gate-fails (`0/137` — a systematic wrong-bytes SHA fail, seen as compile-clean-but-[FAIL]).
@@ -1065,7 +1065,7 @@ Measured on wave Z, same tree, same day, same tool:
 | re-derived from the manifest: families CONTAINING a banked fn, `--band all` | 21 | **50** |
 
 **The recipe:** after `make sig-overlays` + `family_hseq.py`, don't hand-pick — read
-`.run/family_hseq.json` and select every family with a `matched`/`matched-ov077` exemplar whose
+`scratch:family_hseq.json` and select every family with a `matched`/`matched-ov077` exemplar whose
 `members`/`matched_members` include one of the wave's addresses, then sweep those exemplars with
 **`--band all`** (the default `substantial` alone dropped 42 mid + 9 tiny families here).
 
@@ -1646,7 +1646,7 @@ frontier, every target having already refused an earlier wave):
 * **29 / 39 (74%)** cite a prior attempt or the pack's history as what they used;
 * **4 / 39 (10%)** banked by RECOVERING a body that already matched rather than re-deriving it —
   `ov_SC05_003/func_80181720`'s pack shipped a FAILED warm-start while attempt 3's MATCH was still
-  on disk under `.run/S70x_1/opus`;
+  on disk under `scratch:S70x_1/opus`;
 * **11 / 39 (28%)** matched on the first compile.
 
 Related: [[wave-playbook-is-the-procedure]] · [[matching-cookbook]] (§409/§411) ·
@@ -1908,7 +1908,7 @@ Never use `/tmp` for anything project-related. **All project data — including 
 
 **Why:** Drew's standing directive (2026-06-14). `/tmp` is volatile (cleared on reboot/WSL restart) — this phase 28 RAM dumps (~57 MB of non-regenerable live captures) sat in `/tmp` and would have been lost on a reboot. Keeping everything in the repo clone makes the project self-contained and durable.
 
-**How to apply:** point any script/log/sentinel/scratch path at `~/bfm-decomp/.run/` (or an appropriate committed project subdir), never `/tmp`. The MCP tooling was migrated this phase: `tools/ghidra_mcp_start.sh`/`stop.sh` + `BfmMcpServer.java` now use `.run/ghidra-mcp.log` + `.run/mcp-stop.req` (see [[bfm-decomp-context-system]]). Relates to [[rom-content-git-policy]] (dumps committed while private).
+**How to apply:** point any script/log/sentinel/scratch path at `~/bfm-decomp/.run/` (or an appropriate committed project subdir), never `/tmp`. The MCP tooling was migrated this phase: `tools/ghidra_mcp_start.sh`/`stop.sh` + `BfmMcpServer.java` now use `scratch:ghidra-mcp.log` + `scratch:mcp-stop.req` (see [[bfm-decomp-context-system]]). Relates to [[rom-content-git-policy]] (dumps committed while private).
 
 ## parallel-gate-via-worktrees
 
@@ -2096,7 +2096,7 @@ retrospective needs a different axis on the same events:
 * **Beliefs that turned out false**, named as such — the S66 audit priced 32 functions as free work on
   a probe that had never been asked the blocking question; `rtu_match`'s masked MATCH was read as a
   bank count for months.
-* **Claims I had to WITHDRAW**, kept in the file rather than quietly corrected. The `.run/S67_findings.md`
+* **Claims I had to WITHDRAW**, kept in the file rather than quietly corrected. The `scratch:S67_findings.md`
   pattern (F1..F11 including the three retractions) is the right shape.
 * **Dates** on everything — the story is a timeline (see [[project-endgame-deliverables]] #1).
 
@@ -2351,7 +2351,7 @@ skipping is possible, never silent. The canonical list is now **`config/wave_exc
 regenerated, not hand-edited) — there had been NINE snapshot copies under gitignored `.run/` with no
 way to tell which was current, which is the accumulation smell behind the whole problem.
 
-**The measurement that justified the gate:** one day after `.run/S71_exclude.txt` was written,
+**The measurement that justified the gate:** one day after `scratch:S71_exclude.txt` was written,
 **88 of its 107 entries were stale** — 28 already banked, 14 linked PsyQ symbols that were never
 targets, and **46 whose blocker had since been fixed**. Those 46 were **12,750 instructions of open,
 drawable work** — S73 then banked nine of them. **Do NOT read `main:SaveLoadRoutine` as an
@@ -2364,7 +2364,7 @@ that filters that out costs far more than it saves.
   `recover_integration`), re-run its probe over everything that tool previously refused.
 * Check for existing drafts BEFORE drafting — a re-opened function usually already has one, so the
   work is a gate, not an agent.
-* The same applies to `.run/S71_walls_found.txt`: a wall proven against today's compiler knowledge is
+* The same applies to `scratch:S71_walls_found.txt`: a wall proven against today's compiler knowledge is
   not a wall forever. Each entry carries its measured-inert list precisely so a later idea can be
   checked against it cheaply.
 
@@ -2667,7 +2667,7 @@ cookbook **§40**.
 
 **h_seq REFINEMENT (Phase 25 close, 2026-07-11, byte-verified — the big one):** `h_norm` OVER-fragments — it keeps
 normalized immediates, so per-location constant diffs split ONE function into ~120 "unique" fns. Re-cluster the
-"unique" tail by the LOOSER **`h_seq`** (mnemonic-skeleton only; already in the `.run/sig.*.jsonl` records) and
+"unique" tail by the LOOSER **`h_seq`** (mnemonic-skeleton only; already in the `scratch:sig.*.jsonl` records) and
 **90% collapses into ~754 families** (986 substantial nins≥80 / 1.88M ins, top-20 = 52%; same fn at ONE addr ×
 ~120 overlays; templatability confirmed by identical `nbytes`/`ncalls`/call-sequence across members). So the
 "36k unique / 87% distinct-code tail" was a grouping artifact, not real uniqueness. **LESSON: before calling code
@@ -2897,7 +2897,7 @@ metadata:
 The high-leverage matching technique for a binary with many independent functions to hand-match (proven Phase 12: resident **1.4%→71.7% byte-identical in one session**, REAL 1→102/145). Full writeup: `docs/matching-cookbook.md` **§12**. Reusable verbatim for the Phase-13 overlays.
 
 **The loop (each pass = a Workflow + a deterministic gate; loop-until-dry):**
-1. **Draft (parallel Workflow):** N agents (round-robin a size-sorted fn list) each draft matching C for their share from `asm/<bin>/nonmatchings/.../<fn>.s` + the cookbook + already-matched fns, writing ONE self-contained `.c` per fn to `.run/drafts/<fn>.c` (+ `.conf`). **No builds, no Ghidra** in the draft pass (asm is the target; Ghidra contention flakes under fan-out). Distinct files → no write races.
+1. **Draft (parallel Workflow):** N agents (round-robin a size-sorted fn list) each draft matching C for their share from `asm/<bin>/nonmatchings/.../<fn>.s` + the cookbook + already-matched fns, writing ONE self-contained `.c` per fn to `scratch:drafts/<fn>.c` (+ `.conf`). **No builds, no Ghidra** in the draft pass (asm is the target; Ghidra contention flakes under fan-out). Distinct files → no write races.
 2. **Byte-gate (`tools/harvest_verify.py`):** substitute each draft for its `INCLUDE_ASM` stub → `make build` → keep only if byte-identical, else revert (chunk + bisect). The build is the sole arbiter → a wrong match cannot pass (G3/P9); agent over-claims cost nothing.
 3. **Loop:** re-run the Workflow on the residual stubs, each agent seeded by its prior failed draft + a debugging checklist (miss-modes: load width/sign, branch polarity, callee-return-type-forces-`andi`, store order, QImode decrement).
 4. **Iterate pass (strongest, `tools/match_one.py`):** per-function isolated compile + relocation-masked diff vs the `.s` (own temp dir → parallel-safe) so agents `write C → run match_one → read diff → fix` until MATCH — cracks scheduling/regalloc near-misses.
@@ -2927,7 +2927,7 @@ verdict about that script.
 closeness 0 and are PROVEN gate-rejects (re-gated one at a time) — §376 in its purest form — do not
 re-slate without a TU-level fix."* Every part of that was wrong:
 
-* The re-gate ran through `.run/S71_main_bisect.py`, a one-off written that night — not
+* The re-gate ran through `scratch:S71_main_bisect.py`, a one-off written that night — not
   `tools/gate_main.py`. The real gate has a decl pre-check, an R40 baseline control, a bisect and a
   no-op-substitution guard; the script had none. Run afterwards on the same 11 drafts, the pre-check
   names **6** of them in ~2 seconds, and one of those six was a **false** conflict in the checker
@@ -3014,7 +3014,7 @@ answer is more than a handful, it is a sweep, not a lesson. Precedents:
 A crack wave is not finished when its drafts are banked. It closes in **seven ordered steps**, and
 they run automatically as part of the wave — not on request, not deferred behind the next wave:
 
-1. **Snapshot each target's `.s`** (`.run/wave<N>_asm_snapshot/<binary>/`) — banking prunes it and
+1. **Snapshot each target's `.s`** (`scratch:wave<N>_asm_snapshot/<binary>/`) — banking prunes it and
    later steps need both sides — then re-verify every draft with `match_one` (R14: an agent's MATCH
    is a claim) and **gate** the groups with `gate_lane`.
 2. **RECOVERY WAVE over the failure set** (Drew, 2026-08-18). Three classes, three lanes:

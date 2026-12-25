@@ -3327,7 +3327,7 @@ void func_8017BEBC(s32 arg0)
  *   is run by the coordinator and is the only thing that makes this final.
  *
  *   Round 1 closed at 45/4763 mismatched.  Round 2 took 45 -> 37 -> 33 -> 21
- *   -> 11 -> 3 -> 2 -> 0.  See .run/giants/s19_bf14_report2.md.
+ *   -> 11 -> 3 -> 2 -> 0.  See scratch:giants/s19_bf14_report2.md.
  *
  * WHAT IT IS
  *   The *four*-light-box variant of the volumetric-light renderer whose

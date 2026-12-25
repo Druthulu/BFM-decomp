@@ -1527,11 +1527,11 @@ extern s32 func_80146B9C(D_87298 *arg0);
  *      void-typed call sites stay codegen-identical.
  *
  * Both were reproduced and then cleared against the real cpp+cc1-2.7.2 pair using a
- * synthetic copy of this TU's declaration environment (.run/uc2/_recon_probe_80146AFC.c):
+ * synthetic copy of this TU's declaration environment (scratch:uc2/_recon_probe_80146AFC.c):
  * the pre-reconcile spelling emits exactly the gate's error pair; the spelling below
  * compiles clean.
  *
- * ORACLE: tools/match_one.py func_80146AFC --c .run/uc2/func_80146AFC.c
+ * ORACLE: tools/match_one.py func_80146AFC --c scratch:uc2/func_80146AFC.c
  *         --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077_after  -> MATCH (40 ins)
  */
 
@@ -3149,7 +3149,7 @@ extern s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 //
 // The return type is LOAD-BEARING here (see DECAY note below), so `void` is not an option.
 // Fix = the §37/§124 ASM-LABEL ALIAS, the same lever that banked guess_PostActorEvent today
-// (.run/sweep/*/guess_PostActorEvent.c): define the body under the C name aF8014E5B4 carrying
+// (scratch:sweep/*/guess_PostActorEvent.c): define the body under the C name aF8014E5B4 carrying
 // __asm__("func_8014E5B4"). The emitted symbol is unchanged, the C identifier never collides
 // with the macro's extern, and NO tracked header edit is needed — the engine_core.h:13392
 // §85 return-axis widen described in the old banking note is now UNNECESSARY.

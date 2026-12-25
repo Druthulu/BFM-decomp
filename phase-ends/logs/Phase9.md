@@ -7,12 +7,12 @@
 ## Oracle (the regression gate after EVERY task)
 - **Build no-op:** `make clean && make extract && make build` ⇒ `SHA1 143dbb89f34491258bbc27810d0a12ec8b43a8dd` (BYTE-IDENTICAL).
 - **Report no-op:** `make report` ⇒ REAL **52** / LINKED **959** / NON_MATCHING **7** / 50.24%.
-- **Fresh-clone fallback:** at T1/T5/T10, also verify byte-identical with `.run/obj40/` moved aside (stub path).
+- **Fresh-clone fallback:** at T1/T5/T10, also verify byte-identical with `scratch:obj40/` moved aside (stub path).
 - **Negative control:** wrong `--vram-base`/window ⇒ build must FAIL or diverge from 143dbb89 (manual, never committed).
 - **R22:** byte checks from a CLEAN rebuild only.
 
 ## Baseline established (2026-06-15, before any change)
-- ✅ with-SDK build: `143dbb89…` BYTE-IDENTICAL · `make report` 52/959/7/50.24%. `.run/obj40/*` present on this machine.
+- ✅ with-SDK build: `143dbb89…` BYTE-IDENTICAL · `make report` 52/959/7/50.24%. `scratch:obj40/*` present on this machine.
 
 ## Architecture (locked, gate-1 approved)
 1. Alias-key Make namespacing: `BINARIES := main` + `main_*` vars; `make build [BINARY=main]`; default = EXE.

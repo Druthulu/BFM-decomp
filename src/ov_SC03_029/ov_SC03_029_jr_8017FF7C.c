@@ -5914,7 +5914,7 @@ void func_80184658(void *a0) {
  * yaw (*(obj+0x20))+0x12 and transform the vector into obj+0x10.
  *
  * Declaration discipline (all elements follow banked precedents):
- * - Uniquely-named typedefs at file scope (pattern: .run/bakeoff/q24t-r0
+ * - Uniquely-named typedefs at file scope (pattern: scratch:bakeoff/q24t-r0
  *   SVEC_80184358, ds-fuelB Mtx_8017DECC/Sv_8017DECC): nothing collides with
  *   the TU's own struct Mtx32_80184008 (@5970) or engine_core.h types.
  * - D_800AE620 is reached through a FRESH identifier bound to the real

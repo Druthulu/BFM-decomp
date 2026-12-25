@@ -2237,7 +2237,7 @@ extern u16 D_801879BC;
 extern u16 D_801879BE;
 extern Sp_80175DA8 *func_80140D68(Sp_80175DA8 *, Prim4 *, s32, s32, s32);
 /* func_80140958 -- MATCH (260 ins), verified by
- *   python3 tools/match_one.py func_80140958 --c .run/near6/wave23/func_80140958.c \
+ *   python3 tools/match_one.py func_80140958 --c scratch:near6/wave23/func_80140958.c \
  *       --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077
  *
  * Three levers took the seed from 6 -> 0 (see the numbered notes in the inner block):
@@ -2422,7 +2422,7 @@ u32 w;
  *       With literal masks (`out[0] = (out[0] & 0xff000000) | (ot[2] & 0xffffff)`)
  *       sched1 hits a tick where the ori is the ONLY ready insn and freezes it at
  *       output pos 32 -> idx 14 (measured: 12 off — that is what every
- *       `.run/wave22/_a80140D68/*.c` 12-scorer was).  The `((PTag*)…)->addr`
+ *       `scratch:wave22/_a80140D68/*.c` 12-scorer was).  The `((PTag*)…)->addr`
  *       bitfield form (cookbook §31 "BITFIELD STORE = THE MASK-ORDER DECOUPLER")
  *       keeps that tick occupied so the ori keeps drifting.
  *

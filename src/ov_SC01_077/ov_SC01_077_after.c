@@ -438,11 +438,11 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
  *      void-typed call sites stay codegen-identical.
  *
  * Both were reproduced and then cleared against the real cpp+cc1-2.7.2 pair using a
- * synthetic copy of this TU's declaration environment (.run/uc2/_recon_probe_80146AFC.c):
+ * synthetic copy of this TU's declaration environment (scratch:uc2/_recon_probe_80146AFC.c):
  * the pre-reconcile spelling emits exactly the gate's error pair; the spelling below
  * compiles clean.
  *
- * ORACLE: tools/match_one.py func_80146AFC --c .run/uc2/func_80146AFC.c
+ * ORACLE: tools/match_one.py func_80146AFC --c scratch:uc2/func_80146AFC.c
  *         --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077_after  -> MATCH (40 ins)
  */
 
@@ -626,7 +626,7 @@ extern void func_80147A10(Unkstruct_80126B58 *a0, int a1);
  * func_80148094 — MATCH (213 ins), Fable5 crack 2026-07-07 (from CLOSE=72 count-exact).
  *   asm-subdir: asm/ov_SC01_077/nonmatchings/ov_SC01_077
  *   verify: .venv/bin/python tools/match_one.py func_80148094 --c <this> \
- *           --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077 --work .run/t7b/work/func_80148094
+ *           --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077 --work scratch:t7b/work/func_80148094
  *
  * ROOT (RTL-dump + gcc-2.7.2-source verified; supersedes the close-draft's "local-alloc
  * first-fit" story): the fac<->param2c $a0/$a1 swap was a GLOBAL-ALLOC ORDER race, an
@@ -952,7 +952,7 @@ s32 func_80148E54(s32 arg0) {
 #include "../shared/ov/func_80149350.h"
 
 // @class: regalloc-order
-// @solved: MATCH (23 ins) via .run/gccmap/cse_expr.md §2 (hoist-vs-remat IS steerable).
+// @solved: MATCH (23 ins) via scratch:gccmap/cse_expr.md §2 (hoist-vs-remat IS steerable).
 //   Old @unstuck(P36): gcc cached &sp18 in freed $s0 (addiu s0,sp,24 + move a2/a0,s0); target remats
 //   addiu $aN,$sp,0x18 per call. Fix: name the first use through a nested-block pointer local,
 //   then kill its CSE class AFTER the call with a volatile OUTPUT-ONLY asm (no "0"(q) input --
@@ -1412,7 +1412,7 @@ extern s32 func_80012A60(s32 a0, s32 a1);
  * (lines 1254 / 1262 / 1368 / 1583) — all ABOVE the INCLUDE_ASM stub at 1585 — so the def collides:
  * `conflicting types for guess_PostActorEvent`.
  *
- * MEASURED, not assumed (probes kept in .run/uc/):
+ * MEASURED, not assumed (probes kept in scratch:uc/):
  *   - p_void_naive.c  : conform the def to `void` -> compiles CLEAN (so the PARAM axis is already
  *                       canonical — the conflict is purely the return type) but 45 ins vs 47, 13
  *                       mismatched, class LENGTH-DRIFT.  The two `addu $v0,$zero,$zero` delay-slot
@@ -1433,7 +1433,7 @@ extern s32 func_80012A60(s32 a0, s32 a1);
  *     s32 aF8014C4AC(...) __asm__("guess_PostActorEvent");
  *
  * Verified: `nm t.o` => `00000000 T guess_PostActorEvent` (global, correct name; no `aF8014C4AC` symbol).
- * Verified compilable ALONGSIDE the conflict: .run/uc/p_alias4.c carries FOUR copies of the canonical
+ * Verified compilable ALONGSIDE the conflict: scratch:uc/p_alias4.c carries FOUR copies of the canonical
  * `extern void guess_PostActorEvent(...)` AND a caller that calls it through that prototype, above the def —
  * MATCH (47 ins).  Verified sweep-readable: `family_remap._alias_decl_for` resolves this file to
  * ('aF8014C4AC', line 2) and `_def_head_at` accepts the K&R head, so the ×138 propagation path is the
@@ -2086,7 +2086,7 @@ extern s32 func_8014E48C(Unkstruct_80126B58 *a0);
 //
 // The return type is LOAD-BEARING here (see DECAY note below), so `void` is not an option.
 // Fix = the §37/§124 ASM-LABEL ALIAS, the same lever that banked guess_PostActorEvent today
-// (.run/sweep/*/guess_PostActorEvent.c): define the body under the C name aF8014E5B4 carrying
+// (scratch:sweep/*/guess_PostActorEvent.c): define the body under the C name aF8014E5B4 carrying
 // __asm__("func_8014E5B4"). The emitted symbol is unchanged, the C identifier never collides
 // with the macro's extern, and NO tracked header edit is needed — the engine_core.h:13392
 // §85 return-axis widen described in the old banking note is now UNNECESSARY.
@@ -2184,7 +2184,7 @@ s32 func_80135888(s32, s32, M2C_UNK, M2C_UNK);      /* extern */
 
 // func_8014EA4C  ov_SC01_077 — MATCH (183 ins, match_one verified; Fable5 crack of CLOSE=6).
 //
-// Prior structural fixes (kept from the close draft, .run/t7b/close/func_8014EA4C.c):
+// Prior structural fixes (kept from the close draft, scratch:t7b/close/func_8014EA4C.c):
 //  FIX1: (*(s16 *)&guess_g_BoxHitCenterX) read as s16 VALUE (scalar decl here; canonical banked form is
 //    `extern u8 (*(s16 *)&guess_g_BoxHitCenterX)[]` + `*(s16*)(*(s16 *)&guess_g_BoxHitCenterX)` per engine_core.h — reconcile at bank
 //    time). As an array-ptr operand the sign-test folds constant-true and deletes 17 ins.
@@ -2327,7 +2327,7 @@ extern s32 func_8014F4C0(Unkstruct_80126B58 *arg0);
 //         substituted into the real src/ov_SC01_077/ov_SC01_077_after.c, full cpp+cc1+maspsx+as:
 //         0 mismatched). Needs ONE byte-neutral decl fix the drafter may not touch:
 //           tools/fix_arity_callers.py --apply --funcs func_8014F4C0 --binary ov_SC01_077 \
-//                                      --drafts .run/drafts-t3-wave
+//                                      --drafts scratch:drafts-t3-wave
 //         (rewrites ov_SC01_077_after.c:1898 `extern s32 func_8014F4C0(void);` -> `(...)();`.
 //          --binary is REQUIRED: the tool defaults to engine_core.h only, but this caller decl
 //          lives in the overlay's own .c.) Without it the TU fails `conflicting types for

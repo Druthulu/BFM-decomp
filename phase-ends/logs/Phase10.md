@@ -12,7 +12,7 @@ at 100% INCLUDE_ASM, with `main` still **`143dbb89f34491258bbc27810d0a12ec8b43a8
 - File: `extracted/retail/MAIN.CD.dir/FILE_010.dir/1.1` — **365,404 B**, SHA1 `8e17e02f…`, PAC **type-1 (uncompressed)**, gitignored, manifest-verified.
 - Load **vram 0x800CEDF8** (Phase-3 T6b proven); `VRAM_BASE`=0x800CEDF8 (fileoff 0→vram). Computed **end vram 0x80128154** (4 B under overlay slot 0x80128158 — boundary corroboration).
 - First word = data `0x00000036`; code at +0x04. **Flat image, NO header segment.**
-- Alias `resident`, basename `resident`. Paths: `build/resident/`, `config/splat.resident.yaml`, `config/check.resident.sha`, `config/symbols.resident.txt`, `.run/sig.resident.jsonl`, `asm/resident/`, `src/resident/`.
+- Alias `resident`, basename `resident`. Paths: `build/resident/`, `config/splat.resident.yaml`, `config/check.resident.sha`, `config/symbols.resident.txt`, `scratch:sig.resident.jsonl`, `asm/resident/`, `src/resident/`.
 
 ## Decisions locked (owner-confirmed 2026-06-15)
 - Ghidra = **second program** in the `bfm` project (not a region in main).
@@ -33,7 +33,7 @@ at 100% INCLUDE_ASM, with `main` still **`143dbb89f34491258bbc27810d0a12ec8b43a8
   - `diff_settings.py` + `tools/progress.py` + `tools/difficulty.py` + `tools/dup_report.py` get a `resident` entry; `expected` made per-binary-safe (no sibling clobber).
   - Exit: `make report BINARY=resident` shows 100% INCLUDE_ASM; `make expected BINARY=resident` no-clobber; main report unchanged.
 - [x] **T4 — Ghidra 2nd program + seed `config/symbols.resident.txt`** (xHigh) ✅ DONE
-  - **+ parameterized `make sig-refresh` by BINARY** (per-binary GHIDRA_PROG; resident → `.run/sig.resident.jsonl`).
+  - **+ parameterized `make sig-refresh` by BINARY** (per-binary GHIDRA_PROG; resident → `scratch:sig.resident.jsonl`).
   - Import blob as 2nd program @0x800CEDF8 (MCP stopped for the lock); auto-analysis + PsyQ sigs + DetectPsyQ; light seeding; export blob-only symbols (R13/R15, never merged into symbols.us.txt).
   - Exit: rebuild still `8e17e02f…` (symbols don't change bytes); R9 persistence; R23 stop-MCP-before-commit.
 - [ ] **Phase close** — P7 checkbox sweep; gate-2 milestone confirm (Drew); PhaseEnd_Phase10.md (Tier-1 Max); archive CURRENT_PHASE.md→logs/Phase10.md (R19); R18 recap; P8 hard stop.
@@ -78,7 +78,7 @@ needs nothing from PsyQ 4.7.** → also record provenance in docs/memory-map.md.
   -G0 confirmed (0 gp refs); R22 clean-rebuild green; main still `143dbb89…`. src/resident/resident.c
   (143 stubs) now committed (boundaries final). asm/resident/** regenerated (gitignored, like main).
 - 2026-06-15: **T3 DONE.** `resident` entries added to diff_settings.py + progress/difficulty/dup_report.
-  Two real bugs fixed: (1) dup_report crashed on the absent `.run/sig.resident.jsonl` → now writes a
+  Two real bugs fixed: (1) dup_report crashed on the absent `scratch:sig.resident.jsonl` → now writes a
   placeholder + exits 0 (sig is a T4 Ghidra export); (2) progress.py listed MAIN's LINKED libs for
   resident → scoped `linked_subsegs()` to BINARY==main (library linking is the EXE's layout, Phase 8).
   `expected` made per-binary-safe (merge-copy, no `rm -rf expected/build` sibling clobber — verified

@@ -4946,7 +4946,7 @@ done:
  * `reg_n_refs` is never zeroed.  regclass never saw an insn for `gx` (class "ST_REGS or none"),
  * global does not allocate it, and reload's initial `alter_reg` loop (reload1.c:658) mints an
  * 8-byte slot for it in regno order — after the a0/a1/a2 parameter spills, i.e. at 0x48.
- * Reproducers + the census: .run/P32/t4e/ghost/ (k4/k5/k7/k14/k16/k17 mint it; byte-store hosts
+ * Reproducers + the census: scratch:P32/t4e/ghost/ (k4/k5/k7/k14/k16/k17 mint it; byte-store hosts
  * k8/k11-k13/k15/k18 do not); cookbook §501-Q.  The S79/S84 paragraphs below are kept as the
  * record of the search; their "CLOSED"/"PROVED" verdicts are SUPERSEDED by this block.
  * ===================================================================================== */
@@ -5073,7 +5073,7 @@ done:
  * load to be `extendhisi2_internal` = `lh`.  Spelling the int use as `(u16)u18 & 0xFF00` gives
  * the target's `lhu` and is byte-identical in all 422 instructions - but the orphan vanishes,
  * the frame drops to 0x70 and 22 stack-offset rows break (that draft is kept at
- * .run/S77w/opus/scratch_func_80032A74/v2.c).  Measured dead ends for a substitute orphan
+ * scratch:S77w/opus/scratch_func_80032A74/v2.c).  Measured dead ends for a substitute orphan
  * (each checked by counting standalone `(insn N P X (use (reg ...)))` in the cc1 `-dc` dump):
  *   - every u16/s16/s8/QImode respelling of the vo->unk18 site (14 forms) -> 0 orphans;
  *   - `s16 n` (D_800C5328/D_800C532A) -> 2 orphans but a `lhu`+`lh` DOUBLE LOAD, +4 ins;

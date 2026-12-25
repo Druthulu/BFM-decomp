@@ -387,11 +387,11 @@ extern s32 func_80146B9C(D_87298 *arg0);
  *      void-typed call sites stay codegen-identical.
  *
  * Both were reproduced and then cleared against the real cpp+cc1-2.7.2 pair using a
- * synthetic copy of this TU's declaration environment (.run/uc2/_recon_probe_80146AFC.c):
+ * synthetic copy of this TU's declaration environment (scratch:uc2/_recon_probe_80146AFC.c):
  * the pre-reconcile spelling emits exactly the gate's error pair; the spelling below
  * compiles clean.
  *
- * ORACLE: tools/match_one.py func_80146AFC --c .run/uc2/func_80146AFC.c
+ * ORACLE: tools/match_one.py func_80146AFC --c scratch:uc2/func_80146AFC.c
  *         --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077_after  -> MATCH (40 ins)
  */
 

@@ -40,7 +40,7 @@ source-steerable") contradicts §10 — Phase 18 reconciles it. So: **existing-k
   - func_8012B4B8 (hoist-remat, §10 Residual B): **94 vs 84 target, 88 mismatched** — mine spills an extra
     callee-saved reg (`s2`) + over-emits the `mtx=D_800AE620` struct-copy / `arg0+0x20` reload. Harder.
 - [x] **T1 — DECISIVE GATE ✓ 2026-06-20.** Replayed §10 under `match_one` on func_8012B8E4 (full detail in
-  `.run/p18/T1_findings.md`). **§3-T4 branch-polarity invert closed 24→21** (a real §10-family win the permuter
+  `scratch:p18/T1_findings.md`). **§3-T4 branch-polarity invert closed 24→21** (a real §10-family win the permuter
   couldn't measure). The residue is the **$s0↔$s1 swap** of the two `ratan2`-call-crossing pseudos — **pinned
   to `global.c:allocno_compare`** (density = `log2(n_refs)·n_refs/live_length·size`; tie = allocno#), NOT
   local-alloc. Ruled out: statement-order (no effect), coupling (regressed 71), **`-O3` (identical alloc)**.
@@ -49,7 +49,7 @@ source-steerable") contradicts §10 — Phase 18 reconciles it. So: **existing-k
   (hoist-remat+struct, 88 mismatched) baselined, deferred to T3/T4. **Refines the Plan-agent premise:** the
   wrong-oracle critique stands (match_one reveals the residue + branch-polarity win), but the headline regalloc
   residue is NOT a documented §10 lever — it's global-alloc ordering (informs the §10-vs-§16 reconcile, T5).
-- [x] **T2 — Xenogears mine ✓ 2026-06-20** (2 bg agents; full synthesis `.run/p18/T2_T3_synthesis.md`).
+- [x] **T2 — Xenogears mine ✓ 2026-06-20** (2 bg agents; full synthesis `scratch:p18/T2_T3_synthesis.md`).
   DECISIVE: Xenogears (independent decomp, IDENTICAL gcc-2.7.2-psx -O2) has **NO C lever** for the call-crossing
   $s0/$s1 ORDER class — no `register`, no asm pins, no permuter; they **ship it as INCLUDE_ASM** (1174 nonmatch).
   Their idioms: **variable-split** (`x`/`x2` for disjoint live-ranges), **width/cast** to dodge reg-swaps,
@@ -146,7 +146,7 @@ hand-matches: func_801399A8 structural + func_8012B8E4 pinned), 136/136.
 - [x] **Step 3a — validate the pin recipe** (task #10): func_8012B8E4 byte-gated (the hard swap case) +
   func_801399A8 (structural). The recipe is a TOOLKIT (most fns need reconstruction, not pins; swaps are rare).
   Sufficient to teach; the WAVE validates breadth.
-- [x] **Step 3b — teach the wave + calibrate ✓ 2026-06-20.** Upgraded wave (`.run/harvest_wave_3b.js`) teaches the
+- [x] **Step 3b — teach the wave + calibrate ✓ 2026-06-20.** Upgraded wave (`scratch:harvest_wave_3b.js`) teaches the
   §17 TOOLKIT (triage match_one diff → reconstruct / array-decay / register-pins+barrier; mandatory canonical-sig).
   **Calibration: 16 fresh tractable reach-134 targets → 9 verified whole-binary = 56% close-rate** (vs Phase-17's
   33%). Moves used: 2 pins (func_8012CB64, func_801468C8), 2 array-decay (func_80149544/584), 5 reconstruct.
@@ -162,7 +162,7 @@ hand-matches: func_801399A8 structural + func_8012B8E4 pinned), 136/136.
   stale `M2C_UNK func_X()` sibling-decl conflict (func_8012A418 — fixable by reconciling the sibling's forward decl),
   base-draft-not-final (func_80131CA8 — re-draft). 1 transient API-Overloaded error (func_8012C2D0 — retriable).
 - [x] **Step 1 — bounded wave + recovery ✓ 2026-06-20** (Drew chose bounded ~40, full-247 → Phase 19).
-  Step-1 wave (`.run/harvest_wave_p18s1.js`, 31 tractable reach-134 targets, +embedded canonical callee sigs
+  Step-1 wave (`scratch:harvest_wave_p18s1.js`, 31 tractable reach-134 targets, +embedded canonical callee sigs
   +call-site-cast/re-validate): **match_one 28/31 (90%)**, whole-binary **22 verified** (18 propagated ×134 +
   4 local REAL: func_80168664/AD0C/BA10 membership<134, func_8012A418 local-type body). Moves: 7 pins, 5 barrier,
   1 array-decay, 2 call-site-cast, the rest reconstruct. **Fleet 55.94% → 56.64%** (+0.70%), 136/136, dedup 1450/0.
@@ -177,13 +177,13 @@ hand-matches: func_801399A8 structural + func_8012B8E4 pinned), 136/136.
 
 ## ▶ STEP-3b RUNBOOK (everything the new session needs to act)
 
-**Immediate first action:** author an upgraded wave script (start from `.run/harvest_wave_s4.js`) whose
+**Immediate first action:** author an upgraded wave script (start from `scratch:harvest_wave_s4.js`) whose
 per-target agent prompt teaches the **§17 TOOLKIT**, then run a SMALL calibration (~10-20 targets) to measure
 the new whole-binary close-rate before scaling (probe-before-investing). `/effort ultracode` is ON → launch via
 the **Workflow** tool. Pause+prompt Drew before a big scale-up (R27).
 
 **The recipe to teach agents (cookbook §17 — read it; this is the summary):** reconstruct each fn from
-`.run/ghidra_c/<fn>.c` (cached Ghidra-C, 300 fns) + its target `.s`, then triage the `match_one` diff:
+`scratch:ghidra_c/<fn>.c` (cached Ghidra-C, 300 fns) + its target `.s`, then triage the `match_one` diff:
 - pure structure / arg-forwarding wrapper → **clean reconstruction** (match field + statement order; `for`-loop
   for counted scans gets the delay-slot schedule; §2-T2 statement order for adjacent independent ops).
 - a stack buffer passed to a callee → **array-decay**: declare `T buf[N]`, pass `buf` (NOT `&buf`/`buf.w`/
@@ -212,16 +212,16 @@ A=asm/ov_SC01_077/nonmatchings/ov_SC01_077
 .venv/bin/python tools/dedup_propagate.py --addr 0x<ADDR> --source-overlay ov_SC01_077   # ×134, per-overlay gated
 make check-all      # 136/136 byte-identical   ·   make report → docs/progress.fleet.md (fleet %)
 ```
-(A `match_one` standalone diff harness with configurable cc1/flags is at `.run/p18/mo.py` if needed.)
+(A `match_one` standalone diff harness with configurable cc1/flags is at `scratch:p18/mo.py` if needed.)
 
 **Worked examples (durable + committed):** `src/shared/engine_core.h` → `DEFINE_func_8012B8E4` (the pins +
 barrier recipe) and `DEFINE_func_801399A8` (the for-loop/structural recipe). Scratch originals:
-`.run/p18/variants/b8e4_pin8.c`, `.run/drafts-p18-t6/func_801399A8.c`. Give agents these two as templates.
+`scratch:p18/variants/b8e4_pin8.c`, `scratch:drafts-p18-t6/func_801399A8.c`. Give agents these two as templates.
 
-**Staged assets:** `.run/harvest_wave_s4.js` (the wave script to upgrade — 40 targets), `.run/probe_targets_s4.json`
+**Staged assets:** `scratch:harvest_wave_s4.js` (the wave script to upgrade — 40 targets), `scratch:probe_targets_s4.json`
 (bucketed: STRUCTURAL_MISS 25 / PERMUTER_CLASS 12 / VOID_VALUE_MISUSE 2 / SIG_FIXABLE_KR 1 — NOTE most are
-single-$s0, i.e. reconstruction not pins; true $s0/$s1 swaps are rarer), `.run/ghidra_c/` (300 cached Ghidra-C),
-`.run/p18/T1_findings.md` + `.run/p18/T2_T3_synthesis.md` (the analysis). Regen Ghidra-C via
+single-$s0, i.e. reconstruction not pins; true $s0/$s1 swaps are rarer), `scratch:ghidra_c/` (300 cached Ghidra-C),
+`scratch:p18/T1_findings.md` + `scratch:p18/T2_T3_synthesis.md` (the analysis). Regen Ghidra-C via
 `tools/ghidra_scripts/DecompileFunctions.java` (headless, no /mcp) if a fn isn't cached.
 
 **Fleet baseline (this session's close):** byte-identical **191,217 / 344,010 = 55.58%**, 136/136, ~1424 dedup

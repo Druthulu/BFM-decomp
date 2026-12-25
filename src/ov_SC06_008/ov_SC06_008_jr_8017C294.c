@@ -7061,7 +7061,7 @@ void func_80183DB8(s32 p)
 /* func_80183E24 @ ov_SC02_016 (subseg ov_SC02_016_jr_8017DC70) — 85 ins.
  *
  * GATE: .venv/bin/python tools/match_one.py func_80183E24 --binary ov_SC02_016 \
- *         --src .run/wave-s40/ov_SC02_016/func_80183E24.c
+ *         --src scratch:wave-s40/ov_SC02_016/func_80183E24.c
  *
  * Exemplar of an OPEN-ONLY h_norm cluster (9 members). Real TU is
  * src/ov_SC02_016/ov_SC02_016_jr_8017DC70.c — the immediate NEXT function in that
@@ -7189,7 +7189,7 @@ extern void func_8014BC44(Unkstruct_80126B58 *a0, s32 a1);
  *     `void func_80151664(s32)` definition is `conflicting types` everywhere).
  *     So: cookbook idiom 9 — cast at the CALL SITE, never touch the decl:
  *         ((void (*)(s32))func_80151664)(a0)
- *     The .run/ghidra_c seed shows `FUN_80151664()` with no argument and is WRONG
+ *     The scratch:ghidra_c seed shows `FUN_80151664()` with no argument and is WRONG
  *     here; the .s wins. This is the single instruction the previous draft missed.
  *
  *  2. `sb $v0, 0xA8($a0)` uses $a0 — NOT $s0 — as its base, and lands in the jal's

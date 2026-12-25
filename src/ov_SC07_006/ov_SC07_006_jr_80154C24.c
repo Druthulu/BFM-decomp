@@ -2035,7 +2035,7 @@ SVECTOR *aF80156600(void* _arg0) __asm__("func_80156600");
 //     ($s2 = &D_801151E0[i], $s0 = i*8, $s1 = i) and strength-reduce $s2 to an `addiu 4`.
 //
 // TU-plumbing notes (this is the revision that should BANK; the older
-// .run/drafts-sc07006-fresh-* copies match_one-MATCHed but were struct-walled, §23 case 3):
+// scratch:drafts-sc07006-fresh-* copies match_one-MATCHed but were struct-walled, §23 case 3):
 //   * `S8` / `B8` are ALREADY defined in src/shared/engine_types.h (Phase-22 type-lift), which
 //     engine_core.h includes — a local `typedef ... S8;` is a hard C89 redefinition error in the
 //     TU. They are therefore emitted only under `#ifndef BFM_ENGINE_TYPES_H` so the draft still

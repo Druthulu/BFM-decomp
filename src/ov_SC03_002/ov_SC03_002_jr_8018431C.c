@@ -3629,7 +3629,7 @@ void func_801851A0(void *a0) {
  * (verified: match_one MATCH 31/31 with and without the alias).
  *
  * ORACLE: .venv/bin/python tools/match_one.py func_801851DC \
- *           --c .run/s7/ov_SC04_018/func_801851DC.c \
+ *           --c scratch:s7/ov_SC04_018/func_801851DC.c \
  *           --asm-subdir asm/ov_SC04_018/nonmatchings/ov_SC04_018_jr_8017AE2C  -> MATCH (31 ins)
  *
  * P39 T6.c2: alias removed; this TU's decl (`extern s32 func_801851DC(void *a0)`) now

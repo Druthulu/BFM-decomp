@@ -3200,7 +3200,7 @@ extern void func_8014BC44(Unkstruct_80126B58 *a0, s32 a1);
  *     `void func_80151664(s32)` definition is `conflicting types` everywhere).
  *     So: cookbook idiom 9 — cast at the CALL SITE, never touch the decl:
  *         ((void (*)(s32))func_80151664)(a0)
- *     The .run/ghidra_c seed shows `FUN_80151664()` with no argument and is WRONG
+ *     The scratch:ghidra_c seed shows `FUN_80151664()` with no argument and is WRONG
  *     here; the .s wins. This is the single instruction the previous draft missed.
  *
  *  2. `sb $v0, 0xA8($a0)` uses $a0 — NOT $s0 — as its base, and lands in the jal's
@@ -5131,7 +5131,7 @@ extern void func_80181DDC(s32 a0);
  *   fleet-canon extern in THIS TU (line 335: `extern void guess_WorldToScreenFlag(s32 a0);`, file scope,
  *   already in effect before this function) conflicts on both arity and return axis. Per §161c,
  *   do NOT add a second extern; cast the existing symbol at the call site instead.
- * - Ghidra seed at .run/ghidra_c/func_80180B7C.c confirms the callee set and control flow
+ * - Ghidra seed at scratch:ghidra_c/func_80180B7C.c confirms the callee set and control flow
  *   (verified address-matched: FUN_80185dd8, calls FUN_8012be54/bee8/b8a4/b608/b178/8765c/877e4/
  *   efb8/c098) -- used only to cross-check, not copied verbatim (Ghidra's decompile is
  *   -O0-shaped and not reg-alloc-accurate).

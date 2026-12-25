@@ -61,7 +61,7 @@ arithmetic scales (R14/R35).** Every prior "structural wall" (B2, SC07, pin-cras
 > **Tasks 1, 2, 3, 6 DONE.** Remaining: **Task 4** (member harvest behind each crack + grinder
 > family-warm-start + the 2 Phase-22 grinder bug-fixes), **Task 5** (fleet Ghidra-C prefetch — needs
 > `/mcp`, R23/R29), **Task 7** (burn-down tracker + ROI-gated close).
-> **THE HIGHEST-VALUE NEXT MOVE:** bank the 12 preserved giants in `.run/giants/p29t3_README.md` — all
+> **THE HIGHEST-VALUE NEXT MOVE:** bank the 12 preserved giants in `scratch:giants/p29t3_README.md` — all
 > match_one-MATCH or near, each with its exact blocker and a cheapest-first order (`func_8013FAF8` 312 =
 > pure def-sig plumbing is the best value). They cost ~2.6M agent tokens; banking is plumbing, not drafting.
 > **Also carried:** the 2 local-type-blocked cores (`func_8014E284`, `func_80137DD4`) need the
@@ -167,10 +167,10 @@ arithmetic scales (R14/R35).** Every prior "structural wall" (B2, SC07, pin-cras
       **So the prefetch is per-overlay, not fleet-wide.** Greedy cover: importing **ONE overlay
       (`ov_SC06_018`) unlocks 54 fresh families = 1.59pp**; imports 2–8 add only +0.59pp combined
       (ov_SC03_015/ov_SC07_006/ov_SC03_124/ov_SC06_029/ov_SC02_011/ov_SC03_094/ov_SC04_011), leaving a
-      632-family long tail. Ranked ready-list: `.run/autopsy/t5_ready.json`.
+      632-family long tail. Ranked ready-list: `scratch:autopsy/t5_ready.json`.
       **EXECUTED:** MCP stopped (R23, save succeeded) → `ghidra_import_raw.sh …/SC06.CD.dir/FILE_018.dir/
       0.4.dec 0x80128158 ov_SC06_018` → `DefineFunctions` → `DecompileFunctions` over the **101 uncached
-      substantial stubs** (`.run/ov_SC06_018_funcs.txt`, 17,723 ins; largest `func_80191C50` 710,
+      substantial stubs** (`scratch:ov_SC06_018_funcs.txt`, 17,723 ins; largest `func_80191C50` 710,
       `func_8019059C` 673, `func_8018F694` 478). **R29: Drew must run `/mcp` after the server restarts.**
 - [~] **Task 6 — Mechanical mass [Ultracode/permuter]** — mega-pool track ✅ COMPLETE (+4,801 members via
       `--fix-def-sig`, §54); **permuter backlog sweep still OPEN** (the close-1..4 drafts). Orig spec:
@@ -182,7 +182,7 @@ arithmetic scales (R14/R35).** Every prior "structural wall" (B2, SC07, pin-cras
       SESSION-16, plan approved 2026-07-24 (plan mirror
       `~/.claude/plans/max-effort-set-plan-reactive-gem.md`). The SESSION-15 audit measured the wave
       bottleneck as INTEGRATION (~92% of drafts byte-correct, ~27% bank) — 36 stranded byte-correct
-      reach-138 drafts sit in `.run/drafts-s15` (18) + `.run/drafts-s14r` (18), all `ov_SC07_006`.
+      reach-138 drafts sit in `scratch:drafts-s15` (18) + `scratch:drafts-s14r` (18), all `ov_SC07_006`.
       Sub-tasks: **T1** instrument the probe ✅ · **T2** S0 measure all 36 [KILL GATE A] ·
       **T3** reproduce the ladder as a baseline · **T4** extend `recover_integration.py` into the
       tiered driver · **T5** run the T0/T1 stages [KILL GATE B] · **T6** class-1 de-macroize probe
@@ -254,7 +254,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 - **2026-07-18 — jtbl 8-align fix OPENED (Fable5 Max, plan approved).** Plan mirror:
   `~/.claude/plans/fable5-max-set-jtbl-ancient-marble.md`. **⚠️ CORRECTION of the session-2 checkpoint's
   half-pin (R35/R14 — do NOT re-trust it): the claim "cc1 AND maspsx both emit the jtbl `.align 2`" is
-  INVERTED, and both preserved probes (`.run/probe_jtbl_{cc1,maspsx}.s`) are VACUOUS (empty `j $31` fn, no
+  INVERTED, and both preserved probes (`scratch:probe_jtbl_{cc1,maspsx}.s`) are VACUOUS (empty `j $31` fn, no
   jtbl).** True chain (byte-grounded this session): **(1)** Sony cc1 emits `.align 3` before EACH jump table
   in `.rdata` (clean `jr_8012ACE0.o` has `.rodata` sh_addralign=8 w/ a single 51-entry table); **(2)** maspsx
   passes `.align` through VERBATIM (`maspsx/__init__.py:872-873` output catch-all; the L435-437 `continue` is
@@ -271,7 +271,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   `_a.c` duplicate stub — byte-witnessed in bank_func_80131340.log). Isolation is NOT general (as aligns
   section-relative; a 4-mod-8-start multi-table object mis-pads internally) — kept as NON-CONTIGUOUS fallback.
 - **✅ 2026-07-18 — jtbl §8e fix BUILT + fleet-neutral (Steps 1-3 of the approved plan).** Honest probes
-  persisted (`.run/probe_jtbl/verdict.md` + objdumps; the vacuous pair deleted): cc1 `.align 3` per table
+  persisted (`scratch:probe_jtbl/verdict.md` + objdumps; the vacuous pair deleted): cc1 `.align 3` per table
   (2 tables → 2 aligns, byte-listed), maspsx verbatim passthrough in situ, **the +4 pad materialized at object
   rodata 0xCC** (0xE4 verbatim), as-controls (bare rodata → Al=4; +`.align 3` → Al=8). Built: NEW
   `tools/jtbl_rodata_pads.py` (spec-driven align→pad-bytes replacement; guards byte-tested rc=1 ×3; pad=4
@@ -287,7 +287,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 - **✅ 2026-07-18 — func_80131340 (424) BANKED ×1 — the first 4-mod-8 non-first jtbl bank ever (§8e live).**
   Draft spliced at the L1635 slot (stub 0, def 1); `jtbl_carve --func func_80131340` → merged span
   `0xaff20..0xb0000` + `JTBL_PADS := 0,0` (stale-.o auto-invalidated); `make extract` + whole-binary gate
-  → **[ OK ] d19c9580 == check** (build log `.run/bank_80131340_build.log`). Production object proof:
+  → **[ OK ] d19c9580 == check** (build log `scratch:bank_80131340_build.log`). Production object proof:
   `.rodata` 0xE0 / Al=4 / table 2 TIGHT at 0xCC — the filter ran in the real pipeline. NEXT: Step 5
   — ×137 family sweep (`jtbl_family_bank --raw`).
 - **✅ 2026-07-18 — func_80131340 family COMPLETE ×138 (the §8e mechanism's ×N proof): 137/137 siblings
@@ -326,14 +326,14 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   **0 REGALLOC walls**; all failure modes recoverable tooling (-O0 flag / already-banked / template /
   type-lift plumbing). Verdict + byte evidence → `docs/calibration.md` (swing RESOLVED section) +
   `docs/decision-log.md` (R31). §52b caveat: masked-MATCH is a candidate — Task 2a whole-binary-gates
-  the -O0 split rollout. Run artifacts in `.run/probe29/`.
+  the -O0 split rollout. Run artifacts in `scratch:probe29/`.
 - **2026-07-16 — Task 2 (Arm B tail) DONE.** Resumed the interrupted comprehensive `--band all` sweep as
   3 band-bounded passes (substantial/mid/tiny, `--allow-pins`, each exit 0 — the SIGTERM lesson) →
   **748 member-matches banked** across the 4 `files=1` SC07 tail overlays (010 +381, 011 +361, 006 +3,
   007 +3), each whole-binary-gated by `harvest_verify` (G3/P9). R22 clean-fleet **140/140 byte-identical**;
   fleet instr 70.2→70.4% / distinct 51.9→52.3% / fn-count 84.73→84.94%; audit-binaries OK, dedup 1840/0,
   main 143dbb89, 0 NON_MATCHING (G4). Verified pure-reduction (0 new/dup stubs, R14/H5). Logs
-  `.run/armB_tail_{substantial,mid,tiny,checkall}.log`. NEXT: Arm A (-O0 cluster carve) + item (c).
+  `scratch:armB_tail_{substantial,mid,tiny,checkall}.log`. NEXT: Arm A (-O0 cluster carve) + item (c).
 - **✅ 2026-07-16 — Task 6 tiny-IMM mega-pools CRACKED (+4,801 members).** `0x80131eec` (2887) +
   `0x80130d0c` (2679) went from **1/4966 (0.0%)** to **pool1 2331/2470 (94%) + pool2 2470/2496 (99%) =
   4,801 banked**. Root cause (byte-proven after 3 masked-metric mis-reads — R14/R35, see decision-log):
@@ -386,8 +386,8 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 > **THE TEED-UP NEXT TASK (Drew-directed): the jtbl 8-align tooling fix** — unblocks the 4 remaining giants
 > (`func_80131340`/`func_80159C84`/`func_8013C414`/`func_8013F350`), ceiling ≈ **+1 to +1.5pp instr** (biggest lever
 > left). Root cause HALF-PINNED (do not re-derive): cc1 AND maspsx both emit the jtbl `.align 2` (correct) — the
-> +4B 8-align pad is a downstream `as`/`ld_interleave` artifact. **START from `.run/giants/p29t3_README.md`** (the
-> STATUS section — full findings, probes at `.run/probe_jtbl_*.s`) + cookbook §8/§8a. Step 1: pin `as` section-align
+> +4B 8-align pad is a downstream `as`/`ld_interleave` artifact. **START from `scratch:giants/p29t3_README.md`** (the
+> STATUS section — full findings, probes at `scratch:probe_jtbl_*.s`) + cookbook §8/§8a. Step 1: pin `as` section-align
 > vs interleave; Step 2: fix jtbl_carve to pack the non-first jtbl 4-aligned; Step 3: prove x137 on func_80131340
 > before scaling. Also open: Task 6 permuter backlog, Task 5 Ghidra prefetch (needs /mcp), Task 7 ROI-close.
 - **2026-07-17 — Task 3 core-crack wave: 13 agents → 7 MATCH → 5 BANKED ×1.** Ultracode `worker_wave`
@@ -407,7 +407,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   targeted `dedup_propagate --addr <banked>` at the end.** (2) **A reverted src needs a RE-EXTRACT**
   (R22 corollary): `git checkout -- src` left `asm/` in the banked state (no `.s` for banked fns) →
   `corpus.CorpusError: 5 stub(s) have NO .s on disk` (R34's second oracle caught it — working as designed).
-  (3) **`gate_stage`'s default `.run/harvest_verified.txt` ACCUMULATES across runs and its CLI exposes no
+  (3) **`gate_stage`'s default `scratch:harvest_verified.txt` ACCUMULATES across runs and its CLI exposes no
   `--verified-out`** → it reported a **phantom `banked:1`** for a function still stubbed in src (stale
   residue of a reverted run). **Trust the SOURCE, not the report** (R32/R35 class — still armed).
   **Sequencing law learned: COMMIT the cheap verified banks BEFORE the expensive propagate**, else every
@@ -427,7 +427,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   *plumbing* (def-sig / rodata-island / decl-conflict), each blocker NAMED. **`func_8013C414` only matched
   because of the new `worker_wave --o0` fix** — against an -O2 self-check a -O0 target can never match
   (the §53/§54 wrong-build-step trap, Task-1's "~3%" artifact). Drafts + exact blockers + a suggested
-  cheapest-first bank order → **`.run/giants/p29t3_README.md`** (12 drafts, tracked; ~2.6M agent tokens
+  cheapest-first bank order → **`scratch:giants/p29t3_README.md`** (12 drafts, tracked; ~2.6M agent tokens
   to reproduce — do NOT re-draft, bank them).
   **(b) The §53 `has_mid_jr` INTERLOCK — BUILT + negative-control-proven** (`c91611529`): `family_sweep`
   now refuses to sweep a `has_mid_jr` family carve-less, names `jtbl_family_bank`, and states that a 0%
@@ -450,7 +450,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   **9/9 -O0 members in ov_SC07_010** whole-binary → **the -O0 cluster masked-MATCHes ARE real banks
   (§52b fact)**. R22 clean-fleet **140/140 byte-identical**; fleet 70.4% instr / 52.3% distinct / 84.94%
   fn-count; dedup 1840/0; main 143dbb89. Full -O0 fleet rollout DEFERRED (splat wall on 3/4 + jr-embedded
-  on 134 + ROI vs Task 3/6). R31 writeup in `docs/decision-log.md`. Logs `.run/armA_*`.
+  on 134 + ROI vs Task 3/6). R31 writeup in `docs/decision-log.md`. Logs `scratch:armA_*`.
 - **✅ 2026-07-17 — Task 4 giant-bank #1: `func_8013FAF8` (312) BANKED ×1 in ov_SC01_077** (whole-binary
   byte-identical; R22 clean-fleet **140/140**). The README billed it "pure def-sig plumbing" but it was a
   **multi-symbol reconciliation** (3 data + 2 fn conflicts, ~5 gate iterations) — distilled to cookbook **§56**.
@@ -462,7 +462,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   `((s32*)&sym)[i]`) — forces the load width regardless of decl signedness, keeps the TU decl untouched,
   propagation-safe. No CSE-hoist across 5 uses. **(3)** 2 fn-extern conflicts (`func_8013FFD8` s16 arg0,
   `func_80141100` int(int)) → reconciled draft decl to the TU def + byte-neutral call-site cast. Still MATCH
-  312/312. Stubs 138→137, defs 1, 0 NON_MATCHING (G4). Resolved draft `.run/drafts_faf8/func_8013FAF8.c`.
+  312/312. Stubs 138→137, defs 1, 0 NON_MATCHING (G4). Resolved draft `scratch:drafts_faf8/func_8013FAF8.c`.
   **NEXT:** giant #2 `func_80131340` (424, _jr_8012ACE0.c — in-TU-verified twice, earlier "gate reject" was a
   §55b propagate-damage artifact; re-gate on the clean tree). Propagation of all banked giants = batched (§55b).
 
@@ -473,7 +473,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   Rec9→u8 cast-at-use). `func_8015B950` (271, jr) + `func_8013B83C` (272, jr-O0) — MATCH but DEFERRED on
   real walls (8015b950 = def-side register-threading: canonical (void) vs def-reads-$a0, thin-wrapper caller
   func_8015BEE4 forwards $a0 implicitly, pin perturbs codegen; 8013b83c = Arm-A -O0 sweep-block + -O0 jr-isolation
-  gap). Both preserved+characterized (.run/giants/wave_func_*.c, R20). **Near (permuter/Fable5 fuel, rich probes):**
+  gap). Both preserved+characterized (scratch:giants/wave_func_*.c, R20). **Near (permuter/Fable5 fuel, rich probes):**
   func_8012956C (15), func_8013D53C (27, CSE address-merge — literal-probe gives structural match, family-wide),
   func_80175DA8 (30), func_80135EB0 (36, jr). **Permuter:** func_8014D820 33→27 (regalloc-order wall → Fable5
   seed, preserved). **CRACK-WAVE SWEEP LESSON (new memory + §-note):** a freshly-cracked exemplar is draft-ov077
@@ -507,7 +507,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   per-sibling decl-conflict (see BUILD SPEC below). (2) 8013d53c family — void* def-sig caller-decl thread per
   sibling. (3) 801412a8 — §29 narrow-u16-param def-side wall (caller decl int; matching adds masking). (4)
   permuter/Fable fuel: 8014d820 (11), 80175da8 (11), 80175ab8 (58), 80178004 (39). Drafts in
-  .run/giants/{wave2_,fable_,*.close11}*.
+  scratch:giants/{wave2_,fable_,*.close11}*.
 
 - **▶ NEXT-SESSION BUILD SPEC — the sweep DECL-NORMALIZE enhancement (Drew-directed 2026-07-18; effort Max).**
   **The problem, byte-verified:** `family_sweep --hseq` templates the banked function F's DEF into each sibling
@@ -533,7 +533,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   type-lifted-needed — lift Blk_8016CBC0 + Mtx8_8016CBC0 first, byte-neutral, like 8012956c). 8013D53C is a
   DISTINCT class (void* def-sig where the sibling CALLER declares/calls F(void) — needs the def-sig+caller thread,
   not this pass). Reproduce a failure fast: `family_sweep --hseq --only 0x801670E4`, then manually splice a
-  `.run/sweep/<ov>/func_801670E4.c` staged draft into the sibling stub + `make build BINARY=<ov>` to read cc1.
+  `scratch:sweep/<ov>/func_801670E4.c` staged draft into the sibling stub + `make build BINARY=<ov>` to read cc1.
   Est. reward: ~+300-400 members (801670e4 + 8016cbc0 + the residual SC07 tails) ≈ +0.7pp. Cookbook §-note when done.
 
 - **✅ 2026-07-18 — DECL-NORMALIZE ENHANCEMENT BUILT + VALIDATED: func_801670E4 family 4→137/137 (+133 banked, 0 failed).**
@@ -618,7 +618,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   (R35 — the Jul-14 digest still listed this phase's already-banked families as draftable): 14 draftable
   (ov077-STUB) families; 11 with 138-fleet reach dispatched to xHigh drafters (cached Ghidra-C + m2c + §31 +
   `match_one`). **9 MATCH / 2 near** (`func_8014D820` close-11 intrinsic-sched wall, `func_8012E364` close-22
-  div-block regalloc — both preserved `.run/giants/wave_*`, R20). **Banking = the §55b reality (new cookbook
+  div-block regalloc — both preserved `scratch:giants/wave_*`, R20). **Banking = the §55b reality (new cookbook
   §58):** all 9 `match_one` MATCHes gate-failed on INTEGRATION, 0 codegen — `match_one` compiles STANDALONE so
   it is blind to (a) Ghidra symbol names (DAT_/PTR_DAT_ vs splat D_), (b) def-sig conflict vs the fleet
   (draft sig is byte-truth; the engine_core `void` is a stale stub-era guess — canon_sig_reconcile forcing
@@ -718,7 +718,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   ov_SC01_000 → **10/10 MATCH**, but the tail is thin: **6 -O2 cores banked ×1** (`b6549a5f6`, reconciled: func_80142C84
   cast + func_80143994 s32-cast; R22 clean-fleet 140/140), the 6 -O2 **×138 propagation banked 0** (per-family §59
   reconcile bottleneck — deferred to Task-14 gate_stage-ladder enrichment), and the **4 -O0 cores didn't bank** (the
-  ov_SC01_000 -O0-build wall; drafts in .run/drafts_wave4/). **The non-MCP cached substantial crack-fuel is now
+  ov_SC01_000 -O0-build wall; drafts in scratch:drafts_wave4/). **The non-MCP cached substantial crack-fuel is now
   DRAINED** (waves 1-4). Remaining crack levers are all gated: -O0-cluster rollout, jr (jtbl path), or uncached/absent
   (need a Ghidra-C prefetch → overlay import → /mcp). **→ PIVOT to the permuter-automation program (Tasks 12-14,
   Drew-directed): make the offline permuter+ILS pipeline self-improving so it drains the backlog + the deferred
@@ -732,7 +732,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   telemetry now FLOWS: `masked_diff.structured_diff()` (per-instruction masked residual) + `match_one --json`
   ({status,closeness,nins,residual}) + `backlog` fields `residual`/`passes_tried` + `gate_stage` logs the
   residual on every near/fail (verified end-to-end: a near-miss's [idx,mine,tgt] residual lands in
-  backlog.jsonl) + grinder durably saves the winning C to `.run/permuter-winners/` BEFORE banking (the lost-3-wins
+  backlog.jsonl) + grinder durably saves the winning C to `scratch:permuter-winners/` BEFORE banking (the lost-3-wins
   lesson). **NEXT (fresh session): Task 13 (A+B — deterministic residual→class classifier + LLM-batch autopsy that
   routes each plateau to missing-transform/mis-classified/seed-structural/wall + extends `permuter_weights`), then
   Task 14 (C+D — enrich `gate_stage`'s ladder with §57/§59 so more wins auto-integrate + grinder auto-R22 every N
@@ -856,7 +856,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   `family_sweep`, and is **NOT in `gate_stage`** — the same gap the arity pre-pass had.
   **(3) local-type redefinition** (from the Task-14 set). **So the ladder needs THREE stages; today only
   the arity pre-pass landed.** Ranked by what they unblock here: jtbl-drift (10/12) > self-decl (2/12) >
-  type-lift. **All 12 drafts PRESERVED at `.run/giants/t5wave_*` (R20) — genuine cracks with per-function
+  type-lift. **All 12 drafts PRESERVED at `scratch:giants/t5wave_*` (R20) — genuine cracks with per-function
   lever notes; do NOT re-draft.** Cookbook **§61a**. **Method note:** `make build | grep -i error` MISSED
   the real failure TWICE (the `jtbl_rodata_pads` line contains no "error" token; and the build failed at a
   later stage than the warnings I was reading) — **check `rc`, read the tail unfiltered.**
@@ -886,7 +886,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   files (§61's own constraint, which I had ignored). (b) being in a `_jr_*` TU ≠ having a table — only
   4 of 8 wave drafts actually reference a `jtbl_`. Cookbook **§61a corrected + §61b**.
   **Tree restored byte-identical; nothing banked this round; `func_80135A4C`'s manual bank was reverted
-  with it** (its draft is preserved at `.run/giants/t5wave_*`, re-bankable by the recipe in minutes).
+  with it** (its draft is preserved at `scratch:giants/t5wave_*`, re-bankable by the recipe in minutes).
 
 - **✅ 2026-07-21 — jtbl prep MOVED INTO `harvest_verify` — it BANKS automatically; new blocker named.**
   Implemented the carve-must-follow-splice law where the splice actually happens: `_jtbl_prep()`
@@ -909,7 +909,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   catch. Reverted; **clean-fleet re-verified 140/140**, tools-health OK (dedup 1848/0). Also cleared
   my ladder scratch dirs, which were tripping `audit-cdecl` (it scans draft dirs; agent drafts carry
   `\`-continuations it can't parse — NOT a corpus defect).
-  **All 12 wave cracks preserved at `.run/giants/t5wave_*`.** Commits `96d1324ac`, `aa1b8b3c1`.
+  **All 12 wave cracks preserved at `scratch:giants/t5wave_*`.** Commits `96d1324ac`, `aa1b8b3c1`.
 
 - **✅ 2026-07-21 — jr_inventory ownership INVESTIGATED (the tool was RIGHT) + the CLEAN-REBUILD
   BLOCKER that stops all jtbl banking.** Drew asked to fix `jr_inventory` and bank the 9. Root-caused
@@ -934,7 +934,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   **MEASURED (do not re-derive):** of 11 preserved cracks exactly **ONE** (`func_80135A4C`) reaches
   byte-identical through the carve path; the other 4 table-bearing ones fail **one-at-a-time too**, on
   PLUMBING (§57 self-decl et al), not the carve. **Tree reverted; clean-fleet 140/140; nothing banked.**
-  All 12 cracks preserved at `.run/giants/t5wave_*`. Commit `41d65af73`.
+  All 12 cracks preserved at `scratch:giants/t5wave_*`. Commit `41d65af73`.
 
 > **🛑 SESSION-6 CHECKPOINT (2026-07-21, superseded by SESSION-7 below) — Task 13A/13B.**
 > The classifier + the targeting finding: of the **972** grinder-admissible records only **75 (7.7%)**
@@ -959,7 +959,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 >   **340 (7.72pp) are already-attempted/walled**, **1,058 (5.40pp) fresh**, and the 877 needing a
 >   prefetch have **median 1 member** (overlay-unique) → prefetch is PER-OVERLAY, one import ≈ 1.59pp.
 > * **The wave** (`a7f3fce4c`): 12 agents, ~2M tokens → **11 MATCH / 1 near**, incl. all 3 giants
->   (710/673/478). **Gate banked ZERO.** All 12 preserved at `.run/giants/t5wave_*` — **DO NOT re-draft.**
+>   (710/673/478). **Gate banked ZERO.** All 12 preserved at `scratch:giants/t5wave_*` — **DO NOT re-draft.**
 > * **jtbl campaign** (`96d1324ac`, `aa1b8b3c1`, `41d65af73`): the carve-must-follow-splice law
 >   implemented in `harvest_verify` (temporary splice → carve → isolate → un-splice → re-extract →
 >   re-derive stub map). `jr_inventory`'s ownership assertion was **RIGHT** — it caught MY stranded
@@ -1023,7 +1023,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   fleet mover is the sweep below).
   **▶ THE UNFROZEN WORK, ranked:** (1) `func_80135A4C`'s family is **138 members / PURE / 24,978 ins ≈
   +0.19pp** — sweep it via `jtbl_family_bank` (§53 carve law; `has_mid_jr: true`). (2) The **9 remaining
-  preserved t5wave cracks** (`.run/giants/t5wave_*`, ~2M agent tokens — do NOT re-draft): of the 11, one
+  preserved t5wave cracks** (`scratch:giants/t5wave_*`, ~2M agent tokens — do NOT re-draft): of the 11, one
   (this one) banks via the carve path and 4 table-bearing ones fail one-at-a-time on §57 self-decl /
   local-type plumbing = **Task 14 stages 2-3**, not the carve.
   **Housekeeping:** killed an orphaned `cc1` from the Jul-21 session that had been burning a full core for
@@ -1127,7 +1127,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 > misled me by 54 ins this session).
 > **Effort:** xHigh is right for the image-level diff (settled shape); prompt **Max** if it becomes
 > non-obvious root-cause work.
-> **Preserved (R20, do NOT re-draft):** all 12 t5wave cracks at `.run/giants/t5wave_*` (~2M agent tokens);
+> **Preserved (R20, do NOT re-draft):** all 12 t5wave cracks at `scratch:giants/t5wave_*` (~2M agent tokens);
 > 10 of them now carry a precise per-function blocker.
 
 - **✅ 2026-07-22 (cont.) — THE RECOMMENDED DIAGNOSIS: there is no image-level difference. The ISOLATION
@@ -1229,7 +1229,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 > PURE, `has_mid_jr:false`, `n_templatable:135`, stages 135, banks **0**) — `n_templatable` is a
 > PREDICTION the gate may refuse. The 2 remaining 700-ins giants are **reach-3** (~0.03pp) — reach, not
 > size, is the multiplier.
-> **6 preserved cracks remain** (2 DIFF, 2 CC1-FAIL, 2 §57 self-decl) at `.run/giants/t5wave_*` — do NOT
+> **6 preserved cracks remain** (2 DIFF, 2 CC1-FAIL, 2 §57 self-decl) at `scratch:giants/t5wave_*` — do NOT
 > re-draft. **Effort:** xHigh for the gate_stage A/B; prompt **Max** if it turns into deep debugging.
 
 - **✅ 2026-07-22 (cont.) — TASK 7 BURN-DOWN + the zero-crack sweep track. Fleet 78.5→78.6% instr ·
@@ -1355,7 +1355,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 >    kill criterion = beat v3 on a 50-fn byte-gated sample. Today makes it *more* interesting:
 >    adaptation-from-a-fresh-exemplar is exactly the task that worked.
 > 3. **Do NOT close P29 on ROI grounds** — the floor is undetermined by the (now-honest) instrument.
-> **CARRIED:** 5 t5wave cracks still blocked (2 DIFF, 2 CC1-FAIL, 1 §57) at `.run/giants/t5wave_*` — do
+> **CARRIED:** 5 t5wave cracks still blocked (2 DIFF, 2 CC1-FAIL, 1 §57) at `scratch:giants/t5wave_*` — do
 > NOT re-draft. **HYGIENE:** a bankless `family_sweep` leaves byte-neutral NSD churn on matched code —
 > `git checkout -- src/` after a 0-bank sweep (§57a NB); 133 such files reverted at this checkpoint.
 
@@ -1363,10 +1363,10 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   thesis MEASURED (it is FAMILY-SPECIFIC, not universal). Fleet 78.4→78.5% instr · 67.1→67.5% distinct ·
   88.14→88.18% fn-count.**
   **Scoping (R33/R35 — corrected the SESSION-10 assumptions vs the bytes via `corpus`):** the ov_SC06_018
-  prefetch (`.run/ov_SC06_018_funcs.txt`) = **95 genuine stubs, ALL with cached Ghidra-C**, all substantial
+  prefetch (`scratch:ov_SC06_018_funcs.txt`) = **95 genuine stubs, ALL with cached Ghidra-C**, all substantial
   (80–710 ins), **94/95 in jr-carve files but only 12 with an in-body jtbl** (83 bank via plain harvest_verify).
   Total family leverage **≈201k ins-instances ≈1.54pp** (confirms Task-5's 1.59pp), concentrated in **5 top
-  shared-region families** (reach 133–138 ≈115k). Manifest `.run/wave_sc06018_scope.json`.
+  shared-region families** (reach 133–138 ≈115k). Manifest `scratch:wave_sc06018_scope.json`.
   **Wave (new `tools/workflows/wave_binary.js`, binary-aware; 8-target calibration, 8 xHigh drafters):
   7/8 match_one MATCH, 1 near** (func_80181468 close=70, regalloc-coalescing → permuter fuel).
   **BANKED (whole-binary byte-gate, R22 clean-fleet 140/140):**
@@ -1414,10 +1414,10 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 >
 > **▶ NEXT (recommended, in order) — the campaign is VALIDATED; scale it:**
 > 1. **The 3 high-reach jtbl families** `func_80135EB0`/`80135260`/`8012AAAC` (reach 138, ≈76k ins ≈+0.58pp) —
->    wave MATCHes are drafted (`.run/drafts-sc06018-calib/`), members.json staged (`.run/jtbl_members_*.json`).
+>    wave MATCHes are drafted (`scratch:drafts-sc06018-calib/`), members.json staged (`scratch:jtbl_members_*.json`).
 >    Path: bank the ov_SC06_018 jtbl exemplar ×1 via the §8e carve (jtbl_carve + JTBL_PADS + harvest_verify;
 >    cookbook §8e / §61c REFUTED-block), commit (jtbl_family_bank needs a clean tree), then
->    `jtbl_family_bank <func> ov_SC06_018 <addr> .run/jtbl_members_<addr>.json` (per-sibling carve+bank).
+>    `jtbl_family_bank <func> ov_SC06_018 <addr> scratch:jtbl_members_<addr>.json` (per-sibling carve+bank).
 >    Also `func_80191C50` ×3 (710-ins jtbl giant, drafted; its `XFER` `\`-macro is fine — cdecl fixed).
 > 2. **The ~87 untested ov_SC06_018 targets** — a full `wave_binary.js` wave (batch ~15–20), then the
 >    gate/bank/sweep ladder (plain harvest_verify for the 83 non-jtbl; jtbl path for the 12). Each fresh ×1
@@ -1425,7 +1425,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 > 3. **The near-miss** `func_80181468` (close=70, regalloc-coalescing) → permuter/grinder fuel.
 > 4. **More per-overlay Ghidra-C prefetch** (Task-5 greedy cover: ov_SC03_015/ov_SC07_006/… each +~0.3–0.6pp)
 >    once ov_SC06_018 is drained — cracking is the fuel generator (SESSION-10 strategic inversion).
-> **CARRIED:** the 5 t5wave cracks (`.run/giants/t5wave_*`) still blocked — do NOT re-draft. The
+> **CARRIED:** the 5 t5wave cracks (`scratch:giants/t5wave_*`) still blocked — do NOT re-draft. The
 > `func_80133AB0` family is a documented per-member wall (do not re-sweep from a single exemplar).
 > **Effort:** ultracode for the waves (breadth); Max for jtbl §8e surgery + synthesis. **Do NOT close P29 on
 > ROI grounds** — the burn-down floor is still undetermined (needs 3 session-close deltas).
@@ -1459,7 +1459,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 
 - **✅ 2026-07-22/23 (SESSION-11 cont., ultracode) — NON-JTBL ov_SC06_018 wave (80 targets, 3 batches of 25/25/30).
   BATCH-1 COMMITTED `57af7ea88`: 8 ×1 + 30 swept = 38 instances; distinct 67.5→67.6%.**
-  Ran `wave_binary.js` over the 80 non-jtbl undrafted stubs (`.run/wave_sc06018_nonjtbl.json`, all reach 2-14
+  Ran `wave_binary.js` over the 80 non-jtbl undrafted stubs (`scratch:wave_sc06018_nonjtbl.json`, all reach 2-14
   modal — 65k leverage ≈0.5pp total, low per-crack yield). **Batch-1: 13/25 match_one MATCH → 8 whole-binary
   banked** (4 plain harvest_verify + 4 via `gate_stage --src-file <jr TU>` — non-jtbl fns in a jr-split file
   need `--src-file`, the same class as the jtbl fix). **4 families swept → 30 members / 13 overlays.** 5 matches
@@ -1467,8 +1467,8 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   **⚠️ gate_stage arity-undo BUG FOUND + FIXED (R33, committed):** the arity pre-pass snapshotted `src/<bin>/*.c`
   BEFORE `_gate1` splices the banks there, so an unbanked draft triggered a snapshot-restore that SILENTLY
   REVERTED the banks (4 lost + recovered). Fix: restore ONLY `src/shared/` (the fleet hazard). `GATE_NO_ARITY=1`
-  was the interim workaround. **RESUME AIDS:** wave args staged `.run/wave_b{2,3}_args.json`; batch-2 drafts →
-  `.run/drafts-sc06018-b2/`; scope `.run/wave_sc06018_nonjtbl.json`. Gate non-jtbl with
+  was the interim workaround. **RESUME AIDS:** wave args staged `scratch:wave_b{2,3}_args.json`; batch-2 drafts →
+  `scratch:drafts-sc06018-b2/`; scope `scratch:wave_sc06018_nonjtbl.json`. Gate non-jtbl with
   `gate_stage --src-file src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c` (or _jr_8019059C for those addrs).
   **⚠️ ROI CAVEAT:** batch-1 = +0.1pp distinct for ~5M tokens (low-reach modal → poor yield). Assess after
   batch 2 whether to run batch 3 or stop the non-jtbl tail. **R22 clean-fleet after batch-2 (can't `make clean`
@@ -1493,16 +1493,16 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 >
 > **▶ NEXT (resume aids all staged) — but WEIGH THE ROI FIRST:**
 > - The non-jtbl tail is **low-yield** (0.1pp/batch of large modal fns). **Recommendation: do NOT grind all 80.**
->   Remaining: batch-2's 20 undrafted (`.run/wave_b2_args.json`) + batch-3's 30 (`.run/wave_b3_args.json`),
->   drafts → `.run/drafts-sc06018-b{2,3}/`. Gate with `gate_stage --src-file src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c`
+>   Remaining: batch-2's 20 undrafted (`scratch:wave_b2_args.json`) + batch-3's 30 (`scratch:wave_b3_args.json`),
+>   drafts → `scratch:drafts-sc06018-b{2,3}/`. Gate with `gate_stage --src-file src/ov_SC06_018/ov_SC06_018_jr_8017C24C.c`
 >   (or `_jr_8019059C` for 0x8019xxxx addrs), then `family_sweep --hseq --source ov_SC06_018 --allow-pins --only <addrs>`.
 > - **Higher-value alternatives:** (a) the **12 batch-1 + growing permuter-fuel nears** (func_8017F0F4 close=2,
->   func_801811DC close=3, func_80189000 close=4, etc. — grinder/permuter_ils, drafts in `.run/drafts-sc06018-b1/`);
+>   func_801811DC close=3, func_80189000 close=4, etc. — grinder/permuter_ils, drafts in `scratch:drafts-sc06018-b1/`);
 >   (b) a **different per-overlay Ghidra-C prefetch** (Task-5 greedy cover: ov_SC03_015/ov_SC07_006 each ~+0.3-0.6pp
 >   of FRESH families — higher-reach than ov_SC06_018's non-jtbl tail); (c) P29 item 4 (family-adapt fine-tune).
 > - **DO NOT close P29 on ROI** (burn-down floor still undetermined). **CARRIED:** the 5 batch-1 deferred matches
 >   (missing-sym/§58/deeper) + the jtbl residuals (func_80135260 %hi-share = permuter seed). `wave_binary.js` is
->   the reusable binary-aware wave; scope `.run/wave_sc06018_nonjtbl.json`.
+>   the reusable binary-aware wave; scope `scratch:wave_sc06018_nonjtbl.json`.
 
 - **✅ 2026-07-23 (SESSION-13, ultracode) — took option (b): ov_SC07_006 reach-138 fresh-exemplar crack-wave
   batch-1. Fleet 78.6→78.7% instr · 67.6 distinct (flat) · 88.22 fn-count (flat); ov_SC07_006 84.6→84.8%.**
@@ -1558,8 +1558,8 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 > - **(b) TOKEN-FREE per-function grind (I am out of agent-wave budget):** permuter/grinder on batch-1's 2 DIFFs
 >   (func_80177940, func_80169228 — incomplete session-limit drafts) + the 7 gate-near reconcile-fails; and
 >   `family_sweep --fix-def-sig` (§54) on the def-side-plumbing fails (func_8014D12C/func_80168070/func_8014CD80
->   — "conflicting types for func_XXXX"). Drafts staged in `.run/drafts-sc07006-b1/`, pool
->   `.run/wave_sc07006_nonjtbl_pool.json`.
+>   — "conflicting types for func_XXXX"). Drafts staged in `scratch:drafts-sc07006-b1/`, pool
+>   `scratch:wave_sc07006_nonjtbl_pool.json`.
 > - **(c) A DIFFERENT lever entirely** — the reach-138 family campaign's easy wins are banked; Task 7's
 >   ROI-gated close now has 3 low-yield data points (ov_SC06_018 non-jtbl ≈0.1pp; ov_SC07_006 reach-138 ≈9 fns).
 > - **DO NOT close P29 on ROI** — burn-down floor still undetermined (needs 3 session-close deltas; this is one).
@@ -1593,11 +1593,11 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 
 > **🔧 SESSION-13 CONT (2026-07-23, ultracode) — 3 parallel streams launched; gate-on-completion pending.**
 > **Stream A — CRACK WAVE RUNNING:** Workflow `w9lidyi5b` drafting **24 fresh (LIVE=138) families** →
-> `.run/drafts-sc07006-fresh/`. Batch/args `.run/wave_sc07006_fresh_b1_args.json`. **ON COMPLETION:** gate
+> `scratch:drafts-sc07006-fresh/`. Batch/args `scratch:wave_sc07006_fresh_b1_args.json`. **ON COMPLETION:** gate
 > each — class-1 self-def blockers via `fix_header_decl --fn <fn> --draft <d> --apply` → `harvest_verify` →
-> `dedup_propagate --addr 0x<a> --recover` → (batch) R22. Full fresh pool (74) in `.run/wave_sc07006_fresh_nonjtbl_pool.json`.
-> **Stream C — PERMUTER WIN:** `func_8014D12C` (fresh-138) cracked score-0 → `.run/perm_d12c_winners/func_8014D12C.c`.
-> Bank it: `fix_header_decl --fn func_8014D12C --draft .run/perm_d12c_winners/func_8014D12C.c --apply`
+> `dedup_propagate --addr 0x<a> --recover` → (batch) R22. Full fresh pool (74) in `scratch:wave_sc07006_fresh_nonjtbl_pool.json`.
+> **Stream C — PERMUTER WIN:** `func_8014D12C` (fresh-138) cracked score-0 → `scratch:perm_d12c_winners/func_8014D12C.c`.
+> Bank it: `fix_header_decl --fn func_8014D12C --draft scratch:perm_d12c_winners/func_8014D12C.c --apply`
 > (its header decl is `void(s32,void*,void*)`; byte-true `s32(s32,u16*,u16*)`) → harvest_verify → dedup_propagate ×138.
 > **Stream B — `fix_header_decl` v2 BUILT + committed:** `--reconcile-externs` fixes CALLEE decls in shared
 > headers too (sources byte-true sig from the draft's `extern`). --check validated (func_80174CB0 → func_80012C6C
@@ -1643,9 +1643,9 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 >    frees the 4 blocked cores here (func_8012B4B8/80175308/8012E138/8012A1BC → +552 stubs) AND a large fleet-wide
 >    fraction (roadmap B4). ⚠️ known-fragile (R32: hard-exited on 81% of its corpus for 4 phases) — verify/fix
 >    its coverage FIRST (R32/R35), then re-propagate the 4 + a fleet sweep.
-> 2. **gate_stage the ~13 staged near/plumbing batch-2 bodies** (`.run/drafts-sc07006-fresh/` — byte-correct,
+> 2. **gate_stage the ~13 staged near/plumbing batch-2 bodies** (`scratch:drafts-sc07006-fresh/` — byte-correct,
 >    integration-blocked) + permuter the 3 nears (func_80177940/8014C6F4/80140D68 close 17/10/27).
-> 3. **Next fresh-138 wave** over the remaining ~59-family pool (`.run/wave_sc07006_fresh_nonjtbl_pool.json`,
+> 3. **Next fresh-138 wave** over the remaining ~59-family pool (`scratch:wave_sc07006_fresh_nonjtbl_pool.json`,
 >    `--rank live --min-live 100`); the GIANT families (150–371 ins) are the biggest untapped wins (I capped at 150).
 > **CARRIED:** func_80169228 (divergent, ×1, do NOT --recover); the 4 local-type-blocked cores (need type-lift);
 > fix_header_decl (narrow use only). **Do NOT close P29 on ROI** — burn-down floor undetermined.
@@ -1660,7 +1660,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 > to a per-camp field-access reconcile pass — the remaining hard part of roadmap B4.
 > **▶ NEXT:** (1) the variant-reconcile pass for MATRIX/Vec8/Buf (per-camp: pick canonical, rewrite variant
 > field-access, R22) — unblocks func_80175308/func_8012A1BC + many fleet-wide; (2) the ~13 staged near/plumbing
-> batch-2 bodies (`.run/drafts-sc07006-fresh/`) via gate_stage; (3) next fresh-138 GIANT-family wave.
+> batch-2 bodies (`scratch:drafts-sc07006-fresh/`) via gate_stage; (3) next fresh-138 GIANT-family wave.
 
 - **✅ 2026-07-23 (SESSION-14, Max) — THE BROAD §20 TYPE-LIFT LANDS: 154 types fleet-wide, R22 140/140.**
   The three-session-carried blocker ("needs collision-vetting + -O0 strip precision") was **misdiagnosed on
@@ -1980,7 +1980,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   fn-count 88.61→88.65%. **The pivot to fresh cracks is byte-validated as the correct lever.**
   **⚠️ WORKFLOW HAZARD + FIX:** the 24 drafters reported MATCH but wrote winners under SCRATCH filenames;
   only 3 func_<name>.c persisted. All 24 were recovered from per-agent transcripts (Write calls + Bash
-  heredocs → `.run/drafts-s14r/`). `wave_binary.js` drafter prompt HARDENED: a mandatory copy-back +
+  heredocs → `scratch:drafts-s14r/`). `wave_binary.js` drafter prompt HARDENED: a mandatory copy-back +
   existence check as the final step (a whole wave's winners were nearly lost).
   **⚠️ §63 RECOVERY PASS REVERTED (a clean byte-gate save):** `fix_header_decl` banked 3 more (func_8012CC88/
   func_8014D12C/func_8014CF04) under the PER-BINARY gate, but **R22 clean-fleet FAILED 139/140 — ov_SC01_077
@@ -2010,7 +2010,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 >
 > **THREE HARD LESSONS (all → docs, all cost real time):**
 > - **wave_binary drafters lose their winners** to scratch filenames — recovered all 24 from transcripts;
->   prompt hardened (mandatory copy-back). If a future wave reports MATCH but `.run/<draftdir>/func_*.c` is
+>   prompt hardened (mandatory copy-back). If a future wave reports MATCH but `scratch:<draftdir>/func_*.c` is
 >   missing, recover from `subagents/workflows/<runid>/agent-*.jsonl` (Write calls + Bash heredocs).
 > - **fix_header_decl `[SAFE]` is FLEET-BLIND** — a shared engine_core.h decl widen broke ov_SC01_077 fleet-wide
 >   though it passed the per-binary gate. §61 shared-state → ALWAYS R22-validate. Cookbook §63 UPDATE.
@@ -2026,7 +2026,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 >    "carried grinder bugs" were ALREADY fixed in Phase 28 (verified — asm_subdir_for globs */; blacklist
 >    purged w/ R35 rule). Runs alongside a wave.
 > 3. The 4 §20-capped fresh cracks (0x8012b77c/0x801463a0/0x8014c6f4/0x80156670) → uniquify/lift to bank
->    ×138 (fn-count, low-value de-dup — opportunistic). The 12 s14 nears (drafts in `.run/drafts-s14r/`) →
+>    ×138 (fn-count, low-value de-dup — opportunistic). The 12 s14 nears (drafts in `scratch:drafts-s14r/`) →
 >    permuter/backlog.
 > **DO NOT close P29 on ROI** — burn-down floor undetermined (needs ≥3 session-to-session deltas). One
 >    session-close already logged this session — do NOT log a second (SESSION-13 granularity error).
@@ -2051,7 +2051,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
        tools/auto_stop.sh). Skips 1,571 non-permuter (redraft/structural/integration) — only 75 permuter-shaped.
     3. **The 9,084 overlay-unique tail** — the true endgame, ×1 each, no shortcut. Sequence by the mid band
        (6,824 fns = 45% of remaining ins) via per-overlay Ghidra-C prefetch (needs /mcp, R23/R29).
-  **GRINDER RUNNING (Task 11):** `.run/grinder_s14.log`; banks+commits byte-verified matches autonomously
+  **GRINDER RUNNING (Task 11):** `scratch:grinder_s14.log`; banks+commits byte-verified matches autonomously
   (gate_stage commit=True, fail-closed, winning C persisted pre-bank). Let it run; STOP + it's already committed.
 
 > **🛑 SESSION-15 CHECKPOINT (2026-07-24) — supersedes all earlier SESSION-14/15 blocks. Fresh session safe here.**
@@ -2089,7 +2089,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 > - **Consume the FRESH per-wave stranded drafts** (in the wave dir), NOT the backlog. The backlog's
 >   `closeness` field is UNRELIABLE (byte-correct drafts logged closeness>0) and its drafts are
 >   overlay-specific (per-location symbols) → a messy recovery source. The wave-dir strandeds are matched to
->   the right overlay. Live test set: the s15 nears in `.run/drafts-s15/` (16 byte-correct, gate-rejected).
+>   the right overlay. Live test set: the s15 nears in `scratch:drafts-s15/` (16 byte-correct, gate-rejected).
 > - Measure the recovered fraction on that set BEFORE adding the riskier def-side-sig / data-extern
 >   reconciles (probe-before-scaling). Do NOT use `fix_header_decl` (fleet-blind, §63 UPDATE).
 > - Then resume waves at ~3× efficiency. **Waves HELD until Drew re-authorizes** (breadth → prompt for
@@ -2108,12 +2108,12 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   §58's red-herring one level down, and the reason every prior per-function verdict for these
   drafts was inferred rather than read.
   **`tools/blocker_probe.py` (NEW, read-only, two oracles — R34).** *Static:* `cdecl.parse` +
-  **`cdecl.compatible`** (never text equality — `.run/diag_plumbing.py` compared decl TEXT, so
+  **`cdecl.compatible`** (never text equality — `scratch:diag_plumbing.py` compared decl TEXT, so
   `extern u8 D_X;` vs `extern unsigned char D_X;` read as a conflict though `common.h` makes them
   the same type; that is very likely the whole "~10 data-extern co-blockers" figure). *Real cc1:*
   shells out to `rtu_match` (ONE implementation of the compile, R33) → `CC1-FAIL:<first non-warning
   error>` / `MATCH` / `DIFF`. Output leads with the DISAGREEMENT table, not the agreement rate.
-  **DELETED `.run/diag_plumbing.py`** (R3 tooling belongs in `tools/`; R33 — net −1 scanner).
+  **DELETED `scratch:diag_plumbing.py`** (R3 tooling belongs in `tools/`; R33 — net −1 scanner).
   **Two corrections the build forced (both would have mis-routed the recovery):**
   **(1) `cdecl.tu_scope` runs REAL cpp** (`tu_statements`, the §8c law) — so it ALREADY expands an
   instantiated `DEFINE_func_*` macro body and is authoritative about whether a conflict exists. My
@@ -2223,7 +2223,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 >
 > **WHAT LANDED (all byte-gated, committed):**
 > 1. **`tools/blocker_probe.py`** (NEW, read-only, two oracles R34) + `rtu_match --stderr-out` and
->    multi-line `//@EDIT`. Deleted `.run/diag_plumbing.py` (R33 net −1).
+>    multi-line `//@EDIT`. Deleted `scratch:diag_plumbing.py` (R33 net −1).
 > 2. **`tools/demacroize.py`** (NEW) — the per-overlay-local decl escape (§65b). **T1**: writes
 >    confined to `src/<binary>/**`, so no R22 risk is created by construction.
 > 3. **14 stranded drafts recovered and banked ×1**, R22 140/140 three times.
@@ -2260,7 +2260,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   *gate-all → restore → re-stage winners only* protocol.
   **Added:** `--draft-dir` (repeatable — consume a WAVE dir, not the backlog, whose `closeness` is
   unreliable and whose drafts are overlay-specific) · `--run-id` (all scratch under
-  `.run/recover/<id>/`, and run-local `verified_out`/`failed_out` passed into `run_gate` — **closes
+  `scratch:recover/<id>/`, and run-local `verified_out`/`failed_out` passed into `run_gate` — **closes
   §55b trap 4, which the cookbook still lists as "armed"**) · `--stages` with the new **demacroize**
   stage · `--max-tier` · `--r22` · `--probe-only` · `--report`.
   **The tier taxonomy is now ENFORCED, not documented:** each stage declares T0/T1/T2; the driver
@@ -2426,14 +2426,14 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 - **✅ 2026-07-24 (SESSION-17, high on Opus 5) — Task 16 / T10: the driver's SUCCESS PATH is VERIFIED
   end-to-end by the free re-bank test, and it surfaced TWO real defects — one of them a safety hole.**
   **THE TEST (cookbook §66).** Target `func_801778A8` (the clean single-blocker case: `self_decl_hdr`
-  only, tier T1, draft preserved in `.run/drafts-s15`). Reverted its bank surgically — the def back to
+  only, tier T1, draft preserved in `scratch:drafts-s15`). Reverted its bank surgically — the def back to
   `INCLUDE_ASM`, and the 2 de-macroized instantiations (`DEFINE_func_80176FF4` / `DEFINE_func_80177340`)
   back to their macro form. **The reverted stub state rebuilds BYTE-IDENTICAL** (`7ca772be…` ==
   `config/check.ov_SC07_006.sha`), so the revert proved itself before the driver ran. *It needed
   `make extract` first:* splat only emits `asm/nonmatchings/**/<fn>.s` for functions NOT defined in
   source, so the `.s` the restored stub includes did not exist yet (`can't open …/func_801778A8.s`) —
   the R22 corollary in its source-reverted form.
-  **THE RUN:** `recover_integration.py --draft-dir .run/drafts-t17a --binary ov_SC07_006 --run-id t17a
+  **THE RUN:** `recover_integration.py --draft-dir scratch:drafts-t17a --binary ov_SC07_006 --run-id t17a
   --stages demacroize --no-propagate --commit --r22 --report` → `pass 1 banked 1/1` → exact restore →
   `pass 2 banked 1/1` → commit **`5c6704f63`** → **R22 `check-all: 140 passed, 0 failed of 140`** →
   `report.json {"banked":["func_801778A8"],"r22":true,"tier":"binary"}`. Bank confirmed from the SOURCE
@@ -2483,16 +2483,16 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   **Fleet-wide, the decisive query** (all 139 src binaries; live = how many still hold it as an
   INCLUDE_ASM stub; 983 cached Ghidra-C files; drafts = every `.run/**/func_*.c` that is NOT the
   Ghidra-C cache): **cached & live≥100 = 141 → 111 gated in the backlog, 30 carrying a preserved draft
-  (`.run/wt_uni/`, `.run/drafts_wave4/`, `.run/giants/`), and *0* genuinely never attempted.**
+  (`scratch:wt_uni/`, `scratch:drafts_wave4/`, `scratch:giants/`), and *0* genuinely never attempted.**
   The only never-attempted cached fuel anywhere is **40 functions, every one live 1–4** (overlay-unique,
   ×1). **So a 5–6 agent wave has no reach-138 fuel to draft** — the s14/s15 waves plus the Task-3 giant
   runs drained it, and the queue's "6 drafts → ~3 banks ×138" economics do not apply to what is left.
   **⚠️ TWO SELECTION BUGS IN MY OWN FILTER, both caught before spending (R14 on myself):**
-  **(1)** my first exclusion set came from the backlog alone and missed `.run/giants/` — so the top three
+  **(1)** my first exclusion set came from the backlog alone and missed `scratch:giants/` — so the top three
   "fresh" targets were `func_80176734` (close=76, §27 frame-pressure lock), `func_80176218` (close=271,
   "hardest of the set") and `func_80140958` (close=116, LICM) — ~2.6M agent tokens of preserved,
   *characterized permuter-only* work that a wave would have re-bought. **(2)** my corrected scan then
-  counted `.run/ghidra_c/func_*.c` as drafts, but that is the Ghidra decompile **input**, not an
+  counted `scratch:ghidra_c/func_*.c` as drafts, but that is the Ghidra decompile **input**, not an
   attempt — which made 100% of every pool read "already tried" (5,488 phantom attempts; 169 in one
   band). A selection tool whose candidate set is derived from the wrong directory manufactures both
   false work and false exhaustion, in the same afternoon. §66c.
@@ -2505,11 +2505,11 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   **WHAT IS ACTUALLY AVAILABLE, priced honestly:** (a) 40 cached reach-1..4 targets — real distinct-code
   units, ~×1 each, ≈0.006pp instr for a 6-agent batch; (b) the ~8 stranded functions §65g says need a
   transform that does not exist yet; (c) the characterized permuter-class giants — token-FREE CPU, but
-  blocked on pycparser refusing the `register __asm__` pins (`.run/giants` README, §66-adjacent tooling);
+  blocked on pycparser refusing the `register __asm__` pins (`scratch:giants` README, §66-adjacent tooling);
   (d) the Ghidra-C prefetch (a), which restores wave economics and needs `/mcp`.
 
 - **✅ 2026-07-24 (SESSION-17, high on Opus 5) — Task 17 / probe: THE PERMUTER *CAN* INGEST THE PINNED
-  GIANT DRAFTS — the `.run/giants` README's "pycparser/permuter CANNOT ingest it as-is" is REFUTED, and
+  GIANT DRAFTS — the `scratch:giants` README's "pycparser/permuter CANNOT ingest it as-is" is REFUTED, and
   `func_80177940` went 5 → 1 on the first bounded run.**
   **THE INGESTION CLAIM, checked against the tool instead of the note (R35).** `p16_permute.setup` has a
   **b64-pragma pin carrier** (Phase-24 T5) built for exactly `register T x __asm__("$sN")` pins and bare
@@ -2566,7 +2566,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   `$a0` live to fill the load-delay slot), but pinning its reusable temp `t` to `$3` made it far worse
   — **303 vs 304 ins, 285 mismatched** (`$v1` is needed elsewhere). §44's "each giant is its own class"
   holds: the *loop* transfers, the *specific pin* does not. Its permuter run improved **33 → 27** in
-  1800 s @ -j8 and plateaued; the 27-seed is kept at `.run/perm_s17c/best27.c` for an ILS warm restart.
+  1800 s @ -j8 and plateaued; the 27-seed is kept at `scratch:perm_s17c/best27.c` for an ILS warm restart.
 
 > **🛑 SESSION-17 CHECKPOINT (2026-07-24, high on Opus 5) — supersedes the SESSION-17 QUEUE block above.
 > Fresh session safe here.**
@@ -2596,14 +2596,14 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 >   per-overlay Ghidra-C prefetch, not found** — and that needs an MCP restart + **Drew running `/mcp`**
 >   (R23/R29). Do not re-run `build_wave_args --min-live 100` expecting targets.
 > - **The permuter INGESTS pinned giant drafts** — `p16_permute.setup`'s b64-pragma carrier handles
->   `register __asm__` pins (6 pins → 6 carriers, 0 raw `__asm__`). The `.run/giants` README's
+>   `register __asm__` pins (6 pins → 6 carriers, 0 raw `__asm__`). The `scratch:giants` README's
 >   "pycparser/permuter CANNOT ingest it as-is" is true of the RAW draft and false of the tool. The whole
 >   preserved-giant queue is therefore permuter-addressable.
 > - **`func_801670E4` (close=16) is ALREADY BANKED fleet-wide** — the preserved README is stale on it.
 >
 > **▶ NEXT (ranked):**
 > 1. **Continue the giant queue with the §66d loop** — the proven, token-free lever. Live queue, all
->    drift-checked this session: `func_8014D820` (304 ins, **33→27**, seed at `.run/perm_s17c/best27.c`,
+>    drift-checked this session: `func_8014D820` (304 ins, **33→27**, seed at `scratch:perm_s17c/best27.c`,
 >    → ILS warm restart via `tools/permuter_ils.py`) · `func_80176734` (369/371, 76, frame-pressure lock)
 >    · `func_80140958` (260, 116, LICM) · `func_80176218` (327, 271, hardest). Read the residual between
 >    runs; `[permuter]` → back to the search, `[structural]` → read it.
@@ -2631,7 +2631,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   placed after the declaration block, changed NOTHING** — byte-identical residual, still 25. (First
   attempt put it before the declarations, which C89 rejects; worth knowing the barrier has to go after
   them.) That corroborates the drafting agent's note that it had already swept pins and barriers.
-  **Carried:** seeds at `.run/perm_s17c/best25.c` (and `best27.c`). Next moves for it, in cost order:
+  **Carried:** seeds at `scratch:perm_s17c/best25.c` (and `best27.c`). Next moves for it, in cost order:
   force the birth order by staging BOTH pointer params through pinned locals in the target's order
   (needs use-replacement through a 304-line body — the expensive option the permuter found for free on
   `func_80177940` via its `new_var` staging), or hand it to Fable5 as a §66d "reader's turn" case.
@@ -2645,7 +2645,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   (`func_8014D820`: 25, ×7 → stop, spend a reader/Fable5 instead); an ILS still dropping at the last
   cycle is BUDGET-LIMITED, not stuck (`func_80140958`: 59 and falling → buy more cycles, it is CPU not
   tokens). Read the per-cycle series, never just the final best — the two look identical in a summary
-  line and mean opposite things. Seeds: `.run/perm_s17d/best59.c`.
+  line and mean opposite things. Seeds: `scratch:perm_s17d/best59.c`.
 
 - **⛔ 2026-07-24 (SESSION-17) — `func_80140958` CONVERGED at 56. §66d-3 called both decisions right.**
   Continuation from the 59-waypoint (14 × 300 s @ -j12): **58 → 57 → 56, then unchanged for ELEVEN
@@ -2653,8 +2653,8 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   repeat-signal that stopped `func_8014D820`. The rule paid for itself in both directions on its first
   outing: it said *continue* at 59-and-falling (bought 3 more) and *stop* at 56-×11.
   **Both remaining giants are now READER/Fable5 cases, with fresh warm seeds far better than the
-  preserved drafts:** `func_80140958` 116 → **56** (`.run/permuter/func_80140958/output-56-1/source.c`),
-  `func_8014D820` 33 → **25** (`.run/perm_s17c/best25.c`). That is the durable output — the next
+  preserved drafts:** `func_80140958` 116 → **56** (`scratch:permuter/func_80140958/output-56-1/source.c`),
+  `func_8014D820` 33 → **25** (`scratch:perm_s17c/best25.c`). That is the durable output — the next
   reader starts from a much closer draft than the ~2.6M-token Task-3 originals.
 
 > **🛑 SESSION-17 FINAL CHECKPOINT (2026-07-24, high on Opus 5) — supersedes the SESSION-17 checkpoint
@@ -2690,7 +2690,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 
 - **⛔ 2026-07-24 (SESSION-17) — `func_8014D820`: the §17 toolkit is EXHAUSTED on it. Four moves,
   byte-proven inert or worse. Stopping; it is now a genuine Fable5 case.**
-  Best remains the ILS's **25/304** (`.run/perm_s17c/best25.c`). Tried, each measured, nothing forced:
+  Best remains the ILS's **25/304** (`scratch:perm_s17c/best25.c`). Tried, each measured, nothing forced:
   | move | result |
   |---|---|
   | scheduling barrier on `a1` (after the decl block) | **25 — byte-identical residual, inert** |
@@ -2719,8 +2719,8 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 > and drove **every** remaining giant to its measured search floor.
 >
 > **BANKED:** `func_80177940` (101 ins) ×138 = **+13,938 ins** (§66d permuter⇄reader loop).
-> **THE GIANT QUEUE, ALL NOW AT THEIR PERMUTER FLOOR** (seeds TRACKED at `.run/giants/s17_*.c` — note
-> `.run/giants/*.c` is allowlisted but **subdirectories are NOT**, so they live at the top level):
+> **THE GIANT QUEUE, ALL NOW AT THEIR PERMUTER FLOOR** (seeds TRACKED at `scratch:giants/s17_*.c` — note
+> `scratch:giants/*.c` is allowlisted but **subdirectories are NOT**, so they live at the top level):
 > | fn | ins | was | now | ILS series | verdict |
 > |---|---|---|---|---|---|
 > | `func_80177940` | 101 | 5 | **BANKED ×138** | — | done |
@@ -2734,13 +2734,13 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 > 1. **Fable5 on `func_8014D820`** (closest at 25/304, and the ONLY one where escalation is justified by
 >    the doctrine rather than by difficulty — the class is known §17 register-ORDER but every documented
 >    lever is byte-proven inert; the table of 4 dead moves is in the log above). Give it
->    `.run/giants/s17_func_8014D820_close25.c`.
+>    `scratch:giants/s17_func_8014D820_close25.c`.
 > 2. **`func_80176218`** — never permuter-run; do that first (CPU, not tokens) before any reader spend.
 > 3. **Reader/Fable5 on `func_80140958` (56) / `func_80176734` (57)**.
 > 4. **The Ghidra-C prefetch** — still the only thing that restores WAVE economics, still **needs Drew to
 >    run `/mcp`** (R23/R29). Worth ~+0.59pp across imports 2–8, i.e. less than the giants.
 > **⚠️ STANDING HAZARDS:** `dedup_propagate --auto-from` would re-macroize the 14 de-macroized sites
-> (`--check-only` first; targeted `--addr` only) · `p16_permute.setup` WIPES `.run/permuter/<fn>/`, so
+> (`--check-only` first; targeted `--addr` only) · `p16_permute.setup` WIPES `scratch:permuter/<fn>/`, so
 > copy a best waypoint out before re-running (§66d-2).
 > **DO NOT close P29 on ROI** — burn-down floor still undetermined.
 
@@ -2748,14 +2748,14 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   GIANT QUEUE IS NOW COMPLETE — every one is at its measured permuter floor.**
   ILS 12 × 300 s @ -j12, regalloc profile: **110 in cycle 1, then unchanged for eleven** — §66d-3's
   "one easy waypoint then done" shape. A 59% cut on the hardest of the set, for CPU only.
-  Seed tracked: `.run/giants/s17_func_80176218_close110.c`.
-  **Final giant ledger (all seeds at `.run/giants/s17_*.c`, all far better than the ~2.6M-token Task-3
+  Seed tracked: `scratch:giants/s17_func_80176218_close110.c`.
+  **Final giant ledger (all seeds at `scratch:giants/s17_*.c`, all far better than the ~2.6M-token Task-3
   originals):** `func_80177940` **BANKED ×138** · `func_8014D820` 33→**25** · `func_80140958` 116→**56**
   · `func_80176734` 76→**57** · `func_80176218` 271→**110**. Remaining value ≈ **+1.3pp instr** if the
   four crack. All four are now reader/frontier cases; the search has given what it has.
 
 - **🔎 2026-07-24 (SESSION-17) — THE DECISION SPINE WAS 9 DAYS STALE, and refreshing it changes what to
-  do next (R35).** `docs/worklist.md` + `.run/fuel_manifest.json` were dated 2026-07-15 and claimed
+  do next (R35).** `docs/worklist.md` + `scratch:fuel_manifest.json` were dated 2026-07-15 and claimed
   **223 live stubs / 870,668 ins**, ranking three ALREADY-BANKED functions in the top 7
   (`func_801325B8`, `func_8014ADE0`, `func_8012CC88` — each verified 0-live in `src/`). Regenerated:
   **160 live stubs / 583,077 ins.**
@@ -2797,7 +2797,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   **⇒ The remedy is mechanical and named:** strip **all** shared-provided typedefs (`cdecl.
   strip_provided_typedefs` with the full provided set — note `cdecl.typedef_names` takes a **PATH**, not
   text) and re-run through the **driver's ladder**, not bare `harvest_verify`. Drafts staged at
-  `.run/perm_s17i/`. Worth ≈ **+0.4pp** for the two.
+  `scratch:perm_s17i/`. Worth ≈ **+0.4pp** for the two.
 
 > **🛑 SESSION-17 FINAL CHECKPOINT (2026-07-24) — supersedes ALL earlier SESSION-17 blocks. Fresh
 > session safe here.**
@@ -2816,18 +2816,18 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 > 1. **Finish the integration cluster** — the cheapest known work. `func_80156670` + `func_80174CB0`:
 >    strip ALL shared-provided typedefs (`cdecl.strip_provided_typedefs`; `typedef_names` takes a PATH)
 >    then run the **driver's ladder** (not bare `harvest_verify` — the residual blocker is a callee
->    conflict the ladder clears). ≈ **+0.4pp**. Drafts staged at `.run/perm_s17i/`.
+>    conflict the ladder clears). ≈ **+0.4pp**. Drafts staged at `scratch:perm_s17i/`.
 > 2. **`func_801463A0`** (101, +13,938 ins) — real-cc1 MATCH in its own TU but gate-rejected: the §65c
 >    divergence. A link-level diagnosis, and a NEW instance of a class we have only seen once.
 > 3. **Re-run `worklist.py` (bare) before choosing anything else** — the spine was 9 days stale today and
 >    ranked 3 already-banked fns in its top 7. `--assert-partition` does NOT rewrite the doc.
 > 4. **The giants** are all at their permuter floor (`func_8014D820` 25 · `func_80140958` 56 ·
->    `func_80176734` 57 · `func_80176218` 110; seeds `.run/giants/s17_*.c`) — reader/frontier work,
+>    `func_80176734` 57 · `func_80176218` 110; seeds `scratch:giants/s17_*.c`) — reader/frontier work,
 >    ≈ +1.3pp if they crack. `func_8014D820` is the justified Fable5 case (4 §17 levers byte-proven inert).
 > 5. **The Ghidra-C prefetch** — still the only thing that creates fresh WAVE fuel; MCP is currently UP
 >    serving `SLUS_007.26`, and only that program is open. Ask Drew for `/mcp` if a restart is needed.
 > **⚠️ STANDING HAZARDS:** `dedup_propagate --auto-from` would re-macroize the 14 de-macroized sites
-> (`--check-only` first; targeted `--addr` only) · `p16_permute.setup` WIPES `.run/permuter/<fn>/` —
+> (`--check-only` first; targeted `--addr` only) · `p16_permute.setup` WIPES `scratch:permuter/<fn>/` —
 > copy a best waypoint out before re-running (§66d-2).
 > **DO NOT close P29 on ROI** — burn-down floor still undetermined.
 
@@ -2837,7 +2837,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   `cdecl.typedef_names(tu_path)` (217 / 215 names — note it takes a **PATH**, not text) →
   `strip_provided_typedefs` dropped **2 of 2** typedef lines from each draft → ran the **driver's
   ladder** (`--stages ""`, so `canon_resident_calls → cast_call_sites → sig_unify → gate`).
-  **Result: pass 1 banked 0/2**, `src/` restored exactly (only `.run/backlog.jsonl` moved).
+  **Result: pass 1 banked 0/2**, `src/` restored exactly (only `scratch:backlog.jsonl` moved).
   **The stack, layer by layer** (cc1 reveals ONLY the first, so each fix exposes the next — §65):
   | fn | layer 1 | layer 2 | layer 3 (now) |
   |---|---|---|---|
@@ -2851,7 +2851,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   **⇒ Honest status: these two are §65g-class** — not "run one more tool", but "needs a transform that
   does not exist yet" (a data-extern reconcile that `reconcile_tu` does not reach, and a callee
   reconcile `cast_call_sites` does not reach). **Estimated value if solved: ≈ +0.4pp.** Fully-stripped
-  drafts preserved at `.run/perm_s17j/` so the next attempt starts three layers in, not from scratch.
+  drafts preserved at `scratch:perm_s17j/` so the next attempt starts three layers in, not from scratch.
 
 - **🔎 2026-07-24 (SESSION-17) — `func_801463A0`: the §65c "rtu MATCH but gate rejects" case is SOLVED
   at the root, and the mechanism is sharper than the doctrine said. Not yet banked; now an ordinary
@@ -2874,7 +2874,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   u16 store re-expressed as `(*(u16 *)&D_80126BE0)`. Symbol set now complete; the struct copy emits the
   correct inline `lwl/lwr` shape. **Residual: 100 vs 101 ins, 36 mismatched — register assignment
   (`$a3/$a1` vs the target's `$a1/$a0`) plus one folded instruction.** That is a NORMAL near-miss now,
-  permuter-shaped, not a link failure. Fixed draft preserved: `.run/giants/s17_func_801463A0_symfix.c`.
+  permuter-shaped, not a link failure. Fixed draft preserved: `scratch:giants/s17_func_801463A0_symfix.c`.
 
 - **🔎 2026-07-24 (SESSION-17) — `func_801463A0` driven from "gate rejects, cause unknown" to a
   MASKED-MATCH with ONE named blocker left. Not banked; the remaining step is a documented §H antidote.**
@@ -2899,7 +2899,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   whose label is barrier-preceded makes cse start a FRESH table, killing the fold with **zero asm**, so
   the canonical `u8[]` decl can stay and the bank propagates **×138 (+13,938 ins)**. That is the next
   move on it — deliberate, function-specific work, not a guess.
-  Preserved: `.run/giants/s17_func_801463A0_match101.c` (the standalone-MATCH form) +
+  Preserved: `scratch:giants/s17_func_801463A0_match101.c` (the standalone-MATCH form) +
   `s17_func_801463A0_symfix.c` (the symbol-corrected form).
 
 - **⛔ 2026-07-24 (SESSION-17) — `func_801463A0`: the §H antidotes do NOT reach this fold. Two more
@@ -2914,7 +2914,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   **Why they miss:** §H's diamond kills a fold *across a join*; here both uses sit in the SAME basic
   block with no join between them (the copy and the store are adjacent statements), so there is nowhere
   for a fresh cse table to start. The memory clobber constrains memory ops, not the address constant.
-  **⇒ THE STATE, exactly:** a standalone **MATCH (101 ins)** exists — `.run/giants/
+  **⇒ THE STATE, exactly:** a standalone **MATCH (101 ins)** exists — `scratch:giants/
   s17_func_801463A0_match101.c` with direct-symbol `extern u16` decls — and it is blocked ONLY by the
   canonical `extern u8 D_80126BE0[]` living inside a `DEFINE_func_*` macro body at
   `engine_core.h:19813`. Every remaining exit is a decl-visibility move, not a codegen one:
@@ -2939,12 +2939,12 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   overlay-unique tail code, ~×1, in 87 separate overlays — each import needing a server restart and a
   human `/mcp` (R23/R29) for ~0.01pp.
   **⇒ RANKED AGAINST THE ALTERNATIVES (all measured this session):** the 4 converged giants ≈ **+1.3pp**
-  (seeds ready, `.run/giants/s17_*.c`) · `func_801463A0` ≈ **+0.11pp** (one named open question) · the
+  (seeds ready, `scratch:giants/s17_*.c`) · `func_801463A0` ≈ **+0.11pp** (one named open question) · the
   ENTIRE prefetch program ≈ **+0.51pp** at ~87 human-gated imports. **The prefetch is now the WORST
   lever on the board, not the wave-unblocker the roadmap treats it as.**
   **⚠️ A CORRECTION I OWE MY OWN EARLIER MEASUREMENT (R14):** a 3-line `ls` of two draft dirs made
   `func_8014032C` (live=137, cached) look never-attempted and therefore look like high-reach fresh fuel.
-  The full glob found **six** drafts for it (`.run/drafts_wave3*`, `.run/wt_uni`, `.run/w3_*`). The
+  The full glob found **six** drafts for it (`scratch:drafts_wave3*`, `scratch:wt_uni`, `scratch:w3_*`). The
   fleet-wide figure — **0 cached + never-drafted targets at live≥100** — is the one that survives. Same
   failure mode as §66c, committed by the same person twice in one session: *check every draft directory,
   and prefer the glob over a hand-listed pair.*
@@ -2964,7 +2964,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 >
 > ## ▶ START HERE: THE GIANTS (everything needed is below — no re-discovery)
 > All four are at their **measured permuter floor** (ILS converged; see §66d-3 for the read-the-series
-> rule). Seeds are TRACKED at `.run/giants/s17_*.c` (note: `.run/giants/*.c` is allowlisted but
+> rule). Seeds are TRACKED at `scratch:giants/s17_*.c` (note: `scratch:giants/*.c` is allowlisted but
 > **subdirectories are NOT**). **Drew: no Fable5 for now** — this is reader work + permuter cleanup.
 > | fn | ins | seed | ILS series | residual, as diagnosed |
 > |---|---:|---|---|---|
@@ -3002,7 +3002,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 >   human `/mcp`). Task 5's +1.59pp cover was a snapshot of a consumable and has been consumed. It is now
 >   the WORST lever on the board; do not plan P30 around it without re-measuring.
 > - `func_80156670` + `func_80174CB0`: **§65g-class**, blockers stack 3 deep (dup typedefs → a DATA-extern
->   conflict / a callee conflict the ladder does not clear). Fully-stripped drafts at `.run/perm_s17j/`.
+>   conflict / a callee conflict the ladder does not clear). Fully-stripped drafts at `scratch:perm_s17j/`.
 > - **NEW static-oracle blind spot (R34):** `blocker_probe`'s static side missed a data-extern conflict
 >   that real cc1 caught — the **first CC1-ONLY case ever measured**. `static: none` is NOT proof a draft
 >   is clean. Worth a data-extern comparison in the static oracle.
@@ -3011,7 +3011,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 >   bug in seconds, and `rtu_match` is blind to that whole class **because it compiles without linking**.
 >
 > **⚠️ STANDING HAZARDS:** `dedup_propagate --auto-from` would re-macroize the 14 de-macroized sites
-> (`--check-only` first; targeted `--addr` only) · `p16_permute.setup` **WIPES** `.run/permuter/<fn>/` —
+> (`--check-only` first; targeted `--addr` only) · `p16_permute.setup` **WIPES** `scratch:permuter/<fn>/` —
 > copy the best waypoint out before re-running (§66d-2) · `worklist.py --assert-partition` does NOT
 > rewrite the doc (run it bare) · when checking "was this attempted?", **glob every draft dir** — a
 > hand-listed pair produced a false "fresh fuel" finding twice this session (§66c).
@@ -3055,7 +3055,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   **Residual 16, in 3 clusters:** idx 21/22 scratch `$v1` vs `$a0` (2) · idx 84–98 the `desc.y` /
   `currentLocationId` schedule (11) · idx 271/272 a load-order swap (2). All regalloc/schedule class ⇒
   handed to `permuter_ils` per the §66d loop (running: 10 cycles × 180 s, `-j 14`, from the close=16
-  seed; old close=25 waypoints preserved at `.run/permuter_bak_func_8014D820_s17_close25/` per §66d-2).
+  seed; old close=25 waypoints preserved at `scratch:permuter_bak_func_8014D820_s17_close25/` per §66d-2).
   **Also measured, for the other giants:** `func_80140958` 260/260 **54** · `func_80176734` 371/371
   **56** · `func_80176218` **328 vs 327** — the +1 is NOT §67 (its prologue is fine); mine burns an extra
   callee-saved (`sw $s6`) to **hoist** a global address (`lui/addiu $s6`) the target rematerializes ⇒
@@ -3146,7 +3146,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 > | ILS `--klass SCHEDULE` | 12 | temp hoist, cleared idx 21/22 |
 > | ILS `--klass cse` | 10 | temp hoists + operand swaps |
 > | **reader fix of a permuter regression** | **9** | reverted `ent == p` → `p == ent` (idx 110) |
-> Seeds tracked: `.run/giants/s18_func_8014D820_close{16,14,12,10,9}.c`. The close=9 seed keeps only the
+> Seeds tracked: `scratch:giants/s18_func_8014D820_close{16,14,12,10,9}.c`. The close=9 seed keeps only the
 > `a2` `$7` pin (load-bearing: dropping it → 29); the inherited `t` and `u` pins were both proven
 > redundant and removed.
 >
@@ -3183,10 +3183,10 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 > which edits `src/shared/engine_core.h` ⇒ **FLEET-SHARED (T2), R22 MANDATORY** (§61/§63).
 >
 > ## ▶ NEXT SESSION STARTS HERE
-> 1. **Read the two in-flight logs first** — `.run/giants/s18_d820_ils_rr2.log` (REGALLOC round 2 from
->    close=9; tests the round-robin hypothesis) and `.run/giants/s18_d140958_ils_cse.log` (giant #2,
+> 1. **Read the two in-flight logs first** — `scratch:giants/s18_d820_ils_rr2.log` (REGALLOC round 2 from
+>    close=9; tests the round-robin hypothesis) and `scratch:giants/s18_d140958_ils_cse.log` (giant #2,
 >    `func_80140958`, CSE profile — its prior profile was regalloc, series 116→59→56). Waypoints land in
->    `.run/permuter/<fn>/output-<score>-*/source.c`. **If round 2 yields, keep round-robining profiles —
+>    `scratch:permuter/<fn>/output-<score>-*/source.c`. **If round 2 yields, keep round-robining profiles —
 >    that is the cheapest lever on the board.**
 > 2. **After every permuter pass, diff for operand-order regressions** (`a == b` vs `b == a`, `x >= k`
 >    vs `k <= x`). One such revert was worth a full point this session, for one compile.
@@ -3194,8 +3194,8 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 >    **328 vs 327** — its +1 is NOT §67; it burns an extra callee-saved (`sw $s6`) to hoist
 >    `&D_8018A23C` (declared `extern u8 *D_8018A23C[]`) which the target rematerializes ⇒ the §17
 >    array-decay / direct-symbol-scalar lever, per the SESSION-17 `func_801463A0` pair.
-> **⚠️ HAZARDS (unchanged):** `p16_permute.setup` WIPES `.run/permuter/<fn>/` — waypoints for this
-> session are preserved at `.run/permuter_bak_func_8014D820_s18_close{12,10}` and
+> **⚠️ HAZARDS (unchanged):** `p16_permute.setup` WIPES `scratch:permuter/<fn>/` — waypoints for this
+> session are preserved at `scratch:permuter_bak_func_8014D820_s18_close{12,10}` and
 > `..._s17_close25` · `dedup_propagate --auto-from` would re-macroize the 14 de-macroized sites
 > (`--check-only` first, targeted `--addr` only) · concurrent ILS runs on *different* functions are
 > safe (the `pkill` at `p16_permute.py:240` is scoped to the per-function dir — verified, not assumed).
@@ -3235,7 +3235,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   changes the count; a permutation never does.
   **FOLLOW-UP, sized honestly (P30 fuel, NOT done):** the obvious re-check — sweep the backlog for
   OPCODE-MIXED/WIDTH entries with equal instruction counts — **is not cheaply available**: all 1,736
-  `.run/backlog.jsonl` rows carry `residual: null` (and 1,549 carry no `klass` either), so the class
+  `scratch:backlog.jsonl` rows carry `residual: null` (and 1,549 carry no `klass` either), so the class
   would have to be **recomputed per entry by compiling each preserved `best_draft`**. That is a real,
   bounded batch job (~1 compile/entry, no agent tokens) and a good P30 opener, but it is not a grep.
   Worth doing precisely because the mis-route has been silently steering this class away from the only
@@ -3263,7 +3263,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   a very different claim from SESSION-17's "at its measured permuter floor" at close=25, because that
   one rested on a single profile.
   **Backlog updated** (`tools/backlog.py log`): `func_8014D820`, reach 138, nins 304, closeness **9**
-  (was 25), class `schedule`, best draft `.run/giants/s18_func_8014D820_close9.c`, with the full
+  (was 25), class `schedule`, best draft `scratch:giants/s18_func_8014D820_close9.c`, with the full
   diagnosis + the pre-cleared banking path recorded in `where_stuck`.
   **⇒ THIS IS NOW THE JUSTIFIED FABLE5 CASE, and it is Drew's call** (he set "no Fable5 for now" at the
   SESSION-17 close and asked this session to "see if we need Fable5 later"). The doctrine's condition is
@@ -3301,7 +3301,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   RIGHT and now overshoots: two instructions the target has are missing. (Raw mismatch count reads worse,
   271 vs 105, but that is LENGTH-DRIFT misalignment, not divergence — cf. the §67 EXP4 lesson that a
   length-shifted diff's *count* is meaningless.)
-  Draft preserved: `.run/giants/s18_func_80176218_indexedglobal.c`. **Next reader session starts here:
+  Draft preserved: `scratch:giants/s18_func_80176218_indexedglobal.c`. **Next reader session starts here:
   find the 2 missing instructions**, not the hoist — that question is closed.
 
 - **🔧 2026-07-24 (SESSION-18) — operational note for whoever launches the next ILS batch.** I watched
@@ -3316,7 +3316,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   `until ! pgrep -f "permuter_ils.py <fn>"` matches **the waiter's own command line** (it contains that
   string), so the loop never exits and you get a phantom "still RUNNING" forever. Use a PID captured at
   launch, which cannot self-match:
-  `nohup … & echo $! > .run/ils.pid` then `until ! kill -0 "$(cat .run/ils.pid)" 2>/dev/null; do sleep 20; done`.
+  `nohup … & echo $! > scratch:ils.pid` then `until ! kill -0 "$(cat scratch:ils.pid)" 2>/dev/null; do sleep 20; done`.
   (Or `pgrep -f` with a pattern the waiter does not contain.) Same class as every other instrument bug
   this project keeps finding: the tool answered a slightly different question than the one asked.
 
@@ -3338,7 +3338,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   --min-live 100` on ov_SC07_006 selected `func_80174CB0` + `func_8014D4C0` — and a glob of every draft
   dir (§66c) showed **0 of the 36 fresh non-jtbl targets are never-drafted**; `func_80174CB0` alone has
   **100 existing drafts**, and `func_8014D4C0` already had a byte-correct **MATCH** sitting unbanked in
-  `.run/drafts-sc07006-fresh-cn-cast/`. This confirms SESSION-17's "0 cached + never-drafted targets at
+  `scratch:drafts-sc07006-fresh-cn-cast/`. This confirms SESSION-17's "0 cached + never-drafted targets at
   live≥100" at wave-selection time: **on this pool, drafting is not the bottleneck — integration is.**
   **⇒ THE REFRAME THAT MADE THE WAVE WORTH RUNNING:** a draft's blocker class is determined by *how it
   declares its callees*, so the agents were pointed at the **named blocker** with the canonical callee
@@ -3358,10 +3358,10 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   MANDATORY** (§61/§63). Value 84×138 = 11,592 ins ≈ **0.09pp**.
   **BATCH THE WIDEN:** `func_8014D820` is blocked on the *identical* class (`DEFINE_func_8014D790`
   declaring it `void (s32, void*, void*)`). Do the widens together and pay ONE R22 cycle, not two.
-  **⚠️ PROCESS SLIP (mine):** I ran `recover_integration` against `.run/drafts-s18b1/` while a second
+  **⚠️ PROCESS SLIP (mine):** I ran `recover_integration` against `scratch:drafts-s18b1/` while a second
   agent was still WRITING into that directory — it picked up the half-finished sibling and reported
   0/2. Nothing was corrupted (tree stayed clean, the run banks nothing on failure), but **never gate a
-  draft dir that a live agent owns** — copy the finished file out first (`.run/drafts-s18b1-solo/`).
+  draft dir that a live agent owns** — copy the finished file out first (`scratch:drafts-s18b1-solo/`).
 
 - **✅ 2026-07-24 (SESSION-18) — `func_80174CB0` BANKED into ov_SC07_006 (123 ins, live 138). The
   SESSION-17 "§65g-class — needs a transform that does not exist yet" verdict is REFUTED: it needed the
@@ -3443,7 +3443,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   **REAL-TU PROOF (both directions):** spliced into a scratch copy of the TU — with today's
   `engine_core.h`, cc1 **rc=33** `conflicting types for 'func_8014F3E8'`; with a scratch-shadowed
   header carrying the widen, cc1 **rc=0** and the object's `func_8014F3E8` is **32/32 ins, 0 diffs**.
-  Nothing under `src/` was touched; artifacts at `.run/drafts-s18b2/{tu_base,tu_widen,w3,try}`.
+  Nothing under `src/` was touched; artifacts at `scratch:drafts-s18b2/{tu_base,tu_widen,w3,try}`.
   **THE BANKING RECIPE (mechanical, byte-neutral) — and its one trap:**
   `sed -E -i 's/extern void (func_8014F3E8)/extern s32 \1/g' src/shared/engine_core.h src/*/*.c`
   - **15** decls in `engine_core.h`, all inside `DEFINE_func_*` bodies (4120, 7733, 7747, 7774, 7788,
@@ -3522,15 +3522,15 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   **REACH CONFIRMED BY THE SIGS, not assumed:** both are present in **138/138** overlay sigs with a
   **single distinct `h_exact`** each (`2ccf344d` / `acc0ee6d`) — genuine ×138 candidates, so
   propagation is worth its own gated pass (32+84 ins × 138 = 16,008 ins ≈ **+0.12pp** if it lands).
-  Drafts: `.run/drafts-s18-widen/` (F3E8) + `.run/drafts-s18-widen2/` (D4C0, the param-axis variant).
+  Drafts: `scratch:drafts-s18-widen/` (F3E8) + `scratch:drafts-s18-widen2/` (D4C0, the param-axis variant).
 
 - **✅ 2026-07-25 (SESSION-19) — §72 PIN-SAFETY AUDIT (open action #3): the 5-pin behemoth draft is
-  SAFE, and the audit produced the general test (§74).** `.run/giants/s18_func_8017D960_b2.c` carries
+  SAFE, and the audit produced the general test (§74).** `scratch:giants/s18_func_8017D960_b2.c` carries
   `register __asm__` pins on `$25 $17 $19 $20 $21`. **`$25` is `$t9` — CALLER-SAVED**, which is the
   only genuinely corrupting form of the §72 hazard (gcc-2.7.2 does not save/restore an
   explicit-register variable across a call, so a live range spanning a `jal` is destroyed silently).
   **Audited without recompiling** — the SESSION-18 `match_one` object survives at
-  `.run/match/func_8017D960.2216347/func_8017D960/t.o` and `cmp` proves its `t.c` IS this draft.
+  `scratch:match/func_8017D960.2216347/func_8017D960/t.o` and `cmp` proves its `t.c` IS this draft.
   **VERDICT — mode (1) does not arise:** the object contains **exactly 3 `jal`s, all at `0x2c–0x50`,
   and the first pin write is at `0x58`** ⇒ *no call after the pins are established*. Corroborated in
   the C: every call-shaped token after line 270 is a macro defined in the file (`gte_*`, `BOXTEST`,
@@ -3702,7 +3702,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   had failed to improve by even 1**.
   **VERIFIED INDEPENDENTLY, NOT TAKEN ON REPORT (R14):** I re-ran `match_one` → **MATCH (1511 ins)**,
   then the real arbiter — `harvest_verify --binary ov_SC03_006` → **BYTE-IDENTICAL**; **R22 clean-fleet
-  140/140**. The agent honoured its sandbox exactly: zero changes outside `.run/giants/`.
+  140/140**. The agent honoured its sandbox exactly: zero changes outside `scratch:giants/`.
   **METRICS: distinct-code 3,813,512 → 3,815,023 = +1,511 — EXACTLY the function's instruction count,
   and the ONLY distinct-code movement all session.** (instr-weighted 80.3%, fn-count 89.18%.) Reach is
   **×1** by sig — no propagation — which is precisely why it moves the metric propagation cannot.
@@ -3729,8 +3729,8 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   re-declares them, and gcc-2.7.2 rejects a repeated typedef even when identical — it surfaced as
   `conflicting types for 'Blk16_956C'` the first time a draft produced a double include. Guard moved to
   EOF; byte-neutral; R22 140/140.
-  **ARTIFACTS (tracked — `.run/giants/*.{c,md,sh,py}` are allowlisted):**
-  `.run/giants/s19_func_8017F510_b4.c` (130-line dossier) + `.run/giants/s19_f510_report.md`, whose
+  **ARTIFACTS (tracked — `scratch:giants/*.{c,md,sh,py}` are allowlisted):**
+  `scratch:giants/s19_func_8017F510_b4.c` (130-line dossier) + `scratch:giants/s19_f510_report.md`, whose
   **~50-row do-not-re-buy table is arguably worth more than the match** + `s19_{cc.sh,full.py,side.py,
   mk.py,sweep.py,probe.sh}`.
   **STRETCH, MEASURED NOT ASSUMED:** `func_8017F5B4` (1,511 ins, `ov_SC02_031`) is a **different
@@ -3760,7 +3760,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   and let cc1 enumerate the gaps one per round.
   **METRICS: distinct-code 3,815,023 → 3,816,534 (+1,511).** Combined with behemoth #3 that is
   **+3,022 distinct-code ins from the two**, versus **+0 from every propagation win this session**.
-  Artifact preserved: `.run/giants/s19_func_8017F5B4_remap.c`.
+  Artifact preserved: `scratch:giants/s19_func_8017F5B4_remap.c`.
 
 - **🏆🏆 2026-07-25 (SESSION-19) — BEHEMOTH #2 `func_8017D960` CRACKED (1,806 → 0, PIN-FREE) AND ITS
   ENTIRE 5-MEMBER FAMILY BANKED: 16,690 distinct-code ins from ONE crack.** Opus 5 agent @ **xHigh**.
@@ -3797,7 +3797,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   read straight off the MATCHED relatives** `func_8017F510` (1,511, cracked earlier TODAY) and
   `func_8017CA80` (952), "worth more than every expression sweep combined". **Crack the smaller family
   member first; it is a lever library for the larger one.**
-  **NEW TOOLING:** `.run/giants/s19_remap_family.py` — `family_remap` + the §77 preamble carry in one
+  **NEW TOOLING:** `scratch:giants/s19_remap_family.py` — `family_remap` + the §77 preamble carry in one
   step (reproduces the exemplar's FULL file-scope preamble with the tool's own substitution map
   applied). It took the four siblings from "4 rounds of `CC1 FAIL` each" to **MATCH first try, ×4**.
   Artifacts: `s19_func_8017D960_b5.c` (dossier), `s19_d960_report.md` (~90-row do-not-re-buy table +
@@ -3818,7 +3818,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   `8017F314`/`80180404`/`80180FEC`/`801819B8`/`801829D8`/`80183ED8`/`8018451C`/`801857C4`/`8018BA5C`
   (13 × 223 = 2,899) — **+4,919 ins**, distinct-code 68.0% → **68.1%**.
   **THE §77 CARRY GAP IS NOW THE DOMINANT COST OF MECHANICAL REMAP — 23 of 27 first-pass CC1-FAILs.**
-  A second carry tool closed almost all of them: **`.run/giants/s19_remap_tu.py`** (companion to
+  A second carry tool closed almost all of them: **`scratch:giants/s19_remap_tu.py`** (companion to
   `s19_remap_family.py`) sources the preamble from the exemplar's **overlay TU** — the block between
   the previous top-level `}` and the def — instead of a standalone draft, applies `family_remap`'s own
   substitution map to it, and adds the two includes `match_one` never adds. **Result: 21 drafts went
@@ -3842,7 +3842,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   4763/4763, **45 mismatched** (99.06% byte, 99.94% structural) — NOT a match, and the honest answer
   to Drew's effort question. It also REFUTED THE PREMISE I GAVE IT (§79).**
   Verified independently: `match_one` → `mine=4763 target=4763, 45 mismatched, OPCODE-MIXED`. Agent
-  respected its sandbox (only `.run/giants/`). **Nothing banked — 45 ≠ 0, and the byte-gate is the
+  respected its sandbox (only `scratch:giants/`). **Nothing banked — 45 ≠ 0, and the byte-gate is the
   sole arbiter (G3/P9).**
   **MY BRIEF'S "NO MATCHED RELATIVE — A GENUINE COLD START" WAS WRONG, BY CONSTRUCTION.** I picked this
   target partly BECAUSE §71's callee-set fingerprint returned jaccard 0.00 against every matched giant.
@@ -3856,7 +3856,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   to spilled pseudos in pseudo-number order, and pseudo numbers follow first use ≈ declaration order —
   so **the target's frame map reads back its source's declaration order**. Moving ONE line (`f0..f3`
   after `pkt`) took 73% → 84% structural and brought **all 127 slots** into exact correspondence.
-  Counterpart to §78's asm→source reads. Automatable (`.run/giants/bf14_slots.py`).
+  Counterpart to §78's asm→source reads. Automatable (`scratch:giants/bf14_slots.py`).
   **§76 CONFIRMED AT SCALE:** the entire **−62 length residual was ONE allocno-class decision**
   (`s32 c0..c3` declared inside the cull blocks ⇒ 1-death local allocnos ⇒ `global.c:668-671` removes
   those regs from the global pool ⇒ `r1lo` spills): 52% → 93%. An `__asm__` ref-dial reached the same
@@ -3956,7 +3956,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
      gap, not a missing type. That is the precise next thing to check.
   **⇒ BANKING WAS A BOUNDED BUILD-INFRA TASK (T2 — config resegment ⇒ full R22), NOT more matching —
   and Drew directed it be cleared first; it was. Artifacts:**
-  `.run/giants/s19_func_8017C954_b1.c` (~160-line dossier) + `s19_c954_report.md` + the harness
+  `scratch:giants/s19_func_8017C954_b1.c` (~160-line dossier) + `s19_c954_report.md` + the harness
   `c954_{cc,probe,probe2,score,sweep,sw}.sh` / `c954_{full,side,reg,alloc,slots,regmap,mk}.py`.
   **AGENT FINDINGS WORTH KEEPING:** **§80(i) confirmed twice more** — `x_e1swap` measured *exactly
   neutral* then later paid −2; the `za` lever measured *worse* and became necessary two levers later.
@@ -4025,7 +4025,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   **NAMED NEXT STEP (cheap):** build the **MINIMAL** preamble — the `bandsetup` helper + its 5 externs
   + the **18 `gte_*` macros** defined in that region file (helper+externs alone left −34, so the gte
   macros are the likely remainder) — then the **§81 carve chain**, because this sibling is ALSO a jr
-  function (`jr` count = 1). Draft preserved: `.run/giants/s19_func_8017C730_SC03_013_nearmiss.c`.
+  function (`jr` count = 1). Draft preserved: `scratch:giants/s19_func_8017C730_SC03_013_nearmiss.c`.
   **⇒ §77 GAINED ITS 5th MEASURED VARIANT (`static` helper — NOW FOLDED INTO THE COOKBOOK, commit `2199c7119`) and a NEW COROLLARY: the right carry is the
   MINIMAL closure of what the body references, not the whole file — over-carrying trades a
   `match_one` failure for an in-TU collision.** My `s19_remap_tu.py`'s walk-back-to-previous-`}`
@@ -4096,7 +4096,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 > build the **MINIMAL** preamble — `bandsetup` (the `static inline` helper) + its 5 externs + the
 > **18 `gte_*` macros** from `src/ov_SC03_010/ov_SC03_010_jr_8017C730.c` — then run the **§81 carve
 > chain** (`jr_isolate_all ov_SC03_013 --only func_8017C730` → gate → `jtbl_carve` → gate →
-> `harvest_verify` → full R22). Draft: `.run/giants/s19_func_8017C730_SC03_013_nearmiss.c`.
+> `harvest_verify` → full R22). Draft: `scratch:giants/s19_func_8017C730_SC03_013_nearmiss.c`.
 > **Do NOT re-carry the whole region file** — that gives a standalone MATCH that fails the real gate
 > (§77 corollary, measured).
 >
@@ -4124,7 +4124,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 > 1. **`func_8017C730` @ ov_SC03_013** — standalone **MATCH (1061)** already achieved; banking needs the
 >    **MINIMAL** preamble (the `bandsetup` static-inline helper + its 5 externs + the **18 `gte_*`
 >    macros**; helper+externs alone left −34) then the **§81 carve chain** (it is also a jr fn). Draft:
->    `.run/giants/s19_func_8017C730_SC03_013_nearmiss.c`. **+1,061 ins, cheap.**
+>    `scratch:giants/s19_func_8017C730_SC03_013_nearmiss.c`. **+1,061 ins, cheap.**
 > 2. **4 BEHEMOTHS REMAIN / 9,287 ins:** `func_80183814` 5,122 (ov_SC07_006, 37 callees, mapped-only,
 >    different subsystem) · `func_8017D2DC` 1,586 (ov_SC01_001, 32 callees) · `func_8017DC1C` 1,518
 >    (ov_SC07_006, **0 callees** ⇒ use §79 DATA-symbol fingerprinting, NOT §71) · `func_8017C730` 1,061
@@ -4159,7 +4159,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
 >
 > **⚠️ HAZARDS:** `dedup_propagate --auto-from` re-macroizes de-macroized sites (`--check-only` first,
 > targeted `--addr` only) · **`dedup_extend` refuses a dirty tree (H4)** · `p16_permute.setup` WIPES
-> `.run/permuter/<fn>/` · `.run` subdirs are largely untracked (`.run/giants/*.{c,md,sh,py}` ARE
+> `scratch:permuter/<fn>/` · `.run` subdirs are largely untracked (`scratch:giants/*.{c,md,sh,py}` ARE
 > allowlisted) · sig names lowercase, splat `.s` UPPERCASE · **never `make clean` while an agent is
 > running — it wipes `asm/`, which agents read on every probe.**
 > **DO NOT close P29 on ROI** — burn-down floor still undetermined.
@@ -4178,7 +4178,7 @@ conditional) · main-EXE/B9 + GLM/B6 + resident's 14 walls (P30) · behemoths B7
   3. `jtbl_carve ov_SC03_013 --func func_8017C730` → single-table carve (the exemplar's `_jr_8017C730`
      object carries no `JTBL_PADS`, so no `--like` needed), 44-piece interleave →
      **BYTE-IDENTICAL `7042bc71`**.
-  4. `harvest_verify --binary ov_SC03_013 --drafts .run/drafts-s20-c730 --chunk 1` →
+  4. `harvest_verify --binary ov_SC03_013 --drafts scratch:drafts-s20-c730 --chunk 1` →
      **verified 1 / failed 0**, final SHA `7042bc71` **BYTE-IDENTICAL**.
   5. **R22 clean-fleet from a genuinely clean tree: `make clean` + extract-all (139+main) +
      `check-all` → 140 passed, 0 failed of 140.** `make tools-health` → **OK**;
@@ -4346,7 +4346,7 @@ resolves. T0.1/T0.3 only read sigs/configs and write `.run/` + `docs/` ⇒ safe 
   VERDICT: the family/templating thesis is ALIVE, the structure is STABLE, and there is a concrete
   224,410-ins zero-drafting pool. Zero agent tokens.**
   **Tool verified BEFORE its scan was trusted (R35).** `family_hseq.load()` derives its scope from
-  `glob("src/ov_*")` + `glob(".run/sig.ov_*.jsonl")` — so it genuinely covered all **138** overlays.
+  `glob("src/ov_*")` + `glob("scratch:sig.ov_*.jsonl")` — so it genuinely covered all **138** overlays.
   **But its generated header hardcoded "134"** — a doc that misreports its own scope reads exactly
   like a tool that missed 4 binaries (it cost me a real double-take). **Fixed to derive from the same
   glob `load()` scans, so it cannot drift.** *(Cosmetic defect, real confusion risk — the P28 `img_path`
@@ -4419,7 +4419,7 @@ resolves. T0.1/T0.3 only read sigs/configs and write `.run/` + `docs/` ⇒ safe 
   **NO PINS IN THE DELIVERABLE.** A diagnostic `a0→$s2` pin halves the residual and makes the prologue
   byte-exact (confirming the diagnosis) but is a hand-placed dial and does not fix the frame — recorded
   as row 15 of the do-not-re-buy table, not shipped (§72/§74). **Agent self-reported this unprompted.**
-  Artifacts: `.run/giants/s20_func_80183814_b1.c` · `s20_80183814_report.md` (15-row table with BASES)
+  Artifacts: `scratch:giants/s20_func_80183814_b1.c` · `s20_80183814_report.md` (15-row table with BASES)
   · 6 × `s20_g14_*.py` (regenerate the draft identically; edit the template once → all 35 sites).
   Cost: 367,677 agent tokens / 115 tool-uses / ~41 min.
   **DECISION: do NOT spend round 2 now.** Per the approved order this is a ~0.04pp lever while **T0.2
@@ -4704,7 +4704,7 @@ resolves. T0.1/T0.3 only read sigs/configs and write `.run/` + `docs/` ⇒ safe 
   pinned family → sweep or skip.** (The blanket run spent ~412 futile cycles, 60%, on dead families.)
   **Left UNDIAGNOSED on purpose:** why 2 template and 3 do not — likely caller-saved pins spanning a
   `jal` (§74) vs local-allocno pins. **Diagnose before extending `--allow-pins` fleet-wide.**
-  **MY SCRIPT BUG (fixed + negative-controlled):** the sweep loop globbed `.run/sweep/*/`, matching
+  **MY SCRIPT BUG (fixed + negative-controlled):** the sweep loop globbed `scratch:sweep/*/`, matching
   `gate_stage`'s own intermediate ladder dirs (`-cn`/`-cast`/`-rc`/`-s2in`/`-uni`) and calling them as
   binaries → 24 phantom PARTIALs that inflated `notbanked` 0→56. Fixed by requiring
   `config/splat.<ov>.yaml`. **Ground truth is the STUB COUNT, not the tally.**
@@ -4821,7 +4821,7 @@ family_sweep --stage-only → sweep_parallel.py -j 12 → blast_radius.py
 - **`tools/sweep_parallel.py`** — reaches `bulk_harvest`'s per-binary gate farm from the family path
   (SESSION-20 gated 389+268+104 members SERIALLY for no architectural reason). Filters the phantom
   ladder-dirs at source.
-- **`.run/giants/s21_g21_reloc_verify.py`** — resolves EVERY relocation (incl. the implicit MIPS-REL
+- **`scratch:giants/s21_g21_reloc_verify.py`** — resolves EVERY relocation (incl. the implicit MIPS-REL
   addend `objdump -r` omits) against the target. **Promote to `tools/` — it closes 3 of the 4
   blindness classes before a gate cycle is spent.**
 
@@ -4858,9 +4858,9 @@ family_sweep --stage-only → sweep_parallel.py -j 12 → blast_radius.py
 
 ## ✅ T1 — THE SUB-500 FRONTIER, MEASURED (zero agent tokens, R35: tool verified before its scan)
 
-Ran `.run/s21_frontier.py` off `corpus.py` (derived: stubs from the self-describing `INCLUDE_ASM`
+Ran `scratch:s21_frontier.py` off `corpus.py` (derived: stubs from the self-describing `INCLUDE_ASM`
 line, matched from the proven invariant `sig − stubs`; no hand-listed binaries, R33). Sigs were
-FRESH (22:10, regenerated by `make tools-health`); `.run/family_hseq.json` was **stale by ~657
+FRESH (22:10, regenerated by `make tools-health`); `scratch:family_hseq.json` was **stale by ~657
 banked members** and was regenerated first — the checkpoint's own instruction, and it mattered.
 
 | band | stubs | weighted ins | h_exact-FREE | free ins |
@@ -4881,7 +4881,7 @@ So "pick the best overlay" is not a strategy; the axis has to be something other
 
 ## ✅ T2 — THE AXIS THAT IS NOT LOCATION: h_seq FAMILY EXEMPLARS
 
-Re-derived from the fresh family map (`.run/s21_targets.py` → `.run/s21_targets.json`):
+Re-derived from the fresh family map (`scratch:s21_targets.py` → `scratch:s21_targets.json`):
 
 **1,342 substantial families / 1,298,135 templatable ins = 55% of ALL remaining weighted
 instructions.** The endgame is therefore **~1,342 exemplar cracks**, not 36,020 function matches.
@@ -4896,7 +4896,7 @@ instructions.** The endgame is therefore **~1,342 exemplar cracks**, not 36,020 
 
 Filtered to **live + cached + non-wall exemplars in ov_SC01_077: 54 families / 589,502 ins**, and
 the value is steeply concentrated — **entries 1–24 carry 566,236 of 589,502 (96%)**; entries 25–54
-are ×1–×16 leverage worth ~23k combined. `.run/s21_draft_pool.json`.
+are ×1–×16 leverage worth ~23k combined. `scratch:s21_draft_pool.json`.
 
 **⚠️ THIS IS A PREDICTION, NOT A BANK (R14/G3).** `n_templatable` is an h_seq classification; the
 whole-binary gate decides. SESSION-20's own lesson stands: the T0.1 "FREE" pool converted at
@@ -4905,7 +4905,7 @@ whole-binary gate decides. SESSION-20's own lesson stands: the T0.1 "FREE" pool 
 ## ▶ T3 — WAVE 1 LAUNCHED: 24 family exemplars, stake 575,488 templatable ins (24% of remaining)
 
 `tools/workflows/family_core_wave.js` (**new**, committed) — 24 xHigh drafter agents, one per
-exemplar, drafts to `.run/drafts-s21`. It supersedes `worker_wave.js` for family work: worker_wave
+exemplar, drafts to `scratch:drafts-s21`. It supersedes `worker_wave.js` for family work: worker_wave
 predates §84–§89 and treats every target as an isolated function, so it never told the agent what a
 crack was WORTH. The new prompt carries the family stake per target and encodes at source the four
 §58/§87 integration rules that made 9/9 of an earlier wave's match_one MATCHes fail the real gate
@@ -4986,7 +4986,7 @@ That conflated two orthogonal axes and under-reported the zero-crack pool by 15 
 "FREE pool" framing error — a classification presented as a route. The lesson that stuck there was
 that the label must name the ACTUAL blocker; here an if-chain's ORDER silently became the label.*
 
-## ▶ THE ZERO-CRACK POOL, ENUMERATED AND HONESTLY DISCOUNTED (`.run/s21_zerocrack.json`)
+## ▶ THE ZERO-CRACK POOL, ENUMERATED AND HONESTLY DISCOUNTED (`scratch:s21_zerocrack.json`)
 
 60 families / 208,499 templ ins, split 45 plain (85,017) + 15 jr (123,482). Value is concentrated —
 the plain top-4 hold 72% of the plain pool, the jr top-3 hold 74% of the jr pool — **and those top
@@ -5041,7 +5041,7 @@ I hit this defect myself, in the first five minutes of using it — which is the
 
 ## ✅ T3e — `tools/reloc_verify.py` PROMOTED (the SESSION-20 carry item), and it took TWO of its own bugs to trust it
 
-SESSION-20 flagged `.run/giants/s21_g21_reloc_verify.py` as *"promote to tools/ — it closes 3 of the
+SESSION-20 flagged `scratch:giants/s21_g21_reloc_verify.py` as *"promote to tools/ — it closes 3 of the
 4 blindness classes before a gate cycle is spent."* Done. It resolves EVERY relocation in a draft —
 `jal` callees, `%hi`/`%lo` data addresses (recovering the implicit REL addend `objdump -r` does not
 print, which IS the §84 trap), and internal `j` destinations — and compares each to what the target
@@ -5238,7 +5238,7 @@ assembler-stage failure I did not finish diagnosing; recorded as open, not as a 
 The point of cracking an exemplar is the family behind it. Sequence (§55b: commit the verified banks
 BEFORE the expensive propagate — done):
 
-1. **The first sweep returned `0 matched-exemplar families`** — `.run/family_hseq.json` was STALE, so
+1. **The first sweep returned `0 matched-exemplar families`** — `scratch:family_hseq.json` was STALE, so
    the three just-banked exemplars still read as `draft-ov077`. This is the documented regen step
    (memory `crack-wave-sweep-map-regen`): bank ×1 → regenerate the family map → sweep. Re-ran
    `family_hseq.py` (matched-sib families 60 → **63**) and the sweep found them.
@@ -5293,12 +5293,12 @@ Tree clean but for the R23 `db.*.gbf` churn (never stage). HEAD **`5be4c2148`**.
    `func_8013BD74` · `func_80135260` · `func_80179B74` · `func_8015B950` · `func_801789AC` ·
    `func_8016AE5C`. **`jtbl_carve`'s split-table bug is FIXED this session**, which unblocks
    `func_8012AAAC` specifically (its table was carving 112 B for a 200 B object). Drafts are in
-   `.run/drafts-s21/`. This is the single highest-value ready-to-bank pool.
+   `scratch:drafts-s21/`. This is the single highest-value ready-to-bank pool.
 **3. `func_8014D820`** (41,952 templ ins) — the §85 widen cleared its `conflicting types`, but the
    failure moved to an ASSEMBLER-stage error I did not finish diagnosing. Open, **not a wall**.
 **4. Try the BARE gate as well as the ladder** — measured this session: `gate_stage`'s ladder banked
    0/7 where bare `harvest_verify` banked 2/7 on the same drafts. One build per draft to check.
-**5. The 60-family zero-crack pool** (`.run/s21_zerocrack.json`, 208,499 ins nominal — but honestly
+**5. The 60-family zero-crack pool** (`scratch:s21_zerocrack.json`, 208,499 ins nominal — but honestly
    discounted: ~95k is already-diagnosed refusals; the untried head is ~57k).
 
 ## ⚠️ CARRIED DEFECTS (unchanged + one new)
@@ -5355,7 +5355,7 @@ on tired context.
 **Next step, named:** read ONE sibling's real gate output (COMPILE-fail vs byte-DIFF — §59's law that
 a sweep 0/N is a per-sibling INTEGRATION signal, not a codegen verdict). If it is the arity/cast pair
 this exemplar needed, the sibling TUs need the same two edits — mechanical and scriptable. Also try
-`--raw .run/drafts-s21/func_8012AAAC.c` (the tool's own note: an exemplar that banked *reconciled*
+`--raw scratch:drafts-s21/func_8012AAAC.c` (the tool's own note: an exemplar that banked *reconciled*
 hands the sweep a TU-polluted template, and the raw crack is the correct source).
 
 ### 🔎 T7b — the ×137 sweep's real blocker, NAMED (two hypotheses tested, one refuted, one confirmed)
@@ -5413,7 +5413,7 @@ the full §81 carve chain) — **+ 274 family members ×137**.
    (`jtbl_family_bank` currently transfers structure; `--like`'s "same family => same span structure"
    premise is false for this exemplar). Worth 17,250 templatable ins, ~0 agent tokens once fixed.
 **2. THE OTHER 7 JTBL-ROUTED DRAFTS — ready and unspent**, all `match_one` MATCH + `reloc_verify`
-   ALL RESOLVED, drafts in `.run/drafts-s21/`: `func_8013B83C` (37,536) · `func_8015B950` (37,398) ·
+   ALL RESOLVED, drafts in `scratch:drafts-s21/`: `func_8013B83C` (37,536) · `func_8015B950` (37,398) ·
    `func_8013BD74` (27,324) · `func_80135260` (18,768) · `func_80179B74` (15,318) ·
    `func_801789AC` (12,558) · `func_8016AE5C` (11,730). **The §81 chain is now proven end-to-end on
    `func_8012AAAC`** — same recipe: carve (byte-gate it ALONE first) → arity axis → cast the in-TU
@@ -5427,7 +5427,7 @@ the full §81 carve chain) — **+ 274 family members ×137**.
    jtbl_rodata_pads | as`) — that is what turned `func_8012AAAC`'s opaque Error 33 into a one-line fix.
 **5. Try the BARE gate as well as the ladder** — measured: ladder 0/7, bare `harvest_verify` 2/7 on
    the same drafts. One build per draft to check; unexplained and worth a bounded diagnosis.
-**6. The 60-family zero-crack pool** (`.run/s21_zerocrack.json`) — 208,499 ins nominal, honestly
+**6. The 60-family zero-crack pool** (`scratch:s21_zerocrack.json`) — 208,499 ins nominal, honestly
    discounted to a ~57k untried head.
 
 ## ⚠️ CARRIED DEFECTS
@@ -5716,7 +5716,7 @@ here, with cookbook §92/§93 written in-session (R30).
    `func_80135260` (genuine DIFF) · `func_8013B83C` (CC1-FAIL — use the §93 stage-isolation) ·
    `func_801789AC` (its run isolated it into a new subseg and banked nothing — retry clean).
 **4. `func_8016AE5C`'s single refuser** — `ov_SC03_108`, 1 member.
-**5. The 60-family zero-crack pool** (`.run/s21_zerocrack.json`) — ~57k untried head.
+**5. The 60-family zero-crack pool** (`scratch:s21_zerocrack.json`) — ~57k untried head.
 
 ## ⚠️ CARRIED DEFECTS
 - The **21-file absolute-include portability defect** — PhaseEnd carry item.
@@ -5942,7 +5942,7 @@ distinct **+127** unique fns.
 **2. `func_80135EB0`** (138 members × 289 ins = **39,882** templ ins) — `conform_decls --check` shows
    418 sites in 3 forms, **pointer-type-only, NO narrowing warning**: the `func_80179B74` shape that
    banked 137/137. Highest-value single target on the list.
-**3. The rest of the measured PLUMBING census** (`.run/s22_gate15.log`, T14) with their real blockers:
+**3. The rest of the measured PLUMBING census** (`scratch:s22_gate15.log`, T14) with their real blockers:
    `func_8016EC0C` (narrowing ×1,617 sites — risky), `func_80175DA8`/`func_80175AB8` (§92: NOT a bare
    conform — needs the §17a-1 caller pair), `func_8013BD74` (§20/§64 type-lift for local struct `A`),
    `func_801789AC` (**138 zero-arg call sites must be cast FIRST** — conform_decls refuses, correctly).
@@ -5976,7 +5976,7 @@ INTEGRATION signal §59 describes rather than a codegen or overlay-level wall.
 
 ## 📊 THE REMAINING HIGH-VALUE FRONTIER — measured, and 72% already diagnosed
 
-Read-only survey of `.run/family_hseq.json` (unbanked families, reach ≥50, nins ≥60) taken while the
+Read-only survey of `scratch:family_hseq.json` (unbanked families, reach ≥50, nins ≥60) taken while the
 `func_80135EB0` family bank ran. **This is Task-7 burn-down input: the band is not undiagnosed.**
 
 | | templ ins | ~pp |
@@ -6545,7 +6545,7 @@ what was actually established.
 ### 1. The checkpoint's six closeness numbers are now BYTE-VERIFIED, not inherited (R14/R35)
 They came from wave-agent summaries. Re-measured through the existing validated path
 (`match_one --json`, which runs `residual_class` over the two instruction streams — R33, never a
-second copy of the pipeline), with `asm_subdir`/`-O0` **derived** from `.run/wave22_targets.json`
+second copy of the pipeline), with `asm_subdir`/`-O0` **derived** from `scratch:wave22_targets.json`
 rather than guessed (the two silent-artefact generators `autopsy.py` warns about):
 
 | fn | nins | logged | measured | class | bucket | reach | templated ins |
@@ -6558,7 +6558,7 @@ rather than guessed (the two silent-artefact generators `autopsy.py` warns about
 | `func_80140D68` | 65 | 9 | **9** | SHIFT-DRIFT (-1 @3) | structural | 138 | 8,970 |
 
 All six reproduce EXACTLY. All six are reach-138 family cores → **~135,516 templated instructions
-(~1.04pp instr) if all six crack.** Reproducer: `.run/near6_measure.py` → `.run/near6_measure.json`.
+(~1.04pp instr) if all six crack.** Reproducer: `scratch:near6_measure.py` → `scratch:near6_measure.json`.
 
 ### 2. The permuter improved both admitted targets — second-oracle verified — then plateaued
 Only 2 of the 6 are permuter-admissible under the §60a/§60b rule. Ran `permuter_ils` (§31-directed
@@ -6568,7 +6568,7 @@ Only 2 of the 6 are permuter-admissible under the §60a/§60b rule. Ran `permute
 
 Both waypoints were converted back to drafts and re-measured with **`match_one`, an oracle
 independent of the permuter's own scorer (R34): 7 and 6 exactly — no disagreement.** Preserved as
-`.run/near6/func_{80177B5C,80140958}_ils.c` (+ `.gitignore` allowlist; CPU-bought, and the wave
+`scratch:near6/func_{80177B5C,80140958}_ils.c` (+ `.gitignore` allowlist; CPU-bought, and the wave
 drafts' near-loss to `/.run/*` last session is the precedent).
 
 **Both plateaued after cycle 1** — 5 further warm restarts produced nothing.
@@ -6604,7 +6604,7 @@ instead of rematerialized. **The §2 kill moves it (47→40) but does not dissol
 placements.** So §2's recipe has a boundary its write-up does not state: it is proven where the
 address's only uses are call arguments; here a **struct-copy source address** seeds the pseudo and
 survives the kill. The `s16` draft at **close=6 remains the best known state** — the agent's
-original conclusion, now independently re-earned. Ladder preserved at `.run/near6/f132F40_v*.c`.
+original conclusion, now independently re-earned. Ladder preserved at `scratch:near6/f132F40_v*.c`.
 
 ### 5. A new diagnosis that did not exist before this session
 `func_80140958`'s residual AFTER the permuter re-classes **ADDRESSING → OPCODE-MIXED**: mine emits
@@ -6614,7 +6614,7 @@ C-level structural fix, not a scheduling tie-break. Untried.
 
 ### 6. Not spent, deliberately
 - `func_80176734` (the 51,198-ins top prize): **already had a full Fable5 pass** in Phase 27 that
-  banked nothing (`cse_expr.md` §H, `.run/giants/func_80176734.fable.md`). Re-grinding it in the
+  banked nothing (`cse_expr.md` §H, `scratch:giants/func_80176734.fable.md`). Re-grinding it in the
   main loop is the worst available use of this session.
 - `func_80140D68`: the draft header records **~200 byte-measured compiles** (126 statement
   orderings, bitfield layouts, 12 mask positions) concluding the `ori` position is a pre-sched2
@@ -6705,7 +6705,7 @@ the reference was 2.8.1 and staged vanilla 2.7.2, but `sched.md`'s citations wer
 for no reason.
 
 ### ⚠️ A wave-harness defect I introduced
-I pointed all 6 agents at ONE shared scratch dir (`.run/near6/wave23/`, now 1,452 files). The
+I pointed all 6 agents at ONE shared scratch dir (`scratch:near6/wave23/`, now 1,452 files). The
 per-function deliverables are uniquely named and verified intact, but short-named scratch
 (`c5a.c`, `n1.c`, …) and helper scripts could collide between siblings in either direction.
 **Next wave: one subdirectory per agent.** Caught by an agent, not by me.
@@ -6787,7 +6787,7 @@ section group) + **21 adversarial refute agents** = 26 agents, 1.73M subagent to
 Two guards, because a false REFUTED **deletes a working lever** — strictly worse than a stale line
 number:
 1. Every claim had to carry `real_file` + `real_line` + a **verbatim `source_quote`**. I then
-   re-opened every cited file at every cited line and compared (`.run/verify_regalloc_findings.py`,
+   re-opened every cited file at every cited line and compared (`scratch:verify_regalloc_findings.py`,
    `NEAR` vs `FABRICATED` distinguished, ±40-line window). **Result: 0 FABRICATED / 184 checked.**
    27 exact, 153 NEAR (quote real, agent's line arithmetic off by +2..+19), 4 declared unverifiable.
 2. Every REFUTED claim went to an independent agent told to **refute the refutation**, defaulting to
@@ -6803,7 +6803,7 @@ the decoy-qty lever, the ≤3-qty creation-order rule and the keepalive-read lev
 ### The 7 real corrections (descending consequence)
 1. **K4 `flag_caller_saves` is ON, not off.** `toplev.c:3387-3394` sets it at `optimize>=2`; we build
    -O2. **Byte-proven on the real `cc1`** (with vs without `-fno-caller-saves` → different code;
-   artifacts `.run/regalloc_audit/A-machinery/{cs.c,on.s,off.s}`). A call-crossing value is NOT
+   artifacts `scratch:regalloc_audit/A-machinery/{cs.c,on.s,off.s}`). A call-crossing value is NOT
    confined to `$s0-$s7`-or-spill. **Missing diagnostic added: caller-save slots are 4-BYTE-PACKED,
    reload spill slots are 8-ROUNDED** — misreading one for the other routes you to RC-1 and
    declaration reordering, entirely the wrong lever.
@@ -7013,7 +7013,7 @@ residual is three register 2-swaps, which is what `perm_reorder_decls`/`perm_reo
 `residual_class` routes ADDRESSING → permuter, and the permuter is the wrong tool for it.
 **Remaining half of item 1: the `reg_renumber`-swap gdb oracle** (regalloc.md §H). Feasibility
 confirmed — `cc1` is NOT stripped (`reg_renumber` @ `0x82d4330` B, `reload` @ `0x815d4d7` T) and a
-working gdb pattern exists at `.run/giants/fable_cd4/ffr.gdb`. Not started: it needs a `.greg` dump
+working gdb pattern exists at `scratch:giants/fable_cd4/ffr.gdb`. Not started: it needs a `.greg` dump
 analysis to identify WHICH pseudos to swap, which is a genuine sub-project, not a spot check.
 
 ### ITEM 2 — 4 of the 7 banked, and the BARE GATE was the unlock
@@ -7126,11 +7126,11 @@ errors WITHOUT an `error:` prefix, so a naive grep for "error" finds nothing):
    `src/shared/engine_types.h` (Hw4 @833, Env_800D29F8)". Verified: `Hw4` **1 hit**, `Prim4` **1
    hit**, **`Env_800D29F8` ZERO hits.** So in the real TU the `#ifndef BFM_ENGINE_TYPES_H` guard is
    DEFINED, the local typedef vanishes, and nothing defines `Env_800D29F8`.
-   **FIXED** (`.run/near6/d68_typefix.c`): keep `Hw4` guarded (it genuinely is in the shared header,
+   **FIXED** (`scratch:near6/d68_typefix.c`): keep `Hw4` guarded (it genuinely is in the shared header,
    so redefining would conflict), move `Env_800D29F8` OUTSIDE the guard, kept draft-local per §100
    rather than lifted. Still **MATCH (65 ins)** standalone.
 2. **`conflicting types for func_80140D68`** — the signature axis. Conformed the DRAFT to the fleet's
-   declared return (`u32 *` → `s32 *`, `.run/near6/d68_sigfix.c`); still **MATCH (65 ins)**, and
+   declared return (`u32 *` → `s32 *`, `scratch:near6/d68_sigfix.c`); still **MATCH (65 ins)**, and
    `conform_decls` now reports the byte-true def as `s32 * func_80140D68(s32 *out, s16 *src, s32 idx,
    s32 dx, s32 ofs)` — note it correctly reports the K&R-PROMOTED param types. **The only remaining
    decl delta is param 2: byte-true `s16 *` vs declared `Prim4 *`.** `conform_decls` still refuses
@@ -7184,9 +7184,9 @@ failed for that reason alone):
 
 | preserved draft | verdict |
 |---|---|
-| `.run/wt_uni/func_8013B83C.c` | compile produced nothing |
-| `.run/wt_drafts/func_8013B83C.c` | compile produced nothing |
-| **`.run/s21_jt7/func_8013B83C/func_8013B83C.c`** | **MATCH (272 ins)** |
+| `scratch:wt_uni/func_8013B83C.c` | compile produced nothing |
+| `scratch:wt_drafts/func_8013B83C.c` | compile produced nothing |
+| **`scratch:s21_jt7/func_8013B83C/func_8013B83C.c`** | **MATCH (272 ins)** |
 
 **So a byte-matching draft for the 4th-largest family has been sitting unbanked since Session-21.**
 
@@ -7250,7 +7250,7 @@ reconciliation is done rather than trusting the running tally.)*
 2. **`func_8013B83C`** — matching draft in hand (above); needs `jr_isolate_all` → `jtbl_carve`.
 3. **`func_80176734`** (51,198 ins) — the `reg_renumber`-swap gdb oracle. Feasibility CONFIRMED:
    cc1 is unstripped (`reg_renumber` @ `0x82d4330` B, `reload` @ `0x815d4d7` T) and a working gdb
-   pattern exists at `.run/giants/fable_cd4/ffr.gdb`. Needs a `.greg` pass to pick the pseudos.
+   pattern exists at `scratch:giants/fable_cd4/ffr.gdb`. Needs a `.greg` pass to pick the pseudos.
 4. **Fix `residual_class._ROUTE`** for ADDRESSING (finding 2) — cheap, and stops wasting permuter CPU.
 
 ## ⚠️ MY ERRORS THIS SESSION (recorded, not buried)
@@ -7379,9 +7379,9 @@ cluster B entirely** — byte-measured, two placements:
 
 | variant | A | B | C | D | total |
 |---|---|---|---|---|---|
-| baseline (`.run/near6/wave23/`) | 4 | **2** | 2 | 5 | **13** |
-| (a) `self` hoisted to block top (`.run/near6/g734_a.c`) | **7** | **0** | 2 | 5 | 14 |
-| (b) `self` after `e`'s index chain (`.run/near6/g734_b.c`) | **7** | **0** | 2 | 5 | 14 |
+| baseline (`scratch:near6/wave23/`) | 4 | **2** | 2 | 5 | **13** |
+| (a) `self` hoisted to block top (`scratch:near6/g734_a.c`) | **7** | **0** | 2 | 5 | 14 |
+| (b) `self` after `e`'s index chain (`scratch:near6/g734_b.c`) | **7** | **0** | 2 | 5 | 14 |
 
 **So the K8/RC-4 lifetime lever is REAL and it closes cluster B in both placements.**
 
@@ -7407,7 +7407,7 @@ which pins where `self = arg0` may sit → which decides whether `q` gets `$a0` 
 **Not banked; nothing regressed** (all variants are draft-side only, tree clean). What is genuinely
 new: cluster B has moved from "unexplained register 2-swap" to **"solved, but priced at 3 positions
 in A"** — a much sharper starting point than the 13 we began with. Variants preserved at
-`.run/near6/g734_{a,b}.c` beside the baseline.
+`scratch:near6/g734_{a,b}.c` beside the baseline.
 
 **Effort ledger for this function, so the next attempt can price it honestly:** a Phase-27 Fable5
 pass (no bank), a wave agent (~2.6M tokens, 217 → 13), a 32-min directed permuter (flat), the
@@ -7479,7 +7479,7 @@ T49 4).
 2. **Fix `residual_class._ROUTE`** for ADDRESSING (cheap; stops wasted permuter CPU).
 3. **Fix `gather_externs`' comment-scanning false positive** (cheap; it currently fires on every
    sibling and masks real causes).
-4. `func_8013B83C` — matching draft in hand (`.run/s21_jt7/`), needs `jr_isolate_all` → `jtbl_carve`.
+4. `func_8013B83C` — matching draft in hand (`scratch:s21_jt7/`), needs `jr_isolate_all` → `jtbl_carve`.
    Discount its 37,536 headline: it is `_o0`, and `_o0` families sweep ~1/137.
 5. **PARKED: `func_80176734`** (51,198 ins) — five tiers bounced; clusters A and B are provably
    coupled and must be solved together.
@@ -7579,7 +7579,7 @@ inventory row (R21).
 2. **Fix `residual_class._ROUTE`** for ADDRESSING (cheap; stops wasted permuter CPU).
 3. **Fix `gather_externs`' comment-scanning false positive** (cheap; fires on every sibling and
    masks real causes — `_mask` from `cdecl` is the fix, same as T51 used).
-4. `func_8013B83C` — matching draft in hand (`.run/s21_jt7/`), needs `jr_isolate_all` → `jtbl_carve`.
+4. `func_8013B83C` — matching draft in hand (`scratch:s21_jt7/`), needs `jr_isolate_all` → `jtbl_carve`.
    Discount its 37,536 headline: it is `_o0`, and `_o0` families sweep ~1/137.
 5. **PARKED: `func_80176734`** (51,198 ins) — five tiers bounced; clusters A and B are provably
    coupled and must be solved together.
@@ -7639,7 +7639,7 @@ The sample landed as its own commit only because `jtbl_family_bank` refuses to s
 2. **Fix `gather_externs`' comment-scanning false positive** (T50; now byte-confirmed by 132/132
    banks against a "will not compile" warning). Cheap, and it stops masking real causes.
 3. **Fix `residual_class._ROUTE`** for ADDRESSING (cheap; stops wasted permuter CPU).
-4. `func_8013B83C` — matching draft in hand (`.run/s21_jt7/`), needs `jr_isolate_all` → `jtbl_carve`.
+4. `func_8013B83C` — matching draft in hand (`scratch:s21_jt7/`), needs `jr_isolate_all` → `jtbl_carve`.
    Discount its 37,536 headline: it is `_o0`, and `_o0` families sweep ~1/137.
 5. **PARKED: `func_80176734`** (51,198 ins) — five tiers bounced; clusters A and B are provably
    coupled and must be solved together.
@@ -7719,7 +7719,7 @@ sweep is the true end-to-end validation.
 2. **Find the next `h_seq` family with a banked exemplar and live stubs** and sweep it — this is both
    real yield and the missing end-to-end validation of T53's stage. Re-run `family_hseq` /
    `family_manifest` first: the T52 banks (+132) changed the frontier.
-3. `func_8013B83C` — matching draft in hand (`.run/s21_jt7/`), needs `jr_isolate_all` → `jtbl_carve`.
+3. `func_8013B83C` — matching draft in hand (`scratch:s21_jt7/`), needs `jr_isolate_all` → `jtbl_carve`.
    Discount its 37,536 headline: it is `_o0`, and `_o0` families sweep ~1/137.
 4. **PARKED: `func_80176734`** (51,198 ins) — five tiers bounced; clusters A and B are provably
    coupled and must be solved together.
@@ -7778,7 +7778,7 @@ T53 work, and both failures diagnosed to the exact line.
 
 ### THE FRONTIER, RE-MAPPED (T52's +132 moved it)
 `family_hseq` regenerated: **2,647 target families · 513 substantial · 64 with a banked exemplar AND
-live stubs.** That last set is the mechanical fuel; it is ranked in `.run/family_hseq.json`.
+live stubs.** That last set is the mechanical fuel; it is ranked in `scratch:family_hseq.json`.
 **Caveat recorded:** the top two by byte-weight (`0x8013c414` 180 KB, `0x8013c0f8` 84 KB) are **-O0**
 (`ov_SC01_077_o0.c`) and the phase already measured `_o0` families at ~1/137 — do not be drawn by
 their weight.
@@ -7897,7 +7897,7 @@ distinct-code metric, and it is worth one probe before that number is quoted aga
 
 ## ▶ NEXT (ranked, all measured)
 1. **Work down the 64-family list with the now-complete sweep** (skip the two -O0 leaders; the
-   ranked list is in `.run/family_hseq.json`). T56 removed what blocked the non-jr families, so this
+   ranked list is in `scratch:family_hseq.json`). T56 removed what blocked the non-jr families, so this
    is the live yield lever — next targets `0x80133ab0` (137 ins × 126), `0x80143d28`, `0x801457a4`,
    then the ov_SC07_006-exemplar set.
 2. **Probe the distinct-code +0** (above) — one family, one metric question; cheap, and it protects a
@@ -7915,7 +7915,7 @@ distinct-code metric, and it is worth one probe before that number is quoted aga
    `0x801457a4` (79), `0x8016163c` (78), `0x8012a1bc` (78) without accounting for it. The tool said
    `2 matched-exemplar families` and I nearly read that as "5 attempted, 3 refused". **Read the
    selection line, not the intent.**
-2. **The stale map.** `.run/family_hseq.json` was regenerated in T55, *before* T56 banked
+2. **The stale map.** `scratch:family_hseq.json` was regenerated in T55, *before* T56 banked
    `func_80144090` — so it still listed 134 live stubs for a family that is now complete. Membership
    is stable (h_seq over original bytes); only the matched/unmatched split rots. Filter live stubs
    from `src/`, never from the map's `n_matched`.
@@ -8040,7 +8040,7 @@ recount agrees exactly (T52 132 · T56 136 · T57 132 · T58 137). **+67,666 ins
    headline number before it is quoted again.
 3. **~50 more eligible families remain** (58 eligible at T58 selection, minus those swept). The
    ranked list regenerates with `family_hseq.py` — **regenerate it first**, the current
-   `.run/family_hseq.json` predates T56–T58 and its matched/unmatched split is stale (membership is
+   `scratch:family_hseq.json` predates T56–T58 and its matched/unmatched split is stale (membership is
    stable; only `n_matched` rots — derive live stubs from `src/`).
 4. `func_8014032C` (~25,000 ins) needs **carve** work (jtbl table-count drift, §91), not decl work.
 5. **PARKED: `func_80176734`** (51,198 ins) — five tiers bounced; clusters A and B provably coupled.
@@ -8049,7 +8049,7 @@ recount agrees exactly (T52 132 · T56 136 · T57 132 · T58 137). **+67,666 ins
 - **Three of five T57 targets never ran** — `--band` defaults to `substantial` (nins ≥ 80) and I
   picked three at 79/78/78. The tool printed `2 matched-exemplar families`; I nearly read that as
   "5 attempted, 3 refused". **Read the selection line, not your intent.**
-- **Swept against a stale map** — `.run/family_hseq.json` predated T56, so it offered a family that
+- **Swept against a stale map** — `scratch:family_hseq.json` predated T56, so it offered a family that
   was already complete. Membership is stable; the matched split is not.
 - **Deleted `last_err`'s initializer** while refactoring `jtbl_family_bank` (T53) — would have raised
   `NameError` on the first clean gate-fail. Caught re-reading the diff, not by a test.
@@ -8064,7 +8064,7 @@ recount agrees exactly (T52 132 · T56 136 · T57 132 · T58 137). **+67,666 ins
 - **`docs/backlog.md` is not a work queue** — 44% misfiled partials (§83).
 - **Roadmap re-baseline owed**; the 39 type-1 modules are in no phase.
 - **`gate_stage` ladder destroys good drafts** (reproducible); **bare gate has no snapshot/restore**.
-- **`.run/autopsy/residuals.jsonl` is dated Jul 21** — the grinder's targeting corpus predates every
+- **`scratch:autopsy/residuals.jsonl` is dated Jul 21** — the grinder's targeting corpus predates every
   SESSION-23/24 target. `route_for` now protects the ROUTE from staleness (T54), but the `klass`
   measurements themselves are still old; a re-collect is owed before the grinder is trusted again.
 **DO NOT close P29 on ROI** — +0.5pp instr today, and item 1 is a diagnosis queue with ~50 families
@@ -8334,7 +8334,7 @@ the answer every time).
 - **`docs/backlog.md` is not a work queue** — 44% misfiled partials (§83).
 - **Roadmap re-baseline owed**; the 39 type-1 modules are in no phase.
 - **`gate_stage` ladder destroys good drafts**; **bare gate has no snapshot/restore**.
-- **`.run/autopsy/residuals.jsonl` is dated Jul 21** — `route_for` protects the ROUTE from staleness
+- **`scratch:autopsy/residuals.jsonl` is dated Jul 21** — `route_for` protects the ROUTE from staleness
   (T54) but the `klass` measurements are old; a re-collect is owed before trusting the grinder.
 **DO NOT close P29 on ROI** — +0.8pp instr today and item 5 is an un-mined systematic lever.
 
@@ -8431,7 +8431,7 @@ banks · `tools-health` OK (corpus 0 PHANTOM + 0 TRUNCATED · cdecl · audit-bin
 `h_exact` class, so the model said +0 distinct before the sweep ran, and +0 is what happened.
 
 ## ▶ NEXT (ranked, all measured)
-1. **The remaining 55 audit findings** — `.run/header_audit.json`. Add the two preconditions to
+1. **The remaining 55 audit findings** — `scratch:header_audit.json`. Add the two preconditions to
    `audit_header_sigs.py` (arity match; no disagreeing in-scope decl) so the safe subset is computed
    rather than discovered by a failed gate.
 2. **`func_80147364`** (137) — needs `conform_decls` for the overlay-local decls, then the header fix.
@@ -8526,7 +8526,7 @@ member's real cc1 output (`make -j1` the single object, filter out `warning:`).
 3. **The arity trio** (`func_80144B14`/`func_8013BD34`/`func_8014358C`, ~410 members) — §99
    no-prototype treatment (correcting their headers breaks the macro's own call site).
 4. **`func_80146750`** (137) — failed its sweep even after its header was corrected; diagnose.
-5. **The 13 SAFE audit findings** (`.run/header_audit3.json`) — only 15 binaries; batch them.
+5. **The 13 SAFE audit findings** (`scratch:header_audit3.json`) — only 15 binaries; batch them.
 6. **The 13 byte-IDENTICAL families** (80,085 ins, 0 distinct) — cheap instr-only yield, still the
    highest-confidence sweep available (they bank 137/137).
 
@@ -8549,7 +8549,7 @@ member's real cc1 output (`make -j1` the single object, filter out `warning:`).
 - **`docs/backlog.md` is not a work queue** — 44% misfiled partials (§83).
 - **Roadmap re-baseline owed**; the 39 type-1 modules are in no phase.
 - **`gate_stage` ladder destroys good drafts**; **bare gate has no snapshot/restore**.
-- **`.run/autopsy/residuals.jsonl` dated Jul 21** — `route_for` protects the ROUTE (T54) but the
+- **`scratch:autopsy/residuals.jsonl` dated Jul 21** — `route_for` protects the ROUTE (T54) but the
   `klass` measurements are stale; a re-collect is owed before trusting the grinder.
 **DO NOT close P29 on ROI** — +1.1pp instr today; items 1-3 are un-mined and item 6 is a
 known-137/137 sweep worth 80k instructions.
@@ -8581,7 +8581,7 @@ the byte truth is the **exemplar's definition, under a different name at a diffe
 every such member is invisible to the audit while being blocked by exactly the defect the audit
 exists to find. That is why item 5 keeps hitting header conflicts the audit said were not there.
 
-**The extension:** feed `.run/family_hseq.json` in — an undefined member inherits its exemplar's
+**The extension:** feed `scratch:family_hseq.json` in — an undefined member inherits its exemplar's
 definition signature (remapped) as its byte truth. Note this particular one would then be classed
 **ARITY** (`(void)` vs `(void *a0)`), so it needs §99 treatment rather than a retype — i.e. the
 extension makes the blocker *visible and named*, not automatically fixable.
@@ -8845,7 +8845,7 @@ R22 clean-fleet **140 passed, 0 failed of 140** · `tools-health` OK · dedup **
 > Supersedes all three earlier SESSION-24 blocks (written before T59, T67, and T76).
 
 **Nothing running.** Tree clean but for the R23 `db.*.gbf` churn and a pre-existing
-`.run/backlog.jsonl` edit (neither mine; never stage the db churn). HEAD **`611622c9e`**.
+`scratch:backlog.jsonl` edit (neither mine; never stage the db churn). HEAD **`611622c9e`**.
 **R22 clean-fleet 140/140** (run **24×** this session), `tools-health` OK, dedup **1886/0**,
 **0 NON_MATCHING** (G4).
 **FLEET: 86.7% instr · 76.9% distinct · 91.23% fn-count** (opened 85.5 / 76.1 / 90.62).
@@ -8882,7 +8882,7 @@ assumption is encoded before testing it.
 4. **Extend `audit_header_sigs.py` with the family map** (T71) — a cross-address member has no
    definition of its own, so the audit is structurally blind to it; the byte truth is its exemplar's
    definition under a different name.
-5. **The 13 SAFE audit findings** (`.run/header_audit4.json`) — only 15 binaries; batch into any gate.
+5. **The 13 SAFE audit findings** (`scratch:header_audit4.json`) — only 15 binaries; batch into any gate.
 
 ## ⚠️ MY ERRORS THIS SESSION (recorded, not buried)
 - **Recommended the byte-identical families as "yield, not findings"; they banked 0 of 682.** I had
@@ -8909,7 +8909,7 @@ assumption is encoded before testing it.
 - **`docs/backlog.md` is not a work queue** — 44% misfiled partials (§83).
 - **Roadmap re-baseline owed**; the 39 type-1 modules are in no phase.
 - **`gate_stage` ladder destroys good drafts**; **bare gate has no snapshot/restore**.
-- **`.run/autopsy/residuals.jsonl` dated Jul 21** — `route_for` protects the ROUTE (T54) but the
+- **`scratch:autopsy/residuals.jsonl` dated Jul 21** — `route_for` protects the ROUTE (T54) but the
   `klass` measurements are stale; a re-collect is owed before trusting the grinder.
 - **§61 judgment call, Drew's to overrule (T75):** `func_80147364`'s header edit bought 0 banks and
   §61 says undo it. I kept it — `()` asserts no wrong type where `(u16, s32)` did, it is gated
@@ -9088,7 +9088,7 @@ apart from docs). Fleet unchanged from T79: **86.9% instr · 77.4% distinct · 9
 > Supersedes the SESSION-24 REVISED-3 block for "what to do next"; that block's history stands.
 
 **Nothing running.** Tree clean but for the R23 `db.*.gbf` churn and the pre-existing
-`.run/backlog.jsonl` edit (neither mine; never stage the db churn). HEAD **`774592c45`** + this
+`scratch:backlog.jsonl` edit (neither mine; never stage the db churn). HEAD **`774592c45`** + this
 docs commit. **R22 clean-fleet 140/140**, `tools-health` RC=0, dedup **1886/0**, **0 NON_MATCHING** (G4).
 **FLEET: 86.9% instr · 77.4% distinct · 91.41% fn-count** (opened 86.7 / 76.9 / 91.23).
 
@@ -9147,7 +9147,7 @@ metric to date, and the metric this tier exists to move.
 - **`docs/backlog.md` is not a work queue** — 44% misfiled partials (§83).
 - **Roadmap re-baseline owed**; the 39 type-1 modules are in no phase.
 - **`gate_stage` ladder destroys good drafts**; **bare gate has no snapshot/restore**.
-- **`.run/autopsy/residuals.jsonl` dated Jul 21** — stale `klass` measurements; re-collect before
+- **`scratch:autopsy/residuals.jsonl` dated Jul 21** — stale `klass` measurements; re-collect before
   trusting the grinder.
 - **NEW:** `tools/rollout_801457a4_o0.py` is committed but **its approach is refuted** — it is kept
   only as the inventory pass (it correctly identifies the 133 in-scope overlays). Do not `--apply` it.
@@ -9241,7 +9241,7 @@ them.
 > Supersedes the mid-session SESSION-25 block above (written before T82/T83) and SESSION-24 REVISED-3.
 
 **Nothing running.** Tree clean but for the R23 `db.*.gbf` churn and the pre-existing
-`.run/backlog.jsonl` edit (neither mine; never stage the db churn). HEAD **`9d0ce2001`**.
+`scratch:backlog.jsonl` edit (neither mine; never stage the db churn). HEAD **`9d0ce2001`**.
 **R22 clean-fleet 140/140** (run 4× this session), dedup **1886/0**, **0 NON_MATCHING** (G4).
 **FLEET: 87.2% instr · 77.8% distinct · 91.72% fn-count** (opened 86.7 / 76.9 / 91.23).
 
@@ -9303,7 +9303,7 @@ Payout: `0x80174784` **2/255 → 251/251**, then **138 further families zero →
 - **`docs/backlog.md` is not a work queue** — 44% misfiled partials (§83).
 - **Roadmap re-baseline owed**; the 39 type-1 modules are in no phase.
 - **`gate_stage` ladder destroys good drafts**; **bare gate has no snapshot/restore**.
-- **`.run/autopsy/residuals.jsonl` dated Jul 21** — stale `klass`; re-collect before trusting the grinder.
+- **`scratch:autopsy/residuals.jsonl` dated Jul 21** — stale `klass`; re-collect before trusting the grinder.
 - **`tools/rollout_801457a4_o0.py` is committed but its approach is REFUTED** — keep only as the
   inventory pass (it correctly identifies the 133 in-scope overlays). **Do not `--apply` it.**
 - **Every masked-oracle verdict recorded before T82 is suspect** (§117): a `match_one`/`rtu_match`
@@ -9400,7 +9400,7 @@ surface left to apply to.
 > Supersedes every earlier SESSION-25 block and SESSION-24 REVISED-3.
 
 **Nothing running.** Tree clean but for the R23 `db.*.gbf` churn + the pre-existing
-`.run/backlog.jsonl` edit (neither mine; never stage the db churn). HEAD **`1175849d0`**.
+`scratch:backlog.jsonl` edit (neither mine; never stage the db churn). HEAD **`1175849d0`**.
 **R22 clean-fleet 140/140** (run 6× this session), dedup **1886/0**, **0 NON_MATCHING** (G4).
 **FLEET: 87.3% instr · 77.9% distinct · 91.79% fn-count** (opened 86.7 / 76.9 / 91.23).
 
@@ -9451,7 +9451,7 @@ masked-MATCH backlog (**8 eligible after the still-a-stub filter, 0 banked — s
 - 21-file absolute-include portability defect (PhaseEnd carry) · **`docs/backlog.md` is not a work
   queue** (§83 — bit me again today) · roadmap re-baseline owed (39 type-1 modules in no phase) ·
   `gate_stage` ladder destroys good drafts; bare gate has no snapshot/restore ·
-  `.run/autopsy/residuals.jsonl` stale (Jul 21) · **`--fix-def-sig` BREAKS drafts whose def is right
+  `scratch:autopsy/residuals.jsonl` stale (Jul 21) · **`--fix-def-sig` BREAKS drafts whose def is right
   and whose header decl is signedness-wrong (T84)** — it is a repair, not a default.
 
 ## 📓 NEW COOKBOOK ENTRIES THIS SESSION
@@ -9494,7 +9494,7 @@ R22 clean-fleet **140 passed, 0 failed of 140** · dedup **1886/0** · **0 NON_M
 > Supersedes every earlier SESSION-25 block and SESSION-24 REVISED-3.
 
 **Nothing running.** Tree clean but for the R23 `db.*.gbf` churn + the pre-existing
-`.run/backlog.jsonl` edit (neither mine; never stage the db churn). HEAD **`bf71232d0`**.
+`scratch:backlog.jsonl` edit (neither mine; never stage the db churn). HEAD **`bf71232d0`**.
 **R22 clean-fleet 140/140** (run 8x this session), dedup **1886/0**, **0 NON_MATCHING** (G4).
 **FLEET: 87.3% instr · 78.0% distinct · 91.84% fn-count** (opened 86.7 / 76.9 / 91.23).
 
@@ -9546,7 +9546,7 @@ masked-MATCH backlog (8 eligible, 0 banked — spent) · `func_801457A4` 133/133
 - 21-file absolute-include portability defect (PhaseEnd carry) · **`docs/backlog.md` is not a work
   queue** (§83 — bit me again today) · roadmap re-baseline owed (39 type-1 modules in no phase) ·
   `gate_stage` ladder destroys good drafts; bare gate has no snapshot/restore ·
-  `.run/autopsy/residuals.jsonl` stale (Jul 21) · **`--fix-def-sig` BREAKS drafts whose def is right
+  `scratch:autopsy/residuals.jsonl` stale (Jul 21) · **`--fix-def-sig` BREAKS drafts whose def is right
   and whose header decl is signedness-wrong (T84)** — it is a repair, not a default.
 
 ## 📓 NEW COOKBOOK ENTRIES THIS SESSION
@@ -9604,7 +9604,7 @@ R22 clean-fleet **140 passed, 0 failed of 140** · dedup **1886/0** · **0 NON_M
 > Supersedes every earlier SESSION-25 block and SESSION-24 REVISED-3.
 
 **Nothing running.** Tree clean but for the R23 `db.*.gbf` churn + the pre-existing
-`.run/backlog.jsonl` edit (neither mine; never stage the db churn). HEAD **`f7c6d2eb2`**.
+`scratch:backlog.jsonl` edit (neither mine; never stage the db churn). HEAD **`f7c6d2eb2`**.
 **R22 clean-fleet 140/140** (run 10x this session), dedup **1886/0**, **0 NON_MATCHING** (G4).
 **FLEET: 87.3% instr · 78.0% distinct · 91.88% fn-count** (opened 86.7 / 76.9 / 91.23).
 
@@ -9652,7 +9652,7 @@ T85 133 · T87 149 · T88 9 · T89 138 · T90 23). **instr +0.6pp · distinct-co
 ## ⚠️ CARRIED DEFECTS
 - 21-file absolute-include portability defect · **`docs/backlog.md` is not a work queue** (§83) ·
   roadmap re-baseline owed (39 type-1 modules in no phase) · `gate_stage` ladder destroys good drafts;
-  bare gate has no snapshot/restore · `.run/autopsy/residuals.jsonl` stale (Jul 21) ·
+  bare gate has no snapshot/restore · `scratch:autopsy/residuals.jsonl` stale (Jul 21) ·
   **`--fix-def-sig` is a REPAIR, not a default** (T84/§119) — it breaks drafts whose def is byte-true.
 
 ## 📓 NEW COOKBOOK ENTRIES THIS SESSION
@@ -9717,7 +9717,7 @@ Fleet unchanged from T90: **87.3% instr · 78.0% distinct · 91.88% fn-count**.
 > Supersedes every earlier SESSION-25 block and SESSION-24 REVISED-3.
 
 **Nothing running.** Tree clean but for the R23 `db.*.gbf` churn + the pre-existing
-`.run/backlog.jsonl` edit. HEAD **`dac90f0fa`**. **R22 clean-fleet 140/140** (10x this session),
+`scratch:backlog.jsonl` edit. HEAD **`dac90f0fa`**. **R22 clean-fleet 140/140** (10x this session),
 dedup **1886/0**, **0 NON_MATCHING** (G4).
 **FLEET: 87.3% instr · 78.0% distinct · 91.88% fn-count** (opened 86.7 / 76.9 / 91.23).
 
@@ -9763,7 +9763,7 @@ T79 641 · T82 251 · T83 821 · T84 137 · T85 133 · T87 149 · T88 9 · T89 1
 ## ⚠️ CARRIED DEFECTS
 21-file absolute-include portability defect · **`docs/backlog.md` is not a work queue** (§83) ·
 roadmap re-baseline owed (39 type-1 modules in no phase) · `gate_stage` ladder destroys good drafts;
-bare gate has no snapshot/restore · `.run/autopsy/residuals.jsonl` stale (Jul 21) ·
+bare gate has no snapshot/restore · `scratch:autopsy/residuals.jsonl` stale (Jul 21) ·
 **`--fix-def-sig` is a REPAIR, not a default** (T84/§119).
 
 ## 📓 NEW COOKBOOK ENTRIES THIS SESSION
@@ -9774,7 +9774,7 @@ wrong symbol) · **§118** (ordinal immediates; exclude compiler-synthesised use
 
 ## 📌 T92 — the typedef blocker CONFIRMED by experiment, and a SECOND blocker behind it
 
-Read the two colliding decls out of the **assembled** TU (`.run/crack3/rtu/func_801759D8/t.c`) — the
+Read the two colliding decls out of the **assembled** TU (`scratch:crack3/rtu/func_801759D8/t.c`) — the
 step T91 named, and it paid off immediately:
 
 | line | origin |
@@ -9822,7 +9822,7 @@ No banks -> nothing to verify. Tree clean; the T91 wiring stays reverted; the pr
 > Supersedes every earlier SESSION-25 block and SESSION-24 REVISED-3.
 
 **Nothing running.** Tree clean but for the R23 `db.*.gbf` churn + the pre-existing
-`.run/backlog.jsonl` edit. HEAD **`2b76b73f7`**. **R22 clean-fleet 140/140** (10x this session),
+`scratch:backlog.jsonl` edit. HEAD **`2b76b73f7`**. **R22 clean-fleet 140/140** (10x this session),
 dedup **1886/0**, **0 NON_MATCHING** (G4).
 **FLEET: 87.3% instr · 78.0% distinct · 91.88% fn-count** (opened 86.7 / 76.9 / 91.23).
 
@@ -9872,7 +9872,7 @@ backlog (8 eligible, 0) · the §119 flag matrix.
 ## ⚠️ CARRIED DEFECTS
 21-file absolute-include portability defect · **`docs/backlog.md` is not a work queue** (§83) ·
 roadmap re-baseline owed (39 type-1 modules in no phase) · `gate_stage` ladder destroys good drafts;
-bare gate has no snapshot/restore · `.run/autopsy/residuals.jsonl` stale (Jul 21) ·
+bare gate has no snapshot/restore · `scratch:autopsy/residuals.jsonl` stale (Jul 21) ·
 **`--fix-def-sig` is a REPAIR, not a default** (T84/§119).
 
 ## 📓 NEW COOKBOOK ENTRIES THIS SESSION
@@ -9970,7 +9970,7 @@ Useful prior for pricing the next fix *before* building it.
 > Supersedes every earlier SESSION-25 block and SESSION-24 REVISED-3.
 
 **Nothing running.** Tree clean but for the R23 `db.*.gbf` churn + the pre-existing
-`.run/backlog.jsonl` edit. HEAD **`7e32da8f6`**. **R22 clean-fleet 140/140** (13x this session),
+`scratch:backlog.jsonl` edit. HEAD **`7e32da8f6`**. **R22 clean-fleet 140/140** (13x this session),
 dedup **1886/0**, **0 NON_MATCHING** (G4).
 **FLEET: 87.4% instr · 78.0% distinct · 91.96% fn-count** (opened 86.7 / 76.9 / 91.23).
 
@@ -10028,7 +10028,7 @@ pre-§117 masked-MATCH backlog (8 eligible, 0) · the §119 flag matrix (all 4 c
 ## ⚠️ CARRIED DEFECTS
 21-file absolute-include portability defect · **`docs/backlog.md` is not a work queue** (§83) ·
 roadmap re-baseline owed (39 type-1 modules in no phase) · `gate_stage` ladder destroys good drafts;
-bare gate has no snapshot/restore · `.run/autopsy/residuals.jsonl` stale (Jul 21) ·
+bare gate has no snapshot/restore · `scratch:autopsy/residuals.jsonl` stale (Jul 21) ·
 **`--fix-def-sig` is a REPAIR, not a default** (T84/§119).
 
 ## 📓 NEW COOKBOOK ENTRIES THIS SESSION
@@ -10087,7 +10087,7 @@ not just before scaling.**
 > Supersedes every earlier SESSION-25 block and SESSION-24 REVISED-3.
 
 **Nothing running.** Tree clean but for the R23 `db.*.gbf` churn + the pre-existing
-`.run/backlog.jsonl` edit. HEAD **`ceae8bb4c`**. **R22 clean-fleet 140/140** (14x this session),
+`scratch:backlog.jsonl` edit. HEAD **`ceae8bb4c`**. **R22 clean-fleet 140/140** (14x this session),
 `tools-health` **RC=0**, dedup **1886/0**, **0 NON_MATCHING** (G4).
 **FLEET: 87.5% instr · 78.0% distinct · 92.00% fn-count** (opened 86.7 / 76.9 / 91.23).
 
@@ -10143,7 +10143,7 @@ grep -v "warning:" /tmp/e.txt | grep -vE "In function|At top level|^###|^\s*$"
 ## ⚠️ CARRIED DEFECTS
 21-file absolute-include portability defect · **`docs/backlog.md` is not a work queue** (§83) ·
 roadmap re-baseline owed (39 type-1 modules in no phase) · `gate_stage` ladder destroys good drafts;
-bare gate has no snapshot/restore · `.run/autopsy/residuals.jsonl` stale (Jul 21) ·
+bare gate has no snapshot/restore · `scratch:autopsy/residuals.jsonl` stale (Jul 21) ·
 **`--fix-def-sig` is a REPAIR, not a default** (T84/§119).
 
 ## 📓 NEW COOKBOOK ENTRIES THIS SESSION
@@ -10191,7 +10191,7 @@ Fleet unchanged from T97: **87.5% instr · 78.0% distinct · 92.00% fn-count**.
 > Supersedes every earlier SESSION-25 block and SESSION-24 REVISED-3.
 
 **Nothing running.** Tree clean but for the R23 `db.*.gbf` churn + the pre-existing
-`.run/backlog.jsonl` edit. HEAD **`411527999`**. **R22 clean-fleet 140/140** (14x), `tools-health`
+`scratch:backlog.jsonl` edit. HEAD **`411527999`**. **R22 clean-fleet 140/140** (14x), `tools-health`
 **RC=0**, dedup **1886/0**, **0 NON_MATCHING** (G4).
 **FLEET: 87.5% instr · 78.0% distinct · 92.00% fn-count** (opened 86.7 / 76.9 / 91.23).
 
@@ -10247,7 +10247,7 @@ grep -v "warning:" /tmp/e.txt | grep -vE "In function|At top level|^###|^\s*$"
 ## ⚠️ CARRIED DEFECTS
 21-file absolute-include portability defect · **`docs/backlog.md` is not a work queue** (§83) ·
 roadmap re-baseline owed (39 type-1 modules in no phase) · `gate_stage` ladder destroys good drafts;
-bare gate has no snapshot/restore · `.run/autopsy/residuals.jsonl` stale (Jul 21) ·
+bare gate has no snapshot/restore · `scratch:autopsy/residuals.jsonl` stale (Jul 21) ·
 **`--fix-def-sig` is a REPAIR, not a default** (T84/§119).
 
 ## 📓 NEW COOKBOOK ENTRIES THIS SESSION

@@ -364,7 +364,7 @@ typedef struct { u8 r; u8 g; u8 b; u8 cd; } CVECTOR; /* T22.c93: moved ahead of 
 
 /* Unkstruct_801202A0 — the actor slot (guess_g_ObjectTable 0x801202A0 x 96, 0x10C each; P3.45 T16.c1 model).
    Common fields flat; extA/extB/extC/extD are the per-kind gap unions (`raw` + one struct member per class variant, T16.c5). */
-/* T17.c20: definition = T17.c19 model (.run/3.45/t17/c19/model.md; promoted common fields +0xAA/+0xB4/+0xBC/+0xC0..+0xC4,
+/* T17.c20: definition = T17.c19 model (scratch:3.45/t17/c19/model.md; promoted common fields +0xAA/+0xB4/+0xBC/+0xC0..+0xC4,
    +0xCC/+0xD0, gaps re-cut extB/extE/padB8/extF, sign unions per vconf.tsv, extD sign-union variants pre-declared;
    evidence: src/shared/ov/func_8017849C.h:23-29 pool walker, func_8017869C.h:7-14, func_80130D0C__0ba44c04.h:4). */
 typedef struct Unkstruct_801202A0 {
@@ -574,7 +574,7 @@ typedef struct Unkstruct_8011D030 {
 
 /* Unkstruct_80078E78 — the player record at 0x80078E78 (guess_g_PlayerRecord; 0x98 bytes; was Blk98_80029274 in src/800.c, Blk80078E78 in
    src/resident/resident_jr_800D00E4.c, u8 guess_g_PlayerRecord[] in 880 TUs). Hand-written (P38 T3): field widths are the type the
-   USING TUs declare for each scalar global (.run/P38/T3/player_use_widths.py); names only where docs/memory-map.md 3.4
+   USING TUs declare for each scalar global (scratch:P38/T3/player_use_widths.py); names only where docs/memory-map.md 3.4
    or docs/actor-struct.md mark the row verified. Decisions: docs/struct-map-decisions.md. */
 typedef struct {
     /* 0x0000 */ s32 unk0;
@@ -2223,7 +2223,7 @@ typedef struct {
     } unkC;
 } Slot16; /* size = 0x10 */
 
-/* provenance (head_types-hand): T2 (P3.40) canonical definitions, one per `define` target of config/type_folds.tsv, flat max-site layout renamed to the target, by tools/head_types.py --type <map type> --map .run/P37/census/struct_map.json --header .run/P40/t2/per/<map type>.h, one run per type, hand-copied at 504802c32e (P3.40 T2.c2); order: by name; generator retired P3.45 T6; hand-edited since */
+/* provenance (head_types-hand): T2 (P3.40) canonical definitions, one per `define` target of config/type_folds.tsv, flat max-site layout renamed to the target, by tools/head_types.py --type <map type> --map scratch:P37/census/struct_map.json --header scratch:P40/t2/per/<map type>.h, one run per type, hand-copied at 504802c32e (P3.40 T2.c2); order: by name; generator retired P3.45 T6; hand-edited since */
 typedef struct {
     /* Unkstruct_8011F7A8: P37 struct map 1742 sites in 270 bodies; evidence {'L': 18, 'AT': 1}; type_folds.tsv evidence E2-anchor; P3.40 T2 */
     /* 0x0000 */ u8 unk0; /* T22.c51: the state byte guess_g_HudState names (func_801754A8 dispatch index) */

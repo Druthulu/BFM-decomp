@@ -11246,7 +11246,7 @@ s32 func_80020A28(s32 *a0, OBJ598 *a1, MTX_80020248 *a2, MTX_80020248 *a3, s32 a
  *   The order of allocations is exactly the target's now: global "92 97 99 100 102 91 93 94 95 96
  *   101 90 98"; local e1 {81,124} -> $v1 before e0 {80,120,85} -> $a2, tbl -> $a3, lo1 -> $a0, p_ab/p1v
  *   -> $a3, lo2/hi0/hi2 -> $t0/$t1/$t2, p_ac -> $t3; reload retries m3 -> $a3, m8 -> $s1, m13 -> $a2.
- *   Evidence and the full -dl/-dg readings: .run/P32/t5x/reports/func_80020DA4.md; cookbook §47/§500-G
+ *   Evidence and the full -dl/-dg readings: scratch:P32/t5x/reports/func_80020DA4.md; cookbook §47/§500-G
  *   are the priority-slider precedents, §500-H the launder-of-a-pinned-value precedent.
  */
 extern s32 *D_800636D4;

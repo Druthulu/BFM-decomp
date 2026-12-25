@@ -48,7 +48,7 @@ proceeds; the first P30 commit waits on it.
       (b) `rtu_match.py` surface the real cc1 error in the verdict ·
       (c) reconcile the family_hseq↔progress instance gap (R32) ·
       (d) purge since-banked rows from the backlog ledger + still-a-stub filter from `corpus.stubs` (R33) ·
-      (e) refresh `.run/autopsy/residuals.jsonl` + fix the 21-file absolute-include defect ·
+      (e) refresh `scratch:autopsy/residuals.jsonl` + fix the 21-file absolute-include defect ·
       (f) regenerate the frontier (report / family_hseq / worklist / fuel manifest) + **pin the three
       contested populations** → the one-page frontier report (**report point #1**).
       Verify: tools-health green; digests committed; velocity derives from digest git history (R33).
@@ -56,7 +56,7 @@ proceeds; the first P30 commit waits on it.
       files, 335 min unattended; 95.2% of crack-needing families seeded, main 2,001/2,002, resident
       14/14. *Was left unticked through S27 — corrected S28.*) — `ImportOverlay.java` (~130 missing
       programs) + `DecompileFunctions.java` over every remaining distinct stub (overlay tail + main's
-      1,034; skip LINKED) → `.run/ghidra_c/`. **R23 lock discipline** (stop the hook-launched MCP
+      1,034; skip LINKED) → `scratch:ghidra_c/`. **R23 lock discipline** (stop the hook-launched MCP
       server first or route through it). Verify via `build_fuel_manifest.py` counters + 5 spot-reads.
 - [x] **T1 — Integration-recovery sweep** ✅ **DELIVERED as T1a (report point #2), then CLOSED both
       ways.** 108 fresh autopsy-MATCH strandeds / 50 binaries through the tiered driver → **+18
@@ -130,15 +130,15 @@ proceeds; the first P30 commit waits on it.
       per-location PURE family is priced ×1 — it under-prices the frontier head by up to **138×**.
       Byte-proof: S29's pair was priced 272 and 198 ins and delivered **37,536 + 27,324**.
       `func_80176734` sits at rank ~50 in `worklist.md` and is the single largest item on the board.
-      **Rank by `.run/family_hseq.json` templatable weight for family work; the worklist is correct
+      **Rank by `scratch:family_hseq.json` templatable weight for family work; the worklist is correct
       only for genuinely h_exact-reach functions.**
       **⚠ THE STRUCTURAL SIGNAL:** after S2 the **×138 era ENDS** — those are the last two crackable
       fleet-wide families; everything after is ≤133 members and mostly ≤9. That rise in
       cost-per-point, not a session count, is P30's honest ROI floor and the trigger for T5.
 - [ ] **T7 — THE FABLE-5 FRONTIER PLAN [approved by Drew 2026-08-04, in-phase re-plan (P5d)]**
-      **📄 FULL REPORT: `.run/fable_frontier/ANALYSIS.md`** (verbatim; the agent's harness blocked it
+      **📄 FULL REPORT: `scratch:fable_frontier/ANALYSIS.md`** (verbatim; the agent's harness blocked it
       from writing to disk, so the orchestrator transcribed it — future sessions read it THERE, not
-      here). Its computed pools are `.run/fable_frontier/pool_ovres.json`. **Its two headline
+      here). Its computed pools are `scratch:fable_frontier/pool_ovres.json`. **Its two headline
       refutations were independently re-verified; its POOL NUMBERS were not — verify before scaling
       a wave onto them (R14).**
       **Why this supersedes T6's wave order:** the base rate across every sweep run is **~24k
@@ -167,7 +167,7 @@ proceeds; the first P30 commit waits on it.
         genuine ~490-tok/ins agent tail).
       **🚨 STANDING PRE-PROBE RULE:** check h_norm identity across a family's members from the sig
       files BEFORE probing. If members are h_norm-identical, a 0% is a **compile-error certainty**,
-      not evidence about codegen. And **read `.run/hseq_failed.*.classified.txt` before theorising
+      not evidence about codegen. And **read `scratch:hseq_failed.*.classified.txt` before theorising
       about any sweep failure** — 23,211 of them exist and both of S38's zeros were already in there.
 - [ ] **T5 — Phase close [Max]** — burn-down from digest history; P7 milestone walk; Roadmap delta
       (**including the v2 gap this analysis exposed: bucket W3's remainder has NO owner phase after
@@ -196,7 +196,7 @@ stub on a named wall/behemoth/queue ledger** — 140/140 byte-identical througho
 2. **Idioms banked:** §172a (lhu/lh typing tell; macro-vs-inline tell) + §172b (sll/sra-16
    register-promotion tell; swapped-arm select tell; ?:-accumulator-order tell; div
    sign-correction reuse).
-3. **The backlog-wide audit those tells powered** (`.run/c294/audit_gccread.py`, 892 open
+3. **The backlog-wide audit those tells powered** (`scratch:c294/audit_gccread.py`, 892 open
    near-misses classified): **+52 banked, R22-verified** —
    · 33/95 stored drafts that now score MATCH standalone (aprop_symfix caught **40/108 with
      stale seed symbols** — §171 at scale — before gating)
@@ -206,7 +206,7 @@ stub on a named wall/behemoth/queue ledger** — 140/140 byte-identical througho
    · 1 miss: func_8017EE78 (gate-refused; redraft fuel)
 4. **Veins mapped for the next waves:** ~400 LEN+N drafts (target longer — §172b swaprepeat/
    extend candidates) · 13 AMBIGUOUS-symbol stored drafts · 7 multi-literal leftovers ·
-   audit artifacts in `.run/c294/` (audit_results.json is the classified ledger).
+   audit artifacts in `scratch:c294/` (audit_results.json is the classified ledger).
 
 ## ▶ RESUME HERE
 1. The LEN+N pile through the §172b lenses (a wave prompt seeded with the new tells).
@@ -214,7 +214,7 @@ stub on a named wall/behemoth/queue ledger** — 140/140 byte-identical througho
 3. T5 phase close still awaits Drew's gate-2.
 
 # ▶ (superseded by FINAL v2) SESSION S50 CHECKPOINT — FINAL (2026-08-14) — FRESH SESSION SAFE HERE
-> **Tree CLEAN** but for R23 `db.*.gbf` churn, a regenerable `.run/backlog.jsonl` edit, and two
+> **Tree CLEAN** but for R23 `db.*.gbf` churn, a regenerable `scratch:backlog.jsonl` edit, and two
 > stray `gccdump.*` cc1 dumps at the repo root — never stage any of them. **Nothing running.**
 > Gate: **`check-all` 213 passed / 0 failed of 213** from a CLEAN rebuild (R22 run **4x** this
 > session, 213/213 every time).
@@ -240,7 +240,7 @@ stub on a named wall/behemoth/queue ledger** — 140/140 byte-identical througho
    DEFINITION with the member's own bytes (the hand-built `func_801EDC18` fix is the template,
    4/4); (b) the 48 "no definition after rename" and 61 "no seed decl" refusals; (c) the 144
    unresolved-IMM members via T2a Tier 2.
-3. **Still open from S49:** **`func_8017C294`** (x16, 246 ins, NEAR at 2). Its `.run/s43/wave/
+3. **Still open from S49:** **`func_8017C294`** (x16, 246 ins, NEAR at 2). Its `scratch:s43/wave/
    8017CE58/NOTES.md` is a full byte-measured dossier: the residual is a **cse1 elision-count**
    fact, the permuter floor is confirmed from BOTH basins, ~70 probes refuted. Do NOT re-grind it
    blind — the one named lever left is a construct giving the MAX pass's operands a different RTL
@@ -259,7 +259,7 @@ in my own pre-checks (C89 `f()` is UNSPECIFIED parameters, not zero; a definitio
 to itself), either of which would have silently discarded good drafts.
 
 # ▶ (superseded by FINAL) SESSION S50 CHECKPOINT (2026-08-13)
-> **Tree CLEAN** but for R23 `db.*.gbf` churn, a regenerable `.run/backlog.jsonl` edit, and two
+> **Tree CLEAN** but for R23 `db.*.gbf` churn, a regenerable `scratch:backlog.jsonl` edit, and two
 > stray `gccdump.*` cc1 dumps at the repo root — never stage any of them. **Nothing running.**
 > Gate: **`check-all` 213 passed / 0 failed of 213** from a CLEAN rebuild (`make clean &&
 > make extract-all && make check-all`, R22).
@@ -320,7 +320,7 @@ Second: **`match_one` is a perfect codegen oracle and a NULL linkage oracle** �
 the R34 second oracle for the one class it cannot see, and it costs no build.
 
 # ▶ (superseded by S50) SESSION S49 CHECKPOINT — FINAL (2026-08-13)
-> **Tree CLEAN** but for R23 `db.*.gbf` churn + a regenerable `.run/backlog.jsonl` edit — never
+> **Tree CLEAN** but for R23 `db.*.gbf` churn + a regenerable `scratch:backlog.jsonl` edit — never
 > stage either. **Nothing running.** 179 commits this session (`b3713cc3c`..`bcc3130eb`).
 > Gate at close: **`check-all` 213 passed / 0 failed of 213** from a CLEAN rebuild (R22 run **5×**
 > this session, 213/213 every time).
@@ -330,8 +330,8 @@ the R34 second oracle for the one class it cannot see, and it costs no build.
 
 ## ▶ RESUME HERE — READ THIS BLOCK FIRST
 1. **DO THIS FIRST, IT IS CHEAP AND IT PRICES EVERYTHING ELSE: the TU-spread test.**
-   Re-gate the **42 unbanked A-prop drafts ONE PER TU** (they are on disk in `.run/aprop1/<FN>/`;
-   the confirmed list is `.run/aprop1_confirmed.json`, the banked list `.run/gate_aprop1_banked.json`
+   Re-gate the **42 unbanked A-prop drafts ONE PER TU** (they are on disk in `scratch:aprop1/<FN>/`;
+   the confirmed list is `scratch:aprop1_confirmed.json`, the banked list `scratch:gate_aprop1_banked.json`
    — the difference is the test set). A-prop measured **91% agent → 57% gate**, the worst conversion
    of the session, and the hypothesis (§170) is that family-batched cards CONCENTRATE members into
    one destination TU — the §169 collision. If they bank one-per-TU the fix is to **interleave
@@ -372,7 +372,7 @@ first*, not *record a wall*.
 > **Unit table: A-prop 197u/68,729ins · seeded 418u/50,422 · cousin-multi 1,552u/249,799 · cold
 > 3,240u/215,498 — the genuinely-unique tail is 37% of the remainder, not 90%.** Main's
 > "structurally barren" HOLDS at the similarity tier (94% mass <0.70; ~72 tiny-fn seeds).
-> `--targets` slate: `.run/wave7_targets.json` — 40 targets / **33,304 unit ins (+33% vs
+> `--targets` slate: `scratch:wave7_targets.json` — 40 targets / **33,304 unit ins (+33% vs
 > family-ranked)**, 9 with resolved seed C paths, size-routed 2 haiku/20 sonnet/18 opus.
 > **Cousins are SEEDED CRACKS, never remaps** (skeleton drift ⇒ per-member compile); byte-gate
 > stays the sole arbiter. Discount seeds on <~40-ins fns (boilerplate inflates short ratios).
@@ -432,7 +432,7 @@ first*, not *record a wall*.
 > **WAVE 7b (the adapt lane SCALED) ✅ — 44 banked, R22 213/213 from clean.**
 > Thresholds relaxed ≤3blk/≤6tok → **≤6/≤16 UNION edit-fraction ≤0.20** (§169 sizing): cards
 > **518 → 721**, MIXED band 310 → 50 skeletons. 59-card slate; agents read their own diff blocks
-> from `.run/wave7b_slate.json` (lean args — the orchestrator never inlines 84 KB).
+> from `scratch:wave7b_slate.json` (lean args — the orchestrator never inlines 84 KB).
 > **59 cards → 48 agent-MATCH (81%, 1 refuted) → 44 BANKED (92% MATCH→bank, 75% end-to-end)**,
 > 6.9M tokens ≈ **157k/banked fn**. Fleet **96.55% fn / 95.2% instr / 89.9% distinct · stubs
 > 12,584 → 12,535 · dedup 2,035/0**.
@@ -556,12 +556,12 @@ curve, not a regression: its tier was 29 Opus-band / 14 jr vs wave 2's 8 / 5, me
 
 ## ▶ RESUME HERE — WAVE 3 (the lane order is now MEASURED, not assumed)
 0. **HARDEN THE WAVE HARNESS FIRST — it is 10 minutes and it protects every later wave.**
-   Per-agent output dir `.run/waveN/<fn>/`; prompt line "never delete or modify anything outside
+   Per-agent output dir `scratch:waveN/<fn>/`; prompt line "never delete or modify anything outside
    your own directory, do not clean up"; verifier re-runs `sha1sum` **LAST**, after the gate, so a
    vanishing draft is DETECTED. Also build `tools/recover_drafts.py` from the method that worked
    21/21 today (Write+Edit replay per (agent,file_path) + heredoc extraction from bash calls, then
    gate every snapshot newest-first). Today that recovery was hand-written twice.
-1. **WAVE 3 — the next 40 by templatable weight** from `.run/family_hseq.json`
+1. **WAVE 3 — the next 40 by templatable weight** from `scratch:family_hseq.json`
    (`n_members>=2 and n_matched==0`, rank by `members × nins`; REGEN FIRST). Size it on the MEASURED
    rate: **79% of cracks bank** (wave 2), not the 81% reach-15 prior. Route Sonnet ≤120 ins / Opus
    above — **wave 2's 20 Sonnet targets are why its rate BEAT the all-Opus wave 1**, so the ladder
@@ -590,7 +590,7 @@ curve, not a regression: its tier was 29 Opus-band / 14 jr vs wave 2's 8 / 5, me
      carry it. The §8d / `scope_data_externs` family. **PLUMBING, not DIFF.**
    Probe ONE of each before pricing the fix (R37). Precedent says this is the better buy than more
    cracks: 0b's three repairs banked 91 for ~0 agent tokens, while the wave spent 3.36M for 26.
-2. **WAVE 2 — the remaining 28 of `.run/jr48/wave1_targets.json`** (17,581 ins / 170 members;
+2. **WAVE 2 — the remaining 28 of `scratch:jr48/wave1_targets.json`** (17,581 ins / 170 members;
    20 of 28 in the Sonnet band, only 5 jr — cheaper and safer per family than wave 1's 10/12 jr).
    Launch as ONE wave (fixed per-agent overhead dominates at this size). Gate: wave 1 measured
    **67% through the whole-binary gate** (9/12 agent-MATCH, 8/12 banked) — size wave 2 on that, NOT
@@ -601,7 +601,7 @@ curve, not a regression: its tier was 29 Opus-band / 14 jr vs wave 2's 8 / 5, me
    0d (permuter, kill rule <2/20) is free CPU whenever the machine is idle. **New 0d fuel:** the
    wave's 3 NEAR — `func_8017C294` (the ×16 family, THE largest single item on the board at 3,936
    templatable ins) at **18 ins**, `func_8017C3BC` at **17**, `func_80189540` at **+2 ins / 4 sites**.
-   Drafts are in `.run/wave1/`; each agent's notes name its exact residual.
+   Drafts are in `scratch:wave1/`; each agent's notes name its exact residual.
 
 ## ✅ WHAT S48 LANDED — part 3: WAVE 2 (28 targets) + THE md_ LANE
 **WAVE 2** (`wf_d804f25a-f6f`, 54 agents, 6.76M tok): 28 targets → **26 agent-MATCH (93%, vs wave
@@ -610,9 +610,9 @@ curve, not a regression: its tier was 29 Opus-band / 14 jr vs wave 2's 8 / 5, me
 Model mix was 20 Sonnet (≤120 ins) / 8 Opus — **the Sonnet band held**, which is the single most
 useful economic finding of the session (wave 1 was all-Opus at a LOWER bank rate).
 **⚠️ THE HARNESS DEFECT — FIXED IN PROMPT, NOT YET IN TOOLING (see the open item).** 28 agents shared
-ONE output dir `.run/wave2/` and a prompt line ("drafts to .run/wave2 ONLY") that invited tidying;
+ONE output dir `scratch:wave2/` and a prompt line ("drafts to scratch:wave2 ONLY") that invited tidying;
 later agents DELETED earlier agents' drafts (one agent's notes: *"scratch dir removed afterwards so
-.run/wave2/ contains only draft .c files"*). 21 of 26 verified drafts vanished before banking.
+scratch:wave2/ contains only draft .c files"*). 21 of 26 verified drafts vanished before banking.
 **I wrote them off. Drew asked "can you just analyse the workflow results to get those back?" — and
 he was right.** Every agent tool call is recorded in the run transcript, content included:
   1. raw `Write` records → only 8/21 gate MATCH (agents REFINE with `Edit`; I was treating each
@@ -649,7 +649,7 @@ the transcripts proved recoverable.
 **WAVE 3** (`wf_2680d8ff-539`, 74 agents, 8.08M tok): 39 targets → 35 agent-MATCH, 0 refuted,
 4 NEAR, 0 FAIL → **27 BANKED (69%)**; propagation committed 21 of 27 families. **Oracle delta 84.**
 **1. THE HARDENED HARNESS HELD — 0 drafts lost** (wave 2 lost 21 of 26). Per-agent output dir
-`.run/wave3/<fn>/` + "never delete or modify anything outside your own directory, do not clean up"
+`scratch:wave3/<fn>/` + "never delete or modify anything outside your own directory, do not clean up"
 + a verifier that re-runs `sha1sum` LAST and reports it separately. **Keep this contract in every
 wave prompt.** `tools/recover_drafts.py` (`c0e64f48b`) is the backstop if it ever fails again.
 **2. PRIOR-NOTES SEEDING IS THE BEST LEVER FOUND THIS SESSION — 7 of 9 seeded targets converted**,
@@ -663,7 +663,7 @@ family, the board's largest item) went 18 → **11** ins on its third attempt: n
 edit is inert; the OTHER TUs' `(s32,s16)` decls were deliberately LEFT — they have real call sites,
 and an s16 prototype there would force caller-side truncation and could de-match banked callers.
 **A cautionary find from the same agent:** a 551-ins MATCH already existed at
-`.run/backlog_drafts/func_80189540.c` and had been DE-MATCHED to 549 by "fixing" the definition's
+`scratch:backlog_drafts/func_80189540.c` and had been DE-MATCHED to 549 by "fixing" the definition's
 `s16` first parameter to `s32` — the exact inverse of that draft's own written warning.
 
 ## ✅ WHAT S48 LANDED — part 5: WAVE 4 + THE HARNESS IS NOW IN-REPO
@@ -706,7 +706,7 @@ have discarded the wave.** Same disease as S47's `no-diagnostic` classifier and 
 poisoned-tree 0/17: *a tool stating a conclusion it never reached.* `unverified` is now its own
 outcome, carrying the draft path + sha1 and "VERIFIER NEVER RAN — re-verify, do not discard".
 **TWO AGENTS AUDITED THE NOTES THEY INHERITED** — the seeding loop maturing past consumption:
-· `func_8017F2D4` found the prior draft had SURVIVED in `.run/wave3/`, recovered it, then gated it
+· `func_8017F2D4` found the prior draft had SURVIVED in `scratch:wave3/`, recovered it, then gated it
   **IN SITU** — spliced into the real destination TU, full pinned triple, masked-diff of the function
   out of the WHOLE-TU object: **0 mismatched, 279/279**. That closes §52b properly instead of
   trusting a standalone match, and it byte-confirmed the ×5 reach on 3 remapped siblings. It also
@@ -1246,7 +1246,7 @@ checked twice, S39"*. That is TRUE AND IRRELEVANT: it is an **h_exact** finding 
 permissive. Nobody had ever run it over main. **There is not even a `sig-main` Makefile target** —
 main had never been signed for this pipeline at all. Signed it here (2,002 fns, seeded from splat's
 boundaries via `corpus.stubs`, NOT `--bootstrap`, which glues functions around jtbl dispatch and
-would have corrupted the very hashes under test) → `.run/sig.main.jsonl`.
+would have corrupted the very hashes under test) → `scratch:sig.main.jsonl`.
 
 | main's 83,917 unmatched ins | ins | share |
 |---|--:|--:|
@@ -1279,7 +1279,7 @@ before touching pins · §161c loose-prototype engine helpers: don't fight the T
 cast at the call site.
 
 ## 📋 THE ADOPTED ENDGAME PLAN (Fable-5 frontier analysis, 2026-08-11, HEAD d3f3d8ba2)
-Independent analysis re-derived EVERY headline number from `.run/family_hseq.json` (6,694 / 12,516 /
+Independent analysis re-derived EVERY headline number from `scratch:family_hseq.json` (6,694 / 12,516 /
 678,195; the four-way split; reach and size bands; jr 56/208/36,939 — all reproduce exactly), then
 corrected four claims. **Full report is in this session's transcript; the operative content is here.**
 
@@ -1360,7 +1360,7 @@ re-gate at ~0% (A10) and the ladder recovers ~16% (T1a).
 Every step below is byte-proven this session; skipping 1, 8 or 10 is what destroys the multiplier.
 1. **REGEN FIRST.** `make sig-overlays && make sig-modules && tools/family_hseq.py`. Anything banked
    since the last regen makes the map stale, and a stale list burns a whole wave (S45's own lesson).
-2. **DERIVE the tier** from `.run/family_hseq.json`: `n_members>=2 and n_matched==0`, take the
+2. **DERIVE the tier** from `scratch:family_hseq.json`: `n_members>=2 and n_matched==0`, take the
    HIGHEST remaining reach band, rank within it by templatable weight (`members × nins`).
    **Never rank from `worklist.md`** — it ranks by h_exact reach and under-prices a per-location
    family by up to 138×.
@@ -1376,7 +1376,7 @@ Every step below is byte-proven this session; skipping 1, 8 or 10 is what destro
    never `src/` or `config/`** · "gcc-2.7.2 emits no `error:` prefix" · report NEAR honestly.
 7. **ADVERSARIALLY VERIFY** every MATCH with a second agent that re-runs the gate itself and
    defaults to refuted.
-8. **GATE per binary:** stage drafts to `.run/bank<N>/<binary>/`, then `gate_stage --no-propagate`.
+8. **GATE per binary:** stage drafts to `scratch:bank<N>/<binary>/`, then `gate_stage --no-propagate`.
    The whole-binary byte-gate is the SOLE arbiter (G3/P9) — `match_one` is a candidate filter.
 9. **R22 clean-fleet** (`make clean && extract-all && check-all` → 213/213), then commit the
    exemplars. **Derive the count from the stub oracle, never `git diff`, if any carve ran.**
@@ -1505,8 +1505,8 @@ wrong, not finding another route.*
 
 ## ▶ RESUME HERE (updated S46 close — Drew's approved order)
 **A. FIRST: finish banking the 400+ cascade.** 20 match_one MATCHes; 18 staged into
-   `.run/s46/gc_<binary>/` and gating via `gate_stage` was IN FLIGHT at checkpoint
-   (`.run/s46/gate_casc.log`, pid in `.run/s46/gcasc.pid`). If the tree is dirty: check that log,
+   `scratch:s46/gc_<binary>/` and gating via `gate_stage` was IN FLIGHT at checkpoint
+   (`scratch:s46/gate_casc.log`, pid in `scratch:s46/gcasc.pid`). If the tree is dirty: check that log,
    then **R22 (`make clean && extract-all && check-all && tools-health`) → commit**. If it died
    mid-run: `git checkout -- src/ config/` and re-run (deterministic).
    ⚠️ Several cracks flagged that **jump-table placement (§53) is a SEPARATE banking step** —
@@ -1689,7 +1689,7 @@ Repeat the ov_SC03_001 decode for **every** binary → a complete ledger of
 A `dedup_propagate --auto-from ov_SC02_037 --recover` was running at checkpoint (92 min, 483 files,
 engine_core.h +2485). Expected: 30 fns → ~3,163 member-instances.
 1. `ps -eo etime,cmd | grep [d]edup_prop` — if still running, LET IT FINISH.
-2. If finished: `tail .run/s45p5/prop_full.log`, then **clean R22** (`make clean && extract-all &&
+2. If finished: `tail scratch:s45p5/prop_full.log`, then **clean R22** (`make clean && extract-all &&
    check-all` → 213/213) and commit.
 3. If the tree is dirty and propagation is NOT running: `git checkout -- src/ config/` and replay.
    Recovery is deterministic (proven twice tonight). The reconcile-ledger fix means a FAILED
@@ -1762,7 +1762,7 @@ apparent false claim was MY verifier missing `--o0` on an -O0 function — alway
 1. **Stage 1 of `docs/concurrency-design.md`** — close F1/F2 + the shared-state RW lock. Pure
    safety, makes `bulk_harvest`'s existing (currently FALSE) isolation claim true. Its negative
    controls are written out in §6 of that doc.
-2. **Re-gate wave 3's 19 verified drafts** (`.run/s45p5/g3_SC02/`) — UNJUDGED, not refuted;
+2. **Re-gate wave 3's 19 verified drafts** (`scratch:s45p5/g3_SC02/`) — UNJUDGED, not refuted;
    their gate ran against the F1-broken tree.
 3. **Propagation as a controlled step** — the 29 banks are ×1. The failed run showed why it
    needs its own lane (all-or-nothing dropped every candidate on 2 diverging SC07 overlays).
@@ -1781,7 +1781,7 @@ apparent false claim was MY verifier missing `--o0` on an -O0 function — alway
 ## ⚠️ WAVE 1 (wf_077a5ee7-afd) BANKED **ZERO**. Read this before re-running anything.
 **50 Sonnet agents, 2.5M tokens, 0 banked.** Root cause was MINE, in two layers:
 1. **I FABRICATED THE `args`.** After generating the real target list to
-   `.run/s45p5/args_light.json` I hand-typed the args array instead of reading it — inventing
+   `scratch:s45p5/args_light.json` I hand-typed the args array instead of reading it — inventing
    names (recalled from phase docs) and a `nins` run that descends 90,88,87…33,30. ~40 of 50
    agents got targets that do not exist. **The agents behaved perfectly**: they refused to
    fabricate and returned precise diagnoses ("mid-body address inside func_8016AE5C",
@@ -1795,7 +1795,7 @@ apparent false claim was MY verifier missing `--o0` on an -O0 function — alway
 - **9 drafts independently re-verified MATCH by me** (not agent claims; `match_one` re-run per
   draft): func_80132144(27) 80142B2C(34) 80146A6C(18) 80149544(16) 80149954(68) 8014A048(90)
   801535F4(42) 801539F8(88) 80168F40(55). All 9 ARE genuine `INCLUDE_ASM` stubs in
-  `src/ov_SC02_037/ov_SC02_037.c` (grep-confirmed). Drafts kept at `.run/s45p5/gate1/`.
+  `src/ov_SC02_037/ov_SC02_037.c` (grep-confirmed). Drafts kept at `scratch:s45p5/gate1/`.
 - **They did NOT bank**: `gate_stage` → 0 banked / 8 near / 1 failed, fleet 93.8% (no regression).
 
 ## 🔴 THE OPEN INSTRUMENT QUESTION (do this FIRST next session, R35)
@@ -1825,7 +1825,7 @@ That is the real II.5 fuel: **1,799 novel functions, 1,168 already seeded.** Wav
 from it, with args READ FROM THE FILE, never hand-typed.
 
 ## ▶ RESUME HERE
-1. **Resolve the 619-vs-626 question** above; then re-gate `.run/s45p5/gate1/` (9 verified drafts
+1. **Resolve the 619-vs-626 question** above; then re-gate `scratch:s45p5/gate1/` (9 verified drafts
    already on disk — free banks if the gate was merely mis-scoped).
 2. **Wave 2** from the INCLUDE_ASM∩seeded pool (1,168). Batch 50. `args` must be read from a file.
 3. tools-health was green this session (0 PHANTOM/TRUNCATED; 213 citizens; dedup 1919/0).
@@ -1942,7 +1942,7 @@ with duration; "your part is done" said explicitly.
 5. **Parked-for-L3 is now 6 payloads with byte-checked negative evidence** (MAIN/7, MAIN/9,
    SC02/9, SC03/53/54/56 — see disc-completeness S45 addendum). **Next tier: the CD-read tracer**
    (log cdFileLocTable index per read during play), not scene-guessing. MAIN/9 = alt build of
-   actor 0x2D. The 104 local ram_*.bin dumps in `.run/s45/` are LOCAL-ONLY (regenerable).
+   actor 0x2D. The 104 local ram_*.bin dumps in `scratch:s45/` are LOCAL-ONLY (regenerable).
 
 ## ▶ RESUME HERE (fresh session)
 1. **II.5 / the standing frontier** — now ~931 module stubs + big-3 novel + ~1,000 script-module
@@ -1973,7 +1973,7 @@ is the 40 modules' +52k ins joining the denominator (honest direction).
    `/effort ultracode` first (R26/R27)**; the §150–§153 idioms + `match_one --o0` where the
    prologue says so (§116).
 2. **The 169 sweep-fails + 77 STRUCT refusals** from the S45 module sweep are classified in
-   `.run/hseq_failed.*.classified.txt` — read them BEFORE theorising (S44 checkpoint rule).
+   `scratch:hseq_failed.*.classified.txt` — read them BEFORE theorising (S44 checkpoint rule).
 3. **L3 emulator tour (P31 bucket T):** resolves the 34 parked bases + R34-verifies the §S44
    static addresses. Needs Windows-native PCSX-Redux (R11) + Drew.
 4. Serial crack queue + cheap fuel lists: see the S43 checkpoint below (unchanged).
@@ -1982,7 +1982,7 @@ is the 40 modules' +52k ins joining the denominator (honest direction).
 - **II.1a ✅ — all 38 MAIN modules onboarded BYTE-IDENTICAL on first build at the §S44 static
   addresses:** slot A 29/29 (md_MAIN_013…041 @ 0x800CAE08) · slot B 6/6 (md_MAIN_042…047 @
   0x800CCB1C) · boot trio 3/3 (md_MAIN_001 [≡MAIN/0, twin], md_MAIN_008, md_MAIN_011 @ 0x800CEDF8).
-  TLO roster derived from the §154 id-word/prologue law (`.run/s45/derive_tlo.py`): 0x4 everywhere
+  TLO roster derived from the §154 id-word/prologue law (`scratch:s45/derive_tlo.py`): 0x4 everywhere
   except 011=0x7C, 025=0xC, 034=0x80, 039=0xC. **Two findings fixed in `new_binary.sh` + configs:**
   (1) a module header can hold a function's JUMP TABLE → the hdr carve is now a dot-typed
   `.rodata` PAIRED with the c segment (same object; the EXE `[0x63238,.rodata,800]` precedent) —
@@ -2121,7 +2121,7 @@ phantom item left the board.** Full detail in the S43-1..4 per-task log entries 
 ## THE ONE NUMBER THAT MOVED
 `func_8017C6F4` (947 ins): hand floor **63** → permuter **41**. Both basins then plateau flat
 (pin-free masked 44 / 8 cycles; `pin-t5` masked 43 / 5 cycles). **Best draft
-`.run/s43/func_8017C6F4.ils43-pin.c` (closeness 41), logged + allowlisted.** The ~40 hand probes that
+`scratch:s43/func_8017C6F4.ils43-pin.c` (closeness 41), logged + allowlisted.** The ~40 hand probes that
 "proved" 63 unmovable were all run while the permuter was silently broken.
 
 ### ▶ S43-10 — the wave's 5th agent: §147 REFUTED, and a parked family un-parked
@@ -2139,7 +2139,7 @@ Three §147 verdicts fell (correction written into §147 in place):
 **Consequence: `func_8017C294`'s 15 siblings were parked "until stratum 3 is explained" — that hold is
 VOID.** The last 2 are a *cse1 elision-count* fact (target 16 orphan slots, draft 12), permuter-confirmed
 from both basins. The 734-ins body is a **singleton** (§152 size-key: the only other 0xB74 differs in
-766 normalized lines) — queue it as its own behemoth crack seeded from `.run/s43/fable/8017C6F4/v2_rtu.c`.
+766 normalized lines) — queue it as its own behemoth crack seeded from `scratch:s43/fable/8017C6F4/v2_rtu.c`.
 **Process lesson recorded in §147: a confident NEGATIVE verdict is a claim like any other — date it,
 name its evidence, and re-measure before letting it park work.**
 
@@ -2162,7 +2162,7 @@ name its evidence, and re-measure before letting it park work.**
 
 ## 🧰 HAZARD INTRODUCED-AND-DOCUMENTED THIS SESSION
 `tools/harvest_verify.py` has **no `if __name__ == '__main__'` guard**: `import harvest_verify` runs a
-full build, splices drafts, and overwrites `.run/harvest_*.txt`. I tripped it unit-testing
+full build, splices drafts, and overwrites `scratch:harvest_*.txt`. I tripped it unit-testing
 `classify_fail` (no damage — resident stayed `8e17e02f`, 0 banked, tree clean). Nothing imports it, so
 it is flagged in the file header rather than fixed by a risky 500-line refactor of our most
 load-bearing gate. **To test a helper in it, `exec` that function's source — never import the module.**
@@ -2184,7 +2184,7 @@ load-bearing gate. **To test a helper in it, `exec` that function's source — n
 > **Tree CLEAN** but for R23 `db.*.gbf` churn (never stage). **MCP was stopped by me for the main sig
 > regen** — the SessionStart hook restarts it; **run `/mcp` before any Ghidra work (R29)**.
 > **ONE AGENT MAY STILL BE RUNNING:** a serial crack on `func_8017C6F4` writing to
-> `.run/s42/ov_SC03_126/`. If its result never arrived, re-run it (brief pattern below).
+> `scratch:s42/ov_SC03_126/`. If its result never arrived, re-run it (brief pattern below).
 > **NO phase close** — T5 is unopened and needs Drew's gate-2.
 
 ## FLEET — R22 **140 passed / 0 failed of 140** (run ~25× this session, green every time)
@@ -2304,10 +2304,10 @@ anchor rule / `p = r;` combine barrier / chained assignment stores right-to-left
 # ▶ RESUME HERE
 1. **Serial crack queue** (Drew's explicit choice: SERIAL, one agent per fn, so a transferable idiom
    makes the rest cheaper). Order + status:
-   `func_8017C294` **NEAR(12)** — draft `.run/s42/ov_SC01_077/`, blocked on §147-A stratum 3;
+   `func_8017C294` **NEAR(12)** — draft `scratch:s42/ov_SC01_077/`, blocked on §147-A stratum 3;
    **DO NOT spend its 15 siblings until that is explained** (all hit the same 12; `family_remap`
    takes all 16 in one pass when it closes).
-   `func_8017C6F4` (947×3) — **NEAR(63)** pin-free (`.run/s42/ov_SC03_126/func_8017C6F4.c`); a
+   `func_8017C6F4` (947×3) — **NEAR(63)** pin-free (`scratch:s42/ov_SC03_126/func_8017C6F4.c`); a
    `register … __asm__("$13")` variant reaches **47** (`.pin-t5.c`). Frame `0x120` + `vars=232` EXACT;
    all opcodes/immediates/stack-offsets/branch-targets correct; residual is ONE register rotation
    (`mnc`→`$a0` mine vs `$t0` target, cascading `xmx1`→`$t1`, `cell`→`$t3`, `prim`→`$t5`). Did not
@@ -2332,17 +2332,17 @@ anchor rule / `p = r;` combine barrier / chained assignment stores right-to-left
    `CC1-FAIL: make: *** Error 33` **without the cc1 message**, so each costs a manual splice-and-
    rebuild to diagnose (done 3× today). `harvest_verify` already captures cc1 stderr — copy that.
 4. **Also open:** the 263×5 cluster (`0x80182fd4`) sweeps **0/5**, `parse error before 'unsigned'`,
-   **undiagnosed — do not assume codegen** · 7 S4 drafts still near/failed in `.run/s41/rec/` ·
+   **undiagnosed — do not assume codegen** · 7 S4 drafts still near/failed in `scratch:s41/rec/` ·
    the 61 SC07 `-O0` members · `func_80183BAC`'s R22 revert (capture WHICH binary this time) ·
    2 resident stubs with gate-rejected match_one-MATCH drafts.
 
 # 💾 THE SERIAL DRAFTS ARE NOW COMMITTED — AND ONE LEDGER ROW IS A RUMOUR
 The two NEAR drafts (~680k subagent tokens) were **gitignored**, one `git clean` from gone. A curated
-`/.run/s42/` allowlist now tracks them; both are logged to the backlog with measured closeness, class,
+`/scratch:s42/` allowlist now tracks them; both are logged to the backlog with measured closeness, class,
 reach and draft path:
-  `.run/s42/ov_SC01_077/func_8017C294.c`        NEAR **12** / 246
-  `.run/s42/ov_SC03_126/func_8017C6F4.c`        NEAR **63** / 947  (frame 0x120 + vars=232 EXACT)
-  `.run/s42/ov_SC03_126/func_8017C6F4.pin-t5.c` NEAR **47**, `register … __asm__("$13")` variant
+  `scratch:s42/ov_SC01_077/func_8017C294.c`        NEAR **12** / 246
+  `scratch:s42/ov_SC03_126/func_8017C6F4.c`        NEAR **63** / 947  (frame 0x120 + vars=232 EXACT)
+  `scratch:s42/ov_SC03_126/func_8017C6F4.pin-t5.c` NEAR **47**, `register … __asm__("$13")` variant
 
 ⚠️ **`func_8017C6F4` carries a PRE-EXISTING backlog row `closeness=14` (2026-07-01, ov_SC03_010,
 source=bulk-harvest) with `draft: None, klass: None, nins: None, reach: None`.** No artifact behind
@@ -2371,7 +2371,7 @@ result* — `backlog.py log` should require a draft path or mark the row unverif
 # 🛑 SESSION-39 CHECKPOINT (2026-08-04) — FRESH SESSION SAFE HERE
 > **NOTHING IS RUNNING. Tree lock FREE. Tree CLEAN** but for the R23 `db.*.gbf` churn — never stage.
 > Effort **xHigh**. **R22 run FOUR times: 140/140 every time. No failures, nothing reverted.**
-> **NO phase close — keep grinding.** Plan = **T7**; full report `.run/fable_frontier/ANALYSIS.md`.
+> **NO phase close — keep grinding.** Plan = **T7**; full report `scratch:fable_frontier/ANALYSIS.md`.
 > **VERIFY:** `git log --oneline -4` at/near HEAD + `docs/progress.fleet.md` agrees with FLEET below.
 
 ## FLEET — R22 **140 passed / 0 failed of 140** (run ~14× this session, 140/140 every time)
@@ -2442,7 +2442,7 @@ S38's own tool repairs** (the `jr_isolate_all`/`overlay_src_split` alias-DEFINIT
 rather than to metrics). **This is the 5th "wall" this phase to resolve to our own tooling.**
 
 ## 🔑 THE THIRD FINDING — MEASURE THE FREE POOL, DON'T TRUST THE REPORT
-`.run/fable_frontier/ANALYSIS.md` claimed the whale was "open only in SC07_006/007/010/011" — **3 of
+`scratch:fable_frontier/ANALYSIS.md` claimed the whale was "open only in SC07_006/007/010/011" — **3 of
 those 4 were already banked**; only 010 was open (closed this session). Its pool numbers are **not
 reliable** (the checkpoint's own R14 caveat, now demonstrated). Re-measured from the bytes instead:
 **215 open instances / 8,763 ins are h_exact-identical to an already-matched function**, and ONE class
@@ -2543,7 +2543,7 @@ structural, 53 integration). **First evidence the ILS wiring does something:** `
 verified banks** (`gate_stage --no-propagate`, §55b).
 **⚠️ MORNING: its banks are per-binary gated but NOT fleet-verified — run a full R22 before
 treating them as a fleet claim (§61), then `make report` + propagate anything it landed.**
-Log `.run/s39/grinder.log`; 6h box from 00:42.
+Log `scratch:s39/grinder.log`; 6h box from 00:42.
 
 ### Also delivered overnight (all zero-agent, all committed)
 - **§134 CLOSED** (task #7) — the last two line-shape scanners (`progress.py.strip_comments`,
@@ -2608,7 +2608,7 @@ derive from `corpus.stubs`, not re-parsed C. **Trust the weighted pair.** Same r
 > **NOTHING IS RUNNING. Tree lock FREE. Tree CLEAN** but for the R23 `db.*.gbf` churn — never stage.
 > Effort **xHigh**. **R22 run THIRTEEN times: 140/140 on eleven, TWO REAL FAILURES (both caught,
 > both reverted, both recorded below).** **NO phase close — keep grinding.**
-> Plan = **T7**; full report `.run/fable_frontier/ANALYSIS.md`; task list has 11 items.
+> Plan = **T7**; full report `scratch:fable_frontier/ANALYSIS.md`; task list has 11 items.
 > **VERIFY:** `git log --oneline -3` at/near HEAD + `docs/progress.fleet.md` agrees with FLEET below.
 
 ## FLEET — R22 **140 passed / 0 failed of 140**
@@ -2634,7 +2634,7 @@ so NEITHER declaration side can move.
 | **§37/§124 def-side asm-label alias** | **138/138** | removes the DECLARATION from the equation |
     void aF80146A6C(<byte-true params>) __asm__("func_80146A6C");
     void aF80146A6C(<byte-true params>) { ... }
-Zero blast radius; byte-neutral by construction. `.run/alias_defs.py` applies it to a staged set.
+Zero blast radius; byte-neutral by construction. `scratch:alias_defs.py` applies it to a staged set.
 S33 proved this once on `func_80147364` (×137 first try, 1,725 in-tree precedents) — **it was never
 generalised.** Generalised run: 971 drafts → 192 files → R22 140/140 (after 1 revert).
 
@@ -2686,7 +2686,7 @@ Both passed their per-binary/per-draft gate and FAILED the clean-tree rebuild:
 
 ## 🧰 ELEVEN TOOL DEFECTS FIXED — nine of the ten "walls" were our own instruments
 `harvest_verify._reload_corpus` (deleted the stub it had just followed through a carve → **10 of
-wave 6's 16 drafts vanished with no verdict**) · `.run/s6f_gate.py` (booked a crash as silence; now
+wave 6's 16 drafts vanished with no verdict**) · `scratch:s6f_gate.py` (booked a crash as silence; now
 asserts 1:1 accounting + exits 1) · `classify_fail` (truncated the symbol away) · `jr_isolate_all`/
 `overlay_src_split` (**silently DELETED** def-side alias functions — FIFTH tool with that blindness,
 fixed in `family_remap` and never propagated) · `partition`/`_partition` (now REFUSE to rewrite when
@@ -2716,7 +2716,7 @@ No bad bytes from any of them — the byte-gate and R22 caught everything.
 # 🛑 (superseded) SESSION-38 CHECKPOINT v3 — POST-S1/S2/S3
 > **NOTHING IS RUNNING. Tree lock FREE. Tree CLEAN** but for the R23 `db.*.gbf` churn — never stage.
 > Effort **xHigh**. **R22 clean-fleet run TEN times; 140/140 on nine, ONE REAL FAILURE (see S3).**
-> **NO phase close — keep grinding.** Plan = **T7**; full report `.run/fable_frontier/ANALYSIS.md`.
+> **NO phase close — keep grinding.** Plan = **T7**; full report `scratch:fable_frontier/ANALYSIS.md`.
 > **VERIFY BEFORE TRUSTING:** `git log --oneline -3` at/near HEAD + `docs/progress.fleet.md` agrees.
 
 ## FLEET — R22 **140 passed / 0 failed of 140**
@@ -2756,7 +2756,7 @@ ending in a trailing COMMENT (§134 comment-blindness, the THIRD time today).
 1. `harvest_verify._reload_corpus` re-applied `--src` after a carve → deleted the stub it had just
    followed → uncaught KeyError → `_jtbl_restore` never ran → **stranded carve**; **10 of wave 6's
    16 drafts vanished with no verdict.**
-2. `.run/s6f_gate.py` never checked the child rc — a crash read as silence. Now asserts
+2. `scratch:s6f_gate.py` never checked the child rc — a crash read as silence. Now asserts
    `banked+failed+no-verdict == drafts`, prints rc + tail, exits 1.
 3. `classify_fail` truncated diagnostics **from the LEFT**, severing the symbol.
 4. `jr_isolate_all`/`overlay_src_split` **silently DELETED** definition-side `__asm__`-alias
@@ -2786,9 +2786,9 @@ line-shape decision through `cdecl._mask` (R33), not another per-tool patch.**
    family_sweep.py:632, is not already resolving it). `func_80161208`: FOUR incompatible fleet shapes
    ⇒ the genuine Phase-16 loose-typing wall; candidate = the §37/§124 definition-side alias.
 2. **`ov_SC07_010`** — force a FRESH `_o0` region instead of reusing `_o0c`, then re-run
-   `.run/s3_sc07_whale.py` (it self-skips the 3 already banked). Also: the **61 SC07 `-O0` members**
+   `scratch:s3_sc07_whale.py` (it self-skips the 3 already banked). Also: the **61 SC07 `-O0` members**
    in S3's original scope were never attempted.
-3. **S2 residue** — `.run/jrprop/*.log`: 2 families `isolate-fail`, 1 `carve-fail` (tool refusals,
+3. **S2 residue** — `scratch:jrprop/*.log`: 2 families `isolate-fail`, 1 `carve-fail` (tool refusals,
    likely routable); only 2 members are genuine DIFF.
 4. **S4** (task #6) + wave 6's 3 still-failing alias drafts (the three LARGEST — size-correlated).
 5. **S5 the wave** (task #7): 1,689 h_norm clusters / 326,261 ins at 2.7×. **VERIFY the pool numbers
@@ -2814,7 +2814,7 @@ No bad bytes from any of them — the byte-gate and R22 caught everything.
 > Effort: **xHigh** (Drew set it for the eventual S5 wave; the S1/S2 work was deterministic).
 > **R22 clean-fleet run SEVEN times this session, 140/140 every time.**
 > **Drew's standing decision: NO phase close — keep grinding.** Plan = **T7 (the Fable-5 plan)**;
-> **full report at `.run/fable_frontier/ANALYSIS.md`**, pools at `pool_ovres.json`.
+> **full report at `scratch:fable_frontier/ANALYSIS.md`**, pools at `pool_ovres.json`.
 > **VERIFY BEFORE TRUSTING:** `git log --oneline -3` should show this at/near HEAD and
 > `grep -E 'FLEET (fn-count|instr|distinct)' docs/progress.fleet.md` must agree below. Digest wins.
 
@@ -2828,7 +2828,7 @@ Every "wall" hit today was our own tooling keyed on the wrong thing. In order:
 1. **`harvest_verify._reload_corpus`** re-applied `--src` after a carve → deleted the stub it had
    just followed → uncaught `KeyError` → `_jtbl_restore` never ran → **stranded carve** → later gate
    groups built against a mutated tree. **10 of wave 6's 16 drafts vanished with no verdict.**
-2. **`.run/s6f_gate.py`** never checked the child's rc — booked a crash as silence. Now asserts
+2. **`scratch:s6f_gate.py`** never checked the child's rc — booked a crash as silence. Now asserts
    `banked+failed+no-verdict == drafts`, prints rc + output tail, exits 1.
 3. **`classify_fail`** truncated diagnostics **from the LEFT**, severing the symbol name.
 4. **`jr_isolate_all` / `overlay_src_split`** SILENTLY DELETED definition-side `__asm__`-alias
@@ -2872,7 +2872,7 @@ also targets the wrong axis (the target's OWN decl; the residue conflicts are on
    ONLY in the 4 SC07s = **3,080 ins of BYTE-IDENTICAL code** blocked by the T2 Arm-A `%lo +0x20`
    defect. ~0 tokens.
 2. **S1d** (task #10) — the two symbols above, worth ~383 member failures.
-3. **S2 residue** — `.run/jrprop/*.log`: 2 families `isolate-fail`, 1 `carve-fail` (tool refusals,
+3. **S2 residue** — `scratch:jrprop/*.log`: 2 families `isolate-fail`, 1 `carve-fail` (tool refusals,
    likely routable); only 2 members are genuine DIFF.
 4. **S4** (task #6) — 39 draft-exemplar families + the 2 resident stubs with match_one-MATCH drafts
    already gate-rejected for TU plumbing; **plus wave 6's 3 still-failing alias-class drafts**
@@ -2883,7 +2883,7 @@ also targets the wrong axis (the target's OWN decl; the residue conflicts are on
 
 ## 🧰 MY PROCESS ERRORS THIS SESSION
 1. **I claimed `family_sweep` hides the per-member error.** FALSE — **23,211
-   `.run/hseq_failed.*.classified.txt` files** exist and both of the day's zeros were already
+   `scratch:hseq_failed.*.classified.txt` files** exist and both of the day's zeros were already
    diagnosed in them. I asserted a tool limitation without looking, then spent two probes and a
    manual `--stage-only` round rediscovering one. **Read the payload first.**
 2. **I called 4 families "chance collisions"** while my own printout showed them `PURE`/`IMM` — and
@@ -2931,7 +2931,7 @@ all**, nine of them claiming MATCH, and the tally looked clean. Chain (cookbook 
    very stub it had just followed to its new TU, which is that function's whole documented purpose.
    → `KeyError` in `render()` → **UNCAUGHT** → `_jtbl_restore(snap)` never ran → **carve STRANDED in
    config/+src/** → every LATER group in the same gate then built against a mutated tree.
-2. `.run/s6f_gate.py` never checked the child's returncode — it grepped stdout for two line-prefixes
+2. `scratch:s6f_gate.py` never checked the child's returncode — it grepped stdout for two line-prefixes
    and booked "neither" as nothing (the §136a defect, in the gate itself).
 **Both fixed.** The gate now asserts `banked+failed+no-verdict == drafts`, prints the child's rc +
 output tail, and **exits 1** (a crashed child may have stranded a carve). **Proof it was not
@@ -2940,7 +2940,7 @@ before.** Also fixed: `classify_fail` truncated diagnostics **from the LEFT**, s
 name that is the label's entire routing value (`undefined reference to \`func_801` ← cut at four hex
 digits). Now keeps both ends.
 
-## 📌 THE 9 UNBANKED WAVE-6 DRAFTS — ALL DIAGNOSED, DRAFTS COMMITTED IN `.run/w6/`
+## 📌 THE 9 UNBANKED WAVE-6 DRAFTS — ALL DIAGNOSED, DRAFTS COMMITTED IN `scratch:w6/`
 **6 are ONE class (the highest-value thing to fix next):** `undefined reference` to a sibling that
 IS defined in the overlay but only through a **definition-side `__asm__` alias**
 (`void aF<X>(...) __asm__("func_<Y>");` — §37/§124). **The carve repartitions the object and
@@ -2993,7 +2993,7 @@ plumbing. My "families don't template" reading had the base rate exactly backwar
   types (`lift_types --apply`). **This is §20's propagation cap on the h_seq sweep path.**
 - `0x80128c98` **0/138**: `PLUMBING: conflicting types for 'cdFileLocTable'` — the §103/§20
   extern-conflict class. Also never reached codegen.
-- **`.run/hseq_failed.<ov>.<n>.classified.txt` — 23,211 files — carried both diagnoses all along.**
+- **`scratch:hseq_failed.<ov>.<n>.classified.txt` — 23,211 files — carried both diagnoses all along.**
   My claim that the sweep hides the per-member error was FALSE and is struck (R37).
 
 ## 🎯 THE UNTARGETED POOL (Fable5, computed from sig+corpus — verify before scaling)
@@ -3025,21 +3025,21 @@ multiplier that makes every later wave ~3× cheaper. **DO S1 BEFORE ANY WAVE.**
 **Before probing a family, check h_norm identity across its members from the sig files.** If members
 are h_norm-identical, a 0% is a compile-error CERTAINTY, not evidence about codegen — it would have
 predicted both of today's zeros without spending a probe. And **read
-`.run/hseq_failed.*.classified.txt` before theorising about any sweep failure.**
+`scratch:hseq_failed.*.classified.txt` before theorising about any sweep failure.**
 
 ## ▶ RESUME HERE — wave 7, ~50k templ ins (Drew's direction)
-1. `.venv/bin/python .run/w6_pool.py 16 .run/w7_wave.json` — the pool derivation is a SCRIPT now
+1. `.venv/bin/python scratch:w6_pool.py 16 scratch:w7_wave.json` — the pool derivation is a SCRIPT now
    (ranks by OPEN templatable weight from `corpus.stubs`, carries the walls/ledgered exclusions,
    drops previously-attempted-and-still-open addrs, one target per (overlay,TU)). Pool at this
    checkpoint: **2,928 fresh families / 476,611 open templ ins** — nowhere near exhausted.
    **Add wave 6's 9 unbanked addrs to its exclusion list** (or fix the alias class first and re-gate
    them — that is 6 drafts already written and paid for).
-2. Build the script from `.run/w6.js` (it is `.run/s37w.js`'s pipeline block + the S37/W6 prose).
+2. Build the script from `scratch:w6.js` (it is `scratch:s37w.js`'s pipeline block + the S37/W6 prose).
    **Prompt Drew for `/effort xhigh` and WAIT for the toggle (R27) before launching.**
-3. Land: gate (`.run/s6f_gate.py '.run/w7/*/func_*.c'`) → diagnose failures (`.run/w6_diag.py`, which
+3. Land: gate (`scratch:s6f_gate.py 'scratch:w7/*/func_*.c'`) → diagnose failures (`scratch:w6_diag.py`, which
    runs the REAL gate path; `s36_capture.py` splices WITHOUT the carve and is wrong for jr targets)
    → propagate (**`family_sweep --hseq` REFUSES has_mid_jr families by design — route those to
-   `.run/w6_jtbl_prop.py` / `jtbl_family_bank`, and note it needs a CLEAN TREE between families**)
+   `scratch:w6_jtbl_prop.py` / `jtbl_family_bank`, and note it needs a CLEAN TREE between families**)
    → **R22** → commit → **append a wave-metrics row**.
 
 ## 🧰 MY PROCESS ERRORS — one mechanism: a tool answered a NARROWER question than I asked
@@ -3100,7 +3100,7 @@ each with its caveat recorded rather than as a bare number:
    easier; the mechanism is the durable claim, not the exact %.*
 2. **`pipeline()` beats batched `parallel()`** — 136 min/14 tgt → **82 min/16 tgt**, 2.5×→3.8×.
    The two-batch design was a hard barrier (37–50 min dead gaps); the harness already caps at 16.
-   **Copy `.run/s37w.js`'s execution block for every future wave.** *Floor: the slowest agent is
+   **Copy `scratch:s37w.js`'s execution block for every future wave.** *Floor: the slowest agent is
    still ~50 min of real `match_one` iteration ⇒ the lever is target SELECTION, not concurrency.*
 3. **Economics** — ~170–300k tokens/banked head, but the unit of value is head + propagated members,
    and sweep yield is **bimodal not average** (21/21 vs 18/165) because it is a property of the FAMILY.
@@ -3123,7 +3123,7 @@ each with its caveat recorded rather than as a bare number:
 
 ## 🔬 SETTLED — do not re-litigate
 - **`func_801758FC` / `func_80132018` / `func_8018A808`'s families are NOT templatable.** Probed
-  (`.run/s6_diag.py`, 2 builds): remapped member is **BUILD OK + byte diff** ⇒ genuine per-member
+  (`scratch:s6_diag.py`, 2 builds): remapped member is **BUILD OK + byte diff** ⇒ genuine per-member
   codegen. The h_seq refusal ceiling, confirmed.
 - **`_alias_decl_for` was ONE function, not a class** (91 alias decls fleet-wide, 90 already matched).
 - **"normalized distance 0" is NOT an h_exact guarantee** — relocs are masked.
@@ -3133,9 +3133,9 @@ each with its caveat recorded rather than as a bare number:
    regen: **852 families / 225,217 ins**. Exclude the 3 walls (`0x801412a8`, `0x80178004`, whale
    `0x80144b9c`) and the ledgered residuals (`0x8017c294` close=12, `0x8017f7b4`, `0x801898e4`,
    `0x80186e24` close=187, `0x801758fc`, `0x80132018`, `0x8018a808`).
-2. **Build the script from `.run/s37w.js`** (pipeline block + the accumulated `extra` prose), 16
-   targets. Launch → gate (`.run/s6f_gate.py '.run/<w>/*/func_*.c'`) → capture any failure
-   (`.run/s36_capture.py <ov>:<fn>`) → reconcile per rule 2 → `make sig-overlays` +
+2. **Build the script from `scratch:s37w.js`** (pipeline block + the accumulated `extra` prose), 16
+   targets. Launch → gate (`scratch:s6f_gate.py 'scratch:<w>/*/func_*.c'`) → capture any failure
+   (`scratch:s36_capture.py <ov>:<fn>`) → reconcile per rule 2 → `make sig-overlays` +
    `family_hseq.py` + `family_sweep --hseq --band all --only <addrs>` → **R22** → commit →
    **append a row to `docs/wave-metrics.md`**.
 3. **EXTEND's last 5**: `func_80144B9C` ×4 needs the §38 `-O0` shared-header route (and
@@ -3162,17 +3162,17 @@ No bad bytes from any of them — the byte-gate and R22 caught everything.
 > Drew paused here to restart Windows. **Drew's standing decision: NO phase close — keep grinding.**
 
 ## ⚠️ THE ONE THING THAT IS OWED: 16 UNGATED WAVE-5 DRAFTS
-`.run/s37/*/func_*.c` — **16 drafts, all claiming MATCH, NONE gated, NONE banked.** They are
+`scratch:s37/*/func_*.c` — **16 drafts, all claiming MATCH, NONE gated, NONE banked.** They are
 **force-added to git** (`.run/` is otherwise gitignored) because they cost ~2.7M agent tokens and
 the Workflow `resumeFromRunId` cache is SAME-SESSION-ONLY, so it does not survive the restart.
 **Resume by gating them — do not re-run the wave:**
 ```
-tools/treelock.sh g .venv/bin/python .run/s6f_gate.py '.run/s37/*/func_*.c'
+tools/treelock.sh g .venv/bin/python scratch:s6f_gate.py 'scratch:s37/*/func_*.c'
 ```
-then: capture any failure (`.venv/bin/python .run/s36_capture.py <ov>:<fn>` — it ranks HARD errors
+then: capture any failure (`.venv/bin/python scratch:s36_capture.py <ov>:<fn>` — it ranks HARD errors
 above warnings) → reconcile per the §138 direction rule → `make sig-overlays` +
 `tools/family_hseq.py` + `family_sweep --hseq --band all --only <banked addrs>` → **R22** → commit.
-Manifest: `.run/s37_wave.json` (16 targets / 16,884 templatable ins). Script: `.run/s37w.js`.
+Manifest: `scratch:s37_wave.json` (16 targets / 16,884 templatable ins). Script: `scratch:s37w.js`.
 
 ## FLEET (at the last commit, before the ungated drafts)
 **96.27% fn-count · 94.1% instr-weighted · 88.6% distinct-code** (77,723 uniq) · dedup **1910/0** ·
@@ -3210,7 +3210,7 @@ slowest agent finished.
 | wall-clock | 136 min | **82 min** |
 | parallelism | 2.5× | **3.8×** |
 | median agent | 14 min | 9 min |
-**40% faster on 14% more targets.** `.run/s37w.js` is the pipeline version — copy its execution
+**40% faster on 14% more targets.** `scratch:s37w.js` is the pipeline version — copy its execution
 block for every future wave. (Slowest single agent is still ~50 min; that is real `match_one`
 iteration, 200-300 turns, and is the irreducible floor now.)
 
@@ -3231,18 +3231,18 @@ iteration, 200-300 turns, and is the irreducible floor now.)
    and only fails 137 gates later).
 
 ## 🔬 SETTLED — do not re-litigate
-- **`func_801758FC` / `func_80132018` are NOT templatable.** Probed with `.run/s6_diag.py` (2 builds):
+- **`func_801758FC` / `func_80132018` are NOT templatable.** Probed with `scratch:s6_diag.py` (2 builds):
   the remapped member is **BUILD OK + byte diff** ⇒ genuine per-member codegen. The h_seq refusal
   ceiling, confirmed. Same for `func_8018A808`'s family (0/14).
 - **`_alias_decl_for` was ONE function, not a class** (91 alias decls fleet-wide, 90 already matched).
 - **"normalized distance 0" is NOT an h_exact guarantee** — relocs are masked.
 
 ## ▶ RESUME ORDER
-1. **Gate `.run/s37/*/func_*.c`** (above) → reconcile → propagate → R22 → commit.
+1. **Gate `scratch:s37/*/func_*.c`** (above) → reconcile → propagate → R22 → commit.
 2. **Wave 6**: derive the corpus.stubs way (rule 4) from a REGENERATED map. Pool at pause: **852
    families / 225,217 ins**. Exclude the 3 walls (`0x801412a8`, `0x80178004`, whale `0x80144b9c`)
    and the ledgered residuals (`0x8017c294` close=12, `0x8017f7b4`, `0x801898e4`, `0x80186e24`
-   close=187, `0x801758fc`, `0x80132018`, `0x8018a808`). Use `.run/s37w.js`'s pipeline block.
+   close=187, `0x801758fc`, `0x80132018`, `0x8018a808`). Use `scratch:s37w.js`'s pipeline block.
 3. **EXTEND's last 5**: `func_80144B9C` ×4 needs the §38 `-O0` shared-header route (and
    `dedup_extend` should refuse-and-name that class per R32); `func_80149954` ×1 sits behind
    `func_80147364`'s u16 params.
@@ -3267,8 +3267,8 @@ No bad bytes from any of them — the byte-gate and R22 caught everything.
 > **Tree CLEAN** but for the R23 `db.*.gbf` churn — never stage. Effort: **ultracode**.
 > **R22 clean-fleet run FIFTEEN times, 140/140 every time.** HEAD `7a4abddbf`.
 > **Drew's standing decision: NO phase close — keep grinding, run waves all night.**
-> ⚠️ A wave (`.run/s35w.js`, 13 targets / 17,644 ins) may still be IN FLIGHT — check
-> `/workflows` and `.run/s35/*/*.c` before assuming the tree is idle. Agents write `.run/` ONLY.
+> ⚠️ A wave (`scratch:s35w.js`, 13 targets / 17,644 ins) may still be IN FLIGHT — check
+> `/workflows` and `scratch:s35/*/*.c` before assuming the tree is idle. Agents write `.run/` ONLY.
 
 ## FLEET — R22 **140 passed / 0 failed of 140**
 **96.24% fn-count · 94.0% instr-weighted · 88.4% distinct-code** (77,655 uniq) ·
@@ -3312,7 +3312,7 @@ reuse `_alias_decl_for` — one oracle (R33), never a second hand-rolled line te
 
 ## 🔬 MEASURED THIS SESSION, so nobody re-litigates it
 - **`func_801758FC` / `func_80132018` are NOT templatable.** They banked as heads but the sweep
-  managed 18/165 members. Probed with `.run/s6_diag.py` (2 builds): `0x80132018`'s remapped member
+  managed 18/165 members. Probed with `scratch:s6_diag.py` (2 builds): `0x80132018`'s remapped member
   **BUILD OK (byte diff)** — it compiles clean and the bytes still differ ⇒ genuine per-member
   codegen, not plumbing. That is the known h_seq refusal ceiling, confirmed, not a new wall.
   (`0x801758fc` reported "(no family)" — the diag keys on `exemplar.addr`; find its real map key.)
@@ -3322,9 +3322,9 @@ reuse `_alias_decl_for` — one oracle (R33), never a second hand-rolled line te
   distance-0 claim is why `dedup_propagate` correctly answered `reach<2`.
 
 ## ▶ RESUME HERE
-1. **Gate `.run/s35/*/*.c`** when the wave lands: `tools/treelock.sh g .venv/bin/python
-   .run/s6f_gate.py '.run/s35/*/*.c'` → capture blockers for any claimed-MATCH failure
-   (`.run/s34_capture.py <ov>:<fn>`, which now ranks HARD errors above warnings) → reconcile per
+1. **Gate `scratch:s35/*/*.c`** when the wave lands: `tools/treelock.sh g .venv/bin/python
+   scratch:s6f_gate.py 'scratch:s35/*/*.c'` → capture blockers for any claimed-MATCH failure
+   (`scratch:s34_capture.py <ov>:<fn>`, which now ranks HARD errors above warnings) → reconcile per
    rule 2 → `make sig-overlays` + `family_hseq.py` + `family_sweep --hseq --band all --only <addrs>`
    → **R22** → commit.
 2. **Derive wave 4** the corpus.stubs way (rule 4). Pool at this checkpoint: **864 families /
@@ -3484,7 +3484,7 @@ dedup_propagate · family_remap.
    class per R32** rather than feed the gate a draft that cannot pass. Plus `func_80149954` ×1,
    blocked behind `func_80147364`'s u16 params.
 Then: **lane 1** (S10's 17 unbanked targets, 26,227 templ ins, Sonnet at ~12-16 concurrency — the
-manifest `.run/s10.json` / script `.run/s10.js` are still valid) and **lane 3** (the ×2-9 grind).
+manifest `scratch:s10.json` / script `scratch:s10.js` are still valid) and **lane 3** (the ×2-9 grind).
 
 ## 🧰 MY PROCESS ERRORS THIS SESSION — all ONE mechanism, all now in §138
 **The signal I sampled was not the thing I was waiting for**, three times:
@@ -3529,8 +3529,8 @@ can't. Task #12 (controlled A/B) is how that gets fixed properly.
 
 ## ▶ RESUME HERE — three lanes, all measured, none blocked
 1. **S10's 17 unbanked targets = 26,227 templ ins** (14 server-throttled + 3 gate-failed). Re-run in
-   TWO batches of ~9 at ~12 concurrency. Manifest `.run/s10.json`, script `.run/s10.js` (already all
-   sonnet), banked list `.run/s10_banked.txt`. Heads: func_8017D174(793x5) func_80186E24(611x5)
+   TWO batches of ~9 at ~12 concurrency. Manifest `scratch:s10.json`, script `scratch:s10.js` (already all
+   sonnet), banked list `scratch:s10_banked.txt`. Heads: func_8017D174(793x5) func_80186E24(611x5)
    func_8017E2EC(296x7) func_8017C8FC(210x7) func_8017F2E8(207x7) func_80181EE0(198x7)
    func_8017CDF0(693x2) func_8017E9F4(221x6) func_8017D318(184x7) func_801829BC(150x8)
    func_8018F060(397x3) func_8017F624(170x7) func_80190144(128x9) func_801813D0(163x7)
@@ -3665,7 +3665,7 @@ Unmatched fleet-wide: **15,161 instances / 935,927 ins**.
 Manifest **derived** from `corpus.stubs` + `family_hseq`, paths verified on disk, **pasted from the
 file — never typed** (a hand-transcribed list cost wave 1 three agents' time). Draft lane: Haiku ≤89
 ins (≡ Opus at ≤~50, ~4.8× cheaper), Opus direct ≥90, Opus escalation between. Then: gate whole-binary
-via `.run/s6f_gate.py '<glob>'` (derives every TU/split; agents' `match_one` MATCH is NOT a bank) →
+via `scratch:s6f_gate.py '<glob>'` (derives every TU/split; agents' `match_one` MATCH is NOT a bank) →
 **capture each failure's compiler error** → Opus reconcile lane → gate → `family_sweep --hseq
 --band all --only <addrs>` → R22 → commit. **If N reconcile targets share ONE TU, forbid agent builds.**
 
@@ -3764,8 +3764,8 @@ Overlays: **94.7% fn / 91.8% instr / 85.0% distinct**; unmatched **18,635 instan
 - **The 411 stage-but-DIFF propagation residue** — per-overlay variants whose remapped bodies do not
   reproduce; individually gate-rejected, ledger material not a lever.
 - **Reusable machinery from today** (all committed): the 3-lane workflow scripts under
-  `.claude/…/workflows/scripts/p30-uc-wave{1,2,3}-*.js` · `.run/uc_capture.py` (blocker capture, the
-  precondition for any reconcile fan-out) · `.run/uc_reconcile.py` (compiler-named decl edits only) ·
+  `.claude/…/workflows/scripts/p30-uc-wave{1,2,3}-*.js` · `scratch:uc_capture.py` (blocker capture, the
+  precondition for any reconcile fan-out) · `scratch:uc_reconcile.py` (compiler-named decl edits only) ·
   `tools/jtbl_family_bank.py --span-rel` (§132b) and its `like_arg` guard (§132a).
 - **T5 close** fires on the measured ROI floor. The ×138 lever is spent; S4/S5 are the remaining
   in-phase levers, and their multiplier is materially lower — that is the honest floor signal.
@@ -3803,7 +3803,7 @@ measured ROI floor (the end of the ×138 era after S2), not on a session count.
 **Start here:** S1's head — `0x8014032C` (183 ins ×137, jr, per-location, exemplar matched in
 ov_SC01_077) via `jtbl_family_bank`, **probing ONE sibling first** (the S29 discipline: 1 build
 instead of 137). Then `0x8017BEBC`, then the ×4-straggler families.
-Frontier data: `.run/family_hseq.json` (regenerated at HEAD `34c667cc2`, same-tree as the digests).
+Frontier data: `scratch:family_hseq.json` (regenerated at HEAD `34c667cc2`, same-tree as the digests).
 
 ---
 
@@ -3834,7 +3834,7 @@ byte-correct (`--o0` MATCH, 272/198 ins). Two jr fns sharing one `-O0` object: c
 valid span (pads `[0,4,4]`) and an INCREMENTAL build says BYTE-IDENTICAL, but the CLEAN build **cannot
 link** — `undefined reference to $L105` (local label from the C-emitted jtbl) + `undefined reference
 to func_8013C938` (a previously-MATCHED fn). **Untested escape: §81 step 1 — isolate one into its own
-code subseg so each object owns exactly one table.** Drafts preserved at `.run/s28w/`.
+code subseg so each object owns exactly one table.** Drafts preserved at `scratch:s28w/`.
 
 ## ▶ RESUME HERE — FRESH SESSION SAFE. Nothing running, tree clean, lock FREE.
 **Drew's directive at the S28 close:** items 1–3 done; **item 6 wants Max** (prompted, not started);
@@ -3844,7 +3844,7 @@ code subseg so each object owns exactly one table.** Drafts preserved at `.run/s
    but integration-decayed, + the 10 named SESSION-16 blockers. Prior measured recovery 39%.
    **Report point #2.** Prompt for `/effort ultracode` and WAIT (R26/R27).
 2. **[T3, Ultracode] More crack waves** — 3,873 fresh cached cores across 119 binaries
-   (`.run/p30w4_pool.json`). ⚠️ **S28 ROI evidence: a 15-target wave cost 1.33M tokens for 12 banks
+   (`scratch:p30w4_pool.json`). ⚠️ **S28 ROI evidence: a 15-target wave cost 1.33M tokens for 12 banks
    and +0.00pp headline.** Only worth resuming against HIGH-REACH targets; ×2-reach drafting is not
    where the leverage is. Deal ACROSS binaries so the gate fans out.
 3. ~~**[Max] #9 — `jtbl_carve` diverges on ov_SC06_018**~~ ✅ **SOLVED + BANKED (S28, `095812000`).**
@@ -3935,16 +3935,16 @@ Phase opened at 87.5 / 78.0 / 92.00 → **+0.8pp instr, +0.7pp distinct, +0.67pp
 
 ## ▶ RESUME HERE (nothing blocked, nothing in flight)
 1. **`func_801846E4`** (ov_SC03_014) — the 1 of 10 resumed drafts that did NOT bank (agent reported
-   MATCH; gate refused). Draft at `.run/drafts-p30w4/ov_SC03_014/func_801846E4.c`. Its agent flagged
+   MATCH; gate refused). Draft at `scratch:drafts-p30w4/ov_SC03_014/func_801846E4.c`. Its agent flagged
    it as the **-O0** class (SIZE-MISMATCH/short + frame-pointer prologue) — likely needs `--o0`.
 2. **The 137 "no matched unit for func"** sweep-routing gap — `family_sweep` looks for the exemplar's
    banked unit in the wrong binary. Cheap, worth ~137 members.
 3. **3 jr behemoths** (`func_80191C50`, `func_8018057C`, `func_80181CDC`; staged in
-   `.run/beh-gate/<binary>/`) **+ group B's carve** (13-member IMM/jr @952, 103 already matched →
+   `scratch:beh-gate/<binary>/`) **+ group B's carve** (13-member IMM/jr @952, 103 already matched →
    `jtbl_family_bank.py`). **Both run `make extract` — run ALONE under `tools/treelock.sh`.**
 4. **T2 `-O0` carve-within-a-carve** (13 families / 1,746 members). Newly cheaper: wave-4 agents
    documented the `match_one --o0` flag AND found a **4th -O0 region** beyond the 3 known ones.
-5. **Next wave:** 3,873 fresh cached cores across 119 binaries remain (`.run/p30w4_pool.json`);
+5. **Next wave:** 3,873 fresh cached cores across 119 binaries remain (`scratch:p30w4_pool.json`);
    deal them ACROSS binaries so the gate fans out.
 
 ## 🔁 THE LOOP THAT WORKS (proven 4 waves running)
@@ -3979,15 +3979,15 @@ distinct · R22 140/140** (commit `471314da5`).
 
 ## ⏳ RUNNING AT PAUSE (check these FIRST)
 - **`w4-gate`** under `tools/treelock.sh` (pid at pause 1313761): gating wave-4's **68 drafts across
-  14 binaries** in parallel, then sig+map regen, then R22. Log: `.run/w4gate_run.log` +
-  `.run/w4gate/<binary>.log`. If it did not finish: `tools/treelock.sh w4-gate bash .run/p30w4_gate.sh`.
+  14 binaries** in parallel, then sig+map regen, then R22. Log: `scratch:w4gate_run.log` +
+  `scratch:w4gate/<binary>.log`. If it did not finish: `tools/treelock.sh w4-gate bash scratch:p30w4_gate.sh`.
   **Nothing from it is committed yet** — commit only after R22 shows 140/140.
 - Tree carries **Lane A's 15 banks** (sweep finished: 15 banked / 712 failed / 910 already-not-stub —
   the population was largely consumed by the earlier sweep, so Lane A is now nearly spent).
 
 ## ▶ RESUME HERE (in order)
 1. Finish/verify the w4-gate → R22 140/140 → commit.
-2. **RESUME THE 12 UNFINISHED AGENTS** (`.run/p30w4_remaining.json`) — Drew's explicit instruction,
+2. **RESUME THE 12 UNFINISHED AGENTS** (`scratch:p30w4_remaining.json`) — Drew's explicit instruction,
    cron `799f00d8` set for **00:49 on 2026-07-31**. Wave 4 launched 70, **58 returned (ALL 58
    match_one MATCH)**, 12 were killed mid-run:
    `func_8017EA1C`(SC02_041) · `func_8018A150`(SC02_027) · `func_80185680`(SC02_017) ·
@@ -4005,7 +4005,7 @@ distinct · R22 140/140** (commit `471314da5`).
 4. The **137 "no matched unit for func"** sweep-routing gap — the exemplar banked in a DIFFERENT
    binary than `family_sweep` looks in. Likely cheap and worth ~137 members.
 5. **3 jr behemoths** (`func_80191C50`, `func_8018057C`, `func_80181CDC`, staged in
-   `.run/beh-gate/<binary>/`) + **group B's carve** (13-member IMM/jr family @952, 103 already
+   `scratch:beh-gate/<binary>/`) + **group B's carve** (13-member IMM/jr family @952, 103 already
    matched → `jtbl_family_bank`). Both run `make extract` — run them ALONE under the lock.
 6. **T2's `-O0` carve-within-a-carve** (13 families / 1,746 members walled) — the deep arc.
 
@@ -4030,8 +4030,8 @@ Cookbook **§122** (gate raw before transforming; undo belongs to the writer as 
 
 **Running in background:** (1) **T0.5 full prefetch batch** (`prefetch_fleet.py`, 126 programs —
 imports ~3 min each + define+decompile; cache was 3,680 at launch; task `baw61zyz6`; resumable —
-re-run the same command if interrupted). (2) **T1a recovery sweep** (`.run/recover/t1a_runner.py`
-→ `.run/recover/t1a.log`; 108 autopsy-MATCH fns / 50 binaries; driver commits banks per binary via
+re-run the same command if interrupted). (2) **T1a recovery sweep** (`scratch:recover/t1a_runner.py`
+→ `scratch:recover/t1a.log`; 108 autopsy-MATCH fns / 50 binaries; driver commits banks per binary via
 gate_stage's scoped add; **OWED AFTER IT LANDS:** a config sweep-up commit — jr-bank preps edit
 `config/overlays.mk` + splat yamls which `gate_stage --commit` does NOT stage — then R22 clean-fleet
 + report point #2).
@@ -4045,7 +4045,7 @@ T2 ▶ (two probes done, arc re-scoped — see log; NEXT session opener: sub-spl
 
 **If resuming fresh:** read `docs/frontier-p30.md` (report point #1, with the T2 R14 correction) +
 the T2 log entries; check both background tasks' outcomes first (`git log` for t6-recover commits;
-`ls .run/ghidra_c | wc -l`); the Ultracode prompt for T3's first wave is still OWED to Drew
+`ls scratch:ghidra_c | wc -l`); the Ultracode prompt for T3's first wave is still OWED to Drew
 (R26/R27) — T1b agent-residue wave folds into it.
 
 ## Per-task log
@@ -4053,9 +4053,9 @@ the T2 log entries; check both background tasks' outcomes first (`git log` for t
 ### ▶ S46-1 — the propagation FAIL was a silent skip reported 92 minutes late; instrumented, NC-proven (2026-08-07/08)
 S45p9's resume item 1. The symptom was `[FAIL] ov_MAIN_012: 0x80156600 not instantiated — REVERTED`
 after ~27 exclusion iterations of `dedup_propagate --auto-from ov_SC02_037 --recover`
-(`.run/s45p5/prop_full.log`, 65 lines, no `[ OK ]`).
+(`scratch:s45p5/prop_full.log`, 65 lines, no `[ OK ]`).
 
-**First: the failure does NOT reproduce at HEAD (R14/R35).** `.run/probe_applyplan.py` replays
+**First: the failure does NOT reproduce at HEAD (R14/R35).** `scratch:probe_applyplan.py` replays
 `apply_plan`'s per-file site resolution for ov_MAIN_012 against the exact 30-fn plan: `0x80156600`
 resolves as `stub-regex` at line 7505, 22 of 30 resolve, the other 8 are simply not members of that
 overlay, and **def-range/stub-line overlaps = 0** (the splice-swallow hypothesis is refuted). So the
@@ -4226,7 +4226,7 @@ reach ~1.35 ⇒ ~0.3% instr-weighted even if every one cracks.
 The S45p9 blocker is closed. `dedup_propagate --auto-from ov_SC02_037 --recover` ran clean:
 **29 functions propagated, 141 overlays byte-identical, dedup 1920 → 1949 groups, member instances
 246,284 → 249,099 (+2,815)**; `make clean && extract-all && check-all` → **213 passed / 0 failed**
-from a genuinely clean tree (R22). Log: `.run/s46/prop2.log`.
+from a genuinely clean tree (R22). Log: `scratch:s46/prop2.log`.
 
 **The recovery loop was rewritten to batch, and that is what made it finish.** It converged in
 **3 rounds** where the old one-overlay-per-sweep design needed ~138:
@@ -4333,18 +4333,18 @@ in place.
 NOT interchangeable — always re-measure before comparing): **63 → 42 mismatched**, same 947/947 ins,
 residual still the register-rotation class but with fewer instances. **The first movement on this
 function after ~40 hand probes** — and it came from repairing an instrument, not from new C.
-Draft preserved + allowlisted: `.run/s43/func_8017C6F4.ils44.c` (+ `ils_8017C6F4.log`), logged to the
+Draft preserved + allowlisted: `scratch:s43/func_8017C6F4.ils44.c` (+ `ils_8017C6F4.log`), logged to the
 backlog at closeness 42.
 
 **Final permuter verdict for this function (14 warm restarts across two basins):** pin-free seed
 **masked 44 / match_one 42** (flat over 8 cycles); the `pin-t5` seed **masked 43 / match_one 41**
-(flat over 5). **Best known draft = `.run/s43/func_8017C6F4.ils43-pin.c` at closeness 41**, logged.
+(flat over 5). **Best known draft = `scratch:s43/func_8017C6F4.ils43-pin.c` at closeness 41**, logged.
 So the permuter is worth **63 → 41** here and is now itself exhausted on both basins — the residual
 register rotation survives it. Next lever is §148-C (the zero-byte allocno-priority slider) by hand,
 or Fable5 on a genuinely fresh seed; **do not re-run the ILS on these two seeds, it is measured flat.**
 
 **The S42 "rumour row" claim was WRONG (R14) — and the truth is a worse defect.** The 2026-07-01 row
-*does* have an artifact, it *is* on disk (`.run/backlog_drafts/func_8017C6F4.c`, one of 3,335 there),
+*does* have an artifact, it *is* on disk (`scratch:backlog_drafts/func_8017C6F4.c`, one of 3,335 there),
 and it *reproduces exactly*: `match_one` vs `ov_SC03_010` → **14 mismatched of 15 target ins**,
 `SIZE-MISMATCH/redraft`. It is not a rumour; it is a near-worthless draft on a **different function**.
 **`0x8017C6F4` hosts TWO bodies:** 15 ins in `ov_SC03_010/011/013`, **948 ins** in
@@ -4392,7 +4392,7 @@ function `gte_ldv3'``.
 **⚠️ HAZARD FOUND (mine, and now documented in the file's header):** `harvest_verify.py` has **no
 `if __name__ == '__main__'` guard** — the entire gate runs at module level. Unit-testing `classify_fail`
 by importing the module **ran a full 13-draft resident gate** and overwrote the unsuffixed
-`.run/harvest_{verified,failed}*.txt` scratch. No damage (resident stayed `8e17e02f`, 0 banked, tree
+`scratch:harvest_{verified,failed}*.txt` scratch. No damage (resident stayed `8e17e02f`, 0 banked, tree
 clean, per-binary outputs untouched) and **nothing imports it today** (checked), so it is a documented
 hazard rather than a risky 500-line refactor of the most load-bearing gate we own. **To test a helper
 in it, `exec` that function's source (`ast.get_source_segment`) — never `import` the module.**
@@ -4409,7 +4409,7 @@ taken before later sessions moved the board).
 from **every** binary where the same function is already matched (up to 4 sources each).
 **RESULT: 0 templatable / 31 not.** Every attempt fails `reloc-count mismatch … (not an h_norm-clean
 pair)` — and the mismatches are gross, not marginal: `2!=15`, `12!=2`, `11!=20`, `2!=0`.
-Script + JSON preserved: `.run/s43/probe_leftovers.py`, `.run/s43/leftover_probe.json`.
+Script + JSON preserved: `scratch:s43/probe_leftovers.py`, `scratch:s43/leftover_probe.json`.
 
 **What they actually are:** structurally DISTINCT bodies that merely share an address and a name across
 overlays — the same collision as `func_8017C6F4` (15 ins vs 948, S43-2), one level down. The `family_hseq`
@@ -4438,7 +4438,7 @@ instance of today's address-collision pattern. Both addresses host two unrelated
 `0x8017EF68` = **12 ins** (ov_SC03_007) and **970 ins** (ov_SC06_000); `0x8017CE58` = **246**
 (ov_SC02_000/003) and **734** (ov_SC03_092).
 
-**Consequence:** the stored draft `.run/drafts-p30beh/func_8017EF68.c` is a **969-instruction** draft.
+**Consequence:** the stored draft `scratch:drafts-p30beh/func_8017EF68.c` is a **969-instruction** draft.
 Measured against the 12-ins body — which is what every scan keyed on name+home did — it scores
 `969 mismatched` and reads as garbage. Measured against its OWN body (`ov_SC06_000`):
 **`DIFF 969/969 ins, 2 mismatched, SCHEDULE-REORDER/2, profile=schedule`.**
@@ -4451,7 +4451,7 @@ the backward scheduler picks the larger LUID, and `sched1` sinks the `srl` to ju
 which gives it that larger LUID — the target needs the opposite sign), and it ends:
 **"NEXT STEP: this is the permuter's exact profile."**
 
-**And the permuter could not run on it.** `.run/drafts-p30beh/` is one of the 63 GTE-draft directories
+**And the permuter could not run on it.** `scratch:drafts-p30beh/` is one of the 63 GTE-draft directories
 S43-1 unblocked — so this function has been sitting **one working permuter run from a bank**, with a
 note on disk naming the permuter as the next step, for as long as the silent fallback existed.
 
@@ -4630,11 +4630,11 @@ class; until then, gate remapped drafts DIRECTLY rather than through `family_swe
 
 **The workaround that banked them:** carry the exemplar's typedefs onto each remapped draft by hand
 (the same `family_remap` `_carry_macros` gap as §146/§152) and gate directly, bypassing the sweep's
-recovery ladder entirely. Drafts + gate logs: `.run/s43/cluster_gate/`.
+recovery ladder entirely. Drafts + gate logs: `scratch:s43/cluster_gate/`.
 
 ### ▶ S43-12 — L1+L2 SHIPPED: `make audit-disc`, the partition HOLDS at residue 0 (2026-08-05/06)
 Drew's task #10, delivered. **`tools/disc_audit.py` + `make audit-disc`**, ledger at
-`docs/disc-ledger.md`, machine copy `.run/disc_audit.json`.
+`docs/disc-ledger.md`, machine copy `scratch:disc_audit.json`.
 
 **THE PARTITION HOLDS — residue 0 over all 416,021,760 disc bytes, 1,291 payloads examined:**
 | bucket | bytes | share |
@@ -4748,7 +4748,7 @@ D_80127504`.
    way at engine_core.h:16158**, so switching the exemplar to it is byte-neutral. Probed on ONE
    member first: byte-identical `9052dc0e…`; then **138 overlays byte-identical**.
 
-**PROPAGATE shape — the head is 5 classes, not 45.** `.run/s8_lag.json` re-split: EXTEND 13 classes
+**PROPAGATE shape — the head is 5 classes, not 45.** `scratch:s8_lag.json` re-split: EXTEND 13 classes
 / 45 stubs / 5,145 ins; PROPAGATE 46 / 783 / 20,861 — but **5 classes carry 18,545 ins (89%)** and
 the other 41 carry 2,316. Ranked: `func_80147364` 30x137=4,110 · `func_8012f274` 29x137=3,973 ·
 `func_8016ba68` 29x134=3,886 · `func_8012a598` 24x137=3,288 · `func_801466f0` 24x137=3,288.
@@ -4809,8 +4809,8 @@ passed, 0 failed of 140.** Fleet **94.43→94.67% fn-count · 91.4→91.6% instr
 
 **The residue is bimodal, and that is the finding: 57 families banked ALL members, 52 banked ZERO, 8
 partial.** A per-member compiler wall does not produce that shape; one per-family blocker does. Eight
-zero-banked families were probed with a new generic blocker-capture (`.run/s6_diag.py` — the any-overlay
-sibling of S29's ov077-only `.run/uc_capture.py`: remap → splice → build THAT overlay → read the compiler's
+zero-banked families were probed with a new generic blocker-capture (`scratch:s6_diag.py` — the any-overlay
+sibling of S29's ov077-only `scratch:uc_capture.py`: remap → splice → build THAT overlay → read the compiler's
 own error → revert; **one build per family, not 137**). **Seven of eight are declaration/carry plumbing;
 one is a genuine byte DIFF.** Two are proven defects in `tools/family_remap.py`, both located at source:
 - **D1 — the preamble backscan's `{`-guard does not exempt comment lines.** The guard is a real T65 fix
@@ -4945,12 +4945,12 @@ is 16-53 ins. **31 agents, 0 errors, ~2.0M tokens, 12.5 min.**
   declares `(void)` but the asm passes `$a0` — a cheap drafter had misread all three as delay-slot /
   permuter-class residuals (`func_8017EAAC`, `func_8017CBD4`, `func_8017D5C4`).
 
-**⚠ MY ERROR, recorded (R37/R14).** I generated the wave manifest to `.run/s6f_wave_targets.json` and
+**⚠ MY ERROR, recorded (R37/R14).** I generated the wave manifest to `scratch:s6f_wave_targets.json` and
 then **hand-transcribed the args into the Workflow call instead of pasting the generated file**,
 pattern-filling `_jr_8017BEBC` across overlays where no such split exists (`ov_SC02_027`,
 `ov_SC04_018`, `ov_SC03_002` — `corpus.stubs` says `_jr_8017AE2C`). Three agents lost time
 rediscovering the real paths and reported SPEC ERRATA. Cost: tokens, not correctness. The gate driver
-written afterwards (`.run/s6f_gate.py`) **derives** every TU/split from `corpus.stubs` per draft and
+written afterwards (`scratch:s6f_gate.py`) **derives** every TU/split from `corpus.stubs` per draft and
 asserts nothing — which is what the manifest should have done. *Assert nothing you can derive.*
 
 **The 24→20 gap is the known `match_one`→gate gap, not new:** `match_one` compiles standalone and
@@ -4960,7 +4960,7 @@ cannot see a TU-level declaration conflict (Phase-19 measured 88-92% match_one �
 
 ### ✅ A + B — the ×138 era was NOT over: two 16-ins cracks bought 266 members (2026-08-01)
 **A (frontier regen at HEAD, R35).** Sigs + `family_hseq` regenerated after S6's banks — required before
-pricing anything, and doubly so because `.run/hseq_verified.*.txt` has accumulated **22,841 files across
+pricing anything, and doubly so because `scratch:hseq_verified.*.txt` has accumulated **22,841 files across
 every sweep ever run**, so any per-family analysis that globs them over-counts. The regenerated map
 derives state from sigs + `corpus.stubs` (R33), which is the authority. Overlay-only frontier at HEAD:
 **95.2% fn / 92.3% instr / 85.5% distinct**; zero-crack residue **106 families / 58,657 ins** (was
@@ -5183,7 +5183,7 @@ retyped copy of it.
 
 **Gating plan (the jr/non-jr split matters):** 4 confirmed are non-jr → gate freely. 3 are jr →
 their jtbl carve runs `make extract`, which rewrites `asm/` under the 48 running wave-3 agents, so
-they are DEFERRED until wave 3 lands. Staged per-binary in `.run/beh-gate/<binary>/` for parallel
+they are DEFERRED until wave 3 lands. Staged per-binary in `scratch:beh-gate/<binary>/` for parallel
 gating (7 distinct binaries).
 
 ### T4 (partial) ✅ — the two "Phase-22 grinder bugs" are STALE carry items; the real fixes were elsewhere
@@ -5261,7 +5261,7 @@ single-file premise is stale fleet-wide — the rollout is now the predicted **c
 sub-split `_jr_80135D20.c` (pre / o0 / post) per overlay + the Makefile -O0 wildcard for the new
 class + the +0x20 shift-diff at the NEW seam. Next concrete steps (deep arc, next session's opener):
 (1) extend the carve tool to sub-split jr files; (2) probe on **ov_SC07_007** (zero T1a collision;
-baseline `%lo/%hi` inventory saved: `.run/t2_007_baseline_syms.txt`, 951 operands); (3) on shift:
+baseline `%lo/%hi` inventory saved: `scratch:t2_007_baseline_syms.txt`, 951 operands); (3) on shift:
 diff the generated asm symbol inventory → **pin the drifted `D_` symbols at pre-carve addresses in
 the overlay symbol file** → re-extract → per-binary sha (the config-only fix hypothesis); (4) the
 R31 whale-shape hypothesis (no INCLUDE_ASM in the -O0 split) as fallback. ov_SC07_010's carve is
@@ -5318,7 +5318,7 @@ refresh) next.
 ### T0(d) ✅ — backlog ledger: already clean; the scanner deleted (R33) (2026-07-30)
 Findings, byte-verified: (1) the still-a-stub filter **already existed** (`load_best` drop +
 `prune`, built 07-24) and the tracked jsonl was **already compacted** — the tree's pre-existing
-uncommitted `.run/backlog.jsonl` edit was late-S25's un-committed prune output; `prune` today:
+uncommitted `scratch:backlog.jsonl` edit was late-S25's un-committed prune output; `prune` today:
 1350 → 1350, dropped 0. (2) The stale rows I'd flagged (`func_80151944` etc.) live in **worklist.md**
 (regen at T0(f)), not backlog. (3) `_open_stubs` (private regex) vs `corpus.stubs` (the oracle):
 **0 divergence across all 131 ledger binaries** — after fixing MY probe, which compared names
@@ -5363,6 +5363,6 @@ The carried defect pair closed structurally, not by root-causing:
   after stage 2 (closes the latent stage-2 parity gap: a stage-2 bank used to lose its arity edit
   before its own gate attempt). Stale-journal guard (`_arity_rc is not None`).
 - **Verification:** negative control apply→undo → byte-identical tree; `--keep` retains exactly the
-  kept edit; in-process flow test `.run/t0a_flowtest/driver.py` **7/7 PASS** (stage-0-first, s1in =
+  kept edit; in-process flow test `scratch:t0a_flowtest/driver.py` **7/7 PASS** (stage-0-first, s1in =
   failures-only, accumulation, undo-guard, src/ untouched). Real-tree at-scale proof lands with
   T1's first sweep (R22-bracketed there). Cookbook **§122**.

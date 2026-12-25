@@ -220,7 +220,7 @@ void func_800CF370(void) {
 // Tier 1 (transcription) draft for func_800CF3A4 — md_MAIN_003
 //
 // NOTE ON TASK METADATA: the task handed to this agent claimed 437 instructions
-// and pointed at .run/s46/snap_casc2/asm/md_MAIN_003/nonmatchings/md_MAIN_003/func_800CF3A4.s
+// and pointed at scratch:s46/snap_casc2/asm/md_MAIN_003/nonmatchings/md_MAIN_003/func_800CF3A4.s
 // (a path that does not exist — that snapshot's md_MAIN_003 dir only contains
 // func_800CF3E8.s and func_800D12D0.s). The live, in-tree, verified-immutable asm
 // (asm/md_MAIN_003/nonmatchings/md_MAIN_003/func_800CF3A4.s) shows this function is

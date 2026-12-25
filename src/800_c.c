@@ -3293,7 +3293,7 @@ void func_8003916C(s16 arg0)
 }
 
 /* func_800391D4 (main / src/800_c.c, 75 ins) -- MATCH in match_one AND rtu_match (real TU), Fable T5x 2026-09-05.
- * Shape notes, all measured (see .run/P32/t5x/reports/func_800391D4.md):
+ * Shape notes, all measured (see scratch:P32/t5x/reports/func_800391D4.md):
  *  - `goto loop` (T11 W04; replaced the `$7` pin on i and nine `__asm__("")` insn-count pads): no
  *    NOTE_INSN_LOOP_BEG, so loop.c neither makes D_80073140[i] a giv nor hoists the D_800C6DD0 address ->
  *    the target's per-iteration sll/lui/addu/lw stays.
@@ -3358,7 +3358,7 @@ void func_80039300(void) {
  *     `gx = s0[1]; gx -= 0x100; v = b3 * (u8)gx;` compiles to the same `lbu` as `s0[1]`, but combine deletes the
  *     self-update with `i2dest_in_i2src` (combine.c:2306 skips the reference decrement), the load then merges into
  *     the (u8) use, and the pseudo `gx` keeps stale refs with no insns -- reload's initial alter_reg loop mints an
- *     8-byte slot for it in regno order, between arg1's spill and cnt's eviction slot.  Reproducers: .run/P32/t4e/ghost/.
+ *     8-byte slot for it in regno order, between arg1's spill and cnt's eviction slot.  Reproducers: scratch:P32/t4e/ghost/.
  *  2. THE HOISTED VOLUME BASE `sll $s2,$s5,8` sits between two hoisted constants ([li 2][sll][li 1]) and is read
  *     three times ($s2 in the copy and both pan arms): loop.c's combine_movables merges the three inline
  *     `(b2 * 0x100)` temps into ONE hoisted movable (savings 3), which needs (a) a compiler TEMP, not a named

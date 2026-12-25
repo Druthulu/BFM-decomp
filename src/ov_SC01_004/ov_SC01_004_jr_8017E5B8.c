@@ -2879,7 +2879,7 @@ s32 func_8017E5B8(s32 param_1, s32 param_2) {
  *
  * STATUS: MATCH (203/203 ins) — verified
  *   .venv/bin/python tools/match_one.py func_8017E804 \
- *       --c .run/s8/ov_SC01_005/func_8017E804.c \
+ *       --c scratch:s8/ov_SC01_005/func_8017E804.c \
  *       --asm-subdir asm/ov_SC01_005/nonmatchings/ov_SC01_005_jr_8017C340
  *
  * Structural twin (byte-matched, same author) — supplied every expression form

@@ -2759,7 +2759,7 @@ extern void func_8017D5DC(void *a0);
  * ---------------------------------------------------------------------------
  * THE NINE LEVERS THAT TOOK b2 (3334 ins / 1806 mismatched) TO MATCH.
  * Every one is individually NECESSARY -- drop-one ablation measured, see
- * .run/giants/s19_d960_report.md.  Eight of the nine are ALLOCNO-CLASS or
+ * scratch:giants/s19_d960_report.md.  Eight of the nine are ALLOCNO-CLASS or
  * VARIABLE-REUSE levers (cookbook Sec.76); none is reachable by the permuter.
  *
  * L1  `u32 *otp;` DECLARED PER EMIT ARM (all four), not at function scope.

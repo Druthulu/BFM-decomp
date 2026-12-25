@@ -5417,7 +5417,7 @@ extern void func_8017F510(s32 arg0, s32 arg1, s32 arg2);
  *
  * WHAT IT IS: the SINGLE-point-light variant of the mesh renderer family.
  *   base   = func_8017CA80  (952 ins, MATCHED, src/ov_SC03_090/...)
- *   lit x3 = func_8017D960  (3,338 ins, 98.8% draft, .run/giants/)
+ *   lit x3 = func_8017D960  (3,338 ins, 98.8% draft, scratch:giants/)
  *   this   = func_8017F510  (1,511 ins) -- ONE light box, plus an ambient
  *            term added to every vertex and an "unlit" flat colour derived
  *            from that same ambient.

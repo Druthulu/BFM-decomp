@@ -3565,7 +3565,7 @@ void func_8017E40C(void *a0) {
  * constants — with its OWN spread constants, mod-16/+-0x18 (neither the
  * seed's mod-8/+-0x10 nor the exemplar's mod-12/+-0x18).
  *
- * IMPORTANT CORRECTION vs the wave slate's diff card (.run/wave7b_slate.json
+ * IMPORTANT CORRECTION vs the wave slate's diff card (scratch:wave7b_slate.json
  * idx 10): the card's 10-site/53-token diff undercounts by at least 2 real
  * sites in the region it called unchanged (member_at < 56) — caught only by
  * compiling and diffing against the real .s, not by trusting the card:

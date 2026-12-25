@@ -2898,7 +2898,7 @@ extern void func_8018B3D0(void);
 
 /* func_8018C2D8 - 673 ins, 10-case jr/switch dispatcher (jtbl_801CF1DC), ov_SC06_033
  * (carve region ov_SC06_033_jr_8017C24C).  TIER 2 (codegen shaping) draft, built on the
- * tier-1 transcription (.run/s46/casc/func_8018C2D8.t1.c -- its case order / fallthrough
+ * tier-1 transcription (scratch:s46/casc/func_8018C2D8.t1.c -- its case order / fallthrough
  * chain / call order were ground-truthed and are preserved verbatim).
  *
  * TIER-2 CHANGES (the residual was LENGTH-DRIFT / frame-pressure, S11-class):

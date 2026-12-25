@@ -197,7 +197,7 @@ the wiki pushed three times on one-off R6 waivers (32 pages); the decomp.me scra
 search closing ledger row 14 — after the first paste FAILED (`invalid operands 'li a2,2'`: the doc named the word-oracle listing, never
 assembled anywhere) and the tools were fixed: `verbatim_target_s.py --gas`, `decompme_replica.sh` steps D (the paste through decomp.me's
 `as`, 26/26) and E (the bundle); the Archipelago issue #1; xsig topics + homepage; the tools post, Drew's `#ai` reply, two Decompedia
-rows; frogress skipped on measurement. C11: no other clone; ~9 GB of untracked scratch pruned (46 → 37 GB); `.run/public_rewrite/` kept
+rows; frogress skipped on measurement. C11: no other clone; ~9 GB of untracked scratch pruned (46 → 37 GB); `scratch:public_rewrite/` kept
 to the probe's inputs; DIGEST/decision-log/accelerators/SETUP/wiki updated; the generated timeline in the README; `docs/outreach/` and
 `docs/sunset/` untracked on Drew's decisions (the Archive index is the record; `tools/sunset/` kept for the index). The close chain went
 red three times on the day's own edits — cdecl's probe dir under the pruned tree (a refusal misgraded as four defects), two wiki
@@ -321,7 +321,7 @@ cause (cookbook §458–§459). T5–T10 carried to P38. Rules: R107–R117 rati
   shared-header include, reports) — asserted by a gate (`make audit-binaries`), not remembered.
 - **R37 — Probe before costing.** Ground every estimate/attribution on ONE instance; derive counts from `corpus.stubs`;
   diff the artifact to prove an edit actually ran before judging the lever it carried.
-- **R38 — Read the recorded failure verdicts before designing an experiment** (`.run/harvest_failed.*.classified.txt`,
+- **R38 — Read the recorded failure verdicts before designing an experiment** (`scratch:harvest_failed.*.classified.txt`,
   gate results, journals) — the answer is frequently already recorded.
 - **R39 — Negative-control every new refusal-check against the already-succeeded population**; zero false positives
   before it ships.
@@ -495,7 +495,7 @@ ordinary-C fake is counted apart and an invented construct is never banked; a "s
 
 **R96–R99 — RATIFIED at Phase 35 gate 1 (Drew, 2026-09-08; the PhaseEnd_Phase34 candidates (a)–(d), operated through P34):**
 - **R96 — A scratch prune is an instrument change:** every tool that writes under a pruned tree is re-run before the prune is called
-  done. `cdecl --audit` wrote its probe under the pruned `.run/audit/`; the refusal read as four parser defects (P34 run 1 of the close chain).
+  done. `cdecl --audit` wrote its probe under the pruned `scratch:audit/`; the refusal read as four parser defects (P34 run 1 of the close chain).
 - **R97 — "Green" is read from a check's EXIT CODE, never from its last line; every chain sets `pipefail`.** Commit `81ec81945` claimed
   "kit_coverage green" while three rows were refused — a `tail` masked the status.
 - **R98 — A step that hands a file to a third party is proven through that party's own toolchain, on the file itself, before the
@@ -520,7 +520,7 @@ the OpenRouter-era `automation-runbook.md` is archived) · `docs/effort-map.md` 
 the need it answers; generated) · **Phase 35:** `docs/wiki/The-dedup-engine.md` (the shared-source model), `tools/share_census.py` (the S1
 census and gate), `tools/share_body.py` (the share tool), `config/dedup_exceptions.tsv` (the ledger), cookbook §453 · **Phase 36:** `docs/levers.md` + `docs/lever-progress.tsv` (the lever series), `docs/readability.md` + `docs/readability-progress.tsv`
 (the readability series), `tools/lever_census.py` (the census, a tools-health rung), `tools/delever.py` (the engine + the generator registry
-R2–R46), `tools/delever_search.py --try` (the agents' scorer), `.run/P36/agents/METHOD_S103.md` (the agents' method), cookbook §454–§457,
-`include/gte_inline.h`, `config/verbatim_manifest.json` (49 rows) · **Phase 37:** `tools/type_census.py` (the type census) + `docs/struct-map.md` (the struct map, generated), `tools/restruct.py` (the rewrite engine, rungs S/S2/S+A/X/R/D/L; ledger `.run/P37/restruct/ledger.jsonl`), `tools/struct_layout.py`, `tools/delever_oracle.py` LINKED mode, `tools/restruct_cycle.sh`, cookbook §458–§459, `phase-ends/logs/Phase37.md` (the S108 checkpoint = the T5 seed) · **`decomp-architect/`** (the day-one kit: three dictionaries, DK-1–81, G1–67; its wiki page
+R2–R46), `tools/delever_search.py --try` (the agents' scorer), `scratch:P36/agents/METHOD_S103.md` (the agents' method), cookbook §454–§457,
+`include/gte_inline.h`, `config/verbatim_manifest.json` (49 rows) · **Phase 37:** `tools/type_census.py` (the type census) + `docs/struct-map.md` (the struct map, generated), `tools/restruct.py` (the rewrite engine, rungs S/S2/S+A/X/R/D/L; ledger `scratch:P37/restruct/ledger.jsonl`), `tools/struct_layout.py`, `tools/delever_oracle.py` LINKED mode, `tools/restruct_cycle.sh`, cookbook §458–§459, `phase-ends/logs/Phase37.md` (the S108 checkpoint = the T5 seed) · **`decomp-architect/`** (the day-one kit: three dictionaries, DK-1–81, G1–67; its wiki page
 `docs/wiki/Start-a-new-decomp-project.md`; `make kit-corpus` regenerates, tools-health asserts) · `config/wave_exclude.txt` (pinned walls) · `config/verbatim_manifest.json` · `phase-ends/logs/` (on demand only, R19) · `.run/`
-(scratch; allowlisted subtrees are tracked — e.g. `.run/P32/t3/` drafts/ledger; the rules are on the conventions page).
+(scratch; allowlisted subtrees are tracked — e.g. `scratch:P32/t3/` drafts/ledger; the rules are on the conventions page).

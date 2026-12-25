@@ -2681,7 +2681,7 @@ extern void func_8017C214(void);
  *   python3 tools/match_one.py func_8017C730 --c <this file> \
  *     --asm-subdir asm/ov_SC03_010/nonmatchings/ov_SC03_010_jr_8017AE2C
  *   -> MATCH (1061 ins)
- *   Independent re-check (private pipeline .run/giants/c730_cc.sh + b3_align.py):
+ *   Independent re-check (private pipeline scratch:giants/c730_cc.sh + b3_align.py):
  *     mine 1061 target 1061
  *     register-MASKED 1061/1061 = 100.0%   register-KEPT 1061/1061 = 100.0%
  *   Per-region (c730_reg.py), all register-KEPT 100%:
@@ -2766,7 +2766,7 @@ extern void func_8017C214(void);
  *
  * ---------------------------------------------------------------------------
  * THE LEVERS.  Every one below is proven NECESSARY by drop-one ablation against
- * this exact draft (.run/giants/c730_abl.py); the number is that ablation's
+ * this exact draft (scratch:giants/c730_abl.py); the number is that ablation's
  * `match_one` result.
  *
  * L1  bandsetup() IS A `static inline` HELPER, not straight-line code.
@@ -2781,7 +2781,7 @@ extern void func_8017C214(void);
  *     `move`s.  Inside an INLINED function, `&rot` (the helper's first local)
  *     is the bare virtual-stack-vars REG, so integrate.c substitutes
  *     `(plus fp K)` INDEPENDENTLY at each occurrence -> `addiu $a0,$sp,0xD0`
- *     twice, exactly like the target.  A 10-case bisect (.run/c730/f*.c) pinned
+ *     twice, exactly like the target.  A 10-case bisect (scratch:c730/f*.c) pinned
  *     the "first local" rule; 17 non-inline spellings all failed.
  * L2  THE SIX GTE RESULT WORDS ARE SIX SEPARATE `long` SCALARS, not a struct.
  *     ABLATION: make them a struct -> 61 mismatched (every g offset wrong).

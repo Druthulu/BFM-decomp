@@ -3458,7 +3458,7 @@ extern void func_8017C908(s32 a0, s32 a1);
  * — a source-level copy/paste quirk of this variant, reproduced verbatim.
  *
  * MATCH (947 ins, pin-free) — s43 Fable crack. Two load-bearing source shapes
- * (byte-proven; see .run/s43/fable/8017C6F4/NOTES.md):
+ * (byte-proven; see scratch:s43/fable/8017C6F4/NOTES.md):
  *   1. X-pass and Y-pass bbox min/max intermediates are DISTINCT variables
  *      (xmn1..xmx2 vs ymn1..ymx2) — the target allocates them differently.
  *   2. The cell-level clamps REUSE the prim-loop vars (mn/mx for X, mny/my
@@ -6337,7 +6337,7 @@ s32 func_80181824(s32 param_1, s32 param_2)
  * OT-slot address, second half self-accumulates it into the otz*4 register).
  *
  * STATUS: match_one MATCH, 106/106 (S71 fable redraw, recovered from the opus
- * closeness-2 body at .run/S71a_1/opus/scratch_func_80181A60/base.c).
+ * closeness-2 body at scratch:S71a_1/opus/scratch_func_80181A60/base.c).
  *
  * THREE ZERO-BYTE LEVERS:
  *  1. `register u32 tag0 __asm__("$5")` — the packet tag word read into its own

@@ -1794,7 +1794,7 @@ extern void func_8016AB30(Unkstruct_80126B58 *a0);
  * jtbl_801D8BC8 = 8 entries, bound `sltiu $v0,$v1,8`, default -> after-switch join.
  *   case 0->+0x88  1->+0xA8  2->+0x110  3->+0x130  4->+0x110  5->+0xA8  6->+0x178  7->+0x178
  * My .rodata relocs (8x R_MIPS_32 vs .text) are byte-identical to that:
- *   88 a8 110 130 110 a8 178 178   (objdump -r/-s -j .rodata .run/match/func_8016AB6C/t.o)
+ *   88 a8 110 130 110 a8 178 178   (objdump -r/-s -j .rodata scratch:match/func_8016AB6C/t.o)
  *
  * ============================================================================
  * LEVER 9 — THE CALL-SINK (the last 2 ins; NEW, generalizable).  See cookbook §48-B.

@@ -3856,7 +3856,7 @@ s32 func_8017DC10(void) {
 /* func_8017DEF0 — ov_SC01_004 — "emit the HUD frame + per-panel draw loop"
  * (175 ins, frame 0x30, $s0-$s3 + $ra saved).  MATCH (175/175), verified:
  *   .venv/bin/python tools/match_one.py func_8017DEF0 \
- *       --c .run/s36/ov_SC01_004/func_8017DEF0.c \
+ *       --c scratch:s36/ov_SC01_004/func_8017DEF0.c \
  *       --asm-subdir asm/ov_SC01_004/nonmatchings/ov_SC01_004_jr_8017BE9C
  * The spliced TU (src/ov_SC01_004/ov_SC01_004_jr_8017BE9C.c) compiles clean and
  * emits BYTE-IDENTICAL text for this function (checked by diffing the cc1 .s of

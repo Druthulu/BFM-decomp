@@ -1310,7 +1310,7 @@ void func_8012E284(void) {
 /* func_8012E364 (ov_SC01_077_jr_8012ACE0) — MATCH, 67/67 ins, 0 mismatched (reloc-masked).
  *
  * Verified:
- *   python3 tools/match_one.py func_8012E364 --c .run/near6/wave23/func_8012E364.c \
+ *   python3 tools/match_one.py func_8012E364 --c scratch:near6/wave23/func_8012E364.c \
  *       --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077_jr_8012ACE0
  *   -> MATCH (67 ins)  func_8012E364
  *

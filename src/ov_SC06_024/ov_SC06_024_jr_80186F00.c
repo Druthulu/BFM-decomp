@@ -4345,7 +4345,7 @@ void func_801892FC(s32 param_1)
 /* func_8018937C @ ov_SC06_018 (subseg ov_SC06_018_jr_8017C24C) — 124 ins. MATCH.
  *
  * GATE: .venv/bin/python tools/match_one.py func_8018937C \
- *         --c .run/wave-s40/ov_SC06_018/func_8018937C.c \
+ *         --c scratch:wave-s40/ov_SC06_018/func_8018937C.c \
  *         --asm-subdir asm/ov_SC06_018/nonmatchings/ov_SC06_018_jr_8017C24C
  *
  * ------------------------------------------------------------------ what it is

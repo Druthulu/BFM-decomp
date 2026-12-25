@@ -44,20 +44,20 @@
 
 - ☑ **T0** (S106; the commit carrying this line) — Precondition, baseline and the phase file: the P36 close commit `79b2f6f15` (done and pushed this
   session, on Drew's word; the `v2.2.0` tag created then DELETED — no tags/releases at closes, Drew); R22 clean fleet at the open `extract-all: 217 extracted, 0 failed of 217 (+ main, serial)` · `check-all: 218
-  passed, 0 failed of 218` · `real 1m25.976s` · exit 0 (`.run/P37/baseline/r22_t0.log`, HEAD `db212f167` — the close commit adds no
+  passed, 0 failed of 218` · `real 1m25.976s` · exit 0 (`scratch:P37/baseline/r22_t0.log`, HEAD `db212f167` — the close commit adds no
   build input); `delever_oracle --recipes` `4284 recipes captured in 14.6 s at -j16; errors 0` · `--snapshot-baseline` `7428 object(s)
-  under .run/P36/delever/baseline at db212f167` · `--calibrate main md_SC07_004 ov_SC02_005 ov_SC04_011: 147/147 objects byte-identical
+  under scratch:P36/delever/baseline at db212f167` · `--calibrate main md_SC07_004 ov_SC02_005 ov_SC04_011: 147/147 objects byte-identical
   untouched; twin checks 0 (0 mismatch); positive control DIFFERS on build/src/800.o; 2.3 s — OK` (main 0.108 s/object, ov 0.15–0.16,
-  md_SC07_004 0.504) (`.run/P37/baseline/oracle_t0.log`); `.gitignore` P37 allowlist (by-contents, R84; `git check-ignore` verified: logs
+  md_SC07_004 0.504) (`scratch:P37/baseline/oracle_t0.log`); `.gitignore` P37 allowlist (by-contents, R84; `git check-ignore` verified: logs
   and `.tsv` tracked, `.o` ignored); this file. Verify at the commit: `git status` clean.
 - ☑ **T1** (S106; the commit carrying this line) — `tools/type_census.py` + **the struct map** (added after T0 — Drew asked, Claude recommended,
   Drew approved "Yes — T1 delivers the map"; P5d): definitions with o32 layouts + duplicate classes +
   VARIANT camps + dead names; cast sites in all four forms + `M2C_FIELD` with base class/offset/width/sign/load-store; the declaration
   layer (definitions K&R-read, in-scope declarations per TU, the lying set, multi-spelled callees, aliases, builtins, attributes); the P36
-  inheritance in ONE file (`.run/P37/census/parked.tsv`) and the func_8013D9B0 `gte-unsigned` inconsistency resolved; coverage (R32) vs
+  inheritance in ONE file (`scratch:P37/census/parked.tsv`) and the func_8013D9B0 `gte-unsigned` inconsistency resolved; coverage (R32) vs
   the raw regex totals; controls (the player block's live-verified fields, MATRIX vs MATRIX_L48, one TU-CONFLICT diagnostic); `progress.py`
   `types` block + README sentence; `readability_progress` learns the uncounted forms; dictionary + SETUP rows; `lever_census`'s stale
-  controls re-keyed. **The struct map** (`.run/P37/census/struct_map.json` + the rendered `docs/struct-map.md`, generated — R75): every
+  controls re-keyed. **The struct map** (`scratch:P37/census/struct_map.json` + the rendered `docs/struct-map.md`, generated — R75): every
   function analysed, every cast site assigned to a base, bases clustered into the types the fleet needs — membership (which functions,
   which parameter/global), the evidence class per merge (same `D_` base · call-graph argument flow · dedup-registry identity · allocator
   return · signature-only, which never merges alone), each type's layout from the union of its sites' (offset, width, sign), its site
@@ -172,14 +172,14 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   docs/story-timeline.md docs/story-timeline.svg` (8 files, 632 insertions; nothing ROM-derived) → `79b2f6f15` with the PhaseEnd's message;
   `git tag -a v2.2.0` created locally. **Not pushed (R6) — Drew: `git push origin main --tags`.**
 - **S106 — T0 baseline.** `make clean && make extract-all JOBS=16 && make check-all JOBS=16` → `extract-all: 217 extracted, 0 failed of 217
-  (+ main, serial)` · **`check-all: 218 passed, 0 failed of 218`** · `real 1m25.976s` · `exit=0` (`.run/P37/baseline/r22_t0.log`; run at HEAD
+  (+ main, serial)` · **`check-all: 218 passed, 0 failed of 218`** · `real 1m25.976s` · `exit=0` (`scratch:P37/baseline/r22_t0.log`; run at HEAD
   `db212f167` 04:42 UTC, before the close commit — which adds no build input). `delever_oracle --recipes -j 16` → `4284 recipes captured in
-  14.6 s at -j16; errors 0`; `--snapshot-baseline` → `7428 object(s) under .run/P36/delever/baseline at db212f167` (the oracle's baseline path
-  is still P36's — T3 decides whether `restruct` shares it or takes `.run/P37/`); `--calibrate main md_SC07_004 ov_SC02_005 ov_SC04_011 -j 16`
+  14.6 s at -j16; errors 0`; `--snapshot-baseline` → `7428 object(s) under scratch:P36/delever/baseline at db212f167` (the oracle's baseline path
+  is still P36's — T3 decides whether `restruct` shares it or takes `scratch:P37/`); `--calibrate main md_SC07_004 ov_SC02_005 ov_SC04_011 -j 16`
   → `147/147 objects byte-identical untouched; twin checks 0 (0 mismatch); positive control DIFFERS on build/src/800.o; 2.3 s — OK` · `main
   85/85 identical, mean 0.108 s per object` · `md_SC07_004 1/1, 0.504 s` · `ov_SC02_005 33/33, 0.152 s` · `ov_SC04_011 28/28, 0.163 s`
-  (`.run/P37/baseline/oracle_t0.log`). `.gitignore` P37 block inserted before the outreach block (by-contents form); `git check-ignore -v`:
-  `r22_t0.log`/`oracle_t0.log` → `!/.run/P37/baseline/*.log`, `census/parked.tsv` → `!/.run/P37/census/*.tsv`, a `.o` → ignored.
+  (`scratch:P37/baseline/oracle_t0.log`). `.gitignore` P37 block inserted before the outreach block (by-contents form); `git check-ignore -v`:
+  `r22_t0.log`/`oracle_t0.log` → `!/scratch:P37/baseline/*.log`, `census/parked.tsv` → `!/scratch:P37/census/*.tsv`, a `.o` → ignored.
 
 - **S106 — T0 committed `0a55cb0fd`** (this file, `.gitignore`, the two baseline logs, the recalibrated `calibration.json`); tree clean.
 - **S106 — the close pushed.** Drew: *"there is no tag and release, just push the last phaseend as a normal commit"* → `git tag -d v2.2.0`
@@ -226,7 +226,7 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   function declarations over 12,139 names (3,870 spelled >1 way) · 6,415 names with >1 body text · 1,078,837 data externs over 55,569
   symbols (18,442 typed >1 way) · asm-label aliases 5,749 (225 names) · builtins memcpy 301 / abs 144 · attributes packed 64 / aligned 12 ·
   lying 98,648 / 1,609 callees (K&R-empty 91,357, narrow 7,291). GLOBAL BLOCKS: 2,123 runs of ≥4 adjacent scalar `D_` symbols (14,251
-  symbols). PARKED (P36): **24 classes / 453 bodies / 691 needed sites → `.run/P37/census/parked.tsv`**, needs {signature 13, struct 7,
+  symbols). PARKED (P36): **24 classes / 453 bodies / 691 needed sites → `scratch:P37/census/parked.tsv`**, needs {signature 13, struct 7,
   ? 4}; 22 PARK names are minimum-lever banks. CONTROLS 4/4 (the doc dispute reported: `D_80078F08/0C` code 4 vs `actor-struct.md` 2 —
   a T9 correction; the bytes side with the code). `lever_census`: controls re-keyed (14 / 8 / `func_801896EC` 2, each counted
   independently) → 4/4 OK; `--check: 4,010 … 0 UNMARKED — OK`; **`--check --strict: pins 2141, asm 1419, gte-levers 450, direct GTE
@@ -239,7 +239,7 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   cast-member, +18912 address-of) … 7261 struct definitions over 525 layouts (206 duplicate classes / 2789 names); the map: 18760 types
   (99.2 % of sites)`; `lever_progress --snapshot` (79 milestones, 4,010 unchanged) → `--check OK`; `docs/struct-map.md` generated (200
   types) + its Reference-index row; dictionary row + SETUP §P37 S106 (R87/R21); `make kit-corpus` → `tool_census --check: OK`;
-  `doc_links --strict: OK`; `kit_lint: OK`; `kit_coverage: OK`. Files: `.run/P37/census/{type_census.json,type_census.txt,struct_map_top.json,
+  `doc_links --strict: OK`; `kit_lint: OK`; `kit_coverage: OK`. Files: `scratch:P37/census/{type_census.json,type_census.txt,struct_map_top.json,
   parked.tsv}` tracked; `struct_map.json` (6.4 MB) and `sites.jsonl` (213 MB) regenerable, ignored.
 
 - **S106 — T2 the probe (Max).** Harness: `tools/restruct.py` — the rewrite engine's first form (`--try` rung 1 on one body, `--probe`,
@@ -248,7 +248,7 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   **Five probes, every number with its denominator (R41):**
   1. **Struct spelling (rung 1) — 165 bodies, stratified (A entity/0x24C 40, B pointer-globals 25, C matrix/vector-shaped 25, D record
      tables 25, E shared headers 20, F other multi-body 20, G single-body 10; half lever-bearing where available), seed 37, 385 s wall at
-     -j12, `.run/P37/probe/probe_table.md` + `probe_rows.jsonl`:** 139 judged (23 had no convertible site on the base, 3 compile errors —
+     -j12, `scratch:P37/probe/probe_table.md` + `probe_rows.jsonl`:** 139 judged (23 had no convertible site on the base, 3 compile errors —
      one shape: a pointer field typed `void *` because the sites' pointees disagree, then indexed; the rewrite now skips those sites) →
      **IDENTICAL 126 (90.6 %), DIFFERS 13; 716 sites moved**. The DIFFERS were all COUNT/ORDER residuals = the `/s` alias asymmetry:
      after rung 1 the struct stores carry MEM_IN_STRUCT_P and the body's bare fixed globals do not, so `sched.c:837`'s escape hoists a
@@ -312,10 +312,10 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   REFUSED. **The guard was needed the same hour:** the first control read `whole-object IDENTICAL` for the `p[1]` spelling because
   `build/src/md_SC07_004/md_SC07_004.o` was NOT the tree's object — T2's relocation control had run `make build BINARY=md_SC07_004` with the
   candidate in place (linked-identical, differently spelled relocs) and my refresh copied it into the snapshot (R56/R112). Fixed by the clean fleet
-  run (`.run/P37/baseline/r22_t3a.log`: `check-all: 218 passed, 0 failed of 218`, exit 0), a re-snapshot (`1 changed since the previous snapshot`) and
+  run (`scratch:P37/baseline/r22_t3a.log`: `check-all: 218 passed, 0 failed of 218`, exit 0), a re-snapshot (`1 changed since the previous snapshot`) and
   `--calibrate main md_SC07_004 ov_SC02_005 ov_SC04_011` → `147/147 … positive control DIFFERS … OK`. **`tools/restruct.py`** (2,900 lines; the T2
   functions kept verbatim): the judge on a multi-file job (`judge_files`: whole-object, then linked when reloc-flagged or reloc-only), the ledger
-  `.run/P37/restruct/ledger.jsonl` keyed (rung, tu, unit, hash) with `--restore` from `inflight.json`, the shared ladder (all units at once, else
+  `scratch:P37/restruct/ledger.jsonl` keyed (rung, tu, unit, hash) with `--restore` from `inflight.json`, the shared ladder (all units at once, else
   cumulative greedy — delever's rung-B shape), **rung S** on every typed base with the declared-type-aware spelling (`a1->unk4` / `D_x.unk4` / the cast
   form), **S2** (greedy kept casts), **S+A** (delever's ladder on the struct-spelled text, `(P37 S+A …)` markers via `delever.marker_edits(phase=)`, stale
   `_m` markers scrubbed), **X** (`pass_hint`: SCHED-ALIAS / CSE-KILL / WIDTH / ADDRESS-FOLD / ALIGNMENT / REGALLOC / OTHER), **R** (the registry: R1 the
@@ -332,7 +332,7 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   `_m` leftover, not the struct hypothesis; the path is proven either way). **The end-to-end batch — rung D on ov_SC04_011 (`--apply --rung D
   --batch 27 --only ov_SC04_011 --label t3d1 -j 12`):** `restruct: batch t3d1 rung D — 27 files (TUs; 27 drawable) · 258 declaration units: 242
   canonical / 0 promoted / 6 K&R marked / 16 kept · compiles 223 in 31 s wall · final 27/27 identical · written 27 files` → R22
-  (`.run/P37/baseline/r22_t3d1.log`) **`check-all: 218 passed, 0 failed of 218`** (108 s, exit 0). The kept causes, read: `func_800D20C0` ×7 = the
+  (`scratch:P37/baseline/r22_t3d1.log`) **`check-all: 218 passed, 0 failed of 218`** (108 s, exit 0). The kept causes, read: `func_800D20C0` ×7 = the
   prototype names `Pos800D20C0`, a type the overlay TU cannot see (T5's canonical file closes it); `too few arguments` = the K&R sites (marked);
   `func_8016BF50` = a mix of `()` and truncated ANSI declarations (the all-`()` candidate added after this run). Three instrument findings on the
   way, each fixed at its cause: the fleet walk (a process pool) forked from inside the worker threads and deadlocked the first run at 0 % CPU
@@ -344,7 +344,7 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   the all-`()` arity candidate):** `restruct: batch t3d2 rung D — 26 files … 16 declaration units: 0 canonical / 0 promoted / 8 K&R marked / 16
   kept · compiles 27 in 5 s wall · final 26/26 identical · written 5 files` (two more K&R sites closed by the all-`()` form; the causes now read
   `conflicting types for func_800D2318 … prev: shared/ov/func_80168BDC.h:3` — a per-function shared header carries the lying spelling, rung D's
-  `--headers` mode — and `parse error before '*'` = the prototype names a type the TU cannot see, T5's). R22 (`.run/P37/baseline/r22_t3d2.log`)
+  `--headers` mode — and `parse error before '*'` = the prototype names a type the TU cannot see, T5's). R22 (`scratch:P37/baseline/r22_t3d2.log`)
   **`check-all: 218 passed, 0 failed of 218`** (110 s, exit 0). Fixed after the run: a K&R-marked unit (every declaration `()` + the marker) is
   settled and no longer drawn by a redraw (t3d2 re-labelled three already-marked units — comment churn only, byte-neutral).
 
@@ -353,7 +353,7 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   the log entry + 🛑 headline → one commit; `bash -n` OK); **`include/common.h`**: `LOBU/LOH/HIH/LOHU/HIHU/LOW/LOWU` (sotn's shape) + the
   `M2C_FIELD` note corrected (the "identical codegen" claim owed at T9 — done now, same edit); the macro proof `restruct.macro_probe` (cc1's
   assembly for the macros == the bare casts, 7 loads) in `--selftest --real`; R22 after the header edit (`r22_t3c.log`) `check-all: 218 passed,
-  0 failed of 218` (104 s, exit 0). **The writer's preview** (`--write-types --top 6` → `.run/P37/restruct/types_preview/ov.h`):
+  0 failed of 218` (104 s, exit 0). **The writer's preview** (`--write-types --top 6` → `scratch:P37/restruct/types_preview/ov.h`):
   `Unkstruct_800B5CB8: 90 fields, size 0x10c · skipped {'overlap': 44}` · `Unkstruct_80126B58: 146 fields, size 0x24c · skipped {'overlap': 28,
   'misaligned': 1}` · four more clean — the overlaps are the map's width conflicts (T5 decides union vs split). **`--audit-types` on the legacy
   header: 26 violations, every one a legacy `pad<SIZE>` name** (T5's rename list) — after two instrument corrections (a TRAILING legacy comment
@@ -361,10 +361,10 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   sites … 0 violation(s)` (no S bank yet). Rows: `config/tool_dictionary.tsv` (restruct updated; struct_layout, restruct_cycle added), SETUP
   **§P37 S107**, `make kit-corpus` → `tool_census --check: OK`, `doc_links --strict: OK`, `cookbook-index OK`; the record: decision log
   **P37 S107** (R31), accelerators **P37 S107** (five), cookbook **§458 addendum** (the engine reproduces and closes the exemplar: S2 keeps 1,
-  R1 IDENTICAL). **Found on the way, for Drew:** `tools/audit_public.py` is RED on HEAD — `.run/P36/delever/ledger.jsonl` is tracked at
+  R1 IDENTICAL). **Found on the way, for Drew:** `tools/audit_public.py` is RED on HEAD — `scratch:P36/delever/ledger.jsonl` is tracked at
   78,396,681 bytes (> 50 MiB, GitHub's warning cap), since the P36 S105 commit `31cf8695f`; the public CI's no-rom job has been red since
   that push. Not touched (P36's evidence; a decision): recommendation below the checkpoint. Also: 19,343 stale scratch files under
-  `.run/P36/delever/obj/` (ignored; hygiene, not correctness).
+  `scratch:P36/delever/obj/` (ignored; hygiene, not correctness).
 
 - **S107 — Drew's decision on the red `no-rom` CI (the P36 ledger's size):** *"did we accidentally push rom info? or is that just a file >50
   failing our test? if so, just relax the size gate to 100MB per github limit"* → evidence shown: `audit_public`'s checks 1 (purge paths), 2
@@ -375,27 +375,27 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   `docs/wiki/The-ROM-firewall.md` and `docs/wiki/Verification-and-progress.md` (the wiki's live copy needs Drew's sync). `audit_public: OK — 0
   offenders among 15219 tracked paths`. (The ledger is 74.8 MiB today; P36's rows are frozen — only P37's S+A rows are appended to it.)
 
-- **2026-09-12 — T4 batch `t4_D1`** (`.run/P37/restruct/run_t4_D1.log`, `batch_t4_D1.json`): `restruct: batch t4_D1 rung D — 40 files (TUs; 3878 drawable) · 1441 declaration units: 1261 canonical / 0 promoted / 29 K&R marked / 60 aliases typed / 0 __builtin_abs → abs / 120 kept · compiles 1554 in 70 s wall · final 40/40 identical · written 40 files` → R22 (`.run/P37/baseline/r22_t4_D1.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=80.19 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D1`** (`scratch:P37/restruct/run_t4_D1.log`, `batch_t4_D1.json`): `restruct: batch t4_D1 rung D — 40 files (TUs; 3878 drawable) · 1441 declaration units: 1261 canonical / 0 promoted / 29 K&R marked / 60 aliases typed / 0 __builtin_abs → abs / 120 kept · compiles 1554 in 70 s wall · final 40/40 identical · written 40 files` → R22 (`scratch:P37/baseline/r22_t4_D1.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=80.19 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D2`** (`.run/P37/restruct/run_t4_D2.log`, `batch_t4_D2.json`): `restruct: batch t4_D2 rung D — 300 files (TUs; 3878 drawable) · 4995 declaration units: 4354 canonical / 1 promoted / 85 K&R marked / 84 aliases typed / 7 __builtin_abs → abs / 469 kept · compiles 5836 in 196 s wall · final 300/300 identical · written 264 files` → R22 (`.run/P37/baseline/r22_t4_D2.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=80.17 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D2`** (`scratch:P37/restruct/run_t4_D2.log`, `batch_t4_D2.json`): `restruct: batch t4_D2 rung D — 300 files (TUs; 3878 drawable) · 4995 declaration units: 4354 canonical / 1 promoted / 85 K&R marked / 84 aliases typed / 7 __builtin_abs → abs / 469 kept · compiles 5836 in 196 s wall · final 300/300 identical · written 264 files` → R22 (`scratch:P37/baseline/r22_t4_D2.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=80.17 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D3`** (`.run/P37/restruct/run_t4_D3.log`, `batch_t4_D3.json`): `restruct: batch t4_D3 rung D — 300 files (TUs; 3878 drawable) · 3441 declaration units: 2948 canonical / 0 promoted / 24 K&R marked / 61 aliases typed / 3 __builtin_abs → abs / 261 kept · compiles 3981 in 100 s wall · final 300/300 identical · written 220 files` → R22 (`.run/P37/baseline/r22_t4_D3.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=80.46 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D3`** (`scratch:P37/restruct/run_t4_D3.log`, `batch_t4_D3.json`): `restruct: batch t4_D3 rung D — 300 files (TUs; 3878 drawable) · 3441 declaration units: 2948 canonical / 0 promoted / 24 K&R marked / 61 aliases typed / 3 __builtin_abs → abs / 261 kept · compiles 3981 in 100 s wall · final 300/300 identical · written 220 files` → R22 (`scratch:P37/baseline/r22_t4_D3.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=80.46 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D4`** (`.run/P37/restruct/run_t4_D4.log`, `batch_t4_D4.json`): `restruct: batch t4_D4 rung D — 300 files (TUs; 3878 drawable) · 2941 declaration units: 2549 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 213 kept · compiles 3277 in 92 s wall · final 300/300 identical · written 214 files` → R22 (`.run/P37/baseline/r22_t4_D4.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=82.75 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D4`** (`scratch:P37/restruct/run_t4_D4.log`, `batch_t4_D4.json`): `restruct: batch t4_D4 rung D — 300 files (TUs; 3878 drawable) · 2941 declaration units: 2549 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 213 kept · compiles 3277 in 92 s wall · final 300/300 identical · written 214 files` → R22 (`scratch:P37/baseline/r22_t4_D4.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=82.75 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D5`** (`.run/P37/restruct/run_t4_D5.log`, `batch_t4_D5.json`): `restruct: batch t4_D5 rung D — 300 files (TUs; 3878 drawable) · 2618 declaration units: 2213 canonical / 0 promoted / 2 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 189 kept · compiles 2851 in 76 s wall · final 300/300 identical · written 187 files` → R22 (`.run/P37/baseline/r22_t4_D5.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=80.94 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D5`** (`scratch:P37/restruct/run_t4_D5.log`, `batch_t4_D5.json`): `restruct: batch t4_D5 rung D — 300 files (TUs; 3878 drawable) · 2618 declaration units: 2213 canonical / 0 promoted / 2 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 189 kept · compiles 2851 in 76 s wall · final 300/300 identical · written 187 files` → R22 (`scratch:P37/baseline/r22_t4_D5.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=80.94 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D6`** (`.run/P37/restruct/run_t4_D6.log`, `batch_t4_D6.json`): `restruct: batch t4_D6 rung D — 300 files (TUs; 3878 drawable) · 2086 declaration units: 1670 canonical / 0 promoted / 2 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 159 kept · compiles 2215 in 73 s wall · final 300/300 identical · written 152 files` → R22 (`.run/P37/baseline/r22_t4_D6.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.38 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D6`** (`scratch:P37/restruct/run_t4_D6.log`, `batch_t4_D6.json`): `restruct: batch t4_D6 rung D — 300 files (TUs; 3878 drawable) · 2086 declaration units: 1670 canonical / 0 promoted / 2 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 159 kept · compiles 2215 in 73 s wall · final 300/300 identical · written 152 files` → R22 (`scratch:P37/baseline/r22_t4_D6.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.38 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D7`** (`.run/P37/restruct/run_t4_D7.log`, `batch_t4_D7.json`): `restruct: batch t4_D7 rung D — 300 files (TUs; 3878 drawable) · 1566 declaration units: 1084 canonical / 0 promoted / 108 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 160 kept · compiles 1564 in 76 s wall · final 300/300 identical · written 103 files` → R22 (`.run/P37/baseline/r22_t4_D7.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=92.91 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D7`** (`scratch:P37/restruct/run_t4_D7.log`, `batch_t4_D7.json`): `restruct: batch t4_D7 rung D — 300 files (TUs; 3878 drawable) · 1566 declaration units: 1084 canonical / 0 promoted / 108 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 160 kept · compiles 1564 in 76 s wall · final 300/300 identical · written 103 files` → R22 (`scratch:P37/baseline/r22_t4_D7.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=92.91 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D8`** (`.run/P37/restruct/run_t4_D8.log`, `batch_t4_D8.json`): `restruct: batch t4_D8 rung D — 300 files (TUs; 3878 drawable) · 1268 declaration units: 767 canonical / 0 promoted / 140 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 140 kept · compiles 1149 in 66 s wall · final 300/300 identical · written 70 files` → R22 (`.run/P37/baseline/r22_t4_D8.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.95 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D8`** (`scratch:P37/restruct/run_t4_D8.log`, `batch_t4_D8.json`): `restruct: batch t4_D8 rung D — 300 files (TUs; 3878 drawable) · 1268 declaration units: 767 canonical / 0 promoted / 140 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 140 kept · compiles 1149 in 66 s wall · final 300/300 identical · written 70 files` → R22 (`scratch:P37/baseline/r22_t4_D8.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.95 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D9`** (`.run/P37/restruct/run_t4_D9.log`, `batch_t4_D9.json`): `restruct: batch t4_D9 rung D — 300 files (TUs; 3878 drawable) · 551 declaration units: 53 canonical / 0 promoted / 11 K&R marked / 2 aliases typed / 0 __builtin_abs → abs / 34 kept · compiles 102 in 65 s wall · final 300/300 identical · written 6 files` → R22 (`.run/P37/baseline/r22_t4_D9.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=84.05 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D9`** (`scratch:P37/restruct/run_t4_D9.log`, `batch_t4_D9.json`): `restruct: batch t4_D9 rung D — 300 files (TUs; 3878 drawable) · 551 declaration units: 53 canonical / 0 promoted / 11 K&R marked / 2 aliases typed / 0 __builtin_abs → abs / 34 kept · compiles 102 in 65 s wall · final 300/300 identical · written 6 files` → R22 (`scratch:P37/baseline/r22_t4_D9.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=84.05 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D10`** (`.run/P37/restruct/run_t4_D10.log`, `batch_t4_D10.json`): `restruct: batch t4_D10 rung D — 300 files (TUs; 3878 drawable) · 528 declaration units: 55 canonical / 0 promoted / 4 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 8 kept · compiles 70 in 44 s wall · final 300/300 identical · written 3 files` → R22 (`.run/P37/baseline/r22_t4_D10.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=87.73 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D10`** (`scratch:P37/restruct/run_t4_D10.log`, `batch_t4_D10.json`): `restruct: batch t4_D10 rung D — 300 files (TUs; 3878 drawable) · 528 declaration units: 55 canonical / 0 promoted / 4 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 8 kept · compiles 70 in 44 s wall · final 300/300 identical · written 3 files` → R22 (`scratch:P37/baseline/r22_t4_D10.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=87.73 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D11`** (`.run/P37/restruct/run_t4_D11.log`, `batch_t4_D11.json`): `restruct: batch t4_D11 rung D — 300 files (TUs; 3877 drawable) · 16 declaration units: 16 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 0 kept · compiles 2 in 26 s wall · final 300/300 identical · written 1 files` → R22 (`.run/P37/baseline/r22_t4_D11.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=84.99 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D11`** (`scratch:P37/restruct/run_t4_D11.log`, `batch_t4_D11.json`): `restruct: batch t4_D11 rung D — 300 files (TUs; 3877 drawable) · 16 declaration units: 16 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 0 kept · compiles 2 in 26 s wall · final 300/300 identical · written 1 files` → R22 (`scratch:P37/baseline/r22_t4_D11.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=84.99 s`) → census `(census skipped)`.
 
 - **S107 — T4 in progress: the D cycles and the alias-defined-function class.** The detached cycle (`restruct_cycle.sh`, `CENSUS=0`) ran batches
   `t4_D1`–`t4_D11` (300 TUs each after D1's 40): **≈17,000 declaration units canonical, ≈400 K&R sites marked, 207 asm-label data aliases typed,
@@ -427,7 +427,7 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   HEADER), 9 REFUSED (a shared header declares the real name for non-member binaries: the declaration must be hoisted into the includers
   first). Three fallbacks to add, then the 50 re-run.
 
-- **2026-09-12 — T4 batch `t4_D20`** (`.run/P37/restruct/run_t4_D20.log`, `batch_t4_D20.json`): `restruct: batch t4_D20 rung D — 300 files (TUs; 3877 drawable) · 193 declaration units: 104 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 89 kept · compiles 242 in 32 s wall · final 300/300 identical · written 12 files` → R22 (`.run/P37/baseline/r22_t4_D20.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=91.50 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D20`** (`scratch:P37/restruct/run_t4_D20.log`, `batch_t4_D20.json`): `restruct: batch t4_D20 rung D — 300 files (TUs; 3877 drawable) · 193 declaration units: 104 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 89 kept · compiles 242 in 32 s wall · final 300/300 identical · written 12 files` → R22 (`scratch:P37/baseline/r22_t4_D20.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=91.50 s`) → census `(census skipped)`.
 
 - **S107 — T4 in progress, CHECKPOINTED at 84 % context (the cycle stopped at a batch boundary; tree clean at `f2b58011e` + this commit).**
   The alias-defined-function class after five passes (`t4_ua1`…`t4_ua9`): **120 of 149 back under their real names, 29 kept** with causes.
@@ -464,12 +464,12 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   the cause in `tools/delever_oracle.py`: the object count and the previous stamp's count are read BEFORE anything is written; an empty or
   shrunken `build/` is `REFUSED — build/ holds 0 object(s), the previous snapshot 7428: … nothing written` (exit 1; negative-controlled on the
   empty tree, stamp untouched). The stamp restored from the objects' own mtimes (14:12:24–14:13:11 = the D20 R22 build; `calibrate_t4_D21.log`
-  at 14:13:24 proves the D21 relaunch refreshed it at `f2b58011e`). Then R22 at HEAD (`.run/P37/baseline/r22_s108_pre.log`): `extract-all: 217
+  at 14:13:24 proves the D21 relaunch refreshed it at `f2b58011e`). Then R22 at HEAD (`scratch:P37/baseline/r22_s108_pre.log`): `extract-all: 217
   extracted, 0 failed of 217 (+ main, serial)` · **`check-all: 218 passed, 0 failed of 218`** · `wall=92.17 s` · exit 0 → `--snapshot-baseline`
   `7428 object(s) … at f3b8af0ec … 0 changed since the previous snapshot` (the objects were the tree's) → `--calibrate … ok` → the D cycle
   relaunched (`cycle_t4e.log`, batches 21–34).
 
-- **2026-09-12 — T4 batch `t4_D21`** (`.run/P37/restruct/run_t4_D21.log`, `batch_t4_D21.json`): `restruct: batch t4_D21 rung D — 300 files (TUs; 3877 drawable) · 0 declaration units: 0 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 0 kept · compiles 0 in 259 s wall · final 300/300 identical · written 0 files` → R22 (`.run/P37/baseline/r22_t4_D21.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=87.91 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D21`** (`scratch:P37/restruct/run_t4_D21.log`, `batch_t4_D21.json`): `restruct: batch t4_D21 rung D — 300 files (TUs; 3877 drawable) · 0 declaration units: 0 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 0 kept · compiles 0 in 259 s wall · final 300/300 identical · written 0 files` → R22 (`scratch:P37/baseline/r22_t4_D21.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=87.91 s`) → census `(census skipped)`.
 
 - **S108 — T4 batch `t4_D21` = the DECL-NONE test: FAILED the test, and the failure was the INSTRUMENT (R40).** `restruct: batch t4_D21 rung D —
   300 files (TUs; 3877 drawable) · 0 declaration units … compiles 0 in 259 s wall · final 300/300 identical · written 0 files` → R22 `check-all:
@@ -489,13 +489,13 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   (`ps`) before `--restore`.** Because `DECL-NONE` is a DONE verdict, D21's 300 TUs are settled on the blindness: the cycle relaunched with
   `REDRAW="DECL-NONE"` (batches 22–40) so every such pair is drawn again — the genuinely external ones re-settle at zero compiles.
 
-- **2026-09-12 — T4 batch `t4_D22`** (`.run/P37/restruct/run_t4_D22.log`, `batch_t4_D22.json`): `restruct: batch t4_D22 rung D — 300 files (TUs; 3877 drawable) · 10185 declaration units: 10123 canonical / 0 promoted / 47 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 62 kept · compiles 2888 in 442 s wall · final 300/300 identical · written 300 files` → R22 (`.run/P37/baseline/r22_t4_D22.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=87.29 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D22`** (`scratch:P37/restruct/run_t4_D22.log`, `batch_t4_D22.json`): `restruct: batch t4_D22 rung D — 300 files (TUs; 3877 drawable) · 10185 declaration units: 10123 canonical / 0 promoted / 47 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 62 kept · compiles 2888 in 442 s wall · final 300/300 identical · written 300 files` → R22 (`scratch:P37/baseline/r22_t4_D22.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=87.29 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D23`** (`.run/P37/restruct/run_t4_D23.log`, `batch_t4_D23.json`): `restruct: batch t4_D23 rung D — 300 files (TUs; 3852 drawable) · 9221 declaration units: 9170 canonical / 0 promoted / 28 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 51 kept · compiles 1640 in 245 s wall · final 300/300 identical · written 299 files` → R22 (`.run/P37/baseline/r22_t4_D23.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=82.36 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D23`** (`scratch:P37/restruct/run_t4_D23.log`, `batch_t4_D23.json`): `restruct: batch t4_D23 rung D — 300 files (TUs; 3852 drawable) · 9221 declaration units: 9170 canonical / 0 promoted / 28 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 51 kept · compiles 1640 in 245 s wall · final 300/300 identical · written 299 files` → R22 (`scratch:P37/baseline/r22_t4_D23.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=82.36 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D24`** (`.run/P37/restruct/run_t4_D24.log`, `batch_t4_D24.json`): `restruct: batch t4_D24 rung D — 300 files (TUs; 3719 drawable) · 8965 declaration units: 8788 canonical / 0 promoted / 133 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 177 kept · compiles 2398 in 239 s wall · final 300/300 identical · written 299 files` → R22 (`.run/P37/baseline/r22_t4_D24.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=88.86 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D24`** (`scratch:P37/restruct/run_t4_D24.log`, `batch_t4_D24.json`): `restruct: batch t4_D24 rung D — 300 files (TUs; 3719 drawable) · 8965 declaration units: 8788 canonical / 0 promoted / 133 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 177 kept · compiles 2398 in 239 s wall · final 300/300 identical · written 299 files` → R22 (`scratch:P37/baseline/r22_t4_D24.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=88.86 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D25`** (`.run/P37/restruct/run_t4_D25.log`, `batch_t4_D25.json`): `restruct: batch t4_D25 rung D — 300 files (TUs; 3681 drawable) · 8577 declaration units: 8094 canonical / 0 promoted / 384 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 483 kept · compiles 3977 in 292 s wall · final 300/300 identical · written 299 files` → R22 (`.run/P37/baseline/r22_t4_D25.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=89.85 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D25`** (`scratch:P37/restruct/run_t4_D25.log`, `batch_t4_D25.json`): `restruct: batch t4_D25 rung D — 300 files (TUs; 3681 drawable) · 8577 declaration units: 8094 canonical / 0 promoted / 384 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 483 kept · compiles 3977 in 292 s wall · final 300/300 identical · written 299 files` → R22 (`scratch:P37/baseline/r22_t4_D25.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=89.85 s`) → census `(census skipped)`.
 
 - **S108 — the D cycle after the fix (`cycle_t4f.log`, `REDRAW=DECL-NONE`):** `t4_D22` **10,185 units: 10,123 canonical / 47 K&R / 62 kept**
   (`d09cadd4f`) · `t4_D23` 9,221: 9,170 / 28 / 51 (`f72340ff4`) · `t4_D24` 8,965: 8,788 / 133 / 177 (`d8dc045e9`) · `t4_D25` 8,577: 8,094 / 384 /
@@ -509,9 +509,9 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   unit `([0], ['src/shared/ov/func_80161124.h'])`; `--selftest 54/54 OK`. The D22–D25 rows keep their `[]`/`?` (settled K&R units are not redrawn;
   the T4 close's census reads the markers, not the counts).
 
-- **2026-09-12 — T4 batch `t4_D26`** (`.run/P37/restruct/run_t4_D26.log`, `batch_t4_D26.json`): `restruct: batch t4_D26 rung D — 300 files (TUs; 3386 drawable) · 7264 declaration units: 6872 canonical / 0 promoted / 353 K&R marked / 6 aliases typed / 0 __builtin_abs → abs / 386 kept · compiles 6592 in 208 s wall · final 300/300 identical · written 296 files` → R22 (`.run/P37/baseline/r22_t4_D26.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=86.78 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D26`** (`scratch:P37/restruct/run_t4_D26.log`, `batch_t4_D26.json`): `restruct: batch t4_D26 rung D — 300 files (TUs; 3386 drawable) · 7264 declaration units: 6872 canonical / 0 promoted / 353 K&R marked / 6 aliases typed / 0 __builtin_abs → abs / 386 kept · compiles 6592 in 208 s wall · final 300/300 identical · written 296 files` → R22 (`scratch:P37/baseline/r22_t4_D26.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=86.78 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D27`** (`.run/P37/restruct/run_t4_D27.log`, `batch_t4_D27.json`): `restruct: batch t4_D27 rung D — 300 files (TUs; 3100 drawable) · 6538 declaration units: 6495 canonical / 0 promoted / 39 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 43 kept · compiles 1555 in 127 s wall · final 300/300 identical · written 295 files` → R22 (`.run/P37/baseline/r22_t4_D27.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=86.19 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D27`** (`scratch:P37/restruct/run_t4_D27.log`, `batch_t4_D27.json`): `restruct: batch t4_D27 rung D — 300 files (TUs; 3100 drawable) · 6538 declaration units: 6495 canonical / 0 promoted / 39 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 43 kept · compiles 1555 in 127 s wall · final 300/300 identical · written 295 files` → R22 (`scratch:P37/baseline/r22_t4_D27.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=86.19 s`) → census `(census skipped)`.
 
 - **S108 — `t4_D26` 7,264: 6,872 canonical / 353 K&R / 386 kept / 6 aliases (`3a9f96760`) · `t4_D27` 6,538: 6,495 / 39 / 43 (`526e9c915`)**, both
   `final 300/300 identical`, R22 `218 passed, 0 failed of 218`. D27 (the first batch on `unit_call_counts`): 37 of 39 K&R causes now carry the
@@ -519,23 +519,23 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   counter's "definition head" test skipped any match whose LINE held a later `{`. Now a head is `) {` (whitespace only) or a K&R head
   (`) int a; {`); known-true `[0]` on that TU, negative controls (an ANSI definition + calls → `[2]`, a K&R definition → `[]`), selftest 54/54.
 
-- **2026-09-12 — T4 batch `t4_D28`** (`.run/P37/restruct/run_t4_D28.log`, `batch_t4_D28.json`): `restruct: batch t4_D28 rung D — 300 files (TUs; 2805 drawable) · 6325 declaration units: 6316 canonical / 0 promoted / 2 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 9 kept · compiles 695 in 116 s wall · final 300/300 identical · written 295 files` → R22 (`.run/P37/baseline/r22_t4_D28.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=82.61 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D28`** (`scratch:P37/restruct/run_t4_D28.log`, `batch_t4_D28.json`): `restruct: batch t4_D28 rung D — 300 files (TUs; 2805 drawable) · 6325 declaration units: 6316 canonical / 0 promoted / 2 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 9 kept · compiles 695 in 116 s wall · final 300/300 identical · written 295 files` → R22 (`scratch:P37/baseline/r22_t4_D28.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=82.61 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D29`** (`.run/P37/restruct/run_t4_D29.log`, `batch_t4_D29.json`): `restruct: batch t4_D29 rung D — 300 files (TUs; 2513 drawable) · 5566 declaration units: 4976 canonical / 0 promoted / 255 K&R marked / 14 aliases typed / 0 __builtin_abs → abs / 576 kept · compiles 4212 in 152 s wall · final 300/300 identical · written 282 files` → R22 (`.run/P37/baseline/r22_t4_D29.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=86.99 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D29`** (`scratch:P37/restruct/run_t4_D29.log`, `batch_t4_D29.json`): `restruct: batch t4_D29 rung D — 300 files (TUs; 2513 drawable) · 5566 declaration units: 4976 canonical / 0 promoted / 255 K&R marked / 14 aliases typed / 0 __builtin_abs → abs / 576 kept · compiles 4212 in 152 s wall · final 300/300 identical · written 282 files` → R22 (`scratch:P37/baseline/r22_t4_D29.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=86.99 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D30`** (`.run/P37/restruct/run_t4_D30.log`, `batch_t4_D30.json`): `restruct: batch t4_D30 rung D — 300 files (TUs; 2242 drawable) · 4485 declaration units: 4185 canonical / 0 promoted / 4 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 300 kept · compiles 5154 in 205 s wall · final 300/300 identical · written 280 files` → R22 (`.run/P37/baseline/r22_t4_D30.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.00 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D30`** (`scratch:P37/restruct/run_t4_D30.log`, `batch_t4_D30.json`): `restruct: batch t4_D30 rung D — 300 files (TUs; 2242 drawable) · 4485 declaration units: 4185 canonical / 0 promoted / 4 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 300 kept · compiles 5154 in 205 s wall · final 300/300 identical · written 280 files` → R22 (`scratch:P37/baseline/r22_t4_D30.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.00 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D31`** (`.run/P37/restruct/run_t4_D31.log`, `batch_t4_D31.json`): `restruct: batch t4_D31 rung D — 300 files (TUs; 1966 drawable) · 4203 declaration units: 3734 canonical / 0 promoted / 6 K&R marked / 127 aliases typed / 0 __builtin_abs → abs / 342 kept · compiles 4878 in 220 s wall · final 300/300 identical · written 273 files` → R22 (`.run/P37/baseline/r22_t4_D31.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=82.52 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D31`** (`scratch:P37/restruct/run_t4_D31.log`, `batch_t4_D31.json`): `restruct: batch t4_D31 rung D — 300 files (TUs; 1966 drawable) · 4203 declaration units: 3734 canonical / 0 promoted / 6 K&R marked / 127 aliases typed / 0 __builtin_abs → abs / 342 kept · compiles 4878 in 220 s wall · final 300/300 identical · written 273 files` → R22 (`scratch:P37/baseline/r22_t4_D31.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=82.52 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D32`** (`.run/P37/restruct/run_t4_D32.log`, `batch_t4_D32.json`): `restruct: batch t4_D32 rung D — 300 files (TUs; 1701 drawable) · 3273 declaration units: 2962 canonical / 0 promoted / 4 K&R marked / 126 aliases typed / 1 __builtin_abs → abs / 184 kept · compiles 1933 in 215 s wall · final 300/300 identical · written 268 files` → R22 (`.run/P37/baseline/r22_t4_D32.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=81.95 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D32`** (`scratch:P37/restruct/run_t4_D32.log`, `batch_t4_D32.json`): `restruct: batch t4_D32 rung D — 300 files (TUs; 1701 drawable) · 3273 declaration units: 2962 canonical / 0 promoted / 4 K&R marked / 126 aliases typed / 1 __builtin_abs → abs / 184 kept · compiles 1933 in 215 s wall · final 300/300 identical · written 268 files` → R22 (`scratch:P37/baseline/r22_t4_D32.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=81.95 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D33`** (`.run/P37/restruct/run_t4_D33.log`, `batch_t4_D33.json`): `restruct: batch t4_D33 rung D — 300 files (TUs; 1438 drawable) · 2723 declaration units: 2630 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 93 kept · compiles 1552 in 168 s wall · final 300/300 identical · written 263 files` → R22 (`.run/P37/baseline/r22_t4_D33.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.68 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D33`** (`scratch:P37/restruct/run_t4_D33.log`, `batch_t4_D33.json`): `restruct: batch t4_D33 rung D — 300 files (TUs; 1438 drawable) · 2723 declaration units: 2630 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 93 kept · compiles 1552 in 168 s wall · final 300/300 identical · written 263 files` → R22 (`scratch:P37/baseline/r22_t4_D33.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.68 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D34`** (`.run/P37/restruct/run_t4_D34.log`, `batch_t4_D34.json`): `restruct: batch t4_D34 rung D — 300 files (TUs; 1175 drawable) · 2076 declaration units: 1633 canonical / 0 promoted / 1 K&R marked / 3 aliases typed / 127 __builtin_abs → abs / 313 kept · compiles 2032 in 212 s wall · final 300/300 identical · written 204 files` → R22 (`.run/P37/baseline/r22_t4_D34.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.66 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D34`** (`scratch:P37/restruct/run_t4_D34.log`, `batch_t4_D34.json`): `restruct: batch t4_D34 rung D — 300 files (TUs; 1175 drawable) · 2076 declaration units: 1633 canonical / 0 promoted / 1 K&R marked / 3 aliases typed / 127 __builtin_abs → abs / 313 kept · compiles 2032 in 212 s wall · final 300/300 identical · written 204 files` → R22 (`scratch:P37/baseline/r22_t4_D34.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.66 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D35`** (`.run/P37/restruct/run_t4_D35.log`, `batch_t4_D35.json`): `restruct: batch t4_D35 rung D — 300 files (TUs; 1099 drawable) · 168 declaration units: 81 canonical / 0 promoted / 13 K&R marked / 1 aliases typed / 4 __builtin_abs → abs / 82 kept · compiles 189 in 173 s wall · final 300/300 identical · written 27 files` → R22 (`.run/P37/baseline/r22_t4_D35.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=81.20 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D35`** (`scratch:P37/restruct/run_t4_D35.log`, `batch_t4_D35.json`): `restruct: batch t4_D35 rung D — 300 files (TUs; 1099 drawable) · 168 declaration units: 81 canonical / 0 promoted / 13 K&R marked / 1 aliases typed / 4 __builtin_abs → abs / 82 kept · compiles 189 in 173 s wall · final 300/300 identical · written 27 files` → R22 (`scratch:P37/baseline/r22_t4_D35.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=81.20 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D36`** (`.run/P37/restruct/run_t4_D36.log`, `batch_t4_D36.json`): `restruct: batch t4_D36 rung D — 300 files (TUs; 1088 drawable) · 27 declaration units: 16 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 1 __builtin_abs → abs / 10 kept · compiles 25 in 176 s wall · final 300/300 identical · written 6 files` → R22 (`.run/P37/baseline/r22_t4_D36.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=82.92 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D36`** (`scratch:P37/restruct/run_t4_D36.log`, `batch_t4_D36.json`): `restruct: batch t4_D36 rung D — 300 files (TUs; 1088 drawable) · 27 declaration units: 16 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 1 __builtin_abs → abs / 10 kept · compiles 25 in 176 s wall · final 300/300 identical · written 6 files` → R22 (`scratch:P37/baseline/r22_t4_D36.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=82.92 s`) → census `(census skipped)`.
 
 - **S108 — the D cycle `t4_D22`–`t4_D36` DONE (step (a)); stopped at the D37 boundary.** Batches D28–D36 (`7efa3eafa` `3e7172e45` `5fe100dee`
   `1b23b17af` `69bd934de` `8f1a9619e` `d680022d9` `0695fb78c` `79c6e935b`): 6,316 / 4,976 / 4,185 / 3,734 / 2,962 / 2,630 / 1,633 / 81 / 16 canonical,
@@ -560,7 +560,7 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   unit's prototype (the `&real` use is a function designator's address — the same relocation); (2) a header-side arity error marks the
   INCLUDING TUs in the unit K&R, not the header. **`t4_ua11` (the 10 redeclared): `9 back under their real name / 1 kept · 11 files written`**
   — each IDENTICAL on every recipe; the kept one is `extern char func_801804D4[];` (the empty-array spelling, excluded by the first regex).
-  R22 (`.run/P37/baseline/r22_t4_ua11.log`): **`check-all: 218 passed, 0 failed of 218`** (`wall=80.82 s`, exit 0). Alias-defined functions:
+  R22 (`scratch:P37/baseline/r22_t4_ua11.log`): **`check-all: 218 passed, 0 failed of 218`** (`wall=80.82 s`, exit 0). Alias-defined functions:
   **129 of 149 back / 20 kept.**
 
 - **S108 — `t4_ua12` (the last 10 kept): `1 back under their real name / 9 kept · 4 files written`** (`func_801804D4` — `extern char
@@ -582,11 +582,11 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   **Step (b) DONE: alias-defined functions 133 of 149 back / 16 kept** = 10 jr-merge DIFFERS (the file-layout phase's) + 5 return-type lies for
   step (d) (`func_80161208`, `func_801376E8`, `func_80150480`, `func_8017E3F0`, `func_801843E0`) + `func_8016BF50`.
 
-- **2026-09-12 — T4 batch `t4_HD1`** (`.run/P37/restruct/run_t4_HD1.log`, `batch_t4_HD1.json`): `restruct: batch t4_HD1 rung D — 20 files (headers; 276 drawable) · 30 declaration units: 27 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 3 kept · compiles 1327 in 72 s wall · final 20/20 identical · written 7 files` → R22 (`.run/P37/baseline/r22_t4_HD1.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=86.24 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_HD1`** (`scratch:P37/restruct/run_t4_HD1.log`, `batch_t4_HD1.json`): `restruct: batch t4_HD1 rung D — 20 files (headers; 276 drawable) · 30 declaration units: 27 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 3 kept · compiles 1327 in 72 s wall · final 20/20 identical · written 7 files` → R22 (`scratch:P37/baseline/r22_t4_HD1.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=86.24 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_HD2`** (`.run/P37/restruct/run_t4_HD2.log`, `batch_t4_HD2.json`): `restruct: batch t4_HD2 rung D — 20 files (headers; 256 drawable) · 1 declaration units: 0 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 1 kept · compiles 134 in 12 s wall · final 20/20 identical · written 0 files` → R22 (`.run/P37/baseline/r22_t4_HD2.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=82.54 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_HD2`** (`scratch:P37/restruct/run_t4_HD2.log`, `batch_t4_HD2.json`): `restruct: batch t4_HD2 rung D — 20 files (headers; 256 drawable) · 1 declaration units: 0 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 1 kept · compiles 134 in 12 s wall · final 20/20 identical · written 0 files` → R22 (`scratch:P37/baseline/r22_t4_HD2.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=82.54 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_HD3`** (`.run/P37/restruct/run_t4_HD3.log`, `batch_t4_HD3.json`): `restruct: batch t4_HD3 rung D — 20 files (headers; 236 drawable) · 0 declaration units: 0 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 0 kept · compiles 0 in 6 s wall · final 20/20 identical · written 0 files` → R22 (`.run/P37/baseline/r22_t4_HD3.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=88.39 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_HD3`** (`scratch:P37/restruct/run_t4_HD3.log`, `batch_t4_HD3.json`): `restruct: batch t4_HD3 rung D — 20 files (headers; 236 drawable) · 0 declaration units: 0 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 0 kept · compiles 0 in 6 s wall · final 20/20 identical · written 0 files` → R22 (`scratch:P37/baseline/r22_t4_HD3.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=88.39 s`) → census `(census skipped)`.
 
 - **S108 — step (c) DONE: the shared headers (`HEADERS=1 LABEL_PREFIX=t4_H … restruct_cycle.sh 1 16 20 D`, `cycle_t4h.log`).** `t4_HD1` 20
   headers · 30 units: 27 canonical / 3 kept · 7 files (`436cfd8a1`) · `t4_HD2` 1 unit / 1 kept / 0 files (`1e996c609`) · `t4_HD3` 0 units
@@ -598,49 +598,49 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   with a literal my own command line contained killed my shell — exit 144, R79 in read form; the bracketed pattern `restruct_cycl[e]` is the
   safe spelling.)
 
-- **2026-09-12 — T4 step (d) `t4_sig1`** (`restruct --apply --rung D --callee func_800385C0 --body $A/main__func_800385C0/body.c`; `.run/P37/restruct/run_t4_sig1.log`): `restruct: signature func_800385C0 — IDENTICAL · 2 files written` → R22 (`.run/P37/baseline/r22_t4_sig1.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=85.91 s`).
+- **2026-09-12 — T4 step (d) `t4_sig1`** (`restruct --apply --rung D --callee func_800385C0 --body $A/main__func_800385C0/body.c`; `scratch:P37/restruct/run_t4_sig1.log`): `restruct: signature func_800385C0 — IDENTICAL · 2 files written` → R22 (`scratch:P37/baseline/r22_t4_sig1.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=85.91 s`).
 
-- **2026-09-12 — T4 step (d) `t4_sig2`** (`restruct --apply --rung D --callee func_80029D3C --body $A/main__func_80029D3C/scratch/patch_signature.c`; `.run/P37/restruct/run_t4_sig2.log`): `restruct: signature func_80029D3C — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_80029D3C: COMPILE-ERROR src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c:8778: too few arguments to function `func_80029D3C'`.
+- **2026-09-12 — T4 step (d) `t4_sig2`** (`restruct --apply --rung D --callee func_80029D3C --body $A/main__func_80029D3C/scratch/patch_signature.c`; `scratch:P37/restruct/run_t4_sig2.log`): `restruct: signature func_80029D3C — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_80029D3C: COMPILE-ERROR src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c:8778: too few arguments to function `func_80029D3C'`.
 
-- **2026-09-12 — T4 step (d) `t4_sig3`** (`restruct --apply --rung D --callee func_80035210 --body $A/main__func_80035210/body.c`; `.run/P37/restruct/run_t4_sig3.log`): `restruct: signature func_80035210 — IDENTICAL · 1 files written` → R22 (`.run/P37/baseline/r22_t4_sig3.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=84.96 s`).
+- **2026-09-12 — T4 step (d) `t4_sig3`** (`restruct --apply --rung D --callee func_80035210 --body $A/main__func_80035210/body.c`; `scratch:P37/restruct/run_t4_sig3.log`): `restruct: signature func_80035210 — IDENTICAL · 1 files written` → R22 (`scratch:P37/baseline/r22_t4_sig3.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=84.96 s`).
 
-- **2026-09-12 — T4 step (d) `t4_sig4`** (`restruct --apply --rung D --callee func_800384A8 --body $A/main__func_800384A8/body.c`; `.run/P37/restruct/run_t4_sig4.log`): `restruct: signature func_800384A8 — IDENTICAL · 2 files written` → R22 (`.run/P37/baseline/r22_t4_sig4.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.14 s`).
+- **2026-09-12 — T4 step (d) `t4_sig4`** (`restruct --apply --rung D --callee func_800384A8 --body $A/main__func_800384A8/body.c`; `scratch:P37/restruct/run_t4_sig4.log`): `restruct: signature func_800384A8 — IDENTICAL · 2 files written` → R22 (`scratch:P37/baseline/r22_t4_sig4.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.14 s`).
 
-- **2026-09-12 — T4 step (d) `t4_sig5`** (`restruct --apply --rung D --callee func_80183CC4 --body $A/ov_SC03_094__func_80183CC4/body.c --all-defs`; `.run/P37/restruct/run_t4_sig5.log`): `restruct: signature func_80183CC4 — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_80183CC4: COMPILE-ERROR src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c:8227: `D_801AE958' undeclared (first use this function)`.
+- **2026-09-12 — T4 step (d) `t4_sig5`** (`restruct --apply --rung D --callee func_80183CC4 --body $A/ov_SC03_094__func_80183CC4/body.c --all-defs`; `scratch:P37/restruct/run_t4_sig5.log`): `restruct: signature func_80183CC4 — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_80183CC4: COMPILE-ERROR src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c:8227: `D_801AE958' undeclared (first use this function)`.
 
-- **2026-09-12 — T4 step (d) `t4_sig6`** (`restruct --apply --rung D --callee func_80185578 --body $A/ov_SC06_022__func_80185578/body.c --tu src/ov_SC06_022/ov_SC06_022_jr_80184A28.c`; `.run/P37/restruct/run_t4_sig6.log`): `restruct: signature func_80185578 — IDENTICAL · 3 files written` → R22 (`.run/P37/baseline/r22_t4_sig6.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.33 s`).
+- **2026-09-12 — T4 step (d) `t4_sig6`** (`restruct --apply --rung D --callee func_80185578 --body $A/ov_SC06_022__func_80185578/body.c --tu src/ov_SC06_022/ov_SC06_022_jr_80184A28.c`; `scratch:P37/restruct/run_t4_sig6.log`): `restruct: signature func_80185578 — IDENTICAL · 3 files written` → R22 (`scratch:P37/baseline/r22_t4_sig6.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.33 s`).
 
-- **2026-09-12 — T4 step (d) `t4_sig7`** (`restruct --apply --rung D --callee func_80188DF4 --body $A/ov_SC03_091__func_80188DF4/body.c --all-defs`; `.run/P37/restruct/run_t4_sig7.log`): `restruct: signature func_80188DF4 — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_80188DF4: COMPILE-ERROR src/ov_SC02_011/ov_SC02_011_jr_80183178.c:4225: too many arguments to function `func_80188DF4'`.
+- **2026-09-12 — T4 step (d) `t4_sig7`** (`restruct --apply --rung D --callee func_80188DF4 --body $A/ov_SC03_091__func_80188DF4/body.c --all-defs`; `scratch:P37/restruct/run_t4_sig7.log`): `restruct: signature func_80188DF4 — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_80188DF4: COMPILE-ERROR src/ov_SC02_011/ov_SC02_011_jr_80183178.c:4225: too many arguments to function `func_80188DF4'`.
 
-- **2026-09-12 — T4 step (d) `t4_sig8`** (`restruct --apply --rung D --callee func_80188A30 --body $A/ov_SC04_011__func_80188A30/body_free.c`; `.run/P37/restruct/run_t4_sig8.log`): `restruct: signature func_80188A30 — DIFFERS · 0 files written` — (no src change) · cause: `signature func_80188A30: DIFFERS [build/src/ov_SC04_011/ov_SC04_011_jr_8017D494.o] — nothing written`.
+- **2026-09-12 — T4 step (d) `t4_sig8`** (`restruct --apply --rung D --callee func_80188A30 --body $A/ov_SC04_011__func_80188A30/body_free.c`; `scratch:P37/restruct/run_t4_sig8.log`): `restruct: signature func_80188A30 — DIFFERS · 0 files written` — (no src change) · cause: `signature func_80188A30: DIFFERS [build/src/ov_SC04_011/ov_SC04_011_jr_8017D494.o] — nothing written`.
 
-- **2026-09-12 — T4 step (d) `t4_sig9`** (`restruct --apply --rung D --callee func_801A1E94 --body $A/md_SC07_004__func_801A1E94/body.c`; `.run/P37/restruct/run_t4_sig9.log`): `restruct: signature func_801A1E94 — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_801A1E94: COMPILE-ERROR src/md_SC07_004/md_SC07_004.c:4396: too few arguments to function `func_801A1E94'`.
+- **2026-09-12 — T4 step (d) `t4_sig9`** (`restruct --apply --rung D --callee func_801A1E94 --body $A/md_SC07_004__func_801A1E94/body.c`; `scratch:P37/restruct/run_t4_sig9.log`): `restruct: signature func_801A1E94 — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_801A1E94: COMPILE-ERROR src/md_SC07_004/md_SC07_004.c:4396: too few arguments to function `func_801A1E94'`.
 
-- **2026-09-12 — T4 step (d) `t4_sig10`** (`restruct --apply --rung D --callee func_801A5C44 --body $A/md_SC07_004__func_801A5C44/body.c`; `.run/P37/restruct/run_t4_sig10.log`): `restruct: signature func_801A5C44 — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_801A5C44: COMPILE-ERROR src/md_SC07_004/md_SC07_004.c:4200: too few arguments to function `func_801A5C44'`.
+- **2026-09-12 — T4 step (d) `t4_sig10`** (`restruct --apply --rung D --callee func_801A5C44 --body $A/md_SC07_004__func_801A5C44/body.c`; `scratch:P37/restruct/run_t4_sig10.log`): `restruct: signature func_801A5C44 — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_801A5C44: COMPILE-ERROR src/md_SC07_004/md_SC07_004.c:4200: too few arguments to function `func_801A5C44'`.
 
-- **2026-09-12 — T4 step (d) `t4_sig11`** (`restruct --apply --rung D --callee func_8017FC5C --body $A/ov_SC03_115__func_8017FC5C/body.c --all-defs`; `.run/P37/restruct/run_t4_sig11.log`): `restruct: signature func_8017FC5C — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_8017FC5C: COMPILE-ERROR src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c:4875: too few arguments to function `func_8017FC5C'`.
+- **2026-09-12 — T4 step (d) `t4_sig11`** (`restruct --apply --rung D --callee func_8017FC5C --body $A/ov_SC03_115__func_8017FC5C/body.c --all-defs`; `scratch:P37/restruct/run_t4_sig11.log`): `restruct: signature func_8017FC5C — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_8017FC5C: COMPILE-ERROR src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c:4875: too few arguments to function `func_8017FC5C'`.
 
-- **2026-09-12 — T4 step (d) `t4_sig12`** (`restruct --apply --rung D --callee func_80157D20 --body $A/ov_SC04_011__func_80157D20/body.c --all-defs`; `.run/P37/restruct/run_t4_sig12.log`): `restruct: signature func_80157D20 — DIFFERS · 0 files written` — (no src change) · cause: `signature func_80157D20: DIFFERS linked: mipsel-linux-gnu-ld: /home/musashi/bfm-decomp/.run/P36/delever/obj/src__ov_MAIN_012__ov_MAIN_012_jr_801555F4.sig108d39.lnk.o: in function `func_80157D20':`.
+- **2026-09-12 — T4 step (d) `t4_sig12`** (`restruct --apply --rung D --callee func_80157D20 --body $A/ov_SC04_011__func_80157D20/body.c --all-defs`; `scratch:P37/restruct/run_t4_sig12.log`): `restruct: signature func_80157D20 — DIFFERS · 0 files written` — (no src change) · cause: `signature func_80157D20: DIFFERS linked: mipsel-linux-gnu-ld: /home/musashi/bfm-decomp/scratch:P36/delever/obj/src__ov_MAIN_012__ov_MAIN_012_jr_801555F4.sig108d39.lnk.o: in function `func_80157D20':`.
 
-- **2026-09-12 — T4 step (d) `t4_sig12b`** (`restruct --apply --rung D --callee func_80157D20 --body $A/ov_SC04_011__func_80157D20/body.c --all-defs --map-data`; `.run/P37/restruct/run_t4_sig12b.log`): `restruct: signature func_80157D20 — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_80157D20: COMPILE-ERROR src/ov_SC03_126/../shared/ov/func_80157D20__99380536.h:4: conflicting types for `func_80157D20'`.
+- **2026-09-12 — T4 step (d) `t4_sig12b`** (`restruct --apply --rung D --callee func_80157D20 --body $A/ov_SC04_011__func_80157D20/body.c --all-defs --map-data`; `scratch:P37/restruct/run_t4_sig12b.log`): `restruct: signature func_80157D20 — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_80157D20: COMPILE-ERROR src/ov_SC03_126/../shared/ov/func_80157D20__99380536.h:4: conflicting types for `func_80157D20'`.
 
-- **2026-09-12 — T4 step (d) `t4_sig2b`** (`restruct --apply --rung D --callee func_80029D3C --body $A/main__func_80029D3C/scratch/patch_signature.c --with src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c=.run/P37/restruct/with_ov_SC07_002_jr_8017C8D0.c`; `.run/P37/restruct/run_t4_sig2b.log`): `restruct: signature func_80029D3C — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_80029D3C: COMPILE-ERROR src/ov_MAIN_012/../shared/ov/func_8015126C.h:117: too few arguments to function `func_80029D3C'`.
+- **2026-09-12 — T4 step (d) `t4_sig2b`** (`restruct --apply --rung D --callee func_80029D3C --body $A/main__func_80029D3C/scratch/patch_signature.c --with src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c=scratch:P37/restruct/with_ov_SC07_002_jr_8017C8D0.c`; `scratch:P37/restruct/run_t4_sig2b.log`): `restruct: signature func_80029D3C — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_80029D3C: COMPILE-ERROR src/ov_MAIN_012/../shared/ov/func_8015126C.h:117: too few arguments to function `func_80029D3C'`.
 
-- **2026-09-12 — T4 step (d) `t4_sig8b`** (`restruct --apply --rung D --callee func_80188A30 --body .run/P37/restruct/body_func_80188A30_s32.c`; `.run/P37/restruct/run_t4_sig8b.log`): `restruct: signature func_80188A30 — IDENTICAL · 1 files written` → R22 (`.run/P37/baseline/r22_t4_sig8b.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=99.65 s`).
+- **2026-09-12 — T4 step (d) `t4_sig8b`** (`restruct --apply --rung D --callee func_80188A30 --body scratch:P37/restruct/body_func_80188A30_s32.c`; `scratch:P37/restruct/run_t4_sig8b.log`): `restruct: signature func_80188A30 — IDENTICAL · 1 files written` → R22 (`scratch:P37/baseline/r22_t4_sig8b.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=99.65 s`).
 
-- **2026-09-12 — T4 step (d) `t4_sig7b`** (`restruct --apply --rung D --callee func_80188DF4 --body $A/ov_SC03_091__func_80188DF4/body.c --tu src/ov_SC03_091/ov_SC03_091_jr_8018326C.c`; `.run/P37/restruct/run_t4_sig7b.log`): `restruct: signature func_80188DF4 — IDENTICAL · 1 files written` → R22 (`.run/P37/baseline/r22_t4_sig7b.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=93.00 s`).
+- **2026-09-12 — T4 step (d) `t4_sig7b`** (`restruct --apply --rung D --callee func_80188DF4 --body $A/ov_SC03_091__func_80188DF4/body.c --tu src/ov_SC03_091/ov_SC03_091_jr_8018326C.c`; `scratch:P37/restruct/run_t4_sig7b.log`): `restruct: signature func_80188DF4 — IDENTICAL · 1 files written` → R22 (`scratch:P37/baseline/r22_t4_sig7b.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=93.00 s`).
 
-- **2026-09-12 — T4 step (d) `t4_sig11b`** (`restruct --apply --rung D --callee func_8017FC5C --body $A/ov_SC03_115__func_8017FC5C/body.c --tu src/ov_SC03_115/ov_SC03_115_jr_8017BEBC.c`; `.run/P37/restruct/run_t4_sig11b.log`): `restruct: signature func_8017FC5C — IDENTICAL · 1 files written` → R22 (`.run/P37/baseline/r22_t4_sig11b.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=88.01 s`).
+- **2026-09-12 — T4 step (d) `t4_sig11b`** (`restruct --apply --rung D --callee func_8017FC5C --body $A/ov_SC03_115__func_8017FC5C/body.c --tu src/ov_SC03_115/ov_SC03_115_jr_8017BEBC.c`; `scratch:P37/restruct/run_t4_sig11b.log`): `restruct: signature func_8017FC5C — IDENTICAL · 1 files written` → R22 (`scratch:P37/baseline/r22_t4_sig11b.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=88.01 s`).
 
-- **2026-09-12 — T4 step (d) `t4_sig2c`** (`restruct --apply --rung D --callee func_80029D3C --body $A/main__func_80029D3C/scratch/patch_signature.c --with src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c=.run/P37/restruct/with_ov_SC07_002_jr_8017C8D0.c --with src/shared/ov/func_8015126C.h=.run/P37/restruct/with_shared_ov_func_8015126C.h`; `.run/P37/restruct/run_t4_sig2c.log`): `restruct: signature func_80029D3C — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_80029D3C: COMPILE-ERROR src/ov_MAIN_012/../shared/ov/func_80151780.h:24: too few arguments to function `func_80029D3C'`.
+- **2026-09-12 — T4 step (d) `t4_sig2c`** (`restruct --apply --rung D --callee func_80029D3C --body $A/main__func_80029D3C/scratch/patch_signature.c --with src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c=scratch:P37/restruct/with_ov_SC07_002_jr_8017C8D0.c --with src/shared/ov/func_8015126C.h=scratch:P37/restruct/with_shared_ov_func_8015126C.h`; `scratch:P37/restruct/run_t4_sig2c.log`): `restruct: signature func_80029D3C — COMPILE-ERROR · 0 files written` — (no src change) · cause: `signature func_80029D3C: COMPILE-ERROR src/ov_MAIN_012/../shared/ov/func_80151780.h:24: too few arguments to function `func_80029D3C'`.
 
-- **2026-09-12 — T4 step (d) `t4_sig12c`** (`restruct --apply --rung D --callee func_80157D20 --body $A/ov_SC04_011__func_80157D20/body.c --all-defs --map-data`; `.run/P37/restruct/run_t4_sig12c.log`): `restruct: signature func_80157D20 — IDENTICAL · 2105 files written` → R22 (`.run/P37/baseline/r22_t4_sig12c.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=86.11 s`).
+- **2026-09-12 — T4 step (d) `t4_sig12c`** (`restruct --apply --rung D --callee func_80157D20 --body $A/ov_SC04_011__func_80157D20/body.c --all-defs --map-data`; `scratch:P37/restruct/run_t4_sig12c.log`): `restruct: signature func_80157D20 — IDENTICAL · 2105 files written` → R22 (`scratch:P37/baseline/r22_t4_sig12c.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=86.11 s`).
 
-- **2026-09-12 — T4 step (d) `t4_sig2d`** (`restruct --apply --rung D --callee func_80029D3C --body $A/main__func_80029D3C/scratch/patch_signature.c --with src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c=.run/P37/restruct/with_ov_SC07_002_jr_8017C8D0.c --with src/shared/ov/func_8015126C.h=.run/P37/restruct/with_shared_ov_func_8015126C.h --with src/shared/ov/func_80151780.h=.run/P37/restruct/with_shared_ov_func_80151780.h`; `.run/P37/restruct/run_t4_sig2d.log`): `restruct: signature func_80029D3C — IDENTICAL · 2177 files written` → R22 (`.run/P37/baseline/r22_t4_sig2d.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=89.72 s`).
+- **2026-09-12 — T4 step (d) `t4_sig2d`** (`restruct --apply --rung D --callee func_80029D3C --body $A/main__func_80029D3C/scratch/patch_signature.c --with src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c=scratch:P37/restruct/with_ov_SC07_002_jr_8017C8D0.c --with src/shared/ov/func_8015126C.h=scratch:P37/restruct/with_shared_ov_func_8015126C.h --with src/shared/ov/func_80151780.h=scratch:P37/restruct/with_shared_ov_func_80151780.h`; `scratch:P37/restruct/run_t4_sig2d.log`): `restruct: signature func_80029D3C — IDENTICAL · 2177 files written` → R22 (`scratch:P37/baseline/r22_t4_sig2d.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=89.72 s`).
 
-- **2026-09-12 — T4 step (d) `t4_sig5b`** (`restruct --apply --rung D --callee func_80183CC4 --body $A/ov_SC03_094__func_80183CC4/body.c --tu src/ov_SC03_094/ov_SC03_094_jr_8017BEBC.c`; `.run/P37/restruct/run_t4_sig5b.log`): `restruct: signature func_80183CC4 — IDENTICAL · 1 files written` → R22 (`.run/P37/baseline/r22_t4_sig5b.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.66 s`).
+- **2026-09-12 — T4 step (d) `t4_sig5b`** (`restruct --apply --rung D --callee func_80183CC4 --body $A/ov_SC03_094__func_80183CC4/body.c --tu src/ov_SC03_094/ov_SC03_094_jr_8017BEBC.c`; `scratch:P37/restruct/run_t4_sig5b.log`): `restruct: signature func_80183CC4 — IDENTICAL · 1 files written` → R22 (`scratch:P37/baseline/r22_t4_sig5b.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.66 s`).
 
-- **S108 — step (d) DONE (the parked signature bodies; the driver `.run/P37/restruct/sig_cycle.sh`, one judged unit per function, R22 per
+- **S108 — step (d) DONE (the parked signature bodies; the driver `scratch:P37/restruct/sig_cycle.sh`, one judged unit per function, R22 per
   landing — every entry's exact command is in its own log line above).** Landed 10 of the 12 packs: `func_800385C0` (`623069579`),
   `func_80035210` (`ee3419ff0`), `func_800384A8` (`145d6a7cb`), `func_80185578` (`--tu`, `754916997`), **`func_80188A30` (`void` → `s32` — reorg's
   delay-slot fill, §162f1; the pack's `body_free.c` with an `s32` head, `32e170941`)**, `func_80188DF4` (`--tu`, `f4ac36ccf`), `func_8017FC5C`
@@ -655,10 +655,10 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   extensions this step, each with its command in the log: `--tu` fallback in the driver (the pack's own copy when copies differ), `--with
   REL=FILE` (a caller-body edit inside the same judged unit), `--map-data` (per-copy data renames; a count mismatch REFUSES); a header-borne
   definition is excluded from `--all-defs` body replacement (a variant is another function).
-- **S108 — step (e) DONE: the "carried decl layer" banner comments.** `.run/P37/restruct/strip_banners.py` (refuses an unknown banner form;
+- **S108 — step (e) DONE: the "carried decl layer" banner comments.** `scratch:P37/restruct/strip_banners.py` (refuses an unknown banner form;
   prose mentions inside other comments kept): `3546 files · 3547 openers + 3543 closers removed` (4 openers had no one-line closer — the opener
   alone went; 142 prose mentions kept), `git diff --stat src`: **3,546 files changed, 0 insertions, 21,274 deletions**, every removed line a
-  comment line → R22 (`.run/P37/baseline/r22_t4_banners.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=92.04 s`, exit 0).
+  comment line → R22 (`scratch:P37/baseline/r22_t4_banners.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=92.04 s`, exit 0).
 
 - **S108 — step (f), first pass: the census + series.** `type_census -j 16 --sites` → **`8830 lying declarations / 950 callees (+5002 K&R sites
   apart) · controls 4/4`** (from 98,648 / 1,609 at T1; K&R-empty 2,997 / narrow 5,833). The K&R accounting built first: `argcheck.scan` rows gain
@@ -675,7 +675,7 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   a fleet-unique-signature fallback would judge them); 415 `conflicting types`; 21 assorted. Next: the D cycle again WITHOUT `REDRAW`
   (draws only the never-judged pairs), the disagreement read, the fallback.
 
-- **2026-09-12 — T4 batch `t4_D40`** (`.run/P37/restruct/run_t4_D40.log`, `batch_t4_D40.json`): `restruct: batch t4_D40 rung D — 300 files (TUs; 2367 drawable) · 619 declaration units: 547 canonical / 0 promoted / 8 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 72 kept · compiles 756 in 154 s wall · final 300/300 identical · written 286 files` → R22 (`.run/P37/baseline/r22_t4_D40.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=90.49 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D40`** (`scratch:P37/restruct/run_t4_D40.log`, `batch_t4_D40.json`): `restruct: batch t4_D40 rung D — 300 files (TUs; 2367 drawable) · 619 declaration units: 547 canonical / 0 promoted / 8 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 72 kept · compiles 756 in 154 s wall · final 300/300 identical · written 286 files` → R22 (`scratch:P37/baseline/r22_t4_D40.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=90.49 s`) → census `(census skipped)`.
 
 - **S108 — the R34 disagreement read (2,379 + 453 "already canonical / DECL-CANON but argcheck says lying"):** `func_800CB8A4` is `void (void)` in
   md_MAIN_026, `void (s32 a0)` in md_MAIN_022, `void (void *a0)` in md_MAIN_025 — a same-address DIFFERENT-BODY function; `argcheck.definitions()`
@@ -690,19 +690,19 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   **The D cycle again, without `REDRAW` (`cycle_t4g.log`, batches 40–60): `t4_D40` 619 units: 547 canonical / 8 K&R / 72 kept · 286 files
   (`25c70a009`, R22 `218 passed, 0 failed of 218`)** — the "1,088 non-actionable" TUs of the earlier stop were 2,367 TUs with work in them.
 
-- **2026-09-12 — T4 batch `t4_D41`** (`.run/P37/restruct/run_t4_D41.log`, `batch_t4_D41.json`): `restruct: batch t4_D41 rung D — 300 files (TUs; 2085 drawable) · 724 declaration units: 648 canonical / 0 promoted / 8 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 76 kept · compiles 823 in 61 s wall · final 300/300 identical · written 300 files` → R22 (`.run/P37/baseline/r22_t4_D41.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=84.50 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D41`** (`scratch:P37/restruct/run_t4_D41.log`, `batch_t4_D41.json`): `restruct: batch t4_D41 rung D — 300 files (TUs; 2085 drawable) · 724 declaration units: 648 canonical / 0 promoted / 8 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 76 kept · compiles 823 in 61 s wall · final 300/300 identical · written 300 files` → R22 (`scratch:P37/baseline/r22_t4_D41.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=84.50 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D42`** (`.run/P37/restruct/run_t4_D42.log`, `batch_t4_D42.json`): `restruct: batch t4_D42 rung D — 300 files (TUs; 1785 drawable) · 602 declaration units: 577 canonical / 0 promoted / 2 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 25 kept · compiles 670 in 57 s wall · final 300/300 identical · written 298 files` → R22 (`.run/P37/baseline/r22_t4_D42.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=88.44 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D42`** (`scratch:P37/restruct/run_t4_D42.log`, `batch_t4_D42.json`): `restruct: batch t4_D42 rung D — 300 files (TUs; 1785 drawable) · 602 declaration units: 577 canonical / 0 promoted / 2 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 25 kept · compiles 670 in 57 s wall · final 300/300 identical · written 298 files` → R22 (`scratch:P37/baseline/r22_t4_D42.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=88.44 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D43`** (`.run/P37/restruct/run_t4_D43.log`, `batch_t4_D43.json`): `restruct: batch t4_D43 rung D — 300 files (TUs; 1485 drawable) · 606 declaration units: 570 canonical / 0 promoted / 4 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 36 kept · compiles 705 in 57 s wall · final 300/300 identical · written 297 files` → R22 (`.run/P37/baseline/r22_t4_D43.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=82.19 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D43`** (`scratch:P37/restruct/run_t4_D43.log`, `batch_t4_D43.json`): `restruct: batch t4_D43 rung D — 300 files (TUs; 1485 drawable) · 606 declaration units: 570 canonical / 0 promoted / 4 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 36 kept · compiles 705 in 57 s wall · final 300/300 identical · written 297 files` → R22 (`scratch:P37/baseline/r22_t4_D43.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=82.19 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D44`** (`.run/P37/restruct/run_t4_D44.log`, `batch_t4_D44.json`): `restruct: batch t4_D44 rung D — 300 files (TUs; 1185 drawable) · 418 declaration units: 372 canonical / 0 promoted / 12 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 46 kept · compiles 660 in 118 s wall · final 300/300 identical · written 269 files` → R22 (`.run/P37/baseline/r22_t4_D44.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=82.49 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D44`** (`scratch:P37/restruct/run_t4_D44.log`, `batch_t4_D44.json`): `restruct: batch t4_D44 rung D — 300 files (TUs; 1185 drawable) · 418 declaration units: 372 canonical / 0 promoted / 12 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 46 kept · compiles 660 in 118 s wall · final 300/300 identical · written 269 files` → R22 (`scratch:P37/baseline/r22_t4_D44.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=82.49 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D45`** (`.run/P37/restruct/run_t4_D45.log`, `batch_t4_D45.json`): `restruct: batch t4_D45 rung D — 300 files (TUs; 885 drawable) · 265 declaration units: 262 canonical / 0 promoted / 1 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 3 kept · compiles 544 in 47 s wall · final 300/300 identical · written 263 files` → R22 (`.run/P37/baseline/r22_t4_D45.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=80.08 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D45`** (`scratch:P37/restruct/run_t4_D45.log`, `batch_t4_D45.json`): `restruct: batch t4_D45 rung D — 300 files (TUs; 885 drawable) · 265 declaration units: 262 canonical / 0 promoted / 1 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 3 kept · compiles 544 in 47 s wall · final 300/300 identical · written 263 files` → R22 (`scratch:P37/baseline/r22_t4_D45.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=80.08 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D46`** (`.run/P37/restruct/run_t4_D46.log`, `batch_t4_D46.json`): `restruct: batch t4_D46 rung D — 300 files (TUs; 585 drawable) · 266 declaration units: 263 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 3 kept · compiles 560 in 47 s wall · final 300/300 identical · written 263 files` → R22 (`.run/P37/baseline/r22_t4_D46.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=84.36 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D46`** (`scratch:P37/restruct/run_t4_D46.log`, `batch_t4_D46.json`): `restruct: batch t4_D46 rung D — 300 files (TUs; 585 drawable) · 266 declaration units: 263 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 3 kept · compiles 560 in 47 s wall · final 300/300 identical · written 263 files` → R22 (`scratch:P37/baseline/r22_t4_D46.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=84.36 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D47`** (`.run/P37/restruct/run_t4_D47.log`, `batch_t4_D47.json`): `restruct: batch t4_D47 rung D — 285 files (TUs; 285 drawable) · 279 declaration units: 250 canonical / 0 promoted / 1 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 29 kept · compiles 553 in 46 s wall · final 285/285 identical · written 251 files` → R22 (`.run/P37/baseline/r22_t4_D47.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.08 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D47`** (`scratch:P37/restruct/run_t4_D47.log`, `batch_t4_D47.json`): `restruct: batch t4_D47 rung D — 285 files (TUs; 285 drawable) · 279 declaration units: 250 canonical / 0 promoted / 1 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 29 kept · compiles 553 in 46 s wall · final 285/285 identical · written 251 files` → R22 (`scratch:P37/baseline/r22_t4_D47.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.08 s`) → census `(census skipped)`.
 
 - **S108 — the D cycle `t4_D40`–`t4_D47` DONE (no REDRAW; `cycle_t4g.log`; "nothing drawable at t4_D48"):** 619 / 724 / 602 / 606 / 418 / 265 / 266 /
   279 units → **3,489 canonical / 36 K&R marked / 290 kept** in 2,264 files (`25c70a009` `6cb573173` `1464eb4ce` `d2e43e4c3` `f5c7c1809` `265f2bcec`
@@ -715,17 +715,17 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   BOTH binaries resolve to their own), 13 syntax errors in `800.c`, 8+2 arity, 8 DECL-CANON, 2+2 compile, 2 bytes, 2 still-aliased.
   `--redraw` keys gained the `VERDICT:cause-substring` form (`DECL-NONE:visible`) so a redraw lifts only the rows it means.
 
-- **2026-09-12 — T4 batch `t4_D49`** (`.run/P37/restruct/run_t4_D49.log`, `batch_t4_D49.json`): `restruct: batch t4_D49 rung D — 203 files (TUs; 203 drawable) · 90 declaration units: 55 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 35 kept · compiles 162 in 141 s wall · final 203/203 identical · written 55 files` → R22 (`.run/P37/baseline/r22_t4_D49.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.00 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D49`** (`scratch:P37/restruct/run_t4_D49.log`, `batch_t4_D49.json`): `restruct: batch t4_D49 rung D — 203 files (TUs; 203 drawable) · 90 declaration units: 55 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 35 kept · compiles 162 in 141 s wall · final 203/203 identical · written 55 files` → R22 (`scratch:P37/baseline/r22_t4_D49.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.00 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D50`** (`.run/P37/restruct/run_t4_D50.log`, `batch_t4_D50.json`): `restruct: batch t4_D50 rung D — 400 files (TUs; 2247 drawable) · 2802 declaration units: 2791 canonical / 0 promoted / 1 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 11 kept · compiles 930 in 229 s wall · final 400/400 identical · written 398 files` → R22 (`.run/P37/baseline/r22_t4_D50.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=87.67 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D50`** (`scratch:P37/restruct/run_t4_D50.log`, `batch_t4_D50.json`): `restruct: batch t4_D50 rung D — 400 files (TUs; 2247 drawable) · 2802 declaration units: 2791 canonical / 0 promoted / 1 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 11 kept · compiles 930 in 229 s wall · final 400/400 identical · written 398 files` → R22 (`scratch:P37/baseline/r22_t4_D50.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=87.67 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D51`** (`.run/P37/restruct/run_t4_D51.log`, `batch_t4_D51.json`): `restruct: batch t4_D51 rung D — 400 files (TUs; 1903 drawable) · 2802 declaration units: 2778 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 24 kept · compiles 900 in 142 s wall · final 400/400 identical · written 398 files` → R22 (`.run/P37/baseline/r22_t4_D51.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=87.20 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D51`** (`scratch:P37/restruct/run_t4_D51.log`, `batch_t4_D51.json`): `restruct: batch t4_D51 rung D — 400 files (TUs; 1903 drawable) · 2802 declaration units: 2778 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 24 kept · compiles 900 in 142 s wall · final 400/400 identical · written 398 files` → R22 (`scratch:P37/baseline/r22_t4_D51.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=87.20 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D52`** (`.run/P37/restruct/run_t4_D52.log`, `batch_t4_D52.json`): `restruct: batch t4_D52 rung D — 400 files (TUs; 1507 drawable) · 1659 declaration units: 1639 canonical / 0 promoted / 1 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 20 kept · compiles 815 in 120 s wall · final 400/400 identical · written 375 files` → R22 (`.run/P37/baseline/r22_t4_D52.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.77 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D52`** (`scratch:P37/restruct/run_t4_D52.log`, `batch_t4_D52.json`): `restruct: batch t4_D52 rung D — 400 files (TUs; 1507 drawable) · 1659 declaration units: 1639 canonical / 0 promoted / 1 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 20 kept · compiles 815 in 120 s wall · final 400/400 identical · written 375 files` → R22 (`scratch:P37/baseline/r22_t4_D52.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.77 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_HD5`** (`.run/P37/restruct/run_t4_HD5.log`, `batch_t4_HD5.json`): `restruct: batch t4_HD5 rung D — 281 files (headers; 281 drawable) · 24 declaration units: 20 canonical / 0 promoted / 4 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 4 kept · compiles 2828 in 69 s wall · final 281/281 identical · written 12 files` → R22 (`.run/P37/baseline/r22_t4_HD5.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.35 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_HD5`** (`scratch:P37/restruct/run_t4_HD5.log`, `batch_t4_HD5.json`): `restruct: batch t4_HD5 rung D — 281 files (headers; 281 drawable) · 24 declaration units: 20 canonical / 0 promoted / 4 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 4 kept · compiles 2828 in 69 s wall · final 281/281 identical · written 12 files` → R22 (`scratch:P37/baseline/r22_t4_HD5.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.35 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_HD6`** (`.run/P37/restruct/run_t4_HD6.log`, `batch_t4_HD6.json`): `restruct: batch t4_HD6 rung D — 271 files (headers; 271 drawable) · 0 declaration units: 0 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 0 kept · compiles 0 in 16 s wall · final 271/271 identical · written 0 files` → R22 (`.run/P37/baseline/r22_t4_HD6.log`) **`(no src change — the previous R22 stands)`** (``) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_HD6`** (`scratch:P37/restruct/run_t4_HD6.log`, `batch_t4_HD6.json`): `restruct: batch t4_HD6 rung D — 271 files (headers; 271 drawable) · 0 declaration units: 0 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 0 kept · compiles 0 in 16 s wall · final 271/271 identical · written 0 files` → R22 (`scratch:P37/baseline/r22_t4_HD6.log`) **`(no src change — the previous R22 stands)`** (``) → census `(census skipped)`.
 
 - **S108 — the targeted redraw + the indented-definition class (`cycle_t4i.log`, `REDRAW=DECL-NONE:visible`):** `t4_D49` 203 TUs · 90 units: 55
   canonical / 35 kept (`f76538941`); then the argcheck cache rebuilt on the fixed `DEF` and **2,247 TUs became drawable** — callers of INDENTED
@@ -738,23 +738,23 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   (the declaration layer's byte facts: the K&R-style definition on 288 objects, the local homed in `$a0`, the return type in a delay slot, the
   per-overlay data map, what a prototype cannot hide), SETUP **§P37 S108** (every option and gotcha), the cookbook index (1,177 sections).
 
-- **2026-09-12 — T4 batch `t4_D53`** (`.run/P37/restruct/run_t4_D53.log`, `batch_t4_D53.json`): `restruct: batch t4_D53 rung D — 400 files (TUs; 1007 drawable) · 1014 declaration units: 1014 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 0 kept · compiles 836 in 71 s wall · final 400/400 identical · written 400 files` → R22 (`.run/P37/baseline/r22_t4_D53.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=84.03 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D53`** (`scratch:P37/restruct/run_t4_D53.log`, `batch_t4_D53.json`): `restruct: batch t4_D53 rung D — 400 files (TUs; 1007 drawable) · 1014 declaration units: 1014 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 0 kept · compiles 836 in 71 s wall · final 400/400 identical · written 400 files` → R22 (`scratch:P37/baseline/r22_t4_D53.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=84.03 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D54`** (`.run/P37/restruct/run_t4_D54.log`, `batch_t4_D54.json`): `restruct: batch t4_D54 rung D — 400 files (TUs; 607 drawable) · 800 declaration units: 800 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 0 kept · compiles 836 in 61 s wall · final 400/400 identical · written 400 files` → R22 (`.run/P37/baseline/r22_t4_D54.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=93.99 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D54`** (`scratch:P37/restruct/run_t4_D54.log`, `batch_t4_D54.json`): `restruct: batch t4_D54 rung D — 400 files (TUs; 607 drawable) · 800 declaration units: 800 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 0 kept · compiles 836 in 61 s wall · final 400/400 identical · written 400 files` → R22 (`scratch:P37/baseline/r22_t4_D54.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=93.99 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D55`** (`.run/P37/restruct/run_t4_D55.log`, `batch_t4_D55.json`): `restruct: batch t4_D55 rung D — 207 files (TUs; 207 drawable) · 412 declaration units: 411 canonical / 0 promoted / 1 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 1 kept · compiles 414 in 38 s wall · final 207/207 identical · written 207 files` → R22 (`.run/P37/baseline/r22_t4_D55.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=84.48 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D55`** (`scratch:P37/restruct/run_t4_D55.log`, `batch_t4_D55.json`): `restruct: batch t4_D55 rung D — 207 files (TUs; 207 drawable) · 412 declaration units: 411 canonical / 0 promoted / 1 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 1 kept · compiles 414 in 38 s wall · final 207/207 identical · written 207 files` → R22 (`scratch:P37/baseline/r22_t4_D55.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=84.48 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D56`** (`.run/P37/restruct/run_t4_D56.log`, `batch_t4_D56.json`): `restruct: batch t4_D56 rung D — 145 files (TUs; 145 drawable) · 32 declaration units: 0 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 32 kept · compiles 50 in 140 s wall · final 145/145 identical · written 0 files` → R22 (`.run/P37/baseline/r22_t4_D56.log`) **`(no src change — the previous R22 stands)`** (``) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D56`** (`scratch:P37/restruct/run_t4_D56.log`, `batch_t4_D56.json`): `restruct: batch t4_D56 rung D — 145 files (TUs; 145 drawable) · 32 declaration units: 0 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 32 kept · compiles 50 in 140 s wall · final 145/145 identical · written 0 files` → R22 (`scratch:P37/baseline/r22_t4_D56.log`) **`(no src change — the previous R22 stands)`** (``) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D57`** (`.run/P37/restruct/run_t4_D57.log`, `batch_t4_D57.json`): `restruct: batch t4_D57 rung D — 145 files (TUs; 145 drawable) · 0 declaration units: 0 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 0 kept · compiles 0 in 133 s wall · final 145/145 identical · written 0 files` → R22 (`.run/P37/baseline/r22_t4_D57.log`) **`(no src change — the previous R22 stands)`** (``) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D57`** (`scratch:P37/restruct/run_t4_D57.log`, `batch_t4_D57.json`): `restruct: batch t4_D57 rung D — 145 files (TUs; 145 drawable) · 0 declaration units: 0 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 0 kept · compiles 0 in 133 s wall · final 145/145 identical · written 0 files` → R22 (`scratch:P37/baseline/r22_t4_D57.log`) **`(no src change — the previous R22 stands)`** (``) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D58`** (`.run/P37/restruct/run_t4_D58.log`, `batch_t4_D58.json`): `restruct: batch t4_D58 rung D — 145 files (TUs; 145 drawable) · 50 declaration units: 14 canonical / 0 promoted / 36 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 36 kept · compiles 128 in 131 s wall · final 145/145 identical · written 32 files` → R22 (`.run/P37/baseline/r22_t4_D58.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.89 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D58`** (`scratch:P37/restruct/run_t4_D58.log`, `batch_t4_D58.json`): `restruct: batch t4_D58 rung D — 145 files (TUs; 145 drawable) · 50 declaration units: 14 canonical / 0 promoted / 36 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 36 kept · compiles 128 in 131 s wall · final 145/145 identical · written 32 files` → R22 (`scratch:P37/baseline/r22_t4_D58.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.89 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_D59`** (`.run/P37/restruct/run_t4_D59.log`, `batch_t4_D59.json`): `restruct: batch t4_D59 rung D — 115 files (TUs; 115 drawable) · 1 declaration units: 0 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 1 kept · compiles 1 in 129 s wall · final 115/115 identical · written 0 files` → R22 (`.run/P37/baseline/r22_t4_D59.log`) **`(no src change — the previous R22 stands)`** (``) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_D59`** (`scratch:P37/restruct/run_t4_D59.log`, `batch_t4_D59.json`): `restruct: batch t4_D59 rung D — 115 files (TUs; 115 drawable) · 1 declaration units: 0 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 1 kept · compiles 1 in 129 s wall · final 115/115 identical · written 0 files` → R22 (`scratch:P37/baseline/r22_t4_D59.log`) **`(no src change — the previous R22 stands)`** (``) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_HD7`** (`.run/P37/restruct/run_t4_HD7.log`, `batch_t4_HD7.json`): `restruct: batch t4_HD7 rung D — 271 files (headers; 271 drawable) · 289 declaration units: 182 canonical / 0 promoted / 91 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 107 kept · compiles 41375 in 1381 s wall · final 271/271 identical · written 159 files` → R22 (`.run/P37/baseline/r22_t4_HD7.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.80 s`) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_HD7`** (`scratch:P37/restruct/run_t4_HD7.log`, `batch_t4_HD7.json`): `restruct: batch t4_HD7 rung D — 271 files (headers; 271 drawable) · 289 declaration units: 182 canonical / 0 promoted / 91 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 107 kept · compiles 41375 in 1381 s wall · final 271/271 identical · written 159 files` → R22 (`scratch:P37/baseline/r22_t4_HD7.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=83.80 s`) → census `(census skipped)`.
 
-- **2026-09-12 — T4 batch `t4_HD8`** (`.run/P37/restruct/run_t4_HD8.log`, `batch_t4_HD8.json`): `restruct: batch t4_HD8 rung D — 57 files (headers; 57 drawable) · 0 declaration units: 0 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 0 kept · compiles 0 in 12 s wall · final 57/57 identical · written 0 files` → R22 (`.run/P37/baseline/r22_t4_HD8.log`) **`(no src change — the previous R22 stands)`** (``) → census `(census skipped)`.
+- **2026-09-12 — T4 batch `t4_HD8`** (`scratch:P37/restruct/run_t4_HD8.log`, `batch_t4_HD8.json`): `restruct: batch t4_HD8 rung D — 57 files (headers; 57 drawable) · 0 declaration units: 0 canonical / 0 promoted / 0 K&R marked / 0 aliases typed / 0 __builtin_abs → abs / 0 kept · compiles 0 in 12 s wall · final 57/57 identical · written 0 files` → R22 (`scratch:P37/baseline/r22_t4_HD8.log`) **`(no src change — the previous R22 stands)`** (``) → census `(census skipped)`.
 
 - **S108 (continued on Drew's "continue") — item (h) read and closed; the disk; item (g)'s tool.** The 593 "no visible definition" rows were
   STALE VERDICTS, not a disagreement: the engine resolves every one now (`defs_visible('src/md_MAIN_013/md_MAIN_013.c')['func_80128EA8']` → the
@@ -765,9 +765,9 @@ bucketed by what each bucket needs before any plan is proposed. **Candidates for
   91 K&R marked / 107 kept · 159 files · 41,375 compiles in 1,381 s (`1e876b0ec`, R22 218/218)** · `t4_HD8` 0. Of the 593, 133 were the alias
   NAMES `aF…` of the 16 still-aliased functions (T7's). Census (`census_t4d.log`): **`1796 lying declarations / 76 callees (+5262 K&R sites, +418
   cross-binary apart) · controls 4/4`**. **The disk (Drew asked):** 254 MB free of 73 GB — `.run/` was 50 GB, **22 GB of it gcc pass dumps**
-  (`.sched2 .lreg .flow .greg .combine .cse …` from `cc1_dumps_tu.sh`) under `.run/P36/agents/`'s packs; the dump files deleted (every `.c`/`.md`/
-  `.txt` kept — step (d) read bodies from `scratch/`), the 45k stale judge objects in `.run/P36/delever/obj` too, `sudo fstrim /` → 10 GiB back to
-  the host; **22 GB free (70 %)**; still prunable, same class: `.run/P32/` 6.6 GB, the rest of `.run/P36/` 6.5 GB. **Item (g)'s tool:** `share_body
+  (`.sched2 .lreg .flow .greg .combine .cse …` from `cc1_dumps_tu.sh`) under `scratch:P36/agents/`'s packs; the dump files deleted (every `.c`/`.md`/
+  `.txt` kept — step (d) read bodies from `scratch/`), the 45k stale judge objects in `scratch:P36/delever/obj` too, `sudo fstrim /` → 10 GiB back to
+  the host; **22 GB free (70 %)**; still prunable, same class: `scratch:P32/` 6.6 GB, the rest of `scratch:P36/` 6.5 GB. **Item (g)'s tool:** `share_body
   --retry-excepted` (a ledgered class re-enters the plan; before registration its old row is dropped — a share leaves no row, a rejection
   re-ledgers with the fresh diagnostic); `--plan --retry-excepted`: **extend 50 classes · new 1 class** (0 / 0 without the flag).
 
@@ -818,10 +818,10 @@ record (cookbook / decision log / accelerators / SETUP / stale assertions), **ad
    (item 4 below), the T2 fold probe's lesson (an opaque-tier fold renames members — the fold rewrites accesses too), and the 1,120 `parse error`
    declarations as the first free win once the types are visible (`--redraw DECL-KEPT`). **Before T5's first batch:** `--snapshot-baseline` after a green
    R22 + `--calibrate`; `make kit-corpus` (the SETUP/cookbook edits) so `tool_census --check` is green; `make tools-health` at some point this phase
-   (not run since P36's close). Disk: 22 GB free after the S108 prune; `.run/P32/` (6.6 GB) and the rest of `.run/P36/` (6.5 GB) are the same
+   (not run since P36's close). Disk: 22 GB free after the S108 prune; `scratch:P32/` (6.6 GB) and the rest of `scratch:P36/` (6.5 GB) are the same
    prunable class (gcc pass dumps + judge objects) when needed.
 
-2. **The counters at this checkpoint (`.run/P37/census/type_census.txt`, `census_t4c.log`; controls 4/4).** **`2171 lying declarations / 189
+2. **The counters at this checkpoint (`scratch:P37/census/type_census.txt`, `census_t4c.log`; controls 4/4).** **`2171 lying declarations / 189
    callees (+5092 K&R sites, +418 cross-binary apart)`** — from 98,648 / 1,609 at T1 (S107's end: ≈81,000 by the ledger; S108's census steps
    13,832 → 8,830 → 2,367 → 2,171, each an instrument repair). Definitions **7,255** (527 layouts, 206 duplicate classes, 40 variant camps);
    cast sites **503,013** in 69,497 bodies (four forms + A; unchanged — T6's). **Levers `lever_census --check: 3,730 pin/asm sites, 3,730 marked,
@@ -836,7 +836,7 @@ record (cookbook / decision log / accelerators / SETUP / stale assertions), **ad
    Series: `docs/levers.md` (80 milestones, `lever_progress --check OK`), `docs/readability.md` (`t4` row: 8,830 at `274223396` — re-snapshot
    after (g)/(h) with the 2,171 line), `progress.json`/README fresh at the last publish (`progress.py --check`).
 
-3. **What T2 proved on the bytes (the design inputs for T3; the full tables are the T2 log entry and `.run/P37/probe/*.md`).**
+3. **What T2 proved on the bytes (the design inputs for T3; the full tables are the T2 log entry and `scratch:P37/probe/*.md`).**
    (a) **Rung 1** (body-local `((P37S_<hash> *)base)->unk<HEX>` with the type from the cluster layout; misaligned layout entries skipped;
    pointer fields only where the site's pointee equals the field's; sign-mismatch loads stay casts; the typedef inserted at file scope before
    the function) is byte-neutral on **126/139 judged bodies (90.6 %), 716 sites moved**; 226 of 942 candidate sites (24 %) were skipped
@@ -887,7 +887,7 @@ record (cookbook / decision log / accelerators / SETUP / stale assertions), **ad
      objects, SHA1 vs `config/check.<alias>.sha`; ~10 ms); a fan-out COMPILE-ERROR retried once. **The snapshot (`--snapshot-baseline`) REFUSES an
      object that does not reproduce from an untouched compile** — run it only after a green clean fleet run; it also carries every binary's link
      inputs (`_link/<alias>/`, `links.json`). `--linked-control` (md_SC07_004 `func_801A4258`) is the known-true + negative.
-   - **The ledger** `.run/P37/restruct/ledger.jsonl`: one row per unit (rung, tu, unit = fn | `decl:<callee>` | `def:<callee>` | `fold:<name>@<line>`,
+   - **The ledger** `scratch:P37/restruct/ledger.jsonl`: one row per unit (rung, tu, unit = fn | `decl:<callee>` | `def:<callee>` | `fold:<name>@<line>`,
      `nhash_before/after`, verdict, per-site rows MEMBER / KEPT(hint) / REFUSED / SKIPPED, `bases`, `skips`, `residual`, `hint`, `levers`, `recipes`,
      `cause`, `needs_types`); "done" = (rung, tu, unit, current hash) ∈ the latest rows' DONE verdicts; `--redraw VERDICT…` draws settled units
      again (e.g. `DECL-KEPT` after T5's types exist); `inflight.json` is the only restore (`--restore` drops the killed batch's rows).
@@ -896,8 +896,8 @@ record (cookbook / decision log / accelerators / SETUP / stale assertions), **ad
      func_800D2318 … prev: shared/ov/func_80168BDC.h:3` — a per-function SHARED HEADER carries the lying spelling (rung D `--headers` mode judges
      the header on every includer); 8× K&R sites marked (`too few arguments`: the original's calling convention). T4's plan: rung D over the
      fleet by symbol space in cycles (`tools/restruct_cycle.sh 1 N 50 D`, detached), `--headers` batches for the shared headers (serial, ~35 s per
-     judgement on 141 includers), then the definition-side changes (`--callee/--signature`) from `.run/P37/census/parked.tsv`'s 13 signature
-     patches (e.g. `func_800385C0`: `s16 a0` → `s32 a0`, the patch text in `.run/P36/agents/main__func_800385C0/scratch/signature.patch`) with R22
+     judgement on 141 includers), then the definition-side changes (`--callee/--signature`) from `scratch:P37/census/parked.tsv`'s 13 signature
+     patches (e.g. `func_800385C0`: `s16 a0` → `s32 a0`, the patch text in `scratch:P36/agents/main__func_800385C0/scratch/signature.patch`) with R22
      per change; the 51 TU-CONFLICT rows of `config/dedup_exceptions.tsv`; class E aliases (`extern u16 aD_x __asm__("D_x")` → one typed
      declaration) and `__builtin_abs` → `abs` are NOT yet generators in the engine — T4 adds them as rung-D sub-rewrites (the census records
      them: 5,749 aliases / 225 names; 144 `__builtin_abs`). **Pricing (T2, R41):** ≈94k (TU, callee) pairs × 0.15–0.8 s ≈ 1 unattended session,
@@ -921,17 +921,17 @@ record (cookbook / decision log / accelerators / SETUP / stale assertions), **ad
    leading blanks, the K&R loop always feeds `_ALL`. `tools/type_census.py` + `tools/readability_progress.py`: K&R and cross-binary counted APART
    (`kr_sites`/`cross_binary` + callees; two TSV columns). `tools/delever_oracle.py --snapshot-baseline`: REFUSES an empty/shrunken `build/`.
    `tools/restruct_cycle.sh`: no fleet run when `src/` is unchanged after a batch. One-off drivers (ignored, commands in the log):
-   `.run/P37/restruct/sig_cycle.sh` (entries list at its top; `--tu` fallback), `strip_banners.py`. **Known-true controls to re-run after any engine
+   `scratch:P37/restruct/sig_cycle.sh` (entries list at its top; `--tu` fallback), `strip_banners.py`. **Known-true controls to re-run after any engine
    change:** `restruct --selftest` (54) · `--selftest --real` · `type_census --selftest` (21) · `defs_visible('src/ov_SC05_000/ov_SC05_000_jr_8017BEBC.c')
    ['func_80147514']` → the shared header · `defs_visible('src/md_MAIN_013/md_MAIN_013.c')['func_80128EA8']` → the fleet-unique header ·
    `argcheck.resolve_definition('func_800CB8A4', 'src/md_MAIN_026/md_MAIN_026.c', …)` → its own `(void)` · `unit_call_counts` on
    ov_SC01_077_jr_8015C32C.c / func_801483E8 → `([0], ['src/shared/ov/func_80161124.h'])` · `call_arg_counts` on ov_SC07_007_jr_8015B950.c /
    func_80161B18 → `[0]`.
 
-6. **Files and artifacts.** Evidence (tracked): `.run/P37/restruct/{ledger.jsonl, batch_*.json, apply_*.log, run_*.log, cycle_t4[e-j].log,
-   cycle_t4sig*.log, kept_ua*.txt, with_*.c/.h, body_func_80188A30_s32.c}`, `.run/P37/baseline/r22_*.log` (every gate), `.run/P37/census/
+6. **Files and artifacts.** Evidence (tracked): `scratch:P37/restruct/{ledger.jsonl, batch_*.json, apply_*.log, run_*.log, cycle_t4[e-j].log,
+   cycle_t4sig*.log, kept_ua*.txt, with_*.c/.h, body_func_80188A30_s32.c}`, `scratch:P37/baseline/r22_*.log` (every gate), `scratch:P37/census/
    census_t4*.log` + `type_census.{json,txt}`. Ignored: `argcheck_cache.json`, `sig_cycle.sh`, `strip_banners.py`, the snapshot
-   `.run/P36/delever/baseline/` (7,428 objects + `_link/`; at the last batch's tree — refresh after the next green R22 with `--snapshot-baseline`,
+   `scratch:P36/delever/baseline/` (7,428 objects + `_link/`; at the last batch's tree — refresh after the next green R22 with `--snapshot-baseline`,
    then `--calibrate ov_SC04_011 ov_SC03_015 md_SC07_004 main -j 16`; `--apply` refuses on a stale one). Docs this session: accelerators **P37 S108**
    (ten), decision log **P37 S108**, cookbook **§459**, SETUP **§P37 S108**, cookbook index (1,177), story §10 + retrospective §7 advanced, the
    timeline regenerated (78 rows). **Still owed at T9:** `docs/actor-struct.md` (+0x108/+0x10C are 4-byte), the §396(a) correction, a
@@ -940,7 +940,7 @@ record (cookbook / decision log / accelerators / SETUP / stale assertions), **ad
 
 7. **Environment, commands and the gotchas of this session.** `~/bfm-decomp` on ext4; `.venv/bin/python`; every build `JOBS=16`/`-j`. Ghidra MCP
    not needed until T8. R22: `make clean && make extract-all JOBS=16 && make check-all JOBS=16` (≈90 s; read the exit code). Cycle: `setsid nohup
-   bash -c 'LABEL_PREFIX=t4_ TASK=T4 CENSUS=0 tools/restruct_cycle.sh START END 400 D; echo "cycle exit=$?"' > .run/P37/restruct/cycle_<x>.log 2>&1 &`
+   bash -c 'LABEL_PREFIX=t4_ TASK=T4 CENSUS=0 tools/restruct_cycle.sh START END 400 D; echo "cycle exit=$?"' > scratch:P37/restruct/cycle_<x>.log 2>&1 &`
    (+ `REDRAW="DECL-NONE:visible"` / `HEADERS=1 LABEL_PREFIX=t4_H`); it refreshes the snapshot + calibration itself when HEAD moved and stops on
    "nothing drawable". Unalias: `--apply --unalias NAMES --label L -j 12` (`--apply` is required). Signature: `--apply --rung D --callee F --body
    FILE [--all-defs [--map-data]] [--tu TU] [--with REL=FILE …] --label L -j 12`. **Gotchas:** (1) stop a judge with `kill -INT <pid>` and WAIT
@@ -1013,7 +1013,7 @@ Nothing in this phase invents a name. Struct and field names are placeholders (o
 | | lying call declarations | **98,648** over 1,609 callees (91,357 `()`, 7,291 `(void)`/narrow; 33 in pinned bodies) | `tools/argcheck.py` | `decl_repair.py` repaired 16,759 free (S102); `PROMOTE_PROTOTYPES` (mips.h:1153): callee bytes depend on the DEFINITION's widths, caller bytes on arity |
 | | ledgered TU-CONFLICT classes | **51** (16 int-from-pointer, 19 conflicting types for a function, 3 for a `D_`, 4 undeclared, 4 too few args, 1 redefinition) | `config/dedup_exceptions.tsv` | the S1 ledger's types-phase inheritance |
 | | `h_text` groups (bytes vary per binary through the TU's declarations) | 38 | `config/dedup.us.yaml` | gate every member |
-| **U4 P36 residue** | marked pin/asm sites | **4,010** = 1,637 drawable RESIDUE + 1,080 minimum-lever banks in PARK + 593 parked RESIDUE + 450 GTE clobber variants + 94 arg-only pins + 83 whose latest ledger row is a failed attempt + 24 minimum-lever not in PARK + 18 + 13 asm-body + 10 drawn + 8 file-scope | `tools/lever_census.py --check`; the ledger `.run/P36/delever/ledger.jsonl` | **24 parked classes / 453 bodies** (6 with patch files, 8 more with whole-TU scratch copies, `func_80180200` inside `ov_SC03_115__func_8017FC5C/`); heads func_8013CF68 ×134 (`la`), func_80178970 ×134 (`$2`); the five S103 head classes 933 sites; **func_8013D9B0's 268 markers are `gte-unsigned`, OUTSIDE the 4,010** (a census inconsistency T1 resolves); the `gte_stORGB` respelling (`include/gte_inline.h:237`; sotn's header adds 7 project-local GTE macros) |
+| **U4 P36 residue** | marked pin/asm sites | **4,010** = 1,637 drawable RESIDUE + 1,080 minimum-lever banks in PARK + 593 parked RESIDUE + 450 GTE clobber variants + 94 arg-only pins + 83 whose latest ledger row is a failed attempt + 24 minimum-lever not in PARK + 18 + 13 asm-body + 10 drawn + 8 file-scope | `tools/lever_census.py --check`; the ledger `scratch:P36/delever/ledger.jsonl` | **24 parked classes / 453 bodies** (6 with patch files, 8 more with whole-TU scratch copies, `func_80180200` inside `ov_SC03_115__func_8017FC5C/`); heads func_8013CF68 ×134 (`la`), func_80178970 ×134 (`$2`); the five S103 head classes 933 sites; **func_8013D9B0's 268 markers are `gte-unsigned`, OUTSIDE the 4,010** (a census inconsistency T1 resolves); the `gte_stORGB` respelling (`include/gte_inline.h:237`; sotn's header adds 7 project-local GTE macros) |
 | **U5 P36-deferred classes** | E asm-label aliases `extern u16 aD800B9A02 __asm__("D_800B9A02");` / F `__builtin_memcpy` 302 + `__builtin_abs` 297 / G `__attribute__((packed/aligned))` 76 | 8,331 (6,196 file-scope) / 599 / 76 | the P36 gate-1 table | E = a second typed view of one symbol (a union/array/struct in truth — a18, f3); F memcpy = a struct assignment (`expand_block_move`, §391 alignment); G = a wrong layout |
 | **U6 instruments** | `delever_oracle.py` (object oracle, header-capable via `delever.includers()`; `engine_types.h` reaches 3,818 TUs ≈ 3,900 objects at 0.08–0.14 s each), `delever.py`'s engine pattern, `cdecl.py`, pycparser 2.23, `argcheck`/`decl_repair`, `lift_types`/`uniquify_type`/`build_engine_types`, `canon_sig_reconcile`, `conform_decls`, `decl_prior`, `ram_probe.py`, `ExportAnnotations.java` (type rows supported: struct/union/enum/typedef/fndef with fields — **0 tracked today**) | | | nothing exists that infers a layout from base+offset+width evidence, rewrites a cast to a member, or merges same-layout names |
 
@@ -1054,8 +1054,8 @@ anonymous bit-field padding, `Unkstruct_<addr>` for the unknown, `SYNC_FIELD` of
 ## Tasks (plan order; one commit each; ☐ → ☑ with the verify line quoted in the log)
 
 - **T0 — Precondition, baseline and the phase file** (xHigh; low for bookkeeping). Refuse to start until the P36 close commit and `v2.2.0`
-  are in `git log`/`git tag`; R22 clean fleet at the open (`.run/P37/baseline/r22_t0.log`); `delever_oracle --snapshot-baseline` re-taken
-  on that tree + `--calibrate` on two overlays + main + one module; `.gitignore` P37 evidence allowlist (`.run/P37/{baseline,census,probe,
+  are in `git log`/`git tag`; R22 clean fleet at the open (`scratch:P37/baseline/r22_t0.log`); `delever_oracle --snapshot-baseline` re-taken
+  on that tree + `--calibrate` on two overlays + main + one module; `.gitignore` P37 evidence allowlist (`scratch:P37/{baseline,census,probe,
   restruct,decls,agents}/`, text only, by-contents form R84); `phase-ends/CURRENT_PHASE.md` from this plan; harness task list (R28).
   Verify: the R22 line; the calibration line; `git status` clean after the commit.
 - **T1 — The type census `tools/type_census.py`** (xHigh; its layout/cluster model reviewed at Max). Derived from `share_census`'s instance
@@ -1065,11 +1065,11 @@ anonymous bit-field padding, `Unkstruct_<addr>` for the unknown, `SYNC_FIELD` of
   (parameter / local / `D_` / `&D_` / absolute / nested / member), offset, width, signedness, load/store, address-of; per-base offset maps
   across functions (the clustering input); **(c) declarations:** every function's definition signature (K&R-read), the in-scope declaration
   per TU, the lying set (`argcheck` as a library), the 3,894 multi-spelled callees, the asm-label aliases, builtins, attributes; **(d) the
-  P36 inheritance:** the 24 parked classes with their reasons in ONE file (`.run/P37/census/parked.tsv`: fn, alias, copies, sites, what
+  P36 inheritance:** the 24 parked classes with their reasons in ONE file (`scratch:P37/census/parked.tsv`: fn, alias, copies, sites, what
   it needs, the patch path) — the record has no such list; the func_8013D9B0 `gte-unsigned` inconsistency resolved (counted or the markers
   dropped, on the bytes); **coverage (R32):** sites found == the raw regex totals for each form, else FAIL; **controls:** the player block's
   live-verified fields (`+0x8C s32`, `+0xB2/+0xB4/+0xB6/+0xB8 u16`, `+0x108/+0x10C s16`) recovered from the `D_80078Exx` accesses; `MATRIX`
-  (32) vs `MATRIX_L48` (48) as two layouts; one TU-CONFLICT row's diagnostic reproduced. Output `.run/P37/census/*.json/.txt`; `progress.py`
+  (32) vs `MATRIX_L48` (48) as two layouts; one TU-CONFLICT row's diagnostic reproduced. Output `scratch:P37/census/*.json/.txt`; `progress.py`
   publishes a `types` block (definitions, distinct layouts, duplicate classes, cast sites by form, lying declarations, aliases) + the README
   sentence (R75); `readability_progress.py` gains the uncounted forms (a dated `corrections` entry). Dictionary + SETUP rows (R87, R21);
   `lever_census`'s three stale controls re-keyed (R85). Verify: `type_census: <D> definitions (<L> layouts, <C> duplicate classes, <V>
@@ -1081,11 +1081,11 @@ anonymous bit-field padding, `Unkstruct_<addr>` for the unknown, `SYNC_FIELD` of
   byte-changing / refused, causes histogram (`(void)` truncation, width, arity, K&R); the 24 parked patches applied and gated as the
   probe's known-true set; **(iii) definitions** — the fold of the 103 exact + 91 layout duplicate groups and the `.c` file-scope copies on
   20 TUs: textual fold / layout fold / VARIANT; seconds per object; objects per header edit. Prices T4–T7 with denominators (R41) and fixes
-  the rewrite table. Evidence `.run/P37/probe/`. Verify: the probe table in the log with its commands.
+  the rewrite table. Evidence `scratch:P37/probe/`. Verify: the probe table in the log with its commands.
 - **T3 — The tools** (Max design; xHigh finish). `tools/restruct.py` (rungs L/D/S/S+A/X/R; the `delever.py` pattern: positional token-exact
   rewrites with REFUSAL on mismatch (R43), the file as the write unit, `--plan/--apply/--class/--only <base|tu|type>/--batch/--batches 1/--label`,
   workers own whole TUs, header edits serialized and judged on every includer, `inflight.json` the only restore (R102), the ledger
-  `.run/P37/restruct/ledger.jsonl` keyed alias+tu+function+body-hash (R48) with per-site verdicts MEMBER / KEPT(pass) / REFUSED(reason) /
+  `scratch:P37/restruct/ledger.jsonl` keyed alias+tu+function+body-hash (R48) with per-site verdicts MEMBER / KEPT(pass) / REFUSED(reason) /
   DECL-CANON / DECL-KEPT(cause), progress logs (R55), selftest fixtures for every form + a known-true no-op run (a body already spelled
   with members), negative controls (R39)); `tools/struct_layout.py` (the o32 layout computer + the field assertion, shared with the census);
   the canonical type files' writer (offset comments in hex, `unk<HEX>` fields, `// size = 0x..`, the PsyQ ground-truth block preserved,
@@ -1206,7 +1206,7 @@ measures it before T4 starts.
 
 ## Evidence and docs
 
-`.run/P37/baseline/` (R22 + tools-health + calibration logs) · `census/` (json/txt, `parked.tsv`) · `probe/` (the three probe tables) ·
+`scratch:P37/baseline/` (R22 + tools-health + calibration logs) · `census/` (json/txt, `parked.tsv`) · `probe/` (the three probe tables) ·
 `restruct/` (ledger.jsonl, batch records, apply logs) · `decls/` (the per-TU declaration judgements) · `agents/` (packs, mechanism.md). Text
 only, nothing ROM-derived (R74).
 

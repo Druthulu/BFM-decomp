@@ -15,7 +15,7 @@
  * 0x80144B9C -- ABOVE the already-split -O0 cluster (0x8013B568..0x8013C98C in
  * ov_SC01_077_o0.c), so it is a SECOND -O0 region in the -O2 "after" segment.
  * The standard match_one.py compiles -O2 (only 458/770); an -O0 clone verified it
- * (.run/t7b/work/func_80144B9C/match_o0.py).  Banked via a 2nd per-file -O0 split:
+ * (scratch:t7b/work/func_80144B9C/match_o0.py).  Banked via a 2nd per-file -O0 split:
  * config/splat.ov_SC01_077.yaml carves the o0b subseg + the Makefile forces
  * CC1FLAGS=-O0 on build/src/ov_SC01_077/ov_SC01_077_o0b.o (ov_SC01_077_o0.o precedent).
  *

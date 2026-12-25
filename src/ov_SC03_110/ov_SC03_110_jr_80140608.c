@@ -998,7 +998,7 @@ void func_801407F4(void)
 extern s16 guess_GetMenuPanelCursorIndex(s16);
 extern Sp_80175DA8 *func_80140D68(Sp_80175DA8 *, Prim4 *, s32, s32, s32);
 /* func_80140958 -- MATCH (260 ins), verified by
- *   python3 tools/match_one.py func_80140958 --c .run/near6/wave23/func_80140958.c \
+ *   python3 tools/match_one.py func_80140958 --c scratch:near6/wave23/func_80140958.c \
  *       --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077
  *
  * Three levers took the seed from 6 -> 0 (see the numbered notes in the inner block):

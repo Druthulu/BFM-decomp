@@ -2675,11 +2675,11 @@ extern s32 func_8017D2D4(void);
  *
  * STATUS: **match_one MATCH (1586 ins)** -- candidate gate only (masks jal/HI16/LO16, never links).
  *   .venv/bin/python tools/match_one.py func_8017D2DC \
- *       --c .run/giants/s21_func_8017D2DC_b1.c \
+ *       --c scratch:giants/s21_func_8017D2DC_b1.c \
  *       --asm-subdir asm/ov_SC01_001/nonmatchings/ov_SC01_001_jr_8017BEBC
  *   => MATCH (1586 ins)
  * NOT YET BANKED.  This is a `jr` function => §81 carve chain REQUIRED before the real gate can
- * agree.  See .run/giants/s21_8017D2DC_report.md for the (favourable) carve picture and the
+ * agree.  See scratch:giants/s21_8017D2DC_report.md for the (favourable) carve picture and the
  * §17a-1 decl notes.
  *
  * PIN-FREE.  No stack locals (frame 0x18 = 0x10 arg-save + $s0 + $ra).

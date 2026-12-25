@@ -7,7 +7,7 @@
 > **Baseline HEAD at open: `b5b79b3ac`** (the Phase-32 CLOSE commit; tree clean apart from the R23 `ghidra/` churn).
 
 ## Milestone (gate 2)
-1. `.run/P33/verify/SUMMARY.md`: every step EXIT=0 (218/218 clean fleet; `sdk-dual` both legs; oracles green incl. `0 PAD-TAIL`;
+1. `scratch:P33/verify/SUMMARY.md`: every step EXIT=0 (218/218 clean fleet; `sdk-dual` both legs; oracles green incl. `0 PAD-TAIL`;
    disc residue 0; report 100.00 / 100.0 / 100.0 with `INCLUDE_ASM 0`, backlog 0) — and the C8 re-run on the adopted tree.
 2. `gh api repos/Druthulu/BFM-decomp --jq .private` → `false`; `tools/public_rewrite/probe_github.sh` exit 0 (old hashes 404);
    root `LICENSE`, `src/NOTICE.md`, `THIRD_PARTY.md`, the rewritten README (badges, Special thanks, the ProjectArchitect link);
@@ -59,7 +59,7 @@ one-time snapshot, `CLAUDE.md` gains "never `git clean -x`" (R20 amendment propo
 - [x] **B6** `dumps/CHECKSUMS.sha1` + INDEX.md rewrite + memory-map Source-index row — Low/xHigh — see Log 2026-09-06 B6
 - [x] **B7** No-ROM CI (`no-rom.yml`, `audit_public.py`, `compile_only.py`) — xHigh — see Log 2026-09-06 B7
 - [x] **B8** SETUP.md rows/sections (R21) + `docs/verification.md` — xHigh — see Log 2026-09-06 B8
-- [x] **A5** THE RECORDED RUN (`tools/verify_contract.sh` → `.run/P33/verify/`, SUMMARY all EXIT=0) — run Low, read Max — see Log 2026-09-06 A5
+- [x] **A5** THE RECORDED RUN (`tools/verify_contract.sh` → `scratch:P33/verify/`, SUMMARY all EXIT=0) — run Low, read Max — see Log 2026-09-06 A5
 - [x] **B9/C3** The preparatory commit (`git rm --cached` purge set; psyq CHECKSUMS moved; zip sha256s; runbook;
       decision-log entry) — Max (P5c-class) — see Log 2026-09-06 B9/C3
 - [x] **C1** filter-repo 2.47.0 + `tools/public_rewrite/` — design Max, execution xHigh — see Log 2026-09-07 C1
@@ -99,17 +99,17 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
 - **2026-09-06 (S86) — A1** `73068f39f`: R65–R73 appended to DIGEST §3; this file opened with the plan verbatim; 41 harness tasks.
 - **2026-09-06 (S86) — A2 (reporting instruments).** `make sig-main` REWRITTEN: `tools/main_seed_ends.py` derives main's
   game-code function boundaries from the build (link-map `.text` sections × each object's `nm` symbols; tiling asserted) and
-  `sig_image` hashes the original EXE bytes at them → `.run/sig.main.jsonl` (809 fns / 45,150 ins); wired into `tools-health`
+  `sig_image` hashes the original EXE bytes at them → `scratch:sig.main.jsonl` (809 fns / 45,150 ins); wired into `tools-health`
   and `report BINARY=main`; `progress.py` prefers it, falls back to the legacy Ghidra sig, and EXITS 1 with no sig (control:
   both hidden → rc=1 + the message); the digest's oracle clause is derived live (`main_oracle_line`: "0 phantom, 0 truncated,
   0 pad-tail"); `backlog.linked_closed` retires main addresses inside LINKED ranges (controls 4/4; `backlog prune: 1 rows ->
-  0`; `docs/backlog.md` 0 open); `dup_report` main sig → `.run/sig.main.jsonl`. **Measured correction (R14/R41):** the derived
+  0`; `docs/backlog.md` 0 open); `dup_report` main sig → `scratch:sig.main.jsonl`. **Measured correction (R14/R41):** the derived
   sig tiles the 15 game-code objects' text EXACTLY (45,150 words, no overlaps, never shorter than Ghidra's), while the Ghidra
   sig covered 41,522 words and left **3,628 words of real game code owned by no function** (switch tails after unresolved
   jump tables, 52 two-to-four-ins thunks, and `SaveLoadRoutine` = the `case 0:` body inside `func_8002b0b4`) — so **MAIN
   game-code weighted is 45,150 / 45,150**, not 41,534 (P31 S79's +22 was one instance of this class); fleet instr
   13,488,497 → **13,492,113**, distinct 5,816,589 → **5,820,205**, all still 100%. `make report BINARY=main` EXIT=0
-  (`.run/P33/a2_report.log`: lint OK, dedup-check 2220/0); `make audit-digest` OK; `docs/duplicates*.md` regenerated
+  (`scratch:P33/a2_report.log`: lint OK, dedup-check 2220/0); `make audit-digest` OK; `docs/duplicates*.md` regenerated
   (main's table now game-code-only). SETUP §6.8 + a P33 A2 section (R21).
 - **2026-09-06 (S86) — A3 (the with/without-SDK dual).** Makefile: `NO_SDK ?=` knob — under `NO_SDK=1` the eleven
   `psyq_integrate` rewrites are skipped (nested `ifeq`) AND the `-T` externals fragments are not collected (a stale
@@ -117,13 +117,13 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   SDK object dirs exist; leg 1 WITH → extract → `rm -rf build/psyq` → leg 2 `NO_SDK=1` → extract → leg 3 WITH restore; map
   assertions each leg; both legs against `config/check.us.sha`); wired into `tools-health` after `sig-main` with a `[skip]`
   when the SDK dirs are absent; `.PHONY` += `sig-main sdk-dual`. **Run:** `make -j$(nproc) sdk-dual` → `sdk-dual: OK — main
-  143dbb89… byte-identical WITH and WITHOUT the PsyQ objects`, EXIT=0, 28 s wall (`.run/P33/a3_sdk_dual.log`); maps
-  `.run/P33/verify/main_with_sdk.map` (1,288 `build/psyq/` entries, 0 `libcd1` stub) and `main_no_sdk.map` (0 / 12); the live
+  143dbb89… byte-identical WITH and WITHOUT the PsyQ objects`, EXIT=0, 28 s wall (`scratch:P33/a3_sdk_dual.log`); maps
+  `scratch:P33/verify/main_with_sdk.map` (1,288 `build/psyq/` entries, 0 `libcd1` stub) and `main_no_sdk.map` (0 / 12); the live
   tree is back in the WITH state (map has 1,288 psyq entries; `build/us/SLUS_007.26` sha == check.us.sha). Control for A2's
   tool: `main_seed_ends.py` on both maps → identical seed files (the NO-SDK map exercises the LINKED-subseg skip: 70 objects
   skipped by name, vs 268 `build/psyq/` objects by path). Dry-run controls: `make -n check BINARY=main NO_SDK=1` shows 0
   `psyq_integrate` lines and `if [ -z "1" ]` around the externals. SETUP: P33 A3 section (R21).
-- **2026-09-06 (S86) — A4 (family map regen → instrument fix, R35).** Regenerating `.run/family_hseq.json` made the
+- **2026-09-06 (S86) — A4 (family map regen → instrument fix, R35).** Regenerating `scratch:family_hseq.json` made the
   `audit-binaries` warning WORSE (6 → 217 "missing"): at 100% the map's `families` list is empty and CHECK 4 inferred coverage
   from family members, so a complete map read as empty; the P32-close warning had been a stale pre-onboarding file. Fix:
   `family_hseq.py` writes `"binaries"` (scanned: 217) + `"open_instances"` (0); `audit_binaries.py` CHECK 4 reads that
@@ -131,14 +131,14 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   with the keys removed → the predates warning; restored → 0. No other tool calls `family_hseq.load()` (grep; consumers read
   the json's `families` key, unchanged). `docs/family-hseq.md` regenerated (0 families). SETUP: P33 A4 section (R21).
 - **2026-09-06 (S86) — B1 (`make disc-extract`).** `tools/bfm_extract/extract.py`: `--expect-manifest` (compare against the
-  committed oracle, never write it; mismatch → `.run/extract/` + the first 20 diffs, exit 1; refuses an internally
+  committed oracle, never write it; mismatch → `scratch:extract/` + the first 20 diffs, exit 1; refuses an internally
   inconsistent oracle) and `--allow-missing-audio` (PARTIAL verdict for Track-1-only dumps, in both extract and `--verify`).
   Makefile: `disc-extract` (probe → disc presence → `--verify-disc` → extract+compare → verify), `extract` runs it when
   `$(EXE)` is absent, `extract-all` runs it once first, `check-env` step 6 WARN-on-absent + step 7 oracle self-consistency +
   disc INFO, `help` rewritten, `clean` keeps the 4 preset headers (now tracked), `.PHONY`. `.gitignore` re-tightened to H1
   (see SETUP P33 B1). **Controls:** no disc → exit 2 + staging text; truncated 100 MB Track 1 → `--verify-disc` FAIL, nothing
   written, `git diff --exit-code` on the oracle clean; the real run with `extracted/` moved aside and only the two manifest
-  files restored → `disc-extract: OK` in **15.7 s** (EXIT=0, `.run/P33/b1_disc_extract.log`), `diff -rq` against the previous
+  files restored → `disc-extract: OK` in **15.7 s** (EXIT=0, `scratch:P33/b1_disc_extract.log`), `diff -rq` against the previous
   tree IDENTICAL for all 1,801 retail files; second run "up to date" in 0.7 s; `make check-env` OK with the new PASS lines.
   Slip, recorded: the previous tree also held `extracted/proto/` (the two prototype EXEs from the prototype discs, not the
   retail one) and I removed the moved-aside copy in the same command as the diff — regenerated from `disks/` with
@@ -148,16 +148,16 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   angle-bracket / unresolvable / outside-repo `#include`); positive control BEFORE the fix: 34 offenders in 19 files, all
   ABSOLUTE (4,299 sources scanned); the sed → `../shared/engine_core.h` ×30 + `../shared/engine_types.h` ×4;
   `grep -rn /home/musashi src include` → 0; negative control → OK. Re-gate of the 15 binaries (derived from the diff, 5 in
-  parallel): 15/15 `[ OK ]` BYTE-IDENTICAL in 29 s wall (`.run/P33/b2_gate/<bin>.log`). SETUP: P33 B2 section (R21). Commit
+  parallel): 15/15 `[ OK ]` BYTE-IDENTICAL in 29 s wall (`scratch:P33/b2_gate/<bin>.log`). SETUP: P33 B2 section (R21). Commit
   `9be6364a5`.
 - **2026-09-06 (S86) — B3 (bootstrap + the fresh-clone proof).** `tools/bootstrap.sh` (apt presence → printed install line;
   venv from `requirements-python.txt`; submodules; cc1 tarballs sha256-checked + extracted into their own dirs; `make
   check-env`), `make bootstrap`; check-env gained 4b (the other three submodules, WARN), 4c (the four tracked preset headers,
-  FAIL) and 8 (`[INFO] extracted payloads present: N / 218`). Idempotent run here: 1.4 s, OK. **The proof** (`.run/P33/
-  b3_fresh.log`): `git clone --no-local` into `.run/P33/fresh` (the uncommitted Makefile + bootstrap.sh copied in) →
+  FAIL) and 8 (`[INFO] extracted payloads present: N / 218`). Idempotent run here: 1.4 s, OK. **The proof** (`scratch:P33/
+  b3_fresh.log`): `git clone --no-local` into `scratch:P33/fresh` (the uncommitted Makefile + bootstrap.sh copied in) →
   `tools/bootstrap.sh` created its own `.venv`, extracted both cc1s, fetched the submodules, `check-env: OK` → `disks` symlinked
   → `disc-extract: OK` → `extract-all: 217 extracted, 0 failed of 217` → **`check-all: 218 passed, 0 failed of 218`**, EXIT=0,
-  **4 m 18 s wall** (user 45 m 48 s) — with NO SDK objects in the clone (`.run/obj40` absent), i.e. every binary built the way a
+  **4 m 18 s wall** (user 45 m 48 s) — with NO SDK objects in the clone (`scratch:obj40` absent), i.e. every binary built the way a
   public user builds it. Clone deleted afterwards (3.1 GB). SETUP: P33 B3 section (R21). Commit `89e087f52`.
 - **2026-09-06 (S86) — B4 (the optional SDK, user-supplied and verified).** `git mv tools/psyq/CHECKSUMS.sha256
   tools/psyq_CHECKSUMS.sha256` (done here rather than in C3 so the script's path is final) + rows for the parser tarball
@@ -169,14 +169,14 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   **Controls:** no 4.0 source → refuses naming the redump title (rc 1) after verifying the parser + 4.2 pieces; `--from` a dir
   with one corrupted LIB → `sha256 MISMATCH for tools/psyq/lib40/LIBTAP.LIB`, rc 1, nothing built. **The run:** with
   `tools/psyq/lib40/` moved aside, `fetch_psyq.sh --disc "<our Track 1 .bin>"` extracted the 20 LIBs from the disc
-  (`diff -rq` against the tracked copies: identical), verified them, rebuilt `.run/obj40/*`, `.run/obj42/*`,
-  `tools/psyq/lib40_elf/`, and `sdk-dual: OK` — **36.9 s wall**, EXIT=0 (`.run/P33/b4_fetch.log`). SETUP: P33 B4 (R21). Commit
+  (`diff -rq` against the tracked copies: identical), verified them, rebuilt `scratch:obj40/*`, `scratch:obj42/*`,
+  `tools/psyq/lib40_elf/`, and `sdk-dual: OK` — **36.9 s wall**, EXIT=0 (`scratch:P33/b4_fetch.log`). SETUP: P33 B4 (R21). Commit
   `707ec491e`.
 - **2026-09-06 (S86) — B5 IN PROGRESS (checkpointed at 87% context; WIP commit).** Done and proven: MCP stopped cleanly;
   `tools/ghidra_scripts/ExportAnnotations.java` + `tools/ghidra_export_annotations.sh` — byte-stable JSONL export of a
   program's container facts, LOCAL types, every function signature (params/locals/storage/sources), defined data, the 5
   comment kinds, bookmarks, equates, and labels the symbol files do not carry; **all 129 programs exported in 18.5 s** →
-  `.run/ghidra_export/<prog>.jsonl` (139 MB; resident 2,573 rows in 5.7 s). `tools/ghidra_annotations_delta.py` (live −
+  `scratch:ghidra_export/<prog>.jsonl` (139 MB; resident 2,573 rows in 5.7 s). `tools/ghidra_annotations_delta.py` (live −
   baseline; container rows always kept; `--census`). Makefile `print-%` helper + `GHIDRA_PROJ` repo-relative; the six
   `tools/ghidra_*.sh` wrappers repo-relative (`BFM_GHIDRA_PROJ` override; `ghidra_mcp_verify.sh` takes the program as arg 3
   / `BFM_GHIDRA_PROG`); `DefineFunctions.java` takes the list path as arg 1; `ImportPsyqGdt.java` finds the gdt under
@@ -219,7 +219,7 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   current digest: 363,214 / 13,492,113 / 5,820,205 / main 45,150), what is NOT our C (1,256 LINKED + 5 verbatim), the
   last-recorded-run table (placeholder until A5 fills it from `SUMMARY.md`), what CI proves without the disc, the
   regenerable RE artifacts. `tools/verify_contract.sh` is A5's (next). Commit: see below.
-- **2026-09-06 (S87) — A5 THE RECORDED RUN: PASS.** `tools/verify_contract.sh` on HEAD `3e0ecfacc` → `.run/P33/verify/`
+- **2026-09-06 (S87) — A5 THE RECORDED RUN: PASS.** `tools/verify_contract.sh` on HEAD `3e0ecfacc` → `scratch:P33/verify/`
   (tracked): 00 tree · 01 `check-env: OK` · 02 family_hseq 217 scanned / 0 open · **03 `check-all: 218 passed, 0 failed of
   218` (157 s, clean fleet)** · 04 `sdk-dual: OK — main 143dbb89… WITH and WITHOUT` (28 s) · 05 `tools-health: OK` (356 s;
   `sig-main-oracle: 0 PHANTOM, 0 TRUNCATED, 0 PAD-TAIL`; zero `[warn]`) · 06 audit-frontier (1,258 stubs = all in main's
@@ -235,7 +235,7 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   37 a, 10 EXE, 3 zip, psyq.ini, psyq-obj-parser; 3 archive parts; 2 zips; brave.exe = 251 index entries; nothing
   project-authored inside a purged dir — CHECKSUMS had moved in B4); ignore coverage proven with `git check-ignore
   --no-index` on every path (the plain form is BLIND to tracked files — it reported nothing); **control: main byte-identical
-  with `tools/psyq/` + `.run/obj40` + `.run/obj42` moved aside** (0 `build/psyq/` map entries = the public WITHOUT leg; B3's
+  with `tools/psyq/` + `scratch:obj40` + `scratch:obj42` moved aside** (0 `build/psyq/` map entries = the public WITHOUT leg; B3's
   fresh clone still HAD tools/psyq), WITH state restored (1,288). Then `git rm --cached` ×251 (files stay on disk: 37
   sampled present); `git ls-files` on every purge path → 0; `?? ` purge paths in status → 0; **`tools/audit_public.py` →
   OK, 0 offenders among 6,566 tracked paths (its first green; 255 offenders before)**; `make check-env` → 0. Docs in the
@@ -278,7 +278,7 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   `hash_dict.py --write-mailmap`: 4,421 commit objects (4,031 main, 339 twins, 51 orphans), 150,314 prefixes, **0 ambiguous,
   0 collisions** with 1,480 cited content hashes, 2 identities → noreply. `scrub.py --test` 12/12; `scrub.py --sample`: 397 MB
   in 7.9 s, 1,239 replacements in 98 files, **732 distinct tokens == the 732 git's own lookup resolves** (only-git 0 /
-  only-ours 0), 186 seven-char replacements read (`.run/public_rewrite/c2_sample.log`, scratch — it prints old hashes).
+  only-ours 0), 186 seven-char replacements read (`scratch:public_rewrite/c2_sample.log`, scratch — it prints old hashes).
   `gate_scan.py --all --worktree --expect-fail`: 112,405 reachable blobs / 16.79 GB in 3 m 13 s, every rule named with its
   count (ghidra/ 42 paths ever, tools/psyq/ 190, dumps 28, archive 3, zips 2, brave.exe 1, the EXE 1+1), 0 strays, 268 ids
   to strip (the shared EMPTY blob excluded), **`audit_public` OK 0 offenders among 6,578 tracked paths**. One more R43 guard
@@ -286,7 +286,7 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   drop rows from the public map; trial #2 matched by construction). **Sequencing law for C4:** the dictionary + ids are
   rebuilt from the FINAL tree right before the clone (4 s + 3 min) — any commit after that invalidates them (the guard
   enforces it). Commit: see below.
-- **2026-09-07 (S87) — C4 the backups and THE REWRITE.** C4a: `.run/public_rewrite/pre-rewrite.bundle` (556 MB, `--all
+- **2026-09-07 (S87) — C4 the backups and THE REWRITE.** C4a: `scratch:public_rewrite/pre-rewrite.bundle` (556 MB, `--all
   --reflog`, `git bundle verify`: complete history, 6 refs) made after the C2 commit. C4b (Drew, R6): WSL had no GitHub
   credentials (password auth refused) → `gh auth login -h github.com -p https -w` (device flow, browser opened by hand — the
   "failed opening a web browser" line is cosmetic, Ctrl-C cancels the login) + `gh auth setup-git`; `Druthulu/BFM-decomp-archive`
@@ -298,7 +298,7 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   excluded) → bare `--no-local` clone (1 pack, 0 loose) → tag deleted (its tip recorded in scratch) → **`run_filter.py`:
   311 s, commit-map 4,032 rows, exactly 1 pruned ("session archive update", ordinal 1712), main 4,032 → 4,031, new tip
   `494fbd3c8`, 1 pack / 0 loose / 500 MB, scrub stats: 72,568 hash replacements, 85 address replacements, 60 trailers dropped,
-  192 binary blobs untouched.** Logs: `.run/public_rewrite/c4c5.log`, `filter.log` (scratch).
+  192 binary blobs untouched.** Logs: `scratch:public_rewrite/c4c5.log`, `filter.log` (scratch).
 - **2026-09-07 (S87) — C5 the verification suite on the rewritten clone — ALL PASS.** `verify_rewrite.py`: **4,031 pairs / 0
   failures** (identities post-mailmap, both timestamps, message == scrub(old), parents with the pruned commit spliced,
   241,734 changed blobs re-derived as git-hash(scrub(old)), 989,166 path removals justified, no purge path survives in any new
@@ -316,7 +316,7 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   <50529377+Druthulu@users.noreply.github.com>`. `build_commit_map.py` → **`docs/commit-map.tsv` (4,032 rows, 1 pruned row of
   zeros, 0 old hashes asserted)** + private `old-to-new.tsv` + `unchanged_commits.txt` (1). `resolve_tokens.py`: **1,238 tokens
   → shortest-unique ≥9-char new hashes in 98 files** (phase-ends 24, logs 20, docs 23, tools 14 — comments/docstrings only,
-  checked; 2 `src/` files — C comments only, checked; `.run/P33/verify` 3, `.run` notes); `--check` 0 remaining; **residue 8
+  checked; 2 `src/` files — C comments only, checked; `scratch:P33/verify` 3, `.run` notes); `--check` 0 remaining; **residue 8
   in 4 tokens: `commit:1712` ×4 (the pruned commit), `commit:orphan-24` ×2, `commit:orphan-26`, `commit:orphan-35` (cited
   commits that exist in no lineage — one is the dropped TEMP commit in tools/verify_worktree.py)**. Defect caught and fixed
   before the commit: the resolver had rewritten `scrub.py`'s self-test fixtures (`commit:0012` etc. are the grammar's own
@@ -328,16 +328,16 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   TRUNCATED, 0 PAD-TAIL`, zero warns) · 06 audit-frontier (1,258 stubs = main's LINKED regions, 0 game-code) · 07 `UNCLAIMED code
   payloads: 0` · 08 report `363214/363214 · 13492113/13492113 · 5820205/5820205 · main 45150/45150`, stubs 0, backlog 0. Total
   ≈14 min. **A content-preserving rewrite changed no tracked-content byte — proven.** Two false starts recorded, both my own
-  instrument: the A5 logs under `.run/P33/verify/` are TRACKED since A5 (I deleted them before the run → dirty tree), and
+  instrument: the A5 logs under `scratch:P33/verify/` are TRACKED since A5 (I deleted them before the run → dirty tree), and
   `run_step` writes `00_tree.log` before the porcelain check runs → step 00 failed on its own log; fixed in `5bc4a5c0ab` (the
-  check now excludes `.run/P33/verify/`). SUMMARY pasted into `docs/verification.md` §2 (the C8 run is now the recorded one; the
+  check now excludes `scratch:P33/verify/`). SUMMARY pasted into `docs/verification.md` §2 (the C8 run is now the recorded one; the
   A5 run is cited by date). Commit: see below.
 - **2026-09-07 (S87) — C9 the final gate, THE FORCE-PUSH (Drew) and the local gc.** Gate on the final `main` + worktree:
   `gate_scan --refs main --worktree` PASS (0 offenders over 16.23 GB, 61 s; `audit_public` OK 6,579 paths); `origin` carried no
   tags. **Drew: `git push --force origin main`** (176,052 objects, 491.5 MiB) → `git fetch --prune origin` → `origin/main ==
   main == e821833986`. Local gc, with two discoveries: (1) `refs/remotes/archive/main` pinned the old lineage → `git remote
-  remove archive` (done here instead of C11); (2) **12 stale linked worktrees** (`.run/S74/wt_*` ×8, `.run/pgate/wt8-9`,
-  `.run/S69_fable3/pgate/wt0`, `~/bfm-verify` — campaign gate scratch from 2026-08-24…09-02, ~12 GB, each a full old-history
+  remove archive` (done here instead of C11); (2) **12 stale linked worktrees** (`scratch:S74/wt_*` ×8, `scratch:pgate/wt8-9`,
+  `scratch:S69_fable3/pgate/wt0`, `~/bfm-verify` — campaign gate scratch from 2026-08-24…09-02, ~12 GB, each a full old-history
   checkout with the SDK/EXE/Ghidra on disk, no process using them) kept 3,729 old commits reachable (a linked worktree's HEAD
   counts) → `git worktree remove --force` ×12 + prune: `rev-list --all` 8,146 → 7,763 (remote) → **4,034 = main**. Then reflog
   expire + `repack -adf --window=250 --depth=50` + prune + a fresh commit-graph (the stale one named pruned commits → fsck
@@ -428,7 +428,7 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   default set gains the story, the timeline and the retrospective; SETUP row (R21). Commit: see below.
 - **2026-09-07 (S87, Max) — F2 the retrospective.** `tools/mine_hindsight.py` (stdlib; the decision-log's `Hindsight`
   bullets AND `### Hindsight` sections — 19 over 79 entries after widening the pattern, the first cut found 11 —, the two
-  "What we believed" sections, 237 deviation rows over 32 PhaseEnds → `.run/P33/hindsight.md`, scratch, `file:line`
+  "What we believed" sections, 237 deviation rows over 32 PhaseEnds → `scratch:P33/hindsight.md`, scratch, `file:line`
   anchored). `docs/retrospective.md`: §1 a turn-by-turn table of belief vs truth with its record (16 rows, from the brief's
   recomp-first to the rewrite rehearsal); §2 eight failures and why each looked right, each with the rule it produced;
   §3 costs with denominators (the 92%-byte-correct/27%-banked measurement, the 250k-token twin waste, the 655k-token agent,
@@ -448,7 +448,7 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   whole closure — the purged EXE, dumps, Ghidra DB, SDK — into the working repo as unreachable objects: `git count-objects`
   read **30 packs / 5.97 GiB / 415,712 objects** (C9 had left one 80 MB pack / 176,056 objects), two sampled old shas
   `cat-file -e` PRESENT, `fsck --unreachable` 13,403 heads; refs/reflogs all on the new lineage, `rev-list --all` == main
-  (4,043). Fix: `probe_github.sh` now fetches into a throwaway bare repo (`.run/public_rewrite/probe_scratch.git`, remote
+  (4,043). Fix: `probe_github.sh` now fetches into a throwaway bare repo (`scratch:public_rewrite/probe_scratch.git`, remote
   `origin`, `--filter=blob:none --depth=1` — commit + trees only; `trap` removes it) and ends with a self-check that names
   any sampled old commit the WORKING repo holds, printing the gc recipe. **Control:** `git count-objects -v` identical
   before and after the fixed run (101 loose / 415,712 in-pack / 30 packs both times), scratch removed, positive control
@@ -471,7 +471,7 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   them deterministically (wiki→wiki = the page name; a chapter → `How-to-AI-decomp-NN-name`; anything else inside the repo →
   `blob/main` / `tree/main` / `raw.githubusercontent.com`; URLs/mailto/anchors untouched; **a dead link is an ERROR** — R43);
   `--selftest` = 12 cases incl. the dead-link negative control (12/12), wired into `make tools-health` after `doc_links`.
-  `tools/wiki_sync.sh [--push]` — render into `.run/wiki/render/` → clone/fast-forward `BFM-decomp.wiki.git` under `.run/wiki/`
+  `tools/wiki_sync.sh [--push]` — render into `scratch:wiki/render/` → clone/fast-forward `BFM-decomp.wiki.git` under `scratch:wiki/`
   → REPLACE the wiki's pages (the repo is the source of truth) → `git status --short`; `--push` is Drew's (R6). The wiki repo
   exists only after the flip AND the first page is created in the GitHub UI — until then the dry run renders + lists (exit 0;
   measured: **25 pages, 264 relative links rewritten, "not clonable yet … dry run OK"**) and `--push` refuses (exit 2).
@@ -504,13 +504,13 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   underscore, as every real gcc macro/function cited has. **Final census:** `[2.7.2]` 79 · `[2.8.1 pm]` 55 · `[repo]` 1 ·
   undecided 0; `--verify` 0 disagreements; `--controls` 6/6; second write 0 files. Wiring (R21): Makefile `tools-health`
   (`--check` after `cookbook_index --check`), `.github/workflows/no-rom.yml` audits step, `doc_links` default set, SETUP row +
-  the P33 E3 section. `make tools-health` re-run with the new line: **`tools-health: OK — sigs fresh; corpus(+resident) + cdecl + binaries + report(lint+dedup) + cookbook-index all green.` (EXIT=0)** (`.run/P33/e3_tools_health.log`);
+  the P33 E3 section. `make tools-health` re-run with the new line: **`tools-health: OK — sigs fresh; corpus(+resident) + cdecl + binaries + report(lint+dedup) + cookbook-index all green.` (EXIT=0)** (`scratch:P33/e3_tools_health.log`);
   `doc_links --strict` PASS (41 documents, 301 links, 0 broken). Gotcha, recorded: the first tools-health run was KILLED by the
   harness's low-memory guard during the report step (a transient spike; 29 GB available afterwards) — and the process table
   held **8 orphaned `tools/permuter/run_masked.py` workers from a closed phase, 49 h old (parent PID 18)**, stopped by PID
   (never `pkill -f` with a literal the calling shell carries); the foreground re-run passed. Commit: see below.
 - **2026-09-07 (S88, Max) — E4 xsig packaged: `tools/xsig/` + the standalone repo.** The Phase-21 cross-project dedup
-  probe's library (`.run/xdedup/xsig.py`, 2026-06-25) and its four driver scripts folded into ONE stdlib file,
+  probe's library (`scratch:xdedup/xsig.py`, 2026-06-25) and its four driver scripts folded into ONE stdlib file,
   `tools/xsig/xsig.py` (library + CLI `sign-s | sign-objdump | cross | verify | selftest`; `compare()` = the
   instruction-by-instruction diff a score cannot replace — opcode/register/immediate/length, R63), with `README.md` (the
   recorded worked example: BFM × Xenogears + Vagrant Story = 103 hits, all PsyQ library/BIOS — libapi 34, libcd 14, libetc
@@ -528,12 +528,12 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   format; and a linked listing puts the address at column 0 (an object listing indents it) — the instruction regex is
   `^\s*`. Sibling-repo URLs in the README taken from the reference clones' `git remote get-url origin`, not from memory.
   Wiring (R21): the tests in `make tools-health` (`xsig tests: OK (8)`) + the CI `audits` job; `tools/xsig/README.md` in
-  `doc_links`' default set (`--strict` PASS); SETUP row + the P33 E4 section. **The standalone repo:** `.run/P33/xsig-repo/`
+  `doc_links`' default set (`--strict` PASS); SETUP row + the P33 E4 section. **The standalone repo:** `scratch:P33/xsig-repo/`
   = `xsig.py`, `README.md`, `LICENSE`, `tests/` (+ `.gitignore`), `git init`, the repo-local NOREPLY identity (the global
   identity DIFFERS and was never used), the tests run there with the SYSTEM `python3` (self-contained, no venv), one
-  initial commit — **Drew creates `Druthulu/xsig` on GitHub (EMPTY) and pushes** (`git -C .run/P33/xsig-repo remote add
+  initial commit — **Drew creates `Druthulu/xsig` on GitHub (EMPTY) and pushes** (`git -C scratch:P33/xsig-repo remote add
   origin … && git push -u origin main`). `make tools-health` re-run with the new line: **`tools-health: OK — sigs fresh; corpus(+resident) + cdecl + binaries + report(lint+dedup) + cookbook-index all green.` (EXIT=0)**
-  (`.run/P33/e4_tools_health.log`). Commit: see below.
+  (`scratch:P33/e4_tools_health.log`). Commit: see below.
 - **2026-09-07 (S88, Max) — E5 the permuter upstream PR branch + `docs/permuter-ils.md` — IN FULL (Drew's call).**
   Scratch clone of `simonlindholm/decomp-permuter` at `main` `41bd0bfc` (2026-09-05; 39 commits past our pin `b44b0622`) →
   branch **`reloc-masked-scorer`**, one commit under the noreply identity: `src/reloc_scorer.py` (`RelocMaskedScorer`, a
@@ -547,7 +547,7 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   the listing, since `get_arch` reads ident + e_machine). **Verified at the commit:** 10/10; `black --check` clean;
   `mypy` = upstream's baseline (5 pre-existing: `toml` stubs, `Levenshtein`, `helpers.py` Any — none added, checked by
   stashing); `./run-tests.sh`: only upstream's `test_perm` fails (needs `mips-linux-gnu-gcc`); **the real permuter end to
-  end** (`.run/P33/permuter-e2e/`: our `compile.sh`, `settings.toml` with `objdump_command = "mipsel-linux-gnu-objdump
+  end** (`scratch:P33/permuter-e2e/`: our `compile.sh`, `settings.toml` with `objdump_command = "mipsel-linux-gnu-objdump
   -drz -m mips:4300"` because upstream looks for `mips-linux-gnu-objdump`): base == target → base score 0 →
   `--stop-on-zero`; **the floor in miniature** — `other()` (5 ins) with its `xor` operands swapped: reloc-masked base 4 →
   **score 0 at iteration 256** (<40 s, `-j4`; the winner restored `(a * 3) ^ (b >> 2)`), while the DEFAULT scorer read the
@@ -562,7 +562,7 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   §3 the issue text for PR-2 (a configurable `symbol_regex`), §4 the ILS warm-restart recipe and its five guards
   (`func_80148094` 72 → 36 over ~8 restarts; hidden pins re-hidden per cycle; refused-cycle abort R61; comment strip;
   flushed stdout R55; winner ≠ bank), §5 related. SETUP: row + the P33 E5 section (R21). **Drew:** fork upstream,
-  `git -C .run/P33/permuter-upstream push -u fork reloc-masked-scorer`, open the PR (the commit message is the
+  `git -C scratch:P33/permuter-upstream push -u fork reloc-masked-scorer`, open the PR (the commit message is the
   description), file the issue. Commit: see below.
 - **2026-09-07 (S88, Max) — E6 `docs/matching-drafter-pipeline.md`, the drafter write-up.** Distilled from
   `docs/gen2-mips-matching-model.md` (every measurement of the local-model tier, 2026-06-29 → 07-08) and
@@ -603,7 +603,7 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
 - **2026-09-07 (S88, after the checkpoint) — the outward pushes, at Drew's instruction ("git is authed so you can create new
   repo and push for the xsig stuff. do that. then fork the permuter and push up, but let me do the PR").** R6's "Claude never
   pushes" was waived by the owner for these two actions. (1) **`Druthulu/xsig` created PUBLIC and pushed** (`gh repo create
-  --source .run/P33/xsig-repo --push`; `main` = `c8d862c`, the noreply identity; tests re-run with the system python before the
+  --source scratch:P33/xsig-repo --push`; `main` = `c8d862c`, the noreply identity; tests re-run with the system python before the
   push: OK). (2) **`simonlindholm/decomp-permuter` forked** (`gh repo fork --clone=false` → `Druthulu/decomp-permuter`) and the
   branch **`reloc-masked-scorer` pushed** (`f276733`). Before the push, a plain-style pass at Drew's request so the submission
   reads as ordinary contributor work (upstream has no CONTRIBUTING file and no AI policy in its README or workflows — checked):
@@ -647,11 +647,11 @@ Mid-phase rules check after every 4 completed tasks (P6). Commit banked artifact
   maspsx); presets: **no create button in the UI** (the frontend only reads them; `lib/api.ts` has no create call) — decomp.me's
   maintainers create them from the `create-or-update-a-compiler-preset.md` issue template; `name`/`platform` immutable, no owner
   delete (405) → prove before requesting; the ready-to-paste issue is in the doc's §5.
-  The tool rebuilds that directory under `.run/decompme/` (tarball sha256 `aca64479…`, maspsx from the submodule store, the
+  The tool rebuilds that directory under `scratch:decompme/` (tarball sha256 `aca64479…`, maspsx from the submodule store, the
   wrapper verbatim), runs the backend's two commands on a self-contained TU and compares the function's words to the
   image-derived target (`verbatim_target_s.py`), with our pipeline as the control and a one-component-at-a-time attribution
   (C1 cc1, C2 maspsx). **Recorded: decomp.me replica BYTE-IDENTICAL on all 26 words of `func_80018F20`; control identical; C1/C2
-  identical text; PASS** (`.run/P33/e1/decompme_replica.log`). Controls: `-O1` → FAIL with the words (rc 1); empty-body TU →
+  identical text; PASS** (`scratch:P33/e1/decompme_replica.log`). Controls: `-O1` → FAIL with the words (rc 1); empty-body TU →
   control fails first (rc 3). `--upstream`: pins UNCHANGED. Instrument slip caught by its own control (R40): the first
   comparison read gas's 16-byte `.text` padding as a difference. The maspsx delta (4 commits) is gated on aspsx < 2.30; old-gcc
   0.13→0.17 touched build scripts + cdk patches only. Doc: the fields, the flag rationale, the measured toolchain table, the
@@ -732,7 +732,7 @@ B1–B9/C3, C1–C9, D1–D5, F1–F3, E3–E6, G1 completed and C10 in progress
 Virtual Agent "Clear cached views" flow (runbook §11); run `tools/public_rewrite/probe_github.sh` daily until PASS (S89 run: 31 of 33 ALIVE); (4) DONE by Claude at
 Drew's instruction: `Druthulu/xsig` is public (`c8d862c`); (5) DONE — PR simonlindholm/decomp-permuter#213 opened and issue #214 filed by Drew; (6) after PASS: the flip chain (§3.3) —
 **the next session starts here (Drew's instruction).** **Every commit cites NEW
-hashes only** (the history was rewritten; `docs/commit-map.tsv` maps ordinals → new hashes; the scratch `.run/public_rewrite/`
+hashes only** (the history was rewritten; `docs/commit-map.tsv` maps ordinals → new hashes; the scratch `scratch:public_rewrite/`
 holds the old ones and stays until the probe passes). **Never `git clean -x`** (CLAUDE.md fail-safe).
 
 ### 0a. RE-CHARTER (Drew, 2026-09-07, S89): Phase 33 CLOSES NOW on what is done; the flip-gated remainder is PHASE 34; Gen3 opens at PHASE 35
@@ -747,7 +747,7 @@ milestone = Phase 33's original items 2–4; closes at **v2.0.0 = Gen2 EXIT**). 
    Push the local commits (`git push origin main`) and confirm both Actions workflows are green on the push.
 1. **C10 the flip:** GitHub → Settings → General → Danger Zone → Change visibility → Public. Then `gh api repos/Druthulu/BFM-decomp --jq
    .private` → `false`; `tools/public_rewrite/probe_github.sh --after-flip`; Actions tab green. Enable Settings → General → Features → Wikis.
-2. **E1 (decomp.me, ~20 min; the issue text in `docs/decompme-preset.md` §5 is written in a developer's voice — edit freely, no AI acknowledgement):** the six steps in `docs/decompme-preset.md` §5 / checkpoint §3 — scratch from `.run/decompme/drew_bundle/`
+2. **E1 (decomp.me, ~20 min; the issue text in `docs/decompme-preset.md` §5 is written in a developer's voice — edit freely, no AI acknowledgement):** the six steps in `docs/decompme-preset.md` §5 / checkpoint §3 — scratch from `scratch:decompme/drew_bundle/`
    (100% expected) → the preset-request issue on `decompme/decomp.me` → the manual search (`Musashi`, `Brave Fencer`, `SLUS-00726`,
    `SLUS_007`) → send Claude the scratch URL, the issue URL, the search result.
 3. **E2 (Archipelago; the message in `docs/outreach/archipelago.md` §4 is written in a developer's voice — edit freely, no AI acknowledgement):** open the GitHub issue on `AegeusEvander/Brave-Fencer-Musashi-AP-World` with `docs/outreach/archipelago.md` §4
@@ -762,8 +762,8 @@ milestone = Phase 33's original items 2–4; closes at **v2.0.0 = Gen2 EXIT**). 
    --add-topic psx --add-topic psyq --add-topic dedup --add-topic reverse-engineering -h https://github.com/Druthulu/BFM-decomp`;
    delete the fork `Druthulu/decomp-permuter` (`gh repo delete Druthulu/decomp-permuter --yes`; the patch stays tracked in-tree);
    post the tools announcement from `docs/outreach/tools-announcement.md` in your own words.
-6. **Tell Claude "flip chain done"** → Claude runs C11 (aftercare: other clones reset, `gh auth logout`, `.run/public_rewrite/` +
-   `.run/objdiff/` deleted, `.run/` pruned, DIGEST/decision-log entries) → then G2 (the PhaseEnd v2.0.0, Tier 1, gate 2 — you confirm the
+6. **Tell Claude "flip chain done"** → Claude runs C11 (aftercare: other clones reset, `gh auth logout`, `scratch:public_rewrite/` +
+   `scratch:objdiff/` deleted, `.run/` pruned, DIGEST/decision-log entries) → then G2 (the PhaseEnd v2.0.0, Tier 1, gate 2 — you confirm the
    milestone, commit and push `main --tags`).
 
 ### 1. Where we are
@@ -775,9 +775,9 @@ under `docs/wiki/` + the 13 how-to chapters under `docs/how-to-ai-decomp/`, `too
 `doc_links` DEFAULT_GLOBS; `954362c81e` + `0cf971d1f4`), **E3 (S88: `docs/gcc-2.7.2-map/README.md` + `tools/gccmap_cites.py`
 + `cite_overrides.tsv`; all 135 map citations tagged `[2.7.2]`/`[2.8.1 pm]`/`[repo]` — 79/55/1 — verified, controls 6/6;
 `50c1b69e4d`), **E4 (S88: `tools/xsig/` — `xsig.py` library+CLI, README with the Phase-21 worked example, MIT LICENSE,
-`tests/` from a game-free fixture at two link addresses, 8/8; in tools-health + CI; the standalone copy at `.run/P33/xsig-repo/`
+`tests/` from a game-free fixture at two link addresses, 8/8; in tools-health + CI; the standalone copy at `scratch:P33/xsig-repo/`
 with one commit under the noreply identity — Drew creates `Druthulu/xsig` EMPTY and pushes; `9c4d32d651`), **E5 (S88: the
-upstream PR branch `reloc-masked-scorer` in `.run/P33/permuter-upstream/` + its tracked copy
+upstream PR branch `reloc-masked-scorer` in `scratch:P33/permuter-upstream/` + its tracked copy
 `tools/permuter/upstream/0001-reloc-masked-scorer.patch` + `docs/permuter-ils.md`; 10/10 tests, black clean, mypy at
 upstream's baseline, the real permuter 4 → 0 in 256 iterations where the default scorer read 3,585 — Drew pushes the branch
 to his fork and opens the PR + files the issue; `bf002f84d2`), **E6 (S88: `docs/matching-drafter-pipeline.md` — the
@@ -805,27 +805,27 @@ Support ticket **FILED 2026-09-07 as #4736982** (S89, via the Virtual Agent "Cle
   "holds 0 of 33" now). The probe's positive control was also corrected to check the PUSHED tip (`origin/main`), not the local
   `main` — an unpushed local commit had failed the control for a reason unrelated to the purge.
 - **Scratch now PUSHED (both regenerable — the xsig copy from `tools/xsig/`, the branch from the tracked patch via `git am`):**
-  `.run/P33/xsig-repo/` = `https://github.com/Druthulu/xsig` `main`; `.run/P33/permuter-upstream/` = the fork's branch
-  `reloc-masked-scorer` (2 commits) + the dev venv; `.run/P33/permuter-e2e/` is the demo dir.
-- **Scratch to keep until the probe passes, then delete (C11):** `.run/public_rewrite/` (dict.json, mailmap, rom_blob_ids,
+  `scratch:P33/xsig-repo/` = `https://github.com/Druthulu/xsig` `main`; `scratch:P33/permuter-upstream/` = the fork's branch
+  `reloc-masked-scorer` (2 commits) + the dev venv; `scratch:P33/permuter-e2e/` is the demo dir.
+- **Scratch to keep until the probe passes, then delete (C11):** `scratch:public_rewrite/` (dict.json, mailmap, rom_blob_ids,
   old-to-new.tsv, unchanged_commits.txt, old_tag_tip.txt, the rewritten bare clone `repo.git`, the bundle `pre-rewrite.bundle`
-  556 MB, the trial logs; the probe's `probe_scratch.git` is created and deleted per run); `.run/objdiff/` (the objdiff-cli
-  3.8.1 validator); `.run/P33/hindsight.md`; `.run/wiki/` (the render dir; later the wiki clone — regenerable). Disk ≈ 18 GB
+  556 MB, the trial logs; the probe's `probe_scratch.git` is created and deleted per run); `scratch:objdiff/` (the objdiff-cli
+  3.8.1 validator); `scratch:P33/hindsight.md`; `scratch:wiki/` (the render dir; later the wiki clone — regenerable). Disk ≈ 18 GB
   free of 75 before Drew's gc (+6 GB after it).
 - **Contract state:** unchanged since C8 — `docs/verification.md` §2 quotes the C8 run (218/218 clean fleet, sdk-dual OK,
   tools-health OK 0 PAD-TAIL, UNCLAIMED 0, report 100.00/100.0/100.0, stubs 0). `make tools-health` at the F3 close (S88, after
-  the `wiki_render --selftest` line was added): **`tools-health: OK — sigs fresh; corpus(+resident) + cdecl + binaries + report(lint+dedup) + cookbook-index all green.` (EXIT=0)** (`.run/P33/f3_tools_health.log`). `tools/doc_links.py
+  the `wiki_render --selftest` line was added): **`tools-health: OK — sigs fresh; corpus(+resident) + cdecl + binaries + report(lint+dedup) + cookbook-index all green.` (EXIT=0)** (`scratch:P33/f3_tools_health.log`). `tools/doc_links.py
   --strict` PASS at the S88 close: 45 documents, 318 relative links, 0 pending, 0 broken; `docs/doc_links_pending.txt` is EMPTY — keep it so;
   any new forward link must be listed there with its creating task (gate 2 requires empty). `tools/wiki_render.py --selftest`
   12/12; `tools/wiki_sync.sh` dry run: 25 pages, 264 links rewritten, "not clonable yet … dry run OK" (exit 0).
   `tools/gccmap_cites.py --check` OK / `--verify` 0 disagreements / `--controls` 6/6 (needs both `tools/reference/` trees —
   gitignored; `--check` alone is textual and is what CI and tools-health run); `tools/xsig/tests/test_xsig.py` 8/8 (in
-  tools-health + CI); `make tools-health` at the E4 close: `tools-health: OK — sigs fresh; corpus(+resident) + cdecl + binaries + report(lint+dedup) + cookbook-index all green.` (EXIT=0) (`.run/P33/e4_tools_health.log`); at the E3 close:
-  `tools-health: OK — sigs fresh; corpus(+resident) + cdecl + binaries + report(lint+dedup) + cookbook-index all green.` (EXIT=0) (`.run/P33/e3_tools_health.log`).
+  tools-health + CI); `make tools-health` at the E4 close: `tools-health: OK — sigs fresh; corpus(+resident) + cdecl + binaries + report(lint+dedup) + cookbook-index all green.` (EXIT=0) (`scratch:P33/e4_tools_health.log`); at the E3 close:
+  `tools-health: OK — sigs fresh; corpus(+resident) + cdecl + binaries + report(lint+dedup) + cookbook-index all green.` (EXIT=0) (`scratch:P33/e3_tools_health.log`).
 - **Generated, never typed (R51):** `docs/progress.json`, the README block, `docs/badges/*.json`, `docs/story-timeline.md/.svg`,
   `docs/commit-map.tsv`, `config/ghidra/ROSTER.md`, `docs/progress*.md`, `docs/cookbook-index.md` — regenerate with
   `make report BINARY=main`, `tools/timeline.py`, `tools/ghidra_roster.py`, `tools/cookbook_index.py`. The rendered wiki
-  (`.run/wiki/render/`) is derived from `docs/wiki/` + `docs/how-to-ai-decomp/` by `tools/wiki_render.py` — edit the sources.
+  (`scratch:wiki/render/`) is derived from `docs/wiki/` + `docs/how-to-ai-decomp/` by `tools/wiki_render.py` — edit the sources.
 - **Open decisions for Drew (defaults in force):** (the Support ticket is filed: #4736982, 2026-09-07); `docs/history/project_architect_v1.3.0.md` KEPT (THIRD_PARTY links the repo); bare session UUIDs
   in checkpoint prose NOT scrubbed (375 across history, 68 at HEAD; no `claude.ai` URL exists); the stash not mirrored to the
   archive (the bundle has it). F3's scope is RESOLVED (full, Drew 2026-09-07).
@@ -851,7 +851,7 @@ Support ticket **FILED 2026-09-07 as #4736982** (S89, via the Virtual Agent "Cle
    `docs/gen3-handoff.md`, `docs/decompme-preset.md` + `tools/decompme_replica.sh`). **E2's document (`docs/outreach/archipelago.md`) is DONE too (S89) — nothing is left for Claude before the probe passes;
    the daily probe is the only pre-flip action.**
 3. **After the probe PASSES (Drew):** C10 the flip (Settings → Change visibility → Public, only with D/E/F landed) → **E1, Drew's
-   six steps (~20 min; the paste-ready bundle is `.run/decompme/drew_bundle/` — regenerate with `tools/decompme_replica.sh`
+   six steps (~20 min; the paste-ready bundle is `scratch:decompme/drew_bundle/` — regenerate with `tools/decompme_replica.sh`
    then the commands in the E1 log entry if `.run/` was pruned):** (1) log in to decomp.me with GitHub; (2) decomp.me/new →
    PlayStation, `gcc2.7.2-psx`, preset Custom; Target assembly = `1_target_asm.s`, Context = `2_context.c`, create, Source =
    `3_source.c`; (3) Compiler options → paste `4_compiler_flags.txt` → compile → must read 100%; (4) open an issue on
@@ -866,12 +866,12 @@ Support ticket **FILED 2026-09-07 as #4736982** (S89, via the Virtual Agent "Cle
    frogress_upload.py --push`) → **the wiki push** (Drew: create the first page in the GitHub UI, then `tools/wiki_sync.sh
    --push`; verify the pages render and the sidebar links resolve) → **C11** (other clones: `git fetch origin && git reset
    --hard origin/main && git reflog expire --expire=now --all && git gc --prune=now`, never `git pull`; `gh auth logout`; delete
-   `.run/public_rewrite/` + `.run/objdiff/`; prune `.run/`; DIGEST §0/§1 + decision-log entries — the P33 entry is written at C11,
+   `scratch:public_rewrite/` + `scratch:objdiff/`; prune `.run/`; DIGEST §0/§1 + decision-log entries — the P33 entry is written at C11,
    R31) → **G2** (Tier 1: prompt for Max, present
    the milestone evidence, WAIT for gate 2; then `PhaseEnd_Phase33.md` v2.0.0 with the rule candidates (a)–(h), `CURRENT_PHASE.md`
    → `phase-ends/logs/Phase33.md`, DIGEST §0/§2/§3 appended, the annotated `v2.0.0` tag; Drew pushes `main --tags`).
 
-### 4. Files touched — S89 (2026-09-07): `docs/outreach/archipelago.md` (NEW), `docs/memory-map.md` (dow row + dayCounter u16, patch-site functions, the Time-Sanity hook row, the historic inconsistency, Q#13 answered), `docs/public-flip-runbook.md` §11 (the Activity-view finding, the ticket route, #4736982), `phase-ends/CURRENT_PHASE.md`, `tools/decompme_replica.sh` (NEW), `docs/decompme-preset.md` (NEW), `tools/doc_links.py` (default set), `.gitignore` (`.run/P33/e1/` log allowlist), `docs/SETUP.md` (§6.5, maspsx rows, 2 inventory rows, P33 E1 section, ledger row 14); evidence `.run/P33/e1/decompme_replica.log` (tracked), `.run/decompme/` (scratch: the 0.13 tarball, maspsx 86ccd7d8, the probe dirs), `.run/P33/activity_all.txt` (scratch).
+### 4. Files touched — S89 (2026-09-07): `docs/outreach/archipelago.md` (NEW), `docs/memory-map.md` (dow row + dayCounter u16, patch-site functions, the Time-Sanity hook row, the historic inconsistency, Q#13 answered), `docs/public-flip-runbook.md` §11 (the Activity-view finding, the ticket route, #4736982), `phase-ends/CURRENT_PHASE.md`, `tools/decompme_replica.sh` (NEW), `docs/decompme-preset.md` (NEW), `tools/doc_links.py` (default set), `.gitignore` (`scratch:P33/e1/` log allowlist), `docs/SETUP.md` (§6.5, maspsx rows, 2 inventory rows, P33 E1 section, ledger row 14); evidence `scratch:P33/e1/decompme_replica.log` (tracked), `scratch:decompme/` (scratch: the 0.13 tarball, maspsx 86ccd7d8, the probe dirs), `scratch:P33/activity_all.txt` (scratch).
 
 ### 4b. Files S88 touched (11 commits after the F2 tip: the eight task commits, the checkpoint, the outward pushes, this update)
 Tools (new): `tools/wiki_render.py`, `tools/wiki_sync.sh`, `tools/gccmap_cites.py`, `tools/xsig/` (xsig.py, README, LICENSE,
@@ -884,9 +884,9 @@ cites tagged in place), `docs/SETUP.md` (the probe clause in the public_rewrite 
 wiki_render/wiki_sync/gccmap_cites/xsig/the permuter patch/permuter-ils/drafter-pipeline/gen3-handoff; the P33 F3, E3, E4, E5, E6, G1
 sections), `docs/public-flip-runbook.md` (§11: the R57 probe paragraph; the wiki push step),
 `docs/doc_links_pending.txt` (10 entries mid-task → EMPTY), `phase-ends/CURRENT_PHASE.md` (F3, E3–E6, G1 ticked; the S88 preflight + six task log
-entries; this block). Evidence: `.run/P33/f3_tools_health.log`, `.run/P33/e3_tools_health.log`, `.run/P33/e4_tools_health.log`, `.run/wiki/render/`
-(regenerable), `.run/P33/xsig-repo/` (the standalone copy, one commit), `.run/P33/permuter-upstream/` (the upstream clone +
-branch + dev venv), `.run/P33/permuter-e2e/` (the demo dir). The plan file:
+entries; this block). Evidence: `scratch:P33/f3_tools_health.log`, `scratch:P33/e3_tools_health.log`, `scratch:P33/e4_tools_health.log`, `scratch:wiki/render/`
+(regenerable), `scratch:P33/xsig-repo/` (the standalone copy, one commit), `scratch:P33/permuter-upstream/` (the upstream clone +
+branch + dev venv), `scratch:P33/permuter-e2e/` (the demo dir). The plan file:
 `~/.claude/plans/max-effort-set-plan-twinkling-moonbeam.md` (copied below).
 
 ---
@@ -977,7 +977,7 @@ Author identities: `50529377+Druthulu@users.noreply.github.com` ×3,816, `505293
   stale literal). `tools/backlog.py prune` — an address inside a LINKED range counts as closed (derive the ranges from
   `progress._main_linked_ranges()`, R33) so the legacy `func_80062144` row (inside `apicard5`) retires honestly;
   control: a synthetic near-miss at a game-code address must survive. **R32 hole:** `tools/progress.py:944-947`
-  silently drops main (`0/0`, "217 binaries") when the Ghidra-derived `.run/sig.SLUS_007.26.jsonl` is absent — a public
+  silently drops main (`0/0`, "217 binaries") when the Ghidra-derived `scratch:sig.SLUS_007.26.jsonl` is absent — a public
   clone has no Ghidra DB. Fix: `make sig-main` becomes ELF-seeded (`nm` T symbols in main's text range minus the LINKED
   ranges — the `sig-resident` recipe, Makefile:360-374; `tools/sig_image.py` writes the identical schema) and
   `progress.py` reads `sig.SLUS_007.26.jsonl` else `sig.main.jsonl` else **exits non-zero**; control: hide the Ghidra sig,
@@ -990,18 +990,18 @@ Author identities: `50529377+Druthulu@users.noreply.github.com` ×3,816, `505293
   Added to `tools-health` after `sig-main-oracle`, `[skip]` with a message when no SDK dirs exist (a public clone's
   every check IS the WITHOUT leg). This turns the once-regressed hand-only fallback (`config/symbols.us.txt:248`,
   `docs/accelerators.md:654-656`) into a first-class assertion.
-- **A4 `tools/family_hseq.py` regen** (Low): clears the `[warn] .run/family_hseq.json is missing 6 onboarded
+- **A4 `tools/family_hseq.py` regen** (Low): clears the `[warn] scratch:family_hseq.json is missing 6 onboarded
   overlay(s)` line in the P32 tools-health log.
 - **A5 THE RECORDED RUN** (Low to run, Max to read honestly; runs on the committed final tree AFTER Block B, since R22
-  means the verified tree is the published tree): `tools/verify_contract.sh` → `.run/P33/verify/NN_<step>.log` (each
+  means the verified tree is the published tree): `tools/verify_contract.sh` → `scratch:P33/verify/NN_<step>.log` (each
   ending `EXIT=<rc>` + timestamp, the P32 `r22_check.log` shape; aborts on the first non-zero EXIT, R53) + `SUMMARY.md`:
   00 `git rev-parse HEAD` + porcelain (only R23 ghidra churn) · 01 `make check-env` · 02 family_hseq · 03 `make clean &&
   make extract-all JOBS=16 && make check-all JOBS=16` (expect `217 extracted, 0 failed (+ main)` and `check-all: 218
   passed, 0 failed of 218`) · 04 `make sdk-dual` (+ both `.map` files kept) · 05 `make tools-health` (must contain
   `sig-main-oracle: … 0 PHANTOM, 0 TRUNCATED, 0 PAD-TAIL`, corpus(+resident) green, zero `[warn]`) · 06 `make
   audit-frontier` · 07 `make audit-disc` (needs the 4-track disc; residue 0) · 08 `make report` (three 100 lines,
-  `INCLUDE_ASM stubs : 0`, backlog `Open near-misses: 0`) · 09 SUMMARY. `.gitignore` allowlists `.run/P33/verify/`
-  (`*.log *.map *.md *.txt`) exactly like `.run/P32/t4e/`. The evidence is cited by `docs/verification.md` (a public
+  `INCLUDE_ASM stubs : 0`, backlog `Open near-misses: 0`) · 09 SUMMARY. `.gitignore` allowlists `scratch:P33/verify/`
+  (`*.log *.map *.md *.txt`) exactly like `scratch:P32/t4e/`. The evidence is cited by `docs/verification.md` (a public
   "verify it yourself" page: the commands + expected last lines + this run's SUMMARY table) and by the PhaseEnd.
 
 ### Block B — The public build path and the regenerability of everything that leaves git
@@ -1021,7 +1021,7 @@ Author identities: `50529377+Druthulu@users.noreply.github.com` ×3,816, `505293
   `/session archive/`, `/tools/ghidra-ext/*.zip`; header rewritten (H1 in force). `make clean` stops deleting the four
   splat preset headers, which become TRACKED (`include/include_asm.h`, `macro.inc`, `labels.inc`, `gte_macros.inc` are
   generic splat presets, identical for every binary — the ROM-free input CI needs). Verification: `mv extracted
-  .run/extracted.off && make disc-extract` → exit 0, `cmp` of the manifests, EXE sha1 `143dbb89…`; second run prints
+  scratch:extracted.off && make disc-extract` → exit 0, `cmp` of the manifests, EXE sha1 `143dbb89…`; second run prints
   "up to date"; negative controls: `DISC_DIR=/nonexistent` → exit 2; a truncated Track-1 copy → `--verify-disc` FAIL
   with `git diff --exit-code extracted/retail/manifest.*` clean; the run time recorded in SETUP §4.4.
 - **B2 Absolute includes** (xHigh): 34 lines in 19 `src/ov_*/…_jr_*.c` files across 15 binaries (30 `engine_core.h`, 4
@@ -1034,12 +1034,12 @@ Author identities: `50529377+Druthulu@users.noreply.github.com` ×3,816, `505293
   no sudo) → venv + `requirements-python.txt` → `git submodule update --init` → `sha256sum --check
   tools/bin/CHECKSUMS.sha256` + untar each cc1 tarball into its own subdir → `make check-env`. `check-env` gains:
   submodule state, the 4 tracked headers, disc/extracted state. Verification = the "stranger with their own dump"
-  criterion: `git clone --no-local` into `.run/P33/fresh/` → `tools/bootstrap.sh` (single WARN: run disc-extract) →
+  criterion: `git clone --no-local` into `scratch:P33/fresh/` → `tools/bootstrap.sh` (single WARN: run disc-extract) →
   disc symlinked in → `make disc-extract && make extract-all && make check-all` → 218/218.
 - **B4 `tools/fetch_psyq.sh`** (xHigh; OPTIONAL enrichment, never required for byte-identity): what each LINKED region
-  needs — `.run/obj40/{libcd,libetc,libgpu,libmcrd,libc2,libgte}` + `libgs_used` + `snd_used` from PsyQ **4.0** LIBs
+  needs — `scratch:obj40/{libcd,libetc,libgpu,libmcrd,libc2,libgte}` + `libgs_used` + `snd_used` from PsyQ **4.0** LIBs
   (`tools/psyq/lib40/`, sourced from the DTL-S2002 disc — **no public URL is recorded anywhere** → the script REFUSES
-  and accepts `--from DIR`, naming the redump title); `.run/obj42/{apicard_used,libapi42,libpad421}` from the RTL 4.2 7z
+  and accepts `--from DIR`, naming the redump title); `scratch:obj42/{apicard_used,libapi42,libpad421}` from the RTL 4.2 7z
   (archive.org, sha256 recorded) via `psyq_lib_split.py`; `psyq-obj-parser` from the decomp.me compilers release (sha256
   to be ADDED). `Psy-Q_46.zip`, `PSYQ_SDevTC_v4.5.zip`, `conv47/`, the 4.0 Win32 tools feed NO region. **Before
   `tools/psyq/` leaves git:** add sha256 rows for the 20 `lib40/*.LIB` and the `psyq-obj-parser` tarball to
@@ -1058,7 +1058,7 @@ Author identities: `50529377+Druthulu@users.noreply.github.com` ×3,816, `505293
   `ImportAnnotations` → `--proof`: re-export and `cmp` against `config/ghidra/<program>.jsonl` (exit 0 = regenerable) +
   an R9 read-only re-open. **Analysis-noise trap:** export a BASELINE from the rebuilt program BEFORE importing; every
   row present in the baseline is analysis-origin (PsyQ-signature plate comments, `Analysis` bookmarks) → tighten the
-  filter until `cmp` passes; keep `.run/P33/ghidra/<prog>.baseline.diff`; negative control: mutate one field in a copy
+  filter until `cmp` passes; keep `scratch:P33/ghidra/<prog>.baseline.diff`; negative control: mutate one field in a copy
   → the proof must FAIL. Roster: export ALL 129 on-disk programs once, keep in `config/ghidra/` only those with
   hand-authored rows (`config/ghidra/ROSTER.md` generated), proof REQUIRED on `SLUS_007.26` + `resident`, recommended
   on `ov_SC01_077`; protos exported (cheap RE preservation) but marked "rebuild needs the prototype disc". Same change:
@@ -1069,7 +1069,7 @@ Author identities: `50529377+Druthulu@users.noreply.github.com` ×3,816, `505293
   script a silent no-op when Ghidra is not installed (a contributor's session must not try to launch Ghidra).
 - **B6 Dumps** (Low; wording xHigh): `sha1sum dumps/ram_*.bin > dumps/CHECKSUMS.sha1` (28 rows, committed BEFORE the
   `.bin` leave git); `dumps/INDEX.md` rewritten (local-only from P33; hashes; re-capture recipe `tools/ram_probe.py
-  snapshot <name>` → `.run/ram/`, with the honest caveat that a re-capture is a new state snapshot, never byte-identical
+  snapshot <name>` → `scratch:ram/`, with the honest caveat that a re-capture is a new state snapshot, never byte-identical
   to the original); `docs/memory-map.md` Source-index row for the corpus. Verify: `git ls-files dumps` = INDEX +
   CHECKSUMS; `sha1sum --check` 28/28.
 - **B7 No-ROM CI** (xHigh): `.github/workflows/no-rom.yml`, pinned actions, `ubuntu-24.04`, python 3.12, submodules.
@@ -1109,16 +1109,16 @@ B7 → B8 → **A5 (the recorded run on the final tree)** → B9 → Block C.
   at HEAD: 711 resolving citations, 0 word-embedded false hits, `func_800D128C`/`0x800d128c` do not match — replaced
   via dict lookup by the token **`commit:NNNN`** (non-hex inside the first 7 chars so it can never re-match; no
   Markdown/GitHub side effects; `git grep -c 'commit:[0-9]'` is 0 today); NUL-sniff binary skip; idempotent),
-  `run_filter.py` (composes the filter-repo call, refuses to run outside a bare repo under `.run/public_rewrite/`,
+  `run_filter.py` (composes the filter-repo call, refuses to run outside a bare repo under `scratch:public_rewrite/`,
   logs versions + wall time; `--sample` first, R37: must reproduce ≈1,202 hits / 93 files / ≈3 s over HEAD's 395 MB and
   the replaced-token set must equal the 711 citations that `git cat-file -e` resolves), `build_commit_map.py`
   (→ public `docs/commit-map.tsv`: `ordinal  new_hash  author_date  committer_date  subject`, no old hash anywhere —
-  asserted by running scrub over its own output; private `.run/public_rewrite/old-to-new.tsv` for the probe only),
+  asserted by running scrub over its own output; private `scratch:public_rewrite/old-to-new.tsv` for the probe only),
   `resolve_tokens.py` (at HEAD of the adopted checkout: `commit:NNNN` → the unique 9-char new abbreviation, asserted
   by `git cat-file --batch-check`; `--check` asserts zero resolvable tokens remain and lists the orphan residue),
   `verify_rewrite.py` (the pairwise proof, C5), `absent_scan.py` (every blob incl. binaries + every message → 0
   dictionary prefixes, 0 `Claude-Session:`, 0 Gmail strings), `probe_github.sh` (Drew's post-purge probe). All scratch
-  under `.run/public_rewrite/` (never committed; it holds old hashes). Measured budget: regex+lookup 125 MB/s → ≈2.2
+  under `scratch:public_rewrite/` (never committed; it holds old hashes). Measured budget: regex+lookup 125 MB/s → ≈2.2
   CPU-min over 16.8 GB; the filter-repo stream dominates (10–30 min). Disk: 13 GB free → bare `--no-local` clone
   (≈0.6 GB) + bundle (≈0.6 GB), no working-tree copy.
 - **C2 Negative control + dictionary + sample** (xHigh): `gate_scan.py --refs --all --worktree --expect-fail` on the
@@ -1132,10 +1132,10 @@ B7 → B8 → **A5 (the recorded run on the final tree)** → B9 → Block C.
   `983e2add…`, `ghidra_psx_ldr_2026.06.04.zip` `dc57cf1a…`); `docs/public-flip-runbook.md` + `tools/public_rewrite/`;
   a forward-only decision-log entry (R31). Checks: `git ls-files -- <purge paths>` empty; every purge path
   `git check-ignore -q`; the files still on disk; `make check-env` exit 0. Commit immediately (R42).
-- **C4 Backups, then the rewrite** (xHigh; Drew pushes): `git bundle create .run/public_rewrite/pre-rewrite.bundle
+- **C4 Backups, then the rewrite** (xHigh; Drew pushes): `git bundle create scratch:public_rewrite/pre-rewrite.bundle
   --all --reflog` + `git bundle verify`. **Drew:** create `Druthulu/BFM-decomp-archive` EMPTY + private, `git remote add
   archive …`, `git push --mirror archive`; check: `git for-each-ref` vs `git ls-remote archive` identical. Then
-  `git clone --no-local --bare ~/bfm-decomp .run/public_rewrite/repo.git`; delete the tag in the clone; assert the clone
+  `git clone --no-local --bare ~/bfm-decomp scratch:public_rewrite/repo.git`; delete the tag in the clone; assert the clone
   holds only `refs/heads/main` at the prep commit, one pack, zero loose objects; `run_filter.py` = `git filter-repo
   --invert-paths --paths-from-file purge_set.txt --strip-blobs-with-ids rom_blob_ids.txt --blob-callback …
   --message-callback … --prune-empty auto --replace-refs delete-no-add --mailmap …` (never `--prune-empty always`:
@@ -1149,7 +1149,7 @@ B7 → B8 → **A5 (the recorded run on the final tree)** → B9 → Block C.
   4,011 pairs checked. `gate_scan.py --refs --all` → PASS (the same tool that failed in C2). `absent_scan.py` → 0/0/0.
   `git rev-list --count main` = 4,011 and the `%at %ct` lists match with the pruned commit removed. The pre-existing
   empty commit's twin exists.
-- **C6 Adoption in `~/bfm-decomp`** (xHigh): `git fetch .run/public_rewrite/repo.git +refs/heads/main:refs/heads/
+- **C6 Adoption in `~/bfm-decomp`** (xHigh): `git fetch scratch:public_rewrite/repo.git +refs/heads/main:refs/heads/
   main-rewritten`; `git diff --stat main main-rewritten` lists ONLY text files (≈93) and no purge path; `git reset
   --hard main-rewritten` on `main` (the purged paths are untracked+ignored since C3, so they stay on disk); `git status
   --porcelain` empty; `git ls-files | wc -l` equals the clone's tree count; delete `main-rewritten`, `refs/original/…`,
@@ -1242,10 +1242,10 @@ B7 → B8 → **A5 (the recorded run on the final tree)** → B9 → Block C.
   + provenance legend + the gcc-source fetch note + the byte-proof method + the 2.8.1-line-number caveat) and
   `tools/gccmap_cites.py` tagging every `file.c:NNN` cite `[2.7.2]` or `[2.8.1 pm]` against `tools/reference/gcc-2.7.2`
   (`--check` exits 0 when every cite is tagged). Not a standalone repo now (it cites in-repo proofs).
-- **E4 xsig** (xHigh, 0.5): move `.run/xdedup/xsig.py` → `tools/xsig/` (library + CLI `sign-s | sign-objdump | cross |
+- **E4 xsig** (xHigh, 0.5): move `scratch:xdedup/xsig.py` → `tools/xsig/` (library + CLI `sign-s | sign-objdump | cross |
   verify`, MIT `LICENSE`, README with the Xenogears/Vagrant Story/Tomba PsyQ-body hits as the worked example,
   `tests/` with a fixture built from one 10-line C function compiled at two link addresses — no game bytes, no `asm/`
-  dependency). Standalone repo `Druthulu/xsig` prepared under `.run/P33/xsig-repo/`; Drew creates and pushes.
+  dependency). Standalone repo `Druthulu/xsig` prepared under `scratch:P33/xsig-repo/`; Drew creates and pushes.
 - **E5 permuter upstream** (Max, 1): upstream's `Scorer.__init__` gained `ign_branch_targets, objdump_command` after
   our pin, so `tools/permuter/run_masked.py`'s rebind breaks on HEAD; the MIPS symbol wildcard is `"." in field`
   (`scorer.py:66-67`) — the root cause of the nonzero floor for dotless `func_8…` symbols. PR-1: a `RelocMaskedScorer`
@@ -1268,7 +1268,7 @@ B7 → B8 → **A5 (the recorded run on the final tree)** → B9 → Block C.
   atlas + wide-tolerance waves (P31), the last 21 (P32), the flip — each section citing its PhaseEnd and decision-log
   entries by path.
 - **F2 retrospective** (Max, 1.5–2): `tools/mine_hindsight.py` pulls every decision-log `Hindsight` field, the
-  PhaseEnds' "What we believed…" sections and all 32 Deviations tables into `.run/P33/hindsight.md` with `file:line`
+  PhaseEnds' "What we believed…" sections and all 32 Deviations tables into `scratch:P33/hindsight.md` with `file:line`
   anchors; `docs/retrospective.md` folds in the existing `docs/hindsight-study.md` (294 lines) and
   `docs/generic-decomp-package.md` rather than redoing them: what we believed at each turn · what failed and why it
   looked right · what it cost (with denominators) · what we would do sooner · what stayed genuinely hard. R31: cite,
@@ -1313,7 +1313,7 @@ A1 governance ─► A2/A3/A4 instrument fixes ─► B1 disc-extract ─► B2 
   execution); no breadth stretch in this phase warrants Ultracode.
 
 ## Milestone (gate 2 — what Drew confirms)
-1. `.run/P33/verify/SUMMARY.md`: every step EXIT=0 (218/218 clean fleet; `sdk-dual` both legs; oracles green incl.
+1. `scratch:P33/verify/SUMMARY.md`: every step EXIT=0 (218/218 clean fleet; `sdk-dual` both legs; oracles green incl.
    `0 PAD-TAIL`; disc residue 0; report 100.00 / 100.0 / 100.0 with `INCLUDE_ASM 0`, backlog 0) — and C8's re-run on
    the adopted tree.
 2. `gh api repos/Druthulu/BFM-decomp --jq .private` → `false`; `probe_github.sh` exit 0 (old hashes 404); root

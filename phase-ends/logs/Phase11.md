@@ -37,7 +37,7 @@
       Ghidra structural groups, the 2 disagreements benign (differ only in masked address/jump fields — Ghidra's own
       ref-analysis is inconsistent there); byte-gate is the final acceptance for any h_norm candidate.
 - [x] **T6** [xHigh] — **DONE.** `make sig-overlays` signs all 134 overlays @ `0x80128158` (BFS→linear-partition +
-      `detect_code_end` validity bound; 27s). `dup_report --cross` ingests `.run/sig.ov_*.jsonl` (capped top-200 +
+      `detect_code_end` validity bound; 27s). `dup_report --cross` ingests `scratch:sig.ov_*.jsonl` (capped top-200 +
       totals). `docs/duplicates.cross.md`: **h_exact 9366 cross-binary groups / 28.5 MB collapsible**, h_norm 8957 /
       38.3 MB — top group = a 770-ins function byte-identical in **all 134** overlays. The Phase-12/13 work queue.
 - [ ] **T7** [xHigh; PhaseEnd=Max] — 4.7 sha-record + docs note; cookbook §11; SETUP/psyq-worklist/README refresh;

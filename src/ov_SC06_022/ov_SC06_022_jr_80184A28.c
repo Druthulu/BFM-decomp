@@ -4312,7 +4312,7 @@ void func_80186E24(s32 a0)
 /* func_80186EA4 @ ov_SC06_018 (subseg ov_SC06_018_jr_8017C24C) — 124 ins. MATCH.
  *
  * GATE: .venv/bin/python tools/match_one.py func_80186EA4 \
- *         --c .run/wave-s40/ov_SC06_018/func_80186EA4.c \
+ *         --c scratch:wave-s40/ov_SC06_018/func_80186EA4.c \
  *         --asm-subdir asm/ov_SC06_018/nonmatchings/ov_SC06_018_jr_8017C24C
  *
  * ------------------------------------------------------------------ what it is

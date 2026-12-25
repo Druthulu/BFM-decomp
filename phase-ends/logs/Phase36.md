@@ -53,7 +53,7 @@
   main`: **177/177 objects byte-identical untouched; twin checks 32 (0 mismatch); positive control DIFFERS on build/src/800.o — OK**
   (main 0.079 s per object mean, 0.77 s for `800.o`; overlays ~0.14 s). `tools/delever.py --probe --sample 300 --seed 11 -j 12`: **285
   distinct bodies sampled, 283 judged, 1,660 compiles, 151 s wall; rung A identical 53/283; lever-free after rung B 53/283; sites 1,309
-  usable → removed 561 (42.9 %), needed 748 (57.1 %)**; the table is in the log entry below and in `.run/P36/probe/probe_table.md`.
+  usable → removed 561 (42.9 %), needed 748 (57.1 %)**; the table is in the log entry below and in `scratch:P36/probe/probe_table.md`.
 - ☐ **T3** (Max design) — `tools/delever.py` + `tools/delever_cycle.sh`: rungs A/B/C, group testing per TU with per-symbol attribution
   and the 2 % per-body control, shared headers greedy-on-one/verify-on-all (h_text on all), the in-memory snapshot + `inflight.json` as
   the only restore, the ledger keyed alias+tu+function+address, refusals, progress logs, negative controls, selftest with decoys.
@@ -75,20 +75,20 @@
   94 arg-only pins. Milestone item 1 as AMENDED (S104): every survivor marked, counted, attributed.
 - ☑ **T8** (S105) — The gate: `lever_census --selftest` + `--check -j 16 --quiet` wired into `make tools-health` after `verbatim_check
   --strict` (`b3369d027`; `--strict` = the structs phase's finish line by the S104 amendment); `make tools-health` **OK on run 4**
-  (`.run/P36/s105/tools_health_t8d.log`: `lever_census --check: 4,010 pin/asm sites, 4,010 marked !FAKE, 0 UNMARKED — OK`; S1 10,180/10,180;
+  (`scratch:P36/s105/tools_health_t8d.log`: `lever_census --check: 4,010 pin/asm sites, 4,010 marked !FAKE, 0 UNMARKED — OK`; S1 10,180/10,180;
   sdk-dual OK; verbatim strict OK; kit_coverage OK) — runs 1–3 red on the day's own record: three docs without a Reference-index row
   (`lever-progress.tsv`, `readability.md`, `readability-progress.tsv` — rows added), a kit_lint LEAK (the `delever_regen` dictionary row
   named generator families as bare `R22 R23` tokens — reworded), two accelerator entries uncited (P36 S99 → DK-61, P36 S105 → DK-69).
   Published (R75): README line 30 `Levers off (Phase 36, snapshot 2026-09-11): 2,141 register pins and 1,869 asm statements remain in
   1,980 functions (674 distinct bodies), 4,010 of them marked` + `docs/progress.json` `counts.levers`. **Attribution (milestone item 2):**
-  `.run/P36/s105/attribution_check.py` → `4026 counted lever sites, 4026 attributed {rung B 2,620 · S103 933 · T5 450 · S105 22 · S104 1},
+  `scratch:P36/s105/attribution_check.py` → `4026 counted lever sites, 4026 attributed {rung B 2,620 · S103 933 · T5 450 · S105 22 · S104 1},
   0 without an instrument` (at 4,026; the 16 sites f11 removed since carried rung-B markers). `verbatim_check --strict` unchanged.
 - ☑ **T9** (S105) — The record: cookbook **§457** (the S105 move catalog; the `@unstuck(P36)` tag) + **§197-A superseded** (the plain-C
   cure: cast at the shift, nine bodies); `docs/decision-log.md` P36 S99/S101/S104/S105 (R31); `docs/accelerators.md` P36 S99/S101/S105;
   SETUP rows for every tool change (R44–R46, the R22 fixes, the instruction table, the strip fix, the tools-health rung); the Gen3 pages
   date-stamped (`Where-the-project-goes-next` item 2 + the table row, `gen3-standards` §pins-off, `gen3-handoff` item 2); `docs/levers.md`
   rendered at every snapshot (77+ rows); **30,138 stale `@stuck:` header notes above lever-free functions retagged `@unstuck(P36):` in
-  2,693 files** (comment-only; R22 `check-all: 218 passed, 0 failed of 218`, `.run/P36/s105/r22_l.log`; `fe4a62420`); `tool-index` + the
+  2,693 files** (comment-only; R22 `check-all: 218 passed, 0 failed of 218`, `scratch:P36/s105/r22_l.log`; `fe4a62420`); `tool-index` + the
   kit corpus regenerated (`tool_census --check: OK`, `kit_lint: OK`, `kit_coverage: OK`); `doc_links --strict: OK`. **Still owed by name
   (carried to the PhaseEnd, not silently dropped):** the §396(a) asm claim named in the S104 checkpoint — the refuting body was not
   identified in this session's context, so no correction was written (R14: a correction needs its bytes).
@@ -174,7 +174,7 @@ accumulate here as the phase produces them.**
   answered (the decisions above). Plan approved (ExitPlanMode); harness tasks #1–#11 created (R28).
 - **S97 — T0 baseline.** `make clean && make extract-all JOBS=16 && make check-all JOBS=16` → `extract-all: 217 extracted, 0 failed of
   217 (+ main, serial)` · **`check-all: 218 passed, 0 failed of 218`** · `wall=88.46 s user=1384.22 s sys=197.47 s` · `exit=0`
-  (`.run/P36/baseline/r22_t0.log`). Tree clean at `e6d98dd1d` before the run. Headless Ghidra MCP running (2 GB; no RE work planned —
+  (`scratch:P36/baseline/r22_t0.log`). Tree clean at `e6d98dd1d` before the run. Headless Ghidra MCP running (2 GB; no RE work planned —
   stop it via the sentinel at any checkpoint commit, R23). Memory 31 GB (29 available), disk 32 GB free.
 - **S97 — Plan-agent findings carried into T2/T3 (recorded here so a fresh session has them):** (1) a per-candidate `make <obj>` would
   overwrite the baseline object and `.d` in `build/` — extract the recipe once per object (`make -n -W`), replay it with `-o` to scratch
@@ -203,7 +203,7 @@ accumulate here as the phase produces them.**
   volatile 14,000 = 4,883 + 6,510 + 2,607 · builtin 599 = 445 + 0 + 154 · attribute 76 = 76 + 0 + 0; unclassified 0. **Controls (R39):**
   `src/800.c func_800226C0` 45 pins ✓ · `src/shared/ov/func_80178004.h` 26 ✓ · `ov_SC03_006 func_80184034` 3 bare-name pins ✓ ·
   `engine_prelude.h` 0 asm sites (a macro definition only) ✓ — each counted by hand at gate 1 with an independent grep.
-  **The table (2026-09-09; `.run/P36/census/lever_census.{json,txt}`):** A pins 37,720 in 13,279 bodies (1,833 distinct; `$0` 1,337,
+  **The table (2026-09-09; `scratch:P36/census/lever_census.{json,txt}`):** A pins 37,720 in 13,279 bodies (1,833 distinct; `$0` 1,337,
   `$sp` 13, with initializer 5,140, volatile-qualified 136, bare-name 76, spelled `asm(` 210) · B asm 25,096 (barrier 5,835 · launder 5,233
   · keepalive 2,576 · instruction 1,857 [addu 1,103, move 407, la 145, lh 134, addiu 24, RTP_SND 22, …] · gte 6,911 · verbatim-body 2,683;
   14 at file scope) · C volatile 3,139 (cast 2,385 · decl-body 235 · decl-file 517 · param 2) · D bare register 86 · E asm-label 7,428 ·
@@ -231,7 +231,7 @@ accumulate here as the phase produces them.**
   overlay — 134 distinct `h_exact` of 141; `func_80128678` and `func_80155FF8` shared-only, byte-identical fleet-wide) → PERMANENT-VERBATIM;
   `func_80184440` (13 ins, 2 binaries) has an `-O0` frame-pointer prologue around two global stores → DECOMPILE-NOW (a carve into an `-O0`
   unit; a lever until then). `tools/verbatim_check.py --strict`: `verbatim bodies in tree: … in-function sites across 23 routines · manifest
-  rows: 28 (23 of them fleet-wide "ov_*" in-function rows) · no drift` (the literal line is in `.run/P36/baseline/verbatim_check_t1b.log`).
+  rows: 28 (23 of them fleet-wide "ov_*" in-function rows) · no drift` (the literal line is in `scratch:P36/baseline/verbatim_check_t1b.log`).
   The census's `asm-body` kind is structural (the asm statement is the function's only statement; declarations aside) and the manifest
   decides: `verbatim-body` 2,682 sites / 22 routines excluded; `asm-body` 1 site (`func_80184440:DECOMPILE-NOW`) counted — **53,222 sites
   in 15,667 bodies (2,215 distinct)**. README block: `27 hand-written-assembly bodies kept verbatim`; prose + wiki + gen3 docs dated.
@@ -250,7 +250,7 @@ accumulate here as the phase produces them.**
   trampolines) · 8 SDK-VERBATIM (Sony's code, not ours) · 11 DECOMPILE-NOW (compiler-shaped prologue, no hand-asm marker) · 3 UNCERTAIN
   (`$at` present: `func_80026514`, `func_800268D0`, `func_8017E26C` — adjudicate). `verbatim_check --strict`: `verbatim bodies in tree:
   2709 (5 file-scope, 2704 in-function sites across 44 routines) · manifest rows: 49 (23 of them fleet-wide "ov_*" in-function rows) ·
-  no drift` (`.run/P36/baseline/verbatim_check_t1b.log`). The census excludes only PERMANENT/SDK dispositions (by name for `ov_*`
+  no drift` (`scratch:P36/baseline/verbatim_check_t1b.log`). The census excludes only PERMANENT/SDK dispositions (by name for `ov_*`
   rows, by (binary, addr) for concrete ones — `share_census.verbatim_instances` now skips the wildcard rows); DECOMPILE/UNCERTAIN bodies
   are LEVERS: **the phase's number is 53,234 sites in 15,679 bodies (2,227 distinct)** (pins 37,720 + asm statements 15,514, of which
   14 are whole-body asm functions to decompile). README block: `27 hand-written-assembly bodies kept verbatim · 8 Sony library routines
@@ -264,7 +264,7 @@ accumulate here as the phase produces them.**
   main/module objects, the per-object `-O0` overrides, the twin rule); a candidate compiled IN PLACE (objects carry the source path as an
   STT_FILE symbol) with `-o`/`-MF` redirected to scratch, the file restored from the in-memory snapshot after every compile; verdict =
   whole-object byte equality with `build/`'s object of the T0 fleet run. **Calibration:** `177/177 objects byte-identical untouched;
-  twin checks 32 (0 mismatch); positive control DIFFERS on build/src/800.o; 2.3 s — OK` (`.run/P36/delever/calibration.json`; two
+  twin checks 32 (0 mismatch); positive control DIFFERS on build/src/800.o; 2.3 s — OK` (`scratch:P36/delever/calibration.json`; two
   instrument findings on the way: a control injected BEFORE the declarations is a C89 parse error, so it goes at the end of the body;
   gcc 2.7.2 reports errors without the word "error" and the assembler floods stderr with `$at` warnings — the error filter keeps
   every non-warning line, R103). *The engine* (`tools/delever.py`): positional rewrites per class at the census's line/col on the raw
@@ -272,7 +272,7 @@ accumulate here as the phase produces them.**
   worker per file), **shared headers SERIAL after the TU phase** — the dry run's three "compile errors" were two workers' candidates
   crossing inside one includer (a header edit reaches every includer: the campaign tool must never compile a TU while any header it
   includes is being edited). A no-op edit is REFUSED (an identical object would prove nothing, R37).
-  **The probe (`--probe --sample 300 --seed 11 -j 12`; `.run/P36/probe/`):** 285 distinct bodies (one exemplar per normalized class,
+  **The probe (`--probe --sample 300 --seed 11 -j 12`; `scratch:P36/probe/`):** 285 distinct bodies (one exemplar per normalized class,
   stratified by binary kind × site count × class mix, topped up for the `$0`/initializer/instruction/cast/register/launder/keep-alive
   features), 283 judged (2 NOTHING-USABLE), **1,660 compiles, 151 s wall, 0.225 s per compile, 5.87 compiles per body**.
 
@@ -347,8 +347,8 @@ accumulate here as the phase produces them.**
   134); headers: 371 drawable files. **Next in this task:** the end-to-end batch `LABEL_PREFIX=t3_ TASK=T3 tools/delever_cycle.sh 1 1 300 tus
   ov_SC04_011` (apply → R22 → census → log → commit), then the checkpoint refresh.
 
-- **2026-09-09 — T3 batch `t3_tus1`** (`.run/P36/delever/run_t3_tus1.log`, `batch_t3_tus1.json`, `apply_t3_tus1.log`; apply 101 s wall): `delever: batch t3_tus1 — 18 files (TUs; 18 drawable) · 176 bodies: 44 lever-free, 130 residue, 2 refused · sites removed 215 / needed 320 / refused 5 / deferred 0 · replays 0 (0 disagreed) · compiles 657 in 101 s wall · final 18/18 identical · written 18 files` → R22 (`.run/P36/baseline/r22_t3_tus1.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=117.23 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 53,035 sites in 15,638 bodies (2,246 distinct) · marked !FAKE 312 · UNMARKED 52,723` — committed `cd24727dd` (its message and its log entry were written by the cycle with an EMPTY verify line and the coverage line: the script's `^delever:` grep missed the timestamped line and its `final X/X` check passed VACUOUSLY on the empty string (R32/R85) — both fixed in the script, the entry rewritten here from the tool's own logs, R66; the cycle had also inserted its entries AFTER the checkpoint block — it now inserts before it). Needed by the oracle's word: DIFFERS 320, COMPILE-ERROR 0, COMPILE-CRASH 0 (the launder-assignment rewrite ended the probe's crash class); by kind: pin 194 needed / 179 removed, launder 46 / 3, barrier 40 / 9, keepalive 13 / 5, instruction 14 / 3 rewritten, cast 11 / 12, decl-body 1 / 3, decl-file 1 / 1 (a file-scope `volatile` came off byte-identical). The batch's long pole: `ov_SC04_011_jr_8017D494.c` (76 bodies, one worker) — phases now start the longest files first.
-- **2026-09-09 — T3 batch `t3_tus2`** (`.run/P36/delever/run_t3_tus2.log`, `batch_t3_tus2.json`): `delever: batch t3_tus2 — 1 files (TUs; 1 drawable) · 2 bodies: 0 lever-free, 1 residue, 1 refused · sites removed 2 / needed 2 / refused 1 / deferred 0 · replays 0 (0 disagreed) · compiles 6 in 3 s wall · final 1/1 identical · written 1 files` → R22 (`.run/P36/baseline/r22_t3_tus2.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=101.55 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 53,033 sites in 15,638 bodies (2,246 distinct) · marked !FAKE 310 · UNMARKED 52,723`.
+- **2026-09-09 — T3 batch `t3_tus1`** (`scratch:P36/delever/run_t3_tus1.log`, `batch_t3_tus1.json`, `apply_t3_tus1.log`; apply 101 s wall): `delever: batch t3_tus1 — 18 files (TUs; 18 drawable) · 176 bodies: 44 lever-free, 130 residue, 2 refused · sites removed 215 / needed 320 / refused 5 / deferred 0 · replays 0 (0 disagreed) · compiles 657 in 101 s wall · final 18/18 identical · written 18 files` → R22 (`scratch:P36/baseline/r22_t3_tus1.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=117.23 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 53,035 sites in 15,638 bodies (2,246 distinct) · marked !FAKE 312 · UNMARKED 52,723` — committed `cd24727dd` (its message and its log entry were written by the cycle with an EMPTY verify line and the coverage line: the script's `^delever:` grep missed the timestamped line and its `final X/X` check passed VACUOUSLY on the empty string (R32/R85) — both fixed in the script, the entry rewritten here from the tool's own logs, R66; the cycle had also inserted its entries AFTER the checkpoint block — it now inserts before it). Needed by the oracle's word: DIFFERS 320, COMPILE-ERROR 0, COMPILE-CRASH 0 (the launder-assignment rewrite ended the probe's crash class); by kind: pin 194 needed / 179 removed, launder 46 / 3, barrier 40 / 9, keepalive 13 / 5, instruction 14 / 3 rewritten, cast 11 / 12, decl-body 1 / 3, decl-file 1 / 1 (a file-scope `volatile` came off byte-identical). The batch's long pole: `ov_SC04_011_jr_8017D494.c` (76 bodies, one worker) — phases now start the longest files first.
+- **2026-09-09 — T3 batch `t3_tus2`** (`scratch:P36/delever/run_t3_tus2.log`, `batch_t3_tus2.json`): `delever: batch t3_tus2 — 1 files (TUs; 1 drawable) · 2 bodies: 0 lever-free, 1 residue, 1 refused · sites removed 2 / needed 2 / refused 1 / deferred 0 · replays 0 (0 disagreed) · compiles 6 in 3 s wall · final 1/1 identical · written 1 files` → R22 (`scratch:P36/baseline/r22_t3_tus2.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=101.55 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 53,033 sites in 15,638 bodies (2,246 distinct) · marked !FAKE 310 · UNMARKED 52,723`.
 
 - **S98 — T3 close: the redraw, the stale-marker finding, the orphan check, the cache-key finding, the scrub.** The refused body
   (`func_8018C14C`: `register s32 ent __asm__("$4") = (s32)a0 + zr;` — the zero-register variable used inside another pin's initializer, two
@@ -366,7 +366,7 @@ accumulate here as the phase produces them.**
   walker's own hash (R35: fix the instrument before trusting its measurement). Rerun: `orphan !FAKE markers … : 2`; `lever_census --check`:
   `2 ORPHAN !FAKE marker(s) … src/ov_SC04_011/ov_SC04_011_jr_8017D494.c:13634, :13641 — FAIL` (the R39 positive control of the new check);
   `delever --scrub --only ov_SC04_011 --label t3_scrub`: `2 orphan marker(s) removed in 1 file(s); 0 file(s) refused` (the object
-  identical); R22 (`.run/P36/baseline/r22_t3_scrub.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=142.89 s`); census
+  identical); R22 (`scratch:P36/baseline/r22_t3_scrub.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=142.89 s`); census
   **`53,033 sites in 15,638 bodies (2,246 distinct) · marked !FAKE 310 · UNMARKED 52,723` · `orphan !FAKE markers: 0`**;
   `lever_census --check` now fails ONLY on the 52,723 UNMARKED (the expected mid-campaign state until T4 judges them). Selftests:
   `lever_census --selftest: OK — 23 sites, 2 defs, 2 asm macros` (+ the orphan line), `delever --selftest: OK — 15 sites in the exemplar, 1
@@ -378,9 +378,9 @@ accumulate here as the phase produces them.**
   per replayed copy → batches of 300 files ≈ 5–8 min + R22 ≈ 2 min + census ≈ 0.5 min; ~9 TU batches + ~2 header batches (371 files, serial
   with parallel includers) ≈ 1.5–2.5 h wall, unattended.
 
-- **2026-09-09 — T4 batch `tus1`** (`.run/P36/delever/run_tus1.log`, `batch_tus1.json`): `delever: batch tus1 — 300 files (TUs; 2204 drawable) · 1392 bodies: 299 lever-free, 1093 residue, 0 refused · sites removed 3342 / needed 4177 / refused 0 / deferred 0 · replays 1364 (0 disagreed) · compiles 1794 in 59 s wall · final 300/300 identical · written 300 files` → R22 (`.run/P36/baseline/r22_tus1.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=157.17 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 49,787 sites in 15,243 bodies (2,244 distinct) · marked !FAKE 4,391 · UNMARKED 45,396`.
+- **2026-09-09 — T4 batch `tus1`** (`scratch:P36/delever/run_tus1.log`, `batch_tus1.json`): `delever: batch tus1 — 300 files (TUs; 2204 drawable) · 1392 bodies: 299 lever-free, 1093 residue, 0 refused · sites removed 3342 / needed 4177 / refused 0 / deferred 0 · replays 1364 (0 disagreed) · compiles 1794 in 59 s wall · final 300/300 identical · written 300 files` → R22 (`scratch:P36/baseline/r22_tus1.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=157.17 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 49,787 sites in 15,243 bodies (2,244 distinct) · marked !FAKE 4,391 · UNMARKED 45,396`.
 
-- **2026-09-09 — T4 batch `tus2`** (`.run/P36/delever/run_tus2.log`, `batch_tus2.json`): `delever: batch tus2 — 300 files (TUs; 2483 drawable) · 2752 bodies: 495 lever-free, 2257 residue, 0 refused · sites removed 3505 / needed 5262 / refused 0 / deferred 0 · replays 1350 (0 disagreed) · compiles 5616 in 251 s wall · final 300/300 identical · written 297 files` → R22 (`.run/P36/baseline/r22_tus2.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=148.11 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 46,424 sites in 14,758 bodies (2,258 distinct) · marked !FAKE 9,393 · UNMARKED 37,031`.
+- **2026-09-09 — T4 batch `tus2`** (`scratch:P36/delever/run_tus2.log`, `batch_tus2.json`): `delever: batch tus2 — 300 files (TUs; 2483 drawable) · 2752 bodies: 495 lever-free, 2257 residue, 0 refused · sites removed 3505 / needed 5262 / refused 0 / deferred 0 · replays 1350 (0 disagreed) · compiles 5616 in 251 s wall · final 300/300 identical · written 297 files` → R22 (`scratch:P36/baseline/r22_tus2.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=148.11 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 46,424 sites in 14,758 bodies (2,258 distinct) · marked !FAKE 9,393 · UNMARKED 37,031`.
 
 - **S98 — T4 in progress: the campaign launched; three tool fixes between batches (each picked up by the next batch — the cycle re-reads
   the tool per batch; committed once the cycle was idle, R59).** (1) **"Done" is per body:** the T4 preflight drew `2204 of 2204` TU files
@@ -406,15 +406,15 @@ accumulate here as the phase produces them.**
   **Now built in:** `inflight.json` carries the batch label and `--restore` drops that label's rows itself; the cycle's usage says to run
   it DETACHED (`setsid nohup …`) with a tiny waiter, never as a harness background task. The campaign continues from batch 3 detached.
 
-- **2026-09-09 — T4 batch `tus3`** (`.run/P36/delever/run_tus3.log`, `batch_tus3.json`): `delever: batch tus3 — 300 files (TUs; 2183 drawable) · 2513 bodies: 194 lever-free, 2319 residue, 0 refused · sites removed 2925 / needed 6699 / refused 0 / deferred 0 · replays 1251 (0 disagreed) · compiles 5347 in 194 s wall · final 300/300 identical · written 300 files` → R22 (`.run/P36/baseline/r22_tus3.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=112.47 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 43,517 sites in 14,550 bodies (2,250 distinct) · marked !FAKE 16,077 · UNMARKED 27,440`.
+- **2026-09-09 — T4 batch `tus3`** (`scratch:P36/delever/run_tus3.log`, `batch_tus3.json`): `delever: batch tus3 — 300 files (TUs; 2183 drawable) · 2513 bodies: 194 lever-free, 2319 residue, 0 refused · sites removed 2925 / needed 6699 / refused 0 / deferred 0 · replays 1251 (0 disagreed) · compiles 5347 in 194 s wall · final 300/300 identical · written 300 files` → R22 (`scratch:P36/baseline/r22_tus3.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=112.47 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 43,517 sites in 14,550 bodies (2,250 distinct) · marked !FAKE 16,077 · UNMARKED 27,440`.
 
-- **2026-09-09 — T4 batch `tus4`** (`.run/P36/delever/run_tus4.log`, `batch_tus4.json`): `delever: batch tus4 — 300 files (TUs; 1883 drawable) · 2224 bodies: 673 lever-free, 1551 residue, 0 refused · sites removed 2143 / needed 3936 / refused 0 / deferred 0 · replays 1328 (0 disagreed) · compiles 4095 in 158 s wall · final 300/300 identical · written 300 files` → R22 (`.run/P36/baseline/r22_tus4.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=114.75 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 41,414 sites in 13,872 bodies (2,225 distinct) · marked !FAKE 19,995 · UNMARKED 21,419`.
+- **2026-09-09 — T4 batch `tus4`** (`scratch:P36/delever/run_tus4.log`, `batch_tus4.json`): `delever: batch tus4 — 300 files (TUs; 1883 drawable) · 2224 bodies: 673 lever-free, 1551 residue, 0 refused · sites removed 2143 / needed 3936 / refused 0 / deferred 0 · replays 1328 (0 disagreed) · compiles 4095 in 158 s wall · final 300/300 identical · written 300 files` → R22 (`scratch:P36/baseline/r22_tus4.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=114.75 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 41,414 sites in 13,872 bodies (2,225 distinct) · marked !FAKE 19,995 · UNMARKED 21,419`.
 
-- **2026-09-09 — T4 batch `tus5`** (`.run/P36/delever/run_tus5.log`, `batch_tus5.json`): `delever: batch tus5 — 300 files (TUs; 1583 drawable) · 1225 bodies: 63 lever-free, 1162 residue, 0 refused · sites removed 1821 / needed 5783 / refused 0 / deferred 0 · replays 624 (0 disagreed) · compiles 3110 in 73 s wall · final 300/300 identical · written 300 files` → R22 (`.run/P36/baseline/r22_tus5.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=115.39 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 39,918 sites in 13,820 bodies (2,224 distinct) · marked !FAKE 25,081 · UNMARKED 14,837`.
+- **2026-09-09 — T4 batch `tus5`** (`scratch:P36/delever/run_tus5.log`, `batch_tus5.json`): `delever: batch tus5 — 300 files (TUs; 1583 drawable) · 1225 bodies: 63 lever-free, 1162 residue, 0 refused · sites removed 1821 / needed 5783 / refused 0 / deferred 0 · replays 624 (0 disagreed) · compiles 3110 in 73 s wall · final 300/300 identical · written 300 files` → R22 (`scratch:P36/baseline/r22_tus5.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=115.39 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 39,918 sites in 13,820 bodies (2,224 distinct) · marked !FAKE 25,081 · UNMARKED 14,837`.
 
-- **2026-09-09 — T4 batch `tus6`** (`.run/P36/delever/run_tus6.log`, `batch_tus6.json`): `delever: batch tus6 — 300 files (TUs; 1283 drawable) · 1409 bodies: 301 lever-free, 1108 residue, 0 refused · sites removed 1667 / needed 2377 / refused 0 / deferred 0 · replays 897 (0 disagreed) · compiles 2505 in 63 s wall · final 300/300 identical · written 300 files` → R22 (`.run/P36/baseline/r22_tus6.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=114.08 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 38,580 sites in 13,622 bodies (2,225 distinct) · marked !FAKE 27,018 · UNMARKED 11,562`.
+- **2026-09-09 — T4 batch `tus6`** (`scratch:P36/delever/run_tus6.log`, `batch_tus6.json`): `delever: batch tus6 — 300 files (TUs; 1283 drawable) · 1409 bodies: 301 lever-free, 1108 residue, 0 refused · sites removed 1667 / needed 2377 / refused 0 / deferred 0 · replays 897 (0 disagreed) · compiles 2505 in 63 s wall · final 300/300 identical · written 300 files` → R22 (`scratch:P36/baseline/r22_tus6.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=114.08 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 38,580 sites in 13,622 bodies (2,225 distinct) · marked !FAKE 27,018 · UNMARKED 11,562`.
 
-- **2026-09-09 — T4 batch `tus7`** (`.run/P36/delever/run_tus7.log`, `batch_tus7.json`): `delever: batch tus7 — 300 files (TUs; 983 drawable) · 1407 bodies: 432 lever-free, 973 residue, 2 refused · sites removed 1855 / needed 2032 / refused 6 / deferred 0 · replays 589 (0 disagreed) · compiles 3211 in 101 s wall · final 300/300 identical · written 300 files` → R22 (`.run/P36/baseline/r22_tus7.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=116.04 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 36,764 sites in 13,224 bodies (2,199 distinct) · marked !FAKE 29,045 · UNMARKED 7,719`.
+- **2026-09-09 — T4 batch `tus7`** (`scratch:P36/delever/run_tus7.log`, `batch_tus7.json`): `delever: batch tus7 — 300 files (TUs; 983 drawable) · 1407 bodies: 432 lever-free, 973 residue, 2 refused · sites removed 1855 / needed 2032 / refused 6 / deferred 0 · replays 589 (0 disagreed) · compiles 3211 in 101 s wall · final 300/300 identical · written 300 files` → R22 (`scratch:P36/baseline/r22_tus7.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=116.04 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 36,764 sites in 13,224 bodies (2,199 distinct) · marked !FAKE 29,045 · UNMARKED 7,719`.
 
 - **S98 — T4: the census's known-true control went stale on a correct tree (batch `tus7`).** The detached cycle (batches `tus3`–`tus6`
   committed `ce8737066`, `5e10b19e8`, `ca761c4f6`, `3e60fdf41`, each R22 218/218) stopped after `tus7`'s green apply (`final 300/300
@@ -427,17 +427,17 @@ accumulate here as the phase produces them.**
   tasks (the cycle, then a 30-byte waiter) while the box has 22 GB free — the cycle runs DETACHED (`setsid nohup`) and a `Monitor` on
   its log reports each commit.
 
-- **2026-09-09 — T4 batch `tus8`** (`.run/P36/delever/run_tus8.log`, `batch_tus8.json`): `delever: batch tus8 — 300 files (TUs; 683 drawable) · 602 bodies: 208 lever-free, 394 residue, 0 refused · sites removed 432 / needed 601 / refused 1 / deferred 0 · replays 206 (0 disagreed) · compiles 1458 in 48 s wall · final 300/300 identical · written 300 files` → R22 (`.run/P36/baseline/r22_tus8.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=112.84 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 36,419 sites in 13,044 bodies (2,173 distinct) · marked !FAKE 29,642 · UNMARKED 6,777`.
+- **2026-09-09 — T4 batch `tus8`** (`scratch:P36/delever/run_tus8.log`, `batch_tus8.json`): `delever: batch tus8 — 300 files (TUs; 683 drawable) · 602 bodies: 208 lever-free, 394 residue, 0 refused · sites removed 432 / needed 601 / refused 1 / deferred 0 · replays 206 (0 disagreed) · compiles 1458 in 48 s wall · final 300/300 identical · written 300 files` → R22 (`scratch:P36/baseline/r22_tus8.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=112.84 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 36,419 sites in 13,044 bodies (2,173 distinct) · marked !FAKE 29,642 · UNMARKED 6,777`.
 
-- **2026-09-09 — T4 batch `tus9`** (`.run/P36/delever/run_tus9.log`, `batch_tus9.json`): `delever: batch tus9 — 300 files (TUs; 383 drawable) · 1901 bodies: 454 lever-free, 1430 residue, 8 refused · sites removed 2244 / needed 2937 / refused 42 / deferred 9 · replays 522 (0 disagreed) · compiles 5262 in 294 s wall · final 300/300 identical · written 297 files` → R22 (`.run/P36/baseline/r22_tus9.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=113.94 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 34,459 sites in 12,656 bodies (1,909 distinct) · marked !FAKE 32,473 · UNMARKED 1,986`.
+- **2026-09-09 — T4 batch `tus9`** (`scratch:P36/delever/run_tus9.log`, `batch_tus9.json`): `delever: batch tus9 — 300 files (TUs; 383 drawable) · 1901 bodies: 454 lever-free, 1430 residue, 8 refused · sites removed 2244 / needed 2937 / refused 42 / deferred 9 · replays 522 (0 disagreed) · compiles 5262 in 294 s wall · final 300/300 identical · written 297 files` → R22 (`scratch:P36/baseline/r22_tus9.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=113.94 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 34,459 sites in 12,656 bodies (1,909 distinct) · marked !FAKE 32,473 · UNMARKED 1,986`.
 
-- **2026-09-09 — T4 batch `tus10`** (`.run/P36/delever/run_tus10.log`, `batch_tus10.json`): `delever: batch tus10 — 83 files (TUs; 83 drawable) · 362 bodies: 99 lever-free, 258 residue, 2 refused · sites removed 411 / needed 483 / refused 37 / deferred 3 · replays 4 (0 disagreed) · compiles 1171 in 25 s wall · final 83/83 identical · written 83 files` → R22 (`.run/P36/baseline/r22_tus10.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=112.89 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 34,100 sites in 12,570 bodies (1,823 distinct) · marked !FAKE 32,973 · UNMARKED 1,127`.
+- **2026-09-09 — T4 batch `tus10`** (`scratch:P36/delever/run_tus10.log`, `batch_tus10.json`): `delever: batch tus10 — 83 files (TUs; 83 drawable) · 362 bodies: 99 lever-free, 258 residue, 2 refused · sites removed 411 / needed 483 / refused 37 / deferred 3 · replays 4 (0 disagreed) · compiles 1171 in 25 s wall · final 83/83 identical · written 83 files` → R22 (`scratch:P36/baseline/r22_tus10.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=112.89 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 34,100 sites in 12,570 bodies (1,823 distinct) · marked !FAKE 32,973 · UNMARKED 1,127`.
 
-- **2026-09-09 — T4 batch `headers1`** (`.run/P36/delever/run_headers1.log`, `batch_headers1.json`): `delever: batch headers1 — 200 files (headers; 371 drawable) · 200 bodies: 42 lever-free, 158 residue, 0 refused · sites removed 302 / needed 340 / refused 1 / deferred 0 · replays 18 (1 disagreed) · compiles 40597 in 1460 s wall · final 200/200 identical · written 196 files` → R22 (`.run/P36/baseline/r22_headers1.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=109.12 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 33,812 sites in 12,538 bodies (1,787 distinct) · marked !FAKE 33,301 · UNMARKED 511`.
+- **2026-09-09 — T4 batch `headers1`** (`scratch:P36/delever/run_headers1.log`, `batch_headers1.json`): `delever: batch headers1 — 200 files (headers; 371 drawable) · 200 bodies: 42 lever-free, 158 residue, 0 refused · sites removed 302 / needed 340 / refused 1 / deferred 0 · replays 18 (1 disagreed) · compiles 40597 in 1460 s wall · final 200/200 identical · written 196 files` → R22 (`scratch:P36/baseline/r22_headers1.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=109.12 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 33,812 sites in 12,538 bodies (1,787 distinct) · marked !FAKE 33,301 · UNMARKED 511`.
 
-- **2026-09-09 — T4 batch `headers2`** (`.run/P36/delever/run_headers2.log`, `batch_headers2.json`): `delever: batch headers2 — 171 files (headers; 171 drawable) · 171 bodies: 37 lever-free, 133 residue, 0 refused · sites removed 199 / needed 332 / refused 0 / deferred 1 · replays 86 (0 disagreed) · compiles 967 in 146 s wall · final 171/171 identical · written 170 files` → R22 (`.run/P36/baseline/r22_headers2.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=113.78 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 33,625 sites in 12,501 bodies (1,728 distinct) · marked !FAKE 33,612 · UNMARKED 13`.
+- **2026-09-09 — T4 batch `headers2`** (`scratch:P36/delever/run_headers2.log`, `batch_headers2.json`): `delever: batch headers2 — 171 files (headers; 171 drawable) · 171 bodies: 37 lever-free, 133 residue, 0 refused · sites removed 199 / needed 332 / refused 0 / deferred 1 · replays 86 (0 disagreed) · compiles 967 in 146 s wall · final 171/171 identical · written 170 files` → R22 (`scratch:P36/baseline/r22_headers2.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=113.78 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 33,625 sites in 12,501 bodies (1,728 distinct) · marked !FAKE 33,612 · UNMARKED 13`.
 
-- **2026-09-09 — T4 batch `tus11`** (`.run/P36/delever/run_tus11.log`, `batch_tus11.json`): `delever: batch tus11 — 5 files (TUs; 5 drawable) · 5 bodies: 0 lever-free, 5 residue, 0 refused · sites removed 0 / needed 10 / refused 7 / deferred 0 · replays 0 (0 disagreed) · compiles 20 in 2 s wall · final 5/5 identical · written 5 files` → R22 (`.run/P36/baseline/r22_tus11.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=119.43 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 33,625 sites in 12,501 bodies (1,728 distinct) · marked !FAKE 33,625 · UNMARKED 0`.
+- **2026-09-09 — T4 batch `tus11`** (`scratch:P36/delever/run_tus11.log`, `batch_tus11.json`): `delever: batch tus11 — 5 files (TUs; 5 drawable) · 5 bodies: 0 lever-free, 5 residue, 0 refused · sites removed 0 / needed 10 / refused 7 / deferred 0 · replays 0 (0 disagreed) · compiles 20 in 2 s wall · final 5/5 identical · written 5 files` → R22 (`scratch:P36/baseline/r22_tus11.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=119.43 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 33,625 sites in 12,501 bodies (1,728 distinct) · marked !FAKE 33,625 · UNMARKED 0`.
 
 - **S98 — T4 CLOSE: the mechanical campaign over the whole population (rungs A/B + replay), 15 batches, every one gated by the clean
   fleet run.** TU batches `tus1`–`tus10` (`a605e1dba`, `85905840c`, `ce8737066`, `5e10b19e8`, `ca761c4f6`, `3e60fdf41`, `34f03003d`,
@@ -491,12 +491,12 @@ accumulate here as the phase produces them.**
   `include/gte_inline.h` (50 macros; 9 project names beside Sony's 41: `gte_ldIR0z`, `gte_ldIRGB`, `gte_stORGB`, `gte_SetRotTransMatrix`,
   `gte_mulcol`, `gte_multrans`, `gte_ldlvl_alt`, `gte_ldv3_alt`, `gte_rt_alt`), included from `include/common.h` → every TU sees it, the local
   definitions still win as later definitions → **R22 `check-all: 218 passed, 0 failed of 218` (`wall=112.72 s`,
-  `.run/P36/baseline/r22_t5_header.log`)**. Census after the header step (before any apply): GTE levers (clobbers beyond the canonical macro's): 49 sites (0 via a variant macro, 49 direct) · marked 0 · UNMARKED 49 · unsigned GTE statements 3 · per-TU asm macro definitions outside the GTE header: 9,540 {'gte': 9102, 'launder': 428, 'instruction': 9, 'barrier': 1} (GTE variants 0). Next: the apply batches
+  `scratch:P36/baseline/r22_t5_header.log`)**. Census after the header step (before any apply): GTE levers (clobbers beyond the canonical macro's): 49 sites (0 via a variant macro, 49 direct) · marked 0 · UNMARKED 49 · unsigned GTE statements 3 · per-TU asm macro definitions outside the GTE header: 9,540 {'gte': 9102, 'launder': 428, 'instruction': 9, 'barrier': 1} (GTE variants 0). Next: the apply batches
   (`tools/delever_cycle.sh 1 4 400 gte`, detached), then `--sweep`, then the T5 verify line.
 
-- **2026-09-09 — T5 batch `gte1`** (`.run/P36/delever/run_gte1.log`, `batch_gte1.json`): `gte_consolidate: batch gte1 — 400 files: 400 consolidated, 0 defs-only, 0 unchanged, 0 refused, 0 no-recipe · definitions deleted 8056 / renamed as lever variants 5 (variant trials: 416 freed, 5 kept) · header-bound definitions kept 80 · use renames 930 · direct statements → calls 460 / lever 252 / unmatched 185 · markers 276 · compiles 1146 · final 400/400 identical` → R22 (`.run/P36/baseline/r22_gte1.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=117.27 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 33,901 sites in 12,601 bodies (1,756 distinct) · marked !FAKE 33,665 · UNMARKED 236`.
+- **2026-09-09 — T5 batch `gte1`** (`scratch:P36/delever/run_gte1.log`, `batch_gte1.json`): `gte_consolidate: batch gte1 — 400 files: 400 consolidated, 0 defs-only, 0 unchanged, 0 refused, 0 no-recipe · definitions deleted 8056 / renamed as lever variants 5 (variant trials: 416 freed, 5 kept) · header-bound definitions kept 80 · use renames 930 · direct statements → calls 460 / lever 252 / unmatched 185 · markers 276 · compiles 1146 · final 400/400 identical` → R22 (`scratch:P36/baseline/r22_gte1.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=117.27 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 33,901 sites in 12,601 bodies (1,756 distinct) · marked !FAKE 33,665 · UNMARKED 236`.
 
-- **2026-09-09 — T5 batch `gte2`** (`.run/P36/delever/run_gte2.log`, `batch_gte2.json`): `gte_consolidate: batch gte2 — 244 files: 237 consolidated, 0 defs-only, 6 unchanged, 1 refused, 0 no-recipe · definitions deleted 895 / renamed as lever variants 60 (variant trials: 213 freed, 65 kept) · header-bound definitions kept 5 · use renames 105 · direct statements → calls 115 / lever 108 / unmatched 17 · markers 184 · compiles 1240 · final 237/237 written files identical · refused 1 (restored, ledgered)` → R22 (`.run/P36/baseline/r22_gte2.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=114.34 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 34,085 sites in 12,710 bodies (1,757 distinct) · marked !FAKE 33,741 · UNMARKED 344`.
+- **2026-09-09 — T5 batch `gte2`** (`scratch:P36/delever/run_gte2.log`, `batch_gte2.json`): `gte_consolidate: batch gte2 — 244 files: 237 consolidated, 0 defs-only, 6 unchanged, 1 refused, 0 no-recipe · definitions deleted 895 / renamed as lever variants 60 (variant trials: 213 freed, 65 kept) · header-bound definitions kept 5 · use renames 105 · direct statements → calls 115 / lever 108 / unmatched 17 · markers 184 · compiles 1240 · final 237/237 written files identical · refused 1 (restored, ledgered)` → R22 (`scratch:P36/baseline/r22_gte2.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=114.34 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 34,085 sites in 12,710 bodies (1,757 distinct) · marked !FAKE 33,741 · UNMARKED 344`.
 
 - **S98 — T5: the consolidation applied fleet-wide (two batches, `145ab7719` + `666d4b5ae`), then the marker repair; four instrument
   findings on the way, each fixed at its cause.** Batch `gte1` (400 files, `final 400/400`): definitions deleted 8,056, header-bound
@@ -521,7 +521,7 @@ accumulate here as the phase produces them.**
   definition left), the marker goes on the statement's first line, the note carries no marker token, the census's cache key carries
   the tables' stamp, `--remark` re-marks unmarked GTE levers. Repair: `delever --scrub` (344 misplaced markers) + `gte_consolidate
   --remark` (349 markers on the right lines, 64 notes rewritten), R22 `check-all: 218 passed, 0 failed of 218`
-  (`.run/P36/baseline/r22_t5_remark3.log`, 118 s). **Census now:** `34,090 sites in 12,712 bodies (1,759 distinct) · marked 34,090 · UNMARKED 0`
+  (`scratch:P36/baseline/r22_t5_remark3.log`, 118 s). **Census now:** `34,090 sites in 12,712 bodies (1,759 distinct) · marked 34,090 · UNMARKED 0`
   (= 33,625 + the 465 GTE levers, INSIDE the number since T5) · `orphan 0` · `GTE levers 465 (103 via a variant macro, 362 direct) · marked 465`
   · `per-TU asm macro definitions outside the GTE header: 591 {gte 153 (variants 64, header-bound homonyms 80+, the unsigned two-statement
   macro 1), launder 428, instruction 9, barrier 1}` · `lever_census --check: 34,090 pin/asm sites, 34,090 marked !FAKE, 0 UNMARKED — OK`.
@@ -529,7 +529,7 @@ accumulate here as the phase produces them.**
   refused unit rejudged, the dead-macro sweep, the T5 verify line.
 
 - **S98 — T5 batch `gte3`: the refused unit rejudged with the object-like fix.** `md_MAIN_026.c: CONSOLIDATED — deleted 3 defs, use renames 9`
-  (`MVMVA;` → `gte_rt();`; variant trials 2 freed) → R22 **`check-all: 218 passed, 0 failed of 218`** (`.run/P36/baseline/r22_gte3.log`) → census
+  (`MVMVA;` → `gte_rt();`; variant trials 2 freed) → R22 **`check-all: 218 passed, 0 failed of 218`** (`scratch:P36/baseline/r22_gte3.log`) → census
   `34,087 sites … marked 34,087 · UNMARKED 0` · `GTE levers 462` · `per-TU asm macro definitions 588 {gte 150, launder 428, instruction 9, barrier 1}`.
   Every unit with GTE work is now consolidated (`gte_consolidate --status`: 645 consolidated, 6 unchanged, 0 refused).
 
@@ -539,7 +539,7 @@ accumulate here as the phase produces them.**
   the name, belongs to the last definition above it). Result: **274 dead asm-bearing macro definitions deleted in 133 files** (all SHB
   definitions with no governed use), 0 compound macros' inner asm droppable (XFER/DRAW/RTP_SND/COPY_TO_FAAC/XFERLAST/LAUNDER_8018A180:
   15 refused "all DIFFERS" — their launder/barrier is a real steer, their uses stay marked, T7's), 19 refused in all. R22
-  **`check-all: 218 passed, 0 failed of 218`** (`.run/P36/baseline/r22_sweep3.log`, 113 s). Census: `34,087 sites · marked 34,087 · UNMARKED 0`
+  **`check-all: 218 passed, 0 failed of 218`** (`scratch:P36/baseline/r22_sweep3.log`, 113 s). Census: `34,087 sites · marked 34,087 · UNMARKED 0`
   · `orphan 0` · `GTE levers 462 (100 via a variant macro, 362 direct) · marked 462` · **`per-TU asm macro definitions outside the GTE header:
   314 {launder 154 (SHB 142 + the compound ones), gte 150 (variants 64, header-bound homonyms 80+5, the unsigned two-statement macro 1),
   instruction 9 (RTP_SND), barrier 1 (COPY_TO_FAAC)}`** (was 9,540 at T1) · `lever_census --check: … 0 UNMARKED — OK`. Two of the
@@ -554,7 +554,7 @@ accumulate here as the phase produces them.**
   selftest 24 sites): 10 launder sites appeared in two shared headers → `delever --apply --headers --rejudge`: `func_80165CA0.h A=DIFFERS
   B: removed 6 needed 2` (6 of the prelude's 7 `ENGINE_SHB` launders came off), `func_80166F58__3728db8a.h … needed 2 / refused 3` (its
   three `SHB` uses bind to each includer's own definition — header-bound, marked); R22 **`check-all: 218 passed, 0 failed of 218`**
-  (`.run/P36/baseline/r22_t5_xfile.log`). **T5's verify line:** `lever_census`: **per-TU asm macro definitions outside the GTE header:
+  (`scratch:P36/baseline/r22_t5_xfile.log`). **T5's verify line:** `lever_census`: **per-TU asm macro definitions outside the GTE header:
   9,540 → 314** {gte 150 = 64 lever variants (`_m`/`_v`, their uses marked) + 85 header-bound homonyms (an includer's name with another
   signature's bytes, used by an `h_text` header — the names phase's parameterized form) + 1 unsigned two-statement macro; launder 154 = 142
   `SHB` definitions each governing a marked NEEDED use + the 12 compound/private launders whose inner asm is a real steer; instruction 9
@@ -582,16 +582,16 @@ accumulate here as the phase produces them.**
   `run_permuter(pd, secs, j)`; `winner_to_draft`), `tools/permuter_ils.py` (warm restarts from the best waypoint), `tools/permuter_weights.py`
   (profiles regalloc / schedule / cse / length via `render_settings_toml(fn, klass=…)`), `tools/permuter/compile.sh` (the faithful
   cpp→cc1→maspsx→as tail, no pad stage — .text only, fine). Per-function `.s` targets do NOT exist on disk for matched functions;
-  `tools/verbatim_target_s.py --binary <alias> --fn <fn>` regenerates one from the extracted ROM image (`.run/verbatim_targets/<alias>/<fn>.s`,
+  `tools/verbatim_target_s.py --binary <alias> --fn <fn>` regenerates one from the extracted ROM image (`scratch:verbatim_targets/<alias>/<fn>.s`,
   splat format — the independent oracle). **Probe 1:** `verbatim_target_s.py --binary ov_SC04_011 --fn func_80135D20` → `100 ins @
-  0x80135D20 -> .run/verbatim_targets/ov_SC04_011/func_80135D20.s`. **Probe 2 (the base):** the TU text with the exemplar's body lever-free
+  0x80135D20 -> scratch:verbatim_targets/ov_SC04_011/func_80135D20.s`. **Probe 2 (the base):** the TU text with the exemplar's body lever-free
   (delever's rung-A edits for that body: 1 site, the `$17` pin), every OTHER definition replaced by its prototype (`sc.scan_text` defs →
   the signature up to `{` + `;`), every `#include "../shared/…/func_*.h"` replaced by the prototypes of the definitions that header holds,
   `INCLUDE_ASM`/`INCLUDE_RODATA` lines dropped, then `mipsel-linux-gnu-cpp -P -lang-c -Iinclude -I<tu dir> -undef -Dmips -D__GNUC__=2
   -D__OPTIMIZE__ -Dpsx -D_PSYQ -D_MIPSEL -D_LANGUAGE_C` (the real include paths — common.h, the prelude, engine_types.h, the GTE header
   expand; make_base_c's own cpp runs without includes and would lose them) → `p16_permute.make_base_c(expanded)` → `base.c` 5,218 lines,
   `defines_fn` True, 0 other bodies → `tools/permuter/compile.sh base.c -o base.o` rc 0 → `nm`: `T func_80135D20` alone (the callees `U`).
-  The pipeline is proven; scratch under `.run/P36/permuter/probe/` (ignored).
+  The pipeline is proven; scratch under `scratch:P36/permuter/probe/` (ignored).
 
 - **S99 — T6 rung D BUILT and CALIBRATED: `tools/delever_permute.py` (the driver), the GTE-lever rewrite, four harness defects.**
   `tools/delever_permute.py` (`--plan`, `--prepare TU FN`, `--calibrate`, `--run`, `--bank`, `--status`, `--selftest`) drives the
@@ -604,7 +604,7 @@ accumulate here as the phase produces them.**
   attempt first compiles the body AS THE TREE HAS IT and requires `match_one` MATCH against the regenerated target — the harness must
   agree with the tree before it may judge a candidate — and then records the LEVER-FREE body's distance as the search's starting point.
   `--calibrate --limit 12`: **12 of 12 levered bodies MATCH** (ov_SC04_011, 37-279 ins) · lever-free distance **min 8 / median 78 /
-  max 276** (`.run/P36/permuter/calibration.json`). The distance splits the population: where the lever was a pin the count is
+  max 276** (`scratch:P36/permuter/calibration.json`). The distance splits the population: where the lever was a pin the count is
   unchanged (8, 12, 19, 25); where it was a hand-placed `instruction` the C spelling changes the instruction COUNT (mine=103 vs
   target=106) and everything after it shifts (99-276) — `--max-start N` triages those as FAR with their number rather than spending a
   search on them. **The GTE levers are now on the ladder:** `("B", "gte-lever")` joined `delever.REMOVABLE` with a rewrite that resets a
@@ -628,7 +628,7 @@ accumulate here as the phase produces them.**
   assembled from `verbatim_target_s --gas`, and assembling a disassembly is a second toolchain — objdump prints the pseudo-instruction
   `move` for `addu rX,rY,$zero` and gas assembles it as `or` (24 wrong words in one 234-instruction function), and a listing's %hi/%lo
   pairs come back RESOLVED, with no relocation, against candidates that all carry one. **The scorer read 28 for a body that is
-  byte-identical**, so score 0 was unreachable and every NO-MATCH was its own (`.run/P36/permuter/outcomes_broken_target.jsonl`, the two
+  byte-identical**, so score 0 was unreachable and every NO-MATCH was its own (`scratch:P36/permuter/outcomes_broken_target.jsonl`, the two
   `campaign_d*_broken_target_*.log`). The control that names it in ~30 s is now `--positive-control`; the base score of the tree's own
   body is **0** since the target became the tree's OWN body compiled by the build's tail (the candidates' relocations by construction,
   with `match_one` against the ROM listing as the independent oracle that proves it, R34/R56). `verbatim_target_s --gas` now assembles,
@@ -716,7 +716,7 @@ accumulate here as the phase produces them.**
 
 - **S101 2026-09-09 — the two lanes opened (Drew: `/effort xhigh`, Fable 5.1). LANE B launched first** so it overlaps: one Fable
   agent reading `tools/reference/gcc-2.7.2/` + `docs/gcc-2.7.2-map/` for the residual → source-move map, deliverable
-  `.run/P36/engine/residual_moves.md` written early (R67), every claim a hypothesis until the engine proves it on bytes.
+  `scratch:P36/engine/residual_moves.md` written early (R67), every claim a hypothesis until the engine proves it on bytes.
   **LANE A — rung G, `tools/delever_search.py` (the guided search), built and controlled.** Reconnaissance first (R37/R38): the
   four tools read (`masked_diff` gives a structured, reloc-masked diff; `delever_oracle.compile_obj` returns the scratch object's
   bytes; `objdump -drz` of the largest overlay object is 35 ms) and **a ledger defect found by reading the artifact (R14): 301
@@ -753,12 +753,12 @@ accumulate here as the phase produces them.**
   `func_80133AB0` 24 (99), `func_80134A74` 30 (104), `func_80135888` 29 (78), `func_801670E4` 45 (276); the class-count-changing
   bodies are COUNT with register pairs beside the count (`s5↔s7`, `a2↔a1`), `func_8013D178` is a pure `a0↔a1` swap 45 times over
   (REG-caller, one `$5` pin — the ARGCOPY class), `func_80143D28` REG-callee `s2↔s3`, and five bodies start ≤ 9. Instrument rows:
-  dictionary + SETUP (R21/R87), the `.run/P36/engine/` evidence allowlist. Next: the measurement — `--run --limit 16 -j 8` on this
+  dictionary + SETUP (R21/R87), the `scratch:P36/engine/` evidence allowlist. Next: the measurement — `--run --limit 16 -j 8` on this
   head, against rung D's honest baseline (5 of 16 in 0.69 h), then R22 → census → snapshot → commit.
 
-- **2026-09-09 — S101 rung G run `g1` — THE MEASUREMENT (`.run/P36/engine/run_g1.log`, `outcomes.jsonl`, `trace/<alias>__<fn>.jsonl`):**
+- **2026-09-09 — S101 rung G run `g1` — THE MEASUREMENT (`scratch:P36/engine/run_g1.log`, `outcomes.jsonl`, `trace/<alias>__<fn>.jsonl`):**
   `search: 1 of 16 exemplars matched lever-free in 0.12 h (132 of 2,126 bodies behind them; 3,680 compiles) — NO-MATCH 14 ·
-  MATCH 1 · UNSTRIPPABLE 1` → `delever --propagate: 131 of 131 sibling(s) banked, 0 refused` → R22 (`.run/P36/baseline/r22_g1.log`)
+  MATCH 1 · UNSTRIPPABLE 1` → `delever --propagate: 131 of 131 sibling(s) banked, 0 refused` → R22 (`scratch:P36/baseline/r22_g1.log`)
   **`check-all: 218 passed, 0 failed of 218`** (`wall=82.73 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded):
   33,295 sites in 11,916 bodies (1,754 distinct) · marked !FAKE 33,295 · UNMARKED 0` → `lever_progress --snapshot` row 4
   (33,427 → **33,295**, asm 13,445 → 13,313). **The one close is the body rung D could not:** `func_801424E4` (no pin at all —
@@ -774,7 +774,7 @@ accumulate here as the phase produces them.**
   at 0.12 s per compile — so the levers are more generators (lane B's list), a wider beam / deeper search (cheap), and the
   exact inverses. Also: `func_80142EC0` UNSTRIPPABLE `token mismatch … expected register` — the bank of `func_801424E4` ABOVE it in
   the same TU shifted its lines (rung R's bottom-up rule now applied per file; it is redrawable with `--include-done`).
-  **Lane B's first claim verified on bytes** (`.run/P36/engine/micro/`): `*(p+17) & -33` and `-33 & *(p+17)` compile IDENTICAL
+  **Lane B's first claim verified on bytes** (`scratch:P36/engine/micro/`): `*(p+17) & -33` and `-33 & *(p+17)` compile IDENTICAL
   (fold moves the constant), `m & x` vs `x & m` differ in one word (`and v0,v0,a1` vs `and v0,a1,v0`) — R5 no longer generates
   a constant-operand swap (selftest updated). Commits: this bank + the two tool refinements.
 
@@ -796,9 +796,9 @@ accumulate here as the phase produces them.**
   structure (beam 4 × depth 4 × cap 64, budget 1,500) at 8 workers.
 
 - **2026-09-09 — S101 rung G run `g2`** (the same 16-class head, `--include-done`, beam 4 × depth 4 × cap 64, budget 1,500, the new
-  families; `.run/P36/engine/run_g2.log`): `search: 1 of 16 exemplars matched lever-free in 0.32 h (132 of 2,125 bodies behind
+  families; `scratch:P36/engine/run_g2.log`): `search: 1 of 16 exemplars matched lever-free in 0.32 h (132 of 2,125 bodies behind
   them; 9,454 compiles) — NO-MATCH 15 · MATCH 1` → `delever --propagate: 131 of 131 sibling(s) banked, 0 refused` → R22
-  (`.run/P36/baseline/r22_g2.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=86.07 s`) → census `THE PHASE'S NUMBER (pins
+  (`scratch:P36/baseline/r22_g2.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=86.07 s`) → census `THE PHASE'S NUMBER (pins
   + asm statements, GTE excluded): 33,031 sites in 11,784 bodies (1,753 distinct) · marked !FAKE 33,031 · UNMARKED 0` → snapshot row 5
   (33,295 → **33,031**). **The close:** `func_80142EC0` (two pins `$16,$17`; lost to the line shift in g1) by `R7 do-while @1843 + R9
   swap-stmts @1844`, 146 compiles, 22.8 s — 132 bodies. **The wider search with the new families moved the hard bodies past g1's
@@ -817,9 +817,9 @@ accumulate here as the phase produces them.**
   extended (R21).
 
 - **2026-09-09 — S101 rung G run `g3`** (the next 64 residue classes by copies, 7,336 bodies behind them; beam 4 × depth 4 × cap 64,
-  budget 1,500; `.run/P36/engine/run_g3.log`): `search: 13 of 64 exemplars matched lever-free in 1.02 h (1,516 of 7,336 bodies
+  budget 1,500; `scratch:P36/engine/run_g3.log`): `search: 13 of 64 exemplars matched lever-free in 1.02 h (1,516 of 7,336 bodies
   behind them; 35,074 compiles) — NO-MATCH 51 · MATCH 13` → thirteen `--propagate` lines, **1,503 of 1,503 siblings banked, 0
-  refused** (≈40 min serial — a subprocess per sibling; the next tooling fix) → R22 (`.run/P36/baseline/r22_g3.log`) **`check-all:
+  refused** (≈40 min serial — a subprocess per sibling; the next tooling fix) → R22 (`scratch:P36/baseline/r22_g3.log`) **`check-all:
   218 passed, 0 failed of 218`** (`wall=81.70 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 31,025 sites in
   10,268 bodies (1,740 distinct) · marked !FAKE 31,025 · UNMARKED 0` → snapshot row 6 (33,031 → **31,025**; pins 19,718 → 18,442,
   asm 13,313 → 12,583; bodies 11,784 → 10,268). **The thirteen closes and the move that closed each (R41 — the first move names
@@ -836,7 +836,7 @@ accumulate here as the phase produces them.**
   reach. Compute: 1.02 h search + ~0.7 h propagation at 8 nice'd workers, no tokens. Harness note: the low-memory guard killed a
   30-byte waiter with 27 GB free (again); the detached run was untouched.
 
-- **S101 — the third generator round, from `--explain` on g3's thirteen unmoved small residuals (`.run/P36/engine/explain_g3_small.txt`),
+- **S101 — the third generator round, from `--explain` on g3's thirteen unmoved small residuals (`scratch:P36/engine/explain_g3_small.txt`),
   and the bank made in-process.** The readings: `func_8013EB7C` (2) a `short` local extended in place vs into a temp; `func_801287B8`
   (3) a global's address in `a0` vs `v0` (a pointer local used once folds); `func_8015FBE0` (3) a `move a0,s0` scheduled early vs
   late (the barrier's job); `func_8017A3D8`/`func_80185994` (3) a value in the argument register vs the next free one;
@@ -853,7 +853,7 @@ accumulate here as the phase produces them.**
   classes across the fleet, 1,619 bodies) launched at 8 workers as the test of both.
 
 - **2026-09-09 — S101 rung G run `g4s`** (`--include-done --only` the thirteen names → 38 classes across the fleet, 1,619 bodies;
-  beam 4 × depth 4 × cap 64, budget 1,500; `.run/P36/engine/run_g4s.log`): **3 of 38 matched** — `func_8016E9EC` (the `$0`-pin body
+  beam 4 × depth 4 × cap 64, budget 1,500; `scratch:P36/engine/run_g4s.log`): **3 of 38 matched** — `func_8016E9EC` (the `$0`-pin body
   whose copy the target keeps in `$s4` across a call) in three overlays' classes (125 + 7 + 1 copies) by `R12 width h u16->s32 +
   R6 inline r + R6 inline c + R12 width i int->s16` (the new `int` spelling was the fourth move); 35 NO-MATCH at their start
   (`func_8015FBE0` 3 → 2 and `func_80166F58` 4 → 2 in singleton copies only). Propagation IN PROCESS: 124 of 124 and 6 of 6 siblings
@@ -865,14 +865,14 @@ accumulate here as the phase produces them.**
   every recipe) — the scratch is now keyed by the TU; (2) `delever.propagate` returned a bare `1` for a class with no siblings (the
   R68 refusal) where the in-process caller unpacked a tuple — the run's process died after its two real propagations, before its
   `search:` line (the 133 banked files and every per-body outcome row were already on disk; `inflight.json` absent). R22
-  (`.run/P36/baseline/r22_g4s.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=81.47 s`) → census → snapshot row 7.
+  (`scratch:P36/baseline/r22_g4s.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=81.47 s`) → census → snapshot row 7.
   **What the four new generators did on the thirteen (R41):** the `u8`/`short`/`int` widths closed one class (through `int->s16`);
   R14 (parameter width), R8 base-shared and R10's cast alias closed none of the bodies they were written from — `func_80166F58`,
   `func_8012C890`, `func_8017B238` sit where they were, so those three readings need `--explain --path` with the exact candidate to
   see what each move actually did to the bytes before another generator is written.
 
 - **S101 — the fourth generator round, from `--explain --path` on the exact candidates of the three generators that closed nothing
-  (`.run/P36/engine/explain_paths_g4s.txt`), and two draw rules.** (1) Every R14 candidate on `func_80166F58` had been a COMPILE-ERROR:
+  (`scratch:P36/engine/explain_paths_g4s.txt`), and two draw rules.** (1) Every R14 candidate on `func_80166F58` had been a COMPILE-ERROR:
   a parameter's width changed in the header conflicts with the TU's own PROTOTYPE — R14 now rewrites the TU's prototypes of the
   function with the header (a prototype in a shared header stays; the candidate then fails to compile, a wasted compile, never a
   wrong bank); on the bytes, `param_1 s32->s16` is no longer an error and the residual stands at 4 for both widths — the reading
@@ -891,9 +891,9 @@ accumulate here as the phase produces them.**
   70`: 70 classes, 7,521 bodies) at beam 6 × depth 5 × cap 96, budget 4,000, with generators R2–R14 — launched at 8 workers.
 
 - **2026-09-09 — S101 rung G run `g5`** (the head re-drawn: `--include-done --limit 70`, 7,521 bodies; beam 6 × depth 5 × cap 96,
-  budget 4,000; generators R2–R14 with the fourth round's forms; `.run/P36/engine/run_g5.log`): `search: 5 of 70 exemplars matched
+  budget 4,000; generators R2–R14 with the fourth round's forms; `scratch:P36/engine/run_g5.log`): `search: 5 of 70 exemplars matched
   lever-free in 1.67 h (62 of 7,521 bodies behind them; 112,216 compiles) — NO-MATCH 65 · MATCH 5` → five in-process propagations,
-  57 of 57 siblings, 0 refused → R22 (`.run/P36/baseline/r22_g5.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=80.07 s`)
+  57 of 57 siblings, 0 refused → R22 (`scratch:P36/baseline/r22_g5.log`) **`check-all: 218 passed, 0 failed of 218`** (`wall=80.07 s`)
   → census → snapshot row 8. The five closes are all SMALL classes (10–14 copies: `func_8018D3FC` R8 temp; `func_8013D53C` R7;
   `func_8017C6CC` R3 + R7; `func_80182C70` two do-whiles, from 32; `func_8017DA20` R9) — **not one of the ~50 big head classes
   closed at three times the beam and eight times the budget of g3.** That is the measurement that ends the wide-search lever
@@ -904,7 +904,7 @@ accumulate here as the phase produces them.**
   workers, the rest of the tail):** `g6b`: `search: 63 of 200 exemplars matched lever-free in 0.89 h (93 of 376 bodies behind them;
   41,366 compiles) — NO-MATCH 136 · MATCH 63 · UNSTRIPPABLE 1`; `g6` had banked 47 exemplars before the stop and never reached its
   propagation phase — propagated by hand in process (`g6p`): **186 of 191 siblings banked, 5 refused** (one class whose siblings carry
-  7 address tokens to the exemplar's 11: the remap refuses, R43) → R22 (`.run/P36/baseline/r22_g6.log`) **`check-all: 218 passed, 0
+  7 address tokens to the exemplar's 11: the remap refuses, R43) → R22 (`scratch:P36/baseline/r22_g6.log`) **`check-all: 218 passed, 0
   failed of 218`** (`wall=84.61 s`) → census `THE PHASE'S NUMBER (pins + asm statements, GTE excluded): 30,358 sites in 9,747 bodies
   (1,624 distinct) · marked !FAKE 30,358 · UNMARKED 0` → snapshot row 9 (30,806 → **30,358**). **The stop itself was an instrument
   finding (R40):** a SIGTERM landed while the tool was writing `inflight.json` and left it EMPTY; `--restore` crashed on it; the 31
@@ -912,7 +912,7 @@ accumulate here as the phase produces them.**
   the 2 proven to hold no uncommitted bank and restored from HEAD; `--restore` now refuses loudly on an empty or torn snapshot and
   says how to reconcile. **Built for T7 while the tail ran (both without tree writes): `delever_search.py --try TU FN FILE [--body]`**
   (a candidate scored through the TU's real recipe on a scratch copy — proven on a known-true case: the tree's text 0, one pin removed
-  the known residual) **and `tools/delever_pack.py`** (57 packs under `.run/P36/agents/<alias>__<fn>/`, `ORDER.tsv` by best distance
+  the known residual) **and `tools/delever_pack.py`** (57 packs under `scratch:P36/agents/<alias>__<fn>/`, `ORDER.tsv` by best distance
   reached; the brief `PROMPT.md`). One agent was launched on rank 1 (`func_80156044`, best 1 after one width move) a minute before Drew's
   message *"dont launch the agents yet, wait for the tail to finish, and then checkpoint for a fresh session and we will start it in
   there"* — stopped at once, before it wrote anything. **Session total: 33,427 → 30,358 sites (−3,069), 12,048 → 9,747 bodies, every
@@ -989,7 +989,7 @@ accumulate here as the phase produces them.**
   "284 constant-holder pins of 10,958" was then verified against the source rather than believed (R14), and the FIRST
   instrument was wrong (R40): asking R16 directly answered **33**, because R16 only fires on a SPLIT declaration while most
   pins carry their value as an INITIALISER (`register s32 c __asm__("$3") = 0x40;`) — R3 already converts one form to the
-  other, so the family R16 can reach is R3+R16. The corrected census (`.run/P36/engine/const_holder_census.py`, both figures
+  other, so the family R16 can reach is R3+R16. The corrected census (`scratch:P36/engine/const_holder_census.py`, both figures
   derived): **537 constant-holder pin sites of 17,302, in 510 bodies** — 152 as an initialiser, 385 as a separate assignment;
   by register `$2` 282, `$20` 136, `$3` 28. **s3** drew exactly those 99 function names at beam 3 × depth 3 × cap 64:
   **10 bodies closed before the run CRASHED** — `AttributeError: 'Namespace' object has no attribute 'allow_residue'` in
@@ -1138,7 +1138,7 @@ accumulate here as the phase produces them.**
   the fleet run's object under `build/`, and the R22 gate starts with `make clean`, which deletes exactly that — with agents
   scoring in parallel a fleet gate would have made every live `--try` compare against a missing or half-written baseline
   and report nonsense **in the agent's own voice**. Fixed at the single accessor: `delever_oracle.baseline_path(obj)`
-  returns the SNAPSHOT under `.run/P36/delever/baseline/` when it holds the object and falls back to `build/` when it does
+  returns the SNAPSHOT under `scratch:P36/delever/baseline/` when it holds the object and falls back to `build/` when it does
   not, so nothing can silently score against half a snapshot; `baseline_bytes` and both direct readers in
   `delever_search.py` (the engine's `Scorer` and `--try`) go through it. `delever_oracle --snapshot-baseline` refreshes it:
   **7,428 objects, 188 MB, taken at `9f5b22176`**. It is valid until the fleet stops being green, because the baseline is
@@ -1384,12 +1384,12 @@ accumulate here as the phase produces them.**
 - **S103 (2026-09-10, Opus 5 1M at `/effort high`) — the loop resumed from the S102 checkpoint.** `git log -1` =
   `82da34b39`, tree clean; `delever_oracle --calibrate … : 177/177 objects byte-identical untouched; twin checks 32 (0
   mismatch); positive control DIFFERS on build/src/800.o; 2.3 s — OK`; `--snapshot-baseline: 7428 object(s) … at
-  82da34b39`; `delever_pack --build`: `32 packs under .run/P36/agents; ORDER.tsv written`. `func_80178970` re-measured
+  82da34b39`; `delever_pack --build`: `32 packs under scratch:P36/agents; ORDER.tsv written`. `func_80178970` re-measured
   after the declaration repair: still **2** (the combine fold of the call-result copy, `combine.c:914-917`) — not
   re-drawn. **Wave c launched, six agents on unread classes, all read-only:** c1 `func_80135168` (25, Opus), c2
   `func_8013D8FC` (25, Opus), c3 `func_80148AFC` (23, Opus), c4 `func_80133AB0` (24, Opus), c5 `func_8015D738` (17,
   Fable, 201 ins), c6 `func_80130D48` (18, Fable, 266 ins). The S102 method is now a file every brief cites:
-  `.run/P36/agents/METHOD_S103.md` (count first, the whole-function dump, the five emitters of a missing instruction,
+  `scratch:P36/agents/METHOD_S103.md` (count first, the whole-function dump, the five emitters of a missing instruction,
   the allocation arithmetic, joint edits, the two refusals).
   **Fable 5.1 ran out of usage credits** (HTTP 429 on c5/c6's first step — the harness, not the functions, R40); both
   relaunched on Opus.
@@ -1569,7 +1569,7 @@ accumulate here as the phase produces them.**
   the best is 18. The agent asked for a ruling; **banked on the S102 a4 precedent (the same reference-weight mechanism,
   already banked) and ADDED to the do-while question for Drew** — if he rules the class a lever, this body is one of its
   members. The agent also found `build/` deleted mid-run (the fleet gate's `make clean`): METHOD step 1 now dumps the
-  target from `.run/P36/delever/baseline/`. `apply-body … IDENTICAL … KEPT`; `--propagate: 128 of 128`.
+  target from `scratch:P36/delever/baseline/`. `apply-body … IDENTICAL … KEPT`; `--propagate: 128 of 128`.
   R22 `check-all: 218 passed, 0 failed of 218`; `lever_census --check: 15,239 pin/asm sites … 0 UNMARKED — OK`.
 - **S103 — T7 agent c17: `func_8013D9B0` READ, not closed (96 → 15 in plain C; 140 vs 141) — and the last 15 are a GTE
   HEADER MACRO, not the body.** Plain-C moves: one walked `Cmd_8013D53C *p` (the siblings' struct; two `u16*` + casts
@@ -1712,7 +1712,7 @@ accumulate here as the phase produces them.**
   follow the jump (`cse.c:8106-8116`). **`func_8017FC5C` (ov_SC03_115, 9 copies) closes only with a SIGNATURE change** —
   the target returns its first argument (`move v0,s0`), so the function is `s32 *f(s32 *a0, …)` and the TU's three
   `extern void` declarations must say so; a body-only bank cannot carry it → **types-phase inheritance with a ready patch**
-  (`.run/P36/agents/ov_SC03_115__func_8017FC5C/scratch/tu_p1.diff`, whole-object identical; the same edit closes
+  (`scratch:P36/agents/ov_SC03_115__func_8017FC5C/scratch/tu_p1.diff`, whole-object identical; the same edit closes
   `ov_SC03_099` `func_80180200`).
 - **S103 — c39 ports two variants (func_8012956C in ov_SC07_006, func_80133784 in ov_MAIN_012 — both 0 on the first
   try, 6/6 siblings each) and finds why propagation refused them: the ONLY difference beyond a symbol remap was one
@@ -1842,7 +1842,7 @@ accumulate here as the phase produces them.**
   it cannot do without, banked with `allow_residue` (S102 a2's precedent; the phase's rule is "ban the silence, not the
   lever"): each such bank replaces a body's 11-34 levers with 1-2, marked and explained, and the census falls by
   thousands. The disposition of the last marked lever per class stays Drew's (GTE, irreducible, types phase).
-- **S103 — packs for the next tier: `delever_pack --build --min-copies 5` → `64 packs under .run/P36/agents; ORDER.tsv
+- **S103 — packs for the next tier: `delever_pack --build --min-copies 5` → `64 packs under scratch:P36/agents; ORDER.tsv
   written`** (the head-only ORDER kept as `ORDER_head.tsv`). The head (≥100 copies) is down to classes with honest
   readings; the tier below has several classes at a mechanical best of 1-2 — agents now take TWO small classes each.
 - **S103 — the R19+R25 regen pass (R19 now sees the K&R callees):** first launch REFUSED `unknown families ['R25']` —
@@ -1952,18 +1952,18 @@ accumulate here as the phase produces them.**
   byte-identical untouched; twin checks 32 (0 mismatch); positive control DIFFERS on build/src/800.o; 2.2 s — OK`; the baseline
   snapshot stands at `765704ca5` (7,428 objects; no `src/` change since). The four untracked pack dirs (`ov_SC02_005__func_80185214`,
   `ov_SC03_107__func_8017BEBC`, `ov_SC05_008__func_80182560`, `ov_SC06_024__func_8017FCFC`) are built-never-drawn packs (no `body.c`).
-  **The picker written as a file this time** (`.run/P36/s105/pick.py` → `pick.json`; the S104 checkpoint's "picker in the log" was
+  **The picker written as a file this time** (`scratch:P36/s105/pick.py` → `pick.json`; the S104 checkpoint's "picker in the log" was
   never in the log): `645 residue classes; parked 24; drawn-pack 5; drawable 616 in 307 TUs (arg-only pins 84)` — the S104 figure
   "~330" was a narrower filter it did not record (R41). Biggest TUs: `src/800.c` 26 classes, `src/800_c.c` 12, `md_SC07_004` 11,
-  `ov_SC04_011_jr_8017D494` 11. **R43 has never been run as a regen pass** (no `.run/P36/regen/*.log` names it; R42 was the last) —
+  `ov_SC04_011_jr_8017D494` 11. **R43 has never been run as a regen pass** (no `scratch:P36/regen/*.log` names it; R42 was the last) —
   the free sweep owed before any draw: R43 on the two TUs to be drawn first, then the whole residue with the drawn functions excluded.
 
 - **S105 — the free sweep is SPENT at R43, and the lane is up at two.** `delever_regen --families R43`: on the two main TUs to be
   drawn first `42 of 42 classes judged in 1 s — NO-CANDIDATE 42`; over the rest `637 of 637 classes judged in 5 s — BEST 2,
-  NO-CANDIDATE 635; 0 class(es) close at score 0` (`.run/P36/regen/s105_r43_{main,all}.tsv`). Every residue class has now been judged
+  NO-CANDIDATE 635; 0 class(es) close at score 0` (`scratch:P36/regen/s105_r43_{main,all}.tsv`). Every residue class has now been judged
   by every family R2–R43 and not closed — the residue is the agents'. **Agents f1 (`src/800.c`: func_80016638, func_80029D3C,
   func_80025504, func_80015D4C) and f2 (`src/800_c.c`: func_80039F50, func_800385C0, func_80038838, func_80038958) launched** (two =
-  Drew's cap; briefs `.run/P36/s105/BRIEF_f{1,2}.md`, four packs each, the TU's landed `mechanism.md`s named). Two packs the builder
+  Drew's cap; briefs `scratch:P36/s105/BRIEF_f{1,2}.md`, four packs each, the TU's landed `mechanism.md`s named). Two packs the builder
   could not strip (`func_80029E30` — an `instruction \`mult\` has no C spelling`; `func_800383A4` — `sll`) were replaced in the draw by
   func_80015D4C and func_80039F50; the UNSTRIPPABLE pair is a pack-builder gap to fix (an agent can spell a `mult`/`sll` from the
   tree body). Packs and briefs f3 (`md_SC07_004`, 5 classes) and f4 (`ov_SC04_011_jr_8017D494`, 5 classes) are built and wait for
@@ -1977,7 +1977,7 @@ accumulate here as the phase produces them.**
   access, so the giv reduces onto the textually last access and the biv is eliminated, `loop.c:4035`; the product NAMED to defeat
   `expand_binop`'s operand swap, `optabs.c:411-414`), `func_800385C0` 15 → 0 only as `s16 a0` → `s32 a0` (PROMOTE_PROTOTYPES narrowing,
   `function.c:3664-3676`; a SIGNATURE change — patch in its pack, PARKED for the structs phase) — **banked minimum-lever at 0 with ONE marked
-  `$4` pin (2 → 1)**. Every body `--try` 0 before the bank; `.run/P36/s105/bank_list.sh` (the S104 script with `--allow-residue` on a
+  `$4` pin (2 → 1)**. Every body `--try` 0 before the bank; `scratch:P36/s105/bank_list.sh` (the S104 script with `--allow-residue` on a
   `*minlever` label): `apply-body … IDENTICAL … KEPT` ×4, commits `9e8508ab6`, `05008f605`, `17f2d5b10`, `e4fdd3c8f`. f3 (`md_SC07_004`,
   5 classes) launched into the slot before the bank. **Harvest (R16): generator R44 `counter_derived_pointer`** (e21 + f2's move: a
   walked pointer re-derived from the loop's up-counter, `p = (T *)(BASE) + i * K;` at the loop top; known-true ALONE 0 on e21's
@@ -1987,7 +1987,7 @@ accumulate here as the phase produces them.**
   (R44 inherited it and showed it on e21's text: 0 candidates) — fixed `(?<!&)&(?!&)`, selftest cases for both + the down-counter and
   `i = 2` controls; `delever --selftest: OK`; SETUP row; R44 in every `FAMILIES` order. Regen `s105_r44r22`: `632 of 632 classes judged
   in 18 s — MATCH 3, BEST 44` → `--bank: 3 of 3 MATCH row(s) banked` (`func_800CFB3C` R22, **`src/shared/ov/func_8014A2E4.h` R44
-  IDENTICAL on 141 objects**, `func_80180FF4` R44; `0076a9d2e`). R22 (`.run/P36/s105/r22_a.log`) **`check-all: 218 passed, 0 failed
+  IDENTICAL on 141 objects**, `func_80180FF4` R44; `0076a9d2e`). R22 (`scratch:P36/s105/r22_a.log`) **`check-all: 218 passed, 0 failed
   of 218`** (84 s) → baseline snapshot at `0076a9d2e` → `lever_census --check: 4,132 pin/asm sites, 4,132 marked !FAKE, 0 UNMARKED — OK`
   (exit 0) → `lever_progress --snapshot` (4,152 → **4,132**; 2,217 pins + 1,915 asm in 2,027 bodies).
 
@@ -2004,7 +2004,7 @@ accumulate here as the phase produces them.**
   **minimum-lever at 0 with ONE marked `$4` pin (3 → 1)**. Every body `--try` 0 (and whole-object equal to the baseline `800.o`);
   `bank_list.sh`: `IDENTICAL … KEPT` ×4 (`a4038d5da`, `a91f4efff`, `0afcea1dd`, `d4e91f60d`). f4 (`ov_SC04_011_jr_8017D494`, 5 classes)
   launched into the slot first. **Harvest:** none of f1's moves is a regex generator (a whole-body respelling, a callee read, a
-  priority contest) — METHOD step 17 written with f1's and f2's eight closes (`389373f6d`). R22 (`.run/P36/s105/r22_b.log`)
+  priority contest) — METHOD step 17 written with f1's and f2's eight closes (`389373f6d`). R22 (`scratch:P36/s105/r22_b.log`)
   **`check-all: 218 passed, 0 failed of 218`** (85 s) → baseline at `389373f6d` → `lever_census --check: 4,125 pin/asm sites, 4,125 marked
   !FAKE, 0 UNMARKED — OK` (exit 0) → snapshot (4,132 → **4,125**).
 
@@ -2021,7 +2021,7 @@ accumulate here as the phase produces them.**
   baseline (`.text`, `.rodata`, 2,863 relocations, the symbol table). `bank_list.sh`: `IDENTICAL … KEPT` ×5 (`f4521a077`, `e16cb5d6f`,
   `6aabe1905`, `71e32fed0`, `5bc2951d8`). f5 (`ov_SC02_005_jr_8018EA04`, 7 classes) launched into the slot first. **Harvest:** METHOD
   step 18 (`cadb6cacc`); the compound-update move is a COMPOSITION of R6 + R32 + a block-scope declaration that the single-move regen
-  cannot reach — not a new generator. R22 (`.run/P36/s105/r22_c.log`) **`check-all: 218 passed, 0 failed of 218`** (83 s) → baseline at
+  cannot reach — not a new generator. R22 (`scratch:P36/s105/r22_c.log`) **`check-all: 218 passed, 0 failed of 218`** (83 s) → baseline at
   `cadb6cacc` → `lever_census --check: 4,111 pin/asm sites, 4,111 marked !FAKE, 0 UNMARKED — OK` (exit 0) → snapshot (4,125 → **4,111**).
 
 - **S105 — f4 and f5 landed: 12 of 12 at 0, ALL plain C, zero levers; generators R45 + R46; R22 218/218; 4,111 → 4,077 sites.**
@@ -2044,7 +2044,7 @@ accumulate here as the phase produces them.**
   func_8018FA34 from 6; the singles 2 / 4 = the agent's own numbers; a refusal when the temp is read after the store); selftest cases
   with a negative control, `delever --selftest: OK`, SETUP rows, `FAMILIES` (R45 in COUNT, R46 in ORDER first). Regen `s105_r45r46`:
   `604 of 604 classes judged in 27 s — MATCH 0, BEST 44` — the shapes were TU-local; 0 free banks, honestly. METHOD step 19
-  (f4/f5's nine readings). R22 (`.run/P36/s105/r22_d.log`) **`check-all: 218 passed, 0 failed of 218`** (82 s) → baseline at
+  (f4/f5's nine readings). R22 (`scratch:P36/s105/r22_d.log`) **`check-all: 218 passed, 0 failed of 218`** (82 s) → baseline at
   `4a503fce1` → `lever_census --check: 4,077 pin/asm sites, 4,077 marked !FAKE, 0 UNMARKED — OK` (exit 0) → snapshot (4,111 → **4,077**;
   2,188 pins + 1,889 asm in 2,009 bodies). **Session so far: 25 of 25 drawn classes at 0 (21 plain C, 4 minimum-lever), 4,152 → 4,077.**
 
@@ -2063,7 +2063,7 @@ accumulate here as the phase produces them.**
   case, SETUP; **known-true: R22 alone now reproduces f7's close of func_8017FD14, 37 → 0.** Regen `s105_r22b` (R22 R44 R45): `603 of
   603 classes judged in 25 s — MATCH 1` → **`src/shared/ov/func_80146B9C.h` banked, IDENTICAL on 141 objects** (`d85a4e387`). Three
   R22 defects in one session (`&&`, the literal base, the cast store) — every pre-S105 R22 refusal was suspect and has now been
-  re-judged. METHOD step 20. R22 (`.run/P36/s105/r22_e.log`) **`check-all: 218 passed, 0 failed of 218`** (80 s) → baseline at
+  re-judged. METHOD step 20. R22 (`scratch:P36/s105/r22_e.log`) **`check-all: 218 passed, 0 failed of 218`** (80 s) → baseline at
   `d85a4e387` → `lever_census --check: 4,065 pin/asm sites, 4,065 marked !FAKE, 0 UNMARKED — OK` (exit 0) → snapshot (4,077 → **4,065**).
   **Drew (mid-turn): *"dont start any new agents at this time. let the current ones finish"*** → no draw after f8; f6 and f8 finish and are
   banked; the session then checkpoints.
@@ -2083,7 +2083,7 @@ accumulate here as the phase produces them.**
   `func_8017DFB8` 32 → 0 with 3 of its 4 levers (the `$16` pin off by splitting the parameter's and the pointer's roles — allocation
   ORDER, block-locals before the global parameter; the `la` is a cse-opaque base beside own-symbol scalars, `find_best_addr` via
   `equiv_constant`; the `addiu` needs a CALL_INSN between the add and the arg copy, `combine.c:929`) → 4 → 3. `bank_list.sh`:
-  `IDENTICAL … KEPT` ×6 (`bd461c81b`…`4bca24866`). METHOD step 21. R22 (`.run/P36/s105/r22_f.log`) **`check-all: 218 passed, 0 failed of
+  `IDENTICAL … KEPT` ×6 (`bd461c81b`…`4bca24866`). METHOD step 21. R22 (`scratch:P36/s105/r22_f.log`) **`check-all: 218 passed, 0 failed of
   218`** (88 s) → baseline at `4bca24866` → `lever_census --check: 4,058 pin/asm sites, 4,058 marked !FAKE, 0 UNMARKED — OK` (exit 0)
   → snapshot (4,065 → **4,058**). f8 still in flight (resumed); nothing else drawn.
 
@@ -2094,7 +2094,7 @@ accumulate here as the phase produces them.**
   ported on the first `--try`; 3 pins → 0), `func_8018D270` 16 → 0 (the `$5` pin was a dropped call argument — `func_8001C1E4` is
   `(void *, s32)` in `src/800.c`, the TU's extern one short; restored through a cast), `func_8018CA74` 28 → 0 (copy-first after the
   call + a store straddle; 240 adjacent permutations scored 6, the straddle 0). `bank_list.sh`: `IDENTICAL … KEPT` ×5
-  (`7069f8c3d`…`36be9acef`). METHOD step 22. R22 (`.run/P36/s105/r22_g.log`) **`check-all: 218 passed, 0 failed of 218`** (80 s) →
+  (`7069f8c3d`…`36be9acef`). METHOD step 22. R22 (`scratch:P36/s105/r22_g.log`) **`check-all: 218 passed, 0 failed of 218`** (80 s) →
   baseline at `36be9acef` → `lever_census --check: 4,046 pin/asm sites, 4,046 marked !FAKE, 0 UNMARKED — OK` (exit 0) → snapshot
   (4,058 → **4,046**; 2,163 pins + 1,883 asm in 1,995 bodies). **The record (R30):** cookbook **§457** (the S105 move catalog),
   `docs/accelerators.md` P36 S105 (a generator's refusals are an unaudited population), `docs/decision-log.md` P36 S105, the cookbook
@@ -2112,7 +2112,7 @@ accumulate here as the phase produces them.**
   such a line (the statement alone goes) and `tail_marker_edits` drops the marker inside the comment; all six strip with 0 orphan markers
   (`5c8030119`; selftests OK; SETUP). Regen of EVERY family over the six: `6 of 6 classes judged in 553 s — MATCH 2` → `--bank: 2 of 2`
   (`func_80185840` R15 sink, `func_8018009C` R9 swap; `3d6111828` — its first message typed the wrong families and was amended before
-  anything else touched the tree, R66). R22 (`.run/P36/s105/r22_h.log`) **`check-all: 218 passed, 0 failed of 218`** (82 s) → baseline at
+  anything else touched the tree, R66). R22 (`scratch:P36/s105/r22_h.log`) **`check-all: 218 passed, 0 failed of 218`** (82 s) → baseline at
   `3d6111828` → `lever_census --check: 4,044 pin/asm sites, 4,044 marked !FAKE, 0 UNMARKED — OK` (exit 0) → snapshot (4,046 → **4,044**).
   The other four (`func_8018F734`, `func_80185434`, `func_80181A30`, `func_80184BFC`) are now ordinary drawable classes.
 
@@ -2126,7 +2126,7 @@ accumulate here as the phase produces them.**
   `func_80186CE0` 9 → 0 only as a 20-byte STRUCT COPY (`expand_block_move`, `mips.c:2331`; relocations `D_801AFBD8+4` vs the carved
   `D_801AFBDC` — identical after linking) → PROVEN at its 3 levers, PARKED (a carve change). `bank_list.sh`: `IDENTICAL … KEPT` ×6
   (`41ab73ae6`…`c2455f5d3`). f10 (`ov_SC06_006`, 4 classes) launched into the single slot first. METHOD step 23. R22
-  (`.run/P36/s105/r22_i.log`) **`check-all: 218 passed, 0 failed of 218`** (87 s) → baseline at `c2455f5d3` → `lever_census --check:
+  (`scratch:P36/s105/r22_i.log`) **`check-all: 218 passed, 0 failed of 218`** (87 s) → baseline at `c2455f5d3` → `lever_census --check:
   4,032 pin/asm sites, 4,032 marked !FAKE, 0 UNMARKED — OK` (exit 0) → snapshot (4,044 → **4,032**). **Session: 48 of 48 drawn classes
   at 0.** New parked-by-name: func_80180A54 (signature), func_80186CE0 (carve: one record table for `D_801AFBD8..EC`).
 
@@ -2138,7 +2138,7 @@ accumulate here as the phase produces them.**
   (the byte and its table index as one variable + the difference in its own then-block). `bank_list.sh`: `IDENTICAL … KEPT` ×4
   (`d89dc0c47`…`ff22c1fba`). f11 (`ov_SC06_018`, 4 classes) launched first. METHOD step 24 — **the structs question before statement
   enumeration** (three of four closes were types: Drew's struct hypothesis proven again, now on a location overlay's entity pointer). R22
-  (`.run/P36/s105/r22_j.log`) **`check-all: 218 passed, 0 failed of 218`** (82 s) → baseline at `ff22c1fba` → `lever_census --check: 4,026
+  (`scratch:P36/s105/r22_j.log`) **`check-all: 218 passed, 0 failed of 218`** (82 s) → baseline at `ff22c1fba` → `lever_census --check: 4,026
   pin/asm sites, 4,026 marked !FAKE, 0 UNMARKED — OK` (exit 0) → snapshot (4,032 → **4,026**). **Session: 52 of 52 drawn classes at 0.**
 
 - **S105 (cont.) — Drew's status check and the decision to close.** Asked "how many did we start with and how many are we down to":
@@ -2158,7 +2158,7 @@ accumulate here as the phase produces them.**
   (per-block single-set pointer locals for the GTE asm block, the block-move-copied one last — "which allocator?" before "which
   priority?"; the three surviving launders are cse's constant-class re-tie of `mb + 0x18`, proven irreducible) and its copies
   `func_8018EDB0` (ov_SC06_032), `func_8018AD9C` (ov_SC06_033). `bank_list.sh`: `IDENTICAL … KEPT` ×8 (`4f382cb1d`…`31cf8695f`). METHOD
-  step 25. R22 (`.run/P36/s105/r22_k.log`) **`check-all: 218 passed, 0 failed of 218`** (84 s) → baseline at `31cf8695f` → `lever_census
+  step 25. R22 (`scratch:P36/s105/r22_k.log`) **`check-all: 218 passed, 0 failed of 218`** (84 s) → baseline at `31cf8695f` → `lever_census
   --check: 4,010 pin/asm sites, 4,010 marked !FAKE, 0 UNMARKED — OK` (exit 0) → snapshot row "T7 ENDS" (4,026 → **4,010**; 2,141 pins +
   1,869 asm in 1,980 bodies). **T7's final tally (R41): the phase's number 53,234 → 4,010 (−92.5 %); S105 alone 4,152 → 4,010 across 11
   TU batches, 56 of 56 drawn classes at 0 (43 plain C, 3 do-while-only, 10 minimum-lever) + 8 cross-overlay copies + 6 regen banks.**
@@ -2173,8 +2173,8 @@ concurrent agents of 1 now"). What may be in flight when this is read: **f11** (
 `mechanism.md` in its packs (R67): `--try` each, bank a 0, record the rest. The session limit cut two agents mid-run and Drew had them RESUMED by SendMessage to their ids (R67 held —
 every deliverable was on disk); an agent id survives a limit cut within a session, and an agent of a DEAD session is relaunched from
 its pack. The next draws: `mkbrief.py f11 <tu>` on the 6-class TUs of `pick.py` (ov_SC06_018, ov_SC07_002, ov_SC03_090, ov_SC06_032; `src/800.c`
-still has 22 classes, most of them ARG-ONLY — draw its non-arg ones as one batch); `.run/P36/s105/mkbrief.py <id> <tu>` builds the
-packs + brief for any TU of `pick.json` (regenerate `pick.json` first: `.venv/bin/python .run/P36/s105/pick.py 12`). Launch each as a
+still has 22 classes, most of them ARG-ONLY — draw its non-arg ones as one batch); `scratch:P36/s105/mkbrief.py <id> <tu>` builds the
+packs + brief for any TU of `pick.json` (regenerate `pick.json` first: `.venv/bin/python scratch:P36/s105/pick.py 12`). Launch each as a
 general-purpose Agent whose prompt names the brief file, the two method files, the read-only rules and the report format (the f1–f8
 prompts in this session's transcript are the pattern; a paragraph of the previous landing's method notes goes in the prompt).
 First commands:
@@ -2182,12 +2182,12 @@ First commands:
 git log --oneline -1 && git status --short | grep -v '^??' | wc -l
 .venv/bin/python tools/delever_oracle.py --calibrate ov_SC04_011 ov_SC03_015 ov_SC03_014 main -j 16   # after EVERY commit
 .venv/bin/python tools/delever_oracle.py --snapshot-baseline    # only after a green check-all
-.venv/bin/python .run/P36/s105/pick.py 12          # the drawable classes by TU (616 at the open, ~574 now; parked + drawn skipped)
+.venv/bin/python scratch:P36/s105/pick.py 12          # the drawable classes by TU (616 at the open, ~574 now; parked + drawn skipped)
 ```
 
 ### 1. THE OPERATING PROCEDURE (S104's §1 holds; S105 deltas)
 - Cap TWO. Every landing: `--try` each body (+ `grep -c '__asm__\|register\|FAKE\|volatile'`) → launch the next brief → bank via
-  `.run/P36/s105/bank_list.sh` → harvest (generator + known-true on the agent's start text + selftest + SETUP row + `FAMILIES`) → regen
+  `scratch:P36/s105/bank_list.sh` → harvest (generator + known-true on the agent's start text + selftest + SETUP row + `FAMILIES`) → regen
   pass of the new family (`--exclude` every fn an agent holds) → `--bank` → commit → R22 → `--snapshot-baseline` → census (EXIT CODE)
   → `lever_progress --snapshot` → log entry → commit.
 - The free sweep is SPENT: every residue class has been judged by every family R2–R46 (S105 `s105_r43_*`, `s105_r44r22`, `s105_r45r46`).
@@ -2197,12 +2197,12 @@ git log --oneline -1 && git status --short | grep -v '^??' | wc -l
    ov_SC03_090, ov_SC06_018, ov_SC06_032, ov_SC07_002, then the 4-class ones), skipping ARG-ONLY (`$4`–`$7`-only pins = the
    missing-parameter shape → structs phase) and the park list (S104 §2.4 + S105's four signature changes func_800385C0, func_80029D3C, func_80180FA4, func_80180A54 and
    the carve change func_80186CE0 — patches in their packs; add them to `pick.py`'s PARK set).
-2. Per landing: `--try` each body + `grep -c '__asm__\|register\|FAKE\|volatile'` → next brief → `.run/P36/s105/bank_list.sh`
+2. Per landing: `--try` each body + `grep -c '__asm__\|register\|FAKE\|volatile'` → next brief → `scratch:P36/s105/bank_list.sh`
    (one line per body `TU FN FILE LABEL MSG`; a `*minlever*` label adds `--allow-residue`; a do-while-only body banks plain) → harvest
    (a generator with a known-true run on the AGENT'S START TEXT — and run the EXISTING generators on it too when the move is one they
    claim: three R22 defects were found that way) → regen of the new family (`--exclude` every fn an agent holds) → `--bank` → commit →
    R22 (≈85 s) → `--snapshot-baseline` → census (EXIT CODE) → `lever_progress --snapshot` → log entry + METHOD step → commit.
-3. The UNSTRIPPABLE classes (`.run/P36/s105/unstrippable.json`): the six comment-boundary ones are FIXED (two banked free, four now
+3. The UNSTRIPPABLE classes (`scratch:P36/s105/unstrippable.json`): the six comment-boundary ones are FIXED (two banked free, four now
    drawable); the remaining 15 are one-off instructions / macro-carried / multi-output launders — draw them
    with the note "strip by hand from body_tree.c" (the `addu %0,$zero,$zero` form is in the table now).
 4. Regen ideas from the agents (not built): a refusal-reason histogram in `delever_regen`; a "local vs global" column in
@@ -2210,8 +2210,8 @@ git log --oneline -1 && git status --short | grep -v '^??' | wc -l
 5. T9 owes (unchanged): the stale `LOAD-BEARING CONSTRUCTS` / pin-explaining header comments over ~300 banked functions (several
    S105 agents refuted their TU's `@stuck:` notes on bytes); cookbook §197-A / §396(a); plus §457's cross-references.
 
-### 3–7. S104's §3–§7 hold. S105 additions: `.run/P36/s105/` (pick.py + pick.json, mkbrief.py, the briefs BRIEF_f1–f10, bank_list.sh,
-banks_1–8.txt, r22_a–g.log, kt44_*/kt22_*/kt45_*/kt46_* known-true candidates, unstrippable.json, kit_corpus.log); `.run/P36/regen/s105_*`
+### 3–7. S104's §3–§7 hold. S105 additions: `scratch:P36/s105/` (pick.py + pick.json, mkbrief.py, the briefs BRIEF_f1–f10, bank_list.sh,
+banks_1–8.txt, r22_a–g.log, kt44_*/kt22_*/kt45_*/kt46_* known-true candidates, unstrippable.json, kit_corpus.log); `scratch:P36/regen/s105_*`
 (r43_main, r43_all, r44r22, r45r46, r22b); METHOD_S103.md steps 17–22; cookbook §457; SETUP rows under the delever_regen entry (R44–R46,
 the R22 fixes, the instruction table); every landed pack's `mechanism.md` (f1–f8, 42 packs).
 
@@ -2237,7 +2237,7 @@ git log --oneline -1 && git status --short | grep -v '^??' | wc -l
   with the new tooling on all remaining funcs to see if we can reduce them further for free before an agent touches them?")** —
   draw only classes that every current generator pass has judged and not closed (`s104_all` + `s104_r27` + `s104_new5`).
 - Every landing: `--try` the body (and `grep -c '__asm__\|register\|FAKE\|volatile'` it) → launch the next agent → bank the
-  exemplar AND the agent's copies (`.run/P36/s104/bank_list.sh`, one line per body: `TU FN FILE LABEL MSG`; it calibrates,
+  exemplar AND the agent's copies (`scratch:P36/s104/bank_list.sh`, one line per body: `TU FN FILE LABEL MSG`; it calibrates,
   `--apply-body --rung E`, `--propagate`, commits per bank, skips a no-op) → harvest (a generator with a known-true check on
   the agent's own start text) → a regen pass of the new families → R22 → census (READ THE EXIT CODE, R97) → commit.
 - **Resolve a copy's TU from `delever.named_definitions()` filtered by `/<alias>/`** — a grep for `^[a-z].*\bfn(` finds call
@@ -2249,10 +2249,10 @@ git log --oneline -1 && git status --short | grep -v '^??' | wc -l
 1. (done) e35–e38 banked. Start the lane fresh: the residue is ~330 drawable classes (the picker in the log), the biggest TUs `ov_SC04_011_jr_8017D494` (~16), `src/800.c` (~6).
 2. Keep the TU-batch lane at FIVE agents: `.venv/bin/python` the drawable-class picker in the log (group residue classes by TU,
    skip `$4`–`$7` pins = the missing-parameter shape, skip the park list, skip drawn packs), `delever_pack --build --min-copies 1
-   --only <fns>`, brief with the TU's closed mechanisms (their `mechanism.md` under `.run/P36/agents/<alias>__<fn>/`). ~345
+   --only <fns>`, brief with the TU's closed mechanisms (their `mechanism.md` under `scratch:P36/agents/<alias>__<fn>/`). ~345
    drawable classes at the pause; the biggest remaining TUs: `src/800.c` (~7 left), `ov_SC04_011_jr_8017D494` (~16), `800_b_2`
    (~2), `md_SC07_004` (~4, e35), `ov_SC03_091` (~2, e36).
-3. Per landing: verify `--try` 0 + `grep -c '__asm__\|register\|FAKE\|volatile'`; bank via `.run/P36/s104/bank_list.sh`
+3. Per landing: verify `--try` 0 + `grep -c '__asm__\|register\|FAKE\|volatile'`; bank via `scratch:P36/s104/bank_list.sh`
    (one line per body `TU FN FILE LABEL MSG`; resolve copy TUs from the AGENT'S table — `named_definitions` names are ambiguous
    across overlays); a marked `do { } while (0)` body banks with `--allow-residue` only when a class A/B lever also remains;
    harvest any mechanical move into a generator with a known-true run on the agent's start text; regen pass; R22 every ~2
@@ -2275,8 +2275,8 @@ git log --oneline -1 && git status --short | grep -v '^??' | wc -l
 ```
 # a regen pass (read-only; processes; one jsonl line per judged class as it lands)
 setsid nohup nice -n 5 .venv/bin/python tools/delever_regen.py --families R28 R29 R31 R32 R33 R34 -j 8 --label <L> \
-    --exclude <every fn an agent holds> > .run/P36/regen/<L>.log 2>&1 < /dev/null & disown
-.venv/bin/python tools/delever_regen.py --bank .run/P36/regen/<L>.tsv        # the one writer; then R22
+    --exclude <every fn an agent holds> > scratch:P36/regen/<L>.log 2>&1 < /dev/null & disown
+.venv/bin/python tools/delever_regen.py --bank scratch:P36/regen/<L>.tsv        # the one writer; then R22
 # banking MATCH rows from a still-running pass: build a TSV from <L>.jsonl (the S104 snippet: cols verdict alias fn tu copies
 # score cls family desc start path tried err; skip (alias, fn) already banked; for family R7 append the do-while marker to the
 # candidate's `while (0);` line — the pass generated before R7 learned the marker)
@@ -2294,7 +2294,7 @@ make clean && make extract-all JOBS=16 && make check-all JOBS=16
   positive fixed; a marker on a kept ordinary-C fake (`while (0)` / `!FAKE: do-while|dead-init`) is counted apart, never an
   orphan (the census had exited 1 on d4's four markers — commit `830650946`'s "0 unmarked" was read from the last line; R97).
 - Generators R27 (named port by relocation pairing), R28, R29, R31, R32, R33, R34 (§ the log); R7's do-while carries the marker.
-- `.run/P36/s104/bank_list.sh` (the per-bank loop; scratch, untracked like `s103/`).
+- `scratch:P36/s104/bank_list.sh` (the per-bank loop; scratch, untracked like `s103/`).
 
 ### 5. GOTCHAS S104 PAID FOR
 - A regen on THREADS is GIL-bound: R18 emits 1,000+ texts per body and R19 builds a 29 s table once per thread.
@@ -2321,8 +2321,8 @@ make clean && make extract-all JOBS=16 && make check-all JOBS=16
 - d14's side probe: `func_8012E364` (134 bodies at two marked pins) reaches 3 by local reuse (`ov_SC02_027__func_801860B8/scratch/e364/c0009.c`).
 
 ### 7. WHERE EVERYTHING IS
-S103's §7 holds, plus `.run/P36/regen/s104_*` (all, r27, new5, part1/part2 TSVs, `s104_marked/` R7 candidates with markers) ·
-`.run/P36/s104/` (R22 logs r22_a/b/c, bank lists banks_1–5, known-true harnesses kt.py/kt34.py, r27_probe.py) · each landed
+S103's §7 holds, plus `scratch:P36/regen/s104_*` (all, r27, new5, part1/part2 TSVs, `s104_marked/` R7 candidates with markers) ·
+`scratch:P36/s104/` (R22 logs r22_a/b/c, bank lists banks_1–5, known-true harnesses kt.py/kt34.py, r27_probe.py) · each landed
 pack's `mechanism.md` (d1–d19) · SETUP under the delever_regen entry.
 
 ## (superseded) SESSION CHECKPOINT — S103 (2026-09-10, refreshed at the session's end): T0–T6 ☑, **T7 RUNNING**. 24,119 → **5,097 sites** this session (−19,022); 56 agent draws; generators **R22–R26**; `delever_regen` + `delever --port-scan`; **the MINIMUM-LEVER pivot** (four 130-copy classes now carry 1-2 marked levers instead of 4-34); R22 `check-all: 218 passed, 0 failed of 218` at every bank | `lever_census --check` OK, exit 0 (5,097 marked, 0 UNMARKED, 0 orphans) · the session's last commit follows
@@ -2332,7 +2332,7 @@ pack's `mechanism.md` (d1–d19) · SETUP under the delever_regen entry.
   moment three agents were running — **c51** `func_8012E364` (minimum-lever), **c53** `func_80182A2C` + `func_80185C04` +
   `func_80181234` (ov_SC06_010), **c55** `func_8018226C` + `func_8017FA18` — and the **R26 regen** `s103_r26b`. **ALL OF THEM
   LANDED AND ARE BANKED AND COMMITTED — nothing is in flight.** (The regen was read-only;
-  `.run/P36/regen/s103_r26b.tsv`; bank its MATCH rows with `tools/delever_regen.py --bank .run/P36/regen/s103_r26b.tsv`).
+  `scratch:P36/regen/s103_r26b.tsv`; bank its MATCH rows with `tools/delever_regen.py --bank scratch:P36/regen/s103_r26b.tsv`).
   Whatever is unbanked when you read this: each agent's `PACK/body.c` is in its pack — `--try` it, bank a 0 with
   `apply_body_core` (+ `allow_residue=True` when it keeps MARKED minimum-lever levers), then `--propagate`, then
   `delever.py --port-scan --apply`, then R22 + census + `lever_progress --snapshot` + commit.
@@ -2368,11 +2368,11 @@ A fresh session reads CLAUDE.md's load order, replays this block verbatim, confi
 high` on Opus 5 1M; Fable 5.1 was OUT OF USAGE CREDITS all session — every agent ran on Opus and 14 of the 15 judged draws
 closed**) and executes §2. **What may be in flight when this block is read:** at writing, five read-only agents were
 running (at the last refresh) — c29 `func_80140958` (re-draw), c30 `func_8017B614` (re-draw), c31 `func_80178970` (re-draw),
-c32 `func_8017FC5C` + `func_801852E4`, c33 `func_80169058` + `func_80168D94` (the ov_MAIN_012 tier). A dead session's agents leave their work in `.run/P36/agents/ov_SC04_011__<fn>/body.c` + `mechanism.md` (R67):
+c32 `func_8017FC5C` + `func_801852E4`, c33 `func_80169058` + `func_80168D94` (the ov_MAIN_012 tier). A dead session's agents leave their work in `scratch:P36/agents/ov_SC04_011__<fn>/body.c` + `mechanism.md` (R67):
 `--try` each `body.c`; a score 0 is bankable (§3), anything else is a reading to record. The tree is committed at every
 bank; `git status --short | wc -l` should be 0 apart from those packs. First commands:
 ```
-git log --oneline -1 && git status --short | grep -v '^?? .run/P36/agents\| M .run/P36/agents' | wc -l
+git log --oneline -1 && git status --short | grep -v '^?? scratch:P36/agents\| M scratch:P36/agents' | wc -l
 .venv/bin/python tools/delever_oracle.py --calibrate ov_SC04_011 ov_SC03_015 ov_SC03_014 main -j 16   # after EVERY commit
 .venv/bin/python tools/delever_oracle.py --snapshot-baseline
 ```
@@ -2412,13 +2412,13 @@ git log --oneline -1 && git status --short | grep -v '^?? .run/P36/agents\| M .r
 # per-pack related bodies for a draw whose pack predates S103 (the pack builder writes it for every pack now)
 .venv/bin/python - <<'PY'
 import sys; sys.path.insert(0,'tools'); import delever_pack as dp
-fn,tu='<fn>','<tu>'; d=f'.run/P36/agents/ov_SC04_011__{fn}'
+fn,tu='<fn>','<tu>'; d=f'scratch:P36/agents/ov_SC04_011__{fn}'
 open(d+'/related.txt','w').write(dp.related_bodies(tu,fn,open(d+'/body_tree.c').read(),'ov_SC04_011'))
 PY
 # the regen pass (read-only; ~2 min for 1,169 classes at -j 10) and its bank (the one writer)
 setsid nohup nice -n 10 .venv/bin/python tools/delever_regen.py --families R22 R23 -j 10 --label <L> \
-    --exclude <every fn an agent holds> > .run/P36/regen/<L>.log 2>&1 &
-.venv/bin/python tools/delever_regen.py --bank .run/P36/regen/<L>.tsv      # then the R22 fleet run
+    --exclude <every fn an agent holds> > scratch:P36/regen/<L>.log 2>&1 &
+.venv/bin/python tools/delever_regen.py --bank scratch:P36/regen/<L>.tsv      # then the R22 fleet run
 # read every UNSCORED row before banking (R61): S103's were 24 header TUs --try could not compile + 1 #define body
 ```
 
@@ -2435,7 +2435,7 @@ setsid nohup nice -n 10 .venv/bin/python tools/delever_regen.py --families R22 R
 - **`verbatim_check --strict` in `make tools-health`**; `--update` keeps the manifest's order and UTF-8. CI had been red
   since `cb2fb5e6d` (2026-09-09) on the stale DECOMPILE-NOW row `func_8017EEC0` — fixed, and that function's uninitialised
   `a0v` local is now its parameter.
-- **`.run/P36/agents/METHOD_S103.md`** — every emitter and register-order move byte-proven in S103 with its `file:line`.
+- **`scratch:P36/agents/METHOD_S103.md`** — every emitter and register-order move byte-proven in S103 with its `file:line`.
 
 ### 5. GOTCHAS S103 PAID FOR
 - **A mid-turn message from Drew can arrive with a tool result** — answer it in the same turn (the CI failure and the
@@ -2448,7 +2448,7 @@ setsid nohup nice -n 10 .venv/bin/python tools/delever_regen.py --families R22 R
 - **A typed count in a log line is wrong the first time** (R85): the regen family split was typed 13/4 and is 12/5 —
   counted from the TSVs.
 - `tools/cc1_dumps_tu.sh` failed with CPP-EMPTY on TUs that include `../shared/…` — **FIXED in S103** (`-Isrc/shared`, and it takes a .c file):
-  agents keep writing their own `dump.sh` (a working one: `.run/P36/agents/ov_SC04_011__func_8013D178/scratch/dump.sh`).
+  agents keep writing their own `dump.sh` (a working one: `scratch:P36/agents/ov_SC04_011__func_8013D178/scratch/dump.sh`).
   **Fix it next** (it should take the TU's own directory and `src/` as include roots like `--try` does).
 
 ### 6. OPEN BY NAME
@@ -2459,12 +2459,12 @@ setsid nohup nice -n 10 .venv/bin/python tools/delever_regen.py --families R22 R
   `gte_stORGB` spelling: an `inline_o`-style macro that writes `$12` itself (clobber `$12` only) takes the plain-C body to
   2, a second merged macro to 0 — a clobber list that differs from Sony's own (`$12-$15` scores 6). Whether a GTE macro
   may be respelled that way (the plan calls a clobber variant a lever) decides this class. Evidence:
-  `.run/P36/agents/ov_SC04_011__func_8013D9B0/scratch/PA.c`, `PROOF_K1.c`, `mechanism.md`.
+  `scratch:P36/agents/ov_SC04_011__func_8013D9B0/scratch/PA.c`, `PROOF_K1.c`, `mechanism.md`.
 - **Drew's call (the milestone): irreducible sites.** c31 proved `func_80178970`'s `$2` pin (133 copies, and four more
   families with the same byte shape) cannot come off in plain C on gcc 2.7.2 — two passes each delete the copy. The phase
   plan says grind to zero; a proven-irreducible site needs a disposition (kept, marked and counted like the verbatim rows?).
   Also read to an irreducibility argument: `func_8013F350`'s head (c28), `func_8013CF68` (c27, §194-K).
-- The declaration debt, measured at S103's open (`.run/P36/s103/argcheck.json`, 94,001 rows): **91,846 are calls that
+- The declaration debt, measured at S103's open (`scratch:P36/s103/argcheck.json`, 94,001 rows): **91,846 are calls that
   pass FEWER arguments than the definition** (the R19 population — which side is wrong is a types-phase question: a
   definition may carry a phantom parameter), 1,731 have every call passing enough but sit in units `decl_repair` did not
   judge IDENTICAL, 424 are in `src/shared` headers. The "shared headers are the next cheap win" line of S102 was an
@@ -2472,12 +2472,12 @@ setsid nohup nice -n 10 .venv/bin/python tools/delever_regen.py --families R22 R
 - The types phase inherits: `func_80168828`, `func_80157D20` (S102; `func_80136824` CLOSED body-only by S103 c50); `func_8017FC5C` + `func_80180200` (S103 c32 — a `void` function that returns its first argument; ready patch `ov_SC03_115__func_8017FC5C/scratch/tu_p1.diff`); `func_8017EEC0`'s callers still
   declare it `(void)`; the `ov_SC01_077` variant of `func_80148E54` still calls its handler with no argument.
 - Tool gaps agents named: `alloc_table.py` prints the GLOBAL priority only — local-alloc's `qty_compare_1` rank is in
-  `.run/P36/agents/ov_SC04_011__func_80135168/scratch/lpri.py` (c1, c8 asked); `--try` does not print its object path;
+  `scratch:P36/agents/ov_SC04_011__func_80135168/scratch/lpri.py` (c1, c8 asked); `--try` does not print its object path;
   the pack has no `best_body.c` where the engine never wrote one.
 
 ### 7. WHERE EVERYTHING IS
-S102's §7 holds, plus: `.run/P36/regen/` (every regen TSV, log and candidate) · `.run/P36/s103/` (this session's R22 logs,
-the argcheck census, the verbatim manifest before/after, the R22/R23 known-true candidates) · `.run/P36/agents/METHOD_S103.md`
+S102's §7 holds, plus: `scratch:P36/regen/` (every regen TSV, log and candidate) · `scratch:P36/s103/` (this session's R22 logs,
+the argcheck census, the verbatim manifest before/after, the R22/R23 known-true candidates) · `scratch:P36/agents/METHOD_S103.md`
 · each landed pack's `mechanism.md` (c1–c20) · SETUP §P36 S103.
 
 ## (superseded) SESSION CHECKPOINT — S102 (2026-09-10): T0–T6 ☑, **T7 RUNNING AND PRODUCTIVE**. 30,358 → **24,119 sites** (−6,239) in 6,317 bodies; 22 agents across two waves (14 closed, 8 read); generators **R15–R21** added, each with a known-true check; **16,759 lying call declarations repaired free** across 3,439 units; R22 `check-all: 218 passed, 0 failed of 218` at every step | `lever_census --check` OK (24,119 marked, 0 UNMARKED) · `lever_progress --check` OK (30 milestones) · tree CLEAN at `8a22254bf`
@@ -2513,7 +2513,7 @@ git status --short | wc -l                 # expect 0
   low-memory guard kills long background tasks (it killed a waiter, not the run, twice).
 
 ### 2. NEXT — keep the loop running; the head is 34 classes and the method is now sharp
-1. `.venv/bin/python tools/delever_pack.py --build` (~2 min, no tree writes) → `.run/P36/agents/ORDER.tsv`, 34 packs.
+1. `.venv/bin/python tools/delever_pack.py --build` (~2 min, no tree writes) → `scratch:P36/agents/ORDER.tsv`, 34 packs.
    Packs now carry `neighbours.txt` (the target's OWN header in full + matched siblings' headers + every
    `@class:`/`@stuck:`/`@crack:` note) and `best_body.c` (the engine's best text, because `history.txt`'s `@NNNN` line
    numbers are relative to the EVOLVING text and cannot be replayed by hand).
@@ -2558,11 +2558,11 @@ EOF
 
 # the engine (a SWEEP: never while banking, never while an agent scores)
 setsid nohup nice -n 10 .venv/bin/python tools/delever_search.py --run [--include-done] --limit N \
-    -j 16 --beam 3 --depth 2 --cap 64 --budget 300 --label sN > .run/P36/engine/run_sN.log 2>&1 &
+    -j 16 --beam 3 --depth 2 --cap 64 --budget 300 --label sN > scratch:P36/engine/run_sN.log 2>&1 &
 .venv/bin/python tools/delever_search.py --explain <tu> <fn> [--path "m1|m2"]
 
 # call signatures
-.venv/bin/python tools/argcheck.py --json .run/P36/engine/argcheck.json
+.venv/bin/python tools/argcheck.py --json scratch:P36/engine/argcheck.json
 .venv/bin/python tools/decl_repair.py -j 10 [--apply]
 .venv/bin/python tools/readability_progress.py --snapshot "<label>"   # ~10 min; --check asserts it is this tree
 
@@ -2576,7 +2576,7 @@ set -o pipefail; make clean >/dev/null && make extract-all JOBS=16 >/dev/null &&
 .venv/bin/python tools/lever_progress.py --snapshot "<what changed>"; .venv/bin/python tools/lever_progress.py --check
 .venv/bin/python tools/delever_oracle.py --snapshot-baseline
 make kit-corpus && .venv/bin/python tools/tool_census.py --check      # after ANY tool or SETUP edit
-git add -A src tools docs config decomp-architect .run/P36 phase-ends && git commit
+git add -A src tools docs config decomp-architect scratch:P36 phase-ends && git commit
 ```
 Timings: R22 clean fleet ≈ 90–150 s · census ≈ 35 s · calibration 3 s · one scored candidate 0.12–0.3 s · a pack build
 ≈ 2 min · `argcheck` ≈ 10 min · `decl_repair` fleet ≈ 25 min · `make kit-corpus` ≈ 25 s.
@@ -2629,11 +2629,11 @@ the call-signature tools, the oracle and scorer changes, the dump tools, the pac
   cookbook §176 documents only the OPPOSITE of agent b4's de-looping move and wants the new direction beside it.
 
 ### 7. WHERE EVERYTHING IS
-`.run/P36/engine/` — `outcomes.jsonl` (every attempt), `trace/`, `run_g*.log`/`run_s*.log`, `residual_moves.md` (lane B's
+`scratch:P36/engine/` — `outcomes.jsonl` (every attempt), `trace/`, `run_g*.log`/`run_s*.log`, `residual_moves.md` (lane B's
 compiler-source map), `argcheck.json`, `argcheck_draw.tsv`, `decl_repair.json`, `const_holder_census.py` ·
-`.run/P36/agents/` — `ORDER.tsv`, `PROMPT.md` (the brief), one pack per exemplar with every agent's `body.c` and
+`scratch:P36/agents/` — `ORDER.tsv`, `PROMPT.md` (the brief), one pack per exemplar with every agent's `body.c` and
 `mechanism.md` (the readings are the durable record — several are worth more than their bodies) ·
-`.run/P36/delever/` — `ledger.jsonl`, `calibration.json`, `baseline/` (the snapshot) ·
+`scratch:P36/delever/` — `ledger.jsonl`, `calibration.json`, `baseline/` (the snapshot) ·
 `docs/levers.md` + `docs/lever-progress.tsv` (the lever series) · `docs/readability.md` +
 `docs/readability-progress.tsv` (the Gen3 readability series) · `docs/SETUP.md` §P36 S102 (the tool reference) ·
 cookbook §454, §454a, §455 · this file's log (append-only, one entry per step, with the literal verify line).
@@ -2643,7 +2643,7 @@ cookbook §454, §454a, §455 · this file's log (append-only, one entry per ste
 ### 0. How to use this block
 A fresh session reads CLAUDE.md's load order, replays this block verbatim, confirms the effort (**Drew: `/effort xhigh`, Fable 5.1**
 — his 2026-09-09 setting for this work) and executes §2. **FIRST check whether run g3 finished and whether its bank is committed:**
-`grep -E '^search:|propagate' .run/P36/engine/run_g3.log` and `git status --short -- src | wc -l` (0 = nothing in flight). A run
+`grep -E '^search:|propagate' scratch:P36/engine/run_g3.log` and `git status --short -- src | wc -l` (0 = nothing in flight). A run
 that was killed leaves candidates in `src/` — `tools/delever.py --restore` (never git checkout, R102). **Never commit while a run
 is going** (the oracle's calibration is keyed to HEAD; `--apply-body` inside the run refuses on a stale calibration and every later
 close of that run is BANK-REFUSED) and **never edit `tools/delever.py` while a run is going** (`--apply-body`/`--propagate` are
@@ -2680,12 +2680,12 @@ literal your own command line contains kills your shell (R79).
   inherited it) — `exemplars()` had read them as one class keyed None; `delever --repair-nhash` filled them (recorded, committed).
 - **Lane B (`residual_moves.md`):** 58 ranked (class → move, pass, decision `file:line`, mechanism, how-to-test) with ~150
   grep-verified anchors in `tools/reference/gcc-2.7.2/`; its "Verification ledger" at the end: the constant-swap claim VERIFIED
-  (`.run/P36/engine/micro/c1.c`/`c2.c`), the do-while lever VERIFIED as the ref weight (`micro/dowhile/`: `{ }` changes nothing;
+  (`scratch:P36/engine/micro/c1.c`/`c2.c`), the do-while lever VERIFIED as the ref weight (`micro/dowhile/`: `{ }` changes nothing;
   `do…while(0)` keeps its LOOP notes through jump1 and lifts one `.lreg` line from `used 5` to `used 6 times across 39 insns`,
   `$18` → `$17`), the 16-bit-copy claim NOT REACHED where the value's known bits fit the narrow mode. Five map contradictions
   it found are T9's (regalloc.md RC-4 cite `:1825` → `:1722`; sched.md: a mid-block LOOP note is a full sched1 barrier; cse_expr.md
   §1's "volatile asm invalidates nothing" row; loop.md's arg order; regalloc.md K1 vs [A23]-5).
-- **Cookbook §455** (rung G) written; SETUP + dictionary rows; `docs/levers.md` rows 4–5; the `.run/P36/engine/` allowlist.
+- **Cookbook §455** (rung G) written; SETUP + dictionary rows; `docs/levers.md` rows 4–5; the `scratch:P36/engine/` allowlist.
 - **What `--explain` says about the stalls (the next generators, in the order of bodies they unlock):** (i) the two 6s
   `func_80148D44`/`func_80148E54` (132 + 132) are ONE surviving copy — the target computes `andi a0,v0,0xfff` and copies `move
   s0,a0` in a delay slot; mine folds the copy (combine merges a single-use def into its copy; the keep-alive/launder was the
@@ -2700,15 +2700,15 @@ literal your own command line contains kills your shell (R79).
 The head holds the number: 57 residue classes of ≥100 copies = 7,318 of the 9,796 residue bodies (derived from the ledger at S101's
 end: `ds.exemplars(include_done=True)`; 17 of the 57 are within 4 instructions of the target, 14 more within 10). Six runs of the
 mechanical search closed none of them at any width, so each is a READING + a GENERATOR, and the loop below is the harvest→toolify
-gate at agent granularity. **The packs exist:** `.run/P36/agents/ORDER.tsv` (rank, fn, alias, copies, best distance reached, needed
+gate at agent granularity. **The packs exist:** `scratch:P36/agents/ORDER.tsv` (rank, fn, alias, copies, best distance reached, needed
 sites, kinds, regs, tu) and one directory per exemplar (`tu.txt`, `body_tree.c`, `body_free.c` = the seed, `residual.txt`, `sites.txt`,
 `history.txt`); rebuild them after any bank with `.venv/bin/python tools/delever_pack.py --build` (no tree writes; ~2 min). **The
-brief is `.run/P36/agents/PROMPT.md`** (read it before launching: the residual first, the pass from the compiler's source + the map,
+brief is `scratch:P36/agents/PROMPT.md`** (read it before launching: the residual first, the pass from the compiler's source + the map,
 every hypothesis on bytes with `--try`, deliverables early — `body.c` + `mechanism.md` with a GENERATOR PROPOSAL, no tree writes).
 **Per agent, in order:**
-1. `sed -n 2,3p .run/P36/agents/ORDER.tsv` → the next exemplar (rank 1 first: `func_80156044`, best 1 after `R12 width puVar2 s32->u16`;
+1. `sed -n 2,3p scratch:P36/agents/ORDER.tsv` → the next exemplar (rank 1 first: `func_80156044`, best 1 after `R12 width puVar2 s32->u16`;
    rank 2 `func_80168828` best 1; then the 2s and 3s). Launch ONE general-purpose agent (the session's model, Fable) with the prompt:
-   "Read /home/musashi/bfm-decomp/.run/P36/agents/PROMPT.md in full and follow it exactly. PACK = <the pack dir>. <the head start from
+   "Read /home/musashi/bfm-decomp/scratch:P36/agents/PROMPT.md in full and follow it exactly. PACK = <the pack dir>. <the head start from
    its history.txt, one sentence>. Work in PACK only; score with `.venv/bin/python tools/delever_search.py --try <tu> <fn> PACK/body.c
    --body` from the repository root; write PACK/body.c and PACK/mechanism.md early; report as PROMPT.md says." Wait for it (it is the
    only agent; nothing else touches the tree meanwhile).
@@ -2736,8 +2736,8 @@ after the head, or never — 1–8 bodies each).
 .venv/bin/python tools/delever_search.py --positive-control <tu> <fn> --moves 2 --seed 3
 .venv/bin/python tools/delever_oracle.py --calibrate ov_SC04_011 ov_SC03_015 ov_SC03_014 main -j 16   # ~3 s; after EVERY commit
 setsid nohup nice -n 10 .venv/bin/python tools/delever_search.py --run --limit 64 -j 8 \
-    --beam 4 --depth 4 --cap 64 --budget 1500 --label g3 > .run/P36/engine/run_g3.log 2>&1 &
-#   + Monitor: tail -F .run/P36/engine/run_g3.log | grep -E --line-buffered 'MATCH start|^search:|propagate |Traceback|UNCALIBRATED|BANK-REFUSED'
+    --beam 4 --depth 4 --cap 64 --budget 1500 --label g3 > scratch:P36/engine/run_g3.log 2>&1 &
+#   + Monitor: tail -F scratch:P36/engine/run_g3.log | grep -E --line-buffered 'MATCH start|^search:|propagate |Traceback|UNCALIBRATED|BANK-REFUSED'
 .venv/bin/python tools/delever_search.py --run --include-done --only func_80148D44 -j 1 --beam 6 --depth 4 --cap 96 --budget 3000 --label gx
 .venv/bin/python tools/delever_search.py --status
 
@@ -2745,7 +2745,7 @@ setsid nohup nice -n 10 .venv/bin/python tools/delever_search.py --run --limit 6
 set -o pipefail; make clean >/dev/null && make extract-all JOBS=16 >/dev/null && make check-all JOBS=16 | tail -2   # ~85 s, must be 218/218
 .venv/bin/python tools/lever_census.py --sites --check -j 16          # ~35 s, must print "… 0 UNMARKED — OK"
 .venv/bin/python tools/lever_progress.py --snapshot "S101 rung G g3 (…)"; .venv/bin/python tools/lever_progress.py --check
-git add src .run/P36/delever/ledger.jsonl .run/P36/delever/calibration.json .run/P36/engine .run/P36/census .run/P36/baseline/r22_g3.log \
+git add src scratch:P36/delever/ledger.jsonl scratch:P36/delever/calibration.json scratch:P36/engine scratch:P36/census scratch:P36/baseline/r22_g3.log \
     docs/levers.md docs/lever-progress.tsv phase-ends/CURRENT_PHASE.md && git commit -m "phase-36: rung G run g3 — …"
 
 # a killed run
@@ -2775,10 +2775,10 @@ kit-corpus` ≈ 25 s (regenerate + `tool_census --check` after ANY tool or SETUP
 - **A body whose NEEDED sites are all class C/D is done** (decision 3) — `exemplars()` skips it and the seed keeps such sites; **the scorer's scratch object is keyed by the TU** (a per-tag name let two workers share one file); **`delever.propagate` returns a tuple on an empty list too**; **the bank is in process** (`apply_body_core`), so `delever.py` may now be edited during a run — a commit still may not (the calibration).
 
 ### 5. Where everything is
-`.run/P36/engine/outcomes.jsonl` (every attempt: verdict, start, best, compiles, path, bank line, propagate line) · `trace/<alias>__<fn>.jsonl`
+`scratch:P36/engine/outcomes.jsonl` (every attempt: verdict, start, best, compiles, path, bank line, propagate line) · `trace/<alias>__<fn>.jsonl`
 (every scored candidate: depth, move, parent score, score, class) · `run_g1.log`, `run_g2.log`, `run_g3.log` · `residual_moves.md` (lane B +
 the verification ledger) · `micro/` (the two byte experiments) · `bodies/<alias>__<fn>.c` (the winning bodies handed to `--apply-body`;
-ignored scratch) · `.run/P36/delever/ledger.jsonl` (`rung: "G"` rows carry `before_text`/`after_text` — `--propagate` needs them) ·
+ignored scratch) · `scratch:P36/delever/ledger.jsonl` (`rung: "G"` rows carry `before_text`/`after_text` — `--propagate` needs them) ·
 `docs/levers.md` + `docs/lever-progress.tsv` (the series; snapshot after every task that changes the count) · cookbook §454, §454a, §455 ·
 `docs/SETUP.md` rows for `delever_search.py` and `delever.py --repair-nhash`.
 
@@ -2902,14 +2902,14 @@ directed one, and the honest baseline it must beat is 5 of 16 in 0.69 h.**
 
 # rung R (zero tokens; TU-parallel; nice it and tell Drew the worker count)
 setsid nohup nice -n 10 .venv/bin/python tools/delever.py --recipes --label <lbl> \
-    [--limit N] [--only <fn|tu> …] --cap 40 --control 3 -j 10 > .run/P36/delever/<lbl>.log 2>&1 &
+    [--limit N] [--only <fn|tu> …] --cap 40 --control 3 -j 10 > scratch:P36/delever/<lbl>.log 2>&1 &
 
 # rung D (the permuter; ALWAYS positive-control a new harness first — base score must be 0)
 .venv/bin/python tools/delever_permute.py --positive-control <tu> <fn>
 .venv/bin/python tools/delever_permute.py --plan --show 20
 .venv/bin/python tools/delever_permute.py --calibrate --limit 12       # levered MATCH + the lever-free starting distance
 setsid nohup .venv/bin/python tools/delever_permute.py --run --limit 16 --workers 4 --secs 240 --cycles 3 -j 16 \
-    [--max-start 35] [--include-done] > .run/P36/permuter/<lbl>.log 2>&1 &
+    [--max-start 35] [--include-done] > scratch:P36/permuter/<lbl>.log 2>&1 &
 .venv/bin/python tools/delever_permute.py --bank --label d2 [--dirty-ok]
 
 # spread a banked reshape to its whole class (each sibling judged on its own objects)
@@ -2922,14 +2922,14 @@ Timings measured this session: R22 clean fleet ≈ 115 s · census ≈ 35 s · r
 one rung-R body ≈ 40–57 candidates ≈ 0.25 s per compile · rung D 12 min per exemplar at 3x240 s · `make kit-corpus` ≈ 25 s.
 
 ### 3d. Where everything is
-- `.run/P36/delever/ledger.jsonl` — every judged body, ever (tracked). Rows carry `sites[]` with per-site verdicts, and since
+- `scratch:P36/delever/ledger.jsonl` — every judged body, ever (tracked). Rows carry `sites[]` with per-site verdicts, and since
   S99 `before_text`/`after_text` on an `--apply-body` row (which `--propagate` needs and which exists nowhere else after the write).
-- `.run/P36/permuter/outcomes.jsonl` — every rung-D attempt (tracked) and the skip list; `<alias>__<fn>/` scratch dirs hold
+- `scratch:P36/permuter/outcomes.jsonl` — every rung-D attempt (tracked) and the skip list; `<alias>__<fn>/` scratch dirs hold
   `tu.c` (lever-free), `iso.c` (one body, the rest prototypes), `draft.c` (the permuter's seed), `levered.c` (the calibration
   seed), `target.o`, `gas/<fn>.s` + `splat/<fn>.s`, `ils.log`, and any winner `<fn>.c`.
-- `.run/P36/permuter/outcomes_broken_target.jsonl` + `campaign_d1/d2_broken_target_*.log` — the two campaigns the bad target
+- `scratch:P36/permuter/outcomes_broken_target.jsonl` + `campaign_d1/d2_broken_target_*.log` — the two campaigns the bad target
   invalidated, kept deliberately as the evidence behind cookbook §454.
-- `.run/P36/delever/sweep_cap40*.log`, `sweep_cap400.log` — the free-bank sweep's measurement.
+- `scratch:P36/delever/sweep_cap40*.log`, `sweep_cap400.log` — the free-bank sweep's measurement.
 - `docs/levers.md` (+ `docs/lever-progress.tsv`) — the deliverable Drew asked for; `tools/lever_progress.py` regenerates it.
 - Cookbook **§454** (the instrument + the rungs) and **§454a** (replication vs discovery); accelerators **P36 S99**.
 
@@ -3092,7 +3092,7 @@ batch: `tools/delever.py --restore` (drops its ledger rows). The calibration is 
   `--scrub [--dirty-ok]`, `--status`, `--apply-body TU FN FILE --label L --rung D|E`, `--redraw`, `--rejudge`, `--selftest`, `--probe`);
   `tools/delever_cycle.sh` (`[TASK] [FINISH=label] [REDRAW] START END [BATCH] [tus|headers|gte] [ONLY]`); `tools/delever_oracle.py`;
   `tools/lever_census.py`; `tools/gte_consolidate.py` (`--inventory`, `--header`, `--apply`, `--sweep`, `--remark`, `--status`,
-  `--selftest`). The ledger `.run/P36/delever/ledger.jsonl` (tracked): body rows (rung A/B/replay), gte rows, sweep/scrub/remark rows.
+  `--selftest`). The ledger `scratch:P36/delever/ledger.jsonl` (tracked): body rows (rung A/B/replay), gte rows, sweep/scrub/remark rows.
 - **Environment:** WSL2, `~/bfm-decomp`, `.venv`; R22 clean fleet run ≈ 115 s; the census ≈ 35 s (a full rewalk when a tool or a table
   changes); `make report BINARY=main` ≈ 285 s; `make kit-corpus` ≈ 25 s; 16 cores; 31 GB RAM; ~30 GB disk free.
 
@@ -3100,22 +3100,22 @@ batch: `tools/delever.py --restore` (drops its ledger rows). The calibration is 
 The two yield lines to report (R41): `recipes: <k> of <r> NEEDED sites removed` · `permuter: <k> of <r> exemplars matched lever-free in <t> h`.
 **Rung D first (the bigger lever; its pipeline is proven by the two probes in the T6 log entry).** Build `tools/delever_permute.py`:
 1. `--plan`: the exemplars from the ledger (`dl.load_ledger()`, latest row per (tu, fn), verdict RESIDUE, grouped by `nhash_after`, one
-   exemplar per class = the first (tu, fn); order: copies desc, then needed sites asc; skip classes in `.run/P36/permuter/outcomes.jsonl`);
+   exemplar per class = the first (tu, fn); order: copies desc, then needed sites asc; skip classes in `scratch:P36/permuter/outcomes.jsonl`);
    `--only`, `--limit`.
 2. Per exemplar `prepare(tu, fn)` EXACTLY as probe 2: (a) the lever-free TU text = `dl.site_edits` for every REMOVABLE site of the body
    (a site that REFUSES → the exemplar is `UNSTRIPPABLE`, skipped and recorded); a `gte-lever` site (kind not in `dl.REMOVABLE` yet) should
    get a rewrite too: `gte_consolidate.set_clobbers(statement, canonical clobbers)` — add ("B", "gte-lever") to delever's rewrite table
-   (the canonical from `.run/P36/gte/canonical.json` by the statement's signature) so rung A/B in delever can judge direct GTE levers as
+   (the canonical from `scratch:P36/gte/canonical.json` by the statement's signature) so rung A/B in delever can judge direct GTE levers as
    well (T5 tried only the definitions); (b) every other definition → prototype; (c) every `#include "…/shared/…/func_*.h"` → the
    prototypes of that header's definitions (a static function's prototype keeps `static`); (d) `INCLUDE_ASM`/`INCLUDE_RODATA` lines and
    file-scope `__asm__` blocks dropped; (e) cpp with `-Iinclude -I<tu dir>` and the build's -D flags, `-P`; (f) write the expanded text
-   as the DRAFT `.run/P36/permuter/<alias>__<fn>/draft.c`; (g) the target: `tools/verbatim_target_s.py --binary <alias> --fn <fn>` →
-   copy `.run/verbatim_targets/<alias>/<fn>.s` into the scratch dir (p16's `setup(fn, draft_c, asm_subdir=<scratch dir>)` reads
+   as the DRAFT `scratch:P36/permuter/<alias>__<fn>/draft.c`; (g) the target: `tools/verbatim_target_s.py --binary <alias> --fn <fn>` →
+   copy `scratch:verbatim_targets/<alias>/<fn>.s` into the scratch dir (p16's `setup(fn, draft_c, asm_subdir=<scratch dir>)` reads
    `<asm_subdir>/<fn>.s`); the alias = the body's first alias (`aliases[0]`; a shared header's body → its first includer's alias);
    (h) klass from the needed-site mix for `permuter_weights`: pins only → "REGALLOC-PERM"; barriers/launders/keep-alives → "SCHEDULE-REORDER";
    mixed → "REGALLOC-PERM"; (i) `permuter_ils.py <fn> --draft draft.c --asm-subdir <scratch> --klass <k> --cycles 3 --secs 240 --j <J>`
    (its `setup` runs `make_base_c` on the draft — already expanded, so its include-less cpp changes nothing — and asserts `defines_fn`;
-   the winner lands in `.run/permuter-winners/<fn>.c` — KEY BY alias+fn (R48): copy it to the scratch dir at once).
+   the winner lands in `scratch:permuter-winners/<fn>.c` — KEY BY alias+fn (R48): copy it to the scratch dir at once).
 3. A winner → `p16_permute.winner_to_draft` → extract the function's definition span → write `<scratch>/body.c` → `tools/delever.py
    --apply-body <tu> <fn> <scratch>/body.c --label d<k> --rung D --dirty-ok` (refused if a class A/B lever remains; the copies replay
    through the ledger when their class is drawn again: `delever --apply --redraw RESIDUE --only …` or the exemplar's copies by nhash) →
@@ -3226,7 +3226,7 @@ copy, an address materialization or a load the compiler folded away in the draft
 ## Tasks (plan order; one commit each; ☐ → ☑ with the verify line quoted in the log)
 
 - **T0 — Baseline and the phase file** (xHigh; low for the bookkeeping). R22 clean fleet at the open (`218 passed, 0 failed of 218`, log
-  `.run/P36/baseline/r22_t0.log`); `.gitignore` P36 evidence allowlist (`.run/P36/{baseline,census,probe,delever,permuter,waves}/` text
+  `scratch:P36/baseline/r22_t0.log`); `.gitignore` P36 evidence allowlist (`scratch:P36/{baseline,census,probe,delever,permuter,waves}/` text
   only, by-contents form R84); `phase-ends/CURRENT_PHASE.md` from this plan (milestone, effort, tasks, decisions, log, the approved plan
   verbatim); harness task list (R28). Verify: the R22 line; `git status` clean after the commit.
 - **T1 — The lever census `tools/lever_census.py`** (xHigh). Derived from `share_census.build_forms()`'s instance records (every function
@@ -3235,19 +3235,19 @@ copy, an address materialization or a load the compiler folded away in the draft
   (the Phase-35 normalized-text classes), file-scope sites (macro definitions, `extern volatile`, asm-labels) attributed to their TU;
   **coverage assertion (R32):** sites found in bodies + outside == the raw regex totals over the tree, else FAIL; checked against a
   known case (e.g. `src/800.c func_800226C0` = 45 pins; `src/shared/ov/func_80178004.h` = 26); `--check` mode with a `!FAKE`-marked
-  vs UNMARKED split; JSON/txt under `.run/P36/census/`. `tools/progress.py` publishes `levers` {by class: sites, bodies, distinct,
+  vs UNMARKED split; JSON/txt under `scratch:P36/census/`. `tools/progress.py` publishes `levers` {by class: sites, bodies, distinct,
   marked, unmarked} + a `corrections`-style dated snapshot + a README sentence (R75). Tool dictionary row (R87) + SETUP row (R21).
   Verify: `lever_census: <N> sites in <B> bodies (<D> distinct) + <F> file-scope — coverage OK (<N+F> == <raw>)`; `progress.py --check` fresh.
 - **T2 — The probe (R37)** (Max). The inner oracle built and CALIBRATED first (every TU of two overlays + main compiled untouched → 100%
   object equality with `build/`; an altered body → DIFFERS); then rung A + B on a stratified sample of ~150 distinct bodies (by class mix,
   pins-per-body, kind: shared header / overlay / main / resident / module, the `$0` class, initializer pins, B4 instructions, volatile
   globals). Measured: % identical after strip-all (with `register` dropped vs kept), % after greedy, the residue's class mix, seconds per
-  compile, compiles per body. **Prices T4–T7 with denominators (R41)** and fixes the rewrite table. Evidence `.run/P36/probe/`. Verify:
+  compile, compiles per body. **Prices T4–T7 with denominators (R41)** and fixes the rewrite table. Evidence `scratch:P36/probe/`. Verify:
   the probe table in the log with its command.
 - **T3 — The tool `tools/delever.py`** (Max for the design; xHigh to finish). Rungs A/B/C, the oracle, `--plan / --apply --class … --only
   <class-hash|tu> --batch N --batches 1 --label`, workers own whole TUs (no two workers touch one TU; shared headers partitioned by
   includer set), the in-memory text snapshot as the ONLY restore (never `git checkout`, P35 candidate (c)), the ledger
-  `.run/P36/delever/ledger.jsonl` keyed by alias+tu+function+address (R48) with per-site verdicts REMOVED / REWRITTEN(rule) /
+  `scratch:P36/delever/ledger.jsonl` keyed by alias+tu+function+address (R48) with per-site verdicts REMOVED / REWRITTEN(rule) /
   NEEDED(class, register) / REFUSED(reason), refusals for anything it cannot parse or a body whose copies disagree (R43), progress
   logs (R55), the negative controls run at start (R39). `tools/delever_cycle.sh` = batch → exit code → log entry → commit → R22 every N
   batches (the `share_body_cycle.sh` pattern). Verify: selftest fixture (every class, both verdicts); the calibration line; one batch
@@ -3319,7 +3319,7 @@ the campaign is the unknown. P35 was priced 7–8 sessions and took 3.
 
 ## Evidence and docs
 
-`.run/P36/baseline/` (R22 + tools-health logs) · `census/` (json/txt) · `probe/` (calibration + the sample table) · `delever/`
+`scratch:P36/baseline/` (R22 + tools-health logs) · `census/` (json/txt) · `probe/` (calibration + the sample table) · `delever/`
 (ledger.jsonl, batch logs) · `permuter/` (per-body outcome) · `waves/` (packs, verdicts). Text only, nothing ROM-derived (R74).
 
 ## Deferred by name (recorded, not owed this phase)

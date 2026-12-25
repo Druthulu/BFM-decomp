@@ -2711,7 +2711,7 @@ extern s32 * func_8017E1D4(s32 *ot, Panel_8017E978_8017E1D4 *w0, s16 idx);
 /* func_8017E3A0 — ov_SC01_005 / ov_SC01_006 `_jr_8017C340`, 134 ins, frame 0x20.
  *
  * STATUS: MATCH (134/134, relocation-masked) — pin-free, asm-free.
- *   python3 tools/match_one.py func_8017E3A0 --c .run/wave3/func_8017E3A0/func_8017E3A0.c \
+ *   python3 tools/match_one.py func_8017E3A0 --c scratch:wave3/func_8017E3A0/func_8017E3A0.c \
  *       --asm-subdir asm/ov_SC01_005/nonmatchings/ov_SC01_005_jr_8017C340
  *
  * STRUCTURE

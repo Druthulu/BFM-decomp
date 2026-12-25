@@ -1458,11 +1458,11 @@ extern s32 func_80146B9C(D_87298 *arg0);
  *      void-typed call sites stay codegen-identical.
  *
  * Both were reproduced and then cleared against the real cpp+cc1-2.7.2 pair using a
- * synthetic copy of this TU's declaration environment (.run/uc2/_recon_probe_80146AFC.c):
+ * synthetic copy of this TU's declaration environment (scratch:uc2/_recon_probe_80146AFC.c):
  * the pre-reconcile spelling emits exactly the gate's error pair; the spelling below
  * compiles clean.
  *
- * ORACLE: tools/match_one.py func_80146AFC --c .run/uc2/func_80146AFC.c
+ * ORACLE: tools/match_one.py func_80146AFC --c scratch:uc2/func_80146AFC.c
  *         --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077_after  -> MATCH (40 ins)
  */
 
@@ -2791,7 +2791,7 @@ extern s32 func_8014CD0C(u8 *a0);
 //   `extern void func_8014CF04(s32,void*,void*);` must become `extern s32 ...`.
 //   `tools/fix_header_decl.py --fn func_8014CF04 --draft <this> --check` reports exactly 1 SAFE
 //   rewrite. Verified: with that one-line header fix the FULL spliced TU cc1-compiles rc=0 and
-//   maspsx+as -> objdump gives 0 masked mismatches vs the target .s (probe: .run/_cf04_probe).
+//   maspsx+as -> objdump gives 0 masked mismatches vs the target .s (probe: scratch:_cf04_probe).
 //
 // Two-IV actor-table scan over guess_g_ObjectTable[96] (stride 0x10C, end = base + 0x6480 = guess_g_BoxHitCenterX).
 // Three codegen levers, all required:
@@ -3416,7 +3416,7 @@ extern s32 func_8014F24C(Unkstruct_80126B58*);
 //    The K&R `()` form is compatible with an `s32` param (default-promotion-safe).
 //    Then fleet re-gate (`make check-all`).
 //
-//    BYTE-PROVEN IN SCRATCH (no src/ file touched; shadow copies under .run/drafts-s18b2/):
+//    BYTE-PROVEN IN SCRATCH (no src/ file touched; shadow copies under scratch:drafts-s18b2/):
 //      * target TU (src/ov_SC07_006/ov_SC07_006_jr_80140608.c, INCLUDE_ASM removed, this file
 //        spliced in): real header -> `cc1 rc=33, conflicting types for func_8014F3E8`;
 //        widened header -> cc1 rc=0, no hard diagnostics, func_8014F3E8 = 32/32 ins, 0 diffs.

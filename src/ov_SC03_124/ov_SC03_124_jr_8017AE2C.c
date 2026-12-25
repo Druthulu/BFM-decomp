@@ -6668,7 +6668,7 @@ void func_80181644(void *a0)
  *  giv init is emitted AFTER the hoisted movables — giving the target's 0x1D2 / 2 / q order.
  *
  * ORACLE: .venv/bin/python tools/match_one.py func_801816C8 \
- *           --c .run/S70w_1/opus/func_801816C8.c \
+ *           --c scratch:S70w_1/opus/func_801816C8.c \
  *           --asm-subdir asm/ov_SC03_124/nonmatchings/ov_SC03_124_jr_8017AE2C  -> MATCH (57 ins)
  */
 
@@ -6824,7 +6824,7 @@ void func_801819E0(void *a0) {
  * (verified: match_one MATCH 31/31 with and without the alias).
  *
  * ORACLE: .venv/bin/python tools/match_one.py func_80181A1C \
- *           --c .run/s7/ov_SC04_018/func_80181A1C.c \
+ *           --c scratch:s7/ov_SC04_018/func_80181A1C.c \
  *           --asm-subdir asm/ov_SC04_018/nonmatchings/ov_SC04_018_jr_8017AE2C  -> MATCH (31 ins)
  */
 

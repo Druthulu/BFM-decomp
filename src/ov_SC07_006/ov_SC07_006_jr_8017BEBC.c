@@ -3625,7 +3625,7 @@ void func_8017DA30(s32 d, void *x, void *y, s32 t, s32 n, s32 w) {
 /* func_8017DC1C @ ov_SC07_006 (subseg ov_SC07_006_jr_8017BEBC) — behemoth #8, 1,518 ins.
  *
  * GATE: .venv/bin/python tools/match_one.py func_8017DC1C \
- *         --c .run/giants/s21_func_8017DC1C_b1.c \
+ *         --c scratch:giants/s21_func_8017DC1C_b1.c \
  *         --asm-subdir asm/ov_SC07_006/nonmatchings/ov_SC07_006_jr_8017BEBC
  *       => MATCH (1518 ins)          [pin-free; run through the §77 probe copy,
  *                                     see "PROBE" below — SVECTOR2 is a SHARED type]

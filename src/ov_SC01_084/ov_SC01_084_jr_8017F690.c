@@ -3808,7 +3808,7 @@ tail:
 /*
  * func_80180E74 (288 ins, ov_SC01_084 / ov_SC01_084_jr_8017F690) — MATCH (2 compiles).
  *  - Fresh draft: the three same-address banks (ov_SC03_006/SC02_011/SC07_007) are
- *    DIFFERENT functions at this VRAM; the prior .run/ghidra_c body was Ghidra output.
+ *    DIFFERENT functions at this VRAM; the prior scratch:ghidra_c body was Ghidra output.
  *  - Both D_801C74E0 loops walk a `Obj_801809C4 *p` (biv, $s1) beside the counter `i`
  *    (biv, $s3); the +2/+4 field accesses are mult-1 givs of p that gcc-2.7.2 still
  *    strength-reduces into their own register ($s0 = p+4, `-2($s0)` for unk2) —

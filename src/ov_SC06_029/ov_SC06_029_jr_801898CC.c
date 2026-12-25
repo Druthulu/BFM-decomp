@@ -3928,7 +3928,7 @@ void func_8018A7C4(s32 a0)
  * dispatch prompt claimed; that path does not exist. The address 0x8018A8D4
  * is reused by an unrelated, much larger function in a different overlay
  * [asm/ov_SC06_029 vs a stale ov_SC03_124 carve reference], and the Ghidra
- * seed at .run/ghidra_c/func_8018A8D4.c decompiles this exact 74-insn body
+ * seed at scratch:ghidra_c/func_8018A8D4.c decompiles this exact 74-insn body
  * line-for-line, confirming this is the intended target. See report.)
  *
  * State machine on the u16 field at +0x34 of the object pointed to by
@@ -4367,7 +4367,7 @@ void func_8018B2F8(s32 p)
 /* func_8018B364 @ ov_SC02_016 (subseg ov_SC02_016_jr_8017DC70) — 85 ins.
  *
  * GATE: .venv/bin/python tools/match_one.py func_8018B364 --binary ov_SC02_016 \
- *         --src .run/wave-s40/ov_SC02_016/func_8018B364.c
+ *         --src scratch:wave-s40/ov_SC02_016/func_8018B364.c
  *
  * Exemplar of an OPEN-ONLY h_norm cluster (9 members). Real TU is
  * src/ov_SC02_016/ov_SC02_016_jr_8017DC70.c — the immediate NEXT function in that
@@ -4495,7 +4495,7 @@ extern void func_8014BC44(Unkstruct_80126B58 *a0, s32 a1);
  *     `void func_80151664(s32)` definition is `conflicting types` everywhere).
  *     So: cookbook idiom 9 — cast at the CALL SITE, never touch the decl:
  *         ((void (*)(s32))func_80151664)(a0)
- *     The .run/ghidra_c seed shows `FUN_80151664()` with no argument and is WRONG
+ *     The scratch:ghidra_c seed shows `FUN_80151664()` with no argument and is WRONG
  *     here; the .s wins. This is the single instruction the previous draft missed.
  *
  *  2. `sb $v0, 0xA8($a0)` uses $a0 — NOT $s0 — as its base, and lands in the jal's

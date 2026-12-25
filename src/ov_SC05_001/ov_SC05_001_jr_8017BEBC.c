@@ -4448,7 +4448,7 @@ extern int rand(void);
  *   src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c:4944  ->  void func_8017F710(s32 *a0)
  * so that spelling is adopted rather than a fresh invention.
  * func_8017F5A4: no TU declaration (INCLUDE_ASM @4666), BUT the pending wave
- * draft .run/wave_p31z/ov_SC05_001/func_8017F5A4.c DEFINES it as
+ * draft scratch:wave_p31z/ov_SC05_001/func_8017F5A4.c DEFINES it as
  *   void func_8017F5A4(s32 a0)
  * in THIS same TU — a 'void *' extern here would be a hard conflicting-types
  * error the moment both bank, so the s32 spelling is adopted. */

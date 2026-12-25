@@ -3579,7 +3579,7 @@ void func_80185920(void *a0) {
 
 /* Obj1CDC / Sub20_1CDC copied verbatim from src/shared/engine_types.h (law 2;
  * match_one's cpp has no include path to that file, same pattern used by
- * other drafts of this TU, e.g. .run/drafts-p30beh/func_80181CDC.c). obj->
+ * other drafts of this TU, e.g. scratch:drafts-p30beh/func_80181CDC.c). obj->
  * unk20 points at a Sub20_1CDC whose only named member is unk14; offsets
  * 0x1A/0x1C on it, and offsets 0x1C/0x34 on obj itself, fall inside coarse
  * array members of Obj1CDC (unk10[8], unk24[16]) rather than being

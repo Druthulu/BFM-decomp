@@ -2783,7 +2783,7 @@ extern s32 * func_8017E978(s32 *ot, Panel_8017E978 *w0, s16 idx);
  *
  * STATUS: MATCH (203/203 ins) — verified
  *   .venv/bin/python tools/match_one.py func_8017EFA8 \
- *       --c .run/s8/ov_SC01_005/func_8017EFA8.c \
+ *       --c scratch:s8/ov_SC01_005/func_8017EFA8.c \
  *       --asm-subdir asm/ov_SC01_005/nonmatchings/ov_SC01_005_jr_8017C340
  *
  * Structural twin (byte-matched, same author) — supplied every expression form

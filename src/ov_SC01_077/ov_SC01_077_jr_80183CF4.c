@@ -3779,7 +3779,7 @@ void func_80184CCC(int param_1)
  * = banked func_8018283C (src/ov_SC03_007/ov_SC03_007_jr_80181F94.c:3416, 104 ins)
  *   minus its FINAL statement `...->f4 &= 0x7FFFFFFF;` (the 6-ins block at twin[92:98]).
  * Byte evidence: branch-masked norm-token lcp=92 lcs=6, resid 0 (seed_ref --contained,
- * .run/S69_fable2/contained.json — k=1 gap=6 sub=0 cover=1.00 side=twin).
+ * scratch:S69_fable2/contained.json — k=1 gap=6 sub=0 cover=1.00 side=twin).
  *
  * Types are the PROVEN shapes, not guesses:
  *   SV3  = src/shared/engine_types.h:612  (short a, b, c)

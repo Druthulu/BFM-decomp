@@ -5214,7 +5214,7 @@ extern void func_8001F730(s32 a0, void *a1, void *a2);
  * ov_SC02_027:func_80180B3C (src/ov_SC02_027/ov_SC02_027_jr_8017D898.c), whose
  * compiled packet window is instruction-for-instruction this target's rows
  * 362-386.  Zero pins, zero fences, zero asm dials.  Load-bearing elements of the
- * ported window, each measured in the real TU (.run/P32/t4d/):
+ * ported window, each measured in the real TU (scratch:P32/t4d/):
  *  - the v coordinate is masked into a FRESH single-set copy (`vm = cl & 0xFFFF`)
  *    whose consumers live in the two arms of the v0 conditional: the andi survives
  *    combine (a lone insn is never simplified; the lhu has intermediate uses) and,

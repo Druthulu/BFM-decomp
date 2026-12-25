@@ -4801,7 +4801,7 @@ Ltail:
 
 /* func_80177B5C - MATCH (147/147 ins), wave23.
  *
- * Seed: .run/near6/func_80177B5C_ils.c (permuter-improved, closeness 7).
+ * Seed: scratch:near6/func_80177B5C_ils.c (permuter-improved, closeness 7).
  * Two residual clusters remained; both cracked, each by a sourced gcc-2.7.2 mechanism.
  *
  * CLUSTER C (idx 86-89) - the "cl | ((n*8+8) | 0x4000)" re-association.

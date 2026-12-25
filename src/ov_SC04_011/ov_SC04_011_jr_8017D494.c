@@ -4696,7 +4696,7 @@ void func_80180AB4(Unkstruct_801202A0 *arg0) {
 }
 
 
-/* func_80180B24 — S71a_1 fable. Body = .run/pool_1/opus (standalone MATCH 215/215);
+/* func_80180B24 — S71a_1 fable. Body = scratch:pool_1/opus (standalone MATCH 215/215);
  * integration fix: guess_g_PlayerActor spelled through the TU's house __asm__ alias (the TU also
  * declares it `u8 []` at block scope in func_80184978, so a file-scope `s32` decl conflicts). */
 extern u16 D_801EFD20;

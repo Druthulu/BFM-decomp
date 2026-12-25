@@ -2861,7 +2861,7 @@ s32 func_8017E590(s32 param_1, s32 param_2) {
  *
  * STATUS: MATCH (203/203 ins) — verified
  *   .venv/bin/python tools/match_one.py func_8017E7DC \
- *       --c .run/s8/ov_SC01_005/func_8017E7DC.c \
+ *       --c scratch:s8/ov_SC01_005/func_8017E7DC.c \
  *       --asm-subdir asm/ov_SC01_005/nonmatchings/ov_SC01_005_jr_8017C340
  *
  * Structural twin (byte-matched, same author) — supplied every expression form
@@ -4029,7 +4029,7 @@ s32 func_8017FED8(s32 a0) {
 /* func_8017FFD0 — ov_SC01_009 / ov_SC01_009_jr_8017E590, 261 ins, frame 0x38.
  * NOT the ov_SC03_108 function of the same name (overlays share VRAM; §238 homonym trap —
  * the earlier gate_lane batch for THIS binary carried the SC03_108 state-machine body, which is
- * why it failed).  Body recovered from .run/pool_1/opus (S71 attempt 1) and re-verified here:
+ * why it failed).  Body recovered from scratch:pool_1/opus (S71 attempt 1) and re-verified here:
  * match_one MATCH 261/261; 90-symbol relocation order identical to the .s (law 1c); spliced into
  * a copy of the destination TU it compiles clean at offset 0x1A40 / 0x414 bytes with 0 masked
  * mismatches and identical relocations.  Two law-2 points: func_80143994 is declared `void` by the

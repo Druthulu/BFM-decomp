@@ -3393,7 +3393,7 @@ extern void func_80186C0C(void *a0);
  *   2) tools/jtbl_carve.py ov_SC02_005 --func func_80182A8C
  *      ; make extract BINARY=ov_SC02_005 && make build BINARY=ov_SC02_005
  *   3) tools/harvest_verify.py --binary ov_SC02_005 --drafts <THIS wave's
- *      output, NEVER .run/backlog_drafts/> --chunk 1 ; then FULL R22
+ *      output, NEVER scratch:backlog_drafts/> --chunk 1 ; then FULL R22
  *      (config changed => T2); afterwards tools/autopsy.py collect — corpus
  *      record docs/autopsy.md:64 is the stale IMM-OFFSET/-3 near-miss.
  * Sibling tables stay RAW (owners still stubbed): jtbl_801E2E78/:30

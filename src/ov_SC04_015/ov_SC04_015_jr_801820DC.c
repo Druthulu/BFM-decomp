@@ -3362,7 +3362,7 @@ void func_801829F0(void *a0) {
  * (verified: match_one MATCH 31/31 with and without the alias).
  *
  * ORACLE: .venv/bin/python tools/match_one.py func_80182A2C \
- *           --c .run/s7/ov_SC04_018/func_80182A2C.c \
+ *           --c scratch:s7/ov_SC04_018/func_80182A2C.c \
  *           --asm-subdir asm/ov_SC04_018/nonmatchings/ov_SC04_018_jr_8017AE2C  -> MATCH (31 ins)
  */
 

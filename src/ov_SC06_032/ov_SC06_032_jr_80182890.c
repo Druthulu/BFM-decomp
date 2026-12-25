@@ -3440,7 +3440,7 @@ extern void func_8012B260(Unkstruct_801202A0 *a0);
 /* func_80183940 @ ov_SC06_032 (subseg ov_SC06_032_jr_80182890) - 110 ins. MATCH.
  *
  * GATE: .venv/bin/python tools/match_one.py func_80183940 \
- *         --c .run/S70y_1/opus/func_80183940.c \
+ *         --c scratch:S70y_1/opus/func_80183940.c \
  *         --asm-subdir asm/ov_SC06_032/nonmatchings/ov_SC06_032_jr_80182890
  *
  * --------------------------------------------------------------- what it is
@@ -3605,7 +3605,7 @@ void func_80183B34(s32 param_1) {
 /* func_80183BB4 @ ov_SC06_018 (subseg ov_SC06_018_jr_8017C24C) — 124 ins. MATCH.
  *
  * GATE: .venv/bin/python tools/match_one.py func_80183BB4 \
- *         --c .run/wave-s40/ov_SC06_018/func_80183BB4.c \
+ *         --c scratch:wave-s40/ov_SC06_018/func_80183BB4.c \
  *         --asm-subdir asm/ov_SC06_018/nonmatchings/ov_SC06_018_jr_8017C24C
  *
  * ------------------------------------------------------------------ what it is

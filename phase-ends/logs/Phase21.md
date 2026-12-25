@@ -25,7 +25,7 @@
 1. **objdiff-cli `report --format json`** → decomp.dev-comparable **byte-weighted** progress metric (honest ~30% vs our function-weighted 63%); closes the Phase-19 gap. Adopt at/near the public flip. Headless, PS1-supported.
 2. **gcc-2.7.2 RTL / `-fsched-verbose` dumps fed to drafters** as context for the scheduler/regalloc wall — the ONLY lever aimed at the actual wall, but speculative (no off-the-shelf tool; the "instrumented PsyQ gcc" lead was a TODO on a 2.8.1 build). Bounded experiment someday (R17/X2).
 3. **Neural surrogate of cc1-psx / RL-matcher (compiler-as-reward, GRPO)** — genuinely-novel research moonshot, NOT the path: cc1 is discrete/nonlinear, C isn't gradient-descendable, still can't beat the loose-typing wall; the agentic loop already captures most of the benefit untrained. A research PROJECT (Drew has CUDA/LightGBM), not a workflow.
-4. **[FUTURE WORK — Drew, 2026-06-26] Open-source `xsig` (the cross-project shared-code finder).** Genericize the `.run/xdedup/` tool + release standalone (MIT) on Drew's GitHub — the one genuinely-novel standalone tool we built. Scope (a ~1 focused day): consume project ARTIFACTS (splat `.s` or compiled `.o`), NOT source+compiler; one CLI with `sign`/`cross`/`verify` verbs (replacing the 6 ad-hoc drivers); keep the general core (`mask_word`/`signature`/`parse_objdump_dr`) + the 4 self-tests; DROP the BFM-coupled `sign_bfm`/`cross` hardcoded paths, the per-sister `compile_sister_*.py`, and `analyze.py`; README must document the masked-field-idiom false-positive caveat (struct-copy/memcpy collide on a masked data-addr; surface `nins`/`n_loc` confidence + the `verify` re-check). v1 = MIPS-only. ROM-safe (operates on disasm/relocations). Suggested name `mips-xref` / `decomp-xsig`. Idea also bankable: contribute the cookbook idioms + the distillation-flywheel pattern to the gcc-2.7.2 community at the public flip.
+4. **[FUTURE WORK — Drew, 2026-06-26] Open-source `xsig` (the cross-project shared-code finder).** Genericize the `scratch:xdedup/` tool + release standalone (MIT) on Drew's GitHub — the one genuinely-novel standalone tool we built. Scope (a ~1 focused day): consume project ARTIFACTS (splat `.s` or compiled `.o`), NOT source+compiler; one CLI with `sign`/`cross`/`verify` verbs (replacing the 6 ad-hoc drivers); keep the general core (`mask_word`/`signature`/`parse_objdump_dr`) + the 4 self-tests; DROP the BFM-coupled `sign_bfm`/`cross` hardcoded paths, the per-sister `compile_sister_*.py`, and `analyze.py`; README must document the masked-field-idiom false-positive caveat (struct-copy/memcpy collide on a masked data-addr; surface `nins`/`n_loc` confidence + the `verify` re-check). v1 = MIPS-only. ROM-safe (operates on disasm/relocations). Suggested name `mips-xref` / `decomp-xsig`. Idea also bankable: contribute the cookbook idioms + the distillation-flywheel pattern to the gcc-2.7.2 community at the public flip.
 
 **★ PROCESS LESSON (banked):** with the Bash tool's `run_in_background`, do NOT also `nohup … &` inside — it detaches from tracking and fires a PREMATURE completion notification (the real process keeps running, stdout block-buffered). Run the command directly under `run_in_background` (+ `dangerouslyDisableSandbox` for make/git).
 
@@ -35,8 +35,8 @@
 - **Parity research:** our architecture (LLM proposer + whole-binary byte-gate + permuter + idiom flywheel + ×134 dedup) IS the 2025-26 SOTA, ahead of Mizuchi/magic-decomp. No neural/GPU/diffusion 1:1 matcher exists (matching = discrete search vs an exact CPU oracle; GPU only smartens *proposals*, can't run cc1). Neural-surrogate-of-cc1 = research moonshot, not a workflow.
 - **decomp.dev survey (byte-verified locally):** 4 gcc-2.7.2-psx twins — Xenogears, **Vagrant Story (CC0)**, Tomba!, FF7. Our cc1 ≡ the psx lineage (byte-proven); cdk ≠ psx. Pool ranking: **VS (CC0, clean)** → Croc (symbols/SDK-naming) → Xenogears + **Tomba (owner gave bfm-decomp full permission 2026-06-25)** as secondaries.
 - **Census:** NO Square PS1 game shipped debug symbols (clean-room; Square lost its source). Best symbol Rosetta = **Croc** (same ASPSX 2.56) but non-Square → SDK-naming only, byte-neutral.
-- **VS corpus:** 76 byte-verified (C→asm) pairs in `.run/corpus/vagrant-story/` (gitignored, reproducible). Low-priority asset (NN-retrieval isn't our bottleneck). Lesson: VS uses `-funsigned-char -fno-builtin` (BFM doesn't) — same-cc1 twins each carry flag deltas (cc1-internal idioms transfer 1:1; flag-dependent ones don't).
-- **★ DEDUP PROBE — the decisive result (CLEAN NEGATIVE across all 3 sisters VS/Xenogears/Tomba):** BFM shares byte-identical (relocation-masked) code with the sisters **ONLY in PsyQ library/BIOS** (already on BFM's `psyq_integrate` roadmap → ~0 net-new byte-%). **ZERO Square OR non-Square engine code is shared.** The **AKAO sound-driver hypothesis is REFUTED** (0 of Xenogears' 127-fn AKAO driver matches BFM; BFM's sound is its own codebase). Tool `.run/xdedup/xsig.py` (relocation-masked signatures, self-validated). **Method-refinement (cookbook-worthy):** functions distinguished ONLY by a masked field (jal target OR data address — struct-copy/unrolled-memcpy idioms) can cross-project FALSE-POSITIVE even at n_loc=1; confirm any non-library HIGH hit semantically. **DROP the cross-project-C-lifting thread as a %-mover.**
+- **VS corpus:** 76 byte-verified (C→asm) pairs in `scratch:corpus/vagrant-story/` (gitignored, reproducible). Low-priority asset (NN-retrieval isn't our bottleneck). Lesson: VS uses `-funsigned-char -fno-builtin` (BFM doesn't) — same-cc1 twins each carry flag deltas (cc1-internal idioms transfer 1:1; flag-dependent ones don't).
+- **★ DEDUP PROBE — the decisive result (CLEAN NEGATIVE across all 3 sisters VS/Xenogears/Tomba):** BFM shares byte-identical (relocation-masked) code with the sisters **ONLY in PsyQ library/BIOS** (already on BFM's `psyq_integrate` roadmap → ~0 net-new byte-%). **ZERO Square OR non-Square engine code is shared.** The **AKAO sound-driver hypothesis is REFUTED** (0 of Xenogears' 127-fn AKAO driver matches BFM; BFM's sound is its own codebase). Tool `scratch:xdedup/xsig.py` (relocation-masked signatures, self-validated). **Method-refinement (cookbook-worthy):** functions distinguished ONLY by a masked field (jal target OR data address — struct-copy/unrolled-memcpy idioms) can cross-project FALSE-POSITIVE even at n_loc=1; confirm any non-library HIGH hit semantically. **DROP the cross-project-C-lifting thread as a %-mover.**
 - **Durable byproduct applied:** **62 PsyQ library/BIOS names** → `config/symbols.us.txt` (xdedup vs VS/Xenogears), byte-safe (main still `143dbb89…`, R22-verified). Comprehension win; Ghidra mirror (G6) deferred to next MCP session.
 - **Reverse direction (Drew's Q — what can BFM give the sisters?):** CODE = none (symmetric — only PsyQ, which they each own). KNOWLEDGE = significant (our cookbook §17–§27 is the most advanced *documented* gcc-2.7.2 idiom guide; their patterns-wikis are empty stubs) + TOOLING (our harness + the new `xsig` cross-project-dedup tool, ahead of the field) → a **public-flip contribution**, not a code transfer.
 - **STRATEGIC CONCLUSION:** **no external shortcut to the gcc-2.7.2 scheduler/regalloc/loose-typing wall** — it's intrinsic to matching a 1997 compiler. Forward progress = the proven toolkit + hand-finishing (the giants backlog), the path we're already on. A valuable Phase-3.5-style NO-GO (stops future shortcut-chasing).
@@ -158,7 +158,7 @@ permuter-class (two R14 self-corrections; cookbook §26):**
   func_80177784 is called 3-arg though canonical 4-arg — + **§17 register pins** for the regalloc-shift + the
   **sibling func_80176FF4** coord-strength-reduce/GPU-pointer idioms). **Residual = pure regalloc-coalescing** (2
   extra callee regs: $s5 temp + $s6 accumulator-spill vs target's caller-saved/$s0-reuse) → saved to
-  `.run/backlog_drafts/func_80176D94.c` as grinder/wave fuel (§27 step 5: permuter territory).
+  `scratch:backlog_drafts/func_80176D94.c` as grinder/wave fuel (§27 step 5: permuter territory).
 - **VALIDATION (the de-risk):** giants reach structurally-matched FAST (recipe steps 1-3); the last mile is
   regalloc-coalescing → ISOLATED-AGENT + permuter work, NOT main-loop serial grind (`breadth-isolated-agents-not-serial`).
 - **NEXT: the worker_wave over the giants** (the efficient finish) — isolated xHigh agents each draft a giant with
@@ -197,7 +197,7 @@ token-heavy (fresh-session work, Drew's ROI greenlight per R26/R27/§20):**
 > `/loop` Phase-21 idiom cycle (cont.7+). Read CURRENT_PHASE cont.7 + cookbook §26 first. (1) `idiom_loop.py
 > --assess` — the close=0 recovery lever is now honest (0 FRESH / 46 WALLED → SKIP it; do NOT re-run recovery on
 > walled fns). (2) The cheap fuel is dry — pick the token-heavy lever WITH Drew's ROI greenlight: EITHER (a) a
-> focused GIANT session (8 reach-134 >150-ins in `.run/fuel_manifest.json` class=GIANT — re-draft fresh w/ current
+> focused GIANT session (8 reach-134 >150-ins in `scratch:fuel_manifest.json` class=GIANT — re-draft fresh w/ current
 > canonical context + §17–§25 toolkit → gate+propagate ×134), OR (b) build the RESOLVED-reach probe first (§26
 > open item) so the next wave targets only genuinely-×134 fns. (3) PROBE ×134-shareability before any wave (§25/§26
 > — h_exact over-counts). Distill each idiom (R16/R30); honest (R14/P9). Grinder runs token-free alongside.
@@ -277,7 +277,7 @@ the first idiom wall.**
 **★ FIRST ASSESSMENT (`--assess`, byte-backed from the 316-record backlog):**
 - **NEXT IDIOM TO LEARN → `schedule`** (49 reach-134 fns, median 13 ins off): the gcc-2.7.2
   **instruction-scheduler (sched.c) load/store tie-break** — drafters consistently stub it "unsteerable"
-  after pins+barriers. Fuel: `.run/auto/idiom_fuel_schedule.json` (68 fns). Crack it on a **low-but-NONZERO**
+  after pins+barriers. Fuel: `scratch:auto/idiom_fuel_schedule.json` (68 fns). Crack it on a **low-but-NONZERO**
   closeness exemplar (e.g. func_80128ED8 / func_80131A34, close=3 — a single misplaced copy/load-order),
   research sched.c (R17, `tools/reference/gcc-papermario`), distill to the cookbook, then re-wave ×134.
 - **DETERMINISTIC RECOVERY LEVER → 64 close=0 reach-134 fns** (byte-correct, declaration-blocked = the `_a`
@@ -292,7 +292,7 @@ the first idiom wall.**
 5. At ~80% of this class's fuel → `--assess` next idiom → `--gen-fuel` → **request a fresh session + hand Drew a new `/loop` prompt.** Forever.
 
 **★ THE `/loop` PROMPT for the NEXT (fresh) session** (Drew pastes it to start):
-> `/loop` Phase-21 idiom cycle. Read CURRENT_PHASE cont.5 + the cookbook. (1) `idiom_loop.py --assess`. (2) FIRST harvest the close=0 deterministic-recovery lever: make `sig_unify --src-file`-aware (don't drop `_a` drafts) or cast the def, re-gate the close=0 backlog → bank ×134. (3) LEARN the `schedule` gcc-2.7.2 idiom: research sched.c (R17), crack a close≈3 exemplar (func_80128ED8/func_80131A34) by hand, distill to the cookbook. (4) `worker_wave` the schedule fuel (`.run/auto/idiom_fuel_schedule.json`) seeded with the idiom → gate ×134. (5) At ~80% fuel → `--assess` the next idiom → `--gen-fuel` → request a fresh session + give Drew a new `/loop` prompt. Phase 21 is NEVERENDING; grinder runs token-free alongside (`tools/auto_status.sh`).
+> `/loop` Phase-21 idiom cycle. Read CURRENT_PHASE cont.5 + the cookbook. (1) `idiom_loop.py --assess`. (2) FIRST harvest the close=0 deterministic-recovery lever: make `sig_unify --src-file`-aware (don't drop `_a` drafts) or cast the def, re-gate the close=0 backlog → bank ×134. (3) LEARN the `schedule` gcc-2.7.2 idiom: research sched.c (R17), crack a close≈3 exemplar (func_80128ED8/func_80131A34) by hand, distill to the cookbook. (4) `worker_wave` the schedule fuel (`scratch:auto/idiom_fuel_schedule.json`) seeded with the idiom → gate ×134. (5) At ~80% fuel → `--assess` the next idiom → `--gen-fuel` → request a fresh session + give Drew a new `/loop` prompt. Phase 21 is NEVERENDING; grinder runs token-free alongside (`tools/auto_status.sh`).
 
 ---
 
@@ -319,7 +319,7 @@ HEAD = the commit below. Grinder still running (token-free, banked 0 — the per
 **★ ENABLER FIX (committed this session):** `worker_wave.js` now derives each agent's `match_one` self-check `--asm-subdir` from `t.asm` (was hardcoded to the MAIN subdir → every `_a` agent self-check crashed on a missing `.s` → blind drafting). THIS produced the high close rate (16/24); without it the `_a` wave drafts blind.
 
 **★ FIXES DONE + VALIDATED (this session) — the `_a` pipeline is now HANDS-FREE:**
-1. **`gate_stage` surfaces propagation failures** (`04c5c9b47`): `prop_error` + `.run/auto/last_propagate_error.log` — no more silent swallow (it caught wave-2's failure live).
+1. **`gate_stage` surfaces propagation failures** (`04c5c9b47`): `prop_error` + `scratch:auto/last_propagate_error.log` — no more silent swallow (it caught wave-2's failure live).
 2. **`dedup_propagate` excludes -O0 overlay-local fns from `--auto-from`** (`04c5c9b47`): `*_o0.c` defs (incl. func_8013C360) never cross-overlay-propagate (find_site-detected; --addr still forces).
 3. **`dedup_propagate` DROP-STRAGGLER retry** (refactor): on a byte-gate fail it isolates the culprit(s) for the failing overlay (per-fn trial), drops them (kept ×1), and retries the survivors — handles BOTH straggler classes (-O0 byte-mismatch + cross-overlay loose-typing compile-error) failing ANY overlay. Byte-gate stays sole arbiter; the plan strictly shrinks so it always terminates.
 
@@ -342,7 +342,7 @@ diag's `git checkout`, negligible + a propagation-wall). 136/136 byte-identical.
 **RUNNING NOW (2026-06-24):** token-free **grinder relaunched** (`DRIVER=tools/grinder.py auto_supervisor.sh
 --permute-secs 120 -j 14`, detached) on the close≤30 backlog; byte-gated (G3/P9), auto-commits ×134,
 self-supervising. Monitor `bash tools/auto_status.sh`; stop `bash tools/auto_stop.sh`. A `/loop` check-in reports
-progress (kill switch = `.run/auto/STOP`). CAVEAT: the close≤30 backlog is the permuter-resistant hard tail
+progress (kill switch = `scratch:auto/STOP`). CAVEAT: the close≤30 backlog is the permuter-resistant hard tail
 (§20/§24) — it banked **0 in ~1h** on a prior run; expect low/slow yield. The real % lever is the **`_a`
 measurement wave** (below), pending Drew's token greenlight — the grinder is the free background filler meanwhile.
 
@@ -369,17 +369,17 @@ with the correct `..._a` asm paths) · `cast_call_sites.py --src-file` (canonica
 `dedup_propagate.py` split-aware (propagates an `_a`-matched fn ×reach).
 
 **THE `_a` WAVE CYCLE (fresh session; grinder runs alongside, free):**
-1. `.venv/bin/python tools/wave_targets.py --pool tractable --region a --n 24 --out .run/auto/wave_batch.json`
+1. `.venv/bin/python tools/wave_targets.py --pool tractable --region a --n 24 --out scratch:auto/wave_batch.json`
    (small `_a` WAVE/PINS/STRUCT ≤150-ins; or `--pool any-reach134 --region a` for all 68 incl. giants).
-2. Read `.run/auto/wave_batch.json`; launch `tools/workflows/worker_wave.js` (Workflow tool),
-   `args={draftDir:".run/drafts-wave", targets:<batch array PASTED VERBATIM>}` (args = JSON ARRAY, §20 gotcha).
+2. Read `scratch:auto/wave_batch.json`; launch `tools/workflows/worker_wave.js` (Workflow tool),
+   `args={draftDir:"scratch:drafts-wave", targets:<batch array PASTED VERBATIM>}` (args = JSON ARRAY, §20 gotcha).
 3. On completion GATE in `_a` mode — **BACKGROUNDED + dangerouslyDisableSandbox** (NOT `orchestrator.py finish`, which is main-only):
    ```
    .venv/bin/python tools/gate_stage.py --binary ov_SC01_077 \
      --src src/ov_SC01_077/ov_SC01_077_a.c --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077_a \
      --src-file src/ov_SC01_077/ov_SC01_077_a.c \
      --out build/ov_SC01_077/ov_SC01_077 --good-sha d19c9580a02dc63ba1f0e7e0c770f3b10de35635 \
-     --drafts .run/drafts-wave --commit
+     --drafts scratch:drafts-wave --commit
    ```
    Prints `{banked, propagated, near, failed, fleet_pct}`. `propagated` ≈ #fns that went ×134; banked-not-propagated = ×1 walls (§24).
 4. `make report` for fleet%; distill new idioms (`tools/workflows/distill.js`); loop step 1. STOP all: `bash tools/auto_stop.sh`.
@@ -406,7 +406,7 @@ they need **RE-DRAFTING fresh** (worker wave, current canonical context + §17�
 not a recovery transform. func_80153E00 banked only because its draft was complete + 1-instruction clean.
 - **⚠ A DIAG MIRAGE bit me (cookbook §23, §20 stale-`.o`):** a per-function `objdump` diff that builds WITHOUT
   removing `build/src/<ov>.o`+`.elf` first reports **FALSE byte-matches** when a draft fails to compile (make
-  leaves stub artifacts). It faked "10 giant MATCHes." Fixed `.run/diag_funcdiff.py` to `os.remove` artifacts
+  leaves stub artifacts). It faked "10 giant MATCHes." Fixed `scratch:diag_funcdiff.py` to `os.remove` artifacts
   first. **The whole-binary SHA gate is the SOLE arbiter (G3/P9)** — it removes the output, so it was right.
 - **sig_unify bug found (not fixed — reverted):** `DRAFT_EXTERN_LINE_RE` anchors `;$` so it SKIPS externs with a
   trailing `/* */` comment → can't canonicalize them. A regex fix works but (a) is unproven to bank (the giants
@@ -417,7 +417,7 @@ not a recovery transform. func_80153E00 banked only because its draft was comple
   Banking/propagating them needs split-aware tooling. (`func_8012EC04` is GTE — also needs raw-byte verify, §18.)
 
 **★ NEXT — a FORK for Drew (the cheap-giant-recovery premise is refuted):**
-(a) **Re-draft the giants fresh** — a worker Workflow over the 28 GIANT-class fns (`.run/fuel_manifest.json`,
+(a) **Re-draft the giants fresh** — a worker Workflow over the 28 GIANT-class fns (`scratch:fuel_manifest.json`,
     class=GIANT) with current canonical callee/data sigs embedded + the §17–§23 toolkit, then gate+propagate ×134.
     High byte-weight payoff (func_80144B9C=770 ins ×134) but token-heavy + each needs its own near-miss grind.
 (b) **Pivot to a more tractable pool** (fresh reach-134 ≤90-ins via a Ghidra-C regen, or relaunch the grinder).
@@ -432,7 +432,7 @@ Recommendation: (b) for steady % now, with (a) as a focused deep session for the
 > corrected by cont. 2 (most giant drafts are stale+incomplete → re-draft, not recover).
 
 **Fleet 62.31%** byte-identical (**214,358 / 344,010**, +134 vs the checkpoint) · 136/136 binaries byte-identical · 0 NON_MATCHING.
-banked_total 288 · waves 34 · grinder STOPPED (`.run/auto/STOP` present). Committed locally (`ccd61d652`), **not pushed** (R6).
+banked_total 288 · waves 34 · grinder STOPPED (`scratch:auto/STOP` present). Committed locally (`ccd61d652`), **not pushed** (R6).
 This session (Drew's `/loop`, one giants cycle): **banked `func_80153E00` ×134** (the 195-ins giant), fleet 62.27→62.31%.
 
 **★ THE CORRECTED GIANTS FINDING (R14, byte-proven — supersedes the FINAL HANDOFF "callee-declaration plumbing" claim):**
@@ -441,7 +441,7 @@ CLEAN** in the whole binary (no `conflicting types`, no `undefined reference`) a
 (1/195). `match_one` over-predicted — it compiles STANDALONE with the draft's own externs AND masks jal/%hi/%lo, so it
 never sees the real residual. **The giants are individually-diagnosable near-misses; diagnose + fix the 1–N off
 instructions + bank ×134.** Full write-up: **cookbook §23**.
-- **THE DIAGNOSTIC (use this on every giant):** `.venv/bin/python .run/diag_funcdiff.py <fn> <draftdir>` — a linked-ELF
+- **THE DIAGNOSTIC (use this on every giant):** `.venv/bin/python scratch:diag_funcdiff.py <fn> <draftdir>` — a linked-ELF
   per-function `objdump` diff (target = stub build, candidate = spliced build), address-column normalized so only real
   opcode/reg/operand diffs show. Tells you in seconds whether the residual is relocation/codegen/type. **Run only when
   NO `ov_SC01_077` build is in flight** (concurrent `make build BINARY=ov_SC01_077` clobbers `build/`).
@@ -451,11 +451,11 @@ instructions + bank ×134.** Full write-up: **cookbook §23**.
   gcc folds to one `lhu`, no decl conflict, survives the gate. Refutes §20's "data-cast moot" (which only checked
   struct/union, not scalar signedness). Writes (`sh`) are signedness-agnostic — only reads need casting.
 
-**★ NEXT (fresh cycle) — diagnose the OTHER 4 giants the same way (drafts in `.run/drafts-wave-cn/`):**
+**★ NEXT (fresh cycle) — diagnose the OTHER 4 giants the same way (drafts in `scratch:drafts-wave-cn/`):**
 `func_8013339C` (schedule), `func_8012EC04` (GTE — verify on RAW bytes via objcopy, NOT objdump/match_one, idiom
 `f555a441a`), `func_8012D098` (struct), `func_80129CF8` (struct; its note already flags `D_80126DB8` lh-vs-lw — likely the
-SAME scalar-data-cast class). For each: `cp .run/drafts-wave-cn/<fn>.c .run/dg/` → `diag_funcdiff` → fix the diffs →
-`cp` to `.run/drafts-wave/` → `orchestrator.py finish --drafts .run/drafts-wave --commit` (BACKGROUNDED +
+SAME scalar-data-cast class). For each: `cp scratch:drafts-wave-cn/<fn>.c scratch:dg/` → `diag_funcdiff` → fix the diffs →
+`cp` to `scratch:drafts-wave/` → `orchestrator.py finish --drafts scratch:drafts-wave --commit` (BACKGROUNDED +
 dangerouslyDisableSandbox). **Struct-class giants** (D_*-struct local typedefs) also need the type-lift
 (`build_engine_types.py --strip`) to propagate ×134 (Phase-20 §20 T1) — else they bank ×1 local.
 **TOOLING LEVER (probe-first):** if the scalar-data-signedness conflict recurs on ≥1–2 more giants, build
@@ -468,29 +468,29 @@ dangerouslyDisableSandbox). **Struct-class giants** (D_*-struct local typedefs) 
 > Authoritative current state at a clean committed checkpoint. Everything below this section is HISTORICAL trail.
 
 **Fleet 62.27%** byte-identical (**214,224 / 344,010**) · **+1.11% this session** (started 61.16%) · 136/136 binaries
-byte-identical · 0 NON_MATCHING. **Nothing running** — grinder STOPPED (`.run/auto/STOP` present; `rm` it to relaunch).
+byte-identical · 0 NON_MATCHING. **Nothing running** — grinder STOPPED (`scratch:auto/STOP` present; `rm` it to relaunch).
 Clean checkpoint; committed locally, **not pushed** (R6 — Drew pushes). orch_state: `pool=any-reach134 waves=32 banked_total=287` (worker) + 5 grinder banks.
 
 **THE SESSION ARC (Drew's `/loop`, steered via 5 AskUserQuestions):**
 1. **Waves 17–29 — reach-1 (×1) smallest-first harvest:** ~183 banks but fleet only **+0.06%** — reach-1 fns are overlay-unique → ×1, and the fleet metric counts functions across all 136 binaries. Band climbed 14→75 ins, close-rate fell 0.9→0.33. **LESSON: reach-1 is poor fleet-ROI; its value was ov_SC01_077 completeness + idiom-mining.**
 2. **Waves 30–31 — THE REACH-134 PIVOT (Drew's call), ×134:** banked 26 reach-134 STUB fns, each propagated ×134 → fleet **61.22% → 62.19% (+0.97% in 2 waves)** — ~16× the *entire* reach-1 run, per wave. Fuel = the `any-reach134` pool (STUB-class reach-134 fns the WAVE/PINS/STRUCT `tractable` pool never covered); now **EXHAUSTED**.
-3. **Giants scout (Drew's call) — BODY-TRACTABLE but PLUMBING-BLOCKED (the key finding):** 10 giants (159–207 ins, ×134) → **5/10 self-MATCH at the body level** (relocation-masked) but **0 banked** — all failed the whole-binary gate on **callee-declaration plumbing** (giants call many fns; the recovery pipeline couldn't reconcile all their callee sigs → won't compile standalone). The 5 body-correct giants — `func_8013339C` `func_8012EC04`(GTE) `func_8012D098` `func_80129CF8` `func_80153E00` — are ×134, byte-correct bodies, blocked ONLY on callee decls. Best drafts saved in `.run/backlog_drafts/`.
+3. **Giants scout (Drew's call) — BODY-TRACTABLE but PLUMBING-BLOCKED (the key finding):** 10 giants (159–207 ins, ×134) → **5/10 self-MATCH at the body level** (relocation-masked) but **0 banked** — all failed the whole-binary gate on **callee-declaration plumbing** (giants call many fns; the recovery pipeline couldn't reconcile all their callee sigs → won't compile standalone). The 5 body-correct giants — `func_8013339C` `func_8012EC04`(GTE) `func_8012D098` `func_80129CF8` `func_80153E00` — are ×134, byte-correct bodies, blocked ONLY on callee decls. Best drafts saved in `scratch:backlog_drafts/`.
 4. **Grinder (token-free permuter, alongside):** banked **5** reach-1/permuter walls (+~0.05%); stopped for this checkpoint.
 
 **★ THE EUREKA LEVER FOR THE FRESH SESSION — RECOVERY-TOOLING (highest leverage, ~0 agent tokens):**
 The giants prove the BODIES are crackable; the wall is purely **callee-declaration plumbing** (§16/§20 loose-typing). Extend the recovery pipeline (`tools/canon_resident_calls.py → cast_call_sites.py → sig_unify.py`) to declare the giants' callees correctly → **bank the 5 body-correct giants ×134** (potentially **+1–2% fleet**) PLUS the ~5 plumbing-blocked reach-134 STRUCT self-MATCHes — all for ~0 drafting tokens. **Do this BEFORE more scout waves** (scouting finds more self-MATCHes but they won't bank until the callee plumbing is cracked).
-  - **Start here:** take `func_80153E00`'s draft in `.run/backlog_drafts/`, run it through `tools/gate_stage.py` manually, read the standalone-compile error (a callee sig conflict), extend the recovery for that class, re-gate. Repeat for the other 4. Each bank is a giant ×134.
+  - **Start here:** take `func_80153E00`'s draft in `scratch:backlog_drafts/`, run it through `tools/gate_stage.py` manually, read the standalone-compile error (a callee sig conflict), extend the recovery for that class, re-gate. Repeat for the other 4. Each bank is a giant ×134.
 
-**SECONDARY:** (a) more giant-scout waves to grow the body-correct ×134 backlog (only valuable once recovery banks them — the 28 giants are in `.run/fuel_manifest.json` class=GIANT; 5 body-banked, rest fresh/near); (b) the grinder (relaunch, token-free) for permuter-walls; (c) the reach-1 big-fn tail remains (×1, low-ROI — skip).
+**SECONDARY:** (a) more giant-scout waves to grow the body-correct ×134 backlog (only valuable once recovery banks them — the 28 giants are in `scratch:fuel_manifest.json` class=GIANT; 5 body-banked, rest fresh/near); (b) the grinder (relaunch, token-free) for permuter-walls; (c) the reach-1 big-fn tail remains (×1, low-ROI — skip).
 
 **12 NEW COOKBOOK IDIOMS this session** (the durable knowledge): `bbfe27d09 478aeeee2 43d089ec6 c694c9d7a 279662bbe 1e5cc1b28 8e892ad49 934c007df d07c6edb0 28afb3c49 e8b1f8f25 f555a441a`. The last CRACKED the GTE-sqr "unproducible" false dead-end — **verify GTE/cop2-nop fns on RAW bytes (`objcopy -O binary --only-section=.text`), NOT objdump/match_one** (they elide zero-word runs → false mismatch). `func_8012EC04` confirms a 2nd GTE fn matches this way.
 
 **3 POOL-TOOLING FIXES this session:** `d09248361` (plumbing_blocked scans ALL raw backlog records) · `39164b7b6` (NEW reserved_walls skips ≥2×-redrafted near-miss walls) · `90b94971c` (--class filters to still-unbanked genuine near-misses) → ~149+ churners correctly skipped from worker waves.
 
 **RESUME COMMANDS (fresh session):**
-- **Grinder** (token-free, relaunch): `rm -f .run/auto/STOP && DRIVER=tools/grinder.py setsid nohup bash tools/auto_supervisor.sh --permute-secs 120 -j 14 >/dev/null 2>&1 &` (dangerouslyDisableSandbox). Stop: `bash tools/auto_stop.sh`. Monitor: `bash tools/auto_status.sh`.
-- **Worker finish** (after a worker_wave Workflow): `.venv/bin/python tools/orchestrator.py finish --drafts .run/drafts-wave --commit` — **BACKGROUNDED + dangerouslyDisableSandbox** (foreground make/git get sandbox-killed exit 144). It gates → banks → propagates ×134 (`dedup_propagate --auto-from`) → logs near-misses.
-- **Manual giant batch** (worker_wave args.targets): pick fresh GIANT-class fns from `.run/fuel_manifest.json`, build `{name,addr,nins,class:"GIANT",asm,ghidra_c}` per target (addr=`0x`+name[5:].lower(); asm=`asm/ov_SC01_077/nonmatchings/ov_SC01_077/<name>.s`; ghidra_c=`.run/ghidra_c/<name>.c`).
+- **Grinder** (token-free, relaunch): `rm -f scratch:auto/STOP && DRIVER=tools/grinder.py setsid nohup bash tools/auto_supervisor.sh --permute-secs 120 -j 14 >/dev/null 2>&1 &` (dangerouslyDisableSandbox). Stop: `bash tools/auto_stop.sh`. Monitor: `bash tools/auto_status.sh`.
+- **Worker finish** (after a worker_wave Workflow): `.venv/bin/python tools/orchestrator.py finish --drafts scratch:drafts-wave --commit` — **BACKGROUNDED + dangerouslyDisableSandbox** (foreground make/git get sandbox-killed exit 144). It gates → banks → propagates ×134 (`dedup_propagate --auto-from`) → logs near-misses.
+- **Manual giant batch** (worker_wave args.targets): pick fresh GIANT-class fns from `scratch:fuel_manifest.json`, build `{name,addr,nins,class:"GIANT",asm,ghidra_c}` per target (addr=`0x`+name[5:].lower(); asm=`asm/ov_SC01_077/nonmatchings/ov_SC01_077/<name>.s`; ghidra_c=`scratch:ghidra_c/<name>.c`).
 - **Live fleet:** `grep byte-identical docs/progress.fleet.md` or `make report`. **Verify invariant:** `make check-all` → 136/136 (R22); per-bank whole-binary byte-gate (G3/P9) is the sole arbiter.
 
 ---
@@ -508,7 +508,7 @@ scheduler/regalloc walls). **Wave 30 = the PIVOT (Drew's call): worker → `any-
 13 banks × propagated ×134 → fleet 61.22→61.73% (+0.51% in ONE wave, ~8.5× the entire reach-1 run).** `tractable`
 & `giants` pools are byte-exhausted (Phase 19/20); `any-reach134` (STUB-class reach-134 fns the WAVE/PINS/STRUCT
 `tractable` pool never covered) is the live ×134 fuel. **GRINDER RUNNING** (token-free decomp-permuter on backlog
-close≤30 near-misses; `.run/auto/STOP` CLEARED per Drew's explicit authorization "run the grinder / permission to do
+close≤30 near-misses; `scratch:auto/STOP` CLEARED per Drew's explicit authorization "run the grinder / permission to do
 whatever"; kill switch is now `bash tools/auto_stop.sh` / interrupt). **12 new cookbook idioms** distilled
 (`bbfe27d09 478aeeee2 43d089ec6 c694c9d7a 279662bbe 1e5cc1b28 8e892ad49 934c007df d07c6edb0 28afb3c49 e8b1f8f25 f555a441a`); the last CRACKS
 a false dead-end — the GTE-`sqr` cop2-nop family was wrongly recorded "unproducible" (objdump elides zero-word runs →
@@ -519,7 +519,7 @@ false match_one miss; verify on RAW bytes via `objcopy`). **TWO pool-exclusion b
 each ×134); grinder grinds alongside. NEXT cookbook fuel: the ~7-fn GTE-sqr family (idiom `f555a441a`).
 
 **Fleet ≈ 61.16% byte-identical** *(↑ 61.19% — see SESSION UPDATE above)* · 136/136 binaries byte-identical · 0 NON_MATCHING.
-**Nothing running** — grinder STOPPED (Drew; `.run/auto/STOP` present), no worker wave in flight. Paused at a
+**Nothing running** — grinder STOPPED (Drew; `scratch:auto/STOP` present), no worker wave in flight. Paused at a
 clean, committed checkpoint (HEAD = the reach-1 handoff commit). Committed locally; **not pushed** (R6 — Drew pushes).
 
 **What this session did (×134 tail harvest → pivot):**
@@ -534,10 +534,10 @@ clean, committed checkpoint (HEAD = the reach-1 handoff commit). Committed local
 
 **★ THE REACH-1 FUEL IS BUILT + WIRED (this session's deliverable — ready for the fresh session):**
 - **420 reach-1, region-main, draftable fns in `ov_SC01_077`, ALL cached** (298 prefetched this session via
-  headless `DecompileFunctions.java` → `.run/ghidra_c`: 298 ok / 0 fail / 0 no-func). Small: median 47 ins,
+  headless `DecompileFunctions.java` → `scratch:ghidra_c`: 298 ok / 0 fail / 0 no-func). Small: median 47 ins,
   185 ≤40, 251 ≤60, 330 ≤100.
 - **`tools/wave_targets.py --pool reach1`** serves them **SMALLEST-FIRST** (new pool, committed). The
-  orchestrator's `POOLS` + `.run/auto/orch_state.json` are set to `reach1`, so **`prep --mode pool` serves it
+  orchestrator's `POOLS` + `scratch:auto/orch_state.json` are set to `reach1`, so **`prep --mode pool` serves it
   out of the box**. Verified: prep → clean 24-target batch of 14–15-ins fns; asm + ghidra_c paths resolve.
 - **Leverage = ×1** — overlay-unique, so they bank in `ov_SC01_077` only (dedup_propagate skips reach<2, no
   ×134). But `ov_SC01_077` is the largest overlay → 420 small fns ≈ a real fleet chunk (plausibly **+1–3%**).
@@ -548,12 +548,12 @@ pool, **distilling after EVERY wave** (this is idiom-mining, not just banking): 
 fns one-shot, AND a new idiom occasionally cracks a reach-134 **wall** (×134 bonus, e.g. the Phase-18 pin idiom).
 
 **FRESH-SESSION CYCLE (Drew starts + controls pacing — full runbook: `docs/automation-runbook.md` §reach-1):**
-1. `.venv/bin/python tools/orchestrator.py prep --mode pool --n 24` → reach1 smallest-first batch → `.run/auto/wave_batch.json`.
-2. Read the batch; launch `tools/workflows/worker_wave.js` with `args={draftDir:".run/drafts-wave", targets:<batch array PASTED VERBATIM>}`.
-3. On completion: `.venv/bin/python tools/orchestrator.py finish --drafts .run/drafts-wave --commit` — **BACKGROUNDED + `dangerouslyDisableSandbox`** (foreground make build/git get sandbox-killed exit 144). Prints `{banked, near, verified, fleet_pct, …}`.
-4. **Distill EVERY wave that has `verified` banks:** `tools/workflows/distill.js` `args={draftsDir:".run/drafts-wave", verified:<array>}` (the idiom-mining step).
-5. Loop (~17 waves for all 420). close-rate should stay HIGH (small fns) → the orchestrator won't rotate off `reach1`; if it ever does (close-rate <0.15 ×2 → rotates to tractable walls), re-route: set `pool":"reach1"` in `.run/auto/orch_state.json`.
-6. **Optional token-free grinder** (parallel, permutes reach-1 near-misses): `rm -f .run/auto/STOP && DRIVER=tools/grinder.py setsid nohup bash tools/auto_supervisor.sh --permute-secs 120 -j 14 >/dev/null 2>&1 &` (dangerouslyDisableSandbox). **STOP all:** `bash tools/auto_stop.sh`. Live %: `make report`.
+1. `.venv/bin/python tools/orchestrator.py prep --mode pool --n 24` → reach1 smallest-first batch → `scratch:auto/wave_batch.json`.
+2. Read the batch; launch `tools/workflows/worker_wave.js` with `args={draftDir:"scratch:drafts-wave", targets:<batch array PASTED VERBATIM>}`.
+3. On completion: `.venv/bin/python tools/orchestrator.py finish --drafts scratch:drafts-wave --commit` — **BACKGROUNDED + `dangerouslyDisableSandbox`** (foreground make build/git get sandbox-killed exit 144). Prints `{banked, near, verified, fleet_pct, …}`.
+4. **Distill EVERY wave that has `verified` banks:** `tools/workflows/distill.js` `args={draftsDir:"scratch:drafts-wave", verified:<array>}` (the idiom-mining step).
+5. Loop (~17 waves for all 420). close-rate should stay HIGH (small fns) → the orchestrator won't rotate off `reach1`; if it ever does (close-rate <0.15 ×2 → rotates to tractable walls), re-route: set `pool":"reach1"` in `scratch:auto/orch_state.json`.
+6. **Optional token-free grinder** (parallel, permutes reach-1 near-misses): `rm -f scratch:auto/STOP && DRIVER=tools/grinder.py setsid nohup bash tools/auto_supervisor.sh --permute-secs 120 -j 14 >/dev/null 2>&1 &` (dangerouslyDisableSandbox). **STOP all:** `bash tools/auto_stop.sh`. Live %: `make report`.
 
 **More fuel if 420 runs dry:** region `a` (65) + `o0` (8) reach-1 (excluded from the pool — different build paths
 / -O0 handling; add later); the deferred reach-134 walls + capped-7 (hand-finish backlog).
@@ -570,42 +570,42 @@ instruction; the fresh session launches them.)
 > OPTION C) are HISTORICAL session-layers, kept for the trail. **This section is the authoritative current state.**
 
 **Fleet: 209,593 / 344,010 = 60.93% byte-identical** · 136/136 binaries byte-identical · 0 NON_MATCHING.
-**Nothing running** — grinder STOPPED (`.run/auto/STOP` present; `rm` it to allow relaunch), no worker wave in flight.
+**Nothing running** — grinder STOPPED (`scratch:auto/STOP` present; `rm` it to allow relaunch), no worker wave in flight.
 The loop is **paused at a clean, fully-committed checkpoint** (HEAD = `9e9278d4a`). All work committed locally; **not pushed** (R6 — Drew pushes).
 
 **What this (overnight `/loop`) session did** (Drew: "keep waves going, don't stop till I check in ~8h" → ran 12 worker waves + the grinder):
 - Fleet **59.05% → 60.93%** (+1.88%); ~55 functions banked (worker gates + 1 recovery gate + 1 grinder bank), each propagated ×134 where shared. dedup groups → 1560.
 - **3 gate-safe tooling upgrades** (Option C + follow-ons), all committed:
   - `tools/sig_unify.py` — **DEF-side arity-extend recovery**: adopt the canonical engine_core.h param list on arity mismatch (unused params free at -O2). Banks the DEF-side loose-typing wall. (`4927f38c4`)
-  - `tools/grinder.py` — **blacklist** of permuter-won-but-gate-rejected (plumbing) fns → `.run/auto/grinder_blacklist.json` (13 fns); stops the futile churn. (`4927f38c4`)
+  - `tools/grinder.py` — **blacklist** of permuter-won-but-gate-rejected (plumbing) fns → `scratch:auto/grinder_blacklist.json` (13 fns); stops the futile churn. (`4927f38c4`)
   - `tools/wave_targets.py` — **pool excludes self-MATCH-but-gate-rejected** near-misses (closeness==0 OR drafter "none — MATCH" verdict) so waves draft FRESH targets. (`40fa76284`, `7b477c82b`)
 - **6 new cookbook idioms** (4 distilled + 2 drafter-authored): cookbook §21 + §22. (`fc3b7d25e 0744e5ad8 9dcabfbdc 29858df0b 0b77956d5`)
 - **Grinder's work:** banked 1 (`func_801493D0`, permuter), blacklisted 13 plumbing-bound near-misses, token-free. It went 0→1 banks *after* the Option-C fixes.
 
 **Key finding (where the wall is now):** the **tractable reach-134 ≤150-ins pool is depleting** — easy fresh wins are banked; close-rate fell from ~0.25 to **0.037 on wave 12**. What remains in this size-band is the genuine hard tail: DEF-side plumbing (`sig_unify` handles the simple arity case; the rest is multi-way loose typing) + the §20 **IV-combine** (`combine_givs` won't fold byte+halfword-RMW) and **LICM-hoist** (`move_movables` threshold) walls — drafters correctly stub these "unsteerable from C." They are **backlog / hand-finish fuel**, not re-draftable.
 
-**HOW TO RESUME the loop** (the proven cycle; grinder is optional — `rm .run/auto/STOP` then relaunch per `docs/automation-runbook.md`):
-1. `rm .run/auto/STOP` (only if relaunching the grinder).
-2. `.venv/bin/python tools/orchestrator.py prep --mode pool --n 24` → writes `.run/auto/wave_batch.json`. **Use `--mode pool`** (auto-mode keeps firing class-focused REGALLOC waves on a saturated class; pool harvests fresh). The orchestrator auto-rotates `s["pool"]` tractable→giants→o0 when close-rate <0.15 for 2 waves — **so when tractable yield stays low (it's there now), the next prep will serve `giants`; let it.**
-3. Read `.run/auto/wave_batch.json`; launch the `tools/workflows/worker_wave.js` Workflow with `args={draftDir:".run/drafts-wave", targets:<the batch array PASTED VERBATIM>}` (Workflow scripts have no fs access; transcribe carefully).
-4. On completion: `.venv/bin/python tools/orchestrator.py finish --drafts .run/drafts-wave --commit` — **run BACKGROUNDED + `dangerouslyDisableSandbox`** (foreground `make build`/`git` get sandbox-killed exit 144; detached daemons escape it). Prints `{banked, propagated, verified, fleet_pct, ...}`.
-5. If a *banked* fn flags a genuinely new idiom, launch `tools/workflows/distill.js` with `args={draftsDir:".run/drafts-wave", verified:<array>}` (else skip — distill is conservative; the drafter's "new idiom" claim is often already covered).
+**HOW TO RESUME the loop** (the proven cycle; grinder is optional — `rm scratch:auto/STOP` then relaunch per `docs/automation-runbook.md`):
+1. `rm scratch:auto/STOP` (only if relaunching the grinder).
+2. `.venv/bin/python tools/orchestrator.py prep --mode pool --n 24` → writes `scratch:auto/wave_batch.json`. **Use `--mode pool`** (auto-mode keeps firing class-focused REGALLOC waves on a saturated class; pool harvests fresh). The orchestrator auto-rotates `s["pool"]` tractable→giants→o0 when close-rate <0.15 for 2 waves — **so when tractable yield stays low (it's there now), the next prep will serve `giants`; let it.**
+3. Read `scratch:auto/wave_batch.json`; launch the `tools/workflows/worker_wave.js` Workflow with `args={draftDir:"scratch:drafts-wave", targets:<the batch array PASTED VERBATIM>}` (Workflow scripts have no fs access; transcribe carefully).
+4. On completion: `.venv/bin/python tools/orchestrator.py finish --drafts scratch:drafts-wave --commit` — **run BACKGROUNDED + `dangerouslyDisableSandbox`** (foreground `make build`/`git` get sandbox-killed exit 144; detached daemons escape it). Prints `{banked, propagated, verified, fleet_pct, ...}`.
+5. If a *banked* fn flags a genuinely new idiom, launch `tools/workflows/distill.js` with `args={draftsDir:"scratch:drafts-wave", verified:<array>}` (else skip — distill is conservative; the drafter's "new idiom" claim is often already covered).
 6. Loop. The byte-gate (G3/P9) is the sole arbiter; a wrong draft reverts, never banks. Each bank auto-commits.
 
 ### ▶ QUEUED 10-HOUR RUN — Drew starts this in the FRESH SESSION (do NOT start now; 2026-06-22 07:45)
 
 Drew's call: **continue** (not close yet) — queue ~10h more of waves + grinder, drawing down the remaining
-fuel, then close after. **Everything below is STAGED, NOTHING STARTED** (`.run/auto/STOP` is present; no wave running).
+fuel, then close after. **Everything below is STAGED, NOTHING STARTED** (`scratch:auto/STOP` is present; no wave running).
 
 **Fuel verified (all cached — NO MCP/prefetch needed for the run):** tractable **80** + giants **28** + o0 **9**
 cached-unbanked non-wall (167 reach-134 total); 563 Ghidra-C cached; 96 walls/plumbing excluded. Grinder has
 **21 eligible near-misses** to start on (then self-feeds on each wave's new near-misses). Enough for ~15–20 waves.
-**First wave batch staged:** `.run/auto/queued_wave1.json` (23 tractable, = wave 13) — informational; the cycle's
+**First wave batch staged:** `scratch:auto/queued_wave1.json` (23 tractable, = wave 13) — informational; the cycle's
 `prep` regenerates it.
 
 **FRESH-SESSION START SEQUENCE (paste in order):**
 1. **Grinder** (token-free, detached — run with `dangerouslyDisableSandbox`):
-   `rm -f .run/auto/STOP && DRIVER=tools/grinder.py setsid nohup bash tools/auto_supervisor.sh --permute-secs 120 -j 14 >/dev/null 2>&1 & disown`
+   `rm -f scratch:auto/STOP && DRIVER=tools/grinder.py setsid nohup bash tools/auto_supervisor.sh --permute-secs 120 -j 14 >/dev/null 2>&1 & disown`
    (it stops the MCP first — fine, the run is cache-based; monitor `bash tools/auto_status.sh`).
 2. **Worker loop** — run the cycle in “HOW TO RESUME” above (prep --mode pool → launch `worker_wave.js` →
    `finish --commit` backgrounded+`dangerouslyDisableSandbox` → distill-if-flagged → repeat) for ~15–20 waves.
@@ -615,7 +615,7 @@ cached-unbanked non-wall (167 reach-134 total); 563 Ghidra-C cached; 96 walls/pl
 **Expected:** ~+1–2% fleet over the run (diminishing — the hard tail dominates as fuel draws down). Then **T7 (close
 Phase 21 → PhaseEnd)** is the natural next step. The byte-gate guarantees correctness unattended; worst case = "it paused."
 
-**Pointers:** runbook `docs/automation-runbook.md` · backlog ledger `docs/backlog.md` (+ `.run/backlog.jsonl`, near-miss drafts `.run/backlog_drafts/`) · diagnostics `.run/{diag_plumbing,repro_gate,test_defsig}.py` (gitignored scratch) · monitor `bash tools/auto_status.sh`.
+**Pointers:** runbook `docs/automation-runbook.md` · backlog ledger `docs/backlog.md` (+ `scratch:backlog.jsonl`, near-miss drafts `scratch:backlog_drafts/`) · diagnostics `scratch:{diag_plumbing,repro_gate,test_defsig}.py` (gitignored scratch) · monitor `bash tools/auto_status.sh`.
 
 ---
 
@@ -632,8 +632,8 @@ Phase 21 → PhaseEnd)** is the natural next step. The byte-gate guarantees corr
 - Effort: stay at Max all phase; Workflow sets per-agent xHigh (no R26/R27 toggle dance).
 
 ## Task checklist
-- [x] **T1 — Target-pool manifest + giants byte-verification** (no MCP; Max) → `.run/fuel_manifest.json`; h_exact-verify the 28 giants are genuinely ×134 (R14). **DONE.**
-- [x] **T2 — Fuel prefetch → complete Ghidra-C cache** (MCP-stop headless; Max) → `.run/ghidra_c/` cache-complete over the manifest. **DONE.**
+- [x] **T1 — Target-pool manifest + giants byte-verification** (no MCP; Max) → `scratch:fuel_manifest.json`; h_exact-verify the 28 giants are genuinely ×134 (R14). **DONE.**
+- [x] **T2 — Fuel prefetch → complete Ghidra-C cache** (MCP-stop headless; Max) → `scratch:ghidra_c/` cache-complete over the manifest. **DONE.**
 - [x] **T3 — Backlog ledger + shared deterministic bank/log stage** (Max) → `tools/gate_stage.py` + `tools/backlog.py` + `docs/backlog.md`; validated on a real 30-draft sample (banked+propagated+logged). **DONE.**
 - [x] **T4 — Worker Workflow** (Max; agents xHigh) → `tools/workflows/worker_wave.js` + `tools/wave_targets.py`. **VALIDATED.**
 - [x] **T5 — Grinder daemon** (xHigh) → `tools/grinder.py` (permutes backlog near-misses → gate_stage) + `auto_supervisor.sh` (DRIVER-param). **VALIDATED.**
@@ -649,7 +649,7 @@ Phase 21 → PhaseEnd)** is the natural next step. The byte-gate guarantees corr
 - **T4 worker Workflow** (`tools/workflows/worker_wave.js`): parallel xHigh drafter agents, each given the asm + cached Ghidra-C + the §17–20 toolkit; writes its best C; orchestrator gates after. `tools/wave_targets.py` selects the batch (ROI pool). **args gotcha (§20): the harness serializes args to a JSON STRING → the script parses it.** VALIDATED: a 3-target wave → all 3 self-MATCH; whole-binary gate **banked func_80164530 ×134** (5 register-pins + offset-fold + scheduling — a hard toolkit match), 1 near + 1 failed logged. ~275k tokens / 13 min for 3 agents. fleet 58.90→**58.98%**.
 - **T5 grinder** (`tools/grinder.py`): token-free — permutes backlog near-misses (close≤30) → gate_stage → bank; STOP/heartbeat, idles for new worker fuel. VALIDATED: permuter WON func_8014F3E8 but the whole-binary gate correctly REJECTED it (§20 — match_one/permuter over-predict; gate is truth; integrity intact, 0 wrong banked). `auto_supervisor.sh` now `DRIVER`-parameterized (launch grinder under it).
 - **T6 orchestrator** (`tools/orchestrator.py`): `prep` (pick ROI pool → emit wave batch) / `finish` (gate_stage → record close-rate → rotate pool when tapped) / `status`. Pool rotation tractable→giants→o0→capped, ROI-gated (threshold 0.15, patience 2). The model launches the Workflow between prep/finish (the one step only it can do).
-- **gate_stage flock**: grinder + orchestrator gates serialize on `.run/auto/gate.lock` (one build/commit at a time — safe concurrency).
+- **gate_stage flock**: grinder + orchestrator gates serialize on `scratch:auto/gate.lock` (one build/commit at a time — safe concurrency).
 - **SANDBOX finding:** foreground Bash-tool builds (`make build`/`git`) get killed (exit 144) by the sandbox; **detached daemons (setsid/nohup) escape it** — so the launched grinder/orchestrator build fine; interactive gates need `dangerouslyDisableSandbox`.
 
 ## TRIP HAND-OFF (2026-06-21) — what's running, what's staged
@@ -668,8 +668,8 @@ byte-identical). Drew is travelling **with remote access** to this dev box.
   Workflow → `tools/orchestrator.py finish --commit`. Run it via **`/loop`** (the runbook has the exact
   cycle prompt). ~24 xHigh agents/wave, ~275k tokens/wave; ROI-gated pool rotation. **The full runbook
   is `docs/automation-runbook.md`.**
-- An in-flight 16-target worker wave (`.run/drafts-wave2`) was launched at hand-off; gate it with
-  `tools/orchestrator.py finish --drafts .run/drafts-wave2 --commit` (or it's the first thing the /loop
+- An in-flight 16-target worker wave (`scratch:drafts-wave2`) was launched at hand-off; gate it with
+  `tools/orchestrator.py finish --drafts scratch:drafts-wave2 --commit` (or it's the first thing the /loop
   picks up).
 
 **Why safe to leave running:** the whole-binary byte-gate (G3/P9) is the sole arbiter — a wrong draft is
@@ -710,12 +710,12 @@ Both engines are RUNNING:
   **tractable** reach-134 pool (nins 93–142). The loop is driven by **Workflow-completion notifications** (not a
   polling timer): on each wave's completion the orchestrator runs `finish --commit` (gate→bank→propagate ×134→
   backlog), `distill` if anything verified, then `prep`+launches the next wave. Race-free (one wave at a time;
-  `prep` rm-rf's `.run/drafts-wave`). ROI-gated pool rotation via `orch_state.json`.
+  `prep` rm-rf's `scratch:drafts-wave`). ROI-gated pool rotation via `orch_state.json`.
 - **Grinder** — relaunched detached (was dead post-reboot, heartbeat 24 min stale): supervisor pid 2573950 +
   `grinder.py` pid 2574026, `--permute-secs 120 -j 14`, token-free, draining the backlog near-misses.
 - Fleet at launch: **59.05%**, 136/136 byte-identical, 0 NON_MATCHING. Gate (G3/P9) is the sole arbiter — a wrong
   draft is reverted, never banked; worst case of any crash is "it paused."
-- Monitor: `bash tools/auto_status.sh`. Stop both: `bash tools/auto_stop.sh` (then `rm .run/auto/STOP` to resume).
+- Monitor: `bash tools/auto_status.sh`. Stop both: `bash tools/auto_stop.sh` (then `rm scratch:auto/STOP` to resume).
 - **Sandbox note (R/§ build-infra):** my foreground `make build`/`git` calls get sandbox-killed (exit 144) →
   `orchestrator.py finish` and any commit run with `dangerouslyDisableSandbox`; detached daemons (grinder) escape it.
 
@@ -735,7 +735,7 @@ Both engines are RUNNING:
 The grinder had banked **0 in ~8h**: stuck re-permuting 2 plumbing-bound near-misses (`func_8014F3E8`,
 `func_8014FE60`) — permuter "wins" them (base already masked-0) but the whole-binary gate correctly rejects every
 cycle; after idle it did `tried.clear()` and looped forever (§20 trap). Fixed BOTH halves of option C:
-- **(a) `tools/grinder.py` blacklist:** record every permuter-won/gate-rejected fn → `.run/auto/grinder_blacklist.json`,
+- **(a) `tools/grinder.py` blacklist:** record every permuter-won/gate-rejected fn → `scratch:auto/grinder_blacklist.json`,
   skip permanently, survives restarts. Frees its CPU for genuine regalloc/schedule near-misses. Grinder restarted with it.
 - **(b) `tools/sig_unify.py` DEF-side fix:** diagnosed the wide self-MATCH→bank gap as the **DEF-side loose-typing
   wall** (draft's byte-correct def has FEWER params than engine_core.h's canonical cross-overlay decl →
@@ -748,7 +748,7 @@ cycle; after idle it did `tried.clear()` and looped forever (§20 trap). Fixed B
 
 **Session totals (2026-06-21):** 3 worker waves + recovery → **21 fns banked**, fleet **59.05% → 59.68%** (+0.63%),
 136/136 byte-identical (per-bank gate G3/P9; full check-all deferred to a checkpoint), 0 NON_MATCHING, 3 new
-cookbook idioms, grinder + sig_unify both upgraded. Diagnostics in `.run/{diag_plumbing,repro_gate,test_defsig}.py`.
+cookbook idioms, grinder + sig_unify both upgraded. Diagnostics in `scratch:{diag_plumbing,repro_gate,test_defsig}.py`.
 
 ## SUSTAINED LOOP (2026-06-21→22, Drew: "keep waves going, don't stop till I check in ~8h")
 Continuous worker loop running, driven by Workflow-completion (NOT a timer): per wave →
@@ -765,7 +765,7 @@ scripts have no fs access; transcribe carefully). Gate/finish run **backgrounded
   recovery. Fleet **59.87%** after wave 5 (wave 6 in flight). 4 new cookbook idioms distilled
   (`fc3b7d25e 0744e5ad8 9dcabfbdc 29858df0b`). Commits `1d7c31393…1332f43d5` + option-C `4927f38c4`.
 - **To resume after compaction:** read this section + `docs/automation-runbook.md`; the next step is always
-  gate the in-flight wave (`.run/auto/finish_wave<N>.log` / orchestrator finish) → distill → prep --mode pool →
+  gate the in-flight wave (`scratch:auto/finish_wave<N>.log` / orchestrator finish) → distill → prep --mode pool →
   launch. Stop only when Drew says so (`bash tools/auto_stop.sh` halts the grinder).
 
 ## Blockers
@@ -774,7 +774,7 @@ scripts have no fs access; transcribe carefully). Gate/finish run **backgrounded
 ## Per-task log
 
 ### T1 — fuel manifest + giants byte-verification (DONE, 2026-06-21)
-- New tool `tools/build_fuel_manifest.py` → `.run/fuel_manifest.json` (gitignored, regenerable). reach RECOMPUTED from the current 134 overlay sigs (distinct-overlay h_exact histogram), not trusted from cached fields (R14).
+- New tool `tools/build_fuel_manifest.py` → `scratch:fuel_manifest.json` (gitignored, regenerable). reach RECOMPUTED from the current 134 overlay sigs (distinct-overlay h_exact histogram), not trusted from cached fields (R14).
 - **803 live func_ stubs** classified: GIANT 28, WAVE 425, STRUCT 148, PINS 104, STUB 88, O0 9, O1 1 (+1 named stub `listCdBuffer` skipped). Reach buckets: 310 reach-134, 486 reach-1 (overlay-unique), 7 partial.
 - **R14 giants: 28/28 verified genuinely reach-134** (byte-identical ×134 — the giants' label is honest, unlike the -O0 cluster). Top leverage: func_80144B9C (770 ins), func_80141CA4 (476), func_80132784 (400).
 - **R14 -O0 nuance (byte-finding):** 8/9 -O0 stubs are overlay-local (reach-1, matches Phase-20), but **func_8013C08C is reach-134** — a genuine exception to the blanket "overlay-local" assumption (propagatable ×134 if matched).
@@ -782,7 +782,7 @@ scripts have no fs access; transcribe carefully). Gate/finish run **backgrounded
 - No MCP, no build mutation. Checkpoint commit: tool + this log.
 
 ### T2 — fuel prefetch → Ghidra-C cache complete (DONE, 2026-06-21)
-- Stopped MCP (R23, clean Save). Headless `analyzeHeadless ... -process ov_SC01_077 -readOnly -postScript DecompileFunctions.java <addrs> .run/ghidra_c` over the **263 uncached ROI-pool fns** → **263 ok / 0 fail / 0 no-func**. Cache 300 → **563**.
+- Stopped MCP (R23, clean Save). Headless `analyzeHeadless ... -process ov_SC01_077 -readOnly -postScript DecompileFunctions.java <addrs> scratch:ghidra_c` over the **263 uncached ROI-pool fns** → **263 ok / 0 fail / 0 no-func**. Cache 300 → **563**.
 - **Naming bug found + fixed:** Ghidra emits `FUN_<lowerhex>` (raw-import default); consumers + the 300 existing files use `func_<UPPERHEX>`. Renamed the 263, and **fixed `DecompileFunctions.java` to key output by entry address (`func_<UPPER>`)** so re-prefetch is reproducible. Added `build_fuel_manifest.py --emit-prefetch` (reproducible addr-list for the T7 runbook).
 - **T2 verification (cache-complete):** ROI-pool fuel = **325 fns, ALL cached, 0 uncached** (28/28 giants, 310/310 reach-134, 7/7 capped). The unattended run will never need live MCP.
 - Scope (P9): 349 reach-1 ×1-leverage fns intentionally NOT prefetched (not in the ROI pool rotation: tractable reach-134 → giants → -O0 → capped). A later prefetch can add them if ever needed.
@@ -790,10 +790,10 @@ scripts have no fs access; transcribe carefully). Gate/finish run **backgrounded
 - Checkpoint commit: `DecompileFunctions.java` + `build_fuel_manifest.py` + this log (cache + manifest are gitignored/regenerable).
 
 ### T3 — backlog ledger + shared deterministic gate stage (DONE, 2026-06-21)
-- **`tools/backlog.py`** — the near-miss ledger (`.run/backlog.jsonl` append + `docs/backlog.md` ranked render). Ranks by reach → closeness → size; **drop-now-matched** filter (a banked fn leaves the backlog, P9). Tested: append/render/show + drop-matched all correct.
+- **`tools/backlog.py`** — the near-miss ledger (`scratch:backlog.jsonl` append + `docs/backlog.md` ranked render). Ranks by reach → closeness → size; **drop-now-matched** filter (a banked fn leaves the backlog, P9). Tested: append/render/show + drop-matched all correct.
 - **`tools/gate_stage.py`** — the shared deterministic spine (worker + grinder call it): drafts → `canon_resident_calls → cast_call_sites → sig_unify → harvest_verify --chunk 1 → dedup_propagate --auto-from` → log non-matches to backlog → compact JSON summary. Byte-gate is the sole arbiter (G3/P9).
 - **Validated end-to-end** on a real 30-draft m2c sample of reach-134 main WAVE stubs → `{drafts:30, banked:1, propagated:2, near:20, failed:8}`. **func_801710DC banked + propagated ×134** (dedup 1506→1508, every ov_*.c touched); **29 near-misses logged + ranked** (top: func_80174684 close=0 "MATCH but plumbing", func_8014F3E8 close=1; captured the §20 unsteerable regalloc class func_80149374/801493D0). All paths exercised: bank→propagate→log→render→summary.
 - **R22: `make check-all` → 136/136 byte-identical**; `make report` → fleet **58.82% → 58.90%** (+0.08%, the func_801710DC ×134 increment), `dedup-check 1508 validated / 0 failed` (G3/P9). A real, byte-gated increment — kept.
 - **Capped-fns reframe (R14):** the 7 capped are matched-**inline** (propagation-blocked on undeclared callees/data), NOT draftable stubs — so they don't flow through the gate stage's draft path; the plan's "warm-up on the 7 capped" premise was slightly off. The stronger honest validation is the real 30-draft sample above. The capped propagation-recovery is **deferred to the worker** (T4 re-drafts them through gate_stage's recovery pipeline; the manifest's `capped_recovery` documents them). Not claiming the unbanked ~+0.3% (P9).
-- Best-draft `.c` files saved to `.run/backlog_drafts/` (local, gitignored — Drew accesses them on this machine; `docs/backlog.md` is the committed index).
+- Best-draft `.c` files saved to `scratch:backlog_drafts/` (local, gitignored — Drew accesses them on this machine; `docs/backlog.md` is the committed index).
 - Checkpoint commit: the 2 tools + `docs/backlog.md` + the func_801710DC match & ×134 propagation (src/ov_*, engine_core.h, dedup.us.yaml, progress digests) + this log.

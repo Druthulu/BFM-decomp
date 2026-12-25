@@ -19,7 +19,7 @@
 - [x] **T3** — free-roam ov_SC03_001 byte-identical `f8fd92f5`.
 - [x] **T4** — `tools/new_overlay.sh` one-command onboarding (idempotent; proven on 005/006/001).
 - [x] **T5** — `make build-all`/`check-all`: 6/6 [OK] exit 0; negative control fails loud.
-- [ ] **T7** — effort experiment (Max vs Ultracode Workflow yield, controlled 80-fn set `.run/ov077_exp.txt`). Drew's add-on; needs the effort-toggle dance.
+- [ ] **T7** — effort experiment (Max vs Ultracode Workflow yield, controlled 80-fn set `scratch:ov077_exp.txt`). Drew's add-on; needs the effort-toggle dance.
 - [ ] **T6** — docs (cookbook §13 runbook + overlay-handling additions, SETUP, gen2-roadmap status, per-ov digests) + PhaseEnd (Tier-1 Max). Includes the clean fleet proof (`make clean` → extract-all → `check-all`, R22).
 
 ## Commits (this phase)

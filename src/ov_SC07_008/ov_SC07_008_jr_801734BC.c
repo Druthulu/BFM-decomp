@@ -3011,7 +3011,7 @@ void func_80175DA8(param_1)
 
 
 
-/* func_80176144 — RECONCILED variant of .run/uc/func_80176144.c
+/* func_80176144 — RECONCILED variant of scratch:uc/func_80176144.c
  *
  * GATE BLOCKER (whole-binary build, NOT match_one):
  *   src/ov_SC01_077/ov_SC01_077_jr_801734BC.c:3476: conflicting types for `guess_g_PacketBufferUsed'
@@ -3049,7 +3049,7 @@ void func_80175DA8(param_1)
  * the K&R short param would itself be a conflicting-types error).  The (s16)
  * narrowing IS the entry `sll $s0,$a0,16 / sra $s0,$s0,16` pair.
  *
- * Verified: python3 tools/match_one.py func_80176144 --c .run/uc2/func_80176144.c
+ * Verified: python3 tools/match_one.py func_80176144 --c scratch:uc2/func_80176144.c
  *           --asm-subdir ov_SC01_077/nonmatchings/ov_SC01_077_jr_801734BC -> MATCH (53 ins)
  */
 
@@ -3566,7 +3566,7 @@ Ltail:
 
 /* func_80177B5C - MATCH (147/147 ins), wave23.
  *
- * Seed: .run/near6/func_80177B5C_ils.c (permuter-improved, closeness 7).
+ * Seed: scratch:near6/func_80177B5C_ils.c (permuter-improved, closeness 7).
  * Two residual clusters remained; both cracked, each by a sourced gcc-2.7.2 mechanism.
  *
  * CLUSTER C (idx 86-89) - the "cl | ((n*8+8) | 0x4000)" re-association.

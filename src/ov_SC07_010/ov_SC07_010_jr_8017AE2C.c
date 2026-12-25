@@ -3440,7 +3440,7 @@ extern void func_8017C530(s32 a0, s32 a1);
  * — a source-level copy/paste quirk of this variant, reproduced verbatim.
  *
  * MATCH (947 ins, pin-free) — s43 Fable crack. Two load-bearing source shapes
- * (byte-proven; see .run/s43/fable/8017C6F4/NOTES.md):
+ * (byte-proven; see scratch:s43/fable/8017C6F4/NOTES.md):
  *   1. X-pass and Y-pass bbox min/max intermediates are DISTINCT variables
  *      (xmn1..xmx2 vs ymn1..ymx2) — the target allocates them differently.
  *   2. The cell-level clamps REUSE the prim-loop vars (mn/mx for X, mny/my
