@@ -1200,3 +1200,4 @@ C0747 | SCHED-ALIAS member DIFF: a typed pointer to the member often holds; no u
 C0748 | Retire a scratch folder that tools and records point into | tooling,scratch,migration | 2026-12-25 | 3.45/T31 | T31 .run catch-up
 C0749 | Unused externs go byte-free; what stops one header per binary (local typedefs, definition conflicts) | declarations,header,extern,bytes,census,t32 | 2026-12-25 | 3.45/T32 | 3.45 T32.c1, c3
 C0750 | Moving a binary's externs into headers: judge the surviving declarations, definition's prototype first | declarations,header,extern,decl_headers,bytes,t33 | 2026-12-25 | 3.45/T33 | P3.45 T33.c1
+C0751 | Externs moved into headers: how censuses, ledgers and rungs keep their verdicts | declarations,header,type_census,sig_evidence,restruct,remap,ledger,t33 | 2026-12-25 | 3.45/T33 | P3.45 T33.c2,c5,c6
