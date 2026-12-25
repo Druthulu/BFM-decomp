@@ -6,7 +6,7 @@ extern s32 func_80135888(s32, s32, s32, s32);
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
-extern u8 D_80126BE0[];
+extern SVECTOR D_80126BE0[];
 void func_80132F40(Unkstruct_801202A0 *arg0)
 {
     Svec_80132F40 v[4];

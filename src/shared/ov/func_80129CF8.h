@@ -23,12 +23,12 @@ void guess_UpdateCamera(void)
     MATRIX view; /* unused: reserves the extra 0x20 frame bytes the target has */
     s32 *cam;
     s32 *p1;
-    MATRIX *p2;
+    Unkstruct_8012956C *p2;
     s32 a;
     s32 b;
     s32 iVar2;
     func_8012A328();
-    p2 = (s32 *)((u8 *)guess_g_RenderWork);
+    p2 = guess_g_RenderWork;
     p1 = (s32 *)&D_80126DB8;
     if (aD801150D6_u == 1) {
         cam = D_80126E60;
@@ -84,6 +84,6 @@ void guess_UpdateCamera(void)
     cam[0x1e] = cam[0x16];
     cam[0x1d] = iVar2;
     GsSetRefView2L(&cam[0x17]);
-    *(MATRIX *)((u8 *)p2 + 0x18) = *(MATRIX *)((s32 *)GsWSMATRIX);
+    p2->unk18 = GsWSMATRIX[0];
     guess_g_ActiveCamera = (s32)cam;
 }

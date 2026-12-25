@@ -1031,7 +1031,7 @@ extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
 #undef SHARED_FN
 
 
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_80172688(Unkstruct_80126B58 *a0);
 extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8012AD50(Unkstruct_801202A0 *arg0);
@@ -1046,7 +1046,7 @@ void func_8018A640(s32 *a0) {
 }
 
 
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_80172688(Unkstruct_80126B58 *a0);
 extern void guess_SetWaitTimer(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
@@ -1928,7 +1928,7 @@ void func_8018B2C4(s32 a0) {
 
     extern s16 D_801EB5DC;
     extern u8 *D_800A5E60;
-    extern s32 D_800AE620;
+    extern MATRIX D_800AE620;
     extern u8 guess_g_OrderingTables[]; // Names ledger: config/names.tsv guess_g_OrderingTables
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
 
@@ -1944,7 +1944,7 @@ void func_8018B2C4(s32 a0) {
 
     q = D_800A5E60;
 
-    *(Mat32_8018B23C_8018B2C4 *)m = *(Mat32_8018B23C_8018B2C4 *)&D_800AE620;
+    *(Mat32_8018B23C_8018B2C4 *)m = D_800AE620;
 
     D_800A5E60 = q + 0x14;
     ((Unkstruct_8018B2C4 *)q)->unk0.v0.unk3 = 4;
@@ -3842,7 +3842,7 @@ extern s32 func_8012CC1C(s32 arg0, s32 arg1);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
 
 s32 func_8018DAA8(s32 a0, s32 a1) {
-    extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+    extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     s32 state;
     u8 *p;
     s32 i;
@@ -4127,10 +4127,10 @@ void func_8018E014(void *a0) {
 }
 
 
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_8014CAFC(void);
 extern s32 func_8018E208(void *a0);
-extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern u8 D_80078EAE;
 extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
 
@@ -4148,7 +4148,7 @@ void *arg0;
     void *ptr;
 
     base = (u8 *)&guess_g_PlayerActor;
-    p = guess_g_PlayerRecord;
+    p = &guess_g_PlayerRecord;
     flag = 0;
 
     if (func_8014CAFC() != 0) {
@@ -4236,7 +4236,7 @@ void *arg0;
  * early `i = 0;` outranks the hoisted `addiu $a1,$sp,0x10` by one slot.)
  */
 
-extern s32 guess_g_PlayerActor;                                     /* TU:53   verbatim */ // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor;                                     /* TU:53   verbatim */ // Names ledger: config/names.tsv guess_g_PlayerActor
 extern void func_80020F34(s32 a0, s32 a1);                 /* TU:1656 verbatim */
 extern s32  func_80135888(s32 a0, s32 a1, s32 a2, s32 a3); /* TU:582  verbatim */
 extern void RotTransSV(void *a0, void *a1, void *a2);      /* TU:3116 verbatim */
@@ -4955,7 +4955,7 @@ void func_8018F0A0(void *a0) {
 
 
 
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern void func_8014ADA8(s32 a0, s32 a1);
 
 void func_8018F0E0(void * arg0) {

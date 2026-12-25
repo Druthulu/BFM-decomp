@@ -5,16 +5,16 @@ extern void func_80187674(Unkstruct_801202A0 *a0);
 void func_80188418(Unkstruct_801202A0 *a0)
 {
     short cnt;
-    s32 v1;
+    Unkstruct_801202A0 *v1;
     a0->unk2.s = 0x11;
     cnt = a0->unk70.u + 1;
     a0->unk70.u = cnt;
     if (cnt < 0x17) {
-        v1 = (s32)guess_SpawnActor(0x1EA, cnt, a0);
+        v1 = guess_SpawnActor(0x1EA, cnt, a0);
         if (v1 != 0) {
-            *(unsigned short *)(v1 + 0xFE) = a0->unk36.u;
-            *(s32 *)((u8 *)a0 + 0x6C) = v1;
-            *(unsigned short *)(v1 + 0x108) = (a0->unk70.u - 0x11) << 9;
+            v1->unkFE.u = a0->unk36.u;
+            a0->unk6C = v1;
+            v1->extD.kSC03_118_80188DE4.unk108 = (a0->unk70.u - 0x11) << 9;
         }
     }
     cnt = a0->unk70.u - 1;

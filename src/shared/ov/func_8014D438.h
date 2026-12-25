@@ -6,9 +6,9 @@ s32 func_8014D438(Unkstruct_80126B58 *a0) {
     s32 r;
     s16 buf1[4];
     s16 buf2[4];
-    buf1[0] = a0->unk88.u;
-    buf1[1] = a0->unk8A.u;
-    buf1[2] = a0->unk8C.u;
+    buf1[0] = a0->unk88.u.vx;
+    buf1[1] = a0->unk88.u.vy;
+    buf1[2] = a0->unk88.u.vz;
     buf2[0] = a0->unk4.i.hi.u;
     buf2[1] = a0->unk8.i.hi.u;
     buf2[2] = a0->unkC.i.hi.u;

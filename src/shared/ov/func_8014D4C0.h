@@ -20,9 +20,9 @@ s32 func_8014D4C0(Unkstruct_80126B58 *a0, Unkstruct_80126B58 *a1, Vec3s *a2) {
     a0->unk174 = 0;
     return 0;
 do_body:
-    a1->unk0 = a0->unk98.u;
-    a1->unk2.u = a0->unk9A - 3;
-    a1->unk4.i.lo = a0->unk9C;
+    a1->unk0 = a0->unk98.u.vx;
+    a1->unk2.u = a0->unk98.u.vy - 3;
+    a1->unk4.i.lo = a0->unk98.u.vz;
     if (func_80135A4C(psVar3->unk20.val, psVar3->unk58.s,
                       (s32 *)a1, (s32)a2) != 0) {
         a0->unk4.i.hi.u = (u16)a2->x;

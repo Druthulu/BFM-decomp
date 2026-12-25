@@ -337,7 +337,7 @@ s32 func_80183954(s32 a0) {
 
 
 extern s32 rand(void);
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u8 D_801955F4[];
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
@@ -637,7 +637,7 @@ extern void func_80178D18(void);
 extern void func_8001AAD0(s32 a0, s32 a1);
 extern void func_8001931C(void);
 
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 D_80195138;
 extern u8 D_8019514C[];
 extern u8 D_80195184[];
@@ -745,7 +745,7 @@ void func_8018446C(s32 param_1) {
     extern s32 func_80172670(Unkstruct_80126B58 *a0);
     extern s32 func_80172658(Unkstruct_80126B58 *a0);
     extern void func_801472DC(void);
-    extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
     extern u8 D_801954B8[];
     extern u8 D_801952D8[];
@@ -820,7 +820,7 @@ s32 func_801845F4(s32 param_1) {
     extern s32 func_80172658(Unkstruct_80126B58 *a0);
     extern void func_801746DC(void);
     extern void func_8018490C(s32 *a0, s32 a1, s16 a2);
-    extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern u8 D_801954B8[];
     extern u8 D_801953D8[];
 
@@ -862,7 +862,7 @@ s32 func_801845F4(s32 param_1) {
 
 
 void func_80184738(s32 a0) {
-    extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+    extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     u8 *p;
     s32 i;
 
@@ -1015,7 +1015,7 @@ extern s32 func_800D0CE0(void);
 #undef SHARED_FN
 
 
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 void func_80184A54(void)
@@ -1600,7 +1600,7 @@ s32 func_80185548(s32 param_1) {
      * assembler symbol, so every access stays a direct lw/sw. */
     extern s32 D_80126B5C;
     extern s32 gVecZ __asm__("D_80126B64");
-    extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
     extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
     extern void func_8012F0BC(s32 *a0, s32 *a1, s32 *a2);
@@ -1639,7 +1639,7 @@ s32 func_80185548(s32 param_1) {
 
 #include "common.h"
 
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern s32 func_80013478(s32 a0, s32 a1);
 
@@ -3474,7 +3474,7 @@ void func_80187FA0(u8 *a0, u8 *a1) {
 #include "common.h"
 
 extern u8 D_80195FC8[];
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern s32 func_80013294(void *a0, void *a1);
@@ -3627,7 +3627,7 @@ void func_8018823C(void) {
  *     into one shared li (93 ins).
  */
 
-extern u8   guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 
 extern s32  func_8012BC60(VECTOR *a0, VECTOR *a1);
 extern s32  func_8012B6D4(s16 *a0, s16 *a1);
@@ -3637,7 +3637,7 @@ extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 s32 func_80188250_body(s32 a0) __asm__("func_80188250");
 
 s32 func_80188250_body(s32 a0) {
-    extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
+    extern s32 func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
     u8 *p;
     s16 *self4;
     unsigned int *sc;
@@ -3664,7 +3664,7 @@ s32 func_80188250_body(s32 a0) {
                 v10[0] = CAST_NONSTRUCT(u16, a0, 0x3A);
                 v10[1] = CAST_NONSTRUCT(u16, a0, 0x3E);
                 v10[2] = CAST_NONSTRUCT(u16, a0, 0x42);
-                if ((func_8012CEB0((s32)&v10[0], (s32)&v18[0], 0) & 0x2000) == 0) {
+                if ((func_8012CEB0(&v10[0], &v18[0], 0) & 0x2000) == 0) {
                     func_8012ADE4((u8 *)a0);
                     return 1;
                 }

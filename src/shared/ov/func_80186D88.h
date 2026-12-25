@@ -9,7 +9,7 @@ void func_80186D88(Unkstruct_801202A0 *s0) {
     s16 v0, v1;
     u16 sp[3];
     Unkstruct_801202A0 *result;
-    void *v3;
+    Unkstruct_800B5BD8 *v3;
     a0 = (Unkstruct_801202A0 *)(((void *)s0->unk64));
     v0 = a0->unkC.i.hi.s;
     v1 = s0->unkC.i.hi.s;
@@ -20,9 +20,9 @@ void func_80186D88(Unkstruct_801202A0 *s0) {
         sp[2] = s0->unkC.i.hi.u;
         result = func_80143BDC(sp);
         if (result) {
-            v3 = result->unkCC.p;
-            *(s16 *)((char *)v3 + 0x1A) = 0x5000;
-            *(s16 *)((char *)v3 + 0x18) = 0x5000;
+            v3 = result->unkCC.s;
+            v3->head.unk18.w.unk1A.s = 0x5000;
+            v3->head.unk18.w.unk18.s = 0x5000;
         }
         func_80187558(s0);
         guess_RequestSound(0x4DC, 0);

@@ -62,8 +62,8 @@
 
 
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern u8 guess_g_PlayerActor[]; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern Dst D_800AE6A8;
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern Blob36 D_80078E50;
@@ -113,14 +113,14 @@ extern void func_8001C14C(void);
 extern void func_8012A110(void);
 
 void func_80144B9C(void) {
-    Unkstruct_80126B58 *p10 = (Unkstruct_80126B58 *)guess_g_PlayerActor;
-    Unkstruct_80078E78 *p14 = (Unkstruct_80078E78 *)guess_g_PlayerRecord;
+    Unkstruct_80126B58 *p10 = (Unkstruct_80126B58 *)&guess_g_PlayerActor;
+    Unkstruct_80078E78 *p14 = &guess_g_PlayerRecord;
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
     Dst *p18 = &D_800AE6A8;
     Unkstruct_80126948 *p1C = (Unkstruct_80126948 *)((u8 *)guess_g_MainCamera);
     HDR *hdr;
     Blob36 *ent;
-    s32 tbl;
+    Blob36 **tbl;
     s16 i;
     void (*calltmp)(void);
     s32 flag;
@@ -144,7 +144,7 @@ void func_80144B9C(void) {
     if (p18->b16 == 0xFF) {
         ent = &D_80078E50;
     } else {
-        ent = (Blob36 *)*(s32 *)(p18->b16 * 4 + tbl);
+        ent = tbl[p18->b16];
     }
     p18->unkC = ent->unk0.v1.unk8;
     p18->unk14 = 0;
@@ -153,20 +153,20 @@ void func_80144B9C(void) {
         p10->unk198 = ent->unk0.v1.unkC;
     }
     if (p->unkA3DA == 0x1000 && p->unkA3DC == 0x1000) {
-        p10->unk4.i.hi.u = p10->unk88.u = p10->unk90.i.lo = p18->unk20;
-        p10->unk8.i.hi.u = p10->unk8A.u = p10->unk90.i.hi = p18->unk22;
-        p10->unkC.i.hi.u = p10->unk8C.u = p10->unk94.i.lo = p18->unk24;
+        p10->unk4.i.hi.u = p10->unk88.u.vx = p10->unk90.u.vx = p18->unk20;
+        p10->unk8.i.hi.u = p10->unk88.u.vy = p10->unk90.u.vy = p18->unk22;
+        p10->unkC.i.hi.u = p10->unk88.u.vz = p10->unk90.u.vz = p18->unk24;
         p10->unk20.h->unk10.w.unk12.u = p18->unk26;
         p18->unk18 = 0;
     } else {
-        p10->unk4.i.hi.u = p10->unk88.u = p10->unk90.i.lo = ent->unk0.v1.unk10;
-        p10->unk8.i.hi.u = p10->unk8A.u = p10->unk90.i.hi = ent->unk0.v1.unk12;
-        p10->unkC.i.hi.u = p10->unk8C.u = p10->unk94.i.lo = ent->unk0.v1.unk14;
+        p10->unk4.i.hi.u = p10->unk88.u.vx = p10->unk90.u.vx = ent->unk0.v1.unk10;
+        p10->unk8.i.hi.u = p10->unk88.u.vy = p10->unk90.u.vy = ent->unk0.v1.unk12;
+        p10->unkC.i.hi.u = p10->unk88.u.vz = p10->unk90.u.vz = ent->unk0.v1.unk14;
         p10->unk20.h->unk10.w.unk12.u = ent->unk0.v1.unk16;
     }
-    p10->unk154 = p10->unk15C = p10->unk4.i.hi.u;
-    p10->unk156 = p10->unk15E = p10->unk8.i.hi.u;
-    p10->unk158 = p10->unk160 = p10->unkC.i.hi.u;
+    p10->unk154.u.vx = p10->unk15C.u.vx = p10->unk4.i.hi.u;
+    p10->unk154.v.vy = p10->unk15C.u.vy = p10->unk8.i.hi.u;
+    p10->unk154.u.vz = p10->unk15C.u.vz = p10->unkC.i.hi.u;
     guess_CopyVec3HighHalves((void *)((s32)p10 + 4), D_80126DB0);
     D_80126DB6 = p10->unk20.h->unk10.w.unk12.u;
     if (p->unkA3DA == 0x1000 &&
@@ -245,7 +245,7 @@ void func_80144B9C(void) {
     func_800D02C0(hdr->fD4);
     func_80011E84(hdr->fD8);
     for (i = 0; i < 8; i++) {
-        D_801151F0[i] = *(u8 *)((s32)hdr + i + 0xAC);
+        D_801151F0[i] = *(i + hdr->_AC);
     }
     D_801274C8 = hdr->fB4;
     D_801274CC = hdr->fB8;

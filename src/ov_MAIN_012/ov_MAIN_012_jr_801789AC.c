@@ -233,7 +233,7 @@ extern int func_8012ACE0(Unkstruct_801202A0 *a0);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
 extern void guess_StartActorSequence_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012A8E8(void);
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u16 D_801270C0;
 extern void func_8012A988(Unkstruct_801202A0 *a0);
 extern void func_8012A908(void);
@@ -247,7 +247,7 @@ extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_80013478(s32 a0, s32 a1);
 extern s32 func_8012AE00(Unkstruct_801202A0 *a0);
@@ -353,7 +353,7 @@ extern s32 func_8012CBF4(s32 a0);
 extern s32 func_8012CC1C(s32 arg0, s32 arg1);
 extern s32 func_8012CC40(s32 arg0, s32 arg1);
 extern s32 func_8012CC64(s32 a0, s32 a1);
-extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
@@ -708,8 +708,8 @@ extern s32 D_80126A3C;
 extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
 extern s32 D_80127520;
 extern void func_80139A34(s32 a0);
-extern s32 D_80127530[4];
-extern void func_80139A44(s32 a0, u16 a1);
+extern u8 *D_80127530[4];
+extern void func_80139A44(u8 *a0, u16 a1);
 extern void func_80139A68(s32 a0, u16 a1);
 extern void func_80139A8C(struct S8013A0A4 *a0);
 extern s16 D_8012811A;
@@ -838,9 +838,9 @@ extern u8 func_80029000(void);
 extern u8 func_80028D9C(void);
 extern void func_801407F4(void);
 extern s16 guess_GetMenuPanelCursorIndex(s16);
-extern s32 * func_80140D68(s32 * out, Prim4 * src, int idx, s32 dx, int ofs);
-extern s32 * func_80140958(s32 * ot, int i, int n);
-extern s32 * func_80140D68(s32 * out, Prim4 * src, int idx, s32 dx, int ofs);
+extern Sp_80175DA8 *func_80140D68(Sp_80175DA8 *out, Prim4 * src, int idx, s32 dx, int ofs);
+extern Sp_80175DA8 *func_80140958(Sp_80175DA8 *ot, int i, int n);
+extern Sp_80175DA8 *func_80140D68(Sp_80175DA8 *out, Prim4 * src, int idx, s32 dx, int ofs);
 extern int guess_IntToBcd_2(int, int);
 extern void guess_BcdToDigitCodes(int, int, void *, int);
 extern void func_80140E6C(void);
@@ -1372,7 +1372,7 @@ extern u8 D_80078EBF;
 extern s32 guess_IsChargedSquarePressed(Unkstruct_80126B58 *a0);
 extern void func_8015F7A0(s32 *arg0);
 extern void guess_StartChargedSquareAction(void);
-extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern u8 D_80078EC1;
 extern s32 func_8014CB7C(void);
 extern Ent_80164930_80164930 *func_8014C088(void *a0, s32 a1);
@@ -1422,7 +1422,7 @@ extern s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3);
 extern void func_8014A1B0(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_8014A048(Unkstruct_80126B58 *param_1);
 extern u16 guess_RollActorEventValue(u16 a0);
-extern s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s16 *a3, s32 a4);
+extern s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, Unkstruct_801343C4 *a3, s32 a4);
 extern void func_8015D4B4(s16 *a0);
 extern void func_8014A218(void);
 extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
@@ -1430,7 +1430,7 @@ extern s32 func_8014C2B0(Unkstruct_80126B58 *a0, void *a1, s32 a2);
 extern s32 func_8014A238(s32 arg0);
 extern s32 func_8014A2E4(s32 a0);
 extern void func_8014A380(Unkstruct_80126B58 *a0, s32 a1);
-extern s16 D_801152B0;
+extern SVECTOR D_801152B0;
 extern s16 D_801152B4;
 extern s32 func_8014A3E0(Unkstruct_80126B58 *a0);
 extern s32 func_8014A454(Unkstruct_80126B58 *a0);
@@ -1544,7 +1544,7 @@ extern s32 func_8014C43C(void *a0, s32 a1, s32 a2, s32 a3, s16 a5);
 extern s32 func_8014C3A4(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_8014C3D0(void *a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_8014C43C(void * a0, s32 a1, s32 a2, s32 a3, s16 a4);
-extern s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s16 *a3, int a4);
+extern s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, Unkstruct_801343C4 *a3, int a4);
 extern s32 func_8014C568(s16 *a0, s16 *a1);
 extern s32 ratan2(s32 dx, s32 dy);
 extern s32 func_8014C5FC(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1, SVECTOR *a2);
@@ -1571,7 +1571,7 @@ extern void guess_CloseTextWindow(struct S8013A0A4 *arg0);
 extern s32 func_8014CA00(Unkstruct_801202A0 *a0);
 extern u16 func_8014CA70(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8014CA14(s32 a0, s32 a1);
-extern u16 func_8014CAE4(s32 *a0, s32 a1);
+extern u16 func_8014CAE4(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_8014CA88(s32 *a0, s32 a1);
 extern s32 D_80126B9C;
 extern s32 func_8014CAFC(void);
@@ -2106,7 +2106,7 @@ extern void func_800CF818(void);
 extern u8 D_80110D0C[];
 extern u8 guess_g_StartPromptText[]; // Names ledger: config/names.tsv guess_g_StartPromptText
 extern void func_80159120(Unkstruct_80126B58 *a0);
-extern void func_801592CC(s32 *a0);
+extern void func_801592CC(Unkstruct_80126B58 *a0);
 extern void func_8015934C(Unkstruct_80126B58 *arg0);
 extern void func_801593E4(Unkstruct_80126B58 *a0);
 extern void func_80159698(Dst *a0);
@@ -2744,7 +2744,7 @@ extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern void func_8016AB30(Unkstruct_80126B58 *a0);
 extern void func_8016B234(Unkstruct_8011D030 *param_1);
 extern void func_8016AFB0(Unkstruct_8011D030 *a0);
-extern void func_8016B114(S800D22E4 *arg0);
+extern void func_8016B114(Unkstruct_8011D030 *arg0);
 extern void func_8016B234(Unkstruct_8011D030 *param_1);
 extern s32 func_8016B448(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_8016BA48(s32 a0);
@@ -2823,7 +2823,7 @@ extern void func_8016E6E4(Unkstruct_8011D030 *a0);
 extern void func_8016E7C8(Unkstruct_8011D030 *param_1, short *param_2, unsigned int *param_3);
 extern void func_8016E778(Unkstruct_8011D030 *param_1);
 extern void func_8016E7C8(Unkstruct_8011D030 *param_1, short *param_2, unsigned int *param_3);
-extern struct Entry_8016E95C D_80115218;
+extern struct Entry_8016E95C D_80115218[];
 extern void func_8016E918(short param_1, short param_2);
 extern s32 guess_IntToBcd_2(s32 a0, s32 a1);
 extern void guess_BcdToDigitCodes(s32 a0, s32 a1, void *a2, s32 a3);
@@ -3594,7 +3594,7 @@ void func_80178BF8(s32 _unused0, s32 _unused1)
     extern s16 D_80185348[];
     extern short D_80185340;
     extern short D_80185344;
-    extern int D_80185BD8;
+    extern WalkOrder_80178D40 D_80185BD8;
     extern unsigned int D_801853B8;
     extern unsigned short D_8018533E;
 
@@ -3686,10 +3686,10 @@ extern void func_80175454(void);
  *     only lets a MEM_IN_STRUCT varying-address load hoist above a non-MEM_IN_STRUCT
  *     fixed-address store (the (*(s16*)&D_80185C7C) store). Raw `*(T *)(int + off)` casts get
  *     MEM_IN_STRUCT_P = 0 and block that hoist -> stray nops.
- *  4. g = &D_80185BD8 stays a plain `s16 *` (NOT a struct ptr) so its varying,
- *     non-in-struct stores keep their order w.r.t. the loads.
+ *  4. g = &D_80185BD8 is the actor's walk order (WalkOrder_80178D40); its stores keep their order
+ *     w.r.t. the loads in the typed form too (T22.c88).
  *  5. Statement order inside the D_80185BD8 cases is load-bearing (sched LUID/priority):
- *     g[0],g[2],g[1] in 0x25/0x48/0x26; g[7],g[8],g[1],g[3] in 0x4F/0x28.
+ *     kind,yaw,timer in 0x25/0x48/0x26; target.vy,target.vz,timer,turnStep in 0x4F/0x28.
  *  6. Cases 0x5B/0x5C: the loops "found" bodies are emitted BEFORE the case label ->
  *     source-level labels placed between cases + `goto`.
  *  7. Per-case temporaries are BLOCK-LOCAL (local-alloc), not function-scope.
@@ -3753,7 +3753,7 @@ extern void func_80175454(void);
 void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
 {
 
-    extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern Cmd_80178D40 *D_80184F38;
     extern s16 D_80185C7C;
     extern void guess_CloseTextWindowIfOpen(s32);
@@ -3825,17 +3825,17 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
     extern s32 D_80185390;
     extern s32 D_80185394[10];
     extern s32 D_80185B20;
-    extern s16 D_80185BD8;
+    extern WalkOrder_80178D40 D_80185BD8;
     extern s32 D_80185C04;
 
 
     SV3_80178D40 v10, v18, v20, v28, v30, v38, v40, v48;
     s32 out50[2];
     SV3_80178D40 v58, v60;
-    Unkstruct_80126B58 *pv = &(*(Unkstruct_80126B58*)&guess_g_PlayerActor);
+    Unkstruct_80126B58 *pv = &guess_g_PlayerActor;
     s32 i5b, i5c, fp5b, fp5c;
     s32 *q5b, *q5c, *p5c, *r5c;
-    SVECTOR *g = (SVECTOR *)(&D_80185BD8);
+    WalkOrder_80178D40 *g = &D_80185BD8;
 
     switch (arg1->op) {
     case 1:
@@ -3898,11 +3898,11 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         D_80185C7C = 3;
         break;
     case 0x4D:
-        v10.vx = ((Unkstruct_801343C4 *)arg1->a.p)->unk0;
+        v10.vx = arg1->a.v->unk0;
         v10.vy = 0;
-        v10.vz = ((Unkstruct_801343C4 *)arg1->a.p)->unk4;
+        v10.vz = arg1->a.v->unk4;
         ((void (*)(void *, void *, void *))guess_RotTransSVWithObjMatrix)(arg0, &v10, &v18);
-        v18.pad = ((Unkstruct_801343C4 *)arg1->a.p)->unk6.u;
+        v18.pad = arg1->a.v->unk6.u;
         ((void (*)(void *))func_80179D78)(&v18);
         D_80185C7C = 3;
         break;
@@ -4060,66 +4060,66 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         arg0->unk20.m->head.unk10.w.unk12.u = arg1->a.w;
         break;
     case 0x25:
-        g->vx = 1;
-        g->vz = arg0->unk20.m->head.unk10.w.unk12.u + arg1->a.uh[0];
-        g->vy = 0x1E;
+        g->kind = 1;
+        g->yaw = arg0->unk20.m->head.unk10.w.unk12.u + arg1->a.uh[0];
+        g->timer = 0x1E;
         D_80185C7C = 3;
-        g->pad = arg1->a.uh[1];
+        g->turnStep = arg1->a.uh[1];
         break;
     case 0x48:
-        g->vx = 1;
-        g->vz = arg1->a.uh[0];
-        g->vy = 0x1E;
+        g->kind = 1;
+        g->yaw = arg1->a.uh[0];
+        g->timer = 0x1E;
         D_80185C7C = 3;
-        g->pad = arg1->a.uh[1];
+        g->turnStep = arg1->a.uh[1];
         break;
     case 0x26:
-        g->vx = 1;
-        g->vz = ((s32 (*)(void *))func_8012B8A4)(arg0);
-        g->vy = 0x1E;
+        g->kind = 1;
+        g->yaw = ((s32 (*)(void *))func_8012B8A4)(arg0);
+        g->timer = 0x1E;
         D_80185C7C = 3;
-        g->pad = arg1->a.w;
+        g->turnStep = arg1->a.w;
         break;
     case 0x3D:
         ((void(*)(void *, s32))guess_SetObjectPosAndYaw)(arg0, arg1->a.w);
         D_80185C7C = 3;
         break;
     case 0x27:
-        g->vx = 2;
-        g[1].vx = arg1->a.uh[0];
+        g->kind = 2;
+        g->speed = arg1->a.uh[0];
         D_80185C7C = 3;
-        g->vy = arg1->a.uh[1];
+        g->timer = arg1->a.uh[1];
         break;
     case 0x4F:
-        g[1].vy = 1;
-        g->vx = 3;
-        g[1].vz = arg1->a.uh[0];
+        g->walk = 1;
+        g->kind = 3;
+        g->target.vx = arg1->a.uh[0];
         D_80185C7C = 3;
-        g[1].pad = arg0->unk8.i.hi.u;
-        g[2].vx = arg1->a.uh[1];
-        g->vy = 0x10;
-        g->pad = 4;
+        g->target.vy = arg0->unk8.i.hi.u;
+        g->target.vz = arg1->a.uh[1];
+        g->timer = 0x10;
+        g->turnStep = 4;
         /* fallthrough */
     case 0x28:
-        g[1].vy = 0;
-        g->vx = 3;
-        g[1].vz = arg1->a.uh[0];
+        g->walk = 0;
+        g->kind = 3;
+        g->target.vx = arg1->a.uh[0];
         D_80185C7C = 3;
-        g[1].pad = arg0->unk8.i.hi.u;
-        g[2].vx = arg1->a.uh[1];
-        g->vy = 0x10;
-        g->pad = 4;
+        g->target.vy = arg0->unk8.i.hi.u;
+        g->target.vz = arg1->a.uh[1];
+        g->timer = 0x10;
+        g->turnStep = 4;
         break;
     case 0x29:
         v20.vx = arg1->a.uh[0];
         v20.vy = arg0->unk8.i.hi.u;
         v20.vz = arg1->a.uh[1];
         ((void (*)(void *, void *, void *))guess_RotTransSVWithObjMatrix)(arg0, &v20, &v28);
-        g[1].vy = 0;
-        g->vx = 3;
-        *(SV3_80178D40 *)((u8 *)g + 0xc) = v28;
-        g->vy = 0x10;
-        g->pad = 4;
+        g->walk = 0;
+        g->kind = 3;
+        g->target = v28;
+        g->timer = 0x10;
+        g->turnStep = 4;
         D_80185C7C = 3;
         break;
     case 0x50:
@@ -4127,17 +4127,17 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         v30.vy = arg0->unk8.i.hi.u;
         v30.vz = arg1->a.uh[1];
         ((void (*)(void *, void *, void *))guess_RotTransSVWithObjMatrix)(arg0, &v30, &v38);
-        g[1].vy = 1;
-        g->vx = 3;
-        *(SV3_80178D40 *)((u8 *)g + 0xc) = v38;
-        g->vy = 0x10;
-        g->pad = 4;
+        g->walk = 1;
+        g->kind = 3;
+        g->target = v38;
+        g->timer = 0x10;
+        g->turnStep = 4;
         D_80185C7C = 3;
         break;
     case 0x2A:
-        g->vx = 4;
+        g->kind = 4;
         D_80185C7C = 3;
-        g->vy = arg1->a.w;
+        g->timer = arg1->a.w;
         break;
     case 0x1E:
         ((void (*)(void *, s32))func_8017B238)(arg0, arg1->a.w);
@@ -4720,7 +4720,7 @@ extern s32 func_80174754(void);
 
 void func_8017A4AC(void) {
 
-    extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern s16 D_80185348[0];
     extern s32 D_80185364;
     extern s32 D_8018538C;
@@ -4728,7 +4728,7 @@ void func_8017A4AC(void) {
     u16 sp20[4];
     u16 sp28[4];
     u16 sp30[4];
-    S126B58 *w = &(*(S126B58 *)&guess_g_PlayerActor);
+    S126B58 *w = &guess_g_PlayerActor;
     s16 cmd;
 
     if (D_80185340 == D_80185344) {
@@ -4877,41 +4877,41 @@ extern s32 func_80012A60(s32 a0, s32 a1);
 
 void func_8017AE2C(s32 param_1) {
 
-    extern s16 D_80185BD8;
+    extern WalkOrder_80178D40 D_80185BD8;
     extern s16 D_80185BDA;
     extern s16 D_80185BE4;
     Unkstruct_801202A0 *pv = param_1;
-    s16 *g = &D_80185BD8;
+    WalkOrder_80178D40 *g = &D_80185BD8;
 
-    switch (g[0]) {
+    switch (g->kind) {
     case 0:
     default:
         return;
     case 1:
-        g[1] = (u16)g[1] - 1;
-        if (g[1] <= 0) {
-            pv->unk20.m->head.unk10.w.unk12.u = (u16)g[2];
+        g->timer = (u16)g->timer - 1;
+        if (g->timer <= 0) {
+            pv->unk20.m->head.unk10.w.unk12.u = (u16)g->yaw;
             goto reset_both;
         }
         {
-            s32 r = guess_GetAngleStepToward(pv->unk20.m->head.unk10.w.unk12.s, g[2], 6);
+            s32 r = guess_GetAngleStepToward(pv->unk20.m->head.unk10.w.unk12.s, g->yaw, 6);
             pv->unk20.m->head.unk10.w.unk12.u =
                 pv->unk20.m->head.unk10.w.unk12.u + r;
         }
         return;
     case 2:
-        guess_SetForwardVelocity(pv, (s32)g[4] << 8);
+        guess_SetForwardVelocity(pv, (s32)g->speed << 8);
         guess_ApplyAccelAndVelocity(pv);
         pv->unk8.i.hi.u -= 8;
         guess_SnapActorToGround((u8 *)pv);
         break;
     case 3:
-        if (g[1] != 0) {
-            if (g[5] != 0) {
+        if (g->timer != 0) {
+            if (g->walk != 0) {
                 void *p = (void *)((u8 *)pv + 4);
                 if ((s16)func_80012A60(pv->unk20.m->head.unk10.w.unk12.s,
-                                       (s16)guess_YawToPoint(p, &g[6])) < 0x100) {
-                    g[1] = 0;
+                                       (s16)guess_YawToPoint(p, &g->target)) < 0x100) {
+                    g->timer = 0;
                 }
                 pv->unk20.m->head.unk10.w.unk12.u =
                     guess_YawToPoint(p, &D_80185BE4);
@@ -4921,22 +4921,22 @@ void func_8017AE2C(s32 param_1) {
                 guess_SnapActorToGround((u8 *)pv);
                 /* &D_80185BD8+0xC == &D_80185BE4; distinct rtx defeats gcc's address-CSE
                    so BE98's arg rematerializes instead of sharing the store's reg (byte-gate). */
-                if (((s32 (*)(void *, u16 *))guess_DistSqXZToPoint)(pv, (u16 *)((s32)&D_80185BD8 + 0xC)) < 0x101) {
-                    D_80185BD8 = 0;
+                if (((s32 (*)(void *, u16 *))guess_DistSqXZToPoint)(pv, &D_80185BD8.target) < 0x101) {
+                    D_80185BD8.kind = 0;
                     D_80185BDA = 0;
                 }
             }
             {
-                s32 t = guess_YawToPoint((void *)((u8 *)pv + 4), &g[6]);
-                s32 r = guess_GetAngleStepToward(pv->unk20.m->head.unk10.w.unk12.s, t, g[3]);
+                s32 t = guess_YawToPoint((void *)((u8 *)pv + 4), &g->target);
+                s32 r = guess_GetAngleStepToward(pv->unk20.m->head.unk10.w.unk12.s, t, g->turnStep);
                 pv->unk20.m->head.unk10.w.unk12.u =
                     pv->unk20.m->head.unk10.w.unk12.u + r;
             }
-            g[1] = (u16)g[1] - 1;
-            if (g[1] > 0) {
+            g->timer = (u16)g->timer - 1;
+            if (g->timer > 0) {
                 return;
             }
-            g[1] = 0;
+            g->timer = 0;
             return;
         }
         pv->unk20.m->head.unk10.w.unk12.u =
@@ -4946,21 +4946,21 @@ void func_8017AE2C(s32 param_1) {
         pv->unk8.i.hi.u -= 8;
         guess_SnapActorToGround((u8 *)pv);
         /* see note above: distinct rtx for the same address defeats address-CSE. */
-        if (((s32 (*)(void *, u16 *))guess_DistSqXZToPoint)(pv, (u16 *)((s32)&D_80185BD8 + 0xC)) < 0x101) {
-            D_80185BD8 = 0;
+        if (((s32 (*)(void *, u16 *))guess_DistSqXZToPoint)(pv, &D_80185BD8.target) < 0x101) {
+            D_80185BD8.kind = 0;
             D_80185BDA = 0;
         }
         return;
     case 4:
         guess_ApplyAccelAndVelocity(pv);
     }
-    g[1] = (u16)g[1] - 1;
-    if (g[1] > 0) {
+    g->timer = (u16)g->timer - 1;
+    if (g->timer > 0) {
         return;
     }
 reset_both:
-    g[0] = 0;
-    g[1] = 0;
+    g->kind = 0;
+    g->timer = 0;
     return;
 }
 
@@ -4982,7 +4982,7 @@ void func_8017B0E4(Unkstruct_80126948 *param_1, int param_2)
 
     CAST_ALIAS(s32, ((s32)param_1), 0x48) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[2][0], (s32)D_801853C4.vx, (s32)((s16)param_2));
     CAST_ALIAS(s32, ((s32)param_1), 0x4C) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[2][2], (s32)D_801853C6, (s32)((s16)param_2));
-    CAST_ALIAS(s32, ((s32)param_1), 0x50) = (s16)guess_EaseToward((s32)*(s16 *)(((s32)param_1) + 0x50), (s32)D_801853C8, (s32)((s16)param_2));
+    CAST_ALIAS(s32, ((s32)param_1), 0x50) = (s16)guess_EaseToward((s32)(s16)param_1->unk3C.m.t[0], (s32)D_801853C8, (s32)((s16)param_2));
     CAST_ALIAS(s32, ((s32)param_1), 0x3C) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[0][0], (s32)D_801853BC.vx, (s32)((s16)param_2));
     CAST_ALIAS(s32, ((s32)param_1), 0x40) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[0][2], (s32)D_801853BE, (s32)((s16)param_2));
     param_1->unk3C.w.unk44 = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[1][1], (s32)D_801853C0, (s32)((s16)param_2));
@@ -5080,20 +5080,20 @@ s32 func_8017B368(s32 param)
     extern SVECTOR D_80185374;
     extern SVECTOR D_801853C4;
     extern SVECTOR D_801853BC;
-    extern u16 D_80181CC0;
+    extern SVECTOR D_80181CC0[][2];
 
     SV4_8017B368 loc0;
     SV4_8017B368 loc1;
-    u32 n = (u32)&D_8018536C;
+    SVECTOR *n = &D_8018536C;
 
     ((void (*)(void))func_8017BA3C)();
 
-    if (n >= 0xB) {
-        loc0 = *(SV4_8017B368 *)n;
+    if ((u32)n >= 0xB) {
+        loc0 = *n;
         loc1 = D_80185374;
     } else {
-        s32 ax = (s32)&((Pair16 *)&D_80181CC0)[n].x;
-        s32 ay = (s32)&((Pair16 *)&D_80181CC0)[n].y;
+        s32 ax = D_80181CC0[(u32)n];
+        s32 ay = &D_80181CC0[(u32)n][1];
         guess_RotTransSVWithObjMatrix(param, ax, (s32)&loc0);
         guess_RotTransSVWithObjMatrix(param, ay, (s32)&loc1);
     }
@@ -5116,7 +5116,7 @@ s32 func_8017B490(s32 param)
     extern SVECTOR D_80185374;
     extern SVECTOR D_801853C4;
     extern SVECTOR D_801853BC;
-    extern u16 D_80181CC0;
+    extern SVECTOR D_80181CC0[][2];
     extern s16 D_8018534C;
     extern s16 D_80185C08;
     extern s32 guess_g_MainCameraViewPointX; // Names ledger: config/names.tsv guess_g_MainCameraViewPointX
@@ -5128,16 +5128,16 @@ s32 func_8017B490(s32 param)
 
     SV4_8017B368 loc0;
     SV4_8017B368 loc1;
-    u32 n = (u32)&D_8018536C;
+    SVECTOR *n = &D_8018536C;
 
     ((void (*)(void))func_8017BA3C)();
 
-    if (n >= 0xB) {
-        loc0 = *(SV4_8017B368 *)n;
+    if ((u32)n >= 0xB) {
+        loc0 = *n;
         loc1 = D_80185374;
     } else {
-        s32 ax = (s32)&((Pair16 *)&D_80181CC0)[n].x;
-        s32 ay = (s32)&((Pair16 *)&D_80181CC0)[n].y;
+        s32 ax = D_80181CC0[(u32)n];
+        s32 ay = &D_80181CC0[(u32)n][1];
         guess_RotTransSVWithObjMatrix(param, ax, (s32)&loc0);
         guess_RotTransSVWithObjMatrix(param, ay, (s32)&loc1);
     }
@@ -5176,7 +5176,7 @@ void func_8017B614(s32 param_1, s32 param_2)
     extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
     extern void guess_UpdateCamera(void);
     extern void func_8017BE60(Unkstruct_80126948 *a0);
-    extern u8 D_80181CC0[];
+    extern SVECTOR D_80181CC0[][2];
     extern SVECTOR D_801853C4;
     extern s16 D_801853C6;
     extern s16 D_801853C8;
@@ -5189,23 +5189,23 @@ void func_8017B614(s32 param_1, s32 param_2)
     extern s32 guess_g_MainCameraViewPointY; // Names ledger: config/names.tsv guess_g_MainCameraViewPointY
     extern s32 guess_g_MainCameraViewPointZ; // Names ledger: config/names.tsv guess_g_MainCameraViewPointZ
 
-    u8 buf[16];
-    u8 *src;
+    SVECTOR buf[2];
+    SVECTOR *src;
 
     if (((u32)param_2) >= 0xB) {
-        src = (u8 *)((u32)param_2);
-        *(SVECTOR *)&buf[0] = *(SVECTOR *)src;
-        *(SVECTOR *)&buf[8] = *(SVECTOR *)(src + 8);
+        src = (SVECTOR *)((u32)param_2);
+        buf[0] = src[0];
+        buf[1] = src[1];
     } else {
         s32 a2addr;
 
-        src = &D_80181CC0[((u32)param_2) * 0x10];
-        a2addr = (s32)&D_80181CC0[((u32)param_2) * 0x10 + 8];
+        src = D_80181CC0[(u32)param_2];
+        a2addr = (s32)&D_80181CC0[(u32)param_2][1];
         guess_RotTransSVWithObjMatrix(param_1, (s32)src, (s32)&buf[0]);
-        guess_RotTransSVWithObjMatrix(param_1, a2addr, (s32)&buf[8]);
+        guess_RotTransSVWithObjMatrix(param_1, a2addr, (s32)&buf[1]);
     }
-    D_801853C4 = *(SVECTOR *)&buf[0];
-    D_801853BC = *(SVECTOR *)&buf[8];
+    D_801853C4 = buf[0];
+    D_801853BC = buf[1];
     guess_SetMainCameraHandler((s32)func_8017BE60, 0);
     D_8012694C[0] = 0;
     D_80185C08 = 1;
@@ -5267,11 +5267,11 @@ void func_8017B824(void) {
     extern s16 D_801853E6;
     extern s16 D_801853E8;
     D_801853DC = (s16) guess_g_ActiveCamera->unk3C.w.unk48;
-    D_801853DE = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x4C);
-    D_801853E0 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x50);
-    D_801853E4 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x3C);
-    D_801853E6 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x40);
-    D_801853E8 = (s16) M2C_FIELD(guess_g_ActiveCamera, s32 *, 0x44);
+    { s32 *q = &guess_g_ActiveCamera->unk3C.w.unk4C; D_801853DE = (s16) *q; }
+    { s32 *q = &guess_g_ActiveCamera->unk3C.w.unk50; D_801853E0 = (s16) *q; }
+    { s32 *q = &guess_g_ActiveCamera->unk3C.w.unk3C; D_801853E4 = (s16) *q; }
+    { s32 *q = &guess_g_ActiveCamera->unk3C.w.unk40; D_801853E6 = (s16) *q; }
+    { s32 *q = &guess_g_ActiveCamera->unk3C.w.unk44; D_801853E8 = (s16) *q; }
 }
 
 

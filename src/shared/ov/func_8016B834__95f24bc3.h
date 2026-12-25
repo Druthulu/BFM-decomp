@@ -11,8 +11,8 @@ int func_8016B834(Unkstruct_8011D030 *param_1, int param_2) {
     if (iVar1 != 0) {
         guess_InitObjectKind6(iVar1, puVar2);
         guess_BuildCircle12Points(puVar2, D_801824A0[param_2]);
-        puVar2[0] = *(int *)((int)puVar3 + param_2 * 8);
-        puVar2[1] = *(int *)((int)puVar3 + param_2 * 8 + 4);
+        puVar2[0] = puVar3[param_2 * 2];
+        puVar2[1] = puVar3[param_2 * 2 + 1];
         iVar1->head.unk4.u = iVar1->head.unk4.u | 0x50040000;
         iVar1->head.unk18.w.unk1E.s = D_801824A8[param_2];
     }

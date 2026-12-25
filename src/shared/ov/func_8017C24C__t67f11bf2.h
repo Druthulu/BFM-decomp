@@ -17,7 +17,7 @@ void func_8017C24C(Unkstruct_8017FA5C *arg0)
     struct { long otz, flag, opz, sz0, sz1, sz2, sz3; } g;
 
     s32 lim;
-    s32 nparts;
+    s32 nparts; Unkstruct_8017FA5C_2 *mdl;
     s32 j;
     u32 nprim;
     u32 i;
@@ -40,8 +40,8 @@ void func_8017C24C(Unkstruct_8017FA5C *arg0)
 
     pkt.b = D_800A5E60;
     part = ((Part *)arg0->unkC);
-    nparts = *(s32 *)(arg0->unk8 + 8);
-    vtx = *(u8 **)(arg0->unk8 + 0x10);
+    mdl = arg0->unk8; nparts = mdl->unk8;
+    vtx = mdl->unk10;
     ot = (u32)&D_800A6610[aD800B9A02 << 14];
 
     for (j = 0; j < nparts; j++, part++) {

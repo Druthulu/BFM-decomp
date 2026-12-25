@@ -420,7 +420,7 @@ void func_801E57C4(Unkstruct_801202A0 *a0) {
 
 void *func_801E585C(void) {
     extern u8 D_80078EB1;
-    extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+    extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
     extern u32 D_801E6C68;
     extern u32 D_801E6D8C;
     extern s32 D_801EADF0;
@@ -436,7 +436,7 @@ void *func_801E585C(void) {
     s32 v;
     u8 *p;
 
-    p = guess_g_PlayerRecord;
+    p = &guess_g_PlayerRecord;
     func_801E5A7C();
     v = guess_GetStoryProgress();
 

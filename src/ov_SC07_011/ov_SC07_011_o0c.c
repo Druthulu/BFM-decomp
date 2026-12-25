@@ -204,7 +204,7 @@ extern int func_8012ACE0(Unkstruct_801202A0 *a0);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
 extern void guess_StartActorSequence_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012A8E8(void);
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u16 D_801270C0;
 extern void func_8012A988(Unkstruct_801202A0 *a0);
 extern void func_8012A908(void);
@@ -218,7 +218,7 @@ extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_80013478(s32 a0, s32 a1);
 extern s32 func_8012AE00(Unkstruct_801202A0 *a0);
@@ -318,7 +318,7 @@ extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 extern s32 func_8012CC64(s32 a0, s32 a1);
 extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
-extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern void func_8012CFA8(s32 arg0);
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 extern void func_8012D3B4(s32 arg0, s32 arg1, s32 arg2);
@@ -648,8 +648,8 @@ extern s32 D_80126A3C;
 extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
 extern s32 D_80127520;
 extern void func_80139A34(s32 a0);
-extern s32 D_80127530[4];
-extern void func_80139A44(s32 a0, u16 a1);
+extern u8 *D_80127530[4];
+extern void func_80139A44(u8 *a0, u16 a1);
 extern void func_80139A68(s32 a0, u16 a1);
 extern void func_80139A8C(struct S8013A0A4 *a0);
 extern void func_80139C7C(struct S8013A0A4 *a0);
@@ -895,7 +895,7 @@ extern s16 D_8019039A;
 extern s16 D_8019039C;
 extern s16 D_8019039E;
 
-void func_8013BD74(void *a0, s32 a1) {
+void func_8013BD74(Unkstruct_8017FA5C *a0, Unkstruct_8017FA5C_2 *a1) {
     /* §100 draft-LOCAL types: file-scope typedefs are NOT carried by extract_unit/remap_hseq, so a
        file-scope E_13BD74 banks the exemplar and then fails every sibling with `E_13BD74'
        undeclared (the §94 type-carry class, measured on ov_SC01_000). Block scope travels with the
@@ -915,14 +915,14 @@ void func_8013BD74(void *a0, s32 a1) {
     D_8019039A = -0x78;
     D_8019039C = 0x140;
     D_8019039E = 0xF0;
-    ((Unkstruct_8017FA5C *)a0)->unk8 = (s32)a1;
-    ((Unkstruct_8017FA5C *)a0)->unkC = (void *)(a1 + 8);
-    base = a1 + 0x4008;
-    if (((u8 *)a1)[4] == 0) {
-        p = (s32 *)((Unkstruct_8017FA5C *)a0)->unkC;
+    a0->unk8 = a1;
+    a0->unkC = (void *)((u8 *)a1 + 8);
+    base = (u8 *)a1 + 0x4008;
+    if (*(&a1->unk0 + 4) == 0) { /* relocated (T22.c88) */
+        p = (s32 *)a0->unkC;
         for (i = 0; i < 0x1000; i++) {
             if (*p != 0) {
-                *p += (s32)((Unkstruct_8017FA5C *)a0)->unkC;
+                *p += (s32)a0->unkC;
                 q = (s32 *)*p;
                 q[0] += (s32)q;
                 q[5] += (s32)q;
@@ -949,7 +949,7 @@ void func_8013BD74(void *a0, s32 a1) {
             }
             p++;
         }
-        ((u8 *)a1)[4] = 1;
+        *(&a1->unk0 + 4) = 1;
     }
 }
 

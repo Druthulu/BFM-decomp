@@ -70,8 +70,8 @@ void func_8013A530(Cursor_8013A9B4 *param_1)
             memcpy((void *)((u8 *)param_1 + 8), (void *)((s32)iVar11 + 0x28), 4); /* int address: memcpy keeps the lwl/lwr pair (a typed source is word-aligned) */
             uVar6 = ((iVar11->unk34.s + 0x10) * (int)param_1->unk8.v.vx) >> 0xc;
             uVar4 = ((iVar11->unk36.s + 0x10) * (int)param_1->unk8.v.vy) >> 0xc;
-            iVar7 = iVar11->unk24.u - ((uVar6 & 0xffff) >> 1);
-            iVar8 = iVar11->unk26.u - ((uVar4 & 0xffff) >> 1);
+            iVar7 = iVar11->unk24.u.vx - ((uVar6 & 0xffff) >> 1);
+            iVar8 = iVar11->unk24.u.vy - ((uVar4 & 0xffff) >> 1);
             func_80015F04((int)(s16)iVar7, (int)(s16)iVar8, (int)(s16)uVar6, (int)(s16)uVar4,
                           0xb3, 0x99, 0x4c, iVar11->unk1A, 4);
             func_80015F04((int)(s16)(iVar7 + 1), (int)(s16)(iVar8 + 1),

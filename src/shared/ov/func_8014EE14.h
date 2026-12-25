@@ -1,7 +1,7 @@
 /* func_8014EE14 — shared body (overlay slot 0x80128158, h_exact d6ee7093). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHitFlags
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
@@ -33,7 +33,7 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
     }
     if ((arg0->unk44.u & 0x100000) != 0) {
         psVar4 = (u16 *)guess_g_ObjectTable;
-        while ((s32)psVar4 < (u16 *)(guess_g_ObjectTable + 0x6480)) {
+        while ((s32)psVar4 < (u16 *)(guess_g_ObjectTable + 0x60)) {
             piVar5 = (s32 *)((u8 *)psVar4 + 0x58);
             if (psVar4->unk0 != 0 && *piVar5 != 0 &&
                 (s32)psVar4 != ((u16 *)arg0->unk178) &&
@@ -64,7 +64,7 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
         }
     } else {
         psVar4 = (u16 *)guess_g_ObjectTable;
-        while ((s32)psVar4 < (u16 *)(guess_g_ObjectTable + 0x6480)) {
+        while ((s32)psVar4 < (u16 *)(guess_g_ObjectTable + 0x60)) {
             piVar5 = (s32 *)((u8 *)psVar4 + 0x58);
             if (psVar4->unk0 != 0 && *piVar5 != 0 &&
                 (s32)psVar4 != ((u16 *)arg0->unk178) &&

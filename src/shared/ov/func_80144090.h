@@ -40,8 +40,8 @@ void func_80144090(Unkstruct_801202A0 *param_1) {
         }
         iVar6 = 0;
         do {
-            *(s32 *)((u8 *)iVar1 + 4) = 0xffffff;
-            *(u8 *)((u8 *)iVar1 + 3) = 4;
+            LOW(iVar1->r0) = 0xffffff;
+            setlen(iVar1, 4);
             iVar1->code = 0x20;
             if (param_1->unk1C.s - 6 < 1) {
                 iVar1->x0 = L.sxy[0];

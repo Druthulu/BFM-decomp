@@ -10,9 +10,9 @@ s32 func_8014F24C(Unkstruct_80126B58 *a0) {
     if (a0->unk1F8.s & 0x4000000) {
         return 0;
     }
-    g1[0] = a0->unk88.u;
-    g1[1] = a0->unk8A.u - 0x10;
-    g1[2] = a0->unk8C.u;
+    g1[0] = a0->unk88.u.vx;
+    g1[1] = a0->unk88.u.vy - 0x10;
+    g1[2] = a0->unk88.u.vz;
     g2[0] = a0->unk4.i.hi.u;
     g2[1] = a0->unk8.i.hi.u - 0x10;
     g2[2] = a0->unkC.i.hi.u;

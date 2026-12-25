@@ -206,7 +206,7 @@ extern int func_8012ACE0(Unkstruct_801202A0 *a0);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
 extern void guess_StartActorSequence_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012A8E8(void);
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u16 D_801270C0;
 extern void func_8012A988(Unkstruct_801202A0 *a0);
 extern void func_8012A908(void);
@@ -220,7 +220,7 @@ extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_80013478(s32 a0, s32 a1);
 extern s32 func_8012AE00(Unkstruct_801202A0 *a0);
@@ -320,7 +320,7 @@ extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 extern s32 func_8012CC64(s32 a0, s32 a1);
 extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
-extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern void func_8012CFA8(s32 arg0);
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 extern void func_8012D3B4(s32 arg0, s32 arg1, s32 arg2);
@@ -1454,7 +1454,7 @@ void func_80137B80(void) {
     extern s32 guess_g_GlyphUploadsLeft[]; // Names ledger: config/names.tsv guess_g_GlyphUploadsLeft
     extern int D_8018AA0C;
     extern struct S8013A0A4 guess_g_TextBoxes[]; // Names ledger: config/names.tsv guess_g_TextBoxes
-    int *p = &guess_g_TextBoxes[0].unk0;
+    int *p = &guess_g_TextBoxes[0].unk0.val;
     (*(int *)&guess_g_GlyphUploadsLeft) = 0x24;
     if (*p != 0) {
         ((void (*)(int *))func_80138BE0)(p);

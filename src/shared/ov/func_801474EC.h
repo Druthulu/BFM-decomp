@@ -7,9 +7,9 @@ void guess_ClearTiltVectors(Unkstruct_80126B58 *a0) {
     a0->unk11C.s = 0;
     a0->unk11A.s = 0;
     a0->unk118.s = 0;
-    a0->unk124 = 0;
-    a0->unk122 = 0;
-    a0->unk120 = 0;
+    a0->unk120.vz = 0;
+    a0->unk120.vy = 0;
+    a0->unk120.vx = 0;
     a0->unk12C.s = 0;
     a0->unk12A.s = 0;
     a0->unk128.s = 0;

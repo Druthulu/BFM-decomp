@@ -5,7 +5,7 @@
  * Names ledger: config/names.tsv guess_StartActorSequence_2 */
 void guess_StartActorSequence_2(Unkstruct_801202A0 *a0, s32 a1) {
     u16 v0 = a0->unk72;
-    *(s32 *)((u8 *)a0 + 0x90) = a1;
+    a0->unk90 = a1;
     a0->unk94.s = 0;
     a0->unk9C = 0;
     a0->unk9A = 0;

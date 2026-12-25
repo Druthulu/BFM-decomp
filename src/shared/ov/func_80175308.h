@@ -9,7 +9,7 @@ extern s16 D_8011F7B8;
 extern s16 D_8011F7BA;
 extern s16 guess_g_HudGoldPanelX; // Names ledger: config/names.tsv guess_g_HudGoldPanelX
 extern s16 guess_g_HudGoldPanelY; // Names ledger: config/names.tsv guess_g_HudGoldPanelY
-extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern s16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
 extern void guess_ZeroMemory(void *, s32);
 extern void func_801757A0(s32);
@@ -25,7 +25,7 @@ void func_80175308(void) { extern s16 aHudHpPanelX_s __asm__("guess_g_HudHpPanel
     D_8011F7BA = 0x37;
     aHudHpPanelY_s = 0x37;
     guess_g_HudGoldPanelX = 0x37;
-    p->unk48 = (*(Unkstruct_80078E78 *)guess_g_PlayerRecord);
+    p->unk48 = guess_g_PlayerRecord;
     guess_ZeroMemory((u8 *)p + 0xE0, 0x98);
     {
         s16 *q = &guess_g_DoubleBufferIndex;

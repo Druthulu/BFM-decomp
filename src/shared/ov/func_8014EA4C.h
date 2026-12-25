@@ -1,6 +1,6 @@
 /* func_8014EA4C — shared body (overlay slot 0x80128158, h_exact 3d0eaf2f). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHitFlags
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
@@ -29,7 +29,7 @@ s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3)
         d4 = 7;
         break;
     }
-    for (p = (Unkstruct_801202A0 *)guess_g_ObjectTable; p < (Unkstruct_801202A0 *)(guess_g_ObjectTable + 0x6480); p++) {
+    for (p = guess_g_ObjectTable; p < guess_g_ObjectTable + 0x60; p++) {
         if (p->unk0 == 0) continue;
         if (p->unk58.s == 0) continue;
         if ((u8 *)p == ((u8 *)a0->unk178)) continue;

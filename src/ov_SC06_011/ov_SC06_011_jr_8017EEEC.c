@@ -6,7 +6,7 @@ extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void func_8017F364(void);
 
 void func_8017EEEC(void *a0) {
-    extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+    extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     extern void *D_80126CC8;
     extern u8 D_8019FDD4[];
     extern s16 D_801A0774;
@@ -284,7 +284,7 @@ void func_8017F4D0(void *param)
 
 
 extern s32 func_80013328(s32 a0, s32 a1);
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern void func_800D1724(s32 a0);
 extern void func_80171928(Unkstruct_80126B58 *a0);
 
@@ -300,7 +300,7 @@ void *arg0;
     found = 0;
     best = 0x7FFFFFFF;
     for (i = 0; i < 0x60; i++) {
-        p = &guess_g_ObjectTable[i * 0x10C];
+        p = &guess_g_ObjectTable[i];
         if ((((Unkstruct_801202A0 *)p)->unk0 != 0) && ((((Unkstruct_801202A0 *)p)->unk5C.h.unk5C.u & 0x80) != 0)) {
             t = (s16)func_80013328((s32)arg0 + 4, (s32)p + 4);
             if (t < best) {
@@ -316,7 +316,7 @@ void *arg0;
 }
 
 
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern s32 D_801ABBD8;
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);

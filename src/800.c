@@ -6045,8 +6045,8 @@ void CdReadStateMachine(s32 pauseAfterSeek) {
         D_800AE70C = 0;
         q = (u8 *)(p - 4);
         *q = 0xA0;
-        func_800435CC(0xE, q, (u8 *)(p - 6));
-        if ((LOBU(p[-6]) & 0x10) != 0) {
+        p2 = (u8 *)(p - 6); func_800435CC(0xE, q, p2);
+        if ((*p2 & 0x10) != 0) {
         setStateNine:
             cdReq_state = 9;
             break;
@@ -6132,8 +6132,8 @@ void CdReadStateMachine(s32 pauseAfterSeek) {
         }
         p3 = &cdReq_savedReadyCB;
         *p3 = CdReadyCallback(CdReadSectorReadyCB);
-        func_800435CC(6, 0, (u8 *)(p3 + 1));
-        if ((LOBU(p3[1]) & 0x10) != 0) {
+        p2 = (u8 *)(p3 + 1); func_800435CC(6, 0, p2);
+        if ((*p2 & 0x10) != 0) {
             goto setStateNine;
         }
         cdReq_retry = 0;

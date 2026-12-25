@@ -45,8 +45,8 @@ void func_8017CDF0(Unkstruct_8017FA5C *a0, ModelBlob_8013C0F8 *a1, s32 a2)
 
     pkt.b = D_800A5E60;
     part = (Part_8017CDF0 *)((u8 *)a1 + 0x14);
-    nparts = (s32)a1->count;
-    vtx = ((u8 *)a1->ofs2);
+    nparts = a1->unk8;
+    vtx = a1->unk10;
     ot = (u32)&D_800A6610[aD800B9A02 << 14];
 
     for (j = 0; j < nparts; j++, part++) {

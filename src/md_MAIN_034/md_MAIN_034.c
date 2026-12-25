@@ -869,19 +869,19 @@ extern void guess_NextStep(void *a0);
 extern u8 D_800CCB10;
 extern CVECTOR D_800CCB14;
 
-void func_800CC424(Unkstruct_80126B58 *a0) {
+void func_800CC424(Ent_80164930_80164930 *a0) {
     RenderHead *a2 = a0->unk20.h;
     a0->unk60.u += 0x60;
     a2->unk18.w.unk1A.u += 0x200;
     a2->unk18.w.unk18.u = a2->unk18.w.unk1A.u;
-    HIHU(a0->unk58) += a0->unk60.u;
-    CAST_WIDTH(u16, (u8 *)a0, 0x58) = HIHU(a0->unk58);
+    a0->unk58.sv.vy += a0->unk60.u;
+    a0->unk58.sv.vx = a0->unk58.sv.vy;
     a2->unk10.w.unk10.u = (a2->unk10.w.unk10.u + 0x9F) & 0xFFF;
     a2->unk10.w.unk12.u = (a2->unk10.w.unk12.u + 0x71) & 0xFFF;
-    func_800CC6C4(a0, &D_800CCB10, &D_800CCB14, (u8 *)a0 + 0x58);
-    if (HIH(a0->unk58) >= 0x1001) {
-        CAST_WIDTH(u16, (u8 *)a0, 0x58) = 0x1000;
-        HIHU(a0->unk58) = 0x1000;
+    func_800CC6C4(a0, &D_800CCB10, &D_800CCB14, &a0->unk58.sv);
+    if (a0->unk58.sv.vy >= 0x1001) {
+        a0->unk58.sv.vx = 0x1000;
+        a0->unk58.sv.vy = 0x1000;
         guess_SetWaitTimer_2(a0, 0x20);
         guess_NextStep(a0);
     }

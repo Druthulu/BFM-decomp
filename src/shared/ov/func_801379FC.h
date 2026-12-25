@@ -11,7 +11,7 @@ extern void func_8013A380(void);
 void func_801379FC(void) {
     s32 i;
     guess_g_GlyphUploadsLeft[0] = 0x24;
-    if ((D_80127524 != 0) && (D_80127524->unk0 != 0)) {
+    if ((D_80127524 != 0) && (D_80127524->unk0.val != 0)) {
         s32 p;
 
         func_80138BE0((s32)D_80127524);
@@ -19,7 +19,7 @@ void func_801379FC(void) {
         p = (s32)guess_g_TextBoxes;
 
         do {
-            if ((p != (s32)D_80127524) && (guess_g_TextBoxes[i].unk0 != 0)) {
+            if ((p != (s32)D_80127524) && (guess_g_TextBoxes[i].unk0.val != 0)) {
                 func_80138BE0(p);
             }
             p = p + 0x4c;
@@ -33,7 +33,7 @@ void func_801379FC(void) {
         p = (s32)guess_g_TextBoxes;
 
         do {
-            if (guess_g_TextBoxes[i].unk0 != 0) {
+            if (guess_g_TextBoxes[i].unk0.val != 0) {
                 func_80138BE0(p);
             }
             p = p + 0x4c;
@@ -50,7 +50,7 @@ void func_801379FC(void) {
 
         do {
             if (D_801269F4[i][0] != 0) {
-                if (guess_g_TextBoxes[i].unk0 != 0) {
+                if (guess_g_TextBoxes[i].unk0.val != 0) {
                     flags = D_801269F8[i][0];
                     if ((flags & 0x1000) != 0) {
                         if ((flags & 0x2000) == 0) {

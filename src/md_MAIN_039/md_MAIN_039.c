@@ -268,7 +268,7 @@ void func_800CB4CC(Unkstruct_80126B58 *a0)
 #include "common.h"
 
 s32 func_800CB4D4(s32 a0) {
-    extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+    extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
     extern s32 func_8012E778(Unkstruct_801202A0 *a0, s32 a1);
@@ -285,7 +285,7 @@ s32 func_800CB4D4(s32 a0) {
     bestp = 0;
     best = 0x7FFFFFFF;
     p = guess_g_ObjectTable;
-    while ((s32)p < guess_g_ObjectTable + 0x6480) {
+    while ((s32)p < guess_g_ObjectTable + 0x60) {
         if (p->unk0 != 0x282) {
             q = (u8 *)p + 4;
             guess_CopyVec3HighHalves((s32)q, buf);

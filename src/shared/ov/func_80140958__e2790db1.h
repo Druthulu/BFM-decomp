@@ -1,7 +1,7 @@
 /* func_80140958 — shared body (overlay slot 0x80128158, h_exact e2790db1). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 *func_80140958(ot, i, n)
-s32 *ot;
+Sp_80175DA8 *func_80140958(ot, i, n)
+Sp_80175DA8 *ot;
 s16 i;
 s16 n;
 { extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex");
@@ -77,7 +77,7 @@ u32 mhi;
           s16 j;
           s32 k;
           s32 t3v;
-          u8 *q = ((u8 *) ot) + 0x14;
+          u8 *q = (u8 *) (ot + 1);
           register s16 size __asm__("$2");  // !FAKE: pin $2 size — a hard reg is may_not_optimize (loop.c:596), so scan_loop (loop.c:649) cannot hoist the in-loop li 8 (P36 S103 c48 minimum-lever) wall:greg-copy-pref
           j = 0;
           k = m;
@@ -106,7 +106,7 @@ u32 mhi;
               q[-7] = 0x38;
               *((s16 *) (q - 10)) = (*e) + 3;
             }
-            *((u32 *) ot) = 0x4000000;
+            ot->tag = 0x4000000;
             q[-8] = 0x78;
             *((u32 *) (q - 0x10)) = 0x64808080;
             *((s16 *) (q - 6)) = 0x4056;
@@ -114,7 +114,7 @@ u32 mhi;
             size = 8;
             *((s16 *) (q - 2)) = size;
             *((s16 *) (q - 4)) = size;
-            *((u32 *) ot) = ((*((u32 *) ot)) & mhi) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & m24);
+            ot->tag = (ot->tag & mhi) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & m24);
             {
 u32 *op;
 u32 w;
@@ -125,7 +125,7 @@ u32 w;
               op[2] = w;
             }
             q += 0x14;
-            ot += 5;
+            ot++;
             __asm__ __volatile__("" :: "r"(j));  // !FAKE: keepalive j — +3 depth-3 refs so allocno_compare (global.c:587-609) ranks j 14/76 over k 13/75 and j takes $a2 (P36 S103 c48 minimum-lever) wall:greg-copy-pref
           }
 

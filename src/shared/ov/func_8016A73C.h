@@ -18,7 +18,7 @@ s32 func_8016A73C(Unkstruct_8011D030 *arg0) {
     v[2] = -0x50;
     ((int(*)(void *, short *, short *))ApplyMatrixSV)(sp10, v, v);
 
-    arg0->unk38.mat = (*(Mat_8016A73C*)&D_800AE620);
+    arg0->unk38.mat = D_800AE620;
 
     tmp = arg0->unk4.i.hi.s + v[0];
     arg0->unk4.i.hi.s = tmp;

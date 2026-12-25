@@ -8,7 +8,7 @@ void guess_CloseTextWindow(struct S8013A0A4 *arg0)
 {
     struct Cursor_8013A9B4 *temp_a0;
     arg0->field_4 = 0;
-    arg0->unk0 = 0;
+    arg0->unk0.val = 0;
     if (arg0->unk18.u != 0) {
         temp_a0 = arg0->unk40;
         if (temp_a0 != 0) {

@@ -14,7 +14,7 @@ void func_80178BF8()
     extern s16 D_8018F910[];
     extern short D_8018F908;
     extern short D_8018F90C;
-    extern int D_8018FA80;
+    extern WalkOrder_80178D40 D_8018FA80;
     extern unsigned int D_8018F980;
     extern unsigned short D_8018F906;
 

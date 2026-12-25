@@ -34,7 +34,7 @@ void SHARED_FN(Unkstruct_801202A0 *p)
     d = aD800B9A02;
     D_800A5E60 = (u8 *)(pkt + 1);
     setlen(pkt, 9);
-    *(u32 *)((u8 *)pkt + 4) = 0x808080;
+    LOWU(pkt->r0) = 0x808080;
     va = (u8 *)((u8 *)p + 0xDC);
     pkt->code = 0x2C;
     ot = (u32)&D_800A6610[d << 14];

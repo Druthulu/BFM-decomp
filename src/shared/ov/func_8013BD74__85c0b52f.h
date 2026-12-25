@@ -20,10 +20,10 @@ void func_8013BD74(Unkstruct_8017FA5C *a0, Unkstruct_8017FA5C_2 *a1) {
     D_8018F9C2 = -0x78;
     D_8018F9C4 = 0x140;
     D_8018F9C6 = 0xF0;
-    a0->unk8 = (s32)a1;
+    a0->unk8 = a1;
     a0->unkC = (void *)((u8 *)a1 + 8);
     base = (u8 *)a1 + 0x4008;
-    if (((u8 *)a1)[4] == 0) {
+    if (*(&a1->unk0 + 4) == 0) { /* relocated (T22.c88) */
         p = (s32 *)a0->unkC;
         for (i = 0; i < 0x1000; i++) {
             if (*p != 0) {
@@ -54,6 +54,6 @@ void func_8013BD74(Unkstruct_8017FA5C *a0, Unkstruct_8017FA5C_2 *a1) {
             }
             p++;
         }
-        ((u8 *)a1)[4] = 1;
+        *(&a1->unk0 + 4) = 1;
     }
 }

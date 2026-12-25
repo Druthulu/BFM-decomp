@@ -5,7 +5,7 @@ s32 SHARED_FN(Unkstruct_80126B58 *arg0)
     Unkstruct_80126948 *ptr = guess_g_ActiveCamera;
 
     arg0->unk204.s += 0x30000;
-    ptr->unk10.val -= *(s16 *) ((u8 *)arg0 + 0x206);
+    ptr->unk10.val -= arg0->unk204.i.hi;
     ptr->unk14.v0.unk14 = ptr->unk10.val;
     if (ptr->unk10.val < 0x12C) {
         ptr->unk10.val = 0x12C;

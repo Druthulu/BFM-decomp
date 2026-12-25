@@ -29,7 +29,7 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
 
     func_80140E6C();
     func_80140F00();
-    ot = func_80140958((s32 *)guess_g_MenuPacketPtr, arg0, arg1);
+    ot = (s32 *)func_80140958((Sp_80175DA8 *)guess_g_MenuPacketPtr, arg0, arg1);
     if (guess_g_MenuPanel < 6) {
         ot = (s32 *)func_80141100((int)ot);
     }

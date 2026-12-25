@@ -256,7 +256,7 @@ void guess_FreeObjectAndSubObject_4(void) {
 }
 
 
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern s32 func_8014C308(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1, s32 a2, s32 a3);
 extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
 extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
@@ -278,7 +278,7 @@ void func_800CB378(s32 a0) {
                 }
             }
             p += 0x10C;
-        } while (p < guess_g_ObjectTable + 0x6480);
+        } while (p < guess_g_ObjectTable + 0x60);
     }
 }
 

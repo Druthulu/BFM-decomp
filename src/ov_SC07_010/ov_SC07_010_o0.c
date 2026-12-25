@@ -208,7 +208,7 @@ extern s16 D_801A93E2;
 extern s16 D_801A93E4;
 extern s16 D_801A93E6;
 
-void func_8013BD74(void *a0, s32 a1) {
+void func_8013BD74(Unkstruct_8017FA5C *a0, Unkstruct_8017FA5C_2 *a1) {
     /* §100 draft-LOCAL types: file-scope typedefs are NOT carried by extract_unit/remap_hseq, so a
        file-scope E_13BD74 banks the exemplar and then fails every sibling with `E_13BD74'
        undeclared (the §94 type-carry class, measured on ov_SC01_000). Block scope travels with the
@@ -228,14 +228,14 @@ void func_8013BD74(void *a0, s32 a1) {
     D_801A93E2 = -0x78;
     D_801A93E4 = 0x140;
     D_801A93E6 = 0xF0;
-    ((Unkstruct_8017FA5C *)a0)->unk8 = (s32)a1;
-    ((Unkstruct_8017FA5C *)a0)->unkC = (void *)(a1 + 8);
-    base = a1 + 0x4008;
-    if (((u8 *)a1)[4] == 0) {
-        p = (s32 *)((Unkstruct_8017FA5C *)a0)->unkC;
+    a0->unk8 = a1;
+    a0->unkC = (void *)((u8 *)a1 + 8);
+    base = (u8 *)a1 + 0x4008;
+    if (*(&a1->unk0 + 4) == 0) { /* relocated (T22.c88) */
+        p = (s32 *)a0->unkC;
         for (i = 0; i < 0x1000; i++) {
             if (*p != 0) {
-                *p += (s32)((Unkstruct_8017FA5C *)a0)->unkC;
+                *p += (s32)a0->unkC;
                 q = (s32 *)*p;
                 q[0] += (s32)q;
                 q[5] += (s32)q;
@@ -262,7 +262,7 @@ void func_8013BD74(void *a0, s32 a1) {
             }
             p++;
         }
-        ((u8 *)a1)[4] = 1;
+        *(&a1->unk0 + 4) = 1;
     }
 }
 

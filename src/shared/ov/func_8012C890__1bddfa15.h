@@ -27,7 +27,7 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
     dst->unk72 = src->unkA.u & 0xF7FF;
     dst->unkFC.u = src->unkE.u;
     v10 = src->unk10;
-    *(s32 *)((u8 *)dst + 0x78) = (s32)&D_80182A88;
+    dst->unk78 = &D_80182A88;
     dst->blkDC.f.unkDC.val = v10;
 
     {
@@ -77,14 +77,14 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
     }
 
     if (dst->unk64 == 0) {
-        void *o = dst->unk20.p;
+        RenderHead *o = dst->unk20.h;
         if (o == 0) {
             return (s32)dst;
         }
-        if (*(u16 *)o == 1) {
+        if (o->unk0.u == 1) {
             s16 c = src->unkC.s;
             if (c != 0x7FFF) {
-                *(s16 *)((u8 *)o + 0x12) = c;
+                o->unk10.w.unk12.s = c;
             }
         }
     }

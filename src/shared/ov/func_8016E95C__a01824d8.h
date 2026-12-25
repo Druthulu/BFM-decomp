@@ -4,7 +4,7 @@ void func_8016E95C() {
     extern Handler D_80181E90[];
 
     struct Entry_8016E95C *p;
-    for (p = ((struct Entry_8016E95C *)&D_80115218); p < &((struct Entry_8016E95C *)&D_80115218)[4]; p++) {
+    for (p = D_80115218; p < &D_80115218[4]; p++) {
         if (p->f0 != 0) {
             D_80181E90[p->f1](p);
         }

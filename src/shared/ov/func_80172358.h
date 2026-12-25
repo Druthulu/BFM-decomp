@@ -4,6 +4,6 @@ void func_80172358(Unkstruct_80126B58 *a0, SVECTOR *a1) {
     a0->unk4.i.hi.u = (u16)a1->vx;
     a0->unk8.i.hi.u = (u16)a1->vy;
     a0->unkC.i.hi.u = (u16)a1->vz;
-    *(Blk8_80133CD4 *)((u8 *)a0 + 0x90) = *a1;
-    *(Blk8_80133CD4 *)((u8 *)a0 + 0x88) = *(Blk8_80133CD4 *)((u8 *)a0 + 0x90);
+    a0->unk90.v = *a1;
+    a0->unk88.v = a0->unk90.v;
 }

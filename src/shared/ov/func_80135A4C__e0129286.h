@@ -13,7 +13,7 @@ s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3) {
     extern s32 D_8018E6FC;
     extern s32 D_8018E71C;
     extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
-    extern u8 D_801152B0;
+    extern SVECTOR D_801152B0;
 
     s32 *p;
     s32 base;
@@ -80,7 +80,7 @@ docall:
 
         if ((s16)acc != 0 || D_8018E6F4 != 0) {
             if (D_8017F808->pad >= -0xBCB) {
-                guess_g_BoxHitNormalX = *(Blk8_80135A4C_e0129286 *)&D_801152B0;
+                guess_g_BoxHitNormalX = D_801152B0;
             }
             D_8017F810->vx = D_8017F80C->vx;
             D_8017F810->vy = D_8017F80C->vy;

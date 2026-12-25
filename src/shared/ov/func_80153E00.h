@@ -1,6 +1,6 @@
 /* func_80153E00 — shared body (overlay slot 0x80128158, h_exact d8de78ab). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern s32 D_80127518;
 extern s16 currentLocationId;
 extern s16 D_8011DB0C;
@@ -31,7 +31,7 @@ void func_80153E00(Unkstruct_80126B58 *param_1) {
     s32 iVar4;
     s32 db0c;
     func_80149020((s32 *)param_1);
-    s3 = guess_g_PlayerRecord;
+    s3 = &guess_g_PlayerRecord;
     b = param_1->unkA9;
     if (b == 0x53) goto LAB_E74;
     if (b < 0x54) {
@@ -72,9 +72,9 @@ LAB_EC8:
     param_1->unkDF = (u8)uVar3;
     if (D_80127518 == 0) {
         if (currentLocationId != 0x3075) {
-            param_1->unk88.u = param_1->unk244.u;
-            param_1->unk8A.u = param_1->unk246.u;
-            param_1->unk8C.u = param_1->unk248.u;
+            param_1->unk88.u.vx = param_1->unk244.u;
+            param_1->unk88.u.vy = param_1->unk246.u;
+            param_1->unk88.u.vz = param_1->unk248.u;
         }
         ((void (*)(void *))func_8015410C)(param_1);
         func_80159B3C((void *)param_1);

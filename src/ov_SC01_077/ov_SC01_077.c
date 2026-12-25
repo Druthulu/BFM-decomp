@@ -426,7 +426,7 @@ void func_8013D330(void) {
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (match_one 90/90); base &guess_g_PlayerRecord cached in a pointer local so gcc pins it into callee-saved $s1 and hoists the addr to the prologue (live across all 4 calls); direct array access guess_g_PlayerRecord[0x37] instead folds %lo per use (no $s1, frame 0x18 not 0x20)
 
-extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 
 extern void *D_801D9570;
 extern void *D_801D9574;
@@ -450,7 +450,7 @@ extern void func_8013CF68(void);
 
 void func_8013D3D4(int param_1, int param_2)
 {
-    u8 *p = guess_g_PlayerRecord;
+    u8 *p = &guess_g_PlayerRecord;
 
     D_801D95A0 = param_2;
     D_801D95A4 = (param_2 >> 2) & 3;
@@ -1748,7 +1748,7 @@ s32 func_8013F350(void) {
 
 extern void  func_80140E6C(void);
 extern void  func_80140F00(void);
-extern s32 * func_80140958(s32 * ot, int i, int n);
+extern Sp_80175DA8 *func_80140958(Sp_80175DA8 *ot, int i, int n);
 extern int   func_80141100(int);
 extern s16   guess_GetMenuPanelCursorIndex(s16);
 extern s32   func_8013FFD8(s16, s32, s32 *);
@@ -1804,7 +1804,7 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
 
     func_80140E6C();
     func_80140F00();
-    ot = func_80140958((s32 *)guess_g_MenuPacketPtr, arg0, arg1);
+    ot = (s32 *)func_80140958((Sp_80175DA8 *)guess_g_MenuPacketPtr, arg0, arg1);
     if (guess_g_MenuPanel < 6) {
         ot = (s32 *)func_80141100((int)ot);
     }
@@ -2235,7 +2235,7 @@ extern s16 D_80187E9C[];
 extern s16 D_80187EAC[];
 extern u16 D_801879BC;
 extern u16 D_801879BE;
-extern s32 *func_80140D68(s32 *, Prim4 *, s32, s32, s32);
+extern Sp_80175DA8 *func_80140D68(Sp_80175DA8 *, Prim4 *, s32, s32, s32);
 /* func_80140958 -- MATCH (260 ins), verified by
  *   python3 tools/match_one.py func_80140958 --c .run/near6/wave23/func_80140958.c \
  *       --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077
@@ -2251,8 +2251,8 @@ extern s32 *func_80140D68(s32 *, Prim4 *, s32, s32, s32);
  *        assignments, which is what puts `move a3,v1 / sll t3,v1,2` ahead of them in
  *        sched1's backward LUID tie-break.
  */
-s32 *func_80140958(ot, i, n)
-s32 *ot;
+Sp_80175DA8 *func_80140958(ot, i, n)
+Sp_80175DA8 *ot;
 s16 i;
 s16 n;
 {
@@ -2328,7 +2328,7 @@ u32 mhi;
           s16 j;
           s32 k;
           s32 t3v;
-          u8 *q = ((u8 *) ot) + 0x14;
+          u8 *q = (u8 *) (ot + 1);
           register s16 size __asm__("$2");  // !FAKE: pin $2 size — a hard reg is may_not_optimize (loop.c:596), so scan_loop (loop.c:649) cannot hoist the in-loop li 8 (P36 S103 c48 minimum-lever) wall:greg-copy-pref
           j = 0;
           k = m;
@@ -2357,7 +2357,7 @@ u32 mhi;
               q[-7] = 0x38;
               *((s16 *) (q - 10)) = (*e) + 3;
             }
-            *((u32 *) ot) = 0x4000000;
+            ot->tag = 0x4000000;
             q[-8] = 0x78;
             *((u32 *) (q - 0x10)) = 0x64808080;
             *((s16 *) (q - 6)) = 0x4056;
@@ -2365,7 +2365,7 @@ u32 mhi;
             size = 8;
             *((s16 *) (q - 2)) = size;
             *((s16 *) (q - 4)) = size;
-            *((u32 *) ot) = ((*((u32 *) ot)) & mhi) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & m24);
+            ot->tag = (ot->tag & mhi) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & m24);
             {
 u32 *op;
 u32 w;
@@ -2376,7 +2376,7 @@ u32 w;
               op[2] = w;
             }
             q += 0x14;
-            ot += 5;
+            ot++;
             __asm__ __volatile__("" :: "r"(j));  // !FAKE: keepalive j — +3 depth-3 refs so allocno_compare (global.c:587-609) ranks j 14/76 over k 13/75 and j takes $a2 (P36 S103 c48 minimum-lever) wall:greg-copy-pref
           }
 

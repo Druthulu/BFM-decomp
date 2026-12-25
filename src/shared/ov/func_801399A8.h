@@ -5,7 +5,7 @@ extern s32 D_80126A3C;
 s32 func_801399A8(void) {
     s32 iVar2; s32 puVar3;
     for (iVar2 = 1, puVar3 = (s32)&D_80126A3C; iVar2 < 3; puVar3 += 0x4C, iVar2++) {
-        if (guess_g_TextBoxes[iVar2].unk0 == 0) return puVar3;
+        if (guess_g_TextBoxes[iVar2].unk0.val == 0) return puVar3;
     }
     return 0;
 }

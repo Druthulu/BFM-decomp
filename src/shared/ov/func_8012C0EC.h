@@ -8,7 +8,7 @@ extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 s32 func_8012C0EC(Unkstruct_801202A0 *a0) {
     s32 (*fp)(void *) = (s32 (*)(void *))D_801274D4;
     s32 cond;
-    s32 *p;
+    struct S8012C658 *p;
     if (fp == 0) {
         cond = (func_80013478((u8 *)a0 + 4, (s32)&D_80126CAC) < D_801274E0) ^ 1;
     } else {
@@ -17,10 +17,10 @@ s32 func_8012C0EC(Unkstruct_801202A0 *a0) {
     if (cond == 0) {
         return 0;
     }
-    p = ((s32 *)a0->unk68);
+    p = a0->unk68;
     if (p != 0) {
         if (((s16)a0->unk72 & 0x8000) != 0) {
-            *(u16 *)((s32)p + 0xA) = *(u16 *)((s32)p + 0xA) & 0x7FFF;
+            p->unkA.u = p->unkA.u & 0x7FFF;
         }
     }
     guess_FreeActor((void *)a0);

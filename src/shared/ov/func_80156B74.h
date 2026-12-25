@@ -11,12 +11,12 @@ void func_80156B74(Unkstruct_80126B58 *param_1, u32 param_2, u8 *param_3) {
     extern void func_80156ECC(s32 a0, void *a1, SVECTOR *a2, SVECTOR *a3, SVECTOR *a4);
     u16 local_28[3];
     Unkstruct_8013B83C auStack_20;
-    s32 v1 = param_1->unk20.val;
+    RenderHead *v1 = param_1->unk20.h;
     D_801270A8.vx = 0;
     D_801270A8.vy = -0x1E;
     D_801270A8.vz = 0;
     if (param_2 == 0) {
-        if (*(s32 *)(v1 + 0x20) != 0) {
+        if (v1->unk20.s != 0) {
             ((void (*)(void *, void *))guess_GetPlayerFramePointsA)(local_28, &auStack_20);
             D_80126AF0[0].vx = local_28[0];
             D_80126AF0[0].vy = local_28[1];
@@ -30,7 +30,7 @@ void func_80156B74(Unkstruct_80126B58 *param_1, u32 param_2, u8 *param_3) {
         goto L_zero;
     }
     if (param_2 != 1) goto L_not1;
-    if (*(s32 *)(v1 + 0x20) != 0) {
+    if (v1->unk20.s != 0) {
         ((void (*)(void *, void *))guess_GetPlayerFramePointsB)(local_28, &auStack_20);
         D_80126AF0[0].vx = local_28[0];
         D_80126AF0[0].vy = local_28[1];

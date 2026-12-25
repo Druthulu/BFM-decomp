@@ -93,7 +93,7 @@ extern void func_800CF82C(void);
 extern void func_800CF840(void);
 extern u8 D_800AE6BF;
 extern s32 func_800CF854(s32 arg0);
-extern u16 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_800CF8B4(void);
 extern s32 func_800CF864(s32 arg0, s32 arg1);
 extern s32 func_800CF8CC(void);

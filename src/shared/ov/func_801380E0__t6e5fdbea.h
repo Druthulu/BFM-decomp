@@ -18,20 +18,20 @@ s32 func_801380E0(struct S8013A0A4 *arg0) {
     extern void func_80139A8C(struct S8013A0A4 *a0);
     extern void func_80139B18(struct S8013A0A4 *a0);
     extern s16 D_8012752C;
-    extern s32 D_80127530[];
+    extern u8 *D_80127530[];
 
     u16 *p;
-    s32 base;
-    s32 cont;
+    TextAddr_801380E0 base;
+    s32 cont; TextAddr_801380E0 pn;
     u32 cmd;
-    s32 sub;
-    s32 pc;
+    s32 sub; u8 *pn2; TextAddr_801380E0 b11;
+    s32 pc; TextAddr_801380E0 pb;
     s32 t;
     s32 f;
     s32 f0;
-    s32 q18;
-    s32 q19;
-    s32 q20;
+    s32 q18; TextAddr_801380E0 b18;
+    s32 q19; TextAddr_801380E0 b19;
+    TextAddr_801380E0 q20;
     u32 idx;
     s16 *snd;
 
@@ -45,15 +45,15 @@ s32 func_801380E0(struct S8013A0A4 *arg0) {
         cont = 0;
         snd = &D_8012752E;
         if (arg0->field_8 & 0x400) {
-            base = D_80127530[arg0->unk4A.u];
+            base.p = D_80127530[arg0->unk4A.u];
             p = (u16 *)((u8 *)arg0 + 0x44);
         } else {
             p = (u16 *)((u8 *)arg0 + 0x10);
-            base = arg0->unk0;
+            base.p = arg0->unk0.p;
         }
         pc = *p;
-        cmd = *(u8 *)(pc + base);
-        sub = *(u8 *)(pc + base + 1);
+        pb.val = pc + base.val; cmd = pb.p[0];
+        sub = pb.p[1];
 
         if (cmd >= 0x20) {
             cont = ((s32 (*)(void *, s32, s32))func_80138DE0)(arg0, cmd, sub);
@@ -90,14 +90,14 @@ s32 func_801380E0(struct S8013A0A4 *arg0) {
 
             case 2:
                 arg0->unk22 = sub;
-                arg0->unk20 = *(u8 *)(*p + base + 2);
+                pn.val = *p + base.val; arg0->unk20 = pn.p[2];
                 *p += 3;
                 if (KR_AS(s32, func_80138C60)(arg0, cmd) == 0) {
                     guess_CloseTextWindow(arg0);
                     return;
                 }
                 arg0->field_4 = 9;
-                if (*(u8 *)(base + *p) == 5) {
+                pn.p = base.p + *p; if (*pn.p == 5) {
                     arg0->field_8 = arg0->field_8 | 0x4000;
                     *p += 1;
                 }
@@ -143,7 +143,7 @@ s32 func_801380E0(struct S8013A0A4 *arg0) {
                     cont = 1;
                     *p += 4;
                 } else {
-                    snd[-1] = *(u8 *)(*p + base + 2) + (*(u8 *)(*p + base + 3) << 8);
+                    b11.val = *p + base.val; snd[-1] = b11.p[2] + (b11.p[3] << 8);
                     *p += 4;
                     arg0->field_8 = (arg0->field_8 & ~0x60020) | 0x10000;
                     if (snd[-1] != 0) {
@@ -151,7 +151,7 @@ s32 func_801380E0(struct S8013A0A4 *arg0) {
                         if (sub & 0x80) {
                             arg0->field_8 = arg0->field_8 | 0x40000;
                         }
-                        if ((*(u8 *)(base + *p) == 2) || (arg0->field_8 & 0x40000)) {
+                        pn2 = base.p + *p; if ((*pn2 == 2) || (arg0->field_8 & 0x40000)) {
                             cont = 1;
                         } else {
                             arg0->field_4 = 0x10;
@@ -207,21 +207,21 @@ s32 func_801380E0(struct S8013A0A4 *arg0) {
                 break;
 
             case 16:
-                guess_SetGameFlag(sub | (*(u8 *)(*p + base + 2) << 8), 1);
+                pn.val = *p + base.val; guess_SetGameFlag(sub | (pn.p[2] << 8), 1);
                 cont = 1;
                 *p += 3;
                 break;
 
             case 17:
-                guess_SetGameFlag(sub | (*(u8 *)(*p + base + 2) << 8), 0);
+                pn.val = *p + base.val; guess_SetGameFlag(sub | (pn.p[2] << 8), 0);
                 cont = 1;
                 *p += 3;
                 break;
 
             case 18:
-                if (((u8(*)(s32, s32))guess_TestGameFlag)(sub | (*(u8 *)(*p + base + 2) << 8), cmd)) {
-                    q18 = *p;
-                    *p = *(u8 *)(q18 + base + 3) + (q18 + 4);
+                pn.val = *p + base.val; if (((u8(*)(s32, s32))guess_TestGameFlag)(sub | (pn.p[2] << 8), cmd)) {
+                    q18 = *p; b18.val = q18 + base.val;
+                    *p = b18.p[3] + (q18 + 4);
                 } else {
                     *p = *p + 4;
                 }
@@ -229,9 +229,9 @@ s32 func_801380E0(struct S8013A0A4 *arg0) {
                 break;
 
             case 19:
-                if (!((u8(*)(s32, s32))guess_TestGameFlag)(sub | (*(u8 *)(*p + base + 2) << 8), cmd)) {
-                    q19 = *p;
-                    *p = *(u8 *)(q19 + base + 3) + (q19 + 4);
+                pn.val = *p + base.val; if (!((u8(*)(s32, s32))guess_TestGameFlag)(sub | (pn.p[2] << 8), cmd)) {
+                    q19 = *p; b19.val = q19 + base.val;
+                    *p = b19.p[3] + (q19 + 4);
                 } else {
                     *p = *p + 4;
                 }
@@ -240,8 +240,8 @@ s32 func_801380E0(struct S8013A0A4 *arg0) {
 
             case 20:
                 if (!(arg0->field_8 & 0x20000)) {
-                    q20 = *p + base;
-                    arg0->unkE = *(u8 *)(q20 + 1) + (*(u8 *)(q20 + 2) << 8);
+                    q20.val = *p + base.val;
+                    arg0->unkE = q20.p[1] + (q20.p[2] << 8);
                 }
                 cont = 1;
                 *p += 3;

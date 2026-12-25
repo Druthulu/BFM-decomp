@@ -7,7 +7,7 @@ void func_8015126C(Unkstruct_80126B58 *p)
     extern s32 D_801151FC;
     extern s32 D_80127518;
     extern s32 D_800AE6A8;       /* +0x8 == guess_g_CurrentEvent (s32) */
-    extern u8  guess_g_PlayerRecord[];     /* +0x49 == D_80078EC1 (u8) */ // Names ledger: config/names.tsv guess_g_PlayerRecord
+    extern Unkstruct_80078E78 guess_g_PlayerRecord;     /* +0x49 == D_80078EC1 (u8) */ // Names ledger: config/names.tsv guess_g_PlayerRecord
     extern s32 func_801470A0(void *a0);
     extern s32 func_8014A454(Unkstruct_80126B58 *a0);
     extern void func_80160368(s32 *a0);
@@ -35,7 +35,7 @@ void func_8015126C(Unkstruct_80126B58 *p)
     extern void guess_PlaySoundUnlessSkipped(s32 arg0);
     extern void func_8014BD24(s32 a0, s32 a1);
     extern void guess_SpawnSmallObjectType1DAbove(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
-    u8  *r = guess_g_PlayerRecord;     /* $s2 */
+    u8  *r = &guess_g_PlayerRecord;     /* $s2 */
     s32 *q = &D_800AE6A8;   /* $s1 */
     register s32 sh16 __asm__("$2");                 /* $v0 */  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B t8_hdr1) wall:lreg-priority
     u16 uVar3;
@@ -45,7 +45,7 @@ void func_8015126C(Unkstruct_80126B58 *p)
     D_80127078 = 0;
     D_801151FC = 0;
     if (p->unkA8.u != 0) {
-        if (((p->unk3C & 1) == 0) || ((*(u16 *)((u8 *)p + 0x3e) & 0x8000) == 0)) {
+        if (((p->unk3C & 1) == 0) || ((*(&p->unk3C + 1) & 0x8000) == 0)) {
             p->unk3C &= 0xfffe;
             p->unk3E.s = 0;
             p->unk40.s = 0;
@@ -63,7 +63,7 @@ void func_8015126C(Unkstruct_80126B58 *p)
     if ((uVar3 & 1) == 0) {
         goto L638;
     }
-    if (((*(u32 *)((u8 *)p + 0x3c) & 0x80008000) == 0) || ((q[2] & 0x80ffffff) != 0)) {
+    if (((LOWU(p->unk3C) & 0x80008000) == 0) || ((q[2] & 0x80ffffff) != 0)) {
         p->unk3C = uVar3 & 0xfffe;
         p->unk3E.s = 0;
         p->unk40.s = 0;

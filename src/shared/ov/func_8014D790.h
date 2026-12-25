@@ -6,9 +6,9 @@ s32 func_8014D790(Unkstruct_80126B58 *a0) {
     s32 r;
     s16 l1[3];
     s16 l2[3];
-    l1[0] = a0->unk88.u;
-    l1[1] = a0->unk8A.u - 0x10;
-    l1[2] = a0->unk8C.u;
+    l1[0] = a0->unk88.u.vx;
+    l1[1] = a0->unk88.u.vy - 0x10;
+    l1[2] = a0->unk88.u.vz;
     l2[0] = a0->unk4.i.hi.u;
     l2[1] = a0->unk8.i.hi.u - 0x10;
     l2[2] = a0->unkC.i.hi.u;

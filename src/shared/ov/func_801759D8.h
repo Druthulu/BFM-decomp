@@ -17,12 +17,12 @@ s32 func_801759D8(void)
     sq = (S2_800B9A02 *)&guess_g_DoubleBufferIndex;
     ptr = ((u32 *)aFrontOrderingTables[sq->h].unk4.v0.org);
     old = ptr[1];
-    ptr[1] = (old & 0xff000000) | (*(u32 *)((u8 *)p + sq->h * 4 + 0x40) & 0xffffff);
-    p2 = *(u32 **)((u8 *)p + sq->h * 4 + 0x38);
+    ptr[1] = (old & 0xff000000) | ((u32)p->unk40[sq->h] & 0xffffff);
+    p2 = p->unk38[sq->h];
     *p2 = (*p2 & 0xff000000) | (old & 0xffffff);
     {
         s32 acc = guess_g_PacketBufferUsed[sq->h].vx;
-        s32 t = *(s32 *)((u8 *)p + sq->h * 4 + 0x38) - 0x14;
-        guess_g_PacketBufferUsed[sq->h].vx = acc + ((*(s32 *)((u8 *)p + sq->h * 4 + 0x40) - t) >> 2);
+        s32 t = (s32)p->unk38[sq->h] - 0x14;
+        guess_g_PacketBufferUsed[sq->h].vx = acc + (((s32)p->unk40[sq->h] - t) >> 2);
     }
 }

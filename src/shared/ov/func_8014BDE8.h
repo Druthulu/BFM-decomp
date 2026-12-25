@@ -15,7 +15,7 @@ void func_8014BDE8(s32 a0) {
     if (func_8017267C((s32 *)s0) != 0) {
         return;
     }
-    sp10 = *(Blk8_80133CD4 *)((u8 *)s0 + 0x98);
+    sp10 = s0->unk98.v;
     guess_CopyVec3HighHalves((u8 *)s0 + 4, (s32 *)sp18);
     sp18[1] = 0;
     sp10.vy = 0;

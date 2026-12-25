@@ -9,7 +9,7 @@ void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2)
     s16 ang;
 
     p = (POLY_FT4 *)((u8 *)func_80010A08(0x28));
-    *(u8 *)((u8 *)p + 0x3) = 9;
+    setlen(p, 9);
     p->code = 0x2C;
     p->r0 = 0x80;
     p->g0 = 0x80;
@@ -70,6 +70,6 @@ void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2)
     CAST_ALIAS(s16, (u8 *)p, 0x20) = *(volatile s32 *)((u8 *)((s32 *)&L) + 8) + *(volatile s32 *)((u8 *)((s32 *)&L) + 0x18);
     p->y3 = *(volatile s32 *)((u8 *)((s32 *)&L) + 0xC) + *(volatile s32 *)((u8 *)((s32 *)&L) + 0x1C);
 
-    ((P_TAG *)p)->addr = a0->addr;
+    setaddr(p, a0->addr);
     a0->addr = (u32)p;
 }

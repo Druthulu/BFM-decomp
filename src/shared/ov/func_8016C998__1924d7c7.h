@@ -14,7 +14,7 @@ void func_8016C998(Unkstruct_8011D030 *param_1)
         param_1->unk2.s = 6;
     }
     func_8016CBC0();
-    if (param_1->unk24.w.unk28.s != *(s16 *)(param_1->unk30.val.s + 0x36)) {
+    if (param_1->unk24.w.unk28.s != param_1->unk30.act->unk36.s) {
         return;
     }
     if ((D_80126B9C & 0x20) == 0) {

@@ -862,7 +862,7 @@ void func_80130D0C(Unkstruct_801202A0 *a0) {
 // @class: regalloc-order
 // @unstuck(P36): none — MATCH (266/266). Levers: pin pa=$s2 p=$s3, tbl=$s0 (NOT s1v — leave natural so switch-mask lands in $v1); tight-block pins for the table-addr temps `register s32 v1 __asm__("$3"); register s8 *bp __asm__("$2")` force offset=$v1/base=$v0 (else compute-into-dest $s0); inline offset `TABLE + s1v*2` (late) keeps the 2-sll delay-slot dup; 0x60000 reuses `tbl` (not a fresh `e`) so it stays $s0 and materializes after rand().
 extern s32 rand(void);
-extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern u16 g_PlayerHpMax;
 extern u16 g_PlayerHp;
 extern s16 D_80189D48[];
@@ -874,7 +874,7 @@ extern s16 D_80189E00[];
 void func_80130D48(Unkstruct_801202A0 *arg0)
 {
     s16 *tbl;
-    u8 *p = guess_g_PlayerRecord;
+    u8 *p = &guess_g_PlayerRecord;
     s32 val;
     s32 i;
     s32 j;
@@ -1166,7 +1166,7 @@ void func_801312D0(s32 param_1, void *param_2)
 
 extern void func_801319E0(Unkstruct_801202A0 *arg0);
 extern s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern s32 func_8012CC64(s32 a0, s32 a1);
 extern int guess_HandleActorEventDefault(int, int);
 extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
@@ -1244,7 +1244,7 @@ void func_80131340(Unkstruct_801202A0 *a0)
             sp20.unk0.v1.unk2 += sp10.unk0.v1.unk2;
             sp20.unk0.v1.unk4 += sp10.unk0.v1.unk4;
             sp28 = sp20; /* load-bearing dead aggregate copy — gcc-2.7.2 has no aggregate DSE */
-            func_8012CEB0((s32)&sp18, (s32)&sp20, 1);
+            func_8012CEB0(&sp18, &sp20, 1);
             sp20.unk0.v1.unk0 -= sp10.unk0.v1.unk0;
             sp20.unk0.v1.unk2 -= sp10.unk0.v1.unk2;
             sp20.unk0.v1.unk4 -= sp10.unk0.v1.unk4;
@@ -2100,11 +2100,11 @@ s32 func_80133CD4(arg0, cmd, base, arr)
     extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
     extern u16 D_801152AE;
-    extern u8  D_801152B0;
+    extern SVECTOR D_801152B0;
     extern s32 guess_Vec3sDotAdd(Vec3s *a0, Vec3s *a1, s32 a2);
     extern s32 guess_PlaneDistBelowLimit(s16 *a0, Vec3s *a1, s32 a2, s16 *a3);
 
-    s16 *s3 = &((ElemK *)base)[cmd[1]].vx;
+    SVECTOR *s3 = &((ElemK *)base)[cmd[1]];
     s32 s6 = arr[cmd[2]];
     s32 s0var, s1var;
     s32 s2a;
@@ -2155,9 +2155,9 @@ s32 func_80133CD4(arg0, cmd, base, arr)
 
         {
             s32 *pw = D_80189F0C;
-            ((VECTOR *)pw)->vx = s3[0];
-            pw[1] = s3[1];
-            pw[2] = s3[2];
+            ((VECTOR *)pw)->vx = s3->vx;
+            pw[1] = s3->vy;
+            pw[2] = s3->vz;
         }
         s1var = -ret;
 
@@ -2200,14 +2200,14 @@ s32 func_80133CD4(arg0, cmd, base, arr)
             pb[1] = s0var >> 16;
             pb[2] = s2a >> 16;
             ret = guess_Vec3sDotAdd(s3, pb, s6);
-        } while (ret < ((s3[1] < -0xE00) ? 0x1800 : 0x2F00));
+        } while (ret < ((s3->vy < -0xE00) ? 0x1800 : 0x2F00));
     }
 
-    y = s3[1];
+    y = s3->vy;
     if (y >= -0xBCB) {
         D_80189EF8[3] = y;
         {
-            *(Blk8_SC03_118_80133CD4 *)&D_801152B0 = *(Blk8_SC03_118_80133CD4 *)s3;
+            D_801152B0 = *s3;
         }
         if (*(u8 *)cmd != 0)
             goto ret1;

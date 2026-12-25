@@ -11,7 +11,7 @@ extern void func_8014B5B0(Unkstruct_80126B58 *a0);
 extern void func_80161D88();
 void func_801463A0(void)
 {
-    extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
     extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
@@ -21,7 +21,7 @@ void func_801463A0(void)
     extern u16 D_80126C94;
     extern s32 D_80126B9C;
     extern s32 D_80126BA0;
-    extern u8 D_80126BE0[];     /* identical to the decl DEFINE_func_80146128() already emits in this TU */
+    extern SVECTOR D_80126BE0[];     /* identical to the decl DEFINE_func_80146128() already emits in this TU */
     extern SVECTOR D_80126BE8[];
     extern u16 D_80126BE0_hw __asm__("D_80126BE0");   /* halfword view of BE0 — see NEW IDIOM above */
     extern u16 D_80126BE2;
@@ -48,7 +48,7 @@ void func_801463A0(void)
         obj->unk34.f.unk50 = (s32)v;
     }
     func_8014BDE8((s32)&guess_g_PlayerActor);
-    *(Blk8_80133CD4 *)&D_80126BE8 = *(Blk8_80133CD4 *)&D_80126BE0;
+    D_80126BE8[0] = D_80126BE0[0];
     D_80126BE0_hw = guess_g_PlayerPosX;
     D_80126BE2 = guess_g_PlayerPosY;
     D_80126BE4 = guess_g_PlayerPosZ;

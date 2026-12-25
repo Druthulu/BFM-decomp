@@ -6,7 +6,7 @@ extern void guess_NextStep(void *a0);
 extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *a0);
 extern u16 D_800DF2E0;
 extern s32 D_8018F510;
-extern s32 D_8018F56C[];
+extern Unkstruct_8017D598_3 D_8018F56C[];
 void func_80180B84(Ent_80164930_80164930 *param_1) {
     Unkstruct_8001C9D0 *iVar1;
     iVar1 = func_8014659C();
@@ -16,7 +16,7 @@ void func_80180B84(Ent_80164930_80164930 *param_1) {
         iVar1->unk80.val = (s32)&D_8018F510;
         iVar1->head.unk4.u = iVar1->head.unk4.u | 0x50000000;
         iVar1->head.unk2C.u = iVar1->head.unk2C.u | 0xb0;
-        param_1->unk58.w.unk58 = (s32)&D_8018F56C[param_1->f50.val * 2];
+        param_1->unk58.step = &D_8018F56C[param_1->f50.val];
         iVar1->head.unk18.w.unk1C.u = 0;
         iVar1->head.unk18.w.unk1A.u = 0;
         iVar1->head.unk18.w.unk18.u = 0;

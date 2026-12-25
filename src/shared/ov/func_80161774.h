@@ -6,7 +6,7 @@ extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_8015BF48(s32 *a0);
 extern s32 func_8014A6C4(Unkstruct_80126B58 *a0);
 extern void func_8015F2F0(s32 *a0);
-extern s16 D_801152B0;
+extern SVECTOR D_801152B0;
 extern s16 D_801152B4;
 s32 func_80161774(Unkstruct_80126B58 *a0, u32 a1)
 {
@@ -43,7 +43,7 @@ s32 func_80161774(Unkstruct_80126B58 *a0, u32 a1)
         }
         func_801599A4(a0);
         func_8015F2F0((s32 *)a0);
-        v2 = ratan2(D_801152B0, D_801152B4);
+        v2 = ratan2(D_801152B0.vx, D_801152B4);
         a0->unk20.h->unk10.w.unk12.s = v2;
         return 8;
     }

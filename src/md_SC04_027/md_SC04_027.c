@@ -676,8 +676,8 @@ s32 func_801E8A80(u32 *ot, Unkstruct_8017C120 *s, s16 c) {
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern u8  D_801EBAEC[];
     extern s32 *D_801EBA64[];
-    u8  sp18[72];
-    s32 sp60[5];
+    struct Sp18Sp60 { u8 text[72]; s32 poly[5]; } b; /* the text buffer and the quad behind it, one record: bp reaches over the text (T22.c86, c89) */
+
     s32 sp78[8];
     s16 flag;
     s32 dim;
@@ -687,7 +687,7 @@ s32 func_801E8A80(u32 *ot, Unkstruct_8017C120 *s, s16 c) {
     s16 i;
     s16 k;
     s32 *p;
-    u8 *bp;
+    struct Sp18Sp60 *bp;
     s16 *q;
     s32 r;
     s32 mode;
@@ -700,25 +700,25 @@ s32 func_801E8A80(u32 *ot, Unkstruct_8017C120 *s, s16 c) {
 
     t = s->unk14.v0.unk14;
     if (t < 0) {
-        guess_SjisToGlyphCodes((u8 *)t, sp18);
-        ot = func_800D2650(ot, sp18, s->unk10, s->unk12, 1,
+        guess_SjisToGlyphCodes((u8 *)t, b.text);
+        ot = func_800D2650(ot, b.text, s->unk10, s->unk12, 1,
                            flag ? 0x585858 : 0x808080);
     } else {
         p = D_801EBA64[t];
         for (k = 0; k < D_801EBAEC[s->unk14.v0.unk14]; k++) {
-            bp = sp18;
+            bp = &b;
             dim = flag;
             for (i = 0; i < 5; i++) {
                 if (i == 0) {
-                    sp60[0] = (LOH(p[0]) + s->unk10) & 0xFFFF |
+                    b.poly[0] = (LOH(p[0]) + s->unk10) & 0xFFFF |
                               ((HIH(p[0]) + s->unk12) << 16);
                 } else {
-                    *(s32 *)(bp + 0x48 + i * 4) = p[i];
+                    bp->poly[i] = p[i];
                 }
             }
             mode = dim ? 3 : 2;
             do {
-                ot = func_800D27DC(mode, ot, sp60, 1, 0);
+                ot = func_800D27DC(mode, ot, b.poly, 1, 0);
             } while (0);
             p += 5;
         }
@@ -733,11 +733,11 @@ s32 func_801E8A80(u32 *ot, Unkstruct_8017C120 *s, s16 c) {
             break;
         }
         if (r < 0) {
-            guess_SjisToGlyphCodes((u8 *)r, sp18);
+            guess_SjisToGlyphCodes((u8 *)r, b.text);
             if (dim2 != 0) {
                 sp78[0] = 0x585858;
             }
-            ot = func_800D2650(ot, sp18, q[0], q[1], 1, sp78[0]);
+            ot = func_800D2650(ot, b.text, q[0], q[1], 1, sp78[0]);
         } else {
             p = D_801EBA64[r];
             *p = (u16)q[0] | (q[1] << 16);
@@ -1362,7 +1362,7 @@ void func_801E9DD0(void) {
  * 16-bit (`sll $a0,$a0,16 ; bnez`, no sra), so the truncation lives in the test instead. */
 void func_801E9DF8(s32 arg0) {
 
-    extern Unkstruct_80078E78 guess_g_PlayerRecord[];   /* live: 152-byte block            (host TU declares this identically) */ // Names ledger: config/names.tsv guess_g_PlayerRecord
+    extern Unkstruct_80078E78 guess_g_PlayerRecord;   /* live: 152-byte block            (host TU declares this identically) */ // Names ledger: config/names.tsv guess_g_PlayerRecord
     extern u16 D_800A6588[];   /* live: u16[64]                                                      */
     extern u8  D_800AE648[];   /* live: u8[64]                                                       */
     extern u8  D_800BA1B8[];   /* live: u8[256]                                                      */
@@ -1375,7 +1375,7 @@ void func_801E9DF8(s32 arg0) {
     s16 i;
 
     if ((s16)arg0 == 0) {
-        *guess_g_PlayerRecord = *D_801F21B8;
+        guess_g_PlayerRecord = *D_801F21B8;
         for (i = 0; i < 64; i++) {
             D_800A6588[i] = D_801F2250[i];
         }
@@ -1389,7 +1389,7 @@ void func_801E9DF8(s32 arg0) {
             D_800BA2B8[i] = D_801F2410[i];
         }
     } else {
-        *D_801F21B8 = *guess_g_PlayerRecord;
+        *D_801F21B8 = guess_g_PlayerRecord;
         for (i = 0; i < 64; i++) {
             D_801F2250[i] = D_800A6588[i];
         }
@@ -1645,7 +1645,7 @@ extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 void func_801EA664(Unkstruct_80126948 *param_1, s16 *param_2) {
 
-    extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern s16 D_801EBBFC[];
     extern u16 D_801EBC00[];
 

@@ -83,7 +83,7 @@ extern void func_801287B8(void);
 extern s32 D_801D2EEC;
 extern void func_80029444(void);
 extern void func_800D1754(void);
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 D_801D47E0;
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern void guess_UpdateCamera(void);
@@ -237,7 +237,7 @@ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
 extern void guess_StartActorSequence_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012A8E8(void);
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u16 D_801270C0;
 extern void func_8012A988(Unkstruct_801202A0 *a0);
 extern void func_8012A908(void);
@@ -352,7 +352,7 @@ extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 extern s32 func_8012CC64(s32 a0, s32 a1);
 extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
-extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern void func_8012CFA8(s32 arg0);
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 extern void func_8012D3B4(s32 arg0, s32 arg1, s32 arg2);
@@ -512,7 +512,7 @@ extern void func_80130AF0(Unkstruct_801202A0 *param_1);
 extern void (*D_80189CF8[])(void);
 extern void func_80130D0C(Unkstruct_801202A0 *a0);
 extern s32 rand(void);
-extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern u16 g_PlayerHpMax;
 extern u16 g_PlayerHp;
 extern s16 D_80189D48[];
@@ -700,8 +700,8 @@ extern s32 D_80126A3C;
 extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
 extern s32 D_80127520;
 extern void func_80139A34(s32 a0);
-extern s32 D_80127530[4];
-extern void func_80139A44(s32 a0, u16 a1);
+extern u8 *D_80127530[4];
+extern void func_80139A44(u8 *a0, u16 a1);
 extern void func_80139A68(s32 a0, u16 a1);
 extern void func_80139A8C(struct S8013A0A4 *a0);
 extern void func_80139C7C(struct S8013A0A4 *a0);
@@ -1226,7 +1226,7 @@ s32 func_8013F350(void) {
 
 extern void  func_80140E6C(void);
 extern void  func_80140F00(void);
-extern s32  *func_80140958(s32 *, s32, s32);
+extern Sp_80175DA8 *func_80140958(Sp_80175DA8 *, s32, s32);
 extern int   func_80141100(int);
 extern s16   guess_GetMenuPanelCursorIndex(s16);
 extern s32   func_8013FFD8(s16, s32, s32 *);
@@ -1273,7 +1273,7 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
 
     func_80140E6C();
     func_80140F00();
-    ot = func_80140958((s32 *)guess_g_MenuPacketPtr, arg0, arg1);
+    ot = (s32 *)func_80140958((Sp_80175DA8 *)guess_g_MenuPacketPtr, arg0, arg1);
     if (guess_g_MenuPanel < 6) {
         ot = (s32 *)func_80141100((int)ot);
     }

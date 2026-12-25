@@ -102,7 +102,7 @@ extern u8 D_8018E67C[];
 //   remat; register __asm__("$4") forces the a0 allocation (gcc otherwise picks v0). Both levers
 //   required — pin-alone folds, volatile-alone lands in v0.
 
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 D_8018FAB8;
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern u8 D_800B9A64;
@@ -422,6 +422,6 @@ extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 
 
 extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
-extern M2C_UNK D_8017F5A4;
+extern Unkstruct_80185680_2 D_8017F5A4;
 
 #include "../shared/ov/func_8012ACA0__1d7a3eb2.h"

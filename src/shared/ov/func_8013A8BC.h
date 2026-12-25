@@ -5,8 +5,8 @@ s32 func_8013A8BC(void) {
     s32 p;
     s32 i;
     p = (s32)D_8011DA80;
-    for (i = 0; i < 0x20; i += 0x10) {
-        if (*(s16*)((s32)D_8011DA80 + i) == 0) {
+    for (i = 0; i < 2; i++) {
+        if (D_8011DA80[i].unk0 == 0) {
             return p;
         }
         p += 0x10;

@@ -15,7 +15,7 @@ s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1) {
     }
     {
         s16 idx = a1->idx;
-        u32 flags = *(u32 *)((u8 *)base + idx * 8 + 4);
+        u32 flags = base[idx].flags;
         if ((flags & 0xC0) == 0xC0) {
             a1->cnt = 0;
             return 1;
@@ -26,11 +26,11 @@ s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1) {
             a1->idx = idx + 1;
         }
         a1->cnt =
-            *(u32 *)((u8 *)base + a1->idx * 8 + 4) & 0x3F;
+            base[a1->idx].flags & 0x3F;
         if (a0 != 0) {
-            func_80018450(a0, *(s32 *)((u8 *)base + a1->idx * 8));
+            func_80018450(a0, base[a1->idx].v.w);
         } else {
-            guess_AllocRenderWorkRecord(*(s32 *)((u8 *)base + a1->idx * 8));
+            guess_AllocRenderWorkRecord(base[a1->idx].v.w);
         }
         return 0;
     }

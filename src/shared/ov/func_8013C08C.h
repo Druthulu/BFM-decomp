@@ -5,7 +5,7 @@
  * Names ledger: config/names.tsv guess_InitPacketModel */
 void guess_InitPacketModel(Unkstruct_8017FA5C *a0, void *a1) {
     void *p = a1;
-    a0->unk8 = (s32)a1;
+    a0->unk8 = a1;
     a0->unkC = (u8 *)p + 0x14;
     func_8013C0F8((s32)a1);
 }

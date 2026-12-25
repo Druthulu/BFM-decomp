@@ -3,7 +3,7 @@
 void func_80130D48(Unkstruct_801202A0 *arg0)
 {
     s16 *tbl;
-    Unkstruct_80078E78 *p = guess_g_PlayerRecord;
+    Unkstruct_80078E78 *p = &guess_g_PlayerRecord;
     s32 val;
     s32 i;
     s32 j;

@@ -134,7 +134,7 @@ extern s32 func_801416D4(s16);  /* macro-canonical (§8e) */
 extern s32 func_8013F350(void);
 extern void  func_80140E6C(void);
 extern void  func_80140F00(void);
-extern s32 * func_80140958(s32 * ot, int i, int n);
+extern Sp_80175DA8 *func_80140958(Sp_80175DA8 *ot, int i, int n);
 extern int   func_80141100(int);
 extern s16   guess_GetMenuPanelCursorIndex(s16);
 extern s32   func_8013FFD8(s16, s32, s32 *);
@@ -158,9 +158,9 @@ extern u8 func_80029000(void);
 extern void func_80029020(s32 a0);
 extern u8 func_80028D9C(void);
 extern void func_80028DBC(s32 a0);
-extern s32 * func_80140D68(s32 * out, Prim4 * src, int idx, s32 dx, int ofs);
-extern s32 * func_80140958(s32 * ot, int i, int n);
-extern s32 * func_80140D68(s32 * out, Prim4 * src, int idx, s32 dx, int ofs);
+extern Sp_80175DA8 *func_80140D68(Sp_80175DA8 *out, Prim4 * src, int idx, s32 dx, int ofs);
+extern Sp_80175DA8 *func_80140958(Sp_80175DA8 *ot, int i, int n);
+extern Sp_80175DA8 *func_80140D68(Sp_80175DA8 *out, Prim4 * src, int idx, s32 dx, int ofs);
 extern int guess_IntToBcd_2(int, int);
 extern void guess_BcdToDigitCodes(int, int, void *, int);
 extern int func_80029FE4(void);
@@ -591,7 +591,7 @@ void func_80145CEC(void) {
     extern s32 D_8011F9C4;
     extern s32 D_8012707C;
     extern s32 D_8011DB10;
-    extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     unsigned int uVar1;
     s32 pad[2];
@@ -724,7 +724,7 @@ void func_80146360(void)
 
     extern void (*D_80183AB0[])(void *);
     extern u8 D_80126BA4;
-    extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     D_80183AB0[D_80126BA4](&guess_g_PlayerActor);
 }
 
@@ -1530,10 +1530,10 @@ extern s16 currentLocationId;
 s32 func_80149FB0(s32 a0) {
 
     extern s32 D_80183B78[];
-    extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+    extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
     s32 *p = &D_80183B78[0];
     s32 v = *p;
-    u8 *q = &guess_g_PlayerRecord[0];
+    u8 *q = &guess_g_PlayerRecord;
     s32 loc;
 
     if (v != 0) {
@@ -1873,7 +1873,7 @@ void func_8014C1A0(Unkstruct_80126B58 *arg0, s32 arg1) {
 /* §37/§73/§124 asm-label alias: the fleet canon declares this `extern void` (engine_core.h, inside 8
  * DEFINE_func_* macros); the byte-true body must return s32.  Aliasing the C name sidesteps the
  * RETURN-axis conflict with no header edit.  This line MUST travel with the body. */
-s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s16 *a3, s32 a4) __asm__("guess_PostActorEvent");
+s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, Unkstruct_801343C4 *a3, s32 a4) __asm__("guess_PostActorEvent");
 
 #include "../shared/ov/func_8014C4AC.h"
 
@@ -2195,7 +2195,7 @@ extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 s32 func_8014D820(s32 a0, u16 *a1, u16 *a2)
 {
 
-    extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+    extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     extern u8 D_80183C10[];
     extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
@@ -2284,7 +2284,7 @@ a0v = a0;
   desc.y = ty;
   if (currentLocationId != 0x3008)
   {
-    for (p = (Unkstruct_801202A0 *) guess_g_ObjectTable; p < (Unkstruct_801202A0 *) (guess_g_ObjectTable + 0x6480); p++)
+    for (p = guess_g_ObjectTable; p < guess_g_ObjectTable + 0x60; p++)
     {
       if (p == ent)
       {
@@ -2321,7 +2321,7 @@ a0v = a0;
     out[2].unk0 += pos.unk0;
     out[2].unk2 = pos.unk2;
     out[2].unk4 += pos.unk4;
-    for (p = (Unkstruct_801202A0 *) guess_g_ObjectTable; p < (Unkstruct_801202A0 *) (guess_g_ObjectTable + 0x6480); p++)
+    for (p = guess_g_ObjectTable; p < guess_g_ObjectTable + 0x60; p++)
     {
       if (p == ent)
       {

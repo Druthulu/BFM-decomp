@@ -5,13 +5,13 @@ extern void guess_CloseTextWindow(struct S8013A0A4 *arg0);
 extern s32 guess_OpenTextWindow(s32 a0);
 extern void guess_SetStep(void *a0, s16 a1);
 extern u8 guess_g_StartPromptText[]; // Names ledger: config/names.tsv guess_g_StartPromptText
-void func_801592CC(s32 *a0) {
-    s32 *s0 = a0;
-    s32 *v1 = (s32 *)s0[0x20 / 4];
-    *(s16 *)((char *)v1 + 0x12) = (*(u16 *)((char *)v1 + 0x12) + 0x16) & 0xFFF;
-    if (guess_GetTextWindowResult(s0[0x198 / 4]) != 0) {
-        guess_CloseTextWindow(s0[0x198 / 4]);
-        s0[0x198 / 4] = guess_OpenTextWindow((s32)guess_g_StartPromptText);
+void func_801592CC(Unkstruct_80126B58 *a0) {
+    Unkstruct_80126B58 *s0 = a0;
+    RenderHead *v1 = s0->unk20.h;
+    v1->unk10.w.unk12.s = (v1->unk10.w.unk12.u + 0x16) & 0xFFF;
+    if (guess_GetTextWindowResult(s0->unk198) != 0) {
+        guess_CloseTextWindow(s0->unk198);
+        s0->unk198 = guess_OpenTextWindow((s32)guess_g_StartPromptText);
         guess_SetStep(s0, 9);
     }
 }

@@ -18,7 +18,7 @@ s32 func_80133CD4(arg0, cmd, base, arr)
     extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
     extern u16 D_801152AE;
-    extern u8  D_801152B0;
+    extern SVECTOR D_801152B0;
     extern s32 guess_Vec3sDotAdd(Vec3s *a0, Vec3s *a1, s32 a2);
     extern s32 guess_PlaneDistBelowLimit(s16 *a0, Vec3s *a1, s32 a2, s16 *a3);
 
@@ -125,7 +125,7 @@ s32 func_80133CD4(arg0, cmd, base, arr)
     if (y >= -0xBCB) {
         D_8017F808->pad = y;
         {
-            *(Blk8_80133CD4_de6ea26c *)&D_801152B0 = *s3;
+            D_801152B0 = *s3;
         }
         if (cmd->f0.b != 0)
             goto ret1;

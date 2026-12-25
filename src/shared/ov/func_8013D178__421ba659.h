@@ -2,12 +2,12 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8013D178(void) {
 
-    extern u8 D_8018F9D0, D_8018F9D1, D_8018F9D2, D_8018F9D3, D_8018F9D4, D_8018F9D5, D_8018F9D6, D_8018F9D7, D_8018F9D8;
-    extern u8 D_8018FA70, D_8018FA71, D_8018FA72, D_8018FA73, D_8018FA74, D_8018FA75, D_8018FA76, D_8018FA77, D_8018FA78;
+    extern Rec9 D_8018F9D0; extern u8 D_8018F9D1, D_8018F9D2, D_8018F9D3, D_8018F9D4, D_8018F9D5, D_8018F9D6, D_8018F9D7, D_8018F9D8;
+    extern Rec9 D_8018FA70; extern u8 D_8018FA71, D_8018FA72, D_8018FA73, D_8018FA74, D_8018FA75, D_8018FA76, D_8018FA77, D_8018FA78;
 
     {
-        u8 *p = &D_8018F9D0;
-        u8 v = *p, t = D_8018FA70;
+        u8 *p = D_8018F9D0.c;
+        u8 v = *p, t = D_8018FA70.c[0];
         if (v != t) { if (v < t) *p = v + 8; else *p = v - 8; }
     }
     {

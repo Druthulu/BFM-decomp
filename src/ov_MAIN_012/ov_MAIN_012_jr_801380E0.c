@@ -232,7 +232,7 @@ extern int func_8012ACE0(Unkstruct_801202A0 *a0);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
 extern void guess_StartActorSequence_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012A8E8(void);
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u16 D_801270C0;
 extern void func_8012A988(Unkstruct_801202A0 *a0);
 extern void func_8012A908(void);
@@ -246,7 +246,7 @@ extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_80013478(s32 a0, s32 a1);
 extern s32 func_8012AE00(Unkstruct_801202A0 *a0);
@@ -352,7 +352,7 @@ extern s32 func_8012CBF4(s32 a0);
 extern s32 func_8012CC1C(s32 arg0, s32 arg1);
 extern s32 func_8012CC40(s32 arg0, s32 arg1);
 extern s32 func_8012CC64(s32 a0, s32 a1);
-extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
@@ -1108,7 +1108,7 @@ void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2)
     s16 ang;
 
     p = (POLY_FT4 *)((u8 *)func_80010A08(0x28));
-    *(u8 *)((u8 *)p + 0x3) = 9;
+    setlen(p, 9);
     p->code = 0x2C;
     p->r0 = 0x80;
     p->g0 = 0x80;
@@ -1169,6 +1169,6 @@ void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2)
     CAST_ALIAS(s16, (u8 *)p, 0x20) = *(volatile s32 *)((u8 *)((s32 *)&L) + 8) + L.unk18;
     p->y3 = *(volatile s32 *)((u8 *)((s32 *)&L) + 0xC) + L.unk1C;
 
-    ((P_TAG *)p)->addr = a0->addr;
+    setaddr(p, a0->addr);
     a0->addr = (u32)p;
 }

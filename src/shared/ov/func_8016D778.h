@@ -7,7 +7,7 @@ void func_8016D778(s32 a0) {
     Unkstruct_8011D030 *s0 = a0;
     Unkstruct_800B5BD8 *p;
     s16 sp[6];
-    if (s0->unk24.w.unk28.s == *(s16 *)(s0->unk30.val.s + 0x36)) {
+    if (s0->unk24.w.unk28.s == s0->unk30.act->unk36.s) {
         if ((D_80126B9C & 0x20) != 0) {
             goto main;
         }

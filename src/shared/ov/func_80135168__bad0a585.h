@@ -8,21 +8,21 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
     extern SVECTOR *D_8017F808;
     extern SVECTOR *D_8017F80C;
     extern SVECTOR *D_8017F814;
-    s16 *pb0;
-    s16 *pac;
-    s16 *pb8;
+    SVECTOR *pb0;
+    SVECTOR *pac;
+    SVECTOR *pb8;
     SVECTOR *pb4;
     u16 ax, bx, ay, by, az, bz;
     int a1v, a2v, d94;
 
-    pb0 = ((s16 *)D_8017F80C);
+    pb0 = D_8017F80C;
 
-    ax = p2[0]; pac = ((s16 *)D_8017F808); pb0[0] = ax; bx = p1[0]; pb8 = ((s16 *)D_8017F814); pac[0] = bx; pb8[0] = ax - bx;
-    ay = p2[1]; pb0[1] = ay; by = p1[1]; pac[1] = by; pb8[1] = ay - by;
-    az = p2[2]; pb0[2] = az; bz = p1[2]; pac[2] = bz; pb8[2] = az - bz;
+    ax = p2[0]; pac = D_8017F808; pb0->vx = ax; bx = p1[0]; pb8 = D_8017F814; pac->vx = bx; pb8->vx = ax - bx;
+    ay = p2[1]; pb0->vy = ay; by = p1[1]; pac->vy = by; pb8->vy = ay - by;
+    az = p2[2]; pb0->vz = az; bz = p1[2]; pac->vz = bz; pb8->vz = az - bz;
 
-    a1v = pac[0]; a2v = pac[2]; d94 = D_8018E6E8;
-    ((H16 *)&D_8018E6F8)->h = 0;
+    a1v = pac->vx; a2v = pac->vz; d94 = D_8018E6E8;
+    D_8018E6F8 = 0;
     if (func_80134A74(arg0, a1v, a2v, d94)) {
         pb4 = D_8017F810;
         p2[0] = pb4->vx;

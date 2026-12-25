@@ -9,17 +9,17 @@ void func_8012A328(void)
     extern s16 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
     extern s16 D_80126942;
     extern s16 D_80126944;
-    extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern s16 D_80127080;
     extern s16 D_80126CAE;
-    Unkstruct_80126B58 *p = (Unkstruct_80126B58 *)&guess_g_PlayerActor;
+    Unkstruct_80126B58 *p = &guess_g_PlayerActor;
     s16 *q;
     s32 a, b;
     if (aD801152C0_u != 0) {
         a = D_80127080; b = D_80126CAE;
         if (D_801152C2 < ((a - b) < 0 ? (b - a) : (a - b))) {
             q = &D_80126942;
-            *q = func_80012F74(*q, p->unk156, 4, 1);
+            *q = func_80012F74(*q, p->unk154.v.vy, 4, 1);
         } else {
             q = &D_80126942;
             *q = func_80012F74(*q, D_80127080, 4, 1);
@@ -28,6 +28,6 @@ void func_8012A328(void)
         s16 *r = &D_80126942;
         *r = func_80012F74(*r, D_80126CAE, 4, 1);
     }
-    guess_g_CameraFollowPos = p->unk154;
-    D_80126944 = p->unk158;
+    guess_g_CameraFollowPos = p->unk154.u.vx;
+    D_80126944 = p->unk154.u.vz;
 }

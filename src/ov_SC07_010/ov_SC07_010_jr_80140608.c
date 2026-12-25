@@ -133,7 +133,7 @@ extern s32 func_801416D4(s16);  /* macro-canonical (§8e) */
 extern s32 func_8013F350(void);
 extern void  func_80140E6C(void);
 extern void  func_80140F00(void);
-extern s32  *func_80140958(s32 *, s32, s32);
+extern Sp_80175DA8 *func_80140958(Sp_80175DA8 *, s32, s32);
 extern int   func_80141100(int);
 extern s16   guess_GetMenuPanelCursorIndex(s16);
 extern s32   func_8013FFD8(s16, s32, s32 *);
@@ -248,7 +248,7 @@ void func_801407F4(void)
 
 
 extern s16 guess_GetMenuPanelCursorIndex(s16);
-extern s32 *func_80140D68(s32 *, Prim4 *, s32, s32, s32);
+extern Sp_80175DA8 *func_80140D68(Sp_80175DA8 *, Prim4 *, s32, s32, s32);
 /* func_80140958 -- MATCH (260 ins), verified by
  *   python3 tools/match_one.py func_80140958 --c .run/near6/wave23/func_80140958.c \
  *       --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077
@@ -265,8 +265,8 @@ extern s32 *func_80140D68(s32 *, Prim4 *, s32, s32, s32);
  *        assignments, which is what puts `move a3,v1 / sll t3,v1,2` ahead of them in
  *        sched1's backward LUID tie-break.
  */
-s32 *func_80140958(ot, i, n)
-s32 *ot;
+Sp_80175DA8 *func_80140958(ot, i, n)
+Sp_80175DA8 *ot;
 s16 i;
 s16 n;
 {
@@ -343,7 +343,7 @@ u32 mhi;
           s16 j;
           s32 k;
           s32 t3v;
-          u8 *q = ((u8 *) ot) + 0x14;
+          u8 *q = (u8 *) (ot + 1);
           register s16 size __asm__("$2");  // !FAKE: pin $2 size — a hard reg is may_not_optimize (loop.c:596), so scan_loop (loop.c:649) cannot hoist the in-loop li 8 (P36 S103 c48 minimum-lever) wall:loop-const-hoist
           j = 0;
           k = m;
@@ -372,7 +372,7 @@ u32 mhi;
               q[-7] = 0x38;
               *((s16 *) (q - 10)) = (*e) + 3;
             }
-            *((u32 *) ot) = 0x4000000;
+            ot->tag = 0x4000000;
             q[-8] = 0x78;
             *((u32 *) (q - 0x10)) = 0x64808080;
             *((s16 *) (q - 6)) = 0x4056;
@@ -380,7 +380,7 @@ u32 mhi;
             size = 8;
             *((s16 *) (q - 2)) = size;
             *((s16 *) (q - 4)) = size;
-            *((u32 *) ot) = ((*((u32 *) ot)) & mhi) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & m24);
+            ot->tag = (ot->tag & mhi) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & m24);
             {
 u32 *op;
 u32 w;
@@ -391,7 +391,7 @@ u32 w;
               op[2] = w;
             }
             q += 0x14;
-            ot += 5;
+            ot++;
           next_j:
             do { do { j++; } while (0); } while (0);  // !FAKE: do-while
           }
@@ -409,8 +409,8 @@ u32 w;
 
 
 
-s32 *func_80140D68(out, src, idx, dx, ofs)
-    s32 *out;
+Sp_80175DA8 *func_80140D68(out, src, idx, dx, ofs)
+    Sp_80175DA8 *out;
     Prim4 *src;   /* conformed to the fleet prototype; used only as (s32)src */
     s16  idx;
     s32  dx;
@@ -433,28 +433,28 @@ s32 *func_80140D68(out, src, idx, dx, ofs)
 
     u32 mhi;
     s16 *q;
-    s32  a;
+    s32  a; u32 *tag = &out->tag;
 
-    out[0] = 0x04000000;
-    *((u8 *)out + 0xC) = 0x70;
-    *((u8 *)out + 0xD) = 0x10;
+    *tag = 0x04000000;
+    out->uv.t.u0 = 0x70;
+    out->uv.t.v0 = 0x10;
     mhi = 0x64808080;
-    out[1] = mhi;
-    ((Unkstruct_8017DD28 *)out)->unkE = 0x4056;
+    out->code.w = mhi;
+    out->uv.t.clut = 0x4056;
 
     dx -= 0xD;
     q = (s16 *)(ofs * 2 + (s32)src);
     a = (u16)q[0] + (u16)D_8011516A[idx].vx;
     a += dx;
-    ((Unkstruct_8017DD28 *)out)->unk8 = a;
-    ((Unkstruct_8017DD28 *)out)->unkA = q[1] - 4;
-    ((Unkstruct_8017DD28 *)out)->unk12 = 0x10;
-    ((Unkstruct_8017DD28 *)out)->unk10 = 0x10;
+    out->xy.p.x = a;
+    out->xy.p.y = q[1] - 4;
+    out->wh.s.h = 0x10;
+    out->wh.s.w = 0x10;
 
     ((PTag_80140D68 *)out)->b.addr = *(u32 *)((PTag_80140D68 *)((((u32 *)aFrontOrderingTables[LOHU(guess_g_DoubleBufferIndex)].unk4.v0.org)) + 2));
     ((PTag_80140D68 *)((((u32 *)aFrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org)) + 2))->b.addr = (u32)out;
 
-    return out + 5;
+    return out + 1;
 }
 
 

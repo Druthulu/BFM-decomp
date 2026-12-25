@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern s32 func_80135D20(s32 a0, s32 a1, void *a2);
 s32 func_801502EC(s32 e, SVECTOR *a1, void *a2) {
-    extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+    extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     SVECTOR save;
@@ -12,7 +12,7 @@ s32 func_801502EC(s32 e, SVECTOR *a1, void *a2) {
     found = 0;
     __builtin_memcpy(&save, a1, 8);
     a1->vy = 0x7fff;
-    p = (Unkstruct_801202A0 *)guess_g_ObjectTable;
+    p = guess_g_ObjectTable;
     if (p < p + 96) {
         do {
             if (p->unk0 != 0) {

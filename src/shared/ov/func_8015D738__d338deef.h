@@ -4,7 +4,7 @@ void func_8015D738(Unkstruct_80126B58 *arg0) {
 
     extern u8 D_80181124[];
     extern u8 D_80181134[];
-    u8 *p = guess_g_PlayerRecord;
+    u8 *p = &guess_g_PlayerRecord;
     Unkstruct_801202A0 *s1;
     ((void (*)(void))func_80148AFC)();
     if (func_80161B18(arg0) != 0) return;

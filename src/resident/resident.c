@@ -567,14 +567,14 @@ s32 func_800CF854(s32 arg0) {
 }
 
 extern s16 currentLocationId;
-extern u16 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_800CF8B4(void);
 
 s32 func_800CF864(s32 arg0, s32 arg1) {
     if (currentLocationId == 0x3069) {
         return 1;
     }
-    if (guess_g_PlayerActor == 0x1A) {
+    if (guess_g_PlayerActor.unk0 == 0x1A) {
         return 1;
     }
     return func_800CF8B4();

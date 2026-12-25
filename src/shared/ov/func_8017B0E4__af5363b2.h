@@ -11,7 +11,7 @@ void func_8017B0E4(Unkstruct_80126948 *param_1, int param_2)
 
     CAST_ALIAS(s32, ((s32)param_1), 0x48) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[2][0], (s32)D_8018F98C.vx, (s32)((s16)param_2));
     CAST_ALIAS(s32, ((s32)param_1), 0x4C) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[2][2], (s32)D_8018F98E, (s32)((s16)param_2));
-    CAST_ALIAS(s32, ((s32)param_1), 0x50) = (s16)guess_EaseToward((s32)*(s16 *)(((s32)param_1) + 0x50), (s32)D_8018F990, (s32)((s16)param_2));
+    CAST_ALIAS(s32, ((s32)param_1), 0x50) = (s16)guess_EaseToward((s32)(s16)param_1->unk3C.m.t[0], (s32)D_8018F990, (s32)((s16)param_2));
     CAST_ALIAS(s32, ((s32)param_1), 0x3C) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[0][0], (s32)D_8018F984.vx, (s32)((s16)param_2));
     CAST_ALIAS(s32, ((s32)param_1), 0x40) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[0][2], (s32)D_8018F986, (s32)((s16)param_2));
     param_1->unk3C.w.unk44 = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[1][1], (s32)D_8018F988, (s32)((s16)param_2));

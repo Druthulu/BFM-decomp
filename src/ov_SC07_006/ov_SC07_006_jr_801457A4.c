@@ -196,7 +196,7 @@ extern int func_8012ACE0(Unkstruct_801202A0 *a0);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
 extern void guess_StartActorSequence_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012A8E8(void);
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern void func_8012A988(Unkstruct_801202A0 *a0);
 extern void func_8012A908(void);
 extern s32 func_8012ACE0(Unkstruct_801202A0 *a0);
@@ -302,7 +302,7 @@ extern s32 func_8012CC40(s32 arg0, s32 arg1);
 extern s32 func_8012CC64(s32 a0, s32 a1);
 extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
-extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern void func_8012CFA8(s32 arg0);
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 extern void func_8012D3B4(s32 arg0, s32 arg1, s32 arg2);
@@ -613,8 +613,8 @@ extern s32 D_80126A3C;
 extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
 extern s32 D_80127520;
 extern void func_80139A34(s32 a0);
-extern s32 D_80127530[4];
-extern void func_80139A44(s32 a0, u16 a1);
+extern u8 *D_80127530[4];
+extern void func_80139A44(u8 *a0, u16 a1);
 extern void func_80139A68(s32 a0, u16 a1);
 extern void func_80139A8C(struct S8013A0A4 *a0);
 extern void func_80139C7C(struct S8013A0A4 *a0);
@@ -758,7 +758,7 @@ extern s32 func_801416D4(s16);  /* macro-canonical (§8e) */
 extern s32 func_8013F350(void);
 extern void  func_80140E6C(void);
 extern void  func_80140F00(void);
-extern s32 * func_80140958(s32 * ot, int i, int n);
+extern Sp_80175DA8 *func_80140958(Sp_80175DA8 *ot, int i, int n);
 extern int   func_80141100(int);
 extern s16   guess_GetMenuPanelCursorIndex(s16);
 extern s32   func_8013FFD8(s16, s32, s32 *);
@@ -780,9 +780,9 @@ extern u8 func_80029000(void);
 extern void func_80029020(s32 a0);
 extern u8 func_80028D9C(void);
 extern void func_80028DBC(s32 a0);
-extern s32 * func_80140D68(s32 * out, Prim4 * src, int idx, s32 dx, int ofs);
-extern s32 * func_80140958(s32 * ot, int i, int n);
-extern s32 * func_80140D68(s32 * out, Prim4 * src, int idx, s32 dx, int ofs);
+extern Sp_80175DA8 *func_80140D68(Sp_80175DA8 *out, Prim4 * src, int idx, s32 dx, int ofs);
+extern Sp_80175DA8 *func_80140958(Sp_80175DA8 *ot, int i, int n);
+extern Sp_80175DA8 *func_80140D68(Sp_80175DA8 *out, Prim4 * src, int idx, s32 dx, int ofs);
 extern int guess_IntToBcd_2(int, int);
 extern void guess_BcdToDigitCodes(int, int, void *, int);
 extern int func_80029FE4(void);
@@ -1187,7 +1187,7 @@ void func_80145CEC(void) {
     extern s32 D_8011F9C4;
     extern s32 D_8012707C;
     extern s32 D_8011DB10;
-    extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
     unsigned int uVar1;
     s32 pad[2];
@@ -1320,7 +1320,7 @@ void func_80146360(void)
 
     extern void (*D_8018BEFC[])(void *);
     extern u8 D_80126BA4;
-    extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     D_8018BEFC[D_80126BA4](&guess_g_PlayerActor);
 }
 
@@ -2230,10 +2230,10 @@ extern s16 currentLocationId;
 s32 func_80149FB0(s32 a0) {
 
     extern s32 D_8018BFC4[];
-    extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+    extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
     s32 *p = &D_8018BFC4[0];
     s32 v = *p;
-    u8 *q = &guess_g_PlayerRecord[0];
+    u8 *q = &guess_g_PlayerRecord;
     s32 loc;
 
     if (v != 0) {
@@ -2587,7 +2587,7 @@ void func_8014C1A0(Unkstruct_80126B58 *arg0, s32 arg1) {
 /* §37/§73/§124 asm-label alias: the fleet canon declares this `extern void` (engine_core.h, inside 8
  * DEFINE_func_* macros); the byte-true body must return s32.  Aliasing the C name sidesteps the
  * RETURN-axis conflict with no header edit.  This line MUST travel with the body. */
-s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s16 *a3, s32 a4) __asm__("guess_PostActorEvent");
+s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, Unkstruct_801343C4 *a3, s32 a4) __asm__("guess_PostActorEvent");
 
 #include "../shared/ov/func_8014C4AC.h"
 
@@ -2687,7 +2687,7 @@ s16 func_8014C5D0(s32 a0, s32 a1) {
 
 
 /* de-macroized: per-overlay-local decl for func_80147364 (byte-true sig); do NOT re-macroize */
-    extern u16 func_8014CAE4(s32 *a0, s32 a1);
+    extern u16 func_8014CAE4(Unkstruct_801202A0 *a0, s32 a1);
     extern void func_80147364(u16 param_1, u16 param_2);
     extern void *D_8012707C;
 #include "../shared/ov/func_8014CA88.h"
@@ -2814,7 +2814,7 @@ extern s32 func_8014CD0C(u8 *a0);
 // No fleet TU carries both DEFINE_func_8014CD0C() and the 5 stray `extern void func_8014CF04(s32 param_1, void *param_2, void *param_3);`
 // K&R decls, so the header rewrite has no collateral conflict (checked).
 
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 extern s32 func_8014C918(Unkstruct_80126B58 *a0, s32 a1);
 
@@ -2824,7 +2824,7 @@ s32 func_8014CF04(s32 param_1, void *param_2, void *param_3) {
     s32 r;
 
     p = (u16 *)guess_g_ObjectTable;
-    if (p < (u16 *)(guess_g_ObjectTable + 0x6480)) {
+    if (p < (u16 *)(guess_g_ObjectTable + 0x60)) {
         q = (u8 *)guess_g_ObjectTable + 0x75;
         do {
             if (*p != 0
@@ -2845,7 +2845,7 @@ s32 func_8014CF04(s32 param_1, void *param_2, void *param_3) {
             }
             p += 0x86;
             q += 0x10C;
-        } while (p < (u16 *)(guess_g_ObjectTable + 0x6480));
+        } while (p < (u16 *)(guess_g_ObjectTable + 0x60));
     }
     return 0;
 }
@@ -3037,7 +3037,7 @@ extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 
 
 extern s16 currentLocationId;
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern s32 ratan2(s32 a0, s32 a1);
 extern s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
@@ -3138,7 +3138,7 @@ a0v = a0;
   desc.y = ty;
   if (currentLocationId != 0x3008)
   {
-    for (p = (Unkstruct_801202A0 *) guess_g_ObjectTable; p < (Unkstruct_801202A0 *) (guess_g_ObjectTable + 0x6480); p++)
+    for (p = guess_g_ObjectTable; p < guess_g_ObjectTable + 0x60; p++)
     {
       if (p == ent)
       {
@@ -3175,7 +3175,7 @@ a0v = a0;
     out[2].unk0 += pos.unk0;
     out[2].unk2 = pos.unk2;
     out[2].unk4 += pos.unk4;
-    for (p = (Unkstruct_801202A0 *) guess_g_ObjectTable; p < (Unkstruct_801202A0 *) (guess_g_ObjectTable + 0x6480); p++)
+    for (p = guess_g_ObjectTable; p < guess_g_ObjectTable + 0x60; p++)
     {
       if (p == ent)
       {

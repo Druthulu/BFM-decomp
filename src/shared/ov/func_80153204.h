@@ -14,9 +14,9 @@ void func_80153204(Unkstruct_80126B58 *a0) {
         a0->unk4.i.lo = 0;
         a0->unk8.i.lo = 0;
         a0->unkC.i.lo = 0;
-        a0->unk4.i.hi.u = a0->unk88.u;
-        a0->unk8.i.hi.u = a0->unk8A.u;
-        a0->unkC.i.hi.u = a0->unk8C.u;
+        a0->unk4.i.hi.u = a0->unk88.u.vx;
+        a0->unk8.i.hi.u = a0->unk88.u.vy;
+        a0->unkC.i.hi.u = a0->unk88.u.vz;
         guess_ClearMoveVector((s32)a0);
         func_8015327C((s32)a0);
         func_80159B3C((s32)a0);

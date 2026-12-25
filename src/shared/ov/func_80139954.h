@@ -11,7 +11,7 @@ extern s32 *D_80126A30;
 void guess_CloseTextWindow0(void) {
     u16 v = D_80126A08;
     D_801269F4[0][0] = 0;
-    guess_g_TextBoxes[0].unk0 = 0;
+    guess_g_TextBoxes[0].unk0.val = 0;
     if (v != 0) {
         if (D_80126A30 != 0) {
             func_8013A8B0(D_80126A30);

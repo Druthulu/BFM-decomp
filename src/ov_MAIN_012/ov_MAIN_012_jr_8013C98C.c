@@ -231,7 +231,7 @@ extern int func_8012ACE0(Unkstruct_801202A0 *a0);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
 extern void guess_StartActorSequence_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012A8E8(void);
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u16 D_801270C0;
 extern void func_8012A988(Unkstruct_801202A0 *a0);
 extern void func_8012A908(void);
@@ -245,7 +245,7 @@ extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 func_80013478(s32 a0, s32 a1);
 extern s32 func_8012AE00(Unkstruct_801202A0 *a0);
@@ -351,7 +351,7 @@ extern s32 func_8012CBF4(s32 a0);
 extern s32 func_8012CC1C(s32 arg0, s32 arg1);
 extern s32 func_8012CC40(s32 arg0, s32 arg1);
 extern s32 func_8012CC64(s32 a0, s32 a1);
-extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
@@ -707,8 +707,8 @@ extern s32 D_80126A3C;
 extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
 extern s32 D_80127520;
 extern void func_80139A34(s32 a0);
-extern s32 D_80127530[4];
-extern void func_80139A44(s32 a0, u16 a1);
+extern u8 *D_80127530[4];
+extern void func_80139A44(u8 *a0, u16 a1);
 extern void func_80139A68(s32 a0, u16 a1);
 extern void func_80139A8C(struct S8013A0A4 *a0);
 extern unsigned char D_8017E94C[];
@@ -909,7 +909,7 @@ void func_8013CB84(void) {
     extern u8 D_80185BEC;
     extern RecDA34 D_8017ECE8[];
     extern Rec9 D_8017ECB0[];
-    extern u8 D_80185BC8;  /* canonical (§8d); Rec9 block-move via cast-at-use */
+    extern Rec9 D_80185BC8;
     s32 loc = currentLocationId;
     s32 s0 = guess_g_DayPeriod;
     s32 ta, tb, tc, t;
@@ -923,7 +923,7 @@ void func_8013CB84(void) {
         D_80185B31 = tc;
         D_80185C7E = ta;
         D_80185BEC = tb;
-        *(Rec9 *)&D_80185BC8 = D_8017ECB0[s0];
+        D_80185BC8 = D_8017ECB0[s0];
         D_801841BC = 1;
         D_801841B0 = 1;
         if (D_801841D0 & 2) {
@@ -995,7 +995,7 @@ void func_8013CF68()
     extern s32 D_800A5E90;
     extern u8 D_800A5E95;
     extern u8 D_800A5E96;
-    extern u8 D_80185B28;
+    extern Rec9 D_80185B28;
     extern u8 D_80185B29;
     extern u8 D_80185B2A;
     extern u8 D_80185B2B;
@@ -1010,7 +1010,7 @@ void func_8013CF68()
     __asm__("la %0, D_800A5E94" : "=r"(base));  // !FAKE: instruction la — NEEDED DIFFERS (P36 rung B t8_tus1) wall:cse-const-addr
 
     *(s32 *)(base - 0xC) = 0;
-    t0 = D_80185B28; t1 = D_80185B29; t2 = D_80185B2A;
+    t0 = D_80185B28.c[0]; t1 = D_80185B29; t2 = D_80185B2A;
     D_800A5E8C = 0x1E;
     D_800A5E90 = 0;
     base[0] = t0; D_800A5E95 = t1; D_800A5E96 = t2;
@@ -1090,28 +1090,28 @@ void func_8013D164(void) {
 
 void func_8013D178(void) {
 
-    extern unsigned char D_80185B28, D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
-    extern unsigned char D_80185B28, D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
-    extern unsigned char D_80185B28, D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
-    extern unsigned char D_80185B28, D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
-    extern unsigned char D_80185B28, D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
-    extern unsigned char D_80185B28, D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
-    extern unsigned char D_80185B28, D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
-    extern unsigned char D_80185B28, D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
-    extern unsigned char D_80185B28, D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
-    extern u8 D_80185BC8;
-    extern unsigned char D_80185BC8, D_80185BC9, D_80185BCA, D_80185BCB, D_80185BCC, D_80185BCD, D_80185BCE, D_80185BCF, D_80185BD0;
-    extern unsigned char D_80185BC8, D_80185BC9, D_80185BCA, D_80185BCB, D_80185BCC, D_80185BCD, D_80185BCE, D_80185BCF, D_80185BD0;
-    extern unsigned char D_80185BC8, D_80185BC9, D_80185BCA, D_80185BCB, D_80185BCC, D_80185BCD, D_80185BCE, D_80185BCF, D_80185BD0;
-    extern unsigned char D_80185BC8, D_80185BC9, D_80185BCA, D_80185BCB, D_80185BCC, D_80185BCD, D_80185BCE, D_80185BCF, D_80185BD0;
-    extern unsigned char D_80185BC8, D_80185BC9, D_80185BCA, D_80185BCB, D_80185BCC, D_80185BCD, D_80185BCE, D_80185BCF, D_80185BD0;
-    extern unsigned char D_80185BC8, D_80185BC9, D_80185BCA, D_80185BCB, D_80185BCC, D_80185BCD, D_80185BCE, D_80185BCF, D_80185BD0;
-    extern unsigned char D_80185BC8, D_80185BC9, D_80185BCA, D_80185BCB, D_80185BCC, D_80185BCD, D_80185BCE, D_80185BCF, D_80185BD0;
-    extern unsigned char D_80185BC8, D_80185BC9, D_80185BCA, D_80185BCB, D_80185BCC, D_80185BCD, D_80185BCE, D_80185BCF, D_80185BD0;
+    extern Rec9 D_80185B28; extern unsigned char D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
+    extern Rec9 D_80185B28; extern unsigned char D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
+    extern Rec9 D_80185B28; extern unsigned char D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
+    extern Rec9 D_80185B28; extern unsigned char D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
+    extern Rec9 D_80185B28; extern unsigned char D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
+    extern Rec9 D_80185B28; extern unsigned char D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
+    extern Rec9 D_80185B28; extern unsigned char D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
+    extern Rec9 D_80185B28; extern unsigned char D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
+    extern Rec9 D_80185B28; extern unsigned char D_80185B29, D_80185B2A, D_80185B2B, D_80185B2C, D_80185B2D, D_80185B2E, D_80185B2F, D_80185B30;
+    extern Rec9 D_80185BC8;
+    extern Rec9 D_80185BC8; extern unsigned char D_80185BC9, D_80185BCA, D_80185BCB, D_80185BCC, D_80185BCD, D_80185BCE, D_80185BCF, D_80185BD0;
+    extern Rec9 D_80185BC8; extern unsigned char D_80185BC9, D_80185BCA, D_80185BCB, D_80185BCC, D_80185BCD, D_80185BCE, D_80185BCF, D_80185BD0;
+    extern Rec9 D_80185BC8; extern unsigned char D_80185BC9, D_80185BCA, D_80185BCB, D_80185BCC, D_80185BCD, D_80185BCE, D_80185BCF, D_80185BD0;
+    extern Rec9 D_80185BC8; extern unsigned char D_80185BC9, D_80185BCA, D_80185BCB, D_80185BCC, D_80185BCD, D_80185BCE, D_80185BCF, D_80185BD0;
+    extern Rec9 D_80185BC8; extern unsigned char D_80185BC9, D_80185BCA, D_80185BCB, D_80185BCC, D_80185BCD, D_80185BCE, D_80185BCF, D_80185BD0;
+    extern Rec9 D_80185BC8; extern unsigned char D_80185BC9, D_80185BCA, D_80185BCB, D_80185BCC, D_80185BCD, D_80185BCE, D_80185BCF, D_80185BD0;
+    extern Rec9 D_80185BC8; extern unsigned char D_80185BC9, D_80185BCA, D_80185BCB, D_80185BCC, D_80185BCD, D_80185BCE, D_80185BCF, D_80185BD0;
+    extern Rec9 D_80185BC8; extern unsigned char D_80185BC9, D_80185BCA, D_80185BCB, D_80185BCC, D_80185BCD, D_80185BCE, D_80185BCF, D_80185BD0;
     unsigned char v, t;
     unsigned char *p, *p2, *p3, *p4, *p5, *p6, *p7, *p8, *p9;
 
-    p = &D_80185B28; v = *p; t = D_80185BC8;
+    p = D_80185B28.c; v = *p; t = D_80185BC8.c[0];
     if (v != t) { if (v < t) *p = v + 8; else *p = v - 8; }
     p2 = &D_80185B29; v = *p2; t = D_80185BC9;
     if (v != t) { if (v < t) *p2 = v + 8; else *p2 = v - 8; }
@@ -1175,7 +1175,7 @@ extern void func_8013CF68(void);
 void func_8013D3D4(int param_1, int param_2)
 {
 
-    extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+    extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
     extern void *D_801841A0;
     extern u32 *D_801841A4;
     extern void *D_801841A8;
@@ -1189,7 +1189,7 @@ void func_8013D3D4(int param_1, int param_2)
     extern u8 D_8017EC14[];
     extern u8 D_8017EC94[];
     extern u8 D_8017EB6C[];
-    u8 *p = guess_g_PlayerRecord;
+    u8 *p = &guess_g_PlayerRecord;
 
     D_801841D0 = param_2;
     D_801841D4 = (param_2 >> 2) & 3;
@@ -1250,7 +1250,7 @@ void func_8013D53C(void *arg0v) {
     extern u8 D_80185BEC;
     extern u8 D_80185B10;
     extern u8 D_80185B31;
-    extern u8 D_80185BC8;
+    extern Rec9 D_80185BC8;
     extern s32 D_80185BF0;
     extern s32 D_801841CC;
     extern s32 D_801841C8;
@@ -1265,7 +1265,7 @@ void func_8013D53C(void *arg0v) {
 
     extern u8 D_8017ECEC[];
     extern u8 D_8017ECF0[];
-    extern unsigned char D_80185B28;
+    extern Rec9 D_80185B28;
     extern s16 *D_801841AC;
     extern s32 D_801841DC;
     extern s32 D_801841E0;
@@ -1292,8 +1292,8 @@ void func_8013D53C(void *arg0v) {
     D_80185B10 = b2;
     D_80185B31 = b2;
 
-    (*(Rec9 *)&D_80185B28) = D_8017ECB0[D_801841B8];
-    (*(Rec9 *)&D_80185BC8) = *(Rec9 *)(&D_80185B10 + 0x18);  /* same addr as (*(S9 *)&D_80185B28); distinct sym defeats cse, keeps %hi/%lo */
+    D_80185B28 = D_8017ECB0[D_801841B8];
+    D_80185BC8 = *(Rec9 *)(&D_80185B10 + 0x18);  /* same addr as (*(S9 *)&D_80185B28); distinct sym defeats cse, keeps %hi/%lo */
 
     D_80185BF0 = 1;
     D_801841CC = -1;
@@ -1606,15 +1606,15 @@ void func_8013DD68() {
     s32 tail[1]; /* T21.c18: frame tail of the 0x68 env buffer (never touched); split 1+2 keeps 4-byte placement */
     s32 tail2[2];
     Unkstruct_8012956C *pbase;
-    u8 *base;
+
 
     pbase = guess_g_RenderWork;
     puVar16 = (*(u16 * *)&D_801841AC);
     p = (*(u32 * *)&D_800A5E60);
     uVar1 = *puVar16;
     puVar16 = puVar16 + 1;
-    base = (u8 *)pbase + (u32)D_800AF7B8 * 0x5C;
-    buf = *(DrawEnv_8013DD68 *)(base + 0x38);
+
+    buf = pbase->env[(u32)D_800AF7B8];
     *((u8 *)&buf + 0x18) = 0;
     SetDrawEnv(p, &buf);
     setaddr(p, LOWU(*OTE));

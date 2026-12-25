@@ -11,7 +11,7 @@ void func_801377B4(s32 a0, s32 a1, s32 a2) {
     struct S8013A0A4 *v1;
     func_80137840(s2);
     s2->field_4 = 1;
-    s2->unk0 = s1;
+    s2->unk0.val = s1;
     s2->field_8 = (s16)s0;
     if ((s0 & 0x2000) == 0) {
         p = &D_80127524;

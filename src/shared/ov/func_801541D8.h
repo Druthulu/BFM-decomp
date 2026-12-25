@@ -5,7 +5,7 @@ extern void func_80154218(Unkstruct_80126B58 *a0, s32 a1, s32 a2);
  * Confidence medium, xref chain: +0xB4 != (+0xB0)[a1] -> func_80154218: +0xB4 = list, +0xBC/+0xBD = a2, +0xDC = func_801549F8(..); guess_SetAnim is the same from index 0
  * Names ledger: config/names.tsv guess_SetAnimFromIndex */
 void guess_SetAnimFromIndex(Unkstruct_80126B58 *a0, s32 a1, s32 a2) {
-    if (a0->unkB4.val != ((s32 *)a0->unkB0.p)[a1]) {
+    if (a0->unkB4.val != a0->unkB0.p[a1]) {
         func_80154218(a0, a1, a2);
     }
 }

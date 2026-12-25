@@ -6,7 +6,7 @@ void func_80176218(s32 param_1)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+    extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 
     extern u16 D_8011F82A;
     extern u16 guess_g_HudShownHp; // Names ledger: config/names.tsv guess_g_HudShownHp
@@ -17,7 +17,7 @@ void func_80176218(s32 param_1)
     Unkstruct_8011F7A8 *st = &guess_g_HudState;   /* $s3 */
     Unkstruct_80078E78 *cach = &st->unk48;     /* $s1 */
     Unkstruct_80078E78 *flag = &st->unkE0;          /* $s2 */
-    Unkstruct_80078E78 *cur = (Unkstruct_80078E78 *)guess_g_PlayerRecord; /* $s5 */
+    Unkstruct_80078E78 *cur = &guess_g_PlayerRecord; /* $s5 */
     u8 buf[24];
     s32 ne;
     s32 t;

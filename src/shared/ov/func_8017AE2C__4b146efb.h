@@ -2,37 +2,37 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8017AE2C(Unkstruct_801202A0 *param_1) {
     Unkstruct_801202A0 *pv = param_1;
-    s16 *g = &D_8018FA80;
+    WalkOrder_80178D40 *g = &D_8018FA80;
 
-    switch (g[0]) {
+    switch (g->kind) {
     case 0:
     default:
         return;
     case 1:
-        g[1] = (u16)g[1] - 1;
-        if (g[1] <= 0) {
-            pv->unk20.h->unk10.w.unk12.u = (u16)g[2];
+        g->timer = (u16)g->timer - 1;
+        if (g->timer <= 0) {
+            pv->unk20.h->unk10.w.unk12.u = (u16)g->yaw;
             goto reset_both;
         }
         {
-            s32 r = guess_GetAngleStepToward(pv->unk20.h->unk10.w.unk12.s, g[2], 6);
+            s32 r = guess_GetAngleStepToward(pv->unk20.h->unk10.w.unk12.s, g->yaw, 6);
             pv->unk20.h->unk10.w.unk12.u =
                 pv->unk20.h->unk10.w.unk12.u + r;
         }
         return;
     case 2:
-        guess_SetForwardVelocity(pv, (s32)g[4] << 8);
+        guess_SetForwardVelocity(pv, (s32)g->speed << 8);
         guess_ApplyAccelAndVelocity(pv);
         pv->unk8.i.hi.u -= 8;
         guess_SnapActorToGround((u8 *)pv);
         break;
     case 3:
-        if (g[1] != 0) {
-            if (g[5] != 0) {
+        if (g->timer != 0) {
+            if (g->walk != 0) {
                 void *p = (void *)((u8 *)pv + 4);
                 if ((s16)func_80012A60(pv->unk20.h->unk10.w.unk12.s,
-                                       (s16)guess_YawToPoint(p, &g[6])) < 0x100) {
-                    g[1] = 0;
+                                       (s16)guess_YawToPoint(p, &g->target)) < 0x100) {
+                    g->timer = 0;
                 }
                 pv->unk20.h->unk10.w.unk12.s =
                     guess_YawToPoint(p, &D_8018FA8C);
@@ -42,22 +42,22 @@ void func_8017AE2C(Unkstruct_801202A0 *param_1) {
                 guess_SnapActorToGround((u8 *)pv);
                 /* &D_8018FA80+0xC == &D_8018FA8C; distinct rtx defeats gcc's address-CSE
                    so BE98's arg rematerializes instead of sharing the store's reg (byte-gate). */
-                if (guess_DistSqXZToPoint(pv, (u16 *)((s32)&D_8018FA80 + 0xC)) < 0x101) {
-                    D_8018FA80 = 0;
+                if (guess_DistSqXZToPoint(pv, &D_8018FA80.target) < 0x101) {
+                    D_8018FA80.kind = 0;
                     D_8018FA82 = 0;
                 }
             }
             {
-                s32 t = guess_YawToPoint((void *)((u8 *)pv + 4), &g[6]);
-                s32 r = guess_GetAngleStepToward(pv->unk20.h->unk10.w.unk12.s, t, g[3]);
+                s32 t = guess_YawToPoint((void *)((u8 *)pv + 4), &g->target);
+                s32 r = guess_GetAngleStepToward(pv->unk20.h->unk10.w.unk12.s, t, g->turnStep);
                 pv->unk20.h->unk10.w.unk12.u =
                     pv->unk20.h->unk10.w.unk12.u + r;
             }
-            g[1] = (u16)g[1] - 1;
-            if (g[1] > 0) {
+            g->timer = (u16)g->timer - 1;
+            if (g->timer > 0) {
                 return;
             }
-            g[1] = 0;
+            g->timer = 0;
             return;
         }
         pv->unk20.h->unk10.w.unk12.s =
@@ -67,20 +67,20 @@ void func_8017AE2C(Unkstruct_801202A0 *param_1) {
         pv->unk8.i.hi.u -= 8;
         guess_SnapActorToGround((u8 *)pv);
         /* see note above: distinct rtx for the same address defeats address-CSE. */
-        if (guess_DistSqXZToPoint(pv, (u16 *)((s32)&D_8018FA80 + 0xC)) < 0x101) {
-            D_8018FA80 = 0;
+        if (guess_DistSqXZToPoint(pv, &D_8018FA80.target) < 0x101) {
+            D_8018FA80.kind = 0;
             D_8018FA82 = 0;
         }
         return;
     case 4:
         guess_ApplyAccelAndVelocity(pv);
     }
-    g[1] = (u16)g[1] - 1;
-    if (g[1] > 0) {
+    g->timer = (u16)g->timer - 1;
+    if (g->timer > 0) {
         return;
     }
 reset_both:
-    g[0] = 0;
-    g[1] = 0;
+    g->kind = 0;
+    g->timer = 0;
     return;
 }

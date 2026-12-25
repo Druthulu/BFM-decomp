@@ -15,7 +15,7 @@ void func_801594E8(Unkstruct_80126B58 *param_1, s32 param_2)
     extern u8 D_800D3A20[];
 
 
-    Unkstruct_80078E78 *p = guess_g_PlayerRecord;
+    Unkstruct_80078E78 *p = &guess_g_PlayerRecord;
 
     func_80175454();
     switch (param_2) {

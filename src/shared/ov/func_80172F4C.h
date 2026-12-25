@@ -4,7 +4,7 @@ extern void func_8017303C(void *);
 extern void guess_SetTexAnim(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_80174650(Unkstruct_80126B58 *_arg0);
 extern u8 D_800D47F4[];
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern SVECTOR D_80126B30;
 void func_80172F4C(void) {
     func_8017303C(D_800D47F4);

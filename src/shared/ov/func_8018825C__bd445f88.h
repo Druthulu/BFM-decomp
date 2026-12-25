@@ -29,7 +29,7 @@ void func_8018825C(Unkstruct_801202A0 *param_1) {
             entity->unkC.i.hi.u -= 0x300;
             entity->blkDC.f.unkDC.val += 0x1E;
             entity->unkFC.s = 0;
-            *(s32 *)((u8 *)entity + 0x64) = ((s32)param_1->unk64);
+            entity->unk64 = param_1->unk64;
             guess_SnapActorToGround((u8 *)entity);
         }
     }

@@ -226,7 +226,7 @@ extern int func_8012ACE0(Unkstruct_801202A0 *a0);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
 extern void guess_StartActorSequence_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012A8E8(void);
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u16 D_801270C0;
 extern void func_8012A988(Unkstruct_801202A0 *a0);
 extern void func_8012A908(void);
@@ -342,7 +342,7 @@ extern s32 func_8012CBF4(s32 a0);
 extern s32 func_8012CC1C(s32 arg0, s32 arg1);
 extern s32 func_8012CC40(s32 arg0, s32 arg1);
 extern s32 func_8012CC64(s32 a0, s32 a1);
-extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
@@ -695,8 +695,8 @@ extern void guess_CloseTextWindow0(void);
 extern s32 D_80126A3C;
 extern s32 guess_GetTextWindowResult(struct S8013A0A4 *a0);
 extern void func_80139A34(s32 a0);
-extern s32 D_80127530[4];
-extern void func_80139A44(s32 a0, u16 a1);
+extern u8 *D_80127530[4];
+extern void func_80139A44(u8 *a0, u16 a1);
 extern void func_80139A68(s32 a0, u16 a1);
 extern void func_80139A8C(struct S8013A0A4 *a0);
 extern s16 D_8012811A;
@@ -1144,7 +1144,7 @@ s32 func_8013F350(void) {
 
 extern void  func_80140E6C(void);
 extern void  func_80140F00(void);
-extern s32 * func_80140958(s32 * ot, int i, int n);
+extern Sp_80175DA8 *func_80140958(Sp_80175DA8 *ot, int i, int n);
 extern int   func_80141100(int);
 extern s16   guess_GetMenuPanelCursorIndex(s16);
 extern s32   func_8013FFD8(s16, s32, s32 *);
@@ -1189,7 +1189,7 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
 
     func_80140E6C();
     func_80140F00();
-    ot = func_80140958((s32 *)guess_g_MenuPacketPtr, arg0, arg1);
+    ot = (s32 *)func_80140958((Sp_80175DA8 *)guess_g_MenuPacketPtr, arg0, arg1);
     if (guess_g_MenuPanel < 6) {
         ot = (s32 *)func_80141100((int)ot);
     }
@@ -1617,7 +1617,7 @@ void func_801407F4(void)
 
 
 extern s16 guess_GetMenuPanelCursorIndex(s16);
-extern s32 *func_80140D68(s32 *, Prim4 *, s32, s32, s32);
+extern Sp_80175DA8 *func_80140D68(Sp_80175DA8 *, Prim4 *, s32, s32, s32);
 /* func_80140958 -- MATCH (260 ins), verified by
  *   python3 tools/match_one.py func_80140958 --c .run/near6/wave23/func_80140958.c \
  *       --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077
@@ -1633,8 +1633,8 @@ extern s32 *func_80140D68(s32 *, Prim4 *, s32, s32, s32);
  *        assignments, which is what puts `move a3,v1 / sll t3,v1,2` ahead of them in
  *        sched1's backward LUID tie-break.
  */
-s32 *func_80140958(ot, i, n)
-s32 *ot;
+Sp_80175DA8 *func_80140958(ot, i, n)
+Sp_80175DA8 *ot;
 s16 i;
 s16 n;
 {
@@ -1713,7 +1713,7 @@ u32 mhi;
           s16 j;
           s32 k;
           s32 t3v;
-          u8 *q = ((u8 *) ot) + 0x14;
+          u8 *q = (u8 *) (ot + 1);
           register s16 size __asm__("$2");  // !FAKE: pin $2 size — a hard reg is may_not_optimize (loop.c:596), so scan_loop (loop.c:649) cannot hoist the in-loop li 8 (P36 S103 c48 minimum-lever) wall:greg-copy-pref
           j = 0;
           k = m;
@@ -1742,7 +1742,7 @@ u32 mhi;
               q[-7] = 0x38;
               *((s16 *) (q - 10)) = (*e) + 3;
             }
-            *((u32 *) ot) = 0x4000000;
+            ot->tag = 0x4000000;
             q[-8] = 0x78;
             *((u32 *) (q - 0x10)) = 0x64808080;
             *((s16 *) (q - 6)) = 0x4056;
@@ -1750,7 +1750,7 @@ u32 mhi;
             size = 8;
             *((s16 *) (q - 2)) = size;
             *((s16 *) (q - 4)) = size;
-            *((u32 *) ot) = ((*((u32 *) ot)) & mhi) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & m24);
+            ot->tag = (ot->tag & mhi) | (LOWU(aFrontOrderingTables[*pb].unk4.v0.org[2]) & m24);
             {
 u32 *op;
 u32 w;
@@ -1761,7 +1761,7 @@ u32 w;
               op[2] = w;
             }
             q += 0x14;
-            ot += 5;
+            ot++;
             __asm__ __volatile__("" :: "r"(j));  // !FAKE: keepalive j — +3 depth-3 refs so allocno_compare (global.c:587-609) ranks j 14/76 over k 13/75 and j takes $a2 (P36 S103 c48 minimum-lever) wall:greg-copy-pref
           }
 

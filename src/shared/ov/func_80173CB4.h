@@ -27,7 +27,7 @@ void func_80173CB4(Unkstruct_80126B58 *a0) {
         return;
     }
     func_8014706C((void *)s0);
-    switch ((u8)(*(u8 *)&D_80126B38)) {
+    switch ((u8)D_80126B38.vx) {
     case 0:
         guess_SetAnimScript((s32 *)s0, (s32)&D_800D5DA8);
         s0->unk200 = 0x20;

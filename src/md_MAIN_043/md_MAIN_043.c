@@ -363,13 +363,13 @@ extern s32 func_8014C308(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1, s32 a2,
 extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
 extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern s32 func_8014C3A4(void *a0, s32 a1, s32 a2, s32 a3);
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 
 void func_800CD31C(s32 arg0) {
     SVECTOR sp10;
     u8 *p = guess_g_ObjectTable;
 
-    if (p < guess_g_ObjectTable + 0x6480) {
+    if (p < guess_g_ObjectTable + 0x60) {
         u8 *end = p + 0x6480;
         do {
             if (func_8014C308(arg0, (s32)p, 0x22, 0)) {

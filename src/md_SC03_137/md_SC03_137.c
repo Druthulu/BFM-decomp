@@ -175,7 +175,7 @@ extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 
 void func_801E2B1C(Unkstruct_80126948 *param_1, s16 *param_2) {
 
-    extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern s16 D_801E2FF4[];
     extern u16 D_801E2FF8[];
 

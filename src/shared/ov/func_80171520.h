@@ -11,7 +11,7 @@ void func_80171520(Unkstruct_80126B58 *a0) {
     GsF_LIGHT *v1;
     Unkstruct_8001C9D0 *p;
     func_801719A4(a0, 1);
-    v1 = (GsF_LIGHT *)D_8011F738;
+    v1 = D_8011F738;
     *(B16 *)&v1[0] = D_800A5E88;
     *(B16 *)&v1[1] = D_800A5E98;
     *(B16 *)&v1[2] = D_800A5EA8;

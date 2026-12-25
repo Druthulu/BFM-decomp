@@ -7,7 +7,7 @@ void func_80165CA0(void) {
     s32 off;
     u16 *q;
     Unkstruct_8011D030 *a1; s32 base;
-    short *p;
+    Unkstruct_800B5BD8 *p; Unkstruct_8001C9D0 *m;
     short v;
     short w;
     s32 t;
@@ -20,19 +20,19 @@ void func_80165CA0(void) {
     do {
         base = (s32)&guess_g_SmallObjectPool; 
         a1 = (Unkstruct_8011D030 *)(off + base);
-        p = a1->unk20.p;
+        p = a1->unk20.s;
         if (p != 0) {
             MATRIX *q2;
-            if ((u16)*p == 1) {
-                v = a1->unk4.i.hi.s; p[4] = v;  *(int *)(p + 0x24) = v;
-                v = a1->unk8.i.hi.s; p[5] = v;  *(int *)(p + 0x26) = v;
-                w = a1->unkC.i.hi.s; p[6] = w; t = p[0x16] | 1; p[0x16] = t; *(int *)(p + 0x28) = w;
-            } else if ((q2 = (MATRIX *)(*(int *)(p + 0x1a))) != 0) {
-                v = a1->unk4.i.hi.s; p[4] = v;  q2->t[0] = v;
-                v = a1->unk8.i.hi.s; p[5] = v; q2 = (MATRIX *)(*(int *)(p + 0x1a));  q2->t[1] = v;
-                v = a1->unkC.i.hi.s; p[6] = v; q2 = (MATRIX *)(*(int *)(p + 0x1a)); q2->t[2] = v;
+            if (p->head.unk0.u == 1) {
+                m = p; v = a1->unk4.i.hi.s; p->head.unk8.w.unk8.s = v;  m->unk34.f.unk48 = v;
+                v = a1->unk8.i.hi.s; p->head.unk8.w.unkA.s = v;  m->unk34.f.unk4C = v;
+                w = a1->unkC.i.hi.s; p->head.unk8.w.unkC.s = w; t = p->head.unk2C.s | 1; p->head.unk2C.s = t; m->unk34.f.unk50 = w;
+            } else if ((q2 = p->unk34.mat) != 0) {
+                v = a1->unk4.i.hi.s; p->head.unk8.w.unk8.s = v;  q2->t[0] = v;
+                v = a1->unk8.i.hi.s; p->head.unk8.w.unkA.s = v; q2 = p->unk34.mat;  q2->t[1] = v;
+                v = a1->unkC.i.hi.s; p->head.unk8.w.unkC.s = v; q2 = p->unk34.mat; q2->t[2] = v;
             } else {
-                p[4] = a1->unk4.i.hi.s; p[5] = a1->unk8.i.hi.s; p[6] = a1->unkC.i.hi.s;
+                p->head.unk8.w.unk8.s = a1->unk4.i.hi.s; p->head.unk8.w.unkA.s = a1->unk8.i.hi.s; p->head.unk8.w.unkC.s = a1->unkC.i.hi.s;
             }
         }
         i = i + 1; off = off + 0x58;

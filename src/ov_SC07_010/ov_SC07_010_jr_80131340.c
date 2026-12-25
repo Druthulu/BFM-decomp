@@ -211,7 +211,7 @@ extern int func_8012ACE0(Unkstruct_801202A0 *a0);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
 extern void guess_StartActorSequence_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012A8E8(void);
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u16 D_801270C0;
 extern void func_8012A988(Unkstruct_801202A0 *a0);
 extern void func_8012A908(void);
@@ -225,7 +225,7 @@ extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
 extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_80013478(s32 a0, s32 a1);
 extern s32 func_8012AE00(Unkstruct_801202A0 *a0);
@@ -324,7 +324,7 @@ extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 extern s32 func_8012CC64(s32 a0, s32 a1);
 extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
-extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern void func_8012CFA8(s32 arg0);
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 extern void func_8012D3B4(s32 arg0, s32 arg1, s32 arg2);
@@ -560,7 +560,7 @@ extern void func_801312D0(s32 param_1, void *param_2);
 
 extern void func_801319E0(Unkstruct_801202A0 *arg0);
 extern s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
-extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern s32 func_8012CC64(s32 a0, s32 a1);
 extern int guess_HandleActorEventDefault(int, int);
 extern Unkstruct_801202A0 *guess_SpawnActorType1C(Unkstruct_801202A0 *arg0, s32 arg1);
@@ -638,7 +638,7 @@ void func_80131340(Unkstruct_801202A0 *a0)
             sp20.unk0.v1.unk2 += sp10.unk0.v1.unk2;
             sp20.unk0.v1.unk4 += sp10.unk0.v1.unk4;
             sp28 = sp20; /* load-bearing dead aggregate copy — gcc-2.7.2 has no aggregate DSE */
-            func_8012CEB0((s32)&sp18, (s32)&sp20, 1);
+            func_8012CEB0(&sp18, &sp20, 1);
             sp20.unk0.v1.unk0 -= sp10.unk0.v1.unk0;
             sp20.unk0.v1.unk2 -= sp10.unk0.v1.unk2;
             sp20.unk0.v1.unk4 -= sp10.unk0.v1.unk4;
@@ -1529,11 +1529,11 @@ s32 func_80133CD4(arg0, cmd, base, arr)
     extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
     extern u16 D_801152AE;
-    extern u8  D_801152B0;
+    extern SVECTOR D_801152B0;
     extern s32 guess_Vec3sDotAdd(Vec3s *a0, Vec3s *a1, s32 a2);
     extern s32 guess_PlaneDistBelowLimit(s16 *a0, Vec3s *a1, s32 a2, s16 *a3);
 
-    s16 *s3 = &((ElemK *)base)[cmd[1]].vx;
+    SVECTOR *s3 = &((ElemK *)base)[cmd[1]];
     s32 s6 = arr[cmd[2]];
     s32 s0var, s1var;
     s32 s2a;
@@ -1584,9 +1584,9 @@ s32 func_80133CD4(arg0, cmd, base, arr)
 
         {
             s32 *pw = D_80182564;
-            ((VECTOR *)pw)->vx = s3[0];
-            pw[1] = s3[1];
-            pw[2] = s3[2];
+            ((VECTOR *)pw)->vx = s3->vx;
+            pw[1] = s3->vy;
+            pw[2] = s3->vz;
         }
         s1var = -ret;
 
@@ -1629,14 +1629,14 @@ s32 func_80133CD4(arg0, cmd, base, arr)
             pb[1] = s0var >> 16;
             pb[2] = s2a >> 16;
             ret = guess_Vec3sDotAdd(s3, pb, s6);
-        } while (ret < ((s3[1] < -0xE00) ? 0x1800 : 0x2F00));
+        } while (ret < ((s3->vy < -0xE00) ? 0x1800 : 0x2F00));
     }
 
-    y = s3[1];
+    y = s3->vy;
     if (y >= -0xBCB) {
         D_80182550[3] = y;
         {
-            *(Blk8_SC07_010_80133CD4 *)&D_801152B0 = *(Blk8_SC07_010_80133CD4 *)s3;
+            D_801152B0 = *s3;
         }
         if (*(u8 *)cmd != 0)
             goto ret1;

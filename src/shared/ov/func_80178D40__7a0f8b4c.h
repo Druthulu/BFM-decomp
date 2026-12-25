@@ -71,17 +71,17 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
     extern s32 D_8018F958;
     extern s32 D_8018F95C[10];
     extern s32 D_8018F9C8;
-    extern s16 D_8018FA80;
+    extern WalkOrder_80178D40 D_8018FA80;
     extern s32 D_8018FAAC;
 
 
     SV3_80178D40 v10, v18, v20, v28, v30, v38, v40, v48;
     s32 out50[2];
     SV3_80178D40 v58, v60;
-    Unkstruct_80126B58 *pv = &(*(Unkstruct_80126B58*)&guess_g_PlayerActor);
+    Unkstruct_80126B58 *pv = &guess_g_PlayerActor;
     s32 i5b, i5c, fp5b, fp5c;
     s32 *q5b, *q5c, *p5c, *r5c;
-    SVECTOR *g = (SVECTOR *)(&D_8018FA80);
+    WalkOrder_80178D40 *g = &D_8018FA80;
 
     switch (arg1->op) {
     case 1:
@@ -144,11 +144,11 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         D_8018FB24 = 3;
         break;
     case 0x4D:
-        v10.vx = ((Unkstruct_801343C4 *)arg1->a.p)->unk0;
+        v10.vx = arg1->a.v->unk0;
         v10.vy = 0;
-        v10.vz = ((Unkstruct_801343C4 *)arg1->a.p)->unk4;
+        v10.vz = arg1->a.v->unk4;
         guess_RotTransSVWithObjMatrix(arg0, &v10, &v18);
-        v18.pad = ((Unkstruct_801343C4 *)arg1->a.p)->unk6.u;
+        v18.pad = arg1->a.v->unk6.u;
         func_80179D78(&v18);
         D_8018FB24 = 3;
         break;
@@ -306,66 +306,66 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         arg0->unk20.m->head.unk10.w.unk12.u = arg1->a.w;
         break;
     case 0x25:
-        g->vx = 1;
-        g->vz = arg0->unk20.m->head.unk10.w.unk12.u + arg1->a.uh[0];
-        g->vy = 0x1E;
+        g->kind = 1;
+        g->yaw = arg0->unk20.m->head.unk10.w.unk12.u + arg1->a.uh[0];
+        g->timer = 0x1E;
         D_8018FB24 = 3;
-        g->pad = arg1->a.uh[1];
+        g->turnStep = arg1->a.uh[1];
         break;
     case 0x48:
-        g->vx = 1;
-        g->vz = arg1->a.uh[0];
-        g->vy = 0x1E;
+        g->kind = 1;
+        g->yaw = arg1->a.uh[0];
+        g->timer = 0x1E;
         D_8018FB24 = 3;
-        g->pad = arg1->a.uh[1];
+        g->turnStep = arg1->a.uh[1];
         break;
     case 0x26:
-        g->vx = 1;
-        g->vz = func_8012B8A4(arg0);
-        g->vy = 0x1E;
+        g->kind = 1;
+        g->yaw = func_8012B8A4(arg0);
+        g->timer = 0x1E;
         D_8018FB24 = 3;
-        g->pad = arg1->a.w;
+        g->turnStep = arg1->a.w;
         break;
     case 0x3D:
         ((void(*)(void *, s32))guess_SetObjectPosAndYaw)(arg0, arg1->a.w);
         D_8018FB24 = 3;
         break;
     case 0x27:
-        g->vx = 2;
-        g[1].vx = arg1->a.uh[0];
+        g->kind = 2;
+        g->speed = arg1->a.uh[0];
         D_8018FB24 = 3;
-        g->vy = arg1->a.uh[1];
+        g->timer = arg1->a.uh[1];
         break;
     case 0x4F:
-        g[1].vy = 1;
-        g->vx = 3;
-        g[1].vz = arg1->a.uh[0];
+        g->walk = 1;
+        g->kind = 3;
+        g->target.vx = arg1->a.uh[0];
         D_8018FB24 = 3;
-        g[1].pad = arg0->unk8.i.hi.u;
-        g[2].vx = arg1->a.uh[1];
-        g->vy = 0x10;
-        g->pad = 4;
+        g->target.vy = arg0->unk8.i.hi.u;
+        g->target.vz = arg1->a.uh[1];
+        g->timer = 0x10;
+        g->turnStep = 4;
         /* fallthrough */
     case 0x28:
-        g[1].vy = 0;
-        g->vx = 3;
-        g[1].vz = arg1->a.uh[0];
+        g->walk = 0;
+        g->kind = 3;
+        g->target.vx = arg1->a.uh[0];
         D_8018FB24 = 3;
-        g[1].pad = arg0->unk8.i.hi.u;
-        g[2].vx = arg1->a.uh[1];
-        g->vy = 0x10;
-        g->pad = 4;
+        g->target.vy = arg0->unk8.i.hi.u;
+        g->target.vz = arg1->a.uh[1];
+        g->timer = 0x10;
+        g->turnStep = 4;
         break;
     case 0x29:
         v20.vx = arg1->a.uh[0];
         v20.vy = arg0->unk8.i.hi.u;
         v20.vz = arg1->a.uh[1];
         guess_RotTransSVWithObjMatrix(arg0, &v20, &v28);
-        g[1].vy = 0;
-        g->vx = 3;
-        *(SV3_80178D40 *)((u8 *)g + 0xc) = v28;
-        g->vy = 0x10;
-        g->pad = 4;
+        g->walk = 0;
+        g->kind = 3;
+        g->target = v28;
+        g->timer = 0x10;
+        g->turnStep = 4;
         D_8018FB24 = 3;
         break;
     case 0x50:
@@ -373,17 +373,17 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         v30.vy = arg0->unk8.i.hi.u;
         v30.vz = arg1->a.uh[1];
         guess_RotTransSVWithObjMatrix(arg0, &v30, &v38);
-        g[1].vy = 1;
-        g->vx = 3;
-        *(SV3_80178D40 *)((u8 *)g + 0xc) = v38;
-        g->vy = 0x10;
-        g->pad = 4;
+        g->walk = 1;
+        g->kind = 3;
+        g->target = v38;
+        g->timer = 0x10;
+        g->turnStep = 4;
         D_8018FB24 = 3;
         break;
     case 0x2A:
-        g->vx = 4;
+        g->kind = 4;
         D_8018FB24 = 3;
-        g->vy = arg1->a.w;
+        g->timer = arg1->a.w;
         break;
     case 0x1E:
         func_8017B238(arg0, arg1->a.w);

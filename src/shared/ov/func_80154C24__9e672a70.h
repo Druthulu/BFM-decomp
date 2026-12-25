@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80154C24(Unkstruct_80126B58 *param_1, s32 *param_2, s32 *param_3) {
     u16 uVar2;
-    s32 iVar3;
+    union { s32 val; s32 *p; } iVar3; /* as unkD0 */
     s32 uVar5;
     s32 uVar6;
 
@@ -45,9 +45,9 @@ void func_80154C24(Unkstruct_80126B58 *param_1, s32 *param_2, s32 *param_3) {
         func_80154C24(param_1, param_2, param_3);
         break;
     case 5:
-        iVar3 = (u32)param_1->unkD8.u * 4 + param_1->unkD0.val; /* int sum: the shipped addu keeps the index first */
-        uVar5 = *(s32 *)(iVar3 + 4);
-        uVar6 = *(s32 *)(iVar3 + 8);
+        iVar3.val = (u32)param_1->unkD8.u * 4 + param_1->unkD0.val; /* int sum: the shipped addu keeps the index first */
+        uVar5 = iVar3.p[1];
+        uVar6 = iVar3.p[2];
         param_1->unkD4.u = 1;
         param_1->unkD8.s = (s8)uVar6;
         param_1->unkD0.val = uVar5;

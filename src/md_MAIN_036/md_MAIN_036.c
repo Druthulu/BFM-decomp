@@ -173,7 +173,7 @@ extern s16 D_800CC134;
 extern s16 D_800CC136;
 extern s16 D_800CC138;
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
-extern s32 guess_g_PlayerActor[]; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 rsin(s32);
 extern s32 func_80012DBC(s32, s32, s32, s32);
 extern u16 guess_GetPadPressed(Unkstruct_80126B58 *);
@@ -212,7 +212,7 @@ void func_800CB218(Ent_80164930_80164930 *arg0) {
         }
     }
 
-    if (D_800CC12C < 0x80 || (guess_GetPadPressed(guess_g_PlayerActor) & 0x20)) {
+    if (D_800CC12C < 0x80 || (guess_GetPadPressed(&guess_g_PlayerActor) & 0x20)) {
         evt = &D_800CC134;
         s1->unk80.val = (s32)evt;
         CAST_ALIAS(u16, (s32)s1, 0x2C) |= 0x80;
@@ -303,7 +303,7 @@ void func_800CB570(int param_1)
 }
 
 
-extern s32 guess_g_PlayerActor[]; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern void guess_ClearObjectAndSubObject(Ent_80164930_80164930 *);
 extern s32 func_80165A20(Unkstruct_80126B58 *a0);
 
@@ -406,7 +406,7 @@ void guess_FreeObjectAndSubObject_14(void) {
 
 
 void func_800CB794(s32 arg0) {
-    extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+    extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     extern s32 func_8014C308(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1, s32 a2, s32 a3);
     extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
@@ -417,7 +417,7 @@ void func_800CB794(s32 arg0) {
     s16 buf[4];
 
     p = guess_g_ObjectTable;
-    if ((s32)p < guess_g_ObjectTable + 0x6480) {
+    if ((s32)p < guess_g_ObjectTable + 0x60) {
         do {
             if (func_8014C308(arg0, (s32)p, 0x33, 0x4000) != 0) {
                 if (func_8014C278(arg0, (s32)p, 0xC0) != 0) {

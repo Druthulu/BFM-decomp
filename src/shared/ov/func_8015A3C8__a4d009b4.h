@@ -18,7 +18,7 @@ s32 func_8015A3C8(Unkstruct_80126B58 *arg0)
     s32 sv;
     Unkstruct_80078E78 *p;
 
-    p = guess_g_PlayerRecord;
+    p = &guess_g_PlayerRecord;
     if (currentLocationId == 0x302A) {
         min = -0xC0000;
         grav = -0x4000;

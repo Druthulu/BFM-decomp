@@ -8,7 +8,7 @@ void func_801598E0(Unkstruct_80126B58 *a0) {
         break;
     case 0x53:
     case 0x73:
-        a0->unkAE = *(u8 *)((u8 *)a0 + 0xae) | 0x8000;
+        a0->unkAE = (u8)a0->unkAE | 0x8000;
         break;
     }
     func_80159968((void *)a0);

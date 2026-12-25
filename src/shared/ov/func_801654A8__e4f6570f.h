@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_801654A8(Unkstruct_80126B58 *arg0)
 {
-    u8 *s1 = guess_g_PlayerRecord;
+    u8 *s1 = &guess_g_PlayerRecord;
 
     if (arg0->unk0 == 0x16) {
         return;

@@ -49,12 +49,12 @@ void func_800CAF10(Unkstruct_80126B58 *arg0) {
 
 
 void func_800CAF68(Unkstruct_80126B58 *arg0) {
-    extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+    extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
     extern Ent_80164930_80164930 *func_8014C088(void *a0, s32 a1);
     extern s32 guess_SpawnObject(s32 a0, void *a1, s32 a2, s32 a3, s32 sp5, s32 sp6, s32 sp7, s32 sp8);
     extern void guess_PlaySoundUnlessSkipped(s32 arg0);
     extern void func_800CB098(Unkstruct_80126B58 *a0);
-    Unkstruct_80078E78 *p = guess_g_PlayerRecord;
+    Unkstruct_80078E78 *p = &guess_g_PlayerRecord;
 
     if (func_8014C088(arg0, 0xB) == 0 || arg0->unkBE != 0) {
         func_800CB098(arg0);

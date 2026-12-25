@@ -21,9 +21,9 @@ LAB_ce00:
         param_1->unk174 = 0;
         return 0;
     }
-    *param_2 = param_1->unk98.u;
-    param_2[1] = param_1->unk9A - 3;
-    param_2[2] = param_1->unk9C;
+    *param_2 = param_1->unk98.u.vx;
+    param_2[1] = param_1->unk98.u.vy - 3;
+    param_2[2] = param_1->unk98.u.vz;
     if ((psVar4->unk5C.h.unk5C.u & 8) != 0) {
         param_3[1] = param_2[1] + 0xc;
         iVar3 = func_80135A4C(psVar4->unk20.val,

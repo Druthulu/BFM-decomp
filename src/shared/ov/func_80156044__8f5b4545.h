@@ -23,7 +23,7 @@ void func_80156044(Unkstruct_80126B58 *param_1, int param_2) {
     }
     uVar1 = func_8015616C(((s32)param_1), puVar4->unk0) & 0xffff;
     if (param_1->unk1A8 != 0) {
-        func_80156670(((s32)param_1), *(s32 *)puVar4, uVar1, puVar4->unk4,
+        func_80156670(((s32)param_1), LOW(puVar4->unk0), uVar1, puVar4->unk4,
                       puVar4->unkA, puVar4->unk12);
         if (puVar4->unk10 != 0) {
             func_801567BC(((s32)param_1));

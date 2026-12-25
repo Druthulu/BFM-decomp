@@ -5,7 +5,7 @@ extern s32 guess_TestGameFlag(s32 arg);
 extern int func_8014F74C(Unkstruct_80126B58 *arg0);
 extern u8 D_800D3918[];
 extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
-extern s16 D_801152B0;
+extern SVECTOR D_801152B0;
 extern s32 D_801152BC;
 s32 func_8014F4C0(Unkstruct_80126B58 *arg0)
 {
@@ -16,9 +16,9 @@ s32 func_8014F4C0(Unkstruct_80126B58 *arg0)
     if (arg0->unk140.v.pad != 0) {
         return KR_AS(int, func_8014F74C)();
     }
-    sp10.vx = arg0->unk88.u;
-    sp10.vy = arg0->unk8A.u;
-    sp10.vz = arg0->unk8C.u;
+    sp10.vx = arg0->unk88.u.vx;
+    sp10.vy = arg0->unk88.u.vy;
+    sp10.vz = arg0->unk88.u.vz;
     sp18.unk0 = x6 = arg0->unk4.i.hi.u;
     sp18.unk2 = xA = arg0->unk8.i.hi.u + 8;
     sp18.unk4 = xE = arg0->unkC.i.hi.u;

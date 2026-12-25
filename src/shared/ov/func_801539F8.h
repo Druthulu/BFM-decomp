@@ -25,9 +25,9 @@ s32 func_801539F8(Unkstruct_80126B58 *a0, void * a1)
     if (r3 != r2) {
         return 1;
     }
-    a0->unk88.s = buf2.vx;
-    a0->unk8A.s = buf2.vy;
-    a0->unk8C.s = buf2.vz;
+    a0->unk88.v.vx = buf2.vx;
+    a0->unk88.v.vy = buf2.vy;
+    a0->unk88.v.vz = buf2.vz;
     memcpy((void *)((s32)a0 + 0x90), (void *)((s32)a0 + 0x88), 8);
     return 0;
 }

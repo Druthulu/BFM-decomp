@@ -3,16 +3,16 @@
 extern void func_8016B234(Unkstruct_8011D030 *param_1);
 extern void guess_AddVelocityToPos_4(void *a0);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-void func_8016B114(S800D22E4 *arg0)
+void func_8016B114(Unkstruct_8011D030 *arg0)
 {
     Unkstruct_800B5BD8 *s1;
     u32 state;
     s32 cv;
-    s1 = (Unkstruct_800B5BD8 *)(*(s32 *)((u8 *)arg0 + 0x20));
-    if ((u32)*(s32 *)((u8 *)arg0 + 0x2C) < 6U) {
+    s1 = arg0->unk20.s;
+    if (arg0->unk2C.val.u < 6U) {
         KR_AS(void, func_8016B234)();
     }
-    state = *(u32 *)((u8 *)arg0 + 0x2C);
+    state = arg0->unk2C.val.u;
     switch (state) {
     case 6:
     case 7:
@@ -20,7 +20,7 @@ void func_8016B114(S800D22E4 *arg0)
         s1->head.unk24.b.unk26 = cv;
         s1->head.unk24.b.unk25.u = cv;
         s1->head.unk24.b.unk24.u = cv;
-        *(u16 *)((u8 *)arg0 + 0xA) = *(u16 *)((u8 *)arg0 + 0xA) - 2;
+        arg0->unk8.i.hi.u = arg0->unk8.i.hi.u - 2;
         break;
     case 1:
     case 5:
@@ -28,16 +28,16 @@ void func_8016B114(S800D22E4 *arg0)
         s32 r26;
         s32 r14;
         s32 r24;
-        guess_AddVelocityToPos_4((s32)arg0);
-        r26 = *(u16 *)((u8 *)arg0 + 0x26);
-        r14 = arg0->f14;
-        r24 = *(u16 *)((u8 *)arg0 + 0x24);
+        guess_AddVelocityToPos_4(arg0);
+        r26 = arg0->unk24.w.unk26.u;
+        r14 = arg0->unk14.val;
+        r24 = arg0->unk24.w.unk24.u;
         r26 += 1;
         r14 += 0x18000;
         r24 -= 0x10;
-        arg0->f14 = r14;
-        *(u16 *)((u8 *)arg0 + 0x26) = r26;
-        *(u16 *)((u8 *)arg0 + 0x24) = r24;
+        arg0->unk14.val = r14;
+        arg0->unk24.w.unk26.u = r26;
+        arg0->unk24.w.unk24.u = r24;
         break;
     }
     default:
@@ -45,21 +45,21 @@ void func_8016B114(S800D22E4 *arg0)
         s32 d26;
         s32 dA;
         s32 d24;
-        d26 = *(u16 *)((u8 *)arg0 + 0x26);
-        dA  = *(u16 *)((u8 *)arg0 + 0xA);
-        d24 = *(u16 *)((u8 *)arg0 + 0x24);
+        d26 = arg0->unk24.w.unk26.u;
+        dA  = arg0->unk8.i.hi.u;
+        d24 = arg0->unk24.w.unk24.u;
         d26 += 1;
         dA  -= 2;
         d24 -= 0x10;
-        *(u16 *)((u8 *)arg0 + 0xA) = dA;
-        *(u16 *)((u8 *)arg0 + 0x26) = d26;
-        *(u16 *)((u8 *)arg0 + 0x24) = d24;
+        arg0->unk8.i.hi.u = dA;
+        arg0->unk24.w.unk26.u = d26;
+        arg0->unk24.w.unk24.u = d24;
         break;
     }
     }
-    cv = *(s32 *)((u8 *)arg0 + 0x1C) - 1;
-    *(s32 *)((u8 *)arg0 + 0x1C) = cv;
+    cv = arg0->unk1C.s - 1;
+    arg0->unk1C.s = cv;
     if (cv == 0) {
-        ((void (*)(s32))guess_FreeSmallObject)((s32)arg0);
+        guess_FreeSmallObject(arg0);
     }
 }

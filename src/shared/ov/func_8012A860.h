@@ -5,7 +5,7 @@ extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 void func_8012A860(Unkstruct_801202A0 *a0, int a1) {
     int v0;
     register Unkstruct_801202A0 *p asm("$4");  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
-    *(int *)((char *)a0 + 0x90) = a1;
+    a0->unk90 = a1;
     v0 = func_8012ACE0(a0);
     p = (char *)a0;
     p->unk72 = p->unk72 | 0x200;

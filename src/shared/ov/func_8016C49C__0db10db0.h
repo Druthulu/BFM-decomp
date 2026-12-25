@@ -10,13 +10,13 @@ s32 func_8016C49C(Unkstruct_8011D030 *param_1_arg) {
 
     Unkstruct_8011D030 *param_1 = ((u16 *)param_1_arg);
     Unkstruct_801202A0 *iVar5;
-    int iVar6;
+    Unkstruct_801202A0 *iVar6;
     u16 sv[4];
     s32 mat[8];
     short sVar1;
 
     iVar5 = (Unkstruct_801202A0 *)param_1->unk30.val.s;
-    iVar6 = param_1->unk34.val;
+    iVar6 = param_1->unk34.act;
     param_1->unk24.w.unk28.u = iVar5->unk36.u;
     if ((param_1->unk2C.val.u & 0x8000) == 0) {
         short iVar4 = 0;
@@ -35,12 +35,12 @@ s32 func_8016C49C(Unkstruct_8011D030 *param_1_arg) {
         D_8018EDD8[5] = 0;
         D_8018EDD8[4] = 0;
         ((void(*)(void *, s32))guess_BuildCircle12Points)(D_8018EDD8, 10);
-        sv[0] = iVar5->unk4.i.hi.u - *(u16 *)(iVar6 + 6);
+        sv[0] = iVar5->unk4.i.hi.u - iVar6->unk4.i.hi.u;
         {
-            int t = *(u16 *)(iVar6 + 0xa) + 0x28;
+            int t = iVar6->unk8.i.hi.u + 0x28;
             sv[1] = iVar5->unk8.i.hi.u - t;
         }
-        sv[2] = iVar5->unkC.i.hi.u - *(u16 *)(iVar6 + 0xe);
+        sv[2] = iVar5->unkC.i.hi.u - iVar6->unkC.i.hi.u;
         VectorNormalSS(sv, sv);
         param_1->unk4.i.hi.u = iVar5->unk4.i.hi.u + ((s16)sv[0] >> 9);
         param_1->unk8.i.hi.u = iVar5->unk8.i.hi.u + (((s16)sv[1] >> 9) - 0x28);

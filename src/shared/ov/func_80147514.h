@@ -4,7 +4,7 @@ extern s32 guess_EaseToward(s32 a0, s32 a1, s32 a2);
 extern void func_800129CC(s32 a0, s32 a1);
 void func_80147514(Unkstruct_80126B58 *arg0) {
     SVECTOR buf; s32 tail[2];
-    buf = *(SVECTOR *)((u8 *)arg0 + 0x120);
+    buf = arg0->unk120;
     if (((u16)buf.vx | (u16)buf.vy | (u16)buf.vz) == 0) {
         buf.vy = -0xFFF;
     }

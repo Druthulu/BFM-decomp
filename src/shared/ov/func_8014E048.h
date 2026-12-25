@@ -16,7 +16,7 @@ s32 func_8014E048(Unkstruct_80126B58 *param_1, u16 * param_2, u16 * param_3)
     Unkstruct_80126B58 *p1;
     register s32 h __asm__("$4");   /* a0 — the b[0]-store copy temp (RC-4b) */  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
     register u16 *p3 __asm__("$7");   /* a3 — force the addu a3,a2 copy to materialize (RC-3) */  // !FAKE: pin $7 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
-    u16 *psVar11;
+    Unkstruct_801202A0 *psVar11;
     s32 sVar7;
     s16 sVar8;
     u32 uVar10;
@@ -39,28 +39,28 @@ s32 func_8014E048(Unkstruct_80126B58 *param_1, u16 * param_2, u16 * param_3)
         b[2] = t2;
         b[0] = -(short)dx;
         b[2] = -t2;
-        psVar11 = ((u16 *)p1->unk170);
-        if (*psVar11 != 0) {
-            if ((psVar11[0x2e] & 0x1000U) != 0) {
+        psVar11 = p1->unk170;
+        if (psVar11->unk0 != 0) {
+            if ((psVar11->unk5C.h.unk5C.u & 0x1000U) != 0) {
                 sVar8 = (s16)dz;
-                if (*(s32 *)(psVar11 + 0x2c) != 0) {
-                    if (((s32 (*)(s32, s32, u16 *))func_80135A4C)(*(s32 *)(psVar11 + 0x10), *(s32 *)(psVar11 + 0x2c), param_2) != 0) {
-                        s32 ndz = psVar11[3] - p1->unk4.i.hi.u;
-                        s32 ndx = psVar11[7] - p1->unkC.i.hi.u;
+                if (psVar11->unk58.s != 0) {
+                    if (((s32 (*)(s32, s32, u16 *))func_80135A4C)(psVar11->unk20.val, psVar11->unk58.s, param_2) != 0) {
+                        s32 ndz = psVar11->unk4.i.hi.u - p1->unk4.i.hi.u;
+                        s32 ndx = psVar11->unkC.i.hi.u - p1->unkC.i.hi.u;
                         sVar7 = (s16)ratan2((s32)sVar8, (s32)(s16)dx);
                         sVar8 = (s16)ratan2((s32)(s16)ndx, (s32)(s16)ndz);
                         if ((s16)func_80012A60(sVar7, sVar8) < 0x400) {
-                            a[0] = psVar11[3];
-                            a[1] = psVar11[5];
-                            a[2] = psVar11[7];
+                            a[0] = psVar11->unk4.i.hi.u;
+                            a[1] = psVar11->unk8.i.hi.u;
+                            a[2] = psVar11->unkC.i.hi.u;
                             b[0] = a[0] + b[0];
                             b[1] = a[1] + b[1];
                             b[2] = a[2] + b[2];
                             uVar10 = ((s32 (*)(s32, void *, void *))func_80133784)(0, a, b);
                             if ((uVar10 == 0) || (((uVar10 & 0x2000) != 0) && (((u16)guess_g_BoxHitNormalX.vx | (u16)guess_g_BoxHitNormalZ) == 0))) {
-                                psVar11[3] = b[0];
-                                psVar11[5] = b[1];
-                                psVar11[7] = b[2];
+                                psVar11->unk4.i.hi.u = b[0];
+                                psVar11->unk8.i.hi.u = b[1];
+                                psVar11->unkC.i.hi.u = b[2];
                             } else {
                                 p1->unk4.i.hi.u = *param_2;
                                 p1->unk8.i.hi.u = param_2[1] + 0x10;

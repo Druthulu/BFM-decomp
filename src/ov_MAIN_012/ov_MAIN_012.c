@@ -153,7 +153,7 @@ extern void func_801379FC(void);
 extern void func_8001212C(void);
 
 void func_801287B8(void) {
-    extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+    extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
     extern s32 D_80185C10;
     extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
     extern u8 D_800B9A64;
@@ -762,8 +762,8 @@ extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
 
 void func_8012ACA0(Unkstruct_801202A0 *arg0) {
 
-    extern M2C_UNK D_8017E6AC;
-    M2C_FIELD(arg0, M2C_UNK **, 0x90) = &D_8017E6AC;
+    extern Unkstruct_80185680_2 D_8017E6AC;
+    arg0->unk90 = &D_8017E6AC;
     arg0->unk94.s = 0;
     arg0->unk9C = 0;
     arg0->unk9A = 0;
@@ -1251,7 +1251,7 @@ s32 func_8012DDA4()
 
 s32 func_8012DE2C(s32 a0) {
 
-    extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+    extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     extern u8 * D_801840D4;
     extern u8 * D_801840D0;
 
@@ -1807,7 +1807,7 @@ void func_80130D0C(Unkstruct_801202A0 *a0) {
 
 
 extern s32 rand(void);
-extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern u16 g_PlayerHpMax;
 extern u16 g_PlayerHp;
 extern s16 D_8017E760[];
@@ -1819,7 +1819,7 @@ extern s16 D_8017E818[];
 void func_80130D48(Unkstruct_801202A0 *arg0)
 {
     s16 *tbl;
-    Unkstruct_80078E78 *p = guess_g_PlayerRecord;
+    Unkstruct_80078E78 *p = &guess_g_PlayerRecord;
     s32 val;
     s32 i;
     s32 j;

@@ -1,11 +1,11 @@
 /* func_8014C6F4 — shared body (overlay slot 0x80128158, h_exact 1ac65d84). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_8014C6F4(Unkstruct_80126B58 *a) {
-    extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+    extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
     extern s32 D_8011F9D0;
     extern s32 guess_GetPlayerControlScript(void);
     extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
-    u8 *p = guess_g_PlayerRecord;
+    u8 *p = &guess_g_PlayerRecord;
     u8 *e;
     u8 *lim;
     s32 want;
@@ -19,7 +19,7 @@ void func_8014C6F4(Unkstruct_80126B58 *a) {
     a->unk164 = a->unk20.h->unk10.m;
     if (guess_GetPlayerControlScript() != 0
         || (((a->unk44.u & 0x200) != 0) && a->unk1C3 == 0)) {
-        a->unk162 = 1;
+        a->unk15C.v.pad = 1;
         goto tail;
     }
     if (p[0x49] == 0x17) {
@@ -46,12 +46,12 @@ void func_8014C6F4(Unkstruct_80126B58 *a) {
 call:
     guess_CopyVec3HighHalves((s32)src, (s32 *)((u8 *)a + 0x15C));
 done:
-    a->unk162 = 0;
+    a->unk15C.v.pad = 0;
 tail:
-    if (a->unk15A.s == 0) {
-        a->unk154 = a->unk4.i.hi.u;
-        a->unk156 = a->unk8.i.hi.u;
-        a->unk158 = a->unkC.i.hi.u;
+    if (a->unk154.v.pad == 0) {
+        a->unk154.u.vx = a->unk4.i.hi.u;
+        a->unk154.v.vy = a->unk8.i.hi.u;
+        a->unk154.u.vz = a->unkC.i.hi.u;
     }
-    a->unk15A.u = 0;
+    a->unk154.u.pad = 0;
 }

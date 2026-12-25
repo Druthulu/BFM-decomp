@@ -7,6 +7,6 @@ void func_801723C4(Unkstruct_80126B58 *param_1, s32 param_2)
 {
     ((void (*)(void))func_801599A4)();
     ((void (*)(void *, int))guess_SetState)(param_1, 0xd);
-    *(int *)((u8 *)param_1 + 0x178) = param_2;
+    param_1->unk178 = param_2;
     func_8014A1B0(param_1, param_2);
 }

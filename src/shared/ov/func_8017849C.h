@@ -5,14 +5,14 @@ extern void func_8012A908(void);
 extern void func_8017869C(Unkstruct_801202A0 *a0);
 extern void func_80130D0C(Unkstruct_801202A0 *a0);
 extern void func_8013E370(void);
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u16 D_801270C0;
 extern s16 aD801270C0_s __asm__("D_801270C0");
 extern s32 D_8011DB08;
 void func_8017849C(void) {
     Unkstruct_801202A0 *p;
     s32 i;
-    p = (Unkstruct_801202A0 *)guess_g_ObjectTable;
+    p = guess_g_ObjectTable;
     func_801787D4();
     i = 0;
     func_8012A908();

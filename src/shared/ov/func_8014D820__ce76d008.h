@@ -3,7 +3,7 @@
 s32 func_8014D820(s32 a0, u16 *a1, u16 *a2)
 {
 
-    extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+    extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     extern u8 D_80180EC8[];
     extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
@@ -92,7 +92,7 @@ a0v = a0;
   desc.y = ty;
   if (currentLocationId != 0x3008)
   {
-    for (p = (Unkstruct_801202A0 *) guess_g_ObjectTable; p < (Unkstruct_801202A0 *) (guess_g_ObjectTable + 0x6480); p++)
+    for (p = guess_g_ObjectTable; p < guess_g_ObjectTable + 0x60; p++)
     {
       if (p == ent)
       {
@@ -129,7 +129,7 @@ a0v = a0;
     out[2].unk0 += pos.unk0;
     out[2].unk2 = pos.unk2;
     out[2].unk4 += pos.unk4;
-    for (p = (Unkstruct_801202A0 *) guess_g_ObjectTable; p < (Unkstruct_801202A0 *) (guess_g_ObjectTable + 0x6480); p++)
+    for (p = guess_g_ObjectTable; p < guess_g_ObjectTable + 0x60; p++)
     {
       if (p == ent)
       {

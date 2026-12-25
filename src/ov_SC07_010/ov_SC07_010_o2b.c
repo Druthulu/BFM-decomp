@@ -438,7 +438,7 @@ extern void func_8013CF68(void);
 void func_8013D3D4(int param_1, int param_2)
 {
 
-    extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+    extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
     extern void *D_801A6AA8;
     extern void *D_801A6AAC;
     extern void *D_801A6AB0;
@@ -452,7 +452,7 @@ void func_8013D3D4(int param_1, int param_2)
     extern u8 D_80182854[];
     extern u8 D_801828D4[];
     extern u8 D_801827AC[];
-    u8 *p = guess_g_PlayerRecord;
+    u8 *p = &guess_g_PlayerRecord;
 
     D_801A6AD8 = param_2;
     D_801A6ADC = (param_2 >> 2) & 3;

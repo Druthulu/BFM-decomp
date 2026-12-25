@@ -14,10 +14,10 @@ void func_8016BFD0(Unkstruct_8011D030 *a0, CVECTOR *a1, CVECTOR *a2, Unkstruct_8
     RenderHead *iVar5 = a0->unk20.h;
 
     a4->flags.u = 0x50000000;
-    a4->unk20.v3.w[0] = *(struct packed_word *)a1;
-    a4->unk20.v3.w[1] = *(struct packed_word *)a1;
-    a4->unk20.v3.w[2] = *(struct packed_word *)a2;
-    a4->unk20.v3.w[3] = *(struct packed_word *)a2;
+    a4->unk20.v1.unk0[0] = *a1;
+    a4->unk20.v1.unk0[1] = *a1;
+    a4->unk20.v1.unk0[2] = *a2;
+    a4->unk20.v1.unk0[3] = *a2;
 
     v1.x = a0->unk4.i.hi.u;
     v1.y = a0->unk8.i.hi.u;

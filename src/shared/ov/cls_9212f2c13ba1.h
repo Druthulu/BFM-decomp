@@ -3,7 +3,7 @@
  * rank 2 src/ov_SC05_006/ov_SC05_006_jr_8017BEBC.c:4403 rejected by type_census --check */
 void SHARED_FN(Unkstruct_801202A0 *a0)
 {
-    extern s32 D_800AE620;
+    extern MATRIX D_800AE620;
     extern void RotMatrixY(s32 a0, void *a1);
     extern void SetRotMatrix(void *a0);
     extern void SetTransMatrix(void *a0);
@@ -14,10 +14,10 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
     SV4_8017E2BC out;
     void *mp;
 
-    m = *(Mat32_8017E2BC *)&D_800AE620;
+    m = D_800AE620;
     mp = &m;
 
-    RotMatrixY(*(s16 *)(a0->unk20.p + 0x12), mp);
+    RotMatrixY(a0->unk20.h->unk10.w.unk12.s, mp);
 
     m.t[0] = a0->unkFE.s;
     m.t[1] = a0->unk8.i.hi.s;
@@ -28,7 +28,7 @@ void SHARED_FN(Unkstruct_801202A0 *a0)
 
     sv.vx = 0;
     sv.vy = 0;
-    sv.vz = *(u16 *)((s32)a0 + 0xE2);
+    sv.vz = a0->blkDC.f.extC.kcls_9212f2c13ba1.unkE2;
 
     RotTransSV(&sv, &sv, &out);
 

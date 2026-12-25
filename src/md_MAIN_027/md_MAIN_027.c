@@ -168,7 +168,7 @@ void func_800CB1A0(Unkstruct_80126B58 *a0) {
         func_801599A4(a0);
         func_80159B3C(a0);
     } else {
-        a0->unk15A.u = 1;
+        a0->unk154.u.pad = 1;
     }
 }
 
@@ -205,7 +205,7 @@ extern void func_801466B4(u16 a0, void *a1, s32 a2, s32 a3, s32 a4);
 extern void guess_NextStep(void *a0);
 extern void func_800CB7FC(s32 a0);
 
-extern u8 D_800CC150[];
+extern Base_CBA44_t D_800CC150;
 extern u8 D_800CC298[];
 
 void func_800CB2CC(Ent_80164930_80164930 *arg0) {
@@ -227,7 +227,7 @@ void func_800CB2CC(Ent_80164930_80164930 *arg0) {
         s0->head.unk10.w.unk12.u = h;
         guess_SetWaitTimer_2((s32 *)arg0, 0x20);
         guess_TransformPosByObjMatrix(s2, (u8 *)arg0 + 4);
-        arg0->unk58.w.unk58 = (u32)&D_800CC150[0];
+        arg0->unk58.box = &D_800CC150;
         arg0->unk60.u = 0;
         arg0->unk62.u = 0;
         arg0->unk64.u = 0;
@@ -251,7 +251,7 @@ void func_800CB3E0(Ent_80164930_80164930 *a0) {
     u16 w;
 
     s0 = (RenderHead *)((u8 *)a0->unk20.p);
-    func_800CB82C(a0, a0->unk58.w.unk58);
+    func_800CB82C(a0, a0->unk58.box);
 
     a0->unk8.i.hi.u -= 1;
 
@@ -313,7 +313,7 @@ void func_800CB4A4(Ent_80164930_80164930 *a0) {
         ap->unk18.w.unk18.u = ap->unk18.w.unk18.u - 0x40;
         ap->unk18.w.unk1A.u = ap->unk18.w.unk1A.u - 0x40;
     }
-    func_800CB82C(s1, s1->unk58.w.unk58);
+    func_800CB82C(s1, s1->unk58.box);
     if (guess_IsDirectionHeld(s3) != 0) {
         bak[1] = s1->unk10.q;
         guess_ClearMoveVector(s1);

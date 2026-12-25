@@ -3,7 +3,7 @@
 s32 func_80149FB0(Unkstruct_80126B58 *a0) {
     s32 *p = &D_80180E30[0];
     s32 v = *p;
-    u8 *q = &guess_g_PlayerRecord[0];
+    u8 *q = &guess_g_PlayerRecord;
     s32 loc;
 
     if (v != 0) {

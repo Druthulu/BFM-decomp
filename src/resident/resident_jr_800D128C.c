@@ -93,7 +93,7 @@ extern void func_800CF82C(void);
 extern void func_800CF840(void);
 extern u8 D_800AE6BF;
 extern s32 func_800CF854(s32 arg0);
-extern u16 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_800CF8B4(void);
 extern s32 func_800CF864(s32 arg0, s32 arg1);
 extern s32 func_800CF8CC(void);
@@ -221,7 +221,7 @@ extern void func_8014B944(s32, s32, s32);
 extern void func_8014BC0C(s32, s32);
 extern void func_8014B2A8(void);
 extern void guess_RequestSound(s32, s32);
-extern u16 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 
 s32 func_800D128C(s32 arg0, s32 arg1) {
     s16 ret = 3;
@@ -457,9 +457,9 @@ s32 func_800D1658(s32 arg0) {
 }
 
 
-
-s32 func_800D1714(void) { extern Blob36 D_80078E50;
-    return D_80078E50.unk0.v1.unk0;
+extern u16 D_80078E50;
+s32 func_800D1714(void) {
+    return D_80078E50;
 }
 
 extern s32 guess_g_CurrentEvent; // Names ledger: config/names.tsv guess_g_CurrentEvent
@@ -558,11 +558,11 @@ s32 func_800D17B8(s32 arg0) {
 
 
 extern s32 D_800AE6A8;
-
+extern u16 D_80078E50;
 void func_800D185C(Blob36 *arg0) {
     Dst *d = (Dst *)&D_800AE6A8;
-    u8 b3; extern Blob36 D_80078E50;
-    D_80078E50 = *arg0;
+    u8 b3; /* the symbol stays u16: as Blob36, func_800D1DB0, 1E28, 1EBC keep the member's address in a register (T22.c89) */
+    *(Blob36 *)&D_80078E50 = *arg0;
     d->b16 = arg0->unk0.v1.unk2;
     b3 = arg0->unk0.v1.unk3;
     d->w8 = (s32)arg0 | (d->w8 & 0x1000000);
@@ -922,9 +922,9 @@ extern void func_8001C0C8(void);
 extern void func_80015310(void);
 extern void func_80129258(void);
 extern void func_801378F0(void);
-
-void func_800D1D24(void) { extern Blob36 D_80078E50;
-    u16 v0 = D_80078E50.unk0.v1.unk0;
+extern u16 D_80078E50;
+void func_800D1D24(void) {
+    u16 v0 = D_80078E50;
     u16 old = D_800B9A0A;
     D_800B9A11 = 1;
     currentLocationId = v0;
@@ -937,18 +937,18 @@ void func_800D1D24(void) { extern Blob36 D_80078E50;
 }
 
 
-
-s32 func_800D1D94(void) { extern Blob36 D_80078E50;
-    return (s32)((D_80078E50.unk0.v1.unk0 & 0xF000) << 16) >> 16;
+extern u16 D_80078E50;
+s32 func_800D1D94(void) {
+    return (s32)((D_80078E50 & 0xF000) << 16) >> 16;
 }
 
 /* func_800D1DB0 — multi-exit, shared `return 2` tail. */
 extern s16 currentLocationId;
-/* D_80078E50 is a Blob36 (func_800D185C). Here, in func_800D1E28 and func_800D1EBC it is read twice: as its member gcc keeps the address in s0, as the u16 it does not. */
+extern u16 D_80078E50;
 extern s32 func_800CFC5C(s32);
 extern s32 func_800CFD68(s32);
 
-s32 func_800D1DB0(void) { extern u16 D_80078E50;
+s32 func_800D1DB0(void) {
     if (currentLocationId == 0x3005) {
         return 2;
     }
@@ -1025,8 +1025,8 @@ extern s32 func_800CFC5C(s32);
 extern s32 func_800CFD68(s32);
 extern s32 func_800168C4(s32);
 extern s32 func_800167F0(s32);
-
-s32 func_800D1EBC(void) { extern u16 D_80078E50;
+extern u16 D_80078E50;
+s32 func_800D1EBC(void) {
     s32 state;
     s16 loc = currentLocationId;
     u16 ret;

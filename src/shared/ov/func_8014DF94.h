@@ -10,10 +10,10 @@ s32 func_8014DF94(Unkstruct_80126B58 *arg0) {
     s32 u8C;
     s32 t;
     s32 t2;
-    u88 = arg0->unk88.u;
+    u88 = arg0->unk88.u.vx;
     a[0] = u88;
-    a[1] = arg0->unk8A.u - 0x10;
-    u8C = arg0->unk8C.u;
+    a[1] = arg0->unk88.u.vy - 0x10;
+    u8C = arg0->unk88.u.vz;
     a[2] = u8C;
     t = arg0->unk4.i.hi.u;
     b[0] = t;

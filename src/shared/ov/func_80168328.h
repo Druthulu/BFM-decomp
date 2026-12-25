@@ -8,7 +8,7 @@ void func_80168328(Unkstruct_8011D030 *arg0) {
     s32 a2;
     s32 a3;
     s32 v;
-    if (((*(s32 *)(arg0->unk34.val + 0x44) & 2) == 0) ||
+    if (((arg0->unk34.pl->unk44.s & 2) == 0) ||
         (v = arg0->unk1C.s - 1, arg0->unk1C.s = v, v == 0)) {
         a1 = 2;
         a3 = 0;

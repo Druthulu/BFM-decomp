@@ -19,7 +19,7 @@ void func_80133298(Unkstruct_801202A0 *a0)
     in[2] = D_80126B64;
     func_8012F0BC((s32 *)(a0->unk20.val + 0x34), in, tmp);
     guess_UpdateActorModelMatrix((s32)a0);
-    m = *(MATRIX *)(a0->unk20.val + 0x34);
+    m = a0->unk20.m->unk34.coord;
     func_8013339C((s16 *)&m, (s16 *)(a0->unk20.val + 0x18));
     func_8012F1A4((s32 *)&m, (s32)tmp, out);
     D_80126B5C_w = out[0];

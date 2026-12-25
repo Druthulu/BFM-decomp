@@ -13,7 +13,7 @@ int func_80161374(Unkstruct_80126B58 *param_1, unsigned int param_2) {
     }
     if ((param_2 & 0x4000) != 0) {
         if ((D_801152BC != 0) ||
-            (param_1->unk8.i.hi.s >= param_1->unk8A.s)) {
+            (param_1->unk8.i.hi.s >= param_1->unk88.v.vy)) {
             ((void (*)(void *))func_801599A4)(param_1);
             ((void (*)(void *))func_8015BF48)(param_1);
             return 1;

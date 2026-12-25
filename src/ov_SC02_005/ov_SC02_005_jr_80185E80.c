@@ -1205,7 +1205,7 @@ void func_80187664(s32 arg0)
  * func_8018A47C's D_801E2F28. */
 
 extern Blk8_80133CD4 D_801E2EF8;
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern void func_8018B16C(s32 a0, s32 a1, s32 a2);
 
 void func_801876B0(s32 arg0)
@@ -2487,7 +2487,7 @@ void func_80189268(s32 a0)
  */
 #include "common.h"
 
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u16 D_801964F4;
 extern u16 D_801964F6;
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
@@ -3150,7 +3150,7 @@ void func_8018A47C(s32 a0) {
 
 /* D_801E2F38: 16-byte, word-aligned blob -- copied with plain lw/sw. */
 
-/* (*(Blk20_8018A4C4 *)&D_800AE620): 32-byte MATRIX-shaped blob (9 x s16 rot + pad + 3 x s32 trans),
+/* D_800AE620: 32-byte MATRIX-shaped blob (9 x s16 rot + pad + 3 x s32 trans),
  * copied with plain lw/sw -- same shape as the TU's existing Blk20. */
 
 extern Blk8_80133CD4 D_801E2F30;
@@ -3187,7 +3187,7 @@ void func_8018A4C4(s32 a0)
             ((Unkstruct_8011DB30 *)s0)->unk8.i.hi.u = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk4C + *(u16 *)&blobA.vy;
             ((Unkstruct_8011DB30 *)s0)->unkC.i.hi.u = ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->unk34.f.unk50 + *(u16 *)&blobA.vz;
 
-            localMat = (*(Blk20_8018A4C4 *)&D_800AE620);
+            localMat = D_800AE620;
             RotMatrixY(i << 9, &localMat);
             ApplyMatrixLV((s32)&localMat, (s32)&blobB, (s32)(s0 + 0x10));
         }
@@ -3622,7 +3622,7 @@ void func_8018AF58(s32 a0)
         p = func_8012913C(0xC);
         if (p != NULL) {
             func_80129350((s32)p, a0);
-            localMatrix = (*(Mtx8_8018AF58 *)&D_800AE620);
+            localMatrix = D_800AE620;
             RotMatrixY(i << 9, &localMatrix);
             ApplyMatrixLV((s32)&localMatrix, (s32)&fixedVec, (s32)p + 0x10);
         }

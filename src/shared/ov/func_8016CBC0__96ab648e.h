@@ -20,7 +20,7 @@ short func_8016CBC0(void)
   short w3b;
   short count;
   short i;
-  mtx = (*(Mtx8_8016CBC0 *)&D_800AE620);
+  mtx = D_800AE620;
   count = 0;
   p1.flags.s = 0x50000000;
   p0.flags.s = 0x50000000;

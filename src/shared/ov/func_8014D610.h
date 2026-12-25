@@ -3,11 +3,11 @@
 extern s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 extern s32 func_8014C918(Unkstruct_80126B58 *a0, s32 a1);
 s32 func_8014D610(Unkstruct_80126B58 *param_1, s32 param_2, u16 *param_3) {
-    extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+    extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     Unkstruct_801202A0 *psVar4;
     s32 iVar2;
-    psVar4 = (Unkstruct_801202A0 *)guess_g_ObjectTable;
-    while (psVar4 < (Unkstruct_801202A0 *)(guess_g_ObjectTable + 0x6480)) {
+    psVar4 = guess_g_ObjectTable;
+    while (psVar4 < guess_g_ObjectTable + 0x60) {
         if (psVar4->unk0 != 0 && (psVar4->unk5C.h.unk5C.u & 0x400) != 0 &&
             psVar4->unk58.s != 0 &&
             psVar4->unk8.i.hi.s >= param_1->unk8.i.hi.s) {

@@ -1896,7 +1896,7 @@ extern void func_80132288(AnimPlayer_80132288 *a0, AnimStep_80132288 *a1, s32 a2
 extern void func_8014CBD8(void);
 extern void func_801A3114(s32 *a0);
 
-extern s32 guess_g_PlayerActor[4]; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u16 D_80126CE0; extern s16 aD80126CE0_s __asm__("D_80126CE0");
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s16 D_801AFB90;
@@ -1915,7 +1915,7 @@ void func_801A2F34(Unkstruct_801202A0 *a0) {
     s32 v0;
 
     v1 = a0->blkDC.f.extC.kSC07_004_801A2D78.unkE6.s;
-    s2 = guess_g_PlayerActor;
+    s2 = &guess_g_PlayerActor;
     if (v1 == 0) {
         p = &D_801F872A;
         *p = (s16)D_80126CE0 >> 1;
@@ -2480,7 +2480,7 @@ extern void ApplyRotMatrixLV(void *in, void *out);
 extern s16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern s16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
-extern s32 guess_g_PlayerActor[4]; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 D_801F8864;
 
 void func_801A3B18(Unkstruct_801202A0 *param_1)
@@ -2522,7 +2522,7 @@ void func_801A3B18(Unkstruct_801202A0 *param_1)
     sv2.vy = (u16)guess_g_PlayerPosY;
     sv2.vz = (u16)guess_g_PlayerPosZ;
 
-    p = guess_g_PlayerActor;
+    p = &guess_g_PlayerActor;
     ang = (func_8012B70C((s16 *)&sv, (s16 *)&sv2) -
         param_1->unk20.m->head.unk10.w.unk12.u) & 0xFFF;
     if (ang >= 0x800) {
@@ -2570,7 +2570,7 @@ extern s32 func_8017267C(s32 *a0);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 
 extern s32 D_801F8864;
-extern s32 guess_g_PlayerActor[4]; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 D_80126B5C;
 extern s32 D_80126B64;
 
@@ -2601,7 +2601,7 @@ void func_801A3D60(s32 a0)
     s0 = r;
 
     if (D_801F8864 != 0 && s0 >= 0x101) {
-        if (func_8017267C(guess_g_PlayerActor) == 0) {
+        if (func_8017267C(&guess_g_PlayerActor) == 0) {
             buf[1] = 0;
             buf[0] = 0;
             buf[2] = D_801F8864;
@@ -4049,7 +4049,7 @@ void func_801A6184(Unkstruct_801202A0 *s2, s32 p1, s32 p2)
 }
 
 
-extern u16 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern void func_801A63A8(void *arg0);
 
 void func_801A6330(void) {

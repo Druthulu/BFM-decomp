@@ -8,7 +8,7 @@ void func_80162B1C(void) {
     s32 s2 = 0;
     s32 s1 = 0;
     Ent_80164930_80164930 *s0;
-    Unkstruct_800B5BD8 *a0;
+    Unkstruct_800B5BD8 *a0; Unkstruct_8001C9D0 *mo;
     MATRIX *p;
     s32 fp;
     void (*f)(void *);
@@ -25,36 +25,36 @@ void func_80162B1C(void) {
             } else {
                 ((void (*)(void *))func_80162CC4)(s0);
             }
-            a0 = s0->unk20.s;
+            a0 = s0->unk20.s; mo = s0->unk20.p;
             if (a0 != 0) {
-                if (((RenderHead *)a0)->unk0.u == 1) {
+                if (a0->head.unk0.u == 1) {
                     s32 b0 = s0->unk4.i.hi.u;
-                    ((RenderHead *)a0)->unk8.w.unk8.s = b0;
-                    ((Unkstruct_8001C9D0 *)a0)->unk34.f.unk48 = (s16)b0;
+                    a0->head.unk8.w.unk8.s = b0;
+                    mo->unk34.f.unk48 = (s16)b0;
                     b0 = s0->unk8.i.hi.u;
-                    ((RenderHead *)a0)->unk8.w.unkA.s = b0;
-                    ((Unkstruct_8001C9D0 *)a0)->unk34.f.unk4C = (s16)b0;
+                    a0->head.unk8.w.unkA.s = b0;
+                    mo->unk34.f.unk4C = (s16)b0;
                     {
-                        s32 m = ((RenderHead *)a0)->unk2C.u | 1;
+                        s32 m = a0->head.unk2C.u | 1;
                         s32 c0 = s0->unkC.i.hi.u;
-                        ((RenderHead *)a0)->unk8.w.unkC.s = c0;
-                        ((RenderHead *)a0)->unk2C.u = m;
-                        ((Unkstruct_8001C9D0 *)a0)->unk34.f.unk50 = (s16)c0;
+                        a0->head.unk8.w.unkC.s = c0;
+                        a0->head.unk2C.u = m;
+                        mo->unk34.f.unk50 = (s16)c0;
                     }
                 } else if ((p = a0->unk34.mat) != 0) {
                     s32 b0 = s0->unk4.i.hi.u;
-                    ((RenderHead *)a0)->unk8.w.unk8.s = b0;
+                    a0->head.unk8.w.unk8.s = b0;
                     p->t[0] = (s16)b0;
                     b0 = s0->unk8.i.hi.u;
-                    ((RenderHead *)a0)->unk8.w.unkA.s = b0;
+                    a0->head.unk8.w.unkA.s = b0;
                     a0->unk34.mat->t[1] = (s16)b0;
                     b0 = s0->unkC.i.hi.u;
-                    ((RenderHead *)a0)->unk8.w.unkC.s = b0;
+                    a0->head.unk8.w.unkC.s = b0;
                     a0->unk34.mat->t[2] = (s16)b0;
                 } else {
-                    ((RenderHead *)a0)->unk8.w.unk8.s = s0->unk4.i.hi.u;
-                    ((RenderHead *)a0)->unk8.w.unkA.s = s0->unk8.i.hi.u;
-                    ((RenderHead *)a0)->unk8.w.unkC.s = s0->unkC.i.hi.u;
+                    a0->head.unk8.w.unk8.s = s0->unk4.i.hi.u;
+                    a0->head.unk8.w.unkA.s = s0->unk8.i.hi.u;
+                    a0->head.unk8.w.unkC.s = s0->unkC.i.hi.u;
                 }
             }
         }

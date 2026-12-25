@@ -3,7 +3,7 @@
 extern s32 func_80150170(Unkstruct_80126B58 *e);
 extern s32 func_8014FE60(Unkstruct_80126B58 *e);
 void func_8014FDF4(Unkstruct_80126B58 *a0) {
-    if (a0->unk4.i.hi.s != a0->unk88.s || a0->unk8.i.hi.s != a0->unk8A.s || a0->unkC.i.hi.s != a0->unk8C.s) {
+    if (a0->unk4.i.hi.s != a0->unk88.v.vx || a0->unk8.i.hi.s != a0->unk88.v.vy || a0->unkC.i.hi.s != a0->unk88.v.vz) {
         func_80150170(a0);
     } else {
         func_8014FE60(a0);

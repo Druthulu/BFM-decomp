@@ -176,11 +176,11 @@ void func_800CCEEC(Unkstruct_80126B58 *arg0) {
 }
 
 
-extern s16 D_801152B0;
+extern SVECTOR D_801152B0;
 extern s16 D_801152B4;
 
 void func_800CCFA8(Unkstruct_80126B58 *a0) {
-    s32 t = D_801152B0 << 6;
+    s32 t = D_801152B0.vx << 6;
     a0->unk238.val = 0x80000;
     CAST_ALIAS(s32, (s32)a0, 0x234) = t;
     a0->unk23C = D_801152B4 << 6;
@@ -198,7 +198,7 @@ extern s32 func_800CD5CC(Unkstruct_80126B58 *a0);
 extern s32 func_8016151C(void *a0);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern void guess_NextStep(void *a0);
-extern s16 D_801152B0;
+extern SVECTOR D_801152B0;
 extern s16 D_801152B4;
 
 void func_800CCFDC(Unkstruct_80126B58 *arg0) {
@@ -218,7 +218,7 @@ void func_800CCFDC(Unkstruct_80126B58 *arg0) {
     func_800CD5CC(arg0);
     ret = ((s32 (*)(void *))func_8016151C)(arg0);
     if (ret & 0x4000) {
-        CAST_ALIAS(s32, (s32)arg0, 0x234) = D_801152B0 << 6;
+        CAST_ALIAS(s32, (s32)arg0, 0x234) = D_801152B0.vx << 6;
         arg0->unk238.val = 0x80000;
         arg0->unk23C = D_801152B4 << 6;
         arg0->unk2.u = 3;
@@ -239,7 +239,7 @@ extern s32 func_800CD5CC(Unkstruct_80126B58 *a0);
 extern s32 func_801612B8(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer_2(void *a0);
 extern void guess_SetVertSpeed(Unkstruct_80126B58 *a0, s32 a1);
-extern s16 D_801152B0;
+extern SVECTOR D_801152B0;
 extern s16 D_801152B4;
 
 void func_800CD0DC(Unkstruct_80126B58 *arg0) {
@@ -258,7 +258,7 @@ void func_800CD0DC(Unkstruct_80126B58 *arg0) {
     ret = func_801612B8(arg0, 0);
     if (guess_TickWaitTimer_2((s32)arg0) != 0) {
         if (ret & 0x4000) {
-            CAST_ALIAS(s32, (s32)arg0, 0x234) = D_801152B0 << 6;
+            CAST_ALIAS(s32, (s32)arg0, 0x234) = D_801152B0.vx << 6;
             arg0->unk238.val = 0x80000;
             arg0->unk23C = D_801152B4 << 6;
             arg0->unk2.u = 3;
@@ -463,7 +463,7 @@ s32 func_800CD494(void *a0) {
 }
 
 
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern s32 func_8014C308(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1, s32 a2, s32 a3);
 extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
 extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
@@ -489,7 +489,7 @@ s32 func_800CD5CC(Unkstruct_80126B58 *arg0) {
                 }
             }
             p += 0x10C;
-        } while (p < guess_g_ObjectTable + 0x6480);
+        } while (p < guess_g_ObjectTable + 0x60);
     }
     rv = found;
     __asm__ __volatile__("" : : "r"(rv));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B tus10) wall:expand-void-return

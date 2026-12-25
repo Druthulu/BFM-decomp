@@ -1274,7 +1274,7 @@ void func_801A1924(Unkstruct_801202A0 *arg0) {
  */
 
 extern u16 D_80126B94;
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern u16 D_801A6B94[];
 extern u8  D_801A68FC[];
 extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
@@ -1773,12 +1773,12 @@ s32 func_801A23FC(Unkstruct_801202A0 *arg0) {
 }
 
 
-extern u8   guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 
 extern s32  func_8012BC60(void *a0, void *a1);
 extern s32  func_8012B6D4(s16 *a0, s16 *a1);
 extern void func_8012B0B4(u32 *a0, s32 a1, s32 a2);
-extern s32  func_8012CEB0(s32 a0, s32 a1, s32 a2);
+extern s32  func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern void func_8012ADE4(u8 *a0);
 
 void func_801A24E8(Unkstruct_801202A0 *a0) {
@@ -1810,7 +1810,7 @@ void func_801A24E8(Unkstruct_801202A0 *a0) {
                 v10[0] = a0->unk38.h.unk3A.u;
                 v10[1] = a0->unk38.h.unk3E.u;
                 v10[2] = a0->unk38.h.unk42.u;
-                if ((func_8012CEB0((s32)v10, (s32)v18, 0) & 0x2000) == 0) {
+                if ((func_8012CEB0(v10, v18, 0) & 0x2000) == 0) {
                     func_8012ADE4((u8 *)a0);
                     return;
                 }
@@ -3433,7 +3433,7 @@ extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_8012B8A4(Unkstruct_801202A0 *a0);
 extern void guess_SetPlayerHit(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5);
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 D_801A7318[];
 extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 
@@ -3716,11 +3716,11 @@ void func_801A52DC(Unkstruct_801202A0 *param_1)
     prim.unk0.v0.v[3].vz = h;
     prim.unk0.v0.v[2].vz = h;
 
-    m = (D_800AE620);
+    m = D_800AE620;
     RotMatrixY(param_1->unkFE.s, &m);
     guess_RotTransSVWithMatrix((s32)&m, (s32)&prim.unk0.v0.v[2], (s32)&prim.unk0.v0.v[2]);
 
-    m = (D_800AE620);
+    m = D_800AE620;
     RotMatrixY(-param_1->unkFE.s, &m);
     guess_RotTransSVWithMatrix((s32)&m, (s32)&prim.unk0.v0.v[3], (s32)&prim.unk0.v0.v[3]);
 
@@ -4201,7 +4201,7 @@ extern u8 D_801A7404[];
 extern s16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern s16 D_80126BE2;
 extern s16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
-extern u16 D_80126BE0[];
+extern SVECTOR D_80126BE0[];
 extern s16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
 extern s16 D_80126BE4;
 
@@ -4226,7 +4226,7 @@ void func_801A6038(void *a0) {
     guess_g_PlayerPosY = -0x120;
     D_80126BE2 = -0x120;
     guess_g_PlayerPosX = 0;
-    D_80126BE0[0] = 0;
+    D_80126BE0[0].vx = 0;
     CAST_ALIAS(s16, (u8 *)s0, 0xE) = -0x462;
     guess_g_PlayerPosZ = -0x462;
     D_80126BE4 = -0x462;

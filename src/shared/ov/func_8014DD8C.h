@@ -1,7 +1,7 @@
 /* func_8014DD8C — shared body (overlay slot 0x80128158, h_exact 50046563). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_8014DD8C(Unkstruct_80126B58 *arg0, Vec3s *arg1, Vec3s *arg2) {
-    extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+    extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     extern s32 ratan2(s32 a0, s32 a1);
     extern s32 func_80012A60(s32 a0, s32 a1);
@@ -17,7 +17,7 @@ s32 func_8014DD8C(Unkstruct_80126B58 *arg0, Vec3s *arg1, Vec3s *arg2) {
     temp_v0 = (u16)arg2->x - (u16)arg1->x;
     temp_v1 = (u16)arg2->z - (u16)arg1->z;
     if (((temp_v0 | temp_v1) << 0x10) != 0) {
-        p = (Unkstruct_801202A0 *)guess_g_ObjectTable;
+        p = guess_g_ObjectTable;
         if (p < p + 96) {
             do {
                 if (p->unk0 != 0) {

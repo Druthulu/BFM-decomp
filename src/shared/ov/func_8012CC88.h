@@ -1,6 +1,6 @@
 /* func_8012CC88 — shared body (overlay slot 0x80128158, h_exact b65d6403). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
 s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2) {
     SV3_8012CC88 sp10;
     SV3_8012CC88 sp18;
@@ -23,7 +23,7 @@ s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2) {
     sp18.vx += (u16)a2->vx;
     sp18.vy += (u16)a2->vy;
     sp18.vz += (u16)a2->vz;
-    v0 = func_8012CEB0((s32)&sp10, (s32)&sp18, a1);
+    v0 = func_8012CEB0(&sp10, &sp18, a1);
     sp18.vx -= (u16)a2->vx;
     sp18.vy -= (u16)a2->vy;
     sp18.vz -= (u16)a2->vz;

@@ -1,7 +1,7 @@
 /* func_80187F30 — shared body (overlay slot 0x80128158, h_exact 1d8b6160). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
 s32 func_80187F30(Unkstruct_801202A0 *a0, s32 a1) {
     s16 arr1[3];
     s16 arr2[3];
@@ -13,7 +13,7 @@ s32 func_80187F30(Unkstruct_801202A0 *a0, s32 a1) {
     arr2[0] = a0->unk4.i.hi.u;
     arr2[1] = a0->unk8.i.hi.u + 0x10;
     arr2[2] = a0->unkC.i.hi.u;
-    res_val = func_8012CEB0((s32)arr1, (s32)arr2, a1);
+    res_val = func_8012CEB0(arr1, arr2, a1);
     a0->unk4.i.hi.u = arr2[0];
     a0->unk8.i.hi.u = arr2[1] - 0x10;
     a0->unkC.i.hi.u = arr2[2];

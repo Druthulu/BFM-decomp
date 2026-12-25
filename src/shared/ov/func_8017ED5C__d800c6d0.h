@@ -24,7 +24,7 @@ void *func_8017ED5C(s32 param_1, s32 param_2) {
     extern s32 guess_TestGameFlag(s32 arg);
     extern s32 guess_GetGameVarByte(s32 arg);
     extern s32 guess_GetStoryProgress(void);
-    extern void func_80139A44(s32 a0, u16 a1);
+    extern void func_80139A44(u8 *a0, u16 a1);
     extern s32 func_8017F730(void);
     void *result;
     s16 sel;
@@ -56,7 +56,7 @@ void *func_8017ED5C(s32 param_1, s32 param_2) {
             }
             if (idx >= 0) {
                 p = D_801BB968[idx];
-                func_80139A44((s32)p, 0);
+                func_80139A44(p, 0);
                 if (p != D_801CD9B0) {
                     D_801CD9B0 = p;
                     guess_g_MenuHelpText = 0;

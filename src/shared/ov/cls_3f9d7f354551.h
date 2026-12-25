@@ -20,7 +20,7 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2) {
     sp18.vy += (u16)a1->vy;
     sp18.vz += (u16)a1->vz;
 
-    v0 = func_8012CEB0((s32)&sp10, (s32)&sp18, a2);
+    v0 = func_8012CEB0(&sp10, &sp18, a2);
 
     sp18.vx -= (u16)a1->vx;
     sp18.vy -= (u16)a1->vy;

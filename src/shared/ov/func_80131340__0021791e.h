@@ -40,14 +40,14 @@ void func_80131340(Unkstruct_801202A0 *a0)
             var_a1 = 0x50;
         }
         func_8012DBD0(a0, var_a1,
-                      *(s16 *)(a0->unk20.val + 0x12) + 0x800, 0x1D);
+                      a0->unk20.h->unk10.w.unk12.s + 0x800, 0x1D);
     }
 
     switch (a0->unkC2.u) {
     case 0:
     case 1:
         if (a0->unkC4 & 4) {
-            *(u16 *)(a0->unk20.val + 0x10) -= 0x100;
+            a0->unk20.h->unk10.w.unk10.u -= 0x100;
         }
         a0->unk1C.s += 1;
         if (a0->unk1C.s >= 0x3D) {
@@ -64,7 +64,7 @@ void func_80131340(Unkstruct_801202A0 *a0)
             sp20.unk0.v1.unk2 += sp10.unk0.v1.unk2;
             sp20.unk0.v1.unk4 += sp10.unk0.v1.unk4;
             sp28 = sp20; /* load-bearing dead aggregate copy — gcc-2.7.2 has no aggregate DSE */
-            func_8012CEB0((s32)&sp18, (s32)&sp20, 1);
+            func_8012CEB0(&sp18, &sp20, 1);
             sp20.unk0.v1.unk0 -= sp10.unk0.v1.unk0;
             sp20.unk0.v1.unk2 -= sp10.unk0.v1.unk2;
             sp20.unk0.v1.unk4 -= sp10.unk0.v1.unk4;
@@ -101,7 +101,7 @@ void func_80131340(Unkstruct_801202A0 *a0)
 
     case 2:
         if (a0->unkC4 & 4) {
-            *(u16 *)(a0->unk20.val + 0x10) -= 0x100;
+            a0->unk20.h->unk10.w.unk10.u -= 0x100;
         }
         a0->unk1C.s += 1;
         if (a0->unk1C.s >= 0x3D) {
@@ -126,11 +126,11 @@ void func_80131340(Unkstruct_801202A0 *a0)
             a0->unk14.val = (-D_8018E6A4) / 3;
             a0->unk1C.s = 0;
             a0->unkC2.u = 3;
-            *(u16 *)(a0->unk20.val + 0x10) = 0;
+            a0->unk20.h->unk10.w.unk10.u = 0;
         } else if (D_8018E6A0 & 0x8000) {
             a0->unkC2.u = 3;
             a0->unk1C.s = 0;
-            *(u16 *)(a0->unk20.val + 0x10) = 0;
+            a0->unk20.h->unk10.w.unk10.u = 0;
             a0->unk18.val = 0;
             a0->unk10.val = 0;
         }

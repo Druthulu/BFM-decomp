@@ -6,7 +6,7 @@ void func_801387B8(struct S8013A0A4 *arg0) {
     extern void func_80138948(struct S8013A0A4 *a0);
     extern void func_80139A8C(struct S8013A0A4 *a0);
     extern void func_80139B18(struct S8013A0A4 *a0);
-    extern s32 D_80127530[];
+    extern u8 *D_80127530[];
     u16 *p;
     u8 *base;
     s32 cont;
@@ -16,11 +16,11 @@ void func_801387B8(struct S8013A0A4 *arg0) {
     for (;;) {
         cont = 0;
         if (arg0->field_8 & 0x400) {
-            base = (u8 *)D_80127530[arg0->unk4A.u];
+            base = D_80127530[arg0->unk4A.u];
             p = (u16 *)((u8 *)arg0 + 0x44);
         } else {
             p = (u16 *)((u8 *)arg0 + 0x10);
-            base = arg0->unk0;
+            base = arg0->unk0.p;
         }
         pc = *p;
         cmd = base[pc];

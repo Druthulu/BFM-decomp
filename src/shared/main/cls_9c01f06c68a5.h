@@ -3,7 +3,7 @@
  * rank 1 src/800.c:2272 rejected by type_census --check */
 void SHARED_FN(SVECTOR *a0, VECTOR *a1)
 {
-    a1->vx = ((s16 *)a0)[1 - 1];
-    a1->vy = ((s16 *)a0)[2 - 1];
-    a1->vz = ((s16 *)a0)[3 - 1];
+    a1->vx = a0->vx;
+    a1->vy = a0->vy;
+    a1->vz = a0->vz;
 }

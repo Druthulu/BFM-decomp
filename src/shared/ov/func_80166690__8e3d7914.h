@@ -13,13 +13,13 @@ s32 func_80166690(s32 param_1, s32 param_2)
 {
     extern void guess_AddPolyG4(void *a0, void *a1);
     extern Blk20 D_800AE620;
-    extern u8 D_8018E9E0[];
+    extern Trail D_8018E9E0[];
 
     Src_80016C28 c;
     Blk20 blk;
-    Rec_80166690_80166690 *sub;
-    Rec_80166690_80166690 *pv;
-    u8 *rec;
+    TrailEntry *sub;
+    TrailEntry *pv;
+    Trail *rec;
     int i6;
     int lt2;
     int p2;
@@ -32,28 +32,28 @@ s32 func_80166690(s32 param_1, s32 param_2)
     blk = D_800AE620;
     i6 = (short)param_1;
     c.flags.s = 0x50000000;
-    rec = &D_8018E9E0[i6 * 0xC4];
+    rec = &D_8018E9E0[i6];
     sVar10 = 0;
-    if (rec[0] == 0) {
+    if (rec->flag == 0) {
         return 0;
     }
-    sub = (Rec_80166690_80166690 *)(rec + 4);
-    sVar9 = rec[1];
-    sVar8 = rec[3];
+    sub = rec->e;
+    sVar9 = rec->idx;
+    sVar8 = rec->timer;
     sVar7 = sVar8 >> 1;
-    sVar3 = rec[2];
+    sVar3 = rec->count;
     sVar3 = sVar3 - 1;
     if (sVar3 != -1) {
         lt2 = i6 < 2;
         p2 = (short)param_2;
         do {
             pv = &sub[sVar9];
-            c.unk0.v1.unk0.v0.v0.vx = pv->h[0];
-            c.unk0.v1.unk0.v0.v0.vy = pv->h[1];
-            c.unk0.v1.unk0.v0.v0.vz = pv->h[2];
-            c.unk0.v1.unk0.v0.v1.vx = pv->h[3];
-            c.unk0.v1.unk0.v0.v1.vy = pv->h[4];
-            c.unk0.v1.unk0.v0.v1.vz = pv->h[5];
+            c.unk0.v1.unk0.v0.v0.vx = pv->unk0.v2.h[0];
+            c.unk0.v1.unk0.v0.v0.vy = pv->unk0.v2.h[1];
+            c.unk0.v1.unk0.v0.v0.vz = pv->unk0.v2.h[2];
+            c.unk0.v1.unk0.v0.v1.vx = pv->unk0.v2.h[3];
+            c.unk0.v1.unk0.v0.v1.vy = pv->unk0.v2.h[4];
+            c.unk0.v1.unk0.v0.v1.vz = pv->unk0.v2.h[5];
             sVar10 = sVar10 + 1;
 
             if (lt2) {
@@ -80,14 +80,14 @@ s32 func_80166690(s32 param_1, s32 param_2)
                 sVar9 = 0xF;
             }
             pv = &sub[sVar9];
-            c.unk0.v1.unk0.v0.v2.vx = pv->h[0];
-            c.unk0.v1.unk0.v0.v2.vy = pv->h[1];
-            c.unk0.v1.unk0.v0.v2.vz = pv->h[2];
-            c.unk0.v1.unk0.v0.v3.vx = pv->h[3];
-            c.unk0.v1.unk0.v0.v3.vy = pv->h[4];
+            c.unk0.v1.unk0.v0.v2.vx = pv->unk0.v2.h[0];
+            c.unk0.v1.unk0.v0.v2.vy = pv->unk0.v2.h[1];
+            c.unk0.v1.unk0.v0.v2.vz = pv->unk0.v2.h[2];
+            c.unk0.v1.unk0.v0.v3.vx = pv->unk0.v2.h[3];
+            c.unk0.v1.unk0.v0.v3.vy = pv->unk0.v2.h[4];
             sVar8 = sVar8 - 0x10;
             sVar7 = sVar7 - 0x10;
-            c.unk0.v1.unk0.v0.v3.vz = pv->h[5];
+            c.unk0.v1.unk0.v0.v3.vz = pv->unk0.v2.h[5];
             if (sVar7 < 0) {
                 sVar7 = 0;
             }

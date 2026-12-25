@@ -18,9 +18,9 @@ s32 func_8014D12C(Unkstruct_80126B58 *arg0, void *a1, void *a2)
         arg0->unk174 = 0;
         return 0;
     }
-    arg1[0] = arg0->unk98.u;
-    arg1[1] = arg0->unk9A - 3;
-    arg1[2] = arg0->unk9C;
+    arg1[0] = arg0->unk98.u.vx;
+    arg1[1] = arg0->unk98.u.vy - 3;
+    arg1[2] = arg0->unk98.u.vz;
     if ((e->unk5C.h.unk5C.u & 8) != 0) {
         arg2[1] = arg1[1] + 0x18;
     }

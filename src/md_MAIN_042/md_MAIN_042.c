@@ -46,7 +46,7 @@ s32 param_1;
 
 #include "common.h"
 
-extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern void func_800CCD60(Unkstruct_80126B58 *);
 extern void func_801599A4(Unkstruct_80126B58 *a0);
 extern void func_80159B3C(void *a0);
@@ -55,7 +55,7 @@ extern s32 func_80155FB0(s32 a0, s32 a1);
 
 void func_800CCBF0(Unkstruct_80126B58 *a0) {
     s32 dead[12];
-    u8 *p = guess_g_PlayerRecord;
+    u8 *p = &guess_g_PlayerRecord;
     s32 var = a0->unk23C;
 
     if (var == 0) {

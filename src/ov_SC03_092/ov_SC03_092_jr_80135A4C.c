@@ -81,7 +81,7 @@ extern void func_801287B8(void);
 extern s32 D_801B1B34;
 extern void func_80029444(void);
 extern void func_800D1754(void);
-extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
+extern Unkstruct_80126B58 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 D_801B3018;
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern void guess_UpdateCamera(void);
@@ -238,7 +238,7 @@ extern s32 func_8012ACE0(Unkstruct_801202A0 *o);
 extern void func_8012A860(Unkstruct_801202A0 *a0, int a1);
 extern void guess_StartActorSequence_2(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012A8E8(void);
-extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
+extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern u16 D_801270C0;
 extern void func_8012A988(Unkstruct_801202A0 *a0);
 extern void func_8012A908(void);
@@ -356,7 +356,7 @@ extern s32 func_8012CC88(Unkstruct_801202A0 *a0, s32 a1, SVECTOR *a2);
 extern s32 func_8012CC64(s32 a0, s32 a1);
 extern s32 func_80133784(s32 a0, SVECTOR *a1, SVECTOR *a2);
 extern s32 func_8012CE2C(Unkstruct_801202A0 *a0);
-extern s32 func_8012CEB0(s32 a0, s32 a1, s32 a2);
+extern s32 func_8012CEB0(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern void func_8012CFA8(s32 arg0);
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 extern void func_8012D3B4(s32 arg0, s32 arg1, s32 arg2);
@@ -522,7 +522,7 @@ extern void func_80130AF0(Unkstruct_801202A0 *param_1);
 extern void (*D_80185090[])(void);
 extern void func_80130D0C(Unkstruct_801202A0 *a0);
 extern s32 rand(void);
-extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern u16 g_PlayerHpMax;
 extern u16 g_PlayerHp;
 extern s16 D_801850E0[];
@@ -628,7 +628,7 @@ s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3) {
     extern s32 D_801B1BB4;
     extern s32 D_801B1BD4;
     extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
-    extern u8 D_801152B0;
+    extern SVECTOR D_801152B0;
 
     s32 *p;
     s32 base;
@@ -695,7 +695,7 @@ docall:
 
         if ((s16)acc != 0 || D_801B1BAC != 0) {
             if ((*(Box **)&D_80185290)->pad >= -0xBCB) {
-                *(Blk8_SC03_092_80135A4C *)&guess_g_BoxHitNormalX = *(Blk8_SC03_092_80135A4C *)&D_801152B0;
+                guess_g_BoxHitNormalX = D_801152B0;
             }
             (*(Box **)&D_80185298)->vx = (u16)(*(Box **)&D_80185294)->vx;
             (*(Box **)&D_80185298)->vy = (u16)(*(Box **)&D_80185294)->vy;

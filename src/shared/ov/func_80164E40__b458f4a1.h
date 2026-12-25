@@ -11,5 +11,5 @@ s32 func_80164E40(void) {
     if (D_8018E922 != 0) {
         D_8018E922 -= 0x10;
     }
-    return *(s32 *)p == 0;
+    return LOW(p->c0) == 0;
 }

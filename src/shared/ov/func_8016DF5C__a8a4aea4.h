@@ -59,7 +59,7 @@ void func_8016DF5C(Unkstruct_8011D030 *param_1)
         asStack_60[0] = 0;
         asStack_60[1] = 0;
         asStack_60[2] = 0x20;
-        localMatrix = (*(MATRIX*)&D_800AE620);
+        localMatrix = D_800AE620;
         uVar2 = ((s32(*)())rand)();
         RotMatrixY((uVar2 & 0x7f00) >> 3, &localMatrix);
         ApplyMatrixSV(&localMatrix, asStack_60, asStack_60);

@@ -1,7 +1,7 @@
 /* func_80140D68 — shared body (overlay slot 0x80128158, h_exact 2e822a8f). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-s32 *func_80140D68(out, src, idx, dx, ofs)
-    s32 *out;
+Sp_80175DA8 *func_80140D68(out, src, idx, dx, ofs)
+    Sp_80175DA8 *out;
     Prim4 *src;   /* conformed to the fleet prototype; used only as (s32)src */
     s16  idx;
     s32  dx;
@@ -20,26 +20,26 @@ s32 *func_80140D68(out, src, idx, dx, ofs)
 
     u32 mhi;
     s16 *q;
-    s32  a;
+    s32  a; u32 *tag = &out->tag;
 
-    out[0] = 0x04000000;
-    *((u8 *)out + 0xC) = 0x70;
-    *((u8 *)out + 0xD) = 0x10;
+    *tag = 0x04000000;
+    out->uv.t.u0 = 0x70;
+    out->uv.t.v0 = 0x10;
     mhi = 0x64808080;
-    out[1] = mhi;
-    *(u16 *)((u8 *)out + 0xE) = 0x4056;
+    out->code.w = mhi;
+    out->uv.t.clut = 0x4056;
 
     dx -= 0xD;
     q = (s16 *)(ofs * 2 + (s32)src);
     a = (u16)q[0] + (u16)D_8011516A[idx].vx;
     a += dx;
-    *(s16 *)((u8 *)out + 0x8) = a;
-    *(s16 *)((u8 *)out + 0xA) = q[1] - 4;
-    *(s16 *)((u8 *)out + 0x12) = 0x10;
-    *(s16 *)((u8 *)out + 0x10) = 0x10;
+    out->xy.p.x = a;
+    out->xy.p.y = q[1] - 4;
+    out->wh.s.h = 0x10;
+    out->wh.s.w = 0x10;
 
-    ((PTag_80140D68 *)out)->b.addr = ((PTag_80140D68 *)&aFrontOrderingTables[LOHU(guess_g_DoubleBufferIndex)].unk4.v0.org[2])->w;
+    setaddr(out, ((PTag_80140D68 *)&aFrontOrderingTables[LOHU(guess_g_DoubleBufferIndex)].unk4.v0.org[2])->w);
     ((PTag_80140D68 *)&aFrontOrderingTables[*(volatile u16 *)&guess_g_DoubleBufferIndex].unk4.v0.org[2])->b.addr = (u32)out;
 
-    return out + 5;
+    return out + 1;
 }

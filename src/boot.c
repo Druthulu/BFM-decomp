@@ -595,12 +595,12 @@ extern void func_80015310(void);
 extern void func_80011818(s32);
 extern void func_80029514(s32);
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
-extern u8 guess_g_PlayerRecord[]; // Names ledger: config/names.tsv guess_g_PlayerRecord
+extern Unkstruct_80078E78 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern s32 D_800629C8;
 
 void func_80010F80(void) {
     register Unkstruct_8012956C *p = ((u8 *)guess_g_RenderWork);
-    u8 *sp10 = guess_g_PlayerRecord;
+    u8 *sp10 = &guess_g_PlayerRecord;
     func_800CEEC8();
     if (p->unkA3B6 != 0) {
         func_80011B7C(0);
