@@ -5,7 +5,7 @@
   is the canonical redump one (`extract_exe.py --verify-disc`: Track-1 SHA1 `b44f0f0a…` + CRC32 `c238191b`; a truncated
   or foreign dump FAILS and nothing is written), (4) extracts everything and COMPARES against the committed
   `extracted/retail/manifest.jsonl` (`extract.py --expect-manifest`: identical → nothing written; different → the actual
-  manifest goes to `.run/extract/` with the first 20 differences listed, exit 1), (5) re-verifies the tree. Measured:
+  manifest goes to `cache/extract/` with the first 20 differences listed, exit 1), (5) re-verifies the tree. Measured:
   **15.7 s wall** for the full 4-track extraction + manifest compare + verify (1,801 files, 759 MB). `extract`/`extract-all`
   call it when a payload is absent / once up front, so the R22 chain on a fresh clone is `make disc-extract && make
   extract-all && make check-all`. A Track-1-only dump is accepted with an explicit **PARTIAL** verdict (`--allow-missing-

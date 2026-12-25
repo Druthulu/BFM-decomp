@@ -4,8 +4,8 @@ Pass-group: `loop.c` (biv/giv detection, `combine_givs`, strength reduction, inv
 hoisting/preheader, biv elimination, loop reversal). Compiled against the PINNED triple
 (`tools/bin/gcc-2.7.2-psx/cc1 -O2 -G0 -mips1 -mcpu=3000 -mgas -msoft-float -fgnu-linker`).
 All claims below were validated on the REAL cc1 this session (experiment files:
-`.run/gccmap/exp/*.c` + `cc.sh`; live byte-anchors via `tools/match_one.py` on
-`func_80150528`, re-verified `MATCH (53 ins)` from `.run/toolkit/func_80150528.c`).
+`scratch:gccmap/exp/*.c` + `cc.sh`; live byte-anchors via `tools/match_one.py` on
+`func_80150528`, re-verified `MATCH (53 ins)` from `scratch:toolkit/func_80150528.c`).
 
 ## ⚠️ SOURCE-VERSION CAVEAT (affects every agent using tools/reference/gcc-papermario)
 
@@ -37,14 +37,13 @@ differences are BEHAVIORAL and bit us immediately:
 > beyond the checker's own ±40 window, which turned real quotes into "FABRICATED". Re-run after the
 > fix: **299/299 exact, 0 fabricated.** The agents' line numbers were right all along.
 
-A vanilla 2.7.2 extraction is at `.run/gccmap/gcc-2.7.2-vanilla-src/` (loop.c, unroll.c,
-sched.c, cse.c, rtl.h, config/mips). **Recommend promoting it to `tools/reference/` —
-line refs below are to that tree.** (2.8.1 refs marked "pm:".)
+The vanilla 2.7.2 source is at `tools/reference/gcc-2.7.2/` (loop.c, unroll.c,
+sched.c, cse.c, rtl.h, config/mips). **Line refs below are to that tree.** (2.8.1 refs marked "pm:".)
 
 ## L0 — Constants, dump access, and how decisions are scored
 
 - RTL dumps: add `-da` to the cc1 line; on file input `foo.i` you get `foo.i.loop` etc.
-  (`.run/gccmap/exp/cc.sh` builds .s; copy its cc1 line + `-da` for dumps).
+  (`scratch:gccmap/exp/cc.sh` builds .s; copy its cc1 line + `-da` for dumps).
 - Pass order: expand → jump → **cse → loop → cse2** → flow → combine → sched → regalloc
   → sched2 → crossjump. Loop residuals are DECIDED here but surface post-regalloc.
 - `n_non_fixed_regs` = **28** for PS1 (-msoft-float fixes all 32 FP regs; fixed GPRs =
@@ -109,13 +108,13 @@ exclusion), `record_giv` (:4341), `combine_givs_p`/`express_from` (:5457/:5419),
   ins)** (cookbook §30a#2; re-verified `MATCH (53 ins)` this session).
 - **Target has TWO independently-stepped IVs anchored at different bases** → write two
   walked pointers (`p += K; q += K;`) — two bivs, guaranteed, each anchoring its own
-  offsets. Proven on the REAL fn: `.run/gccmap/exp/func_80150528_twoptr.c` produces
+  offsets. Proven on the REAL fn: `scratch:gccmap/exp/func_80150528_twoptr.c` produces
   exactly the target's 2-IV structure but anchored at MY chosen +0x58 vs target's
   +0x20 (19/53 mismatch = pure anchor/regalloc delta). **Use the target's anchor
   offset as q's base.**
 - **Do NOT bare-deref a walked pointer you also offset-access** — `*q` keeps biv q
   alive *in addition to* the combined giv IV → 3 IVs (proven
-  `.run/gccmap/exp/func_80150528_anchor20.c`: 57 ins, extra `addiu s1,s0,88`). Write
+  `scratch:gccmap/exp/func_80150528_anchor20.c`: 57 ins, extra `addiu s1,s0,88`). Write
   the zero-offset field as `*(s32*)q` only if the target shows the biv itself doing
   the load; otherwise give the anchor a nonzero base so every access has an offset.
 - Conflicts with the §30 anon-struct `/s` lever (separate pointer re-splits) — read
@@ -350,8 +349,8 @@ function, compare where the increment sits relative to branches.
 | L7 invalid loops | STEERABLE (structure) | source-pinned |
 | L8 increment position | STEERABLE | source-pinned (flags feed L2/L3) |
 
-Experiment corpus: `.run/gccmap/exp/{expA..expH}.c` + `cc.sh` (rerunnable one-liners);
-counter-proof C for the banked exemplar: `.run/gccmap/exp/func_80150528_{twoptr,anchor20}.c`.
+Experiment corpus: `scratch:gccmap/exp/{expA..expH}.c` + `cc.sh` (rerunnable one-liners);
+counter-proof C for the banked exemplar: `scratch:gccmap/exp/func_80150528_{twoptr,anchor20}.c`.
 
 ### Movables EMISSION ORDER — the bitfield mask decoupler (Phase 24 T7, cookbook §36, byte-proven func_8013AF20) — **STEERABLE**
 `move_movables` emits hoisted const-sets in the order `scan_loop` FOUND them = loop-body insn

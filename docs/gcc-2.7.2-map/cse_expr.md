@@ -4,7 +4,7 @@
 All source cites are `tools/reference/gcc-papermario/<file>:<line>` — **[A23] which is gcc 2.8.1, NOT
 our 2.7.2; see the audit block below before following any line number.** All byte-proofs ran through
 `tools/match_one.py` (pinned triple, relocation-masked byte equality). Proof C files:
-`.run/gccmap/proofs/`. Date: 2026-07-02, Phase 23.
+`scratch:gccmap/proofs/`. Date: 2026-07-02, Phase 23.
 
 **Headline: the §10/§20 hoist-vs-remat class is STEERABLE (was "CONFIRMED unsteerable" since
 Phase 20). Both canonical stub exemplars now MATCH** (`guess_TransformPosByObjMatrix` 23 ins, `func_801493D0`
@@ -43,7 +43,7 @@ Phase 20). Both canonical stub exemplars now MATCH** (`guess_TransformPosByObjMa
 > unaligned `lwl/lwr…swl/swr` block move, spelling it field-by-field changes bytes you need — in that
 > case the s32/remat route is simply closed and you should keep the narrower-typed draft.
 > *(This is the documented explanation of a live 47→40-mismatch wall hit the same day on
-> `func_80132F40`; ladder preserved at `.run/near6/f132F40_v1..v6.c`.)*
+> `func_80132F40`; ladder preserved at `scratch:near6/f132F40_v1..v6.c`.)*
 >
 > ### The other upheld corrections (each struck or annotated at its site)
 > - **§1's "complete list" of class killers is NOT complete** (upheld narrowly — the word "complete"
@@ -172,9 +172,9 @@ f3(&sp18, arg1);                                    void *q = &sp18;      /* (pl
 ```
 
 - `guess_TransformPosByObjMatrix` (ov_SC04_005 …/guess_TransformPosByObjMatrix.s): 24 ins/11 mism → **MATCH (23 ins)**.
-  Proof: `.run/gccmap/proofs/func_80149374_remat.c`.
+  Proof: `scratch:gccmap/proofs/func_80149374_remat.c`.
 - `func_801493D0` (ov_SC03_099): same recipe on `u8 buf[8]` locals → **MATCH (23 ins)**.
-  Proof: `.run/gccmap/proofs/func_801493D0_remat.c`.
+  Proof: `scratch:gccmap/proofs/func_801493D0_remat.c`.
 - Verify cmd: `tools/match_one.py <fn> --c <proof.c> --asm-subdir asm/<ov>/nonmatchings/<ov>`.
 
 **Boundary conditions (each byte-probed — violating any one loses the match):**
@@ -361,7 +361,7 @@ internal offsets AND changes `/s` (stmt.c:3646 [2.8.1 pm] gives the array home `
   once-mid-function reuse/recompute flip in OUR compiler is a label/join (§1 + the -O2
   follow-jumps/skip-blocks behaviour), a volatile, or a call — all of which ARE steerable.
 - **`func_80132784` (400 ins, `asm/ov_SC01_077/nonmatchings/ov_SC01_077_a/`)** — the draft
-  (`.run/backlog_drafts/func_80132784.c`, stuck 240/400) is MULTI-CLASS, in this order:
+  (`scratch:backlog_drafts/func_80132784.c`, stuck 240/400) is MULTI-CLASS, in this order:
   (1) §5: single `u8 buf[0xC0]` vs target's separate 8-aligned locals (target arg addresses
   `sp+0x80`, `sp+0xC0` vs draft `sp+0x78`, `sp+0x38`) — redraft with separate locals FIRST;
   (2) §2: the five pre-GTE `addiu $sN,$sp,K` hoists (draft idx166-170) vs target's in-place
@@ -382,7 +382,7 @@ internal offsets AND changes `/s` (stmt.c:3646 [2.8.1 pm] gives the array home `
 
 ## §H Phase-27 — the CSE address-fold antidote + the fall-through delete (func_80176734, Fable5, 2026-07-15)
 
-Fresh-core pass (`.run/giants/func_80176734.fable.md`, full pass dumps `.run/giants/fable_76734/`) — no bank (5 permuter-shaped clusters), but two byte-proven CSE mechanisms with pure-C antidotes worth reusing:
+Fresh-core pass (`scratch:giants/func_80176734.fable.md`, full pass dumps `scratch:giants/fable_76734/`) — no bank (5 permuter-shaped clusters), but two byte-proven CSE mechanisms with pure-C antidotes worth reusing:
 
 1. **The cse address-fold pair — killed by a balanced if/else diamond (zero asm).** `find_best_addr`'s cost-ungated qty-const fold + `from_plus` re-association eat reg-based global accesses and derived pointers on *every* cse walk (so a target that recomputes `&g + k` per use, instead of folding, looks unreachable). The pure-C antidote: wrap the merge in a **balanced `if/else` diamond** so its label is **barrier-preceded** → cse starts a FRESH table there → both folds die with no `#APP`. This replaced two asm dials on this function — prefer it to an inline-asm fence whenever the divergence is a cse fold across a join.
 2. **`update_equiv_regs` doubles live_length for single-set REG_EQUIV pseudos** (`local-alloc.c:1064 [2.7.2]`) — a **2nd set** of an address pointer forfeits the doubling and ~quadruples its allocno priority, rotating the callee-saved bank. Explains a whole "my zero-byte dial broke the $s-order" class: the dial added a second set. (Companion to regalloc §H; recorded there too.)

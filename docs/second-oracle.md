@@ -20,7 +20,7 @@ R14 lesson — over all 136 it reported 914 "slices"; in-domain, 193, all one re
 
 **Resident (now covered).** `make sig-resident` signs the resident flat blob with `sig_image`
 (`--vram-base 0x800CEDF8`) instead of the Ghidra dumper, making its sig independent. Probed clean
-(0 phantom + 0 truncated). ⚠️ The check is only valid while `.run/sig.resident.jsonl` IS the sig_image
+(0 phantom + 0 truncated). ⚠️ The check is only valid while `cache/sig.resident.jsonl` IS the sig_image
 sig — run `make sig-resident` before `make audit-corpus` (a stale Ghidra sig there resurrects the
 "measuring Ghidra's limits" artefact). `h_exact` is raw-byte SHA1, so `weighted_metrics` is unaffected
 by the swap (fleet % unchanged to the decimal).
@@ -28,7 +28,7 @@ by the swap (fleet % unchanged to the decimal).
 ## Main EXE — DELIVERED (P31 S77). The deferral below is kept as the design record.
 
 `make sig-main-oracle` signs the ORIGINAL EXE bytes and `corpus.sig_is_independent("main")` is now
-True whenever `.run/sig.main.oracle.jsonl` exists. All three structural blockers are closed:
+True whenever `cache/sig.main.oracle.jsonl` exists. All three structural blockers are closed:
 
 1. **The 0x800 header** — `--vram-base 0x8000F800` maps file offset 0 to vram, so the header simply
    falls below the first code range. No `--skip` needed.
@@ -42,7 +42,7 @@ True whenever `.run/sig.main.oracle.jsonl` exists. All three structural blockers
    out of it, i.e. the detector manufacturing the phantom class it exists to detect.
 
 **The trap was avoided, not worked around.** Entries are still found by byte-derived jal-closure;
-nothing is seeded from splat's symbols. `.run/sig.main.jsonl` (the splat-SEEDED atlas sig, P31 T3)
+nothing is seeded from splat's symbols. `cache/sig.main.jsonl` (the splat-SEEDED atlas sig, P31 T3)
 is a DIFFERENT file and the audit never reads it — `corpus.ORACLE_SIG` keeps them apart.
 
 **Domain (R14).** The oracle signs game code only, so `audit("main")` filters the LINKED stubs out.

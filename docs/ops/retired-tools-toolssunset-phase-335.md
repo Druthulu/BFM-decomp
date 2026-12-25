@@ -6,10 +6,10 @@ successor, or a one-off whose product exists); the census proved each had no liv
 
 | Area | Tool | What it did |
 |---|---|---|
-| | `tools/exemplar_miner.py` | **(Phase 20 / T2, cookbook §20)** Residual router: consume `.run/wall_taxonomy.json` (bucket/nins) + per-overlay reach (dedup_propagate's computation) → route every residual stub to a lever (WAVE / STRUCT / PINS / STUB) ranked by reach×size → `docs/exemplar_curriculum.md` + `.run/exemplar_routing.json` (wave-target list). "Scan all residuals, size the pools, pick the teachers." Caveat: its `mismatch` is the M2C-draft mismatch, not the hand-match floor. |
+| | `tools/exemplar_miner.py` | **(Phase 20 / T2, cookbook §20)** Residual router: consume `scratch:wall_taxonomy.json` (bucket/nins) + per-overlay reach (dedup_propagate's computation) → route every residual stub to a lever (WAVE / STRUCT / PINS / STUB) ranked by reach×size → `docs/exemplar_curriculum.md` + `scratch:exemplar_routing.json` (wave-target list). "Scan all residuals, size the pools, pick the teachers." Caveat: its `mismatch` is the M2C-draft mismatch, not the hand-match floor. |
 | | `tools/symcheck.py` | **(Phase 29 SESSION-18, cookbook §67a)** The pre-gate SYMBOL-SET guard: diffs the symbols a draft's object references (reloc records) against the target `.s`'s `%hi`/`%lo`/`jal` set. Catches the class **every masked oracle is structurally blind to** — `match_one`/`masked_diff` compare relocation-MASKED words (object-vs-`.s` mode is symbol-agnostic by construction) and `rtu_match` **compiles without linking**, so a draft that invents an extern no symbol table defines reads MATCH in both and can never bank (the SESSION-17 `func_801463A0` `_s`-alias trap). Negative-control-proven: on a draft with one renamed data extern, `match_one` reports the SAME 14 mismatched as the correct draft while `symcheck` exits 1 naming both the MISSING and the INVENTED symbol. `--c` (compiles via `match_one`, so the triple can never drift) or `--obj`. A cheap necessary condition, NOT a match oracle — still finish on the byte-gate (G3/P9). |
 | | `tools/fix_header_decl.py` | **(Phase 29 SESSION-13, cookbook §63 + its UPDATE)** Rewrites a shared `engine_core.h` caller decl to a draft's byte-true sig. **Effectively retired**: its `[SAFE]` verdict inspects one caller and is structurally blind to the other ~137 overlays the shared decl reaches — 3/3 banked per-binary, then R22 **139/140**. Use `demacroize.py` (T1) instead. |
-| | `tools/rtu_shadow.py` | **(P31 S61)** Shadow-mode `rtu_match` beside the wave gate to decide the gate INVERSION (§3 of the same analysis). `--wave X` (prospective, before X is gated, never while a gate is in flight) writes `.run/rtu_shadow/X.jsonl`; `--join X` after the gate commit prints the rtu-verdict × outcome matrix, P(bank | rtu MATCH), the false-negative rate, and current-vs-inverted build counts. Drafts map to binaries through the shard's targets file, never by bare name. |
+| | `tools/rtu_shadow.py` | **(P31 S61)** Shadow-mode `rtu_match` beside the wave gate to decide the gate INVERSION (§3 of the same analysis). `--wave X` (prospective, before X is gated, never while a gate is in flight) writes `scratch:rtu_shadow/X.jsonl`; `--join X` after the gate commit prints the rtu-verdict × outcome matrix, P(bank | rtu MATCH), the false-negative rate, and current-vs-inverted build counts. Drafts map to binaries through the shard's targets file, never by bare name. |
 
 *Rows shared with a live tool were left in place: `canon_draft_decls.py`; `t5_bank.sh, t5_targets.py`; `bounce_drafter_on_queue.sh`.*
 
@@ -58,7 +58,7 @@ flat on those bodies. When a generator's win is joint, generate the joint candid
   their commit; generated, never typed (R75).
 
 **The oracle and the scorer:**
-- `tools/delever_oracle.py --snapshot-baseline` — copies `build/**/*.o` into `.run/P36/delever/baseline/`, and
+- `tools/delever_oracle.py --snapshot-baseline` — copies `build/**/*.o` into `scratch:P36/delever/baseline/`, and
   `baseline_path()` makes every score read the snapshot when it holds the object. **This is what lets the R22 fleet gate
   and the agents run at the same time:** `make clean` deletes `build/`, which every score compares against, and without
   the snapshot a gate would make each live `--try` compare against a missing baseline and report nonsense in the agent's
@@ -98,7 +98,7 @@ CLAIM, not a fact — two were refuted on bytes on 2026-09-10.**
   at a time and ends the declaration run at a multi-line comment (it returned a run of 0 lines on `func_80135168`; R3's
   init-split shares that limitation). Known-true checks: R22's candidate from c2's start text IS its closing body (score 0);
   R23's joint split scores exactly what c1 and c8 measured for that move alone (12, 26).
-- **`.run/P36/agents/METHOD_S103.md`** — the method every agent brief cites (after `PROMPT.md`, taking precedence): count
+- **`scratch:P36/agents/METHOD_S103.md`** — the method every agent brief cites (after `PROMPT.md`, taking precedence): count
   first, the whole-function dump, the emitters of a missing instruction with the S103 additions (the walked-pointer merge,
   the `u16` width move for a surviving copy, the implicit handler argument), the allocation arithmetic, joint edits, the
   refusals. Grown at every landing.
@@ -129,14 +129,14 @@ CLAIM, not a fact — two were refuted on bytes on 2026-09-10.**
   over 150 block simulations on four functions. Use it for a register permutation inside one block; `alloc_table.py` shows
   only global allocation and misled two agents.
 - **`tools/delever_regen.py --families R22 R23 [-j 10] [--exclude FN …] [--label L]`** (read-only) then
-  **`--bank .run/P36/regen/<L>.tsv`** (the one writer) — re-runs NEW generator families over the whole residue. The
+  **`--bank scratch:P36/regen/<L>.tsv`** (the one writer) — re-runs NEW generator families over the whole residue. The
   residue's NO-MATCH attempts predate every family harvested since, and nothing re-tried them; an engine re-sweep writes the
   tree and spends its budget on the old families first. Starting texts: the lever-free body and the engine's best text;
   scorer: `delever_search --try --body`; one worker per class (the scorer's scratch dir is per function). Run it after
   EVERY harvest that adds or widens a family, excluding the functions agents hold. First run (S103, R22+R23): see the log.
   **S104:** workers are forked PROCESSES after `sites_by_body()` and (with R19) `real_signatures()` are warm — on threads an
   all-families pass sat on the GIL for five minutes with zero compiles (R18 emits 1,000+ texts for one body; R19's table is
-  ~29 s once). Each judged class is appended to **`.run/P36/regen/<L>.jsonl` as it lands** — the agent lane draws only
+  ~29 s once). Each judged class is appended to **`scratch:P36/regen/<L>.jsonl` as it lands** — the agent lane draws only
   classes the pass has judged and not closed. An ALL-families pass (`--families R2 … R26`, `-j 26`) costs ~1.8 s per `--try`
   and 100–370 candidates per head class; it closed an R12 class in its first minute, so re-running the old families on a
   moved tree is not redundant. **S104 (e22):** a third start text — a pack's lever-free `body.c` (an agent's near-miss); the sweep had only seen the free body, and the families finish some agent bodies in one pass. **Measured caveat (S104):** its first pass reported 14 MATCH of 27, and ALL 14 were classes whose agents had already closed them (the pass started from finished-but-unbanked bodies) or PARKED bodies — 0 new banks. Bank an agent-start TSV only after filtering rows to the live residue and out of the park list.
@@ -192,7 +192,7 @@ CLAIM, not a fact — two were refuted on bytes on 2026-09-10.**
   published APART (`kr_sites`/`kr_callees`, `cross_binary`/`cross_callees`; two new TSV columns, read by name).
 - **`tools/delever_oracle.py --snapshot-baseline`** — REFUSES an empty or shrunken `build/` before writing (it had stamped "HEAD, 0 objects").
 - **`tools/restruct_cycle.sh`** — skips the fleet run when `git status src` is clean after a batch (the previous R22 stands).
-- One-off drivers under `.run/P37/restruct/` (ignored; every command line is in the phase log): `sig_cycle.sh` (the parked signature bodies:
+- One-off drivers under `scratch:P37/restruct/` (ignored; every command line is in the phase log): `sig_cycle.sh` (the parked signature bodies:
   oracle refresh → `--callee … --body` → R22 → log → commit; a `--tu` fallback when copies differ), `strip_banners.py` (the §8b banner comments).
 - **Gotchas:** after `kill -INT` on a judge WAIT for its exit (`ps`) before `--restore`; `pgrep -f`/`pkill -f` never with a literal your own
   command line contains (`restruct_cycl[e]`).

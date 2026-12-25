@@ -37,7 +37,7 @@ now onboarded (byte-verified: `7ca772be`, `b3b95547`, `d7b5875d`, `9885af74`). *
 
 **Type-1 holds 39 additional, un-onboarded code modules.** These are resident-class code (the resident
 `MAIN.CD/FILE_010/1.1` is the one already onboarded), the largest being `MAIN/FILE_027` (1318 w),
-`FILE_036` (1229 w), `FILE_028` (1115 w). Full ranked list: `.run/disc_code_sweep.txt` (regenerate with
+`FILE_036` (1229 w), `FILE_028` (1115 w). Full ranked list: `cache/disc_code_sweep.txt` (regenerate with
 the tool). They are **NOT location overlays** — they do not load at the shared slot `0x80128158`; each
 loads at its own address, the way the resident loads at `0x800CEDF8`. So — unlike the SC07 overlays —
 **they cannot be onboarded mechanically:** a build binary needs its load address to byte-verify (P9), and
@@ -144,7 +144,7 @@ The five static-RE targets the S45 addendum left (MAIN/7, MAIN/9, SC03/53, SC03/
 | SC03/54 (8,220 B, id 0x41) | `md_SC03_054` | 0x801EF468 | 0xF0 | STRONG: 106/115 pointers inside, 5 header fn-ptr entries on starts | `06bd73df…` |
 | SC03/56 (3,680 B, id 0x43) | `md_SC03_056` | 0x801CBB50 (ov_SC03_002's DESTPTR) | 0x4 | 15/17 pointers inside; an outward call to a function only ov_SC03_002 (+2) has | `bc768a6b…` |
 
-`make audit-disc` (2026-09-05, `.run/P32/t2b/close.log`): **UNCLAIMED code payloads: 0** — "0 UNCLAIMED of 220"
+`make audit-disc` (2026-09-05, `docs/evidence/P32/t2b/close.log`): **UNCLAIMED code payloads: 0** — "0 UNCLAIMED of 220"
 (`docs/disc-ledger.md`); `make audit-binaries` 218/218 citizens; R22 218/218 byte-identical.
 
 **How the bases were derived — and what the first build does NOT prove.** `tools/payload_base_evidence.py`
@@ -153,7 +153,7 @@ bounded candidate list — the five §S44 slots, the 134 IDXTAB DESTPTRs, and a 
 self-calls and fn-ptr-table entries landing exactly on the module's own function starts (starts = prologues ∪ the
 word after each `jr $ra`+delay; leaf functions have no prologue). The all-`INCLUDE_ASM` **first build is a NULL
 oracle for FINE base errors**: MAIN/7 builds byte-identical at base+8, and only a gross error (an internal `jal`
-leaving the window) fails — as a LINK error, not a hash (`.run/P32/t2b/control_{fine,full}.log`). So the §S44 line
+leaving the window) fails — as a LINK error, not a hash (`docs/evidence/P32/t2b/control_{fine,full}.log`). So the §S44 line
 "byte-identical on its FIRST build at the derived address" corroborated the address CLASS, never the address; every
 base here is `static-derived STRONG` (G5) and is byte-PROVEN by the first C bank whose body calls an internal sibling —
 20 such banks landed the same session (T2c: twin remaps + constant flips across all five modules, every build

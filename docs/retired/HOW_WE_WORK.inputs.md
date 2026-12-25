@@ -36,7 +36,7 @@ every candidate found, with its source pointer.
   
   | Group | Member | One-line purpose |
   |---|---|---|
-  | **MCP lifecycle** | `tools/ghidra_mcp_start.sh` | Spawn the headless MCP server detached → `.run/ghidra-mcp.log`, port 8080 (§2.8). |
+  | **MCP lifecycle** | `tools/ghidra_mcp_start.sh` | Spawn the headless MCP server detached → `scratch:ghidra-mcp.log`, port 8080 (§2.8). |
 
 ## PROJECT_TOOL_COMMAND
 
@@ -45,7 +45,7 @@ every candidate found, with its source pointer.
   
   | Group | Member | One-line purpose |
   |---|---|---|
-  | **MCP lifecycle** | `tools/ghidra_mcp_start.sh` | Spawn the headless MCP server detached → `.run/ghidra-mcp.log`, port 8080 (§2.8). |
+  | **MCP lifecycle** | `tools/ghidra_mcp_start.sh` | Spawn the headless MCP server detached → `scratch:ghidra-mcp.log`, port 8080 (§2.8). |
 
 ## PROJECT_TOOL_PURPOSE
 
@@ -54,5 +54,5 @@ every candidate found, with its source pointer.
   
   | Group | Member | One-line purpose |
   |---|---|---|
-  | **MCP lifecycle** | `tools/ghidra_mcp_start.sh` | Spawn the headless MCP server detached → `.run/ghidra-mcp.log`, port 8080 (§2.8). |
+  | **MCP lifecycle** | `tools/ghidra_mcp_start.sh` | Spawn the headless MCP server detached → `scratch:ghidra-mcp.log`, port 8080 (§2.8). |
 

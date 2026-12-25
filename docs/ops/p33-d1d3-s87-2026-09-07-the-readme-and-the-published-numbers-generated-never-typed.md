@@ -10,7 +10,7 @@
   changes report.json report.json` parses and diffs it; a mutated unit shows as a change), `tools/frogress_upload.py`
   (dry-run default), `.github/workflows/progress.yml` (artifact `SLUS_007.26_report`). CI never rebuilds the game: the report
   is the committed `docs/progress.json` from a local clean rebuild. Outward actions after the flip (Drew): decomp.dev
-  registration, the frogress slug + key. The `objdiff-cli` binary used for validation lives in scratch (`.run/objdiff/`).
+  registration, the frogress slug + key. The `objdiff-cli` binary used for validation lives in scratch (`scratch:objdiff/`).
 - **Outcome (P34 task 4, 2026-09-08):** **decomp.dev — DONE.** Drew registered the repo at `decomp.dev/manage/new` (game name
   "Brave Fencer Musashi", platform PlayStation); the project page **<https://decomp.dev/Druthulu/BFM-decomp>** renders unauthenticated
   (200) as "Brave Fencer Musashi • Progress Report — 100.00% decompiled | 100.00% fully linked (53.97 MB)", read from the

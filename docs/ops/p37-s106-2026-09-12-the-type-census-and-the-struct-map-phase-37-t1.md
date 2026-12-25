@@ -1,8 +1,8 @@
 ### §P37 S106 — 2026-09-12: the type census and the struct map (Phase 37 T1)
 
-- **`tools/type_census.py [-j N] [--sites] [--check] [--selftest] [--out-dir .run/P37/census]`** — the structs phase's instrument.
+- **`tools/type_census.py [-j N] [--sites] [--check] [--selftest] [--out-dir cache/census/types]`** — the structs phase's instrument.
   One walker per file (worker processes; `share_census.mask_text`/`scan_text` for the masking and the function spans; a per-file cache
-  keyed by mtime/size/tool stamp under `.run/P37/census/cache/`, ~1 GB, ignored) returns: every struct/union/typedef **definition** with
+  keyed by mtime/size/tool stamp under `cache/census/types/cache/`, ~1 GB, ignored) returns: every struct/union/typedef **definition** with
   its o32 layout (`Resolver`: scalars, pointers, arrays, nested aggregates, unions, bit-fields, `packed`; a TU's own definitions first, then
   the canonical header, then the SDK sizes) and its layout hash — duplicate classes in three tiers (1 identical meaningful member names,
   2 opaque copy blocks, 3 layout twins with different meaningful names — NOT duplicates, reported), VARIANT camps (one name, several

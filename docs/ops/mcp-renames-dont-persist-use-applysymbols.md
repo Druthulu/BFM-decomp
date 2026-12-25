@@ -6,7 +6,7 @@
 instance, normal stop sequence; Phase 3 had verified the same flow). The fix that worked first time:
 `tools/ghidra_apply_symbols.sh [PROG] [symbols…]` → `tools/ghidra_scripts/ApplySymbols.java`, a headless
 postScript that mirrors `config/symbols.us.txt` into the program with a real save (73 renamed,
-R9-verified ×4). Also: gate worktrees carry no `.run/obj40`, so main's LINKED (SDK-object) build path is
+R9-verified ×4). Also: gate worktrees carry no `cache/obj40`, so main's LINKED (SDK-object) build path is
 only ever checked by an in-tree `make build BINARY=main` — it had been red at HEAD for a day unnoticed.
 
 **Why:** the curated text file is the source of truth (R15); an MCP write that never persisted looks
@@ -17,5 +17,5 @@ path is blind to the path the contract cares about (R34).
 splat parses them as attributes), run `lint_symbol_refs.py` and read its WHOLE output (verbatim
 `__asm__` bodies spell `\tfunc_X`), then `ghidra_mcp_stop.sh` → `ghidra_apply_symbols.sh` →
 `ghidra_mcp_verify.sh <addr> <name>`. After any change to `psyq_identify`/`psyq_integrate`/the splat
-yaml: in-tree `make build BINARY=main` WITH `.run/obj40`, then the fresh-extract fallback WITHOUT it.
+yaml: in-tree `make build BINARY=main` WITH `cache/obj40`, then the fresh-extract fallback WITHOUT it.
 See [[exonerate-the-instrument]], [[check-against-a-known-true-case]].

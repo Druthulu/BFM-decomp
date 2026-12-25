@@ -35,8 +35,8 @@ Fleet today: ~213 binaries (main + resident + `OVERLAY_BINARIES` + `MODULE_BINAR
 | `config/check.<bin>.sha` | Gate(b) (`gate_stage.py:205`), `make check` | **nobody** during operation | Load-bearing: the only false-bank vector (§2.1). Add a cheap guard. |
 | `config/dedup.us.yaml` | `_dedup_group_count`, `dedup_integrate --check` | Prop only (`dedup_propagate.py:315`) | Serial-lane only. |
 | git index / worktree | everything | `gate_stage.py:481-495`, `bulk_harvest.git_commit` | Single-writer: `sh()` swallows a `git add` loser of an `index.lock` race → silently short commit (R32 class). |
-| `.run` scratch | many | `match_one` (private per-pid, `match_one.py:30-52`); per-binary verified/failed (`gate_stage.py:517-525`); `.run/auto/bulk/*` (cleared wholesale, `bulk_harvest.py:209-210`) | One bulk/sweep driver at a time. |
-| `.run/auto/gate[.<bin>].lock` | — | flock at `gate_stage.py:181` | Per-binary when `lock_path` passed; global otherwise. `harvest_verify` invoked **directly** takes no lock. |
+| `.run` scratch | many | `match_one` (private per-pid, `match_one.py:30-52`); per-binary verified/failed (`gate_stage.py:517-525`); `cache/auto/bulk/*` (cleared wholesale, `bulk_harvest.py:209-210`) | One bulk/sweep driver at a time. |
+| `cache/auto/gate[.<bin>].lock` | — | flock at `gate_stage.py:181` | Per-binary when `lock_path` passed; global otherwise. `harvest_verify` invoked **directly** takes no lock. |
 
 **Genuinely conflicting pairs:** Gate(b) ∥ Gate(b) · Gate(*) ∥ Prop · Gate(*) ∥ Gate(*) when
 either runs a shared-state stage (F1, F2, extract's include seeding) · anything ∥ `make clean` in
@@ -81,7 +81,7 @@ member `.c` can tear a read (fail-to-bank, safe) **or** let the gate compute a v
 into a green terminal state, but it mints a bank whose C is not byte-correct against the committed
 state; the commit then fails R22 and someone bisects a batch that "all gated green." So Gate ∥ Prop
 stays **mutually exclusive** — for verdict *hygiene*, not byte-gate soundness. Mechanism: every gate
-holds `.run/auto/shared_state.lock` **SHARED**; propagation, `fix_arity_callers --apply`, and any
+holds `cache/auto/shared_state.lock` **SHARED**; propagation, `fix_arity_callers --apply`, and any
 jtbl config edit hold it **EXCLUSIVE**. F1 and F2 must be closed for the same reason: in parallel
 mode gates run `GATE_NO_ARITY=1` and **defer** (not drop — R32: report a `deferred:` count)
 jtbl/arity drafts to the serial lane. Stage 0 (`gate_stage.py:222-247`) already banks byte-correct
@@ -114,7 +114,7 @@ grow during the run cannot be safely partitioned. Propagation stays globally exc
 ## 3. Recommended architecture — four lanes
 
 - **Lane D — draft (wave N+1), always-on.** Drafts against a `wave_snapshot`, writes only
-  `.run/<wave>/`, `match_one` in private per-pid scratch. No locks. Overlaps **everything**.
+  the wave's scratch folder, `match_one` in private per-pid scratch. No locks. Overlaps **everything**.
 - **Lane G — parallel gate (wave N).** `bulk_harvest` phase-B / `sweep_parallel` farm verbatim
   (ProcessPool over **distinct** binaries, per-binary lock, per-worker paths,
   `propagate=False, commit=False, compute_fleet=False`) **plus**: hold `shared_state.lock` SHARED;
@@ -123,7 +123,7 @@ grow during the run cannot be safely partitioned. Propagation stays globally exc
   with the full ladder; (2) `dedup_propagate --auto-from` per banking binary; (3) merge backlogs,
   fleet %, **one** commit.
 - **Lane V — verify worktree.** Async clean R22 at the latest committed SHA. Green ⇒ publish claims
-  (`r22/<shortsha>` tag + `.run/verify/<sha>.json`). Red ⇒ **stop-the-line**.
+  (`r22/<shortsha>` tag + `cache/verify/<sha>.json`). Red ⇒ **stop-the-line**.
 
 **Overlap matrix:** D ∥ {G,P,V} ✓ · G ∥ V ✓ · G ∥ P ✗ · P ∥ V ✓ · G(b) ∥ G(b) ✗ · two P ✗ · two V: queue.
 
@@ -141,7 +141,7 @@ cross-cycle pipelining; (4) no verify integration.
 untracked build deps — cc1 from the **committed** tarball verified against
 `tools/bin/CHECKSUMS.sha256`; `.venv` (symlink acceptable, read-only at build time);
 `git submodule update --init tools/maspsx` (verify `git submodule status` clean — `.gitmodules` has
-`ignore = dirty`). Then `make extract-all && make check-all`, writing `.run/verify/<sha>.json`.
+`ignore = dirty`). Then `make extract-all && make check-all`, writing `cache/verify/<sha>.json`.
 
 **Soundness.** Green certifies **commit C**, full stop. The oracle is output bytes, not the
 toolchain: a "wrong" cc1 that still reproduces the bytes does not invalidate a match; one that diffs
@@ -203,7 +203,7 @@ the loop between P's commit and V's green; on restart it must refuse to publish 
 
 - R22 wall-clock at 213 binaries in the worktree, with/without a concurrent gate farm.
 - Arity/jtbl incidence in cheap-tier waves (sizes lane P's serial tail): count `PLUMBING`-arity +
-  jtbl classes in `.run/backlog.jsonl` over recent waves.
+  jtbl classes in `cache/backlog.jsonl` over recent waves.
 - Staleness cost of D∥P: the Stage-3 A/B bank-rate comparison. If real, re-snapshot ambient decls at
   staging time — a throughput fix, never a soundness one.
 - `git worktree` + submodule + sparse-checkout interplay on this git version — a 10-minute dry run.

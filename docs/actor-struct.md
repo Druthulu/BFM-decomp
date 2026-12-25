@@ -31,13 +31,13 @@ kept as a Gen2 quality artifact + decomp.me enabler, **not** a build input.
 ## Pointer fields (the m2c-can't-infer set; idle RAM scan + code-inferred)
 RAM-observed: `+0x54 → 0x8017E75C`, `+0x58 → 0x8017E720`, `+0x68 → 0x8017E91C` (overlay code — likely
 behavior/handler function pointers), `+0x6C/+0x70 → 0x800D1E20` (resident), `+0x5C → 0x8010F5C8` (guess_g_PlaceholderText). Plus ~26 more
-offsets m2c dereferences as pointers in code (e.g. `+0x08`, `+0x4C`, `+0x50`). Full set in `.run/actor_fields.json`.
+offsets m2c dereferences as pointers in code (e.g. `+0x08`, `+0x4C`, `+0x50`). Full set in `docs/evidence/P17/actor_fields.json`.
 
 ## Reproduce
-- Static layout: aggregate `M2C_FIELD(arg0, T*, off)` over `.run/wt_drafts/*.c` (regen via the harvest).
-- Live typing: `tools/ram_probe.py` against PCSX-Redux (host in `.run/ram/HOST.txt`); snapshot/diff across
+- Static layout: aggregate `M2C_FIELD(arg0, T*, off)` over `scratch:wt_drafts/*.c` (regen via the harvest).
+- Live typing: `tools/ram_probe.py` against PCSX-Redux (host in `scratch:ram/HOST.txt`); snapshot/diff across
   controlled actions (walk/jump/swing/charge/damage) to type + name fields (R10 multi-datapoint).
-- The validation (struct byte-neutral): m2c-with-`.run/actor_ctx2.c` → `match_one` vs m2c-alone.
+- The validation (struct byte-neutral): m2c-with-`scratch:actor_ctx2.c` → `match_one` vs m2c-alone.
 
 ## Deferred (comprehension, not the matching critical path)
 Full field-naming via the emulator scenario list (jump=air-state/y-vel; swing=action-state+weapon-id;

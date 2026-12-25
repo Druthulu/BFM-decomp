@@ -3,15 +3,15 @@
 The merge-evidence census links placeholder struct types (config/struct_dispositions.tsv rows; T1's inventory) by
 cited evidence only, forms components, and proposes one disposition per placeholder. Layout look-alikes are never
 evidence (G62, R122, docs/struct-map-decisions.md:30 "per type, not per layout"). Generated results:
-`docs/ops/p345-struct-merge-report.md` (`--links --report`); the per-link tables are scratch under `.run/3.45/t2/`.
+`docs/ops/p345-struct-merge-report.md` (`--links --report`); the per-link tables are scratch under `cache/struct_links/`.
 
 ```
-PY tools/struct_twins.py --links [--out-dir .run/3.45/t2]   # links, components, refusals, DECL-PARAM; summary on stdout
+PY tools/struct_twins.py --links [--out-dir cache/struct_links]   # links, components, refusals, DECL-PARAM; summary on stdout
 PY tools/struct_twins.py --links --propose                  # also writes the proposed dispositions into the ledger
 PY tools/struct_twins.py --links --report                   # also writes docs/ops/p345-struct-merge-report.md
 PY tools/struct_twins.py --selftest                         # planted fixtures (below)
 ```
-Prerequisites: a built tree (build/**/*.d, the linked ELFs) and fresh `.run/sig.<alias>.jsonl` (sig_evidence -j 16).
+Prerequisites: a built tree (build/**/*.d, the linked ELFs) and fresh `cache/sig.<alias>.jsonl` (sig_evidence -j 16).
 A missing input is a loud exit 2, never a silent empty class.
 
 ## Joins (C0586, G41: never a name alone)

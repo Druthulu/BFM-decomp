@@ -24,7 +24,7 @@ p33-e1-s89-2026-09-07-the-decompme-preset-proven-through-decompmes-own-toolchain
 p33-g1-s88-2026-09-07-docsgen3-handoffmd.md | P33 G1 (S88, 2026-09-07) — `docs/gen3-handoff.md` | 9
 p33-e6-s88-2026-09-07-docsmatching-drafter-pipelinemd-the-drafter-write-up.md | P33 E6 (S88, 2026-09-07) — `docs/matching-drafter-pipeline.md`, the drafter write-up | 14
 p33-e5-s88-2026-09-07-the-permuter-upstream-pr-branch-docspermuter-ilsmd.md | P33 E5 (S88, 2026-09-07) — the permuter upstream PR branch + `docs/permuter-ils.md` | 29
-p33-e4-s88-2026-09-07-xsig-packaged-toolsxsig-the-standalone-repo-from-the-phase-21-runxdedupxsigpy.md | P33 E4 (S88, 2026-09-07) — xsig packaged: `tools/xsig/` + the standalone repo, from the Phase-21 `.run/xdedup/xsig.py` | 22
+p33-e4-s88-2026-09-07-xsig-packaged-toolsxsig-the-standalone-repo-from-the-phase-21-runxdedupxsigpy.md | P33 E4 (S88, 2026-09-07) — xsig packaged: `tools/xsig/` + the standalone repo, from the Phase-21 `scratch:xdedup/xsig.py` | 22
 p33-e3-s88-2026-09-07-the-codegen-maps-readme-every-citation-tagged-with-its-source-tree.md | P33 E3 (S88, 2026-09-07) — the codegen map's README + every citation tagged with its source tree | 20
 p33-f3-s88-2026-09-07-the-wiki-authored-in-repo-and-rendered-to-githubs-wiki-by-script.md | P33 F3 (S88, 2026-09-07) — the wiki, authored in-repo and rendered to GitHub's wiki by script | 23
 p33-d1d3-s87-2026-09-07-the-readme-and-the-published-numbers-generated-never-typed.md | P33 D1–D3 (S87, 2026-09-07) — the README and the published numbers, generated never typed | 26
@@ -64,7 +64,7 @@ mcp-reconnect-after-restart.md | mcp-reconnect-after-restart | 9
 | p39-t6-2026-10-02-restruct-rung-d-callers.md | §P39 T6 — 2026-10-02: restruct rung D caller-only units, alias defs, shared-header def scope | 4
 | p39-t71-2026-10-02-gte-one-spelling.md | §P39 T7.1 — 2026-10-02: lever_census strict via-header filter; gte_consolidate header variants, --keep-levers | 4
 | p39-t8-2026-10-02-lever-residue.md | §P39 T8 — 2026-10-02: lever_census --write-residue; config/lever_residue.tsv columns and cause vocabulary | 2
-| p40-t1-2026-10-14-census-dirs-ledgers.md | §P40 T1 — 2026-10-14: census dir per tool; P37/P39 gap = defline sites; ledgers local + .run/keep gz | 4
+| p40-t1-2026-10-14-census-dirs-ledgers.md | §P40 T1 — 2026-10-14: census dir per tool; P37/P39 gap = defline sites; ledgers local + ledgers/keep/ gz | 4
 | p40-t2-type-folds.md | §P40 T2 — 2026-10-14: restruct.py reads config/type_folds.tsv; residue causes resolve the drawn type; --restamp | 13
 | p40-t12-2026-11-06-uncovered-series.md | §P40 T12 — 2026-11-06: readability `uncovered` column (residue census by_form) and its timeline series | 1
 | p40-t19-2026-11-07-lever-wall-rule.md | §P40 T19 — 2026-11-07: lever wall rule; lever_census --walls config/lever_walls.tsv; strict fails unwalled/unknown/unused | 5

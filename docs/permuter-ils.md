@@ -60,7 +60,7 @@ real permuter run end to end with the mode on compiled objects: base == target â
 and **the floor, reproduced in miniature**, a 5-instruction function with two `xor` operands swapped in the base:
 reloc-masked base score 4 (the debug diff names the four operand differences) and **score 0 at iteration 256**, under
 40 s with `-j4`; the default scorer read the same base as **3,585** and sat at 3,420 twenty iterations later
-(`.run/P33/permuter-e2e/`, `settings.toml` `objdump_command = "mipsel-linux-gnu-objdump -drz -m mips:4300"`).
+(`scratch:P33/permuter-e2e/`, `settings.toml` `objdump_command = "mipsel-linux-gnu-objdump -drz -m mips:4300"`).
 
 **Submitted (2026-09-07):** the PR is https://github.com/simonlindholm/decomp-permuter/pull/213 (from the fork's
 `reloc-masked-scorer` branch) and the symbol-regex issue below is https://github.com/simonlindholm/decomp-permuter/issues/214.
@@ -91,7 +91,7 @@ restarts, the big drops coming from fresh restarts, not from continuing a platea
 is [`tools/permuter_ils.py`](../tools/permuter_ils.py) over [`tools/p16_permute.py`](../tools/p16_permute.py):
 
 ```bash
-python3 tools/permuter_ils.py func_80148094 --draft .run/t7b/close/func_80148094.c \
+python3 tools/permuter_ils.py func_80148094 --draft <draft>.c \
     --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077 --klass REGALLOC --cycles 10 --secs 180 --j 12
 ```
 

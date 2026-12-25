@@ -5,13 +5,14 @@ description: Launch, find, wake on and stop a detached restruct_cycle.sh without
 
 # Watching a detached restruct cycle
 
-Captured 2026-09-30 from .run/P38/phaseend/sk_cycle.md#Workflow.
+Captured 2026-09-30 from scratch:P38/phaseend/sk_cycle.md#Workflow.
 
 ## When to use
 running or relaunching tools/restruct_cycle.sh
 
 ## Steps
-- Launch detached (the form in the phase plan's Context): `setsid nohup bash -c '... tools/restruct_cycle.sh ...' > .run/P<N>/restruct/cycle_<x>.log 2>&1 &`.
+- Launch detached (the form in the phase plan's Context): `setsid nohup bash -c '... tools/restruct_cycle.sh ...' > cache/restruct/cycle_<x>.log 2>&1 &`.
+- State: `cache/restruct/inflight.json` (the unit in flight); verdicts append to `ledgers/restruct.jsonl` (ignored, irreplaceable: never delete).
 - The log stays 0 bytes until the first batch line; an empty log is not a dead cycle.
 - Before any relaunch, look for a live one: `pgrep -af '^bash tools/restruct_cycl[e].sh'`. An unanchored
   `pgrep -f` matches the calling shell's own `bash -c` line; a double launch races `inflight.json` (P38 T4).

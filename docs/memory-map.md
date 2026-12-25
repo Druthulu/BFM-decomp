@@ -641,7 +641,7 @@ almost entirely outward) and are NOT recorded as addresses here.
 ## Phase 30 S45 — the script-module slots + the L3 debug-menu tour (live-verified)
 
 > **Provenance (G5):** `live-verified` — PCSX-Redux RAM (R11 web API), 2026-08-07 tour driven by
-> Drew via the retail debug menu, watcher logs in `.run/s45/l3_tour.jsonl` + hit dumps. Region: US.
+> Drew via the retail debug menu, watcher logs in `scratch:s45/l3_tour.jsonl` + hit dumps. Region: US.
 
 ### The debug menu, operationally (extends §5)
 - **Entry that actually works:** force `gameMode` (0x800B99DE, u16) = **7** with REPEATED writes
@@ -724,7 +724,7 @@ window-paired lui/lo16 produces convincing phantom cross-references.
 > **Provenance (G5):** `static-derived` — decoded from the EXE bytes
 > (`extracted/retail/SLUS_007.26`, vram = fileoff + 0x8000F800) and the onboarded payloads,
 > using the index math taken from our OWN matched C, not from a guess. Region: **US**.
-> Scripts: `.run/s45p5/{decode_resmap,decode_idxtab,scan_idxtabs}.py` (regenerable scratch).
+> Scripts: `scratch:s45p5/{decode_resmap,decode_idxtab,scan_idxtabs}.py` (regenerable scratch).
 
 **The index math, quoted from matched/drafted C (`src/800.c`) — this is the oracle:**
 
@@ -747,7 +747,7 @@ ending 0x80063504; 2 records carry the documented `fileIdx < 0` non-CD sentinel;
 >= 0x100 as the descriptor math requires. The decode is self-consistent with the matched C in
 every field, so the table model is confirmed, not assumed.
 
-- **Coverage: 98 distinct global indices of 447.** Full dump: `.run/s45p5/resourceIdMap.tsv`.
+- **Coverage: 98 distinct global indices of 447.** Full dump: `docs/evidence/P30/resourceIdMap.tsv`.
 - **FINDING (the point of the exercise): none of the five parked payloads appears.**
   MAIN/7 (gi 7), MAIN/9 (gi 9), SC03/53 (231), SC03/54 (232), SC03/56 (234) have **no
   `resourceIdMap` entry**, so they cannot reach `ResourceGetCdLoc` /
@@ -801,7 +801,7 @@ id 0x2D with slot-A module MAIN/39 (§S44's "alternate build" note) — consiste
 demo-specific rebuild of an actor module.
 
 **Three payload-side base oracles were built and ALL REFUTED by their own controls** (recorded so
-they are not rebuilt; scripts in `.run/s45p5/`):
+they are not rebuilt; scripts in `scratch:s45p5/`):
 
 | oracle | idea | controls | why it fails |
 |---|---|---|---|
@@ -832,7 +832,7 @@ capture (attract demo) rather than a search.
 
 #### S45 p5 — the exclusion proof needs a CONSUMER-side instrument (4th value-scan refuted)
 
-A fourth attempt (`.run/s45p5/exclusion_proof.py`) tried the *proven* §S44 table shape
+A fourth attempt (`scratch:s45p5/exclusion_proof.py`) tried the *proven* §S44 table shape
 ({u32 cdFileLocIdx; u32 param} pairs, as in `D_800D3764`/`D_800D384C`). Its **R32 control
 FAILED — it did not re-find either known table**, so its output is void (R35).
 
@@ -935,7 +935,7 @@ and decode its SELECTOR — near-certainly a scene→script-index table. That yi
 three at once, instead of sweeping rooms. This is the correctly-scoped successor to the four
 refuted value-scans.
 
-**Also captured:** the full attract-cycle load map (`.run/attract_loadmap.jsonl`) — MAIN/7 and
+**Also captured:** the full attract-cycle load map (`docs/evidence/P30/attract_loadmap.jsonl`) — MAIN/7 and
 MAIN/9 absent across a complete 304-second cycle (see the OPDEMO section above).
 
 **Carried offer (Drew):** a fresh full playthrough with the tracer running would map every load in
@@ -1012,7 +1012,7 @@ is wrong.
 
 **CORRECTION 2 (P9) — this route CANNOT settle MAIN/7 + MAIN/9.** They are absent from all 320 tables,
 but so are `MAIN/13, /20, /34, /42, /44`, which are **byte-proved to load** (the onboarding controls in
-`.run/s45p5/derive_base.py`). MAIN payloads referenced by any IDXTAB: `0 1 2 3 4 5 6 8 16 17 24 32 33`
+`scratch:s45p5/derive_base.py`). MAIN payloads referenced by any IDXTAB: `0 1 2 3 4 5 6 8 16 17 24 32 33`
 — 13 of ~49. So absence here means "not loaded *by this route*", nothing more; the descriptor
 (`StreamLoadStateMachine`) and `resourceIdMap` paths are separate. **MAIN/7 and MAIN/9 remain open.**
 The S45 checkpoint's hope that this would be "the strongest dead-code evidence obtainable" does not
@@ -1022,7 +1022,7 @@ survive its own control — recorded so a later session does not re-derive the f
 
 > **Provenance (G5):** `static-derived` from the extracted payloads alone (`tools/payload_base_evidence.py`, controls-gated:
 > the seven banked modules' byte-proven bases re-derive top-ranked from their own bytes, 7/7). Region **US**. Rows in
-> `.run/P32/t2a/evidence.json`. **None of these is a load address until `tools/new_binary.sh`'s FIRST build is
+> `scratch:P32/t2a/evidence.json`. **None of these is a load address until `tools/new_binary.sh`'s FIRST build is
 > byte-identical (the §S44 module-class law, P9)** — T2b ran the probes in the order given: **all five onboarded on their
 > first candidate** (fleet 213 → 218; `make audit-disc` UNCLAIMED 5 → 0). The first-build check is base-lenient (finding 1
 > below), so each base is recorded as static-derived STRONG, to be byte-proven by the first internal-call C bank.
@@ -1045,7 +1045,7 @@ ones fall to the bounded DESTPTR list + pointer/`lui` consistency instead of a g
 **Two instrument findings from the probes (2026-09-05, T2b):**
 1. **The all-`INCLUDE_ASM` first build is a NULL oracle for FINE base errors (R34).** Negative controls on MAIN/7: at
    base+0x1000 the link FAILS (two internal `jal` targets leave the window → `undefined reference to
-   func_800CEEA4/func_800CF3F4`), but at base+8 the build is **byte-identical** (`.run/P32/t2b/control_{full,fine}.log`).
+   func_800CEEA4/func_800CF3F4`), but at base+8 the build is **byte-identical** (`docs/evidence/P32/t2b/control_{full,fine}.log`).
    splat names every reference by its absolute address, so a nearby wrong base re-assembles to the same bytes. The §S44
    "byte-identical on its FIRST build at the derived address" corroboration therefore rules out GROSS errors only; the
    fine base rests on the static alignment (self-calls / fn-ptr-table entries exactly on the module's own function
@@ -1064,7 +1064,7 @@ PsyQ SDK functions built from src/ (not a linked build/psyq object). bytes = SDK
 built ELF at addr, relocated fields (HI16/LO16 low 16, 26-bit jal, 32-bit words) masked both sides. Members from
 tools/psyq/lib40_elf/*.a; LIBDS.LIB via psyq_lib_split + psyq-obj-parser; LIBSN SNMAIN.OBJ (parser cannot convert:
 reloc expr type 22) read from its raw LNK .text code record. memcpy (resident scope) = main 0x8005C324. Script:
-.run/3.43/t5/sdk_compare.py (scratch).
+scratch:3.43/t5/sdk_compare.py (scratch).
 
 | addr | name | SDK member | bytes | status |
 |---|---|---|---|---|

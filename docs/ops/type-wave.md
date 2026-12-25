@@ -2,7 +2,7 @@
 
 What it is for: type a region's open sources all at once, judge them away from the repo, land one patch. Made from the scripts of T22
 (3.45); T23-T30 use it. The engine (`docs/ops/p345-t15-typing-engine.md`) still does single keys, fields and expression bases.
-`W` = a scratch folder of your own (`.run/<phase>/<task>/<run>`), `T` = `python3 tools/type_wave.py`, `R` = the region names of
+`W` = a scratch folder of your own (`<task>/<run>` in the open phase's scratch folder), `T` = `python3 tools/type_wave.py`, `R` = the region names of
 `sources.tsv` column 3 (`shared 'md_*' ov_SC01`). Nothing here writes the repo. One heavy command at a time: `plan` takes about 12 GB with `-j 6`.
 
 ## One wave

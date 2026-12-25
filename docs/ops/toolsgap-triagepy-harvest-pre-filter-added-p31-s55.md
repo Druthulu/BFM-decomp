@@ -5,7 +5,7 @@ overlap (`file.c:line` cites, `§` refs, register names, MIPS mnemonics, pass na
 sections a reader should open first.
 
 ```
-.venv/bin/python tools/gap_triage.py .run/wave_<N>_gaps.json [--min-score 0.15] [--top 3]
+.venv/bin/python tools/gap_triage.py <wave>_gaps.json [--min-score 0.15] [--top 3]
 ```
 
 **Why it exists:** the majority verdict of every harvest so far is "already covered" — 61/71 (T),

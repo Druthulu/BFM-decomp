@@ -5,12 +5,12 @@ what flows into and out of that source, the candidate parent of every cast place
 casts tie together, and the cast-view metric that T5 (series) and T8 (gate) read.
 
 ## Run
-- `PY tools/struct_twins.py --sources [--out-dir .run/3.45/t14] [-j N]`: builds the census, prints the block below,
+- `PY tools/struct_twins.py --sources [--out-dir cache/source_census] [-j N]`: builds the census, prints the block below,
   writes the tables (scratch, never committed).
 - `PY tools/struct_twins.py --sources --check`: the same build, prints the block only, exit 0 (T8 adds the gate).
 - `PY tools/struct_twins.py --selftest`: the T2 fixtures plus five planted source cases (ST_* tree; T14.c2: a hub helper, a bodiless prototyped callee).
 - Inputs: those of `--links` (built fleet, `tools/sig_evidence.py -j 16`'s census, type_census's walk); the
-  struct ledger `config/struct_dispositions.tsv`; restruct's ledger `.run/P37/restruct/ledger.jsonl` (RESIDUAL coverage).
+  struct ledger `config/struct_dispositions.tsv`; restruct's ledger `ledgers/restruct.jsonl` (RESIDUAL coverage).
 - Built on `links_inputs()` + `links_build()`: the same walk, function join, bindings (`bind_of`), callee placement
   (`callee_defs`), effective slot types (`eff` / `effl`, the eff.tsv logic) and cast-view widths (`wm`).
 
@@ -81,7 +81,7 @@ casts tie together, and the cast-view metric that T5 (series) and T8 (gate) read
   smallest key) of exact-layout twin groups (layout_hash) whose members have 3+ non-pad fields − non-representatives of
   recurring dense small value shapes (leaves from 0 cover the size, size ≤ 32, 2+ members).
 
-## Tables (`.run/3.45/t14/`, sorted, cites `path:line`)
+## Tables (`cache/source_census/`, sorted, cites `path:line`)
 - `casts.tsv`: `region form source kind ctype type off width sign cite`, one row per site.
 - `sources.tsv`: `source kind region types n_casts verdict reasons flows` (flows: `kind=type xN`).
 - `flows.tsv`: `source flow peer type how cite`.

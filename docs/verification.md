@@ -62,9 +62,10 @@ leaves the previous binary in place — rule R53). `make help` lists every targe
 
 ## 2. The last recorded run
 
-The project's own full run is recorded, log by log, under `.run/P33/verify/` (tracked: `NN_<step>.log`, each ending in
+The project's own full run is recorded, log by log, under `docs/evidence/P33/verify/` (tracked: `NN_<step>.log`, each ending in
 `EXIT=<rc>` and a timestamp, plus `SUMMARY.md`), produced by `tools/verify_contract.sh` on the committed tree. The table
-below is copied from that `SUMMARY.md`; regenerate it with the script, never by hand.
+below is copied from that `SUMMARY.md`; regenerate it with the script, never by hand. A new run writes `cache/verify/`;
+to keep it as the record, copy it to `docs/evidence/P33/verify/`.
 
 - **Tree:** `5bc4a5c0ab27c94fd52f45d0cc1647427ed0468f` (2026-09-06) · **Host:** Linux 6.18.33.1-microsoft-standard-WSL2, 32 CPUs, JOBS=16 · **Run:** 2026-09-07T05:44:24Z
 
@@ -74,13 +75,13 @@ below is copied from that `SUMMARY.md`; regenerate it with the script, never by 
 | 01 | `check-env` | 0 | 1s | check-env: OK — Phase-4 toolchain ready. |
 | 02 | `family-hseq` | 0 | 13s | family_hseq regenerated: 217 binaries scanned, 0 open instances |
 | 03 | `r22-clean-fleet` | 0 | 176s | check-all: 218 passed, 0 failed of 218 |
-| 04 | `sdk-dual` | 0 | 29s | sdk-dual: OK — main 143dbb89f34491258bbc27810d0a12ec8b43a8dd byte-identical WITH and WITHOUT the PsyQ objects (maps: .run/P33/verify/main_ |
+| 04 | `sdk-dual` | 0 | 29s | sdk-dual: OK — main 143dbb89f34491258bbc27810d0a12ec8b43a8dd byte-identical WITH and WITHOUT the PsyQ objects (maps: docs/evidence/P33/verify/main_ |
 | 05 | `tools-health` | 0 | 358s | tools-health: OK — sigs fresh; corpus(+resident) + cdecl + binaries + report(lint+dedup) + cookbook-index all green. |
 | 06 | `audit-frontier` | 0 | 10s | audit-frontier: reference = corpus.stubs over 218 binaries -> 1258 open stubs |
 | 07 | `audit-disc` | 0 | 40s | UNCLAIMED code payloads: 0 |
 | 08 | `report` | 0 | 223s | FLEET distinct-code(uniq): 5820205 / 5820205 = 100.0%   (90984/90984 unique fns; the DISTINCT-RE number) |
 
-Every `NN_<step>.log` is tracked under `.run/P33/verify/`; the tools-health log also carries `sig-main-oracle: main is now INDEPENDENT — 0 in-domain stubs, 0 PHANTOM, 0 TRUNCATED, 0 PAD-TAIL` and the report `INCLUDE_ASM stubs : 0`, `Open near-misses: 0`. Total wall 14 min on 32 CPUs.
+Every `NN_<step>.log` is tracked under `docs/evidence/P33/verify/`; the tools-health log also carries `sig-main-oracle: main is now INDEPENDENT — 0 in-domain stubs, 0 PHANTOM, 0 TRUNCATED, 0 PAD-TAIL` and the report `INCLUDE_ASM stubs : 0`, `Open near-misses: 0`. Total wall 14 min on 32 CPUs.
 
 This run (C8) is on the REWRITTEN history: before the public flip the repository's history was rewritten (ROM-derived paths
 purged from every commit, personal addresses mapped, old commit hashes in historical documents replaced by inert tokens —
@@ -89,7 +90,7 @@ run proves it: the same 218/218 and the same three 100% lines as the pre-rewrite
 4030 of the original history).
 
 The same run was performed after every banked batch of Phases 30–32 (218/218 at every one; the P32 close run is
-`.run/P32/t4e/r22_check.log`) and the history-rewrite of the public flip is followed by one more (C8) on the adopted tree —
+`docs/evidence/P32/r22_check.log`) and the history-rewrite of the public flip is followed by one more (C8) on the adopted tree —
 a content-preserving rewrite changes no tracked byte, and that run proves it.
 
 ## 3. What CI proves without the disc

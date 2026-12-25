@@ -7,6 +7,6 @@
   rc 1 and FAIL on residue-unused > 0, unwalled > 0 or unknown-tag > 0. Pure check: `wall_check(rows, tags, unused)`.
   Non-strict `--check` (tools-health) unchanged.
 - `--write-residue` still writes new rows unwalled: a new residue row fails the gate until someone names its wall.
-- T19 rewrote the 321 walled rows' old T11 tags onto the vocabulary (`.run/P40/T19/tagmap.tsv`, script
-  `.run/P40/T19/rewrite_walls.py`); a renamed row's instrument gained `; T11 wall <old>` (158 rows).
+- T19 rewrote the 321 walled rows' old T11 tags onto the vocabulary (`scratch:P40/T19/tagmap.tsv`, script
+  `scratch:P40/T19/rewrite_walls.py`); a renamed row's instrument gained `; T11 wall <old>` (158 rows).
 - Live at T19: rows 1182, unwalled 861 (head-class 607, missing-parameter 252, asm-macro-def 1, asm-body-routine 1), unknown-tag 0.

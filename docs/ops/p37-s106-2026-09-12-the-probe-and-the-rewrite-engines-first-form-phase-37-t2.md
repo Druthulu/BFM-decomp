@@ -7,7 +7,7 @@
   the body's instructions + **rung S2** (leave-one-out, then cumulative revert in source order and minimisation → the minimal set of sites
   that must stay casts) + **S+A** (the marked levers stripped as well, `delever_search.lever_free_body`); `--probe [--sample N] [--seed K]
   [-j N]` (the stratified sample: `.c` bodies in parallel by whole file, header bodies serially after — their includers are other workers'
-  files) → `.run/P37/probe/probe_rows.jsonl` + `probe_table.md`; `--rerun-differs`; `--probe-decls` (per TU × lying callee: the
+  files) → `cache/restruct/probe/probe_rows.jsonl` + `probe_table.md`; `--rerun-differs`; `--probe-decls` (per TU × lying callee: the
   definition's ANSI signature written into the callee's lying declarations, judged; causes read from the compiler's message forms —
   R103) → `decl_table.md`; `--probe-defs` (20 TUs: a file-scope duplicate of a canonical type → `typedef <Canon> <Local>;`, judged) →
   `defs_rows.jsonl`; `--audit-layouts [-j N]` (every file-scope definition's `sizeof` and named-field offsets asserted against the
@@ -15,7 +15,7 @@
   ORDER up to the target, block-scope typedefs and `#ifndef BFM_ENGINE_TYPES_H` standalone blocks excluded, one temp file per probe —
   R111) → `layout_audit.json`; `--fanout-cost` (one harmless typedef appended to `engine_types.h`, every includer compiled, the header
   restored). Tags passed to the oracle must not contain spaces (the scratch object path lands in the pipeline).
-- **T2's measurements (S106)** — the table is in `phase-ends/CURRENT_PHASE.md` (T2's log entry) and `.run/P37/probe/*.md`.
+- **T2's measurements (S106)** — the table is in `phase-ends/CURRENT_PHASE.md` (T2's log entry) and `cache/restruct/probe/*.md`.
 - **`tools/type_census.py` fixes from the audit:** `__attribute__` with nested parens (`aligned(4)`) parsed, per-field `aligned(N)` raises the
   field's alignment (packed → 1 otherwise), `#ifndef BFM_ENGINE_TYPES_H … #endif` blocks blanked in a TU that includes the canonical
   header (the standalone match_one form; 27 blocks in 21 files — `mask_text` blanks the directive lines, so the ranges are read from the

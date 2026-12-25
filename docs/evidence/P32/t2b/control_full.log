@@ -1,0 +1,16 @@
+Onboarding md_MAIN_007X  (module, extracted/retail/MAIN.CD.dir/FILE_007)
+  sha1=2ff702b605ab5cfc18474c464c4c07e5f8ffd48c  size=0x2580  vram=0x800CFDF8  text_lo=0x34  code_end=0xCBC  text_hi=0x800D2378
+  wrote config/splat.md_MAIN_007X.yaml
+  + config/modules.mk
+  + diff_settings.py
+  + tools/progress.py
+  + tools/dup_report.py
+Building md_MAIN_007X ...
+  AS      build/asm/md_MAIN_007X/data/tail.data.o
+  CC      build/src/md_MAIN_007X/md_MAIN_007X.o
+  LD      build/md_MAIN_007X/md_MAIN_007X.elf
+mipsel-linux-gnu-ld: build/src/md_MAIN_007X/md_MAIN_007X.o: in function `func_800CFE2C':
+src/md_MAIN_007X/md_MAIN_007X.c:(.text+0x60): undefined reference to `func_800CEEA4'
+mipsel-linux-gnu-ld: build/src/md_MAIN_007X/md_MAIN_007X.o: in function `func_800D03B0':
+src/md_MAIN_007X/md_MAIN_007X.c:(.text+0x5b4): undefined reference to `func_800CF3F4'
+make: *** [Makefile:852: build/md_MAIN_007X/md_MAIN_007X] Error 1

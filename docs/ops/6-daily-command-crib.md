@@ -49,12 +49,12 @@ Modern cpp preprocesses → **vintage cc1** compiles to asm → **maspsx** emula
 - **`make check-env` opts OUT** (`set +e` at the top of its recipe) — its contract is accumulate-every-failure-and-report, which `-e` would truncate at the first missing tool. It is the **only** intended opt-out; add `set +e` to a recipe only with the same justification.
 - **`make tools-health`** (new) = regenerate the byte-derived sigs (`sig-overlays` + `sig-resident`) then run `audit-corpus` + `audit-cdecl` + `audit-binaries` + `report` + `audit-digest`, fail-closed — the deliberate pre-matching ritual the roadmap's standing invariant names. Deliberately NOT a prerequisite of `report`/`build` (audit-cdecl cross-compiles every C declaration through real gcc, ~minutes). `audit-cdecl` ≈ several minutes; `audit-corpus` ≈ 7 s.
 - **`make sig-resident`** (Phase-27 T10; **P31 T0 ELF-seeded** — bootstrap's linear partition fused the +0 data word with the first fn and dropped the last, 144→the true 145; S45 nm-seed pattern, bootstrap fresh-clone fallback) signs the resident flat blob with `sig_image` (byte-derived) so `make audit-corpus`'s second boundary oracle (R34) covers the **resident** — probed clean (0 phantom/truncated). `sig-overlays` derives its payload list from `config/overlays.mk` (not a `0.4.dec` glob, which dropped the 4 SC07 index-1 overlays). `progress.py --fleet` reports a separate **MAIN game-code weighted** line (provisional) — the metrics-contract "main in the denominators", honestly un-folded.
-- **`make atlas`** (P31 T5) — the Frontier Atlas regen chain: `family_hseq` → `family_cousins` (+both card emitters) → `tools/atlas_features.py` (per-fn feature layer: 363k rows / 93k distinct bodies in ~21 s; §172b tell detectors live here as importable functions — `li_norm_toks`/`extpair_count`/`dupselect_count`/`sign_mix`/`magic_div_count`, one implementation R33) → `tools/atlas.py` (the survey: cousin units + T1.5 h_seqn merges + calibrated warm tier + seed sweep vs the matched-skeleton pool + kNN graph + evidence joins + lever labels → `.run/atlas.json` + committed `docs/frontier-atlas.md`, partition-asserted). `tools/atlas.py --calibrate` freezes THRESH_WARM/KNN_FLOOR from measured recall/false-accept (seeded RNG, regenerable); `--targets N [--lever L] [--cat C]` emits crack slates. Main joins at the ATLAS layer only (family maps stay non-main by design — four enumerated silent-skip hazards in their consumers).
+- **`make atlas`** (P31 T5) — the Frontier Atlas regen chain: `family_hseq` → `family_cousins` (+both card emitters) → `tools/atlas_features.py` (per-fn feature layer: 363k rows / 93k distinct bodies in ~21 s; §172b tell detectors live here as importable functions — `li_norm_toks`/`extpair_count`/`dupselect_count`/`sign_mix`/`magic_div_count`, one implementation R33) → `tools/atlas.py` (the survey: cousin units + T1.5 h_seqn merges + calibrated warm tier + seed sweep vs the matched-skeleton pool + kNN graph + evidence joins + lever labels → `cache/atlas.json` + committed `docs/frontier-atlas.md`, partition-asserted). `tools/atlas.py --calibrate` freezes THRESH_WARM/KNN_FLOOR from measured recall/false-accept (seeded RNG, regenerable); `--targets N [--lever L] [--cat C]` emits crack slates. Main joins at the ATLAS layer only (family maps stay non-main by design — four enumerated silent-skip hazards in their consumers).
 - **`make sig-main` — REWRITTEN P33 A2 (S86, 2026-09-06):** signs ALL of main's game-code functions at **build-true
   lengths**, Ghidra-free and splat-free: `tools/main_seed_ends.py --map build/us/SLUS_007.26.map` reads each game-code
   object's `.text` input section from the link map and slices it at the object's own `nm` function symbols (the rodata
   islands and the LINKED PsyQ blocks sit BETWEEN objects, so every slice is exact — tiling asserted), emits `0xVRAM NINS`
-  seeds, and `sig_image --seeds` hashes the ORIGINAL EXE bytes at those boundaries → `.run/sig.main.jsonl` (809 fns /
+  seeds, and `sig_image --seeds` hashes the ORIGINAL EXE bytes at those boundaries → `cache/sig.main.jsonl` (809 fns /
   45,150 ins). Needs a built main; without the map it leaves the file alone and says so (R51). `progress.py` weighs main
   by this sig (falling back to the legacy Ghidra sig, and EXITING non-zero when neither exists — it used to print
   "217 binaries" and MAIN 0/0 silently, R32); `dup_report.py` reads it for main; `tools-health` and `make report
@@ -88,7 +88,7 @@ Modern cpp preprocesses → **vintage cc1** compiles to asm → **maspsx** emula
 - **decomp.me does NOT run our binaries** (measured 2026-09-07 from `decompme/compilers`): its image is old-gcc **0.13** +
   maspsx **`86ccd7d8`** with `as` = a maspsx `--run-assembler` wrapper (so `-Wa,` args reach maspsx); we run old-gcc 0.17 +
   maspsx `874855c5`. Both deltas measured text-identical on the probe; the maspsx delta is gated on aspsx < 2.30 anyway.
-  **`tools/decompme_replica.sh`** rebuilds decomp.me's toolchain under `.run/decompme/` and proves a function through it
+  **`tools/decompme_replica.sh`** rebuilds decomp.me's toolchain under `cache/decompme/` and proves a function through it
   locally (PASS on `func_80018F20`, 26/26 words); `--upstream` reports when decomp.me's pins drift.
 - **Do NOT use the SOTN preset** (`Castlevania: Symphony of the Night` / `gcc 2.6.3-psx` / `psyq_263_221`) — wrong era, guaranteed near-miss diffs.
 - decomp.me's API is Cloudflare-challenged (403 to scripts) — scratch searches/uploads needing the API must be done manually in a browser
@@ -160,12 +160,12 @@ The toolchain builds any binary, not just the EXE. The Makefile holds a data-dri
 list of **alias keys**; each alias has a namespaced `<alias>_*` variable set, and
 `make build [BINARY=<alias>]` selects one (default `main`). `main` = the retail EXE `SLUS_007.26`;
 **its artifact paths are preserved verbatim** (`build/us/`, `config/splat.us.exe.yaml`,
-`config/check.us.sha`, `config/symbols.us.txt`, `.run/sig.SLUS_007.26.jsonl`) so its rebuild is a
+`config/check.us.sha`, `config/symbols.us.txt`, `cache/sig.SLUS_007.26.jsonl`) so its rebuild is a
 byte-exact no-op. `make report`/`asm-differ` are binary-selectable too (see below).
 
 **Adding a second binary (Phase 10+):** append the alias to `BINARIES` and define its `<alias>_*`
 block. New binaries use the clean convention — `config/splat.<bin>.yaml`, `build/<bin>/`,
-`config/check.<bin>.sha`, `config/symbols.<bin>.txt`, `.run/sig.<bin>.jsonl` — plus per-binary
+`config/check.<bin>.sha`, `config/symbols.<bin>.txt`, `cache/sig.<bin>.jsonl` — plus per-binary
 `<bin>_VRAM_BASE` (the fileoff→vram delta; overlays are **not** `0x8000F800`-based) and
 `<bin>_TEXT_LO/HI`. The EXE-only steps (the 9 PsyQ `psyq_integrate` calls, `ld_interleave`) are
 gated under `ifeq ($(BINARY),main)`; a second binary supplies its own.
@@ -239,7 +239,7 @@ Module-specific facts the recipe encodes:
 ### §6.8 Cross-binary dedup & code-sharing (Phase 11) — "one match unlocks many"
 Full how-to in `docs/matching-cookbook.md` §11. Command crib:
 - **`make sig-overlays`** — Ghidra-FREE sign all 134 location overlays (`SCxx 0.4.dec`) at the shared overlay
-  vram `0x80128158` via `tools/sig_image.py` → `.run/sig.ov_<SCxx>_<nnn>.jsonl` (gitignored; ~27 s). Re-run when
+  vram `0x80128158` via `tools/sig_image.py` → `cache/sig.ov_<SCxx>_<nnn>.jsonl` (gitignored; ~27 s). Re-run when
   overlays change. (`make sig-refresh` still does the Ghidra-imported EXE/resident sigs.)
 - **`make report`** (gated `BINARY=main`) runs **`tools/dup_report.py --cross`** → `docs/duplicates.cross.md`:
   cross-binary duplicate groups across main + resident + all overlay sigs, ranked by collapsible bytes (the

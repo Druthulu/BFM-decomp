@@ -10,8 +10,8 @@ fills fast). Nothing is leaking — but the host does not get the memory back on
 
 * **Reclaim now, no restart:** `sync; sudo sh -c 'echo 3 > /proc/sys/vm/drop_caches'` (measured
   2026-09-02: 20 GB free -> 43.6 GB free). Costs a re-read on the next build, never correctness.
-* **Automatic, until the config applies:** `.run/memkeeper.sh` (nohup'd) drops the cache whenever it
-  exceeds 12 GB, every 5 minutes, logging to `.run/memkeeper.log`.
+* **Automatic, until the config applies:** `scratch:memkeeper.sh` (nohup'd) drops the cache whenever it
+  exceeds 12 GB, every 5 minutes, logging to `scratch:memkeeper.log`.
 * `autoMemoryReclaim=dropcache` is the aggressive variant if `gradual` proves too slow.
 
 

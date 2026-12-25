@@ -8,7 +8,7 @@
 > first wall it hits (cookbook §14b/§14c/§14e/§15). Deterministic; reproduce with:
 >
 > ```
-> python3 tools/wall_taxonomy.py --jobs 16     # ~22 s; writes .run/wall_taxonomy.json + this table
+> python3 tools/wall_taxonomy.py --jobs 16     # ~22 s; writes cache/wall_taxonomy.json + this table
 > ```
 >
 > **Validated against the bytes (R14):** the **SIG_FIXABLE_KR** bucket was confirmed on the real
@@ -80,7 +80,7 @@ remaining conflict-class is `ARITY_WALL` (dead-end) or structural (T4/T5), not s
 |   1 |  0% |   160 | `LEAF_READY` | T6/harvest — directly matchable, trivial |
 | **957** | | **70871** | | (99.2% carry an actionable label; `DATA_CONFLICT` = **0**) |
 
-Example targets (biggest-first = highest leverage; full per-fn data in `.run/wall_taxonomy.json`):
+Example targets (biggest-first = highest leverage; full per-fn data in `cache/wall_taxonomy.json`):
 - `STRUCTURAL_MISS`: `func_80176218`(327), `func_8016A290`(284), `func_8015126C`(254)
 - `M2C_DECOMP_FAIL` (jtbl): `func_8017C974`(947), `func_80178D40`(890), `func_8018103C`(579)
 - `MCOMPILE_fnptr-call`: `func_8015EA3C`(204), `func_8015D738`(201), `func_8015F448`(188)
@@ -141,7 +141,7 @@ and not signature work alone. This reorders the plan's avenues to **T3 (free win
 
 ## Reproduce / maintain
 
-- `python3 tools/wall_taxonomy.py --jobs 16` — full census → `.run/wall_taxonomy.json` + the table above.
+- `python3 tools/wall_taxonomy.py --jobs 16` — full census → `cache/wall_taxonomy.json` + the table above.
 - `--limit N` probes the classifier on the first N stubs; `--no-step3` skips the TU-context conflict sub-split.
 - The tool is read-only on tracked files (step 3 uses throwaway `src/ov_SC01_077/_wt_*.c` copies, auto-removed).
 - Re-run after any harvest wave to watch buckets drain and re-rank the remaining avenues.

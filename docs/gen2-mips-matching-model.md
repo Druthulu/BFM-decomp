@@ -319,7 +319,7 @@ on def-conflict-free hard fns; (2) corpus-v4 flywheel (wall-capped); (3) point G
 
 **Option-3 probe result (`tools/glm_reconcile.py`, +$0.23):** aimed GLM's REASONING directly at the wall
 (body + the actual conflicting TU decls + the reconciliation toolkit → a consistent byte-identical decl
-set; reasoning captured to `.run/glm_reason/` for R16). GLM's reasoning is **expert-grade** — it reads
+set; reasoning captured to `scratch:glm_reason/` for R16). GLM's reasoning is **expert-grade** — it reads
 store widths (`u16` params emit `sh`; widening to `s32` would emit `sw`), reasons K&R promotion, and
 **independently derives the call-site-cast idiom** (§17a-1) for un-relaxable callee *definitions*. But it
 banked only **1/7** (`func_80175184`); mechanical `--any-proto` relaxation banked **0/7**. **Verdict: the

@@ -9,6 +9,8 @@ Every step below carries **the measured failure that justifies it**. That is the
 document: the sequence is easy to guess, the guards are not, and each guard exists because something
 specific went wrong and cost tokens or a red binary.
 
+`$SCRATCH` below is a folder of your own for the wave, inside the open phase's scratch folder.
+
 ---
 
 ## 0. Preconditions
@@ -26,21 +28,21 @@ A gate that starts on a dirty tree cannot tell your edits from its own. `ghidra/
 ## 1. Draw — and exclude what cannot bank (R45)
 
 ```
-python3 tools/draw_waves.py --prefix .run/<name>_ --waves 1 --per-wave <N> \
-        --exclude-file config/wave_exclude.txt --ledger .run/<name>_ledger.json
-python3 tools/draw_waves.py --only-main --prefix .run/<name>m_ --waves 1 --per-wave <M> \
-        --exclude-file config/wave_exclude.txt --ledger .run/<name>_ledger.json
+python3 tools/draw_waves.py --prefix $SCRATCH/<name>_ --waves 1 --per-wave <N> \
+        --exclude-file config/wave_exclude.txt --ledger $SCRATCH/<name>_ledger.json
+python3 tools/draw_waves.py --only-main --prefix $SCRATCH/<name>m_ --waves 1 --per-wave <M> \
+        --exclude-file config/wave_exclude.txt --ledger $SCRATCH/<name>_ledger.json
 ```
 
 * **`--prefix` IS A RELATIVE PATH.** `--prefix s67o` writes `./s67o1/` into the repo root, not
-  `.run/`. Always pass `.run/<name>_`.
+  the scratch folder. Always pass `$SCRATCH/<name>_`.
 * **THE EXCLUDE LIST IS AUDITED BEFORE THE DRAW, AND A STALE ONE IS REFUSED (P31 S72).** Pass it as
   `--exclude-file config/wave_exclude.txt`; `draw_waves` classifies every entry against the CURRENT
   tooling and **exits non-zero** if any is stale, naming the count and the regenerate command.
   `--exclude-stale-ok` still draws, but prints what it is ignoring — skipping is possible, never
   silent. Regenerate with `tools/exclude_audit.py <old> --write <new>`.
 
-  > **Measured the day after `.run/S71_exclude.txt` was written: 88 of its 107 entries were stale**
+  > **Measured the day after `scratch:S71_exclude.txt` was written: 88 of its 107 entries were stale**
   > — 28 already banked, 14 linked PsyQ symbols that were never targets, and **46 whose blocker had
   > since been fixed**. Those 46 are **12,750 instructions of open, drawable work**, including large main functions that S73 then banked.
   > (Do NOT read `SaveLoadRoutine` as drawable — it is the §434 frame pair, excluded from draws.) A list that filters them out
@@ -55,7 +57,7 @@ python3 tools/draw_waves.py --only-main --prefix .run/<name>m_ --waves 1 --per-w
     rather than being echoed past. Two of those four needed a THIRD piece the span list did not
     name — read §435 before assuming the cut count.
   * **WALL** — curated toolchain walls, now MERGED into `config/wave_exclude.txt` and pinned
-    there with `# WALL:` (the seven `.run/S6*_walls.txt` ledgers are superseded): §188 epilogue functions that `oracle_reorder.py`
+    there with `# WALL:` (the seven `scratch:S6*_walls.txt` ledgers are superseded): §188 epilogue functions that `oracle_reorder.py`
     proves byte-correct-but-unemittable, the §332 maspsx `la`-in-delay-slot set, and SDK-object
     addresses that belong to `psyq_integrate.py`. Measured: a main wave spent **4 of 7 slots**
     proving things already proven (§332a).
@@ -100,7 +102,7 @@ wrong. Building a wave straight from `corpus.stubs` is legitimate when the draw 
 
 ### 1b. THE WALLS LEDGER IS ALWAYS INCOMPLETE, AND THAT COSTS A FULL AGENT RUN EACH TIME
 
-`.run/S6*_walls.txt` lists functions the pinned triple **cannot emit at all** — mostly §177/§188's
+`scratch:S6*_walls.txt` lists functions the pinned triple **cannot emit at all** — mostly §177/§188's
 -O1-vs-O2 epilogue (`jr $ra` with `addiu $sp` in its delay slot), which `oracle_reorder.py` proves
 byte-correct-but-unemittable. Excluding them at draw time is in step 1 for a reason.
 
@@ -141,7 +143,7 @@ escalation cannot beat the toolchain, so that spend is guaranteed waste.
 ## 2. Cards — and make sure the twin is on them
 
 ```
-python3 tools/t5_cards.py --wave .run/<wave>
+python3 tools/t5_cards.py --wave $SCRATCH/<wave>
 ```
 
 Check the printed `seed_ref N/M` line. `seed_ref` is the **already-banked body that matches this
@@ -168,7 +170,7 @@ built before S74; regenerate it rather than trusting it (cookbook §438/§238).
 ### 2a. RUN `seed_ref --near` BEFORE BELIEVING ANY "NO TWIN" VERDICT (S69)
 
 ```
-.venv/bin/python tools/seed_ref.py --near --max-d 25 --json .run/<wave>/near.json
+.venv/bin/python tools/seed_ref.py --near --max-d 25 --json $SCRATCH/<wave>/near.json
 ```
 
 The exact-hash tier finds 22 of 352 reachable open stubs; the near band finds **75 of 352 (21%)** —
@@ -276,20 +278,20 @@ never a body to copy: §168 law 1 measured cousin-remap at 0/26.
 ## 3. Packs
 
 ```
-python3 tools/claude_wave_packs.py .run/<wave>/targets.json .run/<wave> \
-        --cards .run/<wave>/cards.json
+python3 tools/claude_wave_packs.py $SCRATCH/<wave>/targets.json $SCRATCH/<wave> \
+        --cards $SCRATCH/<wave>/cards.json
 ```
 
 Positional args, not flags. **The second arg is the WAVE dir, not `<wave>/packs`** — the tool writes
 `out_dir/SYS.md` + `out_dir/packs/<fn>.md`, which is exactly the layout the drafting prompt reads.
 
 > **CORRECTED P31 S70 — the old form silently cost every agent its laws file.** This step used to be
-> documented as `... .run/<wave>/packs` followed by
-> `mv .run/<wave>/packs/packs/*.md .run/<wave>/packs/`. That put the packs one level too deep (hence
+> documented as `... $SCRATCH/<wave>/packs` followed by
+> `mv $SCRATCH/<wave>/packs/packs/*.md $SCRATCH/<wave>/packs/`. That put the packs one level too deep (hence
 > the mv) and **SYS.md at `<wave>/packs/SYS.md`, while `claude_wave_draft.js` tells every agent to
 > read `<wave>/SYS.md`**. So SYS.md did not exist where any agent looked, in every wave, and the
 > drafting brief silently degraded to "the pack alone". Two S70 agents reported it verbatim
-> ("NOTE: .run/S70y_1/SYS.md does not exist — worked from the pack alone"); the rest never mentioned
+> ("NOTE: scratch:S70y_1/SYS.md does not exist — worked from the pack alone"); the rest never mentioned
 > it. Pass the wave dir and the mv disappears with the bug.
 
 ### 3b. PAST-ATTEMPT FUEL — automatic since S71, but CHECK ITS COVERAGE LINE
@@ -316,7 +318,7 @@ and re-deriving a body that exists.
 ## 4. Validate — never hand-type a target
 
 ```
-python3 tools/wave_args.py .run/<wave>          # writes wf_args.json
+python3 tools/wave_args.py $SCRATCH/<wave>          # writes wf_args.json
 ```
 
 Asserts the `.s` exists, `sub` matches its parent directory, the pack exists, and the target is
@@ -369,7 +371,7 @@ Or in one driver: `recover_integration.py --binary B --stages arity,self-cast --
 > the shape of that text is what sent S77's `func_8006252C` through `scope_demote_drafts` first,
 > which aliased a symbol through `__asm__` and BROKE the build — the real blocker was one
 > `--sync-decls` away. `gate_main` now routes each drop; run the router standalone with
-> `tools/recover_route.py .run/gate_main_dropped.json --drafts <dir>`. It refuses a verbatim draft
+> `tools/recover_route.py cache/gate_main_dropped.json --drafts <dir>`. It refuses a verbatim draft
 > outright, and a route is the order to TRY, never a prediction — the byte gate still arbitrates.
 >
 > | drop | tool |
@@ -399,7 +401,7 @@ address-taken site has no arguments to convert.
 ### 4c. LAUNCH-TIME OPEN CHECK — `wave_args` asserts at DRAW time, and payloads go stale
 
 ```
-python3 tools/launch_check.py --payload .run/<wave>/wf_args.json   # filters in place
+python3 tools/launch_check.py --payload $SCRATCH/<wave>/wf_args.json   # filters in place
 python3 tools/launch_check.py <binary> <fn>                        # exit 2 = already banked
 ```
 
@@ -412,8 +414,8 @@ this session — it needs a gate, not another agent.
 ## 4d. HAND THE NEARs TO THE PERMUTER — it costs no tokens and the agents are told not to (S77)
 
 ```
-tools/permuter_sweep.py --wave .run/<wave>          # dry: what it would run, and why not
-tools/permuter_sweep.py --wave .run/<wave> --apply
+tools/permuter_sweep.py --wave $SCRATCH/<wave>          # dry: what it would run, and why not
+tools/permuter_sweep.py --wave $SCRATCH/<wave> --apply
 ```
 
 A drafting agent's brief tells it to STOP at a plateaued permuter-class residual, which is right —
@@ -427,7 +429,7 @@ history predicts the winners was refuted by its own negative control — the jou
 for all eight, winners included. Select on the two necessary conditions (small residual, a class the
 permuter can search) and let the yield be the yield.
 
-**A winner is a CANDIDATE.** It lands in `.run/permuter-winners/` and must still pass the
+**A winner is a CANDIDATE.** It lands in `cache/permuter-winners/` and must still pass the
 whole-binary gate (G3/P9) — the permuter rewrites for byte-proximity and intermediate waypoints can
 be semantically divergent.
 
@@ -443,7 +445,7 @@ be semantically divergent.
   banking starts immediately. `claude_wave_draft.js` with a single target IS a one-agent workflow;
   no new script needed.
 
-**The execution block that settled batch vs stream (S37, `.run/s37w.js` — the file is untracked scratch; this is
+**The execution block that settled batch vs stream (S37, `scratch:s37w.js` — the file was untracked scratch; this is
 the part worth keeping).** Two batched halves with a barrier ran 14 targets in 136 min at 2.5× effective
 parallelism with 37–50-minute dead gaps at the boundary; this barrier-free `pipeline()` ran 16 in 82 min at 3.8×.
 The escalation ladder in it (haiku → sonnet → opus) is the S37 one — the routing line below supersedes it; the
@@ -536,7 +538,7 @@ A wave's reported verdicts are a claim about what the AGENTS returned, not about
 that dies — including one that already wrote a finished body.
 
 **Measured, S72.** A Fable agent on `main/func_80024448` spent 133k tokens / 17 tool calls / 10 min,
-wrote `.run/S72m_1/fable/func_80024448.c`, and was then killed by
+wrote `scratch:S72m_1/fable/func_80024448.c`, and was then killed by
 `You've reached your Fable limit`. The workflow returned:
 
 ```
@@ -586,7 +588,7 @@ was drafting quality. Classify before re-drafting anything:
 > function in its worktree, the orchestrator adopted nothing, and the run exited 0 — the byte-proven bank died
 > with the worktree (cause not recovered: the fixed-path results JSON was overwritten by the next run).
 > `parallel_gate` now prints `!! [pgate] BANKED-BUT-NOT-MERGED <bin>` with the worker's raw `git status` and
-> exits **2**, and every run also writes `.run/pgate_runs/<ts>.json`. Recovery: `rtu_match` MATCH → splice the C
+> exits **2**, and every run also writes `cache/pgate_runs/<ts>.json`. Recovery: `rtu_match` MATCH → splice the C
 > in-tree → `make build BINARY=<bin> -j8` (read the EXIT CODE, R53) → commit. Read the summary line, not the rc.
 > `--plan` takes a FILE path, not inline JSON.
 
@@ -599,14 +601,14 @@ python3 tools/parallel_gate.py --plan plan.json --workers 12 --commit
 > `gate_stage`, which builds incrementally, and main's extract rewrites the linker script. Use
 > `tools/gate_main.py <slate> --apply`: baseline assert → one clean rebuild per slate (~15 s with
 > `-j`) → bisect on failure. Since S72 a red batch **preserves the failing image + map** under
-> `.run/gate_main_fail/<tag>/` and prints the attribution — FOUR verdicts: **BODY REJECT**
+> `cache/gate_main_fail/<tag>/` and prints the attribution — FOUR verdicts: **BODY REJECT**
 > (divergence confined to the drafted function) · **TABLE REJECT** (§405-A — `.text` is
 > byte-identical and ALL divergence is in `.rodata`, i.e. its own jump table: fix the case
 > VALUES/ORDER, do NOT respell the body and do NOT run the §376 chain; on main's switch
 > functions this is the DOMINANT residual, §433) · **PLUMBING REJECT** (byte-identical, differs
 > elsewhere IN CODE -> the §376/§378 chain) · **MIXED**. Read that line before recording any main verdict; a bare hash cannot tell
 > those apart, and mistaking the second for the first parked 11 functions for a session (§426/§427).
-> A single-entry slate gets the sharpest verdict; drops go to `.run/gate_main_dropped.json` with the
+> A single-entry slate gets the sharpest verdict; drops go to `cache/gate_main_dropped.json` with the
 > §376/§378 recovery chain spelled out.
 
 **MEASURED S67, and this is the bar:**
@@ -745,7 +747,7 @@ CONDITION the job itself produces — a completion marker in its log — rather 
 liveness:
 
 ```
-until grep -q "R22 rc=" .run/<job>.log 2>/dev/null; do sleep 30; done
+until grep -q "R22 rc=" $SCRATCH/<job>.log 2>/dev/null; do sleep 30; done
 ```
 
 **The tell for both failures: an empty log plus zero `ps` hits means NEVER STARTED, not "buffered".**
@@ -786,19 +788,19 @@ The T3 pass ran 31 Agent-tool drafters against a 47-row census (Haiku ≤50 / So
 rows) and produced 20 MATCH / 9 NEAR-at-exact-length / 2 FAIL (cookbook §500). Two things broke that the S80 shape did
 not anticipate; both are now part of the shape:
 
-1. **Per-function work dirs; deliverables in a directory no agent owns.** All arms shared `.run/P32/t3/<arm>/` for scratch
+1. **Per-function work dirs; deliverables in a directory no agent owns.** All arms shared `scratch:P32/t3/<arm>/` for scratch
    AND deliverables; one agent's tidy-up (`find <dir> -maxdepth 1 -type f ! -name <mine> -exec mv {} _scratch/`) moved
-   eleven sibling deliverables, and `rm -f` globs hit sibling intermediates. Shape: scratch = `.run/<wave>/work/<fn>/`
-   (the agent may clean ONLY that), deliverable = `.run/<wave>/drafts/<arm>/<fn>.c`; the brief says in one line: "never
+   eleven sibling deliverables, and `rm -f` globs hit sibling intermediates. Shape: scratch = `$SCRATCH/<wave>/work/<fn>/`
+   (the agent may clean ONLY that), deliverable = `$SCRATCH/<wave>/drafts/<arm>/<fn>.c`; the brief says in one line: "never
    run `find`/`rm`/`mv` outside your own work dir". If a deliverable is missing anyway: `tools/agent_drafts_restore.py
    <subagents-dir> --out <dir>` replays the transcript's Write/Edit/cp ops (verify the rebuilt file with `rtu_match`; a
    replay that reports unreplayable ops may be stale — check `_scratch/`-style dirs for an on-disk copy first).
 2. **The agent's final message is exactly ONE JSON line.** The producing coordinator overflowed ("Prompt is too long")
    four minutes after its ninth bank, and 22 completion notifications — 2–4 KB of prose each — arrived into a dead
-   session. Shape: the verdict JSON alone in the final message; the evidence prose goes to `.run/<wave>/reports/<fn>.md`
+   session. Shape: the verdict JSON alone in the final message; the evidence prose goes to `$SCRATCH/<wave>/reports/<fn>.md`
    and is read only when routing a MATCH/NEAR. Harvest verdicts with `tools/agent_verdicts.py <tasks>/a*.output --append
-   <ledger>` (pass ONLY that wave's task files — the `/tmp/…/tasks/` dir holds older sessions' outputs too). Save every agent's FULL final report with `tools/agent_reports.py <subagents-dir> --out .run/<wave>/reports/`
-   (the levers, inert lists and plumbing warnings a successor needs — T3's 31 are in `.run/P32/t3/reports/`); a dead
+   <ledger>` (pass ONLY that wave's task files — the `/tmp/…/tasks/` dir holds older sessions' outputs too). Save every agent's FULL final report with `tools/agent_reports.py <subagents-dir> --out $SCRATCH/<wave>/reports/`
+   (the levers, inert lists and plumbing warnings a successor needs — T3's 31 are in `scratch:P32/t3/reports/`); a dead
    session's own transcript is read with `tools/transcript_dump.py`.
 3. The harness caps concurrent subagents at 20 (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`): keep `pending_launch.txt`,
    dequeue-then-launch one per completion, and checkpoint the queue + recovery route BEFORE launching (T3 did; that is

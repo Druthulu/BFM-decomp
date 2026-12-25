@@ -80,7 +80,7 @@ survives combine: True
 ## func_8017EC90__ov_SC03_007_jr_8017AE2C__param
 
 ```
-try orig score=0 match=True ; nopin score=2 match=False ; dropped $4,$5,variant .run/P40/t20/param_8017EC90.c
+try orig score=0 match=True ; nopin score=2 match=False ; dropped $4,$5,variant scratch:P40/t20/param_8017EC90.c
 skip orig self-copy uids: 
 decisive struct pass: rtl
 struct vector: rtl=X jump=X cse=X loop=X cse2=X flow=X combine=X sched=X lreg=X greg=X sched2=X jump2=X dbr=X
@@ -100,7 +100,7 @@ decisive struct pass: rtl
 struct vector: rtl=X jump=X cse=X loop=X cse2=X flow=X combine=X sched=X lreg=X greg=X sched2=X jump2=X dbr=X
 pin $4 -> pseudo 77: alloc=none hard=- live_at_entry=False | no lreg line
 pin $5 -> pseudo 78: alloc=none hard=- live_at_entry=False | no lreg line
-greg first hard-reg diff insn #10: orig (set (r4) (r18)) | nopin (set (r2) (asm_operands/v ("addiu %0,$0,0x3000") ("=r") 0 () () ("/home/musashi/bfm-decomp/.run/3.43/t4/probe/func_8017F4A0__ov_SC04_016_jr_8017F03C/tu.c") 2910
+greg first hard-reg diff insn #10: orig (set (r4) (r18)) | nopin (set (r2) (asm_operands/v ("addiu %0,$0,0x3000") ("=r") 0 () () ("scratch:3.43/t4/probe/func_8017F4A0__ov_SC04_016_jr_8017F03C/tu.c") 2910
 first divergent pass: rtl
 survives combine: True
 ```
@@ -127,7 +127,7 @@ decisive struct pass: rtl
 struct vector: rtl=X jump=X cse=X loop=X cse2=X flow=X combine=X sched=X lreg=X greg=X sched2=X jump2=X dbr=X
 pin $4 -> pseudo 77: alloc=none hard=- live_at_entry=False | no lreg line
 pin $5 -> pseudo 78: alloc=none hard=- live_at_entry=False | no lreg line
-greg first hard-reg diff insn #14: orig (set (r4) (r18)) | nopin (set (r2) (asm_operands/v ("addiu %0,$0,3") ("=r") 0 () () ("/home/musashi/bfm-decomp/.run/3.43/t4/probe/func_8018298C__ov_SC04_000_jr_801818E8/tu.c") 3489))
+greg first hard-reg diff insn #14: orig (set (r4) (r18)) | nopin (set (r2) (asm_operands/v ("addiu %0,$0,3") ("=r") 0 () () ("scratch:3.43/t4/probe/func_8018298C__ov_SC04_000_jr_801818E8/tu.c") 3489))
 first divergent pass: rtl
 survives combine: True
 ```
@@ -141,7 +141,7 @@ decisive struct pass: rtl
 struct vector: rtl=X jump=X cse=X loop=X cse2=X flow=X combine=X sched=X lreg=X greg=X sched2=X jump2=X dbr=X
 pin $4 -> pseudo 77: alloc=none hard=- live_at_entry=False | no lreg line
 pin $5 -> pseudo 78: alloc=none hard=- live_at_entry=False | no lreg line
-greg first hard-reg diff insn #14: orig (set (r4) (r18)) | nopin (set (r2) (asm_operands/v ("addiu %0,$0,3") ("=r") 0 () () ("/home/musashi/bfm-decomp/.run/3.43/t4/probe/func_8018DBF0__ov_SC04_011_jr_8017D494/tu.c") 14393))
+greg first hard-reg diff insn #14: orig (set (r4) (r18)) | nopin (set (r2) (asm_operands/v ("addiu %0,$0,3") ("=r") 0 () () ("scratch:3.43/t4/probe/func_8018DBF0__ov_SC04_011_jr_8017D494/tu.c") 14393))
 first divergent pass: rtl
 survives combine: True
 ```
@@ -248,7 +248,7 @@ survives combine: True
 - C0542's "first divergent pass" is not the wall when the diff at that pass dies later. Read the diff content at each pass up to combine, not only the per-pass equal/differ vector.
 - 3.43 T4, 9 `expand-hardreg-var` rows. Every vector read `rtl=X ... combine=X`, yet in 3 rows the rtl temp+copy is gone at cse and a new diff takes its place: cse forwards pseudo arg copies to the call, while the hard-reg var keeps them early (cse-copy-merge). In 2 rows combine is equal, and sched1 re-diverges because a hard-reg var carries dependencies a pseudo lacks (sched1-hoist-sink).
 - Canonicaliser trap (3.40 probe.py): orig uids skipped as self-copies at `.rtl` (`$4=$4` arg copies) stayed skipped in later passes, but combine folds a constant into them (`$4=409`), so a phantom one-insn diff appeared. Skip a uid only while it is still a self-copy in that pass.
-- Tools (scratch): .run/3.43/t4/bin/probe.py (fixed copy), passdiff.py (per-pass canonical diff), ctxdiff.py (one pass, with context).
+- Tools (scratch): scratch:3.43/t4/bin/probe.py (fixed copy), passdiff.py (per-pass canonical diff), ctxdiff.py (one pass, with context).
 ```
 
 ## passdiff_all.txt

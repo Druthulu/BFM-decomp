@@ -17,7 +17,7 @@ requirements-python.txt:21). gcc cites are file:line in tools/reference/gcc-2.7.
 
 - The 218 binaries of Makefile:59 (`BINARIES`), each alias's `_EXE`, `_VRAM_BASE` (Makefile, config/overlays.mk,
   config/modules.mk). File offset = vaddr - `_VRAM_BASE`.
-- Each alias's `_SIG` file (`.run/sig.<alias>.jsonl`, written by tools/sig_image.py from the original bytes). Rows with
+- Each alias's `_SIG` file (`cache/sig.<alias>.jsonl`, written by tools/sig_image.py from the original bytes). Rows with
   `nins` 0 are skipped: `src` IMPORTED, and 7 DEFAULT rows in main (nbytes 0, the empty-body hash, placeholders at jal
   targets outside main's image; they made T1's count 363,349 / 92,646 against 363,342 / 92,645 here). A function
   instance is (binary, vaddr); its body is the image slice `[vaddr, vaddr + nbytes)`; instances with equal `h_exact` are

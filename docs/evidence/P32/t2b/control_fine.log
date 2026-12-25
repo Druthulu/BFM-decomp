@@ -1,0 +1,15 @@
+Onboarding md_MAIN_007Y  (module, extracted/retail/MAIN.CD.dir/FILE_007)
+  sha1=2ff702b605ab5cfc18474c464c4c07e5f8ffd48c  size=0x2580  vram=0x800CEE00  text_lo=0x34  code_end=0xCBC  text_hi=0x800D1380
+  wrote config/splat.md_MAIN_007Y.yaml
+  + config/modules.mk
+  + diff_settings.py
+  + tools/progress.py
+  + tools/dup_report.py
+Building md_MAIN_007Y ...
+  AS      build/asm/md_MAIN_007Y/data/tail.data.o
+  CC      build/src/md_MAIN_007Y/md_MAIN_007Y.o
+  LD      build/md_MAIN_007Y/md_MAIN_007Y.elf
+  OBJCOPY build/md_MAIN_007Y/md_MAIN_007Y
+[ OK ] build/md_MAIN_007Y/md_MAIN_007Y
+       sha1 2ff702b605ab5cfc18474c464c4c07e5f8ffd48c == config/check.md_MAIN_007Y.sha  (BYTE-IDENTICAL)
+Done. md_MAIN_007Y onboarded; run 'make check BINARY=md_MAIN_007Y' anytime, or 'make check-all' for the fleet.

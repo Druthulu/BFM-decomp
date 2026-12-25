@@ -24,10 +24,10 @@
 - **`tools/restruct.py` (T3 form — the docstring is the reference):** `--plan/--apply --rung S|D|L --batch N --label L [--headers] [--only …]
   [--redraw VERDICT…] [--no-sa] [--recipes] [-j N]`; `--apply --rung D --callee F --signature "ret F(params)"` (a definition-side change as one
   multi-file unit); `--restore`; `--status`; `--check-ledger`; `--audit-types`; `--write-types --top N | --type … [--space ov] [--pointees]` →
-  `.run/P37/restruct/types_preview/<space>.h`; `--try TU FN [--base] [--recipes]` (T2's local-type form + the R recipes on the kept casts);
+  `cache/restruct/types_preview/<space>.h`; `--try TU FN [--base] [--recipes]` (T2's local-type form + the R recipes on the kept casts);
   `--try-file TU [FN…]` (the engine's rung S → S2 → S+A with the REAL oracle and local types, NOTHING written); `--selftest [--real]` (48 stub
   checks; `--real` adds the calibration, the tree's own text IDENTICAL, a nop DIFFERS, the linked control and the reinterpret-macro proof → 53).
-  Ledger `.run/P37/restruct/ledger.jsonl` (rows keyed rung/tu/unit/nhash; verdicts MEMBERS / S2 / S+A / KEPT-ALL / R:<recipe> / NO-SITE /
+  Ledger `ledgers/restruct.jsonl` (rows keyed rung/tu/unit/nhash; verdicts MEMBERS / S2 / S+A / KEPT-ALL / R:<recipe> / NO-SITE /
   TYPE-NOT-CANONICAL / TYPE-NOT-VISIBLE / REFUSED; DECL-CANON / DECL-PROMOTED / DECL-KEPT(cause) / FOLDED / FOLD-REFUSED / COMBINATION-FAILED),
   `inflight.json` (the only restore), `batch_<label>.json`, `apply_<label>.log`, `argcheck_cache.json` (the argcheck rows on the src stamp, 2.4 min
   to rebuild, ignored). **Gotchas:** `--apply` REFUSES on a dirty `src/`, a stale calibration or a snapshot without link inputs; the fleet walk
@@ -38,7 +38,7 @@
   run → `type_census --sites` + `readability_progress --snapshot` → the log entry + the 🛑 headline → one commit. `setsid nohup … &` (R115).
 - **`include/common.h`** — the reinterpret macros `LOBU/LOH/HIH/LOHU/HIHU/LOW/LOWU` (sotn's shape; proven equal to the bare casts on cc1's
   assembly by `restruct.macro_probe`, part of `--selftest --real`); the `M2C_FIELD` note corrected (it claimed "identical codegen to
-  `p->field`" — false since the T2 probe: the `/s` flag). R22 after: `check-all: 218 passed, 0 failed of 218` (`.run/P37/baseline/r22_t3c.log`).
+  `p->field`" — false since the T2 probe: the `/s` flag). R22 after: `check-all: 218 passed, 0 failed of 218` (`scratch:P37/baseline/r22_t3c.log`).
 - **`tools/delever.py`** — `marker_edits(…, phase="P36")`: the attribution tail's phase is a parameter (`(P37 S+A <label>)`).
 - **`tools/type_census.py`** — `walk_all(jobs)` factored out of `run_census` (the cached fleet walk the engine's rung D shares).
 

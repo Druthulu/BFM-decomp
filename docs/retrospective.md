@@ -209,8 +209,8 @@ a trailing comment with the next field.
 (P37 close) A judge stopped with `kill` and restored eight seconds later consumed its own snapshot and left six files with no restore —
 it looked stopped; it was finishing its in-flight units. (Migration) The new launcher's PhaseEnd sort crashed on the id `3_5`, filed with
 an underscore beside `33.5` and `37.5`: the migration copied the ids without normalising them, and the sort met a number and a string
-only when a plan was approved. A bare `.run/` line in the new ignore file overrode the older re-includes, so per-phase evidence under
-`.run/` could from then on be committed only by force. And the duty to advance story §10 and this section at every session end lived in
+only when a plan was approved. A bare line for the scratch folder in the new ignore file overrode the older re-includes, so per-phase evidence
+in it could from then on be committed only by force. And the duty to advance story §10 and this section at every session end lived in
 the old method's memory and checkpoint routine, which the migration did not carry; neither document moved between 09-12 and 09-30, and
 R121 restored the duty on 09-30. (P38) The phase gate asked for counts its own census defined as impossible, found only at T5, after
 the work was planned; it looked right because T2's known-true case passed — the gate failed on the starting tree with exactly the

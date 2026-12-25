@@ -4,7 +4,7 @@
   no license). **Derived for them and banked in `docs/memory-map.md` (G5/code-derived):** their day-of-week read `0x078eba` is
   CORRECT — `func_8014B084` (shared) does `day = day+1` (u16 0x80078EAC, wraps to 1 at 0x16E) and `dow = (dow+1) % 7` (u8
   0x80078EBA) → our `dayCounter` row corrected u8 → u16 and the "dow not yet separable" note resolved; their patch sites resolved
-  to functions by a scan of every `.run/sig.ov_*.jsonl` (site ∈ [addr, addr+nbytes)): `0x8013F430` → `func_8013F350` (490 ins),
+  to functions by a scan of every `cache/sig.ov_*.jsonl` (site ∈ [addr, addr+nbytes)): `0x8013F430` → `func_8013F350` (490 ins),
   `0x8014BCF8` → `func_8014BCEC` (14 ins: `bp_max (0x80078EB6) += a1`, clamp 0x662), `0x8015A7E4` → `func_8015A3C8` (493 ins;
   the patch is GONE from v0.8.1, so the memory map's "+0x2A8 vs +0x33C" inconsistency is marked HISTORIC), Time-Sanity hook
   `0x80146280` → `func_80146128` (142 ins) — each 141/141 location-overlay images, i.e. shared engine bodies; `0x8018E096` is

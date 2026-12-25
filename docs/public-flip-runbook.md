@@ -4,7 +4,7 @@
 > every step names its actor (**Claude** in the WSL clone, **Drew** for every push / GitHub action — rule R6), its exact
 > commands, its checks (each an exit code or a count), and what to do if it fails. The tools it names under
 > `tools/public_rewrite/` are written in C1; until then only `purge_set.txt` exists. Scratch for the whole block lives
-> in `.run/public_rewrite/` (gitignored — it holds old hashes and personal addresses; never commit it).
+> in `cache/public_rewrite/` (gitignored — it holds old hashes and personal addresses; never commit it).
 
 ## 0. The decisions this runbook implements (Drew, 2026-09-06 — binding)
 
@@ -53,7 +53,7 @@ re-add ROM bytes). `tools/psyq/CHECKSUMS.sha256` had already moved to `tools/psy
 project-authored remained under a purged directory (census: 189 Sony/third-party files under `tools/psyq/`, 27 Ghidra
 DB files, 3 archive parts, 2 zips, `brave.exe`, the EXE). Controls: `git ls-files -- <every purge path>` empty;
 `tools/audit_public.py` → OK (it FAILED by design until this commit); `make check-env` 0; main byte-identical with
-`tools/psyq/` + `.run/obj40` + `.run/obj42` moved aside (the public WITHOUT leg needs none of it). A5's recorded run stays
+`tools/psyq/` + `cache/obj40` + `cache/obj42` moved aside (the public WITHOUT leg needs none of it). A5's recorded run stays
 valid for this tip: a `--cached` removal changes no tracked-content byte.
 
 ## 3. C1 — the tooling (Claude; design Max, execution xHigh)
@@ -66,13 +66,13 @@ valid for this tip: a `--cached` removal changes no tracked-content byte.
 | `gate_scan.py --all \| --refs <refs> [--worktree] [--expect-fail tools/public_rewrite/expected_offenders.txt]` | the first-push gate over history: scans every blob reachable from the refs (and the worktree) for purge-path prefixes, content SHA1s in the known-ROM set (the EXE, the redump Track 1, every `sha1` in `extracted/retail/manifest.jsonl`, every `config/check.*.sha`), byte signatures (`PS-X EXE` at offset 0; the 2,097,152-byte RAM image with the resident's first words at 0xCEDF8; the EXE entry code; PsyQ `LIB\x01` / `LNK\x02` magics), any blob > 50 MiB; emits `rom_blob_ids.txt`. `--expect-fail FIXTURE` = the R39 negative control: the fixture lists `rule<TAB>min offending paths`; exit 0 only when every rule has at least that many AND no content/signature/size offender sits outside the purge rules; `rom_blob_ids.txt` = content hits ∪ every blob ever under a purge path | measured S87 on the current repo: 112,390 blobs / 16.8 GB in 2 m 25 s; paths ever: ghidra/ 42, tools/psyq/ 190, dumps 28, archive 3, zips 2, brave.exe 1, the EXE 1+1; 0 strays; 52 content/signature ids + 269 blobs ever under a purge path |
 | `hash_dict.py [--write-mailmap]` | every commit hash → ordinal (`git rev-list --reverse main`); off-main commits (the tag lineage, 126) → the ordinal of their (tree, author-timestamp, subject) twin, else `orphan-NNN`; all prefixes 7..40; asserts 0 ambiguous prefixes and 0 collisions with the content-hash set | measured S87: 4,420 commit objects (4,030 main, 339 twins incl. the 126 tag-lineage re-authorings, 51 orphans), 150,280 prefixes, 0 ambiguous, 0 content collisions |
 | `scrub.py` | THE one scrub function: `\b[0-9a-f]{7,40}\b` → dictionary lookup → `commit:NNNN` (non-hex in the first 7 chars, so it can never re-match; no Markdown side effects); NUL-sniff binary skip; idempotent | at HEAD (S87): 731 distinct resolving tokens, 1,238 replacements in 98 files, git's own lookup agrees exactly; 397 MB in 7.9 s |
-| `run_filter.py [--sample]` | composes the `git filter-repo` call (below); refuses to run outside a bare repo under `.run/public_rewrite/`; logs versions + wall time; `--sample` first (R37) = `scrub.py --sample`, the independent-oracle check | the trial run's numbers are in phase-ends/CURRENT_PHASE.md (S87 C1) |
-| `build_commit_map.py [--out PATH]` | public `docs/commit-map.tsv` (`ordinal  new_hash  author_date  committer_date  subject`, no old hash anywhere — asserted by running scrub over its own output); private `.run/public_rewrite/old-to-new.tsv` for the probe | 4,0xx rows, exactly one mapped to zeros (the pruned archive-upload commit) |
+| `run_filter.py [--sample]` | composes the `git filter-repo` call (below); refuses to run outside a bare repo under `cache/public_rewrite/`; logs versions + wall time; `--sample` first (R37) = `scrub.py --sample`, the independent-oracle check | the trial run's numbers are in phase-ends/CURRENT_PHASE.md (S87 C1) |
+| `build_commit_map.py [--out PATH]` | public `docs/commit-map.tsv` (`ordinal  new_hash  author_date  committer_date  subject`, no old hash anywhere — asserted by running scrub over its own output); private `cache/public_rewrite/old-to-new.tsv` for the probe | 4,0xx rows, exactly one mapped to zeros (the pruned archive-upload commit) |
 | `resolve_tokens.py [--check] [--map PATH]` | at HEAD of the adopted checkout: `commit:NNNN` → the unique 9-char new abbreviation (asserted by `git cat-file --batch-check`); `--check` asserts zero resolvable tokens remain and lists the orphan residue | ≥1 orphan: `tools/verify_worktree.py` cites a dropped TEMP commit |
-| `verify_rewrite.py --old ~/bfm-decomp --new .run/public_rewrite/repo.git` | the pairwise proof (C5): old commits from the ORIGINAL repo (the clone gc's them away), new from the clone | every pair |
+| `verify_rewrite.py --old ~/bfm-decomp --new cache/public_rewrite/repo.git` | the pairwise proof (C5): old commits from the ORIGINAL repo (the clone gc's them away), new from the clone | every pair |
 | `absent_scan.py [--repo PATH] [--tree HEAD]` | every text blob + every message + every ref → 0 old-hash prefixes, 0 personal addresses, 0 session URLs, 0 trailer lines, every identity = noreply, no replace/original/tag refs (≈7 min over all objects; INFO: bare UUID count) | 0 offenders (the current repo: FAIL, 82,362 — its positive control) |
 | `probe_github.sh` | Drew's post-purge probe (C10) | — |
-| `mailmap` (scratch, `.run/public_rewrite/mailmap`, written by `hash_dict.py --write-mailmap` from the log's identities) | the two personal identities → the noreply identity | never committed |
+| `mailmap` (scratch, `cache/public_rewrite/mailmap`, written by `hash_dict.py --write-mailmap` from the log's identities) | the two personal identities → the noreply identity | never committed |
 
 Budget: regex+lookup ≈2.2 CPU-min over 16.8 GB of blobs; the filter-repo stream dominates (10–30 min). Disk: a bare
 `--no-local` clone ≈0.6 GB + the bundle ≈0.6 GB; no working-tree copy (the WSL disk is capped at 75 GB, ≈13 GB free).
@@ -86,8 +86,8 @@ Budget: regex+lookup ≈2.2 CPU-min over 16.8 GB of blobs; the filter-repo strea
 
 ## 5. C4 — backups, then the rewrite
 
-**C4a (Claude) — the bundle:** `git bundle create .run/public_rewrite/pre-rewrite.bundle --all --reflog && git bundle
-verify .run/public_rewrite/pre-rewrite.bundle` (≈0.6 GB). This is the local restore point for everything below.
+**C4a (Claude) — the bundle:** `git bundle create cache/public_rewrite/pre-rewrite.bundle --all --reflog && git bundle
+verify cache/public_rewrite/pre-rewrite.bundle` (≈0.6 GB). This is the local restore point for everything below.
 
 **C4b (Drew) — the archive mirror:**
 ```bash
@@ -102,15 +102,15 @@ Check (Claude): `git for-each-ref --format='%(objectname) %(refname)' | sort` eq
 
 **C4c (Claude) — the bare clone + the rewrite:**
 ```bash
-git clone --no-local --bare ~/bfm-decomp .run/public_rewrite/repo.git
-cd .run/public_rewrite/repo.git
+git clone --no-local --bare ~/bfm-decomp cache/public_rewrite/repo.git
+cd cache/public_rewrite/repo.git
 git tag -d S76-pre-scrub-backup            # the archive keeps it (decision 11)
 git for-each-ref                          # must be exactly refs/heads/main at the prep commit
 git count-objects -v                      # one pack, zero loose objects
 .venv/bin/python ../../../tools/public_rewrite/run_filter.py   # composes:
 #  git filter-repo --invert-paths --paths-from-file purge_set.txt --strip-blobs-with-ids rom_blob_ids.txt \
 #      --blob-callback <scrub every text blob> --message-callback <scrub + drop 'Claude-Session:' trailers> \
-#      --prune-empty auto --replace-refs delete-no-add --mailmap .run/public_rewrite/mailmap
+#      --prune-empty auto --replace-refs delete-no-add --mailmap cache/public_rewrite/mailmap
 ```
 Why each flag: `--prune-empty auto`, never `always` (main carries one pre-existing empty commit from 2026-08-25 that must
 survive); `--replace-refs delete-no-add` (no `refs/replace/<old>` names may be minted — they would leak old hashes);
@@ -138,14 +138,14 @@ FAILS; prints the pair count. Then `gate_scan.py --refs --all` → PASS (the sam
 → 0/0/0; `git rev-list --count main` = old count − pruned; the `%at %ct` lists match with the pruned commits removed; the
 pre-existing empty commit's twin exists; no purge path in any new tree; the pruned set == the purge-only commits.
 A commit the rewrite leaves BYTE-IDENTICAL keeps its hash (old == new — the noreply-authored "Initial commit", which cites
-no hash and touches no purge path): `build_commit_map` records those in `.run/public_rewrite/unchanged_commits.txt`,
+no hash and touches no purge path): `build_commit_map` records those in `cache/public_rewrite/unchanged_commits.txt`,
 `absent_scan` does not count their prefixes as old hashes, and `probe_github.sh` skips them (they legitimately still
 resolve on GitHub). Measured trial #1: filter 274 s, verify 385 s, absent_scan 346 s over 16.2 GB of text.
 
 ## 7. C6 — adoption in `~/bfm-decomp` (Claude; NO gc yet)
 
 ```bash
-git fetch .run/public_rewrite/repo.git +refs/heads/main:refs/heads/main-rewritten
+git fetch cache/public_rewrite/repo.git +refs/heads/main:refs/heads/main-rewritten
 git diff --stat main main-rewritten        # ONLY text files (≈93) and no purge path
 git reset --hard main-rewritten            # on main; the purged paths are untracked+ignored since C3 → they stay on disk
 git status --porcelain                     # empty
@@ -163,7 +163,7 @@ orphan residue listed in the commit message; every inserted 9-char hash resolves
 
 ## 9. C8 — R22 on the adopted tree (Claude, ≈15 min here)
 
-`tools/verify_contract.sh` (the A5 script) → `.run/P33/verify/` refreshed; `check-all: 218 passed, 0 failed of 218`;
+`tools/verify_contract.sh` (the A5 script) → `cache/verify/`, copied to `docs/evidence/P33/verify/`; `check-all: 218 passed, 0 failed of 218`;
 report still 100.00 / 100.0 / 100.0. Commit the refreshed evidence (a content-preserving rewrite changed no tracked
 byte — this run proves it).
 
@@ -179,7 +179,7 @@ git fetch --prune origin && git rev-parse origin/main main    # equal
 ```
 **Claude, after Drew's word — measured S87:** (1) `git remote remove archive` (its remote-tracking ref pins the old
 lineage; the mirror push is done); (2) **`git worktree list` — every linked worktree's HEAD counts as REACHABLE**: S87 found
-12 stale campaign worktrees (`.run/S74/wt_*`, `.run/pgate/wt*`, `.run/S69_fable3/…`, `~/bfm-verify`) at old commits — 12 GB
+12 stale campaign worktrees (`scratch:S74/wt_*`, `scratch:pgate/wt*`, `scratch:S69_fable3/…`, `~/bfm-verify`) at old commits — 12 GB
 of old-history checkouts, each holding the SDK/EXE/Ghidra on disk — `git worktree remove --force <path>` each, then `git
 worktree prune` (`rev-list --all` went 8,146 → 7,763 after the remote, → 4,034 only after the worktrees); (3) `git reflog
 expire --expire=now --all && rm -f .git/objects/info/commit-graph && git -c pack.threads=16 repack -adf --window=250
@@ -232,7 +232,7 @@ scope (`gh auth refresh -h github.com -s delete_repo`); a deleted repo stays own
 hashes + the pruned commit + the old tag tip: `gh api repos/Druthulu/BFM-decomp/commits/<sha>` must return 404 and
 a `git fetch` of the sha must fail; positive control: the PUSHED tip (`origin/main`) must succeed (the local `main` may carry unpushed commits, S88). After the flip, also probe
 7-char prefixes unauthenticated at `github.com/Druthulu/BFM-decomp/commit/<7>`. While ANY probe returns 200: wait and
-re-run daily. **R57 (S88, 2026-09-07): the fetch check runs in a THROWAWAY bare repo** (`.run/public_rewrite/
+re-run daily. **R57 (S88, 2026-09-07): the fetch check runs in a THROWAWAY bare repo** (`cache/public_rewrite/
 probe_scratch.git`, `--filter=blob:none --depth=1`, deleted on exit) — a successful `git fetch origin <old-sha>` pulls
 that commit's whole closure (the purged EXE, dumps, Ghidra DB, SDK) into the repository that runs it. The S87 baseline
 run and the first S88 run did exactly that to `~/bfm-decomp` (30 packs / 5.97 GiB of unreachable old objects on top of
@@ -243,10 +243,10 @@ rewritten history (nothing else exists to lose — the archive repo and the bund
 
 **The flip:** Settings → General → Danger Zone → Change visibility → Public — ONLY after the probe exits 0 (and enable Settings → General → Features → Wikis first: `has_wiki` read false on 2026-09-07, and F3's push needs it) and Blocks D
 (README, LICENSE, NOTICE, THIRD_PARTY, badges), E and F have landed on the still-private repo. Then D3's outward actions
-(frogress slug, decomp.dev registration), E1 (the decomp.me preset — Drew's six steps are in `docs/decompme-preset.md` §5 and the phase checkpoint §3; bundle `.run/decompme/drew_bundle/`), E2 (the Archipelago message), F3 (the wiki push: create the first page in the GitHub UI — Wiki → "Create the first page" — then `tools/wiki_sync.sh --push`; the pages are authored in `docs/wiki/` + `docs/how-to-ai-decomp/` and the script replaces the wiki's pages with the rendered set).
+(frogress slug, decomp.dev registration), E1 (the decomp.me preset — Drew's six steps are in `docs/decompme-preset.md` §5 and the phase checkpoint §3; bundle `cache/decompme/drew_bundle/`), E2 (the Archipelago message), F3 (the wiki push: create the first page in the GitHub UI — Wiki → "Create the first page" — then `tools/wiki_sync.sh --push`; the pages are authored in `docs/wiki/` + `docs/how-to-ai-decomp/` and the script replaces the wiki's pages with the rendered set).
 
 **The one recorded residue (P33.5 task 8, 2026-09-07).** After the force-push, the Phase-33.5 audit found two tracked
-notes files under `.run/giants/fable_cd4/` (`mine_full.txt`, `target_full.txt`: 398 and 399 lines of one matched
+notes files under `scratch:giants/fable_cd4/` (`mine_full.txt`, `target_full.txt`: 398 and 399 lines of one matched
 function's disassembly, re-included by a `*.txt` allow-list line) — class 3 of the firewall, invisible to a path-and-hash
 audit. Owner decision: untrack them, list them in `tools/public_rewrite/untracked_after_rewrite.txt` (an audit-only
 sibling of the purge set — the purge set is also `gate_scan.py`'s history census, so adding a rule there without a
@@ -266,7 +266,7 @@ probe + enable Wikis → (2) E1: `docs/decompme-preset.md` §5 (scratch → 100%
   origin/main && git reflog expire --expire=now --all && git gc --prune=now` — or re-clone. **Never `git pull`** (an
   8,000-commit merge of two unrelated lineages).
 - `git remote remove archive` — done at C9 (it pinned the old lineage); never re-add it to the working repo.
-- `.run/` (38 GB) → prune regenerables; `.run/public_rewrite/` (old hashes, the mailmap, the bundle) → keep until the
+- The scratch folder (38 GB) → prune regenerables; `cache/public_rewrite/` (old hashes, the mailmap, the bundle) → keep until the
   probe has passed, then delete the clone and the dictionary; keep the bundle off-machine if wanted.
 - Docs: `phase-ends/DIGEST.md` §1 (H1 in force again; R1/R20 historical), `docs/decision-log.md` (R31), SETUP's posture
   section (D4), `CLAUDE.md` (the `git clean -x` guard — in place since C3).
@@ -287,7 +287,7 @@ probe + enable Wikis → (2) E1: `docs/decompme-preset.md` §5 (scratch → 100%
 ## 14. Rollback
 
 - **Before C9's force-push:** nothing on GitHub has changed; `git reset --hard origin/main` (or restore from the bundle:
-  `git clone .run/public_rewrite/pre-rewrite.bundle`) returns the clone to the old history.
+  `git clone cache/public_rewrite/pre-rewrite.bundle`) returns the clone to the old history.
 - **After the force-push:** the archive repo and the bundle hold the complete old history; `git push --mirror` from the
   archive into `BFM-decomp` restores it (it would then need the Support purge again). Old objects on GitHub are
   unreachable, not gone, until the purge — which is why the flip waits for the probe.

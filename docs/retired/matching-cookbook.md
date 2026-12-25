@@ -108,12 +108,12 @@ into the shared epilogue) and error cases as **early `return`s** (they branch in
 A residual diff of provably-independent instructions reordered is a permuter job, not hand-iteration.
 **As-built harness** (`tools/permuter/`, committed): `compile.sh` = build-faithful cpp→cc1→maspsx→as;
 `bin/mips-linux-gnu-objdump` = shim → `mipsel-linux-gnu-objdump` (the permuter hardcodes the `mips-` name;
-endianness is read from the ELF). **Per-function setup** (scratch dir `.run/permuter/<fn>/`, gitignored):
+endianness is read from the ELF). **Per-function setup** (scratch dir `scratch:permuter/<fn>/`, gitignored):
 - `base.c` — the near-match C, self-contained: **inline the `u32`/`s32` typedefs** (pycparser doesn't run cpp), one function only.
 - `target.o` — assemble the expected bytes: `{ printf '.set noat\n.set noreorder\n.include "macro.inc"\n.section .text\n\n'; cat asm/nonmatchings/<seg>/<fn>.s; } > target.s` then `mipsel-linux-gnu-as -Iinclude -march=r3000 -mtune=r3000 -no-pad-sections -O1 -G0 target.s -o target.o`.
 - `settings.toml` — `func_name = "<fn>"` and `compiler_type = "gcc"`.
 - `compile.sh` — `exec <repo>/tools/permuter/compile.sh "$@"`.
-Run: `PATH="$PWD/tools/permuter/bin:$PATH" .venv/bin/python tools/decomp-permuter/permuter.py .run/permuter/<fn>/`
+Run: `PATH="$PWD/tools/permuter/bin:$PATH" .venv/bin/python tools/decomp-permuter/permuter.py scratch:permuter/<fn>/`
 (a perfect match is saved to `<dir>/output-*`). **Dep gotchas:** needs `pycparser<3.0` (3.0 removed `plyparser`),
 plus `toml`, `pynacl`, `Levenshtein` in the venv.
 **Parallelism (`-j N`):** parallelizes the search — measured **~6600 candidates / 30 s at `-j 8`** (≈70× single-thread).
@@ -147,7 +147,7 @@ escalation and beats brute force.
 ### §3b §31-directed permuter mutation — bias the search over the class's levers (Phase 24 T5)
 The stock permuter picks a random `perm_*` pass each iteration (uniform-ish over `default_weights.toml`).
 But a near-miss's residual has a **known class** (the wave agent diagnoses it → the `klass`/`where_stuck`
-backlog fields, the `@class:` header on `.run/wave/*.c`), and **§31 says which C-lever moves each class**
+backlog fields, the `@class:` header on `scratch:wave/*.c`), and **§31 says which C-lever moves each class**
 — and each lever is exactly one `perm_*` pass. So bias the pass-selection weights toward the class's levers
 and away from the value/type passes a **count-exact** register/schedule permutation can never use. This turns
 a random walk into a directed search over the §31 lever space (the map's second payoff — it guides the
@@ -546,7 +546,7 @@ the base for the later recovery stages. **First sibling byte-identical; 562-ins 
   finds only make's `Error 33`. Grep for the diagnostic text (`conflicting types`, `undeclared`, `parse error`,
   `redefinition`) instead, and remember `warning: conflicting types for built-in function 'memcpy'` is benign.
 
-## §8e The jtbl ALIGNMENT LAW + the pad-spec filter — multi-table .rodata spans (Phase 29, byte-proven; `.run/probe_jtbl/verdict.md`)
+## §8e The jtbl ALIGNMENT LAW + the pad-spec filter — multi-table .rodata spans (Phase 29, byte-proven; `scratch:probe_jtbl/verdict.md`)
 
 **Two prior cookbook claims are CORRECTED here** (both were instrument errors, R35):
 - §8a-pad's "**maspsx drops all `.align`**" is **FALSE**. The `continue` at `maspsx/__init__.py:435` is in
@@ -558,7 +558,7 @@ the base for the later recovery stages. **First sibling byte-identical; 562-ins 
   VACUOUS probes (an empty `j $31` fn — no jtbl in them at all; the only `.align 2` was the function-entry
   `.text` align). Lesson: **a probe whose output contains no instance of the thing being probed pins nothing.**
 
-**The law (each link byte-verified in `.run/probe_jtbl/`):**
+**The law (each link byte-verified in `scratch:probe_jtbl/`):**
 1. cc1 (Sony gcc 2.7.2) emits `.rdata` + **`.align 3`** + label before **every** switch jump table
    (probe: 2 tables in one TU → 2× `.align 3`; the clean single-table object's `.rodata` sh_addralign=8).
 2. maspsx passes `.align` through; `as` bakes the pad into the section **SECTION-RELATIVE** — the linker can
@@ -680,7 +680,7 @@ Two gotchas the one-object recipe didn't surface, both now handled:
   (resolve internally in a whole-library link) vs truly external ones (other libs' funcs like `VSync`/`memcpy`, and
   module data globals like `St*`) — the latter feed `--defsym`/`symbols.us.txt` (R15). libcd: 82 union = 48 intra +
   34 extra. `tools/psyq_link_lib.py <elf_dir>` links all located objects, flags address conflicts, writes
-  `.run/psyq_link.<lib>.json`. Same tooling will serve libgs/libspu/… (the +24 culprits).
+  `scratch:psyq_link.<lib>.json`. Same tooling will serve libgs/libspu/… (the +24 culprits).
 
 ### §9.2 Wire a library region into the build with NOLOAD — no data carving (`tools/psyq_link_region.py`)
 To replace the asm stubs of a library's functions with the real objects in the byte-identical build WITHOUT
@@ -785,7 +785,7 @@ block stub per contiguous run, and a plain asm stub per non-library gap (gaps ke
 ### §9.6 Scaling library linking to the whole EXE (Phase 8 — 8 libs linked, 20%→50% byte-identical)
 Phase 8 linked the remaining footprint libraries (libetc/libgpu/libmcrd/libc2/libgte/libspu/libsnd/libapi/
 libcard). New patterns + tools that make a fragmented, multi-library EXE tractable:
-- **Survey first (`psyq_identify` over every built `.run/obj40/*`).** Produces the byte-confirmed footprint
+- **Survey first (`psyq_identify` over every built `scratch:obj40/*`).** Produces the byte-confirmed footprint
   map (`docs/psyq-worklist.md`): which libs place, how many blocks, regions, aliases. 3 libs (libmath/libc/
   libsn) place 0 objects — BFM links libc2 not libc. Replaces guesswork (R14).
 - **`tools/gen_lib_subsegs.py` automates the multi-block resegment.** A library scatters across a game-code
@@ -865,7 +865,7 @@ The permuter/asm-differ **object** score is polluted by the migrated-jtbl symbol
 `jtbl_<addr>`), so it can't see real `.text` progress. Two floor-free checks (no link needed):
 - **Normalized instruction diff** — `objdump -dr --no-show-raw-insn -j .text`, strip the `R_MIPS_*` lines,
   the `<sym>` operands and the branch-target hex, then `diff` candidate vs `target.o`. Shows ONLY real
-  register/opcode/order differences. (`.run/permuter/LzssDecodeSector/try.sh` is the reference impl.)
+  register/opcode/order differences. (`scratch:permuter/LzssDecodeSector/try.sh` is the reference impl.)
 - **Raw `.text` byte compare** — `objcopy -O binary --only-section=.text cand.o c.text` and `… target.o
   t.text`, then `cmp -l`. In a relocatable object the `%hi/%lo` immediates of an unresolved symbol are BOTH
   0 (the reloc fills them at link), so a migrated jtbl reference is byte-identical here and does NOT show —
@@ -930,7 +930,7 @@ BFM is overlay-heavy: 134 location overlays all load to the SAME vram `0x8012815
 so they share enormous amounts of code (a 770-instruction engine fn is byte-identical in **all 134**). Match a
 shared fn ONCE, credit every binary it lives in. The pipeline (all Ghidra-free except the EXE/resident sigs):
 
-**1. Sign every binary → `.run/sig.<bin>.jsonl`.** `make sig-refresh` (Ghidra, EXE/resident) + `make
+**1. Sign every binary → `scratch:sig.<bin>.jsonl`.** `make sig-refresh` (Ghidra, EXE/resident) + `make
 sig-overlays` (the 134 `0.4.dec` via `tools/sig_image.py`, no Ghidra). Each fn gets `h_exact` (SHA1 of raw
 instruction bytes), `h_norm` (structural), `h_seq`, `nins`, `calls`.
 
@@ -991,7 +991,7 @@ verbatim for the Phase-13 overlays.
 **The loop (each pass = a Workflow + a deterministic gate; loop-until-dry):**
 1. **Draft (parallel, Workflow).** N agents (round-robin a size-sorted fn list into ~13–16 batches), each reads
    `asm/<bin>/nonmatchings/.../<fn>.s` + this cookbook + the already-matched fns (the style/extern conventions)
-   and writes ONE self-contained `.c` per fn to `.run/drafts/<fn>.c` (externs + body) + a `.conf` (high/med/low).
+   and writes ONE self-contained `.c` per fn to `scratch:drafts/<fn>.c` (externs + body) + a `.conf` (high/med/low).
    **No builds, no Ghidra** inside the draft pass (the asm IS the target; Ghidra contention flakes under fan-out).
    Distinct files per fn → no write races (no worktree isolation needed).
 2. **Byte-gate (deterministic, `tools/harvest_verify.py`).** Substitutes each draft for its `INCLUDE_ASM` stub,
@@ -1004,7 +1004,7 @@ verbatim for the Phase-13 overlays.
 4. **Iterate pass (the strongest — `tools/match_one.py`).** Gives each agent a *real per-function asm-differ loop*:
    compile ONE fn's C standalone (the pinned triple), mask relocations (jal/HI16/LO16, exactly `psyq_identify`'s
    mask), compare to the target bytes in its `.s` → `MATCH` or a per-instruction `idx | MINE | TARGET` diff. Fully
-   isolated (own `.run/match/<fn>/` temp dir) → parallel-safe. Agents `write C → run match_one → read diff → fix`
+   isolated (own `scratch:match/<fn>/` temp dir) → parallel-safe. Agents `write C → run match_one → read diff → fix`
    until MATCH. This cracks scheduling/regalloc near-misses blind drafting can't (resident +13 on the hard tail).
 
 **Workflow resilience:** wrap the per-batch `agent()` in **retry waves** — a transient server 500/"rate limited"
@@ -1138,7 +1138,7 @@ A `0.4.dec` whose size isn't a multiple of 4 (SC01/077 = 0xB29D7, mod 4 = 3) los
 
 ### Fleet build — `make build-all` / `make check-all`
 Recursive `$(MAKE) BINARY=<b>` over `$(BINARIES)` (NOT `foreach` — the OBJS glob is parse-time per `$(BINARY)`),
-one PASS/FAIL + per-binary `.run/check.<b>.log`. Serial across binaries (shared `build/asm|src/**` outputs make
+one PASS/FAIL + per-binary `scratch:check.<b>.log`. Serial across binaries (shared `build/asm|src/**` outputs make
 binary-level `-j` racy). Day-to-day incremental; milestone fleet proof = a CLEAN run (R22): `make clean && for b
 in $(BINARIES); do make extract BINARY=$$b; done && make check-all`.
 
@@ -1242,7 +1242,7 @@ elsewhere in the single overlay TU (an `engine_core.h` DEFINE macro, another ban
 inline extern). The fix is to stop letting agents guess: pre-resolve every callee's EXACT signature
 deterministically and hand it to the agent to reuse verbatim.
 
-**`tools/gen_harvest_targets.py`** builds the callee-sig-aware target manifest (`.run/t6_*.json`).
+**`tools/gen_harvest_targets.py`** builds the callee-sig-aware target manifest (`scratch:t6_*.json`).
 For each still-`INCLUDE_ASM` shared function it records `{name, addr, nins, reach, callees:[{sym,
 status, signature}]}`, resolving each callee three ways (priority order):
 1. **defined** — a body exists: `engine_core.h` `DEFINE_func_X` macro body, or an inline def in the
@@ -1279,13 +1279,13 @@ for defined/declared callees; infer for stubs), self-check with `match_one`, and
 **Operational gotcha (cost real work):** NEVER `git checkout src/<overlay>.c` during an active harvest.
 It silently reverts banked matches while the propagation artifacts (`engine_core.h` macros, other
 overlays' `DEFINE_func_X()` instantiations, `dedup.us.yaml` groups) survive — an inconsistent (though
-byte-recoverable: the next gate re-verifies) state. Use a `.run/_bak.c` (not kept) copy for diagnostic
+byte-recoverable: the next gate re-verifies) state. Use a `scratch:_bak.c` (not kept) copy for diagnostic
 substitute/build/revert, never `git checkout`.
 
 **Resilient incremental loop (proven under server-side API rate limiting):** the draft Workflow is the
 only rate-limited part. Gate whatever drafts have landed (`harvest_verify`), `dedup_propagate
 --auto-from` (deterministic, immune to throttling), `make report`, repeat as more land. Quarantine
-gate-failures to `.run/drafts-<x>-fail/` after each round so re-gates stay fast. Partial harvests bank
+gate-failures to `scratch:drafts-<x>-fail/` after each round so re-gates stay fast. Partial harvests bank
 cleanly; the residual resumes next pass (loop-until-dry). T6 banked 123 fns / +4.6% fleet this way with
 the Workflow only ~40% through its batches.
 
@@ -1392,7 +1392,7 @@ conflicts, since resolved by banking. **The real wall is the gcc-quirk tail, not
 highest-reach circular targets are ALL §10-hoist / regalloc / layout-bound (0 closed by hand or permuter).
 The layer makes a wave *sig-clean*; it does NOT unlock the quirk tail. **→ The match-% lever is understanding
 gcc-2.7.2 (R17 compiler-source research, Phase 18), not more brute waves.** Wave deferred; infra staged
-(`.run/harvest_wave_s4.js`, 40 tractable reach-134 targets). See `docs/sunset/hand-matching-process.md` §8.
+(`scratch:harvest_wave_s4.js`, 40 tractable reach-134 targets). See `docs/sunset/hand-matching-process.md` §8.
 **§17 (CORRECTED) answers it: the call-crossing register-ORDER class IS matchable — with `register __asm__`
 pins + a scheduling barrier (byte-proven). The "brute waves won't help" point stands; HAND levers (pins) do.**
 
@@ -1625,7 +1625,7 @@ gap** (declaration plumbing) and then in **propagation** (not matching).
 
 **The gate PIPELINE order matters — canon-only FIRST, sig_unify FALLBACK.** `tools/sig_unify.py` can REGRESS a
 draft the agent already wrote canonically (it re-canonicalizes the def/callee sigs and occasionally forces a sig
-that perturbs codegen, or mangles a line into a parse error). So gate in two stages (`.run/t3_gate2.sh`):
+that perturbs codegen, or mangles a line into a parse error). So gate in two stages (`scratch:t3_gate2.sh`):
 (1) `canon_resident_calls` → whole-binary gate ALL drafts; (2) `sig_unify` ONLY the stage-1 failures → gate again.
 Measured: unconditional sig_unify lost ~5/batch vs canon-first.
 
@@ -1717,7 +1717,7 @@ true failure was a `conflicting types` compile error).
   byte-neutral (`--strip` removes the defs; type decls emit no code).
 - **T2 — the residual router** (`tools/exemplar_miner.py`). Consumes `wall_taxonomy.json` + per-overlay reach
   (dedup_propagate's computation) → routes every residual to a lever (WAVE / STRUCT / PINS / STUB) →
-  `docs/sunset/exemplar_curriculum.md` + the reach-134 wave-target list + `.run/exemplar_routing.json`. The "scan all
+  `docs/sunset/exemplar_curriculum.md` + the reach-134 wave-target list + `scratch:exemplar_routing.json`. The "scan all
   residuals, pick the teachers / size the pools" router. Caveat: its `mismatch` is the M2C-DRAFT mismatch, NOT
   the hand-match floor (a loop-guard buckets STRUCTURAL_MISS at mismatch-16 yet hand-floors to 1).
 
@@ -2048,7 +2048,7 @@ full TU → gate reject. **Diagnose before building (R14): reproduce the whole-b
   arities → no single ANSI prototype).
 - **Grinder blacklist** (`tools/grinder.py`): a permuter "win" the whole-binary gate STILL rejects is plumbing-bound
   (the masked-0 doesn't survive the real link) — re-permuting can NEVER bank it. Record won-but-gate-rejected fns to a
-  persistent `.run/auto/grinder_blacklist.json` and skip them forever (the daemon's `tried.clear()`-after-idle would
+  persistent `scratch:auto/grinder_blacklist.json` and skip them forever (the daemon's `tried.clear()`-after-idle would
   otherwise churn the lowest-`close` plumbing fns endlessly — it banked 0 in ~8h doing exactly that). Frees the
   permuter for genuine regalloc/schedule near-misses (the only class it can actually close).
 
@@ -2071,11 +2071,11 @@ canonical (a worker wave), not a cheap fix. func_80153E00 banked only because it
 builds WITHOUT removing `build/src/<ov>.o` + `<ov>.elf` first shows a **FALSE byte-match** when the spliced draft
 **fails to compile**: `make` leaves the prior (stub) artifacts, so objdump disassembles the TARGET and reports
 "0 diffs." This faked 10 giant MATCHes. **A diag MUST `os.remove` the `.o`/`.elf`/binary before each build** (then
-a compile failure → empty disasm → honest "BUILD-FAIL", not a false match). `.run/diag_funcdiff.py` was fixed to
+a compile failure → empty disasm → honest "BUILD-FAIL", not a false match). `scratch:diag_funcdiff.py` was fixed to
 do this. **The whole-binary SHA gate (`harvest_verify`) is the SOLE arbiter (G3/P9)** — it removes the output, so
 it was right while the diag lied. When a diag and the gate disagree, the gate wins; suspect a stale artifact.
 
-**THE DIAGNOSTIC (right tool, artifact-safe):** `.run/diag_funcdiff.py <fn> <draftdir>` — build STUB →
+**THE DIAGNOSTIC (right tool, artifact-safe):** `scratch:diag_funcdiff.py <fn> <draftdir>` — build STUB →
 `objdump -d` the fn (target); splice draft + build → `objdump -d` (candidate); diff, address column normalized
 (`s/80[0-9a-f]{6}/ADDR/`). NOW removes artifacts before each build (else false match). Shows relocation vs
 codegen vs type residual in seconds — but a 0-diff here is only trustworthy because of the artifact-removal +
@@ -2111,7 +2111,7 @@ Gather evidence on ≥1–2 more giants first (func_80153E00 is N=1).
 `_o0.c`). The harvest pipeline defaults to `src/{ov}/{ov}.c`, so the **66+ fresh, cached, reach-134 fns in
 `ov_SC01_077_a.c` were never waved** — a tooling gap, not a difficulty wall. The main-`.c` reach-134 fuel is
 byte-exhausted (1 fresh fn); `_a.c` is where the fresh fuel is. (`tools/build_fuel_manifest.py` + cross-ref the
-3 split files' stub sets to enumerate it; `.run/diag_a.py` is the artifact-safe per-fn diff for `_a.c`.)
+3 split files' stub sets to enumerate it; `scratch:diag_a.py` is the artifact-safe per-fn diff for `_a.c`.)
 
 **What's BUILT (validated):**
 - **`dedup_propagate.py` is split-aware** — `overlay_files(ov)` returns `[(main.c, ov), (_a.c, ov_a), (_o0.c,
@@ -2283,7 +2283,7 @@ territory), not a pin target. The genuinely pin-crackable ones are source-close 
 
 Giants (reach-134 >150 ins) are the byte-weight lever. Validated approach (func_80176D94 → structurally matched,
 calls/constants/GPU-packet all byte-correct, residual = pure regalloc):
-1. **Start from the cached Ghidra-C** (`.run/ghidra_c/<fn>.c`) — giants are often CLEAN (straight-line + many
+1. **Start from the cached Ghidra-C** (`scratch:ghidra_c/<fn>.c`) — giants are often CLEAN (straight-line + many
    calls, no deep control flow), so the body structure comes nearly free. (cont.2's "stale+incomplete drafts"
    were the OLD m2c drafts vs the grown header; the fresh Ghidra-C + canonical context is the fix.)
 2. **Arg-arity is the #1 giant blocker (the manifest's `MCOMPILE_arg-arity` bucket).** Giants call many helpers;
@@ -2305,7 +2305,7 @@ calls/constants/GPU-packet all byte-correct, residual = pure regalloc):
    then needing to survive a LATER call, must spill to a callee reg. The target reuses a now-DEAD callee reg; gcc
    from natural C grabs a FRESH one (+1 reg). Hard to force from C (it's gcc's coalescing graph) → **permuter
    fuel** (the grinder randomizes allocation and may find the reuse). func_80176D94's saved draft
-   (`.run/backlog_drafts/`) is exactly this — structurally done, 1–2 callee regs from byte-perfect.
+   (`scratch:backlog_drafts/`) is exactly this — structurally done, 1–2 callee regs from byte-perfect.
 **Net:** giants reach STRUCTURALLY-MATCHED fast (steps 1-3); the last mile is regalloc-coalescing (step 5) — so
 giants are ISOLATED-AGENT + permuter work (per `breadth-isolated-agents-not-serial`), not main-loop serial grind.
 
@@ -2395,7 +2395,7 @@ The Phase-20 backlog flagged a set of **reach-134 functions matched INLINE in ov
 **Pipeline:** `inject_capped_externs --apply` → `make build BINARY=ov_SC01_077` (gate `d19c9580…`, else revert) → `dedup_propagate --auto-from ov_SC01_077 --min-reach 2` (BACKGROUND, serialize make, §28). The whole-binary byte-gate is the sole arbiter (G3/P9): a wrong injection can't pass. **The lever compounds (R16):** every future LLM/agent inline bank of a shared fn that references file-scope symbols is freed the same way — run the injector before propagating.
 
 ## §29 — Reasoning-model (GLM5.2) DEF-side reconciliation idioms + the wall's hard limit (Phase 23 T10.7, `tools/glm_reconcile.py`)
-The T10.7 OpenRouter A/B found GLM5.2 is **~10× better than v3 at hard-band CODEGEN** (10/18 vs 1/18 match_one on 16–22-ins `ov_SC01_077` struct-core fns) — but the **DEF-side loose-typing wall** (§20, Phase 16/20) caps *banking* at 4/18 regardless of drafter, because the conflict is *overlay-forward-decl-vs-the-fn's-true-signature*, independent of who writes the body. Aiming GLM's REASONING directly at the wall (`glm_reconcile.py`: body + the conflicting TU decls + this toolkit → a consistent byte-identical decl set; reasoning captured to `.run/glm_reason/` for R16) banked only **1/7** stranded; mechanical `fix_arity_callers --any-proto` **0/7**. **Verdict: the wall is INTRINSIC** — a frontier reasoning model with the full toolkit cracks ~1/7. GLM's *reasoning* is nonetheless expert-grade and the durable value; the byte-neutral reconciliation idioms it articulated (validated by the gate):
+The T10.7 OpenRouter A/B found GLM5.2 is **~10× better than v3 at hard-band CODEGEN** (10/18 vs 1/18 match_one on 16–22-ins `ov_SC01_077` struct-core fns) — but the **DEF-side loose-typing wall** (§20, Phase 16/20) caps *banking* at 4/18 regardless of drafter, because the conflict is *overlay-forward-decl-vs-the-fn's-true-signature*, independent of who writes the body. Aiming GLM's REASONING directly at the wall (`glm_reconcile.py`: body + the conflicting TU decls + this toolkit → a consistent byte-identical decl set; reasoning captured to `scratch:glm_reason/` for R16) banked only **1/7** stranded; mechanical `fix_arity_callers --any-proto` **0/7**. **Verdict: the wall is INTRINSIC** — a frontier reasoning model with the full toolkit cracks ~1/7. GLM's *reasoning* is nonetheless expert-grade and the durable value; the byte-neutral reconciliation idioms it articulated (validated by the gate):
 - **Match a pointer PARAM's type to the TU's existing forward-decl** (`void*` def-param → `s32*` when the TU declares `func_X(s32*)`): both 32-bit, body casts work identically, byte-neutral — resolves `conflicting types` without relaxing anything (banked `func_80175184`).
 - **Call-site cast for a value mismatch**: passing an `s32*` to a `func_Y(s32)` → `func_Y((s32)arg0)` — same 32-bit value in `$a0`, gcc emits NO conversion, byte-neutral.
 - **Cast a callee that is a DEFINITION (not a forward-decl, so un-relaxable)**: `((R(*)(A))func_Z)(args)` — the §17a-1 cast idiom, which GLM derived independently.
@@ -2443,7 +2443,7 @@ Instead of reverse-engineering the compiler function-by-function (Fable5 ≈ 375
 **HOW THE CHEAP TIER USES THIS:** given a near-miss diff → read the tell → look up the class's lever in the catalog → apply → gate. This is the artifact that lets Opus agents *and* the local model apply compiler-internal levers **without reading 80k lines of source** — the permanent-knowledge payoff.
 
 ## §32 — The region-a CAMERA-GIANT idiom set: struct-base hoisting + 4 sibling levers (Phase 24 T7, Fable5-cracked on `func_80129CF8` 191 ins, match_one MATCH; transferable to the 6 sibling giants)
-The region-a (`ov_SC01_077_a.c`) giants Ghidra flattens into per-global `lui/%lo` — but the target holds **global base ARRAYS in callee-saved regs across the whole function**. Fable5 read the gcc-2.7.2 source and cracked `func_80129CF8` in 3 edits (202→143→10→0), **no pins, no permuter**. The idiom set (each transferable — `.run/t7/func_80129CF8.c` is the worked example, `.run/t7/GIANTS_SURVEY.md` the target list):
+The region-a (`ov_SC01_077_a.c`) giants Ghidra flattens into per-global `lui/%lo` — but the target holds **global base ARRAYS in callee-saved regs across the whole function**. Fable5 read the gcc-2.7.2 source and cracked `func_80129CF8` in 3 edits (202→143→10→0), **no pins, no permuter**. The idiom set (each transferable — `scratch:t7/func_80129CF8.c` is the worked example, `scratch:t7/GIANTS_SURVEY.md` the target list):
 
 1. **Hoisted `$sN` base = an explicit POINTER LOCAL, assigned AFTER the first call, in the target's `lui` order** (`p2 = D_800AF630; p1 = D_80126DB8;` right after the first `jal`). gcc-2.7.2 has **no cross-bb CSE**, so a base living in a callee-saved reg across calls/branches can ONLY come from a *source* local — you cannot get it from a bare global access. **No `register __asm__` pins needed:** allocation order = density priority `floor_log2(n_refs)*n_refs/live_length` (`global.c:594 allocno_compare`) then first-fit regno (mips.h has no REG_ALLOC_ORDER) → most-referenced ptr→$s0, next→$s1, next→$s2. The init placement survives because sched1's ascending-LUID tie-break (`sched.c:2414 rank_for_schedule`) keeps zero-dep sets in order. A single-set/single-use base local is SAFE from the RC-7 init-sink (its hi/lo SET_SRC is a LO_SUM → fails `rtx_equal_p` at `local-alloc.c:1169-1172`).
 2. **Branch polarity is READ OFF THE TARGET OPCODE** (not Ghidra's `if`): target `beqz $v0,.Lcopy` with the other arm as fall-through ⇒ write `if (sel != 0) {fallthrough-arm} else {copy}`. On func_80129CF8 this single inversion fixed **133 of 143** mismatches.
@@ -2487,9 +2487,9 @@ The 2nd region-a giant (159 ins, bit-unpack/tilemap; 2 giant-local data bases, c
 
 **Statement-position / type levers (no asm):** a leading `pb = param_3;` rides `sched.c:3191-3215`'s "don't delay getting parameters" pin so combine folds the parm-save into it (prologue order); an explicit `u32 pv = uVar1;` before `p = base;` replaces loop.c's `move_movables` hoist-at-loop_start (`loop.c:1652/1810`) with source order; a HImode `% 3` (a `u16` var) defeats gcc's `x%3==0 → beq (x/3)*3,x` fold.
 
-**gdb-on-cc1 (the method that settled it):** the shipped `tools/bin/gcc-2.7.2-psx/cc1` is i386-static WITH symbols — breakpoint `find_free_reg`/`post_mark_life` (`.run/t7/fable/gdbtrace.gdb`) to dump the real qty order + register grants when hand-modeling stalls. Cite the vanilla **`tools/reference/gcc-2.7.2/`** tree (now complete — global.c/local-alloc.c/reload1.c/toplev.c/function.c/flow.c/… from the FSF tarball; sched.c/loop.c/mips.c verified byte-identical to vanilla). **Pass order** (why upstream fixes reach the prologue): sched1 → local_alloc → global_alloc/reload → prologue threading (`toplev.c:3103`) → **sched2** (:3117) → jump2 → dbr; prologue saves are sched2-scheduled, everything upstream tunes sched2's LUID tie-breaks.
+**gdb-on-cc1 (the method that settled it):** the shipped `tools/bin/gcc-2.7.2-psx/cc1` is i386-static WITH symbols — breakpoint `find_free_reg`/`post_mark_life` (`scratch:t7/fable/gdbtrace.gdb`) to dump the real qty order + register grants when hand-modeling stalls. Cite the vanilla **`tools/reference/gcc-2.7.2/`** tree (now complete — global.c/local-alloc.c/reload1.c/toplev.c/function.c/flow.c/… from the FSF tarball; sched.c/loop.c/mips.c verified byte-identical to vanilla). **Pass order** (why upstream fixes reach the prologue): sched1 → local_alloc → global_alloc/reload → prologue threading (`toplev.c:3103`) → **sched2** (:3117) → jump2 → dbr; prologue saves are sched2-scheduled, everything upstream tunes sched2's LUID tie-breaks.
 
-**Gotcha:** parallel `match_one` runs on the SAME function share `.run/match/<fn>` — pass a unique `--work` dir or the scores are garbage.
+**Gotcha:** parallel `match_one` runs on the SAME function share `scratch:match/<fn>` — pass a unique `--work` dir or the scores are garbage.
 
 ## §35 — The region-a sibling-giant harvest: difficulty ≠ $s-reg count (it's global-array hoisting) + the banking recipe + new loop idioms (Phase 24 T7, 5 parallel Opus-Max agents)
 Cracking the 5 remaining region-a giants via parallel Opus agents applying §32/§34 surfaced a **ranking law** + a reusable banking recipe.
@@ -2505,15 +2505,15 @@ Cracking the 5 remaining region-a giants via parallel Opus agents applying §32/
 
 **New loop idioms (byte-verified; §31/loop.md fodder):** *dest-off-base giv* — write every primitive store `*(u16*)((s32)p + k)` off ONE biv so they combine into a single dest-addr giv (kills giv-split); *index-form source* `param_3[j+k]` with `j+=2` (not a walked pointer) reduces to one address biv; *sltiu-outer/slti-inner without CSE* — a redundant SIGNED range-guard that must stay `slt`/`slti` needs a **separate signed-int copy** (`int s = u;`), since only CSE-*reuse* canonicalizes signed→unsigned; *div2 range-extension* — a zero-byte `asm("":: "r"(x))` after the last flag-test extends a pinned reg's live range so a trailing `andi` lands in the target reg.
 
-**The 3 deferred residuals (Fable5 batch — close=2/10/15; precise root-cause in `.run/t7/<fn>.c` headers + `docs/backlog.md`):** `func_801392FC` (**2**: combine folds `(s16)`load → atomic `lh` before sched2, so the pipelineable split-load never exists; permuter can't reach) · `func_8013A530` (**10** → **MATCHED ×1**, §36 below — the "RC-6 reload-pressure" verdict was wrong: it was the $2/$3 pins themselves (reload-retry poison + sched1 load-hoist collision); cracked pin-free via the $0-add opaque copy + condition-operand flip + else-arm density dummy, regalloc.md §G) · `func_8013AF20` (**15**: loop-invariant constant-hoist ORDER — the two AND-masks materialize opposite, coupled to the AND-operand order; permuter plateaued at 15). All single-class, high byte-weight (×134), ideal Fable5 targets.
+**The 3 deferred residuals (Fable5 batch — close=2/10/15; precise root-cause in `scratch:t7/<fn>.c` headers + `docs/backlog.md`):** `func_801392FC` (**2**: combine folds `(s16)`load → atomic `lh` before sched2, so the pipelineable split-load never exists; permuter can't reach) · `func_8013A530` (**10** → **MATCHED ×1**, §36 below — the "RC-6 reload-pressure" verdict was wrong: it was the $2/$3 pins themselves (reload-retry poison + sched1 load-hoist collision); cracked pin-free via the $0-add opaque copy + condition-operand flip + else-arm density dummy, regalloc.md §G) · `func_8013AF20` (**15**: loop-invariant constant-hoist ORDER — the two AND-masks materialize opposite, coupled to the AND-operand order; permuter plateaued at 15). All single-class, high byte-weight (×134), ideal Fable5 targets.
 
-## §36 — Fable5 giant-crack levers (Phase 24 T7 Fable5 batch; accumulates as each lands — full RTL dumps in `.run/t7/fable/`)
+## §36 — Fable5 giant-crack levers (Phase 24 T7 Fable5 batch; accumulates as each lands — full RTL dumps in `scratch:t7/fable/`)
 **`func_801392FC` (loop count-load, close=2 → MATCH ×134):**
 - **CROSS-BB COMBINE LAW.** combine never spans basic blocks (`flow.c:2087` — `LOG_LINKS(y)` created only when `BLOCK_NUM(y)==blocknum`). So a value crossing a loop BACKEDGE — a `u16 cnt` reloaded at the loop tail after a call, `(s16)cnt+1` at the top — is a VARIABLE, not a foldable `(sign_extend(mem))`→`lh`. The "split-and-schedulable" count sign-extend the target shows is **cross-BB dataflow, not a fold-defeat**; `reorg.c fill_slots_from_thread` steals the top-BB `sll` into the loop-back `bnez` delay slot + redirects the label to `sra` → the duplicated `sll` (preheader fall-in + delay-slot copy). Don't hunt for an un-fold; make the value cross the backedge.
 - **VOLATILE-FRAME-PARITY.** Make the loop-carried count-load `volatile`. A non-volatile `cnt` gets cse-commoned with the same-address condition read → combine's keep-load fold (`newi2pat`; `combine.c:2089 elim_i2`) keeps a dead ashift-temp's `REG_DEAD` alive → a `(use reg)` planted at the nearest label (`combine.c:10835-10847`) → a stale allocno grabs an extra 8-byte reload slot (frame 0x90 vs target 0x80). `volatile` mems are never cse-hashed (clean condition fold) yet `sched.c:811 read_dependence` (both mems volatile) still lets the `lh` hoist above the volatile `lhu`. `volatile` matches BOTH frame size and schedule — suspect it when a loop-carried count is 8 bytes frame-over.
 - **Secondary (byte-verified):** route `buf+0xF` byte-store sums through `s32` temps (defeats the C-frontend QImode-plus operand-swap `addu v1,v1,v0` vs the target's SImode `addu v0,v0,v1`); statement position drives sched2's BACKWARD list scheduler (INSN_LUID tie-break, `rank_for_schedule`) — put `i++`/`acc+=` AFTER the call to fill the `jal` delay; a `register __asm__("$5")` re-arm before an arm's 2nd call limits post-reload cross-jump merge depth (jump2 sits between sched2 and dbr).
 
-**`func_8013A530` (the LARGEST giant, 204 ins, clamp double register-split, close=10 → MATCH ×1; dumps `.run/t7/fable/a530/`):**
+**`func_8013A530` (the LARGEST giant, 204 ins, clamp double register-split, close=10 → MATCH ×1; dumps `scratch:t7/fable/a530/`):**
 - **THE $0-ADD OPAQUE COPY (new tool — the un-reversible, un-cse-able `move`).** `register int zr __asm__("$0"); iVar7 = fc + zr;` emits the byte-identical `addu $rd,$rs,$zero` but as RTL `(plus reg $0)`, NOT `(set reg reg)`: cse's `make_regs_eqv` never links the two (no canon poisoning in either direction — `canon_reg` cse.c:2545 also never rewrites the hard-reg side), and combine cannot absorb the source's load into the dest (no extend+plus pattern). A plain `int iVar7 = fc;` (fc pinned) gets REVERSED by combine — load lands in the pseudo, the pin becomes the copy dest, 1 insn shorter. Use it whenever the target keeps load+copy as two live registers with compares reading the LOAD and arms reading the COPY. $0 is fixed → zero RC-5 side channels.
 - **PIN → RELOAD-RETRY POISON (RC-5 ch.2 extends to retry_global_alloc).** The old `iVar7 $v1`/`t $v0` pins put $2/$3 in `bad_spill_regs` (`reload1.c:3900-15` regs_explicitly_used); the div-magic LO/MD "Need" spill forced CASE1's 2nd-product allocno through `retry_global_alloc`, which skips bad_spill_regs → `mflo $t2`. Unpinned: `.greg "Register 177 now in 3"` → `mflo $v1`. A pin can move a register FUNCTION-WIDE through the retry path even where the pinned var is dead.
 - **CONDITION-OPERAND ORDER = LOAD PLACEMENT (sched1 backward + mem-unit hazard).** `(int)mem < t-ext` vs `t-ext > (int)mem` produce the SAME canonical slt but mirrored expansion uids; sched1's backward scheduler (boosted-group ties break toward higher uid; `blocking insn N for 1 cycles` when the sh occupies the mem unit) hoists the mem-first spelling's `lh` to the block TOP — birthing the reload INTO the pin/pseudo's live window (the RC-6 "reload-pressure" was really this). The `>` spelling keeps the lh below the addiu that kills iVar7 → reload (local, first pick) and iVar7 (global) sit in $v1 disjointly.
@@ -2521,7 +2521,7 @@ Cracking the 5 remaining region-a giants via parallel Opus agents applying §32/
 - **KEEPALIVE KILLS THE DYING-HARD-REG SUGGESTION.** The else-compare's slt-result temp grabbed $a1 via `qty_phys_sugg` (fc/$a1 dying in that slt; suggested qtys allocate first). `__asm__("" :: "r"(fc));` after the clamp keeps $a1 alive there → no suggestion → plain first-fit $v0 (target).
 - **The 2nd split is NATURAL (promoted-HI store-copy).** `if ((cmp)) *(s16*)(p+0xc) = *(s16*)(p+0xe);` — the condition's `(int)mem` expands as HI-load+sll/sra, the body's re-load cse-folds onto the HI pseudo, combine merges the extend into one `lh` and re-emits the HI pseudo as a subreg copy → `lh $v1; addu $a0,$v1; slt ..$v1..; sh $a0` for free. Never pin for this shape.
 
-**`func_8013AF20` (185 ins, 3 addPrim GPU-builder loops, close=15 "const-order⊗AND-order coupling" → MATCH, permuter had plateaued 40k iters; dumps `.run/t7/fable/dumps_C/`):**
+**`func_8013AF20` (185 ins, 3 addPrim GPU-builder loops, close=15 "const-order⊗AND-order coupling" → MATCH, permuter had plateaued 40k iters; dumps `scratch:t7/fable/dumps_C/`):**
 - **BITFIELD STORE = THE MASK-ORDER DECOUPLER (the libgpu addPrim idiom).** A target preheader that materializes `0x00ffffff` (lui+ori) BEFORE `0xff000000` (lui) while the body still computes `*dest & 0xff000000` FIRST cannot come from user-mask C (`*p = *p & 0xff000000 | *ot & 0xffffff` materializes in expression order, and every operand reorder flips the AND/OR shape with it — the byte-verified 19/182-diff coupling). It comes from the SDK's `setaddr` 24-bit BITFIELD store: `store_fixed_bit_field` (expmed.c:556) expands value∧`mask_rtx(mode,0,bitsize,0)`=0x00ffffff FIRST (`must_and` :667 → :679-681), THEN dest∧`mask_rtx(mode,bitpos,bitsize,1)`=0xff000000 (:694-696), THEN `ior(destmasked,value)` (:706 — dest chain stays op0). scan_loop then finds the mask movables in that insn order → move_movables emits the preheader consts […, 0x00ffffff, 0xff000000] with the body bytes unchanged. Transcribe `addPrim(ot,p)` literally: `((P_TAG*)p)->addr = ((P_TAG*)ot)->addr; ((P_TAG*)ot)->addr = (u32)p;` with the real `P_TAG {u32 addr:24; u32 len:8; u8 r0,g0,b0,code;}` (a bitfield STORE with user-mask RHS also byte-matches; the read is optional). 15→8. **Suspect this lever on ANY OT/linked-list 24-bit-pointer-field target.**
 - **2-INSTRUCTION CONSTANTS DODGE THE EQUIV LL-DOUBLING → they WIN the low scratch regs (gdb-proven).** sched1 splits every insn pre-reload (sched.c:4830 `try_split`) → mips.md:3208 `large_int` define_split turns `li 0xffffff` into lui+ori = TWO SETS → `reg_n_sets==2` fails `update_equiv_regs`' single-set gate (local-alloc.c:1021) → the mask ESCAPES the `reg_live_length *= 2` const-penalty (local-alloc.c:1064) that hits every 1-instruction const (addiu-able 3/0x40/0x3d, lui-only 0xff000000). Priorities: mask fl2(7)*7/35 = 4000 ≫ 0x3d fl2(7)*7/72 = 1944 → the mask allocates FIRST (`allocno_compare`) → first-fit $a2 (loops 1/2) / $a1 (loop 3). gdb ground truth: n_sets {61:1, 0xffffff:**2**, 0xff000000:1}; LL pre→post update_equiv_regs 36/35/33 → 72/**35**/66. A preheader const-register contest that looks "impossible by density" is usually this.
 - **A do{}while(0) barrier is a LOOP-DEPTH REF INFLATOR (flow.c), not just a LUID shifter.** flow weights every mention by loop_depth (flow.c:2067/2315/2501/2711 `reg_n_refs += loop_depth`; here: preheader set=1, body mention=2, +1 more per extra NOTE_INSN_LOOP nest). The Opus draft's barrier wrapped the three `0x3d` byte-stores → refs 7→10 → pri 4166 > 4000 → 0x3d stole $a2 from the mask (the final 8 diffs). Deleting it (obsolete once the bitfield form reshaped the body) restored the refs tie → mask-first allocation → MATCH. **AUDIT inherited barriers whenever a preheader-const register identity is off by one.**
@@ -2685,7 +2685,7 @@ families still cluster correctly, and the fix only makes the SYMBOL PAIRING corr
 **Verified (build-free, V0/V1 `2026-07-11`):** `func_801407F4` resolves **15/15 relocs vs splat `.s`** (pre-fix: 10),
 recovering the indexed arrays `D_80187B88/90/B0`; `func_80141100` (no idiom) stays **22/22 identical** (zero regression);
 across 160 real h_norm sibling pairs the new `remap` output is byte-identical to the committed pre-fix output (96 SAME,
-**0 lost**), differing only where it strictly recovers indexed relocs. Reproduce: `.run/v0_reloc.py`, `.run/v1_regression.py`.
+**0 lost**), differing only where it strictly recovers indexed relocs. Reproduce: `scratch:v0_reloc.py`, `scratch:v1_regression.py`.
 
 **Companion fix — single-pass simultaneous substitution.** The old `remap` applied renames **sequentially**
 (`for src,dst: re.sub`), which corrupts a chained/permuted map (`D_A→D_B` then `D_B→D_C`, or an immediate value
@@ -2792,10 +2792,10 @@ back to permuter/hand). **Sweep fragility:** a reconciled body carries ov_SC01_0
 ### §41a — v3.1: the def-side wall was ~71% TOOL-shaped — the five measured defects + the laws that dissolve them (Phase 25 T6, Fable5, 2026-07-09)
 
 The T6 curriculum session R14-re-verified ALL 95 draftable-exemplar stubs (every draft in every
-`.run/drafts-t5*` dir, best-of, `match_one`): **62/95 are genuine isolation-MATCH** — the frontier's
+`scratch:drafts-t5*` dir, best-of, `match_one`): **62/95 are genuine isolation-MATCH** — the frontier's
 "match" statuses were honest, and all 11 batch-2 "walls" + the 3 `_o0` giants have byte-correct bodies.
 A 6-iteration probe program (reconcile → splice into the REAL TU → full `cpp|cc1|maspsx|as` →
-relocation-masked byte-compare of the fn inside the TU object, `.run/t6_reconcile_probe*.json`) then
+relocation-masked byte-compare of the fn inside the TU object, `scratch:t6_reconcile_probe*.json`) then
 decomposed the §41 wall into **five mechanical defects of the v1 reconcile itself** — fixed in
 `tools/canon_sig_reconcile.py` v3.1, taking the mechanically-bankable set **10 → 44 of 62** (4,254 ins,
 13 giants ≥145; `func_8013DD68` gate-validated byte-identical through `make build`):
@@ -3039,7 +3039,7 @@ wave-2 "iso-drift" fns (func_8016C188, func_80168828, func_80136824) read as sco
 **NOCOMPILE** on a forced-clean pass (`rm build/src/<ov>/<split>.o` + exit-code check). Root cause of the false
 score: the stale `.o` from a prior good build survives the failed compile, and `asm-differ -o` happily diffs it.
 **This is almost certainly why wave 2 mis-classified 5 fns as "iso-MATCH → drift"** — several likely never
-compiled in the real TU at all. **MANDATORY gate shape (now in `.run/crack3/diff.sh`):** `git checkout <split>` →
+compiled in the real TU at all. **MANDATORY gate shape (now in `scratch:crack3/diff.sh`):** `git checkout <split>` →
 splice → `rm build/src/<ov>/<split>.o` → `make build BINARY=<ov>` and **assert exit 0** → `sha1sum` the built
 binary vs `config/check.<ov>.sha` (the real whole-binary arbiter) → only THEN `asm-differ -o` for the diff view.
 Never trust a piped `make build` you didn't exit-check. (Compounds with the §42a `--out` gotcha — both produce
@@ -3065,7 +3065,7 @@ an unmatched stub with no conflicting decl) — else siblings NOCOMPILE like the
 **Wave-3 consequence:** the wave-2 `uc2_gate_*` drafts are **not** reliable seeds — several NOCOMPILE (unreconciled
 callee externs conflicting with the TU canonical-sig layer, e.g. `conflicting types for func_80015954`) and the
 "iso-MATCH" labels were stale-object phantoms. Wave-3 targets must be **re-reconciled + rigorously rebuilt** per fn
-(the `.run/crack3/` harness), not gated from the wave-2 artifacts. Confirmed banks this wave: **func_80164930**
+(the `scratch:crack3/` harness), not gated from the wave-2 artifacts. Confirmed banks this wave: **func_80164930**
 (the read-global fix above).
 
 ### §42c addendum — wave 3 (Max orchestrator + CORRECTED Ultracode fan-out, 2026-07-10c): the real-TU-faithful parallel harness (rtu_match) + 7/9 crack, ZERO iso-drift
@@ -3113,7 +3113,7 @@ workers ~1.27 M tok → 7 MATCH + 2 DIFF(→permuter). This is the reusable engi
 fn with a wrong/loose sig must be reconciled (match the def's sig; `//@EDIT` the caller decl when it discards the
 return or the arg is already the right width in-register). The dominant "reconcile-first" wall for the F-band exemplars.
 
-**The 2 DIFFs (permuter tier), seeds in `.run/crack3/wave3/`:** func_801670E4 (70→48; block birth-order levers landed,
+**The 2 DIFFs (permuter tier), seeds in `scratch:crack3/wave3/`:** func_801670E4 (70→48; block birth-order levers landed,
 "assign p/i late" shape from sibling func_8016A290) and func_80185BA4 (structurally 177/177, pure scheduler +
 caller-saved temp-numbering residual, no responsive C lever) — decomp-permuter fuel.
 
@@ -3186,7 +3186,7 @@ summary label — "remap-fail" was a swallowed reconcile-throw two layers down.
 = split-scope `//@EDIT old||new` in EXEMPLAR symbols, symbol-remapped per sibling via `family_remap.symbol_map`;
 `ec_edits` = once-global `engine_core.h` flips, byte-neutral). Per sibling it applies the remapped edits to the split
 + stages the `family_remap` body + gates the (overlay,split) group via plain `harvest_verify`. Orphaned edits from a
-failed sibling are byte-neutral (R22-checked). Manifest at `.run/edit_remap_manifest.json`.
+failed sibling are byte-neutral (R22-checked). Manifest at `scratch:edit_remap_manifest.json`.
 
 **THE CC1-CRASH WALL (the decisive R14 finding — only 2 of the 6 backlog families recovered):** the whole-binary
 byte-gate is the sole arbiter, and it revealed that **out-of-body-edit families split into two classes:**
@@ -3196,7 +3196,7 @@ byte-gate is the sole arbiter, and it revealed that **out-of-body-edit families 
 - **register-pin-heavy** (GTE 20-pin bodies `func_8013D9B0`/`func_8016DF5C`; an exotic `register int zr __asm__("$0")`
   zero-register pin `func_80133AB0`; the inline-asm trampoline `func_80156044`) — the original verdict here was
   **"cc1-2.7.2 SIGABRTs compiling the *sibling* TU… ov077-TU-context-specific… NOT mechanically ×134-recoverable, stay
-  exemplar-only (×1)."** ⚠️ **REFUTED — Phase-27 (Fable5 characterization, `.run/giants/pin_crash_sigabrt.md`).** See
+  exemplar-only (×1)."** ⚠️ **REFUTED — Phase-27 (Fable5 characterization, `scratch:giants/pin_crash_sigabrt.md`).** See
   the corrected verdict below; the pin-×1 ceiling was a STAGING-TOOL artefact, not a compiler wall, and it is fixed.
 
 **§42e-CORRECTION — the "pin-crash wall" is the `extract_unit` macro-drop, not the pins (Phase-27 T5 + SIGABRT
@@ -3321,7 +3321,7 @@ tier's job here is to produce a **pin-free, structurally-complete seed** (correc
 footprint) and **hand off honestly** (no forced/pinned false match). Escalation: **Fable5 with
 `tools/reference/gcc-2.7.2/` and the §34 gdb-on-cc1 `find_reg`/`post_mark_life` method** (it reads the
 allocator's actual decision), or the pin-free seed → decomp-permuter.
-> ⚠️ **Phase-27 reclassification (regalloc-map §H, `.run/giants/*.fable.md`):** the three functions this lever
+> ⚠️ **Phase-27 reclassification (regalloc-map §H, `scratch:giants/*.fable.md`):** the three functions this lever
 > once cited as intrinsic — `func_8014D820` "RC-6 pressure-lock", `func_8016CBC0` "coalescing knife-edge",
 > `func_801670E4` "i=0/p co-location" — were each **oracle-refuted**: `func_8016CBC0`'s callee-saved swap CRACKED
 > byte-zero (a `floor_log2` density gap, and gcc-2.7.2 has **no** coalescing so "knife-edge" was never the class),
@@ -3335,7 +3335,7 @@ allocator's actual decision), or the pin-free seed → decomp-permuter.
 
 ## §45 — The flagship `func_80133CD4` crack (399 ins ×134): the merged-variable permutation-breaker + the 1-death local-alloc gate (Phase 25 task A giant escalation, Fable5 gdb-on-cc1, 2026-07-11)
 
-The 399-ins flagship — a "whole-function register permutation" that walled the directed permuter (masked-172) and had been tagged intrinsic for ~22 phases — fell **PIN-FREE (×134-clean)** to a Fable5 gdb-on-cc1 crack (whole-binary byte-gate **BYTE-IDENTICAL** `d19c9580`, banked ×134). Four reusable, byte-proven levers (worked example `.run/giants/func_80133CD4.fable.c`; dumps + gdb oracle in `.run/giants/fable_cd4/`):
+The 399-ins flagship — a "whole-function register permutation" that walled the directed permuter (masked-172) and had been tagged intrinsic for ~22 phases — fell **PIN-FREE (×134-clean)** to a Fable5 gdb-on-cc1 crack (whole-binary byte-gate **BYTE-IDENTICAL** `d19c9580`, banked ×134). Four reusable, byte-proven levers (worked example `scratch:giants/func_80133CD4.fable.c`; dumps + gdb oracle in `scratch:giants/fable_cd4/`):
 
 **Lever A — MERGED ACCUMULATOR VARIABLES break a "whole-function permutation" (the headline: 378→147 mismatches).** When the target holds ONE `$sN` across **disjoint value-regions** (e.g. `$s0` = {call-3 result → denominator → loop-accumulator}), gcc-2.7.2 global-alloc has **no coalescing** (K8), so one hard reg spanning disjoint regions can only come from **one reused source variable**. Merge the disjoint C variables into one → the allocno becomes call-crossing (K4, `global.c:917`) with a high merged ref-count → top density (K2, `global.c:594 allocno_compare`) → it allocates FIRST → plain regno first-fit (K3) reproduces the ENTIRE callee-saved permutation (the arg0→$s7/$fp end is §43's K&R double-copy). **AUDIT for reused-variable chains BEFORE calling a whole-function permutation "unsteerable"** — it is the original C reusing one variable per accumulator chain, not a compiler mystery. Retires the "N-callee vs N−1-callee permutation" giant-wall class.
 
@@ -3609,7 +3609,7 @@ the same instructions**. Two placement rules are load-bearing:
 **Method note (this is how it was measured, and it is reusable):** `-dS -dR` on cc1 emits the `.sched`/`.sched2`
 traces — the ready lists, the computed priorities, and the chosen order. When a residual is "two instructions
 swapped, same registers", dump the schedule and read the tie: if the priorities are equal, you are on a LUID
-tiebreak and the fix is a *placement* change, not a register change. Harness: `.run/a4ac/dump2.sh`.
+tiebreak and the fix is a *placement* change, not a register change. Harness: `scratch:a4ac/dump2.sh`.
 
 ## §50 — Refinements that BOUND §47/§48 (from the `func_80135EB0` wall, 21→6; Phase 26 session 8)
 
@@ -3728,7 +3728,7 @@ answer from it rather than re-parsing the source.
   scanners.** A dict literal is strictly worse than the filesystem AND it **fails OPEN** (silently yields
   a plausible wrong answer) instead of closed.
 * Corollary: **a derived fact cannot rot; a hand-maintained copy of it is a liability that grows with
-  every structural change.** `.run/fuel_manifest.json` recorded 130 live stubs on 2026-07-08; the same
+  every structural change.** `scratch:fuel_manifest.json` recorded 130 live stubs on 2026-07-08; the same
   code returned **30** six days later, because a TU split moved ~100 stubs out from under a dict literal.
 
 **LAW 2 — Assert your COVERAGE, not merely your correctness (R32).** A tool that scans the corpus must
@@ -3836,7 +3836,7 @@ temptation is to decide for yourself which "don't count" — which is grading yo
 habit that produced the fifteen bugs. Instead, hand each one to gcc: **a statement gcc also rejects is
 not C**, so rejecting it is *correct* and the INPUT is corrupt; a statement gcc **accepts** and your
 parser does not is *your* defect. The exclusion set becomes a verdict from the C front end rather than an
-opinion. (Outcome here: 33 residual, **all 33 adjudicated NOT-C by gcc**, all in dead `.run/drafts*`
+opinion. (Outcome here: 33 residual, **all 33 adjudicated NOT-C by gcc**, all in dead `scratch:drafts*`
 scratch, **none in `src/`**. And an honest R14 near-miss: they were written by a *recovery tool* that
 prepended `extern` to an `if` statement — but the current oracle emits **0 garbage over 300 signatures**,
 so the bug was already fixed in Phase 19. Mechanism confirmed, consequence nil: verify the blast radius,
@@ -3957,7 +3957,7 @@ masked; the 126 is dominated by one `$s0`↔`$s2` swap rippling ~90 lines). It d
 reduces to **three compiler-internal integers** and is (probably) intrinsic to vanilla gcc-2.7.2.
 **Correction (R14):** the historic "pinned MATCH" was a myth — the pinned seed was NEVER a match (best
 historic permuter score 5, pinned); this is the deepest state the function has reached. Artifacts + gdb
-oracles under `.run/fable_80178004/` (repro `runorc.sh`); Fable5-derived, headline byte-verified.
+oracles under `scratch:fable_80178004/` (repro `runorc.sh`); Fable5-derived, headline byte-verified.
 
 ### The 6 levers (the "walker-family skeleton" — apply to the 12 siblings; levers 1-5 retire ~half the residual)
 1. **Mutated-parameter pointer.** Declare the walking pointer AS the mutated parameter (`u32 *p`=arg0, then
@@ -4104,7 +4104,7 @@ A **PURE, ndiff=2** family is the closest thing to templatable that exists. It f
   revert-on-fail). `family_sweep` is correct only for non-jr families.
 - **`--raw` the standalone crack**, not the banked TU. `extract_unit` on a banked jr body hands the sweep the
   TU's file-scope decl layer (here two `D_800B9A02` externs) = §41c pollution. The preserved crack
-  (`.run/phase26-cracks/<fn>.c`) carries the fix *and* its reconcile at **block scope**, so it travels.
+  (`scratch:phase26-cracks/<fn>.c`) carries the fix *and* its reconcile at **block scope**, so it travels.
 - **Trust the file, not its header.** `func_8017BEBC.md` still says *"close=2 of 952"* — the state BEFORE
   §47's slider closed it. The `.c` was updated; the `.md` was not. Templating from a body you believe is a
   near-miss, or reading a stale header as current, produces zeros you will misread as a wall.
@@ -4171,7 +4171,7 @@ A 13-agent `worker_wave` over 6 fresh cores (260–371 ins) + 7 B3 near-misses (
    `INCLUDE_ASM` stubs, but `asm/` still reflects the BANKED state (splat emits no `.s` for a matched fn) ⇒
    `corpus.CorpusError: N stub(s) have NO .s on disk`. Recovery = `git checkout -- src docs .run` **+**
    `make extract BINARY=<ov>`. (R34's second oracle caught this loudly — working as designed.)
-4. **`gate_stage`'s default `.run/harvest_verified.txt` ACCUMULATES across runs and its CLI exposes no
+4. **`gate_stage`'s default `scratch:harvest_verified.txt` ACCUMULATES across runs and its CLI exposes no
    `--verified-out`** ⇒ after a revert it reports a **phantom `banked: N`** for functions still stubbed in
    `src` (stale residue). **Trust the SOURCE (`grep INCLUDE_ASM`), never the report** — R32/R35 class, and
    **still armed**: either expose `--verified-out` on the CLI or unlink the default before each gate.
@@ -4285,7 +4285,7 @@ decl to the high-count consensus form. Return-type and pointer↔int param diffs
 warns, doesn't error; the call's arg *values* are unchanged, and a discarded/`(cast)`-assigned return emits
 identically). func_8013FAF8 had **4** divergent externs (`func_8005A600` void→s32, `func_80024054`
 s32→void*, `func_80137D08` s32*→int, `func_8013AB54` s32*→s32); aligning them in the *committed* exemplar
-`.c` (family_sweep reads the tree, not your `.run/` draft) took the sweep from **0/137 → 137/137 banked**,
+`.c` (family_sweep reads the tree, not your scratch draft) took the sweep from **0/137 → 137/137 banked**,
 +312 ins ×137 ≈ +42.7k ins, R22 clean-fleet 140/140. Meta: a hand-authored exemplar carries the *drafter's*
 type guesses; the fleet already voted on the canonical — make the exemplar agree before it becomes the template.
 (Contrast the h_exact path — `dedup_propagate --recover` — which auto-reconciles conflicting *caller* externs;
@@ -4543,7 +4543,7 @@ diverged.
 **The transferable point:** a tool that has been failing for a long time accretes latent bugs on its success
 path, because nothing exercises it. Before trusting an unattended fix-and-run, budget for the first success
 to fail — and check the tree state, not the exit code (here the durable Task-12 winner save in
-`.run/permuter-winners/` is what made the crash a non-event).
+`scratch:permuter-winners/` is what made the crash a non-event).
 
 ### §60b — The plateau autopsy's verdict: a `partial` drift is a WRONG DRAFT, not a missing transform (Phase 29 Task-13B close, 2026-07-21)
 
@@ -4690,7 +4690,7 @@ was a `jtbl_rodata_pads` line containing no "error" token, once because the buil
 than the warnings I was reading. **Check `rc`, and read the tail unfiltered.** A filtered build log is a
 selection tool, and every selection tool in this project has eventually lied (R32/R35).
 
-**Preserved:** all 12 drafts at `.run/giants/t5wave_*` (R20) — they are genuine cracks with per-function
+**Preserved:** all 12 drafts at `scratch:giants/t5wave_*` (R20) — they are genuine cracks with per-function
 lever notes, recoverable the moment the three ladder stages exist. Do NOT re-draft them.
 
 ### §61b — The jtbl gate stage: built, and the ORDERING law it exposed (Phase 29 Task-14 stage 4, 2026-07-21)
@@ -5141,7 +5141,7 @@ costs seconds and it re-prices the whole task.
 `tools/blocker_probe.py` runs a STATIC oracle (`cdecl.parse` + **`cdecl.compatible`** — cc1's own
 acceptance question) beside the REAL cc1 (via `rtu_match`), and reports where they disagree. Two things
 this bought immediately:
-* **Text equality is never the question.** The deleted `.run/diag_plumbing.py` (not kept) compared declaration
+* **Text equality is never the question.** The deleted `scratch:diag_plumbing.py` (not kept) compared declaration
   TEXT, so `extern u8 D_X;` vs `extern unsigned char D_X;` read as a conflict although `common.h`
   typedefs make them the same type and cc1 accepts both silently. That artifact alone accounted for the
   pre-probe "~10 data-extern co-blockers" estimate.
@@ -5258,21 +5258,21 @@ digest describes a state that no longer exists.*
 so its "FRESH (>=100 live)" line means "fresh by leverage", not "never drafted". Filtering it is on you,
 and the filter is where the traps are. Both of these happened in one afternoon:
 
-* **Exclusion set too NARROW → false work.** Built from the backlog alone, it missed `.run/giants/`, so
+* **Exclusion set too NARROW → false work.** Built from the backlog alone, it missed `scratch:giants/`, so
   the top three "fresh" targets were `func_80176734` (close=76), `func_80176218` (close=271) and
   `func_80140958` (close=116) — ~2.6M agent tokens of *preserved, characterized, permuter-only* drafts a
-  wave would have paid to re-derive. **Preserved drafts do not all live in the backlog** (`.run/giants/`,
-  `.run/wt_uni/`, `.run/drafts_wave4/`, the per-wave `.run/drafts-*` dirs); 30 of 141 high-reach cached
+  wave would have paid to re-derive. **Preserved drafts do not all live in the backlog** (`scratch:giants/`,
+  `scratch:wt_uni/`, `scratch:drafts_wave4/`, the per-wave `scratch:drafts-*` dirs); 30 of 141 high-reach cached
   targets have a draft and *no* backlog record at all.
-* **Exclusion set too WIDE → false exhaustion.** Corrected to scan `.run/**/func_*.c`, it swept in
-  `.run/ghidra_c/func_*.c` — which is the Ghidra decompile **INPUT**, not an attempt — and reported
+* **Exclusion set too WIDE → false exhaustion.** Corrected to scan `scratch:**/func_*.c`, it swept in
+  `scratch:ghidra_c/func_*.c` — which is the Ghidra decompile **INPUT**, not an attempt — and reported
   5,488 attempts, making 100% of every pool read "already tried". A 0 from that filter and a 0 from a
   correct one are the same number and opposite facts (R35, one level up from tools onto queries).
 
 **The query that actually answers "is there fuel?"** — over all binaries, per candidate: *(cached
 Ghidra-C?)* ∧ *(still an INCLUDE_ASM stub in ≥N binaries — the TRUE lever, recomputed from
 `corpus.stubs`, never a manifest's stale `reach`)* ∧ *(no backlog record)* ∧ *(no preserved draft
-anywhere outside `.run/ghidra_c/`)*. Answer at this checkpoint: **141 cached high-reach targets → 111
+anywhere outside `scratch:ghidra_c/`)*. Answer at this checkpoint: **141 cached high-reach targets → 111
 gated, 30 draft-only, 0 never attempted**; the only never-attempted cached fuel fleet-wide is 40
 functions at live 1–4.
 
@@ -5326,7 +5326,7 @@ per giant; do not budget a pin.
 
 ### §66d-2 — Two operational sharp edges
 
-* **`p16_permute.setup` wipes `.run/permuter/<fn>/`.** Re-running a target destroys the previous run's
+* **`p16_permute.setup` wipes `scratch:permuter/<fn>/`.** Re-running a target destroys the previous run's
   `output-<n>-*` dirs, best score included. Copy the best `source.c` out *before* re-running — the
   score-1 candidate here survived only because it had been copied to a run-local path first.
 * **`run_permuter`'s cleanup used a global `pkill -f permuter/run_masked.py`**, which matches every
@@ -5633,7 +5633,7 @@ so those four must be written together and everything else is independent.
    partition is structurally unavailable until the whole body exists.
 2. **`match_one`'s global number is meaningless on a partial giant** (here: `mine=666 target=5122`,
    `SIZE-MISMATCH`). Measure **region-aligned** instead — per case, registers masked, relocs masked.
-   Tool: **`.run/giants/s18_regions_comparator.py`** (reusable for any giant). It gave
+   Tool: **`scratch:giants/s18_regions_comparator.py`** (reusable for any giant). It gave
    PROLOGUE+PREAMBLE **0 diffs**, cases 2/5/7 **0 diffs**, 139 real skeleton diffs over 638 decoded
    ins (78% skeleton-identical). **Caveat that must travel with the metric:** it masks register
    NUMBERS and `j`/`jal` targets, so it proves sequence/opcodes/constants/offsets — *structural*
@@ -5733,7 +5733,7 @@ session).** Two wrong versions were tried first:
 | **Law 2** — `match_one`'s global number is meaningless; measure region-aligned | **CONFIRMED and essential** (its 1806 is noise; a 4-instruction length drift destroys positional comparison) — **but the tool did not transfer.** `s18_regions_comparator.py` is per-switch-case. |
 | **Headline** — "the deliverable is the map, not a match" | **REFUTED for this shape.** §69 was derived from a 359-call dispatcher with no sibling. Here mapping was not the lever at all; the sibling was. |
 
-**Tooling supersession:** `.run/giants/b2_mask.py` + `b2_full.py` are a **shape-agnostic word-level
+**Tooling supersession:** `scratch:giants/b2_mask.py` + `b2_full.py` are a **shape-agnostic word-level
 masked sequence aligner** (structural number *and* byte number, no switch assumption). **They replace
 `s18_regions_comparator.py`** — use them for any giant.
 
@@ -5782,7 +5782,7 @@ hard register holding two live values at once.
 §17 (pins + a scheduling barrier) remains valid — it is how `func_8012B8E4` and others were cracked —
 but it now carries this obligation. **Anything already BANKED is safe by construction** (the
 whole-binary byte-gate would have rejected a miscompile); the exposure is **un-gated drafts**.
-**ACTION: `.run/giants/s18_func_8017D960_b2.c` (behemoth #2, 3,334/3,338) carries FIVE pins
+**ACTION: `scratch:giants/s18_func_8017D960_b2.c` (behemoth #2, 3,334/3,338) carries FIVE pins
 (`$25 $17 $19 $20 $21`) and must be re-checked before anyone builds on it.**
 
 ### The honest fix was source-level and cheap
@@ -5815,7 +5815,7 @@ x/z/y orderings · **decomp-permuter, 4,724 candidates at `-j 10`, base 97, ZERO
 hard tail outside the C-randomisation search space. The remaining move is to reason the `c3`
 allocation out of `global.c`, not to spend more compute.
 
-**Tooling:** `.run/giants/b3_align.py` (shape-agnostic structural+byte aligner) and `b3_pos.py`
+**Tooling:** `scratch:giants/b3_align.py` (shape-agnostic structural+byte aligner) and `b3_pos.py`
 (positional diff for equal-length drafts) supersede the `b2_*` set.
 
 ## §73 — A def-side self-decl conflict has TWO axes: RETURN (fleet widen, T2) and PARAMS (casts at each use, T0). Diagnose which before paying for the expensive one (Phase 29 SESSION-19, `func_8014F3E8` + `func_8014D4C0`)
@@ -5878,7 +5878,7 @@ cheap audit.
    `addu t9,s4,zero` copied that value out to `$25` (pinned `r1`) on the way. Self-consistent; nothing
    live was clobbered.
 
-**The audit (no recompile needed if a `match_one` object survives — `.run/match/<fn>.<pid>/<fn>/t.o`;
+**The audit (no recompile needed if a `match_one` object survives — `scratch:match/<fn>.<pid>/<fn>/t.o`;
 confirm it is the draft you think it is with `cmp t.c <draft>`):**
 ```
 mipsel-linux-gnu-objdump -d <t.o> > dis.txt
@@ -5889,7 +5889,7 @@ grep -nE '\bjalr?\b' dis.txt          # compare addresses against the pin-write 
 Expect `writes == (assignments in the C) + 1 epilogue `lw` for each callee-saved pin`. Anything above
 that is scratch reuse — read those sites before assuming they are benign.
 
-**Worked verdict (`.run/giants/s18_func_8017D960_b2.c`, pins `$25 $17 $19 $20 $21`):** 3 `jal`s total,
+**Worked verdict (`scratch:giants/s18_func_8017D960_b2.c`, pins `$25 $17 $19 $20 $21`):** 3 `jal`s total,
 all at `0x2c–0x50`, and the **first pin write is at `0x58`** — *no call after the pins are
 established*, so the caller-saved `$25` pin never spans one and mode (1) does not arise. Modes (2)
 sightings on `$20`/`$21`/`$17` are the benign scratch pattern above. **Draft is safe to keep building
@@ -6117,7 +6117,7 @@ a scheduling tie-break" into a one-line source swap.
    one that matters (here: per-case = neutral, per-arm = the crack).
 3. Then sweep **variable REUSE** (merge two temps into one) to move `allocno_compare` priority.
 4. Keep the measured result of every lever; behemoth #3's session produced a ~50-row do-not-re-buy
-   table (`.run/giants/s19_f510_report.md`) that is worth more than the match itself.
+   table (`scratch:giants/s19_f510_report.md`) that is worth more than the match itself.
 
 ## §77 — Every extraction tool carries a NARROW hard-coded preamble set; anything outside it silently caps the body's reach. Diff the preamble before you gate. (Phase 29 SESSION-19 — three variants in one session, two different tools)
 
@@ -6169,7 +6169,7 @@ includes the guarded `engine_types.h`.
 **So the types header belongs in a throwaway PROBE COPY, never in the draft you bank:**
 ```
 { echo '#include "common.h"';  echo '#include "../src/shared/engine_types.h"'; \
-  cat .run/drafts-X/<fn>.c; } > $SCRATCH/probe.c        # ../src/… resolves via -Iinclude
+  cat scratch:drafts-X/<fn>.c; } > $SCRATCH/probe.c        # ../src/… resolves via -Iinclude
 python3 tools/match_one.py <fn> --c $SCRATCH/probe.c --asm-subdir asm/<ov>/nonmatchings/<subseg>
 ```
 **Why this matters beyond convenience:** the shortcut of pasting the include into the draft itself has
@@ -6281,7 +6281,7 @@ issued in order of first use ≈ **declaration order**. Therefore **the target's
 readout of its source's declaration order.** Compare your draft's slot assignments against the
 target's and reorder declarations until they agree — moving a single line (`f0..f3` after `pkt`) took
 73% → 84% structural and brought **all 127 slots** into exact correspondence. Automatable; the
-session's implementation is `.run/giants/bf14_slots.py`.
+session's implementation is `scratch:giants/bf14_slots.py`.
 
 This is the counterpart to §78's "read the asm back to source shape": there, an `|`-chain's first term
 tells you a literal was a variable; here, the frame map tells you the declaration order.
@@ -6298,7 +6298,7 @@ tells you a literal was a variable; here, the frame map tells you the declaratio
 ### The residual, and the honest read
 45 mismatches, **three register-grant ties, zero structural divergence**. The one §76 lever class the
 session never reached is **variable REUSE across `c0..c3` / `a0v..a3v`** — that is the named next move.
-Artifacts: `.run/giants/s19_func_8017BF14_b1.c` (45/4763), a **pin-free fallback at 789/4763 that is
+Artifacts: `scratch:giants/s19_func_8017BF14_b1.c` (45/4763), a **pin-free fallback at 789/4763 that is
 100% structural**, and `s19_bf14_report.md` (~40-row do-not-re-buy table + 4 refuted diagnoses).
 
 **Cold-start economics, measured:** a 4,763-instruction leaf giant with a *findable* matched relative
@@ -6467,7 +6467,7 @@ Three callees (`func_8012EC04`/`func_8012F14C`/`func_8012C51C`) each appear **ex
 one **72-instruction body parameterised only by `(KIND, START, BOUND)`** — with the invariants
 `member == KIND*4`, `array == &D_801F61C0[START]`, and `prev.BOUND == next.START`. **That is 2,625 of
 5,122 instructions (51%) from a SINGLE definition.** Writing it once as a template and generating the
-35 sites (harness: `.run/giants/s20_g14_*.py` — edit the template in one place, re-propagate to all
+35 sites (harness: `scratch:giants/s20_g14_*.py` — edit the template in one place, re-propagate to all
 35) is the whole game on a function this size.
 **Practice: on any large state machine, hunt for a parameterised repeated block BEFORE decoding case
 bodies one at a time.** The tell is a repeated call triplet at a fixed stride with monotone constants.
@@ -6755,7 +6755,7 @@ lever" is a hypothesis with a citation, not a fact. Reproduce it small before sp
 
 ### §88f — the missing rung: a RELOCATION gate between `match_one` and the binary
 `match_one` masks `jal`/HI16/LO16 and never links (§81/§84/§87). The behemoth run produced
-`.run/giants/s21_g21_reloc_verify.py`, which **resolves** every relocation — including the implicit
+`scratch:giants/s21_g21_reloc_verify.py`, which **resolves** every relocation — including the implicit
 MIPS-REL addend `objdump -r` does not print (§84's trap, in tool form) — against the target:
 **359/359 `jal` callees, 60/60 internal `j` destinations, 406/406 `%hi/%lo` addresses incl. all 6
 derived-offset sites.** **Promote this to `tools/` — it closes three of the four blindness classes
@@ -6788,7 +6788,7 @@ was **unreachable from that path**, and SESSION-20 gated 389 + 268 + 104 members
 (`for ov in …; do gate_stage …; done`) — roughly an 8-16x throughput loss on a 32-thread box, for no
 architectural reason. `sweep_parallel.py` is a thin adapter: same `gate_stage.run_gate`, same
 per-binary lock, no new gate logic.
-**It also filters the phantom-dir bug at the source:** a bare `.run/sweep/*/` glob matches
+**It also filters the phantom-dir bug at the source:** a bare `scratch:sweep/*/` glob matches
 `gate_stage`'s own intermediate ladder dirs (`-cn`, `-cn-cast`, `-cn-cast-rc`, `-s2in`, `-s2in-uni`)
 and calls them as binaries — 24 phantom `PARTIAL 0/1` lines that inflated one run's `notbanked` from
 0 to 56. **Require `config/splat.<bin>.yaml` to exist** (R33/R36: derive the binary set, never glob it).
@@ -7510,7 +7510,7 @@ Negative-control proven: the same crashing invocation now reports `{'exception':
 `residual_class` answers two different questions in one pass. **`klass`** is a *measurement* — it comes
 from comparing two instruction streams and is expensive. **`(profile, bucket)`** is a *policy* — a table
 lookup over `klass` that says which tool should work on it. `autopsy` persisted both to
-`.run/autopsy/residuals.jsonl`, and `verdicts()` read both back.
+`scratch:autopsy/residuals.jsonl`, and `verdicts()` read both back.
 
 That made the corpus authoritative for a decision the table owns, with two consequences:
 
@@ -8171,7 +8171,7 @@ answering a question about a tier these functions do not belong to. The right to
 
 **The law (the §53 carve-law, generalized from the CARVE axis to the TIER axis):** a propagation
 refusal is evidence about the *tool's tier*, never about the function — check `diff_class` in
-`.run/family_hseq.json` BEFORE routing, and never let a refusal message's vocabulary
+`scratch:family_hseq.json` BEFORE routing, and never let a refusal message's vocabulary
 ("not shared", "not self-contained") name the function's property. §53 said *sweep a family with the
 tool its exemplar needed*; this says *propagate a family with the tool its TIER needs*. Same failure
 shape, different stage, and it is the shape that manufactured the "families bank ~0%" doctrine.
@@ -8466,7 +8466,7 @@ nested shell escaping. The restore left `'\\0'` — an escaped backslash, a *mul
 not a NUL. That IS a semantic change, and R22 duly failed 139/140. Repaired and re-verified 140/140;
 nothing was ever committed.
 
-**The rule: test a guard against a throwaway copy under `.run/`.** A negative control that mutates
+**The rule: test a guard against a throwaway copy under the scratch folder.** A negative control that mutates
 the artifact it is validating can introduce the exact defect it exists to detect — and the more
 convincing the control, the more dangerous the restore. Corollary, learned the same minute: a
 verification pipeline ending in `grep -c PATTERN` **exits 1 when the count is 0**, so the SUCCESS
@@ -8734,7 +8734,7 @@ level up: not a wrong measurement, a **mis-scoped** one.
 2. **`worklist.md` prices by `h_exact` reach.** A per-location PURE family shares only `h_seq`, so the
    worklist prices its head at **×1**. Byte-proof: the day's banked pair was priced 272 and 198 ins and
    delivered **37,536 + 27,324**; `func_80176734`, the single largest item in the frontier, sits at
-   rank ~50 there. **Rank family work by `.run/family_hseq.json` templatable weight; the worklist is
+   rank ~50 there. **Rank family work by `scratch:family_hseq.json` templatable weight; the worklist is
    correct only for genuinely h_exact-reach functions.**
 3. **`family_sweep --hseq` defaults to `--band substantial`.** A propagation run over nine freshly
    banked heads — all under 80 ins — reported `0 matched-exemplar families` and banked nothing. The
@@ -8751,7 +8751,7 @@ of a probe.
 `extract_unit` builds a templatable unit by walking UP from a definition line, accepting lines that
 "look like" preamble (`extern` / `//` / `/*` / `*` / `typedef` / blank). That scanner is **line-at-a-time
 over a language whose constructs span lines**, and every construct that wraps was misread. Four faces,
-all found in one session by probing eight zero-banked families with ONE build each (`.run/s6_diag.py`
+all found in one session by probing eight zero-banked families with ONE build each (`scratch:s6_diag.py`
 — remap → splice → build that overlay → read the compiler's own error → revert):
 
 | face | the construct | what the scanner concluded | the symptom, in the sibling |
@@ -9055,12 +9055,12 @@ reconcile lane; all 3 DIFF stayed stubs. Wave 4a therefore closed at **30/33 = 9
 + 7 reconciled), and the reconcile lane is now **19/19 across three waves** at ~13× lower token cost
 than drafting (329 K for 7 fixes vs 4.44 M for the wave). **Every agent found the reported conflict
 PLUS a hidden second one cc1 never reached** — which is the mechanical reason the "grep the whole TU
-in one pass" instruction (§135-8) has to be in the reconcile prompt, not just the drafting prompt. Tool: `.run/s7_capture.py` (any overlay, any draft dir; the
-ov_SC01_077-only `.run/uc_capture.py` is its ancestor). It reverts the TU in a `finally:` — a killed
+in one pass" instruction (§135-8) has to be in the reconcile prompt, not just the drafting prompt. Tool: `scratch:s7_capture.py` (any overlay, any draft dir; the
+ov_SC01_077-only `scratch:uc_capture.py` is its ancestor). It reverts the TU in a `finally:` — a killed
 process performs no undo (the S27 law).
 
 **Corollary — mandate a PRIVATE scratch path in the agent prompt.** A wave-4a reconcile agent chose
-`.run/s7/scratch/spliced.c` (not kept) on its own initiative; a concurrent agent in the same wave overwrote it
+`scratch:s7/scratch/spliced.c` (not kept) on its own initiative; a concurrent agent in the same wave overwrote it
 mid-run, so its first verification compiled *another agent's TU* and returned a meaningless `rc=0`.
 It caught the swap only because the emitted `.s` did not contain its own function. This is the
 Phase-28 `match_one` fake-isolation defect recurring one level up — at the AGENT layer, where no
@@ -9282,7 +9282,7 @@ At the S7 close I recorded that the zero-crack (propagation-only) pool **grew 12
 that as a compounding cheap lever — "run the zero-crack sweep FIRST next session." I priced it off
 the family map's `byte_weight_templatable` and **did not probe a single member first.**
 
-**Measured: the sweep banked 1 of 1,781.** Diagnosing the top families (`.run/s6_diag.py`): two
+**Measured: the sweep banked 1 of 1,781.** Diagnosing the top families (`scratch:s6_diag.py`): two
 compile clean and produce a **byte DIFF**, one fails at link (`undefined reference to
 tail_8012F274`). These are genuine per-member residuals — **the remapped exemplar body does not
 reproduce in the sibling.**
@@ -9645,7 +9645,7 @@ claiming MATCH.
    `_stubs` loses `fn` → `render()` raises `KeyError` → **uncaught** → `_jtbl_restore(snap)` never
    runs → **the carve is stranded in `config/` + `src/`** → and every *later* group in the same gate
    run then builds against a tree the earlier crashes mutated.
-2. The gate driver (`.run/s6f_gate.py`) captured the child's output, grepped it for `VERIFIED:` and
+2. The gate driver (`scratch:s6f_gate.py`) captured the child's output, grepped it for `VERIFIED:` and
    `FAILED  :`, and **never looked at the returncode.** "Neither line present" was booked as nothing
    at all, and the tally printed clean.
 
@@ -9875,7 +9875,7 @@ above is cheap enough that trusting a stale number is never worth it.
 members across 23 overlays. A total zero on PURE families with a *matched* exemplar is not a credible
 codegen result, and §53 says exactly that: a 0% from the wrong tool is not evidence.
 
-**Read the payload first** (`.run/hseq_failed.*.classified.txt`, the standing pre-probe rule): the 39
+**Read the payload first** (`scratch:hseq_failed.*.classified.txt`, the standing pre-probe rule): the 39
 split **34 PLUMBING / 4 DIFF**, and every PLUMBING was the same C89 error:
 
     src/ov_SC05_017/ov_SC05_017_jr_8017AE2C.c:7690: parse error before `extern'
@@ -10384,7 +10384,7 @@ target registers against that map before touching the allocator:
 - **§147-E named the wrong allocator.** The contested values here are multi-block and non-call-crossing
   ⇒ **`global.c` allocnos**, not local `qty_compare` quantities. With the right variable identities,
   plain `allocno_compare` density order + first-fit reproduces every grant deterministically (full
-  priority table in `.run/s43/fable/8017C6F4/NOTES.md`). Check WHICH allocator owns the value before
+  priority table in `scratch:s43/fable/8017C6F4/NOTES.md`). Check WHICH allocator owns the value before
   citing a tie in it.
 - **§148's "residual is one register rotation, did not move under ~40 probes"** is explained: the
   probes were all allocator-shaped, and the defect was arithmetic — the wrong number of pseudos.
@@ -10470,7 +10470,7 @@ because every grouping we had scattered it:
 ### The key
     grep -rl 'nonmatching .*, 0x<SIZE>' asm/*/nonmatchings/*_jr_<SPLIT>/
 **Byte size** is an allocator-independent, name-independent, cache-independent family key, and it reads
-the **asm** rather than a manifest (so it cannot go stale the way `.run/family_hseq.json` does). One
+the **asm** rather than a manifest (so it cannot go stale the way `scratch:family_hseq.json` does). One
 command, exact, no false positives on the case measured. Then `family_remap`'s clean reloc pairing is a
 free structural-identity oracle, and the per-member edit is a 2–3 symbol substitution.
 
@@ -11319,7 +11319,7 @@ Two consequences:
 
 **Byte evidence.**
 - `func_8017CF3C` (ov_MAIN_012, **banked, whole-binary byte-gated**): case 8 — emitted after cases 4/5/6 — reaches the `ret = 0x13; D_801150D4 = 0; D_8011512C = 8;` body of case 4/5/6 from two sites, both **backward**. Spelled `reset_state:` inside the 4/5/6 arm + `goto reset_state;` twice from case 8. No duplicate-and-let-it-merge spelling can produce that edge.
-- `func_8017F2D4` (ov_SC01_005, 279 ins, **`match_one` MATCH — gate-blocked on TU plumbing, NOT yet banked**): the target has **10 forward `j .L8017F6D0`** plus 3 refs to `.L8017F6D8`, all landing inside the last-emitted arm (`case 0`; emitted block order `1/2, 3, 4, 5, 6, 8, 7, 9, 0`). Writing the tail — `D_801CD9A8 = sel; func_8002D4C8(0x45F, 0); return 0;` — **once at that arm** with `goto set_sel;` / `goto call_45F;` from the earlier arms took **224 → 12 mismatched in one edit**. Draft: `.run/backlog_drafts/func_8017F2D4.c`.
+- `func_8017F2D4` (ov_SC01_005, 279 ins, **`match_one` MATCH — gate-blocked on TU plumbing, NOT yet banked**): the target has **10 forward `j .L8017F6D0`** plus 3 refs to `.L8017F6D8`, all landing inside the last-emitted arm (`case 0`; emitted block order `1/2, 3, 4, 5, 6, 8, 7, 9, 0`). Writing the tail — `D_801CD9A8 = sel; func_8002D4C8(0x45F, 0); return 0;` — **once at that arm** with `goto set_sel;` / `goto call_45F;` from the earlier arms took **224 → 12 mismatched in one edit**. Draft: `scratch:backlog_drafts/func_8017F2D4.c`.
 
 **THE DIAGNOSTIC TELL.** Read the *direction* of every intra-function `j` whose target is neither a jtbl entry nor the epilogue:
 - **forward, ≥2 sources, target inside the last arm's body** ⇒ a merged tail. Write it once, at that arm.
@@ -11398,7 +11398,7 @@ lists — unprobed. §88a's *advice* stands for repeated switch cases; only its 
 `src/ov_SC04_018/ov_SC04_018_jr_80188E1C.c:3280` and `src/ov_SC04_019/ov_SC04_019_jr_801878E8.c:3655`; all
 four size-0x89C siblings likewise; best draft **553 vs 551**. Its "byte-proven twice" is two
 whole-function variants moving the count by the predicted ±4 inside a 551-ins function, with no isolated
-reproducer (`.run/wave1/_scratch_80189540/probe*.c` test unrelated shapes). The LAW above rests on the
+reproducer (`scratch:wave1/_scratch_80189540/probe*.c` test unrelated shapes). The LAW above rests on the
 gcc-2.7.2 source plus the two *matched* functions cited; the `func_80189540` numbers are corroborating,
 not gating.
 
@@ -11454,7 +11454,7 @@ The `sll` now SETs `t`, the scan breaks at `:732`, no substitution happens, and 
 
 **§25 amended:** its triage rule names the right symptom and *one of three* mechanisms; only that one answers to pins.
 
-**Caveats (stated because the sample is n=1 and the strength is the source reading, not the count).** "Pins cannot block it" is exact only as *no early return*: a hard-reg SRC/DEST still takes the two conservative paths (`:766` `failed = 1` when DEST is mentioned in the same insn; `:851` the `dead_or_set_p` break), so a pin may incidentally abort the rewrite in other shapes — read the law as "pin-it-and-the-copy-survives is not a lever here", not "a pin can never change this outcome". Second, **untested**, defeat: the scan also breaks at any `CODE_LABEL` / `JUMP_INSN` / `NOTE_INSN_LOOP_BEG|END` between the copy and the use (`:723`) — a `do { } while (0)` wedge. Reasoned to in `.run/near6/wave23/r10.py`, never byte-gated for this mechanism, and such a barrier is a loop-depth ref inflator with its own regalloc side effects (§55a). The in-place SET is the zero-side-effect form.
+**Caveats (stated because the sample is n=1 and the strength is the source reading, not the count).** "Pins cannot block it" is exact only as *no early return*: a hard-reg SRC/DEST still takes the two conservative paths (`:766` `failed = 1` when DEST is mentioned in the same insn; `:851` the `dead_or_set_p` break), so a pin may incidentally abort the rewrite in other shapes — read the law as "pin-it-and-the-copy-survives is not a lever here", not "a pin can never change this outcome". Second, **untested**, defeat: the scan also breaks at any `CODE_LABEL` / `JUMP_INSN` / `NOTE_INSN_LOOP_BEG|END` between the copy and the use (`:723`) — a `do { } while (0)` wedge. Reasoned to in `scratch:near6/wave23/r10.py`, never byte-gated for this mechanism, and such a barrier is a loop-depth ref inflator with its own regalloc side effects (§55a). The in-place SET is the zero-side-effect form.
 
 
 #### §162k — SHARPENS  *(sharpens §1-I2, §12, §160d, §21)*
@@ -11548,12 +11548,12 @@ documented escapes are closed.**
 **The $0-add extends from values to ADDRESSES — and it is a probe, not a cure.** `bp += zr;`
 (§36/§42c-4 `register s32 zr __asm__("$0")`, applied to a POINTER) makes the base `(plus reg $0)`, which cse
 never ties back to the SYMBOL_REF → the shared base survives and all four MEMs address off it. **But it
-emits an `addu` the target does not have** and swaps $a0/$a1. `.run/wave1/func_80189540.c` sits at
+emits an `addu` the target does not have** and swaps $a0/$a1. `scratch:wave1/func_80189540.c` sits at
 **553 vs 551** carrying it; the function is still `INCLUDE_ASM`
 (`src/ov_SC04_018/ov_SC04_018_jr_80188E1C.c:3280`). Confirms the mechanism; does not bank.
 
 **DO NOT RE-BUY (§80 form) — 9 byte-measured refutations** on this shape
-(`.run/wave1/_scratch_80189540/probe{4,5,7}.c`): two separate pointers · in-place `bp -= 0xA` ·
+(`scratch:wave1/_scratch_80189540/probe{4,5,7}.c`): two separate pointers · in-place `bp -= 0xA` ·
 `register u8 *bp __asm__("$5")` pin · struct-typed pointer · `S1 *` at the +1 symbol · s32 base + casts ·
 a dead `bp[0]=bp[0]` second offset-0 use · a `bp==0` liveness guard. **All fold.** Not reachable by
 respelling — the same verdict §153 reached after 14 probes.
@@ -11696,8 +11696,8 @@ FIRST-DECLARED local takes the lower hard reg. Declaring the four pointer locals
 (`s32 *p; s32 *p2; u16 *ph; s16 *q;`) BEFORE the value locals buys the target's `$a0`/`$v1`
 assignment; moving them to the end of the decl block transposes the pair in **all four**
 `D_8011511A` blocks at once. Byte-evidence: `func_8017C3BC` (**ov_MAIN_012**, `jr_801789AC`,
-407 ins) — A/B preserved at `.run/wave1/final/func_8017C3BC/t.c` (pointers first) vs
-`.run/wave1/w3/func_8017C3BC/t.c` (pointers last), identical bodies otherwise.
+407 ins) — A/B preserved at `scratch:wave1/final/func_8017C3BC/t.c` (pointers first) vs
+`scratch:wave1/w3/func_8017C3BC/t.c` (pointers last), identical bodies otherwise.
 
 **THE DIAGNOSTIC TELL — COUNT THE ARMS.** One pair swapped in **ONE** arm with the siblings
 byte-correct is **§136-1**: a function-scope local with `REG_N_DEATHS > 1` fails
@@ -11727,7 +11727,7 @@ init-and-copy pair that is adjacent is folded away; separated by intervening sta
 is spilled and the copy is a reload. Byte-evidence: `func_8017C294` (**ov_SC01_077 / ov_SC03_030**,
 `jr_8017AE2C`, 246 ins) — this is §147's long-parked function, and the reorder produces NATURALLY
 the stack offset that every earlier draft counterfeited with `short *volatile pEnd;` + `s32
-dead[7];` (`.run/s42/ov_SC01_077/func_8017C294.c`). **Delete the counterfeit and move the
+dead[7];` (`scratch:s42/ov_SC01_077/func_8017C294.c`). **Delete the counterfeit and move the
 assignment.** Distinct from §156's `sub = pct` bullet, which is a register copy surviving cse
 ACROSS bbs; this is a spill/reload inside one bb keyed on statement distance.
 
@@ -11864,8 +11864,8 @@ plus the sp-relative store offsets — never by reasoning about declaration orde
 ov_SC02_000; `func_8017C294` ov_SC01_077.)
 
 ### §163z — THE UNVETTED REMAINDER (do not cite as law; each needs a dedupe pass)
-~35 further claims sit in the wave note-sets (`.run/jr48/wave2_result.json`,
-`.run/jr48/wave3_result.json`) and in the run transcripts. The ones whose stated mechanism looked
+~35 further claims sit in the wave note-sets (`scratch:jr48/wave2_result.json`,
+`scratch:jr48/wave3_result.json`) and in the run transcripts. The ones whose stated mechanism looked
 strongest, by function, so a future harvest can go straight to them:
 `func_8018FF98` (cross-jump reconstruction is NOT optional even when a shared tail "obviously" wants
 a goto — the §162g lever half) · `func_8017FFD0` (same axis, "the missing LEVER half") ·
@@ -11918,7 +11918,7 @@ those corrections are in the entries, and they are the most valuable part of thi
 
 **THE LEVER.** Do the addition in INTEGER space and cast the result: `(char *)(i * 36 + (s32)p)`. Two integer operands go through `build_binary_op` in source order, fold.c reorders a commutative pair only when one side is a CONSTANT, and the MIPS `addu` pattern prints the RTL operands in order — so the index lands in operand 1 and you get `addu $a0,$a0,$s1`.
 
-**Byte evidence.** `func_8017DEFC` (ov_SC01_005, 124 ins, MATCH; `.run/wave2/func_8017DEFC.c:121`). `&p[i*36]`, `p + i*36` and `i*36 + p` all emit `addu $a0,$s1,$a0`; `(char *)(i * 36 + (s32)p)` emits the target's `addu $a0,$a0,$s1`.
+**Byte evidence.** `func_8017DEFC` (ov_SC01_005, 124 ins, MATCH; `scratch:wave2/func_8017DEFC.c:121`). `&p[i*36]`, `p + i*36` and `i*36 + p` all emit `addu $a0,$s1,$a0`; `(char *)(i * 36 + (s32)p)` emits the target's `addu $a0,$a0,$s1`.
 
 **Bound.** Only for two NON-CONSTANT operands. With a literal on either side fold canonicalises it to operand 1 and there is no dial left.
 
@@ -12078,7 +12078,7 @@ Both natural alternatives lose, and neither loses loudly:
 
 | barrier position (insns back from the `j`) | result |
 |---|---|
-| none (`.run/wave3/func_8017FFD0/vA.c`) | 189, LENGTH-DRIFT **−7** |
+| none (`scratch:wave3/func_8017FFD0/vA.c`) | 189, LENGTH-DRIFT **−7** |
 | **1** — last stmt before `goto TAIL`, in case 3 (`vB.c`) | **MATCH 196** |
 | **1** — same, in case 1's tail instead (`vC.c`) | **MATCH 196** (either side; the walk is symmetric) |
 | **3** — between the `+= 1` store and the `>= 0x10` test | 192, **−4** — merge TRUNCATED to the 2-insn `slti;beqz` suffix, *not* prevented |
@@ -12104,7 +12104,7 @@ Target shape — the second prim of a two-prim GPU builder:
     q[3] = 1;  t = *(u32 *)q;   -> TRUE dep: the `lw` is nailed BELOW the `sb`
     t = *(u32 *)q;  q[3] = 1;   -> ANTI dep: the `lw` is free to float ABOVE it
 
-**Byte evidence.** `.run/wave3/func_80181A30/{o,e}.c` differ by exactly that statement swap and nothing else. `e.s` (read first) hoists `lw $4,0($2)` above BOTH the `sb $3,3($2)` and the unrelated `lw $3,28($18)`, and pushes `ori $5,$5,0x0200` down four slots — a 2-insn displacement against the matched `fin.s`. `o.s` (store first) keeps it directly below `lw $3,28($18)`, as the target does. (`func_80181A30`, ov_SC03_117, 148 ins, MATCH — `src/ov_SC03_117/ov_SC03_117_jr_8017BEBC.c:4717`.)
+**Byte evidence.** `scratch:wave3/func_80181A30/{o,e}.c` differ by exactly that statement swap and nothing else. `e.s` (read first) hoists `lw $4,0($2)` above BOTH the `sb $3,3($2)` and the unrelated `lw $3,28($18)`, and pushes `ori $5,$5,0x0200` down four slots — a 2-insn displacement against the matched `fin.s`. `o.s` (store first) keeps it directly below `lw $3,28($18)`, as the target does. (`func_80181A30`, ov_SC03_117, 148 ins, MATCH — `src/ov_SC03_117/ov_SC03_117_jr_8017BEBC.c:4717`.)
 
 **The window is exact.** A byte at +4 gives `ysize + c = 0` -> no conflict -> order is free. Only sub-fields INSIDE the word alias it. Corroborated in the same function's FIRST addPrim: `poly[3] = 8; poly[7] = 0x38;` are both written far above `*(u32 *)poly = (*(u32 *)poly & 0xFF000000) | ...` and need no lever.
 
@@ -12125,7 +12125,7 @@ Target shape — the second prim of a two-prim GPU builder:
 **THE LAW (read out of the pinned gcc, not inferred).** `expand_end_case` emits exactly one `ADDR_VEC`/`ADDR_DIFF_VEC` per switch that becomes a tablejump (`stmt.c:5030-5041`), and **no pass merges, dedups or deletes a duplicate vector** — `do_cross_jump` (`jump.c:2537`) redirects and deletes INSNS only. The table count is therefore **conserved**: it equals the number of tablejump `switch` statements the SOURCE contained, even after every body they dispatch to has been cross-jumped into one copy. **k tables with identical entry vectors ⇒ k textually duplicated switches. Write the body out k times; do NOT collapse them into one switch reached by `goto`.** The table whose vector DIFFERS is the copy that did not merge; and per §162g the surviving merged copy sits in the **last-emitted** of the k arms.
 
 **BYTE EVIDENCE** — `func_80183324` (ov_SC01_077, 324 ins, **banked**, `src/ov_SC01_077/ov_SC01_077_jr_80183324.c:3115`).
-- The banked source spells the inner switch **four times** (`seq0`/`seq1`/`seq2`/`seq4` in cases 0/1/2/4). cc1 emits **five** tables — `$L67` (outer), `$L19`, `$L34`, `$L48`, `$L63` — and `$L34`/`$L48`/`$L63` are word-identical, all three pointing at `$L56`/`$L58`/`$L59`, **one** copy of the code, physically inside case 4's arm = the last of the three. `$L19` alone points at its own `$L12`/`$L14`/`$L15`. (`.run/wave3/func_80183324/raw.s:118,162,297,341,435,445`.)
+- The banked source spells the inner switch **four times** (`seq0`/`seq1`/`seq2`/`seq4` in cases 0/1/2/4). cc1 emits **five** tables — `$L67` (outer), `$L19`, `$L34`, `$L48`, `$L63` — and `$L34`/`$L48`/`$L63` are word-identical, all three pointing at `$L56`/`$L58`/`$L59`, **one** copy of the code, physically inside case 4's arm = the last of the three. `$L19` alone points at its own `$L12`/`$L14`/`$L15`. (`scratch:wave3/func_80183324/raw.s:118,162,297,341,435,445`.)
 - Whole-binary confirmation: the committed carve `config/splat.ov_SC01_077.yaml:156` `[0xb11e8, .rodata, ov_SC01_077_jr_80183324]` runs to `tail21` at `0xb1288` = **0xA0 = 40 words = exactly 5 × 8-entry tables**, and the binary gates green.
 
 **THE DIAGNOSTIC TELL.** Before writing any C for a multi-switch `jr` function, read its rodata span and **count the tables, then diff their entry vectors.** N tables ⇒ N `switch` statements, however few copies of the code you can see in `.text`. Identical vectors ⇒ duplicate the body that many times and let `cross_jump` merge it. A single shared body reached by `goto` gives the right `.text` and the **wrong table count** — invisible to `match_one` (it masks HI/LO and never compiles the carve), surfacing only at the whole-binary gate as §131/§129a image-size / `%lo` drift.
@@ -12185,7 +12185,7 @@ Target shape — two callee-saved pointers walking the SAME 12-byte-stride recor
 
 **⚠ COST — PAY IT KNOWINGLY.** A pseudo `add_val` must be materialised, so `emit_iv_add_mult` emits the giv init as `addiu $v1,$base,K ; move $q,$v1` — TWO insns where the target has one `addiu`. That is the §34 giv-init-fence / §70 giv-init-base residual, and it drifts every index after it. Read §70 before shipping this.
 
-**BYTE EVIDENCE.** `func_8018E8A0` (ov_SC02_011, 211 ins, **NEAR 138 — not banked**). Single-pointer spelling (`p[0..2]`, `.run/wave3/func_8018E8A0/dump/t.c`): `cc1 -dL` prints `giv at 288/294/297/303/306/313 combined with giv at 320` → ONE register `addu $19,$20,214` (0xD6) reaching 0xCE as `-8($19)`, **210 ins**. Two-biv spelling (`wk/t.c`, `p` walking 0xCC + `q = zb + i*3`): `addu $22,$19,204` and `addu $3,$19,212 ; move $20,$3` — the target's 0xCC/0xD4 pair with the target's exact offsets — **211 ins**, the target's count.
+**BYTE EVIDENCE.** `func_8018E8A0` (ov_SC02_011, 211 ins, **NEAR 138 — not banked**). Single-pointer spelling (`p[0..2]`, `scratch:wave3/func_8018E8A0/dump/t.c`): `cc1 -dL` prints `giv at 288/294/297/303/306/313 combined with giv at 320` → ONE register `addu $19,$20,214` (0xD6) reaching 0xCE as `-8($19)`, **210 ins**. Two-biv spelling (`wk/t.c`, `p` walking 0xCC + `q = zb + i*3`): `addu $22,$19,204` and `addu $3,$19,212 ; move $20,$3` — the target's 0xCC/0xD4 pair with the target's exact offsets — **211 ins**, the target's count.
 
 **DIAGNOSTIC TELL.** Count the target's IV REGISTERS before you touch its anchor constant. Two pointers into one record whose displacement ranges OVERLAP (both can address the same offset) ⇒ two bivs; §145a/§135-17 will burn a sweep and never get there (12 pre-loop and ~30 induction variants were spent here before the split). One pointer with a wrong base constant ⇒ §145a. A bare `addu $aN,$sM,$zero` copy with small literal offsets ⇒ §162n1.
 
@@ -12200,7 +12200,7 @@ Target shape — two callee-saved pointers walking the SAME 12-byte-stride recor
     target: lhu $5,6($16) ; addu $5,$5,-48 ; … ; subu $5,$5,$2 ; sh $5,6($16)
     yours:  … ; subu $2,$2,$3 ; lhu $3,6($16) ; addu $2,$2,48 ; subu $3,$3,$2
 
-**THE LAW.** `fold` (`fold-const.c:3700-3757`, entered through `split_tree` at `:882`) rewrites `(VAR±CON) ± ARG1` into `VAR ± (ARG1 ± CON)`. `(x − K) − r` and `x − (r + K)` are therefore the SAME tree after fold — **no operand order, parenthesisation, or constant-sign spelling separates them, so an order sweep is wasted budget.** Byte-measured on the pinned cc1, six int-mode spellings (`(x−0x30)−r`, `x−(r+0x30)`, `x−(0x30+r)`, `(x+−0x30)−r`, and `s32 r = rand()%320;` hoisted first): all emit the identical `addu $2,$2,48 ; subu` (`.run/wave3/func_80192768/mt/a.s`). **A statement boundary on the RUNTIME term alone does not break it.**
+**THE LAW.** `fold` (`fold-const.c:3700-3757`, entered through `split_tree` at `:882`) rewrites `(VAR±CON) ± ARG1` into `VAR ± (ARG1 ± CON)`. `(x − K) − r` and `x − (r + K)` are therefore the SAME tree after fold — **no operand order, parenthesisation, or constant-sign spelling separates them, so an order sweep is wasted budget.** Byte-measured on the pinned cc1, six int-mode spellings (`(x−0x30)−r`, `x−(r+0x30)`, `x−(0x30+r)`, `(x+−0x30)−r`, and `s32 r = rand()%320;` hoisted first): all emit the identical `addu $2,$2,48 ; subu` (`scratch:wave3/func_80192768/mt/a.s`). **A statement boundary on the RUNTIME term alone does not break it.**
 
 **THE FREE ASYMMETRY — try this first.** `(x − r) + K` does **not** reassociate: `split_tree` cannot decompose `x − r` (no `INTEGER_CST` operand). Same function, `x − rand()%224 + 0x10` matched first try while `(x − 0x30) − rand()%320` did not.
 
@@ -12238,7 +12238,7 @@ Target shape — a two-term sum with one literal, where the target's `addiu` rid
 
 **THE LAW (read out of the pinned `fold-const.c`, not inferred).** `PLUS_EXPR` (:3642) falls through to `associate:` (:3685); `MINUS_EXPR` (:3804 → :3850), `MULT_EXPR` (:3897), `BIT_IOR_EXPR` (:3930), `BIT_XOR_EXPR` (:3937), `BIT_AND_EXPR` (:3967) all reach the same label. There `split_tree` (:882) decomposes either operand into (VAR, CON) and the tree is rebuilt as **`VAR op (ARG1 op CON)`** (:3735-3737) — the literal is pushed into the SECOND term, always. `split_tree` **strips every same-mode `NOP_EXPR`/`CONVERT_EXPR`** (:892-897) and takes the constant from **either** position (:909, :919, :941). So re-parenthesising, swapping operands, putting the constant first, and wrapping a same-width cast around the sub-sum are ALL no-ops. `split_tree` fails only on a leaf — a value that arrives as a DECL. **A separate statement is the lever, and at this level it is the only one.** (§83b-3's `(s32)(…)` cast barrier is a `combine` barrier on an ADDRESS, one pass later; it cannot fire here, and the strip loop at :892 says why.)
 
-**BYTE EVIDENCE — `func_80192B60` (ov_SC06_018, 257 ins, banked; `src/ov_SC06_018/ov_SC06_018_jr_80191C50.c:3440-3454`).** Two sites, `x + 0x30 + rand()%0x140` and `x - 0x20 - rand()%0x100`. **TEN spellings** — parens moved, operands swapped, constant grouped with either side, constant first (`.run/wave3/func_80192B60/variants.py`, `v_X0`-`v_X4` / `v_Y0`-`v_Y4`) — emitted **byte-identical** wrong code, **26 mismatched every time**. The target's shape appears only with BOTH values in their own statements:
+**BYTE EVIDENCE — `func_80192B60` (ov_SC06_018, 257 ins, banked; `src/ov_SC06_018/ov_SC06_018_jr_80191C50.c:3440-3454`).** Two sites, `x + 0x30 + rand()%0x140` and `x - 0x20 - rand()%0x100`. **TEN spellings** — parens moved, operands swapped, constant grouped with either side, constant first (`scratch:wave3/func_80192B60/variants.py`, `v_X0`-`v_X4` / `v_Y0`-`v_Y4`) — emitted **byte-identical** wrong code, **26 mismatched every time**. The target's shape appears only with BOTH values in their own statements:
 
     { s32 rr = rand(); s32 xx = *(u16 *)(iv + 0x06) + 0x30; *(u16 *)(iv + 0x06) = xx + rr % 0x140; }
 
@@ -12447,7 +12447,7 @@ Five of the 16 measured spellings of one line (`a` = an s16 struct field, `J` = 
 
 **When you use the variable-K form, SPEND AN EXISTING VARIABLE** (§78's two-effects rule): in this same sweep the fresh-temp forms (`t = a - K; a = t + J`, and its `s16` twin) get the tree right and still fail on allocation, while reusing the already-live `r` matches.
 
-Evidence: `func_8017D7C0` (ov_SC02_041, 181 ins, zero-crack family exemplar ×4), 16-variant sweep in `.run/wave3/func_8017D7C0/try.py`; banked whole-binary as `rot.vx += ((rand() & 0x3f) << 4) - 0x200;` at `src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c:3404` (commit `50dd6b3c3`). Supersedes the unvetted §163z claim on `func_80192B60` that PLUS/MINUS re-association is source-form invariant.
+Evidence: `func_8017D7C0` (ov_SC02_041, 181 ins, zero-crack family exemplar ×4), 16-variant sweep in `scratch:wave3/func_8017D7C0/try.py`; banked whole-binary as `rot.vx += ((rand() & 0x3f) << 4) - 0x200;` at `src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c:3404` (commit `50dd6b3c3`). Supersedes the unvetted §163z claim on `func_80192B60` that PLUS/MINUS re-association is source-form invariant.
 
 *(SHARPENS — sharpens §45 Lever D (L3309) — goto-shared-return isolates the exit `li`: a BB boundary stops the exit `li $v0,K` hoisting into a last-element load-delay slot ('use when a return-constant materializes one inst; evidence: byte-probed; from `func_8017DD28`)*
 
@@ -12473,7 +12473,7 @@ Target shape — the LAST of several identical RMWs, and the only one whose load
 
 **THE DIAGNOSTIC TELL.** LENGTH-DRIFT **−1**; a missing `nop` immediately after the last `lw $rN,%lo(SYM)($at)`; the return-value `addiu $v0,…` sitting in that slot instead of after the final store; every other slot in the function filled exactly as the target has it.
 
-**⚠ Reach for the pin LAST, and expect to pay (§162p rung ladder).** A `register __asm__` pin forfeits the family: this exemplar has **reach 5** and its h_seq sweep banked **0/4** (`.run/jr48/w2prop_func_8017DD28.log`) even though every typedef was correctly block-scoped per §94 — `func_801F1520` is still `INCLUDE_ASM`. Cheaper levers for this same class were **not tried** here and should be exhausted first: §45-Lever-D's BB isolation (`goto ret;`, the OPPOSITE sign of this lever), a §17 zero-byte input barrier on `v` after the store, or RC-12's `$0`-add opaque copy (§136d-1). Read "a pin is the only thing that works" as untested-alternative, not as proven necessity.
+**⚠ Reach for the pin LAST, and expect to pay (§162p rung ladder).** A `register __asm__` pin forfeits the family: this exemplar has **reach 5** and its h_seq sweep banked **0/4** (`scratch:jr48/w2prop_func_8017DD28.log`) even though every typedef was correctly block-scoped per §94 — `func_801F1520` is still `INCLUDE_ASM`. Cheaper levers for this same class were **not tried** here and should be exhausted first: §45-Lever-D's BB isolation (`goto ret;`, the OPPOSITE sign of this lever), a §17 zero-byte input barrier on `v` after the store, or RC-12's `$0`-add opaque copy (§136d-1). Read "a pin is the only thing that works" as untested-alternative, not as proven necessity.
 
 *(SHARPENS — sharpens §162e1 — INDEX UNIFORMLY WITH THE LOOP VARIABLE, EVEN WHERE THE INDEX IS PROVABLY CONSTANT (L11142), §162e2 — PREHEADER ORDER IS BODY ORDER (L11162), §48-B / §48-B4 (address folding, L11490-11524), §1; evidence: byte-probed; from `func_8017DEFC`)*
 
@@ -12483,7 +12483,7 @@ Target shape — the LAST of several identical RMWs, and the only one whose load
 
 **THE LAW.** `expand_expr`'s `case ARRAY_REF` (expr.c:4589) branches on the index of the *outermost* ref only. Non-constant ⇒ it rebuilds the tree as `*(&array + index*size)` (expr.c:4620-4679) and that `ADDR_EXPR` becomes a real `la` base pseudo — `scan_loop` records it, `move_movables` hoists it, global-alloc pays a callee-saved register for it. Constant ⇒ control falls through the `/* Treat array-ref with constant index as a component-ref */` comment (expr.c:4745) into the COMPONENT_REF arm, `get_inner_reference` walks down through the INNER variable-index ARRAY_REF folding `b*stride` into `offset`, and expr.c:4809-4817 builds the address as `(plus (symbol_ref) (reg))` **inside the MEM**. No address insn is ever emitted, so there is nothing for loop.c to move. §162e1 gives you 'variable index ⇒ movable' and 'literal index ⇒ no movable, at zero byte cost'; **this is the third position — variable OUTER subscript, constant FINAL subscript ⇒ no movable while the index stays variable.** It is the only spelling that reaches it.
 
-**Byte evidence.** `func_8017DEFC` (ov_SC01_005, 124 ins, `match_one` MATCH, `.run/wave2/func_8017DEFC.c:85,138`). Target keeps `%hi/%lo` inline in the loop. `*(char**)(D_8010F468 + b*8)` and `extern char *D_8010F468[]; D_8010F468[b*2]` both emit `la`+`addu`+`mem(reg)`, loop.c hoists the `la`, and the function grows a SEVENTH callee-saved register: **frame 0x34 vs the target's 0x30**. `extern char *D_8010F468[][2]; D_8010F468[b][0]` ⇒ the address folds into the MEM and the frame returns to 0x30.
+**Byte evidence.** `func_8017DEFC` (ov_SC01_005, 124 ins, `match_one` MATCH, `scratch:wave2/func_8017DEFC.c:85,138`). Target keeps `%hi/%lo` inline in the loop. `*(char**)(D_8010F468 + b*8)` and `extern char *D_8010F468[]; D_8010F468[b*2]` both emit `la`+`addu`+`mem(reg)`, loop.c hoists the `la`, and the function grows a SEVENTH callee-saved register: **frame 0x34 vs the target's 0x30**. `extern char *D_8010F468[][2]; D_8010F468[b][0]` ⇒ the address folds into the MEM and the frame returns to 0x30.
 
 **THE DIAGNOSTIC TELL.** *The target shows `%hi`/`%lo` of a global INLINE inside a loop, your draft hoists a base into `$sN`, and your frame is one callee-saved register heavy.* Do not reach for §148-A's threshold or §162e3's candidate filter — those explain an invariant that REFUSES to hoist. This is one that hoists and should not. Re-spell the access so the LAST subscript is a literal.
 
@@ -12504,7 +12504,7 @@ Target shape — the LAST of several identical RMWs, and the only one whose load
 
 §158's bullet concludes 'a rotated `for` emits `blez`, so write do/while'. **That is a rule of thumb, not a law** — the `blez` is only the un-foldable case.
 
-**Byte evidence.** `func_8017DEFC` (ov_SC01_005, 124 ins, MATCH; `.run/wave2/func_8017DEFC.c:133-134`). The naive `if (n != 0) { for (i = 0; i < n; i++) … }` emits BOTH guards: **+1 ins, visible as a `blez $sN` immediately after the `beqz $a0`.** The `count = 1` form emits only the `beqz`, with `i = 0` in its slot, and matches.
+**Byte evidence.** `func_8017DEFC` (ov_SC01_005, 124 ins, MATCH; `scratch:wave2/func_8017DEFC.c:133-134`). The naive `if (n != 0) { for (i = 0; i < n; i++) … }` emits BOTH guards: **+1 ins, visible as a `blez $sN` immediately after the `beqz $a0`.** The `count = 1` form emits only the `beqz`, with `i = 0` in its slot, and matches.
 
 **Preconditions (both load-bearing).** The bound must be a LOCAL whose entry value is a constant reaching def — a bound loaded from memory or taken from a parameter cannot fold, and you are back to §158's do/while. And the in-body `count = n;` is simultaneously §164b's rung-1 movable (it is what produces the preheader `addu $sD,$a0,$zero`), so the two edits are one edit — re-gate together.
 
@@ -12702,7 +12702,7 @@ Target shape — `func_8017F83C` (ov_SC03_108, 231 ins, banked), 8017F948..8017F
     lh $v0,0xa($s0) ; lh $v1,0xfe($s0) ; slt $v0,$v0,$v1     <- arm A
     lh $v1,0xa($s0) ; lh $v0,0xfe($s0) ; slt $v0,$v0,$v1     <- arm B, slt word IDENTICAL (0x0043102a)
 
-**THE LAW.** gcc-2.7.2 expands a comparison's operands LEFT TO RIGHT (RTL operand order = source order, §10-A) and canonicalises GT to `slt dst, op1, op0`. So the FIRST address loaded in an arm is that arm's FIRST source operand. If both arms load the same address first AND emit the same `slt`, the second arm is `a > b` — the operands did not move, the canonicalisation did. Respelling arm B as `b < a` (what m2c/Ghidra emits, and the obvious guess) reverses the LOAD ORDER: byte-measured 2-ins SCHEDULE-REORDER (`.run/wave3/func_8017F83C/v2_gt_swap.c`).
+**THE LAW.** gcc-2.7.2 expands a comparison's operands LEFT TO RIGHT (RTL operand order = source order, §10-A) and canonicalises GT to `slt dst, op1, op0`. So the FIRST address loaded in an arm is that arm's FIRST source operand. If both arms load the same address first AND emit the same `slt`, the second arm is `a > b` — the operands did not move, the canonicalisation did. Respelling arm B as `b < a` (what m2c/Ghidra emits, and the obvious guess) reverses the LOAD ORDER: byte-measured 2-ins SCHEDULE-REORDER (`scratch:wave3/func_8017F83C/v2_gt_swap.c`).
 
 **READ THE ADDRESSES, NOT THE REGISTERS.** The load-ADDRESS order is the expansion fact and carries the information. The dest-register transposition is regalloc-mediated and this same function proves it is not free — the correct `<`/`>` source gave BOTH arms the same assignment and needed §163g's launder to land the target's. Use the register swap as corroboration only; never as the primary tell.
 
@@ -12716,7 +12716,7 @@ Target shape — `func_8017F83C` (ov_SC03_108, 231 ins, banked), 8017F948..8017F
 
 Target shape: §163f's two arms, both byte-correct except that in ONE arm the two `lh` destinations are transposed. Residual 3 ins, everything else clean.
 
-§162o1 routes "pair swapped in ONE arm, siblings byte-correct" to §136-1 rule 1 (split the local per arm) and "swapped in EVERY arm" to declaration ORDER. **Neither exit exists when the pair is the comparison's own operands** — there is no user local to split or reorder. Byte-measured NULL on `func_8017F83C`, every variant preserved under `.run/wave3/func_8017F83C/` (`mk.py`/`mk2.py`/`mk3.py`): block temp for op0 (`v_tmp_a`), for op1 (`v2_tmp_b`), both (`v2_twotmp`), function-scope temps (`v2_funcscope`), a temp in the OTHER arm (`v3_elsetmp`), swapped decl order (`v3_declswap`). Also NULL: ternary into the flag (`v_tern`), ternary tested directly (`v_terndirect`, **+4 ins** — gcc stops sharing the flag pseudo), `!(a >= b)` (`v_ge_neg`), `(s32)` casts on both operands (`v3_unsig`), inverting the outer test (flips `bgez`→`bltz`, 4 off).
+§162o1 routes "pair swapped in ONE arm, siblings byte-correct" to §136-1 rule 1 (split the local per arm) and "swapped in EVERY arm" to declaration ORDER. **Neither exit exists when the pair is the comparison's own operands** — there is no user local to split or reorder. Byte-measured NULL on `func_8017F83C`, every variant preserved under `scratch:wave3/func_8017F83C/` (`mk.py`/`mk2.py`/`mk3.py`): block temp for op0 (`v_tmp_a`), for op1 (`v2_tmp_b`), both (`v2_twotmp`), function-scope temps (`v2_funcscope`), a temp in the OTHER arm (`v3_elsetmp`), swapped decl order (`v3_declswap`). Also NULL: ternary into the flag (`v_tern`), ternary tested directly (`v_terndirect`, **+4 ins** — gcc stops sharing the flag pseudo), `!(a >= b)` (`v_ge_neg`), `(s32)` casts on both operands (`v3_unsig`), inverting the outer test (flips `bgez`→`bltz`, 4 off).
 
 **WHAT MOVES IT** — a zero-byte in-out fence on operand 0, placed BETWEEN the two loads:
 
@@ -12762,7 +12762,7 @@ Note the placement is **not** §158's — §158 puts an *input-only* extender AF
 
 **The frame does not discriminate inline from macro — only the instruction count does.** Never 'simplify' a matched `static inline` helper into a macro, and never hoist it out of line.
 
-**BYTE EVIDENCE.** `func_8017DC1C` (ov_SC07_006, 1,518 ins, 25 expansions) — do-not-re-buy table in `.run/giants/s21_8017DC1C_report.md` §4, all three rows measured on the MATCH base. Second instance: `func_8017F9AC` (same TU, 275 ins, 4 expansions) first-gate MATCH re-using the identical `static inline morph_lerp` at `src/ov_SC07_006/ov_SC07_006_jr_8017BEBC.c:4018`.
+**BYTE EVIDENCE.** `func_8017DC1C` (ov_SC07_006, 1,518 ins, 25 expansions) — do-not-re-buy table in `scratch:giants/s21_8017DC1C_report.md` §4, all three rows measured on the MATCH base. Second instance: `func_8017F9AC` (same TU, 275 ins, 4 expansions) first-gate MATCH re-using the identical `static inline morph_lerp` at `src/ov_SC07_006/ov_SC07_006_jr_8017BEBC.c:4018`.
 
 **DIAGNOSTIC TELL.** N byte-identical bodies, no `jal` between them ⇒ inline helper. Then read the delta: **LENGTH-DRIFT +N spread evenly across the bodies ⇒ you wrote a macro**; **SIZE-MISMATCH with N `jal`s ⇒ you dropped `inline`**. Count the bodies before anything else — everything else in the function is per-expansion arithmetic (§164b, §164e).
 
@@ -12860,9 +12860,9 @@ Two rungs are WORSE than not splitting at all, and the all-three-deltas rung lea
 
 *(SHARPENS — sharpens §136b (L9049) — "the cached Ghidra seed was an entirely different body" (func_8017BEBC), §136c (L9088) — search order: engine_core.h twin → same-TU sibling → the .s → the Ghidra seed LAST; evidence: byte-probed; from `func_8017FFD0`)*
 
-**§164-45 — `.run/ghidra_c/<fn>.c` is keyed by ADDRESS, and overlay slots are address-aliased — for an overlay function the cached G**
+**§164-45 — `scratch:ghidra_c/<fn>.c` is keyed by ADDRESS, and overlay slots are address-aliased — for an overlay function the cached G**
 
-**Append to §136c (provenance, not codegen).** *Why* the Ghidra seed is the last rung: `.run/ghidra_c/<fn>.c` is keyed by **ADDRESS**, and the Ghidra program holds exactly **one** body per VRAM address, while overlay slots are address-aliased — **2,499 of the 7,100 distinct nonmatching function addresses in the 0x8017–0x801A overlay range live in ≥2 overlays (35%)**. Where those overlays hold *different* code at one address, the seed is right for at most one of them and is silently wrong for every other. Byte-proven a third time: `.run/ghidra_c/func_8017FFD0.c` is ov_SC01_009's function (`lh $v0,0x70($s1)` → `D_801ED4B4`/`D_801ED4E4`, `asm/ov_SC01_009/nonmatchings/ov_SC01_009_jr_8017E590/func_8017FFD0.s:8-17`), not ov_SC03_108's (guard on `+0xa`, `switch` on `+0x34`). **THE 10-SECOND CHECK:** before using a seed for an overlay function, match its FIRST branch — the struct offset it tests and the first global it names — against the target `.s` in *your* overlay's directory. Mismatch ⇒ discard the seed for that address in **every** overlay, not just yours.
+**Append to §136c (provenance, not codegen).** *Why* the Ghidra seed is the last rung: `scratch:ghidra_c/<fn>.c` is keyed by **ADDRESS**, and the Ghidra program holds exactly **one** body per VRAM address, while overlay slots are address-aliased — **2,499 of the 7,100 distinct nonmatching function addresses in the 0x8017–0x801A overlay range live in ≥2 overlays (35%)**. Where those overlays hold *different* code at one address, the seed is right for at most one of them and is silently wrong for every other. Byte-proven a third time: `scratch:ghidra_c/func_8017FFD0.c` is ov_SC01_009's function (`lh $v0,0x70($s1)` → `D_801ED4B4`/`D_801ED4E4`, `asm/ov_SC01_009/nonmatchings/ov_SC01_009_jr_8017E590/func_8017FFD0.s:8-17`), not ov_SC03_108's (guard on `+0xa`, `switch` on `+0x34`). **THE 10-SECOND CHECK:** before using a seed for an overlay function, match its FIRST branch — the struct offset it tests and the first global it names — against the target `.s` in *your* overlay's directory. Mismatch ⇒ discard the seed for that address in **every** overlay, not just yours.
 
 *(SHARPENS — sharpens §21 (the ⚠ CANDIDATE `lbu`+signed-compare bullet, docs/matching-cookbook.md:1984-1991), §161a / §162a1-a2 "check BOTH edges" (:10980, :11040-11058) — the section the note MIScites, §3-T4 branch polari; evidence: byte-probed; from `func_80180128`)*
 
@@ -12882,7 +12882,7 @@ Two rungs are WORSE than not splitting at all, and the all-three-deltas rung lea
 - baseline as banked = **77 ins**;
 - delete ONLY the inner `if` → **73 ins and a 20-line diff, not a clean −4**: `addu v0,v1,v0`/`slt v0,a0,v0` become `addu v1,v1,v0`/`slt a0,a0,v1`, the outer branch's delay slot collapses to `nop`, and every branch target shifts. A near-miss of this shape does **not** read as "4 instructions short" — it reads as a regalloc wall, which is exactly how a family gets written off.
 - polarity: `x <= HI` is **byte-identical** to `HI >= x`; the strict `x < HI` costs 2 ins (`slt v0,a0,v0`+`beqz` where the target has `slt v0,v0,a0`+`bnez`). Because the test is dead at runtime, **semantics cannot pick the spelling** — §3-T4 ("branch polarity is READ OFF THE TARGET OPCODE") is the sole oracle for a dead compare.
-- **8 byte-instances:** `func_80180128` + its 6 `family_hseq` siblings (ov_SC06_010/018/022/024/032/033, 6/6 banked, `.run/jr48/w3prop_func_80180128.log`), plus the independently-matched `func_8017F2E8` (`src/ov_SC06_008/ov_SC06_008_jr_8017C294.c:3943`) whose edges are `hi-8`/`hi+8` s16 locals — same dead-inner-compare shape from a different constant provenance, so this is not an artifact of the global.
+- **8 byte-instances:** `func_80180128` + its 6 `family_hseq` siblings (ov_SC06_010/018/022/024/032/033, 6/6 banked, `scratch:jr48/w3prop_func_80180128.log`), plus the independently-matched `func_8017F2E8` (`src/ov_SC06_008/ov_SC06_008_jr_8017C294.c:3943`) whose edges are `hi-8`/`hi+8` s16 locals — same dead-inner-compare shape from a different constant provenance, so this is not an artifact of the global.
 
 **THE DIAGNOSTIC TELL.** ONE `lw` of a global (or one local) feeding **two** `addu`s with **two different `lui`/immediate** edges and two `slt`s, the second guarding the else arm. The cheap confirmation is the **delay slot of the outer branch**: with the inner `if` present it carries the second edge's `lui`; delete the `if` and it is a `nop`. Read that slot before writing a line.
 
@@ -12960,7 +12960,7 @@ Target shape — a single-set load that must NOT sink, in a block where the targ
 
 So when the residual is *'a single-set load sank past its rivals AND it took the wrong register'*, one argument-register pin pays both.
 
-**Byte evidence** (`func_80181A30`, ov_SC03_117, 148 ins, MATCH; 5 calls, so `reg_n_sets[$4] >= 5`). `-dS` traces in `.run/wave3/func_80181A30/`: unpinned, insn 303 is `(7f000001)` and launches at T-12 (`o.i.sched:312`) — it sinks below `or`/`sw 4($v0)` and frees `$a0` for the `0xE1000200` constant; the target has the same insn at plain `(2)` winning the T-18 tie only on `potential_hazard`, memory over ALU (`e.i.sched:319-320`). Measured alternatives on one base: §30#3 post-use re-tie alone (`var_n`/`var_o`) -> correct ORDER, `$a0`/`$a1` swapped, 5 mismatches; ONE temp shared across both `addPrim` halves -> also kills the boost but becomes a 2-death global allocno (`local-alloc.c:472`, §76/§136-1) and loses `$v1` in the FIRST half, 7 mismatches; pin + re-tie (`var_p`) -> MATCH but redundant; **pin alone (`var_r`) -> MATCH**. The pin propagated to all 4 h_seq siblings (`src/ov_SC04_011/…:6518`, `src/ov_SC06_016/…:5078`, `src/ov_SC07_002/…:4971`), so §162p's *'a `register __asm__` pin forfeits the family'* cost does **not** bind on the `family_sweep --hseq` path.
+**Byte evidence** (`func_80181A30`, ov_SC03_117, 148 ins, MATCH; 5 calls, so `reg_n_sets[$4] >= 5`). `-dS` traces in `scratch:wave3/func_80181A30/`: unpinned, insn 303 is `(7f000001)` and launches at T-12 (`o.i.sched:312`) — it sinks below `or`/`sw 4($v0)` and frees `$a0` for the `0xE1000200` constant; the target has the same insn at plain `(2)` winning the T-18 tie only on `potential_hazard`, memory over ALU (`e.i.sched:319-320`). Measured alternatives on one base: §30#3 post-use re-tie alone (`var_n`/`var_o`) -> correct ORDER, `$a0`/`$a1` swapped, 5 mismatches; ONE temp shared across both `addPrim` halves -> also kills the boost but becomes a 2-death global allocno (`local-alloc.c:472`, §76/§136-1) and loses `$v1` in the FIRST half, 7 mismatches; pin + re-tie (`var_p`) -> MATCH but redundant; **pin alone (`var_r`) -> MATCH**. The pin propagated to all 4 h_seq siblings (`src/ov_SC04_011/…:6518`, `src/ov_SC06_016/…:5078`, `src/ov_SC07_002/…:4971`), so §162p's *'a `register __asm__` pin forfeits the family'* cost does **not** bind on the `family_sweep --hseq` path.
 
 **DIAGNOSTIC TELL.** `(7f000001)` on a load in a `-dS` ready list, plus a call-clobbered register holding a constant that the target holds one register higher. Before writing any pin, COUNT how many times the function sets the register you are about to pin — that number, not the pin, decides the boost.
 
@@ -13042,7 +13042,7 @@ local: `func_80182044`'s `D_8011F730 == 2` / `== 1` pair emits one `lw $v1`).
 
 **BYTE EVIDENCE** — `func_80183324` (ov_SC01_077, 324 ins, **banked**). Target frame `0x30`, args `0x10`, `regs= 3/0`.
 - naive: `0x30 − 0x10 − 0xC = 0x14` — not a multiple of 8, and §162i1 routes you to §83c/§147-B.
-- true: `0x30 − 0x10 − ROUND8(0xC)=0x10` ⇒ **vars = 0x10** ⇒ `s32 pad[4]`. cc1 then prints `.frame $sp,48,$31 # vars= 16, regs= 3/0, args= 16` with the saves at `0x20/0x24/0x28`, exactly the target (`.run/wave3/func_80183324/raw.s:22-33`). One line of C closed **20 of the draft's 24 mismatches**.
+- true: `0x30 − 0x10 − ROUND8(0xC)=0x10` ⇒ **vars = 0x10** ⇒ `s32 pad[4]`. cc1 then prints `.frame $sp,48,$31 # vars= 16, regs= 3/0, args= 16` with the saves at `0x20/0x24/0x28`, exactly the target (`scratch:wave3/func_80183324/raw.s:22-33`). One line of C closed **20 of the draft's 24 mismatches**.
 
 **TELL (replaces §162i1's).** `vars = target_frame − ROUND8(args) − ROUND8(4 × regs)`, then `pad[vars/4]` (`≥2` elements, §162i1's floor). **A Δ of 4 is evidence you mis-rounded the save area, before it is evidence of a spill slot** — re-do the arithmetic with the rounding before going to §83c/§147-B/§162i2.
 
@@ -13095,7 +13095,7 @@ local: `func_80182044`'s `D_8011F730 == 2` / `== 1` pair emits one `lw $v1`).
 
 **THE LAW.** gcc-2.7.2 has no basic-block reordering pass (bb-reorder is gcc-3.x); RTL block order is the order `expand_stmt` emitted them, i.e. **source statement order**. Therefore an arm that ends in `return` and is written *after* the arm that falls into the join is emitted *between* that arm and the join, and the falling-through arm must grow a `j` over it. Hoist the terminating arm above the fall-through arm and the `j` disappears. **The spelling is irrelevant** — a leading `if (bad) { err; return; }` guard and `} else if (bad) { err; return; } else { … }` compile to the same bytes. §3-T4's 'write error cases as early returns' is the right advice for the wrong stated reason: what it buys is ORDER, and any construct that delivers the order buys it too.
 
-**Byte evidence — `func_80184944` (ov_SC06_018, 89 ins, target `asm/ov_SC06_018/nonmatchings/ov_SC06_018_jr_8017C24C/func_80184944.s`; draft `.run/backlog_drafts/func_80184944.c`).** Three variants through the pinned triple, `tools/match_one.py`:
+**Byte evidence — `func_80184944` (ov_SC06_018, 89 ins, target `asm/ov_SC06_018/nonmatchings/ov_SC06_018_jr_8017C24C/func_80184944.s`; draft `scratch:backlog_drafts/func_80184944.c`).** Three variants through the pinned triple, `tools/match_one.py`:
 
 | second range-check spelling | ins | verdict |
 |---|---|---|
@@ -13115,7 +13115,7 @@ In the cc1 `.s` of the 90-ins form the mechanism is literal: `$L6: j $L1 ; sh $2
 
 *(SHARPENS — sharpens §21 (the `func_801775E0` CANDIDATE bullet, cookbook L1985-1993: "`lbu` value with SIGNED compares → write each range bound as a SEPARATE `if (…) goto`, never a chained `||`"), docs/cookbook-index.md L; evidence: byte-probed; from `func_80185EF8`)*
 
-**Addendum (P31 S63 t5a, func_8017E2CC):** §164-55's price — *an arm written after the arm that feeds the join costs one `j`* — holds with **no `return` anywhere** and with the join an ordinary interior store; and when the late arm is a **single constant assignment**, putting it first buys more than the `j`. Written as the **TRUE** arm it stops being a block at all: it is the lone REG SET that jump.c's if-then-else → conditional-overwrite collapse (§136d-2, §164-74) hoists *above* the branch, where dbr sinks it into that branch's own delay slot, and the call-bearing arm then falls straight through into the merge with zero control flow of its own. **Byte evidence — `func_8017E2CC` (ov_SC01_084, 26 ins, target `asm/ov_SC01_084/nonmatchings/ov_SC01_084_jr_8017CA80/func_8017E2CC.s`), three single-axis rounds on the pinned triple:** `if (f()==0) { g(); h(); x = *(u8*)(p+0x214)+1; } else { x = 3; }` → 27 ins, closeness 8, **LENGTH-DRIFT +1**, residual[0] = target `24020003 addiu $v0,$zero,0x3` where the draft has `nop`, plus a spurious `j <merge>` ahead of the constant; hoisting `x = 3;` above the `if` (the Ghidra seed's own shape) → 28 ins, closeness 22, **+2** as `sw $s1,20($sp)` / `li $s1,3` — the constant's live range now spans `f()`, so it is a global allocno and takes a callee-saved register (§76 / §88b's live-range clause, index L31 "copy-assigned-in-an-arm goes global allocno → callee-saved + 2 prologue insns"); flipping polarity to `if (f()!=0) { x = 3; } else { g(); h(); x = *(u8*)(p+0x214)+1; }` → **MATCH 26/26** (banked body shape at `.run/t5a/sonnet/func_8017E2CC.c`). **THE TELL.** A trivial `li`/`addiu rD,$zero,K` sitting in a `bnez`/`beqz`'s *own* delay slot with a side-effecting block falling through into a single shared store ⇒ the constant was the source's TRUE arm and the side-effecting block the `else`. (§164-57 states the same readback for a two-*constant* MEM select; here one arm is call-bearing and computed, so §164-73/§164-74's "write the store twice" is the wrong lever — §165-21's bound applies.) **⚠ §3-T4 / §32.2 read this backwards:** "put the target's fall-through block in the `if`" names the call-bearing block, which is exactly the +1 spelling — the polarity and the fall-through you can see are post-collapse and carry no source-order information (same trap as §165-23 and §167-27, both of which invert §3-T4 for their own reasons). Do not "fix" the +1 by hoisting the constant: that is the conditional-overwrite spelling and it pays §76's callee-saved pair instead. Finally, this is the in-tree counter-instance §195-F BOUND 3 asks for — its isolated `if (f()==1) r=0; else r=g();` probe found both arm orders byte-identical, but with a MEM consumer and a multi-call arm the order is worth a whole `j`.
+**Addendum (P31 S63 t5a, func_8017E2CC):** §164-55's price — *an arm written after the arm that feeds the join costs one `j`* — holds with **no `return` anywhere** and with the join an ordinary interior store; and when the late arm is a **single constant assignment**, putting it first buys more than the `j`. Written as the **TRUE** arm it stops being a block at all: it is the lone REG SET that jump.c's if-then-else → conditional-overwrite collapse (§136d-2, §164-74) hoists *above* the branch, where dbr sinks it into that branch's own delay slot, and the call-bearing arm then falls straight through into the merge with zero control flow of its own. **Byte evidence — `func_8017E2CC` (ov_SC01_084, 26 ins, target `asm/ov_SC01_084/nonmatchings/ov_SC01_084_jr_8017CA80/func_8017E2CC.s`), three single-axis rounds on the pinned triple:** `if (f()==0) { g(); h(); x = *(u8*)(p+0x214)+1; } else { x = 3; }` → 27 ins, closeness 8, **LENGTH-DRIFT +1**, residual[0] = target `24020003 addiu $v0,$zero,0x3` where the draft has `nop`, plus a spurious `j <merge>` ahead of the constant; hoisting `x = 3;` above the `if` (the Ghidra seed's own shape) → 28 ins, closeness 22, **+2** as `sw $s1,20($sp)` / `li $s1,3` — the constant's live range now spans `f()`, so it is a global allocno and takes a callee-saved register (§76 / §88b's live-range clause, index L31 "copy-assigned-in-an-arm goes global allocno → callee-saved + 2 prologue insns"); flipping polarity to `if (f()!=0) { x = 3; } else { g(); h(); x = *(u8*)(p+0x214)+1; }` → **MATCH 26/26** (banked body shape at `scratch:t5a/sonnet/func_8017E2CC.c`). **THE TELL.** A trivial `li`/`addiu rD,$zero,K` sitting in a `bnez`/`beqz`'s *own* delay slot with a side-effecting block falling through into a single shared store ⇒ the constant was the source's TRUE arm and the side-effecting block the `else`. (§164-57 states the same readback for a two-*constant* MEM select; here one arm is call-bearing and computed, so §164-73/§164-74's "write the store twice" is the wrong lever — §165-21's bound applies.) **⚠ §3-T4 / §32.2 read this backwards:** "put the target's fall-through block in the `if`" names the call-bearing block, which is exactly the +1 spelling — the polarity and the fall-through you can see are post-collapse and carry no source-order information (same trap as §165-23 and §167-27, both of which invert §3-T4 for their own reasons). Do not "fix" the +1 by hoisting the constant: that is the conditional-overwrite spelling and it pays §76's callee-saved pair instead. Finally, this is the in-tree counter-instance §195-F BOUND 3 asks for — its isolated `if (f()==1) r=0; else r=g();` probe found both arm orders byte-identical, but with a MEM consumer and a multi-call arm the order is worth a whole `j`.
 
 
 **§164-56 — THE PASS IS `range_test`, NOT `fold_range_test`; IT IS PAIRWISE ON ONE OPERAND, AND IT FOLDS IN THE OPERAND'S OWN MODE.** *(promotes §21's UNVERIFIED `func_801775E0` bullet to byte-proven, and corrects its name, its scope and its mode.)*
@@ -13199,7 +13199,7 @@ Write the two stores explicitly and the destinations are **MEMs**, `jump.c:731` 
 
 **THE LAW.** gcc-2.7.2 emits `mult` and `mflo` as separate insns and sched1 fills the window between them with the next LO-independent insns in **LUID (= source) order** (§25's rank_for_schedule: PRIORITY, then CLASS vs `last_scheduled_insn`, then LUID). The window is multi-cycle, so it swallows a whole statement, not one filler insn. Consequence: with **two** multiplies in one block, WHICH window holds the filler is a literal read-back of that statement's position between them — a source-shape oracle, not a tie-break to permute.
 
-**BYTE EVIDENCE** (`func_80186C4C`, ov_SC03_014, 273 ins). Matching body: the `r->0x48` statement follows the `r->0xC` statement in source and lands in the SECOND multiply's window (stream idx 191-198 above). Moving it up between the `r->0x4` and `r->0xC` RMWs puts the same 5 insns in the FIRST multiply's window: **18 mismatched at 273 ins** (`.run/wave3/func_80186C4C/vC.c` vs the same file with the statement raised). The first window in the matching body holds only `lw v0,4(s1)` — part of the multiply's OWN statement — so read the rule as "next independent insns in source order", not "next statement".
+**BYTE EVIDENCE** (`func_80186C4C`, ov_SC03_014, 273 ins). Matching body: the `r->0x48` statement follows the `r->0xC` statement in source and lands in the SECOND multiply's window (stream idx 191-198 above). Moving it up between the `r->0x4` and `r->0xC` RMWs puts the same 5 insns in the FIRST multiply's window: **18 mismatched at 273 ins** (`scratch:wave3/func_80186C4C/vC.c` vs the same file with the statement raised). The first window in the matching body holds only `lw v0,4(s1)` — part of the multiply's OWN statement — so read the rule as "next independent insns in source order", not "next statement".
 
 **DIAGNOSTIC TELL.** A `LENGTH-DRIFT 0` residual whose diff block opens on a `mult` and closes on its `mflo`, with the same instructions present on both sides in a different order ⇒ do not touch registers, scheduling pins or the permuter: move the statement that follows the multiplying statement. With N multiplies you get N gaps and N source positions, and they read one-to-one.
 
@@ -13209,7 +13209,7 @@ Write the two stores explicitly and the destinations are **MEMs**, `jump.c:731` 
 
 **§16Xc — A LOAD-CSE HOIST IS ALSO A REF-COUNT EDIT (the §21 hoist, read through `global.c`).** The §21 bullet's two arms are about instruction COUNT: hoist `*(p+K)` into a local ⇒ one `lw`; leave it literal with an intervening store ⇒ two. **Both arms also move `allocno_compare`.** The hoisted local absorbs the second reference, so the POINTER variable loses one ref — and because the rank multiplier is `floor_log2(R)`, losing the ref that carries R across a power of two moves the grant as hard as a 60-insn live-range change.
 
-**BYTE EVIDENCE** (`func_80186C4C`, ov_SC03_014): the matching body loads `r->0xCC` once into `$v1` and stores both halfwords off it. Restoring the two literal derefs is +2 instructions AND takes `r` from R15/L72 (pri .625) to R16/L73 (pri **.877**) — past the parameter copy's .698 — so `r` seizes `$s0`, the parameter takes `$s1`, and the residual reads **62 mismatched, not 2** (`.run/wave3/func_80186C4C/vC.c` vs the same file with `c` inlined). An agent triaging that 62 as "whole-function REGALLOC-PERM" would never look at a load hoist.
+**BYTE EVIDENCE** (`func_80186C4C`, ov_SC03_014): the matching body loads `r->0xCC` once into `$v1` and stores both halfwords off it. Restoring the two literal derefs is +2 instructions AND takes `r` from R15/L72 (pri .625) to R16/L73 (pri **.877**) — past the parameter copy's .698 — so `r` seizes `$s0`, the parameter takes `$s1`, and the residual reads **62 mismatched, not 2** (`scratch:wave3/func_80186C4C/vC.c` vs the same file with `c` inlined). An agent triaging that 62 as "whole-function REGALLOC-PERM" would never look at a load hoist.
 
 **DIAGNOSTIC TELL.** You made a `±2 ins` CSE edit and the diff moved by 30+ with a callee-saved pair swapped ⇒ you changed a ref count across a `floor_log2` step, not the schedule. Same shape as §162b1: one source edit, two passes, and the second pass owns the symptom you can see.
 
@@ -13251,7 +13251,7 @@ Target shape — a one-register diff where the target computes into a fresh call
     __asm__("" :: "r"(flags), "r"(f1));   /* the SECOND operand is the whole anchor */
     if (f1 != 0) { … }
 
-**BYTE EVIDENCE** — `func_801874E4` (ov_SC06_018, 94 ins). One-line A/B, drafts + full `-da` dumps preserved at `.run/wave3/func_801874E4/try/{D,E}.c` and `try/rtl{D,E}/`; `diff D.c E.c` is exactly one line.
+**BYTE EVIDENCE** — `func_801874E4` (ov_SC06_018, 94 ins). One-line A/B, drafts + full `-da` dumps preserved at `scratch:wave3/func_801874E4/try/{D,E}.c` and `try/rtl{D,E}/`; `diff D.c E.c` is exactly one line.
 - `asm("" :: "r"(flags))` → `t.s` emits `#APP/#NO_APP` **before** `andi $4,$4,0x0001`; `.lreg` insn chain 49→47 with `REG_DEAD (reg/v:SI 4 a0)` on the **andi**; `t.i.lreg:107 ';; Register 80 in 4.'`
 - `asm("" :: "r"(flags), "r"(f1))` → `#APP/#NO_APP` **after** `andi $2,$4,0x0001`; chain 47→49 with `REG_DEAD (reg/v:SI 4 a0)` on the **asm**; `t.i.lreg:107 ';; Register 80 in 2.'` = the target.
 
@@ -13280,7 +13280,7 @@ Target shape:
     __asm__("" :: "r"(obj));                 /* <- the entire lever */
     p1 = a1;
 
-**BYTE EVIDENCE** — `func_801874E4` (ov_SC06_018, 94 ins, 4/94 → MATCH). Every row is a one-edit A/B off `.run/wave3/func_801874E4/try/E.c`, re-measured through the pinned `cc1`:
+**BYTE EVIDENCE** — `func_801874E4` (ov_SC06_018, 94 ins, 4/94 → MATCH). Every row is a one-edit A/B off `scratch:wave3/func_801874E4/try/E.c`, re-measured through the pinned `cc1`:
 
 | variant | edit | prologue |
 |---|---|---|
@@ -13338,7 +13338,7 @@ Target shape — the incoming arg register is used in place, and the only copy i
 
 **THE LAW.** Under the pinned `cc1 -O2 -G0 -mips1 -mcpu=3000`, **two or more reads of a `volatile` UNSIGNED sub-word lvalue (u8/u16) assigned into a C bitfield member** leave an unallocated allocno — `.greg` prints `;; 1 regs to allocate: N` for a pseudo that appears in **no insn** — and `alter_reg` hands it an 8-byte stack slot that emits nothing. §21/T6's `volatile u16 *bidx = &D_800B9A02;` CSE-defeat lever + the PSY-Q `addPrim` bitfield idiom (`pk->addr = …; otp->addr = …;`) is exactly that pair, so every OT-insert body that uses both carries a hidden +8.
 
-**Every neighbour is INERT — this is far narrower than "volatile costs frame"** (all measured on the pinned cc1; probes at `.run/vet_8018A974/`):
+**Every neighbour is INERT — this is far narrower than "volatile costs frame"** (all measured on the pinned cc1; probes at `scratch:vet_8018A974/`):
 
 | variant | `vars=` |
 |---|---|
@@ -13370,7 +13370,7 @@ Target shape — the incoming arg register is used in place, and the only copy i
 
 **THE UNIVERSAL COROLLARY (no loop-specific input needed).** n=1 ⇒ benefit 0 ⇒ `0 < insn_count` always ⇒ **a single address-giv off a biv is NEVER strength-reduced — it stays `k($biv)`.** Corollary of the corollary: a read-modify-write of one address contributes **TWO** records (`find_mem_givs` recurses over every MEM in the pattern, loop.c:4188-4212, so the load MEM and the store MEM each call `record_giv`), so `*p += x` can clear a floor that a lone load cannot. This is the dial that decides whether an offset keeps its own register or collapses to a displacement.
 
-**BYTE EVIDENCE.** `func_8018E8A0` (ov_SC02_011). `.run/wave3/func_8018E8A0/dump/t.i.loop:65` — `giv of insn 93 not worth while, 0 vs 142`, against that dump's own `Loop from 77 to 432: 142 real insns`; `sw/v6_pq8/t.i.loop:67,69` — `0 vs 143` twice. Three independent n=1/benefit-0 refusals, dumped.
+**BYTE EVIDENCE.** `func_8018E8A0` (ov_SC02_011). `scratch:wave3/func_8018E8A0/dump/t.i.loop:65` — `giv of insn 93 not worth while, 0 vs 142`, against that dump's own `Loop from 77 to 432: 142 real insns`; `sw/v6_pq8/t.i.loop:67,69` — `0 vs 143` twice. Three independent n=1/benefit-0 refusals, dumped.
 
 **⚠ DO NOT MEMORISE A RECORD COUNT.** Because `lifetime` is the SUM over the combined group and `insn_count` is the whole loop's, the n=2 / n>=3 boundary MOVES per loop. The wave-3 note that produced this section asserted "n=2 never reduces (124 < 143), n>=3 always" — that is one loop's numbers with lifetime=2 back-solved from the formula, it was never dumped, and it is simply false for a long loop with short-lived givs. **Evaluate the product; only the n=1 floor is a constant.**
 
@@ -13399,7 +13399,7 @@ Target shape — the incoming arg register is used in place, and the only copy i
 
 **Which side you launder is load-bearing, and it is the OPPOSITE of `cse_expr.md §2`.** That entry (two call SITES, a stack local) kills the class with an *output-only* asm placed *after* the first call, because its value must be dead. Here the laundered value IS the argument, so it must stay live: re-tie form, before the call. Laundering the later reference is a no-op — byte-probed.
 
-**BYTE EVIDENCE** (`.run/wave3/func_8018FF98/`, pinned cpp|cc1):
+**BYTE EVIDENCE** (`scratch:wave3/func_8018FF98/`, pinned cpp|cc1):
 - `probe1.c` `p_a` (no launder) → `la $16,D_801D59F0 ; move $4,$16`, `swl/swr … ($16)`. `p_b` (launder on the DESTINATION, after the call) → **identical defect**.
 - `probe2.c` `p_c`/`p_e` → the target shape (`la $4,SYM` at the call, fresh `la` per block move).
 - Full function: `d2.txt` idx 26-47 is the defect against the target (`mine=384 / target=385`, `sig=LENGTH-DRIFT/-1`); the banked launder form `src/ov_SC06_018/ov_SC06_018_jr_8018FF98.c:3232-3235` gates **MATCH 385/385**, whole-binary green.
@@ -13424,7 +13424,7 @@ Target shape — the incoming arg register is used in place, and the only copy i
 
 **THE LAW.** sched1 runs BEFORE reload and its scope is the basic block; jump2's `cross_jump` runs AFTER (pass order per §45-B). **Duplicated**, arm+tail is ONE block at sched1 time, so the tail's `lw 0x20($s3)` is hoisted INTO the arm's or-chain and recycles the `$v1` the chain's `lui` constants just vacated; the identical suffix is merged back for free afterwards. **Hand-factored**, the tail is its own block, the load is pinned in the arm at its source position, and it takes a different register. ⇒ **duplication here is not the byte-count trick of §48-A1/A4/§50-B — it is a SCHEDULING-SCOPE lever, and no pin substitutes for it.**
 
-**BYTE EVIDENCE.** `src/ov_SC06_018/ov_SC06_018_jr_8018FF98.c:3299-3331` (both arms longhand, no shared local, no `goto` into a join) gates **MATCH 385/385**, banked, whole-binary green. Seven join spellings measured and all lost (`.run/wave3/func_8018FF98/vA,v1,v2,v3,p1,p2.c` (not kept)): `obj` moved to four source positions, retyped `s32`→`u16*`, pinned `register s32 obj __asm__("$3")` (the pin only moves the constant temp to `$a0`), and a `w` temp interposed. Reported best 6 mismatched.
+**BYTE EVIDENCE.** `src/ov_SC06_018/ov_SC06_018_jr_8018FF98.c:3299-3331` (both arms longhand, no shared local, no `goto` into a join) gates **MATCH 385/385**, banked, whole-binary green. Seven join spellings measured and all lost (`scratch:wave3/func_8018FF98/vA,v1,v2,v3,p1,p2.c` (not kept)): `obj` moved to four source positions, retyped `s32`→`u16*`, pinned `register s32 obj __asm__("$3")` (the pin only moves the constant temp to `$a0`), and a `w` temp interposed. Reported best 6 mismatched.
 
 **DIAGNOSTIC TELL — read the INTERLEAVE, not the register.** *"The merged block uses a register the arms loaded"* does **not** discriminate: a `goto`-join needs a shared local for the same value, so its arms load into a register the join reads too. The discriminating signature is that **the arm's copy of the tail's load sits in the MIDDLE of the arm's own unrelated computation, reusing a register that computation has just finished with** — a load the source placed in the arm ahead of a `goto` sits at its source position and has no reason to recycle that register. Corroborate with a second read: here the merged block **re-loads** the same base for its second use (`lw $v1,0x20($s3)` again at 0x801903C4), which a shared `obj` local would have made redundant.
 
@@ -13439,7 +13439,7 @@ Target shape — the incoming arg register is used in place, and the only copy i
 
 **THE LAW.** `output_dependence` (`sched.c:866-882`) carries the SAME drop clause as `true_dependence`/`anti_dependence`: the write-after-write edge is dropped only when one MEM is `(MEM_IN_STRUCT_P && rtx_addr_varies_p && mode != QImode)` and the other is `(!MEM_IN_STRUCT_P && !rtx_addr_varies_p)`. A frame-slot store and a pointer-based store in one block are exactly that shape — but only if you spell BOTH halves. With the edge present, `priority()` (depth over LOG_LINKS) pins the pair to source order; drop it and the frame store floats to the top of the block. **§135-14's "`$sp`-based and register-based MEMs CONFLICT" is `memrefs_conflict_p` only — the `/s` clause sits above it and you control it from C.**
 
-**BYTE EVIDENCE.** `func_80191320` (ov_SC06_018, 470 ins, banked). Three variants, identical but for the two spellings (`.run/wave3/func_80191320/s1.c`, `s2.c`, `s3.c`), rebuilt and re-verified against the banked object:
+**BYTE EVIDENCE.** `func_80191320` (ov_SC06_018, 470 ins, banked). Three variants, identical but for the two spellings (`scratch:wave3/func_80191320/s1.c`, `s2.c`, `s3.c`), rebuilt and re-verified against the banked object:
 
     counter `*(s32*)(owner+0x1C)`      + colour `*(u32*)((u8*)col+4)`  -> 3 mismatched
     counter `((s32*)owner)[7]`          + colour `col[1]`              -> 3 mismatched
@@ -13447,7 +13447,7 @@ Target shape — the incoming arg register is used in place, and the only copy i
 
 ARRAY_REF grants `/s` to the varying pointer store; the cast-over-PLUS clears it on the fixed frame store (§30-1). **Each half alone is worth ZERO.** Banked at `ov_SC06_018_jr_8019059C.c:3318` and `:3320`.
 
-**NEGATIVE CONTROL (this is the part that matters).** All **120** orderings of the five preheader statements were compiled and scored (`.run/wave3/func_80191320/perm.py`, `_perm/p0..p119`); best = 3. **§135-4's "when a store lands too late, move it earlier in SOURCE" cannot reach a store pair that still carries a dependence edge** — source order is the lever only for *disambiguable* stores. Break the edge first.
+**NEGATIVE CONTROL (this is the part that matters).** All **120** orderings of the five preheader statements were compiled and scored (`scratch:wave3/func_80191320/perm.py`, `_perm/p0..p119`); best = 3. **§135-4's "when a store lands too late, move it earlier in SOURCE" cannot reach a store pair that still carries a dependence edge** — source order is the lever only for *disambiguable* stores. Break the edge first.
 
 **THE DIAGNOSTIC TELL.** Two adjacent stores swapped in the schedule, one `$sp`-relative and one register-based, everything else byte-identical, **and no statement permutation moves them**. That last clause is the discriminator: a permutation-responsive store pair is §135-4; a permutation-immune one is this. Per §162q1, grant `/s` at the named site only.
 
@@ -13485,7 +13485,7 @@ Target shape — a two-constant select stored to a field, immediately followed b
 
 **THE LAW.** Index L26's prescription — "fold the condition into a NAMED local and overwrite that SAME variable with the two constants" — is for a select consumed in a **register**. When the select's only consumer is a **store**, every spelling that NAMES the value keeps it live across the join, so the next constant conflicts with it and takes `$v1`. Written as two stores the pseudo never crosses the join, the next constant serially reuses `$v0`, and that anti-dependency is the only thing holding `addiu $v0,$zero,0x2` BELOW `sh $v0,0x76`. The duplicated 1-instruction `sh` tail is free because one arm falls through into it — `find_cross_jump (insn, JUMP_LABEL (insn), 1, …)`, `jump.c:1978`, the §50-B/§162h `minimum=1` path.
 
-**Byte evidence — 4-spelling ladder, all 6 instructions** (`func_80192768`, ov_SC06_018, 254 ins, banked at `src/ov_SC06_018/ov_SC06_018_jr_80191C50.c:3225-3229`; drafts in `.run/wave3/func_80192768/`):
+**Byte evidence — 4-spelling ladder, all 6 instructions** (`func_80192768`, ov_SC06_018, 254 ins, banked at `src/ov_SC06_018/ov_SC06_018_jr_80191C50.c:3225-3229`; drafts in `scratch:wave3/func_80192768/`):
 
 | spelling | file | result |
 |---|---|---|
@@ -13522,7 +13522,7 @@ A store is not a simple SET of a pseudo, so §136d-2's `jump.c` if-then-else →
 
 > ⚠ **'A temp poisons the allocno' is FALSE as stated.** `s32 t = *(s32 *)(*(s32 *)(p + 0x64) + 0xF4); if (t == 0) t = -500; else t = -1000;` **also MATCHes** — the temp *is* the flag's own allocno, so nothing new is born and nothing conflicts. This is **§78's third block** ('a fresh short-lived local gets the allocation catastrophically wrong; reusing an already-busy variable gets both right') at a shape §78 never covered. **Spend the flag's allocno or write no variable at all; never manufacture a third one.**
 
-**BYTE EVIDENCE — `func_80192B60` (ov_SC06_018, 257 ins, banked; `src/ov_SC06_018/ov_SC06_018_jr_80191C50.c:3402-3406`).** Five spellings, one `match_one` run each (`.run/wave3/func_80192B60/variants3.py`, `v_T_*.c`): `T_dup` (both stores) **MATCH**; `T_reuse` (temp = the flag load) **MATCH**; `T_ter` (ternary), `T_s16` (`s16 t`), and the plain two-statement temp all lose 4 ins to the `lhu 0x5C`/`sh 0x76` transposition; `T_pin` (`register s32 t __asm__("$2")`) reached **2 mismatched and never closed** — **the pin fixes the register and leaves the schedule, which is the tell that the register was the cause and the schedule the symptom.**
+**BYTE EVIDENCE — `func_80192B60` (ov_SC06_018, 257 ins, banked; `src/ov_SC06_018/ov_SC06_018_jr_80191C50.c:3402-3406`).** Five spellings, one `match_one` run each (`scratch:wave3/func_80192B60/variants3.py`, `v_T_*.c`): `T_dup` (both stores) **MATCH**; `T_reuse` (temp = the flag load) **MATCH**; `T_ter` (ternary), `T_s16` (`s16 t`), and the plain two-statement temp all lose 4 ins to the `lhu 0x5C`/`sh 0x76` transposition; `T_pin` (`register s32 t __asm__("$2")`) reached **2 mismatched and never closed** — **the pin fixes the register and leaves the schedule, which is the tell that the register was the cause and the schedule the symptom.**
 
 **THE DIAGNOSTIC TELL.** A branch whose **delay slot holds one arm's literal**, plus a single store below the join, plus a *later* load in the same block transposed above that store ⇒ you wrote a select through a variable. Duplicate the store into both arms. Inverse (§136d-2's tell, still valid): one arm's `%hi/%lo` or `addiu` appearing BEFORE the branch and no `j`-over-arm ⇒ the collapse already fired.
 
@@ -13546,7 +13546,7 @@ Target shape — the `-K` rides the SUBTRAHEND's register, and the sum is formed
 
 **THE DIAGNOSTIC TELL.** An `addiu $rD,$rS,-K` whose `$rS` is the WRONG operand of a nearby `addu` — **same instruction count, one register wrong, no length drift.** Do not reach for pins: hoist the `x ± K` sub-expression into its own local. Inversely — target puts the constant on the LOAD's register and your draft puts it on the variable's — inline the sub-expression.
 
-**⚠ Scope, honestly.** One function, one direction, measured at an intermediate stage (40 mismatched) with the draft's other two levers still unfixed; no probe artifacts survive (this draft was recovered from a transcript, `.run/jr48/wave2_lost.json`). The observation "`addiu $v0,$v0,-0x60` on the lhu result" does **not** discriminate `(A − K) + B` from `(A + B) − K` — both are length-neutral and both land on `$v0`. **Determine which tree fold built before citing a mechanism**, and measure it together with §163z's independent `func_80192B60` claim ("fold's PLUS/MINUS re-association is source-form invariant — only a statement boundary breaks it"), which is the same law from a second agent in the same harvest.
+**⚠ Scope, honestly.** One function, one direction, measured at an intermediate stage (40 mismatched) with the draft's other two levers still unfixed; no probe artifacts survive (this draft was recovered from a transcript, `scratch:jr48/wave2_lost.json`). The observation "`addiu $v0,$v0,-0x60` on the lhu result" does **not** discriminate `(A − K) + B` from `(A + B) − K` — both are length-neutral and both land on `$v0`. **Determine which tree fold built before citing a mechanism**, and measure it together with §163z's independent `func_80192B60` claim ("fold's PLUS/MINUS re-association is source-form invariant — only a statement boundary breaks it"), which is the same law from a second agent in the same harvest.
 
 *(SHARPENS — sharpens §48-B4 rung 1 — 'write the copy IN THE LOOP BODY as a loop-invariant and let move_movables carry it to the preheader' (L11712), §48-B4 rung 3 — 'Try RC-12 first' (L11712), §136d-1 — RC-12, the `$0`-ad; evidence: single-instance; from `func_8017DEFC`)*
 
@@ -13563,7 +13563,7 @@ Target shape — the `-K` rides the SUBTRAHEND's register, and the sum is formed
 
 **THE DIAGNOSTIC TELL.** The target has a plain `addu $sD,$sS,$zero` in the PREHEADER that no pre-loop statement of yours can produce (a pre-loop copy lands before the guard branch, not after it), and your opaque-copy or pinned spelling sits inside the loop instead. Strip the `+ zr` / strip the pin, write the bare copy in the body, and read `cc1 -dL`'s `<file>.i.loop` to confirm it is listed `moved`.
 
-*Evidence scope (honest): source-derived from the pinned tree and consistent with the banked `func_8017DEFC` (ov_SC01_005, 124 ins, MATCH; `.run/wave2/func_8017DEFC.c:133-137`), but the disqualified variant was not preserved with a quoted instruction count. The `loop_has_call` bound and the pin corollary are read out of loop.c:2751, not measured.*
+*Evidence scope (honest): source-derived from the pinned tree and consistent with the banked `func_8017DEFC` (ov_SC01_005, 124 ins, MATCH; `scratch:wave2/func_8017DEFC.c:133-137`), but the disqualified variant was not preserved with a quoted instruction count. The `loop_has_call` bound and the pin corollary are read out of loop.c:2751, not measured.*
 
 *(SHARPENS — sharpens §150-B (Same address + same name ≠ same body — stated for FUNCTIONS and for the backlog ledger's keying), §159 (THE DECLARATION AXIS: 'the HEADER is usually the liar, not the target'), §58b (a MATCHin; evidence: single-instance; from `func_80183324`)*
 
@@ -13608,7 +13608,7 @@ Target shape — interleaved narrow accesses to one record where the load stubbo
 
 **THE LAW.** `memrefs_conflict_p` can disambiguate two MEMs off the SAME base register at different constant offsets (`(plus r c1)` vs `(plus r c2)`) and cannot disambiguate two unrelated base registers, so `true_dependence` (sched.c:817-838) keeps the dependence and the scheduler will not lift the load. **Consequence that bites in practice:** collapsing two pointers into one (§135-17/§145a) does more than change the IV count — it hands the scheduler a provable disjointness it did not previously have, and instructions you were not trying to move start moving. Read the IV lever and the scheduling lever together.
 
-**BYTE EVIDENCE.** `func_8018E8A0` (ov_SC02_011, NEAR 138): the single-pointer spelling puts 0xCE and 0xD4 off one register and lands at **210** insns; the two-pointer spelling holds **211** = the target's count (`.run/wave3/func_8018E8A0/dump/` vs `wk/`). *Honest limit:* the count A/B is measured, the "two nops recovered" accounting is NOT — pre-maspsx the delta is one insn (177 vs 178), and that one is the §34 giv-init `move`. Treat the direction as established and the magnitude as unmeasured.
+**BYTE EVIDENCE.** `func_8018E8A0` (ov_SC02_011, NEAR 138): the single-pointer spelling puts 0xCE and 0xD4 off one register and lands at **210** insns; the two-pointer spelling holds **211** = the target's count (`scratch:wave3/func_8018E8A0/dump/` vs `wk/`). *Honest limit:* the count A/B is measured, the "two nops recovered" accounting is NOT — pre-maspsx the delta is one insn (177 vs 178), and that one is the §34 giv-init `move`. Treat the direction as established and the magnitude as unmeasured.
 
 **DIAGNOSTIC TELL AND ITS DISCRIMINATOR.** You are one or two insns SHORT inside a loop, with a load sitting in a delay slot that the target leaves as a real `nop`, and in your draft the two addresses involved reach one struct through ONE register. Two causes now exist for that nop — check them in this order: (1) §78 — the register the target wanted was still live, so it could not fill the slot; look at the liveness first, it is free to check. (2) If the register was free, the cause is ALIASING and the lever is a second pointer (§163f1).
 
@@ -13627,7 +13627,7 @@ Target shape — interleaved narrow accesses to one record where the load stubbo
 
 **LAW 2 — schedule (independent; do not assume Law 1 covers it).** In-place-ness alone does not fix a pair that follows a call. `t &= 0xFFFF0000;` carries no data dependence on the preceding `ratan2`, so sched1 hoists it above the `mult`/`mflo`. Naming the call's result first — `r3 = ratan2(dy,-dz); t &= 0xFFFF0000; t |= r3 & 0xFFFF;` — puts a statement boundary between them and the AND stays put (§55a's `birthing_insn_p` placement dial; L2491's INSN_LUID tie-break). **Per-site, never file-wide:** in the same function the FIRST mask/or pair must NOT get the temp — its `andi` is *supposed* to hoist into the load-delay slot after `lh $s1,0xDC($s3)`.
 
-**BYTE EVIDENCE.** `src/ov_SC06_018/ov_SC06_018_jr_8018FF98.c:3279-3289`, banked **MATCH 385/385**, whole-binary green. ⚠ **n=1, winner-only:** the losing spellings' bytes are quoted in prose and no probe survived in `.run/wave3/func_8018FF98/` (every preserved variant differs in the case-4/5 lever, not this one). Re-measure before generalising Law 1 beyond `and`/`or`.
+**BYTE EVIDENCE.** `src/ov_SC06_018/ov_SC06_018_jr_8018FF98.c:3279-3289`, banked **MATCH 385/385**, whole-binary green. ⚠ **n=1, winner-only:** the losing spellings' bytes are quoted in prose and no probe survived in `scratch:wave3/func_8018FF98/` (every preserved variant differs in the case-4/5 lever, not this one). Re-measure before generalising Law 1 beyond `and`/`or`.
 
 **DIAGNOSTIC TELL.** A two-instruction bitfield rebuild (`and`/`or`, `andi`/`ori`, `sll`/`or`) where the TARGET writes the same register in both slots and yours writes a scratch in the first ⇒ split the expression into compound assignments. If the registers then agree but the pair has MOVED relative to a neighbouring `mult`/`mflo` or `jal`, that is Law 2 — give the call's result a name and re-gate.
 
@@ -13642,7 +13642,7 @@ Target shape — interleaved narrow accesses to one record where the load stubbo
 
 **THE LAW.** `find_mem_givs` (`loop.c:4198-4200`) refuses a DEST_ADDR giv when `mult_val == 1 && add_val == 0`, so the **offset-0 accesses can never leave the biv**. Everything at a non-zero offset combines onto ONE giv, anchored at the LAST address-giv in source order (§145a). One source pointer therefore always presents as **biv + 1 giv = two registers at the same stride** — never one. Corollary for block moves: the MIPS unaligned-move pattern `movsi_usw` (`config/mips/mips.md`, the `insv`/`extv` expanders) is a **single insn with a single MEM**; the `swl base+3 / swr base+0` pair is the assembler macro. An 8-byte align-1 struct assignment (§160a) therefore contributes exactly TWO addresses to the giv census (`p+8`, `p+0xC`), not four.
 
-**BYTE EVIDENCE.** `func_80191320` (ov_SC06_018, 470 ins, banked `src/ov_SC06_018/ov_SC06_018_jr_8019059C.c:3283`; loop at :3323-3346). Target walks `D_801D57F0` with `$a3` and `$a2 = $a3+6`. Written as two source pointers `p` and `q = p+6` (both `+= 0x10`) the draft carried FOUR induction registers (`addiu t1,a3,6 / addiu t0,a3,2 / addiu a2,a3,5` all visible in `.run/wave3/func_80191320/d1.txt`, 404 mismatched). Written as ONE `u8 *p` with every access spelled `p[k]` / `*(T*)(p+k)`, the loop body goes byte-identical: `p+0` stays on the biv ($a3, carrying `p[0]` and the Blk4 store), and `p+1,2,4,5,6,8,0xC,0xE` all combine at `p[6]` — the last address-giv in source order — giving `$a2` with MEM offsets -5..+8. *(Iteration-trail measurement, not an isolated A/B; the mechanism cites are source-read.)*
+**BYTE EVIDENCE.** `func_80191320` (ov_SC06_018, 470 ins, banked `src/ov_SC06_018/ov_SC06_018_jr_8019059C.c:3283`; loop at :3323-3346). Target walks `D_801D57F0` with `$a3` and `$a2 = $a3+6`. Written as two source pointers `p` and `q = p+6` (both `+= 0x10`) the draft carried FOUR induction registers (`addiu t1,a3,6 / addiu t0,a3,2 / addiu a2,a3,5` all visible in `scratch:wave3/func_80191320/d1.txt`, 404 mismatched). Written as ONE `u8 *p` with every access spelled `p[k]` / `*(T*)(p+k)`, the loop body goes byte-identical: `p+0` stays on the biv ($a3, carrying `p[0]` and the Blk4 store), and `p+1,2,4,5,6,8,0xC,0xE` all combine at `p[6]` — the last address-giv in source order — giving `$a2` with MEM offsets -5..+8. *(Iteration-trail measurement, not an isolated A/B; the mechanism cites are source-read.)*
 
 **THE DIAGNOSTIC TELL.** Count the registers the loop bumps by the same stride and take their pairwise base differences. **All differences < the stride ⇒ ONE source pointer.** Do not read `addiu $aM,$aN,K` as a second walked pointer; §135-17's cure applies to what YOU wrote, not to what the target shows. (§162n1 remains the off-diagonal: a **bare copy** `addu $aM,$sN,$zero` plus a literal MEM offset — no stride bump — is the conditionally-assigned pointer, not a giv.)
 
@@ -13678,7 +13678,7 @@ so a future agent does not spend a wave rediscovering them.
 * **`func_8017DD28`** — This is §162f1's mechanism read forward — the return TYPE declares $v0 liveness at the end, and making $v0 busy through the last store is 'the same mechanism' keeping reorg/sched2 off that slot.
   *Why refuted:* §162f1's mechanism is `reorg`'s `end_of_function_needs`, seeded from the return rtx, which makes `fill_simple_delay_slots` refuse a $v0-SETTING insn in a BRANCH delay slot bound for the epilogue. func_8017DD28 already returns `s32 *`, so that $v0 liveness was present in every failing variant and did not stop the hoist — which is a direct self-refutation of 'same mechanism read forward'. The two di
 * **`func_8018A974`** — gcc-2.7.2 -O2 charges an unavoidable 8-byte anonymous compiler temp whenever a global is forced to reload 2+ times by an explicit mechanism (a volatile deref OR a non-volatile __asm__(:::"memory") clo
-  *Why refuted:* The PHENOMENON is real — I reproduced it (A2: `volatile u16 *bidx; pk->addr=*bidx; ((PTag*)pk)->addr=*bidx;` → `.frame $sp,32 # vars= 8`, and the 8 bytes are never addressed). But the stated law is byte-REFUTED as written. I ran 19 controlled variants through the pinned triple (`cc1 -O2 -G0 -mips1 -mcpu=3000`, files in .run/vet_8018A974/): TWO volatile u16 reads in arithmetic (E2/I2), through a po
+  *Why refuted:* The PHENOMENON is real — I reproduced it (A2: `volatile u16 *bidx; pk->addr=*bidx; ((PTag*)pk)->addr=*bidx;` → `.frame $sp,32 # vars= 8`, and the 8 bytes are never addressed). But the stated law is byte-REFUTED as written. I ran 19 controlled variants through the pinned triple (`cc1 -O2 -G0 -mips1 -mcpu=3000`, files in scratch:vet_8018A974/): TWO volatile u16 reads in arithmetic (E2/I2), through a po
 * **`func_8018A974`** — func_8018A974's target must get its three `lhu` reloads from reload-driven rematerialization of a single CSE'd non-volatile load, because every explicit forcing mechanism pays the +8.
   *Why refuted:* Self-flagged by the agent as inference ('not byte-proven'), and its motivating premise is false: probe `C2` shows a non-volatile pointer + `__asm__("":::"memory")` produces the two `lhu` reloads with `vars=0`, so at least one explicit forcing mechanism does NOT pay the tax. The 'reload rematerializes a CSE'd load under pressure' story is also mechanically shaky — reload rematerializes from a REG_E
 * **`func_8017D1E0`** — A value live across a call, split from its own copy by cse, NEEDS BOTH ends pinned (`register s32 tmp __asm__("$4"); register s32 t __asm__("$17");`); the double pin is the only thing that reproduces 
@@ -13779,7 +13779,7 @@ and appears in **no insn** in `-dc`'s combine dump or in `.lreg`'s own RTL.
 
 **WHY ST_REGS, AND WHY IT MATTERS.** The class name is not decoration. `regclass.c:931-949` walks `class = ALL_REGS-1` downto 1 and merges equal-cost classes through `reg_class_subunion`, which (`regclass.c:229-256`) keeps the **largest-numbered class CONTAINED IN** the union — not the smallest superset, that is `reg_class_superunion`. On the MIPS class list (`mips.h:1375-1385`: … `MD_REGS`, `ST_REGS`, `ALL_REGS`) **ST_REGS is class 7, one below ALL_REGS, so an all-zero cost vector converges there**; `alt` stays `NO_REGS` because the `p->cost[class] < p->mem_cost` test is `0 < 0`. ST_REGS contains one FP status register, so `find_reg` (`global.c:918`, using `reg_preferred_class`) has nowhere to put an SImode value, and `global.c:568` never retries an allocno whose alternate class is `NO_REGS`. `reg_renumber` stays −1 and `alter_reg` (`reload1.c:2309`, gated on `reg_n_refs[i] > 0`) hands it an 8-byte slot. **That is the answer to the question the three existing orphan entries do not ask: a conflict-free dead pseudo does not get a free register because its preferred class cannot hold its mode and it has no alternate.**
 
-**BYTE EVIDENCE** (`.run/wave4/func_8017C294/dmp/`, pinned `cc1 -O2 -G0 -mips1 -mcpu=3000 -dl -dg -dc`):
+**BYTE EVIDENCE** (`scratch:wave4/func_8017C294/dmp/`, pinned `cc1 -O2 -G0 -mips1 -mcpu=3000 -dl -dg -dc`):
 - `t.i.lreg` — exactly **16** `; ST_REGS or none` lines (`grep -c`).
 - `t.i.greg` — each of those pseudos has an **empty** `conflicts:` list (`;; 102 conflicts:`) and the file contains **zero** `;; Register N in H.` dispositions.
 - `grep ' 102' t.i.combine t.i.lreg` → nothing: present in no insn in either dump.
@@ -13828,7 +13828,7 @@ with no `goto` anywhere in the source. Mechanism: the deleted range's label keep
 
 **This is the exact complement of §164-46.** RANGE knowledge is expression-local and a range-dead `slt` survives with no help at all; EQUALITY knowledge lives in the cse hash table across the branch and a dead `beq`/`bne` does **not** survive without the barrier. Do not read §164-46's headline as covering equalities.
 
-**BYTE EVIDENCE** (one-hunk A/B on the pinned triple, `func_8017F2D4`, ov_SC01_005, 279 ins). Baseline `/home/musashi/bfm-decomp/.run/wave4/func_8017F2D4/func_8017F2D4.c` (sha1 `9fd76d10…`) → **MATCH 279**. Delete only the `__asm__` line → **mine=279, target=279, 3 mismatched, class `BRANCH-POLARITY` / `beq!=bne`**: gcc folds `t != 3` and emits `beq $s0,$v0(3)` / `li $v0,5` / `beq $s0,$v0(5) → sel_CD4` / `j`, coalescing the constant 3 into `$v0`; the target keeps `beq $s0,$v1(3)` / `bne $s0,$v0(5)` / `bne $s0,$v1(3)` with 3 and 5 in **two** live registers (`asm/ov_SC01_005/nonmatchings/ov_SC01_005_jr_8017ED5C/func_8017F2D4.s`, 8017F450-8017F464).
+**BYTE EVIDENCE** (one-hunk A/B on the pinned triple, `func_8017F2D4`, ov_SC01_005, 279 ins). Baseline `scratch:wave4/func_8017F2D4/func_8017F2D4.c` (sha1 `9fd76d10…`) → **MATCH 279**. Delete only the `__asm__` line → **mine=279, target=279, 3 mismatched, class `BRANCH-POLARITY` / `beq!=bne`**: gcc folds `t != 3` and emits `beq $s0,$v0(3)` / `li $v0,5` / `beq $s0,$v0(5) → sel_CD4` / `j`, coalescing the constant 3 into `$v0`; the target keeps `beq $s0,$v1(3)` / `bne $s0,$v0(5)` / `bne $s0,$v1(3)` with 3 and 5 in **two** live registers (`asm/ov_SC01_005/nonmatchings/ov_SC01_005_jr_8017ED5C/func_8017F2D4.s`, 8017F450-8017F464).
 
 **THE DIAGNOSTIC TELL.** **Count-neutral `BRANCH-POLARITY` where YOUR output has a plain `j` and the target has one more conditional branch, and the two branch constants share ONE register in yours but occupy TWO in the target.** The deleted compare is paid for by the `j`, so there is no LENGTH-DRIFT to point at it and `match_one` files it as a polarity bug — §3-T4 is the wrong door. Look for a re-test of a value that an enclosing `==` already pinned.
 
@@ -13852,7 +13852,7 @@ Target shape:
 
 **THE LAW.** gcc-2.7.2 has two passes that would rewrite this and **neither runs**: `force_to_mode`'s AND arm (`combine.c:5808-5818`) narrows an AND's constant to `mask & INTVAL` — the bits its consumer actually needs, i.e. 0x3FF -> 0x3C0 — and `simplify_shift_const`'s *(shift (logical))* arm (`combine.c:8072-8088`) moves the AND to the OUTSIDE of the shift, giving `srl 6 ; andi 0xF`. Both live inside `try_combine`, which reverts wholesale unless the merged pattern recognises; a 2-insn-in / 2-insn-out rewrite through `find_split_point` (`combine.c:1821`) buys no instruction here, so **expand's form survives byte-for-byte and the mask you write is the mask you get.** Same reasoning for `andi M ; sll k`.
 
-**BYTE EVIDENCE — one-character A/B, everything else identical** (`.run/wave4/func_8017FE38/`): `(x & 0x3FF) >> 6` (`v_V4/t.o`) -> `30a203ff  andi $v0,$a1,0x3ff`; `(x & 0x3C0) >> 6` (`v_V5`, `v_V6`) -> `30a203c0  andi $v0,$a1,0x3c0` = the target byte (`func_8017FE38.s:186`); `(x >> 6) & 0xF` (`v_V7`) -> the moved-out form, `srl` then `andi 0xf`. Three spellings, three codegens, from one arithmetic identity.
+**BYTE EVIDENCE — one-character A/B, everything else identical** (`scratch:wave4/func_8017FE38/`): `(x & 0x3FF) >> 6` (`v_V4/t.o`) -> `30a203ff  andi $v0,$a1,0x3ff`; `(x & 0x3C0) >> 6` (`v_V5`, `v_V6`) -> `30a203c0  andi $v0,$a1,0x3c0` = the target byte (`func_8017FE38.s:186`); `(x >> 6) & 0xF` (`v_V7`) -> the moved-out form, `srl` then `andi 0xf`. Three spellings, three codegens, from one arithmetic identity.
 
 **CONSEQUENCE FOR PSY-Q.** BFM's tpage code is **not** the stock `getTPage` macro, which spells `0x3ff`. Read the mask off the target and transcribe it; do not "correct" it to the SDK header.
 
@@ -13954,7 +13954,7 @@ After reduction `k`'s only remaining reference is its own increment. `flow.c`'s 
 
 **⚠ MECHANISM CORRECTION — do not credit loop.c.** loop.c's own biv-increment deletion loop is **`#if 0`'d out** (`loop.c:4069-4080`), with the comment *"deleting them will invalidate the regno_last_uid info, so keeping them around is more convenient … it is dead anyways."* Nor is it `delete_dead_from_cse`, which runs only after the FIRST cse, **before** `loop_optimize` (`toplev.c:2867` vs `:2895`) and is never called again. It is flow, at `toplev.c:2983`.
 
-**BYTE EVIDENCE.** `func_8018E8A0` (ov_SC02_011, **MATCH 211/211**). Giv hung on `i` ⇒ tail `[$s4+=12][i++][$s6+=12]`, and no scheduling lever moves it (`i++` feeds the `slt`, so its priority always dominates). Giv hung on `k` ⇒ `.run/wave4/func_8018E8A0/wk/w3/t.s:297-306` emits exactly three tail insns — `addu $21,$21,1` / `addu $20,$20,12` / `bne $2,$0,$L5` / `addu $22,$22,12` — **no `k` increment anywhere**, the rider between the two real bivs, and `reorg` filling the loop-back delay slot with the pointer bump.
+**BYTE EVIDENCE.** `func_8018E8A0` (ov_SC02_011, **MATCH 211/211**). Giv hung on `i` ⇒ tail `[$s4+=12][i++][$s6+=12]`, and no scheduling lever moves it (`i++` feeds the `slt`, so its priority always dominates). Giv hung on `k` ⇒ `scratch:wave4/func_8018E8A0/wk/w3/t.s:297-306` emits exactly three tail insns — `addu $21,$21,1` / `addu $20,$20,12` / `bne $2,$0,$L5` / `addu $22,$22,12` — **no `k` increment anywhere**, the rider between the two real bivs, and `reorg` filling the loop-back delay slot with the pointer bump.
 
 **THE DIAGNOSTIC TELL.** Loop-tail increments in the wrong order, registers and count already correct, and §164-34's transposition dial cannot reach the target because the rider is on the wrong biv. Count the target's tail `addiu`s and split them: a **biv**'s register is read elsewhere in the body; a **rider**'s register is only ever a MEM base. If the rider must sit where no real biv's increment can go, add a counter for it — `cc1 -dL` names it (`Insn N: giv reg R src reg B`).
 
@@ -14004,7 +14004,7 @@ Read the three existing entries through it and they collapse into one table:
 
 **THE LAW.** `T *p = &D; *p = *p + 1;` and `D++` are not merely two address materialisations (§20) — they are two **RTL streams**, and `find_cross_jump` compares streams. Two switch arms whose tails are `<increment D>; f(K,0); return 0;` merge **iff** you spell the increment the same way in both. Spell them alike and gcc eats one arm's whole tail; spell them as the target does — pointer form in one arm, bare global in the other — and both survive. **Read the form off EACH arm separately: a global RMW is not a per-function style choice.** (The bare-global form is also +1 instruction on its own — an extra `lui $at` and a load-delay `nop` against the pointer form's shared base — so budget the two effects separately.)
 
-**BYTE EVIDENCE** — `func_8017F2D4`, ov_SC01_005, 279 ins; one-hunk A/Bs off the MATCH baseline `/home/musashi/bfm-decomp/.run/wave4/func_8017F2D4/func_8017F2D4.c` (sha1 `9fd76d10…`), pinned triple via `tools/match_one.py --asm-subdir asm/ov_SC01_005/nonmatchings/ov_SC01_005_jr_8017ED5C`:
+**BYTE EVIDENCE** — `func_8017F2D4`, ov_SC01_005, 279 ins; one-hunk A/Bs off the MATCH baseline `scratch:wave4/func_8017F2D4/func_8017F2D4.c` (sha1 `9fd76d10…`), pinned triple via `tools/match_one.py --asm-subdir asm/ov_SC01_005/nonmatchings/ov_SC01_005_jr_8017ED5C`:
 - baseline (pointer form in cases 1/2 and 8, `D_8011511A++` in case 3) → **MATCH 279**;
 - case 1/2 rewritten to `D_8011511A++` → **270 ins, −9, 224 mismatched, LENGTH-DRIFT**. `objdump -drz` shows only **one** `lhu 0(...)`/`sh 0(...)` pair on `D_8011511A` left in the arm region (baseline has two) and a backward `bne $v1,$v0,0x64` from case 3 into case 1/2's surviving tail;
 - case 3 rewritten to the pointer form → **269 ins, −10, 199 mismatched**.
@@ -14083,7 +14083,7 @@ Zero-byte `cc1.err` is the only evidence that a clean gate means a clean compile
 
 **`for (i = o->n; i != 0; i--)` IS THE SAME MISTAKE — this is the trap.** The for-init is emitted where the `for` statement sits, i.e. below the copies, so it carries the same LUID position and produces byte-identical wrong output. The count read must be its OWN statement, above the copies.
 
-**BYTE EVIDENCE.** `func_8017DC1C` (ov_SC07_006, 1,518-ins MATCH base, 25 expansions) — do-not-re-buy table `.run/giants/s21_8017DC1C_report.md` §4, two adjacent rows: `i = o->n;` **after** `pb = b; pa = a;` → **1529 ins, 1452 mismatched (+11)**; `for (i = o->n; …)` → **1529 ins, 1452 mismatched — identical**. Second instance, byte-visible: `func_8017F9AC` at `.L8017FA14` and three more, each entered by a `j` whose delay slot is a real `nop` (`8017F9F4`).
+**BYTE EVIDENCE.** `func_8017DC1C` (ov_SC07_006, 1,518-ins MATCH base, 25 expansions) — do-not-re-buy table `scratch:giants/s21_8017DC1C_report.md` §4, two adjacent rows: `i = o->n;` **after** `pb = b; pa = a;` → **1529 ins, 1452 mismatched (+11)**; `for (i = o->n; …)` → **1529 ins, 1452 mismatched — identical**. Second instance, byte-visible: `func_8017F9AC` at `.L8017FA14` and three more, each entered by a `j` whose delay slot is a real `nop` (`8017F9F4`).
 
 ⚠ **The +11 is NOT one insn per site** across 25 sites, so the narration 'a `nop` per block plus a stolen copy' does not add up to what was measured — two passes partly cancel and the per-site arithmetic was never derived. **Direction and magnitude are byte-proven; the per-site story is not.** (Same report, same caution as §164-41's ⚠ over its '2 moves × 25 = 50'.)
 
@@ -14118,7 +14118,7 @@ Zero-byte `cc1.err` is the only evidence that a clean gate means a clean compile
 * `conflicting types for 'X'` ⇒ decl-vs-decl ⇒ §163a's block-scope solvent is live (move BOTH the typedef and the extern into the block).
 * `too many arguments to function 'X'` ⇒ call-vs-composite ⇒ **no declaration spelling at any scope helps**. Cast the call site (§17a-1/§161c), or replace the host prototype.
 
-*Byte evidence:* `func_8017FDF8` (ov_SC07_006, 317 ins, banked). Probes `.run/wave4/func_8017FDF8/probes/A_filescope.c:44-45` (file-scope `()`), `B_blockscope.c:44,106` (block-scope `()`), `C_cast.c` = shipped `func_8017FDF8.c:86` (MATCH 317), `E_widen_decl.c` (host rewrite, MATCH 317). *Scope: one callee, one host TU; the negative arms are compile-outcome probes. The file-scope arm reproduces §75c's `func_8012F14C` result independently — two functions, same law.*
+*Byte evidence:* `func_8017FDF8` (ov_SC07_006, 317 ins, banked). Probes `scratch:wave4/func_8017FDF8/probes/A_filescope.c:44-45` (file-scope `()`), `B_blockscope.c:44,106` (block-scope `()`), `C_cast.c` = shipped `func_8017FDF8.c:86` (MATCH 317), `E_widen_decl.c` (host rewrite, MATCH 317). *Scope: one callee, one host TU; the negative arms are compile-outcome probes. The file-scope arm reproduces §75c's `func_8012F14C` result independently — two functions, same law.*
 
 *(SHARPENS — sharpens §162c, §78, §164-16, §164-24; evidence: byte-probed; from `func_8017FE38`)*
 
@@ -14137,7 +14137,7 @@ Target shape — a 5-term tpage chain where the folded constant rides ONE of the
 
 **THE LAW.** With `tp`/`abr` compile-time constants the PsyQ macro folds to `0x80 | A | B | C` over three variable terms. fold's `associate:`/`split_tree` path (§164-16) then migrates `0x80` to exactly ONE of them, decided by the written tree — not by a tendency, and not uniformly. **Write the macro VERBATIM in its canonical left-assoc order — constant first — and only then does the `ori` land on the x term.**
 
-**BYTE EVIDENCE — 7 spellings, one compilation each** (`.run/wave4/func_8017FE38/vary.py`, builds in `v_V3`…`v_VA`; target `asm/ov_SC07_001/nonmatchings/ov_SC07_001_jr_8017BEBC/func_8017FE38.s:184-191`):
+**BYTE EVIDENCE — 7 spellings, one compilation each** (`scratch:wave4/func_8017FE38/vary.py`, builds in `v_V3`…`v_VA`; target `asm/ov_SC07_001/nonmatchings/ov_SC07_001_jr_8017BEBC/func_8017FE38.s:184-191`):
 
 | spelling | `ori 0x80` lands on |
 |---|---|
@@ -14153,7 +14153,7 @@ Target shape — a 5-term tpage chain where the folded constant rides ONE of the
 
 **THE LAW.** Declaring the destination of a truncating assignment `u16` rather than `s32` reorders the **block quantities in local-alloc** and transposes two CALLER-saved registers — here `x`/`y` move `$a1`/`$a0` -> `$a0`/`$a1`, which is what frees `$a1` for the incoming parameter. `func_8017FE38` contains **no call at all**, so §164-48's call-crossing framing is scenery: the knob is the width, the scope is whichever allocator owns the pseudo.
 
-**Byte evidence.** `func_8017FE38` (ov_SC07_001, 239 ins): **44 -> 32 mismatched** on the declared width of `x`/`y` alone, inside a controlled type x order matrix (~200 builds, `.run/wave4/func_8017FE38/f_*`, `o_*`, `q_*` — five destination types crossed with operand orders).
+**Byte evidence.** `func_8017FE38` (ov_SC07_001, 239 ins): **44 -> 32 mismatched** on the declared width of `x`/`y` alone, inside a controlled type x order matrix (~200 builds, `scratch:wave4/func_8017FE38/f_*`, `o_*`, `q_*` — five destination types crossed with operand orders).
 
 **THE DIAGNOSTIC TELL.** Two CALLER-saved registers transposed across a whole block, with an incoming parameter evicted from its own argument register, on values that arrive via `lhu`. Sweep the destination widths **before** any `register __asm__` pin — §164-49's rule applies here too, and the width route keeps the family (§37/§162p3).
 
@@ -14170,7 +14170,7 @@ Target shape — three terms: a loaded field, a masked call result, and a litera
 
 **THE LAW — unchanged, cite §164-16/§164-24 for it.** `fold`'s `associate:` block (`fold-const.c:3685`) splits arg0 first (`:3703`), arg1 second (`:3759`), runs ONCE, and rebuilds `VAR op (ARG1 op CON)` (`:3735-3737`): the literal always lands on the term you did NOT write it beside. `split_tree` (`:882-950`) is opaque to a leaf `VAR_DECL`, which is why a statement boundary — and at this level only a statement boundary — is the lever. **What is new here is the residual's SHAPE and the cost of the fix.**
 
-**BYTE EVIDENCE — `func_80180C40` (ov_SC02_041, 165 ins, MATCH; INCLUDE_ASM site `src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c:4911`; drafts preserved in `.run/wave4/func_80180C40/`).** Five spellings of `X - 0x200 + (rand() & 0x3FF)`, where `X = *(u16 *)(*(s32 *)(*(s32 *)(e + 0x64) + 0x20) + 0x12)`:
+**BYTE EVIDENCE — `func_80180C40` (ov_SC02_041, 165 ins, MATCH; INCLUDE_ASM site `src/ov_SC02_041/ov_SC02_041_jr_8017BEBC.c:4911`; drafts preserved in `scratch:wave4/func_80180C40/`).** Five spellings of `X - 0x200 + (rand() & 0x3FF)`, where `X = *(u16 *)(*(s32 *)(*(s32 *)(e + 0x64) + 0x20) + 0x12)`:
 
 | spelling | file | result | why (pinned source) |
 |---|---|---|---|
@@ -14207,7 +14207,7 @@ Target shape — a call pair whose second call passes a held address that nothin
 
 **THE LAW.** `birthing_insn_p` (`tools/reference/gcc-2.7.2/sched.c:2468-2495`) raises an insn to `max_priority` only when `reg_n_sets[dest] == 1` (`:2489`), via `adjust_priority` (`:2506-2549`), so call-1's result copy sinks below call-2's argument setup **only if the C variable holding it is assigned exactly once**. §162d1 stops at the schedule. The consequence worth the entry is the ALLOCATION: once the copy sinks past the last use of the address register, the two live ranges stop overlapping and global-alloc hands the sunk copy that very register. Write `t = f(a); t = (t*2 - g(b)) & M;` — two sets — and the copy is emitted eagerly under call 1, overlaps the address, and buys a **second** callee-saved register.
 
-**BYTE EVIDENCE** (`func_80181E18`, ov_SC02_041 / `jr_8017BEBC`, 121 ins, banked; drafts in `.run/wave4/func_80181E18/v/`, counter-probes re-run at vet time against a reconstructed target):
+**BYTE EVIDENCE** (`func_80181E18`, ov_SC02_041 / `jr_8017BEBC`, 121 ins, banked; drafts in `scratch:wave4/func_80181E18/v/`, counter-probes re-run at vet time against a reconstructed target):
 
 | spelling of call-1's result | sets | close |
 |---|---|---|
@@ -14305,7 +14305,7 @@ Bounds, every one byte-probed on the pinned cc1:
 * **A named temp is NOT a barrier.** `int t = *(int*)(p+0xE0); if ((t&1) && (t&2))` merges identically. **Read §164-56's "its only barrier is a statement boundary" as a boundary on the `&&` NODE.** The lever is nested `if`s; cse still commons the repeated `lw` into the one load the target has.
 * Masks above `0xFFFF` still merge, as `li $v1,MASK / and / bne` — 5 ins, not 4.
 
-**BYTE EVIDENCE.** `func_80182784` (ov_SC02_041, 124 ins, `match_one` MATCH on iteration 2, `.run/wave4/func_80182784/func_80182784.c`; ⚠ §52b CANDIDATE — not byte-gated): the `&&` gate on `*(s32*)(a0+0xE0)` scored 52 mismatched, three nested `if`s scored 0. Isolated 11-spelling A/B on the pinned cc1 (`-quiet -O2 -G0 -mips1 -mcpu=3000 -mgas -msoft-float`): `&&` ⇒ `lw ; li $3,3 ; andi $2,$2,3 ; bne $2,$3` (the `li` fills the load-delay slot); nested ⇒ `lw ; #nop ; andi $2,$3,1 ; beq ; andi $2,$3,2 ; beq`. **The isolated delta is −1 instruction, not the −2 the crack note reports** — that draft's second instruction came from elsewhere; do not use −2 as the tell.
+**BYTE EVIDENCE.** `func_80182784` (ov_SC02_041, 124 ins, `match_one` MATCH on iteration 2, `scratch:wave4/func_80182784/func_80182784.c`; ⚠ §52b CANDIDATE — not byte-gated): the `&&` gate on `*(s32*)(a0+0xE0)` scored 52 mismatched, three nested `if`s scored 0. Isolated 11-spelling A/B on the pinned cc1 (`-quiet -O2 -G0 -mips1 -mcpu=3000 -mgas -msoft-float`): `&&` ⇒ `lw ; li $3,3 ; andi $2,$2,3 ; bne $2,$3` (the `li` fills the load-delay slot); nested ⇒ `lw ; #nop ; andi $2,$3,1 ; beq ; andi $2,$3,2 ; beq`. **The isolated delta is −1 instruction, not the −2 the crack note reports** — that draft's second instruction came from elsewhere; do not use −2 as the tell.
 
 **THE DIAGNOSTIC TELL.** One `andi` in your output whose immediate is the bitwise **OR of two of the target's `andi` immediates**, preceded by an `li` of that same value and terminated by `bne $x,$y` where the target has `beqz` (for `||`: the OR'd mask and **no** `li`). `match_one` classes it BRANCH-POLARITY or LENGTH-DRIFT −1 and the index routes you to §3-T4 — **do not invert anything; add the mask immediates first.** Then split the `&&` into nested `if`s. Do not hoist the word into a temp and do not reach for an `__asm__` launder: this is a *fold*, and per §21 gcc re-derives it across barriers.
 
@@ -14376,7 +14376,7 @@ Bounds, every one byte-probed on the pinned cc1:
 
 ⚠ **Mechanism correction to the originating note** (recorded so nobody re-derives it): the note read this as "cross_jump merges the tail but the merge point lands ABOVE the per-arm argument setups." `find_cross_jump` keeps the **deepest** match (`last1`, `jump.c:2528`, tested at `:2532`), so an identical `move` sitting immediately above an identical `jal` is *included* in the merge. The replication is not cross_jump stopping short — it is reorg.c un-merging one insn afterwards.
 
-**BYTE EVIDENCE** — five spellings one edit apart, generated and scored by `.run/wave4/func_80183D68/gen3.py` into `v3/d1..d5` + `w4/`:
+**BYTE EVIDENCE** — five spellings one edit apart, generated and scored by `scratch:wave4/func_80183D68/gen3.py` into `v3/d1..d5` + `w4/`:
 
     call written longhand in all 3 arms          -> MATCH 255/255
     goto-join, call written 2x                   -> MATCH 255/255
@@ -14436,7 +14436,7 @@ grant (`func_80176D94`), so try it before accepting a source-order-only verdict,
 refutation here if it fails.
 
 **BYTE EVIDENCE.** `func_80185B44` (ov_SC03_014, 237 ins, banked whole-binary; drafts in
-`.run/wave4/func_80185B44/v1.c` vs `func_80185B44.c`). Case 2, row 4, one edit:
+`scratch:wave4/func_80185B44/v1.c` vs `func_80185B44.c`). Case 2, row 4, one edit:
 
     *(s32*)(a0+0x1C) = 0x1E; D_801EAC80 += 1;                        -> li ; sb ; sw 0x1C ; lui ; lw ; NOP ; addiu ; lui ; sw   = 238 ins
     c = D_801EAC80; *(s32*)(a0+0x1C) = 0x1E; D_801EAC80 = c + 1;     -> sb ; lui ; lw ; li 0x1E ; sw 0x1C ; addiu ; lui ; sw    = 237 ins, MATCH
@@ -14467,7 +14467,7 @@ above the register-based store in SOURCE (byte-proven), or grant `/s` to that st
 
 **THE LAW.** Write the symbol INLINE at every call site. Each `(s32)D_SYM` argument expands to its own pseudo; `cse.c make_regs_eqv` makes the FIRST one the canonical register of the class (L5631) and the rest are replaced by it, so the single surviving pseudo is **born at the first argument setup**. Hoisting the same value into `s32 base = (s32)D_SYM;` births it at the initializer instead — a LOWER pseudo number *and* a LONGER live range, and `global.c allocno_compare` reads both (`floor_log2(refs)·refs·size/live_length`, exact ties by allocno number = pseudo number ≈ first use, §79/§158). The earlier-born base is allocated first and takes the LOWER hard register, pushing the neighbouring constant up one. **The lever is not having a declaration at all** — there is no statement to reorder and no `asm` to place.
 
-**Byte evidence.** `func_801874C0` (ov_SC03_014, 241 ins, NEAR 9; `ov_SC03_015/jr_801848E4` is byte-identical, so a crack templates x2 with no symbol remap). Named `s32 base`: `$s1`=base, `$s2`=const 1 — A/B preserved at `.run/wave4/func_801874C0/s2_*.c` / `s3_*.c`. Inline at all three `func_8012D5E4(a0, (s32)D_80190570, …)` sites: `$s2`=base, `$s1`=const 1 = the target. **18 of the 27 mismatches removed by that one deletion.**
+**Byte evidence.** `func_801874C0` (ov_SC03_014, 241 ins, NEAR 9; `ov_SC03_015/jr_801848E4` is byte-identical, so a crack templates x2 with no symbol remap). Named `s32 base`: `$s1`=base, `$s2`=const 1 — A/B preserved at `scratch:wave4/func_801874C0/s2_*.c` / `s3_*.c`. Inline at all three `func_8012D5E4(a0, (s32)D_80190570, …)` sites: `$s2`=base, `$s1`=const 1 = the target. **18 of the 27 mismatches removed by that one deletion.**
 
 **DIAGNOSTIC TELL.** A `$sN`/`$sN+1` pair swapped between a SYMBOL base and a small constant, in a block that hands that symbol to >=2 calls, with the rest of the arm byte-exact. Do NOT open §162o1's declaration-ORDER sweep (there is only one candidate local to order) and do NOT reach for §47/§158's allocno sliders — delete the declaration first: one line, zero bytes, zero risk.
 
@@ -14591,7 +14591,7 @@ Target shape — ONE induction register serving displacements that straddle zero
 
 **RECIPE (both directions).** One register carrying literal offsets on both signs ⇒ base the group on a giv with an invariant-PSEUDO `add_val`: `zb = base + K;` invariant, `q = zb + k * S;` in the loop, every access written `q[j]` / `((s16*)q)[j]`. All displacements merged onto one anchor instead ⇒ base them on a pointer biv so the add_vals are CONST_INTs and §145a's last-recorded-anchor rule takes over.
 
-**BYTE EVIDENCE.** `func_8018E8A0` (ov_SC02_011, 211 ins, **MATCH 211/211**, `.run/wave4/func_8018E8A0/func_8018E8A0.c`). Pointer-biv spelling: `cc1 -dL` prints `giv at 288/294/297/303/306/313 combined with giv at 320`, one register `addu $19,$20,214`, 0xCE reached as `-8($19)` — **210 ins**, wrong. Invariant-pseudo spelling: `$s6=obj+0xCC` and `$s4=obj+0xD4` with the target's exact −4/−2/0/+2 displacements — **211 ins**. Contrast dump `wk/a1/gccdump.loop:39` for what a CONST_INT add_val looks like when it *is* recorded: `Insn 285: giv reg 142 src reg 78 benefit 8 … mult 12 add 212`.
+**BYTE EVIDENCE.** `func_8018E8A0` (ov_SC02_011, 211 ins, **MATCH 211/211**, `scratch:wave4/func_8018E8A0/func_8018E8A0.c`). Pointer-biv spelling: `cc1 -dL` prints `giv at 288/294/297/303/306/313 combined with giv at 320`, one register `addu $19,$20,214`, 0xCE reached as `-8($19)` — **210 ins**, wrong. Invariant-pseudo spelling: `$s6=obj+0xCC` and `$s4=obj+0xD4` with the target's exact −4/−2/0/+2 displacements — **211 ins**. Contrast dump `wk/a1/gccdump.loop:39` for what a CONST_INT add_val looks like when it *is* recorded: `Insn 285: giv reg 142 src reg 78 benefit 8 … mult 12 add 212`.
 
 **DIAGNOSTIC TELL.** One induction register where the target has two, or target displacements that straddle zero off a single register. Read `cc1 -dL`: if the offending addresses are **absent from the giv list entirely** — not "not worth while", not "combined with" — you are here, and the dial is the base's `add_val` TYPE, not its benefit.
 
@@ -14610,7 +14610,7 @@ Target shape — a one-instruction preheader giv init off a non-constant base:
 - `zb = base + K;` written **before** the loop ⇒ the `addiu` is in the ENTRY block, the copy is in the PREHEADER, and **combine never spans basic blocks** (`flow.c:2087`, §31's cross-BB combine law) ⇒ both survive: `addiu $v1,$s3,212 ; move $s4,$v1`.
 - `zb = base + K;` written **inside the loop body** ⇒ `scan_loop` records it as a movable (`loop.c:769-800`), `move_movables` hoists it into the preheader (`:1708`), and the two insns are now in ONE block ⇒ they coalesce to a single `addiu $s4,$s3,0xD4`. Its slot among the other hoists follows §162e2 (preheader order = body order), landing after the LICM'd `addiu $s7,$sp,0x58` exactly as the target has it.
 
-**BYTE EVIDENCE.** `func_8018E8A0` (ov_SC02_011). Base-before-loop: `.run/wave4/func_8018E8A0/base.txt` idx 39-41 — `addiu $v1,$s3,212 / addiu $s7,$sp,88 / move $s4,$v1` against the target's `addiu $s7,$sp,0x58 / addiu $s4,$s3,0xD4` (138 mismatched, class SHIFT-DRIFT/−1). Base-inside-loop (`func_8018E8A0.c:148`, first statement of the body): **MATCH 211/211**.
+**BYTE EVIDENCE.** `func_8018E8A0` (ov_SC02_011). Base-before-loop: `scratch:wave4/func_8018E8A0/base.txt` idx 39-41 — `addiu $v1,$s3,212 / addiu $s7,$sp,88 / move $s4,$v1` against the target's `addiu $s7,$sp,0x58 / addiu $s4,$s3,0xD4` (138 mismatched, class SHIFT-DRIFT/−1). Base-inside-loop (`func_8018E8A0.c:148`, first statement of the body): **MATCH 211/211**.
 
 **THE DIAGNOSTIC TELL.** LENGTH-DRIFT **+1** with a preheader `addiu rT,rBase,K ; move rGiv,rT` pair where the target has one `addiu`, and the extra insn's dest is a scratch register nothing else in the function touches. Do **not** reach for §34's fence — that one ADDS the move. Move the invariant's assignment INTO the loop body.
 
@@ -14644,7 +14644,7 @@ Three facts in the pinned tree, and they stack:
 
 **BOUND ON §162j1 — its lever cannot exist here, and the reason is the PORT, not the shape.** §162j1's cure is "make the use insn also SET src" (`local-alloc.c:732 reg_set_p`). The surviving use here is a `lw`, and `config/mips/mips.h:2173-2177` leaves `HAVE_POST_INCREMENT`, `HAVE_POST_DECREMENT` and `HAVE_PRE_INCREMENT` **all commented out** — no MIPS memory reference can modify its own base. **Whenever the surviving use is a MEM read, §162j1's lever is unreachable by construction: skip it and hoist.** The hoist also needs no `do{}while(0)` loop-note wedge (§162j1's second, untested suggestion at `:723`) and buys no extra allocno refs (§55a), so it is the zero-side-effect form for this branch.
 
-**BYTE EVIDENCE.** `func_8018EDB8` (ov_SC06_018, 170 ins) — **banked MATCH**, `src/ov_SC06_018/ov_SC06_018_jr_80187AEC.c:6025-6039`, committed `63dd763b9`, propagated to its 3 zero-crack siblings in `729f51eb7`. With the `0x20` load left below `q = iv`: **172 ins plus the register diff**. ⚠ **Winner-only, n=1.** `.run/wave4/func_8018EDB8/` preserves exactly one file, so the 172-insn loser is quoted from the session and is not reproducible from disk; and the hoist was only ever measured against the *pinned* baseline — hoist-without-pin was never gated. Same honesty class as §164-80.
+**BYTE EVIDENCE.** `func_8018EDB8` (ov_SC06_018, 170 ins) — **banked MATCH**, `src/ov_SC06_018/ov_SC06_018_jr_80187AEC.c:6025-6039`, committed `63dd763b9`, propagated to its 3 zero-crack siblings in `729f51eb7`. With the `0x20` load left below `q = iv`: **172 ins plus the register diff**. ⚠ **Winner-only, n=1.** `scratch:wave4/func_8018EDB8/` preserves exactly one file, so the 172-insn loser is quoted from the session and is not reproducible from disk; and the hoist was only ever measured against the *pinned* baseline — hoist-without-pin was never gated. Same honesty class as §164-80.
 
 **⚠ THE +2 IS NOT AN ALIASING EFFECT — do not repeat that story.** See the companion refutation: the substitution moved the load ONTO the stores' base, which is the DISAMBIGUABLE case (§164-79, §135-14), not a barrier. The account that survives the source is a **register** dependence — after the rewrite the load's address reads `$a0`, a hard register SET by the copy, so it can no longer be scheduled above the copy, and the copy sits immediately in front of the store block. Effect confirmed, mechanism relabelled. Consistent with §162j1's own pass-order note (the substitution is invisible in `.sched`, present in `.lreg`): whatever reschedules is `sched2`, after reload, on hard registers.
 
@@ -14697,12 +14697,12 @@ Used deliberately this is a **frame dial nobody has recorded** — the counterpa
 
 *(SHARPENS — sharpens §160g, §71, §12, §19; evidence: single-instance; from `func_8017F2D4`)*
 
-**§165-36 — WAVE STEP 0, PART 2: GLOB `.run/` FOR THIS FUNCTION'S OWN PRIOR DRAFT, AND RE-RESOLVE ITS TU FROM THE CURRENT `asm/` TREE.** *(extends §160g/§71's "grep the callee set for an already-matched SIBLING" from `src/` to the wave scratch, and adds the staleness guard §161c's process note is missing. PROCESS, not a compiler law.)*
+**§165-36 — WAVE STEP 0, PART 2: GLOB the scratch folder FOR THIS FUNCTION'S OWN PRIOR DRAFT, AND RE-RESOLVE ITS TU FROM THE CURRENT `asm/` TREE.** *(extends §160g/§71's "grep the callee set for an already-matched SIBLING" from `src/` to the wave scratch, and adds the staleness guard §161c's process note is missing. PROCESS, not a compiler law.)*
 
 Two rules, both earned on `func_8017F2D4`:
 
-1. **A function flagged "draft lost" often is not.** `find .run -name '*func_8017F2D4*'` returns FIVE byte-identical copies of the verified MATCH — `.run/wave1/func_8017F2D4.c`, `.run/wave3/func_8017F2D4/func_8017F2D4.c`, `.run/bank48/ov_SC01_005/`, `.run/bank51/ov_SC01_005/`, `.run/backlog_drafts/` — all sha1 `9fd76d10c5cfa9dc859b0ce51bb7bf78b8df05f3`. Re-deriving a 279-instruction jump-table body with a hand-placed cse barrier would have been pure waste. **Run the glob before you spend an agent**; wave 2's harness defect (`0ec7d4c05`) lost 21 drafts to a shared output dir, so "lost" in a backlog row means "not where the harness looked", not "gone".
-2. **Never trust a prior note's TU path or line numbers.** Those notes name `ov_SC01_005_jr_8017C340` as the destination TU and cite "TU:4164 splice / prototype at TU:3533". splat has since moved the function: the only two `.s` files repo-wide are under `..._jr_8017ED5C`, and the live splice is `src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c:3115` (prototype at :2721). `.run/jr48/wave1_ready.json` still records the old subdir. **Re-resolve the splice from `asm/` plus a fresh grep of `src/` every time; carry forward the notes' REASONING, never their coordinates.**
+1. **A function flagged "draft lost" often is not.** `find .run -name '*func_8017F2D4*'` returns FIVE byte-identical copies of the verified MATCH — `scratch:wave1/func_8017F2D4.c`, `scratch:wave3/func_8017F2D4/func_8017F2D4.c`, `scratch:bank48/ov_SC01_005/`, `scratch:bank51/ov_SC01_005/`, `scratch:backlog_drafts/` — all sha1 `9fd76d10c5cfa9dc859b0ce51bb7bf78b8df05f3`. Re-deriving a 279-instruction jump-table body with a hand-placed cse barrier would have been pure waste. **Run the glob before you spend an agent**; wave 2's harness defect (`0ec7d4c05`) lost 21 drafts to a shared output dir, so "lost" in a backlog row means "not where the harness looked", not "gone".
+2. **Never trust a prior note's TU path or line numbers.** Those notes name `ov_SC01_005_jr_8017C340` as the destination TU and cite "TU:4164 splice / prototype at TU:3533". splat has since moved the function: the only two `.s` files repo-wide are under `..._jr_8017ED5C`, and the live splice is `src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c:3115` (prototype at :2721). `scratch:jr48/wave1_ready.json` still records the old subdir. **Re-resolve the splice from `asm/` plus a fresh grep of `src/` every time; carry forward the notes' REASONING, never their coordinates.**
 
 **⚠ Provenance correction this earns.** §164-31 and §164-37 both state that `func_8017F2D4` is "banked ... 279/279 ... `50dd6b3c3`". **It is not.** `git show 50dd6b3c3 -- src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c` carries no hunk for it, and the TU still holds `INCLUDE_ASM("asm/ov_SC01_005/nonmatchings/ov_SC01_005_jr_8017ED5C", func_8017F2D4);` at line 3115. §164-37's "Status: PROMOTED" rests on ONE bank (`func_8017ED5C`), not two; §162g's "`match_one` MATCH — gate-blocked on TU plumbing, NOT yet banked" is still the true state.
 
@@ -14755,7 +14755,7 @@ Target shape — a `p + K` whose only consumer is a GTE macro a hundred instruct
 
 **THE LAW.** An address written INLINE in an `asm` operand list has no statement of its own, so `expand` emits it where the asm is. Assign it to a named local first and the def acquires a statement position and is emitted THERE — the ordinary §42 statement-placement law, reaching a construct you otherwise cannot place. Like §164-35 it is **per-ADDRESS**: name the one the target hoists, leave the siblings inline.
 
-**BYTE EVIDENCE.** `func_8017FE38` (ov_SC07_001, 239 ins, NEAR 3). `sv = p + 0xDC;` at the head of the body, then `gte_ldv3(sv, p + 0xE4, p + 0xEC)` reproduces the target's insn-9 `addiu $a0,$a1,0xDC` and leaves the other two adjacent to the macro. All three inline: **146 mismatched**; the one named: **59** (`.run/wave4/func_8017FE38/func_8017FE38.c:174`).
+**BYTE EVIDENCE.** `func_8017FE38` (ov_SC07_001, 239 ins, NEAR 3). `sv = p + 0xDC;` at the head of the body, then `gte_ldv3(sv, p + 0xE4, p + 0xEC)` reproduces the target's insn-9 `addiu $a0,$a1,0xDC` and leaves the other two adjacent to the macro. All three inline: **146 mismatched**; the one named: **59** (`scratch:wave4/func_8017FE38/func_8017FE38.c:174`).
 
 **⚠ MECHANISM — do not repeat the draft's 'sched1 gets a real live range to price'.** No `.lreg`/`.greg` was dumped and no priority was computed; statement placement explains the observation without invoking the scheduler. The placement is the measurement, the RTL story is unowned.
 
@@ -14771,7 +14771,7 @@ Target shape — a symbol address materialised in the BODY rather than swept up 
 
 **THE LAW.** sched1 will hoist an independent `lui`/`addiu` symbol-address pair to the top of its basic block, lengthening the pseudo's live range and re-pricing it. A zero-byte volatile asm placed **immediately before the defining statement** is a hard scheduling fence (L1820), so the pair stays where the source put it; the SHORTER allocno then flips local-alloc's block-quantity choice (`$t1` -> `$v1` here) and the argument registers cascade behind it (`p` -> `$a1`, `ot` -> `$a2`). §47/§158 lengthen a range to split a priority tie; this denies a hoist to shorten one.
 
-**Byte evidence.** `func_8017FE38` (ov_SC07_001): one `__asm__ volatile ("");` before `af = D_800AF648;` takes **59 -> 44 mismatched** (`.run/wave4/func_8017FE38/func_8017FE38.c:181-182`).
+**Byte evidence.** `func_8017FE38` (ov_SC07_001): one `__asm__ volatile ("");` before `af = D_800AF648;` takes **59 -> 44 mismatched** (`scratch:wave4/func_8017FE38/func_8017FE38.c:181-182`).
 
 **ATTRIBUTION — file law, restated because it is what found this.** `cc1 -fno-schedule-insns` reproduced the TARGET's allocation ⇒ **sched1**, not sched2 and not reload, owned the residual. That is §78/§80's attribution primitive and §164-49's prescription: run it before believing any allocation story, and never bank it as a new finding.
 
@@ -14791,7 +14791,7 @@ Target shape — ONE `andi 0xFFFF` in a block that uses the same `lhu`-loaded va
 
 **THE LAW** (read out of the pinned `combine.c`, not inferred). `force_to_mode`'s AND arm (`:5808-5818`) rewrites an AND's constant to `mask & INTVAL` — the bits its consumer actually needs — and then **deletes the AND entirely** when what is left equals that mask. The implicit `& 0xFFFF` of a HImode local therefore VANISHES at any use that is itself masked narrower: `y & 0x100` emits one `andi 0x100` and no `andi 0xFFFF`. **Only a use that needs all 16 bits — a store, an add, a wide compare — shows the extend.** Same arm, same consequence, at `0xFF` for a `u8` local.
 
-**Evidence.** `func_8017FE38` (ov_SC07_001): three SImode uses of one `lhu`-loaded `y`, one `andi 0xFFFF` (`asm/ov_SC07_001/nonmatchings/ov_SC07_001_jr_8017BEBC/func_8017FE38.s:184,190,199`); type matrix in `.run/wave4/func_8017FE38/f_*`.
+**Evidence.** `func_8017FE38` (ov_SC07_001): three SImode uses of one `lhu`-loaded `y`, one `andi 0xFFFF` (`asm/ov_SC07_001/nonmatchings/ov_SC07_001_jr_8017BEBC/func_8017FE38.s:184,190,199`); type matrix in `scratch:wave4/func_8017FE38/f_*`.
 
 **THE DIAGNOSTIC TELL — the repaired oracle.** When reading a target back to a declared width, tally only the **UNMASKED** SImode uses. A single `andi 0xFFFF` sitting among several `andi <small>` on ONE loaded value is a **HImode local**, not an `s32` carrying one hand-written mask — the small masks are the same variable, absorbed.
 
@@ -14821,7 +14821,7 @@ Target shape — ONE `andi 0xFFFF` in a block that uses the same `lhu`-loaded va
 **BYTE EVIDENCE — the two halves of ONE banked function, from character-identical source.** `func_80180C90` (ov_SC01_077, 160 ins, banked `043532b47`, `src/ov_SC01_077/ov_SC01_077_jr_80180B64.c:3116`). The body is an `if/else` whose arms carry the SAME switch written out twice (`:3128-3155` and `:3166-3193`, identical apart from the `goto` label name — §164-11's k-tables rule), and the two tables are structurally identical.
 * **Arm A stole; arm B did not.** A: table entries 4/6 = `0x80180D44`, both `beqz` and the `j` target `0x80180D48`, and `addu $a0,$s0,$zero` appears THREE times — at `0x80180D44` and in both slots (`asm/ov_SC01_077/nonmatchings/ov_SC01_077_jr_80180B64/func_80180C90.s:10,12,62-63,75-76,84-86`).
 * B: table entries 4/6 = `0x80180E5C` = the branch target — ONE address — with the fall-through `sll $v0,$v1,2` in the first slot and `nop` in the second (`:24,26,139-140,151-152,160-161`).
-* **The price is exactly one instruction, and it is not the copy.** Dispatch `beqz` through the shared head is **21** insns in arm A against **20** in arm B: the second steal costs nothing (it replaces a `nop`), and the whole delta is that arm A's `sll` was left at its own address instead of being eaten by the slot. A draft that reproduces arm B's shape in arm A reads as **LENGTH-DRIFT −1 with every later branch target shifted** — this function's earlier 116-mismatch attempt (`.run/backlog_drafts/func_80180C90.c`) has exactly that, `sll $v0,$v1,2` in arm A's slot, its diff re-aligning one slot off from that instruction onward (`.run/backlog.jsonl`, residual idx 26).
+* **The price is exactly one instruction, and it is not the copy.** Dispatch `beqz` through the shared head is **21** insns in arm A against **20** in arm B: the second steal costs nothing (it replaces a `nop`), and the whole delta is that arm A's `sll` was left at its own address instead of being eaten by the slot. A draft that reproduces arm B's shape in arm A reads as **LENGTH-DRIFT −1 with every later branch target shifted** — this function's earlier 116-mismatch attempt (`scratch:backlog_drafts/func_80180C90.c`) has exactly that, `sll $v0,$v1,2` in arm A's slot, its diff re-aligning one slot off from that instruction onward (`scratch:backlog.jsonl`, residual idx 26).
 
 **THE DIAGNOSTIC TELL.** Before writing C for a `jr` function, take the SET of addresses the tables name and the SET the branches name. **An address in the table but in no branch, sitting 4 bytes below an address that only branches name, is a stolen head insn — one arm, two entry points.** §161a's corollary rules the other direction (branch target that is not a table entry ⇒ plain `if/else`); this is the inverse, and it is not a case.
 
@@ -14842,7 +14842,7 @@ Target shape — ONE `andi 0xFFFF` in a block that uses the same `lhu`-loaded va
 
 **THE LAW.** `record_jump_equiv` (`tools/reference/gcc-2.7.2/cse.c:5791`) calls `record_jump_cond` (`:5839`), which merges the two operands of a taken `EQ` into ONE equivalence class for the remainder of the path. Inside the arm the switch value's register **is** the constant, so cse's cheapest-form lookup emits the compare against that register and no `li` is generated at all. Per §164-52 the equivalence survives until a label with >=2 jump references resets the table — it is a path property, not a block property. **Corollary, and the reason this is a trap:** §88c tells you a materialised constant proves nothing; this tells you the ABSENCE of a materialised constant proves nothing either. On an equality compare, neither operand form carries information about the source.
 
-**BYTE EVIDENCE.** `func_80183D68` (ov_SC03_118 / ov_SC03_119, 255 ins, MATCH). Both guarded compares are plain literals in the banked C — `func_801789AC(a0) == 1` and `func_8014CB58() == 3` — with the register operands supplied entirely by the dispatcher's own `beq $s0,$s2` / `addiu $v0,$zero,3; beq $s0,$v0`. Draft: `.run/wave4/func_80183D68/func_80183D68.c`. *(One sighting; the register assignment was read from the pre-bank `.s` and not re-confirmed after banking.)*
+**BYTE EVIDENCE.** `func_80183D68` (ov_SC03_118 / ov_SC03_119, 255 ins, MATCH). Both guarded compares are plain literals in the banked C — `func_801789AC(a0) == 1` and `func_8014CB58() == 3` — with the register operands supplied entirely by the dispatcher's own `beq $s0,$s2` / `addiu $v0,$zero,3; beq $s0,$v0`. Draft: `scratch:wave4/func_80183D68/func_80183D68.c`. *(One sighting; the register assignment was read from the pre-bank `.s` and not re-confirmed after banking.)*
 
 **THE DIAGNOSTIC TELL.** An `==`/`!=` compare against a **callee-saved** register inside an arm guarded by an equality test on that same register. Before writing `x == var`, ask what the guard proved about that register on this path: if a taken `beq` put a constant into its class, the source almost certainly says `== K`. Writing the register-to-register reading gives a source that cannot match and that no permutation recovers.
 
@@ -14865,7 +14865,7 @@ Target shape — ONE `andi 0xFFFF` in a block that uses the same `lhu`-loaded va
     *(u16*)(p+0x5E) = 0x1D;      /* above them -> floats into the earlier `lhu 0x5C`   */
     *(u16*)(p+0x62) = …;         /*   shadow, and the `lhu 0x12` slot stays a real nop */
 
-**BYTE EVIDENCE.** `func_80187400` (ov_SC02_027, 249 ins, gate-confirmed; draft `.run/wave4/func_80187400/func_80187400.c:83-84`). ⚠ **Winner-only, n=1** — the losing order is quoted in prose and **no probe survives** in `.run/wave4/func_80187400/`. ⚠ **Mechanism NOT isolated:** §135-4 predicts the same placement from the LUID tie-break alone ("a store written late in source SINKS"), with no aliasing edge required. The discriminator — grant `/s` to one side (§30a-1) so the edge drops, and see whether the store then floats — was not run. **Cite the prescription; do not cite the mechanism.**
+**BYTE EVIDENCE.** `func_80187400` (ov_SC02_027, 249 ins, gate-confirmed; draft `scratch:wave4/func_80187400/func_80187400.c:83-84`). ⚠ **Winner-only, n=1** — the losing order is quoted in prose and **no probe survives** in `scratch:wave4/func_80187400/`. ⚠ **Mechanism NOT isolated:** §135-4 predicts the same placement from the LUID tie-break alone ("a store written late in source SINKS"), with no aliasing edge required. The discriminator — grant `/s` to one side (§30a-1) so the edge drops, and see whether the store then floats — was not run. **Cite the prescription; do not cite the mechanism.**
 
 **DIAGNOSTIC TELL.** Your build leaves a real `nop` where the target fills a load-delay slot with an unrelated constant `sh`/`sw`, **and that store's base register appears nowhere in the load's address chain.** Do not reach for a pin or a `__asm__` fence — find the store in your source and move it BELOW the load whose slot the target uses. Reciprocal of §135-13 (the load moves; temp it above the stores) and of §135-4 (store↔store; move it earlier). Per §164-70 the lever only works while the edge stands: if either side is `/s`+varying against a non-`/s`+FIXED partner, there is no edge and source order buys nothing.
 
@@ -14923,7 +14923,7 @@ Target shape — a subtract whose three registers are all specific:
 * **`func_80183560`** — The `lhu`s in the target are combine's own force_to_mode rewrite of a sign_extend whose high half is dead — do NOT chase them with `u16` casts; the `s16` spelling produces them for
   *Why:* The PRESCRIPTION is right and already banked; the stated MECHANISM does not survive the RTL and would misroute the next agent. There is no sign_extend and no combine rewrite: `cc1 -dr` on this very function shows the copy loads expanding as a bare HImode move, `(set (reg:HI 154) (mem:HI (plus (reg 72) (const_int 2))))`, matched by `movhi_internal2`
 * **`func_80189340`** — L5 (prescription): the 14 prim stores MUST go through STRUCT types — plain `*(s32 *)(pp + 0x04)` casts re-load `rgb` twice and kill the match.
-  *Why:* BYTE-REFUTED, twice. (1) The agent never ran this A/B: its own scratch at .run/wave4/func_80189340/ (v1.c, a.c-j.c) only permutes statement order and adds the `c`/`cd` temps — every variant already spells the prim accesses as struct members, so no cast twin was ever compiled. (2) I ran it. Mechanically respelling all 30 `((PG4_80189340 *)pp)->f` / 
+  *Why:* BYTE-REFUTED, twice. (1) The agent never ran this A/B: its own scratch at scratch:wave4/func_80189340/ (v1.c, a.c-j.c) only permutes statement order and adds the `c`/`cd` temps — every variant already spells the prim accesses as struct members, so no cast twin was ever compiled. (2) I ran it. Mechanically respelling all 30 `((PG4_80189340 *)pp)->f` / 
 * **`func_80189340`** — Stated mechanism: "gcc-2.7.2 alias.c:true_dependence drops the dependence of a varying in-struct store on a fixed non-struct scalar" — i.e. the CSE outcome is produced by true_depe
   *Why:* Wrong file and wrong pass, checked against the pinned source at tools/reference/gcc-2.7.2/. (1) There is NO `alias.c` in gcc-2.7.2 — `ls tools/reference/gcc-2.7.2/alias.c` → no such file; alias.c first appears in gcc 2.8/egcs. (2) `true_dependence` is defined at `sched.c:817` and its ONLY callers in the tree are `sched.c:1924`, `loop.c:2779`, and `
 * **`func_80183D68`** — Source-level INTERLEAVE of two independent store chains is real, not scheduler noise — and the register split is the tell: when a `sw`-of-address lands between two `sh`-of-field st
@@ -15070,7 +15070,7 @@ Two functionally different programs, one instruction stream. `match_one` masks r
 2. For each entry, ask where it lands: `== an arm's start` ⇒ ordinary arm; `== arm_start+4` ⇒ §165-42's stolen head insn, **not** a case; `== the epilogue` ⇒ empty case (§162a2/§162a1 at the edges); **strictly interior** ⇒ **case fall-through, and the enclosing arm's case value is the one written first.**
 3. Cross-check with the `j`s: count arms ending in `j <epilogue>`. It must equal (number of arms with a `break`) − (1 if the last-emitted arm breaks). A missing `j` at an arm boundary that carries a table entry IS the fall-through.
 
-**BYTE EVIDENCE.** `func_8017EEEC` (ov_SC06_011, 108 ins). Target table `asm/ov_SC06_011/data/tail18.data.s:21-27`. Both C variants compiled on the pinned triple (`tools/bin/gcc-2.7.2-psx/cc1 -quiet -O2 -G0 -mips1 -mcpu=3000 -mgas -msoft-float -fgnu-linker`, maspsx `--aspsx-version=2.56 --expand-div`), `masked_diff.structured_diff` = 0 for both. The wave-5 draft `.run/wave6/func_8017EEEC/func_8017EEEC.c` (sha1 `baae6aba…`) is the first row and was blessed as a bankable MATCH by two independent agents and by `rtu_match`. *Scope: one function, both directions byte-measured; the mechanism (ADDR_VEC words are case labels, bodies in source order) is structural, not statistical.*
+**BYTE EVIDENCE.** `func_8017EEEC` (ov_SC06_011, 108 ins). Target table `asm/ov_SC06_011/data/tail18.data.s:21-27`. Both C variants compiled on the pinned triple (`tools/bin/gcc-2.7.2-psx/cc1 -quiet -O2 -G0 -mips1 -mcpu=3000 -mgas -msoft-float -fgnu-linker`, maspsx `--aspsx-version=2.56 --expand-div`), `masked_diff.structured_diff` = 0 for both. The wave-5 draft `scratch:wave6/func_8017EEEC/func_8017EEEC.c` (sha1 `baae6aba…`) is the first row and was blessed as a bankable MATCH by two independent agents and by `rtu_match`. *Scope: one function, both directions byte-measured; the mechanism (ADDR_VEC words are case labels, bodies in source order) is structural, not statistical.*
 
 *(NEW; evidence: byte-probed; from `func_801805D4`)*
 
@@ -15086,7 +15086,7 @@ The check, verbatim (`tools/match_one.py:71-75`):
 
 **THE LAW.** A draft that spells `#include "common.h"` anywhere — including inside a `/* */` header block — satisfies the test, the prepend is suppressed, and cc1 compiles a TU with no scalar types at all. The diagnostic is a `CC1 FAIL` in which `s32`/`s16`/`u32` **and every parameter and local** are "undeclared (first use this function)" — which reads as an `engine_types` / §163a declaration-conflict problem and has nothing whatever to do with the body.
 
-**BYTE EVIDENCE** (vet-time, pinned triple, `func_801805D4`, ov_SC07_006 / `jr_8017BEBC`). Shipped draft `.run/wave6/func_801805D4/func_801805D4.c`, which paraphrases the directive → **MATCH (212 ins)**. The SAME file with one comment word changed — `(via its common.h include ->` → `(via its #include "common.h" ->`, **no code touched** → **CC1 FAIL**: `t.c:131: parse error before 't'`, `:133: 's32' undeclared`, `:135: 't' undeclared`, `:136: 'u' undeclared`, `:136: 's16' undeclared`, `:136: 'arg1' undeclared`.
+**BYTE EVIDENCE** (vet-time, pinned triple, `func_801805D4`, ov_SC07_006 / `jr_8017BEBC`). Shipped draft `scratch:wave6/func_801805D4/func_801805D4.c`, which paraphrases the directive → **MATCH (212 ins)**. The SAME file with one comment word changed — `(via its common.h include ->` → `(via its #include "common.h" ->`, **no code touched** → **CC1 FAIL**: `t.c:131: parse error before 't'`, `:133: 's32' undeclared`, `:135: 't' undeclared`, `:136: 'u' undeclared`, `:136: 's16' undeclared`, `:136: 'arg1' undeclared`.
 
 **BLAST RADIUS — the same defect is on a second rung of the ladder.** `tools/reloc_verify.py:71` carries the identical `if '#include "common.h"' not in src:` inside `build_object()` (the §88f relocation gate), so a draft that trips `match_one` trips `reloc_verify` the same way and for the same reason.
 
@@ -15119,7 +15119,7 @@ Target shape — a magic-multiply quotient joined to a running total, with a 16-
     pan + (s32)out1.x / 20;               -> 32 ins  (IDENTICAL — the cast is inert)
     s32 xv = out1.x; pan + xv / 20;       -> 30 ins  (no shortening at all)
 
-**Byte evidence.** All on the pinned triple. `func_801832F8` (ov_SC02_041), the agent's own isolators re-run: `.run/wave6/func_801832F8/dbg/isolate.c` (`s32 pan`, pinned) 35 ins with `sll/sra` on the quotient; `isolate2.c` (`s16 pan`, same pin) 35 ins with `sll/sra` on the sum; `isolate3.c` (`s32 pan`, unpinned) 32 ins, same shape as isolate — **the pin is not the variable.** Controls `.../vet832F8/cA,cB,cC,cD` give the table above; `cD` (`/16`) confirms the power-of-two path (§164-04) carries no residue because the `sra` already leaves the value in range. Target anchor: `asm/ov_SC02_041/nonmatchings/ov_SC02_041_jr_8017BEBC/func_801832F8.s` at 801833C4-801833D8 (`pan`) and 80183454-80183464 (`vol`, the same shape with `sll` alone for a sign test) — **both accumulators in this function are `s16`.**
+**Byte evidence.** All on the pinned triple. `func_801832F8` (ov_SC02_041), the agent's own isolators re-run: `scratch:wave6/func_801832F8/dbg/isolate.c` (`s32 pan`, pinned) 35 ins with `sll/sra` on the quotient; `isolate2.c` (`s16 pan`, same pin) 35 ins with `sll/sra` on the sum; `isolate3.c` (`s32 pan`, unpinned) 32 ins, same shape as isolate — **the pin is not the variable.** Controls `.../vet832F8/cA,cB,cC,cD` give the table above; `cD` (`/16`) confirms the power-of-two path (§164-04) carries no residue because the `sra` already leaves the value in range. Target anchor: `asm/ov_SC02_041/nonmatchings/ov_SC02_041_jr_8017BEBC/func_801832F8.s` at 801833C4-801833D8 (`pan`) and 80183454-80183464 (`vol`, the same shape with `sll` alone for a sign test) — **both accumulators in this function are `s16`.**
 
 **THE DIAGNOSTIC TELL.** A magic-multiply quotient with a `sll 16 ; sra 16` pair on ONE side of the following `addu`/`subu`, count-neutral. **Read which side.** Extension on the SUM ⇒ the accumulator is a `short`; declare it `s16` and assign to it. Extension on the QUOTIENT ⇒ the accumulator is an `int`. Neither ⇒ the dividend reached the division through a named `s32` local. Do not reach for pins, `(s32)` casts or the permuter — the cast is provably inert and the width is one character of source.
 
@@ -15184,7 +15184,7 @@ Target shape — a store and a later load through ONE base pseudo at two constan
 
 `memrefs_conflict_p` (`:613`) is the first conjunct of the **second** term only. So on §16Z's rows 1-3 — two distinct symbols, `$sp+K` vs a symbol, and **the same base register at two constant offsets whose byte ranges are disjoint** — the second term is dead outright, and **no `/s` grant, no statement order, no register pin and no scope/reuse edit can create the edge**: the `/s` clause only ever *removes* one. The first term is the only remaining door, and it is a **CONJUNCTION**. `sched.c`'s own header comment says it (`:768-771`): *"If both memory references are volatile, then there must always be a dependence between the two references, since their order can not be changed. A volatile and non-volatile reference can be interchanged though."*
 
-**BYTE EVIDENCE — the full 2×2, re-verified at vet time from the objects on disk** (`func_801874C0`, ov_SC03_014, 241 ins; `.run/wave4/func_801874C0/w_*/func_801874C0/t.o`, pinned triple, every variant 241 ins):
+**BYTE EVIDENCE — the full 2×2, re-verified at vet time from the objects on disk** (`func_801874C0`, ov_SC03_014, 241 ins; `scratch:wave4/func_801874C0/w_*/func_801874C0/t.o`, pinned triple, every variant 241 ins):
 
 | spelling | `objdump` lines differing from the no-volatile baseline |
 |---|---|
@@ -15217,7 +15217,7 @@ Target shape — a store and a later load through ONE base pseudo at two constan
 
 **Corollary — the frame is a two-ended pseudo-BIRTH oracle.** Ascending regno + `expand` minting in source order ⇒ the LOWEST spill slot belongs to the earliest-born pseudo (in an arg-spilling function, the incoming-argument pseudo) and the HIGHEST to whatever pass minted last; after expand only `loop.c` mints (§147-CORRECTED A). *A value the target spills at the TOP of the block therefore cannot be a declared local at all.*
 
-**BYTE EVIDENCE** (`.run/wave6/func_8017C294/`, pinned `cc1 -O2 -G0 -mips1 -mcpu=3000`; two drafts, one formula):
+**BYTE EVIDENCE** (`scratch:wave6/func_8017C294/`, pinned `cc1 -O2 -G0 -mips1 -mcpu=3000`; two drafts, one formula):
 - `dmp_fas/`: declared aggregates `32+32+32+8+8 = 112` (every scalar is a register candidate and contributes 0), `grep -c 'ST_REGS or none' t.i.lreg` = **16**, `t.cc1.s` = `.frame $sp,312,$31 # vars= 256` = `112 + 8×(16 orphans + 2 real spills)`, exact.
 - `dmp_base/` (same body plus `s32 pad[4]`): declared **128**, orphans **14**, same `vars= 256` = `128 + 8×(14+2)`. Different split, same arithmetic.
 
@@ -15231,13 +15231,13 @@ Target shape — a store and a later load through ONE base pseudo at two constan
 
 **THE LAW.** A pseudo whose insns die in **cse / loop / cse2 / jump** is recounted to **zero** by the later flow pass and can never take a slot. A pseudo whose insns die in **combine** keeps its pre-combine count forever and is slotted. **The recipe's real precondition is not 'memory' — memory is what makes the deletion a COMBINE deletion** (there is a load for the widening to fold into). A redundant copy, an alias of a parameter, or a register-sourced short is killed by cse, *upstream of the count*, which is why no amount of retyping buys frame from it.
 
-**TWO RESIDUES, ONE OUTCOME.** §165-03 says the orphan 'appears in no insn in `-dc`'s combine dump'; §147-B-corrected says combine leaves `(use (reg)) + REG_DEAD`. **Both forms exist in one function** (`.run/wave6/func_8017C294/dmp_fas/`, 16 orphans):
+**TWO RESIDUES, ONE OUTCOME.** §165-03 says the orphan 'appears in no insn in `-dc`'s combine dump'; §147-B-corrected says combine leaves `(use (reg)) + REG_DEAD`. **Both forms exist in one function** (`scratch:wave6/func_8017C294/dmp_fas/`, 16 orphans):
 - **`(use)` form, 14 of 16** — `distribute_notes` has a `REG_DEAD` note with no home and plants a bare `(use)` (`combine.c:10835-10847`, §36). `t.i.combine:396` = `(insn 719 191 193 (use (reg:SI 147)) -1 (nil)` with `(expr_list:REG_DEAD (reg:SI 147)` on the next line; `t.i.lreg` = `Register 147 used 4 times across 1 insns in block 4; ST_REGS or none.`
 - **Ghost form, 2 of 16** — nothing survives at all. Pseudos 103/104 (the head `ws`/`hs`) appear as `(set (reg:SI 103) (ashift …))` + `(ashiftrt (reg:SI 103) 16)` in `t.i.cse2:200-206` and `t.i.jump:65-71`, appear **nowhere** in `t.i.combine`, and still print `Register 103 used 2 times across 2 insns in block 0; dies in 0 places; ST_REGS or none.` — a count for two insns that no longer exist.
 
 ⇒ **the `(use)` is not what keeps the count alive; flow banked the count before combine ran.** The `(use)` matters only in that it carries no constraints, so `regclass` (after combine) records no class for either form, the all-zero cost vector converges on `ST_REGS`, and §165-03's allocation story runs unchanged.
 
-**BYTE EVIDENCE.** Five dumps under `.run/wave6/func_8017C294/`: `grep -c 'ST_REGS or none' t.i.lreg` = 14 / 16 / 16 / 14 / 16 (`dmp_base`, `dmp_fas`, `dmp_m2`, `dmp_s9`, `dmp_zbss`) against `grep -c '(use (reg' t.i.combine` = 28 / 30 / 30 / 28 / 30 — a **constant offset of 14** (the call-argument and return `(use)`s) ⇒ **+1 orphan ⇔ +1 planted `(use)`**, five bodies, one function.
+**BYTE EVIDENCE.** Five dumps under `scratch:wave6/func_8017C294/`: `grep -c 'ST_REGS or none' t.i.lreg` = 14 / 16 / 16 / 14 / 16 (`dmp_base`, `dmp_fas`, `dmp_m2`, `dmp_s9`, `dmp_zbss`) against `grep -c '(use (reg' t.i.combine` = 28 / 30 / 30 / 28 / 30 — a **constant offset of 14** (the call-argument and return `(use)`s) ⇒ **+1 orphan ⇔ +1 planted `(use)`**, five bodies, one function.
 
 **DIAGNOSTIC TELL.** You added a narrow memory value and `vars` did not move: find out **which pass ate it**, not which type it had. `grep -n 'reg:SI N' t.i.cse2 t.i.combine t.i.lreg` — absent from `t.i.cse2` onward ⇒ cse killed it, the count went with it, no slot exists at any spelling; present in `t.i.cse2`, absent from `t.i.combine`, still printed in `t.i.lreg` ⇒ ghost form, the slot is already yours.
 
@@ -15355,7 +15355,7 @@ The last row is the discriminator: the **signed compare** is the trigger, not th
 * **476 / 476** `asm/**/nonmatchings/<stem>/` dirs holding `.s` resolve to an existing `src` file. The only non-conforming `asm` dirs are `*/data/` (rodata carves) and `asm/header.s` — neither holds a function stub.
 * **4,153 / 4,153** `src/**/*.c` stems are unique repo-wide ⇒ **the stem alone is a sufficient key.** You do not need the overlay component to resolve the TU, which is what makes the ordinal-free phrasing safe across both shapes.
 
-**⚠ AUTHORITATIVE ≠ DURABLE (see §165-36 rule 2).** The oracle binds the **current** `asm/` tree to the **current** `src/` tree. A subdir recorded in a note, a backlog row or a `.run/*_ready.json` is a *stale* path, not an oracle — splat moved `func_8017F2D4` from `…_jr_8017C340` to `…_jr_8017ED5C` and `.run/jr48/wave1_ready.json` still carries the old one. Re-glob `asm/**/nonmatchings/*/<fn>.s` before deriving anything.
+**⚠ AUTHORITATIVE ≠ DURABLE (see §165-36 rule 2).** The oracle binds the **current** `asm/` tree to the **current** `src/` tree. A subdir recorded in a note, a backlog row or a `scratch:*_ready.json` is a *stale* path, not an oracle — splat moved `func_8017F2D4` from `…_jr_8017C340` to `…_jr_8017ED5C` and `scratch:jr48/wave1_ready.json` still carries the old one. Re-glob `asm/**/nonmatchings/*/<fn>.s` before deriving anything.
 
 **THE DIAGNOSTIC TELL.** You are about to splice, and the path in the prose has a *different* stem from the `--asm-subdir` you were handed ⇒ the prose is wrong, every time (a name grep hits callers and prototypes in sibling TUs and reads identical to a destination hit). One-line check, no build: `ls src/$(dirname <asm_subdir_relative_to_nonmatchings>)`— or simply `find src -name "$(basename <asm-subdir>).c"`, which is unambiguous because stems are unique.
 
@@ -15413,7 +15413,7 @@ So the rule is **"break the pin run as EARLY as the target needs"**, not "launde
 
 **⚠ BOUND ON L2465, recorded because the one-liner mispredicts this shape.** The levered copy does **not** ride the pin in prologue order — in the `cc1 -dS` stream it lands BELOW the arg setup — and the deletion is **cse**'s, not combine's. Read L2465 as naming the pin, not as describing the mechanism.
 
-**BYTE EVIDENCE.** `func_8017F76C` (ov_SC02_026, 154 ins, MATCH, clean standalone compile, no pins, no permuter; draft + dumps at `.run/wave4/func_8017F76C/`, header L38-L92). The source half was re-verified at vetting time against `tools/reference/gcc-2.7.2/sched.c:3186-3213`. Second natural instance: the §160g STEP-0 sibling `func_80181F88` (`src/ov_SC03_098/ov_SC03_098_jr_8017D898.c:5153`) carries the same odd-looking leading copy as its first line — **reading a sibling's weird first line beat every scheduler analysis on this function.**
+**BYTE EVIDENCE.** `func_8017F76C` (ov_SC02_026, 154 ins, MATCH, clean standalone compile, no pins, no permuter; draft + dumps at `scratch:wave4/func_8017F76C/`, header L38-L92). The source half was re-verified at vetting time against `tools/reference/gcc-2.7.2/sched.c:3186-3213`. Second natural instance: the §160g STEP-0 sibling `func_80181F88` (`src/ov_SC03_098/ov_SC03_098_jr_8017D898.c:5153`) carries the same odd-looking leading copy as its first line — **reading a sibling's weird first line beat every scheduler analysis on this function.**
 
 *(SHARPENS — sharpens §164-24 / §16x 'THE PLUS/MINUS CONSTANT MIRROR' (L12384-12405), incl. "A MINUS whose constant is FIRST comes back through the `varsign == -1` code flip (:3766) to the sam; evidence: byte-probed; from `func_8017F76C`)*
 
@@ -15458,7 +15458,7 @@ Then compare **the entire `.text` section byte-for-byte** and set-compare `objdu
 
 **THE LAW.** Because the splice replaces the stub *in place*, the candidate's function occupies the same byte range the original asm did — **no size shift exists, so the collateral check collapses to exact `.text` equality with no addend allowance to reason about.** And because the baseline's bytes ARE the shipped code as assembled, the body comparison is against the game, not against the `.s` text, with relocation ENTRIES (symbol + type) directly comparable — closing the wrong-`jal`-target (§81), wrong-`%lo`-symbol/addend (§84) and wrong-`D_`-symbol (§87) classes in one diff. Neutralising the stub throws all of that away.
 
-**BYTE EVIDENCE.** `func_8017F9AC` (ov_SC07_006, 275 ins), artefacts at `.run/wave6/func_8017F9AC/insitu/`: `base.text.bin` and `tu.text.bin` are both **31,064 bytes, sha1 `0cacfe12d5774ea408d822fec2e923ecda49bb19`** — the whole TU `.text` identical spliced-vs-baseline, all 44 neighbour functions included; `relocs.txt` shows the function's 30 relocations agreeing symbol-for-symbol (11 `D_` globals as HI16/LO16 pairs, 4× `R_MIPS_26 func_8004787C`, 2× internal `R_MIPS_26 .text`); `cc1.err` carries **only** the TU's pre-existing `conflicting types for built-in function memcpy` at :2305 — §165-13's warning-visibility check satisfied, zero new diagnostics.
+**BYTE EVIDENCE.** `func_8017F9AC` (ov_SC07_006, 275 ins), artefacts at `scratch:wave6/func_8017F9AC/insitu/`: `base.text.bin` and `tu.text.bin` are both **31,064 bytes, sha1 `0cacfe12d5774ea408d822fec2e923ecda49bb19`** — the whole TU `.text` identical spliced-vs-baseline, all 44 neighbour functions included; `relocs.txt` shows the function's 30 relocations agreeing symbol-for-symbol (11 `D_` globals as HI16/LO16 pairs, 4× `R_MIPS_26 func_8004787C`, 2× internal `R_MIPS_26 .text`); `cc1.err` carries **only** the TU's pre-existing `conflicting types for built-in function memcpy` at :2305 — §165-13's warning-visibility check satisfied, zero new diagnostics.
 
 **DIAGNOSTIC TELL — and it discriminates the failure, not just detects it.** One extra TU compile. Read the two shapes apart: **`.text` differs only INSIDE your function's range** ⇒ ordinary codegen, go back to the diff. **`.text` differs OUTSIDE it** ⇒ your probe layer changed the declaration environment (§8d/§161c) and the function's own bytes may be perfect — the class L9405 says 'the target function's own bytes cannot show'. Spend it on any draft where a wrong `%lo` or a file-scope collision would cost a gate cycle.
 
@@ -15510,7 +15510,7 @@ Target shape — count-neutral, one register, on a mask of a still-live operand:
 
 **DECLARATION ORDER IS NOT THE KNOB — negative control.** Six spellings of a separate `sv` local (declared first / mid / last in the block, assigned at the load, assigned after the `u0` store, block-scoped inside the `if`) give **`.text` byte-identical across all of them** — 4 mismatched every time. Only the reuse closes it, 4 -> 0. Second instance of §67's 'declaration order is likewise inert', now at HImode and in a call-free leaf. (A seventh probe that moves the ASSIGNMENT rather than the declaration costs 27 — that is §42 statement placement, a different axis; do not conflate them.)
 
-**BYTE EVIDENCE.** `func_8017FE38` (ov_SC07_001, 239 ins, banked at `src/ov_SC07_001/ov_SC07_001_jr_8017BEBC.c:3976`). Drop-one ablation against the banked body on the pinned triple: fresh `sv` = **4 mismatched at 239 ins**; `tp` reuse = **MATCH**. Permutation set `.run/wave4/func_8017FE38/S1…S6.c` (S1/S2/S3/S5/S6 identical `.text`).
+**BYTE EVIDENCE.** `func_8017FE38` (ov_SC07_001, 239 ins, banked at `src/ov_SC07_001/ov_SC07_001_jr_8017BEBC.c:3976`). Drop-one ablation against the banked body on the pinned triple: fresh `sv` = **4 mismatched at 239 ins**; `tp` reuse = **MATCH**. Permutation set `scratch:wave4/func_8017FE38/S1…S6.c` (S1/S2/S3/S5/S6 identical `.text`).
 
 **THE DIAGNOSTIC TELL.** Count-neutral, one register, on a value produced by masking a still-live operand: if YOUR register is the operand's and the TARGET's is one a nearby store has just freed, you manufactured an allocno. Do not permute the declaration block and do not pin — rename the assignment onto the dead temp.
 
@@ -15576,7 +15576,7 @@ Target shape — count-neutral, one register, on a mask of a still-live operand:
 
 **THE LAW.** The parameter's allocno is seeded with a copy preference for its incoming hard register off the prologue's `(set pseudo (reg 4))` (§164-64's citation, `global.c:1535-1619`). Reassign the parameter and both roles share ONE pseudo, so it holds `$4` for its entire life and the recomputed value can never reach `$s0`. Two named variables give two allocnos, and the second is then free to take the register of the anonymous left-operand temp that must survive call 2 — which is what puts the accumulation's result in the same `$s0` the park used.
 
-**BYTE EVIDENCE** (vet-time, pinned triple; `func_801805D4`, ov_SC07_006, 212 ins; base `.run/wave6/func_801805D4/func_801805D4.c`). Baseline with a separate `s32 u` → **MATCH 212**. Delete `u` and reassign the parameter `t` instead, nothing else changed → **mine=212, target=212, 76 mismatched, class `REGALLOC-PERM`, sig `$a0>$s0,$a1>$a0,$a2>$a1,$a3>$a2,$t0>$a3,$t1>$t0,$t2>$t1,$t3>$t2`**. Objdump of both builds at offset `0x128` isolates the single causal instruction: baseline `addu s0,s0,v0`, reassigned `addu a0,s0,v0`; everything downstream is that one register shift propagating through first-fit.
+**BYTE EVIDENCE** (vet-time, pinned triple; `func_801805D4`, ov_SC07_006, 212 ins; base `scratch:wave6/func_801805D4/func_801805D4.c`). Baseline with a separate `s32 u` → **MATCH 212**. Delete `u` and reassign the parameter `t` instead, nothing else changed → **mine=212, target=212, 76 mismatched, class `REGALLOC-PERM`, sig `$a0>$s0,$a1>$a0,$a2>$a1,$a3>$a2,$t0>$a3,$t1>$t0,$t2>$t1,$t3>$t2`**. Objdump of both builds at offset `0x128` isolates the single causal instruction: baseline `addu s0,s0,v0`, reassigned `addu a0,s0,v0`; everything downstream is that one register shift propagating through first-fit.
 
 ⚠ **The producing note's own mechanism is byte-refuted — do not repeat it.** It reads "forced into a callee-saved reg for the WHOLE function → prologue `addu $s0,$a0,$zero` and a first loop `mult $v0,$s0`." The fused build emits **no prologue parameter copy at all**, its count is **identical**, and **all three** of its loops read `mult $v0,$a0`: the fused pseudo keeps `$a0`, it does not migrate to `$s0`. The prescription's direction is right; the register and the phantom extra instruction are not.
 
@@ -15616,7 +15616,7 @@ Target shape — one function, one callee, one argument, the two halves 0x18 byt
 
 **THE LAW.** The copy is deleted by cse, and **cse's block runs label to label**: `cse_end_of_basic_block` scans `while (p && GET_CODE (p) != CODE_LABEL)` (`tools/reference/gcc-2.7.2/cse.c:8039`). A `JUMP_INSN` is not a terminator, so the **not-taken side of every conditional branch is still inside the parameter's own cse block** — which is sound, that side has exactly one predecessor path. Inside it the incoming hard reg still carries the value, the arg-setup `(set (reg $4) (parm-pseudo))` is redundant, and nothing is emitted. At the first `CODE_LABEL` the table resets (§48-B's EBB rule, stated there for copies you need to *survive* — this is the same boundary read for copies that get *deleted*) and every later call must materialise `move $a0,$sN`. **§164-61's exemption is therefore wider than its own prose: it covers every call between function entry and the first label, however many conditional branches sit in between.**
 
-**BYTE EVIDENCE** (`func_80181500`, ov_SC03_107, 212 ins, `match_one` MATCH ×3; `.run/wave6/func_80181500/{func_80181500.c,cc1.s}`). The draft declares `extern void func_80131C78(s32 a0);` and calls it with one argument at **four** sites. cc1 emits the first (`cc1.s:33` → `0x80181524`) with **no arg setup at all**, and all three later ones (`cc1.s:222`, `:352`, and `func_8012B030` at `:359`) with `move $4,$16` in the `jal` delay slot. Same function, same callee, same argument — the only variable is which side of `$L2`/`$L25` the call sits on. This is a **second overlay and a second callee** for §164-61, whose evidence was `func_80186C4C`/`func_8012C218` alone; and note §164-61's own listing already shows `bgtz v0,0x38` at idx 8 with the exempt `jal` at idx 10 — its exemplar was always the fall-through case its prose calls "the entry block."
+**BYTE EVIDENCE** (`func_80181500`, ov_SC03_107, 212 ins, `match_one` MATCH ×3; `scratch:wave6/func_80181500/{func_80181500.c,cc1.s}`). The draft declares `extern void func_80131C78(s32 a0);` and calls it with one argument at **four** sites. cc1 emits the first (`cc1.s:33` → `0x80181524`) with **no arg setup at all**, and all three later ones (`cc1.s:222`, `:352`, and `func_8012B030` at `:359`) with `move $4,$16` in the `jal` delay slot. Same function, same callee, same argument — the only variable is which side of `$L2`/`$L25` the call sits on. This is a **second overlay and a second callee** for §164-61, whose evidence was `func_80186C4C`/`func_8012C218` alone; and note §164-61's own listing already shows `bgtz v0,0x38` at idx 8 with the exempt `jal` at idx 10 — its exemplar was always the fall-through case its prose calls "the entry block."
 
 **DIAGNOSTIC TELL.** Before reading arity out of a `jal` delay slot, find the **first `CODE_LABEL`** in the target `.s` — the lowest address any branch or jump names. A bare-`nop` `jal` **above** that address is arity-SILENT: take the arity from the destination TU (§166), a sibling overlay, or a later call site, and do **not** buy the §17a-1 `((void (*)(void))f)()` cast to explain it. Only a bare `nop` on a `jal` **below** the first label is evidence, and only if `$a0` has not been re-materialised in between.
 
@@ -15634,7 +15634,7 @@ Target shape — one function, one callee, one argument, the two halves 0x18 byt
 
 **THE LAW.** The §49-variant S2 kill is zero-byte **only when the shared pseudo's MODE matches the value's**. Declared `u16`, every set is HImode, combine's `reg_nonzero_bits` union (`combine.c:718-788`, §162b1) stays inside 0xFFFF and nothing re-widens or re-ranks; declared `s32` — one token, nothing else touched — the function repermutes. **Take the width off the lvalue the value is stored back into, never off the arithmetic.** The correction §162b1 would have you make (split it per arm) is the one edit you must not make: splitting restores `reg_n_sets == 1` and the boost with it.
 
-**BYTE EVIDENCE** (`func_80181948`, ov_SC01_077, 132 ins, `match_one` MATCH; probes and harness in `.run/wave6/func_80181948/`, generator `mk3.py`). One function-scope `u16 t` written in case 0 (`t = state + 1; *(u16*)(a0+0x34) = t;`) and case 1 (`t = *(u16*)(a0+0x34) + 1; …`) ⇒ two sets ⇒ no boost ⇒ **132/0 MATCH**, and `state` moves `$a2`→`$a1` for free. `t3_s32temp.c`, identical but for `u16 t` → `s32 t`: **131 ins, 113 mismatched.** Reusing the function's existing `s32 v0` for the same bump (`t2_reusev0.c`): the same **131/113**. Measured NULLs on the same base, all 132/6 — per-arm block scope, memory re-read, decl-order swap, an extra dummy local, `+=`, `<= 0x170`, a `$2` pin. `register u16 state __asm__("$5")` buys the REGISTER only and leaves the 2-insn swap (132/2), consistent with §164-50: the pin was on the mis-allocated value, not on the boosted insn's dest.
+**BYTE EVIDENCE** (`func_80181948`, ov_SC01_077, 132 ins, `match_one` MATCH; probes and harness in `scratch:wave6/func_80181948/`, generator `mk3.py`). One function-scope `u16 t` written in case 0 (`t = state + 1; *(u16*)(a0+0x34) = t;`) and case 1 (`t = *(u16*)(a0+0x34) + 1; …`) ⇒ two sets ⇒ no boost ⇒ **132/0 MATCH**, and `state` moves `$a2`→`$a1` for free. `t3_s32temp.c`, identical but for `u16 t` → `s32 t`: **131 ins, 113 mismatched.** Reusing the function's existing `s32 v0` for the same bump (`t2_reusev0.c`): the same **131/113**. Measured NULLs on the same base, all 132/6 — per-arm block scope, memory re-read, decl-order swap, an extra dummy local, `+=`, `<= 0x170`, a `$2` pin. `register u16 state __asm__("$5")` buys the REGISTER only and leaves the 2-insn swap (132/2), consistent with §164-50: the pin was on the mis-allocated value, not on the boosted insn's dest.
 
 **⚠ THE MECHANISM IS A HYPOTHESIS — do not repeat the originating note's version.** It reads "the s32 temp forces the zero-extend back and wrecks the dispatch". The length went **down** by one, so a re-materialised `andi` is not what happened; 113 mismatched at LENGTH-DRIFT −1 is §164-48's declared-width **allocno re-ranking** signature. No `-dl`/`-dS` was taken of the `s32` build. Ship the precondition, not the story.
 
@@ -15689,7 +15689,7 @@ Target shape — two computed arms updating ONE memory cell by ±K, the tail alr
 
 Duplicating the store hands the BASE POINTER one extra `REG_N_REFS` at allocation time: `jump_optimize (…, JUMP_CROSS_JUMP, …)` runs after reload (pass order, §45-B), so the second `sh` is real to `global.c:594 allocno_compare` and is refunded before `final`. This is **§48-A1's rule applied to a store's BASE instead of a local's VALUE**, and **§164-32's zero-byte ref-boost run subtractively** — collapse to the join to LOWER the base, duplicate into the arms to RAISE it. *(The refs reading is INFERENCE: no `-dl`/`-dg` dump was taken. What is measured is the direction and the zero length cost.)*
 
-**BYTE EVIDENCE** — `func_80183834` (ov_SC01_077, 135 ins, banked `src/ov_SC01_077/ov_SC01_077_jr_80183324.c:3357`, TU has 0 remaining `INCLUDE_ASM`). Every probe preserved under `.run/wave6/func_80183834/`; **`base.c` → `varO.c` is a one-hunk diff whose only change is the store spelling**:
+**BYTE EVIDENCE** — `func_80183834` (ov_SC01_077, 135 ins, banked `src/ov_SC01_077/ov_SC01_077_jr_80183324.c:3357`, TU has 0 remaining `INCLUDE_ASM`). Every probe preserved under `scratch:wave6/func_80183834/`; **`base.c` → `varO.c` is a one-hunk diff whose only change is the store spelling**:
 
 | spelling | file | result |
 |---|---|---|
@@ -15729,7 +15729,7 @@ Duplicating the store hands the BASE POINTER one extra `REG_N_REFS` at allocatio
 
 So **`if (C) { P; return X; } Q; return Y;` emits Q-then-P**, branch-if-`C` to P, and **P — the arm you wrote FIRST — is the epilogue-adjacent block with no `j`.** Put the target's no-jump arm **inside the `if`**, never after it. **The spelling is inert:** `… return Y;` and `… else { return Y; }` are byte-identical, both ways round; only WHICH arm is the then-arm moves anything.
 
-**Byte evidence — `func_80187130` (ov_SC06_018, 86 ins, banked `874f942fe`, `src/ov_SC06_018/ov_SC06_018_jr_80186270.c:3243`).** Five variants through the pinned triple, re-run at vetting (`cpp / cc1-2.7.2 -O2 -G0 -mips1 -mcpu=3000 / maspsx / as`; probe artifacts `.run/match/func_80187130.246967/` (not kept) and `.242624/`):
+**Byte evidence — `func_80187130` (ov_SC06_018, 86 ins, banked `874f942fe`, `src/ov_SC06_018/ov_SC06_018_jr_80186270.c:3243`).** Five variants through the pinned triple, re-run at vetting (`cpp / cc1-2.7.2 -O2 -G0 -mips1 -mcpu=3000 / maspsx / as`; probe artifacts `scratch:match/func_80187130.246967/` (not kept) and `.242624/`):
 
 | spelling | cc1 `.s` layout | verdict |
 |---|---|---|
@@ -15788,7 +15788,7 @@ Target shape — ONE narrow load mid-block, an if/else that bumps the field by t
 
 **This shape needs BOTH fixes at once**, which is exactly why the single-axis sweeps stall: §136g-15's hoist alone gives you (a), §165-06's operator table alone gives you (b).
 
-*(SHARPENS — sharpens §136g rule 15, §165-06/§164-XX, §49; evidence: byte-probed, three measured cells on one function (variants under `.run/wave4/func_801874C0/`); the 201/12 cells were **not** re-run at vet time; from `func_801874C0`)*
+*(SHARPENS — sharpens §136g rule 15, §165-06/§164-XX, §49; evidence: byte-probed, three measured cells on one function (variants under `scratch:wave4/func_801874C0/`); the 201/12 cells were **not** re-run at vet time; from `func_801874C0`)*
 
 *(SHARPENS — sharpens L1808-1815 register-resident `short` truthiness bullet (sll 16 + branch; contrasts s16 vs int ONLY — no u16 arm), §164-30 (L12507) `sll $aN,$aN,16` in place at a truthine; evidence: byte-probed; from `func_80187F2C`)*
 
@@ -15814,7 +15814,7 @@ Target shape — ONE narrow load mid-block, an if/else that bumps the field by t
 
 **And the miss is not opcode-only.** The `u16` spelling also hoists the `lhu` above the neighbouring `lw` and swaps the two `addu`s with it — **~5 mismatched instructions at LENGTH-DRIFT 0**, which reads like a §135-4/§49 scheduling residual and is not one.
 
-**BYTE EVIDENCE** (`func_80187F2C`, ov_SC03_118, 56 ins, banked at `src/ov_SC03_118/ov_SC03_118_jr_801863CC.c:3937`). Target read off the SHA1-green object, `mipsel-linux-gnu-objdump -d build/ov_SC03_118/ov_SC03_118.elf` @ `0x80187F80-0x80187F98`. Controlled A/B on the pinned triple, the two files differing in exactly one character sequence (`.run/wave4/func_80187F2C/experiments/v4.c` = `--*(u16 *)(a0+0xFE)`, `v5.c` = `--*(s16 *)(a0+0xFE)`), 110 cc1 lines each:
+**BYTE EVIDENCE** (`func_80187F2C`, ov_SC03_118, 56 ins, banked at `src/ov_SC03_118/ov_SC03_118_jr_801863CC.c:3937`). Target read off the SHA1-green object, `mipsel-linux-gnu-objdump -d build/ov_SC03_118/ov_SC03_118.elf` @ `0x80187F80-0x80187F98`. Controlled A/B on the pinned triple, the two files differing in exactly one character sequence (`scratch:wave4/func_80187F2C/experiments/v4.c` = `--*(u16 *)(a0+0xFE)`, `v5.c` = `--*(s16 *)(a0+0xFE)`), 110 cc1 lines each:
 
     v5 (s16, = target):  lw $3,12($16) ; lhu $4,254($16) ; addu $3,$3,$2 ; addu $4,$4,-1 ; sh $4,254($16) ; sll  $4,$4,16
     v4 (u16):            lhu $4,254($16) ; lw $3,12($16) ; addu $4,$4,-1 ; addu $3,$3,$2 ; sh $4,254($16) ; andi $4,$4,0xffff
@@ -15863,7 +15863,7 @@ The mask tracks the **bias sign** in every row; the declared width tracks only `
 
 **⚠ DO NOT CONFUSE WITH §164-37 / §163b.** Both shapes contain `addu −K`, `sll 16 ; sra 16` and an `slt*` on one register. **Position discriminates them absolutely:** the switch dispatch is `addiu −MINVAL ; sll 16 ; sra 16 ; sltiu` — extension **between** the subtract and the compare, one value with one use. The `range_test` residual is `addu −LO ; sltu HI−LO ; … sll 16 ; sra 16` — extension **after** the compare, because it belongs to a DIFFERENT use of the value. `sll/sra` after the `sltu` ⇒ this section, and no switch is involved.
 
-*Provenance:* `func_80188348` (ov_SC03_118, 52 ins, S48 wave-6 `confirmed`, draft `.run/wave6/func_80188348/func_80188348.c:21-29`, sha1 `8effd252f70f5d475300df0839e6db4b55e3e388`) supplied the shape; the six-row A/B was run at vetting time on the pinned cc1 and is reproducible from that body. §164-56's core law is unchanged — only its mask rule and its tell are bounded.
+*Provenance:* `func_80188348` (ov_SC03_118, 52 ins, S48 wave-6 `confirmed`, draft `scratch:wave6/func_80188348/func_80188348.c:21-29`, sha1 `8effd252f70f5d475300df0839e6db4b55e3e388`) supplied the shape; the six-row A/B was run at vetting time on the pinned cc1 and is reproducible from that body. §164-56's core law is unchanged — only its mask rule and its tell are bounded.
 
 *(SHARPENS — sharpens §164-02 (L11888) — states the precondition as 'every register loaded with `la sym`' but never says what happens one add downstream, §164-01 (L11871) — the pointer_int_sum; evidence: byte-probed; from `func_8018C3F8`)*
 
@@ -15922,7 +15922,7 @@ Target shape — **two `addu`s off the same symbol in one function, with opposit
 *Companion, already law — do not re-derive:* each cse REGION needs its OWN pointer local. The target rematerialises the same base at `8018d77c` (`lui/addiu $a1`) because `.L8018D77C` carries four jump refs and starts a fresh cse table (§164-52, L12943); one shared C variable would stay live in `$s2` across the join. That is §44-Lever-3 (L3263) / §76 / §136-1 / §162b1's split-vs-share law applied to an address.
 
 *(SHARPENS — bounds §164-08; evidence: byte-probed (banked MATCH + target read); from `func_8018D654`.)*
-*Honest scope: the isolated single-variable A/B on the spelling was never run — the only bare-extern draft (`.run/wave6/func_8018D654/v1.c`) also carried the wrong struct layout, so its "135 ins, OPCODE-MIXED" number is confounded. The length-neutrality above is arithmetic plus the target read, not a gated pair. Two minutes to close it: respell the banked body's two `lim` locals as `extern s32 D_80126B64;` and gate.*
+*Honest scope: the isolated single-variable A/B on the spelling was never run — the only bare-extern draft (`scratch:wave6/func_8018D654/v1.c`) also carried the wrong struct layout, so its "135 ins, OPCODE-MIXED" number is confounded. The length-neutrality above is arithmetic plus the target read, not a gated pair. Two minutes to close it: respell the banked body's two `lim` locals as `extern s32 D_80126B64;` and gate.*
 
 *(SHARPENS — sharpens §49 (L3527) — THE LUID DIAL: materialise a temp to shift an insn's expand-stream position and split a `rank_for_schedule` tie (stated for a `sll/sra` sign-extension pair,; evidence: byte-probed; from `func_8018D654`)*
 
@@ -15946,7 +15946,7 @@ Target shape — **two `addu`s off the same symbol in one function, with opposit
 
 Both emit the same 135 instructions in the same registers. Inlining also merges the two reads into the single `lh` the target has — cse commons them.
 
-**THE NEGATIVE CONTROL IS THE POINT.** With the temp present, **every** legal statement order was gated: 240 permutations of the six statements (`.run/wave6/func_8018D654/perm/res.txt`), floor **closeness 3** (`BI1320`, `BI3120`), never 0; 144 more on a second source shape (`perm2/`, all 137 ins) and 72 on a third (`perm3/`). Statement order cannot reach it, because the temp's assignment must precede its use — **the dependence you are trying to break is the one the temp created.**
+**THE NEGATIVE CONTROL IS THE POINT.** With the temp present, **every** legal statement order was gated: 240 permutations of the six statements (`scratch:wave6/func_8018D654/perm/res.txt`), floor **closeness 3** (`BI1320`, `BI3120`), never 0; 144 more on a second source shape (`perm2/`, all 137 ins) and 72 on a third (`perm3/`). Statement order cannot reach it, because the temp's assignment must precede its use — **the dependence you are trying to break is the one the temp created.**
 
 **DIAGNOSTIC TELL.** The residual is confined to the first N instructions of one block, is a pure PERMUTATION (same opcodes, same registers, `nins` exact), and does not move under statement reordering ⇒ **delete the temp and inline the global into the expression** (or, in the other direction, hoist it into a temp to move its load UP). Do not open the permuter, a pin, an `asm` barrier or §47/§158's allocno sliders: those steer a schedule TIE, and this is upstream of the tie, in the RTL you handed sched1.
 
@@ -15959,13 +15959,13 @@ Both emit the same 135 instructions in the same registers. Inlining also merges 
 
 **§167-35 — §165-04 ('a zero-emission =r/0 re-tie on a memory-loaded s16 buys +8 bytes of frame per site') does NOT replic**
 
-**⚠ §165-04 CONTESTED BY TWO LATER PROBES ON ITS OWN EXEMPLAR (P30 S48, waves 5 and 6).** §165-04's entire byte record is one A/B on `func_8017C294`'s pointer-walk body (`vars 240 → 256` for two re-tie sites on memory-loaded `s16`s). Two independent agents re-ran the instrument on that same function later the same day and measured the **opposite sign**: wave 5 got `vars 240 → 232 → 224` *with instructions added* (`.run/wave4/func_8017C294/var/r_a*.c`, `var/z3_retie.c`), and wave 6 independently reproduced the failure across **16** self-cast sites (`.run/wave6/func_8017C294/var/`). Neither ran §165-04's own prescribed 4-line reproducer, so the entry is **contested, not refuted** — but do not cite '+8 bytes of frame per re-tie site' as a dial, and do not spend a wave steering with it. The two laws it leans on are unaffected and both still stand: §165-02's memory precondition, and §165-YY's *post-`life_analysis` deletion* condition — which predicts that whether the re-tie buys a slot depends on **which pass** ends up deleting the widening, and therefore that its sign is body-dependent. **Retest is still the 4-line reproducer, ~2 minutes; do that before either banking or retiring it.**
+**⚠ §165-04 CONTESTED BY TWO LATER PROBES ON ITS OWN EXEMPLAR (P30 S48, waves 5 and 6).** §165-04's entire byte record is one A/B on `func_8017C294`'s pointer-walk body (`vars 240 → 256` for two re-tie sites on memory-loaded `s16`s). Two independent agents re-ran the instrument on that same function later the same day and measured the **opposite sign**: wave 5 got `vars 240 → 232 → 224` *with instructions added* (`scratch:wave4/func_8017C294/var/r_a*.c`, `var/z3_retie.c`), and wave 6 independently reproduced the failure across **16** self-cast sites (`scratch:wave6/func_8017C294/var/`). Neither ran §165-04's own prescribed 4-line reproducer, so the entry is **contested, not refuted** — but do not cite '+8 bytes of frame per re-tie site' as a dial, and do not spend a wave steering with it. The two laws it leans on are unaffected and both still stand: §165-02's memory precondition, and §165-YY's *post-`life_analysis` deletion* condition — which predicts that whether the re-tie buys a slot depends on **which pass** ends up deleting the widening, and therefore that its sign is body-dependent. **Retest is still the 4-line reproducer, ~2 minutes; do that before either banking or retiring it.**
 
 *(SHARPENS — sharpens §165-36 rule 1 (L14639-14646), §160g, §71; evidence: asserted; from `func_8017C294`)*
 
 **§167-36 — WAVE STEP 0, PART 3: INVENTORY YOUR OWN OUTPUT DIR *BEFORE* THE FIRST WRITE.** *(§165-36 rule 1 sends you to `find .run` for drafts in OTHER waves' trees; the collision that actually destroys work is inside the directory the harness just handed you. PROCESS, not a compiler law.)*
 
-`.run/waveN/<fn>/` is not empty just because this wave is new — the harness re-uses the per-function path, so an earlier wave's entire variant tree, **including its best drafts**, can already be sitting in it. On `func_8017C294` the wave-5 agent opened by overwriting the top-level `func_8017C294.c` with the wave-3 draft and only found the pre-existing wave-4 tree's **three 2-diff drafts in `fin/`** by accident at the end of the run; the `prior_notes.json` it was handed described the wave-3 **11-diff** state and never mentioned them.
+`scratch:waveN/<fn>/` is not empty just because this wave is new — the harness re-uses the per-function path, so an earlier wave's entire variant tree, **including its best drafts**, can already be sitting in it. On `func_8017C294` the wave-5 agent opened by overwriting the top-level `func_8017C294.c` with the wave-3 draft and only found the pre-existing wave-4 tree's **three 2-diff drafts in `fin/`** by accident at the end of the run; the `prior_notes.json` it was handed described the wave-3 **11-diff** state and never mentioned them.
 
 **THE RULE.** Before writing anything: `ls -la` the assigned dir, and `match_one`-batch **every** pre-existing `.c` in it (they are cheap and local — §12/§19). Never overwrite the top-level `<fn>.c`; write your first draft under a new name. **The handed-down notes are a summary of ONE earlier wave, not an inventory — the directory is the inventory.**
 
@@ -16021,7 +16021,7 @@ Target shape — one call's result stored, null-guarded, and handed straight to 
 
 **THE LAW.** `expand_end_case` emits one word for EVERY value in `[minval, maxval]` and fills any value that has no case node with `default_label`. An interior slot pointing at the default is therefore *the default*, and carries **no information** about whether the source wrote a label there. The label §163c calls load-bearing is load-bearing only through its two side effects on the table's SHAPE: the live-case **COUNT** (vs `case_values_threshold` = 5 — §163c, §55a, §165-28) and **minval/maxval** (§162a1/§162a2). When the count already clears the threshold and the gap is strictly interior, the source can simply omit the case — and here it does.
 
-**BYTE EVIDENCE.** `func_801810C8` (ov_SC02_016, 209 ins, **first-pass MATCH 209/209, closeness 0, zero iterations**; draft `.run/wave6/func_801810C8/func_801810C8.c`, sha1 `faaf37c3…`; target `asm/ov_SC02_016/nonmatchings/ov_SC02_016_jr_8017DC70/func_801810C8.s:11-18`; table `asm/ov_SC02_016/data/tail18.data.s:21-28`). The banked switch writes case nodes **{0,1,2,3,5} and no `case 4:`** — 5 nodes, minval 0, maxval 5 ⇒ `sltiu 6` + a 6-word table, first try. Slot 4 holds `.L801812DC`, which is both the join every arm `j`s to and the target of the range check's own `beqz`.
+**BYTE EVIDENCE.** `func_801810C8` (ov_SC02_016, 209 ins, **first-pass MATCH 209/209, closeness 0, zero iterations**; draft `scratch:wave6/func_801810C8/func_801810C8.c`, sha1 `faaf37c3…`; target `asm/ov_SC02_016/nonmatchings/ov_SC02_016_jr_8017DC70/func_801810C8.s:11-18`; table `asm/ov_SC02_016/data/tail18.data.s:21-28`). The banked switch writes case nodes **{0,1,2,3,5} and no `case 4:`** — 5 nodes, minval 0, maxval 5 ⇒ `sltiu 6` + a 6-word table, first try. Slot 4 holds `.L801812DC`, which is both the join every arm `j`s to and the target of the range check's own `beqz`.
 
 **DIAGNOSTIC TELL.** Before adding an empty `case k:` on §163c's advice, ask two questions about k. **Interior gap AND you already have ≥5 live case nodes ⇒ write nothing** — the slot fills itself. Add the label only when (a) the node count is ≤4, where per §163c the extra label is the only thing that reaches a tablejump at all, or (b) k is an EDGE, where per §162a1/§162a2 the label moves `minval`/`maxval` and therefore the `sltiu` bound and the word count.
 
@@ -16048,7 +16048,7 @@ Target shape — one call's result stored, null-guarded, and handed straight to 
 
 **THE LAW.** Two halves. (1) For a **signed** operand gcc picks `mult` with the signed magic and corrects by SUBTRACTING the dividend's sign word (`sra $x,31`); that trailing `subu` of an `sra 31` is the one-glance fingerprint separating the signed form from §1-I3's `multu`/`srl` unsigned form, and the `mfhi` shift differs too (2 here vs §1-I3's 3 for the same divisor). (2) Everything AFTER the `subu` is the source's own arithmetic. A `sll/addu/sll` chain reconstructing `q*K` followed by a branch comparing that product against the **dividend** is a literal transcription of `x == x / K * K`. Write it that way.
 
-**BYTE EVIDENCE.** `func_801810C8` (ov_SC02_016, 209 ins, **first-pass MATCH 209/209, zero iterations**; `asm/ov_SC02_016/nonmatchings/ov_SC02_016_jr_8017DC70/func_801810C8.s:45-56`; banked C `if (*(s32 *)(a0 + 0x1C) == *(s32 *)(a0 + 0x1C) / 10 * 10)`, draft `.run/wave6/func_801810C8/func_801810C8.c`, sha1 `faaf37c3…`).
+**BYTE EVIDENCE.** `func_801810C8` (ov_SC02_016, 209 ins, **first-pass MATCH 209/209, zero iterations**; `asm/ov_SC02_016/nonmatchings/ov_SC02_016_jr_8017DC70/func_801810C8.s:45-56`; banked C `if (*(s32 *)(a0 + 0x1C) == *(s32 *)(a0 + 0x1C) / 10 * 10)`, draft `scratch:wave6/func_801810C8/func_801810C8.c`, sha1 `faaf37c3…`).
 
 **DIAGNOSTIC TELL.** Magic multiply ⇒ reconstructed product ⇒ branch comparing the product to the **dividend** ⇒ write `x == x / K * K` and do not "clean up" Ghidra's spelling. A `%` would compute `x − q*K` and branch on zero: one extra `subu` and a compare against `$zero` instead of against `$a0`. Read the compare's operands before choosing the operator.
 
@@ -16070,7 +16070,7 @@ Target shape — one call's result stored, null-guarded, and handed straight to 
 
 **THE LAW.** gcc's round-toward-zero correction for signed `x / 2^k` adds `2^k − 1` on the negative path. `addiu` carries a **signed** 16-bit immediate, so that constant fits inside the instruction only for **k ≤ 15** (2^15 − 1 = 32767). At **k = 16** it is 65535, out of range, and must be materialised — `ori $rD,$zero,0xFFFF ; addu` — after which dbr fills the `bgez`'s now-empty delay slot with the **unbiased** `sra k`, so the shift appears once in the slot and once on the biased fall-through. The block grows from §1-I5's 3 instructions to 5, and the `addiu` §1-I5 tells you to look for is absent. **The C does not change: write the division literally.**
 
-**BYTE EVIDENCE.** `func_801810C8` (ov_SC02_016, 209 ins, **first-pass MATCH 209/209, zero iterations**; `asm/ov_SC02_016/nonmatchings/ov_SC02_016_jr_8017DC70/func_801810C8.s:108-114`). Banked C: `*(s16 *)(a0 + 0xFE) = -(D_801B42D0 / 0x10000);` (`.run/wave6/func_801810C8/func_801810C8.c`, sha1 `faaf37c3…`), with `extern s32 D_801B42D0;`.
+**BYTE EVIDENCE.** `func_801810C8` (ov_SC02_016, 209 ins, **first-pass MATCH 209/209, zero iterations**; `asm/ov_SC02_016/nonmatchings/ov_SC02_016_jr_8017DC70/func_801810C8.s:108-114`). Banked C: `*(s16 *)(a0 + 0xFE) = -(D_801B42D0 / 0x10000);` (`scratch:wave6/func_801810C8/func_801810C8.c`, sha1 `faaf37c3…`), with `extern s32 D_801B42D0;`.
 
 **DIAGNOSTIC TELL.** A `bgez` whose fall-through is `ori $rD,$zero,M ; addu` with **M = 2^k − 1**, plus an `sra k` on BOTH paths (one of them in the `bgez`'s own delay slot) ⇒ a signed `/ 2^k` with k ≥ 16. Do not read the `ori 0xFFFF` as a mask, do not respell the division as `>> k` (which loses the entire block — §1-I5), and do not reach for an unsigned divide (a bare `srl`, no branch). A leading `negu` on the result is the source's unary minus, not part of the division.
 
@@ -16089,7 +16089,7 @@ Target shape — one call's result stored, null-guarded, and handed straight to 
 
 **THE LAW.** `record_jump_cond` (`tools/reference/gcc-2.7.2/cse.c:5839`, via `record_jump_equiv` `:5791`) merges the two operands of a taken `EQ` into ONE equivalence class for the rest of the path, and cse then emits the CHEAPEST member of that class at **every** use — a use being any operand, the compare §165-43 documents **or the SET_SRC of a store**. `D_801270C8 = 1;` therefore materialises no `li` at all and stores whichever register the dispatch already proved equal to 1. Per §164-52 the class survives until a label with >=2 jump references resets the table.
 
-**BYTE EVIDENCE.** `func_80181948` (ov_SC01_077, 132 ins, `match_one` MATCH; draft `.run/wave6/func_80181948/func_80181948.c:42`): `case 1:` opens `if (*(s32*)(a0 + 0x1C) == 0x14) { D_801270C8 = 1; }` and emits the target's `sw $a0`. *(One sighting, one-sided: no counter-spelling was compiled.)*
+**BYTE EVIDENCE.** `func_80181948` (ov_SC01_077, 132 ins, `match_one` MATCH; draft `scratch:wave6/func_80181948/func_80181948.c:42`): `case 1:` opens `if (*(s32*)(a0 + 0x1C) == 0x14) { D_801270C8 = 1; }` and emits the target's `sw $a0`. *(One sighting, one-sided: no counter-spelling was compiled.)*
 
 **⚠ It is BYTE-NEUTRAL inside the arm** — `D_801270C8 = state;` emits the same store, because cse proved them equal. What the reading buys is not writing `D_801270C8 = param;`, which `$a0` invites and which does not match once the parameter is anywhere else.
 
@@ -16124,7 +16124,7 @@ cse replaces the reload with the just-stored pseudo, and the HImode→SImode zer
 
 **Byte evidence, and its limit.** `func_80183834` (ov_SC01_077, 135 ins) banks with the read-back form (`src/ov_SC01_077/ov_SC01_077_jr_80183324.c:3393-3398`), as does its family twin `func_8018127C` (`src/ov_SC02_000/ov_SC02_000_jr_80180D6C.c:3044-3049`); a corpus grep finds **zero** instances of the local-variable form anywhere in `src/`.
 
-⚠ **The counter-arm has no surviving artifact.** Every preserved probe in `.run/wave6/func_80183834/` (`base.c`, `varA`–`varR`) carries the read-back spelling, so the −1 is a transient measurement from the crack's front-half iteration and is **not re-runnable**. The mechanism above is a reconstruction — the crack note's own wording ("the `sh` is a live-def of the compare register") is wrong: the `sh` is a USE, and the edge is ANTI, not true. **Re-run the A/B before leaning on the −1 number; the transcription rule and the slot tell are the durable halves.**
+⚠ **The counter-arm has no surviving artifact.** Every preserved probe in `scratch:wave6/func_80183834/` (`base.c`, `varA`–`varR`) carries the read-back spelling, so the −1 is a transient measurement from the crack's front-half iteration and is **not re-runnable**. The mechanism above is a reconstruction — the crack note's own wording ("the `sh` is a live-def of the compare register") is wrong: the `sh` is a USE, and the edge is ANTI, not true. **Re-run the A/B before leaning on the −1 number; the transcription rule and the slot tell are the durable halves.**
 
 *(SHARPENS — sharpens §165-15 (L14033-14057), §163a (L11764-11780), §8d (L487-510), §17a-1 (L1445-1470); evidence: single-instance; from `func_80183BC8`)*
 
@@ -16190,7 +16190,7 @@ Anchoring on the earlier symbol and writing `rec2[1]` instead gives `sw 0x4($bas
 
 **PER-SITE, NOT PER-BLOCK.** Only the word the target routes through the base gets a pointer local; its neighbours (`D_800A5E9C` and the three `sb` bytes here) keep the plain symbol spelling. Converting the whole record to one struct-typed base is the failure mode — the same discipline as §162q1 and §165-27.
 
-**BYTE EVIDENCE.** `func_80188F60` (ov_SC02_000 + ov_SC02_003, `jr_8018173C`, MATCH, banked `874f942fe` at `src/ov_SC02_000/ov_SC02_000_jr_8018173C.c:3890`); asm at `.run/wave4/func_80188F60/t.s:90-94, 113-118, 308-309`. *Honest scope: the preserved rungs (`v1.c` 149-off -> `v2.c` 98-off) change FOUR things at once — this anchor, the branch polarity, the `rec2 - 1` anchoring and a counter merge — so the direction is established by the banked body and the losing spellings are prose, not preserved probes. Re-measure single-axis before quoting a magnitude.*
+**BYTE EVIDENCE.** `func_80188F60` (ov_SC02_000 + ov_SC02_003, `jr_8018173C`, MATCH, banked `874f942fe` at `src/ov_SC02_000/ov_SC02_000_jr_8018173C.c:3890`); asm at `scratch:wave4/func_80188F60/t.s:90-94, 113-118, 308-309`. *Honest scope: the preserved rungs (`v1.c` 149-off -> `v2.c` 98-off) change FOUR things at once — this anchor, the branch polarity, the `rec2 - 1` anchoring and a counter merge — so the direction is established by the banked body and the losing spellings are prose, not preserved probes. Re-measure single-axis before quoting a magnitude.*
 
 *(SHARPENS — sharpens §164-80 Law 1 (L13566-13578), §20 cross-BB combine law (L2489), §165-06 (L13827), §164-24/§16x (L12405); evidence: single-instance; from `func_80188F60`)*
 
@@ -16207,7 +16207,7 @@ Anchoring on the earlier symbol and writing `rec2[1]` instead gives `sw 0x4($bas
 
 **THE DIAGNOSTIC TELL (the new half).** **An instruction that appears BOTH in a branch delay slot and again at that branch's join, on a LENGTH-DRIFT +1, means your intermediate value is living in a scratch register.** Make the statement destructive on the variable before touching scheduling pins, allocno sliders or the permuter. **Discriminate against the one other cause of that exact signature:** §20's cross-BB combine law (L2489) produces a duplicated `sll` at a loop preheader *plus* the loop-back delay slot when a narrow value crosses a BACKEDGE — that one is a fold-defeat you WANT, and its duplicate straddles a loop, not an if-join.
 
-**BYTE EVIDENCE.** `func_80188F60` (ov_SC02_000, MATCH, banked `874f942fe`): `.run/wave4/func_80188F60/v2.c:67` (compound, 98 off) vs `v4_MATCH.c:68-69` (destructive, MATCH). *Honest scope: that rung also splits a decrement/test and block-scopes a pointer local, so the +1 attribution is the agent's reading of an intermediate diff, not an isolated A/B. The underlying fact — an expression temp is a distinct pseudo at expand — is §164-80's and is source-read.*
+**BYTE EVIDENCE.** `func_80188F60` (ov_SC02_000, MATCH, banked `874f942fe`): `scratch:wave4/func_80188F60/v2.c:67` (compound, 98 off) vs `v4_MATCH.c:68-69` (destructive, MATCH). *Honest scope: that rung also splits a decrement/test and block-scopes a pointer local, so the +1 attribution is the agent's reading of an intermediate diff, not an isolated A/B. The underlying fact — an expression temp is a distinct pseudo at expand — is §164-80's and is source-read.*
 
 ### §167z — REFUTED IN WAVES 5/6: do NOT re-derive
 * **`func_8017FE38`** — GENERALIZATION: when a long-latency load heads a dependency chain whose consumer is far away, the SOURCE STATEMENT BOUNDARY decides whether sched1 hoists it — an inline s
@@ -16280,7 +16280,7 @@ Specimen: `ov_SC06_010:0x8017bebc` (753 ins, "singleton") is **0.987 similar to 
 in the same binary** — 12 small edit blocks, mostly 1–2-instruction insertions. Not a unique
 function; the B2 walker family wearing a one-instruction disguise per site.
 
-**The map (tools/family_cousins.py → .run/family_cousins.json + docs/family-cousins.md).** Distinct
+**The map (tools/family_cousins.py → scratch:family_cousins.json + docs/family-cousins.md).** Distinct
 open skeletons (one per h_seq class, ×N copies collapsed via the family map, R32-checked against an
 independent sigs+stubs recount), streams via `family_remap.stream_words`, mnemonic-class tokens
 (register/imm-blind, h_seq-granularity), K=8 shingle candidate index (posting cap 400), difflib
@@ -16324,7 +16324,7 @@ slate; seed refs resolve to the matched body's location (engine_core.h `DEFINE_`
 tokens, the work is an EDIT, not a crack: copy the seed's byte-proven C, re-point every symbol at
 the TARGET's `.s`, apply the one semantic change the diff implies (an indel of `lui`/`ori`/`addiu`
 is almost always a changed CONSTANT — the value is readable in the card's member words), gate.
-Tools: `family_cousins.py --adapt-cards` → `.run/adapt_cards.json`; `tools/wave/adapt_wave.js`.
+Tools: `family_cousins.py --adapt-cards` → `scratch:adapt_cards.json`; `tools/wave/adapt_wave.js`.
 
 **Measured, pilot of 30 (S49):** 25 agent-MATCH (**83%**, 0 refuted by the adversarial verifier) →
 **16 banked** (64% MATCH→bank; 53% end-to-end) at **2.7M tokens, 28 haiku / 2 sonnet** ≈ **30k tok
@@ -16374,7 +16374,7 @@ construction.** A lane-A member shares its family's `h_seq` with a MATCHED sibli
 register. The mechanical remap refuses exactly these (unresolved immediates / regalloc drift), which
 is why the ≥16-reach head swept **0 banked / 245 failed / 188 refused**.
 
-**The card** (`--aprop-cards` → `.run/aprop_cards.json`): positional WORD diff member-vs-matched
+**The card** (`--aprop-cards` → `scratch:aprop_cards.json`): positional WORD diff member-vs-matched
 sibling (same length by construction, so no alignment needed), each site classified IMM / REG /
 OTHER and disassembled both sides, **grouped BY FAMILY**. One agent then learns the parameterization
 once and emits N drafts — a 54-member family is ONE card, not 54. Measured on the head: 13 families
@@ -16400,7 +16400,7 @@ cousin wave ran 81% → 92%). 14 of ~50 groups banked zero.
 > SYMBOL: `match_one` is blind to a relocation's target NAME, so a carried-over `D_8018xxxx` scores
 > MATCH standalone and dies at link. 23 of 24 banked after a mechanical rebase; A-prop's true
 > conversion is 87%, not 57%. See §171 — and note the test itself was never needed: the answer was
-> already sitting in `.run/harvest_failed.<binary>.classified.txt`.**
+> already sitting in `scratch:harvest_failed.<binary>.classified.txt`.**
 
 **Three ops notes paid for on the head:** (1) `family_sweep --hseq` defaults to `--band substantial`,
 so tiny/mid families are silently OUT OF SCOPE — a "never attempted" verdict can be a band default,
@@ -16769,7 +16769,7 @@ in 2 of 3 the real residual was something else (one draft had omitted an entire 
 one had the promotion already satisfied and was actually a §2 cross-call address-cache
 hoist-vs-remat). Re-diagnose from the live `match_one` diff; do not trust the tell attribution.
 
-**Ops notes:** the drafter workflow makes NO tree writes (drafts land in `.run/wave_*/`;
+**Ops notes:** the drafter workflow makes NO tree writes (drafts land in `scratch:wave_*/`;
 match_one is per-fn isolated) so drafting runs concurrently with the grinder — but the GATE is
 single-writer: stop the grinder (STOP sentinel) or wait, and note a finished `--once` grinder can
 leave a lingering wrapper process that fools a bare pgrep (check the log's "once done" line).
@@ -17219,7 +17219,7 @@ Both found while building wave Q, both silent, both would have quietly cost inst
    available. Fixed with `--rank mass`. *Whenever a selector ranks by a proxy, check the proxy
    still means what it meant when the cost model was written.*
 2. **A selector that globs its own output poisons itself.** Deriving the already-waved set from
-   `glob('.run/wave_*_cards.json')` matched the file the run was about to write, so re-running with
+   `glob('scratch:wave_*_cards.json')` matched the file the run was about to write, so re-running with
    identical filters counted the previous attempt's cards as spent: candidate pool **106 → 46**.
    Fixed by excluding the output path. *Any derive-from-disk rule (R33) must exclude the artifact
    it is about to produce.*
@@ -17641,7 +17641,7 @@ so gcc does not grow an `$ra`/`$sN` save/restore frame around a region whose rea
 the unreconstructed caller.
 
 **Evidence.** `SYS_OBJ_26EC` → MATCH (47 ins), construction confirmed by reading
-`.run/wave_p31q/main/SYS_OBJ_26EC.c` directly. The journal notes this is the "same technique as
+`scratch:wave_p31q/main/SYS_OBJ_26EC.c` directly. The journal notes this is the "same technique as
 `SYS_OBJ_1DC0.c`" — i.e. it was used at least once before and never fed back into the cookbook, which
 is the gap this entry closes. No source-level citation; the claim rests on the byte-diff.
 
@@ -17879,7 +17879,7 @@ failures reports a 51% failure rate on a pile that has none. **Classify by the o
 **Why the leftovers accumulate, structurally.** Three independent mechanisms, none of them mistakes:
 * a wave stopped mid-flight loses its in-flight tail (§176j);
 * the gate drops drafts on declaration conflicts, and the drop is per-slate, not permanent;
-* **the atlas draws fresh cards and has no idea what is sitting in `.run/`** — the next wave never
+* **the atlas draws fresh cards and has no idea what is sitting in the scratch folder** — the next wave never
   reconsiders the last wave's residue.
 So the pile grows every wave and nothing in the normal loop ever looks at it again. Sweep it at the START
 of a session, before spending a token on new cards.
@@ -17985,7 +17985,7 @@ IMMOVABLE.** Every survivor kept its original signature.
 
 So §177's *mechanism* is source-confirmed and its *lever* ("change what is live across the call") is
 not sufficient for this cluster. That is a refutation of the lever's reach, not of the rule. **Do not
-re-run this lane as-is** (R38: the verdicts are recorded in `.run/s53_epi_class.json` and the wave
+re-run this lane as-is** (R38: the verdicts are recorded in `scratch:s53_epi_class.json` and the wave
 journals). **ANSWERED by §188 (same session):** none of the three — it is not gcc at all. The shape
 is GNU `as -O2` filling the return delay slot, and cc1 cannot emit it for an `$s`-saving frame, so the
 lane was aimed at a compiler decision that was never the compiler's. Six of the affected functions are
@@ -17994,7 +17994,7 @@ additionally prebuilt SDK objects. Use `tools/oracle_reorder.py` before spending
 ## §180d — THE `pgrep` BRACKET TRICK PROTECTS THE PATTERN, NOT THE COMMAND LINE
 S52 banked "`pgrep -f` self-matches its own shell wrapper — use the `[g]ate_main` bracket trick." S53
 found the trick's limit the hard way: a waiter written as
-`until ! pgrep -f '[g]ate_lane'; do sleep 20; done; tail -8 .run/gate_lane_sc02.log`
+`until ! pgrep -f '[g]ate_lane'; do sleep 20; done; tail -8 scratch:gate_lane_sc02.log`
 never exits, because its own command line contains the plain string `gate_lane` **in the `tail`
 argument**. The bracket only de-fangs the occurrence inside the pattern itself. Either name the file
 nowhere else on that line, or match something unforgeable (`pgrep -f 'tools/gate_lane\.py'` from a
@@ -18510,7 +18510,7 @@ THE WAVE CARD CARRIES THE ATLAS'S OPEN-SET POINTERS AND DROPS ITS BANKED ONE (me
 **THE FIX, and it is one line.** `tools/atlas.py:505-515` builds `pool` as `corpus.sig(b)` **minus** `corpus.stubs(b)` — the MATCHED pool — and `:525-536` stores `seed_best[hs] = {"sim":…, "ref":…}`; `:592-600` also computes up to 3 `M:`-tagged matched kNN neighbours. **`tools/build_wave_atlas.py:143` keeps `'seed_sim': seed.get('sim')` and discards `seed['ref']`; `matched_n` is carried nowhere.** Ship the ref (and the `M:` neighbours). Byte-grounded: card `func_80184FB4` got a stub exemplar (`ov_SC03_007:func_8018283C`) and a dry sibs list while its discarded seed ref was `ov_SC02_011:func_8018C5A4` @ **sim 0.951**, banked at `ov_SC02_011_jr_8017AE2C.c:11212` — a near line-for-line twin of the body the agent then hand-derived at `ov_SC04_002_jr_8017BEBC.c:7611` (same `+0x64`/`+0xFE==0x7FFF` guard, same `+0xFC` vs `+0x36` early-out into `func_8012C218`, same `+0x20+0x10`/`+0x18` block copies, same `+0x90` compare and `func_8012F214(…,&out)` else-arm). `func_80182A6C` @ 0.933 and `func_801878B0` @ 0.648 — whose agent reported "exemplar = outright dead end" — were discarded the same way.
 
 **Until the ref ships, the corrected search order for a target in a MATURE (>50% C) destination TU:**
-1. **the atlas `seed.ref`** if you can read `.run/atlas.json` — banked by construction, structural-similarity ranked;
+1. **the atlas `seed.ref`** if you can read `scratch:atlas.json` — banked by construction, structural-similarity ranked;
 2. **same-TU banked body by EXACT SYMBOL JOIN** — grep the target `.s` for `func_`/`D_` tokens and find a banked body in the destination TU sharing ≥2. *This works because the join key is exact: within one overlay the symbol tokens are literally identical, which no cross-overlay search can use.* Measured on ov_SC04_002: **13/21 (62%)** of open targets have such a body;
 3. §136c's `engine_core.h DEFINE_*` twin (exact and free when it exists);
 4. §9543's cross-overlay distinctive-literal grep — measured **4/21 (19%)** on this TU, because most functions carry no magic word (the surviving literals are `0x8000`/`0x2000`/`0x7fff`);
@@ -18519,7 +18519,7 @@ So for a mature TU **step 2 moves ahead of §136c's header step and ahead of §9
 
 **And never spend a token on a card's `exemplar`/`sibs` without the body check first** — this is §136e's precondition, mechanized: `grep -nE '^[A-Za-z_].*\bfunc_XXXXXXXX\s*\(' src/<ov>/*.c` (add `DEFINE_func_XXXXXXXX(` and the `__asm__("func_XXXXXXXX")` alias form, §9543/R33). One command; it would have saved 13 of 13 lookups on ov_SC04_002 and 34 of 34 wave-wide.
 
-*(CORRECTS a candidate that attributed the 0% to family-sweep drainage and predicted it strengthens with maturity — both refuted at `atlas.py:657`. SHARPENS §136e (L9137, the precondition), §136c (L9088, the search order) and §9543 (L9543, STEP 0). Evidence: `.run/harvest_t/`, wave T, 2026-08-17.)*
+*(CORRECTS a candidate that attributed the 0% to family-sweep drainage and predicted it strengthens with maturity — both refuted at `atlas.py:657`. SHARPENS §136e (L9137, the precondition), §136c (L9088, the search order) and §9543 (L9543, STEP 0). Evidence: `scratch:harvest_t/`, wave T, 2026-08-17.)*
 
 **BOUND.** Where it does NOT apply:
 
@@ -18540,16 +18540,16 @@ So for a mature TU **step 2 moves ahead of §136c's header step and ahead of §9
 **SECOND INSTANCE.** Both halves have independent second instances; I found them by measurement, not from the submitter's list.
 
 **For the same-TU symbol-join half (13/21 hits — four strong, reproduced by my own join, not by agent self-report):**
-- `func_801861D0` → `func_801862F0`, **5 shared symbols**, and it is the *immediately-next* function: the `.s` header reads `nonmatching func_801861D0, 0x120` (72 ins), and `0x801862F0 − 0x801861D0 = 0x120`. Pre-wave banked at `.run/harvest_t/tu_prewave.c:6973`. (This is the submitter's instance, independently reproduced.)
+- `func_801861D0` → `func_801862F0`, **5 shared symbols**, and it is the *immediately-next* function: the `.s` header reads `nonmatching func_801861D0, 0x120` (72 ins), and `0x801862F0 − 0x801861D0 = 0x120`. Pre-wave banked at `scratch:harvest_t/tu_prewave.c:6973`. (This is the submitter's instance, independently reproduced.)
 - `func_80184724` → `func_80185DA8`, 4 shared symbols. (Also independently reproduced.)
 - `func_801858E4` → `func_80185668`, 4 shared symbols. **NOT in the submitter's list** — found by my join.
 - `func_80182D2C` → `func_80183FE8`, 4 shared symbols. **NOT in the submitter's list** — found by my join. `func_80183FE8` is additionally the top hit for `func_80181B0C` and `func_80182A6C`, i.e. one banked body indexes three separate open targets.
 
 **For the corrected/new half (the discarded banked `seed.ref`) — three instances, one byte-grounded:**
-- `func_80184FB4` ← `ov_SC02_011:func_8018C5A4` @ sim **0.951**, banked at `ov_SC02_011_jr_8017AE2C.c:11212`; near line-for-line twin of the agent's eventual body at `ov_SC04_002_jr_8017BEBC.c:7611` (diff in `.run/harvest_t/`).
+- `func_80184FB4` ← `ov_SC02_011:func_8018C5A4` @ sim **0.951**, banked at `ov_SC02_011_jr_8017AE2C.c:11212`; near line-for-line twin of the agent's eventual body at `ov_SC04_002_jr_8017BEBC.c:7611` (diff in `scratch:harvest_t/`).
 - `func_80182A6C` ← `ov_SC02_011:func_801890C8` @ sim **0.933**, banked.
 - `func_801878B0` ← `ov_SC01_001:func_801835C8` @ sim 0.648, banked — the card whose agent reported the exemplar as an outright dead end.
-- Plus `func_80186638` ← `ov_SC06_018:func_80187320` @ sim **1.000** and `func_8017F534` ← `ov_SC01_077:func_8014B12C` @ sim **1.000** — perfect-similarity banked twins sitting in `.run/atlas.json` that no card carried.
+- Plus `func_80186638` ← `ov_SC06_018:func_80187320` @ sim **1.000** and `func_8017F534` ← `ov_SC01_077:func_8014B12C` @ sim **1.000** — perfect-similarity banked twins sitting in `scratch:atlas.json` that no card carried.
 
 ### §193-B — A NARROW CAST OF A WIDE PARAMETER COSTS ONE EXTRA INSTRUCTION WHEN ITS STATEMENT SITS AFTER AN INTERVENING `jal` — AND THE DECIDER IS `combine.c:929`'s CROSS-CALL GUARD, NOT REGISTER ALLOCATION
 
@@ -18582,8 +18582,8 @@ So for a mature TU **step 2 moves ahead of §136c's header step and ahead of §9
 **SECOND INSTANCE.** `func_80029B4C` — MAIN binary (`asm/nonmatchings/800/func_80029B4C.s`, 31 ins), unrelated to the ov_SC04_002 family, and a different parameter register (`$a0` as well as `$a1`). Target carries the tell twice: `addu $s0,$a0,$zero` / `addu $s1,$a1,$zero` in the prologue, `jal func_80029DB4`, then `sll $s1,$s1,16 ; sra $a0,$s1,16` and `sll $s0,$s0,16 ; sra $s0,$s0,16` after the calls.
 
 I drafted it from scratch (not banked; the function is still `nonmatching`) and ran both directions:
-- `.run/harvest_t/vB_after.c` — casts written at their uses, after the calls ⇒ 29 ins, both `move $sN,$aM` copies present, both `sll/sra` pairs running on `$sN`. Register-for-register the target's shape; the only residual is `t` taking `$s1` instead of the target's `$s2`, an unrelated live-range issue.
-- `.run/harvest_t/vB_before.c` — same statements, casts hoisted into two locals above the first call ⇒ 28 ins, `sll $s1,$a0,0x10 ; sra $s1,$s1,0x10` and `sll $s0,$a1,0x10 ; sra $s0,$s0,0x10` reading the argument registers directly, **both copies gone**.
+- `scratch:harvest_t/vB_after.c` — casts written at their uses, after the calls ⇒ 29 ins, both `move $sN,$aM` copies present, both `sll/sra` pairs running on `$sN`. Register-for-register the target's shape; the only residual is `t` taking `$s1` instead of the target's `$s2`, an unrelated live-range issue.
+- `scratch:harvest_t/vB_before.c` — same statements, casts hoisted into two locals above the first call ⇒ 28 ins, `sll $s1,$a0,0x10 ; sra $s1,$s1,0x10` and `sll $s0,$a1,0x10 ; sra $s0,$s0,0x10` reading the argument registers directly, **both copies gone**.
 
 Same direction as the exemplar, on a second function, a second binary and a second argument register — and it is the instance that produced bound 2 (the `a1` sub-case nets 0 because its extension feeds `$a0`).
 
@@ -18614,14 +18614,14 @@ Population check: a sweep of all 14,899 `asm/**/*.s` for `addu $sN,$aM,$zero` �
 3. the shared head is a pure computation (constant, CSE-able load) — cse commons it across the branch regardless; only side-effecting insns duplicate;
 4. you try to use the residual's *sign* as the tell — it is not a length law.
 
-**BOUND.** The law is about the SCHEDULED insn suffix, not source text, so four scopes are outside it. (1) **Arms identical after the shared head** — the head is then also the tail and the whole `if` collapses (`if(c){A=5;}else{A=5;}` → 3 ins, `.run/harvest_t/verif_head/s8.i`). (2) **sched2 sinks the shared insn to the block end in both arms** — then it IS a suffix and cross_jump merges it; measured on `u3.i` (`sw $3,A` once at `$L4`, only the `lw` duplicated). Symmetrically, a source-level TAIL duplication is NOT guaranteed to merge: sched2 can relocate it into the middle (in-tree `func_801810E4` tail-dup control = +4, both copies live). (3) **Pure value computation in the head** — constants and CSE-able loads are commoned across the branch anyway, so a duplicated head statement costs FEWER insns than it contains (in-tree: 2-insn source statement, 1-insn cost). (4) **It is not a length law.** Observed cost directions: 0 (SHIFT-DRIFT/+1 at 69=69, `func_801855A0`), +1 (LENGTH-DRIFT, `func_801810E4`), and −1 (`s3` head-dup 17 vs `s4` hoist 18, where hoisting a call above the `if` extended the condition's live range and bought an extra callee-saved reg + 8 bytes of frame). The submitter's "the residual hides as a schedule shift rather than a length drift" is one outcome of three; the durable discriminator is the frame size / `.mask` and the branch delay slots, not the count. Also unscoped: nothing here was tested with a `switch` dispatch or with more than two arms.
+**BOUND.** The law is about the SCHEDULED insn suffix, not source text, so four scopes are outside it. (1) **Arms identical after the shared head** — the head is then also the tail and the whole `if` collapses (`if(c){A=5;}else{A=5;}` → 3 ins, `scratch:harvest_t/verif_head/s8.i`). (2) **sched2 sinks the shared insn to the block end in both arms** — then it IS a suffix and cross_jump merges it; measured on `u3.i` (`sw $3,A` once at `$L4`, only the `lw` duplicated). Symmetrically, a source-level TAIL duplication is NOT guaranteed to merge: sched2 can relocate it into the middle (in-tree `func_801810E4` tail-dup control = +4, both copies live). (3) **Pure value computation in the head** — constants and CSE-able loads are commoned across the branch anyway, so a duplicated head statement costs FEWER insns than it contains (in-tree: 2-insn source statement, 1-insn cost). (4) **It is not a length law.** Observed cost directions: 0 (SHIFT-DRIFT/+1 at 69=69, `func_801855A0`), +1 (LENGTH-DRIFT, `func_801810E4`), and −1 (`s3` head-dup 17 vs `s4` hoist 18, where hoisting a call above the `if` extended the condition's live range and bought an extra callee-saved reg + 8 bytes of frame). The submitter's "the residual hides as a schedule shift rather than a length drift" is one outcome of three; the durable discriminator is the frame size / `.mask` and the branch delay slots, not the count. Also unscoped: nothing here was tested with a `switch` dispatch or with more than two arms.
 
-**SECOND INSTANCE.** **`func_801810E4` (ov_SC03_112, 87 ins, wave-T MATCH)** — a different overlay, a different function, byte-probed by me. Base `.run/wave_p31t/ov_SC03_112/func_801810E4.c` = MATCH (87). I inserted one novel statement `*(s32 *)(a0 + 0xD4) = 0x1234;` in two spellings around its `if (v0 & 0x1) {…} else {…}`:
-- HOISTED once above the `if` (`.run/harvest_t/verif_head/i2_hoist.c`) → **89 ins** (+2 = `li` + `sw`).
-- DUPLICATED at the HEAD of both arms (`.run/harvest_t/verif_head/i2_headdup.c`) → **90 ins** (+3). Disassembly (`.run/harvest_t/verif_head/w_i2_headdup/func_801810E4/t.o`): `li v0,4660` appears ONCE (cse commoned it) and `sw v0,212(s1)` appears **TWICE**, at 0xf0 and 0x10c. Not merged — a second, independent in-tree instance of the head law, and simultaneously the evidence for bound (3).
+**SECOND INSTANCE.** **`func_801810E4` (ov_SC03_112, 87 ins, wave-T MATCH)** — a different overlay, a different function, byte-probed by me. Base `scratch:wave_p31t/ov_SC03_112/func_801810E4.c` = MATCH (87). I inserted one novel statement `*(s32 *)(a0 + 0xD4) = 0x1234;` in two spellings around its `if (v0 & 0x1) {…} else {…}`:
+- HOISTED once above the `if` (`scratch:harvest_t/verif_head/i2_hoist.c`) → **89 ins** (+2 = `li` + `sw`).
+- DUPLICATED at the HEAD of both arms (`scratch:harvest_t/verif_head/i2_headdup.c`) → **90 ins** (+3). Disassembly (`scratch:harvest_t/verif_head/w_i2_headdup/func_801810E4/t.o`): `li v0,4660` appears ONCE (cse commoned it) and `sw v0,212(s1)` appears **TWICE**, at 0xf0 and 0x10c. Not merged — a second, independent in-tree instance of the head law, and simultaneously the evidence for bound (3).
 - Control, duplicated at the TAIL of both arms (`i2_taildup2.c`) → **91 ins** (+4), both `li;sw` copies live (0xf8/0xfc and 0x134/0x138) — the tail refund FAILED here because sched2 moved arm A's copy into the middle of the block. That is the bound-(2) evidence.
 
-Plus 8 independent synthetic probes I wrote and compiled with the pinned cc1 (`.run/harvest_t/verif_head/{s1,s3,s5,s7,s9,t2,t4,u1}.i` and their hoisted twins): in every one, at least one insn of the head-duplicated statement stays duplicated. `s9.i` shows both behaviours in one function — the head pair `li 5 / jal g / sw 0($16)` duplicated, the tail `p[3]=9` merged into `$L4`.
+Plus 8 independent synthetic probes I wrote and compiled with the pinned cc1 (`scratch:harvest_t/verif_head/{s1,s3,s5,s7,s9,t2,t4,u1}.i` and their hoisted twins): in every one, at least one insn of the head-duplicated statement stays duplicated. `s9.i` shows both behaviours in one function — the head pair `li 5 / jal g / sw 0($16)` duplicated, the tail `p[3]=9` merged into `$L4`.
 
 ### §193-D — A COMPILER-GENERATED ARGUMENT COPY IS A `optimize_reg_copy_1` TRIGGER: when the pointer's LAST use in a block precedes a call that takes the pointer *as a register*, sched1 hoists the implicit `move $aN,$sN` to the block top and local-alloc re-bases the WHOLE block's memory operands onto `$aN`. The only C dial is a label (the §165-24 goto-join) between the block and the call.
 
@@ -18655,7 +18655,7 @@ Plus 8 independent synthetic probes I wrote and compiled with the pinned cc1 (`.
 2. **The pointer's LAST use must precede the call** — *not* "the call is the block's last statement," which is **FALSE**. A statement after the call that does not touch the pointer changes nothing (`D_801AB570 = 0;` after the `jal` still re-bases). What kills it is a *use of the pointer* after the call: the death note lands past the `jal` and the scan breaks at `local-alloc.c:732` `reg_set_p (dest, p)`, which is true at any CALL_INSN because DEST is a hard register.
 3. **The pointer must be passed AS A REGISTER, i.e. the argument expression is the pointer variable itself** — *not* "its sole argument is the pointer," which is **FALSE**. A 3-argument call with the pointer first re-bases onto `$a0`; the same call with the pointer **second** re-bases the whole block onto **`$a1`**. Arity and position are irrelevant. What matters is `:1005`'s `GET_CODE (SET_SRC (set)) == REG`: passing `*(s32*)(p+0x20)` expands to `lw $a0,32(pseudo)`, not a copy, and copy_1 is never called.
 
-**BYTE EVIDENCE** (`func_80181F38`, ov_SC02_027, 97 ins; files in `.run/harvest_t/`, gate `tools/match_one.py --asm-subdir .run/waveT_asm_snapshot/ov_SC02_027`):
+**BYTE EVIDENCE** (`func_80181F38`, ov_SC02_027, 97 ins; files in `scratch:harvest_t/`, gate `tools/match_one.py --asm-subdir scratch:waveT_asm_snapshot/ov_SC02_027`):
 
 | spelling | result |
 |---|---|
@@ -18686,7 +18686,7 @@ Plus 8 independent synthetic probes I wrote and compiled with the pinned cc1 (`.
 8. **The delay-slot half is §165-24's, and the two are not separable.** Do not cite this section for a pure DELAY-SLOT/N residual with a correct register map — that is §165-24 alone.
 9. **Not a licence to prefer the join.** Three real targets in this tree (below) are compiled in the **no-join** form. The law is a two-way dial, not a prescription.
 
-**SECOND INSTANCE.** **Found, and it is not one — it is three, all in the same actor-init idiom, and they run in the OPPOSITE direction from `func_80181F38`, which is what makes them load-bearing.** I scanned all 14,899 `asm/**/*.s` for `move/addu $a0,$sN` followed by ≥3 `$a0`-based stores terminating in a `jal` (`.run/harvest_t/verify/scan.py`): 99 sites, of which these are unambiguous:
+**SECOND INSTANCE.** **Found, and it is not one — it is three, all in the same actor-init idiom, and they run in the OPPOSITE direction from `func_80181F38`, which is what makes them load-bearing.** I scanned all 14,899 `asm/**/*.s` for `move/addu $a0,$sN` followed by ≥3 `$a0`-based stores terminating in a `jal` (`scratch:harvest_t/verify/scan.py`): 99 sites, of which these are unambiguous:
 
 - **`asm/ov_SC02_005/nonmatchings/ov_SC02_005_jr_80181D30/func_801885BC.s` @ 0x80188620.** `addu $a0,$s0,$zero` at the block top, then **ten** `$a0`-based ops at exactly the same offsets as our function (`0xC0`, `0xB4`, `0xBC`, `0xAE`, `0x75`, `0xC4|=2`, …), ending `jal func_80132784` with `$a0`=pointer, `$a1`=`lw 0xCC($v1)`, `$a2`=6. **A three-argument call — this target instance alone falsifies the "sole argument" precondition**, independent of my K/L compiles.
 - **`asm/ov_SC06_000/nonmatchings/ov_SC06_000_jr_8017AE2C/func_80183F38.s` @ 0x80184014.** `addu $a0,$s0,$zero`, nine `$a0`-based ops over the same field set, terminating `jal func_8012AD50` — **the identical callee as our exemplar** — with the delay slot holding a real store (`sh $v1,0xFE($a0)`), not a `move`. This is the same function shape as `func_80181F38` compiled in the **no-join** spelling. Whoever cracks it must NOT reach for the `goto tail;` join that made `func_80181F38` match.
@@ -18710,7 +18710,7 @@ So both poles of the dial are attested in real target bytes across five overlays
 
 *(SHARPENS — extends `docs/gcc-2.7.2-map/cse_expr.md` §4b (its table's "Lever reading" paragraph is scoped to a fixed-SYMBOL load and offers nothing for a varying one), BOUNDS §165-27 / L14428 (the LOAD's-declaration dial has no counterpart for a pointer deref), generalizes §21's L1883-1892 reload bullet from two loads to N; evidence: byte-probed; from `func_80180440`, `func_80184FB4`)*
 
-**BOUND.** 1. **NOT "any store" — any store AT A DIFFERENT ADDRESS.** A store to the very address being loaded re-seeds cse's table with its own dest MEM, so the following read is replaced by the stored register and the load count comes out one BELOW the interval count. Byte-probed (`.run/harvest_t/m2.c` `t6b`, pinned cc1): 3 raw reads, 3 store-free intervals, **2** loads — `lw $3,32($4)` / `sh $2,24($3)` / `sw $5,32($4)` / `sh $2,26($5)` (no reload) / `lw $3,32($4)` / `sh $2,28($3)`. This kills the submitted falsifier clause "no store spelling can save it" as literally written, and it is a practically common shape (`p->next = q; p->next->x = 1;`).
+**BOUND.** 1. **NOT "any store" — any store AT A DIFFERENT ADDRESS.** A store to the very address being loaded re-seeds cse's table with its own dest MEM, so the following read is replaced by the stored register and the load count comes out one BELOW the interval count. Byte-probed (`scratch:harvest_t/m2.c` `t6b`, pinned cc1): 3 raw reads, 3 store-free intervals, **2** loads — `lw $3,32($4)` / `sh $2,24($3)` / `sw $5,32($4)` / `sh $2,26($5)` (no reload) / `lw $3,32($4)` / `sh $2,28($3)`. This kills the submitted falsifier clause "no store spelling can save it" as literally written, and it is a practically common shape (`p->next = q; p->next->x = 1;`).
 2. **"Store-free" is the wrong boundary predicate — the right one is "cse-live".** A non-const CALL flushes the whole memory table (`cse.c:7246`) with no store present at all: two raw reads, zero stores, one `jal` → 2 loads (`t7b`). BLKmode / `(mem (scratch))` clobbers likewise (`note_mem_written` `:7558-7562`).
 3. **A conditional branch does NOT end an interval** — cse runs over extended basic blocks, so a load survives an `if` with no store in it (`t8b`: one `lw` across an `if`). Do not read "interval" as "basic block"; it is longer.
 4. **Only applies to a load cse actually caches.** `volatile` loads are never hash-inserted, so they reload unconditionally regardless of intervals (this is the §21 surgical-reload lever and is a different mechanism). A load already inside a loop is additionally subject to loop.c invariant motion.
@@ -18718,11 +18718,11 @@ So both poles of the dial are attested in real target bytes across five overlays
 6. **Count-only, not placement.** The rule fixes how many loads exist; WHERE each lands inside its interval is sched1/sched2 (§34/§37) and can still differ. And per §165-27's coupling note, converting raw→named also changes register pressure and can move the frame — re-verify the whole function, not just the load count.
 7. **`writes_ptr->var = 1` has one early-return escape** (stack auto-inc dest, `cse.c:7551-7557`, `sp=1` then `return`). Unreachable on MIPS; noted so nobody re-derives "unconditional" from the source and gets contradicted on another target.
 
-**SECOND INSTANCE.** `func_80184FB4` — ov_SC04_002, banked wave-T draft at `/home/musashi/bfm-decomp/.run/wave_p31t/ov_SC04_002/func_80184FB4.c`, target at `/home/musashi/bfm-decomp/.run/waveT_asm_snapshot/ov_SC04_002/func_80184FB4.s`. I re-ran it: `MATCH (93 ins)`. The C names no local for either pointer base and spells `*(s32 *)(s0 + 0x20)` raw at 6 sites (`+0x12` read, the `SV4x` copy to `+0x10`, the `+0x12` store, the `SV4x` copy to `+0x18`, the `+0x2C` store, the `+0x4` store) and `*(s32 *)(s1 + 0x20)` raw at 4 sites — each site separated from the next by at least one store. The target contains exactly 6 `lw $vX, 0x20($s0)` and exactly 4 `lw $vX, 0x20($s1)`. Different overlay, different base register pair, different offsets, 93 vs 60 instructions.
+**SECOND INSTANCE.** `func_80184FB4` — ov_SC04_002, banked wave-T draft at `scratch:wave_p31t/ov_SC04_002/func_80184FB4.c`, target at `scratch:waveT_asm_snapshot/ov_SC04_002/func_80184FB4.s`. I re-ran it: `MATCH (93 ins)`. The C names no local for either pointer base and spells `*(s32 *)(s0 + 0x20)` raw at 6 sites (`+0x12` read, the `SV4x` copy to `+0x10`, the `+0x12` store, the `SV4x` copy to `+0x18`, the `+0x2C` store, the `+0x4` store) and `*(s32 *)(s1 + 0x20)` raw at 4 sites — each site separated from the next by at least one store. The target contains exactly 6 `lw $vX, 0x20($s0)` and exactly 4 `lw $vX, 0x20($s1)`. Different overlay, different base register pair, different offsets, 93 vs 60 instructions.
 
 Supporting corpus evidence that the shape is not a one-off: 17 of the 70 wave-T snapshot `.s` files carry ≥3 identical `lw $v?, 0xK($s?)` from one base (e.g. `ov_SC03_014/func_801867F8.s` has **9** `lw $v0, 0x20($s0)`, `ov_SC06_032/func_80184B08.s` has 5 of `0x64($s0)`, `ov_SC02_027/func_80187288.s` has 4 of `0x64($s0)`).
 
-Independent mechanism corpus (my own micro-probes, pinned cc1, `.run/harvest_t/m1.c`–`m3.c`): 8 further single-axis cases confirming the predicate, including the two that bound the law.
+Independent mechanism corpus (my own micro-probes, pinned cc1, `scratch:harvest_t/m1.c`–`m3.c`): 8 further single-axis cases confirming the predicate, including the two that bound the law.
 
 ### §193-F — §148-A2 — The `threshold -= 3` STAIRCASE: `move_movables` admits a COUNT of invariants, not a boolean — two identical merged constants split hoisted/not-hoisted by LIST ORDER, and `insn_count` picks the rank cutoff
 
@@ -18746,7 +18746,7 @@ Consequence: **the test gets strictly stricter as the pass proceeds.** Two movab
 
 **READ IT, DO NOT GUESS IT.** `cc1 -dL` writes `<file>.i.loop`. The free variable is the line §148-A never named: **`Loop from A to B: N real insns`** — that N is `insn_count`. Then per movable, `Insn K: regno R (life L), … savings S  moved to U` / `not desirable`. Every input to the arithmetic is printed except `loop_has_call` (infer 29 vs 58 from the first verdict).
 
-**BYTE EVIDENCE.** `func_8017E4B4` (ov_SC03_112, 104 ins, **MATCH 104/104**, banked at `src/ov_SC03_112/ov_SC03_112_jr_8017C294.c:3821`). Banked dump: `Loop from 14 to 257: 105 real insns.` → `Insn 95: regno 84 (life 2), move-insn savings 2  moved to 270` / `Insn 106: regno 86 (life 2), move-insn savings 2 not desirable`, with `Insn 228 … matches 95` and `Insn 239 … matches 106` proving the merges. 29·2·2 = 116 ≥ 105 → move; threshold 26; 26·2·2 = 104 ≥ 105 false → refuse. The whole predicted band measured on the pinned cc1: **insn_count 103 → both move** (105 ins, 63 mismatched, LENGTH-DRIFT); **104 → both move** (the exact `>=` edge); **105 → exactly one moves** (MATCH); **118 → neither moves**. Target binary witness: `.run/waveT_asm_snapshot/ov_SC03_112/func_8017E4B4.s:12` preheader `addiu $s6,$zero,0x1`, body `:32`/`:76` `addiu $v0,$zero,0x2`.
+**BYTE EVIDENCE.** `func_8017E4B4` (ov_SC03_112, 104 ins, **MATCH 104/104**, banked at `src/ov_SC03_112/ov_SC03_112_jr_8017C294.c:3821`). Banked dump: `Loop from 14 to 257: 105 real insns.` → `Insn 95: regno 84 (life 2), move-insn savings 2  moved to 270` / `Insn 106: regno 86 (life 2), move-insn savings 2 not desirable`, with `Insn 228 … matches 95` and `Insn 239 … matches 106` proving the merges. 29·2·2 = 116 ≥ 105 → move; threshold 26; 26·2·2 = 104 ≥ 105 false → refuse. The whole predicted band measured on the pinned cc1: **insn_count 103 → both move** (105 ins, 63 mismatched, LENGTH-DRIFT); **104 → both move** (the exact `>=` edge); **105 → exactly one moves** (MATCH); **118 → neither moves**. Target binary witness: `scratch:waveT_asm_snapshot/ov_SC03_112/func_8017E4B4.s:12` preheader `addiu $s6,$zero,0x1`, body `:32`/`:76` `addiu $v0,$zero,0x2`.
 
 **TREE-WIDE VALIDATION.** `-dL` over all 4161 `src/` TUs → 33,412 loops, 16,174 with decided movables. A simulator of loop.c:1630-1633 + the `-= 3` decay + the `insn_count *= 2` doubling reproduces **every** `moved`/`not desirable` verdict in the tree: **0 mispredictions / 16,174**. Deleting the decay from the model breaks **479** loops; deleting the two disjuncts breaks 383. Genuine identical-twin splits: **163 loop instances across 14 distinct banked functions**.
 
@@ -18845,7 +18845,7 @@ I compiled the real TU through the project's own pipeline (`mipsel-linux-gnu-cpp
 
 Because the function is banked, those bytes *are* the shipped ROM's bytes — this is a second target-verified instance of "3 case nodes ⇒ ordering test", in a different binary and a different TU from the submitter's exemplar.
 
-Corroborating (label-counting clause only, not the 3-node floor): `func_80185464`, ov_SC06_032 — 4 labels in 2 bodies (`case 0: case 2:` / `case 1: case 3:`), and `.run/waveT_asm_snapshot/ov_SC06_032/func_80185464.s:12-13` shows `beq $v1,$v0,.L80185558 ; slti $v0,$v1,0x2`, confirming non-adjacent shared labels each count as their own node.
+Corroborating (label-counting clause only, not the 3-node floor): `func_80185464`, ov_SC06_032 — 4 labels in 2 bodies (`case 0: case 2:` / `case 1: case 3:`), and `scratch:waveT_asm_snapshot/ov_SC06_032/func_80185464.s:12-13` shows `beq $v1,$v0,.L80185558 ; slti $v0,$v1,0x2`, confirming non-adjacent shared labels each count as their own node.
 
 Population check: a scan of banked `src/**/*.c` for 3-label single-level switches returns well over a hundred sites (`func_8016CF04`, `func_80166690`, `func_80128A28`, `func_80130D48`, `func_8005E528`, `func_80031BE0`, …), all of which the old ≥4 bound told a reader to treat as unresolvable. This is not a one-function curiosity.
 
@@ -18868,7 +18868,7 @@ Population check: a scan of banked `src/**/*.c` for 3-label single-level switche
 
 **BOUND.** THE SUBMITTER'S HEADLINE HALF IS BYTE-REFUTED, AND ITS PROPOSED SCOPE IS TOO NARROW. Both errors measured, not argued.
 
-**FALSIFIED HALF #1 — "one C statement spelling of the deref = one `lw`, always" / "the number of base reloads equals the number of distinct source expressions."** FALSE. Spellings with nothing between them collapse. Probe `pA` (`.run/harvest_t/vz_probe.c`): two adjacent spellings of `*(s32*)(p+0x20)`, no store between → ONE `lw $2,32($4)`. Real banked instance: `func_80183AC4` spells it **7** times → **4** loads. The correct reading direction is RUNS, not sites. Reading a target backwards under the submitter's rule would have you write 7 spellings where 4 runs are what the shape actually implies — this is exactly the "the advice worked, the reason was wrong, later sessions went into a dead lane" failure the §186/§188 rule is about. (`docs/matching-cookbook.md:12282` already banks the collapse direction: a re-read with no intervening store becomes a reg-reg copy off the branch's pseudo.)
+**FALSIFIED HALF #1 — "one C statement spelling of the deref = one `lw`, always" / "the number of base reloads equals the number of distinct source expressions."** FALSE. Spellings with nothing between them collapse. Probe `pA` (`scratch:harvest_t/vz_probe.c`): two adjacent spellings of `*(s32*)(p+0x20)`, no store between → ONE `lw $2,32($4)`. Real banked instance: `func_80183AC4` spells it **7** times → **4** loads. The correct reading direction is RUNS, not sites. Reading a target backwards under the submitter's rule would have you write 7 spellings where 4 runs are what the shape actually implies — this is exactly the "the advice worked, the reason was wrong, later sessions went into a dead lane" failure the §186/§188 rule is about. (`docs/matching-cookbook.md:12282` already banks the collapse direction: a re-read with no intervening store becomes a reg-reg copy off the branch's pseudo.)
 
 **FALSIFIED HALF #2 — the submitter's own falsifier clause, "the law must be scoped to a store at a varying address."** FALSE — the law is BROADER than claimed. `note_mem_written` sets `->var` for every MEM store (`cse.c:7577`) and `:7598` flushes on `->var` alone, so the third disjunct fires regardless of the killing store's own address. Measured: probe `pB` — intervening `li $2,1; sw $2,D_glob` (fixed SYMBOL address) → TWO `lw $2,32($4)`. Probe `pD` — intervening store into an address-taken `$sp` local → TWO loads. Probe `pE` — intervening `jal noop` → TWO loads. Do not write the "varying-address store" scope into the cookbook; write "any memory write, any call, any block boundary".
 
@@ -18881,11 +18881,11 @@ Population check: a scan of banked `src/**/*.c` for 3-label single-level switche
 
 **SECOND INSTANCE.** Three, one of them genuinely banked (the submitter's two are both unbanked `INCLUDE_ASM` stubs).
 
-**(a) BANKED — `func_80183AC4`, ov_SC06_020, `src/ov_SC06_020/ov_SC06_020_jr_80180B04.c`.** Three `*(u16*)(*(s32*)(param_1+0x20)+F) = same + *(u16*)(param_1+G);` RMW statements plus an else-arm use. SEVEN source spellings. I extracted it verbatim to `.run/harvest_t/vz_second.c` and compiled with the pinned triple: `lw $4,32($16); lhu 254($16); lhu 16($4); addu; sh 16($4); lw $4,32($16); lhu 256($16); lhu 18($4); addu; sh 18($4); lw $5,32($16); … sh 20($5); … lw $5,32($16); jal func_80017274; addu $5,$5,52` — **4 loads for 7 spellings**, one per store-separated run. This instance simultaneously confirms the mechanism and refutes the census framing.
+**(a) BANKED — `func_80183AC4`, ov_SC06_020, `src/ov_SC06_020/ov_SC06_020_jr_80180B04.c`.** Three `*(u16*)(*(s32*)(param_1+0x20)+F) = same + *(u16*)(param_1+G);` RMW statements plus an else-arm use. SEVEN source spellings. I extracted it verbatim to `scratch:harvest_t/vz_second.c` and compiled with the pinned triple: `lw $4,32($16); lhu 254($16); lhu 16($4); addu; sh 16($4); lw $4,32($16); lhu 256($16); lhu 18($4); addu; sh 18($4); lw $5,32($16); … sh 20($5); … lw $5,32($16); jal func_80017274; addu $5,$5,52` — **4 loads for 7 spellings**, one per store-separated run. This instance simultaneously confirms the mechanism and refutes the census framing.
 
-**(b) TARGET ASM — `func_80186508`, ov_SC06_032** (`.run/waveT_asm_snapshot/ov_SC06_032/func_80186508.s:29,35,60,66`): `lw $a1,0x20($s0); lhu 0x106($s0); lhu 0x10($a1); addu; sh 0x10($a1); lw $a1,0x20($s0); …` — the reload lands immediately after each `sh` through the base. Two more at `:98,106`, but those are in the two arms of an if/else (block boundary, not the store rule).
+**(b) TARGET ASM — `func_80186508`, ov_SC06_032** (`scratch:waveT_asm_snapshot/ov_SC06_032/func_80186508.s:29,35,60,66`): `lw $a1,0x20($s0); lhu 0x106($s0); lhu 0x10($a1); addu; sh 0x10($a1); lw $a1,0x20($s0); …` — the reload lands immediately after each `sh` through the base. Two more at `:98,106`, but those are in the two arms of an if/else (block boundary, not the store rule).
 
-**(c) CONTROLLED PROBES, pinned triple** — `.run/harvest_t/vz_probe.c` (pA/pB/pC/pD), `vz_probe2.c` (pE), `vz_probe3.c` (pF/pG). These isolate the trigger to a single axis each and are what established the two scope corrections above.
+**(c) CONTROLLED PROBES, pinned triple** — `scratch:harvest_t/vz_probe.c` (pA/pB/pC/pD), `vz_probe2.c` (pE), `vz_probe3.c` (pF/pG). These isolate the trigger to a single axis each and are what established the two scope corrections above.
 
 **(d) Retrospective third-party corroboration** — `func_801424E4` (`src/ov_SC03_099/ov_SC03_099_jr_80140608.c:1650`, banked, the L1932 evidence function) is consistent with the corrected law and NOT with the cookbook's stated reason for it: its first `volatile` sits after a store (a plain re-spelling would have reloaded anyway) and its second sits where nothing intervenes (volatile genuinely required).
 
@@ -18962,7 +18962,7 @@ I ran attacks 2-5 anyway (all of them *pass*), so the rejection is duplication, 
 (a) THE CORE IS §176-D1 (docs/matching-cookbook.md:17705, "CSE-class levers used in reverse"), near verbatim: "§153's launder, applied to a MULTI-use pointer, forces PERSISTENCE (the opposite of its documented effect). ... emptying the symbol's cse equivalence class forces 
 * **Repeated raw derefs across an ||-chain are load-bearing: emitted load count == number of cse regions spanned; naming the operand deletes all reloads, volatile explodes them** — Attacks 1, 2 and the submitter's OWN falsifier all landed. Attack 3 (citation) is the only one that failed cleanly.
 
-**ATTACK 2 LANDED — the evidence refutes the headline count rule inside its own exemplar.** The law says "the emitted load count equals the number of cse regions the derefs span." I counted labels in `.run/waveT_asm_snapshot/ov_SC03_014/func_80187090.s`: labels at lines 20/26/50/62/
+**ATTACK 2 LANDED — the evidence refutes the headline count rule inside its own exemplar.** The law says "the emitted load count equals the number of cse regions the derefs span." I counted labels in `scratch:waveT_asm_snapshot/ov_SC03_014/func_80187090.s`: labels at lines 20/26/50/62/
 * **REFUTED (second time): the "memory barrier + de-naming defeats a sign-extension CSE fold" narrative** — **ATTACK 1 LANDED — every component is already banked, in four places.** I stopped there per the protocol, but I ran attack 2 first anyway (it is the cheap decisive one) and the submitter's *measurements* are honest; the problem is that the finding is a re-derivation, not that it is wrong.
 
 The candidate has three components. Each is already in `docs/matching-cookbook.md`:
@@ -19064,7 +19064,7 @@ So the after-placement is load-bearing and the before-placement is not merely in
 
 Write it as: `s32 t; … t = expr; if (t > K) t = K; { s16 v = t; }  *(s16*)(p+A) = v; *(s16*)(p+B) = v;`
 
-Three C facts, each isolated by a one-variable A/B (all vs `.run/waveU_asm_snapshot/ov_SC04_005`, `func_80183094`, 72 ins):
+Three C facts, each isolated by a one-variable A/B (all vs `scratch:waveU_asm_snapshot/ov_SC04_005`, `func_80183094`, 72 ins):
 
 1. **THE SECOND LOCAL MUST BE DECLARED 16-BIT.** `s16` MATCHes; `u16` MATCHes (signedness is free); `s32` LOSES BOTH COPIES (71, LENGTH-DRIFT/-1, `nop` in the delay slot) — identical to writing one variable. A written cast on a wide local (`s32 v = (s16)t;`) does NOT substitute: it emits a real `sll/sra` pair (73, +1). The lever is `DECL_MODE`, not the expression.
 2. **THE NARROW LOCAL NEEDS ≥2 SURVIVING CONSUMERS.** One `sh` ⇒ copies gone (70, -2). Two `sh` to the SAME offset ⇒ one store is eliminated, copies gone (70, -2). Two distinct `sh` ⇒ MATCH. Three distinct `sh` ⇒ both copies still there, sole delta is the extra store (73, +1, only 5 mismatched).
@@ -19072,7 +19072,7 @@ Three C facts, each isolated by a one-variable A/B (all vs `.run/waveU_asm_snaps
 
 **FALSIFIED HALF — do not carry the submitter's mechanism forward.** "`v` is live out of the join and `t` is not, so each arm must materialise into `v`'s register" is refuted twice: `V_sib32.c` and `V_sib1store.c` have exactly that liveness and emit no copy. Correct pseudo-level story (HYPOTHESIS, not source-verified — nobody read `tools/reference/gcc-2.7.2` for this): `s16 v` keeps `DECL_MODE == HImode`, so `v = t` is a MODE-CHANGING set that copy-propagation will not fold into an SImode use, and with ≥2 uses there is no single site to sink it into. `s32 v` makes it a same-mode reg-reg copy that cprop deletes. **Refute that, do not cite it.**
 
-**REFUTATION HALF (fully reproduced, independent of the above).** `func_80183094` is banked at `src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c:6998` with `register s32 result __asm__("$2")` plus `__asm__("" : "=r"(v) : "0"(v) : "memory")`. Four-way ablation: deleting the pin alone ⇒ MATCH 72; deleting `"memory"` alone ⇒ MATCH 72; deleting the re-tie alone ⇒ DIFF 71. **Only the re-tie's cprop-blocking SET is load-bearing, and the plain-C sibling shape does that job with zero asm.** So §189-C's "a bb0 re-tie needs a `"memory"` clobber" does NOT carry here. Per §37/§162p (L11712) the pin fails `dedup_propagate.compiles_standalone` and forfeits family-remap; the sibling `func_80184238` in ov_SC04_007 is still `INCLUDE_ASM` while the same symbol is banked in ov_SC02_031 and ov_SC01_077 — a real unpaid cost. **Re-bank func_80183094 from `.run/harvest_u/V_sibling.c` (asm-free) and re-run the whole-binary SHA1 gate.**
+**REFUTATION HALF (fully reproduced, independent of the above).** `func_80183094` is banked at `src/ov_SC04_005/ov_SC04_005_jr_8017BEBC.c:6998` with `register s32 result __asm__("$2")` plus `__asm__("" : "=r"(v) : "0"(v) : "memory")`. Four-way ablation: deleting the pin alone ⇒ MATCH 72; deleting `"memory"` alone ⇒ MATCH 72; deleting the re-tie alone ⇒ DIFF 71. **Only the re-tie's cprop-blocking SET is load-bearing, and the plain-C sibling shape does that job with zero asm.** So §189-C's "a bb0 re-tie needs a `"memory"` clobber" does NOT carry here. Per §37/§162p (L11712) the pin fails `dedup_propagate.compiles_standalone` and forfeits family-remap; the sibling `func_80184238` in ov_SC04_007 is still `INCLUDE_ASM` while the same symbol is banked in ov_SC02_031 and ov_SC01_077 — a real unpaid cost. **Re-bank func_80183094 from `scratch:harvest_u/V_sibling.c` (asm-free) and re-run the whole-binary SHA1 gate.**
 
 **⚠ CORRECTS §136-3 (L8862-8866).** Its closing absolute — "An unpinned pseudo always coalesces the pair away" — is byte-false. An unpinned SECOND LOCAL keeps the copy whenever it is declared 16-bit and has ≥2 uses. Read §136-3's pin as sufficient, never necessary; try the width lever first.
 
@@ -19141,14 +19141,14 @@ So a caller-saved counter is a **hard statement that its pseudo's live range con
 
 **SECOND INSTANCE.** **Three, of increasing strength.**
 
-**(a) A second BANKED ablation — `func_80182EA0` (ov_SC04_002, 71 ins, `src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c:6891`), asm at `.run/waveT_asm_snapshot/ov_SC04_002/func_80182EA0.s`.** This is the one that produced the narrowing, not a confirmation: baseline `MATCH (71 ins)`; merging the caller-saved-`$v1` copy-loop counter `i` with `p20` is **still MATCH 71**. Files: `.run/harvest_u/v_2EA0_base.c`, `.run/harvest_u/v_2EA0_merged.c`.
+**(a) A second BANKED ablation — `func_80182EA0` (ov_SC04_002, 71 ins, `src/ov_SC04_002/ov_SC04_002_jr_8017BEBC.c:6891`), asm at `scratch:waveT_asm_snapshot/ov_SC04_002/func_80182EA0.s`.** This is the one that produced the narrowing, not a confirmation: baseline `MATCH (71 ins)`; merging the caller-saved-`$v1` copy-loop counter `i` with `p20` is **still MATCH 71**. Files: `scratch:harvest_u/v_2EA0_base.c`, `scratch:harvest_u/v_2EA0_merged.c`.
 
-**(b) A minimal controlled compile probe (independent of any target).** `.run/harvest_u/syn_a.c` (one shared `i` for a call-free sweep and a `jal`-bearing loop) vs `.run/harvest_u/syn_b.c` (separate `k`), compiled with the pinned triple via `.run/harvest_u/cc.sh`:
+**(b) A minimal controlled compile probe (independent of any target).** `scratch:harvest_u/syn_a.c` (one shared `i` for a call-free sweep and a `jal`-bearing loop) vs `scratch:harvest_u/syn_b.c` (separate `k`), compiled with the pinned triple via `scratch:harvest_u/cc.sh`:
 - shared → sweep counter in **`$16`** (`$s0`, callee-saved), `sw $16,16($sp)` before `sw $31,20($sp)`
 - split  → sweep counter in **`$4`** (`$a0`, caller-saved), `sw $31,20($sp)` before `sw $16,16($sp)`
 Same register-class flip and same prologue-order cascade as `func_80182E54`, from 8 lines of C with no game data involved.
 
-**(c) A whole-tree statistical test of the read-direction (`.run/harvest_u/lawtest.py`).** Over all `asm/**/nonmatchings/**/*.s` plus both wave snapshots, I extracted every hardware loop counter (`addiu rC,rC,K` → `slti` on rC → backward `bnez`) inside a function containing a `jal`, and asked whether the loop body between the branch target and the branch contains a `jal`:
+**(c) A whole-tree statistical test of the read-direction (`scratch:harvest_u/lawtest.py`).** Over all `asm/**/nonmatchings/**/*.s` plus both wave snapshots, I extracted every hardware loop counter (`addiu rC,rC,K` → `slti` on rC → backward `bnez`) inside a function containing a `jal`, and asked whether the loop body between the branch target and the branch contains a `jal`:
 
 | | body has `jal` | body call-free |
 |---|---|---|
@@ -19207,7 +19207,7 @@ x — THE CARD'S `exemplar` IS OFTEN THE TARGET ITSELF (42/73 wave U, 36/71 wave
 **The law (one line):** *a wave card's `exemplar` is not merely un-banked (§193-A) — it names the card's OWN target on roughly half the cards, and the `seed_ref` §193-A added to fix it is same-binary on 0 of 51, so after the §193-A fix the card still carries zero destination-TU locality.*
 
 **Mechanism (corrected from the submission).** `atlas.py:657` sets the group exemplar to `max(members, key=nins)` over OPEN members (verified: exemplar == max-nins member on 73/73 wave-U gids). `build_wave_atlas.py:143` copies that group-level dict onto the card, and `:166 --one-per-gid` then keeps ONE representative per group ranked `(TU-mass, nins, fn)` — **TU mass first, size second**. The self-pointer fires whenever the TU-mass winner is also the size winner. Two regimes with different arithmetic:
-- **`--one-per-gid` (waves T, U, R, and every wave since):** rate = P(TU-mass rep is also max-nins). Measured **57.5% (U)**, **50.7% (T)**, **91.8% (R)**. Decomposed on wave U against `.run/atlas.json`: **16/16** singleton-member groups self-point (mathematically forced), **26/57** multi-member groups do (45.6%).
+- **`--one-per-gid` (waves T, U, R, and every wave since):** rate = P(TU-mass rep is also max-nins). Measured **57.5% (U)**, **50.7% (T)**, **91.8% (R)**. Decomposed on wave U against `scratch:atlas.json`: **16/16** singleton-member groups self-point (mathematically forced), **26/57** multi-member groups do (45.6%).
 - **no `--one-per-gid` (waves p31j/k/l/o):** at most one card per gid can self-point, so the rate is bounded by `gids/cards` — J 14 gids/40 cards → 15.0%, L 14/44 → 18.2%.
 
 **The locality half.** `atlas.py:509` skips `main` from the seed pool and `:505-515` dedups the matched pool by `h_seq` with **no same-binary preference plus an explicit `ov_SC01_077` preference that biases away from the card's binary**. Measured: `seed_ref.binary == card.binary` on **0/51**. Combined with the self-pointer and the 30/73 cross-binary exemplars, **no card field ever points into the destination TU.**
@@ -19221,7 +19221,7 @@ x — THE CARD'S `exemplar` IS OFTEN THE TARGET ITSELF (42/73 wave U, 36/71 wave
 
 **WHAT NOT TO RE-BANK — the falsified half.** The prescriptive conclusion ("open the destination TU; same-TU siblings outrank cross-overlay seed similarity") is **already §193-A** — its corrected search order puts *same-TU banked body by exact symbol join* at step 2 for mature TUs (measured 13/21 = 62%), and BOUND 4 already covers the shape-found siblings the wave-U agents reported. This section adds the *measurement of the card fields*, not the retrieval advice.
 
-*(SHARPENS §193-A (L18396) — which measured exemplar bankedness on this same wave-T data and missed that 36 of its 71 cards self-point; and BOUNDS §193-A's own fix by measuring the shipped `seed_ref` as 0/51 same-binary. Evidence: `.run/wave_u_cards.json`, `.run/wave_t_cards.json`, `.run/atlas.json`, `tools/atlas.py`, `tools/build_wave_atlas.py`, reproduced 2026-08-17.)*
+*(SHARPENS §193-A (L18396) — which measured exemplar bankedness on this same wave-T data and missed that 36 of its 71 cards self-point; and BOUNDS §193-A's own fix by measuring the shipped `seed_ref` as 0/51 same-binary. Evidence: `scratch:wave_u_cards.json`, `scratch:wave_t_cards.json`, `scratch:atlas.json`, `tools/atlas.py`, `tools/build_wave_atlas.py`, reproduced 2026-08-17.)*
 
 **BOUND.** Where it does NOT apply:
 1. **The ~50%+ self-pointer rate is regime-bound, not universal.** It holds only under `--one-per-gid` (`build_wave_atlas.py:166`). Without that flag the ceiling is `gids/cards` and I measured 15.0% (wave J, 14 gids/40 cards) and 18.2% (wave L, 14/44) — materially below the submitter's "~50% construction invariant". The submitter's own falsifier named waves T and R, both of which are `--one-per-gid` and both of which pass (50.7%, 91.8%), so the candidate survives the test it proposed but not the fuller sweep. **The MECHANISM is invariant; the RATE is a slate + flag artifact.** Any future citation must state the regime.
@@ -19233,7 +19233,7 @@ x — THE CARD'S `exemplar` IS OFTEN THE TARGET ITSELF (42/73 wave U, 36/71 wave
 
 **SECOND INSTANCE.** **Second instance — wave T, an independent slate built from an independent atlas run: 36 of 71 cards (50.7%) have `exemplar.fn == card.fn`.** Concrete self-pointers, all in `ov_SC04_002`: `func_80181D44` (127 ins), `func_80182044` (79), `func_80182D2C` (78), `func_801821C4` (74), `func_801826E8` (72) — each card's exemplar is `{'binary': 'ov_SC04_002', 'fn': <the same fn>}`. Wave T is decisive because it is §193-A's OWN evidence wave: §193-A resolved these exact cards' exemplars against `corpus.stubs` and reported "34 entries, 0 banked" without ever noticing that half of them named the target itself. Wave T also lacks the `seed_ref` key entirely (`sorted(keys)` has `seed_sim` but no `seed_ref`), which independently confirms the §193-A fix shipped between T and U and that the 0/51 locality measurement is a genuinely post-fix finding.
 
-**Eight further instances**, all computed by me over `.run/wave_*_cards.json`: p31w 10/10 (100%), p31v 6/6, p31u 12/12, p31q 89/90 (98.9%), p31p 59/60 (98.3%), p31r 67/73 (91.8%), p31s 65/71 (91.5%), p31f 66/96 (68.8%), p31o_all 33/49 (67.3%), p31n 42/48 (87.5%). The low-rate counterexamples (p31j 15.0%, p31l 18.2%, p31k 22.7%, p31o 23.8%, p31e/g/i ~33%) are the non-`--one-per-gid` regime and are what forced BOUND 1.
+**Eight further instances**, all computed by me over `scratch:wave_*_cards.json`: p31w 10/10 (100%), p31v 6/6, p31u 12/12, p31q 89/90 (98.9%), p31p 59/60 (98.3%), p31r 67/73 (91.8%), p31s 65/71 (91.5%), p31f 66/96 (68.8%), p31o_all 33/49 (67.3%), p31n 42/48 (87.5%). The low-rate counterexamples (p31j 15.0%, p31l 18.2%, p31k 22.7%, p31o 23.8%, p31e/g/i ~33%) are the non-`--one-per-gid` regime and are what forced BOUND 1.
 
 For the (rejected) locality half, the submitter's own `func_8018440C` instance verifies in the tree but is redundant with §193-A's four already-banked same-TU instances (`func_801861D0`←`func_801862F0` 5 shared symbols, `func_80184724`←`func_80185DA8`, `func_801858E4`←`func_80185668`, `func_80182D2C`←`func_80183FE8`).
 
@@ -19262,7 +19262,7 @@ The split is then **between allocators**. 74/75 are block-0-local, so `local_all
 
 **⚠️ DO NOT CARRY A DIRECTION OVER FROM A SIBLING — INCLUDING FROM §21.** `src/ov_SC03_024/ov_SC03_024_jr_8017DF84.c` banks **both** directions on the **same callee at the same offset**: `func_80184040`, `func_80186A58`, `func_80184210` are banked SPLIT; `func_80185730` is banked FUSED. §21's L1872 bullet prescribes the combined form unconditionally and predicts the two-statement form "*emits the copy-to-`$sX` BEFORE the store and loses the bare `sw $v0`*" — that is **byte-false** here: on `func_80184040` it is the **fused** form that emits the extra copy before the store (102 vs 101 ins), and the plain two-statement form that keeps the bare `sw $v0` in the `bnez` delay slot. §21's direction is an artefact of its exemplar (`func_80142DC4`, whose success arm reuses the value across a **later call**, the precondition §167-37 named). Read §21's bullet as *one arm of a dial*, never as a rule.
 
-**BYTE EVIDENCE** (all `ov_SC03_024`, all vs `.run/waveU_asm_snapshot/ov_SC03_024`, all re-run at vet time):
+**BYTE EVIDENCE** (all `ov_SC03_024`, all vs `scratch:waveU_asm_snapshot/ov_SC03_024`, all re-run at vet time):
 
 | fn | split | fused | reach |
 |---|---|---|---|
@@ -19271,7 +19271,7 @@ The split is then **between allocators**. 74/75 are block-0-local, so `local_all
 | `func_80184210` | **MATCH 176** | **MATCH 176** | **0** — mint dies before `.lreg` |
 | `func_80185730` | 3-line diff | **banked MATCH** | **schedule+registers**, fused required |
 
-Plus an out-of-family synthetic (`alloc_thing`, offset `0x40`) that reproduces the whole pseudo/disposition/asm chain: `.run/harvest_u/vet_gen/`.
+Plus an out-of-family synthetic (`alloc_thing`, offset `0x40`) that reproduces the whole pseudo/disposition/asm chain: `scratch:harvest_u/vet_gen/`.
 
 *(BOUNDS §21 L1872-1881; ANSWERS §167-37's scope note; SHARPENS §186c and CORRECTS its `REG_ALLOC_ORDER` causal story — `local_alloc` homes the temp by **copy suggestion**, not by ascending scan order; evidence: byte-probed, 4 tree functions with both directions banked + 1 synthetic; from `func_80184040` / `func_80185730`.)*
 
@@ -19293,7 +19293,7 @@ Plus an out-of-family synthetic (`alloc_thing`, offset `0x40`) that reproduces t
 
 **(a) In the banked tree, with BOTH directions byte-gated inside a single TU.** `src/ov_SC03_024/ov_SC03_024_jr_8017DF84.c` banks the split spelling at `:5516` (`func_80184040`), `:7218` (`func_80186A58`) and `:5638` (`func_80184210`), and the fused spelling at `:6077` (`func_80185730`). Same callee, same offset, same file, opposite spellings, all four byte-matched. That single fact is the law's strongest evidence and is independent of any A/B I ran. Tree-wide the fused spelling is banked in ten TUs: `ov_SC02_011:13817`, `ov_SC02_027:4411`, `ov_SC02_028:4205`, `ov_SC03_014:5164`, `ov_SC03_015:4666`, `ov_SC03_024:6077`, `ov_SC03_118:4518`, `ov_SC03_119:4494`, `ov_SC04_011:8460`, `ov_SC06_000:7456`.
 
-**(b) A synthetic outside the family, written by me at vet time** — `/home/musashi/bfm-decomp/.run/harvest_u/vet_gen/g_fused.c` and `g_split.c`. Different callee (`alloc_thing`), different offset (`0x40`), different consumer (`use_b(v, 7)` rather than `func_8001C214`), no engine headers, 12 lines. It reproduces every link of the chain:
+**(b) A synthetic outside the family, written by me at vet time** — `scratch:harvest_u/vet_gen/g_fused.c` and `g_split.c`. Different callee (`alloc_thing`), different offset (`0x40`), different consumer (`use_b(v, 7)` rather than `func_8001C214`), no engine headers, 12 lines. It reproduces every link of the chain:
 
     fused  .lreg : Register 73 used 2 times across 3 insns          (global)
                    Register 74 used 4 times across 4 insns in block 0 (local)
@@ -19349,7 +19349,7 @@ roz = *((u16 *)&pos[2] + 1);
 
 This is the register-live case, and the banked C uses the pun — exactly as the law predicts. The cookbook's own note on it says the pun was needed "to force a stack reload instead of `>>16` on a cached register", which is the law stated in the submitter's own words by a different agent months earlier.
 
-**Caveat on this instance:** I could not byte-re-run it — it is banked, so splat emits no `.s` and there is no `.run/*_asm_snapshot/ov_SC03_006/` directory. It is tree-verified (I read the C), not gate-verified by me. I closed that gap a different way: I proved the two pun spellings are byte-interchangeable inside the function I *can* gate — `punB1` rewrote func_80184008's three reads as `*((u16 *)&pos[i] + 1)` (func_80188AF4's exact spelling) and got **MATCH (124 ins)**. So the second instance's spelling is confirmed to be the same lever, even though its own bytes were re-verified only by the earlier session.
+**Caveat on this instance:** I could not byte-re-run it — it is banked, so splat emits no `.s` and there is no `scratch:*_asm_snapshot/ov_SC03_006/` directory. It is tree-verified (I read the C), not gate-verified by me. I closed that gap a different way: I proved the two pun spellings are byte-interchangeable inside the function I *can* gate — `punB1` rewrote func_80184008's three reads as `*((u16 *)&pos[i] + 1)` (func_80188AF4's exact spelling) and got **MATCH (124 ins)**. So the second instance's spelling is confirmed to be the same lever, even though its own bytes were re-verified only by the earlier session.
 
 A third instance for the *global* variant exists at §176-B1 / `func_80185548` (`*((u16 *)&gVecZ + 1)` on `D_80126B64`, MATCH 77 ins) but is out of scope per bound 4.
 
@@ -19371,7 +19371,7 @@ Target shape — two independent stores, an in-place mask, a branch:
 * `if ((v & K) == 0)` — mask into a temp ⇒ the temp first-fits onto `$v0`; **if and only if $v0 is the other store's source register**, that store is fenced instead and the two swap sides.
 `s32 m = v & K; if (m == 0)` is byte-identical to the implicit form — naming the temp is inert (refutes §162d1's anonymous-temp-is-single-set distinction for this shape). Source ORDER of the two stores is also inert (ablated, both spellings). Legal only where `v` is dead afterwards; in func_8018118C the next test re-reads `*(s32*)(a0+0x1C)` from memory, so destroying `v` is free.
 
-**⚠ THE FALSIFIED HALF — the flip is NOT a reliable consequence of the C spelling.** The submitted claim "the mask's destination register decides which neighbouring store is anti-dependence-pinned" is refuted as a general rule. In two independent synthetics of this exact shape (`.run/harvest_u/av_synth.c`, `av_synth2.c`) the temp was coalesced back onto the masked value's OWN hard register (`andi $2,$2,0xf` in both spellings) and the two spellings compiled **byte-identically** — no register-identity effect, no slot effect. The C spelling only decides whether the mask lands in `v`'s register or in the first free scratch; whether that scratch collides with the OTHER store is an allocation outcome you cannot steer from C. **Treat this as a 2-character probe to try when the tell fires, never as a prediction.**
+**⚠ THE FALSIFIED HALF — the flip is NOT a reliable consequence of the C spelling.** The submitted claim "the mask's destination register decides which neighbouring store is anti-dependence-pinned" is refuted as a general rule. In two independent synthetics of this exact shape (`scratch:harvest_u/av_synth.c`, `av_synth2.c`) the temp was coalesced back onto the masked value's OWN hard register (`andi $2,$2,0xf` in both spellings) and the two spellings compiled **byte-identically** — no register-identity effect, no slot effect. The C spelling only decides whether the mask lands in `v`'s register or in the first free scratch; whether that scratch collides with the OTHER store is an allocation outcome you cannot steer from C. **Treat this as a 2-character probe to try when the tell fires, never as a prediction.**
 
 **BOUND.** Does NOT apply, and the probe is inert, when any of these hold:
 
@@ -19385,9 +19385,9 @@ Target shape — two independent stores, an in-place mask, a branch:
 
 **SECOND INSTANCE.** One byte-proven instance and one real-but-untested sighting; the generality probe FAILED.
 
-* **Banked, byte-proven (n=1):** `func_8018118C`, ov_SC03_029, `src/ov_SC03_029/ov_SC03_029_jr_8017DC70.c:3669`, target `.run/waveU_asm_snapshot/ov_SC03_029/func_8018118C.s` idx 14-17.
+* **Banked, byte-proven (n=1):** `func_8018118C`, ov_SC03_029, `src/ov_SC03_029/ov_SC03_029_jr_8017DC70.c:3669`, target `scratch:waveU_asm_snapshot/ov_SC03_029/func_8018118C.s` idx 14-17.
 * **Second sighting, unbanked prediction:** I scanned all 14,647 `asm/**/*.s` for the discriminating quadruple (store whose source register == an IN-PLACE `andi`'s dest, then `bnez`/`beqz`, then a second store with a different source). Exactly one hit besides the banked one: `asm/ov_SC01_009/nonmatchings/ov_SC01_009_jr_8017E590/func_8017FED8.s` @0x8017FF78 — `sh $v0,%lo(D_801F32D8)($at) ; andi $v0,$v0,0x1 ; beqz $v0,.L8017FF90 ; [slot] sh $t3,0x0($a1)`. The entry predicts its source is `D_801F32D8 = v0; v0 &= 1; if (v0 == 0) …`, NOT `if ((v0 & 1) == 0)`. Falsifiable when that function is cracked. (37 raw quadruples matched the surface shape; 36 were prologue `$ra`/`$sX` spills or `$zero` stores where the fence cannot discriminate.)
-* **Synthetic counterexample (kills the general claim):** `.run/harvest_u/av_synth.c` and `av_synth2.c` — the same shape built from scratch, two independent stores off one base pointer. Both spellings compile to identical bytes in both files. The lever is inert there.
+* **Synthetic counterexample (kills the general claim):** `scratch:harvest_u/av_synth.c` and `av_synth2.c` — the same shape built from scratch, two independent stores off one base pointer. Both spellings compile to identical bytes in both files. The lever is inert there.
 
 No second banked A/B exists, and the corpus is thin enough (2 sightings in the entire unmatched tree) that this shape is rare.
 
@@ -19469,8 +19469,8 @@ Frequency bound (so nobody over-invests): 31 adjacent same-width/same-offset/sam
 
 I derived it from the exemplar by constant-substitution only (+0x400 not +0x200; `s2 = 0x180` literal instead of the `D_801C774A` load; `D_8018ABB0`; arg `6`; `0x28`) and ran both arms myself:
 
-    .run/harvest_u/vfy_392C_vol.c    -> MATCH (84 ins)
-    .run/harvest_u/vfy_392C_novol.c  -> DIFF 82 vs 84, 45 mismatched, LENGTH-DRIFT -2
+    scratch:harvest_u/vfy_392C_vol.c    -> MATCH (84 ins)
+    scratch:harvest_u/vfy_392C_novol.c  -> DIFF 82 vs 84, 45 mismatched, LENGTH-DRIFT -2
 
 Same -2 signature as the exemplar: `addiu $v0,$s1,-0x22` and its `sh` both die together. Two independent functions, same lever, same failure mode without it.
 
@@ -19506,7 +19506,7 @@ NEGATIVE CONTROL, in the same TU: func_80183790 has two `sh 0x12($sp)` (snapshot
     p = &SYM;
     __asm__("" : "=r"(p) : "0"(p));   /* 2nd SET of p; emits nothing */
 
-**BYTE EVIDENCE — instance 1, `func_80182060` (ov_SC02_028, 77 ins), and instance 2, `func_80182688` (same overlay, 67 ins), independently drafted.** All A/Bs on the pinned triple via `tools/match_one.py` against `.run/waveU_asm_snapshot/ov_SC02_028`, one file varying by one line:
+**BYTE EVIDENCE — instance 1, `func_80182060` (ov_SC02_028, 77 ins), and instance 2, `func_80182688` (same overlay, 67 ins), independently drafted.** All A/Bs on the pinned triple via `tools/match_one.py` against `scratch:waveU_asm_snapshot/ov_SC02_028`, one file varying by one line:
 
 | variant | `func_80182060` | `func_80182688` |
 |---|---|---|
@@ -19518,7 +19518,7 @@ NEGATIVE CONTROL, in the same TU: func_80183790 has two `sh 0x12($sp)` (snapshot
 | re-tie on a DIFFERENT live local (`s0`) | 77/77, 10 — identical | — |
 | `__asm__ __volatile__("" : : "r"(p))` (real barrier) | 77/77, 10 — identical | — |
 
-**RTL PROOF, not inference** (`cc1 -da`, dumps in `.run/harvest_u/vfy/d_{retie,noretie}/x.i.{combine,sched}`). The `.combine` dump (input to sched1) shows `(insn 108 (set (reg/v:SI 84) (symbol_ref "D_801D3100"))) (expr_list:REG_EQUAL (symbol_ref "D_801D3100"))` — one set + REG_EQUAL, i.e. the `:426` arm live — and with the lever a second `(insn 110 (set (reg/v:SI 84) (asm_operands …)))`. The `.sched` dump is decisive: **without** the lever the two loads sit above the store and carry LOG_LINKS `(nil)`; **with** it the store (insn 127) precedes them and both loads carry `(insn_list 127 (nil))`. The edge is created, at sched1, at the alias oracle.
+**RTL PROOF, not inference** (`cc1 -da`, dumps in `scratch:harvest_u/vfy/d_{retie,noretie}/x.i.{combine,sched}`). The `.combine` dump (input to sched1) shows `(insn 108 (set (reg/v:SI 84) (symbol_ref "D_801D3100"))) (expr_list:REG_EQUAL (symbol_ref "D_801D3100"))` — one set + REG_EQUAL, i.e. the `:426` arm live — and with the lever a second `(insn 110 (set (reg/v:SI 84) (asm_operands …)))`. The `.sched` dump is decisive: **without** the lever the two loads sit above the store and carry LOG_LINKS `(nil)`; **with** it the store (insn 127) precedes them and both loads carry `(insn_list 127 (nil))`. The edge is created, at sched1, at the alias oracle.
 
 **WHY IT IS NOT "asm opacity".** `sched.c:1957` — `if (code != ASM_OPERANDS || MEM_VOLATILE_P (x))` — a NON-volatile `ASM_OPERANDS` does **not** `flush_pending_lists` and is not a barrier; only volatile asm / ASM_INPUT / UNSPEC_VOLATILE / TRAP_IF are. Byte-confirmed twice above (a real volatile fence at the same point buys nothing; the same re-tie on a different live local buys nothing).
 
@@ -19549,9 +19549,9 @@ NEGATIVE CONTROL, in the same TU: func_80183790 has two `sh 0x12($sp)` (snapshot
 
 7. **Direction.** This creates an anti-dependence pinning the STORE ahead of later loads because the store is written first in source. It is `sched.c:1735-1759` walking `pending_read_insns` (§165-44's predicate); the edge's direction is whatever you wrote (§164-10). It cannot pull a store later.
 
-**SECOND INSTANCE.** FOUND — `func_80182688` (ov_SC02_028, 67 ins), the mirror decrement routine to `func_80182060`, drafted independently by me from its snapshot .s (`.run/harvest_u/b88_retie.c` / `b88_noretie.c`, differing by exactly the one re-tie line).
+**SECOND INSTANCE.** FOUND — `func_80182688` (ov_SC02_028, 67 ins), the mirror decrement routine to `func_80182060`, drafted independently by me from its snapshot .s (`scratch:harvest_u/b88_retie.c` / `b88_noretie.c`, differing by exactly the one re-tie line).
 
-Discovery was mechanical, not cherry-picked: I scanned every `.s` under `.run/waveU_asm_snapshot/` for the shape "a store to `0x0($reg)` followed within 6 instructions by a `%lo(D_...)` load". Exactly two targets matched in the whole snapshot set — `func_80182060` and `func_80182688`.
+Discovery was mechanical, not cherry-picked: I scanned every `.s` under `scratch:waveU_asm_snapshot/` for the shape "a store to `0x0($reg)` followed within 6 instructions by a `%lo(D_...)` load". Exactly two targets matched in the whole snapshot set — `func_80182060` and `func_80182688`.
 
 Result:
 * **without the re-tie** — 67/67 ins, **13 mismatched**, class OPCODE-MIXED/addressing,width. The residual is the tell verbatim: mine emits `lbu D_801D3101 ; lbu D_801D3102 ; addiu ; sb 0($a1)`, target emits `addiu $v0,$v1,-0x10 ; sb $v0,0x0($a0) ; lbu %lo(D_801D3101) ; lbu %lo(D_801D3102)`.
@@ -19587,7 +19587,7 @@ THE COMPARE-CONSTANT SHAPE IS A 2-D LOOKUP: cmp_info ROW × IN-WINDOW, and namin
 
 **THE WRITING RULE.** On `>=` / `<` with a limit in `[-32768, 32767]`, never invent a named local to chase a shape — there is no shape to chase. On `>` / `<=` with an in-window limit, the named local is the ONLY way to get the swapped `li K ; slt K,x`, and it survives every optimisation level. On `>=` / `<` with a limit above 32767, the naming choice is real and visible.
 
-**BOUND.** 1. **BRANCH CONTEXT ONLY, for the GE/LT family.** Everything above is measured with the compare feeding a conditional branch (`p_invert != 0`, mips.c:1830-1836). In VALUE context (`return G >= 57600;`) the GE divergence **vanishes**: `.run/harvest_u/adv2/val.c` v5 (bare) and v6 (`int k=57600`) both emit `li $2,0xe0ff(57599) ; slt $2,$2,$3` — byte-identical. The GT/LE divergence survives value context (v3 `slt $2,$2,31 ; xori 1` vs v4 `li 30 ; slt $2,$2,$3`). So §189-E's whole exhibit is a branch-context artefact and must not be applied to a compare feeding an assignment or a return.
+**BOUND.** 1. **BRANCH CONTEXT ONLY, for the GE/LT family.** Everything above is measured with the compare feeding a conditional branch (`p_invert != 0`, mips.c:1830-1836). In VALUE context (`return G >= 57600;`) the GE divergence **vanishes**: `scratch:harvest_u/adv2/val.c` v5 (bare) and v6 (`int k=57600`) both emit `li $2,0xe0ff(57599) ; slt $2,$2,$3` — byte-identical. The GT/LE divergence survives value context (v3 `slt $2,$2,31 ; xori 1` vs v4 `li 30 ; slt $2,$2,$3`). So §189-E's whole exhibit is a branch-context artefact and must not be applied to a compare feeding an assignment or a return.
 2. **ORDERED COMPARISONS ONLY** — §88c's bound stands. EQ/NE take rows `{XOR, 0, 65535, 0, 0, …}`; MIPS has no `beqi`, so equality constants are ALWAYS materialised regardless of spelling, and none of the above applies.
 3. **DEGENERATE CONSTANTS ARE NAMING-INVISIBLE ON BOTH FAMILIES.** Where the test collapses to a compare-against-zero branch (`bltz/bgez/blez/bgtz`) — signed CST ∈ {-1, 0, 1} depending on the row, unsigned CST ∈ {0, 1} — bare and named produce identical bytes even on GT/LE. Probed: `s_gt_0`, `s_gt_m1`, `s_lt_0`, `s_lt_1`, `s_le_0`, `s_le_m1`, `u_gtu_0`, `u_ltu_1`, `u_leu_0` all bare==named. Don't read a naming signal out of a zero-branch.
 4. **`u >= 0u` is folded away entirely** (`u_geu_0_*` emit no compare at all), and `u < 0u` emits nothing — no row is consulted.
@@ -19598,7 +19598,7 @@ THE COMPARE-CONSTANT SHAPE IS A 2-D LOOKUP: cmp_info ROW × IN-WINDOW, and namin
 
 **SECOND INSTANCE.** Two byte-matched banked functions, different overlays, exercising OPPOSITE halves — this is not one function.
 
-**Instance A — GE, in-window, BARE literal → `slti` verbatim (falsifies §189-E).** `func_8017FD30`, src/ov_SC02_028/ov_SC02_028_jr_8017D898.c:3830 writes bare `if (D_801D30C4 >= 30)`. Target `.run/waveU_asm_snapshot/ov_SC02_028/func_8017FD30.s:87-88`: `slti $v0, $v0, 0x1E ; bnez $v0, .L8017FE84`. No named local anywhere in the function. §189-E as written would have pushed a drafter to invent one and produce `li 29 ; slt`.
+**Instance A — GE, in-window, BARE literal → `slti` verbatim (falsifies §189-E).** `func_8017FD30`, src/ov_SC02_028/ov_SC02_028_jr_8017D898.c:3830 writes bare `if (D_801D30C4 >= 30)`. Target `scratch:waveU_asm_snapshot/ov_SC02_028/func_8017FD30.s:87-88`: `slti $v0, $v0, 0x1E ; bnez $v0, .L8017FE84`. No named local anywhere in the function. §189-E as written would have pushed a drafter to invent one and produce `li 29 ; slt`.
 
 **Instance B — the SAME FUNCTION carries both halves, and it kills §88b in the tree.** `func_8017C338`, src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c:3364, banked and matched (no `nonmatchings/func_8017C338.s` remains). Source line, both operands bare literals:
     `if (rx >= -0x7fff) { i2o = 0x7fff; if (rx < 0x8000) i2o = rx; }`
@@ -19649,12 +19649,12 @@ A STORE SITTING IN A **CONDITIONAL** BRANCH'S DELAY SLOT IS A **DOMINANCE** FACT
 
 7. **Not verified:** that no earlier pass can lift a store out of an arm to above the branch. I checked the plausible ones by argument, not by probe — 2.7.2 has no gcse and no if-conversion, sched1/sched2 are per-basic-block, combine never spans blocks (cookbook L2489), and loop.c does not hoist memory writes. A `volatile` store, a `switch` dispatch, and more than two arms are all untested here.
 
-**SECOND INSTANCE.** **`func_80182744` (ov_SC03_029, 69 ins, banked MATCH)** — different overlay, different function, opposite branch polarity (`bnez` not `beqz`), and the guarded arm is an early-**return** arm rather than a body block. Banked C at `/home/musashi/bfm-decomp/src/ov_SC03_029/ov_SC03_029_jr_8017DC70.c:4117`; target at `/home/musashi/bfm-decomp/.run/waveU_asm_snapshot/ov_SC03_029/func_80182744.s`, which shows
+**SECOND INSTANCE.** **`func_80182744` (ov_SC03_029, 69 ins, banked MATCH)** — different overlay, different function, opposite branch polarity (`bnez` not `beqz`), and the guarded arm is an early-**return** arm rather than a body block. Banked C at `/home/musashi/bfm-decomp/src/ov_SC03_029/ov_SC03_029_jr_8017DC70.c:4117`; target at `scratch:waveU_asm_snapshot/ov_SC03_029/func_80182744.s`, which shows
 
     /* 8018275C */  bnez  $a0, .L80182774
     /* 80182760 */   sw   $a0, 0x20($s0)
 
-against the banked source shape `ret = func_8012C1B8(); *(s32*)(a0+0x20) = ret; if (ret == 0) { func_8012CAE4(a0); return; }` — the store written **above** the `if`, sitting in the guarding branch's slot. I extracted it standalone to `/home/musashi/bfm-decomp/.run/harvest_u/v_2744_base.c` and re-verified **MATCH (69 ins)**, then ran three relocations I wrote myself (the submitter tested only one direction, on one function):
+against the banked source shape `ret = func_8012C1B8(); *(s32*)(a0+0x20) = ret; if (ret == 0) { func_8012CAE4(a0); return; }` — the store written **above** the `if`, sitting in the guarding branch's slot. I extracted it standalone to `scratch:harvest_u/v_2744_base.c` and re-verified **MATCH (69 ins)**, then ran three relocations I wrote myself (the submitter tested only one direction, on one function):
 
 | variant | spelling | result | the slot |
 |---|---|---|---|
@@ -19665,7 +19665,7 @@ against the banked source shape `ret = func_8012C1B8(); *(s32*)(a0+0x20) = ret; 
 
 `B_below` is the direction the exemplar never tested and it is the cleanest single result in the set: the store is in the *fall-through* thread, not the taken one, and reorg still refuses it — which is what `opposite_needed.memory == 1` predicts and what a "speculation" story would not. `D_dup` is the composition probe: even with the store present on both paths it does not come back into the slot (reorg refuses each copy) and it is not merged (§193-C, no prefix merge) — the two laws stack to +1 rather than cancelling.
 
-Population: `.run/harvest_u/scan_slots.py` over all 14,899 `asm/**/*.s` → **2,482** conditional-branch-slot store sites.
+Population: `scratch:harvest_u/scan_slots.py` over all 14,899 `asm/**/*.s` → **2,482** conditional-branch-slot store sites.
 
 **Addendum (P31 S63 t5b-t5d, func_80182420):** THIRD INSTANCE, and a **new residual face for the triage note** — this class also presents as plain **LENGTH-DRIFT +2**, not only as the equal-length `ADDRESSING/move!=sw profile=cse` of the triage note or the equal-length `DELAY-SLOT` of bound 3's `B_below`. `func_80182420` (ov_SC04_011, 132 ins, banked `src/ov_SC04_011/ov_SC04_011_jr_8017D494.c:5618`): a `u16` counter RMW (`cnt = a0->unkF2 + 1; a0->unkF2 = cnt;`) whose `sh $v1,0xF2($s0)` sits in the slot of the *neighbouring* clamp branch `bgtz $v0,.L80182530` (`lim = a0->unkF6 - 1; if (lim <= 0) lim = 1;`). Written BELOW the clamp `if` — bound 3's `B_below` direction — the draft is `LENGTH-DRIFT/2`, close 62/58, 134 vs 132 ins, delta at idx 15; hoisting the two RMW statements ABOVE the `if`, the only edit made, gives **MATCH 132/132, close 0** on the very next `match_one`. **So a length drift does not exonerate statement placement**: bound 6 already says the cost direction is unbounded, and this is its first measured **+2** and the first time `match_one` stamps the class with a *count* class instead of a schedule/addressing one — exactly the misdirection the triage note exists to head off.
 **Two claims from this card NOT banked.** (a) Its reading that the statement must sit *immediately* before the branch in the C — bound 4 already states the invariant is **dominance**, not lexical adjacency, and nothing here re-opens that. (b) Its proposed tell that "the same `sll $v0,$a0,16` appearing TWICE, straddling the branch, is the fingerprint of an unfilled slot patched by rematerialization" — the card traced no RTL for it (self-flagged as unconfirmed), and both byte-read duplicated-shift sightings in this file read a duplicated `sll` the OTHER way, as a slot that got **filled**: the cross-BB combine law (L2489, `fill_slots_from_thread` steals the top-BB `sll` into the `bnez` slot and redirects the label) and the §74 counter/clamp addendum (L27920, dbr duplicates an idempotent promotion head into a mutually-exclusive arm's slot). Read the slot itself, per §194-M's own reading rule; do not read the duplicate.
@@ -19707,10 +19707,10 @@ Because a C user label has `LABEL_NAME != 0`, `delete_insn:3408-3416` rewrites i
 
 **SECOND INSTANCE.** Two, one of them independent of the exemplar and DISCRIMINATING (it shows both poles).
 
-**(a) The submitter's, reproduced but WEAK on its own.** `func_801874E8` / ov_SC02_017, gate `--asm-subdir .run/waveU_asm_snapshot/ov_SC02_017`:
-- `.run/harvest_u/A_dup.c` → `MATCH (113 ins)`
-- `.run/harvest_u/C_redundant_label.c` (= A_dup + `goto tail;` / `tail:` immediately before the terminal `func_80143970(a0);`) → `MATCH (113 ins)`
-Confirmed. But I checked `.run/waveU_asm_snapshot/ov_SC02_017/func_801874E8.s:8018768C` and the copy `addu $a0,$s0,$zero` already sits in the `jal func_80143970` delay slot with no re-base, i.e. the §193-D mechanism is not engaged in this function. So this cell proves "the label is inert" but cannot show the contrast. I did not accept it as sufficient.
+**(a) The submitter's, reproduced but WEAK on its own.** `func_801874E8` / ov_SC02_017, gate `--asm-subdir scratch:waveU_asm_snapshot/ov_SC02_017`:
+- `scratch:harvest_u/A_dup.c` → `MATCH (113 ins)`
+- `scratch:harvest_u/C_redundant_label.c` (= A_dup + `goto tail;` / `tail:` immediately before the terminal `func_80143970(a0);`) → `MATCH (113 ins)`
+Confirmed. But I checked `scratch:waveU_asm_snapshot/ov_SC02_017/func_801874E8.s:8018768C` and the copy `addu $a0,$s0,$zero` already sits in the `jal func_80143970` delay slot with no re-base, i.e. the §193-D mechanism is not engaged in this function. So this cell proves "the label is inert" but cannot show the contrast. I did not accept it as sufficient.
 
 **(b) MINE — a synthetic that shares nothing with `func_80181F38`, compiled with the pinned cc1 (`-O2 -G0 -mips1 -mcpu=3000 -mgas -msoft-float -fgnu-linker`), four one-axis variants of
 
@@ -19798,7 +19798,7 @@ says the LINKER fills it), with the already-banked population re-verified 35/35 
 
 **BOUND.** **Six conditions, three of them measured by me at vet time.**
 
-1. **THE VALUE MUST DIE AT THE CALL — measured, in BOTH allocator paths.** My own probe `/home/musashi/bfm-decomp/.run/harvest_v/vet/vet_probe.c`, five arms, one compile. Same-block, dies (`vA`): `lw $5,64($16)` / `lhu $2,10($5)` / `jal g2` — no copy, and $a1 IS the argument. Same body with `x` live after the call (`vB`): `lw $17,64($16)` / `move $5,$17` / `jal g2` — exactly §167-08's predicted copy, +1 callee-saved reg, frame 24→32. Cross-block, dies (`vC`): `lw $5,64($16)` / `lh $3,10($5)` / `beq` / `jal` — no copy. Cross-block, live after (`vD`): `lw $16,…` / `move $5,$16`. **The bound holds identically on the local (`qty_phys_copy_sugg`) and the global (`hard_reg_copy_preferences`) paths.**
+1. **THE VALUE MUST DIE AT THE CALL — measured, in BOTH allocator paths.** My own probe `scratch:harvest_v/vet/vet_probe.c`, five arms, one compile. Same-block, dies (`vA`): `lw $5,64($16)` / `lhu $2,10($5)` / `jal g2` — no copy, and $a1 IS the argument. Same body with `x` live after the call (`vB`): `lw $17,64($16)` / `move $5,$17` / `jal g2` — exactly §167-08's predicted copy, +1 callee-saved reg, frame 24→32. Cross-block, dies (`vC`): `lw $5,64($16)` / `lh $3,10($5)` / `beq` / `jal` — no copy. Cross-block, live after (`vD`): `lw $16,…` / `move $5,$16`. **The bound holds identically on the local (`qty_phys_copy_sugg`) and the global (`hard_reg_copy_preferences`) paths.**
 
 2. **THE COALESCE IS A PREFERENCE, SO ITS ABSENCE IS NOT EVIDENCE OF LOWER ARITY — this is the half the submitter under-stated and it is the bound that matters most.** §167-08's own exemplar `func_8017EEEC` meets the dies-at-the-call precondition and its 2-arg build still emits `move $a0,$a2 ; move $a1,$v1`: two values competing for two argument registers, the preference loses to conflicts, and the byte-true arity is 0. `find_reg` abandons the preference under `AND_COMPL_HARD_REG_SET (…, used)` (`global.c:1001`), under caller-saved stripping when `allocno_calls_crossed > 0` (`global.c:906`), and under an `allocno_compare` loss. **Expect the law to fire on a SINGLE dying value with a free $aN; expect it to fail when several values contend.** Never write "no `move` ⇒ higher arity" as a rule.
 
@@ -19812,9 +19812,9 @@ says the LINKER fills it), with the already-banked population re-verified 35/35 
 
 **SECOND INSTANCE.** **FOUND BY ME, IN THE BANKED TREE, AND IT IS A BETTER EXEMPLAR THAN THE SUBMITTER'S.**
 
-`func_80180584`, **ov_SC03_101** (different overlay), **77 ins**, banked at `/home/musashi/bfm-decomp/src/ov_SC03_101/ov_SC03_101_jr_8017CA80.c:4807`. Found by scanning `.run/waveV_asm_snapshot/**/*.s` for "load into $aN → intervening read → `jal` with no redefinition", then reading the banked C.
+`func_80180584`, **ov_SC03_101** (different overlay), **77 ins**, banked at `/home/musashi/bfm-decomp/src/ov_SC03_101/ov_SC03_101_jr_8017CA80.c:4807`. Found by scanning `scratch:waveV_asm_snapshot/**/*.s` for "load into $aN → intervening read → `jal` with no redefinition", then reading the banked C.
 
-Target `/home/musashi/bfm-decomp/.run/waveV_asm_snapshot/ov_SC03_101/func_80180584.s`:
+Target `scratch:waveV_asm_snapshot/ov_SC03_101/func_80180584.s`:
 
     /* 801805F4 */  lh    $a0, %lo(D_8019A9F8)($at)   <- ordinary load
     /* 801805F8 */  nop
@@ -19825,7 +19825,7 @@ Target `/home/musashi/bfm-decomp/.run/waveV_asm_snapshot/ov_SC03_101/func_801805
 
 §167-08 gives a 0-arg verdict twice over here — the read is a compare operand (its own enumerated case) and the delay slot is a bare `nop`. The byte-true banked C passes ONE argument: `func_801806B8((void *)(s32)val);` with `extern void func_801806B8(void *a0);`.
 
-**A/B run by me** (extracted verbatim to `/home/musashi/bfm-decomp/.run/harvest_v/vet/S2_1arg.c`, one-hunk sed to `S2_0arg.c`):
+**A/B run by me** (extracted verbatim to `scratch:harvest_v/vet/S2_1arg.c`, one-hunk sed to `S2_0arg.c`):
 - 1-arg → `MATCH (77 ins)`
 - 0-arg → `DIFF mine=77 target=77, 2 mismatched, REGALLOC-PERM/$v0>$a0`, idx 28 `lh v0,0(at)` vs `lh $a0,%lo(D_8019A9F8)($at)`, idx 30 `bltz v0` vs `bltz $a0`. **The same 2-instruction, zero-drift signature as the primary, one register file over.**
 
@@ -19872,11 +19872,11 @@ A block starts at a `CODE_LABEL`, or after a `JUMP_INSN`/`BARRIER` — and after
 
 5. **"Block-local" is about REFERENCES, not the live range**, and the class flip is not automatically a REGISTER flip. `reg_basic_block` records where the pseudo is *mentioned*; and MEASURED, my `v_straight` (5 locals) and `v_branch` (5 globals) produce the *identical* allocation $s0-$s4. So do not use "make it global / make it local" as a register-moving lever on its own evidence — the class change only matters when it changes the ORDER in which registers are claimed (which is §48-A2's actual claim: the local occupant enters `regs_used_so_far` first and pushes the top-priority global allocno off $s0).
 
-**SECOND INSTANCE.** **`func_8017E1E8`, real banked decompiled code** in `/home/musashi/bfm-decomp/src/ov_SC05_003/ov_SC05_003_jr_8017BEBC.c` (its dump: `/home/musashi/bfm-decomp/.run/harvest_v/vdump/tu.i.greg`, asm `tu.s`). ELEVEN `jal`s, ZERO branches, ZERO labels in the entire function; both parameters live end-to-end across all eleven calls in `$s0`/`$s1`. Its greg block has **no `;; N regs to allocate:` line at all** — zero global allocnos — and `;; Register dispositions: 72 in 16  73 in 17 …`. Both call-crossing parameter pseudos were placed by local-alloc. This is the submitted law in production code, not a probe.
+**SECOND INSTANCE.** **`func_8017E1E8`, real banked decompiled code** in `/home/musashi/bfm-decomp/src/ov_SC05_003/ov_SC05_003_jr_8017BEBC.c` (its dump: `scratch:harvest_v/vdump/tu.i.greg`, asm `tu.s`). ELEVEN `jal`s, ZERO branches, ZERO labels in the entire function; both parameters live end-to-end across all eleven calls in `$s0`/`$s1`. Its greg block has **no `;; N regs to allocate:` line at all** — zero global allocnos — and `;; Register dispositions: 72 in 16  73 in 17 …`. Both call-crossing parameter pseudos were placed by local-alloc. This is the submitted law in production code, not a probe.
 
 And it is not a singleton: a machine scan of every function in that one banked TU (parse dispositions, subtract the global-allocno list, keep pseudos in hard regs 16-23) finds **15 functions with local-alloc callee-saved placements** — `func_8017BEBC`(72→$s1, 108→$s0), `func_8017CD9C`, `func_8017DA3C`, `func_8017DE14`, `func_8017DE7C`, `func_8017E058`, `func_8017E1E8`, `func_8017F1AC`, `func_8017F880`, `func_8017FF60`, `func_801803B8`, `func_80180B04` (four of them, zero globals), `func_801818B8`, `func_80181AAC`, `func_80181F78` (five). Note several of these — `func_8017BEBC` with 122 global allocnos, `func_8017F1AC` with 14 — are large, heavily-branched functions, so the local/callee-saved placement coexists with a full global allocation; the block-locality only has to hold for that one pseudo, not for the function.
 
-I also independently reproduced the submitter's corroboration on `.run/harvest_v/dump/A_2arg.i.greg` (`func_8017FF60`): globals are `72 132 73 104 84`, dispositions include `74 in 16` — 74 is absent from the global list, so `$s0` there is a local placement in a function whose every call site is a `jal`.
+I also independently reproduced the submitter's corroboration on `scratch:harvest_v/dump/A_2arg.i.greg` (`func_8017FF60`): globals are `72 132 73 104 84`, dispositions include `74 in 16` — 74 is absent from the global list, so `$s0` there is a local placement in a function whose every call site is a `jal`.
 
 ### §195-C — A call-argument `%hi/%lo` pair sitting at the block head, far above its `jal`, is a load-delay-gap filler chosen by SOURCE STATEMENT ORDER — swap the two independent statements nearest the call; a single-use `void *p = &SYM;` call-arg temp is OUTPUT-inert against it (but NOT expand-stream-inert)
 
@@ -19894,7 +19894,7 @@ I also independently reproduced the submitter's corroboration on `.run/harvest_v
 
 **THE LAW.** The `la $aN,SYM` pair is dependence-free — it reads nothing and is read only by the call. sched1 therefore parks it wherever a gap is left over after the block's *dependent* chains are placed, and which gaps exist is decided by which insns are available, which is `rank_for_schedule`'s all-ties fallback `INSN_LUID (tmp) - INSN_LUID (tmp2)` (`sched.c:2425-2428`) = expand-stream position = **source statement order**. So the two adjacent, mutually independent statements nearest the call are the dial: one order leaves the load-delay slot of a *dependent* load filled by a real insn and the `la` stays at the block head; the other order empties that slot and the `la` sinks into it, adjacent to the call. **Direction is not predictable a priori — A/B both orders.**
 
-**BYTE EVIDENCE — count-neutral throughout (113/113), all via `tools/match_one.py --asm-subdir .run/waveV_asm_snapshot/ov_SC03_118`:**
+**BYTE EVIDENCE — count-neutral throughout (113/113), all via `tools/match_one.py --asm-subdir scratch:waveV_asm_snapshot/ov_SC03_118`:**
 - site 1, `func_80128EA8(obj,&D_801D42F8,&D_8018DE20)`: banked order (`*(u16*)(obj+0x12) = …;` BEFORE `*(u32*)(obj+4) |= 0x51000000;`) → **MATCH**. Those two statements swapped, everything else byte-identical → **NEAR 12**, filed `WIDTH/li!=lui`, `la $6,D_8018DE20` sunk to 4 insns above the `jal`.
 - site 2, `func_8012A828(self,&D_8018DF4C)` in the same function: target hoists `la $a1,D_8018DF4C` into the delay gap of `lw $a2,0x20($s0)`, 9 insns above the `jal`. Swapping the `|= 0x71000000` statement against the two following `0xFFFD0000`/`0xFFFE0000` stores → **NEAR 17**, the pair driven to the top of the block.
 - **A zero-byte §194-A fence is NOT a substitute.** Three `__asm__ __volatile__("")` placements around the swapped statements: 15, 15, and a +2 `LENGTH-DRIFT`. Nothing rescues the wrong order but the order.
@@ -19919,12 +19919,12 @@ I also independently reproduced the submitter's corroboration on `.run/harvest_v
 
 **SECOND INSTANCE.** A second, independent call site inside the same function, and it was A/B'd in both polarities by me (not by the submitter, who only ever probed site 1):
 
-**Site 2 — `func_8012A828(self, &D_8018DF4C)`**, the else-branch of `func_80181E58`. Target `.run/waveV_asm_snapshot/ov_SC03_118/func_80181E58.s` lines 91-93 and 109: `lw $a2,0x20($s0)` / `lui $a1,%hi(D_8018DF4C)` / `addiu $a1,$a1,%lo(D_8018DF4C)` — the address pair sitting exactly in the load-delay gap of `lw $a2`, 9 instructions above `jal func_8012A828`. Different symbol, different callee, different basic block, different argument register from site 1.
-- `.run/harvest_v/adv_e_swap2.c` — the two independent statements nearest the call swapped (`*(u32*)(o+4) |= 0x71000000;` moved below the `self+0x10 = 0xFFFD0000; self+0x14 = 0xFFFE0000;` pair): **DIFF 17 mismatched, 113 vs 113 (count-neutral)**, `WIDTH/lui!=lw`, with `lui/addiu $a1` driven from idx 92-93 up to idx 85-86 at the top of the block. The dial half replicates.
-- `.run/harvest_v/adv_f_temp2.c` — `{ void *q = &D_8018DF4C; func_8012A828(self, q); }` in natural order: **MATCH 113/113**.
-- `.run/harvest_v/adv_g_temp2early.c` — the same `void *q = &D_8018DF4C;` hoisted ~10 statements up to the head of the else-branch: **MATCH 113/113**. The inertness survives a deliberately large expand-stream displacement — a stronger negative control than the one submitted.
+**Site 2 — `func_8012A828(self, &D_8018DF4C)`**, the else-branch of `func_80181E58`. Target `scratch:waveV_asm_snapshot/ov_SC03_118/func_80181E58.s` lines 91-93 and 109: `lw $a2,0x20($s0)` / `lui $a1,%hi(D_8018DF4C)` / `addiu $a1,$a1,%lo(D_8018DF4C)` — the address pair sitting exactly in the load-delay gap of `lw $a2`, 9 instructions above `jal func_8012A828`. Different symbol, different callee, different basic block, different argument register from site 1.
+- `scratch:harvest_v/adv_e_swap2.c` — the two independent statements nearest the call swapped (`*(u32*)(o+4) |= 0x71000000;` moved below the `self+0x10 = 0xFFFD0000; self+0x14 = 0xFFFE0000;` pair): **DIFF 17 mismatched, 113 vs 113 (count-neutral)**, `WIDTH/lui!=lw`, with `lui/addiu $a1` driven from idx 92-93 up to idx 85-86 at the top of the block. The dial half replicates.
+- `scratch:harvest_v/adv_f_temp2.c` — `{ void *q = &D_8018DF4C; func_8012A828(self, q); }` in natural order: **MATCH 113/113**.
+- `scratch:harvest_v/adv_g_temp2early.c` — the same `void *q = &D_8018DF4C;` hoisted ~10 statements up to the head of the else-branch: **MATCH 113/113**. The inertness survives a deliberately large expand-stream displacement — a stronger negative control than the one submitted.
 
-Shape-level generality beyond the function: a scan of all 7 overlays in `.run/waveV_asm_snapshot/` found **14** instances of "call-arg `%hi/%lo` pair ≥5 insns above its `jal`, register not redefined in between", across **6** overlays. I hand-verified two: `ov_SC01_080/func_8017DEB0` .s lines 69-70 is a clean independent instance of the exact mechanism (`la $a1,D_80183884` occupying the load-delay gap of `lhu $v0,0x2C($v1)`, 7 insns above `jal func_8012A828`); `ov_SC02_039/func_8017E024` is a scanner false positive (handwritten GTE function — the pair is a `lwl/lwr` copy base, and `$a1` is overwritten in the `jal` delay slot). Neither of those functions is banked, so no causal A/B was possible there. Honest bottom line: **causal evidence is n=1 function / 2 independent sites; shape evidence is n=6 overlays.**
+Shape-level generality beyond the function: a scan of all 7 overlays in `scratch:waveV_asm_snapshot/` found **14** instances of "call-arg `%hi/%lo` pair ≥5 insns above its `jal`, register not redefined in between", across **6** overlays. I hand-verified two: `ov_SC01_080/func_8017DEB0` .s lines 69-70 is a clean independent instance of the exact mechanism (`la $a1,D_80183884` occupying the load-delay gap of `lhu $v0,0x2C($v1)`, 7 insns above `jal func_8012A828`); `ov_SC02_039/func_8017E024` is a scanner false positive (handwritten GTE function — the pair is a `lwl/lwr` copy base, and `$a1` is overwritten in the `jal` delay slot). Neither of those functions is banked, so no causal A/B was possible there. Honest bottom line: **causal evidence is n=1 function / 2 independent sites; shape evidence is n=6 overlays.**
 
 ### §195-D — §195 — `masked_diff.mask_for` returns 0 for EVERY `j`/`jal` word, so an internal `j` destination is invisible to match_one, the permuter scorer AND every similarity tier: a control-flow semantic error (which calls execute) surfaces as a 1-instruction residual mislabelled `DELAY-SLOT / profile=schedule`, or as an outright false MATCH
 
@@ -20030,7 +20030,7 @@ So: **the value/no-value axis is POSITION (controlling vs named); the arm-layout
 
 **THE `!= 0` IS A ONE-INSTRUCTION DIAL.** Dropping it (`ok = g(…)` instead of `ok = (g(…) != 0)`) deletes exactly the `sltu $v0,$zero,$v0` and nothing else: 122 ins, −1. If your draft is one short at the join, the normalisation is missing.
 
-**BYTE EVIDENCE.** `func_8017EB30` (ov_SC05_017, 123 ins, banked `src/ov_SC05_017/ov_SC05_017_jr_8017AE2C.c:4986-4995`; target `.run/waveV_asm_snapshot/ov_SC05_017/func_8017EB30.s:8017EC48-8017EC70`). Eleven single-axis spellings, pinned triple, files in `.run/harvest_v/`. **INTERNAL CONTROL, same body:** the other conjunction 30 lines up (`f()==3 && sel<0x492`) IS a plain `&&` in the banked C and the target emits pure short-circuit branching for it (`8017EB98`/`8017EBA0`, two branches to one label). Both spellings coexist in one function — this is a **per-site** read, never a whole-function style. **SECOND INSTANCE:** `func_80180DE0` (same TU, target 60 ins, `.s:80180E54-80180E6C`), whose banked C at `:6009-6028` names the flag with a **`goto` ladder** — proof the law is about *naming across a join*, not about `if/else` syntax.
+**BYTE EVIDENCE.** `func_8017EB30` (ov_SC05_017, 123 ins, banked `src/ov_SC05_017/ov_SC05_017_jr_8017AE2C.c:4986-4995`; target `scratch:waveV_asm_snapshot/ov_SC05_017/func_8017EB30.s:8017EC48-8017EC70`). Eleven single-axis spellings, pinned triple, files in `scratch:harvest_v/`. **INTERNAL CONTROL, same body:** the other conjunction 30 lines up (`f()==3 && sel<0x492`) IS a plain `&&` in the banked C and the target emits pure short-circuit branching for it (`8017EB98`/`8017EBA0`, two branches to one label). Both spellings coexist in one function — this is a **per-site** read, never a whole-function style. **SECOND INSTANCE:** `func_80180DE0` (same TU, target 60 ins, `.s:80180E54-80180E6C`), whose banked C at `:6009-6028` names the flag with a **`goto` ladder** — proof the law is about *naming across a join*, not about `if/else` syntax.
 
 **BOUND.** Where the law does NOT apply, or does not decide:
 
@@ -20048,9 +20048,9 @@ So: **the value/no-value axis is POSITION (controlling vs named); the arm-layout
 
 7. **n = 2 banked, one TU, one overlay, one binary.** The 47 same-shape sites I swept out of `asm/` (12 overlays) are all unbanked — predictions, not confirmations. Re-measure the arm-order and conditional-overwrite rows on the first out-of-TU instance before treating the table as exhaustive.
 
-**SECOND INSTANCE.** `func_80180DE0` — `.run/waveV_asm_snapshot/ov_SC05_017/func_80180DE0.s:80180E54-80180E6C` shows the identical join shape (`bnez $v0,.L80180E5C` / `.L80180E54: j .L80180E6C ; addu $v0,$zero,$zero` / `lhu $v0,2($v0) ; xori $v0,$v0,3 ; sltiu $v0,$v0,1` / `.L80180E6C: bnez $v0,.L80180E9C`). Its banked C at `src/ov_SC05_017/ov_SC05_017_jr_8017AE2C.c:6009-6028` names the flag `v` — but with a **`goto` ladder**, not the `if/else` the candidate insisted on. That is simultaneously the second instance AND the refutation of the law's "specifically an `if/else` STATEMENT" half.
+**SECOND INSTANCE.** `func_80180DE0` — `scratch:waveV_asm_snapshot/ov_SC05_017/func_80180DE0.s:80180E54-80180E6C` shows the identical join shape (`bnez $v0,.L80180E5C` / `.L80180E54: j .L80180E6C ; addu $v0,$zero,$zero` / `lhu $v0,2($v0) ; xori $v0,$v0,3 ; sltiu $v0,$v0,1` / `.L80180E6C: bnez $v0,.L80180E9C`). Its banked C at `src/ov_SC05_017/ov_SC05_017_jr_8017AE2C.c:6009-6028` names the flag `v` — but with a **`goto` ladder**, not the `if/else` the candidate insisted on. That is simultaneously the second instance AND the refutation of the law's "specifically an `if/else` STATEMENT" half.
 
-Independence is weak: same overlay, same TU, same jr_ template as the primary. I also swept the entire `asm/` tree with a scanner (`.run/harvest_v/vwork/scan.py`) for `j <L> ; addu $rD,$zero,$zero … <L>: b(eq|ne)z $rD` and found **47 sites across 12 overlays** (ov_SC04_018/019, ov_SC02_000/003/011, ov_SC03_124, ov_SC05_017, …) — all in `nonmatchings/`, i.e. unbanked, so they corroborate that the SHAPE is common but confirm nothing about the source side. Sweeping the other two wave snapshots (`waveT`, `waveU`) returned 0 hits, so there are exactly two banked confirmations project-wide today.
+Independence is weak: same overlay, same TU, same jr_ template as the primary. I also swept the entire `asm/` tree with a scanner (`scratch:harvest_v/vwork/scan.py`) for `j <L> ; addu $rD,$zero,$zero … <L>: b(eq|ne)z $rD` and found **47 sites across 12 overlays** (ov_SC04_018/019, ov_SC02_000/003/011, ov_SC03_124, ov_SC05_017, …) — all in `nonmatchings/`, i.e. unbanked, so they corroborate that the SHAPE is common but confirm nothing about the source side. Sweeping the other two wave snapshots (`waveT`, `waveU`) returned 0 hits, so there are exactly two banked confirmations project-wide today.
 
 ### §195-F — fold-const.c:4825 canonicalises a `?:` whose THEN arm is zero (or constant against a non-constant ELSE) by inverting the condition and swapping the arms — so a ternary's written arm order is byte-inert there, and `c ? 0 : X` is unspellable: it always compiles as `!c ? X : 0`
 
@@ -20094,7 +20094,7 @@ Independence is weak: same overlay, same TU, same jr_ template as the primary. I
 
     cx0 = (cx0 < 0) ? 0 : ((cx0 > 0x3F) ? 0x3F : cx0);   /* and cx1, cy0, cy1 */
 
-Zero THEN arm ⇒ the law predicts the written order is inert. I copied the whole TU to `.run/harvest_v/adv/TU_orig.c`, made `TU_swap.c` with all four outer ternaries flipped to `(cx0 >= 0) ? ((cx0 > 0x3F) ? 0x3F : cx0) : 0;`, and compiled both through the pinned `cpp | cc1`:
+Zero THEN arm ⇒ the law predicts the written order is inert. I copied the whole TU to `scratch:harvest_v/adv/TU_orig.c`, made `TU_swap.c` with all four outer ternaries flipped to `(cx0 >= 0) ? ((cx0 > 0x3F) ? 0x3F : cx0) : 0;`, and compiled both through the pinned `cpp | cc1`:
 
     TU_orig.s / TU_swap.s: 9111 lines each
     diff (whole TU, .file line excluded): RAW IDENTICAL — not even label renumbering
@@ -20126,7 +20126,7 @@ Counter-instances that BOUND rather than confirm, also found in the tree: `src/8
 
 **DIAGNOSTIC TELL.** `LENGTH-DRIFT −N` where your draft shows TWO consecutive `li $aN,K` (one of them in a `bne`/`beq` delay slot) feeding a single `jal`, and the target shows two `jal <same callee>` blocks each followed by a `beqz`/`bnez $v0`. Do not reach for a §5a `__asm__` barrier, a register pin, or a §165-10 respelling: move the null/value test back INTO the arms. Costed here at −5 instructions when merged (isolated); a cruder variant that also reused the same variable reads −8 because the merged shape additionally lets cse collapse the 0/1 flag — quote −5, never −8, and never as a length law (§193-C bound 4).
 
-**BYTE EVIDENCE.** `func_80180DE0` (ov_SC05_017, 60 ins, banked `src/ov_SC05_017/ov_SC05_017_jr_8017AE2C.c:6009-6027`), re-run by the adversary against `.run/waveV_asm_snapshot/ov_SC05_017/func_80180DE0.s`: test-in-arms → **MATCH 60**; symmetric respelling of arm 2 → **MATCH 60, `.text` byte-identical**; test hoisted below the join onto a fresh variable → **55 ins, 38 mismatched, LENGTH-DRIFT/−5**, `objdump -drz` showing ONE `R_MIPS_26 func_8012E544` with `li a0,867` in the `bne` delay slot and `li a0,869` falling into it. Second function, byte-probed: `func_80180AEC` (same TU, different signature, target `asm/ov_SC05_017/nonmatchings/ov_SC05_017_jr_8017AE2C/func_80180AEC.s`) — test-in-arms = **2** `jal func_8012E544`, instruction-exact against the target through idx 24; test hoisted = **1** `jal`, LENGTH-DRIFT/−3. Class breadth: 69 target-side instances of the shape across ~30 overlays.
+**BYTE EVIDENCE.** `func_80180DE0` (ov_SC05_017, 60 ins, banked `src/ov_SC05_017/ov_SC05_017_jr_8017AE2C.c:6009-6027`), re-run by the adversary against `scratch:waveV_asm_snapshot/ov_SC05_017/func_80180DE0.s`: test-in-arms → **MATCH 60**; symmetric respelling of arm 2 → **MATCH 60, `.text` byte-identical**; test hoisted below the join onto a fresh variable → **55 ins, 38 mismatched, LENGTH-DRIFT/−5**, `objdump -drz` showing ONE `R_MIPS_26 func_8012E544` with `li a0,867` in the `bne` delay slot and `li a0,869` falling into it. Second function, byte-probed: `func_80180AEC` (same TU, different signature, target `asm/ov_SC05_017/nonmatchings/ov_SC05_017_jr_8017AE2C/func_80180AEC.s`) — test-in-arms = **2** `jal func_8012E544`, instruction-exact against the target through idx 24; test hoisted = **1** `jal`, LENGTH-DRIFT/−3. Class breadth: 69 target-side instances of the shape across ~30 overlays.
 
 **BOUND.** **BOUNDS — the law does not apply when:**
 
@@ -20144,7 +20144,7 @@ Counter-instances that BOUND rather than confirm, also found in the tree: `src/8
 
 7. **-O2 / any `optimize > 0`.** `cross_jump` is hardcoded on and `-fno-crossjumping` does not exist before gcc 3.3 (§5a).
 
-**SECOND INSTANCE.** **Byte-probed second function: `func_80180AEC`** (ov_SC05_017, 47 ins, still unmatched, target `asm/ov_SC05_017/nonmatchings/ov_SC05_017_jr_8017AE2C/func_80180AEC.s` — two `jal func_8012E544` at 80180B0C and 80180B24). I wrote both cells myself (`.run/harvest_v/adv/AEC_A.c`, `AEC_C2.c`), single-axis apart (consumer test in the arms vs hoisted below the join onto a fresh variable), different function signature and a different tail from func_80180DE0:
+**SECOND INSTANCE.** **Byte-probed second function: `func_80180AEC`** (ov_SC05_017, 47 ins, still unmatched, target `asm/ov_SC05_017/nonmatchings/ov_SC05_017_jr_8017AE2C/func_80180AEC.s` — two `jal func_8012E544` at 80180B0C and 80180B24). I wrote both cells myself (`scratch:harvest_v/adv/AEC_A.c`, `AEC_C2.c`), single-axis apart (consumer test in the arms vs hoisted below the join onto a fresh variable), different function signature and a different tail from func_80180DE0:
 - **AEC_A** → `objdump | grep -c 'R_MIPS_26 func_8012E544'` = **2**, and `match_one` reports the first mismatch at **idx 25** — the entire two-`jal` head region (idx 0-24) is instruction-exact against the target; the residual is a `move v0,a0` in the unrelated tail.
 - **AEC_C2** → **1** `jal`, diverging at idx 6 with the same merged fingerprint (`li a0,867` in the `bne` delay slot, `li a0,869` falling into one shared `jal`), LENGTH-DRIFT/−3.
 
@@ -20179,7 +20179,7 @@ Counter-instances that BOUND rather than confirm, also found in the tree: `src/8
 
 2. **A QImode store through a pointer, or a store whose address RTL is a bare REG, sets `all=1` (`cse.c:7574`) and flushes EVERYTHING** — the scalar spelling reloads too and there is no lever. §165-27's trap, unchanged and still live here.
 
-3. **The dial is the ARRAY DECLARATION, not "any /s spelling".** Verified counter-cell (`.run/harvest_v/ea48_S.c`, scalar decl + `((struct{s32 w;}*)&D_801270C8)->w`): that also grants /s, but it force_regs the address — one `la $16,D_801270C8` for the whole function, DIFF mine=142 target=146, -4. Once the address lives in a register the load's address VARIES, the third disjunct fires unconditionally, and you are in §193-E/§193-H territory with a different (and worse) shape. Only the array-with-constant-index route keeps the MEM at a bare `%lo(sym)`.
+3. **The dial is the ARRAY DECLARATION, not "any /s spelling".** Verified counter-cell (`scratch:harvest_v/ea48_S.c`, scalar decl + `((struct{s32 w;}*)&D_801270C8)->w`): that also grants /s, but it force_regs the address — one `la $16,D_801270C8` for the whole function, DIFF mine=142 target=146, -4. Once the address lives in a register the load's address VARIES, the third disjunct fires unconditionally, and you are in §193-E/§193-H territory with a different (and worse) shape. Only the array-with-constant-index route keeps the MEM at a bare `%lo(sym)`.
 
 4. **Constant index only.** A variable index (`D[i]`) rebuilds the ref as `*(&D + i*size)`, which is a varying address ⇒ dies to every store regardless of declaration, and brings the §48-B/§164-52/L12445 stride-and-held-base regime with it. This law is `D[0]` (or any compile-time-constant index).
 
@@ -20193,7 +20193,7 @@ Target (`asm/ov_SC03_107/nonmatchings/ov_SC03_107_jr_8013F350/func_80145CEC.s`):
 
 The banked C declares it **`extern s32 * D_80126B78[1];`** (function-scope) and reads `(s32)D_80126B78[0]` — a ONE-ELEMENT global array, in production matching source, which independently corroborates the half of the candidate that contradicts §165-27. The very same symbol is declared `extern s32 *D_80126B78;` (scalar pointer) in ~10 other TUs of the same overlay where it is read once — the dial being used in both directions across one binary.
 
-My A/B on it (`.run/harvest_v/inst2_A.c` / `inst2_B_scalar.c`, single axis: the decl plus every `[0]`):
+My A/B on it (`scratch:harvest_v/inst2_A.c` / `inst2_B_scalar.c`, single axis: the decl plus every `[0]`):
   `extern s32 * D_80126B78[1];` + `[0]`  -> MATCH (127 ins)
   `extern s32 * D_80126B78;`    + bare   -> DIFF mine=122 target=127, 80 mismatched, LENGTH-DRIFT/-5
   `[]` -> MATCH 127 ; `[2]` -> MATCH 127 ; `[4]` -> MATCH 127
@@ -20226,7 +20226,7 @@ Same sign, same magnitude (one instruction per collapsed reload), same size-inde
 
 **BYTE EVIDENCE (13 variants, 2 functions, all re-run by the verifier).** `func_80182AC0` (ov_SC05_010, 68 ins) and `func_80185A0C` (ov_SC03_014, 78 ins) — see `reproduction`.
 
-**RTL PROOF, not inference.** `cc1 -O2 -dr -dj -ds -dc`, dumps in `.run/harvest_v/vfy/`. All variants carry the standalone `(plus … (const_int 96))` at `.rtl`; only the second-set forms still carry `3 {addsi3_internal}` at `.cse`, and the single-set forms already show `const_int 96` inside a `(mem …)` in a `163 {movhi_internal2}` at `.cse`. **The fold completes before combine runs — never route this residual to a combine-side cure.**
+**RTL PROOF, not inference.** `cc1 -O2 -dr -dj -ds -dc`, dumps in `scratch:harvest_v/vfy/`. All variants carry the standalone `(plus … (const_int 96))` at `.rtl`; only the second-set forms still carry `3 {addsi3_internal}` at `.cse`, and the single-set forms already show `const_int 96` inside a `(mem …)` in a `163 {movhi_internal2}` at `.cse`. **The fold completes before combine runs — never route this residual to a combine-side cure.**
 
 **BOUND.** **1. RUNTIME-loaded base ONLY. A `&SYM` base is the OPPOSITE verdict.** When the base's qty carries a constant (a `la` of a SYMBOL_REF), cse re-derives the folded constant address across the second set via `qty_const`, so `bp -= 0xA` in place folds anyway — one of §162l/§48-B's nine banked byte-refutations on `func_80189540`, together with a `register u8 *bp __asm__("$5")` pin. (Banked evidence, not re-run here.) The two entries must be read as a PAIR: runtime base ⇒ second set saves the `addiu`; symbol base ⇒ nothing short of an EBB split saves it.
 
@@ -20244,11 +20244,11 @@ Same sign, same magnitude (one instruction per collapsed reload), same size-inde
 
 **8. Collateral risk (untested by me).** Because a second SET also trips `reg_n_sets` for `update_equiv_regs` and sched1's alias oracle, applying cure 1 or 3 can move unrelated instructions or change the count. §194-K measured −6 instructions from the identical one-liner on a different base. A length drift after applying this is expected, not a broken draft.
 
-**SECOND INSTANCE.** **`func_80185A0C` (ov_SC03_014, 78 ins), banked at `src/ov_SC03_014/ov_SC03_014_jr_801848E4.c:3079`, target `.run/waveT_asm_snapshot/ov_SC03_014/func_80185A0C.s`.** Independently authored by a different agent in an earlier wave; the submitter never mentions it.
+**SECOND INSTANCE.** **`func_80185A0C` (ov_SC03_014, 78 ins), banked at `src/ov_SC03_014/ov_SC03_014_jr_801848E4.c:3079`, target `scratch:waveT_asm_snapshot/ov_SC03_014/func_80185A0C.s`.** Independently authored by a different agent in an earlier wave; the submitter never mentions it.
 
 Target: `lw $s0,0x20($v0)` → `and $s0,$s0,$v1` (0xFEFFFFFF) → **`addiu $s0,$s0,0x70`** at 0x80185A4C → MEMs at `0x6/0x0/0x1/0x0/0x2/0x3/0x4/0x5($s0)` — eight uses, exactly the law's shape. Banked C spells the bump in place: `p = (u8*)(*(s32*)(*(s32*)(arg0+0x20)+0x20) & 0xFEFFFFFF); p = p + 0x70;`.
 
-I extracted the banked block to `.run/harvest_v/B_banked.c` and ran the full matrix against the snapshot:
+I extracted the banked block to `scratch:harvest_v/B_banked.c` and ran the full matrix against the snapshot:
 
 | variant | file | result |
 |---|---|---|
@@ -20268,7 +20268,7 @@ Two functions, two overlays, two authors, 13 variants, one law. Generality estab
 
 **GTE / PsyQ-library op CALL-vs-INLINE IS A PER-SITE SOURCE FACT. A same-TU banked sibling is authoritative for symbol SPELLING, TYPES and FRAME IDIOM (§193-A step 2) — it is NOT authoritative for whether the op is a `jal`.** The original source used both forms of the same operation inside one translation unit, and no -O2 transformation converts either into the other, so the form must be read off the target's own bytes every time.
 
-**THE TELL IS ONE BIT, READ IT OFF THE TARGET `.s`:** the target body contains a **cop2 opcode** (`lwc2`/`swc2`/`sqr`/`rtps`/…) ⇒ INLINE (`__asm__ __volatile__` block); the target body contains `addiu $aN,$sp,K` + `move $a1,$a0` + `jal <sym>` ⇒ CALL. Do **not** use the finer "one base register, no `jal` between the `lwc2` group and the `swc2` group" test — the single shared base is a cse artifact you get for free (byte-proven: `.run/harvest_v/S05C_noshare.c` writes `"r"(&d.vx)` independently in each of the two asm blocks and still MATCHes 139), so it is neither a required reader-side check nor a required C-side prescription.
+**THE TELL IS ONE BIT, READ IT OFF THE TARGET `.s`:** the target body contains a **cop2 opcode** (`lwc2`/`swc2`/`sqr`/`rtps`/…) ⇒ INLINE (`__asm__ __volatile__` block); the target body contains `addiu $aN,$sp,K` + `move $a1,$a0` + `jal <sym>` ⇒ CALL. Do **not** use the finer "one base register, no `jal` between the `lwc2` group and the `swc2` group" test — the single shared base is a cse artifact you get for free (byte-proven: `scratch:harvest_v/S05C_noshare.c` writes `"r"(&d.vx)` independently in each of the two asm blocks and still MATCHes 139), so it is neither a required reader-side check nor a required C-side prescription.
 
 **COST OF GETTING IT WRONG (byte-measured, my own re-run).** `func_8018505C` (ov_SC05_010, 139 ins). Base with the inline block = **MATCH 139**. Same file with only that block replaced by the sibling's `Square0(&d.vx, &d.vx);` = **131 ins, LENGTH-DRIFT/-8, 120 mismatched**. Arithmetic (coherent, not hand-waved): the inline group is 10 instructions (`addiu $v0,$sp,0x20` + 3×`lwc2` + 2 hazard `nop` + `sqr 0` + 3×`swc2`) against the call's 4 (`addiu $a0,$sp,K` + `move $a1,$a0` + `jal` + delay slot) = **-6**, plus **-2** more because the call's two setup instructions get scheduled into load-delay slots the inline form leaves as `nop`s (target idx 12 and 19). Direction is forced: **inline ≥ call, never the reverse.**
 
@@ -20306,7 +20306,7 @@ In `ov_SC01_077_jr_8012ACE0.c` the two forms sit ~600 lines apart in one TU:
 
 This directly answers the submitter's own falsifier ("show a same-TU pair where copying the sibling's form is byte-correct at BOTH sites"): here it provably is not — the two banked-and-matched sites in one TU disagree on form, so no TU-uniform rule can be right. Note also that this second TU's inline site carries the SAME two hazard `nop`s, which is where my `Square0.s`-vs-game nop-count corollary comes from.
 
-**What I could NOT get a second instance of: the COST.** `func_80132E6C` and `func_80133CD4` are banked, so their stubs are gone and no target `.s` exists anywhere under `asm/` or `.run/` — there is nothing for `match_one` to diff against, and I will not run a gate. So the -8 measurement remains **n=1 function**; the coexistence premise is n=2 TUs.
+**What I could NOT get a second instance of: the COST.** `func_80132E6C` and `func_80133CD4` are banked, so their stubs are gone and no target `.s` exists anywhere under `asm/` or the scratch folder — there is nothing for `match_one` to diff against, and I will not run a gate. So the -8 measurement remains **n=1 function**; the coexistence premise is n=2 TUs.
 
 ### §195-K — At -O2 the §18 array-of-struct lever is a FRAME lever, not a length lever — but only when the N reads carry DISTINCT index expressions; with a SHARED index §18's +2-instruction residual is still alive at -O2 (the submitted "memory-loaded narrow index" precondition and unconditional length-neutrality are both falsified)
 
@@ -20330,7 +20330,7 @@ This directly answers the submitter's own falsifier ("show a same-TU pair where 
 
 **EXTENSIONS (byte-probed).** It applies to STORES as well as reads (`SYM[i*4] = k` twice → vars=8; `SYMS[i].h = k` twice → vars=0); to reads of DIFFERENT elements of the same symbol; and with or without an intervening call. It is PER SYMBOL — two different symbols with the same index cost nothing.
 
-**BYTE EVIDENCE.** `func_8018367C` (ov_SC06_024, 85 ins, target frame 0x18): banked struct spelling `MATCH 85`; `D_801AC5B2` (read twice, index reloaded from `0x70($s0)` each time) respelled `*(u16*)((u8*)D_801AC5B2 + i*8)` → `DIFF 85/85, 6 mismatched`, and the 6 are exactly `addiu sp,-32` vs `-0x18` plus four `$sp` displacements — zero body change. Second target `func_80182868` (ov_SC02_027, banked, 94 ins): symbol read ONCE → the two spellings are byte-identical, vars=0 both. Isolated reducers on the pinned cc1 (`.run/harvest_v/verif/v1.c v2.c v3.c`, and the submitter's `red/r4.c`): distinct-index address spelling → vars = 8·(N−1) with exactly N−1 `; pointer` orphan lines at N = 2, 3, 4; reference-tree spelling → vars=0 at every N; shared-index address spelling → vars=0 but +2 ins.
+**BYTE EVIDENCE.** `func_8018367C` (ov_SC06_024, 85 ins, target frame 0x18): banked struct spelling `MATCH 85`; `D_801AC5B2` (read twice, index reloaded from `0x70($s0)` each time) respelled `*(u16*)((u8*)D_801AC5B2 + i*8)` → `DIFF 85/85, 6 mismatched`, and the 6 are exactly `addiu sp,-32` vs `-0x18` plus four `$sp` displacements — zero body change. Second target `func_80182868` (ov_SC02_027, banked, 94 ins): symbol read ONCE → the two spellings are byte-identical, vars=0 both. Isolated reducers on the pinned cc1 (`scratch:harvest_v/verif/v1.c v2.c v3.c`, and the submitter's `red/r4.c`): distinct-index address spelling → vars = 8·(N−1) with exactly N−1 `; pointer` orphan lines at N = 2, 3, 4; reference-tree spelling → vars=0 at every N; shared-index address spelling → vars=0 but +2 ins.
 
 **BOUND.** **Where it does NOT apply.**
 
@@ -20378,7 +20378,7 @@ Plus 11 independent reducer instances I authored (`v1.c` a2/c2/d2/f2x/i2, `v2.c`
 
 1. **No label => no information.** The tell requires the store to be the first insn after a join label. 186 of the 192 corpus adjacencies are non-join and are produced by a call, a `"memory"` clobber, or an intervening different-address store — all §193-E BOUND 2/BOUND 1-at-a-different-address effects. Never read source order out of post-sched2 adjacency.
 2. **Mode must match.** `sw K(b)` followed by `lh/lhu K(b)` (func_80182ECC ov_SC06_024 0xE0; func_800D2C0C md_MAIN_003 0x0) is a narrow read of a wide store — cse's table is keyed by mode, so the join spelling would reload too. Those two of the six join-shaped hits carry no information.
-3. **Anything between store and read in SOURCE order re-arms the reload even at the join** — another store at any address (cse.c:7577 -> :1701, the varying-address disjunct fires unconditionally on a pointer base), a non-const call (cse.c:7246), a `"memory"` clobber, or `volatile`. I measured the volatile route (`.run/harvest_v/e8_probeB_volread.c`): a join store + `*(volatile s16*)` read does emit a reload — but as `lhu` + `sll` + `sra` (124 ins), NOT the target's bare `lh`, so it is distinguishable and is not a way to fake the per-arm shape.
+3. **Anything between store and read in SOURCE order re-arms the reload even at the join** — another store at any address (cse.c:7577 -> :1701, the varying-address disjunct fires unconditionally on a pointer base), a non-const call (cse.c:7246), a `"memory"` clobber, or `volatile`. I measured the volatile route (`scratch:harvest_v/e8_probeB_volread.c`): a join store + `*(volatile s16*)` read does emit a reload — but as `lhu` + `sll` + `sra` (124 ins), NOT the target's bare `lh`, so it is distinguishable and is not a way to fake the per-arm shape.
 4. **Not length-neutral, and the sign of the drift is not fixed.** In func_8017E8F8 the collapse costs +2 (`sll`+`sra` sign-extension for the argument). In my micro-probe the collapse is 1 word SHORTER (`sh`+`sll` vs `sh`+`lh`+`nop`, since only the sign bit is needed for `bgtz`). The invariant is the LOAD's presence, never the instruction count — do not use this as a length lever.
 5. **Only for a store whose address is the one being read.** Nothing here touches §193-H (a pointer-derived base is uncacheable across any store/call — that is about the base pointer, not the stored value).
 6. Untested for jump-table (`jr`) case bodies. Their case labels are also NUSES>=1 CODE_LABELs so the same boundary should hold, but cse can never follow a computed jump at all, which is a different (stronger) argument — do not claim it without a probe.
@@ -20400,7 +20400,7 @@ Plus 11 independent reducer instances I authored (`v1.c` a2/c2/d2/f2x/i2, `v2.c`
     /* 801845E8 */  nop
     /* 801845EC */  blez  $v0, .L8018460C
 
-I then compiled the two spellings standalone under the pinned triple (`.run/harvest_v/vfy2/p_arms.c` / `p_join.c`, cpp + `tools/bin/gcc-2.7.2-psx/cc1 -O2 -G0 -mips1 -mcpu=3000 -mgas -msoft-float`), a function that shares nothing with func_8017E8F8:
+I then compiled the two spellings standalone under the pinned triple (`scratch:harvest_v/vfy2/p_arms.c` / `p_join.c`, cpp + `tools/bin/gcc-2.7.2-psx/cc1 -O2 -G0 -mips1 -mcpu=3000 -mgas -msoft-float`), a function that shares nothing with func_8017E8F8:
 
   per-arm store  -> `$L5: sh $2,254($4) ; lh $2,254($4) ; #nop ; bgtz $2,$L4`   (the target shape, insn for insn)
   one join store -> `$L3: sh $2,254($4) ; sll $2,$2,16 ; bgtz $2,$L4`            (reload GONE, folded to the register)
@@ -20490,9 +20490,9 @@ The existing line `vars = Σ(declared locals) + 8×(orphans + real spills)` is r
 4. **The last `if` must be immediately followed by `return 0;`.** Any statement in between (`… if (g()) return 1; h(a); return 0;`, e.g. `func_801539F8`) removes the value form as an option entirely.
 5. The "both forms emit the same `sltu`" framing is NOT universal: on `func_8017EFAC` the statement form emits **no `sltu` at all** (the outer `if` + `__asm__` slider blocks the store-flag transform) and the value form still costs +1 — the +1 is about block placement, not about the compare.
 
-**BYTE EVIDENCE.** `func_8017E2F4` (ov_SC02_039, 77 ins, banked `src/ov_SC02_039/ov_SC02_039_jr_8017BEBC.c:3992`), 5 calls to `func_8012DEB8`: statement / `!= 0`-inside-the-`if` / `else { return 0; }` → **MATCH 77** ×3; `return f() != 0;` / `? 1 : 0` / `!!f()` / named-temp → **mine=78, target=77, 18 mismatched, LENGTH-DRIFT** ×4. Second instance `func_8017EFAC` (ov_SC03_112, banked): 79 → 80. Generic synthetic (`extern s32 g(s32)`): N=1 identical, N=2 14→15, N=3 18→19, N=5 26→27; also +1 for a relational last test, mixed sibling constants, and the inverted `return 0`-chain-closed-by-`return 1`. Probes preserved under `.run/harvest_v/adv/`.
+**BYTE EVIDENCE.** `func_8017E2F4` (ov_SC02_039, 77 ins, banked `src/ov_SC02_039/ov_SC02_039_jr_8017BEBC.c:3992`), 5 calls to `func_8012DEB8`: statement / `!= 0`-inside-the-`if` / `else { return 0; }` → **MATCH 77** ×3; `return f() != 0;` / `? 1 : 0` / `!!f()` / named-temp → **mine=78, target=77, 18 mismatched, LENGTH-DRIFT** ×4. Second instance `func_8017EFAC` (ov_SC03_112, banked): 79 → 80. Generic synthetic (`extern s32 g(s32)`): N=1 identical, N=2 14→15, N=3 18→19, N=5 26→27; also +1 for a relational last test, mixed sibling constants, and the inverted `return 0`-chain-closed-by-`return 1`. Probes preserved under `scratch:harvest_v/adv/`.
 
-**BOUND.** The law is DEAD (both spellings byte-identical) whenever any of these holds — each byte-probed at `.run/harvest_v/adv/probe/`:
+**BOUND.** The law is DEAD (both spellings byte-identical) whenever any of these holds — each byte-probed at `scratch:harvest_v/adv/probe/`:
 
 1. **N = 1.** Single test: `n1_stmt.s` and `n1_val.s` are identical modulo the `.file` directive (7 insns each). The submitter's own falsifier (c) — tested and passed.
 2. **The last returned non-zero constant is not 1.** `ret2_stmt.c` / `ret2_val.c` (`return 2` vs `? 2 : 0`) → identical modulo label numbers, 15 insns each; both get `sltu ; sll $2,$2,1` and both get the optimal delay-slot shape. `normalizep == 1` requires `uval == const1_rtx` (jump.c:1194).
@@ -20502,9 +20502,9 @@ The existing line `vars = Σ(declared locals) + 8×(orphans + real spills)` is r
 
 Also bounded in scope of CLAIM: the mechanism's second half ("`delete_jump` kills the `li` block") is FALSE and must not be carried forward; and "both forms emit the same `sltu`" is false in general (`func_8017EFAC`).
 
-**SECOND INSTANCE.** **`func_8017EFAC`** — ov_SC03_112, banked/matched at `src/ov_SC03_112/ov_SC03_112_jr_8017C294.c:4296`, 79 cc1 instructions. Same 5-test `func_8012DEB8` chain but a genuinely different enclosing structure: the whole chain sits inside `if (*(u8 *)(a0 + 0x74) != 0) { … }` with a zero-byte `__asm__("" :: "r"(avg))` allocno slider before the trailing `return 0;`. A/B at `.run/harvest_v/adv/efac_stmt.c` vs `efac_val.c`: **stmt = 79 insns, 0 `j $L`, 0 `sltu`; val = 80 insns, 2 `j $L`, 1 `sltu`.** This instance is important twice over — it is a second real target function, and it shows the statement form winning even where the store-flag transform never fires (no `sltu` in the matching form at all), which is what pinned the cause to block placement + reorg rather than to jump.c's store-flag.
+**SECOND INSTANCE.** **`func_8017EFAC`** — ov_SC03_112, banked/matched at `src/ov_SC03_112/ov_SC03_112_jr_8017C294.c:4296`, 79 cc1 instructions. Same 5-test `func_8012DEB8` chain but a genuinely different enclosing structure: the whole chain sits inside `if (*(u8 *)(a0 + 0x74) != 0) { … }` with a zero-byte `__asm__("" :: "r"(avg))` allocno slider before the trailing `return 0;`. A/B at `scratch:harvest_v/adv/efac_stmt.c` vs `efac_val.c`: **stmt = 79 insns, 0 `j $L`, 0 `sltu`; val = 80 insns, 2 `j $L`, 1 `sltu`.** This instance is important twice over — it is a second real target function, and it shows the statement form winning even where the store-flag transform never fires (no `sltu` in the matching form at all), which is what pinned the cause to block placement + reorg rather than to jump.c's store-flag.
 
-**Generic (non-family) instances:** `.run/harvest_v/adv/probe/n{2,3,5}_{stmt,val}.c` — `extern s32 g(s32)`, no structs, no `register __asm__` pins, no shared callee with the exemplar. 14→15, 18→19, 26→27 with the extra `j $L` and the `li $2,1` leaving the `bne` delay slot in every case. Three further shape variants (`rel_*` relational last test, `sib2_*` mixed sibling constants, `inv_*` the inverted `return 0`-chain closed by `return 1`) each reproduce the +1.
+**Generic (non-family) instances:** `scratch:harvest_v/adv/probe/n{2,3,5}_{stmt,val}.c` — `extern s32 g(s32)`, no structs, no `register __asm__` pins, no shared callee with the exemplar. 14→15, 18→19, 26→27 with the extra `j $L` and the `li $2,1` leaving the `bne` delay slot in every case. Three further shape variants (`rel_*` relational last test, `sib2_*` mixed sibling constants, `inv_*` the inverted `return 0`-chain closed by `return 1`) each reproduce the +1.
 
 **Forward reach in unmatched targets** (statement-form tail already visible, so the law tells you what to write): `asm/ov_SC03_119/nonmatchings/ov_SC03_119_jr_8017FB84/func_801827A0.s` (`bnez` @801827F8 with `addiu $v0,$zero,0x1` in the slot, `sltu $v0,$zero,$v0` @8018281C falling into `lw $ra` @80182820) and `asm/ov_SC03_014/nonmatchings/ov_SC03_014_jr_801848E4/func_80188FB4.s` (same shape @8018900C / @80189030 / @80189034). Neither shows the value-form `j <epi> ; sltu` over a live `li $v0,1`, so the preference is not backwards.
 
@@ -20683,7 +20683,7 @@ is inert; strike that half of rule 9 and use the re-tie.**
 
 **PREFER THE MASK OVER §165-03's ASM.** The identity re-tie `__asm__ ("" : "=r"(n) : "0"(n))` also works and is codegen-identical on a straight body (byte-checked), but it emits an `#APP` block — which per the maspsx note (cookbook L2497) blocks the ASPSX delay-slot hop — and it adds a SECOND SET to the pseudo, forfeiting `update_equiv_regs`' single-set live_length doubling (`local-alloc.c:1064`, cse_expr.md item 2) and rotating the callee-saved bank. The mask does neither. Reach for the mask first; keep the asm for values you cannot mask.
 
-**BOUND.** Four bounds, all byte-probed by me under `.run/harvest_w/vet/`:
+**BOUND.** Four bounds, all byte-probed by me under `scratch:harvest_w/vet/`:
 
 1. **PROVENANCE GATE (falsifies the "zero bytes" headline).** The mask is free only when combine can prove `nonzero_bits(value) ⊆ mask` — in practice a single set from `lhu`/`lbu`. `b1_arg.c` (identical body, `n` an incoming `unsigned int` parameter) keeps both branches but pays a real `andi v0,s0,0xffff` = one instruction. On an `lw`, a call return, or a computed value the dial costs bytes and stops being a free lever.
 
@@ -20708,7 +20708,7 @@ Not tested, so out of scope: float modes (`FLOAT_MODE_P` short-circuits the whol
 
 **THE LEVER.** `t = x; t += y;` — the accumulator and the load become ONE pseudo at expand, so the destination's conflict set loses that operand's register and it can take it. `t = x; t = t + y;` is byte-identical (§189-B: the compound operator is not the ingredient; the SPLIT is).
 
-**BYTE EVIDENCE** (`func_8017F074`, ov_SC06_006, 121 ins, banked at `src/ov_SC06_006/ov_SC06_006_jr_8017BEBC.c:4067`; three r/g/b clamp blocks; all five re-run independently at vet time against `.run/waveW_asm_snapshot/ov_SC06_006`, files `.run/harvest_w/vfy_{A..E}.c`):
+**BYTE EVIDENCE** (`func_8017F074`, ov_SC06_006, 121 ins, banked at `src/ov_SC06_006/ov_SC06_006_jr_8017BEBC.c:4067`; three r/g/b clamp blocks; all five re-run independently at vet time against `scratch:waveW_asm_snapshot/ov_SC06_006`, files `scratch:harvest_w/vfy_{A..E}.c`):
 
 | variant | spelling | result |
 |---|---|---|
@@ -20726,7 +20726,7 @@ Not tested, so out of scope: float modes (`FLOAT_MODE_P` short-circuits the whol
 
 **BOUND.** Where it does NOT apply, measured or reasoned:
 
-1. **"Global allocno" is SUFFICIENT, NOT the discriminator — do not read it as an if-and-only-if.** My probes `.run/harvest_w/vfy2/pL1.c` vs `pL2.c` put the commutative destination in a BLOCK-LOCAL pseudo (no `;; regs to allocate` line at all) and Fix A1 was equally inert: `addu $3,$3,$2` in both spellings, only the two `lbu`s swapping. Same in `qL1/qL2` with pre-named operands. The candidate's own falsifier — "a block-local destination where the split fails and A1 succeeds" — is therefore already half-answered in the negative: A1 does not move the destination in the block-local case either. The operative condition is the CONFLICT SET, and a block-local destination born with both operands live has the same symmetric `{$v0,$v1}` problem. State the law by the conflict set, not by the allocno class.
+1. **"Global allocno" is SUFFICIENT, NOT the discriminator — do not read it as an if-and-only-if.** My probes `scratch:harvest_w/vfy2/pL1.c` vs `pL2.c` put the commutative destination in a BLOCK-LOCAL pseudo (no `;; regs to allocate` line at all) and Fix A1 was equally inert: `addu $3,$3,$2` in both spellings, only the two `lbu`s swapping. Same in `qL1/qL2` with pre-named operands. The candidate's own falsifier — "a block-local destination where the split fails and A1 succeeds" — is therefore already half-answered in the negative: A1 does not move the destination in the block-local case either. The operative condition is the CONFLICT SET, and a block-local destination born with both operands live has the same symmetric `{$v0,$v1}` problem. State the law by the conflict set, not by the allocno class.
 
 2. **It requires BOTH operands live at the insn.** If one operand is a constant, a `$zero`, an in-place accumulator, or a value already dead, the conflict set is asymmetric and operand order can genuinely reach the destination — that is §10 Residual A's own territory and Fix A1 stays live there. `qG1` shows the granted case: `;; 78 preferences: 3` recorded off `(plus 77 79)`'s operand 0 and honoured.
 
@@ -20804,16 +20804,16 @@ been used; it is reliable.)*
 
 **(a) `func_801800E0` — ov_SC06_016.** Definition: `/home/musashi/bfm-decomp/src/ov_SC06_016/ov_SC06_016_jr_8017C8D0.c:4165`. The source writes ONE plain statement at `:4208`:
 `*(s32 *)((s32)p + 0x4) = *(s32 *)((s32)p + 0x4) & 0x7FFFFFFF;`
-Target `/home/musashi/bfm-decomp/.run/waveX_asm_snapshot/ov_SC06_016/func_801800E0.s:80-83`:
+Target `scratch:waveX_asm_snapshot/ov_SC06_016/func_801800E0.s:80-83`:
 `lui $a0,(0x7FFFFFFF >> 16)` @80180204 · `sh $v0,0x8($s0)` · `lhu $v0,0x12($sp)` · `ori $a0,$a0,(0x7FFFFFFF & 0xFFFF)` @80180210.
 Two interlopers from one plain masking statement.
 
-**(b) `func_801812FC` — ov_SC06_025 (the decisive one).** Definition: `/home/musashi/bfm-decomp/src/ov_SC06_025/ov_SC06_025_jr_8017BEBC.c:4592`. The split constant is **`0x88888889`** — gcc's synthesized reciprocal magic for the `/ 0x3C` in the statement at `:4617` (`*(s16 *)(*(s32 *)(a0 + 0x20) + 0x1A) = (0x3C - *(s32 *)(a0 + 0x1C)) * 0x1000 / 0x3C;`). There is no source constant `0x88888889` anywhere, so §189-A's conclusion ("the target wrote two source steps") is not just false, it is unsatisfiable. Target `/home/musashi/bfm-decomp/.run/waveX_asm_snapshot/ov_SC06_025/func_801812FC.s:51-53`:
+**(b) `func_801812FC` — ov_SC06_025 (the decisive one).** Definition: `/home/musashi/bfm-decomp/src/ov_SC06_025/ov_SC06_025_jr_8017BEBC.c:4592`. The split constant is **`0x88888889`** — gcc's synthesized reciprocal magic for the `/ 0x3C` in the statement at `:4617` (`*(s16 *)(*(s32 *)(a0 + 0x20) + 0x1A) = (0x3C - *(s32 *)(a0 + 0x1C)) * 0x1000 / 0x3C;`). There is no source constant `0x88888889` anywhere, so §189-A's conclusion ("the target wrote two source steps") is not just false, it is unsatisfiable. Target `scratch:waveX_asm_snapshot/ov_SC06_025/func_801812FC.s:51-53`:
 `lui $a0,(0x88888889 >> 16)` @801813AC · `lhu $v0,0x2C($v1)` · `ori $a0,$a0,(0x88888889 & 0xFFFF)` @801813B4.
 
 **(c) Three further separated pairs** found by the same sweep, unexamined but same shape: `func_801839D0` (ov_SC06_016, `0x60000040`, gap 1), `func_8018048C` (ov_SC06_016, `0x7FFFFFFF`, gap 1), `func_8017F694` (ov_SC06_016, `0x7FFFFFFF`, gap 1).
 
-Sweep script (mine): `/home/musashi/bfm-decomp/.run/harvest_x/vscan.py` — 8 separated `lui`/`ori` literal-split pairs across the whole `.run/waveX_asm_snapshot/` corpus.
+Sweep script (mine): `scratch:harvest_x/vscan.py` — 8 separated `lui`/`ori` literal-split pairs across the whole `scratch:waveX_asm_snapshot/` corpus.
 
 ### §199-B — A permutation sweep that holds ANY statement fixed is not a sweep: the statement an agent pins as "obviously load-bearing" is the one carrying the signal, and the partial sweep returns a FLAT residual that reads as proof of order-invariance
 
@@ -20838,7 +20838,7 @@ Sweep script (mine): `/home/musashi/bfm-decomp/.run/harvest_x/vscan.py` — 8 se
 
 **COST.** 6! = 720 compiles ≈ 4 min at 16–24-way; 7! = 5,040 ≈ 30 min. Past 7 independent statements the exhaustive sweep stops being affordable — that is where §3/§3b's permuter takes over, not before.
 
-*(Evidence: `func_801A2014` md_SC07_003 154 ins banked, `src/md_SC07_003/md_SC07_003.c:784`; `func_80182A24` ov_SC01_077 158 ins banked, `src/ov_SC01_077/ov_SC01_077_jr_80182268.c:3404`. 1,440 compiles, independently reproduced 2026-08-18: `.run/harvest_x/vsweep.py|vsweep.json` (not kept)|vsweep.json` (not kept)|vsweep.json`, `vsweep2.py|vsweep2.json`, `vattr.py`.)*
+*(Evidence: `func_801A2014` md_SC07_003 154 ins banked, `src/md_SC07_003/md_SC07_003.c:784`; `func_80182A24` ov_SC01_077 158 ins banked, `src/ov_SC01_077/ov_SC01_077_jr_80182268.c:3404`. 1,440 compiles, independently reproduced 2026-08-18: `scratch:harvest_x/vsweep.py|vsweep.json` (not kept)|vsweep.json` (not kept)|vsweep.json`, `vsweep2.py|vsweep2.json`, `vattr.py`.)*
 
 **BOUND.** **Where it does NOT apply.**
 
@@ -20851,7 +20851,7 @@ Sweep script (mine): `/home/musashi/bfm-decomp/.run/harvest_x/vscan.py` — 8 se
 7. **Not "the memory statement is the unique degree of freedom."** At least two other statements in the exemplar block move the residual materially (8 diffs; and an end-pin that hides all matches).
 8. **One idiom family.** Both instances are the `func_8012C51C` prim-submit block. The law is not yet tested outside contiguous aggregate-field-store blocks.
 
-**SECOND INSTANCE.** **The submitter's second instance does not exist.** Its "wave-X agent self-report ... at a different N" is the SAME function: I read the source gap report in `/home/musashi/bfm-decomp/.run/wave_x_gaps.json`, and it names `prim.f0E` / `f0A` / `f10` / `f0C` — `func_801A2014` itself, swept at N=7 (5,040 orders, 12 MATCHes) instead of the submitter's N=6 (720, 3 MATCHes). Presenting the source agent's own report as independent corroboration is the one integrity failure in the submission. (The agent's own conclusion — *"the permutation set must include EVERY statement in the block"* — is correct and is the half that survives.)
+**SECOND INSTANCE.** **The submitter's second instance does not exist.** Its "wave-X agent self-report ... at a different N" is the SAME function: I read the source gap report in `scratch:wave_x_gaps.json`, and it names `prim.f0E` / `f0A` / `f10` / `f0C` — `func_801A2014` itself, swept at N=7 (5,040 orders, 12 MATCHes) instead of the submitter's N=6 (720, 3 MATCHes). Presenting the source agent's own report as independent corroboration is the one integrity failure in the submission. (The agent's own conclusion — *"the permutation set must include EVERY statement in the block"* — is correct and is the half that survives.)
 
 **A genuine second instance, found and measured by me:** `func_80182A24`, `/home/musashi/bfm-decomp/src/ov_SC01_077/ov_SC01_077_jr_80182268.c:3404` (banked, 158 ins, different overlay, different TU, same `func_8012C51C` prim-submit idiom). Block: `sp.f10=0; sp.fE=0; sp.f0=buf[0]; sp.f2=buf[1]; sp.f4=buf[2]; sp.fC=*(u16*)(*(s32*)(arg0+0x20)+0x12);` — five constant/stack-load stores plus exactly one double-deref memory statement (`fC`). All 720 orders compiled, referenced against the banked natural order's own object via `masked_diff.diff_object_object` (a banked function's natural-order object IS the target bytes; no snapshot `.s` exists because banked functions are removed from `asm/*/nonmatchings/`).
 
@@ -20932,7 +20932,7 @@ In an ordered comparison **expression** (`< > <= >=` in an `if`/`?:`/`&&`), gcc-
 
 `expand_end_case` synthesises its own range/bisection compares in the back end; they never pass through `c-typeck.c`'s `short_compare` path, so `shorten_compare` never sees them and the operand's narrow unsignedness is irrelevant. Both rows are then unconditionally SIGNED, and the wide-local dial is completely inert.
 
-Micro-probe (`/home/musashi/bfm-decomp/.run/harvest_x/vrf/micro.c`), four functions, identical `*(u16*)(p+0x34)` operand, cases 0/1/2:
+Micro-probe (`scratch:harvest_x/vrf/micro.c`), four functions, identical `*(u16*)(p+0x34)` operand, cases 0/1/2:
 ```
 m_switch_u16:  lhu $3,52($4) ; slt  $2,$3,2     <- bare u16 in a SWITCH  -> SIGNED
 m_if_u16:      lhu $3,52($4) ; sltu $2,$3,2     <- bare u16 in an IF     -> unsigned
@@ -20941,7 +20941,7 @@ m_if_s32:      lhu $3,52($4) ; slt  $2,$3,2     <- wide local, IF        -> dial
 ```
 Corroborated by banked, byte-matching source: `func_801812FC` (ov_SC06_025) is `switch (*(u16 *)(a0 + 0x34))` — a bare u16 rvalue, no local, no cast — and its target is `slti $v0,$v1,0x2`. `func_801831C8` (ov_SC05_017) goes further and uses a `u16 st;` NAMED local in the switch, still `slti $v0,$v1,0x6`.
 
-**Why this bound is load-bearing rather than pedantic.** I swept every `.run/*asm_snapshot/*/*.s` for "`lhu`/`lbu` whose destination reaches a SIGNED `slt`/`slti` within 3 instructions": 30 sites in the snapshots (212 counting `asm/`). Classifying them, **~24 of 30 are switch dispatch**, not law instances. A reader who applies this law to the majority population will hunt for a wide local that the source does not contain and cannot contain. Naming the bound is most of the value.
+**Why this bound is load-bearing rather than pedantic.** I swept every `scratch:*asm_snapshot/*/*.s` for "`lhu`/`lbu` whose destination reaches a SIGNED `slt`/`slti` within 3 instructions": 30 sites in the snapshots (212 counting `asm/`). Classifying them, **~24 of 30 are switch dispatch**, not law instances. A reader who applies this law to the majority population will hunt for a wide local that the source does not contain and cannot contain. Naming the bound is most of the value.
 
 Two further limits:
 - **`==`/`!=` are outside the law.** `short_compare` is set only on the ordered arms; equality compares go the `XOR` rows of `cmp_info` and have no signed/unsigned distinction to pick. `func_801828A0`'s own later `if (*(u16 *)(s1 + 2) == 5)` is a bare rvalue and is untouched.
@@ -20999,7 +20999,7 @@ lui and lw tie ⇒ LUID picks `lui`; then `lw` **outranks** `ori` ⇒ `lw` is pl
 | `K_189A_split.c` | §189-A's full recipe: split **+ the §30#3 re-tie between the halves** | **DIFF 60/60, 5 mismatched**, `REGALLOC-PERM/$v0>$v1>$v0` |
 One-statement and two-statement are INDISTINGUISHABLE in the emitted stream; the re-tie alone (L vs K) is what costs the match.
 
-**MINIMAL STANDALONE REPRO** (pinned cc1 only, no BFM headers — `.run/harvest_x/minimal/m1.c`): `f(){p[1] &= 0x7FFFFFFF;}` and `g(){s32 m=0x7FFF0000; m|=0xFFFF; p[1]&=m;}` compile to the **same six insns**, both with the `lw` between the halves.
+**MINIMAL STANDALONE REPRO** (pinned cc1 only, no BFM headers — `scratch:harvest_x/minimal/m1.c`): `f(){p[1] &= 0x7FFFFFFF;}` and `g(){s32 m=0x7FFF0000; m|=0xFFFF; p[1]&=m;}` compile to the **same six insns**, both with the `lw` between the halves.
 
 **FURTHER INSTANCES (banked, byte-matching).** `func_8018048C` (ov_SC06_016, `a->flags &= 0x7FFFFFFF;` → `lui $a0 / lw $v0,0x4($s1) / ori $a0` at `8018053C`); `func_80186C4C` (ov_SC03_014, 273/273, `*(s32*)(r+0x48) = *(s32*)(r+0x48) - 0xC000;` → `lui v1,0xffff / lw v0,72(s1) / ori v1,v1,0x4000` — already printed inside **§16Xb**'s own byte evidence); `func_801839D0` (ov_SC06_016, `|= 0x60000040`).
 
@@ -21017,13 +21017,13 @@ Further conditions:
 
 **SECOND INSTANCE.** Four independent instances beyond the submitted one, all banked and byte-matching, spanning three overlays, three different constants and three different operations:
 
-1. **`func_8018048C`** (ov_SC06_016, banked at `src/ov_SC06_016/ov_SC06_016_jr_8017C8D0.c:4303`). Source is the single statement `a->flags &= 0x7FFFFFFF;`. Target `.run/waveX_asm_snapshot/ov_SC06_016/func_8018048C.s:51-55` — `8018053C lui $a0,(0x7FFFFFFF>>16) / 80180540 lw $v0,0x4($s1) / 80180544 ori $a0,$a0,(0x7FFFFFFF&0xFFFF) / and / sw`. Same shape, different function, in the SAME overlay, with no re-tie anywhere in the banked C.
+1. **`func_8018048C`** (ov_SC06_016, banked at `src/ov_SC06_016/ov_SC06_016_jr_8017C8D0.c:4303`). Source is the single statement `a->flags &= 0x7FFFFFFF;`. Target `scratch:waveX_asm_snapshot/ov_SC06_016/func_8018048C.s:51-55` — `8018053C lui $a0,(0x7FFFFFFF>>16) / 80180540 lw $v0,0x4($s1) / 80180544 ori $a0,$a0,(0x7FFFFFFF&0xFFFF) / and / sw`. Same shape, different function, in the SAME overlay, with no re-tie anywhere in the banked C.
 
 2. **`func_80186C4C`** (ov_SC03_014, 273/273, `src/ov_SC03_014/ov_SC03_014_jr_801848E4.c`). Source is the single statement `*(s32 *)(r + 0x48) = *(s32 *)(r + 0x48) - 0xC000;`. Its target stream is quoted verbatim inside the cookbook's own **§16Xb** at L13145: `lui v1,0xffff ; lw v0,72(s1) ; ori v1,v1,0x4000 ; addu v0,v0,v1 ; sw v0,72(s1)`, explicitly annotated there as "the whole `r->0x48 -= 0xC000` statement". Different overlay, different constant (`0xFFFF4000`), different operator (subtract, not mask) — and it has been sitting in the cookbook as a standing counterexample to §189-A since before §189-A was written.
 
-3. **`func_801839D0`** (ov_SC06_016, `src/ov_SC06_016/ov_SC06_016_jr_801839D0.c:2841`): single statement `*(s32*)(*(s32*)((s32)a0+0x20)+0x4) |= 0x60000040;` → `.run/waveX_asm_snapshot/ov_SC06_016/func_801839D0.s`, `80183B1C lui $v1,(0x60000040>>16) / 80183B20 lw $v0,0x4($a0) / 80183B24 ori $v1,...`.
+3. **`func_801839D0`** (ov_SC06_016, `src/ov_SC06_016/ov_SC06_016_jr_801839D0.c:2841`): single statement `*(s32*)(*(s32*)((s32)a0+0x20)+0x4) |= 0x60000040;` → `scratch:waveX_asm_snapshot/ov_SC06_016/func_801839D0.s`, `80183B1C lui $v1,(0x60000040>>16) / 80183B20 lw $v0,0x4($a0) / 80183B24 ori $v1,...`.
 
-4. **A standalone minimal repro that needs no BFM code at all** (`.run/harvest_x/minimal/m1.c`, pinned cc1): the one-statement `f` and the two-statement `g` produce byte-identical streams, both interloped.
+4. **A standalone minimal repro that needs no BFM code at all** (`scratch:harvest_x/minimal/m1.c`, pinned cc1): the one-statement `f` and the two-statement `g` produce byte-identical streams, both interloped.
 
 Target-side census (shape only, unbanked): 376 sightings across `asm/`, 284 of them loads. `func_8017CC44`/`func_8017CCC4` (ov_SC03_015), `func_8017EBD0`/`func_8017F01C` (ov_SC03_092), `func_8017E30C` (ov_SC06_013), `func_80187660` (ov_SC06_029) and many more are the identical `lui 0x7FFFFFFF / lw 0x4(base) / ori` fingerprint awaiting the same one-statement spelling.
 
@@ -21054,7 +21054,7 @@ So on a two-armed `if/else` the fence is a **THREAD SELECTOR**: fence the head o
 
 **Also correct the in-source comment at `ov_SC06_016_jr_8017C8D0.c:3958-3967`:** it labels the lever §194-A and credits it a second job, "pins the arm's first sched1 group". Byte-checked false — the else-arm's internal order (`lw / ori / sh / and / sw`) is identical with and without the fence; the only change is the hoist. This is reorg, one mechanism, one axis. (Its "drop it and the diff is 7" is also stale; the measured residual is 45.)
 
-**BOUND.** **1. THE HARD GATE — it only works on a branch `mostly_true_jump` predicts TAKEN, and this is byte-proven.** `fill_eager_delay_slots` only tries the target thread first (and therefore only *falls back* to the fall-through) when `prediction > 0` (`reorg.c:3690`). When `prediction <= 0` the fall-through is tried FIRST (`:3714-3722`) and a fence at the target head changes nothing. I inverted `func_8017F694`'s test so the same two arms compile to `bltz` instead of `bgez` (`.run/harvest_x/ZZ_inv_fenced.c` vs `ZZ_inv_nofence.c`): the .s is **character-identical with and without the fence** — the lever is completely inert. From `reorg.c:1397-1418`: NE ⇒ 1, GE/GT-vs-0 ⇒ 1, unconditional ⇒ 1, loop-top ⇒ 2 (`:1360`), loop-test ⇒ 1; EQ ⇒ 0, LE/LT-vs-0 ⇒ 0. In MIPS terms: **`bgez` / `bgtz` / `bne` — lever LIVE. `beq` / `beqz` / `blez` / `bltz` — lever DEAD.** (Plus two overrides ahead of that table: `rare_fallthrough - rare_dest` at `:1377-1391`, and `LABEL_OUTSIDE_LOOP_P ⇒ -1` at `:1343-1350`.)
+**BOUND.** **1. THE HARD GATE — it only works on a branch `mostly_true_jump` predicts TAKEN, and this is byte-proven.** `fill_eager_delay_slots` only tries the target thread first (and therefore only *falls back* to the fall-through) when `prediction > 0` (`reorg.c:3690`). When `prediction <= 0` the fall-through is tried FIRST (`:3714-3722`) and a fence at the target head changes nothing. I inverted `func_8017F694`'s test so the same two arms compile to `bltz` instead of `bgez` (`scratch:harvest_x/ZZ_inv_fenced.c` vs `ZZ_inv_nofence.c`): the .s is **character-identical with and without the fence** — the lever is completely inert. From `reorg.c:1397-1418`: NE ⇒ 1, GE/GT-vs-0 ⇒ 1, unconditional ⇒ 1, loop-top ⇒ 2 (`:1360`), loop-test ⇒ 1; EQ ⇒ 0, LE/LT-vs-0 ⇒ 0. In MIPS terms: **`bgez` / `bgtz` / `bne` — lever LIVE. `beq` / `beqz` / `blez` / `bltz` — lever DEAD.** (Plus two overrides ahead of that table: `rare_fallthrough - rare_dest` at `:1377-1391`, and `LABEL_OUTSIDE_LOOP_P ⇒ -1` at `:1343-1350`.)
 
 **2. THE FALLBACK IS CONDITIONAL ON `own_fallthrough` — denial with NO guaranteed substitute.** `reorg.c:3698` is `if (delay_list == 0 && own_fallthrough)`. If the fall-through block is entered by a second edge (`own_thread_p` false, `LABEL_NUSES != 1`, `:2151-2170`) there is no second try and you get a bare `nop`. This is the submitter's own suspected weak point; I did not construct the case, so treat "the slot gets filled from the other arm" as conditional on a singly-entered fall-through.
 
@@ -21071,9 +21071,9 @@ So on a two-armed `if/else` the fence is a **THREAD SELECTOR**: fence the head o
 **SECOND INSTANCE.** `func_8017ED80` — ov_SC06_008, banked at `src/ov_SC06_008/ov_SC06_008_jr_8017C294.c` (declared `aF8017ED80` via `__asm__("func_8017ED80")` at :3830), with the fence at :3853 and :3873. Two independent branch sites in one body, same `if (*(s32*)(*(s32*)(a0+0x20)+0x4) < 0) { … |= 0x80000000; } else { fence; … &= 0x7FFFFFFF; }` shape as the exemplar but in a different overlay, different TU, different surrounding code, and with a `register u32 val __asm__("$2")` pin in the other arm.
 
 Reproduction (no target .s exists — the function is banked, so its asm is out of `asm/nonmatchings/`; the banked C IS the target by the whole-binary gate, and the A/B is therefore against the banked form):
-  `cp src/ov_SC06_008/ov_SC06_008_jr_8017C294.c .run/harvest_x/ZZ_ed80_full.c`
-  `sed '3853d;3873d' .run/harvest_x/ZZ_ed80_full.c > .run/harvest_x/ZZ_ed80_nofence.c`
-  `bash .run/harvest_x/cc1s.sh <each> | awk '/\.ent[ \t]+func_8017ED80/,/\.end[ \t]+func_8017ED80/'`
+  `cp src/ov_SC06_008/ov_SC06_008_jr_8017C294.c scratch:harvest_x/ZZ_ed80_full.c`
+  `sed '3853d;3873d' scratch:harvest_x/ZZ_ed80_full.c > scratch:harvest_x/ZZ_ed80_nofence.c`
+  `bash scratch:harvest_x/cc1s.sh <each> | awk '/\.ent[ \t]+func_8017ED80/,/\.end[ \t]+func_8017ED80/'`
 
 Banked: `bgez $2,$L233 ; li $3,-2147483648` and `$L233:` → `#APP / #NO_APP / li $3,0x7fff0000 / lw $2,4($5) / ori / and`.
 Fences deleted: `bgez $2,$L233 ; li $3,0x7fff0000` and `$L233:` → `lw $2,4($5) / ori / and`, with `li $3,-2147483648` pushed back inline into the fall-through arm.
@@ -21106,7 +21106,7 @@ Two further shapes in the tree are the fence-as-sched1-barrier placement, NOT th
 *(SHARPENS — fills §193-G's 2-node blind spot (L18703) and §164-54's ⚠ bound (L13030); orthogonal to §3-T4 / §32.2, which pick an ARM inside one if/else, not a construct; evidence: byte-probed in-tree + ROM-verified second instance + cc1-probed on the pinned triple; from `func_801817A8`, `func_80018A20`.)*
 
 **BOUND.** **FALSIFIED HALF — DELETE IT: "read the FIRST test's POLARITY."** Byte-refuted twice, once in-tree.
-`if (x != A) { if (x == B) {…} } else { bodyA }` — a nested inverted `if`, not a flat chain — compiles to a **contiguous header with a POSITIVE first test**. In-tree: `.run/harvest_x/a8_nested_inv.c` vs the real target gives `idx 3 beqz` which **agrees with the target's `beqz $v1,.L801817D0`**, while `idx 6` is `bne $v1,$v0` against the target's `beq` (74 ins, 63 mismatched, LENGTH-DRIFT/−2). Controlled cc1 probe `h_ifneg` (`.run/harvest_x/vprobe.c`) reproduces it in isolation: `beq $4,$0,$L45 ; li $2,1 ; bne $4,$2,$L47 ; j $L48` — the same instruction count as the 2-arm switch, differing only in the *second* opcode and the two jump targets. **A drafter reading only branch #1 would have declared the nested-if correct.** The discriminator is the LAST test plus where the fall-out `j` points.
+`if (x != A) { if (x == B) {…} } else { bodyA }` — a nested inverted `if`, not a flat chain — compiles to a **contiguous header with a POSITIVE first test**. In-tree: `scratch:harvest_x/a8_nested_inv.c` vs the real target gives `idx 3 beqz` which **agrees with the target's `beqz $v1,.L801817D0`**, while `idx 6` is `bne $v1,$v0` against the target's `beq` (74 ins, 63 mismatched, LENGTH-DRIFT/−2). Controlled cc1 probe `h_ifneg` (`scratch:harvest_x/vprobe.c`) reproduces it in isolation: `beq $4,$0,$L45 ; li $2,1 ; bne $4,$2,$L47 ; j $L48` — the same instruction count as the 2-arm switch, differing only in the *second* opcode and the two jump targets. **A drafter reading only branch #1 would have declared the nested-if correct.** The discriminator is the LAST test plus where the fall-out `j` points.
 
 **FALSIFIERS THE SUBMITTER NAMED THAT DO NOT LAND (tested, refuted):**
 - *"the tell inverts on u32"* — **NO.** Probe `d_swu` (`switch (unsigned int)` over {0,1}) emits `beq $4,$0 ; beq $4,$2 ; j $L19` — the same positive grouped header. §193-G's u32 caveat is about the *ordering test*, which does not exist at 2 nodes, so it has no purchase here. Also holds for `u8` (`q_u8`), `short`, `int`.
@@ -21216,7 +21216,7 @@ now §201-A→§196). Fixed before wave Z launched; see the entry for the byte e
 
 **MEASURED (whole tree, 4,165 files, re-derived with the tool's own `_DEF` regex + `cdecl._mask`):** 9,861 symbols carry a banked DEF. **3,911 (39.7%) are defined in more than one binary**; 1,219 have DEFs that disagree on **arity**, **1,204 of them in the overlay window**, and **818 of those are a top-two TIE** that `most_common` breaks by sorted-file order — i.e. the lowest-numbered defining overlay wins, systematically. On the five wave-Y binaries the card would print **65 DEF rows for overlay-window symbols; 26 (40%) are not this overlay's function** (18 with no definition in the target binary at all, 8 printing a foreign signature even though the target binary defines it). **Resident/shared rows are clean: 0 of 43 wrong.**
 
-**BYTE EVIDENCE (mine, this session).** `func_8017E83C` (ov_SC03_007, 114 ins). Card says `def=('void',('s32',))` for `func_8017EC90`, from ov_SC04_011 — a different overlay. The target's own `.s` sets `$a0` and puts `addiu $a1,$zero,0x2` in the `jal`'s delay slot. Banked 2-arg form → **MATCH (114)**; the identical file with only the DEF-row arity applied (`extern void func_8017EC90(s32 a0);` + drop the second argument at both call sites, 4 diff lines) → **113 ins, 83 mismatched, LENGTH-DRIFT**. `.run/harvest_y/e83c_base.c` vs `e83c_defrow.c`. Three unrelated bodies confirmed under `func_801806B8` (ov_SC03_007:5236 `s32 f(s32,s32,s32,s32)`, ov_SC02_028:4144 `void f(s32*)`, ov_SC03_110:2909 `void f(s32)`), and `func_8017BEBC` has **8 distinct bodies over 95 TUs** (23 to 7,036 normalized chars).
+**BYTE EVIDENCE (mine, this session).** `func_8017E83C` (ov_SC03_007, 114 ins). Card says `def=('void',('s32',))` for `func_8017EC90`, from ov_SC04_011 — a different overlay. The target's own `.s` sets `$a0` and puts `addiu $a1,$zero,0x2` in the `jal`'s delay slot. Banked 2-arg form → **MATCH (114)**; the identical file with only the DEF-row arity applied (`extern void func_8017EC90(s32 a0);` + drop the second argument at both call sites, 4 diff lines) → **113 ins, 83 mismatched, LENGTH-DRIFT**. `scratch:harvest_y/e83c_base.c` vs `e83c_defrow.c`. Three unrelated bodies confirmed under `func_801806B8` (ov_SC03_007:5236 `s32 f(s32,s32,s32,s32)`, ov_SC02_028:4144 `void f(s32*)`, ov_SC03_110:2909 `void f(s32)`), and `func_8017BEBC` has **8 distinct bodies over 95 TUs** (23 to 7,036 normalized chars).
 
 **THE TELL, and the ordering fix.** Read the address before reading the row. `< 0x80170000` ⇒ one function fleet-wide, DEF is exactly what §196 claims. `>= 0x80170000` ⇒ **DEF outranks nothing**; the correct hierarchy in the overlay window is **TU > this-binary DEF > the callee's own `.s` (§176-F row 1) > nothing**, and a foreign DEF is worth less than a coin flip because it is confidently wrong 40% of the time.
 
@@ -21234,7 +21234,7 @@ now §201-A→§196). Fixed before wave Z launched; see the entry for the byte e
 
 **SECOND INSTANCE.** Byte-proven by me, in a different target function and a different callee from the submitter's headline `func_80180598`/`func_801806B8` case:
 
-**`func_8017E83C` (ov_SC03_007, 114 ins) calling `func_8017EC90`.** The DEF row is `('void',('s32',))` and comes from `src/ov_SC04_011/ov_SC04_011_jr_8017D494.c` — a foreign overlay (its rival, tied at 1, is ov_SC04_016's `void f(void*)`; neither is ov_SC03_007's function). The target's own asm proves 2 arguments (`addu $a0,$s3,$zero` at `8017E8AC`, `addiu $a1,$zero,0x2` in the `jal` delay slot at `8017E8B4`). A/B under `match_one` against `.run/waveY_asm_snapshot/ov_SC03_007`: banked 2-arg = **MATCH (114 ins)**, DEF-row 1-arg = **113 ins, 83 mismatched (LENGTH-DRIFT)**. The banked TU's own header comment at `ov_SC03_007_jr_8017AE2C.c:4477-4479` records the agent working around it by hand.
+**`func_8017E83C` (ov_SC03_007, 114 ins) calling `func_8017EC90`.** The DEF row is `('void',('s32',))` and comes from `src/ov_SC04_011/ov_SC04_011_jr_8017D494.c` — a foreign overlay (its rival, tied at 1, is ov_SC04_016's `void f(void*)`; neither is ov_SC03_007's function). The target's own asm proves 2 arguments (`addu $a0,$s3,$zero` at `8017E8AC`, `addiu $a1,$zero,0x2` in the `jal` delay slot at `8017E8B4`). A/B under `match_one` against `scratch:waveY_asm_snapshot/ov_SC03_007`: banked 2-arg = **MATCH (114 ins)**, DEF-row 1-arg = **113 ins, 83 mismatched (LENGTH-DRIFT)**. The banked TU's own header comment at `ov_SC03_007_jr_8017AE2C.c:4477-4479` records the agent working around it by hand.
 
 **Third instance (population-scale, no byte test):** `func_8017BEBC` is defined in **95** TUs with **8 distinct normalized bodies**, from 23 to 7,036 characters — at minimum eight different functions collapsed into one `defs[name]` counter. `func_8017C180` (8 defs, 3 bodies) and `func_8017BF34` (8 defs, 3 bodies) are the same shape.
 
@@ -21291,7 +21291,7 @@ Reading asm→source: a bare `ori $rX,$zero,0x8000+` feeding a `subu` into an `s
 
 6. **UNTESTED, do not assume:** -O0 (this is a front-end fact so it should hold, but no probe was run); QImode destinations (`*(s8 *)`); an unsigned *named local* used as the OPERAND rather than a memory deref; and whether the load-width freeness in the "FREE-EDIT NOTE" survives when the value has a second, SImode consumer (§194-D's territory — change one axis at a time).
 
-**SECOND INSTANCE.** **`func_80185D24`, `ov_SC06_000` (22 ins, still nonmatching, `asm/ov_SC06_000/nonmatchings/ov_SC06_000_jr_8017AE2C/func_80185D24.s`).** Found by scripted scan of all 14,352 `asm/**/*.s` for `ori $rX,$zero,0x8000+` followed within 7 insns by a `subu`/`addu` on that register and an `sh` (`.run/harvest_y/scan_ori.py`, 24 hits; this and `ov_SC02_003:func_8018483C` @80184934 — `ori $v0,$zero,0xFE60 ; andi $v1,$v1,0x1C ; subu $v0,$v0,$v1 ; sh $v0,0($s2)` — are the two clean ones).
+**SECOND INSTANCE.** **`func_80185D24`, `ov_SC06_000` (22 ins, still nonmatching, `asm/ov_SC06_000/nonmatchings/ov_SC06_000_jr_8017AE2C/func_80185D24.s`).** Found by scripted scan of all 14,352 `asm/**/*.s` for `ori $rX,$zero,0x8000+` followed within 7 insns by a `subu`/`addu` on that register and an `sh` (`scratch:harvest_y/scan_ori.py`, 24 hits; this and `ov_SC02_003:func_8018483C` @80184934 — `ori $v0,$zero,0xFE60 ; andi $v1,$v1,0x1C ; subu $v0,$v0,$v1 ; sh $v0,0($s2)` — are the two clean ones).
 
 Target, verbatim:
 ```
@@ -21305,7 +21305,7 @@ Target, verbatim:
 ```
 So the ORIGINAL SOURCE wrote the firing spelling — this is not merely "the compiler can do this".
 
-I drafted it (`.run/harvest_y/g5d24_v1.c`, `D_801B2150`/`D_801B2152` declared `s16`, `D_800B9AB8`/`D_800B9ABA` declared `u16`) and ran the same four-way A/B against the real `.s`. The function does not fully match (17 mismatched, LENGTH-DRIFT/1 — an unrelated shared-`%lo`-address-register residual on the two stores to `D_801B2152`), but the constant insn is decisive and independent:
+I drafted it (`scratch:harvest_y/g5d24_v1.c`, `D_801B2150`/`D_801B2152` declared `s16`, `D_800B9AB8`/`D_800B9ABA` declared `u16`) and ran the same four-way A/B against the real `.s`. The function does not fully match (17 mismatched, LENGTH-DRIFT/1 — an unrelated shared-`%lo`-address-register residual on the two stores to `D_801B2152`), but the constant insn is decisive and independent:
 
 | variant | constant insn |
 |---|---|
@@ -21358,16 +21358,16 @@ sched1 has already hoisted the compiler-generated `addu $aN,$sN,$zero` to the **
 **SECOND INSTANCE.** **`func_801803D8` (ov_SC05_017, 70 ins, banked MATCH)** — different overlay, different TU, different callee, and it contains BOTH polarities of the shape inside one body, which makes it the better teaching exemplar of the two.
 
 Banked C: `/home/musashi/bfm-decomp/src/ov_SC05_017/ov_SC05_017_jr_8017AE2C.c:5588` — `*(s16 *)((char *)a0 + 0x2) = 3;` written **above** `func_8012E8E0((s32)a0, (s32)&D_80191434);`.
-Target: `/home/musashi/bfm-decomp/.run/waveV_asm_snapshot/ov_SC05_017/func_801803D8.s`, which shows the paired slots
+Target: `scratch:waveV_asm_snapshot/ov_SC05_017/func_801803D8.s`, which shows the paired slots
 
     /* 80180428 */  beqz  $v0, .L8018047C
     /* 8018042C */   addu $a0, $s0, $zero      <- the arg copy, in the BRANCH's slot
     /* 8018043C */  jal   func_8012E8E0
     /* 80180440 */   sh   $v0, 0x2($s0)        <- the store, in the CALL's slot
 
-I extracted it standalone to `/home/musashi/bfm-decomp/.run/harvest_y/v3D8_base.c` → **MATCH (70 ins)**, then moved that one store below the call (`/home/musashi/bfm-decomp/.run/harvest_y/v3D8_A_storebelow.c`) → **DIFF, 70 ins vs 70, 15 mismatched, `ADDRESSING [structural] sig=ADDRESSING/li!=addu profile=cse`**. The `-fno-delayed-branch`-free cc1 output shows the mechanism directly: `jal func_8012E8E0 / move $4,$16` (the call ate its own copy) and `beq $2,$0,$L3 / li $4,0x0000000f` (the branch slot backfilled from the ELSE arm). **This is the instance that kills the submitted "+1 / `nop` upstream" tell** — zero length drift, no `nop`, and the substitute came from the target thread rather than the fall-through.
+I extracted it standalone to `scratch:harvest_y/v3D8_base.c` → **MATCH (70 ins)**, then moved that one store below the call (`scratch:harvest_y/v3D8_A_storebelow.c`) → **DIFF, 70 ins vs 70, 15 mismatched, `ADDRESSING [structural] sig=ADDRESSING/li!=addu profile=cse`**. The `-fno-delayed-branch`-free cc1 output shows the mechanism directly: `jal func_8012E8E0 / move $4,$16` (the call ate its own copy) and `beq $2,$0,$L3 / li $4,0x0000000f` (the branch slot backfilled from the ELSE arm). **This is the instance that kills the submitted "+1 / `nop` upstream" tell** — zero length drift, no `nop`, and the substitute came from the target thread rather than the fall-through.
 
-Population of the shape (my scan, `/home/musashi/bfm-decomp/.run/harvest_y/vscan.py`): **514** sites across `asm/**/*.s` + all `.run/wave*_asm_snapshot/`, 41 of them in snapshotted waves.
+Population of the shape (my scan, `scratch:harvest_y/vscan.py`): **514** sites across `asm/**/*.s` + all `scratch:wave*_asm_snapshot/`, 41 of them in snapshotted waves.
 
 ### §201-D — THE SIGNEDNESS OF A div/mod MAGIC IS DECIDED BY THE STATIC TYPE OF THE DIVIDEND TREE AFTER `get_narrower` STRIPS WIDENING CONVERSIONS — NEVER BY A PROVABLE RANGE. AN `& 0xFF` IS NOT A CONVERSION, SO IT NEVER FLIPS THE MAGIC; A DECLARED-UNSIGNED LOCAL *OR* A NARROWING CAST WRITTEN AT THE DIVIDE BOTH DO.
 
@@ -21414,7 +21414,7 @@ This is the strongest possible corroboration AND the reason the law had to be na
 
 Third, target-side corroboration of the signed shape at other sites is already banked in §167-39 / §194-I (0x2AAAAAAB in 69 files, 0x55555556 in 43).
 
-(Probes: `.run/harvest_y/verify_f3c/p1.c`, `p2.c`, driven by `.run/harvest_y/verify_f3c/probe.sh` — the pinned cpp→cc1 -O2→maspsx triple copied out of tools/match_one.py.)
+(Probes: `scratch:harvest_y/verify_f3c/p1.c`, `p2.c`, driven by `scratch:harvest_y/verify_f3c/probe.sh` — the pinned cpp→cc1 -O2→maspsx triple copied out of tools/match_one.py.)
 
 ### §201-E — §194-J-2 — The `last_mem_set` deletion window is measured in SOURCE/expand order, not in the printed stream; a foreign store moved between the pair in C source is a real lever, and `volatile` is not always the better one
 
@@ -21463,12 +21463,12 @@ Since A is byte-identical to the target, the saving store — `sh $t2,0x14($sp)`
 **SECOND INSTANCE.** **func_8018392C (ov_SC01_084, jr_8017CA80, 84 ins) — §194-J's OWN second instance, re-run by me with the new lever.** Different overlay, different function, different separator, and it is the instance that both confirms the amendment and explains §194-J's error.
 
 Baselines first, reproduced from §194-J's own files against `asm/ov_SC01_084/nonmatchings/ov_SC01_084_jr_8017CA80/`:
-- `.run/harvest_u/vfy_392C_vol.c` -> MATCH (84 ins)
-- `.run/harvest_u/vfy_392C_novol.c` -> DIFF 82 vs 84, 45 mismatched, `LENGTH-DRIFT/-2`
+- `scratch:harvest_u/vfy_392C_vol.c` -> MATCH (84 ins)
+- `scratch:harvest_u/vfy_392C_novol.c` -> DIFF 82 vs 84, 45 mismatched, `LENGTH-DRIFT/-2`
 
 Then two statement-order variants I built myself from the novol arm (one line moved between `buf1[1] = (s16)v0dead;` and `buf1[1] = (s16)angle2;`, no `volatile` anywhere):
-- `/home/musashi/bfm-decomp/.run/harvest_y/f392C_SO1.c` — separator `*((s16 *)&in3[0] + 1) = (s16)sinVal;` -> DIFF 84 vs 84, 2 mismatched, `SCHEDULE-REORDER/2`
-- `/home/musashi/bfm-decomp/.run/harvest_y/f392C_SO2.c` — separator `buf1[2] = (s16)cosVal;` -> **MATCH (84 ins)**
+- `scratch:harvest_y/f392C_SO1.c` — separator `*((s16 *)&in3[0] + 1) = (s16)sinVal;` -> DIFF 84 vs 84, 2 mismatched, `SCHEDULE-REORDER/2`
+- `scratch:harvest_y/f392C_SO2.c` — separator `buf1[2] = (s16)cosVal;` -> **MATCH (84 ins)**
 
 Both SO arms restore 82 -> 84 instructions, so the store is saved by source-order separation in both — the candidate's core mechanism holds on a second function. SO1 reproduces §194-J's exact measured penalty (`SCHEDULE-REORDER/2`), which pins down why §194-J demoted the lever: it tried one separator. SO2 shows a zero-cost separator exists on that same function. The amendment is general; the "zero-cost" adjective is conditional on sweeping.
 
@@ -21572,7 +21572,7 @@ Banked on the next gate (commit `fd7d26e3c`).
 
 **Correction, recorded because it bit the writer of this section (P31 S56).** The text that banked
 is the RENAMED variant, not the original draft — `gate_stage` calls `backlog.save_draft()` on
-failure, so the failed rename attempt OVERWROTE `.run/backlog_drafts/func_800CC310.c`, and copying
+failure, so the failed rename attempt OVERWROTE `scratch:backlog_drafts/func_800CC310.c`, and copying
 "the original" back copied the rename. The BYTES are correct (whole-binary gate + R22 213/213), but
 the TU now carries two names for one 4-byte shape, and a symbol-rewriting transform mangled prose
 *inside a comment* (`not (*(Quad4_800CCAD0 *)&D_800CCB14)`). Two lessons: **a backlog draft path is
@@ -21586,7 +21586,7 @@ harvest_verify's module/overlay driver, which is the third-driver gap the S55 ch
 about. Until it does, a slate with two functions sharing a typedef needs the hoist by hand.
 
 **Diagnostic order for this class (R38, learned the expensive way).** The verdict was already on
-disk in `.run/harvest_failed.<binary>.classified.txt` before any investigation started. Reading it
+disk in `scratch:harvest_failed.<binary>.classified.txt` before any investigation started. Reading it
 first would have cost one command. Instead: `reloc_identity` (AGREE, 13 relocs — correct and
 irrelevant), then a disassembly of the built `.elf` showing **69/69 instructions identical** — a
 clean-looking result that was pure artifact, because the draft never compiled and the `.elf`
@@ -21627,7 +21627,7 @@ exclusivity.)*
 **THE TRIGGER (readable in the target before you write a line).** The *same* compare instruction
 appears twice, a few insns apart: once in a conditional branch's delay slot, once immediately before
 the label that branch targets. `func_80182E14` (ov_SC01_084, 95 ins, banked;
-`.run/waveZ_asm_snapshot/ov_SC01_084/func_80182E14.s`) does it **twice in one function**:
+`scratch:waveZ_asm_snapshot/ov_SC01_084/func_80182E14.s`) does it **twice in one function**:
 
 ```
 80182EA0  bgez  $a1, .L80182EB0
@@ -21654,7 +21654,7 @@ spelling.** Do not read the duplicate as a missing statement, as a lost CSE, or 
 **BYTE EVIDENCE (A/B re-run at vet time, pinned triple: `cpp -P` → `tools/bin/gcc-2.7.2-psx/cc1
 -quiet -O2 -G0 -mips1 -mcpu=3000 -mgas -msoft-float`; the two sources one `else` apart, both clamps).**
 Banked C: `src/ov_SC01_084/ov_SC01_084_jr_8017CA80.c:4411-4423`. Probes
-`.run/harvest_z/seq.c` / `.run/harvest_z/els.c`.
+`scratch:harvest_z/seq.c` / `scratch:harvest_z/els.c`.
 
 | spelling | cc1 `.s`, one clamp |
 |---|---|
@@ -21719,21 +21719,21 @@ instruction: the extra live pseudo re-ranks the allocnos and the whole callee-sa
 behind it.
 
 **BYTE EVIDENCE (re-run at vet time, pinned triple).** `func_800CBA18` (md_MAIN_034, 133 ins, banked
-`src/md_MAIN_034/md_MAIN_034.c:169`; target `.run/waveZ_asm_snapshot/md_MAIN_034/func_800CBA18.s`,
+`src/md_MAIN_034/md_MAIN_034.c:169`; target `scratch:waveZ_asm_snapshot/md_MAIN_034/func_800CBA18.s`,
 whose `lw $s4,0x58($sp)` at `800CBA38` feeds `addiu $s4,$s4,-0x1` at `800CBBE0` with no intervening
 `move`). Baseline `for (; count != 0; count--, f++, prim += 2)` → **MATCH (133 ins)**. Single edit —
 wrap the loop in `{ s32 i = count; for (; i != 0; i--, f++, prim += 2) … }`, nothing else —
 → **`mine=134, target=133, 124 mismatched, LENGTH-DRIFT`**. The extra insns are `lw $v0,88($sp)` +
 `move $s3,$v0`; `$s3` and `$s4` then trade places (target `$s3`=verts / `$s4`=count; draft
 `$s4`=verts / `$s3`=count) and the permutation ripples through the body. Probes:
-`.run/verify_b3/base.c` vs `.run/verify_b3/cnt.c`.
+`scratch:verify_b3/base.c` vs `scratch:verify_b3/cnt.c`.
 
 **⚠ BOUND — the copy is NOT unconditionally un-coalescable; do not restate this as a compiler rule.**
 Two counter-probes on the same cc1:
 
-* `.run/verify_b3/a.c` vs `b.c` — the identical 7-arg, stack-passed-count shape in an isolated 69-insn
+* `scratch:verify_b3/a.c` vs `b.c` — the identical 7-arg, stack-passed-count shape in an isolated 69-insn
   function — compile **byte-identical**, the `lw`+`move` folding to one `lw $19,80($sp)`.
-* `.run/verify_b3/ra.c` vs `rb.c` — the same body with `count` moved to `$a0` — differ only in where
+* `scratch:verify_b3/ra.c` vs `rb.c` — the same body with `count` moved to `$a0` — differ only in where
   `move $19,$4` is scheduled, same instruction count.
 
 The stack-passed qualifier is **necessary but not sufficient**: the copy only survives when the
@@ -21787,7 +21787,7 @@ tried them first here with **ZERO byte effect**. Check the callee's write footpr
 any allocator lever.
 
 **BYTE EVIDENCE.** `func_801846B4` (ov_SC01_084, 81 ins, fresh crack, banked MATCH). Target
-`.run/waveZ_asm_snapshot/ov_SC01_084/func_801846B4.s`: frame `addiu $sp,$sp,-0x40`;
+`scratch:waveZ_asm_snapshot/ov_SC01_084/func_801846B4.s`: frame `addiu $sp,$sp,-0x40`;
 `addiu $a0,$sp,0x10` / `addiu $a2,$zero,0x18` feeding `jal func_8012B0B4` at `801846C8-801846D4`; and
 the ONLY access to that region anywhere in the function is `lw $v1,0x10($sp)` at `801846E4` — **one
 word** (the frame's other slots, `0x18-0x28` and `0x30-0x34`, belong to two different calls).
@@ -21902,7 +21902,7 @@ The leading `\b` scopes the **ENTIRE alternation**. A `%hi(`/`%lo(` operand is a
 whitespace or a comma — non-word to non-word, so there is no boundary there — and the data arm is
 **dead code**. `asm_symbols()` has only ever returned `jal` targets.
 
-**MEASURED.** `.run/waveZ_asm_snapshot/ov_SC05_001/func_8017F3E4.s` references six `%hi/%lo` data
+**MEASURED.** `scratch:waveZ_asm_snapshot/ov_SC05_001/func_8017F3E4.s` references six `%hi/%lo` data
 symbols (`D_801AEEB0`, `D_80189738`, `D_801897B8`, `D_8018974E`, `D_80189748`, `D_80189838`);
 re-running the tool's own regex over that file at vet time returns **eight matches, all of them `jal`
 targets, and `None` in the data group every time**. Across four shipped waves the cards carry **0 `D_`
@@ -21931,7 +21931,7 @@ symbol yourself, and discard the answer when the address is `>= 0x80170000`.
 
 * ❌ "data symbols aren't tracked in `decl_prior` / `build()` only sees banked callees" — the index
   holds **54,572** of them; the loss is at **extraction**, not at indexing.
-* ❌ "the card has no row for an in-flight sibling draft, so grep `.run/wave_<W>/<binary>/` before
+* ❌ "the card has no row for an in-flight sibling draft, so grep `scratch:wave_<W>/<binary>/` before
   adopting a spelling" — §176b/§176d/§176h.D already state the sibling-agreement law, §176h.C2 assigns
   it to the pre-gate tool, and `reconcile_slate.py` ran on this very slate. A parallel wave's sibling
   file usually does not exist at the moment you would grep it.
@@ -24981,7 +24981,7 @@ The `extend-tell` / `swaprepeat-tell` / `s16-div-tell` population banks well bel
 and the measured cause is not the models: **the card names a lever that appears nowhere in this
 cookbook** (see the LANE ALIASES block at §172b) and the drafts stack 3-5 idioms. These four were
 proven this session by taking real failed wave drafts to `MATCH`; full derivations, transcripts and
-probe files in `docs/sunset/tool-designs/tells-lane-s59.md` and `.run/s59_tells/`.
+probe files in `docs/sunset/tool-designs/tells-lane-s59.md` and `scratch:s59_tells/`.
 
 **1. The `(s16)` promotion belongs INLINE in the call argument** (`func_8017D8E8`, 33/33). Spelled
 inline, its `sra` lands in the `jal` delay slot; hoisting it into a temp kills that fill. Three
@@ -25022,7 +25022,7 @@ reachable by an `"0"(b)` re-tie but sits behind §172's +8-frame canonicalizatio
 structure — their 2-10-instruction scratch permutation is the S11 knife-edge, permuter fuel, and one
 fix banks both by remap.
 
-**Addendum (P31 S63 t5e-t5i, func_8017EDD4):** §264-2's save-order-only residual has a **second, cheaper cure that needs no control-flow surgery: inside bb0, move the def statement to the far side of the adjacent BLKmode aggregate-copy statement.** `func_8017EDD4` (ov_SC03_030, 67 ins) already carries the §30#3 boost-kill re-tie `__asm__ volatile("" : "=r"(p))` at end-of-function — bought for the §201-C addiu-sinks-past-`jal` shape — and *still* emits the inverted pair: idx3/4 `sw $s1,28($sp)` / `sw $ra,32($sp)` against the target's `sw $ra,0x20($sp)` / `sw $s1,0x1C($sp)`, `SCHEDULE-REORDER/2`, span [3,4], every other word already exact. Writing the copy first — `buf = D_801E0764;` (the §48-C2 `lwl/lwr`+`swl/swr` align-2 struct assign) **before** `p = (u8 *)&buf;` instead of after, re-tie unchanged and nothing else touched — is the whole delta from closeness 2 to **MATCH 67/67** (`.run/t5i/stage_union/ov_SC03_030/func_8017EDD4.c:27-28,54`). **TRIAGE — do not read this residual as the re-tie failing.** With the re-tie present, a clean 2-instruction prologue swap is no longer the call/branch delay-slot contention the re-tie was spent on, and re-spending §30#3 / §257-1 *placement* levers on it costs a wave: the same re-tie moved into the THEN arm regressed to closeness 33 / LENGTH-DRIFT, and replacing it with a plain second `p = (u8 *)&buf;` also gave 33 (both re-confirming that only the volatile re-tie survives cse). Move the **def**, not the re-tie. *Honest scope: n=1, one single-axis A/B pair; the agent's `sw $sN`→def anti-dependency account agrees with §264-2's mechanism but no RTL dump was taken here — the position-sensitivity is byte-proven, the attribution is not.*
+**Addendum (P31 S63 t5e-t5i, func_8017EDD4):** §264-2's save-order-only residual has a **second, cheaper cure that needs no control-flow surgery: inside bb0, move the def statement to the far side of the adjacent BLKmode aggregate-copy statement.** `func_8017EDD4` (ov_SC03_030, 67 ins) already carries the §30#3 boost-kill re-tie `__asm__ volatile("" : "=r"(p))` at end-of-function — bought for the §201-C addiu-sinks-past-`jal` shape — and *still* emits the inverted pair: idx3/4 `sw $s1,28($sp)` / `sw $ra,32($sp)` against the target's `sw $ra,0x20($sp)` / `sw $s1,0x1C($sp)`, `SCHEDULE-REORDER/2`, span [3,4], every other word already exact. Writing the copy first — `buf = D_801E0764;` (the §48-C2 `lwl/lwr`+`swl/swr` align-2 struct assign) **before** `p = (u8 *)&buf;` instead of after, re-tie unchanged and nothing else touched — is the whole delta from closeness 2 to **MATCH 67/67** (`scratch:t5i/stage_union/ov_SC03_030/func_8017EDD4.c:27-28,54`). **TRIAGE — do not read this residual as the re-tie failing.** With the re-tie present, a clean 2-instruction prologue swap is no longer the call/branch delay-slot contention the re-tie was spent on, and re-spending §30#3 / §257-1 *placement* levers on it costs a wave: the same re-tie moved into the THEN arm regressed to closeness 33 / LENGTH-DRIFT, and replacing it with a plain second `p = (u8 *)&buf;` also gave 33 (both re-confirming that only the volatile re-tie survives cse). Move the **def**, not the re-tie. *Honest scope: n=1, one single-axis A/B pair; the agent's `sw $sN`→def anti-dependency account agrees with §264-2's mechanism but no RTL dump was taken here — the position-sensitivity is byte-proven, the attribution is not.*
 
 
 ## §265 — THE VERBATIM-ASM BANK LANE: A FUNCTION NO -O2 C CAN EVER MATCH BANKS AS A RAW `__asm__` BODY (P31 S59b; two banked cards, two in-tree precedents)
@@ -25113,7 +25113,7 @@ inert** (the banked body matches with the lever stripped):
 
 and four were load-bearing (removal breaks it): `func_8017EF64` (+2 LENGTH-DRIFT), `func_801E28D0`
 (−4), `func_801822D8` (25 mismatches), `func_801AEB94` (SCHEDULE-REORDER/4) — plus `func_801E2BE0`
-(1 mismatch) and `func_8018117C` (−2) from the same campaign. A/B files: `.run/s59_distill/`.
+(1 mismatch) and `func_8018117C` (−2) from the same campaign. A/B files: `scratch:s59_distill/`.
 
 **The law.** Before a lever enters a note, a card comment, or this cookbook: strip it from the
 otherwise-final body and recompile. If the match holds, the lever is a rider — record the *actual*
@@ -25322,7 +25322,7 @@ x = *(u16 *)(s0 + 6) - 8;
 **The evidence.**
 - `func_8017F964` (ov_SC05_001, 45/45, banked, THREE calls): both pins' ranges are call-free windows.
   Solo strip → **14 mismatched, REGALLOC-LOCAL** (`$a0`/`$v0`/`$v1` rotate). Honored, load-bearing.
-  A/B: `.run/s59_distill2/func_8017F964_{base,nopins}.c`.
+  A/B: `scratch:s59_distill2/func_8017F964_{base,nopins}.c`.
 - `func_8018BAC4` (ov_SC04_011, 32/32, banked, LEAF): `$2/$3/$4` pins, `$3` shared by two disjoint
   ranges (`r`/`x`). A leaf has no calls anywhere, so every pin is honored: strip → **+3
   LENGTH-DRIFT / 34 mismatched**. A/B: `func_8018BAC4_{base,nopins,bare}.c`.
@@ -25351,7 +25351,7 @@ one as a rider, check whether its range crosses a call. Grep bait: `pin ignored`
 *Ten amendments to existing sections, distilled from 82 byte-gate-banked harvest notes — 67 of which
 (81.7%) were already covered, the same ~85% re-derivation rate the previous batch measured. Each
 block names the section it amends, so a grep for that § finds the amendment too. Sources, the
-per-candidate ledger and the re-runnable A/B files: `docs/sunset/distill/axbm.md`, `.run/s59_distill2/`.*
+per-candidate ledger and the re-runnable A/B files: `docs/sunset/distill/axbm.md`, `scratch:s59_distill2/`.*
 
 **THE INERT-RIDER RATE IS NOW A MEASUREMENT, NOT AN ANECDOTE (§266).** This batch ran 19 solo-lever
 strip-tests across 13 banked bodies (34 `match_one` runs): **6 of 19 credited levers were byte-inert**
@@ -25368,7 +25368,7 @@ non-volatile `__asm__("" :: "r"(arg))` flips the save pair (`func_80186C0C`, ban
 opposite polarity is now equally byte-proven: `func_800CEED0` (md_MAIN_003, 13/13, banked) needs the
 prologue order `sw $ra` FIRST and gets it **only with** `__asm__ __volatile__("" : : "r"(idx))` on
 the `$2`-pinned incoming index; the non-volatile spelling swaps `sw $ra` below the `sll` (5
-mismatched, OPCODE-MIXED — A/B `.run/s59_distill2/func_800CEED0_{base,novol}.c`). Two corollaries:
+mismatched, OPCODE-MIXED — A/B `scratch:s59_distill2/func_800CEED0_{base,novol}.c`). Two corollaries:
 (1) the volatile-ness of an interposed asm is a per-shape ~20-second A/B, not a rule — do not carry
 either polarity between functions; (2) the folk rule "an asm with no outputs is implicitly volatile"
 does NOT hold behaviorally in this cc1 — the explicit keyword changes scheduling. Grep bait:
@@ -25410,7 +25410,7 @@ field re-reads — and the target's store sits in the **`jal`'s slot inside the 
 $a0,$v0` in the `bnez` slot, `sw $a0,0x20($s0)` in the call's slot), not in the guard's slot. Both
 prescriptions §167-37 would suggest measure 2-mismatch by solo A/B: the no-local store-and-re-read
 form AND the named-local store-before-guard form each swap `sw`↔`move` at idx 6/14
-(`.run/s59_distill2/func_80181164_{preguard,noname}.c`). The winning spelling names the result and
+(`scratch:s59_distill2/func_80181164_{preguard,noname}.c`). The winning spelling names the result and
 places the store between the guard and the first consuming call, inside the arm. **Read the store's
 HOME first:** store in the GUARD's slot ⇒ unconditional, §167-37/§252-reading (write it before the
 `if`); store in the ARM's call slot ⇒ conditional, this row (write it inside the arm). Mechanism per
@@ -25426,7 +25426,7 @@ equivalently `(v << 16) < 0` or `v * 0x10000 < 0` — emits a lone `sll $t,$v,16
 live for both arms. The halfword-abs composition seen on `func_8017F0A8` (ov_SC03_092, 91/91,
 banked) — `subu; sll 16; bgez (slot: addu $a0,raw); negu $a0,raw` — is reached by ANY select
 spelling over that test: named-shifted-temp, inline expression, `(s16)` cast, and plain
-`if/else` all compile byte-identical (4-way A/B, `.run/s59_distill2/func_8017F0A8_*.c`). The ONLY
+`if/else` all compile byte-identical (4-way A/B, `scratch:s59_distill2/func_8017F0A8_*.c`). The ONLY
 load-bearing choice is the semantics: the raw s32 test `v < 0` drops the `sll` and drifts −1. The
 drafter's "two-liveness" construction (`t = v1 * 0x10000; a0 = v1; if (t < 0) a0 = -v1;`) is three
 inert riders around one s16 cast — do not transcribe the ritual into future drafts. Reading rule: a
@@ -25443,7 +25443,7 @@ pseudo and copy each take a callee-saved register. `func_80182480` (ov_SC03_098,
 `register s32 s0 __asm__("$16"); s0 = arg0;` banks — the pin unifies copy and home so the parameter
 pseudo dies at the copy. `func_8017FE78` (ov_SC02_017, 52/52) is the same face at two registers:
 stripping both pins costs +3 with the whole s-register file shifted (`$s0`→`$s1`, constant→`$s2`).
-Both solo-A/B'd (`.run/s59_distill2/func_80182480_nopin.c`, `func_8017FE78_nopins.c`). Distinct
+Both solo-A/B'd (`scratch:s59_distill2/func_80182480_nopin.c`, `func_8017FE78_nopins.c`). Distinct
 from §136d-1 (pin-as-CSE-defeat): this pin SHRINKS a live range. Compose with §266 — FE78's second
 (`$17`) pin was a rider (strip-tested MATCH); pin the copy, not the constants. And the standing
 tax: a pin forfeits ×134 propagation (§162p) — try §220's plain-parameter form first; reach for the
@@ -25457,7 +25457,7 @@ pin only when the plain copy demonstrably buys the extra register. Grep bait: `p
 `li $a2,1`, `li $v1,3`, `la $v0(D_801C755C)`. Writing the loop store as literal `*p = 1` leaves the
 constant with no statement of its own — gcc materializes it at its own rank and the surrounding
 address setups re-order (4 mismatched, ADDRESSING/lui!=addiu, profile=cse — A/B
-`.run/s59_distill2/func_80182AC4_lit.c`). A single-set named local (`val = 1;` before the loop,
+`scratch:s59_distill2/func_80182AC4_lit.c`). A single-set named local (`val = 1;` before the loop,
 `*p = val;` inside) gives the constant a birth position, and §3-T2's source-order law then governs
 all four inits. Boundary note for §3-T2: a literal OPERAND is not a statement — source order cannot
 place what has no statement. Grep bait: `literal loop constant`, `prologue init order`, `li reordered
@@ -25471,7 +25471,7 @@ grants it. Complete the matrix with the third spelling and the codegen-shape con
 
 | spelling | `/s` | consequence |
 |---|---|---|
-| bare `p[k]` | granted | loads hoist above the aliasing stores into a 3-load cluster — 16 mismatched, WIDTH/lhu!=lui (A/B `.run/s59_distill2/func_8017D164_index.c`) |
+| bare `p[k]` | granted | loads hoist above the aliasing stores into a 3-load cluster — 16 mismatched, WIDTH/lhu!=lui (A/B `scratch:s59_distill2/func_8017D164_index.c`) |
 | `*p++` | denied | serialized, but real `addiu` pointer steps materialize — LENGTH-DRIFT (+2 per drafter's bracket) |
 | `*(u16*)((s32)p + k)` | denied | serialized AND `combine` folds `k` into the load displacement — zero extra instructions; the only column that matches a lockstep copy chain |
 
@@ -25484,7 +25484,7 @@ aliasing`.
 switches. Measured on the 29-case sparse balanced tree `func_8017F328` (ov_SC01_001, 307/307,
 banked): swapping the SOURCE positions of the `case 2:`/`case 3:` blocks (identical instruction
 shapes, only masked symbols differ) moves exactly ONE unmasked word — the dispatch `beq`'s target
-(1 mismatched, IMM-OFFSET/−8; A/B `.run/s59_distill2/func_8017F328_swap23.c`). Bodies are laid in
+(1 mismatched, IMM-OFFSET/−8; A/B `scratch:s59_distill2/func_8017F328_swap23.c`). Bodies are laid in
 source order here, and the drafter's recovery rule holds: **the tree's `beq` targets, read in
 ascending physical order, name the source case sequence.** Both regimes now have measured
 exemplars — when reading a switch, recover case VALUES from the `beq`/`slti` chain (per §255), and
@@ -25535,7 +25535,7 @@ order probe`, `beq targets name cases`.
 
 ### 1a. The §266 sweep — every solo-lever A/B run for this batch
 
-All files in `.run/s59_distill2/`; every baseline re-verified MATCH before the strip.
+All files in `scratch:s59_distill2/`; every baseline re-verified MATCH before the strip.
 
 | fn (banked ins) | lever stripped/varied | solo A/B result | verdict |
 |---|---|---|---|
@@ -25580,7 +25580,7 @@ running. The autopsy decomposed into four INDEPENDENT defects — none of them t
 (reloc_identity), TU coexistence (rtu_match / the gate ladder), whole-binary bytes (the gate) —
 and a lane that stages on fewer than all four burns a build per missing layer, per pass, forever.**
 The four verdicts disagree BY DESIGN (each sees what the others mask); the lane must consume all
-of them. `.run/maintenance.sh` now stages on `status∈{AGREE,UNRESOLVED} ∧ shape==MATCH`, keyed
+of them. `scratch:maintenance.sh` now stages on `status∈{AGREE,UNRESOLVED} ∧ shape==MATCH`, keyed
 `(binary, fn)` — overlays share function NAMES (three binaries each carry a `func_8013BCDC`), so
 an fn-keyed set/rowmap silently acts on the wrong binary's row (bit reloc_identity --fix too).
 
@@ -27728,7 +27728,7 @@ own `lui`/`ori` constant-build window), not the claimed statement ordering. Do n
 
 ## Harness-defect flags
 
-Beyond the per-slice flags below, the single biggest harness-defect this batch surfaced was procedural, not a candidate-level note: **agents given a narrow slice of this same task inherited enough top-level context to attempt re-launching their own parallel sub-agents**, which is unsupported for a forked worker and fails loudly ("Fork is not available inside a forked worker") — but not before enough side-effect work happened that three of the six slices (df 1-39, de 1-53, de 54-108) drifted out of their assigned line range, started processing candidates from files that were not theirs, and wrote into `.run/distill_out/D1.md` instead of their assigned `D1_part*.md`. That path is independently in active use by a separate session in this project's fleet (its own dd/de/df-style analysis was found live there, with a different, more conservative verdict mix — see the snapshot at `D1.foreign-snapshot.*.md`). All three slices were re-run under an explicit "do not call the Agent tool, do not touch any file but your own" instruction and landed cleanly the second time. Two takeaways for future distill batches: (1) a forked sub-task should be told explicitly NOT to launch further sub-agents, since it otherwise infers that behavior from the parent's own actions earlier in the inherited context; (2) the shared deliverable filename (`D1.md`) is not a safe target for more than one concurrent session/assignment — a collision here cost roughly 1.7M tokens across three wasted full-scope re-runs before it was caught.
+Beyond the per-slice flags below, the single biggest harness-defect this batch surfaced was procedural, not a candidate-level note: **agents given a narrow slice of this same task inherited enough top-level context to attempt re-launching their own parallel sub-agents**, which is unsupported for a forked worker and fails loudly ("Fork is not available inside a forked worker") — but not before enough side-effect work happened that three of the six slices (df 1-39, de 1-53, de 54-108) drifted out of their assigned line range, started processing candidates from files that were not theirs, and wrote into `scratch:distill_out/D1.md` instead of their assigned `D1_part*.md`. That path is independently in active use by a separate session in this project's fleet (its own dd/de/df-style analysis was found live there, with a different, more conservative verdict mix — see the snapshot at `D1.foreign-snapshot.*.md`). All three slices were re-run under an explicit "do not call the Agent tool, do not touch any file but your own" instruction and landed cleanly the second time. Two takeaways for future distill batches: (1) a forked sub-task should be told explicitly NOT to launch further sub-agents, since it otherwise infers that behavior from the parent's own actions earlier in the inherited context; (2) the shared deliverable filename (`D1.md`) is not a safe target for more than one concurrent session/assignment — a collision here cost roughly 1.7M tokens across three wasted full-scope re-runs before it was caught.
 
 **From part1:**
 - **func_8018E89C (ov_SC06_033):** the note states plainly that `match_one` cannot run §42a's own prescribed check (splice the draft into a scratch copy of the real destination TU and `cc1` it before reporting MATCH) — "the check I could not run from this harness." This is a capability gap between the documented recovery procedure (§42a) and what the drafting harness actually lets an agent do; worth a maintenance look at whether `match_one`/the drafting tool could expose a cheap TU-splice-compile check.
@@ -27791,7 +27791,7 @@ Beyond the per-slice flags below, the single biggest harness-defect this batch s
 
 **From part5:**
 - **Repeated, provable non-banking of byte-equivalent/oracle-MATCH text with zero diagnostic surface.** At least eight candidates in this slice (`func_80180D84`, `func_8017EA30`, `func_8017F940`, `func_8018E89C`, `func_8017EC6C`, `func_800CD0CC`, `func_8017FCFC`, `func_8017FE74`, `func_80183528`) independently report a fully symbol/decl-audited, oracle-confirmed body that the whole-binary gate refuses across 2-5 sessions, several explicitly asking for a diagnostic surface (compiler stderr, first-diff offset, or the gate's actual pass/fail state) that a drafter's sandbox cannot see. This is the single largest pattern in this slice by candidate count and matches the already-documented §42b stale-object-gate-trap and §138 declaration-plumbing classes, but the sheer repetition (drafters re-proving correctness 3-5x per function with no new information each time) suggests the gate itself is not surfacing enough for drafters to stop retrying blind.
-- **`func_801916BC` (df):** the note attributes its prior gate rejection to a PARALLEL SHARD splicing into a SHARED TU concurrently with another shard (`.run/wave_dd/shard236`), i.e. two in-flight drafts racing to edit the same destination `.c` file — a concrete instance of the concurrent-multi-shard-splice hazard the note says §42c's own text already predicts.
+- **`func_801916BC` (df):** the note attributes its prior gate rejection to a PARALLEL SHARD splicing into a SHARED TU concurrently with another shard (`scratch:wave_dd/shard236`), i.e. two in-flight drafts racing to edit the same destination `.c` file — a concrete instance of the concurrent-multi-shard-splice hazard the note says §42c's own text already predicts.
 - **`func_801816FC` (ov_SC01_009):** four sessions were spent scheduling a 129-ins body against a seed that was stale — the live target `.s` had been re-extracted/redacted down to a 10-ins leaf sometime between sessions. Worth checking whether splat re-extraction runs are invalidating in-flight shard seeds without notifying whatever queued the work against them.
 - **`func_8018F028` (ov_SC06_033):** duplicate confirmation of an already-flagged bug — `sig_unify`'s `DATA_DECL_RE` cannot parse function-pointer-array data externs, silently reverting file-scope declarations of that shape (this exact bug was already flagged by this batch's own wave-dd reviewer as tracked under §28; this candidate hits the same wall independently in wave df).
 - **`func_80187480` (ov_SC02_000):** a resume discovered the function's bank had, in fact, already landed in the tree — the "gate did not accept" state the session started from was stale/incorrect, suggesting a reporting-lag or state-sync issue between the gate and whatever tells drafters a function still needs work.
@@ -28983,7 +28983,7 @@ more reliable lever than chasing sched1's priority rules directly, at the cost o
   top of it — a specific "hard-reg-vs-pseudo TRUNCATE fork" register mechanism, and (in the dt-wave
   version only) an inline-`__asm__`-store escape hatch used instead of the block-scope typedef shadow
   — could not be confirmed against the current tree. The function still has draft copies scattered
-  across roughly a dozen `.run/sweep_*` directories and its `.s` is still present under `nonmatchings/`
+  across roughly a dozen `scratch:sweep_*` directories and its `.s` is still present under `nonmatchings/`
   with no clear signal from the readable surface of which (if any) submitted body is the one that
   ultimately banked; the live `src/` file currently uses a plain file-scope typedef shared with a
   sibling function, a spelling none of the three candidate write-ups describe. Not promoted.
@@ -29035,7 +29035,7 @@ the per-candidate verdicts above:
    ALREADY-BANKED sibling's exact text (in a different overlay) also failed to bank. Both resolve
    (correctly) to §270/§273/§259 cluster 4 as a verdict, but the sheer persistence — 6-10+ sessions each,
    every documented recovery lever tried — suggests these two cards specifically merit a real gate-log
-   read (`.run/wave_*` shard directories, cc1/link stderr) rather than another drafting pass. This is
+   read (`scratch:wave_*` shard directories, cc1/link stderr) rather than another drafting pass. This is
    the strongest actionable signal in the whole batch.
 
 2. **Oracle/target binding drift — the oracle serves a stale or wrong-overlay body for part or all of
@@ -29149,7 +29149,7 @@ doubly-verified drafts** (245 staged; rtu-MATCH at the real TU AND reloc-AGREE o
 went red DURING S60's evening incremental banking — §61c's "incrementally valid, clean-invalid" —
 and the fleet sweep that would have caught them had been guard-skipped since 12:54 (R54). The gate
 now refuses a red-listed binary's drafts as class BASELINE-RED before any build (gate_stage,
-`.run/baseline_red.txt` ∪ `.run/fleet_red.txt`), so a broken baseline can never again be billed to
+`scratch:baseline_red.txt` ∪ `scratch:fleet_red.txt`), so a broken baseline can never again be billed to
 the drafts. Corollary, one night, same class: an INSTRUMENT'S OWN WRITE PATH IS PART OF THE
 INSTRUMENT — `jtbl_pads_fix.write_pads` split its target line on ':' (but `:=` contains one),
 poisoned the registry into a make parse error ("target pattern contains no '%'"), which failed
@@ -30046,7 +30046,7 @@ i.e. **a 2-instruction armA block placed BEFORE armB and reached only by a trail
 
 **MECHANISM — INFERRED, NOT TRACED. Cite it as a place to look, never as a proven pass behaviour (§164z's standard).** The reading is `jump.c:1737-1747`'s invert-a-cond-jump-that-jumps-over-an-uncond-jump (`invert_jump`/`delete_jump`) plus the swapped-inequality fold at `:1540-1640`: any single-test spelling leaves the stub as a lone self-terminating block landing right after an unconditional jump, which jump1 then inlines. The `&&` form is claimed to survive because `do_jump`'s TRUTH_ANDIF codegen (`expr.c:8970-8990`, §194-M/L19957) aims the positive branch at the drop-through and thread_jumps folds the duplicated `slti` into it, leaving the `j armB` un-collapsed. **Not verified against an RTL dump — the "what" is byte-proven, the "why" is a hypothesis.**
 
-**BYTE EVIDENCE.** `func_80180808` (ov_SC01_005, 64 ins, target `asm/ov_SC01_005/nonmatchings/ov_SC01_005_jr_8017ED5C/func_80180808.s`), **banked** at `src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c:3515` (commit `9b9385afd`, wave t5i, whole-binary gate green). Ladder on the pinned triple: **v0** = §256's flat goto ladder (`if(v1<5) goto body0; if(v1==0x294) goto body1; goto skip;`) → `near`, **nins 64**, closeness 2, residual = target `10620005 beq v1,v0,+0x68` vs mine `bne $v1,$v0`, and target `08000035 j +0xd4` vs mine `j .L80180870`. **v1** = §3-T4 applied literally, single-axis from v0 (second test's sense inverted, the two `goto` targets swapped — exactly §195-G ⚠'s "free" pair) → `near`, **nins 62**, closeness **40**; the `j`/`nop` pair is gone. **v2** = full if/else restructure → 63 ins, closeness 38. Nine further hand-probed spellings via direct cc1 `.s` dumps (`v4`, `v6-early`, `v8`, `sw1-sw4` switch forms, `w1-w4`, `y1-y4` with `__asm__("")` fences per §42/§73/§37/§5a/§34/§194-H, `z1`/`z4`/`z5`) all either kept the wrong `beq`/`bne` at 64 or collapsed to 62/63 — **none reached 0**. Winner = the `z1` shape above (`.run/t5i/opus/scratch_func_80180808/v6.c`, submitted verbatim as `.run/t5i/opus/func_80180808.c`): **`MATCH`, closeness 0, nins 64/64, residual `[]`**.
+**BYTE EVIDENCE.** `func_80180808` (ov_SC01_005, 64 ins, target `asm/ov_SC01_005/nonmatchings/ov_SC01_005_jr_8017ED5C/func_80180808.s`), **banked** at `src/ov_SC01_005/ov_SC01_005_jr_8017ED5C.c:3515` (commit `9b9385afd`, wave t5i, whole-binary gate green). Ladder on the pinned triple: **v0** = §256's flat goto ladder (`if(v1<5) goto body0; if(v1==0x294) goto body1; goto skip;`) → `near`, **nins 64**, closeness 2, residual = target `10620005 beq v1,v0,+0x68` vs mine `bne $v1,$v0`, and target `08000035 j +0xd4` vs mine `j .L80180870`. **v1** = §3-T4 applied literally, single-axis from v0 (second test's sense inverted, the two `goto` targets swapped — exactly §195-G ⚠'s "free" pair) → `near`, **nins 62**, closeness **40**; the `j`/`nop` pair is gone. **v2** = full if/else restructure → 63 ins, closeness 38. Nine further hand-probed spellings via direct cc1 `.s` dumps (`v4`, `v6-early`, `v8`, `sw1-sw4` switch forms, `w1-w4`, `y1-y4` with `__asm__("")` fences per §42/§73/§37/§5a/§34/§194-H, `z1`/`z4`/`z5`) all either kept the wrong `beq`/`bne` at 64 or collapsed to 62/63 — **none reached 0**. Winner = the `z1` shape above (`scratch:t5i/opus/scratch_func_80180808/v6.c`, submitted verbatim as `scratch:t5i/opus/func_80180808.c`): **`MATCH`, closeness 0, nins 64/64, residual `[]`**.
 
 **BOUNDS.** (1) n = 1 function. The refuted-alternative list is broad (13 spellings) but all inside one body — treat the `&&`+re-test prescription as a *first thing to try* on this tell, not a proven universal. (2) The re-test here is a RANGE compare, which §164-46 says survives free; an EQUALITY re-test in the same position would additionally need §165-03's zero-byte `__asm__("" : "=r"(t) : "0"(t))` tie, untested here. (3) §199-G's 2-node-switch tell does not fire — this header leads with a `bne` to the default, not the all-positive `beq` header — so the switch probes failing is consistent with §199-G, not evidence against it. (4) Do not read this as "always duplicate the guard": the extra conjunct costs nothing only because the guard and the dispatch test are the same range on the same value.
 
@@ -30244,7 +30244,7 @@ Bound: n=1, never byte-matched. Says nothing about whether D2's full pinned/barr
 
 **Addendum (P31 S65, func_8017E6F4):** ⚠ UNPROVEN — gate-refused draft, bottomed at closeness 3/182, never MATCHed; n=1. §308 BOUND (1) already says a ≥2-jump-ref label between a guard and a redundant re-test breaks cse's fold and the test survives as real bytes — but it is silent on WHICH REGISTER that surviving reload lands in, and on the ins-count cost of two equally-natural ways to place it.
 
-Shape: `t = *(s16*)(s0+0xFE); if (t!=0) { if(cond){ *(s16*)(s0+0x5C)=0x800; } else { *(s16*)(s0+0x5C)=0; return; } } if (*(s16*)(s0+0xFE)==0) { if(guard2) return; }`. Compiled with `-dr`/`raw.s`, label `$L4` (2 jump refs — the early `t==0` skip branch, and the true-arm's fallthrough after `sh 0x5C`) lands directly between the `sh` store and the `lh 0xFE` reload, and the reload allocates `$v0`: 183 ins vs target's 182, `match_one` closeness **147** (`v_AD`/`h1Aa`, `.run/t6a/opus/scratch_func_8017E6F4/`).
+Shape: `t = *(s16*)(s0+0xFE); if (t!=0) { if(cond){ *(s16*)(s0+0x5C)=0x800; } else { *(s16*)(s0+0x5C)=0; return; } } if (*(s16*)(s0+0xFE)==0) { if(guard2) return; }`. Compiled with `-dr`/`raw.s`, label `$L4` (2 jump refs — the early `t==0` skip branch, and the true-arm's fallthrough after `sh 0x5C`) lands directly between the `sh` store and the `lh 0xFE` reload, and the reload allocates `$v0`: 183 ins vs target's 182, `match_one` closeness **147** (`v_AD`/`h1Aa`, `scratch:t6a/opus/scratch_func_8017E6F4/`).
 
 Moving the *same* retest inside the producing arm via `goto` (`if (*(s16*)(s0+0xFE)!=0) goto have_flag;` right after the store; the guard2 check + `have_flag:` land after the outer merge) removes the 2-predecessor label from between the store and the reload: 182 ins, closeness **17** in one edit (`gG`), and the `match_one` diff at that closeness carries **zero** residuals in the guard region — all 17 are in an unrelated 0x1a4-0x220 trig block — vs. the target's own confirmed bytes for that reload, `860300fe lh $v1, 0xFE($s0)` (read off a `match_one --json` residual against the true target). Tell: a "natural" nested-if spelling of a guard-then-redundant-retest pair is 1 instruction long and puts the reload in the wrong register whenever the label reaching the retest has ≥2 predecessors; goto-relocating the retest into the producing arm (duplicating the address, not the register) fixes both. Mechanism is inferred, not RTL-confirmed this session — re-verify with `-dr`/gdb before trusting the register claim on a second instance.
 
@@ -30297,7 +30297,7 @@ prim.uv[0].u = 0xC00; prim.uv[0].v = 0x180; prim.uv[1].u = 0xC7F; prim.uv[1].v =
 prim.uv[2].u = 0xC00; prim.uv[2].v = 0x1FF; prim.uv[3].u = 0xC7F; prim.uv[3].v = 0x1FF;
 ```
 
-**EVIDENCE — a 40-variant combinatorial sweep, differential only.** `.run/.../sweep2.py` (not kept), 5 v-shapes × 4 u-shapes × 2 tails, masked-diff against the real target `.s` via `match_one`. Baseline backlog draft (source order + single-expression tail) = **32** (`sig":"WIDTH/sw!=lw"`). A load-hoist variant = **34** (worse). Splitting the colour expression alone with unchanged write order = **38** (worse still). Then: `grp+nat+B` = **16**, `vdsc+nat+B` = **10**, **`fdsc+nat+B` = 5** (best), against `fdsc+base+A` = 28, `fdsc+natd+A` = 28, `vasc+nat+A` = 28. The three levers are **jointly required** — swap any one out and it reverts to double digits.
+**EVIDENCE — a 40-variant combinatorial sweep, differential only.** `scratch:.../sweep2.py` (not kept), 5 v-shapes × 4 u-shapes × 2 tails, masked-diff against the real target `.s` via `match_one`. Baseline backlog draft (source order + single-expression tail) = **32** (`sig":"WIDTH/sw!=lw"`). A load-hoist variant = **34** (worse). Splitting the colour expression alone with unchanged write order = **38** (worse still). Then: `grp+nat+B` = **16**, `vdsc+nat+B` = **10**, **`fdsc+nat+B` = 5** (best), against `fdsc+base+A` = 28, `fdsc+natd+A` = 28, `vasc+nat+A` = 28. The three levers are **jointly required** — swap any one out and it reverts to double digits.
 
 **WHAT THE FLOOR ACTUALLY IS, AND WHY IT MATTERS.** The surviving 5-instruction window is **not** the fill body — it is the prologue schedule:
 
@@ -30703,7 +30703,7 @@ done:
 return v;
 ```
 
-**BYTE EVIDENCE.** `func_801809F0` (ov_SC05_005 family, 135 ins). `.run/O31/opus/scratch_func_801809F0/w_AA_nopin.c` → `near 24 134 LENGTH-DRIFT/-1`; `j1.c` → `match 0 135 MATCH`, `residual []`, `klass MATCH`. The two files differ by **five lines and nothing else** (verified by `diff` on disk): two `return v0;` → `goto done;` in the inner arms, plus a `done:` label above the function's last `return v0;` — i.e. three return SITES collapsed to one join. Nothing else changed between the 24-closeness draft and the byte-exact one: same declarations, same `s32 v0`, no pins, no barriers, same statement order.
+**BYTE EVIDENCE.** `func_801809F0` (ov_SC05_005 family, 135 ins). `scratch:O31/opus/scratch_func_801809F0/w_AA_nopin.c` → `near 24 134 LENGTH-DRIFT/-1`; `j1.c` → `match 0 135 MATCH`, `residual []`, `klass MATCH`. The two files differ by **five lines and nothing else** (verified by `diff` on disk): two `return v0;` → `goto done;` in the inner arms, plus a `done:` label above the function's last `return v0;` — i.e. three return SITES collapsed to one join. Nothing else changed between the 24-closeness draft and the byte-exact one: same declarations, same `s32 v0`, no pins, no barriers, same statement order.
 
 **BOUND / HONESTY.** (1) The A/B is n=1 and pure-C; no `-dc`/`-dj` dump was taken for this function, so the fold is attributed to the already-banked `flow.c:2087` law rather than re-derived here — if you have a counterexample, dump `.combine` before trusting the attribution. (2) The target `.s` is not in the `asm/` tree for this symbol; the `or`/`addu` tell above is read off `match_one`'s residual, not off a hand-read listing. (3) The fall-through arm needs no `goto` — the label's edges come from the *other* arms; adding an adjacent `goto done;` immediately above `done:` is a zero-byte no-op (§194-N). (4) This is not a licence to prefer the join everywhere: §162g/§164-69/§88a still decide duplicate-vs-join for a tail the compiler will merge for you, and a call-bearing tail is a different regime. The discriminator for *this* section is narrow — a **−1 whose missing instruction is the return-register copy** and whose target keeps the OR in a non-`$v0` register.
 
@@ -31438,7 +31438,7 @@ Supporting fixes from the same function, all ordinary once the base was right: `
 precedes `jal rand`, a `row` pointer temp for the inner address, and increment order
 `off += 10, i++, q++`.
 
-**Housekeeping caught by the same agent:** `.run/<wave>/SYS.md` does not exist for pool-style waves
+**Housekeeping caught by the same agent:** `scratch:<wave>/SYS.md` does not exist for pool-style waves
 (only `packs/` and `cards.json`), so a pack that references `SYS.md` sends the agent to a missing
 file. Harmless but wasteful — the brief should name only what the wave dir actually contains.
 
@@ -31708,7 +31708,7 @@ precisely when the carved region holds only the functions the shared header defi
 
 Both carve and bank are byte-gated: the carve must be **byte-NEUTRAL** (`sha1 == check.<ov>.sha`,
 `interleave_check` ALIGNED, `config/overlays.mk` unchanged), and only then does the bank get gated.
-Derive AND carve under `.run/auto/gate.<ov>.lock` — a plan derived outside the lock can describe a
+Derive AND carve under `scratch:auto/gate.<ov>.lock` — a plan derived outside the lock can describe a
 tree state that never existed (the `c03cd6f3a` rule; a concurrent recovery lane was observed editing
 the very TU this carve splits, mid-analysis).
 
@@ -32091,7 +32091,7 @@ raw draft, never the autodecl arm.
 
 ```
 tools/fix_arity_callers.py --funcs <FN[,FN…]> --binary <B> --any-proto --apply \
-    --drafts <dir> --journal .run/<id>/<B>.json      # no-protos every conflicting caller decl
+    --drafts <dir> --journal scratch:<id>/<B>.json      # no-protos every conflicting caller decl
 <gate>                                               # then, and only then, the byte gate
 tools/fix_arity_callers.py --undo-journal … --keep <banked>   # revert what did not buy a match
 ```
@@ -32678,7 +32678,7 @@ leave the other alone.
 
 **The artifact, first — it invalidates a whole verdict class.** `jr_isolate_all.jr_inventory`
 resolves each committed `.rodata` carve's owner via `family_remap.reloc_targets`, whose `nins_of`
-reads **`.run/sig.<binary>.jsonl` — which is gitignored, so no `parallel_gate` worktree has it.**
+reads **`scratch:sig.<binary>.jsonl` — which is gitignored, so no `parallel_gate` worktree has it.**
 Inside a worker every carve therefore reads UNOWNED, `jr_inventory` R32-aborts, `harvest_verify`
 prints `isolate FAILED`, and the draft is booked **CARVE-REFUSED**.
 
@@ -33011,8 +33011,8 @@ Revert such an edit rather than leave unverified shared-state risk standing for 
 **A tool that resolves an input path in a DIFFERENT working directory sees an empty world and calls it success.**
 
 `parallel_gate` runs its worker as `gate_stage ... --drafts <path>` with `cwd=<git worktree>`. It passed
-`--drafts` through verbatim, so a **relative** path resolved inside the worktree. `.run/` is deliberately
-not linked into a worktree, and R12 puts ALL project scratch under `.run/` — so every plan following the
+`--drafts` through verbatim, so a **relative** path resolved inside the worktree. The scratch folder is deliberately
+not linked into a worktree, and R12 puts ALL project scratch under the scratch folder — so every plan following the
 project's own convention pointed at a directory that does not exist there. `gate_stage` found **0 drafts**,
 banked 0, and exited **rc=0**.
 
@@ -33028,7 +33028,7 @@ different `cwd`. (2) Assert the input is non-empty and REFUSE otherwise (R32/R43
 report a 0-yield result, because the two are indistinguishable downstream. (3) When a batch returns all
 zeros, exonerate the harness before recording a fact about the subject (R40).
 
-**Unaudited blast radius:** any earlier wave that pointed `parallel_gate` at a `.run/` drafts dir produced
+**Unaudited blast radius:** any earlier wave that pointed `parallel_gate` at a scratch drafts dir produced
 honest-looking zeros. Backlog rows marked `failed` from such a run may never have been gated at all.
 
 ## §403
@@ -33281,7 +33281,7 @@ No NEARs, no failures, no agent errors.
 not solving these functions, they were *skipping the dead ends someone already paid for*.
 
 * `ov_SC05_003/func_80181720` — the pack's warm-start was a FAILED draft; the agent found attempt 3's
-  surviving MATCH body still on disk under `.run/S70x_1/opus` and recovered it instead of re-deriving.
+  surviving MATCH body still on disk under `scratch:S70x_1/opus` and recovered it instead of re-deriving.
 * `ov_SC01_009/func_80182438` — "the body was never wrong"; **four** prior MATCHes died on declaration
   SCOPE, which `match_one` cannot see.
 * `resident/func_800D0488` — the unlock was **DELETING** the warm-start's `register s32 n __asm__("$4")`
@@ -33423,7 +33423,7 @@ target had already refused at least one earlier wave:
 1. **Re-testing a measured-inert lever.** §406 lists twelve, §407 fifteen, §410 four — every one of
    those lists was paid for by an agent, and is worthless to the next agent who never sees it.
 2. **Re-deriving a body that already exists.** `ov_SC05_003/func_80181720`'s pack shipped a FAILED
-   warm-start while attempt 3's MATCH sat under `.run/S70x_1/opus`. The agent found it *because the
+   warm-start while attempt 3's MATCH sat under `scratch:S70x_1/opus`. The agent found it *because the
    note named the path*.
 
 **The general law, past decomp.** *If your agents produce a per-item report, the next agent on that
@@ -34711,7 +34711,7 @@ believe anything about the C.
 
 ## §443 ★★ — A DERIVED DEPENDENCY MUST BE PROVISIONED BY *EVERY* PROVISIONER, AND WE HAVE TWO (P31 S69 → S74, the same defect twice)
 
-`.run/sig.<bin>.jsonl` is gitignored, derived and read-only — so a git worktree never has it, and
+`scratch:sig.<bin>.jsonl` is gitignored, derived and read-only — so a git worktree never has it, and
 `family_remap.nins_of` raises `FileNotFoundError` for every function in it. S69 fixed that in
 `parallel_gate.stage_generated`, per-binary, and wrote it up (§322b). **S74 hit the identical defect
 in `verify_worktree.provision`** — the *other* worktree provisioner, which nothing linked to the
@@ -35072,7 +35072,7 @@ and a neighbour's spelling silently includes ANOTHER FUNCTION'S ASSEMBLY.
 ## §451 ★★★ — YOUR EVIDENCE HAS MORE THAN ONE SOURCE, AND THE ONE YOU QUERY IS PROBABLY THE WORSE ONE (P31 S75; 37 functions reclassified, 122 ins banked from one word)
 
 `tools/frontier_classify.py` routes every open function to its BLOCKER (carve / plumbing / near /
-redraft / twin-remap). Its first version read `.run/backlog.jsonl` and took each function's **last**
+redraft / twin-remap). Its first version read `scratch:backlog.jsonl` and took each function's **last**
 row. Three defects followed, and each was caught only by testing against a case whose answer was
 already known:
 
@@ -35786,13 +35786,13 @@ Re-run the sync after each bank; never conclude the draft went bad.
 
 **HOW TO RUN IT (the whole lane, ~4 commands):**
 
-    tools/blocker_probe.py --binary <bin> --drafts <wave dirs> --json .run/bp.<bin>.json   # read-only
+    tools/blocker_probe.py --binary <bin> --drafts <wave dirs> --json scratch:bp.<bin>.json   # read-only
     tools/cast_self_callers.py --binary <bin> --funcs <self_decl_tu fns> --drafts <dir> \
-        --sync-decls --apply --journal .run/cast/<bin>.json
+        --sync-decls --apply --journal scratch:cast/<bin>.json
     make check BINARY=<bin>          # LAW 1 — must be green with NO draft substituted
     git commit                       # gates pin a worktree / checkout the TUs; uncommitted edits die
     tools/parallel_gate.py --plan <plan> --workers 8 --commit
-    tools/cast_self_callers.py --undo-journal .run/cast/<bin>.json --keep <banked fns>
+    tools/cast_self_callers.py --undo-journal scratch:cast/<bin>.json --keep <banked fns>
 
 #### §478 🔴 — A VERBATIM DRAFT IS THE STRONGEST *FALSE* SIGNAL YOUR SCOPING TOOL CAN EMIT
 
@@ -36190,7 +36190,7 @@ order-inferred, not sig-exact. Statics carry no labels (PADIF) and stay `func_`.
 2. **Placement is not wiring.** With the §485-fixed `psyq_identify`, in-gap objects (FGO_01–06 fill
    the 800b_5 "game code" subseg to the byte) made `psyq_integrate.contiguous_blocks()` merge
    libgte's 22 stub blocks into 3 and killed every LINKED build of main — silently at the S77 gates,
-   because worktree gates carry no `.run/obj40` and take the stub fallback. Map stub↔objects by
+   because worktree gates carry no `scratch:obj40` and take the stub fallback. Map stub↔objects by
    subseg RANGE with an exact-tiling check (`--yaml`), and print what was placed but not wired: that
    list IS the completion contract's SDK residue.
 3. **A library object's exported name is a claim of ITS version; the curated file's name at that
@@ -36226,14 +36226,14 @@ dir (`make_libgs.sh` OBJS, `make_snd_used.py` re-run), `git rm` the verbatim-onl
 `make extract` — splat re-emits `src/<lib>N.c` as an `INCLUDE_ASM` stub record for the fallback. A
 subseg that is only PARTLY an object is split at the object's end (`sgap_8` → `snd11` + a shorter
 `sgap_8` keeping its game C). Gate: `make build BINARY=main` byte-identical WITH the SDK objects, then
-the fresh-clone fallback: move `.run/obj40` aside, **re-extract**, build, restore.
+the fresh-clone fallback: move `scratch:obj40` aside, **re-extract**, build, restore.
 
 **Three things the bytes settled on the way.**
 1. **A placement nested inside another placement is a sub-pattern, not a second object.** `SMP_06.o`
    (`NormalClipS`, 4 ins) matches inside `SMP_05.o` (`NormalClip`, 12 ins), which tiles the whole
    `800b_3`+`libgte9`+`800b_4` span byte-identically — including the "3-nop NOTCODE-PAD function"
    that was the object's alignment padding. `psyq_integrate` now drops nested placements and says so.
-2. **The fallback build is a separate invariant and had been red.** With `.run/obj40` absent, the
+2. **The fallback build is a separate invariant and had been red.** With `scratch:obj40` absent, the
    libcd stub defined `func_800435B4` while `src/800.c`/`800_c.c` had called `CdReadyCallback` by
    its SDK name since S7x — undefined at link. The SDK build hid it (the linked object defines the
    name) and the worktree gates never build main. Curating `CdReadyCallback = 0x800435B4` fixes it;
@@ -36329,7 +36329,7 @@ unique exact match, which also dates the build to between February and May 1998.
 WAITRC2) and every yaml-relevant boundary sits on an object edge (checked against `.text` SECTION sizes —
 §9.6's align-pad gotcha). Because `psyq_integrate` tiles each stub with ONE library's objects, `800c3`
 became four rows — `libapi1`, `libpad1`, `libapi2`, `libpad2` — fed by two windowed calls from the RAW
-dirs (`.run/obj42/libapi42` 0x8005CE18..0x8005E188, `.run/obj42/libpad421` 0x8005D0D8..0x8005FC68). The
+dirs (`scratch:obj42/libapi42` 0x8005CE18..0x8005E188, `scratch:obj42/libpad421` 0x8005D0D8..0x8005FC68). The
 apicard region's three "game code" rows were libapi 4.2's C objects to the byte — `800c2` = FIRST.o
 (`firstfile` + the "wall" stub `func_80062144`), `800c2_2` = PAD.o, `800c2_3` = PATCH.o+CHCLRPAD.o — so
 they became `apicard5/6/7`, `make_apicard_used.py` now sources libapi from 4.2 (the EXE's real libapi;
@@ -36349,7 +36349,7 @@ OURS to match is a provenance question that precedes it** (§487 → §490: name
 link it — in that order, before any C).
 
 **Fresh clone.** `tools/psyq/PlayStation_Programmer_Tool_-_Runtime_Library_Version_4.2.7z` is tracked;
-`7z x` it, `psyq_lib_split.py` + `psyq-obj-parser` the two lib421 LIBs into `.run/obj42/{libpad421,libapi42}`,
+`7z x` it, `psyq_lib_split.py` + `psyq-obj-parser` the two lib421 LIBs into `scratch:obj42/{libpad421,libapi42}`,
 `tools/psyq_build_libs.sh LIBCARD`, `tools/make_apicard_used.py` — docs/SETUP.md carries the exact commands.
 The build is byte-identical without any of it (the seven stub TUs), as always.
 
@@ -36389,7 +36389,7 @@ merged `config/splat.ov_SC04_018.yaml` + `overlays.mk` from the worktree (the ta
 the split. Rule of thumb after any merged bank that touched a yaml or `.mk`: extract before you build.
 
 **What stays open in this class, with its blocker named.** resident `func_800D128C` (243, close=0 draft on
-disk at `.run/S71_gate14/resident/`) and `ov_SC02_017:func_80186C64` (209, d=2 twin `ov_SC02_016:0x801810c8`):
+disk at `scratch:S71_gate14/resident/`) and `ov_SC02_017:func_80186C64` (209, d=2 twin `ov_SC02_016:0x801810c8`):
 `jtbl_carve` refuses both as "subseg would host NON-CONTIGUOUS `.rodata` carves" — the existing carve and the
 new table are separated by other functions' raw tables, so the CODE subseg must be split first (the §486
 5-piece manual carve; for the resident that means splitting the single `resident` TU). `md_MAIN_034:func_800CB00C`
@@ -36419,7 +36419,7 @@ banked both (the build already compiled the TU right).
 
 **(c) Same name, other overlay (R48).** `ov_SC05_018:func_80180BE0` (target 65 ins) and
 `ov_SC06_010:func_801809E4` (33) had "drafts" of 15 and 220 ins: every on-disk `func_801809E4.c` is
-ov_SC01_080's function of that name (the `sweep_bb` dirs), and `.run/backlog_drafts/<fn>.c` is keyed by the
+ov_SC01_080's function of that name (the `sweep_bb` dirs), and `scratch:backlog_drafts/<fn>.c` is keyed by the
 bare function name, so the census's `drafts`/`closeness` columns and the ledger's `best_draft` pointed at a
 different function that happens to share the address. Two of five "plumbing" rows were phantoms: those two
 functions have NO draft and go to the drafting task. Fix to make: key `backlog_drafts` and the journal join
@@ -36434,12 +36434,12 @@ The S78 brief's rule — "a NEAR whose journal cites a gcc pass + file:line is a
 redraft" — held for two of them and was wrong for one: `main:func_80015760` (106 ins, closeness 9, filed by
 the S76 agent as "a genuine sched1 basic-block ordering artifact, verified via RTL dumps") fell to the local
 permuter in its FIRST 150-second cycle (`permuter_ils.py … --klass SCHEDULE --cycles 8 --secs 150 --j 6`,
-seeded from the journal's best draft `.run/wave_p31o/main/func_80015760.c`). A sched1 residual is a
+seeded from the journal's best draft `scratch:wave_p31o/main/func_80015760.c`). A sched1 residual is a
 statement-order residual, and statement order is exactly what the permuter mutates. Try the permuter before
 writing "wall" on anything the permuter can parse.
 
 **From winner to bank — three plumbing steps, every one of which the byte gate would otherwise report as
-"RED image".** A permuter winner (`.run/permuter-winners/<fn>.c`) is a self-contained compile unit:
+"RED image".** A permuter winner (`scratch:permuter-winners/<fn>.c`) is a self-contained compile unit:
 (1) it carries the permuter's typedef preamble (`u8`… and the `M2C_UNK*` family) — strip every `typedef`
 whose name `include/common.h` already defines, or the real TU dies on "redefinition of `u8`"; (2) its
 externs are the SEED's guesses — `gate_main` names the clash (`D_800A5E60 kept=('u8*','') this=('s32','')`)
@@ -36607,8 +36607,8 @@ times over — the §493 S80 correction (436 K&R backlog drafts had been refused
 splat's "Handwritten function" banner is only a cop2-opcode tell: all three GAME-GTE "uncertain" bodies
 (`func_80181E04`, `func_80185810`, `func_8017DC80`) are ordinary gcc-2.7.2 -O2 C, and one of them banked.
 
-**Ledger rows this task leaves** (drafts in `.run/S79w/<arm>/`, the S80 permuter waypoints in `.run/S79w/permuter/`,
-verdicts in `.run/S79w/verdicts/verdicts.jsonl`, rows logged to the backlog; the ≤3 residuals with a mechanism
+**Ledger rows this task leaves** (drafts in `scratch:S79w/<arm>/`, the S80 permuter waypoints in `scratch:S79w/permuter/`,
+verdicts in `scratch:S79w/verdicts/verdicts.jsonl`, rows logged to the backlog; the ≤3 residuals with a mechanism
 citation are pinned in `config/wave_exclude.txt` as WALL candidates after an S80 `permuter_ils` 8×150 s null):
 `main:func_80032A74` **1** (`lh` vs `lhu`, extendhisi2 orphan / caller-save area — WALL candidate) ·
 `main:func_80020DA4` **2** (mflo destination $t0 vs $a2 — WALL candidate) · `main:func_80039DEC` **2**
@@ -36660,7 +36660,7 @@ and NO `return` in an `s32` function (the target sets no `$v0` after the last `j
 and exited 0; the main tree still had the stub. The worker's `git status` capture came back empty (cause not
 recovered — the fixed-path results JSON was overwritten by the next run before anyone looked), so the byte-proven
 bank died with its worktree. Now: the worker's raw status + scope ride in the result, a banked-but-not-merged binary
-prints `!! BANKED-BUT-NOT-MERGED` and the run exits 2, and every run also writes `.run/pgate_runs/<ts>.json`. The
+prints `!! BANKED-BUT-NOT-MERGED` and the run exits 2, and every run also writes `scratch:pgate_runs/<ts>.json`. The
 recovery route is the one S79 #7 SHOULD have used: `rtu_match` MATCH → splice the C in-tree → `make build` (exit code,
 R53) → commit.
 
@@ -36785,7 +36785,7 @@ A `jal→start` VOTE (every `target − start` pair; ≥2 hits) proposes bases t
   vote base whose "internal" targets are overlay function starts needs no internal explanation; downgrade it.
 
 **The first build is a NULL oracle for FINE base errors (R34, measured).** The same payload builds byte-identical at
-base+8 (`.run/P32/t2b/control_fine.log`) — splat names every reference by its absolute address, so a nearby wrong
+base+8 (`scratch:P32/t2b/control_fine.log`) — splat names every reference by its absolute address, so a nearby wrong
 base re-assembles to the same bytes; only a GROSS error (an internal `jal` target leaving the window) fails, and it
 fails the LINK, not the hash (`undefined reference to func_800CEEA4/func_800CF3F4` at +0x1000). So "byte-identical
 on its first build at the derived address" corroborates the address class, never the address. The base is
@@ -36800,9 +36800,9 @@ base would surface later: a whole module's functions refusing at the same reloca
 
 **The wave.** 47 targets (the T2c census of 54 minus the 7 pinned walls) on the model ladder — Haiku ≤50 ins, Sonnet
 ≤120, Opus above plus the 11 old near/far rows by escalation — one Agent-tool subagent each, packs from
-`claude_wave_packs` (journal notes + a matched same-TU neighbour), brief `.run/P32/t3/BRIEF.md`, laws `SYS.md`. The
+`claude_wave_packs` (journal notes + a matched same-TU neighbour), brief `scratch:P32/t3/BRIEF.md`, laws `SYS.md`. The
 harness caps concurrent subagents at 20, so 31 launched and 17 Haiku rows stayed queued (`pending_launch.txt`). Verdicts
-(`.run/P32/t3/verdicts.jsonl`, from `agent_verdicts.py`): **Opus 16 → 7 MATCH + 9 NEAR at exact length (0 walls, 0
+(`scratch:P32/t3/verdicts.jsonl`, from `agent_verdicts.py`): **Opus 16 → 7 MATCH + 9 NEAR at exact length (0 walls, 0
 FAIL) · Sonnet 4 → 4 MATCH · Haiku 11 → 9 MATCH + 2 FAIL**, and neither Haiku FAIL was a compiler wall (one was a
 C-structure question Sonnet closed in one pass, one a TU declaration). 2,111 instructions matched (1,063 banked in the
 producing session, 1,049 verified MATCH and awaiting the gate — see `phase-ends/CURRENT_PHASE.md` for the bank order).
@@ -36820,7 +36820,7 @@ AND re-verified by the successor with `rtu_match` in the real TU.
   permuter (it cannot reach an alias flag from C — why the S80 ILS plateaued at 7 from a seed of 7). Load-bearing kept:
   `$6/$7` pins on i/off (−23 without), the volatile launder on the base (−39 without).
 * `resident:func_800D06E8` (344 — the resident is now 145/145 C) — the closeness-0 body the journals pointed at
-  (`.run/S71b_1/fable/`) was hidden by the pack's inline 292-ins "previous attempt"; the real blocker was declaration
+  (`scratch:S71b_1/fable/`) was hidden by the pack's inline 292-ins "previous attempt"; the real blocker was declaration
   SCOPE: the TU defines `Struct80078E78` AFTER the slot (line ~894) with a layout lacking bytes 0x36/0x37, so only a
   BLOCK-scoped typedef under a distinct tag (`Blk80078E78`) + a block-scoped `extern` compiles. **Never run such a draft
   through a decl-hoisting resolver variant (`-s2in-uni`)** — hoisting recreates the `conflicting types`. Idioms: §162k1
@@ -36925,7 +36925,7 @@ AND re-verified by the successor with `rtu_match` in the real TU.
   widening `addu $v1,$s4,$zero` copy with NO extension (the journal's "conserved `andi`" verdict was about the mask;
   the `s16` declaration is the lever); **the identity of the DEAD LOCAL a temp reuses is a first-class regalloc lever**
   — sweeping ~25 candidate names per temp slot at ~1 compile each found 3 of the 6 wins (the 20-line sweeper is kept at
-  `.run/P32/t3/restored/sweep_func_80039308.py` (not kept); tool candidate); `register s32 two __asm__("$2")` on the S349
+  `scratch:P32/t3/restored/sweep_func_80039308.py` (not kept); tool candidate); `register s32 two __asm__("$2")` on the S349
   dead-reset constant (swept `$2..$8`, `$2` unique); TWO variables pinned to ONE hard reg (`$4`) when the address dies
   into the loaded value (`lw $a0,0($a0)`); naming the byte offset in a dead local + computing `t9` before `cnt` takes
   the MULT out of the MEM address so the PLUS keeps operand order. Residual: preheader 49/50 swap, the un-spellable
@@ -37033,23 +37033,23 @@ AND re-verified by the successor with `rtu_match` in the real TU.
    evaluate `floor_log2(n)·n/L`, and you know how many static insns you need and where.
 
 **E. Wave-process defects (fixes in `docs/wave-playbook.md` §S80 addendum-2; accelerators P32 T3).**
-1. **A shared scratch directory is a shared blast radius (R48 class).** One agent's tidy-up — `find .run/P32/t3/opus
+1. **A shared scratch directory is a shared blast radius (R48 class).** One agent's tidy-up — `find scratch:P32/t3/opus
    -maxdepth 1 -type f ! -name 'func_800CD674.c' -exec mv {} _scratch/` — swept ELEVEN sibling deliverables (two MATCHes,
    604 + 120 ins) out of the contract path; another agent's `rm -f` globs in the same dir hit sibling intermediates. Fix:
    per-function work dirs, deliverables in a dir no agent has a reason to clean, and a brief line forbidding any
    `find/rm/mv` outside the agent's own dir. Recovery route (worked): `agent_drafts_restore.py` replays the transcript.
 2. **A coordinator that reads 31 prose results dies.** The producing session hit "Prompt is too long" four minutes after
    its ninth bank; 22 completion notifications (2–4 KB each) then arrived into a dead session. Fix: the agent's final
-   message is exactly ONE JSON line; the prose goes to `.run/<wave>/reports/<fn>.md`, read only on routing.
+   message is exactly ONE JSON line; the prose goes to `scratch:<wave>/reports/<fn>.md`, read only on routing.
 3. The harness caps concurrent subagents at 20 (`CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS`) — keep a dequeue file, launch one
    per completion. `masked_diff.py`'s per-PID probes live in `src/` and are visible to (and were deleted by) concurrent
-   agents — move them under `.run/` (tool fix candidate). A Haiku "cannot be influenced from C" verdict on an exact-ish
+   agents — move them under the scratch folder (tool fix candidate). A Haiku "cannot be influenced from C" verdict on an exact-ish
    length structural residual is an ESCALATION signal, not a wall (1/1 closed by Sonnet in one pass).
 
 **F. The queue (S83, session 491895ad, 2026-09-05 10:57–11:20 MDT): 17 Haiku rows → 17/17 MATCH, 28 banks in the session, and the
 three integration classes a per-draft `rtu_match` cannot see.**
 * **Yield.** The 17 rows the 20-cap had queued (13–25 ins, module code: md_MAIN_007 ×6, md_MAIN_009 ×8, md_SC03_054 ×2,
-  md_SC03_056 ×1) were launched at once from the staged prompts (`.run/P32/t3s3/prompts/<fn>.txt` = PROMPT_TEMPLATE +
+  md_SC03_056 ×1) were launched at once from the staged prompts (`scratch:P32/t3s3/prompts/<fn>.txt` = PROMPT_TEMPLATE +
   two integration sentences) and ALL 17 reported MATCH, 43–57k tokens and 46–126 s each; the five twin-hinted rows took
   the `family_remap`/twin-shape route. With the morning's 11 (the S82 MATCH-unbanked rows) that is **28 banks / ~2,800 ins
   in one session, zero walls, zero escalations**; md_SC03_053, md_SC03_054 and md_SC03_056 reached 100% C; census 44 → 16
@@ -37058,7 +37058,7 @@ three integration classes a per-draft `rtu_match` cannot see.**
   and `func_800CEF94` (block-scope `extern u16 D_800B99E8`) each MATCH alone — `rtu_match` splices ONE draft — and the
   batch dies at cc1 (`conflicting types`). The byte-bearing spelling is the LOAD's (`u16` → `lhu`); a store of zero is
   sign-blind. Law: **when N drafts land in one TU, the BUILD is the verdict, not N green rtu lines**; reconcile to the
-  spelling the bytes need. The session helper `.run/P32/t3s3/bank.sh` (verbatim grep → rtu ×N → splice ×N → ONE build →
+  spelling the bytes need. The session helper `scratch:P32/t3s3/bank.sh` (verbatim grep → rtu ×N → splice ×N → ONE build →
   sha vs `config/check` → commit only on green, tree left for diagnosis on red) is the shape a `rtu_match --batch` should take.
 * **Class 2 — §304 self-defining rodata, three times in one wave.** `func_800CF068` (`.asciz "C:\TIMPACK\OPDEMO0.PAT"` as
   `D_800CEDFC`), `func_800CD3B8`, `func_800CD520` (`D_800CD364`, eight `.word`s — the last two, `0x3C02800C 0x9442AE04`,
@@ -37090,7 +37090,7 @@ and a build-instrument collision fixed at the consumer.**
   its priority below the OT index's and the `$v0/$v1` swap across the six OT-chain insns disappears. **Well-defined
   spelling that keeps the bytes: `k = 0; tag = (a1 << 8) | k;` at the top** (the value is recomputed below); every other
   early birth measured off — `k = K` first 15, `tag = a1 << 8` 19, `tag = a1` 8, `tag = (a1<<8)|K` 20, `tag = 0` 8,
-  tag-then-k 8 (`.run/P32/t3s3/p1bc6c/`, 11 spellings). Route law: **when the permuter's waypoint carries a
+  tag-then-k 8 (`scratch:P32/t3s3/p1bc6c/`, 11 spellings). Route law: **when the permuter's waypoint carries a
   width/semantics mutation, do not discard the waypoint — subtract the unsound mutation and re-measure; the sound
   remainder was the whole answer here.**
 * **`md_MAIN_009:func_800CD674` stays 2.** The same recipe's best waypoint (`output-2-1`) is the SAME `$a3↔$t1` pair
@@ -37102,7 +37102,7 @@ and a build-instrument collision fixed at the consumer.**
   build/src/.masked_diff_probe.N.o, needed by build/us/SLUS_007.26" → "batch FAILED (sha None); bisecting" → one wasted
   rebuild, then BANKED. Fixed at the CONSUMER (R54): the find now carries `-not -name '.*'` (Makefile), so every tool that
   probes in `src/` is covered at once; control = a throwaway dotfile absent from `make -pn`'s `C_SRCS`, `src/800.c` present.
-  (§500-E3's "move the probes under `.run/`" remains a nicety, no longer a correctness fix.)
+  (§500-E3's "move the probes under the scratch folder" remains a nicety, no longer a correctness fix.)
 
 **H. `md_MAIN_003:func_800CF3E8` — §500-D1's mechanism CORRECTED and its open lever REFUTED (S83 bounded Opus second look:
 245k tokens, 29 min, ~16k compiles at 70/s; 27 holds).**
@@ -37125,7 +37125,7 @@ and a build-instrument collision fixed at the consumer.**
   named `m24` + fence-after-read (8,704) floor 49 · tail-mask pins (93–132) · p5 x0/y0 swap (31) · ot-launder moves (39 /
   45 / 143). Row stays in the backlog; only a NEW idiom that places the freed load exactly at slot 380 reopens it —
   otherwise a T4-style CANDIDATE wall with this mechanism as its citation. Report:
-  `.run/P32/t3/reports/func_800CF3E8__opus_s83.md`; draft `.run/P32/t3/opus/func_800CF3E8_s83.c` (== the prior best).
+  `scratch:P32/t3/reports/func_800CF3E8__opus_s83.md`; draft `scratch:P32/t3/opus/func_800CF3E8_s83.c` (== the prior best).
 * **Map corollary:** for a pinned struct pointer at −O2, "the load through the pinned base is scheduled late while every
   store is in place" = `find_best_addr` took the offset-0 address to a pseudo. The zero-byte pointer launder is the
   release; where the released load must land is then a scheduling question the launder does not answer.
@@ -37140,7 +37140,7 @@ and a build-instrument collision fixed at the consumer.**
   (`extern void f(void *, s16, u8)`) that C forbids against a K&R definition; (3) `func_800391D4`'s lever spelling
   `extern s32 D_80073140[][1]` conflicts with the TU's three `[]` externs — and the `[][1]` TYPE is load-bearing (the TU's
   spelling, a `(s32 (*)[1])` cast and a byte-offset form all regress 3 → 65 @ 76 ins). **For (2) and (3) the re-probe used a
-  SANDBOX TU: copy the TU under `.run/P32/t4/tu/`, symlink `src/*.h` + `src/shared` beside it, edit the declaration there,
+  SANDBOX TU: copy the TU under `scratch:P32/t4/tu/`, symlink `src/*.h` + `src/shared` beside it, edit the declaration there,
   and pass `--tu <copy>`** — the residual reproduces (2 and 3) with zero edits to `src/`, and no byte-neutral commit is
   spent on a row that will not bank. The TU-side edits are recorded in the backlog rows for the day closeness reaches 0.
 * **Verdicts.** `main:func_80011380` **PROVED** (§474, fold-const.c:882 `split_tree` + stupid.c:497, `--o0`; DIFF 6). Six
@@ -37182,7 +37182,7 @@ preheader tail is the target's `sll $5,$5,16 / sra $5,$5,16 / move $8,$0`, and r
    un-strength-reduced index.
 4. The verdict chain for a wall row: hand pass names the mechanism (done S83), the agent reads the dump the hand pass did not
    (the `.loop` desirability lines), and the byte gate decides. Cost: one Fable agent, two interruptions by usage limits, the
-   draft written before the first crash — recovered from `.run/P32/t5x/fable/` (write deliverables EARLY, R55).
+   draft written before the first crash — recovered from `scratch:P32/t5x/fable/` (write deliverables EARLY, R55).
 
 **§501-B — DO NOT MERGE CASE TAILS IN C: cross-jump merges them AFTER allocation, and a merge deletes a REFERENCE that decides
 global-alloc's order (P32 T4b, `main:func_80039DEC`, a pinned wall banked by a Fable agent).** The row's residual was the raw
@@ -37194,7 +37194,7 @@ first. Every prior draft merged the 0x14/0x28 case tails at C level (`goto L_mer
 a2-raw fell to 3 refs / 45 insns (pri 666) and a1-raw (3 / 26, pri 1153) took `$a3` first. The original wrote the natural
 `switch (a2)` with the tails DUPLICATED; jump.c cross-jump (:1923) merges them post-reload, so at flow time a2-raw has 4 refs /
 41 (`floor_log2(4) = 2` → pri 1951) and is allocated FIRST → `$a3`. Block-scope `u8 *p` per case, no pins, no fences, no
-`do { } while (0)`. Verified in `.run/c294/dumps_t5x_9DEC_sw2` (`73 in 8  75 in 7`). Corollaries: (1) a permuter "2" that reads
+`do { } while (0)`. Verified in `scratch:c294/dumps_t5x_9DEC_sw2` (`73 in 8  75 in 7`). Corollaries: (1) a permuter "2" that reads
 an uninitialised temp is R63-unsound — its dead pseudo can be the thing occupying the wanted register; (2) when two parm copies
 swap registers, compute both allocnos' `n_refs`/`live_length` from the `-dl` dump and ask which SOURCE shape adds or removes a
 reference; (3) `docs/gcc-2.7.2-map/regalloc.md` gets the priority formula and the "cross-jump is post-alloc" law.
@@ -37443,7 +37443,7 @@ allocates it: vars=0.** Only pre-regclass (combine) ghosts take slots. **Instrum
 under-counted, §172 note); `vars=` on the `.frame` line remains the arbiter. **Law:** before probing spellings for a frame
 residual, enumerate the artefact's PRODUCERS from the source and refute each on the bytes — the site's load width (`lh` vs
 `lhu`), the call blocks' contents, the spill register's identity and the mult results' alternate class each kill one
-producer without a compile. Probes and notes: `.run/P32/t4c/func_80032A74/`.
+producer without a compile. Probes and notes: `scratch:P32/t4c/func_80032A74/`.
 
 **§501-N — A BANKED SIBLING'S SPELLING BEATS THE DRAFT'S DIALS; the `u32` array view of a `u8`-declared symbol is the fleet's
 asm-label alias (P32 T4b hand pass, S84 2026-09-06; `md_MAIN_007:func_800CF408` 178/178 BANKED `8fa12bc22`, zero pins, zero asm
@@ -37463,7 +37463,7 @@ lever-7 trailing `__asm__ volatile("" : "=r"(tmp))` 2-set dial is NOT portable h
 position and flips the m24/colour `$t1/$t0` order. **Law:** when a same-family sibling is banked, port its spelling with the row's
 constants BEFORE touching a dial on the draft; the residual class name (§501-H) is the family's signature, not a lever list. The
 target's `vars= 8` here is a combine-minted ghost (§501-M species, `ghost_census.py`: `ST_REGS or none` → SLOT) reproduced by the
-port for free. Notes and every variant: `.run/P32/t4c/func_800CF408/`.
+port for free. Notes and every variant: `scratch:P32/t4c/func_800CF408/`.
 
 **§501-O — A PHANTOM SLOT BETWEEN A PARAMETER'S SPILL AND AN EVICTED PSEUDO'S SLOT: the census for a LEAF, and what it leaves
 open (P32 T4b hand pass, S84 2026-09-06; `main:func_80039308` 518 ins, PLATEAU at 4).** Target frame `[s16 arg1 spill @0x0][8 bytes,
@@ -37499,7 +37499,7 @@ is the SAME billboard-sprite drawer (POLY_FT4 off the `D_800A5E60` bump, `code =
 (w & 0x40) >> 6`, the u/v loads, the v0 conditional, the P_TAG link), and its COMPILED window (`objdump -d build/src/ov_SC02_027/
 ov_SC02_027_jr_8017D898.o` 0x34f8–0x3560) is instruction-for-instruction the target's rows 362–386 with only the base registers
 renamed. Porting its window spelling onto the draft matched first try WITH the cousin's three pins, and then with none. **The
-element census (12 real-TU variants, `.run/P32/t4d/NOTES.md`):** (a) the v mask is a FRESH single-set copy `vm = cl & 0xFFFF`
+element census (12 real-TU variants, `scratch:P32/t4d/NOTES.md`):** (a) the v mask is a FRESH single-set copy `vm = cl & 0xFFFF`
 whose consumers are the two arms of the v0 conditional — a lone insn is never simplified by combine and the `lhu` setting `cl` has
 intermediate uses, so the `andi` survives WITHOUT a hard-register pin (d5: the `$7` pin removed, MATCH — the S83 "hard reg hides
 nonzero_bits" guess is refuted as the mechanism); being single-set it is birthing-boosted, so nothing is starved and no fence is
@@ -37527,7 +37527,7 @@ self-update into the `(u8)` use (`(and (plus gx -256) 0xFF)` → `(and gx 0xFF)`
 the load into the rewritten use (`(and (zext (mem:QI)) 0xFF)` → `lbu`, i2 deleted with `reg_n_sets` going from a stale 2 to 1,
 so `reg_n_refs` is never zeroed) — and `gx` survives as a pseudo with references and no insns: regclass never sees it
 ("ST_REGS or none"), global does not allocate it, and reload's initial `alter_reg` loop (reload1.c:658) mints an 8-byte slot
-for it in REGNO order (after the parameter spills; before any `spill_stack_slot`). Measured (`.run/P32/t4e/ghost/`,
+for it in REGNO order (after the parameter spills; before any `spill_stack_slot`). Measured (`scratch:P32/t4e/ghost/`,
 `tools/cc1_dumps.sh` + `ghost_census.py`): the host must be a word-width `(u8)x`/`x & 0xFF` conversion consumed by an
 insn (return, add, compare operand) — k4/k5/k7/k14/k16/k17 mint the slot (u32/u16/u8/s16 loads, `&= 0xFFF` or `-= 0x100`);
 byte STORES `*q = x` / `*q = (u8)x + w` do not (k8/k11–k13/k15/k18 — the store absorbs the mask or keeps the arithmetic);
@@ -37540,7 +37540,7 @@ the ghost's regno order). Add this row to the §501-M census before calling any 
 needed (P32 T4c, S85 2026-09-06; `main:func_80039308` 518/518 BANKED, the phase's last stub, ZERO pins).** The target's
 preheader `[li $s3,2][sll $s2,$s5,8][li $s1,1]` reads the volume base `b2 << 8` in $s2 at three body sites (the copy in the
 first branch's delay slot and both pan arms); the S79–S84 drafts pinned `vbase` to `$18` in the preheader and ended two rows
-short (the hoist order). Measured in the real TU, 56 variants (`.run/P32/t4e/NOTES.md`): (1) a NAMED variable set after the
+short (the hoist order). Measured in the real TU, 56 variants (`scratch:P32/t4e/NOTES.md`): (1) a NAMED variable set after the
 inner loop's jumps is never a movable (loop.c:695-700 — user var + `maybe_never` + uses in other blocks), and a movable
 TEMP with one use and life 1 is "not desirable" (threshold × savings × lifetime < insn_count); (2) copy-first `vol = vbase`
 with the arms reading `vbase` is folded by cse1 onto `vol` (cse.c `make_regs_eqv`: the register with the LATER last mention
@@ -37706,7 +37706,7 @@ that number cannot see progress. Whole-object equality on every recipe stays the
 **2. The residual is classified from the diff blocks, and the class orders the move families.** Same-length replace blocks whose
 words keep their shape (opcode, immediate, function code) and change only register fields → REG, with the bank read from the register
 pairs (caller-saved $2–$15 vs callee-saved $16–$23); an insert/delete → COUNT; the same multiset → ORDER. The families come from lane
-B's map of gcc 2.7.2's own source (`.run/P36/engine/residual_moves.md`): the caller-saved swap is decided in local-alloc's tie loop by
+B's map of gcc 2.7.2's own source (`scratch:P36/engine/residual_moves.md`): the caller-saved swap is decided in local-alloc's tie loop by
 which dying pseudo the result shares a register with, so the temp inlined/introduced goes first and the commutative swap second — and
 a constant-operand swap is NEVER generated, because fold moves a constant to the right before expansion (verified on bytes:
 `*(p+17) & -33` ≡ `-33 & *(p+17)`, while `m & x` ≠ `x & m` by one word). Families are ranked ROUND-ROBIN within the cap: a strict
@@ -37735,7 +37735,7 @@ narrowing of a value already masked to 12 bits). A 7 after two moves is an assoc
 negation the target names once for two stores. A 40 is a duplicated call tail the target keeps and mine cross-jumps, with the
 s5/s6/s7 bank rotated. Each is a generator, not a wall.
 
-**Two of lane B's claims verified on bytes the same session (the ledger is at the end of `.run/P36/engine/residual_moves.md`):** a
+**Two of lane B's claims verified on bytes the same session (the ledger is at the end of `scratch:P36/engine/residual_moves.md`):** a
 constant-operand commutative swap is byte-neutral (fold moves it right; `m & x` vs `x & m` is not), and the `do { } while (0)` lever of
 §454 works through the REF WEIGHT — the real TU of `func_80135D20` in three spellings shows a plain `{ }` changing nothing, and the
 do-while keeping its LOOP notes through jump1 (`.jump` 15 vs 12 mentions) and lifting one register's `.lreg` line from `used 5 times`
@@ -37765,7 +37765,7 @@ close hold ~8,000 — each is worth a reading (`--explain --path` on its best mo
 ## §456 — The lever-removal move catalog: what the S104 agents found under ~205 pins, barriers and launders (Phase 36 T7)
 
 Every entry below was byte-proven on at least one banked body in S104 (the agent, the pass and the `file:line` are in that
-pack's `mechanism.md` under `.run/P36/agents/<alias>__<fn>/`; METHOD_S103.md steps 12–16 carry the same list with the ids).
+pack's `mechanism.md` under `scratch:P36/agents/<alias>__<fn>/`; METHOD_S103.md steps 12–16 carry the same list with the ids).
 The pattern across the session: a decompiler-shaped body forces a lever because of ONE spelling decision; the original's
 natural C removes it. Try these in order on a residual before any register lever.
 
@@ -37817,7 +37817,7 @@ always-false condition, a dead store kept only to steer a pass, a pointer alias 
 residue classes each (`src/800.c`, `src/800_c.c`, `md_SC07_004`, `ov_SC04_011_jr_8017D494`, `ov_SC02_005` ×2, `ov_SC07_007`,
 `ov_SC01_077`). Every drawn class closed at 0: 32 in plain C with zero levers, 2 with only a marked `do { } while (0)`, 8
 minimum-lever (three of them parked SIGNATURE changes with their patches). 4,152 → 4,046 sites. The full readings are
-`.run/P36/agents/METHOD_S103.md` steps 17–22 and each pack's `mechanism.md`; this section is the byte-proven catalog.
+`scratch:P36/agents/METHOD_S103.md` steps 17–22 and each pack's `mechanism.md`; this section is the byte-proven catalog.
 
 **The loop family (four of the eight TUs).** The target says which biv a walked pointer is: its step emitted BEFORE the
 counter's `i++` = a counter-derived giv → `p = (T *)base + i * K;` at the loop top (**generator R44**; the direct `(mem (reg
@@ -37877,7 +37877,7 @@ result. A goto bottom-test loop as a structured `while`. Loop inits moved after 
 **The header-note tags after Phase 36.** The drafters' `@stuck:` notes above 30,138 functions whose levers came off are retagged
 `@unstuck(P36):` (comment-only, 2,693 files, R22 218/218) — the claim stands as history, the tag says the bytes refuted it; a live
 `@stuck:` sits only above a function that still carries a marked lever (622 at the close). A `@crack:` note names a spelling that
-closed; the ledger (`.run/P36/delever/ledger.jsonl`) is the record of which rung judged which site.
+closed; the ledger (`scratch:P36/delever/ledger.jsonl`) is the record of which rung judged which site.
 
 **The do-while tell.** Both marked do-while closes this session were reference-weight levers with the same arithmetic: the
 loser needs EXACTLY +1 flow-time ref (`flow.c:2067`) on a statement that does not mention the winner; a real callee argument

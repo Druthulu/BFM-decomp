@@ -7,7 +7,7 @@
   shorthand by text (or the members added with `dedup_extend.add_members_surgical`). The gate per batch: every touched binary
   (a twin with its primary) snapshotted, `make check` by exit code, every object compared; a red binary is bisected class by
   class, the culprit's copies stay private and the class is ledgered in `config/dedup_exceptions.tsv` (TU-CONFLICT) with the
-  compiler's line; "shared" only from the gate's success (R66). Evidence per batch under `.run/P35/share/`.
+  compiler's line; "shared" only from the gate's success (R66). Evidence per batch under `cache/share/`.
   **Run it on a COMMITTED tree, one batch per invocation** (`--batches`, default 1): the edit positions come from the run's census; the
   bisect restores TUs from an in-memory pre-edit snapshot (never `git checkout` — S94's version wiped the previous batch's uncommitted
   shares); a twin's instance resolves to its primary's TU and is edited ONCE. The failure cause is the first `file:line: message`
@@ -16,7 +16,7 @@
   `--repair-registry` removes every listed member whose site is still a private definition (derived from the census, matched on
   (binary, vram) — h_exact is position-independent, a name-only match once removed 9,269); `--reexemplar <h_exact>` rewrites a
   registered class's header from the MAJORITY private text, re-gates its includers first (header rolled back on any red), then shares
-  its private copies (`E_func_80168B70`: T4 had inherited the 7 late overlays' minority spelling). Records: `.run/P35/share/
+  its private copies (`E_func_80168B70`: T4 had inherited the 7 late overlays' minority spelling). Records: `cache/share/
   batch_<label>.json` (classes, results per binary, extended, rejected, causes), `repair_registry.json`, `reexemplar_<h8>.old.h`.
   **`tools/share_body_cycle.sh START END [R22_EVERY]`** runs bucket `new` unattended: per batch `--label new<k>`, exit code + the
   `gated N/N` line read, the phase-log entry appended, the bank committed (R42), the clean fleet run every N batches (R22, `218 passed,
@@ -64,6 +64,6 @@
   `__asm__("func_X")` binding, the registry's `source:`/`func:` lines text-edited by group id, non-shared headers that included a
   macro header rewritten, `engine_core.h` deleted), `--verify` (0 sites, no macro header, the prelude present). The naming rule:
   `func_<VRAM>` + `__<h8>` iff (space, vram) hosts >1 h_exact class fleet-wide (86 of 2,215). The gate: the caller's per-binary
-  `make check` + object A/B ledger (`.run/P35/convert/batch2.sh`, `ledger.txt`: 213 binaries, 4,121/4,121 objects byte-identical) and
+  `make check` + object A/B ledger (`cache/share/convert/batch2.sh`, `ledger.txt`: 213 binaries, 4,121/4,121 objects byte-identical) and
   the clean fleet run. Measured S94: 246,347 sites in 3,818 TUs, 2,215 headers, 1,300 dead macros dropped, 224 s for the apply pass.
 

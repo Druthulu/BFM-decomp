@@ -5,7 +5,7 @@
 218 binaries rebuild byte-for-byte from the C in `src/`, compared by SHA1 against the originals extracted from a
 redump-verified disc. That is the whole claim. It is proven by one recorded sequence,
 [`tools/verify_contract.sh`](../../tools/verify_contract.sh), whose every step writes a log ending in `EXIT=<rc>` and a
-timestamp under `.run/P33/verify/` (tracked) and whose summary is pasted into [`docs/verification.md`](../verification.md):
+timestamp under `docs/evidence/P33/verify/` (tracked) and whose summary is pasted into [`docs/verification.md`](../verification.md):
 
 | # | Step | Contract line |
 |---|---|---|

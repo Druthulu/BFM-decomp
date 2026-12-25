@@ -5,7 +5,7 @@ description: Grep and repoint tools, Makefile and docs that read a doc being ret
 
 # Retiring a doc without breaking its consumers
 
-Captured 2026-09-30 from .run/P38/phaseend/sk_retire.md#Workflow.
+Captured 2026-09-30 from scratch:P38/phaseend/sk_retire.md#Workflow.
 
 ## When to use
 moving a doc to docs/retired or deleting it

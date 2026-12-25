@@ -7,7 +7,7 @@ the objects (delever_oracle); nothing is written unless IDENTICAL / IDENTICAL-LI
 ## CLI
 - `PY tools/restruct.py --type-source KEY[,KEY…] | --type-batch FILE [--type T] [--write] [--label L]`: dry run prints
   kind, type, declaration, edits, verdict / pending; judged, nothing written. `--write`: git-clean guard on the unit's
-  files, writes IDENTICAL units, appends one rung-T ledger row per key (`.run/P37/restruct/ledger.jsonl`).
+  files, writes IDENTICAL units, appends one rung-T ledger row per key (`ledgers/restruct.jsonl`).
 - `PY tools/restruct.py --type-check [--only REGION…] [--sources-dir DIR] [--emit-keys FILE]`: see below. Exit 0.
 - `--type-batch FILE --group file [-j N]`: file groups judged as units, in parallel (see "Grouped and parallel judging").
 - `--type T`: the type for a raw-only base (no struct cast on it, no single typed T14 flow).
@@ -76,7 +76,7 @@ IDENTICAL-LINKED / PENDING / NO-EDIT / WALL-PENDING / DIFFERS / UNJUDGED / COMPI
 forms {form: n removed}, attempt (1 / 2), kept_sites [site rows + text], recipe, wall {object, function, offset, cls}.
 
 ## --type-check
-The latest rung-T row per key joined with T14's `sources.tsv` (`--sources-dir`, default .run/3.45/t14; built there
+The latest rung-T row per key joined with T14's `sources.tsv` (`--sources-dir`, default cache/source_census; built there
 by `struct_twins.py --sources` when absent). Per region (`struct_twins.region_of`, `--only` names / globs): sources,
 typed, casts removed (total and by form), kept, pending, wall, untried by T14 verdict; the pending reasons' heads; per
 binary: sources / typed / pending / wall / untried; one line per ledgered source (kind, type, verdict, casts by form,
@@ -304,7 +304,7 @@ kept, wall, pending).
 - `--sources --check`: cast sites 482681 -> 482635 (C 309741 -> 309695; P/I/X/M unchanged), sources 103626 -> 103610.
 - Gate: casts_C 295509 -> 295463 (ratchet lowered); every other metric unchanged.
 
-## Selftest (`--selftest`, the stub oracle, fixture .run/P37/restruct/selftest/t/)
+## Selftest (`--selftest`, the stub oracle, fixture cache/restruct/selftest/t/)
 (a) param typed in its definition and declarations; (b) two cast types -> pending; (c) raw site -> member inserted
 into pad; global `&D_x@bin` over two TUs of its binary, the other binary's same-named object left; ret-of; field (the
 member retyped in the header); (d1) a planted DIFF on one site -> kept as `CAST_ALIAS(s32, (u8 *)a0, 0x8)`, written,

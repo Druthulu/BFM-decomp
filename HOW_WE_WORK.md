@@ -83,6 +83,7 @@ Other coder work in-house. No Opus/Haiku escalation; failures wait for his OK.
   (tree copies, build output) when done with them; an expert, at its task's end, moves what later tasks, docs or
   tools need to its proper place and deletes leftover copies; the phase's cleanup task checks the rest and the
   close deletes it.
+- Permanent homes: `cache/` (rebuildable tool data) and `ledgers/` (append-only, never delete), both gitignored; `docs/evidence/`, `cookbook/scripts/`
 - Tool data: no tool reads a phase's scratch by a fixed path. A tool whose data is missing rebuilds it or stops with
   a message naming the command that rebuilds it; it never skips a check quietly.
 

@@ -39,7 +39,7 @@ the installer, it never defaults. Every git call is by explicit path; the instal
 | The methodology (`decomp-architect.md`, copied to `docs/`) | thirteen sections: the ladder and why, the byte gate, cards/lanes/waves, the flywheel laws, the instruments, integration, the compiler's source, models and effort, conduct, readability at day one, what stays hard, publishing, the economics' shape |
 | The registry seed (`templates/registry-E.decomp.md`) | rules G1–G67 in seven groups — the oracles and the gate, the ROM firewall, the instruments, the campaign, compiler walls, publishing and the record, the use of AI — each with a `provenance:` line naming the failure that earned it |
 | The firewall pack | a copyable `.gitignore` (the same block as [The ROM firewall](The-ROM-firewall.md), asserted identical in this project's health check), an audit that derives its forbidden set from a config and fails on a planted fixture before it is trusted, and a CI workflow — no game-derived bytes in git from commit one |
-| The layout, the overlays, the skeletons | the `docs/` and `.run/` conventions from [Docs and scratch conventions](Docs-and-scratch-conventions.md); marked-section appends to `CLAUDE.md`, the effort map, the cookbook, the ops reference; the session-start digest, the replayable checkpoint block and the PhaseEnd narrative axis; LICENSE, NOTICE, README and CONTRIBUTING skeletons, a `.clang-format` and a `make format` snippet |
+| The layout, the overlays, the skeletons | the `docs/` and scratch-folder conventions from [Docs and scratch conventions](Docs-and-scratch-conventions.md); marked-section appends to `CLAUDE.md`, the effort map, the cookbook, the ops reference; the session-start digest, the replayable checkpoint block and the PhaseEnd narrative axis; LICENSE, NOTICE, README and CONTRIBUTING skeletons, a `.clang-format` and a `make format` snippet |
 | The kernels (`corpus/decomp-kernels.md`) | DK-1 … DK-81: what this project learned late, each with when it applies and what it cost, plus the failure museum |
 | The memory seed (`memory-seed/`) | eighteen working agreements and harness facts, de-specialised, appended to the memory ProjectArchitect configured |
 
@@ -213,11 +213,11 @@ would have saved — in one line per entry. The kernels distil the same material
 The kit was installed five times into a throwaway repository by an agent that had never seen it, from an answers file,
 under write-scope guardrails (nothing outside the throwaway; the real tree's dirty paths, the memory store and the
 settings compared before and after), and judged by a script rather than by the agent's own report
-(`.run/P33.5/kit-dryrun/judge.py`, with the answers file, the expected manifest, the install logs and the verdicts beside it).
+(`scratch:P33.5/kit-dryrun/judge.py`, with the answers file, the expected manifest, the install logs and the verdicts beside it).
 
 | Run | Outcome | What it found |
 |---|---|---|
-| 1 | FAIL at the firewall step | ProjectArchitect's own ignore block writes the directory form `.run/`, and git never descends into an excluded directory, so no re-include beneath it can take effect; and its leftover-placeholder audit was not scoped past the installer packages' own template bodies. Two installer steps rewritten. |
+| 1 | FAIL at the firewall step | ProjectArchitect's own ignore block ignores the scratch folder in the directory form (a trailing slash, no `*`), and git never descends into an excluded directory, so no re-include beneath it can take effect; and its leftover-placeholder audit was not scoped past the installer packages' own template bodies. Two installer steps rewritten. |
 | 2 | PASS 10/10 (resumed from the fixed step) | `py_compile` always writes bytecode (an in-memory compile replaced it); prose that quotes a literal placeholder trips the audit (a documented rule); the judge itself had two false FAILs — the same scoping gap it was judging, and a dirty-tree *count* where a path *set* was needed. |
 | 3 | PASS 10/10, 0 defects (fresh throwaway, fresh agent, final kit) | Two honest agents produced two honest manifest sizes from the same words: the manifest is now specified as an exact derivable set. |
 | 4 | PASS 10/10 after one resume (after the dictionaries were added) | The installer compared a typed figure against a derived one and stopped the day the derived side moved; both sides are now derived. The one guardrail flag was a generated timeline rewritten by a health check running at the time, not a write by the agent. |

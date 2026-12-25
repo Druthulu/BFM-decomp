@@ -1,8 +1,8 @@
 # Docs and scratch conventions
 
 This wiki is the source of truth for the project's documentation. `docs/` holds the records and references the wiki
-summarises and links; `.run/` holds scratch. This page states where each kind of knowledge goes, which files are
-generated rather than written, how links are checked, what the archive is for, and what may be tracked under `.run/`.
+summarises and links; the scratch folder holds working files only. This page states where each kind of knowledge goes, which files are
+generated rather than written, how links are checked, what the archive is for, and where data the tools need lives.
 It was written at the Phase-33.5 consolidation (September 2026), when the tree was reorganised around these rules.
 
 ## `docs/` — what goes where
@@ -23,7 +23,7 @@ durable result it produced goes into one of these files, and the note is archive
 | The state of the open phase; then the phase's synthesis; then the one-page digest every session starts from | `phase-ends/CURRENT_PHASE.md` → `phase-ends/PhaseEnd_Phase<N>.md` → `phase-ends/DIGEST.md` | R64 |
 | The transferable method (any console, any compiler) | the [How to AI-decomp](How-to-AI-decomp.md) chapters | — |
 | How *this* project is used: building, verifying, contributing, its layout and conventions | this wiki | — |
-| A design note, a frontier analysis, a triage ladder, a worklist for one session | `.run/<session>/` while live (see below); once its result is in the record above, the note moves to the archive — it is never a reference | see *The archive* |
+| A design note, a frontier analysis, a triage ladder, a worklist for one session | the scratch folder while live (see below); once its result is in the record above, the note moves to the archive — it is never a reference | see *The archive* |
 
 Two consequences. A reader looking for "how does X work" starts at the wiki page for X; the wiki links the record when
 the record is the answer (the cookbook section, the decision-log entry), never a session note. And a document that
@@ -69,11 +69,11 @@ last populated copies are kept in the archive and the generators are not re-run.
   it runs in `make tools-health`. A link to a page a later task of the same phase will create is registered in
   `docs/doc_links_pending.txt` (rule R80: a missing *promised* page is PENDING, not BROKEN); the strict mode used at a
   phase close refuses any pending entry. The renderer (`tools/wiki_render.py`) refuses to publish a dead link at all.
-- A backticked path such as `` `.run/P32/t4e/NOTES.md` `` is a **citation, not a link**. The checker classifies each such
-  citation of a `docs/` or `.run/` path as TRACKED or UNTRACKED by asking git, never the disk (so a fresh clone gets the
-  same verdict), and refuses an UNTRACKED citation only in a wiki page or a how-to chapter — a reader of the wiki must
-  be able to follow every path named there. In the cookbook, the decision log and the phase records, a citation of an
-  untracked `.run/` path is a breadcrumb into the maintainer's private tree, and is allowed as such.
+- A backticked path such as `` `docs/verification.md` `` is a **citation, not a link**. The checker classifies each such
+  citation of a `docs/` path as TRACKED or UNTRACKED by asking git, never the disk (so a fresh clone gets the same
+  verdict), and refuses an UNTRACKED citation only in a wiki page or a how-to chapter — a reader of the wiki must be able
+  to follow every path named there. `` `scratch:<path>` `` names where a fact came from: a file that once lived in the
+  scratch folder and is not expected on disk ([how to read one](../ops/scratch-cites.md)).
 
 ## The archive and the Archive index
 
@@ -91,47 +91,34 @@ The historical folder `docs/history/` (the original project brief, the methodolo
 generated from, an early experiment) is the same idea for the project's beginnings; its README says nothing there is
 current instruction.
 
-## `.run/` — scratch, with dated exceptions
+## The scratch folder, `cache/` and `ledgers/`
 
-`.run/` is the project-local replacement for `/tmp` (rule R12: no project data outside the repository, ever). Build and
-extract logs, signature dumps, permuter and compile scratch, agent work directories, per-session probes: everything a
-rerun can reproduce lives here and is never committed. By the Phase-33 close it held about 29 GB in some 455,000
-top-level entries — none tracked, all regenerable. `make clean` never touches it; pruning it is a hand decision.
+The scratch folder (the dot-folder `run` at the repository root) is the project-local replacement for `/tmp` (rule R12: no
+project data outside the repository, ever). It holds the open phase's working files and nothing else: it is ignored whole,
+nothing in it is tracked, and no tracked file points into it. Until 3.45 T31 it was ignored by contents, with dated `!`
+exceptions for about 6,700 tracked evidence files; what was still needed moved to a permanent home:
 
-**It is ignored by contents, not as a directory.** The `.gitignore` rule is `/.run/*` rather than `/.run/`, because git
-will not look inside an excluded directory and no `!` re-include could then work. That form lets the irreplaceable
-part be tracked by exception. Each exception is a three-line idiom under a dated comment that names the phase, the
-session and the rule that justified it:
+| Home | In git | What it holds |
+|---|---|---|
+| `cache/` | ignored | Tool data, tool state and tool logs that a tool can rebuild: signatures, censuses, the converted SDK objects. Deleting it is safe. |
+| `ledgers/` | ignored | Append-only records no tool can rebuild: the restructuring and delever ledgers, the search, permuter and share records. Never delete it. |
+| `docs/evidence/<phase>/` | tracked | Small evidence files that a config or a living document relies on, such as [the recorded contract run](../evidence/P33/verify/SUMMARY.md) that [Verification and progress](Verification-and-progress.md) quotes. |
+| `cookbook/scripts/` | tracked | Scripts that a cookbook entry tells the reader to run. |
 
-```
-# P33 A5 (S87, 2026-09-06): THE recorded contract run — tools/verify_contract.sh's per-step logs, the two link
-# maps of the with/without-SDK dual and SUMMARY.md (quoted by docs/verification.md). Evidence, tracked.
-!/.run/P33/
-/.run/P33/*
-!/.run/P33/verify/
-/.run/P33/verify/*
-!/.run/P33/verify/*.log
-```
-
-The test for an exception is rule R20's: **commit what a rerun cannot reproduce** — hand or frontier-model analysis, the
-harness that produced a verdict, a ledger, the recorded contract run — and leave what a script regenerates (RTL dumps,
-build logs, drafts, compile directories) ignored. What that leaves tracked, as of Phase 33.5: `.run/P33/verify/` (the
-218-of-218 contract run that [Verification and progress](Verification-and-progress.md) quotes), the Phase-32 drafts,
-notes, banks and reproducers under `.run/P32/`, the giant-crack reconnaissance under `.run/giants/`, the crack ledgers
-the cookbook cites (`s42`, `s43`, `s45`, `wave22`, `near6`, `fable_80178004`, `probe_jtbl`, `S79w`), and two fleet
-ledgers (`backlog.jsonl`, `fuel_manifest.json`). Finished session artifacts — wave slates, capture scripts, bank logs —
-were untracked at the same consolidation; they remain on the maintainer's disk and in the private archive's history.
+The test for tracking a file is rule R20's: **commit what a rerun cannot reproduce** — hand or frontier-model analysis, the
+harness that produced a verdict, the recorded contract run — and leave what a script regenerates (RTL dumps, build logs,
+drafts, compile directories) ignored.
 
 **Per-session layout**, from the matching campaign's own hard lessons (the wave playbook's S80 addendum): a session or
-wave gets one directory, `.run/<session>/`; each agent works in its own `work/<function>/` under it and may clean only
+wave gets one directory in the scratch folder; each agent works in its own `work/<function>/` under it and may clean only
 that; deliverables (drafts, verdict lines, reports) go to a `drafts/`, `verdicts/` or `reports/` directory no agent owns;
 an agent never runs `find`, `rm` or `mv` outside its own work directory; and an agent's final message is one JSON line,
-with the prose in `reports/<function>.md`. Work that turns out to be irreplaceable gets its dated `!` block the day it
-is recognised as such, not at the phase close.
+with the prose in `reports/<function>.md`. Work that turns out to be irreplaceable moves to its permanent home the
+day it is recognised as such, not at the phase close.
 
 **Two fail-safes.** Never `git clean -x` or `git clean -fdx` in this tree: the purged paths (the disc, the dumps, the
 Ghidra project, the SDK) are ignored-but-present on a maintainer's disk, and a `-x` clean deletes the reverse-engineering
-database. And a tracked `.run/` file is published: it is subject to [The ROM firewall](The-ROM-firewall.md) like
+database. And a tracked evidence file is published: it is subject to [The ROM firewall](The-ROM-firewall.md) like
 anything else — a listing of the target's instructions is ROM-derived even inside a notes file, and the audit's
 content check looks for exactly that.
 

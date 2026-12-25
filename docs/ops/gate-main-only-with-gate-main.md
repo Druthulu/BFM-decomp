@@ -28,7 +28,7 @@ still not byte-identical. All 11 re-gated individually: **11 of 11 REJECTED**.
   as a refusal in the WRAPPER, not a paragraph in the callee.
 
 **CORRECTED S72 (2026-09-02) — that "11 PROVEN gate-rejects" line was WRONG; NONE of them is a body
-reject.** The S71 re-gate ran through an ad-hoc script (`.run/S71_main_bisect.py`), not `gate_main.py`,
+reject.** The S71 re-gate ran through an ad-hoc script (`scratch:S71_main_bisect.py`), not `gate_main.py`,
 so the decl pre-check never ran — and **all 11 are switch functions**. main had carried exactly ONE
 `.rodata` carve since Phase 7, so a drafted switch DOUBLE-EMITS its jump table, the image grows
 (+28/+52/+76/+84 measured) and ~332 symbols shift. Extending the carve to the contiguous span
@@ -65,7 +65,7 @@ decision 2026-09-02: leave the ~12,000-copy hygiene backlog (all already matched
 completion %) and gate `--no-propagate` by default. See [[dedup-backlog-leave-it]].
 
 **A main gate now says WHERE, not just that.** `gate_main` preserves the red image + map under
-`.run/gate_main_fail/` BEFORE the R40 baseline control rebuilds over them (that ordering bug is why
+`cache/gate_main_fail/` BEFORE the R40 baseline control rebuilds over them (that ordering bug is why
 nobody could ever localize a main failure), then prints **BODY REJECT / PLUMBING REJECT / MIXED** via
 `tools/main_diff_locate.py`. **Read that line before recording any main verdict.**
 

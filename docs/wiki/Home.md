@@ -42,7 +42,7 @@ log, the memory map, the environment reference) live under `docs/` and are liste
 
 | Page | What it answers |
 |---|---|
-| [Docs and scratch conventions](Docs-and-scratch-conventions.md) | Where each kind of knowledge goes, which files are generated, how links are checked, what the archive is, what may be tracked under `.run/` |
+| [Docs and scratch conventions](Docs-and-scratch-conventions.md) | Where each kind of knowledge goes, which files are generated, how links are checked, what the archive is, where tool data and evidence live |
 | [The ROM firewall](The-ROM-firewall.md) | The rule with no private exemption, the nine classes of ROM-derived content, a copyable `.gitignore`, the audit and CI, what a history rewrite costs |
 
 ## Reference

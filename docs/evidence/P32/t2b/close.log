@@ -1,0 +1,29 @@
+== T2b CLOSE chain (23:53:19)
+== make sig-modules
+[ OK ] md_SC03_056
+[ OK ] md_SC03_054
+sig-modules: signed 75 modules (of 75 onboarded)
+SIG-MODULES rc=0
+== make tools-health
+              func_8002B0B4, func_8002EED8
+  one span, one subseg (must NOT fire)   -> OK           OK
+SELF-TEST PASS
+
+split_indicator: 213 OK, 0 needing attention, of 213 binaries
+tools-health: OK — sigs fresh; corpus(+resident) + cdecl + binaries + report(lint+dedup) + cookbook-index all green.
+TOOLS-HEALTH rc=0
+== make audit-disc
+    SC02.CD/11 entry=0 type=4 801,063 B  L1=data L2=code fns=3 0.89/0.0145
+    SC03.CD/7 entry=0 type=4 799,087 B  L1=data L2=code fns=3 0.88/0.0131
+    SC03.CD/14 entry=0 type=4 798,439 B  L1=data L2=code fns=3 0.87/0.0135
+    SC03.CD/15 entry=0 type=4 798,439 B  L1=data L2=code fns=3 0.87/0.0135
+UNCLAIMED code payloads: 0
+ledger -> docs/disc-ledger.md
+AUDIT-DISC rc=0
+== R22 clean fleet (218) (00:00:13)
+extract-all: 217 extracted, 0 failed of 217 (+ main, serial)
+EXTRACT-ALL rc=0
+[ OK ] ov_SC03_107
+check-all: 218 passed, 0 failed of 218
+CHECK-ALL rc=0
+finished 00:03:28

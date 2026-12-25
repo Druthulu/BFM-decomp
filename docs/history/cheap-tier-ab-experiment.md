@@ -7,7 +7,7 @@ model instead of Opus.
 
 **Method.** Forked `worker_wave.js` → `tools/workflows/ab_match.js`: same proven drafter prompt,
 but jobs are `target × arm` and each agent takes its arm's `{model, effort}`. Froze a 20-target
-sample from the `reach1` pool (`.run/ab-exp/targets20.json`, 18–108 ins, WAVE/PINS/STRUCT, all
+sample from the `reach1` pool (`scratch:ab-exp/targets20.json`, 18–108 ins, WAVE/PINS/STRUCT, all
 currently-open / still-INCLUDE_ASM). Ran two arms as separate background workflows for clean
 per-arm token totals: **opus** (`effort xhigh`, the production baseline) and **haiku**
 (`effort high`). Scored with `tools/ab_score.py`, which re-runs `match_one.py` on every draft from
@@ -78,4 +78,4 @@ around ~50–90 ins**. That boundary is the empirical Tier-2 → Tier-3 line.
 ## Artifacts
 - `tools/workflows/ab_match.js` — per-arm-model fan-out (reusable for glm/local arms)
 - `tools/ab_score.py` — disk-truth scorer, `--measured ARM:TOKENS --split` for real cost
-- `.run/ab-exp/targets20.json`, `.run/ab-exp/{opus,haiku}/*.c` — frozen inputs + drafts
+- `scratch:ab-exp/targets20.json`, `scratch:ab-exp/{opus,haiku}/*.c` — frozen inputs + drafts

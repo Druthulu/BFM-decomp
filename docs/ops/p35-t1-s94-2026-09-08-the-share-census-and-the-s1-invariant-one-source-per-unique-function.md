@@ -8,7 +8,7 @@
   groups only through `dedup_integrate.group_members`. `--check` (exit code) = S1 with `config/dedup_exceptions.tsv` as the ledger
   (`h_exact  reason  nins  instances  note`; reason codes in the file header); `--strict-macros` / `--strict-text` are the
   post-conversion halves (T7 wires them into `tools-health`); `--scope all` counts the deferred cross-address classes as violations.
-  `--selftest` is the R39 fixture (7 verdicts + the scanner on a synthetic TU). Outputs under `.run/P35/census/`: `share_census.json`
+  `--selftest` is the R39 fixture (7 verdicts + the scanner on a synthetic TU). Outputs under `cache/census/share/`: `share_census.json`
   (summary + controls), `share_census.txt` (the table), `coverage_notes.txt` (tracked); `classes.jsonl` and `cache/` (ignored).
   **Measured S94 on the pre-conversion tree:** 10,180 classes; A 1,712 · B 282 · C 6,107 · D 1,861 · M 218; same-vram unregistered
   4,667 classes / 11,767 private copies; cross-address deferred 3,801 classes; 43 s (16 workers).

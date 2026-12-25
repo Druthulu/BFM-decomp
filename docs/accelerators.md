@@ -134,7 +134,7 @@ Four rules, each learned from a specific failure:
    *argued*, not assumed. Here the shared header carries every macro regardless of which sites are
    instantiated, so writing it once leaves each overlay owning only its own files and build dir.
 
-**Two traps it exposed:** a fixed temp path (`.run/dpcc/t.c`) is a correctness bug the day anything runs
+**Two traps it exposed:** a fixed temp path (`scratch:dpcc/t.c`) is a correctness bug the day anything runs
 concurrently (the same fake-isolation class as a shared `--work` dir); and a pool submitted all at once
 shares no learning between workers — seed with one item in-process, then fan out with the result, or
 every worker repeats the same expensive search.
@@ -215,7 +215,7 @@ console) could not distinguish "working" from "not running". Prefer checks that 
 affirmative* — a banner echoing real values, an append-only ledger, a counter that must move.
 
 **5. A running lane script does not read your edit — bash parses `while … done` up front.** Editing
-`.run/drafter.sh` and bouncing only its python re-runs the OLD command line: bash parses a compound
+`scratch:drafter.sh` and bouncing only its python re-runs the OLD command line: bash parses a compound
 command in full before executing it, so the loop body — python invocation and all — is fixed in
 memory for the life of that shell. Measured P31 S59: the file changed at 10:44, the python was
 bounced at 11:02, and it came back on the pre-change lane list (it logged `lane tells, band
@@ -653,7 +653,7 @@ function of a band **without the `.LIB`**, and it would have settled main's `800
 4.2.1: twelve "wall" stubs, four §332 verdicts) in Phase 8, the day the 4.2 stamps were first read.
 Accelerator: **before calling a band a compiler wall, score every signature set you have against it;
 the version that places the most objects byte-exact is the linked one.** Second, cheaper lesson: the
-gates only ever built main WITHOUT the SDK objects (worktrees carry no `.run/obj40`), so the LINKED
+gates only ever built main WITHOUT the SDK objects (worktrees carry no `scratch:obj40`), so the LINKED
 path was never gated — `make build BINARY=main` in the real tree is the only check of it; run it
 after any change to `psyq_identify`/`psyq_integrate`.
 
@@ -751,7 +751,7 @@ twelve same-TU drafts were `rtu_match` MATCH alone and the batch failed twice �
 two drafts, a §304 rodata block only the stub `.s` had defined (undefined at LINK, invisible to a compile-only oracle), and
 a prototype a sibling bank added between an agent's verification and the splice. Accelerator: (a) a per-TU bank chain —
 verbatim grep → rtu ×N in the CURRENT TU → splice ×N → ONE build → sha → commit only on green, tree left for diagnosis on
-red (`.run/P32/t3s3/bank.sh`; the shape `rtu_match --batch` should take); (b) two sentences in the drafter brief (define
+red (`scratch:P32/t3s3/bank.sh`; the shape `rtu_match --batch` should take); (b) two sentences in the drafter brief (define
 any `dlabel` block your `.s` owns; spell shared symbols exactly as the TU does) made the next agents self-serve it.
 Measured: 17/17 Haiku MATCH on the ≤25-ins module band at ~50k tokens each; the coordinator's whole cost was the plumbing.
 
@@ -768,7 +768,7 @@ tool is covered at once; a probe tool that must live in `src/` should also be li
 
 **(8) Re-probe a CC1-FAIL wall in a SANDBOX TU, not by editing `src/` (P32 T4 S83).** Three of seven pinned walls failed to
 compile in their TU for declaration reasons only (header typedefs a draft duplicated; a narrow-typed prototype vs a K&R
-definition; a load-bearing `[][1]` extern vs the TU's `[]`). Copying the TU under `.run/`, symlinking `src/*.h` +
+definition; a load-bearing `[][1]` extern vs the TU's `[]`). Copying the TU under the scratch folder, symlinking `src/*.h` +
 `src/shared` beside it, editing the declaration THERE and passing `--tu <copy>` to `rtu_match` reproduced every residual
 (1/2/3) with zero commits to `src/` — the byte-neutral TU edit is deferred to the day a row reaches closeness 0.
 Accelerator: `rtu_match --tu` accepts any path; a sandbox costs one `mkdir` + two symlinks.

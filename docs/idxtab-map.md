@@ -1,6 +1,6 @@
 # The master IDXTAB / DESTPTR load map (S46)
 
-**Tool:** `tools/idxtab_map.py` (regenerate: `tools/idxtab_map.py` → `.run/idxtab_map.json`;
+**Tool:** `tools/idxtab_map.py` (regenerate: `tools/idxtab_map.py` → `cache/idxtab_map.json`;
 `--controls-only` runs just the validation). **Depends on:** `tools/find_addr_refs.py` (the one
 register-tracker, R33).
 
@@ -98,7 +98,7 @@ absent:     2 3 5 7 9 10 11 12 13 14 15 16 18 19 20 21 22 23 24 25 … (42 of th
 ```
 
 `MAIN/13`, `MAIN/20`, `MAIN/34`, `MAIN/42`, `MAIN/44` are **byte-proved to load** (they are the
-onboarding controls in `.run/s45p5/derive_base.py`) and they are absent from every index table too. So
+onboarding controls in `scratch:s45p5/derive_base.py`) and they are absent from every index table too. So
 absence from the IDXTAB route says only that a payload is not loaded *by that route* — the descriptor
 path (`StreamLoadStateMachine`) and the `resourceIdMap` path are separate. **MAIN/7 and MAIN/9 remain
 unresolved, and this route cannot close them.** Recording that here so a later session does not
@@ -106,7 +106,7 @@ re-derive the same false conclusion from the same table.
 
 ## What the ledger IS good for
 
-- **payload → requesting binaries** for the 61 payloads on this route (`.run/idxtab_map.json`).
+- **payload → requesting binaries** for the 61 payloads on this route (`cache/idxtab_map.json`).
 - **binary → destination** for 141 binaries (the DESTPTR half), which is the "where does it land"
   question for anything loaded through `func_80128CFC`.
 - A reusable, controlled instrument: any future "who loads X?" question on this route is now a lookup,

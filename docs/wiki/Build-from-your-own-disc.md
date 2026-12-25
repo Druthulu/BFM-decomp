@@ -53,7 +53,7 @@ make report         # the three 100% lines, "INCLUDE_ASM stubs : 0"
 ```
 
 The whole sequence, as the project runs it, is [`tools/verify_contract.sh`](../../tools/verify_contract.sh); its last
-recorded run is in [`docs/verification.md`](../verification.md) (every step's log under `.run/P33/verify/`, tracked).
+recorded run is in [`docs/verification.md`](../verification.md) (every step's log under `docs/evidence/P33/verify/`, tracked).
 
 ## When a step fails
 

@@ -5,7 +5,7 @@
 > bank or clean them up at the end. The numbers below are **generated** (R75); the argument is written from them.
 >
 > **Maintained:** updated at the close of every Phase-36 task (`tools/lever_progress.py --snapshot "<task>"`, which also
-> re-renders the tables here). Sources: `tools/lever_census.py` for the counts, `.run/P36/delever/ledger.jsonl` for the
+> re-renders the tables here). Sources: `tools/lever_census.py` for the counts, `ledgers/delever.jsonl` for the
 > campaign, `docs/lever-progress.tsv` for the series a chart is drawn from.
 >
 > **Audiences:** the post-100% chart and the project story · the wiki (a "Levers" page) · `decomp-architect/` (the day-one

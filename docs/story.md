@@ -292,8 +292,8 @@ the next phase's first task found four red health items with this one cause and 
 sorts the closing reports by phase number, crashed: the half-phase from the first week is filed as `3_5`, with an underscore, beside
 `33.5` and `37.5` with dots, and the sort ended up comparing a number with a string. The migration had normalised none of the ids; the
 router could not build its starting state after the next plan was approved, and the fix — a sort that splits every id the same way — was
-made outside the task loop and reported upstream. The migration's ignore file gained a bare `.run/` line, which overrides the older lines
-that let chosen per-phase evidence under `.run/` be committed; from then on a census snapshot could be committed only by forcing it
+made outside the task loop and reported upstream. The migration's ignore file gained a bare line for the scratch folder, which overrides the older lines
+that let chosen per-phase evidence in it be committed; from then on a census snapshot could be committed only by forcing it
 (the next phase met this as a commit helper's refusal). And the duty to advance this chapter and the retrospective at the end of every
 session had lived in the old method's memory and checkpoint routine; the migration carried it nowhere, and the next phase ran to its
 milestone with neither document touched. It came back the day after as rule R121, which hands it to every phase's closing work; this

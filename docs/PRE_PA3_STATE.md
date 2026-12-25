@@ -20,11 +20,11 @@ unchanged. Roadmap and Done-criteria: `GENERATION_PLAN.md`.
 - Paused 2026-10-22 by the developer for the PA3 restart. Log `phase-ends/current/logs/T11.md`; the newest resume
   note is archived as `logs/T11.progress13.md` (2026-11-05).
 - Banked so far: B1 54 fns, B2 24, B3 24, B4 9 (`T11.c101`-`c104`), each gated 218/218.
-- **7 matches sit unbanked on disk** in gitignored scratch `.run/P40/T11/` (G16x: 4, G18: 3; re-scored 0 by the expert).
-  Next bank K=105, B=5, by an in-house coder from `.run/P40/T11/bank_brief.txt`, behind a barrier (the bank gate
-  wipes `build/`). Held items: `.run/P40/T11/held.tsv`.
-- Then the next shards from `.run/P40/T11/mm_queue_a9.txt` (one space-separated line), starting G18x, up to 4
-  DeepSeek lanes via `PY tools/pa_ext.py run openrouter-deepseek/deepseek .run/P40/ext/T11.c<S>.md`; retry
+- **7 matches sit unbanked on disk** in gitignored scratch `scratch:P40/T11/` (G16x: 4, G18: 3; re-scored 0 by the expert).
+  Next bank K=105, B=5, by an in-house coder from `scratch:P40/T11/bank_brief.txt`, behind a barrier (the bank gate
+  wipes `build/`). Held items: `scratch:P40/T11/held.tsv`.
+- Then the next shards from `scratch:P40/T11/mm_queue_a9.txt` (one space-separated line), starting G18x, up to 4
+  DeepSeek lanes via `PY tools/pa_ext.py run openrouter-deepseek/deepseek scratch:P40/ext/T11.c<S>.md`; retry
   func_801372B0 with cookbook C0535; bank every 6-8 shards; end with TSV wall causes, residue-unused 0, R22, summary.
 - Two G07 matches are held as MATCH-NEEDS-DECL (they need a shared-header prototype change outside the brief), for the
   developer's call (`logs/T11.md:52`).

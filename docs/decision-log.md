@@ -155,7 +155,7 @@ the session that produced it. Route TECHNICAL idioms to the cookbook; this file 
   with a visible typed prototype are the one thing no draft transform can fix) → M4 (8 fns: §33 TU
   stale-decl retypes) ≈ **+2.2% fleet for ~0 agent tokens**; the true Fable5/permuter frontier is 33 fns
   (31 verified nears + 4 perturbs, minus overlaps) + 2 trivial drafts. The "-O0-specific reconcile" need
-  was refuted outright. Deliverables: `docs/phase25-t6-curriculum.md`, `.run/t6_worklist.json`,
+  was refuted outright. Deliverables: `docs/phase25-t6-curriculum.md`, `scratch:t6_worklist.json`,
   cookbook §41a, canon_sig_reconcile v3.1.
 - **Hindsight / better path:** a "wall" verdict is only as good as the TOOL REVISION it was measured
   against — re-derive wall taxonomies after every tool change (three iterations moved 34 fns from
@@ -765,7 +765,7 @@ scanner, not a fixed regex.**
 **First finding, immediately (A1).** `dedup_integrate.py` — the fail-closed byte-honesty validator, and the
 audit's #1 priority precisely because a silent skip there prints *a false green from a gate* — has **three**
 false-green paths, all confirmed within minutes of opening it: the 7 stale registry groups name a `DEFINE_func_*`
-macro with **zero hits in `src/`** and still print `[ OK ]`; an **absent** `.run/sig.*.jsonl` yields
+macro with **zero hits in `src/`** and still print `[ OK ]`; an **absent** `scratch:sig.*.jsonl` yields
 *"0 validated, 0 failed"* and **exit 0** (on a fresh clone the gate validates nothing and passes); and it never
 checks that a member is **actually banked** rather than still `INCLUDE_ASM` — which is exactly the invariant the
 build already proves. The tool that guards byte-honesty was the one least able to prove its own.
@@ -791,7 +791,7 @@ corrected magnitudes in both directions.
 
 An overlay's source is spread over up to 14 `.c` files (`<ov>.c`, `_a`, `_o0`, `_o0b`, `_after`, and the Phase-26
 `_jr_<ADDR>` carves). Tools written when there was one file still believe there is one file. **The decay is
-measurable:** `.run/fuel_manifest.json` from Jul 8 recorded 130 live stubs; the same tool run today returns **30**.
+measurable:** `scratch:fuel_manifest.json` from Jul 8 recorded 130 live stubs; the same tool run today returns **30**.
 The Phase-26 splits moved ~100 stubs out from under a dict literal last edited in Phase 22. **Nobody noticed,
 because a target that is never nominated produces silence, not an error.**
 
@@ -1134,7 +1134,7 @@ day*, and make the plan self-expiring (the Roadmap-delta line) rather than self-
 
 **(1) The binary count is 136 — REVISED to 140 + a 39-module backlog.** The disc-completeness audit (T7) found 4 code-bearing SC07 overlays invisible for a month (code at PAC entry 1, not 0; `new_overlay.sh` hardcoded `0.4.dec`), onboarded byte-clean → 140. Then the type-sweep found **39 more un-onboarded type-1 code modules** (resident-class, in MAIN.CD), byte-confirmed code (jr $ra density ~3%, vs 0% for the data types that decode as valid-looking noise). They load at unknown addresses, so they are NOT mechanically onboardable — game-code TRUE 100% now spans 140 binaries PLUS ~39 modules pending runtime load-address RE. **Why it matters:** the completion contract's denominator was wrong, and the honest re-baselining LOWERED the headline (68.9→67.0% instr) because the SC07 overlays added mostly-unmatched code. The prior number was measured over an incomplete disc. Hindsight better-path: a disc-completeness sweep belongs at Gen2 *start*, not Phase 27 — the byte-gate is blind to un-onboarded code (R34), so "what did nobody onboard" must be asked explicitly and early.
 
-**(2) The §42e "pin-crash wall" is intrinsic — REFUTED; it was `extract_unit` dropping macros.** For phases the project recorded that register-pin-heavy families "SIGABRT the sibling TU… ov077-TU-context-specific… fixed-size allocator tables… NOT ×134-recoverable." The wave-2 Fable5 characterization (`.run/giants/pin_crash_sigabrt.md`) located the abort exactly (`sched.c:2725 create_reg_dead_note`, a sched1 REG_DEAD-note conservation bug) and proved the trigger is `family_remap.extract_unit` dropping the body's file-scope `#define` macros (the T5 bug): the dropped gte_* macros became implicit-declaration CALLS, pushing caller-saved pins into the one fatal shape. Only 1 of 4 families genuinely crashed; the other 3 were exit-33 plumbing folded into one crash bucket by a shared gate-TU (R14, recursed). **Fixed (T5 `_carry_macros`), all four stage 133/133 clean.** Why it matters: **P31's pin-propagation route is OPEN** — a whole class of high-reach pinned cracks the roadmap wrote off as ×1 can now propagate ×133. This is the 26-A audit thesis a third time: the instrument, not the compiler, was the wall. Hindsight: every "intrinsic" verdict tied to a *tool's* behavior (a crash, a compile fail) deserves the R34 second look before it's recorded as a compiler limit.
+**(2) The §42e "pin-crash wall" is intrinsic — REFUTED; it was `extract_unit` dropping macros.** For phases the project recorded that register-pin-heavy families "SIGABRT the sibling TU… ov077-TU-context-specific… fixed-size allocator tables… NOT ×134-recoverable." The wave-2 Fable5 characterization (`scratch:giants/pin_crash_sigabrt.md`) located the abort exactly (`sched.c:2725 create_reg_dead_note`, a sched1 REG_DEAD-note conservation bug) and proved the trigger is `family_remap.extract_unit` dropping the body's file-scope `#define` macros (the T5 bug): the dropped gte_* macros became implicit-declaration CALLS, pushing caller-saved pins into the one fatal shape. Only 1 of 4 families genuinely crashed; the other 3 were exit-33 plumbing folded into one crash bucket by a shared gate-TU (R14, recursed). **Fixed (T5 `_carry_macros`), all four stage 133/133 clean.** Why it matters: **P31's pin-propagation route is OPEN** — a whole class of high-reach pinned cracks the roadmap wrote off as ×1 can now propagate ×133. This is the 26-A audit thesis a third time: the instrument, not the compiler, was the wall. Hindsight: every "intrinsic" verdict tied to a *tool's* behavior (a crash, a compile fail) deserves the R34 second look before it's recorded as a compiler limit.
 
 **(3) The `0x8017BEBC` family is "possibly the largest cheap win left" (roadmap B2) — REFUTED, and the refutation is only trustworthy because the tool was fixed first.** Pre-T5, the probe would have read a fake 0% (112/112 CC1-FAIL on dropped macros) — a fourth phantom exhaustion proof. Post-fix: 106/112 stage, and the byte-gate says 0/8 (all genuine DIFF). The family is genuinely not byte-templatable; the h_seq structural match is necessary, not sufficient. **Why it matters:** it confirms Phase-26's mechanical-harvest-exhausted thesis extends to the families the roadmap hoped were cheap — and it is the cleanest demonstration of the phase's meta-lesson: **fix the measuring tool before you trust a measurement; a 0% from a broken tool and a 0% from a working one are the same number and opposite facts.**
 
@@ -1376,7 +1376,7 @@ checkpoint recorded a half-pin — "cc1 AND maspsx both emit the jtbl `.align 2`
 
 **What the evidence actually said (R35, again).** Both preserved probes were VACUOUS: an empty `j $31`
 function with NO jump table — the `.align 2` they "showed" was the function-entry `.text` align. The honest
-stage-walk (real draft spliced into the real TU, `.run/probe_jtbl/`) inverted every clause: cc1 emits
+stage-walk (real draft spliced into the real TU, `scratch:probe_jtbl/`) inverted every clause: cc1 emits
 **`.align 3` before every table**; **maspsx passes it through verbatim** (the famous `maspsx.py:435` "drops
 `.align`" is an inventory-only pass — the §8a-pad cookbook claim was false too); `as` bakes the pad
 section-relative; and the LINK side was never guilty (`SUBALIGN(2)` + `ALIGN(.,4)` place even 4-mod-8 carve
@@ -2108,7 +2108,7 @@ thinking-ahead, not a work order.
 **Assessment (recorded so it is not re-litigated from scratch).**
 
 **Lists 1–3 already exist, DERIVED, and are recomputed on every read:**
-- **total** = `.run/sig.*.jsonl` (`sig_image`/rabbitizer over the ORIGINAL bytes, independent of
+- **total** = `scratch:sig.*.jsonl` (`sig_image`/rabbitizer over the ORIGINAL bytes, independent of
   splat): 87,459 distinct fns / 13,141,652 instructions across 140 binaries.
 - **banked** = never stored — derived from the proven invariant (`INCLUDE_ASM` pastes the original
   asm ⇒ a function not wrapped in it is byte-exact): `matched = sig − stubs`.
@@ -2118,7 +2118,7 @@ thinking-ahead, not a work order.
 
 **Why the MAINTAINED form is the one thing to avoid.** A hand-updated master list is precisely the
 shape the Phase-26 audit deleted ~10 of (file allowlists, `REGION_SUB`, `func_`-only regexes). The
-canonical failure: `.run/fuel_manifest.json` recorded **130 live stubs when the truth was 30**, hiding
+canonical failure: `scratch:fuel_manifest.json` recorded **130 live stubs when the truth was 30**, hiding
 **91.6%** of remaining gain — and nobody noticed, *because a target that is never nominated produces
 silence, not an error*. R33 exists for this ("the best outcome is a DELETED SCANNER"). A
 MASTER_REMAINING file would drift silently, and always in the flattering direction.
@@ -2329,7 +2329,7 @@ wave — were explicitly held behind that measurement. The belief was that A-pro
 57%-gate conversion was an integration-topology problem.
 
 **What failed.** The hypothesis, and the framing that made it look like it needed an experiment.
-Three artifacts already in `.run/` answered it: `gate_aprop1.json` records **5-draft single-TU
+Three artifacts already in the scratch folder answered it: `gate_aprop1.json` records **5-draft single-TU
 groups banking 5/5** (batch size is not the discriminator); **11 of the 35** unbanked drafts were
 already single-draft groups, i.e. the proposed test had already been run on them; and
 `harvest_failed.ov_SC03_107.classified.txt` names the actual failure verbatim — `PLUMBING:
@@ -2642,7 +2642,7 @@ scheduling 85). So the rules are worth building — but hand-authoring 100 rules
 the slow path this project keeps learning to avoid.
 
 **The pivot.** The ~850 MATCHED functions are a **labeled ground-truth corpus** and were never used as
-one. For any banked function we hold both the earlier failed drafts (on disk under `.run/`) and the
+one. For any banked function we hold both the earlier failed drafts (on disk under the scratch folder) and the
 known-good final C (in `src/`): the residual is recomputable and the correct label — *the fix that
 actually worked* — is derivable from the draft->final diff rather than guessed. That converts rule
 authoring from prose-reading into mining known answers, supplies a real precision/recall validation
@@ -2786,7 +2786,7 @@ marked impossible — invisible, because the draw filters it out before anything
 The probe is deterministic, costs no agents, and here it was worth more than the entire drafting lane
 at that moment. Generalised: *any list that records a tool's limitation must be regenerated when the
 tool changes, or it silently becomes a list of work you have decided not to do.* The same reasoning
-applies to `.run/S71_walls_found.txt` — a wall proven against today's compiler knowledge is not a wall
+applies to `scratch:S71_walls_found.txt` — a wall proven against today's compiler knowledge is not a wall
 forever, and each entry should carry the refutation list that would have to be beaten.
 
 ---
@@ -2799,7 +2799,7 @@ of all remaining instructions) and a hard note in the checkpoint: *"11 main func
 form — do not re-slate without a TU-level fix."* The belief was that main's remaining difficulty was
 declaration plumbing on top of a hard codegen tail, and the next session's job was the §376 chain.
 
-**What failed.** The verdict was produced by an **ad-hoc script** (`.run/S71_main_bisect.py`), not by
+**What failed.** The verdict was produced by an **ad-hoc script** (`scratch:S71_main_bisect.py`), not by
 `gate_main.py`. It lifted each body plus a heuristic preamble into the green `src/800.c` and rebuilt.
 It never ran the project's own pre-check — which, run afterwards on the same 11 drafts, names **6 of
 them** as declaration conflicts against declarations the TU already carries. Four of those never
@@ -2939,7 +2939,7 @@ verify against sotn-decomp before it becomes doctrine.
 
 Two of the session's own instruments lied before they were trusted — the frontier classifier reported
 38 phantom free twin-remaps (it counted a stale duplicate registry and two *prototype builds* as peer
-binaries) and 32 phantom never-drafted functions (its draft scan globbed `.run/S7*` and missed five
+binaries) and 32 phantom never-drafted functions (its draft scan globbed `scratch:S7*` and missed five
 other draft directories). Both were caught **only** by checking a case whose answer was already
 known, and both were the same defect being hunted elsewhere in the session.
 
@@ -3089,7 +3089,7 @@ genuine redrafts as single journal-noted agents, the verbatim end-state, and the
 
 **What the first task exposed.** Main's LINKED build had been RED at HEAD since the S77
 `psyq_identify` fix (§485): newly-located in-gap objects merged libgte's 22 stub blocks into 3.
-It read green at the gates because worktree gates have no `.run/obj40` and take the stub fallback —
+It read green at the gates because worktree gates have no `scratch:obj40` and take the stub fallback —
 the dual "with AND without SDK objects" invariant was only ever verified by hand. Fixed by wiring
 stub↔objects by subseg range (+ exact tiling) and by redefining a library object's exported symbol
 to the curated name (`firstfile`/`firstfile2`, which also caught a Phase-21 xdedup mislabel at
@@ -3267,7 +3267,7 @@ as they arrived.
 * **The coordinator overflowed** ("Prompt is too long") at 01:07 MDT, four minutes after its ninth bank; 22 completions
   arrived into a dead session. The launch HAD been checkpointed (queue file + recovery route in `LAUNCHED.md`), so the
   successor session recovered every verdict with `agent_verdicts.py`.
-* **Eleven Opus deliverables were missing.** One agent, tidying its own scratch in the SHARED `.run/P32/t3/opus/`, ran
+* **Eleven Opus deliverables were missing.** One agent, tidying its own scratch in the SHARED `scratch:P32/t3/opus/`, ran
   `find … -maxdepth 1 -type f ! -name <mine> -exec mv {} _scratch/` and moved every sibling's file — two MATCHes among
   them (604 + 120 ins). Found by reading the transcripts' commands; the files were moved, not deleted. A transcript-replay
   tool (`agent_drafts_restore.py`) was written as the fallback and rebuilt 26 of 30 exactly (the 4 edited via shell
@@ -3317,7 +3317,7 @@ The 10:01 checkpoint handed S83 a census of 44 stubs: 10 verified-MATCH rows awa
   the alias lever 5/5 inert; a new pinned-pointer launder frees the load but lands it 4 slots late) — 245k tokens for a
   closeness that did not move, and a citation that is now right.
 - **T4: all seven pinned walls reproduce their residual in TU context** — and the three that were CC1 FAILs were
-  declaration plumbing, re-probed in a SANDBOX TU copy (`.run/P32/t4/tu/`) rather than by byte-neutral commits to `src/`.
+  declaration plumbing, re-probed in a SANDBOX TU copy (`scratch:P32/t4/tu/`) rather than by byte-neutral commits to `src/`.
   1 PROVED (§474) + 6 CANDIDATE, citations current. Nothing changed; everything is now measured where it will be judged.
 
 ### The shape, and the hindsight path
@@ -3340,7 +3340,7 @@ and name its blocker before spawning agents; Fable agents permitted (later clari
 
 ### What happened, measured
 - **The hand pass (Fable 5.1 as coordinator, ≤3 probes per row, 22 spellings): 0 banks.** It refined every blocker to a named
-  mechanism and wrote the untried lever per row (`.run/P32/t4b/<fn>/NOTES.md`) — and was WRONG about the lever on the two rows it
+  mechanism and wrote the untried lever per row (`scratch:P32/t4b/<fn>/NOTES.md`) — and was WRONG about the lever on the two rows it
   measured hardest (func_800391D4's explicit promotion "18, worse" was a cascade; func_80032A74's caller-save area was refuted by
   the agent with citations). Its value was the mechanism map handed to the agents, not the probes.
 - **One Fable agent per row, ~2 h budget, pass dumps + gcc source in the brief:** of the 12 rows completed at this writing, **9
@@ -3512,11 +3512,11 @@ register lever (accelerators (16)), and treat "PROVED" as "proved against this l
   was publishable as it stood. Drew's review of the folder on 2026-09-07 found otherwise: ~100 authored files from 33 phases —
   a hindsight study written at 78% with a commission nobody had fulfilled, two distillation ledgers whose banners said "never
   applied" (both HAD landed, as cookbook §265–§269), a 216 KB raw agent-research JSON, eleven per-session tool designs, frontier
-  reports and worklists for sessions long closed — beside the live references; no page on how `docs/` or `.run/` are used, no
-  gitignore template, no AI-conduct rules on the wiki, nothing on Gen3; 1,086 tracked `.run/` files visible on GitHub, 172 of them
+  reports and worklists for sessions long closed — beside the live references; no page on how `docs/` or the scratch folder are used, no
+  gitignore template, no AI-conduct rules on the wiki, nothing on Gen3; 1,086 tracked scratch files visible on GitHub, 172 of them
   tracked by index inertia alone; and 81 memory files under `~/.claude` that no future project could inherit.
 - **The three audits (read-only agents) measured the gap** rather than guessing it: every `docs/` file classified (45 KEEP-LIVE, 12
-  generated, 6 INTEGRATE, ~60 SUNSET incl. 6 frozen frontier snapshots and 12 orphaned per-binary reports); the `.run/` tree by group
+  generated, 6 INTEGRATE, ~60 SUNSET incl. 6 frozen frontier snapshots and 12 orphaned per-binary reports); the scratch tree by group
   with its live readers (and one firewall gap — two tracked disassembly listings of one matched function, invisible to a path-and-hash
   audit); the memory store by class (52 already in the repo, 14 portable-not-in-repo, 9 project-specific, 7 stale, 1 off-project).
   An adversarial review of the plan then caught six ordering and design hazards before execution — the forward-link race with the
@@ -3526,7 +3526,7 @@ register lever (accelerators (16)), and treat "PROVED" as "proved against this l
 - **The pivot (Drew, 2026-09-07).** Re-charter the next work as **Phase 33.5**, a docs sub-phase BEFORE the flip: (1) the wiki is the
   single source of truth — every `docs/` file is KEEP (listed in a Reference index, the only sanctioned wiki→docs link site),
   INTEGRATE (folded into a page) or SUNSET (moved with history into `docs/sunset/`, indexed, for Drew's review — deletion is his);
-  in-repo documents link wiki pages, not `docs/` files; (2) prune only the TRACKED `.run/` (what GitHub shows) — the untracked
+  in-repo documents link wiki pages, not `docs/` files; (2) prune only the TRACKED scratch (what GitHub shows) — the untracked
   29 GB is out of scope; (3) the wiki carries the conventions (docs, scratch, the ROM firewall with a copyable gitignore); (4) the
   day-one kit `decomp-architect/` is built IN-TREE now and split out after the flip as xsig was — and, from the review, it runs AFTER
   ProjectArchitect 2.0 as the project's Phase 0.5, shipping an intake document for PA's own interview instead of writing the
@@ -3539,7 +3539,7 @@ register lever (accelerators (16)), and treat "PROVED" as "proved against this l
   workflow's six residual items, the hindsight study's permuter-failure track); 59 files archived with history; `doc_links` grew
   from one check to six (archive refusal, the index-derived allow-list, docs coverage 64 of 64, git-based citation classification with a
   "(not kept)" declaration, wiki-first warnings); the render selftest asserts reachability; the timeline was found STALE at HEAD and
-  wired into report/audit-digest; tracked `.run/` 1,086 → 868 with `audit_public` gaining a content check whose first cut the
+  wired into report/audit-digest; tracked scratch folder 1,086 → 868 with `audit_public` gaining a content check whose first cut the
   negative control caught (`nop` broke the run at 60 < 64); the history gate still PASS; the project memory store 80 rows == 80
   files with seven stale memories corrected in place; the kit's 16-seed memory pack written with zero project literals.
 - **Hindsight path.** Write the wiki as the source of truth FIRST and the summary pages second — P33 built the pages over the
@@ -3573,7 +3573,7 @@ register lever (accelerators (16)), and treat "PROVED" as "proved against this l
   the agent's one-off verdicts overturned under the criterion because every future project needs them: the hindsight miner, the
   decomp.me replica, the two rewrite executables). A five-tool layout-contract probe measured what a same-compiler project would need
   to adopt for the tools to run near-unchanged (`templates/layout-contract.md`, a draft for the split).
-- **The measured why.** The dry-run's own findings were the argument: run 1 fell to ProjectArchitect's directory-form `.run/` ignore
+- **The measured why.** The dry-run's own findings were the argument: run 1 fell to ProjectArchitect's directory-form scratch ignore
   line defeating every re-include beneath it (the source project's conventions page documents exactly that trap — the knowledge
   existed and the kit had not carried it); run 4 fell to a check I typed against a figure a tool derived (321 rows vs "293 live") —
   fixed by making both sides derived. A kit whose value is "what we learned" must carry the learning in the form an agent can grep
@@ -3635,7 +3635,7 @@ register lever (accelerators (16)), and treat "PROVED" as "proved against this l
   three genuine gaps, 41 dispositions authored (15 ProjectArchitect's own, 3 environment, the rest folds into named G/DK entries).
   (3) The worklog pass: 21 read-only Opus agents over 30,510 lines, each with the "already banked?" grep protocol, deliverables early;
   777 candidates, 634 already banked, 143 new, every cited line verified by script and read; clustered into DK-69–DK-80 with generated
-  provenance lines; one dropped on the miner's own verdict. The harvest table is `.run/P33.5/log-mining/HARVEST_TABLE.md`.
+  provenance lines; one dropped on the miner's own verdict. The harvest table is `scratch:P33.5/log-mining/HARVEST_TABLE.md`.
 - **Why it was right, measured.** The "capture while it hurts" rule (R30/R31) captured 634 of 777 lessons the agents found — 82% — and
   missed 18%, concentrated in things that were FIXED and never GENERALISED (a selftest blind by construction, a roster in ignored scratch,
   a red guard nobody wired, a timeout shorter than a tool's budget). The instrument-shaped lessons dominate the new kernels, which is the
@@ -3674,9 +3674,9 @@ register lever (accelerators (16)), and treat "PROVED" as "proved against this l
   gone red), which is why the tools half stayed. Convention going forward (on the conventions page): a retired document gets its
   Archive-index row and is deleted in the same commit; history keeps it. No rewrite for either — the drafts and the archive are in the
   published history and contain nothing ROM-derived.
-- **Scratch.** The untracked `.run/` campaign scratch that the frontier's emptying made worthless — per-function draft trees, permuter
+- **Scratch.** The untracked campaign scratch that the frontier's emptying made worthless — per-function draft trees, permuter
   work dirs, wave shards, resolver and rtu shadow trees, the P29/P32 crack scratch — was pruned after sampling each tree (≈9 GB; disk
-  46 → 37 GB used); `.run/public_rewrite/` kept only the probe's two inputs (1.1 GB → 352 KB) so the probe stays runnable; every
+  46 → 37 GB used); `scratch:public_rewrite/` kept only the probe's two inputs (1.1 GB → 352 KB) so the probe stays runnable; every
   tracked `.run` file (952) and the keep-set (`obj40`, the sigs, `decompme`, `wiki`, `verbatim_targets`, `ghidra_export`) untouched.
 - **Hindsight — the better path.** (1) Exercise every third-party step through that party's own toolchain before the owner's browser
   session, and let the tool write the paste (done now for decomp.me; the same rule would have caught it in P33). (2) Decide what a

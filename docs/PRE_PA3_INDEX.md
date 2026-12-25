@@ -241,7 +241,7 @@ One line per document: dates, path, title. Nobody has read these for you. This f
 - 2026-09-07 `decomp-architect/templates/ops-setup.decomp.md` Decomp environment (decomp-architect, Phase 0.5 — installed {{INSTALL_DATE}})
 - 2026-09-07 `decomp-architect/templates/pa-overlays.md` pa-overlays.md — the fenced blocks decomp-architect appends to ProjectArchitect'
 - 2026-09-07 `decomp-architect/templates/registry-E.decomp.md` §E — Project-specific rules (a matching decompilation) — installed by decomp-arc
-- 2026-09-07 `decomp-architect/templates/run-README.md` `.run/` — scratch, with dated exceptions
+- 2026-09-07 `decomp-architect/templates/run-README.md` the scratch folder, with dated exceptions
 - 2026-09-07..2026-10-14 `decomp-architect/tools/MANIFEST.md` tools/MANIFEST.md — the source project's tools, by ladder phase, as tasks and as
 - 2026-09-07..2026-09-08 `docs/decompme-preset.md` The decomp.me preset for Brave Fencer Musashi (SLUS-00726)
 - 2026-09-07 `docs/doc_links_pending.txt` docs/doc_links_pending.txt — link targets promised by a document and created by
