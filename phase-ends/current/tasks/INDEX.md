@@ -15,3 +15,4 @@ T18 | done | absorption wave A2: the largest family, second half | - | tasks/T18
 T19 | done | absorption wave A3: the next families by size | - | tasks/T19.md | logs/T19.md | -
 T20 | done | absorption wave A4: the following families by size | - | tasks/T20.md | logs/T20.md | -
 T21 | done | absorption wave A5: the last families, every type consolidated | - | tasks/T21.md | logs/T21.md | -
+T22 | done | typing wave B1: shared bodies, main, resident, md_* and ov_MAIN | - | tasks/T22.md | logs/T22.md | R3.45-020,R3.45-021,R3.45-022
