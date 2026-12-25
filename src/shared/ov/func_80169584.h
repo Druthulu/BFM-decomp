@@ -24,7 +24,7 @@ void func_80169584(Unkstruct_8011D030 *param_1) {
     req.unk20.v1.unk0[3].r = 0;      /* 0x3C = local_3c */
     req.unk20.v1.unk0[3].g = 0;      /* 0x3D = local_3b */
     req.unk20.v1.unk0[0].g = 0;      /* 0x31 = local_47 */
-    if (CAST_ALIAS(s32, (u8 *)param_1, 0x2c) == 0) {
+    if (param_1->unk2C.val.s == 0) {
         v1 = -0x40 - (param_1->unk1C.s << 4);
         v0 = ((u32)(v1 & 0xff)) >> 2;
         req.unk20.v1.unk0[2].g = v1;    /* 0x39 = local_3f */
@@ -43,7 +43,7 @@ void func_80169584(Unkstruct_8011D030 *param_1) {
     req.unk20.v1.unk0[1].r = v0;        /* 0x34 = local_44 */
     req.flags.s = 0x50000000;   /* 0x40 = local_38 */
     s0 = (u8 *)param_1 + 0x38;
-    param_1->unk38.f.unk4C = (s32)CAST_ALIAS(s16, (u8 *)param_1, 0x06);
+    param_1->unk38.f.unk4C = (s32)param_1->unk4.i.hi.s;
     param_1->unk38.f.unk50 = (s32)param_1->unk8.i.hi.s;
     param_1->unk38.f.unk54 = (s32)param_1->unkC.i.hi.s;
     guess_AddPolyG4(&req, (void *)s0);

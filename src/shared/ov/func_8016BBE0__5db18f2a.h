@@ -27,15 +27,15 @@ s32 func_8016BBE0(Unkstruct_8011D030 *param_1) {
         iVar1->head.unk18.w.unk1A.s = 0;
         iVar1->head.unk18.w.unk18.s = 0;
         iVar1->head.unk10.w.unk12.s = temp * 0x555;
-        CAST_ALIAS(s16, ((int)param_1), 0x10) = 0;
-        CAST_ALIAS(s16, ((int)param_1), 0x14) = 0;
+        param_1->unk10.i.lo.s = 0;
+        { u16 *q = &param_1->unk14.i.lo; *q = 0; }
         D_8018EDBC.r = 0x20;
         D_8018EDBD = 0x20;
         D_8018EDBE = 0;
         D_8018EDC0.r = 0xc0;
         D_8018EDC1 = 0xc0;
         D_8018EDC2 = 0;
-        CAST_ALIAS(u16, ((int)param_1), 2) += 1;
+        { u16 *q = &param_1->unk2.u; *q += 1; }
     } else {
         ((void (*)(s32))guess_FreeSmallObject)(((int)param_1));
     }

@@ -11,15 +11,15 @@ s32 func_8014FA70(Unkstruct_80126B58 *a0) {
     SVECTOR in;
     SVECTOR out;
     in.vx = a0->unk88.u.vx;
-    in.vy = CAST_ALIAS(u16, (u8 *)a0, 0x8A);
-    in.vz = CAST_ALIAS(u16, (u8 *)a0, 0x8C);
-    out.vx = CAST_ALIAS(u16, (u8 *)a0, 0x6);
-    out.vy = CAST_ALIAS(u16, (u8 *)a0, 0xA);
-    out.vz = CAST_ALIAS(u16, (u8 *)a0, 0xE);
+    in.vy = a0->unk88.u.vy;
+    in.vz = a0->unk88.u.vz;
+    out.vx = a0->unk4.i.hi.u;
+    out.vy = a0->unk8.i.hi.u;
+    out.vz = a0->unkC.i.hi.u;
     s1 = func_80133784(1, &in, (s32)&out);
     if (s1 != 0) {
-        CAST_ALIAS(s16, (u8 *)a0, 0x6) = out.vx;
-        CAST_ALIAS(s16, (u8 *)a0, 0xA) = out.vy;
+        a0->unk4.i.hi.s = out.vx;
+        a0->unk8.i.hi.s = out.vy;
         a0->unkC.i.hi.s = out.vz;
         v0 = (u8)out.pad;
         if (v0 != 0) {

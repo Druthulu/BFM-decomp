@@ -3610,7 +3610,7 @@ void func_80182638(int param_1)
         guess_InitModelObject(v0, 0);
         v1 = func_80132EF4(param_1, 0x5D);
         if (v1 != 0) {
-            CAST_WIDTH(int, (u8 *)v1, 0x2C) = param_1;
+            v1->unk2C.val.s = param_1;
             *(unsigned short *)((u8 *)v1 + 0x30) = *(unsigned short *)(param_1 + 0x36);
         }
         *(short *)(param_1 + 2) = 1;
@@ -3712,7 +3712,7 @@ void func_80182810(int param_1)
         guess_InitModelObject(v0, 0);
         v1 = func_80132EF4(param_1, 0x5E);
         if (v1 != 0) {
-            CAST_WIDTH(int, (u8 *)v1, 0x2C) = param_1;
+            v1->unk2C.val.s = param_1;
             *(unsigned short *)((u8 *)v1 + 0x30) = *(unsigned short *)(param_1 + 0x36);
         }
         ((Unkstruct_801202A0 *)param_1)->unk2.s = 1;

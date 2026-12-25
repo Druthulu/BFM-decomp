@@ -3495,7 +3495,7 @@ void func_8017D918(s32 a0) {
                 }
                 s0->unk88.u = rand() % 384 + 0x200;
                 s0->unk8A.u = rand() % 160 - 0x1B0;
-                CAST_ALIAS(s16, (u8 *)s0, 0xE) = -0x60;
+                s0->unkC.i.hi.s = -0x60;
                 s0->unkFC.s = rand();
                 s0->unkFE.s = (rand() & 0x3F) + 0x20;
                 s0->unk4.i.hi.u = s0->unk88.u + (rsin(s0->unkFC.s) >> 8);

@@ -12,9 +12,9 @@ extern s32 guess_g_CurrentEvent; // Names ledger: config/names.tsv guess_g_Curre
 extern u8 D_801201F8[]; extern Unkstruct_80126948 aD801201F8_c __asm__("D_801201F8");
 void func_80150EC4(Unkstruct_80126B58 *a0, s32 a1) {
     D_800AE6C0 = 1;
-    D_800AE6C8 = CAST_ALIAS(u16, (u8 *)a0, 0x6);
-    D_800AE6CA = CAST_ALIAS(u16, (u8 *)a0, 0xA);
-    D_800AE6CC = CAST_ALIAS(u16, (u8 *)a0, 0xE);
+    { u16 *q = &a0->unk4.i.hi.u; D_800AE6C8 = *q; }
+    { u16 *q = &a0->unk8.i.hi.u; D_800AE6CA = *q; }
+    { u16 *q = &a0->unkC.i.hi.u; D_800AE6CC = *q; }
     D_800AE6CE = CAST_ALIAS(RenderHead *, (u8 *)a0, 0x20)->unk10.w.unk12.u;
     guess_g_CurrentEvent = *(s32 *)(((a1 << 2) + D_800AE6C4) + 4);
     D_800AE6BE = a1 + 1;

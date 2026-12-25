@@ -4572,7 +4572,7 @@ void func_8017E724(s32 param_1)
     *(s16 *)(param_1 + 0x22) = a;
     cur = (a + 0x400) & 0xFFF;
     base = &guess_g_PlayerActor;
-    d2 = (CAST_SIGN(u16, (s32)guess_g_PlayerModelPtr, 0x12) - cur) & 0xFFF;
+    d2 = (guess_g_PlayerModelPtr->head.unk10.w.unk12.u - cur) & 0xFFF;
     rot = rcos(d2) / 32;
     ang = cur;
     cur = a;

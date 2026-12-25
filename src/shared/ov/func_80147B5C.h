@@ -19,9 +19,9 @@ void func_80147B5C(Unkstruct_80126B58 *arg0, VECTOR *arg1) {
     } else {
         D_80127098 = arg1->vz;
     }
-    CAST_ALIAS(s32, (u8 *)arg0, 0x10) = D_80127090;
-    CAST_ALIAS(s32, (u8 *)arg0, 0x14) = D_80127094;
-    CAST_ALIAS(s32, (u8 *)arg0, 0x18) = D_80127098;
+    { s32 *q = &arg0->unk10.val; *q = D_80127090; }
+    { s32 *q = &arg0->unk14; *q = D_80127094; }
+    { s32 *q = &arg0->unk18.val; *q = D_80127098; }
     D_80127090 = 0;
     D_80127094 = 0;
     D_80127098 = 0;

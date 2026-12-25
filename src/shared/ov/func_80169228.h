@@ -24,7 +24,7 @@ void func_80169228(Unkstruct_8011D030 *arg0)
     req.unk0.v0.v[1].vz = 0;    /* 0x1C */
     req.unk0.v0.v[0].vz = 0;    /* 0x14 */
     /* colors */
-    if ((CAST_ALIAS(u32, (u8 *)arg0, 0x2c) & 2) == 0) {
+    if ((arg0->unk2C.val.u & 2) == 0) {
         col = -0x40 - (arg0->unk1C.s << 4);
         req.unk20.v1.unk0[0].g = req.unk20.v1.unk0[0].b =
         req.unk20.v1.unk0[1].g = req.unk20.v1.unk0[1].b =
@@ -42,7 +42,7 @@ void func_80169228(Unkstruct_8011D030 *arg0)
     }
     req.flags.s = 0x50000000;   /* 0x40 tag */
     base = 0x800;
-    if (CAST_ALIAS(u32, (u8 *)arg0, 0x2c) & 1) base = 0x4cc;
+    if (arg0->unk2C.val.u & 1) base = 0x4cc;
     v = base + (arg0->unk1C.s << 7);
     sc[2] = v;   /* 0x6C */
     sc[1] = v;   /* 0x6A */
@@ -51,8 +51,8 @@ void func_80169228(Unkstruct_8011D030 *arg0)
     func_80017DC4(sc, p);
     func_80048EAC((void *)((u8 *)arg0 + 0x38), p);
     m.t[0] = (s32)arg0->unk4.i.hi.s;    /* 0x5C */
-    m.t[1] = (s32)CAST_ALIAS(s16, (u8 *)arg0, 0xa);  /* 0x60 */
-    m.t[2] = (s32)CAST_ALIAS(s16, (u8 *)arg0, 0xe);  /* 0x64 */
+    m.t[1] = (s32)arg0->unk8.i.hi.s;  /* 0x60 */
+    m.t[2] = (s32)arg0->unkC.i.hi.s;  /* 0x64 */
     guess_AddPolyG4(&req, p);
     /* second-draw SVECTOR verts */
     req.unk0.v0.v[0].vx = -7;   /* 0x10 */

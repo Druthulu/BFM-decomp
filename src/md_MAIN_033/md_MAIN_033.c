@@ -363,7 +363,7 @@ void func_800CB5DC(Unkstruct_8011D030 *arg0) {
         D_800CBA8D = 0;
         D_800CBA8C = 0;
 
-        CAST_ALIAS(s32, (u8 *)s1, 4) |= 0x50000000;
+        { s32 *q = &s1->head.unk4.s; *q |= 0x50000000; }
 
         v1 = s3->unk20.h->unk10.w.unk12.u;
         s1->head.unk10.w.unk10.s = 0x400;

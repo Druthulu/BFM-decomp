@@ -900,21 +900,21 @@ void func_80013F68(s16 *a0) {
 }
 
 void func_80013F98(MATRIX *a0, SVECTOR *a1) {
-    a1->vx = LOHU(a0->m[0][0]);
-    a1->vy = LOHU(a0->m[1][0]);
-    a1->vz = LOHU(a0->m[2][0]);
+    a1->vx = a0->m[0][0];
+    a1->vy = a0->m[1][0];
+    a1->vz = a0->m[2][0];
 }
 
 void func_80013FBC(MATRIX *a0, SVECTOR *a1) {
-    a1->vx = LOHU(a0->m[0][1]);
-    a1->vy = LOHU(a0->m[1][1]);
-    a1->vz = LOHU(a0->m[2][1]);
+    a1->vx = a0->m[0][1];
+    a1->vy = a0->m[1][1];
+    a1->vz = a0->m[2][1];
 }
 
 void func_80013FE0(MATRIX *a0, SVECTOR *a1) {
-    a1->vx = LOHU(a0->m[0][2]);
-    a1->vy = LOHU(a0->m[1][2]);
-    a1->vz = LOHU(a0->m[2][2]);
+    a1->vx = a0->m[0][2];
+    a1->vy = a0->m[1][2];
+    a1->vz = a0->m[2][2];
 }
 
 void func_80014004(unsigned short *a0, unsigned short *a1) {
@@ -2847,7 +2847,7 @@ void func_80016110(void)
     *(s16 *)((u8 *)p + 0x12) = *(s16 *)((u8 *)p + 0x16) = 120;
 
     pv = p->tag;
-    LOWU(p->tag) = (pv & 0xFF000000) | (*aOrderingTables[guess_g_DoubleBufferIndex].unk4.v1.unk0 & m24);
+    { u32 *q = &p->tag; *q = (pv & 0xFF000000) | (*aOrderingTables[guess_g_DoubleBufferIndex].unk4.v1.unk0 & m24); }
     ot = aOrderingTables[guess_g_DoubleBufferIndex].unk4.v1.unk0;
     *ot = (*ot & 0xFF000000) | ((u32)p & m24);
     func_80016638(&guess_g_OrderingTables[guess_g_DoubleBufferIndex * 20], 0, 0);
@@ -2907,7 +2907,7 @@ void func_80016224(s32 a0, s32 a1)
         register s32 i4 __asm__("$6") = idx * 4;  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
         register u32 pv __asm__("$4"); u32 *otp;  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
         pv = p->tag;
-        LOWU(p->tag) = (pv & mFF) | (((u32 *)D_800A651C[guess_g_DoubleBufferIndex].a)[i4 >> 2] & m24);
+        { u32 *q = &p->tag; *q = (pv & mFF) | (((u32 *)D_800A651C[guess_g_DoubleBufferIndex].a)[i4 >> 2] & m24); }
         otp = (u32 *)(i4 + D_800A651C[guess_g_DoubleBufferIndex].a);
         *otp = (*otp & mFF) | ((u32)p & m24);
         func_80016638(&guess_g_OrderingTables[guess_g_DoubleBufferIndex * 20], idx, 2);
@@ -2916,7 +2916,7 @@ void func_80016224(s32 a0, s32 a1)
         register u32 pv __asm__("$3");  // !FAKE: pin $3 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
         u32 *ot;
         pv = p->tag;
-        LOWU(p->tag) = (pv & 0xFF000000) | (*guess_g_FrontOrderingTablesOrg[guess_g_DoubleBufferIndex].a & m24);
+        { u32 *q = &p->tag; *q = (pv & 0xFF000000) | (*guess_g_FrontOrderingTablesOrg[guess_g_DoubleBufferIndex].a & m24); }
         __asm__ __volatile__("" : "=r"(pv));  // !FAKE: launder out-only — NEEDED DIFFERS (P36 rung B tus9) wall:sched-load-delay-fill
         ot = guess_g_FrontOrderingTablesOrg[guess_g_DoubleBufferIndex].a;
         *ot = (*ot & 0xFF000000) | ((u32)p & m24);
@@ -8157,7 +8157,7 @@ void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 *a1)
     a0->head.unk2.s = 0;
     GsInitCoordinate2(0, (void *)((u8 *)a0 + 0x30));
     GsGetLw((u8 *)a0 + 0x30, (s32)&sp10[0]);
-    CAST_WIDTH(s32, (u8 *)a0, 0x24) = (s32)a1;
+    a0->head.unk24.w = (s32)a1;
     if (a1 != 0) {
         a0->head.unk20.s = (s32)D_80063548;
         if (*a1 != 0) {
@@ -8219,9 +8219,9 @@ void func_8001C320(Unkstruct_8001C9D0 *a0, s32 *a1)
     work = (s32)((u8 *)guess_g_RenderWork);
     a0->head.unk24.w = (s32)a1;
     if (a1 != 0) {
-        CAST_ALIAS(s32, (u8 *)a0, 0x20) = (s32)D_80063548;
+        { s32 *q = &a0->head.unk20.s; *q = (s32)D_80063548; }
         next = (s32)D_800AF7C8;
-        CAST_ALIAS(u16, (u8 *)a0, 0x2E) = D_800AF7CC;
+        { u16 *q = &a0->head.unk2E.u; *q = D_800AF7CC; }
         if (*a1 != 0) {
             do {
                 tmd = (u32 *)(*a1 & 0x80FFFFFF);
@@ -8333,9 +8333,9 @@ void func_8001C5B8(Unkstruct_8001C9D0 *a0, s32 *a1)
     work = (s32)((u8 *)guess_g_RenderWork);
     a0->head.unk24.w = (s32)a1;
     if (a1 != 0) {
-        CAST_ALIAS(s32, (u8 *)a0, 0x20) = (s32)D_80063548;
+        { s32 *q = &a0->head.unk20.s; *q = (s32)D_80063548; }
         next = (s32)D_800AF7C8;
-        CAST_ALIAS(u16, (u8 *)a0, 0x2E) = D_800AF7CC;
+        { u16 *q = &a0->head.unk2E.u; *q = D_800AF7CC; }
         if (*a1 != 0) {
             do {
                 tmd = (unsigned long *)(*a1 & 0x80FFFFFF);
@@ -10303,17 +10303,17 @@ void func_8001F730(s32 a0, void *a1, void *a2)
     func_80020DA4(a0, (s32)matrix);
     gte_SetRotMatrix(matrix);
 
-    sv[0][0] = LOHU(p->x0) - c[0];
-    sv[0][1] = LOHU(p->y0) - c[1];
+    sv[0][0] = p->x0 - c[0];
+    sv[0][1] = p->y0 - c[1];
     sv[0][2] = 0;
-    sv[1][0] = LOHU(p->x1) - c[0];
-    sv[1][1] = LOHU(p->y1) - c[1];
+    sv[1][0] = p->x1 - c[0];
+    sv[1][1] = p->y1 - c[1];
     sv[1][2] = 0;
-    sv[2][0] = LOHU(p->x2) - c[0];
-    sv[2][1] = LOHU(p->y2) - c[1];
+    sv[2][0] = p->x2 - c[0];
+    sv[2][1] = p->y2 - c[1];
     sv[2][2] = 0;
-    sv[3][0] = LOHU(p->x3) - c[0];
-    sv[3][1] = LOHU(p->y3) - c[1];
+    sv[3][0] = p->x3 - c[0];
+    sv[3][1] = p->y3 - c[1];
     sv[3][2] = 0;
 
     gte_ldv0(sv[0]);

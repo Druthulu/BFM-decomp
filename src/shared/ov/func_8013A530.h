@@ -27,7 +27,7 @@ void func_8013A530(Cursor_8013A9B4 *param_1)
                 int iVar7;
                 f34 = iVar11->unk34.u;
                 uVar6 = f34 + 0x10;
-                uVar2b = CAST_SIGN(u16, (u8 *)iVar11, 0x36) + 0x10;
+                uVar2b = iVar11->unk36.u + 0x10;
                 if (iVar11->unk20 != 0) {
                     uVar6 = f34 + 0x38;
                 }

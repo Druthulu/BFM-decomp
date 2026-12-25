@@ -3696,9 +3696,9 @@ void func_8018219C(s32 arg0)
         obj = func_80132EF4(owner, 0x22);
         if (obj != 0) {
             a = obj->unk4.i.hi.u - 0x28;
-            CAST_ALIAS(u16, (u8 *)obj, 6) = a;
+            { u16 *q = &obj->unk4.i.hi.u; *q = a; }
             b = obj->unk8.i.hi.u - 0x20;
-            CAST_ALIAS(u16, (u8 *)obj, 0xA) = b;
+            { u16 *q = &obj->unk8.i.hi.u; *q = b; }
             d1 = (i + (D_800B99D8 & 4) * 3) - 0x2A;
             obj->unkC.i.hi.u = obj->unkC.i.hi.u + d1;
             d2 = (s16)d1;
@@ -3709,7 +3709,7 @@ void func_8018219C(s32 arg0)
             }
             obj->unk34.i.lo.u = d3 + 0x1000;
             obj->unk14.val.s = 0xFFFE0000;
-            CAST_WIDTH(s32, (u8 *)obj, 0x10) = 0xFFFD0000;
+            obj->unk10.val.s = 0xFFFD0000;
         }
         i += 0x18;
     } while (i < 0x49);

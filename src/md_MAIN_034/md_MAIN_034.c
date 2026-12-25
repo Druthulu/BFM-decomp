@@ -757,7 +757,7 @@ extern s32 D_80078EC8;
 void func_800CC1E8(Unkstruct_80126B58 *arg0) {
     func_801655E4(arg0);
     D_80078EC8 = 0x1C2;
-    guess_SpawnObject(0x1A, arg0, CAST_ALIAS(s16, (u8 *)arg0, 6), arg0->unk8.i.hi.s, arg0->unkC.i.hi.s, 0, 0, 1);
+    { s16 *q = &arg0->unk4.i.hi.s; guess_SpawnObject(0x1A, arg0, *q, arg0->unk8.i.hi.s, arg0->unkC.i.hi.s, 0, 0, 1); }
     guess_PlaySoundUnlessSkipped(0xA63);
     arg0->unk197 += 1;
 }
@@ -841,7 +841,7 @@ void func_800CC310(Ent_80164930_80164930 *a0)
         s1->head.unk10.w.unk14.s = 0;
 
         a0->unk58.sv.vy = 0;
-        CAST_WIDTH(s16, (u8 *)a0, 0x58) = 0;
+        { s16 *q = &a0->unk58.sv.vx; *q = 0; }
         a0->unk60.u = 0;
         a0->unk62.u = 0;
 
@@ -1070,9 +1070,9 @@ void func_800CC7FC(s32 a0, W *a1, W *a2, SVECTOR *a3, Src_80016C28 *a4) {
 
 void func_800CC968(Ent_80164930_80164930 *a0) {
     Unkstruct_80126B58 *t = (Unkstruct_80126B58 *)((s32 *)a0->unk4C.p);
-    a0->unk4.i.hi.u = CAST_NONSTRUCT(u32, (u8 *)(s32 *)t->unk20.m, 0x48);
-    a0->unk8.i.hi.u = CAST_NONSTRUCT(u32, (u8 *)(s32 *)t->unk20.m, 0x4C);
-    a0->unkC.i.hi.u = CAST_NONSTRUCT(u32, (u8 *)(s32 *)t->unk20.m, 0x50);
+    a0->unk4.i.hi.u = t->unk20.m->unk34.coord.t[0];
+    a0->unk8.i.hi.u = t->unk20.m->unk34.coord.t[1];
+    a0->unkC.i.hi.u = t->unk20.m->unk34.coord.t[2];
 }
 
 

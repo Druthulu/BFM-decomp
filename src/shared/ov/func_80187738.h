@@ -35,8 +35,8 @@ void func_80187738(Unkstruct_801202A0 *param_1) {
     func_8001D0E8(param_1->unk20.val, 0x140, 0xF0);
     guess_StartActorSequence(param_1, &D_8018AF28);
     func_8012B200((u8 *)param_1);
-    CAST_ALIAS(s32, (u8 *)param_1, 0x18) = 0xFFDBC000;
-    CAST_ALIAS(s32, (u8 *)param_1, 0x14) = 0xFFF40000;
+    { s32 *q = &param_1->unk18.val; *q = 0xFFDBC000; }
+    { s32 *q = &param_1->unk14.val; *q = 0xFFF40000; }
     rng = D_800B99DC;
     t2  = param_1->unk2.u;
     t72 = (s16)param_1->unk72;

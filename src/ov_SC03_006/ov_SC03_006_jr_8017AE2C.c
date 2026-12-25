@@ -7658,8 +7658,8 @@ void func_801833E4(s32 a0)
             full = *(s32 *)buf;
             s1->unk4.i.hi.u = s1->unk4.i.hi.u + full;
             s1->unkC.i.hi.u = s1->unkC.i.hi.u + (full >> 16);
-            CAST_WIDTH(s32, (u8 *)s1, 0x10) = rcos(ang) * D_801910DA;
-            CAST_WIDTH(s32, (u8 *)s1, 0x18) = rsin(ang) * D_801910DA;
+            s1->unk10.val.s = rcos(ang) * D_801910DA;
+            s1->unk18.val.s = rsin(ang) * D_801910DA;
         }
     }
 }

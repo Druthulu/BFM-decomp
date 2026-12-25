@@ -3624,7 +3624,7 @@ void func_80187674(Unkstruct_801202A0 *a0)
     if (a0->unk70.s == 0x11) {
         s32 ang;
         s32 t;
-        ang = (CAST_SIGN(u16, (u8 *)a0, 0xFC) + 0x40) & 0xFFF;
+        ang = (a0->unkFC.u + 0x40) & 0xFFF;
         p = CAST_SIGN(s16 *, (u8 *)a0, 0xCC);
         a0->unkFC.s = ang;
         t = (rsin(ang) >> 6) + 0xBF;

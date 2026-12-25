@@ -259,7 +259,7 @@ void func_800CD054(Unkstruct_80126B58 *a0) {
     dp = D_800CD704;
     func_800CD258(a0, dp);
     func_800CD27C((s32)a0);
-    if ((CAST_SIGN(u32, (s32)a0, 0x1C) & 7) == 0) {
+    if (((u32)a0->unk1C & 7) == 0) {
         guess_SpawnObject(6, (s32)a0, 0, 0, 0, a0->unk62.s, 0, 1);
         w = a0->unk62.u + 1;
         a0->unk62.u = w;

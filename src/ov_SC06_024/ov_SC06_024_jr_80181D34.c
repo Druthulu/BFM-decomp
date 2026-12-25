@@ -3360,8 +3360,8 @@ void func_80182BD8(s32 a0, void *a1, s32 a2, s32 a3)
         ApplyMatrixLV((s32)&m, (s32)&D_801AC510, (s32)out);
         t = out[0];
         ent->unk14.val = -0x100000;
-        CAST_WIDTH(s32, (u8 *)ent, 0x10) = t;
-        CAST_WIDTH(s32, (u8 *)ent, 0x18) = out[2];
+        ent->unk10.val = t;
+        ent->unk18.val = out[2];
     }
 }
 

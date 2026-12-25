@@ -27,7 +27,7 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2) {
     sp18.vy -= (u16)a1->vy;
     v0 |= (u8)sp18.pad;
     sp18.vz -= (u16)a1->vz;
-    CAST_ALIAS(s16, (u8 *)a0, 0x06) = sp18.vx;
+    a0->unk4.i.hi.s = sp18.vx;
     a0->unk8.i.hi = sp18.vy;
     a0->unkC.i.hi = sp18.vz;
     return v0;

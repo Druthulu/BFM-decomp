@@ -4224,7 +4224,7 @@ void func_8017F904(void *a0) {
         tbl = *(u16 *)(D_8018715C + (((Unkstruct_801202A0 *)a0)->unk70.s) * 2);
         iVar->unk32.s = -0x20;
         iVar->head.unk2C.u = 0x8004;
-        CAST_WIDTH(u16, (u8 *)iVar, 0x30) = tbl;
+        iVar->unk30.u = tbl;
         func_8017F6CC(a0);
         if (((Unkstruct_801202A0 *)a0)->unkFE.s != 0 && (u8)guess_TestGameFlag(0xBA) == 0) {
             func_8012AD44((s32 *)a0, 2);
@@ -5689,8 +5689,8 @@ void func_8018209C(s32 arg0)
 
     p = guess_g_ActiveCamera;
     *(s16 *)((s32)sp10 + 0x2) = p->unk5C;
-    *(s16 *)((s32)sp10 + 0x6) = CAST_ALIAS(s32, (u8 *)p, 0x60);
-    *(s16 *)((s32)sp10 + 0xA) = CAST_ALIAS(s32, (u8 *)p, 0x64);
+    { s32 *q = &p->unk60; *(s16 *)((s32)sp10 + 0x6) = *q; }
+    { s32 *q = &p->unk64; *(s16 *)((s32)sp10 + 0xA) = *q; }
     func_8012B77C((s32)sp28, arg0 + 4, (s32)sp10);
     t = *(s32 *)sp28;
     *(s16 *)(*(s32 *)(arg0 + 0x20) + 0x10) = t;

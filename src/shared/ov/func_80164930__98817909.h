@@ -5,9 +5,9 @@ void func_80164930(Ent_80164930_80164930 *param_1) {
     if (param_1->f50.val == 0) {
         short sVar1 = iVar3->unk18.w.unk1C.u + 0x100;
         short nv;
-        CAST_ALIAS(short, (u8 *)iVar3, 0x1c) = sVar1;
-        CAST_ALIAS(short, (u8 *)iVar3, 0x18) = sVar1;
-        CAST_ALIAS(short, (u8 *)iVar3, 0x12) = iVar3->unk10.w.unk12.u + 0x71;
+        { short *q = &iVar3->unk18.m.vz; *q = sVar1; }
+        { short *q = &iVar3->unk18.m.vx; *q = sVar1; }
+        { short *q = &iVar3->unk10.m.vy; *q = iVar3->unk10.w.unk12.u + 0x71; }
         nv = D_80181E78 - 8;
         D_80181E78 = nv;
         D_80181E76 = nv;

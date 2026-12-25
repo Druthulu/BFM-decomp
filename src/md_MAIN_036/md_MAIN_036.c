@@ -215,7 +215,7 @@ void func_800CB218(Ent_80164930_80164930 *arg0) {
     if (D_800CC12C < 0x80 || (guess_GetPadPressed(&guess_g_PlayerActor) & 0x20)) {
         evt = &D_800CC134;
         s1->unk80.val = (s32)evt;
-        CAST_ALIAS(u16, (s32)s1, 0x2C) |= 0x80;
+        { u16 *q = &s1->head.unk2C.u; *q |= 0x80; }
         D_800CC138 = 0x80;
         D_800CC136 = 0x80;
         *evt = 0x80;
@@ -253,7 +253,7 @@ void func_800CB3B4(Ent_80164930_80164930 *arg0) {
 
     v0 = arg0->unk10.w.unk1C;
     arg0->unk10.w.unk1C = v0 + 1;
-    CAST_ALIAS(s16, (s32)s3, 0x1A) = rsin((v0 & 7) << 9) / 64 + 0x1000;
+    { s16 *q = &s3->head.unk18.m.vy; *q = rsin((v0 & 7) << 9) / 64 + 0x1000; }
 
     {
         s16 *evt;

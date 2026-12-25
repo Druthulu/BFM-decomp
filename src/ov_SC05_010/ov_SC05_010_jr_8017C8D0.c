@@ -4580,10 +4580,10 @@ void func_80180B44(s32 arg0)
                 p = guess_SpawnActorNoArg(0x2ED, arg0);
                 if (p != 0) {
                     r = (rand() & 0x7F) - 0x40;
-                    CAST_WIDTH(s32, (u8 *)p, 0x10) = r << 12;
+                    p->unk10.val = r << 12;
                     p->unk4.i.hi.u += r;
                     r = (rand() & 0x7F) - 0x40;
-                    CAST_WIDTH(s32, (u8 *)p, 0x18) = r << 12;
+                    p->unk18.val = r << 12;
                     p->unkC.i.hi.u += r;
                     p->unk8.i.hi.u -= 0x80;
                     p->unk14.i.hi.s = -0x18 - (rand() & 7);

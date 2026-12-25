@@ -3081,7 +3081,7 @@ void func_80180E4C(void *arg0) {
 
     r = func_8012B6D4(&aD80126B5C_s, (s16 *)((s32)arg0 + 4));
     r = guess_GetAngleStepToward(guess_g_PlayerModelPtr->head.unk10.w.unk12.s, r, 6);
-    guess_g_PlayerModelPtr->head.unk10.w.unk12.s = CAST_SIGN(u16, (s32)guess_g_PlayerModelPtr, 0x12) + r;
+    guess_g_PlayerModelPtr->head.unk10.w.unk12.s = guess_g_PlayerModelPtr->head.unk10.w.unk12.u + r;
 }
 
 

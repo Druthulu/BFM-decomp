@@ -77,7 +77,7 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3
             D_8018E720 = rotout.a;
             D_8018E724 = rotout.b;
             D_8018E728 = rotout.c;
-            vecin.vx = CAST_ALIAS(u16, (u8 *)p, 6);
+            { u16 *q = &p->unk6.u; vecin.vx = *q; }
             vecin.vy = p->unkA.u;
             vecin.vz = p->unkE.u;
             ApplyRotMatrix(&vecin, &rotout);

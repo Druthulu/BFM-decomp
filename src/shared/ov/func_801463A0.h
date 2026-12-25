@@ -37,11 +37,11 @@ void func_801463A0(void)
     func_80147118((s32)&guess_g_PlayerActor);
     if (obj != 0) {
         v = guess_g_PlayerPosX + D_80126C90;
-        CAST_ALIAS(short, (u8 *)obj, 8) = v;
-        CAST_ALIAS(s32, (u8 *)obj, 0x48) = (s32)v;
+        { short *q = &obj->head.unk8.sv.vx; *q = v; }
+        { s32 *q = &obj->unk34.q[1].b; *q = (s32)v; }
         v = guess_g_PlayerPosY + D_80126C92;
-        CAST_ALIAS(short, (u8 *)obj, 0xA) = v;
-        CAST_ALIAS(s32, (u8 *)obj, 0x4C) = (s32)v;
+        { short *q = &obj->head.unk8.sv.vy; *q = v; }
+        { s32 *q = &obj->unk34.q[1].c; *q = (s32)v; }
         v = guess_g_PlayerPosZ + D_80126C94;
         obj->head.unk8.w.unkC.s = v;
         obj->head.unk2C.u = obj->head.unk2C.u | 0x11;

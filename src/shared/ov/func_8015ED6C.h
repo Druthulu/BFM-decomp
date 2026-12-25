@@ -4,6 +4,6 @@ extern u8 D_80078EBF;
 extern void func_80149048(Unkstruct_80126B58 *a0);
 void func_8015ED6C(Unkstruct_80126B58 *a0) {
     D_80078EBF = 0;
-    CAST_ALIAS(s32, (s32)a0, 0x44) &= -2;
+    { s32 *q = &a0->unk44.s; *q &= -2; }
     func_80149048(a0);
 }

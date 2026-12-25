@@ -4228,8 +4228,8 @@ void func_80180B44(s32 a0, s32 a1) {
                 *(s16 *)(s0->unk20.val + 0x1A) = 0x7000;
                 *(s16 *)(s0->unk20.val + 0x1C) = 0x7000;
                 s0->unk10.val.s = rsin(s1) << 8;
-                CAST_ALIAS(s32, (u8 *)s0, 0x18) = rcos(s1) << 8;
-                CAST_ALIAS(s32, (u8 *)s0, 0x4) -= rsin(*(s16 *)(((Unkstruct_801202A0 *)D_801EC44C)->unk20.p + 0x12)) << 10;
+                { s32 *q = &s0->unk18.val.s; *q = rcos(s1) << 8; }
+                { s32 *q = &s0->unk4.val.s; *q -= rsin(*(s16 *)(((Unkstruct_801202A0 *)D_801EC44C)->unk20.p + 0x12)) << 10; }
                 s0->unkC.val.s -= rcos(*(s16 *)(((Unkstruct_801202A0 *)D_801EC44C)->unk20.p + 0x12)) << 10;
             }
         }
@@ -4648,8 +4648,8 @@ void func_8018150C(s32 a0) {
         if (prim != 0) {
             prim->unk4.i.hi.u -= (rsin(*(s16 *)(((Unkstruct_801202A0 *)s1)->unk20.p + 0x12) + (rand() & 0x3FF) - 0x200) << 6) >> 12;
             prim->unkC.i.hi.u -= (rcos(*(s16 *)(((Unkstruct_801202A0 *)s1)->unk20.p + 0x12) + (rand() & 0x3FF) - 0x200) << 6) >> 12;
-            CAST_WIDTH(s32, (u8 *)prim, 0x10) = CAST_WIDTH(s32, (u8 *)prim, 0x10) * (x << 11);
-            CAST_WIDTH(s32, (u8 *)prim, 0x18) = CAST_WIDTH(s32, (u8 *)prim, 0x18) * (vz << 11);
+            prim->unk10.val = prim->unk10.val * (x << 11);
+            prim->unk18.val = prim->unk18.val * (vz << 11);
             prim->unk8.i.hi.u -= 0x7E;
         }
     }
@@ -4743,8 +4743,8 @@ void func_80181850(s32 a0) {
             if (prim != 0) {
                 prim->unk4.i.hi.u = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + (sp10.vx * 5) / 8;
                 prim->unkC.i.hi.u = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u + (sp10.vz * 5) / 8;
-                CAST_WIDTH(s32, (u8 *)prim, 0x10) = CAST_WIDTH(s32, (u8 *)prim, 0x10) * (sp10.vz << 9);
-                CAST_WIDTH(s32, (u8 *)prim, 0x18) = CAST_WIDTH(s32, (u8 *)prim, 0x18) * -(sp10.vx << 9);
+                prim->unk10.val = prim->unk10.val * (sp10.vz << 9);
+                prim->unk18.val = prim->unk18.val * -(sp10.vx << 9);
                 ((void (*)(void *, s32))func_80180B44)(prim, 5);
             }
         }

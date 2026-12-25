@@ -1400,7 +1400,7 @@ void func_8012E364(s32 arg0_)
     RenderHead *e2;
 
     arg0 = arg0_;
-    CAST_ALIAS(s16, (u8 *)arg0, 0x5C) = 0;
+    { s16 *q = &arg0->unk5C.h.unk5C.s; *q = 0; }
     a = D_80126CE0;
     if (a == 0) {
         D_801840C8 = 0x1000;

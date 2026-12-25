@@ -12,7 +12,7 @@ void func_80164BDC(Ent_80164930_80164930 *param_1)
     if (iVar1 != 0) {
         func_8001CD50(iVar1, base);
         ((void (*)(s32, s32))guess_BuildCircle12Points)(base, 0x60);
-        CAST_ALIAS(u32, (u8 *)iVar1, 4) = iVar1->head.unk4.u | 0x50000000;
+        { u32 *q = &iVar1->head.unk4.u; *q = iVar1->head.unk4.u | 0x50000000; }
         D_8018E921 = 0xf0;
         base->c0.r = 0xf0;
         D_8018E922 = 0xc0;
@@ -21,7 +21,7 @@ void func_80164BDC(Ent_80164930_80164930 *param_1)
         D_8018E924 = 0;
         D_8018E927 = 0;
         D_8018E923 = 0;
-        CAST_ALIAS(s16, (u8 *)iVar1, 0x1e) = 0xccc;
+        { s16 *q = &iVar1->head.unk18.w.unk1E.s; *q = 0xccc; }
         iVar1->head.unk10.w.unk10.s = 0x400;
         param_1->unk60.s = 0x700;
         param_1->unk62.s = -0x60;

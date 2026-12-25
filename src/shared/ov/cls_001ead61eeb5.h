@@ -4,8 +4,8 @@ void SHARED_FN(Unkstruct_80126948 *param_1, s16 *param_2) {
     SVECTOR svec_in;
     SVECTOR svec_out;
 
-    param_1->unk8.v0.unk8  = (s16)guess_EaseToward((s32)CAST_WIDTH(s16, (u8 *)param_1, 0x8),  (s32)param_1->unkC.v0.unkC.i.lo,  4);
-    param_1->unk10.val = (s16)guess_EaseToward((s32)CAST_WIDTH(s16, (u8 *)param_1, 0x10), (s32)CAST_WIDTH(s16, (u8 *)param_1, 0x14), 4);
+    param_1->unk8.v0.unk8  = (s16)guess_EaseToward((s32)param_1->unk8.v1.unk0,  (s32)param_1->unkC.v0.unkC.i.lo,  4);
+    param_1->unk10.val = (s16)guess_EaseToward((s32)param_1->unk10.i.lo, (s32)param_1->unk14.v1.unk0, 4);
     param_1->unk18.s = func_80012ABC((s32)param_1->unk18.s, (s32)param_1->unk20.s, 4);
     param_1->unk1A.s = func_80012ABC((s32)param_1->unk1A.s, (s32)param_1->unk22.s, 4);
     param_1->unk1C.s = func_80012ABC((s32)param_1->unk1C.s, (s32)param_1->unk24.s, 4);

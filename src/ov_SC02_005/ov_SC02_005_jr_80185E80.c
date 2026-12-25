@@ -2440,7 +2440,7 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 void func_80189240(s32 a0)
 {
     *(u16 *)(a0 + 0x5C) &= 0xFFFE;
-    *(u16 *)(a0 + 0x104) = CAST_SIGN(u16, (s32)guess_g_PlayerModelPtr, 0x12);
+    *(u16 *)(a0 + 0x104) = guess_g_PlayerModelPtr->head.unk10.w.unk12.u;
 }
 
 
@@ -2451,10 +2451,10 @@ void func_80189268(s32 a0)
     ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.w.unk12.s = 0;
     if (*(u16 *)((s32)((Unkstruct_801202A0 *)a0)->unk64 + 0x100) & 1) {
         ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.w.unk10.s =
-            ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_80189204.unk104 + CAST_SIGN(u16, (s32)guess_g_PlayerModelPtr, 0x12);
+            ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_80189204.unk104 + guess_g_PlayerModelPtr->head.unk10.w.unk12.u;
     } else {
         ((RenderHead *)*(s32 *)(a0 + 0x20))->unk10.w.unk10.s =
-            ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_80189204.unk104 - CAST_SIGN(u16, (s32)guess_g_PlayerModelPtr, 0x12);
+            ((Unkstruct_801202A0 *)a0)->extD.kSC02_005_80189204.unk104 - guess_g_PlayerModelPtr->head.unk10.w.unk12.u;
     }
 }
 
@@ -3669,9 +3669,9 @@ void func_8018B058(s32 a0)
     for (i = 0; i < 4; i++) {
         s0 = guess_SpawnActor(0x54, D_80196870[i], 0);
         if (s0 != 0) {
-            CAST_WIDTH(s32, (u8 *)s0, 4) = CAST_WIDTH(s32, a0, 4);
-            CAST_WIDTH(s32, (u8 *)s0, 8) = CAST_WIDTH(s32, a0, 8);
-            CAST_WIDTH(s32, (u8 *)s0, 0xC) = CAST_WIDTH(s32, a0, 0xC);
+            s0->unk4.val = CAST_WIDTH(s32, a0, 4);
+            s0->unk8.val = CAST_WIDTH(s32, a0, 8);
+            s0->unkC.val = CAST_WIDTH(s32, a0, 0xC);
             func_8004978C((s16 *)&angle, &mtx);
             guess_ClearVelocityAndSetGravity(s0);
             ApplyMatrixLV((s32)&mtx, (s32)&vec, (u8 *)s0 + 0x10);

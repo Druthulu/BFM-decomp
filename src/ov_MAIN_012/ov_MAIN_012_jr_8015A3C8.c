@@ -6343,7 +6343,7 @@ void func_80163EC8(Ent_80164930_80164930 *param_1) {
     return;
 
 LAB_matched:
-    CAST_ALIAS(s16, (u8 *)psVar6, 0x18a) = psVar6->unk18A.u + 1;
+    { s16 *q = &psVar6->unk18A.s; *q = psVar6->unk18A.u + 1; }
     if ((guess_g_FrameCounter & 3) == 0) {
         if (psVar6->unk188.s >= param_1->unk66.b.hi) {
             psVar6->unk188.s = psVar6->unk188.s - param_1->unk66.b.hi;
@@ -6488,11 +6488,11 @@ void func_801647A4(Ent_80164930_80164930 *param_1) {
         ((void (*)(void *, void *))func_8001C810)(iVar1, &D_800DF2E0);
         iVar1->unk80.val = (s32)&D_80180F4C;
         iVar1->head.unk4.u = iVar1->head.unk4.u | 0x50000000;
-        CAST_ALIAS(u16, (u8 *)iVar1, 0x2c) = iVar1->head.unk2C.u | 0xb0;
+        { u16 *q = &iVar1->head.unk2C.u; *q = iVar1->head.unk2C.u | 0xb0; }
         D_80180F80 = 0x80;
         D_80180F7E = 0x80;
         D_80180F7C = 0x80;
-        CAST_ALIAS(u16, (u8 *)iVar1, 0x1a) = 0;
+        { u16 *q = &iVar1->head.unk18.w.unk1A.u; *q = 0; }
         param_1->unk60.u = 0;
         param_1->unk62.u = 0x200;
         ((s32 (*)(void *))func_80164A74)(param_1);
@@ -6526,9 +6526,9 @@ void func_80164930(Ent_80164930_80164930 *param_1) {
     if (param_1->f50.val == 0) {
         short sVar1 = iVar3->head.unk18.w.unk1C.u + 0x100;
         short nv;
-        CAST_ALIAS(short, (u8 *)iVar3, 0x1c) = sVar1;
-        CAST_ALIAS(short, (u8 *)iVar3, 0x18) = sVar1;
-        CAST_ALIAS(short, (u8 *)iVar3, 0x12) = iVar3->head.unk10.w.unk12.u + 0x71;
+        { short *q = &iVar3->head.unk18.m.vz; *q = sVar1; }
+        { short *q = &iVar3->head.unk18.m.vx; *q = sVar1; }
+        { short *q = &iVar3->head.unk10.m.vy; *q = iVar3->head.unk10.w.unk12.u + 0x71; }
         nv = D_80180F80 - 8;
         D_80180F80 = nv;
         D_80180F7E = nv;
@@ -6609,7 +6609,7 @@ void func_80164BDC(s32 param_1)
     if (iVar1 != 0) {
         func_8001CD50(iVar1, base);
         ((void (*)(void *, s32))guess_BuildCircle12Points)(base, 0x60);
-        CAST_ALIAS(u32, (u8 *)iVar1, 4) = iVar1->head.unk4.u | 0x50000000;
+        { u32 *q = &iVar1->head.unk4.u; *q = iVar1->head.unk4.u | 0x50000000; }
         D_80184359 = 0xf0;
         base->c0.r = 0xf0;
         D_8018435A = 0xc0;
@@ -6618,7 +6618,7 @@ void func_80164BDC(s32 param_1)
         D_8018435C = 0;
         D_8018435F = 0;
         D_8018435B = 0;
-        CAST_ALIAS(s16, (u8 *)iVar1, 0x1e) = 0xccc;
+        { s16 *q = &iVar1->head.unk18.w.unk1E.s; *q = 0xccc; }
         iVar1->head.unk10.w.unk10.s = 0x400;
         p1->unk60.s = 0x700;
         p1->unk62.s = -0x60;

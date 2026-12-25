@@ -282,8 +282,8 @@ void func_800CB328(void *a0) {
             m.t[2] = guess_g_PlayerPosZ;
             guess_RotTransSVWithMatrix((s32)&m, (s32)&rot, (s32)&rot);
 
-            CAST_ALIAS(u16, (s32)obj, 0x6) = rot.x;
-            CAST_ALIAS(u16, (s32)obj, 0xA) = rot.y;
+            obj->unk4.i.hi.u = rot.x;
+            obj->unk8.i.hi.u = rot.y;
             obj->unkC.i.hi.u = rot.z;
 
             pf34->head.unk4.u &= mask;

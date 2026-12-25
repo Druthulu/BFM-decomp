@@ -5,7 +5,7 @@ extern u8 D_80078EBA;
 void func_8018B7FC(Unkstruct_801202A0 *a0) {
     s32 v0;
     v0 = func_8012E57C(0x61, 0x8);
-    CAST_ALIAS(s32, (char *)a0, 0xCC) = v0;
+    { s32 *q = &a0->unkCC.val; *q = v0; }
     if (D_80078EBA == 3) {
         v0 = 0;
     } else {

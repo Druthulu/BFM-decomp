@@ -3783,7 +3783,7 @@ void func_801811E0(s32 param_1)
         rcos(*(s16 *)(*(s32 *)(param_1 + 0x20) + 0x12)) * *(s32 *)(param_1 + 0xDC) << 4;
     if (*(u8 *)(param_1 + 0x74) != 0) {
         guess_g_PlayerModelPtr->head.unk10.w.unk12.s =
-            CAST_SIGN(u16, (s32)guess_g_PlayerModelPtr, 0x12) + *(u16 *)(param_1 + 0xFC);
+            guess_g_PlayerModelPtr->head.unk10.w.unk12.u + *(u16 *)(param_1 + 0xFC);
         func_8012DFD4((u8 *)param_1);
     }
 }
@@ -5041,8 +5041,8 @@ void func_80183404(void *a0) {
     s32 t;
 
     *(s16 *)((s32)sp10 + 0x2) = guess_g_ActiveCamera->unk5C;
-    *(s16 *)((s32)sp10 + 0x6) = CAST_ALIAS(s32, (u8 *)guess_g_ActiveCamera, 0x60);
-    *(s16 *)((s32)sp10 + 0xA) = CAST_ALIAS(s32, (u8 *)guess_g_ActiveCamera, 0x64);
+    { s32 *q = &guess_g_ActiveCamera->unk60; *(s16 *)((s32)sp10 + 0x6) = *q; }
+    { s32 *q = &guess_g_ActiveCamera->unk64; *(s16 *)((s32)sp10 + 0xA) = *q; }
     func_8012B77C((s32)sp20, (s32)a0 + 4, (s32)sp10);
     t = sp20[0];
     *(s16 *)(*(s32 *)((s32)a0 + 0x20) + 0x10) = t;

@@ -408,7 +408,7 @@ tail:
     dig[0] = v0;
     v0 = func_80012F74(D_800CC29A, s1->unk8.i.hi.s, 0xA, 1);
     D_800CC29A = v0;
-    v0 = func_80012F74(D_800CC29C, CAST_ALIAS(s16, (u8 *)s1, 0xE), 0xA, 1);
+    { s16 *q_e = &s1->unkC.i.hi.s; v0 = func_80012F74(D_800CC29C, *q_e, 0xA, 1); }
     D_800CC29C = v0;
     memcpy((void *)(s3 + 0x154), &D_800CC298[0], 8);
 }

@@ -3868,7 +3868,7 @@ void func_801863B8(s32 a0) {
                 obj->unkFE.s =
                     ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk10.w.unk12.u + s1;
                 *(u16 *)(obj->unk20.p + 0x14) =
-                    CAST_SIGN(u16, (u8 *)obj, 0xFC) + 0x200;
+                    obj->unkFC.u + 0x200;
                 obj->unk4.i.hi.u = sp[0];
                 obj->unk8.i.hi.u = sp[1];
                 obj->unkC.i.hi.u = sp[2];
@@ -5008,7 +5008,7 @@ void func_801889B4(s32 arg0)
             }
             e->unk34.i.lo.u = v + 0x1000;
             e->unk14.val.s = 0xFFFE0000;
-            CAST_WIDTH(s32, (u8 *)e, 0x18) = 0xFFFD0000;
+            e->unk18.val.s = 0xFFFD0000;
         }
     }
 }

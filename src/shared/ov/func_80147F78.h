@@ -15,10 +15,10 @@ void func_80147F78(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3) {
     D_80127090 = a0->unk24.val;
     t = D_80127090;
     D_80127094 = a0->unk28;
-    D_80127098 = CAST_ALIAS(s32, (u8 *)a0, 0x2C);
-    CAST_ALIAS(s32, (u8 *)a0, 0x10) = t;
-    CAST_ALIAS(s32, (u8 *)a0, 0x14) = D_80127094;
-    CAST_ALIAS(s32, (u8 *)a0, 0x18) = D_80127098;
+    { s32 *q = &a0->unk2C.val; D_80127098 = *q; }
+    { s32 *q = &a0->unk10.val; *q = t; }
+    { s32 *q = &a0->unk14; *q = D_80127094; }
+    { s32 *q = &a0->unk18.val; *q = D_80127098; }
     D_80127090 = 0;
     D_80127094 = 0;
     D_80127098 = 0;

@@ -13,9 +13,9 @@ void func_80147C30(Unkstruct_80126B58 *a0, s32 a1, s32 a2, s32 a3) {
     D_80127090 = out[0];
     D_80127094 = out[1];
     D_80127098 = out[2];
-    CAST_ALIAS(s32, (u8 *)a0, 0x10) = *p0;
-    CAST_ALIAS(s32, (u8 *)a0, 0x14) = *p1;
-    CAST_ALIAS(s32, (u8 *)a0, 0x18) = *p2;
+    { s32 *q = &a0->unk10.val; *q = *p0; }
+    { s32 *q = &a0->unk14; *q = *p1; }
+    { s32 *q = &a0->unk18.val; *q = *p2; }
     D_80127090 = 0;
     D_80127094 = 0;
     D_80127098 = 0;

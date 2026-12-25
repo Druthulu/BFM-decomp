@@ -152,7 +152,7 @@ void func_800CB188(Ent_80164930_80164930 *arg0) {
     s1->unk34.q[0] = v0->unk34.q[0];
     s1->unk34.q[1] = v0->unk34.q[1];
     v1 = s1->head.unk4.s & 0x7FFFFFFF;
-    CAST_ALIAS(s32, (u8 *)s1, 4) = v1;
+    { s32 *q_4 = &s1->head.unk4.s; *q_4 = v1; }
     if (guess_g_FrameCounter & 1) {
         s1->head.unk4.s = v1 | 0x80000000;
     }

@@ -182,7 +182,7 @@ extern s16 D_801152B4;
 void func_800CCFA8(Unkstruct_80126B58 *a0) {
     s32 t = D_801152B0.vx << 6;
     a0->unk238.val = 0x80000;
-    CAST_ALIAS(s32, (s32)a0, 0x234) = t;
+    { s32 *q = &a0->unk234.val; *q = t; }
     a0->unk23C = D_801152B4 << 6;
     a0->unk2.u = 3;
 }
@@ -218,7 +218,7 @@ void func_800CCFDC(Unkstruct_80126B58 *arg0) {
     func_800CD5CC(arg0);
     ret = ((s32 (*)(void *))func_8016151C)(arg0);
     if (ret & 0x4000) {
-        CAST_ALIAS(s32, (s32)arg0, 0x234) = D_801152B0.vx << 6;
+        { s32 *q = &arg0->unk234.val; *q = D_801152B0.vx << 6; }
         arg0->unk238.val = 0x80000;
         arg0->unk23C = D_801152B4 << 6;
         arg0->unk2.u = 3;
@@ -258,7 +258,7 @@ void func_800CD0DC(Unkstruct_80126B58 *arg0) {
     ret = func_801612B8(arg0, 0);
     if (guess_TickWaitTimer_2((s32)arg0) != 0) {
         if (ret & 0x4000) {
-            CAST_ALIAS(s32, (s32)arg0, 0x234) = D_801152B0.vx << 6;
+            { s32 *q = &arg0->unk234.val; *q = D_801152B0.vx << 6; }
             arg0->unk238.val = 0x80000;
             arg0->unk23C = D_801152B4 << 6;
             arg0->unk2.u = 3;

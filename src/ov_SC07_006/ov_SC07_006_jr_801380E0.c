@@ -971,7 +971,7 @@ extern void func_80139BE0(s32);
 
 s32 func_80138C60(struct S8013A0A4 *arg0)
 {
-    extern CVECTOR D_8018A9DC[];
+    extern DVECTOR D_8018A9DC[];
     u16 t;
     u8 b;
     s32 f;
@@ -1002,7 +1002,7 @@ s32 func_80138C60(struct S8013A0A4 *arg0)
         }
     }
 
-    CAST_WIDTH(CVECTOR, (u8 *)arg0, 0x24) = D_8018A9DC[idx];
+    arg0->unk24.v = D_8018A9DC[idx];
 
     func_80139BE0(arg0);
     func_80139C7C((u8 *)arg0);

@@ -4186,7 +4186,7 @@ void func_8017ECD4(s32 a0) {
             obj->unk4.i.hi.u = obj->unk4.i.hi.u + D_801853A8[i].x.u;
             obj->unk8.i.hi.u = obj->unk8.i.hi.u + D_801853A8[i].y;
             obj->unkC.i.hi.u = obj->unkC.i.hi.u + D_801853A8[i].z;
-            CAST_WIDTH(s32, (u8 *)obj, 0x2C) = D_801853A8[i].w << 16;
+            obj->unk2C.val.s = D_801853A8[i].w << 16;
             obj->unk30.val.s = 0x80000;
         }
     }

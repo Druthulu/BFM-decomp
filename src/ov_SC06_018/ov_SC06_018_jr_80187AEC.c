@@ -3924,8 +3924,8 @@ void func_80189000(s32 a0, s32 a1) {
             func_8012B0B4(p48, rand() % 0x1000, rand() % 0x58);
 
             tmp = *(s32 *)buf48;
-            e->unk4.i.hi.u = CAST_SIGN(s16, (u8 *)e, 6) + (s16)tmp;
-            e->unkC.i.hi.u = CAST_SIGN(s16, (u8 *)e, 0xe) + (s16)(tmp >> 16);
+            e->unk4.i.hi.u = e->unk4.i.hi.s + (s16)tmp;
+            e->unkC.i.hi.u = e->unkC.i.hi.s + (s16)(tmp >> 16);
 
             tmp = rand();
             scratch = tmp % 0x80;
@@ -5194,9 +5194,9 @@ void func_8018AD74(s32 p1, s32 p2, s32 p3, s32 p4)
         obj->unk8.i.hi.u = obj->unk8.i.hi.u - 0x80;
         RotMatrixY((s16)p4, m);
         ApplyMatrixLV((s32)m, (s32)&D_801CD468, (s32)out);
-        CAST_WIDTH(s32, (u8 *)obj, 0x10) = out[0];
+        obj->unk10.val = out[0];
         obj->unk14.val = 0xFFD80000;
-        CAST_WIDTH(s32, (u8 *)obj, 0x18) = out[2];
+        obj->unk18.val = out[2];
     }
 }
 
@@ -7411,19 +7411,19 @@ void func_8018E5DC(void *arg) {
     if (((Unkstruct_801202A0 *)p)->unk76.s < 0) {
         t = guess_SpawnActor(0x33, 3, (s32)p);
         if (t != 0) {
-            CAST_ALIAS(s16, (u8 *)t, 0x12) = -4;
+            t->unk10.i.hi.s = -4;
             t->unk14.i.hi.s = -0x10;
-            CAST_ALIAS(s16, (u8 *)t, 0x1A) = -4;
+            t->unk18.i.hi.s = -4;
         }
         t = guess_SpawnActor(0x33, 2, (s32)p);
         if (t != 0) {
-            CAST_ALIAS(s16, (u8 *)t, 0x12) = -4;
+            t->unk10.i.hi.s = -4;
             t->unk14.i.hi.s = -0x10;
             t->unk18.i.hi.u = 0;
         }
         t = guess_SpawnActor(0x32, 2, (s32)p);
         if (t != 0) {
-            CAST_ALIAS(s16, (u8 *)t, 0x12) = -4;
+            t->unk10.i.hi.s = -4;
             t->unk14.i.hi.s = -0x10;
             t->unk18.i.hi.u = 4;
         }

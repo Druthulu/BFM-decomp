@@ -2989,7 +2989,7 @@ void func_8017FE5C(void *a0) {
     obj = func_80132EF4((void *)s0, 0x77);
     if (obj != 0) {
         obj->unk2C.i.lo.u = 1;
-        CAST_WIDTH(s32, (u8 *)obj, 0x34) = s0;
+        obj->unk34.val.s = s0;
     }
 }
 
@@ -3338,9 +3338,9 @@ void func_80180854(void)
             v1 = func_80132EF4(s0, 0x22);
             if (v1 != 0) {
                 v1->unk34.val.s = 0x7002;
-                v1->unk10.val.s = CAST_WIDTH(s32, (u8 *)s0, 0x10) >> 2;
+                v1->unk10.val.s = s0->unk10.val >> 2;
                 v1->unk14.val.s = s0->unk14.val >> 2;
-                v1->unk18.val.s = CAST_WIDTH(s32, (u8 *)s0, 0x18) >> 2;
+                v1->unk18.val.s = s0->unk18.val >> 2;
             }
         }
         s1++;

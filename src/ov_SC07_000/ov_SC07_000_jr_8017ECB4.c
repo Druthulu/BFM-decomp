@@ -3078,10 +3078,10 @@ void func_8017F3FC(s32 arg0)
 
     obj = func_80132EF4(arg0, 0x22);
     if (obj != 0) {
-        CAST_WIDTH(s32, (u8 *)obj, 0x34) = 0x2000;
-        CAST_WIDTH(s32, (u8 *)obj, 0x10) = -(*(s32 *)(arg0 + 0x10) >> 2);
+        obj->unk34.val.s = 0x2000;
+        obj->unk10.val.s = -(*(s32 *)(arg0 + 0x10) >> 2);
         obj->unk14.val.s = -0x4000;
-        CAST_WIDTH(s32, (u8 *)obj, 0x18) = -(*(s32 *)(arg0 + 0x18) >> 2);
+        obj->unk18.val.s = -(*(s32 *)(arg0 + 0x18) >> 2);
     }
 }
 
@@ -3159,9 +3159,9 @@ void func_8017F59C(void *a0) {
     ((Unkstruct_801202A0 *)s0)->unk1C.s = 0x10;
     obj = func_80132EF4(s0, 0x77);
     if (obj != 0) {
-        CAST_WIDTH(s32, (u8 *)obj, 4) += CAST_WIDTH(s32, s0, 0x10) * 4;
-        CAST_WIDTH(s32, (u8 *)obj, 8) += -0x300000 + (((Unkstruct_801202A0 *)s0)->unk14.val * 4);
-        CAST_WIDTH(s32, (u8 *)obj, 0xC) += CAST_WIDTH(s32, s0, 0x18) * 4;
+        obj->unk4.val.s += CAST_WIDTH(s32, s0, 0x10) * 4;
+        obj->unk8.val.s += -0x300000 + (((Unkstruct_801202A0 *)s0)->unk14.val * 4);
+        obj->unkC.val.s += CAST_WIDTH(s32, s0, 0x18) * 4;
     }
     do { guess_StartActorSequence(s0, D_801CCFA8); } while (0);
     func_8012AD44((s32 *)s0, 3);
@@ -3214,9 +3214,9 @@ void func_8017F69C(s32 s0) {
         ((Unkstruct_801202A0 *)s0)->unk1C.s = 0x10;
         obj = func_80132EF4(s0, 0x77);
         if (obj != 0) {
-            CAST_WIDTH(s32, (u8 *)obj, 4) += CAST_WIDTH(s32, s0, 0x10) * 4;
-            CAST_WIDTH(s32, (u8 *)obj, 8) += -0x300000 + (((Unkstruct_801202A0 *)s0)->unk14.val * 4);
-            CAST_WIDTH(s32, (u8 *)obj, 0xC) += CAST_WIDTH(s32, s0, 0x18) * 4;
+            obj->unk4.val.s += CAST_WIDTH(s32, s0, 0x10) * 4;
+            obj->unk8.val.s += -0x300000 + (((Unkstruct_801202A0 *)s0)->unk14.val * 4);
+            obj->unkC.val.s += CAST_WIDTH(s32, s0, 0x18) * 4;
         }
         guess_StartActorSequence(s0, D_801CCFA8);
         func_8012AD44((s32 *)s0, 3);

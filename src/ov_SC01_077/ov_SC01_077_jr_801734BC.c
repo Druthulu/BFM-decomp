@@ -2845,8 +2845,8 @@ s32 func_80174CB0(Unkstruct_80126948 *param_1, s32 param_2)
     param_1->unk28 = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk28, (s32)param_1->unk2E, 0x10);
     param_1->unk2A = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk2A, (s32)param_1->unk30, 0x10);
     param_1->unk2C = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk2C, (s32)param_1->unk32, 0x10);
-    CAST_ALIAS(s32, (u8 *)param_1, 0x48) = (s32)param_1->unk28 + (s32)*pv;
-    CAST_ALIAS(s32, (u8 *)param_1, 0x4c) = (s32)param_1->unk2A + (s32)D_80126942;
+    { s32 *q = &param_1->unk3C.w.unk48; *q = (s32)param_1->unk28 + (s32)*pv; }
+    { s32 *q = &param_1->unk3C.w.unk4C; *q = (s32)param_1->unk2A + (s32)D_80126942; }
     param_1->unk3C.w.unk50 = (s32)param_1->unk2C + (s32)D_80126944;
     func_80013F3C((s32)&mtx);
     func_800123F0((s32)&mtx, (s32)param_1->unk1C.s);

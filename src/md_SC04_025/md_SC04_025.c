@@ -378,9 +378,9 @@ void func_801E855C(Unkstruct_801202A0 *a0) {
         guess_FreeActorDuringSpawn(a0);
     } else {
         guess_InitModelObject(v0, (s32)&D_801EE5B4);
-        CAST_ALIAS(s16, (s32)a0, 0x6) = D_801E86BC;
+        { s16 *q = &a0->unk4.i.hi.s; *q = D_801E86BC; }
         v1 = a0->unk68;
-        CAST_ALIAS(s16, (s32)a0, 0xA) = D_801E86BE;
+        { s16 *q = &a0->unk8.i.hi.s; *q = D_801E86BE; }
         a0->unkC.i.hi.u = D_801E86C0;
         v1->unkC.s = 0x7FFF;
         a0->unk2.s = 1;

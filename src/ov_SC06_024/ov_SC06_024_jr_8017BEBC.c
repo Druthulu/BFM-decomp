@@ -4934,14 +4934,14 @@ void func_801809A8(s32 a0)
             guess_UpdateActorModelMatrix(a0);
             v1 = guess_SpawnActor(0x346, 1, a0);
             if (v1 != 0) {
-                CAST_ALIAS(s16, (u8 *)v1, 6) = -0x660;
-                CAST_ALIAS(s16, (u8 *)v1, 0xA) = -0x682;
+                v1->unk4.i.hi.s = -0x660;
+                v1->unk8.i.hi.s = -0x682;
                 v1->unkC.i.hi.u = 0x80;
             }
             v1 = guess_SpawnActor(0x346, 1, a0);
             if (v1 != 0) {
-                CAST_ALIAS(s16, (u8 *)v1, 6) = -0xA60;
-                CAST_ALIAS(s16, (u8 *)v1, 0xA) = -0x882;
+                v1->unk4.i.hi.s = -0xA60;
+                v1->unk8.i.hi.s = -0x882;
                 v1->unkC.i.hi.u = 0x80;
             }
         }

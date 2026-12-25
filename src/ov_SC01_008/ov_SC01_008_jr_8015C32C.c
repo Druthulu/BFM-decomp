@@ -4281,9 +4281,9 @@ void func_80164930(Ent_80164930_80164930 *param_1) {
     if (param_1->f50.val == 0) {
         short sVar1 = iVar3->unk18.w.unk1C.u + 0x100;
         short nv;
-        CAST_ALIAS(short, (u8 *)iVar3, 0x1c) = sVar1;
-        CAST_ALIAS(short, (u8 *)iVar3, 0x18) = sVar1;
-        CAST_ALIAS(short, (u8 *)iVar3, 0x12) = iVar3->unk10.w.unk12.u + 0x71;
+        { short *q = &iVar3->unk18.m.vz; *q = sVar1; }
+        { short *q = &iVar3->unk18.m.vx; *q = sVar1; }
+        { short *q = &iVar3->unk10.m.vy; *q = iVar3->unk10.w.unk12.u + 0x71; }
         nv = D_80182390 - 8;
         D_80182390 = nv;
         D_8018238E = nv;
@@ -5943,8 +5943,8 @@ void func_8016A290(Unkstruct_8011D030 *param_1, void *param_2, void *param_3) {
     center.vz = (((s16 *)param_2)[2] + ((s16 *)param_3)[2]) >> 1;
     ((void(*)(void *, void *, void *))guess_ObjRotTransSV)(iVar3, &center, &center);
 
-    CAST_ALIAS(u16, (u8 *)param_1, 0x6) = *(u16 *)&center.vx;
-    CAST_ALIAS(u16, (u8 *)param_1, 0xA) = *(u16 *)&center.vy;
+    { u16 *q = &param_1->unk4.i.hi.u; *q = *(u16 *)&center.vx; }
+    { u16 *q = &param_1->unk8.i.hi.u; *q = *(u16 *)&center.vy; }
     param_1->unkC.i.hi.u = *(u16 *)&center.vz;
     func_800D20C0(&center, &diff, 8);
     func_80017E68(&center, &mtx);

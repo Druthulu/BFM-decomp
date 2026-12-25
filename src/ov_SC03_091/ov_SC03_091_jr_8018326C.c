@@ -6569,7 +6569,7 @@ void func_80188F98(void *a0) {
                             ent->extD.kSC02_035_80181E98.unk100.s = t;
                             do {
                                 guess_SpawnActor(0x12F, 5, ent);
-                                ent->unkFE.s = CAST_SIGN(u16, (u8 *)ent, 0xFE) + 3;
+                                ent->unkFE.s = ent->unkFE.u + 3;
                             } while (ent->unkFE.s < 0x10);
                             ent->unkFE.s = 0;
                         }

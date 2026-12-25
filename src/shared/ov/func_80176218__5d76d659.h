@@ -41,7 +41,7 @@ void func_80176218(s32 param_1)
         }
         guess_g_HudShownHp = nv;
         flag->hp_current.u = 1;
-        cach->hp_max.u = CAST_ALIAS(u16, (u8 *)cur, 0x3A);
+        { u16 *q = &cur->hp_max.u; cach->hp_max.u = *q; }
         goto L328;
     }
     if (ne) {

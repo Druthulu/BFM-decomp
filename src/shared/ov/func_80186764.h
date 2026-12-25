@@ -51,7 +51,7 @@ void func_80186764(Unkstruct_801202A0 *param_1)
     s0->head.unk20.s = D_8018AF28[0];
     func_8001D0E8(s0, 0xDC, 0x98);
     ((void (*)(void *, void *))guess_StartActorSequence)(param_1, D_8018AF28);
-    CAST_ALIAS(s16, (u8 *)param_1, 2) = 1;
-    CAST_ALIAS(u16, (u8 *)param_1, 0xFC) = 0x10;
+    { s16 *q_2 = &param_1->unk2.s; *q_2 = 1; }
+    { u16 *q_fc = &param_1->unkFC.u; *q_fc = 0x10; }
     param_1->blkDC.f.unkDC.val = D_801270C8;
 }

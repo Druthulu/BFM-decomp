@@ -11041,11 +11041,11 @@ void func_80189270(s32 arg0) {
             s0->unk4.i.hi.u += (u16)rnd[0];
             s0->unk8.i.hi.u += (u16)rnd[1];
             s0->unkC.i.hi.u += (u16)rnd[2];
-            CAST_WIDTH(s32, (u8 *)s0, 0x10) = rnd[0] << 13;
+            s0->unk10.val = rnd[0] << 13;
             v1 = 0xFFE78000 - ((rand() & 0x3F0) << 8);
             s0->unk14.val = v1;
             s0->blkDC.f.extC.kSC04_011_8018914C.unkE0 = v1;
-            CAST_WIDTH(s32, (u8 *)s0, 0x18) = rnd[2] << 13;
+            s0->unk18.val = rnd[2] << 13;
         }
         off += 8;
         i++;
@@ -11633,7 +11633,7 @@ void func_8018A0E0(s32 arg0)
     for (i = 0; i < 6; i++) {
         p = func_80132EF4(arg0, 0x22);
         if (p != 0) {
-            CAST_WIDTH(s32, (u8 *)p, 0x34) = 0x6002;
+            p->unk34.val.s = 0x6002;
             ApplyMatrixLV((s32)&m, (s32)D_80194A68, (u8 *)p + 0x10);
         }
         RotMatrixZ(0x100, &m);

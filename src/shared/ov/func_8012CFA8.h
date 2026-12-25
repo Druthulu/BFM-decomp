@@ -24,10 +24,10 @@ void func_8012CFA8(s32 arg0)
     temp_a2 = (RotTransPers(arg0, &sp10, &sp14, &sp18) >> 2) - 0x20;
     if (temp_a2 > 0) {
         LOW(temp_v0->unk8) = sp10; /* M02 (T22.c49): sxy word over x0/y0 (REINTERP); member stores moved the scheduler (CAST_ALIAS, c49 variants e/g) */
-        CAST_ALIAS(s16, (s8 *)temp_v0, 0xC) = LOHU(temp_v0->unk8) + 8;
-        CAST_ALIAS(s16, (s8 *)temp_v0, 0xE) = LOHU(temp_v0->unkA);
-        CAST_ALIAS(s16, (s8 *)temp_v0, 0x10) = LOHU(temp_v0->unk8);
-        CAST_ALIAS(s16, (s8 *)temp_v0, 0x12) = LOHU(temp_v0->unkA) + 8;
+        { s16 *q = &temp_v0->unkC; *q = LOHU(temp_v0->unk8) + 8; }
+        { s16 *q = &temp_v0->unkE; *q = LOHU(temp_v0->unkA); }
+        { s16 *q = &temp_v0->unk10; *q = LOHU(temp_v0->unk8); }
+        { s16 *q = &temp_v0->unk12; *q = LOHU(temp_v0->unkA) + 8; }
         AddPrim(aD800A651C[(u16)guess_g_DoubleBufferIndex].a + (temp_a2 * 4), temp_v0);
     }
 }

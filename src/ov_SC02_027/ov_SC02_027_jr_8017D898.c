@@ -5127,9 +5127,9 @@ void func_80182244(void *a0)
     v0 = func_80132EF4((s32)a0, 0x22);
     if (v0 != 0) {
         v0->unk34.i.lo.u = 0x4001;
-        CAST_WIDTH(s32, (u8 *)v0, 0x10) = CAST_WIDTH(s32, (s32)a0, 0x10) >> 2;
+        v0->unk10.val.s = CAST_WIDTH(s32, (s32)a0, 0x10) >> 2;
         v0->unk14.val.s = ((Unkstruct_801202A0 *)a0)->unk14.val >> 2;
-        CAST_WIDTH(s32, (u8 *)v0, 0x18) = CAST_WIDTH(s32, (s32)a0, 0x18) >> 2;
+        v0->unk18.val.s = CAST_WIDTH(s32, (s32)a0, 0x18) >> 2;
     }
     ((Unkstruct_801202A0 *)a0)->unk1C.s = 0x20;
     func_8012AD50(a0);
@@ -8645,7 +8645,7 @@ void func_80187970(void *a0) {
                             ent->extD.kSC02_035_80181E98.unk100.s = t;
                             do {
                                 guess_SpawnActor(0x12F, 5, ent);
-                                ent->unkFE.s = CAST_SIGN(u16, (u8 *)ent, 0xFE) + 3;
+                                ent->unkFE.s = ent->unkFE.u + 3;
                             } while (ent->unkFE.s < 0x10);
                             ent->unkFE.s = 0;
                         }
@@ -9484,8 +9484,8 @@ void func_80188B6C(s32 param_1)
     cam = guess_g_ActiveCamera;
     ((Unkstruct_801202A0 *)param_1)->unk1C.s = v0 - 1;
     *(s16 *)((s32)sp10 + 0x2) = cam->unk5C;
-    *(s16 *)((s32)sp10 + 0x6) = CAST_ALIAS(s32, (u8 *)cam, 0x60);
-    *(s16 *)((s32)sp10 + 0xA) = CAST_ALIAS(s32, (u8 *)cam, 0x64);
+    { s32 *q = &cam->unk60; *(s16 *)((s32)sp10 + 0x6) = *q; }
+    { s32 *q = &cam->unk64; *(s16 *)((s32)sp10 + 0xA) = *q; }
     func_8012B77C((s32)&sp20, param_1 + 4, (s32)sp10);
 
     ((Unkstruct_8001C9D0 *)*(s32 *)(param_1 + 0x20))->head.unk10.w.unk10.u = (sp20 + 0x400) & 0xFFF;

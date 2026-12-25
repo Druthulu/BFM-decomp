@@ -27,5 +27,5 @@ void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3) {
 
     guess_g_BoxHitCenterX.vx = guess_g_BoxHitCenterX.vx + a1->unk34.f.unk48;
     guess_g_BoxHitCenterY = guess_g_BoxHitCenterY + a1->unk34.f.unk4C;
-    guess_g_BoxHitCenterZ = guess_g_BoxHitCenterZ + CAST_ALIAS(s32, (u8 *)a1, 0x50);
+    { s32 *q = &a1->unk34.q[1].d; guess_g_BoxHitCenterZ = guess_g_BoxHitCenterZ + *q; }
 }

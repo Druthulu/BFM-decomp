@@ -4770,11 +4770,11 @@ void func_80190538(s32 arg0) {
     if (D_801270C8 < 0x1B) {
         s32 dx, dz, q;
 
-        dx = CAST_SIGN(s16, (u8 *)t, 6) - ((Unkstruct_80126B58 *)s0)->unk4.i.hi.s;
+        dx = t->unk4.i.hi.s - ((Unkstruct_80126B58 *)s0)->unk4.i.hi.s;
         d.a = dx;
         v.a = dx;
         q = ((Unkstruct_80126B58 *)s0)->unkC.i.hi.s + 0x180;
-        dz = CAST_SIGN(s16, (u8 *)t, 0xE) - q;
+        dz = t->unkC.i.hi.s - q;
         d.c = dz;
         v.c = dz;
         if (dx < 0) d.a = -dx;
@@ -4793,11 +4793,11 @@ void func_80190538(s32 arg0) {
     } else {
         s32 dx, dz, q;
 
-        dz = CAST_SIGN(s16, (u8 *)t, 0xE) - ((Unkstruct_80126B58 *)s0)->unkC.i.hi.s;
+        dz = t->unkC.i.hi.s - ((Unkstruct_80126B58 *)s0)->unkC.i.hi.s;
         d.c = dz;
         v.c = dz;
         q = ((Unkstruct_80126B58 *)s0)->unk4.i.hi.s - 0x180;
-        dx = CAST_SIGN(s16, (u8 *)t, 6) - q;
+        dx = t->unk4.i.hi.s - q;
         d.a = dx;
         v.a = dx;
         if (dx < 0) d.a = -dx;

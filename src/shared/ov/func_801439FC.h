@@ -29,8 +29,8 @@ void func_801439FC(Unkstruct_801202A0 *a0) {
     }
     s0->unk8.i.lo = sp[0];
     s0->unk8.i.hi.s = sp[1];
-    CAST_ALIAS(s16, (u8 *)s0, 0xC) = sp[2];
-    CAST_ALIAS(s32, (u8 *)s0, 4) = s0->unk4.val & 0x7FFFFFFF;
+    { u16 *q = &s0->unkC.i.lo; *q = sp[2]; }
+    { s32 *q = &s0->unk4.val; *q = s0->unk4.val & 0x7FFFFFFF; }
     s0->unk10.i.lo = ratan2(guess_g_BoxHitNormalZ, guess_g_BoxHitNormalY) + 0x400;
     s0->unk10.i.hi.s = ratan2(guess_g_BoxHitNormalX.vx, guess_g_BoxHitNormalY);
     v0 = (RenderHead *)s1->unk20.val;

@@ -4016,7 +4016,7 @@ s32 func_80187E84(s32 arg) {
         b58p[1] += vout[0];
         D_80126B60 += vout[1];
         D_80126B64 += vout[2];
-        CAST_SIGN(u16, (s32)guess_g_PlayerModelPtr, 0x12) += 0x200;
+        { u16 *q = &guess_g_PlayerModelPtr->head.unk10.w.unk12.u; *q += 0x200; }
         if ((guess_g_FrameCounter & 1) == 0) {
             func_801885C0((s32)ent, (s32)vout);
         }

@@ -376,8 +376,8 @@ void func_801E2FF4(Unkstruct_801202A0 *a0) {
     } else {
         guess_InitModelObject(v0, (s32)&D_801E904C);
         v1 = a0->unk68;
-        CAST_ALIAS(s16, (s32)a0, 0x6) = D_801E3154;
-        CAST_ALIAS(s16, (s32)a0, 0xA) = D_801E3156;
+        { s16 *q = &a0->unk4.i.hi.s; *q = D_801E3154; }
+        { s16 *q = &a0->unk8.i.hi.s; *q = D_801E3156; }
         a0->unkC.i.hi.u = D_801E3158;
         v1->unkC.s = 0x7FFF;
         a0->unk2.s = 1;

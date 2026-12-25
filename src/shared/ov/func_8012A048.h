@@ -7,11 +7,11 @@ extern s16 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_Ca
 extern s16 D_80126942;
 extern s16 D_80126944;
 s32 func_8012A048(Unkstruct_80126948 *a0, s32 a1, u8 a2) {
-    CAST_ALIAS(s32, (s32)a0, 0x0) = a1;
+    { s32 *q = &a0->unk0; *q = a1; }
     a0->unk4 = a2;
-    CAST_ALIAS(s32, (s32)a0, 0x9C) = 0;
-    CAST_ALIAS(s16, (s32)a0, 0xA0) = 0;
-    CAST_ALIAS(s16, (s32)a0, 0xA2) = 0;
+    { s32 *q = &a0->unk9C.v0.unk9C; *q = 0; }
+    { s16 *q = &a0->unkA0.s; *q = 0; }
+    { s16 *q = &a0->unkA2.s; *q = 0; }
     guess_g_CameraFollowPos = guess_g_PlayerPosX;
     D_80126942 = guess_g_PlayerPosY;
     D_80126944 = guess_g_PlayerPosZ; return guess_g_PlayerPosX;

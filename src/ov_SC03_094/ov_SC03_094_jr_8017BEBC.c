@@ -3662,7 +3662,7 @@ void func_8017E52C(s32 a0) {
         return;
     }
 
-    switch (CAST_SIGN(u16, (s32)guess_g_PlayerModelPtr, 0x12) & 0xC00) {
+    switch (guess_g_PlayerModelPtr->head.unk10.w.unk12.u & 0xC00) {
     case 0x0:
         if (func_8017D898(a0, 0) == 0) {
             return;
@@ -7589,7 +7589,7 @@ void func_80184E98(void *a0) {
                             ent->extD.kSC02_035_80181E98.unk100.s = t;
                             do {
                                 guess_SpawnActor(0x12F, 5, ent);
-                                ent->unkFE.s = CAST_SIGN(u16, (u8 *)ent, 0xFE) + 3;
+                                ent->unkFE.s = ent->unkFE.u + 3;
                             } while (ent->unkFE.s < 0x10);
                             ent->unkFE.s = 0;
                         }

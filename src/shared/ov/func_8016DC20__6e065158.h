@@ -57,7 +57,7 @@ ddb0:
     if (((D_8018F4B8 != iVar4->unk4.i.hi.s) || (D_8018F4BC != iVar4->unkC.i.hi.s)) &&
         (iVar2 = func_800D21C4((s32)param_1, D_8018257C, 0x18), iVar2 != 0)) {
         D_8018F4B8 = iVar4->unk4.i.hi.u;
-        D_8018F4BC = CAST_ALIAS(u16, (u8 *)iVar4, 0xe);
+        { u16 *q = &iVar4->unkC.i.hi.u; D_8018F4BC = *q; }
         func_800D1FC8((s32)param_1, 7);
         param_1->unk20.s = iVar2;
         iVar2->head.unk18.w.unk1A.u = 0x3000;

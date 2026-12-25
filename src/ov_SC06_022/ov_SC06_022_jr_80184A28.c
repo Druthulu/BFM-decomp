@@ -4484,8 +4484,8 @@ void func_80187094(s32 a0, s32 a1) {
             func_8012B0B4(p48, rand() % 0x1000, rand() % 0x58);
 
             tmp = *(s32 *)buf48;
-            e->unk4.i.hi.u = CAST_SIGN(s16, (u8 *)e, 6) + (s16)tmp;
-            e->unkC.i.hi.u = CAST_SIGN(s16, (u8 *)e, 0xe) + (s16)(tmp >> 16);
+            e->unk4.i.hi.u = e->unk4.i.hi.s + (s16)tmp;
+            e->unkC.i.hi.u = e->unkC.i.hi.s + (s16)(tmp >> 16);
 
             tmp = rand();
             scratch = tmp % 0x80;

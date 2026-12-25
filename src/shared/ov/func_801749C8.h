@@ -24,7 +24,7 @@ s32 func_801749C8(Unkstruct_80126948 *param_1)
     param_1->unk2A = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk2A, (s32)param_1->unk30, 0x10);
     param_1->unk2C = ((s16 (*)(s32, s32, s32))guess_EaseToward)((s32)param_1->unk2C, (s32)param_1->unk32, 0x10);
     iVar4 = (u16)guess_g_PlayerPosZ;
-    CAST_ALIAS(s32, (u8 *)param_1, 0x48) = param_1->unk28 + (iVar5 = (s16)guess_g_PlayerPosX);
+    { s32 *q = &param_1->unk3C.w.unk48; *q = param_1->unk28 + (iVar5 = (s16)guess_g_PlayerPosX); }
     param_1->unk3C.w.unk4C = param_1->unk2A + (s16)guess_g_PlayerPosY;
     param_1->unk3C.w.unk50 = param_1->unk2C + (s16)iVar4;
     RotMatrixZYX((u8 *)param_1 + 0x18, (s32)&m);

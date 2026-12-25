@@ -229,7 +229,7 @@ void func_801EFF20(void) {
     extern s32 D_801EF320;
     extern s32 D_801F03A8;
 
-    CAST_ALIAS(s32, (u8 *)D_801EF3EC, 4) = D_801EF324;
+    { s32 *q = &D_801EF3EC->a.w; *q = D_801EF324; }
     D_801F03A8 = D_801EF320;
 }
 

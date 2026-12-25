@@ -11,7 +11,7 @@ void func_80181270(Unkstruct_801202A0 *arg0)
     extern short D_801B9AA8;
     if (func_80178970() != 0) {
         ((void (*)(s32))func_80178D18)((s32)arg0);
-        CAST_ALIAS(u16, (char *)arg0, 0x2) = D_801E7010;
+        { u16 *q = &arg0->unk2.u; *q = D_801E7010; }
         arg0->unk34.u = D_801E7012;
         ((void (*)(s32 *, s32))guess_StartActorSequence)((s32 *)arg0, (s32)&D_801B9AA8);
     }

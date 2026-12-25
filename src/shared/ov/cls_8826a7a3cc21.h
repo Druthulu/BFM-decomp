@@ -5,7 +5,7 @@ void SHARED_FN(u8 *a0) {
 
     a1->head.unk18.w.unk18.u = a1->head.unk18.w.unk18.u - 0x100;
     a1->head.unk18.w.unk1A.u = a1->head.unk18.w.unk1A.u - 0x100;
-    if (CAST_SIGN(s16, (u8 *)a1, 0x18) <= 0 || CAST_SIGN(s16, (u8 *)a1, 0x1A) <= 0) {
+    if (a1->head.unk18.m.vx <= 0 || a1->head.unk18.m.vy <= 0) {
         func_801292C8(a0);
     }
 }

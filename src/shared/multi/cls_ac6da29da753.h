@@ -12,10 +12,10 @@ int SHARED_FN(short *pos, Blk16_956C *a1, int a2)
         v1->unk1C.s = pos[3];
 
         if (a1 != 0) {
-            CAST_WIDTH(s32, (u8 *)v1, 0x10) = a1->a;
+            v1->unk10.val.s = a1->a;
             v1->unk14.val.s = a1->b;
-            CAST_WIDTH(s32, (u8 *)v1, 0x18) = a1->c;
-            CAST_WIDTH(s32, (u8 *)v1, 0x34) = a1->d;
+            v1->unk18.val.s = a1->c;
+            v1->unk34.val.s = a1->d;
         }
 
         if (a2 != 0) {

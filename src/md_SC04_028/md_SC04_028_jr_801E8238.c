@@ -233,7 +233,7 @@ void func_801E8600(void) {
     extern s32 D_801E79E4;
     extern s32 D_801E79E0;
     extern s32 D_801E8A58;
-    CAST_ALIAS(s32, (u8 *)D_801E7AAC, 4) = D_801E79E4;
+    { s32 *q = &D_801E7AAC->a.w; *q = D_801E79E4; }
     D_801E8A58 = D_801E79E0;
 }
 

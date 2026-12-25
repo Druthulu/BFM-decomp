@@ -61,13 +61,13 @@ void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2)
     gte_ldv0(((s32 *)&L)); gte_rtv0();
     gte_stlvnl((u8 *)((s32 *)&L) + 0x18);
 
-    CAST_ALIAS(s16, (u8 *)p, 8) = L.unk8;
-    CAST_ALIAS(s16, (u8 *)p, 0xA) = L.unkC;
-    CAST_ALIAS(s16, (u8 *)p, 0x10) = *(volatile s32 *)((u8 *)((s32 *)&L) + 8) + L.unk18;
-    CAST_ALIAS(s16, (u8 *)p, 0x12) = *(volatile s32 *)((u8 *)((s32 *)&L) + 0xC);
-    CAST_ALIAS(s16, (u8 *)p, 0x18) = *(volatile s32 *)((u8 *)((s32 *)&L) + 8);
-    CAST_ALIAS(s16, (u8 *)p, 0x1A) = *(volatile s32 *)((u8 *)((s32 *)&L) + 0xC) + L.unk1C;
-    CAST_ALIAS(s16, (u8 *)p, 0x20) = *(volatile s32 *)((u8 *)((s32 *)&L) + 8) + *(volatile s32 *)((u8 *)((s32 *)&L) + 0x18);
+    p->x0 = L.unk8;
+    p->y0 = L.unkC;
+    { s16 *q = &p->x1; *q = *(volatile s32 *)((u8 *)((s32 *)&L) + 8) + L.unk18; }
+    { s16 *q = &p->y1; *q = *(volatile s32 *)((u8 *)((s32 *)&L) + 0xC); }
+    p->x2 = *(volatile s32 *)((u8 *)((s32 *)&L) + 8);
+    { s16 *q = &p->y2; *q = *(volatile s32 *)((u8 *)((s32 *)&L) + 0xC) + L.unk1C; }
+    { s16 *q = &p->x3; *q = *(volatile s32 *)((u8 *)((s32 *)&L) + 8) + *(volatile s32 *)((u8 *)((s32 *)&L) + 0x18); }
     p->y3 = *(volatile s32 *)((u8 *)((s32 *)&L) + 0xC) + *(volatile s32 *)((u8 *)((s32 *)&L) + 0x1C);
 
     setaddr(p, a0->addr);

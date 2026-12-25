@@ -3597,7 +3597,7 @@ void func_8017D3C0(void *a0) {
     t = wp->unk1A.u + 0xB;
     wp->unk1A.u = t;
     wp->unk22.u = t;
-    if (CAST_SIGN(s16, (u8 *)wp, 0x1A) >= 0xF1D) {
+    if (wp->unk1A.s >= 0xF1D) {
         *(s32 *)((u8 *)a0 + 0x200) = 60;
         func_80171990((u8 *)a0);
     }

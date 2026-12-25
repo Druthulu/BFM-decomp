@@ -3966,7 +3966,7 @@ void func_8017E22C(Unkstruct_8011D030 *param_1)
             prim.unk0.v1.unk0.v1.unk0[0].vz = prim.unk0.v1.unk0.v1.unk0[2].vz = (s8)*p++;
             prim.unk0.v1.unk0.v1.unk0[1].vx = prim.unk0.v1.unk0.v1.unk0[3].vx = (s8)*p++;
             prim.unk0.v1.unk0.v1.unk0[1].vz = prim.unk0.v1.unk0.v1.unk0[3].vz = (s8)*p--;
-            prim.unk0.v1.unk0.v1.unk0[0].vy = prim.unk0.v1.unk0.v1.unk0[1].vy = CAST_SIGN(u16, (u8 *)param_1, 0x2A);
+            prim.unk0.v1.unk0.v1.unk0[0].vy = prim.unk0.v1.unk0.v1.unk0[1].vy = param_1->unk24.w.unk2A.u;
             guess_AddPolyG4(&prim, &mtx);
             i++;
         } while (i < 0x14);
@@ -7601,7 +7601,7 @@ void func_80183E14(s32 a0) {
                         e = guess_SpawnActor(0x244, 3, a0);
                         if (e != 0) {
                             s32 r = rand();
-                            s32 b = CAST_NONSTRUCT(u16, e->unk64->unk20.p, 0x12) - 0x200;
+                            s32 b = e->unk64->unk20.m->head.unk10.w.unk12.u - 0x200;
                             ((Unkstruct_8001C9D0 *)e->unk20.p)->head.unk10.w.unk12.u = b + (r & 0x3FF);
                             e->unkFC.s = (rand() & 0xFF) - 0x80;
                             e->unkFE.s = (rand() & 0xFF) - 0x80;

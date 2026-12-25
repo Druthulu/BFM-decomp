@@ -753,7 +753,7 @@ extern void func_80139BE0(struct S8013A0A4 *param_1);
 
 s32 func_80138C60(struct S8013A0A4 *arg0)
 {
-    extern CVECTOR D_8017E950[];
+    extern DVECTOR D_8017E950[];
     u16 t;
     u8 b;
     s32 f;
@@ -784,7 +784,7 @@ s32 func_80138C60(struct S8013A0A4 *arg0)
         }
     }
 
-    CAST_WIDTH(CVECTOR, (u8 *)arg0, 0x24) = D_8017E950[idx];
+    arg0->unk24.v = D_8017E950[idx];
 
     func_80139BE0(arg0);
     func_80139C7C((u8 *)arg0);
@@ -880,9 +880,9 @@ void func_801397B0(s32 arg0)
         buf.s.unkA = 0x28;
     } while (0);
 
-    uu = (CAST_SIGN(u16, (u8 *)b164, 0) & 0x3F) << 2;
+    uu = ((u16)b164->vx & 0x3F) << 2;
     buf.s.unkE = uu;
-    vv = CAST_SIGN(u16, (u8 *)b164, 2);
+    vv = (u16)b164->vy;
     buf.s.unkF = vv;
 
     if (e->unk22 & 8) {
@@ -1162,11 +1162,11 @@ void func_8013B274(P_TAG *a0, s32 a1, DVECTOR *a2)
 
     p->x0 = L.unk8;
     p->y0 = L.unkC;
-    CAST_ALIAS(s16, (u8 *)p, 0x10) = L.unk8 + L.unk18;
-    CAST_ALIAS(s16, (u8 *)p, 0x12) = L.unkC;
+    p->x1 = L.unk8 + L.unk18;
+    { s16 *q = &p->y1; *q = L.unkC; }
     p->x2 = *(volatile s32 *)((u8 *)((s32 *)&L) + 8);
-    CAST_ALIAS(s16, (u8 *)p, 0x1A) = *(volatile s32 *)((u8 *)((s32 *)&L) + 0xC) + L.unk1C;
-    CAST_ALIAS(s16, (u8 *)p, 0x20) = *(volatile s32 *)((u8 *)((s32 *)&L) + 8) + L.unk18;
+    p->y2 = *(volatile s32 *)((u8 *)((s32 *)&L) + 0xC) + L.unk1C;
+    p->x3 = *(volatile s32 *)((u8 *)((s32 *)&L) + 8) + L.unk18;
     p->y3 = *(volatile s32 *)((u8 *)((s32 *)&L) + 0xC) + L.unk1C;
 
     setaddr(p, a0->addr);

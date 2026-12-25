@@ -3550,8 +3550,8 @@ void func_801848DC(s32 p)
     if ((u32)guess_g_FrameCounter % 6 == 0) {
         e = guess_SpawnActorType1C(p, 0);
         if (e != 0) {
-            CAST_WIDTH(s16, e->unkCC.val, 0x18) = 0x5000;
-            CAST_NONSTRUCT(s16, CAST_SIGN(s32, (u8 *)e, 0xCC), 0x1A) = 0x5000;
+            e->unkCC.m->head.unk18.w.unk18.s = 0x5000;
+            e->unkCC.m->head.unk18.w.unk1A.s = 0x5000;
         }
     }
 

@@ -2925,7 +2925,7 @@ void func_8017D694(s32 *a0) {
     *(u16 *)(((Unkstruct_801202A0 *)a0)->unk20.val + 0x12) += ((Unkstruct_801202A0 *)a0)->unkFC.u;
     func_8012DFD4((u8 *)a0);
     if (((Unkstruct_801202A0 *)a0)->unk74 != 0) {
-        CAST_SIGN(u16, (s32)guess_g_PlayerModelPtr, 0x12) += ((Unkstruct_801202A0 *)a0)->unkFC.u;
+        guess_g_PlayerModelPtr->head.unk10.w.unk12.u += ((Unkstruct_801202A0 *)a0)->unkFC.u;
     }
     func_8017D790(a0);
 }

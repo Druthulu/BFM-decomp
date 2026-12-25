@@ -8390,7 +8390,7 @@ void func_801842CC(s32 arg0)
             }
             e->unk34.i.lo.u = v + 0x1000;
             e->unk14.val.s = 0xFFFE0000;
-            CAST_WIDTH(s32, (u8 *)e, 0x18) = 0x30000;
+            e->unk18.val.s = 0x30000;
         }
     }
 }

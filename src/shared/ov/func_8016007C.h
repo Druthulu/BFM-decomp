@@ -7,7 +7,7 @@ void func_8016007C(Unkstruct_80126B58 *a0) {
     a0->unk184.s = 0;
     a0->unk18A.s = 0;
     a0->unk188.s = 0;
-    CAST_ALIAS(s32, (u8 *)a0, 0x44) = a0->unk44.s & ~0x10;
+    { s32 *q = &a0->unk44.s; *q = a0->unk44.s & ~0x10; }
     D_800B9A17 = 1;
     guess_SetTexAnim(a0, 0x11);
     D_801270C0 = 1;

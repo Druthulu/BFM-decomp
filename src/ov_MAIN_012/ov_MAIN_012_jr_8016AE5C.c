@@ -3144,15 +3144,15 @@ s32 func_8016BBE0(Unkstruct_8011D030 *param_1) {
         iVar1->head.unk18.w.unk1A.s = 0;
         iVar1->head.unk18.w.unk18.s = 0;
         iVar1->head.unk10.w.unk12.s = temp * 0x555;
-        CAST_ALIAS(s16, ((int)param_1), 0x10) = 0;
-        CAST_ALIAS(s16, ((int)param_1), 0x14) = 0;
+        param_1->unk10.i.lo.s = 0;
+        { u16 *q = &param_1->unk14.i.lo; *q = 0; }
         D_801847F4.r = 0x20;
         D_801847F5 = 0x20;
         D_801847F6 = 0;
         D_801847F8.r = 0xc0;
         D_801847F9 = 0xc0;
         D_801847FA = 0;
-        CAST_SIGN(u16, ((int)param_1), 2) += 1;
+        { u16 *q = &param_1->unk2.u; *q += 1; }
     } else {
         ((void (*)(s32))guess_FreeSmallObject)(((int)param_1));
     }
@@ -4194,7 +4194,7 @@ ddb0:
     if (((D_80184EF0 != obj->unk4.i.hi.s) || (D_80184EF4 != obj->unkC.i.hi.s))
         && (node = (Unkstruct_800B5BD8 *)func_800D21C4(param_1, &D_80181684, 0x18), node != 0)) {
         D_80184EF0 = obj->unk4.i.hi.u;
-        D_80184EF4 = CAST_ALIAS(u16, (u8 *)obj, 0xE);
+        { u16 *q = &obj->unkC.i.hi.u; D_80184EF4 = *q; }
         func_800D1FC8(param_1, 7);
         param_1->unk20.s = node;
         node->head.unk18.w.unk1A.u = 0x3000;

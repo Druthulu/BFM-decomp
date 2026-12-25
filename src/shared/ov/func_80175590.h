@@ -12,12 +12,12 @@ void func_80175590(Unkstruct_8011F7A8 *arg0) {
     arg0->unk6 = (u8)temp_v0;
     arg0->unk5 = (u8)(temp_a0 + 0xFF);
     temp_v0 = arg0->unk6;
-    CAST_ALIAS(s16, (u8 *)arg0, 0x10) = temp_v1;
-    CAST_ALIAS(s16, (u8 *)arg0, 0xC) = temp_v1;
-    CAST_ALIAS(s16, (u8 *)arg0, 0x16) = (s16)temp_v0;
-    CAST_ALIAS(s16, (u8 *)arg0, 0x12) = (s16)temp_v0;
-    CAST_ALIAS(s16, (u8 *)arg0, 0xE) = (s16)temp_v0;
-    CAST_ALIAS(s16, (u8 *)arg0, 0x14) = (s16)temp_v0;
+    { u16 *q = &arg0->unk10; *q = temp_v1; }
+    { u16 *q = &arg0->unkC; *q = temp_v1; }
+    { u16 *q = &arg0->unk16; *q = (s16)temp_v0; }
+    { u16 *q = &arg0->unk12; *q = (s16)temp_v0; }
+    { u16 *q = &arg0->unkE; *q = (s16)temp_v0; }
+    { u16 *q = &arg0->unk14; *q = (s16)temp_v0; }
     func_801757A0((s32)guess_g_DoubleBufferIndex);
     if (arg0->unk5 == 0) {
         arg0->unk8 = 0;

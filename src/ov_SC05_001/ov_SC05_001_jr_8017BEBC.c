@@ -4753,7 +4753,7 @@ void func_8017F964(s32 param_1)
         if (v1 < 0) {
             v1 += 0x3F;
         }
-        CAST_WIDTH(s32, (u8 *)s0, 0x2C) = 0x40000;
+        s0->unk2C.val.s = 0x40000;
         s0->unkC.i.hi.u -= v1 >> 6;
     }
 }
@@ -5433,7 +5433,7 @@ void func_80180874(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unk6C = s0;
         v1 = func_80132EF4(s0, 0x45);
         if (v1 != 0) {
-            CAST_WIDTH(s32, (u8 *)v1, 0x2C) = s0;
+            v1->unk2C.val.s = s0;
             v1->unk34.i.lo.u = CAST_SIGN(u16, a0, 0x70) | 2;
         }
     }

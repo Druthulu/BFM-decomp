@@ -12,7 +12,7 @@ void func_8016325C(Ent_80164930_80164930 *a0, s32 a1, s32 a2, s32 a3) {
     func_80162F80(a0, a2);
     func_80162FA0(a0, a3);
     aD_80127090 = a0->unk24.w.unk24;
-    aD_80127094 = CAST_ALIAS(s32, (u8 *)a0, 0x28);
-    aD_80127098 = CAST_ALIAS(s32, (u8 *)a0, 0x2C);
+    { s32 *q = &a0->unk24.w.unk28; aD_80127094 = *q; }
+    { s32 *q = &a0->unk24.w.unk2C; aD_80127098 = *q; }
     func_80146D30(a0);
 }

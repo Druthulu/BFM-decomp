@@ -4058,7 +4058,7 @@ void func_801864E4(int a0) {
         for (; start <= 0x3AAAA9; start += 0x1AAAAA) {
             r = guess_SpawnActor(0x29E, 1, a0);
             if (r != 0) {
-                CAST_WIDTH(int, (u8 *)r, 0x10) = start;
+                r->unk10.val = start;
             }
         }
         guess_FreeActor(a0);

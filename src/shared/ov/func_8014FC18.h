@@ -16,7 +16,7 @@ s32 func_8014FC18(Unkstruct_80126B58 *self)
     if (ret != 0) {
         self->unk4.i.hi.u = dst[0];
         self->unk8.i.hi.u = dst[1];
-        CAST_ALIAS(u16, (u8 *)self, 0xE) = dst[2];
+        { u16 *q = &self->unkC.i.hi.u; *q = dst[2]; }
         if (*(u8 *)&dst[3] != 0) {
             self->unk16C = *(u8 *)&dst[3];
         }

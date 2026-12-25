@@ -4917,7 +4917,7 @@ void func_80185E68(s32 a0) {
         func_8012BE54(a0) < 0x3840) {
         D_80126B96 = 0x4002;
         D_80126B94 |= 1;
-        D_80126B9A = CAST_SIGN(u16, (s32)guess_g_PlayerModelPtr, 0x12);
+        { u16 *q = &guess_g_PlayerModelPtr->head.unk10.w.unk12.u; D_80126B9A = *q; }
         D_80126B98 = 0x40;
     }
 }

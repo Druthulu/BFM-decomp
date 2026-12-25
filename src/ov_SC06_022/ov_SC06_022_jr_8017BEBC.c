@@ -3852,7 +3852,7 @@ void func_8017EA6C(s32 p) {
             return;
         }
         obj->unk34.i.lo.u = 0x7FF2;
-        CAST_SIGN(s16, (u8 *)obj, 0xA) -= 0x80;
+        obj->unk8.i.hi.s -= 0x80;
         ((Unkstruct_800B5BD8 *)obj->unk20.val)->head.unk2C.u = 0xC004;
         obj->unk14.val.s = 0xFFFC0000;
         for (i = 0; i < 8; i++) {
@@ -3929,7 +3929,7 @@ void func_8017EBE8(s32 p) {
                     obj->unk34.i.lo.u = ((x % 0x4000 + 0x2000) & ~0xF) | (y & 1);
                     obj->unk8.i.hi.u -= 0x70;
                     d = rand() % 80;
-                    v = CAST_SIGN(s16, (u8 *)obj, 6);
+                    v = obj->unk4.i.hi.s;
                     if ((rand() & 1) != 0) {
                         w1 = v + d;
                     } else {
@@ -3937,7 +3937,7 @@ void func_8017EBE8(s32 p) {
                     }
                     obj->unk4.i.hi.u = w1;
                     d = rand() % 144;
-                    v = CAST_SIGN(s16, (u8 *)obj, 0xE);
+                    v = obj->unkC.i.hi.s;
                     if ((rand() & 1) != 0) {
                         w2 = v + d;
                     } else {
@@ -3952,7 +3952,7 @@ void func_8017EBE8(s32 p) {
                 if (obj != 0) {
                     obj->unk34.i.lo.u = rand() % 0x4000 + 0x2000;
                     d = rand() % 80;
-                    v = CAST_SIGN(s16, (u8 *)obj, 6);
+                    v = obj->unk4.i.hi.s;
                     if ((rand() & 1) != 0) {
                         w3 = v + d;
                     } else {
@@ -3960,7 +3960,7 @@ void func_8017EBE8(s32 p) {
                     }
                     obj->unk4.i.hi.u = w3;
                     d = rand() % 144;
-                    v = CAST_SIGN(s16, (u8 *)obj, 0xE);
+                    v = obj->unkC.i.hi.s;
                     if ((rand() & 1) != 0) {
                         w4 = v + d;
                     } else {
@@ -4922,15 +4922,15 @@ void func_80180700(s32 a0, s16 *a1, s16 a2, s16 a3)
     m = D_800AE620;
     self = guess_SpawnActor(a2, a3, a0);
     if (self != 0) {
-        CAST_SIGN(s16, (u8 *)self, 6) += *a1 + (rand() & 0x3F) - 0x1F;
-        CAST_SIGN(s16, (u8 *)self, 10) += a1[1] + (rand() & 0x3F) - 0x1F;
-        CAST_SIGN(s16, (u8 *)self, 14) += a1[2];
+        self->unk4.i.hi.s += *a1 + (rand() & 0x3F) - 0x1F;
+        self->unk8.i.hi.s += a1[1] + (rand() & 0x3F) - 0x1F;
+        self->unkC.i.hi.s += a1[2];
         RotMatrixY(a1[3], &m);
         ApplyMatrixLV((s32)&m, (s32)&D_801AD3CC, (s32)out);
         t = out[0];
         self->unk14.val = -0x100000;
-        CAST_WIDTH(s32, (u8 *)self, 0x10) = t;
-        CAST_WIDTH(s32, (u8 *)self, 0x18) = out[2];
+        self->unk10.val = t;
+        self->unk18.val = out[2];
     }
 }
 

@@ -3845,8 +3845,8 @@ extern u8 D_800A5E95;
 extern u8 D_800A5E96;
 
 void func_80183B64(Unkstruct_80126B58 *a0) {
-    CAST_ALIAS(u16, (s32)a0, 0x20E) = D_800A5E94 << 8;
-    CAST_ALIAS(u16, (s32)a0, 0x210) = D_800A5E95 << 8;
+    { u16 *q = &a0->unk20E.u; *q = D_800A5E94 << 8; }
+    { u16 *q = &a0->unk210.u; *q = D_800A5E95 << 8; }
     a0->unk212.u = D_800A5E96 << 8;
 }
 
@@ -5041,7 +5041,7 @@ void func_80185EC8(void) {
     ptr = func_8012E504(0, 0x29);
     if (ptr != 0) {
         guess_RequestSound(4, 0x4DF);
-        CAST_ALIAS(s16, (u8 *)ptr, 0xA) = -0x1B26;
+        ptr->unk8.i.hi.s = -0x1B26;
         ptr->unkC.i.hi.u = 0x1C59;
         ptr->unk4.i.hi.u = 0;
         ptr->unk2.s = 0xE;
@@ -5702,7 +5702,7 @@ void func_80187558(Unkstruct_801202A0 *arg0)
     s2 = 0;
 
     do {
-        t = CAST_SIGN(s16, (u8 *)arg0, 6);
+        t = arg0->unk4.i.hi.s;
         spr.unk0.s = (i & 1) ? (t + 0x20) : (t - 0x20);
         spr.unk2.s = arg0->unk8.i.hi.u - s2;
         spr.unk6.s = 0x4D;

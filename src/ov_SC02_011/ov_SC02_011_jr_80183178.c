@@ -984,7 +984,7 @@ void func_80184964(s32 a0) {
     func_80143BDC(pos);
     hit = func_80143BDC(pos);
     if (hit != 0) {
-        ptr = CAST_SIGN(u32, (u8 *)hit, 0xCC);
+        ptr = (u32)hit->unkCC.val;
         ((Unkstruct_800B5BD8 *)ptr)->head.unk18.w.unk1A.s = 0x6000;
         ((Unkstruct_800B5BD8 *)ptr)->head.unk18.w.unk18.s = 0x6000;
     }
@@ -2090,7 +2090,7 @@ void func_80185FA0(s32 param_1)
             }
             q->unk34.i.lo.u = sVar1 + 0x1000;
             q->unk14.val.s = 0xFFFE0000;
-            CAST_WIDTH(s32, (u8 *)q, 0x18) = 0xFFFD0000;
+            q->unk18.val.s = 0xFFFD0000;
         }
         iVar5 += 0x18;
     } while (iVar5 < 0x49);

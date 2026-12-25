@@ -1749,7 +1749,7 @@ void func_80131340(Unkstruct_801202A0 *a0)
     s32 temp;
     s32 var_a1;
 
-    if (CAST_SIGN(s16, (u8 *)a0, 0xA) >= 0x10) {
+    if (a0->unk8.i.hi.s >= 0x10) {
         func_801319E0(a0);
         return;
     }
@@ -1763,7 +1763,7 @@ void func_80131340(Unkstruct_801202A0 *a0)
         sp10 = D_80186FD4;
     }
 
-    if (CAST_WIDTH(s32, (u8 *)a0, 0x10) != 0 || CAST_WIDTH(s32, (u8 *)a0, 0x18) != 0) {
+    if (a0->unk10.val != 0 || a0->unk18.val != 0) {
         var_a1 = guess_LookupIdValue(a0->unkBC, 0x19);
         if (var_a1 == 0) {
             var_a1 = 0x50;
@@ -1806,8 +1806,8 @@ void func_80131340(Unkstruct_801202A0 *a0)
         }
         D_801D94A8 = ((s32 (*)(void *, s32))func_8012CC64)(a0, (s32)&sp10);
         if (D_801D94A8 & 0x8000) {
-            CAST_WIDTH(s32, (u8 *)a0, 0x18) = 0;
-            CAST_WIDTH(s32, (u8 *)a0, 0x10) = 0;
+            a0->unk18.val = 0;
+            a0->unk10.val = 0;
         }
         if (D_801D94A8 & 0x4000) {
             guess_ClearVelocityAndSetGravity(a0);
@@ -1823,8 +1823,8 @@ void func_80131340(Unkstruct_801202A0 *a0)
         } else if (D_801D94A8 & 0x8000) {
             a0->unkC2.u = 2;
             a0->unk1C.s = 0;
-            CAST_WIDTH(s32, (u8 *)a0, 0x18) = 0;
-            CAST_WIDTH(s32, (u8 *)a0, 0x10) = 0;
+            a0->unk18.val = 0;
+            a0->unk10.val = 0;
         }
         break;
 
@@ -1840,8 +1840,8 @@ void func_80131340(Unkstruct_801202A0 *a0)
         D_801D94AC = a0->unk14.val;
         D_801D94A8 = ((s32 (*)(void *, s32))func_8012CC64)(a0, (s32)&sp10);
         if (D_801D94A8 & 0x8000) {
-            CAST_WIDTH(s32, (u8 *)a0, 0x18) = 0;
-            CAST_WIDTH(s32, (u8 *)a0, 0x10) = 0;
+            a0->unk18.val = 0;
+            a0->unk10.val = 0;
         }
         if (D_801D94A8 & 0x4000) {
             guess_ClearVelocityAndSetGravity(a0);
@@ -1860,19 +1860,19 @@ void func_80131340(Unkstruct_801202A0 *a0)
             a0->unkC2.u = 3;
             a0->unk1C.s = 0;
             ((Unkstruct_8001C9D0 *)a0->unk20.val)->head.unk10.w.unk10.u = 0;
-            CAST_WIDTH(s32, (u8 *)a0, 0x18) = 0;
-            CAST_WIDTH(s32, (u8 *)a0, 0x10) = 0;
+            a0->unk18.val = 0;
+            a0->unk10.val = 0;
         }
         break;
 
     case 3:
-        CAST_WIDTH(s32, (u8 *)a0, 0x10) = CAST_WIDTH(s32, (u8 *)a0, 0x10) * 15 / 16;
-        CAST_WIDTH(s32, (u8 *)a0, 0x18) = CAST_WIDTH(s32, (u8 *)a0, 0x18) * 15 / 16;
+        a0->unk10.val = a0->unk10.val * 15 / 16;
+        a0->unk18.val = a0->unk18.val * 15 / 16;
         if (a0->unkC3 & 1) {
             D_801D94A8 = ((s32 (*)(void *))func_8012CBA4)(a0);
             if (D_801D94A8 & 0x8000) {
-                CAST_WIDTH(s32, (u8 *)a0, 0x18) = 0;
-                CAST_WIDTH(s32, (u8 *)a0, 0x10) = 0;
+                a0->unk18.val = 0;
+                a0->unk10.val = 0;
             }
             if (guess_HandleActorEventDefault(a0, D_801D94A8) == 1) {
                 return;
@@ -1884,8 +1884,8 @@ void func_80131340(Unkstruct_801202A0 *a0)
         } else {
             D_801D94A8 = ((s32 (*)(void *))func_8012CBF4)(a0);
             if (D_801D94A8 & 0x8000) {
-                CAST_WIDTH(s32, (u8 *)a0, 0x18) = 0;
-                CAST_WIDTH(s32, (u8 *)a0, 0x10) = 0;
+                a0->unk18.val = 0;
+                a0->unk10.val = 0;
             }
             if (D_801D94A8 & 0x4000) {
                 guess_ClearVelocityAndSetGravity(a0);
@@ -1897,8 +1897,8 @@ void func_80131340(Unkstruct_801202A0 *a0)
                 }
                 a0->unkC3 |= 1;
             } else if (D_801D94A8 & 0x8000) {
-                CAST_WIDTH(s32, (u8 *)a0, 0x18) = 0;
-                CAST_WIDTH(s32, (u8 *)a0, 0x10) = 0;
+                a0->unk18.val = 0;
+                a0->unk10.val = 0;
             }
         }
         if ((a0->unk1C.s & 3) == 3) {
@@ -1923,8 +1923,8 @@ void func_80131340(Unkstruct_801202A0 *a0)
     case 4:
         D_801D94A8 = ((s32 (*)(void *))func_8012CBA4)(a0);
         if (D_801D94A8 & 0x8000) {
-            CAST_WIDTH(s32, (u8 *)a0, 0x18) = 0;
-            CAST_WIDTH(s32, (u8 *)a0, 0x10) = 0;
+            a0->unk18.val = 0;
+            a0->unk10.val = 0;
         }
         if (D_801D94A8 & 0x2000) {
             if (guess_HandleActorEventDefault(a0, D_801D94A8) == 1) {

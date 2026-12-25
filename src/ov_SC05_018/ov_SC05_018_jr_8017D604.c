@@ -4554,9 +4554,9 @@ void func_801809B8(s32 arg0, s32 arg1, s32 arg2)
     if (res->unk20.val != 0) {
         ((Unkstruct_800B5BD8 *)res->unk20.val)->head.unk2C.u = 0xC010;
     }
-    CAST_WIDTH(s32, (u8 *)res, 0x10) = (rand() & 0x7FFF) * 8 - 0x20000;
+    res->unk10.val.s = (rand() & 0x7FFF) * 8 - 0x20000;
     res->unk14.val.s = (rand() & 0x7FFF) * 4 - 0x60000;
-    CAST_WIDTH(s32, (u8 *)res, 0x18) = (rand() & 0x7FFF) * 8 - 0x20000;
+    res->unk18.val.s = (rand() & 0x7FFF) * 8 - 0x20000;
     res->unk34.i.lo.u = 0x3001;
     *(s32 *)(res->unk20.val + 4) |= 0x50000000;
     tbl = (s32)D_8018A9A4 + arg1 * 8;

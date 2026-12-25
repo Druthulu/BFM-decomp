@@ -30,7 +30,7 @@ s32 func_80180D38(Unkstruct_801202A0 *a0)
         }
     hit:
         D_801E7010 = st;
-        D_801E7012 = CAST_ALIAS(u16, (s32)p, 0x34);
+        { u16 *q = &p->unk34.u; D_801E7012 = *q; }
         CAST_ALIAS(Unkstruct_801202A0 *, (u8 *)a0, 0x64)->unk2.s = 10;
         break;
     default:

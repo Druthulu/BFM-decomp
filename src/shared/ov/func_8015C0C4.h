@@ -7,8 +7,8 @@ extern SVECTOR D_801152B0;
 extern s16 D_801152B4;
 void func_8015C0C4(Unkstruct_80126B58 *a0) {
     s32 t = D_801152B0.vx << 6;
-    CAST_ALIAS(s32, (u8 *)a0, 0x238) = 0x80000;
-    CAST_ALIAS(s32, (u8 *)a0, 0x234) = t;
+    { s32 *q = &a0->unk238.val; *q = 0x80000; }
+    { s32 *q = &a0->unk234.val; *q = t; }
     a0->unk23C = D_801152B4 << 6;
     guess_SetAnim(a0, 0x11);
     func_801553A8((s32 *)a0);

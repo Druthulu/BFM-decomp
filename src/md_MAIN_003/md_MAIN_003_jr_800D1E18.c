@@ -447,7 +447,7 @@ found:
         u16 g;
         ret = (s32)st.addr;
         g = (u16)D_800D9488;
-        CAST_ALIAS(u16, (u8 *)arg0, 0x24) = t;
+        { s16 *q = &arg0->f24; *q = t; }
         arg0->f1C = t;
         arg0->f26 = g;
         arg0->f1E = g;

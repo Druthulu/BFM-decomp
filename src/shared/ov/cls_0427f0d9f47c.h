@@ -9,8 +9,8 @@ void SHARED_FN() {
 
     v1 = (Unkstruct_801202A0 *)func_8012E544(0x29A);
     if (v1 != 0) {
-        CAST_ALIAS(s16, (u8 *)v1, 6) = -0x180;
-        CAST_ALIAS(s16, (u8 *)v1, 10) = -0x380;
+        v1->unk4.i.hi.s = -0x180;
+        v1->unk8.i.hi.s = -0x380;
         v1->unkC.i.hi.u = 0x6A0;
     }
 }

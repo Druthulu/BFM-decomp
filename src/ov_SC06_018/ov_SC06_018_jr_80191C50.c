@@ -3291,23 +3291,23 @@ void func_80192768(s32 arg0) {
             guess_RequestSound(0xAD6, 0);
             p = guess_SpawnActor(0x33, 3, arg0);
             if (p != 0) {
-                CAST_ALIAS(s16, (u8 *)p, 0x12) = -3;
+                p->unk10.i.hi.s = -3;
                 p->unk14.i.hi.s = -0x10;
-                CAST_ALIAS(s16, (u8 *)p, 0x1A) = -4;
+                p->unk18.i.hi.s = -4;
                 p->unk4.i.hi.u = p->unk4.i.hi.u - 0x140;
             }
             p = guess_SpawnActor(0x33, 2, arg0);
             if (p != 0) {
                 p->unk10.i.hi.u = 3;
                 p->unk14.i.hi.s = -0x10;
-                CAST_ALIAS(s16, (u8 *)p, 0x1A) = -4;
+                p->unk18.i.hi.s = -4;
                 p->unk4.i.hi.u = p->unk4.i.hi.u - 0x140;
             }
             p = guess_SpawnActor(0x32, 2, arg0);
             if (p != 0) {
                 p->unk10.i.hi.u = 0;
                 p->unk14.i.hi.s = -0x10;
-                CAST_ALIAS(s16, (u8 *)p, 0x1A) = -4;
+                p->unk18.i.hi.s = -4;
                 p->unk4.i.hi.u = p->unk4.i.hi.u - 0x140;
             }
             i = 0;
@@ -3471,23 +3471,23 @@ void func_80192B60(void *arg) {
 
             e = guess_SpawnActor(0x33, 3, (s32)p);
             if (e != 0) {
-                CAST_ALIAS(s16, (u8 *)e, 0x12) = -3;
+                e->unk10.i.hi.s = -3;
                 e->unk14.i.hi.s = -0x10;
-                CAST_ALIAS(s16, (u8 *)e, 0x1A) = -4;
+                e->unk18.i.hi.s = -4;
                 e->unk4.i.hi.u = e->unk4.i.hi.u + 0x140;
             }
             e = guess_SpawnActor(0x33, 2, (s32)p);
             if (e != 0) {
                 e->unk10.i.hi.u = 3;
                 e->unk14.i.hi.s = -0x10;
-                CAST_ALIAS(s16, (u8 *)e, 0x1A) = -4;
+                e->unk18.i.hi.s = -4;
                 e->unk4.i.hi.u = e->unk4.i.hi.u + 0x140;
             }
             e = guess_SpawnActor(0x32, 2, (s32)p);
             if (e != 0) {
                 e->unk10.i.hi.u = 0;
                 e->unk14.i.hi.s = -0x10;
-                CAST_ALIAS(s16, (u8 *)e, 0x1A) = -4;
+                e->unk18.i.hi.s = -4;
                 e->unk4.i.hi.u = e->unk4.i.hi.u + 0x140;
             }
 

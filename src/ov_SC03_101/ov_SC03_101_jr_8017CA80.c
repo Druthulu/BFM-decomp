@@ -4114,7 +4114,7 @@ void func_801801FC(s32 a0) {
     ((RenderHead *)*(u32 *)(a1 + 0x20))->unk10.w.unk14.u += ((Unkstruct_801202A0 *)a1)->extD.kSC03_101_8017FEE0.unk102.u;
 
     if (((Unkstruct_801202A0 *)a1)->extD.kSC03_101_8017FEE0.unk100 != 0 && ((Unkstruct_801202A0 *)a1)->unk74 != 0) {
-        CAST_SIGN(u16, (s32)guess_g_PlayerModelPtr, 0x12) += ((Unkstruct_801202A0 *)a1)->extD.kSC03_101_8017FEE0.unk100;
+        guess_g_PlayerModelPtr->head.unk10.w.unk12.u += ((Unkstruct_801202A0 *)a1)->extD.kSC03_101_8017FEE0.unk100;
     }
 }
 

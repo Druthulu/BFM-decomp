@@ -545,7 +545,7 @@ void func_800CBEC0(Unkstruct_80126B58 *arg0)
     }
     func_800CBF80(arg0);
     w = arg0->unk60.u - 0x100;
-    CAST_ALIAS(u16, (u8 *)arg0, 0x60) = w;
+    { u16 *q = &arg0->unk60.u; *q = w; }
     if (guess_g_FrameCounter & 1) {
         r = (s16)w / 2;
     } else {

@@ -3792,7 +3792,7 @@ void func_8017ECAC(void *param_1)
     ptr = func_8014C168(&guess_g_PlayerActor, 0x3D);
     *(s16 *)&D_801274E8 = ptr->unk4.i.hi.u;
     D_801274EA = ptr->unk8.i.hi.u;
-    D_801274EC = CAST_ALIAS(u16, (u8 *)ptr, 0xE);
+    { u16 *q = &ptr->unkC.i.hi.u; D_801274EC = *q; }
     func_8017EDF8(param_1, &D_801274E8);
 }
 
@@ -5327,8 +5327,8 @@ extern s16 D_801E4C54;
 void func_80181270(s32 a0) {
     Unkstruct_801202A0 *v0 = func_8014C168(a0, 0x42);
     D_801E4C50 = v0->unk4.i.hi.u;
-    D_801E4C52 = CAST_ALIAS(u16, (u8 *)v0, 0xA);
-    D_801E4C54 = CAST_ALIAS(u16, (u8 *)v0, 0xE);
+    { u16 *q = &v0->unk8.i.hi.u; D_801E4C52 = *q; }
+    { u16 *q = &v0->unkC.i.hi.u; D_801E4C54 = *q; }
 }
 
 

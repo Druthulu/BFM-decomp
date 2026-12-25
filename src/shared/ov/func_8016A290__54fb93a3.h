@@ -23,8 +23,8 @@ void func_8016A290(Unkstruct_8011D030 *param_1, SVECTOR *param_2, SVECTOR *param
     center.vz = (param_2->vz + param_3->vz) >> 1;
     ((void(*)(void *, void *, void *))guess_ObjRotTransSV)(iVar3, &center, &center);
 
-    CAST_ALIAS(u16, (u8 *)param_1, 0x6) = center.vx;
-    CAST_ALIAS(u16, (u8 *)param_1, 0xA) = center.vy;
+    param_1->unk4.i.hi.u = center.vx;
+    param_1->unk8.i.hi.u = center.vy;
     param_1->unkC.i.hi.u = center.vz;
     func_800D20C0(&center, &diff, 8);
     func_80017E68(&center, &mtx);

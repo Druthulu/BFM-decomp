@@ -261,7 +261,7 @@ void func_800CF290(void) {
     }
     c64 = 0x64;
     p0->code = c64;
-    CAST_ALIAS(s16, (u8 *)p0, 0xC) = -0x100;
+    { s16 *q = &p0->x0; *q = -0x100; }
     c = D_800D3C10_b;
     n <<= 14;
     c7840 = 0x7840;

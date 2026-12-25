@@ -606,14 +606,14 @@ void func_80010F80(void) {
         func_80011B7C(0);
         func_8001C044();
         func_80015310();
-        if (CAST_SIGN(s16, (u8 *)p, 0xA3B8) == 4) {
+        if ((s16)p->unkA3B8 == 4) {
             p->unkA434 = 1;
             func_80011818(0xF);
-        } else if (CAST_SIGN(s16, (u8 *)p, 0xA3B8) < 2) {
+        } else if ((s16)p->unkA3B8 < 2) {
             p->unkA3D8 = 0x3005;
             p->unkA3DA = 0x3000;
             func_80029514(D_800629C8);
-            if (CAST_SIGN(s16, (u8 *)p, 0xA3B8) == 1) {
+            if ((s16)p->unkA3B8 == 1) {
                 func_80011818(0xA);
                 func_80011B7C(0xB);
             } else {

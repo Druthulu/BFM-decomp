@@ -57,7 +57,7 @@ s32 func_80146128(void)
     D_801152B8 = 0;
     D_8012693A = 0;
     if (D_80078EC1 == 0x10 && D_80078EC8 != 0) {
-        CAST_ALIAS(u16, (s32)p, 2) = 6;
+        { u16 *q = &p->head.unk2.u; *q = 6; }
         D_80126B9C |= 0x800;
     } else {
         p->head.unk2.u = 1;

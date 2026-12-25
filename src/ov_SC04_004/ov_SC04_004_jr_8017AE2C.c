@@ -4428,7 +4428,7 @@ void func_8017DF10(Unkstruct_8011D030 *param_1)
             prim.unk0.v1.unk0.v1.unk0[0].vz = prim.unk0.v1.unk0.v1.unk0[2].vz = (s8)*p++;
             prim.unk0.v1.unk0.v1.unk0[1].vx = prim.unk0.v1.unk0.v1.unk0[3].vx = (s8)*p++;
             prim.unk0.v1.unk0.v1.unk0[1].vz = prim.unk0.v1.unk0.v1.unk0[3].vz = (s8)*p--;
-            prim.unk0.v1.unk0.v1.unk0[0].vy = prim.unk0.v1.unk0.v1.unk0[1].vy = CAST_SIGN(u16, (u8 *)param_1, 0x2A);
+            prim.unk0.v1.unk0.v1.unk0[0].vy = prim.unk0.v1.unk0.v1.unk0[1].vy = param_1->unk24.w.unk2A.u;
             guess_AddPolyG4(&prim, &mtx);
             i++;
         } while (i < 0x14);
@@ -6965,8 +6965,8 @@ void func_801821E0(s32 param_1)
             RotMatrixY(s2, &m);
             SetRotMatrix(&m);
             RotTransSV(D_80192EB4, &v, &out);
-            CAST_ALIAS(u16, (u8 *)s0, 0x6) = *(u16 *)&v.vx;
-            CAST_ALIAS(u16, (u8 *)s0, 0xA) = *(u16 *)&v.vy;
+            { u16 *q = &s0->unk4.i.hi.u; *q = *(u16 *)&v.vx; }
+            { u16 *q = &s0->unk8.i.hi.u; *q = *(u16 *)&v.vy; }
             s0->unkC.i.hi.u = *(u16 *)&v.vz;
             ApplyRotMatrixLV(D_80192EBC, (void *)(param_1 + 0x10));
             s0->unk34.val.s = 0x4000;

@@ -134,7 +134,7 @@ void func_800CB0B0(Unkstruct_80126B58 *arg) {
     func_800CB6A0(arg, sp10, sp18, 1);
     func_800CB6A0(arg, sp10, sp18, 0);
     func_800CB964(arg, sp10, sp18);
-    if (CAST_SIGN(s16, (u8 *)arg, 0x234) != 0x2000) {
+    if ((s16)arg->unk234.i.lo != 0x2000) {
         temp = arg->unk238.i.lo + 0x100;
         cur = *(volatile u16 *)((u8 *)arg + 0x234) + temp;
         arg->unk234.i.lo = cur;
@@ -584,7 +584,7 @@ void func_800CBCD4(Ent_80164930_80164930 *s0) {
         D_800CC13C->vx = s0->unk4.i.hi.u;
         D_800CC13C->vy = s0->unk8.i.hi.u;
         D_800CC140[0] = s0->unkC.i.hi.u;
-        D_800CC140[1] = CAST_ALIAS(u16, (u8 *)s1, 0x14);
+        D_800CC140[1] = s1->head.unk10.w.unk14.u;
     } else {
         v0 = s0->unk54;
         v0 = (v0 - 1) << 4;

@@ -3621,7 +3621,7 @@ void func_8017C6F4(Unkstruct_80126B58 *arg0, s32 arg1) {
     extern u8 D_80184A68[];
     s16 temp;
 
-    temp = CAST_SIGN(u16, (u8 *)arg0, 0x20C) + D_80184A68[arg1];
+    temp = arg0->unk20C.u + D_80184A68[arg1];
     arg0->unk20C.s = temp;
     if (temp > 0x60) {
         arg0->unk20C.s = 0x60;

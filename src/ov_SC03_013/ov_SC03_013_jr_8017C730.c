@@ -4049,7 +4049,7 @@ void func_8017F85C(void *a0)
 
         if (s1 != 0) {
             if ((guess_TestGameFlag(s1) & 0xFF) == 0) {
-                CAST_WIDTH(s32, (u8 *)s0, 4) |= 0x80000000;
+                s0->head.unk4.s |= 0x80000000;
             }
         }
 
