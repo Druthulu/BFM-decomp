@@ -1,0 +1,51 @@
+SOURCE, by region of the file (each file once): files raw_lines blank_lines extern_lines extern_lines_indented extern_lines_open lines_parsed lines_unparsed lines_comment lines_preprocessor statements decl_func decl_data decl_file decl_block
+  main          86 35534 5070 3162 244 11 3035 0 0 127 3050 1227 1823 2801 249
+  resident       3 4351 451 814 129 0 814 0 0 0 815 445 370 685 130
+  md_*          87 57587 10573 9704 3185 5 9704 0 0 0 9726 5584 4142 6564 3162
+  ov_MAIN       23 70585 7438 44335 1808 0 44191 0 144 0 44231 36252 8114 42394 1972
+  ov_SC01      299 692031 59858 426395 10415 3 426386 0 9 0 426618 327836 99522 416538 10820
+  ov_SC02      464 1099384 109547 641263 18512 0 641102 0 161 0 641460 494058 148623 623385 19296
+  ov_SC03     1439 3363812 318289 2033852 54030 2 2033659 0 193 0 2034730 1568947 469375 1982248 56074
+  ov_SC04      480 1086029 108292 647864 16938 2 647841 0 23 0 648172 498205 151056 631754 17507
+  ov_SC05      431 961439 92195 590135 14759 0 590120 0 15 0 590403 455094 136266 576147 15213
+  ov_SC06      564 1347391 124958 799673 20926 5 799652 0 19 2 800075 616273 185214 779776 21711
+  ov_SC07      249 591738 61725 354172 12426 2 354162 0 9 1 354365 278187 76672 342111 12748
+  shared      6279 101979 3468 13878 2872 0 13878 0 0 0 13957 8721 5331 11080 2972
+  include        5 6122 863 3 0 0 3 0 0 0 3 3 0 3 0
+  total      10409 9417982 902727 5565250 156244 30 5564547 0 573 130 5567605 4290832 1286508 5415486 161854
+accounting: extern_lines 5565250 = parsed 5564547 + unparsed 0 + comment 573 + preprocessor 130: closes
+listed in unparsed.txt: comment 573, preprocessor 130
+extern statements not at a line start: 3052; prototypes without extern: 845
+declared names 5577340 vs type_census rows 4292065 fn + 1080211 data = 5372276
+  statements it has no row for, by shape: asm label with an offset 11, function-pointer object 194265, inline struct body 148, other 1, parentheses in the parameter list 2949, several declarators 2116
+files in no .d: 0
+RANGES (ELF sections): main (one span) 0x80010000-0x800C6D10, resident 0x800CEDF8-0x80128154; 216 other images, union 0x800CAE08-0x800CEDF4, 0x800CEDF8-0x800ECA14, 0x80128158-0x801F9F58
+SYMBOLS, by region of the binary (one record per symbol per binary): binaries | source dirs | records | func | data | shared | binary | binary, fleet disagrees | disagree | identity main | identity resident | identity unowned | identity binary | identity binary other-image | identity noaddr | noaddr binary | noaddr disagree
+  main         1 |    1 | 1285 | 622 | 663 | 1199 | 48 | 45 | 38 | 1231 | 21 | 30 | 0 | 3 | 0 | 0 | 0
+  resident     1 |    1 | 311 | 169 | 142 | 249 | 56 | 37 | 6 | 109 | 166 | 17 | 0 | 19 | 0 | 0 | 0
+  md_*        75 |   75 | 6255 | 3337 | 2918 | 1121 | 5069 | 781 | 63 | 1113 | 818 | 3 | 2747 | 1572 | 2 | 2 | 0
+  ov_MAIN      1 |    1 | 4114 | 2657 | 1457 | 765 | 3196 | 127 | 147 | 400 | 583 | 2 | 3114 | 9 | 6 | 6 | 0
+  ov_SC01     11 |   10 | 45536 | 28488 | 17048 | 8428 | 34885 | 1365 | 2182 | 4401 | 6463 | 24 | 34508 | 99 | 41 | 41 | 0
+  ov_SC02     17 |   16 | 72628 | 45599 | 27029 | 13037 | 56194 | 2071 | 3324 | 6846 | 9924 | 36 | 55576 | 173 | 73 | 73 | 0
+  ov_SC03     51 |   49 | 214754 | 135382 | 79372 | 38923 | 165601 | 6205 | 10016 | 20437 | 29648 | 104 | 163848 | 503 | 214 | 214 | 0
+  ov_SC04     18 |   17 | 75412 | 47567 | 27845 | 13773 | 58014 | 2174 | 3559 | 7241 | 10476 | 36 | 57397 | 196 | 66 | 66 | 0
+  ov_SC05     15 |   15 | 61744 | 39115 | 22629 | 11434 | 47325 | 1807 | 2934 | 5983 | 8727 | 30 | 46801 | 152 | 51 | 51 | 0
+  ov_SC06     19 |   19 | 79628 | 49975 | 29653 | 14495 | 61282 | 2269 | 3776 | 7626 | 11019 | 44 | 60693 | 171 | 75 | 74 | 1
+  ov_SC07      9 |    9 | 36931 | 23400 | 13531 | 6875 | 28302 | 1112 | 1730 | 3631 | 5215 | 19 | 27959 | 83 | 24 | 24 | 0
+  total      218 |  213 | 598598 | 376311 | 222287 | 110299 | 459972 | 17993 | 27775 | 59018 | 83060 | 345 | 452643 | 2980 | 552 | 551 | 1
+DISAGREE causes (27775 records with an address): primary | applies
+  ledgered-lie         3099 |     3099
+  asm-alias            5499 |     5504
+  file-local-type       147 |      150
+  block-scope         11294 |    14322
+  array-or-scalar      2138 |     6325
+  width-sign           1755 |    11806
+  wave-type            2805 |    10343
+  void-return           139 |      259
+  arity                   2 |      154
+  array-length            0 |        0
+  qualifier             561 |      714
+  kr-empty              336 |     3540
+  other                   0 |        0
+FLEET objects (each once): main: disagrees inside a binary 89, main: one per binary, differs across 43, main: one type 1567, resident: disagrees inside a binary 129, resident: one per binary, differs across 25, resident: one type 732, unowned: disagrees inside a binary 4, unowned: one type 53
+ALSO: (symbol, TU) pairs declared in the .c 5062278; (symbol, TU) pairs declared in the .c and not used by the TU 4639250; definition kr-only 7352; definition no 14467; definition none in C 233927; definition yes 342852; disagree among noaddr 1; ledgered 7354; open dims 1153; records cast by some TU 124682; types unresolved 0

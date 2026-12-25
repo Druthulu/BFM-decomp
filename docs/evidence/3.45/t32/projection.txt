@@ -1,0 +1,141 @@
+decl_census --project: src/ now, with the declarations in headers, and with the private copies shared (a PROJECTION: nothing was compiled)
+states: headers-stay = disagreeing symbols stay in the files that use them; headers-settled = arity, array-length, kr-empty, qualifier, void-return, wave-type settled in the header too;
+  dedupe-low = headers-stay + the classes whose every other copy is same-text or type-only, no declaration conflict; dedupe-high = headers-settled + every such copy
+blank rule: a run of blank lines a removed declaration stood in or beside becomes one blank line; `blank collapsed` is its whole effect
+region = where the file is; a source dir's projected header counts in its region, the fleet header and new shared bodies in `shared`
+
+[now] lines = data + proto + blank + comment + code + preproc | declaration lines: in .c, in shared bodies' .h, in projected headers | per .c: median, max | private copies
+  main         35534 = 1808 + 1243 + 5070 + 3782 + 23429 + 202 | 3051 0 0 | 0 1500 | 4
+  resident      4351 = 369 + 445 + 451 + 1164 + 1860 + 62 | 814 0 0 | 250 363 | 5
+  md_*         57587 = 4120 + 5589 + 10573 + 2153 + 33846 + 1306 | 9709 0 0 | 79 1435 | 98
+  ov_MAIN      70585 = 7939 + 36252 + 7438 + 2601 + 14248 + 2107 | 44191 0 0 | 1935 3851 | 49
+  ov_SC01     692031 = 98552 + 327838 + 59858 + 32374 + 150248 + 23161 | 426389 1 0 | 1161 3355 | 140
+  ov_SC02    1099384 = 147044 + 494058 + 109547 + 51136 + 259902 + 37697 | 641100 2 0 | 1135 4249 | 299
+  ov_SC03    3363812 = 464717 + 1568949 + 318289 + 150944 + 746090 + 114823 | 2033666 0 0 | 1132 4190 | 814
+  ov_SC04    1086029 = 149636 + 498208 + 108292 + 51059 + 237967 + 40867 | 647844 0 0 | 1108 4302 | 247
+  ov_SC05     961439 = 135026 + 455094 + 92195 + 43178 + 200445 + 35501 | 590120 0 0 | 1132 3460 | 211
+  ov_SC06    1347391 = 183379 + 616278 + 124958 + 63062 + 315894 + 43820 | 799657 0 0 | 1132 3672 | 250
+  ov_SC07     591738 = 75975 + 278189 + 61725 + 24863 + 131045 + 19941 | 354164 0 0 | 1132 4113 | 187
+  shared      101979 = 5160 + 8719 + 3468 + 12056 + 72481 + 95 | 0 13879 0 | 0 0 | 0
+  total      9411860 = 1273725 + 4290862 + 901864 + 438372 + 2187455 + 319582 | 5550705 13882 0 | 1030 4302 | 2304
+
+[headers-stay] lines = data + proto + blank + comment + code + preproc | declaration lines: in .c, in shared bodies' .h, in projected headers | per .c: median, max | private copies
+  main         31848 = 232 + 44 + 4069 + 3783 + 23429 + 291 | 228 0 48 | 0 108 | 4
+  resident      3527 = 40 + 33 + 360 + 1165 + 1860 + 69 | 23 0 50 | 7 13 | 5
+  md_*         50861 = 2616 + 2472 + 8006 + 2228 + 33846 + 1693 | 203 0 4885 | 0 31 | 98
+  ov_MAIN      28032 = 1175 + 1389 + 6484 + 2602 + 14248 + 2134 | 474 0 2090 | 11 101 | 49
+  ov_SC01     283123 = 13285 + 13927 + 49780 + 32384 + 150248 + 23499 | 5619 0 21593 | 11 92 | 140
+  ov_SC02     483401 = 21860 + 22908 + 89356 + 51152 + 259902 + 38223 | 8930 1 35837 | 11 114 | 299
+  ov_SC03    1406210 = 64474 + 69170 + 259025 + 150993 + 746090 + 116458 | 26664 0 106980 | 11 107 | 814
+  ov_SC04     464349 = 21830 + 24081 + 87980 + 51076 + 237967 + 41415 | 8946 0 36965 | 11 188 | 247
+  ov_SC05     394408 = 18819 + 20955 + 75004 + 43193 + 200445 + 35992 | 7826 0 31948 | 11 84 | 211
+  ov_SC06     578130 = 25415 + 27104 + 102176 + 63081 + 315894 + 44460 | 10800 0 41719 | 11 129 | 250
+  ov_SC07     252486 = 11532 + 12511 + 52300 + 24872 + 131045 + 20226 | 4924 0 19119 | 11 143 | 187
+  shared       91521 = 2343 + 1097 + 3444 + 12057 + 72481 + 99 | 0 1131 2309 | 0 0 | 0
+  total      4067896 = 183621 + 195691 + 737984 + 438586 + 2187455 + 324559 | 74637 1132 303543 | 10 188 | 2304
+
+[headers-settled] lines = data + proto + blank + comment + code + preproc | declaration lines: in .c, in shared bodies' .h, in projected headers | per .c: median, max | private copies
+  main         31780 = 203 + 36 + 4038 + 3783 + 23429 + 291 | 184 0 55 | 0 84 | 4
+  resident      3527 = 40 + 33 + 360 + 1165 + 1860 + 69 | 23 0 50 | 7 13 | 5
+  md_*         50834 = 2614 + 2462 + 7991 + 2228 + 33846 + 1693 | 187 0 4889 | 0 31 | 98
+  ov_MAIN      28015 = 1179 + 1375 + 6477 + 2602 + 14248 + 2134 | 446 0 2108 | 11 88 | 49
+  ov_SC01     282623 = 13214 + 13743 + 49535 + 32384 + 150248 + 23499 | 5099 0 21858 | 11 67 | 140
+  ov_SC02     482633 = 21747 + 22643 + 88966 + 51152 + 259902 + 38223 | 8111 1 36278 | 11 110 | 299
+  ov_SC03    1403982 = 64140 + 68398 + 257903 + 150993 + 746090 + 116458 | 24234 0 108304 | 11 97 | 814
+  ov_SC04     463695 = 21764 + 23855 + 87618 + 51076 + 237967 + 41415 | 8191 0 37428 | 10 177 | 247
+  ov_SC05     393845 = 18781 + 20748 + 74686 + 43193 + 200445 + 35992 | 7171 0 32358 | 11 72 | 211
+  ov_SC06     577166 = 25327 + 26758 + 101646 + 63081 + 315894 + 44460 | 9836 0 42249 | 11 122 | 250
+  ov_SC07     252188 = 11493 + 12414 + 52138 + 24872 + 131045 + 20226 | 4546 0 19361 | 11 135 | 187
+  shared       91437 = 2301 + 1058 + 3441 + 12057 + 72481 + 99 | 0 1050 2309 | 0 0 | 0
+  total      4061725 = 182803 + 193523 + 734799 + 438586 + 2187455 + 324559 | 68028 1051 307247 | 10 177 | 2304
+
+[dedupe-low] lines = data + proto + blank + comment + code + preproc | declaration lines: in .c, in shared bodies' .h, in projected headers | per .c: median, max | private copies
+  main         31848 = 232 + 44 + 4069 + 3783 + 23429 + 291 | 228 0 48 | 0 108 | 4
+  resident      3527 = 40 + 33 + 360 + 1165 + 1860 + 69 | 23 0 50 | 7 13 | 5
+  md_*         50827 = 2616 + 2472 + 8002 + 2228 + 33795 + 1714 | 203 0 4885 | 0 31 | 91
+  ov_MAIN      27925 = 1174 + 1389 + 6476 + 2602 + 14124 + 2160 | 473 0 2090 | 11 100 | 37
+  ov_SC01     283029 = 13284 + 13927 + 49760 + 32384 + 150051 + 23623 | 5618 0 21593 | 11 92 | 96
+  ov_SC02     483083 = 21859 + 22908 + 89302 + 51152 + 259426 + 38436 | 8929 1 35837 | 11 114 | 225
+  ov_SC03    1405191 = 64472 + 69170 + 258835 + 150981 + 744630 + 117103 | 26662 0 106980 | 11 106 | 595
+  ov_SC04     463942 = 21825 + 24079 + 87900 + 51073 + 237445 + 41620 | 8939 0 36965 | 11 186 | 178
+  ov_SC05     394178 = 18819 + 20955 + 74941 + 43190 + 200080 + 36193 | 7826 0 31948 | 11 84 | 144
+  ov_SC06     577848 = 25414 + 27104 + 102132 + 63078 + 315467 + 44653 | 10799 0 41719 | 11 129 | 185
+  ov_SC07     252075 = 11532 + 12511 + 52253 + 24869 + 130563 + 20347 | 4924 0 19119 | 11 143 | 136
+  shared       92867 = 2344 + 1097 + 3672 + 12282 + 73373 + 99 | 0 1132 2309 | 0 0 | 0
+  total      4066340 = 183611 + 195689 + 737702 + 438787 + 2184243 + 326308 | 74624 1133 303543 | 10 186 | 1696
+
+[dedupe-high] lines = data + proto + blank + comment + code + preproc | declaration lines: in .c, in shared bodies' .h, in projected headers | per .c: median, max | private copies
+  main         31793 = 203 + 36 + 4038 + 3783 + 23403 + 330 | 184 0 55 | 0 84 | 1
+  resident      3529 = 40 + 33 + 360 + 1165 + 1856 + 75 | 23 0 50 | 7 13 | 4
+  md_*         50766 = 2614 + 2462 + 7973 + 2228 + 33418 + 2071 | 187 0 4889 | 0 31 | 13
+  ov_MAIN      27653 = 1178 + 1375 + 6465 + 2602 + 13602 + 2431 | 445 0 2108 | 11 87 | 5
+  ov_SC01     282509 = 13213 + 13743 + 49483 + 32384 + 149862 + 23824 | 5098 0 21858 | 11 67 | 34
+  ov_SC02     481705 = 21745 + 22643 + 88825 + 51152 + 258067 + 39273 | 8109 1 36278 | 11 110 | 50
+  ov_SC03    1401976 = 64137 + 68398 + 257516 + 150981 + 741855 + 119089 | 24231 0 108304 | 11 97 | 99
+  ov_SC04     462785 = 21754 + 23853 + 87418 + 51070 + 236536 + 42154 | 8179 0 37428 | 10 175 | 39
+  ov_SC05     393438 = 18781 + 20748 + 74574 + 43190 + 199511 + 36634 | 7171 0 32358 | 11 72 | 27
+  ov_SC06     576520 = 25326 + 26758 + 101526 + 63076 + 314668 + 45166 | 9835 0 42249 | 11 122 | 48
+  ov_SC07     251140 = 11490 + 12414 + 52064 + 24864 + 128836 + 21472 | 4543 0 19361 | 11 135 | 14
+  shared       94460 = 2303 + 1058 + 3803 + 12557 + 74640 + 99 | 0 1052 2309 | 0 0 | 0
+  total      4058274 = 182784 + 193521 + 734045 + 439052 + 2176254 + 332618 | 68005 1053 307247 | 10 175 | 334
+
+now: 9411860 lines; `wc -l` over src/ counts 9411859 newlines, so 1 file(s) end without one
+
+BRIDGE from `now`, whole tree
+  headers-stay: 9411860 - unused 4874070 - moved 614748 - lines inside them 0 - blank collapsed 164308 - deduped copies 0 + include lines 4121 + header declarations 303543 + header frames 1498 (214 headers) + new shared bodies 0 (0 files) = 4067896
+    declaration lines now 5564587 = unused 4874070 + moved 614748 + disagree 74843 + label 761 + held 165 + unmatched 0 + in deduped copies 0; block-scope lines 154669 -> 31425
+    RANGE: of the moved lines, 2584 name a symbol whose definition in the same dir has another type, 3614 one with a K&R definition. If those stay in their files: 4070480 lines (the first), 4074094 (both); per-file declaration lines in .c and .h 78353 / 81967
+  headers-settled: 9411860 - unused 4874070 - moved 621438 - lines inside them 0 - blank collapsed 167493 - deduped copies 0 + include lines 4121 + header declarations 307247 + header frames 1498 (214 headers) + new shared bodies 0 (0 files) = 4061725
+    declaration lines now 5564587 = unused 4874070 + moved 621438 + disagree 68135 + label 779 + held 165 + unmatched 0 + in deduped copies 0; block-scope lines 154669 -> 30308
+    RANGE: of the moved lines, 3376 name a symbol whose definition in the same dir has another type, 5044 one with a K&R definition. If those stay in their files: 4065101 lines (the first), 4070145 (both); per-file declaration lines in .c and .h 72455 / 77499
+  dedupe-low: 9411860 - unused 4874070 - moved 614430 - lines inside them 0 - blank collapsed 164308 - deduped copies 4969 + include lines 5870 + header declarations 303543 + header frames 1498 (214 headers) + new shared bodies 1346 (219 files) = 4066340
+    declaration lines now 5564587 = unused 4874070 + moved 614430 + disagree 74830 + label 761 + held 165 + unmatched 0 + in deduped copies 331; block-scope lines 154669 -> 31412
+    RANGE: of the moved lines, 2584 name a symbol whose definition in the same dir has another type, 3614 one with a K&R definition. If those stay in their files: 4068924 lines (the first), 4072538 (both); per-file declaration lines in .c and .h 78341 / 81955
+  dedupe-high: 9411860 - unused 4874070 - moved 620752 - lines inside them 0 - blank collapsed 167493 - deduped copies 15219 + include lines 12180 + header declarations 307247 + header frames 1498 (214 headers) + new shared bodies 3023 (493 files) = 4058274
+    declaration lines now 5564587 = unused 4874070 + moved 620752 + disagree 68118 + label 773 + held 165 + unmatched 0 + in deduped copies 709; block-scope lines 154669 -> 30285
+    RANGE: of the moved lines, 3376 name a symbol whose definition in the same dir has another type, 5043 one with a K&R definition. If those stay in their files: 4061650 lines (the first), 4066693 (both); per-file declaration lines in .c and .h 72434 / 77477
+fleet header: 2309 symbols. FACTS (summed over source dirs): header symbols (rank 0) a definition in their own dir's TUs refuses: kr-only 3179; header symbols (rank 0) a definition in their own dir's TUs refuses: no 915; header symbols (rank 1) a definition in their own dir's TUs refuses: kr-only 449; header symbols (rank 1) a definition in their own dir's TUs refuses: no 887; names used as data and as a function 10; symbols no TU uses 143324
+  disagree = the symbol has no one type in a binary that uses it there; label = a used `__asm__` label declaration (its local name is the file's own);
+  held = could go, but other text stands on the line; unmatched must be 0
+ASSUMED, not measured here: an unused declaration can go without changing bytes; a header declaration meets no conflicting definition in its TUs (RANGE: what
+  that costs, their header lines left in, so slightly high); one header line per symbol; a header's types are visible where it is included; a TU gains one #include line; a type-only copy compiles from one text
+
+RETYPE COST per key (4284 objects in all). written = files that declare it + files that cast it (a parameter: a call passing a cast there) + its C definition's file, each file once;
+  rebuilt = objects whose .d closure holds a written file, the projected headers included; uses = objects that use or define it (the least a check can compile);
+  tokens = restruct._fold_files today: files holding the name at all
+  D_8011F9D0 -- T22: 2189 files planned (logs/T22.progress.md:225): tokens 2193, uses 287
+    now             written  2192 (declare 2190, cast 139, define 0, dir headers 0, fleet header 0) | rebuilt 2420
+    headers-stay    written   154 (declare 144, cast 139, define 0, dir headers 5, fleet header 0) | rebuilt 287
+    headers-settled written   154 (declare 144, cast 139, define 0, dir headers 5, fleet header 0) | rebuilt 287
+    dedupe-low      written   154 (declare 144, cast 139, define 0, dir headers 5, fleet header 0) | rebuilt 287
+    dedupe-high     written   154 (declare 144, cast 139, define 0, dir headers 5, fleet header 0) | rebuilt 287
+  func_8014C308 argument 1 -- T22: 2186 files (logs/T22.md:239): tokens 2322, uses 148
+    now             written  2186 (declare 2185, cast 8, define 1, dir headers 0, fleet header 0) | rebuilt 2422
+    headers-stay    written   152 (declare 0, cast 8, define 1, dir headers 143, fleet header 0) | rebuilt 4116 (RAISED by 1694)
+    headers-settled written   152 (declare 0, cast 8, define 1, dir headers 143, fleet header 0) | rebuilt 4116 (RAISED by 1694)
+    dedupe-low      written   152 (declare 0, cast 8, define 1, dir headers 143, fleet header 0) | rebuilt 4116 (RAISED by 1694)
+    dedupe-high     written   152 (declare 0, cast 8, define 1, dir headers 143, fleet header 0) | rebuilt 4116 (RAISED by 1694)
+  func_8014CAE4 argument 0 -- T22: 2,180 prototype lines (logs/T22.c87.md:13): tokens 2315, uses 141
+    now             written  2180 (declare 2179, cast 0, define 1, dir headers 0, fleet header 0) | rebuilt 2415
+    headers-stay    written   137 (declare 0, cast 0, define 1, dir headers 136, fleet header 0) | rebuilt 4109 (RAISED by 1694)
+    headers-settled written   137 (declare 0, cast 0, define 1, dir headers 136, fleet header 0) | rebuilt 4109 (RAISED by 1694)
+    dedupe-low      written   137 (declare 0, cast 0, define 1, dir headers 136, fleet header 0) | rebuilt 4109 (RAISED by 1694)
+    dedupe-high     written   137 (declare 0, cast 0, define 1, dir headers 136, fleet header 0) | rebuilt 4109 (RAISED by 1694)
+  D_8018FB74 in ov_SC03_003 -- the most cast global an ov_SC03 binary owns (97 casts): tokens 5, uses 2
+    now             written     5 (declare 5, cast 2, define 0, dir headers 0, fleet header 0) | rebuilt 5
+    headers-stay    written     2 (declare 2, cast 2, define 0, dir headers 0, fleet header 0) | rebuilt 2
+    headers-settled written     2 (declare 2, cast 2, define 0, dir headers 0, fleet header 0) | rebuilt 2
+    dedupe-low      written     2 (declare 2, cast 2, define 0, dir headers 0, fleet header 0) | rebuilt 2
+    dedupe-high     written     2 (declare 2, cast 2, define 0, dir headers 0, fleet header 0) | rebuilt 2
+  func_8017E120 argument 0 in ov_SC06_030 -- the most cast parameter of an ov_SC06 function (a0, 147 casts): tokens 23, uses 1
+    now             written     2 (declare 1, cast 0, define 1, dir headers 0, fleet header 0) | rebuilt 2
+    headers-stay    written     1 (declare 0, cast 0, define 1, dir headers 0, fleet header 0) | rebuilt 1
+    headers-settled written     1 (declare 0, cast 0, define 1, dir headers 0, fleet header 0) | rebuilt 1
+    dedupe-low      written     1 (declare 0, cast 0, define 1, dir headers 0, fleet header 0) | rebuilt 1
+    dedupe-high     written     1 (declare 0, cast 0, define 1, dir headers 0, fleet header 0) | rebuilt 1
+  D_800A5E88 -- the main global with the most casts in stage files (24): tokens 593, uses 314
+    now             written   464 (declare 464, cast 27, define 0, dir headers 0, fleet header 0) | rebuilt 766
+    headers-stay    written    34 (declare 33, cast 27, define 0, dir headers 1, fleet header 0) | rebuilt 398
+    headers-settled written   166 (declare 4, cast 27, define 0, dir headers 136, fleet header 0) | rebuilt 4168 (RAISED by 3402)
+    dedupe-low      written    34 (declare 33, cast 27, define 0, dir headers 1, fleet header 0) | rebuilt 398
+    dedupe-high     written   166 (declare 4, cast 27, define 0, dir headers 136, fleet header 0) | rebuilt 4168 (RAISED by 3402)

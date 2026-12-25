@@ -17,3 +17,4 @@ T20 | done | absorption wave A4: the following families by size | - | tasks/T20.
 T21 | done | absorption wave A5: the last families, every type consolidated | - | tasks/T21.md | logs/T21.md | -
 T22 | done | typing wave B1: shared bodies, main, resident, md_* and ov_MAIN | - | tasks/T22.md | logs/T22.md | R3.45-020,R3.45-021,R3.45-022
 T31 | done | PA3 3.33 .run catch-up: earlier phases and 3.45's finished tasks | - | tasks/T31.md | logs/T31.md | -
+T32 | review | measure declarations and copies: extern agreement, type-only copies, projected size | - | tasks/T32.md | logs/T32.md | R3.45-014,R3.45-015,R3.45-016,R3.45-017,R3.45-019

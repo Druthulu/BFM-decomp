@@ -1,0 +1,37 @@
+share_census --copies: private copies of duplicated functions, compared with types masked
+Equality here means one source text can probably serve; only the byte gate proves it.
+exception rows 615, their classes at HEAD 615; private copies 2304 (distinct TU per class), 3202 definitions
+classes outside the ledger with 2 or more text forms: 24: every site shared, two headers 23, twin-covered 1; their private definitions 0
+compared with (ledgered classes): best-ranked 556, shared 59
+
+[strict] copies by reason x verdict (`reference` = the class's own best-ranked text; definitions in brackets)
+  DEAD-TYPE      545 [571]  reference 75 [77]  same-text 127 [129]  type-only 59 [66]  differs 284 [299]  type-only lines 1094
+  GATE-REJECT      4 [4]  reference 0 [0]  same-text 0 [0]  type-only 0 [0]  differs 4 [4]  type-only lines 0
+  RETURN-LIE     799 [1658]  reference 203 [203]  same-text 276 [1088]  type-only 242 [244]  differs 78 [123]  type-only lines 767
+  TU-CONFLICT    956 [969]  reference 275 [276]  same-text 134 [142]  type-only 349 [349]  differs 198 [202]  type-only lines 2983
+  differs only by renamed locals: 26 definitions
+  differs in: member-vs-cast 313, macro-spelling 143, parameters 122, local-names 108, local-count 91, control-flow 50, constant-spelling 47, constant 34, expression 32, member-name 25, data-symbol 18, callee 5, pins/qualifiers 5
+
+[member] copies by reason x verdict (`reference` = the class's own best-ranked text; definitions in brackets)
+  DEAD-TYPE      545 [571]  reference 75 [77]  same-text 127 [129]  type-only 187 [201]  differs 156 [164]  type-only lines 2671
+  GATE-REJECT      4 [4]  reference 0 [0]  same-text 0 [0]  type-only 4 [4]  differs 0 [0]  type-only lines 104
+  RETURN-LIE     799 [1658]  reference 203 [203]  same-text 276 [1088]  type-only 254 [256]  differs 66 [111]  type-only lines 803
+  TU-CONFLICT    956 [969]  reference 275 [276]  same-text 134 [142]  type-only 446 [447]  differs 101 [104]  type-only lines 4488
+  differs only by renamed locals: 52 definitions
+  differs in: parameters 122, local-names 108, local-count 91, expression 61, access 57, constant 56, control-flow 50, unresolved-offset 7, pins/qualifiers 5, callee 4, data-symbol 3
+
+type-only under either masking, ledgered classes: 911 definitions, 8225 lines (strict 4844, member 8066)
+definitions whose declarations conflict with the text's: 465 of 3202; of the type-only ones 364
+classes whose every other copy is same-text or type-only: 491 of 615
+
+exception rows: does the reason still reproduce
+  DEAD-TYPE       87  reproduces 14  cleared 73  not-checkable 0  class-gone 0
+  GATE-REJECT      1  reproduces 0  cleared 0  not-checkable 1  class-gone 0
+  RETURN-LIE     206  reproduces 118  cleared 88  not-checkable 0  class-gone 0
+  TU-CONFLICT    321  reproduces 260  cleared 20  not-checkable 41  class-gone 0
+
+reconcile (summarize's cross_address_deferred): 575 classes, 2169 private copies; ledgered 575 classes, 2169 copies; the ledger's same-vram classes 40, 135 copies
+  cross DEAD-TYPE       87 classes    545 copies
+  cross GATE-REJECT      0 classes      0 copies
+  cross RETURN-LIE     206 classes    799 copies
+  cross TU-CONFLICT    282 classes    825 copies
