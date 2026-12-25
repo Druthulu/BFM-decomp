@@ -2086,7 +2086,14 @@ def _judge_rows(exc, by_h, recs, refs, facts, aliases, dirs, forms, jobs, subpro
     files = sorted({t for a in {i["alias"] for c in lie.values() for i in c["insts"]} for t in tus[a]} |
                    {p.relative_to(REPO).as_posix() for p in (REPO / "src/shared").rglob("*.h")})
     rets, incs = {}, {}
+    hdrs = collections.defaultdict(list)                          # 3.45 T33: TU -> [(declaration header, names the TU takes from it)]
     if lie:
+        import lever_census                                       # lazy: lever_census imports this module
+        hd = lever_census.HeaderDecls(jobs)
+        files += [x for x in sorted(hd.names) if x not in files]
+        for x in sorted(hd.names):
+            for t in hd.tus[x]:
+                hdrs[t].append((x, {n.lower() for n in hd.uses[t] & hd.names[x]}))
         with ProcessPoolExecutor(max_workers=min(jobs, 12)) as ex:
             for rel, got, inc in ex.map(_ret_worker, [(f, names) for f in files], chunksize=16):
                 rets[rel], incs[rel] = got, inc
@@ -2107,6 +2114,10 @@ def _judge_rows(exc, by_h, recs, refs, facts, aliases, dirs, forms, jobs, subpro
                     for f in [t] + incs.get(t, []):
                         for ty in rets.get(f, {}).get(i["name"].lower(), ()):
                             x[ty].add(i["alias"])
+                    for f, used in hdrs.get(t, ()):
+                        if i["name"].lower() in used:
+                            for ty in rets.get(f, {}).get(i["name"].lower(), ()):
+                                x[ty].add(i["alias"])
             seen = sorted(d | set(x))
             if not d:
                 v, ev = "not-checkable", "no C definition with a readable return type"

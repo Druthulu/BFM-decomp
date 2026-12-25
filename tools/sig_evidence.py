@@ -2014,6 +2014,19 @@ def selftest():
           [("f_def", "src/ov/b.c:4"), ("f_def", "src/ov/b.c:7")] and "joined by asm label 1" in txt5 and
           "object declarations skipped 1" in txt5 and "name not in the symtab" not in txt5, (rows5, txt5))
 
+    # 3.45 T33: one include/game.h line, two binaries: each is held against its own definition, wherever the line is written
+    P6 = {"include/game.h": parse_text("include/game.h", "extern s32 g(s32 a);\nextern s32 only_a(void);\n"),
+          "src/A/a.c": parse_text("src/A/a.c", "s32 g(s32 a) { return a; }\n"),
+          "src/B/b.c": parse_text("src/B/b.c", "void g(s32 a, s32 b) { }\n")}
+    cls6 = {("A", O): "h_ga", ("B", O): "h_gb"}
+    rows6, _ = compare_core(P6, {b: [(f"build/src/{b}/x.o", c, [c, f"src/{b}/{b}.h", "include/game.h"])]
+                                 for b, c in (("A", "src/A/a.c"), ("B", "src/B/b.c"))},
+                            {"A": {"g": {O}}, "B": {"g": {O}}}, {"A": (O, O + 0x100), "B": (O, O + 0x100)}, {"A": ["A"], "B": ["B"]},
+                            cls6, {h: ("unused", None, 0, None, [], True) for h in cls6.values()}, set(), [])
+    check("a header declaration is compared per including binary",
+          [(r["rule"], r["binary"], r["decl_file"], r["def_file"]) for r in rows6 if "decl_file" in r] ==
+          [("DECL-RET", "B", "include/game.h:1", "src/B/b.c:1"), ("DECL-ARITY", "B", "include/game.h:1", "src/B/b.c:1")], rows6)
+
     # 3.44 T4 --check: the ledger's cites decode from the image with cite(); a row is used by a matching disagreement
     fl = _fleet({"ov": (O, 0x100, ["ov"], [(O, [E.andi(V0, V0, 0xFF)] + E.ret, "f_ret")], [])})
     dec_ = lambda b, va: cite(fl, b, va) if b in fl.bins and 0 <= va - O < 0x100 else None
