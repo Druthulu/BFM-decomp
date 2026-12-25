@@ -1438,7 +1438,8 @@ def diff_hunks(text):
                 if rows[i][:1] != "\\":                                  # "\ No newline at end of file"
                     body.append(rows[i][1:])
                 i += 1
-            out[path].append((a + (n == 0), body[:n], b + (k == 0), body[n:]))
+            if path:                                                     # a new file (staged, or `git add -N`) has no lines of HEAD's
+                out[path].append((a + (n == 0), body[:n], b + (k == 0), body[n:]))
             continue
         if rows[i].startswith("--- "):
             path = None if rows[i].startswith("--- /dev/null") else rows[i].split("\t")[0][6:]
@@ -1992,6 +1993,7 @@ def selftest():
         ok("remap: nothing changed", run_remap(rm, True, hush) == 0)
         put(rm, {F: '#include "common.h"\n#include "ov_T1.h"\n\nvoid f(void) {\n    D_1 = 0;\n    D_2 = 1;\n}\nend\n', Q: "new\na\nb\n",
                  GAME: "extern s32 D_1;\n", "src/ov_T1/ov_T1.h": "/* x */\nextern s32 D_2;\n"})
+        gitr("add", "-N", GAME)                                          # one new header in the diff, one not in it
         out, was = [], read(rm, "config/x.tsv")
         ok("remap: a dry run writes nothing", run_remap(rm, False, hush) == 1 and read(rm, "config/x.tsv") == was)
         ok("remap: the unused extern's cite is listed", run_remap(rm, True, out.append) == 1 and

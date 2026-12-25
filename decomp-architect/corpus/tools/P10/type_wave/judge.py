@@ -173,7 +173,7 @@ def report(w, res, plan_tsv=None, limit=40):
             for l in m.split("\n"):
                 if x := re.match(r"(\S+?):(\d+): (.*)", l):
                     f = os.path.normpath(x[1])
-                    err[(f, x[2], x[3]) if "/shared/" in f or f.startswith("include/") else (re.sub(r"(ov|md)_(SC|MAIN)\w+", "OV", f), "", x[3])] += 1
+                    err[(f, x[2], x[3]) if "/shared/" in f or f.startswith("include/") or c.R.decl_header(f) else (re.sub(r"(ov|md)_(SC|MAIN)\w+", "OV", f), "", x[3])] += 1
                 elif l.strip():
                     err["", "", l.strip()] += 1
     for (f, ln, m), k in sorted(err.items(), key=lambda x: (-x[1], x[0]))[:limit]:

@@ -8,9 +8,11 @@ The delta: the writer, and its byte judge.
 
   decl_headers.py plan  --binary B [--binary B2 ...] | --all     # writes nothing: symbols per header, kept-local by cause, lines
   decl_headers.py apply --binary B [...] | --all [--dry-run] [--out DIR] [--keep] [--retry] [-j 16]
+  decl_headers.py --check [--binary B] [--write-ratchet [--raise REASON]] [-j 16]     # rc 1 when a declaration came back into a .c file
+  decl_headers.py remap [--apply]                                # the ledgers' file:line cites, after apply or any edit of src/ (THE CITES)
   decl_headers.py --selftest
 
-Needs a census of the current tree (tools/decl_census.py) and its build/src/*.d; stops when they are stale. After `apply`: build, then
+plan and apply need a census of the current tree (tools/decl_census.py) and its build/src/*.d; stops when they are stale. After `apply`: build, then
 run the census again before the next `apply` or `plan`.
 
 THE HEADERS
@@ -18,7 +20,8 @@ THE HEADERS
   include/overlay.h   engine functions used by 100+ overlays: one address, one type and a shared C body in every overlay that names them
   src/<dir>/<dir>.h   (src/main.h) that dir's other symbols, and fleet objects whose type differs between binaries. A .c includes this one.
 Only extern lines are managed. An existing header is edited line by line: a line stays as written while its type still agrees, comments,
-typedefs and hand-made order stay; a line goes when no .c of its scope uses the symbol any more.
+typedefs and hand-made order stay; a line goes when no .c of its scope uses the symbol any more. A declaration's trailing comment comes along
+only when it says what the object is (object_comment); a comment that is already in a header is never touched.
 
 WHAT AGREES. One type over the declarations that survive the run: an unused extern is deleted, so it has no vote (decl_census's class
 counts it). Exceptions: overlay.h also asks every declaration of the overlays not yet applied, used or not. A binary not yet applied votes
@@ -39,9 +42,23 @@ dir headers, one in a dir leaves it per file. Rows are never retried without --r
 THE JUDGE. A TU's cc1 output (the build's own command, cut after cc1) from a scratch tree against the one from HEAD's. All TUs at once; the
 symbols that compile errors name are refused together; what is left is bisected on the TU's preprocessed HEAD text, edited in memory.
 Results are kept in cache/decl_headers/judge by sha256 of tools, command and preprocessed text. The last round is always the real tree.
+
+THE CHECK. For the source dirs that have a header, from the files at hand: no census, only decl_census's scans (kept by content), the
+TU list of build/src/*.d, the #include lines and the ELFs' names. It fails on
+  (a) a plain extern in a .c file for a symbol its header, game.h or overlay.h declares with an agreeing type
+  (b) a .c file whose count of declaration lines is not its row in config/decl_ratchet.tsv (no row = 0), or a row whose file is gone
+  (c) a header line whose symbol no .c uses (game.h, overlay.h: no .c of any binary); an extern of a shared body that every includer has from
+      its header (with --binary only bodies that no other binary includes: the rest needs the full run)
+  (d) a config/decl_local.tsv row whose symbol its scope no longer declares, or whose header declares it after all
+`apply` writes the ratchet rows of a dir that gets its first header and lowers the others; it never raises one.
+
+THE CITES. `remap`, before the commit: `git diff -U0 HEAD` of src/ and include/ says where each of HEAD's lines is now. It renumbers every cite of
+config/ (`path:3,5-7`, and `:9` or `lines 9-12` after it; names cut short are resolved) and appends the restruct ledger's rows whose KEPT sites
+type_census matches by line. A cite of a deleted extern goes to the header line that declares the name; a range keeps its surviving lines.
+What it cannot carry it lists, unchanged, and exits 1. config/ghidra/types/ is generated: tools/ghidra_types.py --write.
 """
-import argparse, collections, concurrent.futures, gc, hashlib, json, multiprocessing, os, pathlib, pickle, posixpath, re, shutil, \
-    subprocess, sys, threading, time
+import argparse, bisect, collections, concurrent.futures, difflib, functools, gc, hashlib, json, multiprocessing, os, pathlib, pickle, posixpath, re, shutil, \
+    subprocess, sys, threading, time, zlib
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "tools"))
@@ -51,9 +68,11 @@ import scratch_cmp as S
 import share_census as sc
 
 GAME, OVERLAY, LOCAL = "include/game.h", "include/overlay.h", "config/decl_local.tsv"
+RATCHET = "config/decl_ratchet.tsv"
 PRELUDE = "src/shared/engine_prelude.h"
 CACHE = REPO / "cache/decl_headers"
 MIN_OVERLAYS = 100
+COMMON = ("include_asm", "common", "gte_inline", "struct_types")      # common.h and what it brings
 MAX_ROUNDS = 40
 FN = {"func": 1, "data": 0}
 OTHER = {"func": "data", "data": "func"}
@@ -149,6 +168,28 @@ def header_lines(text):
     return out
 
 
+# What a trailing comment loses first: the task that wrote it, asides on its history or on where things stand, how the code reads the object.
+ASIDE = re.compile(r"^T\d+\.c\d+: | \((?:was |judge |defined |[\w.]+\.c:\d)[^()]*\)|[,;:] (?:address-of form|read through .*|lhu?)$")
+# Notes on the matching work, on another declaration or on one use; meaningless in a header.
+NOTE = re.compile(r"""\bTUs?\b | § | :\d | \bL\d{3} | K&R | INCLUDE_ASM | \bS\d+\ \# | \bov_\w | ->\ (?!1\.12|header)
+    | \b(?:canon|fleet|modal|verbatim|spel|match|proto|decl|defin|cast|arity|conflict|def=|sibling|slate|unified|widened|signature|sig\b|return
+      |reloc|codegen|semantics|addressing|own\ symbol|address[- ](?:only|taken|of)|passed\ by\ address|OR'd|engine[-_]core)
+    | \b(?:lhu?|lbu?|lw|sh|sw|sb|lui|addu|lw[lr])\b
+    | ^(?:was|live|shadow|case\ 0x\w+|set\ to)\b | ^==?\ \S+\ [+-]\ \w+$ | ^[\w.]+$""", re.X | re.I)
+
+
+@functools.lru_cache(maxsize=None)
+def object_comment(cm):
+    """A declaration's trailing comment as its header line carries it: "" unless it tells a reader what the object is."""
+    if cm.startswith("// Names ledger: "):
+        return cm.rstrip()
+    a, z = ("/* ", " */") if cm.startswith("/*") else ("// ", "")
+    t = " ".join((cm[2:-2] if z else cm[2:]).split())
+    while t != (t := ASIDE.sub("", t)):
+        pass
+    return a + t + z if t and not NOTE.search(t) else ""
+
+
 # ----------------------------------------------------------------------------------------------------------------------
 # the world: a source tree, its TUs, its symbols and its compile commands
 # ----------------------------------------------------------------------------------------------------------------------
@@ -178,7 +219,7 @@ class World:
         self.stamp = hashlib.sha256(digest.encode() + pathlib.Path(__file__).read_bytes() + D.stamp()).hexdigest()
         self.canon = D.canon_env()
         r = lambda rel: read(REPO, rel)
-        self.vis = visibility(r, [(f"include/{h}.h", 0) for h in ("include_asm", "common", "gte_inline", "struct_types")] + [(c, 1) for c in D.CANON])
+        self.vis = visibility(r, [(f"include/{h}.h", 0) for h in COMMON] + [(c, 1) for c in D.CANON])
         self.finish()
 
     def finish(self):
@@ -230,11 +271,11 @@ Entry = collections.namedtuple("Entry", "idt addrs led names rows use defs own h
 # defs: ((tree, file), ...) C definitions this dir's TUs see; own: a C definition stands in them; hdr: {generated header: resolved tree}
 
 
-def analyze(w, d):
+def dir_scans(w, d):
+    """(files, {file: scan}, {file: its TUs}, late(tree, file)) of one source dir."""
     deps_of = w.dir_tus[d]
     files = sorted({f for deps in deps_of.values() for f in deps})
     scans = {f: w.load(f) for f in files}
-    gen = {GAME, OVERLAY, header_of(d)}
     inc = collections.defaultdict(list)
     for c, deps in deps_of.items():
         for f in deps:
@@ -245,17 +286,12 @@ def analyze(w, d):
             for n, tr, _, where in scans[f]["typedefs"]:
                 if not where:
                     hdr_types.setdefault(f, {})[n] = tr
-    late = lambda tree, f: D.late_type(tree, deps_of[inc[f][0]], hdr_types)
-    rec = {}
-    for a in w.dirs[d]:
-        for r in w.records(a):
-            for n in r["names"]:
-                e = rec.setdefault((n, r["kind"]), dict(idt=r["identity"], addrs=set(), led=False, names=set(), n=0))
-                e["addrs"].add(None if r["addr"] is None else int(r["addr"], 16))
-                e["led"] |= bool(r.get("ledgered"))
-                e["names"] |= set(r["names"])
-                e["n"] += 1
-    declared = {x[0] for f in files for x in scans[f]["decls"]}
+    return files, scans, inc, lambda tree, f: D.late_type(tree, deps_of[inc[f][0]], hdr_types)
+
+
+def dir_uses(deps_of, scans):
+    """{declared name: the TUs that use it}, an asm-label alias counted for its label."""
+    declared = {x[0] for s in scans.values() for x in s["decls"]}
     use = collections.defaultdict(set)
     for c, deps in deps_of.items():
         amap = {}
@@ -266,6 +302,11 @@ def analyze(w, d):
             t = n if n in declared else amap.get(n)
             if t:
                 use[t].add(c)
+    return use
+
+
+def dir_defs(deps_of, scans, late):
+    """{(name, kind): {(resolved type, file)}} of the C definitions the TUs see."""
     defs = collections.defaultdict(set)
     for c, deps in deps_of.items():
         for f in deps:
@@ -276,6 +317,23 @@ def analyze(w, d):
             for dn, kind, tree, _ in scans[h]["defs"] if h in scans else ():
                 if dn == "SHARED_FN":
                     defs[n, kind].add((late(tree, h), h))
+    return defs
+
+
+def analyze(w, d):
+    deps_of = w.dir_tus[d]
+    files, scans, inc, late = dir_scans(w, d)
+    gen = {GAME, OVERLAY, header_of(d)}
+    rec = {}
+    for a in w.dirs[d]:
+        for r in w.records(a):
+            for n in r["names"]:
+                e = rec.setdefault((n, r["kind"]), dict(idt=r["identity"], addrs=set(), led=False, names=set(), n=0))
+                e["addrs"].add(None if r["addr"] is None else int(r["addr"], 16))
+                e["led"] |= bool(r.get("ledgered"))
+                e["names"] |= set(r["names"])
+                e["n"] += 1
+    use, defs = dir_uses(deps_of, scans), dir_defs(deps_of, scans, late)
     rows, hdr = collections.defaultdict(dict), collections.defaultdict(dict)
     comments = collections.defaultdict(collections.Counter)
     for f in files:
@@ -458,7 +516,9 @@ class Plan:
     def _line(self, k, got, addr, comments):
         c = collections.Counter()
         for x in comments:
-            c.update(dict(x))
+            for t, n in x:
+                c[object_comment(t)] += n
+        c.pop("", None)
         cm = min(c, key=lambda t: (-c[t], t)) if c else ""
         return Line((addr is None, addr or 0, k[0]), k[0], k[1], got[0], got[1], got[2], cm, got[3])
 
@@ -1015,6 +1075,13 @@ def run_apply(w, wanted, work, retry=False, say=print):
         raise SystemExit(f"decl_headers: still failing after {MAX_ROUNDS} rounds")
     if ledger_text(ledger) != (read(w.root, LOCAL) if (w.root / LOCAL).is_file() else None) and (ledger or (w.root / LOCAL).is_file()):
         texts[LOCAL] = ledger_text(ledger)
+    ratchet = {f: n for f, n in read_ratchet(w.root).items() if (w.root / f).is_file()}
+    for f, st in stats.items():
+        if f in plan.dir_of:
+            n = sum(v for k, v in st.items() if k.startswith("stays"))
+            ratchet[f] = n if not (w.root / header_of(plan.dir_of[f])).is_file() else min(n, ratchet.get(f, 0))
+    if ratchet_text(ratchet) != (read(w.root, RATCHET) if (w.root / RATCHET).is_file() else None):
+        texts[RATCHET] = ratchet_text(ratchet)
     return texts, ledger, dict(plan=plan, stats=stats, rounds=rounds, seconds=time.time() - t0, tus=len(tus), externs=judge.externs, ran=judge.ran)
 
 
@@ -1057,9 +1124,583 @@ def make_patch(texts, work, out):
         g("diff", "--cached", "--no-color", "--no-ext-diff", "HEAD", stdout=f)
 
 
+# ----------------------------------------------------------------------------------------------------------------------
+# --check: no declaration comes back
+# ----------------------------------------------------------------------------------------------------------------------
+RATCHET_HEAD = """# Declaration lines left in the .c files of the source dirs that have a header (3.45 T33). `tools/decl_headers.py --check` fails when a
+# file's count is not its row; a file without a row has none. Written by `apply` and by `--check --write-ratchet`, never by hand.
+file\tcount
+"""
+INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]+"([^"]+)"', re.M)
+
+
+def read_ratchet(root):
+    p = root / RATCHET
+    rows = [ln.split("\t") for ln in p.read_text().splitlines() if ln and ln[0] != "#"][1:] if p.is_file() else []
+    return {f: int(n) for f, n in rows}
+
+
+def ratchet_text(rows):
+    return RATCHET_HEAD + "".join(f"{f}\t{n}\n" for f, n in sorted(rows.items()) if n)
+
+
+CENSUS_SCANS, OWN_SCANS = REPO / D.OUT_DIR_DEFAULT / "cache", CACHE / "scan"
+
+
+def _fresh_worker(rel):
+    """(file, its #include names, where its scan is). The census's own cache is only read: its readers trust it to be the census's tree."""
+    raw = (REPO / rel).read_bytes()
+    D.G["cache"], hit = CENSUS_SCANS, False
+    try:
+        hit = pickle.loads(zlib.decompress(D.cache_file(rel).read_bytes()))[0] == hashlib.sha1(raw + D.G["stamp"]).hexdigest()
+    except (OSError, zlib.error, EOFError, pickle.UnpicklingError):
+        pass
+    if not hit:
+        D.G["cache"] = OWN_SCANS
+        D._scan_worker(rel)
+    return rel, INCLUDE.findall(raw.decode("utf-8", "surrogateescape")), D.G["cache"]
+
+
+class Here(World):
+    """The files at hand, without a census: every scan is refreshed, the include graph follows the #include lines (a .d is one build old)."""
+
+    def __init__(self, jobs):
+        self.root, self.jobs, self.cached = REPO, jobs, False
+        self.aliases, _ = sc.fleet_and_dirs()
+        self.tus = D.load_tus(self.aliases)
+        self.canon = D.canon_env()
+        D.G.update(stamp=D.stamp(), canon=self.canon)
+        OWN_SCANS.mkdir(parents=True, exist_ok=True)
+        files = D.source_files()
+        self.files, self.inc, self.scan_at = set(files), {}, {}
+        gc.freeze()
+        with concurrent.futures.ProcessPoolExecutor(jobs, mp_context=multiprocessing.get_context("fork")) as ex:
+            for f, names, self.scan_at[f] in ex.map(_fresh_worker, files, chunksize=8):
+                at = [[p for p in (posixpath.normpath(f"{posixpath.dirname(f)}/{n}"), f"include/{n}") if p in self.files] for n in names]
+                self.inc[f] = [p[0] for p in at if p]
+        gone = [c for v in self.tus.values() for c, _ in v if c not in self.files]
+        if gone:
+            sys.exit(f"decl_headers: build/src/*.d names {gone[0]}, which is gone ({len(gone)} such files): run {D.BUILD_HOW}")
+        self.tus = {a: [(c, self.closure(c)) for c, _ in v] for a, v in self.tus.items()}
+        self.vis = visibility(lambda rel: read(REPO, rel), [(f"include/{h}.h", 0) for h in COMMON] + [(c, 1) for c in D.CANON])
+        self.finish()
+        self.ledgers = D.load_ledgers()
+
+    def closure(self, c):
+        out, seen = [c], {c}
+        for f in out:
+            for p in self.inc[f]:
+                if p not in seen:
+                    seen.add(p)
+                    out.append(p)
+        return out
+
+    def load(self, rel):
+        D.G["cache"] = self.scan_at[rel]
+        return D.load_scan(rel)
+
+    def records(self, a):
+        """What analyze() asks of a census record: each declared symbol's address, whose object it is, and the other names of it."""
+        syms, r = D.load_syms(a), D.load_ranges(sorted({"main", "resident", a}))
+        spans = [(r["main"][0][0], r["main"][-1][1])], r["resident"], []
+        by = collections.defaultdict(set)
+        for f in {f for _, deps in self.tus[a] for f in deps}:
+            for name, _, kind, *_ in self.load(f)["decls"]:
+                by[syms.get(name, name), kind].add(name)
+        srcs = {c for c, _ in self.tus[a]}
+        for (addr, kind), names in by.items():
+            addr = None if isinstance(addr, str) else addr
+            idt = D.identity(addr, a, r, spans)[0]
+            led = any(n in self.ledgers and (idt in D.FLEET or self.ledgers[n] & srcs) for n in names)
+            yield dict(names=sorted(names), kind=kind, addr=addr if addr is None else hex(addr), identity=idt, ledgered=led)
+
+
+def one_type(a, b):
+    return len(D.distinct({a, b})) == 1
+
+
+def _survey_worker(d):
+    """(names used, {(name, kind)} declared, {(name, kind): definitions' types} of main and resident) of one source dir."""
+    w = G["w"]
+    _, scans, _, late = dir_scans(w, d)
+    deps_of = w.dir_tus[d]
+    defs = {k: {t for t, _ in v} for k, v in dir_defs(deps_of, scans, late).items()} if d in ("src", "src/resident") else {}
+    asked = G["asked"]
+    return (set(dir_uses(deps_of, scans)) & asked, {(x[0], x[2]) for f, s in scans.items() if f not in (GAME, OVERLAY) for x in s["decls"] if x[0] in asked}, defs)
+
+
+def group_cause(causes):
+    return min(causes or {"other"}, key=lambda c: (c in ("other", "includer-without-header"), c))
+
+
+def _check_worker(d):
+    """dict(fails, rows, causes, bodies) of one source dir that has a header."""
+    w, ledger = G["w"], G["ledger"]
+    E, scope, own = analyze(w, d), scope_of(d), header_of(d)
+    fails, rows, causes, have = [], {}, collections.Counter(), {}
+    for h in w.closure(own):
+        if h in (own, GAME, OVERLAY):
+            for name, cname, kind, _, tree, _, _, ln in w.load(h)["decls"]:
+                if not cname:
+                    have.setdefault((name, kind), (tree, h))
+                if h == own and not (E.get((name, kind)) or Entry(*[()] * 11)).use:
+                    fails.append((h, ln, f"no .c of {scope} uses {name}: delete the line"))
+                if h == own and (scope, name, kind) in ledger:
+                    fails.append((LOCAL, G["ledger_at"][scope, name, kind], f"{name} was refused in {h}, which declares it (line {ln}): delete one of the two"))
+    for s, n, k in ledger:
+        if s == scope and have.get((n, k), (0, 0))[1] != own and not ((n, k) in E and E[n, k].rows):
+            fails.append((LOCAL, G["ledger_at"][s, n, k], f"no file of {scope} declares {n} any more: delete the row"))
+    keep = lambda k: ledger.get((scope, *k), ("", ""))[1].startswith("unused ")
+    stands = lambda k, r: r[5] or any(u or h not in G["closed"] for h, u in r[6])
+
+    @functools.lru_cache(maxsize=None)
+    def cause(k):
+        """Why apply leaves k in the files: its ledger row, or choose()'s answer to the declarations that stand and the header's."""
+        x, o = E[k], E.get((k[0], OTHER[k[1]]))
+        if (scope, *k) in ledger:
+            return ledger[scope, *k][0]
+        if o and (o.rows or o.hdr):
+            return "data-and-function"
+        rs = [r for n in x.names if (n, k[1]) in E for r in E[n, k[1]].rows if stands((n, k[1]), r)]
+        if k in have:
+            t = have[k][0]
+            rs.append((t, False, False, False, ((D.render(t), 1),), True, ()))
+        defs = {t for t, _ in x.defs} or (G["fleet_defs"].get(k, set()) if x.idt in D.FLEET else set())
+        fixed = {r[0] for r in x.rows if not r[1] and any(h not in G["closed"] for h, _ in r[6])}
+        return choose(rs, None, defs, w.vis, x.led, w.canon, fixed=fixed)[1] or "movable"
+
+    files, scans, inc, late = dir_scans(w, d)
+    for f in w.dir_tus[d]:
+        types = collections.defaultdict(dict)
+        for name, _, kind, _, tree, _, _, ln in scans[f]["decls"]:
+            types[name, kind].setdefault(late(tree, f), ln)
+        _, groups = D.line_info(f, read(w.root, f))
+        rows[f] = [ln + 1 for a, b, *_ in groups for ln in range(a, b + 1)]
+        for g in groups:
+            a, b = g[:2]
+
+            def agrees(k):
+                ts = types.get(k, {})
+                here = [t for t, ln in ts.items() if a < ln <= b + 1] if len(ts) > 1 else ()
+                return k in have and bool(ts) and all(one_type(t, have[k][0]) for t in here or ts)
+
+            def look(n, kind):
+                k = n, kind
+                return None if k not in E else (True, 0) if agrees(k) and not keep(k) else (f in E[k].use or keep(k), 2)
+            r = D.judge([g], look, 0)[0]
+            names = {(n, k) for ds in g[3] for n, k, _ in ds}
+            if r == "moved":
+                for k in sorted(k for k in names if agrees(k)):
+                    fails.append((f, a + 1, f"{k[0]} is declared in {have[k][1]} with this type: delete the declaration"))
+                r = "in the header"
+            elif r == "disagree":
+                r = group_cause({cause(k) for k in names if k in E and look(*k) == (True, 2)})
+            causes[D.region_of_file(f), {"label": "asm-alias"}.get(r, r)] += b - a + 1
+    bodies = {}
+    for f in files:
+        if f in G["bodies"]:
+            for name, _, kind, _, tree, _, _, _ in scans[f]["decls"]:
+                k = name, kind
+                used = any(c in E[k].use for c in inc[f])
+                covered = k in have and one_type(late(tree, f), have[k][0]) and not keep(k)
+                bodies.setdefault(f, {}).setdefault(k, set()).add((used, covered, cause(k) if used and not covered else None))
+    return fails, rows, causes, bodies
+
+
+def _body_worker(f):
+    """(fails, causes) of one shared body, from what each including dir said of its externs."""
+    said, fails, causes = G["bodies"][f], [], collections.Counter()
+
+    def look(n, kind):
+        s = said.get((n, kind))
+        if s is None:
+            return None
+        if f not in G["closed"]:
+            return True, 2
+        return any(u for u, _, _ in s), 0 if all(c for u, c, _ in s if u) else 2
+    _, groups = D.line_info(f, read(G["w"].root, f))
+    for i, r in D.judge(groups, look, 0).items():
+        a, b, _, sts, _ = groups[i]
+        names = {(n, k) for ds in sts for n, k, _ in ds}
+        if r == "moved":
+            fails.append((f, a + 1, f"every includer has {', '.join(sorted(n for n, _ in names))} from its header: delete the declaration"))
+            r = "in the header"
+        elif r == "disagree":
+            r = group_cause({c for k in names for _, _, c in said.get(k, ()) if c} | ({"includer-without-header"} if f not in G["closed"] else set()))
+        causes["shared", {"label": "asm-alias"}.get(r, r)] += b - a + 1
+    return fails, causes
+
+
+def run_check(w, only=None, write_ratchet=False, reason=None, say=print):
+    """--check over the dirs that have a header, or those of `only`. The exit code."""
+    headed = sorted(d for d in w.dirs if (w.root / header_of(d)).is_file())
+    dirs = [d for d in headed if only is None or d in only]
+    n_bin = sum(len(w.dirs[d]) for d in dirs)
+    if not dirs:
+        say("decl_headers --check: PASS (0 binaries with a header)")
+        return 0
+    if w.root == REPO:                                     # a .c the last build did not see has no TU
+        for d in dirs:
+            new = sorted({p.relative_to(REPO).as_posix() for p in (REPO / d).glob("*.c")} - set(w.dir_tus[d]))
+            if new:
+                sys.exit(f"decl_headers: build/src has no .d for {new[0]}: run {D.BUILD_HOW}")
+    ledger, fails = read_ledger(w.root), []
+    at = {}
+    for i, ln in enumerate(read(w.root, LOCAL).split("\n") if ledger else (), 1):
+        at[tuple(ln.split("\t")[:3])] = i
+    lines = {h: [(x[0], x[2], x[7]) for x in w.load(h)["decls"]] if (w.root / h).is_file() else [] for h in (GAME, OVERLAY)}
+    G.update(w=w, ledger=ledger, ledger_at=at, asked={x[0] for v in lines.values() for x in v} | {k[1] for k in ledger if k[0] in ("game", "overlay")})
+    used, declared, fleet_defs = set(), set(), {}
+    for u, dc, df in pool_map(_survey_worker, sorted(w.dirs, key=lambda d: -len(w.dir_tus[d])), w.jobs):
+        used |= u
+        declared |= dc
+        for k, t in df.items():
+            fleet_defs.setdefault(k, set()).update(t)
+    for h, scope in ((GAME, "game"), (OVERLAY, "overlay")):
+        fails += [(h, ln, f"no .c of any binary uses {n}: delete the line") for n, _, ln in lines[h] if n not in used]
+        there = {(n, k): ln for n, k, ln in lines[h]}
+        for s, n, k in ledger:
+            if s == scope and (n, k) in there:
+                fails.append((LOCAL, at[s, n, k], f"{n} was refused in {h}, which declares it (line {there[n, k]}): delete one of the two"))
+            elif s == scope and (n, k) not in declared:
+                fails.append((LOCAL, at[s, n, k], f"no file declares {n} any more: delete the row"))
+    tu_d, gen = {c for d in dirs for c in w.dir_tus[d]}, {header_of(d) for d in w.dirs}
+    bodies = {h: {} for h in w.includers if h.startswith("src/") and h not in D.CANON and h not in gen and w.includers[h] & tu_d}
+    G.update(fleet_defs=fleet_defs, bodies=bodies, closed={h for h in bodies if w.includers[h] <= tu_d})
+    have, causes = {}, collections.Counter()
+    for fl, rows, cs, bd in pool_map(_check_worker, sorted(dirs, key=lambda d: -len(w.dir_tus[d])), w.jobs):
+        fails += fl
+        have.update(rows)
+        causes.update(cs)
+        for f, ks in bd.items():
+            for k, v in ks.items():
+                bodies[f].setdefault(k, set()).update(v)
+    for fl, cs in pool_map(_body_worker, sorted(bodies), w.jobs):
+        fails += fl
+        causes.update(cs)
+    old = read_ratchet(w.root)
+    if write_ratchet:
+        up = {f: (old.get(f, 0), len(v)) for f, v in have.items() if len(v) > old.get(f, 0)}
+        for f, (a, b) in sorted(up.items()):
+            say(f"{f}: {a} -> {b}" + (f" raised: {reason}" if reason else ""))
+        if up and not reason:
+            say(f"decl_headers --check: FAIL (--write-ratchet does not raise {len(up)} rows without --raise REASON; nothing written)")
+            return 1
+        old = {f: n for f, n in old.items() if f not in have and (w.root / f).is_file()} | {f: len(v) for f, v in have.items() if v}
+        write(w.root, RATCHET, ratchet_text(old))
+        say(f"{RATCHET}: written, {len(old)} rows")
+    for f, v in have.items():
+        n, r = len(v), old.get(f, 0)
+        if n > r:
+            fails.append((f, v[0], f"{n} declaration lines, {r} in {RATCHET} (lines {', '.join(map(str, v[:12]))}{', ...' * (len(v) > 12)}): declare it in the header"))
+        elif n < r:
+            fails.append((f, 1, f"{n} declaration lines, {r} in {RATCHET}: lower the row with --check --write-ratchet"))
+    for f in old:
+        if f not in have and (only is None or posixpath.dirname(f) in only):
+            fails.append((f, 1, f"has a row in {RATCHET} but " + ("no header in its dir" if (w.root / f).is_file() else "is gone") + ": rerun --check --write-ratchet"))
+    say(f"{n_bin} binaries with a header, {len(have)} .c files, {len(bodies)} shared bodies they include")
+    for what, sel in ((".c files", lambda r: r != "shared"), ("shared bodies", lambda r: r == "shared")):
+        c = collections.Counter()
+        for (r, x), n in causes.items():
+            if sel(r):
+                c[x] += n
+        say(f"declaration lines left in {what}: {sum(c.values())}" + "".join(f"{', ' if i else ': '}{x} {n}" for i, (x, n) in enumerate(sorted(c.items(), key=lambda t: (-t[1], t[0])))))
+    c = collections.Counter()
+    for (r, _), n in causes.items():
+        c[r] += n
+    say("by region: " + ", ".join(f"{r} {c[r]}" for r in D.REGIONS + sorted(set(c) - set(D.REGIONS)) if c[r]))
+    for f, ln, why in sorted(set(fails)):
+        say(f"{f}:{ln}: {why}")
+    say(f"decl_headers --check: FAIL ({len(set(fails))})" if fails else "decl_headers --check: PASS")
+    return 1 if fails else 0
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# remap: the `file:line` cites of config/ and the restruct ledger follow the lines of src/ and include/
+# ----------------------------------------------------------------------------------------------------------------------
+HUNK = re.compile(r"@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
+EXTERN_AT = re.compile(r"\bextern\b[^;{}]*;?")
+RESTRUCT = "ledgers/restruct.jsonl"
+LINES = r"\d+(?:-\d+)?(?:[,/]:?\d+(?:-\d+)?)*"
+CITE = re.compile(rf"(?P<path>\w[\w./+-]*\.[a-z]{{1,5}})\b(?::(?P<list>{LINES})(?!\w))?"               # a.c:3,5-7, or a file named alone
+                  rf"|\blines? (?P<lines>{LINES})(?!\w)|(?:(?<=[\s(,;/>])|^):(?P<bare>{LINES})(?!\w)")      # and what follows it: `lines 3-5`, `:9`
+
+
+def diff_hunks(text):
+    """{path: [(old line, [old lines], new line, [new lines])]} of a -U0 diff; an insertion has no old lines and stands before `old line`."""
+    out, rows, i, path = {}, text.split("\n"), 0, None
+    while i < len(rows):
+        m = HUNK.match(rows[i])
+        if m:
+            a, n, b, k = int(m[1]), int(m[2] or 1), int(m[3]), int(m[4] or 1)
+            body, i = [], i + 1
+            while len(body) < n + k:
+                if rows[i][:1] != "\\":                                  # "\ No newline at end of file"
+                    body.append(rows[i][1:])
+                i += 1
+            if path:                                                     # a new file (staged, or `git add -N`) has no lines of HEAD's
+                out[path].append((a + (n == 0), body[:n], b + (k == 0), body[n:]))
+            continue
+        if rows[i].startswith("--- "):
+            path = None if rows[i].startswith("--- /dev/null") else rows[i].split("\t")[0][6:]
+            if path:
+                out[path] = []
+        i += 1
+    return out
+
+
+def extern_at(lines, i):
+    """The names declared by the extern statements that touch lines[i]; for a comment, those of the next one of the hunk."""
+    text = sc.mask_text("\n".join(lines))
+    a = sum(len(x) + 1 for x in lines[:i])
+    b = a + len(lines[i])
+    names = []
+    for m in EXTERN_AT.finditer(text):
+        if m.end() > a and (m.start() <= b or (not names and not text[a:b].strip() and lines[i].strip())):
+            try:
+                names += [g[0] for g in D.parse_decl(m.group(0))]
+            except D.Unparsed:
+                pass
+    return names
+
+
+class Lines:
+    """Where HEAD's lines are now. `declared`: {header: {name: line}} and `text(path)`: [line], both of the files at hand."""
+    def __init__(self, hunks, declared, text):
+        self.hunks, self.declared, self.text = hunks, declared, functools.lru_cache(maxsize=None)(text)
+        self.at, self.shift = {}, {}
+        for f, hs in hunks.items():
+            self.at[f] = [h[0] for h in hs]
+            self.shift[f] = [h[2] + len(h[3]) - h[0] - len(h[1]) for h in hs]
+
+    def hunk(self, f, n):
+        """(line now, None), or (None, (hunk, index)) of a line a hunk took."""
+        k = bisect.bisect_right(self.at[f], n) - 1
+        if k < 0:
+            return n, None
+        h = self.hunks[f][k]
+        return (None, (h, n - h[0])) if n < h[0] + len(h[1]) else (n + self.shift[f][k], None)
+
+    def line(self, f, n):
+        """HEAD's line n of f as it is numbered now; None when it is gone. A line edited in place keeps its place."""
+        now, x = self.hunk(f, n)
+        if not x:
+            return now
+        (_, old, b, new), i = x
+        want = " ".join(old[i].split())
+        if not want:
+            return b + len(new)                                           # a blank line said nothing; what follows it stands
+        if not new:
+            return None
+        same = [j for j, t in enumerate(new) if " ".join(t.split()) == want]
+        if same:
+            return b + min(same, key=lambda j: abs(j - i))
+        names = set(extern_at(old, i))
+        if names:
+            return next((b + j for j in range(len(new)) if names & set(extern_at(new, j)) and new[j].strip()), None)
+        score, j = max((difflib.SequenceMatcher(None, want, " ".join(t.split())).ratio(), -j) for j, t in enumerate(new))
+        return b - j if score >= 0.6 else None
+
+    def header(self, f, n, row):
+        """(header, line) that declares what stood on HEAD's line n; the name the ledger row speaks of first. None: no header does."""
+        (_, old, _, _), i = self.hunk(f, n)[1]
+        names = sorted(extern_at(old, i), key=lambda x: not re.search(rf"\b{re.escape(x)}\b", row))
+        own = [] if f.startswith("src/shared/") else [header_of(posixpath.dirname(f))]
+        rest = [] if own else sorted(set(self.declared) - {GAME, OVERLAY}, key=lambda h: (posixpath.dirname(h) + "/" not in row, h))
+        for x in names:                                                    # a shared body: the dir the row names first
+            for h in own + [GAME, OVERLAY] + rest:
+                if x in self.declared.get(h, ()):
+                    return h, self.declared[h][x]
+        return None
+
+    def span(self, f, a, z, row):
+        """((first, last) now or None, [(header, line)], [lines gone]) of the cite a-z."""
+        kept, gone = [], []
+        for n in range(a, z + 1):
+            m, (_, x) = self.line(f, n), self.hunk(f, n)
+            t = x[0][1][x[1]] if x else "".join(self.text(f)[m - 1:m])
+            if a == z or t.strip():                                       # a range neither ends on a blank line nor stands on blanks alone
+                (kept if m else gone).append(m or n)
+        if kept or not gone:
+            return (min(kept, default=self.line(f, a) or a), max(kept, default=self.line(f, z) or z)), [], []
+        got = {n: self.header(f, n, row) for n in gone}
+        return None, list(dict.fromkeys(h for h in got.values() if h)), [n for n, h in got.items() if not h]
+
+
+class Files:
+    """The file a cite means: a path as written, `src/x/../shared/y.h`, or the tail of a name, the file named before it and the row deciding."""
+    def __init__(self, files):
+        self.files, self.by, self.seen = set(files), collections.defaultdict(list), {}
+        for f in sorted(files):
+            base = posixpath.basename(f)
+            for i in [0] + [m.end() for m in re.finditer("_", base)]:
+                self.by[base[i:]].append(f)
+
+    def find(self, path, near, row):
+        if path not in self.seen:
+            i = min((k for k in (path.find("src/"), path.find("include/")) if k >= 0), default=0)
+            p = posixpath.normpath(path[i:])
+            self.seen[path] = [p] if p in self.files else [f for f in self.by.get(posixpath.basename(path), ()) if "/" not in path or f.endswith("/" + path)]
+        c = self.seen[path]
+        if len(c) > 1:
+            c = [f for f in c if posixpath.basename(f) == path] or c
+        for d in ({posixpath.dirname(near)} if near else (), {f"src/{x}" for x in re.findall(r"\b(?:ov|md)_[A-Z]+\d*_\d+", row)}):
+            if len(c) > 1:
+                c = [f for f in c if posixpath.dirname(f) in d] or c
+        return c
+
+
+def remap_row(row, lines, files, count, lost):
+    """One ledger row with its cites on the lines at hand. A cite the rules cannot carry stays as written, its reason in `lost`."""
+    cells = row.split("\t")
+    for ci, cell in enumerate(cells):
+        out, pos, here, wrote = [], 0, None, None                        # here: the file cited last; wrote: the same, as the new text reads
+        end = -9
+        for m in CITE.finditer(cell):
+            spelled, nums = m["path"], m["list"] or m["lines"] or m["bare"]
+            if spelled:
+                c = files.find(spelled, here, row)
+                if len(c) > 1 and nums and set(c) & set(lines.hunks):
+                    count["cites"] += 1
+                    lost.append((m[0], f"names {len(c)} files"))
+                here = wrote = c[0] if len(c) == 1 else None
+            if m["lines"] and cell[end:m.start()].strip(" (,"):
+                continue                                                  # `lines` of something else
+            end = m.end()
+            if not nums or here not in lines.hunks or (m["bare"] and re.search(r"rekeyed $|:\d+ -> $", cell[:m.start()])):
+                continue
+            count["cites"] += 1
+            kept, heads, gone, short = [], [], [], 0
+            for x in re.split(r"([,/]:?)", nums):
+                if not x[0].isdigit():
+                    kept.append(x)
+                    continue
+                a, _, z = x.partition("-")
+                if z and int(z) < int(a):
+                    z = a[:-len(z)] + z if len(z) < len(a) else z          # 3306-9
+                back = bool(z) and int(z) < int(a)                         # written last-first
+                a, z = (z, a) if back else (a, z)
+                now, hs, no = lines.span(here, int(a), int(z or a), row)
+                heads += [h for h in hs if h not in heads]
+                gone += no
+                if now:
+                    short += now[1] - now[0] < int(z or a) - int(a)
+                    kept.append("-".join(map(str, now[::-1] if back else now)) if now[0] < now[1] else str(now[0]))
+                else:
+                    kept.append(None)
+            if gone or (heads and ci == 0):                                # a key never changes its file
+                lost.append((m[0] if spelled else f"{here}{'' if m[0][0] == ':' else ' '}{m[0]}", "its line is gone, no header declares it" if gone else "a key's line went to a header"))
+                continue
+            if heads:
+                kept = [x for x in kept if x and x[0].isdigit()]
+                kept = [y for x in kept for y in (",", x)][1:]
+            new = "".join(kept)
+            to = ", ".join(f"{h}:{','.join(str(n) for g, n in heads if g == h)}" for h in dict.fromkeys(h for h, _ in heads))
+            if new:
+                new = f"{spelled}:{new}" if spelled else f"{here}:{new}" if m["bare"] and wrote != here else f":{new}" if m["bare"] else m[0].split(" ")[0] + " " + new
+                wrote = here
+            elif to:
+                wrote = None
+            new = ", ".join(x for x in (to, new) if x)
+            count["to a header"] += bool(heads)
+            count["shortened"] += bool(short)
+            count["moved"] += new != m[0] and not heads
+            out += [cell[pos:m.start()], new]
+            pos = m.end()
+        cells[ci] = "".join(out) + cell[pos:]
+    return "\t".join(cells)
+
+
+def remap_kept(rows, lines, head, count, lost):
+    """The latest S and T rows (raw jsonl) whose KEPT sites are matched by line and moved, again with today's lines. What type_census reads:
+    a REINTERP site of any row, and every kept site of a T row. A row already carried from this HEAD is left alone."""
+    last = {}
+    for raw in rows:
+        m = re.match(r'.{0,400}?"tu": "([^"]+)"', raw)
+        if m and m[1] in lines.hunks and ('"rung": "S"' in raw or '"rung": "T"' in raw):
+            r = json.loads(raw)
+            last[r["rung"], r["tu"], r["unit"]] = r
+    out = []
+    for (rung, tu, unit), r in sorted(last.items(), key=lambda x: tuple(map(str, x[0]))):
+        key = "sites" if rung == "S" else "kept_sites"
+        if r.get("remap") == head or (rung == "T" and r.get("verdict") != "IDENTICAL"):
+            continue
+        sites, moved = [], 0
+        for e in r.get(key) or []:
+            if str(e.get("verdict", "")).startswith("KEPT(") and isinstance(e.get("line"), int):
+                n = lines.line(tu, e["line"])
+                by_line = rung == "T" or e["verdict"] == "KEPT(REINTERP)"
+                if n is None and by_line:
+                    lost.append((f"{rung} {tu}:{e['line']} {unit} {e['verdict']}", "its line is gone"))
+                moved += by_line and n not in (None, e["line"])
+                e = dict(e, line=n or e["line"])
+            sites.append(e)
+        if moved:
+            count["cites"] += moved
+            count["moved"] += moved
+            out.append(dict(r, **{key: sites}, ts=time.strftime("%Y-%m-%d %H:%M:%S"), label="decl_headers-remap", remap=head))
+    return out
+
+
+def run_remap(root, apply=False, say=print):
+    """Every `file:line` cite under config/ and the restruct ledger's line-matched sites, from HEAD's lines to the lines at hand. A row that is
+    not in HEAD's version of its ledger was written since, against these lines: it stays, so a second run changes nothing."""
+    git = lambda *a: subprocess.run(["git", *a], cwd=root, check=True, capture_output=True).stdout.decode("utf-8", "surrogateescape")
+    t0 = time.time()
+    hunks = diff_hunks(git("diff", "-U0", "--no-color", "--no-ext-diff", "--no-renames", "--src-prefix=a/", "--dst-prefix=b/", "HEAD", "--", "src", "include"))
+    if not hunks:
+        say("remap: src/ and include/ are HEAD's; nothing to do")
+        return 0
+    heads = [GAME, OVERLAY] + [header_of(p.relative_to(root).as_posix()) for p in [root / "src", *sorted((root / "src").iterdir())] if p.is_dir()]
+    declared = {h: {k[0]: v[0] + 1 for k, v in header_lines(read(root, h)).items()} for h in heads if (root / h).is_file()}
+    tracked = git("ls-tree", "-r", "--name-only", "HEAD", "--", "src", "include", "config").splitlines()
+    lines, files = Lines(hunks, declared, lambda f: read(root, f).split("\n") if (root / f).is_file() else []), Files([f for f in tracked if not f.startswith("config/")])
+    say(f"remap: {len(hunks)} files changed since HEAD, {len(declared)} declaration headers")
+    lost, total = [], 0
+    for rel in tracked:
+        if not rel.startswith("config/") or rel.startswith("config/ghidra/types/") or not (root / rel).is_file():      # types/: generated
+            continue
+        text = read(root, rel)
+        if not re.search(r"\.[ch]\b", text):
+            continue
+        was = set(git("show", f"HEAD:{rel}").split("\n"))
+        count, bad, new = collections.Counter(), [], []
+        for i, row in enumerate(text.split("\n"), 1):
+            if row in was:
+                b = []
+                to = remap_row(row, lines, files, count, b)
+                bad += [(f"{rel}:{i}", row.split("\t")[0], *x) for x in b]
+                count["rows"] += to != row
+                row = to
+            else:
+                count["rows written since HEAD"] += 1
+            new.append(row)
+        if count["cites"]:
+            say(f"  {rel}: rows {count['rows']}; cites into changed files {count['cites']}: moved {count['moved']}, to a header {count['to a header']}, "
+                f"shortened {count['shortened']}, not carried {len(bad)}; rows written since HEAD {count['rows written since HEAD']}")
+        lost += bad
+        total += count["rows"]
+        if apply and count["rows"]:
+            write(root, rel, "\n".join(new))
+    if (root / RESTRUCT).is_file():
+        count, bad = collections.Counter(), []
+        with open(root / RESTRUCT) as f:
+            rows = remap_kept(f, lines, git("rev-parse", "HEAD").strip()[:12], count, bad)
+        say(f"  {RESTRUCT}: rows {len(rows)} to append; line-matched sites moved {count['moved']}, not carried {len(bad)}")
+        lost += [(RESTRUCT, "", *x) for x in bad]
+        total += len(rows)
+        if apply and rows:
+            with open(root / RESTRUCT, "a") as f:
+                f.write("".join(json.dumps(r) + "\n" for r in rows))
+    for x in lost:
+        say("  not carried: " + " | ".join(x))
+    say(f"remap: {total} rows {'written' if apply else 'to change (dry run; --apply writes them)'}, {len(lost)} cites not carried, {time.time() - t0:.0f} s")
+    return 1 if lost else 0
+
+
 def main():
     ap = argparse.ArgumentParser(description="Moves src/'s extern declarations into headers, judged on cc1's assembly.")
-    ap.add_argument("cmd", nargs="?", choices=["plan", "apply"])
+    ap.add_argument("cmd", nargs="?", choices=["plan", "apply", "remap"])
     ap.add_argument("--binary", action="append", default=[])
     ap.add_argument("--all", action="store_true")
     ap.add_argument("--dry-run", action="store_true", help="judge in the scratch tree, write DIR/apply.patch, leave the repo")
@@ -1067,14 +1708,30 @@ def main():
     ap.add_argument("--keep", action="store_true", help="keep the scratch trees (base/, new/)")
     ap.add_argument("--retry", action="store_true", help="forget the ledger's refusals for game, overlay and the named binaries first")
     ap.add_argument("-j", "--jobs", type=int, default=16)
+    ap.add_argument("--check", action="store_true", help="rc 1 when a declaration came back into a .c file (THE CHECK)")
+    ap.add_argument("--write-ratchet", action="store_true", help=f"with --check: write the counts to {RATCHET}; refuses to raise a row")
+    ap.add_argument("--raise", dest="reason", metavar="REASON", help="with --write-ratchet: raise rows too")
+    ap.add_argument("--apply", action="store_true", help="with remap: write the ledgers (default: count)")
     ap.add_argument("--selftest", action="store_true")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
+    if a.apply and a.cmd != "remap":
+        ap.error("--apply goes with remap")
+    if a.cmd == "remap":
+        return run_remap(REPO, a.apply)
+    if (a.write_ratchet and not a.check) or (a.reason is not None and not (a.write_ratchet and a.reason.strip())):
+        ap.error("--write-ratchet goes with --check, --raise REASON with --write-ratchet")
+    if a.check:
+        w = Here(a.jobs)
+        bad = [b for b in a.binary if b not in w.aliases]
+        if bad:
+            sys.exit(f"decl_headers: no binary {bad[0]}")
+        return run_check(w, {d for d, al in w.dirs.items() if set(al) & set(a.binary)} if a.binary else None, a.write_ratchet, a.reason)
     if not a.cmd or not (a.binary or a.all):
         ap.error("plan or apply, with --binary B or --all")
-    if a.cmd == "apply" and subprocess.run(["git", "status", "--porcelain", "--", "src", "include", LOCAL], cwd=REPO, capture_output=True, text=True).stdout.strip():
-        sys.exit("decl_headers: src/, include/ or the ledger has uncommitted changes; the judge's baseline is HEAD")
+    if a.cmd == "apply" and subprocess.run(["git", "status", "--porcelain", "--", "src", "include", LOCAL, RATCHET], cwd=REPO, capture_output=True, text=True).stdout.strip():
+        sys.exit("decl_headers: src/, include/, the ledger or the ratchet has uncommitted changes; the judge's baseline is HEAD")
     w = World(a.jobs)
     bad = [b for b in a.binary if b not in w.aliases]
     if bad:
@@ -1221,6 +1878,13 @@ def selftest():
     def put(root, texts):
         for f, t in texts.items():
             write(root, f, t)
+    for cm, want in (("// Names ledger: config/names.tsv x", None), ("/* word-stride table of dispatch fn pointers; each takes the ctl block */", None),
+                     ("/* this loader's CdlReadN ready-callback (defined below) */", "/* this loader's CdlReadN ready-callback */"),
+                     ("/* T21.c19: a u8 table of the text query (was declared as a row) */", "/* a u8 table of the text query */"),
+                     ("/* record +0x5, u8  */", "/* record +0x5, u8 */"), ("/* matrix pool end */", None),
+                     *((x, "") for x in ("/* TU:4203 */", "/* fleet modal x2791 */", "/* not in TU */", "/* §376: def takes u8 */", "/* derive-decl, arity 0 */",
+                                         "/* defined */", "/* CdFlush          */", "/* :1193 */", "// K&R: 0/2 of 2 args", "/* lhu */", "/* 0x800747A0 */"))):
+        ok("a header line's comment", object_comment(cm) == (cm if want is None else want), (cm, object_comment(cm)))
     decls = lambda t: {k[0]: D.render(v[1]) for k, v in header_lines(t).items()}
     try:
         root = tmp / "t"
@@ -1251,6 +1915,51 @@ def selftest():
         ok("the asm-label alias stays with its label", 'extern s32 D_800110a0 __asm__("D_80011000");' in a and "extern s32 D_80011000;" not in a)
         ok("a trailing comment goes with the line, once", g.count("extern s32 D_80011000; // Names ledger: keep me\n") == 1 and "keep me" not in a + h, g)
         put(root, t)
+        rat = read_ratchet(root)
+        ok("the ratchet of a dir that gets its header: the lines left per file", rat == {"src/ov_T1/a.c": 5, "src/ov_T1/b.c": 1}, rat)
+
+        def check(what, rc, want=(), **edits):
+            """--check's exit code with some files edited ({path: old text -> new text}), and what its failure lines say; edits are undone."""
+            kw, was, out = edits.pop("kw", {}), {}, []
+            for f, change in edits.pop("files", {}).items():
+                was[f] = read(root, f)
+                write(root, f, change(was[f]))
+            got = run_check(Fixture(root), say=out.append, **kw)
+            bad = [x for x in out if re.match(r"\S+:\d+: ", x)]
+            ok(what, got == rc and len(bad) == len(want) and all(any(x in b for b in bad) for x in want), out)
+            for f, x in was.items():
+                write(root, f, x)
+            return out
+        A, B, HT = "src/ov_T1/a.c", "src/ov_T1/b.c", "src/ov_T1/ov_T1.h"
+        plus = lambda x: lambda text: text + x
+        line = lambda x: lambda text: text.replace("\n#endif", f"\n{x}\n#endif")
+        over = f"in {RATCHET} (lines"
+        out = check("--check passes on what apply wrote", 0)
+        ok("--check counts what apply left, by cause", any(x.startswith("declaration lines left in .c files: 6:") and "def-conflict 1" in x and "asm 1" in x
+                                                         and "held 1" in x and "compile 1" not in x for x in out), out)
+        check("--check a: an agreeing extern, from game.h", 1, ["D_80011018 is declared in include/game.h", over], files={A: plus("extern u8 D_80011018;\n")})
+        check("--check a: an open array agrees, at block scope", 1, ["D_80011020 is declared in include/game.h", over],
+              files={B: plus("void func_80120400(void) {\n    extern s32 D_80011020[];\n}\n")})
+        check("--check a: overlay.h and the dir header", 1, ["func_80130000 is declared in include/overlay.h", "D_80200020 is declared in src/ov_T1/ov_T1.h", over],
+              files={A: plus("extern void func_80130000(s32);\nextern Eng D_80200020;\n")})
+        check("--check b: a disagreeing extern", 1, [over], files={A: plus("extern s16 D_80011018;\n")})
+        check("--check b: a count below its row", 1, ["lower the row"], files={A: lambda x: x.replace("extern s32 D_80200040;\n", "")})
+        check("--check b: a row whose file is gone", 1, ["is gone"], files={RATCHET: plus("src/ov_T1/z.c\t1\n")})
+        check("--check c: a dir header's line no .c uses", 1, ["no .c of ov_T1 uses D_80200070"], files={HT: line("extern s32 D_80200070;")})
+        check("--check c: a game.h line no .c uses", 1, ["no .c of any binary uses D_80011030"], files={GAME: line("extern s32 D_80011030;")})
+        row = lambda *x: plus("\t".join((*x, "asm", "e")) + "\n")
+        check("--check d: a row whose symbol is gone", 1, ["no file of ov_T1 declares D_80200080"], files={LOCAL: row("ov_T1", "D_80200080", "data")})
+        check("--check d: a row whose symbol its header declares", 1, ["D_80200020 was refused in src/ov_T1/ov_T1.h"], files={LOCAL: row("ov_T1", "D_80200020", "data")})
+        check("--check d: the same for game.h", 1, ["D_80011018 was refused in include/game.h", "no file declares D_80011040"],
+              files={LOCAL: lambda x: row("game", "D_80011040", "data")(row("game", "D_80011018", "data")(x))})
+        more = {A: plus("extern s16 D_80011018;\n")}
+        check("--write-ratchet refuses to raise a row", 1, files=more, kw=dict(write_ratchet=True))
+        ok("and writes nothing then", read_ratchet(root) == rat)
+        keep = read(root, RATCHET)
+        out = check("--write-ratchet --raise raises it", 0, files=more, kw=dict(write_ratchet=True, reason="why not"))
+        ok("and prints the reason", f"{A}: 5 -> 6 raised: why not" in out and read_ratchet(root)[A] == 6, out)
+        check("--write-ratchet lowers a row", 0, kw=dict(write_ratchet=True))
+        ok("back to apply's text", read(root, RATCHET) == keep)
         t2, led2, _ = go(root, one, 2)
         ok("a second run changes nothing", not t2 and led2 == led, sorted(t2))
         # a hand edit that still agrees stays; a hand-written line stays
@@ -1263,11 +1972,40 @@ def selftest():
         ok("the header edited in place", h_ not in t4, t4.get(h_))
         ok("game.h was complete from the first run", GAME not in t4 and "D_80011018;" not in t4["src/ov_T2/c.c"], t4.get(GAME))
         put(root, t4)
+        check("--check passes after the second dir", 0)
+        check("--check c: a shared body's extern that every includer has", 1, ["every includer has D_80011010"],
+              files={"src/shared/ov/body.h": lambda x: "extern s32 D_80011010;\n" + x})
         t5, _, _ = go(root, {"src/ov_T2"}, 5)
         ok("the second run after it changes nothing", not t5, sorted(t5))
         t6, led6, r6 = go(root, one, 6, retry=True)
         ok("--retry judges the refused names again, on top of the headers", not t6 and led6 == led4 and len(r6["rounds"]) > 1, (sorted(t6), sorted(led6), r6["rounds"]))
         ok("no .extern in cc1's output", r["externs"] == 0)
+        # remap: a commit, an edit, the ledgers follow
+        rm = tmp / "r"
+        gitr = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", *a], cwd=rm, check=True, capture_output=True)
+        F, Q = "src/ov_T1/ov_T1_jr_8.c", "src/shared/ov/q.h"
+        kept = dict(rung="S", tu=F, unit="f", fn="f", verdict="KEPT", sites=[dict(form="P", line=8, verdict="KEPT(REINTERP)"), dict(line=8, verdict="MEMBER")])
+        put(rm, {F: '#include "common.h"\nextern s32 D_1;\nextern s32 D_2;\nextern s32 D_3;\n\nvoid f(void) {\n    D_1 = 0;\n    D_2 = 1;\n}\nend\n', Q: "a\nb\n",
+                 "config/x.tsv": "\n".join((
+                     f"K@{F}:6\t{F}:7-8 f; :10, then (jr_8.c:9) and src/ov_T1/../shared/ov/q.h:2; {F}:8 (lines 8-9)", f"D_2\t{F}:2-3,8 b; :9", f"r\t{F}:2-7 {F}:4-6",
+                     f"D_3\t{F}:4", "n\ttools/a.c:7 :7 rekeyed :7 -> :8 " + F, "")), RESTRUCT: json.dumps(dict(kept, sites=[])) + "\n" + json.dumps(kept) + "\n"})
+        gitr("init", "-q"), gitr("add", "-A"), gitr("commit", "-q", "-m", "x")
+        ok("remap: nothing changed", run_remap(rm, True, hush) == 0)
+        put(rm, {F: '#include "common.h"\n#include "ov_T1.h"\n\nvoid f(void) {\n    D_1 = 0;\n    D_2 = 1;\n}\nend\n', Q: "new\na\nb\n",
+                 GAME: "extern s32 D_1;\n", "src/ov_T1/ov_T1.h": "/* x */\nextern s32 D_2;\n"})
+        gitr("add", "-N", GAME)                                          # one new header in the diff, one not in it
+        out, was = [], read(rm, "config/x.tsv")
+        ok("remap: a dry run writes nothing", run_remap(rm, False, hush) == 1 and read(rm, "config/x.tsv") == was)
+        ok("remap: the unused extern's cite is listed", run_remap(rm, True, out.append) == 1 and
+           [x for x in out if "not carried:" in x] == [f"  not carried: config/x.tsv:4 | D_3 | {F}:4 | its line is gone, no header declares it"], out)
+        got = read(rm, "config/x.tsv").split("\n")
+        for i, want in enumerate((f"K@{F}:4\t{F}:5-6 f; :8, then (jr_8.c:7) and src/ov_T1/../shared/ov/q.h:3; {F}:6 (lines 6-7)",
+                                  f"D_2\t{GAME}:1, src/ov_T1/ov_T1.h:2, {F}:6 b; :7", f"r\t{F}:4-5 {F}:4", f"D_3\t{F}:4", "n\ttools/a.c:7 :7 rekeyed :7 -> :8 " + F)):
+            ok("remap: a row's cites", got[i] == want, (got[i], want))
+        led = [json.loads(x) for x in read(rm, RESTRUCT).splitlines()]
+        ok("remap: the latest kept row again, its lines moved", len(led) == 3 and [e["line"] for e in led[-1]["sites"]] == [6, 8] and led[-1]["verdict"] == "KEPT", led[2:])
+        now = read(rm, "config/x.tsv"), read(rm, RESTRUCT)
+        ok("remap: a second run changes nothing", run_remap(rm, True, hush) == 1 and now == (read(rm, "config/x.tsv"), read(rm, RESTRUCT)))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print(f"decl_headers --selftest: {sum(res)}/{len(res)} OK")

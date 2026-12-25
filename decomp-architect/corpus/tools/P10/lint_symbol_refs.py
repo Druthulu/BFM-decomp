@@ -177,6 +177,35 @@ def file_scopes(rels):
     return out
 
 
+def add_headers(sources, scoped):
+    """3.45 T33: the declaration headers (lever_census.HeaderDecls) join the scan: src/<dir>/<dir>.h is its binary's file; an include/
+    header is checked against each binary that includes it. -> the reader (dangling_users needs it), None when the tree has none."""
+    import lever_census as lc
+    hd = lc.HeaderDecls(os.cpu_count() or 1)
+    if not hd:
+        return None
+    for h in sorted(hd.names):
+        sources.append((h, open(os.path.join(REPO, h), errors="replace").read()))
+    scoped.update(file_scopes(sorted(h for h in hd.names if h.startswith("src/"))))
+    hd.maps = file_scopes(sorted({t for h in hd.names if h.startswith("include/") for t in hd.tus[h]}))
+    for h in hd.names:
+        if h.startswith("include/"):
+            scoped[h] = list({id(m): m for t in hd.tus[h] for m in hd.maps.get(t, ())}.values())
+    return hd
+
+
+def dangling_users(stale, hd):
+    """(pure over hd) stale without the include/ header rows whose token still resolves in every binary that takes it from there: such a
+    line breaks no link, one binary's own name for the address does not reach another's. A line nobody uses stays in."""
+    out = []
+    for rel, i, tok, nm in stale:
+        us = hd.users(rel, tok) if hd and rel.startswith("include/") else ()
+        a = "0x" + tok.split("_")[1][:8].lower()
+        if not us or any(_stale_name(a, hd.maps.get(t, ()), set()) for t in us):
+            out.append((rel, i, tok, nm))
+    return out
+
+
 def selftest():
     """P3.43 T9.c8: an overlay's name for an address must not flag another binary's auto-name token. The fixture
     address is outside RAM so no rename batch ever rewrites it (rename_sym rewrites tools/ for unambiguous olds)."""
@@ -190,6 +219,13 @@ def selftest():
                                                 ("src/shared/x.h", 2, "guess_Fixture")], st  # unmapped: repo-wide
     assert stale_refs(*ov, srcs[1:2], {"src/sc02/b.c": [other, ov]})[0][3] == "guess_Fixture"  # ANY binary dangles
     assert stale_refs(*ov, srcs) == stale_refs(*ov, srcs, {})                # no scopes = today's behaviour
+    # 3.45 T33: an include/ header's token dangles only through a binary that uses it; a line nobody uses stays reported
+    class HD:
+        maps = {"src/sc01/a.c": [ov], "src/sc02/b.c": [other]}
+        def __init__(self, us): self.us = us
+        def users(self, h, n): return self.us
+    hs = stale_refs(*ov, [("include/game.h", "extern void func_80FFFFF0(void);\n")], {"include/game.h": [ov, other]})
+    assert len(hs) == 1 and [len(dangling_users(hs, HD(u))) for u in (["src/sc01/a.c"], ["src/sc02/b.c"], [])] == [1, 0, 1], hs
     print("[lint_symbol_refs] selftest OK")
     return 0
 
@@ -203,7 +239,9 @@ def main():
     files = sorted(glob.glob(os.path.join(REPO, "src/**/*.c"), recursive=True) +
                    glob.glob(os.path.join(REPO, "src/shared/**/*.h"), recursive=True))
     sources = [(os.path.relpath(cf, REPO), open(cf, errors="replace").read()) for cf in files]
-    stale = stale_refs(curated, autosym, sources, file_scopes([rel for rel, _ in sources]))
+    scoped = file_scopes([rel for rel, _ in sources])
+    hd = add_headers(sources, scoped)
+    stale = dangling_users(stale_refs(curated, autosym, sources, scoped), hd)
     if stale:
         print(f"[lint_symbol_refs] {len(stale)} STALE func_<ADDR> ref(s) — renamed in symbols, "
               f"clean-build will FAIL (fix: rename to the curated name):")

@@ -25,6 +25,9 @@ Per planned row:
      all in scope -> rewritten; none -> skipped (old names another function there); some -> `straddle` error.
      An unmapped file (include/, docs/, tools/, other config) is rewritten only when old is unambiguous
      (asm and mapped-file holders of old minus the scope is empty), else printed `unscoped: <path>`.
+     include/game.h and include/overlay.h (FLEET_HEADERS, 3.45 T33): a line is one object for every binary that includes
+     the header and names old (header_scope): a rename that covers only some of them is a `straddle` error, one that
+     covers none leaves the line alone. src/<dir>/<dir>.h and src/main.h map like any file of their binary.
      An old with two in-scope news in one file is an error. Scope errors exit 1 before any write (the dry
      run lists them and exits 1).
   3. config/names.tsv: per spec row (a class row is ONE row, scope `class:<id>`) name=new, scope=the
@@ -344,6 +347,65 @@ def file_binaries(path, reg_groups, aliases, stackers):
     return src_binaries(path, reg_groups, aliases)
 
 
+FLEET_HEADERS = ("include/game.h", "include/overlay.h")
+
+
+def fleet_binaries(old, includers, naming, own):
+    """Pure. The binaries whose object a fleet header's line of `old` declares: of its includers those that name old (all of them when none
+    does); a binary whose own dir header declares old has another object there."""
+    cand = set(includers) - set(own.get(old, ()))
+    return cand & set(naming.get(old, ())) or cand
+
+
+def include_closure(header, incs):
+    """Pure. incs = {file: the files it includes}. -> every file that includes header, directly or through another header."""
+    out, todo = set(), [header]
+    while todo:
+        h = todo.pop()
+        new = {f for f, hs in incs.items() if h in hs} - out
+        out |= new
+        todo += [f for f in new if f.endswith(".h")]
+    return out
+
+
+def include_map():
+    """{file: the files its `#include "..."` lines name} over the tracked src/ and include/."""
+    p = subprocess.run(["git", "grep", "-E", r'^[ \t]*#[ \t]*include[ \t]+"', "--", "src", "include"], cwd=REPO, capture_output=True, text=True)
+    out = {}
+    for ln in p.stdout.splitlines():
+        f, x = ln.split(":", 1)
+        x = x.split('"')[1]
+        loc = os.path.normpath(os.path.join(os.path.dirname(f), x))
+        out.setdefault(f, set()).add(loc if os.path.isfile(os.path.join(REPO, loc)) else os.path.normpath(os.path.join("include", x)))
+    return out
+
+
+def header_scope(where):
+    """-> heads(path, old, naming): the binaries of a FLEET_HEADERS path's line of old (fleet_binaries), None for any other path. where(path)
+    -> a file's binaries; naming = {old: binaries that name it}, or None: read from the sources."""
+    incl, own, named = {}, {}, {}
+
+    def heads(path, old, naming=None):
+        if path not in FLEET_HEADERS:
+            return None
+        if not incl:
+            m = include_map()
+            for h in FLEET_HEADERS:
+                incl[h] = {b for f in include_closure(h, m) for b in where(f)}
+        if old not in own:
+            fs = _git_files_naming(old)
+            own[old] = {b for f in fs for b in where(f) if re.match(r"src/(?:main|(\w+)/\1)\.h$", f)
+                        and re.search(r"(?m)^extern\b[^;]*\b%s\b" % re.escape(old), open(os.path.join(REPO, f), errors="replace").read())}
+            named[old] = {b for f in fs for b in where(f)}
+        return fleet_binaries(old, incl[path], naming or named, own)
+    return heads
+
+
+def _git_files_naming(old):
+    p = subprocess.run(["git", "grep", "-lwF", old, "--", "src"], cwd=REPO, capture_output=True, text=True)
+    return p.stdout.split()
+
+
 def scope_decide(fbins, pairs, scope, holders):
     """Pure (C0571, R124). fbins = a file's binaries (empty = unmapped); pairs = (old, new) found in it; scope =
     pair_scope; holders = {old: binaries whose asm or mapped files hold old}. -> {in, out, unscoped, straddle: [pair]}:
@@ -454,6 +516,7 @@ def main():
             holders[r["old"]] = asm_binaries(r["old"], aliases)
         touched |= holders[r["old"]]
     where = lambda p: file_binaries(p, reg, aliases, stackers)
+    heads = header_scope(where)
     # pass 1 (no writes): files holding an old token, their binaries, the pairs present
     regen, cands = {}, []
     skip = set(rs.HISTORY)
@@ -482,8 +545,14 @@ def main():
     plans, skipped, unscoped, errors = [], [], [], []
     for path, fp, text, fb, present in cands:
         d = scope_decide(fb, present, scope, holders)
+        if path in FLEET_HEADERS:                       # each line has its own binaries
+            ds = [scope_decide(heads(path, o, holders), [(o, n)], scope, holders) for o, n in present]
+            d = {k: [x for e in ds for x in e[k]] for k in d}
         for o, n in d["straddle"]:
-            errors.append("straddle: %s (%s -> %s; file binaries %s)" % (path, o, n, " ".join(sorted(fb - scope[(o, n)])[:5])))
+            out_ = sorted((heads(path, o, holders) or fb) - scope[(o, n)])
+            errors.append("straddle: %s (%s -> %s; file binaries %s)" % (path, o, n, " ".join(out_[:5])) + (
+                "; the line is one object for every binary that uses it, %d are not in the rename: rename the class, or give them a line of their own"
+                % len(out_) if path in FLEET_HEADERS else ""))
         ins = [o for o, _ in d["in"]]
         for o in sorted({o for o in ins if ins.count(o) > 1}):
             errors.append("two news: %s (%s -> %s)" % (path, o, ", ".join(sorted(n for x, n in d["in"] if x == o))))

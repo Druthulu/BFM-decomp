@@ -6,6 +6,7 @@ import collections
 import inspect
 import json
 import multiprocessing as mp
+import pathlib
 import re
 import subprocess
 
@@ -265,6 +266,17 @@ def decls(mk, names):
     return out
 
 
+_ASM = {}
+
+
+def asm_names(h):
+    """the functions the dir of a dir header still holds as INCLUDE_ASM: bodies of its own that `own` (C bodies) does not list"""
+    if h not in _ASM:
+        fs = sorted((W.tree / pathlib.Path(h).parent).glob("*.c")) if h != "src/main.h" else sorted((W.tree / "src").glob("*.c"))
+        _ASM[h] = {n for f in fs for n in re.findall(r"(?m)^\s*INCLUDE_ASM\([^,()]*,\s*(\w+)\s*\)", f.read_text(errors="surrogateescape"))}
+    return _ASM[h]
+
+
 def decl_file(r):
     """one file's declarations of the retyped names, all in one pass: (rel, text or None, count, conflicts, left as they are)"""
     types, own, slots, names = D["types"], D["own"], D["slots"], D["names"]
@@ -279,8 +291,13 @@ def decl_file(r):
         sp = R._t_param_spans(mk, o)
         for i in slots[N]:
             m, ow = types[N, i], own[N]
+            if R.decl_header(r) == "dir" and not rb & ow and N in asm_names(r):      # one name, another function: left alone
+                continue
             ts = set(m.values())
-            here = {m.get(b, "WORD") if b in ow else (next(iter(ts)) if len(ts) == 1 and ow <= set(m) else "WORD") for b in rb}
+            says = lambda bs: {m.get(b, "WORD") if b in ow else (next(iter(ts)) if len(ts) == 1 and ow <= set(m) else "WORD") for b in bs}
+            here = says(rb)
+            if len(here) > 1 and R.decl_header(r) == "fleet":             # of game.h's includers only those whose code names N have a say
+                here = says(c.decl_binaries(r, N))
             if here == {"WORD"} or not here:
                 continue
             if len(here) > 1:                                             # one header line reaches binaries whose bodies disagree
@@ -341,11 +358,13 @@ def slot_types(rows):
     for N in sorted({N for N, _ in types}):
         bodies(N)
     # a body whose C name carries an asm label (`R x(...) __asm__("L")`): L's declarations in that binary follow x
-    lab = subprocess.run(["grep", "-rnE", r'^\s*(extern )?\w+ \**\w+\([^;{}]*\) *__asm__\("func_\w+"\);', "src", "--include=*.c"],
+    lab = subprocess.run(["grep", "-rnE", r'^\s*(extern )?\w+ \**\w+\([^;{}]*\) *__asm__\("func_\w+"\);', "src", "include", "--include=*.c", "--include=*.h"],
                          capture_output=True, text=True, errors="replace").stdout.splitlines()
     first = set(types)
     for l in lab:
         r, _, x = l.split(":", 2)
+        if r.endswith(".h") and not R.decl_header(r):
+            continue
         m = ASM.search(x)
         if not m or m[1] == m[3] or not any(N == m[1] for N, _ in types):
             continue
@@ -353,7 +372,7 @@ def slot_types(rows):
             bodies(m[3])
         for (N, i), bt in list(types.items()):
             if N == m[1]:
-                for b in c.binaries(r) & set(bt):
+                for b in c.decl_binaries(r, N) & set(bt):
                     if b not in own[m[3]] and (m[3], i) not in first:
                         types.setdefault((m[3], i), {})[b] = bt[b]
     slots = collections.defaultdict(list)

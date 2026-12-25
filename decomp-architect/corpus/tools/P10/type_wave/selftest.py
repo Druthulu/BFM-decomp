@@ -13,9 +13,17 @@ from . import judge as J
 REV = "c8314b3ca3"                                                        # the parent of d93605f5ad, T22's first scripted landing (C0735)
 F = "src/md_MAIN_022/md_MAIN_022.c"
 GOOD = [(f"{F}:func_800CB4F4:param_1", "Unkstruct_8011D030"), (f"{F}:func_800CB2F4:a1", "RenderHead"), (f"{F}:func_800CB354:v1", "RenderHead"),
-        ("src/shared/ov/func_8017D794.h:func_8017D794:a0", "Unkstruct_8011D030")]
+        ("src/shared/ov/func_8017D794.h:func_8017D794:a0", "Unkstruct_8011D030"), (f"{F}:func_800CAEB0:a0", "Unkstruct_80126B58")]
 CALLER = "src/ov_SC05_001/ov_SC05_001_jr_80183508.c"                       # declares func_8017D794 itself
 WRONG = (f"{F}:func_800CB1BC:s2", "Unkstruct_800B5BD8")                   # DIFFs when every site becomes a member; some sites hold
+# 3.45 T33, declaration headers: lines of these files put into the headers they get (REV has none), and taken out of the file unless KEEPS
+TWIN = "src/md_MAIN_014/md_MAIN_014.c"                                    # holds a func_800CAEB0 of its own
+HEADERS = {"include/game.h": ([CALLER, F, TWIN], ["extern u8 D_80078EC1;"]),
+           "src/ov_SC05_001/ov_SC05_001.h": ([CALLER], ["extern void func_8017D794(void *a0);"]),
+           "src/md_MAIN_022/md_MAIN_022.h": ([F], ["extern void func_800CAEB0(void *a0);", "extern u8 D_800CBD6E;"]),
+           "src/md_MAIN_014/md_MAIN_014.h": ([TWIN], ["extern void func_800CAEB0(void *a0);", "extern u8 D_800CBD6E;"])}
+OWN_H, TWIN_H, CALLER_H = (f"{d}/{d.split('/')[1]}.h" for d in ("src/md_MAIN_022", "src/md_MAIN_014", "src/ov_SC05_001"))
+KEEPS = {CALLER}                                                          # a per-file line left beside its header's
 SAMPLE, SEED = 50, 20261224
 
 
@@ -23,11 +31,27 @@ def ns(**k):
     return argparse.Namespace(**k)
 
 
+def plant(w):
+    """the HEADERS in the tree and in its texts as built, before the engine reads either"""
+    put = lambda rel, t: [c.put(root / rel, t) for root in (w.tree, w.base)]
+    for h, (files, lines) in HEADERS.items():
+        put(h, '#include "common.h"\n' + ('#include "game.h"\n' if h.startswith("src/") else "") + "".join(l + "\n" for l in lines))
+        for f in files:
+            t = c.read(w, f)
+            for l in lines if f not in KEEPS else ():
+                t = re.sub(r"(?m)^" + re.escape(l) + r"$", "", t)
+            put(f, t if h == "include/game.h" else t.replace('#include "common.h"', f'#include "common.h"\n#include "{h.split("/")[-1]}"', 1))
+
+
 def run(w, a):
     if a.proof:
         return proof(w, *a.proof)
     from . import infer, kept, opensites, plan, respell, retype, tree
     tree.build(w, REV)
+    for mk in sorted((c.REPO / "config").glob("*.mk")):                    # the compile recipes are today's, stamped with today's config/*.mk
+        for d in (w.tree, w.base):
+            subprocess.run(["cp", "-a", str(mk), str(d / "config")], check=True)
+    plant(w)
     bad = []
 
     def check(name, ok, got=""):
@@ -65,8 +89,13 @@ def run(w, a):
     changed = c.files_under(w.orig)
     check("plan: the good keys are typed", all(r[2] == "ok" for r in rows) and c.read(w, F) != base, [r[:5] for r in rows])
     check("apply: the good keys hold in every object", (v := verdicts(changed)) and set(v.values()) == {"IDENTICAL"}, v)
-    check("apply: a declaration in another file follows", re.search(r"func_8017D794\(Unkstruct_8011D030 \*", c.read(w, CALLER)) and CALLER in changed, changed)
+    sig = r"extern void func_8017D794\(Unkstruct_8011D030 \*"
+    check("apply: a declaration in another file follows, its own line and its dir header's", CALLER in changed and all(
+        len(re.findall(sig, c.read(w, f))) == 1 for f in (CALLER, CALLER_H)), changed)
+    check("header: a declaration only the dir header has follows there, once, and the file gets none", len(re.findall(
+        r"extern void func_800CAEB0\(Unkstruct_80126B58 \*a0\);", c.read(w, OWN_H))) == 1 and not re.search(r"extern [^;\n]*func_800CAEB0\(", c.read(w, F)))
     check("apply: line counts are kept", all(c.read(w, f).count("\n") == c.pristine(w, f).count("\n") for f in changed))
+    twin = [c.read(w, h) for h in (OWN_H, TWIN_H)]
     both = keys("both.keys", GOOD + [WRONG])
     plan.plan(w, both, out, jobs=2)
     plan.apply(w)
@@ -111,6 +140,13 @@ def run(w, a):
     c.restore(w)
     g = lambda decl, subs=(): retype.run(w, "D_800CBD6D", decl, ["md_MAIN_022"], list(subs), 0, a.j)
     check("global: a type of another width goes back", g("s32 D_800CBD6D") == 1 and c.read(w, F) == base)
+    check("header: another binary's line of the same name is left alone (its own body)", "func_800CAEB0(Unkstruct_80126B58 *a0)" in twin[0]
+          and "func_800CAEB0(void *a0)" in twin[1], twin)
+    check("header: game.h's line is one object for every binary that names it, a dir header's its own binary's",
+          retype.reach("D_80078EC1", ["md_MAIN_022"])[1] >= {"md_MAIN_022", "md_MAIN_014"} and retype.reach("D_800CBD6E", ["md_MAIN_022"])[1] == {"md_MAIN_022"})
+    rc = retype.run(w, "D_800CBD6E", "s8 D_800CBD6E", ["md_MAIN_022"], [], 0, a.j)
+    check("header: global edits the line of the binary asked for, nothing else", rc == 0 and c.changed(w) == [OWN_H] and "extern s8 D_800CBD6E;" in c.read(w, OWN_H), c.changed(w))
+    c.restore(w)
     check("global: the same width holds in every declaration", g("s8 D_800CBD6D") == 0 and not re.search(r"extern u8 D_800CBD6D", c.read(w, F)))
     c.restore(w)
     (d / "casts.tsv").write_text("region\tform\tsource\tkind\tctype\ttype\toff\twidth\tsign\tcite\n"

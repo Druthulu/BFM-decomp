@@ -1126,6 +1126,30 @@ def walk_all(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT):
     return dict(results=results, tu_aliases=tu_aliases, headers=headers, inc=inc, inc_tus=inc_tus, files=files)
 
 
+def header_views(results, hd):
+    """(pure) the walks with every declaration of a declaration header (lc.HeaderDecls `hd`, 3.45 T33) standing in the TUs that use it, as
+    if each had written it: the majorities, the conflict controls and the struct map weigh a declaration by its users, wherever it is
+    written. One nobody uses stays the header's own, counted once. The walks given are not changed."""
+    if not hd:
+        return results
+    out, add = dict(results), collections.defaultdict(lambda: dict(extern_fns=[], extern_data=[]))
+    for h in sorted(hd.names):
+        if h not in results:
+            continue
+        keep = dict(extern_fns=[], extern_data=[])
+        for what in keep:
+            for e in results[h][what]:
+                us = hd.users(h, e["name"])
+                for t in us:
+                    add[t][what].append(dict(e, tu=t, header=h))
+                if not us:
+                    keep[what].append(e)
+        out[h] = dict(results[h], **keep)
+    for t, ad in add.items():
+        out[t] = dict(results[t], **{what: results[t][what] + es for what, es in ad.items()})
+    return out
+
+
 ADDR_RX = re.compile(r"\b0x[0-9A-Fa-f]+\b|\b[0-9A-Fa-f]{8}\b")
 
 
@@ -1305,6 +1329,8 @@ def run_census(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT, want_sites=False):
     _progress("stages", 0, NST)
     w = walk_all(jobs, use_cache=use_cache, out_dir=out_dir)
     results, tu_aliases, headers, inc, inc_tus, files = w["results"], w["tu_aliases"], w["headers"], w["inc"], w["inc_tus"], w["files"]
+    hd = lc.HeaderDecls(jobs, tu_aliases)
+    results = header_views(results, hd)                                 # 3.45 T33
     t_walk = time.time() - t0
     _progress("stages", 1, NST)
     space_of = spaces(tu_aliases)
@@ -1501,7 +1527,7 @@ def run_census(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT, want_sites=False):
     _progress("stages", 5, NST)
     import argcheck
     ac_defs = argcheck.definitions()
-    ac_rows = argcheck.scan(ac_defs, only_needed_argpins=False, returns=True, jobs=jobs)   # T22.c14: fork workers
+    ac_rows = argcheck.scan(ac_defs, only_needed_argpins=False, returns=True, jobs=jobs, hd=hd)   # T22.c14: fork workers
     kr_sites = [r for r in ac_rows if r.get("kr_marked")]          # byte-proven K&R sites, marked — counted apart (P37 T4)
     cross = [r for r in ac_rows if r.get("cross_binary") and not r.get("kr_marked")]   # the fleet's definitions disagree and this
     lying = [r for r in ac_rows if not r.get("kr_marked") and not r.get("cross_binary")]  # binary has none: not a lie (R48)
@@ -2096,6 +2122,31 @@ def selftest():
     checks.append(("return lie void vs s32", nr("void") != nr("s32")))
     checks.append(("return equal after typedef (s32/int, u8 */unsigned char *, static s32/int)",
                    nr("s32") == nr("int") and nr("u8 *") == nr("unsigned char*") and nr("static s32") == nr("int")))
+    # 3.45 T33: declarations in headers. g(): two binaries define it differently under one game.h line; own(): the file's own line wins;
+    # D_1: one header line weighs as its two users; a line nobody uses stays the header's and is still held against its binary
+    tree = {"include/game.h": "extern s32 g(s32 a);\nextern u16 D_1;\n",
+            "src/ov_A/ov_A.h": '#include "game.h"\nextern void own(void);\nextern void idle();\n',
+            "src/ov_A/a.c": '#include "ov_A.h"\ns32 own();\nextern s32 own(s32 x);\nvoid u(void) { D_1 = g(1); own(2); }\n',
+            "src/ov_A/b.c": '#include "ov_A.h"\ns32 g(s32 a) { return a; }\ns32 own(s32 x) { return x; }\nvoid idle(s32 x) { D_1 = x; }\n',
+            "src/ov_B/b.c": '#include "game.h"\nvoid g(s32 a, s32 b) { }\nvoid v(void) { g(1); }\n',
+            "src/ov_C/c.c": "void other(s32 z) { }\n"}
+    als = {"src/ov_A/a.c": ["ov_A"], "src/ov_A/b.c": ["ov_A"], "src/ov_B/b.c": ["ov_B"], "src/ov_C/c.c": ["ov_C"]}
+    with lc.fixture_tree(tree, argcheck):
+        hd = lc.HeaderDecls(1, als)
+        hv = header_views({f: walk_file(tx, f) for f, tx in tree.items()}, hd)
+        ar = argcheck.scan(argcheck.definitions(), only_needed_argpins=False, returns=True, hd=hd)
+        plain = {f: walk_file(tx, f) for f, tx in tree.items()}
+        none = header_views(plain, None)
+    argcheck._ALL.clear()
+    argcheck._ALIAS.clear()
+    argcheck._RDR.clear()
+    checks.append(("header line weighs as its users", [e["tu"] for r_ in hv.values() for e in r_["extern_data"]] == ["src/ov_A/a.c", "src/ov_A/b.c"]
+                   and [e["name"] for e in hv["src/ov_A/ov_A.h"]["extern_fns"]] == ["own", "idle"] and none is plain))
+    got = sorted((r_["callee"], r_["kind"], r_["tu"], r_.get("user"), r_["cross_binary"]) for r_ in ar)
+    checks.append(("header lines against each binary's definition, own declaration first", got == [
+        ("g", "narrow", "include/game.h", "src/ov_B/b.c", False), ("g", "return", "include/game.h", "src/ov_B/b.c", False),
+        ("idle", "K&R-empty", "src/ov_A/ov_A.h", "src/ov_A/a.c", False), ("own", "narrow", "src/ov_A/ov_A.h", "src/ov_A/a.c", False),
+        ("own", "return", "src/ov_A/ov_A.h", "src/ov_A/a.c", False)]))
     rz, lz = check_casts_verdict(z, [], {}, [], set())
     checks.append(("check-casts all-zero OK + line", rz == 0 and lz == "check-casts: raw P=0 I=0 X=0 M=0; macros none (unbacked 0); lying=0 (ledgered 0)"))
     checks.append(("check-casts raw FAIL", check_casts_verdict(dict(z, X=1), [], {}, [], set())[0] == 1))

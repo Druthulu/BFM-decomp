@@ -36,7 +36,7 @@ The real arity is read from the DEFINITION, wherever it lives: a `.c` under `src
 `src/shared/` (P35's one-source-per-function shape). A definition is the ground truth; a declaration is a claim.
 """
 import collections
-import argparse, collections, json, pathlib, re, sys
+import argparse, collections, json, os, pathlib, re, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import lever_census as lc
@@ -362,18 +362,22 @@ def _scan_chunk(files):
     return [_scan_file(f, *_SCAN["args"]) for f in files]
 
 
-def scan(defs, only_needed_argpins=True, returns=False, jobs=1):
+def scan(defs, only_needed_argpins=True, returns=False, jobs=1, hd=None):
     """[row] — one row per narrower-than-real declaration, with the scope that decides whether it is bankable.
     `returns` (P41 T3; type_census only): also one kind="return" row per declaration whose normalized return type differs
     from its definition's (other callers read declared/real and get the arity rows only). T22.c14: `jobs` > 1 scans the files in
     fork workers (each file independent; defs / _ALL / _ALIAS read-only, inherited), the rows merged in the sorted file order (was:
-    one core, ~3 min of type_census)."""
+    one core, ~3 min of type_census). 3.45 T33: a declaration of a declaration header (`hd`, a lc.HeaderDecls; built here when not
+    given) gives the rows its including TUs would give for their own line (HeaderDecls.views), each held against that TU's binary: `tu` and
+    `line` are the header's, `user` the TU."""
     files = sorted(list((REPO / "src").glob("**/*.c")) + list((REPO / "src" / "shared").glob("**/*.h")))
+    hd = hd if hd is not None else lc.HeaderDecls(max(jobs, os.cpu_count() or 1))
+    files += [REPO / h for h in sorted(hd.names)]
     if jobs <= 1:
-        return [r for f in files for r in _scan_file(f, defs, only_needed_argpins, returns)]
+        return [r for f in files for r in _scan_file(f, defs, only_needed_argpins, returns, hd)]
     import gc
     import multiprocessing
-    _SCAN["args"] = (defs, only_needed_argpins, returns)
+    _SCAN["args"] = (defs, only_needed_argpins, returns, hd)
     typedefs()                                                        # built once in the parent, shared by the forks
     chunks = [files[i:i + 64] for i in range(0, len(files), 64)]
     gc.collect()
@@ -387,7 +391,7 @@ def scan(defs, only_needed_argpins=True, returns=False, jobs=1):
     return [r for ch in out for rows in ch for r in rows]
 
 
-def _scan_file(f, defs, only_needed_argpins, returns):
+def _scan_file(f, defs, only_needed_argpins, returns, hd=None):
     """scan's rows of one file (T22.c14: the loop body, unchanged)."""
     rows = []
     if True:
@@ -416,48 +420,56 @@ def _scan_file(f, defs, only_needed_argpins, returns):
                 else:
                     break
             return last if spans and spans[0][1] <= ln else None
+        def decl_rows(callee, params, dret, tu, used, i, depth):
+            """The rows of one declaration as `tu` sees it: the file itself, or a TU that includes this header (3.45 T33). A header line
+            that `tu`'s binary neither uses nor defines says nothing there."""
+            rows, real = [], defs.get(callee)
+            first = real
+            if _ALL:
+                real = resolve_definition(callee, tu, real)
+                if real is None:
+                    real = defs.get(callee)
+                    cross = True
+                else:
+                    cross = False
+            else:
+                cross = False
+            dec = arity(params)
+            holder = fn_at(i + 1)
+            if dec < real[0]:                   # the arity row (the old `dec >= real[0]` skip, now skipping only this row)
+                if params.strip() == "" and real[0] > 0:
+                    kind = "K&R-empty"          # accepts any call; not itself an error, but m2c then calls it with none
+                else:
+                    kind = "narrow"
+                rows.append(dict(tu=rel, line=i + 1, callee=callee, declared=dec, real=real[0],
+                                 real_params=real[1], defined_in=real[2], scope="block" if depth > 0 else "file",
+                                 kind=kind, reason="arity", in_fn=holder,
+                                 argpin=bool(holder and holder in argpin_fns),
+                                 cross_binary=cross,               # the fleet disagrees and this binary has no definition: not a lie
+                                 # a byte-proven K&R site (P37 rung D: the calls pass another count and every prototype form moved the
+                                 # bytes): `()` + `// K&R: n of m args (…)` on the line — counted APART from the lies (the plan's "zero")
+                                 kr_marked=("// K&R:" in raw_lines[i]) if i < len(raw_lines) else False))
+            if returns:                         # the return row (P41 T3): resolved with the return in the signature set
+                rreal = resolve_definition_ret(callee, tu, first) if _ALL else first
+                rcross = rreal is None
+                rreal = rreal or first
+                if norm_ret(dret) != norm_ret(rreal[3]):
+                    rows.append(dict(tu=rel, line=i + 1, callee=callee, declared=dec, real=rreal[0],
+                                     real_params=rreal[1], defined_in=rreal[2], scope="block" if depth > 0 else "file",
+                                     kind="return", reason="return", decl_ret=norm_ret(dret), def_ret=norm_ret(rreal[3]),
+                                     in_fn=holder, argpin=bool(holder and holder in argpin_fns),
+                                     cross_binary=rcross, kr_marked=False))
+            if tu != rel:
+                rows = [dict(r, user=tu) for r in rows if used or not r["cross_binary"]]
+            return rows
         depth = 0
         for i, l in enumerate(lines):
             for m in DECL.finditer(l):
                 dret, callee, params = m.group(1), m.group(2), m.group(3)
-                real = defs.get(callee)
-                if real is None:
+                if defs.get(callee) is None:
                     continue
-                first = real
-                if _ALL:
-                    real = resolve_definition(callee, rel, real)
-                    if real is None:
-                        real = defs.get(callee)
-                        cross = True
-                    else:
-                        cross = False
-                else:
-                    cross = False
-                dec = arity(params)
-                holder = fn_at(i + 1)
-                if dec < real[0]:                   # the arity row (the old `dec >= real[0]` skip, now skipping only this row)
-                    if params.strip() == "" and real[0] > 0:
-                        kind = "K&R-empty"          # accepts any call; not itself an error, but m2c then calls it with none
-                    else:
-                        kind = "narrow"
-                    rows.append(dict(tu=rel, line=i + 1, callee=callee, declared=dec, real=real[0],
-                                     real_params=real[1], defined_in=real[2], scope="block" if depth > 0 else "file",
-                                     kind=kind, reason="arity", in_fn=holder,
-                                     argpin=bool(holder and holder in argpin_fns),
-                                     cross_binary=cross,               # the fleet disagrees and this binary has no definition: not a lie
-                                     # a byte-proven K&R site (P37 rung D: the calls pass another count and every prototype form moved the
-                                     # bytes): `()` + `// K&R: n of m args (…)` on the line — counted APART from the lies (the plan's "zero")
-                                     kr_marked=("// K&R:" in raw_lines[i]) if i < len(raw_lines) else False))
-                if returns:                         # the return row (P41 T3): resolved with the return in the signature set
-                    rreal = resolve_definition_ret(callee, rel, first) if _ALL else first
-                    rcross = rreal is None
-                    rreal = rreal or first
-                    if norm_ret(dret) != norm_ret(rreal[3]):
-                        rows.append(dict(tu=rel, line=i + 1, callee=callee, declared=dec, real=rreal[0],
-                                         real_params=rreal[1], defined_in=rreal[2], scope="block" if depth > 0 else "file",
-                                         kind="return", reason="return", decl_ret=norm_ret(dret), def_ret=norm_ret(rreal[3]),
-                                         in_fn=holder, argpin=bool(holder and holder in argpin_fns),
-                                         cross_binary=rcross, kr_marked=False))
+                for tu, used in (hd.views(rel, callee) if hd and rel in hd.names else ((rel, True),)):
+                    rows += decl_rows(callee, params, dret, tu, used, i, depth)
             depth += l.count("{") - l.count("}")
             depth = max(depth, 0)
     return rows
