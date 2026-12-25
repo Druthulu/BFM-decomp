@@ -28,7 +28,7 @@ WHAT IT DELIBERATELY DOES NOT DO:
 USAGE
     API_BASE=https://openrouter.ai/api/v1 API_KEY=sk-or-... MODEL=z-ai/glm-5.3 \
     REASON_CAP=6000 .venv/bin/python tools/api_agent.py \
-        --targets .run/bakeoff/rung0.json --out .run/bakeoff/glm-agent --max-turns 24
+        --targets cache/bakeoff/rung0.json --out cache/bakeoff/glm-agent --max-turns 24
 """
 import argparse, glob, http.client, json, os, re, socket, subprocess, sys, time, urllib.request, urllib.error
 
@@ -39,12 +39,12 @@ import api_draft as AD          # reuse the validated endpoint/match_one/extract
 REPO = AD.REPO
 
 # --- request telemetry (P31 S58) --------------------------------------------------------------
-# Every POST appends one line to .run/api_rate.jsonl: when, which model, which pid, and the event.
+# Every POST appends one line to cache/api_rate.jsonl: when, which model, which pid, and the event.
 # WHY: the overnight ox campaign needs a MEASURED requests-per-minute and a MEASURED 429 rate with
 # platform-vs-provider attribution (R40/R41). Before this, the only 429 evidence was a flush=True
 # print into a block-buffered log file — so "no 429s" and "the buffer has not filled yet" were the
 # same observation. A shared append-only JSONL is readable from outside the process at any moment.
-_RATE_PATH = os.path.join(REPO, '.run/api_rate.jsonl')
+_RATE_PATH = os.path.join(REPO, 'cache/api_rate.jsonl')
 
 
 def _rate_log(event, **kw):
@@ -52,6 +52,7 @@ def _rate_log(event, **kw):
     try:
         rec = {'t': time.time(), 'pid': os.getpid(), 'model': AD.MODEL, 'ev': event}
         rec.update(kw)
+        os.makedirs(os.path.dirname(_RATE_PATH), exist_ok=True)
         with open(_RATE_PATH, 'a') as fh:
             fh.write(json.dumps(rec) + chr(10))
     except Exception:
@@ -59,7 +60,7 @@ def _rate_log(event, **kw):
 
 # Read-only surface. EXTRA_READABLE widens it for a task that genuinely needs more — a
 # TOOLING-DESIGN brief must read config/ and tools/, which a decompilation brief must not.
-READABLE = tuple(x for x in (('src/', 'asm/', 'docs/', 'include/', '.run/bakeoff/')
+READABLE = tuple(x for x in (('src/', 'asm/', 'docs/', 'include/', 'cache/bakeoff/')
                              + tuple(y for d in os.environ.get('EXTRA_READABLE', '').split(',')
                                      if d.strip()
                                      # BOTH forms: 'config/' matches a directory tree, bare
@@ -115,9 +116,9 @@ TOOLS = [
 def _safe(path):
     p = os.path.normpath(path).lstrip('/')
     # Compare with a trailing slash appended so a BARE DIRECTORY matches its own allowed root.
-    # Every entry in READABLE ends in '/', so `p = '.run/bakeoff'` failed startswith and the agent
+    # Every entry in READABLE ends in '/', so `p = 'cache/bakeoff'` failed startswith and the agent
     # was refused access to the very directory that was granted to it — measured P31 S58: a tooling
-    # brief could not grep the tool sources staged for it under .run/bakeoff/toolwork, and burned
+    # brief could not grep the tool sources staged for it under cache/bakeoff/toolwork, and burned
     # its turns on nudges. A refusal that names the granted path as "outside the readable surface"
     # is a harness bug wearing a permissions message (R40).
     probe = p if p.endswith('/') else p + '/'
@@ -592,7 +593,7 @@ def prior_transcript(t, budget=240000):
     turns are trimmed first, keeping the most recent exchanges where the reasoning converged.
     """
     newest, path = None, None
-    for p in sorted(glob.glob(f".run/wave_*/shard*/{t['name']}.messages.json"),
+    for p in sorted(glob.glob(f"cache/wave_*/shard*/{t['name']}.messages.json"),
                     key=lambda x: -os.path.getmtime(x)):
         try:
             newest = json.load(open(p)); path = p; break
@@ -622,7 +623,7 @@ def gate_feedback(t):
     out = []
     try:
         rows = []
-        for src in ('.run/backlog.jsonl', '.run/auto/bulk/%s.backlog.jsonl' % b):
+        for src in ('cache/backlog.jsonl', 'cache/auto/bulk/%s.backlog.jsonl' % b):
             if not os.path.exists(src):
                 continue
             for line in open(src, errors='replace'):
@@ -634,7 +635,7 @@ def gate_feedback(t):
                     rows.append(r)
         # NEWEST BY TIME, NOT BY FILE ORDER. The loop used to keep the last matching line of the
         # last file, so the per-binary bulk ledger always won regardless of age -- 42 pairs were
-        # served a verdict older than one sitting in .run/backlog.jsonl.
+        # served a verdict older than one sitting in cache/backlog.jsonl.
         last = max(rows, key=lambda r: str(r.get('ts') or ''), default=None)
         # ...BUT RECENCY IS NOT AUTHORITY, AND A SORT MUST NOT DESTROY A MEASUREMENT (P31 S71).
         # A pair's rows are not a progression: one draft accumulates rows from DIFFERENT PROBES
@@ -652,7 +653,7 @@ def gate_feedback(t):
         # packs -- for binaries that are byte-identical today. Read the SAME live red union gate_stage
         # consults (gate_stage.py:274-278), so a pack and the next gate run cannot disagree.
         red = set()
-        for rf in ('.run/baseline_red.txt', '.run/fleet_red.txt'):
+        for rf in ('cache/baseline_red.txt', 'cache/fleet_red.txt'):
             try:
                 red |= {ln.strip() for ln in open(rf) if ln.strip()}
             except OSError:
@@ -683,8 +684,8 @@ def gate_feedback(t):
         pass
     try:
         best = None
-        if os.path.exists('.run/reloc_rejects.jsonl'):
-            for line in open('.run/reloc_rejects.jsonl', errors='replace'):
+        if os.path.exists('cache/reloc_rejects.jsonl'):
+            for line in open('cache/reloc_rejects.jsonl', errors='replace'):
                 try:
                     r = json.loads(line)
                 except Exception:
@@ -699,7 +700,7 @@ def gate_feedback(t):
             # unfixed upstream): wave `el` carried 44 names in >=2 binaries, so func_8017D918's row
             # was stamped ov_SC06_020 while the draft it checked was ov_SC01_074's. A read-side key
             # is only as good as the write-side stamp, so validate the row against the TARGET'S OWN
-            # bytes before quoting it. MEASURED over .run/reloc_rejects.jsonl (14,071 rows -> 182
+            # bytes before quoting it. MEASURED over cache/reloc_rejects.jsonl (14,071 rows -> 182
             # servable (binary, fn)):
             #   * 149 of 182 carry aligned=False / status "MISMATCH?" -- reloc_identity's own caveat
             #     on those rows reads "streams are not index-aligned -- verdicts are ADVISORY; fix
@@ -807,7 +808,7 @@ def _same_addr_banked(binary, fn):
         try:
             import corpus
             import subprocess as _sp
-            names = _sp.run(['make', '-f', '.run/S70_printbins.mk', '-s', 'print-binaries'],
+            names = _sp.run(['make', '-s', 'print-BINARIES'],
                             capture_output=True, text=True, cwd=REPO).stdout.split()
             if not names:
                 names = sorted(os.path.basename(p) for p in glob.glob(os.path.join(REPO, 'src', '*'))
@@ -849,7 +850,7 @@ def prior_draft(t):
     except Exception:
         tgt = None
     skipped = verbatim_skipped = 0
-    for pat in (f".run/wave_*/shard*/{t['name']}.c", f".run/*/{t['name']}.c"):
+    for pat in (f"cache/wave_*/shard*/{t['name']}.c", f"cache/*/{t['name']}.c"):
         for p in sorted(glob.glob(pat), key=lambda x: -os.path.getmtime(x)):
             try:
                 body = open(p).read()
@@ -943,7 +944,7 @@ def main():
                          'per-item bound the batch economics actually need: GLM burned $1.10 on a '
                          'single rung-3 failure -- 5x its successful match -- and a turn cap could '
                          'not have stopped it.')
-    ap.add_argument('--cards', help='wave card file (e.g. .run/wave_aa_cards.json). Injects the '
+    ap.add_argument('--cards', help='wave card file (e.g. cache/wave_aa_cards.json). Injects the '
                     'card fuel a wave agent gets: seed_ref / tu_ref / decl_prior / sibs / lever. '
                     'Without it the model drafts BLIND to everything the wave harness knows.')
     a = ap.parse_args()
@@ -954,7 +955,7 @@ def main():
         _rows = raw if isinstance(raw, list) else raw.get('cards', [])
         # A CARD FILE OF THE WRONG SHAPE MUST REFUSE, NOT CRASH (R43, P31 S60). This was
         # `{c['fn']: c for c in _rows}` and died with KeyError: 'fn' when idiom_serial passed
-        # .run/aprop_cards.json — a FAMILY-card file (family/members/seed, no per-function key).
+        # cache/aprop_cards.json — a FAMILY-card file (family/members/seed, no per-function key).
         # The traceback killed the agent at turn 0, so every serial-lane target logged "no-draft"
         # and the lane read as a model failure. The R32 warning two lines below already existed to
         # catch exactly this ("ZERO matched — wrong card file?") and was unreachable behind the

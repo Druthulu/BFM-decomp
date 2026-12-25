@@ -14,7 +14,7 @@ simply was not reachable from the staging path. This adapter closes that gap. It
 logic: it calls the same `gate_stage.run_gate` with the same per-binary lock discipline.
 
 SAFETY — the invariants that make parallel gating sound here, all pre-existing:
-  * DISTINCT binaries only. Each worker takes `.run/auto/gate.<bin>.lock`, and `build/<bin>/**` trees
+  * DISTINCT binaries only. Each worker takes `cache/auto/gate.<bin>.lock`, and `build/<bin>/**` trees
     are isolated, so two binaries never race. Two workers on the SAME binary is the thing the lock
     prevents; this driver never schedules that (one job per binary).
   * propagate=False, commit=False — the caller owns propagation and commits (§55b's law: gate with
@@ -26,8 +26,8 @@ SAFETY — the invariants that make parallel gating sound here, all pre-existing
     `tools/blast_radius.py` after any sweep: if it reports T2, the per-binary gates were necessary
     but NOT sufficient and R22 is mandatory (§63/§85).
 
-  tools/sweep_parallel.py --drafts .run/sweep -j 12
-  tools/sweep_parallel.py --drafts .run/sweep -j 12 --only ov_SC01_000,ov_SC01_001
+  tools/sweep_parallel.py --drafts cache/sweep -j 12
+  tools/sweep_parallel.py --drafts cache/sweep -j 12 --only ov_SC01_000,ov_SC01_001
 """
 import argparse
 import datetime
@@ -42,7 +42,7 @@ sys.path.insert(0, os.path.join(REPO, "tools"))
 import backlog          # noqa: E402
 import gate_stage       # noqa: E402
 
-BULK = ".run/auto/bulk"
+BULK = "cache/auto/bulk"
 
 
 def _worker(job):
@@ -55,7 +55,7 @@ def _worker(job):
     try:
         r = gate_stage.run_gate(
             job["draftdir"], binary=b, propagate=False, commit=False,
-            source_tag="sweep-parallel", lock_path=".run/auto/gate.%s.lock" % b,
+            source_tag="sweep-parallel", lock_path="cache/auto/gate.%s.lock" % b,
             verified_out="%s/%s.verified.txt" % (BULK, b),
             failed_out="%s/%s.failed.txt" % (BULK, b),
             compute_fleet=False)
@@ -66,7 +66,7 @@ def _worker(job):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--drafts", default=".run/sweep",
+    ap.add_argument("--drafts", default="cache/sweep",
                     help="dir of per-binary draft dirs: <drafts>/<binary>/func_*.c")
     ap.add_argument("-j", "--jobs", type=int, default=12)
     ap.add_argument("--only", default=None, help="comma-separated binaries to gate")

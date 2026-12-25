@@ -706,8 +706,8 @@ def clean_build():
         return None, r                      # build truly failed -> no hash, and never a pass
     return sha(), r
 
-FAILDIR = '.run/gate_main_fail'
-PROGRESS = '.run/gate_main_progress.json'
+FAILDIR = 'cache/gate_main_fail'
+PROGRESS = 'cache/gate_main_progress.json'
 
 
 def _draft_fp(e):
@@ -726,7 +726,7 @@ def _save_progress(slate_path, good, rejected, steps):
     """Write every proven verdict THE MOMENT IT EXISTS (P31 S75 checkpoint item 3).
 
     try_batch is stateless and the bisect loop held `good` only in memory, writing
-    .run/gate_main_banked.json once at the very end. A 34-minute bisection that is killed --
+    cache/gate_main_banked.json once at the very end. A 34-minute bisection that is killed --
     timeout, Ctrl-C, a supervisor -- therefore lost every match it had already PROVEN, and each
     of those proofs cost a full clean EXE rebuild (~2-4 min). The verdicts are the expensive
     artifact here, not the substitution: re-substituting a known-good set costs one rebuild,
@@ -872,7 +872,7 @@ def main():
     ap.add_argument('slate', nargs='?'); ap.add_argument('--apply', action='store_true')
     ap.add_argument('--no-bisect', action='store_true')
     ap.add_argument('--no-resume', action='store_true',
-                    help='ignore .run/gate_main_progress.json and re-test every draft from '
+                    help='ignore cache/gate_main_progress.json and re-test every draft from '
                          'scratch (default is to reuse verdicts a killed run already paid for)')
     ap.add_argument('--allow-dirty', action='store_true',
                     help='proceed even though main TUs have uncommitted changes THIS GATE WILL '
@@ -897,13 +897,13 @@ def main():
     # drafts is expensive to reproduce, so refusing it would be worse than queueing it.
     # R36's principle: assert it, do not remember it.
     _repo = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    os.makedirs(os.path.join(_repo, ".run/auto"), exist_ok=True)
-    _lock_path = os.path.join(_repo, ".run/auto/gate.main.lock")
+    os.makedirs(os.path.join(_repo, "cache/auto"), exist_ok=True)
+    _lock_path = os.path.join(_repo, "cache/auto/gate.main.lock")
     _lock = open(_lock_path, "w")
     try:
         fcntl.flock(_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
-        print("another gate_main holds .run/auto/gate.main.lock — WAITING for it "
+        print("another gate_main holds cache/auto/gate.main.lock — WAITING for it "
               "(main cannot be gated by two processes at once)", flush=True)
         fcntl.flock(_lock, fcntl.LOCK_EX)
     _lock.write(f"{os.getpid()}\n"); _lock.flush()
@@ -1011,8 +1011,8 @@ def main():
         # §376 in its purest form -- do not re-slate", and they were never re-slated. Writing it
         # to disk with the chain spelled out makes the recovery the obvious next command instead
         # of a paragraph someone has to remember.
-        json.dump(dropped, open('.run/gate_main_dropped.json', 'w'), indent=1)
-        print(f"  -> .run/gate_main_dropped.json ({len(dropped)} to reconcile). Routed per drop:")
+        json.dump(dropped, open('cache/gate_main_dropped.json', 'w'), indent=1)
+        print(f"  -> cache/gate_main_dropped.json ({len(dropped)} to reconcile). Routed per drop:")
         # ONE CHAIN FOR EVERY DROP WAS WRONG FOR TWO OF THE THREE CLASSES (P31 S77).  What used to
         # print here was the SELF chain (`fix_arity_callers --any-proto` + `cast_self_callers`)
         # regardless of what the clashing symbol actually is.  For a CALLEE the playbook already
@@ -1036,7 +1036,7 @@ def main():
                     print(f"         {_c}")
         except Exception as _e:
             print(f"     (recover_route unavailable: {type(_e).__name__}: {_e}) "
-                  f"— tools/recover_route.py .run/gate_main_dropped.json")
+                  f"— tools/recover_route.py cache/gate_main_dropped.json")
     if not a.apply:
         print("\nDRY RUN. Re-run with --apply to substitute and clean-rebuild.")
         return
@@ -1045,7 +1045,7 @@ def main():
     if ok:
         print(f"\nBANKED {len(kept)} main functions -- {got} BYTE-IDENTICAL")
         _banked_ok['done'] = True
-        json.dump([e['fn'] for e in kept], open('.run/gate_main_banked.json', 'w'))
+        json.dump([e['fn'] for e in kept], open('cache/gate_main_banked.json', 'w'))
         return
     # A COMPILE error names its own culprit -- read it instead of bisecting. Bisection here costs
     # a FULL CLEAN REBUILD per step (~2-4 min), so it is worst-case hours; the compiler already
@@ -1206,7 +1206,7 @@ def main():
               f"a no-op substitution passes the build for free and is NOT a bank:")
         for fn, f in still:
             print(f"      {fn}  ({f})")
-    json.dump(applied, open('.run/gate_main_banked.json', 'w'))
+    json.dump(applied, open('cache/gate_main_banked.json', 'w'))
     # The run CONCLUDED, so the journal has served its purpose. Leaving it would make the next
     # run over a re-drafted slate resume from verdicts about bodies that no longer exist -- the
     # fingerprint check would catch it, but a stale file that is always ignored teaches the

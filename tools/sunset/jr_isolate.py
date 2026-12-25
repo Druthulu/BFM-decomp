@@ -118,7 +118,8 @@ def main():
 
     # source: keep functions < f_vram in SUB.c, move real-C >= f_end to a frag for the after file
     sub_c = f"src/{ov}/{sub}.c"
-    frag = f".run/isolate_{ov}_{func}.frag"
+    frag = f"cache/isolate_{ov}_{func}.frag"
+    os.makedirs("cache", exist_ok=True)
     syms = f"config/symbols.{ov}.txt"
     sh([sys.executable, "tools/split_src_region.py", "--symbols", syms,
         "trim", sub_c, hex(f_vram), hex(f_end), frag], check=True)

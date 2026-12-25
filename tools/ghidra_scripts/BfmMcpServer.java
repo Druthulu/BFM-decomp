@@ -35,7 +35,7 @@ public class BfmMcpServer extends GhidraScript {
 
         String host = "127.0.0.1";
         int port = 8080;
-        String stopReqPath = System.getProperty("user.home") + "/bfm-decomp/.run/mcp-stop.req"; // project-local default (overridden by stopreq= arg)
+        String stopReqPath = System.getProperty("user.home") + "/bfm-decomp/cache/mcp-stop.req"; // project-local default (overridden by stopreq= arg)
         String[] scriptArgs = getScriptArgs();
         if (scriptArgs != null) {
             for (String a : scriptArgs) {

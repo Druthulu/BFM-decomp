@@ -3,7 +3,7 @@
 
     tools/public_rewrite/hash_dict.py [--repo PATH] [--write-mailmap]
 
-Writes .run/public_rewrite/dict.json (private: it holds every old hash):
+Writes cache/public_rewrite/dict.json (private: it holds every old hash):
   * every commit OBJECT in the store — reachable or not (`git cat-file --batch-all-objects`), because a doc may cite a
     commit that was later rewritten away (S86: 119 unreachable commit objects; one cited by tools/verify_worktree.py);
   * main's commits → ordinal 1..N in `git rev-list --reverse main` order (token `commit:NNNN`, zero-padded to 4);
@@ -13,7 +13,7 @@ Writes .run/public_rewrite/dict.json (private: it holds every old hash):
     one) are recorded and MUST be 0 (measured 0 at 7 chars over 4,420 objects); prefixes that are also prefixes of a
     cited CONTENT hash (the manifest / check.*.sha / dumps sha1s, the sha256 checksums, the redump CRC32) are recorded
     as `excluded` — the scrub leaves such tokens untouched (expected < 1; R41 prints the count).
-`--write-mailmap` also writes .run/public_rewrite/mailmap from the history's identities (never a literal anywhere).
+`--write-mailmap` also writes cache/public_rewrite/mailmap from the history's identities (never a literal anywhere).
 """
 import argparse
 import collections

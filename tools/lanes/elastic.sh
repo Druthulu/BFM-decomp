@@ -13,7 +13,7 @@
 # drafts, and they run BESIDE a saturated gater rather than queueing behind it.
 #
 # THE CONTROL LOOP, every INTERVAL seconds:
-#   * measure req/min over the last 5 minutes from .run/api_rate.jsonl (the same source
+#   * measure req/min over the last 5 minutes from cache/api_rate.jsonl (the same source
 #     campaign_status uses) and the ready-queue depth;
 #   * if the API is idle (< LOW req/min) and the queue is backed up (>= QUEUE_DEEP), the campaign is
 #     gate-bound: start one more serial lane, rotating the lever, up to MAX_SERIAL;
@@ -36,12 +36,12 @@ say(){ echo "[$(date +%H:%M:%S)] [elastic] $*"; }
 say "up (interval ${INTERVAL}s · low<${LOW} req/min · queue>=${QUEUE_DEEP} · max ${MAX_SERIAL} serial lanes)"
 
 i=0
-while [ ! -e .run/ox_campaign.stop ]; do
+while [ ! -e cache/ox_campaign.stop ]; do
   RPM=$(.venv/bin/python - <<'PY'
 import json, time, collections
 per = collections.Counter()
 try:
-    for line in open('.run/api_rate.jsonl', errors='replace'):
+    for line in open('cache/api_rate.jsonl', errors='replace'):
         line = line.strip()
         if not line: continue
         try: r = json.loads(line)
@@ -53,7 +53,7 @@ m0 = int(time.time() // 60)
 print(sum(per.get(m, 0) for m in range(m0 - 5, m0)) // 5)
 PY
 )
-  QUEUE=$(ls .run/ready/ 2>/dev/null | wc -l)
+  QUEUE=$(ls cache/ready/ 2>/dev/null | wc -l)
   # COUNT THE PYTHON, NOT ANY SHELL THAT MENTIONS IT (P31 S60). `pgrep -f tools/idiom_serial.py`
   # matches any command line CONTAINING that string — including a monitoring shell running this
   # very check. It reported 4 running lanes when there were zero, which would have pinned this
@@ -78,7 +78,7 @@ PY
   else
     LEV=${LEVERS[$(( i % ${#LEVERS[@]} ))]}
     i=$(( i + 1 ))
-    LOG=".run/elastic_${LEV}_$(date +%H%M%S).log"
+    LOG="cache/elastic_${LEV}_$(date +%H%M%S).log"
     say "GATE-BOUND (req/min ${RPM} · queue ${QUEUE} · ${RUNNING} serial up) — starting a serial lane on ${LEV} -> ${LOG}"
     setsid nohup .venv/bin/python tools/idiom_serial.py --lever "$LEV" --n 4 --min-ins 60 \
         --max-turns 60 > "$LOG" 2>&1 &

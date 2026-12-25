@@ -34,8 +34,8 @@ declaration (`extern`/`DEFINE_`); and — loudly — a function whose return typ
 the draft, because guessing it changes the call's value category.
 
     cast_self_callers.py --binary ov_SC04_010 --funcs func_8017D6CC --drafts <dir> --apply \
-        --journal .run/<id>/<binary>.json
-    cast_self_callers.py --undo-journal .run/<id>/<binary>.json --keep func_A,func_B
+        --journal cache/<id>/<binary>.json
+    cast_self_callers.py --undo-journal cache/<id>/<binary>.json --keep func_A,func_B
 """
 import hashlib
 import argparse

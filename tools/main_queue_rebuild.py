@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""tools/main_queue_rebuild.py — rebuild .run/main_queue_live.json from the tree, never from a stale list.
+"""tools/main_queue_rebuild.py — rebuild cache/main_queue_live.json from the tree, never from a stale list.
 
 WHY (P31 S62 T5pre; frontier-analysis-s61 §2.B / §5): the main lane's queue file had 166 entries of
 which 156 were already banked — a lane that "gates" a stale queue looks busy and banks nothing (the R32
@@ -17,8 +17,8 @@ import progress as P
 
 def newest_draft(fn):
     cands = []
-    for pat in ('.run/wave_ds2/shard*/%s.c', '.run/backlog_drafts/%s.c', '.run/wave_*/shard*/%s.c',
-                '.run/sweep_resolver/main/%s.c', '.run/stage_main/*/%s.c'):
+    for pat in ('cache/wave_ds2/shard*/%s.c', 'cache/backlog_drafts/%s.c', 'cache/wave_*/shard*/%s.c',
+                'cache/sweep_resolver/main/%s.c', 'cache/stage_main/*/%s.c'):
         cands += glob.glob(pat % fn)
     cands = [c for c in cands if os.path.getsize(c) > 0]
     return max(cands, key=os.path.getmtime) if cands else None
@@ -30,7 +30,7 @@ def main():
     open_fns = sorted(set(stubs)) ; nm_fns = sorted(set(nm))
     old = []
     try:
-        old = json.load(open('.run/main_queue_live.json'))
+        old = json.load(open('cache/main_queue_live.json'))
     except Exception:
         pass
     old_by = {e['fn']: e['draft'] for e in old if isinstance(e, dict)}
@@ -50,11 +50,12 @@ def main():
     print('new queue: %d with a draft on disk; %d open fns have NO draft anywhere -> the main wave targets'
           % (len(queue), len(nodraft)))
     if write:
+        os.makedirs('cache', exist_ok=True)
         if old:
-            os.replace('.run/main_queue_live.json', '.run/main_queue_live.%s.bak' % time.strftime('%Y%m%d-%H%M%S'))
-        json.dump(queue, open('.run/main_queue_live.json', 'w'), indent=1)
-        json.dump(nodraft, open('.run/main_nodraft.json', 'w'), indent=1)
-        print('wrote .run/main_queue_live.json (%d) + .run/main_nodraft.json (%d)' % (len(queue), len(nodraft)))
+            os.replace('cache/main_queue_live.json', 'cache/main_queue_live.%s.bak' % time.strftime('%Y%m%d-%H%M%S'))
+        json.dump(queue, open('cache/main_queue_live.json', 'w'), indent=1)
+        json.dump(nodraft, open('cache/main_nodraft.json', 'w'), indent=1)
+        print('wrote cache/main_queue_live.json (%d) + cache/main_nodraft.json (%d)' % (len(queue), len(nodraft)))
 
 if __name__ == '__main__':
     main()

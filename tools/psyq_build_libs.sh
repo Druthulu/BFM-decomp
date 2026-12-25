@@ -2,7 +2,7 @@
 # Build ELF .a archives from the PsyQ 4.0 .LIB files (Phase 7 — PsyQ-library linking).
 # Pipeline per lib:  psyq_lib_split.py (.LIB -> .OBJ members) -> psyq-obj-parser (each
 # .OBJ -> ELF .o) -> ar (-> <lib>.a).  Output (gitignored, SDK-derived):
-#   tools/psyq/lib40_elf/<LIB>.a   +   .run/obj40/<lib>/*.{obj,o} scratch
+#   tools/psyq/lib40_elf/<LIB>.a   +   cache/obj40/<lib>/*.{obj,o} scratch
 # The .a are then linked into the build for the functions identified as PsyQ SDK code.
 # Requires: tools/psyq/lib40/*.LIB (extracted from the DTL-S2002 redump), tools/psyq/
 # psyq-obj-parser, mipsel-linux-gnu-ar. SDK assets stay out of git (.gitignore /tools/psyq/).
@@ -10,7 +10,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 LIBDIR=tools/psyq/lib40
 OUTDIR=tools/psyq/lib40_elf
-SCRATCH=.run/obj40
+SCRATCH=cache/obj40
 PARSER=tools/psyq/psyq-obj-parser
 AR=mipsel-linux-gnu-ar
 mkdir -p "$OUTDIR"

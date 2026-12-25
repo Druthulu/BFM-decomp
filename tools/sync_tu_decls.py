@@ -138,7 +138,7 @@ def main():
                  "it COMPILE, not MATCH; the byte gate would reject it anyway. Fix the body first."
                  % (a.fn, _cl))
 
-    work = os.path.join(REPO, ".run", "sync_tu_decls", a.fn)
+    work = os.path.join(REPO, "cache", "sync_tu_decls", a.fn)
     os.makedirs(work, exist_ok=True)
     draft = os.path.join(work, a.fn + ".c")
     with open(a.draft, errors="replace") as fh:

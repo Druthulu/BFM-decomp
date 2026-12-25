@@ -105,7 +105,7 @@ def selftest():
     """STALL on a sleeping child, SLOW on a short estimate, a normal child's rc passed through, a grandchild of the group reaped."""
     m = re.match(r"#\s*Phase\s+([A-Za-z0-9._-]+)", (open(os.path.join(ROOT, "phase-ends/current/PHASE_PLAN.md")).readline()
                                                      if os.path.exists(os.path.join(ROOT, "phase-ends/current/PHASE_PLAN.md")) else ""))
-    tmp = os.path.join(ROOT, ".run", m.group(1) if m else "", "watchdog_selftest")
+    tmp = os.path.join(ROOT, *((".run", m.group(1)) if m else ("cache",)), "watchdog_selftest")
     os.makedirs(tmp, exist_ok=True)
     log, pidf = os.path.join(tmp, "w.log"), os.path.join(tmp, "gc.pid")
     for f in (log, pidf):

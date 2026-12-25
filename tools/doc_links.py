@@ -18,7 +18,7 @@ Checks, each printed with its denominator (R41):
      The allow-list is DERIVED from those two pages (R33); the two index pages are exempt from the rule they define.
   4. COVERAGE — every tracked file under docs/ outside docs/wiki/, docs/how-to-ai-decomp/ and docs/sunset/ is covered the same
      way (a reference file that no index row names is invisible to a reader of the wiki).
-  5. CITATIONS — a backticked path `docs/…` or `.run/…` is a citation, not a link. Each is TRACKED (in `git ls-files`, or a
+  5. CITATIONS — a backticked path `docs/…`, `cache/…`, `ledgers/…` or `.run/…` is a citation, not a link. Each is TRACKED (in `git ls-files`, or a
      directory some tracked file lives under) or UNTRACKED — decided by git, never by the disk, so a fresh clone gets the same
      verdict. A wiki page or chapter citing an UNTRACKED path is a failure (a wiki reader must be able to follow every path
      named there); elsewhere the counts are printed and untracked citations are private-tree breadcrumbs. `--disk` adds the
@@ -71,7 +71,7 @@ def default_files():
 
 PENDING_FILE = REPO / "docs" / "doc_links_pending.txt"
 LINK_RE = re.compile(r"(?<!\!)\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
-CITE_RE = re.compile(r"`((?:docs|\.run)/[^`\s]+)`(?! \(not kept\))")   # `path` (not kept) = declared gone, not dangling
+CITE_RE = re.compile(r"`((?:docs|cache|ledgers|\.run)/[^`\s]+)`(?! \(not kept\))")   # `path` (not kept) = declared gone, not dangling
 SKIP_PREFIX = ("http://", "https://", "mailto:", "#", "ftp://")
 
 

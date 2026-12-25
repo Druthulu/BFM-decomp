@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """P31 T8 — route the LEN±N near-miss pile through the §172b lenses (plan Leg B / A2).
 
-Consumes the c294 gcc-read audit (`.run/c294/audit_results.json`, the classified near-miss
+Consumes the c294 gcc-read audit (`cache/c294/audit_results.json`, the classified near-miss
 ledger), re-verifies each LEN row against the CURRENT tree (still-stub + draft exists — stored
 verdicts decay, R35), re-derives fresh streams via `match_one --emit-streams` (isolated compile,
 process pool per A8), classifies with `len_tells.analyze`, and routes:
 
   mechanical        LEN-LI cluster swap -> repaired draft -> re-match_one; only a fresh MATCH
-                    enters the gate slate (.run/lenmiss/mech_slate.json — gate_lane-shaped)
-  permuter-length   |Δ|<=2 clean drift -> .run/lenmiss/permuter.json (grinder fuel)
-  tell-card         EXTPAIR/SELECT-tagged -> .run/lenmiss/cards.json (campaign agent fuel,
+                    enters the gate slate (cache/lenmiss/mech_slate.json — gate_lane-shaped)
+  permuter-length   |Δ|<=2 clean drift -> cache/lenmiss/permuter.json (grinder fuel)
+  tell-card         EXTPAIR/SELECT-tagged -> cache/lenmiss/cards.json (campaign agent fuel,
                     §172b text embedded)
   redraft           frac>0.35 (the draft is not the function) -> APPEND-ONLY backlog records
                     (status=failed, klass=SIZE-MISMATCH) so near-miss metrics stop counting them
-  card / other      .run/lenmiss/cards.json with the raw verdict
+  card / other      cache/lenmiss/cards.json with the raw verdict
 
 R32: every audit LEN row is accounted (routed | gone | no-draft); totals printed and asserted.
 """
@@ -22,10 +22,11 @@ from concurrent.futures import ProcessPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus
+from cache_data import need
 import len_tells
 
 PY = ".venv/bin/python"
-OUT = ".run/lenmiss"
+OUT = "cache/lenmiss"
 
 _sc = {}
 
@@ -61,10 +62,10 @@ def main():
     os.makedirs(f"{OUT}/streams", exist_ok=True)
     os.makedirs(f"{OUT}/mech", exist_ok=True)
 
-    audit = json.load(open(".run/c294/audit_results.json"))
+    audit = json.load(open(need("cache/c294/audit_results.json", "nothing regenerates it (the P31 c294 agent audit); restore it from a backup")))
     lenrows = [r for r in audit if (r.get("cls") or "").startswith("LEN")]
     best = {}
-    for ln in open(".run/backlog.jsonl"):
+    for ln in open(need("cache/backlog.jsonl", "tools/backlog.py log writes it at the first near-miss")):
         r = json.loads(ln)
         best[(r.get("binary"), r.get("name"))] = r.get("best_draft")
 
@@ -143,7 +144,7 @@ def main():
     # redraft reclassification: APPEND-ONLY backlog records (never rewrite history)
     if redraft:
         import time
-        with open(".run/backlog.jsonl", "a") as f:
+        with open("cache/backlog.jsonl", "a") as f:
             for r in redraft:
                 f.write(json.dumps({"ts": None, "addr": None, "name": r["fn"],
                                     "reach": None, "klass": "SIZE-MISMATCH", "nins": None,

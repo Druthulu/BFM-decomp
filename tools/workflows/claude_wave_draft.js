@@ -5,7 +5,7 @@ export const meta = {
     { title: 'Draft', detail: 'one drafting agent per target (sonnet <=120 ins / opus >120 + residue), local match_one oracle only; tools/wave_judge.py is the judge' },
   ],
 }
-// args: { wave: '.run/t5a', targets: [{name, binary, nins, sub, arm}, ...] }  — from tools/t5_targets.py
+// args: { wave: 'cache/t5a', targets: [{name, binary, nins, sub, arm}, ...] }  — from tools/t5_targets.py
 // (targets.json + SYS.md + packs/ live under <wave>, built by tools/claude_wave_packs.py)
 const REPO = '/home/musashi/bfm-decomp'
 const WAVE = args.wave

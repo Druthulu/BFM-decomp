@@ -18,7 +18,7 @@ OV = "ov_SC01_077"
 SRC = f"src/{OV}/{OV}.c"
 ECORE = "src/shared/engine_core.h"
 ASM = f"asm/{OV}/nonmatchings/{OV}"
-BAK = ".run/p16_ka_backup.c"
+BAK = "cache/p16_ka_backup.c"
 
 
 def sh(cmd, **kw):
@@ -75,6 +75,7 @@ def main():
 
     # backup, then stub the chosen fns in the overlay .c
     src = open(SRC).read()
+    os.makedirs("cache", exist_ok=True)
     open(BAK, "w").write(src)
     stubbed = []
     for fn in funcs:
@@ -103,8 +104,8 @@ def main():
                 results.append((fn, "m2c-empty", None)); continue
             if re.search(r"M2C_ERROR|M2C_BREAK|MULT_HI|\bCLZ\b|M2C_TRAP|GLUE_F64|BSWAP", out):
                 results.append((fn, "nonfaithful(defer)", None)); continue
-            dpath = f".run/p16_ka/{fn}.c"
-            os.makedirs(".run/p16_ka", exist_ok=True)
+            dpath = f"cache/p16_ka/{fn}.c"
+            os.makedirs("cache/p16_ka", exist_ok=True)
             open(dpath, "w").write(out)
             mo = sh([".venv/bin/python", "tools/match_one.py", fn, "--c", dpath,
                      "--asm-subdir", ASM]).stdout
@@ -123,13 +124,13 @@ def main():
             if status == "M2C-DIRECT-MATCH": direct += 1
         print(f"\n  m2c-DIRECT re-derivation: {direct}/{len(stubbed)} (the rest are permuter candidates)")
         json.dump([{"fn": f, "status": s, "score": sc} for f, s, sc in results],
-                  open(".run/p16_ka_results.json", "w"), indent=1)
+                  open("cache/p16_ka_results.json", "w"), indent=1)
         if a.gate:
             # TRUE capability: sig_unify the drafts, then whole-binary byte-gate (the SOLE arbiter)
             print("\n=== WHOLE-BINARY GATE (sig_unify + harvest_verify) ===")
-            uni = ".run/p16_ka_uni"
-            sh([".venv/bin/python", "tools/sig_unify.py", "--overlay", OV, "--in", ".run/p16_ka", "--out", uni])
-            gdir = uni if os.path.isdir(uni) else ".run/p16_ka"
+            uni = "cache/p16_ka_uni"
+            sh([".venv/bin/python", "tools/sig_unify.py", "--overlay", OV, "--in", "cache/p16_ka", "--out", uni])
+            gdir = uni if os.path.isdir(uni) else "cache/p16_ka"
             r = sh([".venv/bin/python", "tools/harvest_verify.py", "--binary", OV, "--src", SRC,
                     "--asm-subdir", ASM, "--out", f"build/{OV}/{OV}",
                     "--good-sha", "d19c9580a02dc63ba1f0e7e0c770f3b10de35635", "--drafts", gdir, "--chunk", "4"])

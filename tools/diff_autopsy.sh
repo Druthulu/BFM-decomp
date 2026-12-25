@@ -6,7 +6,7 @@
 # wrong internal-`j` target each this way (cookbook §301). Use tools/vaddr: file offset + splat vram => symbol via the .map.
 # sees), build the overlay, cmp against the byte-good binary, map the first diverging offsets, RESTORE.
 set -u; cd /home/musashi/bfm-decomp
-B=$1; F=$2; TU=$3; DR=$4; D=.run/diff_autopsy; GOOD=$(cut -c1-40 config/check.$B.sha)
+B=$1; F=$2; TU=$3; DR=$4; D=cache/diff_autopsy; GOOD=$(cut -c1-40 config/check.$B.sha)
 mkdir -p "$D" || exit 2
 cp "$TU" "$D/$B.$F.tu.orig"
 restore(){ cp "$D/$B.$F.tu.orig" "$TU"; make build BINARY=$B >/dev/null 2>&1; echo "restored: $(sha1sum build/$B/$B | cut -c1-12) vs good ${GOOD:0:12}"; }

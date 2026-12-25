@@ -15,6 +15,7 @@ R47: consume EVERY verdict layer — the class alone is not the verdict, the dia
 R41: every count is printed against the number of drafts staged.
 """
 import argparse, collections, json, os, re, sys
+from cache_data import need
 
 LANES = [
     ('CARVE',    re.compile(r'CARVE-REFUSED'),                              'jtbl_carve: probe it — the '
@@ -43,12 +44,12 @@ def lane_of(text):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--results', default='.run/pgate_results.json')
+    ap.add_argument('--results', default='cache/pgate_results.json')
     ap.add_argument('--plan', default=None, help='the gate plan, to assert the denominator (R32)')
-    ap.add_argument('--out', default='.run/gate_triage.json')
+    ap.add_argument('--out', default='cache/gate_triage.json')
     a = ap.parse_args()
 
-    res = json.load(open(a.results))
+    res = json.load(open(need(a.results, 'tools/parallel_gate.py --plan <plan>')))
     staged = None
     if a.plan:
         staged = 0

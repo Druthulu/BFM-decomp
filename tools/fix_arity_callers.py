@@ -15,9 +15,9 @@ no-prototype decl is COMPATIBLE with a definition whose params are default-promo
 
   tools/fix_arity_callers.py --apply  --funcs func_X,func_Y [--drafts DIR]   # rewrite (void)->()
   tools/fix_arity_callers.py --revert --funcs func_X,func_Y                  # ()->(void)
-  tools/fix_arity_callers.py --apply  --from-file .run/list.txt --drafts DIR
-  tools/fix_arity_callers.py --apply  --funcs ... --journal .run/arity_journal.json
-  tools/fix_arity_callers.py --undo-journal .run/arity_journal.json --keep func_X   # exact undo
+  tools/fix_arity_callers.py --apply  --from-file cache/list.txt --drafts DIR
+  tools/fix_arity_callers.py --apply  --funcs ... --journal cache/arity_journal.json
+  tools/fix_arity_callers.py --undo-journal cache/arity_journal.json --keep func_X   # exact undo
 
 With --drafts, a target whose draft def has a narrow (non-promotion-safe) param is SKIPPED
 (reported), since no-proto cannot satisfy it. Without --drafts, every listed target is rewritten

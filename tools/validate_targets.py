@@ -27,7 +27,7 @@ WHEN IT IS MEANINGFUL — PRE-DRAFT ONLY (S56).
     corpus misreports substituted drafts while gate_stage holds the tree.
 
 USAGE
-    tools/validate_targets.py --targets .run/wave/args.json            # exit 1 if ANY invalid
+    tools/validate_targets.py --targets cache/wave/args.json            # exit 1 if ANY invalid
     tools/validate_targets.py --targets args.json --out clean.json     # write the surviving subset
     tools/validate_targets.py --targets args.json --allow-invalid      # report only, exit 0
 

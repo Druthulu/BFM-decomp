@@ -19,7 +19,7 @@
 # Schema (per group):
 #   id      stable handle (mirrors a docs/duplicates.cross.md gid + a descriptive suffix)
 #   tier    h_exact | h_norm   (validation column + risk class)
-#   hash    the tier hash ALL members must share in .run/sig.<binary>.jsonl (fail-closed key)
+#   hash    the tier hash ALL members must share in cache/sig.<binary>.jsonl (fail-closed key)
 #   source  the shared C body (a macro header), #included + instantiated at each member site
 #   func    the C macro/symbol the shared source defines
 #   members list of { binary, vram, name } — one per duplicate instance (>=2), across binaries
@@ -27,7 +27,7 @@
 # Example (the Phase-11 intra-binary proof group; T3 fills it in for real):
 #   - id: I0_func_80037004
 #     tier: h_exact
-#     hash: <h_exact from .run/sig.SLUS_007.26.jsonl>
+#     hash: <h_exact from cache/sig.SLUS_007.26.jsonl>
 #     source: src/shared/clearTbl40.h
 #     func: ClearTbl40
 #     members:

@@ -2,7 +2,7 @@
 """tools/draw_waves.py — draw N drafting waves off the OPEN frontier, cheapest-first (P31 S66).
 
 Usage:
-  draw_waves.py --prefix .run/w --waves 2 --per-wave 110 [--max-nins 50] [--min-nins 0]
+  draw_waves.py --prefix cache/w --waves 2 --per-wave 110 [--max-nins 50] [--min-nins 0]
                 [--binaries ov_,md_] [--main | --only-main] [--dry]
                 [--exclude-file config/wave_exclude.txt] [--exclude-stale-ok]
   NOTE: main is EXCLUDED by default (it has its own gate); --main adds it, --only-main draws
@@ -16,7 +16,7 @@ conflation (R33: derive, do not re-derive).
 
 WHAT IT ASSERTS
   * population = corpus.stubs (the R32-asserting oracle) over every binary under src/, minus main
-    unless --main, minus everything already in the draw ledger (.run/t5/drawn.json, keyed
+    unless --main, minus everything already in the draw ledger (cache/t5/drawn.json, keyed
     "binary:fn" — R48).
   * PACKS ARE NAME-KEYED, so a wave may not contain two functions with the same NAME even in
     different binaries (`claude_wave_packs.py` refuses the whole wave otherwise, measured on r1).
@@ -35,7 +35,7 @@ os.chdir(REPO)
 sys.path.insert(0, 'tools')
 import corpus
 
-LEDGER = '.run/t5/drawn.json'
+LEDGER = 'cache/t5/drawn.json'
 
 
 def arm_for(n):
@@ -155,7 +155,7 @@ def main():
     # An exclude list records what the TOOLING could not do at the moment it was written, and is
     # then treated as a property of the FUNCTIONS. Nothing re-examined it, so every tool fix left
     # behind a population that is now tractable and still marked impossible -- invisible, because
-    # the draw filters it out before anything measures it. Measured the day after `.run/
+    # the draw filters it out before anything measures it. Measured the day after `scratch:
     # S71_exclude.txt` was written: 88 of its 107 entries were stale (28 already banked, 14 linked
     # PsyQ symbols that were never targets, 46 whose blocker had since been fixed) -- including
     # SaveLoadRoutine, the single largest function left in main.
@@ -217,7 +217,7 @@ def main():
     # FALSE MATCHES, and the whole-binary byte gate -- our sole arbiter (G3/P9) -- is structurally
     # blind to it. progress.linked_subsegs() derives the set from the Makefile's own psyq_integrate
     # calls, so it tracks the live link, not a hardcoded list (the reduction is machine-local:
-    # .run/obj40 is gitignored, and on a fresh clone those stubs really ARE the link path).
+    # cache/obj40 is gitignored, and on a fresh clone those stubs really ARE the link path).
     linked = set()
     if a.main:
         import progress

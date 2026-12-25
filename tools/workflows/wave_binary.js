@@ -80,7 +80,7 @@ The whole-binary byte-gate (run later by the orchestrator) is the sole arbiter â
 const A = typeof args === 'string' ? JSON.parse(args) : (args || {})
 const binary = A.binary || 'ov_SC01_077'
 const targets = A.targets || []
-const draftDir = A.draftDir || `.run/drafts-${binary}`
+const draftDir = A.draftDir || `cache/drafts-${binary}`
 if (!targets.length) { log('wave-binary: no targets'); return { draftDir, n: 0, drafted: [] } }
 
 log(`wave-binary: drafting ${targets.length} targets in ${binary} -> ${draftDir} (xHigh agents)`)

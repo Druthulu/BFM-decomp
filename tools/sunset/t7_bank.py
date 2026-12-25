@@ -20,6 +20,8 @@ Usage:
 """
 import json, os, re, sys, shutil, subprocess, importlib.util, argparse
 from collections import defaultdict
+sys.path.insert(0, 'tools')
+from cache_data import need
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(REPO)
@@ -48,10 +50,10 @@ def main():
     ap.add_argument('--tier', default='M1')
     ap.add_argument('--split', default=None, help='limit to one split .c (pilot)')
     ap.add_argument('--chunk', type=int, default=12)
-    ap.add_argument('--worklist', default='.run/t6_worklist.json')
+    ap.add_argument('--worklist', default='cache/t6_worklist.json')
     a = ap.parse_args()
 
-    wl = json.load(open(a.worklist))
+    wl = json.load(open(need(a.worklist, 'nothing regenerates it (the P24 T6 worklist); pass --worklist <file>')))
     targets = wl[a.tier]
     by_split = defaultdict(list)
     for t in targets:
@@ -63,7 +65,7 @@ def main():
         items = sorted(by_split[split], key=lambda t: -t['nins'])   # giants first
         subdir = subdir_of(split)
         tu_path = f'src/{BIN}/{split}'
-        stage = f'.run/t7_stage_{subdir}'
+        stage = f'cache/t7_stage_{subdir}'
         print(f'\n########## split {split}  ({len(items)} M1 targets) ##########')
         rounds = 0
         while True:
@@ -90,8 +92,8 @@ def main():
                             f'asm/{BIN}/nonmatchings/{subdir}', '--drafts', stage,
                             '--good-sha', GOOD_SHA, '--chunk', str(a.chunk),
                             '--out', f'build/{BIN}/{BIN}',          # NOT the resident default
-                            '--verified-out', f'.run/t7_verified_{subdir}.txt',
-                            '--failed-out', f'.run/t7_failed_{subdir}.txt'],
+                            '--verified-out', f'cache/t7_verified_{subdir}.txt',
+                            '--failed-out', f'cache/t7_failed_{subdir}.txt'],
                            check=False)
             after = set(stubbed_in(tu_path, subdir, [t['fn'] for t in items]))
             newly = before - after

@@ -8,7 +8,7 @@ rule	R7	PA	the effort-map check before each phase plan — ProjectArchitect's ef
 rule	R8	PA	commit cadence — superseded in the source project by per-task commits (R42, cited); ProjectArchitect's own
 rule	R9	FOLDED:G6+SEED:mcp-reconnect-after-restart.md	verify the oracle database persisted after a save — inside G6 (mirror + verify) and the reconnect seed
 rule	R11	ENV	the Windows-native emulator bridged over a web API — the source project's machine
-rule	R12	KIT:templates/run-README.md	no /tmp; project-local scratch under .run/ with dated tracked exceptions — the kit's run-README template + the firewall's scratch block
+rule	R12	KIT:templates/run-README.md	no /tmp; project-local scratch in the scratch folder with dated tracked exceptions — the kit's run-README template + the firewall's scratch block
 rule	R14	DK-68	a summarised signal is a claim, not ground truth — realised as a kernel by the coverage pass
 rule	R18	PA	the plain-English recap at every session/phase end — ProjectArchitect's PhaseEnd template
 rule	R19	PA	the worklog archived under logs/, out of the load order — ProjectArchitect's close step (the kit's Step 10 does the same)

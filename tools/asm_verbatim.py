@@ -36,7 +36,7 @@ this tool refuses must exit non-zero BEFORE any compile.
 
     tools/asm_verbatim.py asm/nonmatchings/800c3/func_8005FA94.s            # print the C block
     tools/asm_verbatim.py <fn.s> --out draft.c [--check]                     # write + byte-check
-    tools/asm_verbatim.py --sweep .run/S68_walls.txt --outdir D --check      # many, with a ledger
+    tools/asm_verbatim.py --sweep cache/S68_walls.txt --outdir D --check      # many, with a ledger
 """
 import argparse
 import json
@@ -306,7 +306,7 @@ def main():
     if a.check:
         cp = a.out
         if not cp:
-            cp = os.path.join(REPO, ".run", "asm_verbatim", f"{fn}.c")
+            cp = os.path.join(REPO, "cache", "asm_verbatim", f"{fn}.c")
             os.makedirs(os.path.dirname(cp), exist_ok=True)
             open(cp, "w").write(c)
         rc, v, tail = check(cp, fn, a.s)

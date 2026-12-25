@@ -31,9 +31,9 @@ def sh(cmd):
 
 
 def alive(lane):
-    """Anchored: `pgrep -f 'bash .run/x.sh'` matched THIS tool's own `bash -c "pgrep ..."` wrapper, so
+    """Anchored: `pgrep -f 'bash cache/x.sh'` matched THIS tool's own `bash -c "pgrep ..."` wrapper, so
     every lane read `ok` with zero processes alive (S60 shutdown; verified S61 with a clean ps)."""
-    return bool(sh(f"pgrep -f '^bash \\.run/{lane}\\.sh' | head -1"))
+    return bool(sh(f"pgrep -f '^bash cache/{lane}\\.sh' | head -1"))
 
 
 def agents_by_wave():
@@ -59,7 +59,7 @@ def agents_by_wave():
 def rate(window=300):
     now, req, f429 = time.time(), 0, 0
     try:
-        for line in open(os.path.join(REPO, ".run/api_rate.jsonl"), errors="replace"):
+        for line in open(os.path.join(REPO, "cache/api_rate.jsonl"), errors="replace"):
             line = line.strip()
             if not line:
                 continue
@@ -88,9 +88,9 @@ def wave_rows(pattern, n):
             c = c if isinstance(c, list) else c.get("cards", [])
         except Exception:
             c = []
-        d = len(glob.glob(os.path.join(REPO, f".run/wave_{tag}/shard*/*.c")))
+        d = len(glob.glob(os.path.join(REPO, f"cache/wave_{tag}/shard*/*.c")))
         tr = 0
-        for lp in glob.glob(os.path.join(REPO, f".run/wave_{tag}/shard*.log")):
+        for lp in glob.glob(os.path.join(REPO, f"cache/wave_{tag}/shard*.log")):
             try:
                 tr += sum(1 for l in open(lp, errors="replace") if "finish=length" in l)
             except OSError:
@@ -118,17 +118,17 @@ def main():
 
     # ---- overlay drafting lane -----------------------------------------------------------------
     print("\n-- OVERLAY LANE (drafter -> gater) --")
-    for tag, cards, drafts, tr in wave_rows(".run/wave_??_cards.json", 4 if not a.brief else 2):
+    for tag, cards, drafts, tr in wave_rows("cache/wave_??_cards.json", 4 if not a.brief else 2):
         print(f"   wave {tag}: {cards:4} cards · {drafts:4} drafts ({100*drafts/max(cards,1):3.0f}%) · {tr:4} truncated turns")
-    for line in sh("grep -E 'GATE [a-z]+: banked' .run/gater.log 2>/dev/null | tail -3").splitlines():
+    for line in sh("grep -E 'GATE [a-z]+: banked' cache/gater.log 2>/dev/null | tail -3").splitlines():
         print("   " + line.strip()[:110])
-    print(f"   ready queue: [{sh('ls .run/ready/ 2>/dev/null | tr \"\\n\" \" \"')}]")
+    print(f"   ready queue: [{sh('ls cache/ready/ 2>/dev/null | tr \"\\n\" \" \"')}]")
 
     # ---- main lane -------------------------------------------------------------------------------
     print("\n-- MAIN LANE (its own gate cadence) --")
-    for tag, cards, drafts, tr in wave_rows(".run/wave_m??_cards.json", 3 if not a.brief else 1):
+    for tag, cards, drafts, tr in wave_rows("cache/wave_m??_cards.json", 3 if not a.brief else 1):
         print(f"   wave {tag}: {cards:4} cards · {drafts:4} drafts ({100*drafts/max(cards,1):3.0f}%) · {tr:4} truncated turns")
-    for line in sh("grep -E 'banked|nothing banked|BISECT' .run/main_lane.log 2>/dev/null | tail -4").splitlines():
+    for line in sh("grep -E 'banked|nothing banked|BISECT' cache/main_lane.log 2>/dev/null | tail -4").splitlines():
         print("   " + line.strip()[:110])
     try:
         import corpus
@@ -146,11 +146,11 @@ def main():
 
     # ---- the free lanes ---------------------------------------------------------------------------
     print("\n-- MAINTENANCE / DISTILL (zero model tokens) --")
-    for line in sh("tail -3 .run/maintenance.log 2>/dev/null").splitlines():
+    for line in sh("tail -3 cache/maintenance.log 2>/dev/null").splitlines():
         print("   maint: " + line.strip()[:104])
-    pend = sh("ls .run/distill_ready/ 2>/dev/null | tr '\\n' ' '")
+    pend = sh("ls cache/distill_ready/ 2>/dev/null | tr '\\n' ' '")
     try:
-        mined = len(json.load(open(".run/distill_state.json")).get("mined", {}))
+        mined = len(json.load(open("cache/distill_state.json")).get("mined", {}))
     except Exception:
         mined = "?"
     print(f"   distill: {mined} wave(s) mined · ready batches: [{pend}]")

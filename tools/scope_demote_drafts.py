@@ -24,7 +24,7 @@ TU RESOLUTION IS DERIVED, NEVER ASSUMED (the `tu_for` lesson): the draft's home 
 corpus' INCLUDE_ASM line, so a draft that lands in a `_jr_<ADDR>` / `_o0` carve file is reconciled
 against the file that will actually compile it.
 
-    tools/scope_demote_drafts.py --overlay ov_SC04_018 --in .run/d --out .run/d-sd
+    tools/scope_demote_drafts.py --overlay ov_SC04_018 --in cache/d --out cache/d-sd
 """
 import argparse
 import glob

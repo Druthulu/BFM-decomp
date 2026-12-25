@@ -29,8 +29,8 @@ labelled experiment; promote it only if someone measures it discriminating over 
 (R14/R35: this paragraph exists because a negative control was run against a claim already written
 into the cookbook.)
 
-    tools/permuter_sweep.py --wave .run/S77w --dry           # what it would run, and why not
-    tools/permuter_sweep.py --wave .run/S77w --apply
+    tools/permuter_sweep.py --wave cache/S77w --dry           # what it would run, and why not
+    tools/permuter_sweep.py --wave cache/S77w --apply
 """
 import argparse
 import glob
@@ -167,7 +167,7 @@ def main():
                         "--draft", p["draft"], "--asm-subdir", p["sub"], "--klass", "SCHEDULE",
                         "--cycles", str(a.cycles), "--secs", str(a.secs), "--j", str(a.jobs)],
                        cwd=REPO)
-    print("\nWinners land in .run/permuter-winners/. They are CANDIDATES: gate whole-binary (G3/P9).")
+    print("\nWinners land in cache/permuter-winners/. They are CANDIDATES: gate whole-binary (G3/P9).")
     return 0
 
 

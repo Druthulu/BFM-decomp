@@ -14,7 +14,7 @@ canonicalization that changes the body's semantics (e.g. an address-use forced t
 fails the gate and reverts — never a wrong match.
 
 Usage:
-  tools/canon_draft_decls.py --overlay ov_SC01_077 --in .run/drafts-T6-fail --out .run/drafts-T6-recanon
+  tools/canon_draft_decls.py --overlay ov_SC01_077 --in cache/drafts-T6-fail --out cache/drafts-T6-recanon
 """
 import argparse, os, re, glob, importlib.util
 
@@ -57,8 +57,8 @@ def collect_data_decls(paths):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--overlay', default='ov_SC01_077')
-    ap.add_argument('--in', dest='indir', default='.run/drafts-T6-fail')
-    ap.add_argument('--out', dest='outdir', default='.run/drafts-T6-recanon')
+    ap.add_argument('--in', dest='indir', default='cache/drafts-T6-fail')
+    ap.add_argument('--out', dest='outdir', default='cache/drafts-T6-recanon')
     args = ap.parse_args()
 
     c_path = os.path.join(REPO, f'src/{args.overlay}/{args.overlay}.c')

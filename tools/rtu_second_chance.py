@@ -16,8 +16,8 @@ INCLUDE_ASM neutralized — no build tree, no locks, parallel-safe.
         CC1/DIFF/... -> named in the summary (R32: every drop counted, nothing silent)
 
 Usage:
-  tools/rtu_second_chance.py --reloc .run/s59_aprop2/reloc_out.json --slate .run/s59_aprop2/slate.json \
-      --stage .run/s59_aprop2/sweep [-j 8] [--statuses COMPILE-FAIL,UNRESOLVED]
+  tools/rtu_second_chance.py --reloc cache/s59_aprop2/reloc_out.json --slate cache/s59_aprop2/slate.json \
+      --stage cache/s59_aprop2/sweep [-j 8] [--statuses COMPILE-FAIL,UNRESOLVED]
 """
 import argparse
 import collections
@@ -75,7 +75,7 @@ def main():
     ap.add_argument("--out", default=None, help="verdict JSON (default <reloc>.rtu.json)")
     ap.add_argument("--statuses", default="COMPILE-FAIL",
                     help="comma-separated reloc statuses to re-judge")
-    ap.add_argument("--work", default=".run/rtu_2nd")
+    ap.add_argument("--work", default="cache/rtu_2nd")
     ap.add_argument("-j", "--jobs", type=int, default=8)
     a = ap.parse_args()
     os.chdir(REPO)

@@ -2,18 +2,18 @@
 """prefetch_fleet.py — the fleet Ghidra-C prefetch batch (P30 T0.5; roadmap v2 §4).
 
 Headless, zero-token, resumable: batch-decompile ONE representative of every remaining distinct
-stub class (+ ALL of main's and the resident's stubs) into `.run/ghidra_c/<name>.c` — the drafting
+stub class (+ ALL of main's and the resident's stubs) into `cache/ghidra_c/<name>.c` — the drafting
 fuel for Lanes B/C and the P31 main campaign. No live MCP; runs unattended for hours.
 
 WHAT gets prefetched (R33 — every input derived, none guessed):
-  * per h_seq family (incl. singletons) in `.run/family_hseq.json`: ONE representative member —
+  * per h_seq family (incl. singletons) in `cache/family_hseq.json`: ONE representative member —
     prefer the `ov_SC01_077` instance (the canonical drafting overlay), else the first member.
     Members are NEVER drafted (they bank by remap), so one representative per class suffices —
     which is also why the flat name-keyed cache is correct: one file per distinct class.
   * main: ALL `corpus.stubs("main")` (2,002 — the ~950 SDK-named decompile harmlessly and feed the
     frontier report's SDK-shape detection).
   * resident: `corpus.stubs("resident")` (the 14).
-  * already-cached names (`.run/ghidra_c/func_%08X.c`) are SKIPPED — re-running resumes.
+  * already-cached names (`cache/ghidra_c/func_%08X.c`) are SKIPPED — re-running resumes.
 
 HOW (reusing the existing, proven pieces — nothing new under the hood):
   * `DecompileFunctions.java <addrfile> <outdir>` per program via analyzeHeadless -noanalysis
@@ -35,6 +35,7 @@ import glob, argparse, glob, json, os, re, subprocess, sys, time
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "tools"))
 import corpus
+from cache_data import need
 import family_remap
 
 GHIDRA = os.environ.get("GHIDRA_INSTALL_DIR", os.path.expanduser("~/ghidra_12.1_PUBLIC"))
@@ -42,8 +43,8 @@ HEADLESS = os.path.join(GHIDRA, "support", "analyzeHeadless")
 PROJ_DIR = os.path.join(REPO, "ghidra")
 PROJ = "bfm"
 SCRIPTS = os.path.join(REPO, "tools", "ghidra_scripts")
-OUT = os.path.join(REPO, ".run", "ghidra_c")
-WORK = os.path.join(REPO, ".run", "prefetch")
+OUT = os.path.join(REPO, "cache", "ghidra_c")
+WORK = os.path.join(REPO, "cache", "prefetch")
 PROGRAM_NAME = {"main": "SLUS_007.26", "resident": "resident"}   # overlays: alias == program name
 
 
@@ -69,7 +70,7 @@ def gather_targets():
     for b in ("main", "resident") + _mds:
         for a in corpus.stubs(b):
             add(PROGRAM_NAME[b], a)
-    fams = json.load(open(os.path.join(REPO, ".run", "family_hseq.json")))["families"]
+    fams = json.load(open(need(os.path.join(REPO, "cache", "family_hseq.json"), "tools/family_hseq.py")))["families"]
     for f in fams:
         members = [tuple(m) for m in f["members"]]
         if not members:
@@ -106,8 +107,8 @@ def run_define(program, addrs, log):
     """DefineFunctions.java completion pass (the Phase-10 mechanism): raw-blob auto-analysis only
     finds the REACHABLE subset; splat's linear sweep found them all, so seed the program with the
     still-missing stub addrs (probe evidence: main 477/2002, fresh imports ~60% defined) and let
-    the decompile retry pick them up. Reads .run/<prog>_funcs.txt implicitly (0xADDR per line)."""
-    fl = os.path.join(REPO, ".run", f"{program}_funcs.txt")
+    the decompile retry pick them up. Reads cache/<prog>_funcs.txt implicitly (0xADDR per line)."""
+    fl = os.path.join(REPO, "cache", f"{program}_funcs.txt")
     open(fl, "w").write("\n".join("0x%08X" % a for a in addrs) + "\n")
     cmd = [HEADLESS, PROJ_DIR, PROJ, "-process", program, "-noanalysis",
            "-scriptPath", SCRIPTS, "-postScript", "DefineFunctions.java"]

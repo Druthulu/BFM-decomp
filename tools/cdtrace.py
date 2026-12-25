@@ -16,8 +16,8 @@ oracles failed to derive this session.
 VALIDATION FIRST (R35): --selftest resolves the table against payloads whose load address is
 already byte-proved. If it cannot reproduce a known answer, its output is not evidence.
 
-    python3 .run/s45p5/cdtrace.py --selftest     # prove the resolver on known ground truth
-    python3 .run/s45p5/cdtrace.py --watch        # log every distinct load seen
+    python3 cache/s45p5/cdtrace.py --selftest     # prove the resolver on known ground truth
+    python3 cache/s45p5/cdtrace.py --watch        # log every distinct load seen
 """
 import argparse
 import json
@@ -143,6 +143,7 @@ def main():
     # (the same request still in flight) collapse to one event, but the same file loading again
     # after anything else is a NEW event, which is what a live hunt actually needs.
     last, n, count = None, 0, 0
+    os.makedirs('cache/s45p5', exist_ok=True)
     while True:
         try:
             b = ram()
@@ -162,7 +163,7 @@ def main():
                 who = f"{name_of(gi)} (gi {gi})" if gi is not None else f"lba {lba} (not in table)"
                 mark = "   *** PARKED PAYLOAD ***" if gi in PARKED else ""
                 print(f"[load] {who:22s} -> dest 0x{dst:08X}  state={st}{mark}", flush=True)
-                with open(".run/s45p5/cdtrace.jsonl", "a") as fh:
+                with open("cache/s45p5/cdtrace.jsonl", "a") as fh:
                     fh.write(json.dumps({"t": round(time.time(), 1), "lba": lba, "gi": gi,
                                          "name": name_of(gi) if gi is not None else None,
                                          "dest": f"0x{dst:08X}", "state": st}) + "\n")

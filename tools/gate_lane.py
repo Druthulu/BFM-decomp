@@ -12,7 +12,7 @@ Usage: gate_lane.py <wavedir> <slate.json> [results.json]"""
 import json, os, shutil, subprocess, sys, collections, glob
 sys.path.insert(0,'tools'); import corpus
 wavedir, slate = sys.argv[1], sys.argv[2]
-outp = sys.argv[3] if len(sys.argv)>3 else '.run/gate_lane_results.json'
+outp = sys.argv[3] if len(sys.argv)>3 else 'cache/gate_lane_results.json'
 raw=[c for c in json.load(open(slate)) if isinstance(c,dict) and (c.get('name') or c.get('fn'))]
 cards=[dict(c, name=c.get('name') or c.get('fn')) for c in raw]     # accept slate OR confirmed shape
 if not cards: sys.exit(f"R32: {slate} yielded 0 usable records — wrong shape?")
@@ -48,7 +48,7 @@ banked=[]; res={}; crashed=[]
 for (b,src),items in sorted(groups.items()):
     if dirty():
         subprocess.run("git checkout -- src/ config/",shell=True); print("  (reverted residue)",flush=True)
-    d=f".run/gate_lane/{b}__{os.path.basename(src or 'x')}"
+    d=f"cache/gate_lane/{b}__{os.path.basename(src or 'x')}"
     shutil.rmtree(d,ignore_errors=True); os.makedirs(d,exist_ok=True)
     for n,p in items: shutil.copy(p,f"{d}/{n}.c")
     sub=os.path.dirname(corpus.asm_path(b,items[0][0]) or "")

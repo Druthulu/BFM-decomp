@@ -22,7 +22,7 @@
 # Uses flock(1) — held for the WHOLE wrapped command, released by the kernel on exit or kill.
 set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-LOCK="$REPO/.run/tree.lock"
+LOCK="$REPO/cache/tree.lock"
 mkdir -p "$(dirname "$LOCK")"
 
 if [ "${1:-}" = "--status" ]; then

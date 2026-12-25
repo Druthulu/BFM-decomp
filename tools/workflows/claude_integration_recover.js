@@ -5,7 +5,7 @@ export const meta = {
     { title: 'Recover', detail: 'one agent per integration-blocked draft; fix the draft until the real TU compiles AND match_one still MATCHes' },
   ],
 }
-// args: { items: [{fn, binary, draft, sub, blocker}], outdir: '.run/<wave>/integ_fixed' }
+// args: { items: [{fn, binary, draft, sub, blocker}], outdir: 'cache/<wave>/integ_fixed' }
 // Produced by staging every un-banked draft whose match_one says MATCH (bucket "integration").
 const REPO = '/home/musashi/bfm-decomp'
 const OUT = args.outdir
@@ -42,7 +42,7 @@ YOUR JOB: change the DRAFT ONLY, until the real TU compiles AND the body is stil
 
   1. See the real error:
        cd ${REPO} && .venv/bin/python tools/recover_integration.py --draft-dir <a dir containing just your draft, laid out as <dir>/${it.binary}/${it.fn}.c> --binary ${it.binary} --no-propagate --probe-only
-     Read .run/recover/*/blockers.json for the per-symbol detail. You may also just read the TU and
+     Read cache/recover/*/blockers.json for the per-symbol detail. You may also just read the TU and
      its headers directly (src/${it.binary}/, src/shared/engine_core.h) and compare every declaration
      your draft makes against what is already declared there.
   2. Fix the draft the CHEAPEST way that preserves the bytes, in this order of preference:

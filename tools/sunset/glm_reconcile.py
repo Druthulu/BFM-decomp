@@ -10,14 +10,14 @@ ANY drafter -- it is a DECLARATION-reconciliation problem, per-function and situ
 review Sec 4.1): give GLM5.2 the body + the actual conflicting declarations + the legal byte-neutral moves,
 and let it reason out a consistent, buildable, byte-identical set.
 
-Per function: assemble context -> GLM -> save REASONING (.run/glm_reason/<fn>.txt, the idiom source) ->
+Per function: assemble context -> GLM -> save REASONING (cache/glm_reason/<fn>.txt, the idiom source) ->
 parse a ```c block (reconciled C) + a ```relax block (forward-decls to K&R no-proto, in ANY TU file) ->
 snapshot the TU, apply, whole-binary byte-gate (harvest_verify, sole arbiter G3/P9) -> keep iff
 byte-identical, else restore the snapshot. Final check-all proves the shared-header relaxations are fleet-safe.
 
 Env: API_BASE, MODEL, API_KEY (OpenRouter), MAXTOK (default 32000). Usage:
   API_BASE=https://openrouter.ai/api/v1 MODEL=z-ai/glm-5.2 API_KEY=... \
-    tools/glm_reconcile.py --binary ov_SC01_077 --funcs func_A,func_B --bodies .run/ab_glm
+    tools/glm_reconcile.py --binary ov_SC01_077 --funcs func_A,func_B --bodies cache/ab_glm
 """
 import argparse, glob, json, os, re, subprocess, sys, urllib.request
 
@@ -28,8 +28,8 @@ API_KEY = os.environ.get('API_KEY', 'none')
 MODEL = os.environ.get('MODEL', '')
 MAXTOK = int(os.environ.get('MAXTOK', '32000'))
 EC = os.path.join(REPO, 'src/shared/engine_core.h')
-REASON_DIR = os.path.join(REPO, '.run/glm_reason')
-DRAFTS = os.path.join(REPO, '.run/glm_recon')
+REASON_DIR = os.path.join(REPO, 'cache/glm_reason')
+DRAFTS = os.path.join(REPO, 'cache/glm_recon')
 COST = [0.0]
 
 TOOLKIT = """LEGAL byte-neutral reconciliation moves under gcc-2.7.2 -O2 -G0 -mips1 (C89/K&R):
@@ -166,8 +166,8 @@ def gate_fn(binary):
         sh([PY, 'tools/harvest_verify.py', '--binary', binary, '--src', src, '--asm-subdir', asm,
             '--out', f'build/{binary}/{binary}', '--good-sha', good_sha(binary),
             '--drafts', os.path.relpath(DRAFTS, REPO), '--chunk', '1',
-            '--verified-out', '.run/glm_recon_v.txt', '--failed-out', '.run/glm_recon_f.txt'], timeout=1800)
-        vp = os.path.join(REPO, '.run/glm_recon_v.txt')
+            '--verified-out', 'cache/glm_recon_v.txt', '--failed-out', 'cache/glm_recon_f.txt'], timeout=1800)
+        vp = os.path.join(REPO, 'cache/glm_recon_v.txt')
         banked += [w for w in (open(vp).read().split() if os.path.exists(vp) else []) if w.startswith('func_')]
     return banked
 
@@ -176,7 +176,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--binary', default='ov_SC01_077')
     ap.add_argument('--funcs', required=True)
-    ap.add_argument('--bodies', default='.run/ab_glm')
+    ap.add_argument('--bodies', default='cache/ab_glm')
     a = ap.parse_args()
     if not (API_BASE and MODEL):
         sys.exit('set API_BASE, MODEL, API_KEY')

@@ -38,7 +38,7 @@ import os
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LOCK = os.path.join(REPO, ".run/auto/shared_state.lock")
+LOCK = os.path.join(REPO, "cache/auto/shared_state.lock")
 ENV = "BFM_SHARED_LOCK_HELD"
 
 

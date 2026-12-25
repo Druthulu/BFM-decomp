@@ -10,7 +10,7 @@ authoritative answer is **24**. The real answers came from evidence regex cannot
 
   * the `<OBJ>_OBJ_<hex>` naming key — every one is `placed_PsyQ_object.text_start + hex`, so those
     symbols are OFFSETS INTO LIBRARY OBJECTS, not functions;
-  * the PsyQ archive symbol tables in `.run/obj40/`, which keep statics as `W` symbols, so for a
+  * the PsyQ archive symbol tables in `cache/obj40/`, which keep statics as `W` symbols, so for a
     byte-identical object the archive IS the function map (`checkRECT` = SYS.o+0x52C = func_80059760,
     and NONE of the 44 `SYS_OBJ_*` symbols is a function).
 

@@ -48,7 +48,7 @@ def _reloc_targets_or_die(family_remap, ov, addr, data=None):
 
     Both callers used to wrap this in `try/except Exception: continue`. That is right for a single
     function whose relocations cannot be walked, and catastrophically wrong for a missing
-    `.run/sig.<bin>.jsonl` — because then EVERY call raises, the scan finds zero owners, and the R32
+    `cache/sig.<bin>.jsonl` — because then EVERY call raises, the scan finds zero owners, and the R32
     "every committed carve resolves to exactly one owner" assertion downstream fires and reports
     carve CORRUPTION. Measured P31 S74 inside a provisioned worktree: 2,603 of 2,603 functions
     raised, 0 owners found, run aborted with a confident verdict about damage that did not exist.
@@ -66,7 +66,7 @@ def _reloc_targets_or_die(family_remap, ov, addr, data=None):
     except FileNotFoundError as e:
         sys.exit(f"jr_isolate_all({ov}): cannot walk relocations — {e}. This is a MISSING INDEX, "
                  f"not a carve defect: run `make sig-all` (or, in a worktree, provision "
-                 f".run/sig.*.jsonl — tools/verify_worktree.py does this). Refusing to report "
+                 f"cache/sig.*.jsonl — tools/verify_worktree.py does this). Refusing to report "
                  f"ownership from a scan that could not read the image index (R43).")
     except Exception:
         _SCAN["raised"] += 1
@@ -141,7 +141,7 @@ def jr_inventory(ov):
     already-banked jr (whose jtbl became a committed `.rodata` carve).
 
     `banked` is DERIVED FROM THE IMAGE — never from a roster (R33). The old code filtered
-    real-C defs by an EPHEMERAL, gitignored `.run/banked_func_*.json` set: a `rm -rf .run`
+    real-C defs by an EPHEMERAL, gitignored `cache/banked_func_*.json` set: a `rm -rf cache`
     / fresh clone made all banked jr invisible at once, and a cross-address sibling (whose
     roster file is named after the exemplar) was structurally missing. Two proven invariants
     answer it instead: (1) the committed splat config lists every `.rodata` carve; (2) a

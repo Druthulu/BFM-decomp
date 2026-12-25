@@ -42,7 +42,7 @@ MASPSX      := tools/maspsx/maspsx.py
 # instance); its artifact paths are PRESERVED VERBATIM (build/us/, *.us.* config) so
 # its rebuild stays a byte-exact no-op. The clean <bin> path convention (config/
 # splat.<bin>.yaml, build/<bin>/, config/check.<bin>.sha, config/symbols.<bin>.txt,
-# .run/sig.<bin>.jsonl) is documented now but first INSTANTIATED by Phase 10's second
+# cache/sig.<bin>.jsonl) is documented now but first INSTANTIATED by Phase 10's second
 # binary. Select with `make build BINARY=<alias>`; defaults to the EXE.
 # -----------------------------------------------------------------------------
 # Overlay binaries (Phase 13): each location overlay is registered as an alias in the
@@ -71,7 +71,7 @@ main_LD_SCRIPT  := $(main_OUT).ld
 main_SPLAT_YAML := config/splat.us.exe.yaml
 main_CHECK_SHA  := config/check.us.sha
 main_SYMBOLS    := config/symbols.us.txt
-main_SIG        := .run/sig.SLUS_007.26.jsonl
+main_SIG        := cache/sig.SLUS_007.26.jsonl
 main_GHIDRA_PROG := SLUS_007.26
 # The fileoff->vram relation: text loads at file 0x800 / vram 0x80010000, so
 # base = 0x80010000 - 0x800 = 0x8000F800. NOT a universal PS1 constant — overlays
@@ -101,7 +101,7 @@ resident_LD_SCRIPT  := $(resident_OUT).ld
 resident_SPLAT_YAML := config/splat.resident.yaml
 resident_CHECK_SHA  := config/check.resident.sha
 resident_SYMBOLS    := config/symbols.resident.txt
-resident_SIG        := .run/sig.resident.jsonl
+resident_SIG        := cache/sig.resident.jsonl
 resident_GHIDRA_PROG := resident
 resident_VRAM_BASE  := 0x800CEDF8
 resident_TEXT_LO    := 0x800CEDF8
@@ -160,7 +160,7 @@ help:
 	echo "  make report           regenerate docs/ progress + difficulty + duplicate digests (BINARY=main also the fleet roll-up)"
 	echo "  make tools-health     the pre-work ritual: fresh sigs, both boundary oracles, every audit, report, digest assertion"
 	echo "  make kit-corpus       regenerate the tool index, the kit manifest and the verbatim corpora from config/tool_dictionary.tsv"
-	echo "  make sig-main | sig-main-oracle | sig-overlays | sig-resident | sig-modules   the byte-derived function sigs (.run/sig.*.jsonl)"
+	echo "  make sig-main | sig-main-oracle | sig-overlays | sig-resident | sig-modules   the byte-derived function sigs (cache/sig.*.jsonl)"
 	echo "  make audit-corpus | audit-binaries | audit-text-sources | audit-digest | audit-disc | audit-frontier   the oracles"
 	echo "  make clean            remove build/, expected/, asm/, assets/ (fleet-wide; then: make extract-all && make check-all)"
 	echo "The R22 contract proof: make clean && make extract-all && make check-all  (expects: check-all: 218 passed, 0 failed of 218)"
@@ -296,7 +296,7 @@ tools-health:
 	# Phase 35 T7: the S1 invariant — one source per unique function — as a gate (R36): the census self-test (7 verdicts), then the
 	# strict check by exit code (R97): no same-address class unshared unless ledgered in config/dedup_exceptions.tsv, no DEFINE_func_
 	# site under src/ (--strict-macros), and the sig-blind second oracle (--strict-text). Runs BEFORE report so progress.py reads a
-	# fresh .run/P35/census/share_census.json for its duplicate-copy fields.
+	# fresh cache/census/share/share_census.json for its duplicate-copy fields.
 	$(VENV_PY) tools/share_census.py --selftest
 	# 3.42 T6.c4: --scope all — the cross-address classes count too (each settled one is ledgered; was the same-vram default)
 	$(VENV_PY) tools/share_census.py --check --scope all --strict-macros --strict-text --quiet
@@ -410,7 +410,7 @@ ifeq ($(BINARY),main)
 	# progress.json, so its self-check against the last row sees the fresh data; audit-digest asserts it is fresh
 	$(VENV_PY) tools/timeline.py
 	# Backlog compaction (Phase 29): the near-miss log is append-only, so it fills with already-banked
-	# noise (measured 6,867 rows, 98% banked). prune rewrites .run/backlog.jsonl to the open near-misses
+	# noise (measured 6,867 rows, 98% banked). prune rewrites cache/backlog.jsonl to the open near-misses
 	# (drop-now-matched P9 + best-per-addr) so the ledger tracks reality instead of drifting stale.
 	$(VENV_PY) tools/backlog.py prune
 	# Rename-drift gate (Phase 26-A): fail-closed if a symbols.us.txt rename left a func_<ADDR>
@@ -431,7 +431,7 @@ sig-refresh:
 
 # sig-overlays (Phase 11): Ghidra-FREE — sign every location-overlay payload (the 134 SCxx 0.4.dec)
 # at the shared overlay vram with tools/sig_image.py, so `make report` (--cross) can find cross-overlay
-# duplicates. Each -> .run/sig.ov_<SCxx>_<nnn>.jsonl (gitignored; regenerable). Re-run when overlays
+# duplicates. Each -> cache/sig.ov_<SCxx>_<nnn>.jsonl (gitignored; regenerable). Re-run when overlays
 # change; not part of `make report` (it scans whatever ov_* sigs exist, like sig-refresh).
 OVERLAY_VRAM := 0x80128158
 # Derived from config/overlays.mk's <ov>_EXE payloads (the SINGLE source of truth, R33) — NOT a
@@ -440,21 +440,21 @@ OVERLAY_VRAM := 0x80128158
 OVERLAY_SIG_JOBS := $(foreach a,$(OVERLAY_BINARIES),$(a):$($(a)_EXE))
 sig-overlays:
 	# PARALLEL (P31 S70). 211 independent per-overlay invocations that each write ONLY their own
-	# .run/sig.<alias>.jsonl (sig_image has exactly one write path, verified) — embarrassingly
+	# cache/sig.<alias>.jsonl (sig_image has exactly one write path, verified) — embarrassingly
 	# parallel, and it was a serial `for` loop on a 32-core box while extract-all/check-all in this
 	# same file already fan out. MEASURED, correcting my first claim: this was only ~52s of
 	# tools-health, NOT the bulk — audit-cdecl's pure-Python collection pass (~787s) is the real cost.
 	# Still worth it (52s -> 3.9s, 141/141 outputs byte-identical) and it is Drew's standing bar:
 	# a slow gate is a BUG, nothing serial.
-	@mkdir -p .run; : > .run/sig-overlays.txt
+	@mkdir -p cache; : > cache/sig-overlays.txt
 	echo "$(OVERLAY_SIG_JOBS)" | tr ' ' '\n' | sed '/^$$/d' | xargs -P$(JOBS) -I{} sh -c '\
 	  job="{}"; alias=$${job%%:*}; f=$${job#*:}; \
 	  if [ ! -f "$$f" ]; then echo "[WARN no payload] $$alias ($$f)"; \
 	  elif $(VENV_PY) tools/sig_image.py --image "$$f" --vram-base $(OVERLAY_VRAM) --bootstrap --name "$$alias" >/dev/null 2>&1; \
-	  then echo "[ OK ] $$alias"; else echo "[SIG FAIL] $$alias"; fi' | tee .run/sig-overlays.txt
-	n=$$(grep -c "^\[ OK \]" .run/sig-overlays.txt || true)
-	bad=$$(grep -c "^\[SIG FAIL\]" .run/sig-overlays.txt || true)
-	echo "sig-overlays: signed $$n overlays -> .run/sig.ov_*.jsonl (of $(words $(OVERLAY_BINARIES)) onboarded)"
+	  then echo "[ OK ] $$alias"; else echo "[SIG FAIL] $$alias"; fi' | tee cache/sig-overlays.txt
+	n=$$(grep -c "^\[ OK \]" cache/sig-overlays.txt || true)
+	bad=$$(grep -c "^\[SIG FAIL\]" cache/sig-overlays.txt || true)
+	echo "sig-overlays: signed $$n overlays -> cache/sig.ov_*.jsonl (of $(words $(OVERLAY_BINARIES)) onboarded)"
 	# The serial form had NO failure detection at all — a sig_image crash just vanished (R32).
 	if [ "$$bad" -ne 0 ]; then echo "[FAIL] sig-overlays: $$bad overlay(s) failed to sign"; exit 1; fi
 
@@ -469,16 +469,17 @@ sig-overlays:
 # Fresh-clone fallback (no build yet) stays --bootstrap and self-heals on the next run after a build.
 # h_exact is raw-byte SHA1 so it is format-independent — weighted_metrics is unaffected. R23-free.
 sig-resident:
+	mkdir -p cache
 	elf="build/resident/resident.elf"
 	if [ -f "$$elf" ]; then
 		mipsel-linux-gnu-nm "$$elf" | awk '
 		  $$2=="T" { a=strtonum("0x" $$1); sym[$$3]=a; if (a%4==0) addr[a]=1 }
 		  END { lo=sym["resident_TEXT_START"]; hi=sym["resident_TEXT_END"];
 		        for (a in addr) if (a>=lo && a<hi) printf "0x%08X\n", a }' \
-		  | sort -u > .run/seeds.resident.txt
+		  | sort -u > cache/seeds.resident.txt
 		$(VENV_PY) tools/sig_image.py --image $(resident_EXE) --vram-base $(resident_VRAM_BASE) \
-		  --seeds .run/seeds.resident.txt --name resident
-		echo "sig-resident: signed the resident (ELF-seeded, $$(wc -l < .run/seeds.resident.txt) fns) -> .run/sig.resident.jsonl"
+		  --seeds cache/seeds.resident.txt --name resident
+		echo "sig-resident: signed the resident (ELF-seeded, $$(wc -l < cache/seeds.resident.txt) fns) -> cache/sig.resident.jsonl"
 	else
 		$(VENV_PY) tools/sig_image.py --image $(resident_EXE) --vram-base $(resident_VRAM_BASE) --bootstrap --name resident
 		echo "sig-resident: signed the resident (bootstrap fallback — re-run after a build for seeded boundaries)"
@@ -495,7 +496,7 @@ atlas:
 	$(VENV_PY) tools/family_cousins.py --aprop-cards >/dev/null
 	$(VENV_PY) tools/atlas_features.py
 	$(VENV_PY) tools/atlas.py
-	echo "atlas: chain complete -> .run/atlas.json + docs/frontier-atlas.md"
+	echo "atlas: chain complete -> cache/atlas.json + docs/frontier-atlas.md"
 
 # sig-main (P31 T3): sign main's game-code STUBS with sig_image at SPLAT-TRUE lengths. main has a
 # 0x800 EXE header (file0-vram = $(main_VRAM_BASE)), interleaved data islands, and LINKED PsyQ
@@ -507,21 +508,22 @@ atlas:
 # (docs/second-oracle.md — sig_is_independent stays False for main).
 # P33 A2 — REWRITTEN: main's GAME-CODE sig at BUILD-TRUE lengths, Ghidra-free and splat-free. The stub
 # seeding above became a sig of nothing at 100% (0 stubs), and the whole-EXE alternative was the
-# 2026-08-05 Ghidra sig (.run/sig.SLUS_007.26.jsonl), which a public clone cannot regenerate and whose
+# 2026-08-05 Ghidra sig (cache/sig.SLUS_007.26.jsonl), which a public clone cannot regenerate and whose
 # flow-derived boundary on FUN_80023bf0 was 22 ins short (P31 S79). Seeds now come from the linked
 # objects themselves — tools/main_seed_ends.py reads each game-code object's .text section from the
 # link map and slices it at its own nm symbols (the data islands and the LINKED blocks sit BETWEEN
 # objects, so every slice is exact); sig_image then hashes the ORIGINAL EXE bytes at those boundaries.
 # This is the sig progress.py weighs main by. Needs a built main (map + objects): without one it
-# leaves any existing .run/sig.main.jsonl alone and says so — never a heuristic sig under the same
+# leaves any existing cache/sig.main.jsonl alone and says so — never a heuristic sig under the same
 # name (R51).
 sig-main:
+	mkdir -p cache
 	if [ -f "$(main_MAPFILE)" ]; then
-		$(VENV_PY) tools/main_seed_ends.py --map $(main_MAPFILE) --out .run/seeds.main.txt
-		$(VENV_PY) tools/sig_image.py --image $(main_EXE) --vram-base $(main_VRAM_BASE) --seeds .run/seeds.main.txt --name main
-		echo "sig-main: signed $$(wc -l < .run/seeds.main.txt) main game-code fns (build-true lengths, from the link map + objects) -> .run/sig.main.jsonl"
+		$(VENV_PY) tools/main_seed_ends.py --map $(main_MAPFILE) --out cache/seeds.main.txt
+		$(VENV_PY) tools/sig_image.py --image $(main_EXE) --vram-base $(main_VRAM_BASE) --seeds cache/seeds.main.txt --name main
+		echo "sig-main: signed $$(wc -l < cache/seeds.main.txt) main game-code fns (build-true lengths, from the link map + objects) -> cache/sig.main.jsonl"
 	else
-		echo "sig-main: no main build ($(main_MAPFILE) absent) — run 'make check BINARY=main' first; .run/sig.main.jsonl left as is"
+		echo "sig-main: no main build ($(main_MAPFILE) absent) — run 'make check BINARY=main' first; cache/sig.main.jsonl left as is"
 	fi
 
 # sdk-dual (P33 A3) — main byte-identical WITH the real PsyQ objects AND WITHOUT them (roadmap contract
@@ -537,7 +539,7 @@ sig-main:
 # Run as `make -j$(nproc) sdk-dual` (the sub-makes inherit the jobserver). Maps kept for the record.
 # (recursively expanded — the *_ELF variables are defined further down the file)
 SDK_ELF_DIRS = $(LIBCD_ELF) $(LIBGS_ELF) $(LIBETC_ELF) $(LIBGPU_ELF) $(LIBMCRD_ELF) $(LIBC2_ELF) $(LIBGTE_ELF) $(SND_ELF) $(APICARD_ELF) $(LIBAPI42_ELF) $(LIBPAD_ELF)
-SDK_DUAL_DIR := .run/P33/verify
+SDK_DUAL_DIR := cache/verify
 sdk-dual:
 	@set -e
 	for d in $(SDK_ELF_DIRS); do
@@ -575,10 +577,11 @@ sdk-dual:
 # outside the game-code denominator, and auditing them here would report ~960 phantoms that are
 # artefacts of comparing two oracles that never measured the same thing.
 sig-main-oracle:
-	@$(VENV_PY) -c "import sys;sys.path.insert(0,'tools');import progress;progress.set_binary('main');print(','.join(sorted(progress.LINKED_SEGS)))" > .run/main_linked_segs.txt
+	@mkdir -p cache
+	@$(VENV_PY) -c "import sys;sys.path.insert(0,'tools');import progress;progress.set_binary('main');print(','.join(sorted(progress.LINKED_SEGS)))" > cache/main_linked_segs.txt
 	$(VENV_PY) tools/sig_image.py --image $(main_EXE) --vram-base 0x8000F800 \
-	    --segments config/splat.us.exe.yaml --exclude-subsegs "$$(cat .run/main_linked_segs.txt)" \
-	    --bootstrap --out .run/sig.main.oracle.jsonl
+	    --segments config/splat.us.exe.yaml --exclude-subsegs "$$(cat cache/main_linked_segs.txt)" \
+	    --bootstrap --out cache/sig.main.oracle.jsonl
 	@$(VENV_PY) -c "import sys;sys.path.insert(0,'tools');import corpus;r=corpus.audit('main');print('sig-main-oracle: main is now INDEPENDENT — %d in-domain stubs, %d PHANTOM, %d TRUNCATED, %d PAD-TAIL'%(r['stubs'],len(r['phantom']),len(r['truncated']),len(r['pad_tail'])))"
 
 # sig-modules (P30 S44): sign every module-class binary at ITS OWN vram (from modules.mk) with its
@@ -593,23 +596,23 @@ sig-main-oracle:
 MODULE_SIG_JOBS := $(foreach a,$(MODULE_BINARIES),$(a):$($(a)_EXE):$($(a)_VRAM_BASE):$($(a)_TEXT_LO))
 sig-modules:
 	# PARALLEL (P31 S70) — same rationale as sig-overlays. Each job writes only its own
-	# .run/seeds.<alias>.txt and .run/sig.<alias>.jsonl, so the fan-out is safe.
-	@mkdir -p .run; : > .run/sig-modules.txt
+	# cache/seeds.<alias>.txt and cache/sig.<alias>.jsonl, so the fan-out is safe.
+	@mkdir -p cache; : > cache/sig-modules.txt
 	echo "$(MODULE_SIG_JOBS)" | tr ' ' '\n' | sed '/^$$/d' | xargs -P$(JOBS) -I{} sh -c '\
 	  job="{}"; alias=$${job%%:*}; rest=$${job#*:}; f=$${rest%%:*}; rest=$${rest#*:}; \
 	  vram=$${rest%%:*}; tlo=$${rest#*:}; \
 	  if [ ! -f "$$f" ]; then echo "[WARN no payload] $$alias ($$f)"; exit 0; fi; \
 	  elf="build/$$alias/$$alias.elf"; \
 	  if [ -f "$$elf" ]; then \
-	    mipsel-linux-gnu-nm "$$elf" | awk -v lo=$$(($$tlo)) -v sf="config/symbols.$$alias.txt" '"'"'BEGIN { while ((getline l < sf) > 0) if (l ~ /\/\/ func/) { split(l, p, /[ \t=]+/); fn[p[1]] = 1 } } $$2=="T" && ($$3~"^func_" || ($$3 in fn)) { a=strtonum("0x" $$1); if (a>=lo && a%4==0) printf "0x%X\n", a }'"'"' | sort -u > ".run/seeds.$$alias.txt"; \
-	    $(VENV_PY) tools/sig_image.py --image "$$f" --vram-base "$$vram" --seeds ".run/seeds.$$alias.txt" --name "$$alias" $${tlo:+--text-lo "$$tlo"} >/dev/null 2>&1 \
+	    mipsel-linux-gnu-nm "$$elf" | awk -v lo=$$(($$tlo)) -v sf="config/symbols.$$alias.txt" '"'"'BEGIN { while ((getline l < sf) > 0) if (l ~ /\/\/ func/) { split(l, p, /[ \t=]+/); fn[p[1]] = 1 } } $$2=="T" && ($$3~"^func_" || ($$3 in fn)) { a=strtonum("0x" $$1); if (a>=lo && a%4==0) printf "0x%X\n", a }'"'"' | sort -u > "cache/seeds.$$alias.txt"; \
+	    $(VENV_PY) tools/sig_image.py --image "$$f" --vram-base "$$vram" --seeds "cache/seeds.$$alias.txt" --name "$$alias" $${tlo:+--text-lo "$$tlo"} >/dev/null 2>&1 \
 	      && echo "[ OK ] $$alias" || echo "[SIG FAIL] $$alias"; \
 	  else \
 	    $(VENV_PY) tools/sig_image.py --image "$$f" --vram-base "$$vram" --bootstrap --name "$$alias" $${tlo:+--text-lo "$$tlo"} >/dev/null 2>&1 \
 	      && echo "[ OK ] $$alias" || echo "[SIG FAIL] $$alias"; \
-	  fi' | tee .run/sig-modules.txt
-	n=$$(grep -c "^\[ OK \]" .run/sig-modules.txt || true)
-	bad=$$(grep -c "^\[SIG FAIL\]" .run/sig-modules.txt || true)
+	  fi' | tee cache/sig-modules.txt
+	n=$$(grep -c "^\[ OK \]" cache/sig-modules.txt || true)
+	bad=$$(grep -c "^\[SIG FAIL\]" cache/sig-modules.txt || true)
 	echo "sig-modules: signed $$n modules (of $(words $(MODULE_BINARIES)) onboarded)"
 	if [ "$$bad" -ne 0 ]; then echo "[FAIL] sig-modules: $$bad module(s) failed to sign"; exit 1; fi
 
@@ -757,7 +760,7 @@ CPP         := $(MIPS_PREFIX)cpp
 # fallback invariant). Skips every psyq_integrate rewrite below AND the -T externals fragments, so
 # the link is exactly what a public clone without Sony's objects performs. `make sdk-dual` runs both
 # legs and asserts both SHA1s; until now the WITHOUT leg was only ever exercised by hand
-# (`mv .run/obj40 .run/obj40.off`) and it regressed once unnoticed (config/symbols.us.txt:248).
+# (`mv cache/obj40 cache/obj40.off`) and it regressed once unnoticed (config/symbols.us.txt:248).
 NO_SDK ?=
 
 # Phase 7 (Task 2'): link the real PsyQ libcd SDK objects in place of the libcd-region asm stubs.
@@ -765,7 +768,7 @@ NO_SDK ?=
 # data placement, no carving) and emits the externals defsym fragment. Conditional on the SDK ELF
 # objects being present (gitignored, SDK-derived, via tools/psyq_build_libs.sh LIBCD); a fresh clone
 # without them builds byte-identically via the stubs.
-LIBCD_ELF    := .run/obj40/libcd
+LIBCD_ELF    := cache/obj40/libcd
 LIBCD_OBJDIR := build/psyq/libcd
 LIBCD_SYMS   := build/psyq/libcd_externals.ld
 
@@ -775,14 +778,14 @@ LIBCD_SYMS   := build/psyq/libcd_externals.ld
 # idempotent model as libcd. The curated object dir is SDK-derived (gitignored), regenerated by
 # tools/make_libgs.sh (needs the LIBGS ELF from psyq_build_libs.sh LIBGS). GS_106 (block 4) anchors
 # uniquely only within the libgs window, so the integrate call passes 0x8005080C 0x80057928.
-LIBGS_ELF    := .run/obj40/libgs_used
+LIBGS_ELF    := cache/obj40/libgs_used
 LIBGS_OBJDIR := build/psyq/libgs
 LIBGS_SYMS   := build/psyq/libgs_externals.ld
 
 # libetc (Phase 8): 5 objects (VSYNC/INTR/INTR_VB/INTR_DMA/VMODE) in ONE contiguous block at the tail
 # of the old 800 subseg (ends at libcd1). Single stub "libetc"; no placement window needed (all 5
 # anchor uniquely over the full text window). Same conditional/idempotent model as libcd/libgs.
-LIBETC_ELF    := .run/obj40/libetc
+LIBETC_ELF    := cache/obj40/libetc
 LIBETC_OBJDIR := build/psyq/libetc
 LIBETC_SYMS   := build/psyq/libetc_externals.ld
 
@@ -791,20 +794,20 @@ LIBETC_SYMS   := build/psyq/libetc_externals.ld
 # as hand-matched SDK C + verbatim frags; psyq_integrate now splits such a .bss into per-base NOLOAD
 # pieces at link-prepare (tools/psyq_bss_split.py, cookbook §489), so the raw psyq_build_libs.sh LIBGPU
 # output links directly — no curated dir (psyq_identify drops the 8 objects the EXE does not link).
-LIBGPU_ELF    := .run/obj40/libgpu
+LIBGPU_ELF    := cache/obj40/libgpu
 LIBGPU_OBJDIR := build/psyq/libgpu
 LIBGPU_SYMS   := build/psyq/libgpu_externals.ld
 
 # libmcrd (Phase 8): 2 objects (LIBMCRD.o = the 55 LIBMCRD_OBJ_* + _card_* memcard I/O; USERFUNC.o), 2
 # non-adjacent blocks. Clean (.bss commons all recovered). NB: these are the libmcrd SDK objects; the
 # GAME's SaveLoadRoutine/Q#5 save logic is a separate Phase-12 item.
-LIBMCRD_ELF    := .run/obj40/libmcrd
+LIBMCRD_ELF    := cache/obj40/libmcrd
 LIBMCRD_OBJDIR := build/psyq/libmcrd
 LIBMCRD_SYMS   := build/psyq/libmcrd_externals.ld
 
 # libc2 (Phase 8): C stdlib, 17 objects, 2 blocks (16-obj main run libc2_1 + STRCAT.o libc2_2). Clean
 # (PRNT.o's printf-format jtbl resolves via NOLOAD .rodata).
-LIBC2_ELF    := .run/obj40/libc2
+LIBC2_ELF    := cache/obj40/libc2
 LIBC2_OBJDIR := build/psyq/libc2
 LIBC2_SYMS   := build/psyq/libc2_externals.ld
 
@@ -813,26 +816,26 @@ LIBC2_SYMS   := build/psyq/libc2_externals.ld
 # tools/gen_lib_subsegs.py). The integrate window 0x4787C..0x51804 restricts placement to 800b so it
 # sees 22 blocks (excludes the 5 deferred libgs-gap objects MTX_05/07/11/REG03/REG11; gsgap1/2/4/5 stay
 # stubs). Clean (no scattered .bss). stub list = libgte1..libgte22.
-LIBGTE_ELF    := .run/obj40/libgte
+LIBGTE_ELF    := cache/obj40/libgte
 LIBGTE_OBJDIR := build/psyq/libgte
 LIBGTE_SYMS   := build/psyq/libgte_externals.ld
 LIBGTE_STUBS  := libgte1,libgte2,libgte3,libgte4,libgte5,libgte6,libgte7,libgte8,libgte9,libgte10,libgte11,libgte12,libgte13,libgte14,libgte15,libgte16,libgte17,libgte18,libgte19,libgte20,libgte21,libgte22,libgte23,libgte24,libgte25,libgte26,libgte27,libgte28,libgte29,libgte30
 
 # Combined libspu+libsnd sound region (Phase 8; S78 #3/#4): the two SDK sound libs interleave in
-# 0x3A444..0x4239C so they link as one 63-object region (snd1..snd12). Curated dir .run/obj40/snd_used
+# 0x3A444..0x4239C so they link as one 63-object region (snd1..snd12). Curated dir cache/obj40/snd_used
 # built by tools/make_snd_used.py (3 addresses excluded as cross-object-common/false-positive stubs;
 # VM_F rejoined in S78 #4 via the link-prepare .bss split, cookbook §489). Window arg below.
-SND_ELF    := .run/obj40/snd_used
+SND_ELF    := cache/obj40/snd_used
 SND_OBJDIR := build/psyq/snd
 SND_SYMS   := build/psyq/snd_externals.ld
 SND_STUBS  := snd1,snd2,snd3,snd4,snd5,snd6,snd7,snd8,snd9,snd10,snd11,snd12
 
 # Combined libapi+libcard 800c2 region (Phase 8; S79 #5): 26 objects in 7 blocks (apicard1..7) tiling
-# 0x80061F38..0x80062888 with no game code left between them. Curated dir .run/obj42/apicard_used
+# 0x80061F38..0x80062888 with no game code left between them. Curated dir cache/obj42/apicard_used
 # (tools/make_apicard_used.py: libapi from tools/psyq/lib421 = 4.2, the EXE's real libapi; libcard 4.0).
 # Window 0x61F38..0x62888. The former 800c2/800c2_2/800c2_3 "game code" rows were FIRST.o / PAD.o /
 # PATCH.o+CHCLRPAD.o (libapi 4.2 C objects) — apicard5/6/7.
-APICARD_ELF    := .run/obj42/apicard_used
+APICARD_ELF    := cache/obj42/apicard_used
 APICARD_OBJDIR := build/psyq/apicard
 APICARD_SYMS   := build/psyq/apicard_externals.ld
 APICARD_STUBS  := apicard1,apicard2,apicard3,apicard4,apicard5,apicard6,apicard7
@@ -840,15 +843,15 @@ APICARD_STUBS  := apicard1,apicard2,apicard3,apicard4,apicard5,apicard6,apicard7
 # The libapi 4.2 + libpad 4.2.1 band (S78 #12 named it, S79 #13 found the archive, S79 #5 wired it):
 # 0x8005CE18..0x8005FC68 = 33 interleaved Sony objects, all byte-identical from tools/psyq/lib421
 # (SCE's 1998-02-26 "libpad.lib 4.2.1 for the DUAL SHOCK" patch + libapi.lib 4.2; ELF regenerated into
-# .run/obj42/{libapi42,libpad421} by psyq_lib_split.py + psyq-obj-parser — see docs/SETUP.md). Two raw
+# cache/obj42/{libapi42,libpad421} by psyq_lib_split.py + psyq-obj-parser — see docs/SETUP.md). Two raw
 # dirs, two calls, each windowed to its own objects and tiling its own stubs (libapi1/libapi2,
 # libpad1/libpad2). This was the src/800c3.c "REORDER_TUS island" — 129 hand-matched "C", 62 verbatim
 # bodies, 19 stubs incl. the four §332 "%lo-in-a-delay-slot walls": Sony code assembled in reorder mode.
-LIBAPI42_ELF    := .run/obj42/libapi42
+LIBAPI42_ELF    := cache/obj42/libapi42
 LIBAPI42_OBJDIR := build/psyq/libapi42
 LIBAPI42_SYMS   := build/psyq/libapi42_externals.ld
 LIBAPI42_STUBS  := libapi1,libapi2
-LIBPAD_ELF      := .run/obj42/libpad421
+LIBPAD_ELF      := cache/obj42/libpad421
 LIBPAD_OBJDIR   := build/psyq/libpad
 LIBPAD_SYMS     := build/psyq/libpad_externals.ld
 LIBPAD_STUBS    := libpad1,libpad2
@@ -1127,7 +1130,7 @@ $(WHALE_O0B_OBJS): CC1FLAGS := -quiet -O0 -G0 -mips1 -mcpu=3000 -mgas -msoft-flo
 O0_CLUSTER_OBJS := $(patsubst src/%.c,build/src/%.o,$(filter-out src/ov_SC01_077/ov_SC01_077_o0.c,$(wildcard src/ov_*/ov_*_o0.c)))
 $(O0_CLUSTER_OBJS): CC1FLAGS := -quiet -O0 -G0 -mips1 -mcpu=3000 -mgas -msoft-float -fgnu-linker
 
-# md_MAIN_011 IS AN ENTIRELY -O0 MODULE (P31 S59, census in .run/s59_o0/). All 21 functions in its
+# md_MAIN_011 IS AN ENTIRELY -O0 MODULE (P31 S59, census in scratch:s59_o0/). All 21 functions in its
 # single code subseg carry the -O0 frame-pointer prologue (`sw $fp` + `addu $fp,$sp,$zero`), the
 # .c is stub-only, and no -O0 glob matches `src/md_*/` at all — so its functions were unbankable no
 # matter how good a draft was, and the wave draw now refuses to draw them (build_wave_atlas's
@@ -1245,7 +1248,7 @@ JOBS ?= 16    # parallel binary builds/extracts (override: `make check-all JOBS=
 # extract-all: splat-split every binary. Seed `main` FIRST (serial) so the shared include/*.inc macros
 # (+ build/psyq) exist before the parallel fan-out; then extract the rest in parallel.
 extract-all:
-	@mkdir -p .run; : > .run/extract-all.txt
+	@mkdir -p cache; : > cache/extract-all.txt
 	# P33 B1: the payloads come from the user's disc — regenerate/verify extracted/ ONCE, serially,
 	# before anything reads it (a ~5 s no-op when the tree already matches the committed manifest).
 	$(MAKE) --no-print-directory disc-extract
@@ -1254,10 +1257,10 @@ extract-all:
 	# could sail through as green.
 	$(MAKE) --no-print-directory extract BINARY=main
 	echo "$(filter-out main,$(BINARIES))" | tr ' ' '\n' | xargs -P$(JOBS) -I{} sh -c \
-	  '$(MAKE) --no-print-directory extract BINARY={} >.run/extract.{}.log 2>&1 && echo "[ OK ] {}" || echo "[EXTRACT FAIL] {}"' \
-	  | tee .run/extract-all.txt
-	pass=$$(grep -c "^\[ OK \]" .run/extract-all.txt || true)
-	fail=$$(grep -c "^\[EXTRACT FAIL\]" .run/extract-all.txt || true)
+	  '$(MAKE) --no-print-directory extract BINARY={} >cache/extract.{}.log 2>&1 && echo "[ OK ] {}" || echo "[EXTRACT FAIL] {}"' \
+	  | tee cache/extract-all.txt
+	pass=$$(grep -c "^\[ OK \]" cache/extract-all.txt || true)
+	fail=$$(grep -c "^\[EXTRACT FAIL\]" cache/extract-all.txt || true)
 	want=$$(( $(words $(BINARIES)) - 1 ))
 	echo "extract-all: $$pass extracted, $$fail failed of $$want (+ main, serial)"
 	# Assert COVERAGE (pass == N-1), not the absence of a marker (R32) — `! grep -q "EXTRACT FAIL"`
@@ -1267,14 +1270,14 @@ extract-all:
 	fi
 
 check-all:
-	@mkdir -p .run; : > .run/check-all.txt
+	@mkdir -p cache; : > cache/check-all.txt
 	echo "$(BINARIES)" | tr ' ' '\n' | xargs -P$(JOBS) -I{} sh -c \
-	  '$(MAKE) --no-print-directory check BINARY={} >.run/check.{}.log 2>&1 && echo "[ OK ] {}" || { echo "[FAIL] {}"; tail -3 .run/check.{}.log >&2; }' \
-	  | tee .run/check-all.txt
+	  '$(MAKE) --no-print-directory check BINARY={} >cache/check.{}.log 2>&1 && echo "[ OK ] {}" || { echo "[FAIL] {}"; tail -3 cache/check.{}.log >&2; }' \
+	  | tee cache/check-all.txt
 	# `|| true`: grep -c EXITS 1 when the count is 0, and under `-e` a failing command substitution
 	# aborts the assignment — so the bare form would make check-all FAIL exactly when nothing failed.
-	pass=$$(grep -c "^\[ OK \]" .run/check-all.txt || true)
-	fail=$$(grep -c "^\[FAIL\]" .run/check-all.txt || true)
+	pass=$$(grep -c "^\[ OK \]" cache/check-all.txt || true)
+	fail=$$(grep -c "^\[FAIL\]" cache/check-all.txt || true)
 	want=$(words $(BINARIES))
 	echo "check-all: $$pass passed, $$fail failed of $$want"
 	# Assert COVERAGE (pass == N), not merely the absence of a failure marker (R32). `fail -eq 0`

@@ -15,7 +15,7 @@ const REPO = '/home/musashi/bfm-decomp'
 const ALL = typeof args === 'string' ? JSON.parse(args) : args
 const TARGETS = ALL.filter(t => t.sub)          // a banked target has no .s — drop it
 // The output dir is PARAMETERIZED (P30 S48). It used to be hardcoded per wave, so wave 5 wrote its
-// drafts into `.run/wave4/` — harmless only because the dirs are per-function. Pass {wave:"wave6"}
+// drafts into `cache/wave4/` — harmless only because the dirs are per-function. Pass {wave:"wave6"}
 // on any target; it defaults to `wave` so a missing field can never silently reuse a prior wave's.
 const WAVE = (ALL.find(t => t.wave) || {}).wave || 'wave'
 
@@ -48,7 +48,7 @@ function crackPrompt(t) {
   const priorBlock = t.prior ? `
 ⚡ A PREVIOUS AGENT ALREADY ATTEMPTED THIS FUNCTION. Read its notes FIRST — they contain the body
 shape, the idioms it proved load-bearing, and the EXACT residual it could not close:
-  cd ${REPO} && python3 -c "import json;print(json.load(open('.run/jr48/prior_notes.json'))['${t.name}'])"
+  cd ${REPO} && python3 -c "import json;print(json.load(open('cache/jr48/prior_notes.json'))['${t.name}'])"
 Treat it as a strong prior from a peer, NOT as gospel: its claims about what is load-bearing are
 reconstructions. If a note contradicts what you measure, the measurement wins — and say so. Two
 wave-5 agents found their predecessor's file/line citations WRONG while its idioms were RIGHT —
@@ -72,8 +72,8 @@ ${priorBlock}
 WHY IT MATTERS: zero-crack sibling family — this ONE exemplar templates to ${t.reach - 1} more binaries mechanically.
 
 OUTPUT DISCIPLINE (a previous wave lost 21 verified drafts to a shared directory):
-- Your ONLY output dir is ${REPO}/.run/${WAVE}/${t.name}/ — create it, work there.
-- Final draft MUST be exactly ${REPO}/.run/${WAVE}/${t.name}/${t.name}.c
+- Your ONLY output dir is ${REPO}/cache/${WAVE}/${t.name}/ — create it, work there.
+- Final draft MUST be exactly ${REPO}/cache/${WAVE}/${t.name}/${t.name}.c
 - NEVER delete, move or modify ANY file outside your own directory. No \`rm\` outside it, ever.
   Sibling agents are working in adjacent directories RIGHT NOW.
 - Do NOT clean up at the end. Leave everything in place.
@@ -84,7 +84,7 @@ METHOD:
    the .s, grep already-matched C in src/ for the same shape. Highest-value hits are IN THE
    DESTINATION TU ITSELF — an already-matched caller often gives the exact signature, and the host TU
    fixes every symbol type for free. Read the destination TU before any cross-overlay grep.
-2. A Ghidra seed may exist at .run/ghidra_c/${t.name}.c — VERIFY it is for THIS address before trusting it.
+2. A Ghidra seed may exist at cache/ghidra_c/${t.name}.c — VERIFY it is for THIS address before trusting it.
 3. Cookbook — READ THESE FOUR BLOCKS, they are this campaign's own harvest and the most relevant
    knowledge in the file (~100 entries banked over the last four waves):
      §160a/b/c and §161a/b/c — the base idioms.
@@ -106,7 +106,7 @@ METHOD:
        spelling at any scope helps — cast the call site (§17a-1/§161c).
    Search these before inventing a mechanism: of 190 laws the last waves claimed as new, 57% were
    already here or did not survive scrutiny.
-4. Iterate: cd ${REPO} && python3 tools/match_one.py ${t.name} --c .run/${WAVE}/${t.name}/${t.name}.c --asm-subdir ${t.sub}
+4. Iterate: cd ${REPO} && python3 tools/match_one.py ${t.name} --c cache/${WAVE}/${t.name}/${t.name}.c --asm-subdir ${t.sub}
 5. On MATCH: run sha1sum on the draft, report it, and STOP.
 
 RULES: gcc-2.7.2 emits no \`error:\` prefix — read the raw compiler text; "no diagnostic" never means

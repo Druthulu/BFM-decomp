@@ -2,7 +2,7 @@
 """recover_route.py — given a gate's DROP verdict, name the tool that actually applies. (P31 S77)
 
 WHY THIS EXISTS, WITH THE MEASUREMENT.  `gate_main` writes every dropped draft to
-`.run/gate_main_dropped.json` and then prints ONE chain for all of them:
+`cache/gate_main_dropped.json` and then prints ONE chain for all of them:
 
     tools/fix_arity_callers.py --apply --any-proto --funcs <all dropped> ...
     tools/cast_self_callers.py --binary main --funcs <same> ...
@@ -33,7 +33,7 @@ REFUSALS COME FIRST (R43/R61a).  A verbatim draft and a NEAR are not declaration
 routing them to a declaration tool wastes a clean rebuild to learn what two cheap checks already
 know.
 
-    tools/recover_route.py .run/gate_main_dropped.json --drafts .run/<wave>/<arm>
+    tools/recover_route.py cache/gate_main_dropped.json --drafts cache/<wave>/<arm>
     tools/recover_route.py --fn func_X --symbol D_Y --kept "..." --this "..."
 """
 import argparse
@@ -95,11 +95,11 @@ def route(fn, symbol, kept='', this='', draft=None, binary='main', tu=None):
     if kind == SELF:
         cmds = [
             "tools/cast_self_callers.py --binary %s --funcs %s --drafts %s --sync-decls --apply "
-            "--journal .run/<id>/cast.json" % (binary, fn, d),
+            "--journal cache/<id>/cast.json" % (binary, fn, d),
             "make check BINARY=%s     # LAW 1: byte-neutral with NO draft substituted" % binary,
             "git commit               # the gate checks out the TUs / pins a worktree",
             "tools/gate_main.py <slate> --apply",
-            "tools/cast_self_callers.py --undo-journal .run/<id>/cast.json --keep <banked>",
+            "tools/cast_self_callers.py --undo-journal cache/<id>/cast.json --keep <banked>",
         ]
         why = ("the clash names the function being banked, so the CALL SITES must change too — "
                "this is the only class §378 covers, and it banked 16 of 16 in S77 (§477).")
@@ -129,7 +129,7 @@ def route(fn, symbol, kept='', this='', draft=None, binary='main', tu=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("dropped", nargs="?", default=".run/gate_main_dropped.json")
+    ap.add_argument("dropped", nargs="?", default="cache/gate_main_dropped.json")
     ap.add_argument("--drafts", default=None, help="dir holding <fn>.c, so the refusal checks can run")
     ap.add_argument("--binary", default="main")
     ap.add_argument("--fn"); ap.add_argument("--symbol")

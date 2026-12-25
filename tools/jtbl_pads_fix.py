@@ -95,7 +95,8 @@ def build_sha(binary):
             os.remove(os.path.join(REPO, obj) if not os.path.isabs(obj) else obj)
         except OSError:
             pass
-    r = sh(f"flock .run/auto/gate.{binary}.lock make build BINARY={binary}")
+    os.makedirs(os.path.join(REPO, "cache/auto"), exist_ok=True)
+    r = sh(f"flock cache/auto/gate.{binary}.lock make build BINARY={binary}")
     if r.returncode != 0 or not os.path.exists(out):
         return None, (r.stdout or "") + (r.stderr or "")
     return sh(f"sha1sum build/{binary}/{binary}").stdout.split()[0], ""

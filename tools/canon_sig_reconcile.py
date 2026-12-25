@@ -46,8 +46,8 @@ The whole-binary harvest_verify byte-gate remains the sole arbiter (G3/P9) — a
 reconcile simply fails to bank.
 
 Usage:
-  tools/canon_sig_reconcile.py --fn func_8013B274 --draft .run/drafts-t5-batch2/func_8013B274.c \
-      --out .run/t5b2-recon/func_8013B274.c --tu src/ov_SC01_077/ov_SC01_077_a.c \
+  tools/canon_sig_reconcile.py --fn func_8013B274 --draft cache/drafts-t5-batch2/func_8013B274.c \
+      --out cache/t5b2-recon/func_8013B274.c --tu src/ov_SC01_077/ov_SC01_077_a.c \
       [--sig 'void func_8013B274(s32 a0, s32 a1, void *a2)']
 """
 import re, os, argparse, subprocess, importlib.util

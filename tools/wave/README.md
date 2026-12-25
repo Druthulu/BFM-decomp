@@ -5,14 +5,14 @@ paid for in real failures. Invoke with `Workflow({scriptPath: "tools/wave/crack_
 where each arg is `{name, binary, sub, nins, reach, jr, model, prior}`.
 
 **Contracts it encodes — do not drop these when editing:**
-* **Per-agent output dir** `.run/waveN/<fn>/`, and "never delete or modify anything outside your own
+* **Per-agent output dir** `cache/waveN/<fn>/`, and "never delete or modify anything outside your own
   directory, do not clean up". Wave 2 shared one directory and later agents deleted earlier agents'
   drafts: 21 adversarially-VERIFIED cracks vanished. (They were all recovered from the run
   transcripts by `tools/recover_drafts.py` — but only because the transcript is the backup.)
 * **The verifier re-runs `sha1sum` LAST**, after the gate, and reports it separately, so a draft that
   vanishes mid-run is DETECTED rather than trusted.
 * **Prior-notes seeding.** A target that previously failed is re-run WITH ITS PREDECESSOR'S MEASURED
-  RESIDUAL (`.run/jr48/prior_notes.json`). Measured 7/9 (wave 3) and 10/12 (wave 4). NEAR is a cheap
+  RESIDUAL (`cache/jr48/prior_notes.json`). Measured 7/9 (wave 3) and 10/12 (wave 4). NEAR is a cheap
   RESUMABLE state, not a write-off.
 * **The cookbook citation list must name every banked block** (§160-§164 today). Idioms are harvested
   after every wave precisely so the NEXT wave's agents start with them; a stale citation list silently
@@ -26,7 +26,7 @@ where each arg is `{name, binary, sub, nins, reach, jr, model, prior}`.
 
 Cheap-tier companion to `crack_wave.js` for the COUSIN tier (cookbook §168): members that differ
 from an already-matched body by ≤3 blocks / ≤6 tokens (`family_cousins.py --adapt-cards` →
-`.run/adapt_cards.json`). The prompt is an EDIT contract, not a crack: copy the seed body, take the
+`cache/adapt_cards.json`). The prompt is an EDIT contract, not a crack: copy the seed body, take the
 symbol surface from the TARGET .s, apply the minimal semantic edit the measured diff implies
 (usually a constant whose value is readable in the card's member words), iterate under match_one.
 Same paid-for contracts as crack_wave: per-agent dirs, sha1-last verify, UNVERIFIED ≠ refuted,

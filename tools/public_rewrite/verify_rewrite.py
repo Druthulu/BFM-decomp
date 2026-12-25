@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """verify_rewrite.py — the pairwise proof that the rewrite changed ONLY what it was told to (P33 C5).
 
-    tools/public_rewrite/verify_rewrite.py [--old ~/bfm-decomp] [--new .run/public_rewrite/repo.git]
+    tools/public_rewrite/verify_rewrite.py [--old ~/bfm-decomp] [--new cache/public_rewrite/repo.git]
 
 For every (old, new) pair in the clone's filter-repo commit-map (old commits read from the ORIGINAL repo — the clone
 has gc'd them away; new commits from the clone):
@@ -53,7 +53,9 @@ def main(argv):
     cmap = commit_map(new_repo)
     pruned = {o for o, n in cmap.items() if n == C.ZEROS}
     prefixes, globs = C.purge_rules()
-    rom_ids = set(C.ROM_IDS_FILE.read_text().split()) if C.ROM_IDS_FILE.exists() else set()
+    if not C.ROM_IDS_FILE.exists():
+        C.die(f"{C.ROM_IDS_FILE} missing — run tools/public_rewrite/gate_scan.py first")
+    rom_ids = set(C.ROM_IDS_FILE.read_text().split())
     personal = set(C.personal_emails_from_mailmap())
     s = scrub.Scrubber()
     cf_old, cf_new = C.CatFile(old_repo), C.CatFile(new_repo)

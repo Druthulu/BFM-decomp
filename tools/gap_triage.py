@@ -15,7 +15,7 @@ Deliberately dumb: term overlap, no embeddings, no model. It is a retrieval aid 
 is a bad suggestion the reader ignores, not a refusal that discards work (R39).
 
 Usage:
-  gap_triage.py .run/wave_y_gaps.json [--top 3] [--out .run/wave_y_gap_triage.json]
+  gap_triage.py cache/wave_y_gaps.json [--top 3] [--out cache/wave_y_gap_triage.json]
 """
 import argparse, collections, json, os, re, sys
 

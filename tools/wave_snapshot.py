@@ -22,9 +22,9 @@ WHAT IT GUARANTEES (and what it does not):
       short wave (a wave that quietly drops targets looks identical to a low close-rate).
 
 USAGE
-    python3 tools/wave_snapshot.py --targets .run/s45p5/args_wave4.json --out .run/wave4
-    -> .run/wave4/asm/<bin>/nonmatchings/<bin>/<fn>.s  + .run/wave4/MANIFEST.sha1
-    then point the wave prompt's --asm-subdir at .run/wave4/asm/<bin>/nonmatchings/<bin>
+    python3 tools/wave_snapshot.py --targets cache/s45p5/args_wave4.json --out cache/wave4
+    -> cache/wave4/asm/<bin>/nonmatchings/<bin>/<fn>.s  + cache/wave4/MANIFEST.sha1
+    then point the wave prompt's --asm-subdir at cache/wave4/asm/<bin>/nonmatchings/<bin>
 """
 import argparse
 import glob
@@ -47,7 +47,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--targets', required=True,
                     help='JSON list of {name, source} (the wave args file)')
-    ap.add_argument('--out', required=True, help='snapshot dir, e.g. .run/wave4')
+    ap.add_argument('--out', required=True, help='snapshot dir, e.g. cache/wave4')
     ap.add_argument('--asm-root', default='asm')
     ap.add_argument('--allow-missing', action='store_true',
                     help='downgrade the R32 coverage assertion to a warning')

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # tools/ghidra_rebuild.sh <program> [--proof] [--keep]
 #
-# Rebuild ONE Ghidra program FROM TEXT + the disc, in a scratch project (.run/ghidra_rebuild/proj), and
+# Rebuild ONE Ghidra program FROM TEXT + the disc, in a scratch project (cache/ghidra_rebuild/proj), and
 # prove it: the committed config/ghidra/<program>.jsonl (ExportAnnotations.java's delta format) is the
 # hand-authored RE work; everything else — the bytes, auto-analysis, the function set, the names — comes
 # from the extracted payload, Ghidra, the built ELF and the splat symbol files. P33 B5; makes the Ghidra
@@ -12,12 +12,12 @@
 #               own registry, R33), + auto-analysis + ImportPsyqGdt.java (the psyq400 types).
 #   2. functions DefineFunctions.java from the built ELF's text symbols (splat's validated boundaries).
 #   3. symbols  ApplySymbols.java with the binary's splat symbol files (the yaml's symbol_addrs_path).
-#   4. baseline ExportAnnotations.java -> .run/ghidra_rebuild/<program>.baseline.jsonl   (nothing hand-made yet)
+#   4. baseline ExportAnnotations.java -> cache/ghidra_rebuild/<program>.baseline.jsonl   (nothing hand-made yet)
 #   5. import   ImportAnnotations.java config/ghidra/<program>.jsonl   (when the file exists; + config/ghidra/types/<program>.jsonl,
 #               merged in export order by tools/ghidra_types.py merge -> $SCR/<program>.merged.jsonl, P41 T7)
-#   6. export   -> .run/ghidra_rebuild/<program>.after.jsonl; delta(after, baseline) -> <program>.delta.jsonl
+#   6. export   -> cache/ghidra_rebuild/<program>.after.jsonl; delta(after, baseline) -> <program>.delta.jsonl
 #   --proof     cmp <program>.delta.jsonl <the imported file> -> "PROOF PASS" (exit 0) or FAIL (exit 1).
-#   Without a committed file, step 5 is skipped and the delta of the LIVE export (.run/ghidra_export/<program>.jsonl,
+#   Without a committed file, step 5 is skipped and the delta of the LIVE export (cache/ghidra_export/<program>.jsonl,
 #   from tools/ghidra_export_annotations.sh) against the baseline is written to <program>.candidate.jsonl — the
 #   file to review and commit as config/ghidra/<program>.jsonl.
 #
@@ -34,12 +34,12 @@ GHIDRA="${GHIDRA_INSTALL_DIR:-$HOME/ghidra_12.1_PUBLIC}"
 HEADLESS="$GHIDRA/support/analyzeHeadless"
 SCRIPTS="$REPO/tools/ghidra_scripts"
 GDT="${PSYQ_GDT:-$GHIDRA/Ghidra/Extensions/ghidra_psx_ldr/data/psyq400.gdt}"
-SCR="$REPO/.run/ghidra_rebuild"          # exports, deltas, function lists (plain files)
+SCR="$REPO/cache/ghidra_rebuild"          # exports, deltas, function lists (plain files)
 # Ghidra refuses a project path with a component starting with '.', so the scratch PROJECT lives under
 # the gitignored build/ tree (wiped by `make clean`, which is the right lifetime for it).
 PROJ_DIR="$REPO/build/ghidra_rebuild/proj"; PROJ="bfm"; STAGEDIR="$REPO/build/ghidra_rebuild"
 CONF="$REPO/config/ghidra/$PROG.jsonl"
-LIVE="$REPO/.run/ghidra_export/$PROG.jsonl"
+LIVE="$REPO/cache/ghidra_export/$PROG.jsonl"
 say() { printf 'rebuild[%s]: %s\n' "$PROG" "$*"; }
 die() { printf 'rebuild[%s]: %s\n' "$PROG" "$*" >&2; exit 1; }
 [ -x "$HEADLESS" ] || die "no analyzeHeadless at $HEADLESS (GHIDRA_INSTALL_DIR)"

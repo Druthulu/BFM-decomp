@@ -61,28 +61,29 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cache_data import need                     # noqa: E402
 import parallel_gate as PG                      # worktree provisioning — reused, never re-derived
 
 REPO = PG.REPO
 PY = PG.PY
-WT_ROOT = os.path.join(REPO, ".run/gmp")
-LOCK = os.path.join(REPO, ".run/auto/gate.main.parallel.lock")
+WT_ROOT = os.path.join(REPO, "cache/gmp")
+LOCK = os.path.join(REPO, "cache/auto/gate.main.parallel.lock")
 
 # main's own asm subtree: what `make extract BINARY=main` WRITES, and therefore what a worker may
 # not share. Everything else under asm/ belongs to the 214 overlays and is read-only here.
 MAIN_ASM_DIRS = ("nonmatchings", "data")
 
-# Read-only gitignored inputs the BUILD resolves through .run/. A fresh worktree has none of them,
+# Read-only gitignored inputs the BUILD resolves through cache/. A fresh worktree has none of them,
 # and their absence does not fail loudly — it makes carve owners read UNOWNED, which surfaces as a
 # refusal attributed to the draft (measured twice: P31 S69 and again S74, five sessions apart,
 # because two provisioners kept no shared list). Copy the small ones; a copy cannot be written back
-# through, and this list is exactly the set the Makefile itself names (`grep -o '\.run/[^ ]*'`).
+# through, and this list is exactly the set the Makefile itself names (`grep -o 'cache/[^ ]*'`).
 RUN_INPUT_GLOBS = ("sig.*.jsonl", "sig-modules.txt", "sig-overlays.txt", "seeds.*.txt",
                    "atlas.json", "banked_func_*.json", "fuel_manifest.json")
 
 # THE SDK OBJECT TREE, and the reason the first negative control failed. `psyq_integrate` links the
 # real PsyQ objects in place of the libcd/libgs/libetc/libgpu/libmcrd asm stubs, reading them from
-# `.run/obj40/` — 11 MB, gitignored, SDK-derived, absent in a fresh worktree. The Makefile calls the
+# `cache/obj40/` — 11 MB, gitignored, SDK-derived, absent in a fresh worktree. The Makefile calls the
 # integration "conditional ... a fresh clone without them builds byte-identically via the stubs",
 # and that is NO LONGER TRUE for main: src/800_c.c is decompiled C that CALLS `CdReadyCallback`, so
 # without the objects the link fails outright rather than falling back. Measured here — the control
@@ -98,10 +99,10 @@ def log(msg):
 def provision(idx, pin):
     """A worktree that can run main's FULL extract+build without touching the shared tree."""
     # make_worktree reads parallel_gate's MODULE-LEVEL WT_ROOT, so calling it unqualified would
-    # place our worktrees in `.run/pgate/wt<i>` — the same slots parallel_gate reuses, silently
+    # place our worktrees in `cache/pgate/wt<i>` — the same slots parallel_gate reuses, silently
     # destroying a concurrent overlay fan-out's tree (`git worktree remove --force` is its first
     # act). Point it at our own root for the duration. Measured: the first run of this tool put
-    # its worktree in .run/pgate/wt0 while claiming .run/gmp/wt0 in its own logs.
+    # its worktree in cache/pgate/wt0 while claiming cache/gmp/wt0 in its own logs.
     _saved, PG.WT_ROOT = PG.WT_ROOT, WT_ROOT
     try:
         wt = PG.make_worktree(idx, pin)
@@ -123,17 +124,19 @@ def provision(idx, pin):
         else:
             os.symlink(s, d)                                                # read-only overlay asm
 
-    # 2. The .run/ read-only inputs (see RUN_INPUT_GLOBS). The worker writes its OWN .run files
-    #    (its progress journal, its preserved red images), so .run itself stays a real directory.
+    # 2. The cache/ read-only inputs (see RUN_INPUT_GLOBS). The worker writes its OWN cache files
+    #    (its progress journal, its preserved red images), so cache itself stays a real directory.
     import glob as _glob
-    os.makedirs(os.path.join(wt, ".run"), exist_ok=True)
+    need(os.path.join(REPO, "cache/obj40"), "tools/fetch_psyq.sh")
+    need(os.path.join(REPO, "cache/sig.*.jsonl"), "make sig-all")
+    os.makedirs(os.path.join(wt, "cache"), exist_ok=True)
     for pat in RUN_INPUT_GLOBS:
-        for s in _glob.glob(os.path.join(REPO, ".run", pat)):
-            d = os.path.join(wt, ".run", os.path.basename(s))
+        for s in _glob.glob(os.path.join(REPO, "cache", pat)):
+            d = os.path.join(wt, "cache", os.path.basename(s))
             if not os.path.lexists(d) and os.path.isfile(s):
                 shutil.copy2(s, d)
     for sub in RUN_INPUT_DIRS:
-        s, d = os.path.join(REPO, ".run", sub), os.path.join(wt, ".run", sub)
+        s, d = os.path.join(REPO, "cache", sub), os.path.join(wt, "cache", sub)
         if os.path.isdir(s) and not os.path.lexists(d):
             os.symlink(s, d)
 
@@ -165,7 +168,7 @@ def assert_isolated(wt):
 def run_worker(wt, chunk, slate_path, logpath, timeout, jobs_inner):
     """Run the REAL gate_main inside `wt` over `chunk`. Returns the set of fns it proved."""
     os.makedirs(os.path.dirname(logpath), exist_ok=True)
-    # Absolute draft paths: drafts live under .run/ (gitignored), so a worktree has none of them.
+    # Absolute draft paths: drafts live under cache/ (gitignored), so a worktree has none of them.
     # They are read-only inputs, so pointing at the main tree's copy is correct.
     payload = []
     for e in chunk:
@@ -195,13 +198,13 @@ def run_worker(wt, chunk, slate_path, logpath, timeout, jobs_inner):
     # verified is GONE from src/; that stub-absence oracle is the project's bank oracle everywhere.
     # A timeout is not a total loss: the progress journal holds every verdict already proven.
     proven = set()
-    banked = os.path.join(wt, ".run/gate_main_banked.json")
+    banked = os.path.join(wt, "cache/gate_main_banked.json")
     if os.path.exists(banked):
         try:
             proven |= set(json.load(open(banked)))
         except (ValueError, OSError):
             pass
-    prog = os.path.join(wt, ".run/gate_main_progress.json")
+    prog = os.path.join(wt, "cache/gate_main_progress.json")
     if os.path.exists(prog):
         try:
             proven |= {g["fn"] for g in json.load(open(prog)).get("good", [])}
@@ -215,7 +218,7 @@ def negative_control(pin, jobs_inner):
     log("negative control: provisioning one worktree and building main with NO draft substituted")
     wt = provision(0, pin)
     assert_isolated(wt)
-    logp = os.path.join(REPO, ".run/gmp/negctl.log")
+    logp = os.path.join(REPO, "cache/gmp/negctl.log")
     os.makedirs(os.path.dirname(logp), exist_ok=True)
     cmd = [PY, os.path.join(wt, "tools/gate_main.py"), "--assert-baseline"]
     with open(logp, "w") as lf:
@@ -282,7 +285,7 @@ def main():
     log(f"slate {len(slate)} -> {n} chunk(s) of ~{len(chunks[0])}, {inner} make-jobs each, "
         f"pinned at {pin[:9]}")
 
-    outdir = os.path.join(REPO, ".run/gmp")
+    outdir = os.path.join(REPO, "cache/gmp")
     os.makedirs(outdir, exist_ok=True)
     wts = []
     for i in range(n):
@@ -305,7 +308,7 @@ def main():
                 log(f"worker {i} RAISED {e!r} — its chunk is undecided, not rejected")
                 got = set()
             proven |= got
-            log(f"worker {i} done: {len(got)} proven  (log .run/gmp/wt{i}.log)")
+            log(f"worker {i} done: {len(got)} proven  (log cache/gmp/wt{i}.log)")
 
     log(f"discovery finished in {time.time()-t0:.0f}s — {len(proven)} of {len(slate)} proven "
         f"in isolation")

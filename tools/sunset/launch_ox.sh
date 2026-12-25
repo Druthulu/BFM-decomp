@@ -14,14 +14,17 @@ export MODEL=stealth/ox-alpha
 # with room for the reasoning preamble.
 export MAXTOK=8000
 export MAX_429=10   # ride out provider bursts: ~14 min of backoff before a call is abandoned
-mkdir -p .run/wave_$TAG
+for f in cache/wave_${TAG}_cards.json cache/wave_${TAG}_targets.0.json; do
+  [ -f "$f" ] || { echo "launch_ox: $f is missing. Draw the wave: tools/build_wave_atlas.py, then tools/ox_campaign.py shards it" >&2; exit 1; }
+done
+mkdir -p cache/wave_$TAG
 for ((i=0;i<N;i++)); do
   .venv/bin/python -u tools/api_agent.py \
-      --targets .run/wave_${TAG}_targets.$i.json \
-      --cards   .run/wave_${TAG}_cards.json \
-      --out     .run/wave_$TAG/shard$i \
+      --targets cache/wave_${TAG}_targets.$i.json \
+      --cards   cache/wave_${TAG}_cards.json \
+      --out     cache/wave_$TAG/shard$i \
       --max-turns 24 --max-cost 1.0 --max-cost-per-fn 0.15 \
-      > .run/wave_$TAG/shard$i.log 2>&1 &
+      > cache/wave_$TAG/shard$i.log 2>&1 &
 done
 wait
 echo "WAVE $TAG: ALL $N SHARDS DONE"

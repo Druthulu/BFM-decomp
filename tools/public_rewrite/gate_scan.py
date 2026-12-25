@@ -14,7 +14,7 @@ Four checks, every one derived (R33) from the repo's own declarations:
      PsyQ `LIB\\x01` / `LNK\\x02` magics. The signature bytes come from the extracted payloads on disk (refused if absent
      — a scan that silently skips a check is not a gate, R32);
   4. SIZE — any blob > 50 MiB.
-`--emit-ids FILE` (default .run/public_rewrite/rom_blob_ids.txt) writes the blob ids that must die everywhere:
+`--emit-ids FILE` (default cache/public_rewrite/rom_blob_ids.txt) writes the blob ids that must die everywhere:
 content/signature hits ∪ every blob that ever sat under a purge path (`git log --raw`), for `--strip-blobs-with-ids`.
 `--expect-fail EXPECTED.txt` is the R39 NEGATIVE CONTROL: lines `<purge rule>\\t<min offending paths>`; exit 0 only when
 every listed rule has at least that many offending paths AND no content/signature/size offender sits outside the purge

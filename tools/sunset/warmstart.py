@@ -13,7 +13,7 @@ Modes:
       seed draft (family_remap.symbol_map — refuses on reloc-count mismatch) and STREAM-CLASSIFY
       member-vs-seed with ZERO compiles (both are ground-truth bytes); enqueue only
       bucket==permuter or LENGTH-DRIFT |Δ|<=2.
-  --lenmiss   ingest .run/lenmiss/permuter.json (T8's |Δ|<=2 clean-drift route, drafts already
+  --lenmiss   ingest cache/lenmiss/permuter.json (T8's |Δ|<=2 clean-drift route, drafts already
       on disk) as warmstart backlog records.
 
 The whole-binary byte-gate remains the arbiter; a wrong enqueue costs grinder CPU, never a byte.
@@ -23,6 +23,7 @@ import argparse, json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import backlog
 import corpus
+from cache_data import need
 import family_remap as FR
 import family_cousins as FC
 import aprop_autodraft as APD
@@ -66,7 +67,7 @@ def enqueue(rec, dry):
 
 
 def from_banked(fns, binary, outdir, dry):
-    fam = json.load(open(".run/family_hseq.json"))["families"]
+    fam = json.load(open(need("cache/family_hseq.json", "tools/family_hseq.py")))["families"]
     by_hs = {}
     sig = corpus.sig(binary)
     n_enq = n_ref = 0
@@ -132,7 +133,7 @@ def from_banked(fns, binary, outdir, dry):
 
 
 def from_lenmiss(dry):
-    rows = json.load(open(".run/lenmiss/permuter.json"))
+    rows = json.load(open(need("cache/lenmiss/permuter.json", "tools/sunset/lenmiss_route.py")))
     n = 0
     for r in rows:
         enqueue({"name": r["fn"], "binary": r["binary"], "status": "near",
@@ -149,7 +150,7 @@ def main():
     ap.add_argument("--from-banked", default=None, help="comma-separated banked fn names")
     ap.add_argument("--binary", default=None)
     ap.add_argument("--lenmiss", action="store_true")
-    ap.add_argument("--outdir", default=".run/warmstart")
+    ap.add_argument("--outdir", default="cache/warmstart")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
     if a.lenmiss:

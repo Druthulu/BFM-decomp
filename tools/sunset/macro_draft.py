@@ -20,7 +20,7 @@ VERBATIM IS THE POINT. The draft is evidence, not a rewrite: nothing is reformat
 "cleaned up". If this file ever starts editing the body it stops being byte-truth (R33/R35).
 
 Usage:
-  tools/macro_draft.py --fn guess_StepPairSequence [--out .run/draft.c]     # default: .run/macro_draft_<fn>.c
+  tools/macro_draft.py --fn guess_StepPairSequence [--out cache/draft.c]     # default: cache/macro_draft_<fn>.c
 """
 import argparse, os, re, sys, textwrap
 
@@ -66,7 +66,7 @@ def main():
               file=sys.stderr)
         return 2
 
-    out = a.out or os.path.join(REPO, ".run", f"macro_draft_{a.fn}.c")
+    out = a.out or os.path.join(REPO, "cache", f"macro_draft_{a.fn}.c")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w") as f:
         f.write(f'/* verbatim body of DEFINE_{a.fn}() — {a.header} lines {lo}-{hi} */\n')

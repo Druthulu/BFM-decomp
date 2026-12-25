@@ -50,10 +50,11 @@ def build_with(entries):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('slate')
-    ap.add_argument('--out', default='.run/bisect_good.json')
+    ap.add_argument('--out', default='cache/bisect_good.json')
     ap.add_argument('--max-steps', type=int, default=40)
     a = ap.parse_args()
 
+    os.makedirs("cache", exist_ok=True)
     slate = json.load(open(a.slate))
     kept, dropped = gm.resolve_conflicts(slate)
     say(f'slate {len(slate)} -> {len(kept)} compatible ({len(dropped)} dropped by conflict check)')

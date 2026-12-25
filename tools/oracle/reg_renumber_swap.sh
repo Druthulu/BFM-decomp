@@ -15,8 +15,9 @@
 # usage: swap_oracle.sh <hardA> <hardB>      (MIPS: v0=2 v1=3 a0=4 a1=5 a2=6 a3=7)
 set -u
 REPO=/home/musashi/bfm-decomp
-D=$REPO/.run/giants/fable_cd4/dumps_o734
+D=$REPO/cache/giants/fable_cd4/dumps_o734
 A=$1; B=$2
+[ -d "$D" ] || { echo "reg_renumber_swap: $D is missing. Rebuild it: tools/cc1_dumps.sh <draft.c> <tag>, then point D at its dumps" >&2; exit 1; }
 cd "$D" || exit 1
 
 cat > swap_${A}_${B}.gdb <<EOF

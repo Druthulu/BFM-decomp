@@ -29,7 +29,7 @@ closeness 5 / 36 ins under maspsx, closeness 2 / 35 ins under reorder — the wh
 the oracle, not the compiler.
 Measured on func_80061FA8 (target 103 ins): pinned 57 diffs/106 ins; bypass+-O2 0 diffs/103 ins.
 
-Promoted verbatim from .run/wave_p31r/oracle61.py because a cookbook section may not cite evidence
+Promoted verbatim from scratch:wave_p31r/oracle61.py because a cookbook section may not cite evidence
 that lives under a gitignored path (the verifier that found this flagged exactly that).
 """
 """Byte-exact oracle for the 0x8005D000-0x80062600 PsyQ island: cpp -> cc1 -> (move->addu) -> as -O2.
@@ -42,7 +42,7 @@ CPPFLAGS='-lang-c -Iinclude -undef -Wall -fno-builtin -Dmips -D__GNUC__=2 -D__OP
 CC1FLAGS='-quiet -O2 -G0 -mips1 -mcpu=3000 -mgas -msoft-float -fgnu-linker'.split()
 ASFLAGS='-Iinclude -march=r3000 -mtune=r3000 -no-pad-sections -O2 -G0'.split()
 cfile,fn,sub=sys.argv[1],sys.argv[2],sys.argv[3]
-wd='.run/match/oracle61'; os.makedirs(wd,exist_ok=True)
+wd='cache/match/oracle61'; os.makedirs(wd,exist_ok=True)
 s=masked_diff.strip_scalar_typedefs(open(cfile).read())
 if '#include "common.h"' not in s: s='#include "common.h"\n'+s
 open(wd+'/t.c','w').write(s)

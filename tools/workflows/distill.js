@@ -7,7 +7,7 @@ export const meta = {
 // args = { draftsDir, verified: [fn,...] }  (verified = the fns the byte-gate banked this wave)
 // Returns { appended: bool, idiom: string|null, note: string }.
 const A = typeof args === 'string' ? JSON.parse(args) : (args || {})
-const draftsDir = A.draftsDir || '.run/drafts-wave'
+const draftsDir = A.draftsDir || 'cache/drafts-wave'
 const verified = A.verified || []
 if (!verified.length) { log('distill: no banked matches this wave — nothing to distill'); return { appended: false, idiom: null, note: 'no banks' } }
 

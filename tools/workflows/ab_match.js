@@ -7,7 +7,7 @@ export const meta = {
 }
 
 // args = { targets:[{name,addr,nins,class,asm,ghidra_c,prior_stuck?,prior_closeness?}],
-//          baseDir?:'.run/ab-exp', arms?:[{id,model,effort}] }
+//          baseDir?:'cache/ab-exp', arms?:[{id,model,effort}] }
 // Returns { baseDir, arms, n, byArm:{<id>:{drafted,match,near,fail}}, results:[{fn,arm,status,closeness,klass,where_stuck}] }.
 
 const DRAFT_SCHEMA = {
@@ -92,7 +92,7 @@ almost always banks. Be rigorous; never fabricate a MATCH you didn't observe.`
 // args may arrive as a JSON-encoded string (harness serialization) — parse robustly.
 const A = typeof args === 'string' ? JSON.parse(args) : (args || {})
 const targets = A.targets || []
-const baseDir = A.baseDir || '.run/ab-exp'
+const baseDir = A.baseDir || 'cache/ab-exp'
 const arms = A.arms || [
   { id: 'opus', model: 'opus', effort: 'xhigh' },
   { id: 'haiku', model: 'haiku', effort: 'high' },

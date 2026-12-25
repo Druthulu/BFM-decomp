@@ -7,9 +7,18 @@ set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"   # P33 B5: repo-relative, no $HOME/bfm-decomp assumption
 
 PORT="8080"
-RUNDIR="$REPO/.run"
+RUNDIR="$REPO/cache"
 LOG="$RUNDIR/ghidra-mcp.log"
 STOPREQ="${BFM_MCP_STOPREQ:-$RUNDIR/mcp-stop.req}"
+# A live server watches the stopreq path it was STARTED with and logs to its own stdout file: take both from the running
+# process, so a server started with other paths (another default, BFM_MCP_STOPREQ) stops cleanly too.
+for p in $(pgrep -f "BfmMcpServer[.]java.* port=$PORT "); do
+  req=$(tr '\0' '\n' < "/proc/$p/cmdline" 2>/dev/null | sed -n 's/^stopreq=//p' | head -1)
+  [ -n "$req" ] || continue
+  STOPREQ="$req"
+  out=$(readlink "/proc/$p/fd/1" 2>/dev/null || true); [ -f "$out" ] && LOG="$out"
+  break
+done
 
 if ! ss -tln 2>/dev/null | grep -qE ":$PORT([^0-9]|$)"; then
   echo "ghidra-mcp: not serving on :$PORT — nothing to stop"

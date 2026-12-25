@@ -4,7 +4,7 @@
 # Read-only export of a Ghidra program's annotations (types, signatures, data, comments, bookmarks,
 # equates, labels) to byte-stable JSON-Lines via tools/ghidra_scripts/ExportAnnotations.java (P33 B5).
 # With no PROG every program in the project is exported (headless `-process` with no name).
-# Output: <out>/<PROG>.jsonl (default .run/ghidra_export/). The splat symbol files are passed so the
+# Output: <out>/<PROG>.jsonl (default cache/ghidra_export/). The splat symbol files are passed so the
 # labels they already carry are skipped (ApplySymbols.java restores those on a rebuild).
 #
 # PRECONDITION: the MCP server is STOPPED (tools/ghidra_mcp_stop.sh) — even a read-only open needs
@@ -13,7 +13,7 @@ set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 GHIDRA="${GHIDRA_INSTALL_DIR:-$HOME/ghidra_12.1_PUBLIC}"
 PROJ_DIR="${BFM_GHIDRA_PROJ:-$REPO/ghidra}"; PROJ="bfm"
-OUT="$REPO/.run/ghidra_export"
+OUT="$REPO/cache/ghidra_export"
 SCRIPTS="$REPO/tools/ghidra_scripts"
 while [ $# -gt 0 ]; do
     case "$1" in

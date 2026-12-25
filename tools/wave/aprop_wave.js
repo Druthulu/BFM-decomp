@@ -10,7 +10,7 @@ export const meta = {
 // ⚠ TEMPLATE-LITERAL MINEFIELD: prompts are backtick strings — a markdown backtick or literal
 // dollar-brace in prose kills the workflow at parse time. Use "double quotes" for inline code.
 //
-// Cards: tools/family_cousins.py --aprop-cards -> .run/aprop_cards.json, chunked into batches by
+// Cards: tools/family_cousins.py --aprop-cards -> cache/aprop_cards.json, chunked into batches by
 // the orchestrator. A batch = {family, nins, seed{...}, members:[{name,binary,addr,sub,n_sites}], idx}
 // Each agent reads its OWN full card (with every member's word sites) from the cards file — the
 // orchestrator never inlines them.
@@ -24,7 +24,7 @@ const REPO = '/home/musashi/bfm-decomp'
 const ALL = typeof args === 'string' ? JSON.parse(args) : args
 const BATCHES = ALL.filter(b => b.family && b.members)
 const WAVE = (ALL.find(b => b.wave) || {}).wave || 'aprop'
-const CARDS = (ALL.find(b => b.cards) || {}).cards || '.run/aprop_cards.json'
+const CARDS = (ALL.find(b => b.cards) || {}).cards || 'cache/aprop_cards.json'
 
 const BATCH_SCHEMA = {
   type: 'object',
@@ -86,16 +86,16 @@ METHOD:
    source; a changed "lw \$v0, 0x6EAC(\$at)" -> "0x115C" is a DIFFERENT GLOBAL (a different D_ symbol).
    A changed register is regalloc drift — usually a different local's live range, occasionally a
    different variable order.
-2. For EACH sibling: write ${REPO}/.run/${WAVE}/<FN>/<FN>.c defining that sibling, with the symbol
+2. For EACH sibling: write ${REPO}/cache/${WAVE}/<FN>/<FN>.c defining that sibling, with the symbol
    surface taken from ITS OWN .s (callees, D_ globals, jump-table labels — the .s is ground truth,
    never the seed's symbols) and the offsets/constants its card specifies.
-3. Verify each: cd ${REPO} && python3 tools/match_one.py <FN> --c .run/${WAVE}/<FN>/<FN>.c --asm-subdir <ITS SUB>
+3. Verify each: cd ${REPO} && python3 tools/match_one.py <FN> --c cache/${WAVE}/<FN>/<FN>.c --asm-subdir <ITS SUB>
 4. Report every sibling you attempted with its own verdict and sha1. A sibling you could not close
    is NEAR with its exact residual — that is useful, not a failure. Do not skip siblings silently:
    the batch is judged on coverage as well as matches.
 
 OUTPUT DISCIPLINE (a previous wave lost 21 verified drafts to a shared directory):
-- One directory per sibling: ${REPO}/.run/${WAVE}/<FN>/ — create it, work there.
+- One directory per sibling: ${REPO}/cache/${WAVE}/<FN>/ — create it, work there.
 - NEVER delete, move or modify ANY file outside your own directories. Sibling agents are working in
   adjacent directories RIGHT NOW. Do NOT clean up.
 - NEVER write to src/, config/, include/ or any tracked file — not even a typedef, not even a

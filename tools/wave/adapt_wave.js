@@ -11,7 +11,7 @@ export const meta = {
 // backtick or a literal dollar-brace in prose TERMINATES the string and the workflow dies at parse
 // time. Use "double quotes" for inline code in prose, escape any literal \` and \${.
 //
-// Cards come from: tools/family_cousins.py --adapt-cards  ->  .run/adapt_cards.json
+// Cards come from: tools/family_cousins.py --adapt-cards  ->  cache/adapt_cards.json
 // Each card: {name, binary, addr, nins, sub, reach, jr, klass, sim,
 //             seed:{name,binary,addr,nins,kind,path}, diff:[{kind,member_at,member_words,
 //             member_disasm,seed_at,seed_words,seed_disasm}], n_blocks, n_tokens}
@@ -75,7 +75,7 @@ THE MEASURED DIFF — the target differs from the seed at exactly ${c.n_blocks} 
 ${diffBlock(c)}
 
 METHOD:
-1. Read the seed body. Copy it to ${REPO}/.run/${WAVE}/${c.name}/${c.name}.c as the definition of ${c.name}.
+1. Read the seed body. Copy it to ${REPO}/cache/${WAVE}/${c.name}/${c.name}.c as the definition of ${c.name}.
 2. RENAME the symbol surface to the TARGET's own: every callee "func_XXXXXXXX", data "D_XXXXXXXX",
    and jump-table label must come FROM THE TARGET .s (${c.sub}/${c.name}.s) — the .s is the symbol
    ground truth. Do not keep the seed binary's symbols. Positional correspondence: the bodies align
@@ -84,13 +84,13 @@ METHOD:
    always a changed CONSTANT — decode the target's words above (lui hi16 + ori/addiu lo16) and use
    the TARGET's value in the C literal. An inserted load/store or branch token usually means one
    added or removed statement/condition. Make the smallest edit that explains the diff.
-4. Iterate: cd ${REPO} && python3 tools/match_one.py ${c.name} --c .run/${WAVE}/${c.name}/${c.name}.c --asm-subdir ${c.sub}
+4. Iterate: cd ${REPO} && python3 tools/match_one.py ${c.name} --c cache/${WAVE}/${c.name}/${c.name}.c --asm-subdir ${c.sub}
 5. On MATCH: sha1sum the draft, report it, STOP. If two honest attempts leave a residual, report
    NEAR with the exact remaining diff — NEAR is a resumable state, not a failure.
 
 OUTPUT DISCIPLINE (a previous wave lost 21 verified drafts to a shared directory):
-- Your ONLY output dir is ${REPO}/.run/${WAVE}/${c.name}/ — create it, work there.
-- Final draft MUST be exactly ${REPO}/.run/${WAVE}/${c.name}/${c.name}.c
+- Your ONLY output dir is ${REPO}/cache/${WAVE}/${c.name}/ — create it, work there.
+- Final draft MUST be exactly ${REPO}/cache/${WAVE}/${c.name}/${c.name}.c
 - NEVER delete, move or modify ANY file outside your own directory. Sibling agents are working in
   adjacent directories RIGHT NOW. Do NOT clean up at the end.
 - Never write to src/, config/, include/ or any tracked file. No make. No git.

@@ -26,6 +26,7 @@ import struct, json, glob, re, sys, argparse, collections, functools, itertools,
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cdecl                                                    # noqa: E402
+from cache_data import need, note                               # noqa: E402
 
 VRAM = 0x80128158        # the location-overlay slot — DEFAULT only; per-alias truth is vram_of()
 # lo-type ops whose rs is a hi-base (loads/stores incl. unaligned, addiu, ori)
@@ -101,7 +102,7 @@ def img_path(ov):
 
 
 def nins_of(ov, addr):
-    for line in open(f".run/sig.{ov}.jsonl"):
+    for line in open(need(f"cache/sig.{ov}.jsonl", "make sig-all")):
         d = json.loads(line)
         if int(d["addr"], 16) == addr:
             return d["nins"]
@@ -112,7 +113,7 @@ def nins_of(ov, addr):
 def fn_addrs(ov):
     """The FUNCTION start addresses in <ov> — the same sig set `nins_of` treats as the boundary
     oracle (R33: one oracle, cached because symbol_map asks per reloc slot per member)."""
-    return frozenset(int(json.loads(l)["addr"], 16) for l in open(f".run/sig.{ov}.jsonl"))
+    return frozenset(int(json.loads(l)["addr"], 16) for l in open(need(f"cache/sig.{ov}.jsonl", "make sig-all")))
 
 
 @functools.lru_cache(maxsize=None)
@@ -132,8 +133,8 @@ def extern_fn_addrs():
     0x80171A1C in 141 overlay sigs (so an md_* sibling hit the same fallthrough)."""
     out = set()
     for b in ("resident", "main"):
-        p = f".run/sig.{b}.jsonl"
-        if os.path.exists(p):
+        p = f"cache/sig.{b}.jsonl"
+        if note(p, "make sig-all"):      # a gate worktree gets only its own binary's sig
             try:
                 out |= {int(json.loads(l)["addr"], 16) for l in open(p)}
             except Exception:                     # a malformed sig must not break remapping
@@ -796,7 +797,7 @@ def _carry_macros(lines, start, end, unit_text):
     dropped them — and a sibling staged without them saw every GTE op as an implicit-declaration CALL.
     That is TWO failures in one: the sibling fails to compile, AND — if the body carries a caller-saved
     register pin — the phantom call pushes cc1's sched1 into `create_reg_dead_note`'s abort
-    (sched.c:2725), the SIGABRT long mis-recorded as the §42e "pin-crash wall" (`.run/giants/
+    (sched.c:2725), the SIGABRT long mis-recorded as the §42e "pin-crash wall" (`scratch:giants/
     pin_crash_sigabrt.md`: the wall is this staging drop, not a compiler limit — a pinned family
     stages 133/133 clean once its macros ride along). Carried macros never reach dedup_propagate's
     engine_core.h lift (that path builds from its own body, not extract_unit), so no `#define` is ever
@@ -1337,7 +1338,7 @@ def main():
     if draft is None:
         print(f"REMAP FAIL (func_{addr:08x} {a.frm}->{a.to}): {m}")
         sys.exit(1)
-    out = a.out or f".run/remap_{a.to}_{(to_addr or addr):08x}.c"
+    out = a.out or f"cache/remap_{a.to}_{(to_addr or addr):08x}.c"
     open(out, "w").write(draft + "\n")
     print(f"remapped {len(m)} per-overlay symbol(s) {a.frm}->{a.to}: {m}")
     print(f"-> {out}")

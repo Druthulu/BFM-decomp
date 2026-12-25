@@ -1092,7 +1092,7 @@ CdPosToInt                       = 0x80043B1C; // func  PsyQ libcd (Ghidra-confi
 CdSearchFile                     = 0x80045374; // func  PsyQ libcd (Ghidra-confirmed, Phase 7)
 VSync                            = 0x8004239C; // func  PsyQ libetc (Ghidra-confirmed, Phase 7)
 
-// --- Phase 21: PsyQ names from cross-project byte-signature dedup (.run/xdedup) ---
+// --- Phase 21: PsyQ names from cross-project byte-signature dedup (scratch:xdedup) ---
 // Each is byte-identical (relocation-masked) to the named PsyQ function in a sister
 // gcc-2.7.2-psx decomp (VS/Xenogears). G5 provenance: PsyQ SDK, xdedup-confirmed.
 __main                         = 0x800100a0; // func  PsyQ libsn (xdedup vs vagrant-story, Phase 21)

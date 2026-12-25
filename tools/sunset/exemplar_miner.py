@@ -15,13 +15,14 @@ Note: wall_taxonomy's `mismatch` is the M2C-DRAFT mismatch (scaffold quality), N
 a STRUCTURAL_MISS with a high mismatch can still hand-match to a 1-instruction residual (e.g. the loop-guard
 exemplar func_8012C2D0). So the buckets size the POOLS; the cleanest class-isolating exemplar is a Max pick.
 
-Outputs: docs/exemplar_curriculum.md (human worklist) + .run/exemplar_routing.json (machine, for the wave gen).
-Usage: tools/exemplar_miner.py [--source ov_SC01_077] [--census .run/wall_taxonomy.json] [--top 60]
+Outputs: docs/exemplar_curriculum.md (human worklist) + cache/exemplar_routing.json (machine, for the wave gen).
+Usage: tools/exemplar_miner.py [--source ov_SC01_077] [--census cache/wall_taxonomy.json] [--top 60]
 """
 import argparse, json, os, sys, pathlib, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+from cache_data import need
 import dedup_propagate as dp  # load_sig, onboarded_overlays (reach == its h_exact computation)
 import corpus                 # the derived stub oracle (Phase 26-A) — "still work?" = "still INCLUDE_ASM"
 
@@ -53,11 +54,11 @@ CLASS_EXEMPLARS = {
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", default="ov_SC01_077")
-    ap.add_argument("--census", default=".run/wall_taxonomy.json")
+    ap.add_argument("--census", default="cache/wall_taxonomy.json")
     ap.add_argument("--top", type=int, default=60)
     a = ap.parse_args()
 
-    recs = json.load(open(ROOT / a.census))
+    recs = json.load(open(need(ROOT / a.census, "tools/sunset/wall_taxonomy.py")))
     pool = dp.onboarded_overlays()
     sigs = {ov: dp.load_sig(ov) for ov in pool}
     # "Is this census entry still work?" — answered by the INVARIANT (R33), not the dedup registry.
@@ -83,8 +84,8 @@ def main():
                      "bucket": r["bucket"], "lever": lever, "reach": reach(ai)})
 
     # machine output for the wave generator
-    os.makedirs(ROOT / ".run", exist_ok=True)
-    json.dump({x["addr"]: x for x in rows}, open(ROOT / ".run/exemplar_routing.json", "w"), indent=1)
+    os.makedirs(ROOT / "cache", exist_ok=True)
+    json.dump({x["addr"]: x for x in rows}, open(ROOT / "cache/exemplar_routing.json", "w"), indent=1)
 
     # ---- human worklist ----
     by_lever = {}
@@ -149,7 +150,7 @@ def main():
           f"{len(stub)} fns: " + ", ".join(f"{b}={n}" for b, n in sc.most_common()), ""]
 
     open(ROOT / "docs/exemplar_curriculum.md", "w").write("\n".join(L) + "\n")
-    print(f"wrote docs/exemplar_curriculum.md + .run/exemplar_routing.json")
+    print(f"wrote docs/exemplar_curriculum.md + cache/exemplar_routing.json")
     print(f"  {len(rows)} residual stubs; WAVE {len(by_lever.get('WAVE',[]))} "
           f"(reach-134 {len(wave134)}) | STRUCT {len(by_lever.get('STRUCT',[]))} | "
           f"PINS {len(by_lever.get('PINS',[]))} (reach-134 {len(pins134)}) | STUB {len(stub)}")

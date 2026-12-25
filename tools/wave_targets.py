@@ -15,6 +15,7 @@ import sys
 import argparse, glob, json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import backlog
+from cache_data import need
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'tools'))
@@ -77,7 +78,7 @@ def live_stubs():
 def backlog_walls():
     """names already logged as 'failed'/'stub' — skip (don't waste agents re-drafting known walls)."""
     walls = set()
-    p = os.path.join(REPO, ".run/backlog.jsonl")
+    p = os.path.join(REPO, "cache/backlog.jsonl")
     if os.path.exists(p):
         for line in open(p):
             line = line.strip()
@@ -99,7 +100,7 @@ def plumbing_blocked():
     ('none — MATCH …'). The latter is needed because sig_unify can REGRESS a self-MATCH draft to close>0
     post-transform (Phase-19), so it dodges the ==0 filter though the body is byte-correct & gate-blocked."""
     blocked = set()
-    p = os.path.join(REPO, ".run/backlog.jsonl")
+    p = os.path.join(REPO, "cache/backlog.jsonl")
     if not os.path.exists(p):
         return blocked
     # Scan ALL raw records, not backlog.load_best(): load_best returns one record/fn and can
@@ -131,7 +132,7 @@ def reserved_walls(min_attempts=2):
     (which feeds the drafter the prior stuck-point — a far better shot than another blind draft).
     A banked fn isn't a live stub, so it's already excluded by the stubs gate (it never reaches here)."""
     import collections
-    p = os.path.join(REPO, ".run/backlog.jsonl")
+    p = os.path.join(REPO, "cache/backlog.jsonl")
     if not os.path.exists(p):
         return set()
     c = collections.Counter()
@@ -187,7 +188,7 @@ def main():
     if a.rclass:
         rc = a.rclass.upper()
         mreg = {t["name"]: t.get("region", "main")   # region -> correct split-file asm subdir
-                for t in json.load(open(os.path.join(REPO, ".run/fuel_manifest.json")))["targets"]}
+                for t in json.load(open(need(os.path.join(REPO, "cache/fuel_manifest.json"), "tools/build_fuel_manifest.py")))["targets"]}
         stubs = live_stubs()   # still-unbanked only (a banked fn left the INCLUDE_ASM stub set)
         recs = [r for r in backlog.load_best()
                 if r.get("status") == "near" and canon_class(r) == rc and r.get("name")
@@ -196,13 +197,13 @@ def main():
         recs.sort(key=lambda r: (-(r.get("reach") or 1), r.get("closeness") if isinstance(r.get("closeness"), int) else 999))
         batch = [{"name": r["name"], "addr": r.get("addr") or ("0x" + r["name"][5:].lower()),
                   "nins": r.get("nins"), "class": rc, "asm": asm_for(mreg.get(r["name"], "main"), r["name"]),
-                  "ghidra_c": f".run/ghidra_c/{r['name']}.c", "prior_stuck": r.get("where_stuck"),
+                  "ghidra_c": f"cache/ghidra_c/{r['name']}.c", "prior_stuck": r.get("where_stuck"),
                   "prior_closeness": r.get("closeness")}
                  for r in recs[:a.n]]
         emit(batch, a.out)
         return
 
-    m = json.load(open(os.path.join(REPO, ".run/fuel_manifest.json")))
+    m = json.load(open(need(os.path.join(REPO, "cache/fuel_manifest.json"), "tools/build_fuel_manifest.py")))
     stubs = live_stubs()
     walls = set() if a.include_walls else (backlog_walls() | plumbing_blocked() | reserved_walls())
 
@@ -236,7 +237,7 @@ def main():
     pool = pool[:a.n]
 
     batch = [{"name": t["name"], "addr": t["addr"], "nins": t["nins"], "class": t["class"],
-              "asm": asm_for(t.get("region", "main"), t["name"]), "ghidra_c": f".run/ghidra_c/{t['name']}.c"}
+              "asm": asm_for(t.get("region", "main"), t["name"]), "ghidra_c": f"cache/ghidra_c/{t['name']}.c"}
              for t in pool]
     emit(batch, a.out)
 

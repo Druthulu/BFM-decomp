@@ -26,7 +26,7 @@ own buckets and the container's leftover footprint (TOC + padding) goes to files
 track-1 bytes outside every file (system area, PVD, path tables, directory records) go to
 filesystem-metadata. Totals therefore sum to the disc exactly, or the run FAILS.
 
-    python3 tools/disc_audit.py       # -> docs/disc-ledger.md + .run/disc_audit.json
+    python3 tools/disc_audit.py       # -> docs/disc-ledger.md + cache/disc_audit.json
     make audit-disc
 """
 import glob, hashlib, json, os, re, sys
@@ -248,7 +248,7 @@ def main():
     residue = disc_bytes - total
     unclaimed = [r for r in rows if r[5] == 'UNCLAIMED']
 
-    os.makedirs('.run', exist_ok=True)
+    os.makedirs('cache', exist_ok=True)
     with open(LEDGER, 'w') as fh:
         fh.write('# Disc ledger — the completeness partition (L1)\n\n')
         fh.write('> `tools/disc_audit.py` (`make audit-disc`). Walks the DISC IMAGE, not our configs;\n'
@@ -286,7 +286,7 @@ def main():
     json.dump({'buckets': B, 'disc_bytes': disc_bytes, 'residue': residue,
                'payloads': payloads, 'unclaimed_code': len(unclaimed),
                'l2_disputes': len(disputes)},
-              open('.run/disc_audit.json', 'w'), indent=1)
+              open('cache/disc_audit.json', 'w'), indent=1)
 
     for k, v in B.items():
         print(f'  {k:22s} {v:>14,}')

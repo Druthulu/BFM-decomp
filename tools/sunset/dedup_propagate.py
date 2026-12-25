@@ -35,6 +35,7 @@ import argparse, collections, functools, json, pathlib, re, subprocess, sys
 import os as _os
 import threading as _threading
 sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from cache_data import need
 import cdecl    # the comment/string masking oracle (Phase 26-A) — see _skippable below
 import shared_lock  # Stage 1: fleet-shared RW lock — propagation is an EXCLUSIVE writer
 
@@ -57,14 +58,12 @@ def onboarded_overlays():
 
 
 def sig_path(ov):
-    return ROOT / f".run/sig.{ov}.jsonl"
+    return ROOT / f"cache/sig.{ov}.jsonl"
 
 
 def load_sig(ov):
-    """addr(int) -> {h_exact, h_norm, nins, ...}; {} if absent."""
-    p = sig_path(ov)
-    if not p.exists():
-        return {}
+    """addr(int) -> {h_exact, h_norm, nins, ...}."""
+    p = need(sig_path(ov), "make sig-all")
     out = {}
     for ln in p.read_text().splitlines():
         ln = ln.strip()
@@ -111,7 +110,7 @@ def overlay_files(ov):
     # dedup_propagate (source_text / find_site / apply_plan / struct_check / reconcile_caller_extern).
     # 435 of ov_SC01_077's 689 inline defs were invisible to --auto-from.
     #
-    # It is also WHY the 4 functions in .run/audit/a1_harvest_fuel.json (untracked since P33.5) were never propagated: three
+    # It is also WHY the 4 functions in scratch:audit/a1_harvest_fuel.json (untracked since P33.5) were never propagated: three
     # of them are defined in ov_SC01_077_jr_8012ACE0.c, which this list could not see. The dedup group
     # was registered anyway and dedup_integrate greenlit the lie (A1). Two silent-skip bugs compounding.
     #
@@ -505,7 +504,7 @@ def compiles_standalone(body_lines):
     # `struct Vec`) resolve; a body using an overlay-local typedef not in the header still fails -> skip.
     src = ('#include "common.h"\n#include "engine_types.h"\n'
            + "\n".join(body_lines) + "\n")
-    d = ROOT / ".run/dpcc"; d.mkdir(parents=True, exist_ok=True)
+    d = ROOT / "cache/dpcc"; d.mkdir(parents=True, exist_ok=True)
     # UNIQUE per call: this used to be a fixed `t.c`, so two concurrent probes would compile each
     # other's body — the same fake-isolation class as match_one's shared --work dir (P28 T5). The
     # plan phase now runs these in parallel, so the shared path is a correctness bug, not a style one.

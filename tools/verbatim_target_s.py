@@ -28,7 +28,7 @@ any human reader get true text); the word column is the ground truth used for co
 Usage:
     tools/verbatim_target_s.py --binary main --fn SaveLoadRoutine
     tools/verbatim_target_s.py --all      # every DRAFTABLE unit in config/verbatim_manifest.json
-    tools/verbatim_target_s.py --all      # default: .run/verbatim_targets/<binary>/<fn>.s
+    tools/verbatim_target_s.py --all      # default: cache/verbatim_targets/<binary>/<fn>.s
                                       # (NEVER under asm/ — the Makefile globs that tree)
 """
 import argparse
@@ -42,6 +42,7 @@ import tempfile
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'tools'))
+from cache_data import need
 
 OBJDUMP = 'mipsel-linux-gnu-objdump'
 
@@ -57,9 +58,7 @@ def func_extent(binary, fn):
     m = re.match(r'(?:func_|D_)([0-9A-Fa-f]{8})$', fn)
     if m:
         addr = int(m.group(1), 16)
-    sig = os.path.join(REPO, '.run', f'sig.{binary}.jsonl')
-    if not os.path.exists(sig):
-        return None, None
+    sig = need(os.path.join(REPO, 'cache', f'sig.{binary}.jsonl'), 'make sig-all')
     rows = {}
     for ln in open(sig):
         try:
@@ -293,7 +292,7 @@ def main():
     ap.add_argument('--game-only', action='store_true', default=True)
     # NOT under asm/ — `build/asm/%.o: asm/%.s` globs that tree, so targets written there are
     # picked up as BUILD OBJECTS and the binary goes red (I did exactly that, P31 S75).
-    ap.add_argument('--out', default=os.path.join(REPO, '.run/verbatim_targets'))
+    ap.add_argument('--out', default=os.path.join(REPO, 'cache/verbatim_targets'))
     ap.add_argument('--gas', action='store_true',
                     help='emit the ASSEMBLABLE form <fn>.gas.s ($-registers, .L labels, .set noat/noreorder, no .include) — '
                          'the form to paste into decomp.me; proven per function by tools/decompme_replica.sh step D')

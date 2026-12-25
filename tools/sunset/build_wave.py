@@ -14,6 +14,7 @@ Usage: build_wave.py <pool: adapt|weak> <out.json> [N]
 import json, sys, collections, subprocess
 sys.path.insert(0, 'tools')
 import corpus
+from cache_data import need
 
 pool = sys.argv[1]
 out = sys.argv[2]
@@ -28,9 +29,9 @@ if _busy.returncode == 0 and _busy.stdout.strip():
     sys.exit(f"REFUSING: a gate is in flight (pids {_busy.stdout.split()}) — corpus.stubs() would "
              f"misreport substituted drafts as banked (R35). Wait for it.")
 
-PRIORS = ['.run/wave_p31a_cards.json', '.run/wave_p31b_cards.json', '.run/wave_p31c_cards.json',
-          '.run/wave_p31d_cards.json', '.run/wave_p31e_cards.json', '.run/wave_p31f_cards.json',
-          '.run/wave_p31g_cards.json', '.run/wave_p31h_cards.json']
+PRIORS = ['cache/wave_p31a_cards.json', 'cache/wave_p31b_cards.json', 'cache/wave_p31c_cards.json',
+          'cache/wave_p31d_cards.json', 'cache/wave_p31e_cards.json', 'cache/wave_p31f_cards.json',
+          'cache/wave_p31g_cards.json', 'cache/wave_p31h_cards.json']
 taken = set()
 for p in PRIORS:
     try:
@@ -38,8 +39,8 @@ for p in PRIORS:
     except (FileNotFoundError, json.JSONDecodeError):
         pass
 
-src = {'adapt': '.run/adapt_cards.json', 'weak': '.run/weak_cards.json'}[pool]
-cards = json.load(open(src))
+src = {'adapt': 'cache/adapt_cards.json', 'weak': 'cache/weak_cards.json'}[pool]
+cards = json.load(open(need(src, 'tools/family_cousins.py --%s-cards' % pool)))
 
 _open = {}
 def is_open(binary, fn):

@@ -108,7 +108,7 @@ almost always banks. Be rigorous; never fabricate a MATCH you didn't observe.`
 // args may arrive as a JSON-encoded string (harness serialization) — parse robustly (§20 gotcha).
 const A = typeof args === 'string' ? JSON.parse(args) : (args || {})
 const targets = A.targets || []
-const draftDir = A.draftDir || '.run/drafts-wave'
+const draftDir = A.draftDir || 'cache/drafts-wave'
 if (!targets.length) { log('worker-wave: no targets'); return { draftDir, n: 0, drafted: [] } }
 
 log(`worker-wave: drafting ${targets.length} targets -> ${draftDir} (xHigh agents)`)

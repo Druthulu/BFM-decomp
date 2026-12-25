@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""scan_leftovers.py — re-verify every draft already sitting in .run/ and find the free banks.
+"""scan_leftovers.py — re-verify every draft already sitting in cache/ and find the free banks.
 
-WHY THIS EXISTS (P31 S53, cookbook §180). Drafts accumulate in `.run/wave_*/` faster than they are
+WHY THIS EXISTS (P31 S53, cookbook §180). Drafts accumulate in `cache/wave_*/` faster than they are
 banked, for three structural reasons, none of them mistakes:
   * a wave stopped mid-flight loses its in-flight tail (§176j);
   * the gate DROPS drafts on declaration conflicts, and a drop is per-slate, not permanent;
-  * the atlas draws fresh cards and has NO IDEA what is sitting in `.run/` — the next wave never
+  * the atlas draws fresh cards and has NO IDEA what is sitting in `cache/` — the next wave never
     reconsiders the last wave's residue.
 
 The first run of this scan found **34 byte-perfect, still-stubbed main drafts (3,075 instructions)**
@@ -20,8 +20,8 @@ draft must have its `.s` on disk, and every not-a-stub draft must not. A disagre
 and the source are out of sync (run `make extract BINARY=<bin>`), and we refuse rather than guess.
 
 Usage:
-  scan_leftovers.py [--binary main] [--glob '.run/wave_*'] [--out .run/leftovers.<bin>.json]
-                    [--slate .run/leftovers_slate.<bin>.json] [-j N]
+  scan_leftovers.py [--binary main] [--glob 'cache/wave_*'] [--out cache/leftovers.<bin>.json]
+                    [--slate cache/leftovers_slate.<bin>.json] [-j N]
 
 Exit 0 always (this is a report). The slate it writes is the input to the standard pre-gate ladder:
   reloc_identity --batch  ->  fragment_check  ->  reconcile_slate --apply  ->  pregate_check
@@ -67,15 +67,15 @@ def verify(job):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--binary', default='main')
-    ap.add_argument('--glob', default='.run/wave_*',
+    ap.add_argument('--glob', default='cache/wave_*',
                     help="draft-directory glob; drafts are <glob>/<binary>/<fn>.c")
     ap.add_argument('--out', default=None)
     ap.add_argument('--slate', default=None)
     ap.add_argument('-j', type=int, default=min(12, os.cpu_count() or 4))
     a = ap.parse_args()
 
-    out_path = a.out or f'.run/leftovers.{a.binary}.json'
-    slate_path = a.slate or f'.run/leftovers_slate.{a.binary}.json'
+    out_path = a.out or f'cache/leftovers.{a.binary}.json'
+    slate_path = a.slate or f'cache/leftovers_slate.{a.binary}.json'
 
     stubs = {s.symbol: s for s in corpus.stubs(a.binary).values()}
     drafts = sorted(set(glob.glob(os.path.join(REPO, a.glob, a.binary, '*.c'))))

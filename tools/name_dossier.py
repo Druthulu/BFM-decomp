@@ -1,13 +1,14 @@
 """name_dossier.py: one naming-evidence dossier per unit of config/names_worklist.tsv (from 3.43 T6).
 Out: <DIR>/dossiers/R<rank>_<oldname>.md, <DIR>/evidence.tsv, <DIR>/evidence_summary.txt.
 Usage: /usr/bin/python3 tools/name_dossier.py --out DIR [--ranks A-B,C] [-j N]
-Callers/callees: .run/sig.<alias>.jsonl (byte truth); names: corpus.symbols(alias) (the splat-config stack)."""
+Callers/callees: cache/sig.<alias>.jsonl (byte truth); names: corpus.symbols(alias) (the splat-config stack)."""
 import argparse, collections, json, multiprocessing as mp, os, re, subprocess, sys, time
 
 REPO = "/home/musashi/bfm-decomp"
 os.chdir(REPO)
 sys.path.insert(0, os.path.join(REPO, "tools"))
 import corpus  # noqa: E402
+from cache_data import need  # noqa: E402
 
 OUT = None  # set from --out in main()
 DOS = None
@@ -29,7 +30,7 @@ def place(kind, addr):
 # ---------------------------------------------------------------- sig workers
 def sig_worker(args):
     alias, want = args
-    p = f".run/sig.{alias}.jsonl"
+    p = f"cache/sig.{alias}.jsonl"
     rows = []
     with open(p) as f:
         for ln in f:
@@ -276,7 +277,7 @@ def main():
                              text=True)
 
     srcdirs = corpus.src_dirs()
-    aliases = sorted(al for al in srcdirs if os.path.exists(f".run/sig.{al}.jsonl"))
+    aliases = sorted(al for al in srcdirs if need(f"cache/sig.{al}.jsonl", "make sig-all"))
     want = {u["h_exact"] for u in units if u["kind"] == "func" and u["h_exact"]}
     inst = collections.defaultdict(list)  # h -> [(alias, addr, calls)]
     callers, names, datanames, stacks = {}, {}, {}, {}

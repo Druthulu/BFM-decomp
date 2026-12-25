@@ -25,7 +25,7 @@ THE EVIDENCE HIERARCHY, strongest first (each row is emitted with its count so t
   3. FLEET    -- the modal `extern` spelling across all other TUs, with its count and its rivals.
 
 Usage:
-  decl_prior.py --build                 # (re)build .run/decl_prior.json from src/**/*.c
+  decl_prior.py --build                 # (re)build cache/decl_prior.json from src/**/*.c
   decl_prior.py --query guess_TickWaitTimer   # what the fleet says about one symbol
   decl_prior.py --for-asm <file.s> [--tu <path>]   # every symbol a target references
 """
@@ -36,7 +36,7 @@ import cdecl
 import gate_main as gm
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-INDEX = os.path.join(REPO, '.run', 'decl_prior.json')
+INDEX = os.path.join(REPO, 'cache', 'decl_prior.json')
 
 # Symbols reach a .s in exactly three shapes (§194-E: an uppercase-word regex reads the comment
 # column's hex WORDS as symbol names -- 34 "symbols" for one function, 31 of them hex).

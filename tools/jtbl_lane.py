@@ -27,7 +27,7 @@ WHAT THE LANE DOES, per target, serially:
   2. draft    — `--draft-dir` (any drafter's output, the campaign's included), else one
                 api_agent run (the idiom_serial drafting flow, jtbl-briefed).
   3. gate     — gate_stage.run_gate on THIS binary only, holding the campaign's own per-binary
-                flock (.run/auto/gate.<bin>.lock) and the fleet shared lock (run_gate takes it
+                flock (cache/auto/gate.<bin>.lock) and the fleet shared lock (run_gate takes it
                 EXCLUSIVE while the arity pre-pass is enabled), propagate=False commit=False —
                 the exact sweep_parallel worker call, so the lane and the campaign cannot race.
                 The gate's harvest_verify does the carve (tail merge/isolate or island split),
@@ -44,7 +44,7 @@ shared source under the first one's snapshot. The lane stages exactly one draft 
 call, so the unproven batch case is unreachable by construction.
 
   tools/jtbl_lane.py --census                                   # read-only ranked work-list
-  tools/jtbl_lane.py --targets func_8017DCC0@ov_SC03_014 --draft-dir .run/mydrafts
+  tools/jtbl_lane.py --targets func_8017DCC0@ov_SC03_014 --draft-dir cache/mydrafts
   tools/jtbl_lane.py --n 6 --min-ins 40                         # atlas-fed, api-drafted, serial
 """
 import argparse
@@ -62,12 +62,13 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(REPO)
 sys.path.insert(0, os.path.join(REPO, "tools"))
 import backlog          # noqa: E402
+from cache_data import need   # noqa: E402
 import gate_stage       # noqa: E402
 import jtbl_carve       # noqa: E402  (island_probe — the read-only classifier)
 
 PY = ".venv/bin/python"
-RUN = ".run/jtbl_lane"
-LEDGER = ".run/jtbl_lane_ledger.jsonl"
+RUN = "cache/jtbl_lane"
+LEDGER = "cache/jtbl_lane_ledger.jsonl"
 BANKABLE = ("tail", "covered", "island-end")
 
 
@@ -121,7 +122,7 @@ def probe(binary, fn):
 
 
 def atlas_targets(n, min_ins, max_ins):
-    a = json.load(open(".run/atlas.json"))
+    a = json.load(open(need("cache/atlas.json", "make atlas")))
     out = []
     for g in a["groups"]:
         if g.get("lever") != "jtbl-carve":
@@ -148,7 +149,7 @@ def atlas_targets(n, min_ins, max_ins):
 
 def census():
     """Read-only ranked work-list over EVERY atlas jtbl member (R32: denominator printed)."""
-    a = json.load(open(".run/atlas.json"))
+    a = json.load(open(need("cache/atlas.json", "make atlas")))
     rows = []
     for g in a["groups"]:
         if g.get("lever") != "jtbl-carve":
@@ -206,7 +207,7 @@ def draft_api(t, outdir, max_turns):
     json.dump([{"name": t["fn"], "addr": t.get("addr"), "nins": t["nins"], "binary": t["binary"],
                 "sub": sub, "asm": f"{sub}/{t['fn']}.s", "tu": None}], open(tf, "w"))
     subprocess.run([PY, "-u", "tools/api_agent.py", "--targets", tf, "--cards",
-                    ".run/aprop_cards.json", "--brief", bp, "--out", f"{outdir}/draft",
+                    "cache/aprop_cards.json", "--brief", bp, "--out", f"{outdir}/draft",
                     "--max-turns", str(max_turns), "--max-cost", "2.0"],
                    stdout=open(f"{outdir}/draft.log", "w"), stderr=subprocess.STDOUT,
                    env=env, timeout=14400)
@@ -228,7 +229,7 @@ def gate_one(t, draft_path):
                  f"config/overlays.mk").stdout.splitlines())
     r = gate_stage.run_gate(
         stage, binary=b, propagate=False, commit=False, source_tag="jtbl-lane",
-        lock_path=f".run/auto/gate.{b}.lock",
+        lock_path=f"cache/auto/gate.{b}.lock",
         verified_out=f"{RUN}/{b}.verified.txt", failed_out=f"{RUN}/{b}.failed.txt",
         compute_fleet=False)
     banked = fn in (r.get("verified") or [])
@@ -329,8 +330,8 @@ def main():
         # entry/exit commit can land while THIS gate has a transient carve + candidate body
         # applied — committing an unverified state. Per-binary flocks protect builds; only this
         # lock protects the COMMIT boundary.
-        os.makedirs(".run/auto", exist_ok=True)
-        _dl = open(".run/auto/draw.lock", "w")
+        os.makedirs("cache/auto", exist_ok=True)
+        _dl = open("cache/auto/draw.lock", "w")
         log(f"  waiting for the campaign draw lock (gates never overlap) …")
         fcntl.flock(_dl, fcntl.LOCK_EX)
         try:

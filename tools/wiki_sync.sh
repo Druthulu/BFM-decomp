@@ -4,7 +4,7 @@
 # The wiki is authored IN THIS REPOSITORY (owner decision 8): the pages under docs/wiki/ and the how-to chapters under
 # docs/how-to-ai-decomp/ are the source of truth, link-checked by tools/doc_links.py and covered by the history rewrite.
 # This script renders them into GitHub-wiki page names (tools/wiki_render.py rewrites the relative links), stages them
-# in a clone of the wiki repository under .run/wiki/, shows the resulting diff, and — ONLY with --push, which is Drew's
+# in a clone of the wiki repository under cache/wiki/, shows the resulting diff, and — ONLY with --push, which is Drew's
 # to run (R6: Claude never pushes) — commits and pushes.
 #
 #   tools/wiki_sync.sh            # dry run: render, refresh the clone if it exists, print `git status --short` of the sync
@@ -21,8 +21,8 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO"
 PUSH=0; URL="https://github.com/Druthulu/BFM-decomp.wiki.git"
 while [ $# -gt 0 ]; do case "$1" in --push) PUSH=1 ;; --wiki-url) URL="$2"; shift ;; *) echo "wiki_sync: unknown arg $1" >&2; exit 2 ;; esac; shift; done
-RENDER="$REPO/.run/wiki/render"; CLONE="$REPO/.run/wiki/BFM-decomp.wiki"
-mkdir -p "$REPO/.run/wiki"
+RENDER="$REPO/cache/wiki/render"; CLONE="$REPO/cache/wiki/BFM-decomp.wiki"
+mkdir -p "$REPO/cache/wiki"
 
 # 1. render (refuses on a dead link) — always, so a dry run proves the pages before any wiki exists
 rm -rf "$RENDER"

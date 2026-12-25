@@ -56,7 +56,7 @@ CLI (single TU — diagnostics):
 CLI (FLEET — the reusable form: derive each sibling's contested symbols from the remapped draft and
 scope them across the whole family in one reproducible command):
     tools/scope_tu_externs.py --family func_80135260 --from ov_SC01_077 --from-addr 0x80135260 \
-        --members .run/jtbl_members_0x80135260.json [--in-place]
+        --members cache/jtbl_members_0x80135260.json [--in-place]
 
 The contested set is derived, never hand-listed (R33): it is the DATA symbols the remapped sibling
 draft declares at block scope, intersected with the symbols that TU declares at FILE scope above the

@@ -13,7 +13,7 @@ behavioural change to the gate (G3/P9 untouched: the SHA gate stays the sole arb
   PROSPECTIVE (run BEFORE the wave is gated — no peeking; and NOT while a gate is in flight, because
   a gate transiently splices bodies into the very src/ TUs rtu reads):
       tools/rtu_shadow.py --wave fa --wave fb -j 32
-      -> .run/rtu_shadow/<wave>.jsonl  one row per draft: rtu verdict, ndiff, reloc pre-filter status
+      -> cache/rtu_shadow/<wave>.jsonl  one row per draft: rtu verdict, ndiff, reloc pre-filter status
   JOIN (run AFTER the gate committed):
       tools/rtu_shadow.py --join fa --join fb
       -> confusion matrix rtu-verdict x outcome, the false-negative rate (banks rtu would have refused),
@@ -34,16 +34,17 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus                                                            # noqa: E402
+from cache_data import need                                              # noqa: E402
 import integration_resolver as ir                                        # noqa: E402
 
 REPO = ir.REPO
-OUT = ".run/rtu_shadow"
+OUT = "cache/rtu_shadow"
 
 
 def wave_drafts(w):
     """[(shard, card, draft_path)] with the card taken from that shard's own targets file."""
     rows, unmapped, ambiguous = [], 0, 0
-    for tp in sorted(glob.glob(f".run/wave_{w}_targets.*.json"),
+    for tp in sorted(glob.glob(f"cache/wave_{w}_targets.*.json"),
                      key=lambda p: int(p.rsplit(".", 2)[1])):
         i = int(tp.rsplit(".", 2)[1])
         try:
@@ -53,7 +54,7 @@ def wave_drafts(w):
         by_name = collections.defaultdict(list)
         for c in targets:
             by_name[c.get("name") or c.get("fn")].append(c)
-        for d in glob.glob(f".run/wave_{w}/shard{i}/*.c"):
+        for d in glob.glob(f"cache/wave_{w}/shard{i}/*.c"):
             fn = os.path.basename(d)[:-2]
             cs = by_name.get(fn) or []
             if not cs:
@@ -142,7 +143,7 @@ def join(w):
     rows = [json.loads(l) for l in open(p) if l.strip()]
     # the ox ledger is the authority on whether the wave was GATED: a 0-bank wave has NO commit
     # (ox_campaign.commit() returns None on a clean tree), so "no commit" must not read as "not gated"
-    led = [json.loads(l) for l in open(".run/ox_campaign_ledger.jsonl", errors="replace") if l.strip()]
+    led = [json.loads(l) for l in open(need("cache/ox_campaign_ledger.jsonl", "tools/ox_campaign.py writes it"), errors="replace") if l.strip()]
     gated_rows = [r for r in led if r.get("wave") == w and r.get("gated") is not None]
     if not gated_rows:
         ir.say(f"wave {w}: no gate row in the ox ledger — not gated yet")
@@ -160,7 +161,7 @@ def join(w):
     # separately and exclude them from the prediction metrics (R41: say what the denominator is).
     red = set()
     try:
-        red = {l.strip() for l in open(".run/baseline_red.txt") if l.strip()}
+        red = {l.strip() for l in open("cache/baseline_red.txt") if l.strip()}
     except OSError:
         pass
     n_red = sum(1 for r in rows if r["binary"] in red)

@@ -10,8 +10,8 @@ and a JTBL list (needs the §8e carve path), sorted by leverage desc. Writes a
 batch-sized wave-args file plus the full pool for later batches.
 
 Usage:
-  build_wave_args.py --fuel .run/fuel_ov_SC07_006.json --binary ov_SC07_006 \
-      --batch 24 --out-prefix .run/wave_sc07006 --draft-dir .run/drafts-sc07006-b1
+  build_wave_args.py --fuel cache/fuel_ov_SC07_006.json --binary ov_SC07_006 \
+      --batch 24 --out-prefix cache/wave_sc07006 --draft-dir cache/drafts-sc07006-b1
 """
 import argparse, glob, json, os, re, subprocess, sys
 
@@ -82,7 +82,7 @@ def main():
             continue
         rec = {
             "name": name, "addr": t["addr"], "nins": t["nins"], "reach": t["reach"],
-            "asm": asm, "asm_subdir": subdir, "ghidra_c": f".run/ghidra_c/{name}.c",
+            "asm": asm, "asm_subdir": subdir, "ghidra_c": f"cache/ghidra_c/{name}.c",
             "own_jtbl": has_own_jtbl(asm), "o0": False, "sibling_ov077": None,
             "leverage": t["leverage"], "live": lc, "region": t.get("region"),
         }

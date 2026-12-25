@@ -2,7 +2,7 @@
 """build_fuel_manifest.py — Phase 21 (T1): the automation-run target pool.
 
 Unifies the live INCLUDE_ASM stubs of the canonical harvest overlay (ov_SC01_077)
-into ONE ranked, class-tagged, cache-annotated manifest (.run/fuel_manifest.json),
+into ONE ranked, class-tagged, cache-annotated manifest (cache/fuel_manifest.json),
 the fuel for the worker/grinder automation.
 
 R14-honest reach: reach is RECOMPUTED here from the current 134 overlay sigs
@@ -17,13 +17,14 @@ Classes: O0 (per-file -O0 split build-infra) · O1 (func_80161A90, -O1 split) ·
 GIANT (>150 ins, reach-134, verified) · WAVE/PINS/STRUCT/STUB (exemplar_miner lever).
 Separately: CAPPED = the 7 matched-but-local fns (recovery pool, not draft fuel).
 
-Usage: .venv/bin/python tools/build_fuel_manifest.py [--source ov_SC01_077] [--out .run/fuel_manifest.json]
+Usage: .venv/bin/python tools/build_fuel_manifest.py [--source ov_SC01_077] [--out cache/fuel_manifest.json]
 Read-only except the manifest write.
 """
 import argparse, glob, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus   # the derived corpus oracle (Phase 26-A) — never an allowlist
+from cache_data import need, note
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GOOD_SHA = "d19c9580a02dc63ba1f0e7e0c770f3b10de35635"  # ov_SC01_077 byte-locked reference
@@ -43,9 +44,10 @@ def addr_int(name_or_addr):
 
 
 def reach_histogram():
-    """distinct-overlay h_exact -> count, over all 134 .run/sig.ov_*.jsonl (authoritative reach)."""
+    """distinct-overlay h_exact -> count, over all 134 cache/sig.ov_*.jsonl (authoritative reach)."""
     hist = {}
-    sigs = sorted(glob.glob(os.path.join(REPO, ".run/sig.ov_*.jsonl")))
+    need(os.path.join(REPO, "cache/sig.ov_*.jsonl"), "make sig-overlays")
+    sigs = sorted(glob.glob(os.path.join(REPO, "cache/sig.ov_*.jsonl")))
     for p in sigs:
         seen = set()
         with open(p) as f:
@@ -64,7 +66,7 @@ def reach_histogram():
 def load_src_h_exact(source):
     """addr(int) -> {h_exact, nins, ncalls, name} from the source overlay's own sig."""
     by_addr = {}
-    p = os.path.join(REPO, f".run/sig.{source}.jsonl")
+    p = need(os.path.join(REPO, f"cache/sig.{source}.jsonl"), "make sig-all")
     with open(p) as f:
         for line in f:
             line = line.strip()
@@ -89,7 +91,7 @@ def live_stubs(source):
     **91.6% of all remaining project gain was invisible to target selection**, and 117 of the
     127 reach-134 functions — the entire high-ROI band — were never nominated by anything.
 
-    It rotted silently: .run/fuel_manifest.json (2026-07-08) recorded 130 stubs; the same code
+    It rotted silently: cache/fuel_manifest.json (2026-07-08) recorded 130 stubs; the same code
     today returns 30, because the Phase-26 jr splits moved ~100 stubs out from under a dict
     literal last edited in Phase 22. NOBODY NOTICED, BECAUSE A TARGET THAT IS NEVER NOMINATED
     PRODUCES SILENCE, NOT AN ERROR. Never re-introduce an allowlist here: the next split would
@@ -122,7 +124,7 @@ def nins_from_asm(source, name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--source", default="ov_SC01_077")
-    ap.add_argument("--out", default=".run/fuel_manifest.json")
+    ap.add_argument("--out", default="cache/fuel_manifest.json")
     ap.add_argument("--emit-prefetch", metavar="PATH", default=None,
                     help="also write the UNCACHED ROI-pool addrs (hex, no 0x) here for "
                          "DecompileFunctions.java (reproducible T2 fuel prefetch). ROI pool = "
@@ -137,14 +139,15 @@ def main():
 
     # exemplar_miner routing: addr(int) -> {lever, bucket, mismatch}
     routing = {}
-    rp = os.path.join(REPO, ".run/exemplar_routing.json")
-    if os.path.exists(rp):
+    rp = os.path.join(REPO, "cache/exemplar_routing.json")
+    if note(rp, "tools/sunset/wall_taxonomy.py, then tools/sunset/exemplar_miner.py"):
         for k, v in json.load(open(rp)).items():
             routing[addr_int(v.get("addr", k))] = v
 
-    giants = json.load(open(os.path.join(REPO, ".run/giants.json")))
+    giants = json.load(open(need(os.path.join(REPO, "cache/giants.json"), "nothing regenerates it (the hand-kept GIANT list); restore it from a backup")))
     giant_addrs = {addr_int(g["addr"]) for g in giants}
-    cached = {os.path.basename(p)[:-2] for p in glob.glob(os.path.join(REPO, ".run/ghidra_c/*.c"))}
+    need(os.path.join(REPO, "cache/ghidra_c"), "tools/prefetch_fleet.py")
+    cached = {os.path.basename(p)[:-2] for p in glob.glob(os.path.join(REPO, "cache/ghidra_c/*.c"))}
 
     def reach_of(name):
         s = src_sig.get(addr_int(name))

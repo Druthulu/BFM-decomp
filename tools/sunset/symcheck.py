@@ -25,7 +25,7 @@ Two failure directions, both reported:
 Exit 0 iff the sets are equal. Not a match oracle and not a substitute for the byte-gate — a cheap
 necessary condition (R34: a second oracle that can DISAGREE with the masked ones).
 
-  python3 tools/symcheck.py func_8014D820 --c .run/giants/s18_func_8014D820_close14.c \
+  python3 tools/symcheck.py func_8014D820 --c cache/giants/s18_func_8014D820_close14.c \
       --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077_after
   python3 tools/symcheck.py func_8014D820 --obj build/.../foo.o --asm-subdir <dir>
 """
@@ -66,7 +66,7 @@ def object_syms(obj, fn=None):
 def compile_draft(fn, c_path, asm_subdir, o0=False):
     """Compile via match_one so the triple/flags can never drift from the real gate path (R33:
     derive, don't re-derive). Returns the object it left behind."""
-    work = os.path.join(".run/symcheck", f"{fn}.{os.getpid()}")
+    work = os.path.join("cache/symcheck", f"{fn}.{os.getpid()}")
     cmd = [PY, os.path.join(HERE, "match_one.py"), fn, "--c", c_path,
            "--asm-subdir", asm_subdir, "--work", work]
     if o0:

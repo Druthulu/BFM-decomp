@@ -21,13 +21,14 @@ Stages: baseline-score every member's stored drafts -> classify from the residua
 to WEAVE-SUNK only -> re-score. Nothing here drafts; every body already exists.
 
   python3 tools/weave_sweep.py --limit 5                       # R37 probe
-  python3 tools/weave_sweep.py --members .run/S71_frontier.json # the whole real frontier
+  python3 tools/weave_sweep.py --members cache/S71_frontier.json # the whole real frontier
 
 R32: every input member gets a row or an explicit reason, asserted at the end.
 R41: every rate is printed with its denominator.
 """
 import argparse, hashlib, json, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
+from cache_data import need
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CLOBBER = '__asm__("" : : : "memory");'
@@ -170,9 +171,9 @@ def run_member(m, workdir, cap, lever_all):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--members', default='.run/S71_frontier.json')
-    ap.add_argument('--out', default='.run/S71_weave.jsonl')
-    ap.add_argument('--workdir', default='.run/S71_weave')
+    ap.add_argument('--members', default='cache/S71_frontier.json')
+    ap.add_argument('--out', default='cache/S71_weave.jsonl')
+    ap.add_argument('--workdir', default='cache/S71_weave')
     ap.add_argument('--limit', type=int, default=0)
     ap.add_argument('--only', default=None, help='comma-separated binary:0xADDR')
     ap.add_argument('--drafts-per-fn', type=int, default=4)
@@ -182,7 +183,7 @@ def main():
                          'worse on WEAVE-EARLY than on WEAVE-SUNK, or the classifier is noise)')
     a = ap.parse_args()
 
-    members = json.load(open(a.members))
+    members = json.load(open(need(a.members, 'nothing regenerates it (the P31 S71 weave frontier); pass --members <file>')))
     if a.only:
         want = {(t.split(':')[0], int(t.split(':')[1], 0)) for t in a.only.split(',')}
         members = [m for m in members if (m['binary'], m['addr']) in want]

@@ -94,7 +94,7 @@ def live():
     match = sum(r["matchable"] for r in rows)
     wm = progress.weighted_metrics()
     if not wm:
-        raise SystemExit("audit-digest: no .run/sig.*.jsonl — run `make sig-overlays sig-resident`.")
+        raise SystemExit("audit-digest: no cache/sig.*.jsonl — run `make sig-overlays sig-resident`.")
     return {
         "fn-count": (byte, match),
         "instr":    (wm["fleet_m"], wm["fleet_t"]),

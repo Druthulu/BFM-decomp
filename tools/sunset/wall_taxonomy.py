@@ -22,7 +22,7 @@ Decision tree (per stub func, cookbook §14b/§14c/§14e/§15):
        - default-promotion/arity  -> ARITY_WALL        (documented C-language dead-end, §14e)
        - other                    -> OTHER_CONFLICT
 
-Outputs .run/wall_taxonomy.json (per-fn) + a ranked histogram to stdout. Read-only on tracked
+Outputs cache/wall_taxonomy.json (per-fn) + a ranked histogram to stdout. Read-only on tracked
 files (step 3 writes/reads temp copies under src/ov_SC01_077/_wt_*.c and removes them).
 
   python3 tools/wall_taxonomy.py                      # full census (all stubs), parallel
@@ -37,8 +37,8 @@ OV = "ov_SC01_077"
 SRC = f"src/{OV}/{OV}.c"
 ASM = f"asm/{OV}/nonmatchings/{OV}"
 PY = ".venv/bin/python"
-DRAFTS = ".run/wt_drafts"          # raw m2c output per fn
-UNI = ".run/wt_uni"                # sig_unified drafts (step 3)
+DRAFTS = "cache/wt_drafts"          # raw m2c output per fn
+UNI = "cache/wt_uni"                # sig_unified drafts (step 3)
 NONFAITHFUL = re.compile(r"M2C_ERROR|M2C_BREAK|MULT_HI|MULTU_HI|\bCLZ\b|M2C_TRAP|GLUE_F64|BSWAP")
 
 # pinned compile flags (mirror match_one.py exactly)
@@ -227,7 +227,7 @@ def main():
     ap.add_argument("--limit", type=int, default=0, help="only the first N stubs (probe)")
     ap.add_argument("--jobs", type=int, default=12)
     ap.add_argument("--no-step3", action="store_true", help="skip the TU-context conflict sub-split")
-    ap.add_argument("--out", default=".run/wall_taxonomy.json")
+    ap.add_argument("--out", default="cache/wall_taxonomy.json")
     a = ap.parse_args()
     os.chdir(REPO)
     os.makedirs(DRAFTS, exist_ok=True); os.makedirs(UNI, exist_ok=True)

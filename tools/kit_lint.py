@@ -21,7 +21,7 @@ Six checks, each printed with its denominator (R41), exit 1 on any finding, exit
      (the README says how many remain).
   6. COVERAGE — the number of files scanned is printed; zero files is a failure, never a pass.
 Controls (R39): `--selftest` writes a leak line, a fenced (allowed) line, a provenance (allowed) line and an unlisted
-placeholder into a scratch file under .run/ and asserts checks 1 and 2 catch exactly the two planted defects.
+placeholder into a scratch file under cache/ and asserts checks 1 and 2 catch exactly the two planted defects.
 """
 import json
 import pathlib
@@ -150,7 +150,7 @@ def run_checks(files, do_gitignore=True):
 
 
 def selftest():
-    scratch = REPO / ".run" / "kit_lint_selftest"
+    scratch = REPO / "cache" / "kit_lint_selftest"
     scratch.mkdir(parents=True, exist_ok=True)
     f = scratch / "planted.md"
     f.write_text(

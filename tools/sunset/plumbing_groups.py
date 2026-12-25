@@ -13,7 +13,7 @@ PLUMBING rows, parses the conflict out of the recorded detail, and groups:
             -> tu-scope where decl-shaped; the §171b-1 data-definition carry where undefined
   OTHER   — unparsed detail (counted, printed — R32: never silently dropped)
 
-Output: .run/plumbing_groups.json — rows {binary, fn, sym, klass, detail}; groups keyed
+Output: cache/plumbing_groups.json — rows {binary, fn, sym, klass, detail}; groups keyed
 (klass, binary) with per-symbol clusters, sized for the sweep order (biggest first).
 """
 import collections, glob, json, os, re, sys
@@ -39,7 +39,9 @@ def is_stub(b, fn):
 
 def main():
     newest = {}
-    files = glob.glob(".run/*failed*.classified.txt") + glob.glob(".run/c294/*failed*.classified.txt")
+    files = glob.glob("cache/*failed*.classified.txt") + glob.glob("cache/c294/*failed*.classified.txt")
+    if not files:
+        sys.exit("plumbing_groups: no cache/*failed*.classified.txt ledger. A gate writes them: tools/gate_stage.py")
     for f in files:
         m = LEDGER_RE.search(os.path.basename(f))
         if not m:
@@ -82,12 +84,12 @@ def main():
                                     for (k, b), n in by_kb.most_common(30)],
            "top_symbols": [{"klass": k, "sym": s, "n": n} for (k, s), n in by_sym.most_common(20)],
            "rows": rows}
-    json.dump(out, open(".run/plumbing_groups.json", "w"), indent=1)
+    json.dump(out, open("cache/plumbing_groups.json", "w"), indent=1)
     print(f"plumbing_groups: {len(rows)} still-open PLUMBING rows from {len(files)} ledgers")
     print(f"  by class: {out['by_class']}  (OTHER unparsed: {other})")
     for g in out["top_groups_by_binary"][:12]:
         print(f"  {g['klass']:10} {g['binary']:14} n={g['n']}")
-    print("wrote .run/plumbing_groups.json")
+    print("wrote cache/plumbing_groups.json")
 
 
 if __name__ == "__main__":

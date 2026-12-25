@@ -7,7 +7,7 @@
 set -u
 cd /home/musashi/bfm-decomp
 say(){ echo "[$(date +%H:%M:%S)] [grinder-lane] $*"; }
-while [ ! -e .run/ox_campaign.stop ] && [ ! -e .run/auto/STOP ]; do
+while [ ! -e cache/ox_campaign.stop ] && [ ! -e cache/auto/STOP ]; do
   say "starting a grinder pass"
   .venv/bin/python tools/grinder.py --permute-secs 120 -j 10 --batch 10 \
       --max-closeness 6 --max-nins 220 --idle-secs 120 2>&1 | tail -40

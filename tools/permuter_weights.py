@@ -4,7 +4,7 @@
 Turns the permuter's RANDOM walk into a DIRECTED search over the gcc-2.7.2 lever space
 (docs/gcc-2.7.2-map/{regalloc,sched,cse_expr}.md). A near-miss draft's residual has a KNOWN
 class (the wave agent already diagnosed it — the `klass`/`where_stuck` fields in the backlog,
-the `@class:`/`@stuck:` headers on .run/wave/*.c). §31 says which C-level lever moves each
+the `@class:`/`@stuck:` headers on cache/wave/*.c). §31 says which C-level lever moves each
 class; each lever is exercised by a specific decomp-permuter `perm_*` randomization pass. So
 biasing the pass-selection weights toward the class's levers (and away from value/type noise
 that a COUNT-EXACT register/schedule permutation can never use) makes every mutation land on

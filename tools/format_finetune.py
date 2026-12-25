@@ -43,15 +43,15 @@ def compiles(c):
     # corpus-v3: inline the shared struct/typedefs so struct-using macro bodies COMPILE and are KEPT
     # (else the filter drops every fn that touches an Actor-class field). common.h provides the scalars.
     src = '#include "common.h"\n' + _engine_types() + _TD.sub('', c)
-    wd = os.path.join(REPO, '.run/_ft_cc'); os.makedirs(wd, exist_ok=True)
+    wd = os.path.join(REPO, 'cache/_ft_cc'); os.makedirs(wd, exist_ok=True)
     open(os.path.join(wd, 't.c'), 'w').write(src)
-    p = subprocess.run([_CPP] + _CPPF + ['.run/_ft_cc/t.c'], capture_output=True, cwd=REPO)
+    p = subprocess.run([_CPP] + _CPPF + ['cache/_ft_cc/t.c'], capture_output=True, cwd=REPO)
     if p.returncode: return False
     p = subprocess.run([_CC1] + _CC1F, input=p.stdout, capture_output=True, cwd=REPO)
     if p.returncode: return False
     p = subprocess.run([_PYV, _MASPSX, '--aspsx-version=2.56', '--expand-div'], input=p.stdout, capture_output=True, cwd=REPO)
     if p.returncode: return False
-    p = subprocess.run([_AS] + _ASF + ['-o', '.run/_ft_cc/t.o'], input=p.stdout, capture_output=True, cwd=REPO)
+    p = subprocess.run([_AS] + _ASF + ['-o', 'cache/_ft_cc/t.o'], input=p.stdout, capture_output=True, cwd=REPO)
     return p.returncode == 0
 
 # MUST match api_draft.LEAN_SYS exactly (train/inference align). The "translate EVERY instruction /

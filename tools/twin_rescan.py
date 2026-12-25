@@ -29,12 +29,13 @@ import subprocess
 import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SNAP = os.path.join(REPO, ".run/twin_rescan.snapshot.json")
+SNAP = os.path.join(REPO, "cache/twin_rescan.snapshot.json")
 VENV = os.path.join(REPO, ".venv/bin/python")
 
 
 def scan(max_d):
-    out = os.path.join(REPO, ".run/twin_rescan.latest.json")
+    out = os.path.join(REPO, "cache/twin_rescan.latest.json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
     r = subprocess.run([VENV, "tools/seed_ref.py", "--near", "--max-d", str(max_d), "--json", out],
                        cwd=REPO, capture_output=True, text=True)
     if r.returncode or not os.path.exists(out):

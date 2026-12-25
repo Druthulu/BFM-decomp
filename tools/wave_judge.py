@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
 """Wave judge (tools/wave_judge.py; born as the T4 judge) — per-arm whole-binary gate (G3/P9, exit codes checked per R53), tree reset between arms,
 then the union (best arm per fn) gated once and left in the tree for the commit. Reads targets from
-.run/t4/targets.json and drafts from .run/t4/<arm>/<fn>.c. Writes .run/t4/judge.json.
+cache/t4/targets.json and drafts from cache/t4/<arm>/<fn>.c. Writes cache/t4/judge.json.
 Usage: judge.py [arms...]   (default haiku sonnet opus ds)"""
 import sys, os, json, glob, subprocess, shutil, time
 REPO = '/home/musashi/bfm-decomp'; os.chdir(REPO)
-WAVEDIR = os.environ.get('WAVE', '.run/t4')   # the wave's dir: <WAVEDIR>/targets.json, <WAVEDIR>/<arm>/<fn>.c
-                                              # (.run/t4 is the P31 S62 model-ladder probe — untracked since P33.5, on the
+WAVEDIR = os.environ.get('WAVE', 'cache/t4')   # the wave's dir: <WAVEDIR>/targets.json, <WAVEDIR>/<arm>/<fn>.c
+                                              # (cache/t4 is the P31 S62 model-ladder probe — untracked since P33.5, on the
                                               # maintainer's disk only; pass WAVE=<your wave dir> on a fresh clone)
 sys.path.insert(0, 'tools'); import corpus
+from cache_data import need
 UNION = '--union' in sys.argv
 ARMS = [a for a in sys.argv[1:] if not a.startswith('--')] or ['haiku', 'sonnet', 'opus', 'ds']
-targets = json.load(open(WAVEDIR + '/targets.json'))
+targets = json.load(open(need(WAVEDIR + '/targets.json', 'tools/draw_waves.py, then WAVE=<wave dir>')))
 T = {t['name']: t for t in targets}
 if len(T) != len(targets):   # drafts/targets are keyed by bare fn name; a same-named pair would be mis-gated (R43/R48)
     sys.exit('REFUSED: duplicate fn names in %s/targets.json (name-keyed harness): %s' % (
         WAVEDIR, ' '.join(n for n in T if sum(1 for t in targets if t['name'] == n) > 1)))
+os.makedirs('cache/auto', exist_ok=True)
 def sh(cmd, timeout=3600):
     return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
 def open_fns():
@@ -42,7 +44,7 @@ def gate(arm, fns):
     if n == 0: return {}, 'no drafts'
     bins = ','.join(sorted({T[f]['binary'] for f in fns if os.path.exists(WAVEDIR + '/%s/%s.c' % (arm, f))}))
     t0 = time.time()
-    r = sh(['flock', '.run/auto/draw.lock', '.venv/bin/python', 'tools/sweep_parallel.py', '--drafts', d, '--only', bins, '-j', '4'], 7200)
+    r = sh(['flock', 'cache/auto/draw.lock', '.venv/bin/python', 'tools/sweep_parallel.py', '--drafts', d, '--only', bins, '-j', '4'], 7200)
     open(WAVEDIR + '/gate_%s.log' % arm, 'w').write(r.stdout + r.stderr)
     # banked = INCLUDE_ASM lines the gate removed (git diff; immune to corpus's per-process cache)
     d = sh(['git', 'diff', '-U0', '--', 'src/']).stdout
@@ -75,7 +77,7 @@ def main():
         shutil.copy(WAVEDIR + '/%s/%s.c' % (a, f), '%s/%s/%s.c' % (ud, b, f))
     if pick and UNION:
         bins = ','.join(sorted({T[f]['binary'] for f in pick}))
-        r = sh(['flock', '.run/auto/draw.lock', '.venv/bin/python', 'tools/sweep_parallel.py', '--drafts', ud, '--only', bins, '-j', '4'], 7200)
+        r = sh(['flock', 'cache/auto/draw.lock', '.venv/bin/python', 'tools/sweep_parallel.py', '--drafts', ud, '--only', bins, '-j', '4'], 7200)
         open(WAVEDIR + '/gate_union.log', 'w').write(r.stdout + r.stderr)
         d = sh(['git', 'diff', '-U0', '--', 'src/']).stdout
         import re as _re

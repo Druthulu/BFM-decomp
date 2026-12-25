@@ -208,7 +208,7 @@ def recover(body, to_ov, cf, func):
     ov_SC01_000 vs `D_800D4F8C` in ov_SC01_077), so the exemplar's recovered decls do not transfer —
     the remapped body reintroduces the same conflict class against a different symbol set. Returns None
     if the tools produce nothing (caller falls back to the raw body)."""
-    d_in, d_mid, d_out = (f".run/_fb_{k}_{to_ov}" for k in ("in", "mid", "out"))
+    d_in, d_mid, d_out = (f"cache/_fb_{k}_{to_ov}" for k in ("in", "mid", "out"))
     for d in (d_in, d_mid, d_out):
         shutil.rmtree(os.path.join(REPO, d), ignore_errors=True)
         os.makedirs(os.path.join(REPO, d), exist_ok=True)
@@ -377,7 +377,7 @@ def _bank(func, from_ov, from_addr, to_ov, to_addr):
         # recorded NOTHING, so every caller saw a bare "gate-fail" with no payload and the failure was
         # unroutable. (Measured: wave 6's 13 sibling failures could not be classified at all.) A tool
         # that reports an outcome without the evidence that routes it is the defect class this session
-        # fixed in harvest_verify.classify_fail and .run/s6f_gate.py (untracked since P33.5); this is the third instance.
+        # fixed in harvest_verify.classify_fail and scratch:s6f_gate.py (untracked since P33.5); this is the third instance.
         _out = (b.stdout or "") + (b.stderr or "")
         _hard = [l.strip() for l in _out.splitlines()
                  if ("undefined reference" in l or "multiple definition" in l
@@ -426,7 +426,7 @@ def main():
               + (f"  {detail}" if status not in ("BANKED",) else ""), flush=True)
     print(f"\n=== {func}: {tally} ===")
     print(f"banked {len(banked)} siblings")
-    json.dump(banked, open(f".run/banked_{func}.json", "w"))
+    json.dump(banked, open(f"cache/banked_{func}.json", "w"))
 
 
 if __name__ == "__main__":

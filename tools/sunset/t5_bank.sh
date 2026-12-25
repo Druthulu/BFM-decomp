@@ -23,6 +23,7 @@ BUSY=$(pgrep -af 'maintenance\.sh|sweep_parallel\.py|gate_stage\.py|gate_main\.p
 [ -z "$BUSY" ] || { say "REFUSED: another gate/lane is running:"; echo "$BUSY" | head; exit 2; }
 DIRTY=$(git status --porcelain -- src/ config/)
 [ -z "$DIRTY" ] || { say "REFUSED: src/ or config/ is dirty — inspect/commit first (R42), never revert:"; echo "$DIRTY" | head; exit 2; }
+mkdir -p cache/auto
 say "judging arms: $ARMS"
 WAVE="$WAVE" .venv/bin/python tools/wave_judge.py $ARMS --union 2>&1 | tee "$WAVE/judge.log"
 [ "${PIPESTATUS[0]}" = 0 ] || { say "judge exited non-zero — stopping (tree left as is)"; exit 3; }
@@ -53,7 +54,7 @@ PY
 )
 if [ "${UNB:-0}" != 0 ]; then
   say "recovery: $UNB un-banked draft(s) -> fix_tu_ret_decls (TU 'extern void' on a value-returning fn)"
-  flock .run/auto/draw.lock .venv/bin/python tools/fix_tu_ret_decls.py --pairs-file "$WAVE/ret_pairs.json" \
+  flock cache/auto/draw.lock .venv/bin/python tools/fix_tu_ret_decls.py --pairs-file "$WAVE/ret_pairs.json" \
       --drafts "$WAVE/recover" -j 4 2>&1 | tee "$WAVE/recover.log" | tail -3
   N=$(git diff -U0 -- src/ | grep -cE '^-INCLUDE_ASM' || true)
   SUMMARY="$SUMMARY, +recovery"
@@ -68,7 +69,7 @@ if [ "${UNB:-0}" != 0 ]; then
   if [ -n "$(ls "$WAVE/mirror" 2>/dev/null)" ]; then
     MB=$(ls "$WAVE"/mirror/*/ -d 2>/dev/null | sed 's#.*/mirror/##;s#/##' | paste -sd, -)
     say "decl-mirror: gating $(find "$WAVE/mirror" -name '*.c' | wc -l) repaired draft(s) in $MB"
-    flock .run/auto/draw.lock .venv/bin/python tools/sweep_parallel.py --drafts "$WAVE/mirror" \
+    flock cache/auto/draw.lock .venv/bin/python tools/sweep_parallel.py --drafts "$WAVE/mirror" \
         --only "$MB" -j 4 2>&1 | tail -3
     N=$(git diff -U0 -- src/ | grep -cE '^-INCLUDE_ASM' || true)
     SUMMARY="$SUMMARY, +mirror"

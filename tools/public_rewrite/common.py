@@ -1,6 +1,6 @@
 """common.py — shared pieces of the public-flip rewrite tooling (P33 C1). Not a CLI.
 
-Everything ROM-derived, personal or old-hash-bearing lives ONLY under .run/public_rewrite/ (gitignored): the
+Everything ROM-derived, personal or old-hash-bearing lives ONLY under cache/public_rewrite/ (gitignored): the
 dictionary of old commit hashes, the mailmap, the blob-id list, the bundle, the bare clone. No personal address and
 no old hash is ever a literal in this package — they are derived from the repository at run time.
 """
@@ -16,7 +16,7 @@ import sys
 REPO = pathlib.Path(__file__).resolve().parents[2]
 TOOLS = REPO / "tools"
 HERE = pathlib.Path(__file__).resolve().parent
-SCRATCH = REPO / ".run" / "public_rewrite"
+SCRATCH = REPO / "cache" / "public_rewrite"
 PURGE_FILE = HERE / "purge_set.txt"
 DICT_FILE = SCRATCH / "dict.json"
 MAILMAP_FILE = SCRATCH / "mailmap"

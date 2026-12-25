@@ -116,7 +116,7 @@ def main():
     print('eval_lora: %s @ %s -> %d held-out fns, %d iters\n' % (api_draft.MODEL, api_draft.API_BASE, len(rows), a.iters))
     match = near = fail = 0
     for r in rows:
-        c = eval_one(r, a.iters, os.path.join(REPO, '.run/_eval_lora'))
+        c = eval_one(r, a.iters, os.path.join(REPO, 'cache/_eval_lora'))
         tag = 'MATCH' if c == 0 else ('compile/near-fail' if c >= 10 ** 8 else 'near %d' % c)
         if c == 0: match += 1
         elif c >= 10 ** 8: fail += 1

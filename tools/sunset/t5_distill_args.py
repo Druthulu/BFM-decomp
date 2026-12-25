@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tools/t5_distill_args.py — build the R16 distill slate for a Claude wave (P31 S63 T5).
 
-Usage: t5_distill_args.py --wave .run/t5a --wfdir <dir> [--wave .run/t5b --wfdir <dir> ...]
+Usage: t5_distill_args.py --wave cache/t5a --wfdir <dir> [--wave cache/t5b --wfdir <dir> ...]
                           [--label 'P31 S63'] [--all-arms] [--out <path>]
 --wave/--wfdir may be repeated and are paired POSITIONALLY (the Nth wave with the Nth wfdir), so one
 distill run can cover several waves; the slates are concatenated and de-duplicated by (binary, fn).

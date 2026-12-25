@@ -21,7 +21,7 @@ code object contributes at most ONE contiguous .rodata run, so two matched jr-fu
 code subseg (non-adjacent jtbls in the island) are UNSATISFIABLE -> this tool fails loud, and the
 caller must first isolate one into its own code subseg (the whale `_o0b` precedent).
 
-MULTI-TABLE spans & the 8-align pad spec (Phase-29 §8e; .run/probe_jtbl/verdict.md): cc1 emits
+MULTI-TABLE spans & the 8-align pad spec (Phase-29 §8e; scratch:probe_jtbl/verdict.md): cc1 emits
 `.align 3` before EVERY jump table and maspsx passes it through, so a merged same-subseg span whose
 non-first table sits at an original vram ≡4 mod 8 would gain a +4 interior pad the original does
 not have (originally-separate TUs pack TIGHT) — and conversely a real intra-TU pad word must be
@@ -415,7 +415,7 @@ def jtbl_range(ov, jtbl_hex, labels, region_end_vram, fn=None, sub=None):
     (byte-confirmed: `func_8015AE2C` → `sltiu 0x7` = 7 entries, yet the raw dlabel spans 8 words).
 
     Why trim (CORRECTED Phase-29 §8e — the old rationale "maspsx drops `.align`" was FALSE; maspsx
-    passes it through, .run/probe_jtbl/verdict.md): the pad belongs to the NEXT table's `.align 3`,
+    passes it through, scratch:probe_jtbl/verdict.md): the pad belongs to the NEXT table's `.align 3`,
     which is emitted only if that next table's owner is compiled in the SAME object. When the next
     owner is unmatched (or another TU), the carved object ends at the last real entry, so carving
     to the next dlabel would reserve the pad word the object does not supply — under-filling the

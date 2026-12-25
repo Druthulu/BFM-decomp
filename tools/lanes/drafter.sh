@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # THE LANE THAT MUST NEVER STOP. Drafting is the only thing gated by the free-ox clock; it touches
-# nothing but .run/, so no code change to the gater, the tooling or the rules ever needs to stop it.
+# nothing but cache/, so no code change to the gater, the tooling or the rules ever needs to stop it.
 # Measured 2026-08-23: 139 of 162 idle minutes were this lane being killed to ship a fix.
 #
 # 1720 ox = the 10x Drew asked for. Both caps I previously set were measurement artifacts:
@@ -134,7 +134,7 @@ export TAIL_DONE_FRAC=0.80
 export ONE_PER_GID=0
 export MAX_BINS=250
 export MAX_429=10
-while [ ! -e .run/ox_campaign.stop ]; do
+while [ ! -e cache/ox_campaign.stop ]; do
   .venv/bin/python tools/ox_campaign.py --drafter \
       --workers 2000 \
       --models 'stealth/ox-alpha:2000' \

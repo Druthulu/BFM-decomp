@@ -4,7 +4,7 @@
 WHAT IT DOES
     Checks a COMMIT out into its own git worktree, provisions the untracked build deps, and runs
     the full clean fleet verify (`make extract-all && make check-all`) there — so R22 no longer
-    blocks the main tree. Writes .run/verify/<sha>.json with the verdict and toolchain provenance.
+    blocks the main tree. Writes cache/verify/<sha>.json with the verdict and toolchain provenance.
 
 WHAT A GREEN RESULT LICENSES (say exactly this, no more)
     "Commit <sha>: clean-fleet N/N byte-identical from a pristine checkout of its TRACKED SOURCE,
@@ -135,7 +135,7 @@ def provision(wt, prov):
                 os.symlink(os.path.join(src_ex, "retail", name), dst)
     prov["extracted"] = "symlinked .CD/.CD.dir bulk -> main clone (untracked, ROM-derived)"
 
-    # 3b. .run/obj40 — the PsyQ SDK ELF objects (LIBCD/LIBGS/LIBETC/LIBGPU/LIBMCRD ...).
+    # 3b. cache/obj40 — the PsyQ SDK ELF objects (LIBCD/LIBGS/LIBETC/LIBGPU/LIBMCRD ...).
     #
     # Same class as extracted/: gitignored because it is SDK-derived, deterministic, regenerable
     # (tools/psyq_build_libs.sh), and READ-ONLY during a build. The Makefile's LIBCD_ELF and friends
@@ -144,17 +144,17 @@ def provision(wt, prov):
     # `undefined reference to CdReadyCallback` at 212/213, which reads as a source regression and is
     # nothing of the kind. tools/psyq/lib40_elf/*.a WAS present (it is tracked), which is exactly why
     # the gap was not obvious — the archives are there, the extracted objects are not.
-    o40 = os.path.join(wt, ".run/obj40")
+    o40 = os.path.join(wt, "cache/obj40")
     if not os.path.isdir(o40):
-        src_o40 = os.path.join(REPO, ".run/obj40")
+        src_o40 = os.path.join(REPO, "cache/obj40")
         if not os.path.isdir(src_o40):
-            return (".run/obj40 absent in BOTH the worktree and the main clone — "
+            return ("cache/obj40 absent in BOTH the worktree and the main clone — "
                     "run tools/psyq_build_libs.sh first")
         os.makedirs(os.path.dirname(o40), exist_ok=True)
         os.symlink(src_o40, o40)
     prov["obj40"] = "symlinked -> main clone (untracked, SDK-derived PsyQ ELF objects)"
 
-    # 3c. .run/sig.<bin>.jsonl — the per-binary function signature index.
+    # 3c. cache/sig.<bin>.jsonl — the per-binary function signature index.
     #
     # THIRD instance of the same class (extracted/ 3, obj40 3b, this): gitignored because it is
     # derived, deterministic, regenerable (`make sig-all`), and READ-ONLY during a run. It is what
@@ -167,14 +167,14 @@ def provision(wt, prov):
     # scan found 0 owners, and the R32 "every carve resolves to exactly one owner" assertion fired —
     # reporting carve CORRUPTION in a tree that had none. The swallow is fixed at that end too
     # (R54: a guard downstream of the failure is not a guard); this end removes the cause.
-    sigs = sorted(glob.glob(os.path.join(REPO, ".run", "sig.*.jsonl")))
+    sigs = sorted(glob.glob(os.path.join(REPO, "cache", "sig.*.jsonl")))
     if not sigs:
-        return (".run/sig.*.jsonl absent in the main clone — run `make sig-all` first "
+        return ("cache/sig.*.jsonl absent in the main clone — run `make sig-all` first "
                 "(a worktree run without them reports FALSE carve corruption)")
-    os.makedirs(os.path.join(wt, ".run"), exist_ok=True)
+    os.makedirs(os.path.join(wt, "cache"), exist_ok=True)
     linked = 0
     for s in sigs:
-        dst = os.path.join(wt, ".run", os.path.basename(s))
+        dst = os.path.join(wt, "cache", os.path.basename(s))
         if not os.path.exists(dst):
             os.symlink(s, dst)
             linked += 1
@@ -214,7 +214,7 @@ def main():
     # whatever it was already on — in that instance `commit:orphan-35 "TEMP: deliberate corruption for the
     # verify-worktree negative control"`, left behind by the Stage-2 control. The tool then reported
     # a perfectly real 212/213 RED naming ov_SC02_037 against a commit the caller never asked for,
-    # and wrote it to `.run/verify/HEAD.json`. The main tree built that same binary byte-identical.
+    # and wrote it to `cache/verify/HEAD.json`. The main tree built that same binary byte-identical.
     sha = run(["git", "rev-parse", a.sha or "HEAD"], cwd=REPO, quiet=True).stdout.strip()
     if not sha:
         sys.exit(f"could not resolve --sha {a.sha!r} in {REPO}")
@@ -222,8 +222,8 @@ def main():
     t0 = time.time()
     prov = {}
     out = {"sha": sha, "verdict": "ERROR", "provenance": prov}
-    os.makedirs(os.path.join(REPO, ".run/verify"), exist_ok=True)
-    outp = os.path.join(REPO, f".run/verify/{short}.json")
+    os.makedirs(os.path.join(REPO, "cache/verify"), exist_ok=True)
+    outp = os.path.join(REPO, f"cache/verify/{short}.json")
 
     def finish(verdict, **kw):
         out.update(verdict=verdict, wall_s=round(time.time() - t0, 1), **kw)

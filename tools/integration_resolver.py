@@ -26,11 +26,11 @@ under it; probed on func_80184A68). Every candidate is re-judged against TODAY'S
                       fields, so a body naming the WRONG symbol still reads MATCH and then dies at
                       link (§171). AGREE/UNRESOLVED/COMPILE-FAIL(standalone-only) -> stage;
                       MISMATCH + shape MATCH -> aprop_symfix rebase -> rtu -> reloc -> stage on AGREE
-  stage    .run/sweep_resolver/<binary>/<fn>.c   (doubly-verified bodies only)
+  stage    cache/sweep_resolver/<binary>/<fn>.c   (doubly-verified bodies only)
   gate     sweep_parallel over the stage dir (whole-binary SHA, G3/P9 — THE sole arbiter), then
            commit immediately (R42), counting banks from the INCLUDE_ASM invariant, never from
            messages (R33).
-  ledger   .run/resolver/verdicts.jsonl — one row per (binary, fn, candidate) with the verdict,
+  ledger   cache/resolver/verdicts.jsonl — one row per (binary, fn, candidate) with the verdict,
            current closeness, first real diagnostic, and the (draft, split-TU) hashes; a later pass
            re-judges an item only when one of those hashes moved, so the lane converges instead of
            re-staging the same rejected body every 45 minutes.
@@ -72,12 +72,12 @@ import corpus                                                            # noqa:
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = ".venv/bin/python"
-RUN = ".run/resolver"
+RUN = "cache/resolver"
 LEDGER = f"{RUN}/verdicts.jsonl"
-BACKLOG_MAIN = ".run/backlog.jsonl"
-BACKLOG_BULK = ".run/auto/bulk/*.backlog.jsonl"
-REJECTS = ".run/reloc_rejects.jsonl"
-STAGE_DEFAULT = ".run/sweep_resolver"
+BACKLOG_MAIN = "cache/backlog.jsonl"
+BACKLOG_BULK = "cache/auto/bulk/*.backlog.jsonl"
+REJECTS = "cache/reloc_rejects.jsonl"
+STAGE_DEFAULT = "cache/sweep_resolver"
 STAGEABLE_RELOC = ("AGREE", "UNRESOLVED", "COMPILE-FAIL")   # COMPILE-FAIL = standalone-only (§ rtu_second_chance)
 FINAL_NEG = ("DIFF", "CC1", "CPP", "MASPSX", "AS", "SYMBOL-MISMATCH", "GATE-REJECTED",
              "NEEDS-TU-EDIT", "NO-OBJ-FN", "UNKNOWN", "RELOC-ERR", "TIMEOUT", "EDIT-FAIL",
@@ -603,7 +603,7 @@ def gate_and_commit(stage, gate_jobs, n_staged):
     say("gating %d staged draft(s) via sweep_parallel -j %d (whole-binary SHA, G3/P9) -> %s" % (n_staged, gate_jobs, log))
     with open(log, "a") as f:
         f.write("=== %s gate of %d staged ===\n" % (time.strftime("%Y-%m-%d %H:%M:%S"), n_staged))
-        # no external flock here: main() already holds .run/auto/draw.lock in-process for the whole
+        # no external flock here: main() already holds cache/auto/draw.lock in-process for the whole
         # judge+gate (a child `flock` on the same file would deadlock against its parent)
         p = subprocess.run([PY, "tools/sweep_parallel.py", "--drafts", stage, "-j", str(gate_jobs)],
                            cwd=REPO, stdout=f, stderr=subprocess.STDOUT)
@@ -651,7 +651,7 @@ def main():
     ap.add_argument("--no-demote", action="store_true", help="do not write current-closeness backlog rows")
     ap.add_argument("--no-transforms", action="store_true")
     ap.add_argument("--no-lock", action="store_true",
-                    help="do not take .run/auto/draw.lock (ONLY when no gate can be in flight)")
+                    help="do not take cache/auto/draw.lock (ONLY when no gate can be in flight)")
     a = ap.parse_args()
     os.chdir(REPO)
     a.run_id = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
@@ -718,14 +718,14 @@ def main():
     # ---- serialise with every gate: rtu_match reads the src/ TUs a gate transiently splices into,
     # and the wave gater / maintenance sweep hold this lock for exactly that window ----
     if not a.no_lock:
-        os.makedirs(".run/auto", exist_ok=True)
-        _lk = open(".run/auto/draw.lock", "a+")
+        os.makedirs("cache/auto", exist_ok=True)
+        _lk = open("cache/auto/draw.lock", "a+")
         try:
             fcntl.flock(_lk, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except OSError:
-            say("waiting for .run/auto/draw.lock (a gate or sweep is in flight; rtu must not read a TU mid-splice)")
+            say("waiting for cache/auto/draw.lock (a gate or sweep is in flight; rtu must not read a TU mid-splice)")
             fcntl.flock(_lk, fcntl.LOCK_EX)
-        say("holding .run/auto/draw.lock for the judge+gate")
+        say("holding cache/auto/draw.lock for the judge+gate")
 
     # ---- instrument check ----
     if a.negative_control:
@@ -818,7 +818,7 @@ def main():
             say("RESULT: banked %d of %d staged, of %d judged, of %d nominated (INCLUDE_ASM invariant)"
                 % (len(banked), n_staged, len(final), len(set(bl) | set(rj))))
     elif n_staged:
-        say("staged %d draft(s) in %s — gate with: flock .run/auto/draw.lock %s tools/sweep_parallel.py --drafts %s -j %d"
+        say("staged %d draft(s) in %s — gate with: flock cache/auto/draw.lock %s tools/sweep_parallel.py --drafts %s -j %d"
             % (n_staged, a.stage, PY, a.stage, a.gate_jobs))
     json.dump(summary, open(os.path.join(RUN, "last_summary.json"), "w"), indent=1)
     return 0

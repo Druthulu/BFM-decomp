@@ -10,15 +10,15 @@
 # What is needed, and where it comes from:
 #   psyq-obj-parser          decomp.me's release tarball (URL below); tarball + binary sha256 recorded.
 #   RTL 4.2 + libpad 4.2.1   archive.org (URL below) -> tools/psyq/lib421/ (the J421PD.ZIP payload: LIBPAD.LIB 4.2.1
-#                            + LIBAPI.LIB 4.2) -> .run/obj42/{libpad421,libapi42}.
+#                            + LIBAPI.LIB 4.2) -> cache/obj42/{libpad421,libapi42}.
 #   PsyQ 4.0 libraries (20)  NO public URL. They are PSX/LIB/*.LIB on the redump disc "PlayStation - Programmer
 #                            Tools - Run-time Library 4.0 (USA) (PC-CD ROM Release 2.0)" (DTL-S2002, volume
 #                            PROGTOOL): pass its Track-1 .bin with --disc (tools/psyq_libs_from_disc.py extracts
 #                            them with the project's own ISO walker) or a directory holding the 20 files with
 #                            --from. Without either, and without tools/psyq/lib40/ already present, this REFUSES.
-# Then the existing builders run — psyq_build_libs.sh (10 libs -> .run/obj40/<lib>), make_libgs.sh
-# (.run/obj40/libgs_used), make_snd_used.py (.run/obj40/snd_used), the lib421 ELF step, make_apicard_used.py
-# (.run/obj42/apicard_used) — and `make -j$(nproc) sdk-dual` proves main byte-identical WITH and WITHOUT them.
+# Then the existing builders run — psyq_build_libs.sh (10 libs -> cache/obj40/<lib>), make_libgs.sh
+# (cache/obj40/libgs_used), make_snd_used.py (cache/obj40/snd_used), the lib421 ELF step, make_apicard_used.py
+# (cache/obj42/apicard_used) — and `make -j$(nproc) sdk-dual` proves main byte-identical WITH and WITHOUT them.
 set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO"
@@ -30,7 +30,7 @@ RTL42_URL='https://archive.org/download/play-station-programmer-tool-runtime-lib
 RTL42='PlayStation_Programmer_Tool_-_Runtime_Library_Version_4.2.7z'
 CK="$REPO/tools/psyq_CHECKSUMS.sha256"
 PSYQ="$REPO/tools/psyq"
-SCRATCH="$REPO/.run/psyq_fetch"
+SCRATCH="$REPO/cache/psyq_fetch"
 DISC=""; FROM=""; BUILD=1
 while [ $# -gt 0 ]; do
     case "$1" in
@@ -109,21 +109,21 @@ say "verified the 20 PsyQ 4.0 libraries in tools/psyq/lib40/"
 
 [ "$BUILD" = 1 ] || { say "--no-build: SDK pieces in place, nothing built"; exit 0; }
 
-# 4) the builders (all regenerable; outputs under .run/obj40, .run/obj42, tools/psyq/lib40_elf)
-say "psyq_build_libs.sh (10 libraries -> .run/obj40/<lib>)"
+# 4) the builders (all regenerable; outputs under cache/obj40, cache/obj42, tools/psyq/lib40_elf)
+say "psyq_build_libs.sh (10 libraries -> cache/obj40/<lib>)"
 tools/psyq_build_libs.sh LIBCD LIBETC LIBGPU LIBMCRD LIBC2 LIBGTE LIBGS LIBSPU LIBSND LIBCARD
-say "make_libgs.sh (-> .run/obj40/libgs_used)"
+say "make_libgs.sh (-> cache/obj40/libgs_used)"
 tools/make_libgs.sh >/dev/null
-say "make_snd_used.py (-> .run/obj40/snd_used)"
+say "make_snd_used.py (-> cache/obj40/snd_used)"
 python3 tools/make_snd_used.py >/dev/null
-say "lib421 -> .run/obj42/{libpad421,libapi42}"
+say "lib421 -> cache/obj42/{libpad421,libapi42}"
 for pair in LIBPAD:libpad421 LIBAPI:libapi42; do
-    L=${pair%%:*}; d=".run/obj42/${pair##*:}"
+    L=${pair%%:*}; d="cache/obj42/${pair##*:}"
     rm -rf "$d"; mkdir -p "$d"
     python3 tools/psyq_lib_split.py "$PSYQ/lib421/$L.LIB" "$d" >/dev/null
     for o in "$d"/*.obj; do "$PSYQ/psyq-obj-parser" "$o" -o "${o%.obj}.o" >/dev/null 2>&1 || true; done
 done
-say "make_apicard_used.py (-> .run/obj42/apicard_used)"
+say "make_apicard_used.py (-> cache/obj42/apicard_used)"
 python3 tools/make_apicard_used.py >/dev/null
 
 # 5) prove both legs

@@ -8,7 +8,7 @@ member site so the same bytes land at each member vram.
 WHAT THE REGISTRY CLAIMS, AND HOW EACH CLAIM IS CHECKED  (Phase 26-A tooling audit; R32/R33)
 --------------------------------------------------------------------------------------------
 C1  EQUIVALENCE — "these member vrams hold the same code IN THE ORIGINAL BINARY."
-    Checked against .run/sig.<bin>.jsonl, which signs the ORIGINAL bytes. A genuine EXTERNAL
+    Checked against cache/sig.<bin>.jsonl, which signs the ORIGINAL bytes. A genuine EXTERNAL
     oracle: it catches a group registered with a wrong hash, or a member vram whose original
     bytes are not in the claimed equivalence class.
     It does NOT — and cannot — detect SOURCE drift: a sig is a property of the ROM, so it is
@@ -25,7 +25,7 @@ C2  BANK — "the body is matched once in `source` (named `func`) and INSTANTIAT
 COVERAGE (R32) — the run reports found-vs-candidates and REFUSES to print a green it did not earn.
     A member whose binary has no signature file is UNVALIDATED for C1, and the run FAILS unless
     --allow-unsigned. Pre-audit this printed [WARN] and still exited 0 — so on a fresh clone, where
-    .run/sig.*.jsonl does not exist at all, the gate validated NOTHING and passed.
+    cache/sig.*.jsonl does not exist at all, the gate validated NOTHING and passed.
 
 WHY THIS TOOL IS AUDITED FIRST
 ------------------------------
@@ -48,7 +48,7 @@ import argparse, json, os, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from dup_report import BINARIES  # single source of truth for per-binary .run/sig.<bin>.jsonl paths
+from dup_report import BINARIES  # single source of truth for per-binary cache/sig.<bin>.jsonl paths
 
 TIERS = ("h_exact", "h_norm", "h_text")   # h_text (Phase 35 T5b): one TEXT at one address whose bytes vary per binary — C1 per member
 
@@ -135,7 +135,7 @@ def stub_addrs(binary):
 
 
 def _load_sig_index(rel):
-    """addr(int) -> sig row for .run/sig.<bin>.jsonl, or None if the file is absent."""
+    """addr(int) -> sig row for cache/sig.<bin>.jsonl, or None if the file is absent."""
     p = ROOT / rel
     if not p.exists():
         return None
@@ -287,7 +287,7 @@ def check(groups, binary_filter=None, allow_unsigned=False):
           f"| C1 coverage {members_c1}/{members_seen} members signed")
     if unvalidated:
         msg = (f"dedup-check: {unvalidated} member(s) UNVALIDATED — their binary has no "
-               f".run/sig.<bin>.jsonl, so the equivalence claim could not be checked at all. "
+               f"cache/sig.<bin>.jsonl, so the equivalence claim could not be checked at all. "
                f"Run `make sig-overlays` (or pass --allow-unsigned to accept an unverified registry).")
         if allow_unsigned:
             print(f"[WARN] {msg}")

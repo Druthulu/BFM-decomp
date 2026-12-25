@@ -44,6 +44,7 @@ import yaml
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus
+from cache_data import need
 import family_hseq          # has_mid_jr — the ONE jr oracle (R33)
 import family_remap as FR   # stream_words/nins_of
 
@@ -51,14 +52,14 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = sys.executable
 REGISTRY = "config/dedup.us.yaml"
 SHARED_INCLUDE = '#include "../shared/engine_core.h"'
-EXTEND_DIR = ".run/extend"
+EXTEND_DIR = "cache/extend"
 
 
 def sig_hashes(binary):
     """{vram_int: h_exact} from the binary's sig — the ORIGINAL bytes, independent of splat."""
     out = {}
-    p = os.path.join(REPO, f".run/sig.{binary}.jsonl")
-    for line in open(p):
+    p = os.path.join(REPO, f"cache/sig.{binary}.jsonl")
+    for line in open(need(p, "make sig-all")):
         d = json.loads(line)
         out[int(d["addr"], 16)] = d["h_exact"]
     return out
@@ -212,8 +213,8 @@ def gate(binary, drafts_dir, chunk, ladder=True):
     rungs are draft-local and safe.
     """
     good = open(os.path.join(REPO, f"config/check.{binary}.sha")).read().split()[0]
-    vout = f".run/extend_verified.{binary}.txt"
-    fout = f".run/extend_failed.{binary}.txt"
+    vout = f"cache/extend_verified.{binary}.txt"
+    fout = f"cache/extend_failed.{binary}.txt"
     if ladder:
         cmd = [PY, "tools/gate_stage.py", "--binary", binary,
                "--drafts", os.path.relpath(drafts_dir, REPO), "--no-propagate",

@@ -22,7 +22,7 @@ R32/R35 — CONTROLS RUN FIRST and this exits non-zero if they fail. The two byt
 An oracle that cannot reproduce those is not evidence about anything else.
 
 Usage:
-    tools/idxtab_map.py                     # controls + full fleet -> .run/idxtab_map.json
+    tools/idxtab_map.py                     # controls + full fleet -> cache/idxtab_map.json
     tools/idxtab_map.py --binaries ov_SC03_001,ov_SC01_000
     tools/idxtab_map.py --controls-only
 """
@@ -251,7 +251,7 @@ def main():
     ap.add_argument("--binaries", help="comma list (default: every onboarded binary)")
     ap.add_argument("--controls-only", action="store_true")
     ap.add_argument("--min-len", type=int, default=2, help="min IDXTAB entries (default 2)")
-    ap.add_argument("--out", default=".run/idxtab_map.json")
+    ap.add_argument("--out", default="cache/idxtab_map.json")
     a = ap.parse_args()
 
     bases, total = cd_bases()

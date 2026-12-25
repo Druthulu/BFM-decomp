@@ -2,10 +2,10 @@
 """tools/t5_targets.py — draw ONE routed Claude-wave slate from the S61 frontier classes (P31 S62 T5).
 
 Usage:
-  t5_targets.py --wave .run/t5a [--classes K-NEVER-TOUCHED,L-LOW-TOUCH] [--n 48]
-                [--residue .run/t5a[,.run/t5b]] [--main-only] [--ledger .run/t5/drawn.json] [--dry]
+  t5_targets.py --wave cache/t5a [--classes K-NEVER-TOUCHED,L-LOW-TOUCH] [--n 48]
+                [--residue cache/t5a[,cache/t5b]] [--main-only] [--ledger cache/t5/drawn.json] [--dry]
 
-Population = the named classes' members (.run/frontier_s61/class_members.json, 'binary:fn' strings)
+Population = the named classes' members (cache/frontier_s61/class_members.json, 'binary:fn' strings)
 that are STILL OPEN per corpus.stubs (the R32-asserting oracle; a binary whose oracle refuses is
 EXCLUDED LOUDLY and counted) and not already drawn (the ledger, keyed (binary, fn) — R48).
 main is excluded unless --main-only: sweep_parallel/wave_judge refuse main (R43); main goes through
@@ -24,25 +24,26 @@ import argparse, collections, json, os, sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(REPO)
 sys.path.insert(0, 'tools')
 import corpus
+from cache_data import need
 
-CLASSES = '.run/frontier_s61/class_members.json'
+CLASSES = 'cache/frontier_s61/class_members.json'
 BANDS = ('<=50', '51-120', '>120')
 def band(n): return '<=50' if n <= 50 else ('51-120' if n <= 120 else '>120')
 def arm_for(n): return 'sonnet' if n <= 120 else 'opus'
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--wave', required=True, help='wave dir, e.g. .run/t5a (targets.json is written here)')
+    ap.add_argument('--wave', required=True, help='wave dir, e.g. cache/t5a (targets.json is written here)')
     ap.add_argument('--classes', default='K-NEVER-TOUCHED,L-LOW-TOUCH')
     ap.add_argument('--n', type=int, default=48)
     ap.add_argument('--max-per-bin', type=int, default=4, help='cap per binary (spreads a calibration wave; 0 = no cap)')
     ap.add_argument('--residue', default='', help='comma-separated prior wave dirs whose un-banked fns escalate to opus')
     ap.add_argument('--main-only', action='store_true')
-    ap.add_argument('--ledger', default='.run/t5/drawn.json')
+    ap.add_argument('--ledger', default='cache/t5/drawn.json')
     ap.add_argument('--dry', action='store_true')
     a = ap.parse_args()
 
-    cm = json.load(open(CLASSES))
+    cm = json.load(open(need(CLASSES, 'nothing regenerates it (the P31 S61 frontier classes); restore it from a backup')))
     ledger = json.load(open(a.ledger)) if os.path.exists(a.ledger) else {}
     wid = os.path.basename(a.wave.rstrip('/'))
     # running the tool for a wave DEFINES that wave: drop its own earlier ledger entries first

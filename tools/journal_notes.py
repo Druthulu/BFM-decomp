@@ -12,12 +12,12 @@ having already refused at least one earlier wave):
   * 29 / 39 (74%) cite a prior attempt or the pack's history as what they used;
   * 4 / 39 (10%) RECOVERED a previously-MATCHing body straight off disk instead of re-deriving it
     (`ov_SC05_003/func_80181720`: the pack's warm-start was a FAILED draft while attempt 3's MATCH
-    was still sitting under `.run/S70x_1/opus`);
+    was still sitting under `scratch:S70x_1/opus`);
   * 11 / 39 (28%) matched on the first compile.
 The failure modes it removes are the expensive ones: re-testing a measured-inert lever, and
 re-deriving a body that already exists.
 
-  python3 tools/journal_notes.py --wave .run/<wave>          # append to every pack in the wave
+  python3 tools/journal_notes.py --wave cache/<wave>          # append to every pack in the wave
   python3 tools/journal_notes.py --fn func_X --binary B      # print what we hold on one function
 
 R32: prints coverage (targets with notes / targets) so a silent zero cannot pass as "no history".
@@ -32,13 +32,13 @@ MIN_NOTE = 120
 
 
 LOCAL = os.path.join(
-    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), '.run/journal_notes_local.jsonl')
+    os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'cache/journal_notes_local.jsonl')
 
 
 def load(paths=None):
     """-> {(binary|None, fn): [ {status, closeness, klass, note} ]}, newest journals last.
 
-    Reads the agent journals AND `.run/journal_notes_local.jsonl`, a project-local file in the same
+    Reads the agent journals AND `cache/journal_notes_local.jsonl`, a project-local file in the same
     row shape. The local file is how work that never produced a journal row still reaches the next
     pack — a stopped agent's scratch directory, a hand-measured refutation, a gate cause found
     outside a drafting run. Same schema, same consumer, one code path."""

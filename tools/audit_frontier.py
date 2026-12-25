@@ -5,21 +5,21 @@ WHY THIS EXISTS  (Drew's MASTER_REMAINING proposal, P30 S39; docs/decision-log.m
 ============================================================================================
 The project already derives a total / banked / remaining triple, and derives it correctly:
 
-    total     = .run/sig.*.jsonl        (sig_image over the ORIGINAL bytes, independent of splat)
+    total     = cache/sig.*.jsonl        (sig_image over the ORIGINAL bytes, independent of splat)
     banked    = sig - stubs             (the proven invariant: INCLUDE_ASM pastes the original asm,
                                          so a function NOT wrapped in it is byte-exact)
     remaining = corpus.stubs(binary)    (derived from the filesystem, coverage-asserted, R32/R33)
 
 So a hand-maintained MASTER_REMAINING file would be strictly worse: it can drift, and — as the
 Phase-26 audit proved ~10 times over — it drifts SILENTLY and in the flattering direction (the
-canonical case: `.run/fuel_manifest.json` recorded 130 live stubs when the truth was 30, hiding
+canonical case: `cache/fuel_manifest.json` recorded 130 live stubs when the truth was 30, hiding
 91.6% of remaining gain, and nobody noticed BECAUSE A TARGET THAT IS NEVER NOMINATED PRODUCES
 SILENCE, NOT AN ERROR). R33: derive, don't re-derive; the best outcome is a deleted scanner.
 
 WHAT IS ACTUALLY MISSING, and what this file fixes
 --------------------------------------------------
 "What's left" is answered today by SIX artifacts — `corpus.stubs`, `docs/worklist.md`,
-`docs/backlog.md`, `.run/family_hseq.json`, `.run/fuel_manifest.json`, `docs/progress.fleet.md`.
+`docs/backlog.md`, `cache/family_hseq.json`, `cache/fuel_manifest.json`, `docs/progress.fleet.md`.
 Each is individually derived. **None of them is ever checked against the others.** That is exactly
 the gap that cost P30's T0 a hand-reconciliation (family_hseq said 29,961 remaining instances while
 progress.py said 28,296 — an unexplained R32 gap that a human had to chase down).
@@ -49,16 +49,18 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "tools"))
 import corpus                                            # noqa: E402
+from cache_data import need                              # noqa: E402
 import progress                                          # noqa: E402
 
 
 def reference():
     """THE reference view: open stubs per binary, from the coverage-asserted corpus oracle."""
     per, missing = {}, []
-    for p in sorted(glob.glob(os.path.join(REPO, ".run/sig.ov_*.jsonl"))) + \
-             sorted(glob.glob(os.path.join(REPO, ".run/sig.md_*.jsonl"))) + \
-             [os.path.join(REPO, ".run/sig.resident.jsonl"),
-              os.path.join(REPO, ".run/sig.SLUS_007.26.jsonl")]:
+    need(os.path.join(REPO, "cache/sig.ov_*.jsonl"), "make sig-all")
+    for p in sorted(glob.glob(os.path.join(REPO, "cache/sig.ov_*.jsonl"))) + \
+             sorted(glob.glob(os.path.join(REPO, "cache/sig.md_*.jsonl"))) + \
+             [os.path.join(REPO, "cache/sig.resident.jsonl"),
+              os.path.join(REPO, "cache/sig.SLUS_007.26.jsonl")]:
         if not os.path.exists(p):
             continue
         b = progress._sig_binary(p)
@@ -70,8 +72,8 @@ def reference():
 
 
 def view_family_hseq(ref):
-    """`.run/family_hseq.json` — the family map's own count of remaining instances."""
-    p = os.path.join(REPO, ".run/family_hseq.json")
+    """`cache/family_hseq.json` — the family map's own count of remaining instances."""
+    p = os.path.join(REPO, "cache/family_hseq.json")
     if not os.path.exists(p):
         return None
     d = json.load(open(p))
@@ -88,8 +90,8 @@ def view_family_hseq(ref):
 
 
 def view_worklist(ref):
-    """`.run/worklist.json` — the ranked decision spine."""
-    p = os.path.join(REPO, ".run/worklist.json")
+    """`cache/worklist.json` — the ranked decision spine."""
+    p = os.path.join(REPO, "cache/worklist.json")
     if not os.path.exists(p):
         return None
     d = json.load(open(p))
@@ -101,8 +103,8 @@ def view_worklist(ref):
 
 
 def view_backlog(ref):
-    """`.run/backlog.jsonl` — the near-miss ledger (append-only; pruned at read)."""
-    p = os.path.join(REPO, ".run/backlog.jsonl")
+    """`cache/backlog.jsonl` — the near-miss ledger (append-only; pruned at read)."""
+    p = os.path.join(REPO, "cache/backlog.jsonl")
     if not os.path.exists(p):
         return None
     rows = [json.loads(l) for l in open(p) if l.strip()]
@@ -119,8 +121,8 @@ def view_backlog(ref):
 
 
 def view_fuel(ref):
-    """`.run/fuel_manifest.json` — the target pool (the artifact whose decay motivated R33)."""
-    p = os.path.join(REPO, ".run/fuel_manifest.json")
+    """`cache/fuel_manifest.json` — the target pool (the artifact whose decay motivated R33)."""
+    p = os.path.join(REPO, "cache/fuel_manifest.json")
     if not os.path.exists(p):
         return None
     d = json.load(open(p))
@@ -199,8 +201,8 @@ def main():
     ledger = os.path.join(REPO, "docs/disc-ledger.md")
     m = re.search(r"## Code payloads — (\d+) UNCLAIMED of (\d+)", open(ledger, encoding="utf-8").read()) if os.path.exists(ledger) else None
     print(f"  disc: {m.group(1) + ' UNCLAIMED of ' + m.group(2) + ' code payloads (docs/disc-ledger.md, from make audit-disc)' if m else 'docs/disc-ledger.md ABSENT — run make audit-disc'}")
-    sig_main = os.path.join(REPO, ".run/sig.main.jsonl")
-    print(f"  main's build-derived boundary sig: {'present' if os.path.exists(sig_main) else 'ABSENT — run make sig-main'} (.run/sig.main.jsonl; the Ghidra sig is the second, independent oracle)")
+    sig_main = os.path.join(REPO, "cache/sig.main.jsonl")
+    print(f"  main's build-derived boundary sig: {'present' if os.path.exists(sig_main) else 'ABSENT — run make sig-main'} (cache/sig.main.jsonl; the Ghidra sig is the second, independent oracle)")
     return 1 if (problems and a.strict) else 0
 
 

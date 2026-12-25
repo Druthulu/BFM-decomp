@@ -10,7 +10,7 @@ fresh session (clean context) to crack + harvest it. Repeat forever (Phase 21 en
   --assess                 : cluster the backlog near-misses by gcc-quirk class, rank by reach-134
                              leverage, and name (a) the next IDIOM to LEARN (top close>0 codegen class)
                              and (b) the cheap DETERMINISTIC recovery lever (close=0 plumbing/decl).
-  --gen-fuel <class>       : write the fuel manifest (.run/auto/idiom_fuel.json) for <class>: each fn's
+  --gen-fuel <class>       : write the fuel manifest (cache/auto/idiom_fuel.json) for <class>: each fn's
                              addr/nins/reach/closeness/where_stuck/best_draft/asm/ghidra_c — the
                              research+harvest fuel for the next idiom-learning session.
 
@@ -18,11 +18,13 @@ A fresh session then: research the gcc pass (R17, tools/reference/gcc-papermario
 closeness exemplar -> distill the idiom (cookbook) -> re-wave the class with it ×134 -> at ~80% of THAT
 fuel, --assess again. Knowledge compounds toward 100% decomp.
 """
-import argparse, collections, glob, json, os, re
+import argparse, collections, glob, json, os, re, sys
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+from cache_data import need
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-BACKLOG = os.path.join(ROOT, ".run/backlog.jsonl")
-GHIDRA_C = ".run/ghidra_c"
+BACKLOG = os.path.join(ROOT, "cache/backlog.jsonl")
+GHIDRA_C = "cache/ghidra_c"
 # asm subdirs to probe per region (first existing wins)
 ASM_DIRS = ["asm/ov_SC01_077/nonmatchings/ov_SC01_077_a",
             "asm/ov_SC01_077/nonmatchings/ov_SC01_077",
@@ -171,7 +173,7 @@ def cmd_fuel_status(wall):
                 pass
     # approximate fresh fuel = cached ghidra_c fns not yet attempted, with an _a/main asm.
     cdir = os.path.join(ROOT, GHIDRA_C)
-    cached = {f[:-2] for f in os.listdir(cdir)} if os.path.isdir(cdir) else set()
+    cached = {f[:-2] for f in os.listdir(need(cdir, 'tools/prefetch_fleet.py'))}
     fresh = [n for n in cached if n not in seen and asm_for(n)]
     state = "WALL — run --assess" if len(fresh) <= wall else "fuel OK — keep waving"
     print(f"fresh cached unbanked fuel ≈ {len(fresh)} (wall ≤ {wall}) -> {state}")
@@ -182,7 +184,7 @@ def main():
     ap.add_argument("--assess", action="store_true")
     ap.add_argument("--gen-fuel", metavar="CLASS")
     ap.add_argument("--fuel-status", action="store_true")
-    ap.add_argument("--out", default=".run/auto/idiom_fuel.json")
+    ap.add_argument("--out", default="cache/auto/idiom_fuel.json")
     ap.add_argument("--wall", type=int, default=12)
     a = ap.parse_args()
     rows = load_backlog()

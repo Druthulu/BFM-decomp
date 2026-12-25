@@ -7,9 +7,9 @@ over ~8 restarts; the big drops come from FRESH restarts, not continuing a plate
 score-0 hit is a CANDIDATE — bank it only through the whole-binary byte-gate (harvest_verify), since
 intermediate waypoints can be semantically divergent (the permuter rewrites stores for byte-proximity).
 
-  python3 tools/permuter_ils.py func_80148094 --draft .run/t7b/close/func_80148094.c \
+  python3 tools/permuter_ils.py func_80148094 --draft cache/t7b/close/func_80148094.c \
       --asm-subdir asm/ov_SC01_077/nonmatchings/ov_SC01_077 --klass REGALLOC --cycles 10 --secs 180 --j 12
-On a score-0 winner -> .run/permuter-winners/<fn>.c (then winner_to_draft + gate whole-binary).
+On a score-0 winner -> cache/permuter-winners/<fn>.c (then winner_to_draft + gate whole-binary).
 """
 import argparse, functools, glob, os, re, shutil, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -40,10 +40,10 @@ def main():
     ap.add_argument("--cycles", type=int, default=10)
     ap.add_argument("--secs", type=int, default=180, help="per-cycle time box")
     ap.add_argument("--j", type=int, default=12)
-    ap.add_argument("--winners", default=".run/permuter-winners")
+    ap.add_argument("--winners", default="cache/permuter-winners")
     ap.add_argument("--target-o", help="use this one-function object as the target instead of assembling "
                                        "<asm-subdir>/<fn>.s (S99: a disassembly listing is a second toolchain)")
-    ap.add_argument("--pd", help="scratch dir for this run (default .run/permuter/<fn>) — key it by alias+fn when "
+    ap.add_argument("--pd", help="scratch dir for this run (default cache/permuter/<fn>) — key it by alias+fn when "
                                  "several runs share a function NAME (R48)")
     a = ap.parse_args()
 

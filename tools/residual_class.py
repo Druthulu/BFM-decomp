@@ -476,7 +476,7 @@ def route_for(klass, detail=None):
 
     THE ROUTE IS A POLICY, NOT A MEASUREMENT (R33). `klass` is the expensive part: it comes from
     comparing two instruction streams. The route is a table lookup over it. Persisting the lookup's
-    OUTPUT (as `.run/autopsy/residuals.jsonl` did) makes a stale corpus authoritative for a decision
+    OUTPUT (as `cache/autopsy/residuals.jsonl` did) makes a stale corpus authoritative for a decision
     the table owns — so correcting `_ROUTE` was inert until someone re-ran the whole collect, and a
     stored row could silently contradict the live table. Consumers now re-derive at read time
     (`autopsy.verdicts`), so a route correction takes effect immediately and cannot be out-voted by

@@ -18,7 +18,7 @@
 //   analyzeHeadless ~/bfm-decomp/ghidra bfm -process <PROG> -noanalysis -readOnly \
 //     -scriptPath ~/bfm-decomp/tools/ghidra_scripts -postScript DumpFunctionSignatures.java
 //
-// Output: ~/bfm-decomp/.run/sig.<PROG>.jsonl  (gitignored; R12 — never /tmp).
+// Output: ~/bfm-decomp/cache/sig.<PROG>.jsonl  (gitignored; R12 — never /tmp).
 import ghidra.app.script.GhidraScript;
 import ghidra.program.model.address.Address;
 import ghidra.program.model.lang.Register;
@@ -114,7 +114,7 @@ public class DumpFunctionSignatures extends GhidraScript {
     public void run() throws Exception {
         Listing listing = currentProgram.getListing();
         String prog = currentProgram.getName();
-        Path out = Paths.get(System.getProperty("user.home"), "bfm-decomp", ".run", "sig." + prog + ".jsonl");
+        Path out = Paths.get(System.getProperty("user.home"), "bfm-decomp", "cache", "sig." + prog + ".jsonl");
         Files.createDirectories(out.getParent());
 
         StringBuilder file = new StringBuilder();

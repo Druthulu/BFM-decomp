@@ -24,8 +24,8 @@ THE METHOD, and why the two obvious shortcuts fail:
 Snapshots are emitted newest-first so a caller can gate them in order and stop at the first MATCH;
 `--gate` does exactly that when given the per-function asm subdir map.
 
-    tools/recover_drafts.py <run_dir> --names func_A,func_B --out .run/recover
-    tools/recover_drafts.py <run_dir> --names-json lost.json --out .run/recover \
+    tools/recover_drafts.py <run_dir> --names func_A,func_B --out cache/recover
+    tools/recover_drafts.py <run_dir> --names-json lost.json --out cache/recover \
         --gate targets.json     # [{"name":..., "sub":...}] -> runs match_one, writes recovered.json
 """
 import argparse
@@ -118,7 +118,7 @@ def main():
     ap.add_argument("run_dir", help="the workflow run's transcript dir (…/subagents/workflows/wf_…)")
     ap.add_argument("--names", help="comma-separated func_XXXXXXXX to recover")
     ap.add_argument("--names-json", help="JSON list of {'fn':…} or bare names")
-    ap.add_argument("--out", default=".run/recover")
+    ap.add_argument("--out", default="cache/recover")
     ap.add_argument("--gate", metavar="TARGETS_JSON",
                     help="[{name, sub}] — gate snapshots newest-first, keep the first MATCH")
     a = ap.parse_args()

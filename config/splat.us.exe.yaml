@@ -191,7 +191,7 @@ segments:
       # P31 S78 #4 (cookbook §489): psyq_integrate now SPLITS such a section into per-base NOLOAD
       # pieces at link-prepare (tools/psyq_bss_split.py: .bss [0,0x144) @0x80078830 + .bss2 = `_que`
       # @0x800C5510), so SYS.o links byte-identical as `libgpu2`. No curated dir any more: LIBGPU_ELF is
-      # the raw .run/obj40/libgpu (psyq_identify drops the 8 objects the EXE does not link). The same
+      # the raw cache/obj40/libgpu (psyq_identify drops the 8 objects the EXE does not link). The same
       # split takes GS_001.o (libgs8, six pieces) and VM_F.o (snd12). 2D_BG0.o / VM_NO1.o have NO .bss
       # and were wired in S78 #3.
       - [0x49090, c, libgpu]    # libgpu block 1 -> src/libgpu.c (vram 0x80058890-0x80059234, EXT+PRIM)

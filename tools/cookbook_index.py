@@ -143,7 +143,7 @@ SYMPTOM_HINTS = [
      "block AND outlives the param's last mention — reach that by REUSING the same variable in a "
      "later block. Copy-in-the-arms gets hoisted into the delay slot; copy-assigned-in-an-arm goes "
      "global allocno → callee-saved + 2 prologue insns"),
-    ("⚠️ the `.run/ghidra_c/<fn>.c` seed looks like a DIFFERENT function entirely",
+    ("⚠️ the `cache/ghidra_c/<fn>.c` seed looks like a DIFFERENT function entirely",
      "it may be — overlays share VAs, so a seed can be decompiled from another overlay mapped at the "
      "same address. Trust the target `.s`, not the seed (P30 wave 4)"),
 ]

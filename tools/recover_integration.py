@@ -33,7 +33,7 @@ SESSION-16 (cookbook §65) added the mode this was missing and the blocker it co
     stage, whose banks are ×1 by construction. (Phase 29 SESSION-17, found by exercising the success
     path — `assert_write_set` cannot see it, because under `--commit` the writes are already committed.)
   * Bank truth comes from `banked_from_source()` (the stub is GONE from src), never from a gate report
-    — `.run/harvest_verified.txt` accumulates across runs and yields phantom banks (§55b trap 4);
+    — `cache/harvest_verified.txt` accumulates across runs and yields phantom banks (§55b trap 4);
     `--run-id` also gives every run its own result files so concurrent runs cannot read each other's.
 
   recover_integration.py [--auto | --funcs f,g | --from-file L | --draft-dir D ...]
@@ -103,7 +103,7 @@ def stub_map(binary):
 
 def banked_from_source(binary, fns):
     """The ONLY bank oracle: a function is banked iff its INCLUDE_ASM stub is GONE from src.
-    Never read this from a gate report — `.run/harvest_verified.txt` accumulates across runs, so a
+    Never read this from a gate report — `cache/harvest_verified.txt` accumulates across runs, so a
     stale line reports a phantom bank for a function still stubbed (§55b trap 4, 'still armed')."""
     live = stub_map(binary)
     return sorted(fn for fn in fns if fn not in live)
@@ -123,7 +123,7 @@ def assert_write_set(before, tier, binary):
     if tier == "fleet":
         return wrote
     allowed = (lambda p: p.startswith(f"src/{binary}/")) if tier == "binary" else (lambda p: False)
-    bad = {p for p in wrote if not allowed(p) and not p.startswith(".run/")}
+    bad = {p for p in wrote if not allowed(p) and not p.startswith("cache/")}
     if bad:
         raise SystemExit(f"[recover] ABORT — a '{tier}'-tier stage wrote outside its blast radius: "
                          f"{sorted(bad)}. Restore the snapshot and fix the stage's tier.")
@@ -199,7 +199,7 @@ def main():
     ap.add_argument("--limit", type=int, default=40)
     ap.add_argument("--commit", action="store_true")
     ap.add_argument("--no-propagate", action="store_true")
-    ap.add_argument("--run-id", default="r1", help="run-local scratch under .run/recover/<id>/ (§55b trap 4)")
+    ap.add_argument("--run-id", default="r1", help="run-local scratch under cache/recover/<id>/ (§55b trap 4)")
     ap.add_argument("--stages", default="demacroize",
                     help="comma-separated: demacroize,arity,self-cast,tu-scope,macro-externs (default: demacroize). §378 chain = arity,self-cast — in that order.")
     ap.add_argument("--max-tier", default="binary", choices=("draft", "binary", "fleet"),
@@ -257,7 +257,7 @@ def main():
     # 2026-08-29: a t7b drafting agent was refused the probe TWICE by this lock while an unrelated
     # sweep held it, and had to submit with its blocker unconfirmed. Guard the MUTATING path only.
     if not a.probe_only:
-        lock_path = os.path.join(REPO, ".run/recover", ".driver.lock")
+        lock_path = os.path.join(REPO, "cache/recover", ".driver.lock")
         os.makedirs(os.path.dirname(lock_path), exist_ok=True)
         _lock_fh = open(lock_path, "w")
         try:
@@ -268,7 +268,7 @@ def main():
                      % lock_path)
         _lock_fh.write("%d\n" % os.getpid()); _lock_fh.flush()
 
-    run_dir = f".run/recover/{a.run_id}"
+    run_dir = f"cache/recover/{a.run_id}"
     dd = f"{run_dir}/drafts"
     shutil.rmtree(os.path.join(REPO, run_dir), ignore_errors=True)
 

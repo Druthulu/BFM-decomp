@@ -118,9 +118,9 @@ development cases (proven §368 / proven §332) and refuses to pass unless both 
 
 USAGE
   python3 tools/residual_rules_b.py --binary ov_SC03_105 --fn func_80187A30 \
-      --draft .run/S68o1/opus/func_80187A30.c            # one function, human report
+      --draft cache/S68o1/opus/func_80187A30.c            # one function, human report
   python3 tools/residual_rules_b.py --selftest            # the two dev cases (must pass)
-  python3 tools/residual_rules_b.py --eval .run/S68_rules_eval_set.json --jobs 8
+  python3 tools/residual_rules_b.py --eval cache/S68_rules_eval_set.json --jobs 8
                                                           # held-out sweep + score table
 """
 import argparse
@@ -134,11 +134,12 @@ import sys
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "tools"))
 
+from cache_data import need   # noqa: E402
 import masked_diff            # noqa: E402  — mask_for / insns_from_s / strip_scalar_typedefs
 import residual_class         # noqa: E402  — decode() and the deterministic klass
 import wall_sweep             # noqa: E402  — the §332 detector, REUSED not rewritten
 
-WORK_ROOT = os.path.join(REPO, ".run", "rules_b")
+WORK_ROOT = os.path.join(REPO, "cache", "rules_b")
 
 # ---------------------------------------------------------------------------------------------
 # word-level helpers (no disassembly text is ever consulted)
@@ -1015,7 +1016,7 @@ def selftest():
     """The two development cases with KNOWN, PROVEN causes. A detector that cannot reproduce a
     case whose answer is known is not evidence — this must pass before any sweep is trusted."""
     ok = True
-    r1 = classify("ov_SC03_105", "func_80187A30", ".run/S68o1/opus/func_80187A30.c", tag="self.368")
+    r1 = classify("ov_SC03_105", "func_80187A30", need("cache/S68o1/opus/func_80187A30.c", "nothing regenerates it (a P31 S68 agent draft); restore it from a backup"), tag="self.368")
     top1 = [ru for ru in r1["rules"] if ru["rule"] == "R368-RELOAD-REMAT"]
     print("dev case §368 ov_SC03_105/func_80187A30: top=%s conf=%s"
           % (r1.get("top"), r1.get("top_confidence")))
@@ -1024,7 +1025,7 @@ def selftest():
         ok = False
     else:
         print("  OK   evidence: %s" % top1[0]["evidence"][:140])
-    r2 = classify("main", "func_8005D734", ".run/S68m1/sonnet/func_8005D734.c", tag="self.332")
+    r2 = classify("main", "func_8005D734", need("cache/S68m1/sonnet/func_8005D734.c", "nothing regenerates it (a P31 S68 agent draft); restore it from a backup"), tag="self.332")
     print("dev case §332 main/func_8005D734: top=%s conf=%s"
           % (r2.get("top"), r2.get("top_confidence")))
     if r2.get("top") != "W332-MASPSX-WALL" or r2.get("top_confidence") != "certain":

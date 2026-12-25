@@ -6,7 +6,7 @@ the harness transcript files (JSONL, one message per line; huge — never cat th
 agent's last assistant text ends with one JSON object {"fn","binary","arm","status","closeness","compiles",
 "draft_path","note"}. This prints those objects (one per file, as JSONL) and appends them to a ledger.
 
-    python3 tools/agent_verdicts.py <transcript.output> [...] [--append .run/S79w/verdicts/verdicts.jsonl]
+    python3 tools/agent_verdicts.py <transcript.output> [...] [--append cache/S79w/verdicts/verdicts.jsonl]
     python3 tools/agent_verdicts.py /tmp/claude-1000/-home-musashi-bfm-decomp/<session>/tasks/*.output --append ...
 A file with no verdict prints {"file":..., "status":"NO-VERDICT"} so nothing is silently skipped (R32).
 """

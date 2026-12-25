@@ -9,8 +9,8 @@ retrain; the classified near-miss histogram (written to the stats file) is the r
 the model still misses -> the corpus-v3/v4 priority list (the data-driven flywheel).
 
 LLM cost: $0 (local). Runs unattended for days alongside grinder.py under auto_supervisor.sh.
-SAFE EXIT: touch .run/auto/STOP (tools/auto_stop.sh) — finishes the current batch+gate, exits 0.
-HEARTBEAT: .run/auto/lora_grind_heartbeat.json. STATS: .run/auto/lora_grind_stats.json.
+SAFE EXIT: touch cache/auto/STOP (tools/auto_stop.sh) — finishes the current batch+gate, exits 0.
+HEARTBEAT: cache/auto/lora_grind_heartbeat.json. STATS: cache/auto/lora_grind_stats.json.
 
 Env: API_BASE, MODEL (the served fine-tuned model). Usage:
   API_BASE=http://192.168.1.113:1234/v1 MODEL=bfm-local/bfm-match-7b-v2 \
@@ -19,9 +19,10 @@ Env: API_BASE, MODEL (the served fine-tuned model). Usage:
 import argparse, glob, json, os, re, subprocess, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gate_stage, backlog
+from cache_data import need
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-AUTODIR = os.path.join(REPO, ".run/auto")
+AUTODIR = os.path.join(REPO, "cache/auto")
 STOP = os.path.join(AUTODIR, "STOP")
 HB = os.path.join(AUTODIR, "lora_grind_heartbeat.json")
 STATS = os.path.join(AUTODIR, "lora_grind_stats.json")
@@ -48,13 +49,14 @@ _SIGS = None
 
 
 def _load_sigs():
-    """Lazy {overlay -> {addr_int -> h_exact}} from the 134 .run/sig.ov_*.jsonl (make sig-overlays).
+    """Lazy {overlay -> {addr_int -> h_exact}} from the 134 cache/sig.ov_*.jsonl (make sig-overlays).
     The SAME data dedup_propagate reaches from, so a reach>=N fn here is exactly one it will stamp
     ×reach after the bank (and a fn the sigs miss wouldn't propagate anyway → correctly excluded)."""
     global _SIGS
     if _SIGS is None:
         _SIGS = {}
-        for p in glob.glob(os.path.join(REPO, ".run/sig.ov_*.jsonl")):
+        need(os.path.join(REPO, "cache/sig.ov_*.jsonl"), "make sig-overlays")
+        for p in glob.glob(os.path.join(REPO, "cache/sig.ov_*.jsonl")):
             ov = os.path.basename(p)[4:-6]            # sig.ov_SC01_000.jsonl -> ov_SC01_000
             d = {}
             for line in open(p):

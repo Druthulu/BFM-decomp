@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Regenerate the curated libgs object dir (.run/obj40/libgs_used) for the Phase-7 FULL-libgs
-# integration (Makefile LIBGS_ELF). SDK-derived + gitignored, like .run/obj40/libcd; the build is
+# Regenerate the curated libgs object dir (cache/obj40/libgs_used) for the Phase-7 FULL-libgs
+# integration (Makefile LIBGS_ELF). SDK-derived + gitignored, like cache/obj40/libcd; the build is
 # byte-identical WITH or WITHOUT it (the stubs reproduce the same bytes), so this only matters to a
 # developer who wants the real SDK objects linked. Needs the LIBGS ELF objects from
 # tools/psyq_build_libs.sh LIBGS (which needs tools/psyq/lib40/LIBGS.LIB from the DTL-S2002 redump).
@@ -29,8 +29,8 @@
 # psyq_link_region --verify confirms the chosen 31 are per-object .text byte-identical.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-LIBGS=.run/obj40/libgs
-DST=.run/obj40/libgs_used
+LIBGS=cache/obj40/libgs
+DST=cache/obj40/libgs_used
 OBJS=(2D_COM0 2D_LIN0 2D_COM1 2D_SP0 2D_SP1 2D_BG0 2D_BG1 \
       GS_001 GS_002 GS_003 MATRIX GS_103 GS_104 GS_105 GS_106 GS_107 GS_108 GS_109 \
       GS_110 GS_119 GS_120 GS_121 GS_122 GS_123 GS_127 GS_131 GS_133 GS_134 GS_135 GS_137 \

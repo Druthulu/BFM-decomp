@@ -4,7 +4,7 @@
 The Phase-29 milestone is NOT a checkbox count — it is "close when per-session yield floors out"
 (the ROI-gated close Drew scoped at phase start). This tool makes that floor VISIBLE: each run it
 snapshots the fleet's 3 headline metrics + the remaining substantial crack-frontier, appends the
-snapshot to .run/burndown.jsonl, computes velocity vs the previous snapshot, and flags when recent
+snapshot to cache/burndown.jsonl, computes velocity vs the previous snapshot, and flags when recent
 yield has dropped below the floor threshold.
 
 INPUTS (read the CURRENT committed digests — regenerate them first for a fresh reading):
@@ -13,7 +13,7 @@ INPUTS (read the CURRENT committed digests — regenerate them first for a fresh
 Run order for a true reading:  make report && .venv/bin/python tools/family_hseq.py && tools/burndown.py
 
 OUTPUT: a burn-down summary (current metrics, remaining frontier, velocity since last snapshot, and a
-FLOOR verdict) + an appended snapshot in .run/burndown.jsonl (git HEAD keyed, so re-runs on the same
+FLOOR verdict) + an appended snapshot in cache/burndown.jsonl (git HEAD keyed, so re-runs on the same
 commit UPDATE rather than duplicate).
 
 The whole-binary byte-gate remains the sole arbiter of a match (G3/P9); this only MEASURES progress.

@@ -13,7 +13,7 @@
   "EXTENDED 2026-09-09 (P36 T1b, Drew: 'confirmed per your recommendations'): the IN-FUNCTION form of the lane — a C shell whose whole body is ONE __asm__ statement — was invisible to the file-scope detector and to the P31 S75 derivation. tools/lever_census.py found 23 such routines (2,683 sites: one private copy per overlay + a shared header each, three shared-only). 22 are the original's scratchpad stack-switch trampolines (PERMANENT-VERBATIM, form in-function, binary ov_* = every overlay and the shared headers); func_80184440 is -O0 compiler output and is DECOMPILE-NOW (a Phase-36 residue, counted as a lever). verbatim_check detects the in-function form structurally (the asm is the function's only statement) through lever_census.",
   "2026-09-09 (P36 T1b, second pass): the structural detector found 21 more in-function bodies the §265 lane had banked as raw asm inside C shells and no census had listed: 8 Sony libgs GsTMDfast* renderers in main (SDK-VERBATIM — Sony's code carried as assembly where no SDK object matched), and 13 game bodies (main 8, modules 2, overlays 3) that are DECOMPILE-NOW when compiler-shaped and UNCERTAIN when they carry a hand-asm marker; both stay LEVERS in tools/lever_census.py until resolved."
  ],
- "generated": "P31 S75 from .run/S75/triage/taxonomy.json; in-function rows P36 T1b (2026-09-09) from tools/lever_census.py --sites",
+ "generated": "P31 S75 from scratch:S75/triage/taxonomy.json; in-function rows P36 T1b (2026-09-09) from tools/lever_census.py --sites",
  "rows": [
   {
    "binary": "main",

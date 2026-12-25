@@ -149,7 +149,7 @@ Return: { fn, status (match|near|fail), closeness, klass, symcheck, where_stuck 
 
 const A = typeof args === 'string' ? JSON.parse(args) : (args || {})
 const targets = A.targets || []
-const draftDir = A.draftDir || '.run/drafts-s21'
+const draftDir = A.draftDir || 'cache/drafts-s21'
 if (!targets.length) { log('family-core-wave: no targets'); return { draftDir, n: 0, drafted: [] } }
 
 const stake = targets.reduce((s, t) => s + (t.templ_ins || 0), 0)

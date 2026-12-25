@@ -80,7 +80,7 @@ def trial_undefined(ld_path, extra_syms=None):
     including them stops THIS library's trial from re-flagging symbols another library already resolved
     (e.g. integrating libgs6 after libcd: libcd's objects reference DMACallback etc., defined only in
     libcd_externals.ld — without it the libgs6 trial reports them as spurious 'UNRESOLVED')."""
-    td = tempfile.mkdtemp(dir=".run")
+    td = tempfile.mkdtemp(dir="cache")
     elf = os.path.join(td, "trial.elf")
     cmd = [f"{AS}ld", "-T", ld_path, "-T", "undefined_syms_auto.txt",
            "-T", "undefined_funcs_auto.txt", "--no-check-sections", "-o", elf]

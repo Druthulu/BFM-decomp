@@ -18,7 +18,7 @@ import argparse, os, re, subprocess, glob, random
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OV = "ov_SC01_077"; SRC = f"src/{OV}/{OV}.c"; ECORE = "src/shared/engine_core.h"
-ASM = f"asm/{OV}/nonmatchings/{OV}"; BAK = ".run/p16_improve_bak.c"; PY = ".venv/bin/python"
+ASM = f"asm/{OV}/nonmatchings/{OV}"; BAK = "cache/p16_improve_bak.c"; PY = ".venv/bin/python"
 GOOD = "d19c9580a02dc63ba1f0e7e0c770f3b10de35635"
 BANDS = {"tiny": (1, 4), "easy": (5, 12), "med": (13, 40), "big": (41, 10**9)}
 
@@ -83,6 +83,7 @@ def main():
     funcs = [f"func_{addr}" for addr in cand[:a.n]]
     print(f"band={a.band}({lo}-{hi} stmts)  testing {len(funcs)} known-answer fns")
 
+    os.makedirs("cache", exist_ok=True)
     open(BAK, "w").write(srctxt)
     s = srctxt
     for fn in funcs:
@@ -91,8 +92,8 @@ def main():
     try:
         if sh(["make", "extract", f"BINARY={OV}"]).returncode:
             print("EXTRACT FAIL"); return
-        os.makedirs(".run/p16_imp", exist_ok=True)
-        for f in glob.glob(".run/p16_imp/*.c"):
+        os.makedirs("cache/p16_imp", exist_ok=True)
+        for f in glob.glob("cache/p16_imp/*.c"):
             os.remove(f)
         cats, near_hist, matched = {}, [], 0
         for fn in funcs:
@@ -104,7 +105,7 @@ def main():
                 cats["m2c-empty"] = cats.get("m2c-empty", 0) + 1; continue
             if re.search(r"M2C_ERROR|M2C_BREAK|MULT_HI|\bCLZ\b|M2C_TRAP|GLUE_F64|BSWAP", out):
                 cats["nonfaithful(GTE/special)"] = cats.get("nonfaithful(GTE/special)", 0) + 1; continue
-            cp = f".run/p16_imp/{fn}.c"; open(cp, "w").write(out)
+            cp = f"cache/p16_imp/{fn}.c"; open(cp, "w").write(out)
             kind, val = classify_fail(fn, cp)
             if kind == "match":
                 matched += 1
@@ -122,8 +123,8 @@ def main():
             print(f"    {c:4} {cls}")
         if a.gate:
             print("\n=== whole-binary ceiling (sig_unify + gate) ===")
-            sh([PY, "tools/sig_unify.py", "--overlay", OV, "--in", ".run/p16_imp", "--out", ".run/p16_imp-uni"])
-            gd = ".run/p16_imp-uni" if os.path.isdir(os.path.join(REPO, ".run/p16_imp-uni")) else ".run/p16_imp"
+            sh([PY, "tools/sig_unify.py", "--overlay", OV, "--in", "cache/p16_imp", "--out", "cache/p16_imp-uni"])
+            gd = "cache/p16_imp-uni" if os.path.isdir(os.path.join(REPO, "cache/p16_imp-uni")) else "cache/p16_imp"
             r = sh([PY, "tools/harvest_verify.py", "--binary", OV, "--src", SRC, "--asm-subdir", ASM,
                     "--out", f"build/{OV}/{OV}", "--good-sha", GOOD, "--drafts", gd, "--chunk", "4"])
             for line in r.stdout.splitlines():

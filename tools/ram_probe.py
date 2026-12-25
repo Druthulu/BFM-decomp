@@ -2,11 +2,11 @@
 """ram_probe.py — PCSX-Redux RAM capture / diff / read for actor-struct field-typing (T5; R10/R11).
 
 Fetches the 2 MB main RAM over the PCSX-Redux web API (Windows-native emulator, bridged to WSL).
-Dump offset i maps to PS1 vaddr 0x80000000 + i. Snapshots persist under .run/ram/ so we can diff
+Dump offset i maps to PS1 vaddr 0x80000000 + i. Snapshots persist under cache/ram/ so we can diff
 across the controlled scenarios Drew runs (walk/jump/swing/charge/damage/zone-change) and, per R10,
 type each actor field (pointer vs scalar) + name it by which action moves it.
 
-  tools/ram_probe.py snapshot still                      # capture RAM -> .run/ram/still.bin
+  tools/ram_probe.py snapshot still                      # capture RAM -> cache/ram/still.bin
   tools/ram_probe.py diff still walked --lo 0x80120000 --hi 0x80200000   # changed words A->B
   tools/ram_probe.py read still 0x801a0014 --n 8 --width 4                # read values
   tools/ram_probe.py ptrs  still --lo 0x801a0000 --hi 0x801a0260         # offsets holding a RAM ptr
@@ -18,7 +18,7 @@ Default host 172.17.208.1:8081 (R11 NAT gateway); pass --host if the bridge IP c
 import argparse, os, sys, struct, urllib.request
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RAMDIR = os.path.join(REPO, ".run/ram")
+RAMDIR = os.path.join(REPO, "cache/ram")
 BASE = 0x80000000
 RAM_SIZE = 2 * 1024 * 1024
 PTR_LO, PTR_HI = 0x80010000, 0x80200000   # plausible main-RAM pointer range
@@ -65,7 +65,7 @@ def main():
         except Exception as e:
             sys.exit(f"FETCH FAILED ({e}). Is PCSX-Redux running BFM with the web server on {a.host}?")
         open(os.path.join(RAMDIR, name + ".bin"), "wb").write(data)
-        print(f"captured {len(data)} B -> .run/ram/{name}.bin")
+        print(f"captured {len(data)} B -> cache/ram/{name}.bin")
 
     elif a.cmd == "diff":
         x, y = load(a.args[0]), load(a.args[1])
@@ -102,7 +102,7 @@ def main():
         if not a.base:
             sys.exit("field: pass --base <actor vaddr>")
         snaps = [(n, load(n)) for n in a.args]
-        # the inferred actor offsets (from .run/wall_taxonomy struct inference); fallback to a dense scan
+        # the inferred actor offsets (from cache/wall_taxonomy struct inference); fallback to a dense scan
         offs = list(range(0, 0x250, 4))
         print(f"actor @ 0x{a.base:08X}; values across {', '.join(n for n,_ in snaps)} (w=4):")
         for fo in offs:

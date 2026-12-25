@@ -30,9 +30,9 @@ authorised the bank (the SESSION-12 incident).
 
 USAGE
   # dry-run: show the rewrite the tool would make
-  fix_header_decl.py --fn func_8014CD80 --draft .run/drafts-X/func_8014CD80.c --check
+  fix_header_decl.py --fn func_8014CD80 --draft cache/drafts-X/func_8014CD80.c --check
   # apply the header rewrite (snapshots first), then bank+propagate yourself:
-  fix_header_decl.py --fn func_8014D12C --draft .run/drafts-X/func_8014D12C.c --apply
+  fix_header_decl.py --fn func_8014D12C --draft cache/drafts-X/func_8014D12C.c --apply
   #   -> python tools/harvest_verify.py --binary <ov> --drafts <draftdir>
   #   -> python tools/dedup_propagate.py --addr 0x<addr> --recover
   #   -> make clean && make extract-all && make check-all   (R22, MANDATORY — fleet-shared edit)

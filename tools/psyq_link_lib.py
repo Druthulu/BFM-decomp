@@ -8,17 +8,18 @@ For a library's ELF-object dir it:
   3. byte-compares each `.text`, prints a PASS/FAIL table + summary,
   4. aggregates recovered externals across objects and flags any inconsistency (the same
      symbol recovered to two addresses = a bug to investigate),
-  5. writes a JSON report to .run/psyq_link.<lib>.json (consumed by the build-wiring step 2'.3).
+  5. writes a JSON report to cache/psyq_link.<lib>.json (consumed by the build-wiring step 2'.3).
 
-Usage:  psyq_link_lib.py <elf_dir> [text_lo text_hi]      e.g. .run/obj40/libcd
+Usage:  psyq_link_lib.py <elf_dir> [text_lo text_hi]      e.g. cache/obj40/libcd
 """
 import json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from psyq_link import link_object  # noqa: E402
+from cache_data import need  # noqa: E402
 
 
 def placement(elf_dir, lo, hi, vram_base, exe):
-    cmd = ["python3", "tools/psyq_identify.py", elf_dir]
+    cmd = ["python3", "tools/psyq_identify.py", need(elf_dir, "tools/fetch_psyq.sh")]
     if lo and hi:
         cmd += [lo, hi]
     cmd += ["--vram-base", hex(vram_base), "--exe", exe]
@@ -93,8 +94,8 @@ def main():
         "conflicts": [{"sym": s, "a": a0, "b": a1, "at": nm} for s, a0, a1, nm in conflicts],
         "npass": npass, "ntotal": len(results),
     }
-    os.makedirs(".run", exist_ok=True)
-    path = f".run/psyq_link.{lib}.json"
+    os.makedirs("cache", exist_ok=True)
+    path = f"cache/psyq_link.{lib}.json"
     json.dump(rep, open(path, "w"), indent=1)
     print(f"  report -> {path}")
     sys.exit(0 if npass == len(results) else 1)

@@ -200,7 +200,8 @@ def link_object(obj, text_vram, name=None, exe_bytes=None, *, vram_base, exe_pat
     exe = exe_bytes if exe_bytes is not None else open(exe_path, "rb").read()
     tsize = section_table(obj).get(".text", (0, 0))[0]
     res = {"name": name, "text_vram": text_vram, "tsize": tsize, "split": ""}
-    with tempfile.TemporaryDirectory(dir=".run") as td:
+    os.makedirs("cache", exist_ok=True)
+    with tempfile.TemporaryDirectory(dir="cache") as td:
         # P31 S78 #4: an object whose `.bss` is referenced through the SECTION symbol at more than one
         # base (scattered commons, §9.1) is split into per-base NOBITS pieces first — the same prepare
         # step the region verify and the build use, so this verdict is the build's verdict. A refusal
