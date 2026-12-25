@@ -16,6 +16,8 @@ P3.45 T22.c14 (cookbook C0695):
   the set, transitively: embedders by value or pointer, globals, prototypes). Any other header edit (a new / removed member, a size,
   a macro, a typedef, a non-struct line) and every non-header edit keep their full object set. A pointer retype changes no size or
   layout, so an object whose text names none of the set compiles to the same bytes.
+  T33.c3: an edited header whose diff only changes the type in one-line `extern` declarations keeps only the objects whose preprocessed
+  text names one of those symbols outside the line itself, or does not show a new type word's typedef before it (extern_use).
 - Each command runs as cpp > .i then the rest of the pipe < .i (the same pipeline). The REV side reuses a cached object
   (cache/scratch_cmp_cache/<key>.o; --no-cache: off) keyed by sha256 of the pipeline tools (cc1, maspsx, jtbl_rodata_pads, as), the post-cpp
   command, the .i, every file it `.include`s / `.incbin`s (nested), and for `--derive` the splat yaml and its target; a key input not
@@ -178,8 +180,81 @@ def pp_names(pp_text, skip):
     return out
 
 
+# ---- 3.45 T33.c3: the affected set of an extern line's retype ------------------------------------------------------------------
+_EXTERN = re.compile(r"^\s*extern\b([^;{}=\"#]*);\s*$")
+_TYPE_WORDS = _KW | {"M2C_UNK"}
+_NO_NAME = re.compile(r"\s+(?![A-Za-z_0-9])|(?<![A-Za-z_0-9])\s+")
+
+
+def extern_decl(line):
+    """(pure) (name, its other identifiers) of a comment-stripped line that is one whole `extern` declaration of one name (no asm label,
+    no initializer, no second declarator), else None."""
+    m = _EXTERN.match(line)
+    if not m:
+        return None
+    d = m.group(1)
+    fp = re.match(r"[\w\s*]*\(\s*\*[\s*]*([A-Za-z_]\w*)", d)              # R (*name[…])(…)
+    nm = fp or re.match(r"[\w\s*]*?([A-Za-z_]\w*)\s*(?=\(|\[|$)", d.rstrip())
+    if not nm or nm.group(1) in _KW or "__asm" in d or "__attribute" in d:
+        return None
+    depth = 0
+    for ch in d:
+        depth += (ch in "([") - (ch in ")]")
+        if ch == "," and depth == 0:
+            return None
+    ids = _ID.findall(d)
+    if len(ids) < 2:                                                      # `extern f(…)`-like text without a type is not read
+        return None
+    return nm.group(1), set(ids) - {nm.group(1)}
+
+
+def _squeeze(line):
+    """(pure) a line's text without the blanks a preprocessor may add or drop (those that separate no two words)."""
+    return _NO_NAME.sub("", line.strip())
+
+
+def extern_retypes(old, new):
+    """(pure) {name: (its new line squeezed, the identifiers the new type adds)} of a header edit that ONLY changes the type in one-line
+    `extern` declarations: equal-length replaced lines, each the same one name, at the file's top level (comment-only changes ignored);
+    else None. {} for an edit that changes no declaration."""
+    ol, nl = _strip_comments(old).split("\n"), _strip_comments(new).split("\n")
+    if len(ol) != len(nl):
+        return None
+    out, depth = {}, 0
+    for a, b in zip(ol, nl):
+        if _squeeze(a) != _squeeze(b):
+            da, db = extern_decl(a), extern_decl(b)
+            if depth or not da or not db or da[0] != db[0] or da[0] in out:
+                return None
+            out[da[0]] = (_squeeze(b), db[1] - da[1] - _TYPE_WORDS)
+        depth += b.count("{") - b.count("}")
+    return out
+
+
+def extern_use(retypes, pp_text):
+    """(pure) Must an object whose new-side preprocessed text is pp_text be compiled for these extern retypes? Yes when the text names one
+    of the symbols (in code, a string, an asm label; a macro is expanded here) outside the retyped line itself, or when it does not show
+    before that line that each type word the retype adds is a typedef (the line alone could then fail to compile). An unused extern's type
+    reaches no object."""
+    for name, (line, words) in retypes.items():
+        rx, first = re.compile(r"(?<![A-Za-z_0-9])" + re.escape(name) + r"(?![A-Za-z_0-9])"), None
+        for m in rx.finditer(pp_text):
+            a = pp_text.rfind("\n", 0, m.start()) + 1
+            e = pp_text.find("\n", m.end())
+            if _squeeze(pp_text[a:e if e >= 0 else len(pp_text)]) != line:
+                return True
+            first = a if first is None else first
+        if first is None:                                                 # the line is not there as written: not understood
+            return True
+        for w in words:
+            if not re.search(r"(?:\btypedef\b[^;{}()]*[\s*]|\}[\s*]*)" + re.escape(w) + r"\s*[;,\[]", pp_text[:first]):
+                return True
+    return False
+
+
 def narrow_plan(edited, rev):
-    """{header: closure} of the edited headers whose diff vs REV is pointer-member retypes only (retype_seeds); the others absent."""
+    """{header: closure} of the edited headers whose diff vs REV is pointer-member retypes only (retype_seeds), {header: retypes dict}
+    of those that only change `extern` lines' types (extern_retypes, T33.c3); the others absent."""
     out = {}
     for f in sorted(edited):
         if not f.endswith(".h"):
@@ -194,6 +269,8 @@ def narrow_plan(edited, rev):
         seeds = retype_seeds(r.stdout, new)
         if seeds is not None:
             out[f] = reach_closure(new, seeds)
+        elif (ext := extern_retypes(r.stdout, new)) is not None:
+            out[f] = ext
     return out
 
 
@@ -201,8 +278,9 @@ def narrow_keep(deps, plan, pp_text):
     """(pure) Does an object (its edited deps, the narrow plan, its new-side preprocessed text or None) need compiling?"""
     if not deps or any(f not in plan for f in deps) or pp_text is None:
         return True
-    cl = set().union(*(plan[f] for f in deps))
-    return bool(pp_names(pp_text, set(deps)) & cl)
+    # T33.c3: per header (was: one closure, every edited header's lines skipped: a global of a retyped struct declared in a second edited
+    # header was in neither, and an object using only that global was dropped)
+    return any(extern_use(plan[f], pp_text) if isinstance(plan[f], dict) else bool(pp_names(pp_text, {f}) & plan[f]) for f in deps)
 
 
 # ---- T22.c14: cpp split and the REV-side object cache -------------------------------------------------------------------------
@@ -420,6 +498,34 @@ def selftest():
                    not narrow_keep({"include/t.h"}, plan, pp("s32 h(F *q) { return q->y; }"))))
     checks.append(("narrow_keep: a dep outside the plan or no .i keeps the object",
                    narrow_keep({"include/t.h", "src/x.c"}, plan, pp("s32 z;")) and narrow_keep({"include/t.h"}, plan, None)))
+    # T33.c3: an extern line's retype
+    X0 = ('#include "common.h"\nextern s32 D_1; /* c */\nextern void f(s32);\nextern void (*tab[])(void);\nextern u8 D_2[];\n#define AL D_1\n')
+    X1 = X0.replace("extern s32 D_1; /* c */", "extern Foo *D_1;")
+    ex = extern_retypes(X0, X1)
+    checks.append(("extern retype: the one name and its new type word", ex == {"D_1": ("extern Foo*D_1;", {"Foo"})}))
+    checks.append(("extern retype: a prototype, a table, an array", set(extern_retypes(X0, X0.replace("f(s32)", "f(u8 *p, s32)").replace(
+        "(void);\nextern u8 D_2[]", "(s32);\nextern s16 D_2[4]")) or ()) == {"f", "tab", "D_2"}))
+    checks.append(("extern retype: a comment only -> no name", extern_retypes(X0, X0.replace("/* c */", "// d")) == {}))
+    for what, bad_ in (("a rename", X0.replace("s32 D_1", "s32 D_9")), ("a new line", X0.replace("extern u8 D_2[];", "extern u8 D_2[];\nextern s32 D_3;")),
+                       ("a removed line", X0.replace("extern u8 D_2[];\n", "")), ("a macro", X0.replace("AL D_1", "AL D_2")),
+                       ("an asm label", X0.replace("s32 D_1;", 's32 D_1 __asm__("D_7");')), ("two declarators", X0.replace("s32 D_1;", "s32 D_1, D_5;")),
+                       ("an initializer", X0.replace("s32 D_1;", "s32 D_1 = 1;"))):
+        checks.append((f"extern retype, fallback: {what}", extern_retypes(X0, bad_) is None))
+    in_fn = "s32 g(void) {\nextern s32 D_1;\nreturn D_1; }\n"
+    checks.append(("extern retype, fallback: a block-scope line", extern_retypes(in_fn, in_fn.replace("extern s32", "extern u8")) is None))
+    xp = {"include/x.h": ex}
+    pre = 'typedef struct { int a; } Foo;\n# 2 "include/x.h"\nextern Foo * D_1;\nextern void f(s32);\n# 3 "src/x.c"\n'
+    keep = lambda body, pre=pre: narrow_keep({"include/x.h"}, xp, pre + body + "\n")
+    checks.append(("extern_use: a TU naming the symbol is kept, one naming none is dropped", keep("s32 h(void) { return D_1->a; }") and not keep("void h(void) { f(D_12); }")))
+    checks.append(("extern_use: an asm label, the TU's own extern, another header's line name it",
+                   keep('extern s32 aD __asm__("D_1");') and keep("extern s32 D_1;") and keep('# 1 "include/y.h"\nextern u8 *q(void); extern s32 D_1;')))
+    checks.append(("extern_use: a new type the text does not define before the line is kept",
+                   keep("void h(void) { }", pre.replace("Foo;", "Fob;")) and keep("typedef s32 Foo;", pre.replace("Foo;", "Fob;"))))
+    checks.append(("extern_use: the retyped line not found as written is kept", keep("void h(void) { }", pre.replace("extern Foo * D_1;", ""))))
+    both = {"include/s.h": {"S"}, "include/x.h": extern_retypes(X0, X0.replace("extern u8 D_2[]", "extern s8 D_2[]"))}
+    checks.append(("two edited headers: a global of the retyped struct declared in the other one is a use",
+                   narrow_keep(set(both), both, '# 1 "include/s.h"\nstruct S { int a; };\n# 1 "include/x.h"\nextern struct S D_s;\nextern s8 D_2[];\n'
+                               '# 2 "src/x.c"\nint h(void) { return D_s.a; }\n')))
     tmp = temp_root() + "_selftest"
     shutil.rmtree(tmp, ignore_errors=True)
     try:

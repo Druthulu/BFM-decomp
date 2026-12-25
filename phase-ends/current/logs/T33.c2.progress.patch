@@ -1,0 +1,628 @@
+diff --git a/tools/argcheck.py b/tools/argcheck.py
+index 570c4a4d1a0..e01d45745fa 100644
+--- a/tools/argcheck.py
++++ b/tools/argcheck.py
+@@ -36,7 +36,7 @@ The real arity is read from the DEFINITION, wherever it lives: a `.c` under `src
+ `src/shared/` (P35's one-source-per-function shape). A definition is the ground truth; a declaration is a claim.
+ """
+ import collections
+-import argparse, collections, json, pathlib, re, sys
++import argparse, collections, json, os, pathlib, re, sys
+ 
+ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+ import lever_census as lc
+@@ -362,18 +362,22 @@ def _scan_chunk(files):
+     return [_scan_file(f, *_SCAN["args"]) for f in files]
+ 
+ 
+-def scan(defs, only_needed_argpins=True, returns=False, jobs=1):
++def scan(defs, only_needed_argpins=True, returns=False, jobs=1, hd=None):
+     """[row] — one row per narrower-than-real declaration, with the scope that decides whether it is bankable.
+     `returns` (P41 T3; type_census only): also one kind="return" row per declaration whose normalized return type differs
+     from its definition's (other callers read declared/real and get the arity rows only). T22.c14: `jobs` > 1 scans the files in
+     fork workers (each file independent; defs / _ALL / _ALIAS read-only, inherited), the rows merged in the sorted file order (was:
+-    one core, ~3 min of type_census)."""
++    one core, ~3 min of type_census). 3.45 T33: a declaration of a declaration header (`hd`, a lc.HeaderDecls; built here when not
++    given) gives the rows its including TUs would give for their own line (HeaderDecls.views), each held against that TU's binary: `tu` and
++    `line` are the header's, `user` the TU."""
+     files = sorted(list((REPO / "src").glob("**/*.c")) + list((REPO / "src" / "shared").glob("**/*.h")))
++    hd = hd if hd is not None else lc.HeaderDecls(max(jobs, os.cpu_count() or 1))
++    files += [REPO / h for h in sorted(hd.names)]
+     if jobs <= 1:
+-        return [r for f in files for r in _scan_file(f, defs, only_needed_argpins, returns)]
++        return [r for f in files for r in _scan_file(f, defs, only_needed_argpins, returns, hd)]
+     import gc
+     import multiprocessing
+-    _SCAN["args"] = (defs, only_needed_argpins, returns)
++    _SCAN["args"] = (defs, only_needed_argpins, returns, hd)
+     typedefs()                                                        # built once in the parent, shared by the forks
+     chunks = [files[i:i + 64] for i in range(0, len(files), 64)]
+     gc.collect()
+@@ -387,7 +391,7 @@ def scan(defs, only_needed_argpins=True, returns=False, jobs=1):
+     return [r for ch in out for rows in ch for r in rows]
+ 
+ 
+-def _scan_file(f, defs, only_needed_argpins, returns):
++def _scan_file(f, defs, only_needed_argpins, returns, hd=None):
+     """scan's rows of one file (T22.c14: the loop body, unchanged)."""
+     rows = []
+     if True:
+@@ -416,48 +420,56 @@ def _scan_file(f, defs, only_needed_argpins, returns):
+                 else:
+                     break
+             return last if spans and spans[0][1] <= ln else None
++        def decl_rows(callee, params, dret, tu, used, i, depth):
++            """The rows of one declaration as `tu` sees it: the file itself, or a TU that includes this header (3.45 T33). A header line
++            that `tu`'s binary neither uses nor defines says nothing there."""
++            rows, real = [], defs.get(callee)
++            first = real
++            if _ALL:
++                real = resolve_definition(callee, tu, real)
++                if real is None:
++                    real = defs.get(callee)
++                    cross = True
++                else:
++                    cross = False
++            else:
++                cross = False
++            dec = arity(params)
++            holder = fn_at(i + 1)
++            if dec < real[0]:                   # the arity row (the old `dec >= real[0]` skip, now skipping only this row)
++                if params.strip() == "" and real[0] > 0:
++                    kind = "K&R-empty"          # accepts any call; not itself an error, but m2c then calls it with none
++                else:
++                    kind = "narrow"
++                rows.append(dict(tu=rel, line=i + 1, callee=callee, declared=dec, real=real[0],
++                                 real_params=real[1], defined_in=real[2], scope="block" if depth > 0 else "file",
++                                 kind=kind, reason="arity", in_fn=holder,
++                                 argpin=bool(holder and holder in argpin_fns),
++                                 cross_binary=cross,               # the fleet disagrees and this binary has no definition: not a lie
++                                 # a byte-proven K&R site (P37 rung D: the calls pass another count and every prototype form moved the
++                                 # bytes): `()` + `// K&R: n of m args (…)` on the line — counted APART from the lies (the plan's "zero")
++                                 kr_marked=("// K&R:" in raw_lines[i]) if i < len(raw_lines) else False))
++            if returns:                         # the return row (P41 T3): resolved with the return in the signature set
++                rreal = resolve_definition_ret(callee, tu, first) if _ALL else first
++                rcross = rreal is None
++                rreal = rreal or first
++                if norm_ret(dret) != norm_ret(rreal[3]):
++                    rows.append(dict(tu=rel, line=i + 1, callee=callee, declared=dec, real=rreal[0],
++                                     real_params=rreal[1], defined_in=rreal[2], scope="block" if depth > 0 else "file",
++                                     kind="return", reason="return", decl_ret=norm_ret(dret), def_ret=norm_ret(rreal[3]),
++                                     in_fn=holder, argpin=bool(holder and holder in argpin_fns),
++                                     cross_binary=rcross, kr_marked=False))
++            if tu != rel:
++                rows = [dict(r, user=tu) for r in rows if used or not r["cross_binary"]]
++            return rows
+         depth = 0
+         for i, l in enumerate(lines):
+             for m in DECL.finditer(l):
+                 dret, callee, params = m.group(1), m.group(2), m.group(3)
+-                real = defs.get(callee)
+-                if real is None:
++                if defs.get(callee) is None:
+                     continue
+-                first = real
+-                if _ALL:
+-                    real = resolve_definition(callee, rel, real)
+-                    if real is None:
+-                        real = defs.get(callee)
+-                        cross = True
+-                    else:
+-                        cross = False
+-                else:
+-                    cross = False
+-                dec = arity(params)
+-                holder = fn_at(i + 1)
+-                if dec < real[0]:                   # the arity row (the old `dec >= real[0]` skip, now skipping only this row)
+-                    if params.strip() == "" and real[0] > 0:
+-                        kind = "K&R-empty"          # accepts any call; not itself an error, but m2c then calls it with none
+-                    else:
+-                        kind = "narrow"
+-                    rows.append(dict(tu=rel, line=i + 1, callee=callee, declared=dec, real=real[0],
+-                                     real_params=real[1], defined_in=real[2], scope="block" if depth > 0 else "file",
+-                                     kind=kind, reason="arity", in_fn=holder,
+-                                     argpin=bool(holder and holder in argpin_fns),
+-                                     cross_binary=cross,               # the fleet disagrees and this binary has no definition: not a lie
+-                                     # a byte-proven K&R site (P37 rung D: the calls pass another count and every prototype form moved the
+-                                     # bytes): `()` + `// K&R: n of m args (…)` on the line — counted APART from the lies (the plan's "zero")
+-                                     kr_marked=("// K&R:" in raw_lines[i]) if i < len(raw_lines) else False))
+-                if returns:                         # the return row (P41 T3): resolved with the return in the signature set
+-                    rreal = resolve_definition_ret(callee, rel, first) if _ALL else first
+-                    rcross = rreal is None
+-                    rreal = rreal or first
+-                    if norm_ret(dret) != norm_ret(rreal[3]):
+-                        rows.append(dict(tu=rel, line=i + 1, callee=callee, declared=dec, real=rreal[0],
+-                                         real_params=rreal[1], defined_in=rreal[2], scope="block" if depth > 0 else "file",
+-                                         kind="return", reason="return", decl_ret=norm_ret(dret), def_ret=norm_ret(rreal[3]),
+-                                         in_fn=holder, argpin=bool(holder and holder in argpin_fns),
+-                                         cross_binary=rcross, kr_marked=False))
++                for tu, used in (hd.views(rel, callee) if hd and rel in hd.names else ((rel, True),)):
++                    rows += decl_rows(callee, params, dret, tu, used, i, depth)
+             depth += l.count("{") - l.count("}")
+             depth = max(depth, 0)
+     return rows
+diff --git a/tools/lever_census.py b/tools/lever_census.py
+index 27ad2cb8ddb..1c57e1739f9 100644
+--- a/tools/lever_census.py
++++ b/tools/lever_census.py
+@@ -36,7 +36,9 @@ R41: every number names its denominator. The summary JSON and the table are trac
+ cache are ignored scratch.
+ """
+ import argparse
++import bisect
+ import collections
++import contextlib
+ import hashlib
+ import json
+ import os
+@@ -799,6 +801,10 @@ def src_stamp():
+         if p.suffix in (".c", ".h") and not p.name.startswith("."):
+             st = p.stat()
+             h.update(f"{p.relative_to(REPO).as_posix()}|{st.st_size}|{st.st_mtime_ns}\n".encode())
++    for p in sorted((REPO / "include").glob("*.h")):                     # 3.45 T33: an include/ header that carries src/'s declarations
++        if EXTERN_LINE.search(sc.mask_text(p.read_text(errors="surrogateescape"))):
++            st = p.stat()
++            h.update(f"{p.relative_to(REPO).as_posix()}|{st.st_size}|{st.st_mtime_ns}\n".encode())
+     return h.hexdigest()[:16]
+ 
+ 
+@@ -820,19 +826,194 @@ def enumerate_files(aliases, dirs):
+     return dict(tu_aliases), headers, orphans
+ 
+ 
++_INCS = {}                                                              # (rel, mtime_ns, size) -> its resolved includes, per process
++
++
++def includes_of(rel):
++    """The files `rel`'s `#include "…"` lines name, in order, resolved as the build does (-Iinclude, as delever.includers): relative to
++    the file when that exists, else include/<name>."""
++    st = (REPO / rel).stat()
++    k = (rel, st.st_mtime_ns, st.st_size)
++    if k not in _INCS:
++        out = []
++        for m in sc.INCLUDE_LINE.finditer(sc.mask_text((REPO / rel).read_text(errors="surrogateescape"))):
++            loc = os.path.normpath(os.path.join(os.path.dirname(rel), m.group(1)))
++            alt = os.path.normpath(os.path.join("include", m.group(1)))
++            out.append(loc if (REPO / loc).exists() or not (REPO / alt).exists() else alt)
++        _INCS[k] = out
++    return _INCS[k]
++
++
+ def header_includers(tu_aliases):
+-    """header rel -> set(aliases) from the `#include "…"` lines of every TU (resolved relative to the TU)."""
++    """header rel -> set(aliases), header rel -> {TU rel}, from the `#include "…"` lines of every TU, transitively (3.45 T33: what a
++    header includes, its includers include, with the include/ fallback; was: the TU's own lines, relative to the TU only)."""
+     inc = collections.defaultdict(set)
+     inc_tus = collections.defaultdict(set)
+     for rel, als in tu_aliases.items():
+-        text = (REPO / rel).read_text(errors="surrogateescape")
+-        for m in sc.INCLUDE_LINE.finditer(sc.mask_text(text)):
+-            key = os.path.normpath(os.path.join(os.path.dirname(rel), m.group(1)))
++        work, seen = list(includes_of(rel)), set()
++        while work:
++            key = work.pop()
++            if key in seen:
++                continue
++            seen.add(key)
+             inc[key].update(als)
+             inc_tus[key].add(rel)
++            if (REPO / key).is_file():
++                work.extend(includes_of(key))
+     return inc, inc_tus
+ 
+ 
++# ---- 3.45 T33: declarations that live in a header, seen from each file that includes it. A name is resolved as cc1 does: the file's own
++# text first, in order, then its includes. The one reader for type_census, argcheck, share_census and lint_symbol_refs.
++EXTERN_LINE = re.compile(r"^[ \t]*extern\b", re.M)
++EXTERN_STMT = re.compile(r"\bextern\b[^;{}]*;")
++IDENT_TOK = re.compile(r'"(?:\\.|[^"\\\n])*"|\b[A-Za-z_]\w*')
++
++
++def decl_headers():
++    """The headers whose extern lines are other files' declarations: every include/*.h and every src/ header outside src/shared/ (a
++    shared body's externs are its own, censused in place) that holds one. [] on a tree that keeps its externs in the .c files."""
++    out = []
++    for p in sorted((REPO / "include").glob("*.h")) + sorted((REPO / "src").rglob("*.h")):
++        rel = p.relative_to(REPO).as_posix()
++        if rel.startswith("src/shared/") or p.name.startswith("."):
++            continue
++        if EXTERN_LINE.search(sc.mask_text(p.read_text(errors="surrogateescape"))):
++            out.append(rel)
++    return out
++
++
++def extern_names(masked):
++    """(pure) every identifier in the extern statements of a masked text (types and parameters too: a filter, not a parse)."""
++    return {n for m in EXTERN_STMT.finditer(masked) for n in IDENT_TOK.findall(m.group(0)) if n[0] != '"'}
++
++
++def name_events(raw, names):
++    """(pure) [(what, name)] of one file in text order, for `names` only: `vis` a file-scope declaration or definition of its own, `use`
++    any other mention; plus `bind` for a `#define SHARED_FN <own>` and `inc` for an #include line. A name with a block-scope extern in a
++    function is that function's own there; a string, a typedef or an INCLUDE_ASM stub mentions nothing."""
++    masked = sc.mask_text(raw)
++    ev = [(m.start(), "inc", m.group(1)) for m in sc.INCLUDE_LINE.finditer(masked)]
++    ev += [(m.start(), "bind", m.group(1)) for m in sc.SHARED_FN_DEF.finditer(masked)]
++    ev += [(m.start(), "unbind", "") for m in sc.SHARED_FN_UNDEF.finditer(masked)]
++    taken = {p for p, _, _ in ev}                                       # the line starts of those directives
++    bodies = sorted((s, o, c, nm) for s, _e, nm, o, c in sc.def_spans(masked))
++    starts = [b[0] for b in bodies]
++    own = {}                                                              # body index -> its block-scope extern names
++    for m in IDENT_TOK.finditer(masked):
++        n = m.group(0)
++        if n not in names:
++            continue
++        i = m.start()
++        ls = masked.rfind("\n", 0, i) + 1
++        if ls in taken:
++            continue
++        k = bisect.bisect_right(starts, i) - 1
++        if k >= 0 and i <= bodies[k][2]:                                  # in a definition: its head, or its body
++            _s, o, c, nm = bodies[k]
++            if i < o:
++                if n == nm:
++                    ev.append((i, "vis", n))
++                continue
++            if k not in own:
++                own[k] = extern_names(masked[o:c])
++            if n not in own[k]:
++                ev.append((i, "use", n))
++            continue
++        if masked[ls:i].lstrip().startswith("#"):                         # a macro's text
++            ev.append((i, "use", n))
++            continue
++        st = re.sub(r"(?m)^[ \t]*#.*$", "", masked[max(masked.rfind(";", 0, i), bodies[k][2] if k >= 0 else -1) + 1:i]).lstrip()
++        if "=" in st:                                                     # an initializer
++            ev.append((i, "use", n))
++        elif not st.startswith(("INCLUDE_ASM", "typedef")) and st.count("(") == st.count(")"):
++            ev.append((i, "vis", n))
++    return [(w, n) for _i, w, n in sorted(ev)]
++
++
++def tu_uses(tu, events, incs, headers):
++    """(pure over events(rel), incs(rel)) the names `tu` takes from its declaration headers: at a mention, neither the TU's text nor a
++    shared body it has included so far declares or defines the name."""
++    seen, out = set(), set()
++
++    def visit(rel, own, stack):
++        ii, bind = iter(incs(rel)), None
++        for what, n in events(rel):
++            if what == "bind":
++                bind = n
++            elif what == "unbind":
++                bind = None
++            elif what == "inc":
++                h = next(ii, None)
++                if h and h.startswith("src/") and h not in headers and h not in stack:
++                    visit(h, bind, stack | {h})
++                    if bind:
++                        seen.add(bind)                                    # the body just included defines it
++            elif what == "vis":
++                seen.add(n)
++            elif n not in seen and n != own:
++                out.add(n)
++    visit(tu, None, {tu})
++    return out
++
++
++_HD = {}                                                                 # HeaderDecls' arguments for its fork workers
++
++
++def _uses_worker(tu):
++    def events(rel):
++        if rel not in _HD["ev"]:
++            p = REPO / rel
++            _HD["ev"][rel] = name_events(p.read_text(errors="surrogateescape"), _HD["names"]) if p.is_file() else []
++        return _HD["ev"][rel]
++    got = tu_uses(tu, events, lambda r: includes_of(r) if (REPO / r).is_file() else [], _HD["headers"])
++    _HD["ev"].pop(tu, None)                                               # a TU is read once; a shared body by many
++    return tu, got
++
++
++class HeaderDecls:
++    """Who sees and who uses each declaration of the declaration headers. `names`: {H: the names its externs hold}; `tus`: {H: [TU that
++    includes it]}. Falsy, and free, on a tree with no such header."""
++    def __init__(self, jobs=1, tu_aliases=None):
++        self.names = {h: extern_names(sc.mask_text((REPO / h).read_text(errors="surrogateescape"))) for h in decl_headers()}
++        self.tus, self.uses = {}, {}
++        if not self.names:
++            return
++        if tu_aliases is None:
++            tu_aliases, _, _ = enumerate_files(*sc.fleet_and_dirs())
++        _, inc_tus = header_includers(tu_aliases)
++        self.tus = {h: sorted(inc_tus.get(h, ())) for h in self.names}
++        work = sorted({t for v in self.tus.values() for t in v})
++        _HD.update(names=set().union(*self.names.values()), headers=frozenset(self.names), ev={})
++        try:
++            if jobs > 1 and len(work) > 32:
++                import multiprocessing
++                with multiprocessing.get_context("fork").Pool(jobs) as pool:
++                    self.uses = dict(pool.map(_uses_worker, work, chunksize=8))
++            else:
++                self.uses = dict(map(_uses_worker, work))
++        finally:
++            _HD.clear()
++
++    def __bool__(self):
++        return bool(self.names)
++
++    def users(self, h, name):
++        """The TUs that take `name` from the declaration in h."""
++        return [t for t in self.tus.get(h, ()) if name in self.uses.get(t, ())]
++
++    def views(self, h, name):
++        """[(TU, used)] one check of h's declaration of `name` is run for: every TU that uses it, and one TU of each binary (source dir)
++        that only sees it, so a wrong line nobody calls through is still held against that binary's definition."""
++        out = [(t, True) for t in self.users(h, name)]
++        dirs = {os.path.dirname(t) for t, _ in out}
++        for t in self.tus.get(h, ()):
++            if os.path.dirname(t) not in dirs:
++                dirs.add(os.path.dirname(t))
++                out.append((t, False))
++        return out
++
++
+ def run_census(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT, want_sites=False, gte_header=GTE_HEADER_DEFAULT):
+     t0 = time.time()
+     aliases, dirs = sc.fleet_and_dirs()
+@@ -1403,6 +1584,27 @@ def residue_text(fails, sites, ledger_rows, existing_text="", keep_rows=()):
+     return "\n".join(comments + ["\t".join(RESIDUE_COLS)] + [data[k] for k in sorted(data)]) + "\n"
+ 
+ 
++@contextlib.contextmanager
++def fixture_tree(files, *modules):
++    """A tree {rel: text} under cache/ standing in for REPO in this module and `modules` (the selftests of 3.45 T33)."""
++    import tempfile
++    mods = [sys.modules[__name__], *modules]
++    old = [m.REPO for m in mods]
++    (old[0] / "cache").mkdir(exist_ok=True)
++    with tempfile.TemporaryDirectory(dir=old[0] / "cache", prefix="lc_fixture.") as td:
++        for rel, text in files.items():
++            p = pathlib.Path(td) / rel
++            p.parent.mkdir(parents=True, exist_ok=True)
++            p.write_text(text)
++        try:
++            for m in mods:
++                m.REPO = pathlib.Path(td)
++            yield
++        finally:
++            for m, o in zip(mods, old):
++                m.REPO = o
++
++
+ def selftest():
+     r = walk_file(FIXTURE, "src/fx/x.c", False, global_names={"ENGINE_SHB": "launder"})
+     got = collections.Counter((s["cls"], s["kind"]) for s in r["sites"])
+@@ -1513,6 +1715,28 @@ def selftest():
+     w5 = wall_check(rr, {"w1"})
+     if len(w5["unwalled"]) != len(rr) or w5["unwalled_by_cause"].get("missing-parameter") != 1:
+         print(f"selftest: walls (v) --write-residue rows are not unwalled ({w5['unwalled_by_cause']})"); ok = False
++    # 3.45 T33: a name resolved from a declaration header — the file's own declaration or definition first, in text order
++    ev = {"src/A/a.c": name_events('#include "A.h"\nextern s32 D_own;\nvoid f(void) { D_own = D_hdr; g(); func_late(); }\n'
++                                   'void func_late(void) { extern s32 D_blk; D_blk = 1; }\nvoid k(void) { func_late(); /* D_cmt */ }\n'
++                                   's32 *tab[] = { &D_tab };\n#define SHARED_FN func_bound\n#include "../shared/b.h"\n#undef SHARED_FN\n'
++                                   'void m(void) { func_bound(); }\n',
++                                   {"D_own", "D_hdr", "D_blk", "D_cmt", "D_tab", "func_late", "func_bound", "D_body", "D_carried", "D_none"}),
++          "src/shared/b.h": name_events("extern s32 D_carried;\nvoid SHARED_FN(void) { D_body = D_carried; }\n", {"D_body", "D_carried"})}
++    inc_ = {"src/A/a.c": ["src/A/A.h", "src/shared/b.h"], "src/shared/b.h": []}
++    if tu_uses("src/A/a.c", lambda f: ev.get(f, []), lambda f: inc_[f], {"src/A/A.h"}) != {"D_hdr", "func_late", "D_tab", "D_body"}:
++        print(f"selftest: header names a TU uses {sorted(tu_uses('src/A/a.c', lambda f: ev.get(f, []), lambda f: inc_[f], {'src/A/A.h'}))}"); ok = False
++    # and the include graph over a tree: transitive, include/ as the fallback
++    with fixture_tree({"include/game.h": "extern s32 D_1;\n", "src/A/A.h": '#include "game.h"\nextern s32 f(void);\n',
++                       "src/A/a.c": '#include "A.h"\nvoid g(void) { D_1 = 0; }\n', "src/A/b.c": '#include "A.h"\n',
++                       "src/B/b.c": '#include "game.h"\n'}):
++        als = {"src/A/a.c": ["A"], "src/A/b.c": ["A"], "src/B/b.c": ["B"]}
++        gi, gt = header_includers(als)
++        hd = HeaderDecls(1, als)
++        if gi["include/game.h"] != {"A", "B"} or gt["src/A/A.h"] != {"src/A/a.c", "src/A/b.c"} or len(gt["include/game.h"]) != 3 or \
++           sorted(hd.names) != ["include/game.h", "src/A/A.h"] or hd.users("include/game.h", "D_1") != ["src/A/a.c"] or \
++           hd.views("include/game.h", "D_1") != [("src/A/a.c", True), ("src/B/b.c", False)] or \
++           hd.views("src/A/A.h", "f") != [("src/A/a.c", False)]:
++            print(f"selftest: header includers {dict(gt)}, users {hd.uses}"); ok = False
+     # 3.41 T6 attribution: a marker without an instrument fails; a P36-form and a 3.40-form marker pass
+     al = {"src/fx/a.c": ["register s32 a __asm__(\"$4\"); // !FAKE: pin $4 — NEEDED (P36 rung B t8_tus2)",
+                          "// !FAKE: launder — pass: 3.40 T11 crack G23; instrument: delever_search",
+diff --git a/tools/lint_symbol_refs.py b/tools/lint_symbol_refs.py
+index 089b5378706..db964ea674c 100644
+--- a/tools/lint_symbol_refs.py
++++ b/tools/lint_symbol_refs.py
+@@ -177,6 +177,35 @@ def file_scopes(rels):
+     return out
+ 
+ 
++def add_headers(sources, scoped):
++    """3.45 T33: the declaration headers (lever_census.HeaderDecls) join the scan: src/<dir>/<dir>.h is its binary's file; an include/
++    header is checked against each binary that includes it. -> the reader (dangling_users needs it), None when the tree has none."""
++    import lever_census as lc
++    hd = lc.HeaderDecls(os.cpu_count() or 1)
++    if not hd:
++        return None
++    for h in sorted(hd.names):
++        sources.append((h, open(os.path.join(REPO, h), errors="replace").read()))
++    scoped.update(file_scopes(sorted(h for h in hd.names if h.startswith("src/"))))
++    hd.maps = file_scopes(sorted({t for h in hd.names if h.startswith("include/") for t in hd.tus[h]}))
++    for h in hd.names:
++        if h.startswith("include/"):
++            scoped[h] = list({id(m): m for t in hd.tus[h] for m in hd.maps.get(t, ())}.values())
++    return hd
++
++
++def dangling_users(stale, hd):
++    """(pure over hd) stale without the include/ header rows whose token still resolves in every binary that takes it from there: such a
++    line breaks no link, one binary's own name for the address does not reach another's. A line nobody uses stays in."""
++    out = []
++    for rel, i, tok, nm in stale:
++        us = hd.users(rel, tok) if hd and rel.startswith("include/") else ()
++        a = "0x" + tok.split("_")[1][:8].lower()
++        if not us or any(_stale_name(a, hd.maps.get(t, ()), set()) for t in us):
++            out.append((rel, i, tok, nm))
++    return out
++
++
+ def selftest():
+     """P3.43 T9.c8: an overlay's name for an address must not flag another binary's auto-name token. The fixture
+     address is outside RAM so no rename batch ever rewrites it (rename_sym rewrites tools/ for unambiguous olds)."""
+@@ -190,6 +219,13 @@ def selftest():
+                                                 ("src/shared/x.h", 2, "guess_Fixture")], st  # unmapped: repo-wide
+     assert stale_refs(*ov, srcs[1:2], {"src/sc02/b.c": [other, ov]})[0][3] == "guess_Fixture"  # ANY binary dangles
+     assert stale_refs(*ov, srcs) == stale_refs(*ov, srcs, {})                # no scopes = today's behaviour
++    # 3.45 T33: an include/ header's token dangles only through a binary that uses it; a line nobody uses stays reported
++    class HD:
++        maps = {"src/sc01/a.c": [ov], "src/sc02/b.c": [other]}
++        def __init__(self, us): self.us = us
++        def users(self, h, n): return self.us
++    hs = stale_refs(*ov, [("include/game.h", "extern void func_80FFFFF0(void);\n")], {"include/game.h": [ov, other]})
++    assert len(hs) == 1 and [len(dangling_users(hs, HD(u))) for u in (["src/sc01/a.c"], ["src/sc02/b.c"], [])] == [1, 0, 1], hs
+     print("[lint_symbol_refs] selftest OK")
+     return 0
+ 
+@@ -203,7 +239,9 @@ def main():
+     files = sorted(glob.glob(os.path.join(REPO, "src/**/*.c"), recursive=True) +
+                    glob.glob(os.path.join(REPO, "src/shared/**/*.h"), recursive=True))
+     sources = [(os.path.relpath(cf, REPO), open(cf, errors="replace").read()) for cf in files]
+-    stale = stale_refs(curated, autosym, sources, file_scopes([rel for rel, _ in sources]))
++    scoped = file_scopes([rel for rel, _ in sources])
++    hd = add_headers(sources, scoped)
++    stale = dangling_users(stale_refs(curated, autosym, sources, scoped), hd)
+     if stale:
+         print(f"[lint_symbol_refs] {len(stale)} STALE func_<ADDR> ref(s) — renamed in symbols, "
+               f"clean-build will FAIL (fix: rename to the curated name):")
+diff --git a/tools/share_census.py b/tools/share_census.py
+index d16edb298be..056c52e06a9 100644
+--- a/tools/share_census.py
++++ b/tools/share_census.py
+@@ -2086,7 +2086,14 @@ def _judge_rows(exc, by_h, recs, refs, facts, aliases, dirs, forms, jobs, subpro
+     files = sorted({t for a in {i["alias"] for c in lie.values() for i in c["insts"]} for t in tus[a]} |
+                    {p.relative_to(REPO).as_posix() for p in (REPO / "src/shared").rglob("*.h")})
+     rets, incs = {}, {}
++    hdrs = collections.defaultdict(list)                          # 3.45 T33: TU -> [(declaration header, names the TU takes from it)]
+     if lie:
++        import lever_census                                       # lazy: lever_census imports this module
++        hd = lever_census.HeaderDecls(jobs)
++        files += [x for x in sorted(hd.names) if x not in files]
++        for x in sorted(hd.names):
++            for t in hd.tus[x]:
++                hdrs[t].append((x, {n.lower() for n in hd.uses[t] & hd.names[x]}))
+         with ProcessPoolExecutor(max_workers=min(jobs, 12)) as ex:
+             for rel, got, inc in ex.map(_ret_worker, [(f, names) for f in files], chunksize=16):
+                 rets[rel], incs[rel] = got, inc
+@@ -2107,6 +2114,10 @@ def _judge_rows(exc, by_h, recs, refs, facts, aliases, dirs, forms, jobs, subpro
+                     for f in [t] + incs.get(t, []):
+                         for ty in rets.get(f, {}).get(i["name"].lower(), ()):
+                             x[ty].add(i["alias"])
++                    for f, used in hdrs.get(t, ()):
++                        if i["name"].lower() in used:
++                            for ty in rets.get(f, {}).get(i["name"].lower(), ()):
++                                x[ty].add(i["alias"])
+             seen = sorted(d | set(x))
+             if not d:
+                 v, ev = "not-checkable", "no C definition with a readable return type"
+diff --git a/tools/sig_evidence.py b/tools/sig_evidence.py
+index 7223706047d..34811092cb2 100644
+--- a/tools/sig_evidence.py
++++ b/tools/sig_evidence.py
+@@ -2014,6 +2014,19 @@ def selftest():
+           [("f_def", "src/ov/b.c:4"), ("f_def", "src/ov/b.c:7")] and "joined by asm label 1" in txt5 and
+           "object declarations skipped 1" in txt5 and "name not in the symtab" not in txt5, (rows5, txt5))
+ 
++    # 3.45 T33: one include/game.h line, two binaries: each is held against its own definition, wherever the line is written
++    P6 = {"include/game.h": parse_text("include/game.h", "extern s32 g(s32 a);\nextern s32 only_a(void);\n"),
++          "src/A/a.c": parse_text("src/A/a.c", "s32 g(s32 a) { return a; }\n"),
++          "src/B/b.c": parse_text("src/B/b.c", "void g(s32 a, s32 b) { }\n")}
++    cls6 = {("A", O): "h_ga", ("B", O): "h_gb"}
++    rows6, _ = compare_core(P6, {b: [(f"build/src/{b}/x.o", c, [c, f"src/{b}/{b}.h", "include/game.h"])]
++                                 for b, c in (("A", "src/A/a.c"), ("B", "src/B/b.c"))},
++                            {"A": {"g": {O}}, "B": {"g": {O}}}, {"A": (O, O + 0x100), "B": (O, O + 0x100)}, {"A": ["A"], "B": ["B"]},
++                            cls6, {h: ("unused", None, 0, None, [], True) for h in cls6.values()}, set(), [])
++    check("a header declaration is compared per including binary",
++          [(r["rule"], r["binary"], r["decl_file"], r["def_file"]) for r in rows6 if "decl_file" in r] ==
++          [("DECL-RET", "B", "include/game.h:1", "src/B/b.c:1"), ("DECL-ARITY", "B", "include/game.h:1", "src/B/b.c:1")], rows6)
++
+     # 3.44 T4 --check: the ledger's cites decode from the image with cite(); a row is used by a matching disagreement
+     fl = _fleet({"ov": (O, 0x100, ["ov"], [(O, [E.andi(V0, V0, 0xFF)] + E.ret, "f_ret")], [])})
+     dec_ = lambda b, va: cite(fl, b, va) if b in fl.bins and 0 <= va - O < 0x100 else None
+diff --git a/tools/type_census.py b/tools/type_census.py
+index d73bb6e6f48..efe921b1998 100644
+--- a/tools/type_census.py
++++ b/tools/type_census.py
+@@ -1126,6 +1126,30 @@ def walk_all(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT):
+     return dict(results=results, tu_aliases=tu_aliases, headers=headers, inc=inc, inc_tus=inc_tus, files=files)
+ 
+ 
++def header_views(results, hd):
++    """(pure) the walks with every declaration of a declaration header (lc.HeaderDecls `hd`, 3.45 T33) standing in the TUs that use it, as
++    if each had written it: the majorities, the conflict controls and the struct map weigh a declaration by its users, wherever it is
++    written. One nobody uses stays the header's own, counted once. The walks given are not changed."""
++    if not hd:
++        return results
++    out, add = dict(results), collections.defaultdict(lambda: dict(extern_fns=[], extern_data=[]))
++    for h in sorted(hd.names):
++        if h not in results:
++            continue
++        keep = dict(extern_fns=[], extern_data=[])
++        for what in keep:
++            for e in results[h][what]:
++                us = hd.users(h, e["name"])
++                for t in us:
++                    add[t][what].append(dict(e, tu=t, header=h))
++                if not us:
++                    keep[what].append(e)
++        out[h] = dict(results[h], **keep)
++    for t, ad in add.items():
++        out[t] = dict(results[t], **{what: results[t][what] + es for what, es in ad.items()})
++    return out
++
++
+ ADDR_RX = re.compile(r"\b0x[0-9A-Fa-f]+\b|\b[0-9A-Fa-f]{8}\b")
+ 
+ 
+@@ -1305,6 +1329,8 @@ def run_census(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT, want_sites=False):
+     _progress("stages", 0, NST)
+     w = walk_all(jobs, use_cache=use_cache, out_dir=out_dir)
+     results, tu_aliases, headers, inc, inc_tus, files = w["results"], w["tu_aliases"], w["headers"], w["inc"], w["inc_tus"], w["files"]
++    hd = lc.HeaderDecls(jobs, tu_aliases)
++    results = header_views(results, hd)                                 # 3.45 T33
+     t_walk = time.time() - t0
+     _progress("stages", 1, NST)
+     space_of = spaces(tu_aliases)
+@@ -1501,7 +1527,7 @@ def run_census(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT, want_sites=False):
+     _progress("stages", 5, NST)
+     import argcheck
+     ac_defs = argcheck.definitions()
+-    ac_rows = argcheck.scan(ac_defs, only_needed_argpins=False, returns=True, jobs=jobs)   # T22.c14: fork workers
++    ac_rows = argcheck.scan(ac_defs, only_needed_argpins=False, returns=True, jobs=jobs, hd=hd)   # T22.c14: fork workers
+     kr_sites = [r for r in ac_rows if r.get("kr_marked")]          # byte-proven K&R sites, marked — counted apart (P37 T4)
+     cross = [r for r in ac_rows if r.get("cross_binary") and not r.get("kr_marked")]   # the fleet's definitions disagree and this
+     lying = [r for r in ac_rows if not r.get("kr_marked") and not r.get("cross_binary")]  # binary has none: not a lie (R48)
+@@ -2096,6 +2122,31 @@ def selftest():
+     checks.append(("return lie void vs s32", nr("void") != nr("s32")))
+     checks.append(("return equal after typedef (s32/int, u8 */unsigned char *, static s32/int)",
+                    nr("s32") == nr("int") and nr("u8 *") == nr("unsigned char*") and nr("static s32") == nr("int")))
++    # 3.45 T33: declarations in headers. g(): two binaries define it differently under one game.h line; own(): the file's own line wins;
++    # D_1: one header line weighs as its two users; a line nobody uses stays the header's and is still held against its binary
++    tree = {"include/game.h": "extern s32 g(s32 a);\nextern u16 D_1;\n",
++            "src/ov_A/ov_A.h": '#include "game.h"\nextern void own(void);\nextern void idle();\n',
++            "src/ov_A/a.c": '#include "ov_A.h"\ns32 own();\nextern s32 own(s32 x);\nvoid u(void) { D_1 = g(1); own(2); }\n',
++            "src/ov_A/b.c": '#include "ov_A.h"\ns32 g(s32 a) { return a; }\ns32 own(s32 x) { return x; }\nvoid idle(s32 x) { D_1 = x; }\n',
++            "src/ov_B/b.c": '#include "game.h"\nvoid g(s32 a, s32 b) { }\nvoid v(void) { g(1); }\n',
++            "src/ov_C/c.c": "void other(s32 z) { }\n"}
++    als = {"src/ov_A/a.c": ["ov_A"], "src/ov_A/b.c": ["ov_A"], "src/ov_B/b.c": ["ov_B"], "src/ov_C/c.c": ["ov_C"]}
++    with lc.fixture_tree(tree, argcheck):
++        hd = lc.HeaderDecls(1, als)
++        hv = header_views({f: walk_file(tx, f) for f, tx in tree.items()}, hd)
++        ar = argcheck.scan(argcheck.definitions(), only_needed_argpins=False, returns=True, hd=hd)
++        plain = {f: walk_file(tx, f) for f, tx in tree.items()}
++        none = header_views(plain, None)
++    argcheck._ALL.clear()
++    argcheck._ALIAS.clear()
++    argcheck._RDR.clear()
++    checks.append(("header line weighs as its users", [e["tu"] for r_ in hv.values() for e in r_["extern_data"]] == ["src/ov_A/a.c", "src/ov_A/b.c"]
++                   and [e["name"] for e in hv["src/ov_A/ov_A.h"]["extern_fns"]] == ["own", "idle"] and none is plain))
++    got = sorted((r_["callee"], r_["kind"], r_["tu"], r_.get("user"), r_["cross_binary"]) for r_ in ar)
++    checks.append(("header lines against each binary's definition, own declaration first", got == [
++        ("g", "narrow", "include/game.h", "src/ov_B/b.c", False), ("g", "return", "include/game.h", "src/ov_B/b.c", False),
++        ("idle", "K&R-empty", "src/ov_A/ov_A.h", "src/ov_A/a.c", False), ("own", "narrow", "src/ov_A/ov_A.h", "src/ov_A/a.c", False),
++        ("own", "return", "src/ov_A/ov_A.h", "src/ov_A/a.c", False)]))
+     rz, lz = check_casts_verdict(z, [], {}, [], set())
+     checks.append(("check-casts all-zero OK + line", rz == 0 and lz == "check-casts: raw P=0 I=0 X=0 M=0; macros none (unbacked 0); lying=0 (ledgered 0)"))
+     checks.append(("check-casts raw FAIL", check_casts_verdict(dict(z, X=1), [], {}, [], set())[0] == 1))
