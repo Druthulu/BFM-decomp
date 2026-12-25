@@ -331,6 +331,194 @@ def headers_of(tu):
     return _tu_headers.get(tu, set())
 
 
+# ----------------------------------------------------------------------------------------------------------------------
+# declaration headers (3.45 T33): include/game.h (fleet objects), include/overlay.h (engine functions), src/<dir>/<dir>.h (one per binary
+# dir), src/main.h. A TU without its own declaration of a name reads the header's, as cc1 does. A line of a dir header belongs to that dir's
+# binaries; a line of game.h / overlay.h is one object for every includer. No such header in the tree -> every lookup here is empty.
+# ----------------------------------------------------------------------------------------------------------------------
+HD_FLEET = ("include/game.h", "include/overlay.h")
+HD_OVERRIDE = None           # the selftest's {header: "fleet" | "dir"}
+_hd_list = (None, (), {})    # (the include map, the headers, {file: [the declaration headers it includes]})
+_hd_text = {}                # {header: (its text, its masked text, {name: [its declaration lines]})}
+_hd_users_memo = {}
+_hd_paste = None
+
+
+def decl_header(rel):
+    """"fleet" (game.h, overlay.h) / "dir" (src/<dir>/<dir>.h, src/main.h) for a declaration header's path, else None."""
+    if HD_OVERRIDE is not None:
+        return HD_OVERRIDE.get(rel)
+    if rel in HD_FLEET:
+        return "fleet"
+    q = rel.split("/")
+    if rel == "src/main.h" or (len(q) == 3 and q[0] == "src" and q[1] != "shared" and q[2] == q[1] + ".h"):
+        return "dir"
+    return None
+
+
+def _hd_maps():
+    global _hd_list
+    inc = t_includers(walk() if _walk is None else _walk)
+    if _hd_list[0] is not inc:
+        hs = tuple(sorted((h for h in inc if decl_header(h) and (REPO / h).exists()), key=lambda h: (decl_header(h) == "fleet", h)))
+        by = collections.defaultdict(list)
+        for h in hs:                                                    # a TU's dir header first, then game.h, overlay.h
+            for t in inc[h]:
+                by[t].append(h)
+        _hd_list = (inc, hs, by)
+        _hd_users_memo.clear()
+    return _hd_list
+
+
+def decl_headers():
+    """Every declaration header of the tree, the dir headers first."""
+    return _hd_maps()[1]
+
+
+def decl_headers_of(rel):
+    """The declaration headers a TU includes, its dir header first; for another header (a shared body) its includers'."""
+    inc, hs, by = _hd_maps()
+    if not hs or decl_header(rel):
+        return []
+    if rel.endswith(".h"):
+        s = {h for t in inc.get(rel, ()) for h in by.get(t, ())}
+        return [h for h in hs if h in s]
+    return by.get(rel, [])
+
+
+def header_index(h):
+    """(masked text, {name: [its one-line `extern` declarations, masked]}) of a declaration header, read through t_overlay."""
+    tx = T_OVERLAY.get(h)
+    if tx is None:
+        tx = (REPO / h).read_text(errors="surrogateescape")
+    e = _hd_text.get(h)
+    if e is None or (e[0] is not tx and e[0] != tx):
+        import scratch_cmp
+        mk, idx = dl.same_len_mask(tx), collections.defaultdict(list)
+        for ln in mk.split("\n"):
+            d = scratch_cmp.extern_decl(ln) if "extern" in ln else None
+            if d:
+                idx[d[0]].append(ln.strip())
+        e = _hd_text[h] = (tx, mk, dict(idx))
+    return e[1], e[2]
+
+
+def header_decls(rel, name):
+    """[(header, its masked declaration line)] of `name` as the file `rel` sees it from the declaration headers it includes; [] when none.
+    The caller looks in rel's own text first (its own declaration is the one the code was compiled with)."""
+    return [(h, ln) for h in decl_headers_of(rel) for ln in header_index(h)[1].get(name, ())]
+
+
+def decl_users(h, names):
+    """{TU} that includes h and whose compilation names one of `names` outside h's own declaration lines (its text, a shared body or a macro
+    of another header); None = not known, every includer (a `##` macro in the tree builds names, or h names it outside its declaration)."""
+    global _hd_paste
+    inc, names = _hd_maps()[0], tuple(sorted(names))
+    if _hd_paste is None:
+        _hd_paste = bool(subprocess.run(["grep", "-rqE", "--include=*.c", "--include=*.h", r"^[ \t]*#[ \t]*define\b.*##", "src", "include"],
+                                        cwd=REPO).returncode == 0) if HD_OVERRIDE is None else False
+    mk, idx = header_index(h)
+    rx = re.compile(r"(?<![\w$])(?:" + "|".join(map(re.escape, names)) + r")(?![\w$])")
+    if _hd_paste or not names or len(rx.findall(mk)) != sum(len(rx.findall(ln)) for n in names for ln in idx.get(n, ())):
+        return None
+    k = (h, names)
+    if k not in _hd_users_memo:
+        own, out = set(inc.get(h, ())), set()
+        files = _fold_files(names) if HD_OVERRIDE is None else [r for r in walk()["results"] if rx.search((REPO / r).read_text(errors="surrogateescape"))]
+        for f in files:
+            if f == h:
+                continue
+            out |= ({f} if f.endswith(".c") else set(inc.get(f, ()))) & own
+        _hd_users_memo[k] = out
+    return _hd_users_memo[k]
+
+
+def decl_bins(rel, name, w=None):
+    """The binaries a declaration of `name` in `rel` speaks for: a TU's source sets, a header's includers'; of a game.h / overlay.h line those
+    whose code names or defines `name` (all includers when none does)."""
+    w = w or walk()
+    al = w["tu_aliases"]
+    of = lambda tus: {a for t in tus for a in (al.get(t) or ((t.split("/")[1],) if t.count("/") >= 2 else ()))}
+    kind = decl_header(rel)
+    if kind:
+        us = decl_users(rel, (name,)) if kind == "fleet" else None
+        return of(us or t_includers(w).get(rel, ()))
+    if rel.startswith("src/shared/"):
+        return of(t for t in t_includers(w).get(rel, ()) if t.count("/") >= 2)
+    return set(al.get(rel, ()))
+
+
+def header_type_visible(h, words):
+    """Is every type word a typedef cc1 has seen at h's declarations: by h's own includes, or by what each dir header includes before h?"""
+    def closure(f, stop=None, seen=None):
+        seen = set() if seen is None else seen
+        for x in sc.INCLUDE_LINE.finditer(sc.mask_text((REPO / f).read_text(errors="surrogateescape"))):
+            loc = os.path.normpath(os.path.join(os.path.dirname(f), x.group(1)))
+            g = loc if (REPO / loc).exists() else os.path.normpath(os.path.join("include", x.group(1)))
+            if g == stop:
+                break
+            if g not in seen and (REPO / g).exists():
+                seen.add(g)
+                closure(g, None, seen)
+        return seen
+    ct = canon_types()
+    fs = {ct[w_][0]["file"] if w_ in ct else None for w_ in words}
+    if not fs or VISIBLE_OVERRIDE:
+        return True
+    if None in fs:
+        return False
+    if fs <= closure(h):
+        return True
+    ups = [u for u in decl_headers() if u != h and h in closure(u)]
+    return bool(ups) and all(fs <= closure(u, h) | closure(h) for u in ups)
+
+
+def unit_recs(rel, text=None):
+    """recs_for(rel), but for a declaration header whose candidate `text` only retypes `extern` lines: the recipes of the TUs that use one of
+    those names (decl_users), as an unused extern's type reaches no object. A new type word the header does not see, or any other edit,
+    keeps every includer."""
+    if text is None or not decl_header(rel) or JUDGE_STUB is not None:
+        return recs_for(rel)
+    import scratch_cmp
+    rt = scratch_cmp.extern_retypes((REPO / rel).read_text(errors="surrogateescape"), text)
+    pnames = lambda ln: set(re.findall(r"(?:\*|\b(?!(?:struct|union|const|volatile)\b)\w+\s)\s*([A-Za-z_]\w*)\s*(?=[,)\[])", ln))   # `T *arg0`
+    if rt is None or not all(header_type_visible(rel, ws - pnames(ln)) for ln, ws in rt.values()):
+        return recs_for(rel)
+    us = decl_users(rel, rt) if rt else set()
+    if us is None:
+        return recs_for(rel)
+    return [r for t in sorted(us) for r in recs_for(t)] or recs_for(rel)[:1]      # nobody uses it: one includer still has to compile
+
+
+def unit_objs(files):
+    """The objects the unit `files` ({rel: candidate text, or its edit spans, or None}) can change."""
+    out = set()
+    for rel, tx in files.items():
+        if isinstance(tx, list):
+            try:
+                tx = t_splice((REPO / rel).read_text(errors="surrogateescape"), tx, rel) if decl_header(rel) else None
+            except SystemExit:                                          # spans of another base text: every includer
+                tx = None
+        out |= {r["obj"] for r in unit_recs(rel, tx)}
+    return out
+
+
+def _put_text(path, text):
+    """Write a candidate: a header by os.replace, so a compile running beside it never reads it half-written."""
+    if path.suffix != ".h":
+        path.write_text(text, errors="surrogateescape")
+        return
+    tmp = path.with_name(f".{path.name}.{os.getpid()}.{threading.get_ident()}.tmp")
+    tmp.write_text(text, errors="surrogateescape")
+    shutil.copymode(path, tmp)
+    os.replace(tmp, path)
+
+
+def _restore(path, raw, st):
+    _put_text(path, raw)
+    os.utime(path, ns=(st.st_atime_ns, st.st_mtime_ns))
+
+
 def judge_files(files, tag, reloc=False, pool=None, retry=True, objs=None, root=None):
     """files = {rel: candidate text}. Every file written IN PLACE (snapshotted first), every recipe of every file compiled (a header's
     includers' recipes), the objects compared with the snapshot baseline; a DIFFERS falls to the LINKED judgement when the job is
@@ -345,7 +533,7 @@ def judge_files(files, tag, reloc=False, pool=None, retry=True, objs=None, root=
         return dict(verdict=v, seconds=0.0, err=err, compiles=1, linked=[], cand0=None)
     recs, seen = [], set()
     for rel in files:
-        for r in recs_for(rel):
+        for r in unit_recs(rel, files[rel]):
             if objs is not None and r["obj"] not in objs:
                 continue
             if r["obj"] not in seen:
@@ -353,7 +541,7 @@ def judge_files(files, tag, reloc=False, pool=None, retry=True, objs=None, root=
     if not recs:
         return dict(verdict="NO-RECIPE", seconds=0.0, err=f"no recipe compiles {sorted(files)}", compiles=0, linked=[], cand0=None)
     if objs is not None:
-        files = {rel: t for rel, t in files.items() if any(r["obj"] in objs for r in recs_for(rel))}
+        files = {rel: t for rel, t in files.items() if any(r["obj"] in objs for r in unit_recs(rel, t))}
     snaps = {}
     if root is None:
         for rel in files:
@@ -364,7 +552,9 @@ def judge_files(files, tag, reloc=False, pool=None, retry=True, objs=None, root=
         for rel, text in files.items():
             if root is not None:
                 (root / rel).unlink(missing_ok=True)                     # the tree's symlink: never write through it to the repo
-            ((root or REPO) / rel).write_text(text, errors="surrogateescape")
+                (root / rel).write_text(text, errors="surrogateescape")
+            else:
+                _put_text(REPO / rel, text)
 
         def one(r):
             base = oracle.baseline_bytes(r["obj"])
@@ -407,7 +597,7 @@ def judge_files(files, tag, reloc=False, pool=None, retry=True, objs=None, root=
         return out
     finally:
         for rel, (raw, st) in snaps.items():
-            dl.restore_file(REPO / rel, raw, st)
+            _restore(REPO / rel, raw, st)
         if root is not None:
             for rel in files:
                 (root / rel).unlink(missing_ok=True)
@@ -771,9 +961,10 @@ def _t_line_starts(text):
     return _T_LS[1]
 
 
-def declared_type(masked, d, base, bclass, fn_head_inner):
+def declared_type(masked, d, base, bclass, fn_head_inner, rel=None):
     """The declared type text of a base as the TU spells it ('Unkstruct_X *' / 's32' / None): a parameter from the definition's head,
-    a local from its declaration line in the body, a global from `extern T D_x;` in the TU."""
+    a local from its declaration line in the body, a global from `extern T D_x;` in the TU, else (3.45 T33) in the declaration headers
+    `rel` (default: the definition's file) includes."""
     if bclass == "param" and fn_head_inner:
         for part in sl._split_top(fn_head_inner, ","):
             m = PARAM_DECL.match(part.strip())
@@ -789,9 +980,15 @@ def declared_type(masked, d, base, bclass, fn_head_inner):
             return sl._norm_type(m.group(1) + (" " + m.group(2) if m.group(2) else ""))
         return None
     if bclass in ("global", "gaddr"):
-        m = re.search(r"\bextern\s+((?:(?:const|volatile|unsigned|signed|struct|union)\s+)*[A-Za-z_]\w*)\s*(\**)\s*" + re.escape(base) + r"\s*((?:\[[^\]]*\])*)\s*;", masked)
+        rx = re.compile(r"\bextern\s+((?:(?:const|volatile|unsigned|signed|struct|union)\s+)*[A-Za-z_]\w*)\s*(\**)\s*" + re.escape(base) + r"\s*((?:\[[^\]]*\])*)\s*;")
+        ty = lambda m: sl._norm_type(m.group(1) + (" " + m.group(2) if m.group(2) else "")) + ("[]" if m.group(3) else "")
+        m = rx.search(masked)
         if m:
-            return sl._norm_type(m.group(1) + (" " + m.group(2) if m.group(2) else "")) + ("[]" if m.group(3) else "")
+            return ty(m)
+        rel = rel or (d or {}).get("rel")
+        ts = {ty(m) for _, ln in header_decls(rel, base) for m in rx.finditer(ln)} if rel else ()
+        if len(ts) == 1:                                                # two binaries' headers that differ say nothing for a shared body
+            return next(iter(ts))
     return None
 
 
@@ -1219,6 +1416,7 @@ def _file_view(tu, text):
     defs = [r for r in recs if r["form"] == "def"]
     span_of_line = {}
     for d in defs:
+        d["rel"] = tu                                                   # 3.45 T33: declared_type / t_noncast ask its declaration headers
         for ln in range(d["line"], d["end"] + 1):
             span_of_line[ln] = d
     params_of = {}
@@ -1702,7 +1900,8 @@ def recipe_ptr_global_member(text, tu, fn, site, why=None):
     if site.get("bclass") != "global":
         return _refuse(why, "R1-NOT-GLOBAL")
     base = site["base"]
-    m = re.search(r"\bextern\s+((?:(?:const|volatile|unsigned|signed|struct|union)\s+)*[A-Za-z_]\w*\s*\**)\s*" + re.escape(base) + r"\s*;", dl.same_len_mask(text))
+    m = re.search(r"\bextern\s+((?:(?:const|volatile|unsigned|signed|struct|union)\s+)*[A-Za-z_]\w*\s*\**)\s*" + re.escape(base) + r"\s*;", dl.same_len_mask(text)
+                  + "".join("\n" + ln for _, ln in header_decls(tu, base)))
     ptype = sl._norm_type(m.group(1)) if m else "void *"
     span = text[site["pos"]:site["end"]]
     new = re.sub(r"(?<![\w.])" + re.escape(base) + r"\b", f"(((struct {{ {ptype} p; }} *)&{base})->p)", span, count=1)
@@ -1761,7 +1960,9 @@ def recipe_walked_pointer(text, tu, fn, site, why=None):
     if not mm:
         return _refuse(why, "R3-NOT-CARVED")
     masked = dl.same_len_mask(text)
-    decls = {m.group(2): sl._norm_type(m.group(1)) for m in re.finditer(r"\bextern\s+((?:(?:const|volatile|unsigned|signed)\s+)*[A-Za-z_]\w*)\s+(D_[0-9A-Fa-f]{8})\s*;", masked)}
+    heads = "\n".join(header_index(h)[0] for h in reversed(decl_headers_of(tu)))      # the TU's own declaration wins
+    decls = {m.group(2): sl._norm_type(m.group(1)) for x in (heads, masked)
+             for m in re.finditer(r"\bextern\s+((?:(?:const|volatile|unsigned|signed)\s+)*[A-Za-z_]\w*)\s+(D_[0-9A-Fa-f]{8})\s*;", x)}
     T = decls.get(base)
     w = sl.scalar_of(T) if T else None
     if not w or w[0] == 0:
@@ -2103,6 +2304,8 @@ def defs_visible(tu):
             dirs.add(corpus.src_dir(a).rstrip("/"))
         except Exception:      # noqa: BLE001
             pass
+    if decl_header(tu):                                                 # 3.45 T33: a line of a declaration header means its includers' callee
+        dirs = {os.path.dirname(t) for t in t_includers(w).get(tu, ())}
     files = [tu] + sorted(h for h in headers_of(tu) if h in results)
     for d_ in sorted(dirs):
         for rel in _files_in_dir(d_):
@@ -2238,6 +2441,15 @@ def unit_call_counts(tu, masked, unit):
     counts = set(call_arg_counts(masked, unit["callee"], [(s, e) for (s, e, *_) in unit["decls"]]))
     where = []
     results = walk()["results"]
+    if decl_header(tu):                                                 # 3.45 T33: the calls of every TU that uses the header's line
+        us = decl_users(tu, (unit["callee"],))
+        for t in sorted(t_includers(walk()).get(tu, ()) if us is None else us):
+            tm = dl.same_len_mask((REPO / t).read_text(errors="surrogateescape"))
+            c_, w_ = unit_call_counts(t, tm, dict(callee=unit["callee"], decls=decl_sites(tm, unit["callee"])))
+            counts.update(c_)
+            where += [t] if c_ else []
+            where += [x for x in w_ if x not in where]
+        return sorted(counts), where
     for h in sorted(headers_of(tu)):
         if h not in results or not h.endswith(".h") or not (REPO / h).exists():
             continue
@@ -2355,6 +2567,9 @@ def e_units(tu, text, masked):
             u["edits"].sort()
             continue
         plain = [(mm.start(), mm.end(), sl._norm_type(mm.group(1)) + (mm.group(2) or "")) for mm in re.finditer(PLAIN_EXTERN_T.format(name=re.escape(real)), masked)]
+        if not plain:                                                   # 3.45 T33: declared by a header the TU includes
+            plain = [(0, 0, sl._norm_type(mm.group(1)) + (mm.group(2) or "")) for _, ln in header_decls(tu, real)
+                     for mm in re.finditer(PLAIN_EXTERN_T.format(name=re.escape(real)), ln)]
         same = {t for (_, _, t) in plain} == {u["type"]} if plain else None
         if plain and not same:
             u["conflict"] = sorted({t for (_, _, t) in plain})
@@ -2389,6 +2604,32 @@ def b_units(tu, text, masked):
     return [dict(kind="builtin", callee="abs", n=len(sites), edits=[(m.start(), m.start() + len("__builtin_abs"), "abs") for m in sites])]
 
 
+def header_line_files(h, unit):
+    """{file: its declarations of unit's callee} that cc1 reads beside the line of the declaration header h (3.45 T33): own lines of h's
+    includers, of the shared bodies they include, and so on over every compilation a file added here reaches (a shared body's line meets the
+    other binaries' own). Only where the callee is the same function: its visible definition has the unit's signature; another stays (the
+    judge then reports the conflict)."""
+    c, inc = unit["callee"], t_includers(walk())
+    tus_of = lambda f: {f} if f.endswith(".c") else set(inc.get(f, ()))
+    left = {}
+    for f in t_extern_files(c):
+        ds_ = decl_sites(dl.same_len_mask((REPO / f).read_text(errors="surrogateescape")), c) if f != h else None
+        if ds_:
+            left[f] = ds_
+    out, cus = {}, tus_of(h)
+    while True:
+        new = [f for f in sorted(left) if tus_of(f) & cus]
+        if not new:
+            return out
+        for f in new:
+            ds_ = left.pop(f)
+            sigs = {(r, sl._norm_type(re.sub(r"\s+", " ", p)) if p not in ("", "void") else "void")
+                    for (_, r, p, _) in (_fleet_unique_defs().get(c) or defs_visible(f).get(c) or ())}
+            if sigs == {(unit["ret"], unit["ansi"])}:
+                out[f] = ds_
+                cus |= tus_of(f)
+
+
 def work_file_D(tu, label, calib_id, log, pool=None, callees=None, done=frozenset()):
     path = REPO / tu
     st = path.stat()
@@ -2410,6 +2651,20 @@ def work_file_D(tu, label, calib_id, log, pool=None, callees=None, done=frozense
         rows.append(dict(ts=time.strftime("%Y-%m-%d %H:%M:%S"), label=label, rung="D", calib=calib_id, tu=tu, unit="decl:" + callee, callee=callee,
                          header=is_hdr, nhash_before=h_, nhash_after=h_, verdict="DECL-NONE", cause=why, sites=[]))
     extra = e_units(tu, raw, masked) + b_units(tu, raw, masked)
+    more, raws = {}, {}                                                 # 3.45 T33: {callee: {includer: its own declarations}} of a header's
+    if decl_header(tu) and units:                                       # line: they go canonical with it (cc1 refuses two types)
+        for u in [u for u in units if not u.get("ambiguous")]:
+            for rel, ds_ in header_line_files(tu, u).items():
+                raws.setdefault(rel, (REPO / rel).read_text(errors="surrogateescape"))
+                more.setdefault(u["callee"], {})[rel] = ds_
+        _inflight_add(raws)
+    elif decl_headers():
+        for u in [u for u in units if not u.get("ambiguous")]:          # a TU's own line beside a header's wrong one: the header's unit
+            hs = [h for h, ln in header_decls(tu, u["callee"]) for (*_, r_, p_) in decl_sites(ln, u["callee"])   # carries both
+                  if _sig_key(r_, p_) != _sig_key(u["ret"], u["ansi"])]
+            if hs:
+                log(f"  {tu}: {u['callee']} is also declared in {hs[0]}: judged with that header's line (--headers)")
+                units.remove(u)
 
     def unit_hash(u):
         if u.get("kind") in ("alias", "builtin"):
@@ -2437,14 +2692,16 @@ def work_file_D(tu, label, calib_id, log, pool=None, callees=None, done=frozense
         return out
 
     def compose(acc_units):
-        edits = []
+        edits, more_ = [], collections.defaultdict(list)
         for (u, params, marks) in acc_units:
             if u.get("kind") in ("alias", "builtin"):
                 edits += u["edits"]
                 continue
             edits += d_edits(u, params) if params is not None else []
             edits += marks
-        return {tu: compose_text(raw, edits)}
+            for rel, ds_ in (more.get(u["callee"], {}) if params is not None else {}).items():
+                more_[rel] += d_edits(dict(u, decls=ds_), params)
+        return {tu: compose_text(raw, edits), **{rel: tx for rel, es in more_.items() for tx in [compose_text(raws[rel], es)] if tx != raws[rel]}}
     # rung A: every unit's ANSI at once (the alias and builtin units ride along as their own edits)
     ansi_units = [(u, u["ansi"], []) for u in live] + [(u, None, []) for u in extra_live]
     accepted, per, compiles, secs, rung = ladder_units(ansi_units, compose, lambda files, tag: judge_files(files, tag, pool=pool), f"{short}D", log=log)
@@ -2543,12 +2800,12 @@ def work_file_D(tu, label, calib_id, log, pool=None, callees=None, done=frozense
         rows.append(row)
     files = compose(final_units)
     text = files[tu]
-    if text == raw:
+    if text == raw and len(files) == 1:
         out["final"] = "UNCHANGED"
         for row in rows:
             row["nhash_after"] = row["nhash_before"]
         return out
-    fr = judge_files({tu: text}, f"{short}DF", pool=pool)
+    fr = judge_files(files, f"{short}DF", pool=pool)
     out["compiles"] += fr["compiles"]; out["seconds"] += fr["seconds"]
     if fr["verdict"] != "IDENTICAL":
         dl.restore_file(path, raw, st)
@@ -2560,9 +2817,11 @@ def work_file_D(tu, label, calib_id, log, pool=None, callees=None, done=frozense
         return out
     out["final"] = "IDENTICAL"
     if JUDGE_STUB is None:
-        path.write_text(text, errors="surrogateescape")
+        for rel, tx in files.items():
+            (REPO / rel).write_text(tx, errors="surrogateescape")
     out["written"] = True
     out["final_text"] = text
+    out["files"] = sorted(files)
     masked2 = dl.same_len_mask(text)
     extra2 = {unit_key(u): unit_hash(u) for u in e_units(tu, text, masked2) + b_units(tu, text, masked2)}
     for row in rows:
@@ -2638,6 +2897,15 @@ def signature_change(callee, signature, label, calib_id, log, pool=None, body_fi
     if not def_files or (len(def_files) != 1 and not all_defs):
         sys.exit(f"restruct: {callee} has {len(def_files)} definitions ({def_files[:4]}) — a signature change needs exactly one, or --all-defs "
                  f"(the same body for every same-address copy) or --tu <TU> (R43)")
+    if def_files and body_text is None and not plan_only:
+        # 3.45 T33: a game.h / overlay.h line is one prototype for every includer: the definitions of all binaries that use it are in the unit
+        for h in decl_headers():
+            if decl_header(h) == "fleet" and callee in header_index(h)[1]:
+                hb = decl_bins(h, callee, w)
+                more = [d_ for d_ in def_name if d_ not in def_files and decl_bins(d_, callee, w) & hb]
+                if more and any(decl_bins(d_, callee, w) & hb for d_ in def_files):
+                    log(f"signature {callee}: declared in {h}: {len(more)} more definition(s) of its binaries in the unit {more[:3]}")
+                    def_files += more
     def_tu = def_files[0]
     files = {}
     for dtu in def_files:
@@ -2705,10 +2973,7 @@ def signature_change(callee, signature, label, calib_id, log, pool=None, body_fi
         if not any(e["name"] == callee for e in r.get("extern_fns", [])) and rel not in files:
             continue
         if not fleet_wide and rel not in files:
-            rb = set(w["tu_aliases"].get(rel, ()))
-            if rel.startswith("src/shared/"):
-                rb = {a_ for t in t_includers(w).get(rel, []) if t.count("/") >= 2
-                      for a_ in (w["tu_aliases"].get(t) or (t.split("/")[1],))}
+            rb = decl_bins(rel, callee, w)
             if not rb or not rb <= def_bins:
                 if ret_only and rb and len(def_addr) == 1 and None not in def_addr \
                         and all(t_link_addr(b_, callee) in def_addr for b_ in rb - def_bins):
@@ -4151,10 +4416,17 @@ def _fold_aliases(names, cache):
     return out
 
 
-def _fold_globals(trx, files, cache):
-    """{name: level} of the top-level objects declared with the type in `files` (a header's extern types its includers' accesses)."""
+def _fold_dir_header(rel):
+    """The per-binary declaration header (src/<dir>/<dir>.h, src/main.h) whose names hold in the file `rel`, or None."""
+    h = "src/main.h" if rel.count("/") == 1 else f"{os.path.dirname(rel)}/{os.path.basename(os.path.dirname(rel))}.h"
+    return h if rel.startswith("src/") and decl_header(h) == "dir" and (_froot() / h).exists() else None
+
+
+def _fold_globals(trx, files, cache, only=None):
+    """{name: level} of the top-level objects declared with the type in `files` (a header's extern types its includers' accesses).
+    3.45 T33: a per-binary declaration header's names are another object in other binaries: left out, or alone with `only` = that header."""
     G = {}
-    for rel in files:
+    for rel in [r for r in files if (r == only if only else decl_header(r) != "dir")]:
         _, msk, _, _, _, top = _fold_view(rel, cache)
         for n, lv in _typed_vars(msk, top, trx, params=False).items():
             G.setdefault(n, lv)
@@ -4439,7 +4711,7 @@ def _fold_file_acc(rel, msk, fns, glob, top, T, G, fields0, pend):
     return acc
 
 
-def _fold_pending(pend, T, G, cache, out, why):
+def _fold_pending(pend, T, G, cache, out, why, Gd=None):
     """(T7.c15) the #define accesses typed at their expansions: a macro of a .c at that file's, a header's at every file's that
     spells it; all expansions the type -> an access (into out), some -> a refusal (into why), none -> left (not the type)."""
     if not pend:
@@ -4450,7 +4722,7 @@ def _fold_pending(pend, T, G, cache, out, why):
         if not mine:
             continue
         _, msk, _, fns, glob, top = _fold_view(rel, cache)
-        Tr, _, fnV = _fold_fn_vars(rel, msk, fns, glob, top, T, G)
+        Tr, _, fnV = _fold_fn_vars(rel, msk, fns, glob, top, T, {**G, **(Gd or {}).get(_fold_dir_header(rel), {})})
         for p in mine:
             urx = re.compile(r"(?<![\w])" + re.escape(p["mname"]) + r"(?![\w])\s*(\()?")
             for a, b, V in fnV:
@@ -4482,11 +4754,14 @@ def _fold_accesses(d, F, aliases, cache, why):
     if not lnames and not d["tag"]:
         return {}
     T = _fold_types(d, aliases, cache)
-    G = {}
+    G, Gd = {}, {}                                                      # Gd (3.45 T33): {per-binary declaration header: its typed globals}
     for rel in [r for r in _fold_files(T["idents"]) if r.endswith(".h")]:
         _, msk, _, _, _, top = _fold_view(rel, cache)
+        G_ = Gd.setdefault(rel, {}) if decl_header(rel) == "dir" else G
         for n, v in _typed_vars(msk, top, T["trx"], params=False, tmap=lambda sp, _r=rel: T["tid"](sp, _r)).items():
-            G.setdefault(n, v)
+            G_.setdefault(n, v)
+        if G_ is not G:
+            continue
         for pos, n, tid, lv, scope in T["objs"].get(rel, []):
             if scope != "block":
                 G.setdefault(n, (tid, lv))
@@ -4498,25 +4773,27 @@ def _fold_accesses(d, F, aliases, cache, why):
     # (T7.c15) a shared-body header (`src/shared/ov/*.h`, included inside a .c) sees its includers' file-scope objects: the .c
     # files' typed top-level objects, kept only when every .c declaration of the name has that one type
     Gc, bad = {}, set()
-    for rel in [r for r in _fold_files(T["idents"]) if r.endswith(".c")]:
+    binfile = lambda r: r.endswith(".c") or decl_header(r) == "dir"     # 3.45 T33: a dir header speaks for its binary, as its .c files
+    for rel in [r for r in _fold_files(T["idents"]) if binfile(r)]:
         _, msk, _, _, _, top = _fold_view(rel, cache)
         for n, v in _typed_vars(msk, top, T["trx"], params=False, tmap=lambda sp, _r=rel: T["tid"](sp, _r)).items():
             if Gc.setdefault(n, v) != v:
                 bad.add(n)
     if Gc:
-        for rel in [r for r in _fold_files(sorted(Gc)) if r.endswith(".c")]:
+        for rel in [r for r in _fold_files(sorted(Gc)) if binfile(r)]:
             _, msk, _, _, _, top = _fold_view(rel, cache)
             mine = _typed_vars(msk, top, T["trx"], params=False, tmap=lambda sp, _r=rel: T["tid"](sp, _r))
             bad |= {n for n in _extern_names(msk, top) & set(Gc) if mine.get(n) != Gc[n]}
     Gh = dict({n: v for n, v in Gc.items() if n not in bad and n not in G}, **G)
     fields0 = {x["name"] for x in F if x["name"]}
     out, pend = {}, []
-    for rel in _fold_files(T["idents"] + sorted(Gh)):
+    for rel in _fold_files(T["idents"] + sorted(set(Gh).union(*Gd.values()))):
         _, msk, _, fns, glob, top = _fold_view(rel, cache)
-        acc = _fold_file_acc(rel, msk, fns, glob, top, T, Gh if rel.endswith(".h") and rel not in CANON_HEADERS else G, fields0, pend)
+        g_ = Gh if rel.endswith(".h") and rel not in CANON_HEADERS else {**G, **Gd.get(_fold_dir_header(rel), {})} if Gd else G
+        acc = _fold_file_acc(rel, msk, fns, glob, top, T, g_, fields0, pend)
         if acc:
             out[rel] = acc
-    _fold_pending(pend, T, G, cache, out, why)
+    _fold_pending(pend, T, G, cache, out, why, Gd)
     return out
 
 
@@ -4569,8 +4846,10 @@ def _fold_lb(d, aliases, cache):
                     cite(m.start(), f"by-value parameter `{dm.group(2)}`")
                 elif not re.search(r"\bextern\b", head):
                     cite(m.start(), f"value object `{dm.group(2)}`")
+        hd = _fold_dir_header(rel)
+        Gd = {**G, **_fold_globals(trx, files, cache, only=hd)} if hd else G
         for lo, hi in fns:
-            V = dict(G)
+            V = dict(Gd)
             V.update(_typed_vars(msk, top, trx, params=False))
             V.update(_typed_vars(msk, [(lo, hi)], trx, params=True))
             for n in sorted(x for x, lv in V.items() if lv >= 1):
@@ -7334,6 +7613,9 @@ def plan_D(headers, batch, only, settled=frozenset()):
     `settled` = {(tu, callee)} the ledger has judged (any DONE verdict, latest row): a TU whose every lying callee is settled is not drawn
     again (batches t4_D2–D9 re-drew done TUs whose KEPT rows kept them ranked high — 300 files for 6 written at D9); `--redraw` lifts it."""
     rows = argcheck_rows()
+    n_hd = 0 if headers else sum(1 for r in rows if decl_header(r["tu"]) and (r["tu"], r["callee"]) not in settled)
+    if n_hd:
+        print(f"restruct --plan D: {n_hd} lying line(s) in declaration headers are drawn with --headers only")
     by_tu = collections.defaultdict(set)
     for r in rows:
         if r["tu"].endswith(".h") != headers:
@@ -8909,9 +9191,14 @@ def t_header_slot_types(rel, callee, i):
             texts.append((REPO / t).read_text(errors="surrogateescape"))
         except OSError:
             continue
-    k = (rel, callee, i, tuple(hash(x) for x in texts))
+    hd = [ln for t in incs for _, ln in header_decls(t, callee)]        # 3.45 T33: an includer without its own declaration reads its headers'
+    k = (rel, callee, i, tuple(hash(x) for x in texts), tuple(hd))
     if k not in _t_hslot:
-        _t_hslot[k] = [x for tx in texts if callee in tx for x in t_slot_types(dl.same_len_mask(tx), callee, i)]
+        out = []
+        for t, tx in zip(incs, texts):
+            own = t_slot_types(dl.same_len_mask(tx), callee, i) if callee in tx else []
+            out += own or [x for _, ln in header_decls(t, callee) for x in t_slot_types(ln, callee, i)]
+        _t_hslot[k] = out
     return _t_hslot[k]
 
 
@@ -9074,6 +9361,8 @@ def _t_vis_read(rel):
     if _t_vis_text.get(rel, (None,))[0] != k:
         tx = p.read_text(errors="surrogateescape")
         _t_vis_text[rel] = (k, tx, dl.same_len_mask(tx))
+    if rel in T_OVERLAY and decl_header(rel):                           # 3.45 T33: a group's earlier keys retype its lines too
+        return T_OVERLAY[rel], header_index(rel)[0]
     return _t_vis_text[rel][1:]
 
 
@@ -9300,6 +9589,8 @@ def t_noncast(masked, d, base, tname, s0, s1, covered, skip, old=None, rel=None)
     edits, keeps, pend = [], 0, []
     line = lambda q: masked.count("\n", 0, q) + 1
     done = set()                                                        # T22.c19 (GF3): a slot span respelled once
+    hrel = rel or d.get("rel") or ""                                    # 3.45 T33: the TU whose declaration headers place a callee
+    hrel = hrel if hrel.endswith(".c") else ""
     t_note_reads(masked, base, s0, s1)
     for m in _t_use_rx(base).finditer(masked, s0, s1):
         p, e = m.start(), m.end()
@@ -9351,9 +9642,10 @@ def t_noncast(masked, d, base, tname, s0, s1, covered, skip, old=None, rel=None)
         elif re.search(r"[(,]\s*$", before) and re.match(r"\s*[,)]", after):
             callee, i, jo = _t_enclosing_call(masked, p, s0, at=True)
             fp, fsp = t_fnptr_slot(masked, jo, i, span=True) if jo is not None and (not callee or callee in T_NOT_TYPES) else (None, None)
-            if fp is None and jo is not None and not callee and rel and (tm_ := re.search(          # T22.c56 (GTBL): `(*X[i])(a)` too
+            if fp is None and jo is not None and not callee and (rel or hrel) and (tm_ := re.search(          # T22.c56 (GTBL): `(*X[i])(a)` too
                     r"(?:([A-Za-z_]\w*)\s*\[[^\[\]]*\]|\(\s*\*\s*([A-Za-z_]\w*)\s*\[[^\[\]]*\]\s*\))\s*$", masked[s0:jo])):
-                fp = t_table_slot_visible(rel, tm_.group(1) or tm_.group(2), i)   # T22.c19 (GOTH b): a table declared in another file
+                if rel or header_decls(hrel, tm_.group(1) or tm_.group(2)):
+                    fp = t_table_slot_visible(rel or hrel, tm_.group(1) or tm_.group(2), i)   # T22.c19 (GOTH b): a table declared in another file
             if callee == "M2C_FIELD" and i == 0:
                 keeps += 1                                              # M2C_FIELD casts its base to `s8 *` itself
                 continue
@@ -9388,6 +9680,8 @@ def t_noncast(masked, d, base, tname, s0, s1, covered, skip, old=None, rel=None)
                         done |= set(lf[1])                              # its declarator's and value casts' slot -> `void *`
                         continue
                     ts = [lf[0]]
+                if not ts and hrel:                                     # 3.45 T33: the TU's prototype is a declaration header's
+                    ts = [x for _, ln in header_decls(hrel, callee) for x in t_slot_types(ln, callee, i)]
                 if not ts and rel and rel.endswith(".h"):
                     ts = t_header_slot_types(rel, callee, i)
                 if not ts and rel and lf is None:                       # T22.c19 (GU): the slot as the TU's other files declare it
@@ -9763,9 +10057,7 @@ def t_shared_fn_decls(hdr, old, new, files, w, log, wide=None):
         n, nf, left = 0, 0, []
         for rel in sorted(set(t_extern_files(name)) | set(incs) | set(t_extern_files("@asm:" + name))):   # T22.c4: an includer's own prototype
             if not fleet:
-                rb = set(w["tu_aliases"].get(rel, ()))
-                if rel.startswith("src/shared/"):
-                    rb = {a_ for t in t_includers(w).get(rel, []) if t.count("/") >= 2 for a_ in (w["tu_aliases"].get(t) or (t.split("/")[1],))}
+                rb = decl_bins(rel, name, w)
                 if not rb or not rb <= bins:
                     if rb & bins:
                         left.append(f"{rel} (reaches {len(rb - bins)} other binaries)")   # its other binaries' instance is not this body
@@ -9897,8 +10189,7 @@ def t_decl_reach(fn, i, T, old, tu, files, log):
     another function's shared header) -> SystemExit `GDX: …` when its prototype needs the respell (was: left). T22.c62: a body of fn is
     also a SHARED_FN header instantiated as fn (ov_SC03_096's func_8017E784 is cls_a9cb371dedc3.h: its declaration was retyped by name)."""
     w = walk()
-    bins_of = lambda r: ({a_ for t in t_includers(w).get(r, []) if t.count("/") >= 2 for a_ in (w["tu_aliases"].get(t) or (t.split("/")[1],))}
-                         if r.startswith("src/shared/") else set(w["tu_aliases"].get(r, ())))
+    bins_of = lambda r: decl_bins(r, fn, w)
     db = bins_of(tu)
     olds = {re.sub(r"\s*\*\s*", "*", _sig_key("void", old)[1][0])} if old else set()
     left, n = [], 0
@@ -10830,7 +11121,7 @@ def t_file_bins(rel):
     w = walk()
     if rel in w["tu_aliases"]:
         return set(w["tu_aliases"][rel])
-    inc = t_includers(w).get(rel, []) if T_SYMS_OVERRIDE is None else []
+    inc = t_includers(w).get(rel, []) if T_SYMS_OVERRIDE is None or HD_OVERRIDE is not None else []
     return {a for t in inc for a in w["tu_aliases"].get(t, ())}
 
 
@@ -10924,6 +11215,9 @@ def t_hook_global(ctx):
         # T22.c24: never for an address inside main's / resident's image (D_800AE620 main .bss, D_80126BE0 resident data): every
         # binary naming it (md_* too) sees that one object
         B = {b for (rel, _, ad) in named if f"/{b0}/" in "/" + rel for b in ad}
+        for rel, _, ad in named if B else ():                           # 3.45 T33: a game.h / overlay.h line is one object for its includers
+            if decl_header(rel) == "fleet" and set(ad) & B and name in header_index(rel)[1]:
+                B |= {b for b, a in ad.items() if a is not None}
         if B:
             for rel, _, ad in named:
                 ob = sorted(b for b, a in ad.items() if b not in B and a is not None)
@@ -10960,6 +11254,14 @@ def t_hook_global(ctx):
     # per key over 3797 files): a file whose every use of the name has no `)` / CAST_ between its statement start and the name holds
     # no cast on it (t_cast_free) and adds no type; the per-file types are memoized on the text across the run's keys (_t_gtypes)
     drx = re.compile(r"(?<![\w.])((?:extern|static)\s+)?" + T_DECL_TYPE + r"(\s*\**\s*)\b" + re.escape(name) + r"\s*((?:\[[^\]]*\])*)\s*(=[^;]*)?;")
+    hdr_of = {}                                                         # 3.45 T33: {TU without a file-scope declaration: the declaration
+    for rel in vtext if decl_headers() else ():                         # header whose line it compiles with}
+        hd = next((h for h, _ in header_decls(rel, name) if h in vtext), None) if rel.endswith(".c") else None
+        if hd:
+            mt = dl.same_len_mask(vtext[rel])
+            if not any(_t_stmt_start(mt, m.start()) and m.group(2).split()[-1] not in T_NOT_TYPES
+                       and mt.count("{", 0, m.start()) == mt.count("}", 0, m.start()) for m in drx.finditer(mt)):
+                hdr_of[rel] = hd
     vcls = [(bcls, bexpr, None)]
     gfk, gptr, gsk = {}, False, {}                                      # T22.c26 (GPTR): {rel: {array declaration?}} of a GRNA name
     if not gaddr:                                                       # T22.c23 (GRNA): a name declared both `E X[]` and `S X`
@@ -10973,6 +11275,12 @@ def t_hook_global(ctx):
             kinds |= gfk[rel]                                           # T22.c26: every file's kinds (was: stop at both)
             if gfk[rel] == {True, False}:
                 gsk[rel] = gdp_                                         # T22.c40 (GPTRS): a mixed file's declarations, by scope below
+        for rel, h in hdr_of.items():                                   # 3.45 T33: the header's line is the TU's file-scope declaration
+            own_ = gfk.get(rel) or set()
+            gfk[rel] = own_ | gfk.get(h, set())
+            if own_ and gfk[rel] == {True, False}:
+                mt = dl.same_len_mask(vtext[rel])
+                gsk[rel] = [(m.start(), bool(m.group(4))) for m in drx.finditer(mt) if _t_stmt_start(mt, m.start()) and m.group(2).split()[-1] not in T_NOT_TYPES]
         if len(kinds) == 2:                                             # T22.c26 (GPTR): `(T *)X` votes by value only where X is
             vcls = [("gaddr", "&" + name, None), ("global", name, "arr"), ("global", name, "ptr")]   # an array (its address); in
         else:                                                           # a scalar-declaring file it casts X's value: a `T *`
@@ -10986,6 +11294,8 @@ def t_hook_global(ctx):
         sk_ = {}
         for q_, k_ in gdp_:
             sk_.setdefault(next((f_ for (a_, b_, f_) in fsp if a_ <= q_ < b_), None), set()).add(k_)
+        if rel in hdr_of and gfk.get(hdr_of[rel]):
+            sk_.setdefault(None, set(gfk[hdr_of[rel]]))
         gsk[rel] = (fsp, sk_)
     for rel, t in vtext.items():
         for bc_, be_, fl_ in vcls:
@@ -11065,6 +11375,7 @@ def t_hook_global(ctx):
     if T not in canon_types():
         return block(f"type {T} not canonical")
     unseen = [rel for rel in vtext if rel.endswith(".c") and not type_visible(rel, T)]
+    unseen += [h for h in sorted(set(hdr_of.values())) if not header_type_visible(h, {T})]
     if unseen:
         return block(f"type {T} not visible in {unseen[0]}")
     fm = canon_types()[T][2]
@@ -11106,7 +11417,7 @@ def t_hook_global(ctx):
             if any(len({sl.scalar_of(e) for e in es}) != 1 for es in ge.values()):
                 return block(f"array declaration {dm_[0][0]}: declarations disagree")
             ofl = {k_[0] for k_ in own}
-            nod = [r_ for r_ in views if r_ not in ofl]
+            nod = [r_ for r_ in views if r_ not in ofl and r_ not in hdr_of]
             if nod and len({sl.scalar_of(e) for es in ge.values() for e in es}) != 1:
                 return block(f"array declaration {nod[0]}: declarations disagree (no declaration of its own)")
             nd_ = next(iter(ads))[1]
@@ -11150,7 +11461,7 @@ def t_hook_global(ctx):
 
         def elem_at(rel, q):
             sc_ = scope_of(rel, q)
-            ds_ = [m_ for r_, s_, m_ in dsc if r_ == rel and s_ == sc_] or [m_ for r_, s_, m_ in dsc if r_ == rel and s_ is None]
+            ds_ = [m_ for r_, s_, m_ in dsc if r_ == rel and s_ == sc_] or [m_ for r_, s_, m_ in dsc if r_ == hdr_of.get(rel, rel) and s_ is None]
             if not ds_:
                 return arrays0[0] if arrays0 else None
             return sl._norm_type(ds_[0].group(2) + (" " + ds_[0].group(3).strip() if ds_[0].group(3).strip() else "")) if ds_[0].group(4) else None
@@ -11179,12 +11490,17 @@ def t_hook_global(ctx):
             return farr.get((rel, sc), arrays0)
         if (rel, None) in own:
             return farr.get((rel, None), arrays0)
+        if (hdr_of.get(rel), None) in own:                              # 3.45 T33: the header's line is its file-scope declaration
+            return farr.get((hdr_of[rel], None), arrays0)
         return ffile.get(rel, arrays0)
     for rel, (t, masked, defs, _, params_of, sites) in views.items():
         arrays = ffile.get(rel, arrays0)
         ls = dl.line_starts(masked)
         line = lambda q: masked.count("\n", 0, q) + 1
         dspans, fold = [], set()                                        # T22.c19 (GWI): this file's old declaration types
+        if rel in hdr_of:                                               # 3.45 T33: its header's, when it has none at file scope
+            fold |= {sl._norm_type(m.group(2) + (" " + m.group(3).strip() if m.group(3).strip() else ""))
+                     for r_, _, m in dsc if r_ == hdr_of[rel] and not m.group(4)}
         for m in drx.finditer(masked):
             if not _t_stmt_start(masked, m.start()) or m.group(2).split()[-1] in T_NOT_TYPES:
                 continue
@@ -11555,7 +11871,7 @@ def t_raw_union_holder(masked, d, holder, head_inner):
     return S, u, X, [t_holder_norm(holder)] + [f"{X}->{w}" for w in words]
 
 
-def t_holder(masked, d, holder, head_inner):
+def t_holder(masked, d, holder, head_inner, rel=None):
     """(S, member) of a member expression `((S *)X)->m` / `x->m` (x declared `S *`) / `x.m` (x declared S), else None."""
     h = holder.strip()
     m = re.search(r"(->|\.)\s*([A-Za-z_]\w*)$", h)
@@ -11571,7 +11887,7 @@ def t_holder(masked, d, holder, head_inner):
         dt = None
         if d is not None:
             dt = declared_type(masked, d, obj, "param", head_inner) or declared_type(masked, d, obj, "local", None)
-        dt = dt or declared_type(masked, d, obj, "global", None)
+        dt = dt or declared_type(masked, d, obj, "global", None, rel)
         if dt and op == "->" and dt.endswith(" *") and dt.count("*") == 1:
             return dt[:-2], mem
         if dt and op == "." and "*" not in dt and "[" not in dt:
@@ -11635,12 +11951,17 @@ def t_member_uses(S, mem, T, skip, old=None, unit=()):
     canon_types()
     names = [S] + sorted(a for a in _canon_alias[1] if a != S and canon_alias(a) == S)
     srx = re.compile(r"\b(?:" + "|".join(map(re.escape, names)) + r")\b")
+    hd_ = {}                                                            # 3.45 T33: {header: its globals typed with S}: a file may name S
+    for h in decl_headers():                                            # only through them
+        ns = [n_ for n_, ls_ in header_index(h)[1].items() if any(srx.search(x) for x in ls_)]
+        if ns:
+            hd_[h] = re.compile(r"\b(?:" + "|".join(map(re.escape, ns)) + r")\b")
     for rel, r in sorted(walk()["results"].items()):
         p = REPO / rel
         if not r or not p.exists():
             continue
         t = p.read_text(errors="surrogateescape")
-        if mem not in t or not srx.search(t):
+        if mem not in t or not (srx.search(t) or (hd_ and any(h in hd_ and hd_[h].search(t) for h in decl_headers_of(rel)))):
             continue
         masked = dl.same_len_mask(t)
         ls = dl.line_starts(masked)
@@ -11652,7 +11973,7 @@ def t_member_uses(S, mem, T, skip, old=None, unit=()):
                 continue
             d = next((x for x in fdefs if ls[x["line"] - 1] <= k < (ls[x["end"]] if x["end"] < len(ls) else len(masked))), None)
             expr = masked[k:mm.end()]
-            h = t_holder(masked, d, expr, _head_parts(masked, d, d["name"])[0] if d else None)
+            h = t_holder(masked, d, expr, _head_parts(masked, d, d["name"])[0] if d else None, rel)
             if not h or (canon_alias(h[0]), h[1]) != (S, mem):
                 continue
             n += 1
@@ -12179,8 +12500,7 @@ def t_alias_rets(callee, drel, old, T, files, log, alias=None):
     alias (T22.c58): the C alias the definition is written under (ASMHEAD) — its plain declarations `extern R alias(…);` in the files
     declaring it are respelled too (was: left `s32`, type_census lying=33 over aF80146A6C, pass188)."""
     w = walk()
-    bins_of = lambda r: ({a_ for t in t_includers(w).get(r, []) if t.count("/") >= 2 for a_ in (w["tu_aliases"].get(t) or (t.split("/")[1],))}
-                         if r.startswith("src/shared/") else set(w["tu_aliases"].get(r, ())))
+    bins_of = lambda r: decl_bins(r, callee, w)
     db = bins_of(drel)
     ty = lambda p: re.sub(r"\s*\*\s*", "*", sl._norm_type(p))
     olds = {ty(old)} if old else set()
@@ -12533,7 +12853,7 @@ T_COMPOSE_LOCK = threading.Lock()   # T22.c61: one compose at a time across thos
 
 def t_fleet(files):
     """(T22.c12) Is the unit judged fleet-wide (tools/scratch_cmp.py: more than T_HDR_RECS_CAP objects, t_judge)?"""
-    return JUDGE_STUB is None and len({r["obj"] for h in files for r in recs_for(h)}) > T_HDR_RECS_CAP
+    return JUDGE_STUB is None and len(unit_objs(files)) > T_HDR_RECS_CAP
 
 
 def t_member_blame(P, obj):
@@ -12618,7 +12938,7 @@ def t_second(P, err, tag, write):
     # T22.c50: the probes judged by judge_files (a localized unit, or one within T_HDR_RECS_CAP objects) run T_SECOND_JOBS at a time,
     # each in its own t_worktrees tree (was: one compile at a time in the repo); a scratch_cmp-judged unit stays serial
     par = len(sites) > 1 and T_SECOND_JOBS > 1 and JUDGE_STUB is None and (
-        loc or len({r["obj"] for h in P["files"] for r in recs_for(h)}) <= T_HDR_RECS_CAP)
+        loc or len(unit_objs(P["files"])) <= T_HDR_RECS_CAP)
     trees = t_worktrees(T_SECOND_JOBS) if par else []
     free = __import__("queue").Queue()
     for wt in trees:
@@ -12710,7 +13030,7 @@ def t_judge(files, tag, write):
     objects (a global / ret-of unit's declarations reach many TUs), was: the headers' only. T22.c2: a compile error is COMPILE-ERROR, never
     DIFFERS (no t_second, no wall): scratch_cmp's `fail new` objects, judge_files' first compile error among the unit's objects (was: its
     first non-IDENTICAL object, so a DIFF beside a compile error read DIFFERS)."""
-    nobj = len({r["obj"] for h in files for r in recs_for(h)}) if JUDGE_STUB is None else 0
+    nobj = len(unit_objs(files)) if JUDGE_STUB is None else 0
     if nobj <= T_HDR_RECS_CAP:
         r = judge_files(files, tag)
         if r["verdict"] == "DIFFERS" and r.get("cerr"):
@@ -13053,7 +13373,7 @@ def t_rebase(u, landed):
         for P in u["plans"]:
             P["files"].pop(rel, None)
     if JUDGE_STUB is None and len(u["spans"]) < n0:
-        u["objs"] = {r["obj"] for h in u["spans"] for r in recs_for(h)}
+        u["objs"] = unit_objs(u["spans"])
 
 
 def t_acc():
@@ -13288,7 +13608,7 @@ def _t_plan_child(a, conn, dry=False):
         r = _t_plan_job(a)
         if not dry:
             r = _t_unit(r)
-        elif JUDGE_STUB is None and len({x["obj"] for h in r[1] for x in recs_for(h)}) > T_HDR_RECS_CAP:
+        elif JUDGE_STUB is None and len(unit_objs(r[1])) > T_HDR_RECS_CAP:
             for P in r[0]:
                 P["files"] = dict.fromkeys(P["files"], "")
             r = (r[0], dict.fromkeys(r[1], "")) + r[2:]
@@ -13519,7 +13839,7 @@ def type_groups(groups, write=False, label="T", override=None, jobs=16):
                     no_judge(P)
                 seqs[g].popleft()
                 continue
-            objs = {r["obj"] for h in files for r in recs_for(h)} if JUDGE_STUB is None else set()
+            objs = unit_objs(files) if JUDGE_STUB is None else set()
             units.append(dict(g=g, keys=keys, plans=plans, files=set(files), objs=objs, **(dict(spans=files, w=names[0], r=names[1]) if write else dict(text=files)),
                               tag="t" + hashlib.sha1("|".join(keys).encode()).hexdigest()[:6]))
         units = sorted(units + list(carry.values()), key=lambda u: u["g"])   # T22.c67: a held unit's plan, already on this round's texts
@@ -15530,6 +15850,88 @@ def type_selftest(ok):
 # --selftest: the fixture (a stub oracle) + negative controls; --real adds the calibration and the known-true controls
 # ----------------------------------------------------------------------------------------------------------------------
 VISIBLE_OVERRIDE = None       # the selftest sets True: every canonical type is visible (no recipes/includers are consulted)
+def header_selftest(ok):
+    """3.45 T33: rungs T and D on a planted tree with declaration headers: two binaries (ova, ovb), each with its dir header, one game.h."""
+    global _canon, _walk, JUDGE_STUB, VISIBLE_OVERRIDE, _t_flows, T_SYMS_OVERRIDE, _t_inc, HD_OVERRIDE, DEFS_OVERRIDE, _fleet_unique, _fallback
+    keep = (_canon, _walk, JUDGE_STUB, VISIBLE_OVERRIDE, _t_flows, T_SYMS_OVERRIDE, _t_inc, HD_OVERRIDE, DEFS_OVERRIDE, _fleet_unique, _fallback)
+    import corpus
+    src_dir0 = corpus.src_dir
+    dirp = RUN / "selftest" / "hd"
+    TY = ("typedef struct {\n    /* 0x0000 */ s32 unk0;\n    /* 0x0004 */ s16 unk4;\n    /* 0x0006 */ u8 pad6[0x2];\n    /* 0x0008 */ s32 unk8;\n"
+          "} THd_A; /* size = 0xC */\n")
+    F = {"types.h": TY, "game.h": "extern s16 D_80070010;\nextern void hd_g(s32);\n", "ova/ova.h": "extern void hd_f(s32);\nextern s16 D_80180000;\n",
+         "ovb/ovb.h": "extern void hd_f(s32);\nextern s16 D_80180000;\n",
+         "ova/a.c": "void hd_f(void *a0) {\n    ((THd_A *)a0)->unk4 = 1;\n}\nvoid hd_g(s32 p) {\n}\n",
+         "ova/b.c": "void hd_b(void) {\n    hd_f(0);\n    ((THd_A *)&D_80180000)->unk8 = 2;\n    ((THd_A *)&D_80070010)->unk8 = 3;\n}\n",
+         "ova/c.c": "extern void hd_f(void *a0);\nvoid hd_c(void) {\n    hd_f(0);\n}\n",
+         "ova/n.c": "void hd_n(void) {\n}\n",
+         "ovb/d.c": "void hd_f(s32 a0) {\n}\nvoid hd_g(s32 p) {\n}\nvoid hd_d(void) {\n    D_80180000 = 1;\n    ((THd_A *)&D_80070010)->unk4 = 4;\n}\n",
+         "ovb/e.c": "extern s16 D_80070010;\nvoid hd_e(void) {\n    ((THd_A *)&D_80070010)->unk0 = 5;\n}\n"}
+    r_ = {}
+    for k, x in F.items():
+        (dirp / k).parent.mkdir(parents=True, exist_ok=True)
+        (dirp / k).write_text(x)
+        r_[k] = (dirp / k).relative_to(REPO).as_posix()
+    get = lambda fs, k: fs.get(r_[k], "")
+    try:
+        defs = {}
+        for d in tc.walk_file(TY, r_["types.h"])["definitions"]:
+            d["file"] = r_["types.h"]
+            for n in d["names"]:
+                defs[n] = d
+        res = sl.Resolver(dict(defs))
+        _canon = {n: (d, res, sl.field_map(res, d)) for n, d in defs.items()}
+        _walk = dict(results={r_[k]: tc.walk_file(x, r_[k]) for k, x in F.items()},
+                     tu_aliases={r_[k]: (k.split("/")[0],) for k in F if k.endswith(".c")})
+        inc = {r_[h]: sorted(r_[k] for k in F if k.endswith(".c") and (h == "game.h" or k.split("/")[0] == h.split("/")[0]))
+               for h in ("game.h", "ova/ova.h", "ovb/ovb.h")}
+        _t_inc, _t_flows = (_walk["tu_aliases"], inc), collections.defaultdict(set)
+        HD_OVERRIDE = {r_["game.h"]: "fleet", r_["ova/ova.h"]: "dir", r_["ovb/ovb.h"]: "dir"}
+        T_SYMS_OVERRIDE = {b: {"D_80070010": 0x80070010, "D_80180000": 0x80180000 + 0x10000 * i, "hd_f": 0x80181000 + 0x10000 * i}
+                           for i, b in enumerate(("ova", "ovb"))}
+        VISIBLE_OVERRIDE, DEFS_OVERRIDE, _fleet_unique, _fallback = True, None, None, {}
+        corpus.src_dir = lambda a: (dirp / a).relative_to(REPO).as_posix()
+        JUDGE_STUB = lambda files, tag: ("IDENTICAL", "")
+        ok("header lookups: a TU's dir header before game.h; the TUs that use a header's name; the binaries of its line",
+           decl_headers_of(r_["ova/b.c"]) == [r_["ova/ova.h"], r_["game.h"]] and decl_users(r_["ova/ova.h"], ("hd_f",)) == {r_["ova/a.c"], r_["ova/b.c"], r_["ova/c.c"]}
+           and decl_bins(r_["ova/ova.h"], "hd_f") == {"ova"} and decl_bins(r_["game.h"], "D_80070010") == {"ova", "ovb"},
+           str(decl_headers_of(r_["ova/b.c"])) + str(decl_users(r_["ova/ova.h"], ("hd_f",))))
+        ok("header lookups: declared_type and t_noncast read a header-only declaration", declared_type("", dict(rel=r_["ova/b.c"]), "D_80180000", "gaddr", None) == "s16"
+           and declared_type("", dict(rel=r_["ova/b.c"]), "D_1", "gaddr", None) is None
+           and [ln for _, ln in header_decls(r_["ova/b.c"], "hd_f")] == ["extern void hd_f(s32);"])
+        P = t_plan(f"{r_['ova/a.c']}:hd_f:a0")
+        ok("T param: the header-only prototype and the TU's own differing one are typed in one unit; another binary's header and TU left alone",
+           not P["blocked"] and "extern void hd_f(THd_A *a0);" in get(P["files"], "ova/ova.h") and "extern void hd_f(THd_A *a0);" in get(P["files"], "ova/c.c")
+           and set(P["files"]) == {r_["ova/a.c"], r_["ova/ova.h"], r_["ova/c.c"]}, str(P["pending"]) + str(sorted(P["files"])))
+        P = t_plan("&D_80180000@ova")
+        ok("T global of a dir header: its line retyped, the same name in another binary left alone", not P["blocked"]
+           and get(P["files"], "ova/ova.h") == F["ova/ova.h"].replace("s16 D_", "THd_A D_") and "D_80180000.unk8 = 2;" in get(P["files"], "ova/b.c")
+           and set(P["files"]) == {r_["ova/ova.h"], r_["ova/b.c"]}, str(P["pending"]) + str(sorted(P["files"])))
+        P = t_plan("&D_80070010@ova")
+        ok("T global of game.h: one line, two binaries and a remaining per-file declaration in one unit", not P["blocked"]
+           and get(P["files"], "game.h") == F["game.h"].replace("s16 D_", "THd_A D_") and "D_80070010.unk8 = 3;" in get(P["files"], "ova/b.c")
+           and "D_80070010.unk4 = 4;" in get(P["files"], "ovb/d.c") and get(P["files"], "ovb/e.c").startswith("extern THd_A D_80070010;\n"),
+           str(P["pending"]) + str(sorted(P["files"])))
+        judged = []
+        JUDGE_STUB = lambda files, tag: (judged.append(dict(files)), ("IDENTICAL", ""))[1]
+        rD = work_file_D(r_["ova/ova.h"], "st", dict(head="x"), lambda s: None)
+        ok("D: a dir header's lying line takes its own binary's definition, the includer's differing line with it, no file of another binary",
+           [x["verdict"] for x in rD["rows"]] == ["DECL-CANON"] and set(judged[-1]) <= {r_["ova/ova.h"], r_["ova/c.c"]}
+           and "extern void hd_f(void *a0);" in judged[-1][r_["ova/ova.h"]], str(rD["rows"])[:300] + str(sorted(judged[-1]) if judged else ""))
+        (dirp / "ova/c.c").write_text(F["ova/c.c"].replace("void *a0", "u8 *p"))
+        rD = work_file_D(r_["ova/ova.h"], "st", dict(head="x"), lambda s: None)
+        ok("D: a header line and a TU's own wrong line go canonical in one unit", "extern void hd_f(void *a0);" in judged[-1].get(r_["ova/c.c"], ""), str(judged[-1]))
+        rD = work_file_D(r_["ova/c.c"], "st", dict(head="x"), lambda s: None)
+        ok("D: the TU alone leaves that callee to the header's unit", rD["final"] == "UNCHANGED" and not rD["rows"], str(rD["rows"])[:200])
+        _, v, wr = signature_change("hd_g", "void hd_g(u8 *p)", "st", dict(head="x"), lambda s: None, only_tu=r_["ova/a.c"])
+        ok("D --signature on a game.h callee: its line and every including binary's definition in one unit", v == "IDENTICAL"
+           and set(wr) == {r_["game.h"], r_["ova/a.c"], r_["ovb/d.c"]} and "void hd_g(u8 *p) {" in judged[-1][r_["ovb/d.c"]], str(wr))
+    finally:
+        (_canon, _walk, JUDGE_STUB, VISIBLE_OVERRIDE, _t_flows, T_SYMS_OVERRIDE, _t_inc, HD_OVERRIDE, DEFS_OVERRIDE, _fleet_unique, _fallback) = keep
+        corpus.src_dir = src_dir0
+        shutil.rmtree(dirp, ignore_errors=True)
+
+
 DEFS_OVERRIDE = None          # the selftest sets {callee: [(def_tu, ret, params, kr)]} for defs_visible()
 
 FIXTURE_TYPES = '''#ifndef BFM_ENGINE_TYPES_H
@@ -16411,6 +16813,7 @@ def selftest(real=False):
     ok("struct_layout selftest", sl.selftest() == 0)
     fold_selftest(ok)
     type_selftest(ok)
+    header_selftest(ok)
     JUDGE_STUB = None
     DEFS_OVERRIDE = None
     VISIBLE_OVERRIDE = None
