@@ -55,8 +55,14 @@ signature ledgers; how to read it is in [`docs/readability.md`](docs/readability
 ![Struct consolidation and cast views over time](docs/readability-consolidation.svg)
 
 The consolidation graph ([`docs/readability-consolidation.svg`](docs/readability-consolidation.svg)) comes from the same rows:
-the 4,112 placeholder struct types by outcome (pending, folded, absorbed, survivors, walls) and the cast sites of the source
+the placeholder struct types by outcome (pending, folded, absorbed, survivors, walls, scalars) and the cast sites of the source
 census by form, with the kept-cast sites apart; how to read it is in [`docs/readability.md`](docs/readability.md).
+
+![Declarations and private copies over time](docs/readability-declarations.svg)
+
+The declarations graph ([`docs/readability-declarations.svg`](docs/readability-declarations.svg)) comes from the same rows:
+how many lines of the source are `extern` declarations repeated inside `.c` files, how many are in headers, and how many
+private copies remain of functions that could share one source; how to read it is in [`docs/readability.md`](docs/readability.md).
 
 Two things in those binaries are deliberately **not** our C, and are stated as such:
 

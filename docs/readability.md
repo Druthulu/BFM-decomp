@@ -139,6 +139,7 @@
 | 2026-11-13 | P3.45 T2: merge proposals (from summary) | `596f3f888` | — | — | — | — | — | — | **—** | — | — | — | — | — | — | — | — |
 | 2026-11-14 | P3.45 T14: source census (from summary) | `d6d319060` | — | — | — | — | — | — | **—** | — | — | — | — | — | — | — | — |
 | 2026-11-14 | P3.45 T5: consolidation columns | `b39bed001` | 0 | 0 | 0 | 0 | 114919 | 459287 | **172940** | 309741 | 4749 (4124 / 593) | 2042 | 452 / 2469 | 14430 (98.1 %) | 26 | 243 | 0 / 0 |
+| 2026-12-25 | P3.45 T32: declaration columns | `6151e0a58` | 0 | 0 | 0 | 0 | 89240 | 616279 | **132436** | 260482 | 1121 (330 / 729) | 376 | 1 / 2 | 13032 (97.9 %) | 26 | 241 | 0 / 0 |
 
 **How to read it.** A *lying declaration* is a call site whose in-scope declaration names fewer parameters
 than the callee's own definition. It is not a style problem: on this processor an argument travels in a
@@ -160,6 +161,7 @@ because what a caller does with the return register is a caller byte fact (C0543
 | 2026-11-13 | P3.44 T13: names columns | `6a5dfa9a2` | 92486 | 513 | 285 | 228 | 91460 | 98448 | 39 | 108 | 206 | 98095 |
 | 2026-11-13 | P3.44 T14: signature columns | `0a42e9d40` | 92486 | 513 | 285 | 228 | 91460 | 98448 | 39 | 108 | 206 | 98095 |
 | 2026-11-14 | P3.45 T5: consolidation columns | `b39bed001` | 92486 | 513 | 285 | 228 | 91460 | 98448 | 39 | 108 | 206 | 98095 |
+| 2026-12-25 | P3.45 T32: declaration columns | `6151e0a58` | 92486 | 513 | 285 | 228 | 91460 | 98434 | 39 | 108 | 206 | 98081 |
 
 **How to read the names columns.** The units come from `docs/leverage.tsv` (`docs/leverage.md`), which
 `tools/leverage_rank.py` regenerates after names land; a row whose commit has no `leverage.tsv`, or where
@@ -186,6 +188,7 @@ does not ledger; the P3.42 row predates the ledger's rows, so its *other* also h
 | 2026-11-13 | P3.44 T10: milestone gate | `8bac8eee3` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3264 | 24 | 297 |
 | 2026-11-13 | P3.44 T14: signature columns | `0a42e9d40` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3264 | 24 | 297 |
 | 2026-11-14 | P3.45 T5: consolidation columns | `b39bed001` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3264 | 24 | 297 |
+| 2026-12-25 | P3.45 T32: declaration columns | `6151e0a58` | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 3011 | 24 | 297 |
 
 **How to read the signature columns.** `tools/sig_evidence.py` measures every function's calling contract from
 the original bytes and `--check` compares it with the C's declarations and definitions; the rules are the rule
@@ -202,24 +205,27 @@ To snapshot after a clean R22 (`make clean` empties `build/`), regenerate the si
 
 ![Struct consolidation and cast views over time](readability-consolidation.svg)
 
-| date | label | commit | placeholders | folded link | folded twin | folded value | absorbed | survivors | walls | pending | cast sites | C | P | I | X | M | kept-cast K | reinterpretation | wall | cast pending |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 2026-11-13 | P3.45 T1: struct inventory (from summary) | `5d8fc366b` | 4112 | 0 | 0 | 0 | 0 | 0 | 0 | 4112 | — | — | 112219 | 46489 | 10309 | 3917 | — | — | — | — |
-| 2026-11-13 | P3.45 T2: merge proposals (from summary) | `596f3f888` | 4112 | 0 | 0 | 0 | 0 | 0 | 0 | 4112 | — | — | — | — | — | — | — | — | — | — |
-| 2026-11-14 | P3.45 T14: source census (from summary) | `d6d319060` | 4112 | 0 | 0 | 0 | 0 | 0 | 0 | 4112 | 482681 | 309741 | 112224 | 46489 | 10309 | 3918 | 33608 | 0 | 0 | 482681 |
-| 2026-11-14 | P3.45 T5: consolidation columns | `b39bed001` | 4112 | 0 | 0 | 0 | 0 | 0 | 0 | 4112 | 482681 | 309741 | 112224 | 46489 | 10309 | 3918 | 33608 | 0 | 0 | 482681 |
+| date | label | commit | placeholders | folded link | folded twin | folded value | absorbed | survivors | walls | pending | scalars | cast sites | C | P | I | X | M | kept-cast K | reinterpretation | wall | cast pending |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2026-11-13 | P3.45 T1: struct inventory (from summary) | `5d8fc366b` | 4112 | 0 | 0 | 0 | 0 | 0 | 0 | 4112 | — | — | — | 112219 | 46489 | 10309 | 3917 | — | — | — | — |
+| 2026-11-13 | P3.45 T2: merge proposals (from summary) | `596f3f888` | 4112 | 0 | 0 | 0 | 0 | 0 | 0 | 4112 | — | — | — | — | — | — | — | — | — | — | — |
+| 2026-11-14 | P3.45 T14: source census (from summary) | `d6d319060` | 4112 | 0 | 0 | 0 | 0 | 0 | 0 | 4112 | — | 482681 | 309741 | 112224 | 46489 | 10309 | 3918 | 33608 | 0 | 0 | 482681 |
+| 2026-11-14 | P3.45 T5: consolidation columns | `b39bed001` | 4112 | 0 | 0 | 0 | 0 | 0 | 0 | 4112 | — | 482681 | 309741 | 112224 | 46489 | 10309 | 3918 | 33608 | 0 | 0 | 482681 |
+| 2026-12-25 | P3.45 T32: declaration columns | `6151e0a58` | 4165 | 369 | 477 | 674 | 2314 | 296 | 12 | 0 | 23 | 392918 | 260482 | 86563 | 34790 | 7614 | 3469 | 29442 | 0 | 0 | 392918 |
 
-**How to read the consolidation columns.** The first eight count the *placeholder* struct and union types (types
+**How to read the consolidation columns.** The first nine count the *placeholder* struct and union types (types
 the decompiler invented, not PsyQ's and not already ledgered: `tools/struct_twins.py --inventory`) through their
 rows in `config/struct_dispositions.tsv`, as `struct_twins.py --dispositions --check` prints them. *Placeholders* is
-the denominator (4,112 at P3.45 T1); the seven parts after it always sum to it. *Folded link* counts types folded
+the denominator (4,112 at P3.45 T1); the eight parts after it always sum to it. *Folded link* counts types folded
 into another by an applied fold of class global, pointer, body or link (a shared object, pointer flow or body view
 proved them one type, P3.45 T2's evidence); *folded twin* counts applied folds of exact layout twins (3+ fields) and
 *folded value* applied folds of a shared value shape onto a PsyQ type. A fold is applied once its ledger reason ends
 ` applied:<commit>`; a proposed fold is still pending. *Absorbed* counts types applied into their real parent (variant
 data as an overlay or union inside it); *survivors* the real root types kept, each with its root object cited;
 *walls* the refusals where the bytes change after a second attempt up the lever ladder, each with its evidence.
-*Pending* is everything else: undisposed, apart, no-evidence, and unapplied folds and absorbs.
+*Pending* is everything else: undisposed, apart, no-evidence, and unapplied folds and absorbs. *Scalars* are types that
+turned out not to be records at all: their uses were retyped to a plain value or to text and the definition deleted;
+the part exists since P3.45 T18, so older rows show no value.
 
 The cast columns come from the source census, `struct_twins.py --sources --check`. *Cast sites* is its
 denominator: every cast site in the matched C, by form: *C* the struct-view casts `((T *)e)->f`, and the raw
@@ -229,9 +235,50 @@ dereferences *P* `*(T *)(base + k)`, *I* `*(T *)ident`, *X* `((T *)e)[i]` and *M
 in *cast sites*. *Reinterpretation* and *wall* are the sites the ledger explains (a real reinterpretation of the
 same memory, or a wall with evidence), read from the census's `ledgered remainder:` line; until that line exists
 they are 0. *Cast pending* = cast sites - reinterpretation - wall. A raw site covered by a `RESIDUAL(<cause>)` is
-pending here, not ledgered.
+pending here, not ledgered. The census prints no such line so far, so the sites that `config/cast_views.tsv` explains
+are still in *cast pending*. The consolidation gate's ratchet (`config/consolidation_ratchet.tsv`) is lower per form:
+it leaves those sites out and counts the sites whose source cannot carry a type in a figure of their own.
 
 The rows labeled *(from summary)* come from the P3.45 task summaries, not a census run at that commit: T1 and T2
 carry 4,112 placeholders all pending (T2's 202 folds were proposals, not yet applied), T1's raw P/I/X/M are
 `type_census.py --check-casts`, T14's cast columns are its source census; a blank cell was not measured.
+
+## Declarations
+
+![Declarations and private copies over time](readability-declarations.svg)
+
+| date | label | commit | lines of src/ | declaration lines in .c files | in shared bodies | in include/ and binary headers | private copies | functions copied |
+|---|---|---|---:|---:|---:|---:|---:|---:|
+| 2026-12-25 | P3.45 T32: declaration columns | `6151e0a58` | 9411860 | 5551366 | 13878 | 3 | 2304 | 615 |
+
+**How to read the declaration columns.** A declaration tells the compiler that a function or a variable exists
+somewhere else and what its type is. Normally a header says it once and every file includes the header; here the
+`.c` files still repeat the declarations themselves, because the decompiler wrote them per file.
+
+- *Lines of src/* (`decl_src_lines`): every line of every `.c` and `.h` file under `src/`, blank lines and comments
+  included. It is the size the other numbers are read against.
+- *Declaration lines in .c files* (`decl_file_lines`): the lines that start with `extern` inside `.c` files, for
+  functions and for variables. This is the repetition that should move into headers.
+- *In shared bodies* (`decl_shared_lines`): the same lines inside the headers of `src/shared/`. Those headers hold
+  function bodies used by several binaries, and each brings the declarations its body needs.
+- *In include/ and binary headers* (`decl_header_lines`): the same lines in `include/` and in one header per source
+  directory, `src/<dir>/<dir>.h`. No header of that second kind existed at the first row (P3.45 T32). This number
+  should rise, by far less than the `.c` number falls, as declarations move to one place.
+- *Private copies* (`decl_copies`): some functions are byte for byte the same in several places and could share one
+  source text, but do not yet. Each `.c` file that holds its own text of such a function counts once per function.
+  Copies at the same address and copies at different addresses are both counted.
+- *Functions copied* (`decl_families`): how many such functions there are, one row each in
+  `config/dedup_exceptions.tsv` with the reason it does not share its source.
+
+**What these numbers do not tell.** They count lines, not correctness: a repeated declaration can be true and a single
+one can be wrong (the *Signatures* section measures that for functions). They do not say whether two files declare the
+same thing differently, nor whether a file uses what it declares; `tools/decl_census.py` reports both. The line rule is
+simple: a declaration written over two lines counts once, a commented-out line that starts with `extern` counts, and a
+prototype without the word `extern`, or an `extern` in the middle of a line, does not. The few `extern` lines in the
+older `*_shared.h` headers inside overlay directories are in no column. Fewer private copies does not mean the rest
+can all be merged: the ledger's reasons say what stood in the way when each was tried.
+
+The lines are counted by the rule of `tools/decl_census.py` and must equal its last census; the copies come from
+`tools/share_census.py --copies`. A snapshot refuses if either is missing or stale. Rows before P3.45
+T32 have no values here: they were not measured, and nothing was estimated.
 
