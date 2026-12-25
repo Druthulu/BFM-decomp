@@ -1193,3 +1193,4 @@ C0740 | A judgment wave that holds: settle weak rows, blind-test sure ones, find
 C0741 | Per-site second attempts: judge the key's function, not the object; weigh a union arm by its respells | typing,solve,judge,union,arm,kept,census,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c74
 C0742 | Landing judged records: private sig_evidence first, twins and used names, linked-only objects named one by one | typing,record,landing,sig_evidence,linked,relocation,twin,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c75
 C0743 | Applying judged respells fast: several spellings per row in place, one-function compiles, element rows | typing,respell,global,element,alias,private-tree,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c76
+C0744 | Typed table scans drop pins (do-while over the record pointer); checks before landing; private asm copy | typing,loop,strength-reduction,pin,lever,private-tree,asm,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c77-c80
