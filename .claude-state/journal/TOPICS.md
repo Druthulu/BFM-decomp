@@ -1,5 +1,5 @@
 # Journal records -- rebuilt by tools/records.py index; one line per outcome
-# filed through: 2026-12-25T08:36:59.297Z
+# filed through: 2026-12-25T15:42:12.070Z
 # id | date | kind | status | topic | first sentence | entry
 R1 | 2026-11-05 | finding | in force | T11 coder routing: DeepSeek cracks, in-house banks | T11 banks run on one in-house coder, with every DeepSeek cracking lane idle until the bank commits. | .claude-state/journal/2026-11-05.md#183347-014r-claude-record
 R2 | 2026-11-05 | finding | in force | DeepSeek learning mode in T11 | DeepSeek's re-entry into learning mode is earned friction, not a PA3 bug. | .claude-state/journal/2026-11-05.md#195407-017r-claude-record
@@ -481,3 +481,7 @@ R477 | 2026-12-25 | finding | in force | Phase 3.45 T22 typing wave B1 (2026-12-
 R478 | 2026-12-25 | finding | in force | Phase 3.45 T22 typing wave B1 (2026-12-03) | The typing-wave scripts have their home: tools/type_wave.py, landed as 3cba6d7b4d with a 25-check s… | .claude-state/journal/2026-12-25/015237-003r-claude-record.md
 R479 | 2026-12-25 | decision | in force | Phase 3.45 T22 typing wave B1 (2026-12-03) | More of T22's expert's rulings on what is no finish. | .claude-state/journal/2026-12-25/015237-003r-claude-record.md
 R480 | 2026-12-25 | decision | in force | Phase 3.45 T22 typing wave B1 (2026-12-03) | T22's order from here: c92 finishes the dead alias typedefs, the KEPT re-judge, scratch and docs; t… | .claude-state/journal/2026-12-25/015237-003r-claude-record.md
+R481 | 2026-12-25 | finding | in force | Phase 3.45 T32 review: headers, unused declarations and targets | 5,565,250 extern lines are about 59% of src/, and about 9 in 10 declarations in a .c file are not u… | .claude-state/journal/2026-12-25/085735-018r-claude-record.md
+R482 | 2026-12-25 | finding | in force | Phase 3.45 T32 review: headers, unused declarations and targets | Headers make a shared prototype's plain rebuild bigger, not smaller: func_8014C308 goes from 2,422… | .claude-state/journal/2026-12-25/085735-018r-claude-record.md
+R483 | 2026-12-25 | finding | in force | Phase 3.45 T32 review: headers, unused declarations and targets | Private copies stand at 2,304 in 615 exception rows. | .claude-state/journal/2026-12-25/085735-018r-claude-record.md
+R484 | 2026-12-25 | open | in force | Phase 3.45 T32 review: headers, unused declarations and targets | T32's review waits for the developer's answer to the picker (approve all as recommended; approve wi… | .claude-state/journal/2026-12-25/085735-018r-claude-record.md
