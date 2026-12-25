@@ -4,17 +4,17 @@
 # cross-binary collapsible-byte leverage: docs/duplicates.cross.md.
 
 # THREE progress metrics (all matter — see the labels):
-FLEET fn-count byte-ident: 363677 / 363677 = 100.00%   (REAL+LINKED+empties; FUNCTION-count, ×134-inflated — one crack counts per overlay)
+FLEET fn-count byte-ident: 363678 / 363678 = 100.00%   (REAL+LINKED+empties; FUNCTION-count, ×134-inflated — one crack counts per overlay)
 FLEET instr-weighted     : 13492113 / 13492113 = 100.0%   (shipped .text across main + resident + 216 overlays; the decomp.dev-DISPLAY number)
 FLEET distinct-code(uniq): 5820205 / 5820205 = 100.0%   (90984/90984 unique fns; the DISTINCT-RE number)
-MAIN game-code weighted  :   45150 / 45150 = 100.0%   (INCLUDED in the fleet numbers above since 2026-07-22 — roadmap §1 metrics contract; build-derived sig (make sig-main) dated 2026-12-20; boundaries INDEPENDENTLY VERIFIED since P31 S77 — `make sig-main-oracle` + `make audit-corpus`: 0 phantom, 0 truncated, 0 pad-tail)
+MAIN game-code weighted  :   45150 / 45150 = 100.0%   (INCLUDED in the fleet numbers above since 2026-07-22 — roadmap §1 metrics contract; build-derived sig (make sig-main) dated 2026-12-25; boundaries INDEPENDENTLY VERIFIED since P31 S77 — `make sig-main-oracle` + `make audit-corpus`: 0 phantom, 0 truncated, 0 pad-tail)
   (fleet EXCLUDING main, for continuity with pre-2026-07-22 readings: 13446963 / 13446963 = 100.0%)
 
-FLEET REAL substantive   : 350530   (of which dedup-shared 264527 via 6275 groups / 275199 instances)
+FLEET REAL substantive   : 350531   (of which dedup-shared 264527 via 6275 groups / 275199 instances)
 FLEET LINKED PsyQ objs   :   1256
 FLEET NON_MATCHING       :      0   (0 in any default build — G4)
 FLEET INCLUDE_ASM stubs  :      0
-FLEET matchable          : 363677
+FLEET matchable          : 363678
 
 | binary | REAL | shared | LINKED | byte-ident | matchable | byte-ident % |
 |---|---:|---:|---:|---:|---:|---:|
@@ -29,7 +29,7 @@ FLEET matchable          : 363677
 | md_MAIN_013 | 16 | 2 | 0 | 16 | 16 | 100.0% |
 | md_MAIN_014 | 12 | 2 | 0 | 13 | 13 | 100.0% |
 | md_MAIN_015 | 20 | 3 | 0 | 20 | 20 | 100.0% |
-| md_MAIN_016 | 11 | 2 | 0 | 12 | 12 | 100.0% |
+| md_MAIN_016 | 12 | 2 | 0 | 13 | 13 | 100.0% |
 | md_MAIN_017 | 10 | 1 | 0 | 10 | 10 | 100.0% |
 | md_MAIN_018 | 10 | 1 | 0 | 11 | 11 | 100.0% |
 | md_MAIN_019 | 22 | 2 | 0 | 22 | 22 | 100.0% |

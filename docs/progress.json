@@ -4,8 +4,8 @@
  "binaries": 218,
  "fleet": {
   "fn_count": {
-   "matched": 363677,
-   "total": 363677,
+   "matched": 363678,
+   "total": 363678,
    "pct": 100.0,
    "what": "functions byte-identical / matchable, every binary (one shared body counts once per overlay it is instantiated in)"
   },
@@ -31,17 +31,17 @@
   }
  },
  "counts": {
-  "real_c_functions": 350530,
+  "real_c_functions": 350531,
   "dedup_shared_of_real": 264527,
   "linked_psyq_objects": 1256,
   "verbatim_asm_bodies": 27,
   "sdk_verbatim_bodies": 8,
   "include_asm_stubs": 0,
   "non_matching": 0,
-  "matchable": 363677,
+  "matchable": 363678,
   "dedup_groups": 6275,
   "dedup_instances": 275199,
-  "unique_function_bodies": 93488,
+  "unique_function_bodies": 93489,
   "duplicate_source_copies": 135,
   "duplicate_source_classes": 40,
   "text_tier_groups": 58,
@@ -49,14 +49,14 @@
   "deferred_same_address_texts": 1,
   "deferred_same_address_copies": 3,
   "levers": {
-   "date": "2026-12-20",
+   "date": "2026-12-25",
    "what": "compiler-forcing constructs left in the C: register pins + asm statements (the classes Phase 36 drives to 0; GTE coprocessor ops and whole-body hand-asm routines excluded), with the volatile/register qualifiers censused",
-   "sites": 1849,
-   "pins": 971,
-   "asm_statements": 878,
-   "bodies": 851,
-   "distinct_bodies": 423,
-   "marked_fake": 1849,
+   "sites": 1836,
+   "pins": 960,
+   "asm_statements": 876,
+   "bodies": 848,
+   "distinct_bodies": 424,
+   "marked_fake": 1836,
    "unmarked": 0,
    "volatile_sites": 1056,
    "register_keyword_sites": 50,
@@ -109,21 +109,21 @@
    "struct_map_explained_pct": 99.2,
    "check_casts": {
     "census": ".run/P37/census/residue_census.json",
-    "date": "2026-12-21",
-    "head": "e4e90deb93",
-    "gate_line": "check-casts: raw P=104460 I=45476 X=10276 M=3742 (uncovered P=0 I=0 X=0 M=0); macros CAST_ALIAS=4080 CAST_SIGN=12200 CAST_WIDTH=11027 CAST_MISALIGNED=1989 CAST_NONSTRUCT=650 LOBU=8 LOH=10 HIH=49 LOHU=277 HIHU=29 LOW=75 LOWU=603 RET_AS=1502 KR_AS=2247 (unbacked 0); lying=0 (ledgered 0)",
+    "date": "2026-12-25",
+    "head": "d7f69af6ec",
+    "gate_line": "check-casts: raw P=86558 I=34790 X=7614 M=3468 (uncovered P=0 I=0 X=0 M=0); macros CAST_ALIAS=3228 CAST_SIGN=11120 CAST_WIDTH=7566 CAST_MISALIGNED=1956 CAST_NONSTRUCT=633 LOBU=12 LOH=20 HIH=49 LOHU=254 HIHU=40 LOW=120 LOWU=681 RET_AS=1502 KR_AS=2247 (unbacked 0); lying=0 (ledgered 0)",
     "what": "type_census --check-casts --residue: raw dereference sites per form, split into covered (a rung-S RESIDUAL(<cause>) ledger entry) and uncovered; reinterpret-macro sites KEPT (backed by a rung-S KEPT entry) and unbacked; lying declarations ledgered",
     "raw": {
-     "P": 104460,
-     "I": 45476,
-     "X": 10276,
-     "M": 3742
+     "P": 86558,
+     "I": 34790,
+     "X": 7614,
+     "M": 3468
     },
     "covered": {
-     "P": 104460,
-     "I": 45476,
-     "X": 10276,
-     "M": 3742
+     "P": 86558,
+     "I": 34790,
+     "X": 7614,
+     "M": 3468
     },
     "uncovered": {
      "P": 0,
@@ -131,7 +131,7 @@
      "X": 0,
      "M": 0
     },
-    "macro_sites": 34746,
+    "macro_sites": 29428,
     "macro_unbacked": 0,
     "lying": 0,
     "lying_ledgered": 0
@@ -301,11 +301,11 @@
   },
   {
    "binary": "md_MAIN_016",
-   "real": 11,
+   "real": 12,
    "shared": 2,
    "linked": 0,
-   "byte_identical": 12,
-   "matchable": 12,
+   "byte_identical": 13,
+   "matchable": 13,
    "instr_matched": 452,
    "instr_total": 452
   },
