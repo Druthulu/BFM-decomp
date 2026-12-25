@@ -7,6 +7,7 @@ The delta: that join, for data and functions, over a complete declaration parser
 
   decl_census.py [-j 16] [--out-dir cache/census/decls]   # the census: symbols.jsonl, files.json, summary.txt, summary.json, unparsed.txt
   decl_census.py --binary B                               # print one binary's records of the last census, file names spelled out
+  decl_census.py --project [-j 16]                        # src/ lines and retype cost now, after headers, after the dedupe: projection.{txt,json}
   decl_census.py --selftest
 
 IDENTITY. The key of a record is (binary, address, data|func); the address is the declared symbol's (its asm label when it has one) in
@@ -35,6 +36,8 @@ CAUSES of a disagreement; the primary one is the first of this order that applie
 
 A use = an identifier outside declarations (not a member name, string or asm text); a header's uses belong to every TU whose .d
 lists it. A cast = `(T)sym`, `(T *)&sym`, a function cast, RET_AS/KR_AS, or a type_census site whose base is the symbol.
+--project needs the census and `share_census.py --copies`, both of the current tree, and stops when one is stale. It rewrites each file line
+by line (in memory) per state and counts what is left; every total closes against the printed parts. Its assumptions are in projection.txt.
 Record lists of TUs/headers are indexes into files.json (`tus[binary]`, `headers`). No output carries a time stamp.
 """
 import argparse, bisect, collections, concurrent.futures, functools, hashlib, json, multiprocessing, os, pathlib, pickle, posixpath, \
@@ -524,13 +527,14 @@ def canon_env(files=None):
     return env
 
 
-def scan_text(rel, raw, canon_types, canon=False):
-    """Everything the join needs of one file; no include is followed."""
+def split_text(rel, raw, canon=False):
+    """The declaration statements of one file by offset: (m0, t, line_starts, stmts, typedefs, regions, cut, listed). t = m0 (comments, dead
+    #if halves and multi-line macros blanked) with its directives blanked too; lines are the raw file's, offsets are t's."""
     m0 = tc._blank_dead_guards(sc.mask_text(raw), raw, rel)
     line_starts = [0] + [m.end() for m in re.finditer("\n", m0)]
     line_of = lambda i: bisect.bisect_right(line_starts, i)
     t = re.sub(r"^[ \t]*#.*$", lambda m: " " * len(m.group(0)), m0, flags=re.M)         # directives out, offsets kept
-    acct, listed = collections.Counter(), []
+    listed = []
     stmts, typedefs, regions, cut = [], [], [], []
     depth, region, pos = 0, 0, 0
     while True:
@@ -577,6 +581,14 @@ def scan_text(rel, raw, canon_types, canon=False):
                         typedefs.append((nm, ("s", nm, "" if canon else body_hash(body), ""), line_of(i), region if depth else 0))
                     cut.append((i, end))
                     pos = end
+    return m0, t, line_starts, stmts, typedefs, regions, cut, listed
+
+
+def scan_text(rel, raw, canon_types, canon=False):
+    """Everything the join needs of one file; no include is followed."""
+    m0, t, line_starts, stmts, typedefs, regions, cut, listed = split_text(rel, raw, canon)
+    line_of = lambda i: bisect.bisect_right(line_starts, i)
+    acct = collections.Counter()
     # ---- accounting: every raw line that starts with `extern`
     parsed_lines = {line_of(i) for i, *_ in stmts}
     listed_lines = {x[0] for x in listed}
@@ -714,13 +726,20 @@ def scan_text(rel, raw, canon_types, canon=False):
         nm = lambda n: am.get(n) or faliases.get(n, n)
         uses.update(nm(n) for n in set(USE.findall(tx)))
         casts.update(nm(n) for n in cast_names(tx) | site_at.get(k, set()))
+    # a macro may name a block-scope label alias of the functions that expand it: that is a use of the label
+    labels = collections.defaultdict(set)
+    for am in balias.values():
+        for n, l in am.items():
+            if n != l:
+                labels[n].add(l)
+    in_macro = lambda names: set(names).union(*(labels[n] for n in names if n in labels))
     for m in DEFINE.finditer(m0):
         if m.group(1) != "SHARED_FN":
-            uses.update(USE.findall(STR.sub('""', m.group(3))))
+            uses.update(in_macro(USE.findall(STR.sub('""', m.group(3)))))
             casts.update(cast_names(m.group(3)))
     for m in MULTI_DEFINE.finditer(no_comment):
         tx = STR.sub('""', m.group(0).split(None, 2)[-1])
-        uses.update(USE.findall(tx))
+        uses.update(in_macro(USE.findall(tx)))
     uses -= RESERVED
     casts &= uses
     # ---- function definitions (type_census's) and SHARED_FN binds
@@ -876,6 +895,18 @@ def cache_file(rel):
 
 def load_scan(rel):
     return pickle.loads(zlib.decompress(cache_file(rel).read_bytes()))[1]
+
+
+def _sha_worker(rel):
+    return hashlib.sha1((REPO / rel).read_bytes()).hexdigest()
+
+
+def sources_sha1(ex, files):
+    """One digest over every source file's path and content: what --project checks the census against."""
+    h = hashlib.sha1()
+    for rel, x in zip(files, ex.map(_sha_worker, files, chunksize=64)):
+        h.update(f"{rel} {x}\n".encode())
+    return h.hexdigest()
 
 
 def _scan_worker(rel):
@@ -1061,6 +1092,7 @@ def run(jobs, out_dir):
     acct, shapes, listed, nfiles, hits = collections.defaultdict(collections.Counter), collections.Counter(), [], collections.Counter(), 0
     dir_acct = collections.Counter()
     with concurrent.futures.ProcessPoolExecutor(jobs, mp_context=ctx) as ex:
+        digest = sources_sha1(ex, files)
         for i, (rel, hit, ac, li, sh) in enumerate(ex.map(_scan_worker, files, chunksize=8), 1):
             reg = region_of_file(rel)
             nfiles[reg] += 1
@@ -1130,7 +1162,7 @@ def run(jobs, out_dir):
                         ty["headers"] = [hix[h] for h in ty["headers"]]
                     f.write(json.dumps(r, sort_keys=True) + "\n")
     shutil.rmtree(G["parts"])
-    (out / "files.json").write_text(json.dumps(dict(headers=headers, tus={a: [c for c, _ in tus[a]] for a in aliases}), sort_keys=True))
+    (out / "files.json").write_text(json.dumps(dict(sources_sha1=digest, headers=headers, tus={a: [c for c, _ in tus[a]] for a in aliases}), sort_keys=True))
     (out / "unparsed.txt").write_text("".join(f"{r}:{ln}\t{kind}\t{why}\t{tx}\n" for r, ln, kind, why, tx in sorted(listed)))
     fo = collections.Counter((v[1], ("one type", "one per binary, differs across", "disagrees inside a binary")[v[0]])
                              for v in fleet_cls.values())
@@ -1221,6 +1253,606 @@ def print_binary(b, out_dir):
                 r[k] = [fi["tus"][b][i] for i in r[k]]
             print(json.dumps(r, sort_keys=True))
     return 0
+
+
+# ----------------------------------------------------------------------------------------------------------------------
+# --project: what src/ becomes when the declarations move to headers, and what a retype then costs
+# ----------------------------------------------------------------------------------------------------------------------
+KINDS = ["data", "proto", "blank", "comment", "code", "preproc"]
+STATES = ["now", "headers-stay", "headers-settled", "dedupe-low", "dedupe-high"]
+MODE = {"headers-stay": 0, "headers-settled": 1, "dedupe-low": 0, "dedupe-high": 1}      # 1 = the causes of SETTLED go to the header too
+SETTLED = {"wave-type", "kr-empty", "void-return", "arity", "qualifier", "array-length"}
+FRAME = {"comment": 1, "preproc": 4, "blank": 2}      # of each projected header: its title, the guard (3), one #include, two blank lines
+COPIES_HOW = "/usr/bin/python3 tools/share_census.py --copies"
+SOURCES_HOW = "/usr/bin/python3 tools/struct_twins.py --sources"
+# (name, binary or None = every binary, argument index or None = a global, why this key)
+T22_KEYS = [("D_8011F9D0", None, None, "T22: 2189 files planned (logs/T22.progress.md:225)"),
+            ("func_8014C308", None, 1, "T22: 2186 files (logs/T22.md:239)"),
+            ("func_8014CAE4", None, 0, "T22: 2,180 prototype lines (logs/T22.c87.md:13)")]
+TOP_INCLUDE = re.compile(r'^[ \t]*#[ \t]*include[ \t]+"(?:common\.h|[^"]*engine_prelude\.h|[^"]*_shared\.h)"')
+
+
+def line_info(rel, raw):
+    """(kinds, groups) of one file. kinds: one of KINDS per line. groups: [(first, last, clean, [[(name, kind, via label)] per
+    statement], block)], 0-based lines; statements sharing a line are one group; clean = nothing else stands on its lines."""
+    _, t, ls, stmts, _, _, _, _ = split_text(rel, raw)
+    line = lambda i: bisect.bisect_right(ls, i) - 1
+    rl = raw.split("\n")
+    if rl[-1] == "":
+        rl.pop()
+    nc = sc._TOK.sub(lambda m: sc._blank_keep_newlines(m.group(0)) if m.group(0)[:2] in ("/*", "//") else m.group(0), raw).split("\n")
+    pinned = set()
+    for m in sc._TOK.finditer(raw):                      # a comment over several lines holds the text beside its two ends
+        if m.group(0).startswith("/*") and "\n" in m.group(0):
+            a = raw.count("\n", 0, m.start())
+            pinned |= {a, a + m.group(0).count("\n")}
+    buf, last = [], 0
+    for i, end, _, _ in stmts:
+        buf += [t[last:i], re.sub(r"[^\n]", " ", t[i:end])]
+        last = end
+    rest = ("".join(buf) + t[last:]).split("\n")
+    owner, groups = {}, []
+    for i, end, where, got in stmts:
+        a, b = line(i), line(end - 1)
+        ds = [(l or n, "func" if tr[0] == "f" else "data", bool(l)) for n, tr, l in got]
+        k = "proto" if ds[0][1] == "func" else "data"
+        for x in range(a, b + 1):
+            if x not in owner:
+                owner[x] = "code" if x == a and t[ls[a]:i].strip() else k
+        if groups and a <= groups[-1][1]:
+            g = groups[-1]
+            g[1], g[4] = max(b, g[1]), g[4] or bool(where)
+            g[3].append(ds)
+        else:
+            groups.append([a, b, True, [ds], bool(where)])
+    for g in groups:
+        g[2] = not any(rest[x].strip() or x in pinned for x in range(g[0], g[1] + 1))
+    kinds, cont = [], False
+    for x, s in enumerate(rl):
+        d = cont or nc[x].lstrip().startswith("#")
+        cont = d and s.rstrip().endswith("\\")
+        kinds.append("preproc" if d else "blank" if not s.strip() else "comment" if not nc[x].strip() else owner.get(x, "code"))
+    return kinds, groups
+
+
+def verdict_of(decls, look, mode):
+    """Why one statement goes or stays: unused / moved, or disagree / label / unmatched. look(name, kind) -> (used, rank) or None; rank 0: a
+    header can declare it, 1: once its cause is settled, 2: never. A third element says whether a definition refuses the header's type."""
+    out = "unused"
+    for name, kind, label in decls:
+        v = look(name, kind) or look(name, "data" if kind == "func" else "func")
+        if v is None:
+            return "unmatched"
+        if not v[0]:
+            continue
+        if v[1] > mode:
+            return "disagree"
+        out = "label" if label or out == "label" else "moved"
+    return out
+
+
+def judge(groups, look, mode):
+    """{group index: reason}; `held` = every statement could go, but other text stands on the lines."""
+    out = {}
+    for i, (_, _, clean, sts, _) in enumerate(groups):
+        rs = {verdict_of(d, look, mode) for d in sts}
+        stay = [r for r in ("unmatched", "disagree", "label") if r in rs]
+        out[i] = stay[0] if stay else "held" if not clean else "moved" if "moved" in rs else "unused"
+    return out
+
+
+def refusal(sts, look):
+    """The worst refusal among the used symbols of a group: no, kr-only or None."""
+    vs = [look(n, k) or look(n, "data" if k == "func" else "func") for ds in sts for n, k, _ in ds]
+    rs = {v[2] for v in vs if v and v[0]}
+    return "no" if "no" in rs else "kr-only" if "kr-only" in rs else None
+
+
+def rewrite(kinds, gone, ranges=(), include_after=None):
+    """(lines, collapsed). lines: [(kind, old line index or None, what)] of the file after the change; gone: the declaration lines that
+    leave; ranges: [(first, last, include lines, h)] of the deduped copies; include_after: the index the header's #include follows (-1 =
+    the top). BLANK RULE: a run of blank lines that a removed declaration line stood in or beside becomes one blank line."""
+    out, blanks, touched, collapsed = [], [], False, 0
+    start = {a: (b, n, h) for a, b, n, h in ranges}
+
+    def flush():
+        nonlocal blanks, touched, collapsed
+        keep = blanks[:1] if touched else blanks
+        collapsed += len(blanks) - len(keep)
+        out.extend(("blank", b, "") for b in keep)
+        blanks, touched = [], False
+    x = 0
+    if include_after == -1:
+        out.append(("preproc", None, "header"))
+    while x < len(kinds):
+        if x in start:
+            flush()
+            b, n, h = start[x]
+            out += [("preproc", None, f"copy {h} {k}/{n}") for k in range(n)]
+            x = b + 1
+            continue
+        if x in gone:
+            touched = True
+        elif kinds[x] == "blank":
+            blanks.append(x)
+        else:
+            flush()
+            out.append((kinds[x], x, ""))
+        if include_after == x:
+            flush()
+            out.append(("preproc", None, "header"))
+        x += 1
+    flush()
+    return out, collapsed
+
+
+def include_line(raw):
+    """The 0-based line the projected header's #include follows: the last include of the TU's environment above its first declaration."""
+    at = -1
+    for x, s in enumerate(raw.split("\n")):
+        if TOP_INCLUDE.match(s):
+            at = x
+        elif s.strip() and not s.lstrip().startswith(("#", "/", "*")):
+            break
+    return at
+
+
+def dir_table(recs, tus):
+    """{(name, kind): dict(use = .c files, rank, fleet, plain, ...)} of one source dir. recs: {alias: its records}, tus: {alias: [(c, deps)]};
+    twin binaries share the files, so they share the table. A name used as data and as a function has no one declaration: rank 2."""
+    T = {}
+    for a, rs in recs.items():
+        cs = [c for c, _ in tus[a]]
+        mine = {f for _, deps in tus[a] for f in deps}
+        for r in rs:
+            rank = 0 if r["class"] != "disagree" else 1 if r["cause"] in SETTLED else 2
+            for n in r["names"]:
+                e = T.setdefault((n, r["kind"]), dict(use=set(), rank=0, fleet=True, plain=False, hdrs=set(), refused=None, both=False))
+                e["use"] |= {cs[i] for i in r["use_tus"]}
+                e["rank"] = max(e["rank"], rank)
+                e["fleet"] &= r["class"] == "shared"
+                e["plain"] |= r["file_scope"] + r["block_scope"] > r["alias_decls"]
+                e["hdrs"] |= {h for ty in r["types"] for h in ty["headers"]}
+                if r["def"] and r["def"]["file"] in mine and r["def_agrees"] != "yes" and e["refused"] != "no":
+                    e["refused"] = r["def_agrees"]
+    for (n, k), e in T.items():
+        o = T.get((n, "data" if k == "func" else "func"))
+        if o and o["use"] and e["use"]:
+            e["rank"], e["both"] = 2, True
+    return T
+
+
+def pick_copies(recs):
+    """{state: {tu: [(first, last, include lines, h, new header here)]}} of the two dedupe states (0-based lines), from copies.jsonl's records."""
+    by = collections.defaultdict(list)
+    for r in recs:
+        by[r["h"]].append(r)
+    fits = lambda r: r["strict"] != "differs" or r["member"] != "differs"
+    out = {"dedupe-low": collections.defaultdict(list), "dedupe-high": collections.defaultdict(list)}
+    for h, rs in sorted(by.items()):
+        others = [r for r in rs if not r["is_reference"]]
+        low = rs if others and all(map(fits, others)) and not any(r["decl_conflicts"] for r in rs) else []
+        ok = [r for r in others if fits(r)]
+        high = ok + [r for r in rs if r["is_reference"]] if ok else []
+        for st, sel in (("dedupe-low", low), ("dedupe-high", high)):
+            for r in sel:
+                out[st][r["tu"]].append((r["line"] - 1, r["end"] - 1, 3 if "E" in r["flags"] else 1, h, r["is_reference"]))
+    return {s: {t: sorted(v) for t, v in d.items()} for s, d in out.items()}
+
+
+def arg_cast(text, name, k):
+    """Is some call of `name` in text given a cast as argument k?"""
+    for m in re.finditer(rf"\b{re.escape(name)}\s*\(", text):
+        d, args, i = 1, [""], m.end()
+        while i < len(text) and d:
+            c = text[i]
+            d += (c in "([{") - (c in ")]}")
+            if c == "," and d == 1:
+                args.append("")
+            elif d:
+                args[-1] += c
+            i += 1
+        if len(args) > k:
+            c = re.match(r"\s*\(\s*((?:(?:const|volatile|unsigned|signed|struct|union)\s+)*[A-Za-z_]\w*)\s*(\**)\s*\)\s*[\w(&*]", args[k])
+            if c and (c.group(2) or c.group(1).split()[-1] in SCALAR_WORDS | {"s8", "u8", "s16", "u16", "s32", "u32"}):
+                return True
+    return False
+
+
+def key_facts(rel, raw, name, arg, groups, why, picks):
+    """{state: (declares it, casts it)} of one file and one key; why: {mode: judge()'s reasons}."""
+    out, memo = {}, {}
+
+    def casts(ranges):
+        k = tuple(r[:2] for r in ranges)
+        if k not in memo:
+            tx = raw
+            if k:
+                L = raw.split("\n")
+                for a, b in k:
+                    L[a:b + 1] = [""] * (b + 1 - a)
+                tx = "\n".join(L)
+            if arg is None:
+                memo[k] = name in (scan_text(rel, tx, G["canon"])["casts"] if k else load_scan(rel)["casts"])
+            else:
+                _, t, _, stmts, *_ = split_text(rel, tx)
+                for i, end, _, _ in reversed(stmts):
+                    t = t[:i] + " " * (end - i) + t[end:]
+                memo[k] = arg_cast(t, name, arg)
+        return memo[k]
+    for st in STATES:
+        rg = picks.get(st, {}).get(rel, [])
+        decl = any(any(n == name for ds in g[3] for n, _, _ in ds) and (st == "now" or why[MODE[st]][i] not in ("unused", "moved"))
+                   and not any(a <= g[0] <= b for a, b, *_ in rg) for i, g in enumerate(groups))
+        out[st] = (decl, casts(rg))
+    return out
+
+
+def project_file(rel, raw, look, picks, is_c):
+    """(counts, new shared headers' counts, groups, reasons) of one file. counts[(state, what)]: `kind X`, `why R` (declaration lines by
+    reason), `collapsed`, `copy lines X` (gone with a deduped copy), `includes`, `block` (block-scope declaration lines)."""
+    kinds, groups = line_info(rel, raw)
+    n, new = collections.Counter(), collections.Counter()
+    why = {m: judge(groups, look, m) for m in (0, 1)}
+    isdecl = lambda x: kinds[x] in ("data", "proto")
+    for k in kinds:
+        n["now", "kind " + k] += 1
+    n["now", "block"] = sum(isdecl(x) for g in groups if g[4] for x in range(g[0], g[1] + 1))
+    at = include_line(raw) if is_c else None
+    for st in STATES[1:]:
+        rg, w = picks.get(st, {}).get(rel, []), why[MODE[st]]
+        inside = {x for a, b, *_ in rg for x in range(a, b + 1)}
+        gone = set()
+        for i, g in enumerate(groups):
+            own = [x for x in range(g[0], g[1] + 1) if x not in inside]
+            n[st, "why " + w[i]] += sum(map(isdecl, own))
+            if w[i] == "moved" and refusal(g[3], look):
+                n[st, "refused " + refusal(g[3], look)] += sum(map(isdecl, own))
+            if w[i] in ("unused", "moved"):
+                gone.update(range(g[0], g[1] + 1))
+                n[st, "other lines inside gone declarations"] += sum(not isdecl(x) for x in own)
+            elif g[4]:
+                n[st, "block"] += sum(map(isdecl, own))
+        lines, n[st, "collapsed"] = rewrite(kinds, gone, [r[:4] for r in rg], at)
+        for k, _, _ in lines:
+            n[st, "kind " + k] += 1
+        n[st, "includes"] = sum(1 for _, x, _ in lines if x is None)
+        for x in inside:
+            n[st, "copy lines " + kinds[x]] += 1
+        for a, b, _, h, ref in rg:
+            if ref:                                   # the class's own text becomes a new shared header: its lines plus one title comment
+                body, c = rewrite(kinds[a:b + 1], {x - a for x in gone if a <= x <= b})
+                new[st, "files"] += 1
+                new[st, "kind comment"] += 1
+                for k, _, _ in body:
+                    new[st, "kind " + k] += 1
+    return n, new, kinds, groups, why
+
+
+def _project_dir(d):
+    """One source dir: its table, its .c files, its votes on the headers its TUs include."""
+    aliases, keys = G["dirs"][d], G["keys"]
+    recs = {}
+    with open(G["symbols"], "rb") as f:
+        for a in aliases:
+            lo, hi = G["index"][a]
+            f.seek(lo)
+            recs[a] = [json.loads(x) for x in f.read(hi - lo).splitlines()]
+    T = dir_table(recs, G["tus"])
+    H = G["headers"]
+    inc = collections.defaultdict(set)
+    for a in aliases:
+        for c, deps in G["tus"][a]:
+            for h in deps[1:]:
+                inc[h].add(c)
+    votes = {}
+    for (n, k), e in T.items():
+        for h in e["hdrs"]:
+            votes[H[h], n, k] = (bool(e["use"] & inc[H[h]]), e["rank"], e["refused"])
+    head = {m: collections.Counter() for m in (0, 1)}
+    fleet, facts = {}, collections.Counter()
+    for (n, k), e in T.items():
+        if not e["use"]:
+            facts["symbols no TU uses"] += 1
+            continue
+        facts["names used as data and as a function"] += e["both"]
+        if e["rank"] == 2 or (e["rank"] == 0 and not e["plain"]):
+            continue
+        if e["refused"]:
+            facts[f"header symbols (rank {e['rank']}) a definition in their own dir's TUs refuses: {e['refused']}"] += 1
+        if e["fleet"]:
+            fleet[n, k] = True
+        else:
+            for m in range(e["rank"], 2):
+                head[m]["proto" if k == "func" else "data"] += 1
+    kf, uses, where, res = {}, {}, {}, []
+    for i, (name, only, arg, _) in enumerate(keys):
+        if only and only not in aliases:
+            continue
+        for a in aliases:
+            for r in recs[a]:
+                if name in r["names"] and (arg is None) == (r["kind"] == "data"):
+                    cs = [c for c, _ in G["tus"][a]]
+                    df = r["def"]
+                    own = {c for c in cs if df and df["file"] == c}
+                    uses.setdefault(i, set()).update((a, c) for c in {cs[x] for x in r["use_tus"]} | own)
+                    if df:
+                        where.setdefault(i, set()).add((df["file"], df["line"] - 1))
+        e = T.get((name, "data" if arg is None else "func"))
+        if e and e["use"] and e["plain"] and e["rank"] < 2:
+            kf.setdefault("header", {})[i] = (e["rank"], e["fleet"])
+    del recs
+    for c in sorted({c for a in aliases for c, _ in G["tus"][a]}):
+        raw = (REPO / c).read_bytes().decode("utf-8", "surrogateescape")
+
+        def look(n, k):
+            e = T.get((n, k))
+            return e and (c in e["use"], e["rank"], e["refused"])
+        n, new, _, groups, why = project_file(c, raw, look, G["picks"], True)
+        for i, (name, only, arg, _) in enumerate(keys):
+            if name in raw and (not only or only in aliases):
+                kf.setdefault("files", {})[i, c] = key_facts(c, raw, name, arg, groups, why, G["picks"])
+        res.append((c, n, new))
+    return d, votes, head, fleet, facts, kf, uses, where, res
+
+
+def _project_header(h):
+    raw = (REPO / h).read_bytes().decode("utf-8", "surrogateescape")
+    V = G["votes"].get(h, {})
+    n, new, _, groups, why = project_file(h, raw, lambda a, k: V.get((a, k)), G["picks"], False)
+    kf = {(i, h): key_facts(h, raw, name, arg, groups, why, G["picks"]) for i, (name, only, arg, _) in enumerate(G["keys"])
+          if name in raw and not only}
+    return h, n, new, kf
+
+
+def stage_keys(tus, ranges):
+    """Three keys the stage tasks will meet, each by one rule over cache/source_census; ties go to the smaller source name."""
+    src = REPO / "cache/source_census/sources.tsv"
+    rows = [l.split("\t") for l in cache_data.need(src, SOURCES_HOW).read_text().splitlines()[1:]]
+    alias_of = {c: a for a in sorted(tus, reverse=True) for c, _ in tus[a]}
+    casts = collections.defaultdict(list)
+    for l in cache_data.need(src.with_name("casts.tsv"), SOURCES_HOW).read_text().splitlines()[1:]:
+        f = l.split("\t")
+        if f[3] == "global" or f[0] == "ov_SC06":
+            casts[f[2]].append((f[0], f[-1]))
+    order = lambda r: (-int(r[4]), r[0])
+
+    def fresh(key, word):
+        for _, cite in casts[key]:
+            f, ln = cite.rsplit(":", 1)
+            L = (REPO / f).read_text(errors="surrogateescape").split("\n")
+            if int(ln) > len(L) or not re.search(rf"\b{word}\b", "\n".join(L[int(ln) - 1:int(ln) + 2])):
+                sys.exit(f"decl_census: cache/source_census is stale ({key} at {cite}); rebuild it: {SOURCES_HOW}")
+    out = []
+    for r in sorted((r for r in rows if r[1] == "global" and r[2] == "ov_SC03"), key=order):
+        name, b = r[0].lstrip("&").split("@")
+        a = load_syms(b).get(name) if b in ranges else None
+        if a is not None and in_ranges(ranges[b], a):
+            fresh(r[0], name)
+            out.append((name, b, None, f"the most cast global an ov_SC03 binary owns ({r[4]} casts)"))
+            break
+    for r in sorted((r for r in rows if r[1] == "param" and r[2] == "ov_SC06" and r[0].count(":") == 2), key=order):
+        f, fn, p = r[0].split(":")
+        if f not in alias_of:
+            continue
+        m = re.search(rf"^[^\n;=]*\b{fn}\s*\(([^)]*)\)\s*\{{", (REPO / f).read_text(errors="surrogateescape"), re.M)
+        names = [re.findall(r"\w+", x)[-1] for x in m.group(1).split(",")] if m else []
+        if p in names:
+            fresh(r[0], p)
+            out.append((fn, alias_of[f], names.index(p), f"the most cast parameter of an ov_SC06 function ({p}, {r[4]} casts)"))
+            break
+    main, span = load_syms("main"), fleet_spans(ranges)[0]
+    by = collections.Counter()
+    for k, v in casts.items():
+        name = k.lstrip("&").split("@")[0]
+        if name in main and in_ranges(span, main[name]):
+            by[name] += sum(reg.startswith("ov_SC") for reg, _ in v)
+    name, n = min(by.items(), key=lambda x: (-x[1], x[0]))
+    for k in [k for k in casts if k.lstrip("&").split("@")[0] == name]:
+        fresh(k, name)
+    out.append((name, None, None, f"the main global with the most casts in stage files ({n})"))
+    return out
+
+
+def load_copies():
+    recs = [r for r in map(json.loads, cache_data.need(REPO / "cache/census/share/copies.jsonl", COPIES_HOW).read_text().splitlines())
+            if r["kind"] == "copy"]
+    text = functools.lru_cache(None)(lambda f: (REPO / f).read_text(errors="surrogateescape").split("\n") if (REPO / f).is_file() else [])
+    for r in recs:
+        L = text(r["tu"])
+        if len(L) < r["end"] or "(" not in L[r["line"] - 1] or L[r["line"] - 1].rstrip().endswith(";") or "}" not in L[r["end"] - 1]:
+            sys.exit(f"decl_census: cache/census/share/copies.jsonl is stale ({r['tu']}:{r['line']}); rebuild it: {COPIES_HOW}")
+    return recs
+
+
+def project(jobs, out_dir):
+    """Writes projection.txt and projection.json beside the census they are derived from."""
+    out = REPO / out_dir
+    fi = json.loads(cache_data.need(out / "files.json", CENSUS_HOW).read_text())
+    G["symbols"] = cache_data.need(out / "symbols.jsonl", CENSUS_HOW)
+    G["cache"] = out / "cache"
+    aliases, _ = sc.fleet_and_dirs()
+    tus, files = load_tus(aliases), source_files()
+    ctx = multiprocessing.get_context("fork")
+    with concurrent.futures.ProcessPoolExecutor(jobs, mp_context=ctx) as ex:
+        same = sources_sha1(ex, files) == fi.get("sources_sha1")
+    if not same or {a: [c for c, _ in v] for a, v in tus.items()} != fi["tus"]:
+        sys.exit(f"decl_census: {out_dir} is stale (src/, include/ or build/src/*.d changed since); rebuild it: {CENSUS_HOW}")
+    copies = load_copies()
+    index, pos, last = {}, 0, None
+    with open(G["symbols"], "rb") as f:
+        for ln in f:
+            b = re.search(rb'"binary": "(\w+)"', ln).group(1).decode()
+            if b != last:
+                index[b] = [pos, pos]
+                last = b
+            pos += len(ln)
+            index[b][1] = pos
+    dirs = collections.defaultdict(list)
+    for a in aliases:
+        dirs[posixpath.dirname(tus[a][0][0])].append(a)
+    keys = T22_KEYS + stage_keys(tus, load_ranges(aliases))
+    G.update(tus=tus, index=index, headers=fi["headers"], dirs=dict(dirs), picks=pick_copies(copies), keys=keys, canon=canon_env())
+    tot = collections.defaultdict(collections.Counter)                  # (region, state) -> counts
+    per_tu = collections.defaultdict(list)                              # (region, state) -> declaration lines per .c
+    votes, fleet, facts, hdr_of, files_of = {}, set(), collections.Counter(), {}, {}
+    uses, where, newh = collections.defaultdict(set), collections.defaultdict(set), collections.Counter()
+
+    def add(rel, n, new):
+        reg = region_of_file(rel)
+        side = "c" if rel.endswith(".c") else "h"
+        for (st, what), v in n.items():
+            tot[reg, st][what] += v
+            if what in ("kind data", "kind proto"):
+                tot[reg, st][f"decl lines in .{side}"] += v
+        for (st, what), v in new.items():
+            tot["shared", st]["new shared headers: " + what] += v
+            if what.startswith("kind "):
+                tot["shared", st][what] += v
+                if what in ("kind data", "kind proto"):
+                    tot["shared", st]["decl lines in .h"] += v
+        if side == "c":
+            for st in STATES:
+                per_tu[reg, st].append(n[st, "kind data"] + n[st, "kind proto"])
+    with concurrent.futures.ProcessPoolExecutor(jobs, mp_context=ctx) as ex:
+        for i, (d, vs, head, fl, fa, kf, us, wh, res) in enumerate(ex.map(_project_dir, sorted(dirs)), 1):
+            reg = region_of_file(d + "/x.c")
+            for (h, n, k), (u, rank, no) in vs.items():
+                e = votes.setdefault(h, {}).get((n, k), (False, 0, None))
+                votes[h][n, k] = (e[0] or u, max(e[1], rank if u else 0), "no" if u and "no" in (no, e[2]) else e[2] or (no if u else None))
+            for st in STATES[1:]:
+                for k, v in head[MODE[st]].items():
+                    tot[reg, st]["kind " + k] += v
+                    tot[reg, st]["header decl lines"] += v
+                for k, v in FRAME.items():
+                    tot[reg, st]["kind " + k] += v
+                tot[reg, st]["projected headers"] += 1
+            fleet |= set(fl)
+            facts.update(fa)
+            for i_, v in kf.get("header", {}).items():
+                hdr_of.setdefault(i_, {})[d] = v
+            files_of.update(kf.get("files", {}))
+            for i_, v in us.items():
+                uses[i_] |= v
+            for i_, v in wh.items():
+                where[i_] |= v
+            for rel, n, new in res:
+                add(rel, n, new)
+            if i % 10 == 0 or i == len(dirs):
+                print(f"PROGRESS: dirs {i}/{len(dirs)}", file=sys.stderr, flush=True)
+        for st in STATES[1:]:
+            c = tot["shared", st]
+            for _, k in fleet:
+                c["kind " + ("proto" if k == "func" else "data")] += 1
+                c["header decl lines"] += 1
+            for k, v in FRAME.items():
+                c["kind " + k] += v
+            c["projected headers"] += 1
+    G["votes"] = votes
+    hs = [f for f in files if f.endswith(".h") and f.startswith("src/")]
+    with concurrent.futures.ProcessPoolExecutor(jobs, mp_context=ctx) as ex:
+        for h, n, new, kf in ex.map(_project_header, hs, chunksize=32):
+            add(h, n, new)
+            files_of.update(kf)
+    gone_of = {st: {(r[3], tu) for tu, v in G["picks"].get(st, {}).items() for r in v} for st in STATES}
+    for h, tu in {(r["h"], r["tu"]) for r in copies}:
+        for st in STATES:
+            tot[region_of_file(tu), st]["private copies"] += (h, tu) not in gone_of[st]
+    raw_nl = sum((REPO / f).read_bytes().count(b"\n") for f in files if f.startswith("src/"))
+    cost = [key_cost(i, k, tus, hdr_of.get(i, {}), files_of, uses[i], where[i]) for i, k in enumerate(keys)]
+    txt, ok = projection_text(tot, per_tu, facts, raw_nl, cost, len(fleet), sum(map(len, tus.values())))
+    (out / "projection.txt").write_text(txt)
+    (out / "projection.json").write_text(json.dumps(dict(
+        regions={r: {st: dict(tot[r, st]) for st in STATES} for r in REGIONS + ["shared"]}, facts=dict(facts), keys=cost), sort_keys=True, indent=1) + "\n")
+    print(txt, end="")
+    return 0 if ok else 1
+
+
+def key_cost(i, key, tus, hdr, files_of, uses, where):
+    """The files a retype of one key writes and the objects its check rebuilds, per state (the rule is in projection.txt)."""
+    name, only, arg, why = key
+    p = subprocess.run(["grep", "-rlwE", "--include=*.c", "--include=*.h", name, "src", "include"], cwd=REPO, capture_output=True, text=True)
+    row = dict(name=name, binary=only, arg=arg, why=why, fold_files=len(p.stdout.split()), narrowed=len(uses), states={})
+    for st in STATES:
+        pk = G["picks"].get(st, {})
+        dec = {f for (k, f), v in files_of.items() if k == i and v[st][0]}
+        cast = {f for (k, f), v in files_of.items() if k == i and v[st][1]}
+        defs, new = set(), set()
+        for f, ln in where:
+            hit = [r[3] for r in pk.get(f, []) if r[0] <= ln <= r[1]]
+            new.update(hit)
+            defs.update(() if hit else {f})
+        heads = {d for d, (rank, fl) in hdr.items() if st != "now" and not fl and rank <= MODE[st]}
+        fleet = st != "now" and any(fl for _, fl in hdr.values())
+        w = dec | cast | defs
+        hold = {tu for tu, v in pk.items() if any(r[3] in new for r in v)}
+        reb = sum(1 for v in tus.values() for c, deps in v if fleet or posixpath.dirname(c) in heads or c in hold or not w.isdisjoint(deps))
+        row["states"][st] = dict(written=len(w) + len(heads) + fleet + len(new), declare=len(dec), cast=len(cast), define=len(defs) + len(new),
+                                 dir_headers=len(heads), fleet_header=int(fleet), rebuilt=reb)
+    return row
+
+
+def projection_text(tot, per_tu, facts, raw_nl, cost, n_fleet, n_obj):
+    """(text, every check closes)."""
+    regs, L, ok = REGIONS + ["shared"], [], True
+    T = {st: sum((tot[r, st] for r in regs), collections.Counter()) for st in STATES}
+    lines = lambda c: sum(c["kind " + k] for k in KINDS)
+    med = lambda v: sorted(v)[(len(v) - 1) // 2] if v else 0
+    L.append("decl_census --project: src/ now, with the declarations in headers, and with the private copies shared (a PROJECTION: nothing was compiled)")
+    L.append("states: headers-stay = disagreeing symbols stay in the files that use them; headers-settled = " + ", ".join(sorted(SETTLED)) + " settled in the header too;")
+    L.append("  dedupe-low = headers-stay + the classes whose every other copy is same-text or type-only, no declaration conflict; dedupe-high = headers-settled + every such copy")
+    L.append("blank rule: a run of blank lines a removed declaration stood in or beside becomes one blank line; `blank collapsed` is its whole effect")
+    L.append("region = where the file is; a source dir's projected header counts in its region, the fleet header and new shared bodies in `shared`")
+    for st in STATES:
+        L.append(f"\n[{st}] lines = " + " + ".join(KINDS) + " | declaration lines: in .c, in shared bodies' .h, in projected headers | per .c: median, max | private copies")
+        for r in regs + ["total"]:
+            c = T[st] if r == "total" else tot[r, st]
+            v = [x for q in regs for x in per_tu[q, st]] if r == "total" else per_tu[r, st]
+            L.append(f"  {r:9} {lines(c):8} = " + " + ".join(str(c["kind " + k]) for k in KINDS) + f" | {c['decl lines in .c']} {c['decl lines in .h']} "
+                     f"{c['header decl lines']} | {med(v)} {max(v, default=0)} | {c['private copies']}")
+            if c["kind data"] + c["kind proto"] != c["decl lines in .c"] + c["decl lines in .h"] + c["header decl lines"]:
+                ok = False
+                L.append("    DOES NOT CLOSE: declaration lines by place")
+    now = lines(T["now"])
+    L.append(f"\nnow: {now} lines; `wc -l` over src/ counts {raw_nl} newlines, so {now - raw_nl} file(s) end without one")
+    L.append("\nBRIDGE from `now`, whole tree")
+    W = ["why unused", "why moved", "why disagree", "why label", "why held", "why unmatched"]
+    for st in STATES[1:]:
+        c = T[st]
+        copy = sum(c["copy lines " + k] for k in KINDS)
+        copyd = c["copy lines data"] + c["copy lines proto"]
+        new = sum(c["new shared headers: kind " + k] for k in KINDS)
+        frame = c["projected headers"] * sum(FRAME.values())
+        got = now - c["why unused"] - c["why moved"] - c["other lines inside gone declarations"] - c["collapsed"] - copy + c["includes"] + c["header decl lines"] + frame + new
+        L.append(f"  {st}: {now} - unused {c['why unused']} - moved {c['why moved']} - lines inside them {c['other lines inside gone declarations']} - blank collapsed "
+                 f"{c['collapsed']} - deduped copies {copy} + include lines {c['includes']} + header declarations {c['header decl lines']} + header frames {frame} "
+                 f"({c['projected headers']} headers) + new shared bodies {new} ({c['new shared headers: files']} files) = {got}{'' if got == lines(c) else ' DOES NOT CLOSE'}")
+        ok &= got == lines(c)
+        d = T["now"]["kind data"] + T["now"]["kind proto"]
+        s = sum(c[w] for w in W) + copyd
+        L.append(f"    declaration lines now {d} = " + " + ".join(f"{w[4:]} {c[w]}" for w in W) + f" + in deduped copies {copyd}{'' if s == d else ' DOES NOT CLOSE'}"
+                 f"; block-scope lines {T['now']['block']} -> {c['block']}")
+        ok &= s == d and not c["why unmatched"]
+        no, kr = c["refused no"], c["refused kr-only"]
+        L.append(f"    RANGE: of the moved lines, {no} name a symbol whose definition in the same dir has another type, {kr} one with a K&R definition. If those stay in their files: "
+                 f"{lines(c) + no} lines (the first), {lines(c) + no + kr} (both); per-file declaration lines in .c and .h {c['decl lines in .c'] + c['decl lines in .h'] + no} / "
+                 f"{c['decl lines in .c'] + c['decl lines in .h'] + no + kr}")
+    L.append(f"fleet header: {n_fleet} symbols. FACTS (summed over source dirs): " + "; ".join(f"{k} {v}" for k, v in sorted(facts.items())))
+    L.append("  disagree = the symbol has no one type in a binary that uses it there; label = a used `__asm__` label declaration (its local name is the file's own);")
+    L.append("  held = could go, but other text stands on the line; unmatched must be 0")
+    L.append("ASSUMED, not measured here: an unused declaration can go without changing bytes; a header declaration meets no conflicting definition in its TUs (RANGE: what")
+    L.append("  that costs, their header lines left in, so slightly high); one header line per symbol; a header's types are visible where it is included; a TU gains one #include line; a type-only copy compiles from one text")
+    L.append(f"\nRETYPE COST per key ({n_obj} objects in all). written = files that declare it + files that cast it (a parameter: a call passing a cast there) + its C definition's file, each file once;")
+    L.append("  rebuilt = objects whose .d closure holds a written file, the projected headers included; uses = objects that use or define it (the least a check can compile);")
+    L.append("  tokens = restruct._fold_files today: files holding the name at all")
+    for k in cost:
+        L.append(f"  {k['name']}{'' if k['arg'] is None else ' argument ' + str(k['arg'])}{' in ' + k['binary'] if k['binary'] else ''} -- {k['why']}: tokens {k['fold_files']}, uses {k['narrowed']}")
+        for st in STATES:
+            s = k["states"][st]
+            up = s["rebuilt"] - k["states"]["now"]["rebuilt"]
+            L.append(f"    {st:15} written {s['written']:5} (declare {s['declare']}, cast {s['cast']}, define {s['define']}, dir headers {s['dir_headers']}, fleet header "
+                     f"{s['fleet_header']}) | rebuilt {s['rebuilt']}" + (f" (RAISED by {up})" if up > 0 else ""))
+    return "\n".join(L) + "\n", ok
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -1353,6 +1985,71 @@ extern s32 idlist();
     eq("casts", {k: A(k)["cast_tus"] for k in ("arr", "wide", "tab")}, {"arr": [0], "wide": [0], "tab": []})
     eq("SHARED_FN definition", (A("func_bound")["def"]["file"], A("func_bound")["def_agrees"]), ("src/shared/body.h", "no"))
     eq("other", causes_of([(("p", ("b", "s32", ""), ""), False, False, False), (("f", None, ("b", "s32", "")), False, False, False)], False), ["other"])
+    # --project: a twin pair P and Q over one source dir, a header body.h
+    def rec(names, cls, use, kind="data", cause=None, hdrs=(), dfn=None, agrees=None, alias=0):
+        return dict(names=names, kind=kind, use_tus=use, file_scope=2, block_scope=0, alias_decls=alias, types=[dict(headers=list(hdrs))],
+                    def_agrees=agrees, **{"class": cls, "def": dfn}, **({"cause": cause} if cause else {}))
+    tus = {a: [("src/P/a.c", ["src/P/a.c", "src/shared/body.h"]), ("src/P/b.c", ["src/P/b.c"])] for a in "PQ"}
+    recs = [rec(["used"], "binary", [0]), rec(["idle"], "binary", [1]), rec(["fight"], "disagree", [0], cause="block-scope"), rec(["fleet_one"], "shared", [0]),
+            rec(["wave"], "disagree", [0], cause="wave-type"), rec(["f_no"], "binary", [0], "func", dfn=dict(file="src/P/a.c", line=9), agrees="no"),
+            rec(["both"], "binary", [0]), rec(["both"], "binary", [0], "func"), rec(["lab"], "binary", [0], alias=2)]
+    T = dir_table({"P": recs, "Q": recs}, tus)
+    raw = """#include "common.h"
+
+extern s32 idle;
+
+extern s32 used; // note
+
+extern u8 fight;
+extern s32 fleet_one, wave;
+extern s32 x_lab __asm__("lab");
+extern s32 f_no(s32,
+                s32);
+s32 g(void) { extern s32 used; return used; }
+
+s32 copied(s32 a)
+{
+    extern u8 fight;
+    return a;
+}
+/* end */
+"""
+    look = lambda n_, k: T.get((n_, k)) and ("src/P/a.c" in T[n_, k]["use"], T[n_, k]["rank"], T[n_, k]["refused"])
+    picks = {s_: {"src/P/a.c": [(13, 17, 3, "h1", True)]} for s_ in ("dedupe-low", "dedupe-high")}
+    cnt, new, kinds, groups, why = project_file("src/P/a.c", raw, look, picks, True)
+    total = lambda c, st: sum(v for (a, w), v in c.items() if a == st and w.startswith("kind "))
+    eq("kinds of the lines", kinds, ["preproc", "blank", "data", "blank", "data", "blank", "data", "data", "data", "proto", "proto", "code", "blank", "code", "code", "data", "code", "code", "comment"])
+    eq("kinds sum to the lines", total(cnt, "now"), raw.count("\n"))
+    eq("an unused one goes, a used disagreeing one, a label and a line with other text stay", [why[0][i] for i in range(len(groups))],
+       ["unused", "moved", "disagree", "disagree", "label", "moved", "held", "disagree"])
+    eq("a settled cause goes to the header", [why[1][i] for i in range(4)], ["unused", "moved", "disagree", "moved"])
+    # headers-stay: 19 lines - 2 unused/moved data - 2 prototype lines - 2 blanks of the run they leave + 1 include
+    eq("lines after, blank run collapsed", (total(cnt, "headers-stay"), cnt["headers-stay", "collapsed"], cnt["headers-stay", "includes"]), (14, 2, 1))
+    eq("a refused prototype is counted", cnt["headers-stay", "refused no"], 2)
+    eq("a deduped copy becomes its include lines", (total(cnt, "dedupe-low"), cnt["dedupe-low", "includes"], total(new, "dedupe-low")), (12, 4, 6))
+    eq("same name as data and function: neither goes to a header", (T["both", "data"]["rank"], T["both", "func"]["rank"]), (2, 2))
+    G.update(dirs={"src/P": ["P", "Q"]}, tus=tus, headers=["src/shared/body.h"], picks={}, canon={})
+    cp = lambda h, tu, ref, v, conf=(): dict(h=h, tu=tu, line=1, end=3, flags=["E"], is_reference=ref, strict=v, member=v, decl_conflicts=list(conf))
+    pk = pick_copies([cp("a", "1", True, "same-text"), cp("a", "2", False, "type-only"), cp("b", "1", True, "same-text"), cp("b", "3", False, "differs"),
+                      cp("c", "4", True, "same-text"), cp("c", "5", False, "type-only", [1])])
+    eq("copies picked", [{t: [r[3] for r in v] for t, v in pk[s_].items()} for s_ in ("dedupe-low", "dedupe-high")], [{"1": ["a"], "2": ["a"]}, {"1": ["a"], "2": ["a"], "4": ["c"], "5": ["c"]}])
+    eq("a cast argument", [arg_cast("f(a, (s32 *)b); g((s32)a)", *x) for x in (("f", 1), ("f", 0), ("g", 0))], [True, False, True])
+    import tempfile
+    with tempfile.TemporaryDirectory(dir=REPO / "cache") as td:          # the worker itself: a twin pair gives one table, one header, each file once
+        root, repo = pathlib.Path(td), globals()["REPO"]
+        for f, tx in (("src/P/a.c", raw), ("src/P/b.c", "extern s32 idle;\ns32 h(void) { return idle; }\n")):
+            (root / f).parent.mkdir(parents=True, exist_ok=True)
+            (root / f).write_text(tx)
+        body = "".join(json.dumps(dict(r, binary=a)) + "\n" for a in "PQ" for r in recs)
+        (root / "s.jsonl").write_text(body)
+        G.update(symbols=root / "s.jsonl", index={"P": (0, len(body) // 2), "Q": (len(body) // 2, len(body))}, keys=[])
+        globals()["REPO"] = root
+        try:
+            d, votes, head, fl, facts, _, _, _, res = _project_dir("src/P")
+        finally:
+            globals()["REPO"] = repo
+    eq("a twin pair writes one header, each file once", (dict(head[0]), dict(head[1]), sorted(fl), [r[0] for r in res]),
+       ({"data": 2, "proto": 1}, {"data": 3, "proto": 1}, [("fleet_one", "data")], ["src/P/a.c", "src/P/b.c"]))
     for b in bad:
         print("FAIL " + b)
     print(f"decl_census selftest: {n[0] - len(bad)}/{n[0]} ok")
@@ -1365,11 +2062,14 @@ def main():
     ap.add_argument("--out-dir", default=OUT_DIR_DEFAULT)
     ap.add_argument("--binary", metavar="B", help="print one binary's records of the last census")
     ap.add_argument("--selftest", action="store_true")
+    ap.add_argument("--project", action="store_true", help="project src/ lines and retype cost after the header move and the dedupe")
     a = ap.parse_args()
     if a.selftest:
         return selftest()
     if a.binary:
         return print_binary(a.binary, a.out_dir)
+    if a.project:
+        return project(a.j, a.out_dir)
     return run(a.j, a.out_dir)
 
 
