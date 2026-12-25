@@ -1,0 +1,2 @@
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c:func_80181668:a0	member:extD.kSC03_007_80181668
+src/ov_SC03_023/ov_SC03_023_jr_8017AE2C.c:func_8017DF1C:a0	member:extD.kSC03_023_8017DF1C

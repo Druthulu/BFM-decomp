@@ -1,0 +1,164 @@
+source	parent	cite
+guess_g_ObjectTable@shared/ov	Unkstruct_800B5CB8	stays: judged Unkstruct_801202A0 but unsafe (cast indexed / dereferenced: the view's size counts) | the actor pool itself (guess_g_ObjectTable 0x801202A0, src/shared/ov/func_8014A238.h:5-10; C0624)
+src/800.c:func_8001C1E4:a0	Unkstruct_8001C9D0	src/800.c func_8001C1E4: model record init (func_8001C9D0 / GsCOORDINATE2 at +0x30, src/800.c:8130-8160; c1 model group)
+src/800.c:func_8001C2C4:a0	Unkstruct_8001C9D0	src/800.c func_8001C2C4: model record init (func_8001C9D0 / GsCOORDINATE2 at +0x30, src/800.c:8130-8160; c1 model group)
+src/800.c:func_8001C810:a0	Unkstruct_8001C9D0	src/800.c func_8001C810: model record init (func_8001C9D0 / GsCOORDINATE2 at +0x30, src/800.c:8130-8160; c1 model group)
+src/800.c:func_8001CB00:a0	Unkstruct_800B5BD8	src/800.c func_8001CB00: sprite record setter/init (src/800.c:8585-8761, C0624; c1 sprite group)
+src/800.c:func_8001CB6C:a0	Unkstruct_800B5BD8	src/800.c func_8001CB6C: sprite record setter/init (src/800.c:8585-8761, C0624; c1 sprite group)
+src/800.c:func_8001CBDC:a0	Unkstruct_800B5BD8	src/800.c func_8001CBDC: sprite record setter/init (src/800.c:8585-8761, C0624; c1 sprite group)
+src/800.c:func_8001CC3C:a0	Unkstruct_800B5BD8	src/800.c func_8001CC3C: sprite record setter/init (src/800.c:8585-8761, C0624; c1 sprite group)
+src/800.c:func_8001CCA0:a0	Unkstruct_800B5BD8	src/800.c func_8001CCA0: sprite record setter/init (src/800.c:8585-8761, C0624; c1 sprite group)
+src/800.c:func_8001CD04:a0	Unkstruct_800B5BD8	src/800.c func_8001CD04: sprite record setter/init (src/800.c:8585-8761, C0624; c1 sprite group)
+src/800.c:func_8001CDE8:a0	Unkstruct_800B5BD8	src/800.c func_8001CDE8: sprite record setter/init (src/800.c:8585-8761, C0624; c1 sprite group)
+src/800.c:func_8001CE28:a0	Unkstruct_800B5BD8	src/800.c func_8001CE28: sprite record setter/init (src/800.c:8585-8761, C0624; c1 sprite group)
+src/800.c:func_8001CE68:a0	Unkstruct_800B5BD8	src/800.c func_8001CE68: sprite record setter/init (src/800.c:8585-8761, C0624; c1 sprite group)
+src/800.c:func_8001CEC0:a0	Unkstruct_800B5BD8	src/800.c func_8001CEC0: sprite record setter/init (src/800.c:8585-8761, C0624; c1 sprite group)
+src/800.c:func_8001CF00:s0	Unkstruct_800B5BD8	src/800.c func_8001CF00: sprite record setter/init (src/800.c:8585-8761, C0624; c1 sprite group)
+src/800.c:func_8001CF48:a0	Unkstruct_800B5BD8	src/800.c func_8001CF48: sprite record setter/init (src/800.c:8585-8761, C0624; c1 sprite group)
+src/800.c:func_8001D0E8:arg0	Unkstruct_800B5CB8	ambiguous: max +0x2a 28:2s 2a:2u [src/800.c:8837]
+src/800.c:func_800242D0:arg1	Unkstruct_800B5CB8	ambiguous: max +0x0 0:2u [src/800.c:13772]
+src/800.c:func_8002A04C:a0	Unkstruct_800B5CB8	ambiguous: max +0x78 78:4s [src/800.c:17121]
+src/800.c:func_8002A520:arg0	Unkstruct_801202A0	reads +0xc8 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/800.c:17386] member:extB.kMAIN_func_8002A520
+src/800.c:guess_InitModelObject:a0	Unkstruct_8001C9D0	src/800.c guess_InitModelObject: model record init (func_8001C9D0 / GsCOORDINATE2 at +0x30, src/800.c:8130-8160; c1 model group)
+src/800.c:guess_InitObjectKind6:a0	Unkstruct_800B5BD8	src/800.c guess_InitObjectKind6: sprite record setter/init (src/800.c:8585-8761, C0624; c1 sprite group)
+src/shared/multi/cls_ac6da29da753.h:SHARED_FN:v1	Unkstruct_800B5CB8	ambiguous: max +0x1c 14:4s 1c:4s [src/shared/multi/cls_ac6da29da753.h:12]
+src/shared/ov/cls_01aff3bded90.h:SHARED_FN:arg0	Unkstruct_801202A0	reads +0x100 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_01aff3bded90.h:6] member:extD.kcls_01aff3bded90
+src/shared/ov/cls_01c30e83e58d.h:SHARED_FN:a0	Unkstruct_800B5CB8	stays: judged Unkstruct_801202A0 but unsafe (cast indexed / dereferenced: the view's size counts) | reads +0xfc >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_01c30e83e58d.h:11]
+src/shared/ov/cls_01f5b7361985.h:SHARED_FN:arg0	Unkstruct_800B5CB8	ambiguous: max +0x2 2:2s [src/shared/ov/cls_01f5b7361985.h:4]
+src/shared/ov/cls_033644294f53.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0xfc >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_033644294f53.h:11]
+src/shared/ov/cls_0427f0d9f47c.h:SHARED_FN:v1	Unkstruct_801202A0	reads +0xfc >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_0427f0d9f47c.h:7]
+src/shared/ov/cls_04438baedb1f.h:SHARED_FN:arg0	Unkstruct_800B5CB8	ambiguous: max +0x2 2:2s [src/shared/ov/cls_04438baedb1f.h:4]
+src/shared/ov/cls_078b92a94665.h:SHARED_FN:param_1	Unkstruct_800B5CB8	ambiguous: max +0x2 2:2s [src/shared/ov/cls_078b92a94665.h:12]
+src/shared/ov/cls_080dbaa70c6f.h:SHARED_FN:sp0	Unkstruct_801202A0	reads +0xfe >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_080dbaa70c6f.h:9]
+src/shared/ov/cls_085da4b59da4.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0xcc >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_085da4b59da4.h:6] member:extB.kcls_085da4b59da4
+src/shared/ov/cls_085da4b59da4.h:SHARED_FN:t	Unkstruct_801202A0	reads +0xfc >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_085da4b59da4.h:11]
+src/shared/ov/cls_08c5824beac9.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0xfe >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_08c5824beac9.h:5] member:extA.kcls_08c5824beac9
+src/shared/ov/cls_0903a3255436.h:SHARED_FN:a0	Unkstruct_801202A0	u16 at +0x6 (actor position integer half; render records keep an s32 flags word at +0x4, c1 (1)/(5)) [src/shared/ov/cls_0903a3255436.h:7]
+src/shared/ov/cls_09ffd28b5c78.h:SHARED_FN:obj	Unkstruct_801202A0	u16 at +0x6 (actor position integer half; render records keep an s32 flags word at +0x4, c1 (1)/(5)) [src/shared/ov/cls_09ffd28b5c78.h:22]
+src/shared/ov/cls_09ffd28b5c78.h:SHARED_FN:self	Unkstruct_800B5CB8	ambiguous: max +0x20 20:4s [src/shared/ov/cls_09ffd28b5c78.h:11]
+src/shared/ov/cls_09ffd28b5c78.h:SHARED_FN:target	Unkstruct_801202A0	u16 at +0x6 (actor position integer half; render records keep an s32 flags word at +0x4, c1 (1)/(5)) [src/shared/ov/cls_09ffd28b5c78.h:32]
+src/shared/ov/cls_0b021a360555.h:SHARED_FN:param_1	Unkstruct_801202A0	reads +0x106 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_0b021a360555.h:10] member:extC.kcls_0b021a360555 member:extD.kcls_0b021a360555
+src/shared/ov/cls_0bd19ed9d5ec.h:SHARED_FN:s0	Unkstruct_800B5CB8	ambiguous: max +0x2 2:2s [src/shared/ov/cls_0bd19ed9d5ec.h:5]
+src/shared/ov/cls_129ffc19bd73.h:SHARED_FN:obj	Unkstruct_800B5CB8	ambiguous: max +0x2e 2e:2u [src/shared/ov/cls_129ffc19bd73.h:33]
+src/shared/ov/cls_129ffc19bd73.h:SHARED_FN:param_1	Unkstruct_801202A0	reads +0xdc >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_129ffc19bd73.h:13]
+src/shared/ov/cls_1437b04571a0.h:SHARED_FN:a0	Unkstruct_801202A0	+0x76 width 2 is no leaf of the model record's GsCOORDINATE2 at +0x30 (src/800.c:8139-8158) and lies past the 0x38 sprite: the actor slot [src/shared/ov/cls_1437b04571a0.h:4]
+src/shared/ov/cls_18dbf2c0dc17.h:SHARED_FN:a0	Unkstruct_801202A0	+0x64 width 4 is no leaf of the model record's GsCOORDINATE2 at +0x30 (src/800.c:8139-8158) and lies past the 0x38 sprite: the actor slot [src/shared/ov/cls_18dbf2c0dc17.h:9]
+src/shared/ov/cls_18dbf2c0dc17.h:SHARED_FN:deref	Unkstruct_800B5CB8	ambiguous: max +0x12 12:2u [src/shared/ov/cls_18dbf2c0dc17.h:11]
+src/shared/ov/cls_18dbf2c0dc17.h:SHARED_FN:ptr_at_20	Unkstruct_800B5CB8	ambiguous: max +0x12 12:2u [src/shared/ov/cls_18dbf2c0dc17.h:15]
+src/shared/ov/cls_18dbf2c0dc17.h:SHARED_FN:val_at_64	Unkstruct_800B5CB8	ambiguous: max +0x20 20:4s [src/shared/ov/cls_18dbf2c0dc17.h:10]
+src/shared/ov/cls_1a85f2f150a6.h:SHARED_FN:v1	Unkstruct_801202A0	reads +0xd0 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_1a85f2f150a6.h:15] member:extB.kcls_1a85f2f150a6
+src/shared/ov/cls_1a8a4f21da67.h:SHARED_FN:s0	Unkstruct_800B5CB8	ambiguous: max +0x2c a:2u 2c:2u [src/shared/ov/cls_1a8a4f21da67.h:11]
+src/shared/ov/cls_1a8ff18bfb76.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0xfe >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_1a8ff18bfb76.h:26]
+src/shared/ov/cls_1ffadb9a164c.h:SHARED_FN:p	Unkstruct_801202A0	reads +0xb0 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_1ffadb9a164c.h:10] member:extB.kcls_1ffadb9a164c
+src/shared/ov/cls_21267b84115c.h:SHARED_FN:param_1	Unkstruct_801202A0	reads +0xd0 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_21267b84115c.h:4] member:extB.kcls_21267b84115c
+src/shared/ov/cls_2247371b3759.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x20 20:4s [src/shared/ov/cls_2247371b3759.h:7]
+src/shared/ov/cls_24b770e3f65a.h:SHARED_FN:arg0	Unkstruct_801202A0	reads +0x102 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_24b770e3f65a.h:4] member:extD.kcls_24b770e3f65a
+src/shared/ov/cls_290930e82a15.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0xcc >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_290930e82a15.h:4] member:extB.kcls_290930e82a15
+src/shared/ov/cls_290930e82a15.h:SHARED_FN:obj	Unkstruct_800B5CB8	ambiguous: max +0xc 8:2u a:2u c:2u [src/shared/ov/cls_290930e82a15.h:9]
+src/shared/ov/cls_2a1ec7174e64.h:SHARED_FN:s0	Unkstruct_801202A0	+0x5e width 1 is no leaf of the model record's GsCOORDINATE2 at +0x30 (src/800.c:8139-8158) and lies past the 0x38 sprite: the actor slot [src/shared/ov/cls_2a1ec7174e64.h:5]
+src/shared/ov/cls_2aa3141a1408.h:SHARED_FN:p	Unkstruct_801202A0	p walks guess_g_ObjectTable by 0x10C (src/shared/ov/cls_2aa3141a1408.h:12; the actor pool, C0624)
+src/shared/ov/cls_2bf2dadd09e0.h:SHARED_FN:v1	Unkstruct_801202A0	reads +0x108 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_2bf2dadd09e0.h:9] member:extD.kcls_2bf2dadd09e0
+src/shared/ov/cls_2c2e2dc6e51a.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x1c 2:2s 1c:4s [src/shared/ov/cls_2c2e2dc6e51a.h:5]
+src/shared/ov/cls_2c2e2dc6e51a.h:SHARED_FN:p	Unkstruct_800B5CB8	ambiguous: max +0x12 12:2u [src/shared/ov/cls_2c2e2dc6e51a.h:7]
+src/shared/ov/cls_31a29cf9a909.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x62 1c:4s 20:4s 5c:2u 62:2u [src/shared/ov/cls_31a29cf9a909.h:10]
+src/shared/ov/cls_31a29cf9a909.h:SHARED_FN:ptr	Unkstruct_800B5CB8	ambiguous: max +0x10 10:2u [src/shared/ov/cls_31a29cf9a909.h:14]
+src/shared/ov/cls_31ddb999e7a3.h:SHARED_FN:param_1	Unkstruct_801202A0	+0x64 width 4 is no leaf of the model record's GsCOORDINATE2 at +0x30 (src/800.c:8139-8158) and lies past the 0x38 sprite: the actor slot [src/shared/ov/cls_31ddb999e7a3.h:6]
+src/shared/ov/cls_327120cd0bd6.h:SHARED_FN:arg0	Unkstruct_801202A0	reads +0xcc >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_327120cd0bd6.h:5] member:extB.kcls_327120cd0bd6
+src/shared/ov/cls_327120cd0bd6.h:SHARED_FN:v1	Unkstruct_800B5CB8	ambiguous: max +0xc 8:2u a:2u c:2u [src/shared/ov/cls_327120cd0bd6.h:7]
+src/shared/ov/cls_37037f1f36de.h:SHARED_FN:sp0	Unkstruct_801202A0	reads +0xfe >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_37037f1f36de.h:7]
+src/shared/ov/cls_3709b7156207.h:SHARED_FN:p	Unkstruct_801202A0	p walks guess_g_ObjectTable by 0x10C (src/shared/ov/cls_3709b7156207.h:12; the actor pool, C0624)
+src/shared/ov/cls_3a6db20a6c4a.h:SHARED_FN:p	Unkstruct_800B5CB8	ambiguous: max +0x1c 2:2s 1c:4s [src/shared/ov/cls_3a6db20a6c4a.h:6]
+src/shared/ov/cls_3aa0211c9ea3.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x5c 5c:2u [src/shared/ov/cls_3aa0211c9ea3.h:4]
+src/shared/ov/cls_3dd0811a95cb.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x1c 2:2s 1c:4s [src/shared/ov/cls_3dd0811a95cb.h:5]
+src/shared/ov/cls_3dd0811a95cb.h:SHARED_FN:p	Unkstruct_800B5CB8	ambiguous: max +0x12 12:2u [src/shared/ov/cls_3dd0811a95cb.h:7]
+src/shared/ov/cls_3e816e5996ee.h:SHARED_FN:arg0	Unkstruct_800B5CB8	ambiguous: max +0x1c 2:2s 1c:4s [src/shared/ov/cls_3e816e5996ee.h:8]
+src/shared/ov/cls_3f9d7f354551.h:SHARED_FN:a0	Unkstruct_801202A0	u16 at +0x6 (actor position integer half; render records keep an s32 flags word at +0x4, c1 (1)/(5)) [src/shared/ov/cls_3f9d7f354551.h:7]
+src/shared/ov/cls_3fc5c998a0a2.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0xdc >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_3fc5c998a0a2.h:3]
+src/shared/ov/cls_4105883f012a.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0x98 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_4105883f012a.h:4]
+src/shared/ov/cls_4242396421c0.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x2 2:2s [src/shared/ov/cls_4242396421c0.h:4]
+src/shared/ov/cls_435526158d52.h:SHARED_FN:arg0	Unkstruct_801202A0	reads +0x108 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_435526158d52.h:4] member:extD.kcls_435526158d52
+src/shared/ov/cls_4523b23ef61f.h:SHARED_FN:arg0	Unkstruct_801202A0	+0x64 width 4 is no leaf of the model record's GsCOORDINATE2 at +0x30 (src/800.c:8139-8158) and lies past the 0x38 sprite: the actor slot [src/shared/ov/cls_4523b23ef61f.h:9]
+src/shared/ov/cls_4523b23ef61f.h:SHARED_FN:p	Unkstruct_801202A0	+0x64 width 4 is no leaf of the model record's GsCOORDINATE2 at +0x30 (src/800.c:8139-8158) and lies past the 0x38 sprite: the actor slot [src/shared/ov/cls_4523b23ef61f.h:9]
+src/shared/ov/cls_471b093346ac.h:SHARED_FN:v1	Unkstruct_801202A0	u16 at +0x6 (actor position integer half; render records keep an s32 flags word at +0x4, c1 (1)/(5)) [src/shared/ov/cls_471b093346ac.h:9]
+src/shared/ov/cls_4771362e4429.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x20 1c:4s 20:4s [src/shared/ov/cls_4771362e4429.h:6]
+src/shared/ov/cls_488528b703db.h:SHARED_FN:arg0	Unkstruct_801202A0	reads +0xaa >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_488528b703db.h:13] member:extB.kcls_488528b703db
+src/shared/ov/cls_49ba2ea054e2.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0xfc >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_49ba2ea054e2.h:3]
+src/shared/ov/cls_53f78442410d.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x5c 2:2s 1c:4s 5c:2u [src/shared/ov/cls_53f78442410d.h:3]
+src/shared/ov/cls_587b84554397.h:SHARED_FN:arg0	Unkstruct_801202A0	reads +0x10a >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_587b84554397.h:8]
+src/shared/ov/cls_5a24360045e6.h:SHARED_FN:a0	Unkstruct_801202A0	u16 at +0x6 (actor position integer half; render records keep an s32 flags word at +0x4, c1 (1)/(5)) [src/shared/ov/cls_5a24360045e6.h:11]
+src/shared/ov/cls_5b02b43a4a05.h:SHARED_FN:param_1	Unkstruct_800B5CB8	ambiguous: max +0x48 20:4s 48:4s [src/shared/ov/cls_5b02b43a4a05.h:4]
+src/shared/ov/cls_5c7a3349dbaf.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0xfe >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_5c7a3349dbaf.h:3]
+src/shared/ov/cls_5e8384473cfa.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x1c 14:4s 1c:4s [src/shared/ov/cls_5e8384473cfa.h:5]
+src/shared/ov/cls_60540aa768e1.h:SHARED_FN:arg0	Unkstruct_800B5CB8	ambiguous: max +0x30 14:4s 1c:4s 20:4s 30:4s [src/shared/ov/cls_60540aa768e1.h:8]
+src/shared/ov/cls_60540aa768e1.h:SHARED_FN:obj	Unkstruct_800B5CB8	ambiguous: max +0x1a 18:2u 1a:2u [src/shared/ov/cls_60540aa768e1.h:13]
+src/shared/ov/cls_6283fd0b43b5.h:SHARED_FN:result	Unkstruct_801202A0	u16 at +0x6 (actor position integer half; render records keep an s32 flags word at +0x4, c1 (1)/(5)) [src/shared/ov/cls_6283fd0b43b5.h:9]
+src/shared/ov/cls_62ffa82e5d5f.h:SHARED_FN:s0	Unkstruct_801202A0	reads +0x100 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_62ffa82e5d5f.h:12] member:extD.kcls_62ffa82e5d5f
+src/shared/ov/cls_640487f29081.h:SHARED_FN:rec	Unkstruct_801202A0	reads +0x104 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_640487f29081.h:14] member:extD.kcls_640487f29081
+src/shared/ov/cls_648a1a392d3c.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0xfe >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_648a1a392d3c.h:6]
+src/shared/ov/cls_67e86f007bee.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0x100 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_67e86f007bee.h:3] member:extD.kcls_67e86f007bee
+src/shared/ov/cls_68d72a52b3dc.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0x108 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_68d72a52b3dc.h:5] member:extD.kcls_68d72a52b3dc
+src/shared/ov/cls_6c15b4af06e8.h:SHARED_FN:s0	Unkstruct_800B5CB8	ambiguous: max +0x78 78:4s [src/shared/ov/cls_6c15b4af06e8.h:5]
+src/shared/ov/cls_6d2ffa14de65.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0x106 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_6d2ffa14de65.h:5] member:extD.kcls_6d2ffa14de65
+src/shared/ov/cls_6f0784d64fc8.h:SHARED_FN:v0	Unkstruct_800B5CB8	ambiguous: max +0x1a 18:2u 1a:2u [src/shared/ov/cls_6f0784d64fc8.h:7]
+src/shared/ov/cls_6f9410f401e1.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x20 20:4s [src/shared/ov/cls_6f9410f401e1.h:6]
+src/shared/ov/cls_71c351e41207.h:SHARED_FN:arg0	Unkstruct_800B5CB8	ambiguous: max +0x1c 1c:4s [src/shared/ov/cls_71c351e41207.h:5]
+src/shared/ov/cls_725f5619f306.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0xe8 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_725f5619f306.h:7] member:extC.kcls_725f5619f306
+src/shared/ov/cls_72ad176429c2.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x4 4:2s [src/shared/ov/cls_72ad176429c2.h:10]
+src/shared/ov/cls_765d1171e4fd.h:SHARED_FN:param_1	Unkstruct_801202A0	reads +0xfe >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_765d1171e4fd.h:10]
+src/shared/ov/cls_765d1171e4fd.h:SHARED_FN:result	Unkstruct_800B5CB8	ambiguous: max +0x34 14:4s 34:2u [src/shared/ov/cls_765d1171e4fd.h:14]
+src/shared/ov/cls_767c00373fe6.h:SHARED_FN:s0	Unkstruct_801202A0	u16 at +0x6 (actor position integer half; render records keep an s32 flags word at +0x4, c1 (1)/(5)) [src/shared/ov/cls_767c00373fe6.h:15]
+src/shared/ov/cls_76ea577800df.h:SHARED_FN:p	Unkstruct_800B5CB8	ambiguous: max +0x34 34:2u [src/shared/ov/cls_76ea577800df.h:5]
+src/shared/ov/cls_77b189b436d3.h:SHARED_FN:param_1	Unkstruct_800B5CB8	ambiguous: max +0x1c 14:4s 1c:4s [src/shared/ov/cls_77b189b436d3.h:7]
+src/shared/ov/cls_7922ef7a26b3.h:SHARED_FN:obj	Unkstruct_800B5CB8	ambiguous: max +0x10 10:2u [src/shared/ov/cls_7922ef7a26b3.h:10]
+src/shared/ov/cls_7922ef7a26b3.h:SHARED_FN:obj2	Unkstruct_800B5CB8	ambiguous: max +0x12 12:2u [src/shared/ov/cls_7922ef7a26b3.h:13]
+src/shared/ov/cls_7922ef7a26b3.h:SHARED_FN:param_1	Unkstruct_800B5CB8	ambiguous: max +0x20 2:2s 1c:4s 20:4s [src/shared/ov/cls_7922ef7a26b3.h:8]
+src/shared/ov/cls_7c7851413170.h:SHARED_FN:param_1	Unkstruct_800B5CB8	stays: judged Unkstruct_801202A0 but DIFF (->unk64 + k byte arithmetic scales on the parent's typed pointer; second attempt dropped it) | reads +0x108 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_7c7851413170.h:17] member:extD.kcls_7c7851413170
+src/shared/ov/cls_7d23846950fc.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0x102 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_7d23846950fc.h:6] member:extD.kcls_7d23846950fc
+src/shared/ov/cls_7de2e2a3e307.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0x98 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_7de2e2a3e307.h:4]
+src/shared/ov/cls_7e8d03210460.h:SHARED_FN:a0	Unkstruct_801202A0	u16 at +0x6 (actor position integer half; render records keep an s32 flags word at +0x4, c1 (1)/(5)) [src/shared/ov/cls_7e8d03210460.h:6]
+src/shared/ov/cls_7ea3b5cd62b6.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x68 2:2s 1c:4s 20:4s 68:4s [src/shared/ov/cls_7ea3b5cd62b6.h:9]
+src/shared/ov/cls_7ea3b5cd62b6.h:SHARED_FN:v1	Unkstruct_800B5CB8	ambiguous: max +0x1a 12:2u 18:2u 1a:2u [src/shared/ov/cls_7ea3b5cd62b6.h:15]
+src/shared/ov/cls_7fe9717f4274.h:SHARED_FN:a0	Unkstruct_801202A0	u16 at +0x6 (actor position integer half; render records keep an s32 flags word at +0x4, c1 (1)/(5)) [src/shared/ov/cls_7fe9717f4274.h:11]
+src/shared/ov/cls_87ca5746ac83.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x2 2:2s [src/shared/ov/cls_87ca5746ac83.h:10]
+src/shared/ov/cls_8826a7a3cc21.h:SHARED_FN:a1	Unkstruct_800B5CB8	ambiguous: max +0x1a 18:2u 1a:2u [src/shared/ov/cls_8826a7a3cc21.h:6]
+src/shared/ov/cls_8dd04c3ce13b.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0x102 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_8dd04c3ce13b.h:8] member:extD.kcls_8dd04c3ce13b
+src/shared/ov/cls_8fc6bdf01a89.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x34 2:2s 20:4s 34:2u [src/shared/ov/cls_8fc6bdf01a89.h:7]
+src/shared/ov/cls_8fc6bdf01a89.h:SHARED_FN:v1	Unkstruct_800B5CB8	ambiguous: max +0x1a 18:2u 1a:2u [src/shared/ov/cls_8fc6bdf01a89.h:11]
+src/shared/ov/cls_9212f2c13ba1.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0x100 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_9212f2c13ba1.h:20] member:extD.kcls_9212f2c13ba1
+src/shared/ov/cls_9456db750b3f.h:SHARED_FN:a0	Unkstruct_801202A0	u16 at +0x6 (actor position integer half; render records keep an s32 flags word at +0x4, c1 (1)/(5)) [src/shared/ov/cls_9456db750b3f.h:6]
+src/shared/ov/cls_95772dbd671a.h:SHARED_FN:q	Unkstruct_800B5BD8	q = actor +0x20 render record; u8 colour +0x24 clamped at 0x80 (src/shared/ov/cls_95772dbd671a.h:9-14): sprite colour (src/800.c:8758-8761); the model's +0x24 is an s32 TMD list
+src/shared/ov/cls_994388c8ff5f.h:SHARED_FN:arg0	Unkstruct_800B5CB8	ambiguous: max +0x20 20:4s [src/shared/ov/cls_994388c8ff5f.h:4]
+src/shared/ov/cls_9b9f6fec2556.h:SHARED_FN:obj	Unkstruct_801202A0	u16 at +0x6 (actor position integer half; render records keep an s32 flags word at +0x4, c1 (1)/(5)) [src/shared/ov/cls_9b9f6fec2556.h:19]
+src/shared/ov/cls_9eb60ab81a5f.h:SHARED_FN:sp0	Unkstruct_801202A0	reads +0xfe >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_9eb60ab81a5f.h:7]
+src/shared/ov/cls_9fdb6df26779.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0xfc >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_9fdb6df26779.h:4]
+src/shared/ov/cls_a3be4b9d8ed8.h:SHARED_FN:v1	Unkstruct_801202A0	reads +0xd0 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_a3be4b9d8ed8.h:5] member:extB.kcls_a3be4b9d8ed8
+src/shared/ov/cls_a43335e76e75.h:SHARED_FN:arg0	Unkstruct_801202A0	+0x70 width 2 is no leaf of the model record's GsCOORDINATE2 at +0x30 (src/800.c:8139-8158) and lies past the 0x38 sprite: the actor slot [src/shared/ov/cls_a43335e76e75.h:4]
+src/shared/ov/cls_a5af90662c87.h:SHARED_FN:s0	Unkstruct_800B5CB8	stays: judged Unkstruct_801202A0 but DIFF (->unk64 + k byte arithmetic scales on the parent's typed pointer; second attempt dropped it) | +0x64 width 4 is no leaf of the model record's GsCOORDINATE2 at +0x30 (src/800.c:8139-8158) and lies past the 0x38 sprite: the actor slot [src/shared/ov/cls_a5af90662c87.h:14]
+src/shared/ov/cls_a9cb371dedc3.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x2 2:2s [src/shared/ov/cls_a9cb371dedc3.h:27]
+src/shared/ov/cls_ae1124e6e4cc.h:SHARED_FN:a0	Unkstruct_801202A0	u16 at +0x6 (actor position integer half; render records keep an s32 flags word at +0x4, c1 (1)/(5)) [src/shared/ov/cls_ae1124e6e4cc.h:9] member:extA.kcls_ae1124e6e4cc
+src/shared/ov/cls_ae1124e6e4cc.h:SHARED_FN:s1	Unkstruct_800B5CB8	ambiguous: max +0x1a 10:2u 18:2u 1a:2u [src/shared/ov/cls_ae1124e6e4cc.h:13]
+src/shared/ov/cls_ae15a405313d.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0xa a:2u [src/shared/ov/cls_ae15a405313d.h:20]
+src/shared/ov/cls_b6ccd7c343f8.h:SHARED_FN:param_1	Unkstruct_801202A0	reads +0xe4 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_b6ccd7c343f8.h:10] member:extC.kcls_b6ccd7c343f8
+src/shared/ov/cls_bb092e2ab9f0.h:SHARED_FN:arg0	Unkstruct_801202A0	u16 at +0x6 (actor position integer half; render records keep an s32 flags word at +0x4, c1 (1)/(5)) [src/shared/ov/cls_bb092e2ab9f0.h:13]
+src/shared/ov/cls_bb3564308720.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x48 14:4s 48:4s [src/shared/ov/cls_bb3564308720.h:7]
+src/shared/ov/cls_c1e5e73bd257.h:SHARED_FN:arg0	Unkstruct_801202A0	u16 at +0x6 (actor position integer half; render records keep an s32 flags word at +0x4, c1 (1)/(5)) [src/shared/ov/cls_c1e5e73bd257.h:17]
+src/shared/ov/cls_c1eea362678d.h:SHARED_FN:arg0	Unkstruct_801202A0	reads +0x10a >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_c1eea362678d.h:7]
+src/shared/ov/cls_c3dd816e7740.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x2 2:2s [src/shared/ov/cls_c3dd816e7740.h:5]
+src/shared/ov/cls_c50592996110.h:SHARED_FN:v1	Unkstruct_801202A0	reads +0x10a >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_c50592996110.h:5]
+src/shared/ov/cls_c532870c3b43.h:SHARED_FN:arg0	Unkstruct_801202A0	+0x44 width 4 is no leaf of the model record's GsCOORDINATE2 at +0x30 (src/800.c:8139-8158) and lies past the 0x38 sprite: the actor slot [src/shared/ov/cls_c532870c3b43.h:4]
+src/shared/ov/cls_ccdec2e8d845.h:SHARED_FN:arg0	Unkstruct_801202A0	reads +0xc4 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_ccdec2e8d845.h:7] member:extB.kcls_ccdec2e8d845
+src/shared/ov/cls_ccdec2e8d845.h:SHARED_FN:p	Unkstruct_800B5CB8	ambiguous: max +0x10 10:2u [src/shared/ov/cls_ccdec2e8d845.h:22]
+src/shared/ov/cls_d47f0640740a.h:SHARED_FN:s0	Unkstruct_800B5CB8	stays: judged Unkstruct_801202A0 but unsafe (cast indexed / dereferenced: the view's size counts) | reads +0x100 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_d47f0640740a.h:10] member:extD.kcls_d47f0640740a
+src/shared/ov/cls_df850af5e2b2.h:SHARED_FN:param_1	Unkstruct_801202A0	reads +0x98 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_df850af5e2b2.h:5]
+src/shared/ov/cls_e12eb6ef6a85.h:SHARED_FN:p	Unkstruct_801202A0	p walks guess_g_ObjectTable by 0x10C (src/shared/ov/cls_e12eb6ef6a85.h:9; the actor pool, C0624)
+src/shared/ov/cls_e15e89635674.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0x98 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_e15e89635674.h:5]
+src/shared/ov/cls_e21d5c1a17d3.h:SHARED_FN:a0	Unkstruct_801202A0	reads +0x102 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_e21d5c1a17d3.h:9] member:extC.kcls_e21d5c1a17d3 member:extD.kcls_e21d5c1a17d3
+src/shared/ov/cls_e739d38ce0f8.h:SHARED_FN:q	Unkstruct_801202A0	u16 at +0x6 (actor position integer half; render records keep an s32 flags word at +0x4, c1 (1)/(5)) [src/shared/ov/cls_e739d38ce0f8.h:16]
+src/shared/ov/cls_ec4f27c4ceda.h:SHARED_FN:arg0	Unkstruct_801202A0	reads +0xcc >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_ec4f27c4ceda.h:5] member:extB.kcls_ec4f27c4ceda
+src/shared/ov/cls_eeb60d4631f0.h:SHARED_FN:p	Unkstruct_800B5CB8	ambiguous: max +0x12 12:2u [src/shared/ov/cls_eeb60d4631f0.h:4]
+src/shared/ov/cls_f04182b14800.h:SHARED_FN:arg0	Unkstruct_801202A0	+0x70 width 2 is no leaf of the model record's GsCOORDINATE2 at +0x30 (src/800.c:8139-8158) and lies past the 0x38 sprite: the actor slot [src/shared/ov/cls_f04182b14800.h:4]
+src/shared/ov/cls_f3ae3c3e3269.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x20 20:4s [src/shared/ov/cls_f3ae3c3e3269.h:11]
+src/shared/ov/cls_f6b5c26f40b2.h:SHARED_FN:a0	Unkstruct_801202A0	u16 at +0x6 (actor position integer half; render records keep an s32 flags word at +0x4, c1 (1)/(5)) [src/shared/ov/cls_f6b5c26f40b2.h:8]
+src/shared/ov/cls_fa8d6353b187.h:SHARED_FN:a0	Unkstruct_800B5CB8	ambiguous: max +0x20 20:4s [src/shared/ov/cls_fa8d6353b187.h:13]
+src/shared/ov/cls_fb4a8f5306bd.h:SHARED_FN:param_1	Unkstruct_801202A0	+0x70 width 2 is no leaf of the model record's GsCOORDINATE2 at +0x30 (src/800.c:8139-8158) and lies past the 0x38 sprite: the actor slot [src/shared/ov/cls_fb4a8f5306bd.h:11]
+src/shared/ov/cls_fed17b629198.h:SHARED_FN:param_1	Unkstruct_801202A0	reads +0xe4 >= 0x84: only the 0x10C actor slot (model 0x84, sprite 0x38; C0624) [src/shared/ov/cls_fed17b629198.h:5] member:extC.kcls_fed17b629198

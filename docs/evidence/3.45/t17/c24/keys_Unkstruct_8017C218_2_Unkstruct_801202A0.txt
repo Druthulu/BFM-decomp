@@ -1,0 +1,11 @@
+# T17.c24b: untraced keys absorb the actor at +0x0 (expert decision). Reinterpretation note: the holder +0x34 is the spawn a1
+# (func_80146AFC.h:14); kind 25 has two spawners, player sub-state handlers (+0x214/+0x216 dispatch) and the actor-script
+# word (cls_17211c2c3e65 via func_80178D40 call commands, func_80178D40__7a0f8b4c.h:98,470,505) (c14 notes:13-18); these 7
+# keys reach no traced spawner (c14 notes:45-49), so they take the actor reading; revisit if a trace reaches the player.
+src/md_MAIN_044/md_MAIN_044.c:func_800CDE04:q
+src/md_SC07_004/md_SC07_004.c:func_801AA9D4:a0
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c:func_80180C48:a0
+src/ov_SC04_011/ov_SC04_011_jr_8017AE2C.c:func_8017C218:obj
+src/ov_SC04_011/ov_SC04_011_jr_8017D494.c:func_801836D4:a1
+src/ov_SC05_001/ov_SC05_001_jr_8017BEBC.c:func_8017FE0C:p
+src/shared/multi/cls_de282f34e6b1.h:SHARED_FN:p

@@ -1,0 +1,3 @@
+src/ov_SC04_016/ov_SC04_016_jr_8017BEBC.c:func_8017DE80:param_1
+src/ov_SC04_016/ov_SC04_016_jr_8017F03C.c:func_8017F140:param_1	member:extD.kSC04_016_8017DCDC
+src/ov_SC06_018/ov_SC06_018_jr_80187AEC.c:func_8018AC58:s0	member:extD.kSC06_018_8018A61C

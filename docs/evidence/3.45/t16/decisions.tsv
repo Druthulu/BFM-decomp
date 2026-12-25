@@ -1,0 +1,133 @@
+do	judge	type	source	verdict	parent	offset	variant	target	confidence	why
+S	c1	Unkstruct_800B5CB8	actor-slot group: ov/md params, param-copies, ret-of, globals reading >=0x84 (~4.8k sources; split.py heuristic)	survivor	-	+0x0	-	-	med	per-source parents: rung T retype by source (c6)
+S	c1	Unkstruct_800B5CB8	sprite group: src/800.c func_8001CB00..func_8001CF48 a0, &D_800B5CB8, guess_AllocSpriteObject/func_800D21C4 returns, actor +0x20/+0xCC sprite pointers	absorb	Unkstruct_800B5BD8	+0x0	-	-	high	per-source parents: rung T retype by source (c6)
+S	c1	Unkstruct_800B5CB8	model group: src/800.c guess_InitModelObject a0 and siblings, guess_AllocModelObject returns, actor +0x20 model pointers	absorb	Unkstruct_8001C9D0	+0x0	-	-	med	per-source parents: rung T retype by source (c6)
+S	c1	Unkstruct_80126B58	&guess_g_PlayerActor@* and player-module params (ov_MAIN_012 801458E0..8016xxxx, md_MAIN_*)	survivor	-	+0x0	-	-	high	per-source parents: rung T retype by source (c6)
+S	c1	Unkstruct_80126B58	actor-param subset (actor slots cast as the player type, e.g. src/ov_SC03_092/ov_SC03_092_jr_8017AE2C.c:func_8017FC44:a0)	absorb	Unkstruct_801202A0	+0x0	-	-	med	per-source parents: rung T retype by source (c6)
+S	c1	Actor_80178D40	&guess_g_PlayerActor@* (134 global sources)	absorb	Unkstruct_80126B58	+0x0	-	-	high	per-source parents: rung T retype by source (c6)
+S	c1	Actor_80178D40	func_80178D40:arg0 (134 param sources; the text/event script interpreter)	absorb	Unkstruct_801202A0	+0x0	-	-	med	per-source parents: rung T retype by source (c6)
+A	c1	T68_8017FC44	src/ov_SC03_092/ov_SC03_092_jr_8017AE2C.c:func_8017FC44:a0	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+F	c1	Unkstruct_8018637C	src/ov_SC07_002/ov_SC07_002_jr_8017C8D0.c:func_8018637C:param_1	absorb	Unkstruct_80126B58	+0x0	-	-	med	absorb PLAYER +0x0 (offset != 0 or parent without a type: c6)
+A	c1	A801593E4	&guess_g_PlayerActor@* (134 global sources)	absorb	Unkstruct_80126B58	+0x0	-	-	high	absorb Unkstruct_80126B58 +0x0 offset
+A	c1	MainStruct	D_801270CC@ov_SC02_005	absorb	Unkstruct_801202A0	+0x0	ov_SC02_005 kind set up by func_801816FC (+0xB4..+0xE8 kind data)	-	med	absorb Unkstruct_801202A0 +0x0 variant ov_SC02_005 kind set up by func_801816FC (+0xB4..+0xE8 kind data)
+A	c1	Obj8018098C	src/ov_SC06_025/ov_SC06_025_jr_8017EEC4.c:4054 p=(Obj8018098C *)arg0 (no sources.tsv row)	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c1	S800D21C4	return of func_800D21C4 (src/resident/resident_jr_800D128C.c:1218; 1371 files declare it)	absorb	Unkstruct_800B5BD8	+0x0	-	-	high	absorb Unkstruct_800B5BD8 +0x0 offset
+A	c1	S80131E00	func_80131E00:a0 (engine segment, 1773 files)	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c1	Sub8017EBC4	src/ov_SC06_029/ov_SC06_029_jr_8017C954.c:3949 sp = guess_AllocModelObject()	absorb	Unkstruct_8001C9D0	+0x0	-	-	high	absorb Unkstruct_8001C9D0 +0x0 offset
+A	c1	Unkstruct_8017C294_4	src/shared/ov/cls_29f8286ddb37.h:SHARED_FN:a0	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c1	Unkstruct_8017D994	func_8017D994:a0 (ov_SC04_000/007), func_8017DCB0:a0 (SC04_005), func_8017E558:a0 (SC05_001); one body	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c1	Unkstruct_8017DB10	func_8017DB10:a0 (ov_SC03_095), func_8017F01C:a0 (ov_SC03_096)	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c1	Unkstruct_8017E228	src/ov_SC03_124/ov_SC03_124_jr_8017AE2C.c:func_8017E228:s0	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c1	Unkstruct_8017E7D0	func_8017E7D0:a0 (ov_SC05_007), cls_e25412c649dc.h:arg0	absorb	Unkstruct_801202A0	+0x0	ov_SC05_007 kind owning cls_e25412c649dc (+0xAA kind counter)	-	med	absorb Unkstruct_801202A0 +0x0 variant ov_SC05_007 kind owning cls_e25412c649dc (+0xAA kind counter)
+A	c1	Unkstruct_8017F4E4_2	src/ov_SC07_001/ov_SC07_001_jr_8017BEBC.c:func_8017F4E4:a0	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c2	Unkstruct_8017F584	*	absorb	Unkstruct_801202A0	+0x0	ov_SC03_011:func_8017F584	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC03_011:func_8017F584
+A	c2	Unkstruct_8017F998	*	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c2	Unkstruct_8017F9D4	*	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c2	Unkstruct_8017FBE8_3	*	absorb	Unkstruct_801202A0	+0x0	ov_SC06_018:func_8017FBE8	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC06_018:func_8017FBE8
+A	c2	Unkstruct_8017FDDC	*	absorb	Unkstruct_801202A0	+0x0	ov_SC06_008:func_8017FDDC,ov_SC06_010:func_80182290,ov_SC06_022:func_8018CA44,ov_SC06_032:func_8018C8D4	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC06_008:func_8017FDDC,ov_SC06_010:func_80182290,ov_SC06_022:func_8018CA44,ov_SC06_032:func_8018C8D4
+A	c2	Unkstruct_8017FF18	*	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c2	Unkstruct_8018001C	*	absorb	Unkstruct_801202A0	+0x0	-	-	med	absorb Unkstruct_801202A0 +0x0 offset
+A	c2	Unkstruct_80180200_3	*	absorb	Unkstruct_801202A0	+0x0	ov_SC07_000:func_80180200	-	med	absorb Unkstruct_801202A0 +0x0 variant ov_SC07_000:func_80180200
+A	c2	Unkstruct_801802A0	*	absorb	Unkstruct_801202A0	+0x0	ov_SC06_006:func_801802A0	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC06_006:func_801802A0
+A	c2	Unkstruct_801805D4_2	*	absorb	Unkstruct_801202A0	+0x0	ov_SC07_006:func_801805D4,ov_SC07_006:func_80181924	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC07_006:func_801805D4,ov_SC07_006:func_80181924
+A	c2	Unkstruct_80180A30	*	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c2	Unkstruct_80180C44	*	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c2	Unkstruct_80180D4C_2	*	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c2	Unkstruct_80180E58	*	absorb	Unkstruct_801202A0	+0x0	ov_SC05_003:func_80180E58	-	med	absorb Unkstruct_801202A0 +0x0 variant ov_SC05_003:func_80180E58
+A	c2	Unkstruct_80180EE0_2	*	absorb	Unkstruct_801202A0	+0x0	ov_SC06_022:func_80180EE0	-	med	absorb Unkstruct_801202A0 +0x0 variant ov_SC06_022:func_80180EE0
+A	c2	Unkstruct_80180F60	*	absorb	Unkstruct_801202A0	+0x0	ov_SC05_005:func_80180F60	-	med	absorb Unkstruct_801202A0 +0x0 variant ov_SC05_005:func_80180F60
+A	c2	Unkstruct_8018111C	*	absorb	Unkstruct_801202A0	+0x0	ov_SC05_003:func_8018111C	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC05_003:func_8018111C
+A	c2	Unkstruct_801815AC	*	absorb	Unkstruct_801202A0	+0x0	ov_SC03_002:func_801815AC	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC03_002:func_801815AC
+A	c2	Unkstruct_801816F0	*	absorb	Unkstruct_801202A0	+0x0	ov_SC03_002:func_801816F0	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC03_002:func_801816F0
+A	c2	Unkstruct_80181B24	*	absorb	Unkstruct_801202A0	+0x0	-	-	med	absorb Unkstruct_801202A0 +0x0 offset
+A	c2	Unkstruct_80181BE8	*	absorb	Unkstruct_801202A0	+0x0	ov_SC02_005:func_80181BE8	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC02_005:func_80181BE8
+A	c2	Unkstruct_80182588	*	absorb	Unkstruct_801202A0	+0x0	ov_SC06_032:func_80182588	-	med	absorb Unkstruct_801202A0 +0x0 variant ov_SC06_032:func_80182588
+A	c2	Unkstruct_801828D8	*	absorb	Unkstruct_801202A0	+0x0	ov_SC02_005:func_801828D8	-	med	absorb Unkstruct_801202A0 +0x0 variant ov_SC02_005:func_801828D8
+A	c2	Unkstruct_801833B8	*	absorb	Unkstruct_801202A0	+0x0	ov_SC06_024:func_801833B8	-	med	absorb Unkstruct_801202A0 +0x0 variant ov_SC06_024:func_801833B8
+A	c2	Unkstruct_801845A0	*	absorb	Unkstruct_801202A0	+0x0	ov_SC01_084:func_801845A0	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC01_084:func_801845A0
+A	c2	Unkstruct_801851A8	*	absorb	Unkstruct_801202A0	+0x0	ov_SC03_089:func_801851A8	-	med	absorb Unkstruct_801202A0 +0x0 variant ov_SC03_089:func_801851A8
+A	c2	Unkstruct_80185878	*	absorb	Unkstruct_801202A0	+0x0	ov_SC06_022:func_80185878,ov_SC06_024:func_80187D50	-	med	absorb Unkstruct_801202A0 +0x0 variant ov_SC06_022:func_80185878,ov_SC06_024:func_80187D50
+A	c2	Unkstruct_80186ADC	*	absorb	Unkstruct_801202A0	+0x0	ov_SC02_005:func_80186ADC	-	med	absorb Unkstruct_801202A0 +0x0 variant ov_SC02_005:func_80186ADC
+A	c2	Unkstruct_80187768	*	absorb	Unkstruct_801202A0	+0x0	ov_SC02_005:func_80187768	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC02_005:func_80187768
+A	c2	Unkstruct_8018791C	*	absorb	Unkstruct_801202A0	+0x0	ov_SC02_005:func_8018791C	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC02_005:func_8018791C
+A	c2	Unkstruct_801881F4	*	absorb	Unkstruct_801202A0	+0x0	ov_SC02_005:func_801881F4	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC02_005:func_801881F4
+A	c2	Unkstruct_8018951C	*	absorb	Unkstruct_801202A0	+0x0	ov_SC02_011:func_8018951C	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC02_011:func_8018951C
+A	c2	Unkstruct_8018AD9C_3	*	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c2	Unkstruct_8018AF9C_2	*	absorb	Unkstruct_800B5BD8	+0x0	-	-	high	absorb Unkstruct_800B5BD8 +0x0 offset
+A	c2	Unkstruct_8018EDB0_2	*	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c2	Unkstruct_8018EF1C	*	absorb	Unkstruct_801202A0	+0x0	ov_SC06_024:func_8018EF1C,ov_SC06_033:func_80190574	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC06_024:func_8018EF1C,ov_SC06_033:func_80190574
+A	c2	Unkstruct_8018F060_2	*	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c2	Unkstruct_801A13A0	*	absorb	Unkstruct_801202A0	+0x0	md_SC07_003:func_801A13A0	-	high	absorb Unkstruct_801202A0 +0x0 variant md_SC07_003:func_801A13A0
+A	c2	Unkstruct_801A16BC	*	absorb	Unkstruct_801202A0	+0x0	md_SC07_003:func_801A16BC	-	high	absorb Unkstruct_801202A0 +0x0 variant md_SC07_003:func_801A16BC
+A	c2	Unkstruct_801A3BCC_3	*	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+S	c3	M8_801312D0	src/ov_SC01_000/ov_SC01_000_jr_8012ACE0.c:func_801312D0:param_2	fold	-	-	-	SVECTOR	med	per-source parents: rung T retype by source (c6)
+S	c3	M8_801312D0	src/md_SC07_003/md_SC07_003.c:func_801A3490:*(s32 *)(linked + 0x20) + 0x10	absorb	Unkstruct_800B5BD8	+0x10	-	-	med	per-source parents: rung T retype by source (c6)
+A	c3	Ent83178	src/ov_SC02_011/ov_SC02_011_jr_80183178.c:func_80183178:s0	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c3	Unkstruct_8017FF6C	*	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c3	Unkstruct_80181864_3	src/ov_SC03_116/ov_SC03_116_jr_8017AE2C.c:func_80181864:a0	absorb	Unkstruct_801202A0	+0x0	ov_SC03_116:func_80181618	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC03_116:func_80181618
+A	c3	Unkstruct_8017EC90	src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c:func_8017EC90:p	absorb	Unkstruct_801202A0	+0x0	ov_SC03_007:func_8017E3C0	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC03_007:func_8017E3C0
+F	c3	Unkstruct_8018F060	src/ov_SC06_018/ov_SC06_018_jr_80187AEC.c:func_8018F060:pkt	fold	-	-	-	SVECTOR	med	fold SVECTOR (c6)
+A	c3	Unkstruct_801807CC	src/ov_SC04_011/ov_SC04_011_jr_8017D494.c:func_801807CC:obj	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+S	c3	Blk16_8018A8B8	&D_800A5E88@ov_SC02_026	survivor	-	-	-	GsF_LIGHT	high	per-source parents: rung T retype by source (c6)
+S	c3	Blk16_8018A8B8	src/shared/ov/func_8012EA90.h:func_8012EA90:iVar4	absorb	Unkstruct_8001C9D0	+0x34	-	MATRIX	high	per-source parents: rung T retype by source (c6)
+S	c3	Blk16_8018A8B8	src/800.c:func_800141AC:a1	fold	-	-	-	VECTOR	high	per-source parents: rung T retype by source (c6)
+S	c3	Blk16_8018A8B8	&D_801C611C@ov_SC01_084	refuse	-	-	-	-	low	per-source parents: rung T retype by source (c6)
+F	c3	Blk164	*	fold	-	-	-	Unkstruct_80126948	high	fold Unkstruct_80126948 (c6)
+F	c3	Blk6C_80184CB0	*	fold	-	-	-	Rec_8017C738[9]	high	fold Rec_8017C738[9] (c6)
+H	c3	Unkstruct_80185920_2	src/ov_SC05_010/ov_SC05_010_jr_8018473C.c:func_80185920:a1	absorb	Unkstruct_800B5BD8	+0x0	-	-	med	actor+0x20 render object: sprite vs model record not proven by the kind's init (med)
+H	c3	Unkstruct_8017F344_2	src/ov_SC01_080/ov_SC01_080_jr_8017AE2C.c:func_8017F344:temp_a0	absorb	Unkstruct_800B5BD8	+0x0	-	-	med	actor+0x20 render object: sprite vs model record not proven by the kind's init (med)
+A	c3	Unkstruct_8017F56C	*	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+H	c3	Unkstruct_80182AC0_3	src/ov_SC05_010/ov_SC05_010_jr_80181CDC.c:func_80182AC0:q	absorb	Unkstruct_800B5BD8	+0x0	-	-	med	actor+0x20 render object: sprite vs model record not proven by the kind's init (med)
+H	c3	Unkstruct_801883FC	*	absorb	Unkstruct_800B5BD8	+0x0	-	-	med	actor+0x20 render object: sprite vs model record not proven by the kind's init (med)
+A	c3	Ent34	*	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c3	Owner_8012ACE0_8012ACE0	*	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c3	Unkstruct_8017F190	*	absorb	Unkstruct_801202A0	+0x0	-	-	med	absorb Unkstruct_801202A0 +0x0 offset
+A	c3	Unkstruct_8017EC6C_2	src/ov_SC07_010/ov_SC07_010_jr_8017AE2C.c:func_8017EC6C:arg0	absorb	Unkstruct_801202A0	+0x0	ov_SC07_010:func_8017EC6C	-	med	absorb Unkstruct_801202A0 +0x0 variant ov_SC07_010:func_8017EC6C
+A	c3	Unkstruct_80186178_2	src/ov_SC02_005/ov_SC02_005_jr_80185E80.c:func_80188A10:r	absorb	Unkstruct_801202A0	+0x0	ov_SC02_005:func_80188A10	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC02_005:func_80188A10
+A	c3	Unkstruct_8017DA20_2	*	absorb	Unkstruct_800B5BD8	+0x0	-	-	high	absorb Unkstruct_800B5BD8 +0x0 offset
+A	c3	Unkstruct_80186A88	src/ov_SC03_028/ov_SC03_028_jr_80185C14.c:func_80186A88:s0	absorb	Unkstruct_801202A0	+0x0	-	-	high	absorb Unkstruct_801202A0 +0x0 offset
+A	c3	D_801EC450_t	D_801EC450@ov_SC03_028	absorb	Unkstruct_801202A0	+0x0	ov_SC03_028:func_80182780	-	high	absorb Unkstruct_801202A0 +0x0 variant ov_SC03_028:func_80182780
+V	c3	Unkstruct_8001FC08	src/800.c:func_8001FC08:sp5	survivor	-	-	-	GsDOBJ5	high	survivor row (c6)
+V	c3	Unkstruct_8017EBCC_2	src/ov_SC03_117/ov_SC03_117_jr_8017E6EC.c:func_8017EBCC:q	survivor	-	-	-	-	med	survivor row (c6)
+H	c3	Unkstruct_8017CFBC_2	*	absorb	Unkstruct_800B5BD8	+0x0	-	-	med	actor+0x20 render object: sprite vs model record not proven by the kind's init (med)
+H	c3	Unkstruct_8017FEA8_2	src/ov_SC03_096/ov_SC03_096_jr_8017BEBC.c:func_8017FEA8:v1	absorb	Unkstruct_800B5BD8	+0x0	-	-	med	actor+0x20 render object: sprite vs model record not proven by the kind's init (med)
+A	c3	Unkstruct_80183100	src/ov_SC05_017/ov_SC05_017_jr_80182A74.c:func_80183100:p2	absorb	Unkstruct_801202A0	+0x0	-	-	med	absorb Unkstruct_801202A0 +0x0 offset
+H	c3	Unkstruct_8017EA88_2	*	absorb	Unkstruct_800B5BD8	+0x0	-	-	med	actor+0x20 render object: sprite vs model record not proven by the kind's init (med)
+V	c3	Unkstruct_8018364C	src/ov_SC03_105/ov_SC03_105_jr_80181C84.c:func_8018364C:ret	survivor	-	-	-	-	med	survivor row (c6)
+A	c3	Unkstruct_8017E070	*	absorb	Unkstruct_8011DB30	+0x0	-	-	high	absorb Unkstruct_8011DB30 +0x0 offset
+A	c4	Obj_801AD068	src/md_SC07_004/md_SC07_004.c:func_801AD068:arg0	absorb	Unkstruct_801202A0	+0x0	md_SC07_004:func_801AD068	-	high	absorb Unkstruct_801202A0 +0x0 variant md_SC07_004:func_801AD068
+F	c4	Blk12	*	absorb	Blk2DC	+0x2D0	-	-	high	absorb Blk2DC +0x2D0 (offset != 0 or parent without a type: c6)
+A	c4	Unkstruct_800CAF84	*	absorb	Unkstruct_8011D030	+0x0	md_MAIN_016:func_800CAF28	-	high	absorb Unkstruct_8011D030 +0x0 variant md_MAIN_016:func_800CAF28
+A	c4	Unkstruct_800CB068	*	absorb	Unkstruct_80126B58	+0x0	-	-	high	absorb Unkstruct_80126B58 +0x0 offset
+V	c4	Blk16_956C	*	survivor	-	-	-	-	med	survivor row (c6)
+A	c4	Unkstruct_800CB5DC_2	*	absorb	Unkstruct_800B5BD8	+0x0	kind 5 (func_8001CD50; D_8006351C[5]=func_800215F4)	-	high	absorb Unkstruct_800B5BD8 +0x0 variant kind 5 (func_8001CD50; D_8006351C[5]=func_800215F4)
+A	c4	Unkstruct_8016DF5C_5	*	absorb	Unkstruct_800B5BD8	+0x0	kind 5 (func_8001CD50; D_8006351C[5]=func_800215F4)	-	high	absorb Unkstruct_800B5BD8 +0x0 variant kind 5 (func_8001CD50; D_8006351C[5]=func_800215F4)
+A	c4	Unkstruct_80182EF8	*	absorb	Unkstruct_801202A0	+0x0	actor type 0x14	-	high	absorb Unkstruct_801202A0 +0x0 variant actor type 0x14
+F	c4	Unkstruct_8017D040	*	fold	-	-	-	Ent8018DE64	high	fold Ent8018DE64 (c6)
+F	c4	Unkstruct_8017BF50	*	fold	-	-	-	MATRIX	high	fold MATRIX (c6)
+S	c4	Unkstruct_80186DDC_2	src/ov_SC03_105/ov_SC03_105_jr_80186DDC.c:func_80186DDC:t2	absorb	Unkstruct_801202A0	+0x0	-	-	med	per-source parents: rung T retype by source (c6)
+S	c4	Unkstruct_80186DDC_2	src/ov_SC03_105/ov_SC03_105_jr_80186DDC.c:func_80186DDC:tbl	absorb	guess_g_RenderWork	+0x0	-	-	high	per-source parents: rung T retype by source (c6)
+A	c4	Unkstruct_801831A8_2	*	absorb	Unkstruct_8001C9D0	+0x0	-	-	high	absorb Unkstruct_8001C9D0 +0x0 offset
+S	c4	Unkstruct_80181224	src/ov_SC05_005/ov_SC05_005_jr_8017D898.c:func_80181224:a1	absorb	Unkstruct_801202A0	+0x0	-	-	med	per-source parents: rung T retype by source (c6)
+S	c4	Unkstruct_80181224	src/ov_SC05_005/ov_SC05_005_jr_8017D898.c:func_80181224:a1@+0x20	refuse	-	-	-	-	low	per-source parents: rung T retype by source (c6)
+A	c4	Unkstruct_80181184	*	absorb	Unkstruct_8011DB30	+0x0	FX type 0x22 (ov_SC04_003/005 spawn)	-	high	absorb Unkstruct_8011DB30 +0x0 variant FX type 0x22 (ov_SC04_003/005 spawn)
+S	c4	Unkstruct_800CB098	src/md_MAIN_025/md_MAIN_025.c:func_800CBBA0:ret	absorb	POOL68	+0x0	type 0x27 (md_MAIN_025)	-	med	per-source parents: rung T retype by source (c6)
+S	c4	Unkstruct_800CB098	*v1 (md_MAIN_045 func_800CCF28, md_MAIN_046 func_800CDA14)	absorb	POOL68	+0x0	types 0x10 / 0x13	-	med	per-source parents: rung T retype by source (c6)
+A	c4	Unkstruct_801813BC_2	*	absorb	Unkstruct_801202A0	+0x0	-	-	med	absorb Unkstruct_801202A0 +0x0 offset
+A	c4	Unkstruct_800CAF94	*	absorb	Unkstruct_8011D030	+0x0	md_MAIN_021:func_800CAF94	-	high	absorb Unkstruct_8011D030 +0x0 variant md_MAIN_021:func_800CAF94
+F	c4	Unkstruct_80181918	*	absorb	Unkstruct_8011DB30	+0x0	FX type 0x1B ov_SC01_080:func_8018155C	-	med	absorb FX38 +0x0 (offset != 0 or parent without a type: c6)
+A	c4	Unkstruct_80180610	*	absorb	Unkstruct_80126B58	+0x0	-	-	high	absorb Unkstruct_80126B58 +0x0 offset
+A	c4	Unkstruct_8001DA34	*	absorb	Unkstruct_800B5BD8	+0x0	kind 2 (D_8006351C[2]=func_8001DA34)	-	high	absorb Unkstruct_800B5BD8 +0x0 variant kind 2 (D_8006351C[2]=func_8001DA34)
+F	c4	PG4_80189340	*	fold	-	-	-	POLY_G4	med	fold POLY_G4 (c6)
+A	c4	Unkstruct_8017FC34	*	absorb	Unkstruct_801202A0	+0x0	actor type 0x205 (spawned by func_80143C74)	-	high	absorb Unkstruct_801202A0 +0x0 variant actor type 0x205 (spawned by func_80143C74)
+F	c4	Unkstruct_800CBB38	*	fold	-	-	-	PrimX	med	fold PrimX (c6)
+F	c4	Mat32	*	fold	-	-	-	MATRIX	high	fold MATRIX (c6)
+V	c4	Unkstruct_801AE990	*	survivor	-	-	-	-	med	survivor row (c6)
+V	c4	Unkstruct_8018234C	*	survivor	-	-	-	-	high	survivor row (c6)
+A	c4	Unkstruct_80180850	*	absorb	Unkstruct_800B5BD8	+0x0	kind 3 (func_8012913C attaches via func_8001CC3C)	-	high	absorb Unkstruct_800B5BD8 +0x0 variant kind 3 (func_8012913C attaches via func_8001CC3C)
+A	c4	Unkstruct_801807DC_2	*	absorb	Unkstruct_801202A0	+0x0	-	-	med	absorb Unkstruct_801202A0 +0x0 offset
+H	c4	Unkstruct_80184178_2	*	absorb	Unkstruct_800B5BD8	+0x0	-	-	med	actor+0x20 render object: sprite vs model record not proven by the kind's init (med)
+S	c4	Unkstruct_8017F368	*	fold	-	-	-	POLY_G4	med	per-source parents: rung T retype by source (c6)
+S	c4	Unkstruct_8017F368	*tail	fold	-	-	-	POLY_F4	med	per-source parents: rung T retype by source (c6)
+A	c4	Unkstruct_801AA9D4	*	absorb	Unkstruct_8011DB30	+0x0	FX type 0x71 (md_SC07_004:func_801AA9D4)	-	high	absorb Unkstruct_8011DB30 +0x0 variant FX type 0x71 (md_SC07_004:func_801AA9D4)
+V	c4	Unkstruct_801813E8_2	*	survivor	-	-	-	-	med	survivor row (c6)

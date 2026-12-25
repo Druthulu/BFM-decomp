@@ -1,0 +1,5 @@
+src/ov_SC02_011/ov_SC02_011_jr_80188E3C.c:func_8018BC10:param_1	member:extD.kSC02_011_8018BFBC
+src/ov_SC02_017/ov_SC02_017_jr_80186C64.c:func_80188050:param_1	member:extD.kSC02_011_8018BFBC
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c:func_8018AED4:param_1	member:extD.kSC02_011_8018BFBC
+src/ov_SC03_007/ov_SC03_007_jr_8017AE2C.c:func_8017E4C8:param_1	member:extD.kSC03_007_8017E0B4
+src/ov_SC03_007/ov_SC03_007_jr_80181F94.c:func_80182214:param_1	member:extD.kSC03_007_801827CC

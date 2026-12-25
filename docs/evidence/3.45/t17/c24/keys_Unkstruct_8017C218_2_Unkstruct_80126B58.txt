@@ -1,0 +1,9 @@
+# T17.c24b: player holders (c14 notes:13-14; kinds 25/26 spawned from player sub-state handlers) + md_MAIN_044 v1 (c14 med)
+src/md_MAIN_044/md_MAIN_044.c:func_800CDBA8:v1
+src/ov_SC02_000/ov_SC02_000_jr_8017AE2C.c:func_8017C218:obj
+src/ov_SC03_089/ov_SC03_089_jr_8017AE2C.c:func_8017C218:obj
+src/ov_SC03_090/ov_SC03_090_jr_8017AE2C.c:func_8017C218:obj
+src/ov_SC03_092/ov_SC03_092_jr_8017AE2C.c:func_8017C218:obj
+src/ov_SC03_101/ov_SC03_101_jr_8017AE2C.c:func_8017C218:obj
+src/ov_SC03_104/ov_SC03_104_jr_8017AE2C.c:func_8017C218:obj
+src/ov_SC06_000/ov_SC06_000_jr_8017AE2C.c:func_801807D0:obj

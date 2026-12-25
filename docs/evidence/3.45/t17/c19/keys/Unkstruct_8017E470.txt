@@ -1,0 +1,9 @@
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c:func_80183E3C:param_1	member:extD.kSC03_006_801838FC
+src/ov_SC05_003/ov_SC05_003_jr_8017BEBC.c:func_8017EC68:param_1	member:extD.kSC03_006_801838FC
+src/ov_SC02_017/ov_SC02_017_jr_8017DF34.c:func_801855CC:param_1	member:extD.kSC02_017_80184B18
+src/ov_SC03_006/ov_SC03_006_jr_8017AE2C.c:func_80189744:param_1	member:extD.kSC02_017_80184B18
+src/ov_SC03_107/ov_SC03_107_jr_801789AC.c:func_8017E470:param_1	member:extD.kSC03_107_8017D92C
+src/ov_SC03_112/ov_SC03_112_jr_8017C294.c:func_80180588:param_1	member:extD.kSC03_107_8017D92C
+src/ov_SC03_115/ov_SC03_115_jr_8017BEBC.c:func_8017E580:param_1	member:extD.kSC03_107_8017D92C
+src/ov_SC05_001/ov_SC05_001_jr_8017BEBC.c:func_801822B0:param_1	member:extD.kSC03_107_8017D92C
+src/ov_SC05_007/ov_SC05_007_jr_8017BEBC.c:func_8017EB30:param_1	member:extD.kSC03_107_8017D92C

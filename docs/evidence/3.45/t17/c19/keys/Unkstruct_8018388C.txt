@@ -1,0 +1,2 @@
+src/ov_SC03_105/ov_SC03_105_jr_8017C8D0.c:func_80180ABC:s1	member:extC.kSC03_105_80180100
+src/ov_SC03_105/ov_SC03_105_jr_80181C84.c:func_8018388C:a0

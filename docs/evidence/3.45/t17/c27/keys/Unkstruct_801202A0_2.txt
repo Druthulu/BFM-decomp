@@ -1,0 +1,2 @@
+src/ov_SC06_018/ov_SC06_018_jr_80187AEC.c:func_8018D870:iv	member:extD.kSC06_018_801932EC	lines=6916-6962
+src/ov_SC06_018/ov_SC06_018_jr_80187AEC.c:func_8018E188:iv	member:extD.kSC06_018_801932EC	lines=7263-7299
