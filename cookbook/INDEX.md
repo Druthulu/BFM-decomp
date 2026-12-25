@@ -1197,3 +1197,4 @@ C0744 | Typed table scans drop pins (do-while over the record pointer); checks b
 C0745 | Before a wall row: replay old attempts on today's tree; cheap gates before a patch is handed over | typing,kept,wall,ledger,replay,private-tree,twin,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c80-c81
 C0746 | Retyping a global fleet-wide: no alias names, macro offsets scale, members of a neighbour relocate (linked-only) | typing,global,alias,relocation,linked,macro,script,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c82-c83
 C0747 | SCHED-ALIAS member DIFF: a typed pointer to the member often holds; no unnamed unions in cc1 2.7.2 | typing,sched-alias,union,arm,kept,o0,second-attempt,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c88
+C0748 | Retire a scratch folder that tools and records point into | tooling,scratch,migration | 2026-12-25 | 3.45/T31 | T31 .run catch-up
