@@ -262,12 +262,13 @@ def _struct_twins(*args):
 def cons_counts():
     """P3.45 T5: the consolidation columns from struct_twins --dispositions --check (rc 1 accepted; the line is printed either way)."""
     m = re.search(r"^  consolidation: placeholders (\d+) · folded link (\d+) · twin (\d+) · value (\d+) · absorbed (\d+) · "
-                  r"survivors (\d+) · walls (\d+) · pending (\d+)$", _struct_twins("--dispositions", "--check"), re.M)
+                  r"survivors (\d+) · walls (\d+) · scalars (\d+) · pending (\d+)$", _struct_twins("--dispositions", "--check"), re.M)
     if not m:
         sys.exit("readability_progress: struct_twins --dispositions --check printed no `consolidation:` line")
-    out = dict(zip(CONS_COLS, map(int, m.groups())))
-    if sum(out[k] for k in CONS_PARTS) != out["cons_placeholders"]:
-        sys.exit(f"readability_progress: consolidation parts sum {sum(out[k] for k in CONS_PARTS)} != placeholders {out['cons_placeholders']}")
+    out = dict(zip(CONS_COLS[:-1] + ["cons_scalar", "cons_pending"], map(int, m.groups())))
+    parts = sum(out[k] for k in CONS_PARTS + ["cons_scalar"])
+    if parts != out["cons_placeholders"]:
+        sys.exit(f"readability_progress: consolidation parts sum {parts} != placeholders {out['cons_placeholders']}")
     return out
 
 
@@ -357,7 +358,9 @@ COLS = ["date", "label", "commit", "definitions", "narrow_decls", "callees", "kr
         # P3.45 T5 (2026-11-14): consolidation — placeholder types by ledger outcome, then the cast views by source census
         *CONS_COLS, *CAST_COLS,
         # P3.45 T32 (2026-12-25): declarations — lines of src/, extern lines by place, private copies and their ledger rows (blank on older rows)
-        *DECL_COLS]
+        *DECL_COLS,
+        # P3.45 T32: the `scalars` part struct_twins prints since T18.c22, an eighth consolidation part (blank on older rows: it did not exist)
+        "cons_scalar"]
 HEAD ="\t".join(COLS) + "\n"
 
 
@@ -464,7 +467,8 @@ def render_cons_svg(rows):
                           ("folded", "#2ca02c", n(trows, "cons_fold_link", "cons_fold_twin", "cons_fold_value")),
                           ("absorbed", "#1f77b4", n(trows, "cons_absorbed")),
                           ("survivors", "#9467bd", n(trows, "cons_survivor")),
-                          ("walls", "#8c564b", n(trows, "cons_wall"))]}]
+                          ("walls", "#8c564b", n(trows, "cons_wall")),
+                          ("scalars", "#17becf", [int(r["cons_scalar"] or 0) for r in trows])]}]
     crows = [r for r in rows if r.get("cast_total")]
     if crows:
         cl = crows[-1]
@@ -586,25 +590,27 @@ def render():
             "",
             "![Struct consolidation and cast views over time](readability-consolidation.svg)",
             "",
-            "| date | label | commit | placeholders | folded link | folded twin | folded value | absorbed | survivors | walls | pending "
+            "| date | label | commit | placeholders | folded link | folded twin | folded value | absorbed | survivors | walls | pending | scalars "
             "| cast sites | C | P | I | X | M | kept-cast K | reinterpretation | wall | cast pending |",
-            "|---|---|---|" + "---:|" * (len(CONS_COLS) + len(CAST_COLS))]
+            "|---|---|---|" + "---:|" * (len(CONS_COLS) + 1 + len(CAST_COLS))]
     for r in rows:
         if r.get("cons_placeholders"):
             out.append(f"| {g(r,'date')} | {g(r,'label')} | `{r.get('commit', '')[:9]}` | "
-                       + " | ".join(g(r, c) for c in CONS_COLS + CAST_COLS) + " |")
+                       + " | ".join(g(r, c) for c in CONS_COLS + ["cons_scalar"] + CAST_COLS) + " |")
     out += ["",
-            "**How to read the consolidation columns.** The first eight count the *placeholder* struct and union types (types",
+            "**How to read the consolidation columns.** The first nine count the *placeholder* struct and union types (types",
             "the decompiler invented, not PsyQ's and not already ledgered: `tools/struct_twins.py --inventory`) through their",
             "rows in `config/struct_dispositions.tsv`, as `struct_twins.py --dispositions --check` prints them. *Placeholders* is",
-            "the denominator (4,112 at P3.45 T1); the seven parts after it always sum to it. *Folded link* counts types folded",
+            "the denominator (4,112 at P3.45 T1); the eight parts after it always sum to it. *Folded link* counts types folded",
             "into another by an applied fold of class global, pointer, body or link (a shared object, pointer flow or body view",
             "proved them one type, P3.45 T2's evidence); *folded twin* counts applied folds of exact layout twins (3+ fields) and",
             "*folded value* applied folds of a shared value shape onto a PsyQ type. A fold is applied once its ledger reason ends",
             "` applied:<commit>`; a proposed fold is still pending. *Absorbed* counts types applied into their real parent (variant",
             "data as an overlay or union inside it); *survivors* the real root types kept, each with its root object cited;",
             "*walls* the refusals where the bytes change after a second attempt up the lever ladder, each with its evidence.",
-            "*Pending* is everything else: undisposed, apart, no-evidence, and unapplied folds and absorbs.",
+            "*Pending* is everything else: undisposed, apart, no-evidence, and unapplied folds and absorbs. *Scalars* are types that",
+            "turned out not to be records at all: their uses were retyped to a plain value or to text and the definition deleted;",
+            "the part exists since P3.45 T18, so older rows show no value.",
             "",
             "The cast columns come from the source census, `struct_twins.py --sources --check`. *Cast sites* is its",
             "denominator: every cast site in the matched C, by form: *C* the struct-view casts `((T *)e)->f`, and the raw",
@@ -614,7 +620,9 @@ def render():
             "in *cast sites*. *Reinterpretation* and *wall* are the sites the ledger explains (a real reinterpretation of the",
             "same memory, or a wall with evidence), read from the census's `ledgered remainder:` line; until that line exists",
             "they are 0. *Cast pending* = cast sites - reinterpretation - wall. A raw site covered by a `RESIDUAL(<cause>)` is",
-            "pending here, not ledgered.",
+            "pending here, not ledgered. The census prints no such line so far, so the sites that `config/cast_views.tsv` explains",
+            "are still in *cast pending*. The consolidation gate's ratchet (`config/consolidation_ratchet.tsv`) is lower per form:",
+            "it leaves those sites out and counts the sites whose source cannot carry a type in a figure of their own.",
             "",
             "The rows labeled *(from summary)* come from the P3.45 task summaries, not a census run at that commit: T1 and T2",
             "carry 4,112 placeholders all pending (T2's 202 folds were proposals, not yet applied), T1's raw P/I/X/M are",
