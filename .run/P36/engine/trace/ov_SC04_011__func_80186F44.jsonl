@@ -1,2 +1,0 @@
-{"kind": "seed", "start": 19, "tu": "src/ov_SC04_011/ov_SC04_011_jr_8017D494.c", "fn": "func_80186F44", "label": "s8"}
-{"depth": 1, "move": "R19 argrestore func_801805D8 +a0 @9647", "parent": 19, "score": 0, "kind": "IDENTICAL", "ident": true}

@@ -1,3 +1,0 @@
---- every @class/@stuck/@crack note in this translation unit ---
-// @class: struct
-// @stuck: none — MATCH (fn-ptr table %lo-fold via extern array of code ptrs)

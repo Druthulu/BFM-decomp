@@ -1,2 +1,0 @@
-src/ov_SC03_001/ov_SC03_001_jr_8017AE2C.c
-func_80182058

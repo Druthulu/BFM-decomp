@@ -1,2 +1,0 @@
-NEEDED   pin         $16    line 3217
-NEEDED   pin         $17    line 3218

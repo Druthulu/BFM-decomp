@@ -1,3 +1,0 @@
-NEEDED   pin         $2     line 5399
-NEEDED   barrier            line 5498
-NEEDED   barrier            line 5581

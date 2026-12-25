@@ -1,3 +1,0 @@
-REMOVED  pin         $2     line 3320
-NEEDED   instruction addu   line 3328
-NEEDED   keepalive          line 3365

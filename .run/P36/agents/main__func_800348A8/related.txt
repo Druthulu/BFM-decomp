@@ -1,1 +1,0 @@
-=== lever-free bodies in main sharing a callee or global with func_800348A8 (0 found; top 6 by shared symbols) — read them for the SHAPE ===

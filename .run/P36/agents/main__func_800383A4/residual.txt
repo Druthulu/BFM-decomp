@@ -1,1 +1,0 @@
-UNSTRIPPABLE [('instruction', 2551, 'instruction `sll` has no C spelling in the table')]

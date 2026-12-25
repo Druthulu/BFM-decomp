@@ -1,3 +1,0 @@
-NEEDED   pin         $23    line 641
-NEEDED   barrier            line 688
-NEEDED   instruction addu   line 702

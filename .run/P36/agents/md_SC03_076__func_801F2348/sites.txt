@@ -1,3 +1,0 @@
-REMOVED  barrier            line 194
-REMOVED  barrier            line 199
-NEEDED   barrier            line 204

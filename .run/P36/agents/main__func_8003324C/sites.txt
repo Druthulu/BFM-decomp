@@ -1,2 +1,0 @@
-NEEDED   pin         $16    line 5744
-NEEDED   keepalive          line 5749

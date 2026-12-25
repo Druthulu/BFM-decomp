@@ -1,4 +1,0 @@
-{"kind": "seed", "start": 2, "tu": "src/ov_SC04_011/ov_SC04_011_jr_8013C98C.c", "fn": "func_8013EB7C", "label": "s1"}
-{"depth": 1, "move": "R6 inline sVar2 @2027", "parent": 2, "score": 10, "kind": "COUNT", "ident": false}
-{"depth": 1, "move": "R8 cse tmp0 @2024", "parent": 2, "score": null, "kind": "COMPILE-ERROR:", "ident": false}
-{"depth": 1, "move": "R15 sink @2030 (a0v,sVar2)", "parent": 2, "score": 0, "kind": "IDENTICAL", "ident": true}

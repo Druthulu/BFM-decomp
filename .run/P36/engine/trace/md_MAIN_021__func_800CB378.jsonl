@@ -1,5 +1,0 @@
-{"kind": "seed", "start": 6, "tu": "src/md_MAIN_021/md_MAIN_021.c", "fn": "func_800CB378", "label": "s3"}
-{"depth": 1, "move": "R6 inline ten @257", "parent": 6, "score": 6, "kind": "REG", "ident": false}
-{"depth": 1, "move": "R16 const-holder ten=0x10 x1", "parent": 6, "score": 6, "kind": "REG", "ident": false}
-{"depth": 1, "move": "R8 temp tmp0 @256", "parent": 6, "score": 6, "kind": "REG", "ident": false}
-{"depth": 1, "move": "R15 sink @262 (v0)", "parent": 6, "score": 0, "kind": "IDENTICAL", "ident": true}

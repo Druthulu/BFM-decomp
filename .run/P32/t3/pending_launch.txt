@@ -1,2 +1,0 @@
-# T3 Haiku launches deferred by the 20-concurrent-subagent cap (2026-09-05). Launch one per freed slot; delete a line when launched.
-# all 17 rows launched by session 491895ad on 2026-09-05T10:57:09-06:00 (prompts: .run/P32/t3s3/prompts/<fn>.txt)

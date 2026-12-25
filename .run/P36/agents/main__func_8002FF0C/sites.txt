@@ -1,3 +1,0 @@
-NEEDED   barrier            line 2962
-NEEDED   barrier            line 2979
-NEEDED   barrier     memory line 2988

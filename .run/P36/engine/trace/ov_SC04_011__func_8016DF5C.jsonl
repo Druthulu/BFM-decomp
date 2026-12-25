@@ -1,4 +1,0 @@
-{"kind": "seed", "start": 9, "tu": "src/ov_SC04_011/ov_SC04_011_jr_8016AB6C.c", "fn": "func_8016DF5C", "label": "s1"}
-{"depth": 1, "move": "R12 width sVar1 short->s32 @3403", "parent": 9, "score": 9, "kind": "COUNT", "ident": false}
-{"depth": 1, "move": "R14 param-width param_1 s32->s16 @3391", "parent": 9, "score": 26, "kind": "COUNT", "ident": false}
-{"depth": 1, "move": "R15 sink @3464 (sVar1)", "parent": 9, "score": 0, "kind": "IDENTICAL", "ident": true}

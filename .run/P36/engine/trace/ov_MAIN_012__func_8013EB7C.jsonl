@@ -1,4 +1,0 @@
-{"kind": "seed", "start": 2, "tu": "src/ov_MAIN_012/ov_MAIN_012_jr_8013C98C.c", "fn": "func_8013EB7C", "label": "s1"}
-{"depth": 1, "move": "R6 inline sVar1 @2015", "parent": 2, "score": 24, "kind": "COUNT", "ident": false}
-{"depth": 1, "move": "R8 hoist tmp0 @2014", "parent": 2, "score": null, "kind": "COMPILE-ERROR:", "ident": false}
-{"depth": 1, "move": "R15 sink @2027 (a0v,sVar2)", "parent": 2, "score": 0, "kind": "IDENTICAL", "ident": true}
