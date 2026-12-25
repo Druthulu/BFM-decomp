@@ -931,6 +931,8 @@ def stamp():
     for f in ("tools/decl_census.py", "tools/type_census.py", "tools/share_census.py", "tools/lever_census.py", "config/names.tsv"):
         h.update((REPO / f).read_bytes())
     for f in sorted(p for p in (REPO / "include").rglob("*.h")) + [REPO / c for c in CANON]:
+        if f.name in ("game.h", "overlay.h") and not re.search(rb"^[ \t]*(?:typedef|struct|union|enum)\b", f.read_bytes(), re.M):
+            continue                                     # decl_headers.py's: externs only, no type another file's scan could depend on
         h.update(f.read_bytes())
     return h.digest()
 
@@ -938,6 +940,18 @@ def stamp():
 # ----------------------------------------------------------------------------------------------------------------------
 # stage 2: join one binary
 # ----------------------------------------------------------------------------------------------------------------------
+def late_type(tree, hdrs, hdr_types):
+    """A type name the file itself does not define: its TU or another header of it does (a header may rely on the including .c). hdrs: the
+    files of the file's first includer; hdr_types: {file: {name: tree}}. What stays unknown in a parameter list of
+    bare names is an identifier list, `extern s32 f(a0);`, which declares `()`."""
+    if "?" not in render(tree):
+        return tree
+    tree = resolve(tree, lambda n: next((hdr_types[h][n] for h in hdrs if n in hdr_types.get(h, ())), None))
+    if tree[0] == "f" and tree[1] and all(p[0] == "b" and p[1][0] == "?" for p in tree[1]):
+        return ("f", None, tree[2])
+    return tree
+
+
 def join_binary(alias, tus, load, syms, ident, ledgers, fleet_defs=None):
     """(records, fleet_types, defs) of one binary. load(rel) -> scan; ident(addr) -> (identity, image); a record's `_t` holds its type
     trees until finish() removes it. fleet_defs: {(addr, kind): (type, file, line)} of main and resident."""
@@ -957,23 +971,7 @@ def join_binary(alias, tus, load, syms, ident, ledgers, fleet_defs=None):
                     hdr_types.setdefault(f, {})[n] = tr
     deps_of = dict(tus)
 
-    def late(tree, f):
-        """A type name the file itself does not define: its TU or another header of it does (a
-        header may rely on the including .c). What stays unknown in a parameter list of
-        bare names is an identifier list, `extern s32 f(a0);`, which declares `()`."""
-        if "?" not in render(tree):
-            return tree
-
-        def env(n):
-            for c in includers[f][:1]:
-                for h in deps_of[c]:
-                    if n in hdr_types.get(h, ()):
-                        return hdr_types[h][n]
-            return None
-        tree = resolve(tree, env)
-        if tree[0] == "f" and tree[1] and all(p[0] == "b" and p[1][0] == "?" for p in tree[1]):
-            return ("f", None, tree[2])
-        return tree
+    late = lambda tree, f: late_type(tree, deps_of[includers[f][0]] if includers[f] else (), hdr_types)
 
     def key_of(name, kind):
         a = syms.get(name)
