@@ -1,0 +1,61 @@
+# decl_headers.py — the declaration headers: landing, checking, editing by hand (3.45 T33)
+
+`extern` lines live in headers, not in each .c file. `PY tools/decl_headers.py` moves them, judges the move on cc1's assembly and
+checks that they stay moved. Mechanism in full: the docstring. Techniques: cookbook C0750 (the move), C0751 (censuses and ledgers).
+
+## The three headers
+- `include/game.h`: objects of main and resident (and unowned ones) with one type over the whole fleet. Needs only `common.h`.
+- `include/overlay.h`: functions every overlay carries at one address from one shared body, used by 100+ overlays. After the engine types.
+- `src/<dir>/<dir>.h` (main: `src/main.h`): that dir's own symbols, fleet symbols whose type differs between binaries, and those that need
+  `src/shared/engine_types.h` or whose name another binary uses for its own object. It includes the other two; a .c includes only this one.
+Order inside: by address, data first, then functions. No types in them: types stay in the type headers.
+
+## A landing
+1. Clean committed tree, build done, census fresh: `PY tools/decl_census.py -j 16` (apply stops when it is stale).
+2. `PY tools/decl_headers.py plan --binary B`: counts only. `apply --binary B [--binary B2 ...] -j 16` (or `--all`): edits, once every
+   touched TU compiles to HEAD's assembly. `--dry-run --out DIR` leaves a patch in DIR and the repo alone.
+   Name all binaries in one run: the fixed cost is paid once, and a shared body loses an extern only when every includer has the header.
+3. `PY tools/decl_headers.py remap --apply`, BEFORE the commit: it reads `git diff HEAD` and moves every `file:line` cite under `config/`
+   and the line-matched rows of `ledgers/restruct.jsonl`. rc 1 = it lists cites it could not carry: settle each by hand.
+4. Drop the ledger rows whose only backing was a deleted unused extern: `PY tools/sig_evidence.py -j 16`, then `--check -j 16` names them
+   (`config/lying_exceptions.tsv`, DECL-EMPTY rows; the pilot had 1, func_80178BF8, which has one row per binary).
+5. `PY tools/scratch_cmp.py --full -j 16` (0 differ, 0 fail), then R22.
+6. `type_census --check --check-structs --check-casts --residue --sites`, `restruct --rung S --residue [--restamp] --only <dir>` and
+   `--check-residue --only <dir>` (rule T2; `--only` takes the dir's name, not a path), `struct_twins --write`, `ghidra_types --write`,
+   `sig_evidence --check`, `lever_census --check --strict --residue`, `leverage_rank.py` (else the names columns go blank),
+   `struct_twins --gate`, `make tools-health`.
+7. Commit src, include, config and the generated docs together. Build and rerun the census before the next `plan` or `apply`.
+
+## The check and its ledgers
+`decl_headers.py --check -j 16` (tools-health; no census, needs `build/`) fails on:
+- an agreeing extern in a .c file for a symbol its headers declare: delete the line;
+- a file whose count of declaration lines is not its row in `config/decl_ratchet.tsv` (no row = 0);
+- a header line no .c uses: delete the line;
+- a `config/decl_local.tsv` row that no longer says anything true.
+Counts that went down: `--check --write-ratchet`. A count that must go up: `--check --write-ratchet --raise "<reason>"`; first try the
+header. `apply` writes the rows of a dir's first header and lowers others, never raises.
+`config/decl_local.tsv` = what the judge refused: `scope name kind cause evidence`. A refusal in `game` or `overlay` sends the name to the
+dir headers, one in a dir leaves it per file. Rows are not retried without `apply --retry`.
+
+## By hand
+- Add: one line, `extern <type> <name>;`, in the header of the narrowest scope that fits the rules above, at its address. Not in the .c.
+- Retype: edit the header line, then `scratch_cmp.py -j 16` (it compiles only the units that use the name). A game.h or overlay.h line
+  speaks for every binary that includes it; if one refuses the type, move the line to the dir headers.
+- Engines that do it for you: `restruct` rungs D and T, `type_wave` (docs/ops/type-wave.md), `rename_sym`. A rename that covers only some
+  users of a game.h / overlay.h line stops with `straddle`.
+- Trailing comments: only what describes the object (`// Names ledger: ...`). No process notes, no parameter names needed.
+
+## What stays per file, and why
+- `block-scope`: only the declarations inside functions differ in type. `held`: other text shares the declaration's lines.
+- `def-conflict`: callers agree with each other, not with the C definition, whose type the compiler or the bytes refused.
+- `asm-alias`: only the `extern T alias asm("label")` declarations differ: one object under a second type on purpose.
+- `array-or-scalar`, `width-sign`, `qualifier`, `void-return`, `wave-type`, `kr-empty`: the files declare different types.
+- `ledgered-lie`: a declaration kept wrong on purpose, with a row in `config/lying_exceptions.tsv`.
+- `file-local-type`: its type is defined in that .c.
+- `includer-without-header` (shared bodies): some unit that includes the body has no dir header yet; goes when the last one lands.
+`plan` and `--check` print the counts by cause. Each is a real disagreement to settle (retype, then `apply` again), not a format matter.
+
+## Traps
+- A scratch tree whose `ledgers/` is a symlink writes the real ledgers.
+- `type_census` rewrites `docs/struct-map.md` of the tree it runs in, `--out-dir` or not.
+- `make clean` deletes the sig census (`build/sig_evidence/`): rerun `sig_evidence.py -j 16` before `--check` or `struct_twins`.

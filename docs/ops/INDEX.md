@@ -69,13 +69,13 @@ mcp-reconnect-after-restart.md | mcp-reconnect-after-restart | 9
 | p40-t12-2026-11-06-uncovered-series.md | §P40 T12 — 2026-11-06: readability `uncovered` column (residue census by_form) and its timeline series | 1
 | p40-t19-2026-11-07-lever-wall-rule.md | §P40 T19 — 2026-11-07: lever wall rule; lever_census --walls config/lever_walls.tsv; strict fails unwalled/unknown/unused | 5
 | commit-task-autostage.md | commit_task.sh auto-staging and message rules (moved off the card 2026-10-21) | 1
-phase-close-ledger-backup.md | Phase-close ledger backup: tools/ledger_backup.py, public stripped gz + local archive full gz | 9
+phase-close-ledger-backup.md | Phase-close ledger backup: tools/ledger_backup.py, public stripped gz + local archive full gz | 10
 commit-task-autostage.md | commit_task.sh: auto-staging and message rules | 8
 p40-t1-2026-10-14-census-dirs-ledgers.md | §P40 T1 — 2026-10-14: which census dir each tool reads; the two ledgers stay local | 20
 p40-t12-2026-11-06-uncovered-series.md | P40 T12 — 2026-11-06: the `uncovered` series beside raw casts | 10
 p40-t19-2026-11-07-lever-wall-rule.md | P40 T19 — 2026-11-07: the lever wall rule (`lever_census --walls`) | 12
 p40-t2-type-folds.md | §P40 T2 — 2026-10-14: restruct.py reads config/type_folds.tsv; residue causes resolve the drawn type; --restamp | 17
-p40-t3-band-decisions.md | §P40 T3 — the 95 % TNC band and its mechanised type decisions (restruct.py) | 25
+p40-t3-band-decisions.md | §P40 T3 — the 95 % TNC band and its mechanised type decisions (restruct.py) | 27
 p342-t5-2026-11-08-share-cycle-commit.md | 3.42 T5 — 2026-11-08: share_body_cycle.sh commits via commit_task.sh (TASK env), R22 uncommitted | 5
 p342-t6c4-2026-11-09-cross-retry.md | 3.42 T6.c4 — 2026-11-09: share_body cross retry round (externs, cause parser, retry set) | 5
 p342-t7-2026-11-09-trampoline-convert.md | 3.42 T7 — 2026-11-09: trampoline-family conversion scripts (analyze.py, convert.py) archived; the 20 headers' generator | 172
@@ -83,10 +83,11 @@ p343-t3-return-less-nonvoid-scan.md | 3.43 T3 — 2026-11-10: the 394 non-void d
 p343-t4-hardreg-wall-probes.md | 3.43 T4 — 2026-11-10: hard-reg pin wall probes of the 9 expand-hardreg-var rows (analysis per row, rtl diffs, C bodies, per-pass diffs); regenerate with tools/wall_probe.py | 750
 p345-t2-struct-merge-evidence.md | 3.45 T2 — the merge-evidence census: joins, evidence classes, guards, widths, size verdict, components, proposed dispositions, DECL-PARAM, selftest | 143
 p345-struct-merge-report.md | 3.45 T2 — merge-evidence report (generated, struct_twins.py --links --report): counts per policy, largest components, hubs and hub types, conflicts, naming scope, fold batches | 644
-p345-t14-source-census.md | 3.45 T14 — the source census (struct_twins.py --sources): casts by pointer source, flows, verdicts, candidate parents, families, cast-view metric | 78
-p345-t15-typing-engine.md | 3.45 T15 — rung T, the typing engine (restruct.py --type-source / --type-batch / --type-check): keys, kinds, type decision, respell and non-cast rules, second attempt, ledger row, check mode | 96
+p345-t14-source-census.md | 3.45 T14 — the source census (struct_twins.py --sources): casts by pointer source, flows, verdicts, candidate parents, families, cast-view metric | 131
+p345-t15-typing-engine.md | 3.45 T15 — rung T, the typing engine (restruct.py --type-source / --type-batch / --type-check): keys, kinds, type decision, respell and non-cast rules, second attempt, ledger row, check mode | 317
 p345-t16-pilot.md | 3.45 T16 — the tracing pilot: sample judging, the actor parent model, absorption and rung T results, five before/after functions, wave projection (membership p345-t16-waves.tsv) | 118
 p345-t17-b5cb8-carry.tsv | 3.45 T17 — Unkstruct_800B5CB8 pointer sources wave A1 could not place by code reading (219 residual, 578 sites; 3 held keys), carried to A5/T21 per R211/R234 (T30 owns what T21 cannot close) | 226
 scratch-cites.md | `scratch:<path>` — a cite of a file that lived in deleted scratch (3.45 T31) | 19
-sig-evidence.md | sig-evidence — the asm signature census and its gate (3.44 T3-T9) | 341
-type-wave.md | type_wave.py — a stage's typing wave in a private tree: infer, plan, judge, respell, globals, kept rows, gates (3.45 T22.c91) | 44
+sig-evidence.md | sig-evidence — the asm signature census and its gate (3.44 T3-T9) | 345
+type-wave.md | type_wave.py — a stage's typing wave in a private tree: infer, plan, judge, respell, globals, kept rows, gates (3.45 T22.c91) | 58
+decl-headers.md | decl_headers.py — the declaration headers: landing, checking, editing by hand (3.45 T33) | 61

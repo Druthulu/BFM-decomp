@@ -51,6 +51,7 @@ PY = /usr/bin/python3
 | commit_task | `bash tools/commit_task.sh` | the only commit path; explicit paths, no trailers, never pushes; auto-staging: `docs/ops/commit-task-autostage.md` |
 | type_census gates | `PY tools/type_census.py --check --check-structs --check-casts --residue` | `--check`: dup/outside/dead 0, controls 4/4, unledgered lying 0; `--check-casts --residue`: raw P/I/X/M pass if RESIDUAL-ledgered; tools-health |
 | sig_evidence gate | `PY tools/sig_evidence.py --check -j 16` | asm census vs C (DECL-PARAM incl.): 0 unledgered, failed cites, unused rows; tools-health; `docs/ops/sig-evidence.md` |
+| decl_headers | `PY tools/decl_headers.py --check` | externs live in headers: plan, apply, remap, check; tools-health; `docs/ops/decl-headers.md` |
 | consolidation gate | `PY tools/struct_twins.py --gate -j 16 [--final] [--write-ratchet]` | broken disposition rows; counts vs `config/consolidation_ratchet.tsv` (fail above or below); tools-health |
 | rename_sym | `PY tools/rename_sym.py --spec TSV --task T<n> [--dry-run]` | apply a rename per binary: symbol files, live mentions, names.tsv row (validated first; re-rename rewrites it, history stamped); prints gates and regenerators |
 | rename_scan | `PY tools/rename_scan.py --range HEAD.. \| --spec TSV \| --ledger \| --worklist FILE [--complete]` | R32: renames land at 0 stale; `--ledger` (tools-health) checks names.tsv |

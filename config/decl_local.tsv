@@ -1,0 +1,10 @@
+# Declarations tools/decl_headers.py leaves out of a header because the judge refused them there (3.45 T33).
+# scope: game (include/game.h), overlay (include/overlay.h) or a source dir. A game / overlay refusal sends the name to the dir headers;
+# a dir refusal leaves it in the files that use it. cause: compile | asm | def-conflict (the callers' type is not the C definition's).
+# evidence: the TU and its first error, or its function and first differing asm line. `unused in`: the unused extern cannot even go.
+scope	name	kind	cause	evidence
+ov_SC01_000	func_800D27DC	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_000	func_800D29F8	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_8013F350.c: func_8013FAF8: lh $2,D_8011516A($17) -> lhu $2,D_8011516A($17)
+ov_SC01_000	func_80161D88	func	def-conflict	src/ov_SC01_000/ov_SC01_000_after.c: src/ov_SC01_000/../shared/ov/func_801463A0.h:60: too many arguments to function `func_80161D88'
+ov_SC01_000	func_80177B5C	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_801734BC.c:3730: argument `bits' doesn't match prototype
+ov_SC01_000	func_80178BF8	func	def-conflict	src/ov_SC01_000/ov_SC01_000_jr_801789AC.c: src/ov_SC01_000/../shared/ov/func_80178BB8.h:4: too many arguments to function `func_80178BF8'

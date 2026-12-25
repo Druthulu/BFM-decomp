@@ -315,6 +315,10 @@ tools-health:
 	$(VENV_PY) tools/lever_census.py --check --strict --residue config/lever_residue.tsv -j 16 --quiet
 	$(VENV_PY) tools/type_census.py --selftest
 	$(VENV_PY) tools/type_census.py --check --check-structs --check-casts --residue -j 16 --quiet
+	# 3.45 T33: declarations live in the headers (docs/ops/decl-headers.md) — no agreeing extern back in a .c file, per-file counts
+	# equal to config/decl_ratchet.tsv, no unused header line, no stale config/decl_local.tsv row. Reads build/, no census; about 5-30 s.
+	$(VENV_PY) tools/decl_headers.py --selftest
+	$(VENV_PY) tools/decl_headers.py --check -j 16
 	# 3.44 T9: sig_evidence — every C declaration agrees with the asm-measured contract or has a cited ledger row
 	# (docs/ops/sig-evidence.md "The gate"). Fresh census first: make clean deletes build/sig_evidence/.
 	/usr/bin/time -f 'sig_evidence --selftest: %e s' $(VENV_PY) tools/sig_evidence.py --selftest
