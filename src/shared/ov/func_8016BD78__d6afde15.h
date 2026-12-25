@@ -17,11 +17,11 @@ s32 func_8016BD78(Unkstruct_8011D030 *param_1)
     iVar2 = param_1->unk20.s;
     guess_UpdateAttachedPos(param_1);
 
-    p1 = &(*(u8 *)&D_8018EDBC);
+    p1 = &D_8018EDBC.r;
     if (*p1 != 0) *p1 -= 4;
     if (D_8018EDBD != 0) D_8018EDBD -= 4;
     if (D_8018EDBE != 0) D_8018EDBE -= 4;
-    p2 = &(*(u8 *)&D_8018EDC0);
+    p2 = &D_8018EDC0.r;
     if (*p2 != 0) *p2 -= 4;
     if (D_8018EDC1 != 0) D_8018EDC1 -= 4;
     if (D_8018EDC2 != 0) D_8018EDC2 -= 4;

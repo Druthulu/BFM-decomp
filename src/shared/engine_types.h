@@ -277,7 +277,7 @@ typedef struct {
     u16 f36;
     u16 f38;
     union { u16 u; s16 s; } f3A; /* s: func_8012956C (T22.c60) */
-    u8 pad3C[2];
+    u16 f3C;
     s16 f3E;
     u16 f40;
     u16 f42;

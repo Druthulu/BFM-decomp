@@ -244,7 +244,7 @@ extern void func_8012AD64(Unkstruct_801202A0 *p, s16 v);
 extern void func_8012AD6C(Unkstruct_801202A0 *a0);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -324,7 +324,7 @@ extern void *func_8001CFDC(s32 a, s32 b);
 extern s32 guess_AllocModelObject(void);
 extern u8 D_800B3DF0[];
 extern s32 func_8012C1DC(Unkstruct_801202A0 *a0);
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern u16 * func_8012C284(u16 *a0);
 extern u8 D_80120194[];
 extern s32 func_8012C2D0(void);
@@ -1352,18 +1352,18 @@ extern void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 void func_801336E8(void *a0, int a1, int a2) {
 
     extern s32 D_80184120;
-    extern s32 D_80184124[];
+    extern Map_80133AB0 *D_80184124[];
     extern int D_80184128;
     if (a0 != 0) {
         (*(void * *)&D_80184120) = a0;
         ((void (*)(void))guess_RelocateHeaderOffsets)();
     }
-    (*(int *)&D_80184124) = a1;
+    D_80184124[0] = a1;
     D_80184128 = a2;
 }
 
 
-extern s32 D_80184124;
+extern Map_80133AB0 *D_80184124[];
 
 void func_8013373C(s32 a0)
 {
@@ -1373,7 +1373,7 @@ void func_8013373C(s32 a0)
     extern s32 D_80184120;
     s32 temp;
 
-    temp = *(s32 *)((s32)&D_80184124 + ((a0 << 16) >> 14));
+    temp = (s32)D_80184124[(s16)a0];
 
     if (temp != 0) {
         D_80184120 = temp;
@@ -1484,17 +1484,17 @@ s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2) {
 
 s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3)
 {
-    extern u8 D_8017E914;
-    extern u8 D_8017E910;
-    extern u8 D_8017E91C;
+    extern SVECTOR * D_8017E914;
+    extern SVECTOR * D_8017E910;
+    extern SVECTOR * D_8017E91C;
     extern u16 D_80184130;
     extern s16 D_8018412C;
-    extern s32 func_80133CD4(int arg0, s16 * cmd, SVECTOR *base, s32 * arr);
+    extern s32 func_80133CD4(int arg0, S0_801347A0 *cmd, SVECTOR *base, s32 * arr);
 
     Map_80133AB0 *map = (Map_80133AB0 *)arg3;
-    u16 *pA = (*(u16 * *)&D_8017E914);
-    u16 *pB = (*(u16 * *)&D_8017E910);
-    u16 *pC = (*(u16 * *)&D_8017E91C);
+    SVECTOR *pA = D_8017E914;
+    SVECTOR *pB = D_8017E910;
+    SVECTOR *pC = D_8017E91C;
     u32 X, Y, cell;
     u16 Xc, Yc;
     u16 k, off;
@@ -1509,9 +1509,9 @@ s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3)
     u8 *p14, *p18, *p1C;
     u16 *cells;
 
-    pC[0] = pA[0] - pB[0];
-    pC[1] = pA[1] - pB[1];
-    pC[2] = pA[2] - pB[2];
+    pC->vx = pA->vx - pB->vx;
+    pC->vy = pA->vy - pB->vy;
+    pC->vz = pA->vz - pB->vz;
 
     X = ((((u16)x + 0x8000) >> 7) & 0x1ff) - map->ox;
     Xc = X;
@@ -1563,15 +1563,15 @@ s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3)
 
 s32 func_80133CD4(arg0, cmd, base, arr)
     s16 arg0;
-    s16 *cmd;
+    S0_801347A0 *cmd;
     SVECTOR *base;
     s32 *arr;
 {
 
-    extern u16 *D_8017E914;
-    extern u16 *D_8017E910;
-    extern s16 *D_8017E91C;
-    extern s16 *D_8017E918;
+    extern SVECTOR * D_8017E914;
+    extern SVECTOR * D_8017E910;
+    extern SVECTOR * D_8017E91C;
+    extern SVECTOR * D_8017E918;
     extern s32 *D_8017E924;
     extern s32 *D_8017E928;
     extern u16 D_80184130;
@@ -1583,8 +1583,8 @@ s32 func_80133CD4(arg0, cmd, base, arr)
     extern s32 guess_Vec3sDotAdd(Vec3s *a0, Vec3s *a1, s32 a2);
     extern s32 guess_PlaneDistBelowLimit(s16 *a0, Vec3s *a1, s32 a2, s16 *a3);
 
-    SVECTOR *s3 = (SVECTOR *)(&base[cmd[1]].vx);
-    s32 s6 = arr[cmd[2]];
+    SVECTOR *s3 = &base[cmd->f2];
+    s32 s6 = arr[cmd->f4];
     s32 s0var, s1var;
     s32 s2a;
     s16 y;
@@ -1598,30 +1598,30 @@ s32 func_80133CD4(arg0, cmd, base, arr)
 
     s0var = guess_Vec3sDotAdd(s3, D_8017E91C, 0);
     {
-        u16 *pac = D_8017E910;
-        s16 *pb8 = D_8017E91C;
-        s16 *pb4 = D_8017E918;
+        SVECTOR *pac = D_8017E910;
+        SVECTOR *pb8 = D_8017E91C;
+        SVECTOR *pb4 = D_8017E918;
         s32 neg = -s1var;
-        pb4[0] = pac[0] + neg * pb8[0] / s0var;
-        pb4[1] = pac[1] + neg * pb8[1] / s0var;
-        pb4[2] = pac[2] + neg * pb8[2] / s0var;
-        if (guess_PlaneDistBelowLimit(&base[cmd[3]].vx, pb4, arr[cmd[4]], s3))
+        pb4->vx = pac->vx + neg * pb8->vx / s0var;
+        pb4->vy = pac->vy + neg * pb8->vy / s0var;
+        pb4->vz = pac->vz + neg * pb8->vz / s0var;
+        if (guess_PlaneDistBelowLimit(&base[cmd->f6].vx, pb4, arr[cmd->f8], s3))
             return 0;
     }
-    if (guess_PlaneDistBelowLimit(&base[cmd[5]].vx, D_8017E918, arr[cmd[6]], s3))
+    if (guess_PlaneDistBelowLimit(&base[cmd->fa].vx, D_8017E918, arr[cmd->fc], s3))
         return 0;
-    if (guess_PlaneDistBelowLimit(&base[cmd[7]].vx, D_8017E918, arr[cmd[8]], s3))
+    if (guess_PlaneDistBelowLimit(&base[cmd->fe].vx, D_8017E918, arr[cmd->f10], s3))
         return 0;
     if (arg0 < 0) {
-        if (guess_PlaneDistBelowLimit(&base[cmd[9]].vx, D_8017E918, arr[cmd[10]], s3))
+        if (guess_PlaneDistBelowLimit(&base[cmd->f12].vx, D_8017E918, arr[cmd->f14], s3))
             return 0;
     }
     if (arg0 & 0x10) {
-        if (*(u16 *)cmd & 0x100)
+        if (cmd->f0.u & 0x100)
             return 0;
     }
-    if (*(u16 *)cmd & 0x200) {
-        D_80184130 = *(u16 *)cmd;
+    if (cmd->f0.u & 0x200) {
+        D_80184130 = cmd->f0.u;
         return 0;
     }
 
@@ -1647,7 +1647,7 @@ s32 func_80133CD4(arg0, cmd, base, arr)
         pc0 = D_8017E924;
         pc4 = D_8017E928;
         s0var = pc4[0] + pc4[1] + pc4[2];
-        pb0 = (SVECTOR *)D_8017E914;
+        pb0 = D_8017E914;
         pb0->vx += s1var * pc0[0] / s0var;
         pb0->vy += s1var * pc0[1] / s0var;
         q3v = s1var * pc0[2] / s0var;
@@ -1678,38 +1678,38 @@ s32 func_80133CD4(arg0, cmd, base, arr)
 
         do {
             s32 *pl = D_8017E924;
-            u16 *pb;
+            SVECTOR *pb;
             s1var += pl[0];
             s0var += pl[1];
             s2a += pl[2];
             pb = D_8017E914;
-            pb[0] = s1var >> 16;
-            pb[1] = s0var >> 16;
-            pb[2] = s2a >> 16;
+            pb->vx = s1var >> 16;
+            pb->vy = s0var >> 16;
+            pb->vz = s2a >> 16;
             ret = guess_Vec3sDotAdd(s3, pb, s6);
         } while (ret < ((s3->vy < -0xE00) ? 0x1800 : 0x2F00));
     }
 
     y = s3->vy;
     if (y >= -0xBCB) {
-        D_8017E910[3] = y;
+        D_8017E910->pad = y;
         {
             *(Blk8_80133CD4 *)&D_801152B0 = *s3;
         }
-        if (*(u8 *)cmd != 0)
+        if (cmd->f0.b != 0)
             goto ret1;
         return -1;
     }
     {
-        u16 *s3u = (u16 *)s3;
-        u16 *bp = D_8017E914;
+        SVECTOR *s3u = s3;
+        SVECTOR *bp = D_8017E914;
         u16 w;
-        guess_g_BoxHitNormalX.vx = s3u[0];
-        w = s3u[1];
-        bp[3] = w;
+        guess_g_BoxHitNormalX.vx = s3u->vx;
+        w = s3u->vy;
+        bp->pad = w;
         guess_g_BoxHitNormalX.vy = w;
-        guess_g_BoxHitNormalX.vz = s3u[2];
-        guess_g_BoxHitNormalX.pad = s3u[3];
+        guess_g_BoxHitNormalX.vz = s3u->vz;
+        guess_g_BoxHitNormalX.pad = s3u->pad;
     }
 ret1:
     return 1;
@@ -1733,21 +1733,21 @@ s32 func_801343C4(s32 angle, Unkstruct_801343C4 *p1, SVECTOR *p2)
 
     extern s32 D_80184120;
     extern s32 func_80133AB0(s16, s16, s16, s32);
-    extern s16 * D_8017E910;
-    extern s16 * D_8017E914;
+    extern SVECTOR * D_8017E910;
+    extern SVECTOR * D_8017E914;
     extern u16 D_80184130;
     extern u16 D_8018412C;
 
     s16 *pac;
     s16 *pb0;
     s16 *pacs, *pb0s;
-    u16 *pb0u;
+    SVECTOR *pb0u;
     int a1v, a2v, d94, b0;
     int sangle = ((s16)angle);
 
-    pac = D_8017E910;
+    pac = &D_8017E910->vx;
     d94 = D_80184120;
-    pb0 = D_8017E914;
+    pb0 = &D_8017E914->vx;
     pac[0] = p1->unk0;
     pac[1] = p1->unk2;
     pac[2] = p1->unk4;
@@ -1760,16 +1760,16 @@ s32 func_801343C4(s32 angle, Unkstruct_801343C4 *p1, SVECTOR *p2)
     D_8018412C = 0;
     if (func_80133AB0(sangle, a1v, a2v, d94)) {
     setdst:
-        pb0u = (u16 *)D_8017E914;
-        p2->vx = pb0u[0];
-        p2->vy = pb0u[1];
-        p2->vz = pb0u[2];
+        pb0u = D_8017E914;
+        p2->vx = pb0u->vx;
+        p2->vy = pb0u->vy;
+        p2->vz = pb0u->vz;
         p2->pad = D_80184130;
         return 1;
     }
 
-    pacs = D_8017E910;
-    pb0s = D_8017E914;
+    pacs = &D_8017E910->vx;
+    pb0s = &D_8017E914->vx;
     b0 = pb0s[0];
     if ((pacs[0] & 0xFF80) == (b0 & 0xFF80) &&
         (pacs[2] & 0xFF80) == (pb0s[2] & 0xFF80)) {
@@ -1789,15 +1789,15 @@ s32 func_801343C4(s32 angle, Unkstruct_801343C4 *p1, SVECTOR *p2)
 
 s32 func_80134510(SVECTOR *param) {
     extern s32 func_801345F8(s32);
-    extern Foo_80134510 * D_8017E910;
-    extern Foo_80134510 * D_8017E914;
-    extern Foo_80134510 * D_8017E918;
+    extern SVECTOR * D_8017E910;
+    extern SVECTOR * D_8017E914;
+    extern SVECTOR * D_8017E918;
     extern s32 D_80184120;
     extern u16 D_80184130;
 
     s32 ret = 0;
-    Foo_80134510 *b0 = D_8017E914;
-    Foo_80134510 *ac = D_8017E910;
+    SVECTOR *b0 = D_8017E914;
+    SVECTOR *ac = D_8017E910;
     u16 t0 = (u16)param->vx;
     u16 t2, t4;
 
@@ -1837,21 +1837,21 @@ s32 func_80134510(SVECTOR *param) {
 
 s32 func_801345F8(s32 arg)
 {
-    extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 arg3);
-    extern u16 * D_8017E910;
+    extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
+    extern SVECTOR * D_8017E910;
     extern u16 D_80184130;
 
-    u16 *cc = D_8017E910;
+    SVECTOR *cc = D_8017E910;
     Map_80133AB0 *param_1 = ((u16 *)arg);
     u32 c1, c2, cnt, v14;
     u16 uVar6, uVar2, rem;
     u16 *ptmp, *puVar4, *puVar7, uVar1, harg;
     int hi, iVar9, iVar8, uVar3, uVar10, tbl;
 
-    c1 = ((int)(cc[0] + 0x8000) >> 7 & 0x1ff) - (u32)param_1->ox;
+    c1 = ((int)((u16)cc->vx + 0x8000) >> 7 & 0x1ff) - (u32)param_1->ox;
     uVar6 = c1;
     if ((c1 & 0xffff) < (u32)param_1->w) {
-        c2 = ((int)(cc[2] + 0x8000) >> 7 & 0x1ff) - (u32)param_1->oy;
+        c2 = ((int)((u16)cc->vz + 0x8000) >> 7 & 0x1ff) - (u32)param_1->oy;
         uVar2 = c2;
         if ((c2 & 0xffff) < (u32)param_1->h)
             goto do_mult;
@@ -1895,26 +1895,26 @@ s32 func_801345F8(s32 arg)
 
 
 
-s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 arg3) {
+s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3) {
 
     extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s32 guess_Vec3sDotAdd_2(SVECTOR *a0, SVECTOR *a1, s32 a2);
-    extern s16 * D_8017E914;
-    extern SVec * D_8017E910;
-    extern SVec * D_8017E918;
+    extern SVECTOR * D_8017E914;
+    extern SVECTOR * D_8017E910;
+    extern SVECTOR * D_8017E918;
 
-    Elem *pElem;
+    SVECTOR *pElem;
     s32 val;
     s32 iv;
     s32 q;
     s32 dvsr;
 
     pElem = &arg2[arg1->f2];
-    val = ((s32 *)arg3)[arg1->f4];
-    if (guess_Vec3sDotAdd_2((s32)pElem, (s32)D_8017E914, val) >= 0) {
+    val = arg3[arg1->f4];
+    if (guess_Vec3sDotAdd_2(pElem, D_8017E914, val) >= 0) {
         return 0;
     }
-    iv = guess_Vec3sDotAdd_2((s32)pElem, (s32)D_8017E910, val);
+    iv = guess_Vec3sDotAdd_2(pElem, D_8017E910, val);
     if (iv < 0) {
         return 0;
     }
@@ -1924,17 +1924,17 @@ s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 arg3) {
     D_8017E918->vx = D_8017E910->vx;
     D_8017E918->vy = D_8017E910->vy + q;
     D_8017E918->vz = D_8017E910->vz;
-    if (guess_Vec3sDotAdd_2((s32)&arg2[arg1->f6], (s32)D_8017E918, ((s32 *)arg3)[arg1->f8]) < -0x2F00) {
+    if (guess_Vec3sDotAdd_2(&arg2[arg1->f6], D_8017E918, arg3[arg1->f8]) < -0x2F00) {
         return 0;
     }
-    if (guess_Vec3sDotAdd_2((s32)&arg2[arg1->fa], (s32)D_8017E918, ((s32 *)arg3)[arg1->fc]) < -0x2F00) {
+    if (guess_Vec3sDotAdd_2(&arg2[arg1->fa], D_8017E918, arg3[arg1->fc]) < -0x2F00) {
         return 0;
     }
-    if (guess_Vec3sDotAdd_2((s32)&arg2[arg1->fe], (s32)D_8017E918, ((s32 *)arg3)[arg1->f10]) < -0x2F00) {
+    if (guess_Vec3sDotAdd_2(&arg2[arg1->fe], D_8017E918, arg3[arg1->f10]) < -0x2F00) {
         return 0;
     }
     if ((s16)arg0) {
-        if (guess_Vec3sDotAdd_2((s32)&arg2[arg1->f12], (s32)D_8017E918, ((s32 *)arg3)[arg1->f14]) < -0x2F00) {
+        if (guess_Vec3sDotAdd_2(&arg2[arg1->f12], D_8017E918, arg3[arg1->f14]) < -0x2F00) {
             return 0;
         }
     }
@@ -1956,7 +1956,7 @@ s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 arg3) {
 int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4)
 {
     extern u16 D_80184130;
-    extern s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, s32 arg2, s32 arg3);
+    extern s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
 
     Map_80133AB0 *map = (Map_80133AB0 *)param_4;
     u32 X, Y;
@@ -2001,7 +2001,7 @@ int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4)
             s0 = (S0_801347A0 *)(p1C + (raw & 0x7fff) * 22);
             lst--;
         }
-        if (func_80134C20((s16)(harg | param_1), (s32)s0, (s32)p10, (s32)p0C) != 0) {
+        if (func_80134C20((s16)(harg | param_1), s0, p10, p0C) != 0) {
             D_80184130 = s0->f0.u;
             return 1;
         }
@@ -2015,14 +2015,14 @@ int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4)
 // @try: variant B — direct pins m=$s5($21), c=$s6($22)
 
 
-s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, s32 arg2, s32 arg3) {
+s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3) {
 
     extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
-    extern void * D_8017E910;
-    extern void * D_8017E914;
-    extern void * D_8017E918;
-    extern void * D_8017E91C;
+    extern SVECTOR * D_8017E910;
+    extern SVECTOR * D_8017E914;
+    extern SVECTOR * D_8017E918;
+    extern SVECTOR * D_8017E91C;
     extern u16 D_80184130;
 
     s32 temp_a3;
@@ -2031,43 +2031,43 @@ s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, s32 arg2, s32 arg3) {
     s32 temp_v0_2;
     s32 var_v0;
     u16 temp_a1;
-    s32 temp_s4;
+    SVECTOR *temp_s4;
 
-    temp_s4 = arg2 + (arg1->f2 * 8);
-    temp_s1 = *(s32 *)(arg3 + (arg1->f4 * 4));
+    temp_s4 = &arg2[arg1->f2];
+    temp_s1 = arg3[arg1->f4];
     var_v0 = 0;
-    if (guess_Vec3sDotAdd_3(temp_s4, (s32) D_8017E914, temp_s1) >= 0) {
+    if (guess_Vec3sDotAdd_3(temp_s4, D_8017E914, temp_s1) >= 0) {
         return var_v0;
     }
-    temp_v0 = guess_Vec3sDotAdd_3(temp_s4, (s32) D_8017E910, temp_s1);
+    temp_v0 = guess_Vec3sDotAdd_3(temp_s4, D_8017E910, temp_s1);
     if (temp_v0 < 0) {
         goto block_13;
     }
-    temp_v0_2 = guess_Vec3sDotAdd_3(temp_s4, (s32) D_8017E91C, 0);
+    temp_v0_2 = guess_Vec3sDotAdd_3(temp_s4, D_8017E91C, 0);
     temp_a3 = -temp_v0;
     {
-        u16 *pB4 = (u16 *)D_8017E918;
-        u16 *pAC = (u16 *)D_8017E910;
-        s16 *pB8 = (s16 *)D_8017E91C;
-        pB4[0] = pAC[0] + (temp_a3 * pB8[0]) / temp_v0_2;
-        pB4[1] = pAC[1] + (temp_a3 * pB8[1]) / temp_v0_2;
-        pB4[2] = pAC[2] + (temp_a3 * pB8[2]) / temp_v0_2;
+        SVECTOR *pB4 = D_8017E918;
+        SVECTOR *pAC = D_8017E910;
+        SVECTOR *pB8 = D_8017E91C;
+        pB4->vx = pAC->vx + (temp_a3 * pB8->vx) / temp_v0_2;
+        pB4->vy = pAC->vy + (temp_a3 * pB8->vy) / temp_v0_2;
+        pB4->vz = pAC->vz + (temp_a3 * pB8->vz) / temp_v0_2;
         var_v0 = 0;
-        if (guess_Vec3sDotAdd_3(arg2 + (arg1->f6 * 8), (s32) pB4, *(s32 *)(arg3 + (arg1->f8 * 4))) < -0x2F00) {
+        if (guess_Vec3sDotAdd_3(&arg2[arg1->f6], pB4, arg3[arg1->f8]) < -0x2F00) {
             return var_v0;
         }
     }
     var_v0 = 0;
-    if (guess_Vec3sDotAdd_3(arg2 + (arg1->fa * 8), (s32) D_8017E918, *(s32 *)(arg3 + (arg1->fc * 4))) < -0x2F00) {
+    if (guess_Vec3sDotAdd_3(&arg2[arg1->fa], D_8017E918, arg3[arg1->fc]) < -0x2F00) {
         return var_v0;
     }
     var_v0 = 0;
-    if (guess_Vec3sDotAdd_3(arg2 + (arg1->fe * 8), (s32) D_8017E918, *(s32 *)(arg3 + (arg1->f10 * 4))) < -0x2F00) {
+    if (guess_Vec3sDotAdd_3(&arg2[arg1->fe], D_8017E918, arg3[arg1->f10]) < -0x2F00) {
         return var_v0;
     }
     if ((arg0 << 16) < 0) {
         var_v0 = 0;
-        if (guess_Vec3sDotAdd_3(arg2 + (arg1->f12 * 8), (s32) D_8017E918, *(s32 *)(arg3 + (arg1->f14 * 4))) < -0x2F00) {
+        if (guess_Vec3sDotAdd_3(&arg2[arg1->f12], D_8017E918, arg3[arg1->f14]) < -0x2F00) {
             return var_v0;
         }
     }
@@ -2085,15 +2085,15 @@ s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, s32 arg2, s32 arg3) {
 block_13:
     return 0;
 block_14:
-    __builtin_memcpy(&guess_g_BoxHitNormalX, (void *)temp_s4, 8);
+    __builtin_memcpy(&guess_g_BoxHitNormalX, temp_s4, 8);
     VectorNormalSS(D_8017E91C, D_8017E91C);
     {
-        u16 *pB8 = (u16 *)D_8017E91C;
-        u16 *pB4b = (u16 *)D_8017E918;
-        pB4b[0] = pB4b[0] - ((pB8[0] << 0x10) >> 0x1B);
+        SVECTOR *pB8 = D_8017E91C;
+        SVECTOR *pB4b = D_8017E918;
+        pB4b->vx = pB4b->vx - (((u16)pB8->vx << 0x10) >> 0x1B);
         var_v0 = 1;
-        pB4b[1] = pB4b[1] - ((pB8[1] << 0x10) >> 0x1B);
-        pB4b[2] = pB4b[2] - ((pB8[2] << 0x10) >> 0x1B);
+        pB4b->vy = pB4b->vy - (((u16)pB8->vy << 0x10) >> 0x1B);
+        pB4b->vz = pB4b->vz - (((u16)pB8->vz << 0x10) >> 0x1B);
     }
     return var_v0;
 }
@@ -2114,16 +2114,16 @@ s32 func_80135004(s32 arg0, Unkstruct_801343C4 *p1, SVECTOR *p2)
 
     extern s32 D_80184120;
     extern int func_80134A74(int, s16, s16, int);
-    extern s16 * D_8017E914;
-    extern s16 * D_8017E910;
-    extern u8 D_8017E91C;
-    extern s16 *D_8017E918;
+    extern SVECTOR * D_8017E914;
+    extern SVECTOR * D_8017E910;
+    extern SVECTOR * D_8017E91C;
+    extern SVECTOR * D_8017E918;
     extern u16 D_80184130;
 
-    register s16 *pb0 __asm__("$9");   /* aD8017E914_80135004 -> $t1 */  // !FAKE: pin $9 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
-    register s16 *pac __asm__("$6");   /* aD8017E910_80135004 -> $a2 */  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
-    register s16 *pb8 __asm__("$8");   /* D_8017E91C -> $t0 */  // !FAKE: pin $8 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
-    u16 *pb4;
+    register SVECTOR *pb0 __asm__("$9");   /* aD8017E914_80135004 -> $t1 */  // !FAKE: pin $9 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
+    register SVECTOR *pac __asm__("$6");   /* aD8017E910_80135004 -> $a2 */  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
+    register SVECTOR *pb8 __asm__("$8");   /* D_8017E91C -> $t0 */  // !FAKE: pin $8 — NEEDED DIFFERS (P36 rung B t8_tus2) wall:lreg-priority
+    SVECTOR *pb4;
     u16 a, b;
     int id;
     int a1v, a2v, d94;
@@ -2131,34 +2131,34 @@ s32 func_80135004(s32 arg0, Unkstruct_801343C4 *p1, SVECTOR *p2)
     pb0 = D_8017E914;
     __asm__ __volatile__("" : : "r"(pb0));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:sched1-birth-boost
 
-    a = p2->vx; pac = D_8017E910; pb0[0] = a; b = p1->unk0; pb8 = (*(s16 * *)&D_8017E91C); pac[0] = b; pb8[0] = a - b;
-    a = p2->vy; pb0[1] = a; b = p1->unk2; pac[1] = b; pb8[1] = a - b;
-    a = p2->vz; pb0[2] = a; b = p1->unk4; pac[2] = b; pb8[2] = a - b;
+    a = p2->vx; pac = D_8017E910; pb0->vx = a; b = p1->unk0; pb8 = D_8017E91C; pac->vx = b; pb8->vx = a - b;
+    a = p2->vy; pb0->vy = a; b = p1->unk2; pac->vy = b; pb8->vy = a - b;
+    a = p2->vz; pb0->vz = a; b = p1->unk4; pac->vz = b; pb8->vz = a - b;
 
     id = ((int)arg0) & 0xFFFF;
-    a1v = pac[0]; a2v = pac[2]; d94 = D_80184120;
+    a1v = pac->vx; a2v = pac->vz; d94 = D_80184120;
     D_80184130 = 0;
 
     if (func_80134A74(id, a1v, a2v, d94)) {
     found:
-        pb4 = (*(u16 * *)&D_8017E918);
-        p2->vx = pb4[0];
-        p2->vy = pb4[1];
-        p2->vz = pb4[2];
+        pb4 = D_8017E918;
+        p2->vx = pb4->vx;
+        p2->vy = pb4->vy;
+        p2->vz = pb4->vz;
         p2->pad = D_80184130;
         return 1;
     }
     {
-        u16 *qb;   /* aD8017E910_80135004 -> $a0 (reloaded) */
+        SVECTOR *qb;   /* aD8017E910_80135004 -> $a0 (reloaded) */
         int qa0;   /* aD8017E914_80135004[0], kept in $a1 for the 2nd-call arg */
-        u16 *qa;   /* aD8017E914_80135004 -> $a2 (reloaded) */
-        qb = (u16 *)D_8017E910;
-        qa = (u16 *)D_8017E914;
-        qa0 = qa[0];
-        if (((qb[0] & 0xFF80) == (qa0 & 0xFF80)) &&
-            ((qb[2] & 0xFF80) == (qa[2] & 0xFF80)))
+        SVECTOR *qa;   /* aD8017E914_80135004 -> $a2 (reloaded) */
+        qb = D_8017E910;
+        qa = D_8017E914;
+        qa0 = (u16)qa->vx;
+        if ((((u16)qb->vx & 0xFF80) == (qa0 & 0xFF80)) &&
+            (((u16)qb->vz & 0xFF80) == ((u16)qa->vz & 0xFF80)))
             return 0;
-        if (func_80134A74(id, (s16)qa0, (s16)qa[2], D_80184120))
+        if (func_80134A74(id, (s16)qa0, (s16)qa->vz, D_80184120))
             goto found;
         return 0;
     }
@@ -2176,35 +2176,35 @@ extern int func_80134A74(int, s16, s16, int);
 
 int func_80135168(u16 arg0, u16 *p1, u16 *p2)
 {
-    extern s16 *D_8017E918;
+    extern SVECTOR * D_8017E918;
     extern int D_80184120;
     extern u16 D_80184130;
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §100); the whole-binary byte-gate is the arbiter. */
-    extern u8 D_8017E910;
-    extern u8 D_8017E914;
-    extern u8 D_8017E91C;
-    s16 *pb0;
-    s16 *pac;
-    s16 *pb8;
-    u16 *pb4;
+    extern SVECTOR * D_8017E910;
+    extern SVECTOR * D_8017E914;
+    extern SVECTOR * D_8017E91C;
+    SVECTOR *pb0;
+    SVECTOR *pac;
+    SVECTOR *pb8;
+    SVECTOR *pb4;
     u16 ax, bx, ay, by, az, bz;
     int a1v, a2v, d94;
 
-    pb0 = (*(s16 * *)&D_8017E914);
+    pb0 = D_8017E914;
 
-    ax = p2[0]; pac = (*(s16 * *)&D_8017E910); pb0[0] = ax; bx = p1[0]; pb8 = (*(s16 * *)&D_8017E91C); pac[0] = bx; pb8[0] = ax - bx;
-    ay = p2[1]; pb0[1] = ay; by = p1[1]; pac[1] = by; pb8[1] = ay - by;
-    az = p2[2]; pb0[2] = az; bz = p1[2]; pac[2] = bz; pb8[2] = az - bz;
+    ax = p2[0]; pac = D_8017E910; pb0->vx = ax; bx = p1[0]; pb8 = D_8017E91C; pac->vx = bx; pb8->vx = ax - bx;
+    ay = p2[1]; pb0->vy = ay; by = p1[1]; pac->vy = by; pb8->vy = ay - by;
+    az = p2[2]; pb0->vz = az; bz = p1[2]; pac->vz = bz; pb8->vz = az - bz;
 
-    a1v = pac[0]; a2v = pac[2]; d94 = D_80184120;
+    a1v = pac->vx; a2v = pac->vz; d94 = D_80184120;
     ((H16 *)&D_80184130)->h = 0;
     if (func_80134A74(arg0, a1v, a2v, d94)) {
-        pb4 = (*(u16 * *)&D_8017E918);
-        p2[0] = pb4[0];
-        p2[1] = pb4[1];
-        p2[2] = pb4[2];
+        pb4 = D_8017E918;
+        p2[0] = pb4->vx;
+        p2[1] = pb4->vy;
+        p2[2] = pb4->vz;
         p2[3] = D_80184130;
         return 1;
     }
@@ -2250,9 +2250,9 @@ s32 func_80135260(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, Unkstruct_801343C4 *param_4);
     extern s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1);
     extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
-    extern u16 * D_8017E910;
-    extern u16 * D_8017E914;
-    extern u16 * D_8017E91C;
+    extern SVECTOR * D_8017E910;
+    extern SVECTOR * D_8017E914;
+    extern SVECTOR * D_8017E91C;
     extern s32 D_80184134;
     extern s32 D_80184154;
 
@@ -2265,11 +2265,11 @@ s32 func_80135260(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     s32 *p;
     s32 flag;
     s32 q;
-    u16 *pa;
-    u16 *pb;
-    u16 *pc;
-    u16 *pd;
-    u16 *pe;
+    SVECTOR *pa;
+    SVECTOR *pb;
+    SVECTOR *pc;
+    SVECTOR *pd;
+    SVECTOR *pe;
     u16 t;
 
     switch (((s32 (*)(void *, s32, s16 *, s16 *))func_80135480)((void *)arg0, arg1, ((s16 *)arg2), ((s16 *)arg3))) {
@@ -2323,19 +2323,19 @@ elsepath:
     pa = D_8017E914;
     pb = D_8017E910;
     pc = D_8017E91C;
-    pc[0] = pa[0] - pb[0];
-    pc[1] = pa[1] - pb[1];
-    pc[2] = pa[2] - pb[2];
-    if (func_80134A74(0, (s16)pb[0], (s16)pb[2], (int)p) != 0) {
+    pc->vx = pa->vx - pb->vx;
+    pc->vy = pa->vy - pb->vy;
+    pc->vz = pa->vz - pb->vz;
+    if (func_80134A74(0, (s16)pb->vx, (s16)pb->vz, (int)p) != 0) {
         goto hit;
     }
     pd = D_8017E910;
     pe = D_8017E914;
-    t = pe[0];
-    if (((pd[0] & 0xFF80) == (t & 0xFF80)) && ((pd[2] & 0xFF80) == (pe[2] & 0xFF80))) {
+    t = pe->vx;
+    if ((((u16)pd->vx & 0xFF80) == (t & 0xFF80)) && (((u16)pd->vz & 0xFF80) == ((u16)pe->vz & 0xFF80))) {
         return 0;
     }
-    if (func_80134A74(0, (s16)t, (s16)pe[2], (int)p) != 0) {
+    if (func_80134A74(0, (s16)t, (s16)pe->vz, (int)p) != 0) {
         goto hit;
     }
     return 0;
@@ -2376,8 +2376,8 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, Unkstr
     /* [T48] moved from FILE scope into the two consumers: a file-scope decl of these symbols
        forces every LATER function in this TU to agree with it, which blocks a byte-true
        pointer-typed decl in func_80135260. Declaration-only move; R22 is the arbiter. */
-    extern u8 D_8017E914;
-    extern u8 D_8017E910;
+    extern SVECTOR * D_8017E914;
+    extern SVECTOR * D_8017E910;
     extern s16 *D_801870B4;
     extern u8 D_801870B8;
         extern void func_80048EAC(void *m0, void *m1);
@@ -2396,7 +2396,7 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, Unkstr
     s32 result;
     s32 mode;
     s32 q1, q2;
-    s32 p;
+    Unkstruct_80135EB0 *p;
     s32 t18, t1A, t1C;
     s32 *m;
 
@@ -2433,7 +2433,7 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, Unkstr
             result = 2;
             /* fallthrough */
         case 0x20000000:
-            p = (param_2 & 0xFFFFFFF) | 0x80000000;
+            p = (Unkstruct_80135EB0 *)((param_2 & 0xFFFFFFF) | 0x80000000);
             t18 = param_1->head.unk18.w.unk18.s;
             t1A = param_1->head.unk18.w.unk1A.s;
             t1C = param_1->head.unk18.w.unk1C.u;
@@ -2443,16 +2443,16 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, Unkstr
             mat2.w8 = t1A;
             mat2.h10 = t1C;
             SetRotMatrix(&mat2);
-            vecin.vx = ((Unkstruct_80135480_7 *)p)->unk4.u;
-            vecin.vy = ((Unkstruct_80135480_7 *)p)->unk8.u;
-            vecin.vz = ((Unkstruct_80135480_7 *)p)->unkC.u;
+            vecin.vx = p->unk4.u;
+            vecin.vy = p->unk8.u;
+            vecin.vz = p->unkC.u;
             ApplyRotMatrix(&vecin, &rotout);
             D_80184158 = rotout.a;
             D_8018415C = rotout.b;
             D_80184160 = rotout.c;
-            vecin.vx = CAST_ALIAS(u16, p, 6);
-            vecin.vy = ((Unkstruct_80135480_7 *)p)->unkA.u;
-            vecin.vz = ((Unkstruct_80135480_7 *)p)->unkE.u;
+            vecin.vx = CAST_ALIAS(u16, (u8 *)p, 6);
+            vecin.vy = p->unkA.u;
+            vecin.vz = p->unkE.u;
             ApplyRotMatrix(&vecin, &rotout);
             D_80184154 = 0;
             D_8018415A = rotout.a;
@@ -2467,30 +2467,30 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, Unkstr
             break;
         }
         {
-            s16 *p = *(s16 **)&D_8017E910;
-            p[0] = in0.a;
-            p[1] = in0.b;
-            p[2] = in0.c;
+            SVECTOR *p = D_8017E910;
+            p->vx = in0.a;
+            p->vy = in0.b;
+            p->vz = in0.c;
         }
         {
-            s16 *p = *(s16 **)&D_8017E914;
-            p[0] = in1.a;
-            p[1] = in1.b;
-            p[2] = in1.c;
+            SVECTOR *p = D_8017E914;
+            p->vx = in1.a;
+            p->vy = in1.b;
+            p->vz = in1.c;
         }
         return result;
     }
     {
-        s16 *p = *(s16 **)&D_8017E910;
-        p[0] = in0.a;
-        p[1] = (u16)param_3[1] - param_1->unk34.f.unk4C;
-        p[2] = in0.c;
+        SVECTOR *p = D_8017E910;
+        p->vx = in0.a;
+        p->vy = (u16)param_3[1] - param_1->unk34.f.unk4C;
+        p->vz = in0.c;
     }
     {
-        s16 *p = *(s16 **)&D_8017E914;
-        p[0] = param_4->unk0 - param_1->unk34.f.unk48;
-        p[1] = param_4->unk2 - param_1->unk34.f.unk4C;
-        p[2] = param_4->unk4 - param_1->unk34.f.unk50;
+        SVECTOR *p = D_8017E914;
+        p->vx = param_4->unk0 - param_1->unk34.f.unk48;
+        p->vy = param_4->unk2 - param_1->unk34.f.unk4C;
+        p->vz = param_4->unk4 - param_1->unk34.f.unk50;
     }
     return 1;
 }
@@ -2504,15 +2504,15 @@ extern s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1);
 extern int func_80134A74(int, s16, s16, int);
 extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
 
-extern u8 D_8017E910;
-extern u8 D_8017E914;
-extern u8 D_8017E91C;
+extern SVECTOR *D_8017E910;
+extern SVECTOR *D_8017E914;
+extern SVECTOR *D_8017E91C;
 extern s32 D_80184134;
 extern s32 D_80184154;
 
 s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 pad_[8];
-    s32 sp;
+    void **sp;
     s32 p1;
     s32 mode;
     s32 p0;
@@ -2552,7 +2552,7 @@ s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (func_80135EB0(sp, 0) != 0) {
             goto hit;
         }
-        sp = *(s32 *)sp;
+        sp = *sp;
         if (sp == 0) {
             return 0;
         }
@@ -2562,18 +2562,18 @@ hit:
                 func_80136A94(mode, p0, p3, base);
                 return 1;
             }
-            sp = *(s32 *)sp;
+            sp = *sp;
         } while (sp != 0);
         return 0;
     }
     {
-        u16 *pb = (*(u16 * *)&D_8017E914);
-        u16 *pa = (*(u16 * *)&D_8017E910);
-        s16 *pc = (*(s16 * *)&D_8017E91C);
-        pc[0] = pb[0] - pa[0];
-        pc[1] = pb[1] - pa[1];
-        pc[2] = pb[2] - pa[2];
-        if (func_80134A74(0, (s16)pa[0], (s16)pa[2], sp) == 0) {
+        SVECTOR *pb = D_8017E914;
+        SVECTOR *pa = D_8017E910;
+        SVECTOR *pc = D_8017E91C;
+        pc->vx = pb->vx - pa->vx;
+        pc->vy = pb->vy - pa->vy;
+        pc->vz = pb->vz - pa->vz;
+        if (func_80134A74(0, (s16)pa->vx, (s16)pa->vz, sp) == 0) {
             return 0;
         }
     }

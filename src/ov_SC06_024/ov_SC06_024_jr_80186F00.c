@@ -591,7 +591,7 @@ extern s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3
 extern s32 func_8014E98C(Unkstruct_80126B58 *a0);
 extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHitFlags
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
 extern s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3);
 extern s32 func_8014ED80(SubED80 *a0);
@@ -1908,7 +1908,7 @@ extern s32 D_80127070;
 extern s32 D_80127074;
 extern s16 D_80126D20;
 extern void func_8016EE94(s32 a0, s32 a1);
-extern void func_8016EFC8(s32 a0, s32 a1);
+extern void func_8016EFC8(s32 *a0, s32 a1);
 extern s32 func_8016EFA8(s32 a0);
 extern void func_8016F094(Unkstruct_80126B58 *a0);
 extern s32 func_8016F0AC(void);
@@ -3081,7 +3081,7 @@ s32 func_8018769C(s32 param_1, s32 param_2)
 {
 
     extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
-    extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+    extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     extern s32 *D_80126B90;
     extern u8 D_801BC430[];
     s32 buf[8];
@@ -4256,7 +4256,7 @@ extern void func_8012B260(Unkstruct_801202A0 *a0);
 extern SVECTOR D_801BC570[];
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern s32  func_8012CBF4(s32 a0);
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
 extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -4417,7 +4417,7 @@ void func_801892FC(s32 param_1)
  * `extern void func_8018956C(s32 a0, s32 a1);` (L7388, and DEFINES it at L7711)
  * and `extern u8 guess_g_BoxHitNormalX[];` (L598) — all fleet-canonical and identical to
  * the spellings below, so only the two `D_80126B7 8/90` pointer externs
- * (canonical form `extern s32 *guess_g_PlayerModelPtr;`, 3297 fleet occurrences) and the
+ * (canonical form `extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr;`, 3297 fleet occurrences) and the
  * two local typedefs need to travel.  Uniquify the typedef names per §120 if
  * the TU already carries a V4/Ent (it carries neither of these two spellings).
  *
@@ -4442,7 +4442,7 @@ extern void func_8018956C(s32 a0, s32 a1);
 
 s32 func_8018937C(Unkstruct_801202A0 *self, s32 arg1, s32 arg2, s32 arg3, u16 kind) {
 
-    extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+    extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     extern s32 *D_80126B90;
     extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern u8   guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
@@ -4631,11 +4631,11 @@ s32 func_80189938(s32 a0, s16 a1)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+    extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     s32 d;
 
     d = (func_8012B6D4(&aD80126B5C_s, (s16 *)(a0 + 4)) -
-         ((Unkstruct_8001C9D0 *)guess_g_PlayerModelPtr)->head.unk10.w.unk12.s) & 0xFFF;
+         guess_g_PlayerModelPtr->head.unk10.w.unk12.s) & 0xFFF;
     if (d < 0x800) {
         return d < a1;
     } else {

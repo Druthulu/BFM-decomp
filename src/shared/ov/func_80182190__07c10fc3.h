@@ -5,9 +5,9 @@ extern void func_800167B8(s32 a0);
 extern void func_801824E0(void *a0);
 extern s32 D_801E8770;
 s32 func_80182190(s32 param_1) {
-    D_801E8770 = 0;
+    Dst *a = param_1; D_801E8770 = 0;
     ((void (*)(void *, s32))func_8016EDEC)((void *)func_801824E0, 0x1000000);
     func_800167B8(0);
-    *(u8 *)(param_1 + 0x15) = *(u8 *)(param_1 + 0x15) + 1;
+    a->unk15 = a->unk15 + 1;
     return 0;
 }

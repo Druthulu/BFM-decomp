@@ -708,7 +708,7 @@ typedef struct {
     } unk50;
     /* 0x0054 */ union {
         s32 s;
-        u32 u;
+        u32 u; struct { u16 lo; s16 hi; } i;
     } unk54;
     /* 0x0058 */ union {
         s32 s;

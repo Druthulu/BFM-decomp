@@ -3738,7 +3738,7 @@ u8 *func_8018D820(s16 a0, u8 *a1, s32 a2) {
 extern u16 D_80126CB4;
 extern u16 D_80126CB6;
 extern u16 D_80126CB8;
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Mat32_8018A390_8018FE94 D_800AE620;
 
 extern void guess_ClearVelocityAndSetGravity(Unkstruct_801202A0 *a0);
@@ -3790,7 +3790,7 @@ body:
     vec[0] = 0;
 
     m = D_800AE620;
-    RotMatrixY(*(s16 *)((u8 *)guess_g_PlayerModelPtr + 0x12), &m);
+    RotMatrixY(guess_g_PlayerModelPtr->head.unk10.w.unk12.s, &m);
 
     pos[1] = CAST_WIDTH(s32, a0, 0x8);
     do {
@@ -5094,7 +5094,7 @@ void func_8018F320(void *a0) {
 }
 
 
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern u8 D_801E33F0[];
 extern s32 func_8012BDBC(s32 a0, s32 a1);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -5835,7 +5835,7 @@ extern s32 func_800296F8(Blk36_800296F8 *arg0);
 
 #include "common.h"
 
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern u8 D_801E8670[];
 extern s32 func_8012BDBC(s32 a0, s32 a1);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
@@ -5865,7 +5865,7 @@ s32 func_801904BC(void *param_1)
     s32 flag;
 
     obj = *(s32 *)((s32)param_1 + 0x64);
-    m = *(MATRIX *)((u8 *)guess_g_PlayerModelPtr + 0x34);
+    m = guess_g_PlayerModelPtr->unk34.coord;
 
     gte_SetRotMatrix(&m);
     gte_SetTransMatrix(&m);

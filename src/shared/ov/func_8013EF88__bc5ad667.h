@@ -23,11 +23,11 @@ void func_8013EF88(void)
                 guess_g_MenuPanelSlide[i].f0 = guess_g_MenuPanelSlide[i].f0 + t;
             }
             if (guess_g_MenuTransitionTimer < 3) {
-                u16 *s = &(*(u16 *)&D_8017FE3E);
+                s16 *s = &D_8017FE3E;
                 *s -= 1;
             }
             {
-                u16 *w = &(*(u16 *)&D_8017FE3C);
+                u16 *w = &D_8017FE3C;
                 *w -= 2;
                 if ((s16)*w < 0) {
                     *w = 0;

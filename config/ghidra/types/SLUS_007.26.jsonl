@@ -2346,7 +2346,8 @@
 {"k":"type","kind":"struct","path":"/bfm/Unkstruct_80078E78__unk4__v1","size":4,"packed":false,"fields":[{"off":0,"len":4,"name":"unk0","type":"/bfm/u32","comment":null}]}
 {"k":"type","kind":"struct","path":"/bfm/Unkstruct_80078E78__unk4__v2","size":4,"packed":false,"fields":[{"off":0,"len":4,"name":"unk0","type":"/bfm/s32","comment":null}]}
 {"k":"type","kind":"union","path":"/bfm/Unkstruct_80078E78__unk50","size":4,"packed":false,"fields":[{"len":4,"name":"s","type":"/bfm/s32","comment":null},{"len":4,"name":"u","type":"/bfm/u32","comment":null}]}
-{"k":"type","kind":"union","path":"/bfm/Unkstruct_80078E78__unk54","size":4,"packed":false,"fields":[{"len":4,"name":"s","type":"/bfm/s32","comment":null},{"len":4,"name":"u","type":"/bfm/u32","comment":null}]}
+{"k":"type","kind":"union","path":"/bfm/Unkstruct_80078E78__unk54","size":4,"packed":false,"fields":[{"len":4,"name":"s","type":"/bfm/s32","comment":null},{"len":4,"name":"u","type":"/bfm/u32","comment":null},{"len":4,"name":"i","type":"/bfm/Unkstruct_80078E78__unk54__i","comment":null}]}
+{"k":"type","kind":"struct","path":"/bfm/Unkstruct_80078E78__unk54__i","size":4,"packed":false,"fields":[{"off":0,"len":2,"name":"lo","type":"/bfm/u16","comment":null},{"off":2,"len":2,"name":"hi","type":"/bfm/s16","comment":null}]}
 {"k":"type","kind":"union","path":"/bfm/Unkstruct_80078E78__unk58","size":4,"packed":false,"fields":[{"len":4,"name":"s","type":"/bfm/s32","comment":null},{"len":4,"name":"u","type":"/bfm/u32","comment":null}]}
 {"k":"type","kind":"union","path":"/bfm/Unkstruct_80078E78__unk5C","size":4,"packed":false,"fields":[{"len":4,"name":"s","type":"/bfm/s32","comment":null},{"len":4,"name":"u","type":"/bfm/u32","comment":null}]}
 {"k":"type","kind":"union","path":"/bfm/Unkstruct_80078E78__unk60","size":4,"packed":false,"fields":[{"len":4,"name":"s","type":"/bfm/s32","comment":null},{"len":4,"name":"u","type":"/bfm/u32","comment":null}]}

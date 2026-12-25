@@ -7,5 +7,5 @@ u8 SHARED_FN(u32 a0, u32 a1) {
     offset = (Unkstruct_80078D98 *)((u8 *)offset + (u32)&D_80078D98);
     a1 &= 0xFF;
     offset = (Unkstruct_80078D98 *)((u8 *)offset + a1);
-    return *(u8*)((u8 *)offset + 0x32);
+    return offset->unk32.b[0];
 }

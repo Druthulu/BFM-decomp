@@ -35,7 +35,7 @@ void func_80186764(Unkstruct_801202A0 *param_1)
     param_1->unk20.m->head.unk4.s |= 0x40000000;
     func_8001D0E8(param_1->unk20.val, 0xDC, 0x98);
     param_1->unk20.m->head.unk2C.u |= 0x20;
-    *(s32 *)(param_1->unk20.val + 0x80) = (s32)&(*(u8 *)&D_801E8270);
+    *(s32 *)(param_1->unk20.val + 0x80) = (s32)&D_801E8270;
     D_801E827D = 0xFF;
     D_801E829E = 0xFF;
     D_801E82AC = 0xFF;

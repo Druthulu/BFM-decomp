@@ -245,7 +245,7 @@ extern void func_8012AD64(Unkstruct_801202A0 *p, s16 v);
 extern void func_8012AD6C(Unkstruct_801202A0 *a0);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -325,7 +325,7 @@ extern void *func_8001CFDC(s32 a, s32 b);
 extern s32 guess_AllocModelObject(void);
 extern u8 D_800B3DF0[];
 extern s32 func_8012C1DC(Unkstruct_801202A0 *a0);
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern u16 * func_8012C284(u16 *a0);
 extern u8 D_80120194[];
 extern s32 func_8012C2D0(void);
@@ -579,20 +579,20 @@ extern void func_8013339C(short *param_1, short *param_2);
 extern s32 func_8013361C(Unkstruct_80135EB0 *a0, Unkstruct_80135EB0 *a1, SVECTOR *a2, SVECTOR *a3);
 extern void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern void func_801336E8(void *a0, int a1, int a2);
-extern s32 D_80184124;
+extern Map_80133AB0 *D_80184124[];
 extern void func_8013373C(s32 a0);
 extern s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2);
 extern s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3);
-extern s32 func_80133CD4(int arg0, s16 * cmd, SVECTOR *base, s32 * arr);
+extern s32 func_80133CD4(int arg0, S0_801347A0 *cmd, SVECTOR *base, s32 * arr);
 extern s32 guess_Vec3sDotAdd(Vec3s *a0, Vec3s *a1, s32 a2);
 extern s32 guess_PlaneDistBelowLimit(s16 *a0, Vec3s *a1, s32 a2, s16 *a3);
 extern s32 func_801343C4(s32 angle, Unkstruct_801343C4 *p1, SVECTOR *p2);
 extern s32 func_80134510(SVECTOR *param);
 extern s32 func_801345F8(s32 arg);
-extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 arg3);
+extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
 extern s32 guess_Vec3sDotAdd_2(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4);
-extern s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, s32 arg2, s32 arg3);
+extern s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
 extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern int func_80134A74(int, s16, s16, int);
 extern int func_80135168(u16 arg0, u16 *p1, u16 *p2);
@@ -2874,9 +2874,9 @@ extern s32 D_80127070;
 extern s32 D_80127074;
 extern s16 D_80126D20;
 extern void func_8016EE94(s32 a0, s32 a1);
-extern void func_8016EFC8(s32 a0, s32 a1);
+extern void func_8016EFC8(s32 *a0, s32 a1);
 extern s32 func_8016EFA8(s32 a0);
-extern void func_8016EFC8(s32 a0, s32 a1);
+extern void func_8016EFC8(s32 *a0, s32 a1);
 extern void func_8016F094(Unkstruct_80126B58 *a0);
 extern void func_8017196C(Unkstruct_80126B58 *a0, s8 a1);   /* == DEFINE_func_8017196C's own signature */
 extern void func_80147060(Unkstruct_80126B58 *a0);
@@ -3943,9 +3943,9 @@ s32 func_80175268(s32 param_1)
 {
 
     extern u8 D_80078EC0;
-    extern VoidFn D_80181A28[];
+    extern VoidFn D_80181A28[]; s32 i;
     CAST_ALIAS(u32, param_1, 0x44) |= 2;
-    (*(VoidFn *)((s32)D_80181A28 + ((D_80078EC0 - 1) << 2)))();
+    i = D_80078EC0 - 1; D_80181A28[i]();
 }
 
 
@@ -4174,7 +4174,7 @@ void func_80175DA8(param_1)
     i = 0;
     do {
         p->tag = ((u32)(p - 1) & 0xFFFFFF) | 0x4000000;
-        p->code.w = *(u32 *)src;
+        p->code.w = LOWU(*src);
         src += 2;
         if (i < 2) {
             p->xy.p.x = *src++ + s->unkC;
@@ -4186,9 +4186,9 @@ void func_80175DA8(param_1)
             p->xy.p.x = *src++ + s->unk14;
             p->xy.p.y = *src++ + s->unk16;
         }
-        p->uv.w = *(u32 *)src;
+        p->uv.w = LOWU(*src);
         src += 2;
-        p->wh.w = *(u32 *)src;
+        p->wh.w = LOWU(*src);
         src += 2;
         p++;
         i++;

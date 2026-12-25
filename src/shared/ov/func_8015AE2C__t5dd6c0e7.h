@@ -38,7 +38,7 @@ s32 func_8015AE2C(Unkstruct_80126B58 *arg0)
         case 1:
         case 2:
         case 6:
-            if (arg0->unkB4.val == (s32)&(*(s32 *)&D_800D4BE0)) {
+            if (arg0->unkB4.val == (s32)D_800D4BE0) {
                 if (func_80149C08(arg0) != 0) {
                     D_80181160[arg0->unk0]((void *)arg0);
                     ((void (*)(void *))func_801577C8)(arg0);
@@ -47,7 +47,7 @@ s32 func_8015AE2C(Unkstruct_80126B58 *arg0)
             }
             if ((arg0->unkB4.val != (s32)&D_800D4E94) &&
                 (arg0->unkB4.val != (s32)&D_800D4ED4) &&
-                (arg0->unkB4.val != (s32)&(*(s32 *)&D_800D4F8C))) {
+                (arg0->unkB4.val != (s32)D_800D4F8C)) {
                 if (func_8015B6F4(arg0) == 0) {
                     ((void (*)(void *))func_8015B7B4)(arg0);
                 }
@@ -83,7 +83,7 @@ s32 func_8015AE2C(Unkstruct_80126B58 *arg0)
         if ((arg0->unk240.val == 0) && (((s32 (*)(void *))func_8015B858)(arg0) != 0)) {
             arg0->unk240.val += 1;
         }
-        if ((arg0->unkB4.val == (s32)&(*(s32 *)&D_800D4BE0)) && (arg0->unkB8.u & 0x8000)) {
+        if ((arg0->unkB4.val == (s32)D_800D4BE0) && (arg0->unkB8.u & 0x8000)) {
             ((void (*)(void *))func_8015B8F8)(arg0);
         } else if ((arg0->unkB4.val == (s32)&D_800D4A9C) ||
                    (arg0->unkB4.val == (s32)&D_800D4B48)) {
@@ -103,7 +103,7 @@ s32 func_8015AE2C(Unkstruct_80126B58 *arg0)
         lim = 0x40000;
         if ((arg0->unkB4.val != (s32)&D_800D4E94) &&
             (arg0->unkB4.val != (s32)&D_800D4ED4) &&
-            (arg0->unkB4.val != (s32)&(*(s32 *)&D_800D4F8C))) {
+            (arg0->unkB4.val != (s32)D_800D4F8C)) {
             lim = 0xC0000;
         }
         if (arg0->unk34 < -lim) {

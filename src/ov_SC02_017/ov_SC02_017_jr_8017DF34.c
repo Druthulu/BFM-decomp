@@ -602,7 +602,7 @@ extern s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3
 extern s32 func_8014E98C(Unkstruct_80126B58 *a0);
 extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHitFlags
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
 extern s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3);
 extern s32 func_8014ED80(SubED80 *a0);
@@ -1927,7 +1927,7 @@ extern s32 D_80127070;
 extern s32 D_80127074;
 extern s16 D_80126D20;
 extern void func_8016EE94(s32 a0, s32 a1);
-extern void func_8016EFC8(s32 a0, s32 a1);
+extern void func_8016EFC8(s32 *a0, s32 a1);
 extern s32 func_8016EFA8(s32 a0);
 extern void func_8016F094(Unkstruct_80126B58 *a0);
 extern s32 func_8016F0AC(void);
@@ -4839,7 +4839,7 @@ void func_80181604(s32 param_1) {
  * into a local array first (func_8018E208's idiom in ov_SC02_011), and has only ONE
  * gate (no func_8012BDBC), storing the literal 4 instead of 3. */
 
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern u8 D_8018E328[];
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_80172710(void);
@@ -5053,7 +5053,7 @@ void func_80181CF0(void *a0)
 extern s32 rand(void);
 extern void func_8012E014(Unkstruct_801202A0 *a0);
 extern s32 func_80181E98(u8 *a0);
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
 void func_80181D80(s32 s0) {
     s32 pad[11];
@@ -5063,7 +5063,7 @@ void func_80181D80(s32 s0) {
     }
     ((Unkstruct_8001C9D0 *)*(s32 *)(s0 + 0x20))->head.unk10.w.unk12.u += CAST_WIDTH(u16, s0, 0xDC);
     if (((Unkstruct_801202A0 *)s0)->unk74 != 0) {
-        *(u16 *)((s32)guess_g_PlayerModelPtr + 0x12) += CAST_WIDTH(u16, s0, 0xDC);
+        guess_g_PlayerModelPtr->head.unk10.w.unk12.u += CAST_WIDTH(u16, s0, 0xDC);
         func_8012E014(s0);
     }
     if (--((Unkstruct_801202A0 *)s0)->unk1C.s == 0) {
@@ -5521,7 +5521,7 @@ s32 func_8018287C(void *param_1)
 
 
 
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern u8 D_8018E61C[];
 
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
@@ -6195,10 +6195,10 @@ extern void guess_SetGameFlag(s32 arg0, s32 arg1);
     }
 
 
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
 void func_80183AFC(void) {
-    ((Unkstruct_8001C9D0 *)guess_g_PlayerModelPtr)->head.unk10.w.unk12.s = 0xC00;
+    guess_g_PlayerModelPtr->head.unk10.w.unk12.s = 0xC00;
 }
 
 

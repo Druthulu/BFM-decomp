@@ -311,7 +311,7 @@ extern void *func_8001CFDC(s32 a, s32 b);
 extern s32 guess_AllocModelObject(void);
 extern u8 D_800B3DF0[];
 extern s32 func_8012C1DC(Unkstruct_801202A0 *a0);
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern u16 * func_8012C284(u16 *a0);
 extern u8 D_80120194[];
 extern s32 func_8012C2D0(void);
@@ -1237,7 +1237,7 @@ void func_80145CEC(void) {
     extern s32 guess_g_PlayerTmdList; // Names ledger: config/names.tsv guess_g_PlayerTmdList
     extern s32 D_801152C8;
     extern s32 D_80183E58;
-    extern s32 * guess_g_PlayerModelPtr[1]; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+    extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr[1]; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     extern s32 * D_800AF7C8;
     extern s32 * D_80126B90;
     extern s16 D_80126BB8;
@@ -1263,7 +1263,7 @@ void func_80145CEC(void) {
     (void)&pad;
 
     guess_ZeroMemory(&guess_g_PlayerActor, 0x254);
-    guess_g_PlayerModelPtr[0] = (s32 *)&guess_g_PlayerModelObject;
+    guess_g_PlayerModelPtr[0] = (Unkstruct_8001C9D0 *)&guess_g_PlayerModelObject;
     D_800AF7C8 = (s32 *)&D_801152C8;
     func_8001C320(&guess_g_PlayerModelObject, &guess_g_PlayerTmdList);
     *(s32 *)((s32)guess_g_PlayerModelPtr[0] + 0x28) = 0x7fff7fff;
@@ -1287,7 +1287,7 @@ void func_80145CEC(void) {
     guess_ClearHideRequest221(&guess_g_PlayerActor);
     guess_ClearHideRequest220(&guess_g_PlayerActor);
     guess_ClearHideRequest222(&guess_g_PlayerActor);
-    *(u16 *)((s32)guess_g_PlayerModelPtr[0] + 0x2c) = *(u16 *)((s32)guess_g_PlayerModelPtr[0] + 0x2c) | 0x50;
+    guess_g_PlayerModelPtr[0]->head.unk2C.u = guess_g_PlayerModelPtr[0]->head.unk2C.u | 0x50;
     func_80149210(&guess_g_PlayerActor, 8);
     func_8014BE9C();
     func_8016533C();

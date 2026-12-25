@@ -245,7 +245,7 @@ extern void func_8012AD64(Unkstruct_801202A0 *p, s16 v);
 extern void func_8012AD6C(Unkstruct_801202A0 *a0);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -325,7 +325,7 @@ extern void *func_8001CFDC(s32 a, s32 b);
 extern s32 guess_AllocModelObject(void);
 extern u8 D_800B3DF0[];
 extern s32 func_8012C1DC(Unkstruct_801202A0 *a0);
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern u16 * func_8012C284(u16 *a0);
 extern u8 D_80120194[];
 extern s32 func_8012C2D0(void);
@@ -579,20 +579,20 @@ extern void func_8013339C(short *param_1, short *param_2);
 extern s32 func_8013361C(Unkstruct_80135EB0 *a0, Unkstruct_80135EB0 *a1, SVECTOR *a2, SVECTOR *a3);
 extern void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern void func_801336E8(void *a0, int a1, int a2);
-extern s32 D_80184124;
+extern Map_80133AB0 *D_80184124[];
 extern void func_8013373C(s32 a0);
 extern s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2);
 extern s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3);
-extern s32 func_80133CD4(int arg0, s16 * cmd, SVECTOR *base, s32 * arr);
+extern s32 func_80133CD4(int arg0, S0_801347A0 *cmd, SVECTOR *base, s32 * arr);
 extern s32 guess_Vec3sDotAdd(Vec3s *a0, Vec3s *a1, s32 a2);
 extern s32 guess_PlaneDistBelowLimit(s16 *a0, Vec3s *a1, s32 a2, s16 *a3);
 extern s32 func_801343C4(s32 angle, Unkstruct_801343C4 *p1, SVECTOR *p2);
 extern s32 func_80134510(SVECTOR *param);
 extern s32 func_801345F8(s32 arg);
-extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 arg3);
+extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
 extern s32 guess_Vec3sDotAdd_2(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4);
-extern s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, s32 arg2, s32 arg3);
+extern s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
 extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern int func_80134A74(int, s16, s16, int);
 extern int func_80135168(u16 arg0, u16 *p1, u16 *p2);
@@ -2866,9 +2866,9 @@ extern s32 D_80127070;
 extern s32 D_80127074;
 extern s16 D_80126D20;
 extern void func_8016EE94(s32 a0, s32 a1);
-extern void func_8016EFC8(s32 a0, s32 a1);
+extern void func_8016EFC8(s32 *a0, s32 a1);
 extern s32 func_8016EFA8(s32 a0);
-extern void func_8016EFC8(s32 a0, s32 a1);
+extern void func_8016EFC8(s32 *a0, s32 a1);
 extern void func_8016F094(Unkstruct_80126B58 *a0);
 extern void func_8017196C(Unkstruct_80126B58 *a0, s8 a1);   /* == DEFINE_func_8017196C's own signature */
 extern void func_80147060(Unkstruct_80126B58 *a0);
@@ -3462,7 +3462,7 @@ extern s32 D_80185350;
 extern s32 D_80185B24;
 extern s32 D_80184F3C;
 extern s32 D_8018537C;
-extern s32 D_80184F38;
+extern Cmd_80178D40 *D_80184F38;
 extern s32 func_80178B18(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 func_80178B70(s32 param_1, s32 param_2);
 extern void func_80178BB8(s32 a0, s32 a1);
@@ -3931,7 +3931,7 @@ void func_8017D2A4(void) {
 
 extern char *strcpy(char *, const char *);
 extern u32 guess_IntToBcd_3(s32 a0, s32 a1);
-extern void func_8017DCB0(s32 a0, s32 a1, void *a2, s32 a3);
+extern void func_8017DCB0(s32 a0, s32 a1, u16 *a2, s32 a3);
 
 extern void *D_80185AF0[]; /* status ptr per slot */
 extern void *D_80182614[]; /* HUD prim ptr array per slot */
@@ -4100,7 +4100,7 @@ u32 guess_IntToBcd_3(s32 a0, s32 a1) {
 
 extern unsigned short *D_80182540[];
 
-void func_8017DCB0(s32 val, s32 n, void *dst, s32 flag) {
+void func_8017DCB0(s32 val, s32 n, u16 *dst, s32 flag) {
     u32 d;
     u16 idx;
     s16 i;
@@ -4117,8 +4117,8 @@ void func_8017DCB0(s32 val, s32 n, void *dst, s32 flag) {
             }
         }
         val <<= 4;
-        *(u16 *)dst = *D_80182540[idx];
-        dst = (u16 *)dst + 1;
+        *dst = *D_80182540[idx];
+        dst++;
     }
 }
 
@@ -4183,7 +4183,7 @@ s32 *func_8017DD28(Unkstruct_8017DD28 *out) {
 
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTables"); // Names ledger: config/names.tsv guess_g_FrontOrderingTables
     extern short guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-    extern Panel_8017DD28 *D_80115134;
+    extern Unkstruct_8017C120 *D_80115134;
     extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
     extern s16 D_8011512C;
     extern u16 guess_g_MenuFrameCounter; // Names ledger: config/names.tsv guess_g_MenuFrameCounter
@@ -4197,7 +4197,7 @@ s32 *func_8017DD28(Unkstruct_8017DD28 *out) {
 
     /* `lh` on a u16-declared symbol: the address cast, not a second decl —
        the TU already fixes guess_g_MenuPanel as u16 at file scope. */
-    q = D_80115134[*(s16 *)&guess_g_MenuPanel].unk18;
+    q = D_80115134[(s16)guess_g_MenuPanel].unk18;
     if (D_8011512C == 1) {
         n = D_80182798[guess_g_MenuFrameCounter & 7];
     } else {

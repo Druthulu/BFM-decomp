@@ -4,7 +4,7 @@ extern void *D_8011F738;
 extern s32 func_80171C64(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_80171928(Unkstruct_80126B58 *a0);
 void func_8016FA44(s32 a0) {
-    if (func_80171C64(a0, *(u8 *)&D_8011F738)) {
+    if (func_80171C64(a0, (u8)(s32)D_8011F738)) {
         func_80171928((void *)a0);
     }
 }

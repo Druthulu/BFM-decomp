@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 pad_[8];
-    s32 sp;
+    void **sp;
     s32 p1;
     s32 mode;
     s32 p0;
@@ -42,7 +42,7 @@ s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (func_80135EB0(sp, 0) != 0) {
             goto hit;
         }
-        sp = *(s32 *)sp;
+        sp = *sp;
         if (sp == 0) {
             return 0;
         }
@@ -52,18 +52,18 @@ hit:
                 func_80136A94(mode, p0, p3, base);
                 return 1;
             }
-            sp = *(s32 *)sp;
+            sp = *sp;
         } while (sp != 0);
         return 0;
     }
     {
-        u16 *pb = ((u16 *)D_8017F80C);
-        u16 *pa = ((u16 *)D_8017F808);
-        s16 *pc = ((s16 *)D_8017F814);
-        pc[0] = pb[0] - pa[0];
-        pc[1] = pb[1] - pa[1];
-        pc[2] = pb[2] - pa[2];
-        if (func_80134A74(0, (s16)pa[0], (s16)pa[2], sp) == 0) {
+        SVECTOR *pb = D_8017F80C;
+        SVECTOR *pa = D_8017F808;
+        SVECTOR *pc = D_8017F814;
+        pc->vx = pb->vx - pa->vx;
+        pc->vy = pb->vy - pa->vy;
+        pc->vz = pb->vz - pa->vz;
+        if (func_80134A74(0, (s16)pa->vx, (s16)pa->vz, sp) == 0) {
             return 0;
         }
     }

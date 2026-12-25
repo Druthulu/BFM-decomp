@@ -10,7 +10,7 @@ void func_8012AAAC(Unkstruct_801202A0 *arg0) {
     s32 head;
 
     arg0->unk72 = (u16) (arg0->unk72 & 0xBFFF);
-    ptr = (Unkstruct_80185680_2 *)((void *) ((s32)arg0->unk90 + (arg0->unk94.s * 8)));
+    ptr = &arg0->unk90[arg0->unk94.s];
     if (ptr->unk4 < 0) {
         switch (ptr->unk4) {
         case -2:
@@ -25,7 +25,7 @@ void func_8012AAAC(Unkstruct_801202A0 *arg0) {
             if (link != 0) {
 pop:
                 back = arg0->unk9A;
-                M2C_FIELD(arg0, s32 *, 0x90) = link;
+                arg0->unk90 = link;
                 arg0->unk9C = 0;
                 arg0->unk9A = 0;
                 arg0->unk94.s = back;
@@ -41,7 +41,7 @@ pop:
             arg0->unk94.s = 0;
             arg0->unk9C = 0;
             arg0->unk9A = 0;
-            M2C_FIELD(arg0, s32 *, 0x90) = head;
+            arg0->unk90 = head;
             arg0->unk72 = (u16) (arg0->unk72 & 0xF9FF);
             func_8012AAAC(arg0);
             break;
@@ -57,7 +57,7 @@ pop:
             arg0->unk94.s = 0;
             arg0->unk9C = 0;
             arg0->unk9A = 0;
-            M2C_FIELD(arg0, s32 *, 0x90) = next;
+            arg0->unk90 = next;
             arg0->unk72 = (u16) (arg0->unk72 & 0xF9FF);
             func_8012AAAC(arg0);
             arg0->unk9C = saved;

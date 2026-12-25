@@ -7,7 +7,7 @@ s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3) {
     extern s32 func_80133AB0(s16, s16, s16, s32);
     extern SVECTOR *D_8017F808;
     extern SVECTOR *D_8017F80C;
-    extern s16 *D_8017F810;
+    extern SVECTOR *D_8017F810;
     extern s16 D_8018E6F4;
     extern u16 D_8018E6F8;
     extern s32 D_8018E6FC;
@@ -71,7 +71,7 @@ docall:
         eq = a2->x == a3->x && a2->y == a3->y && a2->z == a3->z;
 
         while (1) {
-            ret = func_80133AB0(0, (s16)(u16)D_8017F808->vx, (s16)(u16)D_8017F808->vz, (s32)p);
+            ret = func_80133AB0(0, D_8017F808->vx, D_8017F808->vz, (s32)p);
             if (ret == 0) break;
             acc |= ret;
             if (eq != 0) break;
@@ -82,9 +82,9 @@ docall:
             if (D_8017F808->pad >= -0xBCB) {
                 guess_g_BoxHitNormalX = *(Blk8_80135A4C_e0129286 *)&D_801152B0;
             }
-            (*(Box **)&D_8017F810)->vx = (u16)D_8017F80C->vx;
-            (*(Box **)&D_8017F810)->vy = (u16)D_8017F80C->vy;
-            (*(Box **)&D_8017F810)->vz = (u16)D_8017F80C->vz;
+            D_8017F810->vx = D_8017F80C->vx;
+            D_8017F810->vy = D_8017F80C->vy;
+            D_8017F810->vz = D_8017F80C->vz;
             goto docall;
         }
     }

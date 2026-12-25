@@ -30,7 +30,7 @@ void func_8013D53C(void *arg0v) {
         D_8018E780 = guess_g_DayPeriod;
     }
 
-    b0 = ((u8 *)D_8017FBE0)[D_8018E780 * 12];
+    b0 = D_8017FBE0[D_8018E780].unk0.v0.unk0.v2.b0;
     D_8018FAB2 = b0;
     D_8018FB2C = b0;
     b1 = D_8017FBE4[D_8018E780 * 12];

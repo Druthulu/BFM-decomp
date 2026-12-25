@@ -51,7 +51,7 @@ void func_8013AF20(P_TAG *param_1, u16 *param_2, u16 *param_3, u8 *param_4)
     iVar8 = 0;
     j = 0;
     do {
-        *(u8 *)((s32)puVar3 + 3) = 5;
+        setlen(puVar3, 5);
         puVar3->code = 0x28;
         puVar3->r0 = 0xff;
         puVar3->g0 = 0xff;

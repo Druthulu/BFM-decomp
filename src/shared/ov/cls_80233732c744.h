@@ -8,7 +8,7 @@ void SHARED_FN(void *a0) {
     Unkstruct_80126B58 *s2;
     u16 *s0;
 
-    s2 = (Unkstruct_80126B58 *)(*(u16 **)((u8 *)s1 + 0x4C));
+    s2 = s1->unk4C.p;
     s0 = CAST_SIGN(u16 *, (u8 *)s1, 0x20);
 
     if (guess_TickWaitTimer_2((s32)a0)) {

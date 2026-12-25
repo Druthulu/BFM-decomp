@@ -5,12 +5,12 @@ void func_80140F00(void) {
     int r;
 
     if (guess_g_MenuCategory == 0) {
-        p = (*(char * *)&D_8018021C);
+        p = D_8018021C[0];
         r = guess_IntToBcd_2(func_80029FE4() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 4, 1);
         strcpy(p + 0xA, func_8002AAB4());
 
-        p = D_8018023C;
+        p = D_8018023C[0];
         r = guess_IntToBcd_2(func_8002A26C() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x12, 1);
         r = guess_IntToBcd_2(func_8002A2B0(), 0x18);

@@ -5,10 +5,10 @@ s32 func_8016BBE0(Unkstruct_8011D030 *param_1) {
     extern void func_8016BF34(Unkstruct_8011D030 *a0);
     extern void guess_UpdateAttachedPos(Unkstruct_8011D030 *param);
     extern void func_8001CF00(Unkstruct_800B5BD8 *);
-    extern M2C_UNK D_8018EDBC;
+    extern CVECTOR D_8018EDBC;
     extern u8 D_8018EDBD;
     extern u8 D_8018EDBE;
-    extern M2C_UNK D_8018EDC0;
+    extern CVECTOR D_8018EDC0;
     extern u8 D_8018EDC1;
     extern u8 D_8018EDC2;
 
@@ -29,10 +29,10 @@ s32 func_8016BBE0(Unkstruct_8011D030 *param_1) {
         iVar1->head.unk10.w.unk12.s = temp * 0x555;
         CAST_ALIAS(s16, ((int)param_1), 0x10) = 0;
         CAST_ALIAS(s16, ((int)param_1), 0x14) = 0;
-        (*(u8 *)&D_8018EDBC) = 0x20;
+        D_8018EDBC.r = 0x20;
         D_8018EDBD = 0x20;
         D_8018EDBE = 0;
-        (*(u8 *)&D_8018EDC0) = 0xc0;
+        D_8018EDC0.r = 0xc0;
         D_8018EDC1 = 0xc0;
         D_8018EDC2 = 0;
         CAST_ALIAS(u16, ((int)param_1), 2) += 1;

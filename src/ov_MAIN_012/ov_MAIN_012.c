@@ -467,7 +467,7 @@ extern void GsSortFastBg(GsBG *, void *, u16);
 
 void func_8012956C(void) {
 
-    extern s32 D_801840B4;
+    extern u8 D_801840B4[];
 
     extern s16 D_80114EE0;
     extern u8 guess_g_BackgroundLayers; // Names ledger: config/names.tsv guess_g_BackgroundLayers
@@ -514,8 +514,8 @@ void func_8012956C(void) {
             break;
         case 0x7FFE:
             func_801299C8(D_80185BF0, (s16)(i * 2), base);
-            func_80015B6C(-0xA0, *(s16 *)&base->f3A.u, 0x140, base->f3E,
-                          ((u8 *)&D_801840B4)[idx], D_801840B5[idx], D_801840B6[idx],
+            func_80015B6C(-0xA0, base->f3A.s, 0x140, base->f3E,
+                          D_801840B4[idx], D_801840B5[idx], D_801840B6[idx],
                           D_801840B8[idx], D_801840B9[idx], D_801840BA[idx]);
             break;
         default:
@@ -1223,12 +1223,12 @@ s32 func_8012DB84(void)
 s32 func_8012DDA4()
 {
 
-    extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+    extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     extern Unkstruct_801202A0 * D_801840D4;
     extern Unkstruct_801202A0 * D_801840D0;
 
     Unkstruct_801202A0 *p;
-    Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)guess_g_BoxHitCenterX);
+    Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)&guess_g_BoxHitCenterX);
 
     while (D_801840D4 != end) {
         p = D_801840D4;
@@ -2024,7 +2024,7 @@ tail:
 void func_801312D0(Unkstruct_801202A0 *param_1, SVECTOR *param_2)
 {
     extern s32 guess_LookupIdValue(s32 *a0, s32 a1);
-    extern M8 D_8017E838;
+    extern SVECTOR D_8017E838;
 
     int iVar5;
 
@@ -2034,6 +2034,6 @@ void func_801312D0(Unkstruct_801202A0 *param_1, SVECTOR *param_2)
         param_2->vx = 0;
         param_2->vy = (short)iVar5;
     } else {
-        *(M8 *)param_2 = D_8017E838;
+        *param_2 = D_8017E838;
     }
 }

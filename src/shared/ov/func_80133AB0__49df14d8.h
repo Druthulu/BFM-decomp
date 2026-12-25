@@ -2,17 +2,17 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3)
 {
-    extern SVECTOR *D_8017F80C;
-    extern SVECTOR *D_8017F808;
-    extern SVECTOR *D_8017F814;
+    extern SVECTOR * D_8017F80C;
+    extern SVECTOR * D_8017F808;
+    extern SVECTOR * D_8017F814;
     extern u16 D_8018E6F8;
     extern s16 D_8018E6F4;
-    extern s32 func_80133CD4(int arg0, s16 * cmd, SVECTOR *base, s32 * arr);
+    extern s32 func_80133CD4(int arg0, S0_801347A0 * cmd, SVECTOR *base, s32 * arr);
 
     Map_80133AB0 *map = (Map_80133AB0 *)arg3;
-    u16 *pA = ((u16 *)D_8017F80C);
-    u16 *pB = ((u16 *)D_8017F808);
-    u16 *pC = ((u16 *)D_8017F814);
+    SVECTOR *pA = D_8017F80C;
+    SVECTOR *pB = D_8017F808;
+    SVECTOR *pC = D_8017F814;
     u32 X, Y, cell;
     u16 Xc, Yc;
     u16 k, off;
@@ -27,9 +27,9 @@ s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3)
     u8 *p14, *p18, *p1C;
     u16 *cells;
 
-    pC[0] = pA[0] - pB[0];
-    pC[1] = pA[1] - pB[1];
-    pC[2] = pA[2] - pB[2];
+    pC->vx = pA->vx - pB->vx;
+    pC->vy = pA->vy - pB->vy;
+    pC->vz = pA->vz - pB->vz;
 
     X = ((((u16)x + 0x8000) >> 7) & 0x1ff) - map->ox;
     Xc = X;

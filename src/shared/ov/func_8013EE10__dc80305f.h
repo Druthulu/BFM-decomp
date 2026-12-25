@@ -24,7 +24,7 @@ s32 func_8013EE10() {
     if (*r < 3) {
         *r = *r + 1;
     }
-    D_801805F0 = (u16)D_801805F0 + 2;
+    D_801805F0 = D_801805F0 + 2;
     p = &guess_g_MenuTransitionTimer;
     old = *p;
     *p = old + 1;
@@ -32,7 +32,7 @@ s32 func_8013EE10() {
         ((void (*)(int, unsigned char *))guess_OpenTextWindowCenteredAt)((int)guess_GetStoryGoalText(), &D_801805F4);
         for (i = 0; i < 5; i++) {
             s32 *q = (s32 *)((char *)p - 8);
-            *(s32 *)((char *)&q[i] + 0x78) = 0;
+            q[i + 30] = 0;
             guess_g_MenuPanelSlide[i].f0 = 0;
         }
         c = &guess_g_MenuStep;

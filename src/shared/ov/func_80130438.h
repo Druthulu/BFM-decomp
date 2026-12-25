@@ -7,7 +7,7 @@ extern void func_800CB0E8(s32 a0);
 extern s32 guess_StartActorSequenceById(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 extern void func_80131E00(Unkstruct_801202A0 *a0, s32 a1);
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 void func_80130438(Unkstruct_801202A0 *a0) {
     s32 flag;
     flag = 0;
@@ -30,7 +30,7 @@ void func_80130438(Unkstruct_801202A0 *a0) {
     if (flag == 0) {
         CAST_ALIAS(s16, (u8 *)a0, 0x5E) = 2;
         CAST_ALIAS(s16, (u8 *)a0, 0x60) = 1;
-        a0->unk5C.h.unk62 = *(u16 *)((s32)guess_g_PlayerModelPtr + 0x12);
+        a0->unk5C.h.unk62 = guess_g_PlayerModelPtr->head.unk10.w.unk12.u;
         ((void (*)(void *, s32))func_80131E00)(a0, 1);
     }
 }

@@ -48,7 +48,7 @@ void func_8012956C(void) {
         case 0x7FFE:
             func_801299C8(D_8018FA98, (s16)(i * 2), base);
             func_80015B6C(-0xA0, base->f3A.s, 0x140, base->f3E,
-                          ((u8 *)&D_8018E67C)[idx], D_8018E67D[idx], D_8018E67E[idx],
+                          D_8018E67C[idx], D_8018E67D[idx], D_8018E67E[idx],
                           D_8018E680[idx], D_8018E681[idx], D_8018E682[idx]);
             break;
         default:

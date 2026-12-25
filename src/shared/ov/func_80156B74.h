@@ -62,13 +62,13 @@ L_not1:
         goto L_call;
     }
     {
-        u32 uVar1 = param_2 & 0x80FFFFFF;
-        D_80126AF0[0].vx = (s8)*(u8 *)(*param_3 * 3 + uVar1);
-        D_80126AF0[0].vy = (s8)*(u8 *)(*param_3 * 3 + uVar1 + 1);
-        D_80126AF0[0].vz = (s8)*(u8 *)(*param_3 * 3 + uVar1 + 2);
-        D_80126AF0[1].vx = (s8)*(u8 *)(*param_3 * 3 + uVar1 + 3);
-        D_80126AF0[1].vy = (s8)*(u8 *)(*param_3 * 3 + uVar1 + 4);
-        D_80126AF0[1].vz = (s8)*(u8 *)(*param_3 * 3 + uVar1 + 5);
+        s8 *uVar1 = (s8 *)(param_2 & 0x80FFFFFF);
+        D_80126AF0[0].vx = uVar1[*param_3 * 3];
+        D_80126AF0[0].vy = uVar1[*param_3 * 3 + 1];
+        D_80126AF0[0].vz = uVar1[*param_3 * 3 + 2];
+        D_80126AF0[1].vx = uVar1[*param_3 * 3 + 3];
+        D_80126AF0[1].vy = uVar1[*param_3 * 3 + 4];
+        D_80126AF0[1].vz = uVar1[*param_3 * 3 + 5];
     }
 L_call:
     if ((param_2 & 0xF000000) == 0) {

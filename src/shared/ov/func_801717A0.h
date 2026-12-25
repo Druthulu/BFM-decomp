@@ -8,7 +8,7 @@ extern void *D_8011F738;
 void func_801717A0(void *a0) {
     int v0;
     func_801719A4((int)a0, 1);
-    v0 = func_800D0F8C(*(u8 *)&D_8011F738);
+    v0 = func_800D0F8C((u8)(s32)D_8011F738);
     if (v0 != 0) {
         func_800D0FE0(v0);
     }

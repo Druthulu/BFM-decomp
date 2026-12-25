@@ -21,7 +21,7 @@ void func_801407F4(void)
     puVar1[13] = *puVar3++;
 
     iVar2 = RET_AS(s32, func_80028FBC, (void))();
-    *(s16 *)(D_8017FB24 + 0x18) = *D_8017FB38[iVar2];
+    D_8017FB24[0xC] = *D_8017FB38[iVar2];
     iVar2 = RET_AS(s32, func_80029000, (void))();
     *(s16 *)(D_8017FB28 + 0x18) = *D_8017FB38[iVar2];
 

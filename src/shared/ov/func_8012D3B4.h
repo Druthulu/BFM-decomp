@@ -15,7 +15,7 @@ void func_8012D3B4(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0_2;
     LineF2_80015F04 *temp_v0;
     temp_v0 = (LineF2_80015F04 *)func_80010A08(0x10);
-    (*(s32 *)((s8*)(temp_v0)+(4))) = arg2;
+    LOW(temp_v0->r0) = arg2;
     SetLineF2(temp_v0);
     SetRotMatrix(&guess_g_CameraWsMatrix);
     SetTransMatrix(&guess_g_CameraWsMatrix);

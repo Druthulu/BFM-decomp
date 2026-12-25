@@ -18,7 +18,7 @@ u8 *func_801468C8(s32 arg0, u8 arg1) {
             var_t0 += 1;
             var_a3 += 0x2C;
         } else {
-            *(s32 *)((s32)&D_8011F754 + var_a3) = arg0;
+            D_8011F754[var_t0][0] = arg0;
             *var_v1 = arg1;
             return var_a2;
         }

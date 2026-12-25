@@ -1,7 +1,7 @@
 /* func_80135EB0 — shared body (overlay slot 0x80128158, h_exact c9438c12). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
-    extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
+    extern SVECTOR *D_8017F810; extern SVECTOR guess_g_BoxHitCenterX; extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     extern s16 guess_g_BoxHitNormalY[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
     extern s16 guess_g_BoxHitNormalZ[]; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
     extern s16 guess_g_BoxHitCenterY[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterY
@@ -42,27 +42,27 @@ s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
         }
     } while (0);
     if ((m1 | m2) == 0) {
-        u16 *ac;
-        s16 *b4;
-        s32 c0;
-        s32 c1;
+        SVECTOR *ac;
+        SVECTOR *b4;
+        s16 c0;
+        s16 c1;
         s32 h0;
         s32 h1;
 
-        ac = ((u16 *)D_8017F808);
+        ac = D_8017F808;
         b4 = D_8017F810;
-        c0 = ac[0];
-        b4[0] = c0;
+        c0 = ac->vx;
+        b4->vx = c0;
         h0 = (arg0->unk4.s + arg0->unk6.s) >> 1;
         guess_g_BoxHitNormalY[0] = 0;
-        ((SVECTOR *)guess_g_BoxHitCenterX)->vx = h0;
+        guess_g_BoxHitCenterX.vx = h0;
         guess_g_BoxHitNormalX.vx = c0 - h0;
-        c1 = ac[2];
-        b4[2] = c1;
+        c1 = ac->vz;
+        b4->vz = c1;
         h1 = (arg0->unkC.s + arg0->unkE.s) >> 1;
         guess_g_BoxHitCenterZ[0] = h1;
         guess_g_BoxHitNormalZ[0] = c1 - h1;
-        b4[1] = ac[1];
+        b4->vy = ac->vy;
         guess_g_BoxHitCenterY[0] = (arg0->unk8.s + arg0->unkA.s) >> 1;
         VectorNormalSS(&guess_g_BoxHitNormalX, &guess_g_BoxHitNormalX);
         guess_g_BoxHitFlags |= 1;
@@ -91,13 +91,13 @@ s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1) {
         goto ret0;
     }
     {
-        u16 *b0 = ((u16 *)D_8017F80C);
-        u16 *ac = ((u16 *)D_8017F808);
-        s16 *b8 = ((s16 *)D_8017F814);
+        SVECTOR *b0 = D_8017F80C;
+        SVECTOR *ac = D_8017F808;
+        SVECTOR *b8 = D_8017F814;
 
-        b8[0] = b0[0] - ac[0];
-        b8[1] = b0[1] - ac[1];
-        b8[2] = b0[2] - ac[2];
+        b8->vx = b0->vx - ac->vx;
+        b8->vy = b0->vy - ac->vy;
+        b8->vz = b0->vz - ac->vz;
     }
 
     switch (m1) {

@@ -48,7 +48,7 @@ int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4)
             s0 = (S0_801347A0 *)(p1C + (raw & 0x7fff) * 22);
             lst--;
         }
-        if (func_80134C20((s16)(harg | param_1), (s32)s0, (s32)p10, (s32)p0C) != 0) {
+        if (func_80134C20((s16)(harg | param_1), s0, (s32)p10, p0C) != 0) {
             D_8018E6F8 = s0->f0.u;
             return 1;
         }

@@ -27,7 +27,7 @@ void SHARED_FN(Src_80017294 *a0)
     gte_avsz4();
     gte_stotz(&otz);
 
-    *(s16 *)((char *)a0 + 4) = otz;
+    a0->unk0.v0.v[0].vz = otz;
     if ((u32)otz < 0x1000) {
         func_80017254(a0);
     }

@@ -12,7 +12,7 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
     extern Prim4  D_8017F934[];
     extern Prim4 *D_8017FA28[];
     extern s32    D_8017FA48[];
-    extern u8 D_8017FA68;
+    extern char *D_8017FA68[];
     u8 sp18[72];
     s32 sp60[2];
     s32 *ot;
@@ -42,7 +42,7 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         p = &D_8017F8C4[i];
         if (i != 5) {
             if (i == 2) {
-                addr = ((s32 *)&D_8017FA68)[aMenuCategory_s];
+                addr = (s32)D_8017FA68[aMenuCategory_s];
             } else {
                 addr = D_8017FA48[i];
             }

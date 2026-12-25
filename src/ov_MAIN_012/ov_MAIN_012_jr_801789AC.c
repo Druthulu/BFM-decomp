@@ -245,7 +245,7 @@ extern void func_8012AD64(Unkstruct_801202A0 *p, s16 v);
 extern void func_8012AD6C(Unkstruct_801202A0 *a0);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -325,7 +325,7 @@ extern void *func_8001CFDC(s32 a, s32 b);
 extern s32 guess_AllocModelObject(void);
 extern u8 D_800B3DF0[];
 extern s32 func_8012C1DC(Unkstruct_801202A0 *a0);
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern u16 * func_8012C284(u16 *a0);
 extern u8 D_80120194[];
 extern s32 func_8012C2D0(void);
@@ -579,20 +579,20 @@ extern void func_8013339C(short *param_1, short *param_2);
 extern s32 func_8013361C(Unkstruct_80135EB0 *a0, Unkstruct_80135EB0 *a1, SVECTOR *a2, SVECTOR *a3);
 extern void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern void func_801336E8(void *a0, int a1, int a2);
-extern s32 D_80184124;
+extern Map_80133AB0 *D_80184124[];
 extern void func_8013373C(s32 a0);
 extern s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2);
 extern s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3);
-extern s32 func_80133CD4(int arg0, s16 * cmd, SVECTOR *base, s32 * arr);
+extern s32 func_80133CD4(int arg0, S0_801347A0 *cmd, SVECTOR *base, s32 * arr);
 extern s32 guess_Vec3sDotAdd(Vec3s *a0, Vec3s *a1, s32 a2);
 extern s32 guess_PlaneDistBelowLimit(s16 *a0, Vec3s *a1, s32 a2, s16 *a3);
 extern s32 func_801343C4(s32 angle, Unkstruct_801343C4 *p1, SVECTOR *p2);
 extern s32 func_80134510(SVECTOR *param);
 extern s32 func_801345F8(s32 arg);
-extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 arg3);
+extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
 extern s32 guess_Vec3sDotAdd_2(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4);
-extern s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, s32 arg2, s32 arg3);
+extern s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
 extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern int func_80134A74(int, s16, s16, int);
 extern int func_80135168(u16 arg0, u16 *p1, u16 *p2);
@@ -2867,9 +2867,9 @@ extern s32 D_80127070;
 extern s32 D_80127074;
 extern s16 D_80126D20;
 extern void func_8016EE94(s32 a0, s32 a1);
-extern void func_8016EFC8(s32 a0, s32 a1);
+extern void func_8016EFC8(s32 *a0, s32 a1);
 extern s32 func_8016EFA8(s32 a0);
-extern void func_8016EFC8(s32 a0, s32 a1);
+extern void func_8016EFC8(s32 *a0, s32 a1);
 extern void func_8016F094(Unkstruct_80126B58 *a0);
 extern void func_8017196C(Unkstruct_80126B58 *a0, s8 a1);   /* == DEFINE_func_8017196C's own signature */
 extern void func_80147060(Unkstruct_80126B58 *a0);
@@ -3468,7 +3468,7 @@ extern s32 D_80185350;
 extern s32 D_80185B24;
 extern s32 D_80184F3C;
 extern s32 D_8018537C;
-extern s32 D_80184F38;
+extern Cmd_80178D40 *D_80184F38;
 
 s32 func_801789AC(Unkstruct_801202A0 *arg0)
 {
@@ -3636,7 +3636,7 @@ extern void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1);
 
 void func_80178CBC(Unkstruct_801202A0 *arg0, s32 arg1) {
 
-    extern s32 D_80184F38;
+    extern Cmd_80178D40 *D_80184F38;
     extern s16 D_80185C7C;
     D_80184F38 = arg1;
     do {
@@ -3754,7 +3754,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
 {
 
     extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-    extern s32 D_80184F38;
+    extern Cmd_80178D40 *D_80184F38;
     extern s16 D_80185C7C;
     extern void guess_CloseTextWindowIfOpen(s32);
     extern s32 guess_OpenTextWindowWithFlags(s32 a0, s32 a1, s32 a2);
@@ -4255,11 +4255,11 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         return;
     case 0x36:
         D_80185C7C = 3;
-        D_80184F38 += 8;
+        D_80184F38++;
         if (((s32 (*)(s32))arg1->a.w)(arg0) == 0) {
             break;
         }
-        D_80184F38 = *(s32 *)(D_80184F38 + 4);
+        D_80184F38 = D_80184F38->a.p;
         return;
     case 0x37:
         D_80185C7C = 3;
@@ -4401,7 +4401,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         break;
     }
 Lend:
-    D_80184F38 += 8;
+    D_80184F38++;
 }
 
 #define SHARED_FN guess_CloseTextWindowIfOpen
@@ -5026,31 +5026,31 @@ void func_8017B238(s32 param_1, s32 param_2)
     extern s16 D_80185C08;
     extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
     extern void func_8017BE60(Unkstruct_80126948 *a0);
-    extern u8 D_80181CC0[];
+    extern SVECTOR D_80181CC0[][2];
     extern s16 D_801853C4;
     extern s16 D_801853BC;
     extern u8 D_8012694C;
 
-    u8 buf[16];
-    u8 *src;
+    SVECTOR buf[2];
+    SVECTOR *src;
 
     if (((u32)param_2) >= 0xB) {
-        src = (u8 *)((u32)param_2);
-        *(SVECTOR *)&buf[0] = *(SVECTOR *)src;
-        *(Blk8_8017B238 *)&buf[8] = *(Blk8_8017B238 *)(src + 8);
+        src = (SVECTOR *)param_2;
+        buf[0] = src[0];
+        buf[1] = src[1];
     } else {
         s32 a2addr;
 
-        src = &D_80181CC0[((u32)param_2) * 0x10];
-        a2addr = (s32)&D_80181CC0[((u32)param_2) * 0x10 + 8];
+        src = D_80181CC0[param_2];
+        a2addr = (s32)&D_80181CC0[param_2][1];
         guess_RotTransSVWithObjMatrix(param_1, (s32)src, (s32)&buf[0]);
-        guess_RotTransSVWithObjMatrix(param_1, a2addr, (s32)&buf[8]);
+        guess_RotTransSVWithObjMatrix(param_1, a2addr, (s32)&buf[1]);
     }
     {
         SVECTOR *p794 = (SVECTOR *)(&D_801853C4);
         SVECTOR *p78C = (SVECTOR *)(&D_801853BC);
-        *p794 = *(SVECTOR *)&buf[0];
-        *p78C = *(SVECTOR *)&buf[8];
+        *p794 = buf[0];
+        *p78C = buf[1];
         guess_SetMainCameraHandler((s32)func_8017BE60, 0);
         D_8012694C = 0;
         D_80185C08 = 1;
@@ -5716,7 +5716,7 @@ void func_8017C120(void) {
     extern s32 D_801825A0;
     extern s16 D_80115126;
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-    extern s32 D_80115134;
+    extern Unkstruct_8017C120 *D_80115134;
     extern u8 D_80115138[];
     extern s32 D_801826E4[];
     s16 i;
@@ -5742,8 +5742,8 @@ void func_8017C120(void) {
     for (i = 0; i < 6; i++) {
         s16 *q = (s16 *)p + 20;
 
-        D_80115138[i] = *(u16 *)(D_80115134 + i * 32);
-        q[i] = *(u16 *)(D_80115134 + i * 32 + 2);
+        D_80115138[i] = D_80115134[i].unk0;
+        q[i] = D_80115134[i].unk2;
     }
 }
 

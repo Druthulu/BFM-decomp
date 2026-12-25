@@ -10,12 +10,12 @@ s32 func_801788B8(Unkstruct_801202A0 *arg0, s32 arg1) {
     if (iVar1 == 0) {
         return 0;
     }
-    *(s32 *)((u8 *)iVar1 + 0x64) = (s32)arg0;
+    iVar1->unk64 = arg0;
     buf[0] = arg0->unk4.i.hi.u;
     buf[1] = arg0->unk8.i.hi.u;
     buf[2] = arg0->unkC.i.hi.u;
     if (arg0->unk20.val != 0) {
-        buf[3] = *(u16 *)((u8 *)(arg0->unk20.val) + 0x12);
+        buf[3] = arg0->unk20.h->unk10.w.unk12.u;
     } else {
         buf[3] = 0;
     }

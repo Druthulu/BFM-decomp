@@ -4,7 +4,7 @@
 s32 func_80175268(Unkstruct_80126B58 *param_1)
 {
 
-    extern VoidFn D_80182920[];
+    extern VoidFn D_80182920[]; s32 i;
     CAST_ALIAS(u32, (u8 *)param_1, 0x44) |= 2;
-    (*(VoidFn *)((s32)D_80182920 + ((D_80078EC0 - 1) << 2)))();
+    i = D_80078EC0 - 1; D_80182920[i]();
 }

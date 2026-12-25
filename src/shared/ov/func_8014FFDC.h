@@ -3,7 +3,7 @@
 extern s32 func_80135D20(s32 a0, s32 a1, void *a2);
 s32 func_8014FFDC(s32 e, SVECTOR *a1, void *a2) {
     extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
-    extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+    extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
     SVECTOR save;
     SVECTOR test;
@@ -30,7 +30,7 @@ s32 func_8014FFDC(s32 e, SVECTOR *a1, void *a2) {
                 }
             }
             p++;
-        } while ((u8 *)p < guess_g_BoxHitCenterX);
+        } while (p < (Unkstruct_801202A0 *)&guess_g_BoxHitCenterX);
     }
     return found;
 }

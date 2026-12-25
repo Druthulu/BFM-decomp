@@ -75,7 +75,7 @@ extern void func_801285D4(void);
 extern s32 func_800D18DC(void);
 extern void func_8014607C(void);
 extern void func_801287B8(void);
-extern s32 D_8018E67C;
+extern u8 D_8018E67C[];
 extern void func_80029444(void);
 extern void func_800D1754(void);
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -1290,8 +1290,8 @@ extern int D_8017F7D8;
 // @class: plumbing
 // @stuck: none — MATCH
 
-extern s32 D_8018E6E8;
-extern s32 D_8018E6EC[];
+extern Map_80133AB0 *D_8018E6E8;
+extern Map_80133AB0 *D_8018E6EC[];
 extern int D_8018E6F0;
 extern void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 
@@ -1300,8 +1300,8 @@ extern void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 
 
 
-extern s32 D_8018E6EC[];
-extern s32 D_8018E6E8;
+extern Map_80133AB0 *D_8018E6EC[];
+extern Map_80133AB0 *D_8018E6E8;
 extern void guess_RelocateHeaderOffsets(Map_80133AB0 *);
 
 #include "../shared/ov/func_8013373C__b30912db.h"
@@ -1401,8 +1401,8 @@ extern void guess_RelocateHeaderOffsets(Map_80133AB0 *);
 // @stuck: none — MATCH (62 ins, relocation-masked)
 
 
-extern s16 *D_8017F810;
-extern int D_8018E6E8;
+extern SVECTOR *D_8017F810;
+extern Map_80133AB0 *D_8018E6E8;
 extern u16 D_8018E6F8;
 
 extern int func_80134A74(int, s16, s16, int);

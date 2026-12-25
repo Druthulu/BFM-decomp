@@ -65,7 +65,7 @@ extern s32 func_80146128(void);
 extern void func_80146360(void);
 extern void func_801463A0(void);
 extern void func_8014607C(void);
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern u8 D_80078EC1;
 extern s32 D_80078EC8;
 extern s32 D_80126B9C;
@@ -603,7 +603,7 @@ extern s32 func_8014E98C(Unkstruct_80126B58 *a0);
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHitFlags
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
 extern s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3);
 extern s32 func_8014ED80(SubED80 *a0);
@@ -1926,7 +1926,7 @@ extern s32 D_80127070;
 extern s32 D_80127074;
 extern s16 D_80126D20;
 extern void func_8016EE94(s32 a0, s32 a1);
-extern void func_8016EFC8(s32 a0, s32 a1);
+extern void func_8016EFC8(s32 *a0, s32 a1);
 extern s32 func_8016EFA8(s32 a0);
 extern void func_8016F094(Unkstruct_80126B58 *a0);
 extern s32 func_8016F0AC(void);
@@ -4056,7 +4056,7 @@ void func_80180BFC(void *a0) {
 extern u16 D_801270C0; extern s16 aD801270C0_s __asm__("D_801270C0");
 extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
 extern u8 D_80189C10[];
 
@@ -4149,7 +4149,7 @@ void func_80180C38(void *a0)
         CAST_ALIAS(s16, (s32)a0, 0x1A) = sv_a.vz;
         CAST_ALIAS(s32, (s32)a0, 0x1C) = 60;
         CAST_ALIAS(s16, (s32)a0, 0x2) = 2;
-        ((Unkstruct_8011DB30 *)a0)->unk2A.u = *(u16 *)((u8 *)guess_g_PlayerModelPtr + 0x12);
+        ((Unkstruct_8011DB30 *)a0)->unk2A.u = guess_g_PlayerModelPtr->head.unk10.w.unk12.u;
 
         r = rand() % 256;
         /* (2) above: an if/else STATEMENT, not `(rand() & 1) ? r : -r` — the
@@ -4228,7 +4228,7 @@ void func_80181030(s32 a0)
 
 
 
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32 func_801811F0(s32 a0);
 
@@ -4249,9 +4249,9 @@ void func_8018110C(s32 a0)
 
     obj = ((Unkstruct_8011DB30 *)a0)->unk20.val;
     *(u16 *)(obj + 0x14) = *(u16 *)(obj + 0x14) +
-        (((Unkstruct_8011DB30 *)a0)->unk2A.u - *(u16 *)((u8 *)guess_g_PlayerModelPtr + 0x12));
+        (((Unkstruct_8011DB30 *)a0)->unk2A.u - guess_g_PlayerModelPtr->head.unk10.w.unk12.u);
     __asm__ __volatile__("" ::: "memory");  // !FAKE: barrier memory — NEEDED DIFFERS (P36 rung B t8_tus2) wall:cse-value-forward
-    ((Unkstruct_8011DB30 *)a0)->unk2A.u = *(u16 *)((u8 *)guess_g_PlayerModelPtr + 0x12);
+    ((Unkstruct_8011DB30 *)a0)->unk2A.u = guess_g_PlayerModelPtr->head.unk10.w.unk12.u;
 
     if (CAST_WIDTH(s32, a0, 0x2C) == 0) {
         if (--((Unkstruct_8011DB30 *)a0)->unk1C.s != 0) {

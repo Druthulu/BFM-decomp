@@ -14,7 +14,7 @@ s32 func_8016BEA0(Unkstruct_8011D030 *param_1)
     param_1->unk10.i.lo.u = uVar1;
     iVar2->head.unk18.w.unk1A.u = iVar2->head.unk18.w.unk1A.u + uVar1;
     iVar2->head.unk10.w.unk12.u = (iVar2->head.unk10.w.unk12.u + 0x22) & 0xfff;
-    ((void (*)(int, void *, void *, int))func_8016BFA8)(((int)param_1), &(*(int *)&D_8018EDBC), &(*(int *)&D_8018EDC0), (u8 *)iVar2 + 0x18);
+    ((void (*)(int, void *, void *, int))func_8016BFA8)(((int)param_1), &D_8018EDBC, &D_8018EDC0, (u8 *)iVar2 + 0x18);
     if (iVar2->head.unk18.w.unk1A.s < 0) {
         ((void (*)(int))guess_FreeSmallObject)(((int)param_1));
     }

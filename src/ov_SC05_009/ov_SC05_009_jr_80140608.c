@@ -251,7 +251,7 @@ extern void func_8012AD64(Unkstruct_801202A0 *p, s16 v);
 extern void func_8012AD6C(Unkstruct_801202A0 *a0);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_80013478(s32 a0, s32 a1);
@@ -320,7 +320,7 @@ extern s32 guess_AllocModelObject(void);
 extern u8 D_800B3DF0[];
 extern s32 func_8012C1DC(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern u16 * func_8012C284(u16 *a0);
 extern u8 D_80120194[];
 extern s32 func_8012C2D0(void);
@@ -585,7 +585,7 @@ extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern s32 func_80135004(s32 arg0, Unkstruct_801343C4 *p1, SVECTOR *p2);
 extern SVECTOR *D_8017F058;
 extern SVECTOR *D_8017F054;
-extern s16 *D_8017F05C;
+extern SVECTOR *D_8017F05C;
 extern SVECTOR *D_8017F060;
 extern int D_801957C0;
 extern u16 D_801957D0;
@@ -594,7 +594,7 @@ extern int func_80135168(u16 arg0, u16 *p1, u16 *p2);
 extern s16 func_80135480(void *param_1, s32 param_2, s16 *param_3, s16 *param_4);
 extern s32 func_80136334(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
 extern s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
-extern s16 *D_8017F05C;   /* holds a pointer value (*(u16**)&D_8017F05C) */
+extern SVECTOR *D_8017F05C;
 extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
 extern void func_80136C3C(void);
 extern void func_80136C1C(void);
@@ -854,9 +854,9 @@ extern u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPane
 extern u16 D_80115124;
 extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
 extern u8 guess_g_MenuPanelScrollTops[]; // Names ledger: config/names.tsv guess_g_MenuPanelScrollTops
-extern s32 D_8017FE64;
+extern s32 D_8017FE64[];
 extern s32 guess_g_MenuPanelSlideStep[]; // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
-extern s16 D_8017FE3C;
+extern u16 D_8017FE3C;
 extern s16 D_8017FE3E;
 extern void func_8013E83C(void);
 extern void func_8013E6AC(void);
@@ -926,7 +926,7 @@ extern void guess_RequestSound(s32 a0, s32 a1);
 
 extern u8 *D_8017FB1C;
 extern u8 *D_8017FB20;
-extern u8 *D_8017FB24;
+extern s16 *D_8017FB24;
 extern u8 *D_8017FB28;
 extern u8 *D_8017FB2C;
 extern u16 *D_8017FB30[];
@@ -1008,7 +1008,7 @@ extern void guess_BcdToDigitCodes(int, int, void *, int);
 // @unstuck(P36): none — MATCH (128/128 ins, match_one confirmed)
 
 extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-extern u8 D_8017FA68;
+extern char *D_8017FA68[];
 extern char *D_8017FA88;
 extern char *D_8017FA8C;
 extern char *D_8017FA90;
@@ -1117,7 +1117,7 @@ extern unsigned short guess_g_MenuTransitionTimer[0]; // Names ledger: config/na
 extern volatile u16 guess_g_MenuPanel; // Names ledger: config/names.tsv guess_g_MenuPanel
 extern s16 guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
 extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-extern s16 D_8017FE3C;
+extern u16 D_8017FE3C;
 extern s16 D_8017FE3E;
 
 extern void func_800D24A0(s32 a0);

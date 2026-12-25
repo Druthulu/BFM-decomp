@@ -5,7 +5,7 @@ u32 *func_80178298(Sp_80175DA8 *param_1, u8 *param_2, short param_3, short param
     short sVar2;
     if (*param_2 < 0x80) {
         do {
-            sVar2 = *(short *)param_2;
+            sVar2 = LOH(*param_2);
             switch (sVar2) {
             case 0x1850:
             case 0x1858:
@@ -27,7 +27,7 @@ u32 *func_80178298(Sp_80175DA8 *param_1, u8 *param_2, short param_3, short param
             default:
                 param_1->xy.p.x = param_3;
                 param_1->xy.p.y = param_4;
-                if (*(short *)param_2 >= 0x861) {
+                if (LOH(*param_2) >= 0x861) {
                     param_3 = param_3 + 8;
                 } else {
                     param_3 = param_3 + 7;

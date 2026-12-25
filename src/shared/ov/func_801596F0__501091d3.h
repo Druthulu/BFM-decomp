@@ -37,9 +37,9 @@ s32 func_801596F0(Dst *param_1) {
         func_8013CB20();
         func_8013C98C();
         func_8002850C(0x800, 0x800, 0x800);
-        guess_SetFlatLightOrDefault(0, &(*(u8 *)&D_80180ED0));
-        guess_SetFlatLightOrDefault(1, &(*(u8 *)&D_80180ED0) + 0x10);
-        guess_SetFlatLightOrDefault(2, &(*(u8 *)&D_80180ED0) + 0x20);
+        guess_SetFlatLightOrDefault(0, &D_80180ED0[0]);
+        guess_SetFlatLightOrDefault(1, &D_80180ED0[1]);
+        guess_SetFlatLightOrDefault(2, &D_80180ED0[2]);
         param_1->unk28 = 0xff;
         param_1->unk15 = param_1->unk15 + 1;
     }

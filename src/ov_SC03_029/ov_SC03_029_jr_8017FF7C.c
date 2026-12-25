@@ -597,7 +597,7 @@ extern s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3
 extern s32 func_8014E98C(Unkstruct_80126B58 *a0);
 extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHitFlags
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
 extern s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3);
 extern s32 func_8014ED80(SubED80 *a0);
@@ -1921,7 +1921,7 @@ extern s32 D_80127070;
 extern s32 D_80127074;
 extern s16 D_80126D20;
 extern void func_8016EE94(s32 a0, s32 a1);
-extern void func_8016EFC8(s32 a0, s32 a1);
+extern void func_8016EFC8(s32 *a0, s32 a1);
 extern s32 func_8016EFA8(s32 a0);
 extern void func_8016F094(Unkstruct_80126B58 *a0);
 extern s32 func_8016F0AC(void);
@@ -3765,7 +3765,7 @@ extern s32 func_8012C098(Unkstruct_801202A0 *param_1);
 
 
 void func_80181708(void *a0) {
-    extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+    extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     extern s32 *D_8018B9A4[];
     extern u8 func_8014BF6C(void);
     extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
@@ -5597,7 +5597,7 @@ extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern u16  D_80126CB4;
 extern u16  D_80126CB6;
 extern u16  D_80126CB8;
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern Mtx32_80184008 D_800AE620;
 
 void func_80184008(s32 a0) {
@@ -5641,7 +5641,7 @@ body:
     vec[0] = 0;
 
     m = D_800AE620;
-    RotMatrixY(*(s16 *)((u8 *)guess_g_PlayerModelPtr + 0x12), &m);
+    RotMatrixY(guess_g_PlayerModelPtr->head.unk10.w.unk12.s, &m);
 
     pos[1] = CAST_WIDTH(s32, a0, 0x8);
     do {
@@ -6863,7 +6863,7 @@ void func_80185A70(void *a0) {
 }
 
 
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern u8 D_801C89E4[];
 extern s32 func_8012BDBC(s32 a0, s32 a1);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);

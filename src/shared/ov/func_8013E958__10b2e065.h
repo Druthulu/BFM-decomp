@@ -27,7 +27,7 @@ void func_8013E958()
 loop:
     for (i = 0; i < 5; i++) {
         s32 *q = &((s32 *)&guess_g_OpenMenuId)[i];
-        v = ((s32 *)&D_8017FE64)[i] >> 6;
+        v = D_8017FE64[i] >> 6;
         q[0x16] = v;
         *(s32 *)((char *)&guess_g_MenuPanelSlideStep + (i << 2)) = v;
     }

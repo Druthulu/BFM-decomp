@@ -269,7 +269,7 @@ void func_800CB4CC(Unkstruct_80126B58 *a0)
 
 s32 func_800CB4D4(s32 a0) {
     extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
-    extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+    extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
     extern s32 func_8012E778(Unkstruct_801202A0 *a0, s32 a1);
     extern s32 func_8014C308(Unkstruct_80126B58 *a0, Unkstruct_801202A0 *a1, s32 a2, s32 a3);

@@ -596,7 +596,7 @@ extern s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3
 extern s32 func_8014E98C(Unkstruct_80126B58 *a0);
 extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHitFlags
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
 extern s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3);
 extern s32 func_8014ED80(SubED80 *a0);
@@ -1918,7 +1918,7 @@ extern s32 D_80127070;
 extern s32 D_80127074;
 extern s16 D_80126D20;
 extern void func_8016EE94(s32 a0, s32 a1);
-extern void func_8016EFC8(s32 a0, s32 a1);
+extern void func_8016EFC8(s32 *a0, s32 a1);
 extern s32 func_8016EFA8(s32 a0);
 extern void func_8016F094(Unkstruct_80126B58 *a0);
 extern s32 func_8016F0AC(void);
@@ -7726,7 +7726,7 @@ void func_80183564(void *arg0)
 }
 
 
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
 #define SHARED_FN func_801835FC
 #include "../shared/ov/cls_96285e577515.h"
@@ -9508,7 +9508,7 @@ void func_801859E4(s32 a0) {
     extern s16 D_80126CB4;
     extern s16 D_80126CB6;
     extern s16 D_80126CB8;
-    extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+    extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 
     /* Frame is 0x80 and every slot below is pinned by the target's offsets.
      * Declaration order == ascending sp offset, and any aggregate >= 8 bytes
@@ -9551,7 +9551,7 @@ void func_801859E4(s32 a0) {
     vec[0] = 0;
 
     mtx = D_800AE620;
-    RotMatrixY(*(s16 *)((s32)guess_g_PlayerModelPtr + 0x12), &mtx);
+    RotMatrixY(guess_g_PlayerModelPtr->head.unk10.w.unk12.s, &mtx);
 
     /* Hoisted out of the loop by hand: the target's `lw 0x8($s0)` / `sw
      * 0x6C($sp)` pair sits above .L80185B18, and pos[1] is never accumulated
@@ -10741,7 +10741,7 @@ void func_8018744C(void *a0) {
 }
 
 
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern u8 D_801C97AC[];
 extern s32 func_8012BDBC(s32 a0, s32 a1);
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);

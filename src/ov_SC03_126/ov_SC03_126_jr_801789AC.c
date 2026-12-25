@@ -58,7 +58,7 @@ extern s32 func_80146128(void);
 extern void func_80146360(void);
 extern void func_801463A0(void);
 extern void func_8014607C(void);
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern u8 D_80078EC1;
 extern s32 D_80078EC8;
 extern s32 D_80126B9C;
@@ -600,7 +600,7 @@ extern s32 func_8014E98C(Unkstruct_80126B58 *a0);
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHitFlags
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
 extern s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3);
 extern s32 func_8014ED80(SubED80 *a0);
@@ -1118,7 +1118,7 @@ extern s16 guess_g_BackgroundLayerPriority[]; // Names ledger: config/names.tsv 
 extern s16 D_800B9B00;
 extern u16 D_801270C0;
 extern u32 guess_g_PlayerModelObject[]; // Names ledger: config/names.tsv guess_g_PlayerModelObject
-extern Blk16_8018A8B8 D_80181684[];
+extern GsF_LIGHT D_80181684[];
 extern s32 func_801596F0(Dst *param_1);
 extern s32 func_80159874(void);
 extern void func_800167B8(s32 a0);
@@ -1821,8 +1821,8 @@ extern void (*D_801824B0[])(void);
 extern void func_8016BBA4(Unkstruct_80126B58 *a0);
 extern s32 func_8016BBE0(Unkstruct_8011D030 *param_1);
 extern void func_8016BFA8(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3);
-extern M2C_UNK D_8018EDBC;
-extern M2C_UNK D_8018EDC0;
+extern CVECTOR D_8018EDBC;
+extern CVECTOR D_8018EDC0;
 extern void func_8016BCC0(Unkstruct_8011D030 *arg0);
 extern s32 func_8016BD78(Unkstruct_8011D030 *param_1);
 extern s32 func_8016BEA0(Unkstruct_8011D030 *param_1);
@@ -1930,7 +1930,7 @@ extern s32 D_80127070;
 extern s32 D_80127074;
 extern s16 D_80126D20;
 extern void func_8016EE94(s32 a0, s32 a1);
-extern void func_8016EFC8(s32 a0, s32 a1);
+extern void func_8016EFC8(s32 *a0, s32 a1);
 extern s32 func_8016EFA8(s32 a0);
 extern void func_8016F094(Unkstruct_80126B58 *a0);
 extern s32 func_8016F0AC(void);
@@ -2584,7 +2584,7 @@ extern s32 D_8018F918;
 extern s32 D_8018F9CC;
 extern s32 D_8018F504;
 extern s32 D_8018F944;
-extern s32 D_8018F500;
+extern Cmd_80178D40 *D_8018F500;
 
 #include "../shared/ov/func_801789AC__26739589.h"
 
@@ -2615,7 +2615,7 @@ extern s32 D_8018F500;
 
 
 
-extern s32 D_8018F500;
+extern Cmd_80178D40 *D_8018F500;
 extern short D_8018FB24;
 
 #include "../shared/ov/func_80178CBC__f4633b88.h"

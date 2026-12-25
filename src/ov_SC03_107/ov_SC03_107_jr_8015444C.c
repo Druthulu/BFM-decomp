@@ -311,7 +311,7 @@ extern void *func_8001CFDC(s32 a, s32 b);
 extern s32 guess_AllocModelObject(void);
 extern u8 D_800B3DF0[];
 extern s32 func_8012C1DC(Unkstruct_801202A0 *a0);
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern u16 * func_8012C284(u16 *a0);
 extern u8 D_80120194[];
 extern s32 func_8012C2D0(void);
@@ -1298,7 +1298,7 @@ extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
 extern int func_80133784(int a0, SVECTOR *a1, SVECTOR *a2);
 extern void guess_SaveGroundedPos(Unkstruct_80126B58 *self);
 extern void func_801485B8(u8 *arg0, s16 *arg1, s16 *arg2);
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void guess_GetPlayerFramePointsA(s32 a0, s32 a1);
 extern s32 func_80154358(Unkstruct_80126B58 *arg0);
 extern void func_801484E8(s32 a0, s32 a1);

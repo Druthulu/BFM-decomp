@@ -2,15 +2,15 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 s32 func_80134510(SVECTOR *param) {
     extern s32 func_801345F8(s32);
-    extern Foo_80134510_80134510 * D_8017F808;
-    extern Foo_80134510_80134510 * D_8017F80C;
-    extern Foo_80134510_80134510 * D_8017F810;
+    extern SVECTOR * D_8017F808;
+    extern SVECTOR * D_8017F80C;
+    extern SVECTOR * D_8017F810;
     extern u16 D_8018E6F8;
 
 
     s32 ret = 0;
-    Foo_80134510_80134510 *b0 = D_8017F80C;
-    Foo_80134510_80134510 *ac = D_8017F808;
+    SVECTOR *b0 = D_8017F80C;
+    SVECTOR *ac = D_8017F808;
     u16 t0 = (u16)param->vx;
     u16 t2, t4;
 
@@ -24,7 +24,7 @@ s32 func_80134510(SVECTOR *param) {
     ac->vz = t4;
     b0->vz = t4;
 
-    if (func_801345F8((*(s32*)&D_8018E6E8)) != 0) {
+    if (func_801345F8(D_8018E6E8) != 0) {
         s16 x;
         param->vy = D_8017F810->vy - 2;
         x = D_8017F808->pad;

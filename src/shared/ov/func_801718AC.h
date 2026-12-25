@@ -6,8 +6,8 @@ extern s32 D_80126D54;
 extern u8 D_80126D6C;
 extern void func_80171A1C(Unkstruct_80126B58 *a0);
 void func_801718AC(void *arg0) {
-    D_80126D54 = (s32)arg0;
+    s32 *p = arg0; D_80126D54 = (s32)arg0;
     D_80126D6C = 0;
-    D_80126D50 = *(s32 *)arg0 | (D_80126D50 & 0x7F000000);
+    D_80126D50 = *p | (D_80126D50 & 0x7F000000);
     func_80171A1C((u8 *)&guess_g_PlayerActor);
 }

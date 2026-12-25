@@ -601,7 +601,7 @@ s32 func_8012DDA4()
     extern Unkstruct_801202A0 * D_801AB638;
 
     Unkstruct_801202A0 *p;
-    Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)guess_g_BoxHitCenterX);
+    Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)&guess_g_BoxHitCenterX);
 
     while (D_801AB63C != end) {
         p = D_801AB63C;

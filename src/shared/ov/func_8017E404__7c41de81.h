@@ -23,7 +23,7 @@ s32 func_8017E404(Unkstruct_801202A0 *param_1, Unkstruct_801202A0 *param_2)
     ang = ratan2((s32)p1->unkC.i.hi.s - (s32)p2->unkC.i.hi.s,
                  (s32)p2->unk4.i.hi.s - (s32)p1->unk4.i.hi.s);
     func_8012B0B4(&buf, (ang - 0x400) & 0xfff, 0x41);
-    d = *(s32 *)&buf;
+    d = LOW(buf);
     px = p2->unk4.i.hi.u;
     out.unk0.v1.unk0 = px;
     out.unk0.v1.unk2 = p2->unk8.i.hi.u;

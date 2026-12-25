@@ -26,7 +26,7 @@ void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3) {
             s0->unk10.val.s = 0;
             s0->unkC.i.hi.s = (t + (r % (d2 << 1))) - d2;
             s0->unk34.i.lo.s = a1->unk6.u;
-            *(u16 *)(s0->unk20.val + 0x2C) = 0xC008;
+            s0->unk20.h->unk2C.u = 0xC008;
         }
     }
     *a0 += 1;

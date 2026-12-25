@@ -6,7 +6,7 @@ extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 
 void func_80169E44(Unkstruct_8011D030 *a0) {
     s32 r;
     Unkstruct_8011D030 *p;
-    if (guess_StepPairSequence((void *)*(s32 *)((u8 *)a0 + 0x20), (void *)((u8 *)a0 + 0x24)) != 0) {
+    if (guess_StepPairSequence(a0->unk20.h, &a0->unk24.seq) != 0) {
         ((void (*)(void *))guess_FreeSmallObject)(a0);
         return;
     }

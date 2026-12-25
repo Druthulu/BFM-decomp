@@ -501,11 +501,11 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         return;
     case 0x36:
         D_8018FB24 = 3;
-        D_8018F500 += 8;
+        D_8018F500++;
         if (((s32 (*)(s32))arg1->a.w)(arg0) == 0) {
             break;
         }
-        D_8018F500 = *(s32 *)(D_8018F500 + 4);
+        D_8018F500 = D_8018F500->a.p;
         return;
     case 0x37:
         D_8018FB24 = 3;
@@ -647,5 +647,5 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         break;
     }
 Lend:
-    D_8018F500 += 8;
+    D_8018F500++;
 }

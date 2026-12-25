@@ -10,5 +10,5 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     Unkstruct_80180CCC_2 *ptr = a0->unkD0.r;
     s16 offset = ptr->unk10;
 
-    *(short *)((char *)&D_800BA2BA + (offset << 2)) = idx2 + (idx1 * 24);
+    D_800BA2BA[offset][0] = idx2 + (idx1 * 24);
 }

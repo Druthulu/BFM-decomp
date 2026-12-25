@@ -5,8 +5,8 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §100); the whole-binary byte-gate is the arbiter. */
-    extern SVECTOR *D_8017F808;
-    extern SVECTOR *D_8017F80C;
+    extern SVECTOR * D_8017F808;
+    extern SVECTOR * D_8017F80C;
         extern void func_80048EAC(void *m0, void *m1);
     extern void SetRotMatrix(void *m);
     extern void ApplyTransposeMatrixLV(void *m, void *in, void *out);
@@ -23,7 +23,7 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3
     s32 result;
     s32 mode;
     s32 q1, q2;
-    s32 p;
+    Unkstruct_80135EB0 *p;
     s32 t18, t1A, t1C;
     s32 *m;
 
@@ -60,7 +60,7 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3
             result = 2;
             /* fallthrough */
         case 0x20000000:
-            p = (param_2 & 0xFFFFFFF) | 0x80000000;
+            p = (Unkstruct_80135EB0 *)((param_2 & 0xFFFFFFF) | 0x80000000);
             t18 = param_1->head.unk18.w.unk18.s;
             t1A = param_1->head.unk18.w.unk1A.s;
             t1C = param_1->head.unk18.w.unk1C.u;
@@ -70,16 +70,16 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3
             mat2.w8 = t1A;
             mat2.h10 = t1C;
             SetRotMatrix(&mat2);
-            vecin.vx = *(u16 *)(p + 4);
-            vecin.vy = *(u16 *)(p + 8);
-            vecin.vz = *(u16 *)(p + 0xC);
+            vecin.vx = p->unk4.u;
+            vecin.vy = p->unk8.u;
+            vecin.vz = p->unkC.u;
             ApplyRotMatrix(&vecin, &rotout);
             D_8018E720 = rotout.a;
             D_8018E724 = rotout.b;
             D_8018E728 = rotout.c;
-            vecin.vx = *(u16 *)(p + 6);
-            vecin.vy = *(u16 *)(p + 0xA);
-            vecin.vz = *(u16 *)(p + 0xE);
+            vecin.vx = CAST_ALIAS(u16, (u8 *)p, 6);
+            vecin.vy = p->unkA.u;
+            vecin.vz = p->unkE.u;
             ApplyRotMatrix(&vecin, &rotout);
             D_8018E71C = 0;
             D_8018E722 = rotout.a;
@@ -94,30 +94,30 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, Vec3s *param_3, Vec3
             break;
         }
         {
-            s16 *p = ((s16 *)D_8017F808);
-            p[0] = in0.a;
-            p[1] = in0.b;
-            p[2] = in0.c;
+            SVECTOR *p = D_8017F808;
+            p->vx = in0.a;
+            p->vy = in0.b;
+            p->vz = in0.c;
         }
         {
-            s16 *p = ((s16 *)D_8017F80C);
-            p[0] = in1.a;
-            p[1] = in1.b;
-            p[2] = in1.c;
+            SVECTOR *p = D_8017F80C;
+            p->vx = in1.a;
+            p->vy = in1.b;
+            p->vz = in1.c;
         }
         return result;
     }
     {
-        s16 *p = ((s16 *)D_8017F808);
-        p[0] = in0.a;
-        p[1] = (u16)param_3->y - param_1->unk34.f.unk4C;
-        p[2] = in0.c;
+        SVECTOR *p = D_8017F808;
+        p->vx = in0.a;
+        p->vy = (u16)param_3->y - param_1->unk34.f.unk4C;
+        p->vz = in0.c;
     }
     {
-        s16 *p = ((s16 *)D_8017F80C);
-        p[0] = (u16)param_4->x - param_1->unk34.f.unk48;
-        p[1] = (u16)param_4->y - param_1->unk34.f.unk4C;
-        p[2] = (u16)param_4->z - param_1->unk34.f.unk50;
+        SVECTOR *p = D_8017F80C;
+        p->vx = (u16)param_4->x - param_1->unk34.f.unk48;
+        p->vy = (u16)param_4->y - param_1->unk34.f.unk4C;
+        p->vz = (u16)param_4->z - param_1->unk34.f.unk50;
     }
     return 1;
 }

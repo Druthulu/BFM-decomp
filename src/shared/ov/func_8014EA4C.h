@@ -4,7 +4,7 @@ extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_Objec
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHitFlags
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
 extern s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3)
@@ -39,7 +39,7 @@ s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3)
         if (func_80135A4C(p->unk20.val, p->unk58.s, (s32 *)a1, (s32)a2) != 0) {
             if ((guess_g_BoxHitFlags & 1) != 0) {
                 if ((p->unk5C.h.unk5C.u & 0x10) == 0) {
-                    if ((*(s16 *)&guess_g_BoxHitCenterX) - a1->x >= 0)
+                    if (guess_g_BoxHitCenterX.vx - a1->x >= 0)
                         a0->unk4.i.hi.s = (u16)a2->x - d5;
                     else
                         a0->unk4.i.hi.s = (u16)a2->x + d5;
@@ -58,7 +58,7 @@ s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3)
                     s32 t = guess_g_BoxHitNormalY;
                     if (t < 0) t = -t;
                     if (0x800 < (s16)t) {
-                        if ((*(s16 *)&guess_g_BoxHitCenterX) - a2->x >= 0)
+                        if (guess_g_BoxHitCenterX.vx - a2->x >= 0)
                             a0->unk4.i.hi.s = a2->x - d5;
                         else
                             a0->unk4.i.hi.s = a2->x + d5;

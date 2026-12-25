@@ -3,7 +3,7 @@
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHitFlags
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
 extern s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
@@ -43,20 +43,20 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
                 iVar2 = ((s32 (*)(s32, s32, s32, void *))func_80135A4C)(piVar5[-0xe], psVar4->unk58.s, arg1, param_3);
                 if (iVar2 != 0) {
                     if ((guess_g_BoxHitFlags & 1) != 0) {
-                        if (-1 < (s32)*(s16 *)guess_g_BoxHitCenterX - (s32)param_3->x)
+                        if (-1 < guess_g_BoxHitCenterX.vx - param_3->x)
                             arg0->unk4.i.hi.s = param_3->x - sVar7;
                         else
                             arg0->unk4.i.hi.s = param_3->x + sVar7;
-                        if (-1 < (s32)guess_g_BoxHitCenterZ - (s32)param_3->z)
+                        if (-1 < (s32)guess_g_BoxHitCenterZ - param_3->z)
                             arg0->unkC.i.hi.s = param_3->z - sVar6;
                         else
                             arg0->unkC.i.hi.s = param_3->z + sVar6;
                         uVar8 = 1;
                     } else {
-                        arg0->unk4.i.hi.s = ((u16 *)param_3)[0];
-                        arg0->unk8.i.hi.s = ((u16 *)param_3)[1] + 0x10;
+                        arg0->unk4.i.hi.s = param_3->x;
+                        arg0->unk8.i.hi.s = param_3->y + 0x10;
                         uVar8 = 1;
-                        arg0->unkC.i.hi.s = ((u16 *)param_3)[2];
+                        arg0->unkC.i.hi.s = param_3->z;
                     }
                 }
             }
@@ -74,28 +74,28 @@ s32 func_8014EE14(Unkstruct_80126B58 *arg0, s16 * arg1, s16 * arg2)
                 iVar2 = ((s32 (*)(s32, s32, s32, void *))func_80135A4C)(piVar5[-0xe], psVar4->unk58.s, arg1, param_3);
                 if (iVar2 != 0) {
                     if ((guess_g_BoxHitFlags & 1) != 0) {
-                        if (-1 < (s32)*(s16 *)guess_g_BoxHitCenterX - (s32)param_3->x)
+                        if (-1 < guess_g_BoxHitCenterX.vx - param_3->x)
                             arg0->unk4.i.hi.s = param_3->x - sVar7;
                         else
                             arg0->unk4.i.hi.s = param_3->x + sVar7;
-                        if (-1 < (s32)guess_g_BoxHitCenterZ - (s32)param_3->z)
+                        if (-1 < (s32)guess_g_BoxHitCenterZ - param_3->z)
                             arg0->unkC.i.hi.s = param_3->z - sVar6;
                         else
                             arg0->unkC.i.hi.s = param_3->z + sVar6;
                     } else {
-                        arg0->unk4.i.hi.s = ((u16 *)param_3)[0];
-                        arg0->unk8.i.hi.s = ((u16 *)param_3)[1] + 0x10;
-                        arg0->unkC.i.hi.s = ((u16 *)param_3)[2];
+                        arg0->unk4.i.hi.s = param_3->x;
+                        arg0->unk8.i.hi.s = param_3->y + 0x10;
+                        arg0->unkC.i.hi.s = param_3->z;
                         uVar8 = 1;
                         if (*piVar5 < 0) {
                             s32 av = guess_g_BoxHitNormalY;
                             if (av < 0) av = -av;
                             if (0x800 < (s16)av) {
-                                if (-1 < (s32)*(s16 *)guess_g_BoxHitCenterX - (s32)param_3->x)
+                                if (-1 < guess_g_BoxHitCenterX.vx - param_3->x)
                                     arg0->unk4.i.hi.s = param_3->x - sVar7;
                                 else
                                     arg0->unk4.i.hi.s = param_3->x + sVar7;
-                                if (-1 < (s32)guess_g_BoxHitCenterZ - (s32)param_3->z)
+                                if (-1 < (s32)guess_g_BoxHitCenterZ - param_3->z)
                                     arg0->unkC.i.hi.s = param_3->z - sVar6;
                                 else
                                     arg0->unkC.i.hi.s = param_3->z + sVar6;

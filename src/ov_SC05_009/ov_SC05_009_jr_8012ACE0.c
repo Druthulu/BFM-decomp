@@ -485,7 +485,7 @@ s32 func_8012DDA4()
     extern Unkstruct_801202A0 * D_80195770;
 
     Unkstruct_801202A0 *p;
-    Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)guess_g_BoxHitCenterX);
+    Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)&guess_g_BoxHitCenterX);
 
     while (D_80195774 != end) {
         p = D_80195774;
@@ -1820,7 +1820,7 @@ s32 func_80133CD4(arg0, cmd, base, arr)
     extern u16 *D_8017F058;
     extern u16 *D_8017F054;
     extern s16 *D_8017F060;
-    extern s16 *D_8017F05C;
+    extern SVECTOR *D_8017F05C;
     extern s32 *D_8017F068;
     extern s32 *D_8017F06C;
     extern u16 D_801957D0;
@@ -1849,11 +1849,11 @@ s32 func_80133CD4(arg0, cmd, base, arr)
     {
         u16 *pac = D_8017F054;
         s16 *pb8 = D_8017F060;
-        s16 *pb4 = D_8017F05C;
+        SVECTOR *pb4 = D_8017F05C;
         s32 neg = -s1var;
-        pb4[0] = pac[0] + neg * pb8[0] / s0var;
-        pb4[1] = pac[1] + neg * pb8[1] / s0var;
-        pb4[2] = pac[2] + neg * pb8[2] / s0var;
+        pb4->vx = pac[0] + neg * pb8[0] / s0var;
+        pb4->vy = pac[1] + neg * pb8[1] / s0var;
+        pb4->vz = pac[2] + neg * pb8[2] / s0var;
         if (guess_PlaneDistBelowLimit(&((ElemK *)base)[cmd[3]].vx, pb4, arr[cmd[4]], s3))
             return 0;
     }
@@ -2030,7 +2030,7 @@ s32 func_80134510(SVECTOR *param) {
     extern s32 func_801345F8(s32);
     extern Foo_80134510_80134510 * D_8017F054;
     extern Foo_80134510_80134510 * D_8017F058;
-    extern Foo_80134510_80134510 * D_8017F05C;
+    extern SVECTOR *D_8017F05C;
     extern u16 D_801957D0;
 
 
@@ -2210,7 +2210,7 @@ s32 func_80134C20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
     extern void * D_8017F054;
     extern void * D_8017F058;
-    extern void * D_8017F05C;
+    extern SVECTOR *D_8017F05C;
     extern void * D_8017F060;
     extern u16 D_801957D0;
 
@@ -2236,28 +2236,28 @@ s32 func_80134C20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_v0_2 = guess_Vec3sDotAdd_3(temp_s4, (s32) D_8017F060, 0);
     temp_a3 = -temp_v0;
     {
-        u16 *pB4 = (u16 *)D_8017F05C;
+        SVECTOR *pB4 = D_8017F05C;
         u16 *pAC = (u16 *)D_8017F054;
         s16 *pB8 = (s16 *)D_8017F060;
-        pB4[0] = pAC[0] + (temp_a3 * pB8[0]) / temp_v0_2;
-        pB4[1] = pAC[1] + (temp_a3 * pB8[1]) / temp_v0_2;
-        pB4[2] = pAC[2] + (temp_a3 * pB8[2]) / temp_v0_2;
+        pB4->vx = pAC[0] + (temp_a3 * pB8[0]) / temp_v0_2;
+        pB4->vy = pAC[1] + (temp_a3 * pB8[1]) / temp_v0_2;
+        pB4->vz = pAC[2] + (temp_a3 * pB8[2]) / temp_v0_2;
         var_v0 = 0;
-        if (guess_Vec3sDotAdd_3(arg2 + (((S0_801347A0 *)arg1)->f6 * 8), (s32) pB4, *(s32 *)(arg3 + (((S0_801347A0 *)arg1)->f8 * 4))) < -0x2F00) {
+        if (guess_Vec3sDotAdd_3(arg2 + (((S0_801347A0 *)arg1)->f6 * 8), pB4, *(s32 *)(arg3 + (((S0_801347A0 *)arg1)->f8 * 4))) < -0x2F00) {
             return var_v0;
         }
     }
     var_v0 = 0;
-    if (guess_Vec3sDotAdd_3(arg2 + (((S0_801347A0 *)arg1)->fa * 8), (s32) D_8017F05C, *(s32 *)(arg3 + (((S0_801347A0 *)arg1)->fc * 4))) < -0x2F00) {
+    if (guess_Vec3sDotAdd_3(arg2 + (((S0_801347A0 *)arg1)->fa * 8), D_8017F05C, *(s32 *)(arg3 + (((S0_801347A0 *)arg1)->fc * 4))) < -0x2F00) {
         return var_v0;
     }
     var_v0 = 0;
-    if (guess_Vec3sDotAdd_3(arg2 + (((S0_801347A0 *)arg1)->fe * 8), (s32) D_8017F05C, *(s32 *)(arg3 + (((S0_801347A0 *)arg1)->f10 * 4))) < -0x2F00) {
+    if (guess_Vec3sDotAdd_3(arg2 + (((S0_801347A0 *)arg1)->fe * 8), D_8017F05C, *(s32 *)(arg3 + (((S0_801347A0 *)arg1)->f10 * 4))) < -0x2F00) {
         return var_v0;
     }
     if ((arg0 << 16) < 0) {
         var_v0 = 0;
-        if (guess_Vec3sDotAdd_3(arg2 + (((S0_801347A0 *)arg1)->f12 * 8), (s32) D_8017F05C, *(s32 *)(arg3 + (((S0_801347A0 *)arg1)->f14 * 4))) < -0x2F00) {
+        if (guess_Vec3sDotAdd_3(arg2 + (((S0_801347A0 *)arg1)->f12 * 8), D_8017F05C, *(s32 *)(arg3 + (((S0_801347A0 *)arg1)->f14 * 4))) < -0x2F00) {
             return var_v0;
         }
     }
@@ -2279,10 +2279,10 @@ block_14:
     VectorNormalSS(D_8017F060, D_8017F060);
     {
         u16 *pB8 = (u16 *)D_8017F060;
-        u16 *pB4b = (u16 *)D_8017F05C;
-        pB4b[0] = pB4b[0] - ((pB8[0] << 0x10) >> 0x1B);
-        pB4b[1] = pB4b[1] - ((pB8[1] << 0x10) >> 0x1B);
-        pB4b[2] = pB4b[2] - ((pB8[2] << 0x10) >> 0x1B);
+        SVECTOR *pB4b = D_8017F05C;
+        pB4b->vx = pB4b->vx - ((pB8[0] << 0x10) >> 0x1B);
+        pB4b->vy = pB4b->vy - ((pB8[1] << 0x10) >> 0x1B);
+        pB4b->vz = pB4b->vz - ((pB8[2] << 0x10) >> 0x1B);
     }
     return (1);
 }
@@ -2303,13 +2303,13 @@ s32 func_80135004(s32 arg0, Unkstruct_801343C4 *p1, SVECTOR *p2)
     extern s16 * D_8017F058;
     extern s16 * D_8017F054;
     extern SVECTOR *D_8017F060;
-    extern s16 *D_8017F05C;
+    extern SVECTOR *D_8017F05C;
     extern u16 D_801957D0;
 
     s16 *pb0;
     s16 *pac;
     s16 *pb8;
-    u16 *pb4;
+    SVECTOR *pb4;
     u16 ax, bx, ay, by, az, bz;
     int id;
     int a1v, a2v;
@@ -2326,10 +2326,10 @@ s32 func_80135004(s32 arg0, Unkstruct_801343C4 *p1, SVECTOR *p2)
 
     if (func_80134A74(id, a1v, a2v, D_801957C0)) {
     found:
-        pb4 = (*(u16 * *)&D_8017F05C);
-        p2->vx = pb4[0];
-        p2->vy = pb4[1];
-        p2->vz = pb4[2];
+        pb4 = D_8017F05C;
+        p2->vx = pb4->vx;
+        p2->vy = pb4->vy;
+        p2->vz = pb4->vz;
         p2->pad = D_801957D0;
         return 1;
     }
@@ -2356,7 +2356,7 @@ s32 func_80135004(s32 arg0, Unkstruct_801343C4 *p1, SVECTOR *p2)
 // @unstuck(P36): none — MATCH (62 ins, relocation-masked)
 
 
-extern s16 *D_8017F05C;
+extern SVECTOR *D_8017F05C;
 extern int D_801957C0;
 extern u16 D_801957D0;
 
@@ -2373,7 +2373,7 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
     s16 *pb0;
     s16 *pac;
     s16 *pb8;
-    u16 *pb4;
+    SVECTOR *pb4;
     u16 ax, bx, ay, by, az, bz;
     int a1v, a2v, d94;
 
@@ -2386,10 +2386,10 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
     a1v = pac[0]; a2v = pac[2]; d94 = D_801957C0;
     ((H16 *)&D_801957D0)->h = 0;
     if (func_80134A74(arg0, a1v, a2v, d94)) {
-        pb4 = (*(u16 * *)&D_8017F05C);
-        p2[0] = pb4[0];
-        p2[1] = pb4[1];
-        p2[2] = pb4[2];
+        pb4 = D_8017F05C;
+        p2[0] = pb4->vx;
+        p2[1] = pb4->vy;
+        p2[2] = pb4->vz;
         p2[3] = D_801957D0;
         return 1;
     }

@@ -10,7 +10,7 @@ extern void func_8014AD30(void *a0, u16 *a1, s32 a2, s32 a3);
 extern void guess_StartPadVibration(void *a0);
 void func_8014B350(s32 a0) {
     Unkstruct_80126B58 *s0 = a0;
-    Unkstruct_80078E78 *s1 = (Unkstruct_80078E78 *)((s32)&guess_g_PlayerRecord);
+    Unkstruct_80078E78 *s1 = (Unkstruct_80078E78 *)&guess_g_PlayerRecord;
     s32 v0;
     s32 v1;
     u16 buf[4];
@@ -27,7 +27,7 @@ void func_8014B350(s32 a0) {
         } else {
             D_80078E94 = D_80078E94 + 0x1555;
         }
-        v0 = *(u16 *)((u8 *)s1 + 0x1E) & 0x7FFF;
+        v0 = (u16)s1->unk1C.v0.unk1C.i.hi & 0x7FFF;
         if (v0 < 0x3D) {
         } else {
             s1->unk1C.v0.unk1C.val = 0x80000000;
@@ -39,13 +39,13 @@ void func_8014B350(s32 a0) {
             guess_StartPadVibration(&D_80062BF4);
         }
     }
-    if (*(s16 *)((u8 *)s1 + 0x56) & 0x8000) {
+    if (s1->unk54.i.hi & 0x8000) {
         if (s0->unk44.s & 0x80) {
             s1->unk54.s = s1->unk54.s + 0xAAA8;
         } else {
             s1->unk54.s = s1->unk54.s + 0x1555;
         }
-        v0 = *(u16 *)((u8 *)s1 + 0x56) & 0x7FFF;
+        v0 = (u16)s1->unk54.i.hi & 0x7FFF;
         if (v0 < 0x3D) {
         } else {
             s1->unk54.s = 0x80000000;

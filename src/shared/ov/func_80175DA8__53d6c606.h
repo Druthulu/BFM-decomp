@@ -33,7 +33,7 @@ void func_80175DA8(param_1)
     i = 0;
     do {
         p->tag = ((u32)(p - 1) & 0xFFFFFF) | 0x4000000;
-        p->code.w = *(u32 *)src;
+        p->code.w = LOWU(*src);
         src += 2;
         if (i < 2) {
             p->xy.p.x = *src++ + s->unkC;
@@ -45,9 +45,9 @@ void func_80175DA8(param_1)
             p->xy.p.x = *src++ + s->unk14;
             p->xy.p.y = *src++ + s->unk16;
         }
-        p->uv.w = *(u32 *)src;
+        p->uv.w = LOWU(*src);
         src += 2;
-        p->wh.w = *(u32 *)src;
+        p->wh.w = LOWU(*src);
         src += 2;
         p++;
         i++;

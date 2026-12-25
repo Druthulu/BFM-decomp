@@ -65,7 +65,7 @@ extern s32 func_80146128(void);
 extern void func_80146360(void);
 extern void func_801463A0(void);
 extern void func_8014607C(void);
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern u8 D_80078EC1;
 extern s32 D_80078EC8;
 extern s32 D_80126B9C;
@@ -603,7 +603,7 @@ extern s32 func_8014E98C(Unkstruct_80126B58 *a0);
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHitFlags
 extern s16 guess_g_BoxHitNormalY; // Names ledger: config/names.tsv guess_g_BoxHitNormalY
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern s16 guess_g_BoxHitCenterZ; // Names ledger: config/names.tsv guess_g_BoxHitCenterZ
 extern s32 func_8014EA4C(Unkstruct_80126B58 *a0, Vec3s *a1, Vec3s *a2, s32 _arg3);
 extern s32 func_8014ED80(SubED80 *a0);
@@ -1926,7 +1926,7 @@ extern s32 D_80127070;
 extern s32 D_80127074;
 extern s16 D_80126D20;
 extern void func_8016EE94(s32 a0, s32 a1);
-extern void func_8016EFC8(s32 a0, s32 a1);
+extern void func_8016EFC8(s32 *a0, s32 a1);
 extern s32 func_8016EFA8(s32 a0);
 extern void func_8016F094(Unkstruct_80126B58 *a0);
 extern s32 func_8016F0AC(void);
@@ -3802,7 +3802,7 @@ void func_801817E0(s32 param_1) {
 
 
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
@@ -3825,14 +3825,14 @@ void func_8018188C(s32 param_1) {
     }
     sp10 = *(V4_88 *)&guess_g_CameraFollowPos;
 
-    t = -rsin(((Unkstruct_8001C9D0 *)guess_g_PlayerModelPtr)->head.unk10.w.unk12.s);
+    t = -rsin(guess_g_PlayerModelPtr->head.unk10.w.unk12.s);
     if (t < 0) {
         t += 0x3F;
     }
     s1 = &sp10.vx;
     CAST_ALIAS(s16, param_1, 0x2E) = t >> 6;
 
-    t = -rcos(((Unkstruct_8001C9D0 *)guess_g_PlayerModelPtr)->head.unk10.w.unk12.s);
+    t = -rcos(guess_g_PlayerModelPtr->head.unk10.w.unk12.s);
     if (t < 0) {
         t += 0x1F;
     }
@@ -5274,7 +5274,7 @@ void func_80184384(s32 param_1) {
 }
 
 
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern void func_8012B0B4(unsigned int *param_1, int param_2, int param_3);
 extern void guess_SetForwardVelocity(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012B200(Unkstruct_801202A0 *a0);
@@ -5291,7 +5291,7 @@ s32 a0;
     s32 u;
 
     func_8012B0B4((unsigned int *)sp18,
-                  *(s16 *)((s32)guess_g_PlayerModelPtr + 0x12) + 0x800,
+                  guess_g_PlayerModelPtr->head.unk10.w.unk12.s + 0x800,
                   ((s16)rin % 128) + 0x100);
 
     t = sp18[0];

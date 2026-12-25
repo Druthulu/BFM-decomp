@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80137B80(void) {
     int *p = &guess_g_TextBoxes[0].unk0;
-    (*(int *)&guess_g_GlyphUploadsLeft) = 0x24;
+    guess_g_GlyphUploadsLeft[0] = 0x24;
     if (*p != 0) {
         ((void (*)(int *))func_80138BE0)(p);
     }

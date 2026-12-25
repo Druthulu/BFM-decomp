@@ -56,7 +56,7 @@ extern s32 func_800D18DC(void);
 extern void func_8014607C(void);
 extern void func_801287B8(void);
 extern void func_80011A3C(void);
-extern s32 D_8018E67C;
+extern u8 D_8018E67C[];
 
 #define SHARED_FN func_801285E4
 #define SHARED_SLOT D_8018E67C
@@ -276,7 +276,7 @@ extern M2C_UNK D_8018D4FC;
 
 
 
-extern s32 D_8018E67C;
+extern u8 D_8018E67C[];
 
 extern void func_801299C8(int arg0, int arg1, u8 * arg2);
 extern void func_80015B6C(s32, s16, s32, s16, s32, s32, s32, s32, s32, s32);

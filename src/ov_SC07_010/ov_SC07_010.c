@@ -1218,12 +1218,12 @@ s32 func_8012DB84(void)
 
 s32 func_8012DDA4(void) {
 
-    extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+    extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     extern Unkstruct_801202A0 * D_801A69DC;
     extern Unkstruct_801202A0 * D_801A69D8;
 
     Unkstruct_801202A0 *p;
-    Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)guess_g_BoxHitCenterX);
+    Unkstruct_801202A0 *end = ((Unkstruct_801202A0 *)&guess_g_BoxHitCenterX);
 
     while (D_801A69DC != end) {
         p = D_801A69DC;

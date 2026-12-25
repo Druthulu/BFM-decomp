@@ -243,7 +243,7 @@ extern void func_8012AD64(Unkstruct_801202A0 *p, s16 v);
 extern void func_8012AD6C(Unkstruct_801202A0 *a0);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
 extern s32 func_80135888(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
@@ -323,7 +323,7 @@ extern void *func_8001CFDC(s32 a, s32 b);
 extern s32 guess_AllocModelObject(void);
 extern u8 D_800B3DF0[];
 extern s32 func_8012C1DC(Unkstruct_801202A0 *a0);
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern u16 * func_8012C284(u16 *a0);
 extern u8 D_80120194[];
 extern s32 func_8012C2D0(void);
@@ -577,20 +577,20 @@ extern void func_8013339C(short *param_1, short *param_2);
 extern s32 func_8013361C(Unkstruct_80135EB0 *a0, Unkstruct_80135EB0 *a1, SVECTOR *a2, SVECTOR *a3);
 extern void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern void func_801336E8(void *a0, int a1, int a2);
-extern s32 D_80184124;
+extern Map_80133AB0 *D_80184124[];
 extern void func_8013373C(s32 a0);
 extern s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2);
 extern s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3);
-extern s32 func_80133CD4(int arg0, s16 * cmd, SVECTOR *base, s32 * arr);
+extern s32 func_80133CD4(int arg0, S0_801347A0 *cmd, SVECTOR *base, s32 * arr);
 extern s32 guess_Vec3sDotAdd(Vec3s *a0, Vec3s *a1, s32 a2);
 extern s32 guess_PlaneDistBelowLimit(s16 *a0, Vec3s *a1, s32 a2, s16 *a3);
 extern s32 func_801343C4(s32 angle, Unkstruct_801343C4 *p1, SVECTOR *p2);
 extern s32 func_80134510(SVECTOR *param);
 extern s32 func_801345F8(s32 arg);
-extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 arg3);
+extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
 extern s32 guess_Vec3sDotAdd_2(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4);
-extern s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, s32 arg2, s32 arg3);
+extern s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
 extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern int func_80134A74(int, s16, s16, int);
 extern int func_80135168(u16 arg0, u16 *p1, u16 *p2);
@@ -1282,7 +1282,7 @@ void func_8013D53C(void *arg0v) {
         D_801841B8 = guess_g_DayPeriod;
     }
 
-    b0 = ((u8 *)D_8017ECE8)[D_801841B8 * 12];
+    b0 = D_8017ECE8[D_801841B8].unk0.v0.unk0.v2.b0;
     D_80185C0A = b0;
     D_80185C7E = b0;
     b1 = D_8017ECEC[D_801841B8 * 12];
@@ -1578,7 +1578,7 @@ void func_8013DBE4(int param_1)
 
 
 
-#define IDVAL (*(u16 *)(pbase + 0xA3D2))
+#define IDVAL (pbase->unkA3D2)
 #define OTE ((P_TAG_8013DD68 *)(D_800BA0E4 + IDVAL * 0x10))
 
 void func_8013DD68() {
@@ -1605,53 +1605,53 @@ void func_8013DD68() {
     DrawEnv_8013DD68 buf;
     s32 tail[1]; /* T21.c18: frame tail of the 0x68 env buffer (never touched); split 1+2 keeps 4-byte placement */
     s32 tail2[2];
-    u8 *pbase;
+    Unkstruct_8012956C *pbase;
     u8 *base;
 
-    pbase = ((u8 *)guess_g_RenderWork);
+    pbase = guess_g_RenderWork;
     puVar16 = (*(u16 * *)&D_801841AC);
     p = (*(u32 * *)&D_800A5E60);
     uVar1 = *puVar16;
     puVar16 = puVar16 + 1;
-    base = pbase + (u32)D_800AF7B8 * 0x5C;
+    base = (u8 *)pbase + (u32)D_800AF7B8 * 0x5C;
     buf = *(DrawEnv_8013DD68 *)(base + 0x38);
     *((u8 *)&buf + 0x18) = 0;
     SetDrawEnv(p, &buf);
-    ((P_TAG_8013DD68 *)p)->addr = *(u32 *)OTE;
+    setaddr(p, LOWU(*OTE));
     OTE->addr = (u32)p;
     p = p + 0x10;
     iVar14 = 0;
     if (uVar1 != 0) {
         int c5 = 5;
-        puVar10 = (Sprt24 *)((u16 *)((int)p + 0x18));
+        puVar10 = (Sprt24 *)p + 1;
         q = puVar16 + 8;
         do {
-            *(u8 *)((int)puVar10 + -0x15) = c5;
+            setlen(&puVar10[-1], c5);
             uVar2 = q[-6];
-            *(u8 *)((int)puVar10 + -0xd) = 100;
-            *(u8 *)((int)puVar10 + -0x10) = (u8)D_801841DC;
-            *(u8 *)((int)puVar10 + -0xf) = (u8)D_801841E0;
+            puVar10[-1].code = 100;
+            puVar10[-1].r0 = (u8)D_801841DC;
+            puVar10[-1].g0 = (u8)D_801841E0;
             uVar5 = D_801841E4;
-            *(u32 *)((int)puVar10 + -0x14) = uVar2 & 0x9ff | 0xe1000400;
-            *(u8 *)((int)puVar10 + -0xe) = (u8)uVar5;
-            *(u16 *)((int)puVar10 + -0xc) = q[-4];
+            puVar10[-1].tpage = uVar2 & 0x9ff | 0xe1000400;
+            puVar10[-1].b0 = (u8)uVar5;
+            puVar10[-1].x0 = q[-4];
             iVar14 = iVar14 + 1;
-            *(u16 *)((int)puVar10 + -0xa) = q[-3];
-            *(u8 *)((int)puVar10 + -8) = (u8)*puVar16;
-            *(u8 *)((int)puVar10 + -7) = (u8)q[-7];
-            *(u16 *)((int)puVar10 + -6) = 0x7800;
+            puVar10[-1].y0 = q[-3];
+            puVar10[-1].u0 = (u8)*puVar16;
+            puVar10[-1].v0 = (u8)q[-7];
+            puVar10[-1].clut = 0x7800;
             puVar16 = puVar16 + 8;
-            *(u16 *)((int)puVar10 + -4) = q[-2];
-            *(u16 *)((int)puVar10 + -2) = q[-1];
-            ((P_TAG_8013DD68 *)p)->addr = *(u32 *)OTE;
-            puVar10 = (Sprt24 *)((u16 *)puVar10 + 0xc);
+            puVar10[-1].w = q[-2];
+            puVar10[-1].h = q[-1];
+            setaddr(p, LOWU(*OTE));
+            puVar10++;
             OTE->addr = (u32)p;
             p = p + 6;
             q = q + 8;
         } while (iVar14 < (int)(u32)uVar1);
     }
     SetDrawEnv(p, D_8017ED24);
-    ((P_TAG_8013DD68 *)p)->addr = *(u32 *)OTE;
+    setaddr(p, LOWU(*OTE));
     OTE->addr = (u32)p;
     p = p + 0x10;
     (*(u32 * *)&D_800A5E60) = p;
@@ -1754,7 +1754,7 @@ void func_8013E6AC(void) {
     extern u16 D_80115124;
     extern u8 guess_g_MenuPanelCursors[]; // Names ledger: config/names.tsv guess_g_MenuPanelCursors
     extern u8 guess_g_MenuPanelScrollTops[]; // Names ledger: config/names.tsv guess_g_MenuPanelScrollTops
-    extern s32 D_8017F720;
+    extern s32 D_8017F720[];
     extern u16 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
     extern s32 guess_g_MenuPanelSlideStep[]; // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
     extern s16 D_8017F6F8;
@@ -1773,7 +1773,7 @@ void func_8013E6AC(void) {
         s32 *ep;
         s32 *fp;
         fp = (s32 *)&guess_g_OpenMenuId;
-        ep = (s32 *)&D_8017F720;
+        ep = D_8017F720;
         for (i = 0; i < 5; i++) {
             s32 *fa;
             s32 v;
@@ -1876,7 +1876,7 @@ void func_8013E958()
     extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
     extern u16 D_80115124; extern s16 aD80115124_s __asm__("D_80115124");
     extern s32 guess_g_MenuPanelSlideStep[]; // Names ledger: config/names.tsv guess_g_MenuPanelSlideStep
-    extern s32 D_8017F720;
+    extern s32 D_8017F720[];
     extern void guess_CloseTextWindow0(void);
     extern void func_8014AA28(void);
     extern s32 func_800D0488(s32);
@@ -1902,7 +1902,7 @@ void func_8013E958()
 loop:
     for (i = 0; i < 5; i++) {
         s32 *q = &((s32 *)&guess_g_OpenMenuId)[i];
-        v = ((s32 *)&D_8017F720)[i] >> 6;
+        v = D_8017F720[i] >> 6;
         q[0x16] = v;
         *(s32 *)((char *)&guess_g_MenuPanelSlideStep + (i << 2)) = v;
     }
@@ -1943,7 +1943,7 @@ void func_8013EB7C(void) {
     extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
     extern s16 guess_g_MenuExitRequest; // Names ledger: config/names.tsv guess_g_MenuExitRequest
     extern s32 guess_g_MenuHelpText; // Names ledger: config/names.tsv guess_g_MenuHelpText
-    extern unsigned char D_8017F6FC[];
+    extern u8 D_8017F6FC[];
     s32 sp10[2];
     short sVar1;
     s32 iVar4;
@@ -1965,7 +1965,7 @@ void func_8013EB7C(void) {
             if (iVar4 != *p130) {
                 *p130 = iVar4;
                 guess_CloseTextWindow0();
-                guess_OpenTextWindowCenteredAt(iVar4, (s32)&(D_8017F6FC[0]));
+                guess_OpenTextWindowCenteredAt(iVar4, (s32)D_8017F6FC);
             }
         }
         func_80137B80();
@@ -1973,7 +1973,7 @@ void func_8013EB7C(void) {
             (guess_g_MenuCategory[0]) = 0;
             guess_RequestSound(0x466, 0);
             if (guess_g_MenuPanel != 4) {
-                guess_OpenTextWindowCenteredAt((s32)((s32 (*)(void))guess_GetStoryGoalText)(), (s32)&(*D_8017F6FC));
+                guess_OpenTextWindowCenteredAt((s32)((s32 (*)(void))guess_GetStoryGoalText)(), (s32)D_8017F6FC);
             }
             guess_g_MenuStep -= 1;
         } else {
@@ -2001,7 +2001,7 @@ s32 func_8013EE10() {
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
     extern s16 D_8017F6F8;
     extern s16 D_8017F6FA;
-    extern unsigned char D_8017F6FC[0];
+    extern u8 D_8017F6FC[];
     extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
     extern void func_8013FAF8(s16 a0, s16 a1);
     extern s32 guess_OpenTextWindowCenteredAt(int a0, int a1);
@@ -2033,7 +2033,7 @@ s32 func_8013EE10() {
         ((void (*)(int, unsigned char *))guess_OpenTextWindowCenteredAt)((int)guess_GetStoryGoalText(), D_8017F6FC);
         for (i = 0; i < 5; i++) {
             s32 *q = (s32 *)((char *)p - 8);
-            *(s32 *)((char *)&q[i] + 0x78) = 0;
+            q[i + 30] = 0;
             guess_g_MenuPanelSlide[i].f0 = 0;
         }
         c = &guess_g_MenuStep;
@@ -2131,7 +2131,7 @@ void func_8013F138(void) {
     extern unsigned short guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer
     extern unsigned short guess_g_MenuStep; // Names ledger: config/names.tsv guess_g_MenuStep
     extern u16 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
-    extern unsigned char D_8017F6FC[0];
+    extern u8 D_8017F6FC[];
     u16 *p = &guess_g_MenuTransitionTimer;
     *p += 0x10;
     if ((u16)*p >= 0x40) {

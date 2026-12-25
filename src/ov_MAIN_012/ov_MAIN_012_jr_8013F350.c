@@ -314,7 +314,7 @@ extern void *func_8001CFDC(s32 a, s32 b);
 extern s32 guess_AllocModelObject(void);
 extern u8 D_800B3DF0[];
 extern s32 func_8012C1DC(Unkstruct_801202A0 *a0);
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern u16 * func_8012C284(u16 *a0);
 extern u8 D_80120194[];
 extern s32 func_8012C2D0(void);
@@ -568,20 +568,20 @@ extern void func_8013339C(short *param_1, short *param_2);
 extern s32 func_8013361C(Unkstruct_80135EB0 *a0, Unkstruct_80135EB0 *a1, SVECTOR *a2, SVECTOR *a3);
 extern void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern void func_801336E8(void *a0, int a1, int a2);
-extern s32 D_80184124;
+extern Map_80133AB0 *D_80184124[];
 extern void func_8013373C(s32 a0);
 extern s32 func_80133784(s32 arg0, SVECTOR *arg1, SVECTOR *arg2);
 extern s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3);
-extern s32 func_80133CD4(int arg0, s16 * cmd, SVECTOR *base, s32 * arr);
+extern s32 func_80133CD4(int arg0, S0_801347A0 *cmd, SVECTOR *base, s32 * arr);
 extern s32 guess_Vec3sDotAdd(Vec3s *a0, Vec3s *a1, s32 a2);
 extern s32 guess_PlaneDistBelowLimit(s16 *a0, Vec3s *a1, s32 a2, s16 *a3);
 extern s32 func_801343C4(s32 angle, Unkstruct_801343C4 *p1, SVECTOR *p2);
 extern s32 func_80134510(SVECTOR *param);
 extern s32 func_801345F8(s32 arg);
-extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 arg3);
+extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
 extern s32 guess_Vec3sDotAdd_2(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern int func_80134A74(int param_1, s16 param_2, s16 param_3, int param_4);
-extern s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, s32 arg2, s32 arg3);
+extern s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
 extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern int func_80134A74(int, s16, s16, int);
 extern int func_80135168(u16 arg0, u16 *p1, u16 *p2);
@@ -872,7 +872,7 @@ extern u8  D_80115152; extern s16 aD80115152_s __asm__("D_80115152");
 extern u8 guess_g_MenuPanelSizes[]; extern u16 aMenuPanelSizes_h __asm__("guess_g_MenuPanelSizes");   /* macro-canonical redecl (§8e) */ // Names ledger: config/names.tsv guess_g_MenuPanelSizes
 extern u8 D_8011515C; extern u16 aD8011515C_u __asm__("D_8011515C");     /* macro-canonical redecl (§8e) */
 extern u8  D_8017F41C[];
-extern u8  D_8017F434[];
+extern u8 D_8017F434[];
 extern u16 D_8017F338[];
 
 extern s32 guess_TestGameFlag(s32 arg);
@@ -1170,7 +1170,7 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
     extern Prim4  D_8017F1F0[];
     extern Prim4 *D_8017F2E4[];
     extern s32    D_8017F304[];
-    extern u8 D_8017F324;
+    extern char *D_8017F324[];
     extern s16    D_8017F6F8;
     extern s16    D_8017F6FA;
     u8 sp18[72];
@@ -1202,7 +1202,7 @@ void func_8013FAF8(s16 arg0, s16 arg1) {
         p = &D_8017F180[i];
         if (i != 5) {
             if (i == 2) {
-                addr = ((s32 *)&D_8017F324)[guess_g_MenuCategory];
+                addr = (s32)D_8017F324[guess_g_MenuCategory];
             } else {
                 addr = D_8017F304[i];
             }
@@ -1276,13 +1276,13 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
     extern u8  D_8017F440[];
     extern u8  D_8017F447[];
     extern u8  D_8017F448[];
-    extern s32 D_8017F370;
+    extern char *D_8017F370[];
     extern s32 D_8017F388[];
-    extern char *D_8017F344;
-    extern unsigned short D_8017F358[];
-    extern u8 D_8017F3C8;
-    extern u8 D_8017F3CC;
-    extern u8 *D_8017F3D8;
+    extern char *D_8017F344[];
+    extern char *D_8017F358[];
+    extern char *D_8017F3C8;
+    extern char *D_8017F3CC[];
+    extern char *D_8017F3D8[];
     extern s32 guess_g_VillagerNames[]; // Names ledger: config/names.tsv guess_g_VillagerNames
     extern s32 D_8010EDE8[];
     extern u8  D_80115143;
@@ -1300,7 +1300,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
             if ((((s32 (*)(u8))guess_TestGameFlag)(D_8017F41C[s0]) & 0xFF) == 0) {
                 return 1;
             }
-            ret = ((s32 *)&D_8017F370)[s0];
+            ret = (s32)D_8017F370[s0];
         }
         break;
     }
@@ -1316,14 +1316,14 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
         case 0: {
             s16 v1 = (s16) arg1;
             if (v1 < 5) {
-                ret = ((s32 *)&D_8017F344)[v1];
+                ret = (s32)D_8017F344[v1];
             }
             break;
         }
         case 1: {
             s16 v1 = (s16) arg1;
             if (v1 < 0xC) {
-                s32 v3 = ((s32 (*)(u8, s32))guess_GetGameVarByte)(((u8 *)&D_8017F434)[v1], arg1) & 0xFF;
+                s32 v3 = ((s32 (*)(u8, s32))guess_GetGameVarByte)(D_8017F434[v1], arg1) & 0xFF;
                 if (v3 == 0) {
                     return 1;
                 }
@@ -1347,14 +1347,14 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
                 if ((((s32 (*)(u8))guess_TestGameFlag)(D_8017F440[s0]) & 0xFF) == 0) {
                     return 1;
                 }
-                ret = ((s32 *)D_8017F358)[s0];
+                ret = (s32)D_8017F358[s0];
             }
             break;
         }
         case 4: {
             s16 v1 = (s16) arg1;
             if (v1 < 5) {
-                ret = ((s32 *)&D_8017F3D8)[v1];
+                ret = (s32)D_8017F3D8[v1];
             }
             break;
         }
@@ -1370,7 +1370,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
                 }
                 ret = guess_g_VillagerNames[s0];
             } else {
-                ret = (*(s32 *)&D_8017F3C8);
+                ret = (s32)D_8017F3C8;
             }
         }
         break;
@@ -1378,7 +1378,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
     case 5: {
         s16 v1 = (s16) arg1;
         if (v1 < 3) {
-            ret = ((s32 *)&D_8017F3CC)[v1];
+            ret = (s32)D_8017F3CC[v1];
         }
         break;
     }
@@ -1397,7 +1397,7 @@ s32 func_8013FFD8(s16 arg0, s32 arg1, s32 *arg2) {
     case 7: {
         s16 v1 = (s16) arg1;
         if (v1 < 5) {
-            ret = ((s32 *)&D_8017F3D8)[v1];
+            ret = (s32)D_8017F3D8[v1];
         }
         break;
     }
@@ -1554,9 +1554,9 @@ extern u8 func_80028D9C(void);
 void func_801407F4(void)
 {
 
-    extern u8 *D_8017F3D8;
+    extern char *D_8017F3D8[];
     extern u8 *D_8017F3DC;
-    extern u8 *D_8017F3E0;
+    extern s16 *D_8017F3E0;
     extern u8 *D_8017F3E4;
     extern u8 *D_8017F3E8;
     extern u16 *D_8017F3EC[];
@@ -1566,7 +1566,7 @@ void func_801407F4(void)
     s32 iVar2;
     u16 *puVar3;
 
-    puVar1 = (u16 *)D_8017F3D8;
+    puVar1 = (u16 *)D_8017F3D8[0];
     iVar2 = func_80028D58();
     puVar3 = D_8017F3EC[iVar2];
     puVar1[0xB] = *puVar3++;
@@ -1581,7 +1581,7 @@ void func_801407F4(void)
     puVar1[0xD] = *puVar3++;
 
     iVar2 = RET_AS(s32, func_80028FBC, (void))();
-    *(s16 *)(D_8017F3E0 + 0x18) = *D_8017F3F4[iVar2];
+    D_8017F3E0[0xC] = *D_8017F3F4[iVar2];
     iVar2 = RET_AS(s32, func_80029000, (void))();
     *(s16 *)(D_8017F3E4 + 0x18) = *D_8017F3F4[iVar2];
 
@@ -1735,7 +1735,7 @@ u32 mhi;
             else
             {
               s32 k2 = k * 2;
-              if (((aMenuPanelSizes_s)[k2] - ((s8 *) guess_g_MenuPanelScrollTops)[k]) < 2)
+              if (((aMenuPanelSizes_s)[k2] - (s8)guess_g_MenuPanelScrollTops[k]) < 2)
               {
                 continue;
               }
@@ -1833,8 +1833,8 @@ extern int func_80029FD4(void);
 void func_80140F00(void) {
 
     extern short guess_g_MenuCategory; // Names ledger: config/names.tsv guess_g_MenuCategory
-    extern u8 D_8017F324;
-    extern char *D_8017F344;
+    extern char *D_8017F324[];
+    extern char *D_8017F344[];
     extern char *D_8017F348;
     extern char *D_8017F34C;
     extern char *D_8017F350;
@@ -1843,12 +1843,12 @@ void func_80140F00(void) {
     int r;
 
     if (guess_g_MenuCategory == 0) {
-        p = (*(char * *)&D_8017F324);
+        p = D_8017F324[0];
         r = guess_IntToBcd_2(func_80029FE4() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 4, 1);
         strcpy(p + 0xA, func_8002AAB4());
 
-        p = D_8017F344;
+        p = D_8017F344[0];
         r = guess_IntToBcd_2(func_8002A26C() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 0x12, 1);
         r = guess_IntToBcd_2(func_8002A2B0(), 0x18);
@@ -2096,22 +2096,22 @@ s32 func_80141A60()
     extern u8 D_8011515C;
     extern s32 guess_g_MenuPacketBases[]; // Names ledger: config/names.tsv guess_g_MenuPacketBases
     extern s32 guess_g_MenuPacketPtr; // Names ledger: config/names.tsv guess_g_MenuPacketPtr
-    extern unsigned char D_8017F6FC;
+    extern u8 D_8017F6FC[];
     int v;
     s32 frame_pad[2];
     (void)&frame_pad;
 
     guess_g_MenuPacketPtr = guess_g_MenuPacketBases[(aD800B9A02)];
     func_8013F350();
-    if ((*(unsigned short *)&guess_g_MenuPanel) >= 4) {
-        func_8013FAF8((short)(*(unsigned short *)&guess_g_MenuPanel), (short)((*(unsigned short *)&guess_g_MenuPanel) + 1));
+    if (guess_g_MenuPanel >= 4) {
+        func_8013FAF8((short)guess_g_MenuPanel, (short)(guess_g_MenuPanel + 1));
     }
     func_8013FAF8(2, 3);
     v = ((int(*)(int, int))func_8014032C)(2, (short)((aD8011514C_b) + (*(unsigned char *)&D_8011514D) * (D_8011515C)));
     if (v != 0 && v != guess_g_MenuHelpText) {
         guess_g_MenuHelpText = v;
         guess_CloseTextWindow0();
-        ((void (*)(int, void *))guess_OpenTextWindowCenteredAt)(v, &(*(int *)&D_8017F6FC));
+        ((void (*)(int, void *))guess_OpenTextWindowCenteredAt)(v, D_8017F6FC);
     }
     func_80137B80();
     if (func_800D0EC4() != 0) {
@@ -2128,7 +2128,7 @@ void func_80141C04(void) {
 }
 
 extern u16 guess_g_OpenMenuId; // Names ledger: config/names.tsv guess_g_OpenMenuId
-extern u8 D_8017F6D4[];
+extern u16 D_8017F6D4[];
 
 void guess_RequestSound(s32 a0, s32 a1);
 
@@ -2139,8 +2139,8 @@ void func_80141C0C(s32 param_1)
 
     idx = (param_1 << 16) >> 15;
     idx = idx + guess_g_OpenMenuId;
-    idx = idx << 1;
-    value = *(u16 *)(&D_8017F6D4[idx]);
+
+    value = D_8017F6D4[idx];
     guess_RequestSound(value, 0);
 }
 

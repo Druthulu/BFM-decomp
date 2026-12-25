@@ -5,7 +5,7 @@ void func_80140F00(void) {
     int r;
 
     if (guess_g_MenuCategory == 0) {
-        p = (*(char * *)&D_8017FA68);
+        p = D_8017FA68[0];
         r = guess_IntToBcd_2(func_80029FE4() + 1, 0x18);
         guess_BcdToDigitCodes(r, 2, p + 4, 1);
         strcpy(p + 0xA, func_8002AAB4());

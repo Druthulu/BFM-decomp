@@ -20,7 +20,7 @@ void func_80165CA0(void) {
     do {
         base = (s32)&guess_g_SmallObjectPool; 
         a1 = (Unkstruct_8011D030 *)(off + base);
-        p = *(short **)((u8 *)a1 + 0x20);
+        p = a1->unk20.p;
         if (p != 0) {
             MATRIX *q2;
             if ((u16)*p == 1) {

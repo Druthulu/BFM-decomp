@@ -6,7 +6,7 @@ extern s32 func_8014C918(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s16 *a3, s32 a4);
 extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern SVECTOR guess_g_BoxHitNormalX; // Names ledger: config/names.tsv guess_g_BoxHitNormalX
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 u32 func_801571C4(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, u16 a10, s32 a11, s32 a12)
 {
   s16 sp18[4];
@@ -63,7 +63,7 @@ u32 func_801571C4(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7
           guess_PostActorEvent((s32) e, a1, a2 & 0x7fff, sp18, *((s16 *) ((*((s32 *) (a0 + 0x20))) + 0x12)));
           __builtin_memcpy((void *) a5, &guess_g_BoxHitNormalX, 8);
           *((s32 *) a7) = (s32) e;
-          __builtin_memcpy((void *) a8, guess_g_BoxHitCenterX, 8);
+          __builtin_memcpy((void *) a8, &guess_g_BoxHitCenterX, 8);
           ret |= 1;
           if ((a9 & 0x7f) != 0)
           {

@@ -30,8 +30,8 @@ void func_801397B0(s32 arg0)
 
     b1A8 = (DVECTOR *)((u8 *)&D_8017F904 + off);
     do {
-        buf.s.unk10 = *(u16 *)((u8 *)b1A8 + 0);
-        buf.s.unk12 = *(u16 *)((u8 *)b1A8 + 2);
+        buf.s.unk10 = b1A8->vx;
+        buf.s.unk12 = b1A8->vy;
         buf.s.unk16 = 0x80;
         buf.s.unk15 = 0x80;
         buf.s.unk14 = 0x80;
@@ -40,9 +40,9 @@ void func_801397B0(s32 arg0)
         buf.s.unkA = 0x28;
     } while (0);
 
-    uu = (*(u16 *)((u8 *)b164 + 0) & 0x3F) << 2;
+    uu = ((u16)b164->vx & 0x3F) << 2;
     buf.s.unkE = uu;
-    vv = *(u16 *)((u8 *)b164 + 2);
+    vv = (u16)b164->vy;
     buf.s.unkF = vv;
 
     if (e->unk22 & 8) {

@@ -25,7 +25,7 @@ void func_8013D9B0(int param_1)
     p = (Cmd_8013D53C *)D_8018E774;
     if (p != 0) {
         cmd = p->cmd;
-        gte[0] = (*(u32 **)&D_8018E76C)[param_1];
+        gte[0] = D_8018E76C[param_1];
         D_8018E78C = -1;
         any = 0;
         if (cmd != 0xff) {

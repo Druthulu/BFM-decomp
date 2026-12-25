@@ -99,7 +99,7 @@ u32 mhi;
             else
             {
               s32 k2 = k * 2;
-              if ((aMenuPanelSizes_s[k2] - ((s8 *) guess_g_MenuPanelScrollTops)[k]) < 2)
+              if ((aMenuPanelSizes_s[k2] - (s8)guess_g_MenuPanelScrollTops[k]) < 2)
               {
                 continue;
               }

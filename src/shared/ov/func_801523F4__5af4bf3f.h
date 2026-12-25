@@ -5,7 +5,7 @@ void func_801523F4(Unkstruct_80126B58 *arg0)
     s32 pad[4];
     s32 buf[4];
     s32 s0a;                    /* $s0 = buf */
-    s32 s2a = (s32)&D_80180828; /* $s2 = &D_80180828 */
+    s32 *s2a = &D_80180828; /* $s2 = &D_80180828 */
 
     ((void (*)(void *, s32))guess_SetWaitTimer_2)(arg0, 0);
     guess_StartPadVibration(&guess_g_RumblePatternFade);
@@ -22,7 +22,7 @@ void func_801523F4(Unkstruct_80126B58 *arg0)
     ((void (*)(s32, s32, s32))func_8001382C)((arg0->unkF4.u - arg0->unk20.h->unk10.w.unk12.u) & 0xFFF,
                   s2a, s0a);
     ((void (*)(void *, s32))guess_SetMoveVector)(arg0, s0a);
-    ((void (*)(void *, s32))guess_SetVertSpeed)(arg0, *(s32 *)(s2a + 0xC));
+    ((void (*)(void *, s32))guess_SetVertSpeed)(arg0, s2a[3]);
     guess_PlaySoundUnlessSkipped(0x451);
     ((void (*)(void *))guess_NextStep)(arg0);
     (void)pad;

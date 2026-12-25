@@ -3,8 +3,8 @@
 void func_8013C414(s32 param_1, RelocBlob_8013C414 *param_2)
 {
     s32 base10;      /* 0x00 */
-    s32 p;           /* 0x04 */
-    s32 q;           /* 0x08 */
+    s32 *p;           /* 0x04 */
+    s32 *q;           /* 0x08 */
     s32 base4008;    /* 0x0C */
     s32 lo;          /* 0x10 */
     u32 i;           /* 0x14 */
@@ -20,15 +20,15 @@ void func_8013C414(s32 param_1, RelocBlob_8013C414 *param_2)
         base8 = param_1 + 8;
         p = base10;
         for (i = 0; i < CAST_ALIAS(u32, (u8 *)param_2, 8); i++) {
-            *(s32 *)p = *(s32 *)p + base8;
-            if (*(s32 *)(p + 4) != 0) {
-                *(s32 *)(p + 4) = *(s32 *)(p + 4) + base10;
-                q = *(s32 *)(p + 4);
-                *(s32 *)q = *(s32 *)q + q;
-                *(s32 *)(q + 0x14) = *(s32 *)(q + 0x14) + q;
-                r = (Blk12 *)*(s32 *)(q + 0x14);
-                *(s32 *)(q + 0x18) = *(s32 *)(q + 0x18) * 0xC + *(s32 *)(q + 0x14);
-                s = (Blk12 *)*(s32 *)(q + 0x18);
+            p[0] = p[0] + base8;
+            if (p[1] != 0) {
+                p[1] = p[1] + base10;
+                q = p[1];
+                q[0] = q[0] + (s32)q;
+                q[5] = q[5] + (s32)q;
+                r = (Blk12 *)q[5];
+                q[6] = q[6] * 0xC + q[5];
+                s = (Blk12 *)q[6];
                 while (r < s) {
                     switch (r->unk0.v1.unk3) {
                     case 0x24:
@@ -55,21 +55,21 @@ void func_8013C414(s32 param_1, RelocBlob_8013C414 *param_2)
                     r++;
                 }
             }
-            p = p + 0xC;
+            p += 3;
         }
         CAST_ALIAS(s32, (u8 *)param_2, 4) = 1;
         p = (u8 *)param_2 + 0x10;
         for (i = 0; i < CAST_ALIAS(u32, (u8 *)param_2, 8); i++) {
-            if (*(s32 *)(p + 8) == 0) {
-                *(s32 *)(p + 8) = *(s32 *)(*(s32 *)p);
+            if (p[2] == 0) {
+                p[2] = *(s32 *)p[0];
             }
-            p = p + 0xC;
+            p += 3;
         }
     } else {
         p = (u8 *)param_2 + 0x10;
         for (i = 0; i < CAST_ALIAS(u32, (u8 *)param_2, 8); i++) {
-            *(s32 *)(*(s32 *)p) = *(s32 *)(p + 8);
-            p = p + 0xC;
+            *(s32 *)p[0] = p[2];
+            p += 3;
         }
     }
 }

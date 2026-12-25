@@ -11,7 +11,7 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
     s16 *pb0;
     s16 *pac;
     s16 *pb8;
-    u16 *pb4;
+    SVECTOR *pb4;
     u16 ax, bx, ay, by, az, bz;
     int a1v, a2v, d94;
 
@@ -24,10 +24,10 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
     a1v = pac[0]; a2v = pac[2]; d94 = D_8018E6E8;
     ((H16 *)&D_8018E6F8)->h = 0;
     if (func_80134A74(arg0, a1v, a2v, d94)) {
-        pb4 = (*(u16 * *)&D_8017F810);
-        p2[0] = pb4[0];
-        p2[1] = pb4[1];
-        p2[2] = pb4[2];
+        pb4 = D_8017F810;
+        p2[0] = pb4->vx;
+        p2[1] = pb4->vy;
+        p2[2] = pb4->vz;
         p2[3] = D_8018E6F8;
         return 1;
     }

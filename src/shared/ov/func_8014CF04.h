@@ -6,7 +6,7 @@ extern s32 func_80135A4C(s32 a0, s32 a1, Vec3s *a2, Vec3s *a3);
 extern s32 func_8014C918(Unkstruct_80126B58 *a0, s32 a1);
 s32 func_8014CF04(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2) {
     extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
-    extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+    extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     Unkstruct_801202A0 *p;
     s32 t;
 
@@ -36,7 +36,7 @@ s32 func_8014CF04(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2) {
                 }
             }
             p++;
-        } while ((u32)p < (u32)guess_g_BoxHitCenterX);
+        } while ((u32)p < (u32)&guess_g_BoxHitCenterX);
     }
     return 0;
 

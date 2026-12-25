@@ -6,7 +6,7 @@ void func_801407F4(void)
     s32 iVar2;
     u16 *puVar3;
 
-    puVar1 = D_801802D0;
+    puVar1 = D_801802D0[0];
     iVar2 = func_80028D58();
     puVar3 = D_801802E4[iVar2];
     puVar1[11] = *puVar3++;
@@ -21,7 +21,7 @@ void func_801407F4(void)
     puVar1[13] = *puVar3++;
 
     iVar2 = RET_AS(s32, func_80028FBC, (void))();
-    *(s16 *)(D_801802D8 + 0x18) = *D_801802EC[iVar2];
+    D_801802D8[0xC] = *D_801802EC[iVar2];
     iVar2 = RET_AS(s32, func_80029000, (void))();
     *(s16 *)(D_801802DC + 0x18) = *D_801802EC[iVar2];
 

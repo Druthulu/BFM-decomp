@@ -4,6 +4,6 @@ extern void *D_8011F738;
 extern void func_80172358(Unkstruct_80126B58 *a0, SVECTOR *a1);
 extern void func_80171928(Unkstruct_80126B58 *a0);
 void func_8016F8AC(u8 *a0) {
-    func_80172358(a0, (u8 *)&D_8011F738);
+    func_80172358(a0, &D_8011F738);
     func_80171928(a0);
 }

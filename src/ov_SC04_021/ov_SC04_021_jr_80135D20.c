@@ -78,7 +78,7 @@ extern void func_801285D4(void);
 extern s32 func_800D18DC(void);
 extern void func_8014607C(void);
 extern void func_801287B8(void);
-extern s32 D_8018E67C;
+extern u8 D_8018E67C[];
 extern void func_80029444(void);
 extern void func_800D1754(void);
 extern s32 guess_g_PlayerActor; // Names ledger: config/names.tsv guess_g_PlayerActor
@@ -252,7 +252,7 @@ extern void func_8012AD64(Unkstruct_801202A0 *p, s16 v);
 extern void func_8012AD6C(Unkstruct_801202A0 *a0);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void func_8012ADE4(Unkstruct_801202A0 *a0);
-extern s32 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
 extern s32 *D_80126B90;
 extern s32 func_80135888(s32 a0, s32 a1, s32 a2, s32 a3);
 extern s32 func_80013478(s32 a0, s32 a1);
@@ -323,7 +323,7 @@ extern void *func_8001CFDC(s32 a, s32 b);
 extern s32 guess_AllocModelObject(void);
 extern u8 D_800B3DF0[];
 extern s32 func_8012C1DC(Unkstruct_801202A0 *a0);
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 extern u16 * func_8012C284(u16 *a0);
 extern u8 D_80120194[];
 extern s32 func_8012C2D0(void);
@@ -584,8 +584,8 @@ extern void func_801330E0(void * param_1, s16 * param_2, s32 param_3);
 extern void func_80133060(HiLo32 *a0, s32 *a1, s32 a2);
 extern void func_8013339C(short *param_1, short *param_2);
 extern s32 func_8013361C(Unkstruct_80135EB0 *a0, Unkstruct_80135EB0 *a1, SVECTOR *a2, SVECTOR *a3);
-extern s32 D_8018E6E8;
-extern s32 D_8018E6EC[];
+extern Map_80133AB0 *D_8018E6E8;
+extern Map_80133AB0 *D_8018E6EC[];
 extern int D_8018E6F0;
 extern void guess_RelocateHeaderOffsets(Map_80133AB0 *a0);
 extern void func_801336E8(void *a0, int a1, int a2);
@@ -606,9 +606,9 @@ extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern s32 func_80135004(s32 arg0, Unkstruct_801343C4 *p1, SVECTOR *p2);
 extern SVECTOR *D_8017F80C;
 extern SVECTOR *D_8017F808;
-extern s16 *D_8017F810;
+extern SVECTOR *D_8017F810;
 extern SVECTOR *D_8017F814;
-extern int D_8018E6E8;
+extern Map_80133AB0 *D_8018E6E8;
 extern u16 D_8018E6F8;
 extern int func_80134A74(int, s16, s16, int);
 extern int func_80135168(u16 arg0, u16 *p1, u16 *p2);
@@ -685,10 +685,10 @@ extern s32 D_8018E71C;
 
 extern SVECTOR *D_8017F808;
 extern SVECTOR *D_8017F80C;
-extern s16 *D_8017F810;
+extern SVECTOR *D_8017F810;
 extern SVECTOR *D_8017F814;
 extern s32 guess_g_BoxHitFlags; // Names ledger: config/names.tsv guess_g_BoxHitFlags
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 
 extern s32 VectorNormalSS(void *a0, void *a1);
 extern s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
@@ -707,14 +707,14 @@ extern s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
 // @stuck: none — MATCH expected; identical structure, only the 4 data ptrs differ (AC/B0/B4/B8 -> B64/68/6C/70).
 
 // D_8017F808/68/70 file-scope `extern u8` holding pointers -> read via *(T**)&sym (§42c-2).
-// D_8017F810 file-scope `extern s16*` -> use directly. guess_g_BoxHitCenterX file-scope `extern u8[]`
-// -> single store via *(s16*)guess_g_BoxHitCenterX. guess_g_BoxHitNormalX/AA/AC, guess_g_BoxHitCenterY/24 block-scope externs
+// D_8017F810 file-scope `extern SVECTOR *` -> use directly. guess_g_BoxHitCenterX file-scope `extern SVECTOR`
+// -> single store via guess_g_BoxHitCenterX.vx. guess_g_BoxHitNormalX/AA/AC, guess_g_BoxHitCenterY/24 block-scope externs
 // (siblings use block-scope; gcc-2.7.2 does not cross-conflict block-scope externs).
 extern SVECTOR *D_8017F80C;
 extern SVECTOR *D_8017F808;
-extern s16 *D_8017F810;
+extern SVECTOR *D_8017F810;
 extern SVECTOR *D_8017F814;
-extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
+extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 
 #include "../shared/ov/func_801365B8__e5db37c5.h"
 
@@ -743,7 +743,7 @@ extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_Box
 //   canonical s16 decl is byte-safe here (no u16 retype needed, keeps the sign-sensitive callers).
 
 
-extern s16 *D_8017F810;   /* holds a pointer value (*(u16**)&D_8017F810) */
+extern SVECTOR *D_8017F810;
 
 #include "../shared/ov/func_80136A94__71c439bf.h"
 

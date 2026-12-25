@@ -175,7 +175,7 @@ s32 func_80145CEC() {
     extern s32 guess_g_PlayerTmdList; // Names ledger: config/names.tsv guess_g_PlayerTmdList
     extern s32 D_801152C8;
     extern s32 D_801884CC;
-    extern s32 * guess_g_PlayerModelPtr[1]; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
+    extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr[1]; // Names ledger: config/names.tsv guess_g_PlayerModelPtr
     extern s32 * D_800AF7C8;
     extern s32 * D_80126B90;
     extern s16 D_80126BB8;
@@ -200,7 +200,7 @@ s32 func_80145CEC() {
     (void)&pad;
 
     guess_ZeroMemory(&guess_g_PlayerActor, 0x254);
-    guess_g_PlayerModelPtr[0] = (s32 *)&guess_g_PlayerModelObject;
+    guess_g_PlayerModelPtr[0] = (Unkstruct_8001C9D0 *)&guess_g_PlayerModelObject;
     D_800AF7C8 = (s32 *)&D_801152C8;
     func_8001C320(&guess_g_PlayerModelObject, &guess_g_PlayerTmdList);
     *(s32 *)((s32)guess_g_PlayerModelPtr[0] + 0x28) = 0x7fff7fff;
@@ -224,7 +224,7 @@ s32 func_80145CEC() {
     guess_ClearHideRequest221(&guess_g_PlayerActor);
     guess_ClearHideRequest220(&guess_g_PlayerActor);
     guess_ClearHideRequest222(&guess_g_PlayerActor);
-    *(u16 *)((s32)guess_g_PlayerModelPtr[0] + 0x2c) = *(u16 *)((s32)guess_g_PlayerModelPtr[0] + 0x2c) | 0x50;
+    guess_g_PlayerModelPtr[0]->head.unk2C.u = guess_g_PlayerModelPtr[0]->head.unk2C.u | 0x50;
     func_80149210(&guess_g_PlayerActor, 8);
     func_8014BE9C();
     func_8016533C();
@@ -2286,7 +2286,7 @@ extern int D_801D9618;
 //   ONLY conflicting caller-decl is a shared macro that DISCARDS the return, widening that macro's
 //   extern to the def's return type is byte-neutral and dissolves the wall (no INCLUDE_ASM-side
 //   escape needed — the macro DOES declare the C symbol, unlike a bare INCLUDE_ASM stub).
-//   DATA: guess_g_BoxHitCenterX canonicalized to `u8 []` (array symbol), read `(s32)*(s16*)guess_g_BoxHitCenterX` per
+//   DATA: guess_g_BoxHitCenterX canonicalized to `u8 []` (array symbol), read `(s32)guess_g_BoxHitCenterX.vx` per
 //   the `lh` (signedness-agnostic store sites unaffected). Callee func_80135A4C extern below is the
 //   canonical (engine_core.h:11555), called through the §17a-1 fn-ptr cast idiom.
 #include "../shared/ov/func_8014EE14.h"
