@@ -18,7 +18,7 @@ Each row is dated and carries the commit it was taken at, so the chart is reprod
 (R75: a published number is generated). Append a row with `--snapshot "<label>"`; `--check` asserts the last row is
 this tree's.
 """
-import argparse, datetime, json, pathlib, re, subprocess, sys
+import argparse, collections, datetime, json, pathlib, re, subprocess, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import argcheck
@@ -29,11 +29,13 @@ DOC = REPO / "docs" / "readability.md"
 SVG = REPO / "docs" / "readability-names.svg"
 SIG_SVG = REPO / "docs" / "readability-signatures.svg"
 CONS_SVG = REPO / "docs" / "readability-consolidation.svg"
+DECL_SVG = REPO / "docs" / "readability-declarations.svg"
 CAST = re.compile(r"\*\s*\(\s*(?:struct\s+|union\s+)?[A-Za-z_]\w*\s*\*+\s*\)\s*\(")
 MEMBER = re.compile(r"->[A-Za-z_]\w*|\.[A-Za-z_]\w*\s*=")
 
 
 def counts():
+    decl = decl_counts()          # first: a missing or stale census refuses before the slow parts run
     defs = argcheck.definitions()
     rows_all = argcheck.scan(defs)
     # P37 T4 (2026-09-12): a byte-proven K&R site — `()` + `// K&R: n of m args` on its line, the calls pass another count and every
@@ -109,6 +111,7 @@ def counts():
     out.update(sig_counts())
     out.update(cons_counts())
     out.update(cast_counts())
+    out.update(decl)
     return out
 
 
@@ -283,6 +286,59 @@ def cast_counts():
     return out
 
 
+# P3.45 T32: declarations — where the `extern` declaration lines are, and the private copies of duplicated functions behind
+# config/dedup_exceptions.tsv
+DECL_COLS = ["decl_src_lines", "decl_file_lines", "decl_shared_lines", "decl_header_lines", "decl_copies", "decl_families"]
+DECL_HOW = "/usr/bin/python3 tools/decl_census.py -j 16"
+COPIES_HOW = "/usr/bin/python3 tools/share_census.py --copies -j 16"
+
+
+def decl_counts():
+    """P3.45 T32: the declaration columns. The lines are counted here per file with decl_census's own file list and line rule (its
+    summary.json does not split .c from .h), then every directory's count must equal the census's; the copies are the distinct
+    (class, .c file) pairs of share_census --copies whose class has a ledger row. Missing or stale data refuses, naming the command."""
+    import decl_census as dc
+    import share_census as sc
+    sj, cj = REPO / "cache/census/decls/summary.json", REPO / "cache/census/share/copies.jsonl"
+    for p, how in ((sj, DECL_HOW), (cj, COPIES_HOW)):
+        if not p.exists():
+            sys.exit(f"readability_progress: no {p.relative_to(REPO)} — run `{how}` first")
+    out = dict.fromkeys(DECL_COLS, 0)
+    dirs, raw_lines, files, newest = collections.Counter(), 0, dc.source_files(), 0
+    for rel in files:
+        p = REPO / rel
+        raw = p.read_bytes().decode("utf-8", "surrogateescape")
+        ls = raw.split("\n")
+        n = sum(1 for l in ls if "extern" in l and dc.EXT_LINE.match(l))
+        nl = len(ls) - (raw.endswith("\n") or not raw)
+        d = rel.rsplit("/", 1)[0]
+        dirs[d] += n
+        raw_lines += nl
+        if rel.startswith("src/"):
+            out["decl_src_lines"] += nl
+            newest = max(newest, p.stat().st_mtime_ns)
+        if rel.endswith(".c"):
+            out["decl_file_lines"] += n
+        elif rel.startswith("src/shared/"):
+            out["decl_shared_lines"] += n
+        elif rel.startswith("include/") or (d.count("/") == 1 and rel == f"{d}/{d.split('/')[1]}.h"):
+            out["decl_header_lines"] += n
+    s = json.loads(sj.read_text())
+    if (+dirs != +collections.Counter(s["extern_lines_by_dir"]) or raw_lines != s["source_total"]["raw_lines"]
+            or len(files) != sum(s["files"].values())):
+        sys.exit(f"readability_progress: the declaration census is STALE (the tree has {sum(dirs.values())} extern lines in {raw_lines} lines, "
+                 f"the census {s['source_total']['extern_lines']} in {s['source_total']['raw_lines']}) — rerun `{DECL_HOW}`")
+    led = "config/dedup_exceptions.tsv"
+    exc = sc.load_exceptions(led)
+    recs = [json.loads(l) for l in cj.read_text().splitlines()]
+    copies = {(r["h"], r["tu"]) for r in recs if r["kind"] == "copy" and r["reason"] != "-"}
+    if (cj.stat().st_mtime_ns < max(newest, (REPO / led).stat().st_mtime_ns) or {r["h"] for r in recs if r["kind"] == "row"} != set(exc)
+            or not all((REPO / tu).exists() for _, tu in copies)):
+        sys.exit(f"readability_progress: {cj.relative_to(REPO)} is STALE (a source file or {led} changed after it) — rerun `{COPIES_HOW}`")
+    out["decl_copies"], out["decl_families"] = len(copies), len(exc)
+    return out
+
+
 COLS = ["date", "label", "commit", "definitions", "narrow_decls", "callees", "kr_empty", "narrow", "pinned_rows", "pinned_bodies",
         "raw_casts", "struct_members",
         # P37 columns (appended 2026-09-12; older rows carry blanks — the renderer reads by name, never by position)
@@ -299,7 +355,9 @@ COLS = ["date", "label", "commit", "definitions", "narrow_decls", "callees", "kr
         # P3.44 T14 (2026-11-13): signatures — sig_evidence --check unledgered (total, per rule) and the three ledgers' rows
         *SIG_COLS,
         # P3.45 T5 (2026-11-14): consolidation — placeholder types by ledger outcome, then the cast views by source census
-        *CONS_COLS, *CAST_COLS]
+        *CONS_COLS, *CAST_COLS,
+        # P3.45 T32 (2026-12-25): declarations — lines of src/, extern lines by place, private copies and their ledger rows (blank on older rows)
+        *DECL_COLS]
 HEAD ="\t".join(COLS) + "\n"
 
 
@@ -422,6 +480,34 @@ def render_cons_svg(rows):
     _svg_lines(CONS_SVG, "BFM-decomp — struct consolidation and cast views (from docs/readability-progress.tsv)", panels)
 
 
+def render_decl_svg(rows):
+    """P3.45 T32: the declarations graph — extern lines in .c files against all of src/, those in headers, the private copies."""
+    rows = [r for r in rows if r.get("decl_src_lines")]
+    if not rows:
+        return
+    xl = [f'{r["date"]} {r["label"].split(":")[0]}' for r in rows]
+    n = lambda c: [int(r[c]) for r in rows]
+    last = rows[-1]
+    v = {c: int(last[c]) for c in DECL_COLS}
+    panels = [{"title": "Declaration lines inside .c files",
+               "subtitle": f'{v["decl_file_lines"]:,} of the {v["decl_src_lines"]:,} lines of src/ '
+                           f'({100 * v["decl_file_lines"] / v["decl_src_lines"]:.1f} %) at {last["commit"][:9]}',
+               "xlabels": xl,
+               "series": [("all lines of src/", "#7f7f7f", n("decl_src_lines")),
+                          ("declarations in .c files", "#d62728", n("decl_file_lines"))]},
+              {"title": "Declaration lines in headers",
+               "subtitle": "shared function bodies (src/shared); include/ and one header per binary (src/<dir>/<dir>.h)",
+               "xlabels": xl,
+               "series": [("in shared bodies", "#1f77b4", n("decl_shared_lines")),
+                          ("in include/ and binary headers", "#2ca02c", n("decl_header_lines"))]},
+              {"title": "Private copies of duplicated functions",
+               "subtitle": "functions that are the same bytes in several places but do not share one source (config/dedup_exceptions.tsv)",
+               "xlabels": xl,
+               "series": [("private copies", "#d62728", n("decl_copies")),
+                          ("functions copied (ledger rows)", "#9467bd", n("decl_families"))]}]
+    _svg_lines(DECL_SVG, "BFM-decomp — declarations and private copies (from docs/readability-progress.tsv)", panels)
+
+
 def render():
     rows = _rows()
     g = lambda r, k: r.get(k, "") or "—"
@@ -533,11 +619,54 @@ def render():
             "The rows labeled *(from summary)* come from the P3.45 task summaries, not a census run at that commit: T1 and T2",
             "carry 4,112 placeholders all pending (T2's 202 folds were proposals, not yet applied), T1's raw P/I/X/M are",
             "`type_census.py --check-casts`, T14's cast columns are its source census; a blank cell was not measured.",
+            "",
+            "## Declarations",
+            "",
+            "![Declarations and private copies over time](readability-declarations.svg)",
+            "",
+            "| date | label | commit | lines of src/ | declaration lines in .c files | in shared bodies | in include/ and binary headers "
+            "| private copies | functions copied |",
+            "|---|---|---|" + "---:|" * len(DECL_COLS)]
+    for r in rows:
+        if r.get("decl_src_lines"):
+            out.append(f"| {g(r,'date')} | {g(r,'label')} | `{r.get('commit', '')[:9]}` | " + " | ".join(g(r, c) for c in DECL_COLS) + " |")
+    out += ["",
+            "**How to read the declaration columns.** A declaration tells the compiler that a function or a variable exists",
+            "somewhere else and what its type is. Normally a header says it once and every file includes the header; here the",
+            "`.c` files still repeat the declarations themselves, because the decompiler wrote them per file.",
+            "",
+            "- *Lines of src/* (`decl_src_lines`): every line of every `.c` and `.h` file under `src/`, blank lines and comments",
+            "  included. It is the size the other numbers are read against.",
+            "- *Declaration lines in .c files* (`decl_file_lines`): the lines that start with `extern` inside `.c` files, for",
+            "  functions and for variables. This is the repetition that should move into headers.",
+            "- *In shared bodies* (`decl_shared_lines`): the same lines inside the headers of `src/shared/`. Those headers hold",
+            "  function bodies used by several binaries, and each brings the declarations its body needs.",
+            "- *In include/ and binary headers* (`decl_header_lines`): the same lines in `include/` and in one header per source",
+            "  directory, `src/<dir>/<dir>.h`. No header of that second kind existed at the first row (P3.45 T32). This number",
+            "  should rise, by far less than the `.c` number falls, as declarations move to one place.",
+            "- *Private copies* (`decl_copies`): some functions are byte for byte the same in several places and could share one",
+            "  source text, but do not yet. Each `.c` file that holds its own text of such a function counts once per function.",
+            "  Copies at the same address and copies at different addresses are both counted.",
+            "- *Functions copied* (`decl_families`): how many such functions there are, one row each in",
+            "  `config/dedup_exceptions.tsv` with the reason it does not share its source.",
+            "",
+            "**What these numbers do not tell.** They count lines, not correctness: a repeated declaration can be true and a single",
+            "one can be wrong (the *Signatures* section measures that for functions). They do not say whether two files declare the",
+            "same thing differently, nor whether a file uses what it declares; `tools/decl_census.py` reports both. The line rule is",
+            "simple: a declaration written over two lines counts once, a commented-out line that starts with `extern` counts, and a",
+            "prototype without the word `extern`, or an `extern` in the middle of a line, does not. The few `extern` lines in the",
+            "older `*_shared.h` headers inside overlay directories are in no column. Fewer private copies does not mean the rest",
+            "can all be merged: the ledger's reasons say what stood in the way when each was tried.",
+            "",
+            "The lines are counted by the rule of `tools/decl_census.py` and must equal its last census; the copies come from",
+            "`tools/share_census.py --copies`. A snapshot refuses if either is missing or stale. Rows before P3.45",
+            "T32 have no values here: they were not measured, and nothing was estimated.",
             ""]
     DOC.write_text("\n".join(out) + "\n")
     render_names_svg(rows)
     render_sig_svg(rows)
     render_cons_svg(rows)
+    render_decl_svg(rows)
 
 
 def main():
