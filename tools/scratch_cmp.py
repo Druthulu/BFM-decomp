@@ -208,13 +208,23 @@ def extern_decl(line):
     return nm.group(1), set(ids) - {nm.group(1)}
 
 
+# a parameter's name: the word that ends its declarator, after a `*` or after another word that is no qualifier or tag keyword
+_PNAME = re.compile(r"(\*\s*|\b(?!(?:struct|union|enum|const|volatile|register|extern)\b)[A-Za-z_]\w*\s+)[A-Za-z_]\w*(?=\s*[,)\[])")
+
+
+def type_words(line):
+    """(pure) the identifiers of an extern_decl line that can be type words: its parameter names are not, so a line that only gains names adds
+    no type (T33.c7). By place, not by word: in `f(Foo *Foo)` the type stays."""
+    return set(_ID.findall(_PNAME.sub(r"\1", line)))
+
+
 def _squeeze(line):
     """(pure) a line's text without the blanks a preprocessor may add or drop (those that separate no two words)."""
     return _NO_NAME.sub("", line.strip())
 
 
 def extern_retypes(old, new):
-    """(pure) {name: (its new line squeezed, the identifiers the new type adds)} of a header edit that ONLY changes the type in one-line
+    """(pure) {name: (its new line squeezed, the type words it adds)} of a header edit that ONLY changes the type in one-line
     `extern` declarations: equal-length replaced lines, each the same one name, at the file's top level (comment-only changes ignored);
     else None. {} for an edit that changes no declaration."""
     ol, nl = _strip_comments(old).split("\n"), _strip_comments(new).split("\n")
@@ -226,7 +236,7 @@ def extern_retypes(old, new):
             da, db = extern_decl(a), extern_decl(b)
             if depth or not da or not db or da[0] != db[0] or da[0] in out:
                 return None
-            out[da[0]] = (_squeeze(b), db[1] - da[1] - _TYPE_WORDS)
+            out[da[0]] = (_squeeze(b), type_words(b) - type_words(a) - {db[0]} - _TYPE_WORDS)
         depth += b.count("{") - b.count("}")
     return out
 
@@ -511,6 +521,14 @@ def selftest():
                        ("an asm label", X0.replace("s32 D_1;", 's32 D_1 __asm__("D_7");')), ("two declarators", X0.replace("s32 D_1;", "s32 D_1, D_5;")),
                        ("an initializer", X0.replace("s32 D_1;", "s32 D_1 = 1;"))):
         checks.append((f"extern retype, fallback: {what}", extern_retypes(X0, bad_) is None))
+    pn = lambda a, b: (extern_retypes(X0.replace("f(s32)", f"f({a})"), X0.replace("f(s32)", f"f({b})")) or {"f": (0, {"no"})})["f"][1]
+    checks.append(("extern retype: a parameter name is no type word, whichever side has it", [pn(*x) for x in (
+        ("s32", "s32 a0"), ("s32 a0, u8 *", "s32 a1, u8 *buf[4]"), ("s32", "Foo *arg0"), ("s32", "void (*cb)(Foo x, s32 n)"))] == [set(), set(), {"Foo"}, {"Foo"}]))
+    checks.append(("extern retype: a type spelled like a name, or bare, or behind a qualifier stays", [pn(*x) for x in (
+        ("s32 Foo", "Foo *"), ("s32", "Foo *Foo"), ("s32", "Foo"), ("s32", "const Foo, struct Bar"), ("s32", "Foo a[N]"))] == [{"Foo"}, {"Foo"}, {"Foo"}, {"Foo", "Bar"}, {"Foo", "N"}]))
+    pl = {"include/x.h": extern_retypes(X0, X0.replace("f(s32)", "f(s32 a0)"))}
+    nk = lambda body: narrow_keep({"include/x.h"}, pl, '# 2 "include/x.h"\nextern void f(s32 a0);\n# 3 "src/x.c"\n' + body + "\n")
+    checks.append(("a line that gains parameter names drops the TU that never calls it and keeps the one that does", not nk("void h(void) { }") and nk("void h(void) { f(1); }")))
     in_fn = "s32 g(void) {\nextern s32 D_1;\nreturn D_1; }\n"
     checks.append(("extern retype, fallback: a block-scope line", extern_retypes(in_fn, in_fn.replace("extern s32", "extern u8")) is None))
     xp = {"include/x.h": ex}

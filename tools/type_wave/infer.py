@@ -58,9 +58,9 @@ def tables(binary):
     return out
 
 
-def kinds_in(rel, ends):
-    d = collections.defaultdict(set)
-    for m in re.finditer(r"(?m)^[ \t]*\w[\w \*]*?\b(\w+)\s*\(\s*(?:struct )?(\w+) ?\*\s*\w+[^;{]*\)\s*" + ends, text(rel)):
+def kinds_in(rel, ends, unnamed=False):
+    d, nm = collections.defaultdict(set), "*" if unnamed else "+"         # a declaration header leaves parameter names out
+    for m in re.finditer(r"(?m)^[ \t]*\w[\w \*]*?\b(\w+)\s*\(\s*(?:struct )?(\w+) ?\*\s*\w" + nm + r"[^;{]*\)\s*" + ends, text(rel)):
         d[m[1]].add(KIND.get(m[2]))
     return d
 
@@ -78,8 +78,10 @@ def shared_kinds():
 def first_kinds(binary):
     """function -> kind of its first parameter, as the binary's sources define or declare it"""
     d = dict(shared_kinds())
-    for f in sorted((W.tree / "src" / binary).glob("*.c")):
-        for k, v in kinds_in(f.relative_to(W.tree).as_posix(), "[;{]").items():
+    fs = [f.relative_to(W.tree).as_posix() for f in sorted((W.tree / "src" / binary).glob("*.c"))]
+    hs = {h for f in fs for h in c.R.decl_headers_of(f)}                  # a file's own declaration wins over its dir header's, that over game.h's
+    for f in sorted(hs, key=lambda h: (c.R.decl_header(h) != "fleet", h)) + fs:
+        for k, v in kinds_in(f, "[;{]", c.R.decl_header(f)).items():
             if len(v) == 1 and None not in v:
                 d[k] = next(iter(v))
     return d

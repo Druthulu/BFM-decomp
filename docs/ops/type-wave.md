@@ -27,6 +27,20 @@ What it is for: type a region's open sources all at once, judge them away from t
 9. `T gates --work W` until GREEN, with `T kept --work W --reback` for macro sites whose base changed. `T apply --work W --patch W/wave.patch` (everything since `tree`).
    In the repo: `git apply`, then `tools/scratch_cmp.py`, R22 and the full gates, as for every landing.
 
+## Declarations in headers (3.45 T33)
+A symbol's declaration may live in `include/game.h` (fleet objects), `include/overlay.h` (engine functions) or `src/<dir>/<dir>.h` (one dir; main:
+`src/main.h`). The wave finds which binaries a line speaks for with restruct's helpers (`decl_header`, `decl_bins`):
+- `plan` respells the header's line once, and every per-file or shared-body declaration that is left. It never adds an extern.
+- A dir header's line belongs to that dir. Where the dir holds a body of its own under the name (C, or `INCLUDE_ASM`), the line stays as it is.
+- A `game.h` / `overlay.h` line is one object for every includer whose code names it. If two of those bodies get different types, or one gets none,
+  the line is a conflict: `o1.add` lists the copies to add.
+- `global --of B`: a name declared in `game.h` / `overlay.h` takes all its binaries with it (the first printed line counts them); a name in a dir
+  header changes in that dir only.
+- `infer` reads a handler's kind from the headers its dir includes; a file's own declaration wins over them.
+- `judge` compiles every includer of an edited header: one dir for a dir header, the whole fleet (as `--fleet`) for `game.h` / `overlay.h` once all
+  dirs include them.
+- A type the header does not see is an ERR at the header's own line: include the type's header there.
+
 ## Verdicts
 IDENTICAL: same object. LINKED: another object, the same binary; it never counts as identical, `W/linked.txt` lists it and landing it needs its own
 named proof (C0746). DIFF, ERR: rc 1. The judge reads objects; a stale prototype in a file that never sees the body is found by `gates` only.

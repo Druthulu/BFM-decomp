@@ -10,20 +10,24 @@ from .common import stop
 
 
 def reach(name, of):
-    """({file that names it: its binaries}, the binaries asked for)"""
+    """({file that names it: its binaries}, the binaries asked for). A line of game.h / overlay.h is one object for every binary that names
+    it: when it serves a binary asked for, all of them are asked for. A dir header's line is its own binaries' alone."""
     w = c.R.walk()
     files = {}
     rx = re.compile(r"\b%s\b" % re.escape(name))
     for rel in sorted(w["results"]):
         if rel.startswith(("src/", "include/")) and rx.search((c.R.REPO / rel).read_text(errors="surrogateescape")):
-            files[rel] = c.binaries(rel)
+            files[rel] = c.decl_binaries(rel, name)
     if not of:
         want = set().union(*files.values()) if files else set()
     else:
-        want = set().union(*(c.binaries(x) if x.endswith((".h", ".c")) else {x} for x in of))
+        want = set().union(*(c.decl_binaries(x, name) if x.endswith((".h", ".c")) else {x} for x in of))
         known = set().union(*map(set, w["tu_aliases"].values()))
         if bad := sorted(want - known):
             stop(f"no binary {bad[0]}; --of takes binaries (ov_MAIN_012, main) or files that use the object")
+        for h, b in files.items():
+            if c.R.decl_header(h) == "fleet" and b & want and name in c.R.header_index(h)[1]:
+                want |= b
     return {f: b for f, b in files.items() if b & want}, want
 
 

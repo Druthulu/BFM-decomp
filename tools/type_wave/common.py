@@ -144,6 +144,12 @@ def binaries(rel):
     return set(w["tu_aliases"].get(rel, ())) or ({rel.split("/")[1]} if rel.count("/") >= 2 else {"main"})
 
 
+def decl_binaries(rel, name):
+    """the binaries a declaration of `name` in rel speaks for: rel's, but of a game.h / overlay.h line (one object for every includer) only
+    those whose code names it"""
+    return set(R.decl_bins(rel, name)) if R.decl_header(rel) == "fleet" else binaries(rel)
+
+
 def read_keys(path):
     """[(key, type, by hand)] of a key list: `file:function:variable<TAB>--type T[<TAB>hand]`. `hand`: the body is typed in the tree's text
     already, only its declarations follow."""

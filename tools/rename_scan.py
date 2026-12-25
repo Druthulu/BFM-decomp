@@ -220,13 +220,13 @@ def _other_entity(path, text, s_re, kind, scope, where, hashes, uses=None):
     return None
 
 
-def classify(hits, rename, scope=None, where=None, kind=None, hashes=None, uses=None):
+def classify(hits, rename, scope=None, where=None, kind=None, hashes=None, uses=None, heads=None):
     """hits = [(path, line, text)]; rename = (old, new, addr). Pure. -> {class: [hit]} over the hits that
     carry one of this rename's candidate forms; asserts candidates == classified. scope = the rename's binaries
     (wide spec) and where(path) -> a file's binaries (empty = unmapped): a stale (strong) hit in a mapped file
     whose binaries are disjoint from scope is `other-binary` (the token names another function there, C0571).
     kind = the rename's spec kind, hashes() -> its unit's h_exact set, uses(type) -> src paths using a type:
-    for _other_entity's line-level rules."""
+    for _other_entity's line-level rules. heads(path, old) -> the binaries of a fleet header's line (rename_sym.header_scope), else None."""
     old, new, addr = rename
     s, w = rename_forms(old, new, addr)
     s_re, w_re = re.compile(s), (re.compile(w) if w else None)
@@ -240,7 +240,7 @@ def classify(hits, rename, scope=None, where=None, kind=None, hashes=None, uses=
         cand += 1
         c = _class_of(h[0], h[2], new_re, s_re, w_re)
         if scope is not None and c in ("stale-build-input", "stale-invisible"):
-            fb = where(h[0])
+            fb = heads and heads(h[0], old) or where(h[0])
             if fb and not (fb & scope):
                 c = "other-binary"
             elif _qualified_out(h[2], s_re, scope, where):
@@ -252,14 +252,14 @@ def classify(hits, rename, scope=None, where=None, kind=None, hashes=None, uses=
     return out
 
 
-def scan(hits, renames, scopes=None, where=None, kinds=None, hashes=None, uses=None):
+def scan(hits, renames, scopes=None, where=None, kinds=None, hashes=None, uses=None, heads=None):
     """Pure. -> (per-rename results, grand class counts); asserts every hit belongs to some rename.
     scopes = {rename: binaries} (wide specs) for classify's other-binary class; kinds = {rename: spec kind};
     hashes(rename) -> its unit's h_exact set; uses(type) -> the src paths using a type."""
     results, total, owned = [], {c: 0 for c in CLASSES}, set()
     for r in renames:
         res = classify(hits, r, scopes.get(r) if scopes else None, where, (kinds or {}).get(r),
-                       (lambda r=r: hashes(r)) if hashes else None, uses)
+                       (lambda r=r: hashes(r)) if hashes else None, uses, heads)
         for c in CLASSES:
             total[c] += len(res[c])
             owned.update(res[c])
@@ -384,12 +384,12 @@ def parse_spec(text, groups=None, stackers=None, scopes=None, kinds=None):
 
 
 def renames_from_spec(p):
-    """-> (renames, scopes, where, kinds, hashes, uses): all but renames None for a 3-column spec (no binary column).
+    """-> (renames, scopes, where, kinds, hashes, uses, heads): all but renames None for a 3-column spec (no binary column).
     hashes(rename) -> the h_exact of every function at its address in its scope's cache/sig.<binary>.jsonl (lazy);
     uses(type) -> the src/ paths naming the type word-bounded (git grep, cached)."""
     text = open(p).read()
     if not any(ln.split("\t")[:3] == ["old", "new", "addr"] for ln in text.splitlines()):
-        return parse_spec(text), None, None, None, None, None
+        return parse_spec(text), None, None, None, None, None, None
     import json, rename_sym
     groups, reg = rename_sym.load_groups()
     stackers, aliases, scopes, kinds = rename_sym.stackers_of(symbol_stacks()), rename_sym._aliases(), {}, {}
@@ -417,14 +417,14 @@ def renames_from_spec(p):
         if t not in ucache:
             ucache[t] = _git("grep", "-l", "-w", "-F", "-e", t, "--", "src/").split() if t else []
         return ucache[t]
-    return parse_spec(text, groups, stackers, scopes, kinds), scopes, where, kinds, hashes, uses
+    return parse_spec(text, groups, stackers, scopes, kinds), scopes, where, kinds, hashes, uses, rename_sym.header_scope(where)
 
 
-def run_scan(renames, rev, verbose=False, scopes=None, where=None, kinds=None, hashes=None, uses=None):
+def run_scan(renames, rev, verbose=False, scopes=None, where=None, kinds=None, hashes=None, uses=None, heads=None):
     if not renames:
         print("[rename_scan] no renames")
         return 0
-    results, total = scan(grep_hits(renames, rev), renames, scopes, where, kinds, hashes, uses)
+    results, total = scan(grep_hits(renames, rev), renames, scopes, where, kinds, hashes, uses, heads)
     print("[rename_scan] %d rename(s); %s" % (len(renames), ", ".join("%s %d" % (c, total[c]) for c in CLASSES)))
     for (old, new, addr), res in results:
         if verbose:
@@ -859,6 +859,18 @@ def selftest():
     _, t = scan(sh, [SR], {SR: {"ov_A", "ov_B"}}, wh)
     assert t["other-binary"] == 0 and t["stale-build-input"] == 2, t                           # in-scope stale is bad
     _, t = scan(sh, [SR]); assert t["other-binary"] == 0 and t["stale-build-input"] == 2, t    # 3-column: as before
+    # declaration headers (3.45 T33): a dir header is its own binaries' alone, a game.h / overlay.h line all its users'
+    assert rsy.file_binaries("src/ov_B/ov_B.h", [], {"ov_A", "ov_B"}, stk) == {"ov_B"} and rsy.file_binaries("src/main.h", [], {"ov_A"}, stk) == {"main"}
+    ic = rsy.include_closure("include/overlay.h", {"src/ov_A/ov_A.h": {"include/overlay.h"}, "src/ov_A/a.c": {"src/ov_A/ov_A.h"}, "src/ov_B/b.c": {"include/common.h"}})
+    assert ic == {"src/ov_A/ov_A.h", "src/ov_A/a.c"}, ic
+    fl = lambda names, own={}: rsy.fleet_binaries("func_80FFFFF0", {"ov_A", "ov_B", "ov_C"}, {"func_80FFFFF0": names}, {"func_80FFFFF0": own})
+    assert fl({"ov_A", "ov_B", "ov_D"}) == {"ov_A", "ov_B"} and fl(set()) == {"ov_A", "ov_B", "ov_C"}     # an includer that names it; nobody: all
+    assert dec(fl({"ov_A"}), [P1]) == {"in": [P1]} and dec(fl({"ov_A", "ov_B"}), [P1]) == {"straddle": [P1]}      # all its users renamed, or a stop
+    assert dec(fl({"ov_A", "ov_B"}, {"ov_A"}), [P1]) == {"out": [P1]}             # ov_A declares its own func_80FFFFF0: the line is another object
+    hs = [("src/ov_B/ov_B.h", 1, "extern void func_80FFFFF0(void);"), ("include/overlay.h", 2, "extern void func_80FFFFF0(void);")]
+    hb = lambda bs: lambda p, o: bs if p in rsy.FLEET_HEADERS else None
+    _, t = scan(hs, [SR], {SR: {"ov_A"}}, wh, heads=hb({"ov_B"})); assert t["other-binary"] == 2, t
+    _, t = scan(hs, [SR], {SR: {"ov_A"}}, wh, heads=hb({"ov_A", "ov_B"})); assert t["other-binary"] == t["stale-build-input"] == 1, t
     qh = [("docs/t.md", 1, "- `S1`: 2 obj — 0x8001CC3C(arg0), src/ov_B/0x800D21C4:func_80FFFFF0, src/ov_B/0x800D21C4:s0")]
     _, t = scan(qh, [SR], {SR: {"ov_A"}}, wh); assert t["other-binary"] == 1, t                # object id in ov_B
     _, t = scan(qh, [SR], {SR: {"ov_A", "ov_B"}}, wh); assert t["stale-invisible"] == 1, t     # in-scope id: stale
@@ -1075,8 +1087,8 @@ def main():
     if a.worklist:
         return run_worklist(a.worklist, a.complete)
     if a.spec:
-        renames, scopes, where, kinds, hashes, uses = renames_from_spec(a.spec)
-        return run_scan(renames, None, a.verbose, scopes, where, kinds, hashes, uses)
+        renames, scopes, where, kinds, hashes, uses, heads = renames_from_spec(a.spec)
+        return run_scan(renames, None, a.verbose, scopes, where, kinds, hashes, uses, heads)
     lo, _, hi = a.range.partition("..")
     return run_scan(renames_from_range(lo, hi or None), hi or None, a.verbose)
 
