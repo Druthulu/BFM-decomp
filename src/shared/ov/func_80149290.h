@@ -6,9 +6,9 @@ void func_80149290(Unkstruct_80126B58 *a0) {
     volatile s32 b;
     volatile s32 c;
     a = a0->unk20.m->unk34.f.unk48;
-    b = CAST_ALIAS(Unkstruct_8001C9D0 *, (u8 *)a0, 0x20)->unk34.f.unk4C;
-    c = CAST_ALIAS(Unkstruct_8001C9D0 *, (u8 *)a0, 0x20)->unk34.f.unk4C;
-    CAST_ALIAS(Unkstruct_8001C9D0 *, (u8 *)a0, 0x20)->unk34.f.unk48 = a0->unk4.i.hi.s;
+    { Unkstruct_8001C9D0 **q = &a0->unk20.m; b = (*q)->unk34.f.unk4C; }
+    { Unkstruct_8001C9D0 **q = &a0->unk20.m; c = (*q)->unk34.f.unk4C; }
+    { Unkstruct_8001C9D0 **q = &a0->unk20.m; (*q)->unk34.f.unk48 = a0->unk4.i.hi.s; }
     a0->unk20.m->unk34.f.unk4C = a0->unk8.i.hi.s;
     a0->unk20.m->unk34.f.unk50 = a0->unkC.i.hi.s;
     guess_ObjRotTransSV(a0);

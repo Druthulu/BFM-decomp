@@ -5,6 +5,6 @@ extern s16 D_80126BBA;
 extern s16 D_80126BBC;
 void func_80147264(u16 *a0) {
     D_80126BB8 = *a0;
-    D_80126BBA = CAST_ALIAS(u16, (u8 *)a0, 0x2);
-    D_80126BBC = CAST_ALIAS(u16, (u8 *)a0, 0x4);
+    { u16 *q = a0 + 1; D_80126BBA = *q; }
+    { u16 *q = a0 + 2; D_80126BBC = *q; }
 }

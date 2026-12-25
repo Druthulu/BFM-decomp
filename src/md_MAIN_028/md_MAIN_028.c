@@ -107,7 +107,7 @@ extern void func_8001CC3C(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
 extern void func_8001CB00(Unkstruct_800B5BD8 *a0, void *a1, s32 a2, s32 a3);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 extern void func_8014964C(Unkstruct_80126B58 *a0, s32 a1);
-extern void func_800CB620(Unkstruct_80126B58 *arg0);
+extern void func_800CB620(Ent_80164930_80164930 *arg0);
 extern void guess_NextStep(void *a0);
 extern s32 guess_FreeObjectAndSubObject_13(void);
 extern u8 D_800CBEA0[];
@@ -141,7 +141,7 @@ void func_800CB3AC(Ent_80164930_80164930 *a0) {
 
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s32 func_800CB6D4(Ent_80164930_80164930 *a0);
-extern void func_800CB684(Unkstruct_80126B58 *a0, s32 a1);
+extern void func_800CB684(Ent_80164930_80164930 *a0, s32 a1);
 extern void guess_NextStep(void *a0);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 rand(void);
@@ -185,7 +185,7 @@ void func_800CB564(int param_1)
 
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s32 guess_TickWaitTimer_2(void *a0);
-extern void func_800CB684(Unkstruct_80126B58 *a0, s32 a1);
+extern void func_800CB684(Ent_80164930_80164930 *a0, s32 a1);
 
 void func_800CB59C(Unkstruct_80126B58 *a0) {
     RenderHead *ptr;
@@ -217,11 +217,11 @@ void func_800CB59C(Unkstruct_80126B58 *a0) {
     }
 
 
-void func_800CB620(Unkstruct_80126B58 *arg0) {
+void func_800CB620(Ent_80164930_80164930 *arg0) {
     s32 v;
-    arg0->unk10.i.lo = arg0->unk4.i.hi.u;
-    arg0->unk10.i.hi = arg0->unk8.i.hi.u;
-    CAST_WIDTH(u16, (u8 *)arg0, 0x14) = arg0->unkC.i.hi.u;
+    arg0->unk10.h.unk10.u = arg0->unk4.i.hi.u;
+    arg0->unk10.h.unk12.u = arg0->unk8.i.hi.u;
+    arg0->unk10.h.unk14.u = arg0->unkC.i.hi.u;
     v = rand() & 0x1F;
     v <<= 7;
     arg0->unk64.u = v;
@@ -231,7 +231,7 @@ void func_800CB620(Unkstruct_80126B58 *arg0) {
 }
 
 
-void func_800CB684(Unkstruct_80126B58 *a0, s32 a1) {
+void func_800CB684(Ent_80164930_80164930 *a0, s32 a1) {
     extern s32 rand(void);
     a0->unk60.u = a1 + (rand() & 0x7F);
     a0->unk62.u = a1 + (rand() & 0x7F);

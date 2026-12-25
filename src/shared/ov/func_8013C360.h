@@ -4,8 +4,8 @@ void func_8013C360(RelocBlob_8013C414 *a0) {
     RelocEnt_8013C414 *p;
     u32 i;
     p = (RelocEnt_8013C414 *)((s32 *)((u8 *)a0 + 0x10));
-    for (i = 0; i < CAST_ALIAS(u32, (u8 *)a0, 8); i++) {
-        *p->dst = CAST_ALIAS(s32, (s32)p, 4);
+    for (i = 0; i < *(&a0->count); i++) {
+        *p->dst = *(&p->unk4.val);
         p = (RelocEnt_8013C414 *)((s32 *)((s32)p + 0xC));
     }
 }

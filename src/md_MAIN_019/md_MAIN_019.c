@@ -213,18 +213,18 @@ void func_800CB324(Ent_80164930_80164930 *a0) {
 
 
 
-extern void func_800CB578(Unkstruct_80126B58 *arg0);
+extern void func_800CB578(Ent_80164930_80164930 *arg0);
 extern s32 guess_TickWaitTimer_2(void *a0);
 extern void func_80015954(SVECTOR *a0, s32 a1);
 extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 extern void guess_NextStep(void *a0);
-extern void func_800CBC0C(Unkstruct_80126B58 *a0);
+extern void func_800CBC0C(Ent_80164930_80164930 *a0);
 
-void func_800CB3FC(Unkstruct_80126B58 *arg0)
+void func_800CB3FC(Ent_80164930_80164930 *arg0)
 {
     MATRIX view; /* unused: reserves the extra 0x20 frame bytes the target has */
-    CAST_WIDTH(u16, (s32)arg0, 0x14) -= 6;
+    arg0->unk10.h.unk14.u -= 6;
     func_800CB578(arg0);
     if (guess_TickWaitTimer_2((s32)arg0) != 0) {
         func_80015954((s32)arg0 + 0x10, (s32)arg0 + 4);
@@ -294,7 +294,7 @@ extern u8 D_800CC638[];
 
 
 
-void func_800CB578(Unkstruct_80126B58 *arg0) {
+void func_800CB578(Ent_80164930_80164930 *arg0) {
     SVECTOR pos;
     MTX_CB578 mat;
     u16 sv[4];
@@ -305,7 +305,7 @@ void func_800CB578(Unkstruct_80126B58 *arg0) {
     SVECTOR *p;
     s32 i;
 
-    obj = arg0->unk20.m;
+    obj = arg0->unk20.p;
     func_80013F3C(&mat);
     RotMatrixZ(arg0->unk64.s, &mat);
     gte_SetRotMatrix((u8 *)obj + 0x34);
@@ -316,7 +316,7 @@ void func_800CB578(Unkstruct_80126B58 *arg0) {
     mat.t[1] = obj->unk34.f.unk4C;
     mat.t[2] = obj->unk34.f.unk50;
     arg0->unk64.u = (arg0->unk64.u + 0x71) & 0xFFF;
-    pos = CAST_WIDTH(SVECTOR, (u8 *)arg0, 0x10);
+    pos = arg0->unk10.sv;
 
     sn = rsin(arg0->unk62.s) / 128;
     t = rcos(arg0->unk60.s);
@@ -327,13 +327,13 @@ void func_800CB578(Unkstruct_80126B58 *arg0) {
     arg0->unk60.u = (arg0->unk60.u + 0xE3) & 0xFFF;
     arg0->unk62.u = (arg0->unk62.u + 0x38) & 0xFFF;
 
-    p = (SVECTOR *)((u8 *)D_800CC5B0 + arg0->unk50 * 160);
-    clr[0] = D_800CC114[arg0->unk50];
-    clr[1] = D_800CC114[arg0->unk50];
+    p = (SVECTOR *)((u8 *)D_800CC5B0 + arg0->f50.val * 160);
+    clr[0] = D_800CC114[arg0->f50.val];
+    clr[1] = D_800CC114[arg0->f50.val];
     sv[0] = sv[1] = sv[2] = 0x1000;
     func_800CB9F8((u16 *)&pos, (u16 *)p, (s32 *)&mat, (s32 *)clr, (s32)sv);
 
-    p = (SVECTOR *)((u8 *)D_800CC5B0 + arg0->unk50 * 160);
+    p = (SVECTOR *)((u8 *)D_800CC5B0 + arg0->f50.val * 160);
     i = 0;
     do {
         clr[0] = clr[1];
@@ -346,7 +346,7 @@ void func_800CB578(Unkstruct_80126B58 *arg0) {
         i += 2;
     } while (i < 0x12);
 
-    p = (SVECTOR *)(D_800CC638 + arg0->unk50 * 160);
+    p = (SVECTOR *)(D_800CC638 + arg0->f50.val * 160);
     clr[0] = clr[1];
     clr[1].r = func_800130D0(clr[1].r, 0, 0xA);
     clr[1].g = func_800130D0(clr[1].g, 0, 0xA);
@@ -355,7 +355,7 @@ void func_800CB578(Unkstruct_80126B58 *arg0) {
     func_800CB9F8((u16 *)p, (u16 *)(p + 2), (s32 *)&mat, (s32 *)clr, (s32)sv);
 
     i = 0;
-    p = (SVECTOR *)(&D_800CC638[0x10] + arg0->unk50 * 160);
+    p = (SVECTOR *)(&D_800CC638[0x10] + arg0->f50.val * 160);
     do {
         p[0] = p[-1];
         i += 1;
@@ -420,7 +420,7 @@ extern s32 func_8014C3A4(void *a0, s32 a1, s32 a2, s32 a3);
 extern Unkstruct_801202A0 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
 extern SVECTOR guess_g_BoxHitCenterX; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
 
-void func_800CBC0C(Unkstruct_80126B58 *a0) {
+void func_800CBC0C(Ent_80164930_80164930 *a0) {
     u8 *r04;
     Unkstruct_801202A0 *p;
     s16 buf10[4];

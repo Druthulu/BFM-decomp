@@ -3826,10 +3826,10 @@ void func_80184ED4(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s32 a3) {
     s32 result;
     s32 *v1;
 
-    CAST_WIDTH(u8, (u8 *)a0, 0x108) = a2;
+    a0->extD.kSC03_001_80187994.unk108 = a2;
     a2 = a2 & 0xFF;
     a0->blkDC.f.extC.kSC03_001_80187994.unkE8 = a1;
-    *(u8*)((u8 *)a0 + 0x109) = a3;
+    a0->extD.kSC03_001_80187994.unk109 = a3;
 
     idx = *(s16*)a1;
 

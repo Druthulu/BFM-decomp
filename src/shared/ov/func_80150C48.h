@@ -7,7 +7,7 @@ void func_80150C48(Unkstruct_80126B58 *a0) {
     if (func_80150480(a0) != 0) {
         Unkstruct_801202A0 *p = a0->unk1A4;
         guess_g_CurrentEvent = p->blkDC.f.unkDC.val;
-        p = CAST_ALIAS(s32, (u8 *)a0, 0x1A4);
+        { struct Unkstruct_801202A0 **q = &a0->unk1A4; p = *q; }
         D_800AE6DC = p->unkFC.u;
     }
 }

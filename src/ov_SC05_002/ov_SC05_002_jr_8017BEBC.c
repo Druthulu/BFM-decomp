@@ -3819,7 +3819,7 @@ void func_8017F200(void *arg0) {
     extern u16 D_8019C7DC[];
 
     s32 s0 = (s32)arg0;
-    s32 a1;
+    Unkstruct_800B5BD8 *a1;
     s32 v0;
     s32 v0b;
     s32 v1;
@@ -3827,15 +3827,15 @@ void func_8017F200(void *arg0) {
     s16 a0r;
     s32 pad[4];
 
-    a1 = CAST_SIGN(u32, s0, 0x20);
+    a1 = ((Unkstruct_801202A0 *)s0)->unk20.s;
 
     v0 = ((Unkstruct_801202A0 *)s0)->unk70.s;
     v0 = v0 * 2;
     at = (s32)D_8019C7D4 + v0;
     v0 = *(u16 *)at;
-    v1 = CAST_WIDTH(u16, a1, 0x30);
+    v1 = a1->unk30.u;
     v1 = v1 + v0;
-    CAST_WIDTH(u16, a1, 0x30) = v1;
+    a1->unk30.u = v1;
     if ((s32)(v0 << 16) < 0) {
         v0 = ((Unkstruct_801202A0 *)s0)->unk70.s;
         v1 <<= 16;
@@ -3846,7 +3846,7 @@ void func_8017F200(void *arg0) {
         a0r = v0;
         v0 = v0 - 0x30;
         if (v0 >= v1) {
-            CAST_WIDTH(u16, a1, 0x30) = a0r;
+            a1->unk30.u = a0r;
         }
     } else {
         v1 <<= 16;
@@ -3861,7 +3861,7 @@ void func_8017F200(void *arg0) {
         if (v1 != 0) {
             goto JOIN;
         }
-        CAST_WIDTH(u16, a1, 0x30) = a0r;
+        a1->unk30.u = a0r;
     }
 JOIN:
     if (!guess_TickWaitTimer((s32)s0)) {

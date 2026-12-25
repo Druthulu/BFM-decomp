@@ -274,7 +274,7 @@ void func_800CB3CC(Unkstruct_8011D030 *arg0) {
         arg0->unk20.s = p;
         p->head.unk18.w.unk1A.u = 0x3000;
         p->head.unk18.w.unk18.u = 0x3000;
-        CAST_WIDTH(s32, (u8 *)p, 4) |= 0x50000000;
+        p->head.unk4.s |= 0x50000000;
         guess_StartPairSequence(&p->head, (s32)arg0 + 0x24, D_800CB8BC);
         arg0->unk2.u = arg0->unk2.u + 1;
     } else {

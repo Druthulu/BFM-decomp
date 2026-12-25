@@ -225,36 +225,36 @@ void func_801EE3E4(void) {
 }
 
 
-extern s32 D_801ED90C;
+extern Cmd_80178D40 *D_801ED90C;
 extern s32 D_801ED83C;
 
 void func_801EE470(void) {
-    CAST_WIDTH(s32, D_801ED90C, 4) = D_801ED83C;
+    D_801ED90C->a.w = D_801ED83C;
 }
 
 
 void func_801EE488(void) {
-    extern s32 D_801ED90C;
+    extern Cmd_80178D40 *D_801ED90C;
     extern s32 D_801ED844;
     extern s32 D_801ED840;
     extern s32 D_801EE8E0;
 
-    CAST_WIDTH(s32, D_801ED90C, 4) = D_801ED844;
+    { s32 *q = &D_801ED90C->a.w; *q = D_801ED844; }
     D_801EE8E0 = D_801ED840;
 }
 
 
 void func_801EE4B8(void) {
-    extern s32 D_801ED90C;
+    extern Cmd_80178D40 *D_801ED90C;
     extern s16 D_801ED838;
     extern u8 D_801EE878[];
     extern u8 D_801EE898[];
 
     func_8018CDB0();
     if (D_801ED838 == 0) {
-        CAST_WIDTH(s32, D_801ED90C, 4) = (s32)D_801EE878;
+        D_801ED90C->a.w = (s32)D_801EE878;
     } else {
-        CAST_WIDTH(s32, D_801ED90C, 4) = (s32)D_801EE898;
+        D_801ED90C->a.w = (s32)D_801EE898;
     }
 }
 

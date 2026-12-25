@@ -13,10 +13,10 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     temp = s1->head.unk10.w.unk10.u + 0x71;
     s1->head.unk10.w.unk10.u = temp;
     v0 = rsin(temp);
-    a0->unk4.i.hi.u = a0->unk10.i.hi.u + (CAST_SIGN(s16, (u8 *)a0, 0x2C) * v0) / 4096;
+    a0->unk4.i.hi.u = a0->unk10.i.hi.u + ((s16)a0->extA.kcls_ae1124e6e4cc.unk2C * v0) / 4096;
 
     v0 = rcos(s1->head.unk10.w.unk10.s);
-    a0->unkC.i.hi.u = a0->unk18.i.hi.u + (CAST_SIGN(s16, (u8 *)a0, 0x2C) * v0) / 4096;
+    a0->unkC.i.hi.u = a0->unk18.i.hi.u + ((s16)a0->extA.kcls_ae1124e6e4cc.unk2C * v0) / 4096;
 
     a0->unk14.val += 0xFFFF4000;
     a0->unk8.val += a0->unk14.val;

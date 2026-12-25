@@ -2664,7 +2664,7 @@ int func_8002FB08(int entry) {
     idx24 = b * 24;
     D_800A46C8 = CAST_ALIAS(s32, (u8 *)D_800A463C, idx24);
     if (D_800A4650[idx24] == 0) {
-        h = CAST_ALIAS(s16, (u8 *)D_800A4640, idx24);
+        h = D_800A4640[b * 12];
         D_800C5328[h * 2] = -1;
     }
     func_80031A98();
@@ -2677,7 +2677,7 @@ int func_8002FB08(int entry) {
             a4 = CAST_ALIAS(s16, (u8 *)D_800A4642, idx24b);
             func_800415A8(a4);
             CAST_ALIAS(s16, (u8 *)D_800A4642, idx24b) = -1;
-            CAST_ALIAS(s16, (u8 *)D_800A4640, idx24b) = -1;
+            D_800A4640[b2 * 12] = -1;
         }
         D_800A4650[idx24b] = 1;
     }
@@ -2918,14 +2918,14 @@ s32 func_8002FF0C(s32 a0, s32 a1) {
         }
         idx24 = (b * 3) << 3;
         if (D_800A4650[idx24] == 0) {
-            t = CAST_ALIAS(s16, (u8 *)D_800A4640, idx24);
+            t = D_800A4640[b * 12];
             D_800C5328[t * 2] = -1;
             func_80031A98();
         }
         q = D_800A46CE;
         j12 = a0 * 12;
         *q = b;
-        CAST_ALIAS(s16, (u8 *)D_800A4640, idx24) = a0;
+        D_800A4640[b * 12] = a0;
         D_800A46D0 = a0;
         D_800A46BC = a1;
         do {  // !FAKE: do-while — sched1 LOOP-note barrier, sched.c:2058-2074: keeps the D_800A464C store ahead of the D_80064D4E load (the field spelling D_800A463C[b].unk10 needs none; identical only after linking) (P36 S104 e31 minimum-lever)
@@ -3062,7 +3062,7 @@ int func_800301C8(int entry, s32 a1, s32 a2) {
             k2 = m3 << 3;
         }
         if (D_800A4650[k2] == 0) {
-            s32 n = CAST_ALIAS(s16, (u8 *)D_800A4640, k2);
+            s32 n = D_800A4640[b * 12];
             D_800C5328[n * 2] = -1;
             func_80031A98();
             func_800415A8(CAST_ALIAS(s16, (u8 *)D_800A4642, k2));
@@ -3070,7 +3070,7 @@ int func_800301C8(int entry, s32 a1, s32 a2) {
         p = &D_800A46D0;
         e = entry;
         *p = e;
-        CAST_ALIAS(s16, (u8 *)D_800A4640, k2) = e;
+        D_800A4640[b * 12] = e;
         D_800A4650[k2] = 1;
         vab = SsVabOpenHeadSticky(a1, -1, CAST_ALIAS(s32, (u8 *)D_800A463C, k2));
         bs = (s32)p - 0x98;

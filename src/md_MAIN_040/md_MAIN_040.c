@@ -144,7 +144,7 @@ void func_800CB114(Unkstruct_80126B58 *a0) {
     s32 f;
     s32 w;
 
-    obj = CAST_SIGN(void *, (s32)a0, 0x20);
+    obj = a0->unk20.h;
     memcpy(&save, (void *)(obj + 0x10), 8);
     memcpy((void *)(obj + 0x10), (void *)((s32)a0 + 0x58), 8);
     func_80162FF4((s32)a0, 0, 0x20000, 0);
@@ -355,17 +355,17 @@ extern void func_800CB8A8(Unkstruct_8011D030 *, s16);
 extern s32 guess_TickWaitTimer_2(void *param_1);
 extern void guess_SetWaitTimer_2(void *param_1, s32 param_2);
 
-void func_800CB710(Unkstruct_80126B58 *param_1) {
+void func_800CB710(Unkstruct_8011D030 *param_1) {
     RenderHead *node;
 
     node = param_1->unk20.h;
     guess_StepPairSequence(node, (s32 *)((u8 *)param_1 + 0x24));
-    node->unk24.b.unk27.u = CAST_WIDTH(u8, (u8 *)param_1, 0x28) - 0x70;
+    node->unk24.b.unk27.u = param_1->unk24.w.unk28.b - 0x70;
     guess_AddVelocityToPos_6(param_1);
     ((void (*)(void *, s32))func_800CB8A8)(param_1, 0x30);
     if (guess_TickWaitTimer_2(param_1) != 0) {
         param_1->unk10.val = param_1->unk10.val >> 2;
-        param_1->unk14 = param_1->unk14 >> 2;
+        param_1->unk14.val = param_1->unk14.val >> 2;
         param_1->unk18.val = param_1->unk18.val >> 2;
         guess_SetWaitTimer_2((s32 *)param_1, 8);
         param_1->unk2.u = param_1->unk2.u + 1;

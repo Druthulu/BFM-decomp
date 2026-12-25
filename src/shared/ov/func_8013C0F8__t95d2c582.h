@@ -10,9 +10,9 @@ void func_8013C0F8(ModelBlob_8013C0F8 *param_1) {
 
     iVar1 = (u8 *)param_1 + 0x14;
     if (*(&param_1->unk0 + 4) == 0) {
-        iVar2 = iVar1 + CAST_ALIAS(int, (u8 *)param_1, 0xc);
-        CAST_ALIAS(int, (u8 *)param_1, 0xc) = iVar2;
-        CAST_ALIAS(int, (u8 *)param_1, 0x10) = CAST_ALIAS(int, (u8 *)param_1, 0x10) + iVar1;
+        iVar2 = iVar1 + *(&param_1->unkC);
+        *(&param_1->unkC) = iVar2;
+        *(&param_1->unk10) = *(&param_1->unk10) + iVar1;
         local_c = (Part *)iVar1;
         for (local_18 = 0; local_18 < (u32)*(&param_1->unk8); local_18++, local_c++) {
             local_c->unk10.v1.unk0 = local_c->unk10.v1.unk0 + iVar1;

@@ -2763,65 +2763,65 @@ extern void func_801862F0(void * arg0);
 extern void func_8018ADF0(s32);
 extern void func_801838A8(u8*);
 
-void func_80181D30(u8* arg0) {
-    if (CAST_SIGN(u32, arg0, 0xE8) & 0x60000) {
+void func_80181D30(Unkstruct_801202A0 *arg0) {
+    if (arg0->blkDC.f.extC.kSC02_005_801831A4.unkE8.u & 0x60000) {
         func_80182998(arg0);
         return;
     }
 
-    switch (((Unkstruct_801202A0 *)arg0)->unk34.u) {
+    switch (arg0->unk34.u) {
         case 0:
-            if (((s32 (*)(u8*))func_80185D84)(arg0) != 0) {
+            if (((s32 (*)(Unkstruct_801202A0 *))func_80185D84)(arg0) != 0) {
                 func_80186304(arg0, 4, 2);
-                (((Unkstruct_801202A0 *)arg0)->unk34.u)++;
+                (arg0->unk34.u)++;
             }
             break;
         case 1:
-            if (((Unkstruct_801202A0 *)arg0)->unk94.s == 3) {
-                func_8018AD8C(CAST_WIDTH(s16, arg0, 0xE0), 7);
-                ((void (*)(u8*))func_801862E0)(arg0);
-                ((Unkstruct_801202A0 *)arg0)->unk1C.s = 4;
-                (((Unkstruct_801202A0 *)arg0)->unk34.u)++;
+            if (arg0->unk94.s == 3) {
+                func_8018AD8C((s16)arg0->blkDC.f.extC.kSC02_005_801831A4.unkE0, 7);
+                ((void (*)(Unkstruct_801202A0 *))func_801862E0)(arg0);
+                arg0->unk1C.s = 4;
+                (arg0->unk34.u)++;
                 guess_RequestSound(0x4F5, 0);
             }
             break;
         case 2:
-            if (((s32 (*)(u8*))guess_TickWaitTimer)(arg0) != 0) {
-                ((void (*)(u8*))func_801862F0)(arg0);
-                (((Unkstruct_801202A0 *)arg0)->unk34.u)++;
+            if (guess_TickWaitTimer(arg0) != 0) {
+                ((void (*)(Unkstruct_801202A0 *))func_801862F0)(arg0);
+                (arg0->unk34.u)++;
                 guess_RequestSound(0x4F6, 0);
             }
             break;
         case 3:
-            if (((Unkstruct_801202A0 *)arg0)->unk98.s == 0) {
+            if (arg0->unk98.s == 0) {
                 func_80186304(arg0, 5, 2);
-                ((Unkstruct_801202A0 *)arg0)->unk1C.s = 0x1A;
-                (((Unkstruct_801202A0 *)arg0)->unk34.u)++;
+                arg0->unk1C.s = 0x1A;
+                (arg0->unk34.u)++;
             }
             break;
         case 4:
-            if (((s32 (*)(u8*))guess_TickWaitTimer)(arg0) != 0) {
+            if (guess_TickWaitTimer(arg0) != 0) {
                 func_80186304(arg0, 6, 2);
-                (((Unkstruct_801202A0 *)arg0)->unk34.u)++;
+                (arg0->unk34.u)++;
             }
             break;
         case 5:
-            if (((Unkstruct_801202A0 *)arg0)->unk94.s == 9) {
-                ((void (*)(u8*))func_801862E0)(arg0);
-                func_8018ADF0(CAST_WIDTH(s16, arg0, 0xE0));
-                ((Unkstruct_801202A0 *)arg0)->unk1C.s = 0x10;
-                (((Unkstruct_801202A0 *)arg0)->unk34.u)++;
+            if (arg0->unk94.s == 9) {
+                ((void (*)(Unkstruct_801202A0 *))func_801862E0)(arg0);
+                func_8018ADF0((s16)arg0->blkDC.f.extC.kSC02_005_801831A4.unkE0);
+                arg0->unk1C.s = 0x10;
+                (arg0->unk34.u)++;
             }
             break;
         case 6:
-            if (((s32 (*)(u8*))guess_TickWaitTimer)(arg0) != 0) {
-                ((void (*)(u8*))func_801862F0)(arg0);
-                (((Unkstruct_801202A0 *)arg0)->unk34.u)++;
+            if (guess_TickWaitTimer(arg0) != 0) {
+                ((void (*)(Unkstruct_801202A0 *))func_801862F0)(arg0);
+                (arg0->unk34.u)++;
             }
             break;
         case 7:
-            if (((Unkstruct_801202A0 *)arg0)->unk98.s == 0) {
-                func_801838A8(arg0);
+            if (arg0->unk98.s == 0) {
+                func_801838A8((u8 *)arg0);
             }
             break;
     }

@@ -3625,7 +3625,7 @@ void func_80187674(Unkstruct_801202A0 *a0)
         s32 ang;
         s32 t;
         ang = (a0->unkFC.u + 0x40) & 0xFFF;
-        p = CAST_SIGN(s16 *, (u8 *)a0, 0xCC);
+        p = a0->unkCC.p;
         a0->unkFC.s = ang;
         t = (rsin(ang) >> 6) + 0xBF;
         p[2] = t;
@@ -3649,11 +3649,11 @@ void func_80187674(Unkstruct_801202A0 *a0)
         s32 ang;
         s32 ang2;
 
-        ang = (CAST_SIGN(u16, (u8 *)a0, 0x102) + CAST_SIGN(u16, (u8 *)a0, 0x106)) & 0xFFF;
+        ang = ((u16)a0->extD.kSC03_118_801878B8.unk102 + (u16)a0->extD.kSC03_118_801878B8.unk106) & 0xFFF;
         a0->extD.kSC03_118_801878B8.unk102 = ang;
         ((Unkstruct_8001C9D0 *)a0->unk20.val)->head.unk10.w.unk10.u = rcos(ang) >> 3;
 
-        ang2 = (CAST_SIGN(u16, (u8 *)a0, 0x104) + CAST_SIGN(u16, (u8 *)a0, 0x100)) & 0xFFF;
+        ang2 = ((u16)a0->extD.kSC03_118_801878B8.unk104 + (u16)a0->extD.kSC03_118_801878B8.unk100) & 0xFFF;
         a0->extD.kSC03_118_801878B8.unk104 = ang2;
         ((Unkstruct_8001C9D0 *)a0->unk20.val)->head.unk10.w.unk12.u = rcos(ang2) >> 3;
 
@@ -3661,7 +3661,7 @@ void func_80187674(Unkstruct_801202A0 *a0)
         gte_SetRotMatrix((s32 *)(a0->unk20.p + 0x34));
         gte_SetTransMatrix((s32 *)((s32)a0->unk64->unk20.p + 0x34));
 
-        p = CAST_SIGN(s16 *, (u8 *)a0, 0xD0);
+        p = a0->unkD0.p;
         sv[0] = 0;
         sv[1] = 0;
         sv[2] = (p[2] * *(s16 *)(a0->unk20.p + 0x18)) >> 12;

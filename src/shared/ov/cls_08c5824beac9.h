@@ -4,10 +4,10 @@ void SHARED_FN(Unkstruct_801202A0 *a0) {
     s16 t;
     if (a0->unkFE.s != 0) {
         func_80016224(a0->unkFE.s & 0xFF, 4);
-        CAST_ALIAS(s16, (s32)a0, 0x2A) = -2;
+        a0->extA.kcls_08c5824beac9.unk2A = -2;
         t = 0x80 - a0->unkFE.s * 3;
         a0->extA.kcls_08c5824beac9.unk28 = t;
-        CAST_WIDTH(s16, (s32)a0, 0x26) = t;
-        CAST_WIDTH(s16, (s32)a0, 0x24) = t;
+        a0->extA.kcls_08c5824beac9.unk26 = t;
+        a0->extA.kcls_08c5824beac9.unk24 = t;
     }
 }

@@ -4249,15 +4249,15 @@ extern void func_80178B18(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_8012AD44(Unkstruct_801202A0 *a0, s16 a1);
 extern s32 D_8019AFD4;
 
-void func_80180BD8(void* a0)
+void func_80180BD8(Unkstruct_801202A0 *a0)
 {
     s32 *p = &D_8019AFD4;
     s32 hi;
 
-    hi = CAST_SIGN(s16, a0, 0xE) << 16;
-    *p = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u | hi;
+    hi = a0->unkC.i.hi.s << 16;
+    *p = a0->unk4.i.hi.u | hi;
     func_80178B18(a0, (s32)(p - 1));
-    func_8012AD44((s32 *)a0, 2);
+    func_8012AD44(a0, 2);
 }
 
 
@@ -4327,7 +4327,7 @@ extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerP
 
 extern void guess_RequestSound(s32 a0, s32 a1);
 extern void guess_SetGameFlag(s32, s32);
-extern void func_80180BD8(void *a0);
+extern void func_80180BD8(Unkstruct_801202A0 *a0);
 extern void func_80180C68(void *a0);
 extern s32 func_80180D54(Unkstruct_801202A0 *a0, s32 a1);
 

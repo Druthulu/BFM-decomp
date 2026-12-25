@@ -3090,7 +3090,7 @@ void func_801A4590(Unkstruct_801202A0 *a0) {
     a0->unk8.i.hi.u = sp[1];
     { s16 *q = &a0->unkC.i.hi.s; *q = sp[2]; }
 
-    CAST_ALIAS(s16, a0->unk20.val, 0x10) = ratan2(guess_g_BoxHitNormalZ, guess_g_BoxHitNormalY) + 0x400;
+    { s32 r = ratan2(guess_g_BoxHitNormalZ, guess_g_BoxHitNormalY) + 0x400; s16 *q = &a0->unk20.m->head.unk10.w.unk10.s; *q = r; }
     a0->unk20.m->head.unk10.w.unk12.u = ratan2(guess_g_BoxHitNormalX.vx, guess_g_BoxHitNormalY);
     func_801A4680((void *)a0);
 }
@@ -3704,7 +3704,7 @@ void func_801A52DC(Unkstruct_801202A0 *param_1)
 
     prim.unk0.v0.v[0].vx = -0x10;
     prim.unk0.v0.v[1].vx = 0x10;
-    h = CAST_WIDTH(u16, (u8 *)param_1, 0xE0);
+    h = param_1->blkDC.f.extC.kSC07_003_801A5638.unkE0;
     prim.unk0.v0.v[3].vy = 0;
     prim.unk0.v0.v[2].vy = 0;
     prim.unk0.v0.v[3].vx = 0;

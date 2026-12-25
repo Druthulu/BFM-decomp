@@ -19,8 +19,8 @@ int SHARED_FN(short *pos, Blk16_956C *a1, int a2)
         }
 
         if (a2 != 0) {
-            u8 *ptr = CAST_SIGN(u8 *, (u8 *)v1, 0x20);
-            CAST_WIDTH(s32, ptr, 0x24) = a2;
+            RenderHead *ptr = v1->unk20.h;
+            ptr->unk24.w = a2;
         }
     }
 

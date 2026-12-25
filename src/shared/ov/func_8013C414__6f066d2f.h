@@ -13,13 +13,13 @@ void func_8013C414(s32 param_1, RelocBlob_8013C414 *param_2)
     Blk12 *r;      /* 0x20 */
     Blk12 *s;      /* 0x24 */
 
-    if (CAST_ALIAS(s32, (u8 *)param_2, 4) == 0) {
+    if (*(&param_2->done) == 0) {
         base10 = (u8 *)param_2 + 0x10;
         base4008 = param_1 + 0x4008;
-        lo = CAST_ALIAS(s32, (u8 *)param_2, 0xC) + base10;
+        lo = *(&param_2->ofs) + base10;
         base8 = param_1 + 8;
         p = base10;
-        for (i = 0; i < CAST_ALIAS(u32, (u8 *)param_2, 8); i++) {
+        for (i = 0; i < *(&param_2->count); i++) {
             p[0] = p[0] + base8;
             if (p[1] != 0) {
                 p[1] = p[1] + base10;
@@ -57,9 +57,9 @@ void func_8013C414(s32 param_1, RelocBlob_8013C414 *param_2)
             }
             p += 3;
         }
-        CAST_ALIAS(s32, (u8 *)param_2, 4) = 1;
+        *(&param_2->done) = 1;
         p = (u8 *)param_2 + 0x10;
-        for (i = 0; i < CAST_ALIAS(u32, (u8 *)param_2, 8); i++) {
+        for (i = 0; i < *(&param_2->count); i++) {
             if (p[2] == 0) {
                 p[2] = *(s32 *)p[0];
             }
@@ -67,7 +67,7 @@ void func_8013C414(s32 param_1, RelocBlob_8013C414 *param_2)
         }
     } else {
         p = (u8 *)param_2 + 0x10;
-        for (i = 0; i < CAST_ALIAS(u32, (u8 *)param_2, 8); i++) {
+        for (i = 0; i < *(&param_2->count); i++) {
             *(s32 *)p[0] = p[2];
             p += 3;
         }

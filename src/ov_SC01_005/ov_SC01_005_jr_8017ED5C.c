@@ -4049,7 +4049,7 @@ s32 func_80180BDC(Unkstruct_801202A0 *a0) {
     s16 *p;
     s32 v;
 
-    p = CAST_SIGN(s16 *, (u8 *)a0, 0xCC);
+    p = a0->unkCC.p;
     if (p == 0) {
         return 0;
     }

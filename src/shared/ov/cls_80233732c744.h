@@ -6,26 +6,26 @@ void SHARED_FN(void *a0) {
 
     Ent_80164930_80164930 *s1 = (s32)a0;
     Unkstruct_80126B58 *s2;
-    u16 *s0;
+    RenderHead *s0;
 
     s2 = s1->unk4C.p;
-    s0 = CAST_SIGN(u16 *, (u8 *)s1, 0x20);
+    s0 = s1->unk20.h;
 
     if (guess_TickWaitTimer_2((s32)a0)) {
         {
-            s16 t = s0[0xE] + 0x400;
-            s0[0xE] = t;
-            s0[0xC] = t;
+            s16 t = s0->unk18.w.unk1C.u + 0x400;
+            s0->unk18.w.unk1C.u = t;
+            s0->unk18.w.unk18.u = t;
             if (t >= 0x7001) {
-                s0[0xE] = 0x7000;
-                s0[0xC] = 0x7000;
+                s0->unk18.w.unk1C.u = 0x7000;
+                s0->unk18.w.unk18.u = 0x7000;
             }
         }
         {
-            s16 u = CAST_MISALIGNED(u16, s0, 0xD) + 0x100;
-            CAST_MISALIGNED(u16, s0, 0xD) = u;
+            s16 u = s0->unk18.w.unk1A.u + 0x100;
+            s0->unk18.w.unk1A.u = u;
             if (u >= 0x7001) {
-                CAST_MISALIGNED(u16, s0, 0xD) = 0x7000;
+                s0->unk18.w.unk1A.u = 0x7000;
             }
         }
     }

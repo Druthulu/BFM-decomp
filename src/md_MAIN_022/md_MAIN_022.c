@@ -170,7 +170,7 @@ void func_800CB1BC(Unkstruct_80126B58 *a0)
 
     if (guess_TickWaitTimer_2((s32)a0) != 0) {
         s2 = ((void *(*)(void))func_80146578)();
-        CAST_SIGN(void *, (u8 *)a0, 0x20) = (s32)s2;
+        a0->unk20.h = &s2->head;
 
         if (s2 != NULL) {
             s0 = &D_800CBD68;
@@ -187,8 +187,8 @@ void func_800CB1BC(Unkstruct_80126B58 *a0)
             s2->head.unk10.w.unk14.s = -0x155;
 
             v0 = a0->unk54;
-            CAST_ALIAS(s16, (u8 *)s2, 0x12) =
-                v0 * 1365 + a0->unk50 * 11;
+            { s16 *q = &s2->head.unk10.w.unk12.s; *q =
+                v0 * 1365 + a0->unk50 * 11; }
 
             s0->c0.r = 0xF0;
             D_800CBD69 = 0xF0;
@@ -340,7 +340,7 @@ void func_800CB550(Unkstruct_80126B58 *a0) {
 
     base = &D_800CBCCC;
     ptr = (Unkstruct_800B5BD8 *)(func_800D2294((s32)a0, base));
-    CAST_SIGN(void *, (s32)a0, 0x20) = (s32)ptr;
+    a0->unk20.h = &ptr->head;
     if (ptr != NULL) {
         guess_BuildCircle12Points(base, 0x20);
         ptr->head.unk4.s |= 0x50000000;

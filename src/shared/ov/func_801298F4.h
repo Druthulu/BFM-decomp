@@ -25,11 +25,11 @@ void func_801298F4(void *arg0) {
     sh = ((u32)(u8) *(u8 *)(base4C + 0x6) >> 7) << 0x18;
     base4C = a->f3A.u;
     b = a->f3C;
-    CAST_ALIAS(s16, (u8 *)a, 0x14) = f38;
-    CAST_ALIAS(s16, (u8 *)a, 0x1A) = f3E;
-    CAST_ALIAS(s16, (u8 *)a, 0x16) = base4C;
-    CAST_ALIAS(s16, (u8 *)a, 0x18) = b;
-    CAST_ALIAS(s32, (u8 *)a, 0x10) = sh | 0x08000000;
+    { s16 *q = &a->bg.x; *q = f38; }
+    { s16 *q = &a->bg.h; *q = f3E; }
+    { s16 *q = &a->bg.y; *q = base4C; }
+    { s16 *q = &a->bg.w; *q = b; }
+    { u32 *q = &a->bg.attribute; *q = sh | 0x08000000; }
     if (D_800B99F0 == 0) {
         a->bg.scrolly = 0;
         a->bg.scrollx = 0;

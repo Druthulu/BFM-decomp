@@ -3135,7 +3135,7 @@ extern s16 D_80185F7C;
 extern s16 D_80185F7E;
 extern u8 D_80185F80[];
 
-void func_8017E734(void* a0)
+void func_8017E734(Unkstruct_801202A0 *a0)
 {
     s32 r;
     s32 n;
@@ -3144,7 +3144,7 @@ void func_8017E734(void* a0)
     s32 d;
 
 
-    n = CAST_WIDTH(u8, a0, 0x70);
+    n = a0->unk70.b;
     if (n == 0) {
         goto copy;
     }
@@ -3164,17 +3164,17 @@ void func_8017E734(void* a0)
         goto body;
     }
 copy:
-    ((Unkstruct_801202A0 *)a0)->unk20.h->unk18.m =
-        ((Unkstruct_801202A0 *)a0)->unk64->unk20.h->unk18.m;
+    a0->unk20.h->unk18.m =
+        a0->unk64->unk20.h->unk18.m;
     return;
 body:
     p = d * D_80185F7A;
-    p = (p + 0x1000) * *(s16 *)(((Unkstruct_801202A0 *)a0)->unk64->unk20.p + 0x18);
-    q = ((Unkstruct_801202A0 *)a0)->unk20.p;
+    p = (p + 0x1000) * *(s16 *)(a0->unk64->unk20.p + 0x18);
+    q = a0->unk20.p;
     CAST_WIDTH(s16, q, 0x1C) = (u32)p >> 12;
     ((Unkstruct_8001C9D0 *)q)->head.unk18.w.unk1A.u = (u32)p >> 12;
-    ((Unkstruct_8001C9D0 *)*(s32 *)(a0 + 0x20))->head.unk18.w.unk18.u =
-        *(u16 *)(((Unkstruct_801202A0 *)a0)->unk64->unk20.p + 0x1C);
+    ((Unkstruct_8001C9D0 *)a0->unk20.p)->head.unk18.w.unk18.u =
+        *(u16 *)(a0->unk64->unk20.p + 0x1C);
 }
 
 
@@ -3193,7 +3193,7 @@ extern Pose_8017E878 D_801F82A8[];
 
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
-extern void func_8017E734(void *a0);
+extern void func_8017E734(Unkstruct_801202A0 *a0);
 
 void func_8017E878(Unkstruct_801202A0 *a0) {
     Work_8017E878 v;            /* sp+0x10 */

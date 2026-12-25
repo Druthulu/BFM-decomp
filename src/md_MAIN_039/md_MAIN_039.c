@@ -466,18 +466,18 @@ extern s32 guess_TickWaitTimer_2(void *a0);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
 extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 
-void func_800CBAAC(Unkstruct_80126B58 *param_1)
+void func_800CBAAC(Unkstruct_8011D030 *param_1)
 {
     RenderHead *s0;
 
     s0 = param_1->unk20.h;
     guess_StepPairSequence(s0, (s32 *)((u8 *)param_1 + 0x24));
-    s0->unk24.b.unk27.s = CAST_WIDTH(u8, (u8 *)param_1, 0x28) - 0x70;
+    s0->unk24.b.unk27.s = param_1->unk24.w.unk28.b - 0x70;
     guess_AddVelocityToPos_5(param_1);
     ((void (*)(void *, s32))func_800CBC40)(param_1, 0x30);
     if (guess_TickWaitTimer_2(param_1) != 0) {
         param_1->unk10.val >>= 2;
-        param_1->unk14 >>= 2;
+        param_1->unk14.val >>= 2;
         param_1->unk18.val >>= 2;
         guess_SetWaitTimer_2((s32 *)param_1, 8);
         param_1->unk2.u = param_1->unk2.s + 1;

@@ -246,10 +246,10 @@ void func_800CD0CC(Ent_80164930_80164930 *param_1)
     v1 = param_1->unk20.h;
     s1 = param_1->unk4C.p;
     v1->unk28.w.unk28.u = D_800CD690[(param_1->unk10.w.unk1C & 7) * 2];
-    CAST_MISALIGNED(u16, ((u16 *)v1), 0x15) = D_800CD692[(param_1->unk10.w.unk1C & 7) * 2];
+    v1->unk28.w.unk2A.u = D_800CD692[(param_1->unk10.w.unk1C & 7) * 2];
     (param_1->unk10.w.unk1C)++;
     tmp = s1->unk1C8.s * 16 + 0x1000;
-    CAST_MISALIGNED(u16, ((u16 *)v1), 0xD) = tmp;
+    v1->unk18.w.unk1A.u = tmp;
     v1->unk18.w.unk18.u = tmp;
     KR_AS(void, func_800CD204)();
     func_80163408(param_1, 0x24, 0x80, 4);

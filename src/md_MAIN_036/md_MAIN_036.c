@@ -245,7 +245,7 @@ void func_800CB3B4(Ent_80164930_80164930 *arg0) {
     s32 i;
     s32 one;
 
-    s3 = (Unkstruct_8001C9D0 *)(CAST_SIGN(void *, (s32)arg0, 0x20));
+    s3 = arg0->unk20.p;
 
     v0 = arg0->unk10.w.unk1C;
     arg0->unk10.w.unk1C = v0 + 1;
