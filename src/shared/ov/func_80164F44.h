@@ -12,7 +12,7 @@ void func_80164F44(Ent_80164930_80164930 *arg0) {
     arg0->unk62.s = arg0->unk62.u + 4;
     iVar4 = arg0->unk60.u + 0x40;
     arg0->unk60.s = iVar4;
-    sVar2 = *(u16 *)((u8 *)arg0 + 0x2E) - iVar4;
+    sVar2 = arg0->unk24.h.unk2E - iVar4;
     arg0->unk24.h.unk2E = sVar2;
     arg0->unk24.h.unk2C = sVar2;
     if (sVar2 < 0x1000) {

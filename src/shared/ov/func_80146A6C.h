@@ -7,13 +7,13 @@ Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s
 /* $v0 at exit: func_80146AFC's result, the tail call's (census exit `call 0x80146AFC`; callers read it full 1024, md_MAIN_021:0x800CB200 addu $s0, $v0, $zero) */
 Unkstruct_8011D030 *aF80146A6C(s16 a0, s32 a1, s16 a2, s16 a3, u16 a4, s32 a5, s32 a6)
 {
-    u8 sp[0x18];
-    *(s16 *)(sp + 0x0) = a0;
-    *(s32 *)(sp + 0x8) = a1;
-    *(s16 *)(sp + 0x2) = a2;
-    *(s16 *)(sp + 0x4) = a3;
-    *(s16 *)(sp + 0x6) = a4;
-    *(s32 *)(sp + 0xC) = a5;
-    *(s32 *)(sp + 0x10) = a6;
-    ((s32 (*)(void *))func_80146AFC)(sp);
+    D_87298 sp;
+    sp.x = a0;
+    sp.vx = a1;
+    sp.unk2 = a2;
+    sp.z = a3;
+    sp.unk6 = a4;
+    sp.vy = a5;
+    sp.vz = a6;
+    ((s32 (*)(void *))func_80146AFC)(&sp);
 }

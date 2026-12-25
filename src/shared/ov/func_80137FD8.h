@@ -3,7 +3,7 @@
 void func_80137FD8(struct S8013A0A4 *a0, CVECTOR *a1, POLY_G4 *a2, s32 a3) {
     s32 v;
     u16 h30;
-    *(u8 *)((u8 *)a2 + 0x3) = 8;
+    ((P_TAG *)a2)->len = 8;
     a2->code = 0x3A;
     a2->r0 = a1->r;
     a2->g0 = a1->g;

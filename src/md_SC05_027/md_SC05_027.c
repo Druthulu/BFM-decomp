@@ -161,7 +161,7 @@ void func_801EDDC0(void) {
     extern s16 D_801274EA;
     extern s16 D_801274EC;
     extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
-    extern void func_8012A094(s32 a0);
+    extern void func_8012A094(Unkstruct_80126948 *a0);
     extern void func_801EDE84(Unkstruct_80126948 *a0);
 
     D_80126954 = 0x190;

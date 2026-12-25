@@ -1342,7 +1342,7 @@ void func_80143458(s32 param_1)
 
 extern void func_8014358C(s32 param_1);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern void func_801292C8(Unkstruct_8011DB30 *a0);
 #include "../shared/ov/func_8014350C.h"
 
@@ -1596,7 +1596,7 @@ void func_80144364(int param_1) {
 extern void guess_ZeroMemory(void *a0, s32 a1);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 

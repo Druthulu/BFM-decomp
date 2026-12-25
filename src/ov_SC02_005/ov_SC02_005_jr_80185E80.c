@@ -3981,7 +3981,7 @@ void func_8018B6E8(s32 param_1) {
 }
 
 
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 void func_8018B7A4(s32 param_1)
@@ -4160,7 +4160,7 @@ void func_8018BAE4(s32 arg0) {
 
 
 extern void guess_AddVelocityToPos(void *);
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 #define SHARED_FN func_8018BB58
@@ -4211,7 +4211,7 @@ void func_8018BB9C(s32 param_1)
 
 
 extern void guess_AddVelocityToPos(void *);
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern void func_801292C8(Unkstruct_8011DB30 *a0);
 
 void func_8018BC48(s32 a0) {
@@ -4261,7 +4261,7 @@ void func_8018BD14(s32 param_1)
 }
 
 
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern void func_801292C8(Unkstruct_8011DB30 *a0);
 #define SHARED_FN func_8018BD90
 #include "../shared/ov/cls_c38bc40b159c.h"

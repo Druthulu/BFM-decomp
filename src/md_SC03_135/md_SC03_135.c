@@ -1600,7 +1600,7 @@ void func_801E4FF4(void) {
 
 
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
-extern void func_8012A094(s32 a0);
+extern void func_8012A094(Unkstruct_80126948 *a0);
 extern void func_801E50C0(Unkstruct_80126948 *a0);
 
 void func_801E4FFC(void) {

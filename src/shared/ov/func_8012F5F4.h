@@ -12,7 +12,7 @@ void func_8012F5F4(Unkstruct_801202A0 *arg0) {
     }
     ((void (*)(void *))func_80131B14)(arg0);
     if (arg0->unk76.s < 1) {
-        func_80131E00((Unkstruct_801202A0 *)arg0, 0xC);
+        func_80131E00(arg0, 0xC);
         return;
     }
     if (guess_StartActorSequenceById(arg0, 4) != 0) {

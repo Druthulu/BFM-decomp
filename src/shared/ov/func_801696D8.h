@@ -6,57 +6,57 @@ extern void guess_AddPolyG4(void *a0, void *a1);
 void func_801696D8(s32 a0, s32 a1) {
     Unkstruct_8011DB30 *arg0 = (void *)a0;
     void *arg1 = (void *)a1;
-    u8 buf[0x5C];               /* spans $sp+0x10 .. $sp+0x6B */
-    u8 *p = buf + 0x38;          /* $sp+0x48, passed to first 3 calls */
+    Src_80016C28 req; MATRIX m; u16 sc[2];               /* spans $sp+0x10 .. $sp+0x6B */
+    MATRIX *p = &m;          /* $sp+0x48, passed to first 3 calls */
     u8 v1;
     u8 v0;
     u8 a1b;
     u16 t2c;
-    u8 *q = buf + 0x58;          /* $sp+0x68, first call a0 */
-    *(s16 *)(buf + 0x00) = 8;    /* 0x10 */
-    *(s16 *)(buf + 0x10) = 0;    /* 0x20 */
-    *(s16 *)(buf + 0x08) = 0;    /* 0x18 */
-    *(s16 *)(buf + 0x18) = -8;   /* 0x28 */
-    *(s16 *)(buf + 0x0a) = 2;    /* 0x1A */
-    *(s16 *)(buf + 0x1a) = 0;    /* 0x2A */
-    *(s16 *)(buf + 0x02) = 0;    /* 0x12 */
-    *(s16 *)(buf + 0x12) = -2;   /* 0x22 */
-    *(s16 *)(buf + 0x1c) = 0;    /* 0x2C */
-    *(s16 *)(buf + 0x14) = 0;    /* 0x24 */
-    *(s16 *)(buf + 0x0c) = 0;    /* 0x1C */
-    *(s16 *)(buf + 0x04) = 0;    /* 0x14 */
+    u16 *q = sc;          /* $sp+0x68, first call a0 */
+    req.unk0.v0.v[0].vx = 8;    /* 0x10 */
+    req.unk0.v0.v[2].vx = 0;    /* 0x20 */
+    req.unk0.v0.v[1].vx = 0;    /* 0x18 */
+    req.unk0.v0.v[3].vx = -8;   /* 0x28 */
+    req.unk0.v0.v[1].vy = 2;    /* 0x1A */
+    req.unk0.v0.v[3].vy = 0;    /* 0x2A */
+    req.unk0.v0.v[0].vy = 0;    /* 0x12 */
+    req.unk0.v0.v[2].vy = -2;   /* 0x22 */
+    req.unk0.v0.v[3].vz = 0;    /* 0x2C */
+    req.unk0.v0.v[2].vz = 0;    /* 0x24 */
+    req.unk0.v0.v[1].vz = 0;    /* 0x1C */
+    req.unk0.v0.v[0].vz = 0;    /* 0x14 */
     v1 = arg0->unk30.b;
-    *(s32 *)(buf + 0x30) = 0x50000000;  /* 0x40 */
+    req.flags.s = 0x50000000;  /* 0x40 */
     v0 = (u8)(v1 >> 1);
     a1b = (u8)(v0 >> 2);
-    *(u8 *)(buf + 0x2a) = v1;     /* 0x3A */
-    *(u8 *)(buf + 0x26) = v1;     /* 0x36 */
-    *(u8 *)(buf + 0x2e) = v0;     /* 0x3E */
-    *(u8 *)(buf + 0x22) = v0;     /* 0x32 */
-    *(u8 *)(buf + 0x29) = v0;     /* 0x39 */
-    *(u8 *)(buf + 0x25) = v0;     /* 0x35 */
-    *(u8 *)(buf + 0x28) = v0;     /* 0x38 */
-    *(u8 *)(buf + 0x24) = v0;     /* 0x34 */
-    *(u8 *)(buf + 0x2d) = a1b;    /* 0x3D */
-    *(u8 *)(buf + 0x21) = a1b;    /* 0x31 */
-    *(u8 *)(buf + 0x2c) = a1b;    /* 0x3C */
-    *(u8 *)(buf + 0x20) = a1b;    /* 0x30 */
+    req.unk20.v1.unk0[2].b = v1;     /* 0x3A */
+    req.unk20.v1.unk0[1].b = v1;     /* 0x36 */
+    req.unk20.v1.unk0[3].b = v0;     /* 0x3E */
+    req.unk20.v1.unk0[0].b = v0;     /* 0x32 */
+    req.unk20.v1.unk0[2].g = v0;     /* 0x39 */
+    req.unk20.v1.unk0[1].g = v0;     /* 0x35 */
+    req.unk20.v1.unk0[2].r = v0;     /* 0x38 */
+    req.unk20.v1.unk0[1].r = v0;     /* 0x34 */
+    req.unk20.v1.unk0[3].g = a1b;    /* 0x3D */
+    req.unk20.v1.unk0[0].g = a1b;    /* 0x31 */
+    req.unk20.v1.unk0[3].r = a1b;    /* 0x3C */
+    req.unk20.v1.unk0[0].r = a1b;    /* 0x30 */
     t2c = CAST_ALIAS(u16, (u8 *)arg0, 0x2c);
-    *(u16 *)(q + 0x02) = t2c;  /* 0x6A */
-    *(u16 *)(q + 0x00) = t2c;  /* 0x68 */
+    q[1] = t2c;  /* 0x6A */
+    q[0] = t2c;  /* 0x68 */
     func_80017DC4(q, p);
     func_80048EAC(arg1, p);
-    *(s32 *)(buf + 0x4c) = (s32)arg0->unk4.i.hi.s;   /* 0x5C */
-    *(s32 *)(buf + 0x50) = (s32)CAST_ALIAS(s16, (u8 *)arg0, 0xa); /* 0x60 */
-    *(s32 *)(buf + 0x54) = (s32)CAST_ALIAS(s16, (u8 *)arg0, 0xe); /* 0x64 */
-    guess_AddPolyG4(buf + 0x00, p);
-    *(s16 *)(buf + 0x00) = 2;    /* 0x10 */
-    *(s16 *)(buf + 0x10) = 0;    /* 0x20 */
-    *(s16 *)(buf + 0x08) = 0;    /* 0x18 */
-    *(s16 *)(buf + 0x18) = -2;   /* 0x28 */
-    *(s16 *)(buf + 0x0a) = 8;    /* 0x1A */
-    *(s16 *)(buf + 0x1a) = 0;    /* 0x2A */
-    *(s16 *)(buf + 0x02) = 0;    /* 0x12 */
-    *(s16 *)(buf + 0x12) = -8;   /* 0x22 */
-    guess_AddPolyG4(buf + 0x00, p);
+    m.t[0] = (s32)arg0->unk4.i.hi.s;   /* 0x5C */
+    m.t[1] = (s32)CAST_ALIAS(s16, (u8 *)arg0, 0xa); /* 0x60 */
+    m.t[2] = (s32)CAST_ALIAS(s16, (u8 *)arg0, 0xe); /* 0x64 */
+    guess_AddPolyG4(&req, p);
+    req.unk0.v0.v[0].vx = 2;    /* 0x10 */
+    req.unk0.v0.v[2].vx = 0;    /* 0x20 */
+    req.unk0.v0.v[1].vx = 0;    /* 0x18 */
+    req.unk0.v0.v[3].vx = -2;   /* 0x28 */
+    req.unk0.v0.v[1].vy = 8;    /* 0x1A */
+    req.unk0.v0.v[3].vy = 0;    /* 0x2A */
+    req.unk0.v0.v[0].vy = 0;    /* 0x12 */
+    req.unk0.v0.v[2].vy = -8;   /* 0x22 */
+    guess_AddPolyG4(&req, p);
 }

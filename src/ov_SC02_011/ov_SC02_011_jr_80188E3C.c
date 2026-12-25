@@ -5939,7 +5939,7 @@ void func_8019064C(s32 a0) {
 
 
 extern s32 rand(void);
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void func_80190BC4(Unkstruct_801202A0 *arg0);
@@ -6016,7 +6016,7 @@ void func_80190748(s32 arg0) {
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 
 extern s32 rand(void);
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern Unkstruct_8011DB30 *func_80132EF4(void *a0, s32 a1);
 extern void func_80190BC4(Unkstruct_801202A0 *arg0);
 extern void func_80190C40(void *arg0);

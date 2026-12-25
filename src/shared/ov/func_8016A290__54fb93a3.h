@@ -23,15 +23,15 @@ void func_8016A290(Unkstruct_8011D030 *param_1, SVECTOR *param_2, SVECTOR *param
     center.vz = (param_2->vz + param_3->vz) >> 1;
     ((void(*)(void *, void *, void *))guess_ObjRotTransSV)(iVar3, &center, &center);
 
-    CAST_ALIAS(u16, (u8 *)param_1, 0x6) = *(u16 *)&center.vx;
-    CAST_ALIAS(u16, (u8 *)param_1, 0xA) = *(u16 *)&center.vy;
-    param_1->unkC.i.hi.u = *(u16 *)&center.vz;
+    CAST_ALIAS(u16, (u8 *)param_1, 0x6) = center.vx;
+    CAST_ALIAS(u16, (u8 *)param_1, 0xA) = center.vy;
+    param_1->unkC.i.hi.u = center.vz;
     func_800D20C0(&center, &diff, 8);
     func_80017E68(&center, &mtx);
 
-    diff.vx = *(u16 *)((s16 *)param_3) - *(u16 *)((s16 *)param_2);
-    diff.vy = *(u16 *)(((s16 *)param_3) + 1) - *(u16 *)(((s16 *)param_2) + 1);
-    diff.vz = *(u16 *)(((s16 *)param_3) + 2) - *(u16 *)(((s16 *)param_2) + 2);
+    diff.vx = param_3->vx - param_2->vx;
+    diff.vy = param_3->vy - param_2->vy;
+    diff.vz = param_3->vz - param_2->vz;
     ((void(*)(s32, void *, void *))ApplyMatrixSV)(iVar3->unk20.val + 0x34, &diff, &diff);
     func_800D23D0(&diff);
     RotMatrixYXZ(&diff, &mtx);

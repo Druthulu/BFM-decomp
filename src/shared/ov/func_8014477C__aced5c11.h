@@ -4,7 +4,7 @@ void func_8014477C(Unkstruct_801202A0 *param_1) {
     s32 v0;
     s32 v1;
     s32 uVar2;
-    s32 addr;
+    s32 addr; Unkstruct_80135EB0 *box;
     s32 gv;
     s32 fv;
 
@@ -20,7 +20,7 @@ void func_8014477C(Unkstruct_801202A0 *param_1) {
         uVar2 = param_1->unk64->unk58.s;
         if (uVar2 != 0) {
             addr = uVar2 & 0xFFFFFFF;
-            gv = *(u16 *)((addr | 0x80000000) + 8);
+            box = (Unkstruct_80135EB0 *)(addr | 0x80000000); gv = box->unk8.u;
             fv = param_1->unk8.i.hi.u - 0x30;
             param_1->unk8.i.hi.u = gv + fv;
         } else {

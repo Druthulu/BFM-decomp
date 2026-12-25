@@ -309,7 +309,7 @@ void func_800CB56C(Unkstruct_8011D030 *arg0) {
     extern void ApplyMatrixSV();
     extern void MulMatrix0(s32 a0, void *a1, s32 a2);
     extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
-    extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+    extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
     extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 
     u16   vec[8];
@@ -391,7 +391,7 @@ void func_800CB6E4(Unkstruct_8011D030 *arg0) {
 }
 
 
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 #define SHARED_FN guess_StepPairSequenceAndFree
 #include "../shared/multi/cls_5d5ada925fc2.h"

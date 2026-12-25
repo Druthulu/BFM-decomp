@@ -2696,7 +2696,7 @@ void func_80186D3C(void) {
 void func_80186D44(void) {
 }
 
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
     extern s32 D_801EB518;
     void func_80186D4C(void *arg0) {
         ((void (*)(s32, s32))guess_StepPairSequence)(((Unkstruct_801202A0 *)arg0)->unkCC.val, &D_801EB518);
@@ -3336,7 +3336,7 @@ void func_8018797C(s32 a0) {
 
 #include "common.h"
 
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern void guess_AddVelocityToPos(S800D22E4*);
 extern void func_801292C8(Unkstruct_8011DB30 *a0);
 

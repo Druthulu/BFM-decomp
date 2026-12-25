@@ -464,7 +464,7 @@ extern void guess_AddVelocityToPos_5(Unkstruct_8011D030 *a0);
 extern void func_800CBC40(Unkstruct_8011D030 *, s32);
 extern s32 guess_TickWaitTimer_2(void *a0);
 extern void guess_SetWaitTimer_2(void *a0, s32 a1);
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 
 void func_800CBAAC(Unkstruct_80126B58 *param_1)
 {
@@ -485,7 +485,7 @@ void func_800CBAAC(Unkstruct_80126B58 *param_1)
 }
 
 
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern s32 guess_TickWaitTimer_2(void *a0);
 extern void guess_AddVelocityToPos_5(Unkstruct_8011D030 *a0);
 extern void func_800CBC10(void*);
@@ -595,7 +595,7 @@ void func_800CBCBC(Unkstruct_8011D030 *a0)
 
 
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 
 void func_800CBD90(Unkstruct_8011D030 *arg0) {
     Unkstruct_800B5BD8 *q;

@@ -144,7 +144,7 @@ void func_801EDDA4(void) {
 
 
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
-extern void func_8012A094(s32 a0);
+extern void func_8012A094(Unkstruct_80126948 *a0);
 extern void func_801EDE70(Unkstruct_80126948 *a0);
 
 #include "../shared/slot_801ED988/func_801EDDAC.h"

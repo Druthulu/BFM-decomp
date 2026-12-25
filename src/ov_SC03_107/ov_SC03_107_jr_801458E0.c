@@ -106,7 +106,7 @@ extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
 extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern void func_80128FAC(u16 *arg0);
 extern s16 D_8011DB2C;
 extern s16 D_8011DB30;
@@ -170,7 +170,7 @@ extern s16 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_Ca
 extern s16 D_80126942;
 extern s16 D_80126944;
 extern void *memcpy(void *, const void *, unsigned int);
-extern void func_8012A094(s32 a0);
+extern void func_8012A094(Unkstruct_80126948 *a0);
 extern void func_8012A100(s8 a0);
 extern void func_8012A0E0(void);
 extern s32 D_80120204;
@@ -410,7 +410,7 @@ extern void func_8012E688(Unkstruct_801202A0 *param_1, u16 param_2, u16 param_3)
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
 extern void func_8012E8C4(Unkstruct_801202A0 *a0);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_RespawnSmallObjectType1E(Unkstruct_801202A0 *a0);
 extern void guess_StartPadVibration(void *);
@@ -1041,7 +1041,7 @@ extern void func_80143458(s32 param_1);
 extern void func_801433F0(Unkstruct_8011DB30 *a0);
 extern void func_80143458(s32 param_1);
 extern void func_8014358C(s32 param_1);
-extern void func_8014350C(s32 *a0);
+extern void func_8014350C(Unkstruct_8011DB30 *a0);
 extern void func_8014358C(s32 param_1);
 extern s32 rand(void);
 extern void func_80143640(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
@@ -2587,7 +2587,7 @@ void func_8014C1A0(Unkstruct_80126B58 *arg0, s32 arg1) {
 /* §37/§73/§124 asm-label alias: the fleet canon declares this `extern void` (engine_core.h, inside 8
  * DEFINE_func_* macros); the byte-true body must return s32.  Aliasing the C name sidesteps the
  * RETURN-axis conflict with no header edit.  This line MUST travel with the body. */
-s32 aF8014C4AC(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4) __asm__("guess_PostActorEvent");
+s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s16 *a3, s32 a4) __asm__("guess_PostActorEvent");
 
 #include "../shared/ov/func_8014C4AC.h"
 

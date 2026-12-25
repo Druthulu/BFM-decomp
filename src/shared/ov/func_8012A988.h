@@ -28,7 +28,7 @@ void func_8012A988(Unkstruct_801202A0 *a0) {
         a0->unk94.s = v0;
         if (v0 < 0) {
             s32 idx = func_8012ACE0(a0);
-            if (*(s16 *)((idx * 8) + ((s32)a0->unk90) + 4) != -1) {
+            if (a0->unk90[idx].unk4 != -1) {
                 a0->unk94.s = 0;
                 a0->unk98.s = 0;
                 return;

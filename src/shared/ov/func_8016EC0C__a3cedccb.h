@@ -27,7 +27,7 @@ void func_8016EC0C(struct Entry_8016E95C *a0, s32 a1)
     func_80017B98(&s);
     s.w.s = 8;
     y += 0xA;
-    p = (u16 *)((u8 *)a0 + 8);
+    p = a0->unk8;
     while (*p != 0xFFFF) {
         v = *p;
         switch (v) {
@@ -46,7 +46,7 @@ void func_8016EC0C(struct Entry_8016E95C *a0, s32 a1)
             x += 8;
             break;
         }
-        s.u.s = *(u8 *)p + 0x500;
+        s.u.s = (u8)*p + 0x500;
         s.v.s = (*p >> 8) + 0x100;
         p++;
         func_80017B98(&s);

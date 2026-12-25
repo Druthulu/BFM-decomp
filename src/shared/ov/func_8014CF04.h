@@ -8,39 +8,39 @@ s32 func_8014CF04(Unkstruct_80126B58 *a0, s32 a1, Vec3s *a2) {
     extern u8 guess_g_ObjectTable[]; // Names ledger: config/names.tsv guess_g_ObjectTable
     extern u8 guess_g_BoxHitCenterX[]; // Names ledger: config/names.tsv guess_g_BoxHitCenterX
     Unkstruct_801202A0 *p;
-    u8 *q;
     s32 t;
+
     p = (Unkstruct_801202A0 *)guess_g_ObjectTable;
     if (p < p + 96) {
-        q = (u8 *)p + 0x75;
-    loop:
-        if (p->unk0 != 0) {
-            if ((*(u16 *)(q - 0x19) & 0x400) != 0) {
-                t = *(s32 *)(q - 0x1D);
-                if (t != 0) {
-                    if ((u8 *)p != ((u8 *)a0->unk178)) {
-                        if ((u8 *)p != ((u8 *)a0->unk174)) {
-                            if (*(s16 *)(q - 0x6B) >= a0->unk8.i.hi.s) {
-                                if (func_80135A4C(*(s32 *)(q - 0x55), t, (s32 *)a1, (s32)a2) != 0) {
-                                    *(u8 **)((u8 *)a0 + 0x174) = (u8 *)p;
-                                    q[-1] = 1;
-                                    a0->unk4.i.hi.u = (u16)a2->x;
-                                    a0->unk8.i.hi.u = (u16)a2->y;
-                                    a0->unkC.i.hi.u = (u16)a2->z;
-                                    a0->unk16E = func_8014C918(a0, q[0]) & 0xFF;
-                                    return 1;
+        do {
+            if (p->unk0 != 0) {
+                if ((p->unk5C.h.unk5C.u & 0x400) != 0) {
+                    t = p->unk58.s;
+                    if (t != 0) {
+                        if (p != a0->unk178) {
+                            if (p != a0->unk174) {
+                                if (p->unk8.i.hi.s >= a0->unk8.i.hi.s) {
+                                    if (func_80135A4C(p->unk20.val, t, (s32 *)a1, (s32)a2) != 0) {
+                                        a0->unk174 = p;
+                                        p->unk74 = 1;
+                                        a0->unk4.i.hi.u = (u16)a2->x;
+                                        a0->unk8.i.hi.u = (u16)a2->y;
+                                        a0->unkC.i.hi.u = (u16)a2->z;
+                                        a0->unk16E = func_8014C918(a0, p->unk75) & 0xFF;
+                                        return 1;
+                                    }
                                 }
                             }
                         }
                     }
                 }
             }
-        }
-        p++;
-        q += 0x10C;
-        if ((u32)p < (u32)guess_g_BoxHitCenterX) {
-            goto loop;
-        }
+            p++;
+        } while ((u32)p < (u32)guess_g_BoxHitCenterX);
     }
     return 0;
+
+
+
+
 }

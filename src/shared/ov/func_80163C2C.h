@@ -32,7 +32,7 @@ void func_80163C2C(Ent_80164930_80164930 *param_1) {
     iVar4 = (Unkstruct_80126B58 *)param_1->unk4C.val;
     iVar3 = (Unkstruct_8001C9D0 *)param_1->unk20.val;
     ((void (*)(void))func_80164530)();
-    iVar3->head.unk10.w.unk14.u = (*(u16 *)(param_1->unk20.val + 0x14) + 0x71) & 0xfff;
+    iVar3->head.unk10.w.unk14.u = (param_1->unk20.h->unk10.w.unk14.u + 0x71) & 0xfff;
     ((void (*)(void *))func_80013F3C)(&buf);
     ((void (*)(void *, s32))func_800126C4)(&buf, param_1->unk60.s);
     ((void (*)(void *, s32))func_800123F0)(&buf, param_1->unk64.s);
@@ -42,8 +42,8 @@ void func_80163C2C(Ent_80164930_80164930 *param_1) {
     ((void (*)(void *, s32))func_800123F0)(&buf, iVar3->head.unk10.w.unk14.s);
     ((void (*)(void *, s32, s32, s32, void *))func_80163194)(param_1, 0, 0, 0x18000, &buf);
     ((void (*)(void *))guess_AddVelocityToPos_2)(param_1);
-    *(Blk16 *)((u8 *)iVar3 + 0x34) = *(Blk16 *)&buf;
-    *(Blk16 *)((u8 *)iVar3 + 0x44) = *(Blk16 *)&buf.m[2][2];
+    iVar3->unk34.coord = buf;
+    
     if (param_1->unk24.w.unk2C >= 0) {
         ((void (*)(void *, s32, s32, s32))func_80146DE8)(param_1, 0, 0, 0xc0000);
         ((void (*)(void *, s32))guess_SetWaitTimer_2)(param_1, 0x20);

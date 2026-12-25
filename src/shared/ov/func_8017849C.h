@@ -10,43 +10,43 @@ extern u16 D_801270C0;
 extern s16 aD801270C0_s __asm__("D_801270C0");
 extern s32 D_8011DB08;
 void func_8017849C(void) {
-    Unkstruct_801202A0 *p;   /* $s1 base */
-    register u8 *q __asm__("$16");   /* $s0 = base + 0x54 */  // !FAKE: pin $16 — NEEDED DIFFERS (P36 rung B headers1) wall:loop-iv
-    s32 i;   /* $s2 counter */
-    p = (u8 *)guess_g_ObjectTable;
+    Unkstruct_801202A0 *p;
+    s32 i;
+    p = (Unkstruct_801202A0 *)guess_g_ObjectTable;
     func_801787D4();
     i = 0;
     func_8012A908();
-    q = (u8 *)p + 0x54;
     do {
         if (p->unk0 != 0 &&
-            (aD801270C0_s == 1 || (*(u16 *)(q + 0x1E) & 0x1000) != 0)) {
-            register s32 tbl __asm__("$3"); register s32 c6c __asm__("$2");  // !FAKE: pin $3 — NEEDED DIFFERS; pin $2 — NEEDED DIFFERS (P36 rung B headers1) wall:loop-iv
-            func_8017869C((s32)p);
-            *(s32 *)(q - 0x1C) = *(s32 *)(q - 0x50);
-            c6c = *(u8 *)(q + 0x6C);
-            *(s32 *)(q - 0x18) = *(s32 *)(q - 0x4C);
+            (aD801270C0_s == 1 || (p->unk72 & 0x1000) != 0)) {
+            s32 tbl; s32 c6c;
+            func_8017869C(p);
+            p->unk38.w.w38 = p->unk4.val;
+            c6c = p->unkC0.u;
+            p->unk38.w.w3C = p->unk8.val;
             tbl = D_8011DB08;
-            *(s32 *)(q - 0x14) = *(s32 *)(q - 0x48);
-            if (c6c != 0 && *(u8 *)(q + 0x6D) != 0) {
-                func_80130D0C((s32)p);
+            p->unk38.w.w40 = p->unkC.val;
+            if (c6c != 0 && p->unkC1.u != 0) {
+                func_80130D0C(p);
             } else {
                 (*(void (**)(s32))(tbl + p->unk0 * 4))((s32)p);
             }
-            if (*(s32 *)(q - 0x34) != 0) {
-                *(s16 *)(*(s32 *)(q - 0x34) + 8) =
-                    *(u16 *)(q - 0x4E) + *(u16 *)(q - 0x4);
-                *(s16 *)(*(s32 *)(q - 0x34) + 10) =
-                    *(u16 *)(q - 0x4A) + *(u16 *)(q - 0x2);
-                *(s16 *)(*(s32 *)(q - 0x34) + 0xC) =
-                    *(u16 *)(q - 0x46) + *(u16 *)q;
+            if (p->unk20.val != 0) {
+                p->unk20.h->unk8.w.unk8.s = p->unk4.i.hi.u + p->unk50.w.unk50.u;
+                p->unk20.h->unk8.w.unkA.s = p->unk8.i.hi.u + p->unk50.w.unk52.u;
+                p->unk20.h->unk8.w.unkC.s = p->unkC.i.hi.u + p->unk50.w.unk54.u;
             }
         }
         i++;
-        q += 0x10C;
         p += 1;
     } while (i < 0x60);
     if (aD801270C0_s == 1) {
         func_8013E370();
     }
+
+
+
+
+
+
 }

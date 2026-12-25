@@ -22,7 +22,7 @@ void SHARED_FN(s32 a0, Rec_801AD1B8 *a1, s32 a2, void *a3)
 
     base = guess_g_ActiveCamera;
 
-    func_8012EC04(a0, a2, (s32 *)mtx1);
+    func_8012EC04(a0, a2, mtx1);
 
     guess_RotTransSVWithMatrix((s32)mtx1, (u8 *)a1 + 0x18, (s32)buf2);
 

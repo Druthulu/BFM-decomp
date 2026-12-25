@@ -8,24 +8,24 @@ extern s32 D_801152BC;
 s32 func_8014FA70(Unkstruct_80126B58 *a0) {
     s32 s1;
     s32 v0;
-    u8 in[8];
-    u8 out[8];
-    *(s16 *)(in + 0x0) = a0->unk88.u;
-    *(s16 *)(in + 0x2) = CAST_ALIAS(u16, (u8 *)a0, 0x8A);
-    *(s16 *)(in + 0x4) = CAST_ALIAS(u16, (u8 *)a0, 0x8C);
-    *(s16 *)(out + 0x0) = CAST_ALIAS(u16, (u8 *)a0, 0x6);
-    *(s16 *)(out + 0x2) = CAST_ALIAS(u16, (u8 *)a0, 0xA);
-    *(s16 *)(out + 0x4) = CAST_ALIAS(u16, (u8 *)a0, 0xE);
-    s1 = func_80133784(1, &in[0], (s32)&out[0]);
+    SVECTOR in;
+    Unkstruct_801343C4 out;
+    in.vx = a0->unk88.u;
+    in.vy = CAST_ALIAS(u16, (u8 *)a0, 0x8A);
+    in.vz = CAST_ALIAS(u16, (u8 *)a0, 0x8C);
+    out.unk0 = CAST_ALIAS(u16, (u8 *)a0, 0x6);
+    out.unk2 = CAST_ALIAS(u16, (u8 *)a0, 0xA);
+    out.unk4 = CAST_ALIAS(u16, (u8 *)a0, 0xE);
+    s1 = func_80133784(1, &in, (s32)&out);
     if (s1 != 0) {
-        CAST_ALIAS(s16, (u8 *)a0, 0x6) = *(u16 *)(out + 0x0);
-        CAST_ALIAS(s16, (u8 *)a0, 0xA) = *(u16 *)(out + 0x2);
-        a0->unkC.i.hi.s = *(u16 *)(out + 0x4);
-        v0 = *(u8 *)(out + 0x6);
+        CAST_ALIAS(s16, (u8 *)a0, 0x6) = out.unk0;
+        CAST_ALIAS(s16, (u8 *)a0, 0xA) = out.unk2;
+        a0->unkC.i.hi.s = out.unk4;
+        v0 = out.unk6.b;
         if (v0 != 0) {
             a0->unk16C = v0;
         }
-        a0->unk16E = *(u16 *)(out + 0x6) >> 13;
+        a0->unk16E = out.unk6.u >> 13;
         if (a0->unk16C == 0x1D) {
             if ((guess_TestGameFlag(0x21) & 0xFF) == 0) {
                 s1 &= ~0x2000;
@@ -36,7 +36,7 @@ s32 func_8014FA70(Unkstruct_80126B58 *a0) {
         }
         return s1;
     }
-    v0 = *(u8 *)(out + 0x6);
+    v0 = out.unk6.b;
     if (v0 != 0) {
         a0->unk16C = v0;
     }

@@ -11,7 +11,7 @@ void func_8016C188(s32 param)
     s32 t34;
 
     extern void func_80015954(SVECTOR *a0, s32 a1);
-    extern s32 guess_FadeOutColorPair(s32 a0, s32 a1, s32 a2, Poly12Obj *a3);
+    extern s32 guess_FadeOutColorPair(s32 a0, u16 *a1, u16 *a2, Poly12Obj *a3);
     extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
     extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
     extern void guess_BuildCircle12Points(void *, unsigned short);

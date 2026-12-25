@@ -380,7 +380,7 @@ extern s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3);
 extern void func_8014A1B0(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_8014A048(Unkstruct_80126B58 *param_1);
 extern u16 guess_RollActorEventValue(u16 a0);
-extern s32 guess_PostActorEvent(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4);
+extern s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s16 *a3, s32 a4);
 extern void func_8015D4B4(s16 *a0);
 extern void func_8014A218(void);
 extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
@@ -839,8 +839,8 @@ extern s32 func_801536DC(s32 param_1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 func_80153978(s32 a0, u16 *src);
 extern s32 func_80133784(s32 a0, SVECTOR *src, SVECTOR *dst);
-extern s32 func_801539F8(s32 a0, void *a1);
-extern s32 func_801539F8(s32 a0, void * a1);
+extern s32 func_801539F8(Unkstruct_80126B58 *a0, void *a1);
+extern s32 func_801539F8(Unkstruct_80126B58 *a0, void * a1);
 extern s32 func_8016DA04(s32 a0);
 extern s32 func_80153BD8(void *a0);
 extern s32 func_80153BF0(s32 a0);
@@ -1668,7 +1668,7 @@ extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, Pai
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern void func_80166438(Unkstruct_8011D030 *a0);
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern void guess_AddVelocityToPos_4(void *a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_80188E44[])(void);
@@ -1824,7 +1824,7 @@ extern void func_8016BFD0(s32 a0, s32 a1, s32 a2, s32 a3, void *a4);
 extern s32 D_801A9BE8;
 extern void (*D_801890FC[])(void);
 extern void func_8016C14C(void *a0);
-extern s32 guess_FadeOutColorPair(s32 a0, s32 a1, s32 a2, Poly12Obj *a3);
+extern s32 guess_FadeOutColorPair(s32 a0, u16 *a1, u16 *a2, Poly12Obj *a3);
 extern u8 D_801A9C64[];
 extern u8 D_801A9C6C[];
 extern u8 D_801A9C1C[];
@@ -2505,7 +2505,7 @@ extern void func_80178608(void);
 extern void func_80178744(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80178840(int param_1);
 extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_801788B8(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_801789AC(Unkstruct_801202A0 *arg0);
@@ -3118,7 +3118,7 @@ void func_8017F0D4(void) {
 
 
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
-extern void func_8012A094(s32 a0);
+extern void func_8012A094(Unkstruct_80126948 *a0);
 extern void func_8017F2C8(void *a0);
 
 void func_8017F0FC(void) {
@@ -3157,7 +3157,7 @@ void func_8017F194(void) {
     extern s16 guess_g_MainCameraRefOffsetTargetZ; // Names ledger: config/names.tsv guess_g_MainCameraRefOffsetTargetZ
     extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
     extern void guess_SetMainCameraHandler(s32 a, s32 b);
-    extern void func_8012A094(s32 a0);
+    extern void func_8012A094(Unkstruct_80126948 *a0);
     extern void func_8017F2C8(void *a0);
 
     D_80126954 = 0x190;
@@ -3176,7 +3176,7 @@ void func_8017F194(void) {
 
 
 extern void guess_SetMainCameraHandler(s32 a, s32 b);
-extern void func_8012A094(s32 a0);
+extern void func_8012A094(Unkstruct_80126948 *a0);
 extern void func_8017F2C8(void *a0);
 
 void func_8017F230(void) {

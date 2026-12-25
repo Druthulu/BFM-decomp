@@ -84,7 +84,7 @@ extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
 extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern void func_80128FAC(u16 *arg0);
 extern s16 D_8011DB2C;
 extern s16 D_8011DB30;
@@ -152,7 +152,7 @@ extern s16 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_Ca
 extern s16 D_80126942;
 extern s16 D_80126944;
 extern void *memcpy(void *, const void *, unsigned int);
-extern void func_8012A094(s32 a0);
+extern void func_8012A094(Unkstruct_80126948 *a0);
 extern void func_8012A100(s8 a0);
 extern void func_8012A0E0(void);
 extern s32 D_80120204;
@@ -373,7 +373,7 @@ extern s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
 extern void func_8012E8C4(Unkstruct_801202A0 *a0);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void func_8012EA90(Unkstruct_801202A0 *param_1, s32 param_2, MATRIX *param_3);
 extern void func_8012EC04(Unkstruct_801202A0 *param_1, s32 param_2, MATRIX *param_3);
 extern s32 func_8002A4FC(s32 a0);
@@ -1298,7 +1298,7 @@ extern s32 func_80149E94(Unkstruct_80126B58 *arg0);
 extern void func_80149FA8(void);
 extern s32 func_80149FB0(s32 a0);
 extern u16 guess_RollActorEventValue(u16 a0);
-extern s32 guess_PostActorEvent(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4);
+extern s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s16 *a3, s32 a4);
 extern void func_8014A1B0(Unkstruct_80126B58 *a0, s32 a1);
 extern void func_8015D4B4(s16 *a0);
 extern void func_8014A218(void);
@@ -1715,8 +1715,8 @@ extern s32 func_801536DC(s32 param_1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 func_80153978(s32 a0, u16 *src);
 extern s32 func_80133784(s32 a0, SVECTOR *src, SVECTOR *dst);
-extern s32 func_801539F8(s32 a0, void *a1);
-extern s32 func_801539F8(s32 a0, void * a1);
+extern s32 func_801539F8(Unkstruct_80126B58 *a0, void *a1);
+extern s32 func_801539F8(Unkstruct_80126B58 *a0, void * a1);
 extern s32 func_8016DA04(s32 a0);
 extern s32 func_80153BD8(void *a0);
 extern s32 func_80153BF0(s32 a0);
@@ -5136,7 +5136,7 @@ void func_80163EC8(s32 param_1)
     extern u8 func_801656D0(void *a0, s32 a1);
     extern s32 func_80012F74(s32 a0, s32 a1, s32 a2, s32 a3);
     extern void guess_CopyVec3HighHalves(HiLo32 *a0, SVECTOR *a1);
-    extern s32 guess_PostActorEvent(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4);
+    extern s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s16 *a3, s32 a4);
     Blk8 in;
     u16 out[4];
     s16 buf[4];
@@ -5970,7 +5970,7 @@ void func_801663FC(void *a0) {
 #include "../shared/ov/func_80166438.h"
 
 
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern void guess_AddVelocityToPos_4(void *a0);
 #include "../shared/ov/func_801665B4.h"
@@ -7375,7 +7375,7 @@ void func_80169BBC(s32 arg0) {
 }
 
 
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern Unkstruct_8011D030 *guess_SpawnSmallObject(s32 a0, void *a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 #include "../shared/ov/func_80169E44.h"
@@ -7425,7 +7425,7 @@ void func_80169F3C(int param_1)
 }
 
 
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 #define SHARED_FN guess_StepPairSequenceAndFree
 #include "../shared/multi/cls_5d5ada925fc2.h"

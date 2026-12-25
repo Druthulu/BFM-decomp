@@ -31,6 +31,6 @@ void func_80175308(void) { extern s16 aHudHpPanelX_s __asm__("guess_g_HudHpPanel
         s16 *q = &guess_g_DoubleBufferIndex;
         func_801757A0(*q);
         func_800596F4(0);
-        func_801757A0((s16)(*(u16 *)q ^ 1));
+        func_801757A0((s16)((u16)*q ^ 1));
     }
 }

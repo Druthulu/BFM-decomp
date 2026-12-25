@@ -5,11 +5,11 @@
  * Names ledger: config/names.tsv guess_RelocateHeaderOffsets */
 void guess_RelocateHeaderOffsets(Map_80133AB0 *a0) {
     if (((s32)a0->cells) == 0x20) {
-        *(s32*)((u8 *)a0 + 0x8) = (u8 *)a0 + 0x20;
-        *(s32*)((u8 *)a0 + 0xC) += (s32)a0;
-        *(s32*)((u8 *)a0 + 0x10) += (s32)a0;
-        *(s32*)((u8 *)a0 + 0x14) += (s32)a0;
-        *(s32*)((u8 *)a0 + 0x18) += (s32)a0;
-        *(s32*)((u8 *)a0 + 0x1C) += (s32)a0;
+        a0->cells = (u16 *)(a0 + 1);
+        a0->p0C = (void *)((s32)a0->p0C + (s32)a0);
+        a0->p10 = (void *)((s32)a0->p10 + (s32)a0);
+        a0->p14 = (void *)((s32)a0->p14 + (s32)a0);
+        a0->p18 = (void *)((s32)a0->p18 + (s32)a0);
+        a0->p1C = (void *)((s32)a0->p1C + (s32)a0);
     }
 }

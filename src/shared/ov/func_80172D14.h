@@ -7,7 +7,7 @@ extern SVECTOR D_80126B30;
 void func_80172D14(u8 * a0)
 {
     if (func_80171AB0(a0, &D_80126B30) == 0) {
-        func_80171A1C((u8 *)a0);
+        func_80171A1C(a0);
         func_80174650(a0);
     }
 }

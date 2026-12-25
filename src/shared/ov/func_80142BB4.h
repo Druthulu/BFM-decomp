@@ -21,10 +21,10 @@ void func_80142BB4(s32 * param_1, s32 param_2, s32 param_3)
   else
     if ((param_2 != 0) || ((*((s16 *) (new_var + 0x100))) == 0))
   {
- do { guess_FreeActor(new_var = (void *) new_var); } while (0);
+ do { guess_FreeActor(new_var); } while (0);
   }
   else
   {
-    ((void (*)(void *)) func_8012C098)((void *) new_var);
+    ((void (*)(void *)) func_8012C098)(new_var);
   }
 }

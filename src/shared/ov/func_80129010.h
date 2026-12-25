@@ -16,7 +16,7 @@ void func_80129010(void) {
     do {
         idx = s1->unk0;
         if (idx != 0) {
-            fp = (void (*)(void *))(*(s32 *)((idx << 2) + (D_80126AEC[0])));
+            fp = ((void (**)(void *))D_80126AEC[0])[idx];
             fp(s1);
             if (s1->unk20.val != 0) {
                 s1->unk20.h->unk8.w.unk8.s = s1->unk4.i.hi.u;

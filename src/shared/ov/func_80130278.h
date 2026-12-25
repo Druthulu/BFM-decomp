@@ -7,7 +7,7 @@ void func_80130278(Unkstruct_801202A0 *arg0) {
     flag = 0;
     arg0->unkC1.u = 0xB;
     if (arg0->unkC4 & 1) {
-        func_80131E00((Unkstruct_801202A0 *)arg0, 0xE);
+        func_80131E00(arg0, 0xE);
         return;
     }
     if (arg0->unkB4.s & 0x800) {
@@ -18,6 +18,6 @@ void func_80130278(Unkstruct_801202A0 *arg0) {
         flag = 1;
     }
     if (flag == 0) {
-        func_80131E00((Unkstruct_801202A0 *)arg0, 6);
+        func_80131E00(arg0, 6);
     }
 }

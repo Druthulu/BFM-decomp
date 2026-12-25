@@ -99,7 +99,7 @@ void func_801EF5E4(u8 * a0)
 }
 
 
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *, s32);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *, SVECTOR *);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *);
 extern void func_80187344(Unkstruct_801202A0 *);
 extern s32 guess_TestGameFlag(s32);
@@ -152,7 +152,7 @@ void func_801EF6B0(Unkstruct_801202A0 *a0) {
 }
 
 
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *, s32);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *, SVECTOR *);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *);
 extern void func_80187344(Unkstruct_801202A0 *);
 extern s32 guess_TestGameFlag(s32);

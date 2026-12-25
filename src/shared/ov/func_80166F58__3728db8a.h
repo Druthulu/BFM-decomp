@@ -28,7 +28,7 @@ void func_80166F58(s32 param_1, s32 param_2, s32 param_3, s32 param_4)
         if (((s32)puVar1 != ((unsigned short *)param_1)) &&
             ((unsigned int)puVar1->unk0 == p2 || (unsigned int)puVar1->unk0 == p3) &&
             (!eq ||
-             puVar1->unk2C.val.s == *(int *)(((unsigned short *)param_1) + 0x16))) {
+             puVar1->unk2C.val.s == ((Unkstruct_8011D030 *)param_1)->unk2C.val.s)) {
             ((void(*)(void *))guess_FreeSmallObject)(puVar1);
         }
         iVar2 = iVar2 + 1;

@@ -4661,7 +4661,7 @@ extern s32 D_801B02B8[];
 extern void func_801A5B5C(Unkstruct_801202A0 *arg0);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
 extern int rand(void);
-extern s32 guess_StepPairSequence(RenderHead *a0, s32 *a1);
+extern s32 guess_StepPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1);
 
 void func_801A70D0(Unkstruct_801202A0 *arg0) {
     s32 s1;
@@ -6273,7 +6273,7 @@ void func_801A94A0(Unkstruct_801202A0 *s1)
 
 #include "common.h"
 
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void func_801A9810(Unkstruct_801202A0 *a0);
 extern void func_801A9908(void *a0, s32 a1);
@@ -8028,7 +8028,7 @@ void func_801ABDA4(Unkstruct_801202A0 *a0) {
 #include "common.h"
 
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern void func_801A9270(Unkstruct_801202A0 *a0);
 extern void func_801A9378(void *a0);
 extern Unkstruct_8011DB30 *func_801A93F4(Unkstruct_801202A0 *a0);
@@ -8080,7 +8080,7 @@ void func_801ABEE0(void *a0) {
 }
 
 
-extern s32 guess_StepPairSequence(RenderHead *a0, s32 *a1);
+extern s32 guess_StepPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern Unkstruct_8011DB30 *func_801A9454(Unkstruct_801202A0 *, s32);
 extern void guess_ZeroMemory(void *a0, s32 a1);
@@ -8119,7 +8119,7 @@ void func_801ABFF8(Unkstruct_801202A0 *arg0) {
 
 #include "common.h"
 
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
 extern void guess_ZeroMemory(void *a0, s32 a1);
 extern void guess_FreeActor(void *a0);
@@ -8171,7 +8171,7 @@ void func_801AC150(Unkstruct_8011DB30 *a0) {
 }
 
 
-extern s32 guess_StepPairSequence(RenderHead *a0, s32 *a1);
+extern s32 guess_StepPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1);
 
 void func_801AC234(Unkstruct_8011DB30 *a0)
 {
@@ -8251,7 +8251,7 @@ void func_801AC29C(void *a0) {
 
 #include "common.h"
 
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern void func_801A9908(void *a0, s32 a1);
 extern void func_801A9954(void *a0);
 extern u16 D_801B070C[];

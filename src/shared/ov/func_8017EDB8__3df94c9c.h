@@ -12,7 +12,7 @@ void func_8017EDB8(void) {
     extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
     extern void func_8017EF10(Unkstruct_80126948 *);
     extern void guess_SetMainCameraHandler(s32, s32);
-    extern void func_8012A094(s32);
+    extern void func_8012A094(Unkstruct_80126948 *);
 
     D_80126954 = 0x1F4;
     D_8012695C = 0x384;

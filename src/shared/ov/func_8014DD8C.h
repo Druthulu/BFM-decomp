@@ -12,41 +12,41 @@ s32 func_8014DD8C(Unkstruct_80126B58 *arg0, Vec3s *arg1, Vec3s *arg2) {
     s16 temp_v0;
     s16 temp_v1;
     s32 temp_a1;
-    s8 *var_s2;
-    s8 *var_s3;
-    __asm__ __volatile__("" :: "r"(((void *)arg0)));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B headers1) wall:greg-priority
+    Unkstruct_801202A0 *p;
+
     temp_v0 = (u16)arg2->x - (u16)arg1->x;
     temp_v1 = (u16)arg2->z - (u16)arg1->z;
     if (((temp_v0 | temp_v1) << 0x10) != 0) {
-        var_s3 = (s8 *) guess_g_ObjectTable;
-        if (var_s3 < var_s3 + 0x6480) {
-            var_s2 = var_s3 + 0xE;
-            __asm__ __volatile__("" :: "r"(var_s2));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B headers1) wall:greg-priority
-loop_3:
-            if (M2C_FIELD(var_s3, u16 *, 0) != 0) {
-                temp_a1 = M2C_FIELD(var_s2, s32 *, 0x4A);
-                if ((temp_a1 != 0) && (M2C_FIELD(var_s2, u16 *, 0x4E) & 0x1000) && (func_80135A4C(M2C_FIELD(var_s2, s32 *, 0x12), temp_a1, (s32 *)arg1, (s32)arg2) != 0)) {
-                    temp_s1 = M2C_FIELD(var_s2, u16 *, -8) - arg0->unk4.i.hi.u;
-                    temp_s0 = M2C_FIELD(var_s2, u16 *, 0) - arg0->unkC.i.hi.u;
-                    temp_s0_2 = (s16) ratan2(temp_v1, temp_v0);
-                    if ((s16) func_80012A60(temp_s0_2, (s16) ratan2(temp_s0, temp_s1)) < 0x400) {
-                        M2C_FIELD(((void *)arg0), s8 **, 0x170) = var_s3;
-                        arg0->unk4.i.hi.u = (u16) (u16)arg2->x;
-                        arg0->unk8.i.hi.s = (s16) ((u16)arg2->y + 0x10);
-                        arg0->unkC.i.hi.u = (u16) (u16)arg2->z;
-                        return 1;
+        p = (Unkstruct_801202A0 *)guess_g_ObjectTable;
+        if (p < p + 96) {
+            do {
+                if (p->unk0 != 0) {
+                    temp_a1 = p->unk58.s;
+                    if ((temp_a1 != 0) && (p->unk5C.h.unk5C.u & 0x1000) && (func_80135A4C(p->unk20.val, temp_a1, (s32 *)arg1, (s32)arg2) != 0)) {
+                        temp_s1 = p->unk4.i.hi.u - arg0->unk4.i.hi.u;
+                        temp_s0 = p->unkC.i.hi.u - arg0->unkC.i.hi.u;
+                        temp_s0_2 = (s16) ratan2(temp_v1, temp_v0);
+                        if ((s16) func_80012A60(temp_s0_2, (s16) ratan2(temp_s0, temp_s1)) < 0x400) {
+                            arg0->unk170 = p;
+                            arg0->unk4.i.hi.u = (u16) (u16)arg2->x;
+                            arg0->unk8.i.hi.s = (s16) ((u16)arg2->y + 0x10);
+                            arg0->unkC.i.hi.u = (u16) (u16)arg2->z;
+                            return 1;
+                        }
                     }
                 }
-            }
-            var_s3 += 0x10C;
-            var_s2 += 0x10C;
-            if ((u32) var_s3 >= (u32) guess_g_BoxHitCenterX) {
-                goto block_10;
-            }
-            goto loop_3;
+                p++;
+            } while ((u32) p < (u32) guess_g_BoxHitCenterX);
         }
-        return 0;
     }
-block_10:
     return 0;
+
+
+
+
+
+
+
+
+
 }

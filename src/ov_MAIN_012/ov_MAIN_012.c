@@ -1037,7 +1037,7 @@ s32 func_8012C890(s32 a0, Unkstruct_801202A0 *a1, Unkstruct_801202A0 *a2) {
     {
         u16 *pc;
         pc = &(D_801270C4[0]);
-        dst->unk36.u = *(u16 *)pc;
+        dst->unk36.u = *pc;
         count = *(volatile u16 *)pc + 1;
         *pc = count;
         if (count == 0) {

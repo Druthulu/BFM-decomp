@@ -147,7 +147,7 @@ void func_801E29EC(void) {
 
 
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
-extern void func_8012A094(s32 a0);
+extern void func_8012A094(Unkstruct_80126948 *a0);
 extern void func_801E2AB8(Unkstruct_80126948 *a0);
 
 #include "../shared/slot_801E25E8/func_801E29F4.h"

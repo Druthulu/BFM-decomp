@@ -8,7 +8,7 @@ void func_80131E7C(Unkstruct_801202A0 *a0) {
     if (a0->unkB4.s & 0x40000) {
         if (func_8012E470(a0)) {
             func_8012E4C8(a0);
-            func_80131E00((Unkstruct_801202A0 *)a0, 1);
+            func_80131E00(a0, 1);
         }
     }
     KR_AS(s32, guess_CallActorEventHandler)(a0, 0x3A);

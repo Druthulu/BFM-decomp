@@ -10,7 +10,7 @@ void func_8016FD08(Unkstruct_80126B58 *s0) {
         guess_ClearMoveVector((s32)s0);
         s0->unkAC.u = s0->unkAC.u | 0x40;
         s0->unkAA.u = s0->unkAA.u | 0x40;
-        p = (s32 *)&D_8011F738;
+        p = &D_8011F738;
         if ((*p = *p - 1) == 0) {
             func_80171990(s0);
         }

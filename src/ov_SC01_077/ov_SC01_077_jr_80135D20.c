@@ -161,7 +161,7 @@ extern s32 guess_AllocRenderWorkRecord(s32 a0);
 extern void func_80128D60(s32 a0, PairSeqCur_80128D60 *a1, s32 *a2);
 extern s32 func_80128DB4(s32 a0, PairSeqCur_80128D60 *a1);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 M2C_UNK func_8001534C(M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_800153CC(M2C_UNK, u16, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 extern M2C_UNK D_801D7F94;
@@ -228,7 +228,7 @@ extern s16 D_80126942;
 extern s16 D_80126944;
 extern s32 func_8012A048(Unkstruct_80126948 *a0, s32 a1, u8 a2);
 extern void *memcpy(void *, const void *, unsigned int);
-extern void func_8012A094(s32 a0);
+extern void func_8012A094(Unkstruct_80126948 *a0);
 extern void func_8012A100(s8 a0);
 extern void func_8012A0E0(void);
 extern s8 D_801150D6;
@@ -463,7 +463,7 @@ extern s32 func_8012E778(Unkstruct_801202A0 *param_1, int param_2);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_HideObjectModel(Unkstruct_801202A0 *a0);
 extern void func_8012E8C4(Unkstruct_801202A0 *a0);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void func_8016AA50(Unkstruct_801202A0 *param_1, s32 param_2);
 extern s32 guess_RespawnSmallObjectType1E(Unkstruct_801202A0 *a0);
 extern void guess_StartPadVibration(void *);

@@ -6,7 +6,7 @@ extern void func_8012AAAC(Unkstruct_801202A0 *arg0);
  * Names ledger: config/names.tsv guess_StartActorSequence */
 void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1)
 {
-    *(s32 *)((u8 *)a0 + 0x90) = a1;
+    a0->unk90 = a1;
     a0->unk94.s = 0;
     a0->unk9C = 0;
     a0->unk9A = 0;

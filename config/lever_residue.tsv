@@ -1140,12 +1140,10 @@ src/shared/ov/func_80145C54.h	func_80145C54	pin	T11 crack G08	delever_search --t
 src/shared/ov/func_80146750.h	func_80146750	pin	T11 crack W48x	delever_search --try best 2/260; T11 wall cse-copy-canonical	singleton(pin) wall:cse-copy-merge
 src/shared/ov/func_8014680C.h	func_8014680C	pin	delever B headers1	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:cse-const-addr
 src/shared/ov/func_801468C8.h	func_801468C8	pin	T11 crack G08	delever_search --try best 2/599	singleton(pin) wall:sched1-order
-src/shared/ov/func_80146AFC.h	func_80146AFC	pin	delever B t8_hdr1	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:loop-iv
 src/shared/ov/func_80148824.h	func_80148824	pin	delever B headers1	oracle DIFFERS on removal; T7 SCRATCH (written before read); 3.43 T4 probe: first rtl, survives combine	scratch-pin($4-$7) wall:expand-hardreg-var
 src/shared/ov/func_801497A8.h	func_801497A8	launder	T11 crack W01	delever_search --try best 14/6	singleton(launder) wall:cse-const-addr
 src/shared/ov/func_8014A59C.h	func_8014A59C	barrier	T11 crack G21	delever_search --try best 5/36	singleton(barrier) wall:dbr-delay-fill
 src/shared/ov/func_8014C308.h	func_8014C308	pin	T11 crack G08b	delever_search --try best 4/36	singleton(pin) wall:cse-const-fold
-src/shared/ov/func_8014DD8C.h	func_8014DD8C	keepalive	T11 crack W06	delever_search --try best 11/20; T11 wall greg-pri-refs	singleton(keepalive) wall:greg-priority
 src/shared/ov/func_8014DF94.h	func_8014DF94	barrier	T11 crack G21	delever_search --try best 2/60; T11 wall flow-dead-store	singleton(barrier) wall:flow-unused-result
 src/shared/ov/func_8014E048.h	func_8014E048	instruction	T11 parked (instruction)	delever B headers1 (no lever-free attempt)	singleton(instruction) wall:no-c-spelling
 src/shared/ov/func_8014E048.h	func_8014E048	keepalive	T11 parked (instruction)	delever B headers1 (no lever-free attempt)	singleton(keepalive) wall:no-c-spelling
@@ -1169,7 +1167,6 @@ src/shared/ov/func_80177EA4.h	func_80177EA4	launder	T11 crack RM3x	delever_searc
 src/shared/ov/func_80177EA4.h	func_80177EA4	pin	delever B headers1	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:loop-const-hoist
 src/shared/ov/func_80177F84.h	func_80177F84	pin	delever B headers1	oracle DIFFERS on removal; T7 SCRATCH (written before read); 3.43 T4 probe: first rtl, survives combine (+loop giv)	scratch-pin($4-$7) wall:expand-hardreg-var
 src/shared/ov/func_80178004.h	func_80178004	pin	delever B headers1	oracle DIFFERS on removal; T7 SCRATCH (written before read); T20 predictor	scratch-pin($4-$7) wall:cse-copy-merge
-src/shared/ov/func_8017849C.h	func_8017849C	pin	T11 crack G08b	delever_search --try best 35/135; T11 wall loop-extra-iv	singleton(pin) wall:loop-iv
 src/shared/ov/func_8017C730__tc0f85567.h	func_8017C730	keepalive	T11 crack W05	delever_search --try best 99/2	singleton(keepalive) wall:flow-unused-result
 src/shared/ov/func_8017E98C__94ae7b9b.h	func_8017E98C	pin	T11 crack P1x	delever_search --try best 1/90	singleton(pin) wall:sched1-argcopy-hoist
 src/shared/ov/func_8017ED5C__d800c6d0.h	func_8017ED5C	barrier	T11 crack W03	delever_search --try best 4/66; T11 wall greg-const-ptr-priority	singleton(barrier) wall:greg-priority

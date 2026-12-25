@@ -378,7 +378,7 @@ extern s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3);
 extern void func_8014A1B0(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_8014A048(Unkstruct_80126B58 *param_1);
 extern u16 guess_RollActorEventValue(u16 a0);
-extern s32 guess_PostActorEvent(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4);
+extern s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s16 *a3, s32 a4);
 extern void func_8015D4B4(s16 *a0);
 extern void func_8014A218(void);
 extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
@@ -835,8 +835,8 @@ extern s32 func_801536DC(s32 param_1);
 extern void func_800139C8(s32 a0, void *a1, void *a2);
 extern s32 func_80153978(s32 a0, u16 *src);
 extern s32 func_80133784(s32 a0, SVECTOR *src, SVECTOR *dst);
-extern s32 func_801539F8(s32 a0, void *a1);
-extern s32 func_801539F8(s32 a0, void * a1);
+extern s32 func_801539F8(Unkstruct_80126B58 *a0, void *a1);
+extern s32 func_801539F8(Unkstruct_80126B58 *a0, void * a1);
 extern s32 func_8016DA04(s32 a0);
 extern s32 func_80153BD8(void *a0);
 extern s32 func_80153BF0(s32 a0);
@@ -1660,7 +1660,7 @@ extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, Pai
 extern void func_801665B4(s32 *a0);
 extern s32 guess_FreeSmallObject(Unkstruct_8011D030 *a0);
 extern void func_80166438(Unkstruct_8011D030 *a0);
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern void guess_AddVelocityToPos_4(void *a0);
 extern void func_801665B4(s32 *a0);
 extern void (*D_801904BC[])(void);
@@ -1816,7 +1816,7 @@ extern void func_8016BFD0(s32 a0, s32 a1, s32 a2, s32 a3, void *a4);
 extern s32 D_801EDA10;
 extern void (*D_80190774[])(void);
 extern void func_8016C14C(void *a0);
-extern s32 guess_FadeOutColorPair(s32 a0, s32 a1, s32 a2, Poly12Obj *a3);
+extern s32 guess_FadeOutColorPair(s32 a0, u16 *a1, u16 *a2, Poly12Obj *a3);
 extern u8 D_801EDA8C[];
 extern u8 D_801EDA94[];
 extern u8 D_801EDA44[];
@@ -2496,7 +2496,7 @@ extern void func_80178608(void);
 extern void func_80178744(Unkstruct_801202A0 *a0, s32 a1);
 extern void func_80178840(int param_1);
 extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void guess_UpdateActorModelMatrix(Unkstruct_801202A0 *a0);
 extern s32 func_801788B8(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_801789AC(Unkstruct_801202A0 *arg0);
@@ -4507,7 +4507,7 @@ extern void func_8016F0E4(Unkstruct_80126B58 *p);
 
 
 extern void guess_SetMainCameraHandler(s32 a, s32 b);
-extern void func_8012A094(s32 a0);
+extern void func_8012A094(Unkstruct_80126948 *a0);
 extern void func_8017E9E0(void *a0);
 
 
@@ -5643,7 +5643,7 @@ extern void func_8017F13C(void);
 
 
 extern u8 D_80191904[];
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 
     void func_801801E0(s32 a0) {
         ((Unkstruct_801202A0 *)a0)->unk2.s = 1;
@@ -5726,7 +5726,7 @@ void func_80180224(u8 *arg0)
 
 
 extern void guess_ZeroMemory(void *a0, s32 a1);
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern void guess_ApplyAccelAndVelocity(Unkstruct_801202A0 *a0);
 extern void guess_FreeActor(Unkstruct_801202A0 *a0);
 extern s32 guess_TickWaitTimer(Unkstruct_801202A0 *a0);
@@ -5747,7 +5747,7 @@ extern void func_8012B414(Unkstruct_801202A0 *a0);
     extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
     extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
     extern void func_8001D0E8(Unkstruct_8001C9D0 *a0, s32 a1, s32 a2);
-    extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+    extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
     extern s32 D_801BECE0[];
     extern s32 D_80191938[];
     void func_80180410(s32 a0) {
@@ -5775,7 +5775,7 @@ extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
 extern void func_8001C810(Unkstruct_8001C9D0 *a0, s32 *a1);
 extern void func_8001D0E8(Unkstruct_8001C9D0 *a0, s32 a1, s32 a2);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern s32 D_801BE978[];
 extern s32 D_80191948[];
 
@@ -5804,7 +5804,7 @@ extern s32 D_801BEE78[];
 extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(Unkstruct_801202A0 *a0);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 
 void func_80180574(a0)
 s32 a0;
@@ -6107,7 +6107,7 @@ void func_80180B1C(s32 a0) {
  * five-call entry chain. Sibling style copied from func_80180164
  * in the same TU (cookbook §71). */
 
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80187750(s32);
@@ -6891,7 +6891,7 @@ extern void func_80178BF8(void);
 
 void func_80181C38(void *arg0)
 {
-    extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+    extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
     extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern void func_80187750(s32);
@@ -6912,7 +6912,7 @@ void func_80181C38(void *arg0)
 
 
 
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80187750(s32 a0);
@@ -6930,7 +6930,7 @@ void func_80181CAC(void *a0) {
 }
 
 
-    extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+    extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
     extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern void func_80187750(s32);
@@ -6969,7 +6969,7 @@ extern void func_80187778(Unkstruct_801202A0 *a0, s32 a1);
 extern s32 func_801788B8(Unkstruct_801202A0 *arg0, s32 arg1);
 extern s32 func_801877C0(s32 a0);
 extern s32 func_8018766C(s32 arg0, s32 arg1);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80187750(s32 a0);
@@ -7043,7 +7043,7 @@ extern short D_80191CAC;
 extern short D_801C3890;
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void func_80178CBC(Unkstruct_801202A0 *, s32);
 
 void func_80181F10(void *a0) {
@@ -7228,7 +7228,7 @@ void func_80182254(void *arg0) {
 
 extern int func_80178970(void);
 extern void func_80178D18(void);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80187750(s32);
@@ -7360,7 +7360,7 @@ extern s32 D_80191D74;
 extern short D_801CAA80;
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void func_80182898(void);
 extern void func_80187750(s32);
 
@@ -7537,7 +7537,7 @@ void func_801828B0(void) {
 
 
 
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80178CBC(Unkstruct_801202A0 *, s32);
@@ -7627,7 +7627,7 @@ extern s32 D_80191D74;
 extern short D_801CAA80;
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void func_80178D18(void);
 extern void func_80182898(void);
 extern void func_80187750(s32);
@@ -7635,7 +7635,7 @@ extern void func_80187750(s32);
 void func_80182A74(a0)
 void *a0;
 {
-    extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+    extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
     extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern void func_80187750(s32 a0);
@@ -7764,7 +7764,7 @@ void func_80182CC4(void *arg0) {
 extern s32 func_8018727C(void *a0, void *a1);
 extern void func_80182860(void);
 extern s32 func_8018766C(s32 arg0, s32 arg1);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80187750(s32 a0);
@@ -7821,7 +7821,7 @@ extern void func_80172710(void);
 
 
 
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80187750(s32);
@@ -7845,7 +7845,7 @@ void func_80182E70(void *arg0) {
 
 
 
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80187750(s32 a0);
@@ -7995,7 +7995,7 @@ s32 func_80182F3C(s32 a0) {
 }
 
 
-    extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+    extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
     extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern void func_80187750(s32);
@@ -8094,7 +8094,7 @@ extern short D_80191E40;
 extern short D_801C3890;
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void func_80178CBC(Unkstruct_801202A0 *, s32);
 
 void func_80183378(void *a0) {
@@ -8271,7 +8271,7 @@ void func_801836BC(s32 *a0) {
 
 extern int func_80178970(void);
 extern void func_80178D18(void);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80187750(s32);
@@ -8372,7 +8372,7 @@ void func_801838E8(void *arg0) {
 
 
 
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80187750(s32);
@@ -8396,7 +8396,7 @@ void func_80183948(void *arg0) {
 
 
 
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80187750(s32 a0);
@@ -8414,7 +8414,7 @@ void func_801839BC(void *a0) {
 }
 
 
-    extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+    extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
     extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern void func_80187750(s32);
@@ -8463,7 +8463,7 @@ void func_80183AFC(void) {
 
 
 
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80178CBC(Unkstruct_801202A0 *, s32);
@@ -8561,7 +8561,7 @@ void func_80183CC8(void *arg0) {
 
 extern int func_80178970(void);
 extern void func_80178D18(void);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80187750(s32);
@@ -8611,7 +8611,7 @@ void func_80183E14(void *a0) {
     extern void func_80183AC4(void);
     extern void func_80183AFC(void);
     extern s32 func_8018766C(s32 arg0, s32 arg1);
-    extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+    extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
     extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
     extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
     extern void func_80187750(s32);
@@ -8671,7 +8671,7 @@ void func_80183F58(void *arg0) {
 extern short D_80192434[0];
 extern short D_801C37E8;
 extern u8 D_801B9464[];
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80187750(s32);
@@ -9083,7 +9083,7 @@ extern s32 func_8012E57C(s32 a0, s32 a1);
  * five-call entry chain. Sibling style copied from func_80180164
  * in the same TU (cookbook §71). */
 
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern void guess_ShowObjectModel(Unkstruct_801202A0 *a0);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void * a1);
 extern void func_80187750(s32);

@@ -61,7 +61,7 @@ extern void func_801E4F6C(void);
 extern void func_801E4F8C(u32 arg0);
 extern void func_801E4FF4(void);
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
-extern void func_8012A094(s32 a0);
+extern void func_8012A094(Unkstruct_80126948 *a0);
 extern void func_801E50C0(Unkstruct_80126948 *a0);
 extern void func_801E4FFC(void);
 extern void func_801E5124(Unkstruct_80126948 *param_1, s16 *param_2);
@@ -300,7 +300,7 @@ extern void func_801E4F6C(void);
 extern void func_801E4F8C(u32 arg0);
 extern void func_801E4FF4(void);
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
-extern void func_8012A094(s32 a0);
+extern void func_8012A094(Unkstruct_80126948 *a0);
 extern void func_801E50C0(Unkstruct_80126948 *a0);
 extern void func_801E4FFC(void);
 extern void func_801E5124(Unkstruct_80126948 *param_1, s16 *param_2);
@@ -390,7 +390,7 @@ extern s32 guess_AllocModelObject(void);
 extern void guess_FreeActorDuringSpawn(void *a0);
 extern void guess_InitModelObject(Unkstruct_8001C9D0 *a0, s32 a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, s32 a1);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern s32 func_80178B18(Unkstruct_801202A0 *a0, s32 a1);
 
 void func_801E57C4(Unkstruct_801202A0 *a0) {

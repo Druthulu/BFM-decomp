@@ -9,7 +9,7 @@ void func_801719A4(Unkstruct_80126B58 *a0, int a1)
     for (i = 0; i < a1; i++) {
         off = i * 4;
         *(s32*)((s32)&D_8011F738 + off) =
-            *(s32*)(((a0->unk214.u + i) << 2) + a0->unk1FC);
+            ((s32 *)a0->unk1FC)[a0->unk214.u + i];
     }
     a0->unk214.u += i;
 }

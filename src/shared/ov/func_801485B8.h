@@ -2,10 +2,10 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_801485B8(u8 *arg0, s16 *arg1, s16 *arg2)
 {
-    M2C_FIELD(arg1, s16 *, 0) = (s16) (s8) M2C_FIELD(arg0, u8 *, 0);
-    M2C_FIELD(arg1, s16 *, 2) = (s16) (s8) M2C_FIELD(arg0, u8 *, 1);
-    M2C_FIELD(arg1, s16 *, 4) = (s16) (s8) M2C_FIELD(arg0, u8 *, 2);
-    M2C_FIELD(arg2, s16 *, 0) = (s16) (s8) M2C_FIELD(arg0, u8 *, 3);
-    M2C_FIELD(arg2, s16 *, 2) = (s16) (s8) M2C_FIELD(arg0, u8 *, 4);
-    M2C_FIELD(arg2, s16 *, 4) = (s16) (s8) M2C_FIELD(arg0, u8 *, 5);
+    arg1[0] = (s16) (s8) arg0[0];
+    arg1[1] = (s16) (s8) arg0[1];
+    arg1[2] = (s16) (s8) arg0[2];
+    arg2[0] = (s16) (s8) arg0[3];
+    arg2[1] = (s16) (s8) arg0[4];
+    arg2[2] = (s16) (s8) arg0[5];
 }

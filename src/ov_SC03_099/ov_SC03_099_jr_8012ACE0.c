@@ -186,7 +186,7 @@ extern s16 D_80126942;
 extern s16 D_80126944;
 extern s32 func_8012A048(Unkstruct_80126948 *a0, s32 a1, u8 a2);
 extern void *memcpy(void *, const void *, unsigned int);
-extern void func_8012A094(s32 a0);
+extern void func_8012A094(Unkstruct_80126948 *a0);
 extern void func_8012A100(s8 a0);
 extern void func_8012A0E0(void);
 extern s8 D_801150D6;

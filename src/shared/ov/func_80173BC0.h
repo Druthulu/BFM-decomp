@@ -21,5 +21,5 @@ void func_80173BC0(u8* a0)
             return;
         }
     }
-    func_80171A1C((u8 *)a0);
+    func_80171A1C(a0);
 }

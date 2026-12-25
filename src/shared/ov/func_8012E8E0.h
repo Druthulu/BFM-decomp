@@ -4,25 +4,25 @@ extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 /* guess_SetObjectPosAndYaw: places object a0 at a1's x, y, z (whole units) with y rotation a1[3], and rebuilds its model's matrix and translation
  * Confidence medium, xref chain: +6/+A/+E = a1[0..2], +4/+8/+C = 0; model +0x12 = a1[3]; RotMatrixZYX(model+0x10, model+0x34); model +0x48.. = pos + +0x50..
  * Names ledger: config/names.tsv guess_SetObjectPosAndYaw */
-void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1)
+void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1)
 {
     RenderHead *v1;
-    Unkstruct_8001C9D0 *p;
+    Unkstruct_8001C9D0 *p; Unkstruct_8001C9D0 *m;
     s16 v;
     u16 e;
     v1 = a0->unk20.h;
-    a0->unk4.i.hi.s = *(u16 *)(a1 + 0x0);
-    a0->unk8.i.hi.s = *(u16 *)(a1 + 0x2);
-    e = *(u16 *)(a1 + 0x4);
+    a0->unk4.i.hi.s = a1->vx;
+    a0->unk8.i.hi.s = a1->vy;
+    e = a1->vz;
     a0->unkC.i.lo = 0;
     a0->unk8.i.lo = 0;
     a0->unk4.i.lo = 0;
     a0->unkC.i.hi.s = e;
     if (v1 != 0) {
-        v1->unk10.w.unk12.s = *(u16 *)(a1 + 0x6);
-        a1 = a0->unk20.val;
-        if (a1 != 0) {
-            RotMatrixZYX(a1 + 0x10, a1 + 0x34);
+        v1->unk10.w.unk12.s = a1->pad;
+        m = a0->unk20.m;
+        if (m != 0) {
+            RotMatrixZYX((s32)m + 0x10, (s32)m + 0x34);
             p = a0->unk20.m;
             v = a0->unk4.i.hi.u + a0->unk50.w.unk50.u;
             p->head.unk8.w.unk8.s = v;

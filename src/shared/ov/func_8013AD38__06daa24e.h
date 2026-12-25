@@ -21,12 +21,12 @@ void func_8013AD38(DVECTOR *flag, s32 a1, DVECTOR *out2, s8 *out3)
         gte_ldv0(vec);
         gte_rtv0tr();
         gte_stlvnl(res);
-        ((DVECTOR *)out2)[i].vx = res[0];
-        ((DVECTOR *)out2)[i].vy = res[1];
+        out2[i].vx = res[0];
+        out2[i].vy = res[1];
         if (flag->vx < 0) out3[2 * i]     = -tbl[2 * i];     else out3[2 * i]     = tbl[2 * i];
         if (flag->vy < 0) out3[2 * i + 1] = -tbl[2 * i + 1]; else out3[2 * i + 1] = tbl[2 * i + 1];
     }
-    ((DVECTOR *)out2)[i] = ((DVECTOR *)out2)[0];
+    out2[i] = out2[0];
     if (flag->vx < 0) out3[2 * i]     = -tbl[0]; else out3[2 * i]     = tbl[0];
     if (flag->vy < 0) out3[2 * i + 1] = -tbl[1]; else out3[2 * i + 1] = tbl[1];
 }

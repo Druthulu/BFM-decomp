@@ -12,7 +12,7 @@ int guess_HandleActorEventDefault(int a0, int a1)
     Unkstruct_801202A0 *s0 = a0;
     s32 c = a1 & 0xFF;
     if (c == 2 || c == 0x1B) {
-        func_80131E00((Unkstruct_801202A0 *)s0, 0x12);
+        func_80131E00(s0, 0x12);
         return 1;
     }
     if (c == 0x1A || c == 0x1C) {

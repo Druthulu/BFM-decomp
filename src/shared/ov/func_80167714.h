@@ -38,10 +38,10 @@ LAB_801677b0:
         guess_PlaySoundUnlessSkipped(0x44e);
     }
     src = psVar7->unk20.p;
-    *(Blk16 *)((u8 *)param_1 + 0x38) = *(Blk16 *)((u8 *)src + 0x34);
-    *(Blk16 *)((u8 *)param_1 + 0x48) = *(Blk16 *)((u8 *)src + 0x44);
+    param_1->unk38.q[0] = src->unk34.q[0];
+    param_1->unk38.q[1] = src->unk34.q[1];
     func_801670E4(param_1, 0, 0, 0);
-    if ((*(u32 *)(*(s32 *)(param_1->unk34.val + 0x4c) + 0x44) & 0x20) == 0) {
+    if ((param_1->unk34.e->unk4C.p->unk44.u & 0x20) == 0) {
         param_1->unk2.s = param_1->unk2.s - 1;
     }
     return;

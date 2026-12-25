@@ -145,7 +145,7 @@ void func_801E7F2C(void) {
 
 
 extern void guess_SetMainCameraHandler(s32 a0, s32 a1);
-extern void func_8012A094(s32 a0);
+extern void func_8012A094(Unkstruct_80126948 *a0);
 extern void func_801E7FF8(Unkstruct_80126948 *a0);
 
 #include "../shared/slot_801E7B28/func_801E7F34.h"
@@ -319,7 +319,7 @@ void func_801E83AC(Unkstruct_801202A0 *param_1) {
 
 extern s32 func_801847BC(void *a0, void *a1);
 extern void guess_StartActorSequence(Unkstruct_801202A0 *a0, void *a1);
-extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, s32 a1);
+extern void guess_SetObjectPosAndYaw(Unkstruct_801202A0 *a0, SVECTOR *a1);
 extern s32 func_80178B18(Unkstruct_801202A0 *param_1, s32 param_2);
 
 extern s32 D_801E856C;

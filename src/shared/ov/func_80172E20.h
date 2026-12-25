@@ -12,7 +12,7 @@ void func_80172E20(u8 * a0)
     sp10[1] = p->unk8.i.hi.u;
     sp10[2] = p->unkC.i.hi.u;
     if (func_80171AB0(a0, sp10) == 0) {
-        func_80171A1C((u8 *)a0);
+        func_80171A1C(a0);
         func_80174650(a0);
     }
 }

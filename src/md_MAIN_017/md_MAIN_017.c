@@ -72,7 +72,7 @@ void func_800CAFA0(Unkstruct_8011D030 *a0) {
     extern void RotMatrixY(s32, void *);
     extern s32 rcos(s32);
     extern void guess_RotTransSVWithMatrix(s32, s32, s32);
-    extern s32 guess_StepPairSequence(RenderHead *, s32 *);
+    extern s32 guess_StepPairSequence(RenderHead *, PairSeqCur_80128D60 *);
 
     struct { s16 x, y, z; } sv;
     Blk20 m;

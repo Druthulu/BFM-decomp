@@ -11,7 +11,7 @@ extern void *D_8012707C;
 extern s16 currentLocationId;
 s32 func_80149954(Unkstruct_80126B58 *s0) {
     s32 sp10[2];
-    s16 buf[10];
+    D_87298 buf;
     if (s0->unk44.s & 0x404) {
         return 0;
     }
@@ -32,13 +32,13 @@ s32 func_80149954(Unkstruct_80126B58 *s0) {
         }
     }
     func_800CCF28(s0);
-    *(s16 *)((s32)buf + 0x0) = 0x12;
-    *(s32 *)((s32)buf + 0x8) = (s32)s0;
-    *(s16 *)((s32)buf + 0x2) = 0;
-    *(s16 *)((s32)buf + 0x4) = -0x1E;
-    *(s16 *)((s32)buf + 0x6) = 0;
-    *(s32 *)((s32)buf + 0xC) = 0;
-    *(s32 *)((s32)buf + 0x10) = 0;
-    func_80146750(buf);
+    buf.x = 0x12;
+    buf.vx = (s32)s0;
+    buf.unk2 = 0;
+    *(s16 *)&buf.z = -0x1E;
+    buf.unk6 = 0;
+    buf.vy = 0;
+    buf.vz = 0;
+    func_80146750(&buf);
     return 1;
 }

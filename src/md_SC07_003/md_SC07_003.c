@@ -3962,7 +3962,7 @@ void func_801A5A10(Unkstruct_8011DB30 *param_1)
 }
 
 
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern void func_801292C8(u8 *a0);
 extern void guess_AddVelocityToPos(void *);
 

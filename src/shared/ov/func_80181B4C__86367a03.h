@@ -15,7 +15,7 @@ extern s16 D_801274E8;
 extern Unkstruct_80126948 guess_g_MainCamera[]; // Names ledger: config/names.tsv guess_g_MainCamera
 extern void func_80181D2C(u8*);
 extern void guess_SetMainCameraHandler(s32 a, s32 b);
-extern void func_8012A094(s32);
+extern void func_8012A094(Unkstruct_80126948 *);
 extern void guess_UpdateCamera(void);
 void func_80181B4C(void)
 {

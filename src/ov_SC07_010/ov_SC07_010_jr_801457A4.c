@@ -353,13 +353,13 @@ extern void func_801432FC(Unkstruct_801202A0 *a0);
 extern void func_80143390(s32 *a0);
 extern void func_80143458(s32 param_1);
 extern void guess_AddVelocityToPos(S800D22E4 *a0);
-extern s32 guess_StepPairSequence(RenderHead *param_1, s32 *param_2);
+extern s32 guess_StepPairSequence(RenderHead *param_1, PairSeqCur_80128D60 *param_2);
 extern void func_801292C8(Unkstruct_8011DB30 *a0);
 extern void func_801433F0(Unkstruct_8011DB30 *a0);
 extern void guess_StartPairSequence(RenderHead *a0, PairSeqCur_80128D60 *a1, PairSeqEnt_80128EA8 *a2);
 extern void func_80143458(s32 param_1);
 extern void func_8014358C(s32 param_1);
-extern void func_8014350C(s32 *a0);
+extern void func_8014350C(Unkstruct_8011DB30 *a0);
 extern void func_8014358C(s32 param_1);
 extern u8 *func_8012913C(s32 a0);
 extern s32 rand(void);
@@ -1873,7 +1873,7 @@ void func_8014C1A0(Unkstruct_80126B58 *arg0, s32 arg1) {
 /* §37/§73/§124 asm-label alias: the fleet canon declares this `extern void` (engine_core.h, inside 8
  * DEFINE_func_* macros); the byte-true body must return s32.  Aliasing the C name sidesteps the
  * RETURN-axis conflict with no header edit.  This line MUST travel with the body. */
-s32 aF8014C4AC(s32 a0, s32 a1, s32 a2, s16 *a3, s32 a4) __asm__("guess_PostActorEvent");
+s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, s16 *a3, s32 a4) __asm__("guess_PostActorEvent");
 
 #include "../shared/ov/func_8014C4AC.h"
 
