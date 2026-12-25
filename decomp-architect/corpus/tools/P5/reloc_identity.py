@@ -110,7 +110,8 @@ def check(fn, binary, draft, asm_subdir=None, o0=False):
     syms = corpus.symbols(binary)
     idx = _addr_index(binary)
 
-    with tempfile.TemporaryDirectory(dir=os.path.join(REPO, ".run")) as td:
+    os.makedirs(os.path.join(REPO, "cache"), exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=os.path.join(REPO, "cache")) as td:
         streams = os.path.join(td, "s.json")
         cmd = [".venv/bin/python", "tools/match_one.py", fn, "--c", draft,
                "--asm-subdir", sub, "--emit-streams", streams]

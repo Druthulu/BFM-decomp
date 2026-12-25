@@ -140,7 +140,7 @@ def main():
     # exemplar_miner routing: addr(int) -> {lever, bucket, mismatch}
     routing = {}
     rp = os.path.join(REPO, "cache/exemplar_routing.json")
-    if note(rp, "tools/sunset/wall_taxonomy.py, then tools/sunset/exemplar_miner.py"):
+    if note(rp, "no live tool writes it; the retired wall_taxonomy and exemplar_miner under tools/sunset/ did"):
         for k, v in json.load(open(rp)).items():
             routing[addr_int(v.get("addr", k))] = v
 

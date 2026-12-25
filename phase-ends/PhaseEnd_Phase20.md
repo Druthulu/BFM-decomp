@@ -25,7 +25,7 @@
   alias typedefs) + same-name-different-layout collision + tagged-struct-typedef overlap guards; emits typedefs
   after named structs in dep order. Closed the §19 type-blocked propagation cap.
 - `tools/exemplar_miner.py` — **(T2)** residual router: `wall_taxonomy.json` + per-overlay reach →
-  `docs/exemplar_curriculum.md` + `.run/exemplar_routing.json` (WAVE/STRUCT/PINS/STUB pools, reach-ranked).
+  `docs/exemplar_curriculum.md` + `scratch:exemplar_routing.json` (WAVE/STRUCT/PINS/STUB pools, reach-ranked).
 
 *Config / source (the matches):*
 - `src/ov_SC01_077/ov_SC01_077.c` + `src/shared/engine_core.h` + `config/dedup.us.yaml` + the 134 overlay `.c`
@@ -44,9 +44,9 @@
 - `README.md` / `docs/{progress,difficulty,duplicates}.*.md` — Phase-20 status + regenerated digests.
 - `phase-ends/CURRENT_PHASE.md` → **`phase-ends/logs/Phase20.md`** (R19 archive). `phase-ends/PhaseEnd_Phase20.md` — this file.
 
-**Local artifacts (gitignored / regenerable):** `.run/drafts-t6-*` (wave + cast + sig_unify recovery stages),
-`.run/drafts-t3a/*`, `.run/ghidra_c/*` (300 cached Ghidra-C), `.run/exemplar_routing.json`,
-`.run/harvest_*.txt`, `build/`, `expected/`, `asm/`, `assets/`. The 134 overlay Ghidra programs are
+**Local artifacts (gitignored / regenerable):** `scratch:drafts-t6-*` (wave + cast + sig_unify recovery stages),
+`scratch:drafts-t3a/*`, `scratch:ghidra_c/*` (300 cached Ghidra-C), `scratch:exemplar_routing.json`,
+`scratch:harvest_*.txt`, `build/`, `expected/`, `asm/`, `assets/`. The 134 overlay Ghidra programs are
 script-reproducible (DB-commit deferred as regenerable).
 
 **Tools/packages installed:** None — the whole phase used the existing Phase-4/6/10/11/12/13 toolchain + venv.
@@ -168,14 +168,14 @@ phase, planned from the design captured below.
    mislabel, so don't trust it). Assemble the fuel manifest: fresh tractable reach-134 ov_SC01_077 stubs + the
    SHARED giants + the 9 -O0 stubs (idiom-known), each tagged reach + class + size.
 2. **[needs `/mcp` once, up front] Fuel prefetch.** Stop MCP (R23) → `DecompileFunctions.java` over the manifest
-   → cache Ghidra-C to `.run/ghidra_c/` (cache is 300; ov_SC01_077 has 668). **CRITICAL: pre-load ALL fuel so the
+   → cache Ghidra-C to `scratch:ghidra_c/` (cache is 300; ov_SC01_077 has 668). **CRITICAL: pre-load ALL fuel so the
    unattended run never needs live MCP** (the run is cache-based — no `/mcp` reconnect mid-run).
 3. **Worker workflow + deterministic gate/bank/propagate stage.** A Workflow: fan-out drafter agents (xHigh) over
    the pool using the full toolkit (§17 pins, §18/T3a array-of-struct, §19 recovery, §20 cast tool) → each returns
    `{matched | near-miss + best-draft + diff + class | failed}`. Deterministic stage:
    `canon_resident_calls → cast_call_sites → sig_unify → harvest_verify --chunk 1 → dedup_propagate`. Returns ONE
    compact summary (keeps the orchestrator's context lean). Validate on a small sample before scaling.
-4. **The backlog ledger** (`docs/backlog.md` + `.run/backlog.jsonl`, committed) — **the deliverable**: every
+4. **The backlog ledger** (`docs/backlog.md` + `scratch:backlog.jsonl`, committed) — **the deliverable**: every
    near-miss logged with closest-achieved draft, diff score, residual class, reach, and where it stuck —
    ranked for Drew's hand-sessions. Honest (P9): only byte-matches bank.
 5. **Grinder workflow** — re-cast the Phase-16 `auto_driver` as a Workflow: decomp-permuter (CPU-bound, local,

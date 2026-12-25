@@ -204,7 +204,7 @@ def _depth0_spans(text):
                 # #define macro body is NOT a sequence of file-scope statements, so a raw-draft scan
                 # that stops at the first '\n' leaks the continuation lines as bogus declarations
                 # ('declaration with no declared name'). cpp-derived src TUs never hit this (the macro
-                # is already expanded); only the raw .run/drafts* scan does. (R33 — Phase-29.)
+                # is already expanded); only the raw cache/drafts* scan does. (R33 — Phase-29.)
                 i = m.find('\n', i)
                 while i > 0 and m[i - 1] == '\\':
                     i = m.find('\n', i + 1)
@@ -954,7 +954,7 @@ def _tus():
 
 
 def _drafts():
-    return sorted(_glob.glob(os.path.join(REPO, '.run/drafts*/*.c')))
+    return sorted(_glob.glob(os.path.join(REPO, 'cache/drafts*/*.c')))
 
 
 def audit_coverage(limit=None, verbose=False):
@@ -1004,10 +1004,10 @@ def audit_coverage(limit=None, verbose=False):
     defects, notc = [], []
     for p, e in bad:
         stmt = e.split(' -> ')[0].strip("'\"")
-        # The scratch dir is created here (P34 S93): it lived under .run/audit/, which a scratch prune removed, and the
+        # The scratch dir is created here (P34 S93): it lived under scratch:audit/, which a scratch prune removed, and the
         # write raised — the bare `except` below then counted every unparsed line as a parser DEFECT (the last close had
         # read the same four lines as NOT-C). An adjudication that cannot run is a REFUSAL, never a verdict (R43/R57).
-        src = os.path.join(REPO, '.run/audit/cdecl/adj.c')
+        src = os.path.join(REPO, 'cache/audit/cdecl/adj.c')
         os.makedirs(os.path.dirname(src), exist_ok=True)
         try:
             open(src, 'w').write(_PROBE_HDR + stmt.encode().decode('unicode_escape') + '\n')
@@ -1068,7 +1068,7 @@ def _synth(decls):
 
 def _gcc_probe(items, tag, with_recon):
     """Compile the originals (and optionally this parser's reconstructions) -> gcc's stderr."""
-    d = os.path.join(REPO, '.run/audit/cdecl')
+    d = os.path.join(REPO, 'cache/audit/cdecl')
     os.makedirs(d, exist_ok=True)
     # UNIQUE PER CALL (P31 S70). This was `probe_{tag}.c` — one fixed filename per tag — which is
     # correct only while _sift is serial. Parallel probes sharing a tag would overwrite each other's
@@ -1212,7 +1212,7 @@ def _cc1_accepts(body):
     NOT (`redefinition of 'X'`). Validating a compatibility rule against a compiler that is not the
     one compiling the code is *exactly* the failure this module exists to prevent — a recovery pass
     that "approves" a declaration the real front end then refuses."""
-    d = os.path.join(REPO, '.run/audit/cdecl')
+    d = os.path.join(REPO, 'cache/audit/cdecl')
     os.makedirs(d, exist_ok=True)
     c, i = os.path.join(d, 'cc1probe.c'), os.path.join(d, 'cc1probe.i')
     open(c, 'w').write(body)

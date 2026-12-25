@@ -2,7 +2,7 @@
 """ox_campaign.py — the unattended overnight wave loop (P31 S58).
 
 ONE WAVE = draw -> draft -> reloc pre-filter -> parallel gate -> commit -> ledger. The loop repeats
-until --waves is exhausted, the credit floor is hit, or .run/ox_campaign.stop appears.
+until --waves is exhausted, the credit floor is hit, or cache/ox_campaign.stop appears.
 
 WHY EACH STEP IS WHERE IT IS
   * reloc_identity BEFORE the gate. match_one masks jal/HI16/LO16, so it scores a wrong-symbol draft
@@ -41,9 +41,9 @@ import time
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(REPO)
 PY = ".venv/bin/python"
-LEDGER = ".run/ox_campaign_ledger.jsonl"
-STOP = ".run/ox_campaign.stop"
-RATE = ".run/api_rate.jsonl"
+LEDGER = "cache/ox_campaign_ledger.jsonl"
+STOP = "cache/ox_campaign.stop"
+RATE = "cache/api_rate.jsonl"
 
 
 def log(msg):
@@ -161,7 +161,7 @@ def rate_slice(t0):
 
 def draw_wave(tag, n, band, levers=None):
     lo, hi = band
-    cards = f".run/wave_{tag}_cards.json"
+    cards = f"cache/wave_{tag}_cards.json"
     if os.path.exists(cards):
         log(f"  wave {tag}: cards already drawn, reusing")
         return cards
@@ -213,7 +213,7 @@ def shard_targets(tag, cards_path, workers):
     cards = cards if isinstance(cards, list) else cards.get("cards", [])
     targets = [{"name": c["fn"], "addr": c["addr"], "nins": c["nins"], "binary": c["binary"],
                 "sub": c["sub"], "asm": f"{c['sub']}/{c['fn']}.s", "tu": c.get("tu"),
-                "ghidra_c": f".run/ghidra_c/{c['fn']}.c"} for c in cards]
+                "ghidra_c": f"cache/ghidra_c/{c['fn']}.c"} for c in cards]
     targets = [t for t in targets if os.path.isfile(t["asm"])]     # R32: assert, do not assume
     # ATTEMPTS: K INDEPENDENT SHOTS PER CARD (P31 S60, Drew). Drafting is free on the ox window and
     # the drawable pool is now 92% gen6+ walls — functions that refused five waves each. One more
@@ -227,7 +227,7 @@ def shard_targets(tag, cards_path, workers):
         log(f"  ATTEMPTS={attempts}: {len(targets)} shard target(s) over "
             f"{len(targets)//attempts} card(s)")
     for i in range(workers):
-        json.dump(targets[i::workers], open(f".run/wave_{tag}_targets.{i}.json", "w"), indent=1)
+        json.dump(targets[i::workers], open(f"cache/wave_{tag}_targets.{i}.json", "w"), indent=1)
     return targets
 
 
@@ -259,7 +259,7 @@ def draft(tag, lanes, maxtok, max_turns, ramp_seconds=float(os.environ.get('RAMP
     if _t is not None:
         log(f"  lane {wave_lane}: budget {_turns} turns / ${_cost:.2f} per function "
             f"(default {max_turns}/$0.15)")
-    outdir = f".run/wave_{tag}"
+    outdir = f"cache/wave_{tag}"
     shutil.rmtree(outdir, ignore_errors=True)
     os.makedirs(outdir, exist_ok=True)
     key = ""
@@ -299,7 +299,7 @@ def draft(tag, lanes, maxtok, max_turns, ramp_seconds=float(os.environ.get('RAMP
     # them ARRIVING at once. Dividing a fixed ramp window by the shard count makes big waves ramp
     # gently and leaves small ones effectively instant.
     n_shards = sum(1 for i in range(len(order))
-                   if os.path.exists(f".run/wave_{tag}_targets.{i}.json"))
+                   if os.path.exists(f"cache/wave_{tag}_targets.{i}.json"))
     # Capped at 0.5s/shard: dividing a fixed window by a SMALL shard count inverts the problem —
     # a 9-shard wave would take the full 240s to launch nine agents. The cap means small waves start
     # promptly and only large ones actually consume the ramp window.
@@ -310,7 +310,7 @@ def draft(tag, lanes, maxtok, max_turns, ramp_seconds=float(os.environ.get('RAMP
     procs = []
     started = collections.Counter()
     for idx in range(len(order)):
-        tf = f".run/wave_{tag}_targets.{idx}.json"
+        tf = f"cache/wave_{tag}_targets.{idx}.json"
         if not os.path.exists(tf) or not json.load(open(tf)):
             continue
         model, _n, extra = lanes[assign[idx]]
@@ -319,7 +319,7 @@ def draft(tag, lanes, maxtok, max_turns, ramp_seconds=float(os.environ.get('RAMP
         fh = open(f"{outdir}/shard{idx}.log", "w")
         procs.append(subprocess.Popen(
             [PY, "-u", "tools/api_agent.py", "--targets", tf, "--cards",
-             f".run/wave_{tag}_cards.json", "--out", f"{outdir}/shard{idx}",
+             f"cache/wave_{tag}_cards.json", "--out", f"{outdir}/shard{idx}",
              "--max-turns", str(_turns), "--max-cost", "1.0", "--max-cost-per-fn", str(_cost)],
             stdout=fh, stderr=subprocess.STDOUT, env=env))
         started[model] += 1
@@ -373,7 +373,7 @@ def collect_drafts(tag, procs,
                     f"(their drafts will land and can be re-gated)")
                 break
         time.sleep(5)
-    outdir = f".run/wave_{tag}"
+    outdir = f"cache/wave_{tag}"
     drafts = sorted(glob.glob(f"{outdir}/shard*/*.c"))
     trunc = int(sh(f"grep -h 'finish=length' {outdir}/shard*.log 2>/dev/null | wc -l").stdout or 0)
     return drafts, trunc
@@ -428,7 +428,7 @@ def finish_wave_async(tag, procs, cards, ntargets, t0, workers, band, lane,
         while time.time() < deadline and any(p.poll() is None for p in procs):
             time.sleep(5)
         alive = [p for p in procs if p.poll() is None]
-        outdir = f".run/wave_{tag}"
+        outdir = f"cache/wave_{tag}"
         drafts = sorted(glob.glob(f"{outdir}/shard*/*.c"))
         trunc = int(sh(f"grep -h 'finish=length' {outdir}/shard*.log 2>/dev/null | wc -l").stdout or 0)
         json.dump({"tag": tag, "cards": cards, "targets": ntargets, "drafts": len(drafts),
@@ -444,8 +444,8 @@ def finish_wave_async(tag, procs, cards, ntargets, t0, workers, band, lane,
 def _shard_owner(tag, draft_path):
     """(binary, sub) for a draft, from the SHARD'S OWN target list — the only unambiguous source.
 
-    R48. A wave's drafts live at .run/wave_<tag>/shard<i>/<fn>.c and shard i drafted exactly the
-    targets in .run/wave_<tag>_targets.<i>.json (shard_targets writes targets[i::workers]), each
+    R48. A wave's drafts live at cache/wave_<tag>/shard<i>/<fn>.c and shard i drafted exactly the
+    targets in cache/wave_<tag>_targets.<i>.json (shard_targets writes targets[i::workers]), each
     row carrying its own binary and asm subdir. Function names are ADDRESS-derived and overlays
     share the address space, so a name alone does not identify a function: wave `el` carried 44
     names present in >=2 binaries. Returns None when the shard file cannot answer.
@@ -455,7 +455,7 @@ def _shard_owner(tag, draft_path):
         return None
     fn = os.path.basename(draft_path)[:-2]
     try:
-        rows = json.load(open(f".run/wave_{tag}_targets.{m.group(1)}.json"))
+        rows = json.load(open(f"cache/wave_{tag}_targets.{m.group(1)}.json"))
     except Exception:
         return None
     hits = {(t["binary"], t.get("sub", "")) for t in rows
@@ -502,8 +502,8 @@ def reloc_filter(tag, drafts, cards_path):
             f"{unknown} with no card (of {len(drafts)})")
     if not batch:
         return [], {}
-    bp = f".run/wave_{tag}_reloc_in.json"
-    op = f".run/wave_{tag}_reloc_out.json"
+    bp = f"cache/wave_{tag}_reloc_in.json"
+    op = f"cache/wave_{tag}_reloc_out.json"
     json.dump(batch, open(bp, "w"), indent=1)
     sh(f"{PY} tools/reloc_identity.py --batch {bp} -j 12 --out {op}", timeout=7200)
     try:
@@ -524,7 +524,7 @@ def reloc_filter(tag, drafts, cards_path):
     # draft that gets this function's single whole-binary build. match_one is LOCAL (it compiles the
     # one function and diffs it; no binary build, no lock), so it can rank the attempts for free and
     # give the build to the best one. Ties and errors fall back to first-seen, and every alternate
-    # stays on disk in .run/wave_<tag>/shard*/ for a later recovery pass — nothing is discarded.
+    # stays on disk in cache/wave_<tag>/shard*/ for a later recovery pass — nothing is discarded.
     _by_fn = collections.defaultdict(list)
     for b in keep:
         _by_fn[(b["binary"], b["fn"])].append(b)
@@ -560,7 +560,7 @@ def reloc_filter(tag, drafts, cards_path):
     # evidence, not garbage; index it so a recovery pass can find it without re-drafting.
     try:
         det = {(r["binary"], r["fn"]): r for r in res}
-        with open(".run/reloc_rejects.jsonl", "a") as fh:
+        with open("cache/reloc_rejects.jsonl", "a") as fh:
             for b in batch:
                 st = status.get((b["binary"], b["fn"]))
                 if st in (None, "AGREE", "NOT-A-STUB"):
@@ -593,14 +593,14 @@ def gate_main_batch(tag, mains):
     """
     if not mains:
         return 0, []
-    slate = f".run/wave_{tag}_main_slate.json"
+    slate = f"cache/wave_{tag}_main_slate.json"
     json.dump([{"fn": m["fn"], "draft": m["draft"], "binary": "main"} for m in mains],
               open(slate, "w"), indent=1)
     log(f"  main: {len(mains)} drafts -> gate_main.py (one clean EXE rebuild)")
     r = sh(f"{PY} tools/gate_main.py {slate} --apply", timeout=14400)
     banked = []
     try:
-        banked = json.load(open(".run/gate_main_banked.json"))
+        banked = json.load(open("cache/gate_main_banked.json"))
     except Exception:
         pass
     tail = [l for l in (r.stdout or "").splitlines() if "BANKED" in l or "MISMATCH" in l]
@@ -652,18 +652,18 @@ def gate(tag, keep, jobs, run_id=None):
     mains = [k for k in keep if k["binary"] == "main"]
     keep = [k for k in keep if k["binary"] != "main"]
     if mains:
-        os.makedirs(".run/main_queue", exist_ok=True)
+        os.makedirs("cache/main_queue", exist_ok=True)
         json.dump([{"fn": m["fn"], "draft": m["draft"], "binary": "main"} for m in mains],
-                  open(f".run/main_queue/{tag}.json", "w"), indent=1)
-        log(f"  main: {len(mains)} drafts PARKED to .run/main_queue/{tag}.json "
+                  open(f"cache/main_queue/{tag}.json", "w"), indent=1)
+        log(f"  main: {len(mains)} drafts PARKED to cache/main_queue/{tag}.json "
             f"(gate them with tools/gate_main.py when no wave is waiting)")
         mains = []
-    # PER-RUN staging dir. Reusing `.run/sweep_<tag>` let a KILLED gate's staged drafts survive
+    # PER-RUN staging dir. Reusing `cache/sweep_<tag>` let a KILLED gate's staged drafts survive
     # into the next gate of the same tag: measured wave `an` staging 697 drafts into a directory
     # that held 3,186, so every per-binary group carried stale bodies and failed as a group —
     # 208 reloc-AGREE drafts banked 0. rmtree is not enough when a crashed or concurrent run may
     # have written the same path; a unique path makes the contamination impossible, not unlikely.
-    d = f".run/sweep_{tag}" + (f".{run_id}" if run_id else "")
+    d = f"cache/sweep_{tag}" + (f".{run_id}" if run_id else "")
     shutil.rmtree(d, ignore_errors=True)
     for b in keep:
         bd = os.path.join(d, b["binary"])
@@ -723,7 +723,7 @@ def gate(tag, keep, jobs, run_id=None):
         if _ln.strip() and not _ln.startswith("  ["):        # skip the per-binary chatter
             log(f"    sweep: {_ln.strip()[:150]}")
     banked = []
-    for f in glob.glob(".run/auto/bulk/*.verified.txt"):
+    for f in glob.glob("cache/auto/bulk/*.verified.txt"):
         if os.path.getmtime(f) >= t0:
             banked += [l.strip() for l in open(f) if l.strip()]
     # COMMIT THE OVERLAY BANKS BEFORE main RUNS. gate_main substitutes into src/ and REVERTS on a
@@ -731,7 +731,7 @@ def gate(tag, keep, jobs, run_id=None):
     # sweep_parallel left uncommitted (it gates with commit=False by design). Measured P31 S58 on
     # wave aj: 61 overlay functions banked, gate_main then bisected the main batch for 95 minutes
     # and reverted all 61 — every one back to an INCLUDE_ASM stub, verified against corpus.stubs.
-    # Nothing was lost permanently (the drafts survive in .run/wave_<tag>/) but the gate cycle was.
+    # Nothing was lost permanently (the drafts survive in cache/wave_<tag>/) but the gate cycle was.
     # Uncommitted banked work is fragile; commit it the moment it exists.
     if banked:
         config_sane()
@@ -792,8 +792,8 @@ def parse_lanes(spec, single_model, workers):
     return [(m, n, e) for m, n, e in lanes]
 
 
-READY = ".run/ready"
-DRAWLOCK = ".run/auto/draw.lock"
+READY = "cache/ready"
+DRAWLOCK = "cache/auto/draw.lock"
 
 
 def _drawlock():
@@ -803,7 +803,7 @@ def _drawlock():
     mid-flight and would silently skip real stubs as already-banked. Drafting touches neither, so
     it runs unlocked and uninterrupted, which is the entire point of the split.
     """
-    os.makedirs(".run/auto", exist_ok=True)
+    os.makedirs("cache/auto", exist_ok=True)
     fh = open(DRAWLOCK, "w")
     fcntl.flock(fh, fcntl.LOCK_EX)
     return fh
@@ -811,7 +811,7 @@ def _drawlock():
 
 def _drawlock_nb():
     """Non-blocking draw lock. Returns None if a gate holds it — the caller must NOT wait."""
-    os.makedirs(".run/auto", exist_ok=True)
+    os.makedirs("cache/auto", exist_ok=True)
     fh = open(DRAWLOCK, "w")
     try:
         fcntl.flock(fh, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -823,13 +823,13 @@ def _drawlock_nb():
 
 def _predrawn(skip_tag):
     """A wave whose cards exist but which has never been drafted — free work while a gate runs."""
-    for p in sorted(glob.glob(".run/wave_??_cards.json"), key=os.path.getmtime):
+    for p in sorted(glob.glob("cache/wave_??_cards.json"), key=os.path.getmtime):
         t = os.path.basename(p)[5:7]
         if t == skip_tag:
             continue
         if os.path.exists(f"{READY}/{t}.json"):        # already drafted and queued
             continue
-        if glob.glob(f".run/wave_{t}/shard*/*.c"):     # already has drafts
+        if glob.glob(f"cache/wave_{t}/shard*/*.c"):     # already has drafts
             continue
         return t, p
     return None
@@ -857,7 +857,7 @@ def run_drafter(a):
     # survives a full wave — and across a day of restarts (code fixes, two power cuts) the `tells`
     # lane was never once drawn, while holding 86,602 instructions nobody had touched. Same class
     # as R33: derive from the invariant (waves on disk) rather than from in-process state.
-    w = len(glob.glob(".run/wave_??_cards.json"))
+    w = len(glob.glob("cache/wave_??_cards.json"))
     log(f"drafter: resuming rotation at index {w} -> lane "
         f"{lane_specs[w % len(lane_specs)]['name']}, band {bands[w % len(bands)]}")
     while not os.path.exists(STOP):
@@ -875,7 +875,7 @@ def run_drafter(a):
         cr = credits_left()
         if cr is not None and cr < a.credit_floor:
             log(f"drafter: credit floor (${cr:.2f}) — stopping"); break
-        used = {os.path.basename(p)[5:7] for p in glob.glob(".run/wave_??_cards.json")}
+        used = {os.path.basename(p)[5:7] for p in glob.glob("cache/wave_??_cards.json")}
         tag = next((t for t in tags if t not in used), None)
         if not tag:
             log("drafter: out of wave tags"); break
@@ -924,7 +924,7 @@ def run_drafter(a):
         # purpose is to prevent idle, was causing it. Now it overlaps the drafting it exists to feed.
         nxt = next((t for t in tags
                     if t not in {os.path.basename(q)[5:7]
-                                 for q in glob.glob(".run/wave_??_cards.json")}), None)
+                                 for q in glob.glob("cache/wave_??_cards.json")}), None)
         if nxt:
             nlane = lane_specs[w % len(lane_specs)]
             nband = bands[w % len(bands)]
@@ -952,7 +952,7 @@ def run_gater(a):
         meta = json.load(open(ready[0]))
         tag = meta["tag"]
         t0 = meta.get("t0", time.time())
-        drafts = sorted(glob.glob(f".run/wave_{tag}/shard*/*.c"))
+        drafts = sorted(glob.glob(f"cache/wave_{tag}/shard*/*.c"))
         log(f"=== GATE {tag} · {len(drafts)} drafts ===")
         gate_t0 = time.time()      # the GATE's own clock; wall_min below also counts drafting + queue wait
         keep, counts = reloc_filter(tag, drafts, meta["cards"])
@@ -963,7 +963,7 @@ def run_gater(a):
         finally:
             lk.close()
         sha = commit(tag, n, banked)
-        hp = f".run/idiom_candidates.{tag}.md"
+        hp = f"cache/idiom_candidates.{tag}.md"
         hr = sh(f"{PY} tools/idiom_harvest.py --waves {tag} --out {hp}", timeout=1800)
         hl = (hr.stdout or "").strip().splitlines()
         log(f"  harvest: {hl[-1] if hl else 'FAILED'}")
@@ -1036,7 +1036,7 @@ def main():
                     help="how many drafted-but-ungated waves the drafter may run ahead")
     ap.add_argument("--gate-only", default=None, metavar="TAG",
                     help="skip drawing and drafting: pre-filter and gate the drafts ALREADY sitting "
-                         "in .run/wave_<TAG>/shard*/, then commit. For a wave drafted outside the "
+                         "in cache/wave_<TAG>/shard*/, then commit. For a wave drafted outside the "
                          "loop (or one whose gate step was interrupted) — the drafts are on disk and "
                          "re-drafting them would spend the model again to reproduce what exists.")
     a = ap.parse_args()
@@ -1048,8 +1048,8 @@ def main():
     if a.gate_only:
         tag = a.gate_only
         t0 = time.time()
-        cards = f".run/wave_{tag}_cards.json"
-        drafts = sorted(glob.glob(f".run/wave_{tag}/shard*/*.c"))
+        cards = f"cache/wave_{tag}_cards.json"
+        drafts = sorted(glob.glob(f"cache/wave_{tag}/shard*/*.c"))
         log(f"gate-only wave {tag}: {len(drafts)} drafts on disk")
         keep, counts = reloc_filter(tag, drafts, cards)
         log(f"  reloc_identity: {counts} -> gating {len(keep)}")
@@ -1070,7 +1070,7 @@ def main():
         return 0
 
     tags = [x + y for x in string.ascii_lowercase for y in string.ascii_lowercase]
-    used = {os.path.basename(p)[5:7] for p in glob.glob(".run/wave_??_cards.json")}
+    used = {os.path.basename(p)[5:7] for p in glob.glob("cache/wave_??_cards.json")}
     pending = [t for t in tags if t not in used]
     if a.start_tag:
         pending = tags[tags.index(a.start_tag):]
@@ -1095,7 +1095,7 @@ def main():
         if cr is not None and cr < a.credit_floor:
             log(f"credit floor reached (${cr:.2f} < ${a.credit_floor}) — ending campaign"); break
         # PIPELINED: wave N+1 DRAFTS while wave N GATES (docs/concurrency-design.md lane D || G).
-        # Drafting writes only .run/ and match_one works in per-pid scratch; gating writes src/.
+        # Drafting writes only cache/ and match_one works in per-pid scratch; gating writes src/.
         # Serially, every gate left 640 agents idle — ak's gate ran 8 minutes with zero drafting,
         # and on a clock-limited free-model window that is the single largest waste in the loop.
         #
@@ -1165,7 +1165,7 @@ def main():
         # none of which reached docs/ — that is the failure this step exists to prevent. Only
         # notes from BYTE-GATE-BANKED functions are harvested (idiom_harvest derives banked-ness
         # from corpus.stubs; a match_one MATCH that the gate rejected can carry a WRONG lesson).
-        hp = f".run/idiom_candidates.{tag}.md"
+        hp = f"cache/idiom_candidates.{tag}.md"
         hr = sh(f"{PY} tools/idiom_harvest.py --waves {tag} --out {hp}", timeout=1800)
         hline = (hr.stdout or "").strip().splitlines()
         log(f"  harvest: {hline[-1] if hline else 'FAILED — ' + (hr.stderr or '')[-160:]}")

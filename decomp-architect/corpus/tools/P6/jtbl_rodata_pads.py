@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Phase-29 §8e: reproduce the ORIGINAL's jump-table padding in a multi-table .rodata carve.
 
-The mechanism (byte-proven, .run/probe_jtbl/verdict.md):
+The mechanism (byte-proven, scratch:probe_jtbl/verdict.md):
   - cc1 (Sony gcc 2.7.2) emits `.rdata` + `.align 3` + label before EVERY switch jump table.
   - maspsx passes `.align` through VERBATIM (the maspsx/__init__.py:435 `continue` is in an
     inventory-only pass; the output path re-emits `.align` unchanged).

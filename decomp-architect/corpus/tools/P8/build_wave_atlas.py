@@ -24,6 +24,7 @@ import json, os, re, sys, time, collections, subprocess, argparse, glob
 import fcntl
 sys.path.insert(0, 'tools')
 import corpus
+from cache_data import need
 import decl_prior as DP
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -81,7 +82,7 @@ ap.add_argument('--jtbl-quota', type=int, default=6,
                 help="cards per wave reserved for the jtbl-carve lever (default 6). They are "
                      "one-per-binary by construction and so always lose the gate-group ranking; "
                      "each costs one extra whole-binary rebuild at gate time. 0 disables.")
-ap.add_argument('--atlas', default='.run/atlas.json')
+ap.add_argument('--atlas', default='cache/atlas.json')
 ap.add_argument('--exclude-bins', default='',
                 help='comma-separated binaries to skip. NOTHING is excluded by default. '
                      '(History: main used to be excluded on a "link-resolution defect" — that '
@@ -145,11 +146,11 @@ ONLY = {b for b in a.only_bins.split(',') if b}
 # back to PRE-DRAWN waves (measured 15:20 — `br` refused, wave `bj` drafted instead). Pre-drawn
 # waves were drawn under the OLD defaults, so every new draw-time feature — the tells quota, the
 # jtbl quota, the -O0 and oversize filters — silently failed to reach the fleet.
-# Which binaries are mid-gate is not a guess: gate_stage and gate_main hold `.run/auto/gate.<bin>.lock`
+# Which binaries are mid-gate is not a guess: gate_stage and gate_main hold `cache/auto/gate.<bin>.lock`
 # for exactly that window, so a non-blocking test-lock answers it per binary.
 def _gating_now():
     held = set()
-    for lk in glob.glob(os.path.join(REPO, ".run/auto/gate.*.lock")):
+    for lk in glob.glob(os.path.join(REPO, "cache/auto/gate.*.lock")):
         b = os.path.basename(lk)[len("gate."):-len(".lock")]
         if b in ("lock", ""):
             continue
@@ -181,7 +182,7 @@ if ONLY and ONLY <= _busy_bins:
 # Exclude OUR OWN output: the glob matches it, so re-running the selector after an aborted or
 # re-tuned build marked the previous attempt's cards as 'already waved' and silently shrank the
 # pool (measured: 46 candidates instead of 60 on a re-run with identical filters).
-PRIORS = [p for p in sorted(glob.glob('.run/wave_*_cards.json'))
+PRIORS = [p for p in sorted(glob.glob('cache/wave_*_cards.json'))
           if os.path.abspath(p) != os.path.abspath(a.out)]
 taken = set()
 
@@ -193,7 +194,7 @@ taken = set()
 RESOLVER_HOLD = set()
 try:
     _last = {}
-    for _line in open('.run/resolver/verdicts.jsonl', errors='replace'):
+    for _line in open('cache/resolver/verdicts.jsonl', errors='replace'):
         try:
             _r = json.loads(_line)
         except Exception:
@@ -258,8 +259,8 @@ if a.retry_unbanked:
     # every m## wave look permanently in flight, and main's draw — the lane with 1,291 stubs left —
     # lost 425 cards to an exclusion meant for work in progress.
     gated_tags = set()
-    for path, pat in (('.run/gater.log', r'GATE (\w+): banked '),
-                      ('.run/main_lane.log', r'\[main-lane\] (m\d+)[a-z]*:.*\bbanked\b')):
+    for path, pat in (('cache/gater.log', r'GATE (\w+): banked '),
+                      ('cache/main_lane.log', r'\[main-lane\] (m\d+)[a-z]*:.*\bbanked\b')):
         try:
             for line in open(path, errors='replace'):
                 m = re.search(pat, line)
@@ -270,7 +271,7 @@ if a.retry_unbanked:
     _inflight = 0
     _still_open = set()
     for p in PRIORS:
-        tag = os.path.basename(p)[5:-11]          # .run/wave_<tag>_cards.json
+        tag = os.path.basename(p)[5:-11]          # cache/wave_<tag>_cards.json
         if tag not in gated_tags and (time.time() - os.path.getmtime(p)) < STALE_H * 3600:
             _inflight += 1
             continue
@@ -643,7 +644,7 @@ except ImportError:
 
 # 6.3 TELL COUNTS ON THE CARD (P31 S60, tells-lane-s59.md). A tell-lever card named a lever and
 # then made the agent go find its sites: the card said "extend-tell" and nothing about WHERE or HOW
-# MANY. atlas_features already computed the per-function detector counts into .run/feat.<bin>.jsonl
+# MANY. atlas_features already computed the per-function detector counts into cache/feat.<bin>.jsonl
 # at atlas time, so this is a join, not a computation — one dict load per binary in the wave.
 # Attached for EVERY card, not just tell-lever ones: a sll/sra pair site or a repeated select is
 # worth knowing about whatever lever the card was drawn under.
@@ -651,22 +652,19 @@ _feat_cache = {}
 def _feat_rows(binary):
     if binary not in _feat_cache:
         rows = {}
-        try:
-            with open(f'.run/feat.{binary}.jsonl', errors='replace') as fh:
-                for ln in fh:
-                    ln = ln.strip()
-                    if not ln.startswith('{'):
-                        continue
-                    try:
-                        r = json.loads(ln)
-                    except ValueError:
-                        continue
-                    try:
-                        rows[int(str(r.get('addr')), 16)] = r
-                    except (TypeError, ValueError):
-                        pass
-        except OSError:
-            rows = {}
+        with open(need(f'cache/feat.{binary}.jsonl', 'tools/atlas_features.py'), errors='replace') as fh:
+            for ln in fh:
+                ln = ln.strip()
+                if not ln.startswith('{'):
+                    continue
+                try:
+                    r = json.loads(ln)
+                except ValueError:
+                    continue
+                try:
+                    rows[int(str(r.get('addr')), 16)] = r
+                except (TypeError, ValueError):
+                    pass
         _feat_cache[binary] = rows
     return _feat_cache[binary]
 
@@ -683,7 +681,7 @@ for c in wave:
         c['tells'] = t
         _n_tells += 1
 print(f"tell counts attached to {_n_tells} of {len(wave)} card(s) "
-      f"(extpair/dupselect/magic_div/sign_lh/sign_lb from .run/feat.<bin>.jsonl)", file=sys.stderr)
+      f"(extpair/dupselect/magic_div/sign_lh/sign_lb from cache/feat.<bin>.jsonl)", file=sys.stderr)
 
 json.dump(wave, open(a.out, 'w'), indent=1)
 if a.one_per_gid:

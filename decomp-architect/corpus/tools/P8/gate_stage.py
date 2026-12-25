@@ -18,7 +18,7 @@ Each transform is a pure draft-text rewrite; only harvest_verify mutates the byt
 (and it reverts anything that isn't byte-identical). A wrong draft can never bank.
 
 Usage:
-  tools/gate_stage.py --drafts .run/drafts-X [--binary ov_SC01_077] [--source-tag worker|grinder]
+  tools/gate_stage.py --drafts cache/drafts-X [--binary ov_SC01_077] [--source-tag worker|grinder]
       [--src ...] [--asm-subdir ...] [--good-sha ...] [--no-propagate] [--commit]
 Prints a JSON summary; importable as run_gate(...)->dict.
 """
@@ -32,6 +32,7 @@ import backlog
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'tools'))
 import corpus   # the derived corpus oracle (Phase 26-A)
+from cache_data import note
 import shared_lock  # Stage 1: the fleet-shared RW lock (docs/concurrency-design.md)
 PY = ".venv/bin/python"
 # ov_SC01_077 defaults (the canonical harvest binary)
@@ -116,10 +117,10 @@ def _gate1(binary, src, asm, out, good_sha, d, verified_out=None, failed_out=Non
     harvest_verify reads the CURRENT src as its baseline (so verified fns ACCUMULATE across calls —
     a stage-1 winner is no longer a stub for stage 2), substitutes + KEEPS byte-matches, reverts the
     rest. --chunk 1 so one compile-fail can't sink a chunk (§20). verified_out/failed_out are
-    per-WORKER paths (default the shared .run/harvest_*.txt) so bulk_harvest can gate distinct
+    per-WORKER paths (default the shared cache/harvest_*.txt) so bulk_harvest can gate distinct
     binaries in parallel without cross-reading each other's results."""
-    vo = verified_out or ".run/harvest_verified.txt"
-    fo = failed_out or ".run/harvest_failed.txt"
+    vo = verified_out or "cache/harvest_verified.txt"
+    fo = failed_out or "cache/harvest_failed.txt"
     # --src is passed ONLY when a caller explicitly restricts the gate to one TU. Omitted, the gate
     # derives each draft's home TU from the tree and splices it there (Phase 26-A) — every TU links
     # into the same image, so one `make build` still gates them all.
@@ -151,8 +152,8 @@ def _gate1(binary, src, asm, out, good_sha, d, verified_out=None, failed_out=Non
 def _manifest_class(name):
     global _MANIFEST
     if _MANIFEST is None:
-        p = os.path.join(REPO, ".run/fuel_manifest.json")
-        _MANIFEST = {t["name"]: t for t in json.load(open(p))["targets"]} if os.path.exists(p) else {}
+        p = os.path.join(REPO, "cache/fuel_manifest.json")
+        _MANIFEST = {t["name"]: t for t in json.load(open(p))["targets"]} if note(p, "tools/build_fuel_manifest.py") else {}
     return _MANIFEST.get(name, {})
 
 
@@ -212,7 +213,7 @@ def run_gate(drafts, binary=OV, src=None, asm=None, out=None, good_sha=None,
              lock_path=None, verified_out=None, failed_out=None, compute_fleet=True):
     # Serialize: the grinder and the orchestrator both call this, and it mutates the shared
     # build tree + git. One gate at a time (blocking flock) — never two builds/commits racing.
-    # lock_path: pass a PER-BINARY lock (.run/auto/gate.<bin>.lock) so bulk_harvest can gate
+    # lock_path: pass a PER-BINARY lock (cache/auto/gate.<bin>.lock) so bulk_harvest can gate
     # DISTINCT binaries concurrently (their build/<bin>/** trees are isolated); default = the
     # global lock (serial), so grinder/orchestrator/lora_grind are unaffected. verified_out/
     # failed_out/compute_fleet likewise default to today's behavior; bulk_harvest overrides them
@@ -223,8 +224,8 @@ def run_gate(drafts, binary=OV, src=None, asm=None, out=None, good_sha=None,
     # Default None = main .c.
     global SKIP
     SKIP = _skipped_stages()                     # read per RUN, not at import (env may be set late)
-    os.makedirs(os.path.join(REPO, ".run/auto"), exist_ok=True)
-    _lock = open(os.path.join(REPO, lock_path or ".run/auto/gate.lock"), "w")
+    os.makedirs(os.path.join(REPO, "cache/auto"), exist_ok=True)
+    _lock = open(os.path.join(REPO, lock_path or "cache/auto/gate.lock"), "w")
     fcntl.flock(_lock, fcntl.LOCK_EX)
     # Stage 1 (docs/concurrency-design.md): take the FLEET-SHARED lock in the mode that matches what
     # this gate will actually do. Per-binary resources are already covered by the flock above; this
@@ -294,12 +295,12 @@ def _run_gate_locked(drafts, binary, src, asm, out, good_sha, propagate, source_
     # draft gated against them was recorded as its OWN failure (the resolver's 182 refusals; part of
     # waves fa-fd). We do NOT rebuild here (that doubled every gate's builds and is the same
     # incremental trap): we consult the fleet-red set the maintenance R22 sweep already maintains
-    # (.run/fleet_red.txt) plus a session-scoped .run/baseline_red.txt this session wrote after a
+    # (cache/fleet_red.txt) plus a session-scoped cache/baseline_red.txt this session wrote after a
     # clean extract+build audit. A binary on that list refuses its drafts with class BASELINE-RED —
     # never judged, never blamed — until it is repaired and drops off the list. Escape: GATE_NO_BASELINE_CHECK.
     if not os.environ.get("GATE_NO_BASELINE_CHECK"):
         _red = set()
-        for _rf in (".run/baseline_red.txt", ".run/fleet_red.txt"):
+        for _rf in ("cache/baseline_red.txt", "cache/fleet_red.txt"):
             try:
                 _red |= {l.strip() for l in open(os.path.join(REPO, _rf)) if l.strip()}
             except OSError:
@@ -307,8 +308,8 @@ def _run_gate_locked(drafts, binary, src, asm, out, good_sha, propagate, source_
         if binary in _red:
             print(f"[gate] SKIP {binary}: on the baseline-RED list (fails its locked SHA at HEAD) — "
                   f"{len(draft_fns)} draft(s) NOT judged; repair the binary (jtbl_carve/jtbl_pads_fix) "
-                  f"and remove it from .run/baseline_red.txt", file=sys.stderr, flush=True)
-            fo = failed_out or ".run/harvest_failed.txt"
+                  f"and remove it from cache/baseline_red.txt", file=sys.stderr, flush=True)
+            fo = failed_out or "cache/harvest_failed.txt"
             with open(os.path.join(REPO, fo), "a") as f:
                 f.write("".join(fn + "\n" for fn in draft_fns))
             cfp = fo[:-4] + ".classified.txt" if fo.endswith(".txt") else fo + ".classified.txt"
@@ -431,7 +432,7 @@ def _run_gate_locked(drafts, binary, src, asm, out, good_sha, propagate, source_
     # mechanism, snapshots the full source set, and undoes per function.
 
     _arity_rc = None
-    _arity_journal = f".run/arity_journal.{os.getpid()}.json"
+    _arity_journal = f"cache/arity_journal.{os.getpid()}.json"
     if remaining_fns and not os.environ.get("GATE_NO_ARITY"):
         # P30 T0a: the whole-file snapshot is replaced by fix_arity_callers' own per-decl JOURNAL
         # (--journal / --undo-journal). The snapshot needed two measured special cases — restore
@@ -473,7 +474,7 @@ def _run_gate_locked(drafts, binary, src, asm, out, good_sha, propagate, source_
     # Each rung hands `verified_out` straight to harvest_verify, which OPENS IT FOR WRITE. So every
     # stage TRUNCATES the previous stage's list, and a ladder whose last rung banks nothing leaves an
     # EMPTY file behind while `verified` (this list, built with +=) is correct. Measured: stage 0
-    # banked 23 fns in ov_SC03_107, the JSON verdict listed all 23, and `.run/extend_verified.
+    # banked 23 fns in ov_SC03_107, the JSON verdict listed all 23, and `cache/extend_verified.
     # ov_SC03_107.txt` was 1 byte — so `dedup_extend` read 0, printed "BANKED 0 / 46", and SKIPPED
     # the registry update for 23 banks that were already spliced into the tree and byte-verified.
     # The consumer was not wrong to trust the file; the file was wrong. Rewrite it ONCE, at the end,
@@ -533,7 +534,7 @@ def _run_gate_locked(drafts, binary, src, asm, out, good_sha, propagate, source_
         # empty-plan no-op. A swallowed revert previously hid a real ×134 gain (cont.4); never again.
         pout = (pr.stdout or "") + (pr.stderr or "")
         if pr.returncode != 0 and "nothing to propagate" not in pout:
-            errlog = os.path.join(REPO, ".run/auto/last_propagate_error.log")
+            errlog = os.path.join(REPO, "cache/auto/last_propagate_error.log")
             try:
                 open(errlog, "w").write(pout)
             except OSError:
@@ -664,14 +665,14 @@ def main():
     ap.add_argument("--no-propagate", action="store_true")
     ap.add_argument("--commit", action="store_true")
     # PARALLEL-SAFETY (P30 wave 3). run_gate() has always taken per-worker result paths, but the CLI
-    # never exposed them, so every CLI invocation used the SHARED `.run/harvest_{verified,failed}.txt`.
+    # never exposed them, so every CLI invocation used the SHARED `cache/harvest_{verified,failed}.txt`.
     # Two CLI gates running at once (one per binary — which is safe on every OTHER axis, since the
     # byte-gate is per-binary) would read each other's results and mis-attribute banks: the §55b
     # trap-4 shared-scratch defect that bit match_one in Phase 28, one level up. Default to a
     # PER-BINARY path so parallel gating is safe by construction rather than by remembering a flag.
     ap.add_argument("--verified-out", default=None,
                     help="where harvest_verify writes the verified list (default: per-binary, "
-                         ".run/harvest_verified.<binary>.txt — do not share across concurrent gates)")
+                         "cache/harvest_verified.<binary>.txt — do not share across concurrent gates)")
     ap.add_argument("--failed-out", default=None)
     ap.add_argument("--skip-stages", default=None,
                     help="comma-separated ladder rungs to switch OFF by tool name (e.g. "
@@ -706,8 +707,8 @@ def main():
                        good_sha=a.good_sha,
                        propagate=not a.no_propagate, source_tag=a.source_tag, commit=a.commit,
                        src_file=a.src_file,
-                       verified_out=a.verified_out or f".run/harvest_verified.{b}.txt",
-                       failed_out=a.failed_out or f".run/harvest_failed.{b}.txt")
+                       verified_out=a.verified_out or f"cache/harvest_verified.{b}.txt",
+                       failed_out=a.failed_out or f"cache/harvest_failed.{b}.txt")
     print(json.dumps(summary))
 
 

@@ -16,7 +16,7 @@ Ghidra-C for drafting) ▸ the member at the family's modal address. The whole-b
 arbiter (G3/P9): this survey RANKS and CLASSES; it never asserts a match.
 
   .venv/bin/python tools/family_hseq.py
-  -> .run/family_hseq.json (full, ranked by templatable byte-weight) + docs/family-hseq.md (digest, committed)
+  -> cache/family_hseq.json (full, ranked by templatable byte-weight) + docs/family-hseq.md (digest, committed)
 
 Ground truth = the sigs (`make sig-overlays`) + src stubs. Companion to tools/family_manifest.py (h_norm).
 """
@@ -31,6 +31,7 @@ EX_OV = "ov_SC01_077"     # the canonical drafting overlay (cached Ghidra-C)
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus   # the derived corpus oracle (Phase 26-A)
+from cache_data import need
 
 
 def load():
@@ -49,8 +50,10 @@ def load():
         stubs["resident"] = set(corpus.stubs("resident"))
     inst = []
     seen = []       # P33 A4: the binaries this map actually scanned — its own denominator (R41)
-    for p in sorted(glob.glob(".run/sig.ov_*.jsonl")) + sorted(glob.glob(".run/sig.md_*.jsonl")) \
-             + sorted(glob.glob(".run/sig.resident.jsonl")):
+    for g in ("ov_*", "md_*", "resident"):
+        need(f"cache/sig.{g}.jsonl", "make sig-all")
+    for p in sorted(glob.glob("cache/sig.ov_*.jsonl")) + sorted(glob.glob("cache/sig.md_*.jsonl")) \
+             + sorted(glob.glob("cache/sig.resident.jsonl")):
         base = os.path.basename(p)[len("sig."):-len(".jsonl")]
         ov = base
         st = stubs.get(ov)
@@ -174,7 +177,7 @@ def main():
     # members (audit_binaries CHECK 4) read "217 binaries missing" off an empty-but-complete map.
     out = {"metrics": metrics, "tailcheck": tailcheck, "binaries": sorted(scanned),
            "open_instances": sum(1 for i in inst if not i[-1]), "families": families}
-    json.dump(out, open(".run/family_hseq.json", "w"))
+    json.dump(out, open("cache/family_hseq.json", "w"))
 
     # ---- digest ----
     multi = [f for f in families if f["n_members"] >= 2 or f["n_matched"] >= 1]
@@ -187,8 +190,8 @@ def main():
     # R32/R36: report the scope we ACTUALLY scanned, never a hardcoded count. The literal "134" sat
     # here while the tool (correctly, via the src/ov_* + sig.ov_* globs) scanned 138 — a generated
     # doc that misreports its own scope reads exactly like a tool that missed 4 binaries.
-    n_sigs = len(glob.glob(".run/sig.ov_*.jsonl")) + len(glob.glob(".run/sig.md_*.jsonl")) \
-             + len(glob.glob(".run/sig.resident.jsonl"))   # the SAME globs load() scans — cannot drift
+    n_sigs = len(glob.glob("cache/sig.ov_*.jsonl")) + len(glob.glob("cache/sig.md_*.jsonl")) \
+             + len(glob.glob("cache/sig.resident.jsonl"))   # the SAME globs load() scans — cannot drift
     # ...AND DERIVE WHAT THAT COUNT *MEANS*, for the same reason (P30 S47). The count above was
     # already derived, but the PROSE beside it read "the N OVERLAYS only (no main, no resident)" —
     # hardcoded, and false since S44 widened load() to the md_* modules and the resident. Measured
@@ -196,7 +199,7 @@ def main():
     # the §159 coverage law broken by the file that documents coverage, on the repo's most
     # load-bearing targeting oracle — and it is exactly how "main is barren" survived unexamined.
     # DERIVE FROM WHAT WAS ACTUALLY LOADED, not from which sig files happen to exist on disk.
-    # First cut of this fix read `glob(".run/sig.main.jsonl")` and stamped "main INCLUDED" the moment
+    # First cut of this fix read `glob("cache/sig.main.jsonl")` and stamped "main INCLUDED" the moment
     # that file was created — while load() still did not glob it. That is the SAME defect one layer
     # down: a stamp describing the filesystem instead of the run. `inst` is the authority.
     _bins = {x[0] for x in inst}
@@ -254,7 +257,7 @@ def main():
                  f"{f['byte_weight_templatable']//4:,} |")
     open("docs/family-hseq.md", "w").write("\n".join(L) + "\n")
 
-    # OVERLAYS-ONLY, and say so ON STDOUT. load() globs .run/sig.ov_*.jsonl — main and the resident
+    # OVERLAYS-ONLY, and say so ON STDOUT. load() globs cache/sig.ov_*.jsonl — main and the resident
     # are NOT in these denominators, so every number here runs ~0.3-1.0pp ABOVE the authoritative
     # `make report` / docs/progress.fleet.md fleet numbers. docs/family-hseq.md has always carried
     # the "(overlays)" qualifier; this print did not — and stdout is the channel a session actually
@@ -269,7 +272,7 @@ def main():
           f"proceeds; it is a point-in-time reference, NOT an invariant to match]")
     print(f"frontier: {len(multi)} target families ({len(subst)} substantial, {len(with_matched)} w/ matched sib) "
           f"+ {len(singles)} singletons")
-    print(f"-> .run/family_hseq.json + docs/family-hseq.md")
+    print(f"-> cache/family_hseq.json + docs/family-hseq.md")
 
 
 if __name__ == "__main__":

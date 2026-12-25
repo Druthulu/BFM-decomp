@@ -4372,7 +4372,7 @@ paths on a schedule. `docs/generic-decomp-package.md` records what a NEW decomp 
 
 ### MISTAKES WORTH NOT REPEATING (mine)
 * **I ran `make clean` on a live lane twice.** The first guard I wrote inferred liveness from scratch
-  mtimes; it failed BOTH ways (a `.run/*wave*` glob blew past ARG_MAX so it silently passed, and a
+  mtimes; it failed BOTH ways (a `scratch:*wave*` glob blew past ARG_MAX so it silently passed, and a
   thinking agent is indistinguishable from a finished one). Four agents lost their `asm/` mid-draft.
   Liveness is now RECORDED (`lane_inflight`), never inferred.
 * **The restore lied.** `make extract-all` printed `212 extracted, 0 failed` while **106 of 213**
@@ -5111,7 +5111,7 @@ did the work it claims.** That named gap, not a general audit, was the thing to 
 All 21 historical plan files were classified by how they spell `drafts`:
 ```
 606 of 668 plan rows : ABSOLUTE  (/home/musashi/bfm-decomp/scratch:...)  -> resolve under ANY cwd
- 62 of 668 plan rows : .run/-rooted relative  -> ALL THREE are S70's own plans, written today
+ 62 of 668 plan rows : scratch-rooted relative  -> ALL THREE are S70's own plans, written today
 ```
 S67/S68/gate_wave/jtbl/pg all passed absolute paths. **The defect never fired before this session; no
 historical verdict is suspect and no re-gate campaign is owed.** The S70 FINAL block's "⚠ UNAUDITED:

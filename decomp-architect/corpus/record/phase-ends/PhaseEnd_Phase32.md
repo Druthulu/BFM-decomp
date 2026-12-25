@@ -40,9 +40,9 @@ register pins, fences or asm bodies in the final two banks**.
   --work` dir — the standalone compile is NOT faithful on main TUs) + **`alloc_table.py`** (global's allocation order /
   priorities / hard regs from the dumps) (S85); `backlog.py` tie-break repair (a re-verdict could never render); the
   `jr_isolate_all` provided-types fix (§496), `jtbl_carve --pre` + `harvest_verify` extract-rc + `interleave_check --pre`
-  fixes (§498); the Makefile `C_SRCS` dotfile guard (`563a21144`); `.run/P32/t3s3/bank.sh` + `splice.py` (the overlay bank
+  fixes (§498); the Makefile `C_SRCS` dotfile guard (`563a21144`); `scratch:P32/t3s3/bank.sh` + `splice.py` (the overlay bank
   chain: verbatim grep → rtu → splice → one build → sha → commit-on-green; session trailer from `$CLAUDE_SESSION`);
-  `exclude_audit --write` drops banked pins; `frontier_classify` census JSONs for every step (`.run/P32/frontier_*.json`).
+  `exclude_audit --write` drops banked pins; `frontier_classify` census JSONs for every step (`scratch:P32/frontier_*.json`).
 - **Knowledge base:** `docs/matching-cookbook.md` **§496–§501-R** (the four T1a instrument classes; §499 module onboarding; §500
   the T3 closers/classes + §500-F/G/H/I; §501–§501-L the twelve S83 dump-read laws; §501-M/§501-O the phantom-slot producer
   censuses; §501-N/§501-P port-the-sibling's-spelling; **§501-Q the combine self-update ghost slot; §501-R the three-times-read
@@ -55,7 +55,7 @@ register pins, fences or asm bodies in the final two banks**.
   PROJECT_CONTEXT.md + the doc map; the session start reads it instead of all PhaseEnds); `CLAUDE.md` load order + Phase
   Boundary step 3b; `phase-ends/README.md`; SETUP §7; the two memories. `phase-ends/CURRENT_PHASE.md` → **`phase-ends/logs/
   Phase32.md`** (R19). This file.
-- `.run/P32/**` allowlisted subtrees (R20 — the drafts, variants, reproducers, verdict logs, bank bodies, slates, notes and
+- `scratch:P32/**` allowlisted subtrees (R20 — the drafts, variants, reproducers, verdict logs, bank bodies, slates, notes and
   gate/R22 logs are the only copy of this work): `t3/`, `t3s3/`, `t4/`, `t4b/`, `t4c/`, `t4d/`, `t4e/`, `t5x/`.
 
 **Tools/packages installed:** none external (no apt/pip). No Ghidra DB change (the SessionStart hook's headless MCP was
@@ -64,9 +64,9 @@ never written to; the `ghidra/` churn is R23 restart-noise, never staged).
 **Verification results (literal, at close):**
 - `make clean && make extract-all && make check-all` (after the last bank, `ffb1949a1`) → clean EXIT=0 · **extract-all: 217
   extracted, 0 failed of 217 (+ main, serial)** EXIT=0 · **check-all: 218 passed, 0 failed of 218** EXIT=0 at 16:13:17 MDT
-  (`.run/P32/t4e/r22_{clean,extract,check}.log`). R22 was also run after every earlier banked batch of the phase (T1a 213/213;
+  (`scratch:P32/t4e/r22_{clean,extract,check}.log`). R22 was also run after every earlier banked batch of the phase (T1a 213/213;
   T1b+T1c 213/213; T2c 218/218; T3 218/218 ×3; T4b 218/218 ×2; the row-(d) bank 218/218) — no batch closed red.
-- `make report` (`.run/P32/t4e/report_close.log`): **FLEET fn-count 363,214 / 363,214 = 100.00% · instr-weighted 13,488,497 /
+- `make report` (`scratch:P32/t4e/report_close.log`): **FLEET fn-count 363,214 / 363,214 = 100.00% · instr-weighted 13,488,497 /
   13,488,497 = 100.0% · distinct-code 5,816,589 / 5,816,589 = 100.0% (90,984 / 90,984 unique fns) · MAIN game-code 41,534 /
   41,534 = 100.0% · INCLUDE_ASM 0 · NON_MATCHING 0 (G4) · LINKED PsyQ objects 1,256 · REAL substantive 360,737 · dedup 2,220
   groups / 255,708 instances.** The digest's main denominator is 41,534; the corrected one is 41,556 (the 22-instruction Ghidra
@@ -74,12 +74,12 @@ never written to; the `ghidra/` churn is R23 restart-noise, never staged).
 - `make report BINARY=main` (`report_main_close.log`): **REAL 789 · LINKED 1,256 · VERBATIM 3 · INCLUDE_ASM 0 · matchable 2,091 ·
   byte-identical 2,091 / 2,091 = 100.00% · build SHA1 `143dbb89f34491258bbc27810d0a12ec8b43a8dd`** (the WITH/WITHOUT-SDK-object-dirs
   dual invariant was proven in P31 S79 and re-exercised by every `gate_main` clean rebuild this phase).
-- `make tools-health` → OK at the T4b close (`.run/P32/t4d/tools_health.log`: sigs fresh; corpus(+resident) 0 PHANTOM + 0
+- `make tools-health` → OK at the T4b close (`scratch:P32/t4d/tools_health.log`: sigs fresh; corpus(+resident) 0 PHANTOM + 0
   TRUNCATED; cdecl; audit-binaries 218/218 citizens (R36); report lint + dedup 2,220 validated / 0 failed; cookbook-index OK;
-  split_indicator 218 OK); the post-T4c run is `.run/P32/t4e/tools_health.log` (read by the next session's preflight if it had
+  split_indicator 218 OK); the post-T4c run is `scratch:P32/t4e/tools_health.log` (read by the next session's preflight if it had
   not finished when this file was written — the only tree changes since the T4b-close run are the two main banks, both gated
   by `gate_main`'s clean rebuild).
-- Census `tools/frontier_classify.py` → `.run/P32/frontier_t4c_final.json`: **0 stubs / 0 instructions** (the phase's arc: open
+- Census `tools/frontier_classify.py` → `scratch:P32/frontier_t4c_final.json`: **0 stubs / 0 instructions** (the phase's arc: open
   21 → T2c 54 → T3 15 → T4b 4 → S84 3 → S85 2 → 0). `verbatim_check --strict`: **5 bodies == 5 manifest rows, all PERMANENT**.
   `exclude_audit --assert-fresh config/wave_exclude.txt`: 0 entries. `twin_rescan`: 0 open. `make audit-disc`: residue 0,
   UNCLAIMED 0 of 220 (T4b close).

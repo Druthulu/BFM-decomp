@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """build_commit_map.py — the public ordinal → new-hash map, and the private old → new map (P33 C7).
 
-    tools/public_rewrite/build_commit_map.py [--new .run/public_rewrite/repo.git]
+    tools/public_rewrite/build_commit_map.py [--new cache/public_rewrite/repo.git]
 
 Writes docs/commit-map.tsv (PUBLIC): one row per commit of the OLD main in order — `ordinal  new_hash  author_date
 committer_date  subject` — with NO old hash anywhere (asserted: the scrub over the file's own bytes makes 0
 replacements). The pruned purge-only commit keeps its row with `new_hash` = 40 zeros so the ordinals stay dense and
 every `commit:NNNN` token in history has a row. Dates/subjects are read from the NEW commits (already scrubbed by the
 rewrite); the pruned row's from the old commit, scrubbed here.
-Writes .run/public_rewrite/old-to-new.tsv (PRIVATE, for probe_github.sh): `ordinal  old_hash  new_hash`.
+Writes cache/public_rewrite/old-to-new.tsv (PRIVATE, for probe_github.sh): `ordinal  old_hash  new_hash`.
 """
 import argparse
 import sys

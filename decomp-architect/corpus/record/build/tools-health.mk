@@ -42,7 +42,7 @@ tools-health:
 	# Phase 35 T7: the S1 invariant — one source per unique function — as a gate (R36): the census self-test (7 verdicts), then the
 	# strict check by exit code (R97): no same-address class unshared unless ledgered in config/dedup_exceptions.tsv, no DEFINE_func_
 	# site under src/ (--strict-macros), and the sig-blind second oracle (--strict-text). Runs BEFORE report so progress.py reads a
-	# fresh .run/P35/census/share_census.json for its duplicate-copy fields.
+	# fresh cache/census/share/share_census.json for its duplicate-copy fields.
 	$(VENV_PY) tools/share_census.py --selftest
 	# 3.42 T6.c4: --scope all — the cross-address classes count too (each settled one is ledgered; was the same-vram default)
 	$(VENV_PY) tools/share_census.py --check --scope all --strict-macros --strict-text --quiet

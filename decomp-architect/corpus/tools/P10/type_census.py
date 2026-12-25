@@ -28,7 +28,7 @@ WHAT IT MEASURES (every number the structs phase publishes comes from here — R
                    ledger row's disagreement reproduced from the declarations.
 
 USAGE
-    tools/type_census.py [-j N] [--out-dir .run/P37/census] [--no-cache]      # the census + the map + the render
+    tools/type_census.py [-j N] [--out-dir cache/census/types] [--no-cache]      # the census + the map + the render
     tools/type_census.py --sites                                              # also write sites.jsonl (every record)
     tools/type_census.py --check                                              # T8's gate (exit 1 on any violation)
     tools/type_census.py --check-structs                                      # P38's struct gate: dup/outside-canon/dead/variants/pad names/parse-error decls/controls
@@ -52,7 +52,7 @@ import share_census as sc          # noqa: E402  (mask_text, scan_text, fleet_an
 import lever_census as lc          # noqa: E402  (enumerate_files, header_includers, src_stamp, git_head)
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-OUT_DIR_DEFAULT = ".run/P37/census"
+OUT_DIR_DEFAULT = "cache/census/types"
 _PROG = dict(on=False, at=0.0, last=None)   # T22.c56: main() turns on `PROGRESS: <stage> n/m` on stderr (a library walk stays quiet)
 
 
@@ -1656,18 +1656,16 @@ def run_census(jobs, use_cache=True, out_dir=OUT_DIR_DEFAULT, want_sites=False):
 # the Phase-36 inheritance: the parked classes, in ONE file with their reasons (the record had none — the reasons were split
 # across the S104/S105 log prose, the bank lists' MSG column and each pack's mechanism.md)
 # ----------------------------------------------------------------------------------------------------------------------
-PICK_PY = REPO / ".run/P36/s105/pick.py"
-PACKS = REPO / ".run/P36/agents"
+PARK_SET = REPO / "docs/evidence/P36/park_set.txt"      # the PARK names of the P36 S105 picker
+PACKS = REPO / "docs/evidence/P36/agents"
 NEEDS_RX = [("signature", re.compile(r"signature|prototype|\(void\)|returns? the|return type|parameter", re.I)),
             ("carve", re.compile(r"\bcarve", re.I)), ("gte", re.compile(r"gte_|stORGB|GTE", re.I)),
             ("struct", re.compile(r"\bstruct|\bunion|array|record", re.I)), ("irreducible", re.compile(r"irreducib|PERMANENT|proven.*plain C|NOT closed", re.I))]
 
 def park_set():
-    if PICK_PY.exists():
-        m = re.search(r'PARK = set\("""(.*?)"""\.split\(\)\)', PICK_PY.read_text(), re.S)
-        if m:
-            return set(m.group(1).split())
-    return set()
+    if not PARK_SET.exists():
+        sys.exit("type_census: docs/evidence/P36/park_set.txt is absent - restore it: git checkout -- docs/evidence/P36")
+    return set(PARK_SET.read_text().split())
 
 def pack_headline(alias, fn):
     d = PACKS / f"{alias}__{fn}"
@@ -1699,7 +1697,7 @@ def write_parked(out_dir):
         return dict(error=str(e))
     park = park_set()
     if not park:
-        return dict(error="no PARK set found in .run/P36/s105/pick.py")
+        return dict(error="docs/evidence/P36/park_set.txt names no function")
     ex = ds.exemplars(include_done=True)
     rows = []
     seen_fn = set()
@@ -1718,8 +1716,8 @@ def write_parked(out_dir):
     out = REPO / out_dir / "parked.tsv"
     out.parent.mkdir(parents=True, exist_ok=True)   # 3.41 T2: run_census calls this before its own mkdir; --no-cache into a fresh dir crashed
     with out.open("w") as fh:
-        fh.write("# .run/P37/census/parked.tsv — the Phase-36 parked classes, in one file with their reasons (type_census.write_parked; generated).\n")
-        fh.write("# A RESIDUE class of the P36 ledger whose exemplar is in .run/P36/s105/pick.py's PARK set; `needs` is read from the pack's mechanism.md headline\n")
+        fh.write("# cache/census/types/parked.tsv — the Phase-36 parked classes, in one file with their reasons (type_census.write_parked; generated).\n")
+        fh.write("# A RESIDUE class of the P36 ledger whose exemplar is in docs/evidence/P36/park_set.txt; `needs` is read from the pack's mechanism.md headline\n")
         fh.write("# (signature | carve | gte | struct | irreducible | ?); `patches` lists the ready patch files. The second block lists PARK names whose latest\n")
         fh.write("# ledger verdict is LEVER-FREE (a minimum-lever bank — its surviving marked sites are counted by lever_census, not here).\n")
         fh.write("fn\talias\ttu\tcopies\tsites\tneeded_per_copy\tkinds\tregs\tneeds\tpack\tpatches\theadline\n")
@@ -1864,7 +1862,7 @@ def render_struct_map_md(s, types, path):
                  f"{', '.join(t['globals_at'][:4])}{'…' if len(t['globals_at']) > 4 else ''} | {', '.join(t['globals_ptr'][:4])}{'…' if len(t['globals_ptr']) > 4 else ''} |")
     L.append("")
     L.append(f"*{len(types)} types in all; the table shows the 200 largest by site count. The full map with every type's layout "
-             f"(offset, width, sign, site count per field) and conflicts is `.run/P37/census/struct_map.json`.*")
+             f"(offset, width, sign, site count per field) and conflicts is `cache/census/types/struct_map.json`.*")
     path.write_text("\n".join(L) + "\n")
 
 # ----------------------------------------------------------------------------------------------------------------------

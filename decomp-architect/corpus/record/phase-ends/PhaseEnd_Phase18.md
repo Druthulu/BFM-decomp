@@ -20,7 +20,7 @@
 - `tools/ram_probe.py` + `docs/actor-struct.md` — the actor/arg0 struct, recovered + live-verified (R10).
   **Re-confirmed byte-NEUTRAL for matching** (matching reads access width off the asm opcode, not a struct def).
 - `tools/ghidra_scripts/DecompileFunctions.java` — headless Ghidra-C batch pre-pass (no /mcp); feeds the
-  `.run/ghidra_c/` cache (300 fns) the waves draft from.
+  `scratch:ghidra_c/` cache (300 fns) the waves draft from.
 - `tools/census_conflict_callees.py` + `tools/derive_canonical_sigs.py` — the **canonical-sig layer** builders
   (one byte-neutral `s32 func_X(s32…)` per conflict callee; arity from Ghidra-C + asm read-before-write $a0–$a3).
   The 20-extern block at the top of `src/ov_SC01_077/ov_SC01_077.c` (LOCAL; reach-1 names differ per overlay).
@@ -43,14 +43,14 @@
   propagations; 2 recovery reconciles (func_8012A418 stale-sibling-decl; func_8012F68C parse-fix).
 
 *The Step-3b/Step-1 wave harness (gitignored under `.run/`, regenerable; the recipe is cookbook §17/§17a):*
-- `.run/harvest_wave_3b.js` (calibration, 16 targets) + `.run/harvest_wave_p18s1.js` (Step-1, 31 targets,
+- `scratch:harvest_wave_3b.js` (calibration, 16 targets) + `scratch:harvest_wave_p18s1.js` (Step-1, 31 targets,
   +embedded canonical callee sigs +call-site-cast/re-validate). `tools/gen_harvest_targets.py` generates the
   per-target callee-sig/data-decl manifest the Step-1 prompt embeds.
 - `phase-ends/CURRENT_PHASE.md` → **`phase-ends/logs/Phase18.md`** (R19 archive). `phase-ends/PhaseEnd_Phase18.md` — this file.
 
-**Local artifacts (gitignored / regenerable):** `.run/ghidra_c/*` (300 cached Ghidra-C), `.run/drafts-*`
-(wave drafts + gate-staging dirs), `.run/p18/*` (T1/T2-T3 analyses, exemplar scratch), `.run/harvest_*.js`,
-`.run/*_targets*.json`, `build/`, `expected/`, `asm/`, `assets/`. `tools/reference/` (the cloned gcc/Xenogears
+**Local artifacts (gitignored / regenerable):** `scratch:ghidra_c/*` (300 cached Ghidra-C), `scratch:drafts-*`
+(wave drafts + gate-staging dirs), `scratch:p18/*` (T1/T2-T3 analyses, exemplar scratch), `scratch:harvest_*.js`,
+`scratch:*_targets*.json`, `build/`, `expected/`, `asm/`, `assets/`. `tools/reference/` (the cloned gcc/Xenogears
 source). The 134 overlay Ghidra programs are script-reproducible (DB-commit deferred as regenerable).
 
 **Tools/packages installed:** None — the whole phase used the existing Phase-4/6/10/11/12/13 toolchain + venv.
@@ -169,8 +169,8 @@ scale-up.
    (the def lands in `engine_core.h`, included first, so no implicit-int forms), gate-after; build a small
    helper or a `dedup_propagate` mode for "matched-but-fails-in-place-gate" functions.
 3. **[THE CORE — DO THIRD] Scale the toolkit waves over the tractable-247 reach-134 tail.** Setup: regenerate
-   Ghidra-C (`DecompileFunctions.java`, headless) for the uncached tractable fns (the `.run/ghidra_c/` cache is
-   only 300; this session's fresh cached+stub pool was ~27). Then run the **Step-1 wave prompt (`.run/
+   Ghidra-C (`DecompileFunctions.java`, headless) for the uncached tractable fns (the `scratch:ghidra_c/` cache is
+   only 300; this session's fresh cached+stub pool was ~27). Then run the **Step-1 wave prompt (`scratch:
    harvest_wave_p18s1.js` recipe = §17 toolkit + embedded canonical callee sigs + call-site-cast/re-validate)**.
    **Batch size: 50, banking a prompt+tooling improvement each batch for the first 2–3, then scale to 100+ once
    the close-rate plateaus.** Rationale (Drew's question): **not 20** (per-batch gate/diagnose/commit overhead

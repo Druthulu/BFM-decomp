@@ -7,8 +7,8 @@ measured S71: 4 of 9 probed drafts were `MATCH <n> ins` in their real TU inside 
 ZERO. `recover_integration --probe-only` already answers, per draft, what the REAL TU does with it
 (it splices and runs cc1); this reads those probe logs and rebuilds the gate plan from the winners.
 
-  python3 tools/restage_matching.py --probe-dir .run/S71_probe --src .run/S71_bank \\
-      --out .run/S71_bank2 --plan .run/S71_bank2_plan.json
+  python3 tools/restage_matching.py --probe-dir cache/S71_probe --src cache/S71_bank \\
+      --out cache/S71_bank2 --plan cache/S71_bank2_plan.json
 
 R32: prints the per-binary denominators (drafts probed vs drafts kept) and asserts every kept draft
 exists on disk.

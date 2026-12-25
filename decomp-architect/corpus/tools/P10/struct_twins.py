@@ -37,7 +37,7 @@ Usage:
   tools/struct_twins.py --write                     regenerate only the `## Twins` section of docs/struct-twins.md
   tools/struct_twins.py --show <lhash>              every name's full object list (with struct_map clusters)
   tools/struct_twins.py --inventory [--out FILE]    one row per struct/union definition of the canonical type files and
-                                                    include/psyq/ (default .run/3.45/t1/struct_inventory.tsv); prints the denominators
+                                                    include/psyq/ (default cache/struct_inventory.tsv); prints the denominators
   tools/struct_twins.py --dispositions [--check] [--ledger PATH]
                                                     write/refresh config/struct_dispositions.tsv (one row per placeholder; new rows
                                                     `undisposed`, existing dispositions kept); --check: counts per disposition and class, finished vs pending,
@@ -46,7 +46,7 @@ Usage:
                                                     the merge-evidence census (3.45 T2; method docs/ops/p345-t2-struct-merge-evidence.md):
                                                     links (global / body / pointer incl. arg-eff, view), refusals, widths, size facts,
                                                     hubs, components, proposals per policy (typed, effective, views: one run computes all
-                                                    three) -> DIR (default .run/3.45/t2) {links,refused,hubs,components,proposals}.<policy>.tsv
+                                                    three) -> DIR (default cache/struct_links) {links,refused,hubs,components,proposals}.<policy>.tsv
                                                     and {widths,sizes,eff,poly,decl_param,twins,unplaced}.tsv; sorted summary on stdout.
                                                     --propose writes the policy's (default effective) proposals into the ledger (rows whose
                                                     reason ends in `applied:<commit>` kept). T2.c4: outside policy typed the hub test keys
@@ -55,7 +55,7 @@ Usage:
                                                     T2.c5: cast-view accesses (`((T *)x)->f`, any x) feed the width maps (all policies) and,
                                                     through a parameter (or its single-source local), the parameter slot's own offsets.
                                                     Needs a built tree (build/**/*.d, the ELFs)
-                                                    and fresh build/sig_evidence/census.jsonl + .run/sig.<alias>.jsonl: exit 2 otherwise
+                                                    and fresh build/sig_evidence/census.jsonl + cache/sig.<alias>.jsonl: exit 2 otherwise
   tools/struct_twins.py --selftest                  the --links fixtures on a synthetic tree (own symtab, .d map, sig rows); exit 0 iff all pass
   (--links / --selftest import sig_evidence, which needs rabbitizer: the tool re-execs itself under .venv/bin/python when missing)
 
@@ -86,7 +86,7 @@ import type_census as tc   # noqa: E402
 from struct_layout import UNK_RX, PAD_RX   # noqa: E402  (3.45 T1: the inventory's unk / pad field counts)
 from struct_layout import field_offsets, scalar_of   # noqa: E402  (3.45 T2 --links: member offsets and widths)
 se = None   # sig_evidence (3.45 T2 --links: the .d / ELF / placement join), imported by need_se(): it needs rabbitizer (.venv)
-CENSUS_DEFAULT = tc.OUT_DIR_DEFAULT   # 3.41 T2: the gate dir, read from type_census (was a stale ".run/P38/census" literal)
+CENSUS_DEFAULT = tc.OUT_DIR_DEFAULT   # 3.41 T2: the gate dir, read from type_census (was a stale "scratch:P38/census" literal)
 TWINS_DOC = REPO / "docs" / "struct-twins.md"
 MAX_CITES = 8
 # Sony PsyQ (libgte / libgpu / libetc / libcd / libspu / libsnd / libapi / libgs) struct typedef names
@@ -177,7 +177,7 @@ def psyq_layouts():
     return out
 
 
-INVENTORY_DEFAULT = ".run/3.45/t1/struct_inventory.tsv"
+INVENTORY_DEFAULT = "cache/struct_inventory.tsv"
 LEDGER = REPO / "config" / "struct_dispositions.tsv"
 FINISHES = ("fold", "absorb", "survivor", "wall", "scalar")   # P3.45 T6 (DW4): the consolidation list; a fold/absorb finishes once applied:
 # (T18.c22: scalar, a placeholder whose real object is shown not to be a record; finishes once applied and its definition is gone)
@@ -960,7 +960,7 @@ def write(classes):
 
 # ------------------------------------------------------------------------------------------------------------ --links (3.45 T2)
 # Method: docs/ops/p345-t2-struct-merge-evidence.md, sections "Joins" through "Components", "DECL-PARAM", "Selftest fixtures".
-LINKS_DIR = ".run/3.45/t2"
+LINKS_DIR = "cache/struct_links"
 HUB_K = 4             # a slot linking >= HUB_K types ...
 HUB_OFFS = 2          # ... while its own accesses touch <= HUB_OFFS offsets is a hub (a pool, list or header helper)
 MIN_BODY_INS = 10     # body class: h_exact classes below this many instructions are coincident look-alikes (tiny-body)
@@ -2428,7 +2428,7 @@ def links_report(R, X, head):
     find, comp = E["find"], E["comp"]
     o = ["# 3.45 T2 — struct merge evidence report (generated)", "",
          f"Generated by `tools/struct_twins.py --links --report` from the tree at git `{head}`. Do not edit: rerun the generator.",
-         "Method: docs/ops/p345-t2-struct-merge-evidence.md. Full lists: `.run/3.45/t2/*.<policy>.tsv`. The ledger proposals",
+         "Method: docs/ops/p345-t2-struct-merge-evidence.md. Full lists: `cache/struct_links/*.<policy>.tsv`. The ledger proposals",
          f"(config/struct_dispositions.tsv) follow policy `effective`; sections below the counts show it. HUB_K {HUB_K} · "
          f"HUB_OFFS {HUB_OFFS} · MIN_BODY_INS {MIN_BODY_INS} · {len(ph)} placeholders of {len(rows)} inventory types.", ""]
 
@@ -2698,7 +2698,7 @@ def links(out_dir, jobs, propose=None, report=None):
 
 # --sources (3.45 T14): every cast by its pointer source, its flows, candidate parents, families, the cast-view metric
 #   (method: docs/ops/p345-t14-source-census.md). Built on links_inputs() + links_build(); tables under SOURCES_DIR.
-SOURCES_DIR = ".run/3.45/t14"
+SOURCES_DIR = "cache/source_census"
 SRC_FORMS = ("C", "P", "I", "X", "M")
 LOCAL_KINDS = ("param-copy", "ret-of", "field", "global", "arith")
 FIT_CAP = 5
@@ -3812,7 +3812,7 @@ def links_selftest():
             "    /* 0x0 */ u8 unk0;", "} A; /* size = 0x1 */", "typedef A B;", "", "/* provenance (head_types): h */", "typedef int C;",
             "/* hand */", "typedef int D;"]
     import shutil
-    pl = REPO / ".run" / "3.45" / "struct_twins_selftest" / "ledger.tsv"     # removed below
+    pl = REPO / "cache/struct_twins_selftest" / "ledger.tsv"     # removed below
     pl.parent.mkdir(parents=True, exist_ok=True)
     have_p = {k: dict(e, key=k, kind="struct", file_line="a.h:1", size="4") for k, e in cl.items() if k in ("FL", "FT", "AO", "SV", "WA")}
     have_p["AP"] = dict(row("fold", "P", "link", "C9 body: src/a.c:1", "x applied:abc1234"), key="AP", kind="struct", file_line="a.h:1", size="4")

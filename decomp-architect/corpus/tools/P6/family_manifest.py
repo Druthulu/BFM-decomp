@@ -10,18 +10,20 @@ whole-binary byte-gate (T3 proves the magnitude; T7 banks each). Leverage = the 
 many overlays carry it), NOT h_exact-reach (which is ~1-3 for a byte-shattered family).
 
   .venv/bin/python tools/family_manifest.py
-  -> .run/family_manifest.json (full, ranked by byte-weight) + docs/family-manifest.md (digest, committed)
+  -> cache/family_manifest.json (full, ranked by byte-weight) + docs/family-manifest.md (digest, committed)
 
 Ground truth = the sigs (they sign the ORIGINAL bytes, stable across matching); reproducible via
-`make sig-overlays`. Companion to the frontier surveys .run/{analyze_frontier,probe_hnorm}.py.
+`make sig-overlays`. Companion to the frontier surveys scratch:{analyze_frontier,probe_hnorm}.py.
 """
 import json, glob, os, re, sys, collections
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus   # the derived corpus oracle (Phase 26-A)
+from cache_data import need
 
 sig_by_ov = {}
-for p in sorted(glob.glob(".run/sig.ov_*.jsonl")):
+need("cache/sig.ov_*.jsonl", "make sig-overlays")
+for p in sorted(glob.glob("cache/sig.ov_*.jsonl")):
     ov = p.split("sig.")[1][:-6]
     recs = {}
     for line in open(p):
@@ -109,7 +111,7 @@ for hn, f in fam.items():
         "multi_member": f["hexclasses"] >= 2,
     })
 rows.sort(key=lambda r: -r["byte_weight"])
-json.dump(rows, open(".run/family_manifest.json", "w"), indent=0)
+json.dump(rows, open("cache/family_manifest.json", "w"), indent=0)
 
 multi = [r for r in rows if r["multi_member"]]
 with_ex = [r for r in multi if r["ov077_exemplar"]]
@@ -147,7 +149,7 @@ print(f"families {len(rows)} | multi-member {len(multi)} ({sum(r['byte_weight'] 
 print(f"levers: draftable {lev['draftable'][0]}/{lev['draftable'][1]/1e6:.1f}MB | "
       f"matched-free {lev['matched_free'][0]}/{lev['matched_free'][1]/1e6:.1f}MB | "
       f"absent {lev['absent'][0]}/{lev['absent'][1]/1e6:.1f}MB")
-print("-> .run/family_manifest.json + docs/family-manifest.md")
+print("-> cache/family_manifest.json + docs/family-manifest.md")
 
 # T3-ready picks: mid-size (100-150 ins) multi-member family, ov077-draftable, spanning most overlays
 t3 = [r for r in multi if r["ov077_exemplar"] and 100 <= r["max_nins"] <= 150 and r["instances"] >= 100]

@@ -10,7 +10,7 @@
 #   `as` = a two-line wrapper: python3 maspsx.py --run-assembler -I${COMPILER_DIR} "$@"
 # and the backend (coreapp/compilers.py PS1_GCC) drives it as
 #   /usr/bin/cpp -nostdinc INPUT | sed "s/^# 0/# 1/" > INPUT.i ; gcc ${COMPILER_FLAGS} -c -pipe -B${COMPILER_DIR}/ -o OUT INPUT.i
-# This script rebuilds that directory under .run/decompme/ (the tarball sha256-checked, maspsx from our submodule's
+# This script rebuilds that directory under cache/decompme/ (the tarball sha256-checked, maspsx from our submodule's
 # object store) and runs the same two commands. A byte-identical verdict here is what "the preset matches on
 # decomp.me" means, minus the browser.
 #
@@ -27,11 +27,11 @@
 # in the form Drew PASTES round-trips through decomp.me's `as` (D) — P34 task 2 (2026-09-08): the splat-format listing
 # is the word oracle and is never assembled; pasted into decomp.me it failed ("invalid operands `li a2,2'" — bare
 # register names resolve only through macro.inc, branch targets are absolute addresses). The paste is
-# `verbatim_target_s.py --gas`; step E writes Drew's bundle (.run/decompme/drew_bundle/) from the proven files.
+# `verbatim_target_s.py --gas`; step E writes Drew's bundle (cache/decompme/drew_bundle/) from the proven files.
 set -u
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO" || exit 2
-SCRATCH="$REPO/.run/decompme"
+SCRATCH="$REPO/cache/decompme"
 
 # ---- decomp.me's pins (source: decompme/compilers main, read 2026-09-07; verify with --upstream) ----
 OLDGCC_REL="0.13"

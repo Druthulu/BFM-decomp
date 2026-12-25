@@ -8,7 +8,7 @@ A module's own bytes constrain WHERE it loads in three ways, none of which the S
     fits exactly one base, 0x800CD348);
   * `lui` hi-halves of its address materialisations must be able to reach [base, base+size).
 The candidate list is BOUNDED, never searched: the five §S44 module slots, every DESTPTR the IDXTAB map
-recorded (`.run/idxtab_map.json`, 134 distinct), and the jal->prologue vote's top bases. Each candidate is
+recorded (`cache/idxtab_map.json`, 134 distinct), and the jal->prologue vote's top bases. Each candidate is
 scored and ranked; the byte gate (`tools/new_binary.sh` first build) remains the arbiter (P9).
 
 R39 controls (`--controls`): the byte-proven bases of seven banked modules must come out TOP-RANKED from
@@ -20,6 +20,7 @@ bytes cannot discriminate a base, and the gate cannot either; say so, do not gue
   tools/payload_base_evidence.py extracted/retail/MAIN.CD.dir/FILE_007 [--text-lo 0x34] [--json out.json]
 """
 import argparse, json, os, struct, sys, collections
+from cache_data import need, note
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SLOTS = {0x800CEDF8: "boot/resident slot", 0x800CAE08: "slot A (md_MAIN_013..041)", 0x800CCB1C: "slot B (md_MAIN_042..047)",
@@ -35,9 +36,7 @@ CONTROLS = [("md_MAIN_008", "extracted/retail/MAIN.CD.dir/FILE_008.dir/1.1", 0x8
 
 
 def destptrs():
-    p = os.path.join(REPO, ".run/idxtab_map.json")
-    if not os.path.exists(p):
-        return {}
+    p = need(os.path.join(REPO, "cache/idxtab_map.json"), "tools/idxtab_map.py")
     m = json.load(open(p))
     out = {}
     for b in m.get("binaries", []):
@@ -52,10 +51,10 @@ _SIG_STARTS = {}
 
 
 def sig_starts(alias):
-    """Function-start addresses of an onboarded binary from its sig (.run/sig.<alias>.jsonl); {} if absent."""
+    """Function-start addresses of an onboarded binary from its sig (cache/sig.<alias>.jsonl); {} if absent."""
     if alias not in _SIG_STARTS:
-        st = set(); p = os.path.join(REPO, f".run/sig.{alias}.jsonl")
-        if os.path.exists(p):
+        st = set(); p = os.path.join(REPO, f"cache/sig.{alias}.jsonl")
+        if note(p, "make sig-all"):
             for ln in open(p, errors="replace"):
                 try:
                     r = json.loads(ln); st.add(int(r["addr"], 16) if isinstance(r["addr"], str) else int(r["addr"]))
@@ -75,7 +74,8 @@ def fleet_starts():
     if _FLEET is None:
         import glob
         st = set()
-        for p in glob.glob(os.path.join(REPO, ".run/sig.ov_*.jsonl")):
+        need(os.path.join(REPO, "cache/sig.ov_*.jsonl"), "make sig-overlays")
+        for p in glob.glob(os.path.join(REPO, "cache/sig.ov_*.jsonl")):
             st |= sig_starts(os.path.basename(p)[4:-6])
         _FLEET = st
     return _FLEET

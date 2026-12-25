@@ -36,12 +36,13 @@ import shutil
 import subprocess
 import sys
 import time
+from cache_data import need
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(REPO)
 PY = ".venv/bin/python"
-NOTES = ".run/idioms_learned.md"
-LEDGER = ".run/idiom_serial_ledger.jsonl"
+NOTES = "cache/idioms_learned.md"
+LEDGER = "cache/idiom_serial_ledger.jsonl"
 
 
 def log(m):
@@ -63,7 +64,7 @@ def env_for_api():
 
 
 def pick_targets(lever, n, min_ins, allow_md):
-    a = json.load(open(".run/atlas.json"))
+    a = json.load(open(need("cache/atlas.json", "make atlas")))
     groups = a["groups"] if isinstance(a, dict) and "groups" in a else a
     out = []
     for g in groups:
@@ -229,7 +230,7 @@ def main():
             row.update(outcome="prepare-failed", note=note)
             open(LEDGER, "a").write(json.dumps(row) + "\n"); continue
 
-        outdir = f".run/idiom_serial/{t['name']}"
+        outdir = f"cache/idiom_serial/{t['name']}"
         shutil.rmtree(outdir, ignore_errors=True); os.makedirs(outdir, exist_ok=True)
         sub = os.path.dirname(sh(f"ls asm/{t['binary']}/nonmatchings/*/{t['name']}.s 2>/dev/null "
                                  "| head -1").stdout.strip())
@@ -243,7 +244,7 @@ def main():
         tf = f"{outdir}/target.json"; json.dump([t], open(tf, "w"), indent=1)
         log(f"  drafting (max {a.max_turns} turns, brief carries "
             f"{os.path.getsize(NOTES) if os.path.exists(NOTES) else 0} bytes of learned idioms)")
-        # NO --cards HERE (P31 S60). .run/aprop_cards.json is a FAMILY-card file — rows are
+        # NO --cards HERE (P31 S60). cache/aprop_cards.json is a FAMILY-card file — rows are
         # {family, members, seed, ...} with no per-function key — while api_agent's --cards wants
         # per-function wave cards. It crashed the agent at turn 0 on every target since this line
         # was written, which is why the lane's ledger held 8 rows and had "never yet run on tells".
@@ -265,7 +266,7 @@ def main():
         t0 = time.time()
         sh(f"{PY} tools/sweep_parallel.py --drafts {outdir}/gate -j 2", timeout=7200)
         banked = any(os.path.getmtime(f) >= t0 and t["name"] in open(f).read()
-                     for f in glob.glob(".run/auto/bulk/*.verified.txt"))
+                     for f in glob.glob("cache/auto/bulk/*.verified.txt"))
         if banked:
             sh("git add -A src/ config/")
             sh("git reset -q -- src/*.c")   # S59: main TUs — one writer, one committer

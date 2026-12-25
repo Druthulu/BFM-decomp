@@ -144,8 +144,8 @@ frame pointer; same-slot triple-reloads; unfilled load-delay nops). -O0 compile 
 (`ov_SC01_077_o0.c` 0x8013B568..0x8013C98C) → a **SECOND -O0 region stranded in the -O2 "after" segment.**
 - **BANK BLOCKER (orchestrator action, mine):** `ov_SC01_077` needs a **second per-file -O0 split** for
   the 0x80144B9C region (same Makefile `CC1FLAGS := -O0` mechanism as `ov_SC01_077_o0.o`). Standard
-  match_one (-O2) CANNOT verify/bank it. Agent built an -O0 match clone: `.run/t7b/work/func_80144B9C/match_o0.py`
-  (reusable for any -O0 fn in this region). Deliverable draft: `.run/t7b/close/func_80144B9C.c`.
+  match_one (-O2) CANNOT verify/bank it. Agent built an -O0 match clone: `scratch:t7b/work/func_80144B9C/match_o0.py`
+  (reusable for any -O0 fn in this region). Deliverable draft: `scratch:t7b/close/func_80144B9C.c`.
 - **RESIDUAL (2 insns):** `func_8005C324` **IS memcpy** (`config/symbols.proto-sep8.txt: memcpy=0x8005C324`).
   target precomputes `dst→$v1`,`src→$v0` then `addu $a0,$v1 / addu $a1,$v0`; mine emits direct (`la;lw`).
   gcc-2.7.2 -O0 arg-precompute in **`calls.c` — NOT in `tools/reference/gcc-2.7.2/` (only 2.8.1 there)**;
@@ -225,7 +225,7 @@ biv, and "separate base AND late init" is not co-reachable from C — q pinned �
 source stmt (emits before the movables); q as giv → the −8/−4/0 offsets fold into the `sw` so
 `emit_iv_add_mult` gets ELIMINATED (benefit→0, loop.c:3803 [2.7.2]/3823) → one base, −1 insn. Permuter plateaus
 at 5 via semantically-divergent waypoints. → INCLUDE_ASM (or a per-fn `_o0`-style split TU to host a
-scheduling hack — heavy, declined for now). Draft `.run/t7b/close/func_80178004.c`.
+scheduling hack — heavy, declined for now). Draft `scratch:t7b/close/func_80178004.c`.
 - **LEVER 1 (NEW, headline, BANKABLE, broadly applicable → §36):** the **coalescable-copy insn_count
   bump.** When the whole `$t`-file is shifted by ONE extra-hoisted loop const, `move_movables`' hoist
   threshold `2*(1+n_non_fixed_regs)` (decays −3/hoist, loop.c:1717 [2.7.2]/1904) is sitting at its `>=` boundary
@@ -288,7 +288,7 @@ Drove 80→29 (count-exact). Residual 29 = ONE placement knot (window-1's pm-and
 no dependence ceiling exists, boost unavailable reg_n_sets[$3]=5). Finish needs a pin-free reconstruction
 with the complete reuse-set (~10-20 more joint byte-gated experiments after dropping the pins) — deferred.
 Permuter reached 26 only via an ILLEGAL mutation (reads a pin before its set) — not bankable. Draft
-`.run/t7b/close/guess_DrawGaugeBar.c`; 48 experiments + gdb qty traces in `.run/t7b/fable/412A8/`.
+`scratch:t7b/close/guess_DrawGaugeBar.c`; 48 experiments + gdb qty traces in `scratch:t7b/fable/412A8/`.
 - **LEVER — the qty_compare 2500-TIE is the real root of "S3 walls" (-39):** gdb `find_free_reg`: two
   temps at EXACTLY equal `qty_compare` priority (link {3 refs/len 12}=2500 vs and-temp {2 refs/len 8}=2500)
   → tie broken by qty NUMBER = block-scan order → the loser cascades the whole $t-file rotation + store

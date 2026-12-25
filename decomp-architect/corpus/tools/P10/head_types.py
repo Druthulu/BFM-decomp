@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """head_types.py — the struct map's head types resolved to one canonical flat layout each (P38 T3).
 
-For each --type, read the record from the struct map (.run/P37/census/struct_map.json), resolve its layout by MAX-SITE SPLIT
+For each --type, read the record from the struct map (cache/census/types/struct_map.json), resolve its layout by MAX-SITE SPLIT
 (candidates = layout entries ∪ conflict-dict entries; drop bad widths, misaligned, out-of-size; pick the non-overlapping subset
 maximising the summed site count by weighted interval scheduling), render the typedef with struct_layout.render_struct, and
 write the per-offset decision record. --header / --decisions rewrite only the text between the marker lines; a missing file is
@@ -29,7 +29,7 @@ C_BEGIN, C_END = "/* head_types:begin */", "/* head_types:end */"
 MD_BEGIN, MD_END = "<!-- head_types:begin -->", "<!-- head_types:end -->"
 RETIRED_HEADER = REPO / "include" / "struct_types.h"     # P3.45 T6: --header / --add-pads refuse it (rc 2)
 
-C_SKELETON = f"""/* include/struct_types.h — the struct map's canonical layouts (P38 T3). One definition per type, visible to every space through common.h. Generated block below is written by tools/head_types.py from .run/P37/census/struct_map.json; hand-written text outside the markers survives regeneration. Naming law G62: Unkstruct_<addr>, unkHEX fields, 0xNN offset comments. */
+C_SKELETON = f"""/* include/struct_types.h — the struct map's canonical layouts (P38 T3). One definition per type, visible to every space through common.h. Generated block below is written by tools/head_types.py from cache/census/types/struct_map.json; hand-written text outside the markers survives regeneration. Naming law G62: Unkstruct_<addr>, unkHEX fields, 0xNN offset comments. */
 #ifndef STRUCT_TYPES_H
 #define STRUCT_TYPES_H
 
@@ -280,7 +280,7 @@ def selftest():
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--type", action="append", help="struct-map type name (repeatable; default the two head types)")
-    ap.add_argument("--map", default=".run/P37/census/struct_map.json")
+    ap.add_argument("--map", default="cache/census/types/struct_map.json")
     ap.add_argument("--header", help="C header to rewrite between /* head_types:begin */ … /* head_types:end */")
     ap.add_argument("--decisions", help="markdown to rewrite between <!-- head_types:begin --> … <!-- head_types:end -->")
     ap.add_argument("--add-pads", metavar="CANDIDATES.json",

@@ -56,7 +56,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = os.path.join(REPO, ".venv/bin/python")
-WT_ROOT = os.path.join(REPO, ".run/pgate")
+WT_ROOT = os.path.join(REPO, "cache/pgate")
 # The per-binary generated link inputs. DO NOT hard-code `build/<bin>/<bin>.ld` — that is the
 # OVERLAY convention and it is wrong for `main`, whose Makefile variables put the linker script at
 # `build/us/SLUS_007.26.ld` and its two undefined_*_auto.txt at the REPO ROOT. Hard-coding it made
@@ -178,21 +178,21 @@ def stage_generated(wt, binary):
     # (cookbook §442).
     # `jr_isolate_all.jr_inventory` resolves every
     # committed `.rodata` carve's owner through `family_remap.reloc_targets`, whose `nins_of`
-    # reads the gitignored `.run/sig.<binary>.jsonl`. A fresh worktree has no `.run/sig.*`, so
+    # reads the gitignored `cache/sig.<binary>.jsonl`. A fresh worktree has no `cache/sig.*`, so
     # inside a worker EVERY carve reads UNOWNED, jr_inventory R32-aborts, harvest_verify prints
     # `isolate FAILED`, and the draft is booked CARVE-REFUSED — an instrument verdict about the
     # worktree, not the function. Measured on ov_SC02_000/func_8017F950 (a RELOC-ONLY twin whose
     # body rtu-MATCHes 117/117): dry-run isolation passes in the main tree and aborts in the
     # worktree with 30 phantom UNOWNED carves; linking this one file is the difference. Read-only
     # input, so a symlink is correct (the registry is regenerated only by the main tree).
-    sig = os.path.join(REPO, ".run", "sig.%s.jsonl" % binary)
+    sig = os.path.join(REPO, "cache", "sig.%s.jsonl" % binary)
     if os.path.exists(sig):
-        os.makedirs(os.path.join(wt, ".run"), exist_ok=True)
-        dst = os.path.join(wt, ".run", "sig.%s.jsonl" % binary)
+        os.makedirs(os.path.join(wt, "cache"), exist_ok=True)
+        dst = os.path.join(wt, "cache", "sig.%s.jsonl" % binary)
         if not os.path.lexists(dst):
             os.symlink(sig, dst)
     else:
-        missing.append(".run/sig.%s.jsonl (jtbl isolation cannot resolve carve owners without it)" % binary)
+        missing.append("cache/sig.%s.jsonl (jtbl isolation cannot resolve carve owners without it)" % binary)
     return missing
 
 
@@ -323,9 +323,9 @@ def gate_one(idx, pin, job):
     t0 = time.time()
     wt = job.get("_wt")
     # THE DRAFTS PATH IS RESOLVED AGAINST THE MAIN REPO, NEVER THE WORKTREE (P31 S70).
-    # gate_stage runs with `cwd=wt`, so a RELATIVE --drafts resolved inside the worktree. `.run/` is
+    # gate_stage runs with `cwd=wt`, so a RELATIVE --drafts resolved inside the worktree. `cache/` is
     # deliberately not linked into a worktree (see the verdict-layer note below), so every plan
-    # pointing at the project's own scratch convention (R12: all scratch lives under .run/) landed on
+    # pointing at the project's own data convention (drafts live under cache/) landed on
     # a path that does not exist there. gate_stage then found 0 drafts, banked 0, and exited rc=0 —
     # a clean success reporting a TRUE number about an EMPTY world. Measured: 35 binaries / 57 drafts
     # "banked 0" in 1-2s each, while the SAME drafts gated in-tree banked 15/16 and 3/6.
@@ -382,10 +382,10 @@ def gate_one(idx, pin, job):
         scope = src_scope(wt, binary)      # BEFORE the gate: a bank deletes the stub naming its TU
         # STALE VERDICTS FROM AN EARLIER JOB IN THIS REUSED WORKTREE (P31 S71). Worktrees wt0..wtN
         # are reused across jobs, and the verdict layer below reads every
-        # `.run/harvest_failed*.classified.txt` it finds — so a later job inherited an earlier
+        # `cache/harvest_failed*.classified.txt` it finds — so a later job inherited an earlier
         # binary's rows and reported them under its own name (ov_SC04_011 carrying a verdict whose
         # own text names src/ov_SC01_009/...). Clear them so a verdict belongs to the job that made it.
-        for _stale in glob.glob(os.path.join(wt, ".run", "harvest_failed*.classified.txt")):
+        for _stale in glob.glob(os.path.join(wt, "cache", "harvest_failed*.classified.txt")):
             try:
                 os.remove(_stale)
             except OSError:
@@ -432,9 +432,9 @@ def gate_one(idx, pin, job):
         # printed EARLIER by harvest_verify, never survived. gater_lane's in-tree retry therefore
         # could not tell "the worktree was blind" from "cc1 emitted a real diagnostic naming the
         # function", and retried all 22 binaries serially for nothing (measured S69: ~20 min).
-        # THE VERDICT LAYER LIVES IN THE WORKTREE'S OWN .run/ AND DIES WITH IT (P31 S69, R47).
+        # THE VERDICT LAYER LIVES IN THE WORKTREE'S OWN cache/ AND DIES WITH IT (P31 S69, R47).
         # `harvest_verify` writes `<stem>.classified.txt` — ONE ROW PER FUNCTION with the exact cc1
-        # diagnostic. `.run/` is not symlinked into a worktree, so those rows were lost and survived
+        # diagnostic. `cache/` is not symlinked into a worktree, so those rows were lost and survived
         # only because gater_lane re-ran the whole binary IN-TREE afterwards, purely as a side effect.
         # Copy them out, and derive the class summary FROM THEM.
         #
@@ -444,7 +444,7 @@ def gate_one(idx, pin, job):
         # gate that consumed it never fired once. A field that is always empty makes its consumer a
         # no-op, silently (R54); reading the artifact the tool actually writes cannot drift that way.
         verdicts, cls = [], ""
-        wrun = os.path.join(wt, ".run")
+        wrun = os.path.join(wt, "cache")
         if os.path.isdir(wrun):
             for name in sorted(os.listdir(wrun)):
                 if name.startswith("harvest_failed") and name.endswith(".classified.txt"):
@@ -455,7 +455,7 @@ def gate_one(idx, pin, job):
                     verdicts.extend(rows)
                     try:
                         shutil.copy(os.path.join(wrun, name),
-                                    os.path.join(REPO, ".run/gate_lane/%s.pgate.classified.txt" % binary))
+                                    os.path.join(REPO, "cache/gate_lane/%s.pgate.classified.txt" % binary))
                     except OSError:
                         pass
         # A row is `<fn>\t<CLASS>: <diagnostic>`. The CLASS alone is not enough to decide whether the
@@ -534,9 +534,9 @@ def main():
     # ---- MERGE: adopt only files whose main-tree copy is still the pinned version (never clobber)
     adopted, refused, new_files = [], [], []
     if a.no_merge:
-        print("[pgate] --no-merge: main tree untouched; %d file(s) held in .run/pgate_results.json"
+        print("[pgate] --no-merge: main tree untouched; %d file(s) held in cache/pgate_results.json"
               % sum(len(r.get("files") or {}) for r in results), flush=True)
-        json.dump(results, open(os.path.join(REPO, ".run/pgate_results.json"), "w"), indent=1)
+        json.dump(results, open(os.path.join(REPO, "cache/pgate_results.json"), "w"), indent=1)
         return
     for r in results:
         for p, text in (r.get("files") or {}).items():
@@ -619,7 +619,7 @@ def main():
         # reporting "asm/<binary> is MISSING from the tree" mid-draft, one surviving only because it
         # found an old snapshot. Putting the guard only on the standalone script left this path —
         # the one actually used most — unguarded. A guard belongs where the operation is (R54).
-        # Liveness from the RECORDED ledger, never from scratch-dir mtimes: a `.run/*wave*` glob
+        # Liveness from the RECORDED ledger, never from scratch-dir mtimes: a `cache/*wave*` glob
         # blew past ARG_MAX and made the heuristic silently PASS on a live lane, and even fixed it
         # could not tell a thinking agent from a finished one.
         _lf = sh([sys.executable, "tools/lane_inflight.py", "list"])
@@ -633,7 +633,7 @@ def main():
             # a loud error nobody counts (R32): it reads as "verified" at session close. This file
             # is the countable form — the session checkpoint must quote it, and it is deleted only
             # by an R22 that actually runs green.
-            with open(os.path.join(REPO, ".run/R22_DEBT"), "a") as fh:
+            with open(os.path.join(REPO, "cache/R22_DEBT"), "a") as fh:
                 fh.write("%s deferred after commit of %s (%d file(s))\n"
                          % (time.strftime("%H:%M:%S"), head_commit()[:9], len(adopted)))
             a.r22 = False
@@ -648,8 +648,8 @@ def main():
             sys.exit("[pgate] ABORT — fleet NOT green after merge; files left in tree for inspection (R42)")
         # a green fleet clears every deferred check — that is what the debt file was waiting for
         try:
-            os.remove(os.path.join(REPO, ".run/R22_DEBT"))
-            print("[pgate] cleared .run/R22_DEBT (fleet verified green)", flush=True)
+            os.remove(os.path.join(REPO, "cache/R22_DEBT"))
+            print("[pgate] cleared cache/R22_DEBT (fleet verified green)", flush=True)
         except OSError:
             pass
 
@@ -663,11 +663,11 @@ def main():
             "commit", "-q", "-m", msg])
         print("[pgate] committed %s" % head_commit()[:9], flush=True)
 
-    json.dump(results, open(os.path.join(REPO, ".run/pgate_results.json"), "w"), indent=1)
+    json.dump(results, open(os.path.join(REPO, "cache/pgate_results.json"), "w"), indent=1)
     # A per-run copy: the fixed path is overwritten by the next run, which is exactly how the S80
     # banked-but-not-merged case lost its evidence before anyone looked.
-    os.makedirs(os.path.join(REPO, ".run/pgate_runs"), exist_ok=True)
-    json.dump(results, open(os.path.join(REPO, ".run/pgate_runs/%s.json"
+    os.makedirs(os.path.join(REPO, "cache/pgate_runs"), exist_ok=True)
+    json.dump(results, open(os.path.join(REPO, "cache/pgate_runs/%s.json"
                                          % time.strftime("%Y%m%d-%H%M%S")), "w"), indent=1)
     if dropped:
         sys.exit(2)

@@ -9,7 +9,7 @@ byte-gate is structurally blind to that (R34 — it verifies the binaries it is 
 This is not hypothetical. Phase 27 onboarded 4 SC07 overlays byte-clean; Phase 28 then found FOUR
 separate consumers silently ignoring them, hiding ~6,400 already-matched function bodies:
   * family_remap.img_path        — hardcoded 0.4.dec -> None -> every member classified "LEN" (T0)
-  * .run/family_hseq.json        — 134 overlays, never regenerated after onboarding (T0)
+  * cache/family_hseq.json        — 134 overlays, never regenerated after onboarding (T0)
   * config/dedup.us.yaml         — ZERO group memberships; 1,689 groups read "134 binaries" (T4)
   * src/<ov>/<ov>.c              — no `../shared/engine_core.h` include, so no shared body reaches it (T4)
 Every failure was SILENT. This gate makes each a loud, asserted invariant (R32): the next onboarding
@@ -143,7 +143,7 @@ def main():
 
     # --- CHECK 4: every onboarded overlay is represented in the family map (the templating frontier).
     # A missing overlay there means every member it holds is invisible to the family engine.
-    fam_path = os.path.join(REPO, ".run/family_hseq.json")
+    fam_path = os.path.join(REPO, "cache/family_hseq.json")
     if os.path.exists(fam_path):
         fam = json.load(open(fam_path))
         if "binaries" in fam:
@@ -156,7 +156,7 @@ def main():
             for g in fam.get("families", []):
                 for o, _ in g.get("members", []) + g.get("matched_members", []):
                     fam_ovs.add(o)
-            warns.append(".run/family_hseq.json predates the coverage field (P33 A4) — coverage inferred "
+            warns.append("cache/family_hseq.json predates the coverage field (P33 A4) — coverage inferred "
                          "from family members; regenerate: tools/family_hseq.py")
         # S44: modules (md_*) carry shareable engine functions too; only main is exempt
         # (structurally barren, checked twice — S39). Resident + overlays + modules must appear.
@@ -165,10 +165,10 @@ def main():
         # in practice — every overlay shares the engine core). Flag, do not hard-fail, since the map
         # is regenerable and may legitimately post-date a brand-new onboarding.
         if map_missing:
-            warns.append(f".run/family_hseq.json is missing {len(map_missing)} onboarded overlay(s) "
+            warns.append(f"cache/family_hseq.json is missing {len(map_missing)} onboarded overlay(s) "
                          f"(regenerate: tools/family_hseq.py): {sorted(map_missing)}")
     else:
-        warns.append(".run/family_hseq.json absent — cannot check family-map coverage")
+        warns.append("cache/family_hseq.json absent — cannot check family-map coverage")
 
     # --- INFO: dedup-group membership. 0 is legitimate for a freshly-onboarded overlay, but an
     # onboarded overlay WITH the shared include yet 0 groups is a not-yet-harvested one worth naming.

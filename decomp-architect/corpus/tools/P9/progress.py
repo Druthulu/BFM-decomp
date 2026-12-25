@@ -464,6 +464,13 @@ MAKEFILE = ROOT / "Makefile"
 # set_binary() so report() can run over MANY binaries in one process (--fleet, Phase 15).
 BINARY = _cfg = SRCS = ASM_ROOT = OUT = BUILD = CHECK = LINKED_SEGS = None
 
+def _need(path, cmd):
+    """`path` when the file exists, else stop, naming the command that builds it."""
+    if not path.exists():
+        sys.exit(f"progress.py: {path.relative_to(ROOT)} is absent - build it: {cmd}")
+    return path
+
+
 def set_binary(binary):
     """Point the module globals at <binary>'s src/asm/build/check tree + recompute LINKED_SEGS."""
     global BINARY, _cfg, SRCS, ASM_ROOT, OUT, BUILD, CHECK, LINKED_SEGS
@@ -490,7 +497,7 @@ def linked_subsegs():
     keeps it the SINGLE source of truth: a new library integration adds its psyq_integrate call and
     its stubs are auto-counted LINKED (no separate manifest to drift). Stubs in these subsegs build
     byte-identically from the real SDK objects when present, and from the committed asm fallback
-    otherwise (fresh clone) — so they are LINKED regardless of local .run/obj40 state (a property of
+    otherwise (fresh clone) — so they are LINKED regardless of local cache/obj40 state (a property of
     the project, not the machine).
 
     Scoped to the active binary: every psyq_integrate call lives inside the Makefile's
@@ -936,7 +943,7 @@ def _main_linked_ranges():
 
 
 def weighted_metrics():
-    """Instruction/byte-weighted matching % from the committed sigs (.run/sig.*.jsonl) + the DERIVED
+    """Instruction/byte-weighted matching % from the committed sigs (cache/sig.*.jsonl) + the DERIVED
     stub oracle (corpus.stubs, R33 — NOT a func_-only regex, which missed curated-named stubs and, for
     main, would have globbed the nonexistent src/SLUS_007.26/ and reported main 100% matched). Against
     EXECUTABLE CODE only; MIPS instrs are 4 bytes so instruction% == byte%:
@@ -954,9 +961,9 @@ def weighted_metrics():
     import os, glob, json
     sys.path.insert(0, str(ROOT / "tools"))
     import corpus
-    paths = sorted(glob.glob(str(ROOT / ".run/sig.ov_*.jsonl")))\
-            + sorted(glob.glob(str(ROOT / ".run/sig.md_*.jsonl")))   # S44: module class
-    rp = ROOT / ".run/sig.resident.jsonl"
+    paths = sorted(glob.glob(str(ROOT / "cache/sig.ov_*.jsonl")))\
+            + sorted(glob.glob(str(ROOT / "cache/sig.md_*.jsonl")))   # S44: module class
+    rp = ROOT / "cache/sig.resident.jsonl"
     if rp.exists():
         paths.append(str(rp))
     if not paths:
@@ -995,21 +1002,21 @@ def weighted_metrics():
     um = sum(n for hx, n in cls_nins.items() if hx in matched_cls)
 
     # main — game-code only. P33 A2: the sig is the BUILD-DERIVED one (`make sig-main` →
-    # .run/sig.main.jsonl: every game-code object's functions at build-true lengths, from the link map
+    # cache/sig.main.jsonl: every game-code object's functions at build-true lengths, from the link map
     # + the objects' own symbols; Ghidra-free, splat-free, regenerable on a public clone). The
-    # 2026-08-05 Ghidra sig (.run/sig.SLUS_007.26.jsonl) is the legacy fallback. NO sig at all is an
+    # 2026-08-05 Ghidra sig (cache/sig.SLUS_007.26.jsonl) is the legacy fallback. NO sig at all is an
     # ERROR (R32): this block used to set mt=0 and carry on, which made the digest read "217 binaries"
     # and MAIN 0/0 on any machine without the Ghidra file — a public clone would have published a
     # headline that quietly omitted the EXE.
     mm = mt = 0
-    mp = ROOT / ".run/sig.main.jsonl"
+    mp = ROOT / "cache/sig.main.jsonl"
     main_prov = "build-derived sig (make sig-main)"
     if not mp.exists():
-        mp = ROOT / ".run/sig.SLUS_007.26.jsonl"
+        mp = ROOT / "cache/sig.SLUS_007.26.jsonl"
         main_prov = "LEGACY Ghidra sig"
     if not mp.exists():
         raise SystemExit("progress: no main sig — run `make check BINARY=main && make sig-main` "
-                         "(.run/sig.main.jsonl); the fleet digest is not written without the EXE (R32)")
+                         "(cache/sig.main.jsonl); the fleet digest is not written without the EXE (R32)")
     import datetime
     main_date = datetime.date.fromtimestamp(mp.stat().st_mtime).isoformat()
     mst = stub_addrs("main")
@@ -1114,7 +1121,7 @@ def fleet():
                 f"MAIN game-code weighted  : {wm['main_m']:7d} / {wm['main_t']} = {wm['main_pct']:.1f}%   (INCLUDED in the fleet numbers above since 2026-07-22 — roadmap §1 metrics contract; {wm['main_sig_prov']} dated {wm['main_sig_date']}; boundaries INDEPENDENTLY VERIFIED since P31 S77 — `make sig-main-oracle` + `make audit-corpus`: {main_oracle_line()})",
                 f"  (fleet EXCLUDING main, for continuity with pre-2026-07-22 readings: {wm['fleet_m_exmain']} / {wm['fleet_t_exmain']} = {wm['fleet_pct_exmain']:.1f}%)"]
     else:
-        head += ["# (instr-weighted + distinct-code metrics need .run/sig.*.jsonl — run `make sig-overlays`)"]
+        head += ["# (instr-weighted + distinct-code metrics need cache/sig.*.jsonl — run `make sig-overlays`)"]
     head += ["",
              f"FLEET REAL substantive   : {REAL:6d}   (of which dedup-shared {SHARED} via {ngroups} groups / {nmembers} instances)",
              f"FLEET LINKED PsyQ objs   : {LINKED:6d}",
@@ -1148,8 +1155,8 @@ def fleet():
     _census = {}
     try:
         import json as _j
-        _cj = ROOT / ".run/P35/census/share_census.json"
-        if _cj.exists():
+        _cj = ROOT / "cache/census/share/share_census.json"
+        if _need(_cj, "tools/share_census.py"):
             _cjd = _j.loads(_cj.read_text())
             _census = _cjd.get("same_vram_unregistered", {})
             _census["deferred_texts"] = _cjd.get("same_address_text_duplicates_deferred", {})
@@ -1159,8 +1166,8 @@ def fleet():
     _lev = None
     try:
         import json as _jl
-        _lj = ROOT / ".run/P36/census/lever_census.json"
-        if _lj.exists():
+        _lj = ROOT / "cache/census/levers/lever_census.json"
+        if _need(_lj, "tools/lever_census.py"):
             _ld = _jl.loads(_lj.read_text())
             _ab, _cl, _vb = _ld["levers_AB"], _ld["classes"], _ld.get("verbatim_in_function", {})
             _lev = {"date": _ld.get("generated"),
@@ -1174,13 +1181,13 @@ def fleet():
     except Exception:
         _lev = None
     # Phase 37 T1: the type census (tools/type_census.py) — the struct debt, the declaration debt and the struct map, published until 0 (R75)
-    # P38 T10: read the CURRENT phase's census — the newest .run/P<N>/census/type_census.json by numeric N (was: a P37 literal)
+    # P38 T10: read the CURRENT phase's census — the newest cache/census/P<N>/type_census.json by numeric N, else the gate census cache/census/types
     _typ = None
     try:
         import json as _jt
-        _tjs = sorted((int(m.group(1)), q) for q in ROOT.glob(".run/P*/census/type_census.json")
-                      if (m := re.fullmatch(r"P(\d+)", q.parent.parent.name)))
-        _tj = _tjs[-1][1] if _tjs else None
+        _tjs = sorted((int(m.group(1) or -1), q) for q in ROOT.glob("cache/census/*/type_census.json")
+                      if (m := re.fullmatch(r"P(\d+)|types", q.parent.name)))
+        _tj = _tjs[-1][1] if _tjs else _need(ROOT / "cache/census/types/type_census.json", "tools/type_census.py --check-casts --residue")
         if _tj is not None:
             print(f"progress.py: types from {_tj.relative_to(ROOT)}", file=sys.stderr)
             _ts = _jt.loads(_tj.read_text())["summary"]
@@ -1189,7 +1196,7 @@ def fleet():
             import type_census as _tcm
             _pad, _, _perr, _, _ = _tcm.check_structs_inputs()
             _typ = {"date": _ts.get("when", "")[:10], "head": _ts.get("head"),
-                    "snapshot": _tj.parent.parent.name, "census": str(_tj.relative_to(ROOT)),
+                    "snapshot": _tj.parent.name, "census": str(_tj.relative_to(ROOT)),
                     "what": "the structs phases' counters: raw pointer-cast dereferences in four forms (P *(T*)(…), I *(T*)ident, X ((T*)e)[i], M M2C_FIELD), "
                             "struct definitions and their duplicate classes, lying call declarations, and the struct map's types",
                     "definitions_include": _d["in_include"], "definitions_block_scope": _d["in_c_block_scope"],
@@ -1214,7 +1221,7 @@ def fleet():
             import json as _jr
             _rj = _tj.parent / "residue_census.json"
             if not _rj.exists():
-                _rjs = sorted(ROOT.glob(".run/P*/census/residue_census.json"), key=lambda q: (q.stat().st_mtime, str(q)))
+                _rjs = sorted(ROOT.glob("cache/census/*/residue_census.json"), key=lambda q: (q.stat().st_mtime, str(q)))
                 _rj = _rjs[-1] if _rjs else None
             _rp = _rj.parent / "type_census.json" if _rj is not None else None
             if _rp is not None and _rp.exists() and _rj.stat().st_mtime >= _rp.stat().st_mtime:
@@ -1258,7 +1265,7 @@ def fleet():
                    "dedup_groups": ngroups, "dedup_instances": nmembers,
                    # Phase 35 T7 — "one source per unique function": bodies written ONCE in C = every instantiated function (REAL + EMPTY)
                    # minus the shared instances plus their one header each (derived from this run's own totals, R33); the duplicate
-                   # copies still in source come from the census (.run/P35/census/share_census.json — every one is ledgered, S1)
+                   # copies still in source come from the census (cache/census/share/share_census.json — every one is ledgered, S1)
                    "unique_function_bodies": REAL + EMPTY - nmembers + ngroups,
                    "duplicate_source_copies": _census.get("copies"), "duplicate_source_classes": _census.get("classes"),
                    "text_tier_groups": len(_tg), "text_tier_instances": sum(len(g.get("members") or []) for g in _tg),
@@ -1416,7 +1423,7 @@ def main():
     if '--weighted' in sys.argv:
         wm = weighted_metrics()
         if not wm:
-            sys.exit("progress.py --weighted: no .run/sig.*.jsonl — run `make sig-overlays` first.")
+            sys.exit("progress.py --weighted: no cache/sig.*.jsonl — run `make sig-overlays` first.")
         print("BFM byte-weighted matching progress (executable code only; resident + %d overlays; main EXE excluded):"
               % (wm['nbins'] - 1))
         print("  instr-weighted (fleet, decomp.dev-display): %7d / %d = %.1f%%"

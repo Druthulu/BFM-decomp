@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the curated .run/obj40/snd_used dir = the combined libspu+libsnd sound region (Phase 8).
+"""Build the curated cache/obj40/snd_used dir = the combined libspu+libsnd sound region (Phase 8).
 
 libspu and libsnd are tightly interleaved in 0x8003A444..0x8004239C (the tail of the 800 subseg), so
 they are linked as ONE combined region rather than two passes. This:
@@ -14,7 +14,7 @@ they are linked as ONE combined region rather than two passes. This:
       0x3D94C (S_IH/UT_RON)                      — false placement: 0x3D94C is INSIDE libsnd SSSTART.o.
     0x3FA64 (VM_F.o, 237 ins) was the 4th exclusion (scattered-.bss commons) until P31 S78 #4: its
     `.bss` is now SPLIT at link-prepare (psyq_bss_split, cookbook §489) and it links as snd12.
-  - copies the survivors into .run/obj40/snd_used.
+  - copies the survivors into cache/obj40/snd_used.
 
 The build is byte-identical with OR without snd_used (stub fallback), so a fresh clone need not run
 this unless it wants the SDK objects linked. Regenerate: tools/psyq_build_libs.sh LIBSPU LIBSND first.
@@ -23,6 +23,7 @@ import os, re, shutil, subprocess, sys
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from psyq_link import link_object  # noqa: E402
+from cache_data import need  # noqa: E402
 
 # EXE-curation tool: --exe/--vram-base default to the retail EXE's values (threaded explicitly into
 # psyq_identify + link_object, which require them post-T8). RLO/RHI/EXCLUDE_ADDR are the EXE's sound
@@ -34,7 +35,7 @@ EXCLUDE_ADDR = {0x8003C438, 0x8003D424, 0x8003D94C}   # see module docstring (VM
 
 
 def place(lib, exe, vram_base):
-    out = subprocess.check_output(["python3", "tools/psyq_identify.py", f".run/obj40/{lib}",
+    out = subprocess.check_output(["python3", "tools/psyq_identify.py", need(f"cache/obj40/{lib}", "tools/fetch_psyq.sh"),
                                    "--vram-base", hex(vram_base), "--exe", exe], text=True)
     d = {}
     for ln in out.splitlines():
@@ -57,7 +58,7 @@ def main():
         for nm, a in place(lib, exe_path, vram_base).items():
             byaddr[a].append((lib, nm))
 
-    dst = ".run/obj40/snd_used"
+    dst = "cache/obj40/snd_used"
     shutil.rmtree(dst, ignore_errors=True)
     os.makedirs(dst)
     n = 0
@@ -66,11 +67,11 @@ def main():
             continue
         cands = byaddr[a]
         pick = next(((lib, nm) for lib, nm in cands
-                     if link_object(f".run/obj40/{lib}/{nm}", a, name=nm, exe_bytes=exe,
+                     if link_object(f"cache/obj40/{lib}/{nm}", a, name=nm, exe_bytes=exe,
                                     vram_base=vram_base)["ok"]),
                     cands[0])
         lib, nm = pick
-        shutil.copy(f".run/obj40/{lib}/{nm}", f"{dst}/{nm}")
+        shutil.copy(f"cache/obj40/{lib}/{nm}", f"{dst}/{nm}")
         n += 1
     print(f"snd_used: {n} objects (libspu+libsnd combined; {len(EXCLUDE_ADDR)} addresses excluded: "
           f"{[hex(x) for x in sorted(EXCLUDE_ADDR)]})")

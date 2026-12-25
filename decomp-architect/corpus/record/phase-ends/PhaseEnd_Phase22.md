@@ -7,7 +7,7 @@
 
 **Files created/changed and complete — do not recreate:**
 - `tools/recover_giant.py` — the canonical-extern recovery lever (rewrite each engine_core.h-callee extern to its canonical def-sig + move ALL externs **block-scope** so the lifted body is "self-contained" for `harvest_verify`/`dedup_propagate`). The missing gate-stage recovery step that banks pure-extern close=0 giants.
-- `tools/worklist.py` → `docs/worklist.md` + `.run/worklist.json` — the byte-weighted ranked decision spine (GIANT queue first).
+- `tools/worklist.py` → `docs/worklist.md` + `scratch:worklist.json` — the byte-weighted ranked decision spine (GIANT queue first).
 - `src/shared/engine_types.h` extended — the **struct type-lift** lever: lift a giant's local `struct S8`/`B8`/`Blk16`/`Buf32` typedefs to the shared header (byte-neutral, fleet-verified) so the close=0 struct-walled giants bank.
 - `src/ov_SC01_077/ov_SC01_077.c` (+ `_a.c`/`_o0.c`) + the 134 overlay `.c` + `config/dedup.us.yaml` — the banked giant matches + ×134 propagations.
 - `docs/matching-cookbook.md` **§28** (the 4-way close=0 triage + canonical-extern recovery + the coalescing `$a0` pin) · **§28a** (decomp.wiki gcc PS1-applicable patterns: negative-struct-offset-in-loop, branch-duplication, load-coalescing) · **§28b** (the struct type-lift; serialize all `make` jobs) · **§28c** (close=0 NOT exhausted — R14 corrects §26; the dedup_propagate registry-skip recovery).

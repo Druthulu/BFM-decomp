@@ -43,7 +43,7 @@ TEXTHI="$(printf '0x%X' $((VRAM + EOFSZ)))"
 TLO_VRAM="$(printf '0x%X' $((VRAM + TLO)))"
 
 # sign (bootstrap honors the header via --text-lo, §154-A); code_end = last function's end fileoff
-SIG=".run/sig.${ALIAS}.jsonl"
+SIG="cache/sig.${ALIAS}.jsonl"
 if [ ! -f "$SIG" ]; then
   if [ $((TLO)) -ne 0 ]; then
     $PYV tools/sig_image.py --image "$DEC" --vram-base "$VRAM" --bootstrap --text-lo "$TLO_VRAM" --name "$ALIAS" >/dev/null
@@ -124,7 +124,7 @@ ${ALIAS}_LD_SCRIPT  := \$(${ALIAS}_OUT).ld
 ${ALIAS}_SPLAT_YAML := config/splat.${ALIAS}.yaml
 ${ALIAS}_CHECK_SHA  := config/check.${ALIAS}.sha
 ${ALIAS}_SYMBOLS    := config/symbols.${ALIAS}.txt
-${ALIAS}_SIG        := .run/sig.${ALIAS}.jsonl
+${ALIAS}_SIG        := cache/sig.${ALIAS}.jsonl
 ${ALIAS}_GHIDRA_PROG := ${ALIAS}
 ${ALIAS}_VRAM_BASE  := ${VRAM}
 ${ALIAS}_TEXT_LO    := ${TLO_VRAM}
@@ -150,7 +150,7 @@ entries = {
                       f'                        mapfile="build/{alias}/{alias}.map"),\n'),
  "tools/progress.py": (f'    "{alias}": dict(build="build/{alias}/{alias}", check="config/check.{alias}.sha",\n'
                       f'                        src="src/{alias}", asm="asm/{alias}/nonmatchings", out="docs/progress.{alias}.md"),\n'),
- "tools/dup_report.py": (f'    "{alias}": dict(sig=".run/sig.{alias}.jsonl", md="docs/duplicates.{alias}.md"),\n'),
+ "tools/dup_report.py": (f'    "{alias}": dict(sig="cache/sig.{alias}.jsonl", md="docs/duplicates.{alias}.md"),\n'),
 }
 for path, entry in entries.items():
     txt = open(path).read()

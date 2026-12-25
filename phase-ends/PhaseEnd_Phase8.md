@@ -15,9 +15,9 @@
 - `tools/gen_lib_subsegs.py` — generate splat subseg lines + the `psyq_integrate` stub list for a
   MULTI-block library; block ends use the last object's `.text` **section size** (8-aligned), not the
   instruction count (the boundary gotcha). Used for libgte / the combined sound + apicard regions.
-- `tools/make_snd_used.py` — build `.run/obj40/snd_used`: the **combined libspu+libsnd** curated dir
+- `tools/make_snd_used.py` — build `scratch:obj40/snd_used`: the **combined libspu+libsnd** curated dir
   (merge by vram, pick the byte-matching object per aliased address, exclude 4 unreconcilable addresses).
-- `tools/make_apicard_used.py` — build `.run/obj40/apicard_used`: the **combined libapi+libcard** 800c2
+- `tools/make_apicard_used.py` — build `scratch:obj40/apicard_used`: the **combined libapi+libcard** 800c2
   curated dir (C112 dedup, 0 exclusions).
 
 *Tooling (modified):*
@@ -49,9 +49,9 @@
 - `phase-ends/CURRENT_PHASE.md` → **`phase-ends/logs/Phase8.md`** (R19 archive). `phase-ends/PhaseEnd_Phase8.md` — this file.
 
 **Local artifacts (gitignored / regenerable — do NOT recreate; a fresh clone redoes them):**
-- `.run/obj40/{libgpu_used,snd_used,apicard_used}` — curated SDK-object dirs (regenerate: `psyq_build_libs.sh`
+- `scratch:obj40/{libgpu_used,snd_used,apicard_used}` — curated SDK-object dirs (regenerate: `psyq_build_libs.sh`
   then the `make_*_used.py` scripts / a 2-file `cp` for libgpu_used). Build is byte-identical without them.
-- `build/psyq/*` — prepared objects + `*_externals.ld` (regenerated each `make build`). `.run/survey/*` — the placement survey.
+- `build/psyq/*` — prepared objects + `*_externals.ld` (regenerated each `make build`). `scratch:survey/*` — the placement survey.
 
 **Tools/packages installed:** None (used the existing Phase-4/6 toolchain entirely).
 

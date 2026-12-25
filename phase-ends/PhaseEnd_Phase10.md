@@ -37,7 +37,7 @@
   `PSX:LE:32:default` + PsyQ `.gdt` + DumpProgramInfo). The Gen2 counterpart to `ghidra_import.sh`
   (PS-X-EXE only); **reusable for Phase-13 location overlays.** Precondition: MCP stopped.
 - `tools/ghidra_scripts/DefineFunctions.java` — disassemble + `createFunction` at each address in
-  `.run/<prog>_funcs.txt` (splat's validated entry points) — completes a raw-blob program's function set
+  `scratch:<prog>_funcs.txt` (splat's validated entry points) — completes a raw-blob program's function set
   (raw-binary auto-analysis only finds the reachable subset). Saves on clean exit.
 
 *Reports / asm-differ (per-binary):*
@@ -63,7 +63,7 @@
 - `phase-ends/CURRENT_PHASE.md` → **`phase-ends/logs/Phase10.md`** (R19 archive). `phase-ends/PhaseEnd_Phase10.md` — this file.
 
 **Local artifacts (gitignored / regenerable — a fresh clone redoes them):** `asm/resident/**`, `build/`,
-`expected/`, `.run/sig.resident.jsonl`, `.run/resident_funcs.txt`. The resident **Ghidra program is itself
+`expected/`, `scratch:sig.resident.jsonl`, `scratch:resident_funcs.txt`. The resident **Ghidra program is itself
 reproducible** from committed tooling: `tools/ghidra_import_raw.sh … 0x800CEDF8 resident` then
 `DefineFunctions.java` over splat's `func_*` list.
 
@@ -92,7 +92,7 @@ second binary. Confirmed by Drew (gate 2).
 **Next:** **Phase 11 — Cross-binary dedup pipeline.** Start a fresh session (effort **Max**, plan mode).
 **First, fetch + sha-verify the PsyQ 4.7 `.LIB`s** (archive.org; R20 — deferred from Phase 10) since the
 resident is 4.7; then build the cross-binary duplicate-detection + share pipeline and prove it on the
-byte-verified EXE↔resident pair (the Phase-9 sigs + this phase's `.run/sig.resident.jsonl` feed in directly;
+byte-verified EXE↔resident pair (the Phase-9 sigs + this phase's `scratch:sig.resident.jsonl` feed in directly;
 6 byte-identical intra-resident groups already visible).
 
 ## Deviations
@@ -158,7 +158,7 @@ SDK provenance). No tools installed.
   `tools/psyq/` (R20 — hard-to-source backup) before linking the resident's embedded PsyQ code. The
   resident holds the **sound driver** (libsnd — `DsMix`) and likely libgte/libspu; these collapse to
   real linked 4.7 objects (the Phase-7/8 technique), not hand-decomp. The EXE's 4.0 `.LIB`s won't match.
-- **Cross-binary dedup (Phase 11):** `.run/sig.resident.jsonl` is generated; `make report BINARY=resident`
+- **Cross-binary dedup (Phase 11):** `scratch:sig.resident.jsonl` is generated; `make report BINARY=resident`
   already shows **6 byte-identical intra-resident dup groups**. The EXE↔resident pair is the byte-verified
   proving ground for the new dedup pipeline (per the roadmap's de-risk invariant).
 - **Q#2 — EXE→resident pointer table** (JP ~0x62620, US to re-derive): **deferred** (roadmap-optional). It

@@ -16,9 +16,9 @@
   → `DumpProgramInfo.java`). Precondition: MCP server stopped (exclusive project lock).
 - `tools/ghidra_scripts/DumpFunctionSignatures.java` — **read-only** per-function 3-tier fingerprint
   (`h_exact` raw bytes / `h_norm` MIPS-normalized / `h_seq` mnemonic-only) + ordered call targets →
-  `.run/sig.<prog>.jsonl`. Consumed by `match_protos.py`.
+  `scratch:sig.<prog>.jsonl`. Consumed by `match_protos.py`.
 - `tools/match_protos.py` — cross-binary correspondence: per-tier counts, 1:1 unique `h_norm` pairs,
-  anchor sanity check; emits `config/symbols.proto-*.txt`. Consumes the `.run/sig.*.jsonl` dumps.
+  anchor sanity check; emits `config/symbols.proto-*.txt`. Consumes the `scratch:sig.*.jsonl` dumps.
 - `docs/proto-correspondence.md` — **the deliverable**: the evidence-backed go/no-go report.
 - `config/symbols.proto-sep8.txt` (953) / `config/symbols.proto-demo.txt` (682) — retail names mapped onto
   the protos via 1:1 `h_norm` correspondence. **R13-tagged: proto-side, UNVERIFIED, never merge into
@@ -39,8 +39,8 @@
   `6150b0f839972ac52214e3510e7d7f0e2c194624`) — extracted proto main EXEs.
 - Ghidra `bfm` project now holds **3 programs**: `SLUS_007.26` (retail) + `sep8_SLUS_007.26` (1726 funcs)
   + `aug31_USA_DEMO.EXE` (1737 funcs); all PsyQ 4.0.0; R9-verified. (The retail DB was NOT modified.)
-- `extracted/retail/` bulk (the Phase-2 disc extraction, moved here); `.run/sig.*.jsonl` ×3,
-  `.run/correspondence.*.tsv` ×2, `.run/proto-import.log` — scratch.
+- `extracted/retail/` bulk (the Phase-2 disc extraction, moved here); `scratch:sig.*.jsonl` ×3,
+  `scratch:correspondence.*.tsv` ×2, `scratch:proto-import.log` — scratch.
 
 **Tools/packages installed:** None (used the existing Ghidra 12.1 + Python stack).
 

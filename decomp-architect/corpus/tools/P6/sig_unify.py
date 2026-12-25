@@ -22,7 +22,7 @@ may not be) — the whole-binary `harvest_verify` byte-gate remains the sole arb
 unification that changes the body's bytes just fails the gate and reverts. Never a wrong match.
 
 Usage:
-  tools/sig_unify.py --overlay ov_SC01_077 --in .run/drafts-X --out .run/drafts-X-uni
+  tools/sig_unify.py --overlay ov_SC01_077 --in cache/drafts-X --out cache/drafts-X-uni
 """
 import argparse, os, re, glob, importlib.util
 

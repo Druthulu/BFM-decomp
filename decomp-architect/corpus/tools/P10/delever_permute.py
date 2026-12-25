@@ -34,9 +34,9 @@ THE PIPELINE PER EXEMPLAR (probe-proven at S98, the T6 log entry):
      through every recipe of the TU), then re-folds the cpp-expanded GTE asm with `gte_consolidate.py --apply --rejudge`.
      The clean fleet run (R22) gates the batch, as it gates every batch of this phase.
 
-SCRATCH IS KEYED BY ALIAS+FN (R48): `.run/P36/permuter/<alias>__<fn>/` — a function NAME is not unique across the fleet (the
+SCRATCH IS KEYED BY ALIAS+FN (R48): `cache/delever/permuter/<alias>__<fn>/` — a function NAME is not unique across the fleet (the
 overlays overlap in RAM, so two different bodies can both be `func_8013B274`), and the permuter's own scratch/winner paths are
-keyed by the bare name. Every attempt is recorded in `.run/P36/permuter/outcomes.jsonl`, which is also the skip list.
+keyed by the bare name. Every attempt is recorded in `ledgers/delever_permute.jsonl`, which is also the skip list.
 
 THE INSTRUMENT, AND WHY IT IS CHECKED BEFORE IT IS BELIEVED (S99). The first two campaigns returned 0 of 16 with a straight
 face. Both were the harness: the target had been ASSEMBLED FROM A DISASSEMBLY LISTING, which is a second toolchain with its own
@@ -70,8 +70,8 @@ import lever_census as lc           # noqa: E402
 import p16_permute as p16           # noqa: E402
 import share_census as sc           # noqa: E402
 
-RUN = REPO / ".run" / "P36" / "permuter"
-OUTCOMES = RUN / "outcomes.jsonl"
+RUN = REPO / "cache/delever/permuter"
+OUTCOMES = REPO / "ledgers/delever_permute.jsonl"
 PY = str(REPO / ".venv" / "bin" / "python")
 CPP = "mipsel-linux-gnu-cpp"
 # the Makefile's own CPPFLAGS (line 1010) — the draft must see the same macro world the build sees
@@ -107,7 +107,7 @@ def load_outcomes():
 
 
 def outcome_append(row):
-    RUN.mkdir(parents=True, exist_ok=True)
+    OUTCOMES.parent.mkdir(parents=True, exist_ok=True)
     with _LOCK, open(OUTCOMES, "a") as f:
         f.write(json.dumps(row) + "\n")
 
@@ -741,7 +741,7 @@ static void tail(void) { }
 
 def cmd_selftest(a):
     ok = True
-    d = REPO / ".run" / "P36" / "permuter" / "_selftest"
+    d = RUN / "_selftest"
     if d.exists():
         shutil.rmtree(d)
     d.mkdir(parents=True)

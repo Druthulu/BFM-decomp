@@ -13,9 +13,10 @@ the decision-grade figure is the gate-true match RATE, multiplied by the known p
 Pass --in-toks/--out-toks to set the assumed per-draft budget, or per-arm prices via the table.
 
   .venv/bin/python tools/ab_score.py
-  .venv/bin/python tools/ab_score.py --targets .run/ab-exp/targets20.json --base .run/ab-exp --arms opus haiku
+  .venv/bin/python tools/ab_score.py --targets cache/ab-exp/targets20.json --base cache/ab-exp --arms opus haiku
 """
 import argparse, json, os, re, subprocess, sys
+from cache_data import need
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = '.venv/bin/python'
@@ -58,8 +59,8 @@ def score_one(fn, cfile, asm_subdir):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--targets', default='.run/ab-exp/targets20.json')
-    ap.add_argument('--base', default='.run/ab-exp')
+    ap.add_argument('--targets', default='cache/ab-exp/targets20.json')
+    ap.add_argument('--base', default='cache/ab-exp')
     ap.add_argument('--arms', nargs='+', default=['opus', 'haiku'])
     ap.add_argument('--in-toks', type=int, default=8000, help='assumed input tokens per draft (synthetic fallback)')
     ap.add_argument('--out-toks', type=int, default=20000, help='assumed output tokens per draft (synthetic fallback)')
@@ -74,7 +75,7 @@ def main():
         arm, tok = kv.split(':')
         measured[arm] = int(tok)
 
-    targets = json.load(open(os.path.join(REPO, a.targets)))
+    targets = json.load(open(need(os.path.join(REPO, a.targets), 'tools/wave_targets.py --out <file>, then --targets <file>')))
     print('A/B ground-truth scoring (match_one) — %d targets × %d arms %s\n' % (
         len(targets), len(a.arms), a.arms))
 

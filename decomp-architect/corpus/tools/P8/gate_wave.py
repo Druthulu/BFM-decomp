@@ -20,7 +20,7 @@ the MAIN tree while nine other workers read it.  "Run everything parallel and re
 can therefore poison the whole batch instead of isolating one draft.  Split first, then triage what
 the filter missed (R32: verify the pre-filter against the outcome; never assume it was complete).
 
-    tools/gate_wave.py --drafts .run/S67_ov --workers 8 --commit [--r22]
+    tools/gate_wave.py --drafts cache/S67_ov --workers 8 --commit [--r22]
       <drafts>/<binary>/<fn>.c   — the layout gate_stage and parallel_gate both take
 """
 import argparse
@@ -115,7 +115,8 @@ def main():
         print("REFUSING: no drafts found under %s" % a.drafts, file=sys.stderr)
         return 2
 
-    plan_path = os.path.join(REPO, ".run/gate_wave_plan.json")
+    plan_path = os.path.join(REPO, "cache/gate_wave_plan.json")
+    os.makedirs(os.path.dirname(plan_path), exist_ok=True)
     with open(plan_path, "w") as fh:
         json.dump(plan, fh, indent=1)
 
@@ -127,7 +128,7 @@ def main():
         if not plan:
             print("[gate_wave] (no parallel lane)", flush=True)
             return
-        cmd = [PY, "-u", "tools/parallel_gate.py", "--plan", ".run/gate_wave_plan.json",
+        cmd = [PY, "-u", "tools/parallel_gate.py", "--plan", "cache/gate_wave_plan.json",
                "--workers", str(a.workers)]
         if a.commit:
             cmd.append("--commit")

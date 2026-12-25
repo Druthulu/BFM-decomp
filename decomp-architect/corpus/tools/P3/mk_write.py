@@ -45,7 +45,7 @@ import os
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MK = os.path.join(REPO, "config", "overlays.mk")
-LOCK = os.path.join(REPO, ".run", "auto", "overlays_mk.lock")
+LOCK = os.path.join(REPO, "cache", "auto", "overlays_mk.lock")
 FLOOR = 100          # a healthy registry is ~5,000 lines; below this it is already broken
 
 

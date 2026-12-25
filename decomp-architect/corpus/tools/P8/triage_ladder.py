@@ -61,7 +61,7 @@ disagreement:
     R32 coverage     classified == denominator, and every row carries a verdict
 
 Usage:
-    triage_ladder.py --pre .run/<wave>            # classify a wave's targets.json -> <wave>/triage.json
+    triage_ladder.py --pre cache/<wave>            # classify a wave's targets.json -> <wave>/triage.json
     triage_ladder.py --pre-list B:FN[,B:FN...]    # ad-hoc PRE classification
     triage_ladder.py --escalate B:FN              # exit 2 if this target must not be escalated
     triage_ladder.py --post <dir|B:PATH,...>      # full residual_rules_b routing for existing drafts
@@ -79,8 +79,9 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 import corpus                       # noqa: E402  the derived corpus oracle (R33)
 import wall_sweep                   # noqa: E402  the §332 enumerator
+from cache_data import need         # noqa: E402
 
-PARKED_LEDGER = os.path.join(REPO, ".run/triage_parked.json")
+PARKED_LEDGER = os.path.join(REPO, "cache/triage_parked.json")
 
 # Verdicts the PRE ladder can reach. The ROUTE is what the caller acts on.
 SKIP_VERDICTS = ("BANKED", "WALL-332", "PARKED")
@@ -398,8 +399,8 @@ def mode_acceptance(force, sample, seed=1234):
             if r["verdict"] == "WALL-332":
                 fired.add("%s:%s" % (b, fn))
     known = set()
-    wl = os.path.join(REPO, ".run/S68_walls_332.txt")
-    if os.path.exists(wl):
+    wl = os.path.join(REPO, "cache/S68_walls_332.txt")
+    if need(wl, "nothing regenerates it (the P31 S68 wall enumeration); restore it from a backup"):
         known = {ln.strip() for ln in open(wl) if ln.strip()}
     extra, missing = sorted(fired - known), sorted(known - fired)
     print("[accept] R39 wall control: %d open stub(s) swept; tier fired on %d; enumerated %d "

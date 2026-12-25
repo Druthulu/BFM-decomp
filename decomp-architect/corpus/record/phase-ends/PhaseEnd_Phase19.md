@@ -48,10 +48,10 @@
 - `docs/{progress,difficulty,duplicates}.*.md` — regenerated.
 - `phase-ends/CURRENT_PHASE.md` → **`phase-ends/logs/Phase19.md`** (R19 archive). `phase-ends/PhaseEnd_Phase19.md` — this file.
 
-**Local artifacts (gitignored / regenerable):** `.run/harvest_wave_t3b{1,2}.js` + `.run/gen_wave.py` (wave
-generator; recipe = cookbook §17/§19), `.run/t3_gate2.sh` (the canon-first 2-stage gate), `.run/t3_{repro,diag,
-dump,postwave}.{py,sh}` (diagnostics), `.run/drafts-t3b*` (wave drafts + recovery stages), `.run/ghidra_c/*` (300
-cached Ghidra-C), `.run/t3_b{1,2}_targets.json`, `build/`, `expected/`, `asm/`, `assets/`. The 134 overlay Ghidra
+**Local artifacts (gitignored / regenerable):** `scratch:harvest_wave_t3b{1,2}.js` + `scratch:gen_wave.py` (wave
+generator; recipe = cookbook §17/§19), `scratch:t3_gate2.sh` (the canon-first 2-stage gate), `scratch:t3_{repro,diag,
+dump,postwave}.{py,sh}` (diagnostics), `scratch:drafts-t3b*` (wave drafts + recovery stages), `scratch:ghidra_c/*` (300
+cached Ghidra-C), `scratch:t3_b{1,2}_targets.json`, `build/`, `expected/`, `asm/`, `assets/`. The 134 overlay Ghidra
 programs are script-reproducible (DB-commit deferred as regenerable).
 
 **Tools/packages installed:** None — the whole phase used the existing Phase-4/6/10/11/12/13 toolchain + venv.

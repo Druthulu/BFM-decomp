@@ -22,6 +22,7 @@ import concurrent.futures as _cf
 import threading as _th
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import family_remap as FR
+from cache_data import need
 import family_hseq                     # §53 interlock — the ONE has_mid_jr oracle (R33, shared with dedup_extend)
 import canon_sig_reconcile as CSR      # v3.2 (Phase-25 T7-M2 per-sibling re-reconcile, Q5-proven)
 from scope_data_externs import fix as scope_data_fix   # §8d (Phase-26 session 8)
@@ -38,7 +39,7 @@ import cdecl    # the coverage-asserting C-declaration parser (Phase 26-A) — u
 _BJOBS = int(os.environ.get('BFM_BUILD_JOBS') or (os.cpu_count() or 8))   # -j: a per-binary build is ~35 objects and was SERIAL (6.1x measured, S67)
 PY = ".venv/bin/python"
 _OV_LOCKS = __import__("collections").defaultdict(_th.Lock)   # two splits of ONE overlay build the same binary
-SWEEP = ".run/sweep"
+SWEEP = "cache/sweep"
 
 
 def sh(cmd, timeout=None):
@@ -48,7 +49,8 @@ def sh(cmd, timeout=None):
 def load_sigs():
     """{overlay: {addr: (nins, h_exact, h_norm)}}."""
     sig = {}
-    for p in sorted(glob.glob(os.path.join(REPO, ".run/sig.ov_*.jsonl"))):
+    need(os.path.join(REPO, "cache/sig.ov_*.jsonl"), "make sig-overlays")
+    for p in sorted(glob.glob(os.path.join(REPO, "cache/sig.ov_*.jsonl"))):
         ov = os.path.basename(p).split("sig.")[1][:-6]
         d = {}
         for line in open(p):
@@ -424,9 +426,9 @@ def edit_remap_sweep(a, sig, src_sig, stubs):
         sh([PY, "tools/harvest_verify.py", "--binary", ov, "--src", src_rel, "--asm-subdir", subdir,
             "--out", f"build/{ov}/{ov}", "--good-sha", good_sha,
             "--drafts", os.path.join(SWEEP, ov), "--chunk", str(a.chunk),
-            "--verified-out", f".run/sweep_verified.{ov}.txt",
-            "--failed-out", f".run/sweep_failed.{ov}.txt"], timeout=3600)
-        vpath = os.path.join(REPO, f".run/sweep_verified.{ov}.txt")
+            "--verified-out", f"cache/sweep_verified.{ov}.txt",
+            "--failed-out", f"cache/sweep_failed.{ov}.txt"], timeout=3600)
+        vpath = os.path.join(REPO, f"cache/sweep_verified.{ov}.txt")
         nver = len([x for x in open(vpath).read().split() if x]) if os.path.exists(vpath) else 0
         banked[ov] += nver
         failed[ov] += len(fns) - nver
@@ -516,16 +518,16 @@ def _alias_group_data_conflicts(groups):
 
 def hseq_sweep(a):
     """Phase-26 T3 --hseq: template h_seq FAMILIES (looser than h_norm — members may sit at DIFFERENT
-    addresses per overlay and differ in a few immediates). Per family in `.run/family_hseq.json` with a
+    addresses per overlay and differ in a few immediates). Per family in `cache/family_hseq.json` with a
     MATCHED exemplar (its C exists), template each still-stubbed member via `family_remap.remap_hseq`
     (reloc symbol remap §40b + immediate substitution T2a + cross-address self-rename T2b), stage grouped
     by (overlay, split), and gate each group ONCE via plain harvest_verify (the sole arbiter, G3/P9).
     remap_hseq REFUSES register-drift (STRUCT) and unresolved-immediate members — that IS the member
     pre-filter, so a chunk never bisects on a hopeless draft. Pin-free templates only (§42e): a matched
     exemplar carrying hard-reg pins would cc1-crash a sibling TU → that group fails+reverts at the gate."""
-    manifest = json.load(open(os.path.join(REPO, a.hseq)))
+    manifest = json.load(open(need(os.path.join(REPO, a.hseq), "tools/family_hseq.py")))
     # Binary set DERIVED from src/ dirs (ov_* + md_* + resident), mirroring family_hseq (P30 S45):
-    # the old `.run/sig.ov_*.jsonl` glob had no md_ entries, so every module member fell into
+    # the old `cache/sig.ov_*.jsonl` glob had no md_ entries, so every module member fell into
     # `stubs.get(ov, {})` = {} -> counted "not-stub" -> silently skipped (the R32 class again).
     _bins = [os.path.basename(d) for d in
              sorted(glob.glob(os.path.join(REPO, "src/ov_*"))) +
@@ -593,7 +595,7 @@ def hseq_sweep(a):
         if not picked:
             sys.exit("[hseq] REFUSING: --only resolved to ZERO families. Passing addresses that are "
                      "not exemplars and not members yields a silent no-op that reads as a clean 0. "
-                     "Check the addrs against .run/family_hseq.json, or drop --only.")
+                     "Check the addrs against cache/family_hseq.json, or drop --only.")
         fams = list(picked.values())
     if a.reconcile_raw:                                        # only families with a raw crack to reconcile
         fams = [f for f in fams if os.path.exists(
@@ -818,8 +820,8 @@ def hseq_sweep(a):
             return sh([PY, "tools/harvest_verify.py", "--binary", ov, "--src", src_rel,
                        "--asm-subdir", subdir, "--out", f"build/{ov}/{ov}", "--good-sha", good_sha,
                        "--drafts", os.path.join(SWEEP, ov), "--chunk", str(a.chunk),
-                       "--verified-out", f".run/hseq_verified.{ov}.{gi}.txt",
-                       "--failed-out", f".run/hseq_failed.{ov}.{gi}.txt"], timeout=3600)
+                       "--verified-out", f"cache/hseq_verified.{ov}.{gi}.txt",
+                       "--failed-out", f"cache/hseq_failed.{ov}.{gi}.txt"], timeout=3600)
 
     _res = {}
     if a.jobs > 1 and len(_items) > 1:
@@ -834,7 +836,7 @@ def hseq_sweep(a):
 
     # ---- phase 2b: consume the results in the original order (unchanged from the serial version)
     for gi, ((ov, src_rel, subdir), fns) in enumerate(_items):
-        vout = f".run/hseq_verified.{ov}.{gi}.txt"
+        vout = f"cache/hseq_verified.{ov}.{gi}.txt"
         r = _res[gi]
         # --normalize-self-decls backstop: a final MISMATCH means a self-decl TU edit was NOT byte-neutral
         # (a transform bug — harvest_verify always reverts a wrong DRAFT, so a wrong draft leaves the binary
@@ -921,14 +923,14 @@ def main():
                          "so it false-negatives type-lifted families); route every remappable exemplar straight "
                          "to the harvest_verify byte-gate (the real TU sees the shared types). Use after a "
                          "build_engine_types type-lift for the decl-reconcile pass.")
-    ap.add_argument("--hseq", nargs="?", const=".run/family_hseq.json", default=None, metavar="MANIFEST",
+    ap.add_argument("--hseq", nargs="?", const="cache/family_hseq.json", default=None, metavar="MANIFEST",
                     help="Phase-26 T3: template h_seq FAMILIES from the family_hseq manifest (cross-address + "
                          "immediate-substituting via remap_hseq), instead of the same-address h_norm path.")
     ap.add_argument("--band", default="substantial",
                     help="--hseq: family size band(s) to sweep — substantial|mid|tiny|all or a comma list")
     ap.add_argument("--min-members", type=int, default=1, help="--hseq: skip families with fewer members")
     ap.add_argument("--stage-only", action="store_true",
-                    help="--hseq: stage the templated drafts to .run/sweep/ and stop before the byte-gate "
+                    help="--hseq: stage the templated drafts to cache/sweep/ and stop before the byte-gate "
                          "(dry-run for inspection; no builds)")
     ap.add_argument("--reconcile-raw", default=None, metavar="RAWDIR",
                     help="--hseq §41c: template reconcile-class cracks — per sibling, h_seq-remap the RAW "
@@ -989,7 +991,7 @@ def main():
     # ---- pre-classify: only sweep exemplars whose remap match_ones (isolation). TYPE-USING families
     # (custom struct types like MatEntry) CC1-FAIL in isolation AND need decl-reconcile in the TU; a
     # compile-failing draft makes harvest_verify bisect a whole chunk (1 build -> ~8), so deferring them
-    # keeps the sweep gating only clean drafts. Deferred -> .run/sweep_deferred.txt (decl-reconcile pass).
+    # keeps the sweep gating only clean drafts. Deferred -> cache/sweep_deferred.txt (decl-reconcile pass).
     simple, deferred = [], []
     for addr, nins, sibs in exemplars:
         if a.reconcile:                                         # M2: gate is the sole arbiter, no pre-classify
@@ -999,16 +1001,16 @@ def main():
             deferred.append((addr, "remap-fail")); continue
         if a.no_preclassify:                                    # trust the real-TU byte-gate (type-lift pass)
             simple.append((addr, nins, sibs)); continue
-        open(os.path.join(REPO, ".run/_clsfy.c"), "w").write(draft + "\n")
-        r = sh([PY, "tools/match_one.py", f"func_{addr:08X}", "--c", ".run/_clsfy.c",
+        open(os.path.join(REPO, "cache/_clsfy.c"), "w").write(draft + "\n")
+        r = sh([PY, "tools/match_one.py", f"func_{addr:08X}", "--c", "cache/_clsfy.c",
                 "--asm-subdir", stubs[sibs[0]][addr][1]], timeout=180)
         first = (r.stdout.strip().splitlines() or ["?"])[0]
         (simple if first.startswith("MATCH") else deferred).append(
             (addr, nins, sibs) if first.startswith("MATCH") else (addr, "type/decl" if "FAIL" in first else "diff"))
-    open(os.path.join(REPO, ".run/sweep_deferred.txt"), "w").write(
+    open(os.path.join(REPO, "cache/sweep_deferred.txt"), "w").write(
         "\n".join(f"0x{a:08x} {r}" for a, r in deferred) + "\n")
     print(f"[sweep] pre-classify: {len(simple)} simple (sweep now) / {len(deferred)} deferred "
-          f"(decl-reconcile/investigate -> .run/sweep_deferred.txt)")
+          f"(decl-reconcile/investigate -> cache/sweep_deferred.txt)")
     exemplars = simple
 
     # ---- phase 1: remap every (exemplar -> sibling), stage grouped by (overlay, split src, asm subdir)
@@ -1040,9 +1042,9 @@ def main():
         r = sh([PY, "tools/harvest_verify.py", "--binary", ov, "--src", src_rel, "--asm-subdir", subdir,
                 "--out", f"build/{ov}/{ov}", "--good-sha", good_sha,
                 "--drafts", os.path.join(SWEEP, ov), "--chunk", str(a.chunk),
-                "--verified-out", f".run/sweep_verified.{ov}.txt",
-                "--failed-out", f".run/sweep_failed.{ov}.txt"], timeout=3600)
-        vpath = os.path.join(REPO, f".run/sweep_verified.{ov}.txt")
+                "--verified-out", f"cache/sweep_verified.{ov}.txt",
+                "--failed-out", f"cache/sweep_failed.{ov}.txt"], timeout=3600)
+        vpath = os.path.join(REPO, f"cache/sweep_verified.{ov}.txt")
         nver = len([x for x in open(vpath).read().split() if x]) if os.path.exists(vpath) else 0
         banked[ov] += nver
         failed[ov] += len(fns) - nver

@@ -17,6 +17,7 @@ import argparse, collections, glob, importlib.util, json, os, re, subprocess, sy
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, 'tools'))
+from cache_data import need
 
 def _load(m, rel):
     s = importlib.util.spec_from_file_location(m, os.path.join(REPO, rel))
@@ -95,7 +96,7 @@ def main():
     # ---- evidence layers, all pre-existing artifacts -------------------------------------------
     # BEST closeness, not LAST — and keep the draft that ACHIEVED it (P31 S75).
     #
-    # `.run/backlog.jsonl` is APPEND-ONLY: a function accumulates one row per attempt, across every
+    # `cache/backlog.jsonl` is APPEND-ONLY: a function accumulates one row per attempt, across every
     # lane and session. Taking the last row means taking whichever lane wrote most recently, which is
     # evidence about THAT LANE'S SEED, not about the function. Two redraft agents caught this within
     # an hour of each other:
@@ -112,7 +113,7 @@ def main():
     # honest reduction; `close_last` is kept alongside so a large gap between them is itself visible
     # as a warm-start regression signal.
     close, close_last, verdict, draft, attempts = {}, {}, {}, {}, collections.Counter()
-    bl = os.path.join(REPO, '.run/backlog.jsonl')
+    bl = os.path.join(REPO, 'cache/backlog.jsonl')
     if os.path.exists(bl):
         for ln in open(bl):
             try: r = json.loads(ln)
@@ -129,7 +130,7 @@ def main():
                         draft[n] = r['best_draft']      # the draft that ACHIEVED the best score
             if r.get('where_stuck'): verdict[n] = r['where_stuck']
             if r.get('best_draft') and n not in draft: draft[n] = r['best_draft']
-    for p in glob.glob(os.path.join(REPO, '.run/harvest_failed.*.classified.txt')):
+    for p in glob.glob(os.path.join(REPO, 'cache/harvest_failed.*.classified.txt')):
         for ln in open(p):
             q = ln.rstrip('\n').split('\t')
             if len(q) >= 2 and q[0] not in verdict:
@@ -137,7 +138,7 @@ def main():
 
     # SECOND EVIDENCE SOURCE: the agent journals (R34 — a disagreeing oracle, not a better assertion).
     #
-    # `.run/backlog.jsonl` is not the only record of what has been tried, and it is not the best one.
+    # `cache/backlog.jsonl` is not the only record of what has been tried, and it is not the best one.
     # `tools/journal_notes.py` mines the AGENT JOURNALS, which carry outcomes the backlog never
     # received. Measured on func_8017DB98 (P31 S75): backlog best == last == 115, so best-vs-last
     # could not help — while the journal holds "Attempt 2 (MATCH · closeness 0) … MATCH 122/122 …
@@ -176,22 +177,23 @@ def main():
                 continue
             if best is None or c < best:
                 best = c
-                pm = re.search(r'(\.run/[\w./-]+\.c)', ch)
-                path = pm.group(1) if pm else None
+                pm = re.search(r'\b(?:run|cache)/([\w./-]+\.c)', ch)      # notes before 3.45 name the old temp folder
+                path = 'cache/' + pm.group(1) if pm else None
         return best, path
 
     # h_exact reach: is this function byte-identical to code in another binary? (a twin is a REMAP,
     # never a redraft -- §168) and is any twin already MATCHED (i.e. is there a proven exemplar)?
     #
     # THE SIG DIRECTORY IS NOT THE FLEET (P31 S75 — caught by the known-true check, R14). Alongside
-    # the 213 real binaries `.run/` also holds `SLUS_007.26` (a STALE duplicate of main under the ROM
+    # the 213 real binaries `cache/` also holds `SLUS_007.26` (a STALE duplicate of main under the ROM
     # filename), `resident_image`, and two CROSS-BUILD binaries — `sep8_SLUS_007.26` and
     # `aug31_USA_DEMO.EXE`. Counting those as peers made every main stub look like it had a
     # byte-identical twin ALREADY BANKED somewhere: 38 functions / 7,516 instructions of pure
     # artifact, most of them "proven" in main ITSELF under its other name, the rest in a PROTOTYPE
     # that R13 forbids as verified evidence. Derive the fleet from the Makefile and refuse the rest.
     fleet = fleet_binaries()
-    seen_sigs = {os.path.basename(q)[4:-6] for q in glob.glob(os.path.join(REPO, '.run/sig.*.jsonl'))}
+    need(os.path.join(REPO, 'cache/sig.ov_*.jsonl'), 'make sig-all')
+    seen_sigs = {os.path.basename(q)[4:-6] for q in glob.glob(os.path.join(REPO, 'cache/sig.*.jsonl'))}
     dropped = sorted(seen_sigs - fleet)
     if dropped:
         print(f"[classify] IGNORING {len(dropped)} non-fleet sig registr(ies) as twin evidence: "
@@ -200,7 +202,7 @@ def main():
         sys.exit("frontier_classify: could not derive BINARIES from the Makefile — refusing to "
                  "classify against an unknown fleet (R32)")
     sig, banked_addrs = {}, set()
-    for p in glob.glob(os.path.join(REPO, '.run/sig.*.jsonl')):
+    for p in glob.glob(os.path.join(REPO, 'cache/sig.*.jsonl')):
         b = os.path.basename(p)[4:-6]
         if b not in fleet:
             continue
@@ -214,17 +216,17 @@ def main():
             if (f'func_{addr:08X}', b) not in open_pairs:
                 banked_addrs.add((addr, b))
 
-    # Any stored draft on disk, anywhere under .run — ONE pruned walk, not a `.run/S7*` glob.
+    # Any stored draft on disk, anywhere under cache — ONE pruned walk, not a `scratch:S7*` glob.
     #
-    # The glob was `.run/S7*/**/*.c`, which is NARROWER THAN THE CLAIM IT SUPPORTED (P31 S75, R32 —
+    # The glob was `scratch:S7*/**/*.c`, which is NARROWER THAN THE CLAIM IT SUPPORTED (P31 S75, R32 —
     # the session's recurring defect, committed by me in the very tool written to classify it). Real
-    # drafts live in `.run/S69m2/`, `.run/S68m1/`, `.run/s67m1/` (lowercase), `.run/wave_ds2/`,
-    # `.run/gate_lane/`, `.run/backlog_drafts/` — none of which match `S7*`. Result: all 32 drafted
+    # drafts live in `scratch:S69m2/`, `scratch:S68m1/`, `scratch:s67m1/` (lowercase), `scratch:wave_ds2/`,
+    # `scratch:gate_lane/`, `scratch:backlog_drafts/` — none of which match `S7*`. Result: all 32 drafted
     # main functions were classified H-VIRGIN ("never drafted -- genuine new drafting work"), which
     # would have sent agents to redraft 6,328 instructions that already have drafts sitting on disk.
     # The worktrees are pruned because they are full repo copies (7.4 GB) of the SAME sources.
     disk_drafts = collections.defaultdict(list)
-    for dp, dn, fns in os.walk(os.path.join(REPO, '.run')):
+    for dp, dn, fns in os.walk(os.path.join(REPO, 'cache')):
         dn[:] = [d for d in dn if d != '.git' and not d.startswith('wt_')
                  and d not in ('pgate', 'obj40', 'audit')]
         for f in fns:

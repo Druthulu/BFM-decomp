@@ -44,7 +44,7 @@ NEVER bank (it reverts to the INCLUDE_ASM stub). The model only affects THROUGHP
 On-demand + bounded (STOP sentinel); NOT a 24/7 daemon. lora_grind.py stays the serial fallback.
 
 One phase-separated cycle per invocation (draft --count -> parallel-gate -> dedupe -> commit -> exit);
-each fn is drafted once and marked in the shared .run/auto/lora_grind_tried.json, so re-invoking picks
+each fn is drafted once and marked in the shared cache/auto/lora_grind_tried.json, so re-invoking picks
 fresh untried stubs (RESUMABLE). A large campaign = loop the invocation.
 
 Usage:
@@ -61,7 +61,7 @@ import backlog
 
 REPO = lg.REPO
 PY = ".venv/bin/python"
-AUTODIR = os.path.join(REPO, ".run/auto")
+AUTODIR = os.path.join(REPO, "cache/auto")
 BULK = os.path.join(AUTODIR, "bulk")                 # per-binary draft subdirs + per-worker scratch
 STOP = lg.STOP
 HB = os.path.join(AUTODIR, "bulk_harvest_heartbeat.json")
@@ -95,8 +95,8 @@ def _gate_worker(job):
     b = job["binary"]
     backlog.JSONL = os.path.join(BULK, "%s.backlog.jsonl" % b)   # module-global read at call time
     backlog.MD = os.path.join(BULK, "%s.backlog.md" % b)
-    vout, fout = ".run/auto/bulk/%s.verified.txt" % b, ".run/auto/bulk/%s.failed.txt" % b
-    lock = ".run/auto/gate.%s.lock" % b
+    vout, fout = "cache/auto/bulk/%s.verified.txt" % b, "cache/auto/bulk/%s.failed.txt" % b
+    lock = "cache/auto/gate.%s.lock" % b
     common = dict(binary=b, good_sha=job["good_sha"], propagate=False, commit=False,
                   source_tag="bulk-harvest", lock_path=lock, verified_out=vout, failed_out=fout,
                   compute_fleet=False)
@@ -149,7 +149,7 @@ def pick_targets(bins, a, tried):
 
 
 def split_drafts_by_binary(picked, drafts_dir):
-    """Copy each drafted <fn>.c from the flat draft dir into .run/auto/bulk/<binary>/ so each worker's
+    """Copy each drafted <fn>.c from the flat draft dir into cache/auto/bulk/<binary>/ so each worker's
     run_gate sees ONLY its binary's stubs (avoids the negative-control warning + cross-banking).
     Returns the count actually staged (== drafts that api_draft produced)."""
     staged = 0
@@ -182,7 +182,7 @@ def build_jobs(picked):
 
 
 def merge_backlogs():
-    """Fold each worker's per-binary backlog JSONL into the main .run/backlog.jsonl, then render once
+    """Fold each worker's per-binary backlog JSONL into the main cache/backlog.jsonl, then render once
     (the main process kept the default backlog paths; only the forked workers were redirected)."""
     n = 0
     for p in glob.glob(os.path.join(BULK, "*.backlog.jsonl")):

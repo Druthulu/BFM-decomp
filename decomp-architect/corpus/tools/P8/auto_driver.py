@@ -12,11 +12,11 @@ Loops the non-giant shared-stub worklist of ov_SC01_077 and, for each function:
 Runs pass after pass until the worklist is dry OR a safe-exit is requested. The byte-gate
 guarantees nothing wrong is ever banked, no matter how long it runs unattended.
 
-SAFE EXIT (Drew): `touch .run/auto/STOP` (or tools/auto_stop.sh) -> the driver finishes the
+SAFE EXIT (Drew): `touch cache/auto/STOP` (or tools/auto_stop.sh) -> the driver finishes the
 current function's gate+propagate+commit, writes a final heartbeat, and exits 0 cleanly; the
 supervisor sees STOP and does not relaunch. Checked at every function/batch boundary.
 
-HEARTBEAT: .run/auto/heartbeat.json — {ts, pass, current, banked_total, fleet_pct, last_commit, state}.
+HEARTBEAT: cache/auto/heartbeat.json — {ts, pass, current, banked_total, fleet_pct, last_commit, state}.
 
 Usage:
   python3 tools/auto_driver.py [--batch 40] [--permute-secs 0] [--max-nins 150] [--once]
@@ -31,7 +31,7 @@ SRC = f"src/{OV}/{OV}.c"
 ASM = f"asm/{OV}/nonmatchings/{OV}"
 GOOD_SHA = "d19c9580a02dc63ba1f0e7e0c770f3b10de35635"
 OUT = f"build/{OV}/{OV}"
-AUTODIR = ".run/auto"
+AUTODIR = "cache/auto"
 STOP = f"{AUTODIR}/STOP"
 HEARTBEAT = f"{AUTODIR}/heartbeat.json"
 DRAFTS = f"{AUTODIR}/drafts"

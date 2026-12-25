@@ -10,8 +10,8 @@ waves w2/w3 re-drafted functions whose answer was already on disk or already ban
 
 WHAT IT IS.  A deterministic, zero-token join of three things the repo already knows:
 
-    wave manifests  (.run/<wave>/{targets,cards}.json)   -> which fn belongs to which binary/TU
-    the filesystem  (.run/<wave>/<arm>/<fn>.c)           -> which drafts exist
+    wave manifests  (cache/<wave>/{targets,cards}.json)   -> which fn belongs to which binary/TU
+    the filesystem  (cache/<wave>/<arm>/<fn>.c)           -> which drafts exist
     corpus.stubs()                                       -> which of those are STILL OPEN
 
 R32 COVERAGE.  Every manifest must parse, every entry must name a known binary, and the report
@@ -25,7 +25,7 @@ exactly this.
 
 USAGE
     tools/strand_census.py                       # report to stdout
-    tools/strand_census.py --json .run/strand.json
+    tools/strand_census.py --json cache/strand.json
     tools/strand_census.py --binary ov_SC03_105  # one binary
     tools/strand_census.py --main                # main only (LINKED addrs are NOT excluded here;
                                                  #   draw_waves.py owns that refusal)
@@ -89,8 +89,10 @@ def _manifest_rows(path):
 
 def census(only_binary=None):
     known = set(progress.BINARIES)
-    manifests = sorted(glob.glob(os.path.join(REPO, ".run", "*", "targets.json"))
-                       + glob.glob(os.path.join(REPO, ".run", "*", "cards.json")))
+    manifests = sorted(glob.glob(os.path.join(REPO, "cache", "*", "targets.json"))
+                       + glob.glob(os.path.join(REPO, "cache", "*", "cards.json")))
+    if not manifests:
+        sys.exit("strand_census: no wave manifest under cache/*/ (targets.json, cards.json). Draw a wave: tools/draw_waves.py")
     # binary -> set of open fn names, computed once (corpus.stubs is coverage-asserting).
     open_by_bin = {}
 
@@ -264,8 +266,8 @@ def main():
     ap.add_argument("--classify", action="store_true",
                     help="run rtu_match over every stranded draft and bucket the verdicts")
     ap.add_argument("--workers", type=int, default=12)
-    ap.add_argument("--work", default=".run/_strand_work", help="scratch root for rtu_match")
-    ap.add_argument("--verdicts-json", default=".run/strand_verdicts.json")
+    ap.add_argument("--work", default="cache/_strand_work", help="scratch root for rtu_match")
+    ap.add_argument("--verdicts-json", default="cache/strand_verdicts.json")
     ap.add_argument("--from-verdicts", help="stage from a previously written verdicts JSON instead of re-classifying")
     ap.add_argument("--emit-drafts", help="stage the winning drafts under <dir>/<binary>/ for gate_stage")
     ap.add_argument("--emit-verdict", default="MATCH", help="which bucket to stage (default MATCH)")

@@ -163,8 +163,8 @@ def main(argv):
     if a.list:
         return 0
     tc = toolchain(text)
-    outdir = pathlib.Path(tempfile.mkdtemp(prefix="compile_only.", dir=str(REPO / ".run"))) if (REPO / ".run").is_dir() \
-        else pathlib.Path(tempfile.mkdtemp(prefix="compile_only."))
+    (REPO / "cache").mkdir(exist_ok=True)
+    outdir = pathlib.Path(tempfile.mkdtemp(prefix="compile_only.", dir=str(REPO / "cache")))
     t0 = time.time()
     fails = []
     with ThreadPoolExecutor(max_workers=max(1, a.j)) as ex:

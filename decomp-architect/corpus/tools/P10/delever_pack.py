@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """delever_pack.py — the pack one T7 agent gets for one residue exemplar (Phase 36 S101; one agent at a time, Drew 2026-09-09).
 
-    tools/delever_pack.py --build [--min-copies 100] [--limit N] [--only X ...]   # .run/P36/agents/<alias>__<fn>/ + ORDER.tsv
+    tools/delever_pack.py --build [--min-copies 100] [--limit N] [--only X ...]   # cache/delever/agents/<alias>__<fn>/ + ORDER.tsv
     tools/delever_pack.py --list
 
 Everything in a pack is derived WITHOUT writing the tree (`delever_search --try` compiles a scratch copy), so packs can be built
@@ -31,7 +31,7 @@ sys.path.insert(0, str(REPO / "tools"))
 import delever as dl                # noqa: E402
 import delever_search as ds         # noqa: E402
 
-PACKS = REPO / ".run" / "P36" / "agents"
+PACKS = REPO / "cache" / "delever" / "agents"
 PY = str(REPO / ".venv" / "bin" / "python")
 
 

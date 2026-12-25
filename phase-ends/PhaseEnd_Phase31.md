@@ -43,7 +43,7 @@ phase's "compiler walls" turned out to be our own instruments and were repaired 
   `oracle_reorder.py`, `main_diff_locate.py`.
 - **Library linking (S78/S79):** `psyq_bss_split.py` (+ `psyq_bss_probe.py`) — the scattered-`.bss` class closed
   (SYS.o, VM_F.o, GS_001.o, cookbook §489); `psyq_integrate --yaml` / `--redefine-sym`; the **PsyQ Runtime Library
-  4.2 + J421PD (libpad 4.2.1) archive** banked under `tools/psyq/` (R20; ELF in `.run/obj42/`); `ghidra_apply_symbols.sh`
+  4.2 + J421PD (libpad 4.2.1) archive** banked under `tools/psyq/` (R20; ELF in `scratch:obj42/`); `ghidra_apply_symbols.sh`
   + `ghidra_scripts/ApplySymbols.java` (headless symbol mirror — MCP renames do not persist).
 - **Verbatim end-state:** `verbatim_check.py` (the drift guard, in tools-health), `verbatim_target_s.py`,
   `verbatim_to_stub.py`, `config/verbatim_manifest.json` (5 PERMANENT rows, ratified S80).
@@ -61,7 +61,7 @@ sha256-recorded in `tools/psyq/CHECKSUMS.sha256`); the vanilla gcc-2.7.2 referen
 
 **Verification results (literal, at close — S80):**
 - `make clean && make extract-all && make check-all` → extract-all **212 extracted, 0 failed of 212 (+ main)**;
-  **check-all: 213 passed, 0 failed of 213**, exit codes 0/0 (`.run/S80/r22b_extract.log`, `.run/S80/r22b_check.log`).
+  **check-all: 213 passed, 0 failed of 213**, exit codes 0/0 (`scratch:S80/r22b_extract.log`, `scratch:S80/r22b_check.log`).
   R22 was run after every banked batch of the phase; no batch closed red.
 - `make tools-health` → **OK** rc 0: sigs fresh; corpus(+resident) 0 PHANTOM + 0 TRUNCATED; cdecl; audit-binaries
   213/213 citizens (R36); report lint + dedup **2,220 validated / 0 failed**; cookbook-index; split_indicator 213 OK.
@@ -73,7 +73,7 @@ sha256-recorded in `tools/psyq/CHECKSUMS.sha256`); the vanilla gcc-2.7.2 referen
 - Fleet (`docs/progress.fleet.md`): **instr-weighted 13,481,386 / 13,485,889 = 100.0%** · distinct-code 5,809,493 /
   5,813,996 = **99.9%** (90,920 / 90,929 unique fns) · fn-count 363,136 / 363,157 = **99.99%** · INCLUDE_ASM stubs
   **21** · NON_MATCHING **0** in any default build (G4).
-- Census (`.run/frontier_s80.json`, `tools/frontier_classify.py`): **21 stubs / 4,554 ins** — main 12 (2,077),
+- Census (`scratch:frontier_s80.json`, `tools/frontier_classify.py`): **21 stubs / 4,554 ins** — main 12 (2,077),
   resident 2, md_MAIN_003 1, md_MAIN_034 1, ov_SC02_017 1, ov_SC03_105 2, ov_SC06_022 1, ov_SC07_002 1; classes
   B-CARVE 4 / D-NEAR 10 / F-FAR 7; every row with class, closeness, best draft and named blocker (`docs/frontier-p32.md`).
 - `verbatim_check --strict`: **5 bodies in tree == 5 manifest rows, all PERMANENT**, no drift. `make audit-disc`

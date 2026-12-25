@@ -38,7 +38,7 @@ ap.add_argument('--tu', default=None,
                      "silently builds a nonsense path for main (measured S68: src/800.c/800.c). "
                      "Pass the path you already have and nothing has to be reconstructed.")
 ap.add_argument('--asm-subdir', default=None)
-ap.add_argument('--work', default='.run/crack3/rtu')
+ap.add_argument('--work', default='cache/crack3/rtu')
 ap.add_argument('--o0', action='store_true')
 ap.add_argument('--maxdiff', type=int, default=60)
 ap.add_argument('--stderr-out', default=None,

@@ -15,7 +15,7 @@ reports MATCH and its "lesson" is then a lesson about a function we did not actu
 Banked-ness is derived from `corpus.stubs()` (R33: derive from the invariant, do not re-parse):
 a function that is no longer an INCLUDE_ASM stub in its binary is banked, by construction.
 
-  tools/idiom_harvest.py --waves ab,ac,ad,ae,af,ag --out .run/idiom_candidates.md
+  tools/idiom_harvest.py --waves ab,ac,ad,ae,af,ag --out cache/idiom_candidates.md
   tools/idiom_harvest.py --waves ah                    # the per-wave campaign call
 """
 import argparse
@@ -30,6 +30,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(REPO)
 sys.path.insert(0, "tools")
 import corpus                                                     # noqa: E402
+from cache_data import need                                       # noqa: E402
 
 VERDICT = re.compile(r"^  (func_[0-9A-Fa-f]+|[A-Za-z_]\w*): (\S.*?) after (\d+) oracle call\(s\), "
                      r"\$[\d.]+, (\{.*)$")
@@ -41,9 +42,7 @@ NOVEL = re.compile(r"cookbook did ?n[o']?t|cookbook DID NOT|not (?:already )?(?:
 
 def wave_binaries(tag):
     """fn -> binary for every card in the wave, so banked-ness can be checked per binary."""
-    p = f".run/wave_{tag}_cards.json"
-    if not os.path.exists(p):
-        return {}
+    p = need(f"cache/wave_{tag}_cards.json", "tools/build_wave_atlas.py draws a wave; check the --waves tag")
     c = json.load(open(p))
     c = c if isinstance(c, list) else c.get("cards", [])
     return {x["fn"]: x["binary"] for x in c}
@@ -52,7 +51,7 @@ def wave_binaries(tag):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--waves", required=True, help="comma-separated wave tags")
-    ap.add_argument("--out", default=".run/idiom_candidates.md")
+    ap.add_argument("--out", default="cache/idiom_candidates.md")
     ap.add_argument("--all-verdicts", action="store_true",
                     help="include notes from drafts the byte-gate REJECTED (off by default: an "
                          "unbanked draft's lesson is unproven and may be actively wrong)")
@@ -75,7 +74,7 @@ def main():
     n_verdicts = n_notes = 0
     for tag in a.waves.split(","):
         binof = wave_binaries(tag)
-        for p in sorted(glob.glob(f".run/wave_{tag}/shard*.log")):
+        for p in sorted(glob.glob(f"cache/wave_{tag}/shard*.log")):
             for line in open(p, errors="ignore"):
                 m = VERDICT.match(line.rstrip("\n"))
                 if not m:

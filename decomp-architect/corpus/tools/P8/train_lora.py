@@ -15,7 +15,7 @@ headless agent sandbox (no CUDA / no model download there). On a 12 GB card use 
 
 Then load models/bfm-match-7b/*.gguf in LM Studio and eval LEAN:
   LEAN=1 API_BASE=http://<host>:1234/v1 MODEL=bfm-match-7b \
-    .venv/bin/python tools/api_draft.py --targets .run/ab-exp/targets20.json --out .run/ab-exp/lora --iters 4
+    .venv/bin/python tools/api_draft.py --targets cache/ab-exp/targets20.json --out cache/ab-exp/lora --iters 4
   .venv/bin/python tools/ab_score.py --arms haiku local lora   # beat stock-local's ~0
 """
 import argparse, os

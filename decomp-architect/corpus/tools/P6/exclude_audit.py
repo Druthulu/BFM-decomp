@@ -8,7 +8,7 @@ pipeline re-examines it, so every tool improvement leaves behind a population th
 and still marked impossible -- invisible, because the draw filters it out before anything measures
 it. S71 re-probed 68 such entries and found 17 newly carveable, banked 9, four of them in 57 seconds.
 
-MEASURED ON `.run/S71_exclude.txt` AT P31 S72 (107 entries, written the day before):
+MEASURED ON `scratch:S71_exclude.txt` AT P31 S72 (107 entries, written the day before):
 
       28  BANKED         -- already matched; the entry is dead
       58  RE-PROBE/LINKED-- the blocker that put them here is GONE, or they were never targets
@@ -30,9 +30,9 @@ THE CLASSES, and why each is decided the way it is:
                        because it cannot be re-derived here -- but it should carry its refutation
                        list so a later idea can be checked against it cheaply.
 
-    tools/exclude_audit.py .run/S71_exclude.txt              # report
-    tools/exclude_audit.py .run/S71_exclude.txt --write OUT  # regenerate (KEEP classes only)
-    tools/exclude_audit.py .run/S71_exclude.txt --assert-fresh   # exit 3 if stale (the draw prereq)
+    tools/exclude_audit.py cache/S71_exclude.txt              # report
+    tools/exclude_audit.py cache/S71_exclude.txt --write OUT  # regenerate (KEEP classes only)
+    tools/exclude_audit.py cache/S71_exclude.txt --assert-fresh   # exit 3 if stale (the draw prereq)
 """
 import argparse, collections, functools, os, re, sys
 

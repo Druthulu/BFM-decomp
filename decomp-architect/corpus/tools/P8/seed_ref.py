@@ -9,7 +9,7 @@ open. The agent re-derived it, matched 187/187, and the whole exercise was avoid
 
 THE THREE-PART FAILURE, each part true on its own:
   1. `twin_sweep` DID find the pair — `candidates("both")` returns it, tier `norm`. But a previous
-     sweep's MECHANICAL remap was gate-refused, so it went into `.run/twin_refused.json`
+     sweep's MECHANICAL remap was gate-refused, so it went into `cache/twin_refused.json`
      (`ov_SC03_107:0x8013dd68<-ov_MAIN_012:0x8013dd68`) and is skipped FOREVER without
      `--retry-refused`. The ledger is right that the remap failed; it is wrong to conclude the
      FUNCTION is spent, because an agent can fix the integration blocker a symbol substitution
@@ -33,7 +33,7 @@ in them is structurally invisible to it. This reads `corpus.sig`/`corpus.matched
 disables an ENTIRE binary — measured: `main`, where 765 of 1048 stubs carry curated names.)
 
     tools/seed_ref.py --binary ov_SC03_107 --fn func_8013DD68
-    tools/seed_ref.py --all --json .run/seed_refs.json
+    tools/seed_ref.py --all --json cache/seed_refs.json
 
 NEAR TIER (P31 S69 Fable audit — venv-only, see the block below `for_stub`):
     .venv/bin/python tools/seed_ref.py --near [--max-d 5] [--json PATH]
@@ -59,9 +59,10 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 import corpus     # noqa: E402
+from cache_data import need   # noqa: E402
 import progress   # noqa: E402
 
-REFUSED_LEDGER = os.path.join(REPO, ".run/twin_refused.json")
+REFUSED_LEDGER = os.path.join(REPO, "cache/twin_refused.json")
 
 
 @functools.lru_cache(maxsize=1)
@@ -194,7 +195,7 @@ def for_stub(binary, fn, include_linked=False):
 # NEAR TIER (P31 S69 Fable audit, 2026-09-01) — banked twins at edit distance 1..K, not only
 # hash equality.
 # --------------------------------------------------------------------------------------------
-# WHY (byte-witnessed; full audit in .run/S69_fable/report.md). `h_norm`'s hi/lo tracker
+# WHY (byte-witnessed; full audit in scratch:S69_fable/report.md). `h_norm`'s hi/lo tracker
 # (sig_image.norm_stream) DISCARDS the pending lui-hi when an R-type intervenes, so the
 # indexed-global triad
 #       lui $at, %hi(arr);  addu $at, $at, idx;  lw $r, %lo(arr)($at)
@@ -339,11 +340,11 @@ def _classify_pair(FR, wo, wb, to, tb, show=6):
 
 def _main_splat_sig():
     """main's splat-true sig rows ({addr: row}) — the registry sig for main is the (older)
-    Ghidra dump; .run/sig.main.jsonl carries splat-seeded slices for everything that was still
+    Ghidra dump; cache/sig.main.jsonl carries splat-seeded slices for everything that was still
     a stub when `make sig-main` last ran, which includes every CURRENT stub (stubs only shrink)."""
     out = {}
-    p = os.path.join(REPO, ".run/sig.main.jsonl")
-    if os.path.exists(p):
+    p = os.path.join(REPO, "cache/sig.main.jsonl")
+    if need(p, "make sig-main"):
         for ln in open(p):
             ln = ln.strip()
             if ln:
@@ -452,7 +453,7 @@ def near_scan(max_d=5, include_linked=False):
     cnt = {h: collections.Counter(t) for h, t in tok.items()}
 
     drawn = set()
-    dp = os.path.join(REPO, ".run/t5/drawn.json")
+    dp = os.path.join(REPO, "cache/t5/drawn.json")
     if os.path.exists(dp):
         try:
             drawn = {tuple(k.split(":", 1)) for k in json.load(open(dp))}
@@ -636,7 +637,7 @@ def near_control(max_d=5, n_pairs=4000, n_pos=200):
 # away, at ANY total gap size (the near tier's edit-distance cap conflates a 46-ins inserted
 # block with "far"; this tier has no cap on gap, only on drift OUTSIDE the blocks).
 # --------------------------------------------------------------------------------------------
-# WHY (measured; full audit in .run/S69_fable2/report.md). Levenshtein-K misses the pair
+# WHY (measured; full audit in scratch:S69_fable2/report.md). Levenshtein-K misses the pair
 #   open = banked body + one contiguous inserted/deleted statement block of >K instructions
 # even when EVERYTHING else matches — e.g. ov_SC07_000:func_8017F69C (108 ins) is banked
 # func_8017f59c (64 ins) plus a 46-ins state-dispatch preamble, byte-identical elsewhere; it sat

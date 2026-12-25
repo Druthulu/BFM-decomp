@@ -24,7 +24,7 @@ hold the per-commit list; 45 new tools, 49 new documents):
 - **Block A — verification instruments + THE RECORDED RUN.** `make sig-main` rewritten build-derived (`tools/main_seed_ends.py`; the Ghidra
   sig had left **3,628 words of real game code owned by no function** — main game-code is **45,150 / 45,150**, not 41,534); `progress.py`
   fail-loud + derived oracle line; `backlog.py` LINKED-aware; `family_hseq.py` carries its coverage; **`NO_SDK` knob + `make sdk-dual`**;
-  `tools/verify_contract.sh` → `.run/P33/verify/` (A5 on `3e0ecfacc`, re-run C8 on the adopted tree `5bc4a5c0ab`: every step EXIT=0,
+  `tools/verify_contract.sh` → `scratch:P33/verify/` (A5 on `3e0ecfacc`, re-run C8 on the adopted tree `5bc4a5c0ab`: every step EXIT=0,
   **218/218 clean fleet**, `sdk-dual` both legs `143dbb89…`, `0 PHANTOM 0 TRUNCATED 0 PAD-TAIL`, UNCLAIMED 0, report 100.00 / 100.0 /
   100.0, stubs 0, backlog 0); `docs/verification.md`.
 - **Block B — the public build path.** `make disc-extract` (`extract.py --expect-manifest / --allow-missing-audio`; the four splat preset
@@ -76,8 +76,8 @@ decomp.me replica), the objdiff-cli 3.8.1 validator.
 
 **Verification results (literal, at close — S89, HEAD `b46358f27`):**
 - `make clean && make extract-all JOBS=16 && make check-all JOBS=16` → clean EXIT=0 · **`extract-all: 217 extracted, 0 failed of 217 (+
-  main, serial)`** EXIT=0 · **`check-all: 218 passed, 0 failed of 218`** EXIT=0, **3 min wall** (`.run/P33/verify/s89_r22_close.log`).
-- `make tools-health` (foreground) → **OK** (`.run/P33/verify/s89_tools_health_close.log`): sigs fresh; corpus(+resident) 0 PHANTOM + 0
+  main, serial)`** EXIT=0 · **`check-all: 218 passed, 0 failed of 218`** EXIT=0, **3 min wall** (`scratch:P33/verify/s89_r22_close.log`).
+- `make tools-health` (foreground) → **OK** (`scratch:P33/verify/s89_tools_health_close.log`): sigs fresh; corpus(+resident) 0 PHANTOM + 0
   TRUNCATED; cdecl; audit-binaries 218/218 (R36); report lint + dedup 2,220 / 0; cookbook-index; `sig-main-oracle` 0 PAD-TAIL; `sdk-dual`;
   `doc_links --strict` 0 broken / 0 pending; `wiki_render --selftest` 12/12; `gccmap_cites --check`; xsig tests 8/8; `split_indicator`
   218 OK.
@@ -227,7 +227,7 @@ so it becomes its own short phase.
 
 ## 🛑 Stop Here
 PhaseEnd written; `CURRENT_PHASE.md` archived → `phase-ends/logs/Phase33.md` (R19, via `git mv`); `phase-ends/DIGEST.md` §0/§2/§3
-appended (step 3b); the two close logs moved into `.run/P33/verify/` — **all left uncommitted for Drew's milestone-close commit** (R6
+appended (step 3b); the two close logs moved into `scratch:P33/verify/` — **all left uncommitted for Drew's milestone-close commit** (R6
 gate-2 sign-off; the message is above). The Phase-33 work is committed across the sessions (`b5b79b3ac..b46358f27`); **Drew commits AND
 pushes** this close. The headless Ghidra MCP was stopped cleanly ("Save succeeded", R23); nothing under `ghidra/` is tracked. Gen2
 continues — do **NOT** start Phase 34 here. Start a **fresh session** (effort **Max**, **plan mode**) for **Phase 34 — the flip and the

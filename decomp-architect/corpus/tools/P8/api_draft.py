@@ -17,12 +17,13 @@ Config via env (so the SAME script serves local and OpenRouter):
 
 Usage:
   API_BASE=http://localhost:1234/v1 MODEL=qwen3-coder-30b-a3b \
-    .venv/bin/python tools/api_draft.py --targets .run/ab-exp/targets20.json --out .run/ab-exp/local --iters 4
+    .venv/bin/python tools/api_draft.py --targets cache/ab-exp/targets20.json --out cache/ab-exp/local --iters 4
   # OpenRouter / GLM:
   API_BASE=https://openrouter.ai/api/v1 API_KEY=sk-or-... MODEL=z-ai/glm-5.2 \
-    .venv/bin/python tools/api_draft.py --targets .run/ab-exp/targets20.json --out .run/ab-exp/glm --iters 4
+    .venv/bin/python tools/api_draft.py --targets cache/ab-exp/targets20.json --out cache/ab-exp/glm --iters 4
 """
 import argparse, json, os, re, subprocess, sys, time, urllib.request, urllib.error
+from cache_data import need
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = '.venv/bin/python'
@@ -246,7 +247,7 @@ def draft_one(t, outdir, iters):
     gc_path = os.path.join(REPO, t.get('ghidra_c', ''))
     asm_text = open(asm_path).read() if os.path.exists(asm_path) else '(asm missing)'
     ghidra_text = open(gc_path).read() if (t.get('ghidra_c') and os.path.isfile(gc_path)) else '(no ghidra-c)'
-    # THE HINT MUST BE OF *THIS* FUNCTION (P31 S56). `.run/ghidra_c/` is keyed `func_%08X.c` --
+    # THE HINT MUST BE OF *THIS* FUNCTION (P31 S56). `cache/ghidra_c/` is keyed `func_%08X.c` --
     # ADDRESS ONLY (prefetch_fleet.py:45), and 134 overlays load at the same VRAM window, so the
     # first overlay to cache an address owns it and every other overlay silently inherits ITS body.
     # Measured: 1,093 of 4,102 checkable entries (26.6%, a LOWER bound) reference an address set
@@ -312,15 +313,15 @@ def draft_one(t, outdir, iters):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--targets', default='.run/ab-exp/targets20.json')
-    ap.add_argument('--out', default='.run/ab-exp/local')
+    ap.add_argument('--targets', default='cache/ab-exp/targets20.json')
+    ap.add_argument('--out', default='cache/ab-exp/local')
     ap.add_argument('--iters', type=int, default=4, help='max draft↔match_one rounds per function')
     ap.add_argument('--limit', type=int, default=0, help='only the first N targets (0 = all)')
     a = ap.parse_args()
 
     os.makedirs(os.path.join(REPO, a.out), exist_ok=True)
     outdir = os.path.join(REPO, a.out)
-    targets = json.load(open(os.path.join(REPO, a.targets)))
+    targets = json.load(open(need(os.path.join(REPO, a.targets), 'tools/wave_targets.py --out <file>, then --targets <file>')))
     if a.limit:
         targets = targets[:a.limit]
     print('api_draft: %s @ %s -> %d targets, %d iters -> %s' % (MODEL, API_BASE, len(targets), a.iters, a.out))

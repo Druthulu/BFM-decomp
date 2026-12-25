@@ -34,7 +34,7 @@ def main():
     mined = st.setdefault("mined", {})
 
     pend = []
-    for p in sorted(glob.glob(".run/idiom_candidates.*.md")):
+    for p in sorted(glob.glob("cache/idiom_candidates.*.md")):
         tag = os.path.basename(p).split(".")[1]
         if tag == "ALL":
             continue

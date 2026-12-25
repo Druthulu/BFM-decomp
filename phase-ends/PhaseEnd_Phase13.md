@@ -59,8 +59,8 @@
 - `phase-ends/CURRENT_PHASE.md` → **`phase-ends/logs/Phase13.md`** (R19 archive). `phase-ends/PhaseEnd_Phase13.md` — this file.
 
 **Local artifacts (gitignored / regenerable):** `asm/<ov>/**`, `assets/<ov>/*.bin`, `build/`, `expected/`,
-`.run/drafts-ov077/*`, `.run/drafts-exp-{A,B}/*`, `.run/sig.ov_*.jsonl`, `.run/<ov>_funcs.txt`, the effort-experiment
-logs (`.run/arm{A,B}*.txt`). The 4 overlay **Ghidra programs** are script-reproducible (`ghidra_import_raw.sh` +
+`scratch:drafts-ov077/*`, `scratch:drafts-exp-{A,B}/*`, `scratch:sig.ov_*.jsonl`, `scratch:<ov>_funcs.txt`, the effort-experiment
+logs (`scratch:arm{A,B}*.txt`). The 4 overlay **Ghidra programs** are script-reproducible (`ghidra_import_raw.sh` +
 `DefineFunctions.java`); **DB-commit deferred as regenerable** (no manual RE on them; avoids ~14 MB/overlay bloat).
 
 **Tools/packages installed:** None — the entire phase used the existing Phase-4/6/10/11/12 toolchain.

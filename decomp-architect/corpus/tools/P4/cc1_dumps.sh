@@ -1,5 +1,5 @@
 #!/bin/bash
-# usage: cc1_dumps.sh <draft.c> <tag>  -> .run/c294/dumps_<tag>/<tag>.i.{rtl,jump,cse,loop,flow,combine,sched,lreg,greg} + <tag>.s
+# usage: cc1_dumps.sh <draft.c> <tag>  -> cache/c294/dumps_<tag>/<tag>.i.{rtl,jump,cse,loop,flow,combine,sched,lreg,greg} + <tag>.s
 # gcc-2.7.2 cc1 writes dump files as <inputname>.<pass> in its CWD; we cd into a private dir so
 # the repo root never collects gccdump.* droppings again.
 # The draft must be self-contained (its own typedefs/externs); edit the cc1 line for -O0 (boot) modules.
@@ -7,7 +7,7 @@
 # spill lines, and the ghost census (tools/ghost_census.py — the old standalone-`(use)` grep UNDER-COUNTS, §172 note).
 cd /home/musashi/bfm-decomp
 f="$1"; tag="$2"
-d=.run/c294/dumps_$tag; rm -rf $d; mkdir -p $d
+d=cache/c294/dumps_$tag; rm -rf $d; mkdir -p $d
 src=$d/$tag.c
 if ! grep -q '#include "common.h"' "$f"; then echo '#include "common.h"' > $src; fi
 cat "$f" >> $src

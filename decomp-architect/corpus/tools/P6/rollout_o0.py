@@ -14,7 +14,7 @@ then build that overlay and compare `config/check.<ov>.sha`; on ANY mismatch res
 (§61). Deliberately NO splat change — a re-carve is the Arm-A `+0x20` wall (3 of 4 sampled).
 
 Scope rules (R14/§52b — every claim gated, nothing forced):
-  * `--all-o0` derives the route-ready set from `.run/family_hseq.json` + the ov077 -O0 TUs:
+  * `--all-o0` derives the route-ready set from `cache/family_hseq.json` + the ov077 -O0 TUs:
     families whose exemplar is MATCHED in an ov077 `*_o0*.c` (a real definition — `DEFINE_` or a
     plain def — not an INCLUDE_ASM stub), `has_mid_jr` EXCLUDED (the jr+o0 composites need the
     carve INSIDE the -O0 TU — probe those individually via --fn, expect gate-reject until the
@@ -47,6 +47,7 @@ from collections import Counter
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(REPO, "tools"))
 import family_remap as FR  # noqa: E402
+from cache_data import need  # noqa: E402
 
 _BJOBS = int(os.environ.get('BFM_BUILD_JOBS') or (os.cpu_count() or 8))   # -j: a per-binary build is ~35 objects and was SERIAL (6.1x measured, S67)
 
@@ -73,11 +74,12 @@ def build_ok(ov):
     """Build ONE overlay under the SAME per-binary lock every other gate takes.
 
     Without it this driver raced the campaign lanes: the gater, sweep_parallel and the
-    maintenance sweep all build binaries concurrently under `.run/auto/gate.<bin>.lock`, and two
+    maintenance sweep all build binaries concurrently under `cache/auto/gate.<bin>.lock`, and two
     processes in one `build/<ov>` tree produce a verdict about neither tree. The driver used to
     be run by hand between waves, so the gap never fired; with six lanes running it would.
     """
-    lock_path = os.path.join(REPO, f".run/auto/gate.{ov}.lock")
+    lock_path = os.path.join(REPO, f"cache/auto/gate.{ov}.lock")
+    os.makedirs(os.path.dirname(lock_path), exist_ok=True)
     with open(lock_path, "w") as lk:
         import fcntl
         fcntl.flock(lk, fcntl.LOCK_EX)
@@ -188,7 +190,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=1)
     a = ap.parse_args()
 
-    fams = json.load(open(os.path.join(REPO, ".run/family_hseq.json")))["families"]
+    fams = json.load(open(need(os.path.join(REPO, "cache/family_hseq.json"), "tools/family_hseq.py")))["families"]
     matched_o0 = o0_matched_exemplars()
 
     picked = []

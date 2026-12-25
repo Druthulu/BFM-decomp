@@ -19,7 +19,7 @@
 
 **Local artifacts (gitignored / regenerable — do NOT recreate):**
 - `asm/nonmatchings/800/*.s` (2054 per-function disasm) + `include/*.inc` + `undefined_*_auto.txt` + `build/` + `expected/` — `make extract`/`make build`/`make expected` regenerate them.
-- `.run/permuter/func_80015A74/` — permuter scratch (recipe in cookbook §3; the C also lives guarded in `src/800.c`).
+- `scratch:permuter/func_80015A74/` — permuter scratch (recipe in cookbook §3; the C also lives guarded in `src/800.c`).
 - `.venv/` — now reproducible from `requirements-python.txt`.
 - **Memory (outside repo):** `matching-cookbook` (the flywheel pointer) + MEMORY.md index line.
 

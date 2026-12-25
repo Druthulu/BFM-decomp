@@ -39,7 +39,7 @@ accepted edits of every body, the file-scope edits and the `// !FAKE:` markers a
 compiled through EVERY recipe of the file (a twin's object too; every includer of a header, in parallel) — IDENTICAL or the file-scope
 edits are dropped and it is compiled again, or the file is restored and REFUSED (COMBINATION-FAILED, loud). The batch's touched files
 are left in place for the outer gate (the clean fleet run, R22, in tools/delever_cycle.sh); every file's original text is in
-.run/P36/delever/inflight.json before the first write, and --restore reads it.
+cache/delever/inflight.json before the first write, and --restore reads it.
 
 "DONE" IS A LEDGER FACT KEYED BY TEXT: every ledger row records the body's nhash BEFORE and AFTER. A body whose current nhash is some
 row's after-hash is done (drawn again only with --rejudge); one whose current nhash is some row's before-hash replays it. Markers are
@@ -66,13 +66,13 @@ import delever_oracle as oracle   # noqa: E402
 import lever_census as lc         # noqa: E402
 import share_census as sc         # noqa: E402
 
-RUN = REPO / ".run" / "P36" / "delever"
-CENSUS_DIR = REPO / ".run" / "P36" / "census"
+RUN = REPO / "cache/delever"
+CENSUS_DIR = REPO / "cache/census/levers"
 SITES = CENSUS_DIR / "lever_sites.jsonl"
 CENSUS_JSON = CENSUS_DIR / "lever_census.json"
-LEDGER = RUN / "ledger.jsonl"
+LEDGER = LEDGER_HOME = REPO / "ledgers/delever.jsonl"
 INFLIGHT = RUN / "inflight.json"
-PROBE = REPO / ".run" / "P36" / "probe"
+PROBE = REPO / "cache/delever/probe"
 PRELUDE = "src/shared/engine_prelude.h"
 REMOVABLE = {("A", "pin"), ("B", "barrier"), ("B", "launder"), ("B", "keepalive"), ("B", "instruction"),
              ("B", "gte-lever"),
@@ -750,6 +750,8 @@ def ensure_census(jobs):
 # ----------------------------------------------------------------------------------------------------------------------
 def load_ledger():
     rows = []
+    if LEDGER == LEDGER_HOME and not LEDGER.exists():
+        sys.exit("delever: ledgers/delever.jsonl is absent - restore it: zcat $(ls -v docs/ledgers/delever-ledger-P*.jsonl.gz | tail -1) > ledgers/delever.jsonl (public copy; full copies: ledgers/keep/ and the archive repo)")
     if LEDGER.exists():
         for l in LEDGER.read_text().splitlines():
             if l.strip():
@@ -758,7 +760,7 @@ def load_ledger():
 
 
 def ledger_append(rows):
-    RUN.mkdir(parents=True, exist_ok=True)
+    LEDGER.parent.mkdir(parents=True, exist_ok=True)
     with _LOCK, open(LEDGER, "a") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
@@ -1238,7 +1240,7 @@ def restore():
         keep = [l for l in rows if l.strip() and json.loads(l).get("label") != label]
         dropped = len([l for l in rows if l.strip()]) - len(keep)
         if dropped:
-            (RUN / f"ledger.jsonl.killed_{label}").write_text("\n".join(rows) + "\n")
+            LEDGER.with_name(f"{LEDGER.name}.killed_{label}").write_text("\n".join(rows) + "\n")
             LEDGER.write_text("".join(l + "\n" for l in keep))
     INFLIGHT.unlink()
     clean, dirty = src_clean()
@@ -2186,7 +2188,7 @@ def sink_merges(text, tu, fn, d_):
     exchange, so the two caller-saved colours swap; and (ii) while it is a global allocno it can inherit a copy
     preference from whatever the merge statement's result is passed to (`set_preference` `global.c:1535+`, merged by
     `expand_preferences` `global.c:781-825`, overriding first-fit at `global.c:1034-1067`) — sinking removes it from
-    `global.c` entirely. Read the whole reading in `.run/P36/agents/ov_SC04_011__func_80156044/mechanism.md`.
+    `global.c` entirely. Read the whole reading in `scratch:P36/agents/ov_SC04_011__func_80156044/mechanism.md`.
 
     Applicability is checked, not assumed: every consumed variable must be assigned exactly once in EVERY arm by a simple
     statement, must appear in the merge statement, and must occur nowhere else in the function (declaration + one
@@ -5069,7 +5071,8 @@ def selftest():
         nonlocal ok
         ok = False
         print("selftest FAIL:", msg)
-    d = pathlib.Path(tempfile.mkdtemp(prefix="delever_selftest_", dir=str(RUN if RUN.exists() else REPO / ".run")))
+    RUN.mkdir(parents=True, exist_ok=True)
+    d = pathlib.Path(tempfile.mkdtemp(prefix="delever_selftest_", dir=str(RUN)))
     rel = "src/fx/x.c"
     rel2 = "src/fx/y.c"
     (d / "x.c").write_text(FIXTURE)

@@ -12,15 +12,15 @@ class `aprop_symfix` rebases deterministically, and it banked 4 of 4 the last ti
 that population. Roughly six recoverable drafts per wave were being thrown away for want of an index.
 
 WHAT THIS DOES
-    read .run/reloc_rejects.jsonl  (written by ox_campaign.reloc_filter)
+    read cache/reloc_rejects.jsonl  (written by ox_campaign.reloc_filter)
       -> keep shape==MATCH rows whose function is STILL AN OPEN STUB
       -> aprop_symfix --fix   (rebase the stale symbols onto the target's own)
-      -> stage the rebased bodies into .run/sweep_maint/<binary>/<fn>.c
+      -> stage the rebased bodies into cache/sweep_maint/<binary>/<fn>.c
     The maintenance lane then gates and commits them on its existing free pass. Nothing here
     substitutes, gates or commits: staging is the whole job, so a bad recovery can only waste a
     build, never a bank.
 
-Recovered functions are remembered in .run/recover_rejects_seen.json so a draft that cannot be
+Recovered functions are remembered in cache/recover_rejects_seen.json so a draft that cannot be
 rebased is not retried every 45 minutes forever.
 
   tools/recover_rejects.py [--limit 60] [--dry-run]
@@ -36,10 +36,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus                                                            # noqa: E402
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REJECTS = ".run/reloc_rejects.jsonl"
-SEEN = ".run/recover_rejects_seen.json"
-STAGE = ".run/sweep_maint"
-SLATE = ".run/recover_rejects_slate.json"
+REJECTS = "cache/reloc_rejects.jsonl"
+SEEN = "cache/recover_rejects_seen.json"
+STAGE = "cache/sweep_maint"
+SLATE = "cache/recover_rejects_slate.json"
 
 
 def main():
@@ -116,7 +116,7 @@ def main():
 
     fixed = []
     try:
-        fixed = json.load(open(".run/aprop_symfix_slate.json"))
+        fixed = json.load(open("cache/aprop_symfix_slate.json"))
     except Exception:
         pass
     # VALIDATE THE BINARY BEFORE STAGING (R43). aprop_symfix emits REBASE VARIANTS and tags the

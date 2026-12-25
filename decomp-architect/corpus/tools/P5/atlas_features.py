@@ -2,8 +2,8 @@
 """P31 T4 — per-function feature extractor for the Frontier Atlas (cookbook §168+, plan T4).
 
 WHAT: one deterministic feature record per function across ALL 213 registry binaries, written to
-`.run/feat.<bin>.jsonl` (one row per sig row, keyed (addr, h_exact)) with the body-level features
-memoized per distinct `h_exact` in `.run/feat_memo.json` — a feature is a PURE FUNCTION of the
+`cache/feat.<bin>.jsonl` (one row per sig row, keyed (addr, h_exact)) with the body-level features
+memoized per distinct `h_exact` in `cache/feat_memo.json` — a feature is a PURE FUNCTION of the
 instruction bytes (position-independence argued below), so ~91k distinct bodies cover ~363k rows.
 
 WHY: the atlas (T5) groups the remaining stubs into crack groups by tiers looser than h_seq; these
@@ -17,7 +17,7 @@ ranges (main + resident vram), never the instance's own window. No feature reads
 
 SCOPE: binaries from `dup_report.BINARIES` (the registry — raw sig globs pick up proto/demo strays,
 agent-verified). MAIN override: the registry's main sig stays the Ghidra one (it feeds the
-provisional MAIN weighted metric); the atlas layer reads the splat-true `.run/sig.main.jsonl`
+provisional MAIN weighted metric); the atlas layer reads the splat-true `cache/sig.main.jsonl`
 (made by `make sig-main`, word-cross-checked 2,002/2,002) — this extractor does the same.
 
 R32: per binary, rows must be 1:1 with sig rows on (addr, h_exact) — asserted at write time.
@@ -31,12 +31,13 @@ import argparse, collections, hashlib, json, os, sys, random
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus
+from cache_data import need
 import family_remap as FR
 import family_cousins as FC
 import sig_image
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-MEMO_PATH = ".run/feat_memo.json"
+MEMO_PATH = "cache/feat_memo.json"
 
 # Fixed location-stable call ranges (the two universally-resident code regions; derived once from
 # the same sources the build reads — main: splat.us.exe.yaml via FR.vram_of + t_size 0x64800;
@@ -280,9 +281,9 @@ def registry_binaries():
 def sig_rows(binary):
     """Sig rows for the atlas: the registry sig, EXCEPT main -> the splat-true sig-main output."""
     if binary == "main":
-        p = ".run/sig.main.jsonl"
+        p = "cache/sig.main.jsonl"
         if not os.path.exists(p):
-            raise SystemExit("atlas_features: no .run/sig.main.jsonl — run `make sig-main` (R32)")
+            raise SystemExit("atlas_features: no cache/sig.main.jsonl — run `make sig-main` (R32)")
         return [json.loads(l) for l in open(p) if l.strip()]
     return list(corpus.sig(binary).values())
 
@@ -317,7 +318,7 @@ def main():
         assert len(out) == len(rows), f"{b}: feat {len(out)} != sig {len(rows)}"
         assert all(o["addr"] == r["addr"] and o["h_exact"] == r["h_exact"]
                    for o, r in zip(out, rows)), f"{b}: (addr,h_exact) join mismatch"
-        with open(f".run/feat.{b}.jsonl", "w") as f:
+        with open(f"cache/feat.{b}.jsonl", "w") as f:
             for o in out:
                 f.write(json.dumps(o, separators=(",", ":")) + "\n")
         n_rows += len(out)
@@ -341,9 +342,9 @@ def main():
                 print(f"  DETERMINISM FAIL {b} {r['addr']}")
         print(f"verify determinism: {bad} mismatches")
         # mid_jr cross-check vs family_hseq's independent implementation (exemplar level)
-        fh = ".run/family_hseq.json"
+        fh = "cache/family_hseq.json"
         agree = disagree = skipped = 0
-        if os.path.exists(fh):
+        if need(fh, "tools/family_hseq.py"):
             fam = json.load(open(fh))["families"]
             idx = {}                                   # binary -> {addr:int -> h_exact}
             for f in fam:

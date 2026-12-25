@@ -3,7 +3,7 @@
 
 THE PROBLEM THIS SOLVES. §63 has defined a blast-radius taxonomy since Phase 26:
 
-    T0  draft-only (.run/**)          -> no gate; nothing in the build tree changed
+    T0  draft-only (cache/**, .run/**)          -> no gate; nothing in the build tree changed
     T1  binary-local (src/<bin>/**)   -> the PER-BINARY gate is SUFFICIENT
     T2  fleet-shared (src/shared/**,  -> R22 clean-fleet is MANDATORY
         tools/, Makefile, us-wide config)
@@ -88,7 +88,7 @@ def classify(paths, bins):
     for p in paths:
         if p.startswith("ghidra/"):                       # R23 restart churn — never staged
             continue
-        if p.startswith((".run/", "build/", "expected/", "asm/", "assets/", ".venv/")):
+        if p.startswith(("cache/", "ledgers/", ".run/", "build/", "expected/", "asm/", "assets/", ".venv/")):
             continue                                       # T0: scratch / regenerated
         if p.startswith(("docs/", "phase-ends/", "README", ".gitignore", ".claude/")):
             continue                                       # no build impact

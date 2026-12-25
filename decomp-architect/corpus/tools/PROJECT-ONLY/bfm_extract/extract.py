@@ -356,7 +356,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help=(
             "P33 B1 (the public `make disc-extract`): compare the extraction against this committed "
             "manifest.jsonl (the oracle) INSTEAD of writing one. Identical -> nothing written, exit 0; "
-            "different -> the actual manifest goes to .run/extract/, the first differences are listed, "
+            "different -> the actual manifest goes to cache/extract/, the first differences are listed, "
             "exit 1. The committed oracle is never overwritten by a build step."
         ),
     )
@@ -397,7 +397,7 @@ def cmd_verify(out_root: Path, allow_missing_audio: bool = False) -> int:
     return 1
 
 
-ACTUAL_DIR = Path(".run") / "extract"   # where a NON-matching extraction's manifest is written (R12)
+ACTUAL_DIR = Path("cache") / "extract"   # where a NON-matching extraction's manifest is written (R12)
 
 
 def compare_with_oracle(records: list[dict], oracle: Path, allow_missing_audio: bool) -> int:
@@ -405,7 +405,7 @@ def compare_with_oracle(records: list[dict], oracle: Path, allow_missing_audio: 
 
     Never writes into the oracle's directory. On a match prints the oracle's own SHA1 (the single
     value a contributor quotes to prove their extraction). On a mismatch writes the ACTUAL manifest
-    to .run/extract/ and prints the first 20 differences (missing / extra / mismatched paths)."""
+    to cache/extract/ and prints the first 20 differences (missing / extra / mismatched paths)."""
     if not oracle.is_file():
         print(f"ERROR: oracle manifest not found: {oracle}", file=sys.stderr)
         return 2

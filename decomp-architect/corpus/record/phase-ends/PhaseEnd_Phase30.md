@@ -15,7 +15,7 @@ detail is `phase-ends/logs/Phase30.md`, on-demand per R19):
 - `src/` — ~16,200 stub instances replaced with byte-verified C across 211 overlays + modules;
   dedup registry 1,886 → **2,061 groups / 0 failures** (`config/dedup.us.yaml`).
 - **Matching engine tools (new, all in `tools/`):** `o0_subsplit.py` (±O0 region carving; 277 -O0
-  TUs), `prefetch_fleet.py` + Ghidra-C cache (`.run/ghidra_c/`), `family_cousins.py` (the §168
+  TUs), `prefetch_fleet.py` + Ghidra-C cache (`scratch:ghidra_c/`), `family_cousins.py` (the §168
   similarity tier + adapt/A-prop card lanes), `gate_lane.py` (the §169 wave-gate contract),
   `aprop_symfix.py` (§171 stale-seed-symbol oracle), `aprop_autodraft.py` + `draft_prechecks.py`
   (§171a/b zero-token mechanical drafts), `cc1_dumps.sh` (§172 RTL-dump instrument),
@@ -38,7 +38,7 @@ detail is `phase-ends/logs/Phase30.md`, on-demand per R19):
 **Verification results (literal, at close):**
 - `make clean && make extract-all && make check-all` → **extract-all: 212 extracted, 0 failed of
   212 (+ main, serial)**; **check-all: 213 passed, 0 failed of 213** (R22 run 5× in S50 alone,
-  213/213 every time; `.run/r22_s50f.log` EXIT=0).
+  213/213 every time; `scratch:r22_s50f.log` EXIT=0).
 - `make tools-health` → OK (sigs fresh; corpus+resident, cdecl, binaries, report lint+dedup,
   cookbook-index all green; fail-closed).
 - dedup-check: **2,061 validated, 0 failed**; C1 coverage 254,517/254,517 members signed.
@@ -50,7 +50,7 @@ detail is `phase-ends/logs/Phase30.md`, on-demand per R19):
 fleet, or every remaining overlay stub on a named wall/behemoth/queue ledger — byte-identical
 throughout"* — is met on BOTH clauses: **95.3% ≥ 95%** with **213/213** byte-identical (the
 original 140 plus the 73 onboarded in-phase), AND every remaining stub is on a named ledger
-(`.run/family_hseq.json` / `family_cousins.json` frontier maps, `.run/backlog.jsonl` +
+(`scratch:family_hseq.json` / `family_cousins.json` frontier maps, `scratch:backlog.jsonl` +
 `docs/backlog.md` near-miss ledger, the §172 wall dossier, the P32 giant/behemoth list).
 
 **Next:** Phase 31 — plan fresh from `docs/roadmap-to-100.md` v2 + this file's Roadmap delta.
@@ -101,7 +101,7 @@ chore(phase-30): CLOSE — overlays at their measured ceiling (95.3% instr / 90.
 | Rule | Reason |
 |---|---|
 | **R37 — Probe before costing** *(proposed at PhaseEnd_Phase29; operated as binding all phase — Drew to RATIFY formally)* | Exercised throughout P30 (the ×1 o0b probe that saved 2,131 builds; the pre-probe rule in T7; the S50 selector probes). |
-| **R38 — Read the recorded failure verdicts before designing an experiment** *(proposed; Drew to accept/modify/reject)*: before scoping any measurement, experiment, or "test X to explain failure rate Y", first grep the classified failure ledgers the tools already wrote (`.run/harvest_failed.*.classified.txt`, gate results, autopsy rows) — the answer is frequently already recorded. Extends R35/R37 to the *diagnosis* step. | The S49→S50 A-prop arc: the checkpoint's top-priority "TU-spread test" was already answered three ways by artifacts on disk (`undefined reference to D_80181900` ×11, verbatim); §169 even had the law, unapplied cross-lane. A session's first hours went to a question the tools had answered the night before. |
+| **R38 — Read the recorded failure verdicts before designing an experiment** *(proposed; Drew to accept/modify/reject)*: before scoping any measurement, experiment, or "test X to explain failure rate Y", first grep the classified failure ledgers the tools already wrote (`scratch:harvest_failed.*.classified.txt`, gate results, autopsy rows) — the answer is frequently already recorded. Extends R35/R37 to the *diagnosis* step. | The S49→S50 A-prop arc: the checkpoint's top-priority "TU-spread test" was already answered three ways by artifacts on disk (`undefined reference to D_80181900` ×11, verbatim); §169 even had the law, unapplied cross-lane. A session's first hours went to a question the tools had answered the night before. |
 | **R39 — Negative-control every new refusal-check against the already-succeeded population** *(proposed; Drew to accept/modify/reject)*: a pre-check/selector/filter that refuses work ships only after running it over everything that previously PASSED, requiring zero false positives — a checker that discards good work silently is worse than one that lets a few failures through. | `draft_prechecks.py`'s negative control (all 205 banked drafts) caught two bugs in the checks themselves (C89 `f()` = unspecified params, not zero; a member's own definition read as a self-call) — either would have silently discarded good drafts forever. Same pattern caught aprop_symfix's `local-only` class. |
 
 ## PhaseEnd Changelog

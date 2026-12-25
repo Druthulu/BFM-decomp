@@ -4,7 +4,7 @@
 Ghidra-free: parses each unmatched stub's asm/nonmatchings/800/<name>.s for size, control
 flow, jump-table presence, and call count, then ranks easiest-first. Jump-table functions
 score high (they need the deferred rodata-island workflow, Task 2'). Writes the actionable
-easy queue to docs/difficulty.md and the full CSV to .run/difficulty.csv.
+easy queue to docs/difficulty.md and the full CSV to cache/difficulty.csv.
 
 Usage: tools/difficulty.py [TOP] [--binary <alias>]   (TOP default 120; binary default main)
 """
@@ -22,13 +22,13 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 def cfg_for(alias):
     if alias == "main":
         cfg = dict(src="src", asm="asm/nonmatchings",
-                   md="docs/difficulty.md", csv=".run/difficulty.csv")
+                   md="docs/difficulty.md", csv="cache/difficulty.csv")
     elif alias == "resident":
         cfg = dict(src="src/resident", asm="asm/resident/nonmatchings",
-                   md="docs/difficulty.resident.md", csv=".run/difficulty.resident.csv")
+                   md="docs/difficulty.resident.md", csv="cache/difficulty.resident.csv")
     else:
         cfg = dict(src="src/%s" % alias, asm="asm/%s/nonmatchings" % alias,
-                   md="docs/difficulty.%s.md" % alias, csv=".run/difficulty.%s.csv" % alias)
+                   md="docs/difficulty.%s.md" % alias, csv="cache/difficulty.%s.csv" % alias)
     if not (ROOT / cfg["src"]).is_dir():        # R32: an unknown alias is an error, not empty output
         sys.exit("difficulty: unknown binary %r (no %s/ — is it onboarded?)" % (alias, cfg["src"]))
     return cfg

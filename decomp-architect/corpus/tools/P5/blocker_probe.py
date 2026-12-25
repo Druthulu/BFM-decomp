@@ -23,13 +23,13 @@ structurally blind to a class of error cannot be fixed by making it stricter (R3
 Neither is the arbiter.  The whole-binary byte-gate is (G3/P9).  What this tool produces is the
 CEILING and the routing: which recovery transform each stranded draft needs, and — from the
 disagreement column — how much the static classifier can be trusted at all.  A prior static
-classifier (`.run/diag_plumbing.py`, deleted by this tool) compared declaration TEXT, so
+classifier (`scratch:diag_plumbing.py`, deleted by this tool) compared declaration TEXT, so
 `extern u8 D_X;` vs `extern unsigned char D_X;` read as a conflict though `common.h` makes them
 the same type and cc1 accepts both silently.  Text equality is never the question; `compatible`
 is.
 
-  tools/blocker_probe.py --binary ov_SC07_006 --drafts .run/drafts-s15,.run/drafts-s14r
-  tools/blocker_probe.py --binary ov_SC07_006 --drafts .run/drafts-s15 --fns func_80161374 -v
+  tools/blocker_probe.py --binary ov_SC07_006 --drafts cache/drafts-s15,cache/drafts-s14r
+  tools/blocker_probe.py --binary ov_SC07_006 --drafts cache/drafts-s15 --fns func_80161374 -v
 
 Writes NOTHING outside --work (and --json).  Never touches src/.
 """
@@ -229,7 +229,7 @@ def main():
     ap.add_argument('--binary', required=True)
     ap.add_argument('--drafts', required=True, help='comma-separated wave dirs')
     ap.add_argument('--fns', default=None, help='comma-separated subset')
-    ap.add_argument('--work', default='.run/recover/probe')
+    ap.add_argument('--work', default='cache/recover/probe')
     ap.add_argument('--jobs', type=int, default=8)
     ap.add_argument('--json', default=None)
     ap.add_argument('-v', '--verbose', action='store_true', help='every blocker, not just the first')

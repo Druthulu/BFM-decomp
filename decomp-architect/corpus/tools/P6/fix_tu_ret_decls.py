@@ -75,18 +75,18 @@ def _one(job):
     if not journal:
         return {"binary": b, "fn": fn, "verdict": "NO-DECL", "note": "no TU-local conflicting decl found"}
 
-    d = os.path.join(REPO, f".run/fix_tu_ret/{b}")
+    d = os.path.join(REPO, f"cache/fix_tu_ret/{b}")
     shutil.rmtree(d, ignore_errors=True)
     os.makedirs(d, exist_ok=True)
     shutil.copy(os.path.join(REPO, draft), os.path.join(d, fn + ".c"))
-    os.makedirs(os.path.join(REPO, ".run/auto/bulk"), exist_ok=True)
-    backlog.JSONL = os.path.join(".run/auto/bulk", f"{b}.backlog.jsonl")
-    backlog.MD = os.path.join(".run/auto/bulk", f"{b}.backlog.md")
+    os.makedirs(os.path.join(REPO, "cache/auto/bulk"), exist_ok=True)
+    backlog.JSONL = os.path.join("cache/auto/bulk", f"{b}.backlog.jsonl")
+    backlog.MD = os.path.join("cache/auto/bulk", f"{b}.backlog.md")
     try:
-        r = gate_stage.run_gate(f".run/fix_tu_ret/{b}", binary=b, propagate=False, commit=False,
-                                source_tag="fix-tu-ret", lock_path=f".run/auto/gate.{b}.lock",
-                                verified_out=f".run/auto/bulk/{b}.verified.txt",
-                                failed_out=f".run/auto/bulk/{b}.failed.txt", compute_fleet=False)
+        r = gate_stage.run_gate(f"cache/fix_tu_ret/{b}", binary=b, propagate=False, commit=False,
+                                source_tag="fix-tu-ret", lock_path=f"cache/auto/gate.{b}.lock",
+                                verified_out=f"cache/auto/bulk/{b}.verified.txt",
+                                failed_out=f"cache/auto/bulk/{b}.failed.txt", compute_fleet=False)
         banked = fn in (r.get("verified") or [])
     except Exception as e:
         banked, r = False, {"error": repr(e)}
@@ -140,7 +140,7 @@ def main():
     for r in results:
         print(f'{r["verdict"]:10} {r["binary"]:14} {r["fn"]}  {r["note"]}')
     print(f"fix_tu_ret_decls: {ok}/{len(results)} banked (whole-binary SHA, G3/P9)")
-    json.dump(results, open(".run/fix_tu_ret/results.json", "w"), indent=1, default=str)
+    json.dump(results, open("cache/fix_tu_ret/results.json", "w"), indent=1, default=str)
     return 0
 
 

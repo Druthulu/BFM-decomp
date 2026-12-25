@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """mine_hindsight.py — gather every recorded hindsight in the project into one file with file:line anchors (P33 F2).
 
-    tools/mine_hindsight.py [--out .run/P33/hindsight.md]
+    tools/mine_hindsight.py [--out cache/hindsight.md]
 
 Three sources, none of them re-typed (R31: cite, never backfill):
   1. docs/decision-log.md — every `Hindsight / for the wiki` bullet (plain or bold spelling, with its continuation
@@ -85,7 +85,7 @@ def mine_deviations():
 
 def main(argv):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", default=str(REPO / ".run" / "P33" / "hindsight.md"))
+    ap.add_argument("--out", default=str(REPO / "cache/hindsight.md"))
     a = ap.parse_args(argv)
     entries, hind = mine_log()
     believed = mine_believed()

@@ -37,7 +37,7 @@ row in config/names.tsv (basis, confidence, evidence kind, conflict, history). T
                                 name_<k> (same-binary members) for dead / basis / citation.
   --worklist FILE [--complete]  check config/names_worklist.tsv: a `# ... source: <path> @ <commit>` header line;
                                 disposition empty (undisposed) | cited | guess | no-evidence. cited/guess: new_name
-                                (guess iff guess_), every instance (func: .run/sig.<alias>.jsonl rows of h_exact;
+                                (guess iff guess_), every instance (func: cache/sig.<alias>.jsonl rows of h_exact;
                                 data: space -> binary, vram = addr) resolves through its binary's splat symbol
                                 stack to new_name[_<k>] and has a names.tsv row of that tier ((name, file alias)
                                 or a class:<id> row holding it). no-evidence: new_name = the placeholder name,
@@ -51,6 +51,7 @@ Symbol files are read through tools/lint_symbol_refs.py (iter_symbol_defs, _symb
 import argparse, glob, os, re, subprocess, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cache_data import need
 import lint_symbol_refs as lsr      # the ONE symbol-file parser and the stale func_<ADDR> checker
 
 REPO = lsr.REPO
@@ -68,7 +69,7 @@ HISTORY = ("cookbook/", "phase-ends/", "docs/decision-log.md", "docs/story.md", 
            "decomp-architect/corpus/record/", "decomp-architect/corpus/cookbook/",   # verbatim kit copies of the above
            "config/names_worklist.tsv",            # 3.43's frozen worklist: placeholder names kept as frozen
            "config/names.tsv",                     # the ledger: basis/citation quote names as at naming time (3.43 T7)
-           ".run/")                                # tracked raw logs / generated census output: never hand-edited
+           ".run/", "docs/evidence/")               # tracked raw logs / generated census output: never hand-edited
 BUILD_INPUTS = ("src/", "include/", "config/symbols", "config/splat.", "Makefile", "config/undefined_")
 CLASSES = ("history", "rewritten", "address-key", "other-binary", "stale-build-input", "stale-invisible",
            "unclassified")
@@ -100,7 +101,7 @@ DATA_SPACE = {"8000F800": "main", "800CEDF8": "resident", "abs": "main"}   # dat
 # Closed sub-list: generated files whose func_/D_<ADDR> tokens are synthesized from the vram by their generator, so they
 # are placeholders, never a curated name a rename could miss (a curated old name there still counts as strong -> stale).
 NAMES_FROM_VRAM = {
-    "docs/duplicates.md": "names from .run/sig.main.jsonl: main's seeds carry no names (tools/main_seed_ends.py:4), "
+    "docs/duplicates.md": "names from cache/sig.main.jsonl: main's seeds carry no names (tools/main_seed_ends.py:4), "
                           "so sig_image names every function func_<vram> (tools/sig_image.py:200)",
 }
 VRAM_NAME = re.compile(r'\b(?:func|D)_[0-9A-Fa-f]{6,8}\b')
@@ -384,7 +385,7 @@ def parse_spec(text, groups=None, stackers=None, scopes=None, kinds=None):
 
 def renames_from_spec(p):
     """-> (renames, scopes, where, kinds, hashes, uses): all but renames None for a 3-column spec (no binary column).
-    hashes(rename) -> the h_exact of every function at its address in its scope's .run/sig.<binary>.jsonl (lazy);
+    hashes(rename) -> the h_exact of every function at its address in its scope's cache/sig.<binary>.jsonl (lazy);
     uses(type) -> the src/ paths naming the type word-bounded (git grep, cached)."""
     text = open(p).read()
     if not any(ln.split("\t")[:3] == ["old", "new", "addr"] for ln in text.splitlines()):
@@ -404,7 +405,9 @@ def renames_from_spec(p):
                 pat = re.compile(r'"addr":"0x0*%x"' % int(r[2], 16))
                 for b in sorted(scopes.get(r, ())):
                     for stem in (b, "SLUS_007.26") if b == "main" else (b,):
-                        sp = os.path.join(REPO, ".run/sig.%s.jsonl" % stem)
+                        sp = os.path.join(REPO, "cache/sig.%s.jsonl" % stem)
+                        if stem == b:
+                            need(sp, "make sig-all")
                         for ln in (open(sp) if os.path.exists(sp) else ()):
                             if pat.search(ln):
                                 hs.add(json.loads(ln)["h_exact"])
@@ -688,7 +691,7 @@ def symbol_stacks():
 
 
 def load_worklist_inputs(rows):
-    """-> (ledger, inst, names, members) for check_worklist; reads .run/sig.*.jsonl only for disposed rows."""
+    """-> (ledger, inst, names, members) for check_worklist; reads cache/sig.*.jsonl only for disposed rows."""
     import json
     ledger = parse_ledger(open(os.path.join(REPO, NAMES_TSV)).read())
     members = {}
@@ -702,7 +705,8 @@ def load_worklist_inputs(rows):
     want = {w["h_exact"] for w in todo if w["kind"] == "func" and w["h_exact"]}
     by_h = {}
     if want:
-        for p in sorted(glob.glob(os.path.join(REPO, ".run/sig.*.jsonl"))):
+        need(os.path.join(REPO, "cache/sig.ov_*.jsonl"), "make sig-all")
+        for p in sorted(glob.glob(os.path.join(REPO, "cache/sig.*.jsonl"))):
             stem = os.path.basename(p)[len("sig."):-len(".jsonl")]
             b = "main" if stem == "SLUS_007.26" else stem
             if b not in stacks:

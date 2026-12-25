@@ -29,7 +29,7 @@
 - `docs/matching-cookbook.md` **§18–§39** — the -O0 split, the wave recovery + propagation cap, the cast tool + DEF-side wall, the coalescing/gate-two-stage findings, the giant recipe, **§32/§34/§35/§36/§37** (the region-a giant idioms + the §G meta-laws), **§38** (the whale -O0 struct-assign memcpy idiom + the -O0 ×134 rollout), **§39** (the native-DEFINE-path-for-O2-giants + the `overlay_files` post-whale gap + the unique-rename typedef-lift + the R14 handoff-staleness).
 - `docs/gcc-2.7.2-map/{sched,regalloc,loop,cse_expr}.md` + `t7g-giant-harvest.md` — the codegen map, extended with S11/S12/S13 (sched), RC-6→RC-13 (regalloc), the giant-harvest sibling-isomorphism law. `tools/reference/gcc-2.7.2/` completed (vanilla 2.7.2, R17-corrected from 2.8.1).
 - `docs/{worklist,backlog,SETUP,canonical-decl-reconcile-design}.md` updated. `docs/progress.fleet.md` regenerated (66.02%).
-- `.run/analyze_frontier.py` + `.run/probe_hnorm.py` (this session — the fleet frontier survey + the **structural-family (h_norm) probe** that reframed the endgame; gitignored scratch, reproducible).
+- `scratch:analyze_frontier.py` + `scratch:probe_hnorm.py` (this session — the fleet frontier survey + the **structural-family (h_norm) probe** that reframed the endgame; gitignored scratch, reproducible).
 - `phase-ends/CURRENT_PHASE.md` → **`phase-ends/logs/Phase24.md`** (R19). `phase-ends/PhaseEnd_Phase24.md` — this file.
 
 **Tools/packages installed:** None — the whole phase used the existing Phase-4/6/10/11/12/13 toolchain + venv (decomp-permuter, m2c, rabbitizer, the cc1 candidates). Fable5/Opus agents via the Agent tool.
@@ -76,7 +76,7 @@ feat(phase-24): permuter overhaul + integration-recovery + the giant endgame (al
 - TOOLKIT MATURED: cookbook §18-§39 + gcc-2.7.2-map (S11/S12/S13, RC-6..RC-13, giant idioms).
 - STRATEGIC REFRAME (R14): the frontier grouped by STRUCTURE (h_norm) reveals 2764 families /
   11.1 MB hidden by byte-grouping; 46% of large "solo monsters" are family members -> the idiom-
-  curriculum endgame (Phase 25). Survey scripts .run/analyze_frontier.py + probe_hnorm.py.
+  curriculum endgame (Phase 25). Survey scripts scratch:analyze_frontier.py + probe_hnorm.py.
 - check-all 136/136 BYTE-IDENTICAL (R22), dedup 1783->1813/0, 0 NON_MATCHING (G4). No new rules
   (techniques -> cookbook; the reframe -> Phase-25 backlog). worklog -> logs/Phase24.md (R19).
 ```
@@ -99,7 +99,7 @@ This phase finished the "giant" functions — the biggest, most-reused pieces of
 ### The reframe (the ground truth, byte-verified this phase)
 - **Byte-grouping (h_exact)** = "reach-134, match once → dedup ×134." That tier is nearly exhausted: 130 reach-134 byte-classes left (66 large/med — the direct T8 continuation — 55 small, and the 2 permanent giant walls). Worth ~4.1 MB.
 - **Structure-grouping (h_norm)** = "same code shape, per-level byte-variants → one idiom + one template cracks the family." **2,764 families / 11.1 MB, hidden by byte-grouping.** Example: `func_80133CD4` — a 399-ins function at the SAME address in all 134 overlays, structurally identical, 127 byte-variants. **46% of large solo monsters are family members.**
-- The tools that produced this are committed-reproducible: `.run/analyze_frontier.py` (reach×size survey) + `.run/probe_hnorm.py` (structural families). Re-run them first (sigs are stable — they sign the original bytes).
+- The tools that produced this are committed-reproducible: `scratch:analyze_frontier.py` (reach×size survey) + `scratch:probe_hnorm.py` (structural families). Re-run them first (sigs are stable — they sign the original bytes).
 
 ### The curriculum (learning-optimal attack order — validate before scaling, Phase-15/16 lesson)
 1. **Finish the h_exact reach-134 tier** (66 large/med + 55 small) — same bytes ×134, KNOWN §31 idioms, cheapest per fleet-%. Two are already leaf-MATCHed (`func_8014F4C0`, `func_80155800` — need only whole-binary integration). This is the old "T8 §31 wave," now the warm-up. *(Breadth → Ultracode.)*

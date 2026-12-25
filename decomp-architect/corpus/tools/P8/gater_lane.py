@@ -21,7 +21,7 @@ WHY NOT GATE STRICTLY PER COMPLETION — three measured reasons, all from S67:
      periodic, driven by the operator, not by this loop.
 
 WHAT IT ASSERTS
-  * a draft is gated at most once — the ledger `.run/gate_lane/ledger.json` is keyed
+  * a draft is gated at most once — the ledger `cache/gate_lane/ledger.json` is keyed
     "binary:fn" (R48: NEVER key by bare function name; the same `func_8017BEBC` is a different
     function in different overlays and a name-keyed ledger silently drops the second one);
   * a draft whose function is no longer an OPEN stub is dropped with a reason, not gated (it banked
@@ -37,7 +37,7 @@ have caught S67's "13 of 213 red, every one a jtbl binary" at once. It costs ~2.
 binary costs a revert and a re-run. Pass --no-r22 only when you are gating into a tree you have
 another reason to trust.
 
-  tools/gater_lane.py --waves .run/S68o1,.run/S68m1 --min-drafts 3 [--drain] [--workers 12] [--dry]
+  tools/gater_lane.py --waves cache/S68o1,cache/S68m1 --min-drafts 3 [--drain] [--workers 12] [--dry]
 """
 import argparse
 import json
@@ -54,9 +54,9 @@ def sh(cmd, cwd=REPO):
     return subprocess.run(cmd, capture_output=True, text=True, cwd=cwd)
 
 
-LEDGER = os.path.join(REPO, ".run/gate_lane/ledger.json")
-VERDICTS = os.path.join(REPO, ".run/gate_lane/verdicts.jsonl")
-STAGE = os.path.join(REPO, ".run/gate_lane")
+LEDGER = os.path.join(REPO, "cache/gate_lane/ledger.json")
+VERDICTS = os.path.join(REPO, "cache/gate_lane/verdicts.jsonl")
+STAGE = os.path.join(REPO, "cache/gate_lane")
 
 
 def completed():
@@ -229,7 +229,7 @@ def main():
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--waves", default="", help="comma-separated wave dirs (repo-relative)")
     ap.add_argument("--extra", action="append", default=[], metavar="BINARY:PATH",
-                    help="a draft from OUTSIDE a wave: 'ov_SC06_032:.run/S68_twin/drafts/ov_SC06_032/func_X.c'. "
+                    help="a draft from OUTSIDE a wave: 'ov_SC06_032:cache/S68_twin/drafts/ov_SC06_032/func_X.c'. "
                          "Repeatable. The binary is given EXPLICITLY because there is no targets.json to "
                          "assert it against, and a guessed binary gates the wrong TU (R43/R48).")
     ap.add_argument("--min-drafts", type=int, default=3,
@@ -305,8 +305,8 @@ def main():
             shutil.copyfile(path, os.path.join(d, fn + ".c"))
         cmd = [os.path.join(REPO, ".venv/bin/python"), "tools/harvest_verify.py", "--binary", "main",
                "--drafts", d, "--chunk", "1",
-               "--verified-out", ".run/gate_lane/main.verified",
-               "--failed-out", ".run/gate_lane/main.failed"]
+               "--verified-out", "cache/gate_lane/main.verified",
+               "--failed-out", "cache/gate_lane/main.failed"]
         print("[gater] main: %d draft(s) IN-TREE via harvest_verify (not a worktree): %s"
               % (len(main_items), " ".join(fn for fn, _ in main_items)), flush=True)
         rc_main = subprocess.run(cmd, cwd=REPO).returncode
@@ -326,7 +326,7 @@ def main():
             # STALE pre-bank set and the message reads "0 fn(s)" for a commit that contains work.
             # Measured on the func_8003A0E4 bank (R33: derive from the invariant the tool wrote).
             try:
-                with open(os.path.join(REPO, ".run/gate_lane/main.verified")) as fh:
+                with open(os.path.join(REPO, "cache/gate_lane/main.verified")) as fh:
                     verified = {w for w in fh.read().split() if w.startswith("func_")}
             except OSError:
                 verified = set()
@@ -374,7 +374,7 @@ def main():
     # whole-binary SHA is still the sole arbiter either way (G3/P9), so this cannot launder a wrong
     # draft into the tree.
     try:
-        with open(os.path.join(REPO, ".run/pgate_results.json")) as fh:
+        with open(os.path.join(REPO, "cache/pgate_results.json")) as fh:
             results = json.load(fh)
     except (OSError, ValueError):
         results = []
@@ -416,8 +416,8 @@ def main():
               % (b, tail["failed"], tail.get("drafts", 0)), flush=True)
         rr = sh([os.path.join(REPO, ".venv/bin/python"), "tools/harvest_verify.py", "--binary", b,
                  "--drafts", d, "--chunk", "1",
-                 "--verified-out", ".run/gate_lane/%s.verified" % b,
-                 "--failed-out", ".run/gate_lane/%s.failed" % b])
+                 "--verified-out", "cache/gate_lane/%s.verified" % b,
+                 "--failed-out", "cache/gate_lane/%s.failed" % b])
         print((rr.stdout or "").strip().splitlines()[-4:] and
               "\n".join((rr.stdout or "").strip().splitlines()[-4:]), flush=True)
         if sh(["git", "status", "--porcelain", "--", "src/%s" % b]).stdout.strip():

@@ -69,8 +69,8 @@
 - `phase-ends/CURRENT_PHASE.md` → **`phase-ends/logs/Phase15.md`** (R19 archive). `phase-ends/PhaseEnd_Phase15.md` — this file.
 
 **Local artifacts (gitignored / regenerable):** `asm/<bin>/**`, `assets/<ov>/*.bin`, `build/`, `expected/`,
-`.run/sig.ov_*.jsonl` (`make sig-overlays`), `.run/drafts-*` (harvest scratch), `.run/permuter/<fn>/` (permuter
-scratch), `.run/t6_*.json`/`.run/m2c_*.json` (target manifests). The 134 overlay Ghidra programs are
+`scratch:sig.ov_*.jsonl` (`make sig-overlays`), `scratch:drafts-*` (harvest scratch), `scratch:permuter/<fn>/` (permuter
+scratch), `scratch:t6_*.json`/`scratch:m2c_*.json` (target manifests). The 134 overlay Ghidra programs are
 script-reproducible (`ghidra_import_raw.sh` + `DefineFunctions.java`) — DB-commit deferred as regenerable (no
 manual RE on them).
 

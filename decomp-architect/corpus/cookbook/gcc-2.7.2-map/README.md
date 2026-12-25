@@ -46,8 +46,8 @@ compiler-internal levers without reading 80,000 lines of source. The index and t
 Every lever in these files was validated the same way: compile the exemplar with the pinned triple
 (`gcc-2.7.2-psx cc1 -O2 -G0 -mips1 -mcpu=3000 -mgas -msoft-float -fgnu-linker` → maspsx `--aspsx-version=2.56
 --expand-div` → GNU `as`) and compare relocation-masked bytes to the original with [`tools/match_one.py`](../../tools/match_one.py)
-(or, in the real translation unit, `rtu_match.py`); the experiment C files and RTL dumps are kept under `.run/gccmap/`
-(scratch). The instruments that grew around the map: `tools/cc1_dumps_tu.sh` (per-pass RTL dumps from the *real*
+(or, in the real translation unit, `rtu_match.py`); the experiment C files and RTL dumps were scratch (`scratch:gccmap/`,
+see [`docs/ops/scratch-cites.md`](../ops/scratch-cites.md)). The instruments that grew around the map: `tools/cc1_dumps_tu.sh` (per-pass RTL dumps from the *real*
 translation unit — the standalone compile is not faithful on the executable's units; `-dL` for the loop pass),
 `tools/alloc_table.py` (the global allocator's priorities and hard registers per pseudo), `tools/ghost_census.py`
 (frame and spill-slot census from the dumps), and the one-second **reproducer battery**: five-line functions that

@@ -45,8 +45,8 @@
   matched VM; save documented + deferred; 85.6% "substantial").
 - `phase-ends/CURRENT_PHASE.md` → **`phase-ends/logs/Phase12.md`** (R19 archive). `phase-ends/PhaseEnd_Phase12.md` — this file.
 
-**Local artifacts (gitignored / regenerable):** `.run/drafts{,2,3,4}/*.c` (the workflow drafts), `.run/match/*`
-(match_one scratch), `.run/harvest_*.log`, `.run/ram_save*.bin` (the save trace), `build/`, `expected/`, `asm/`.
+**Local artifacts (gitignored / regenerable):** `scratch:drafts{,2,3,4}/*.c` (the workflow drafts), `scratch:match/*`
+(match_one scratch), `scratch:harvest_*.log`, `scratch:ram_save*.bin` (the save trace), `build/`, `expected/`, `asm/`.
 
 **Tools/packages installed:** None — the whole phase used the existing Phase-4/6 toolchain + the venv (rabbitizer).
 

@@ -62,8 +62,8 @@ def at_rev(tree, rev):
 
 
 def build(w, rev=None, gates=False):
-    for need_, cmd in (("asm", "make extract"), (".run/P36/delever/recipes.json", "tools/delever_oracle.py --calibrate"),
-                       (".run/P37/census/cache/walk_cache.json", "tools/type_census.py")):
+    for need_, cmd in (("asm", "make extract"), ("cache/delever/recipes.json", "tools/delever_oracle.py --calibrate"),
+                       ("cache/census/types/cache/walk_cache.json", "tools/type_census.py")):
         need(REPO / need_, cmd)
     for d in (w.tree, w.base, w.orig, w.plan, w.cand):                      # originals of an older tree would bring its texts back
         if d.exists():
@@ -77,10 +77,10 @@ def build(w, rev=None, gates=False):
     steps = [(d, "copy") for d in (*TREE_DIRS, "asm")] + [("tools", "dir")]
     steps += [(f"tools/{p.name}", "copy") for p in sorted((REPO / "tools").glob("*.py"))]      # REPO of a tool = its real path's parent
     # the engine's own state: caches copied, scratch folders empty, the baseline objects linked
-    steps += [(".run/P36/delever", "dir"), (".run/P36/delever/recipes.json", "copy"), (".run/P36/delever/obj", "empty"),
-              (".run/P37/restruct", "dir"), (".run/P37/probe", "empty")] + ([] if gates else [(".run/P37/census", "dir"), (".run/P37/census/cache", "copy")])
-    if (REPO / ".run/P36/delever/includers_cache.json").exists():
-        steps.append((".run/P36/delever/includers_cache.json", "copy"))
+    steps += [("cache/delever", "dir"), ("cache/delever/recipes.json", "copy"), ("cache/delever/obj", "empty"),
+              ("ledgers", "dir"), ("cache/restruct", "dir"), ("cache/restruct/probe", "empty")] + ([] if gates else [("cache/census/types", "dir"), ("cache/census/types/cache", "copy")])
+    if (REPO / "cache/delever/includers_cache.json").exists():
+        steps.append(("cache/delever/includers_cache.json", "copy"))
     if gates:
         steps += [(d, "copy") for d in gate_dirs()]
     for i, (rel, how) in enumerate(steps):
@@ -102,12 +102,12 @@ def gate_dirs():
     import lever_census
     import share_census
     import struct_twins as st
-    ds = {st.LINKS_DIR, st.SOURCES_DIR, os.path.dirname(st.INVENTORY_DEFAULT), st.CENSUS_DEFAULT, lever_census.OUT_DIR_DEFAULT,
-          getattr(share_census, "OUT_DIR_DEFAULT", ".run/P35/census"), "build/sig_evidence", "docs", ".run/P37/restruct/ledger.jsonl"}
+    ds = {st.LINKS_DIR, st.SOURCES_DIR, st.INVENTORY_DEFAULT, st.CENSUS_DEFAULT, lever_census.OUT_DIR_DEFAULT,
+          getattr(share_census, "OUT_DIR_DEFAULT", "cache/census/share"), "build/sig_evidence", "docs", "ledgers/restruct.jsonl"}
     return sorted(d for d in ds if (REPO / d).exists())
 
 
 def has_gates(w):
-    p = w.tree / ".run/P37/restruct/ledger.jsonl"
+    p = w.tree / "ledgers/restruct.jsonl"
     if not (w.tree / "build").is_dir() or (w.tree / "build").is_symlink() or p.is_symlink() or not p.exists():
         stop(f"this tree has no private gate folders (a gate would write the repo's); build it with: {tree_cmd(w)} --gates")

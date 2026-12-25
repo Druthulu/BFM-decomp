@@ -7,13 +7,16 @@ set -u
 cd /home/musashi/bfm-decomp
 say(){ echo "[$(date +%H:%M:%S)] [stallguard] $*"; }
 
-while [ ! -e .run/ox_campaign.stop ]; do
+for lane in drafter gater maintenance; do
+  [ -f "cache/$lane.sh" ] || { say "cache/$lane.sh is missing — run: mkdir -p cache && cp tools/lanes/*.sh cache/"; exit 1; }
+done
+while [ ! -e cache/ox_campaign.stop ]; do
   # 1. A LANE'S SHELL DIED. Each lane's own while-loop restarts its python, but nothing restarts
   #    the shell. Without this, one crash silently ends that lane for the night.
   for lane in drafter gater maintenance; do
-    if ! pgrep -f "bash .run/$lane.sh" >/dev/null; then
+    if ! pgrep -f "bash cache/$lane.sh" >/dev/null; then
       say "$lane shell is gone — relaunching"
-      setsid nohup ".run/$lane.sh" >> ".run/$lane.log" 2>&1 < /dev/null
+      setsid nohup "cache/$lane.sh" >> "cache/$lane.log" 2>&1 < /dev/null
       sleep 2
     fi
   done
@@ -30,7 +33,7 @@ live={int(p) for p in subprocess.run(
 if live:
     last={}
     try:
-        for l in open('.run/api_rate.jsonl'):
+        for l in open('cache/api_rate.jsonl'):
             l=l.strip()
             if not l: continue
             try: r=json.loads(l)

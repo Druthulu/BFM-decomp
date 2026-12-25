@@ -46,9 +46,9 @@ and the archived log):
   `make kit-corpus`, `--check` in tools-health), `tools/kit_coverage.py` (+ `config/kit_coverage_map.tsv`). The 13 dangling cookbook
   cites fixed; `CLAUDE.md` lines 11/61/the effort sentence; five tool docstrings and six document banners corrected (tasks 1–2).
 - **Tracked `.run/`:** 1,086 → 868 by `git rm --cached` of exactly what the narrowed `.gitignore` says (172 inertia files, 44 finished
-  logs, the two `fable_cd4` listings) → 925 at close with this phase's own evidence allowlisted by dated blocks: `.run/P33.5/kit-dryrun/`
-  (answers, expected manifest, `judge.py`, five runs' logs/manifests/verdicts/guardrails), `.run/P33.5/tools_audit/`,
-  `.run/P33.5/log-mining/` (BRIEF, 21 slice reports, HARVEST + table, `harvest.py`, `bank.py`).
+  logs, the two `fable_cd4` listings) → 925 at close with this phase's own evidence allowlisted by dated blocks: `scratch:P33.5/kit-dryrun/`
+  (answers, expected manifest, `judge.py`, five runs' logs/manifests/verdicts/guardrails), `scratch:P33.5/tools_audit/`,
+  `scratch:P33.5/log-mining/` (BRIEF, 21 slice reports, HARVEST + table, `harvest.py`, `bank.py`).
 - **The memory store** (`~/.claude/projects/-home-musashi-bfm-decomp/memory/`, outside git): the off-project file parked, the seven
   stale updated in place with dated blocks, two index defects fixed; 80 files == 80 rows.
 - **The kit `decomp-architect/` (436 files):** `README.md` (the three steps; what it installs / does NOT; scope; findings for
@@ -70,14 +70,14 @@ and the archived log):
 (Opus); one review agent; three diff agents.
 
 **Verification results (literal, at close — S92, HEAD `845fd8848`):**
-- `make tools-health` (detached; `.run/P33.5/tools_health_t15.log`, 5,917 lines) → **`tools-health: OK — sigs fresh; corpus(+resident) +
+- `make tools-health` (detached; `scratch:P33.5/tools_health_t15.log`, 5,917 lines) → **`tools-health: OK — sigs fresh; corpus(+resident) +
   cdecl + binaries + report(lint+dedup) + cookbook-index all green.`** rc 0: audit-binaries 218/218 · audit-digest OK (instr
   13,492,113 / 13,492,113 — `docs/progress.json` unchanged, the fleet's 218/218 stands from the Phase-33 close) · `sdk-dual` OK both legs
   `143dbb89f34491258bbc27810d0a12ec8b43a8dd` · doc_links · gccmap_cites · ghidra_roster 6 · gitignore_template_check 75 · kit_lint
   selftest + run · tool_census --check (358 copies + 28 pointers) · **kit_coverage OK (83 rules: 57 cited + 26 dispositioned; 59
   accelerator entries: 42 + 15 — 0 uncovered)** · work_evidence · split_indicator 218 OK. **No build input changed in this phase; R22 was
   not owed** (the plan's D7) — the digest freshness check asserts the fleet numbers.
-- The real render: `wiki_render: 32 pages rendered into .run/P33.5/wiki-render (386 relative links rewritten)`, rc 0. `doc_links
+- The real render: `wiki_render: 32 pages rendered into scratch:P33.5/wiki-render (386 relative links rewritten)`, rc 0. `doc_links
   --strict`: **58 documents, 451 links, 0 pending, 0 broken; citations 564 (439 tracked / 125 untracked, none in a wiki page); coverage
   65 of 65**. `tools/audit_public.py`: **OK — 0 offenders among 6,945 tracked paths** (6,937 text files scanned; longest disassembly-shaped
   runs 14/14/6). `gate_scan.py --all --worktree`: PASS — 0 offenders. `git ls-files -ci --exclude-standard .run` = 0; `git status
@@ -234,6 +234,6 @@ next phase, and its gate opened during this one.
 PhaseEnd written; `CURRENT_PHASE.md` archived → `phase-ends/logs/Phase33.5.md` (R19, via `git mv`); `phase-ends/DIGEST.md` §0/§2/§3/§4
 appended (step 3b) — **all left uncommitted for Drew's milestone-close commit** (R6 gate-2 sign-off; the message is above). The Phase-33.5
 work is committed across the sessions (`39d524991..845fd8848`); **Drew commits AND pushes** this close. The headless Ghidra MCP was stopped
-cleanly ("Save succeeded", R23); nothing under `ghidra/` is tracked; `.run/P33.5/tools_health_t15.log` and `.run/P33.5/wiki-render/` are
+cleanly ("Save succeeded", R23); nothing under `ghidra/` is tracked; `scratch:P33.5/tools_health_t15.log` and `scratch:P33.5/wiki-render/` are
 untracked scratch. Gen2 continues — do **NOT** start Phase 34 here. Start a **fresh session** (effort **Max**, **plan mode**) for
 **Phase 34 — the flip and the Gen2 exit**, opening from `docs/phase34-seed.md`; its gate is open. Keep this file forever.

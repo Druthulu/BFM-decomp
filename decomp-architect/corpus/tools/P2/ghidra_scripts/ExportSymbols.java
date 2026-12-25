@@ -39,11 +39,11 @@ public class ExportSymbols extends GhidraScript {
         sb.append("// count=").append(n).append("\n\n");
         for (String v : rows.values()) sb.append(v).append("\n");
         // P33 B5 (rule R15): NEVER overwrite the curated config/symbols.us.txt — re-exporting is a reviewed
-        // re-merge. Arg 1 = output path (default .run/ghidra_export/<program>.symbols.txt under the CWD);
+        // re-merge. Arg 1 = output path (default cache/ghidra_export/<program>.symbols.txt under the CWD);
         // an existing output is refused unless arg 2 is the literal `overwrite`.
         String[] args = getScriptArgs();
         java.nio.file.Path out = (args != null && args.length > 0) ? Paths.get(args[0])
-                : Paths.get(".run", "ghidra_export", currentProgram.getName() + ".symbols.txt");
+                : Paths.get("cache", "ghidra_export", currentProgram.getName() + ".symbols.txt");
         boolean overwrite = args != null && args.length > 1 && "overwrite".equals(args[1]);
         if (Files.exists(out) && !overwrite) {
             println("BFMSYM REFUSED: " + out + " exists (pass `overwrite` as the 2nd arg; config/symbols*.txt is merged by hand, R15)");

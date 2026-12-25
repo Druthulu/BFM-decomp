@@ -18,7 +18,7 @@ Proven on func_8017209C (calls ratan2 @0x8004CFEC). Run BEFORE sig_unify in the 
 pipeline:  draft -> canon_resident_calls -> sig_unify -> harvest_verify --chunk 1
 
 Usage:
-  tools/canon_resident_calls.py --overlay ov_SC01_077 --in .run/drafts-X --out .run/drafts-X-cn
+  tools/canon_resident_calls.py --overlay ov_SC01_077 --in cache/drafts-X --out cache/drafts-X-cn
   tools/canon_resident_calls.py --symbols config/symbols.us.txt,... --in ... --out ...
 """
 import argparse, os, re, glob

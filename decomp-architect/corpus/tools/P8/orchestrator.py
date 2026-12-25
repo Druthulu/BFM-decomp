@@ -2,7 +2,7 @@
 """orchestrator.py — Phase 21 ROI orchestrator (the deterministic half of the worker loop).
 
 The unattended loop is: the Claude orchestrator (/loop, Max) runs one cycle per tick —
-  orchestrator.py prep   -> pick the current ROI pool, emit .run/auto/wave_batch.json
+  orchestrator.py prep   -> pick the current ROI pool, emit cache/auto/wave_batch.json
   <orchestrator launches the worker Workflow over that batch (the ONE step only the model can do)>
   orchestrator.py finish -> gate_stage the drafts (bank/propagate/log), record the close-rate,
                             rotate the pool when it's tapped, print a compact JSON summary
@@ -13,11 +13,11 @@ ROI rotation (balanced, ROI-gated — Drew): harvest a pool until its banked/dra
 below --threshold for --patience consecutive waves, then advance: tractable -> giants -> o0 ->
 capped -> (wrap to tractable). auto_stop.sh's STOP sentinel halts everything.
 
-State: .run/auto/orch_state.json {pool, idx, low_streak, waves, banked_total, history:[...]}.
+State: cache/auto/orch_state.json {pool, idx, low_streak, waves, banked_total, history:[...]}.
 
 Usage:
   orchestrator.py prep   [--n 24] [--region main]
-  orchestrator.py finish --drafts .run/drafts-wave [--commit]
+  orchestrator.py finish --drafts cache/drafts-wave [--commit]
   orchestrator.py status
 """
 import argparse, json, os, re, subprocess, sys, time
@@ -26,8 +26,8 @@ import gate_stage
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = ".venv/bin/python"
-STATE = os.path.join(REPO, ".run/auto/orch_state.json")
-BATCH = ".run/auto/wave_batch.json"
+STATE = os.path.join(REPO, "cache/auto/orch_state.json")
+BATCH = "cache/auto/wave_batch.json"
 POOLS = ["reach1", "tractable", "giants", "o0", "capped"]   # ROI rotation order (reach1 = Phase-21 overlay-unique harvest)
 
 
@@ -61,8 +61,8 @@ def _top_class(min_n):
 
 def cmd_prep(a):
     s = load_state()
-    sh(["rm", "-rf", ".run/drafts-wave"])                   # fresh draft dir per wave
-    os.makedirs(os.path.join(REPO, ".run/drafts-wave"), exist_ok=True)
+    sh(["rm", "-rf", "cache/drafts-wave"])                   # fresh draft dir per wave
+    os.makedirs(os.path.join(REPO, "cache/drafts-wave"), exist_ok=True)
     sh([PY, "tools/build_fuel_manifest.py"], timeout=120)   # refresh cached/stub status (cheap)
     # FLYWHEEL: prefer a CLASS-FOCUSED re-attempt wave when the backlog has a worthwhile, distill-able
     # class (the Phase-18 learning model); else harvest a FRESH pool (which classifies new near-misses).
@@ -124,7 +124,7 @@ def main():
                    help="auto=class-focused wave when the backlog has a distill-able class, else pool harvest")
     p.add_argument("--class-threshold", dest="class_threshold", type=int, default=6,
                    help="min near-misses in a class before a class-focused wave fires")
-    f = sub.add_parser("finish"); f.add_argument("--drafts", default=".run/drafts-wave")
+    f = sub.add_parser("finish"); f.add_argument("--drafts", default="cache/drafts-wave")
     f.add_argument("--commit", action="store_true"); f.add_argument("--threshold", type=float, default=0.15)
     f.add_argument("--patience", type=int, default=2)
     sub.add_parser("status")

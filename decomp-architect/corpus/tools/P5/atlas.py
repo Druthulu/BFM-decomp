@@ -6,8 +6,8 @@ functions (main included — the family/cousin maps exclude main by scope; the a
 here, per the plan's Q4 decision, without widening those tools' consumers):
 
   T0  h_exact             (identical bytes — dedup territory, already banked machinery)
-  T1  h_seq families      (.run/family_hseq.json — exact mnemonic skeleton)
-  T2  cousin units @0.85  (.run/family_cousins.json — the S49 similarity tier)
+  T1  h_seq families      (cache/family_hseq.json — exact mnemonic skeleton)
+  T2  cousin units @0.85  (cache/family_cousins.json — the S49 similarity tier)
   T1.5 h_seqn exact (NEW) — li-normalized skeletons (atlas_features.li_norm_toks) merge units
                             split only by constant-materialization length drift
   T3  seed sweep    (NEW) — every open skeleton vs the ~2.7k distinct MATCHED skeletons
@@ -31,15 +31,16 @@ tolerated ONLY in the banked-since direction (they can list already-banked membe
 have no open instances; an OPEN skeleton missing from the maps is fatal) — `make atlas` regenerates
 the chain first so the normal path is always fresh.
 
-  calibrate:  tools/atlas.py --calibrate          -> .run/atlas_calibration.json (+ table)
-  survey:     tools/atlas.py                      -> .run/atlas.json + docs/frontier-atlas.md
-  targets:    tools/atlas.py --targets 40 [--lever L] [--cat C] -> .run/atlas_targets.json
+  calibrate:  tools/atlas.py --calibrate          -> cache/atlas_calibration.json (+ table)
+  survey:     tools/atlas.py                      -> cache/atlas.json + docs/frontier-atlas.md
+  targets:    tools/atlas.py --targets 40 [--lever L] [--cat C] -> cache/atlas_targets.json
 """
 import argparse, collections, glob, hashlib, json, os, random, re, subprocess, sys
 from difflib import SequenceMatcher
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import corpus
+from cache_data import need, note
 import family_remap as FR
 import family_cousins as FC
 from atlas_features import li_norm_toks
@@ -48,7 +49,7 @@ SEED_FLOOR = 0.55
 K_SEED = 6            # candidate shingles for the seed sweep (looser than FC's K=8)
 K_WARM = 5            # candidate shingles inside warm buckets
 CAP = 400
-CAL_PATH = ".run/atlas_calibration.json"
+CAL_PATH = "cache/atlas_calibration.json"
 TINY = 8
 
 
@@ -102,11 +103,11 @@ def load_open():
             continue
         if b == "main":
             sigrows = {int(r["addr"], 16): r
-                       for r in (json.loads(l) for l in open(".run/sig.main.jsonl")) }
+                       for r in (json.loads(l) for l in open(need("cache/sig.main.jsonl", "make sig-main"))) }
         else:
             sigrows = corpus.sig(b)
         feats = {}
-        fp = f".run/feat.{b}.jsonl"
+        fp = f"cache/feat.{b}.jsonl"
         if not os.path.exists(fp):
             raise SystemExit(f"atlas: no {fp} — run atlas_features first (R32)")
         for l in open(fp):
@@ -251,9 +252,9 @@ def load_evidence(inst):
     unparsable = []
 
     # c294 audit (freshest classified near-miss pile)
-    p = ".run/c294/audit_results.json"
+    p = "cache/c294/audit_results.json"
     joined = gone = 0
-    if os.path.exists(p):
+    if note(p, "nothing regenerates it (the P31 c294 agent audit); restore it from a backup"):
         for r in json.load(open(p)):
             a = addr_of_name(r.get("fn"))
             if a is None:
@@ -291,7 +292,7 @@ def load_evidence(inst):
 
     # classified ledgers: newest mtime per (binary, fn)
     newest = {}
-    files = glob.glob(".run/*failed*.classified.txt") + glob.glob(".run/c294/*failed*.classified.txt")
+    files = glob.glob("cache/*failed*.classified.txt") + glob.glob("cache/c294/*failed*.classified.txt")
     for f in files:
         m = LEDGER_RE.search(os.path.basename(f))
         if not m:
@@ -321,9 +322,9 @@ def load_evidence(inst):
     acct["ledgers"] = {"files": len(files), "joined": joined, "gone": gone}
 
     # cards (lane annotations)
-    for path, tag in ((".run/adapt_cards.json", "adapt_card"), (".run/aprop_cards.json", "aprop_card")):
+    for path, tag in (("cache/adapt_cards.json", "adapt_card"), ("cache/aprop_cards.json", "aprop_card")):
         joined = gone = 0
-        if os.path.exists(path):
+        if need(path, "make atlas"):
             data = json.load(open(path))
             rows = data if isinstance(data, list) else []
             for r in rows:
@@ -347,8 +348,9 @@ def load_evidence(inst):
         acct[tag] = {"joined": joined, "gone": gone}
 
     # residuals: join only if fresher than its named-defect vintage
-    p = ".run/autopsy/residuals.jsonl"
-    if os.path.exists(p) and os.path.getmtime(p) > os.path.getmtime(".run/c294/audit_results.json"):
+    p = "cache/autopsy/residuals.jsonl"
+    c294 = "cache/c294/audit_results.json"
+    if note(p, "tools/autopsy.py collect") and (not os.path.exists(c294) or os.path.getmtime(p) > os.path.getmtime(c294)):
         joined = gone = 0
         for ln in open(p):
             r = json.loads(ln)
@@ -421,7 +423,7 @@ def member_lever(k, v, ev):
     led = e.get("ledger")
     if led:
         # PROVENANCE GATE. A ledger verdict is evidence about the draft that produced it, not about
-        # the member. func_801898E4's DIFF came from .run/s34/.../func_801898E4.c dated 2026-08-04 --
+        # the member. func_801898E4's DIFF came from scratch:s34/.../func_801898E4.c dated 2026-08-04 --
         # SIX DAYS BEFORE its seed was banked (b0c1e14fd, 2026-08-10). A 607-instruction hand-draft
         # that predates the 611-instruction twin cannot be evidence that remapping the twin fails.
         # When the record carries no usable provenance, say so in the confidence string rather than
@@ -470,7 +472,7 @@ def survey(args):
     print(f"atlas: open instances={len(inst)} skeletons={len(sk)} (HEAD {head})")
 
     # cousin units (non-main baseline)
-    fc = json.load(open(".run/family_cousins.json"))
+    fc = json.load(open(need("cache/family_cousins.json", "tools/family_cousins.py")))
     unit_of = {}
     unit_cat = {}
     for i, u in enumerate(fc["units"]):
@@ -742,16 +744,16 @@ def survey(args):
         "groups": groups,
         "knn": knn,
     }
-    # ATOMIC (P31 S60): the lanes read .run/atlas.json at every draw, and a plain dump leaves a
+    # ATOMIC (P31 S60): the lanes read cache/atlas.json at every draw, and a plain dump leaves a
     # truncated file readable for the length of the write. Rename is atomic on the same fs.
-    json.dump(out, open(".run/atlas.json.tmp", "w"))
-    os.replace(".run/atlas.json.tmp", ".run/atlas.json")
+    json.dump(out, open("cache/atlas.json.tmp", "w"))
+    os.replace("cache/atlas.json.tmp", "cache/atlas.json")
     render(out)
     print(f"atlas: {len(groups)} groups / {len(inst)} instances / "
           f"{sum(g['ins'] for g in groups)} ins; t1.5 merges={t15_merges} warm merges={warm_merges}; "
           f"seeded {len(seed_best)}/{len(sk)} skeletons; UNKNOWN groups="
           f"{sum(1 for g in groups if g['lever'] == 'UNKNOWN')}")
-    print("atlas: wrote .run/atlas.json + docs/frontier-atlas.md — all assertions green")
+    print("atlas: wrote cache/atlas.json + docs/frontier-atlas.md — all assertions green")
 
 
 def render(out):
@@ -794,7 +796,7 @@ def render(out):
 
 
 def targets(args):
-    out = json.load(open(".run/atlas.json"))
+    out = json.load(open(need("cache/atlas.json", "make atlas")))
     rows = []
     for g in out["groups"]:
         if args.lever and g["lever"] != args.lever:
@@ -813,9 +815,9 @@ def targets(args):
                      "knn": out["knn"].get(f"{e['b']}:{e['a'][2:]}", [])[:5]})
         if len(rows) >= args.targets:
             break
-    json.dump(rows, open(".run/atlas_targets.json", "w"), indent=1)
+    json.dump(rows, open("cache/atlas_targets.json", "w"), indent=1)
     nosub = sum(1 for r in rows if not r["sub"])
-    print(f"atlas targets: {len(rows)} rows -> .run/atlas_targets.json (unresolved .s: {nosub})")
+    print(f"atlas targets: {len(rows)} rows -> cache/atlas_targets.json (unresolved .s: {nosub})")
 
 
 def main():

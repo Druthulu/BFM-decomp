@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Byte-gate drafted matching-C against a byte-locked binary, one draft at a time.
 
-Reads .run/drafts/<fn>.c (self-contained C: externs + the function definition) produced
+Reads cache/drafts/<fn>.c (self-contained C: externs + the function definition) produced
 by the resident-harvest-draft workflow, and for each function still stubbed as INCLUDE_ASM:
 substitutes the draft for that stub in the binary's source .c, rebuilds, and KEEPS it only
 if the binary stays byte-identical (`make build` SHA1 == the locked SHA). Non-matches and
@@ -47,11 +47,11 @@ ap.add_argument('--src', default=None,
 ap.add_argument('--asm-subdir', default=None, help='DEPRECATED and ignored (derived per stub).')
 ap.add_argument('--out', default=None, help='built image path (derived from --binary if omitted)')
 ap.add_argument('--good-sha', default=None, help='locked SHA1 (read from config/check.<bin>.sha if omitted)')
-ap.add_argument('--drafts', default='.run/drafts')
+ap.add_argument('--drafts', default='cache/drafts')
 ap.add_argument('--chunk', type=int, default=8)
-ap.add_argument('--verified-out', default='.run/harvest_verified.txt',
+ap.add_argument('--verified-out', default='cache/harvest_verified.txt',
                 help='per-worker result path (bulk_harvest gates distinct binaries in parallel)')
-ap.add_argument('--failed-out', default='.run/harvest_failed.txt')
+ap.add_argument('--failed-out', default='cache/harvest_failed.txt')
 a = ap.parse_args()
 
 # ---- derive the build target + the locked SHA from the binary, not from a caller's flag ----------
@@ -359,7 +359,7 @@ def _reload_corpus():
 
 
 _MK_PATH = os.path.join(REPO, 'config/overlays.mk')
-_MK_LOCK = os.path.join(REPO, '.run', 'auto', 'overlays_mk.lock')
+_MK_LOCK = os.path.join(REPO, 'cache', 'auto', 'overlays_mk.lock')
 
 
 def _mk_block_spans(txt, binary):
@@ -676,7 +676,7 @@ def _jtbl_reconcile(fn):
     if st is None:
         return
     tu = os.path.relpath(st.path, REPO)
-    base = os.path.join(REPO, '.run', '%s_jtbl_rc' % a.binary)
+    base = os.path.join(REPO, 'cache', '%s_jtbl_rc' % a.binary)
     shutil.rmtree(base, ignore_errors=True)
     cur = os.path.join(base, 'in')
     os.makedirs(cur, exist_ok=True)

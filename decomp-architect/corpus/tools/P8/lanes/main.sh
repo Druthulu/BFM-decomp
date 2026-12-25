@@ -6,10 +6,10 @@
 # was that main had no lane at all: 1,713 open stubs and no cadence, while the overlay lane ran at
 # roughly a quarter of the API ceiling because CARD SUPPLY is its constraint, not throughput.
 #
-# Safe to kill and restart, like the gater: gate_main holds .run/auto/gate.main.lock (blocking) and
+# Safe to kill and restart, like the gater: gate_main holds cache/auto/gate.main.lock (blocking) and
 # reverts its own substitution if it dies, so the worst a restart costs is one batch's gate time.
 #
-# It works the .run/main_queue backlog FIRST (drafts the overlay waves produced before main was
+# It works the cache/main_queue backlog FIRST (drafts the overlay waves produced before main was
 # excluded — already drafted, never gated, free), then draws and drafts its own main cards.
 set -u
 cd /home/musashi/bfm-decomp
@@ -30,7 +30,7 @@ export HTTP_TIMEOUT=700
 # (8k) to 41% on wave bt and 69% on bu. A grace shorter than one turn guarantees that loss, so it
 # is tied to HTTP_TIMEOUT rather than set independently.
 export STRAGGLER_GRACE=700
-while [ ! -e .run/ox_campaign.stop ]; do
+while [ ! -e cache/ox_campaign.stop ]; do
   .venv/bin/python tools/main_lane.py --workers 600 --batch 40 --cards 600 --max-ins 200 --maxtok 16000 2>&1
   echo "[$(date +%H:%M:%S)] [main-lane] exited; restarting in 20s"
   sleep 20

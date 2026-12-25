@@ -35,8 +35,8 @@ THE CONTROLS (R39/R40/R56), before a yield is believed: every body starts by sco
 byte-identical, or the harness is not measuring this function (UNCALIBRATED, recorded); `--positive-control` perturbs a lever-free
 MATCHING body by one or two generator moves, requires the perturbed text to score > 0, and requires the search to find its way back to
 0 without ever writing the tree; `--selftest` runs the classifier on synthetic instruction streams and the beam on a stub scorer whose
-answer needs three composed moves. The evidence of every attempt is `.run/P36/engine/outcomes.jsonl` and a per-body trace under
-`.run/P36/engine/trace/` (every scored candidate: the move, the parent's score, its score, its class) — the byte record lane B's
+answer needs three composed moves. The evidence of every attempt is `ledgers/delever_search.jsonl` and a per-body trace under
+`cache/delever/engine/trace/` (every scored candidate: the move, the parent's score, its score, its class) — the byte record lane B's
 compiler-source hypotheses are checked against.
 
 NEVER RUN A LONG CAMPAIGN AS A HARNESS BACKGROUND TASK (the low-memory guard kills it): `setsid nohup nice -n 10 … &` + a Monitor.
@@ -65,8 +65,8 @@ import lever_census as lc           # noqa: E402
 import masked_diff as md            # noqa: E402
 import share_census as sc           # noqa: E402
 
-RUN = REPO / ".run" / "P36" / "engine"
-OUTCOMES = RUN / "outcomes.jsonl"
+RUN = REPO / "cache/delever/engine"
+OUTCOMES = REPO / "ledgers/delever_search.jsonl"
 TRACE = RUN / "trace"
 OBJ = RUN / "obj"
 PY = str(REPO / ".venv" / "bin" / "python")
@@ -82,7 +82,7 @@ CALLER = set(range(2, 16)) | {24, 25}
 # candidates and only for calls whose declaration provably disagrees with the callee's definition, and six independent
 # agent cracks say it is the largest single class in the residue. It costs nothing when it does not apply.
 FAMILIES = {
-    # lane B's map (`.run/P36/engine/residual_moves.md`, S101, gcc 2.7.2 source): the caller-saved swap is decided in
+    # lane B's map (`scratch:P36/engine/residual_moves.md`, S101, gcc 2.7.2 source): the caller-saved swap is decided in
     # local-alloc's block_alloc/combine_regs by which dying pseudo the operand ties to — the temp inlined/introduced first; a
     # constant-operand commutative swap is undone by fold (fold-const.c) and only a var/var swap can reach the allocator.
     # R15 (the sink) is the arm-scoped form of the same tie: a value set in every arm of an if/else chain is a CROSS-BLOCK
@@ -328,7 +328,7 @@ def load_outcomes():
 
 
 def outcome_append(row):
-    RUN.mkdir(parents=True, exist_ok=True)
+    OUTCOMES.parent.mkdir(parents=True, exist_ok=True)
     with _LOCK, open(OUTCOMES, "a") as f:
         f.write(json.dumps(row) + "\n")
 

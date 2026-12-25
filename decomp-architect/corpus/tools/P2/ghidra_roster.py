@@ -8,7 +8,7 @@ One row per config/ghidra/<program>.jsonl: the program's kind (PS-X EXE via the 
 blob at its vram), its payload and vram as the build registers them (`make -s print-EXE / print-VRAM_BASE`
 — the same source tools/ghidra_rebuild.sh imports from, R33), the memory blocks the file pins, the
 hand-authored row census (everything that is not a `program`/`block`/`archive` container row), and the
-last `--proof` verdict recorded by tools/ghidra_rebuild.sh in .run/ghidra_rebuild/<program>.proof
+last `--proof` verdict recorded by tools/ghidra_rebuild.sh in cache/ghidra_rebuild/<program>.proof
 ("unproven here" when that scratch file is absent — a fresh clone has not run the proof yet).
 The 123 other programs of the live project carry no hand-authored rows and are regenerated on demand
 (tools/prefetch_fleet.py); they are not in the roster on purpose.
@@ -22,7 +22,7 @@ import sys
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
 CONF = REPO / "config" / "ghidra"
-SCR = REPO / ".run" / "ghidra_rebuild"
+SCR = REPO / "cache" / "ghidra_rebuild"
 CONTAINER = {"program", "block", "archive"}
 # The PS-X EXE programs (the PSX loader, no vram argument) — mirrors the case table in ghidra_rebuild.sh.
 EXES = {
@@ -85,7 +85,7 @@ def render():
         "",
         f"{len(files)} programs tracked. The live project's other programs (the location overlays and `md_*` modules,",
         "129 on disk at P33) hold no hand-authored rows and are regenerated on demand by `tools/prefetch_fleet.py`.",
-        "Proof verdicts come from `.run/ghidra_rebuild/<program>.proof` (scratch; absent on a fresh clone).",
+        "Proof verdicts come from `cache/ghidra_rebuild/<program>.proof` (scratch; absent on a fresh clone).",
         "",
         f"_Generated {dt.date.today().isoformat()}._",
         "",
@@ -99,7 +99,7 @@ def main(argv):
     if "--check" in argv:
         cur = out.read_text(encoding="utf-8") if out.exists() else ""
         # the proof column and the date are per-machine; --check compares everything else (a fresh clone
-        # has no .run/ghidra_rebuild/*.proof and must not read as stale)
+        # has no cache/ghidra_rebuild/*.proof and must not read as stale)
         def strip(t):
             out = []
             for l in t.splitlines():

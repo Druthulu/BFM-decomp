@@ -13,17 +13,18 @@ Usage:  psyq_identify.py <elf_dir> [text_lo_vram text_hi_vram] [--vram-base HEX]
         the EXE's values, becoming required in Phase-9 T8 once every caller passes them)
 """
 import struct, subprocess, re, sys, glob, os, argparse
+from cache_data import need
 
 # Phase 9: --vram-base (fileoff->vram delta) and --exe are REQUIRED (no EXE default an overlay
 # could silently inherit). The optional [lo hi] window only narrows the placement scan.
 _ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-_ap.add_argument("elf_dir", nargs="?", default=".run/obj40/libcd")
+_ap.add_argument("elf_dir", nargs="?", default="cache/obj40/libcd")
 _ap.add_argument("window", nargs="*", help="optional scan-narrowing window: text_lo_vram text_hi_vram")
 _ap.add_argument("--vram-base", required=True,
                  help="fileoff->vram delta of the target binary (e.g. the EXE's 0x8000F800)")
 _ap.add_argument("--exe", required=True, help="target binary path")
 _a = _ap.parse_args()
-ELF_DIR = _a.elf_dir
+ELF_DIR = need(_a.elf_dir, 'tools/fetch_psyq.sh')
 EXE = _a.exe
 VRAM_BASE = int(_a.vram_base, 0)
 TLO = int(_a.window[0], 0) if len(_a.window) > 0 else 0x80010000

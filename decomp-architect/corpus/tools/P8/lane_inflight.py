@@ -9,7 +9,7 @@ MATCH, which is luck rather than safety.
 
 The first guard I wrote used the mtime of the agents' scratch directories as a liveness proxy. It
 failed twice over, in both possible directions:
-  * `.run/*wave*` in its `find` expanded to so many entries that the shell refused the command
+  * `cache/*wave*` in its `find` expanded to so many entries that the shell refused the command
     ("Argument list too long") — the guard then found nothing and PASSED, and I ran `make clean` on
     a live lane;
   * even with the glob fixed, an agent that THINKS for longer than the window looks identical to a
@@ -30,7 +30,7 @@ import sys
 import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PATH = os.path.join(REPO, ".run/lane_inflight.json")
+PATH = os.path.join(REPO, "cache/lane_inflight.json")
 
 
 def load():

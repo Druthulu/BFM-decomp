@@ -93,7 +93,8 @@ def main():
     ap.add_argument("--vram", default=None, help="skip the search; the object's .text vram")
     a = ap.parse_args()
 
-    with tempfile.TemporaryDirectory(dir=os.path.join(REPO, ".run")) as td:
+    os.makedirs(os.path.join(REPO, "cache"), exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=os.path.join(REPO, "cache")) as td:
         subprocess.run(["ar", "x", os.path.abspath(a.archive), a.object], cwd=td, check=True)
         obj = os.path.join(td, a.object)
         e = Elf32(open(obj, "rb").read())

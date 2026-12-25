@@ -3,7 +3,7 @@
 #
 #   tools/public_rewrite/probe_github.sh [--after-flip] [--repo Druthulu/BFM-decomp] [--n 30]
 #
-# Needs `gh auth login` in the running shell (Drew's) and .run/public_rewrite/old-to-new.tsv (build_commit_map.py).
+# Needs `gh auth login` in the running shell (Drew's) and cache/public_rewrite/old-to-new.tsv (build_commit_map.py).
 # Samples N old hashes evenly over the map + the pruned commit's old hash + the old tag tip (if recorded) and, for each:
 #   * `gh api repos/<repo>/commits/<sha>` must FAIL with 404/422 (still 200 = GitHub still serves the old object);
 #   * a `git fetch` of that sha from origin must FAIL (still fetchable = still on the server, cached views or not).
@@ -11,7 +11,7 @@
 # --after-flip additionally probes 7-char prefixes UNAUTHENTICATED at https://github.com/<repo>/commit/<7> (expect 404).
 # Exit 0 only when every old sha is gone and the control passes. Re-run daily while anything returns 200.
 #
-# R57 (S88, 2026-09-07) — the fetch check runs in a THROWAWAY bare repo under .run/public_rewrite/, NEVER in the working
+# R57 (S88, 2026-09-07) — the fetch check runs in a THROWAWAY bare repo under cache/public_rewrite/, NEVER in the working
 # repo: a successful `git fetch origin <old-sha>` downloads that commit's whole object closure — the purged EXE, the RAM
 # dumps, the Ghidra DB, the SDK — into whichever repository runs it. The S87 baseline run and the first S88 run did exactly
 # that to ~/bfm-decomp (30 packs / 5.97 GiB of unreachable old-history objects where C9 had left one 80 MB pack). Now the
@@ -22,13 +22,13 @@ set -uo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 GH_REPO="Druthulu/BFM-decomp"; N=30; AFTER=0
 while [ $# -gt 0 ]; do case "$1" in --after-flip) AFTER=1 ;; --repo) GH_REPO="$2"; shift ;; --n) N="$2"; shift ;; *) echo "unknown arg $1" >&2; exit 2 ;; esac; shift; done
-MAP="$REPO/.run/public_rewrite/old-to-new.tsv"
+MAP="$REPO/cache/public_rewrite/old-to-new.tsv"
 [ -f "$MAP" ] || { echo "probe: $MAP missing (run build_commit_map.py)"; exit 2; }
 command -v gh >/dev/null || { echo "probe: gh not on PATH"; exit 2; }
 gh auth status >/dev/null 2>&1 || { echo "probe: gh is not authenticated — run: gh auth login"; exit 2; }
 cd "$REPO"
 URL="$(git remote get-url origin)"
-SCRATCH="$REPO/.run/public_rewrite/probe_scratch.git"       # throwaway; holds whatever GitHub still serves, deleted on exit
+SCRATCH="$REPO/cache/public_rewrite/probe_scratch.git"       # throwaway; holds whatever GitHub still serves, deleted on exit
 rm -rf "$SCRATCH"
 { git init -q --bare "$SCRATCH" && git -C "$SCRATCH" remote add origin "$URL"; } || { echo "probe: cannot create $SCRATCH"; exit 2; }
 trap 'rm -rf "$SCRATCH"' EXIT
@@ -39,7 +39,7 @@ mapfile -t OLD < <(awk -F'\t' 'NR>1 && $2 != $3 {print $2}' "$MAP")     # skip c
 total=${#OLD[@]}; step=$(( total / N )); [ "$step" -lt 1 ] && step=1
 SAMPLE=(); for ((i=0; i<total; i+=step)); do SAMPLE+=("${OLD[$i]}"); done
 PRUNED="$(awk -F'\t' 'NR>1 && $3 ~ /^0{40}$/ {print $2}' "$MAP" | head -1)"; [ -n "$PRUNED" ] && SAMPLE+=("$PRUNED")
-[ -f "$REPO/.run/public_rewrite/old_tag_tip.txt" ] && SAMPLE+=("$(cat "$REPO/.run/public_rewrite/old_tag_tip.txt")")
+[ -f "$REPO/cache/public_rewrite/old_tag_tip.txt" ] && SAMPLE+=("$(cat "$REPO/cache/public_rewrite/old_tag_tip.txt")")
 echo "probe: $GH_REPO — ${#SAMPLE[@]} old hashes (every ${step}th of $total + pruned + tag tip); fetch check in $SCRATCH"
 alive=0
 for sha in "${SAMPLE[@]}"; do

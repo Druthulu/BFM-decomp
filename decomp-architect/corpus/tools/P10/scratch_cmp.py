@@ -7,7 +7,7 @@ Recipe: cookbook/C0589.md (make -n -B commands, exit-checked shards), C0590.md (
 - Commands: `make -n -B BINARY=<b> <objs>` per binary; `-MF` -> /dev/null, `-o` -> a temp dir (build/ never written).
 - Baseline: `git archive REV src include` + symlinks for every other top-level entry; same commands run there.
 - Both sides run in -j serial shards, every compile exit-checked; then cmp base vs new, and base vs build/ (sanity).
-Temp: .run/<phase>/scratch_cmp/ (phase from PHASE_PLAN.md line 1), removed unless --keep.
+Temp: .run/<phase>/scratch_cmp/ (phase from PHASE_PLAN.md line 1; no open phase: cache/scratch_cmp/), removed unless --keep.
 Exit 0 only when 0 differ and 0 fail.
 P3.45 T22.c14 (cookbook C0695):
 - Affected set (default; --full: off): an edited header whose diff vs REV is only pointer-member retypes (`old *m;` / 4-byte int ->
@@ -16,8 +16,8 @@ P3.45 T22.c14 (cookbook C0695):
   the set, transitively: embedders by value or pointer, globals, prototypes). Any other header edit (a new / removed member, a size,
   a macro, a typedef, a non-struct line) and every non-header edit keep their full object set. A pointer retype changes no size or
   layout, so an object whose text names none of the set compiles to the same bytes.
-- Each command runs as cpp > .i then the rest of the pipe < .i (the same pipeline). The REV side reuses a cached object (.run/<phase>/
-  scratch_cmp_cache/<key>.o; --no-cache: off) keyed by sha256 of the pipeline tools (cc1, maspsx, jtbl_rodata_pads, as), the post-cpp
+- Each command runs as cpp > .i then the rest of the pipe < .i (the same pipeline). The REV side reuses a cached object
+  (cache/scratch_cmp_cache/<key>.o; --no-cache: off) keyed by sha256 of the pipeline tools (cc1, maspsx, jtbl_rodata_pads, as), the post-cpp
   command, the .i, every file it `.include`s / `.incbin`s (nested), and for `--derive` the splat yaml and its target; a key input not
   found -> no cache for that object. A miss compiles and stores.
 """
@@ -33,7 +33,7 @@ def temp_root():
         first = ""
     m = re.match(r"#\s*Phase\s+([A-Za-z0-9._-]+)", first)
     phase = m.group(1) if m and m.group(1) not in (".", "..") else None
-    return os.path.join(ROOT, ".run", phase, "scratch_cmp") if phase else os.path.join(ROOT, ".run", "scratch_cmp")
+    return os.path.join(ROOT, ".run", phase, "scratch_cmp") if phase else os.path.join(ROOT, "cache", "scratch_cmp")
 
 
 def edited_files(rev, files):
@@ -264,7 +264,7 @@ def cache_key(stamp, rest, pp, cwd):
 
 
 def cache_dir():
-    return temp_root() + "_cache"
+    return os.path.join(ROOT, "cache", "scratch_cmp_cache")
 
 
 def binary_of(obj):

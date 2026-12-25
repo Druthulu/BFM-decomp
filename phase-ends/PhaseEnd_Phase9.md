@@ -48,7 +48,7 @@ as EXE data), `tools/gen_lib_subsegs.py` (`--vram-base`/`--exe`; its own `VRAM_B
 
 *Docs (T10, R16/R21):* `docs/SETUP.md` **§6.7** (the binary-agnostic toolchain: `make build BINARY=<alias>`,
 the required flags, `BFM_BINARY`, and the future-binary path convention `config/splat.<bin>.yaml` /
-`build/<bin>/` / `config/check.<bin>.sha` / `config/symbols.<bin>.txt` / `.run/sig.<bin>.jsonl`);
+`build/<bin>/` / `config/check.<bin>.sha` / `config/symbols.<bin>.txt` / `scratch:sig.<bin>.jsonl`);
 `docs/matching-cookbook.md` **§9.7** (the reusable Gen2 refactor pattern: required-params-no-default, the
 transitional-default + leaf-first technique, the negative control, the progress.py regex lockstep gotcha);
 `docs/psyq-worklist.md` (per-library recipe updated with the now-required flags); `README.md` (status →
@@ -58,7 +58,7 @@ deferred regen — 9 harvested fns leaving the unmatched queue, old-code==new-co
 - `phase-ends/CURRENT_PHASE.md` → **`phase-ends/logs/Phase9.md`** (R19 archive). `phase-ends/PhaseEnd_Phase9.md` — this file.
 
 **Local artifacts (gitignored / regenerable — a fresh clone redoes them):** `build/`, `expected/`, `asm/`,
-the generated `include/` macros, `undefined_*_auto.txt`, `.run/obj40/*` (curated SDK dirs), `build/psyq/*`.
+the generated `include/` macros, `undefined_*_auto.txt`, `scratch:obj40/*` (curated SDK dirs), `build/psyq/*`.
 
 **Tools/packages installed:** None (used the existing Phase-4/6 toolchain entirely).
 
@@ -72,7 +72,7 @@ the live `db.N`); content unchanged, a one-time ~10 MB reconcile + protocol bank
   `143dbb89f34491258bbc27810d0a12ec8b43a8dd` (BYTE-IDENTICAL).
 - **(2) `make report`** → REAL **52** / LINKED **959** / NON_MATCHING **7** / **50.24%** (exact Phase-8 counts;
   the progress regex still parses all 9 stub lists through the new flags).
-- **(3) without-SDK** (`.run/obj40` moved aside, fresh-clone stub fallback) → `143dbb89…` (BYTE-IDENTICAL).
+- **(3) without-SDK** (`scratch:obj40` moved aside, fresh-clone stub fallback) → `143dbb89…` (BYTE-IDENTICAL).
 - **(4) NEGATIVE CONTROL** `make build main_VRAM_BASE=0x8000F804` → `cae22f7ee81e534b4af83290750a8c4e7e651b70`
   (≠ target — proves `--vram-base` is load-bearing, not accepted-and-ignored). Per-tool: `psyq_link.py <obj>
   <vram>` with no flags → argparse `error: the following arguments are required: --vram-base, --exe` (loud).

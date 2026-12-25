@@ -13,7 +13,7 @@ The masking + objdump live in tools/masked_diff.py (shared with the permuter's M
 (Phase 24 T2): objdump is now `-drz`, NOT `-dr` -- `-z` keeps runs of nops so GTE-heavy seeds are no
 longer under-counted (func_80132784 now reads its true 400 ins, not 384).
 
-  python3 tools/match_one.py func_800D1DB0                 # uses .run/drafts3|2|/<fn>.c
+  python3 tools/match_one.py func_800D1DB0                 # uses cache/drafts3|2|/<fn>.c
   python3 tools/match_one.py func_800D1DB0 --c /path/to.c  # explicit C file
 """
 import subprocess, re, sys, os, argparse
@@ -24,7 +24,7 @@ import residual_class
 
 ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 ap.add_argument('fn')
-ap.add_argument('--c', help='C file (externs + the function def). Default: search .run/drafts3|2|/')
+ap.add_argument('--c', help='C file (externs + the function def). Default: search cache/drafts3|2|/')
 ap.add_argument('--asm-subdir', default='asm/resident/nonmatchings/resident',
                 help='directory holding <fn>.s. THE DEFAULT IS A TRAP FOR ANY BINARY BUT RESIDENT '
                      '(P31 S60): function names are ADDRESS-DERIVED, and overlays share the address '
@@ -34,8 +34,8 @@ ap.add_argument('--asm-subdir', default='asm/resident/nonmatchings/resident',
                      'drafting path is safe — api_draft passes dirname(card.asm) — so this warns '
                      'rather than refuses, to avoid breaking resident-era callers that rely on it.')
 ap.add_argument('--work', default=None,
-                help='scratch dir. Default: a PRIVATE per-invocation dir (.run/match/<fn>.<pid>). '
-                     'It used to default to the SHARED ".run/match", which silently broke the one '
+                help='scratch dir. Default: a PRIVATE per-invocation dir (cache/match/<fn>.<pid>). '
+                     'It used to default to the SHARED "cache/match", which silently broke the one '
                      'property this tool advertises — see below.')
 ap.add_argument('--o0', action='store_true',
                 help='force -O0 (for the _o0 split subsegments: ov_SC01_077_o0.c, whale _o0b — '
@@ -56,7 +56,7 @@ a = ap.parse_args()
 
 # PRIVATE SCRATCH BY DEFAULT (Phase-28 T5). This tool's own docstring promises "Fully isolated (own
 # temp dir) so many run in PARALLEL with no shared build -- a real asm-differ loop for an agent to
-# iterate against." That was FALSE: --work defaulted to the shared '.run/match', so every concurrent
+# iterate against." That was FALSE: --work defaulted to the shared 'cache/match', so every concurrent
 # caller compiled into the SAME t.c/t.o. A 16-agent wave found it the only way it can be found — one
 # agent read another's function out of its own scratch file ("found another agent's func_800D2650 in
 # my t.c") and said so. Every other agent in that wave iterated against a loop that could silently
@@ -65,7 +65,7 @@ a = ap.parse_args()
 # promise. (The whole-binary byte-gate was never at risk — it is the sole arbiter, G3/P9 — but the
 # iteration loop agents steer by absolutely was.)
 if not a.work:
-    a.work = os.path.join('.run/match', f'{a.fn}.{os.getpid()}')
+    a.work = os.path.join('cache/match', f'{a.fn}.{os.getpid()}')
 
 from o0_detect import detect_o0  # one definition, shared (P31 S67)
 
@@ -145,7 +145,7 @@ if _REORDER:
 
 cfile = a.c
 if not cfile:
-    for d in ('.run/drafts3', '.run/drafts2', '.run/drafts'):
+    for d in ('cache/drafts3', 'cache/drafts2', 'cache/drafts'):
         if os.path.exists('%s/%s.c' % (d, a.fn)):
             cfile = '%s/%s.c' % (d, a.fn); break
 if not cfile or not os.path.exists(cfile):

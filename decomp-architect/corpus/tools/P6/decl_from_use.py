@@ -6,7 +6,7 @@ WHY THIS EXISTS (P31 S61; the S60 frontier analysis — recorded in docs/decisio
 throw away drafts whose only defect is a data symbol the destination TU never declares:
   * aprop_autodraft.py (~:522) refuses `no seed decl for D_x` — the member body is correct, but no
     seed/destination/fleet TU spells the extern, so the A-prop lane never emits the draft;
-  * integration_resolver's CC1 `undeclared` class (.run/resolver/undeclared_cases.json) — a
+  * integration_resolver's CC1 `undeclared` class (cache/resolver/undeclared_cases.json) — a
     finished draft dies at the REAL TU with `D_x undeclared (first use this function)`.
 The declaration is COMPUTABLE (offline-tooling-first): the function's own target .s states every
 access width, sign, index scale and address-take of the symbol, and the draft's C text states the
@@ -63,8 +63,8 @@ manufactures byte-DIFFs; do not believe an inference whose control disagrees.
 
 Usage:
   tools/decl_from_use.py --negative-control 500
-  tools/decl_from_use.py --cases .run/resolver/undeclared_cases.json -j 8
-  # outputs under --out-dir (.run/decl_from_use):
+  tools/decl_from_use.py --cases cache/resolver/undeclared_cases.json -j 8
+  # outputs under --out-dir (cache/decl_from_use):
   #   <binary>/<fn>.c            the fixed draft (a COPY; the input draft is never edited)
   #   verdicts.jsonl             one row per case: decls, evidence, rtu verdict, reloc, refusals
   #   slate.json                 [{"fn","binary","draft"}] for rtu-MATCH + reloc-AGREE only
@@ -86,6 +86,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cdecl                                                             # noqa: E402
+from cache_data import need                                              # noqa: E402
 import corpus                                                            # noqa: E402
 import integration_resolver as IR                                        # noqa: E402
 from reloc_identity import resolve_name                                  # noqa: E402
@@ -1178,10 +1179,10 @@ def negative_control(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--cases', help="the resolver's cases file (.run/resolver/undeclared_cases.json)")
+    ap.add_argument('--cases', help="the resolver's cases file (cache/resolver/undeclared_cases.json)")
     ap.add_argument('--negative-control', type=int, default=0,
                     help='score N ground-truth triples through the same inference path FIRST')
-    ap.add_argument('--out-dir', default='.run/decl_from_use')
+    ap.add_argument('--out-dir', default='cache/decl_from_use')
     ap.add_argument('-j', type=int, default=4)
     a = ap.parse_args()
     os.makedirs(os.path.join(REPO, a.out_dir), exist_ok=True)
@@ -1191,7 +1192,7 @@ def main():
     if not a.cases:
         return
 
-    cases = json.load(open(os.path.join(REPO, a.cases)))
+    cases = json.load(open(need(os.path.join(REPO, a.cases), 'tools/integration_resolver.py')))
     say('judging %d cases from %s' % (len(cases), a.cases))
     ledger = os.path.join(REPO, a.out_dir, 'verdicts.jsonl')
     lock = threading.Lock()

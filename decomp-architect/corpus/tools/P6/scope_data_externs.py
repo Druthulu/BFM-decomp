@@ -46,7 +46,7 @@ Usage (library — the sweep calls fix() directly; ×N per family, so no subproc
     body, moved = fix(body, tu_text, insert_pos, "func_8015AE2C")
 
 CLI (diagnostics):
-    tools/scope_data_externs.py --body .run/_repro_body.c --tu src/ov_SC01_000/ov_SC01_000_jr_8015AE2C.c \
+    tools/scope_data_externs.py --body cache/_repro_body.c --tu src/ov_SC01_000/ov_SC01_000_jr_8015AE2C.c \
         --func func_8015AE2C [--out fixed.c]
 """
 import argparse

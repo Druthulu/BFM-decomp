@@ -2,7 +2,7 @@
 """Cross-binary function correspondence for the BFM prototype spike (Phase 3.5).
 
 Reads the per-function signature dumps produced by
-``tools/ghidra_scripts/DumpFunctionSignatures.java`` (``.run/sig.<prog>.jsonl``)
+``tools/ghidra_scripts/DumpFunctionSignatures.java`` (``cache/sig.<prog>.jsonl``)
 and reports, for each prototype vs retail, how many retail functions have a
 counterpart at three tiers:
 
@@ -15,12 +15,12 @@ Counts are reported at two size thresholds -- all functions (>=1 instruction) an
 collisions (e.g. ``jr ra; nop``) don't inflate the headline number. The trustworthy
 output is the set of **1:1 unique h_norm correspondences** (a retail function whose
 normalized stream matches exactly one proto function and vice-versa); these are
-written to ``.run/correspondence.<proto>-vs-retail.tsv`` for T4/T6.
+written to ``cache/correspondence.<proto>-vs-retail.tsv`` for T4/T6.
 
 A small anchor sanity-check confirms the normalizer by checking known retail
 functions (LZSS decoder, game-mode dispatch, loader) map into each proto.
 
-Pure stdlib. Read-only. R12: outputs under ``.run/``.
+Pure stdlib. Read-only. R12: outputs under ``cache/``.
 """
 from __future__ import annotations
 
@@ -28,7 +28,9 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-RUN = Path(__file__).resolve().parents[1] / ".run"        # tools/ -> repo/.run
+from cache_data import need
+
+RUN = Path(__file__).resolve().parents[1] / "cache"        # tools/ -> repo/cache
 CONFIG = Path(__file__).resolve().parents[1] / "config"   # committed symbol records
 MIN_SUBSTANTIAL = 8
 
@@ -48,7 +50,7 @@ ANCHORS = {
 
 
 def load(prog: str) -> list[dict]:
-    p = RUN / f"sig.{prog}.jsonl"
+    p = need(RUN / f"sig.{prog}.jsonl", "tools/ghidra_scripts/DumpFunctionSignatures.java on the %s program" % prog)
     rows = [json.loads(line) for line in p.read_text().splitlines() if line.strip()]
     return [r for r in rows if r["nins"] > 0]  # drop GTE-macro stubs / empty
 

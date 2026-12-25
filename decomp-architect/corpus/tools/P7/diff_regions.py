@@ -38,11 +38,12 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import family_remap as FR
+from cache_data import need
 import masked_diff
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = ".venv/bin/python"
-WORKROOT = ".run/diff_regions"
+WORKROOT = "cache/diff_regions"
 
 _O0_SET = None
 
@@ -163,7 +164,7 @@ def probe_member(ex_ov, ex_addr, mem_ov, mem_addr, opt_mode="both"):
 
 def load_family(addr, exemplar_ov=None):
     """the family_hseq record for exemplar addr (optionally pinned to an overlay). Returns the dict."""
-    d = json.load(open(os.path.join(REPO, ".run/family_hseq.json")))
+    d = json.load(open(need(os.path.join(REPO, "cache/family_hseq.json"), "tools/family_hseq.py")))
     fams = d if isinstance(d, list) else d.get("families", d)
     for f in fams:
         ex = f.get("exemplar", {})
@@ -174,7 +175,7 @@ def load_family(addr, exemplar_ov=None):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--family", help="exemplar addr (hex) — pull members from .run/family_hseq.json")
+    ap.add_argument("--family", help="exemplar addr (hex) — pull members from cache/family_hseq.json")
     ap.add_argument("--exemplar-ov", default=None)
     ap.add_argument("--members", type=int, default=8, help="how many stub members to probe (--family)")
     ap.add_argument("--addr", help="exemplar addr (hex) for a single explicit --member-ov probe")

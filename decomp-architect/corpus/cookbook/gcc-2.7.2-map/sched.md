@@ -36,7 +36,7 @@ Source: `tools/reference/gcc-papermario/` (line numbers below are that tree). Pi
 > the wrong code. A screening pass counts **~44 drifted citations across `sched.md`, `regalloc.md` and
 > `loop.md`**; that screen is a lower bound, not a precise census. **`regalloc.md` has the worst drift and
 > its levers steer the hardest matches — re-derive it before trusting an RC-* mechanism.**
-Byte-proofs: dump experiments in `.run/gccmap/exp/` (`run.sh <name>` = full pipeline + `-dS -dR -dd` RTL dumps → `<n>.i.sched/.sched2/.dbr`, final `.dis`), and the real exemplar **func_801770E0: 53→49 mismatch, both jal-slot residuals byte-fixed** (`.run/gccmap/exp/e3.c`).
+Byte-proofs: dump experiments in `scratch:gccmap/exp/` (`run.sh <name>` = full pipeline + `-dS -dR -dd` RTL dumps → `<n>.i.sched/.sched2/.dbr`, final `.dis`), and the real exemplar **func_801770E0: 53→49 mismatch, both jal-slot residuals byte-fixed** (`scratch:gccmap/exp/e3.c`).
 
 ---
 
@@ -191,7 +191,7 @@ The scheduler **never moves an insn across a basic-block boundary** (gcc-2.7.2 h
 | Adjacent memory ops in yours, spaced in target (or vice versa) | memory-unit hazard spacing / filler availability | S5/S4 |
 | Everything fixable flips regalloc when you try | coupling knife-edge | S11 protocol |
 
-**Dump tells** (`.run/gccmap/exp/run.sh`): `(7f000001)` in a ready list = boosted insn; `;; blocking insn N for K cycles` = unit hazard queue; `;; insn N has a greater potential hazard` = rank rule 4/S5; `;; launching N before M` = queue release. Priorities/ref_counts table at each bb head; sched1 vs sched2 = `.i.sched` vs `.i.sched2`.
+**Dump tells** (`scratch:gccmap/exp/run.sh`): `(7f000001)` in a ready list = boosted insn; `;; blocking insn N for K cycles` = unit hazard queue; `;; insn N has a greater potential hazard` = rank rule 4/S5; `;; launching N before M` = queue release. Priorities/ref_counts table at each bb head; sched1 vs sched2 = `.i.sched` vs `.i.sched2`.
 
 ---
 
@@ -258,7 +258,7 @@ The scheduler **never moves an insn across a basic-block boundary** (gcc-2.7.2 h
   (+ a `register __asm__("$7")` pin on the dest when the target names the reg). cse cannot see through an
   asm. Byte-proof: `exp/e1i.c`.
 
-### Case-study ledger (func_8014E048, all in `.run/gccmap/exp/`)
+### Case-study ledger (func_8014E048, all in `scratch:gccmap/exp/`)
 e1a (unpin only): contest lands s0-s4 naturally; the `(short)var` promoted-HI store-copy appears; loads
 still batch. e1b (u16 reused temps): S12 type trap — still batched. e1c (s32 temps): **PAIRED**, 28→19.
 e1d (+s32 sVar7, extend-at-def): 16. e1f (+p1 body-local): w-temps v1/v0. e1h (+a3 pin): b-block scratch

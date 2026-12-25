@@ -29,11 +29,12 @@ import argparse, collections, glob, json, os, re, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import aprop_symfix as ASF
 import corpus
+from cache_data import need
 import draft_prechecks as PRE
 import family_cousins as FC
 import family_remap as FR
 
-CARDS = ".run/aprop_cards.json"
+CARDS = "cache/aprop_cards.json"
 
 
 def seed_file_text(path):
@@ -558,7 +559,7 @@ def _local_verdict(fn, text, sub, o0):
     """('match'|'near'|None, closeness) from match_one on a draft variant — the LOCAL adjudicator
     for ordinal-ambiguous IMM pairings (S59). Advisory only: the whole-binary gate stays the sole
     arbiter (G3/P9); this merely picks WHICH candidate to spend the build on."""
-    d = os.path.join(".run", "aprop_mo")
+    d = os.path.join("cache", "aprop_mo")
     os.makedirs(d, exist_ok=True)
     p = os.path.join(d, fn + ".c")
     open(p, "w").write(text)
@@ -577,8 +578,8 @@ def main():
     import frozen; frozen.refuse("aprop_autodraft.py", "tools/share_body.py", "it seeds drafts from the macro bodies in engine_core.h (gone)")  # Phase 35 T6: FROZEN
     ap = argparse.ArgumentParser()
     ap.add_argument("--cards", default=CARDS)
-    ap.add_argument("--outdir", default=".run/aprop_autodraft")
-    ap.add_argument("--slate", default=".run/aprop_autodraft_slate.json")
+    ap.add_argument("--outdir", default="cache/aprop_autodraft")
+    ap.add_argument("--slate", default="cache/aprop_autodraft_slate.json")
     ap.add_argument("--only", help="restrict to these family exemplar addrs (comma-separated)")
     ap.add_argument("--limit", type=int, default=0, help="cap the number of drafts emitted")
     ap.add_argument("--max-sites", type=int, default=0, help="skip members with more diff sites")
@@ -586,7 +587,7 @@ def main():
                     help="also draft IMM/STRUCT members (a rename cannot fix either — measured 0/5)")
     a = ap.parse_args()
 
-    cards = json.load(open(a.cards))
+    cards = json.load(open(need(a.cards, 'tools/family_cousins.py --aprop-cards')))
     want = set(x.lower() for x in a.only.split(",")) if a.only else None
     skip = collections.Counter()
     slate = []

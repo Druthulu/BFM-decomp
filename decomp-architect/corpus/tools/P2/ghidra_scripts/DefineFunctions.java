@@ -1,5 +1,5 @@
 // DefineFunctions.java — headless: disassemble + create a function at each address listed in
-// ~/bfm-decomp/.run/<prog>_funcs.txt (one 0xADDR per line). Raw-binary auto-analysis (no entry
+// ~/bfm-decomp/cache/<prog>_funcs.txt (one 0xADDR per line). Raw-binary auto-analysis (no entry
 // points) finds only the reachable subset of functions; splat's linear sweep finds them all, so
 // this seeds the Ghidra program with splat's VALIDATED boundaries — mechanical, NOT manual RE.
 // Used in Phase 10 to complete the `resident` program (23 auto-found -> all 143). analyzeHeadless
@@ -18,11 +18,11 @@ import java.util.List;
 public class DefineFunctions extends GhidraScript {
     public void run() throws Exception {
         String prog = currentProgram.getName();
-        // P33 B5: the list path is arg 1 (tools/ghidra_rebuild.sh passes .run/ghidra_rebuild/<prog>_funcs.txt);
-        // without an arg the historical location .run/<prog>_funcs.txt under the CWD (the repo) is used —
+        // P33 B5: the list path is arg 1 (tools/ghidra_rebuild.sh passes cache/ghidra_rebuild/<prog>_funcs.txt);
+        // without an arg the historical location cache/<prog>_funcs.txt under the CWD (the repo) is used —
         // no more `user.home/bfm-decomp` assumption.
         String[] args = getScriptArgs();
-        Path in = (args != null && args.length > 0) ? Paths.get(args[0]) : Paths.get(".run", prog + "_funcs.txt");
+        Path in = (args != null && args.length > 0) ? Paths.get(args[0]) : Paths.get("cache", prog + "_funcs.txt");
         if (!Files.exists(in)) { println("DefineFunctions: no list at " + in.toAbsolutePath()); return; }
         List<String> lines = Files.readAllLines(in);
         int created = 0, existed = 0, failed = 0;

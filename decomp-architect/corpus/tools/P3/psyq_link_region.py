@@ -83,7 +83,8 @@ def build_region(elf_dir, lo=None, hi=None, emit=None, *, vram_base, exe_path):
     region_lo = order[0][1][0]
     region_hi = order[-1][1][0] + order[-1][1][1] * 4
 
-    td = tempfile.mkdtemp(dir=".run")
+    os.makedirs("cache", exist_ok=True)
+    td = tempfile.mkdtemp(dir="cache")
     recovered, weaken_by, bases_by, srcs = {}, {}, {}, {}
     conflicts = []
     for name, (vram, _) in order:

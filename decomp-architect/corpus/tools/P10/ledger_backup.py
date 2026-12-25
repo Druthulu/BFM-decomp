@@ -6,8 +6,8 @@
     tools/ledger_backup.py --phase 3.41  # override the phase (default: the `# Phase X.YY` header of PHASE_PLAN.md)
 
 Ledgers (each streamed once, line by line; the sources are never modified):
-  restruct-ledger  .run/P37/restruct/ledger.jsonl
-  delever-ledger   .run/P36/delever/ledger.jsonl
+  restruct-ledger  ledgers/restruct.jsonl
+  delever-ledger   ledgers/delever.jsonl
 Outputs (gzip, deterministic: mtime 0, no file name):
   FULL    ../BFM-decomp-archive/ledgers/P<phase>/<name>.jsonl.gz — every line unchanged; committed in that clone
           (`ledgers: P<phase> snapshot`), NEVER pushed (the developer pushes). Cloned with depth 1 when absent.
@@ -44,8 +44,8 @@ PLAN = REPO / "phase-ends" / "current" / "PHASE_PLAN.md"
 PUBLIC_DIR = REPO / "docs" / "ledgers"
 SIZE_CAP = 50 * 1024 * 1024
 LEDGERS = [
-    ("restruct-ledger", REPO / ".run" / "P37" / "restruct" / "ledger.jsonl", ("residual.pairs", "hint")),
-    ("delever-ledger", REPO / ".run" / "P36" / "delever" / "ledger.jsonl", ("sites[].detail", "sites[].why",
+    ("restruct-ledger", REPO / "ledgers/restruct.jsonl", ("residual.pairs", "hint")),
+    ("delever-ledger", REPO / "ledgers/delever.jsonl", ("sites[].detail", "sites[].why",
                                                                          "before_text", "after_text", "source", "record.direct[].delta")),
 ]
 

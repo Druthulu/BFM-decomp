@@ -10,7 +10,7 @@ actually gets the slot depends on WHEN it was minted:
     occurrence and gives it `ST_REGS or none`: unallocatable → slot.   [these are the ones that matter]
   * minted by local-alloc's `optimize_reg_copy_2` (`tmp = x; tmp = tmp op c; x = tmp;`) — AFTER regclass, so it
     keeps `GR_REGS` and no conflicts: global allocates it → NO slot.  (byte-measured, P14 in
-    .run/P32/t4c/func_80032A74/)
+    scratch:P32/t4c/func_80032A74/)
 
 So the census reads the `.lreg` dump (post-sched, pre-alloc: the register headers are flow's counts as updated by
 combine/sched/update_equiv_regs) and reports every header whose pseudo does not occur in the insn stream, with its

@@ -8,17 +8,17 @@ written once. Identical packs are what made the T4 arms comparable; keep it that
 Usage: claude_wave_packs.py <targets.json> <out_dir> [--cards cards.json]
 CARDS ARE KEYED BY (binary, fn), NEVER BY BARE NAME (R48; byte-measured P31 S63). Overlays share
 function NAMES at equal addresses, and a K-class target has never been carded, so a name-keyed
-lookup over `.run/wave_*_cards.json` returns SOME OTHER overlay's same-named function every time:
+lookup over `cache/wave_*_cards.json` returns SOME OTHER overlay's same-named function every time:
 in wave t5a it mis-carded 48 of 48 targets, and nine agents independently reported "the pack's
 warm-start/twin/decl hints were a different function". A card whose binary does not match the
 target is DROPPED and counted, never silently substituted (R32/R43).
   targets.json: [{name, binary, nins, sub, asm, tu}, ...]   (api_agent's target shape; see
-                tools/main_queue_rebuild.py / .run/t4/targets.json for how to derive one from corpus —
-                .run/t4 is untracked since P33.5, maintainer's disk only)
+                tools/main_queue_rebuild.py / cache/t4/targets.json for how to derive one from corpus —
+                cache/t4 is untracked since P33.5, maintainer's disk only)
   out_dir/SYS.md + out_dir/packs/<fn>.md are produced; the workflow script
   tools/workflows/claude_wave_draft.js points its agents at them (edit REPO/paths at the top).
 Then: Workflow(scriptPath=tools/workflows/claude_wave_draft.js, args={targets:[{name,binary,nins,sub}...]})
-  -> drafts in .run/<wave>/<arm>/<fn>.c -> tools/wave_judge.py <arms...> [--union]  (whole-binary gate,
+  -> drafts in cache/<wave>/<arm>/<fn>.c -> tools/wave_judge.py <arms...> [--union]  (whole-binary gate,
   banked = removed INCLUDE_ASM lines in git diff; tree reset between arms; --union leaves the best
   cheapest arm's drafts in the tree for the commit). Routing rule measured in T4 (CURRENT_PHASE S62):
   <=50 ins Sonnet (+DeepSeek if funded), 51-120 Sonnet, >120 Opus, Opus on every residue."""
@@ -220,7 +220,7 @@ def main():
     if '--cards' in sys.argv:
         for c in json.load(open(sys.argv[sys.argv.index('--cards') + 1])): add(c)
     else:   # newest per-(binary,fn) card across every wave card file
-        for f in sorted(glob.glob('.run/wave_*_cards.json'), key=os.path.getmtime):
+        for f in sorted(glob.glob('cache/wave_*_cards.json'), key=os.path.getmtime):
             try:
                 for e in json.load(open(f)): add(e)
             except Exception:

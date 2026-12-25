@@ -25,11 +25,11 @@ byte-identical after every change.
 - **The instruments (T1–T3, extended through T4).** `tools/type_census.py` (definitions with o32 layouts, duplicate tiers, VARIANT camps,
   dead names; six cast-site forms with base/offset/width/sign/access; the declaration layer — K&R-read definitions, in-scope declarations per
   TU, the lying set, multi-spelled callees, aliases, builtins, attributes; K&R and cross-binary sites counted APART; coverage vs the raw regex;
-  four controls; `--sites`; selftest 21) and **the struct map** (`.run/P37/census/struct_map.json`, rendered `docs/struct-map.md`: 18,760 types
+  four controls; `--sites`; selftest 21) and **the struct map** (`scratch:P37/census/struct_map.json`, rendered `docs/struct-map.md`: 18,760 types
   over the fleet's bases explaining 99.2 % of sites, membership and evidence class per merge, layouts, conflicts — Drew's gate-1 addition);
   `tools/struct_layout.py` (the o32 layout engine + the writer in the final style + the naming invariant; agrees with cc1 on **5,283 definitions
   / 29,248 named fields, 0 rejected**); `tools/restruct.py` (rungs S / S2 / S+A / X / R / D / L, `--unalias`, `--callee … --body` with `--all-defs`
-  / `--tu` / `--with` / `--map-data`, `--headers`, `--redraw VERDICT[:cause]`, the ledger `.run/P37/restruct/ledger.jsonl` + `inflight.json`
+  / `--tu` / `--with` / `--map-data`, `--headers`, `--redraw VERDICT[:cause]`, the ledger `scratch:P37/restruct/ledger.jsonl` + `inflight.json`
   restore, `--write-types` / `--audit-types` / `--audit-layouts` / `--check-ledger`; selftest 54, `--real` 53); `tools/delever_oracle.py`'s
   **LINKED mode** (the build's own `ld/objcopy/trim` on the candidate against the snapshot, SHA1 vs `config/check.*.sha`, ~10 ms) + a snapshot
   that REFUSES an irreproducible or empty/shrunken `build/`; `tools/restruct_cycle.sh` (the detached cycle, R115); `tools/argcheck.py`
@@ -47,7 +47,7 @@ byte-identical after every change.
   `docs/accelerators.md` P37 S106/S107/S108; SETUP **§P37 S106/S107/S108**; `docs/struct-map.md`; the readability series (the `types` columns,
   snapshots t1/t2/t4/t4-close) and the lever series (81 milestones); README "Types (Phase 37, snapshot 2026-09-13)"; `docs/story.md` §10 and
   `docs/retrospective.md` §7 written ("After 100 %", on Drew's S106 question) and advanced every session; `tools/timeline.py`'s lower panel.
-- **Evidence (`.run/P37/`, allowlisted text):** `baseline/` (every R22 log incl. `r22_close.log`), `census/`, `probe/` (the five probe tables),
+- **Evidence (`scratch:P37/`, allowlisted text):** `baseline/` (every R22 log incl. `r22_close.log`), `census/`, `probe/` (the five probe tables),
   `restruct/` (ledger, batch records, run/apply logs, cycle logs, the `--with` bodies).
 
 **Tools/packages installed:** none.
@@ -55,7 +55,7 @@ byte-identical after every change.
 **Verification results (literal):**
 - **At this close (2026-09-29, HEAD `bbe54b9cc`, tree clean):** `make clean && make extract-all JOBS=16 && make check-all JOBS=16` →
   `extract-all: 217 extracted, 0 failed of 217 (+ main, serial)` · **`check-all: 218 passed, 0 failed of 218`** · `real 1m35.070s` · exit 0
-  (`.run/P37/baseline/r22_close.log`). Every gated commit of the phase (~110) carried its own `check-all: 218 passed, 0 failed of 218`.
+  (`scratch:P37/baseline/r22_close.log`). Every gated commit of the phase (~110) carried its own `check-all: 218 passed, 0 failed of 218`.
 - **At T4's close (S108, `bd7d32ec2`; no `src/` change since):** `type_census: … 1796 lying declarations / 76 callees (+5262 K&R sites, +418
   cross-binary apart) · controls 4/4` (T1: 98,648 / 1,609) · `lever_census --check: 3,730 pin/asm sites, 3,730 marked !FAKE, 0 UNMARKED — OK`
   (T1: 4,010) · `readability_progress --snapshot t4-close` + `--check OK` (lying declarations in pinned bodies: 1 in 1, from 33 in 25) ·
@@ -93,7 +93,7 @@ to T5–T7 and move to Phase 38 unchanged; item 5 (218/218) holds at this close.
   4-byte; `D_80078F08/0C` code 4, not 2); the §396(a) correction (its bytes); `make tools-health`; `make kit-corpus`; the 45 TU-CONFLICT rows
   (Sony functions / data declared another way in late-onboarded TUs — T5's canonical layer); the 13 `syntax error` units in `800.c`.
 - **Before T5's first batch:** a green R22 → `delever_oracle --snapshot-baseline` → `--calibrate ov_SC04_011 ov_SC03_015 md_SC07_004 main -j
-  16` (`--apply` refuses a stale snapshot). Disk: 22 GB free after S108's prune; `.run/P32/` (6.6 GB) and the rest of `.run/P36/` (6.5 GB) are
+  16` (`--apply` refuses a stale snapshot). Disk: 22 GB free after S108's prune; `scratch:P32/` (6.6 GB) and the rest of `scratch:P36/` (6.5 GB) are
   the same prunable class. The gotchas (kill → WAIT → restore; bracketed `pgrep` patterns; never edit the phase file between a cycle's R22 and
   its commit; `--redraw` with `VERDICT:cause`, never bare `DECL-NONE`; bucket a flat yield by ledger verdict before stopping) are in the
   archived checkpoint's item 7.
@@ -164,7 +164,7 @@ layer to its floor: ≈107,000 declarations canonical, 5,262 K&R sites marked ap
 
 - PhaseEnd_Phase37.md written; CURRENT_PHASE.md archived to phase-ends/logs/Phase37.md (R19); DIGEST §0/§2/§3 appended (step 3b)
 - R107–R117 written in full in DIGEST §3 and dispositioned in config/kit_coverage_map.tsv (+ the P37 S108 accelerator)
-- close: check-all 218/218 from clean (.run/P37/baseline/r22_close.log); census at T4's close 1,796 lying / 76 callees, levers 3,730 / 0 UNMARKED
+- close: check-all 218/218 from clean (scratch:P37/baseline/r22_close.log); census at T4's close 1,796 lying / 76 callees, levers 3,730 / 0 UNMARKED
 - rules: R107–R117 ratified at gate 1; candidates (a)–(g) proposed for Phase 38 gate 1
 - v2.2.0 -> v2.3.0
 ```
@@ -214,7 +214,7 @@ Drew's close commit** (the message is above; no tag, no release). The Phase-37 w
 `79b2f6f15`). **Drew, from the repository root:**
 
 ```
-git add -A phase-ends config/kit_coverage_map.tsv .run/P37/baseline/r22_close.log
+git add -A phase-ends config/kit_coverage_map.tsv scratch:P37/baseline/r22_close.log
 git commit -m "chore(phase-37): CLOSE (re-scoped to T0–T4) — the type census + struct map, the restruct engine with a linked oracle, and the declaration layer to its floor: lying declarations 98,648 → 1,796 (every one ledgered by cause); 218/218 at every step; T5–T10 carried to Phase 38 (v2.3.0)"
 git push origin main
 ```

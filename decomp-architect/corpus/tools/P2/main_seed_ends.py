@@ -14,7 +14,7 @@ seeded nins is authoritative) for every function in main's GAME-CODE objects:
     library blocks sit BETWEEN objects — so slicing at the object's own `nm` function symbols, with
     the last function ending at the section size, is exact. No func_end heuristic, no Ghidra.
 
-Why this exists: main's only whole-EXE sig was Ghidra's (.run/sig.SLUS_007.26.jsonl, 2026-08-05),
+Why this exists: main's only whole-EXE sig was Ghidra's (cache/sig.SLUS_007.26.jsonl, 2026-08-05),
 which a public clone cannot regenerate and whose flow-derived boundary on FUN_80023bf0 is 22 ins
 short (P31 S79: the corrected game-code denominator is 41,556, the digest printed 41,534). The old
 `make sig-main` seeded from `corpus.py main --seed-ends` = the open STUB list, which is empty at

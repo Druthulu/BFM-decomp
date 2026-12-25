@@ -10,7 +10,7 @@ whole class (now + forever + for free v3). Some classes are intrinsic walls (def
 CONFIRMS those; that is also progress.
 
 Per batch (same-class near-misses): assemble exemplars (asm + best-draft + the match_one diff) -> GLM ->
-save REASONING (.run/idiom_hunt/, the idiom deliverable) -> parse the named idiom + per-fn corrected C ->
+save REASONING (cache/idiom_hunt/, the idiom deliverable) -> parse the named idiom + per-fn corrected C ->
 byte-gate the corrected C in each fn's binary (gate_stage, sole arbiter G3/P9). Reports idioms found, banks
 (validation), and $ spent. **HARD --budget cap** (stops launching batches once spend hits it) — never a
 surprise bill; calibrate cheap, scale only if the idiom yield-per-dollar pays.
@@ -31,7 +31,7 @@ API_BASE = os.environ.get('API_BASE', '').rstrip('/')
 API_KEY = os.environ.get('API_KEY', 'none')
 MODEL = os.environ.get('MODEL', '')
 MAXTOK = int(os.environ.get('MAXTOK', '24000'))
-OUT = os.path.join(REPO, '.run/idiom_hunt')
+OUT = os.path.join(REPO, 'cache/idiom_hunt')
 COST = [0.0]
 _LK = threading.Lock()
 
@@ -220,7 +220,7 @@ def main():
     for b, d in sorted(bydir.items()):
         try:
             r = gate_stage.run_gate(os.path.relpath(d, REPO), binary=b, propagate=False, commit=False,
-                                    compute_fleet=False, lock_path=f'.run/auto/gate.{b}.lock')
+                                    compute_fleet=False, lock_path=f'cache/auto/gate.{b}.lock')
             banked_all += r.get('verified', [])
         except Exception as e:
             print(f'  [gate {b}: {e}]')

@@ -4,10 +4,10 @@
 # S103 (agent c40): -dd adds the delayed-branch dump (.dbr) — reorg's fill/steal/relax decisions, which func_80184854's close turned on.
 # S103: -Isrc/shared on the cpp line: a TU's `#include "../shared/..."` resolves from any directory one level under src/,
 # and a copied TU's own directory is not one (every scratch copy failed CPP-EMPTY).
-# -> ${DUMP_ROOT:-.run/P32/t4e}/dumps_<tag>/ . P32 T4c (S85): the standalone tools/cc1_dumps.sh compile is NOT faithful on main
+# -> ${DUMP_ROOT:-cache/delever/dumps}/dumps_<tag>/ . P32 T4c (S85): the standalone tools/cc1_dumps.sh compile is NOT faithful on main
 # TUs (427 vs 518 ins on func_80039308) — dump the spliced real TU instead; pair with tools/alloc_table.py.
 cd /home/musashi/bfm-decomp
-wd="$1"; tag="$2"; d=${DUMP_ROOT:-.run/P32/t4e}/dumps_$tag; rm -rf "$d"; mkdir -p "$d"
+wd="$1"; tag="$2"; d=${DUMP_ROOT:-cache/delever/dumps}/dumps_$tag; rm -rf "$d"; mkdir -p "$d"
 # S103: the first argument may also be a .c FILE (an agent's spliced TU, a --try scratch copy) — the form every T7 agent
 # needed and six of them re-wrote as their own dump.sh
 if [ -f "$wd" ]; then tc="$wd"; else tc=$(ls $wd/*/t.c 2>/dev/null | head -1); fi

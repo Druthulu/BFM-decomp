@@ -264,7 +264,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--image", required=True, help="flat payload (0.4.dec / 1.1)")
     ap.add_argument("--vram-base", required=True, help="fileoff->vram delta (resident 0x800CEDF8, overlay 0x80128158)")
-    ap.add_argument("--name", default=None, help="output stem -> .run/sig.<name>.jsonl")
+    ap.add_argument("--name", default=None, help="output stem -> cache/sig.<name>.jsonl")
     ap.add_argument("--out", default=None, help="explicit output path (overrides --name)")
     ap.add_argument("--seeds", default=None, help="known entry addrs: a sig .jsonl or 0xADDR-per-line")
     ap.add_argument("--text-lo", default=None, help="code region start vram (default: min seed)")
@@ -329,7 +329,7 @@ def main():
         rows = sign_image(data, vram_base, seeds_map, lo, hi, ends=seed_ends)
 
     name = a.name or pathlib.Path(a.image).stem
-    out = pathlib.Path(a.out) if a.out else pathlib.Path(".run") / f"sig.{name}.jsonl"
+    out = pathlib.Path(a.out) if a.out else pathlib.Path("cache") / f"sig.{name}.jsonl"
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("".join(json.dumps(r, separators=(",", ":")) + "\n" for r in rows))
     if ranges:

@@ -28,7 +28,7 @@ WHAT IT RANKS ON, in priority order — derived from what actually worked, not f
     solved against the SAME decl environment, the same neighbours' types, the same carve — and its
     header comment usually records the levers. Every S68 same-TU unlock was cheap.
  2. **Same binary.** Same overlay/module: shared globals, shared engine idioms.
- 3. **Shape similarity** from `.run/feat.<bin>.jsonl` (already computed for all 213 binaries, 21 s
+ 3. **Shape similarity** from `cache/feat.<bin>.jsonl` (already computed for all 213 binaries, 21 s
     fleet-wide): the li-normalised skeleton `h_seqn`, the call-sequence hash, the reloc-kind
     sequence, the CFG counts and the 16-bucket opcode histogram.
  4. **Instruction-count proximity.** A 750-instruction target learns little from a 20-instruction
@@ -54,6 +54,7 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(REPO)
 sys.path.insert(0, os.path.join(REPO, "tools"))
 import corpus            # noqa: E402
+from cache_data import note   # noqa: E402
 import overlay_src_split as oss   # noqa: E402
 
 
@@ -69,8 +70,9 @@ def _addr(v):
 
 def _feats(binary):
     """{addr: featrow} from the precomputed atlas features; {} if absent."""
-    p = os.path.join(REPO, ".run/feat.%s.jsonl" % binary)
+    p = os.path.join(REPO, "cache/feat.%s.jsonl" % binary)
     out = {}
+    note(p, "tools/atlas_features.py")
     try:
         with open(p) as fh:
             for ln in fh:

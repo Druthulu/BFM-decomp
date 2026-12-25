@@ -35,4 +35,5 @@ withj = sum(1 for r in res if r[3]); totj = sum(r[3] for r in res if isinstance(
 print('checked %d stubs | nonzero %d | stubs with internal-j(.text reloc) %d | such j instructions %d' % (len(res), len(bad), withj, totj))
 c = collections.Counter(str(r[2])[:30] for r in bad); print(c.most_common(8))
 for r in bad[:12]: print('  ', r)
-json.dump(res, open(".run/stub_invariant_audit.json", "w"))
+os.makedirs("cache", exist_ok=True)
+json.dump(res, open("cache/stub_invariant_audit.json", "w"))

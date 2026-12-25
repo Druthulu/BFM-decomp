@@ -2,19 +2,19 @@
 """run_filter.py — compose and run the git-filter-repo rewrite inside the bare clone (P33 C4c).
 
     tools/public_rewrite/run_filter.py --sample            # = scrub.py --sample (R37: measure before the real run)
-    tools/public_rewrite/run_filter.py [--clone PATH]      # the rewrite; refuses outside a bare clone under .run/public_rewrite/
+    tools/public_rewrite/run_filter.py [--clone PATH]      # the rewrite; refuses outside a bare clone under cache/public_rewrite/
 
 The filter, via the git_filter_repo module API (2.47.0), equals:
     git filter-repo --force --invert-paths --paths-from-file <purge rules, comments stripped>
-        --strip-blobs-with-ids .run/public_rewrite/rom_blob_ids.txt --mailmap .run/public_rewrite/mailmap
+        --strip-blobs-with-ids cache/public_rewrite/rom_blob_ids.txt --mailmap cache/public_rewrite/mailmap
         --prune-empty auto --replace-refs delete-no-add
 plus a blob callback (scrub every text blob: old hashes -> tokens, personal addresses -> noreply) and a message
 callback (the same + the `Claude-Session:` trailer lines dropped). Why each flag: `--prune-empty auto`, never `always`
 (main carries one pre-existing empty commit that must survive); `--replace-refs delete-no-add` (no refs/replace/<old>
 may be minted — they would leak old hashes); `--strip-blobs-with-ids` (the EXE dies wherever it was renamed);
 `--force` (the clone is no longer a "fresh clone" once the S76 tag is deleted in it — the only deviation).
-Preconditions asserted: the clone is bare, lives under .run/public_rewrite/, has exactly refs/heads/main, one pack, no
-loose objects; dict.json, mailmap and rom_blob_ids.txt exist. Logs versions + wall time to .run/public_rewrite/filter.log;
+Preconditions asserted: the clone is bare, lives under cache/public_rewrite/, has exactly refs/heads/main, one pack, no
+loose objects; dict.json, mailmap and rom_blob_ids.txt exist. Logs versions + wall time to cache/public_rewrite/filter.log;
 afterwards counts the commit-map rows (and how many map to zeros), asserts no refs/replace, reports packs and size.
 """
 import argparse

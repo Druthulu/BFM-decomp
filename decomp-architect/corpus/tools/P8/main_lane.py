@@ -25,10 +25,10 @@ WHAT THIS LANE DOES, AND WHAT IT DELIBERATELY DOES NOT
   * It COMMITS the moment a batch is green (R42). `gate_main` does not commit — it substitutes and
     verifies, and its output is unverified by construction until the SHA matches, which is exactly
     why the overlay gater REFUSES to adopt dirty main sources.
-  * Parked drafts come first. `.run/main_queue/*.json` holds main drafts the overlay waves produced
+  * Parked drafts come first. `cache/main_queue/*.json` holds main drafts the overlay waves produced
     before main was excluded (170 of them today) — free work, already drafted, never gated.
 
-CONCURRENCY. `gate_main` takes `.run/auto/gate.main.lock` (blocking) so two main gates can never
+CONCURRENCY. `gate_main` takes `cache/auto/gate.main.lock` (blocking) so two main gates can never
 interleave into `src/800.c`. This lane adds no lock of its own; it just never runs two gates at
 once, and the overlay lanes are untouched by construction — different binaries, different gate.
 
@@ -49,8 +49,8 @@ import ox_campaign as OX                                                   # noq
 
 REPO = OX.REPO if hasattr(OX, "REPO") else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = ".venv/bin/python"
-LEDGER = ".run/main_lane_ledger.jsonl"
-RED_SENTINEL = ".run/main_lane.BASELINE_RED"
+LEDGER = "cache/main_lane_ledger.jsonl"
+RED_SENTINEL = "cache/main_lane.BASELINE_RED"
 
 
 class BaselineRed(RuntimeError):
@@ -69,11 +69,11 @@ def log(msg):
 
 def next_tag():
     """m00..m99 then n00..n99 — 3-character namespaces that can never collide with the overlay
-    lane's 2-letter wave tags (its `used` set globs `.run/wave_??_cards.json`). The original single
+    lane's 2-letter wave tags (its `used` set globs `cache/wave_??_cards.json`). The original single
     prefix EXHAUSTED on 2026-08-26 after the overnight campaign consumed all 100 m-tags, and the
     lane crash-looped "out of main-lane tags" every 20 s while ~103 parked drafts waited (the R51
     finite-namespace class: a lifetime cap nobody expected to reach)."""
-    used = {os.path.basename(q)[5:8] for pat in ("m", "n") for q in glob.glob(f".run/wave_{pat}??_cards.json")}
+    used = {os.path.basename(q)[5:8] for pat in ("m", "n") for q in glob.glob(f"cache/wave_{pat}??_cards.json")}
     for pfx in ("m", "n"):
         for i in range(100):
             t = f"{pfx}{i:02d}"
@@ -91,7 +91,7 @@ def parked_slate():
     innocent). A draft that has failed MAX_RETRY times is left in the failed file and skipped, so a
     permanently-unbankable body cannot spin the lane forever."""
     out = []
-    for p in sorted(glob.glob(".run/main_queue/*.json") + [".run/main_queue_failed.json"]):
+    for p in sorted(glob.glob("cache/main_queue/*.json") + ["cache/main_queue_failed.json"]):
         if not os.path.exists(p):
             continue
         try:
@@ -113,7 +113,7 @@ def parked_slate():
 def draw(tag, n, lo, hi):
     """Draw main-only cards. The quotas are OFF: tells and jtbl-carve are overlay lanes, and main's
     jtbl members are `main-manual` by the island probe's own classification."""
-    cards = f".run/wave_{tag}_cards.json"
+    cards = f"cache/wave_{tag}_cards.json"
     if os.path.exists(cards):
         log(f"{tag}: cards already drawn, reusing")
         return cards
@@ -157,14 +157,14 @@ def _main_sha_green():
     """The arbiter (G3/P9): main builds byte-identical. Held under main's own gate lock so this can
     never race a gate_main."""
     r = OX.sh("( flock -w 3600 9 || exit 1; make check BINARY=main 2>&1 | tail -3 ) "
-              "9>.run/auto/gate.main.lock", timeout=7200)
+              "9>cache/auto/gate.main.lock", timeout=7200)
     out = (r.stdout or "") + (r.stderr or "")
     return ("BYTE-IDENTICAL" in out), out.strip().splitlines()[-1] if out.strip() else ""
 
 
 def _gate_once(tag, slate):
     """Substitute this slate, clean-rebuild, and return (banked_names, gate_main's output)."""
-    sp = f".run/main_slate_{tag}.json"
+    sp = f"cache/main_slate_{tag}.json"
     json.dump([{"fn": s["fn"], "draft": s["draft"]} for s in slate], open(sp, "w"), indent=1)
     t0 = time.time()
     r = OX.sh(f"{PY} tools/gate_main.py {sp} --apply", timeout=14400, quiet=False)
@@ -233,7 +233,7 @@ def commit_banks(tag, banked):
     # -F a file, never -m with a shell-quoted string: json.dumps() escapes newlines and em-dashes,
     # so the first version of this committed a message reading "main lane m00 \\u2014 11 banked\\n\\n…"
     # as ONE literal line.
-    mp = f".run/main_commit_{tag}.txt"
+    mp = f"cache/main_commit_{tag}.txt"
     with open(mp, "w") as f:
         f.write(f"feat(decomp): main lane {tag} — {len(banked)} banked\n\n"
                 f"One clean whole-EXE rebuild verified the batch (gate_main), and main re-checked\n"
@@ -266,7 +266,7 @@ def cycle(a, tag):
         n, banked = gate_batch(tag, batch)      # gate_batch commits each verified sub-batch (R42)
         failed = [x for x in batch if x["fn"] not in set(banked)]
         if failed:
-            fp = ".run/main_queue_failed.json"
+            fp = "cache/main_queue_failed.json"
             try:
                 prev = json.load(open(fp))
             except Exception:
@@ -332,12 +332,13 @@ def main():
     ap.add_argument("--model", default="stealth/ox-alpha")
     ap.add_argument("--maxtok", type=int, default=int(os.environ.get("MAXTOK", "8000")))
     ap.add_argument("--max-turns", type=int, default=24)
-    ap.add_argument("--no-parked", action="store_true", help="skip the .run/main_queue backlog")
+    ap.add_argument("--no-parked", action="store_true", help="skip the cache/main_queue backlog")
     ap.add_argument("--once", action="store_true")
     a = ap.parse_args()
 
     os.chdir(REPO)
-    while not os.path.exists(".run/ox_campaign.stop"):
+    os.makedirs("cache/auto", exist_ok=True)
+    while not os.path.exists("cache/ox_campaign.stop"):
         tag = next_tag()
         if not tag:
             log("out of main-lane tags"); return

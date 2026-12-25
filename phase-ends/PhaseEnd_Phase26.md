@@ -9,7 +9,7 @@
 
 *The mechanical family engine (Tasks 1–6, the phase's original substance):*
 - `tools/family_remap.py` — extended `reloc_targets` for the add/addu indexed-global idiom (the "reach-1 tail" was largely this tracker blind spot); backward-compatible cross-address `to_addr` + `imm_map` hook; single-pass simultaneous substitution (fixed the latent chained-rename bug); the shared word-diff classifier (`stream_words`/`classify_member` — PURE/IMM/STRUCT). `norm_stream`/`h_norm` UNTOUCHED.
-- `tools/family_hseq.py` — full-frontier h_seq survey (the reframe engine) → `.run/family_hseq.json` + `docs/family-hseq.md`.
+- `tools/family_hseq.py` — full-frontier h_seq survey (the reframe engine) → `scratch:family_hseq.json` + `docs/family-hseq.md`.
 - `tools/family_sweep.py` — the two-phase stage-then-gate driver: `hseq_sweep()` (crack one exemplar → positionally remap per-overlay reloc/imm symbols → whole-binary byte-gate), `--only`, `--band`, `--reconcile-raw` (§41c per-sibling reconcile), the §42e static pin guard. **This session: two fixes** — the pin-guard now strips comments before the `__asm__("$` check (a body that DOCUMENTS a removed pin is pin-free code, was false-skipping 133 members); and `--allow-pins` (bypass the guard, let the byte-gate arbitrate — added to TEST the func_8017A4AC pinned-×134 precedent).
 - `tools/family_manifest.py`, `tools/canon_sig_reconcile.py` v3.2, `tools/rtu_match.py`, `tools/t7_bank.py`, `tools/bank_exemplar.py` — the curriculum + recovery + real-TU-faithful match tooling (Tasks 4–6).
 

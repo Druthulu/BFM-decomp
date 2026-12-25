@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """tools/t5_cards.py — BUILD the card fuel for a wave's own targets (P31 S63 T5).
 
-Usage: t5_cards.py --wave .run/t5b [--out <wave>/cards.json]
+Usage: t5_cards.py --wave cache/t5b [--out <wave>/cards.json]
 
 WHY (byte-measured, P31 S63 wave t5a). `claude_wave_packs.py` looked cards up by BARE FUNCTION NAME
-across `.run/wave_*_cards.json`; overlays share names at equal addresses, so 48 of 48 t5a targets
+across `cache/wave_*_cards.json`; overlays share names at equal addresses, so 48 of 48 t5a targets
 (and 15 of T4's 20) got ANOTHER binary's card — wrong banked twin, wrong TU neighbours, wrong
 declarations. Nine agents independently reported discarding it. Keying by (binary, fn) fixes the
 mis-attribution but leaves K-class ("never touched") targets with NO fuel at all, and `_fuel()`

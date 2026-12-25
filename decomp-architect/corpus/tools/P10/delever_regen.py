@@ -2,7 +2,7 @@
 """delever_regen.py — re-run NEW generator families over the whole residue, read-only, and bank what closes.
 
     tools/delever_regen.py --families R22 R23 [-j 12] [--only X ...] [--exclude FN ...] [--label L]   # read-only pass
-    tools/delever_regen.py --bank .run/P36/regen/<label>.tsv                                       # the ONE writer
+    tools/delever_regen.py --bank cache/delever/regen/<label>.tsv                                       # the ONE writer
 
 WHY (P36 S103). Every T7 landing is harvested into a generator (R15-R23 so far), but the residue's 2,078 NO-MATCH
 attempts were all made BEFORE the newest families existed, and nothing re-tried them. The first time it mattered: R23,
@@ -11,12 +11,12 @@ so any other residue body with the same shape is a free bank that no search woul
 wrong tool: it writes the tree (it cannot run beside a bank), and it spends its budget re-trying every old family first.
 
 WHAT IT DOES. For every residue class (`delever_search.exemplars(include_done=True)`), two starting texts — the
-lever-free body (`lever_free_body`) and the engine's best text (`.run/P36/engine/bodies/<alias>__<fn>.c`) — are fed to
+lever-free body (`lever_free_body`) and the engine's best text (`cache/delever/engine/bodies/<alias>__<fn>.c`) — are fed to
 `delever.recipe_candidates(..., families=<the named families>, cap=None)`, and every candidate is scored by
 `delever_search.py --try TU FN FILE --body` (the agents' scorer: a scratch copy of the TU, zero tree writes). One worker
 per class, candidates of one class in sequence (the scorer's scratch dir is per function, so two candidates of one class
-must never run at once). A class stops at its first score 0. Result: `.run/P36/regen/<label>.tsv`, one row per class
-with its best candidate, and the candidate texts under `.run/P36/regen/<label>/`.
+must never run at once). A class stops at its first score 0. Result: `cache/delever/regen/<label>.tsv`, one row per class
+with its best candidate, and the candidate texts under `cache/delever/regen/<label>/`.
 
 `--bank` re-scores each score-0 row on the CURRENT tree first (the tree may have moved since the pass), then
 `delever.apply_body_core` (the whole-object gate, rung E) and `delever --propagate`. It is a tree writer: never while a
@@ -30,7 +30,7 @@ import delever as dl                # noqa: E402
 import delever_search as ds         # noqa: E402
 
 PY = str(REPO / ".venv" / "bin" / "python")
-OUT = REPO / ".run" / "P36" / "regen"
+OUT = REPO / "cache" / "delever" / "regen"
 SCORE = re.compile(r": score (\d+) \((\w[\w-]*); mine (\d+) ins, target (\d+)\)")
 
 
@@ -63,7 +63,7 @@ def starts(e):
         out.append(("best", bp.read_text(errors="surrogateescape")))
     # an AGENT's lever-free near-miss (S104 e22, func_8017C954: the sweep had only ever seen the 632 free body; re-running
     # the families on the agent's improved 28 body found the finisher in one pass — 1,655 candidates, two at 0)
-    ap = REPO / ".run" / "P36" / "agents" / f"{e['alias']}__{e['fn']}" / "body.c"
+    ap = REPO / "cache" / "delever" / "agents" / f"{e['alias']}__{e['fn']}" / "body.c"
     if ap.exists():
         t = ap.read_text(errors="surrogateescape")
         # no lever AND no marked fake: S104's first run started from d20's PARKED body (invented always-false branches

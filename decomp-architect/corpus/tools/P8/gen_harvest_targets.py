@@ -15,9 +15,10 @@ shapes the drafting.
 
 Usage:
   tools/gen_harvest_targets.py [--source ov_SC01_077] [--min-reach 2] [--min-nins 1]
-      [--max-nins 150] [--require-calls] [--limit N] [--out .run/t6_targets.json]
+      [--max-nins 150] [--require-calls] [--limit N] [--out cache/t6_targets.json]
 """
 import argparse, json, re, sys, glob, os
+from cache_data import need
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -164,11 +165,11 @@ def main():
     ap.add_argument('--asm-dir', default=None,
                     help='dir of per-fn .s (default asm/<source>/nonmatchings/<source>); '
                          'scanned for D_XXXX data refs to resolve their canonical decls')
-    ap.add_argument('--out', default='.run/t6_targets.json')
+    ap.add_argument('--out', default='cache/t6_targets.json')
     args = ap.parse_args()
 
-    src_sig_path = os.path.join(REPO, f'.run/sig.{args.source}.jsonl')
-    src_sig = load_sig(src_sig_path)
+    src_sig_path = os.path.join(REPO, f'cache/sig.{args.source}.jsonl')
+    src_sig = load_sig(need(src_sig_path, 'make sig-all'))
     if not src_sig:
         sys.exit(f'no source sig at {src_sig_path}')
 
@@ -191,7 +192,8 @@ def main():
 
     # global reach map: h_exact -> count of overlay binaries holding it
     reach = {}
-    for p in glob.glob(os.path.join(REPO, '.run/sig.ov_*.jsonl')):
+    need(os.path.join(REPO, 'cache/sig.ov_*.jsonl'), 'make sig-overlays')
+    for p in glob.glob(os.path.join(REPO, 'cache/sig.ov_*.jsonl')):
         seen = set()
         with open(p) as f:
             for line in f:

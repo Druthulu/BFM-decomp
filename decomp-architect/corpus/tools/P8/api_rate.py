@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""api_rate.py — read .run/api_rate.jsonl and report MEASURED request rate + 429 attribution.
+"""api_rate.py — read cache/api_rate.jsonl and report MEASURED request rate + 429 attribution.
 
 Exists because a flush=True print into a block-buffered shard log makes "no 429s" and "the buffer
 has not filled" indistinguishable (P31 S58). This reads the append-only telemetry instead.
 
-  tools/api_rate.py [--window 60] [--path .run/api_rate.jsonl]
+  tools/api_rate.py [--window 60] [--path cache/api_rate.jsonl]
 """
 import argparse, collections, json, os, sys, time
 
 ap = argparse.ArgumentParser()
 ap.add_argument('--window', type=int, default=60, help='trailing seconds for the live rate')
-ap.add_argument('--path', default='.run/api_rate.jsonl')
+ap.add_argument('--path', default='cache/api_rate.jsonl')
 a = ap.parse_args()
 
 if not os.path.exists(a.path):

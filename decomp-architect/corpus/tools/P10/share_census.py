@@ -2,7 +2,7 @@
 """share_census.py — the census of duplicate function bodies across the fleet, and the S1 invariant checker:
 "ONE SOURCE PER UNIQUE FUNCTION" (Phase 35 T1, 2026-09-08).
 
-    tools/share_census.py                      # the census: summary + controls to stdout; .run/P35/census/{share_census.json,share_census.txt}
+    tools/share_census.py                      # the census: summary + controls to stdout; cache/census/share/{share_census.json,share_census.txt}
     tools/share_census.py --check              # S1: every same-address byte-identical class with >=2 instances shares ONE source,
                                                #     is twin-covered, or is ledgered in config/dedup_exceptions.tsv -> exit 1 otherwise
     tools/share_census.py --check --strict-macros --strict-text   # the post-conversion form of S1 (T7 wires it into tools-health)
@@ -61,7 +61,7 @@ SHARED_FORMS = {"macro", "macro-param", "include", "param-include"}
 KEYWORDS = {"if", "while", "for", "switch", "return", "else", "goto", "case", "sizeof", "do", "typedef",
             "struct", "union", "enum", "defined", "break", "continue", "default"}
 FUNC_RE = re.compile(r"func_([0-9A-Fa-f]{8})$")
-OUT_DIR_DEFAULT = ".run/P35/census"
+OUT_DIR_DEFAULT = "cache/census/share"
 
 # ----------------------------------------------------------------------------------------------------------------------
 # text masking: comments, dead preprocessor halves, macro-continuation blocks -> spaces (newlines kept, so line numbers hold)
@@ -364,7 +364,7 @@ def twin_of_map():
 
 
 def sig_rows(alias):
-    p = REPO / ".run" / f"sig.{alias}.jsonl"
+    p = REPO / f"cache/sig.{alias}.jsonl"
     if not p.exists():
         sys.exit(f"share_census: {p.relative_to(REPO)} is missing — run `make tools-health` (or the sig-* targets) first; the census "
                  f"refuses to measure a fleet it cannot see (R43)")

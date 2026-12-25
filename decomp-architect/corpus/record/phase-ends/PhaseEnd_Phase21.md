@@ -8,8 +8,8 @@
 **Files created/changed and complete — do not recreate:**
 
 *The automation manager (the phase's core deliverable, T1–T6):*
-- `tools/build_fuel_manifest.py` — classify live stubs (GIANT/WAVE/STRUCT/PINS/STUB/O0) + reach buckets → `.run/fuel_manifest.json` (reach RECOMPUTED from current overlay sigs, R14).
-- `tools/backlog.py` — the near-miss ledger (`.run/backlog.jsonl` + `docs/backlog.md` ranked render; drop-now-matched P9 filter; `log`/`render`/`show`).
+- `tools/build_fuel_manifest.py` — classify live stubs (GIANT/WAVE/STRUCT/PINS/STUB/O0) + reach buckets → `scratch:fuel_manifest.json` (reach RECOMPUTED from current overlay sigs, R14).
+- `tools/backlog.py` — the near-miss ledger (`scratch:backlog.jsonl` + `docs/backlog.md` ranked render; drop-now-matched P9 filter; `log`/`render`/`show`).
 - `tools/gate_stage.py` — the shared deterministic spine (worker + grinder): `canon_resident_calls → cast_call_sites → sig_unify → harvest_verify --chunk 1 → dedup_propagate`; **canon-first two-stage** (cont.6 — sig_unify is a FALLBACK; it regresses already-correct drafts); `--src-file` for the `_a`/`_o0` splits.
 - `tools/wave_targets.py` — ROI pool selector (reach1/tractable/giants/any-reach134/o0/capped; `--region a`; `--class`; excludes self-MATCH-but-gate-rejected churners).
 - `tools/orchestrator.py` — `prep`/`finish`/`status`; close-rate-gated pool rotation; flock-serialized gates.
@@ -21,7 +21,7 @@
 - `tools/canon_resident_calls.py` (resident-callee link-miss), `tools/fix_arity_callers.py` (no-proto caller-extern arity), `tools/cast_call_sites.py` (§17a-1 per-site fn-ptr cast — the §20 cap tool), `tools/build_engine_types.py` extended (typedef/anon-struct lift — the §19 propagation cap), `tools/exemplar_miner.py` (residual router).
 
 *The cross-project dedup tool (cont.8 — the novel byproduct):*
-- `.run/xdedup/xsig.py` (+ drivers) — relocation-masked cross-project function signatures (find byte-identical code across decomp projects). Self-validated (self-match / relocation-invariance / register-sensitivity / discrimination). **Future work logged: genericize + open-source as a standalone MIT tool (2026-06-26).**
+- `scratch:xdedup/xsig.py` (+ drivers) — relocation-masked cross-project function signatures (find byte-identical code across decomp projects). Self-validated (self-match / relocation-invariance / register-sensitivity / discrimination). **Future work logged: genericize + open-source as a standalone MIT tool (2026-06-26).**
 
 *Config / source (the harvest, banked across the phase):*
 - `src/ov_SC01_077/ov_SC01_077.c` + `_a.c`/`_o0.c` (the Phase-19 3-object -O0 split) + `src/shared/engine_core.h`/`engine_types.h` + the 134 overlay `.c` + `config/dedup.us.yaml` — banked matches + ×134 propagations. `config/symbols.us.txt` — **+62 PsyQ names** (cont.8, xdedup-confirmed, byte-safe, R22-verified).

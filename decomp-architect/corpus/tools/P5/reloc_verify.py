@@ -21,7 +21,7 @@ THE TRAP THIS EXISTS FOR (§84): MIPS ELF is REL, so the addend lives in the ins
 Reading only the relocation's symbol therefore misses exactly the derived-offset class. This tool
 pairs HI16 with its LO16 and recovers the implicit addend.
 
-Promoted to tools/ in SESSION-21 from `.run/giants/s21_g21_reloc_verify.py`, where it was written
+Promoted to tools/ in SESSION-21 from `scratch:giants/s21_g21_reloc_verify.py`, where it was written
 for a single function with a hard-coded base address. The base is now DERIVED from the target .s
 (R33), and the parse is coverage-asserted (R32) so a silently-unparsed target cannot report "clean".
 
@@ -210,7 +210,7 @@ def main():
     if not obj:
         if not a.c or not os.path.exists(a.c):
             sys.exit("reloc_verify: need --c <draft.c> or --obj <t.o>")
-        work = a.work or os.path.join(".run/relocv", f"{a.fn}.{os.getpid()}")
+        work = a.work or os.path.join("cache/relocv", f"{a.fn}.{os.getpid()}")
         obj = build_object(a.fn, a.c, work, a.o0)
 
     t_calls, t_data, t_jumps, t_n, base = parse_target(tgt_path)

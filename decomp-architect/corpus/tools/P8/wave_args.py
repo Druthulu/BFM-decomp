@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """tools/wave_args.py — emit the EXACT Workflow args for a drafting wave, asserted (P31 S66).
 
-Usage: wave_args.py .run/<wave> [--out <wave>/wf_args.json]
+Usage: wave_args.py cache/<wave> [--out <wave>/wf_args.json]
 
 WHY THIS EXISTS (measured, P31 S66). `tools/workflows/claude_wave_draft.js` takes its targets as
 an INLINE args object, so the orchestrator has to reproduce `<wave>/targets.json` by hand into the
@@ -28,7 +28,7 @@ FIELDS = ('name', 'binary', 'nins', 'sub', 'arm')
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('wave', help='wave dir, e.g. .run/r1')
+    ap.add_argument('wave', help='wave dir, e.g. cache/r1')
     ap.add_argument('--out', default=None, help='also write the args JSON here (default <wave>/wf_args.json)')
     a = ap.parse_args()
     wave = a.wave.rstrip('/')

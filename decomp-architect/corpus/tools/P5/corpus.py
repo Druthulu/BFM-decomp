@@ -13,7 +13,7 @@ Every translation-unit split silently widened it. An overlay's source is now spr
 .c files (<ov>.c, _a, _o0, _o0b, _after, and the Phase-26 _jr_<ADDR> carves); tools written when
 there was one file still believe there is one file.
 
-PROOF OF DECAY: .run/fuel_manifest.json (written 2026-07-08) recorded 130 live stubs. The same tool
+PROOF OF DECAY: cache/fuel_manifest.json (written 2026-07-08) recorded 130 live stubs. The same tool
 run today returns 30. The Phase-26 jr splits moved ~100 stubs out from under a dict literal last
 edited in Phase 22 — and 91.6% of ALL remaining project gain became invisible to target selection.
 NOBODY NOTICED, BECAUSE A TARGET THAT IS NEVER NOMINATED PRODUCES SILENCE, NOT AN ERROR.
@@ -369,7 +369,7 @@ def is_o0(src_path):
 # The INDEPENDENT boundary oracle, where that is a DIFFERENT file from the working sig (P31 S77).
 # For main the working sig is deliberately splat-SEEDED (the atlas needs the boundaries a match must
 # hit, P31 T3) — auditing against it would be a mirror, not an oracle.
-ORACLE_SIG = {"main": ".run/sig.main.oracle.jsonl"}
+ORACLE_SIG = {"main": "cache/sig.main.oracle.jsonl"}
 
 
 def oracle_sig(binary):
@@ -391,7 +391,7 @@ def oracle_sig(binary):
 
 @functools.lru_cache(maxsize=None)
 def sig(binary):
-    """addr -> sig row (.run/sig.<bin>.jsonl). Signs the ORIGINAL bytes: immutable w.r.t. src/."""
+    """addr -> sig row (cache/sig.<bin>.jsonl). Signs the ORIGINAL bytes: immutable w.r.t. src/."""
     import dup_report
     cfg = dup_report.BINARIES.get(binary)
     if not cfg:
@@ -442,7 +442,7 @@ def sig_is_independent(binary):
     RESIDENT (Phase-27 T10): now covered. `make sig-resident` signs the resident flat blob with
     sig_image (the same byte-derived signer, `--vram-base 0x800CEDF8`) instead of Ghidra, so its sig
     IS independent — probed clean (144 sig fns, all 21 source stubs present, 0 phantom). The check is
-    valid IFF .run/sig.resident.jsonl is the sig_image sig; run `make sig-resident` first (a stale
+    valid IFF cache/sig.resident.jsonl is the sig_image sig; run `make sig-resident` first (a stale
     Ghidra sig there would resurrect the 'measuring Ghidra's limits' artefact). MAIN stays excluded —
     sig_image cannot yet sign the EXE (0x800 header offset, interleaved data islands, one text range);
     MAIN (P31 S77): covered too, IFF the byte-derived oracle sig exists. sig_image gained

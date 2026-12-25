@@ -77,7 +77,7 @@ Phase 3.43 named the code for the first time. All 500 worklist units are settled
 
 Milestone gate at f88462bafc, from a clean tree: R22 218/218 run alone; tools-health OK; rename_scan --ledger --gate-citations OK (2,171 rows, 0 uncited); --worklist --complete OK (0 undisposed); leverage_rank --check IDENTICAL; lint_symbol_refs rc 0; lever_census --check --strict --residue OK (unwalled 0); ghidra_rebuild --proof PROOF PASS for all six programs; doc_links and audit_public clean; ledger_backup done (archive commit 0a63007, unpushed).
 
-Open items: the developer pushes the archive clone and the repo; after the close Claude runs tools/ghidra_mcp_start.sh and asks the developer for /mcp; .run/3.43 (about 16 GB, including the 994 MB t14/ghidra.bak) can be deleted, with about 8 GB of disk free; type_census's struct_map counts vary between runs on an unchanged tree and need a fixed tie-break; the text-slot helpers (func_8001534C, func_800153CC, func_80015498) and func_80133784 are worth naming later; the targeted ram_probe session list (R128) is still owed to the developer.
+Open items: the developer pushes the archive clone and the repo; after the close Claude runs tools/ghidra_mcp_start.sh and asks the developer for /mcp; scratch:3.43 (about 16 GB, including the 994 MB t14/ghidra.bak) can be deleted, with about 8 GB of disk free; type_census's struct_map counts vary between runs on an unchanged tree and need a fixed tie-break; the text-slot helpers (func_8001534C, func_800153CC, func_80015498) and func_80133784 are worth naming later; the targeted ram_probe session list (R128) is still owed to the developer.
 
 ### 3.42: Rename harness and shared-function form (2026-11-10)
 
@@ -100,7 +100,7 @@ Milestone gate at f4b1fbad3d, from a clean tree: R22 218/218 run alone; tools-he
 Open items:
 - The developer pushes the archive clone (b9534ed) and the repo.
 - The MCP Ghidra is stopped; restart it with tools/ghidra_mcp_start.sh, then the developer runs /mcp.
-- .run/P41 holds ~2.4 GB of scratch plus the 1 GB ghidra.bak, which the developer keeps for now.
+- scratch:P41 holds ~2.4 GB of scratch plus the 1 GB ghidra.bak, which the developer keeps for now.
 - For 3.43: 37 s32 definitions with no return statement, and the 9 expand-hardreg-var wall tags.
 - The PA3 wait-for bug report is the developer's to file.
 
@@ -113,11 +113,11 @@ Phase 3.40 gave the struct types left undecided after 3.39 their single agreed d
 Phase 3.39 was the cast campaign: the decompiled C still read memory through raw pointer arithmetic such as `*(s16 *)(p + 0x10)`, and the goal was that every such "raw cast" either becomes a named struct member or global, or is kept on purpose with a written reason. Early on the sweep hit a wall: about 292,000 sites point into structs that have no single agreed definition yet, so the plan was changed (the "replan", reading A, 2026-10-02) to accept those sites as recorded residue, each one listed in the restruct ledger with its cause, and to leave giving those structs their canonical definitions to Phase 3.40. Under that reading the phase delivered: zero uncovered raw casts, every intentional cast spelled by one of five registered macros backed by a ledger row, lying function declarations cut from 229 to 11 (all ledgered), GTE (the PlayStation geometry coprocessor) instructions spelled one way through one header, and every remaining compiler-steering "lever" (pins and inline asm) listed in a lever residue file. All 218 game binaries still rebuild byte-identical. Raw cast counts fell from 503,016 to 336,219 overall.
 
 Milestone verification, all at commit 78a8415257 from a clean source tree (only an unrelated discussion index line and an untracked agent file were dirty; gate outputs were restored after the run, not committed):
-- `PY tools/type_census.py --check-casts --residue` exit 0: uncovered P=0 I=0 X=0 M=0, unbacked macros 0, lying 11 (ledgered 11) (.run/logs/p339_c1_casts.log).
-- `PY tools/restruct.py --rung S --check-residue --only <seg>` exit 0 for `ov_*`, `md_*`, `main`, `src/shared/*`: uncovered 0 sites / 0 bodies each (.run/logs/p339_c2_resid.log).
-- `PY tools/lever_census.py --check --strict --residue config/lever_residue.tsv` exit 0: residue 3528, residue-unused 0, direct GTE in bodies 0 (.run/logs/p339_c2_resid.log).
-- `make clean && make extract-all JOBS=16 && make check-all JOBS=16` exit 0: `check-all: 218 passed, 0 failed of 218` (.run/logs/p339_c4_r22.log).
-- `PY tools/phaseend_index.py verify` printed RED (0/1) (.run/logs/p339_close_verify.log): it parsed the whole multi-command `verified by` text as one clause and expected the check-all line in the first command's output. Its first command exited 0. Each clause was then run alone, and every one was green (above).
+- `PY tools/type_census.py --check-casts --residue` exit 0: uncovered P=0 I=0 X=0 M=0, unbacked macros 0, lying 11 (ledgered 11) (scratch:logs/p339_c1_casts.log).
+- `PY tools/restruct.py --rung S --check-residue --only <seg>` exit 0 for `ov_*`, `md_*`, `main`, `src/shared/*`: uncovered 0 sites / 0 bodies each (scratch:logs/p339_c2_resid.log).
+- `PY tools/lever_census.py --check --strict --residue config/lever_residue.tsv` exit 0: residue 3528, residue-unused 0, direct GTE in bodies 0 (scratch:logs/p339_c2_resid.log).
+- `make clean && make extract-all JOBS=16 && make check-all JOBS=16` exit 0: `check-all: 218 passed, 0 failed of 218` (scratch:logs/p339_c4_r22.log).
+- `PY tools/phaseend_index.py verify` printed RED (0/1) (scratch:logs/p339_close_verify.log): it parsed the whole multi-command `verified by` text as one clause and expected the check-all line in the first command's output. Its first command exited 0. Each clause was then run alone, and every one was green (above).
 
 ### 3.38: Struct unification (2026-09-30)
 

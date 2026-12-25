@@ -6,12 +6,13 @@ pycparser can parse it, build base.c + target.o, run decomp-permuter (time-boxed
 whether it reached score 0 (a byte match). This measures the permuter's yield — the differentiator
 that decides whether the unattended 5-day run is worthwhile.
 
-A score-0 hit is written to .run/permuter/<fn>/output-*/source.c; we copy it to --winners for gating.
+A score-0 hit is written to cache/permuter/<fn>/output-*/source.c; we copy it to --winners for gating.
 
   python3 tools/p16_permute.py --funcs func_A,func_B --secs 300 --j 8
-  python3 tools/p16_permute.py --from-drafts .run/drafts-full-uni --near-max 8 --limit 12 --secs 300
+  python3 tools/p16_permute.py --from-drafts cache/drafts-full-uni --near-max 8 --limit 12 --secs 300
 """
 import argparse, base64, os, re, subprocess, sys, glob, shutil, time
+from cache_data import need
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -237,7 +238,7 @@ def setup(fn, draft_c, asm_subdir=ASM, klass=None, where="", outdir=None, target
     # `outdir` keys the scratch dir by the CALLER's identity instead of the bare function name (R48). A name is not
     # unique across the fleet — the overlays overlap in RAM, so two different bodies are both `func_8013B274` — and two
     # concurrent runs on one name would share (and corrupt) this directory. Default: the historical path, unchanged.
-    pd = os.path.join(REPO, outdir) if outdir else os.path.join(REPO, ".run/permuter", fn)
+    pd = os.path.join(REPO, outdir) if outdir else os.path.join(REPO, "cache/permuter", fn)
     if os.path.exists(pd):
         shutil.rmtree(pd)
     os.makedirs(pd)
@@ -319,12 +320,12 @@ def run_permuter(pd, secs, j):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--funcs")
-    ap.add_argument("--from-drafts", default=".run/drafts-full-uni")
+    ap.add_argument("--from-drafts", default="cache/drafts-full-uni")
     ap.add_argument("--near-max", type=int, default=8)
     ap.add_argument("--limit", type=int, default=12)
     ap.add_argument("--secs", type=int, default=300)
     ap.add_argument("--j", type=int, default=8)
-    ap.add_argument("--winners", default=".run/permuter-winners")
+    ap.add_argument("--winners", default="cache/permuter-winners")
     ap.add_argument("--klass", default=None,
                     help="§31 residual class to direct the mutation weights (default: auto-lookup from the backlog)")
     ap.add_argument("--asm-subdir", default=ASM,
@@ -339,6 +340,7 @@ def main():
     else:
         # pick near-miss drafts (match_one mismatch in [1, near-max]) from the drafts dir
         funcs = []
+        need(a.from_drafts, 'draft a wave, then --from-drafts <dir>')
         for cf in sorted(glob.glob(a.from_drafts + "/*.c")):
             fn = os.path.basename(cf)[:-2]
             r = sh([PY, "tools/match_one.py", fn, "--c", cf, "--asm-subdir", a.asm_subdir])
@@ -371,7 +373,7 @@ def main():
             print(f"  [{k}/{len(funcs)}] {fn}: *** MATCH in {dt}s ***", flush=True)
         else:
             print(f"  [{k}/{len(funcs)}] {fn}: no match ({dt}s)", flush=True)
-    print(f"\nPERMUTER YIELD: {won}/{len(funcs)} closed -> .run/permuter-winners (gate these whole-binary)")
+    print(f"\nPERMUTER YIELD: {won}/{len(funcs)} closed -> cache/permuter-winners (gate these whole-binary)")
 
 
 if __name__ == "__main__":

@@ -24,7 +24,7 @@
   source, func, members:[{binary, vram, name}]}`). Holds the Phase-11 proof group `I0_clearTbl40`.
 - `src/shared/clearTbl40.h` — **new, committed.** The shared body (`CLEAR_TBL40` macro) for the byte-identical
   pair `func_80037004`/`func_80037334`, instantiated at both sites in `src/800.c` (one source → two vrams).
-- `tools/dup_report.py` — **modified.** Added `--cross`: ingest all `BINARIES` sigs + every `.run/sig.ov_*.jsonl`,
+- `tools/dup_report.py` — **modified.** Added `--cross`: ingest all `BINARIES` sigs + every `scratch:sig.ov_*.jsonl`,
   bucket by `h_exact` then `h_norm` across binaries, split cross-binary (the Phase-12/13 work queue) vs intra,
   rank by collapsible bytes `(count−1)×nins×4`, top-200 capped + totals → `docs/duplicates.cross.md`. Per-binary
   path byte-stable.
@@ -46,8 +46,8 @@
 - `README.md` — Gen2 status (resident = 2nd byte-identical binary; cross-binary dedup live).
 - `phase-ends/CURRENT_PHASE.md` → **`phase-ends/logs/Phase11.md`** (R19 archive). `phase-ends/PhaseEnd_Phase11.md` — this file.
 
-**Local artifacts (gitignored / regenerable — a fresh clone redoes them):** `.run/sig.ov_*.jsonl` (134 overlay
-sigs — `make sig-overlays`, ~27 s), `.run/sig.resident_image.jsonl` (the T4/T5 validation sig), `build/`,
+**Local artifacts (gitignored / regenerable — a fresh clone redoes them):** `scratch:sig.ov_*.jsonl` (134 overlay
+sigs — `make sig-overlays`, ~27 s), `scratch:sig.resident_image.jsonl` (the T4/T5 validation sig), `build/`,
 `expected/`, `asm/`, generated `include/` macros.
 
 **Tools/packages installed:** None — rabbitizer (1.16.2) and PyYAML (6.0.3) were already in the venv as

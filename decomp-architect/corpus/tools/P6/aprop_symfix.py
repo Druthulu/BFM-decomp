@@ -19,7 +19,7 @@ audit says the draft references a symbol the target's own .s never mentions. It 
 and costs no build, so it belongs BEFORE the gate, never after.
 
   audit:  tools/aprop_symfix.py <slate.json>            (report only)
-  fix:    tools/aprop_symfix.py <slate.json> --fix      -> .run/aprop_symfix/<fn>/<fn>.c + slate
+  fix:    tools/aprop_symfix.py <slate.json> --fix      -> cache/aprop_symfix/<fn>/<fn>.c + slate
 
 A slate record is {fn|name, binary, draft}; the emitted slate points `draft` at the fixed copy so
 `tools/gate_lane.py` consumes it unchanged.
@@ -181,8 +181,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('slate')
     ap.add_argument('--fix', action='store_true', help='write rebased copies + a gateable slate')
-    ap.add_argument('--outdir', default='.run/aprop_symfix')
-    ap.add_argument('--out-slate', default='.run/aprop_symfix_slate.json')
+    ap.add_argument('--outdir', default='cache/aprop_symfix')
+    ap.add_argument('--out-slate', default='cache/aprop_symfix_slate.json')
     ap.add_argument('--skip', help='json list of already-banked fn names to exclude')
     a = ap.parse_args()
 
@@ -201,7 +201,7 @@ def main():
         if fn in skip or key in seen:
             continue
         seen.add(key)
-        draft = r.get('draft') or f".run/aprop1/{fn}/{fn}.c"
+        draft = r.get('draft') or f"cache/aprop1/{fn}/{fn}.c"
         st, stale, asm_only = audit_one(fn, r['binary'], draft)
         rows.append(dict(fn=fn, binary=r['binary'], draft=draft, status=st,
                          stale=stale, asm_only=asm_only, sub=r.get('sub')))
@@ -216,8 +216,8 @@ def main():
                   f"draft-only={x['stale']} asm-only={x['asm_only']}")
 
     if not a.fix:
-        json.dump(rows, open('.run/aprop_symcheck.json', 'w'), indent=1)
-        print("audit only — wrote .run/aprop_symcheck.json")
+        json.dump(rows, open('cache/aprop_symcheck.json', 'w'), indent=1)
+        print("audit only — wrote cache/aprop_symcheck.json")
         return
 
     slate, deltas = [], collections.Counter()

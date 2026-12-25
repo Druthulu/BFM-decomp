@@ -59,14 +59,15 @@ import share_census as sc            # noqa: E402
 import macro_to_header as m2h        # noqa: E402 — Oracles (naming, spaces, sigs), bind_alias_header, include_line, banner
 
 LEDGER = REPO / "config/dedup_exceptions.tsv"
-RUN = REPO / ".run/P35/share"
+RUN = REPO / "cache/share"
+BATCHES = REPO / "ledgers/share"          # batch_<label>.json: which classes settled; nothing rebuilds them
 
 
 # ----------------------------------------------------------------------------------------------------------------------------
 # The library surface inherited from the retired propagate/extend tools in tools/sunset (Phase 35 T6; verbatim, so their importers
 # change one line: `import share_body as dp`). load_sig/sig_path read the per-binary sig files; registered_addrs the registry.
 def sig_path(ov):
-    return REPO / f".run/sig.{ov}.jsonl"
+    return REPO / f"cache/sig.{ov}.jsonl"
 
 
 def onboarded_overlays():
@@ -280,7 +281,11 @@ def cross_settled():  # T6.c3 (3.42): the classes a T6 cross batch already settl
     """batch_t6probe*.json and batch_cross<k>.json with k >= 19 (the T6 sweep; cross1..18 are T4/T5's). The sweep skips them, so its empty
     test (`done — 0 of 0 classes`) fires when only these remain; the remainder is bucketed from the same files."""
     out, retry, later = set(), set(), set()
-    for p in sorted(RUN.glob("batch_*.json")):
+    files = sorted(BATCHES.glob("batch_*.json"))
+    if not files:
+        sys.exit("share_body: ledgers/share/ holds no batch_*.json (the settled classes) - restore them from git history: "
+                 "git log --all --oneline -- '*/share/batch_*.json'")
+    for p in files:
         m = re.fullmatch(r"batch_(t6probe\w*|cross(\d+))\.json", p.name)
         if not m or (m.group(2) and int(m.group(2)) < 19):
             continue
@@ -989,7 +994,7 @@ def rekey_ledgers(moves):
 
 
 def rekey_restruct(moves, label):
-    """T4.c3 (3.42): the restruct ledger (.run/P37/restruct/ledger.jsonl, key (rung, tu, unit)) re-keyed like rekey_ledgers: each header gets
+    """T4.c3 (3.42): the restruct ledger (ledgers/restruct.jsonl, key (rung, tu, unit)) re-keyed like rekey_ledgers: each header gets
     ONE appended rung-S row (tu=header, unit=fn=SHARED_FN) built from its private copies' latest rung-S rows, every entry (KEPT(<cls>)
     macro backing included) with its line shifted by (header def line - private def line). Copies of one class union as a multiset (per
     entry, the max count over copies: one RESIDUAL entry covers one site); a union that differs from any copy is logged. Row fields come
@@ -1064,7 +1069,7 @@ def rekey_batch(label):
     """--rekey-batch <label> (T4.c3): the full cross re-key (rekey_ledgers, rekey_restruct) + the residue steps for an already-committed
     batch, from batch_<label>.json and the source. Moves are rebuilt from each kept class's header and its `#define SHARED_FN <own>` /
     include sites; the private def line is <own>'s def in the pre-batch text (the header's provenance commit). Idempotent."""
-    bj = json.loads((RUN / f"batch_{label}.json").read_text())
+    bj = json.loads((BATCHES / f"batch_{label}.json").read_text())
     rejected = set(bj.get("rejected") or [])
     moves = []
     for h in bj["classes"]:
@@ -1413,7 +1418,8 @@ def run_batch(orc, cen, classes, label):
             extra["restruct_rows"] = rekey_restruct(moves, label)
             residue_ok = restamp_residue(segs, label)
             extra["residue_segments"] = segs
-    (RUN / f"batch_{label}.json").write_text(json.dumps(dict(classes=[c["h"] for c in classes], refused=refused,
+    BATCHES.mkdir(parents=True, exist_ok=True)
+    (BATCHES / f"batch_{label}.json").write_text(json.dumps(dict(classes=[c["h"] for c in classes], refused=refused,
                                                                 results=results, registered=[e[0] for e in reg_entries],
                                                                 extended=ext, rejected=sorted(failed_classes),
                                                                 causes=causes, exemplars=b.exemplar_note, merged=repaired,

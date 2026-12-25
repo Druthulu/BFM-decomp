@@ -30,7 +30,7 @@ SCRIPTS="$REPO/tools/ghidra_scripts"
 GDT="${PSYQ_GDT:-$GHIDRA/Ghidra/Extensions/ghidra_psx_ldr/data/psyq400.gdt}"
 LANG_ID="PSX:LE:32:default"
 PORT="8080"
-STAGE="$REPO/.run/$NAME"   # import filename -> program name
+STAGE="$REPO/cache/$NAME"   # import filename -> program name
 
 [ -f "$BLOB" ] || { echo "import-raw: ERROR — blob not found: $BLOB" >&2; exit 2; }
 [ -f "$GDT" ]  || { echo "import-raw: ERROR — PsyQ gdt not found: $GDT" >&2; exit 2; }

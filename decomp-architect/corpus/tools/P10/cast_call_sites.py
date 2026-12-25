@@ -35,7 +35,7 @@ Pipeline (cookbook §20):
   (then fix_arity_callers for any residual DEF-side `conflicting types ... (void)` caller conflicts)
 
 Usage:
-  tools/cast_call_sites.py --overlay ov_SC01_077 --in .run/drafts-t6-cn --out .run/drafts-t6-cast
+  tools/cast_call_sites.py --overlay ov_SC01_077 --in cache/drafts-t6-cn --out cache/drafts-t6-cast
 """
 import argparse, os, re, glob, importlib.util
 
