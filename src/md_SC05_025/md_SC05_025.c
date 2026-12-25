@@ -579,14 +579,14 @@ void func_801EE85C(Unkstruct_801202A0 *arg0) {
 
     extern s32 D_801F5200[0];
     extern s32 D_801F5204[0];
-    s32 p1;
-    s32 p2;
+    Unkstruct_801202A0 *p1;
+    Unkstruct_801202A0 *p2;
 
-    do { p1 = D_801F5200[0]; } while (0);
+    do { p1 = (Unkstruct_801202A0 *)D_801F5200[0]; } while (0);
     arg0->unkFC.u = 0;
-    p2 = D_801F5204[0];
-    ((Unkstruct_801202A0 *)p1)->unkFC.u = 2;
-    ((Unkstruct_801202A0 *)p2)->unkFC.u = 0;
+    p2 = (Unkstruct_801202A0 *)D_801F5204[0];
+    p1->unkFC.u = 2;
+    p2->unkFC.u = 0;
 }
 
 

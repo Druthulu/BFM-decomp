@@ -625,7 +625,7 @@ void func_800D2C0C(s32 *a0, s32 a1) {
     } else {
         *a0 &= 0xFDFFFFFF;
     }
-    func_800D2E64(a0, *(u16 *)a0);
+    func_800D2E64(a0, (u16)*a0);
 }
 
 

@@ -874,14 +874,14 @@ void func_800CC424(Unkstruct_80126B58 *a0) {
     a0->unk60.u += 0x60;
     a2->unk18.w.unk1A.u += 0x200;
     a2->unk18.w.unk18.u = a2->unk18.w.unk1A.u;
-    *(u16 *)((u8 *)a0 + 0x5A) += a0->unk60.u;
-    CAST_WIDTH(u16, (u8 *)a0, 0x58) = *(u16 *)((u8 *)a0 + 0x5A);
+    HIHU(a0->unk58) += a0->unk60.u;
+    CAST_WIDTH(u16, (u8 *)a0, 0x58) = HIHU(a0->unk58);
     a2->unk10.w.unk10.u = (a2->unk10.w.unk10.u + 0x9F) & 0xFFF;
     a2->unk10.w.unk12.u = (a2->unk10.w.unk12.u + 0x71) & 0xFFF;
     func_800CC6C4(a0, &D_800CCB10, &D_800CCB14, (u8 *)a0 + 0x58);
-    if (*(s16 *)((u8 *)a0 + 0x5A) >= 0x1001) {
+    if (HIH(a0->unk58) >= 0x1001) {
         CAST_WIDTH(u16, (u8 *)a0, 0x58) = 0x1000;
-        *(u16 *)((u8 *)a0 + 0x5A) = 0x1000;
+        HIHU(a0->unk58) = 0x1000;
         guess_SetWaitTimer_2(a0, 0x20);
         guess_NextStep(a0);
     }
@@ -987,7 +987,7 @@ void guess_FreeObjectAndSubObject_19(void) {
 
 #include "common.h"
 
-extern void func_800CC7FC(s32 a0, CVECTOR *a1, CVECTOR *a2, SVECTOR *a3, Src_80016C28 *a4);
+extern void func_800CC7FC(s32 a0, W *a1, W *a2, SVECTOR *a3, Src_80016C28 *a4);
 
 void func_800CC6C4(Ent_80164930_80164930 *a0, void *a1, void *a2, SVECTOR *a3) {
     extern s32 D_800CCA9C;
@@ -1025,7 +1025,7 @@ extern void func_80020F34(s32 a0, s32 a1);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern void func_80017714(void *arg0);
 
-void func_800CC7FC(s32 a0, CVECTOR *a1, CVECTOR *a2, SVECTOR *a3, Src_80016C28 *a4) {
+void func_800CC7FC(s32 a0, W *a1, W *a2, SVECTOR *a3, Src_80016C28 *a4) {
     extern s32 D_800CCA3C;
     extern s32 D_800CCA44;
     extern s32 D_800CCA4C;
@@ -1037,10 +1037,10 @@ void func_800CC7FC(s32 a0, CVECTOR *a1, CVECTOR *a2, SVECTOR *a3, Src_80016C28 *
     Vec3s v2;
 
     a4->flags.u = 0x50000000;
-    a4->unk20.v3.w[0] = *(W *)a1;
-    a4->unk20.v3.w[1] = *(W *)a1;
-    a4->unk20.v3.w[2] = *(W *)a2;
-    a4->unk20.v3.w[3] = *(W *)a2;
+    a4->unk20.v3.w[0] = *a1;
+    a4->unk20.v3.w[1] = *a1;
+    a4->unk20.v3.w[2] = *a2;
+    a4->unk20.v3.w[3] = *a2;
 
     guess_CopyVec3HighHalves(a0 + 4, &v1);
     ((void (*)())guess_WorldToScreenFlag)(&v1, &v1);

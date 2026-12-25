@@ -271,7 +271,7 @@ extern void RotMatrixYXZ(void *m, void *p);
 extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void func_8004978C(s16 *a0, void *a1);
 extern void func_8012B414(Unkstruct_801202A0 *a0);
-extern Mat32 D_800AE620;
+extern MATRIX D_800AE620;
 extern void RotMatrixX(int r, void *m);
 extern void RotMatrixY(int r, void *m);
 extern void RotMatrixZ(int r, void *m);
@@ -4259,13 +4259,13 @@ extern u8  guess_g_PlayerRecord[];   /* live: 152-byte block            (host TU
 extern u16 D_800A6588[];   /* live: u16[64]                                                      */
 extern u8  D_800AE648[];   /* live: u8[64]                                                       */
 extern u8  D_800BA1B8[];   /* live: u8[256]                                                      */
-extern u8  D_800BA2B8[];   /* live: 4-byte struct[24], align 1                                   */
+extern CVECTOR D_800BA2B8[];   /* live: 4-byte struct[24], align 1                                   */
 
-extern u8  D_8018581C[];   /* shadow: +0x000 */
+extern Unkstruct_80078E78 D_8018581C;   /* shadow: +0x000 */
 extern u16 D_801858B4[];   /* shadow: +0x098 */
 extern u8  D_80185934[];   /* shadow: +0x118 */
 extern u8  D_80185974[];   /* shadow: +0x158 */
-extern u8  D_80185A74[];   /* shadow: +0x258 */
+extern CVECTOR D_80185A74[];   /* shadow: +0x258 */
 
 /* Param is declared s32 by the host TU's file-scope prototype (:3695); the true test is
  * 16-bit (`sll $a0,$a0,16 ; bnez`, no sra), so the truncation lives in the test instead. */
@@ -4273,7 +4273,7 @@ void func_8017DF40(s32 arg0) {
     s16 i;
 
     if ((s16)arg0 == 0) {
-        *(Blk152_8017DF40 *)guess_g_PlayerRecord = *(Blk152_8017DF40 *)D_8018581C;
+        *(Blk152_8017DF40 *)guess_g_PlayerRecord = D_8018581C;
         for (i = 0; i < 64; i++) {
             D_800A6588[i] = D_801858B4[i];
         }
@@ -4284,10 +4284,10 @@ void func_8017DF40(s32 arg0) {
             D_800BA1B8[i] = D_80185974[i];
         }
         for (i = 0; i < 24; i++) {
-            ((Blk4_8017DF40 *)D_800BA2B8)[i] = ((Blk4_8017DF40 *)D_80185A74)[i];
+            D_800BA2B8[i] = D_80185A74[i];
         }
     } else {
-        *(Blk152_8017DF40 *)D_8018581C = *(Blk152_8017DF40 *)guess_g_PlayerRecord;
+        D_8018581C = *(Blk152_8017DF40 *)guess_g_PlayerRecord;
         for (i = 0; i < 64; i++) {
             D_801858B4[i] = D_800A6588[i];
         }
@@ -4298,7 +4298,7 @@ void func_8017DF40(s32 arg0) {
             D_80185974[i] = D_800BA1B8[i];
         }
         for (i = 0; i < 24; i++) {
-            ((Blk4_8017DF40 *)D_80185A74)[i] = ((Blk4_8017DF40 *)D_800BA2B8)[i];
+            D_80185A74[i] = D_800BA2B8[i];
         }
     }
 }

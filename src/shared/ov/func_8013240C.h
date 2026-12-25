@@ -3,29 +3,29 @@
 extern void func_801325B8(s32 a0, s32 a1, s32 a2, s32 a3, s32 a4);
 void func_8013240C(AnimPlayer_80132288 *a0) {
     s32 *node;
-    s32 ent;
+    AnimStep_80132288 *ent;
     s32 v;
     s16 h6;
-    ent = ((s32)a0->steps) + (a0->pos.h.step << 3);
-    node = (s32 *)*(s32 *)(ent + 0);
+    ent = &a0->steps[a0->pos.h.step];
+    node = ent->node;
     a0->flags = (s32)a0->flags & 0xFFFF3FFF;
     if ((s32)node == -1) {
         a0->flags = (s32)a0->flags | 0x4000;
         return;
     }
-    if (*(s16 *)(ent + 0x6) < 0) {
-        v = 0x1000 - ((a0->pos.h.tick << 12) / *(s16 *)(ent + 0x4));
+    if (ent->rate < 0) {
+        v = 0x1000 - ((a0->pos.h.tick << 12) / ent->len);
     } else {
-        v = (a0->pos.h.tick << 12) / *(s16 *)(ent + 0x4);
+        v = (a0->pos.h.tick << 12) / ent->len;
     }
     func_801325B8(a0->model, node[0], node[1], node[2], v);
-    h6 = *(s16 *)(ent + 0x6);
+    h6 = ent->rate;
     if (h6 < 0) {
         a0->pos.h.tick = (u16)a0->pos.h.tick - h6;
     } else {
         a0->pos.h.tick = (u16)a0->pos.h.tick + h6;
     }
-    if (a0->pos.h.tick < *(s16 *)(ent + 0x4)) {
+    if (a0->pos.h.tick < ent->len) {
         return;
     }
     a0->pos.h.tick = 0;

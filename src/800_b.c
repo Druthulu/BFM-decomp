@@ -61,7 +61,7 @@ extern s32 D_80076094[];
 extern char D_80072DFC[];   /* "BASLUS-00726MUSASHI" */
 extern Blk41 D_80072E10[];     /* SJIS title, 41 bytes */
 extern char D_80072E3C[];   /* "*" */
-extern u8 D_80063AEC[];     /* icon source: clut @0, frames @0x2C / 0xEC / 0x1AC */
+extern SaveIcon_80063AEC D_80063AEC;     /* icon source: clut @0, frames @0x2C / 0xEC / 0x1AC */
 extern u32 lzss_sectorStagingBuf[];
 
 extern s32 func_80061024(s32, s32 *, s32 *);
@@ -211,10 +211,10 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
                     *q-- = 0;
                 }
               }
-                *(Blk32u *)&D_80075840[0x60] = *(Blk32u *)D_80063AEC;
-                *(Blk128u *)&D_80075840[0x80] = *(Blk128u *)&D_80063AEC[0x2C];
-                *(Blk128u *)&D_80075840[0x100] = *(Blk128u *)&D_80063AEC[0xEC];
-                *(Blk128u *)&D_80075840[0x180] = *(Blk128u *)&D_80063AEC[0x1AC];
+                *(Blk32u *)&D_80075840[0x60] = D_80063AEC.clut;
+                *(Blk128u *)&D_80075840[0x80] = D_80063AEC.frame0;
+                *(Blk128u *)&D_80075840[0x100] = D_80063AEC.frame1;
+                *(Blk128u *)&D_80075840[0x180] = D_80063AEC.frame2;
                 func_80060AE0(D_800760B0, D_80072DFC, D_80075840, 0, 0x200);
                 guess_ZeroMemory(&D_80075A40, 0x280);
                 D_800760AC++;
@@ -298,15 +298,15 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
         case 13:
           {
             u8 *m;
-            u8 *p;
+            Unkstruct_80078E78 *p;
             s32 cp;
             m = D_80075FC0;
             __asm__ __volatile__("" : "=r"(m) : "0"(m));  // !FAKE: launder — NEEDED DIFFERS (P36 rung B tus9) wall:cse-const-addr
             guess_ZeroMemory(m, 0x80);
             D_80075FC0[0] = 0xFF;
-            p = &D_80075FC0[0x10];
-            *(Unkstruct_80078E78 *)p = *(Unkstruct_80078E78 *)&D_80075CC0[0x24];
-            D_800760BC = func_8002B064(p);
+            p = (Unkstruct_80078E78 *)&D_80075FC0[0x10];
+            *p = *(Unkstruct_80078E78 *)&D_80075CC0[0x24];
+            D_800760BC = func_8002B064((u8 *)p);
             cp = (s32)D_80075CC0;
             cp = D_800760C0 = func_8002B08C(cp);
             *(u16 *)&D_80075FC0[4] = D_800760C0;
@@ -675,10 +675,10 @@ u32 func_8002C320(void) {
     u32 bit1 = 1;
     u32 bit2 = 2;
     u32 shift = 0;
-    u8 *base = D_80075AC0;
-    u8 *ptr_data = base + 0x10;
-    u16 *ptr_check = &((Unkstruct_80075AC0 *)base)->unk2;
-    u8 *ptr_byte = base;
+    Unkstruct_80075AC0 *base = (Unkstruct_80075AC0 *)D_80075AC0;
+    u8 *ptr_data = base->unk10;
+    u16 *ptr_check = &base->unk2;
+    u8 *ptr_byte = &base->unk0;
     u32 sum;
     u32 masked;
     int j;

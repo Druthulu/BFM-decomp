@@ -2619,10 +2619,10 @@ extern s32 guess_g_StoredViewPointX; // Names ledger: config/names.tsv guess_g_S
 extern s32 guess_g_StoredViewPointY; // Names ledger: config/names.tsv guess_g_StoredViewPointY
 extern s32 guess_g_StoredViewPointZ; // Names ledger: config/names.tsv guess_g_StoredViewPointZ
 extern u8 D_8012694C;
-extern s16 D_8018F98C;
+extern SVECTOR D_8018F98C;
 extern s16 D_8018F98E;
 extern s16 D_8018F990;
-extern s16 D_8018F984;
+extern SVECTOR D_8018F984;
 extern s16 D_8018F986;
 extern s16 D_8018F988;
 extern void func_8017B7A8(void *arg0);
@@ -2644,8 +2644,8 @@ extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern void SetRotMatrix(void *a0);
 extern void SetTransMatrix(void *a0);
 extern void RotTransSV(void *a0, void *a1, void *a2);
-extern SV4 D_8018F934;
-extern SV4 D_8018F93C;
+extern SVECTOR D_8018F934;
+extern SVECTOR D_8018F93C;
 extern void func_8017BA3C(s32 param_1, Unkstruct_8017BB34 *param_2);
 extern void func_8017BB34(s32 param_1, SVECTOR *param_2);
 extern void (*D_8018F95C[10])(int);

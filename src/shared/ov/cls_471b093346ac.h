@@ -3,12 +3,12 @@
 void SHARED_FN(void *a0, Vec3s *a1, s32 a2) {
     s32 i;
 
-    for (i = 0; *(s16 *)((s32)a1 + i) != 0; i += 6) {
+    for (i = 0; a1[i].x != 0; i++) {
         Unkstruct_801202A0 *v1 = (Unkstruct_801202A0 *)(guess_SpawnActor(0x167, (s16)a2, (s32)a0));
         if (v1 != 0) {
-            v1->unk4.i.hi = *(u16 *)((s32)a1 + i + 0);
-            v1->unk8.i.hi = *(u16 *)((s32)a1 + i + 2);
-            v1->unkC.i.hi = *(u16 *)((s32)a1 + i + 4);
+            v1->unk4.i.hi = a1[i].x;
+            v1->unk8.i.hi = a1[i].y;
+            v1->unkC.i.hi = a1[i].z;
         }
     }
 }

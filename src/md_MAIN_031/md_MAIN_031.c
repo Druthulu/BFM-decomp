@@ -409,7 +409,7 @@ void func_800CB6A0(void *a0, DVECTOR *a1, void *a2, s32 a3) {
     tc[6] = tp[2];
     tc[7] = tp[3];
 
-    w = *(u16 *)((u8 *)D_800CBFF8 + idx * 2);
+    w = D_800CBFF8[idx];
     tail.b = 0x80;
     tail.g = 0x80;
     tail.r = 0x80;

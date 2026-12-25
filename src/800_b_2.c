@@ -2900,7 +2900,7 @@ s32 func_8002FF0C(s32 a0, s32 a1) {
     s16 t;
     s16 r;
     s16 *q;
-    u8  *w;
+    Rsc24 *w;
     u8  *base;
     s32 res;
 
@@ -2937,8 +2937,8 @@ s32 func_8002FF0C(s32 a0, s32 a1) {
         r = func_80041A80(a1, -1, CAST_ALIAS(s32, (u8 *)D_800A463C, idx24));
         D_800A46D2 = r;
         base = (u8 *)q - 0x96;
-        w = idx24 + base;
-        *(s16 *)(w + 0xA) = r;
+        w = (Rsc24 *)(idx24 + base);
+        w->unkA = r;
         /* re-read through the asm-name alias aD800A46D2 (T20.c16; was a struct-typed view): cse does not forward
            the `D_800A46D2 = r` store, the value is re-read */
         if (r == -1 || func_800419B0(aD800A46D2) == -1) {
@@ -3269,7 +3269,7 @@ s32 func_80030730(void) {
     n0 = e->pad04[0];
     D_800760F4 = n0;
     if (n0 == 0) {
-        *(u8 *)((u8 *)D_800A463C + k + 0x14) = 0;
+        D_800A463C[D_800A46CE[0]].unk14 = 0;
         D_800A46CC = 0;
         return 1;
     }
@@ -3281,7 +3281,7 @@ s32 func_80030730(void) {
     n = 10;
     if (D_800760F4 < 11) {
         if (e->unk06 != 0) {
-            *(s16 *)((u8 *)D_800A463C + k + 0x0A) = e->unk07;
+            D_800A463C[D_800A46CE[0]].unkA = e->unk07;
             D_800A463C[D_800A46CE[0]].unk8 = e->unk06;
             D_800A463C[D_800A46CE[0]].unkC = e->unk08;
             D_800C532A[e->unk08 * 2] = D_800A46CE[0];
@@ -5545,8 +5545,8 @@ void func_8003324C(s32 arg0) {
     case 1:
         p = (Ent30D80 *)(base + 0x2A0);
         for (i = 0; i < 8; i++) {
-            if (((u8 *)e + i)[0xE] != 0) {
-                ((u8 *)e + i)[0xE] = 0;
+            if (e->unkC.v1.flg[i] != 0) {
+                e->unkC.v1.flg[i] = 0;
                 p[i].unk38.v0.unk40.v0.unk40 = 0;
                 if (p[i].unk4E != 0) {
                     func_80030D80(&p[i], 0);
@@ -5568,7 +5568,7 @@ void func_80033324(s32 a0, s32 a1) {
     u16 t;
 
     if ((e->unk00.u & 0x3F) == 1) {
-        *(u8 *)((u8 *)e + a0 + 0xE) = 0;
+        e->unkC.v1.flg[a0] = 0;
         t = e->unkC.v0.unkC.h.lo - 1;
         e->unkC.v0.unkC.h.lo = t;
         if (t != 0) {
@@ -5712,7 +5712,7 @@ void func_800335B8(s32 a0, s32 flags) {
             if (n == 0) {
                 return;
             }
-            if (((u8 *)e + i)[0xE] != 0) {
+            if (e->unkC.v1.flg[i] != 0) {
                 rec = (Ent30D80 *)(p + i * 0x54);
                 n--;
                 rec->unk48.s = flags & 0x7F;
@@ -5726,7 +5726,7 @@ void func_800335B8(s32 a0, s32 flags) {
             if (n == 0) {
                 return;
             }
-            if (((u8 *)e + i)[0xE] != 0) {
+            if (e->unkC.v1.flg[i] != 0) {
                 rec = (Ent30D80 *)(p + i * 0x54);
                 if (rec->unk34.b.b1 != 0) {
                     rec->unk52.b.b1 = val & 0x7F;

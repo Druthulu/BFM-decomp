@@ -271,7 +271,7 @@ extern void RotMatrixYXZ(void *m, void *p);
 extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void func_8004978C(s16 *a0, void *a1);
 extern void func_8012B414(Unkstruct_801202A0 *a0);
-extern Mat32 D_800AE620;
+extern MATRIX D_800AE620;
 extern void RotMatrixX(int r, void *m);
 extern void RotMatrixY(int r, void *m);
 extern void RotMatrixZ(int r, void *m);
@@ -3817,7 +3817,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
     extern s16 D_8018535C;
     extern s16 D_80185360;
     extern s32 D_80185368;
-    extern s32 D_8018536C;
+    extern SVECTOR D_8018536C;
     extern s32 D_8018537C;
     extern s16 D_80185380;
     extern s16 D_80185384;
@@ -4973,17 +4973,17 @@ extern s32 guess_EaseToward(s32 a0, s32 a1, s32 a2);
 
 void func_8017B0E4(Unkstruct_80126948 *param_1, int param_2)
 {
-    extern s16 D_801853C4;
+    extern SVECTOR D_801853C4;
     extern s16 D_801853C6;
     extern s16 D_801853C8;
-    extern s16 D_801853BC;
+    extern SVECTOR D_801853BC;
     extern s16 D_801853BE;
     extern s16 D_801853C0;
 
-    CAST_ALIAS(s32, ((s32)param_1), 0x48) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[2][0], (s32)D_801853C4, (s32)((s16)param_2));
+    CAST_ALIAS(s32, ((s32)param_1), 0x48) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[2][0], (s32)D_801853C4.vx, (s32)((s16)param_2));
     CAST_ALIAS(s32, ((s32)param_1), 0x4C) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[2][2], (s32)D_801853C6, (s32)((s16)param_2));
     CAST_ALIAS(s32, ((s32)param_1), 0x50) = (s16)guess_EaseToward((s32)*(s16 *)(((s32)param_1) + 0x50), (s32)D_801853C8, (s32)((s16)param_2));
-    CAST_ALIAS(s32, ((s32)param_1), 0x3C) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[0][0], (s32)D_801853BC, (s32)((s16)param_2));
+    CAST_ALIAS(s32, ((s32)param_1), 0x3C) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[0][0], (s32)D_801853BC.vx, (s32)((s16)param_2));
     CAST_ALIAS(s32, ((s32)param_1), 0x40) = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[0][2], (s32)D_801853BE, (s32)((s16)param_2));
     param_1->unk3C.w.unk44 = (s16)guess_EaseToward((s32)param_1->unk3C.m.m[1][1], (s32)D_801853C0, (s32)((s16)param_2));
 }
@@ -5027,8 +5027,8 @@ void func_8017B238(s32 param_1, s32 param_2)
     extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
     extern void func_8017BE60(Unkstruct_80126948 *a0);
     extern SVECTOR D_80181CC0[][2];
-    extern s16 D_801853C4;
-    extern s16 D_801853BC;
+    extern SVECTOR D_801853C4;
+    extern SVECTOR D_801853BC;
     extern u8 D_8012694C;
 
     SVECTOR buf[2];
@@ -5047,8 +5047,8 @@ void func_8017B238(s32 param_1, s32 param_2)
         guess_RotTransSVWithObjMatrix(param_1, a2addr, (s32)&buf[1]);
     }
     {
-        SVECTOR *p794 = (SVECTOR *)(&D_801853C4);
-        SVECTOR *p78C = (SVECTOR *)(&D_801853BC);
+        SVECTOR *p794 = &D_801853C4;
+        SVECTOR *p78C = &D_801853BC;
         *p794 = buf[0];
         *p78C = buf[1];
         guess_SetMainCameraHandler((s32)func_8017BE60, 0);
@@ -5076,10 +5076,10 @@ s32 func_8017B368(s32 param)
     extern s16 D_80185C08;
     extern void func_8017BA3C(s32 param_1, Unkstruct_8017BB34 *param_2);
     extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
-    extern SV4_8017B368 D_8018536C;
-    extern SV4_8017B368 D_80185374;
-    extern s16 D_801853C4;
-    extern s16 D_801853BC;
+    extern SVECTOR D_8018536C;
+    extern SVECTOR D_80185374;
+    extern SVECTOR D_801853C4;
+    extern SVECTOR D_801853BC;
     extern u16 D_80181CC0;
 
     SV4_8017B368 loc0;
@@ -5098,8 +5098,8 @@ s32 func_8017B368(s32 param)
         guess_RotTransSVWithObjMatrix(param, ay, (s32)&loc1);
     }
 
-    (*(SV4_8017B368 *)&D_801853C4) = loc0;
-    (*(SV4_8017B368 *)&D_801853BC) = loc1;
+    D_801853C4 = loc0;
+    D_801853BC = loc1;
     D_80185C08 = 1;
     D_8018534C = 0;
 }
@@ -5112,10 +5112,10 @@ s32 func_8017B490(s32 param)
 {
     extern void func_8017BA3C(s32 param_1, Unkstruct_8017BB34 *param_2);
     extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
-    extern SV4_8017B368 D_8018536C;
-    extern SV4_8017B368 D_80185374;
-    extern s16 D_801853C4;
-    extern s16 D_801853BC;
+    extern SVECTOR D_8018536C;
+    extern SVECTOR D_80185374;
+    extern SVECTOR D_801853C4;
+    extern SVECTOR D_801853BC;
     extern u16 D_80181CC0;
     extern s16 D_8018534C;
     extern s16 D_80185C08;
@@ -5142,16 +5142,16 @@ s32 func_8017B490(s32 param)
         guess_RotTransSVWithObjMatrix(param, ay, (s32)&loc1);
     }
 
-    (*(SV4_8017B368 *)&D_801853C4) = loc0;
-    (*(SV4_8017B368 *)&D_801853BC) = loc1;
+    D_801853C4 = loc0;
+    D_801853BC = loc1;
     D_80185C08 = 1;
     D_8018534C = 0x1E;
-    guess_g_MainCameraRefPointX = (*(SV4_8017B368 *)&D_801853C4).vx;
-    guess_g_MainCameraRefPointY = (*(SV4_8017B368 *)&D_801853C4).vy;
-    guess_g_MainCameraRefPointZ = (*(SV4_8017B368 *)&D_801853C4).vz;
-    guess_g_MainCameraViewPointX = (*(SV4_8017B368 *)&D_801853BC).vx;
-    guess_g_MainCameraViewPointY = (*(SV4_8017B368 *)&D_801853BC).vy;
-    guess_g_MainCameraViewPointZ = (*(SV4_8017B368 *)&D_801853BC).vz;
+    guess_g_MainCameraRefPointX = D_801853C4.vx;
+    guess_g_MainCameraRefPointY = D_801853C4.vy;
+    guess_g_MainCameraRefPointZ = D_801853C4.vz;
+    guess_g_MainCameraViewPointX = D_801853BC.vx;
+    guess_g_MainCameraViewPointY = D_801853BC.vy;
+    guess_g_MainCameraViewPointZ = D_801853BC.vz;
 }
 
 
@@ -5177,10 +5177,10 @@ void func_8017B614(s32 param_1, s32 param_2)
     extern void guess_UpdateCamera(void);
     extern void func_8017BE60(Unkstruct_80126948 *a0);
     extern u8 D_80181CC0[];
-    extern s16 D_801853C4;
+    extern SVECTOR D_801853C4;
     extern s16 D_801853C6;
     extern s16 D_801853C8;
-    extern s16 D_801853BC;
+    extern SVECTOR D_801853BC;
     extern s16 D_801853BE;
     extern s16 D_801853C0;
     extern u8 D_8012694C[];
@@ -5204,16 +5204,16 @@ void func_8017B614(s32 param_1, s32 param_2)
         guess_RotTransSVWithObjMatrix(param_1, (s32)src, (s32)&buf[0]);
         guess_RotTransSVWithObjMatrix(param_1, a2addr, (s32)&buf[8]);
     }
-    *(SVECTOR *)&D_801853C4 = *(SVECTOR *)&buf[0];
-    *(SVECTOR *)&D_801853BC = *(SVECTOR *)&buf[8];
+    D_801853C4 = *(SVECTOR *)&buf[0];
+    D_801853BC = *(SVECTOR *)&buf[8];
     guess_SetMainCameraHandler((s32)func_8017BE60, 0);
     D_8012694C[0] = 0;
     D_80185C08 = 1;
     D_8018534C = 0x1E;
-    guess_g_MainCameraRefPointX = ((SV4_8017B368 *)&D_801853C4)->vx;
+    guess_g_MainCameraRefPointX = D_801853C4.vx;
     guess_g_MainCameraRefPointY = D_801853C6;
     guess_g_MainCameraRefPointZ = D_801853C8;
-    guess_g_MainCameraViewPointX = ((SV4_8017B368 *)&D_801853BC)->vx;
+    guess_g_MainCameraViewPointX = D_801853BC.vx;
     guess_g_MainCameraViewPointY = D_801853BE;
     guess_g_MainCameraViewPointZ = D_801853C0;
     guess_UpdateCamera();
@@ -5238,18 +5238,18 @@ void func_8017B7A8(void *arg0)
     extern s32 guess_g_StoredViewPointZ; // Names ledger: config/names.tsv guess_g_StoredViewPointZ
     extern u8 D_8012694C;
     extern s16 D_8018534C;
-    extern s16 D_801853C4;
+    extern SVECTOR D_801853C4;
     extern s16 D_801853C6;
     extern s16 D_801853C8;
-    extern s16 D_801853BC;
+    extern SVECTOR D_801853BC;
     extern s16 D_801853BE;
     extern s16 D_801853C0;
     D_8012694C = 1;
     D_8018534C = 0;
-    D_801853C4 = (s16) guess_g_StoredRefPointX;
+    D_801853C4.vx = (s16) guess_g_StoredRefPointX;
     D_801853C6 = (s16) guess_g_StoredRefPointY;
     D_801853C8 = (s16) guess_g_StoredRefPointZ;
-    D_801853BC = (s16) aD80114F24;
+    D_801853BC.vx = (s16) aD80114F24;
     D_801853BE = (s16) guess_g_StoredViewPointY;
     D_801853C0 = (s16) guess_g_StoredViewPointZ;
 }
@@ -5311,10 +5311,10 @@ void func_8017B880(void)
 /* $v0 at exit: lwr $v0, 0x8($a0) at ov_MAIN_012:0x8017B91C; no byte-neutral return: `return 0;` moved `move v0,zero` at +0x54, ov_MAIN_012 objdump */
 s32 func_8017B8E8(SVECTOR *src) {
 
-    extern s16 D_801853BC;
-    extern s16 D_801853C4;
-    (*(S8_8017B8E8 *)&D_801853C4) = src[0];
-    (*(S8_8017B8E8 *)&D_801853BC) = src[1];
+    extern SVECTOR D_801853BC;
+    extern SVECTOR D_801853C4;
+    D_801853C4 = src[0];
+    D_801853BC = src[1];
 }
 
 
@@ -5346,10 +5346,10 @@ void func_8017B940(void *arg0)
     extern short D_801853D4[];
     extern short D_801853D6[];
     extern short D_801853D8[];
-    extern s16 D_801853C4;
+    extern SVECTOR D_801853C4;
     extern s16 D_801853C6;
     extern s16 D_801853C8;
-    extern s16 D_801853BC;
+    extern SVECTOR D_801853BC;
     extern s16 D_801853BE;
     extern s16 D_801853C0;
     s32 buf[3];
@@ -5361,11 +5361,11 @@ void func_8017B940(void *arg0)
     (D_801853D4[0]) = buf[0];
     (D_801853D6[0]) = buf[1];
     (D_801853D8[0]) = buf[2];
-    D_801853C4 = guess_g_StoredRefPointX + buf[0];
+    D_801853C4.vx = guess_g_StoredRefPointX + buf[0];
     D_8018534C = 0;
     D_801853C6 = guess_g_StoredRefPointY + buf[1];
     D_801853C8 = guess_g_StoredRefPointZ + buf[2];
-    D_801853BC = aD80114F24 + buf[0];
+    D_801853BC.vx = aD80114F24 + buf[0];
     D_801853BE = guess_g_StoredViewPointY + buf[1];
     D_801853C0 = guess_g_StoredViewPointZ + buf[2];
 }
@@ -5390,8 +5390,8 @@ extern void RotTransSV(s32, s32, void*);
 void func_8017BA3C(s32 param_1, Unkstruct_8017BB34 *param_2)
 {
 
-    extern SV4 D_8018536C;
-    extern SV4 D_80185374;
+    extern SVECTOR D_8018536C;
+    extern SVECTOR D_80185374;
     SV4 v0;            /* sp+0x10 : RotMatrixZYX arg0 */
     MTX mtx;           /* sp+0x18 : MATRIX_c2, t[] at sp+0x2c */
     SV4 v1;            /* sp+0x38 : RotTransSV arg0 */
@@ -5431,17 +5431,17 @@ extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 void func_8017BB34(s32 param_1, Unkstruct_8017BB34 *param_2)
 {
 
-    extern SV4 D_8018536C;
-    extern SV4 D_80185374;
+    extern SVECTOR D_8018536C;
+    extern SVECTOR D_80185374;
     SV4_8017BB34 v0;            /* sp+0x10 : RotMatrixZYX arg0 */
     MTX_8017BB34 mtx;           /* sp+0x18 : MATRIX_c2, t[] at sp+0x2c */
     SV4_8017BB34 v1;            /* sp+0x38 : RotTransSV arg0 */
     SV4_8017BB34 svec;          /* sp+0x40 */
-    SV4_8017BB34 buf1;          /* sp+0x48 : RotTransSV arg1 (-> (*(SV4_8017BB34*)&D_80185374)) */
+    SV4_8017BB34 buf1;          /* sp+0x48 : RotTransSV arg1 (-> D_80185374) */
     SV4_8017BB34 buf2;          /* sp+0x50 : RotTransSV arg2 */
 
     svec = param_2->unk0;
-    (*(SV4_8017BB34*)&D_8018536C) = svec;
+    D_8018536C = svec;
 
     v0.vx = -param_2->unkC;
     v0.vy = param_2->unk8;
@@ -5458,7 +5458,7 @@ void func_8017BB34(s32 param_1, Unkstruct_8017BB34 *param_2)
     SetTransMatrix(&mtx);
 
     RotTransSV(&v1, &buf1, &buf2);
-    (*(SV4_8017BB34*)&D_80185374) = buf1;
+    D_80185374 = buf1;
 }
 
 

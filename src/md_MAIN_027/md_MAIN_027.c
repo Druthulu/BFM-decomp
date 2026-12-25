@@ -324,7 +324,7 @@ void func_800CB4A4(Ent_80164930_80164930 *a0) {
         func_80162FF4(s1, 0, 0, 0xFFFE4000);
         s2 = (s32 *)((u8 *)s1 + 0x10);
         if (currentLocationId == 0x3038) {
-            bak[0] = *(Blk16_956C *)s2;
+            bak[0] = s1->unk10.q;
             func_800134FC(0x400, &bak[0], &bak[0]);
             func_8001599C(&bak[0], s2);
         }
@@ -435,7 +435,7 @@ extern s32 func_800CBA44(SV_CBA44_t *out, P2_CBA44_t *in, Base_CBA44_t *b, P2_CB
 extern void func_800CBBF8(Src_80017930 *a0, DVECTOR *a1);
 extern s32 rcos(s32);
 
-extern BlockData D_800CC290[];
+extern SVECTOR D_800CC290[];
 extern u8 D_800CC190[];
 extern u8 D_800CC1C0[];
 extern u8 D_800CC1B0[];
@@ -448,7 +448,7 @@ void func_800CB82C(Unkstruct_80126B58 *a0, Base_CBA44_t *a1)
 {
     Src_80017930 q; /* T21.c21: was u8 lo[0x30] + struct Mid mid (its +0x30 tail) */
     u8 src[8];
-    u8 dstc[8];
+    SVECTOR dstc;
     SV_CBA44_t out1[4];
     MATRIX mz; /* T21.c18: was MZ (packed u8 mat[0x14] + u32 zz[3]: the rotation and translation of one MATRIX) */
     RECT hb;
@@ -469,22 +469,22 @@ void func_800CB82C(Unkstruct_80126B58 *a0, Base_CBA44_t *a1)
     guess_CopyVec3HighHalves((s32)((s8 *)a0 + 4), (s32 *)src);
     chk = func_8012EF34((s32)src, (s32)D_800CC290);
     if ((chk & ~0x1000) == 0) {
-        *(Blk8_md_MAIN_027 *)dstc = *D_800CC290;
-        s5v = *(u16 *)((s8 *)a1 + 0x16) + 3;
+        dstc = *D_800CC290;
+        s5v = (u16)(&a1->o)[1].vy + 3;
         func_80017DC4((void *)((s8 *)p + 0x18), &mz);
-        p = (s32 *)dstc;
+        p = (s32 *)&dstc;
         mz.t[2] = 0;
         mz.t[1] = 0;
         mz.t[0] = 0;
         gte_SetRotMatrix(&mz);
         gte_SetTransMatrix(&mz);
         p6 = (s32 *)D_800CC1C0;
-        w = *(u16 *)(dstc + 4);
+        w = (u16)dstc.vz;
         out1[3].vz = w;
         out1[2].vz = w;
         out1[1].vz = w;
         out1[0].vz = w;
-        bm = *(u16 *)((s8 *)a1 + 0x14);
+        bm = (u16)(&a1->o)[1].vx;
         q.flags.u = 0x50000000;
         q.clut = bm;
         c1 = a0->unk60.s;
@@ -707,7 +707,7 @@ extern s32 rcos(s32 a0);
 extern s32 rsin(s32 a0);
 
 void func_800CC024(Ent_80164930_80164930 *a0p) {
-    extern BlockData D_800CC290[];
+    extern SVECTOR D_800CC290[];
     Ent_80164930_80164930 *s2;
     Unkstruct_800B5BD8 *s3;
     s32 m;

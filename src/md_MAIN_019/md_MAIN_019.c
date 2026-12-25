@@ -269,7 +269,7 @@ void func_800CB4C8(void *arg0) {
     dst = (SVECTOR *)(((u8 *)D_800CC5B0) + off);
     guess_CopyVec3HighHalves((u8 *)s1 + 4, (s32 *)((u8 *)s1 + 0x10));
     for (i = 0; i < 20; i++) {
-        *dst = *(Blk8 *)&s1->unk10;
+        *dst = s1->unk10.sv;
         dst += 1;
     }
     guess_TransformPosByObjMatrix(s2, (u8 *)s1 + 4);
@@ -295,14 +295,14 @@ extern u8 D_800CC638[];
 
 
 void func_800CB578(Unkstruct_80126B58 *arg0) {
-    u16 pos[4];
+    SVECTOR pos;
     MTX_CB578 mat;
     u16 sv[4];
     CVECTOR clr[2];
     Unkstruct_8001C9D0 *obj;
     s32 t;
     s16 sn;
-    u8 *p;
+    SVECTOR *p;
     s32 i;
 
     obj = arg0->unk20.m;
@@ -316,24 +316,24 @@ void func_800CB578(Unkstruct_80126B58 *arg0) {
     mat.t[1] = obj->unk34.f.unk4C;
     mat.t[2] = obj->unk34.f.unk50;
     arg0->unk64.u = (arg0->unk64.u + 0x71) & 0xFFF;
-    *(Unkstruct_8013B83C *)pos = CAST_WIDTH(Unkstruct_8013B83C, (u8 *)arg0, 0x10);
+    pos = CAST_WIDTH(SVECTOR, (u8 *)arg0, 0x10);
 
     sn = rsin(arg0->unk62.s) / 128;
     t = rcos(arg0->unk60.s);
-    pos[0] += (sn * t) / 4096;
+    pos.vx += (sn * t) / 4096;
     t = rsin(arg0->unk60.s);
-    pos[1] += (sn * t) / 4096;
+    pos.vy += (sn * t) / 4096;
 
     arg0->unk60.u = (arg0->unk60.u + 0xE3) & 0xFFF;
     arg0->unk62.u = (arg0->unk62.u + 0x38) & 0xFFF;
 
-    p = ((u8 *)D_800CC5B0) + arg0->unk50 * 160;
+    p = (SVECTOR *)((u8 *)D_800CC5B0 + arg0->unk50 * 160);
     clr[0] = D_800CC114[arg0->unk50];
     clr[1] = D_800CC114[arg0->unk50];
     sv[0] = sv[1] = sv[2] = 0x1000;
-    func_800CB9F8(pos, (u16 *)p, (s32 *)&mat, (s32 *)clr, (s32)sv);
+    func_800CB9F8((u16 *)&pos, (u16 *)p, (s32 *)&mat, (s32 *)clr, (s32)sv);
 
-    p = ((u8 *)D_800CC5B0) + arg0->unk50 * 160;
+    p = (SVECTOR *)((u8 *)D_800CC5B0 + arg0->unk50 * 160);
     i = 0;
     do {
         clr[0] = clr[1];
@@ -341,27 +341,27 @@ void func_800CB578(Unkstruct_80126B58 *arg0) {
         clr[1].g = func_800130D0(clr[1].g, 0, 0xC);
         clr[1].b = func_800130D0(clr[1].b, 0, 0xC);
         sv[0] = sv[1] = sv[2] = sv[2] - 0x100;
-        func_800CB9F8((u16 *)p, (u16 *)(p + 0x10), (s32 *)&mat, (s32 *)clr, (s32)sv);
-        p += 0x10;
+        func_800CB9F8((u16 *)p, (u16 *)(p + 2), (s32 *)&mat, (s32 *)clr, (s32)sv);
+        p += 2;
         i += 2;
     } while (i < 0x12);
 
-    p = D_800CC638 + arg0->unk50 * 160;
+    p = (SVECTOR *)(D_800CC638 + arg0->unk50 * 160);
     clr[0] = clr[1];
     clr[1].r = func_800130D0(clr[1].r, 0, 0xA);
     clr[1].g = func_800130D0(clr[1].g, 0, 0xA);
     clr[1].b = func_800130D0(clr[1].b, 0, 0xA);
     sv[0] = sv[1] = sv[2] = sv[2] - 0x100;
-    func_800CB9F8((u16 *)p, (u16 *)(p + 0x10), (s32 *)&mat, (s32 *)clr, (s32)sv);
+    func_800CB9F8((u16 *)p, (u16 *)(p + 2), (s32 *)&mat, (s32 *)clr, (s32)sv);
 
     i = 0;
-    p = &D_800CC638[0x10] + arg0->unk50 * 160;
+    p = (SVECTOR *)(&D_800CC638[0x10] + arg0->unk50 * 160);
     do {
-        *(Unkstruct_8013B83C *)p = *(Unkstruct_8013B83C *)(p - 8);
+        p[0] = p[-1];
         i += 1;
-        p -= 8;
+        p -= 1;
     } while (i < 0x13);
-    *(Unkstruct_8013B83C *)p = *(Unkstruct_8013B83C *)pos;
+    *p = pos;
 }
 
 

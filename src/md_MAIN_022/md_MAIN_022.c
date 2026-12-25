@@ -405,9 +405,9 @@ void func_800CB68C(Unkstruct_8011D030 *param_1)
     extern u8 D_800CBDB5;
     extern u8 D_800CBDB6;
 
-    s32 iVar8;
+    Unkstruct_8011D030 *iVar8;
 
-    iVar8 = param_1->unk34.val;
+    iVar8 = (Unkstruct_8011D030 *)param_1->unk34.val;
     if ((param_1->unk2C.val.u & 0x8000) == 0) {
         Unkstruct_800B5BD8 *iNew;
         Poly12Obj *base;
@@ -454,7 +454,7 @@ void func_800CB68C(Unkstruct_8011D030 *param_1)
         param_1->unk4.i.hi.s = guess_g_PlayerPosX + asStack_60[0];
         param_1->unk8.i.hi.s = guess_g_PlayerPosY - ((u16)uVar2 & 0x3f);
         param_1->unkC.i.hi.s = guess_g_PlayerPosZ + asStack_60[2];
-        param_1->unk38.mat = *(Blk20_800CB68C *)((u8 *)iVar8 + 0x38);
+        param_1->unk38.mat = iVar8->unk38.mat;
         param_1->unk2C.val.u = 0x1000;
         param_1->unk30.val.s = 0xff;
         param_1->unk1C.s = 0x10;

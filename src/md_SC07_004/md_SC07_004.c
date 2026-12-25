@@ -1510,7 +1510,7 @@ void func_801A2400(Unkstruct_801202A0 *arg0) {
     /* D_800AE620 at BLOCK scope exactly as func_801A3180 (:931): the file-scope
      * spelling `extern Mtx32_801A90D8 D_800AE620;` lands LATER (:2001) and a
      * second file-scope spelling is a hard gcc-2.7.2 conflicting-types error. */
-    extern s32 D_800AE620[8];
+    extern MATRIX D_800AE620;
     Vec32_801A2400 sp10;
     SVec_801A2400 sp20;
     Mtx32_801A2400 m;          /* sp+0x28 */
@@ -1537,7 +1537,7 @@ void func_801A2400(Unkstruct_801202A0 *arg0) {
                 sp20.vx = 0;
                 func_801A34FC(s1, (u16 *)&sp20);
                 v0 = guess_YawToPoint((void *)((u8 *)s1 + 4), &sp20);
-                m = *(Mtx32_801A2400 *)&D_800AE620;
+                m = D_800AE620;
                 RotMatrixY((s16)v0, &m);
                 sp10.b = 0;
                 sp10.a = 0;
@@ -2023,7 +2023,7 @@ void func_801A3180(Unkstruct_801202A0 *arg0, s32 arg1) {
      * exactly as md_SC07_004.c:1127-1133 does: the file-scope spelling this TU
      * settles on (`extern Mtx32_801A90D8 D_800AE620;`) lives below, and a second
      * file-scope spelling is a hard `conflicting types` error in gcc-2.7.2. */
-    extern s32 D_800AE620[8];
+    extern MATRIX D_800AE620;
     Mtx32_801A3180 m;      /* sp+0x10 */
     SVec_801A3180 sp30;    /* sp+0x30 */
     SVec_801A3180 sp38;    /* sp+0x38 */
@@ -2059,7 +2059,7 @@ void func_801A3180(Unkstruct_801202A0 *arg0, s32 arg1) {
         sp30.vy = 0;
         sp30.vx = 0;
     } else {
-        m = *(Mtx32_801A3180 *)&D_800AE620;
+        m = D_800AE620;
         RotMatrixY((ratan2(-guess_g_PlayerPosZ, guess_g_PlayerPosX) - 0x400) & 0xFFF, &m);
         sp38.vy = 0;
         sp38.vx = 0;
@@ -2105,7 +2105,7 @@ void func_801A3180(Unkstruct_801202A0 *arg0, s32 arg1) {
     } else {
         sp40.c = -((0x400 - sd) * arg1);
     }
-    m = *(Mtx32_801A3180 *)&D_800AE620;
+    m = D_800AE620;
     RotMatrixY(var_s3, &m);
     ApplyMatrixLV((s32)&m, (s32)&sp40, (s32)&sp40);
     arg0->unk10.val = sp40.a;
@@ -2501,9 +2501,9 @@ void func_801A3B18(Unkstruct_801202A0 *param_1)
      * `conflicting types` error in gcc-2.7.2, while a block-scope one is only a
      * warning — and re-typedef'ing Mtx32_801A90D8 above line 1565 would break the
      * definition that already lives there. */
-    extern s32 D_800AE620[8];
+    extern MATRIX D_800AE620;
 
-    mtx = *(Mtx32_801A3B18 *)&D_800AE620;
+    mtx = D_800AE620;
 
     RotMatrixY(param_1->unk20.m->head.unk10.w.unk12.s, &mtx);
 
@@ -2581,7 +2581,7 @@ void func_801A3D60(s32 a0)
      * file. A second file-scope spelling here is a hard `conflicting types`
      * error in gcc-2.7.2 (see func_801A3180 / func_801A3B18 above it), so this
      * copy is BLOCK scope, matching this TU's own house style. */
-    extern s32 D_800AE620[8];
+    extern MATRIX D_800AE620;
     Mtx32_801A3D60 m;   /* sp+0x10 */
     s32 buf[3];         /* sp+0x30 */
     s32 s0;
@@ -2589,7 +2589,7 @@ void func_801A3D60(s32 a0)
     s32 r;
 
     s0 = a0;
-    m = *(Mtx32_801A3D60 *)&D_800AE620;
+    m = D_800AE620;
     s1 = (s32 *)&m;
 
     if (D_801F8864 <= 0xAFFFF) {
@@ -2695,8 +2695,8 @@ void func_801A4060(Unkstruct_801202A0 *a0) {
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
 extern void func_801A417C(s32 arg0);
 extern Poly12Obj D_801F8744[4];
-extern u8 D_801AFEF8[];
-extern s32 D_801A01B4[];
+extern CVECTOR D_801AFEF8[];
+extern CVECTOR D_801A01B4[];
 
 __asm__(  // !FAKE: instruction .section — REFUSED asm-data: a `.section` block defines data as assembly (a rodata carve, not a compiler steer) — T7 (P36 rung B tus11) wall:no-c-spelling
     ".section .rodata\n"
@@ -2720,8 +2720,8 @@ void func_801A40CC(s32 a0) {
 
     for (; i < 4; i++) {
         guess_BuildCircle12Points(p, 0x40);
-        p->c0 = *(CVECTOR *)D_801AFEF8;
-        *q = *(CVECTOR *)D_801A01B4;
+        p->c0 = D_801AFEF8[0];
+        *q = D_801A01B4[0];
         q += sizeof(Poly12Obj) / sizeof(CVECTOR);
         p++;
     }
@@ -2796,7 +2796,7 @@ void func_801A4258(void) {
 
 
 extern Poly12Obj D_801F8744[4];
-extern u8 D_801AFEF8[];
+extern CVECTOR D_801AFEF8[];
 extern u8 D_801AFEF9[];
 extern u8 D_801AFEFA[];
 extern s16 D_801F8870;
@@ -2825,7 +2825,7 @@ void func_801A4328(s32 a0) {
     D_801F8870 = b0 << 7;
     D_801F8872 = b1 << 7;
     D_801F8874 = b2 << 7;
-    p = D_801AFEF8[idx];
+    p = D_801AFEF8[a0].r;
     D_801F8878 = p << 7;
     q = D_801AFEF9[idx];
     D_801F887A = q << 7;
@@ -3321,7 +3321,7 @@ extern void func_801A5094(void);
 void func_801A4EBC(u8 *a0)
 {
     Unkstruct_801202A0 *s1;
-    Mat32_801A4EBC m;
+    MATRIX m;
     void *mp;
     s32 v0;
     s32 *p;
@@ -3334,14 +3334,14 @@ void func_801A4EBC(u8 *a0)
             guess_RequestSound(0xABE, 0);
         }
 
-        m = *(Mat32_801A4EBC *)&D_800AE620;
+        m = D_800AE620;
         mp = &m;
 
         RotMatrixY(s1->unk64->unk20.h->unk10.w.unk12.s, mp);
 
-        m.t0 = s1->unk64->unk4.i.hi.s;
-        m.t1 = s1->unk64->unk8.i.hi.s;
-        m.t2 = s1->unk64->unkC.i.hi.s;
+        m.t[0] = s1->unk64->unk4.i.hi.s;
+        m.t[1] = s1->unk64->unk8.i.hi.s;
+        m.t[2] = s1->unk64->unkC.i.hi.s;
 
         SetRotMatrix(mp);
         SetTransMatrix(mp);
@@ -3538,7 +3538,7 @@ s32 func_801A54F0(Unkstruct_801202A0 *param_1, s32 param_2)
     s32 v1;
     s32 t;
 
-    mtx = *(Mtx32_801A54F0 *)&(*(Mtx32_801A54F0 *)&D_800AE620);
+    mtx = D_800AE620;
 
     RotMatrixY((s16)func_8012B8A4((s16 *)param_1), &mtx);
     SetRotMatrix(&mtx);
@@ -3609,7 +3609,7 @@ void func_801A5698(Unkstruct_801202A0 *s2, s32 a1)
     s32 flag;
     s32 angle;
 
-    mtx = *(Mtx32_801A5698 *)&D_800AE620;
+    mtx = D_800AE620;
     mtx.t[0] = guess_g_PlayerPosX;
     mtx.t[1] = guess_g_PlayerPosY;
     mtx.t[2] = guess_g_PlayerPosZ;
@@ -3914,7 +3914,7 @@ void func_801A5E60(s32 a0, u8 *v)
     s32 pz;
     s32 flag, flag2, otz;
     POLY_G4 *pkt;
-    u8 *q;
+    P_TAG *q;
     P_TAG *otp;
 
     pv = v;
@@ -3971,12 +3971,12 @@ void func_801A5E60(s32 a0, u8 *v)
 
                 otp = (P_TAG *)((u32 *)(pz * 4 + (u32)pot));
                 pkt->code |= 2;
-                ((P_TAG *)pkt)->addr = otp->addr;
+                setaddr(pkt, otp->addr);
                 otp->addr = (u32)pkt;
-                q = func_80010A08(8);
-                q[3] = 1;
-                *(u32 *)(q + 4) = 0xE1000020;
-                ((P_TAG *)q)->addr = otp->addr;
+                q = (P_TAG *)func_80010A08(8);
+                q->len = 1;
+                LOWU(q->r0) = 0xE1000020;
+                q->addr = otp->addr;
                 otp->addr = (u32)q;
             }
         }
@@ -4765,18 +4765,18 @@ extern int func_801AF9C8(short *pos, Blk16_956C *a1, int a2);
 extern s32 func_8012AD50(void *a0);
 
 extern u8 D_801B0360[];
-extern Blk4_801A7358 *D_801B0358[];
-extern Blk4_801A7358 D_801A01E8;
+extern CVECTOR *D_801B0358[];
+extern CVECTOR D_801A01E8;
 extern Poly12Obj D_801F88B8[4];
-extern Blk4_801A7358 D_801F88BC;
-extern Blk4_801A7358 D_801F88F8;
-extern Blk4_801A7358 D_801F88FC;
-extern Blk4_801A7358 D_801F8938;
-extern Blk4_801A7358 D_801F893C;
+extern CVECTOR D_801F88BC;
+extern CVECTOR D_801F88F8;
+extern CVECTOR D_801F88FC;
+extern CVECTOR D_801F8938;
+extern CVECTOR D_801F893C;
 
 void func_801A7358(Unkstruct_801202A0 *s2)
 {
-    Blk4_801A7358 *s3;
+    CVECTOR *s3;
     Unkstruct_800B5BD8 *s1; Unkstruct_800B5BD8 *s12; Unkstruct_800B5BD8 *s13;
     void *s0;
     s32 v0;
@@ -4812,7 +4812,7 @@ void func_801A7358(Unkstruct_801202A0 *s2)
         s2->unkCC.s = s1;
         s0 = D_801F88B8;
         guess_BuildCircle12Points(s0, 0x80);
-        D_801F88B8[0].c0 = *(CVECTOR *)&s3[0];
+        D_801F88B8[0].c0 = s3[0];
         D_801F88BC = D_801A01E8;
         ((void (*)(void *, void *))guess_InitObjectKind6)(s1, s0);
         s1->head.unk2C.u = 0xC020;
@@ -4878,7 +4878,7 @@ void func_801A7604(Unkstruct_801202A0 *arg0) {
         arg0->extD.kSC07_004_801A7604.unk100.u += D_801B036A[idx][0];
         idx = arg0->unk70.s;
         arg0->extD.kSC07_004_801A7604.unk102.u += D_801B036C[idx][0];
-        func_801AB21C(1, *(u8 *)((u8 *)arg0 + 0xFF), arg0->extD.kSC07_004_801A7604.unk100.b.hi, arg0->extD.kSC07_004_801A7604.unk102.b.hi);
+        func_801AB21C(1, arg0->unkFE.b.hi, arg0->extD.kSC07_004_801A7604.unk100.b.hi, arg0->extD.kSC07_004_801A7604.unk102.b.hi);
         if (guess_TickWaitTimer((s32)arg0) != 0) {
             arg0->unk1C.s = 8;
             arg0->unk34.u = arg0->unk34.u + 1;
@@ -4891,7 +4891,7 @@ void func_801A7604(Unkstruct_801202A0 *arg0) {
         arg0->extD.kSC07_004_801A7604.unk100.u -= (s16)(D_801B036A[idx][0]) >> 1;
         idx = arg0->unk70.s;
         arg0->extD.kSC07_004_801A7604.unk102.u -= (s16)(D_801B036C[idx][0]) >> 1;
-        func_801AB21C(1, *(u8 *)((u8 *)arg0 + 0xFF), arg0->extD.kSC07_004_801A7604.unk100.b.hi, arg0->extD.kSC07_004_801A7604.unk102.b.hi);
+        func_801AB21C(1, arg0->unkFE.b.hi, arg0->extD.kSC07_004_801A7604.unk100.b.hi, arg0->extD.kSC07_004_801A7604.unk102.b.hi);
         if (guess_TickWaitTimer((s32)arg0) != 0) {
             if (arg0->unkCC.p != NULL) {
                 guess_ZeroMemory(arg0->unkCC.p, 0x38);
@@ -4954,12 +4954,12 @@ extern void func_801A7F84(Unkstruct_8011DB30 *a0);
 extern void func_801A8054(Unkstruct_8011DB30 *a0);
 extern void func_801A8228(Unkstruct_8011DB30 *a0);
 
-extern Blk4_801A7358 D_801A01E8;
-extern Blk4_801A7358 D_801A01EC;
+extern CVECTOR D_801A01E8;
+extern CVECTOR D_801A01EC;
 extern Poly12Obj D_801F88B8[4];
-extern Blk4_801A7358 D_801F88BC;
-extern Blk4_801A7358 D_801F88F8;
-extern Blk4_801A7358 D_801F8938;
+extern CVECTOR D_801F88BC;
+extern CVECTOR D_801F88F8;
+extern CVECTOR D_801F8938;
 
 /* §304/§8 rodata island: D_801A01EC (0x00A06060) lives ONLY in this function's
  * migrated .s (spimdisasm put it there) and has no INCLUDE_RODATA line in the TU;
@@ -4973,9 +4973,9 @@ void func_801A788C(Unkstruct_8011DB30 *a0) {
        other types further down (u8[3] / Blk4_801AB8C0 / s32[] / u8[4]); a file-scope
        Blk4_801A7358 decl here would be a conflicting-types error for the whole TU. */
     extern Poly12Obj D_801F8978;
-    extern Blk4_801A7358 D_801F897C;
-    extern Blk4_801A7358 D_801F89B8;
-    extern Blk4_801A7358 D_801F89F8;
+    extern CVECTOR D_801F897C;
+    extern CVECTOR D_801F89B8;
+    extern CVECTOR D_801F89F8;
     void *s0;
     Unkstruct_800B5BD8 *v1;
 
@@ -4983,7 +4983,7 @@ void func_801A788C(Unkstruct_8011DB30 *a0) {
     case 0:
         s0 = D_801F88B8;
         guess_BuildCircle12Points(s0, 0x80);
-        D_801F88B8[0].c0 = *(CVECTOR *)&D_801A01E8;
+        D_801F88B8[0].c0 = D_801A01E8;
         D_801F88BC = D_801A01E8;
         guess_InitObjectKind6(a0->unk20.val, (s32)s0);
         v1 = a0->unk20.spr;
@@ -4995,7 +4995,7 @@ void func_801A788C(Unkstruct_8011DB30 *a0) {
     case 1:
         s0 = &D_801F8978;
         guess_BuildCircle12Points(s0, 0x80);
-        D_801F8978.c0 = *(CVECTOR *)&D_801A01EC;
+        D_801F8978.c0 = D_801A01EC;
         D_801F897C = D_801A01E8;
         guess_InitObjectKind6(a0->unk20.val, (s32)s0);
         v1 = a0->unk20.spr;
@@ -5182,7 +5182,7 @@ void func_801A7D18(Unkstruct_8011DB30 *arg0) {
 
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
 extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
-extern Blk4_801A7358 D_801A01E8;
+extern CVECTOR D_801A01E8;
 
 void func_801A7D34(Unkstruct_8011DB30 *a0) {
     Poly12Obj *s1;
@@ -5191,8 +5191,8 @@ void func_801A7D34(Unkstruct_8011DB30 *a0) {
 
     s1 = a0->unk24.poly;
     guess_BuildCircle12Points(s1, 0x80);
-    *(Blk4_801A7358 *)&s1->c0 = CAST_WIDTH(Blk4_801A7358, (u8 *)a0, 0x30);
-    s1->c1 = *(CVECTOR *)&D_801A01E8;
+    s1->c0 = CAST_WIDTH(CVECTOR, (u8 *)a0, 0x30);
+    s1->c1 = D_801A01E8;
     guess_InitObjectKind6(a0->unk20.val, s1);
 
     v1 = a0->unk20.spr;
@@ -5286,8 +5286,8 @@ void func_801A7E5C(Unkstruct_8011DB30 *a0) {
 
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
 extern void guess_InitObjectKind6(Unkstruct_800B5BD8 *a0, s32 a1);
-extern Blk4_801A7358 D_801A01E8;
-extern Blk4_801A7358 D_801F88F8;
+extern CVECTOR D_801A01E8;
+extern CVECTOR D_801F88F8;
 
 void func_801A7F84(Unkstruct_8011DB30 *a0) {
     Unkstruct_800B5BD8 *v1;
@@ -5296,8 +5296,8 @@ void func_801A7F84(Unkstruct_8011DB30 *a0) {
 
     buf = a0->unk24.poly;
     guess_BuildCircle12Points((void *)buf, 0x80);
-    CAST_WIDTH(Blk4_801A7358, (u8 *)buf, 0x0) = D_801A01E8;
-    buf->c1 = *(CVECTOR *)&D_801A01E8;
+    buf->c0 = D_801A01E8;
+    buf->c1 = D_801A01E8;
     guess_InitObjectKind6(a0->unk20.val, (s32)&D_801F88F8);
 
     v1 = a0->unk20.spr;
@@ -5321,17 +5321,17 @@ void func_801A7F84(Unkstruct_8011DB30 *a0) {
 
 
 
-extern Blk4_801A7358 D_801A01E8;
-extern s32 D_801F89B8[];
-extern u8 D_801B0388;
+extern CVECTOR D_801A01E8;
+extern CVECTOR D_801F89B8;
+extern CVECTOR D_801B0388;
 extern u8 D_801F89BC;
 
 void func_801A8054(Unkstruct_8011DB30 *a0)
 {
     RenderHead *v0;
 
-    *(Blk4_801A7358 *)&D_801F89B8 = D_801A01E8;
-    *(Blk4_801A7358 *)&D_801F89BC = *(Blk4_801A7358 *)&D_801B0388;
+    D_801F89B8 = D_801A01E8;
+    *(CVECTOR *)&D_801F89BC = D_801B0388;
 
     v0 = a0->unk20.h;
     v0->unk18.w.unk1A.s = 0;
@@ -5348,10 +5348,10 @@ extern void func_801A8494(Unkstruct_8011DB30 *a0);
 extern void func_800234E4(Poly12Obj *a0, s32 a1, s32 a2);
 extern void func_801292C8(u8 *a0);
 
-extern s32 D_801F89B8[];
+extern CVECTOR D_801F89B8;
 
 extern u8 D_801F89BC;
-extern u8 D_801B0388;
+extern CVECTOR D_801B0388;
 extern u8 D_801B0389;
 extern u8 D_801B038A;
 
@@ -5362,7 +5362,7 @@ void func_801A80C0(Unkstruct_8011DB30 *a0) {
 
     v0 = a0->unk2A.u + 8;
     a0->unk2A.u = v0;
-    func_800234E4((void *)D_801F89B8, 0x80, v0);
+    func_800234E4((void *)&D_801F89B8, 0x80, v0);
 
     if (a0->unk20.spr->head.unk18.w.unk18.s < 0x1E00) {
         if (a0->unk1C.s != 0) {
@@ -5387,7 +5387,7 @@ void func_801A80C0(Unkstruct_8011DB30 *a0) {
             a0->unk1C.s -= 1;
         } else {
             u8 *p = &D_801F89BC;
-            D_801F89BC -= (D_801B0388 >> 4);
+            D_801F89BC -= (D_801B0388.r >> 4);
             p[1] -= (D_801B0389 >> 4);
             p[2] -= (D_801B038A >> 4);
             if (D_801F89BC == 0) {
@@ -5403,15 +5403,15 @@ __asm__(".section .rodata\nD_801A0210:\n.word 0x00C0C0C0\n.section .text");  // 
 void func_801A8228(Unkstruct_8011DB30 *a0)
 {
 
-    extern struct packed_word D_801A0210;
-    extern s32 D_801F89FC;
-    extern u8 D_801F89F8[];
-    extern Blk4_801A7358 D_801A01E8;
+    extern CVECTOR D_801A0210;
+    extern CVECTOR D_801F89FC;
+    extern CVECTOR D_801F89F8;
+    extern CVECTOR D_801A01E8;
 
     RenderHead *v0;
 
-    *(Blk4_md_SC07_004_801A8228 *)&D_801F89F8 = D_801A0210;
-    *(Blk4_md_SC07_004_801A8228 *)&D_801F89FC = *(Blk4_md_SC07_004_801A8228 *)&(D_801A01E8);
+    D_801F89F8 = D_801A0210;
+    D_801F89FC = D_801A01E8;
 
     v0 = a0->unk20.h;
     v0->unk18.w.unk1A.s = 0;
@@ -6752,7 +6752,7 @@ void func_801AA210(Unkstruct_801202A0 *a0, MATRIX *a1, void *a2)
 
 
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
-extern Blk4_801A7358 D_801A01E8;
+extern CVECTOR D_801A01E8;
 extern Poly12Obj D_801F88B8[4];
 extern u8 D_801F88B9[];
 extern u8 D_801F88BA[];
@@ -6776,10 +6776,10 @@ void func_801AA2F8(void) {
 
     do {
         guess_BuildCircle12Points(p, 0x20);
-        ((u8 *)D_801F88B8)[idx] = c0;
+        (&D_801F88B8[0].c0.r)[idx] = c0;
         D_801F88B9[idx] = c1;
         D_801F88BA[idx] = c1;
-        *q = *(CVECTOR *)&D_801A01E8;
+        *q = D_801A01E8;
         q += sizeof(Poly12Obj) / sizeof(CVECTOR);
         c1 -= 0x40;
         c0 -= 0x30;
@@ -7023,7 +7023,7 @@ void func_801AA91C(s32 param_1, s32 param_2, s32 param_3)
 }
 
 
-void func_801AA9D4(Unkstruct_801202A0 *a0, SVECTOR *a1) {
+void func_801AA9D4(Unkstruct_801202A0 *a0, Unkstruct_801343C4 *a1) {
     extern u8 *func_8012913C(s32 a0);
 
 
@@ -7037,7 +7037,7 @@ void func_801AA9D4(Unkstruct_801202A0 *a0, SVECTOR *a1) {
         work->unk8.i.hi.u = a0->unk8.i.hi.u;
         work->unkC.i.hi.u = a0->unkC.i.hi.u;
         ptr = work->unk20.val;
-        { RenderHead *d = (RenderHead *)ptr; d->unk10.m = *(Unkstruct_801343C4 *)a1; }
+        { RenderHead *d = (RenderHead *)ptr; d->unk10.m = *a1; }
         work->unk30.i.lo.u = 5;
         work->unk30.i.hi.u = 1;
         work->unk34.val.u = 0x180F0F0;
@@ -7189,7 +7189,7 @@ void func_801AACD4(SVECTOR *a0, void *a1, u32 a2, s32 a3)
     sv.vz = -a2;
     RotTransSV((s32)&sv, (s32)&sv, &flag);
     func_801AADA8((s32)a0, (s32)&sv, a3);
-    *(SV_801AACD4 *)a0 = sv;
+    *a0 = sv;
 }
 
 
@@ -7515,8 +7515,8 @@ void func_801AB21C(s32 a0, s32 a1, s32 a2, s32 a3)
 /* §160a: lwl/lwr + swl/swr == emit_block_move on an ALIGN-1 4-byte struct. */
 
 
-extern Blk4_801A7358 *D_801B0358[];
-extern Blk4_801A7358 D_801F88F8;
+extern CVECTOR *D_801B0358[];
+extern CVECTOR D_801F88F8;
 extern u8 D_801F88F9;
 extern u8 D_801F88FA;
 
@@ -7529,7 +7529,7 @@ void func_801AB41C(Unkstruct_801202A0 *arg0)
 {
     s16 idx;
     s32 flag;
-    Blk4_801A7358 *a2;
+    CVECTOR *a2;
     u8 *src;
     Unkstruct_8011DB30 *v1;
 
@@ -7540,7 +7540,7 @@ void func_801AB41C(Unkstruct_801202A0 *arg0)
         D_801F88F8 = a2[1];
     } else {
         src = (u8 *)a2;
-        *(u8 *)&D_801F88F8 = src[4] >> 1;
+        D_801F88F8.r = src[4] >> 1;
         D_801F88F9 = src[5] >> 1;
         D_801F88FA = src[6] >> 1;
     }
@@ -7765,9 +7765,9 @@ extern void func_8001CA88(s32 a0, void *a1);
 extern void func_801A881C(Unkstruct_801202A0 *a0);
 
 extern Poly12Obj D_801F8978;
-extern Blk4_801AB8C0 D_801F897C;
-extern Blk4_801A7358 D_801A01E8;
-extern struct packed_word D_801A0214;
+extern CVECTOR D_801F897C;
+extern CVECTOR D_801A01E8;
+extern CVECTOR D_801A0214;
 
 /* §8 rodata island: D_801A0214 (0x00800000) lives only in this function's
  * migrated .s and has no INCLUDE_RODATA line in the TU; while the function
@@ -7790,7 +7790,7 @@ void func_801AB8C0(Unkstruct_801202A0 *s1)
     if (s1->unk70.s == 0) {
         s0 = &D_801F8978;
         guess_BuildCircle12Points(s0, 0x30);
-        s0->c0 = *(CVECTOR *)&D_801A0214;
+        s0->c0 = D_801A0214;
         D_801F897C = (D_801A01E8);
     }
 
@@ -8149,12 +8149,12 @@ extern s32 D_801B05F0[];
 extern u8 D_801B04A4[];
 
 void func_801AC150(Unkstruct_8011DB30 *a0) {
-    s32 s0;
+    DVECTOR *s0;
     Unkstruct_800B5BD8 *v1;
     u16 v2;
 
-    s0 = D_801B05F0[a0->unk2C.i.lo.s];
-    func_8001CC3C(a0->unk20.val, (s32)D_801B04A4, ((DVECTOR *)s0)->vx, ((DVECTOR *)s0)->vy);
+    s0 = (DVECTOR *)D_801B05F0[a0->unk2C.i.lo.s];
+    func_8001CC3C(a0->unk20.val, (s32)D_801B04A4, s0->vx, s0->vy);
     v1 = a0->unk20.spr;
     v1->head.unk24.b.unk27.s = 0x5A;
     a0->unk20.spr->head.unk18.w.unk18.s = 0x3000;
@@ -8727,13 +8727,13 @@ extern u8 D_801F8AB8[];
 extern u8 D_801F8AE8[];
 
 extern Poly12Obj D_801F8D18;
-extern struct packed_word D_801F8D1C;
+extern CVECTOR D_801F8D1C;
 extern s32 D_801F8D58;
-extern struct packed_word D_801F8D5C;
+extern CVECTOR D_801F8D5C;
 
 void func_801ACE5C(Unkstruct_801202A0 *a0) {
     /* §160a / §48-C2: align-1 4-byte block copy => lwl/lwr + swl/swr */
-    extern struct packed_word D_801A0218;
+    extern CVECTOR D_801A0218;
     extern CVECTOR D_801A021C;
     extern CVECTOR D_801A0220;
 
@@ -8770,9 +8770,9 @@ void func_801ACE5C(Unkstruct_801202A0 *a0) {
     if (s1 != 0) {
         p = &D_801F8D18;
         guess_BuildCircle12Points(p, 0x80);
-        p->c0 = *(CVECTOR *)&D_801A0218;
+        p->c0 = D_801A0218;
         a0->blkDC.f.extC.kSC07_004_801AD1E4.unkE0 = 0x20C;
-        *(CVECTOR *)&D_801F8D1C = D_801A021C;
+        D_801F8D1C = D_801A021C;
         guess_InitObjectKind6(s1, (s32)p);
         s1->head.unk2C.u = 0xC100;
         s1->head.unk4.s = 0x50000000;
@@ -8785,7 +8785,7 @@ void func_801ACE5C(Unkstruct_801202A0 *a0) {
         guess_BuildCircle12Points(p, 0x60);
         p->c0 = D_801A0220;
         a0->blkDC.f.extC.kSC07_004_801AD1E4.unkE4 = 0xC02;
-        *(CVECTOR *)&D_801F8D5C = D_801A021C;
+        D_801F8D5C = D_801A021C;
         guess_InitObjectKind6(s1, (s32)p);
         s1->head.unk2C.u = 0xC100;
         s1->head.unk4.s = 0x50000000;
@@ -8939,7 +8939,7 @@ INCLUDE_RODATA("asm/md_SC07_004/nonmatchings/md_SC07_004", D_801A0220);
 const CVECTOR D_801A0224 = {'@', '@', 0, 0};
 const CVECTOR D_801A0228 = {0xF0, 0x40, 0x20, 0};
 
-extern u8 D_801F8D98[];
+extern Poly12Obj D_801F8D98[4];
 extern CVECTOR D_801A021C;
 
 extern void guess_BuildCircle12Points(void *a0, unsigned short a1);
@@ -8956,7 +8956,7 @@ void func_801AD31C(Unkstruct_8011DB30 *s1)
     Unkstruct_800B5BD8 *sub;
 
     v0 = s1->unk2C.i.hi.u;
-    s0 = (Poly12Obj *)(D_801F8D98 + ((v0 & 3) << 6));
+    s0 = &D_801F8D98[v0 & 3];
     flags = v0 & 0xF00;
 
     switch (flags) {
@@ -9141,7 +9141,7 @@ void func_801AD700(Unkstruct_8011DB30 *a0)
    because the address escapes, gcc cannot prove the z field (offset 4)
    is dead even though it is never re-read here. */
 
-extern void func_801AD914(s32 arg0, SVECTOR *arg1, s32 arg2);
+extern void func_801AD914(s32 arg0, Unkstruct_801343C4 *arg1, s32 arg2);
 
 void func_801AD7EC(s32 a0) {
     /* register pins reproduce the target's density-priority regalloc order
@@ -9204,14 +9204,14 @@ extern VECTOR *ApplyMatrixLV(s32, s32, s32);
 
 /* 12-byte arg-block built at sp+0x10 for the ApplyMatrixLV call */
 
-void func_801AD914(s32 arg0, SVECTOR *arg1, s32 arg2) {
+void func_801AD914(s32 arg0, Unkstruct_801343C4 *arg1, s32 arg2) {
     Unkstruct_801202A0 *sp0;
     VECTOR sp10;
     Unkstruct_8001C9D0 *inner;
 
     sp0 = (void *)guess_SpawnActor(0x3A1, 1, arg0);
     if (sp0 != NULL) {
-        sp0->unk20.h->unk10.m = *(Unkstruct_801343C4 *)arg1;
+        sp0->unk20.h->unk10.m = *arg1;
         guess_UpdateActorModelMatrix((s32)sp0);
         sp10.vz = 0;
         sp10.vx = 0;
@@ -9739,7 +9739,7 @@ void func_801AE3A4(Unkstruct_801202A0 *arg0) {
 extern void func_801AD55C(Unkstruct_8011DB30 *a0);
 extern void func_801292C8(u8 *a0);
 
-extern u8 D_801F8D98[];
+extern Poly12Obj D_801F8D98[4];
 extern s32 D_801B07FC[];
 extern s32 D_801B0800[];
 
@@ -9749,7 +9749,7 @@ extern s32 D_801B0800[];
  * takes the unaligned-move path even between provably 4-aligned slots. */
 
 void func_801AE408(Unkstruct_8011DB30 *a0) {
-    Poly12Obj *s1 = &((Poly12Obj *)D_801F8D98)[a0->unk2C.i.hi.u & 3];
+    Poly12Obj *s1 = &D_801F8D98[a0->unk2C.i.hi.u & 3];
 
     if (a0->unk1C.s != 0) {
         /* §193-I: an aggregate local gets an 8-byte frame stride (ceil(size,8)),
@@ -9790,13 +9790,13 @@ void func_801AE408(Unkstruct_8011DB30 *a0) {
 extern void func_801AD55C(Unkstruct_8011DB30 *a0);
 extern void func_801292C8(u8 *a0);
 
-extern u8 D_801F8D98[];
+extern Poly12Obj D_801F8D98[4];
 extern s32 D_801B07FC[];
 extern s32 D_801B0800[];
 
 
 void func_801AE520(Unkstruct_8011DB30 *a0) {
-    Poly12Obj *s1 = (Poly12Obj *)(D_801F8D98 + ((a0->unk2C.i.hi.u & 3) << 6));
+    Poly12Obj *s1 = &D_801F8D98[a0->unk2C.i.hi.u & 3];
 
     if (a0->unk1C.s != 0) {
         CVECTOR tmp;
@@ -10157,7 +10157,7 @@ void func_801AEC38(Unkstruct_801AE990 *a0, Unkstruct_801AE734 *a1, s32 a2)
     u32 *pot;
     P_TAG *otp;
     POLY_G4 *pkt;
-    u8 *q;
+    P_TAG *q;
     s32 pz;
     s32 w1;
     s32 w2;
@@ -10264,15 +10264,15 @@ void func_801AEC38(Unkstruct_801AE990 *a0, Unkstruct_801AE734 *a1, s32 a2)
             pkt->b3 = a1->unk1C.b.b;
 
             otp = (P_TAG *)((u32 *)(pz * 4 + (u32)pot));
-            ((PTag_801AEC38 *)pkt)->addr = otp->addr;
+            setaddr(pkt, otp->addr);
             otp->addr = (u32)pkt;
 
             if (s3 & 0x40000000) {
-                q = D_800A5E60;
-                D_800A5E60 = q + 8;
-                q[3] = 1;
-                *(u32 *)(q + 4) = (((u32)s3 >> 23) & 0x60) | 0xE1000000;
-                ((PTag_801AEC38 *)q)->addr = otp->addr;
+                q = (P_TAG *)D_800A5E60;
+                D_800A5E60 = q + 1;
+                q->len = 1;
+                LOWU(q->r0) = (((u32)s3 >> 23) & 0x60) | 0xE1000000;
+                q->addr = otp->addr;
                 otp->addr = (u32)q;
             }
         }

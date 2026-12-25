@@ -191,8 +191,8 @@ void func_800CF180(void)
     {
         register s32 i __asm__("$2") = guess_g_DoubleBufferIndex;  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B tus9) wall:lreg-priority
         mFF = 0xFF000000;
-        *(u32 *)((s32)tb + i * 24) =
-            (*(u32 *)((s32)tb + i * 24) & mFF) |
+        LOWU(tb[i]) =
+            (LOWU(tb[i]) & mFF) |
             (*(u32 *)((s32)D_800AA60C + (i << 14)) & m24);
     }
 
@@ -207,8 +207,8 @@ void func_800CF180(void)
     {
         s32 i = guess_g_DoubleBufferIndex;
         tb = (Sprt24 *)((u32 *)D_800CF420);
-        *(u32 *)((s32)tb + i * 24) =
-            (*(u32 *)((s32)tb + i * 24) & mFF) |
+        LOWU(tb[i]) =
+            (LOWU(tb[i]) & mFF) |
             (*(u32 *)((s32)ab + (i << 14)) & m24);
     }
 

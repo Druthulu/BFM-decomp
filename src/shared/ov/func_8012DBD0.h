@@ -12,7 +12,7 @@ s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 iVar5;    /* $s1 (running max, then its square) */
     s32 iVar4;
     register s32 t __asm__("$2");          /* $v0: keep the loaded halfword in $v0 so abs copies $v0->$v1 */  // !FAKE: pin $2 — NEEDED DIFFERS (P36 rung B headers1) wall:cse-copy-merge
-    u32 uVar3;
+    s16 *uVar3;
     param_1 = arg0;
     param_2 = arg1;
     param_3 = arg2;
@@ -24,9 +24,9 @@ s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     if (param_1->unk58.u == 0) {
         iVar5 = 0x80;
     } else {
-        uVar3 = param_1->unk58.u & 0xfffffff;
-        t = (s32)*(s16 *)(uVar3 + 4);
-        iVar4 = (s32)*(s16 *)(uVar3 + 6);
+        uVar3 = (s16 *)(param_1->unk58.u & 0xfffffff);
+        t = uVar3[2];
+        iVar4 = uVar3[3];
         iVar5 = t;
         if (t < 0) {
             iVar5 = -iVar5;
@@ -38,7 +38,7 @@ s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (iVar5 < iVar4) {
             iVar5 = iVar4;
         }
-        t = (s32)*(s16 *)(uVar3 + 8);
+        t = uVar3[4];
         iVar4 = t;
         if (t < 0) {
             iVar4 = -iVar4;
@@ -46,7 +46,7 @@ s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (iVar5 < iVar4) {
             iVar5 = iVar4;
         }
-        t = (s32)*(s16 *)(uVar3 + 10);
+        t = uVar3[5];
         iVar4 = t;
         if (t < 0) {
             iVar4 = -iVar4;
@@ -54,7 +54,7 @@ s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (iVar5 < iVar4) {
             iVar5 = iVar4;
         }
-        t = (s32)*(s16 *)(uVar3 + 0xc);
+        t = uVar3[6];
         iVar4 = t;
         if (t < 0) {
             iVar4 = -iVar4;
@@ -62,7 +62,7 @@ s32 func_8012DBD0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
         if (iVar5 < iVar4) {
             iVar5 = iVar4;
         }
-        t = (s32)*(s16 *)(uVar3 + 0xe);
+        t = uVar3[7];
         iVar4 = t;
         if (t < 0) {
             iVar4 = -iVar4;

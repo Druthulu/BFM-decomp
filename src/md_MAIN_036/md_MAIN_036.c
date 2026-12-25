@@ -80,7 +80,7 @@ void func_800CAFD4(Ent_80164930_80164930 *arg0) {
 }
 
 
-void func_800CB030(Unkstruct_80126B58 *param_1) {
+void func_800CB030(Ent_80164930_80164930 *param_1) {
     extern Unkstruct_8001C9D0 *func_8014659C(void);
     extern void guess_InitModelObjectKind3(Unkstruct_8001C9D0 *a0, void *a1);
     extern void guess_TransformPosByObjMatrix(Unkstruct_80126B58 *a0, HiLo32 *a1);
@@ -90,21 +90,21 @@ void func_800CB030(Unkstruct_80126B58 *param_1) {
     extern u8 D_800CBFA0[];
     extern s32 D_800CC12C;
     extern void (*D_800CC130[])(void);
-    s32 obj;
+    Unkstruct_80126B58 *obj;
     Unkstruct_8001C9D0 *p;
 
-    obj = LOW(param_1->unk4C);
+    obj = param_1->unk4C.p;
     p = ((s32 (*)(void))func_8014659C)();
-    param_1->unk20.m = p;
+    param_1->unk20.p = p;
 
     if (p != 0) {
-        guess_InitModelObjectKind3((void *)p, (void *)((s32)&D_800CBFA0 + param_1->unk50 * 12));
+        guess_InitModelObjectKind3((void *)p, (void *)((s32)&D_800CBFA0 + param_1->f50.val * 12));
         p->head.unk4.u |= 0x08000000;
         guess_TransformPosByObjMatrix(obj, (u8 *)param_1 + 4);
         param_1->unk60.u = param_1->unk8.i.hi.u;
         param_1->unk8.i.hi.s = param_1->unk8.i.hi.u - 0x200;
-        param_1->unk58 = 0;
-        if (param_1->unk50 == 0) {
+        param_1->unk58.w.unk58 = 0;
+        if (param_1->f50.val == 0) {
             guess_SetWaitTimer_2((s32 *)param_1, 0);
             D_800CC130[0] = 0;
         }

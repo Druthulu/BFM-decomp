@@ -434,12 +434,12 @@ void func_800CD404(Ent_80164930_80164930 *a0) {
         s0->head.unk18.w.unk1A.u = 0;
         {
             MATRIX *dstp;
-            s32 srcp;
+            Unkstruct_800B5BD8 *srcp;
             dstp = (MATRIX *)((a0->f50.val << 5) + (s32)&D_800CD964);
             s0->unk34.s = (s32)dstp;
-            srcp = ((Unkstruct_80126B58 *)a0->unk4C.val)->unk20.val;
-            srcp = *(s32 *)(srcp + 0x34);
-            *dstp = *(MATRIX *)srcp;
+            srcp = a0->unk4C.e->unk20.s;
+
+            *dstp = *srcp->unk34.mat;
         }
         a0->unk4.i.hi.s = s2->unk4.i.hi.u;
         v = s2->unk8.i.hi.u;

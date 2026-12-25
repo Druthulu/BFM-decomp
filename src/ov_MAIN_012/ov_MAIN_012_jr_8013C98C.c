@@ -269,7 +269,7 @@ extern void RotMatrixYXZ(void *m, void *p);
 extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void func_8004978C(s16 *a0, void *a1);
 extern void func_8012B414(Unkstruct_801202A0 *a0);
-extern Mat32 D_800AE620;
+extern MATRIX D_800AE620;
 extern void RotMatrixX(int r, void *m);
 extern void RotMatrixY(int r, void *m);
 extern void RotMatrixZ(int r, void *m);
@@ -1766,7 +1766,7 @@ void func_8013E6AC(void) {
     guess_g_MenuPanel = 0;
     D_80115124 = D_80078EC0;
     for (i = 0; i < 8; i++) {
-        *(s16 *)((char *)&guess_g_MenuPanelCursors + (i << 1)) = 0;
+        LOH(guess_g_MenuPanelCursors[i << 1]) = 0;
         guess_g_MenuPanelScrollTops[i] = 0;
     }
     if (!((u32)guess_GetStoryProgress() < 5 || currentLocationId == 0x302A || currentLocationId == 0x3073)) {

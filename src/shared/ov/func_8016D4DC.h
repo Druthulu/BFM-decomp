@@ -8,19 +8,19 @@ extern void func_8016C74C(Unkstruct_8011D030 *a0, SVECTOR *a1, s32 a2, s32 a3, s
 extern void guess_AddVelocityToPos_4(void *a0);
 void func_8016D4DC(Unkstruct_8011D030 *a0) {
     s16 d[20];
-    s32 a1 = a0->unk34.val;
+    Unkstruct_801202A0 *a1 = a0->unk34.act;
     s32 dist;
     s32 idx;
-    if (*(u16 *)a1 != 1) {
+    if (a1->unk0 != 1) {
         a0->unk2.s = 3;
         a0->unk34.val = (s32)&guess_g_PlayerActor;
         a0->unk1C.s = 0x40;
         func_8016C83C(a0);
         return;
     }
-    d[0] = *(u16 *)(a1 + 6) - a0->unk4.i.hi.u;
-    d[1] = *(u16 *)(a1 + 0xA) - a0->unk8.i.hi.u;
-    d[2] = *(u16 *)(a1 + 0xE) - a0->unkC.i.hi.u;
+    d[0] = a1->unk4.i.hi.u - a0->unk4.i.hi.u;
+    d[1] = a1->unk8.i.hi.u - a0->unk8.i.hi.u;
+    d[2] = a1->unkC.i.hi.u - a0->unkC.i.hi.u;
     dist = VectorNormalSS(d, d);
     if (dist < 0x510) {
         func_8016CF04(a0, 2);

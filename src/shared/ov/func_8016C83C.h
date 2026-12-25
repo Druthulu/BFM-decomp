@@ -4,7 +4,7 @@ extern s32 VectorNormalSS(void *a0, void *a1);
 extern void guess_AddVelocityToPos_4(void *a0);
 void func_8016C83C(Unkstruct_8011D030 *a0) {
     s16 d[20];
-    s32 a1 = a0->unk34.val;
+    Unkstruct_801202A0 *a1 = a0->unk34.act;
     s32 v0 = a0->unk1C.s - 1;
     s32 dist;
     a0->unk1C.s = v0;
@@ -13,9 +13,9 @@ void func_8016C83C(Unkstruct_8011D030 *a0) {
         func_8016CF04(a0, 2);
         return;
     }
-    d[0] = *(u16 *)(a1 + 6) - a0->unk4.i.hi.u;
-    d[1] = *(u16 *)(a1 + 0xA) - a0->unk8.i.hi.u;
-    d[2] = *(u16 *)(a1 + 0xE) - a0->unkC.i.hi.u;
+    d[0] = a1->unk4.i.hi.u - a0->unk4.i.hi.u;
+    d[1] = a1->unk8.i.hi.u - a0->unk8.i.hi.u;
+    d[2] = a1->unkC.i.hi.u - a0->unkC.i.hi.u;
     dist = VectorNormalSS(d, d);
     if (dist < 0x790) {
         a0->unk2.s = 4;

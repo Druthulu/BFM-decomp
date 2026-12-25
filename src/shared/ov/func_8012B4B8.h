@@ -1,6 +1,6 @@
 /* func_8012B4B8 — shared body (overlay slot 0x80128158, h_exact fe8e0984). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
-extern Mat32 D_800AE620;
+extern MATRIX D_800AE620;
 extern void RotMatrixX(int r, void *m);
 extern void RotMatrixY(int r, void *m);
 extern void RotMatrixZ(int r, void *m);

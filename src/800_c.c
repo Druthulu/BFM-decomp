@@ -2041,7 +2041,7 @@ int func_8003775C(void) {
 extern u8      D_8006AEF4;
 extern u8      D_800762A0[];
 extern s32     D_8007623C;
-extern s32     gD_80076228 __asm__("D_80076228");
+extern s32    *gD_80076228 __asm__("D_80076228");
 extern s32     gD_80076238 __asm__("D_80076238");
 extern Slot16 D_80076240[];
 extern u16     hD_80076240 __asm__("D_80076240");
@@ -2078,16 +2078,16 @@ void func_800377D8(u8 arg0) {
     switch (gD_80076243) {
     case 1:
         if (func_80043994((void *)gD_80076228, 0x200) == 0) goto err;
-        if (sD_80076240 == 0 && *(s32 *)gD_80076228 != 0x7671732E) {
+        if (sD_80076240 == 0 && *gD_80076228 != 0x7671732E) {
             D_80076298 = 1;
             D_80076250[gD_80076294 * 16] = 2;
             goto err;
         }
         pCnt = &hD_80076240;
-        nxt = gD_80076228;
+        nxt = (s32)gD_80076228;
         nxt += 0x800;
         (*pCnt)++;
-        gD_80076228 = nxt;
+        gD_80076228 = (s32 *)nxt;
         if ((s16)*pCnt != 0xE) {
             return;
         }
@@ -2119,7 +2119,7 @@ void func_800377D8(u8 arg0) {
 
     case 2:
         if (func_80043994((void *)gD_80076228, 0x200) == 0) goto err;
-        gD_80076228 = gD_80076228 + 0x800;
+        gD_80076228 = gD_80076228 + 0x200;
         hD_80076240 = hD_80076240 + 1;
         if ((s16)hD_80076240 != 7) {
             return;
@@ -2141,7 +2141,7 @@ void func_800377D8(u8 arg0) {
             if (func_8003C4F0(0) == 0) goto err;
         }
         if (((s32 (*)(s32))func_8003C498)(gD_80076238) == 0) goto err;
-        ptr = gD_80076228;
+        ptr = (Unkstruct_80076228 *)gD_80076228;
         if (sD_80076240 == ptr[-1].id) {
             SpuWrite(ptr, ptr[-1].size);
             gD_80076242 = 1;
@@ -2297,7 +2297,7 @@ void func_80037EA0(void)
         p = &D_800C6E2E[i * 0x60];
         if (p[-4] != 0 && p[-1] == 0 && p[0] != 0) {
             func_8003D3B4(i, 8);
-            *(u32 *)(p - 0x4A) &= ~0x60000;
+            ((Unkstruct_80037F3C *)(p - 0x5E))->attr.unk4 &= ~0x60000;
             p[0] = 0;
         }
     }
@@ -2355,7 +2355,7 @@ void func_80037FC4(void)
         p = &D_800C6E2E[i * 0x60];
         if (p[-4] != 0 && p[-1] == 0 && p[0] != 0) {
             func_8003D3B4(i, 8);
-            *(u32 *)(p - 0x4A) &= ~0x60000;
+            ((Unkstruct_80037F3C *)(p - 0x5E))->attr.unk4 &= ~0x60000;
             p[0] = 0;
         }
     }
@@ -2726,7 +2726,7 @@ s32 func_800387C0(Unkstruct_80039C70 *arg0) {
 
 void func_80038838(Unkstruct_80039C70 *arg0)
 {
-    unsigned char *a3;
+    Unkstruct_80039C70_2 *a3;
     unsigned char *v1;
     unsigned char *v0;
     int a2;
@@ -2735,19 +2735,19 @@ void func_80038838(Unkstruct_80039C70 *arg0)
     int const2;
     int const3;
 
-    a3 = (unsigned char *)arg0 + 0x1A;
+    a3 = arg0->chan;
     a2 = 0;
     const1 = 0x40;
     const2 = 0x7F;
 
     do {
-        v1 = a3 + 0x9;
+        v1 = a3->unk9;
         v0_c = 0xF;
-        a3[0x0] = a2;
-        ((Unkstruct_80039C70_2 *)a3)->unk2 = const1;
-        a3[0x4] = const1;
-        a3[0x7] = 0;
-        a3[0x1] = const2;
+        a3->unk0 = a2;
+        a3->unk2 = const1;
+        a3->unk4 = const1;
+        ((u8 *)&a3->unk6)[1] = 0;
+        a3->unk1 = const2;
 
         do {
             v1[0x0] = 0;
@@ -2756,15 +2756,15 @@ void func_80038838(Unkstruct_80039C70 *arg0)
         } while (v0_c >= 0);
 
         a2++;
-        a3 += 0x1A;
+        a3++;
     } while (a2 < 0x10);
 
     a2 = 0;
     const3 = 0x4000;
     do {
-        v0 = (unsigned char *)arg0 + a2 * 8;
-        ((Unkstruct_80039C70 *)v0)->unk12.act = 0;
-        ((Unkstruct_80039C70 *)v0)->unk12.cur = const3;
+
+        (&arg0->unk12)[a2].act = 0;
+        (&arg0->unk12)[a2].cur = const3;
         a2++;
     } while (a2 <= 0);
 
@@ -2837,9 +2837,9 @@ void func_80038958(void) {
                 rec->unk5B = 0;
                 if (b != 0) {
                     h = rec->unk6;
-                    p = ((u8 *)rec->unk50);
-                    off = h * 26;
-                    *(u8 *)(p + off + a1 + 0x23) = 0;
+
+
+                    rec->unk50->chan[h].unk9[a1] = 0;
                     rec->unk5A = 0;
                 }
             }
@@ -3774,7 +3774,7 @@ void func_80039C70(Unkstruct_80039C70 *arg0, s16 arg1, s16 arg2) {
         case 0x19:
             break;
         }
-        *(u8 *)((u8 *)rec + 0x7) &= 0xFC;
+        ((u8 *)&rec->unk6)[1] &= 0xFC;
     }
 }
 

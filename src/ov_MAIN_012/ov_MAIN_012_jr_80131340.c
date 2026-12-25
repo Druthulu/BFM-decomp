@@ -270,7 +270,7 @@ extern void RotMatrixYXZ(void *m, void *p);
 extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void func_8004978C(s16 *a0, void *a1);
 extern void func_8012B414(Unkstruct_801202A0 *a0);
-extern Mat32 D_800AE620;
+extern MATRIX D_800AE620;
 extern void RotMatrixX(int r, void *m);
 extern void RotMatrixY(int r, void *m);
 extern void RotMatrixZ(int r, void *m);
@@ -2199,7 +2199,7 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
     az = p2[2]; pb0->vz = az; bz = p1[2]; pac->vz = bz; pb8->vz = az - bz;
 
     a1v = pac->vx; a2v = pac->vz; d94 = D_80184120;
-    ((H16 *)&D_80184130)->h = 0;
+    D_80184130 = 0;
     if (func_80134A74(arg0, a1v, a2v, d94)) {
         pb4 = D_8017E918;
         p2[0] = pb4->vx;

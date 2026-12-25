@@ -63,7 +63,7 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
     extern s16 D_8018F924;
     extern s16 D_8018F928;
     extern s32 D_8018F930;
-    extern s32 D_8018F934;
+    extern SVECTOR D_8018F934;
     extern s32 D_8018F944;
     extern s16 D_8018F948;
     extern s16 D_8018F94C;

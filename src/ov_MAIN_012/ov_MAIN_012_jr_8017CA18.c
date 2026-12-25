@@ -271,7 +271,7 @@ extern void RotMatrixYXZ(void *m, void *p);
 extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void func_8004978C(s16 *a0, void *a1);
 extern void func_8012B414(Unkstruct_801202A0 *a0);
-extern Mat32 D_800AE620;
+extern MATRIX D_800AE620;
 extern void RotMatrixX(int r, void *m);
 extern void RotMatrixY(int r, void *m);
 extern void RotMatrixZ(int r, void *m);
@@ -3693,9 +3693,9 @@ void func_8017CA18(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
  *     (`register s32 dim3 __asm__("$16")`) because nothing separates it from
  *     its uses.  Same shape as the matched sibling func_8013FAF8 (ov_SC06_008),
  *     which also needed a pin for exactly this call pair.
- *  2) `bp = sp18;` exists only to fix the ORDER of the two loop-1 preheader
+ *  2) `bp = &b;` exists only to fix the ORDER of the two loop-1 preheader
  *     insns.  loop.c emits hoisted invariants in body order; writing the
- *     sp18-relative store address as an explicit pointer makes `addiu $s5,$sp,0x18`
+ *     b-relative store address as an explicit pointer makes `addiu $s5,$sp,0x18`
  *     the FIRST movable, so the `dim` copy lands after it (as in the target).
  *  3) The `do { } while (0)` around the loop-1 call is a REGISTER-ALLOCATION
  *     lever, not dead syntax.  flow.c weights REG_N_REFS by loop_depth; the
@@ -3720,8 +3720,8 @@ extern u32 *func_800D29F8(s32, s32, void *, s16, s32);
 extern s32 func_8017CEB8(s32 *, s16, s16, s16, s32 *);
 
 s32 func_8017CBC8(s32 ot, Unkstruct_8017C120 *s, s16 c) {
-    u8  sp18[72];
-    s32 sp60[5];
+    struct { u8 text[72]; s32 poly[5]; } b, *bp; /* one record: the loop reaches the quad at +0x48 through the pointer to the text */
+
     s32 sp78[8];
     s16 flag;
     s32 dim;
@@ -3731,7 +3731,7 @@ s32 func_8017CBC8(s32 ot, Unkstruct_8017C120 *s, s16 c) {
     s16 i;
     s16 k;
     s32 *p;
-    u8 *bp;
+
     s16 *q;
     s32 r;
     s32 mode;
@@ -3744,25 +3744,25 @@ s32 func_8017CBC8(s32 ot, Unkstruct_8017C120 *s, s16 c) {
 
     t = s->unk14.v0.unk14;
     if (t < 0) {
-        guess_SjisToGlyphCodes((u8 *)t, sp18);
-        ot = func_800D2650(ot, sp18, s->unk10, s->unk12, 1,
+        guess_SjisToGlyphCodes((u8 *)t, b.text);
+        ot = func_800D2650(ot, b.text, s->unk10, s->unk12, 1,
                            flag ? 0x585858 : 0x808080);
     } else {
         p = D_801826EC[t];
         for (k = 0; k < D_80182774[s->unk14.v0.unk14]; k++) {
-            bp = sp18;
+            bp = &b;
             dim = flag;
             for (i = 0; i < 5; i++) {
                 if (i == 0) {
-                    sp60[0] = (LOH(p[0]) + s->unk10) & 0xFFFF |
+                    b.poly[0] = (LOH(p[0]) + s->unk10) & 0xFFFF |
                               ((HIH(p[0]) + s->unk12) << 16);
                 } else {
-                    *(s32 *)(bp + 0x48 + i * 4) = p[i];
+                    bp->poly[i] = p[i];
                 }
             }
             mode = dim ? 3 : 2;
             do {
-                ot = func_800D27DC(mode, ot, sp60, 1, 0);
+                ot = func_800D27DC(mode, ot, b.poly, 1, 0);
             } while (0);
             p += 5;
         }
@@ -3777,11 +3777,11 @@ s32 func_8017CBC8(s32 ot, Unkstruct_8017C120 *s, s16 c) {
             break;
         }
         if (r < 0) {
-            guess_SjisToGlyphCodes((u8 *)r, sp18);
+            guess_SjisToGlyphCodes((u8 *)r, b.text);
             if (dim2 != 0) {
                 sp78[0] = 0x585858;
             }
-            ot = func_800D2650(ot, sp18, q[0], q[1], 1, sp78[0]);
+            ot = func_800D2650(ot, b.text, q[0], q[1], 1, sp78[0]);
         } else {
             p = D_801826EC[r];
             *p = (u16)q[0] | (q[1] << 16);

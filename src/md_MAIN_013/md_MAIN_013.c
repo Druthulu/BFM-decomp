@@ -371,8 +371,8 @@ void func_800CB6E4(Unkstruct_8011D030 *arg0) {
     if (arg0->unk30.val.s == a0->unk36.s) {
         s16 var;
         if (a0->unk58.s < 0) {
-            u8 *p = (u8 *)(a0->unk58.s & (s32)0x8FFFFFFF);
-            var = ((((DVECTOR *)p)[2].vx + ((DVECTOR *)p)[2].vy) >> 1) - 0x10;
+            DVECTOR *p = (DVECTOR *)(a0->unk58.s & (s32)0x8FFFFFFF);
+            var = ((p[2].vx + p[2].vy) >> 1) - 0x10;
         } else {
             var = -0x30;
         }

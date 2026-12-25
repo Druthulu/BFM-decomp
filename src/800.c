@@ -2404,13 +2404,13 @@ void func_80015B6C(s32 x, s32 y, s32 w_, s32 h_, u8 c1, u8 c2, u8 c3, u8 c4, u8 
     g = (POLY_G4 *)func_80010A08(0x34);
     mFF = 0xFF000000;
 
-    ((P_TAG *)g)->len = 1;
-    ((DRM *)g)->code0 = 0xE1000000;
+    setlen(g, 1);
+    LOWU(g->r0) = 0xE1000000;
     g->tag = (g->tag & mFF) | (otp[0xFFF] & 0xFFFFFF);
     otp[0xFFF] = (otp[0xFFF] & mFF) | ((u32)g & 0xFFFFFF);
 
     g = (POLY_G4 *)((DRM *)g + 1);
-    ((P_TAG *)g)->len = 8;
+    setlen(g, 8);
     vx = x;
     g->code = 0x38;
     __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B tus9) wall:sched1-order
@@ -2439,8 +2439,8 @@ void func_80015B6C(s32 x, s32 y, s32 w_, s32 h_, u8 c1, u8 c2, u8 c3, u8 c4, u8 
     otp[0xFFF] = (otp[0xFFF] & mFF) | pmask;
 
     g++;
-    ((P_TAG *)g)->len = 1;
-    ((DRM *)g)->code0 = tag2;
+    setlen(g, 1);
+    LOWU(g->r0) = tag2;
     g->tag = (g->tag & mFF) | (otp[0xFFF] & 0xFFFFFF);
     otp[0xFFF] = (otp[0xFFF] & mFF) | ((u32)g & 0xFFFFFF);
 }
@@ -2793,7 +2793,7 @@ void func_80015F04(s32 a0, s32 a1, s32 a2, s32 a3, u8 arg4, u8 arg5, u8 arg6, u1
         m24 = 0x00FFFFFF;
         mFF = 0xFF000000;
         p->unk0.v1.unk0 = (p->unk0.v1.unk0 & mFF) |
-                    (*(u32 *)(i4 + ((s32)aOrderingTables[base->unkA3D2].unk4.v0.org)) & m24);
+                    (aOrderingTables[base->unkA3D2].unk4.v1.unk0[i4 >> 2] & m24);
         ob = ((s32)aOrderingTables[base->unkA3D2].unk4.v0.org);
         otp = (u32 *)(i4 + ob);
         *otp = (*otp & mFF) | ((u32)p & m24);
@@ -2907,7 +2907,7 @@ void func_80016224(s32 a0, s32 a1)
         register s32 i4 __asm__("$6") = idx * 4;  // !FAKE: pin $6 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
         register u32 pv __asm__("$4"); u32 *otp;  // !FAKE: pin $4 — NEEDED DIFFERS (P36 rung B tus9) wall:cse-copy-merge
         pv = p->tag;
-        LOWU(p->tag) = (pv & mFF) | (*(u32 *)(i4 + D_800A651C[guess_g_DoubleBufferIndex].a) & m24);
+        LOWU(p->tag) = (pv & mFF) | (((u32 *)D_800A651C[guess_g_DoubleBufferIndex].a)[i4 >> 2] & m24);
         otp = (u32 *)(i4 + D_800A651C[guess_g_DoubleBufferIndex].a);
         *otp = (*otp & mFF) | ((u32)p & m24);
         func_80016638(&guess_g_OrderingTables[guess_g_DoubleBufferIndex * 20], idx, 2);
@@ -4377,7 +4377,7 @@ extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_
 void func_80018094(void *a0, s32 a1, u32 a2_p) {
     s32 a2 = (s32)a2_p;
     extern GsOT aOrderingTables[] __asm__("guess_g_OrderingTables");
-    void *p2;
+    void *p2; P_TAG *p = a0;
     s32 sz;
     s32 tp;
 
@@ -4389,7 +4389,7 @@ void func_80018094(void *a0, s32 a1, u32 a2_p) {
     AddPrim(((s32)aOrderingTables[guess_g_DoubleBufferIndex].unk4.v0.org) + sz * 4, a0);
 
     if (a2 & 0x40000000) {
-        ((P_TAG *)a0)->code = ((P_TAG *)a0)->code | 2;
+        p->code = p->code | 2;
         p2 = func_80010A08(0xC);
         tp = GetTPage(2, ((u32)a2 >> 28) & 3, 0x280, 0);
         func_8005A600((s32)p2, 0, 0, (u16)tp, 0);
@@ -4402,12 +4402,12 @@ void func_80018194(void *arg0, s32 arg1, u32 arg2)
     extern s32 AddPrim(s32, void *);
     extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern OtPair_800A651C D_800A651C[];
-    void *a3;
+    DRM *a3;
     s32 sz;
 
-    a3 = arg0;
+    a3 = (DRM *)arg0;
     if (arg2 & 0x40000000) {
-        ((DRM *)a3)->code0 |= 0x02000000;
+        a3->code0 |= 0x02000000;
     }
 
     sz = arg1;
@@ -5278,7 +5278,7 @@ extern s32 D_800AE834[][2];       /* cdFileLocTable + 4 (the size field) */
 /* LIST.CD staging buffer @0x80180000 (== listCdBuffer). The original source used the
  * raw address, not the symbol: every reference is a bare `lui reg,0x8018` (one insn),
  * which is what a literal produces (`&listCdBuffer` would emit lui+addiu). */
-#define LIST_BUF 0x80180000
+#define LIST_BUF ((Unkstruct_80180CD4 *)0x80180000)
 
 void func_800193B8(s32 arg0) {
     CdlLOC loc;
@@ -5332,19 +5332,19 @@ void func_800193B8(s32 arg0) {
 
     arg0 += 1;
     q = &D_80062C38;
-    CdIntToPos(arg0 + ((Unkstruct_80180CD4 *)LIST_BUF)[0].unk0, (CdlLOC *)q);
+    CdIntToPos(arg0 + LIST_BUF[0].unk0, (CdlLOC *)q);
     r = q + 0x60;
-    CdIntToPos(arg0 + ((Unkstruct_80180CD4 *)LIST_BUF)[1].unk0, (CdlLOC *)(q + 0x30));
+    CdIntToPos(arg0 + LIST_BUF[1].unk0, (CdlLOC *)(q + 0x30));
     do {
         pp = (CdlLOC *)r;
         r += 0x30;
         i++;
-        CdIntToPos(arg0 + ((Unkstruct_80180CD4 *)LIST_BUF)[2].unk0, pp);
+        CdIntToPos(arg0 + LIST_BUF[2].unk0, pp);
     } while (i < 9);
 
     q = &D_80062DE8;
-    CdIntToPos(arg0 + ((Unkstruct_80180CD4 *)LIST_BUF)[3].unk0, (CdlLOC *)q);
-    CdIntToPos(arg0 + ((Unkstruct_80180CD4 *)LIST_BUF)[4].unk0, (CdlLOC *)(q + 0x210));
+    CdIntToPos(arg0 + LIST_BUF[3].unk0, (CdlLOC *)q);
+    CdIntToPos(arg0 + LIST_BUF[4].unk0, (CdlLOC *)(q + 0x210));
 
     do {
         rdy = CdReadRequest((int *)&D_80062C38, (void *)LIST_BUF, 0xE40, 0);
@@ -5516,7 +5516,7 @@ extern s32 D_800AE834[][2];       /* cdFileLocTable + 4 (the size field)        
  * {startOffset; size}.  The original source used the raw address, not the symbol:
  * every reference in the target is a bare `lui reg,0x8018` (one instruction), which is
  * what a literal produces — `&listCdBuffer` would emit lui+addiu.  */
-#define LIST_BUF 0x80180000
+#define LIST_BUF ((Unkstruct_80180CD4 *)0x80180000)
 
 /* File-loader directory resolver (0x8001971C).
  *   1. probe \DEBUG.BIN;1 (up to 16 tries) -> debugBinPresent
@@ -6024,7 +6024,7 @@ void CdReadStateMachine(s32 pauseAfterSeek) {
     s32 *dp;
     s32 *sp7;
     s32 *sp9;
-    u8 *p;
+    s32 *p;
     u8 *q;
     u8 *p2;
     void **p3;
@@ -6039,14 +6039,14 @@ void CdReadStateMachine(s32 pauseAfterSeek) {
 
     switch (cdReq_state) {
     case 0:
-        p = (u8 *)&cdReq_retry;
-        *(s32 *)p = 0;
+        p = &cdReq_retry;
+        *p = 0;
         D_800AE71C = 0;
         D_800AE70C = 0;
-        q = p - 0x10;
+        q = (u8 *)(p - 4);
         *q = 0xA0;
-        func_800435CC(0xE, q, p - 0x18);
-        if ((p[-0x18] & 0x10) != 0) {
+        func_800435CC(0xE, q, (u8 *)(p - 6));
+        if ((LOBU(p[-6]) & 0x10) != 0) {
         setStateNine:
             cdReq_state = 9;
             break;
@@ -6133,7 +6133,7 @@ void CdReadStateMachine(s32 pauseAfterSeek) {
         p3 = &cdReq_savedReadyCB;
         *p3 = CdReadyCallback(CdReadSectorReadyCB);
         func_800435CC(6, 0, (u8 *)(p3 + 1));
-        if ((*(u8 *)(p3 + 1) & 0x10) != 0) {
+        if ((LOBU(p3[1]) & 0x10) != 0) {
             goto setStateNine;
         }
         cdReq_retry = 0;
@@ -6673,7 +6673,7 @@ void CdReadSectorReadyCB(u8 reason) {
         case 2:
             if (p->busy != 0) goto phaseDone;
             p->phase = 3;
-            dst = *(s32 *)(p->count * 8 + p->list + 4);
+            dst = ((Unkstruct_80180CD4 *)(p->count * 8 + p->list))->unk4;
             tmp = D_80079A7C - 0x7FD;
             p->words = (u32)tmp >> 2;
             p->sink = dst;
@@ -6681,7 +6681,7 @@ void CdReadSectorReadyCB(u8 reason) {
         case 3:
             if (p->busy != 0) goto phaseDone;
             do {
-                res = func_8002FB08(*(s32 *)(p->count * 8 + p->list));
+                res = func_8002FB08(((Unkstruct_80180CD4 *)(p->count * 8 + p->list))->unk0);
             } while (res == 0);
             p->phase = 4;
             p->words = D_80079A7C - 0x800;
@@ -7884,7 +7884,7 @@ void func_8001BC6C(s32 a0, s32 a1)
 {
     short *p1 = (short *)a0;
     Sprt24 *p;
-    u32 *ot;
+    PrimTag *ot;
     u32 color;
     short f0;
     u32 tag;
@@ -7923,7 +7923,7 @@ void func_8001BC6C(s32 a0, s32 a1)
     c2 = c | tag;
     color = c2 | a1;
     idx = guess_g_DoubleBufferIndex << 14;
-    ot = (u32 *)(idx + (u32)D_800A6610);
+    ot = (PrimTag *)(idx + (u32)D_800A6610);
 
     if (t0 >= 0x80) {
         t0 -= 0x80;
@@ -7936,10 +7936,10 @@ void func_8001BC6C(s32 a0, s32 a1)
     LOWU(p->r0) = color;
     LOWU(p->x0) = ((u32)y1 << 16) | (u32)x1;
     LOWU(p->u0) = (u32)(((s32)((u32)f1 << 16) >> 8) | (s32)t0);
-    *(u32 *)((u8 *)p + 0x14) = ((u32)f3 << 16) | (u32)f2;
-    ((PTag_8001BC6C *)p)->b.addr = ((PTag_8001BC6C *)(ot + 1))->b.addr;
+    LOWU(p->w) = ((u32)f3 << 16) | (u32)f2;
+    setaddr(p, ot[1].b.addr);
     D_800A5E60 = (u8 *)p + 0x18;
-    ((PTag_8001BC6C *)(ot + 1))->b.addr = (u32)p;
+    ot[1].b.addr = (u32)p;
 }
 
 extern s32 CdQueueBusy(void);
@@ -9087,7 +9087,7 @@ void func_8001D3FC(Unkstruct_800B5BD8 *arg0)
             cur->b0 = arg0->head.unk24.b.unk26;
             func_8001D8C4(arg0, rec, cur);
 
-            ((PTag_8001D3FC *)cur)->b.addr = slot->b.addr;
+            setaddr(cur, slot->b.addr);
             slot->b.addr = (u32)cur;
             rec += 1;
         } while ((id & 0xFF) != 0xFF);
@@ -9235,7 +9235,7 @@ void func_8001DA34(Unkstruct_800B5BD8 *param_1)
     s32 flag;
 
     RecDA34 *rec;
-    u8 *prim;
+    POLY_FT4 *prim;
     MtxDA34 *src;
     s16 *pa;
     s16 *pb;
@@ -9295,7 +9295,7 @@ void func_8001DA34(Unkstruct_800B5BD8 *param_1)
 
     tp7 = mode << 7;
     do {
-        prim = D_800A5E60;
+        prim = (POLY_FT4 *)D_800A5E60;
         id = rec->unk0.v0.unk0.v0.id;
         dxv = rec->unk4.v0.dx.s;
         __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P37 S+A t5_main_S1) wall:dbr-delay-fill
@@ -9304,30 +9304,30 @@ void func_8001DA34(Unkstruct_800B5BD8 *param_1)
         sx = x;
         y = param_1->head.unk28.w.unk2A.u + rec->unk4.v0.dy;
         sy = y;
-        D_800A5E60 = prim + 0x28;
-        prim[3] = 9;
-        prim[7] = 0x2C;
+        D_800A5E60 = (u8 *)(prim + 1);
+        setlen(prim, 9);
+        prim->code = 0x2C;
         if (attr & 0x40000000) {
-            prim[7] = 0x2E;
+            prim->code = 0x2E;
             tpage = tp7 | (((attr >> 28) & 3) << 5) | ((y & 0x100) >> 4) |
                     ((x & 0x3C0) >> 6) | ((y & 0x200) << 2);
         } else {
             tb = ((y & 0x100) >> 4) | 0x20;
             tpage = tp7 | tb | ((x & 0x3C0) >> 6) | ((y & 0x200) << 2);
         }
-        *(s16 *)(prim + 0x16) = tpage;
-        prim[7] |= (attr & 0x40) >> 6;
+        prim->tpage = tpage;
+        prim->code |= (attr & 0x40) >> 6;
         __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P37 S+A t5_main_S1) wall:dbr-delay-fill
         ua = ub = (sx - ((tpage & 0xF) << 6)) << sh;
         ub += rec->unk0.v0.unk0.v0.w;
         ub -= 1;
         if ((u16)ub >= 0x100) ub = 0xFF;
         if (id & 0x100) {
-            prim[0x14] = prim[0x24] = ua;
-            prim[0x0C] = prim[0x1C] = ub;
+            prim->u1 = prim->u3 = ua;
+            prim->u0 = prim->u2 = ub;
         } else {
-            prim[0x0C] = prim[0x1C] = ua;
-            prim[0x14] = prim[0x24] = ub;
+            prim->u0 = prim->u2 = ua;
+            prim->u1 = prim->u3 = ub;
         }
 
         tc = tpage & 0x10;
@@ -9341,21 +9341,21 @@ void func_8001DA34(Unkstruct_800B5BD8 *param_1)
         ub = ua + rec->unk0.v0.unk0.v0.h - 1;
         if ((u16)ub >= 0x100) ub = 0xFF;
         if (id & 0x200) {
-            prim[0x1D] = prim[0x25] = ua;
-            prim[0x0D] = prim[0x15] = ub;
+            prim->v2 = prim->v3 = ua;
+            prim->v0 = prim->v1 = ub;
         } else {
-            prim[0x0D] = prim[0x15] = ua;
-            prim[0x1D] = prim[0x25] = ub;
+            prim->v0 = prim->v1 = ua;
+            prim->v2 = prim->v3 = ub;
         }
 
         cc = param_1->head.unk24.b.unk27.u;
         ct = (cc + 0x100) << 6;
-        *(s16 *)(prim + 0xE) = (cc < 0xE0) ? (ct | 0x16) : (ct | 0x10);
+        prim->clut = (cc < 0xE0) ? (ct | 0x16) : (ct | 0x10);
 
         if (attr & 0x1040) {
-            prim[4] = param_1->head.unk24.b.unk24.u;
-            prim[5] = param_1->head.unk24.b.unk25.u;
-            prim[6] = param_1->head.unk24.b.unk26;
+            prim->r0 = param_1->head.unk24.b.unk24.u;
+            prim->g0 = param_1->head.unk24.b.unk25.u;
+            prim->b0 = param_1->head.unk24.b.unk26;
         } else {
             cin[0].r = param_1->head.unk24.b.unk24.u;
             cin[0].g = param_1->head.unk24.b.unk25.u;
@@ -9364,9 +9364,9 @@ void func_8001DA34(Unkstruct_800B5BD8 *param_1)
             gte_ldrgb(&cin[0]);
             gte_nccs();
             gte_strgb(&cout[0]);
-            prim[4] = cout[0].r;
-            prim[5] = cout[0].g;
-            prim[6] = cout[0].b;
+            prim->r0 = cout[0].r;
+            prim->g0 = cout[0].g;
+            prim->b0 = cout[0].b;
         }
 
         idx = func_8001E668(param_1, (s32)rec, prim, &flag);
@@ -9386,7 +9386,7 @@ void func_8001DA34(Unkstruct_800B5BD8 *param_1)
             ott = (u32 *)(idx * 4 + (s32)ot);
             __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P37 S+A t5_main_S1) wall:dbr-delay-fill
             mFF = 0xFF000000;
-            *(u32 *)prim = (*(u32 *)prim & mFF) | (*ott & m24);
+            prim->tag = (prim->tag & mFF) | (*ott & m24);
             *ott = (*ott & mFF) | ((u32)prim & m24);
         }
         rec++;
@@ -9748,9 +9748,9 @@ extern u8  D_800A6610[];
 extern u8 *D_800A5E60;
 extern void func_8001F730(s32, void *, void *);
 
-#define B(o) (*(u8  *)(pk + (o)))
-#define H(o) (*(u16 *)(pk + (o)))
-#define W(o) (*(u32 *)(pk + (o)))
+
+
+
 
 void func_8001EA14(Unkstruct_800B5BD8 *p)
 {
@@ -10077,7 +10077,7 @@ void func_8001EFE0(Unkstruct_8001C9D0 *arg0)
     SVEC_8001EFE0 v1;         /* sp+0x50 */
     COORD2_8001EFE0 c2;       /* sp+0x58 */
     MATRIX_8001EFE0 ls;       /* sp+0xA8 */
-    COL_8001EFE0 col;         /* sp+0xC8 */
+    SVECTOR col;         /* sp+0xC8 */
     s32 flag;                 /* sp+0xD0 */
     s32 sz;                   /* sp+0xD4 */
     s32 otz;                  /* sp+0xD8 */
@@ -10162,9 +10162,9 @@ void func_8001EFE0(Unkstruct_8001C9D0 *arg0)
             }
             if ((u32)d < 0x1000) {
                 if (arg0->head.unk2C.u & 0x80) {
-                    col = *(COL_8001EFE0 *)arg0->unk80.val;
+                    col = *arg0->unk80.sv;
                 } else {
-                    col.unk0 = col.unk2 = col.unk4 = 0x80;
+                    col.vx = col.vy = col.vz = 0x80;
                 }
                 mode = (attr >> 24) & 3;
                 um.m[0][0] = arg0->head.unk18.w.unk18.u;
@@ -10194,7 +10194,7 @@ void func_8001EFE0(Unkstruct_8001C9D0 *arg0)
                         sx = p->unk4.v0.dx.u;
                         sy = p->unk4.v0.dy;
                         D_800A5E60 = (u8 *)(q + 1);
-                        ((P_TAG *)q)->len = 9;
+                        setlen(q, 9);
                         q->code = 0x2C;
                         if (attr & 0x40000000) {
                             q->code = 0x2E;
@@ -10237,9 +10237,9 @@ void func_8001EFE0(Unkstruct_8001C9D0 *arg0)
                         } else {
                             q->clut = cbase | 0x10;
                         }
-                        q->r0 = col.unk0;
-                        q->g0 = col.unk2;
-                        q->b0 = col.unk4;
+                        q->r0 = col.vx;
+                        q->g0 = col.vy;
+                        q->b0 = col.vz;
                         v0.vx = p->unk8.v0.px;
                         vv2 = p->unk8.v0.py;
                         v0.vy = vv2;
@@ -11594,7 +11594,7 @@ void func_80021284(Unkstruct_800B5BD8 *arg0)
         p->y2 = out[0].b;
         p->x3 = out[i + 2].a;
         p->y3 = out[i + 2].b;
-        ((PTag_80021284 *)p)->b.addr = ot->b.addr;
+        setaddr(p, ot->b.addr);
         ot->b.addr = (u32)p;
         i += 2;
         p++;
@@ -11608,7 +11608,7 @@ void func_80021284(Unkstruct_800B5BD8 *arg0)
         dm->code0 = ((attr >> 23) & 0x60) | 0xE1000000;
         D_800A5E60 = D_800A5E60 + 8;
         setlen(dm, 1);
-        ((PTag_80021284 *)dm)->b.addr = ot->b.addr;
+        setaddr(dm, ot->b.addr);
         ot->b.addr = (u32)dm;
     }
 }
@@ -12141,15 +12141,15 @@ void func_80021D38(Unkstruct_800B5BD8 *p)
     gte_SetTransMatrix(&mtx);
 
     for (i = 0; i < 12; i += 3) {
-        sv[0].vx = *(u16 *)((u8 *)pts + (i << 2) + 0x10);
+        sv[0].vx = pts->pts[i].vx;
         sv[0].vy = pts->pts[i].vy;
         sv[0].vz = sz;
         j = i + 1;
-        sv[1].vx = *(u16 *)((u8 *)pts + (j << 2) + 0x10);
+        sv[1].vx = pts->pts[j].vx;
         sv[1].vy = pts->pts[j].vy;
         sv[1].vz = sz;
         k = i + 2;
-        sv[2].vx = *(u16 *)((u8 *)pts + (k << 2) + 0x10);
+        sv[2].vx = pts->pts[k].vx;
         sv[2].vy = pts->pts[k].vy;
         sv[2].vz = sz;
 
@@ -12448,7 +12448,7 @@ void func_800226C0(Unkstruct_800B5BD8 *arg0, u8 *col, DVec_80021D38 *pts, u32 *o
                     h = i >> 1;
                     i++;
                     zp = (s32 *)((h << 2) + (u32)pts);
-                    ((u8 *)q)[-1] = one;
+                    setlen(q - 1, one);
                     *q = e1;
                     q += 2;
                     x = dr->unk0.v0.tag;
@@ -12478,7 +12478,7 @@ void func_800226C0(Unkstruct_800B5BD8 *arg0, u8 *col, DVec_80021D38 *pts, u32 *o
                 zq = (s32 *)pts;
                 do {
                     i++;
-                    ((u8 *)q)[-1] = one;
+                    setlen(q - 1, one);
                     *q = e1;
                     q += 2;
                     x = dr->unk0.v0.tag;
@@ -12616,7 +12616,7 @@ void func_800226C0(Unkstruct_800B5BD8 *arg0, u8 *col, DVec_80021D38 *pts, u32 *o
 
             D_800A5E60 = (u8 *)(g + 6);
             do {
-                ((PrimTag *)g)->b.len = 8;
+                setlen(g, 8);
                 g->code = code;
                 g->r0 = col[0x0C];
                 g->g0 = col[0x0D];
@@ -12682,7 +12682,7 @@ void func_800226C0(Unkstruct_800B5BD8 *arg0, u8 *col, DVec_80021D38 *pts, u32 *o
 
 
         do {
-            ((PrimTag *)g)->b.len = 8;
+            setlen(g, 8);
             g->code = code;
             g->r0 = col[4];
             g->g0 = col[5];
@@ -12756,7 +12756,7 @@ void func_800226C0(Unkstruct_800B5BD8 *arg0, u8 *col, DVec_80021D38 *pts, u32 *o
                 q = &dr->code0;
                 D_800A5E60 = D_800A5E60 + 0x60;
                 do {
-                    ((u8 *)q)[-1] = one;
+                    setlen(q - 1, one);
                     if (shadow) {
                         *q = e1s;
                     } else {
@@ -12793,7 +12793,7 @@ void func_800226C0(Unkstruct_800B5BD8 *arg0, u8 *col, DVec_80021D38 *pts, u32 *o
                 D_800A5E60 = D_800A5E60 + 0x30;
                 zq = (s32 *)pts;
                 do {
-                    ((u8 *)q)[-1] = one;
+                    setlen(q - 1, one);
                     if (shadow) {
                         *q = e1s;
                     } else {
@@ -13419,7 +13419,7 @@ void func_80023BF0(Unkstruct_800B5BD8 *arg0)
     s32 x;
     s32 y;
     PTag_80023BF0 *otab;
-    u8 *pkt;
+    Unkstruct_8017DD28 *pkt;
     u32 code;
     s32 tpage;
     s32 tp;
@@ -13466,7 +13466,7 @@ void func_80023BF0(Unkstruct_800B5BD8 *arg0)
     } else {
         tpage = tp | 0x10;
     }
-    pkt = D_800A5E60;
+    pkt = (Unkstruct_8017DD28 *)D_800A5E60;
         __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-hardreg-reserve
         __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-hardreg-reserve
         __asm__ __volatile__("");  // !FAKE: barrier — NEEDED DIFFERS (P36 rung B t8_tus2) wall:greg-hardreg-reserve
@@ -13497,8 +13497,8 @@ void func_80023BF0(Unkstruct_800B5BD8 *arg0)
                 switch (c) {
                 case 0x1850:
                 case 0x1858:
-                    *(u16 *)(pkt + 8) = x + 4;
-                    *(u16 *)(pkt + 0xA) = y - 7;
+                    pkt->unk8 = x + 4;
+                    pkt->unkA = y - 7;
                     break;
                 case 0x3870:
                     x += 7;
@@ -13513,18 +13513,18 @@ void func_80023BF0(Unkstruct_800B5BD8 *arg0)
                     prims++;
                     continue;
                 default:
-                    *(u16 *)(pkt + 8) = x;
+                    pkt->unk8 = x;
                     x += 7;
-                    *(u16 *)(pkt + 0xA) = y;
+                    pkt->unkA = y;
                     break;
                 }
-                *(u32 *)pkt = 0x3000000;
-                *(u32 *)(pkt + 4) = code;
-                *(u16 *)(pkt + 0xC) = *prims++;
-                *(u16 *)(pkt + 0xE) = tpage;
-                ((PTag_80023BF0 *)pkt)->b.addr = otab[idx].b.addr;
+                pkt->tag.w = 0x3000000;
+                pkt->unk4 = code;
+                LOHU(pkt->unkC) = *prims++;
+                pkt->unkE = tpage;
+                pkt->tag.b.addr = otab[idx].b.addr;
                 otab[idx].b.addr = (u32)pkt;
-                pkt += 0x10;
+                pkt = (Unkstruct_8017DD28 *)((u8 *)pkt + 0x10);
             } while ((c = *prims) != 0xFFFF);
         }
     } else {
@@ -13544,26 +13544,26 @@ void func_80023BF0(Unkstruct_800B5BD8 *arg0)
                     x += 0x10;
                     prims++;
                 } else {
-                    *(u16 *)(pkt + 8) = x;
+                    pkt->unk8 = x;
                     x += 0x10;
-                    *(u16 *)(pkt + 0xA) = y;
-                    *(u32 *)pkt = 0x4000000;
-                    *(u32 *)(pkt + 4) = code;
-                    *(u16 *)(pkt + 0xC) = *prims++;
-                    *(u16 *)(pkt + 0xE) = tpage;
-                    *(u32 *)(pkt + 0x10) = 0x180010;
-                    ((PTag_80023BF0 *)pkt)->b.addr = otab[idx].b.addr;
+                    pkt->unkA = y;
+                    pkt->tag.w = 0x4000000;
+                    pkt->unk4 = code;
+                    LOHU(pkt->unkC) = *prims++;
+                    pkt->unkE = tpage;
+                    LOWU(pkt->unk10) = 0x180010;
+                    pkt->tag.b.addr = otab[idx].b.addr;
                     otab[idx].b.addr = (u32)pkt;
-                    pkt += 0x14;
+                    pkt++;
                 }
             } while ((c = *prims) != 0xFFFF);
         }
     }
 
-    ((PTag_80023BF0 *)pkt)->b.len = 1;
-    *(u32 *)(pkt + 4) = ((flags >> 23) & 0x60) | 0xE1000015;
-    ((PTag_80023BF0 *)pkt)->b.addr = otab[idx].b.addr;
-    D_800A5E60 = pkt + 0x40;
+    pkt->tag.b.len = 1;
+    pkt->unk4 = ((flags >> 23) & 0x60) | 0xE1000015;
+    pkt->tag.b.addr = otab[idx].b.addr;
+    D_800A5E60 = (u8 *)pkt + 0x40;
     otab[idx].b.addr = (u32)pkt;
 }
 
@@ -14250,9 +14250,9 @@ POLY_G4 *func_80025000(SRCQ *p, SVEC_80025000 *verts, SVEC_80025000 *norms, POLY
                         if ((prim->code & 2) != 0) {
                             otp = &ot[g.z >> shift];
                             setlen(poly, 1);
-                            ((DRM *)poly)->code0 =
+                            LOWU(poly->r0) =
                                 0xE100000A | ((D_800A2B78 & 3) << 5);
-                            ((DRM *)poly)->unk0.v0.tag = (*otp & 0xFFFFFF) | 0x01000000;
+                            poly->tag = (*otp & 0xFFFFFF) | 0x01000000;
                             *otp = (u32)poly & 0xFFFFFF;
                             poly = (POLY_G4 *)((u8 *)poly + 8);
                         }
@@ -16468,7 +16468,7 @@ void func_8002906C(void) {
 
 
 extern void guess_ZeroMemory(void *a0, s32 a1);
-extern u8 D_800BA2B8[];
+extern struct packed_word D_800BA2B8[];
 
 void func_80029094(void) {
     guess_ZeroMemory(D_800BA2B8, 0x60);
@@ -16804,7 +16804,7 @@ extern GameState_80075CC0 D_80078F28[];
 extern u16 D_800A6588[];
 extern u8 D_800AE648[];
 extern u8 D_800BA1B8[];
-extern u8 D_800BA2B8[];
+extern struct packed_word D_800BA2B8[];
 extern s32 D_800A5E58[];
 
 void func_80029774(s32 a0) {
@@ -16827,7 +16827,7 @@ void func_80029774(s32 a0) {
     }
 
     for (i = 0; i < 0x18; i++) {
-        dst->unk27C[i] = ((struct packed_word *)D_800BA2B8)[i];
+        dst->unk27C[i] = D_800BA2B8[i];
     }
 
     D_800A5E58[a0] = 1;
@@ -16846,7 +16846,7 @@ void func_800298BC(Blk36_800296F8 *arg0) {
 
 extern Blk98_80029274 guess_g_PlayerRecord; // Names ledger: config/names.tsv guess_g_PlayerRecord
 extern u16 D_800A6588[];
-extern u8 D_800BA2B8[];
+extern struct packed_word D_800BA2B8[];
 extern GameState_80075CC0 D_80078F28[];
 extern u8 D_800AE648[];
 extern u8 D_800BA1B8[];
@@ -16868,7 +16868,7 @@ void func_8002992C(s32 arg0) {
         D_800BA1B8[i] = base->unk17C[i];
     }
     for (i = 0; i < 0x18; i++) {
-        ((struct packed_word *)D_800BA2B8)[i] = base->unk27C[i];
+        D_800BA2B8[i] = base->unk27C[i];
     }
 }
 
@@ -17914,23 +17914,23 @@ extern void guess_ZeroMemory(void *a0, s32 a1);
 
 
 
-extern Blk16 D_80075CC0[];
+extern GameState_80075CC0 D_80075CC0;
 extern u32 D_80076040;
 
 void func_8002AF70(GameState_80075CC0 *a0, u32 a1) {
 
-    guess_ZeroMemory(D_80075CC0, 0x300);
-    *(GameState_80075CC0 *)D_80075CC0 = *a0;
+    guess_ZeroMemory(&D_80075CC0, 0x300);
+    D_80075CC0 = *a0;
     D_80076040 = a1;
 }
 
 
 
 
-extern Blk16 D_80075CC0[];
+extern GameState_80075CC0 D_80075CC0;
 
 void func_8002B00C(void *dest) {
-    extern GameState_80075CC0 aD80075CC0 __asm__("D_80075CC0"); /* the game-state block, typed alias (j14:15) */
+
     GameState_80075CC0 *d = dest;
 
     /* One 0x2DC struct assignment: gcc 2.7 expands it as the 16-byte block loop over
@@ -17940,7 +17940,7 @@ void func_8002B00C(void *dest) {
      * Callers pass md data, e.g. &D_801F9AC4 (src/md_SC03_076/md_SC03_076.c:827),
      * so dest stays void * at the signature.
      */
-    *d = aD80075CC0;
+    *d = D_80075CC0;
 }
 
 

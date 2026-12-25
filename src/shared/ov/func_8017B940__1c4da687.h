@@ -11,11 +11,11 @@ void func_8017B940(void *arg0)
     (aD8018F99C_s) = buf[0];
     (aD8018F99E_s) = buf[1];
     (aD8018F9A0_s) = buf[2];
-    D_8018F98C = guess_g_StoredRefPointX + buf[0];
+    D_8018F98C.vx = guess_g_StoredRefPointX + buf[0];
     D_8018F914 = 0;
     D_8018F98E = guess_g_StoredRefPointY + buf[1];
     D_8018F990 = guess_g_StoredRefPointZ + buf[2];
-    D_8018F984 = guess_g_StoredViewPointX + buf[0];
+    D_8018F984.vx = guess_g_StoredViewPointX + buf[0];
     D_8018F986 = guess_g_StoredViewPointY + buf[1];
     D_8018F988 = guess_g_StoredViewPointZ + buf[2];
 }

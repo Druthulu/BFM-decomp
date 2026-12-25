@@ -1042,7 +1042,7 @@ void func_80011E84(s32 a0) {
     extern u16 *D_80074790;
     D_80074790 = a0;
 }
-
+#define PAD_LOG ((u16 *)0x80700000) /* fixed RAM buffer: pad words written in mode 0, read back in mode 2 */
 void func_80011EB4(void) {
     extern s32 D_800629D0;
     extern s32 D_80074788;
@@ -1056,10 +1056,10 @@ void func_80011EB4(void) {
     switch (D_800629D0) {
     case 0:
         local = func_80014B10(0);
-        ((u16 *)0x80700000)[D_80074788] = local;
+        PAD_LOG[D_80074788] = local;
         D_80074788++;
         local = func_800149E0(0);
-        ((u16 *)0x80700000)[D_80074788] = local;
+        PAD_LOG[D_80074788] = local;
         D_80074788++;
         break;
     case 1:
@@ -1072,8 +1072,8 @@ void func_80011EB4(void) {
         }
         break;
     case 2:
-        D_80074794 = ((u16 *)0x80700000)[D_80074788++];
-        D_80074798 = ((u16 *)0x80700000)[D_80074788++];
+        D_80074794 = PAD_LOG[D_80074788++];
+        D_80074798 = PAD_LOG[D_80074788++];
         break;
     }
 }
@@ -1119,10 +1119,10 @@ void func_8001212C(void) {
 
     register Unkstruct_8012956C *base = ((u8 *)guess_g_RenderWork);
     Sprt24 *p;
-    u32 *ot;
+    PrimTag *ot;
 
     p = (Sprt24 *)D_800A5E60;
-    ot = (u32 *)(D_800A6610 + base->unkA3D2 * 0x4000);
+    ot = (PrimTag *)(D_800A6610 + base->unkA3D2 * 0x4000);
 
     p->unk0.b.len = 5;
     LOWU(p->tpage) = 0xE1000018;
@@ -1137,8 +1137,8 @@ void func_8001212C(void) {
     p->v0 = 0xE0;
     p->w = 0x60;
     p->h = 0x18;
-    ((PrimTag *)p)->b.addr = ((PrimTag *)(ot + 1))->b.addr;
-    ((PrimTag *)(ot + 1))->b.addr = (u32)p;
+    setaddr(p, ot[1].b.addr);
+    ot[1].b.addr = (u32)p;
     p++;
 
     p->unk0.b.len = 5;
@@ -1154,8 +1154,8 @@ void func_8001212C(void) {
     p->v0 = 0xE0;
     p->w = 0x60;
     p->h = 0x18;
-    ((PrimTag *)p)->b.addr = ((PrimTag *)(ot + 1))->b.addr;
-    ((PrimTag *)(ot + 1))->b.addr = (u32)p;
+    setaddr(p, ot[1].b.addr);
+    ot[1].b.addr = (u32)p;
     p++;
 
     D_800A5E60 = (s32)p;

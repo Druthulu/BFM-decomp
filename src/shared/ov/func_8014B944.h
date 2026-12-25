@@ -39,19 +39,19 @@ do {  // !FAKE: do-while
     }
     if (a2 != 0) {
         base->unk60.s += a1;
-        if (*(s16 *)((u8 *)base + 0x62) >= 0xA1) {
+        if (base->unk60.i.hi >= 0xA1) {
             base->unk60.s = 0xA00000;
         }
     } else {
         if ((guess_TestGameFlag(0x1B) & 0xFF) != 0) {
             base->unk60.s += a1;
-            if (*(s16 *)((u8 *)base + 0x62) >= 0xA1) {
+            if (base->unk60.i.hi >= 0xA1) {
                 base->unk60.s = 0xA00000;
             }
         } else {
-            if (*(s16 *)((u8 *)base + 0x62) < 0x80) {
+            if (base->unk60.i.hi < 0x80) {
                 base->unk60.s += a1;
-                if (*(s16 *)((u8 *)base + 0x62) >= 0x81) {
+                if (base->unk60.i.hi >= 0x81) {
                     base->unk60.s = 0x800000;
                 }
             }

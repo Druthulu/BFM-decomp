@@ -679,7 +679,7 @@ extern void guess_FreeObjectAndSubObject_27(void);
 extern void func_800CDBF4(Ent_80164930_80164930 *s0);
 
 extern u8 D_800CE068[];
-extern u8 D_800CE08C[];
+extern U8x D_800CE08C[];
 
 void func_800CDAB4(Unkstruct_80126B58 *param_1) {
     Unkstruct_800B5BD8 *s0;
@@ -693,8 +693,8 @@ void func_800CDAB4(Unkstruct_80126B58 *param_1) {
         s0->head.unk18.w.unk1A.u = 0x2000;
         s0->head.unk18.w.unk18.u = 0x2000;
         s0->head.unk4.u |= 0x8000000;
-        v0 = param_1->unk50 * 8;
-        CAST_WIDTH(U8x, (s32)param_1, 0x60) = *(U8x *)(&D_800CE08C[v0]);
+
+        CAST_WIDTH(U8x, (s32)param_1, 0x60) = D_800CE08C[param_1->unk50];
         guess_SetWaitTimer_2(param_1, 0);
         ((void (*)(void *))func_800CDBF4)(param_1);
         guess_NextStep(param_1);
@@ -729,15 +729,15 @@ extern s16 D_800CE0B8[4];
 void func_800CDBF4(Ent_80164930_80164930 *s0) {
     u16 sp10[3];
     u16 sp18[16];
-    s32 *outer;
+    Unkstruct_80126B58 *outer;
     Unkstruct_8001C9D0 *m;
     s32 t;
 
-    outer = (s32 *)s0->unk4C.p;
+    outer = s0->unk4C.p;
     s0->unk62.u = (s0->unk62.u + s0->unk66.u) & 0xFFF;
     RotMatrixZYX((u8 *)s0 + 0x60, sp18);
     ApplyMatrixSV(sp18, D_800CE0B8, sp10);
-    m = ((Unkstruct_80126B58 *)outer)->unk20.m;
+    m = outer->unk20.m;
     sp10[0] = sp10[0] + m->unk34.f.unk48;
     t = sp10[1] - 0x20;
     sp10[1] = t + m->unk34.f.unk4C;

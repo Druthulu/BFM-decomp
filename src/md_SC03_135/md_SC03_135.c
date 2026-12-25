@@ -127,7 +127,7 @@ void func_801E2A98(void) {
     extern s32 D_801E63B0;
     extern s32 D_801E6448;
     extern s16 D_80115126;
-    extern s32 guess_g_MenuHelpText[]; // Names ledger: config/names.tsv guess_g_MenuHelpText
+    extern s16 guess_g_MenuHelpText[]; // Names ledger: config/names.tsv guess_g_MenuHelpText
     extern Unkstruct_8017C120 *D_801E64F4[];
     extern Unkstruct_8017C120 *D_80115134;
     extern u8 D_80115138[];
@@ -149,11 +149,11 @@ void func_801E2A98(void) {
         D_801E6448 = 0x1A;
     }
     i = 0;
-    guess_g_MenuHelpText[0] = 0;
+    LOW(guess_g_MenuHelpText[0]) = 0;
     D_80115134 = D_801E64F4[D_80115126];
     for (i = 0; i < 6; i++) {
         D_80115138[i] = D_80115134[i].unk0;
-        ((s16 *)guess_g_MenuHelpText)[20 + i] = D_80115134[i].unk2;
+        guess_g_MenuHelpText[i + 20] = D_80115134[i].unk2;
     }
 }
 
@@ -565,7 +565,7 @@ void func_801E3390(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
     extern s16 guess_g_DoubleBufferIndex; extern u16 aD800B9A02 __asm__("guess_g_DoubleBufferIndex"); // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
     extern GsOT aFrontOrderingTables[] __asm__("guess_g_FrontOrderingTablesOrg-4"); /* base by the Org symbol: this binary references no 0x800AE7B8 (splat undefined_syms) */ // Names ledger: config/names.tsv guess_g_FrontOrderingTablesOrg
 
-    void *ot;
+    DR_MODE *ot;
     Unkstruct_8017C120 *s2;
     s16 n;
     s16 i;
@@ -610,12 +610,12 @@ void func_801E3390(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
 
     func_8005A600(ot, 0, 0, 0x15, 0);
 
-    *(s32 *)ot = 0x02000000;
-    *(s32 *)ot = (LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) & 0xFFFFFF) | 0x02000000;
+    ot->tag = 0x02000000;
+    ot->tag = (LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) & 0xFFFFFF) | 0x02000000;
     LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) =
         (LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) & 0xFF000000) | ((u32)ot & 0xFFFFFF);
 
-    ot += 0x28;
+    ot = (DR_MODE *)((u8 *)ot + 0x28);
     aMenuPacketPtr[0] = ot;
 }
 
@@ -1381,20 +1381,20 @@ void func_801E4890(void) {
  * 16-bit (`sll $a0,$a0,16 ; bnez`, no sra), so the truncation lives in the test instead. */
 void func_801E48B8(s32 arg0) {
 
-    extern u8  guess_g_PlayerRecord[];   /* live: 152-byte block            (host TU declares this identically) */ // Names ledger: config/names.tsv guess_g_PlayerRecord
+    extern Unkstruct_80078E78 guess_g_PlayerRecord[];   /* live: 152-byte block            (host TU declares this identically) */ // Names ledger: config/names.tsv guess_g_PlayerRecord
     extern u16 D_800A6588[];   /* live: u16[64]                                                      */
     extern u8  D_800AE648[];   /* live: u8[64]                                                       */
     extern u8  D_800BA1B8[];   /* live: u8[256]                                                      */
-    extern u8  D_800BA2B8[];   /* live: 4-byte struct[24], align 1                                   */
+    extern CVECTOR D_800BA2B8[];   /* live: 4-byte struct[24], align 1                                   */
     extern Unkstruct_80078E78 D_801EA984[];   /* shadow: +0x000 */
     extern u16 D_801EAA1C[];   /* shadow: +0x098 */
     extern u8  D_801EAA9C[];   /* shadow: +0x118 */
     extern u8  D_801EAADC[];   /* shadow: +0x158 */
-    extern u8  D_801EABDC[];   /* shadow: +0x258 */
+    extern CVECTOR D_801EABDC[];   /* shadow: +0x258 */
     s16 i;
 
     if ((s16)arg0 == 0) {
-        *(Blk152_8017DF40_801E48B8 *)guess_g_PlayerRecord = *D_801EA984;
+        *guess_g_PlayerRecord = *D_801EA984;
         for (i = 0; i < 64; i++) {
             D_800A6588[i] = D_801EAA1C[i];
         }
@@ -1405,10 +1405,10 @@ void func_801E48B8(s32 arg0) {
             D_800BA1B8[i] = D_801EAADC[i];
         }
         for (i = 0; i < 24; i++) {
-            ((Blk4_8017DF40_801E48B8 *)D_800BA2B8)[i] = ((Blk4_8017DF40_801E48B8 *)D_801EABDC)[i];
+            D_800BA2B8[i] = D_801EABDC[i];
         }
     } else {
-        *D_801EA984 = *(Blk152_8017DF40_801E48B8 *)guess_g_PlayerRecord;
+        *D_801EA984 = *guess_g_PlayerRecord;
         for (i = 0; i < 64; i++) {
             D_801EAA1C[i] = D_800A6588[i];
         }
@@ -1419,7 +1419,7 @@ void func_801E48B8(s32 arg0) {
             D_801EAADC[i] = D_800BA1B8[i];
         }
         for (i = 0; i < 24; i++) {
-            ((Blk4_8017DF40_801E48B8 *)D_801EABDC)[i] = ((Blk4_8017DF40_801E48B8 *)D_800BA2B8)[i];
+            D_801EABDC[i] = D_800BA2B8[i];
         }
     }
 }

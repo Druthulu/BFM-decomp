@@ -13,12 +13,12 @@ void SHARED_FN(void *a0) {
 
     if (guess_TickWaitTimer_2((s32)a0)) {
         {
-            s16 t = *(u16 *)(s0 + 0xE) + 0x400;
-            *(u16 *)(s0 + 0xE) = t;
-            *(u16 *)(s0 + 0xC) = t;
+            s16 t = s0[0xE] + 0x400;
+            s0[0xE] = t;
+            s0[0xC] = t;
             if (t >= 0x7001) {
-                *(u16 *)(s0 + 0xE) = 0x7000;
-                *(u16 *)(s0 + 0xC) = 0x7000;
+                s0[0xE] = 0x7000;
+                s0[0xC] = 0x7000;
             }
         }
         {

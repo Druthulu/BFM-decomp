@@ -7,7 +7,7 @@ void func_8016DC20(Unkstruct_8011D030 *param_1) {
     extern u8 D_8018257C[];
     extern u8 D_80182588[];
     u16 *psVar1;
-    s32 iVar2;
+    Unkstruct_800B5BD8 *iVar2;
     Unkstruct_8011D030 *iVar3;
     Unkstruct_80126B58 *iVar4;
     s16 i;
@@ -59,11 +59,11 @@ ddb0:
         D_8018F4B8 = iVar4->unk4.i.hi.u;
         D_8018F4BC = CAST_ALIAS(u16, (u8 *)iVar4, 0xe);
         func_800D1FC8((s32)param_1, 7);
-        *(s32 *)((u8 *)param_1 + 0x20) = iVar2;
-        *(u16 *)(iVar2 + 0x1a) = 0x3000;
-        *(u16 *)(iVar2 + 0x18) = 0x3000;
-        *(u8 *)(iVar2 + 0x26) = 0xff;
-        *(u32 *)(iVar2 + 4) = *(u32 *)(iVar2 + 4) | 0x50000000;
+        param_1->unk20.s = iVar2;
+        iVar2->head.unk18.w.unk1A.u = 0x3000;
+        iVar2->head.unk18.w.unk18.u = 0x3000;
+        iVar2->head.unk24.b.unk26 = 0xff;
+        iVar2->head.unk4.u = iVar2->head.unk4.u | 0x50000000;
         guess_StartPairSequence(iVar2, (s32)param_1 + 0x24, (s32)D_80182588);
         guess_StepPairSequence((void *)iVar2, (void *)((s32)param_1 + 0x24));
         param_1->unk2.u = param_1->unk2.u + 1;

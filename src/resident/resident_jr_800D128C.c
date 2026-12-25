@@ -457,9 +457,9 @@ s32 func_800D1658(s32 arg0) {
 }
 
 
-extern u16 D_80078E50;
-s32 func_800D1714(void) {
-    return D_80078E50;
+
+s32 func_800D1714(void) { extern Blob36 D_80078E50;
+    return D_80078E50.unk0.v1.unk0;
 }
 
 extern s32 guess_g_CurrentEvent; // Names ledger: config/names.tsv guess_g_CurrentEvent
@@ -556,13 +556,13 @@ s32 func_800D17B8(s32 arg0) {
 
 
 
-extern u16 D_80078E50;
+
 extern s32 D_800AE6A8;
 
 void func_800D185C(Blob36 *arg0) {
     Dst *d = (Dst *)&D_800AE6A8;
-    u8 b3;
-    *(Blob36 *)&D_80078E50 = *arg0;
+    u8 b3; extern Blob36 D_80078E50;
+    D_80078E50 = *arg0;
     d->b16 = arg0->unk0.v1.unk2;
     b3 = arg0->unk0.v1.unk3;
     d->w8 = (s32)arg0 | (d->w8 & 0x1000000);
@@ -913,7 +913,7 @@ void func_800D1BF8(void) {
  *   D_800B9A0A = v0 & 0xF000
  *   func_8001C0C8(); func_80015310(); func_80129258(); func_801378F0();
  */
-extern u16 D_80078E50;
+
 extern u16 D_800B9A0A;
 extern u8  D_800B9A11;
 extern s16 currentLocationId;
@@ -923,8 +923,8 @@ extern void func_80015310(void);
 extern void func_80129258(void);
 extern void func_801378F0(void);
 
-void func_800D1D24(void) {
-    u16 v0 = D_80078E50;
+void func_800D1D24(void) { extern Blob36 D_80078E50;
+    u16 v0 = D_80078E50.unk0.v1.unk0;
     u16 old = D_800B9A0A;
     D_800B9A11 = 1;
     currentLocationId = v0;
@@ -936,19 +936,19 @@ void func_800D1D24(void) {
     func_801378F0();
 }
 
-extern u16 D_80078E50;
 
-s32 func_800D1D94(void) {
-    return (s32)((D_80078E50 & 0xF000) << 16) >> 16;
+
+s32 func_800D1D94(void) { extern Blob36 D_80078E50;
+    return (s32)((D_80078E50.unk0.v1.unk0 & 0xF000) << 16) >> 16;
 }
 
 /* func_800D1DB0 — multi-exit, shared `return 2` tail. */
 extern s16 currentLocationId;
-extern u16 D_80078E50;
+/* D_80078E50 is a Blob36 (func_800D185C). Here, in func_800D1E28 and func_800D1EBC it is read twice: as its member gcc keeps the address in s0, as the u16 it does not. */
 extern s32 func_800CFC5C(s32);
 extern s32 func_800CFD68(s32);
 
-s32 func_800D1DB0(void) {
+s32 func_800D1DB0(void) { extern u16 D_80078E50;
     if (currentLocationId == 0x3005) {
         return 2;
     }
@@ -1020,13 +1020,13 @@ other:
  * currentLocationId is s16 (lh); D_80078E50 is u16 (lhu) — both proven in resident.c.
  */
 extern s16 currentLocationId;
-extern u16 D_80078E50;
+
 extern s32 func_800CFC5C(s32);
 extern s32 func_800CFD68(s32);
 extern s32 func_800168C4(s32);
 extern s32 func_800167F0(s32);
 
-s32 func_800D1EBC(void) {
+s32 func_800D1EBC(void) { extern u16 D_80078E50;
     s32 state;
     s16 loc = currentLocationId;
     u16 ret;

@@ -5,10 +5,10 @@ s32 func_8017B368(s32 param)
 {
     extern void func_8017BA3C(s32 param_1, Unkstruct_8017BB34 *param_2);
     extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
-    extern SV4_8017B368 D_8018F934;
-    extern SV4_8017B368 D_8018F93C;
-    extern s16 D_8018F98C;
-    extern s16 D_8018F984;
+    extern SVECTOR D_8018F934;
+    extern SVECTOR D_8018F93C;
+    extern SVECTOR D_8018F98C;
+    extern SVECTOR D_8018F984;
     extern u16 D_80182BB8;
 
     SV4_8017B368 loc0;
@@ -27,8 +27,8 @@ s32 func_8017B368(s32 param)
         guess_RotTransSVWithObjMatrix(param, ay, (s32)&loc1);
     }
 
-    (*(SV4_8017B368 *)&D_8018F98C) = loc0;
-    (*(SV4_8017B368 *)&D_8018F984) = loc1;
+    D_8018F98C = loc0;
+    D_8018F984 = loc1;
     D_8018FAB0 = 1;
     D_8018F914 = 0;
 }

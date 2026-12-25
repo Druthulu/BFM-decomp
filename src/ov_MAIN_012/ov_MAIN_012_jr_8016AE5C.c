@@ -269,7 +269,7 @@ extern void RotMatrixYXZ(void *m, void *p);
 extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void func_8004978C(s16 *a0, void *a1);
 extern void func_8012B414(Unkstruct_801202A0 *a0);
-extern Mat32 D_800AE620;
+extern MATRIX D_800AE620;
 extern void RotMatrixX(int r, void *m);
 extern void RotMatrixY(int r, void *m);
 extern void RotMatrixZ(int r, void *m);
@@ -3658,7 +3658,7 @@ short func_8016CBC0(void)
   short w3b;
   short count;
   short i;
-  mtx = (*(Mtx8_8016CBC0 *)&D_800AE620);
+  mtx = D_800AE620;
   count = 0;
   p1.flags.s = 0x50000000;
   p0.flags.s = 0x50000000;
@@ -4306,7 +4306,7 @@ void func_8016DF5C(Unkstruct_8011D030 *param_1)
         asStack_60[0] = 0;
         asStack_60[1] = 0;
         asStack_60[2] = 0x20;
-        localMatrix = (*(MATRIX*)&D_800AE620);
+        localMatrix = D_800AE620;
         uVar2 = ((s32(*)())rand)();
         RotMatrixY((uVar2 & 0x7f00) >> 3, &localMatrix);
         ApplyMatrixSV(&localMatrix, asStack_60, asStack_60);

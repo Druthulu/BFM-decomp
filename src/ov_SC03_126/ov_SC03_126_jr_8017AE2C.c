@@ -2692,10 +2692,10 @@ extern s32 guess_g_StoredViewPointZ; // Names ledger: config/names.tsv guess_g_S
 
 extern u8 D_8012694C;
 extern s16 D_8018F914;
-extern s16 D_8018F98C;
+extern SVECTOR D_8018F98C;
 extern s16 D_8018F98E;
 extern s16 D_8018F990;
-extern s16 D_8018F984;
+extern SVECTOR D_8018F984;
 extern s16 D_8018F986;
 extern s16 D_8018F988;
 
@@ -2740,7 +2740,7 @@ extern s32 guess_g_StoredViewPointZ; // Names ledger: config/names.tsv guess_g_S
 // @unstuck(P36): none — MATCH
 
 /* 16-byte unaligned block copy from param to two adjacent align-1 globals.
-   src[0..7] -> (*(S8_8017B8E8 *)&D_8018F98C), src[8..15] -> (*(S8_8017B8E8 *)&D_8018F984) (source order).
+   src[0..7] -> D_8018F98C, src[8..15] -> D_8018F984 (source order).
    An 8-byte struct of u8 has alignment 1, so gcc copies it via lwl/lwr+swl/swr. */
 
 
@@ -2772,10 +2772,10 @@ extern s16 D_8018F914;
 extern short D_8018F99C;
 extern short D_8018F99E;
 extern short D_8018F9A0;
-extern s16 D_8018F98C;
+extern SVECTOR D_8018F98C;
 extern s16 D_8018F98E;
 extern s16 D_8018F990;
-extern s16 D_8018F984;
+extern SVECTOR D_8018F984;
 extern s16 D_8018F986;
 extern s16 D_8018F988;
 
@@ -2796,8 +2796,8 @@ extern void RotTransSV(void *a0, void *a1, void *a2);
 
 /* PSX MATRIX_L48: 3x3 short rotation + pad + 3 long translation (offset 0x14) */
 
-extern SV4 D_8018F934;
-extern SV4 D_8018F93C;
+extern SVECTOR D_8018F934;
+extern SVECTOR D_8018F93C;
 
 #include "../shared/ov/func_8017BA3C__51c4b47c.h"
 

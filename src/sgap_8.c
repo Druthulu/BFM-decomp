@@ -160,14 +160,14 @@ extern s16 D_800B9B36;
 
 s32 func_800413B8(s32 param_1)
 {
-    s32 base;
+    Unkstruct_8003DC90 *base;
     s32 vab;
 
-    do { base = D_800C73D8[param_1 & 0xFF]; } while (0);
+    do { base = (Unkstruct_8003DC90 *)D_800C73D8[param_1 & 0xFF]; } while (0);
     D_800B9B36 = param_1;
     vab = (param_1 & 0xFF00) >> 8;
-    base += vab * 0xB0;
-    return *(s16 *)(base + 0x58);
+    base += vab;
+    return (s16)base->unk58;
 }
 
 
@@ -176,14 +176,14 @@ extern s16 D_800B9B36;
 
 s32 func_80041400(s32 param_1)
 {
-    s32 base;
+    Unkstruct_8003DC90 *base;
     s32 vab;
 
-    do { base = D_800C73D8[param_1 & 0xFF]; } while (0);
+    do { base = (Unkstruct_8003DC90 *)D_800C73D8[param_1 & 0xFF]; } while (0);
     D_800B9B36 = param_1;
     vab = (param_1 & 0xFF00) >> 8;
-    base += vab * 0xB0;
-    return *(s16 *)(base + 0x5A);
+    base += vab;
+    return (s16)base->unk5A;
 }
 
 

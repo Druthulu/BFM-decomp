@@ -249,7 +249,7 @@ extern s32 D_800EC694;
 extern s32 D_800EC68C;
 extern s16 D_800EC678;
 extern u16 guess_g_DoubleBufferIndex; // Names ledger: config/names.tsv guess_g_DoubleBufferIndex
-extern u8 D_800AA60C[];
+extern u32 D_800AA60C[][0x1000];
 #define setaddr_(p, a) (((PTag_800CF3E8 *)(p))->b.addr = (u32)(a))
 #define getaddr_(p) ((u32)(((PTag_800CF3E8 *)(p))->b.addr))
 #define ADDPRIMB(ot, p) setaddr_((p), getaddr_(ot)); setaddr_((ot), (p));
@@ -271,7 +271,7 @@ extern u16 D_800EC80A[];
 extern u16 D_800EC83A[];
 extern u16 D_800EC86A[];
 
-#define OTG (*(u32 *)(D_800AA60C + OTIDX * 0x4000))
+#define OTG (*D_800AA60C[OTIDX])
 #define ADDPRIM(ot, p) \
     *(u32 *)(p) = (*(u32 *)(p) & 0xFF000000) | ((ot) & 0xFFFFFF); \
     (ot) = ((ot) & 0xFF000000) | ((u32)(p) & 0xFFFFFF);
@@ -460,7 +460,7 @@ final:
     p6->clut = 0x78C0;
     p6->w = 0x80;
     p6->h = 0xDC;
-    ot = (u32 *)(D_800AA60C + idx * 0x4000);
+    ot = D_800AA60C[idx];
     tag6 &= 0xFF000000;
     p6->unk0.tag = tag6 | (*ot & 0xFFFFFF);
     *ot = (*ot & 0xFF000000) | ((u32)p6 & 0xFFFFFF);
@@ -714,7 +714,7 @@ s32 func_800CFEB4(u16 *arg0)
 
                 flag = 0;
                 n = (s16)s0[-1];
-                base = *(s32 *)(s0 + 1);
+                base = LOW(s0[1]);
                 arg2 = base + n * 2;
                 p = (u16 *)arg2;
                 if (n > 0) {

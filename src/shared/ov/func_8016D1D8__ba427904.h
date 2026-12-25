@@ -4,7 +4,7 @@ void func_8016D1D8(Unkstruct_8011D030 *param_1) {
 
     extern u8 D_8018EE18[];
     extern u8 D_8018EE58[];
-    int iVar5;
+    Unkstruct_801202A0 *iVar5; Unkstruct_800B5BD8 *spr;
     Unkstruct_800B5BD8 *iVar2;
     u16 uVar1;
     unsigned int uVar3;
@@ -12,7 +12,7 @@ void func_8016D1D8(Unkstruct_8011D030 *param_1) {
     SVEC_L1 sv;
     MATRIX mtx;
 
-    iVar5 = param_1->unk34.val;
+    iVar5 = param_1->unk34.act;
     if (param_1->unk2C.val.s == 0) {
         D_8018EE18[1] = 0xE0;
         D_8018EE18[2] = 0xE0;
@@ -20,14 +20,14 @@ void func_8016D1D8(Unkstruct_8011D030 *param_1) {
         D_8018EE18[6] = 0;
         D_8018EE18[5] = 0;
         D_8018EE18[4] = 0;
-        iVar5 = ((int (*)(void))guess_AllocSpriteObject)();
-        if (iVar5 != 0) {
+        spr = ((int (*)(void))guess_AllocSpriteObject)();
+        if (spr != 0) {
             Unkstruct_801202A0 *pp;
-            *(int *)((u8 *)param_1 + 0x20) = iVar5;
+            param_1->unk20.s = spr;
             ((void (*)(void *, int))guess_BuildCircle12Points)(D_8018EE18, 0x28);
-            ((void (*)(void *, void *))guess_InitObjectKind6)((void *)iVar5, D_8018EE18);
-            *(short *)(iVar5 + 0x1a) = 0x1400;
-            *(u32 *)(iVar5 + 4) |= 0x50000000;
+            ((void (*)(void *, void *))guess_InitObjectKind6)(spr, D_8018EE18);
+            spr->head.unk18.w.unk1A.s = 0x1400;
+            spr->head.unk4.u |= 0x50000000;
             pp = (Unkstruct_801202A0 *)param_1->unk30.val.s;
             param_1->unk24.w.unk28.u = pp->unk36.u;
             param_1->unk10.i.hi.u = pp->unk4.i.hi.u;
@@ -51,9 +51,9 @@ void func_8016D1D8(Unkstruct_8011D030 *param_1) {
             ((void (*)(void *, int))guess_BuildCircle12Points)(D_8018EE58, 0x18);
             ((void (*)(void *, void *))guess_InitObjectKind6)((void *)iVar2, D_8018EE58);
             iVar2->head.unk4.u |= 0x50000000;
-            param_1->unk4.i.hi.u = *(u16 *)(iVar5 + 6);
-            param_1->unk8.i.hi.u = *(u16 *)(iVar5 + 0xa);
-            param_1->unkC.i.hi.u = *(u16 *)(iVar5 + 0xe);
+            param_1->unk4.i.hi.u = iVar5->unk4.i.hi.u;
+            param_1->unk8.i.hi.u = iVar5->unk8.i.hi.u;
+            param_1->unkC.i.hi.u = iVar5->unkC.i.hi.u;
             uVar3 = rand();
             sv.vx = ((uVar3 & 0x7F) * 8) - 0x80;
             sv.vy = (uVar3 & 0x7F00) >> 3;

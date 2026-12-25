@@ -500,11 +500,11 @@ void func_801E584C(Unkstruct_801202A0 *a0) {
 }
 
 
-void func_801E5874(void *a0) {
+void func_801E5874(Unkstruct_801202A0 *a0) {
 
     extern s32 D_801270C8;
     D_801270C8 = 0x10;
-    LOHU(((Unkstruct_801202A0 *)a0)->unk2) += 1;
+    LOHU(a0->unk2) += 1;
 }
 
 

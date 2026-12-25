@@ -744,7 +744,7 @@ void func_800CFAD0(void)
 
     PrimTag *ot;
 
-    ((PrimTag *)&D_80114E7C)->b.len = 5;
+    setlen(&D_80114E7C, 5);
     D_80114E80 = 0xE1000085;
     D_80114E87 = 0x64;
     D_80114E84 = D_80114E85 = D_80114E86 = 0x80;
@@ -758,7 +758,7 @@ void func_800CFAD0(void)
 
     ot = (PrimTag *)((u32 *)&D_800AA60C[guess_g_DoubleBufferIndex << 14]);
 
-    ((P_TAG_800CFAD0 *)&D_80114E7C)->b.addr = LOWU(*ot);
+    setaddr(&D_80114E7C, LOWU(*ot));
     ot->w = (ot->w & 0xFF000000u) | ((u32)&D_80114E7C & 0x00FFFFFFu);
 }
 

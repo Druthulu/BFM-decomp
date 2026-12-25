@@ -5,8 +5,8 @@ void func_8017B238(s32 param_1, s32 param_2)
     extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
     extern void func_8017BE60(Unkstruct_80126948 *a0);
     extern SVECTOR D_80182BB8[][2];
-    extern s16 D_8018F98C;
-    extern s16 D_8018F984;
+    extern SVECTOR D_8018F98C;
+    extern SVECTOR D_8018F984;
     extern u8 D_8012694C;
 
 
@@ -26,8 +26,8 @@ void func_8017B238(s32 param_1, s32 param_2)
         guess_RotTransSVWithObjMatrix(param_1, a2addr, (s32)&buf[1]);
     }
     {
-        SVECTOR *p794 = (SVECTOR *)(&D_8018F98C);
-        SVECTOR *p78C = (SVECTOR *)(&D_8018F984);
+        SVECTOR *p794 = &D_8018F98C;
+        SVECTOR *p78C = &D_8018F984;
         *p794 = buf[0];
         *p78C = buf[1];
         guess_SetMainCameraHandler((s32)func_8017BE60, 0);

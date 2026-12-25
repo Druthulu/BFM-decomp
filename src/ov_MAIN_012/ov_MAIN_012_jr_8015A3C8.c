@@ -270,7 +270,7 @@ extern void RotMatrixYXZ(void *m, void *p);
 extern void func_8012B370(Unkstruct_801202A0 *a0);
 extern void func_8004978C(s16 *a0, void *a1);
 extern void func_8012B414(Unkstruct_801202A0 *a0);
-extern Mat32 D_800AE620;
+extern MATRIX D_800AE620;
 extern void RotMatrixX(int r, void *m);
 extern void RotMatrixY(int r, void *m);
 extern void RotMatrixZ(int r, void *m);
@@ -7977,7 +7977,7 @@ void func_801684B4(Unkstruct_8011D030 *a0) {
 
 
 
-extern Mat32 D_800AE620;
+extern MATRIX D_800AE620;
 extern void RotMatrixX(int, void*);
 extern void func_80048EAC(void *a0, void *a1);
 extern void func_801670E4(Unkstruct_8011D030 *a0, s32 a1, s32 a2, s32 a3);
@@ -7990,7 +7990,7 @@ void func_80168664(Unkstruct_8011D030 *arg0) {
     arg0->unk10.i.lo.s = 0x80;
     arg0->unk10.i.hi.s = 0;
     arg0->unk30.val.s = 0x1800;
-    arg0->unk38.mat = (*(Blk20 *)&D_800AE620);
+    arg0->unk38.mat = D_800AE620;
     blk = (u8 *)arg0 + 0x38;
     ((s32 (*)(s32, void *))RotMatrixX)(0x400, blk);
     func_80048EAC((void *)(iVar3->unk20.val + 0x34), blk);
@@ -8232,7 +8232,7 @@ void func_80168F40(Unkstruct_8011D030 *a0)
     /* [T51] scoped in from file scope: a file-scope decl of these symbols constrains every
        LATER function in this TU, which blocks a byte-true decl of a different type.
        Declaration-only move (cookbook §103); the whole-binary byte-gate is the arbiter. */
-    extern Mat32 D_800AE620;
+    extern MATRIX D_800AE620;
     Src_80016A7C s1;
     Blk20 s2;
     s32 pad[2];
@@ -8249,7 +8249,7 @@ void func_80168F40(Unkstruct_8011D030 *a0)
     s1.unk10.v0.unk10.v1.unk1 = 0;
     s1.unk14.v0.unk14.v1.unk2 = 0x80;
     s1.unk14.v0.unk14.v1.unk1 = 0x80;
-    s2 = (*(Blk20 *)&D_800AE620);
+    s2 = D_800AE620;
     s1.attr.u = 0x50000000;
     func_80016A5C(&s1, &s2);
 }
