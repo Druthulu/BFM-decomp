@@ -7,6 +7,7 @@
                                                #     is twin-covered, or is ledgered in config/dedup_exceptions.tsv -> exit 1 otherwise
     tools/share_census.py --check --strict-macros --strict-text   # the post-conversion form of S1 (T7 wires it into tools-health)
     tools/share_census.py --selftest           # the R39 fixture: every verdict/flag exercised in memory, no tree needed
+    tools/share_census.py --copies             # types masked: does a private copy differ from its class's text only in types? (3.45 T32)
     tools/share_census.py --scope all          # count the deferred cross-address / cross-space classes as violations too
 
 WHAT IT MEASURES (keyed by h_exact = SHA1 of the raw instruction bytes, tools/sig_image.py; relocated immediates INCLUDED, so two
@@ -21,6 +22,18 @@ fleet-wide (218 binaries). Every instance gets exactly ONE source form from the 
     asm-verbatim   the five PERMANENT hand-asm bodies of config/verbatim_manifest.json (the authoritative list, never a regex)
 and a sig instance with ZERO or >=2 forms is a COVERAGE DEFECT that fails the run (R32) — a silent skip is exactly the defect class
 this project has paid for most often.
+
+--copies (3.45 T32) writes cache/census/share/{copies.jsonl,copies.txt} and nothing else: the ledgered classes of
+config/dedup_exceptions.tsv plus any other class with >=2 text forms. One `copy` record per private definition (a copy = one TU
+of a class; a few TUs hold several), compared with the shared text its members include, else with share_body.cross_texts' best-ranked
+one. Verdicts same-text (_norm), type-only, differs, under two maskings, each reported alone:
+    strict   the written text without type spellings (declarations, parameters, returns) and casts
+    member   the preprocessed text with every memory access as M[base+offset]:width (struct_layout's layouts), so a member, an
+             element and a cast of one base and offset are one form; an access that does not resolve makes the copy `differs`
+All members of a class hold the same instruction bytes, so `type-only` means "one source text can PROBABLY serve", not proof: the
+byte gate decides. Masked casts include value casts ((s16)x). A renamed local is `differs in local-names`, never type-only. The
+declarations a copy carries are no body text: decl_conflicts lists those cc1 would refuse beside the text's (cdecl.compatible).
+One `row` record per exception row: reproduces / cleared / not-checkable / class-gone, whether its reason still holds at HEAD.
 
 VERDICT per class      A  registered (config/dedup.us.yaml) and every instance is a member whose site is a shared form
                        B  registered but an instance is missing from the group, or a member's site is still a private copy
@@ -224,6 +237,25 @@ def _norm(body, names):
     return hashlib.sha1(t.encode("utf-8", "surrogateescape")).hexdigest()
 
 
+def def_spans(masked):
+    """[(start, index after the head's `(`, name, index of `{`, index of `}`)] of every function definition in one masked text."""
+    out = []
+    seen_heads = set()
+    heads = [(m.start(), m.end(), m.group(2), m.group(1)) for m in HEAD.finditer(masked)]
+    heads += [(m.start(), m.end(), m.group(1), "") for m in BARE_HEAD.finditer(masked)]
+    for start, end, name, prefix in heads:
+        if name in KEYWORDS or end in seen_heads:
+            continue
+        seen_heads.add(end)
+        if "inline" in prefix.split():
+            continue        # a `static inline` helper is expanded into its callers: it owns no address and is no sig instance
+        kind, o, c = _body_extent(masked, end)
+        if kind != "def":
+            continue
+        out.append((start, end, name, o, c))
+    return out
+
+
 def scan_text(text, rel, shared_defs=None):
     """All site records of one file. Records: dict(form, name, line, ...). shared_defs: header path -> defined names (for includes)."""
     masked = mask_text(text)
@@ -259,18 +291,7 @@ def scan_text(text, rel, shared_defs=None):
                     else:
                         recs.append(dict(form="include", name=nm, line=line_of(pos), header=key))
     # definitions
-    seen_heads = set()
-    heads = [(m.start(), m.end(), m.group(2), m.group(1)) for m in HEAD.finditer(masked)]
-    heads += [(m.start(), m.end(), m.group(1), "") for m in BARE_HEAD.finditer(masked)]
-    for start, end, name, prefix in heads:
-        if name in KEYWORDS or end in seen_heads:
-            continue
-        seen_heads.add(end)
-        if "inline" in prefix.split():
-            continue        # a `static inline` helper is expanded into its callers: it owns no address and is no sig instance
-        kind, o, c = _body_extent(masked, end)
-        if kind != "def":
-            continue
+    for start, end, name, o, c in def_spans(masked):
         body = masked[start:c + 1]
         real = aliases.get(name, name)
         recs.append(dict(form="def", name=real, line=line_of(start), end=line_of(c), alias=(real != name),
@@ -721,6 +742,1505 @@ def text_duplicates_same_addr(forms, excepted_sites=frozenset()):
 
 
 # ----------------------------------------------------------------------------------------------------------------------
+# --copies (3.45 T32): the type-blind comparison of private copies. One small C parser, two renderings of the tree.
+# ----------------------------------------------------------------------------------------------------------------------
+_CTOK = re.compile(r'"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|[A-Za-z_]\w*|0[xX][0-9A-Fa-f]+[uUlL]*|(?:\d+\.\d*|\.\d+|\d+)(?:[eE][-+]?\d+)?'
+                   r'[uUlLfF]*|->|\+\+|--|<<=|>>=|<<|>>|[<>=!+\-*/%&|^]=|&&|\|\||\.\.\.|\S')
+_IDTOK = re.compile(r"[A-Za-z_]\w*$")
+_BASEKW = {"void", "char", "short", "int", "long", "float", "double", "signed", "unsigned"}
+_TAGKW = {"struct", "union", "enum"}
+_QUALKW = {"const", "volatile", "__const", "__volatile__"}
+_STORKW = {"register", "static", "extern", "typedef", "auto", "inline", "__inline__"}
+_ASMKW = {"asm", "__asm__", "__asm"}
+_PREC = {"*": 10, "/": 10, "%": 10, "+": 9, "-": 9, "<<": 8, ">>": 8, "<": 7, ">": 7, "<=": 7, ">=": 7, "==": 6, "!=": 6, "&": 5,
+         "^": 4, "|": 3, "&&": 2, "||": 1}
+_ASSIGN = {"=", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>="}
+_S32 = ("s", 4, "s")
+_STMT_CACHE = {}
+
+
+class CopyParseError(Exception):
+    pass
+
+
+def _number(t):
+    """int of an integer/char literal, else None (a float)."""
+    if t[0] == "'":
+        try:
+            return ord(t[1:-1].encode("latin-1", "replace").decode("unicode_escape"))
+        except Exception:
+            return None
+    try:
+        u = t.rstrip("uUlL")
+        return int(u, 16) if u[:2].lower() == "0x" else int(u, 8) if len(u) > 1 and u[0] == "0" and u.isdigit() else int(u)
+    except ValueError:
+        return None
+
+
+class _Env:
+    """One TU's file scope as the compiler sees it: its typedefs, struct definitions and declarations, from its cpp output.
+    Types: ('s',width,sign) scalar, ('v',) void, ('p',T) pointer, ('a',T,n) array, ('g',def) aggregate, ('f',ret,params) function,
+    ('vol',T) volatile-qualified, None unknown."""
+
+    def __init__(self, cpp_text):
+        import cdecl
+        import struct_layout as sl
+        import type_census as tc
+        self.sl, self.cdecl = sl, cdecl
+        self.defs, self.decls, self.fndefs, self.enums, self._names, self._mem, self._size = {}, {}, {}, set(), {}, {}, {}
+        text = "\n".join("" if ln.startswith("#") else ln for ln in cpp_text.split("\n"))
+        for st in cdecl.split_statements(text):
+            t = st.text
+            hit = _STMT_CACHE.get(t)
+            if hit is None:
+                try:
+                    ds = cdecl.parse(t)
+                except cdecl.CDeclError:
+                    ds = []
+                isdef = bool(ds) and ds[0].is_definition and ds[0].kind == "func"
+                types = ([], [])
+                if not isdef and re.search(r"\btypedef\b|\{", t):
+                    f, al, _ = tc.find_definitions(t, "", {}, lambda i: 1)
+                    types = (f, al)
+                hit = (ds, isdef, types)
+                if not isdef:
+                    _STMT_CACHE[t] = hit
+            ds, isdef, (found, aliases) = hit
+            if isdef:
+                self.fndefs.setdefault(ds[0].name, t)
+                continue
+            for d in found:
+                if d["tag"]:
+                    self.defs[f"{d['kind']} {d['tag']}"] = d
+                for n in d["names"]:
+                    self.defs[n] = d
+            for a in aliases:
+                self.defs.setdefault(a["name"], a)
+            if re.search(r"\benum\b", t):
+                for body in re.findall(r"\benum\b[^{;]*\{([^}]*)\}", t):
+                    self.enums |= set(re.findall(r"(?:^|,)\s*([A-Za-z_]\w*)", body))
+            for d in ds:
+                if d.storage != "typedef":
+                    self.decls.setdefault(d.name, []).append(t)
+        self.res = sl.Resolver(self.defs)
+
+    def is_type(self, name):
+        return name in self.defs or name in self.sl.SCALARS
+
+    def from_text(self, text, stars=0, dims=()):
+        """A type spelled in a struct field or typedef -> a type."""
+        t = self.sl._norm_type(text)
+        while t.endswith("*"):
+            t, stars = t[:-1].strip(), stars + 1
+        T = self.named(t)
+        for _ in range(stars):
+            T = ("p", T)
+        for n in reversed(list(dims)):
+            T = ("a", T, n)
+        return T
+
+    def named(self, t):
+        if t in self.sl.SCALARS:
+            w, s = self.sl.SCALARS[t]
+            return ("s", w, s) if w else ("v",)
+        d = self.defs.get(t)
+        if d is None:
+            return _S32 if t.startswith("enum") else None
+        if d.get("fnptr"):
+            return ("p", ("f", None, None))
+        if d.get("alias_of"):
+            return self.from_text(d["alias_of"], d.get("alias_stars", 0), d.get("alias_dims", ()))
+        return _S32 if d["kind"] == "enum" else ("g", d)
+
+    def size(self, T):
+        T = _unvol(T)
+        if T is None or T[0] in ("v", "f"):
+            return None
+        if T[0] == "s":
+            return T[1]
+        if T[0] == "p":
+            return 4
+        if T[0] == "a":
+            e = self.size(T[1])
+            return None if e is None or T[2] is None else e * T[2]
+        k = id(T[1])
+        if k not in self._size:
+            d = T[1]
+            lay = self.res.layout_of_fields(d["fields"], d["kind"], packed="packed" in (d.get("attrs") or "")) if d["fields"] else None
+            self._size[k] = (lay[0] if lay else None, d)
+        return self._size[k][0]
+
+    def step(self, T):
+        """The byte step of arithmetic on a pointer to T: GNU C steps `void *` and function pointers by 1."""
+        t = _unvol(T)
+        return 1 if t and t[0] in ("v", "f") else self.size(t)
+
+    def member(self, d, name):
+        """(offset, type) of a member path's next step, through anonymous members; None when the layout does not give it (R32)."""
+        k = id(d)
+        if k not in self._mem:
+            fs = [dict(f, name=f["name"] or (f"@{i}" if f.get("bits") is None else "")) for i, f in enumerate(d["fields"])]
+            offs = dict(self.sl.field_offsets(self.res, dict(d, fields=fs)))
+            table = {}
+            for f in fs:
+                if f["name"] not in offs or f.get("bits") is not None:
+                    continue
+                if f.get("nested"):
+                    T = ("g", f["nested"]) if f["nested"]["kind"] != "enum" else _S32
+                    for _ in range(f["stars"]):
+                        T = ("p", T)
+                    for n in reversed(f["dims"]):
+                        T = ("a", T, n)
+                else:
+                    T = self.from_text(f["type"], f["stars"], f["dims"])
+                if f["name"][0] == "@":
+                    if T and T[0] == "g":
+                        for sub in T[1]["fields"]:
+                            for nm, (o, t2) in (self.member(T[1], None) or {}).items():
+                                table.setdefault(nm, (offs[f["name"]] + o, t2))
+                else:
+                    table[f["name"]] = (offs[f["name"]], T)
+            self._mem[k] = (table, d)
+        return self._mem[k][0] if name is None else self._mem[k][0].get(name)
+
+    def name_type(self, name):
+        """(type, asm label) of a file-scope name; (None, None) when undeclared."""
+        if name not in self._names:
+            out = (None, None)
+            for text in self.decls.get(name, []) + ([self.fndefs[name].split("{", 1)[0] + ";"] if name in self.fndefs else []):
+                try:
+                    p = _Parser(text, self, "cpp")
+                    for nm, T, label, _s in p.declaration():
+                        # an array's sized declaration wins over an unsized one; a label wins over none
+                        if nm == name and (out[0] is None or (T and T[0] == "a" and T[2] is not None and out[0][0] == "a" and out[0][2] is None)):
+                            out = (T, label or out[1])
+                except CopyParseError:
+                    pass
+            self._names[name] = out
+        return self._names[name]
+
+
+def _unvol(T):
+    while T is not None and T[0] == "vol":
+        T = T[1]
+    return T
+
+
+class _Parser:
+    """Recursive descent over one function definition (mode 'cpp': preprocessed; 'src': the written text, macros as calls)."""
+
+    def __init__(self, text, env, mode):
+        self.t = [m.group(0) for m in _CTOK.finditer(text)] + [""] * 4
+        self.i, self.env, self.mode = 0, env, mode
+        self.scopes, self.locals, self.externs, self.tags = [{}], [], [], [{}]
+
+    def pk(self, k=0):
+        return self.t[self.i + k] if self.i + k < len(self.t) else ""
+
+    def tk(self):
+        t = self.pk()
+        if not t:
+            raise CopyParseError("unexpected end")
+        self.i += 1
+        return t
+
+    def ex(self, s):
+        t = self.tk()
+        if t != s:
+            raise CopyParseError(f"expected {s} got {t} near `{' '.join(self.t[max(self.i - 8, 0):self.i + 4])}`")
+
+    def acc(self, s):
+        if self.pk() == s:
+            self.i += 1
+            return True
+        return False
+
+    def look(self, name):
+        for s in reversed(self.scopes):
+            if name in s:
+                return s[name]
+        return None
+
+    def type_start(self, k=0):
+        t = self.pk(k)
+        if t in _BASEKW or t in _TAGKW or t in _QUALKW or t in _STORKW:
+            return True
+        if not _IDTOK.match(t):
+            return False
+        hit = self.look(t)
+        return hit[0] == "type" if hit else self.env.is_type(t)
+
+    def skip_group(self, a="(", b=")"):
+        self.ex(a)
+        d, out = 1, []
+        while d:
+            t = self.tk()
+            d += (t == a) - (t == b)
+            if d:
+                out.append(t)
+        return out
+
+    def specifiers(self):
+        """(type, storage set) of the declaration specifiers; the spelling is dropped, `volatile` stays on the type."""
+        stor, words, T, vol, have = set(), [], None, False, False
+        while True:
+            t = self.pk()
+            if t in _STORKW:
+                stor.add(self.tk())
+            elif t in _QUALKW:
+                vol |= "volatile" in self.tk()
+            elif t in _BASEKW:
+                words.append(self.tk())
+            elif t in _TAGKW and not words and not have:
+                kind, tag, have = self.tk(), None, True
+                if _IDTOK.match(self.pk()) and self.pk() != "__attribute__":
+                    tag = self.tk()
+                if self.pk() == "{":
+                    body = " ".join(self.skip_group("{", "}"))
+                    d = dict(kind=kind, tag=tag, attrs="", fields=self.env.sl.parse_struct_body(body) if kind != "enum" else [])
+                    T = _S32 if kind == "enum" else ("g", d)
+                    if tag:
+                        self.tags[-1][f"{kind} {tag}"] = T
+                else:
+                    T = next((s[f"{kind} {tag}"] for s in reversed(self.tags) if f"{kind} {tag}" in s), None) or self.env.named(f"{kind} {tag}")
+            elif t == "__attribute__":
+                self.tk(), self.skip_group()
+            elif t == "__extension__":
+                self.tk()
+            elif not words and not have and _IDTOK.match(t) and self.type_start():
+                hit = self.look(self.tk())
+                T, have = (hit[1] if hit else self.env.named(t)), True
+            else:
+                break
+        if words:
+            T = self.env.named(" ".join(sorted(words, key=lambda w: {"unsigned": 0, "signed": 0}.get(w, 2 if w == "int" else 1))))
+        elif not have:
+            T = _S32
+        return (("vol", T) if vol else T), stor
+
+    def declarator(self):
+        """(name or None, wrap: type -> type)"""
+        if self.acc("*"):
+            vol = False
+            while self.pk() in _QUALKW:
+                vol |= "volatile" in self.tk()
+            nm, f = self.declarator()
+            return nm, (lambda T: f(("vol", ("p", T)) if vol else ("p", T)))
+        nm, inner = None, (lambda T: T)
+        if self.pk() == "(" and self.pk(1) in ("*", "("):
+            self.tk()
+            nm, inner = self.declarator()
+            self.ex(")")
+        elif _IDTOK.match(self.pk()) and self.pk() not in _ASMKW and self.pk() != "__attribute__":
+            nm = self.tk()
+        suf = []
+        while self.pk() in ("[", "("):
+            if self.pk() == "[":
+                dim = " ".join(self.skip_group("[", "]"))
+                n = self.env.sl._eval_dim(dim, {}) if dim else None
+                suf.append(lambda T, n=n: ("a", T, n))
+            else:
+                ps = self.params()
+                suf.append(lambda T, ps=ps: ("f", T, ps))
+
+        def wrap(T):
+            for s in reversed(suf):
+                T = s(T)
+            return inner(T)
+        return nm, wrap
+
+    def params(self):
+        self.ex("(")
+        out = []
+        while not self.acc(")"):
+            if self.type_start():
+                T, _ = self.specifiers()
+                nm, w = self.declarator()
+                T = w(T)
+                if not (T == ("v",) and nm is None):
+                    out.append([nm, _decay(T)])
+            else:
+                out.append([self.tk(), None])
+            self.acc(",")
+        return out
+
+    def label(self):
+        """The asm label / register pin and attributes after a declarator."""
+        lab = None
+        while self.pk() in _ASMKW or self.pk() == "__attribute__":
+            t = self.tk()
+            g = self.skip_group()
+            if t in _ASMKW:
+                lab = "".join(g).strip('"')
+        return lab
+
+    def declaration(self):
+        """One declaration outside the function-body path: [(name, type, label, storage)]."""
+        T0, stor = self.specifiers()
+        out = []
+        while self.pk() and self.pk() != ";":
+            nm, w = self.declarator()
+            out.append((nm, w(T0), self.label(), stor))
+            if self.pk() == "=":
+                break
+            if not self.acc(","):
+                break
+        return out
+
+    # -- the definition ------------------------------------------------------------------------------------------------
+    def new_local(self, name, T, param=False):
+        uid = len(self.locals)
+        self.locals.append((name, T, param))
+        self.scopes[-1][name] = ("loc", uid)
+        return uid
+
+    def function(self):
+        T0, stor = self.specifiers()
+        self.head, w = self.declarator()
+        T = _unvol(w(T0))
+        if T is None or T[0] != "f":
+            raise CopyParseError("no function head")
+        self.label()
+        kr = {}
+        while self.pk() and self.pk() != "{":
+            for nm, PT, _l, _s in self.declaration():
+                kr[nm] = _decay(PT)
+            self.ex(";")
+        self.kr, self.ret = bool(kr) or any(t is None and n for n, t in T[2]), T[1]
+        for nm, PT in T[2]:
+            self.new_local(nm or "@unnamed", kr.get(nm, _S32) if PT is None and (nm in kr or self.kr) else PT, param=True)
+        return self.block()
+
+    def block(self):
+        self.ex("{")
+        self.scopes.append({})
+        self.tags.append({})
+        out = []
+        while not self.acc("}"):
+            out += self.stmt()
+        self.scopes.pop()
+        self.tags.pop()
+        return out
+
+    def body(self):
+        s = self.stmt()
+        return s[0][1] if len(s) == 1 and s[0][0] == "block" else s
+
+    def stmt(self):
+        t = self.pk()
+        if t == "{":
+            return [("block", self.block())]
+        if self.acc(";"):
+            return []
+        if t in _ASMKW:
+            return [self.asm()]
+        if t == "if":
+            self.tk(), self.ex("(")
+            c = self.expr()
+            self.ex(")")
+            a = self.body()
+            return [("if", c, a, self.body() if self.acc("else") else None)]
+        if t in ("while", "switch"):
+            self.tk(), self.ex("(")
+            c = self.expr()
+            self.ex(")")
+            return [(t, c, self.body())]
+        if t == "do":
+            self.tk()
+            b = self.body()
+            self.ex("while"), self.ex("(")
+            c = self.expr()
+            self.ex(")"), self.acc(";")
+            return [("do", c, b)]
+        if t == "for":
+            self.tk(), self.ex("(")
+            p = []
+            for end in (";", ";", ")"):
+                p.append(None if self.pk() == end else self.expr())
+                self.ex(end)
+            return [("for", p, self.body())]
+        if t == "return":
+            self.tk()
+            e = None if self.pk() == ";" else self.expr()
+            self.ex(";")
+            return [("return", e)]
+        if t == "goto":
+            self.tk()
+            n = self.tk()
+            self.ex(";")
+            return [("goto", n)]
+        if t in ("break", "continue"):
+            self.tk(), self.ex(";")
+            return [(t,)]
+        if t == "case":
+            self.tk()
+            e = self.expr()
+            self.ex(":")
+            return [("case", e)]
+        if self.pk(1) == ":" and _IDTOK.match(t):
+            self.tk(), self.tk()
+            return [("case", None) if t == "default" else ("label", t)]
+        if self.type_start():
+            return self.local_decl()
+        e = self.expr()
+        if not self.acc(";") and not (self.mode == "src" and e[0] == "call"):
+            self.ex(";")
+        return [("expr", e)]
+
+    def asm(self):
+        out = [self.tk()]
+        while self.pk() in _QUALKW:
+            out.append("volatile" if "volatile" in self.tk() else "const")
+        self.ex("(")
+        while not self.acc(")"):
+            if self.acc("("):
+                out.append(self.expr())
+                self.ex(")")
+            else:
+                out.append(self.tk())
+        self.acc(";")
+        return ("asm", out)
+
+    def local_decl(self):
+        T0, stor = self.specifiers()
+        out = []
+        while self.pk() != ";":
+            nm, w = self.declarator()
+            T, lab = w(T0), self.label()
+            if nm is None:
+                raise CopyParseError("declaration with no name")
+            if "typedef" in stor:
+                self.scopes[-1][nm] = ("type", T)
+            elif "extern" in stor or (T and T[0] == "f"):
+                self.scopes[-1][nm] = ("ext", nm, T, lab)
+                self.externs.append(nm)
+            else:
+                uid = self.new_local(nm, T)
+                init = self.init() if self.acc("=") else None
+                out.append(("decl", uid, T, sorted(stor & {"register", "static"}), lab, init))
+            if not self.acc(","):
+                break
+        self.ex(";")
+        return out
+
+    def init(self):
+        if not self.acc("{"):
+            return self.assign()
+        out = []
+        while not self.acc("}"):
+            out.append(self.init())
+            self.acc(",")
+        return ("init", out)
+
+    # -- expressions ---------------------------------------------------------------------------------------------------
+    def expr(self):
+        e = self.assign()
+        while self.acc(","):
+            e = ("comma", e, self.assign())
+        return e
+
+    def assign(self):
+        c = self.binary(1)
+        if self.acc("?"):
+            a = self.expr()
+            self.ex(":")
+            c = ("cond", c, a, self.assign())
+        if self.pk() in _ASSIGN:
+            op = self.tk()
+            return ("as", op, c, self.assign())
+        return c
+
+    def binary(self, lo):
+        a = self.unary()
+        while _PREC.get(self.pk(), 0) >= lo:
+            op = self.tk()
+            a = ("bin", op, a, self.binary(_PREC[op] + 1))
+        return a
+
+    def type_name(self):
+        T, _ = self.specifiers()
+        nm, w = self.declarator()
+        if nm:
+            raise CopyParseError(f"name {nm} in a type name")
+        return w(T)
+
+    def unary(self):
+        t = self.pk()
+        if t in ("*", "&", "-", "+", "~", "!", "++", "--"):
+            self.tk()
+            return ("un", t, self.unary())
+        if t == "__extension__":
+            self.tk()
+            return self.unary()
+        if t == "sizeof":
+            self.tk()
+            if self.pk() == "(" and self.type_start(1):
+                self.tk()
+                a = self.i
+                T = self.type_name()
+                spelled = " ".join(self.t[a:self.i])
+                self.ex(")")
+                return ("sizeof", T, spelled, None)
+            return ("sizeof", None, None, self.unary())
+        if t == "(" and (self.type_start(1) or (self.mode == "src" and self.pk(1) == ")")):
+            save = self.i
+            self.tk()
+            if self.acc(")"):
+                return ("tyarg",)
+            T = self.type_name()
+            if self.pk() == "," and self.mode == "src":          # `(s32, void *)`: a macro's parameter-list argument
+                self.i = save
+                self.skip_group()
+                return ("tyarg",)
+            self.ex(")")
+            if self.pk() in (")", ",", ";", "]"):
+                return ("tyarg",)
+            return ("cast", T, self.unary())
+        return self.postfix()
+
+    def postfix(self):
+        t = self.tk()
+        if t == "(":
+            if self.pk() == "{":
+                e = ("stexpr", self.block())
+            else:
+                e = self.expr()
+            self.ex(")")
+        elif t[0] == '"':
+            while self.pk()[:1] == '"':
+                t += self.tk()
+            e = ("str", t)
+        elif t[0].isdigit() or t[0] in ".'" and len(t) > 1:
+            e = ("num", t)
+        elif _IDTOK.match(t) and t not in KEYWORDS:
+            hit = self.look(t)
+            if hit and hit[0] == "loc":
+                e = ("loc", hit[1])
+            elif hit and hit[0] == "ext":
+                e = ("glo", t, hit)
+            else:
+                e = ("glo", t, None)
+        else:
+            raise CopyParseError(f"unexpected {t} near `{' '.join(self.t[max(self.i - 8, 0):self.i + 4])}`")
+        while True:
+            t = self.pk()
+            if t == "[":
+                self.tk()
+                e = ("idx", e, self.expr())
+                self.ex("]")
+            elif t == "(":
+                self.tk()
+                args = []
+                while not self.acc(")"):
+                    if self.mode == "src" and self.type_start():
+                        self.type_name()
+                        args.append(("tyarg",))
+                    else:
+                        args.append(self.assign())
+                    if self.pk() != ")":
+                        self.ex(",")
+                e = ("call", e, args)
+            elif t in ("->", "."):
+                self.tk()
+                e = ("mem", e, self.tk(), t)
+            elif t in ("++", "--"):
+                self.tk()
+                e = ("post", t, e)
+            else:
+                return e
+
+
+def _decay(T):
+    t = _unvol(T)
+    return ("p", t[1]) if t and t[0] == "a" else ("p", t) if t and t[0] == "f" else T
+
+
+def _uncast(e):
+    while e[0] == "cast":
+        e = e[2]
+    return e
+
+
+class _Strict:
+    """The `strict` rendering: the written text with type spellings and casts gone, everything else as spelled."""
+
+    def __init__(self, p, own, alpha):
+        self.p, self.own, self.alpha, self.env = p, own, alpha, p.env
+        self.f = collections.defaultdict(list)          # what the body holds, by kind: the source of `differs in`
+        self.unres = []
+        self.out = []
+
+    def lname(self, uid):
+        return f"v{uid}" if self.alpha else self.p.locals[uid][0]
+
+    def gname(self, e, call=False):
+        n = "@FN@" if e[1] in self.own else e[1]
+        self.f["call" if call else "data"].append(n)
+        return n
+
+    def lab(self, n):
+        if not self.alpha:
+            return n
+        return f"L{self.labels.setdefault(n, len(self.labels))}"
+
+    def top(self, e):
+        return self.x(e)
+
+    def dims(self, T):
+        T, s = _unvol(T), ""
+        while T and T[0] == "a":
+            s += f"[{'' if T[2] is None else T[2]}]"
+            T = _unvol(T[1])
+        return s
+
+    def isvol(self, T):
+        while T:
+            if T[0] == "vol":
+                return True
+            T = T[1] if T[0] in ("p", "a") else None
+        return False
+
+    def lines(self, tree):
+        self.labels = {}
+        self.out = ["params " + ",".join(self.lname(u) for u, l in enumerate(self.p.locals) if l[2])]
+        self.stmts(tree)
+        return self.out
+
+    def add(self, s):
+        self.out.append(s)
+
+    def sub(self, b):
+        self.add("{")
+        self.stmts(b)
+        self.add("}")
+
+    def stmts(self, ss):
+        for s in ss:
+            k = s[0]
+            if k not in ("expr", "decl", "asm", "block"):
+                self.f["ctrl"].append(k)
+            if k == "block":
+                self.stmts(s[1])
+            elif k == "expr":
+                self.add(self.top(s[1]))
+            elif k == "decl":
+                _, uid, T, stor, lab, init = s
+                q = " ".join(stor + (["volatile"] if self.isvol(T) else []) + ([f"asm({lab})"] if lab else []))
+                if q:
+                    self.f["qual"].append(q)
+                self.f["local"].append(self.p.locals[uid][0])
+                self.add(f"decl {q + ' ' if q else ''}{self.lname(uid)}{self.dims(T)}" + (f"={self.x(init)}" if init else ""))
+            elif k == "asm":
+                a = "".join(x if isinstance(x, str) else f"({self.top(x)})" for x in s[1])
+                self.f["qual"].append("asm")
+                self.add(a)
+            elif k == "if":
+                self.add(f"if {self.top(s[1])}")
+                self.sub(s[2])
+                if s[3] is not None:
+                    self.f["ctrl"].append("else")
+                    self.add("else")
+                    self.sub(s[3])
+            elif k in ("while", "switch", "do"):
+                self.add(f"{k} {self.top(s[1])}")
+                self.sub(s[2])
+            elif k == "for":
+                self.add("for " + ";".join("" if e is None else self.top(e) for e in s[1]))
+                self.sub(s[2])
+            elif k == "return":
+                self.add("return" + ("" if s[1] is None else " " + self.top(s[1])))
+            elif k in ("goto", "label"):
+                self.add(f"{k} {self.lab(s[1])}")
+            elif k == "case":
+                self.add("default" if s[1] is None else f"case {self.top(s[1])}")
+            else:
+                self.add(k)
+
+    def x(self, e):
+        k = e[0]
+        if k == "num":
+            self.f["num"].append(e[1])
+            return e[1]
+        if k == "str":
+            return e[1]
+        if k == "loc":
+            return self.lname(e[1])
+        if k == "glo":
+            return self.gname(e)
+        if k == "cast":
+            return self.x(e[2])
+        if k == "tyarg":
+            return "@T@"
+        if k == "sizeof":
+            return f"sizeof({e[2] if e[3] is None else self.x(e[3])})"
+        if k == "call":
+            f, args = _uncast(e[1]), e[2]
+            if f[0] != "glo":
+                return f"{self.x(f)}({','.join(self.x(a) for a in args)})"
+            fn = f[1] in self.own or f[2] or f[1] in self.env.decls or f[1] in self.env.fndefs or f[1].lower().startswith("func_")
+            if not fn:                                            # a macro is a spelling, not a callee; RET_AS(T, fn, ..) views one
+                self.f["macro"].append(f[1])
+                view = f[1] in ("RET_AS", "KR_AS") and len(args) > 1 and args[1][0] == "glo"
+                return f"{f[1]}({','.join(self.gname(a, True) if view and k == 1 else self.x(a) for k, a in enumerate(args))})"
+            return f"{self.gname(f, True)}({','.join(self.x(a) for a in args)})"
+        if k == "mem":
+            self.f["member"].append(e[2])
+            return f"{self.x(e[1])}{e[3]}{e[2]}"
+        if k == "idx":
+            return f"{self.x(e[1])}[{self.x(e[2])}]"
+        if k == "un":
+            if e[1] == "*":
+                self.f["deref"].append("*")
+            return f"{e[1]}({self.x(e[2])})"
+        if k == "post":
+            return f"({self.x(e[2])}){e[1]}"
+        if k in ("bin", "as"):
+            return f"({self.x(e[2])}{e[1]}{self.x(e[3])})"
+        if k == "cond":
+            return f"({self.x(e[1])}?{self.x(e[2])}:{self.x(e[3])})"
+        if k == "comma":
+            return f"({self.x(e[1])},{self.x(e[2])})"
+        if k == "init":
+            return "{" + ",".join(self.x(a) for a in e[1]) + "}"
+        if k == "stexpr":
+            keep, self.out = self.out, []
+            self.stmts(e[1])
+            r, self.out = "({" + ";".join(self.out) + "})", keep
+            return r
+        raise CopyParseError(k)
+
+
+class _N:
+    """A value: its flattened sum (terms [(text, factor)] + constant) and its text as written. A pointer's text is its sum."""
+    __slots__ = ("terms", "c", "txt", "ptr")
+
+    def __init__(self, terms, c, txt=None, ptr=False):
+        self.terms, self.c, self.txt, self.ptr = terms, c, txt, ptr
+
+    def sum(self):
+        s = "".join(("+" if f > 0 else "-") + t + (f"*{abs(f)}" if abs(f) != 1 else "") for t, f in self.terms)
+        s = s[1:] if s[:1] == "+" else s
+        if not self.terms:
+            return str(self.c)
+        return s + (f"{'+' if self.c > 0 else '-'}{abs(self.c):#x}" if self.c else "")
+
+    def __str__(self):
+        return self.sum() if self.ptr or self.txt is None else self.txt
+
+
+def _atom(s, ptr=False):
+    return _N([(s, 1)], 0, None, ptr)
+
+
+class _Member(_Strict):
+    """The `member` rendering of the preprocessed body: every memory access is M[base+offset]:width, whatever spells it."""
+
+    def bad(self, why):
+        self.unres.append(why)
+        return _atom(f"?{len(self.unres)}")
+
+    def top(self, e):
+        return str(self.ev(e)[0])
+
+    x = top
+
+    def dims(self, T):
+        t = _unvol(T)
+        if t is None:
+            self.unres.append("a local of unknown type")
+            return ":?"
+        if t[0] in ("a", "g"):
+            n = self.env.size(t)
+            if n is None and not (t[0] == "a" and t[2] is None):
+                self.unres.append("a local of unknown size")
+            return f":{n}"
+        return ""
+
+    def gtype(self, e):
+        """(type, linker name) of a global name node."""
+        if e[1] in self.own:
+            T, lab = ("f", self.p.ret, None), None
+        elif e[2]:
+            T, lab = e[2][2], e[2][3]
+        else:
+            T, lab = self.env.name_type(e[1])
+        return T, lab or e[1]
+
+    def glo(self, e, call=False):
+        T, n = self.gtype(e)
+        n = "@FN@" if n in self.own else n
+        self.f["call" if call else "data"].append(n)
+        return T, n
+
+    def lv(self, e):
+        """An lvalue: (kind, address _N or name, type); kind mem | var | fn | bad."""
+        k = e[0]
+        if k == "loc":
+            T, n = self.p.locals[e[1]][1], self.lname(e[1])
+            t = _unvol(T)
+            if t is None:
+                return "bad", self.bad(f"the type of {self.p.locals[e[1]][0]}"), None
+            return ("mem", _atom("&" + n, True), T) if t[0] in ("a", "g") else ("var", n, T)
+        if k == "glo":
+            if e[1] in self.env.enums:
+                return "fn", e[1], _S32
+            T, n = self.glo(e)
+            if T is None:
+                return "bad", self.bad(f"the type of {e[1]}"), None
+            return ("fn", n, T) if _unvol(T)[0] == "f" else ("mem", _atom("&" + n, True), T)
+        if k == "mem":
+            self.f["member"].append(e[2])
+            if e[3] == "->":
+                n, T = self.ev(e[1])
+                T = _unvol(T)
+                T = T[1] if T and T[0] == "p" else None
+            else:
+                kind, n, T = self.lv(e[1])
+                if kind != "mem":
+                    T = None
+            v, t = T and T[0] == "vol", _unvol(T)
+            m = self.env.member(t[1], e[2]) if t and t[0] == "g" else None
+            if m is None:
+                return "bad", self.bad(f"the offset of {e[2]}"), None
+            return "mem", _N(n.terms, n.c + m[0], None, True), (("vol", m[1]) if v else m[1])
+        if k == "idx":
+            n, T = self.ev(e[1])
+            i, _ = self.ev(e[2])
+            T = _unvol(T)
+            z = self.env.step(T[1]) if T and T[0] == "p" else None
+            if z is None:
+                return "bad", self.bad("the element size of an index"), None
+            return "mem", self.plus(n, i, z), T[1]
+        if k == "un" and e[1] == "*":
+            n, T = self.ev(e[2])
+            t = _unvol(T)
+            if t and t[0] == "f":
+                return "fn", str(n), t
+            if not t or t[0] != "p":
+                return "bad", self.bad("a dereference of an unknown type"), None
+            if _unvol(t[1]) and _unvol(t[1])[0] == "f":
+                return "fn", str(n), _unvol(t[1])
+            return "mem", n, t[1]
+        if k == "cast":
+            kind, n, _ = self.lv(e[2])
+            return kind, n, e[1]
+        return "bad", self.bad(f"an lvalue of kind {k}"), None
+
+    @staticmethod
+    def plus(a, b, scale):
+        return _N(a.terms + [(t, f * scale) for t, f in b.terms], a.c + b.c * scale, None, True)
+
+    def load(self, lv):
+        kind, n, T = lv
+        t = _unvol(T)
+        if kind == "bad":
+            return n, None
+        if kind in ("fn", "var"):
+            return _atom(n, bool(t) and t[0] == "p"), T
+        if t and t[0] == "a":
+            return _N(n.terms, n.c, None, True), ("p", t[1])
+        z = self.env.size(t)
+        if z is None:
+            return self.bad("the width of an access"), None
+        if len(n.terms) == 1 and n.c == 0 and n.terms[0][1] == 1 and n.terms[0][0][0] == "&":       # *(T *)&x of a scalar local is x
+            for uid, (nm, LT, _p) in enumerate(self.p.locals):
+                if n.terms[0][0] == "&" + self.lname(uid) and _unvol(LT) and _unvol(LT)[0] in ("s", "p") and self.env.size(LT) == z:
+                    return _atom(n.terms[0][0][1:], t[0] == "p"), T
+        self.f["access"].append(f"{n.c:#x}:{z}")
+        return _atom(f"M[{n.sum()}]:{z}{'v' if T[0] == 'vol' else ''}", t[0] == "p"), T
+
+    def step(self, T):
+        """What one unit of ++ / += adds to a value of this type."""
+        t = _unvol(T)
+        if t and t[0] == "p":
+            z = self.env.step(t[1])
+            if z is None:
+                self.unres.append("the step of a pointer")
+            return z or 0
+        return 1
+
+    def ev(self, e):
+        k = e[0]
+        if k == "num":
+            v = _number(e[1])
+            self.f["num"].append(str(v) if v is not None else e[1])
+            return (_N([], v), _S32) if v is not None else (_atom(e[1]), ("s", 8, "f"))
+        if k == "str":
+            return _atom(e[1], True), ("p", ("s", 1, "s"))
+        if k in ("loc", "glo", "mem", "idx") or (k == "un" and e[1] == "*"):
+            return self.load(self.lv(e))
+        if k == "cast":
+            n, _ = self.ev(e[2])
+            t = _unvol(e[1])
+            return (_N(n.terms, n.c, n.txt, True) if t and t[0] == "p" else n), e[1]
+        if k == "tyarg":
+            return self.bad("a type argument"), None
+        if k == "sizeof":
+            if e[3] is None:
+                z = self.env.size(e[1])
+            else:
+                keep = {a: list(b) for a, b in self.f.items()}
+                kind, _n, T = self.lv(e[3]) if e[3][0] in ("loc", "glo", "mem", "idx", "un") else ("", 0, self.ev(e[3])[1])
+                self.f = collections.defaultdict(list, keep)
+                z = self.env.size(T)
+            return (_N([], z), ("s", 4, "u")) if z is not None else (self.bad("a sizeof"), None)
+        if k == "call":
+            f, T = _uncast(e[1]), None
+            if f[0] == "glo" and not (f[2] and f[2][2] and f[2][2][0] != "f"):
+                T, n = self.glo(f, True)
+                T = _unvol(T)
+                if T is None:
+                    T = ("f", _S32, None)                        # C89: an undeclared function returns int
+                elif T[0] != "f":
+                    n, T = self.load(("mem", _atom("&" + n, True), T))
+                if e[1][0] == "cast":
+                    T = e[1][1]
+            else:
+                n, T = self.ev(e[1])
+            T = _unvol(T)
+            if T and T[0] == "p":
+                T = _unvol(T[1])
+            args = ",".join(str(self.ev(a)[0]) for a in e[2])
+            R = T[1] if T and T[0] == "f" else None
+            return _atom(f"{n}({args})", bool(R) and R[0] == "p"), R
+        if k == "un":
+            if e[1] == "&":
+                kind, n, T = self.lv(e[2])
+                if kind == "bad":
+                    return n, None
+                if kind == "fn":
+                    return _atom(n, True), ("p", T)
+                return (n if kind == "mem" else _atom("&" + n, True)), ("p", T)
+            if e[1] in ("++", "--"):
+                n, T = self.load(self.lv(e[2]))
+                return _atom(f"({e[1]}{n}@{self.step(T)})"), T
+            n, T = self.ev(e[2])
+            if e[1] == "+":
+                return n, T
+            if e[1] == "-" and not n.terms:
+                return _N([], -n.c), T
+            return _atom(f"{e[1]}({n})"), _S32 if e[1] == "!" else T
+        if k == "post":
+            n, T = self.load(self.lv(e[2]))
+            return _atom(f"({n}{e[1]}@{self.step(T)})"), T
+        if k == "as":
+            n, T = self.load(self.lv(e[2]))
+            r, _ = self.ev(e[3])
+            if e[1] in ("+=", "-="):
+                r = self.plus(_N([], 0), r, self.step(T)) if self.step(T) != 1 else r
+            return _atom(f"({n}{e[1]}{r})"), T
+        if k == "cond":
+            c, (a, T), (b, U) = self.ev(e[1])[0], self.ev(e[2]), self.ev(e[3])
+            return _atom(f"({c}?{a}:{b})"), T if _unvol(T) and _unvol(T)[0] == "p" else U if _unvol(U) else T
+        if k == "comma":
+            a, (b, T) = self.ev(e[1])[0], self.ev(e[2])
+            return _atom(f"({a},{b})"), T
+        if k in ("init", "stexpr"):
+            return _atom(_Strict.x(self, e)), None
+        if k != "bin":
+            raise CopyParseError(k)
+        op, (a, T), (b, U) = e[1], self.ev(e[2]), self.ev(e[3])
+        t, u = _unvol(T), _unvol(U)
+        pa, pb = bool(t) and t[0] == "p", bool(u) and u[0] == "p"
+        if op in "+-":
+            if t is None or u is None:
+                return self.bad("a sum of an unknown type"), None
+            sg = 1 if op == "+" else -1
+            if pa and pb:
+                z = self.env.step(t[1])
+                return _atom(f"(({a}-{b})/{z})") if z else self.bad("a pointer difference"), _S32
+            if pa or pb:
+                z = self.env.step((t if pa else u)[1])
+                if z is None:
+                    return self.bad("the element size of a pointer sum"), None
+                return (self.plus(a, b, z * sg), T) if pa else (_N([(x, f * z) for x, f in a.terms] + b.terms, a.c * z + b.c, None, True), U)
+            r = self.plus(a, b, sg)
+            r.ptr = a.ptr or b.ptr
+            # an integer sum prints as a pointer's does (`t + x` whatever t's type) unless flattening it would drop a grouping
+            one = len(b.terms) == 1 and b.c == 0 and str(b) in (b.terms[0][0], f"({b.terms[0][0]}*{b.terms[0][1]})")
+            if str(a) != a.sum() or not a.terms or (b.terms and (a.c or not one)):
+                r.txt = str(r.c) if not a.terms and not b.terms else f"({a}{op}{b})"
+            return r, T
+        if op in ("*", "<<") and not b.terms and (op == "*" or 0 <= b.c < 31):
+            m = b.c if op == "*" else 1 << b.c
+            if not a.terms:
+                return _N([], a.c * m), T
+            return _N([(x, f * m) for x, f in a.terms], a.c * m, f"({a}{op}{b})"), T
+        if not a.terms and not b.terms and op in ("*", "|", "&", "<<", ">>"):
+            v = {"*": a.c * b.c, "|": a.c | b.c, "&": a.c & b.c, "<<": a.c << max(b.c, 0), ">>": a.c >> max(b.c, 0)}[op]
+            return _N([], v), T
+        return _atom(f"({a}{op}{b})"), _S32 if op in ("==", "!=", "<", ">", "<=", ">=", "&&", "||") else (T if op in ("<<", ">>") else _S32)
+
+
+def _used_globals(p_tokens, p):
+    loc = {n for n, _t, _p in p.locals}
+    return {t for t in p_tokens if _IDTOK.match(t) and t not in loc and t not in KEYWORDS}
+
+
+def copy_facts(env, src_def, cpp_def, own, head, want=()):
+    """Everything the comparison needs of one body: src_def the definition as written (masked), cpp_def the same preprocessed,
+    own the names of the function itself, want extra names whose file-scope declarations are asked for."""
+    out = dict(err=None, unres=[], src_lines=src_def.count("\n") + 1)
+    for mode, text, cls in (("strict", src_def, _Strict), ("member", cpp_def, _Member)):
+        try:
+            p = _Parser(text, env, "src" if mode == "strict" else "cpp")
+            tree = p.function()
+            r = {}
+            for alpha in (False, True):
+                rd = cls(p, own, alpha)
+                r["alpha" if alpha else "lines"] = rd.lines(tree)
+                r["feat"] = {k: list(v) for k, v in rd.f.items()}
+                out["unres"] = sorted(set(rd.unres))
+            out[mode] = r
+        except (CopyParseError, RecursionError, IndexError, KeyError, TypeError) as x:
+            out["err"] = f"{mode}: {type(x).__name__}: {str(x)[:160]}"
+            out[mode] = None
+            continue
+        if mode == "member":
+            # the declarations in effect: block-scope ones of the body, the TU's file-scope ones of every name it (or the shared text) uses
+            block = {}
+            for st in re.finditer(r"\bextern\b[^;{}]*;", text):
+                try:
+                    for d in env.cdecl.parse(st.group(0)):
+                        block.setdefault(d.name, st.group(0))
+                except env.cdecl.CDeclError:
+                    pass
+            used = (_used_globals(p.t, p) | set(want)) - set(own)
+            out["file_decls"] = {n: env.decls[n][0].strip() for n in sorted(used) if n in env.decls}
+            out["block_decls"] = {n: re.sub(r"\s+", " ", s) for n, s in sorted(block.items())}
+            for n in sorted(own):
+                if n in env.decls:
+                    out["file_decls"]["@FN@"] = re.sub(rf"\b{re.escape(n)}\b", "@FN@", env.decls[n][0].strip())
+            h = re.sub(r"\s+", " ", text.split("{", 1)[0]).strip()
+            h = (h[:h.index("(")] + "()") if p.kr else h
+            out["head"] = re.sub(rf"\b{re.escape(head)}\b", "@FN@", h) + ";"
+            out["ret"] = _ret_key(h[:h.index("(")].rsplit(head, 1)[0], env)
+    return out
+
+
+def _ret_key(text, env=None):
+    """A return type as one comparable word: s32 and int are one type, a pointer keeps its pointee's spelling."""
+    import struct_layout as sl
+    t = sl._norm_type(re.sub(r"\b(static|extern|__inline__|inline)\b", " ", text)) or "int"
+    s = sl.scalar_of(t)
+    if t == "void":
+        return "void"
+    return re.sub(r"\s*\*", " *", t) if s is None or s[1] == "p" else sl.TYPE_OF.get(s, t)
+
+
+def _constants(r, member):
+    """The constants of a rendering; under `member` those outside the M[...] addresses (an offset is `access`, not a constant)."""
+    if not member:
+        return sorted(r["feat"].get("num", []))
+    s, out, d = "\n".join(r["alpha"]), [], 0
+    for m in re.finditer(r"M\[|\[|\]|(?<![\w:@*])(?:0x[0-9a-f]+|\d+)\b", s):
+        t = m.group(0)
+        if t[-1] == "[":
+            d += 1
+        elif t == "]":
+            d -= 1
+        elif not d:
+            out.append(str(int(t, 0)))
+    return sorted(out)
+
+
+def _in_categories(a, b, member):
+    """What two renderings differ in, as far as their inventories tell."""
+    fa, fb = a["feat"], b["feat"]
+    g = lambda f, k: f.get(k, [])
+    ms = lambda f, k: sorted(g(f, k))
+    cats = []
+    pa, pb = (r["alpha"][0] for r in (a, b))
+    if pa != pb:
+        cats.append("parameters")
+    if ms(fa, "local") != ms(fb, "local") or (pa == pb and a["lines"][0] != b["lines"][0]):
+        cats.append("local-count" if len(g(fa, "local")) != len(g(fb, "local")) else "local-names")
+    elif g(fa, "local") != g(fb, "local"):
+        cats.append("local-order")
+    if ms(fa, "call") != ms(fb, "call"):
+        cats.append("callee")
+    if ms(fa, "macro") != ms(fb, "macro"):
+        cats.append("macro-spelling")
+    if ms(fa, "data") != ms(fb, "data") and set(g(fa, "data")) != set(g(fb, "data")):
+        cats.append("data-symbol")
+    if g(fa, "ctrl") != g(fb, "ctrl"):
+        cats.append("control-flow")
+    if ms(fa, "qual") != ms(fb, "qual"):
+        cats.append("pins/qualifiers")
+    if member:
+        if ms(fa, "access") != ms(fb, "access"):
+            cats.append("access")
+    elif len(g(fa, "member")) != len(g(fb, "member")):
+        cats.append("member-vs-cast")
+    elif ms(fa, "member") != ms(fb, "member"):
+        cats.append("member-name")
+    na, nb = _constants(a, member), _constants(b, member)
+    if na != nb and "member-vs-cast" not in cats:                 # a cast's offset is a constant only in the cast form
+        cats.append("constant" if sorted(str(_number(x)) for x in na) != sorted(str(_number(x)) for x in nb) else "constant-spelling")
+    return cats if set(cats) - {"local-names"} else cats + ["expression"]
+
+
+def compare_copies(ref, cp, mode):
+    """(verdict, [what it differs in], first differing pair) of one copy against its class's text under one masking."""
+    if ref.get(mode) is None or cp.get(mode) is None:
+        return "differs", ["unparsed"], (ref.get("err") or cp.get("err") or "")
+    if mode == "member" and (ref["unres"] or cp["unres"]):
+        why = (["shared text: " + u for u in ref["unres"]] + ["copy: " + u for u in cp["unres"]])[:3]
+        return "differs", ["unresolved-offset"], "; ".join(why)
+    a, b = ref[mode], cp[mode]
+    if a["lines"] == b["lines"]:
+        return "type-only", [], ""
+    if a["alpha"] == b["alpha"]:
+        return "differs", ["local-names"], ""
+    # the first differing pair is read with locals numbered, so a rename does not hide the real difference
+    pair = next(((x, y) for x, y in zip(a["alpha"], b["alpha"]) if x != y), None) or ("(end)", "(more statements)")
+    return "differs", _in_categories(a, b, mode == "member"), f"{pair[0][:150]}  <>  {pair[1][:150]}"
+
+
+def decl_conflicts(ref, cp):
+    """[(name, scope, the copy's, the text's)]: the declarations in effect for the copy that cc1 would refuse beside the text's
+    (cdecl.compatible). Scope `file` when both stand at file scope, `block` when one is a block-scope view."""
+    import cdecl
+    out = []
+
+    def one(text, name):
+        try:
+            return next((d for d in cdecl.parse(text) if d.name == name), None)
+        except cdecl.CDeclError:
+            return None
+    carried = ref.get("carried")
+    tx = dict(ref.get("file_decls") or {})
+    if carried is not None:                                       # a shared header carries its own externs; the rest is its TU's
+        tx = {n: s for n, s in carried.items()}
+    tx.pop("@FN@", None)
+    tx = {n: (s, "file") for n, s in tx.items()}
+    tx.update({n: (s, "block") for n, s in (ref.get("block_decls") or {}).items()})
+    mine = {n: (s, "file") for n, s in (cp.get("file_decls") or {}).items()}
+    for n, s in (cp.get("block_decls") or {}).items():
+        mine.setdefault(n, (s, "block"))                          # a file-scope one is what a shared text would meet
+    if ref.get("head"):
+        tx["@FN@"] = (ref["head"], "file")
+    for n in sorted(set(tx) & set(mine)):
+        (ts, tsc), (ms, msc) = tx[n], mine[n]
+        key = "FN__" if n == "@FN@" else n
+        a, b = one(ms.replace("@FN@", key), key), one(ts.replace("@FN@", key), key)
+        if a and b and not cdecl.compatible(a, b):
+            out.append((n, "file" if (tsc, msc) == ("file", "file") else "block", re.sub(r"\s+", " ", ms), re.sub(r"\s+", " ", ts)))
+    return out
+
+
+def _copy_worker(job):
+    """(tu, [(key, line, header or None, sig name, want)]) -> [(key, facts)]: one cpp run per TU."""
+    import cdecl
+    import subprocess
+    tu, items = job
+    raw = (REPO / tu).read_text(errors="surrogateescape")
+    masked = mask_text(raw)
+    r = subprocess.run(cdecl.CPP + [tu], capture_output=True, cwd=REPO)
+    if r.returncode:
+        return [(k, dict(err=f"cpp failed: {r.stderr.decode(errors='replace')[-160:]}", strict=None, member=None, unres=[]))
+                for k, *_ in items]
+    env = _Env(r.stdout.decode(errors="surrogateescape"))
+    alias = dict(alias_decls(masked))
+    spans = {masked.count("\n", 0, s) + 1: (s, c, nm) for s, _e, nm, _o, c in def_spans(masked)}
+    out = []
+    for key, line, header, signame, want in items:
+        carried = None
+        if header:
+            hm = mask_text((REPO / header).read_text(errors="surrogateescape"))
+            hd = [(s, c, nm) for s, _e, nm, _o, c in def_spans(hm)]
+            sfn = None
+            for ln in masked.split("\n")[:line]:
+                m = SHARED_FN_DEF.match(ln)
+                sfn = m.group(1) if m else sfn
+            s, c, nm = next((x for x in hd if x[2] == "SHARED_FN" or x[2].lower() == signame.lower()), hd[0])
+            src, head = hm[s:c + 1], (sfn if nm == "SHARED_FN" else nm)
+            own = {nm, head, alias.get(head, head)}
+            carried = {}
+            for st in cdecl.split_statements(hm[:s] + hm[c + 1:]):
+                try:
+                    for d in cdecl.parse(st.text):
+                        if d.storage != "typedef":
+                            carried.setdefault(d.name, st.text.strip())
+                except cdecl.CDeclError:
+                    pass
+        else:
+            s, c, head = spans[line]
+            src, own = masked[s:c + 1], {head, alias.get(head, head)}
+        own |= {signame} if signame else set()
+        cpp_def = env.fndefs.get(head)
+        if cpp_def is None:
+            out.append((key, dict(err=f"{head}: no definition in the cpp output", strict=None, member=None, unres=[])))
+            continue
+        f = copy_facts(env, src.lstrip(), cpp_def, own, head, want)
+        f["carried"] = carried
+        f["fakes"] = 0 if header else "\n".join(raw.split("\n")[line - 1:line - 1 + src.count("\n") + 1]).count("!FAKE")
+        if header:
+            f["fakes"] = (REPO / header).read_text(errors="surrogateescape").count("!FAKE")
+        out.append((key, f))
+    return out
+
+
+def _ret_worker(job):
+    """(file, names) -> (file, {name: [return types its plain declarations and definitions give it]}, included shared headers)."""
+    import type_census as tc
+    rel, names = job
+    masked = mask_text((REPO / rel).read_text(errors="surrogateescape"))
+    got = collections.defaultdict(set)
+    for m in tc.EXTERN_FN.finditer(masked):
+        if m.group(2).lower() in names and not m.group(5):       # a labelled view (`f_v(..) __asm__("f")`) is a declared exception
+            got[m.group(2).lower()].add(_ret_key(m.group(1)))
+    inc = [os.path.normpath(os.path.join(os.path.dirname(rel), x)) for x in INCLUDE_LINE.findall(masked)]
+    return rel, {k: sorted(v) for k, v in got.items()}, sorted({x for x in inc if x.startswith("src/shared/")})
+
+
+def _named_types(note):
+    return sorted(set(re.findall(r"dead type (\w+): no user", note)))
+
+
+def run_copies(classes, forms, exc, aliases, dirs, jobs, out_dir):
+    """The --copies report: cache/census/share/{copies.jsonl,copies.txt}. Read-only on the tree."""
+    import subprocess
+    import compile_only
+    import share_body as sb
+    by_h = {c["h"]: c for c in classes}
+    picked, other = [], collections.Counter()
+    for c in classes:
+        heads = {forms[i["alias"]][i["addr"]].get("header") for i in c["insts"] if i["form"] in SHARED_FORMS} - {None}
+        c["ntexts"] = len({i["text_hash"] for i in c["insts"] if i["form"] == "def"}) + len(heads)
+        if c["h"] in exc:
+            picked.append(c)
+        elif c["ntexts"] >= 2:
+            why = "twin-covered" if "TWIN-COVERED" in c["flags"] else "every site shared, two headers" if c["verdict"] == "A" else \
+                "text tier" if any(g.get("tier") == "h_text" for g in c["groups"]) else "unexplained"
+            other[why] += 1
+            if c["copies"]:
+                picked.append(c)
+    picked.sort(key=lambda c: c["h"])
+    # one site per distinct definition; the reference of each class
+    sites, refs, jobs_by_tu = {}, {}, collections.defaultdict(list)
+    for c in picked:
+        h = c["h"]
+        c["insts"].sort(key=lambda i: (i["addr"], i["alias"]))
+        for i in c["insts"]:
+            if i["form"] == "def":
+                sites.setdefault((h, i["tu"], i["line"]), i)
+        n = collections.Counter(forms[i["alias"]][i["addr"]]["header"] for i in c["insts"] if i["form"] in SHARED_FORMS)
+        if n:
+            hdr = min(n, key=lambda x: (-n[x], x))
+            i = next(i for i in c["insts"] if i["form"] in SHARED_FORMS and forms[i["alias"]][i["addr"]]["header"] == hdr)
+            refs[h] = dict(kind="shared", src=hdr, tu=i["tu"], line=i["line"], key=(h, "@ref"), text=(REPO / hdr).read_text(errors="surrogateescape"),
+                           nhash=[r["text_hash"] for r in scan_text((REPO / hdr).read_text(errors="surrogateescape"), hdr) if r["form"] == "def"])
+            jobs_by_tu[i["tu"]].append((refs[h]["key"], i["line"], hdr, i["name"], ()))
+        elif any(i["form"] == "def" for i in c["insts"]):
+            cands = sb.cross_texts(c, [])
+            tu, line = cands[0]["src"].rsplit(":", 1)
+            refs[h] = dict(kind="best-ranked", src=cands[0]["src"], key=(h, tu, int(line)), ntexts=len(cands), text=cands[0]["body"],
+                           nhash=[sites[(h, tu, int(line))]["text_hash"]], cands=cands)
+    for (h, tu, line), i in sites.items():
+        want = tuple(sorted(set(re.findall(r"\b[A-Za-z_]\w*\b", refs[h]["text"])) - KEYWORDS))
+        jobs_by_tu[tu].append(((h, tu, line), line, None, i["name"], want))
+    facts = {}
+    with ProcessPoolExecutor(max_workers=min(jobs, 12)) as ex:
+        work = [(tu, sorted(v, key=lambda x: (x[1], x[0]))) for tu, v in sorted(jobs_by_tu.items())]
+        for res in ex.map(_copy_worker, work, chunksize=2):
+            facts.update(res)
+    # the records
+    recs = []
+    for (h, tu, line), i in sorted(sites.items(), key=lambda kv: (kv[0][0], kv[1]["addr"], kv[0][1], kv[0][2])):
+        rf, me = facts[refs[h]["key"]], facts[(h, tu, line)]
+        same = i["text_hash"] in refs[h]["nhash"]
+        rec = dict(h=h, reason=exc[h]["reason"] if h in exc else "-", flags=by_h[h]["flags"], tu=tu, func=i["name"], addr=f"0x{i['addr']:08X}",
+                   line=line, end=i["end"], nlines=i["nlines"], against=refs[h]["kind"], against_src=refs[h]["src"],
+                   is_reference=(refs[h]["key"] == (h, tu, line)))
+        for mode in ("strict", "member"):
+            v, cats, pair = ("same-text", [], "") if same else compare_copies(rf, me, mode)
+            rec[mode], rec[mode + "_in"], rec[mode + "_first"] = v, cats, pair
+        if rf.get("fakes") != me.get("fakes"):
+            rec["fakes"] = [rf.get("fakes"), me.get("fakes")]
+        rec["ret"] = me.get("ret")
+        rec["decl_conflicts"] = [] if rec["is_reference"] else [list(x) for x in decl_conflicts(rf, me)]
+        recs.append(rec)
+    rows = _judge_rows(exc, by_h, recs, refs, facts, aliases, dirs, forms, jobs, subprocess, compile_only, sb)
+    out = REPO / out_dir
+    out.mkdir(parents=True, exist_ok=True)
+    with open(out / "copies.jsonl", "w") as f:
+        for r in recs:
+            f.write(json.dumps(dict(kind="copy", **r), sort_keys=True) + "\n")
+        for r in rows:
+            f.write(json.dumps(dict(kind="row", **r), sort_keys=True) + "\n")
+    txt = _render_copies(classes, picked, recs, rows, other, exc, refs)
+    (out / "copies.txt").write_text(txt + "\n")
+    return txt, sum(1 for r in recs if "unparsed" in r["strict_in"] + r["member_in"])
+
+
+def _judge_rows(exc, by_h, recs, refs, facts, aliases, dirs, forms, jobs, subprocess, compile_only, sb):
+    """Per exceptions row: does its reason still reproduce at HEAD, where a static check can tell."""
+    mine = collections.defaultdict(list)
+    for r in recs:
+        mine[r["h"]].append(r)
+    # RETURN-LIE: every return type the class's definitions and their binaries' plain declarations give its functions
+    lie = {h: by_h[h] for h in exc if exc[h]["reason"] == "RETURN-LIE" and h in by_h}
+    names = {n["name"].lower() for c in lie.values() for n in c["insts"]}
+    tus = {a: [p.relative_to(REPO).as_posix() for p in compile_only.tus_of(a, dirs)] for a in aliases}
+    files = sorted({t for a in {i["alias"] for c in lie.values() for i in c["insts"]} for t in tus[a]} |
+                   {p.relative_to(REPO).as_posix() for p in (REPO / "src/shared").rglob("*.h")})
+    rets, incs = {}, {}
+    if lie:
+        with ProcessPoolExecutor(max_workers=min(jobs, 12)) as ex:
+            for rel, got, inc in ex.map(_ret_worker, [(f, names) for f in files], chunksize=16):
+                rets[rel], incs[rel] = got, inc
+    twins = (REPO / "docs/struct-twins.md").read_text(errors="surrogateescape")
+    rows = []
+    for h in sorted(exc):
+        reason, note = exc[h]["reason"], exc[h]["note"]
+        c = by_h.get(h)
+        row = dict(h=h, reason=reason, copies=len(mine[h]))
+        if c is None:
+            rows.append(dict(row, verdict="class-gone", evidence="no class of this h_exact with 2 or more instances at HEAD"))
+            continue
+        if reason == "RETURN-LIE":
+            d = {r["ret"] for r in mine[h] if r["ret"]} | ({facts[refs[h]["key"]]["ret"]} if h in refs and facts[refs[h]["key"]].get("ret") else set())
+            x = collections.defaultdict(set)
+            for i in c["insts"]:
+                for t in tus[i["alias"]]:
+                    for f in [t] + incs.get(t, []):
+                        for ty in rets.get(f, {}).get(i["name"].lower(), ()):
+                            x[ty].add(i["alias"])
+            seen = sorted(d | set(x))
+            if not d:
+                v, ev = "not-checkable", "no C definition with a readable return type"
+            else:
+                v = "cleared" if len(seen) == 1 else "reproduces"
+                ev = f"definitions return {'|'.join(sorted(d))}; declarations in the member binaries " + \
+                     (", ".join(f"{t} ({len(b)} binaries)" for t, b in sorted(x.items())) or "none")
+        elif reason == "DEAD-TYPE":
+            v, ev = _judge_dead(note, c, refs[h], twins, subprocess, sb) if h in refs else ("not-checkable", "no private copy")
+        elif reason == "TU-CONFLICT":
+            m = re.search(r"cause[^:]*: .*?conflicting types for `(\w+)'", note)
+            if not m:
+                v, ev = "not-checkable", "the note's compiler line names no declaration conflict: " + note.rsplit("cause", 1)[-1][:120]
+            else:
+                sym = m.group(1)
+                key = "@FN@" if sym.lower() in {i["name"].lower() for i in c["insts"]} else sym
+                hits = [(r, x) for r in mine[h] for x in r["decl_conflicts"] if x[0] == key]
+                ref = facts[refs[h]["key"]]
+                known = key == "@FN@" or key in (ref.get("carried") or {}) or key in ref.get("file_decls", {}) or key in ref.get("block_decls", {})
+                if ref.get("member") is None:
+                    v, ev = "not-checkable", "the text did not parse"
+                elif hits:
+                    r, x = hits[0]
+                    v, ev = "reproduces", f"{sym}: {len(hits)} of {len(mine[h])} copies, {x[1]} scope; {r['tu']} has `{x[2]}`, the text `{x[3]}`"
+                else:
+                    others = sorted({x[0] for r in mine[h] for x in r["decl_conflicts"]})
+                    v = "cleared"
+                    ev = f"{sym}: " + ("no member TU's declaration conflicts with the text's" if known else "the text no longer declares it") + \
+                         (f"; other conflicts remain: {', '.join(others[:4])}" if others else "")
+                    row["other_conflicts"] = len(others)
+        else:
+            v, ev = "not-checkable", "only the byte gate can tell"
+        rows.append(dict(row, verdict=v, evidence=ev))
+    return rows
+
+
+_TYPE_USES = {}
+
+
+def _judge_dead(note, c, ref, twins, subprocess, sb):
+    """DEAD-TYPE: a type the note names still dies when it is defined, has no user outside the class's copies, and at least one but
+    not every copy's text uses it."""
+    names = _named_types(note)
+    if not names:
+        return "not-checkable", "the note names no type"
+    priv = {(i["tu"], i["line"]): i for i in c["insts"] if i["form"] == "def"}
+    texts = [mask_text(sb.def_text(dict(i, cross=True))) for _k, i in sorted(priv.items())]
+    if ref["kind"] == "shared":
+        texts.append(mask_text(ref["text"]))
+    dies, ev = False, []
+    for n in names:
+        if n not in _TYPE_USES:
+            r = subprocess.run(["git", "grep", "-w", "-o", "-F", n, "--", "src", "include"], cwd=REPO, capture_output=True, text=True)
+            heads = [ln for ln in r.stdout.splitlines() if re.match(r"(include/[^/]+\.h|src/shared/[^/]+\.h):", ln)]
+            _TYPE_USES[n] = (sb.type_def_span(n), len(r.stdout.splitlines()) - len(heads), len(heads))
+        span, uses, inhead = _TYPE_USES[n]
+        rx = re.compile(rf"\b{re.escape(n)}\b")
+        having = sum(1 for t in texts if rx.search(t))
+        own = sum(len(rx.findall(sb.def_text(dict(i, cross=True)))) for i in priv.values())
+        if ref["kind"] == "shared":
+            own += len(rx.findall(ref["text"]))
+        outside = uses - own
+        state = "no longer defined" if span is None and not inhead else f"{outside} uses outside the class" if outside > 0 else \
+            "no copy uses it" if not having else "every text uses it" if having == len(texts) else f"used only by {having} of {len(texts)} copies"
+        if state.startswith("used only"):
+            dies = True
+        ev.append(f"{n}: {state}" + (", twin-listed" if rx.search(twins) else ""))
+    return "reproduces" if dies else "cleared", "; ".join(ev)
+
+
+def _render_copies(classes, picked, recs, rows, other, exc, refs):
+    """copies.txt: counts only what this run measured; every line names its denominator (R41)."""
+    L = []
+    in_rows = [r for r in recs if r["reason"] != "-"]
+    pr = {(r["h"], r["tu"]) for r in in_rows}
+    L.append("share_census --copies: private copies of duplicated functions, compared with types masked")
+    L.append("Equality here means one source text can probably serve; only the byte gate proves it.")
+    L.append(f"exception rows {len(exc)}, their classes at HEAD {sum(1 for h in exc if h in {c['h'] for c in classes})}; private copies {len(pr)} "
+             f"(distinct TU per class), {len(in_rows)} definitions")
+    L.append(f"classes outside the ledger with 2 or more text forms: {sum(other.values())}: " + (", ".join(f"{k} {n}" for k, n in sorted(other.items())) or "none")
+             + f"; their private definitions {len(recs) - len(in_rows)}")
+    cmp_ = collections.Counter(refs[h]["kind"] for h in exc if h in refs)
+    RANK = {"reference": 0, "same-text": 1, "type-only": 2, "differs": 3}
+
+    def by_copy(mode, rr):                                        # a copy with several definitions counts under its worst one
+        worst = {}
+        for r in rr:
+            v = "reference" if r["is_reference"] else r[mode]
+            k = (r["h"], r["tu"])
+            worst[k] = max(worst.get(k, v), v, key=RANK.get)
+        return collections.Counter(worst.values())
+    L.append("compared with (ledgered classes): " + ", ".join(f"{k} {n}" for k, n in sorted(cmp_.items())))
+    for mode in ("strict", "member"):
+        L.append("")
+        L.append(f"[{mode}] copies by reason x verdict (`reference` = the class's own best-ranked text; definitions in brackets)")
+        for reason in sorted({r["reason"] for r in recs}):
+            rr = [r for r in recs if r["reason"] == reason]
+            n = collections.Counter("reference" if r["is_reference"] else r[mode] for r in rr)
+            nl = sum(r["nlines"] for r in rr if r[mode] == "type-only")
+            cp = by_copy(mode, rr)
+            L.append(f"  {reason:12s} {sum(cp.values()):5d} [{len(rr)}]  " + "  ".join(f"{v} {cp[v]} [{n[v]}]" for v in RANK) + f"  type-only lines {nl}")
+        n = collections.Counter(x for r in recs for x in r[mode + "_in"])
+        L.append(f"  differs only by renamed locals: {sum(1 for r in recs if r[mode + '_in'] == ['local-names'])} definitions")
+        L.append("  differs in: " + ", ".join(f"{k} {v}" for k, v in sorted(n.items(), key=lambda kv: (-kv[1], kv[0]))))
+    nl = {m: sum(r["nlines"] for r in in_rows if r[m] == "type-only") for m in ("strict", "member")}
+    either = [r for r in in_rows if "type-only" in (r["strict"], r["member"])]
+    L.append("")
+    L.append(f"type-only under either masking, ledgered classes: {len(either)} definitions, {sum(r['nlines'] for r in either)} lines "
+             f"(strict {nl['strict']}, member {nl['member']})")
+    L.append(f"definitions whose declarations conflict with the text's: {sum(1 for r in in_rows if r['decl_conflicts'])} of {len(in_rows)}; "
+             f"of the type-only ones {sum(1 for r in either if r['decl_conflicts'])}")
+    whole = collections.defaultdict(list)
+    for r in in_rows:
+        whole[r["h"]].append(r)
+    allok = [h for h, v in whole.items() if all(r["is_reference"] or r["strict"] != "differs" or r["member"] != "differs" for r in v)]
+    L.append(f"classes whose every other copy is same-text or type-only: {len(allok)} of {len(whole)}")
+    L.append("")
+    L.append("exception rows: does the reason still reproduce")
+    for reason in sorted({r["reason"] for r in rows}):
+        n = collections.Counter(r["verdict"] for r in rows if r["reason"] == reason)
+        L.append(f"  {reason:12s} {sum(n.values()):5d}  " + "  ".join(f"{v} {n[v]}" for v in ("reproduces", "cleared", "not-checkable", "class-gone")))
+    cross = [c for c in classes if ("E" in c["flags"] or "F" in c["flags"]) and c["verdict"] != "A"]
+    L.append("")
+    L.append(f"reconcile (summarize's cross_address_deferred): {len(cross)} classes, {sum(c['copies'] for c in cross)} private copies; "
+             f"ledgered {sum(1 for c in cross if c['h'] in exc)} classes, {sum(c['copies'] for c in cross if c['h'] in exc)} copies; "
+             f"the ledger's same-vram classes {sum(1 for h in exc if h not in {c['h'] for c in cross})}, "
+             f"{sum(c['copies'] for c in classes if c['h'] in exc and c['h'] not in {x['h'] for x in cross})} copies")
+    for reason in sorted({v["reason"] for v in exc.values()}):
+        cc = [c for c in cross if c["h"] in exc and exc[c["h"]]["reason"] == reason]
+        L.append(f"  cross {reason:12s} {len(cc):5d} classes {sum(c['copies'] for c in cc):6d} copies")
+    return "\n".join(L)
+
+
+# ----------------------------------------------------------------------------------------------------------------------
 # self-test fixture (R39): every verdict and flag, in memory
 # ----------------------------------------------------------------------------------------------------------------------
 def selftest():
@@ -796,9 +2316,49 @@ def selftest():
         pins = [r for r in recs if r["form"] == "def" and r["name"] == "func_80128300"][0]
         if not (pins["pins"] and pins["alias"]):
             print("selftest: the alias-form def lost its PINS/ALIAS flags"); ok -= 1
+    if not selftest_copies():
+        ok -= 1
     total = len(exp)
     print(f"selftest: {ok}/{total} verdicts correct" + ("" if ok == total else " — FAIL"))
     return ok == total
+
+
+def selftest_copies():
+    """--copies: one base text against variants, under both maskings; the TU is given as preprocessed text (no cpp run)."""
+    pre = ("typedef int s32; typedef short s16; typedef unsigned char u8;\n"
+           "typedef struct { s32 a; u8 pad4[0xC]; s32 unk10; s32 unk14; union { s32 w; struct { s16 lo, hi; } h; } unk18; s32 arr[4]; } T;\n"
+           "typedef struct { s32 v[4]; s32 pos; } V; typedef struct { Missing m; s32 late; } U;\nextern s32 D_1; extern void g(s32);\n")
+    base = "s32 f(T *p, s32 i) { s32 t; t = p->unk10 + 4; g(p->unk18.h.hi); return t + p->arr[i]; }"
+    want = [   # (variant, strict, member, a category of the member difference)
+        ("s32 f(T *p, s32 i) { s32 t; t = p->unk10 + 4; g(p->unk18.h.hi); return t + p->arr[i]; }", "type-only", "type-only", None),
+        ("s16 *f(T *p, int i) { u8 *t; t = (u8 *)((s32)p->unk10 + 4); g((s16)p->unk18.h.hi); return (s16 *)(t + p->arr[i]); }", "type-only", "type-only", None),
+        ("s32 f(u8 *p, s32 i) { s32 t; t = *(s32 *)(p + 0x10) + 4; g(((s16 *)p)[13]); return t + ((s32 *)(p + 0x1C))[i]; }", "differs", "type-only", None),
+        ("s32 f(V *p, s32 i) { s32 t; t = p->pos + 4; g(((T *)p)->unk18.h.hi); return t + *(s32 *)((s32)p + (i << 2) + 0x1C); }", "differs", "type-only", None),
+        (base.replace("+ 4", "+ 5"), "differs", "differs", "constant"),
+        (base.replace("g(p->unk18.h.hi)", "g(7)"), "differs", "differs", "constant"),
+        (base.replace("unk10", "unk14"), "differs", "differs", "access"),
+        ("s32 f(U *p, s32 i) { s32 t; t = p->late + 4; g(((T *)p)->unk18.h.hi); return t + ((T *)p)->arr[i]; }", "differs", "differs", "unresolved-offset"),
+        (base.replace("unk18.h.hi", "unk18.w"), "differs", "differs", "access"),
+        (re.sub(r"\bt\b", "q", base), "differs", "differs", "local-names"),
+        (base.replace("g(", "g2("), "differs", "differs", "callee"),
+        (base.replace("s32 t;", 'register s32 t __asm__("$4");'), "differs", "differs", "pins/qualifiers"),
+        (base.replace("return t", "if (t) return t"), "differs", "differs", "control-flow"),
+    ]
+    good = True
+    facts = lambda d: copy_facts(_Env(pre + d), d, d, {"f"}, "f")
+    ref = facts(base)
+    for d, st, mb, cat in want:
+        cp = facts(d)
+        got = (compare_copies(ref, cp, "strict")[0], *compare_copies(ref, cp, "member")[:2])
+        if got[:2] != (st, mb) or (cat and cat not in got[2]) or cp["err"]:
+            print(f"selftest: --copies: got {got} expected {(st, mb, cat)} err {cp['err']}: {d}")
+            good = False
+    a, b = dict(file_decls={"D_1": "extern s32 D_1;", "g": "extern void g(s32);"}), dict(file_decls={"D_1": "extern u8 D_1;", "g": "extern void g(s32);"})
+    if [x[:2] for x in decl_conflicts(a, b)] != [("D_1", "file")]:
+        print(f"selftest: --copies: decl_conflicts {decl_conflicts(a, b)}")
+        good = False
+    print(f"selftest: --copies {len(want)} text cases {'OK' if good else 'FAIL'}")
+    return good
 
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -814,6 +2374,7 @@ def main():
     ap.add_argument("--no-cache", action="store_true")
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--quiet", action="store_true")
+    ap.add_argument("--copies", action="store_true", help="compare every private copy with its class's text, types masked; writes copies.jsonl/.txt only")
     a = ap.parse_args()
     if a.selftest:
         sys.exit(0 if selftest() else 1)
@@ -831,6 +2392,13 @@ def main():
     exceptions = load_exceptions(a.exceptions)
     verb = verbatim_instances()
     classes, cov = classify(sigs, forms, groups, spaces, dirs, twins, twin_of, verb, exceptions, scope=a.scope, keep_instances=True)
+    if a.copies:
+        if cov["unaccounted"] or notes["multi_form"]:
+            sys.exit("share_census: COVERAGE DEFECT, run without --copies and fix it first (R32)")
+        txt, unparsed = run_copies(classes, forms, exceptions, aliases, dirs, a.jobs, a.out_dir)
+        print(txt)
+        print(f"share_census --copies: {a.out_dir}/copies.jsonl, copies.txt; {unparsed} definition(s) not parsed")
+        sys.exit(0)
     summary = summarize(classes, cov, notes, aliases)
     ctrl = controls(classes, sigs, forms)
     macro_tokens = 0
