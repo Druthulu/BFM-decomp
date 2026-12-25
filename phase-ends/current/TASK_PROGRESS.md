@@ -15,8 +15,13 @@ on, read that range) holds every coder's result; this file is the summary and th
 ## In flight (two coders, agent ids; their reports come to T22's expert)
 - c81 (aaf0dab213a140b36), the tree's only editor: lands `.run/3.45/t22/c80/part3.patch` (main, resident, md_*; 75 files; holds c78 and c79) with its KEPT rows, then a second landing with the open script and union rows
   of those regions. Uncommitted edits in src, include and config are ITS landing: never restore or discard them. Brief `.run/3.45/t22/c81/brief.md`.
-- c83 (a382e692b081ce6c7), private tree `.run/3.45/t22/c83/wt`: reworks `.run/3.45/t22/c82/part.patch` (shared, ov_MAIN; 87 files) without new alias declarations, retypes the globals fleet-wide, lands after c81.
-  Brief `.run/3.45/t22/c83/brief.md`. When c81 has reported, tell c83 by SendMessage that the tree is free.
+- c83 has REPORTED (handoff, logs/T22.c83.md, T22.c83.progress.md b7699dc469): `.run/3.45/t22/c83/part.patch` against 13e4425053, 3,810 files, replaces c82's patch; not landed (c81 was in its second landing). Private fleet judge
+  4,000 IDENTICAL, 284 LINKED, 0 DIFF; sig --check 0; no cheap gates, census, scratch_cmp or R22. All 29 aliases gone (22 a true type, 7 back to a cast with rows). 168 of 199 rows applied, 22 KEPT, 9 open (left83.txt).
+  To land it (fresh coder, once c81 has reported): its note's "Next step"; ledger rows cast_views_c83.tsv + alias_rows_c83.tsv, not c82's; don't rerun g2.py. The 284 LINKED objects come from guess_g_BoxHitCenterX's Y and Z now being
+  .vy/.vz of one SVECTOR: handland.sh needs an explicit list of exactly those objects, each proven by its linked bytes (as c76 did for two), every other object IDENTICAL, then R22 and all gates. Never a general tolerance.
+  Still to do there: the 9 open rows, guess_g_OpenMenuId, ov_MAIN menu panel sites, the open script and union rows. Not banked yet: CAST_*(T, p, k) on a retyped pointer scales k; c82's quick judge read LINKED as DIFF, so its DIFF
+  verdicts on another symbol's member deserve a second look.
+  Open question from c83: D_80078EAE is guess_g_PlayerRecord.unk36; needs about 4,700 `u8 []` declarations retyped. Recommendation: do it by script as its own landing, the record type is known and the cast is not byte-needed.
 - No patch of the expert's own.
 
 ## Hypotheses rejected with evidence
@@ -29,7 +34,7 @@ on, read that range) holds every coder's result; this file is the summary and th
 - After c81 and c83 land, what is left in the region is a few hundred casts: KEPT with both attempts, a few open sources without a fact (11 judged open), and rows without a second try. Then T22 can close.
 
 ## Next 5 steps
-1. Archive this file as logs/T22.progress21.md; check whether c81 and c83 still run (pgrep, their logs in .run/3.45/t22/c81 and c83, ListAgents) before starting any coder. Take their reports, verify commit, gate log and ratchet, bank
+1. Archive this file as logs/T22.progress21.md; check whether c81 still runs (pgrep, its logs in .run/3.45/t22/c81, ListAgents) before starting any coder. Take their reports, verify commit, gate log and ratchet, bank
    lessons, update T22.progress.md.
 2. Finish what they leave (fresh coder from their progress notes). Then a fresh census and open.tsv, reclassified: every cast on a typeable source of shared, main+resident, md_* and ov_MAIN is typed, KEPT or wall with a
    ledger row, or listed for T30 with its reason. The done-when wants 0 unledgered.
