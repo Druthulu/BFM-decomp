@@ -1,26 +1,26 @@
 /* func_80162B1C — shared body (overlay slot 0x80128158, h_exact 433ff414). ONE source: instantiated by #include at each
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 extern void func_80162CC4(void);
-extern s32 D_80126D40[];
+extern void (**D_80126D40)(Ent_80164930_80164930 *);
 extern s32 D_8011F9D0;
 void func_80162B1C(void) {
-    s32 *s3 = D_80126D40[0];
+    void (**s3)(Ent_80164930_80164930 *) = D_80126D40;
     s32 s2 = 0;
     s32 s1 = 0;
     Ent_80164930_80164930 *s0;
     Unkstruct_800B5BD8 *a0; Unkstruct_8001C9D0 *mo;
     MATRIX *p;
-    s32 fp;
-    void (*f)(void *);
+    void (*f)(Ent_80164930_80164930 *);
+
     do {
         s0 = (Ent_80164930_80164930 *)(s1 + (s32)&D_8011F9D0);
         s0->unk44.h.unk44 = s0->unk4.i.hi.u;
         s0->unk44.h.unk46 = s0->unk8.i.hi.u;
         s0->unk44.h.unk48 = s0->unkC.i.hi.u;
         if (s0->f0 != 0) {
-            fp = s3[s0->f0 - 1];
-            if (fp != 0) {
-                f = (void (*)(void *))fp;
+            f = s3[s0->f0 - 1];
+            if (f != 0) {
+
                 f(s0);
             } else {
                 ((void (*)(void *))func_80162CC4)(s0);

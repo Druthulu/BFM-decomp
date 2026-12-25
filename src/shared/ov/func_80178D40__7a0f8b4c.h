@@ -144,11 +144,11 @@ void func_80178D40(Unkstruct_801202A0 *arg0, Cmd_80178D40 *arg1)
         D_8018FB24 = 3;
         break;
     case 0x4D:
-        v10.vx = arg1->a.v->unk0;
+        v10.vx = arg1->a.v->vx;
         v10.vy = 0;
-        v10.vz = arg1->a.v->unk4;
+        v10.vz = arg1->a.v->vz;
         guess_RotTransSVWithObjMatrix(arg0, &v10, &v18);
-        v18.pad = arg1->a.v->unk6.u;
+        v18.pad = arg1->a.v->pad;
         func_80179D78(&v18);
         D_8018FB24 = 3;
         break;

@@ -9,23 +9,23 @@ s32 func_8014FA70(Unkstruct_80126B58 *a0) {
     s32 s1;
     s32 v0;
     SVECTOR in;
-    Unkstruct_801343C4 out;
+    SVECTOR out;
     in.vx = a0->unk88.u.vx;
     in.vy = CAST_ALIAS(u16, (u8 *)a0, 0x8A);
     in.vz = CAST_ALIAS(u16, (u8 *)a0, 0x8C);
-    out.unk0 = CAST_ALIAS(u16, (u8 *)a0, 0x6);
-    out.unk2 = CAST_ALIAS(u16, (u8 *)a0, 0xA);
-    out.unk4 = CAST_ALIAS(u16, (u8 *)a0, 0xE);
+    out.vx = CAST_ALIAS(u16, (u8 *)a0, 0x6);
+    out.vy = CAST_ALIAS(u16, (u8 *)a0, 0xA);
+    out.vz = CAST_ALIAS(u16, (u8 *)a0, 0xE);
     s1 = func_80133784(1, &in, (s32)&out);
     if (s1 != 0) {
-        CAST_ALIAS(s16, (u8 *)a0, 0x6) = out.unk0;
-        CAST_ALIAS(s16, (u8 *)a0, 0xA) = out.unk2;
-        a0->unkC.i.hi.s = out.unk4;
-        v0 = out.unk6.b;
+        CAST_ALIAS(s16, (u8 *)a0, 0x6) = out.vx;
+        CAST_ALIAS(s16, (u8 *)a0, 0xA) = out.vy;
+        a0->unkC.i.hi.s = out.vz;
+        v0 = (u8)out.pad;
         if (v0 != 0) {
             a0->unk16C = v0;
         }
-        a0->unk16E = out.unk6.u >> 13;
+        a0->unk16E = (u16)out.pad >> 13;
         if (a0->unk16C == 0x1D) {
             if ((guess_TestGameFlag(0x21) & 0xFF) == 0) {
                 s1 &= ~0x2000;
@@ -36,7 +36,7 @@ s32 func_8014FA70(Unkstruct_80126B58 *a0) {
         }
         return s1;
     }
-    v0 = out.unk6.b;
+    v0 = (u8)out.pad;
     if (v0 != 0) {
         a0->unk16C = v0;
     }

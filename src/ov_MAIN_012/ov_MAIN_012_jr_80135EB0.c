@@ -585,7 +585,7 @@ extern s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3);
 extern s32 func_80133CD4(int arg0, S0_801347A0 *cmd, SVECTOR *base, s32 * arr);
 extern s32 guess_Vec3sDotAdd(Vec3s *a0, Vec3s *a1, s32 a2);
 extern s32 guess_PlaneDistBelowLimit(s16 *a0, Vec3s *a1, s32 a2, s16 *a3);
-extern s32 func_801343C4(s32 angle, Unkstruct_801343C4 *p1, SVECTOR *p2);
+extern s32 func_801343C4(s32 angle, SVECTOR *p1, SVECTOR *p2);
 extern s32 func_80134510(SVECTOR *param);
 extern s32 func_801345F8(s32 arg);
 extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
@@ -595,7 +595,7 @@ extern s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
 extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern int func_80134A74(int, s16, s16, int);
 extern int func_80135168(u16 arg0, u16 *p1, u16 *p2);
-extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, Unkstruct_801343C4 *param_4);
+extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, SVECTOR *param_4);
 
 
 // @class: struct

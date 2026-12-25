@@ -4528,12 +4528,12 @@ s32 func_80018450(RenderHead *a0, s32 a1)
 
 extern Rec_800 D_800B97D8[];
 
-extern void func_800599B8(Unkstruct_801343C4 *rect, void *data);
+extern void func_800599B8(RECT *rect, void *data);
 extern void func_80053D44(void *data, TexInfo_800184F0 *out);
 extern void func_80058890(void *data, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 
 void func_800184F0(void) {
-    Unkstruct_801343C4 *rect = (Unkstruct_801343C4 *)0x1F800000;
+    RECT *rect = (RECT *)0x1F800000;
     TexInfo_800184F0 tmp;
     Rec_800 *e;
     DispItem_800184F0 *p;
@@ -4572,34 +4572,34 @@ void func_800184F0(void) {
 
         b9:
             if (e->d == 0) {
-                rect->unk0 = p->x;
-                rect->unk2 = p->y;
+                rect->x = p->x;
+                rect->y = p->y;
                 goto tail;
             }
-            rect->unk0 = ((u32)e->c > 0x20) << 8;
-            rect->unk2 = e->c | 0x1E0;
+            rect->x = ((u32)e->c > 0x20) << 8;
+            rect->y = e->c | 0x1E0;
             goto tail;
 
         b0:
             if (e->d == 0) {
-                rect->unk0 = p->x;
-                rect->unk2 = p->y;
+                rect->x = p->x;
+                rect->y = p->y;
                 goto tail;
             }
-            rect->unk0 = e->x;
-            rect->unk2 = e->y;
+            rect->x = e->x;
+            rect->y = e->y;
         tail:
-            rect->unk4 = p->w;
-            rect->unk6 = p->h;
+            rect->w = p->w;
+            rect->h = p->h;
             func_800599B8(rect, p->data);
             goto cont;
 
         b5:
             func_80053D44(p->data, &tmp);
-            rect->unk0 = tmp.x;
-            rect->unk2 = tmp.y;
-            rect->unk4 = tmp.w;
-            rect->unk6 = tmp.h;
+            rect->x = tmp.x;
+            rect->y = tmp.y;
+            rect->w = tmp.w;
+            rect->h = tmp.h;
             func_800599B8(rect, tmp.data);
             goto cont;
 
@@ -6615,7 +6615,7 @@ void CdReadSectorReadyCB(u8 reason) {
                     func_800599B8(p->rectp, q);
                     i++;
                     r = p->rectp;
-                    q += (s16)r->unk4 / 2;
+                    q += r->w / 2;
                     p->rectp = r + 1;
                 } while (i < n);
             }
@@ -6627,10 +6627,10 @@ void CdReadSectorReadyCB(u8 reason) {
         case 5:
             p->texIdx = 0;
             func_80043994(p->mask, 0x10);
-            p->rect.unk6.u = 0x20;
-            p->rect.unk4 = 0x20;
-            p->rect.unk2 = 0;
-            p->rect.unk0 = 0;
+            p->rect.h = 0x20;
+            p->rect.w = 0x20;
+            p->rect.y = 0;
+            p->rect.x = 0;
             p->bit = 1;
             p->byteIdx = 0;
             for (;;) {
@@ -6646,10 +6646,10 @@ void CdReadSectorReadyCB(u8 reason) {
                 } else {
                     p->bit <<= 1;
                 }
-                p->rect.unk0 += 0x20;
-                if ((s16)p->rect.unk0 > 0x3FF) {
-                    p->rect.unk0 = 0;
-                    p->rect.unk2 += 0x20;
+                p->rect.x += 0x20;
+                if (p->rect.x > 0x3FF) {
+                    p->rect.x = 0;
+                    p->rect.y += 0x20;
                 }
             }
         tilePhase:
@@ -6716,10 +6716,10 @@ void CdReadSectorReadyCB(u8 reason) {
             p->phase = 0;
             goto post;
         cont1:
-            p->rect.unk0 += 0x20;
-            if ((s16)p->rect.unk0 > 0x3FF) {
-                p->rect.unk0 = 0;
-                p->rect.unk2 += 0x20;
+            p->rect.x += 0x20;
+            if (p->rect.x > 0x3FF) {
+                p->rect.x = 0;
+                p->rect.y += 0x20;
             }
         } while ((p->mask[p->byteIdx] & p->bit) == 0);
         break;
@@ -13827,7 +13827,7 @@ extern s32 D_80078D88[];
 extern long *func_800249F0(Src_249F0_t *f, s32 verts, s32 norms, long *prim, s32 count, s32 shift, s32 ot);
 extern u8 * func_80024DE8(TmdG3 *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 *ot);
 extern u8 * func_8002528C(Face2 *pr, Vec8_800 *vtx, Vec8_800 *nrm, void *arg3, s32 n, s32 shift, u32 *ot);
-extern void * func_80025504(GFace *prim, GVec8 *vtx, GVec8 *nrm, POLY_G4 *poly, s32 n, s32 shift, u32 *ot);
+extern u8 * func_80025504(GFace *prim, GVec8 *vtx, GVec8 *nrm, u8 *pkt, s32 n, s32 shift, u32 *ot);
 extern u8 *func_80025A30(TMD_P_G4G *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 *ot);
 extern void *func_80025CBC(void *prims, void *scr, void *cols, void *packets, s32 count, s32 otshift, u32 *ot);
 extern u32 * func_80025EB8(Prim20 *prim, SVEC8_80025EB8 *verts, SVEC8_80025EB8 *norms, POLY_FT4 *pkt0, s32 n, s32 shift, u32 *ot);
@@ -13856,7 +13856,7 @@ void func_80024448(GsDOBJ2 *param_1, GsOT *param_2, u32 param_3)
      * later definition draws only a "type mismatch with previous external decl" warning,
      * and the emitted bytes are identical (measured on a synthetic TU, S72m_1). */
     extern POLY_F4 * func_80024BC0(Face *f, SVECTOR_80024BC0 *sv, SVECTOR_80024BC0 *nv, POLY_F4 *poly0, s32 n, s32 shift, u32 *ot);
-    extern POLY_G4 * func_80025000(SRCQ *p, SVEC_80025000 *verts, SVEC_80025000 *norms, POLY_G4 *poly0, s32 n, s32 shift, u32 *ot);
+    extern u8 * func_80025000(SRCQ *p, SVEC_80025000 *verts, SVEC_80025000 *norms, u8 *pkt, s32 n, s32 shift, u32 *ot);
     extern PG3 * func_80025818(FaceT3 *prim, SVEC8_80025818 *vtx, SVEC8_80025818 *nrm, PG3 *poly, s32 n, s32 shift, u32 *ot);
     extern POLY_FT4 * func_80026128(FaceT3 *face, SVEC8_80026128 *vtx, SVEC8_80026128 *nrm, POLY_FT4 *arg3, s32 count, s32 shift, u32 *ot);
     extern PolyGT4 * func_800262D8(FaceGT4 *face, SVEC8_800262D8 *vtx, SVEC8_800262D8 *nrm, PolyGT4 *arg3, s32 count, s32 shift, u32 *ot);
@@ -13874,7 +13874,7 @@ void func_80024448(GsDOBJ2 *param_1, GsOT *param_2, u32 param_3)
         switch ((*s0 >> 24) & 0xFC) {
         case 0x20:
             if (flag) {
-                D_800A5E60 = (u8 *)func_80024DE8(s0, vtx, nrm, D_800A5E60, CNT, param_3, OT);
+                D_800A5E60 = func_80024DE8(s0, vtx, nrm, D_800A5E60, CNT, param_3, OT);
                 iVar -= CNT;
                 s0 = (u32 *)((u8 *)s0 + CNT * 24);
             } else {
@@ -13885,7 +13885,7 @@ void func_80024448(GsDOBJ2 *param_1, GsOT *param_2, u32 param_3)
             break;
         case 0x28:
             if (flag) {
-                D_800A5E60 = (u8 *)func_80025000(s0, vtx, nrm, D_800A5E60, CNT, param_3, OT);
+                D_800A5E60 = func_80025000(s0, vtx, nrm, D_800A5E60, CNT, param_3, OT);
                 iVar -= CNT;
                 s0 = (u32 *)((u8 *)s0 + CNT * 32);
             } else {
@@ -13919,7 +13919,7 @@ void func_80024448(GsDOBJ2 *param_1, GsOT *param_2, u32 param_3)
                     iVar -= CNT;
                     s0 = (u32 *)((u8 *)s0 + CNT * 20);
                 } else {
-                    D_800A5E60 = (u8 *)func_8002528C(s0, vtx, nrm, D_800A5E60, CNT, param_3, OT);
+                    D_800A5E60 = func_8002528C(s0, vtx, nrm, D_800A5E60, CNT, param_3, OT);
                     iVar -= CNT;
                     s0 = (u32 *)((u8 *)s0 + CNT * 20);
                 }
@@ -13939,7 +13939,7 @@ void func_80024448(GsDOBJ2 *param_1, GsOT *param_2, u32 param_3)
                 iVar -= CNT;
                 s0 = (u32 *)((u8 *)s0 + CNT * 24);
             } else {
-                D_800A5E60 = (u8 *)func_80025504(s0, vtx, nrm, D_800A5E60, CNT, param_3, OT);
+                D_800A5E60 = func_80025504(s0, vtx, nrm, D_800A5E60, CNT, param_3, OT);
                 iVar -= CNT;
                 s0 = (u32 *)((u8 *)s0 + CNT * 24);
             }
@@ -14112,8 +14112,8 @@ u8 *func_80024DE8(TmdG3 *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 
     s32 flag;
     s32 z;
     u32 *otp;
-    POLY_G3 *pkt2; DRM *d;
-    pkt2 = (POLY_G3 *)pkt;
+    u8 *pkt2; POLY_G3 *p; DRM *d; /* pkt2 steps over G3 and draw mode packets */
+    pkt2 = pkt;
 
     if (n != 0) {
         /* Identity no-op (emits nothing). It must sit in the loop PREHEADER (inside the
@@ -14135,32 +14135,32 @@ u8 *func_80024DE8(TmdG3 *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 
                 gte_nclip();
                 gte_stopz(&z);
                 if (z > 0) {
-                    gte_stsxy3_ft3(pkt2);
+                    p = (POLY_G3 *)pkt2; gte_stsxy3_ft3(p);
                     gte_avsz3();
                     gte_stotz(&z);
                     gte_ldv0(nrm + prim->n0 * 8);
                     gte_ldrgb(&prim->rgb0);
                     gte_nccs();
-                    gte_strgb(&pkt2->r0);
+                    gte_strgb(&p->r0);
                     gte_ldrgb(&prim->rgb1);
                     gte_nccs();
-                    gte_strgb(&pkt2->r1);
+                    gte_strgb(&p->r1);
                     gte_ldrgb(&prim->rgb2);
                     gte_nccs();
-                    gte_strgb(&pkt2->r2);
-                    pkt2->code = (pkt2->code & 2) | 0x30;
+                    gte_strgb(&p->r2);
+                    p->code = (p->code & 2) | 0x30;
                     otp = ot + (z >> shift);
-                    pkt2->tag = (*otp & 0xFFFFFF) | 0x6000000;
-                    *otp = (u32)pkt2 & 0xFFFFFF;
-                    pkt2++;
+                    p->tag = (*otp & 0xFFFFFF) | 0x6000000;
+                    *otp = (u32)p & 0xFFFFFF;
+                    pkt2 += sizeof(POLY_G3);
                     if (D_800A2B78 != 0) {
-                        if (pkt2[-1].code & 2) {
+                        if (p->code & 2) {
                             d = (DRM *)pkt2; otp = ot + (z >> shift);
                             d->unk0.v1.unk3 = 1;
                             d->code0 = ((D_800A2B78 & 3) << 5) | 0xE100000A;
                             d->unk0.v0.tag = (*otp & 0xFFFFFF) | 0x1000000;
                             *otp = (u32)d & 0xFFFFFF;
-                            pkt2 = (POLY_G3 *)(d + 1);
+                            pkt2 = (u8 *)(d + 1);
                         }
                     }
                 }
@@ -14169,7 +14169,7 @@ u8 *func_80024DE8(TmdG3 *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 
             prim++;
         } while (n != 0);
     }
-    return (u8 *)pkt2;
+    return pkt2;
 }
 
 
@@ -14197,13 +14197,13 @@ u8 *func_80024DE8(TmdG3 *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 
 
 extern s32 D_800A2B78;
 
-POLY_G4 *func_80025000(SRCQ *p, SVEC_80025000 *verts, SVEC_80025000 *norms, POLY_G4 *poly0, s32 n,
+u8 *func_80025000(SRCQ *p, SVEC_80025000 *verts, SVEC_80025000 *norms, u8 *pkt, s32 n,
                    s32 shift, u32 *ot)
 {
     struct { s32 flag; s32 z; } g;
     u32 *otp;
-    POLY_G4 *prim;
-    POLY_G4 *poly = poly0;
+    POLY_G4 *poly; DRM *d;
+    u8 *pk = pkt; /* pk steps over G4 and draw mode packets */
     
 
     while (n != 0) {
@@ -14214,7 +14214,7 @@ POLY_G4 *func_80025000(SRCQ *p, SVEC_80025000 *verts, SVEC_80025000 *norms, POLY
             gte_nclip();
             gte_stopz(&g.z);
             if (g.z > 0) {
-                gte_stsxy3_ft3(poly);
+                poly = (POLY_G4 *)pk; gte_stsxy3_ft3(poly);
                 gte_ldv0(&verts[p->v3]);
                 gte_rtps();
                 gte_stflg(&g.flag);
@@ -14243,18 +14243,18 @@ POLY_G4 *func_80025000(SRCQ *p, SVEC_80025000 *verts, SVEC_80025000 *norms, POLY
                     poly->tag = (*otp & 0xFFFFFF) | 0x08000000;
                     *otp = (u32)poly & 0xFFFFFF;
 
-                    prim = poly;
-                    poly = (POLY_G4 *)((u8 *)poly + 0x24);
+                    pk += sizeof(POLY_G4);
+
 
                     if (D_800A2B78 != 0) {
-                        if ((prim->code & 2) != 0) {
-                            otp = &ot[g.z >> shift];
-                            setlen(poly, 1);
-                            LOWU(poly->r0) =
+                        if ((poly->code & 2) != 0) {
+                            d = (DRM *)pk; otp = &ot[g.z >> shift];
+                            d->unk0.v1.unk3 = 1;
+                            d->code0 =
                                 0xE100000A | ((D_800A2B78 & 3) << 5);
-                            poly->tag = (*otp & 0xFFFFFF) | 0x01000000;
-                            *otp = (u32)poly & 0xFFFFFF;
-                            poly = (POLY_G4 *)((u8 *)poly + 8);
+                            d->unk0.v0.tag = (*otp & 0xFFFFFF) | 0x01000000;
+                            *otp = (u32)d & 0xFFFFFF;
+                            pk = (u8 *)(d + 1);
                         }
                     }
                 }
@@ -14263,7 +14263,7 @@ POLY_G4 *func_80025000(SRCQ *p, SVEC_80025000 *verts, SVEC_80025000 *norms, POLY
         n--;
         p++;
     }
-    return poly;
+    return pk;
 }
 
 
@@ -14284,7 +14284,7 @@ extern s32 D_800A2B78;
 u8 *func_8002528C(Face2 *pr, Vec8_800 *vtx, Vec8_800 *nrm, void *arg3, s32 n, s32 shift, u32 *ot)
 {
     struct { s32 flag, opz, sz1, sz2, sz3; } g;
-    POLY_G3 *pk = (POLY_G3 *)arg3; DRM *d;
+    u8 *pk = arg3; POLY_G3 *p; DRM *d; /* pk steps over G3 and draw mode packets */
     u32 *otp;
     s32 z;
 
@@ -14316,21 +14316,21 @@ u8 *func_8002528C(Face2 *pr, Vec8_800 *vtx, Vec8_800 *nrm, void *arg3, s32 n, s3
                         gte_avsz3();
                         gte_stotz(&g.opz);
                     }
-                    gte_ldrgb(&pr->rgb);
+                    p = (POLY_G3 *)pk; gte_ldrgb(&pr->rgb);
                     gte_ldv3(&nrm[pr->n0], &nrm[pr->n1], &nrm[pr->n2]);
                     gte_ncct();
                     gte_strgb3_g3(pk);
                     otp = &ot[g.opz >> shift];
-                    pk->tag = (*otp & 0xFFFFFF) | 0x6000000;
-                    *otp = (u32)pk & 0xFFFFFF;
-                    pk++;
-                    if (D_800A2B78 != 0 && (pk[-1].code & 2)) {
+                    p->tag = (*otp & 0xFFFFFF) | 0x6000000;
+                    *otp = (u32)p & 0xFFFFFF;
+                    p++; pk = (u8 *)p;
+                    if (D_800A2B78 != 0 && (p[-1].code & 2)) {
                         d = (DRM *)pk; otp = &ot[g.opz >> shift];
                         d->unk0.v1.unk3 = 1;
                         d->code0 = 0xE100000A | ((D_800A2B78 & 3) << 5);
                         d->unk0.v0.tag = (*otp & 0xFFFFFF) | 0x1000000;
                         *otp = (u32)d & 0xFFFFFF;
-                        pk = (POLY_G3 *)(d + 1);
+                        pk = (u8 *)(d + 1);
                     }
                 }
             }
@@ -14338,7 +14338,7 @@ u8 *func_8002528C(Face2 *pr, Vec8_800 *vtx, Vec8_800 *nrm, void *arg3, s32 n, s3
             pr++;
         } while (n != 0);
     }
-    return (u8 *)pk;
+    return pk;
 }
 
 
@@ -14380,7 +14380,7 @@ u8 *func_8002528C(Face2 *pr, Vec8_800 *vtx, Vec8_800 *nrm, void *arg3, s32 n, s3
 extern s32 D_80078D88[];
 extern s32 D_800A2B78;
 
-void *func_80025504(GFace *prim, GVec8 *vtx, GVec8 *nrm, POLY_G4 *poly, s32 n, s32 shift,
+u8 *func_80025504(GFace *prim, GVec8 *vtx, GVec8 *nrm, u8 *pkt, s32 n, s32 shift,
                 u32 *ot)
 {
     s32 flag;
@@ -14389,8 +14389,8 @@ void *func_80025504(GFace *prim, GVec8 *vtx, GVec8 *nrm, POLY_G4 *poly, s32 n, s
     s32 zmax, ztmp;
     u32 *op;
     DRM *dm;
-    POLY_G4 *pk = poly;   /* the output cursor is walked as a LOCAL copy (its biv's initial value is then the
-                       * parameter's pseudo, loop.c:6327/4120, so poly's pseudo is tied back into $a3);
+    POLY_G4 *poly; u8 *pk = pkt;   /* steps over G4 and draw mode packets; the output cursor is walked as a LOCAL copy (its biv's initial value is then the
+                       * parameter's pseudo, loop.c:6327/4120, so pkt's pseudo is tied back into $a3);
                        * the face list is walked through the PARAMETER itself (its giv init reads $a0). */
 
     for (; n != 0; n--, prim++) {
@@ -14405,14 +14405,14 @@ void *func_80025504(GFace *prim, GVec8 *vtx, GVec8 *nrm, POLY_G4 *poly, s32 n, s
         if (p <= 0) {
             continue;
         }
-        gte_stsxy3_ft3(pk);
+        poly = (POLY_G4 *)pk; gte_stsxy3_ft3(poly);
         gte_ldv0(&vtx[prim->v3]);
         gte_rtps();
         gte_stflg(&flag);
         if (flag & 0xffffefff) {
             continue;
         }
-        gte_stsxy(&pk->x3);
+        gte_stsxy(&poly->x3);
         if (D_80078D88[0] & 0x8000) {
             gte_stsz4(&sz0, &sz1, &sz2, &sz3);
             zmax = sz2;
@@ -14433,25 +14433,25 @@ void *func_80025504(GFace *prim, GVec8 *vtx, GVec8 *nrm, POLY_G4 *poly, s32 n, s
         }
         gte_ldrgb(&prim->rgb);
         gte_ldv3(&nrm[prim->n0], &nrm[prim->n1], &nrm[prim->n2]);
-        gte_ncct();
-        gte_strgb3_g3(pk);
+        poly = (POLY_G4 *)pk; gte_ncct();
+        gte_strgb3_g3(poly);
         gte_ldv0(&nrm[prim->n3]);
         gte_nccs();
-        gte_strgb(&pk->r3);
+        gte_strgb(&poly->r3);
 
         op = &ot[p >> shift];
-        pk->tag = (*op & 0xffffff) | 0x08000000;
-        *op = (u32)pk & 0xffffff;
-        pk++;
+        poly->tag = (*op & 0xffffff) | 0x08000000;
+        *op = (u32)poly & 0xffffff;
+        poly++; pk = (u8 *)poly;
         if (D_800A2B78 != 0) {
-            if (pk[-1].code & 2) {
+            if (poly[-1].code & 2) {
                 dm = (DRM *)pk;
                 op = &ot[p >> shift];
                 dm->unk0.v1.unk3 = 1;
                 dm->code0 = 0xe100000a | ((D_800A2B78 & 3) << 5);
                 dm->unk0.v0.tag = (*op & 0xffffff) | 0x01000000;
                 *op = (u32)dm & 0xffffff;
-                pk = (POLY_G4 *)((u8 *)dm + 8);
+                pk = (u8 *)(dm + 1);
             }
         }
     }
@@ -14578,8 +14578,8 @@ u8 *func_80025A30(TMD_P_G4G *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, 
     long flag;
     long z;
     u32 *o;
-    POLY_G4 *pkt2; DRM *d;
-    pkt2 = (POLY_G4 *)pkt;
+    u8 *pkt2; POLY_G4 *p; DRM *d; /* pkt2 steps over G4 and draw mode packets */
+    pkt2 = pkt;
 
     if (n != 0) {
     for (; n != 0; n--, prim++) {
@@ -14596,42 +14596,42 @@ u8 *func_80025A30(TMD_P_G4G *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, 
         if (z <= 0) {
             continue;
         }
-        gte_stsxy3_ft3(pkt2);
+        p = (POLY_G4 *)pkt2; gte_stsxy3_ft3(p);
         gte_ldv0(vtx + (prim->v3 << 3));
         gte_rtps();
         gte_stflg(&flag);
         if (flag & 0xFFFFEFFF) {
             continue;
         }
-        gte_stsxy(&pkt2->x3);
+        gte_stsxy(&p->x3);
         gte_avsz4();
         gte_stotz(&z);
 
         gte_ldv0(nrm + (prim->n0 << 3));
         gte_ldrgb(&prim->c0);
         gte_nccs();
-        gte_strgb(&pkt2->r0);
+        gte_strgb(&p->r0);
         gte_ldrgb(&prim->c1);
         gte_nccs();
-        gte_strgb(&pkt2->r1);
+        gte_strgb(&p->r1);
         gte_ldrgb(&prim->c2);
         gte_nccs();
-        gte_strgb(&pkt2->r2);
+        gte_strgb(&p->r2);
         gte_ldrgb(&prim->c3);
         gte_nccs();
-        gte_strgb(&pkt2->r3);
+        gte_strgb(&p->r3);
 
-        pkt2->code = (pkt2->code & 2) | 0x38;
+        p->code = (p->code & 2) | 0x38;
 
         o = &ot[z >> shift];
-        pkt2->tag = (*o & 0xFFFFFF) | 0x08000000;
-        *o = (u32)pkt2 & 0xFFFFFF;
-        pkt2++;
+        p->tag = (*o & 0xFFFFFF) | 0x08000000;
+        *o = (u32)p & 0xFFFFFF;
+        pkt2 += sizeof(POLY_G4);
 
         if (D_800A2B78 == 0) {
             continue;
         }
-        if ((pkt2[-1].code & 2) == 0) {
+        if ((p->code & 2) == 0) {
             continue;
         }
         d = (DRM *)pkt2; o = &ot[z >> shift];
@@ -14639,10 +14639,10 @@ u8 *func_80025A30(TMD_P_G4G *prim, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, 
         d->code0 = ((D_800A2B78 & 3) << 5) | 0xE100000A;
         d->unk0.v0.tag = (*o & 0xFFFFFF) | 0x01000000;
         *o = (u32)d & 0xFFFFFF;
-        pkt2 = (POLY_G4 *)(d + 1);
+        pkt2 = (u8 *)(d + 1);
     }
     }
-    return (u8 *)pkt2;
+    return pkt2;
 }
 
 
@@ -15140,7 +15140,7 @@ extern u8 *D_800A5E60;
  * The §183 __asm__-label alias binds a locally-typed name to the real symbol, so the
  * call site keeps its `u8 *` result with no declaration conflict at the definitions. */
 extern u8 * func_800273F4(TmdG3 *f, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 *ot);
-extern void * func_800275BC(Prim20 *prim, SVEC_800275BC *vp, void *nrm, POLY_G4 *pk, s32 n, s32 shift, u32 *ot);
+extern void * func_800275BC(Prim20 *prim, SVEC_800275BC *vp, void *nrm, u8 *pk, s32 n, s32 shift, u32 *ot);
 extern void * func_800277DC(void *a0, SVECTOR800277DC *a1, void *a2, u8 *a3, s32 count, s32 shift, s32 *ot);
 extern long *aF80027058(Src_249F0_t *f, s32 verts, s32 norms, long *prim, s32 count, s32 shift, s32 ot) __asm__("func_80027058");
 extern long *aF80027200(Face *f, s32 verts, s32 norms, long *prim, s32 count, s32 shift, s32 ot) __asm__("func_80027200");
@@ -15364,8 +15364,8 @@ u8 *func_800273F4(TmdG3 *f, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 *ot
     s32 flag;
     s32 z;
     u32 *otp;
-    POLY_G3 *pkt2; DRM *d;
-    pkt2 = (POLY_G3 *)pkt;
+    u8 *pkt2; POLY_G3 *p; DRM *d; /* pkt2 steps over G3 and draw mode packets */
+    pkt2 = pkt;
 
     if (n != 0) {
         do {
@@ -15376,25 +15376,25 @@ u8 *func_800273F4(TmdG3 *f, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 *ot
                 gte_nclip();
                 gte_stopz(&z);
                 if (z > 0) {
-                    gte_stsxy3_ft3(pkt2);
+                    p = (POLY_G3 *)pkt2; gte_stsxy3_ft3(p);
                     gte_avsz3();
                     gte_stotz(&z);
-                    LOWU(pkt2->r0) = f->rgb0;
-                    LOWU(pkt2->r1) = f->rgb1;
-                    LOWU(pkt2->r2) = f->rgb2;
-                    pkt2->code = (pkt2->code & 2) | 0x30;
+                    LOWU(p->r0) = f->rgb0;
+                    LOWU(p->r1) = f->rgb1;
+                    LOWU(p->r2) = f->rgb2;
+                    p->code = (p->code & 2) | 0x30;
                     otp = ot + (z >> shift);
-                    pkt2->tag = (*otp & 0xFFFFFF) | 0x6000000;
-                    *otp = (u32)pkt2 & 0xFFFFFF;
-                    pkt2++;
+                    p->tag = (*otp & 0xFFFFFF) | 0x6000000;
+                    *otp = (u32)p & 0xFFFFFF;
+                    pkt2 += sizeof(POLY_G3);
                     if (D_800A2B78 != 0) {
-                        if (pkt2[-1].code & 2) {
+                        if (p->code & 2) {
                             d = (DRM *)pkt2; otp = ot + (z >> shift);
                             d->unk0.v1.unk3 = 1;
                             d->code0 = ((D_800A2B78 & 3) << 5) | 0xE100000A;
                             d->unk0.v0.tag = (*otp & 0xFFFFFF) | 0x1000000;
                             *otp = (u32)d & 0xFFFFFF;
-                            pkt2 = (POLY_G3 *)(d + 1);
+                            pkt2 = (u8 *)(d + 1);
                         }
                     }
                 }
@@ -15403,7 +15403,7 @@ u8 *func_800273F4(TmdG3 *f, u8 *vtx, u8 *nrm, u8 *pkt, s32 n, s32 shift, u32 *ot
             f++;
         } while (n != 0);
     }
-    return (u8 *)pkt2;
+    return pkt2;
 }
 
 
@@ -15422,15 +15422,15 @@ extern s32 D_800A2B78;
                         /* 8 bytes */
 
 
-void *func_800275BC(Prim20 *prim, SVEC_800275BC *vp, void *nrm, POLY_G4 *pk, s32 n,
+void *func_800275BC(Prim20 *prim, SVEC_800275BC *vp, void *nrm, u8 *pk, s32 n,
                     s32 shift, u32 *ot)
 {
     s32 flag;
     s32 otz;
-    u32 *op; DRM *d;
+    u32 *op; DRM *d; POLY_G4 *p; /* pk steps over G4 and draw mode packets */
 
     if (n == 0) {
-        return (void *)pk;
+        return pk;
     }
 
     do {
@@ -15441,32 +15441,32 @@ void *func_800275BC(Prim20 *prim, SVEC_800275BC *vp, void *nrm, POLY_G4 *pk, s32
             gte_nclip();
             gte_stopz(&otz);
             if (otz > 0) {
-                gte_stsxy3_ft3(pk);
+                p = (POLY_G4 *)pk; gte_stsxy3_ft3(p);
                 gte_ldv0(&vp[prim->v3]);
                 gte_rtps();
                 gte_stflg(&flag);
                 if ((flag & 0xFFFFEFFF) == 0) {
-                    gte_stsxy(&pk->x3);
+                    gte_stsxy(&p->x3);
                     gte_avsz4();
                     gte_stotz(&otz);
-                    LOWU(pk->r0) = prim->uv0;
-                    LOWU(pk->r1) = prim->uv1;
-                    LOWU(pk->r2) = prim->uv2;
-                    LOWU(pk->r3) = prim->uv3;
-                    pk->code = (pk->code & 2) | 0x38;
+                    LOWU(p->r0) = prim->uv0;
+                    LOWU(p->r1) = prim->uv1;
+                    LOWU(p->r2) = prim->uv2;
+                    LOWU(p->r3) = prim->uv3;
+                    p->code = (p->code & 2) | 0x38;
                     op = &ot[otz >> shift];
-                    pk->tag = (*op & 0xFFFFFF) | 0x08000000;
-                    *op = (u32)pk & 0xFFFFFF;
-                    pk += 1;
+                    p->tag = (*op & 0xFFFFFF) | 0x08000000;
+                    *op = (u32)p & 0xFFFFFF;
+                    pk += sizeof(POLY_G4);
                     if (D_800A2B78 != 0) {
-                        if (pk[-1].code & 2) {
+                        if (p->code & 2) {
                             d = (DRM *)pk; op = &ot[otz >> shift];
                             d->unk0.v1.unk3 = 1;
                             d->code0 =
                                 ((D_800A2B78 & 3) << 5) | 0xE100000A;
                             d->unk0.v0.tag = (*op & 0xFFFFFF) | 0x01000000;
                             *op = (u32)d & 0xFFFFFF;
-                            pk = (POLY_G4 *)(d + 1);
+                            pk = (u8 *)(d + 1);
                         }
                     }
                 }
@@ -15474,7 +15474,7 @@ void *func_800275BC(Prim20 *prim, SVEC_800275BC *vp, void *nrm, POLY_G4 *pk, s32
         }
         prim++;
     } while (--n != 0);
-    return (void *)pk;
+    return pk;
 }
 
 

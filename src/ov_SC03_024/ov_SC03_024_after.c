@@ -1164,7 +1164,7 @@ void func_8014C1A0(Unkstruct_80126B58 *arg0, s32 arg1) {
 /* §37/§73/§124 asm-label alias: the fleet canon declares this `extern void` (engine_core.h, inside 8
  * DEFINE_func_* macros); the byte-true body must return s32.  Aliasing the C name sidesteps the
  * RETURN-axis conflict with no header edit.  This line MUST travel with the body. */
-s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, Unkstruct_801343C4 *a3, s32 a4) __asm__("guess_PostActorEvent");
+s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s32 a4) __asm__("guess_PostActorEvent");
 
 #include "../shared/ov/func_8014C4AC.h"
 
@@ -1528,12 +1528,12 @@ a0v = a0;
   desc.f1C = 0;
   desc.f18 = 0;
   x0 = ent->unk4.i.hi.u;
-  pos.unk0 = x0;
+  pos.vx = x0;
   y0 = ent->unk8.i.hi.u;
-  pos.unk2 = y0;
+  pos.vy = y0;
   z0 = ent->unkC.i.hi.u;
   tx = x0 + desc.x;
-  pos.unk4 = z0;
+  pos.vz = z0;
   tz = z0 + desc.z;
   desc.x = tx;
   desc.z = tz;
@@ -1569,15 +1569,15 @@ a0v = a0;
     func_800139C8(ang, D_80188B5C, &out[0]);
     func_800139C8((s16) (ang - 0x155), D_80188B5C, &out[1]);
     func_800139C8((s16) (ang + 0x155), D_80188B5C, &out[2]);
-    out[0].unk0 += pos.unk0;
-    out[0].unk2 = pos.unk2;
-    out[0].unk4 += pos.unk4;
-    out[1].unk0 += pos.unk0;
-    out[1].unk2 = pos.unk2;
-    out[1].unk4 += pos.unk4;
-    out[2].unk0 += pos.unk0;
-    out[2].unk2 = pos.unk2;
-    out[2].unk4 += pos.unk4;
+    out[0].vx += pos.vx;
+    out[0].vy = pos.vy;
+    out[0].vz += pos.vz;
+    out[1].vx += pos.vx;
+    out[1].vy = pos.vy;
+    out[1].vz += pos.vz;
+    out[2].vx += pos.vx;
+    out[2].vy = pos.vy;
+    out[2].vz += pos.vz;
     for (p = guess_g_ObjectTable; p < guess_g_ObjectTable + 0x60; p++)
     {
       if (p == ent)
@@ -1609,9 +1609,9 @@ a0v = a0;
     ent->unk4.i.hi.u = desc.x - desc.f18;
     ent->unk8.i.hi.u = desc.y;
     ent->unkC.i.hi.u = desc.z - desc.f20;
-    desc.x -= pos.unk0;
-    desc.y -= pos.unk2;
-    desc.z -= pos.unk4;
+    desc.x -= pos.vx;
+    desc.y -= pos.vy;
+    desc.z -= pos.vz;
     *((u16 *) (a0v + 6)) = a1[0] + desc.x;
     new_var2 = desc.y;
     new_var2 = new_var2 + 0x10;

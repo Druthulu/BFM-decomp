@@ -21,7 +21,7 @@ void func_8012E9C0(Unkstruct_801202A0 *param_1)
             iVar1 = param_1->unk5C.h.unk60.s;
         }
         func_8016AA50(param_1, iVar1);
-        if ((param_1->unk7C.m.unk6.u & 1) != 0) {
+        if ((param_1->unk7C.sv.pad & 1) != 0) {
             guess_RespawnSmallObjectType1E(param_1);
             guess_StartPadVibration(&D_8017EE18);
         }

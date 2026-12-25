@@ -8,7 +8,7 @@ extern s32 guess_CallActorEventHandler(Unkstruct_801202A0 *);
 void func_8012F968(Unkstruct_801202A0 *param_1) {
     Unkstruct_80126948 *iVar3;
     RenderHead *iVar2;
-    Box_8012D714 *uVar4;
+    Unkstruct_80135EB0 *uVar4;
     struct { s16 a; s16 b; s16 c; } sp;
     iVar3 = guess_g_ActiveCamera;
     param_1->unkC1.u = 0x12;
@@ -26,9 +26,9 @@ void func_8012F968(Unkstruct_801202A0 *param_1) {
         param_1->unk20.h->unk10.w.unk12.s = ((s16 (*)(s32, s32))guess_YawToPoint)((u8 *)param_1 + 4, (s32)&sp);
         param_1->unk1C.s = 0x2d;
         if (param_1->unk58.u != 0) {
-            uVar4 = (Box_8012D714 *)(param_1->unk58.u & 0xfffffff | 0x80000000);
+            uVar4 = (Unkstruct_80135EB0 *)(param_1->unk58.u & 0xfffffff | 0x80000000);
             param_1->extE.kMAIN_012_8012F968.unkAC =
-                (s16)((s32)uVar4->y0 + (s32)uVar4->y1 >> 1);
+                (s16)((s32)uVar4->unk8.s + (s32)uVar4->unkA.s >> 1);
         } else {
             param_1->extE.kMAIN_012_8012F968.unkAC = 0;
         }

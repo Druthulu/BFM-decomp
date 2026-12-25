@@ -684,10 +684,10 @@ extern void func_8018503C(void);
 extern s32 func_801A3054(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
 
 void func_801A0E28(Unkstruct_801202A0 *a0) {
-    extern Unkstruct_801343C4 aD_801F4310 __asm__("D_801F4310"); /* 8-byte copy unit held by the global (T18.c20) */
+    extern SVECTOR aD_801F4310 __asm__("D_801F4310"); /* 8-byte copy unit held by the global (T18.c20) */
     Unkstruct_801202A0 *s1 = (s32)a0;
     s32 sp10[8];                /* 0x10: 32-byte matrix */
-    Unkstruct_801343C4 sp30;         /* 0x30 */
+    SVECTOR sp30;         /* 0x30 */
     u16 sp38[8];                /* 0x38: 16 bytes, fields at +2/+6/+10 */
     struct {
         u16 f0;                 /* 0x48 */
@@ -710,9 +710,9 @@ void func_801A0E28(Unkstruct_801202A0 *a0) {
         p->head.unk10.w.unk12.s = p->head.unk10.w.unk12.u + r;
         func_8012EC04(s1, k, sp10);
         guess_RotTransSVWithMatrix((s32)sp10, (s32)D_801A68D4, (s32)&sp30);
-        sp38[1] = sp30.unk0;
-        sp38[3] = sp30.unk2;
-        sp38[5] = sp30.unk4;
+        sp38[1] = sp30.vx;
+        sp38[3] = sp30.vy;
+        sp38[5] = sp30.vz;
         func_80184E20(sp38);
         if ((s1->unk94.s & 1) == 0) {
             func_80184E98(rand() & 0xFF0, 0x40);
@@ -723,8 +723,8 @@ void func_801A0E28(Unkstruct_801202A0 *a0) {
     st = s1->unk94.s;
     if (st == 0x23) {
         if (((s32 (*)(void *))func_8012BD14)(s1) > 0x23FFF) {
-            sp30.unk0 = sp30.unk2 = 0;
-            LOH(sp30.unk4) = -0x180;
+            sp30.vx = sp30.vy = 0;
+            sp30.vz = -0x180;
             guess_RotTransSVWithObjMatrix(s1, (s32)&sp30, (s32)&sp30);
             if (func_801A3054(s1, (s32)&sp30, 0x200) != 0) {
                 D_801F4310[0] = guess_g_PlayerPosX;
@@ -734,14 +734,14 @@ void func_801A0E28(Unkstruct_801202A0 *a0) {
                 /* S54 law 22 (S193-C): the shared tail is written in BOTH arms so
                    cross_jump merges the scheduled common suffix, leaving each arm's
                    own `$a1` setup ($s0 copy vs a fresh addiu) above the merge point. */
-                sp30.unk0 = sp30.unk2 = 0;
-                LOH(sp30.unk4) = -0x200;
+                sp30.vx = sp30.vy = 0;
+                sp30.vz = -0x200;
                 guess_RotTransSVWithObjMatrix(s1, (s32)&sp30, (s32)&sp30);
                 aD_801F4310 = sp30;
             }
         } else {
-            sp30.unk0 = sp30.unk2 = 0;
-            LOH(sp30.unk4) = -0x200;
+            sp30.vx = sp30.vy = 0;
+            sp30.vz = -0x200;
             guess_RotTransSVWithObjMatrix(s1, (s32)&sp30, (s32)&sp30);
             aD_801F4310 = sp30;
         }
@@ -751,9 +751,9 @@ void func_801A0E28(Unkstruct_801202A0 *a0) {
     if (st == 0x2F || st == 0x40 || st == 0x51) {
         func_8012EC04(s1, D_801F43C0, sp10);
         guess_RotTransSVWithMatrix((s32)sp10, (s32)D_801A68D4, (s32)&sp30);
-        sp48.f0 = sp30.unk0;
-        sp48.f2 = sp30.unk2;
-        sp48.f4 = sp30.unk4;
+        sp48.f0 = sp30.vx;
+        sp48.f2 = sp30.vy;
+        sp48.f4 = sp30.vz;
         sp48.f6 = 0x378;
         sp48.f8 = sp48.fA = 0;
         sp48.fE = sp48.f10 = 0;
@@ -1189,15 +1189,15 @@ extern s32  func_8012B70C(s16 *a0, s16 *a1);
 
 void func_801A1924(Unkstruct_801202A0 *arg0) {
     s32 sp10[8];                /* 0x10 */
-    Unkstruct_801343C4 sp30;         /* 0x30 */
+    SVECTOR sp30;         /* 0x30 */
     u16 sp38[4];                /* 0x38 */
 
     func_8012EC04(arg0, 0x10, sp10);
     guess_RotTransSVWithMatrix((s32)sp10, (s32)D_801A68FC, (s32)&sp30);
     guess_RotTransSVWithMatrix((s32)sp10, (s32)(D_801A68FC + 8), (s32)sp38);
-    guess_g_PlayerPosX = sp30.unk0;
-    guess_g_PlayerPosY = sp30.unk2;
-    guess_g_PlayerPosZ = sp30.unk4;
+    guess_g_PlayerPosX = sp30.vx;
+    guess_g_PlayerPosY = sp30.vy;
+    guess_g_PlayerPosZ = sp30.vz;
     ((Unkstruct_8001C9D0 *)guess_g_PlayerModelPtr[0])->head.unk10.w.unk12.s = func_8012B70C((s16 *)sp38, (s16 *)&sp30);
 }
 
@@ -2481,9 +2481,9 @@ void func_801A3490(Unkstruct_801202A0 *p)
 
         {
             struct S8012C658 sp;
-            sp.unk0.s = p->unk7C.m.unk0;
-            sp.unk2.s = p->unk7C.m.unk2;
-            sp.unk4.s = p->unk7C.m.unk4;
+            sp.unk0.s = p->unk7C.sv.vx;
+            sp.unk2.s = p->unk7C.sv.vy;
+            sp.unk4.s = p->unk7C.sv.vz;
             sp.unk6.s = 0x3D5;
             sp.unkA.s = 0;
             sp.unk8.s = 0;

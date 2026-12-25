@@ -212,9 +212,9 @@ s32 func_8002B0B4(s32 sel, s32 idx, u8 *out) {
                 }
               }
                 *(Blk32u *)&D_80075840[0x60] = D_80063AEC.clut;
-                *(Blk128u *)&D_80075840[0x80] = D_80063AEC.frame0;
-                *(Blk128u *)&D_80075840[0x100] = D_80063AEC.frame1;
-                *(Blk128u *)&D_80075840[0x180] = D_80063AEC.frame2;
+                *(Blk128u *)&D_80075840[0x80] = D_80063AEC.image;
+                *(Blk128u *)&D_80075840[0x100] = D_80063AEC.frame1.image;
+                *(Blk128u *)&D_80075840[0x180] = D_80063AEC.frame2.image;
                 func_80060AE0(D_800760B0, D_80072DFC, D_80075840, 0, 0x200);
                 guess_ZeroMemory(&D_80075A40, 0x280);
                 D_800760AC++;

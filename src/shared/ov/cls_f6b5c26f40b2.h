@@ -2,7 +2,7 @@
  * exemplar src/ov_SC05_003/ov_SC05_003_jr_8017BEBC.c:5026 · rank 1/2 by (raw casts + !FAKE markers, lowest address): casts 10, markers 0 */
 s32 SHARED_FN(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2) {
     SV3_8012CC88 sp10;
-    Unkstruct_801343C4 sp18;
+    SVECTOR sp18;
     s32 v0;
 
     sp10.vx = a0->unk38.h.unk3A.u;
@@ -14,21 +14,21 @@ s32 SHARED_FN(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2) {
 
     guess_ApplyAccelAndVelocity(a0);
 
-    sp18.unk0 = a0->unk4.i.hi.u;
-    sp18.unk2 = a0->unk8.i.hi.u;
-    sp18.unk4 = a0->unkC.i.hi.u;
-    sp18.unk0 += (u16)a1->vx;
-    sp18.unk2 += (u16)a1->vy;
-    sp18.unk4 += (u16)a1->vz;
+    sp18.vx = a0->unk4.i.hi.u;
+    sp18.vy = a0->unk8.i.hi.u;
+    sp18.vz = a0->unkC.i.hi.u;
+    sp18.vx += (u16)a1->vx;
+    sp18.vy += (u16)a1->vy;
+    sp18.vz += (u16)a1->vz;
 
     v0 = ((s32 (*)(s32, s32, s32))func_80133784)((s32)(s16)a2, (s32)&sp10, (s32)&sp18);
 
-    sp18.unk0 -= (u16)a1->vx;
-    sp18.unk2 -= (u16)a1->vy;
-    v0 |= sp18.unk6.b;
-    sp18.unk4 -= (u16)a1->vz;
-    CAST_ALIAS(s16, (u8 *)a0, 0x06) = sp18.unk0;
-    a0->unk8.i.hi = sp18.unk2;
-    a0->unkC.i.hi = sp18.unk4;
+    sp18.vx -= (u16)a1->vx;
+    sp18.vy -= (u16)a1->vy;
+    v0 |= (u8)sp18.pad;
+    sp18.vz -= (u16)a1->vz;
+    CAST_ALIAS(s16, (u8 *)a0, 0x06) = sp18.vx;
+    a0->unk8.i.hi = sp18.vy;
+    a0->unkC.i.hi = sp18.vz;
     return v0;
 }

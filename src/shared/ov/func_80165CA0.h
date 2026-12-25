@@ -2,7 +2,7 @@
  * member's site in address order; the members are recorded in config/dedup.us.yaml (Phase 35). */
 void func_80165CA0(void) {
     extern s32 guess_g_SmallObjectPool; // Names ledger: config/names.tsv guess_g_SmallObjectPool
-    extern s32 D_80126728;
+    extern void (**D_80126728)(Unkstruct_8011D030 *);
     s32 i;
     s32 off;
     u16 *q;
@@ -13,7 +13,7 @@ void func_80165CA0(void) {
     s32 t;
     i = 0; q = &guess_g_SmallObjectPool;
     do {
-        if (*q != 0) (*(void (**)(u16 *))((u32)*q * 4 + D_80126728))(q);
+        if (*q != 0) D_80126728[*q](q);
         i = i + 1; q = q + 0x2c;
     } while (i < 0x1e);
     i = 0; off = 0;

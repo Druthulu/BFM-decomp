@@ -4,118 +4,118 @@ extern s32 func_8012DEB8(Unkstruct_801202A0 *a0, s32 a1, s32 a2);
 s32 func_8012D714(Unkstruct_801202A0 *param_1, u32 param_2) {
     u16 a[3];
     u16 b[3];
-    Box_8012D714 *base;
-    base = (Box_8012D714 *)((param_1->unk58.u & 0xFFFFFFF) | 0x80000000);
+    Unkstruct_80135EB0 *base;
+    base = (Unkstruct_80135EB0 *)((param_1->unk58.u & 0xFFFFFFF) | 0x80000000);
     if (param_2 & 1) {
-        a[0] = (u16)base->x0;
-        a[1] = (u16)base->y0;
-        a[2] = (u16)base->z0;
-        b[0] = (u16)base->x1;
-        b[1] = (u16)base->y0;
-        b[2] = (u16)base->z0;
+        a[0] = base->unk4.u;
+        a[1] = base->unk8.u;
+        a[2] = base->unkC.u;
+        b[0] = base->unk6.u;
+        b[1] = base->unk8.u;
+        b[2] = base->unkC.u;
         if (((s32 (*)(void *, void *, void *))func_8012DEB8)(param_1, a, b) != 0) {
             return 1;
         }
-        a[0] = (u16)base->x0;
-        a[1] = (u16)base->y1;
-        a[2] = (u16)base->z0;
-        b[0] = (u16)base->x1;
-        b[1] = (u16)base->y1;
-        b[2] = (u16)base->z0;
+        a[0] = base->unk4.u;
+        a[1] = base->unkA.u;
+        a[2] = base->unkC.u;
+        b[0] = base->unk6.u;
+        b[1] = base->unkA.u;
+        b[2] = base->unkC.u;
         if (((s32 (*)(void *, void *, void *))func_8012DEB8)(param_1, a, b) != 0) {
             return 1;
         }
-        a[0] = (u16)base->x0;
-        a[1] = (u16)base->y0;
-        a[2] = (u16)base->z1;
-        b[0] = (u16)base->x1;
-        b[1] = (u16)base->y0;
-        b[2] = (u16)base->z1;
+        a[0] = base->unk4.u;
+        a[1] = base->unk8.u;
+        a[2] = base->unkE.u;
+        b[0] = base->unk6.u;
+        b[1] = base->unk8.u;
+        b[2] = base->unkE.u;
         if (((s32 (*)(void *, void *, void *))func_8012DEB8)(param_1, a, b) != 0) {
             return 1;
         }
-        a[0] = (u16)base->x0;
-        a[1] = (u16)base->y1;
-        a[2] = (u16)base->z1;
-        b[0] = (u16)base->x1;
-        b[1] = (u16)base->y1;
-        b[2] = (u16)base->z1;
+        a[0] = base->unk4.u;
+        a[1] = base->unkA.u;
+        a[2] = base->unkE.u;
+        b[0] = base->unk6.u;
+        b[1] = base->unkA.u;
+        b[2] = base->unkE.u;
         if (((s32 (*)(void *, void *, void *))func_8012DEB8)(param_1, a, b) != 0) {
             return 1;
         }
     }
     if (param_2 & 2) {
-        a[0] = (u16)base->x0;
-        a[1] = (u16)base->y0;
-        a[2] = (u16)base->z0;
-        b[0] = (u16)base->x0;
-        b[1] = (u16)base->y1;
-        b[2] = (u16)base->z0;
+        a[0] = base->unk4.u;
+        a[1] = base->unk8.u;
+        a[2] = base->unkC.u;
+        b[0] = base->unk4.u;
+        b[1] = base->unkA.u;
+        b[2] = base->unkC.u;
         if (((s32 (*)(void *, void *, void *))func_8012DEB8)(param_1, a, b) != 0) {
             return 1;
         }
-        a[0] = (u16)base->x0;
-        a[1] = (u16)base->y0;
-        a[2] = (u16)base->z1;
-        b[0] = (u16)base->x0;
-        b[1] = (u16)base->y1;
-        b[2] = (u16)base->z1;
+        a[0] = base->unk4.u;
+        a[1] = base->unk8.u;
+        a[2] = base->unkE.u;
+        b[0] = base->unk4.u;
+        b[1] = base->unkA.u;
+        b[2] = base->unkE.u;
         if (((s32 (*)(void *, void *, void *))func_8012DEB8)(param_1, a, b) != 0) {
             return 1;
         }
-        a[0] = (u16)base->x1;
-        a[1] = (u16)base->y0;
-        a[2] = (u16)base->z0;
-        b[0] = (u16)base->x1;
-        b[1] = (u16)base->y1;
-        b[2] = (u16)base->z0;
+        a[0] = base->unk6.u;
+        a[1] = base->unk8.u;
+        a[2] = base->unkC.u;
+        b[0] = base->unk6.u;
+        b[1] = base->unkA.u;
+        b[2] = base->unkC.u;
         if (((s32 (*)(void *, void *, void *))func_8012DEB8)(param_1, a, b) != 0) {
             return 1;
         }
-        a[0] = (u16)base->x1;
-        a[1] = (u16)base->y0;
-        a[2] = (u16)base->z1;
-        b[0] = (u16)base->x1;
-        b[1] = (u16)base->y1;
-        b[2] = (u16)base->z1;
+        a[0] = base->unk6.u;
+        a[1] = base->unk8.u;
+        a[2] = base->unkE.u;
+        b[0] = base->unk6.u;
+        b[1] = base->unkA.u;
+        b[2] = base->unkE.u;
         if (((s32 (*)(void *, void *, void *))func_8012DEB8)(param_1, a, b) != 0) {
             return 1;
         }
     }
     if (param_2 & 4) {
-        a[0] = (u16)base->x0;
-        a[1] = (u16)base->y0;
-        a[2] = (u16)base->z0;
-        b[0] = (u16)base->x0;
-        b[1] = (u16)base->y0;
-        b[2] = (u16)base->z1;
+        a[0] = base->unk4.u;
+        a[1] = base->unk8.u;
+        a[2] = base->unkC.u;
+        b[0] = base->unk4.u;
+        b[1] = base->unk8.u;
+        b[2] = base->unkE.u;
         if (((s32 (*)(void *, void *, void *))func_8012DEB8)(param_1, a, b) != 0) {
             return 1;
         }
-        a[0] = (u16)base->x0;
-        a[1] = (u16)base->y1;
-        a[2] = (u16)base->z0;
-        b[0] = (u16)base->x0;
-        b[1] = (u16)base->y1;
-        b[2] = (u16)base->z1;
+        a[0] = base->unk4.u;
+        a[1] = base->unkA.u;
+        a[2] = base->unkC.u;
+        b[0] = base->unk4.u;
+        b[1] = base->unkA.u;
+        b[2] = base->unkE.u;
         if (((s32 (*)(void *, void *, void *))func_8012DEB8)(param_1, a, b) != 0) {
             return 1;
         }
-        a[0] = (u16)base->x1;
-        a[1] = (u16)base->y0;
-        a[2] = (u16)base->z0;
-        b[0] = (u16)base->x1;
-        b[1] = (u16)base->y0;
-        b[2] = (u16)base->z1;
+        a[0] = base->unk6.u;
+        a[1] = base->unk8.u;
+        a[2] = base->unkC.u;
+        b[0] = base->unk6.u;
+        b[1] = base->unk8.u;
+        b[2] = base->unkE.u;
         if (((s32 (*)(void *, void *, void *))func_8012DEB8)(param_1, a, b) != 0) {
             return 1;
         }
-        a[0] = (u16)base->x1;
-        a[1] = (u16)base->y1;
-        a[2] = (u16)base->z0;
-        b[0] = (u16)base->x1;
-        b[1] = (u16)base->y1;
-        b[2] = (u16)base->z1;
+        a[0] = base->unk6.u;
+        a[1] = base->unkA.u;
+        a[2] = base->unkC.u;
+        b[0] = base->unk6.u;
+        b[1] = base->unkA.u;
+        b[2] = base->unkE.u;
         if (((s32 (*)(void *, void *, void *))func_8012DEB8)(param_1, a, b) != 0) {
             return 1;
         }

@@ -579,7 +579,7 @@ extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
 extern s32 guess_Vec3sDotAdd_2(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern s32 func_80134C20(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
-extern s32 func_80135004(s32 arg0, Unkstruct_801343C4 *p1, SVECTOR *p2);
+extern s32 func_80135004(s32 arg0, SVECTOR *p1, SVECTOR *p2);
 extern SVECTOR *D_8017F058;
 extern SVECTOR *D_8017F054;
 extern SVECTOR *D_8017F05C;

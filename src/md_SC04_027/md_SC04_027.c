@@ -576,7 +576,7 @@ void func_801E88D0(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
     extern s32 *func_801E9BE0(Unkstruct_8017DD28 *);
     extern s32 func_801E8A80(u32 *ot, Unkstruct_8017C120 *s, s16 c);
     extern s32 func_8005A600(s32, s32, s32, s32, s32);
-    DR_MODE *ot;
+    u8 *ot; DR_MODE *dm; /* ot: packet cursor; dm: the draw mode packet at its end */
     Unkstruct_8017C120 *s2;
     s16 n;
     s16 i;
@@ -619,14 +619,14 @@ void func_801E88D0(void) { extern u16 aB9A02[] __asm__("guess_g_DoubleBufferInde
         s2 += 1;
     }
 
-    func_8005A600(ot, 0, 0, 0x15, 0);
+    dm = (DR_MODE *)ot; func_8005A600(dm, 0, 0, 0x15, 0);
 
-    ot->tag = 0x02000000;
-    ot->tag = (LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) & 0xFFFFFF) | 0x02000000;
+    dm->tag = 0x02000000;
+    dm->tag = (LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) & 0xFFFFFF) | 0x02000000;
     LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) =
-        (LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) & 0xFF000000) | ((u32)ot & 0xFFFFFF);
+        (LOWU(aFrontOrderingTables[aB9A02[0]].unk4.v0.org[2]) & 0xFF000000) | ((u32)dm & 0xFFFFFF);
 
-    ot = (DR_MODE *)((u8 *)ot + 0x28);
+    ot += 0x28;
     aMenuPacketPtr[0] = ot;
 }
 
@@ -1366,12 +1366,12 @@ void func_801E9DF8(s32 arg0) {
     extern u16 D_800A6588[];   /* live: u16[64]                                                      */
     extern u8  D_800AE648[];   /* live: u8[64]                                                       */
     extern u8  D_800BA1B8[];   /* live: u8[256]                                                      */
-    extern CVECTOR D_800BA2B8[];   /* live: 4-byte struct[24], align 1                                   */
+    extern struct packed_word D_800BA2B8[];   /* live: 4-byte struct[24], align 1                                   */
     extern Unkstruct_80078E78 D_801F21B8[];   /* shadow: +0x000 */
     extern u16 D_801F2250[];   /* shadow: +0x098 */
     extern u8  D_801F22D0[];   /* shadow: +0x118 */
     extern u8  D_801F2310[];   /* shadow: +0x158 */
-    extern CVECTOR D_801F2410[];   /* shadow: +0x258 */
+    extern struct packed_word D_801F2410[];   /* shadow: +0x258 */
     s16 i;
 
     if ((s16)arg0 == 0) {

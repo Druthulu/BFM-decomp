@@ -906,7 +906,7 @@ void func_80131B14(u8 *a0v) {
             p->unk76.s = p->unk76.u - dec;
         }
         ((void (*)(void *))func_8016AA50)(p);
-        if (p->unk7C.m.unk6.u & 1) {
+        if (p->unk7C.sv.pad & 1) {
             ((void (*)(void *))guess_RespawnSmallObjectType1E)(p);
             ((void(*)(void *))guess_StartPadVibration)(&D_8017E840);
         }
@@ -1728,7 +1728,7 @@ ret1:
 
 
 
-s32 func_801343C4(s32 angle, Unkstruct_801343C4 *p1, SVECTOR *p2)
+s32 func_801343C4(s32 angle, SVECTOR *p1, SVECTOR *p2)
 {
 
     extern s32 D_80184120;
@@ -1748,9 +1748,9 @@ s32 func_801343C4(s32 angle, Unkstruct_801343C4 *p1, SVECTOR *p2)
     pac = &D_8017E910->vx;
     d94 = D_80184120;
     pb0 = &D_8017E914->vx;
-    pac[0] = p1->unk0;
-    pac[1] = p1->unk2;
-    pac[2] = p1->unk4;
+    pac[0] = p1->vx;
+    pac[1] = p1->vy;
+    pac[2] = p1->vz;
     pb0[0] = p2->vx;
     pb0[1] = p2->vy;
     pb0[2] = p2->vz;
@@ -2109,7 +2109,7 @@ block_14:
 
 
 
-s32 func_80135004(s32 arg0, Unkstruct_801343C4 *p1, SVECTOR *p2)
+s32 func_80135004(s32 arg0, SVECTOR *p1, SVECTOR *p2)
 {
 
     extern s32 D_80184120;
@@ -2131,9 +2131,9 @@ s32 func_80135004(s32 arg0, Unkstruct_801343C4 *p1, SVECTOR *p2)
     pb0 = D_8017E914;
     __asm__ __volatile__("" : : "r"(pb0));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:sched1-birth-boost
 
-    a = p2->vx; pac = D_8017E910; pb0->vx = a; b = p1->unk0; pb8 = D_8017E91C; pac->vx = b; pb8->vx = a - b;
-    a = p2->vy; pb0->vy = a; b = p1->unk2; pac->vy = b; pb8->vy = a - b;
-    a = p2->vz; pb0->vz = a; b = p1->unk4; pac->vz = b; pb8->vz = a - b;
+    a = p2->vx; pac = D_8017E910; pb0->vx = a; b = p1->vx; pb8 = D_8017E91C; pac->vx = b; pb8->vx = a - b;
+    a = p2->vy; pb0->vy = a; b = p1->vy; pac->vy = b; pb8->vy = a - b;
+    a = p2->vz; pb0->vz = a; b = p1->vz; pac->vz = b; pb8->vz = a - b;
 
     id = ((int)arg0) & 0xFFFF;
     a1v = pac->vx; a2v = pac->vz; d94 = D_80184120;
@@ -2247,7 +2247,7 @@ int func_80135168(u16 arg0, u16 *p1, u16 *p2)
 
 s32 func_80135260(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
-    extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, Unkstruct_801343C4 *param_4);
+    extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, SVECTOR *param_4);
     extern s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1);
     extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);
     extern SVECTOR * D_8017E910;
@@ -2371,7 +2371,7 @@ elsepath:
  *
  * VERIFIED: tools/rtu_match.py func_80135480 --split ov_SC01_077_a  ->  MATCH (258 ins), 3x stable.
  */
-s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, Unkstruct_801343C4 *param_4)
+s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, SVECTOR *param_4)
 {
     /* [T48] moved from FILE scope into the two consumers: a file-scope decl of these symbols
        forces every LATER function in this TU to agree with it, which blocks a byte-true
@@ -2414,9 +2414,9 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, Unkstr
             mode &= 0x40000000;
         }
         in0.b = param_3[1] - param_1->unk34.f.unk4C;
-        in1.a = (s16)param_4->unk0 - param_1->unk34.f.unk48;
-        in1.b = (s16)param_4->unk2 - param_1->unk34.f.unk4C;
-        in1.c = (s16)param_4->unk4 - param_1->unk34.f.unk50;
+        in1.a = param_4->vx - param_1->unk34.f.unk48;
+        in1.b = param_4->vy - param_1->unk34.f.unk4C;
+        in1.c = param_4->vz - param_1->unk34.f.unk50;
         switch (mode) {
         case 0x60000000:
             m = &D_80184134;
@@ -2488,9 +2488,9 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, Unkstr
     }
     {
         SVECTOR *p = D_8017E914;
-        p->vx = param_4->unk0 - param_1->unk34.f.unk48;
-        p->vy = param_4->unk2 - param_1->unk34.f.unk4C;
-        p->vz = param_4->unk4 - param_1->unk34.f.unk50;
+        p->vx = param_4->vx - param_1->unk34.f.unk48;
+        p->vy = param_4->vy - param_1->unk34.f.unk4C;
+        p->vz = param_4->vz - param_1->unk34.f.unk50;
     }
     return 1;
 }
@@ -2499,7 +2499,7 @@ s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, Unkstr
 
 
 
-extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, Unkstruct_801343C4 *param_4);
+extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, SVECTOR *param_4);
 extern s32 func_80135EB0(Unkstruct_80135EB0 *arg0, s32 arg1);
 extern int func_80134A74(int, s16, s16, int);
 extern void func_80136A94(s32 a0, Unkstruct_8001C9D0 *a1, Vec3s *a2, s32 a3);

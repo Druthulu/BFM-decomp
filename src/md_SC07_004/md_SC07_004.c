@@ -3662,8 +3662,8 @@ extern int rand(void);   /* canonical: identical decl already at md_SC07_004.c:1
  * the four u16[] form byte-matches the body but inflates the frame to 0x30
  * (vars=16) instead of the target's 0x20.  D_801B0174 / D_801AFE44 are real
  * dlabels in asm/md_SC07_004/data/tail.data.s, so +2/+4/+6 relocate exactly. */
-extern Unkstruct_801343C4 D_801B0174[];
-extern Unkstruct_801343C4 D_801AFE44[];
+extern SVECTOR D_801B0174[];
+extern SVECTOR D_801AFE44[];
 
 extern u8 D_801AFEBC[];
 extern u8 D_801B01C4[];
@@ -3694,19 +3694,19 @@ void func_801A57E8(Unkstruct_801202A0 *a0) {
     /* NOTE: 0xD4 is written THIRD in the source but the scheduler sinks/raises
      * it to land between the 0x102 and 0xFE stores, exactly as in the target. */
     if (a0->extD.kSC07_004_801A5B20.unk104 != 0) {
-        a0->extD.kSC07_004_801A5B20.unk102 = D_801B0174[a0->unk70.s].unk6.u & 0xF000;
-        a0->unkFE.s = D_801B0174[a0->unk70.s].unk6.u & 0xFFF;
+        a0->extD.kSC07_004_801A5B20.unk102 = D_801B0174[a0->unk70.s].pad & 0xF000;
+        a0->unkFE.s = D_801B0174[a0->unk70.s].pad & 0xFFF;
         a0->unkD4.p = (s32)D_801B01C4;
-        a0->unk4.i.hi.u = D_801B0174[a0->unk70.s].unk0;
-        a0->unk8.i.hi.u = D_801B0174[a0->unk70.s].unk2;
-        a0->unkC.i.hi.u = D_801B0174[a0->unk70.s].unk4;
+        a0->unk4.i.hi.u = D_801B0174[a0->unk70.s].vx;
+        a0->unk8.i.hi.u = D_801B0174[a0->unk70.s].vy;
+        a0->unkC.i.hi.u = D_801B0174[a0->unk70.s].vz;
     } else {
-        a0->extD.kSC07_004_801A5B20.unk102 = D_801AFE44[a0->unk70.s].unk6.u & 0xF000;
-        a0->unkFE.s = D_801AFE44[a0->unk70.s].unk6.u & 0xFFF;
+        a0->extD.kSC07_004_801A5B20.unk102 = D_801AFE44[a0->unk70.s].pad & 0xF000;
+        a0->unkFE.s = D_801AFE44[a0->unk70.s].pad & 0xFFF;
         a0->unkD4.p = (s32)D_801AFEBC;
-        a0->unk4.i.hi.u = D_801AFE44[a0->unk70.s].unk0;
-        a0->unk8.i.hi.u = D_801AFE44[a0->unk70.s].unk2;
-        a0->unkC.i.hi.u = D_801AFE44[a0->unk70.s].unk4;
+        a0->unk4.i.hi.u = D_801AFE44[a0->unk70.s].vx;
+        a0->unk8.i.hi.u = D_801AFE44[a0->unk70.s].vy;
+        a0->unkC.i.hi.u = D_801AFE44[a0->unk70.s].vz;
     }
 
     if (a0->extD.kSC07_004_801A5B20.unk102 != 0) {
@@ -3858,7 +3858,7 @@ extern void func_801A6184(Unkstruct_801202A0 *, s32, s32);
 extern void func_801A5E60(s32 a0, u8 *v);
 
 void func_801A5D68(void *arg) {
-    Unkstruct_801343C4 buf[4];
+    SVECTOR buf[4];
     u8 *p;
     s32 i;
     u16 val;
@@ -3880,16 +3880,16 @@ void func_801A5D68(void *arg) {
            Preheader strata (cookbook 190-A) then fall out exactly: biv init
            `i = 0`, hoisted invariant `D_801F885C`, giv init `$a0 = $s2`. */
         for (i = 0; i < 4; i++) {
-            buf[i].unk0 = (u16)D_801B02DC[*p].vx;
+            buf[i].vx = (u16)D_801B02DC[*p].vx;
             /* f2 is cleared AFTER f0 in source order so sched1 sinks the
                `sh $zero, 0x2($a0)` into the `lhu`'s load-delay slot; written
                first it emits at the block top and leaves a `nop` behind
                (+1 instruction). */
-            buf[i].unk2 = 0;
+            buf[i].vy = 0;
             val = (u16)D_801B02DE[*p].vx;
-            buf[i].unk4 = val;
+            buf[i].vz = val;
             if (*p >= 6) {
-                buf[i].unk4 = val + D_801F885C;
+                buf[i].vz = val + D_801F885C;
             }
             p++;
         }
@@ -7023,7 +7023,7 @@ void func_801AA91C(s32 param_1, s32 param_2, s32 param_3)
 }
 
 
-void func_801AA9D4(Unkstruct_801202A0 *a0, Unkstruct_801343C4 *a1) {
+void func_801AA9D4(Unkstruct_801202A0 *a0, SVECTOR *a1) {
     extern u8 *func_8012913C(s32 a0);
 
 
@@ -7051,7 +7051,7 @@ void func_801AA9D4(Unkstruct_801202A0 *a0, Unkstruct_801343C4 *a1) {
 
 /* no-proto on purpose: the real definition (with SV4_801AAB28* params) lives
    further down this TU; a prototyped extern here would be a types conflict */
-extern void func_801AAB28(Unkstruct_801343C4 *a0, Unkstruct_801343C4 *a1, s32 a2);
+extern void func_801AAB28(SVECTOR *a0, SVECTOR *a1, s32 a2);
 
 void func_801AAA6C(Unkstruct_801202A0 *a0)
 {
@@ -7061,15 +7061,15 @@ void func_801AAA6C(Unkstruct_801202A0 *a0)
     s16 yOff = -0x200;
     s32 i;
 
-    r1.unk0 = a0->unk4.i.hi.u + a0->unk50.w.unk50.u;
-    r1.unk2 = a0->unk8.i.hi.u + a0->unk50.w.unk52.u;
-    r1.unk4 = a0->unkC.i.hi.u + a0->unk50.w.unk54.u;
-    r2.unk4 = 0x24;
-    r2.unk6.u = 5;
+    r1.vx = a0->unk4.i.hi.u + a0->unk50.w.unk50.u;
+    r1.vy = a0->unk8.i.hi.u + a0->unk50.w.unk52.u;
+    r1.vz = a0->unkC.i.hi.u + a0->unk50.w.unk54.u;
+    r2.vz = 0x24;
+    r2.pad = 5;
     for (; j < 2; j++) {
         for (i = 0; i < 4; i++) {
-            r2.unk0 = yOff;
-            r2.unk2 = i * 0x400;
+            r2.vx = yOff;
+            r2.vy = i * 0x400;
             func_801AAB28(&r1, &r2, 0x101820);
         }
         yOff += 0x400;
@@ -7079,21 +7079,21 @@ void func_801AAA6C(Unkstruct_801202A0 *a0)
 
 #include "common.h"
 
-/* 8-byte SVECTOR-shaped record.  Fields 0/2 are the x/y position; on the *a1
-   ("spec") side fields 4/6 carry the total amount and the segment count.
-   NOT unified with the TU's SV_801AAF8C: that one is s16 and this one must be
-   unsigned (every read below is an `lhu`).  Same shape, different signedness
-   => own name, per law 8 / cookbook 183.1. */
+/* *a0 is a position.  *a1 is the rotation of the bolt (func_801AACD4 gives its copy
+   to RotMatrixZYX), with the total length in vz and the segment count in pad.
+   Both are SVECTOR (T22.c90); the count is read unsigned (`lhu`).
+   Was an own u16 record, kept apart from SV_801AAF8C for its
+   signedness only. */
 
 extern int rand(void);
 extern void func_801AACD4(SVECTOR *a0, void *a1, u32 a2, s32 a3);
 
-void func_801AAB28(Unkstruct_801343C4 *a0, Unkstruct_801343C4 *a1, s32 a2)
+void func_801AAB28(SVECTOR *a0, SVECTOR *a1, s32 a2)
 {
-    Unkstruct_801343C4 local1;    /* sp+0x10 : block copy of *a0 (unaligned lwl/lwr) */
-    Unkstruct_801343C4 local2;    /* sp+0x18 : block copy of *a1, x/y then randomised */
-    Unkstruct_801343C4 prev;      /* sp+0x20 : previous emitted x/y (only .x/.y used) */
-    Unkstruct_801343C4 spare;     /* sp+0x28 : never referenced, but the target frame
+    SVECTOR local1;    /* sp+0x10 : block copy of *a0 (unaligned lwl/lwr) */
+    SVECTOR local2;    /* sp+0x18 : block copy of *a1, x/y then randomised */
+    SVECTOR prev;      /* sp+0x20 : previous emitted x/y (only .x/.y used) */
+    SVECTOR spare;     /* sp+0x28 : never referenced, but the target frame
                                reserves it (var_size 0x20, not 0x18).  A declared
                                aggregate always gets its slot in gcc-2.7.2, so the
                                original had a fourth record here (cookbook 193-I). */
@@ -7107,8 +7107,8 @@ void func_801AAB28(Unkstruct_801343C4 *a0, Unkstruct_801343C4 *a1, s32 a2)
     s32 r;
     u16 offY;
 
-    count = a1->unk6.u;
-    num = a1->unk4;
+    count = (u16)a1->pad;
+    num = a1->vz;
     /* The `& 0xFFFF` is load-bearing, not cosmetic.  `count` is a u32 fed by an
        `lhu`, so combine folds the mask away for free -- but at cse time the
        compare operand is an AND rather than a bare REG, so record_jump_cond
@@ -7137,20 +7137,20 @@ void func_801AAB28(Unkstruct_801343C4 *a0, Unkstruct_801343C4 *a1, s32 a2)
         do {
             if (i != 0) {
                 r = rand();
-                local2.unk0 = prev.unk0 + (r & 0x7FF) - 0x400;
+                local2.vx = prev.vx + (r & 0x7FF) - 0x400;
                 r = rand();
-                offY = prev.unk2 + (r & 0x7FF) - 0x400;
+                offY = prev.vy + (r & 0x7FF) - 0x400;
             } else {
                 r = rand();
-                local2.unk0 = a1->unk0 + (r & 0x1FF) - 0x100;
+                local2.vx = a1->vx + (r & 0x1FF) - 0x100;
                 r = rand();
-                offY = a1->unk2 + (r & 0x1FF) - 0x100;
+                offY = a1->vy + (r & 0x1FF) - 0x100;
             }
-            local2.unk2 = offY;
+            local2.vy = offY;
             if (i != last) {
                 func_801AACD4(&local1, &local2, quotient, a2);
-                prev.unk0 = local2.unk0;
-                prev.unk2 = local2.unk2;
+                prev.vx = local2.vx;
+                prev.vy = local2.vy;
             } else {
                 /* narrowed in u16 first: convert_to_integer distributes the
                    truncation into the MINUS, giving `subu` then `andi` (the
@@ -8915,12 +8915,12 @@ extern u16 D_801B07F0[];
 void func_801AD2CC(void) {
     extern u16 D_801B07F2[];
     extern u8 D_801F8A78[];
-    Unkstruct_801343C4 rect;
+    RECT rect;
 
-    rect.unk4 = 0x10;
-    rect.unk6.u = 1;
-    rect.unk0 = D_801B07F0[0];
-    rect.unk2 = (D_801B07F2[0]);
+    rect.w = 0x10;
+    rect.h = 1;
+    rect.x = D_801B07F0[0];
+    rect.y = (D_801B07F2[0]);
     func_800599B8(&rect, D_801F8A78);
 }
 
@@ -9141,7 +9141,7 @@ void func_801AD700(Unkstruct_8011DB30 *a0)
    because the address escapes, gcc cannot prove the z field (offset 4)
    is dead even though it is never re-read here. */
 
-extern void func_801AD914(s32 arg0, Unkstruct_801343C4 *arg1, s32 arg2);
+extern void func_801AD914(s32 arg0, SVECTOR *arg1, s32 arg2);
 
 void func_801AD7EC(s32 a0) {
     /* register pins reproduce the target's density-priority regalloc order
@@ -9204,7 +9204,7 @@ extern VECTOR *ApplyMatrixLV(s32, s32, s32);
 
 /* 12-byte arg-block built at sp+0x10 for the ApplyMatrixLV call */
 
-void func_801AD914(s32 arg0, Unkstruct_801343C4 *arg1, s32 arg2) {
+void func_801AD914(s32 arg0, SVECTOR *arg1, s32 arg2) {
     Unkstruct_801202A0 *sp0;
     VECTOR sp10;
     Unkstruct_8001C9D0 *inner;
@@ -9255,7 +9255,7 @@ void func_801ADA10(Unkstruct_8011DB30 *a0) {
 
 #include "common.h"
 
-extern void func_801AE990(Unkstruct_801343C4 *a0);
+extern void func_801AE990(SVECTOR *a0);
 extern void func_801ADBB0(s32 a0, s32 a1, s32 a2);
 
 void func_801ADA9C(s32 arg0) {
@@ -9394,7 +9394,7 @@ void func_801ADD98(u16 *a0, volatile u8 *a1, volatile u8 *a2) {
 extern void func_800599B8(void *rect, void *data);
 
 void func_801ADE1C(void *a0, u16 *a1, s8 *a2, u8 *a3) {
-    Unkstruct_801343C4 rect;
+    RECT rect;
     s32 i;
     DVECTOR *pos = a0;
     u16 *data = a1;
@@ -9445,10 +9445,10 @@ void func_801ADE1C(void *a0, u16 *a1, s8 *a2, u8 *a3) {
         out++;
     }
 
-    rect.unk0 = pos->vx;
-    rect.unk2 = pos->vy;
-    rect.unk4 = 16;
-    rect.unk6.u = 1;
+    rect.x = pos->vx;
+    rect.y = pos->vy;
+    rect.w = 16;
+    rect.h = 1;
 
     func_800599B8(&rect, data);
 }
@@ -9898,8 +9898,8 @@ void func_801AE734(s32 arg0) {
         m = (s16)s0->unk2C.i.lo.u % 6;
         s0->unk34.e = t1;
         s0->unk2C.i.hi.u = s0->unk2C.i.lo.u;
-        t1->unk14.c = D_801B0838[(s16)(m * 2)];
-        t1->unk18.c = D_801B0838[(s16)(m * 2) + 1];
+        t1->unk14 = D_801B0838[(s16)(m * 2)];
+        t1->unk18 = D_801B0838[(s16)(m * 2) + 1];
         t1->unk12 = -0x3F80;
         t1->unk10 = 0x200;
         t1->unkC = 0x200;
@@ -9974,7 +9974,7 @@ extern Unkstruct_801AE990 D_801F8EA0[];
 extern u16 D_801F8EA2;
 extern u16 D_801F8EA4;
 
-void func_801AE990(Unkstruct_801343C4 *a0) {
+void func_801AE990(SVECTOR *a0) {
     Unkstruct_801AE990 *dst;
     s32 i;
     u8 *p;
@@ -9986,7 +9986,7 @@ void func_801AE990(Unkstruct_801343C4 *a0) {
     } else {
         D_801F8EA4 = 0;
         D_801F8EA2 = 0;
-        dst->unk0.unk0 = 0;
+        dst->unk0.vx = 0;
     }
 
     dst->unkC = 0x1000;
@@ -10054,9 +10054,9 @@ void func_801AEB04(Unkstruct_801AE734 *a0, s16 a1, SVECTOR *a2, s32 a3) {
     a0->unkC = 0x1000;
     a0->unk12 = 0;
     a0->unk20 = a3;
-    a0->unk14.c = D_801A022C;
-    a0->unk18.c = D_801A022C;
-    a0->unk1C.c = D_801A022C;
+    a0->unk14 = D_801A022C;
+    a0->unk18 = D_801A022C;
+    a0->unk1C = D_801A022C;
 }
 
 
@@ -10079,7 +10079,7 @@ void func_801AEB94(void)
     p = D_801F8EA0;
     RotMatrixZYX((u8 *)p + 0x10, (s32)loc);
 
-    loc[5] = (s16)p->unk0.unk0;
+    loc[5] = p->unk0.vx;
     loc[6] = (s16)D_801F8EA2;
     loc[7] = (s16)D_801F8EA4;
     func_80020F34((s32)loc, (u8 *)p + 8);
@@ -10250,18 +10250,18 @@ void func_801AEC38(Unkstruct_801AE990 *a0, Unkstruct_801AE734 *a1, s32 a2)
             }
         }
         if ((u32)pz < 0x1000) {
-            pkt->r0 = a1->unk14.b.r;
-            pkt->g0 = a1->unk14.b.g;
-            pkt->b0 = a1->unk14.b.b;
-            pkt->r1 = a1->unk18.b.r;
-            pkt->g1 = a1->unk18.b.g;
-            pkt->b1 = a1->unk18.b.b;
-            pkt->r2 = a1->unk18.b.r;
-            pkt->g2 = a1->unk18.b.g;
-            pkt->b2 = a1->unk18.b.b;
-            pkt->r3 = a1->unk1C.b.r;
-            pkt->g3 = a1->unk1C.b.g;
-            pkt->b3 = a1->unk1C.b.b;
+            pkt->r0 = a1->unk14.r;
+            pkt->g0 = a1->unk14.g;
+            pkt->b0 = a1->unk14.b;
+            pkt->r1 = a1->unk18.r;
+            pkt->g1 = a1->unk18.g;
+            pkt->b1 = a1->unk18.b;
+            pkt->r2 = a1->unk18.r;
+            pkt->g2 = a1->unk18.g;
+            pkt->b2 = a1->unk18.b;
+            pkt->r3 = a1->unk1C.r;
+            pkt->g3 = a1->unk1C.g;
+            pkt->b3 = a1->unk1C.b;
 
             otp = (P_TAG *)((u32 *)(pz * 4 + (u32)pot));
             setaddr(pkt, otp->addr);

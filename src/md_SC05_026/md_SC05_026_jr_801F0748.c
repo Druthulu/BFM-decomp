@@ -14,7 +14,7 @@ extern void func_80141C04(void);
 extern void func_801EDD98(void);
 extern s32 D_801F82F8;
 extern u8 D_801F8308[];
-extern void (*D_801F8010)();
+extern s16 D_801F8010;
 extern s16 D_801F800C;
 extern s16 D_801F8018;
 extern s16 guess_g_MenuTransitionTimer; // Names ledger: config/names.tsv guess_g_MenuTransitionTimer

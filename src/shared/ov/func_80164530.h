@@ -36,17 +36,17 @@ void func_80164530(Ent_80164930_80164930 *arg0) {
         arg0->unk20.h->unk10.w.unk12.s =
             (s16)func_80012DBC((s32)iVar9->unk10.w.unk12.s, (s32)(s16)unaff_s6, 10, 1);
         if (base->unkA3D8 == 0x30A0) {
-            Box_8012D714 *uVar7 = (Box_8012D714 *)(unaff_s5->unk58.u & 0xFFFFFFF);
+            Unkstruct_80135EB0 *uVar7 = (Unkstruct_80135EB0 *)(unaff_s5->unk58.u & 0xFFFFFFF);
             if (uVar7 != 0) {
                 iy = (s32)((((u32)unaff_s5->unkC.i.hi.u +
-                             ((s32)uVar7->z0 + (s32)uVar7->z1) / 2) -
+                             ((s32)uVar7->unkC.s + (s32)uVar7->unkE.s) / 2) -
                             (u32)arg0->unkC.i.hi.u) << 16) >> 16;
                 ix = (s32)((((u32)unaff_s5->unk4.i.hi.u +
-                             ((s32)uVar7->x0 + (s32)uVar7->x1) / 2) -
+                             ((s32)uVar7->unk4.s + (s32)uVar7->unk6.s) / 2) -
                             (u32)arg0->unk4.i.hi.u) << 16) >> 16;
                 dist = func_80047D3C(iy * iy + ix * ix);
                 s0 = ratan2(((s32)unaff_s5->unk8.i.hi.s +
-                             ((s32)uVar7->y0 + (s32)uVar7->y1) / 2) -
+                             ((s32)uVar7->unk8.s + (s32)uVar7->unkA.s) / 2) -
                             (s32)arg0->unk8.i.hi.s,
                             (s32)(s16)dist) & 0xFFF;
                 arg0->unk20.h->unk10.w.unk10.u = (u16)s0;

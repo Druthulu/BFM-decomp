@@ -383,7 +383,7 @@ extern s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3);
 extern void func_8014A1B0(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_8014A048(Unkstruct_80126B58 *param_1);
 extern u16 guess_RollActorEventValue(u16 a0);
-extern s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, Unkstruct_801343C4 *a3, s32 a4);
+extern s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s32 a4);
 extern void func_8015D4B4(s16 *a0);
 extern void func_8014A218(void);
 extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
@@ -968,7 +968,7 @@ extern void func_80156B74(Unkstruct_80126B58 *param_1, u32 param_2, u8 *param_3)
 extern void func_80156ECC(int param_1, int param_2, SVECTOR *param_3, SVECTOR *param_4, SVECTOR *param_5);
 extern void func_80156FA8(SVECTOR *param_1, s16 *param_2, s16 *param_3);
 extern s32 func_80157158(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, u16 a10, s32 a11, s32 a12);
-extern s32 func_80135004(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2);
+extern s32 func_80135004(s32 a0, SVECTOR *a1, SVECTOR *a2);
 extern s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3);
 extern u32 func_801571C4(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, u16 a10, s32 a11, s32 a12);
 extern void func_801575E4(Unkstruct_80126B58 *a0);
@@ -1482,7 +1482,7 @@ extern void func_80162AC0(Unkstruct_80162870 *a0, s8 a1);
 extern s32 func_80162AE0(u8 *a0);
 extern void func_80162AF4(void);
 extern void func_80162CC4(void);
-extern s32 D_80126D40;
+extern void (**D_80126D40)(Ent_80164930_80164930 *);
 extern void func_80162B1C(void);
 extern void func_80162D28(Ent_80164930_80164930 *a0);
 extern void func_80162D88(s32 *a0);
@@ -3152,7 +3152,7 @@ extern Unkstruct_8001C9D0 *guess_g_PlayerModelPtr; // Names ledger: config/names
 extern s16 D_80189640[];
 extern u8 D_801895D0[];
 extern s16 D_801ACE50;
-extern Unkstruct_801343C4 guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
+extern SVECTOR guess_g_CameraFollowPos; // Names ledger: config/names.tsv guess_g_CameraFollowPos
 extern u16 guess_GetPadPressed(Unkstruct_80126B58 *a0);
 extern s32 rsin(s32 a0);
 extern s32 rcos(s32 a0);
@@ -3161,7 +3161,7 @@ extern s32 func_80012DBC(s32 a0, s32 a1, s32 a2, s32 a3);
 extern void func_8017E2E8(s32 a0, s32 a1, s16 *a2);
 
 void func_8017E160(s32 param_1) {
-    Unkstruct_801343C4 pos;
+    SVECTOR pos;
     s16 vec[3];
     s32 h;
     s32 cur;
@@ -3172,15 +3172,15 @@ void func_8017E160(s32 param_1) {
         *(s32 *)((s32)param_1 + 0x14) = D_80189640[t];
     }
     pos = guess_g_CameraFollowPos;
-    if ((s16)pos.unk2 >= -0xFF) {
-        *(s16 *)&pos.unk2 = -0x100;
+    if (pos.vy >= -0xFF) {
+        pos.vy = -0x100;
     }
-    if ((s16)pos.unk4 < -0x3C0) {
-        *(s16 *)&pos.unk4 = -0x3C0;
+    if (pos.vz < -0x3C0) {
+        pos.vz = -0x3C0;
     }
-    vec[0] = pos.unk0 - rsin(guess_g_PlayerModelPtr->head.unk10.w.unk12.s) / 128;
-    vec[2] = pos.unk4 - rcos(guess_g_PlayerModelPtr->head.unk10.w.unk12.s) / 128;
-    vec[1] = pos.unk2;
+    vec[0] = pos.vx - rsin(guess_g_PlayerModelPtr->head.unk10.w.unk12.s) / 128;
+    vec[2] = pos.vz - rcos(guess_g_PlayerModelPtr->head.unk10.w.unk12.s) / 128;
+    vec[1] = pos.vy;
     h = KR_AS(s32, func_8017E4B4)(D_801895D0, (s16 *)&pos, vec);
     /* the D_801ACE50 read must precede the 0xA0 store in the RTL stream:
        it is what puts the store last in the block, so reorg fills the
@@ -3851,31 +3851,31 @@ s32 func_8017EFAC(s32 a0, s32 a1) {
     s16 avg;
 
     if (((Unkstruct_801202A0 *)a0)->unk74 != 0) {
-        p1.unk0 = p2.unk0 = *(u16 *)(a1 + 0x4);
-        p1.unk2 = p2.unk2 = *(u16 *)(a1 + 0x8) - 0x10;
-        p1.unk4 = *(u16 *)(a1 + 0xC);
-        p2.unk4 = *(u16 *)(a1 + 0xE);
+        p1.vx = p2.vx = *(u16 *)(a1 + 0x4);
+        p1.vy = p2.vy = *(u16 *)(a1 + 0x8) - 0x10;
+        p1.vz = *(u16 *)(a1 + 0xC);
+        p2.vz = *(u16 *)(a1 + 0xE);
         if (func_8012DEB8(a0, (s32)&p1, (s32)&p2)) {
             return 1;
         }
 
         avg = (*(s16 *)(a1 + 0x4) + *(s16 *)(a1 + 0x6)) >> 1;
-        p1.unk0 = p2.unk0 = avg;
+        p1.vx = p2.vx = avg;
         if (func_8012DEB8(a0, (s32)&p1, (s32)&p2)) {
             return 1;
         }
 
-        p1.unk0 = p2.unk0 = (*(s16 *)(a1 + 0x4) + avg) >> 1;
+        p1.vx = p2.vx = (*(s16 *)(a1 + 0x4) + avg) >> 1;
         if (func_8012DEB8(a0, (s32)&p1, (s32)&p2)) {
             return 1;
         }
 
-        p1.unk0 = p2.unk0 = (*(s16 *)(a1 + 0x6) + avg) >> 1;
+        p1.vx = p2.vx = (*(s16 *)(a1 + 0x6) + avg) >> 1;
         if (func_8012DEB8(a0, (s32)&p1, (s32)&p2)) {
             return 1;
         }
 
-        p1.unk0 = p2.unk0 = *(u16 *)(a1 + 0x6);
+        p1.vx = p2.vx = *(u16 *)(a1 + 0x6);
         if (func_8012DEB8(a0, (s32)&p1, (s32)&p2)) {
             return 1;
         }

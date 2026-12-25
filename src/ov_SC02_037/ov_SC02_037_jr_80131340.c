@@ -2108,7 +2108,7 @@ block_14:
 
 
 
-s32 func_80135004(s32 arg0, Unkstruct_801343C4 *p1, SVECTOR *p2)
+s32 func_80135004(s32 arg0, SVECTOR *p1, SVECTOR *p2)
 {
 
     extern s32 D_801C8418;
@@ -2130,9 +2130,9 @@ s32 func_80135004(s32 arg0, Unkstruct_801343C4 *p1, SVECTOR *p2)
     pb0 = D_801841A0;
     __asm__ __volatile__("" : : "r"(pb0));  // !FAKE: keepalive — NEEDED DIFFERS (P36 rung B t8_tus2) wall:sched1-birth-boost
 
-    a = p2->vx; pac = D_8018419C; pb0[0] = a; b = p1->unk0; pb8 = (*(s16 * *)&D_801841A8); pac[0] = b; pb8[0] = a - b;
-    a = p2->vy; pb0[1] = a; b = p1->unk2; pac[1] = b; pb8[1] = a - b;
-    a = p2->vz; pb0[2] = a; b = p1->unk4; pac[2] = b; pb8[2] = a - b;
+    a = p2->vx; pac = D_8018419C; pb0[0] = a; b = p1->vx; pb8 = (*(s16 * *)&D_801841A8); pac[0] = b; pb8[0] = a - b;
+    a = p2->vy; pb0[1] = a; b = p1->vy; pac[1] = b; pb8[1] = a - b;
+    a = p2->vz; pb0[2] = a; b = p1->vz; pac[2] = b; pb8[2] = a - b;
 
     id = ((int)arg0) & 0xFFFF;
     a1v = pac[0]; a2v = pac[2]; d94 = D_801C8418;

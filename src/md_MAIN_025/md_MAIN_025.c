@@ -243,7 +243,7 @@ void func_800CB300(s32 arg0) {
     extern void guess_PlaySoundUnlessSkipped(s32 arg0);
     extern void guess_NextStep(void *a0);
 
-    Blk16_956C mat[2];
+    union { MATRIX m; Blk16_956C q[2]; } mat;
     W8_md_MAIN_025_800CB300 work[3];
     Ent_80164930_80164930 *s1;
     s32 s2;
@@ -260,14 +260,14 @@ void func_800CB300(s32 arg0) {
     if (guess_TickWaitTimer_2(s1) != 0) {
         goto L6A8;
     }
-    func_80013F3C(&mat);
-    func_800126C4((s32)&mat, s0->head.unk10.w.unk10.s);
-    func_800123F0((s32)&mat, s0->head.unk10.w.unk14.s);
-    func_80012558((s32)&mat, s0->head.unk10.w.unk12.s);
-    s0->unk34.q[0] = mat[0];
-    s0->unk34.q[1] = mat[1];
+    func_80013F3C(&mat.m);
+    func_800126C4((s32)&mat.m, s0->head.unk10.w.unk10.s);
+    func_800123F0((s32)&mat.m, s0->head.unk10.w.unk14.s);
+    func_80012558((s32)&mat.m, s0->head.unk10.w.unk12.s);
+    s0->unk34.q[0] = mat.q[0];
+    s0->unk34.q[1] = mat.q[1];
     s0->head.unk2C.u = s0->head.unk2C.u | 1;
-    func_80163194(s1, -(((s1->f50.val - 0x28) << 14) / 40), 0, 0, (s32)&mat);
+    func_80163194(s1, -(((s1->f50.val - 0x28) << 14) / 40), 0, 0, (s32)&mat.m);
     guess_AddVelocityToPos_2((s32 *)s1);
     func_80163950(s1);
     hv = s0->head.unk18.w.unk1A.u + 0x200;

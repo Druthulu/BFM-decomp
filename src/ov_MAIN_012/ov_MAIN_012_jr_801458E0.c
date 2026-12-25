@@ -572,7 +572,7 @@ extern s32 func_80133AB0(s16 flag, s16 x, s16 y, s32 arg3);
 extern s32 func_80133CD4(int arg0, S0_801347A0 *cmd, SVECTOR *base, s32 * arr);
 extern s32 guess_Vec3sDotAdd(Vec3s *a0, Vec3s *a1, s32 a2);
 extern s32 guess_PlaneDistBelowLimit(s16 *a0, Vec3s *a1, s32 a2, s16 *a3);
-extern s32 func_801343C4(s32 angle, Unkstruct_801343C4 *p1, SVECTOR *p2);
+extern s32 func_801343C4(s32 angle, SVECTOR *p1, SVECTOR *p2);
 extern s32 func_80134510(SVECTOR *param);
 extern s32 func_801345F8(s32 arg);
 extern s32 func_801347A0(s32 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
@@ -582,7 +582,7 @@ extern s32 func_80134C20(s16 arg0, S0_801347A0 *arg1, SVECTOR *arg2, s32 *arg3);
 extern s32 guess_Vec3sDotAdd_3(SVECTOR *a0, SVECTOR *a1, s32 a2);
 extern int func_80134A74(int, s16, s16, int);
 extern int func_80135168(u16 arg0, u16 *p1, u16 *p2);
-extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, Unkstruct_801343C4 *param_4);
+extern s16 func_80135480(Unkstruct_8001C9D0 *param_1, s32 param_2, s16 *param_3, SVECTOR *param_4);
 extern s32 func_80136334(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
 extern s32 func_801365B8(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
 extern s32 func_80136824(Unkstruct_80135EB0 *arg0, s32 arg1, s32 arg2);
@@ -1045,8 +1045,8 @@ extern void func_8014358C(Unkstruct_8011DB30 *param_1);
 extern void func_8014350C(Unkstruct_8011DB30 *a0);
 extern void func_8014358C(Unkstruct_8011DB30 *param_1);
 extern s32 rand(void);
-extern void func_80143640(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
-extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
+extern void func_80143640(u16 *a0, SVECTOR *a1, SVECTOR *a2, s32 a3);
+extern void func_801437D8(u16 *a0, SVECTOR *a1, SVECTOR *a2, s32 a3);
 extern s32 func_80143970(s32 a0);
 extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ
@@ -2581,7 +2581,7 @@ void func_8014C1A0(Unkstruct_80126B58 *arg0, s32 arg1) {
 /* §37/§73/§124 asm-label alias: the fleet canon declares this `extern void` (engine_core.h, inside 8
  * DEFINE_func_* macros); the byte-true body must return s32.  Aliasing the C name sidesteps the
  * RETURN-axis conflict with no header edit.  This line MUST travel with the body. */
-s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, Unkstruct_801343C4 *a3, s32 a4) __asm__("guess_PostActorEvent");
+s32 aF8014C4AC(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s32 a4) __asm__("guess_PostActorEvent");
 
 #include "../shared/ov/func_8014C4AC.h"
 
@@ -2990,12 +2990,12 @@ a0v = a0;
   desc.f1C = 0;
   desc.f18 = 0;
   x0 = ent->unk4.i.hi.u;
-  pos.unk0 = x0;
+  pos.vx = x0;
   y0 = ent->unk8.i.hi.u;
-  pos.unk2 = y0;
+  pos.vy = y0;
   z0 = ent->unkC.i.hi.u;
   tx = x0 + desc.x;
-  pos.unk4 = z0;
+  pos.vz = z0;
   tz = z0 + desc.z;
   desc.x = tx;
   desc.z = tz;
@@ -3031,15 +3031,15 @@ a0v = a0;
     func_800139C8(ang, D_8017FFD0, &out[0]);
     func_800139C8((s16) (ang - 0x155), D_8017FFD0, &out[1]);
     func_800139C8((s16) (ang + 0x155), D_8017FFD0, &out[2]);
-    out[0].unk0 += pos.unk0;
-    out[0].unk2 = pos.unk2;
-    out[0].unk4 += pos.unk4;
-    out[1].unk0 += pos.unk0;
-    out[1].unk2 = pos.unk2;
-    out[1].unk4 += pos.unk4;
-    out[2].unk0 += pos.unk0;
-    out[2].unk2 = pos.unk2;
-    out[2].unk4 += pos.unk4;
+    out[0].vx += pos.vx;
+    out[0].vy = pos.vy;
+    out[0].vz += pos.vz;
+    out[1].vx += pos.vx;
+    out[1].vy = pos.vy;
+    out[1].vz += pos.vz;
+    out[2].vx += pos.vx;
+    out[2].vy = pos.vy;
+    out[2].vz += pos.vz;
     for (p = guess_g_ObjectTable; p < guess_g_ObjectTable + 0x60; p++)
     {
       if (p == ent)
@@ -3071,9 +3071,9 @@ a0v = a0;
     ent->unk4.i.hi.u = desc.x - desc.f18;
     ent->unk8.i.hi.u = desc.y;
     ent->unkC.i.hi.u = desc.z - desc.f20;
-    desc.x -= pos.unk0;
-    desc.y -= pos.unk2;
-    desc.z -= pos.unk4;
+    desc.x -= pos.vx;
+    desc.y -= pos.vy;
+    desc.z -= pos.vz;
     *((u16 *) (a0v + 6)) = a1[0] + desc.x;
     new_var2 = desc.y;
     new_var2 = new_var2 + 0x10;

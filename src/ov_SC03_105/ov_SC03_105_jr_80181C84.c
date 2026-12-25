@@ -378,7 +378,7 @@ extern s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3);
 extern void func_8014A1B0(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_8014A048(Unkstruct_80126B58 *param_1);
 extern u16 guess_RollActorEventValue(u16 a0);
-extern s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, Unkstruct_801343C4 *a3, s32 a4);
+extern s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s32 a4);
 extern void func_8015D4B4(s16 *a0);
 extern void func_8014A218(void);
 extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
@@ -965,7 +965,7 @@ extern void func_80156B74(Unkstruct_80126B58 *param_1, u32 param_2, u8 *param_3)
 extern void func_80156ECC(int param_1, int param_2, SVECTOR *param_3, SVECTOR *param_4, SVECTOR *param_5);
 extern void func_80156FA8(SVECTOR *param_1, s16 *param_2, s16 *param_3);
 extern s32 func_80157158(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, u16 a10, s32 a11, s32 a12);
-extern s32 func_80135004(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2);
+extern s32 func_80135004(s32 a0, SVECTOR *a1, SVECTOR *a2);
 extern u32 func_801571C4(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, u16 a10, s32 a11, s32 a12);
 extern void func_801575E4(Unkstruct_80126B58 *a0);
 extern void func_801574DC(s32 *a0);
@@ -1478,7 +1478,7 @@ extern void func_80162AC0(Unkstruct_80162870 *a0, s8 a1);
 extern s32 func_80162AE0(u8 *a0);
 extern void func_80162AF4(void);
 extern void func_80162CC4(void);
-extern s32 D_80126D40;
+extern void (**D_80126D40)(Ent_80164930_80164930 *);
 extern void func_80162B1C(void);
 extern void func_80162D28(Ent_80164930_80164930 *a0);
 extern void func_80162D88(s32 *a0);
@@ -3176,7 +3176,7 @@ extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_Frame
 extern s32 rsin(s32 a0);
 extern s32 D_8018E59C[];
 extern u8 D_801B822C[];
-extern s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, Unkstruct_801343C4 *a5, s32 a6, s32 a7, s32 a8);
+extern s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, SVECTOR *a5, s32 a6, s32 a7, s32 a8);
 
 /* LOAD-BEARING: K&R definition with s16 a1/a2/a3. The `s16` parameter type is what
  * produces the per-use `sll/sra 16` pairs; s32 params + explicit (s16) casts give a
@@ -3192,7 +3192,7 @@ void func_801824CC(a0, a1, a2, a3, mask)
     s32 mask;
 {
     Stk_SC03_105_80181C84 stk;
-    Unkstruct_801343C4 vec; /* T21.c18: was Vec3x16 (6 B view of the 8-byte vector func_801850D8 copies); +2 is s16: HIH */
+    SVECTOR vec; /* T21.c18: was Vec3x16 (6 B view of the 8-byte vector func_801850D8 copies) */
     s32 base;
     s32 i;
     s32 r;
@@ -3201,14 +3201,14 @@ void func_801824CC(a0, a1, a2, a3, mask)
     stk = *(Stk_SC03_105_80181C84 *)D_801B822C;
     base = (rsin((guess_g_FrameCounter << 6) & 0x7C0) << 4) >> 12;
     if (guess_g_FrameCounter % 6 == 0) {
-        vec.unk4 = 0;
+        vec.vz = 0;
         for (i = 0; i < 5; i++) {
             /* LOAD-BEARING: the explicit pointer temp. Writing the two loads as
              * `*(u16 *)&stk.b[i * 4]` / `[i * 4 + 2]` inline permutes $v0/$v1 on the
              * `sll`/`addiu $sp` pair that feeds the addu. */
             p = (u16 *)&stk.b[i * 4];
-            vec.unk0 = base + p[0];
-            vec.unk2 = p[1];
+            vec.vx = base + p[0];
+            vec.vy = p[1];
             r = func_801850D8(1, (s16)(a1 + rand() % ((a1 << 16) >> 17)), a2, a3, &vec, a0,
                               D_8018E59C[rand() & 1], 0);
             if (r != 0) {
@@ -3217,9 +3217,9 @@ void func_801824CC(a0, a1, a2, a3, mask)
         }
     }
     if ((guess_g_FrameCounter & 3) == 0) {
-        vec.unk0 = base;
-        vec.unk2 = 0;
-        vec.unk4 = 0;
+        vec.vx = base;
+        vec.vy = 0;
+        vec.vz = 0;
         r = func_801850D8(1, (s16)(a1 + rand() % ((a1 << 16) >> 17)), a2, a3, &vec, a0,
                           D_8018E59C[rand() & 1], -0x80000);
         if (r != 0) {
@@ -3227,8 +3227,8 @@ void func_801824CC(a0, a1, a2, a3, mask)
         }
     }
     if (guess_g_FrameCounter % 5 == 0) {
-        HIH(vec.unk0) = -4;
-        vec.unk4 = 0;
+        vec.vy = -4;
+        vec.vz = 0;
         for (i = 0; i < 2; i++) {
             /* LOAD-BEARING association: `(i << 5) + (base - 0x10)`, NOT
              * `base + (i << 5) - 0x10`. The latter makes `base + i*32` a giv of
@@ -3237,7 +3237,7 @@ void func_801824CC(a0, a1, a2, a3, mask)
              * pushes `mask` out of $fp into memory. Splitting the invariant off leaves
              * a bare `i<<5` giv (benefit 2 - 2 = 0 => "not worth while"), and
              * `base - 0x10` stays unhoisted inside the loop. */
-            vec.unk0 = (i << 5) + (base - 0x10);
+            vec.vx = (u16)((i << 5) + (base - 0x10));
             r = func_801850D8(1, (s16)(a1 + rand() % ((a1 << 16) >> 17)), a2, a3, &vec, a0,
                               D_8018E59C[rand() & 1], -0x60000);
             if (r != 0) {
@@ -3246,10 +3246,10 @@ void func_801824CC(a0, a1, a2, a3, mask)
         }
     }
     if (guess_g_FrameCounter % 6 == 0) {
-        HIH(vec.unk0) = -0x10;
-        vec.unk4 = 0;
+        vec.vy = -0x10;
+        vec.vz = 0;
         for (i = 0; i < 2; i++) {
-            vec.unk0 = (i << 6) + (base - 0x20);
+            vec.vx = (u16)((i << 6) + (base - 0x20));
             r = func_801850D8(1, (s16)(a1 + rand() % ((a1 << 16) >> 17)), a2, a3, &vec, a0,
                               D_8018E59C[rand() & 1], -0x60000);
             if (r != 0) {
@@ -3263,7 +3263,7 @@ void func_801824CC(a0, a1, a2, a3, mask)
 #include "common.h"
 
 extern s32  rand(void);
-extern s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, Unkstruct_801343C4 *a5, s32 a6, s32 a7, s32 a8);
+extern s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, SVECTOR *a5, s32 a6, s32 a7, s32 a8);
 extern MATRIX *RotMatrixZYX(s32 a0, s32 a1);
 extern VECTOR *ApplyMatrixLV(s32 a0, s32 a1, s32 a2);
 extern u8   D_800D3918[];
@@ -3332,7 +3332,7 @@ extern void func_80184FBC(s32 param_1, s32 param_2, s32 *param_3);
 extern void guess_RotTransSVWithMatrix(s32 a0, s32 a1, s32 a2);
 extern s32  VectorNormalSS(void *a0, void *a1);
 extern s32  func_80047D3C(s32 a0);
-extern s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, Unkstruct_801343C4 *a5, s32 a6, s32 a7, s32 a8);
+extern s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, SVECTOR *a5, s32 a6, s32 a7, s32 a8);
 extern s32  rand(void);
 extern u8   D_800D3918[];
 extern u8   D_8018E47C[];
@@ -3437,7 +3437,7 @@ void func_80182BD8(s32 a0, u16 *a1, s32 a2, s32 a3)
 extern Unkstruct_8012956C guess_g_RenderWork[]; // Names ledger: config/names.tsv guess_g_RenderWork
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s32 rand(void);
-extern s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, Unkstruct_801343C4 *a5, s32 a6, s32 a7, s32 a8);
+extern s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, SVECTOR *a5, s32 a6, s32 a7, s32 a8);
 extern s32 D_8018E59C[];
 
 void func_80182DCC(void *arg0) {
@@ -3535,7 +3535,7 @@ void func_80183174(s32 a0) {
 #include "common.h"
 
 extern s32 rand(void);
-extern s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, Unkstruct_801343C4 *a5, s32 a6, s32 a7, s32 a8);
+extern s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, SVECTOR *a5, s32 a6, s32 a7, s32 a8);
 
 void func_801831E0(s32 arg0, s32 arg1) {
 
@@ -3622,7 +3622,7 @@ void func_801831E0(s32 arg0, s32 arg1) {
 
 
 extern s32 rand(void);
-extern s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, Unkstruct_801343C4 *a5, s32 a6, s32 a7, s32 a8);
+extern s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, SVECTOR *a5, s32 a6, s32 a7, s32 a8);
 
 /* MATCH candidate (106/106 in match_one; see rtu_match below).  T5x Fable, 2026-09-05.
  *
@@ -3710,7 +3710,7 @@ void func_801834A4(s32 arg0) {
 
 
 extern s32 rand(void);
-extern s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, Unkstruct_801343C4 *a5, s32 a6, s32 a7, s32 a8);
+extern s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, SVECTOR *a5, s32 a6, s32 a7, s32 a8);
 extern u8 D_8018E47C[];
 
 void func_8018364C(void *arg0) {
@@ -4199,9 +4199,9 @@ void func_80183F84(void *a0, void *a1) {
 extern s32 rand(void);
 extern u16 guess_g_FrameCounter; // Names ledger: config/names.tsv guess_g_FrameCounter
 extern s32 D_8018E59C[];
-extern s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, Unkstruct_801343C4 *a5, s32 a6, s32 a7, s32 a8);
+extern s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, SVECTOR *a5, s32 a6, s32 a7, s32 a8);
 extern void guess_RotTransSVWithObjMatrix(Unkstruct_801202A0 *a0, SVECTOR *a1, s32 a2);
-extern s32 func_80135004(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2);
+extern s32 func_80135004(s32 a0, SVECTOR *a1, SVECTOR *a2);
 
 /* Four LOAD-BEARING details, each worth 1-2 instructions (Opus, S70y):
  *
@@ -4897,7 +4897,7 @@ void func_80184FBC(s32 param_1, s32 param_2, s32 *param_3)
 extern s32 func_801851E0(void);
 extern void func_80185660(s32 *a0, s32 *a1, s32 a2);
 
-s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, Unkstruct_801343C4 *a5, s32 a6, s32 a7, s32 a8) {
+s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, SVECTOR *a5, s32 a6, s32 a7, s32 a8) {
     s32 obj;
 
     obj = func_801851E0();
@@ -4908,16 +4908,16 @@ s32 func_801850D8(s32 a0, s32 a1, s32 a2, s32 a3, Unkstruct_801343C4 *a5, s32 a6
     *(s16 *)(obj + 0x2E) = a1;
     *(s16 *)(obj + 0x2C) = a1;
     *(s16 *)(obj + 0x30) = 0x1000;
-    *(Unkstruct_801343C4 *)(obj + 0x34) = *a5;
+    *(SVECTOR *)(obj + 0x34) = *a5;
     *(s32 *)(obj + 0x40) = a6;
     *(s16 *)(obj + 0x3C) = a2;
     *(s16 *)(obj + 0x3E) = a3;
     func_80185660((s32 *)(obj + 0x20), (s32 *)(obj + 0x48), a7);
     *(s16 *)(obj + 0x0) = a0;
     *(s32 *)(obj + 0x14) = a8;
-    *(s16 *)(obj + 0x6) = a5->unk0;
-    *(s16 *)(obj + 0xA) = a5->unk2;
-    *(s16 *)(obj + 0xE) = a5->unk4;
+    *(s16 *)(obj + 0x6) = a5->vx;
+    *(s16 *)(obj + 0xA) = a5->vy;
+    *(s16 *)(obj + 0xE) = a5->vz;
     return obj;
 }
 

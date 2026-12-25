@@ -383,7 +383,7 @@ extern s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3);
 extern void func_8014A1B0(Unkstruct_80126B58 *a0, s32 a1);
 extern s32 func_8014A048(Unkstruct_80126B58 *param_1);
 extern u16 guess_RollActorEventValue(u16 a0);
-extern s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, Unkstruct_801343C4 *a3, s32 a4);
+extern s32 guess_PostActorEvent(Unkstruct_801202A0 *a0, s32 a1, s32 a2, SVECTOR *a3, s32 a4);
 extern void func_8015D4B4(s16 *a0);
 extern void func_8014A218(void);
 extern s32 func_8014C278(s32 a0, s32 a1, s32 a2);
@@ -969,7 +969,7 @@ extern void func_80156B74(Unkstruct_80126B58 *param_1, u32 param_2, u8 *param_3)
 extern void func_80156ECC(int param_1, int param_2, SVECTOR *param_3, SVECTOR *param_4, SVECTOR *param_5);
 extern void func_80156FA8(SVECTOR *param_1, s16 *param_2, s16 *param_3);
 extern s32 func_80157158(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, u16 a10, s32 a11, s32 a12);
-extern s32 func_80135004(s32 a0, Unkstruct_801343C4 *a1, SVECTOR *a2);
+extern s32 func_80135004(s32 a0, SVECTOR *a1, SVECTOR *a2);
 extern s32 func_80135260(s32 arg0, s32 arg1, s16 *arg2, s16 *arg3);
 extern u32 func_801571C4(s32 a0, u16 a1, u16 a2, s32 a3, s32 a4, s32 a5, s32 a6, s32 a7, s32 a8, s32 a9, u16 a10, s32 a11, s32 a12);
 extern void func_801575E4(Unkstruct_80126B58 *a0);
@@ -1483,7 +1483,7 @@ extern void func_80162AC0(Unkstruct_80162870 *a0, s8 a1);
 extern s32 func_80162AE0(u8 *a0);
 extern void func_80162AF4(void);
 extern void func_80162CC4(void);
-extern s32 D_80126D40;
+extern void (**D_80126D40)(Ent_80164930_80164930 *);
 extern void func_80162B1C(void);
 extern void func_80162D28(Ent_80164930_80164930 *a0);
 extern void func_80162D88(s32 *a0);
@@ -4031,8 +4031,8 @@ void func_8017E9B8(void) {
                  /* 8-byte stride record */
 
 extern Tbl8_801AFF3C D_801AFF3C;
-extern Unkstruct_801343C4 D_801888CC[];
-extern Unkstruct_801343C4 D_801888EC[];
+extern SVECTOR D_801888CC[];
+extern SVECTOR D_801888EC[];
 extern u16 guess_g_PlayerPosX; // Names ledger: config/names.tsv guess_g_PlayerPosX
 extern u16 guess_g_PlayerPosY; // Names ledger: config/names.tsv guess_g_PlayerPosY
 extern u16 guess_g_PlayerPosZ; // Names ledger: config/names.tsv guess_g_PlayerPosZ
@@ -4069,9 +4069,9 @@ void func_8017EA74(s32 a0) {
         break;
 
     case 1:
-        *(u16 *)(a0 + 0x16) = D_801888CC[*(s16 *)(a0 + 0x8)].unk0;
-        *(u16 *)(a0 + 0x1A) = D_801888CC[*(s16 *)(a0 + 0x8)].unk2;
-        *(u16 *)(a0 + 0x1E) = D_801888CC[*(s16 *)(a0 + 0x8)].unk4;
+        *(u16 *)(a0 + 0x16) = D_801888CC[*(s16 *)(a0 + 0x8)].vx;
+        *(u16 *)(a0 + 0x1A) = D_801888CC[*(s16 *)(a0 + 0x8)].vy;
+        *(u16 *)(a0 + 0x1E) = D_801888CC[*(s16 *)(a0 + 0x8)].vz;
         *(u16 *)(a0 + 0x2) = *(u16 *)(a0 + 0x2) + 1;
         *(s16 *)(a0 + 0xA) = 0;
         break;
@@ -4093,9 +4093,9 @@ void func_8017EA74(s32 a0) {
             }
         }
 
-        vecA[1] = D_801888EC[*(s16 *)(a0 + 0x8)].unk2;
-        vecA[0] = vecA[0] + D_801888EC[*(s16 *)(a0 + 0x8)].unk0;
-        vecA[2] = vecA[2] + D_801888EC[*(s16 *)(a0 + 0x8)].unk4;
+        vecA[1] = D_801888EC[*(s16 *)(a0 + 0x8)].vy;
+        vecA[0] = vecA[0] + D_801888EC[*(s16 *)(a0 + 0x8)].vx;
+        vecA[2] = vecA[2] + D_801888EC[*(s16 *)(a0 + 0x8)].vz;
 
         vecB[0] = *(u16 *)(a0 + 0x16);
         vecB[1] = *(u16 *)(a0 + 0x1A);

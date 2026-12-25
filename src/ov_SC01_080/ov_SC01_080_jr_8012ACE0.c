@@ -2868,7 +2868,7 @@ block_14:
 
 
 
-s32 func_80135004(s32 arg0, Unkstruct_801343C4 *p1, SVECTOR *p2)
+s32 func_80135004(s32 arg0, SVECTOR *p1, SVECTOR *p2)
 {
     extern int func_80134A74(int, s16, s16, int);
     extern s16 * D_80183AEC;
@@ -2887,9 +2887,9 @@ s32 func_80135004(s32 arg0, Unkstruct_801343C4 *p1, SVECTOR *p2)
 
     pb0 = D_80183AEC;
 
-    ax = p2->vx; pac = D_80183AE8; pb0[0] = ax; bx = p1->unk0; pb8 = (*(s16 * *)&D_80183AF4); pac[0] = bx; pb8[0] = ax - bx;
-    ay = p2->vy; pb0[1] = ay; by = p1->unk2; pac[1] = by; pb8[1] = ay - by;
-    az = p2->vz; pb0[2] = az; bz = p1->unk4; pac[2] = bz; pb8[2] = az - bz;
+    ax = p2->vx; pac = D_80183AE8; pb0[0] = ax; bx = p1->vx; pb8 = (*(s16 * *)&D_80183AF4); pac[0] = bx; pb8[0] = ax - bx;
+    ay = p2->vy; pb0[1] = ay; by = p1->vy; pac[1] = by; pb8[1] = ay - by;
+    az = p2->vz; pb0[2] = az; bz = p1->vz; pac[2] = bz; pb8[2] = az - bz;
 
     id = ((int)arg0) & 0xFFFF;
     a1v = pac[0]; a2v = pac[2];

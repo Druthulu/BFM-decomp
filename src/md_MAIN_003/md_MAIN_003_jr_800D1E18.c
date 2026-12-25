@@ -327,7 +327,7 @@ extern void func_800D2C88(void);
 extern void func_800599B8(u16 *, u16 *);
 
 void func_800D24D0(void) {
-    extern Unkstruct_801343C4 aD_800EC9D0 __asm__("D_800EC9D0"); /* 8-byte copy unit held by the global (T18.c20) */
+    extern RECT aD_800EC9D0 __asm__("D_800EC9D0"); /* 8-byte copy unit held by the global (T18.c20) */
     D24D0_Rect sp10[2];
     s32 s0;
     s32 idx;

@@ -12,27 +12,27 @@ int func_8014F74C(Unkstruct_80126B58 *arg0)
     MoveT sp18;
     PosT  sp20;
     u16 x6, xA, xE;
-    s32 ret;
+    s32 ret; s32 surf; /* the flag byte func_80133784 leaves in the point's pad */
     sp10.vx = arg0->unk88.u.vx;
     sp10.vy = arg0->unk88.u.vy;
     sp10.vz = arg0->unk88.u.vz;
-    sp18.unk0 = sp20.vx = x6 = arg0->unk4.i.hi.u;
-    sp18.unk2 = sp20.vy = xA = arg0->unk8.i.hi.u;
-    sp18.unk4 = sp20.vz = xE = arg0->unkC.i.hi.u;
+    sp18.vx = sp20.vx = x6 = arg0->unk4.i.hi.u;
+    sp18.vy = sp20.vy = xA = arg0->unk8.i.hi.u;
+    sp18.vz = sp20.vz = xE = arg0->unkC.i.hi.u;
     if (arg0->unk140.v.pad != 0) {
-        sp18.unk0 = x6 + (u16)arg0->unk140.v.vx;
-        sp18.unk2 = xA + (u16)arg0->unk140.v.vy;
-        sp18.unk4 = xE + (u16)arg0->unk140.v.vz;
+        sp18.vx = x6 + (u16)arg0->unk140.v.vx;
+        sp18.vy = xA + (u16)arg0->unk140.v.vy;
+        sp18.vz = xE + (u16)arg0->unk140.v.vz;
     }
     ret = func_80133784(0, &sp10, (s32)&sp18);
     if (ret != 0) {
-        arg0->unk4.i.hi.s   = sp18.unk0;
-        arg0->unk8.i.hi.s = sp18.unk2;
-        arg0->unkC.i.hi.s = sp18.unk4;
-        if (sp18.unk6.b != 0) {
-            arg0->unk16C = sp18.unk6.b;
+        arg0->unk4.i.hi.s   = sp18.vx;
+        arg0->unk8.i.hi.s = sp18.vy;
+        arg0->unkC.i.hi.s = sp18.vz;
+        surf = (u8)sp18.pad; if (surf != 0) {
+            arg0->unk16C = surf;
         }
-        arg0->unk16E = (u32)sp18.unk6.u >> 13;
+        arg0->unk16E = (u16)sp18.pad >> 13;
         if (ret == 0x2000) {
             __builtin_memcpy((void *)((u8 *)arg0 + 0x120), (void *)&guess_g_BoxHitNormalX, 8);
         } else if (ret == 0x4000) {
@@ -50,11 +50,11 @@ int func_8014F74C(Unkstruct_80126B58 *arg0)
     }
     /* ret == 0 */
     __builtin_memcpy((void *)((u8 *)arg0 + 0x120), (void *)D_800D3918, 8);
-    if (sp18.unk6.b != 0) {
-        arg0->unk16C = sp18.unk6.b;
+    surf = (u8)sp18.pad; if (surf != 0) {
+        arg0->unk16C = surf;
     }
     if (((sp10.vx != sp20.vx) || (sp10.vy != sp20.vy) || (sp10.vz != sp20.vz)) &&
-        (sp10.vx == (s16)sp18.unk0) && (sp10.vy == (s16)sp18.unk2) && (sp10.vz == (s16)sp18.unk4)) {
+        (sp10.vx == sp18.vx) && (sp10.vy == sp18.vy) && (sp10.vz == sp18.vz)) {
         return 0x8000;
     }
     return 0;

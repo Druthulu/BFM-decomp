@@ -952,8 +952,8 @@ extern void func_8014358C(s32 param_1);
 extern void func_8014350C(Unkstruct_8011DB30 *a0);
 extern void func_8014358C(s32 param_1);
 extern s32 rand(void);
-extern void func_80143640(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
-extern void func_801437D8(u16 *a0, Unkstruct_801343C4 *a1, SVECTOR *a2, s32 a3);
+extern void func_80143640(u16 *a0, SVECTOR *a1, SVECTOR *a2, s32 a3);
+extern void func_801437D8(u16 *a0, SVECTOR *a1, SVECTOR *a2, s32 a3);
 extern s32 func_80143970(s32 a0);
 extern Unkstruct_801202A0 *guess_SpawnActor(s32 arg0, s32 arg1, Unkstruct_801202A0 *arg2);
 extern s16 guess_g_BoxHitNormalZ; // Names ledger: config/names.tsv guess_g_BoxHitNormalZ

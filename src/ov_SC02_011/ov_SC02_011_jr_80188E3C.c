@@ -895,7 +895,7 @@ void func_8018A1A4(void *a0) {
     a1 = (u8 *)&guess_g_MainCameraPitchTarget;
 
     /* Direct struct assignment for 8-byte unaligned copy */
-    *(Unkstruct_801343C4 *)(void *)a1 = *(Unkstruct_801343C4 *)(void *)(s0 + 8);
+    *(SVECTOR *)(void *)a1 = *(SVECTOR *)(void *)(s0 + 8);
 
     guess_g_MainCameraRefOffsetTargetX = ((Unkstruct_80182E70 *)s0)->unk10;
     guess_g_MainCameraRefOffsetTargetY = CAST_ALIAS(s16, s0, 0x12);

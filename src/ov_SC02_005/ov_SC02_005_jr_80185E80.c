@@ -1102,26 +1102,26 @@ s32 func_801873FC(s32 a0) {
 
     box = (u8 *)((CAST_SIGN(u32, a0, 0x58) & 0xFFFFFFF) | 0x80000000);
 
-    p1.unk0 = ((Unkstruct_80135EB0 *)box)->unk4.s;
-    p1.unk4 = ((Unkstruct_80135EB0 *)box)->unkC.s;
-    p2.unk0 = ((Unkstruct_80135EB0 *)box)->unk4.s;
-    p2.unk4 = ((Unkstruct_80135EB0 *)box)->unkE.s;
+    p1.vx = ((Unkstruct_80135EB0 *)box)->unk4.s;
+    p1.vz = ((Unkstruct_80135EB0 *)box)->unkC.s;
+    p2.vx = ((Unkstruct_80135EB0 *)box)->unk4.s;
+    p2.vz = ((Unkstruct_80135EB0 *)box)->unkE.s;
     step = (u32)(((Unkstruct_80135EB0 *)box)->unk6.s - CAST_SIGN(s16, box, 4)) >> 1;
 
     for (i = 0; i < 3; i++) {
-        p1.unk2 = p2.unk2 = ((Unkstruct_80135EB0 *)box)->unk8.s;
+        p1.vy = p2.vy = ((Unkstruct_80135EB0 *)box)->unk8.s;
         if (func_8012DEB8(a0, (s32)&p1, (s32)&p2)) {
             return 1;
         }
 
-        p1.unk2 = p2.unk2 = ((Unkstruct_80135EB0 *)box)->unkA.s;
+        p1.vy = p2.vy = ((Unkstruct_80135EB0 *)box)->unkA.s;
         if (func_8012DEB8(a0, (s32)&p1, (s32)&p2)) {
             return 1;
         }
 
-        x = p1.unk0 + step;
-        p1.unk0 = x;
-        p2.unk0 = x;
+        x = (u16)p1.vx + step;
+        p1.vx = x;
+        p2.vx = x;
     }
 
     return 0;
@@ -1154,29 +1154,29 @@ s32 func_80187560(s32 a0, s32 a1, s32 a2) {
     Vec4h_80187560 p2;
     s32 result;
 
-    p1.unk0 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + *(u16 *)(a1 + 0x4);
-    p2.unk0 = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + *(u16 *)(a1 + 0x6);
-    p1.unk2 = p2.unk2 = a2 + (((Unkstruct_801202A0 *)a0)->unk8.i.hi.u + *(u16 *)(a1 + 0xA));
+    p1.vx = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + *(u16 *)(a1 + 0x4);
+    p2.vx = ((Unkstruct_801202A0 *)a0)->unk4.i.hi.u + *(u16 *)(a1 + 0x6);
+    p1.vy = p2.vy = a2 + (((Unkstruct_801202A0 *)a0)->unk8.i.hi.u + *(u16 *)(a1 + 0xA));
 
-    p1.unk4 = p2.unk4 = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - 0x30;
+    p1.vz = p2.vz = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - 0x30;
     if (func_8012DF34(a0, (s32)&p1, (s32)&p2)) {
         result = 1;
         goto save;
     }
 
-    p1.unk4 = p2.unk4 = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - 0x10;
+    p1.vz = p2.vz = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u - 0x10;
     if (func_8012DF34(a0, (s32)&p1, (s32)&p2)) {
         result = 1;
         goto save;
     }
 
-    p1.unk4 = p2.unk4 = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u + 0x10;
+    p1.vz = p2.vz = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u + 0x10;
     if (func_8012DF34(a0, (s32)&p1, (s32)&p2)) {
         result = 1;
         goto save;
     }
 
-    p1.unk4 = p2.unk4 = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u + 0x30;
+    p1.vz = p2.vz = ((Unkstruct_801202A0 *)a0)->unkC.i.hi.u + 0x30;
     result = func_8012DF34(a0, (s32)&p1, (s32)&p2) != 0;
 
 save:
@@ -5362,10 +5362,10 @@ void func_8018D4D8(void *param_1)
     if (D_801270C8[0] < 0x17) {
         imgrect img;
         u16 *src = (u16 *)((char *)D_80196C44 + (guess_g_FrameCounter[0] & 7) * 4);
-        img.unk0 = src[0];
-        img.unk2 = src[1];
-        img.unk4 = 6;
-        img.unk6.u = 0x28;
+        img.x = src[0];
+        img.y = src[1];
+        img.w = 6;
+        img.h = 0x28;
         MoveImage(&img, 0x298, 0x1C0);
     }
 }
