@@ -21,7 +21,7 @@ P3.45 T22.c14 (cookbook C0695):
   command, the .i, every file it `.include`s / `.incbin`s (nested), and for `--derive` the splat yaml and its target; a key input not
   found -> no cache for that object. A miss compiles and stores.
 """
-import argparse, collections, difflib, filecmp, glob, hashlib, os, re, shlex, shutil, subprocess, sys, threading
+import argparse, collections, difflib, filecmp, glob, hashlib, os, re, shlex, shutil, subprocess, sys, threading, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -336,10 +336,25 @@ def run_side(cwd, outdir, cmds, jobs, pp=None, cache=None, stats=None):
     fails, lock = set(), threading.Lock()
     stamp = tool_stamp() if cache else None
     stats = stats if stats is not None else collections.Counter()
+    word, tot, prog = (os.path.basename(outdir.rstrip("/")) or "side") + "-objects", len(cmds), [0, time.time()]
+
+    def tick():                                                         # T22.c51: `PROGRESS: <side>-objects n/m` (pa_guard), every 30 s and at the end
+        with lock:
+            prog[0] += 1
+            if prog[0] == tot or time.time() - prog[1] >= 30:
+                prog[1] = time.time()
+                print(f"PROGRESS: {word} {prog[0]}/{tot}", flush=True)
 
     def shard(items):
         for o, c in items:
             n = o.replace("/", "__")
+            try:
+                one(o, c, n)
+            finally:
+                tick()
+
+    def one(o, c, n):
+        if True:
             sp, ip, key = split_cmd(c), (pp or {}).get(o), None
             if cache and sp and ip:
                 key = cache_key(stamp, sp[1], open(ip, "rb").read(), cwd)
@@ -347,7 +362,7 @@ def run_side(cwd, outdir, cmds, jobs, pp=None, cache=None, stats=None):
                     shutil.copyfile(os.path.join(cache, key + ".o"), os.path.join(outdir, n))
                     with lock:
                         stats["hit"] += 1
-                    continue
+                    return
             # the .i feeds the pipe's FIRST stage (`< f a | b`; was `a | b < f`: the redirect bound to the last stage and cc1 read the
             # caller's stdin, hanging); every compile's stdin is /dev/null, so a missing input fails at once (T22.c14)
             run = ("set -o pipefail; < " + shlex.quote(ip) + " " + sp[1]) if sp and ip else c

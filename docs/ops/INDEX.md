@@ -88,3 +88,4 @@ p345-t15-typing-engine.md | 3.45 T15 — rung T, the typing engine (restruct.py 
 p345-t16-pilot.md | 3.45 T16 — the tracing pilot: sample judging, the actor parent model, absorption and rung T results, five before/after functions, wave projection (membership p345-t16-waves.tsv) | 118
 p345-t17-b5cb8-carry.tsv | 3.45 T17 — Unkstruct_800B5CB8 pointer sources wave A1 could not place by code reading (219 residual, 578 sites; 3 held keys), carried to A5/T21 per R211/R234 (T30 owns what T21 cannot close) | 226
 sig-evidence.md | sig-evidence — the asm signature census and its gate (3.44 T3-T9) | 341
+type-wave.md | type_wave.py — a stage's typing wave in a private tree: infer, plan, judge, respell, globals, kept rows, gates (3.45 T22.c91) | 44

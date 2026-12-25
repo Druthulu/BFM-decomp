@@ -1,0 +1,44 @@
+# type-wave — a stage's typing wave in a private tree (tools/type_wave.py)
+
+What it is for: type a region's open sources all at once, judge them away from the repo, land one patch. Made from the scripts of T22
+(3.45); T23-T30 use it. The engine (`docs/ops/p345-t15-typing-engine.md`) still does single keys, fields and expression bases.
+`W` = a scratch folder of your own (`.run/<phase>/<task>/<run>`), `T` = `python3 tools/type_wave.py`, `R` = the region names of
+`sources.tsv` column 3 (`shared 'md_*' ov_SC01`). Nothing here writes the repo. One heavy command at a time: `plan` takes about 12 GB with `-j 6`.
+
+## One wave
+1. `T tree --work W --gates` (seconds, 5 GB). Again after every landing.
+2. `T gates --work W --census W/now` (about 10 min). `--base` of the next step is a census from before any scripted typing of this region; keep it.
+3. `T infer --work W --census W/now --base W/base --region R --have OLD_KEYS --out W/k1` writes `k1`, `k1.why`, `k1.refused`. A refused or
+   "neighbours only" source goes to a reader, never into the list. Hand-made lists: `T infer --work W --check KEYS` first. The refusals also
+   hit true types (a `P_TAG *` is a head type): read them, do not delete by count.
+4. `T plan --work W W/k1 W/o1 -j 6`, `T apply --work W`, `T judge --work W --fleet --blame W/o1.tsv` (4 min and 2.5 min).
+   - `o1.add` not empty: a shared prototype reaches bodies the list lacks. Append it to the keys, never drop the key.
+   - `o1.drop` = keys in functions that DIFF. The function is blamed, not the key: `T solve --work W W/k1 W/o1.solved --drop W/o1.drop`, then
+     `plan ... --keep W/o1.solved`, with `--drop` only for keys solve reports as DIFF. ERR: read the line, usually a name clash or a missing member.
+   - Repeat until the fleet judge has no DIFF and no ERR.
+5. `plan` first puts the texts from before the last plan back. When the judge is clean, `T apply --work W --settle`: the tree's texts are the next
+   plan's start. Also before and after hand edits in `W/wt`. A body typed by hand: list its key with a third column `hand`, and its declarations
+   follow. `--fixes` = TSV of file, old, new put on top of the plans.
+6. `T respell --work W --region R --census W/now --out W/r1 --judge`: raw accesses through bases that are typed now. `r1.miss` = members a record lacks.
+7. Globals: `T global --work W --name D_x --decl "SVECTOR D_x[]" --of ov_SC01_000 --show 40` lists the uses (`*` = no `--sub` touches it); without
+   `--show` it changes, judges, and puts everything back unless all objects hold. `--sub OLD NEW`, or `re:<regex>`; write the end form.
+8. What is left: `T kept --work W --census W/now --replay SPEC --tag "P3.45 T23.c1" --out W/rows` (SPEC: `tools/type_wave/kept.py` header). A
+   spelling that holds refuses the row; a compile error is no attempt. `T open ... --out W/open.tsv` gives the region's sites by end.
+9. `T gates --work W` until GREEN, with `T kept --work W --reback` for macro sites whose base changed. `T apply --work W --patch W/wave.patch` (everything since `tree`).
+   In the repo: `git apply`, then `tools/scratch_cmp.py`, R22 and the full gates, as for every landing.
+
+## Verdicts
+IDENTICAL: same object. LINKED: another object, the same binary; it never counts as identical, `W/linked.txt` lists it and landing it needs its own
+named proof (C0746). DIFF, ERR: rc 1. The judge reads objects; a stale prototype in a file that never sees the body is found by `gates` only.
+
+## Checks
+`T selftest --work W` (3 min, 3 GB): a tree of c8314b3ca3 with planted faults. Run it after a change here or in restruct.py's planner: `plan` patches
+`t_noncast` by text and stops when the engine changed there. Proof of 2026-12-25: `plan` over the 5,323 keys of d93605f5ad on its parent wrote
+all 4,469 files byte for byte as that commit (`T selftest --work W --proof KEYS REV` repeats it for any landed list).
+
+## Limits
+- `infer`: the record names, free wrappers and the allocator are constants at the head of `infer.py`; a new object kind goes there.
+- A type that fits every read can still be the wrong kind: sample and read the code (C0737).
+- `global` compares no meaning: `CAST_*(T, p, k)` scales k by p's type, and only a use on another line of the same change shows it as a DIFF.
+
+Cookbook: C0729, C0735, C0737-C0739, C0743-C0747.
