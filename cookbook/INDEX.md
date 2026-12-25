@@ -1194,3 +1194,5 @@ C0741 | Per-site second attempts: judge the key's function, not the object; weig
 C0742 | Landing judged records: private sig_evidence first, twins and used names, linked-only objects named one by one | typing,record,landing,sig_evidence,linked,relocation,twin,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c75
 C0743 | Applying judged respells fast: several spellings per row in place, one-function compiles, element rows | typing,respell,global,element,alias,private-tree,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c76
 C0744 | Typed table scans drop pins (do-while over the record pointer); checks before landing; private asm copy | typing,loop,strength-reduction,pin,lever,private-tree,asm,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c77-c80
+C0745 | Before a wall row: replay old attempts on today's tree; cheap gates before a patch is handed over | typing,kept,wall,ledger,replay,private-tree,twin,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c80-c81
+C0746 | Retyping a global fleet-wide: no alias names, macro offsets scale, members of a neighbour relocate (linked-only) | typing,global,alias,relocation,linked,macro,script,t22 | 2026-12-24 | 3.45/T22 | P3.45 T22.c82-c83
